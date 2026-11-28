@@ -71,9 +71,12 @@ import {
   waitingEndsAt,
   RAID_MIN_TEAM,
   type RaidView,
+  dethronedBy,
+  rankClears,
 } from './coop-auto';
 import { getAccoladeWeekStart, priorWeekStart } from '../lib/accolade-week';
 import { ptDayKey, ptMidnightIso, nextDay, prevDay } from '../lib/pact-streak';
+import { clearShares } from '../lib/raid-share';
 import type { Env } from '../env';
 import type { SessionPayload } from '../session-jwt';
 
@@ -866,13 +869,13 @@ describe('sweepCoopResolve — the server settles every active hunt', () => {
     expect(calls.filter((c) => c.sql.includes('SET coop_auto_push_day')).length).toBe(0);
     expect(mockNotify).toHaveBeenCalledTimes(4);
     expect(mockNotify.mock.calls[0][2]).toMatchObject({ title: 'Raid Complete', body: 'Your raid party brought down The Grinning God.', type: 'coop_complete' });
-    // W1241 — one post for every hunter's feed, under the MVP (u1, the most steps), naming the rest of the party
+    // W1241 — one post for every hunter's feed, under the MVP (W1354: u3, 67% of the flights over u1's 52% of the steps), naming the rest of the party
     const posts = calls.filter((c) => c.sql.includes('INSERT INTO public_achievement_events') && c.sql.includes("'raid_won'"));
     expect(posts.length).toBe(1);
     const p = posts[0].args;
-    expect(p[1]).toBe('u1');
+    expect(p[1]).toBe('u3');
     expect(p[2]).toBe('the_grinning_god');
-    expect(p[3]).toBe('defeated The Grinning God with anthony, ren and gali');
+    expect(p[3]).toBe('defeated The Grinning God with richie, anthony and gali');
     expect([p[4], p[5], p[6]]).toEqual([4, 'S', 'official:raid:r1']);
     expect(posts[0].sql).toContain('ON CONFLICT(user_id, client_event_id) DO NOTHING');
   });
@@ -1873,19 +1876,63 @@ describe('W1282 — the raids feed carries the Hall of Fame', () => {
       myOpens: [],
     };
     const body = await get(f);
-    expect(body.hall).toEqual([{
+    expect(body.hall).toEqual([{   // W1354 — by share of the clear, the top share the MVP
+      id: 'D1',
       ms: 58 * H + 42 * 60_000,
       at: '2026-11-12T10:42:00Z',
       members: [
-        { alias: 'gali', rank: 'E' },
-        { alias: 'richie', rank: 'B', me: true },
-        { alias: 'anthony', rank: 'S', mvp: true },
+        { alias: 'anthony', rank: 'S', pct: 45, mvp: true },
+        { alias: 'gali', rank: 'E', pct: 30 },
+        { alias: 'richie', rank: 'B', pct: 25, me: true },
       ],
     }]);
+    expect(body.hall_clears).toBe(1);
+    expect(body.throne).toBeNull();   // the first clear took it from no one
+    // W1354 — owner: "MVP is most contributed by % - flights + steps": the climber with fewer steps is the MVP, here and in `finished`
+    const climbed = await get({ ...f, progress: [...f.progress!, { bid: 'D1', user_id: 'u1', event_type: 'flights_total', s: 200 }] });
+    expect(climbed.hall[0].members[0]).toEqual({ alias: 'richie', rank: 'B', pct: 63, mvp: true, me: true });
+    expect(climbed.hall[0].members.filter((m: any) => m.mvp).length).toBe(1);
+    expect(climbed.finished[0].mvp).toBe('richie');
     expect(body.finished.length).toBe(1);   // the old list stays in the feed for older builds
   });
   it('no win yet: an empty hall', async () => {
-    expect((await get({ myOpens: [] })).hall).toEqual([]);
+    const body = await get({ myOpens: [] });
+    expect(body.hall).toEqual([]);
+    expect(body.hall_clears).toBe(0);
+    expect(body.throne).toBeNull();
+  });
+  // W1354 — the podium (Claude Design handoff 14)
+  const clear = (id: string, startDay: number, hours: number, extraMin = 0) => {
+    const s = Date.UTC(2026, 10, startDay), e = s + hours * H + extraMin * 60_000;
+    return { id, boss_id: 'the_grinning_god', status: 'completed', result: 'success', challenger_user_id: 'u4', partner_user_id: null,
+      starts_at: new Date(s).toISOString(), resolved_at: new Date(e).toISOString().slice(0, 19).replace('T', ' '), goal_steps: 200000, goal_flights: 200 };
+  };
+  it('W1354 — the feed counts every clear, sends five, and names the team the record was taken from', async () => {
+    const wins = [clear('A', 1, 72), clear('B', 5, 65), clear('C', 9, 68), clear('D', 13, 75), clear('E', 17, 76), clear('F', 21, 77)];
+    const body = await get({ hallRows: wins, participants: [], progress: [], myOpens: [] });
+    expect(body.hall.map((c: any) => c.id)).toEqual(['B', 'C', 'A', 'D', 'E']);
+    expect(body.hall_clears).toBe(6);
+    expect(body.throne).toEqual({ alias: 'gali', ms: 72 * H });   // B took it from A; C landed later at #2 and took nothing
+  });
+  it('W1354 — the record stays with the first clear while every later one is slower', () => {
+    expect(dethronedBy(rankClears([clear('A', 1, 60), clear('B', 5, 65)]))).toBeNull();
+    expect(dethronedBy([])).toBeNull();
+  });
+  it('W1354 — same minute: the earlier clear keeps its place; seconds do not count', () => {
+    const a = clear('A', 1, 65), b = clear('B', 8, 65);
+    a.resolved_at = a.resolved_at.slice(0, 17) + '40';   // 40 seconds slower, the same minute, an earlier week
+    expect(rankClears([b, a]).map((r) => r.id)).toEqual(['A', 'B']);
+  });
+  it('W1354 — shares: steps and flights averaged, whole %, always 100 together, top first', () => {
+    const six = [['galilea', 58410, 62], ['ky22', 41990, 48], ['kestrel', 38207, 46], ['thane', 27615, 22], ['wren', 19880, 14], ['zara', 14102, 9]]
+      .map(([id, steps, flights]) => ({ id: String(id), steps: Number(steps), flights: Number(flights) }));
+    const out = clearShares(six);
+    expect(out.map((m) => m.id)).toEqual(['galilea', 'ky22', 'kestrel', 'thane', 'wren', 'zara']);
+    expect(out.reduce((n, m) => n + m.pct, 0)).toBe(100);
+    // flights can carry it: fewer steps, most of the climbing
+    expect(clearShares([{ id: 'walker', steps: 60000, flights: 0 }, { id: 'climber', steps: 40000, flights: 200 }])).toEqual([{ id: 'climber', pct: 70 }, { id: 'walker', pct: 30 }]);
+    expect(clearShares([{ id: 'a', steps: 1, flights: 0 }, { id: 'b', steps: 1, flights: 0 }, { id: 'c', steps: 1, flights: 0 }]).map((m) => m.pct)).toEqual([34, 33, 33]);
+    expect(clearShares([{ id: 'a', steps: 0, flights: 0 }])).toEqual([{ id: 'a', pct: 0 }]);
   });
 });
 

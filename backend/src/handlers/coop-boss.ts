@@ -30,6 +30,7 @@ import type { Env } from '../env';
 import type { SessionPayload } from '../session-jwt';
 import { jsonOk, jsonError, readJsonObject } from '../lib/responses';
 import { notifyUser } from '../lib/apns';
+import { clearShares } from '../lib/raid-share';   // W1354
 import { ptDayKey } from '../lib/pact-streak';   // W1094 — the once-a-day automatic win push
 import { readEntitlements } from './iap-entitlements';
 
@@ -1720,7 +1721,7 @@ export function allPosted(row: CoopBossRow, p: CoopProgress): boolean {
  *  whose UPDATE flipped the row sends pushes (W662/W838). Automatic hunts (auto=1): `committed`
  *  is stamped at the flip, a defeat is silent, and a win pushes a hunter at most once a day. */
 /** W1241 — owner 2026-11-18: "If a team completes a grinning god raid, it gets put on the friend's activity to be
- *  recognized by everyone". One post per won raid, under its MVP (the most steps; a tie goes to the first in the
+ *  recognized by everyone". One post per won raid, under its MVP (W1354: the top share of steps and flights; a tie goes to the first in the
  *  party's order), naming the rest of the party: "defeated The Grinning God with A, B, C, D and E". Its
  *  client_event_id 'official:raid:<id>' puts it in every hunter's Hunter Activity and makes it likeable (the W1199
  *  record-book read), and UNIQUE(user_id, client_event_id) keeps it to one however many resolvers race. Builds
@@ -1736,9 +1737,8 @@ export async function postRaidWin(
   try {
     const ids = winners.filter(Boolean);
     if (!ids.length) return false;
-    const steps = (uid: string) => prog.steps.get(uid) || 0;
-    let mvp = ids[0];
-    for (const uid of ids) if (steps(uid) > steps(mvp)) mvp = uid;
+    // W1354 — the MVP is the top share of steps and flights (was the most steps)
+    const mvp = clearShares(ids.map((id) => ({ id, steps: prog.steps.get(id) || 0, flights: prog.flights.get(id) || 0 })))[0]!.id;
     const names = ids.filter((uid) => uid !== mvp).map((uid) => aliasMap.get(uid) || 'a hunter');
     const list = names.length <= 1 ? names.join('') : names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1];
     const boss = COOP_BOSS_NAMES[row.boss_id] ?? 'the raid boss';

@@ -7343,7 +7343,7 @@ test.describe('BG · Today’s Briefing v2 (W978)', () => {
     await page.mouse.down(); await page.waitForTimeout(ms); await page.mouse.up();
   }
 
-  test('one screen: the day, yesterday in a line, the climb, the four tiles — no to-do card, no vow ring, no vow chips (W1178)', async ({ page }) => {
+  test('one screen: the day, the four tiles — no to-do card, no vow ring, no vow chips (W1178), no rank row, sentence or Worldgate line (W1355)', async ({ page }) => {
     await seed(page, { [pt(1)]: ['tb-phone', 'tb-med'], [pt(2)]: ['tb-read'] });
     await page.evaluate(() => (window as any).__previewTodaysBriefing());
     await page.waitForTimeout(1600);
@@ -7352,11 +7352,11 @@ test.describe('BG · Today’s Briefing v2 (W978)', () => {
     expect(v.date).toMatch(/^(SUN|MON|TUE|WED|THU|FRI|SAT) · [A-Z]{3} \d{1,2}$/);
     expect(v.day).toMatch(/^Day \d+$/);
     expect(v.streak).toBe('2-day streak');
-    expect((await page.evaluate(() => (window as any).__tb.data())).yest).toBe('Yesterday: <b>2 of 4</b> vows kept.');
     await expect(page.locator('#tb-root .tb-wk')).toBeVisible();                 // W1014 — the owner preview always carries the Monday recap
     expect(v.segs).toBe(0);                     // W1009 — the vow ring left the briefing
     expect(v.big).toBe('');
-    expect(v.climb).toMatch(/^Rank [A-Z+]+ \| (\d[\d,]* XP to [A-Z+]+ I{1,3}|The summit of the ranks)$/i);
+    expect([v.yest, v.climb, v.world]).toEqual(['', '', '']);   // W1355 — yesterday's numbers took their place (briefing-yesterday.spec)
+    await expect(page.locator('#tb-root .tb-climb, #tb-root .tb-bar')).toHaveCount(0);
     expect(v.chips.length).toBe(0);             // …and so did the lead chips
     await expect(page.locator('#tb-root .tb4-tile')).toHaveCount(4);             // W1178 — Pact Flames · the board · steps · review
     expect(await page.locator('#tb-root .tb4-tile').evaluateAll((els) => els.map((e) => e.getAttribute('data-tile')))).toEqual(['pact', 'board', 'steps', 'review']);
@@ -7380,15 +7380,6 @@ test.describe('BG · Today’s Briefing v2 (W978)', () => {
     await expect.poll(() => view(page).then((x) => x.shown), { timeout: 4_000 }).toBe(false);
     const today = await page.evaluate(() => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); });
     expect(await page.evaluate(() => localStorage.getItem('hb_daily_insight_last_shown'))).toBe(today);
-  });
-
-  test('yesterday is one line and never shaming', async ({ page }) => {
-    await seed(page, { [pt(1)]: ['tb-phone', 'tb-med', 'tb-wake', 'tb-read'] });
-    expect((await page.evaluate(() => (window as any).__tb.data())).yest).toBe('Yesterday: <b>a perfect day.</b> All 4 kept.');
-    await page.evaluate((d) => { const c = (window as any).Leaderboard.__test_getCompletions(); Object.keys(c).forEach((k) => delete c[k]); c[d] = ['tb-read']; }, pt(2));
-    expect((await page.evaluate(() => (window as any).__tb.data())).yest).toBe('The streak rests. It starts again with this seal.');
-    await page.evaluate(() => { const c = (window as any).Leaderboard.__test_getCompletions(); Object.keys(c).forEach((k) => delete c[k]); });
-    expect((await page.evaluate(() => (window as any).__tb.data())).yest).toMatch(/^(Yesterday went quiet\. The gate is still open\.|Your first full day\. Four vows to begin\.)$/);
   });
 
   test('the owner’s Settings row previews it and saves nothing', async ({ page }) => {
@@ -8567,7 +8558,7 @@ test.describe('BS · Monday recap (W1014)', () => {
     await page.mouse.down(); await page.waitForTimeout(1150); await page.mouse.up();
   }
 
-  test('a normal week: the count, the hardest vow, and it leads today; seen once — the next briefing this week goes back to yesterday', async ({ page }) => {
+  test('a normal week: the count, the hardest vow, and it leads today; seen once — the next briefing this week carries no recap', async ({ page }) => {
     // three weeks of everything kept, then last week Sleep only Mon/Wed/Fri
     await seed(page, (off) => ['a', 'b', 'c'].concat([-7, -5, -3].includes(off) ? ['s'] : []), () => ['a', 'b', 'c', 's']);
     await show(page);
@@ -8582,7 +8573,7 @@ test.describe('BS · Monday recap (W1014)', () => {
     await expect.poll(() => page.evaluate(() => localStorage.getItem('hb_week_recap_seen')), { timeout: 4_000 }).toBe('2026-10-05');
     await page.waitForTimeout(2000);
     await show(page);
-    await expect(page.locator('#tb-root .tb-yest')).toBeVisible();
+    await expect(page.locator('#tb-root .tb4-tiles')).toBeVisible();   // W1355 — yesterday's sentence left; the tiles follow the day
     await expect(page.locator('#tb-root .tb-wk')).toHaveCount(0);
     // the owner's preview always shows it
     await page.evaluate(() => (window as any).__previewTodaysBriefing());
@@ -9188,7 +9179,7 @@ test.describe('BQ · Update banner (W791 · W1007 · W1036 · W1045)', () => {
 
 // W1006 — a new week never reads as last week's fallen gate (the owner's 2:20 AM PST briefing, Sun 27 Sep).
 test.describe('BP · A new Worldgate week (W1006)', () => {
-  test('last week\'s slain cache: the briefing says a new Worldgate rises and the pulse reads NEW, never DOWN', async ({ page }) => {
+  test('last week\'s slain cache: the pulse reads NEW, never DOWN, and the briefing says nothing of the gate (W1355)', async ({ page }) => {
     await freshApp(page);
     await page.evaluate(() => {
       const t = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles' }).format(new Date());
@@ -9200,8 +9191,8 @@ test.describe('BP · A new Worldgate week (W1006)', () => {
     });
     await page.evaluate(() => { (window as any).__worldgate(); (window as any).__tb.show({}); });
     await expect(page.locator('.tb-sheet')).toBeVisible();
-    await expect(page.locator('.tb-world').first()).toHaveText(/^A new Worldgate rises · The /);
-    await expect(page.locator('.tb-world').first()).not.toContainText('fallen');
+    await expect(page.locator('.tb-world')).toHaveCount(0);
+    await expect(page.locator('.tb-sheet')).not.toContainText(/Worldgate/i);
     await expect(page.locator('#wg-pulse .wg-pulse-pct')).toHaveText('NEW');
     await expect(page.locator('#wg-pulse')).not.toHaveClass(/wg-pulse--down/);
   });

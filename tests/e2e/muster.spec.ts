@@ -211,63 +211,182 @@ test.describe('W1263 — a team waiting for hunters', () => {
   });
 });
 
-// W1282 — owner 2026-11-22: "I want to create a grinning god raid hall of fame here just like this instead of how it look currently."
-test.describe('W1282 — the Grinning God Hall of Fame', () => {
-  const six = (lead: string, x: Record<string, unknown> = {}) => [
-    { alias: lead, rank: 'S', mvp: true, ...x }, { alias: 'Oriel', rank: 'A' }, { alias: 'Thane', rank: 'B' },
-    { alias: 'Vey', rank: 'C' }, { alias: 'Lumen', rank: 'D' }, { alias: 'Sable', rank: 'E' }];
-  const hall = [
-    { ms: 58 * H + 42 * 60_000, at: '2026-11-13T12:00:00Z', members: six('Kestrel') },
-    { ms: 63 * H + 5 * 60_000, at: '2026-11-08T12:00:00Z', members: six('RenDIESEL') },
-    { ms: 67 * H + 30 * 60_000, at: '2026-10-30T12:00:00Z', members: [{ alias: 'Richie', rank: 'B', me: true }, ...six('Marrow').slice(0, 5)] },
-    { ms: 71 * H, at: '2026-10-21T12:00:00Z', members: six('Pike') },
-    { ms: 76 * H + 9 * 60_000, at: '2026-10-11T12:00:00Z', members: six('Ashby') },
-  ];
-  test('five clears ranked by time; a row opens into its six with the MVP marked; one open at a time', async ({ page }) => {
-    await boot(page);
-    const f = { ...feed('in'), hall };
-    await page.evaluate((x) => { (window as any).Auth.coopRaidsLive = async () => x; }, f);
+// W1354 — the Hall of Fame podium (Claude Design handoff 14, "Hall of Fame · The Grinning God"; owner 2026-11-28), in place of
+// W1282's "Fastest clears" rows. HOF_SHOTS=<dir> saves phone-size screenshots for the owner.
+test.describe('W1354 — the Grinning God Hall of Fame podium', () => {
+  const SHOTS = process.env.HOF_SHOTS || '';
+  const DAY = 24 * H;
+  const crew = (list: [string, number, Record<string, unknown>?][]) => list.map(([alias, pct, x], i) => ({ alias, rank: 'A', pct, ...(i ? {} : { mvp: true }), ...(x || {}) }));
+  const A = crew([['Galilea', 26], ['Ky22', 21], ['Kestrel', 20], ['Thane', 14], ['Wren', 10], ['Zara', 9]]);
+  const Bm = crew([['Marrow', 26], ['Lynne', 23], ['Richie', 19, { me: true }], ['Pike', 15], ['Corin', 11], ['Ashby', 6]]);
+  const C = crew([['Brannoc', 25], ['Ilse', 22], ['Dorran', 20], ['Quill', 16], ['Hesper', 10], ['Rook', 7]]);
+  const cl = (id: string, hh: number, mm: number, ago: number, members: unknown[]) => ({ id, ms: hh * H + mm * 60_000, at: new Date(Date.now() - ago).toISOString(), members });
+  const FULL = (ago = 2 * DAY + H) => ({ hall: [cl('g', 65, 12, ago, A), cl('m', 72, 5, 9 * DAY, Bm), cl('b', 73, 30, 5 * DAY, C)], hall_clears: 9, throne: { alias: 'Marrow', ms: 72 * H + 5 * 60_000 } });
+  async function open(page: Page, x: Record<string, unknown>, shot?: string, kind: 'in' | 'out' = 'out') {
+    await page.evaluate((f) => { (window as any).Auth.coopRaidsLive = async () => f; }, { ...feed(kind), ...x });
     await page.evaluate(() => (window as any).__muster.open('raids'));
-    const rd = page.locator('[data-pane="raids"]');
-    const rows = rd.locator('.mu-hof .mu-hr');
-    await expect(rows).toHaveCount(5, { timeout: 8_000 });
-    await expect(rd.locator('.mu-sec').filter({ hasText: /^Fastest clears$/i })).toHaveCount(1);   // W1326 — was "Hall of Fame · Fastest clears"
-    await expect(rd.locator('.mu-sec').filter({ hasText: /Recently finished/i })).toHaveCount(0);
-    await expect(rd.locator('.mu-fin')).toHaveCount(0);
-    await expect(rows.first().locator('.mu-hp')).toHaveText('1');
-    await expect(rows.first().locator('.mu-hp')).toHaveClass(/r1/);
-    await expect(rows.first().locator('.mu-ht')).toHaveText('58h42m');
-    await expect(rows.first()).toHaveClass(/p1/);
-    await expect(rows.nth(1).locator('.mu-ht')).toHaveText('63h05m');
-    await expect(rows.nth(3).locator('.mu-ht')).toHaveText('71h00m');
-    await expect(rows.first().locator('.mu-hd')).toHaveText(/13 Nov/);
-    await rows.first().click();
-    await expect(rows.first()).toHaveClass(/is-open/);
-    await expect(rows.first().locator('.mu-hn')).toHaveCount(6);
-    await expect(rows.first().locator('.mu-hmvp')).toHaveCount(1);
-    await expect(rows.first().locator('.mu-hn').filter({ has: page.locator('.mu-hmvp') })).toContainText(/kestrel/i);
-    await expect(rows.first().locator('.mu-hmvp')).toHaveText('MVP');
-    await rows.nth(1).click();   // RenDIESEL's six: the moderator wears the crown
-    await expect(rows.nth(1)).toHaveClass(/is-open/);
-    await expect(rows.first()).not.toHaveClass(/is-open/);
-    expect(await rows.nth(1).locator('.mu-hn').filter({ hasText: /rendiesel/i }).locator('.name-crown').count()).toBe(1);
-    expect(await rows.nth(1).locator('.mu-hn').filter({ hasText: /oriel/i }).locator('.name-crown').count()).toBe(0);
-    await rows.nth(2).click();
-    await expect(rows.nth(2).locator('.mu-hn.is-me')).toContainText(/richie/i);
-    await rows.nth(2).click();
-    await expect(rows.nth(2)).not.toHaveClass(/is-open/);
-    const text = await rd.innerText();
-    expect(text).not.toMatch(/\bfell(ed)?\b/i);
+    const tb = page.locator('[data-pane="raids"] .mu-podium');
+    await expect(tb).toBeVisible({ timeout: 8_000 });
+    if (shot && SHOTS) {
+      await page.waitForTimeout(1800);
+      await tb.evaluate((e) => e.scrollIntoView({ block: 'end' }));
+      await page.waitForTimeout(500);
+      await page.locator('.mu-wrap').screenshot({ path: SHOTS + '/' + shot + '.png' });
+    }
+    return tb;
+  }
+  const sec = (page: Page) => page.locator('[data-pane="raids"] .mu-hf-sec');
+  const seen = (page: Page) => page.evaluate(() => localStorage.getItem('hb_mu_throne_seen_v1'));
+  const noFell = async (page: Page) => expect(await page.locator('[data-pane="raids"]').innerText()).not.toMatch(/\bfell(ed)?\b/i);
+
+  test('no clears yet: the throne is unclaimed and all three plinths wait', async ({ page }) => {
+    await boot(page);
+    const tb = await open(page, { hall: [], hall_clears: 0, throne: null }, 'hof-1-empty');
+    await expect(sec(page)).toHaveText(/Hall of Fame\s*No clears yet/i);
+    await expect(tb.locator('.mu-podium-unc')).toHaveText('Unclaimed');
+    expect(await tb.locator('.mu-podium-unc').evaluate((e) => getComputedStyle(e).marginTop)).toBe('14px');
+    await expect(tb.locator('.mu-podium-col.is-un')).toHaveCount(3);
+    await expect(tb.locator('.mu-hf-from')).toHaveText('No team has cleared the Grinning God. The fastest clear inside 80 hours takes the throne.');
+    await expect(page.locator('[data-pane="raids"] .mu-fin')).toHaveCount(0);
+    await expect(page.locator('[data-pane="raids"] .mu-sec').filter({ hasText: /Fastest clears/i })).toHaveCount(0);
   });
-  test('no win yet: the hall says so', async ({ page }) => {
+  test('first clear: #1 is claimed, #2 and #3 stay open, the floor gives the time to beat', async ({ page }) => {
     await boot(page);
-    const f = { ...feed('out'), hall: [] };
+    const tb = await open(page, { hall: [cl('m', 72, 5, 2 * DAY + H, Bm)], hall_clears: 1, throne: null }, 'hof-2-first');
+    await expect(sec(page)).toHaveText(/1 clear$/i);
+    await expect(tb.locator('.mu-podium-col.p1 .mu-hf-t')).toHaveText('72h05m');
+    await expect(tb.locator('.mu-podium-col.p1 .mu-podium-tn')).toHaveText("marrow's team");
+    await expect(tb.locator('.mu-podium-col.p1 .mu-podium-held')).toHaveText('Held 2 days');
+    await expect(tb.locator('.mu-podium-col.is-un .mu-podium-tn')).toHaveText(['Unclaimed', 'Unclaimed']);
+    await expect(tb.locator('.mu-hf-from')).toHaveText('First to clear it. Beat 72h 05m to take the throne.');
+    await expect(tb).not.toHaveAttribute('data-mu-throne', /.*/);   // nothing was taken, nothing plays
+  });
+  test('two clears: the first team dropped to #2 and is named on the floor; #3 is open', async ({ page }) => {
+    await boot(page);
+    await page.evaluate(() => localStorage.setItem('hb_mu_throne_seen_v1', 'g'));
+    const f = FULL();
+    const tb = await open(page, { ...f, hall: f.hall.slice(0, 2), hall_clears: 2 }, 'hof-3-two');
+    await expect(tb.locator('.mu-podium-col.is-un')).toHaveCount(1);
+    await expect(tb.locator('.mu-podium-col.p3')).toHaveClass(/is-un/);
+    await expect(tb.locator('.mu-hf-from')).toHaveText(/Took the throne from marrow's team\s*72h 05m/);
+  });
+  test('full podium: 2 · 1 · 3, six names each by share, the MVP first and stamped, you in gold, the crowns', async ({ page }) => {
+    await boot(page);
+    await page.evaluate(() => localStorage.setItem('hb_mu_throne_seen_v1', 'g'));
+    const tb = await open(page, FULL(), 'hof-4-full', 'in');
+    await expect(sec(page)).toHaveText(/9 clears$/i);
+    expect(await tb.locator('.mu-podium-ord').allTextContents()).toEqual(['2', '1', '3']);
+    expect(await tb.locator('.mu-hf-t').allTextContents()).toEqual(['72h05m', '65h12m', '73h30m']);
+    for (const p of ['p1', 'p2', 'p3']) {
+      const n = tb.locator('.mu-podium-col.' + p + ' .mu-podium-n');
+      await expect(n).toHaveCount(6);
+      await expect(n.first().locator('.mu-hf-stamp')).toHaveText('MVP');
+      await expect(tb.locator('.mu-podium-col.' + p + ' .mu-hf-stamp')).toHaveCount(1);
+      const pct = (await n.locator('b').allTextContents()).map((t) => parseInt(t, 10));
+      expect(pct.reduce((a, b) => a + b, 0)).toBe(100);
+      expect(pct).toEqual([...pct].sort((a, b) => b - a));
+    }
+    const you = tb.locator('.mu-podium-n.you');
+    await expect(you).toHaveCount(1);
+    await expect(you).toContainText(/richie/i);
+    expect(await you.locator('em').evaluate((e) => getComputedStyle(e).color)).toBe('rgb(245, 184, 66)');
+    await expect(you.locator('.name-crown')).toHaveCount(1);
+    await expect(tb.locator('.name-crown')).toHaveCount(1);
+    await expect(tb).not.toHaveClass(/is-play/);   // already watched
+    expect(await tb.locator('.mu-hf-from').evaluate((e) => getComputedStyle(e).padding)).toBe('12px 14px 13px');   // the frame's p reset must not flatten it
+    await noFell(page);
+    // nothing spills out of a plinth (the six fit)
+    const over = await tb.locator('.mu-podium-pl').evaluateAll((els) => els.map((e) => e.scrollHeight - e.clientHeight));
+    expect(Math.max(...over)).toBeLessThanOrEqual(0);
+  });
+  test('the six still fit at 375 and 320 wide with long names', async ({ page }) => {
+    const long = crew([['Christopherson_the_2nd', 26], ['Cra3ysexycool', 21], ['Anthony-Edwards', 20], ['Nightfall_Hunter99', 14], ['ABCDEFGHIJKLMNOPQRST', 10], ['Zara', 9]]);
+    for (const w of [375, 320]) {
+      await page.setViewportSize({ width: w, height: 700 });
+      await boot(page);
+      await page.evaluate(() => localStorage.setItem('hb_mu_throne_seen_v1', 'g'));
+      const tb = await open(page, { ...FULL(), hall: [cl('g', 65, 12, 2 * DAY + H, long), cl('m', 72, 5, 9 * DAY, long), cl('b', 73, 30, 5 * DAY, long)] });
+      const over = await tb.locator('.mu-podium-pl').evaluateAll((els) => els.map((e) => e.scrollHeight - e.clientHeight));
+      expect(Math.max(...over)).toBeLessThanOrEqual(0);
+      expect(await tb.evaluate((e) => e.scrollWidth - e.clientWidth)).toBeLessThanOrEqual(0);
+    }
+  });
+  test('throne taken: waits until the podium is on screen, counts down, lands, and plays once', async ({ page }) => {
+    await boot(page);
+    await page.setViewportSize({ width: 390, height: 560 });   // the podium starts below the fold
+    await page.evaluate((f) => { (window as any).Auth.coopRaidsLive = async () => f; }, { ...feed('in'), ...FULL(3 * H) });
+    await page.evaluate(() => (window as any).__muster.open('raids'));
+    const tb = page.locator('[data-pane="raids"] .mu-podium'), time = tb.locator('.mu-podium-col.p1 .mu-hf-t');
+    await expect(tb).toHaveClass(/is-wait/, { timeout: 8_000 });
+    await expect(time).toHaveText('72h05m');   // the old record
+    await page.waitForTimeout(1200);
+    await expect(tb).toHaveClass(/is-wait/);
+    expect(await seen(page)).toBeNull();
+    await tb.evaluate((e) => e.scrollIntoView({ block: 'end' }));
+    await expect(tb).not.toHaveClass(/is-wait/, { timeout: 3_000 });
+    await expect(time).toHaveText('65h12m', { timeout: 5_000 });
+    await expect(tb.locator('.mu-hf-new')).toHaveText('New record');   // under 24 hours old
+    await expect(tb).not.toHaveClass(/is-play/, { timeout: 5_000 });
+    expect(await seen(page)).toBe('g');
+    if (SHOTS) await page.locator('.mu-wrap').screenshot({ path: SHOTS + '/hof-5-taken.png' });
+    await page.locator('.mu-wrap [data-wg-close]').first().click();
+    await page.waitForTimeout(900);
+    await page.evaluate(() => (window as any).__muster.open('raids'));
+    await expect(time).toHaveText('65h12m', { timeout: 8_000 });
+    await page.waitForTimeout(600);
+    await expect(tb).not.toHaveClass(/is-play/);   // once per hunter
+  });
+  test('reduced motion: the new time is there at once', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await boot(page);
+    const tb = await open(page, FULL(3 * H));
+    await expect(tb.locator('.mu-podium-col.p1 .mu-hf-t')).toHaveText('65h12m');
+    await tb.evaluate((e) => e.scrollIntoView({ block: 'end' }));
+    await expect.poll(() => seen(page), { timeout: 6_000 }).toBe('g');
+  });
+  // owner 2026-11-28: "MVP is most contributed by % - flights + steps" — the live teams follow it too (was the most steps)
+  test('a live team MVP and its name go by share of steps and flights', async ({ page }) => {
+    await boot(page);
+    const f = feed('out') as any;
+    f.raids[0].members = f.raids[0].members.map((m: any) => ({ ...m, steps: m.alias === 'Kestrel' ? 60000 : m.alias === 'Oriel' ? 40000 : 0, flights: m.alias === 'Oriel' ? 150 : 0 }));
     await page.evaluate((x) => { (window as any).Auth.coopRaidsLive = async () => x; }, f);
     await page.evaluate(() => (window as any).__muster.open('raids'));
-    const rd = page.locator('[data-pane="raids"]');
-    await expect(rd.locator('.mu-hof-empty')).toHaveText('No clears yet.', { timeout: 8_000 });   // W1326
-    await expect(rd.locator('.mu-hr')).toHaveCount(0);
-    await expect(rd.locator('.mu-fin')).toHaveCount(0);
+    const card = page.locator('[data-pane="raids"] .mu-tc').first();
+    await expect(card.locator('.mu-tn')).toHaveText("oriel's team", { timeout: 8_000 });
+    await card.click();
+    await expect(card.locator('.mu-mem').filter({ has: page.locator('.mu-mt.mvp') })).toContainText(/oriel/i);
+    await expect(card.locator('.mu-mt.mvp')).toHaveCount(1);
+  });
+  test('your team: the hours label sits under its marker inside the box, and the "who left" line has room', async ({ page }) => {
+    await boot(page);
+    for (const w of [390, 320]) {
+      await page.setViewportSize({ width: w, height: 844 });
+      await stubRaids(page, 'in');
+      await page.evaluate(() => (window as any).__muster.open('raids'));
+      const team = page.locator('[data-pane="raids"] .mu-team');
+      await expect(team.locator('.mu-left')).toBeVisible({ timeout: 8_000 });
+      await page.waitForTimeout(1400);
+      const g = await team.evaluate((t) => {
+        const r = (q: string) => t.querySelector(q)!.getBoundingClientRect(), box = r('.mu-bars'), cap = r('.mu-pcap'), mark = r('.mu-pm'), left = r('.mu-left'), span = r('.mu-left span'), tr = t.getBoundingClientRect();
+        return { under: box.bottom - cap.bottom, off: Math.abs((cap.left + cap.right) / 2 - (mark.left + mark.right) / 2), above: span.top - left.top, below: tr.bottom - span.bottom };
+      });
+      expect(g.under).toBeGreaterThanOrEqual(10);
+      expect(g.off).toBeLessThanOrEqual(2);
+      expect(g.above).toBeGreaterThanOrEqual(8);
+      expect(g.below).toBeGreaterThanOrEqual(10);
+      if (SHOTS && w === 390) { await team.evaluate((e) => e.scrollIntoView({ block: 'end' })); await page.waitForTimeout(300); await page.locator('.mu-wrap').screenshot({ path: SHOTS + '/hof-6-spacing.png' }); }
+      await page.locator('.mu-wrap [data-wg-close]').first().click();
+      await page.waitForTimeout(700);
+    }
+  });
+  test('a feed from before the server update still draws (no shares, no floor line)', async ({ page }) => {
+    await boot(page);
+    const old = (m: any[]) => m.map(({ pct, ...x }) => x).reverse();
+    const tb = await open(page, { hall: [{ ms: 65 * H, at: new Date().toISOString(), members: old(A) }, { ms: 72 * H, at: new Date().toISOString(), members: old(Bm) }] });
+    await expect(tb.locator('.mu-podium-col.p1 .mu-podium-n').first()).toContainText(/galilea/i);   // the MVP still leads
+    await expect(tb.locator('.mu-podium-n b')).toHaveCount(0);
+    await expect(tb.locator('.mu-hf-from')).toHaveCount(0);
+    await expect(sec(page)).toHaveText(/2 clears$/i);
   });
 });
 

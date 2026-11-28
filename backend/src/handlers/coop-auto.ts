@@ -118,6 +118,7 @@ import { MERGED_FOR_WEEK } from '../lib/week-board';
 import { getAccoladeWeekStart, priorWeekStart } from '../lib/accolade-week';
 import { ptDayKey, nextDay, prevDay, ptMidnightIso } from '../lib/pact-streak';
 import { notifyUser } from '../lib/apns';
+import { clearShares } from '../lib/raid-share';   // W1354
 import { MEMBERSHIP_OPEN } from '../lib/membership';
 import { readEntitlements } from './iap-entitlements';
 import {
@@ -2267,6 +2268,24 @@ const isoOf = (s: string | null | undefined): string => {
   if (!v) return '';
   return v.includes('T') ? v : v.replace(' ', 'T') + 'Z';   // resolved_at is stored as SQLite UTC text
 };
+// ── W1354 — the podium's rules (Claude Design handoff 14, "Hall of Fame · The Grinning God"; owner 2026-11-28) ──
+/** Raid start to the win, in whole seconds (the rank goes by whole minutes of it). */
+export function clearMs(r: { starts_at: string | null; resolved_at: string | null }): number {
+  const a = Math.floor(Date.parse(isoOf(r.starts_at)) / 1000), b = Math.floor(Date.parse(isoOf(r.resolved_at)) / 1000);
+  return Number.isFinite(a) && Number.isFinite(b) ? Math.max(0, b - a) * 1000 : 0;
+}
+/** Fastest first; on the same minute the earlier clear keeps its place. */
+export function rankClears<T extends { starts_at: string | null; resolved_at: string | null }>(wins: T[]): T[] {
+  const min = (r: T) => Math.floor(clearMs(r) / 60_000), at = (r: T) => Date.parse(isoOf(r.resolved_at)) || 0;
+  return [...wins].sort((x, y) => (min(x) - min(y)) || (at(x) - at(y)));
+}
+/** The record the top clear took: the fastest of the clears before it. Null when the top clear was the first. */
+export function dethronedBy<T extends { starts_at: string | null; resolved_at: string | null }>(ranked: T[]): T | null {
+  const top = ranked[0];
+  if (!top) return null;
+  const at = (r: T) => Date.parse(isoOf(r.resolved_at)) || 0;
+  return ranked.find((r) => r !== top && at(r) < at(top)) ?? null;
+}
 export async function handleRaidsLive(_request: Request, env: Env, session: SessionPayload): Promise<Response> {
   const rl = await env.RL_FRIENDS_READ.limit({ key: session.userId });
   if (!rl.success) return jsonError(429, 'RATE_LIMITED', 'Slow down.');
@@ -2286,14 +2305,18 @@ export async function handleRaidsLive(_request: Request, env: Env, session: Sess
   ).bind(AUTO_RAID_BOSS).all<CoopBossRow>()).results ?? [];
   // W1282 — owner 2026-11-22: "a grinning god raid hall of fame ... instead of how it look currently". The five fastest
   // wins, start to win, under today's goal (an older, smaller goal would not be a fair time), each with its six.
-  const hallRows = (await env.DB.prepare(
+  // W1354 — the podium: every such win is read, so the clears can be counted and the record the top one took can be found.
+  const wins = (await env.DB.prepare(
     `SELECT * FROM coop_boss_instances
       WHERE boss_id = ?1 AND status = 'completed' AND result = 'success' AND resolved_at IS NOT NULL AND starts_at IS NOT NULL
         AND goal_steps >= ?2 AND COALESCE(goal_flights, 0) >= ?3
-      ORDER BY (julianday(resolved_at) - julianday(starts_at)) ASC LIMIT 5`,
+      ORDER BY (julianday(resolved_at) - julianday(starts_at)) ASC LIMIT 500`,
   ).bind(AUTO_RAID_BOSS, cfg.goalSteps, cfg.goalFlights ?? 0).all<CoopBossRow>()).results ?? [];
+  const hallRank = rankClears(wins);
+  const hallRows = hallRank.slice(0, 5);
+  const takenFrom = dethronedBy(hallRank);
   const seenIds = new Set<string>();
-  const rows = [...live, ...done, ...hallRows].filter((r) => (seenIds.has(r.id) ? false : (seenIds.add(r.id), true)));
+  const rows = [...live, ...done, ...hallRows, ...(takenFrom ? [takenFrom] : [])].filter((r) => (seenIds.has(r.id) ? false : (seenIds.add(r.id), true)));
   const ids = rows.map((r) => r.id);
   const parts = new Map<string, { user_id: string; joined_at: string | null }[]>();
   const prog = new Map<string, CoopProgress>();
@@ -2345,6 +2368,11 @@ export async function handleRaidsLive(_request: Request, env: Env, session: Sess
       }),
     };
   });
+  const crewOf = (r: CoopBossRow) => {
+    r.participants = parts.get(r.id) ?? r.participants ?? [];
+    const p = prog.get(r.id) ?? emptyProgress();
+    return clearShares(participantIds(r).map((id) => ({ id, steps: p.steps.get(id) || 0, flights: p.flights.get(id) || 0 })));
+  };
   const finished = done.map((r) => {
     const p = prog.get(r.id) ?? emptyProgress();
     const ids6 = participantIds(r);
@@ -2353,32 +2381,25 @@ export async function handleRaidsLive(_request: Request, env: Env, session: Sess
     const won = r.status === 'completed' && r.result === 'success';
     const at = isoOf(r.resolved_at);
     let mvp: string | null = null;
-    if (won) {
-      let best = -1;
-      for (const u of ids6) { const v = p.steps.get(u) || 0; if (v > best) { best = v; mvp = aliases.get(u) ?? null; } }
-    }
+    if (won) mvp = aliases.get(crewOf(r)[0]?.id ?? '') ?? null;   // W1354 — the top share
     const pct = Math.round(((Math.min(1, r.goal_steps ? s / r.goal_steps : 1) + Math.min(1, r.goal_flights ? f / r.goal_flights : 1)) / 2) * 100);
     const hours = won ? Math.max(1, Math.round((Date.parse(at) - Date.parse(r.starts_at || '')) / 3_600_000)) : null;
     return { won, hours, mvp, pct: won ? 100 : pct, at };
   });
-  const hall = hallRows.map((r) => {
-    r.participants = parts.get(r.id) ?? r.participants ?? [];
-    const p = prog.get(r.id) ?? emptyProgress();
-    const ids6 = participantIds(r);
-    let mvp = '', best = -1;
-    for (const u of ids6) { const v = p.steps.get(u) || 0; if (v > best) { best = v; mvp = u; } }
-    const at = isoOf(r.resolved_at);
-    return {
-      ms: Math.max(0, Date.parse(at) - Date.parse(r.starts_at || '')),
-      at,
-      members: ids6.map((u) => ({
-        alias: aliases.get(u) ?? 'Hunter',
-        rank: String(ranks.get(u) || 'E').charAt(0).toUpperCase(),
-        ...(u === mvp ? { mvp: true } : {}),
-        ...(u === session.userId ? { me: true } : {}),
-      })),
-    };
-  });
+  const hall = hallRows.map((r) => ({
+    id: r.id,   // W1354 — which record the phone has already shown
+    ms: clearMs(r),
+    at: isoOf(r.resolved_at),
+    members: crewOf(r).map((m, i) => ({   // W1354 — by share of the clear; the top share is the MVP
+      alias: aliases.get(m.id) ?? 'Hunter',
+      rank: String(ranks.get(m.id) || 'E').charAt(0).toUpperCase(),
+      pct: m.pct,
+      ...(i === 0 ? { mvp: true } : {}),
+      ...(m.id === session.userId ? { me: true } : {}),
+    })),
+  }));
+  const takenMvp = takenFrom ? crewOf(takenFrom)[0] : undefined;
+  const throne = takenFrom && takenMvp ? { alias: aliases.get(takenMvp.id) ?? 'Hunter', ms: clearMs(takenFrom) } : null;
   // the viewer's draw: real opens over the last 7 Pacific days, oldest first
   const since = activeWindowStart(today);
   const mine = (await env.DB.prepare('SELECT day_pt, opens FROM app_open_counts WHERE user_id = ?1 AND day_pt >= ?2 AND opens > 0')
@@ -2397,6 +2418,8 @@ export async function handleRaidsLive(_request: Request, env: Env, session: Sess
     raids,
     finished,
     hall,   // W1282
+    hall_clears: hallRank.length,   // W1354
+    throne,   // W1354 — the team the record was taken from; null when the first clear still holds it
     draw: { opens, need: AUTO_RAID_MIN_OPENS, days, in_raid: raids.some((r) => r.mine) },
   });
 }

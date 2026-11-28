@@ -160,7 +160,7 @@
   const APP_VERSION = '3.0.34';   // W1343 — 3.0.33 SUBMITTED for review 2026-11-27 ~3:12 AM PST from build 694 (3.0.33-w1342: the half-each duo bosses, set bonuses, the 3.0.32 news), so 3.0.34 opened early (an approval refuses an upload under the approved number), carrying W1343 (the onboarding without its kicker lines; the Apple Health line says only daily totals leave the phone). [history] W1340 — 3.0.32 goes to review from build 692 (3.0.32-w1337, VALID 2026-11-26 10:28 PM PST), so 3.0.33 opened early, as W1205 and W1233 did (an approval refuses an upload under the approved number), carrying W1338 (the Shadow Army in rank order) and W1340 (the four half-each duo bosses). [history] W1324 — 3.0.31 APPROVED 2026-11-25 (submitted 10:36 PM PST from build 690 = 3.0.31-w1323: the cleaner hunter card, five new pins, title colors and Master/Grandmaster, XP past level 20, the organized Hunter Activity, the Worldgate bar locks), so 3.0.32 opened at approval. 3.0.30 and 3.0.31 shipped without an in-app What's New sheet (the newest is 3.0.29): 3.0.32's sheet should carry their news, as W1237 did. [history] W1310 — 3.0.30 RELEASED 2026-11-24 (build 683, W1305: hunters on 3.0.30-w1305 from 1:45 PM PST; Apple refused build 685 under 3.0.30: "The train version '3.0.30' is closed for new build submissions"), so 3.0.31 opened carrying W1306 (the friend feed returns every event of the last 24 hours), W1307 (every repeat rare, ultra-rare and mythic drop reaches Hunter Activity; a sold rare names its souls) and W1308/W1309 (the cleaned-up hunter card, its frame invisible). [history] W1292 — 3.0.29 APPROVED 2026-11-23 (build 674, submitted 2026-11-22 6:25 PM PST; Apple: "eligible for distribution"), so 3.0.30 opened before build 678 went up, carrying W1285-W1287 (What's New 3.0.29 rewritten, the 200K/300K pins, a drop past its cap sells for souls), W1288/W1289 (the Violet Queen), W1290 (each strike says what it hit with) and W1291 (Friends tab badges, rank-coloured strike circles, coloured strike parts). [history] W1270 — 3.0.28 APPROVED by 2026-11-21 7:06 PM PST (build 667; Apple refused build 670 under 3.0.28: "The train version '3.0.28' is closed for new build submissions"), so 3.0.29 opened carrying W1259 (the 200K pin), W1263 (waiting raid teams), W1264-W1266 (the 300K badge), W1267 (no twin hunts) and W1268/W1269 (Auto Hunts). [history] W1246 — 3.0.27 APPROVED by 2026-11-19 12:15 PM PST (Apple refused build 664 under 3.0.27: "train version '3.0.27' is closed"), so 3.0.28 opened carrying W1245 (steps: one device per day, the legitimate one with the most). [history] W1233 — 3.0.26 SUBMITTED for review 2026-11-17 (build 655, tag 3.0.26-w1230), so 3.0.27 opened early, as W1205 did (an approval refuses an upload under the approved number), carrying W1233 (duels: your ultimate, special attack and shadows, and the Echo's own). [history] W1220 — 3.0.25 APPROVED 2026-11-16 9:44 AM PST (submitted 2026-11-15 2:06 PM PST, build 651, tag 3.0.25-w1213), so 3.0.26 opened carrying W1220 (strangers' shadows fold into one feed row), W1221 (your pinned row under a board opens your card), W1222 (the like limit says what it is), W1225 (invites say "You both get 500 souls"), W1226 (a refused audio start is caught, not reported as an error), W1227 (six calorie bosses, E to S, dropping the sleep bosses' relics), W1228 (the S calorie boss drops a mythic at 1%), W1229 (a mythic drop is its own announcement to every hunter; the crown on the card and feed names) and W1230 (ultra-rares stay friends-only: the owner wanted only mythics). [history] W1205 — 3.0.25 opened 2026-11-14 BEFORE 3.0.24 was approved (3.0.24 = build 649, waiting for review since 2026-11-13): an upload under 3.0.24 is refused the moment Apple approves it, so build 650 goes up as 3.0.25 carrying W1202 (every boss in the Kill Log, the Raid group), W1203 (no 150k step cap) and W1204 (hunts named by partner). [history] W1169 — 3.0.23 APPROVED 2026-11-08 (submitted 2026-11-07 5:00 PM PST, LIVE 2:33 PM PST on the 8th; almost certainly build 628 = w1161: pins, the Wardrobe tap fix), so 3.0.24 opened carrying W1162-W1169 (the 3.0.23 store notes, the board update, matched hunt partners, Add as friend, late steps reach the board, The Patient Flame falls by itself, earned ultimates behind their flag). [history] W1134 — 3.0.22 APPROVED 2026-11-06 (submitted 4:53 AM PST from build 617 = w1132: the Shadowborn + the Elite Eight, the Rising redrawn, profile cards name the look, every open counted), so 3.0.23 opened carrying W1134 (the Worldgate counts a hunter's steps only after 2 days in the app that week). [history] W1127 — 3.0.21 LIVE on the App Store 2026-11-05 9:34 AM PST (built from w1126: no memberships, kill stamps without a title, the tier crests, the onboarding's "How did you find the Gate?"), so 3.0.22 opened carrying W1127 (the app-open ping says when it is a real open; the server counts every one per Pacific day). [history] W1124 — 3.0.20 LIVE on the App Store 2026-11-01 12:50 PM PST (built from w1120: final standings Sunday, shadows in the public feed, Shadow Army on Status); 3.0.21 opened carrying W1121 (its What's New, never shown: re-keyed to 3.0.21), W1122 (no memberships), W1124 (kill stamp without a title, inlined tier crests) and W1125 (the onboarding's last screen asks how the hunter found the app; W1126 keeps it in place when the keyboard opens). [history] W1114 — 3.0.19 approved 2026-10-30 (submitted 1:45 AM PST, w1113: shadows 1 in 5, armor upgrades, relic power by boss rank, relic cards three across); 3.0.20 opened with the feed's boss rank chips, no What's New entry yet. W1107 — 3.0.18 approved and LIVE 2026-10-28 8:02 AM PST (submitted 2026-10-27 7:41 PM PST, build 602 = w1106: the four steps trios, the Rising's nine looks, the earned line in the Wardrobe, the richer-backup offer); 3.0.19 opened at approval. [history] W1103 — 3.0.17 approved 2026-10-27 (build 600, submitted 2026-10-26 6:21 PM PST: the automatic friend hunts, the earned looks, the two-tab Wardrobe); 3.0.18 opened at approval, carrying W1102 (the app offers back a richer cloud backup). [history] W1097 — 3.0.16 approved + live 2026-10-26 (build 599, the iOS 27 fix); 3.0.17 opened at approval. Marketing version (single source of truth; prep-local-build.sh feeds this to agvtool new-marketing-version). 3.0.16 = the post-3.0.15 train, opened 2026-10-23 (W1085): 3.0.15 was submitted 2026-10-22 2:55 PM PST from build 595 (w1083: the tally, the preview row, the security pass) and approved the same day, so the train closed under it. It carries W1084 (the tally leads the 3.0.15 What's New) forward. [history] 3.0.15 = the post-3.0.14 train, opened 2026-10-22 (W1080): 3.0.14 was approved and LIVE 2026-10-21 5:08 PM PST from build 591 (w1074) — the first 592 upload was refused ("train closed"), the sixth time an approval closed a train under a build. It carries W1077/W1078 (sign-out ends the session, cloud save checksum + gzip, socket token out of the URL, invite links ask first) forward. [history] 3.0.14 = the post-3.0.13 train, opened 2026-10-21 (W1074): 3.0.13 was approved and went LIVE 2026-10-20 3:50 AM PST from build 587 (w1068), so it carries W1069 (the floor 100 curve), W1070-W1073 (the ten weekly step and sleep bosses and their drops) and the real-screen screenshots and header Apple asked for (App Review 2.3.3) forward. [history] 3.0.11 = the post-3.0.10 train, opened 2026-10-05: Apple's store lookup showed 3.0.10 LIVE (released 11:35 AM PST that day, built from w1024, so it carried W1023 the 9:45 PM finish-strong reminder and nothing after). It carries forward W1025 (Myrmidon King art), W1026 (one request for every co-op hunt) and W1027 (steps 'today' = the device's day), all pushed under the 3.0.10 tag after that build was cut. [history] 3.0.10 = the post-3.0.9 train, opened 2026-10-04 when the owner passed on Apple's approval of 3.0.9 (submitted 2026-10-02 12:41 PM PST, approved 2026-10-03; carried W1002–W1022: weekly to-do planner, to-dos first in the briefing, the Monday recap, times-a-week vows, the interactive Status tab, the Jump Manual program, the flights-hunt result fix). It carries W1023 (the 9:45 PM finish-strong reminder) forward. First TWO-DIGIT patch: every version compare in the app is numeric (_updVersionNewer, the What's New compare), never a string compare. [history] 3.0.9 = the post-3.0.8 train, opened 2026-09-25 the moment Apple approved 3.0.8 (submitted 4:57 PM PST, approved the same evening; carried W989–W1001: Items overhaul, Resolved + mod view counts, the sectioned Habits tab + to-dos v2, topic edit). [history] 3.0.8 = the post-3.0.7 train, opened 2026-09-24 the moment Apple approved 3.0.7 (build 543, submitted 1:15 AM PST, approved same day; the Worldgate In-App Event was approved in the same hour). Carries forward: the three description corrections (Ranked PvP / Streak Shields / five-hunter raid = Premium) go out WITH this version, since a description only changes with a new version. [history] 3.0.7 carried W968–W987 (vows yours + glory verified, morning briefing v2, hunt results, Worldgate MVPs + weekly line + strike freeze, Community Updates + briefing line, mod preview rows, awakened:// scheme). [history] 3.0.7 = the post-3.0.6 train, opened 2026-09-20 the moment Apple approved 3.0.6 (submitted 3:14 AM PST that day, approved same day) — an approval CLOSES a train, and uploading under the approved number is refused (CFBundleShortVersionString must exceed it). This has now bitten FOUR times; the bump is done at approval, not at upload. [history] 3.0.6 carried W960–W967 (Manage Vows fix, rank-bar hairline, Worldgate kill ceremony, division-up celebration, owner preview row, 3.0.6 release notes). [history] 3.0.4 = the post-3.0.3 train, opened 2026-09-11 because Apple approved 3.0.3 (live 2026-09-09) and an approval closes a train — carries W935 (weekly-board upload fix + Apple Health asked on every onboarding path). [history] 3.0.3 = the post-3.0.2 train, opened 2026-09-07 the morning after Apple approved 3.0.2 (submitted 2026-09-06 4:41 PM PT; approval closes a train — twice-bitten lesson) — carries W917-W919b (Ledger view, Streak Shields deleted, handoff 29) forward under the new number. [history] 3.0.2 = the post-release train, opened 2026-09-04 because Apple closes a train on approval (build 493 under 3.0.1 was refused: CFBundleShortVersionString must exceed the approved 3.0.1) — carries W903 (boss-sheet hotfix) + W905 (Status is the hunter profile again). 3.0.1 "MAKE IT LAND" = the repair release (W882-W890): Wave-2 progression joins cloud sync, the activation funnel is instrumented end to end, silent Wave-2 server failures leave breadcrumbs, the altar routes to a same-day first kill, the Double Dungeon stops reporting false failures and yields when the stair is unavailable, the beat What's New used to eat is chained, and every banked free engage is visible before the tap. 3.0.0 = v3 Train V1 "Ask at the Peak" (W847 review escalation ladder + W848 haptics resurrection + capstone ceremonies) FOLDED TOGETHER WITH the never-built-separately 2.5.1 (Trains 3-5 client bits: W839 funnel emitters, W840 shield notification, W843 invite links, W845 THE HUNGER client, W846 SIWA "null"-sub fix) — 2.5.1 was never uploaded, so its content ships under the v3 banner. [history] 2.5.1 opened with Train 3 "Reach Out, Measure Everything" (W834–W839: build+funnel reporting, Monday-push version gate + 600/wk ceiling, win-back push, pact-flame-at-risk push, hunt-lost push — backend already live; client = build tag on the app-open ping + funnel emitters). [history] 2.5.0 = Trains 1+2 (W820–W833), TestFlight builds 482–485, Health-blackout saga epilogues (W829–W833) — submit build 485 for App Store review. 2.4.8 SUBMITTED 2026-08-20 build 481 (W815–W819 auth saga). 2.4.9 was never uploaded — Train 1 "Honest Rails" (W820 release-gated Monday push + retirement defusal; W821 entitlement hardening, guest telemetry, quarantine recovery, PT weekly reset, relic precache, honest LB errors) folds into 2.5.0 with Train 2 "Say What's True" (W822+ legibility sweep: honest rankings hub + floor row, All-Streaks re-host, What's New unfrozen). [history] 2.4.7 APPROVED ~2026-08-14 while owner traveled (carried W805–W814: vitals row, sleep accuracy, commitment pacts, iOS 15 floor) → 2.4.8 opened with W815 session refresh (the 90-day JWT cliff fix). [history] 2.4.6 APPROVED 2026-07-30 (carried W789–W804) → 2.4.7 opened with W805 pact-flame roster chips + W806 sims-off (real-hunter boards). [history] 2.4.5 APPROVED + RELEASED (train closed by Apple 2026-07-28, upload 90186); 2.4.6 carried W789–W795 (Pacts raid sort, guest-mode toasts, version-checked Monday banner, raid start time, Hunt History breakdowns + MVP carry bonus, ranked-PvP seal) + W796–W804 (System Notice modal, crunch sync, crunch push, anti-cheat, dual-metric damage, emotes, live solo resolve, market squeeze). [history] (2.4.4 approved + eligible for distribution 2026-07-21). 2.4.5 carries W739 security-day fixes, W740 auth hardening (session-invalidate-on-delete + SIWA nonce), W741 GEAR POWER now reflects relic upgrades + set bonuses, W742 tappable "How Gear Power works" breakdown. Prior 2.4.4 carried: W656 Founder Marker, W664–W667 Pact Flames (co-op daily-streak hub + Guild-roster reskin) + W665 server-authoritative pacts, W661 First-Awakened buff/floor determinism, W662 cleared-boss fade + push, W663 co-op UX fixes, W659/660 perf sweep. [history] 2.4.1 approved; 2.4.3 carried W527–W560 (Forged Plate, ranger evasion + Bulwark, F100 Ascension finale, TIME TO SUMMIT, Accept-All, new icon/splash)
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '3.0.34-w1353';   // W1353 Hunter Activity labels count what happened (W1352 grouped by kind, W1351 S+ is S pink)
+  const APP_BUILD_TAG = '3.0.34-w1355';   // W1355 yesterday's stats on the morning screen (W1354 Hall of Fame podium, a raid's MVP by share)
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -8463,7 +8463,7 @@
   // 15,000-step Kill Wall rule and the running MVP badges (W977). Names only on the Raids tab: never a time.
   const MU_TAB_KEY = 'hb_muster_tab', MU_RAIDS_KEY = 'hb_muster_raids_v1';
   let _muTab = 'wg', _muRaids = null, _muRaidsErr = false, _muRaidsBusy = false, _muSeen = {}, _muPos = {}, _muInfo = false, _muOpenTeam = null;
-  let _muOpenHof = null;   // W1282 — the open Hall of Fame row (its index)
+  const MU_THRONE_KEY = 'hb_mu_throne_seen_v1';   // W1354 — the record whose "throne taken" this hunter has watched
   const _MU_RC = { S: '#e879f9', A: '#ef4444', B: '#fbbf24', C: '#34d399', D: '#22d3ee', E: '#8b5cf6' };   // W1291 — the same rank colours as the leaderboard ring (_LB_RANK_COLORS)
   const _muSv = function (w, h, vb, inner) { return '<svg width="' + w + '" height="' + h + '" viewBox="' + vb + '" fill="none" aria-hidden="true">' + inner + '</svg>'; };
   const _MU_ST = 'stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"';
@@ -8474,6 +8474,7 @@
     feet: _muSv(11, 12, '0 0 14 16', '<path d="M4 1.5c1.5 0 2.2 1.5 2.2 3.3S5.4 8 4 8 1.8 6.6 1.8 4.8 2.5 1.5 4 1.5zM2.4 9.8h3.2v1.6a1.6 1.6 0 0 1-3.2 0zM10 4.5c1.5 0 2.2 1.5 2.2 3.3S11.4 11 10 11 7.8 9.6 7.8 7.8 8.5 4.5 10 4.5zM8.4 12.8h3.2v1.6a1.6 1.6 0 0 1-3.2 0z" ' + _MU_ST + ' stroke-width="1.3"/>'),
     stairs: _muSv(11, 11, '0 0 14 14', '<path d="M1.5 12.5h3v-3h3v-3h3v-3h2" ' + _MU_ST + ' stroke-width="1.5"/>'),
     crown: _muSv(10, 9, '0 0 14 12', '<path d="M1.5 10.5h11l.8-7-3.6 2.8L7 1.5 4.3 6.3.7 3.5z" ' + _MU_ST + ' stroke-width="1.3"/>'),
+    crownFull: _muSv(14, 12, '0 0 14 12', '<path d="M1.5 10.5h11l.8-7-3.6 2.8L7 1.5 4.3 6.3.7 3.5z" fill="currentColor" ' + _MU_ST + ' stroke-width="1"/>'),   // W1354
     swap: _muSv(11, 11, '0 0 14 14', '<path d="M2 4.5h9l-2.2-2.2M12 9.5H3l2.2 2.2" ' + _MU_ST + ' stroke-width="1.5"/>'),
     check: _muSv(9, 9, '0 0 14 14', '<path d="M2 7.5l3.2 3.2L12 3.5" ' + _MU_ST + ' stroke-width="2.2"/>'),
     chev: _muSv(10, 10, '0 0 12 12', '<path d="M2.5 4.5L6 8l3.5-3.5" ' + _MU_ST + ' stroke-width="1.6"/>'),
@@ -8692,8 +8693,12 @@
     const gS = Number(feed.goal_steps) || 200000, gF = Number(feed.goal_flights) || 200, win = (Number(feed.window_hours) || 80) * 3600000, now = Date.now();
     return (Array.isArray(feed.raids) ? feed.raids : []).map(function (r) {
       const m = Array.isArray(r.members) ? r.members : [];
+      // W1354 — owner 2026-11-28: "MVP is most contributed by % - flights + steps". The same score as the hunt screen's crown and
+      // the MVP's odds (_coopDamageScores): share of each measure, a measure weighing what it has filled of its goal.
+      const sumS = m.reduce(function (a, x) { return a + (Number(x.steps) || 0); }, 0), sumF = m.reduce(function (a, x) { return a + (Number(x.flights) || 0); }, 0);
+      const wS = Math.min(sumS, gS) / gS, wF = Math.min(sumF, gF) / gF;
       let li = -1, best = 0;
-      m.forEach(function (x, i) { if ((Number(x.steps) || 0) > best) { best = Number(x.steps) || 0; li = i; } });
+      m.forEach(function (x, i) { const v = (sumS ? (Number(x.steps) || 0) / sumS * wS : 0) + (sumF ? (Number(x.flights) || 0) / sumF * wF : 0); if (v > best) { best = v; li = i; } });
       const s = m.reduce(function (a, x) { return a + (Number(x.steps) || 0); }, 0) + (Number(r.banked_steps) || 0);
       const f = m.reduce(function (a, x) { return a + (Number(x.flights) || 0); }, 0) + (Number(r.banked_flights) || 0);
       const st = Date.parse(r.starts_at || ''), en = Date.parse(r.ends_at || '');
@@ -8731,7 +8736,7 @@
       (t.wait ? '<div class="mu-tl is-wait"><b>Waiting</b><span>Clock stopped · ' + t.left + 'h left</span></div></div>' +
         '<p class="mu-wait">Needs more hunters.</p>'
         : '<div class="mu-tl"><b>' + t.left + 'h left</b><span>Ends ' + esc(_muWhen(t.ends)) + '</span></div></div>') +
-      '<div class="mu-bars" style="--p:' + (t.p * 100).toFixed(2) + '%">' + _muPace('steps', t.s, t.gS, t.p, 300) + _muPace('flights', t.f, t.gF, t.p, 360) + '<span class="mu-pcap">' + t.hIn + ' / ' + t.hAll + 'h</span></div>' +
+      '<div class="mu-bars" style="--p:' + (t.p * 100).toFixed(2) + '%">' + _muPace('steps', t.s, t.gS, t.p, 300) + _muPace('flights', t.f, t.gF, t.p, 360) + '<div class="mu-pcw"><span class="mu-pcap">' + t.hIn + ' / ' + t.hAll + 'h</span></div></div>' +
       _MU_MHEAD + '<div class="mu-ml">' + t.m.map(function (x, i) { return _muMember(x, i === t.li, 420 + i * 40); }).join('') + '</div>' + _muLeft(t, 1) + '</section>';
   }
   function _muMark(x, mvp) {
@@ -8752,6 +8757,78 @@
       '<div class="mu-days">' + days.map(function (on, i) { return '<i class="' + (on ? 'on' : '') + (i === days.length - 1 ? ' today' : '') + '"></i>'; }).join('') + lab.map(function (c) { return '<s>' + c + '</s>'; }).join('') + '</div></div>' +
       '<p class="mu-dc">' + (opens >= need ? 'You\'re in the next draw.' : need + ' opens in 7 days gets you drawn.') + '</p></section>';
   }
+  // W1354 — the Hall of Fame podium (Claude Design handoff 14, "Hall of Fame · The Grinning God"; owner 2026-11-28): the three
+  // fastest clears on plinths, in place of W1282's "Fastest clears" rows. The server ranks (minutes, then the earlier clear),
+  // orders each six by share of the clear and names the team the record was taken from (feed.throne). "New record" for 24h,
+  // then "Held N days". Throne taken plays once per hunter, the first time the podium is on screen after a record changes.
+  function _muHofT(min, cls, d) {
+    return '<span class="mu-hf-t' + (cls ? ' ' + cls : '') + '"' + (d != null ? ' style="--d:' + d + 'ms"' : '') + '><b>' + Math.floor(min / 60) + '</b><i>h</i><b>' + String(min % 60).padStart(2, '0') + '</b><i>m</i></span>';
+  }
+  function _muHofTx(min) { return Math.floor(min / 60) + 'h ' + String(min % 60).padStart(2, '0') + 'm'; }
+  function _muHofMin(c) { return Math.floor(Math.max(0, Number(c && c.ms) || 0) / 60000); }
+  function _muHofTeam(alias) { return esc((_dn(alias) || 'Hunter') + "'s team"); }
+  function _muHallHtml(feed, fd) {
+    const L = feed.hall.slice(0, 3), n = Math.max(L.length, Number(feed.hall_clears) || feed.hall.length), empty = !L.length;
+    const thr = (feed.throne && feed.throne.alias) ? feed.throne : null, D = { 1: 840, 2: 560, 3: 300 };
+    const mvpOf = function (c) { const m = Array.isArray(c.members) ? c.members : []; return m.find(function (x) { return x.mvp; }) || m[0] || {}; };
+    const col = function (p) {
+      const c = L[p - 1], d = D[p];
+      if (!c) return '<div class="mu-podium-col p' + p + ' is-un"><div class="mu-podium-top"><span class="mu-hf-t mu-podium-dash"><b>—</b></span>' + (empty ? '' : '<span class="mu-podium-tn">Unclaimed</span>') + '</div><div class="mu-podium-pl"><span class="mu-podium-ord">' + p + '</span></div></div>';
+      const top = mvpOf(c), crew = [top].concat((Array.isArray(c.members) ? c.members : []).filter(function (x) { return x !== top; }));
+      const age = Date.now() - Date.parse(c.at || ''), days = Math.floor(age / 86400000);
+      const state = p !== 1 ? '' : (days < 1 ? '<span class="mu-hf-new mu-an-s" style="--d:2260ms">New record</span>' : '<span class="mu-podium-held">Held ' + days + (days === 1 ? ' day' : ' days') + '</span>');
+      const names = crew.map(function (m, i) {
+        return '<div class="mu-podium-n' + (i ? '' : ' mvp') + (m.me ? ' you' : '') + '"><span><em>' + esc(_dn(m.alias)) + '</em>' + _crownFor(m.alias) + '</span>' + (i ? '' : '<span class="mu-hf-stamp">MVP</span>') +
+          (Number.isFinite(m.pct) ? '<b>' + (m.pct | 0) + '%</b>' : '') + '</div>';
+      }).join('');
+      return '<div class="mu-podium-col p' + p + '" role="group" aria-label="' + esc(_muOrd(p) + ', ' + _muHofTx(_muHofMin(c)) + ', ' + (_dn(top.alias) || 'Hunter') + "'s team") + '"><div class="mu-podium-top mu-an-f" style="--d:' + (d + 440) + 'ms">' +
+          (p === 1 ? '<span class="mu-podium-crown">' + _MU_IC.crownFull + '</span>' : '') + _muHofT(_muHofMin(c), p === 1 ? 'mu-an-land' : '', 2200) + '<span class="mu-podium-tn">' + _muHofTeam(top.alias) + '</span>' + state + '</div>' +
+        '<div class="mu-podium-pl mu-an-up' + (p === 1 ? ' mu-an-sheen' : '') + '" style="--d:' + d + 'ms;--d2:' + (d + 480) + 'ms"><span class="mu-podium-ord">' + p + '</span>' +
+          '<div class="mu-podium-names mu-an-f" style="--d:' + (d + 520) + 'ms">' + names + '</div></div></div>';
+    };
+    const head = empty ? '<div class="mu-podium-msg"><p class="mu-podium-eye">' + _MU_IC.crownFull + 'The Throne</p><p class="mu-podium-unc">Unclaimed</p></div>' : '';
+    const hrs = (Number(feed.window_hours) || 80) | 0;
+    const floor = empty ? '<p class="mu-hf-from is-copy">No team has cleared the Grinning God. The fastest clear inside ' + hrs + ' hours takes the throne.</p>'
+      : thr ? '<p class="mu-hf-from mu-an" style="--d:2450ms">' + _MU_IC.swap + '<span>Took the throne from <b>' + _muHofTeam(thr.alias) + '</b></span><s class="mu-hf-was" style="--d:2700ms">' + _muHofTx(_muHofMin(thr)) + '</s></p>'
+      : (feed.throne === undefined && n > 1) ? ''   // a feed from before W1354 does not say whose record it was
+      : '<p class="mu-hf-from is-first">' + _MU_IC.crownFull + '<span>First to clear it. Beat <b>' + _muHofTx(_muHofMin(L[0])) + '</b> to take the throne.</span></p>';
+    return '<p class="mu-sec mu-hf-sec mu-e" style="--d:' + fd + 'ms"><span>Hall of Fame</span><i></i><em>' + (empty ? 'No clears yet' : n === 1 ? '1 clear' : _wgFmt(n) + ' clears') + '</em></p>' +
+      '<section class="mu-podium mu-e' + (empty ? ' is-empty' : '') + '" style="--d:' + (fd + 60) + 'ms"' +
+        (thr && L[0] && L[0].id ? ' data-mu-throne="' + esc(L[0].id) + '" data-from="' + _muHofMin(thr) + '" data-to="' + _muHofMin(L[0]) + '"' : '') + '>' +
+        '<div class="mu-podium-art mu-an-art" style="--d:80ms"></div><div class="mu-podium-in">' + head + '<div class="mu-podium-pod">' + [2, 1, 3].map(col).join('') + '</div></div>' + floor + '</section>';
+  }
+  function _muThroneArm(pane) {   // holds the opening frame until the podium is on screen, then plays once
+    const tb = pane.querySelector('[data-mu-throne]'); if (!tb) return;
+    const id = tb.getAttribute('data-mu-throne');
+    let seen = null; try { seen = localStorage.getItem(MU_THRONE_KEY); } catch (_) { return; }
+    if (seen === id) return;
+    const from = Number(tb.getAttribute('data-from')) || 0, to = Number(tb.getAttribute('data-to')) || 0, rm = _muRm();
+    const tm = tb.querySelector('.mu-podium-col.p1 .mu-hf-t');
+    const put = function (v) { const b = tm ? tm.querySelectorAll('b') : []; if (b.length === 2) { b[0].textContent = Math.floor(v / 60); b[1].textContent = String(v % 60).padStart(2, '0'); } };
+    tb.classList.add('is-play', 'is-wait');
+    if (tm && !rm) { tm.classList.add('is-count'); put(from); }
+    let gone = false;
+    const go = function () {
+      if (gone) return; gone = true;
+      tb.classList.remove('is-wait');
+      setTimeout(function () { if (!tb.isConnected) return; try { localStorage.setItem(MU_THRONE_KEY, id); } catch (_) {} tb.classList.remove('is-play'); }, rm ? 3000 : 3300);   // a repaint before the end plays it again
+      if (!tm || rm) return;
+      const t0 = performance.now() + 1300;
+      const tick = function (t) {
+        if (!tb.isConnected) return;
+        const k = Math.min(1, Math.max(0, (t - t0) / 900));
+        put(Math.round(from + (to - from) * (k >= 1 ? 1 : 1 - Math.pow(1 - k, 3))));
+        if (k < 1) requestAnimationFrame(tick); else tm.classList.remove('is-count');
+      };
+      requestAnimationFrame(tick);
+    };
+    if (typeof IntersectionObserver !== 'function') { go(); return; }
+    const io = new IntersectionObserver(function (es) {
+      if (!tb.isConnected) { io.disconnect(); return; }
+      if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); go(); }
+    }, { threshold: 0.45 });
+    io.observe(tb);
+  }
   function _muRaidsHtml(feed) {
     const live = feed ? _muTeams(feed) : [], n = live.length, mine = live.find(function (t) { return t.mine; });
     const goal = feed ? feed : { goal_steps: 200000, goal_flights: 200, window_hours: 80 };
@@ -8770,30 +8847,7 @@
     } else {
       h += '<section class="mu-quiet mu-e" style="--d:200ms"><div class="mu-six">' + '<i></i>'.repeat(6) + '</div><p>Next raid forms at 6 free hunters.</p></section>';
     }
-    // W1282 — owner 2026-11-22: "a grinning god raid hall of fame here just like this instead of how it look currently".
-    // The five fastest wins (the server's hall), a row each: place, time, day; tap for the six, the MVP marked.
-    if (Array.isArray(feed.hall)) {
-      const fd = n ? 1000 : 440;
-      h += sec('Fastest clears', fd);
-      if (!feed.hall.length) {
-        h += '<p class="mu-hof-empty mu-e" style="--d:' + fd + 'ms">No clears yet.</p>';
-      } else {
-        h += '<div class="mu-hof mu-e" style="--d:' + fd + 'ms">' + feed.hall.map(function (c, i) {
-          const ms = Math.max(0, Number(c.ms) || 0), hh = Math.floor(ms / 3600000), mm = Math.floor(ms / 60000) % 60, open = _muOpenHof === i;
-          let day = '';
-          try { day = new Date(Date.parse(c.at || '')).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }).replace(',', ''); } catch (_) {}
-          const mem = (Array.isArray(c.members) ? c.members : []).map(function (m) {
-            return '<span class="mu-hn' + (m.me ? ' is-me' : '') + '"><i class="mu-mk" style="--rc:' + _MU_RC[_muRank(m.rank)] + '">' + esc(_wgInitial(m.alias)) + '</i>' +
-              '<span class="mu-hna">' + esc(_dn(m.alias)) + '</span>' + _crownFor(m.alias) + (m.mvp ? '<em class="mu-hmvp">' + _MU_IC.crown + 'MVP</em>' : '') + '</span>';
-          }).join('');
-          return '<div class="mu-hr' + (open ? ' is-open' : '') + (i === 0 ? ' p1' : '') + '" data-mu-hof="' + i + '" role="button" tabindex="0" aria-expanded="' + open + '" aria-label="' + esc((i + 1) + '. ' + hh + ' hours ' + mm + ' minutes, ' + day) + '">' +
-            '<div class="mu-hh"><span class="mu-hp r' + (i + 1) + '">' + (i + 1) + '</span><span class="mu-ht"><b>' + hh + '</b><i>h</i><b>' + String(mm).padStart(2, '0') + '</b><i>m</i></span>' +
-            '<span class="mu-hd">' + esc(day) + '</span><span class="mu-hc">' + _MU_IC.chev + '</span></div>' +
-            '<div class="mu-hbody"><div><div class="mu-hm">' + mem + '</div></div></div></div>';
-        }).join('') + '</div>';
-      }
-      return h;
-    }
+    if (Array.isArray(feed.hall)) return h + _muHallHtml(feed, n ? 1000 : 440);   // W1354 — the podium (was W1282's rows)
     const fin = Array.isArray(feed.finished) ? feed.finished : [];
     if (fin.length) {
       const fd = n ? 1000 : 440;
@@ -8832,6 +8886,7 @@
     pane.classList.toggle('mu-held', !first);
     pane.innerHTML = html;
     if (first) { _muSeen[tab] = 1; _muCounts(pane); }
+    if (tab === 'raids') { try { _muThroneArm(pane); } catch (_) {} }   // W1354
   }
   function _muPaintTabs() { const el = _wgSheet; if (!el) return; const t = el.querySelector('[data-mu-tabs]'); if (t) t.innerHTML = _muTabsHtml(); }
   function _wgSheetPaint() {   // the Worldgate cache changed (sync, strike): repaint the Worldgate tab and the tab labels
@@ -8881,7 +8936,7 @@
     if (tab !== 'wg' && tab !== 'raids') tab = 'wg';
     if (_wgSheet) { _muGo(tab); _wgSheetPaint(); return; }
     if (!c && tab === 'wg') { _wgToast('The gate is still loading — try again in a moment.'); return; }
-    _muTab = tab; _muSeen = {}; _muPos = {}; _muInfo = false; _muOpenTeam = null; _muOpenHof = null;
+    _muTab = tab; _muSeen = {}; _muPos = {}; _muInfo = false; _muOpenTeam = null;
     try { localStorage.setItem(MU_TAB_KEY, tab); } catch (_) {}
     if (!_muRaids) { try { const cached = JSON.parse(localStorage.getItem(MU_RAIDS_KEY) || 'null'); if (cached && cached.data && Date.now() - cached.at < 6 * 3600000) _muRaids = cached.data; } catch (_) {} }
     const el = document.createElement('div');
@@ -8916,13 +8971,6 @@
       const how = _wgSheet && _wgSheet.querySelector('.mu-how');
       if (how) how.classList.toggle('on', _muInfo);
       el.setAttribute('aria-expanded', _muInfo ? 'true' : 'false');
-      return true;
-    }
-    if ((el = t.closest('[data-mu-hof]'))) {   // W1282 — a Hall of Fame row opens into its six
-      const i = Number(el.getAttribute('data-mu-hof')), open = _muOpenHof !== i;
-      _muOpenHof = open ? i : null; _muHap('LIGHT');
-      (_wgSheet ? _wgSheet.querySelectorAll('.mu-hr.is-open') : []).forEach(function (x) { x.classList.remove('is-open'); x.setAttribute('aria-expanded', 'false'); });
-      if (open) { el.classList.add('is-open'); el.setAttribute('aria-expanded', 'true'); }
       return true;
     }
     if ((el = t.closest('[data-mu-team]'))) {
@@ -33198,10 +33246,14 @@
     // W1344 — 3.0.34. 3.0.33 is in review and ships first, so this sheet carries only what is new: floor 101 (the onboarding
     // change is invisible to someone updating).
     '3.0.34': {
-      subtitle: 'Floors 101 and 102, past the summit.',
+      subtitle: 'Two floors past the summit, and yesterday’s stats.',
       items: [
         { emoji: '', title: 'Floor 101', description: "Clear floor 100 and two bosses wait above it, both fighting you at once. Tap one to hit it. When one falls, the other gets stronger. Beat both to earn the title The King." },   // W1344
         { emoji: '', title: 'Floor 102', description: "Above them waits the King Black Dragon. Each of its three heads is its own target, and every attack sets you on fire. Nothing puts that fire out, and it burns hotter for every head still standing. Beat it to earn the title Dragon Slayer, which burns, and Flames: a title colour that sets any title alight." },   // W1348
+        { emoji: '', title: 'Beyond the Summit', description: "Floors past 100 have their own place in the tower. Fight the next one, or rematch one you've beaten." },   // W1350
+        { emoji: '', title: 'Yesterday’s stats', description: "Your morning screen shows yesterday's steps, flights and active calories, and last night's sleep." },   // W1355
+        { emoji: '', title: 'Raid Hall of Fame', description: "The three fastest Grinning God clears stand on a podium. A raid's MVP is whoever did the biggest share of the steps and flights." },   // W1354
+        { emoji: '', title: 'Hunter Activity, sorted', description: "Your own days are grouped by kind, like your friends'." },   // W1352, W1353
         { emoji: '', title: 'Hume Band steps', description: "Steps from the Hume Band now count." },   // owner 2026-11-27 (the step-source allowlist, app.js + both Swift copies)
       ],
     },
@@ -71277,20 +71329,6 @@
     while (n < 3650 && _tbSealsOn(d)) { n++; d = prevDay(d); }
     return n;
   }
-  function _tbYesterday(activeHabits, dayN, vowsToday) {
-    const y = prevDay(today);
-    const sched = activeHabits.filter(function (h) { try { return isHabitScheduledOn(h, y); } catch (_) { return true; } });
-    const ids = new Set(sched.map(function (h) { return h.id; }));
-    const kept = _tbSealsOn(y, ids), total = sched.length;
-    if (!kept) {
-      if (_tbSealsOn(prevDay(y))) return 'The streak rests. It starts again with this seal.';
-      if (dayN != null && dayN <= 2) return 'Your first full day. ' + (vowsToday === 1 ? 'One vow' : _tbWord(vowsToday) + ' vows') + ' to begin.';
-      return 'Yesterday went quiet. The gate is still open.';
-    }
-    if (total > 0 && kept >= total) return 'Yesterday: <b>a perfect day.</b> All ' + total + ' kept.';
-    if (total > 0 && kept / total < 0.25) return 'Yesterday: <b>' + kept + ' of ' + total + '</b> kept. Today is a new count.';
-    return 'Yesterday: <b>' + kept + ' of ' + Math.max(total, kept) + '</b> vows kept.';
-  }
   // ── W1014 · THE MONDAY RECAP (owner 2026-09-29) ──────────────────────────
   // "Simple, instructional, useful — 1-3 sentences, no fluff." The first briefing
   // of a new week (Monday, or the first day after it the hunter opens) leads with
@@ -71440,25 +71478,17 @@
       return _tbRecapInflight;
     } catch (_) { return null; }
   }
-  function _tbWord(n) { return ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'][n] || String(n); }
   function _tbData() {
     const active = (Array.isArray(habits) ? habits.filter(_isActiveHabit) : []);
     const todays = active.filter(isScheduledToday);
     const xp = todays.reduce(function (a, h) { return a + ((DIFFICULTY[h.difficulty] || DIFFICULTY.easy).pts || 0); }, 0);
     const dt = new Date();
     const dayN = (typeof getDaysSinceOrigin === 'function') ? getDaysSinceOrigin() : null;
-    let info = null; try { info = getRankDivisionInfo(totalPoints); } catch (_) {}
     const done = new Set((completions && completions[today]) || []);
     const open = todays.filter(function (h) { return !done.has(h.id); });
     let morning = open.filter(function (h) { try { return getHabitTimeOfDay(h) === 'morning'; } catch (_) { return false; } });
     const chipsFromMorning = morning.length > 0;
     const chipSrc = (chipsFromMorning ? morning : open).slice(0, 3);
-    let world = '';
-    try {
-      const c = (typeof _wgCache === 'function') ? _wgCache() : null;
-      if (c && c.hp && _wgStale(c)) world = 'A new Worldgate rises · <b>' + esc(_wgBossName(_wgThisWeek())) + '</b>';   // W1006 — last week's cache never speaks for this week
-      else if (c && c.hp) world = c.status === 'slain' ? 'The Worldgate has <b>fallen</b> this week' : 'The Worldgate is <b>' + Math.floor(_wgPct(c)) + '%</b> down';
-    } catch (_) {}
     // W1178 — the four tiles (they took the to-do card's place and the update line)
     let pact = { friends: 0, bonds: [] }; try { pact = _tb4Pact(); } catch (e) { _logSwallow('tb:pact', e); }
     let steps = { mode: 'nohealth' }; try { steps = _tb4Steps(); } catch (e) { _logSwallow('tb:steps', e); }
@@ -71468,19 +71498,12 @@
       date: ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'][dt.getDay()] + ' · ' + ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'][dt.getMonth()] + ' ' + dt.getDate(),
       day: dayN != null ? dayN : 1,
       streak: _tbStreak(),
-      yest: _tbYesterday(active, dayN, todays.length),
       vows: todays.length, xp: xp,
-      rank: info ? info.majorRank : 'E',
-      isMax: !!(info && info.isMax),
-      next: info && info.nextDivisionLabel ? info.nextDivisionLabel : '',
       pact: pact, steps: steps, board: board, review: _tb4Thanked() ? 'thanked' : 'rest',
       recap: recap,
-      to: info ? Math.max(0, Math.ceil(Number(info.xpToNextDivision) || 0)) : 0,
-      frac: info ? Math.max(0, Math.min(1, Number(info.divisionProgress) || 0)) : 0,
       chips: chipSrc.map(function (h) { let n = h.name; try { n = habitDisplayParts(h).base || h.name; } catch (_) {} return { id: h.id, name: n }; }),
       chipLabel: chipsFromMorning ? 'First of the morning' : 'First of the day',
       lead: _tbLeadId(),
-      world: world,
     };
   }
 
@@ -71504,7 +71527,6 @@
     try { _hapticTick(k === 'heavy' ? 'HEAVY' : k === 'medium' ? 'MEDIUM' : 'LIGHT'); } catch (_) {}
   }
   const _TB_FLAME = '<svg width="12" height="15" viewBox="0 0 12 15" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><path d="M6 1c.5 2.6 4.5 4.3 4.5 8.1A4.5 4.5 0 0 1 1.5 9.1C1.5 6.6 3.4 5.6 3.8 3.6c1 .9 1.4 2 1.3 3.2C6.4 5.5 6.6 3.4 6 1z"/></svg>';
-  const _TB_GATE = '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#a78bfa" stroke-width="1.3" aria-hidden="true"><path d="M3 18V8a7 7 0 0 1 14 0v10M6.5 18V9a3.5 3.5 0 0 1 7 0v9M1.5 18h17"/><path d="M10 5.5l-.8 2.2 1.4 1.2-.9 2.1" stroke="#f5b842"/></svg>';
   function _tbSealSvg() {
     let rays = '';
     for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; rays += '<line x1="' + (60 + Math.cos(a) * 30).toFixed(1) + '" y1="' + (60 + Math.sin(a) * 30).toFixed(1) + '" x2="' + (60 + Math.cos(a) * 38).toFixed(1) + '" y2="' + (60 + Math.sin(a) * 38).toFixed(1) + '"/>'; }
@@ -71786,18 +71808,49 @@
       } catch (e) { _logSwallow('tb:go', e); }
     }, 0);
   }
+  // W1355 — YESTERDAY'S NUMBERS (owner 2026-11-28: "I want to have the stats of yesterday's numbers: Steps, Flight climbed,
+  // Calories burned, Hours of Sleep - if there is data on this", in the space the Worldgate line had; the rank row and the
+  // "Yesterday: a perfect day" line left to make room). Read from Apple Health on the phone: the whole of yesterday by the
+  // phone's clock, and last night's sleep (the window the sleep hunts use). A number with no data has no cell; none, no panel.
+  let _tbYdayLast = null;
+  function _tbYdayKey() { const t = new Date(_startOfLocalDayMs(Date.now())); t.setDate(t.getDate() - 1); return _localDateKey(t); }
+  async function _tbYday() {
+    if (!_tb4HealthOk()) return null;
+    const end = new Date(_startOfLocalDayMs(Date.now())), start = new Date(end); start.setDate(start.getDate() - 1);
+    const s = start.toISOString(), e = end.toISOString();
+    const ask = async function (fn) { try { return (typeof Health[fn] === 'function') ? await Health[fn](s, e) : null; } catch (_) { return null; } };
+    const night = async function () {
+      try {
+        const r = await Health.getSleepBetween(new Date(end.getTime() - 12 * 3600000).toISOString(), new Date().toISOString());
+        const n = r && r.byDate && r.byDate[_localDateKey(end)];
+        return n ? Number(n.totalAsleepHours) : null;
+      } catch (_) { return null; }
+    };
+    const got = await Promise.all([ask('getStepsBetween'), ask('getFlightsClimbedBetween'), ask('getActiveEnergyBetween'), night()]);
+    const cells = [], n = function (v) { return Math.round(Number(v) || 0); };
+    if (n(got[0]) > 0) cells.push({ k: 'steps', v: n(got[0]) });
+    if (n(got[1]) > 0 || (n(got[0]) > 0 && got[1] === 0)) cells.push({ k: 'flights', v: n(got[1]) });   // a day with steps and no stairs is a real 0
+    if (n(got[2]) > 0) cells.push({ k: 'kcal', v: n(got[2]) });
+    const min = Math.round((Number(got[3]) || 0) * 60);
+    if (min > 0) cells.push({ k: 'sleep', v: min });
+    return cells.length ? { key: _localDateKey(start), at: start.getTime(), cells: cells } : null;
+  }
+  function _tbYdayHtml(y) {
+    const dt = new Date(y.at);
+    const T = { steps: ['Steps', '', _MU_IC.feet], flights: ['Flights', ' climbed', _MU_IC.stairs], kcal: ['<u>Active </u>calories', '', _TB_FLAME], sleep: ['Sleep', '', _MU_IC.moon] };
+    const when = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][dt.getDay()] + ' · ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][dt.getMonth()] + ' ' + dt.getDate();
+    return '<div class="tb-ydh"><span>Yesterday’s stats</span><em>' + when + '</em></div><div class="tb-ydg">' + y.cells.map(function (c) {
+      const val = c.k === 'sleep' ? '<b>' + Math.floor(c.v / 60) + '<i>h</i>' + String(c.v % 60).padStart(2, '0') + '<i>m</i></b>' : '<b data-tb4-count="' + c.v + '" data-cd="120">' + _wgmFmtN(c.v) + '</b>';
+      return '<div class="tb-ydc ' + c.k + '"><span class="tb-ydl">' + T[c.k][2] + '<span>' + T[c.k][0] + '<u>' + T[c.k][1] + '</u></span></span>' + val + '</div>';
+    }).join('') + '</div>';
+  }
   function _tbHtml(d) {
-    const climb = d.isMax
-      ? '<div class="tb-clt tb-mono"><span>Rank ' + esc(d.rank) + '</span><span class="tb-to">The summit of the ranks</span></div><div class="tb-bar"><i data-frac="1"></i></div>'
-      : '<div class="tb-clt tb-mono"><span>Rank ' + esc(d.rank) + '</span><span class="tb-to">' + _wgmFmtN(d.to) + ' XP to ' + esc(d.next) + '</span></div><div class="tb-bar"><i data-frac="' + d.frac + '"></i></div>';
     return '<div class="tb-sheet">' + _TB4_DEFS +
       '<div class="tb-head"><div class="tb-e" style="--d:80ms"><div class="tb-mono tb-date">' + esc(d.date) + '</div><div class="tb-dayn">Day <em>' + d.day + '</em></div></div>' +
       '<div class="tb-streak tb-mono tb-e' + (d.streak ? '' : ' tb-none') + '" style="--d:140ms">' + (d.streak ? _TB_FLAME + d.streak + '-day streak' : 'Streak begins today') + '</div></div>' +
-      // W1178 — the climb sits under the day now (the design); Monday's recap band or yesterday's line follows
-      '<div class="tb-climb tb-e" style="--d:170ms"><div class="tb-hex"><svg viewBox="0 0 44 48" fill="none" aria-hidden="true"><path d="M22 2l18 10v24L22 46 4 36V12z" stroke="#f5b842" stroke-width="1.4" fill="#13132a"></path><path d="M22 7l14 8v18l-14 8-14-8V15z" stroke="rgba(245,184,66,.25)"></path></svg><b>' + esc(d.rank) + '</b></div><div class="tb-cl">' + climb + '</div></div>' +
-      (d.recap ? _tbRecapHtml(d.recap) : '<p class="tb-yest tb-e" style="--d:200ms">' + d.yest + '</p>') +   // W1014 — Monday: last week replaces yesterday
+      (d.recap ? _tbRecapHtml(d.recap) : '') +   // W1014 — Monday's recap band
       _tb4TilesHtml(d) +
-      (d.world ? '<div class="tb-world tb-e" style="--d:840ms">' + _TB_GATE + '<span>' + d.world + '</span></div>' : '') +
+      '<section class="tb-yd" data-tb-yd hidden></section>' +   // W1355 — yesterday's numbers, once Apple Health answers
       '<div class="tb-ritual tb-sealin"><button type="button" class="tb-seal" aria-label="Hold to begin the day">' + _tbSealSvg() + '</button><div class="tb-rl"><span class="tb-mono">Hold to begin</span><span class="tb-done">The day is yours.</span></div></div>' +
       '</div>';
   }
@@ -71831,11 +71884,8 @@
     overlay.classList.remove('hidden'); sheet.classList.remove('hidden');
     const timers = []; let dead = false;
     const at = function (ms, fn) { timers.push(setTimeout(function () { if (!dead) { try { fn(); } catch (_) {} } }, ms)); };
-    const bar = root.querySelector('.tb-bar i'), seal = root.querySelector('.tb-seal');
+    const seal = root.querySelector('.tb-seal');
     void root.offsetWidth; root.classList.add('tb-enter');
-    const frac = Number(bar.getAttribute('data-frac')) || 0;
-    if (RM) bar.style.width = (frac * 100) + '%';
-    else at(400, function () { bar.style.width = (frac * 100) + '%'; });
     at(1750, function () { root.classList.add('tb-breathe'); });
     // W1015 — the words land when DeepSeek answers (or the rules sentence after a short wait)
     if (wkWait) {
@@ -71962,6 +72012,18 @@
       });
     };
     counts(root);
+
+    // W1355 — yesterday's numbers. The last read paints at once; a fresh one (a watch can sync late) repaints only if it changed.
+    const ydBox = root.querySelector('[data-tb-yd]');
+    const ydPaint = function (y) {
+      const html = y ? _tbYdayHtml(y) : '';
+      if (dead || !ydBox || ydBox.getAttribute('data-sig') === html) return;
+      ydBox.setAttribute('data-sig', html); ydBox.innerHTML = html; ydBox.hidden = !html;
+      ydBox.className = 'tb-yd' + (y ? ' n' + y.cells.length : '') + (d.recap ? ' tb-yd--row' : '');
+      counts(ydBox);
+    };
+    if (_tbYdayLast && _tbYdayLast.key === _tbYdayKey()) ydPaint(_tbYdayLast);
+    _tbYday().then(function (y) { if (y) { _tbYdayLast = y; ydPaint(y); } }).catch(function (e) { _logSwallow('tb:yday', e); });
 
     const stop = function () {
       dead = true; _tbLive = null; timers.forEach(clearTimeout); cancelAnimationFrame(raf);
