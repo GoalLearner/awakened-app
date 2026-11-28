@@ -41,6 +41,7 @@ async function boot(page: Page, rows: unknown[], souls: unknown[]) {
   await expect(page.locator('.guildhall-activity-filter.seg')).toHaveAttribute('data-mode', 'hunter');
 }
 const DAY = '#guildhall-activity-body .guildhall-activity-date-group[data-expanded="true"] .guildhall-activity-date-body';
+const HEAD = '#guildhall-activity-body .guildhall-activity-date-group[data-expanded="true"] .guildhall-activity-date-count';
 const labels = (page: Page) => page.locator(DAY + ' .fa-sec span').allTextContents();
 
 // one day of the owner's own kinds (minutes ago, so they all land today)
@@ -63,8 +64,12 @@ test('W1352 — a day of your own activity lists by kind, in the ALL order, each
   await boot(page, ROWS, SOULS);
   await expect(page.locator(DAY + ' .fa-sec')).toHaveCount(7);
   expect(await labels(page)).toEqual(['Shadows', 'Milestones', 'Bosses', 'Drops', 'Souls', 'Health', 'Guild']);
-  const counts = await page.locator(DAY + ' .fa-sec b').allTextContents();
-  expect(counts).toEqual(['1', '1', '1', '2', '1', '1', '1']);   // two wins in a day are one "defeated 2 bosses" row
+  // W1353 — a label counts what happened, as in ALL: two wins in a day are one row ("defeated 2 bosses") but BOSSES 2;
+  // Souls wears no number (its row already reads "2 gains")
+  const heads = await page.locator(DAY + ' .fa-sec').evaluateAll((els) => els.map((el) => [el.querySelector('span')!.textContent, el.querySelector('b') ? el.querySelector('b')!.textContent : null]));
+  expect(heads).toEqual([['Shadows', '1'], ['Milestones', '1'], ['Bosses', '2'], ['Drops', '2'], ['Souls', null], ['Health', '1'], ['Guild', '1']]);
+  await expect(page.locator(DAY + ' .hf-grp--bs .guildhall-boss-group')).toContainText('2 bosses');
+  await expect(page.locator(HEAD)).toHaveText('8 activities');   // 1+1+2+2+1+1, the labels added up (Souls adds none)
   // drops: the ultra-rare leads its group, though the rare one is newer
   const drops = page.locator(DAY + ' .hf-grp--it .guildhall-activity-row');
   await expect(drops.first()).toContainText('Crown of Quiet Hours');
@@ -74,6 +79,27 @@ test('W1352 — a day of your own activity lists by kind, in the ALL order, each
     await page.locator(DAY).scrollIntoViewIfNeeded();
     await page.screenshot({ path: SHOTS + '/hunter-activity.png' });
   }
+});
+
+test('W1353 — a lone win reads BOSSES 1; a big day counts every boss', async ({ page }) => {
+  const drop = { m: 3, type: 'card_drop', payload: { cardName: 'Embergrip Gauntlets', sourceBossName: 'The Twin Maw', rarity: 'rare' } };
+  await boot(page, [drop, { m: 5, type: 'boss_kill', payload: { bossName: 'The Insomniac' } }], []);
+  await expect(page.locator(DAY + ' .fa-sec--bs b')).toHaveText('1');
+  const many = Array.from({ length: 14 }, (_, i) => ({ m: 5 + i / 10, type: 'boss_kill', payload: { bossName: 'The Insomniac' } }));
+  await page.evaluate(([rows]) => {
+    const now = Date.now();
+    localStorage.setItem('hb_guild_activity', JSON.stringify((rows as any[]).map((r) => ({ ...r, ts: now - r.m * 60_000 }))));
+    (window as any).renderGuildActivity();
+  }, [[drop, ...many]]);
+  await expect(page.locator(DAY + ' .fa-sec--bs b')).toHaveText('14');
+  await expect(page.locator(DAY + ' .hf-grp--bs .guildhall-boss-group')).toContainText('14 bosses');
+  await expect(page.locator(HEAD)).toHaveText('15 activities');   // 14 bosses + 1 drop
+});
+
+test('W1353 — a day with only souls still counts its row', async ({ page }) => {
+  await boot(page, [], SOULS);
+  await expect(page.locator(HEAD)).toHaveText('1 activity');
+  await expect(page.locator(DAY + ' .fa-sec')).toHaveCount(0);
 });
 
 test('W1352 — a day with one kind needs no label', async ({ page }) => {
