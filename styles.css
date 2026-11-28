@@ -2243,16 +2243,17 @@ footer {
   box-shadow: 0 0 12px var(--rank-color-shadow, rgba(139,92,246,0.25));
 }
 
+/* W1351 — S+ is S pink (owner: "S and S+ are the same color"); it keeps its pulse */
 .rank-badge.rank-s-plus {
-  background: var(--gold-glow);
-  border-color: var(--gold);
-  color: var(--gold);
-  animation: gold-pulse 2.4s ease-in-out infinite;
+  background: rgba(232,121,249,0.18);
+  border-color: #e879f9;
+  color: #e879f9;
+  animation: splus-pulse 2.4s ease-in-out infinite;
 }
 
-@keyframes gold-pulse {
-  0%, 100% { box-shadow: 0 0 6px 1px rgba(245,158,11,0.4); }
-  50%       { box-shadow: 0 0 14px 4px rgba(245,158,11,0.7); }
+@keyframes splus-pulse {
+  0%, 100% { box-shadow: 0 0 6px 1px rgba(232,121,249,0.4); }
+  50%       { box-shadow: 0 0 14px 4px rgba(232,121,249,0.7); }
 }
 
 .rank-label {
@@ -2827,8 +2828,8 @@ footer {
   box-shadow: 0 0 6px rgba(139,92,246,0.4);
 }
 
-.rank-fill.gold-fill {
-  background: linear-gradient(90deg, #d97706, var(--gold));
+.rank-fill.splus-fill {   /* W1351 — S+ pink */
+  background: linear-gradient(90deg, #c026d3, #e879f9);
 }
 
 /* ── TAB BAR ── */
@@ -5559,12 +5560,13 @@ footer {
 }
 
 .sc-card.sc-splus {
-  animation: sc-gold-glow 2.4s ease-in-out infinite;
+  animation: sc-splus-glow 2.4s ease-in-out infinite;
 }
 
-@keyframes sc-gold-glow {
-  0%, 100% { box-shadow: 0 0 14px 3px rgba(245,158,11,0.2); border-color: rgba(245,158,11,0.5); }
-  50%       { box-shadow: 0 0 28px 8px rgba(245,158,11,0.4); border-color: rgba(245,158,11,0.8); }
+/* W1351 — S+ pink */
+@keyframes sc-splus-glow {
+  0%, 100% { box-shadow: 0 0 14px 3px rgba(232,121,249,0.2); border-color: rgba(232,121,249,0.5); }
+  50%       { box-shadow: 0 0 28px 8px rgba(232,121,249,0.4); border-color: rgba(232,121,249,0.8); }
 }
 
 .sc-row {
@@ -6222,7 +6224,7 @@ footer {
 .rankup-screen.rank-b  { background: radial-gradient(ellipse at 50% 60%, #020b1a 0%, #000 70%); }
 .rankup-screen.rank-a  { background: radial-gradient(ellipse at 50% 60%, #0d0512 0%, #000 70%); }
 .rankup-screen.rank-s  { background: radial-gradient(ellipse at 50% 60%, #140600 0%, #000 70%); }
-.rankup-screen.rank-splus { background: radial-gradient(ellipse at 50% 60%, #1a0e00 0%, #000 70%); }
+.rankup-screen.rank-splus { background: radial-gradient(ellipse at 50% 60%, #1a0620 0%, #000 70%); }   /* W1351 — S+ pink */
 
 .rankup-content {
   position: relative;
@@ -6288,16 +6290,16 @@ footer {
 }
 .rankup-screen.rank-splus .rankup-badge-hero {
   animation: ru-badge-slam 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.5s both,
-             ru-gold-badge-pulse 2s ease-in-out 1.3s infinite;
+             ru-splus-badge-pulse 2s ease-in-out 1.3s infinite;
 }
 @keyframes ru-badge-slam {
   0%   { opacity: 0; transform: scale(0.2) translateY(-24px); }
   55%  { transform: scale(1.18) translateY(0); }
   100% { opacity: 1; transform: scale(1) translateY(0); }
 }
-@keyframes ru-gold-badge-pulse {
-  0%, 100% { box-shadow: 0 0 28px rgba(245,158,11,0.6), 0 0 56px rgba(245,158,11,0.25); }
-  50%       { box-shadow: 0 0 56px rgba(245,158,11,0.9), 0 0 100px rgba(245,158,11,0.45); }
+@keyframes ru-splus-badge-pulse {
+  0%, 100% { box-shadow: 0 0 28px rgba(232,121,249,0.6), 0 0 56px rgba(232,121,249,0.25); }
+  50%       { box-shadow: 0 0 56px rgba(232,121,249,0.9), 0 0 100px rgba(232,121,249,0.45); }
 }
 
 /* Shockwave ring (B rank) */
@@ -6331,8 +6333,8 @@ footer {
 }
 .rankup-screen.rank-splus .rankup-rank-name {
   animation: ru-fade-up 0.45s ease 1.15s both;
-  color: #facc15;   /* W559 — canonical S+ gold */
-  text-shadow: 0 0 30px rgba(250,204,21,0.6);
+  color: #e879f9;   /* W1351 — S+ is S pink */
+  text-shadow: 0 0 30px rgba(232,121,249,0.6);
 }
 
 /* Class unlock */
@@ -6365,7 +6367,7 @@ footer {
 }
 .rankup-screen.rank-splus .rankup-trophy-card {
   animation: ru-fade-up 0.4s ease 1.9s both;
-  border-color: rgba(245,158,11,0.2);
+  border-color: rgba(232,121,249,0.2);
 }
 .rankup-xp-line {
   font-size: 1rem;
@@ -6501,7 +6503,7 @@ footer {
   100% { opacity: 0; transform: translate(calc(-50% + var(--tx,60px)), calc(-50% + var(--ty,60px))) scale(0.25); }
 }
 
-/* Gold rain (S+) */
+/* Rank rain (S+) — pink since W1351 */
 .ru-rain {
   position: absolute;
   pointer-events: none;
@@ -8075,17 +8077,17 @@ footer {
   from { opacity: 0; transform: translateY(8px) scale(0.97); }
   to   { opacity: 1; transform: translateY(0)   scale(1);    }
 }
-/* S+ rank: gold spotlight instead of purple */
+/* S+ rank: pink spotlight (W1351 — S+ is S pink) */
 .sc-card.sc-splus .sc-avatar-row {
   background:
     radial-gradient(ellipse 50% 65% at 50% 70%,
-      rgba(245, 158, 11, 0.22) 0%,
-      rgba(245, 158, 11, 0.08) 45%,
+      rgba(232, 121, 249, 0.22) 0%,
+      rgba(232, 121, 249, 0.08) 45%,
       transparent 80%);
 }
 .sc-card.sc-splus .sc-avatar {
   filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.45))
-          drop-shadow(0 0 14px rgba(245, 158, 11, 0.32));
+          drop-shadow(0 0 14px rgba(232, 121, 249, 0.32));
 }
 
 /* Hero row */
@@ -8163,11 +8165,11 @@ footer {
   50%      { opacity: 0.55; transform: scale(0.97); }
 }
 
-.sc-rank-hero.splus {
-  border-color: var(--gold);
-  background: var(--gold-glow);
-  color: var(--gold);
-  animation: sc-gold-glow 2.4s ease-in-out infinite;
+.sc-rank-hero.splus {   /* W1351 — S+ pink */
+  border-color: #e879f9;
+  background: rgba(232,121,249,0.18);
+  color: #e879f9;
+  animation: sc-splus-glow 2.4s ease-in-out infinite;
 }
 
 .sc-hero-info {
@@ -13157,9 +13159,12 @@ footer {
   --rank-color-bg: rgba(232, 121, 249, 0.18);
   --rank-color-shadow: rgba(232, 121, 249, 0.40);
 }
-/* S+ keeps its existing animated gold treatment via .rank-s-plus —
-   no [data-rank="S+"] override needed. The .rank-s-plus class wins
-   on specificity (two classes vs one attribute selector). */
+/* W1351 — S+ is the S pink everywhere (owner 2026-11-28: "S and S+ are the same color"). */
+[data-rank="S+"] {
+  --rank-color: #e879f9;
+  --rank-color-bg: rgba(232, 121, 249, 0.18);
+  --rank-color-shadow: rgba(232, 121, 249, 0.40);
+}
 
 /* All gate cells are buttons (cursor: pointer, focus ring, hover/
    pressed states). Unlocked cells expand to the dungeon view; locked
@@ -20643,7 +20648,7 @@ body.bro-locked { overflow: hidden; }
   background: radial-gradient(circle at 35% 30%, var(--rank-color-bg, rgba(139,92,246,0.30)) 0%, transparent 65%), #1d1d2e;
 }
 .sc-card--profile .sc-rank-hero.splus,
-.sc-card--profile .sc-rank-hero[data-rank="S+"] { color: #facc15; border: 1.5px solid #facc15; box-shadow: 0 0 18px rgba(250,204,21,0.55), inset 0 0 14px rgba(250,204,21,0.30); background: radial-gradient(circle at 35% 30%, rgba(250,204,21,0.22) 0%, transparent 65%), #1d1d2e; }
+.sc-card--profile .sc-rank-hero[data-rank="S+"] { color: #e879f9; border: 1.5px solid #e879f9; box-shadow: 0 0 18px rgba(232,121,249,0.55), inset 0 0 14px rgba(232,121,249,0.30); background: radial-gradient(circle at 35% 30%, rgba(232,121,249,0.22) 0%, transparent 65%), #1d1d2e; }   /* W1351 — S+ pink */
 
 .sc-card--profile .sc-hero-info {
   flex: 1 1 auto;
@@ -20676,7 +20681,7 @@ body.bro-locked { overflow: hidden; }
   letter-spacing: 0.6px;
 }
 .sc-card--profile .sc-identity-rank[data-rank]      { color: var(--rank-color, #8b5cf6); }   /* W559 — canonical rank palette */
-.sc-card--profile .sc-identity-rank[data-rank="S+"] { color: #facc15; }
+.sc-card--profile .sc-identity-rank[data-rank="S+"] { color: #e879f9; }   /* W1351 — S+ pink */
 .sc-card--profile .sc-identity-sep {
   color: var(--text-tertiary);
   margin: 0 6px;
@@ -23303,6 +23308,11 @@ button.guildhall-summary-tile:active {
 .guildhall-activity-date-body .guildhall-activity-row:last-child {
   border-bottom: 0;
 }
+/* W1352 — the Hunter view's day lists by kind (Shadows, Milestones, Bosses, Drops, Souls, Health, Guild), each under the
+   small label an opened hunter wears in ALL; a group's last row drops its rule so the next label starts clean. */
+.guildhall-activity-date-body .hf-grp > .guildhall-activity-row:last-child,
+.guildhall-activity-date-body .hf-grp > .guildhall-boss-group:nth-last-child(2) { border-bottom: 0; }   /* a wins row is followed by its list */
+.guildhall-activity-date-body .hf-grp .fa-sec { padding-left: 4px; }
 /* v3 Phase 1z.183 — See more button shown beneath the visible
    date groups when the feed has older days hidden. Compact,
    centered, dark-glass with a thin violet border so it reads
@@ -24731,7 +24741,7 @@ button.guildhall-summary-tile:active {
 .guildhall-section--friends [data-rank-tier="B"]  { --rank-color: #fbbf24; --rank-glow: rgba(251,191, 36,0.55); --rank-soft: rgba(251,191, 36,0.18); }
 .guildhall-section--friends [data-rank-tier="A"]  { --rank-color: #ef4444; --rank-glow: rgba(239, 68, 68,0.55); --rank-soft: rgba(239, 68, 68,0.18); }
 .guildhall-section--friends [data-rank-tier="S"]  { --rank-color: #e879f9; --rank-glow: rgba(232,121,249,0.60); --rank-soft: rgba(232,121,249,0.18); }
-.guildhall-section--friends [data-rank-tier="S+"] { --rank-color: #facc15; --rank-glow: rgba(250,204, 21,0.65); --rank-soft: rgba(250,204, 21,0.20); }
+.guildhall-section--friends [data-rank-tier="S+"] { --rank-color: #e879f9; --rank-glow: rgba(232,121,249,0.65); --rank-soft: rgba(232,121,249,0.20); }   /* W1351 — S+ pink */
 
 .guildhall-section--friends .friend-row--accepted {
   position: relative;
@@ -24805,22 +24815,13 @@ button.guildhall-summary-tile:active {
   overflow: hidden;
   text-overflow: ellipsis;
 }
+/* W1351 — S+ is S pink: a pink ring, no colour-cycling */
 .guildhall-section--friends .friend-avatar-stack[data-rank-tier="S+"] .friend-avatar {
   border-color: transparent;
   background:
-    conic-gradient(from 0deg, #f59e0b, #facc15, #fde68a, #facc15, #f59e0b) border-box,
-    radial-gradient(circle at 35% 30%, rgba(250,204,21,0.35) 0%, transparent 65%) padding-box,
+    conic-gradient(from 0deg, #c026d3, #e879f9, #f5d0fe, #e879f9, #c026d3) border-box,
+    radial-gradient(circle at 35% 30%, rgba(232,121,249,0.35) 0%, transparent 65%) padding-box,
     #1d1d2e;
-  animation: roster-splus-rotate 6s linear infinite;
-}
-@keyframes roster-splus-rotate {
-  from { filter: hue-rotate(0deg); }
-  to   { filter: hue-rotate(360deg); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .guildhall-section--friends .friend-avatar-stack[data-rank-tier="S+"] .friend-avatar {
-    animation: none;
-  }
 }
 
 /* ── Gold "Add Friend" CTA in the lower Guild accordion ────── */

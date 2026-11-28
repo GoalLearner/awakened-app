@@ -1,0 +1,84 @@
+/**
+ * Awakened — Hunter Activity, organized like an opened hunter (W1352).
+ *
+ * Owner 2026-11-28, the HUNTER view beside an opened hunter in ALL: "The hunter activity updates needs to be just as
+ * organized". Each day of your own activity lists by kind under the same small labels: Shadows, Milestones, Bosses,
+ * Drops, Souls, Health, Guild; a label shows only when the day has more than one kind.
+ * HF_SHOTS=<dir> saves a phone-size screenshot for the owner.
+ */
+import { test, expect, Page } from '@playwright/test';
+
+const SHOTS = process.env.HF_SHOTS || '';
+
+async function boot(page: Page, rows: unknown[], souls: unknown[]) {
+  await page.addInitScript(([rows, souls]) => {
+    const css = '#awakened-splash,#fri-challenge-overlay,#fri-challenge-modal,#upd-banner,#fa-coachmark-overlay{display:none!important;visibility:hidden!important;pointer-events:none!important}';
+    const inject = () => { const root = document.head || document.documentElement; if (root && !document.getElementById('e2e-splash-kill')) { const s = document.createElement('style'); s.id = 'e2e-splash-kill'; s.textContent = css; root.appendChild(s); } };
+    inject(); document.addEventListener('DOMContentLoaded', inject);
+    try {
+      if (sessionStorage.getItem('__hf')) return; sessionStorage.setItem('__hf', '1');
+      ['hb_onboarding_seen_v2', 'hb_welcomed', 'hb_hunter_name_claimed', 'hb_cloud_restore_dismissed', 'hb_tour_first_vow_v1', 'hb_tour_welcome_back_v1', 'hb_fg_guide_v1',
+        'hb_fm_pointer_seen', 'hb_notif_perm_requested', 'hb_healthkit_prompted', 'hb_first_completion_bonus_v1', 'hb_ascent_opening_seen_v1'].forEach((k) => localStorage.setItem(k, '1'));
+      localStorage.setItem('hb_habits', '[]');
+      localStorage.setItem('hb_whats_new_seen', '99.99.99');
+      localStorage.setItem('hb_dd_v1', JSON.stringify({ day: 3, sealed: [true, true, true], done: true, startedAt: 1 }));
+      localStorage.setItem('hb_onboarding_first_xp_date', '2026-01-01');
+      const now = Date.now(), at = (m: number) => now - m * 60_000;
+      localStorage.setItem('hb_guild_activity', JSON.stringify((rows as any[]).map((r) => ({ ...r, ts: at(r.m) }))));
+      localStorage.setItem('hb_souls_ledger', JSON.stringify((souls as any[]).map((s) => ({ ...s, ts: at(s.m) }))));
+      // today's daily bonus already taken, so the day holds only the rows above
+      const d = new Date(), ymd = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      localStorage.setItem('hb_souls', JSON.stringify({ balance: 100, lastDailyBonusDate: ymd, totalEarned: 100, totalSpent: 0 }));
+    } catch (_) { /* noop */ }
+  }, [rows, souls] as [unknown[], unknown[]]);
+  await page.goto('/');
+  await page.waitForFunction(() => !!(window as any).renderGuildActivity && !!document.getElementById('tab-social'));
+  await page.evaluate(() => {
+    document.getElementById('tab-social')!.click();
+    (document.querySelector('[data-cm-pane="friends"]') as HTMLElement).click();
+    document.getElementById('guildhall-filter-hunter')!.click();
+  });
+  await expect(page.locator('.guildhall-activity-filter.seg')).toHaveAttribute('data-mode', 'hunter');
+}
+const DAY = '#guildhall-activity-body .guildhall-activity-date-group[data-expanded="true"] .guildhall-activity-date-body';
+const labels = (page: Page) => page.locator(DAY + ' .fa-sec span').allTextContents();
+
+// one day of the owner's own kinds (minutes ago, so they all land today)
+const ROWS = [
+  { m: 5,  type: 'friend_added', payload: { alias: 'julius' } },
+  { m: 8,  type: 'shadow_drop', payload: { shadowName: 'Shadow of The Wayfarer Knight', pct: 0.0125 } },
+  { m: 12, type: 'card_drop', payload: { cardName: 'Mantle of Kept Hours', sourceBossName: 'The Twin Maw', rarity: 'rare' } },
+  { m: 14, type: 'ultra_rare_drop', payload: { cardName: 'Crown of Quiet Hours' } },
+  { m: 20, type: 'boss_kill', payload: { bossName: 'The Insomniac' } },
+  { m: 22, type: 'boss_kill', payload: { bossName: 'The Footsore Herald' } },
+  { m: 30, type: 'rank_up', payload: { toRank: 'S' } },
+  { m: 40, type: 'sleep_quality_7h', payload: { hours: 7.4 } },
+];
+const SOULS = [
+  { m: 6, id: 's1', type: 'daily_login', delta: 15, label: 'Daily login' },
+  { m: 9, id: 's2', type: 'merchant', delta: 40, label: 'Merchant bonus' },
+];
+
+test('W1352 — a day of your own activity lists by kind, in the ALL order, each under its label', async ({ page }) => {
+  await boot(page, ROWS, SOULS);
+  await expect(page.locator(DAY + ' .fa-sec')).toHaveCount(7);
+  expect(await labels(page)).toEqual(['Shadows', 'Milestones', 'Bosses', 'Drops', 'Souls', 'Health', 'Guild']);
+  const counts = await page.locator(DAY + ' .fa-sec b').allTextContents();
+  expect(counts).toEqual(['1', '1', '1', '2', '1', '1', '1']);   // two wins in a day are one "defeated 2 bosses" row
+  // drops: the ultra-rare leads its group, though the rare one is newer
+  const drops = page.locator(DAY + ' .hf-grp--it .guildhall-activity-row');
+  await expect(drops.first()).toContainText('Crown of Quiet Hours');
+  await expect(drops.nth(1)).toContainText('Mantle of Kept Hours');
+  await expect(page.locator(DAY + ' .hf-grp--gd')).toContainText('julius joined your Guild');
+  if (SHOTS) {
+    await page.locator(DAY).scrollIntoViewIfNeeded();
+    await page.screenshot({ path: SHOTS + '/hunter-activity.png' });
+  }
+});
+
+test('W1352 — a day with one kind needs no label', async ({ page }) => {
+  await boot(page, [{ m: 5, type: 'card_drop', payload: { cardName: 'Embergrip Gauntlets', sourceBossName: 'The Twin Maw', rarity: 'rare' } },
+    { m: 7, type: 'card_drop', payload: { cardName: 'Mantle of Kept Hours', sourceBossName: 'The Twin Maw', rarity: 'rare' } }], []);
+  await expect(page.locator(DAY + ' .guildhall-activity-row')).toHaveCount(2);
+  await expect(page.locator(DAY + ' .fa-sec')).toHaveCount(0);
+});
