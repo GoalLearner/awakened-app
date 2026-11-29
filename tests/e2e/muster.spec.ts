@@ -11,7 +11,8 @@
  */
 import { test, expect, Page } from '@playwright/test';
 
-const SUN = (() => { const d = new Date(); d.setDate(d.getDate() - d.getDay()); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); })();   // this week's gate
+// this week's gate, by the Pacific day as the app counts it (_wgThisWeek): CI runs in UTC, where Sunday starts at 4 PM PST on Saturday
+const SUN = (() => { const [y, m, day] = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles' }).format(new Date()).split('-').map(Number); const d = new Date(Date.UTC(y, m - 1, day)); d.setUTCDate(d.getUTCDate() - d.getUTCDay()); return d.toISOString().slice(0, 10); })();
 const WG = { at: Date.now(), week: SUN, hp: 1061723, pool: 658268, status: 'open', my: 14862, floor: 15000, souls: 200,
   hunters: 29, guild: { steps: 96412, hunters: 3 }, my_rank: 4, top: [{ alias: 'Kestrel', steps: 41880, rank_tier: 'S' }],
   wall: [], wall_count: 0, recent: [{ alias: 'Thane', steps: 1204 }], rallied: false, kill: null, days_needed: 0, my_days: 3, waiting: 0 };
