@@ -2,13 +2,13 @@
  * Awakened — the profile card's AVG STEPS / DAY is the last 21 full days (W1153).
  *
  * Owner 2026-11-07: "I want do the average steps a day to 21 days." Pinned here through the QA hook
- * window.__lbSnapshot(): the mean of the 21 calendar days before today, a day with no record counting as 0,
- * today left out, older days ignored. Day keys are made in the browser (its own time zone), never in Node.
+ * window.__lbSnapshot(): the mean of the 21 calendar days before today, today left out, older days ignored.
+ * W1357 (owner 2026-11-29, "no zero days"): a day with 0 steps or no record is left out of the mean. Day keys are made in the browser (its own time zone), never in Node.
  */
 import { test, expect, Page } from '@playwright/test';
 
-async function boot(page: Page, plan: { full: number; recent?: number; today?: number; older?: number }) {
-  await page.addInitScript((p: { full: number; recent?: number; today?: number; older?: number }) => {
+async function boot(page: Page, plan: { full: number; recent?: number; today?: number; older?: number; days?: number[] }) {
+  await page.addInitScript((p: { full: number; recent?: number; today?: number; older?: number; days?: number[] }) => {
     const css = '#awakened-splash,#fri-challenge-overlay,#fri-challenge-modal,#upd-banner{display:none!important;visibility:hidden!important;pointer-events:none!important}';
     const inject = () => { const root = document.head || document.documentElement; if (root && !document.getElementById('e2e-splash-kill')) { const s = document.createElement('style'); s.id = 'e2e-splash-kill'; s.textContent = css; root.appendChild(s); } };
     inject();
@@ -22,7 +22,8 @@ async function boot(page: Page, plan: { full: number; recent?: number; today?: n
     if (p.today != null) sd[key(d)] = p.today;
     for (let i = 1; i <= 30; i++) {
       d.setDate(d.getDate() - 1);
-      if (i <= p.full) sd[key(d)] = p.recent ?? 0;          // inside the 21-day window (only the first `full` days have a record)
+      if (p.days) { if (i <= p.days.length) sd[key(d)] = p.days[i - 1]; }   // W1357 — exact days, yesterday first
+      else if (i <= p.full) sd[key(d)] = p.recent ?? 0;          // inside the 21-day window (only the first `full` days have a record)
       else if (i > 21 && p.older != null) sd[key(d)] = p.older;   // outside the window
     }
     localStorage.setItem('hb_leaderboard', JSON.stringify({ steps_daily: sd, lifetime_steps_total: 995833, lifetime_steps_start_date: '2026-05-15' }));
@@ -38,9 +39,20 @@ test.describe('W1153 — AVG STEPS / DAY over the last 21 days', () => {
     expect(await avg(page)).toBe(10000);
   });
 
-  test('only 7 of the 21 days recorded → the quiet days count as zero', async ({ page }) => {
+  test('W1357 — only 7 of the 21 days recorded → the other 14 leave the mean', async ({ page }) => {
     await boot(page, { full: 7, recent: 21000, today: 30000, older: 90000 });
-    expect(await avg(page)).toBe(7000);
+    expect(await avg(page)).toBe(21000);
+  });
+
+  test('W1357 — a stored 0 is left out like an empty day (a new hunter: 14 real days, 7 zeros → 2,918)', async ({ page }) => {
+    const days = [9914, 7484, 2071, 1783, 2016, 5423, 2124, 1237, 776, 801, 1148, 1483, 3480, 1107, 0, 0, 0, 0, 0, 0, 0];
+    await boot(page, { full: 0, days });
+    expect(await avg(page)).toBe(2918);
+  });
+
+  test('W1357 — 21 days of nothing but zeros reads 0', async ({ page }) => {
+    await boot(page, { full: 21, recent: 0 });
+    expect(await avg(page)).toBe(0);
   });
 
   test('a hunter with no daily record yet reads 0, and the heartbeat carries the 21-day figure', async ({ page }) => {
