@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smoke test 703</title>
+<style>
+  :root { --bg:#f6f5f2; --fg:#1b1a18; --dim:#6b675f; --line:#dcd8cf; --ok:#2f7d4f; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#141310; --fg:#eeeae0; --dim:#989184; --line:#322f29; --ok:#7cc496; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width:640px; margin:0 auto; padding:20px 16px 72px; }
+  header { position:sticky; top:0; background:var(--bg); padding:14px 0 10px; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; align-items:baseline; gap:12px; }
+  h1 { font-size:20px; margin:0; }
+  #n { color:var(--dim); font-variant-numeric:tabular-nums; }
+  h2 { font-size:16px; margin:30px 0 2px; }
+  label { display:grid; grid-template-columns:22px 1fr; gap:12px; padding:12px 0; border-bottom:1px solid var(--line); cursor:pointer; }
+  input { width:20px; height:20px; margin:2px 0 0; accent-color:var(--ok); }
+  b { display:block; font-weight:600; }
+  span span { color:var(--dim); }
+  input:checked + span { opacity:.45; }
+  p { color:var(--dim); margin:10px 0 0; }
+</style>
+</head>
+<body>
+<main>
+<header><h1>Smoke test 703</h1><div id="n"></div></header>
+
+<h2>New in 703</h2>
+<label><input type="checkbox"><span><b>Yesterday’s stats</b><span>Habits › briefing button. Steps, flights and active calories match Apple Health for yesterday; sleep matches last night. The seal at the bottom is still in view.</span></span></label>
+<label><input type="checkbox"><span><b>What left that screen</b><span>No rank row, no “Yesterday: a perfect day”, no Worldgate line.</span></span></label>
+<label><input type="checkbox"><span><b>Hall of Fame podium</b><span>Team Battles › Raids. Three plinths, “Unclaimed”.</span></span></label>
+<label><input type="checkbox"><span><b>Raid MVP</b><span>The crown sits on the biggest share of steps + flights. The hours label and “From hunters who left” aren’t cut or squeezed.</span></span></label>
+<label><input type="checkbox"><span><b>Arnould / Galilea</b><span>Galilea is in the raid; Arnould isn’t.</span></span></label>
+
+<h2>Since 3.0.31: the Ascent</h2>
+<label><input type="checkbox"><span><b>Beyond the Summit</b><span>Its own tile under Enter the Hall, above The Summit, with 102 over 101.</span></span></label>
+<label><input type="checkbox"><span><b>Floor 101 rematch</b><span>Tap each boss: the gold ring moves. One down, the other turns ENRAGED. Nothing is won or lost.</span></span></label>
+<label><input type="checkbox"><span><b>Floor 102</b><span>Three heads, each its own target. The fire burns you every turn. A head that’s beaten turns to ash.</span></span></label>
+<label><input type="checkbox"><span><b>Titles</b><span>The King is there. Dragon Slayer and Flames open only after 102. EXIT doesn’t cover the colors.</span></span></label>
+<label><input type="checkbox"><span><b>Highest Floor board</b><span>Your row reads 101, or 102 once it’s beaten.</span></span></label>
+<label><input type="checkbox"><span><b>A floor below 100</b><span>Plays as it always did.</span></span></label>
+
+<h2>Since 3.0.31: duo bosses</h2>
+<label><input type="checkbox"><span><b>The four are there</b><span>A: The Yoked Wanderers, The Chained Ascendants. S: The Bound Kings, The Halved Seraph. Art shows; the goal says “each”.</span></span></label>
+<label><input type="checkbox"><span><b>A friend on 3.0.31</b><span>Summoning them to one is refused: they need the latest update.</span></span></label>
+
+<h2>Since 3.0.31: the rest</h2>
+<label><input type="checkbox"><span><b>S+ is pink</b><span>Status badge and bar, hunter card, Pact Flames, the tower.</span></span></label>
+<label><input type="checkbox"><span><b>Hunter Activity › HUNTER</b><span>Each day is grouped. BOSSES counts every boss. The day’s number is the groups added up; Souls has none.</span></span></label>
+<label><input type="checkbox"><span><b>Items</b><span>Every group starts closed. Open one, leave, come back: closed again.</span></span></label>
+<label><input type="checkbox"><span><b>Set bonuses</b><span>One row per set.</span></span></label>
+<label><input type="checkbox"><span><b>Shadow Army</b><span>Strongest rank first, down to E.</span></span></label>
+<label><input type="checkbox"><span><b>Scroll every screen once</b><span>Status, Habits, Co-op, Items, Community, Team Battles, leaderboards, Settings. Nothing cut off, overlapping or empty.</span></span></label>
+<label><input type="checkbox"><span><b>New hunter</b><span>Settings › Test as a new hunter, start to finish. Apple Health screen: “Only your daily totals leave your phone.” End it, and your own account is back as it was.</span></span></label>
+
+<h2>Must not break</h2>
+<label><input type="checkbox"><span><b>Swipe the app away and reopen</b><span>Souls, streak, rank and items unchanged.</span></span></label>
+<label><input type="checkbox"><span><b>Tick a habit</b><span>XP goes up.</span></span></label>
+<label><input type="checkbox"><span><b>Today’s steps</b><span>The header matches Apple Health.</span></span></label>
+<label><input type="checkbox"><span><b>A boss</b><span>Start a hunt or claim a win. Souls and any drop arrive.</span></span></label>
+<label><input type="checkbox"><span><b>Steps board</b><span>Your row is right. A hunter’s card opens.</span></span></label>
+<label><input type="checkbox"><span><b>Community</b><span>A topic opens with its replies.</span></span></label>
+<label><input type="checkbox"><span><b>Airplane mode</b><span>The app opens. Turn it off and it catches up.</span></span></label>
+<label><input type="checkbox"><span><b>Settings › What’s New</b><span>It opens.</span></span></label>
+
+<h2>Can’t be checked yet</h2>
+<p>The podium with a real clear (nobody has one). A half-each hunt with a friend (they need this version). Hume Band steps (needs your friend’s band).</p>
+</main>
+<script>
+(function () {
+  var boxes = [].slice.call(document.querySelectorAll('input')), key = 'awk_smoke_703', saved = {};
+  try { saved = JSON.parse(localStorage.getItem(key) || '{}') || {}; } catch (e) {}
+  function draw() { document.getElementById('n').textContent = boxes.filter(function (b) { return b.checked; }).length + ' / ' + boxes.length; }
+  boxes.forEach(function (b, i) {
+    b.checked = !!saved[i];
+    b.addEventListener('change', function () { saved[i] = b.checked ? 1 : 0; try { localStorage.setItem(key, JSON.stringify(saved)); } catch (e) {} draw(); });
+  });
+  draw();
+})();
+</script>
+</body>
+</html>

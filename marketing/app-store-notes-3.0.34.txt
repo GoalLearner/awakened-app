@@ -1,11 +1,18 @@
-Two floors past the summit, and yesterday's stats.
+Two floors past the summit, four duo bosses, and yesterday's stats.
 
 • Floor 101: two bosses fight you at once. When one falls, the other gets stronger. Beat both to earn the title The King.
 • Floor 102: the King Black Dragon. Three heads, each its own target, and a fire nothing puts out. Beat it to earn Dragon Slayer, a title that burns, and Flames, a title color for any title.
 • Beyond the Summit: floors past 100 have their own place in the tower.
+• Four new A and S duo bosses, two for steps and two for stairs. Each of you does your own half; one hunter's extra doesn't count for the other. They drop A and S pieces that rarely drop elsewhere, and the S pair can drop a mythic.
 • Yesterday's stats: your morning screen shows yesterday's steps, flights and active calories, and last night's sleep.
 • Raid Hall of Fame: the three fastest Grinning God clears stand on a podium.
 • A raid's MVP is whoever did the biggest share of the steps and flights.
+• Fewer words everywhere. The explainers and repeated labels are gone, so the numbers that matter stand out.
+• The tabs you open every day hold still: no more pulsing and glowing in the background.
 • Hunter Activity: your own days are grouped by kind, like your friends'.
+• Your Shadow Army lines up by rank, strongest first.
+• Set bonuses show only the bonus you actually have.
 • Item groups start closed each time you open Items.
+• The Highest Floor leader card shows the leader's full name.
 • Steps from the Hume Band now count.
+• What's New in the app catches up on everything since 3.0.29.
