@@ -16340,6 +16340,7 @@ body.reveal-locked { overflow: hidden; }
   -webkit-overflow-scrolling: touch;
   padding: calc(env(safe-area-inset-top, 0px) + 14px) 16px calc(env(safe-area-inset-bottom, 0px) + 20px);
 }
+.carddetail-overlay--front { z-index: 9200; }   /* W1361 — over the Armory */
 .carddetail-overlay.hidden { display: none !important; }
 .carddetail-modal {
   position: relative;
@@ -31737,22 +31738,41 @@ button.pc-shard { cursor: pointer; font: inherit; -webkit-appearance: none; appe
 .set-name{font-family:var(--serif);font-size:15px;font-weight:700;letter-spacing:1.2px;color:var(--text-primary);text-transform:uppercase;line-height:1;}
 .set-tagline{font-family:var(--flavor);font-style:italic;font-size:13px;color:var(--text-secondary);margin-top:4px;}
 .set-frac{font-family:var(--mono);font-size:13px;font-weight:800;color:#c4b5fd;flex:none;}
-.set-frac span{color:var(--text-tertiary);}
-.set-track{margin-top:var(--sp-3);height:5px;border-radius:4px;background:rgba(255,255,255,.06);overflow:hidden;}
-.set-track i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#7c5cf0,var(--accent));box-shadow:0 0 10px var(--accent-glow);}
+.set-frac span{color:var(--text-secondary);}
+.set-frac small{display:block;margin-top:3px;font-size:8px;font-weight:800;letter-spacing:1px;line-height:1;text-align:right;color:var(--text-secondary);text-transform:uppercase;}
 .set-bonuses{margin-top:var(--sp-3);display:flex;flex-direction:column;gap:var(--sp-2);}
 /* v2 (W606): strict 3-col grid; met tiers lit (.active), unmet dimmed (.locked) */
-.set-line{display:grid;grid-template-columns:34px 1fr 16px;align-items:center;gap:11px;
+.set-line{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:11px;
   padding:11px 12px;border-radius:11px;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);}
 .set-line.active{background:rgba(139,92,246,.12);border-color:rgba(139,92,246,.4);}
-.set-line.locked{opacity:.5;}
-.set-line .pc{font-family:var(--mono);font-size:9px;font-weight:800;letter-spacing:.8px;color:var(--text-secondary);text-transform:uppercase;}
+.set-line .pc{font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:.8px;color:var(--text-secondary);text-transform:uppercase;}
 .set-line.active .pc{color:var(--accent);}
 .set-line .desc{font-family:var(--sans);font-size:12px;font-weight:600;color:var(--text-primary);line-height:1.3;}
 .set-line.locked .desc{color:var(--text-secondary);font-weight:500;}
 .set-line .end{justify-self:end;display:flex;color:var(--accent);}
-.set-line.locked .end{color:var(--text-tertiary);}
+.set-line.locked .end{font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:.4px;color:var(--text-primary);text-transform:uppercase;}
 .set-line .end svg{width:14px;height:14px;display:block;}
+/* W1361 — a set's relics: worn (lit, checked), owned (dimmed), still to find (dashed, no name). */
+.set-relics{margin-top:var(--sp-3);display:grid;grid-template-columns:repeat(4,1fr);gap:10px 8px;}
+.set-relic{display:flex;flex-direction:column;gap:6px;min-width:0;cursor:pointer;-webkit-appearance:none;appearance:none;background:none;border:0;padding:0;margin:0;
+  font:inherit;color:inherit;text-align:center;-webkit-tap-highlight-color:transparent;}
+.set-relic__thumb{position:relative;aspect-ratio:1/1;border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,.10);background:#161636;display:flex;align-items:center;justify-content:center;}
+.set-relic__thumb>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(.75);opacity:.5;}
+.set-relic .gear-card__scrim{z-index:1;}
+.set-relic .gear-card__slot{top:5px;left:6px;font-size:7px;letter-spacing:.8px;}
+.set-relic.is-worn .set-relic__thumb{border-color:var(--accent);}
+.set-relic.is-worn .set-relic__thumb>img{filter:none;opacity:1;}
+.set-relic.is-missing .set-relic__thumb{border-style:dashed;background:rgba(255,255,255,.015);}
+.set-relic.is-missing .gear-card__scrim{display:none;}
+.set-relic__q{font-family:var(--serif);font-size:22px;font-weight:700;color:var(--text-secondary);}
+.set-relic__on{position:absolute;right:5px;bottom:5px;z-index:3;width:17px;height:17px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;}
+.set-relic__on svg{width:10px;height:10px;display:block;}
+.set-relic__name{font-family:var(--sans);font-size:10px;font-weight:600;line-height:1.22;color:var(--text-secondary);overflow-wrap:anywhere;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:calc(2 * 1.22 * 10px);padding-bottom:2px;box-sizing:content-box;}
+.set-relic.is-worn .set-relic__name{color:var(--text-primary);}
+.set-more{display:block;width:100%;margin-top:var(--sp-3);padding:11px 0;border:0;border-top:1px solid rgba(255,255,255,.07);background:none;-webkit-appearance:none;appearance:none;cursor:pointer;
+  font-family:var(--sans);font-size:12px;font-weight:600;color:#c4b5fd;-webkit-tap-highlight-color:transparent;}
+.set-panel:has(.set-more){padding-bottom:var(--sp-1);}
 .set-empty{font-family:var(--mono);font-size:11px;letter-spacing:.4px;color:var(--text-secondary);padding:2px 0;}
 
 /* ── W657 — Week Recap ceremony ─────────────────────────────────────── */
