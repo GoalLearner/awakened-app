@@ -73,6 +73,22 @@ test.describe('W1358 — the Signet of the Second Awakened', () => {
     expect(ev).not.toContain('"eventKey":"signet_of_the_second_awakened"');
   });
 
+  test('W1359 — the dark layer sits under the whole reveal, never over it (it hid six seconds of every mythic)', async ({ page }) => {
+    await boot(page, { cleared: 100 });
+    await expect(page.locator('#reveal-overlay')).toHaveClass(/reveal-overlay--mythic/, { timeout: 20_000 });
+    await expect(page.locator('#sigil-bloom-stage')).toHaveClass(/is-mega-phase-1/, { timeout: 10_000 });
+    const r = await page.evaluate(() => {
+      const kids = Array.from(document.getElementById('sigil-bloom-stage')!.children) as HTMLElement[];
+      const z = (n: HTMLElement) => parseInt(getComputedStyle(n).zIndex, 10) || 0;   // auto paints with 0, in document order
+      const drain = kids.findIndex((n) => n.classList.contains('light-drain'));
+      const dark = [drain, kids.findIndex((n) => n.classList.contains('pre-snapshot'))];
+      return { found: dark.every((i) => i >= 0), kids: kids.length, over: kids.filter((n, i) => !dark.includes(i) && (z(n) < z(kids[drain]) || (z(n) === z(kids[drain]) && i < drain))).map((n) => n.className) };
+    });
+    expect(r.found).toBe(true);
+    expect(r.kids).toBeGreaterThan(8);
+    expect(r.over).toEqual([]);   // nothing is painted beneath the dark layer
+  });
+
   test('floor 99 does not have it; the row reads 0 / 4 and the sheet says how', async ({ page }) => {
     await boot(page, { cleared: 99 });
     await page.waitForTimeout(6000);

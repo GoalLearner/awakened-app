@@ -28339,12 +28339,12 @@ button.pc-shard { cursor: pointer; font: inherit; -webkit-appearance: none; appe
 .reveal-overlay--mythic > .reveal-continue-hint{ display:none !important; }   /* W927 — the Eclipse Coronation stays untouched */
 .reveal-overlay--mythic #sigil-bloom-stage > *{ pointer-events:none; }
 
-.reveal-overlay--mythic .pre-snapshot{ position:absolute; inset:0; z-index:1; pointer-events:none;
+.reveal-overlay--mythic .pre-snapshot{ position:absolute; inset:0; z-index:0; pointer-events:none;   /* W1359 - 0, at the bottom */
   background:radial-gradient(60% 40% at 50% 30%, rgba(245,184,66,.10), transparent 60%), linear-gradient(180deg,#0d0c1e,#070710);
   display:flex; align-items:center; justify-content:center; filter:brightness(.5) saturate(.6); }
 .reveal-overlay--mythic .pre-snapshot b{ font-family:var(--mr-mono); font-size:11px; letter-spacing:3px; color:#5a5a78; font-weight:700; }
 
-.reveal-overlay--mythic .light-drain{ position:absolute; inset:0; z-index:6; pointer-events:none; --drain:150%;
+.reveal-overlay--mythic .light-drain{ position:absolute; inset:0; z-index:0; pointer-events:none; --drain:150%;   /* W1359 - under the cinematic as designed (in the design it sat under the stage); at 6 it covered six seconds of it in black */
   background:radial-gradient(circle at 50% 50%, transparent var(--drain), var(--void) calc(var(--drain) + 0.6%)); }
 
 .reveal-overlay--mythic .mega-vignette{ position:absolute; inset:-10%; opacity:0;
@@ -28487,7 +28487,7 @@ button.pc-shard { cursor: pointer; font: inherit; -webkit-appearance: none; appe
 @keyframes card-weight{ 0%{opacity:0; transform:translateY(10px) scale(.98);} 100%{opacity:1; transform:translateY(0) scale(1);} }
 @keyframes border-sweep{ to{ --bAng:360deg; } }
 @supports not (background:conic-gradient(from 0deg, red, blue)){ .reveal-overlay--mythic .mega-card{ background:linear-gradient(135deg,var(--prism-cyan),var(--prism-pink) 35%,var(--prism-gold) 70%,var(--prism-cyan)); } }
-.reveal-overlay--mythic .mega-card-inner{ position:relative; height:100%; border-radius:14px; overflow:hidden; background:#06040f; }
+.reveal-overlay--mythic .mega-card-inner{ position:absolute; inset:2px; border-radius:14px;   /* W1359 - was height:100%: on iPhone it ran over the card's bottom border */ overflow:hidden; background:#06040f; }
 
 .reveal-overlay--mythic .blade-stage{ position:absolute; inset:0; clip-path:inset(0 50% 0 50%); }
 .reveal-overlay--mythic .is-revealed .blade-stage{ animation:blade-unveil 1.4s cubic-bezier(.22,1,.36,1) forwards; }
@@ -28516,7 +28516,7 @@ button.pc-shard { cursor: pointer; font: inherit; -webkit-appearance: none; appe
 .reveal-overlay--mythic .is-revealed .rc-kicker{ animation:beat-in 700ms ease forwards 1.0s, prism-shift 6s linear infinite 1.0s; }
 .reveal-overlay--mythic .is-revealed .rc-name-1{ animation:name-wipe 900ms cubic-bezier(.22,1,.36,1) forwards 1.45s; }
 .reveal-overlay--mythic .is-revealed .rc-name-2{ animation:name-wipe 900ms cubic-bezier(.22,1,.36,1) forwards 1.7s; }
-@keyframes name-wipe{ from{opacity:0; clip-path:inset(0 100% 0 0);} 12%{opacity:1;} to{opacity:1; clip-path:inset(0 0 0 0);} }
+@keyframes name-wipe{ from{opacity:0; clip-path:inset(-20px 100% -20px -20px);} 12%{opacity:1;} to{opacity:1; clip-path:inset(-20px);} }   /* W1359 - room for the glow, it was cut into a box */
 @keyframes prism-shift{ to{ background-position:200% 0; } }
 
 .reveal-overlay--mythic .rc-beats{ width:min(70vw,300px); display:flex; flex-direction:column; align-items:center; gap:9px; text-align:center; }
