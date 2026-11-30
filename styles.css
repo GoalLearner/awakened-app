@@ -2621,6 +2621,7 @@ footer {
   box-shadow: inset 0 0 0 1px var(--artrim, rgba(255,255,255,.06));
 }
 .dh-art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(125deg, rgba(255,255,255,.10) 0%, transparent 34%); pointer-events: none; }
+.dh-tier { position: absolute; left: 5px; bottom: 5px; z-index: 3; box-shadow: none; }   /* W1366 */
 .dh-art img { width: 100%; height: 100%; object-fit: cover; position: relative; z-index: 1; }
 .dh-art .dh-glyph { width: 32px; height: 32px; position: relative; z-index: 1; color: var(--rc); filter: drop-shadow(0 0 7px var(--glow, transparent)); }
 .dh-spark { position: absolute; top: 6px; left: 6px; width: 5px; height: 5px; border-radius: 50%; z-index: 2; background: var(--rc); box-shadow: 0 0 7px var(--rc); }
@@ -23000,11 +23001,12 @@ button.guildhall-summary-tile:active {
   font-weight: 600;
   text-shadow: 0 0 9px rgba(167, 139, 250, 0.40);
 }
-.guildhall-activity-target--rare {
-  color: #3b82f6;
+.guildhall-activity-target--rare {   /* W1366 — rare is violet everywhere else */
+  color: #a78bfa;
   font-weight: 600;
-  text-shadow: 0 0 9px rgba(59, 130, 246, 0.40);
 }
+.guildhall-activity-target--common { color: #b9bccd; font-weight: 600; }
+.relic-tier.ga-tier { margin: 0 1px 0 3px; vertical-align: 1px; box-shadow: none; }
 
 /* W1093 — a shadow joining the army: white on violet, the loudest row in the feed */
 /* W1094 — automatic friend hunts */
@@ -23180,9 +23182,9 @@ button.guildhall-summary-tile:active {
   background: rgba(167, 139, 250, 0.10);
 }
 .guildhall-activity-icon--rare {
-  color: #3b82f6;
-  border-color: rgba(59, 130, 246, 0.35);
-  background: rgba(59, 130, 246, 0.10);
+  color: #a78bfa;
+  border-color: rgba(167, 139, 250, 0.35);
+  background: rgba(167, 139, 250, 0.10);
 }
 .guildhall-activity-icon--ultra {
   color: #fbbf24;
