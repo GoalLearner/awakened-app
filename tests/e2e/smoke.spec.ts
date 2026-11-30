@@ -10317,8 +10317,9 @@ test.describe('CB · The ready hunt (W1034 · W1039)', () => {
     expect(await snap()).toEqual(before);
     await expect(sheet(page).locator('.rh-row').first()).toBeVisible({ timeout: 8000 });
     // the list scrolls inside the sheet; the button stays on screen
-    const box = await sheet(page).locator('.rh-call').boundingBox();
-    expect(box && box.y + box.height).toBeLessThanOrEqual(await page.evaluate(() => window.innerHeight));
+    // (once the sheet has slid up: a quarter second, and measuring it on the way failed CI on 2026-11-29)
+    const high = await page.evaluate(() => window.innerHeight);
+    await expect.poll(async () => { const box = await sheet(page).locator('.rh-call').boundingBox(); return box ? box.y + box.height : Infinity; }, { timeout: 4000 }).toBeLessThanOrEqual(high);
   });
 
   test('sleep reads in hours and minutes; flights in whole numbers', async ({ page }) => {
@@ -10405,6 +10406,7 @@ test.describe('CB · The ready hunt (W1034 · W1039)', () => {
     await expect(sheet(page).locator('.rh-call')).toHaveText(/not enough souls/i);
     await expect(sheet(page).locator('.rh-call')).toBeDisabled();
     await expect(sheet(page).locator('.rh-quiet')).toHaveText('Costs 25 · you have 20. Seal vows to earn souls.');
+    await expect(sheet(page).locator('.rh-call')).toBeInViewport({ ratio: 1 });   // the sheet has slid up (a forced click does not wait for it)
     await sheet(page).locator('.rh-call').click({ force: true });
     await page.waitForTimeout(900);
     const b = await boss(page, 'the_steel_wolf');
