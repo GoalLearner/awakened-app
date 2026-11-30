@@ -103,7 +103,7 @@ const HOT_CURSOR_RE = /^(\d{1,9})\|(\d{1,16})\|([0-9a-fA-F-]{8,})$/;
 const PINNED_MAX = 5;
 const REPLIERS_MAX = 3;
 const REPLY_PAGE = 50;
-const REPORT_REASONS = new Set(['harassment', 'spam', 'offensive', 'other']);
+export const REPORT_REASONS = new Set(['harassment', 'spam', 'offensive', 'other']);
 const ID_RE = /^[0-9a-fA-F-]{8,}$/;
 /** users.id is crypto.randomUUID() in production; keep the shape check loose so
  *  fixtures and any future id scheme still pass — the existence check is the real gate. */
@@ -212,16 +212,16 @@ function isTag(v: unknown): v is Tag {
   return typeof v === 'string' && (BOARD_TAGS as readonly string[]).includes(v);
 }
 
-function isModRole(role: Role): boolean {
+export function isModRole(role: Role): boolean {
   return role === 'owner' || role === 'mod';
 }
 
-async function readJson<T>(request: Request): Promise<T | null> {
+export async function readJson<T>(request: Request): Promise<T | null> {
   try { return (await request.json()) as T; } catch { return null; }
 }
 
 /** Who is the caller, board-wise. Four small reads; every handler needs them. */
-async function meState(env: Env, userId: string): Promise<Me> {
+export async function meState(env: Env, userId: string): Promise<Me> {
   const now = Date.now();
   const consent = await env.DB.prepare('SELECT version FROM board_consents WHERE user_id = ? LIMIT 1')
     .bind(userId).first<{ version: number }>();
@@ -428,7 +428,7 @@ const BLOCK_FILTER = `x.author_id NOT IN (SELECT blocked_id FROM board_blocks WH
                                   AND blocked_id NOT IN (SELECT user_id FROM board_moderators))`;
 
 /** Resolve an alias to a user (case- and space-insensitive, as friends.ts does). */
-async function findUserByAlias(env: Env, raw: string): Promise<{ id: string; alias: string } | null> {
+export async function findUserByAlias(env: Env, raw: string): Promise<{ id: string; alias: string } | null> {
   const norm = String(raw || '').toLowerCase().replace(/\s+/g, '');
   if (!norm) return null;
   const row = await env.DB.prepare("SELECT id, alias FROM users WHERE LOWER(REPLACE(alias, ' ', '')) = ? LIMIT 1")
@@ -648,7 +648,7 @@ export async function handleBoardConsentPost(request: Request, env: Env, session
 }
 
 // ── W914 — the spam guard: junk → caps/cooldowns → repeats; every rejection is a strike ──
-async function autoMute(env: Env, userId: string, until: number, reason: string, now: number): Promise<void> {
+export async function autoMute(env: Env, userId: string, until: number, reason: string, now: number): Promise<void> {
   await env.DB.prepare(
     `INSERT INTO board_mutes (user_id, until, by_user_id, reason, created_at) VALUES (?, ?, ?, ?, ?)
        ON CONFLICT(user_id) DO UPDATE SET until = MAX(board_mutes.until, excluded.until), by_user_id = excluded.by_user_id,
@@ -1035,8 +1035,11 @@ export async function handleBoardReportPost(request: Request, env: Env, session:
 export async function handleBoardBlockPost(request: Request, env: Env, session: SessionPayload, unblock: boolean): Promise<Response> {
   const rl = await env.RL_BOARD_WRITE.limit({ key: session.userId });
   if (!rl.success) return jsonError(429, 'RATE_LIMITED', 'Slow down.');
-  const body = await readJson<{ user_id?: unknown }>(request);
-  const target = body && typeof body.user_id === 'string' && USER_ID_RE.test(body.user_id) ? body.user_id : null;
+  const body = await readJson<{ user_id?: unknown; alias?: unknown }>(request);
+  let target = body && typeof body.user_id === 'string' && USER_ID_RE.test(body.user_id) ? body.user_id : null;
+  // W1362 — a player card knows a hunter by name only
+  if (!target && body && typeof body.alias === 'string') target = (await findUserByAlias(env, body.alias.slice(0, 40)))?.id ?? null;
+  if (!target && body && typeof body.alias === 'string') return jsonError(404, 'NOT_FOUND', 'No such hunter.');
   if (!target) return jsonError(400, 'INVALID_TARGET', 'user_id required.');
   if (target === session.userId) return jsonError(400, 'SELF_BLOCK', 'You cannot block yourself.');
   if (unblock) {

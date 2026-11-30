@@ -1814,6 +1814,11 @@
   function boardReply(topicId, body, parentId)   { return _authedFetch('POST', '/v1/board/topics/' + encodeURIComponent(topicId) + '/replies', parentId ? { body: body, parent_reply_id: parentId } : { body: body }); }   // W929 — parentId = answer a top-level reply
   function boardReport(kind, id, reason)         { return _authedFetch('POST', '/v1/board/report', { kind: kind, id: id, reason: reason }); }
   function boardBlock(userId)                    { return _authedFetch('POST', '/v1/board/block', { user_id: userId }); }
+  function boardBlockAlias(alias)                { return _authedFetch('POST', '/v1/board/block', { alias: alias }); }   // W1362 — from a player card
+  // W1362 — the quote on a player card
+  function saveCardQuote(text)                   { return _authedFetch('PUT', '/v1/users/me/card-quote', { text: text }); }
+  function reportCardQuote(alias, reason)        { return _authedFetch('POST', '/v1/card-quote/report', { alias: alias, reason: reason }); }
+  function moderateCardQuote(alias, action, days){ return _authedFetch('POST', '/v1/card-quote/moderate', { alias: alias, action: action, mute_days: days || 0 }); }
   function boardUnblock(userId)                  { return _authedFetch('POST', '/v1/board/unblock', { user_id: userId }); }
   function boardBlocks()                         { return _authedFetch('GET', '/v1/board/blocks'); }
   function boardConsent(version)                 { return _authedFetch('POST', '/v1/board/consent', { version: version }); }
@@ -2592,7 +2597,7 @@
     removeFriend,
     // W907 — Community board
     boardTopics, boardTopic, boardPostTopic, boardReply, boardReport,
-    boardBlock, boardUnblock, boardBlocks, boardConsent,
+    boardBlock, boardBlockAlias, boardUnblock, boardBlocks, boardConsent, saveCardQuote, reportCardQuote, moderateCardQuote,
     boardModDeleteTopic, boardModDeleteReply, boardModHideTopic, boardModMute, boardModUnmute,
     boardReports, boardResolveReports, boardModerators, boardGrantModerator,
     boardVote, boardModPinTopic, feedLike,   // W913

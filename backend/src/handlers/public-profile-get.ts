@@ -15,6 +15,7 @@ import type { Env } from '../env';
 import type { SessionPayload } from '../session-jwt';
 import { jsonOk, jsonError } from '../lib/responses';
 import { blockedBetween } from './board';
+import { readCardQuote } from './card-quote';
 
 interface ProfileRow {
   board_role?: string | null;   // W912
@@ -127,6 +128,7 @@ export async function handlePublicProfileGet(
     return jsonError(404, 'NOT_FOUND', 'No hunter with that alias.');
   }
 
+  const quote = await readCardQuote(env, session.userId, row.user_id);   // W1362
   const stepWeek = Number(row.step_week || 0);
   // W440 — the published loadout snapshot powers "Duel a Friend's Echo". Null when unpublished
   // (older client / not yet synced) → the profile card hides the Spar-Echo button.
@@ -155,6 +157,7 @@ export async function handlePublicProfileGet(
     cardInk: row.card_ink ?? null,
     cardAura: row.card_aura ?? null,
     cardTitleInk: row.card_title_ink ?? null,   // W1315
+    ...quote,   // W1362 — the hunter's own words (cardQuote; null = none, or not for this reader)
     cardPins: parseCardPins(row.card_pins),   // W1155 — the published pins; W1158 — null = never chose, [] = chose none
     founderSeq: row.founder_seq ?? null,           // W656 — Founder # (prestige badge)
     // W912 — the developer / moderator crown (board_moderators role), shown on the card.

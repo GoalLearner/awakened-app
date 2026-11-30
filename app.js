@@ -160,7 +160,7 @@
   const APP_VERSION = '3.0.35';   // W1358 (the Signet, floor 100's ring) rides along. W1357 — 3.0.34 APPROVED 2026-11-29 (build 704 = w1356, released 10:24 AM PST), so 3.0.35 opened carrying W1357 (the profile card's step average skips zero days). [history] W1356 — 3.0.33 PULLED from review by the owner 2026-11-28 (never released; 3.0.31 is live), so 3.0.34 goes out in its place, its news in the 3.0.34 sheet. [history] W1343 — 3.0.33 SUBMITTED for review 2026-11-27 ~3:12 AM PST from build 694 (3.0.33-w1342: the half-each duo bosses, set bonuses, the 3.0.32 news), so 3.0.34 opened early (an approval refuses an upload under the approved number), carrying W1343 (the onboarding without its kicker lines; the Apple Health line says only daily totals leave the phone). [history] W1340 — 3.0.32 goes to review from build 692 (3.0.32-w1337, VALID 2026-11-26 10:28 PM PST), so 3.0.33 opened early, as W1205 and W1233 did (an approval refuses an upload under the approved number), carrying W1338 (the Shadow Army in rank order) and W1340 (the four half-each duo bosses). [history] W1324 — 3.0.31 APPROVED 2026-11-25 (submitted 10:36 PM PST from build 690 = 3.0.31-w1323: the cleaner hunter card, five new pins, title colors and Master/Grandmaster, XP past level 20, the organized Hunter Activity, the Worldgate bar locks), so 3.0.32 opened at approval. 3.0.30 and 3.0.31 shipped without an in-app What's New sheet (the newest is 3.0.29): 3.0.32's sheet should carry their news, as W1237 did. [history] W1310 — 3.0.30 RELEASED 2026-11-24 (build 683, W1305: hunters on 3.0.30-w1305 from 1:45 PM PST; Apple refused build 685 under 3.0.30: "The train version '3.0.30' is closed for new build submissions"), so 3.0.31 opened carrying W1306 (the friend feed returns every event of the last 24 hours), W1307 (every repeat rare, ultra-rare and mythic drop reaches Hunter Activity; a sold rare names its souls) and W1308/W1309 (the cleaned-up hunter card, its frame invisible). [history] W1292 — 3.0.29 APPROVED 2026-11-23 (build 674, submitted 2026-11-22 6:25 PM PST; Apple: "eligible for distribution"), so 3.0.30 opened before build 678 went up, carrying W1285-W1287 (What's New 3.0.29 rewritten, the 200K/300K pins, a drop past its cap sells for souls), W1288/W1289 (the Violet Queen), W1290 (each strike says what it hit with) and W1291 (Friends tab badges, rank-coloured strike circles, coloured strike parts). [history] W1270 — 3.0.28 APPROVED by 2026-11-21 7:06 PM PST (build 667; Apple refused build 670 under 3.0.28: "The train version '3.0.28' is closed for new build submissions"), so 3.0.29 opened carrying W1259 (the 200K pin), W1263 (waiting raid teams), W1264-W1266 (the 300K badge), W1267 (no twin hunts) and W1268/W1269 (Auto Hunts). [history] W1246 — 3.0.27 APPROVED by 2026-11-19 12:15 PM PST (Apple refused build 664 under 3.0.27: "train version '3.0.27' is closed"), so 3.0.28 opened carrying W1245 (steps: one device per day, the legitimate one with the most). [history] W1233 — 3.0.26 SUBMITTED for review 2026-11-17 (build 655, tag 3.0.26-w1230), so 3.0.27 opened early, as W1205 did (an approval refuses an upload under the approved number), carrying W1233 (duels: your ultimate, special attack and shadows, and the Echo's own). [history] W1220 — 3.0.25 APPROVED 2026-11-16 9:44 AM PST (submitted 2026-11-15 2:06 PM PST, build 651, tag 3.0.25-w1213), so 3.0.26 opened carrying W1220 (strangers' shadows fold into one feed row), W1221 (your pinned row under a board opens your card), W1222 (the like limit says what it is), W1225 (invites say "You both get 500 souls"), W1226 (a refused audio start is caught, not reported as an error), W1227 (six calorie bosses, E to S, dropping the sleep bosses' relics), W1228 (the S calorie boss drops a mythic at 1%), W1229 (a mythic drop is its own announcement to every hunter; the crown on the card and feed names) and W1230 (ultra-rares stay friends-only: the owner wanted only mythics). [history] W1205 — 3.0.25 opened 2026-11-14 BEFORE 3.0.24 was approved (3.0.24 = build 649, waiting for review since 2026-11-13): an upload under 3.0.24 is refused the moment Apple approves it, so build 650 goes up as 3.0.25 carrying W1202 (every boss in the Kill Log, the Raid group), W1203 (no 150k step cap) and W1204 (hunts named by partner). [history] W1169 — 3.0.23 APPROVED 2026-11-08 (submitted 2026-11-07 5:00 PM PST, LIVE 2:33 PM PST on the 8th; almost certainly build 628 = w1161: pins, the Wardrobe tap fix), so 3.0.24 opened carrying W1162-W1169 (the 3.0.23 store notes, the board update, matched hunt partners, Add as friend, late steps reach the board, The Patient Flame falls by itself, earned ultimates behind their flag). [history] W1134 — 3.0.22 APPROVED 2026-11-06 (submitted 4:53 AM PST from build 617 = w1132: the Shadowborn + the Elite Eight, the Rising redrawn, profile cards name the look, every open counted), so 3.0.23 opened carrying W1134 (the Worldgate counts a hunter's steps only after 2 days in the app that week). [history] W1127 — 3.0.21 LIVE on the App Store 2026-11-05 9:34 AM PST (built from w1126: no memberships, kill stamps without a title, the tier crests, the onboarding's "How did you find the Gate?"), so 3.0.22 opened carrying W1127 (the app-open ping says when it is a real open; the server counts every one per Pacific day). [history] W1124 — 3.0.20 LIVE on the App Store 2026-11-01 12:50 PM PST (built from w1120: final standings Sunday, shadows in the public feed, Shadow Army on Status); 3.0.21 opened carrying W1121 (its What's New, never shown: re-keyed to 3.0.21), W1122 (no memberships), W1124 (kill stamp without a title, inlined tier crests) and W1125 (the onboarding's last screen asks how the hunter found the app; W1126 keeps it in place when the keyboard opens). [history] W1114 — 3.0.19 approved 2026-10-30 (submitted 1:45 AM PST, w1113: shadows 1 in 5, armor upgrades, relic power by boss rank, relic cards three across); 3.0.20 opened with the feed's boss rank chips, no What's New entry yet. W1107 — 3.0.18 approved and LIVE 2026-10-28 8:02 AM PST (submitted 2026-10-27 7:41 PM PST, build 602 = w1106: the four steps trios, the Rising's nine looks, the earned line in the Wardrobe, the richer-backup offer); 3.0.19 opened at approval. [history] W1103 — 3.0.17 approved 2026-10-27 (build 600, submitted 2026-10-26 6:21 PM PST: the automatic friend hunts, the earned looks, the two-tab Wardrobe); 3.0.18 opened at approval, carrying W1102 (the app offers back a richer cloud backup). [history] W1097 — 3.0.16 approved + live 2026-10-26 (build 599, the iOS 27 fix); 3.0.17 opened at approval. Marketing version (single source of truth; prep-local-build.sh feeds this to agvtool new-marketing-version). 3.0.16 = the post-3.0.15 train, opened 2026-10-23 (W1085): 3.0.15 was submitted 2026-10-22 2:55 PM PST from build 595 (w1083: the tally, the preview row, the security pass) and approved the same day, so the train closed under it. It carries W1084 (the tally leads the 3.0.15 What's New) forward. [history] 3.0.15 = the post-3.0.14 train, opened 2026-10-22 (W1080): 3.0.14 was approved and LIVE 2026-10-21 5:08 PM PST from build 591 (w1074) — the first 592 upload was refused ("train closed"), the sixth time an approval closed a train under a build. It carries W1077/W1078 (sign-out ends the session, cloud save checksum + gzip, socket token out of the URL, invite links ask first) forward. [history] 3.0.14 = the post-3.0.13 train, opened 2026-10-21 (W1074): 3.0.13 was approved and went LIVE 2026-10-20 3:50 AM PST from build 587 (w1068), so it carries W1069 (the floor 100 curve), W1070-W1073 (the ten weekly step and sleep bosses and their drops) and the real-screen screenshots and header Apple asked for (App Review 2.3.3) forward. [history] 3.0.11 = the post-3.0.10 train, opened 2026-10-05: Apple's store lookup showed 3.0.10 LIVE (released 11:35 AM PST that day, built from w1024, so it carried W1023 the 9:45 PM finish-strong reminder and nothing after). It carries forward W1025 (Myrmidon King art), W1026 (one request for every co-op hunt) and W1027 (steps 'today' = the device's day), all pushed under the 3.0.10 tag after that build was cut. [history] 3.0.10 = the post-3.0.9 train, opened 2026-10-04 when the owner passed on Apple's approval of 3.0.9 (submitted 2026-10-02 12:41 PM PST, approved 2026-10-03; carried W1002–W1022: weekly to-do planner, to-dos first in the briefing, the Monday recap, times-a-week vows, the interactive Status tab, the Jump Manual program, the flights-hunt result fix). It carries W1023 (the 9:45 PM finish-strong reminder) forward. First TWO-DIGIT patch: every version compare in the app is numeric (_updVersionNewer, the What's New compare), never a string compare. [history] 3.0.9 = the post-3.0.8 train, opened 2026-09-25 the moment Apple approved 3.0.8 (submitted 4:57 PM PST, approved the same evening; carried W989–W1001: Items overhaul, Resolved + mod view counts, the sectioned Habits tab + to-dos v2, topic edit). [history] 3.0.8 = the post-3.0.7 train, opened 2026-09-24 the moment Apple approved 3.0.7 (build 543, submitted 1:15 AM PST, approved same day; the Worldgate In-App Event was approved in the same hour). Carries forward: the three description corrections (Ranked PvP / Streak Shields / five-hunter raid = Premium) go out WITH this version, since a description only changes with a new version. [history] 3.0.7 carried W968–W987 (vows yours + glory verified, morning briefing v2, hunt results, Worldgate MVPs + weekly line + strike freeze, Community Updates + briefing line, mod preview rows, awakened:// scheme). [history] 3.0.7 = the post-3.0.6 train, opened 2026-09-20 the moment Apple approved 3.0.6 (submitted 3:14 AM PST that day, approved same day) — an approval CLOSES a train, and uploading under the approved number is refused (CFBundleShortVersionString must exceed it). This has now bitten FOUR times; the bump is done at approval, not at upload. [history] 3.0.6 carried W960–W967 (Manage Vows fix, rank-bar hairline, Worldgate kill ceremony, division-up celebration, owner preview row, 3.0.6 release notes). [history] 3.0.4 = the post-3.0.3 train, opened 2026-09-11 because Apple approved 3.0.3 (live 2026-09-09) and an approval closes a train — carries W935 (weekly-board upload fix + Apple Health asked on every onboarding path). [history] 3.0.3 = the post-3.0.2 train, opened 2026-09-07 the morning after Apple approved 3.0.2 (submitted 2026-09-06 4:41 PM PT; approval closes a train — twice-bitten lesson) — carries W917-W919b (Ledger view, Streak Shields deleted, handoff 29) forward under the new number. [history] 3.0.2 = the post-release train, opened 2026-09-04 because Apple closes a train on approval (build 493 under 3.0.1 was refused: CFBundleShortVersionString must exceed the approved 3.0.1) — carries W903 (boss-sheet hotfix) + W905 (Status is the hunter profile again). 3.0.1 "MAKE IT LAND" = the repair release (W882-W890): Wave-2 progression joins cloud sync, the activation funnel is instrumented end to end, silent Wave-2 server failures leave breadcrumbs, the altar routes to a same-day first kill, the Double Dungeon stops reporting false failures and yields when the stair is unavailable, the beat What's New used to eat is chained, and every banked free engage is visible before the tap. 3.0.0 = v3 Train V1 "Ask at the Peak" (W847 review escalation ladder + W848 haptics resurrection + capstone ceremonies) FOLDED TOGETHER WITH the never-built-separately 2.5.1 (Trains 3-5 client bits: W839 funnel emitters, W840 shield notification, W843 invite links, W845 THE HUNGER client, W846 SIWA "null"-sub fix) — 2.5.1 was never uploaded, so its content ships under the v3 banner. [history] 2.5.1 opened with Train 3 "Reach Out, Measure Everything" (W834–W839: build+funnel reporting, Monday-push version gate + 600/wk ceiling, win-back push, pact-flame-at-risk push, hunt-lost push — backend already live; client = build tag on the app-open ping + funnel emitters). [history] 2.5.0 = Trains 1+2 (W820–W833), TestFlight builds 482–485, Health-blackout saga epilogues (W829–W833) — submit build 485 for App Store review. 2.4.8 SUBMITTED 2026-08-20 build 481 (W815–W819 auth saga). 2.4.9 was never uploaded — Train 1 "Honest Rails" (W820 release-gated Monday push + retirement defusal; W821 entitlement hardening, guest telemetry, quarantine recovery, PT weekly reset, relic precache, honest LB errors) folds into 2.5.0 with Train 2 "Say What's True" (W822+ legibility sweep: honest rankings hub + floor row, All-Streaks re-host, What's New unfrozen). [history] 2.4.7 APPROVED ~2026-08-14 while owner traveled (carried W805–W814: vitals row, sleep accuracy, commitment pacts, iOS 15 floor) → 2.4.8 opened with W815 session refresh (the 90-day JWT cliff fix). [history] 2.4.6 APPROVED 2026-07-30 (carried W789–W804) → 2.4.7 opened with W805 pact-flame roster chips + W806 sims-off (real-hunter boards). [history] 2.4.5 APPROVED + RELEASED (train closed by Apple 2026-07-28, upload 90186); 2.4.6 carried W789–W795 (Pacts raid sort, guest-mode toasts, version-checked Monday banner, raid start time, Hunt History breakdowns + MVP carry bonus, ranked-PvP seal) + W796–W804 (System Notice modal, crunch sync, crunch push, anti-cheat, dual-metric damage, emotes, live solo resolve, market squeeze). [history] (2.4.4 approved + eligible for distribution 2026-07-21). 2.4.5 carries W739 security-day fixes, W740 auth hardening (session-invalidate-on-delete + SIWA nonce), W741 GEAR POWER now reflects relic upgrades + set bonuses, W742 tappable "How Gear Power works" breakdown. Prior 2.4.4 carried: W656 Founder Marker, W664–W667 Pact Flames (co-op daily-streak hub + Guild-roster reskin) + W665 server-authoritative pacts, W661 First-Awakened buff/floor determinism, W662 cleared-boss fade + push, W663 co-op UX fixes, W659/660 perf sweep. [history] 2.4.1 approved; 2.4.3 carried W527–W560 (Forged Plate, ranger evasion + Bulwark, F100 Ascension finale, TIME TO SUMMIT, Accept-All, new icon/splash)
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '3.0.35-w1361';   // W1361 a set shows the relics it counts; only lit sets are active
+  const APP_BUILD_TAG = '3.0.35-w1363';   // W1363 a win is never overwritten by an overlapping check; W1362 the quote on the player card
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -1967,7 +1967,7 @@
     }
     if (cfg && cfg.cadence === 'daily') {
       const state = (typeof getBossState === 'function') ? getBossState(bossId) : null;
-      if (wasDailyBossDefeatedToday(state, now)) {
+      if (wasDailyBossDefeatedToday(state, now) || _killRewardClaimed(bossId, _localDateKey(now || new Date()))) {   // W1363 — a day's reward is paid once: never offer, or charge for, a hunt that cannot pay
         return {
           ok: false,
           reason: 'Daily hunt already cleared. Resets at midnight.',
@@ -3000,9 +3000,10 @@
   // Award a hunt kill via the shared single-shot path. Used by the
   // window-backfill resolver below when it finds a qualifying day
   // anywhere inside an active hunt window.
-  function _awardHuntKillFromBackfill(id, cfg, dayDate) {
+  function _awardHuntKillFromBackfill(id, cfg, dayDate, startedAt) {
     const state = getBossState(id);
     if (!state || state.engaged !== true) return;
+    if (startedAt !== undefined && (state.hunt_started_at || 0) !== (startedAt || 0)) return;   // W1363 — judged on an earlier hunt
     _awardSingleShotKill(id, cfg, dayDate, state);
   }
 
@@ -3167,8 +3168,17 @@
   }
   async function _bossEvalWindow(id, cfg, state, start, evalEnd, now, dry, H) {
     let _day = null;
-    const _persist = function () { if (!dry) setBossState(id, state); };
-    const _kill = function (day) { _day = day; if (!dry) _awardHuntKillFromBackfill(id, cfg, day); };
+    // W1363 — `state` was read before the Apple Health calls below, so it is never saved back whole: another check can
+    // have won this hunt meanwhile, and the old copy put the boss back on its feet, its win uncounted (Julius, 2026-11-30).
+    // Only the progress numbers are written, onto the boss as it stands now, and only while this same hunt is running.
+    const _persist = function () {
+      if (dry) return;
+      const cur = getBossState(id);
+      if (cur.engaged !== true || (cur.hunt_started_at || 0) !== (state.hunt_started_at || 0)) return;
+      ['total_progress', 'qualifying_progress', 'step_progress', 'flight_progress', 'energy_progress', 'strength_done'].forEach(function (k) { if (state[k] !== undefined) cur[k] = state[k]; });
+      setBossState(id, cur);
+    };
+    const _kill = function (day) { _day = day; if (!dry) _awardHuntKillFromBackfill(id, cfg, day, state.hunt_started_at); };
     let defeated = false;
     let _run = null;   // W1190 — a consecutive boss's days, for the early end (resolveBossHuntsAcrossWindow)
     let _startDay = null;   // W1196 — the first day of the stretch that won (a totals boss)
@@ -31333,6 +31343,45 @@
   // Returns true (and claims) the FIRST time today; false thereafter. Reset All
   // Progress sweeps hb_* (incl. this).
   const _killRewardClaimedMem = new Set();   // W465.1 — same-session fallback when localStorage throws (private mode / quota), so the reward guard can't fail OPEN and re-pay.
+  // W1363 — asks, without claiming
+  function _killRewardClaimed(id, dateStr) {
+    const k = 'hb_kill_reward_' + id + '_' + dateStr;
+    if (_killRewardClaimedMem.has(k)) return true;
+    try { return localStorage.getItem(k) === '1'; } catch (_) { return false; }
+  }
+  // W1363 — wins an overlapping check wrote over are put back, from what the phone recorded at the time: the hunt record
+  // (a solo win newer than the boss's last one) and the paid days (a boss has at least as many wins as days it has paid).
+  function _healLostKills() {
+    const paid = {}, wins = {};
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const m = /^hb_kill_reward_(.+)_\d{4}-\d{2}-\d{2}$/.exec(localStorage.key(i) || '');
+        if (m) paid[m[1]] = (paid[m[1]] || 0) + 1;
+      }
+      _loadHuntHistory().forEach(function (r) { if (r && r.mode === 'solo' && r.result === 'win' && r.boss_id && Number(r.ts) > 0) (wins[r.boss_id] = wins[r.boss_id] || []).push(Number(r.ts)); });
+    } catch (_) { return 0; }
+    const all = loadBosses();
+    let fixed = 0;
+    Object.keys(Object.assign({}, paid, wins)).forEach(function (id) {
+      const cfg = BOSSES[id];
+      if (!cfg || cfg.coopOnly || _isWeekBoss(cfg)) return;
+      const st = all[id] || { streak: 0, kill_count: 0, last_eval_date: null, engaged: false, engaged_at: null };
+      const had = Number(st.kill_count) || 0, last = Date.parse(st.last_defeated_at || '') || 0;
+      let n = had, at = last;
+      if (last || !had) {   // wins without a date (very old saves) cannot be told apart from the record's
+        const newer = (wins[id] || []).filter(function (ts) { return ts > last + 5000 && ts < Date.now() + 60000; });
+        if (newer.length) { n += newer.length; at = Math.max.apply(null, newer); }
+      }
+      n = Math.max(n, paid[id] || 0);
+      if (n <= had) return;
+      st.kill_count = n;
+      if (at > last) st.last_defeated_at = new Date(at).toISOString();
+      all[id] = st; fixed += n - had;
+    });
+    if (fixed) saveBosses(all);
+    return fixed;
+  }
+
   function _claimBossKillReward(id, dateStr) {
     const k = 'hb_kill_reward_' + id + '_' + dateStr;
     if (_killRewardClaimedMem.has(k)) return false;   // already claimed this session
@@ -58323,15 +58372,15 @@
     const replyBar = (_boardMe && _boardMe.reply_min_tier) || 'D';
     return '<div class="board-rules">' +
       '<h3 class="board-rules-title">Community rules</h3>' +
-      '<p>Agree before your first post.</p>' +
+      '<p>Agree before your first post or quote.</p>' +
       '<ul>' +
         '<li><b>Be decent.</b> No harassment, hate, threats, or slurs, toward anyone.</li>' +
         '<li><b>No personal information.</b> Not yours, not anyone else&#39;s. No phone numbers, addresses, or real names people did not share themselves.</li>' +
         '<li><b>Nothing objectionable.</b> Zero tolerance for abusive, sexual, or illegal content. Posts are filtered, and moderators remove what slips through.</li>' +
         '<li><b>Earn your voice.</b> Opening a topic takes ' + esc(topicBar) + ' rank; replying takes ' + esc(replyBar) + ' rank. Everyone can read. Hunt first, then speak.</li>' +
         '<li><b>No spam.</b> A few topics a day, a breather between posts, no links, no repeats. Rejected posts count as strikes, and strikes become a mute.</li>' +
-        '<li><b>Report what you see.</b> Every post has Report and Block. Reports reach the moderators immediately and are reviewed within 24 hours.</li>' +
-        '<li><b>Moderators decide.</b> They can remove posts and mute hunters. Repeat offenders lose the board.</li>' +
+        '<li><b>Report what you see.</b> Every post and quote has Report and Block. Reports reach the moderators immediately and are reviewed within 24 hours.</li>' +
+        '<li><b>Moderators decide.</b> They can remove posts and quotes and mute hunters. Repeat offenders lose the board.</li>' +
       '</ul>' +
       '<p class="board-rules-contact">Questions, or a report the app cannot express: <a href="mailto:' + BOARD_SUPPORT_EMAIL + '?subject=Awakened%20Community">' + BOARD_SUPPORT_EMAIL + '</a></p>' +
       '<button type="button" class="board-primary" data-board-agree>I AGREE</button>' +
@@ -62948,6 +62997,7 @@
   function _renderProfileCard(data, isOwn) {
     const body = document.getElementById('pc-body');
     if (!body) return;
+    _pcLast = data ? { data: data, own: !!isOwn } : null;   // W1362
     if (!data) { body.innerHTML = '<div class="pc-skeleton">Profile unavailable — try again.</div>'; return; }
     const rankLetter = data.rankTier || ((data.rankLabel || '').trim().split(' ')[0]) || 'E';
     const rankColor = _PC_RANK_COLORS[rankLetter] || '#a78bfa';
@@ -63054,6 +63104,7 @@
           _pcSealsHtml(isOwn ? _pinsPayload() : data.cardPins, isOwn, data, data._sim ? 0 : data.bossesSlain) +   // W1156 pins + W1303 boss kills, one list
         '</div>' +
       '</div>' +
+      _pcQuoteHtml(data, isOwn) +   // W1362
       '<div class="pcc-rec">' +
         cell('POWER', num(data.power), 'gold') + cell('BOSS KILLS', num(data.bossesSlain)) +
         cell('AVG STEPS / DAY', num(data.avgStepsPerDay)) + cell('ULTRA-RARE DROPS', num(data.ultraRareDrops)) +
@@ -63061,6 +63112,121 @@
         '<div class="pcc-bar"><i style="width:' + Math.round(Math.min(1, floor / ascentFloorTop(floor)) * 100) + '%"></i></div></div>' +   // W1344
       '</div>' +
       '<div class="pcc-actions">' + act + '</div>';   // the owner's Make moderator joins this column (_boardDecorateProfileCard)
+  }
+  // W1362 — THE QUOTE (owner 2026-11-30: "An ability to add a quote to your player card ... Creating your own bio", then
+  // "Yes build the rest using those rules"). One line under the hunter, in their own words, up to 80 characters. The own
+  // card's line is a button ("Add a quote" until there is one). Another hunter's carries a small flag: Report, Block, and a
+  // moderator's Remove / Restore. The server filters it, counts reports, hides it and forgets it (handlers/card-quote.ts).
+  const CARD_QUOTE_MAX = 80;
+  let _pcLast = null;   // the card on screen: { data, own }
+  const _PCC_PEN = '<svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.4 2.2l2.4 2.4L5 11.4l-3 .6.6-3z"/></svg>';
+  const _PCC_FLAG = '<svg width="12" height="13" viewBox="0 0 12 13" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12V1.5h7.5L8 4.2l1.5 2.7H2"/></svg>';
+  function _pcQuoteHtml(data, own) {
+    if (!data || data._sim) return '';
+    const q = String(data.cardQuote || '').trim();
+    const hidden = !!(q && data.cardQuoteHidden);
+    const line = '<span class="pcc-qtext">' + (q ? '\u201C' + esc(q) + '\u201D' : 'Add a quote') + '</span>';
+    if (own) {
+      return '<button type="button" class="pcc-quote pcc-quote--own' + (q ? '' : ' pcc-quote--none') + (hidden ? ' is-hidden' : '') + '" data-pcquote="1" aria-label="' + (q ? 'Edit your quote' : 'Add a quote') + '">' +
+        line + _PCC_PEN + (hidden ? '<small class="pcc-qnote">Hidden. Write a different one.</small>' : '') + '</button>';
+    }
+    if (!q) return '';
+    const n = data.cardQuoteReports | 0;
+    const note = hidden ? 'Hidden' + (n ? ' \u00B7 ' + n + (n === 1 ? ' report' : ' reports') : '') : (n ? n + (n === 1 ? ' report' : ' reports') : '');
+    const chip = function (attr, txt, cls) { return '<button type="button" class="pcc-qchip' + (cls || '') + '" ' + attr + '>' + txt + '</button>'; };
+    return '<div class="pcc-quote' + (hidden ? ' is-hidden' : '') + '">' + line +
+      '<button type="button" class="pcc-qflag" data-pcqflag="1" aria-label="Report this quote" aria-expanded="false">' + _PCC_FLAG + '</button>' +
+      (note ? '<small class="pcc-qnote">' + note + '</small>' : '') +
+      '<div class="pcc-qmenu hidden" data-pcqmenu>' +
+        (hidden ? '' : '<b>Report this quote</b><div>' + BOARD_REASONS.map(function (r) { return chip('data-pcqreason="' + r[0] + '"', r[1]); }).join('') + '</div>') +
+        '<div>' + chip('data-pcqblock="1"', 'Block ' + esc(_dn(data.alias)), ' pcc-qchip--d') + '</div>' +
+        (data.cardQuoteMod ? '<b>Moderator</b><div>' + (hidden ? chip('data-pcqmod="restore"', 'Restore quote') : chip('data-pcqmod="remove"', 'Remove quote', ' pcc-qchip--d')) +
+          chip('data-pcqmod="mute"', hidden ? 'Mute 7 days' : 'Remove and mute 7 days', ' pcc-qchip--d') + '</div>' : '') +
+      '</div></div>';
+  }
+  function _pcQuoteRepaint() {
+    const old = document.querySelector('#pc-body .pcc-quote');
+    if (!old || !_pcLast) return;
+    old.outerHTML = _pcQuoteHtml(_pcLast.data, _pcLast.own);
+  }
+  function _pcQuoteErr(res) {
+    const code = (res && res.code) || '';
+    if (code === 'MUTED') return 'You are muted right now, so your quote cannot change.';
+    if (code === 'RATE_LIMITED') return 'Too fast. Try again in a minute.';
+    if (code === 'NETWORK') return 'No connection. Try again.';
+    if (code === 'NOT_FOUND') return 'That quote is gone.';
+    return _boardErrMsg(res);
+  }
+  function _pcQuoteEditor(draft) {
+    const old = document.getElementById('pcq-overlay'); if (old) old.remove();
+    const ov = document.createElement('div');
+    ov.id = 'pcq-overlay'; ov.className = 'pcq-overlay'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', 'Your quote');
+    ov.innerHTML = '<form class="pcq-box"><div class="pcq-head"><b>Your quote</b><span data-pcq-count></span></div>' +
+      '<textarea class="pcq-in" rows="2" maxlength="' + CARD_QUOTE_MAX + '" aria-label="Your quote" enterkeyhint="done" autocapitalize="sentences"></textarea>' +
+      '<p class="pcq-err hidden" role="alert"></p>' +
+      '<div class="pcq-row"><button type="button" class="pcq-btn" data-pcq-cancel>Cancel</button><button type="submit" class="pcq-btn pcq-btn--go">Save</button></div></form>';
+    document.body.appendChild(ov);
+    const ta = ov.querySelector('textarea'), n = ov.querySelector('[data-pcq-count]'), err = ov.querySelector('.pcq-err'), go = ov.querySelector('.pcq-btn--go');
+    const count = function () { if (/[\r\n]/.test(ta.value)) ta.value = ta.value.replace(/\s*[\r\n]+\s*/g, ' '); n.textContent = ta.value.length + ' / ' + CARD_QUOTE_MAX; err.classList.add('hidden'); };
+    ta.value = String(draft || '').slice(0, CARD_QUOTE_MAX); count();
+    ta.addEventListener('input', count);
+    ta.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); ta.blur(); } if (e.key === 'Escape') ov.remove(); });
+    ov.querySelector('[data-pcq-cancel]').addEventListener('click', function () { ov.remove(); });
+    ov.querySelector('form').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      if (go.disabled) return;
+      const card = _pcLast, text = ta.value.trim();
+      go.disabled = true; go.textContent = 'Saving';
+      let res; try { res = await Auth.saveCardQuote(text); } catch (_) { res = { ok: false, code: 'NETWORK' }; }
+      go.disabled = false; go.textContent = 'Save';
+      if (res && res.ok) {
+        ov.remove();
+        if (card && card.own) { card.data.cardQuote = typeof res.quote === 'string' ? res.quote : text; delete card.data.cardQuoteHidden; if (_pcLast === card) _pcQuoteRepaint(); }
+        try { _hapticTick('LIGHT'); } catch (_) {}
+        return;
+      }
+      if (res && res.code === 'CONSENT_REQUIRED') {   // the rules changed, or were accepted on another account
+        _boardMe = Object.assign({}, _boardMe || {}, { consented: false }); try { localStorage.removeItem('hb_board_consent_v1'); } catch (_) {}
+        ov.remove(); openBoardRules(function () { _pcQuoteEditor(text); });
+        return;
+      }
+      err.textContent = _pcQuoteErr(res); err.classList.remove('hidden');
+    });
+    try { ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); } catch (_) {}
+  }
+  function _pcQuoteEdit() {
+    const q = (_pcLast && _pcLast.data && _pcLast.data.cardQuote) || '';
+    if (!_boardConsented()) { openBoardRules(function () { _pcQuoteEditor(q); }); return; }
+    _pcQuoteEditor(q);
+  }
+  // Report / block / moderate, from the flag's menu. Everything but a report is tap-again-to-confirm.
+  async function _pcQuoteAct(btn) {
+    const card = _pcLast; if (!card || card.own) return;
+    const alias = card.data.alias, reason = btn.getAttribute('data-pcqreason'), act = btn.getAttribute('data-pcqmod'), block = btn.hasAttribute('data-pcqblock');
+    if (!reason && act !== 'restore' && !_boardArm(btn, block ? 'Tap again to block' : act === 'mute' ? 'Tap again to mute' : 'Tap again to remove')) return;
+    btn.disabled = true;
+    let res;
+    try {
+      if (reason) res = await Auth.reportCardQuote(alias, reason);
+      else if (block) res = await Auth.boardBlockAlias(alias);
+      else res = await Auth.moderateCardQuote(alias, act === 'restore' ? 'restore' : 'remove', act === 'mute' ? 7 : 0);
+    } catch (_) { res = { ok: false, code: 'NETWORK' }; }
+    btn.disabled = false;
+    if (!res || !res.ok) { _boardToast(_pcQuoteErr(res)); return; }
+    if (reason) {
+      _boardToast(res.auto_hidden ? 'Reported. It is hidden until a moderator reviews it.' : res.already ? 'You already reported this.' : 'Reported. The moderators will review it.');
+      if (res.auto_hidden && !card.data.cardQuoteMod) card.data.cardQuote = null;
+    } else if (block) {
+      _boardLists = {};
+      _boardToast('Blocked ' + _dn(alias) + '. You will not see each other\u2019s cards or posts.');
+      if (_pcLast === card) _closeProfileCard();
+      return;
+    } else {
+      if (res.hidden) card.data.cardQuoteHidden = true; else delete card.data.cardQuoteHidden;
+      card.data.cardQuoteReports = 0;
+      _boardToast(res.hidden ? (res.muted ? 'Removed. They are muted for 7 days.' : 'Removed.') : 'Restored.');
+    }
+    if (_pcLast === card) _pcQuoteRepaint();
   }
   // W1308 — the card's line icons (Claude Design "Hunter Profile - Clean")
   const _PCC_CHEV = '<svg class="pcc-chev" width="7" height="12" viewBox="0 0 7 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1.5 5.5 6l-4 4.5"/></svg>';
@@ -65186,6 +65352,14 @@
       pcBodyEl.setAttribute('data-wd-wired', '1');
       pcBodyEl.addEventListener('click', (e) => {
         if (e.target && e.target.closest && e.target.closest('[data-wardrobe]')) { _closeProfileCard(); openWardrobe(); return; }
+        {   // W1362 — the quote: edit your own; another hunter's flag opens its menu
+          const t = e.target, hit = function (q) { return t && t.closest && t.closest(q); };
+          if (hit('[data-pcquote]')) { try { _audCue('ui_tap'); } catch (_) {} _pcQuoteEdit(); return; }
+          const fl = hit('[data-pcqflag]');
+          if (fl) { const m = fl.parentNode.querySelector('[data-pcqmenu]'); const open = m.classList.toggle('hidden') === false; fl.setAttribute('aria-expanded', String(open)); return; }
+          const qa = hit('[data-pcqreason], [data-pcqblock], [data-pcqmod]');
+          if (qa) { _pcQuoteAct(qa); return; }
+        }
         if (e.target && e.target.closest && e.target.closest('[data-pcpins]')) { try { _audCue('ui_tap'); } catch (_) {} _closeProfileCard(); openWardrobe('pins'); return; }   // W1156
         // W1154 — the title shard on the own card opens the Ascent's Titles view straight away (the tower's opening is skipped)
         if (e.target && e.target.closest && e.target.closest('[data-pctitle]')) {
@@ -78738,6 +78912,8 @@
           try { let sv = ''; try { sv = (JSON.parse(localStorage.getItem('hb_store_version') || 'null') || {}).v || ''; } catch (_) {} _updEmit('upd_push_tap', sv); } catch (_) {}   // W1108
           try { _updOpenStore(); } catch (_) {} return;
         }
+        // W1362 — a moderator's "Quote reported" push → that hunter's card
+        if (type === 'card_quote_report' && data && data.alias) { try { window.__openProfileCard(String(data.alias)); } catch (_) {} return; }
         // W929 — a reply on a topic you follow → that thread, on the Community tab.
         if (type === 'board_reply' && data && data.topicId) {
           const s0 = document.getElementById('tab-social'); if (s0) s0.click();
@@ -83128,6 +83304,7 @@
     // period checks below so they see the cleared streak/eval state
     // and short-circuit on the new engagement gate.
     try { migrateBossesToEngagementModel(); } catch (_) {}
+    try { _healLostKills(); } catch (_) {}   // W1363
     // v2.0.1 Souls currency — load (or grant first-install starting
     // balance), then try the daily login bonus (idempotent on
     // device-local calendar day). Order matters: load before grant.
