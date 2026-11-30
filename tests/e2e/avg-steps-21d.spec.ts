@@ -26,7 +26,8 @@ async function boot(page: Page, plan: { full: number; recent?: number; today?: n
       else if (i <= p.full) sd[key(d)] = p.recent ?? 0;          // inside the 21-day window (only the first `full` days have a record)
       else if (i > 21 && p.older != null) sd[key(d)] = p.older;   // outside the window
     }
-    localStorage.setItem('hb_leaderboard', JSON.stringify({ steps_daily: sd, lifetime_steps_total: 995833, lifetime_steps_start_date: '2026-05-15' }));
+    const start = new Date(); start.setHours(12, 0, 0, 0); start.setDate(start.getDate() - 100);   // always 100 days ago: a fixed date made the lifetime mean drift under the assertion on 2026-11-30
+    localStorage.setItem('hb_leaderboard', JSON.stringify({ steps_daily: sd, lifetime_steps_total: 995833, lifetime_steps_start_date: key(start) }));
   }, plan);
   await page.goto('/');
   await page.waitForFunction(() => !!(window as any).__lbSnapshot && !!document.querySelector('[data-tab="profile"]'));
