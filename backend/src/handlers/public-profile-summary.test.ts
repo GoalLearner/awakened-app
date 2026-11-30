@@ -1019,6 +1019,29 @@ describe('W1315 — title colour (cardTitleInk)', () => {
   });
 });
 
+// ── W1362 — the card's quote: an id from the app's own list, never words ──
+describe('W1362 — card quote (cardQuote)', () => {
+  const callsOf = (db: unknown) => (db as { _calls: () => { sql: string; binds: unknown[] }[] })._calls();
+  const quoteCalls = (db: unknown) => callsOf(db).filter((c) => /SET card_quote = \?/.test(c.sql));
+  it('an id is stored, null clears it, and leaving it out writes nothing', async () => {
+    for (const [body, want] of [[{ cardQuote: 'q52' }, [['q52', session.userId]]], [{ cardQuote: null }, [[null, session.userId]]], [{}, []]] as Array<[Record<string, unknown>, unknown[]]>) {
+      const db = makeDb();
+      const res = await handlePublicProfileSummaryPut(makeReq({ ...validPayload, ...body }), makeEnv(db), session);
+      expect(res.status).toBe(200);
+      expect(quoteCalls(db).map((c) => c.binds)).toEqual(want);
+    }
+  });
+  it('words, markup and anything that is not an id are refused, and nothing is written', async () => {
+    for (const bad of ['Stay hard.', 'q0', 'q12345', 'q1 ', 'Q1', '<b>', '', 7, {}, ['q1'], true]) {
+      const db = makeDb();
+      const res = await handlePublicProfileSummaryPut(makeReq({ ...validPayload, cardQuote: bad }), makeEnv(db), session);
+      expect(res.status, JSON.stringify(bad)).toBe(400);
+      expect(((await res.json()) as { error?: string }).error).toBe('INVALID_CARD_QUOTE');
+      expect(callsOf(db).filter((c) => /INSERT INTO public_profile_summary|SET card_quote/.test(c.sql)).length).toBe(0);
+    }
+  });
+});
+
 // ── W1155 — the card's pins: up to two {id, v}, JSON in card_pins, riding the W1146 look statement ──
 describe('W1155 — card pins (cardPins)', () => {
   const callsOf = (db: unknown) => (db as { _calls: () => { sql: string; binds: unknown[] }[] })._calls();

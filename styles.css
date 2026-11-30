@@ -37945,40 +37945,19 @@ button.pcc-title { cursor: pointer; -webkit-appearance: none; appearance: none; 
 .pcc-hex--violet path { fill: #140c26; stroke: #b48cff; } .pcc-hex--violet::after { color: #d9c6ff; }
 .pcc-hex--nebula path { fill: #140c26; stroke: #ffd56a; stroke-opacity: 1; } .pcc-hex--nebula::after { color: #ffe9a8; }
 /* the record: one panel, hairlines instead of five boxes */
-/* W1362 — the hunter's quote: one line or two under the hunter, in the app's italic */
+/* W1362 — the hunter's quote, chosen from the app's own list: one to three lines under the hunter */
 .pcc-quote { position: relative; z-index: 1; display: block; width: auto; margin: 16px 20px 0; padding: 0 30px; border: 0; background: none; text-align: center;
   font: italic 500 18px/1.3 "Cormorant Garamond", Georgia, serif; color: #e4e0f2; text-shadow: 0 1px 6px rgba(0,0,0,.85); overflow-wrap: anywhere; }
 button.pcc-quote { width: calc(100% - 40px); cursor: pointer; -webkit-appearance: none; appearance: none; -webkit-tap-highlight-color: transparent; }
 .pcc-quote--own svg { position: absolute; right: 4px; top: 12px; margin-top: -7px; color: #8e8ca6; }
 .pcc-quote--none svg { position: static; margin: 0 0 0 8px; vertical-align: -1px; }
 .pcc-quote--none { color: #8e8ca6; }
-.pcc-qtext { display: inline; }
-.pcc-quote.is-hidden .pcc-qtext { opacity: .45; }
-.pcc-qnote { display: block; margin-top: 4px; font: 500 12px/1.3 -apple-system, system-ui, sans-serif; color: #f0a35e; }
-.pcc-qflag { position: absolute; right: -12px; top: -8px; width: 44px; height: 40px; padding: 0; border: 0; background: none; color: #6f6d88; display: flex; align-items: center; justify-content: center; cursor: pointer; -webkit-appearance: none; appearance: none; -webkit-tap-highlight-color: transparent; }
-.pcc-qmenu { margin: 12px -30px 0; padding: 14px; border-radius: 14px; background: rgba(10,10,23,.82); box-shadow: inset 0 0 0 1px rgba(255,255,255,.09); text-align: left; text-shadow: none; }
-.pcc-qmenu.hidden { display: none; }
-.pcc-qmenu b { display: block; font: 600 13px/1.2 -apple-system, system-ui, sans-serif; color: #c9c5de; }
-.pcc-qmenu div { display: flex; flex-wrap: wrap; gap: 8px; margin: 9px 0 13px; }
-.pcc-qmenu div:last-child { margin-bottom: 0; }
-.pcc-qmenu div:first-child { margin-top: 0; }
-.pcc-qchip { min-height: 38px; padding: 0 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,.16); background: none; color: #e4e0f2; font: 500 14px/1 -apple-system, system-ui, sans-serif; cursor: pointer; -webkit-appearance: none; appearance: none; -webkit-tap-highlight-color: transparent; }
-.pcc-qchip--d { color: #fca5a5; border-color: rgba(239,68,68,.42); }
-.pcc-qchip[data-armed="1"] { background: rgba(239,68,68,.18); color: #fecaca; }
-.pcc-qchip:disabled, .pcq-btn:disabled { opacity: .55; }
-.pcq-overlay { position: fixed; inset: 0; z-index: 30010; display: flex; align-items: flex-start; justify-content: center; padding: calc(env(safe-area-inset-top, 0px) + 84px) 20px 20px; background: rgba(0,0,0,.74); }
-.pcq-box { width: 100%; max-width: 420px; margin: 0; padding: 18px; border-radius: 16px; background: #14132b; border: 1px solid rgba(255,255,255,.1); }
-.pcq-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
-.pcq-head b { font: 700 17px/1.1 "Cinzel", Georgia, serif; color: #f3f1fa; }
-.pcq-head span { font: 600 11px/1 "JetBrains Mono", ui-monospace, monospace; color: #8e8ca6; font-variant-numeric: tabular-nums; }
-.pcq-in { display: block; box-sizing: border-box; width: 100%; margin: 14px 0 0; padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(255,255,255,.14); background: #0a0a17; color: #f3f1fa; resize: none;
-  font: italic 500 19px/1.3 "Cormorant Garamond", Georgia, serif; outline: none; }
-.pcq-in:focus { border-color: #8b5cf6; }
-.pcq-err { margin: 10px 0 0; font: 500 13px/1.35 -apple-system, system-ui, sans-serif; color: #f0a35e; }
-.pcq-err.hidden { display: none; }
-.pcq-row { display: flex; gap: 10px; margin-top: 14px; }
-.pcq-btn { flex: 1; height: 46px; border-radius: 12px; border: 1px solid rgba(255,255,255,.14); background: none; color: #c9c5de; font: 600 15px/1 -apple-system, system-ui, sans-serif; cursor: pointer; -webkit-appearance: none; appearance: none; }
-.pcq-btn--go { border-color: #8b5cf6; background: #8b5cf6; color: #fff; }
+.pcc-qby { display: block; margin-top: 4px; font: 500 12px/1.3 -apple-system, system-ui, sans-serif; color: #8e8ca6; }
+.dq-pick { display: grid; grid-template-columns: minmax(0,1fr) 22px; align-items: center; column-gap: 12px; width: 100%; padding: 15px 2px; border: 0; border-top: 1px solid rgba(255,255,255,.06); background: none; text-align: left; cursor: pointer;
+  -webkit-appearance: none; appearance: none; -webkit-tap-highlight-color: transparent; }
+.dq-pick i { width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+.dq-pick[aria-pressed="true"] i { background: var(--accent); color: #fff; }
+.dq-pick i svg { width: 12px; height: 12px; display: block; }
 .pcc-rec { position: relative; margin: 20px 20px 0; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); border-radius: 16px; background: rgba(255,255,255,.028); box-shadow: inset 0 0 0 1px rgba(255,255,255,.09); }
 .pcc-cell { min-width: 0; display: flex; flex-direction: column; gap: 9px; padding: 15px 16px 16px; border-bottom: 1px solid rgba(255,255,255,.07); }
 .pcc-cell:nth-child(odd) { border-right: 1px solid rgba(255,255,255,.07); }

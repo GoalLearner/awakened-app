@@ -164,6 +164,7 @@ interface PutBody {
   cardFrame?: unknown;   // W1146 — card look ids (null = default; omitted = preserve)
   cardInk?: unknown;
   cardAura?: unknown;
+  cardQuote?: unknown;      // W1362 — the id of one of the app's own quotes ('q12'); null = none. Never words.
   cardTitleInk?: unknown;   // W1315 — the Ascent title's colour: one of the name's inks (null = the title's own tier colour)
   cardPins?: unknown;    // W1155 — up to two {id, v} pins (null = none; omitted = preserve)
   power?: unknown;
@@ -203,6 +204,7 @@ interface Validated {
   cardInk: AchField<string>;
   cardAura: AchField<string>;
   cardTitleInk: AchField<string>;   // W1315
+  cardQuote: AchField<string>;   // W1362
   cardPins: AchField<string>;    // W1155 — JSON array of {id, v}, at most two
   // Profile card (W-next) — same set/clear/preserve semantics.
   avatarId: AchField<string>;
@@ -486,6 +488,14 @@ function validate(body: PutBody):
     if (typeof raw === 'string' && lookIds[key].includes(raw)) { look[key] = { set: true, value: raw }; continue; }
     return { ok: false, code: lookCodes[key], detail: key + ' must be a known id or null.' };
   }
+  // W1362 — the card's quote: an id, never text. The list lives in the app (QUOTES); a phone shows nothing for an id it
+  // does not have, so the shape is all the server checks and a new quote needs no deploy.
+  let cardQuote: AchField<string> = { set: false, value: null };
+  if ('cardQuote' in body && body.cardQuote !== undefined) {
+    if (body.cardQuote === null) cardQuote = { set: true, value: null };
+    else if (typeof body.cardQuote === 'string' && /^q[1-9]\d{0,3}$/.test(body.cardQuote)) cardQuote = { set: true, value: body.cardQuote };
+    else return { ok: false, code: 'INVALID_CARD_QUOTE', detail: 'cardQuote must be a quote id or null.' };
+  }
   // W1155 — the card's pins: up to two {id, v}; the id must be a known pin, v is clamped to a sane count;
   // stored as a JSON string. null clears; omitted preserves (like the look slots).
   let cardPins: AchField<string> = { set: false, value: null };
@@ -580,6 +590,7 @@ function validate(body: PutBody):
       cardInk: look.cardInk,
       cardAura: look.cardAura,
       cardTitleInk: look.cardTitleInk,   // W1315
+      cardQuote,   // W1362
       cardPins,                    // W1155
       power,
       avgStepsPerDay,
@@ -788,6 +799,11 @@ export async function handlePublicProfileSummaryPut(
         session.userId,
       )
       .run();
+  }
+
+  // W1362 — the card's quote, in its own statement: a set or a clear, only when the phone sent one
+  if (v.cardQuote.set) {
+    await env.DB.prepare('UPDATE public_profile_summary SET card_quote = ? WHERE user_id = ?').bind(v.cardQuote.value, session.userId).run();
   }
 
   // W656/W698 — grant/refresh the Founder marker for a now-eligible account (>= 50

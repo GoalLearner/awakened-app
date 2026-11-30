@@ -46,7 +46,6 @@ import { handleSkinsEarn } from './handlers/skins-earn';   // W1098 — earned t
 import { capRequestBody, bodyCapFor } from './lib/body-cap';
 import { handleEntitlementsReconcile } from './handlers/iap-reconcile';
 import { handlePublicProfileSummaryPut } from './handlers/public-profile-summary';
-import { handleCardQuoteModerate, handleCardQuotePut, handleCardQuoteReport } from './handlers/card-quote';
 import { handleHallFinishPost, handleHallGet } from './handlers/hall-of-awakened';
 import { handleRankBandGet } from './handlers/leaderboard-rank-band';
 import { handlePublicProfileGet } from './handlers/public-profile-get';
@@ -559,13 +558,6 @@ export default {
             // locally (recovers a lost/delayed webhook + a restored already-owned
             // purchase). Called by the client after a purchase/restore.
             response = await handleEntitlementsReconcile(request, env, session);
-          } else if (path === '/v1/users/me/card-quote' && method === 'PUT') {
-            // W1362 — the hunter's quote on their player card; its report and moderation beside it.
-            response = await handleCardQuotePut(request, env, session);
-          } else if (path === '/v1/card-quote/report' && method === 'POST') {
-            response = await handleCardQuoteReport(request, env, session, ctx);
-          } else if (path === '/v1/card-quote/moderate' && method === 'POST') {
-            response = await handleCardQuoteModerate(request, env, session);
           } else if (path === '/v1/users/me/public-profile-summary' && method === 'PUT') {
             // v3 Phase 1z.190 — Friend rank badges MVP. Upserts the
             // caller's public_profile_summary row. Read path is the

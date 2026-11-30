@@ -85,6 +85,15 @@ describe('GET /v1/users/:alias/profile', () => {
     }
   });
 
+  // W1362 — the card's quote: its id, null when none
+  it('serves the chosen quote id, null when none was chosen', async () => {
+    for (const [v, want] of [['q52', 'q52'], [null, null], [undefined, null]] as Array<[string | null | undefined, string | null]>) {
+      const db = makeDb({ alias: 'galilea', rank_label: 'A', rank_tier: 'A', card_quote: v });
+      const b = await (await handlePublicProfileGet(req(), makeEnv(db), session, 'galilea')).json() as Record<string, unknown>;
+      expect(b.cardQuoteId).toBe(want);
+    }
+  });
+
   it('404s an unknown alias', async () => {
     const res = await handlePublicProfileGet(req(), makeEnv(makeDb(null)), session, 'ghost');
     expect(res.status).toBe(404);

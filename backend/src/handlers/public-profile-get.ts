@@ -15,7 +15,6 @@ import type { Env } from '../env';
 import type { SessionPayload } from '../session-jwt';
 import { jsonOk, jsonError } from '../lib/responses';
 import { blockedBetween } from './board';
-import { readCardQuote } from './card-quote';
 
 interface ProfileRow {
   board_role?: string | null;   // W912
@@ -31,6 +30,7 @@ interface ProfileRow {
   card_ink: string | null;
   card_aura: string | null;
   card_title_ink: string | null;   // W1315 — the title's colour (null = its tier colour)
+  card_quote?: string | null;      // W1362 — the id of one of the app's quotes (null = none)
   card_pins: string | null;    // W1155 — JSON array of {id, v}, at most two
   founder_seq: number | null;   // W656 — free Founder marker number (null = none)
   arena_title: string | null;
@@ -89,7 +89,7 @@ export async function handlePublicProfileGet(
             pps.rank_label AS rank_label, pps.rank_tier AS rank_tier,
             pps.prestige_level AS prestige,
             pps.power AS power, pps.avatar_id AS avatar_id, pps.card_bg AS card_bg, pps.arena_title AS arena_title,
-            pps.card_frame AS card_frame, pps.card_ink AS card_ink, pps.card_aura AS card_aura, pps.card_pins AS card_pins, pps.card_title_ink AS card_title_ink,
+            pps.card_frame AS card_frame, pps.card_ink AS card_ink, pps.card_aura AS card_aura, pps.card_pins AS card_pins, pps.card_title_ink AS card_title_ink, pps.card_quote AS card_quote,
             pps.founder_seq AS founder_seq,
             pps.bosses_slain_total AS bosses_slain_total,
             pps.ultra_rare_drops_total AS ultra_rare_drops_total,
@@ -128,7 +128,6 @@ export async function handlePublicProfileGet(
     return jsonError(404, 'NOT_FOUND', 'No hunter with that alias.');
   }
 
-  const quote = await readCardQuote(env, session.userId, row.user_id);   // W1362
   const stepWeek = Number(row.step_week || 0);
   // W440 — the published loadout snapshot powers "Duel a Friend's Echo". Null when unpublished
   // (older client / not yet synced) → the profile card hides the Spar-Echo button.
@@ -157,7 +156,7 @@ export async function handlePublicProfileGet(
     cardInk: row.card_ink ?? null,
     cardAura: row.card_aura ?? null,
     cardTitleInk: row.card_title_ink ?? null,   // W1315
-    ...quote,   // W1362 — the hunter's own words (cardQuote; null = none, or not for this reader)
+    cardQuoteId: row.card_quote ?? null,   // W1362
     cardPins: parseCardPins(row.card_pins),   // W1155 — the published pins; W1158 — null = never chose, [] = chose none
     founderSeq: row.founder_seq ?? null,           // W656 — Founder # (prestige badge)
     // W912 — the developer / moderator crown (board_moderators role), shown on the card.
