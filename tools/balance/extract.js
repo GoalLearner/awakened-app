@@ -95,7 +95,7 @@ const items = Object.values(CARDS).map(c => {
     source_boss: c.source_boss,
     // W306 items have source_boss:null BY DESIGN — they're shop-buyable in the
     // Marketplace (not drops), so they're obtainable, not orphans.
-    acquisition: c.source_boss ? 'drop' : 'shop',
+    acquisition: c.earned ? 'earned' : c.source_boss ? 'drop' : 'shop',   // W1358 — an Ascent floor's reward
     boss_name: boss.name || (c.source_boss || 'Marketplace (shop)'),
     boss_rank: boss.rank || c.tier,
     cadence: boss.cadence || null,

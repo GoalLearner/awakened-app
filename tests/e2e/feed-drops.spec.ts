@@ -68,11 +68,11 @@ test.describe('Mythic drops in Hunter Activity (W1229 · W1230)', () => {
   test('a mythic reveal posts one mythic_drop the server accepts, for each of the three weapons; an ultra-rare posts no mythic', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await boot(page);
-    const cat = await page.evaluate(() => { const C = (window as any).Drops.CARDS; return Object.keys(C).filter((k) => C[k].rarity === 'mythic').map((k) => ({ id: k, name: C[k].name })); });
+    const cat = await page.evaluate(() => { const C = (window as any).Drops.CARDS; return Object.keys(C).filter((k) => C[k].rarity === 'mythic' && !C[k].earned).map((k) => ({ id: k, name: C[k].name })); });   // W1358 - the dropped ones; an earned mythic (floor 100's ring) posts nothing
     expect(cat.map((c) => c.id).sort()).toEqual(Object.keys(SERVER_MYTHICS).sort());   // the two lists cannot drift
     for (const c of cat) expect(c.name, c.id).toBe(SERVER_MYTHICS[c.id]);
     await catchPosts(page);
-    for (const id of ['nightfall_blade', 'reverie_staff', 'vigil_bow', 'crown_of_eternal_night']) {
+    for (const id of ['nightfall_blade', 'reverie_staff', 'vigil_bow', 'signet_of_the_second_awakened', 'crown_of_eternal_night']) {
       await page.evaluate((id) => (window as any).__openCardReveal(id), id);
       await page.evaluate(() => { const o = document.getElementById('reveal-overlay'); if (o) o.classList.add('hidden'); });
     }

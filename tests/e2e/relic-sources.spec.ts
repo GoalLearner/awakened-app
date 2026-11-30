@@ -72,13 +72,14 @@ test.describe('Every boss that drops a relic (W1109)', () => {
       const w = window as any;
       const ids = Object.keys(w.Drops.CARDS);
       return {
-        none: ids.filter((id) => w.__relicSources(id).length === 0),
+        none: ids.filter((id) => w.__relicSources(id).length === 0 && !w.Drops.CARDS[id].earned),   // W1358 - an earned relic has a floor, not a boss
         boots: w.__relicSources('trail_worn_boots'),
         dusk: w.__relicSources('duskforge_greatblade'),
         vigil: w.__relicSources('vigil_bow'),
       };
     });
     expect(r.none).toEqual([]);
+    expect(await page.evaluate(() => (window as any).__relicSources('signet_of_the_second_awakened'))).toEqual([]);   // no boss drops it
     expect(r.boots[0]).toBe('The Steel Wolf');                 // its own boss leads
     expect(r.boots).toContain('The Footsore Herald');          // W1070 weekly boss, E
     expect(r.dusk).toContain('The Unending Road');             // W1070 weekly boss, A

@@ -1,6 +1,6 @@
 // ─────────────────────────────────────────────────────────────
 // INCREMENT THIS VERSION NUMBER WITH EVERY NETLIFY DEPLOYMENT
-const CACHE_VERSION = 'v6.582';
+const CACHE_VERSION = 'v6.583';
 // ─────────────────────────────────────────────────────────────
 
 const CACHE_NAME = 'awakened-cache-' + CACHE_VERSION;
@@ -460,6 +460,7 @@ const PRECACHE_ASSETS = [
   '/assets/items/mantle-of-the-shadow-sovereign.webp',
   '/assets/items/nightcrown-of-the-climb.webp',
   '/assets/items/restplate-of-the-wanderer.webp',
+  '/assets/items/signet-of-the-second-awakened.webp',
   '/assets/items/skyward-vigil-ring.webp',
   '/assets/items/striders-of-the-tideless-road.webp',
   '/assets/items/the_antiphon_striders.webp',

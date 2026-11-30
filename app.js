@@ -157,10 +157,10 @@
   // Single source of truth for the app's marketing version. Bump this
   // when shipping a new TestFlight / App Store build (and add the
   // matching WHATS_NEW entry below).
-  const APP_VERSION = '3.0.35';   // W1357 — 3.0.34 APPROVED 2026-11-29 (build 704 = w1356, released 10:24 AM PST), so 3.0.35 opened carrying W1357 (the profile card's step average skips zero days). [history] W1356 — 3.0.33 PULLED from review by the owner 2026-11-28 (never released; 3.0.31 is live), so 3.0.34 goes out in its place, its news in the 3.0.34 sheet. [history] W1343 — 3.0.33 SUBMITTED for review 2026-11-27 ~3:12 AM PST from build 694 (3.0.33-w1342: the half-each duo bosses, set bonuses, the 3.0.32 news), so 3.0.34 opened early (an approval refuses an upload under the approved number), carrying W1343 (the onboarding without its kicker lines; the Apple Health line says only daily totals leave the phone). [history] W1340 — 3.0.32 goes to review from build 692 (3.0.32-w1337, VALID 2026-11-26 10:28 PM PST), so 3.0.33 opened early, as W1205 and W1233 did (an approval refuses an upload under the approved number), carrying W1338 (the Shadow Army in rank order) and W1340 (the four half-each duo bosses). [history] W1324 — 3.0.31 APPROVED 2026-11-25 (submitted 10:36 PM PST from build 690 = 3.0.31-w1323: the cleaner hunter card, five new pins, title colors and Master/Grandmaster, XP past level 20, the organized Hunter Activity, the Worldgate bar locks), so 3.0.32 opened at approval. 3.0.30 and 3.0.31 shipped without an in-app What's New sheet (the newest is 3.0.29): 3.0.32's sheet should carry their news, as W1237 did. [history] W1310 — 3.0.30 RELEASED 2026-11-24 (build 683, W1305: hunters on 3.0.30-w1305 from 1:45 PM PST; Apple refused build 685 under 3.0.30: "The train version '3.0.30' is closed for new build submissions"), so 3.0.31 opened carrying W1306 (the friend feed returns every event of the last 24 hours), W1307 (every repeat rare, ultra-rare and mythic drop reaches Hunter Activity; a sold rare names its souls) and W1308/W1309 (the cleaned-up hunter card, its frame invisible). [history] W1292 — 3.0.29 APPROVED 2026-11-23 (build 674, submitted 2026-11-22 6:25 PM PST; Apple: "eligible for distribution"), so 3.0.30 opened before build 678 went up, carrying W1285-W1287 (What's New 3.0.29 rewritten, the 200K/300K pins, a drop past its cap sells for souls), W1288/W1289 (the Violet Queen), W1290 (each strike says what it hit with) and W1291 (Friends tab badges, rank-coloured strike circles, coloured strike parts). [history] W1270 — 3.0.28 APPROVED by 2026-11-21 7:06 PM PST (build 667; Apple refused build 670 under 3.0.28: "The train version '3.0.28' is closed for new build submissions"), so 3.0.29 opened carrying W1259 (the 200K pin), W1263 (waiting raid teams), W1264-W1266 (the 300K badge), W1267 (no twin hunts) and W1268/W1269 (Auto Hunts). [history] W1246 — 3.0.27 APPROVED by 2026-11-19 12:15 PM PST (Apple refused build 664 under 3.0.27: "train version '3.0.27' is closed"), so 3.0.28 opened carrying W1245 (steps: one device per day, the legitimate one with the most). [history] W1233 — 3.0.26 SUBMITTED for review 2026-11-17 (build 655, tag 3.0.26-w1230), so 3.0.27 opened early, as W1205 did (an approval refuses an upload under the approved number), carrying W1233 (duels: your ultimate, special attack and shadows, and the Echo's own). [history] W1220 — 3.0.25 APPROVED 2026-11-16 9:44 AM PST (submitted 2026-11-15 2:06 PM PST, build 651, tag 3.0.25-w1213), so 3.0.26 opened carrying W1220 (strangers' shadows fold into one feed row), W1221 (your pinned row under a board opens your card), W1222 (the like limit says what it is), W1225 (invites say "You both get 500 souls"), W1226 (a refused audio start is caught, not reported as an error), W1227 (six calorie bosses, E to S, dropping the sleep bosses' relics), W1228 (the S calorie boss drops a mythic at 1%), W1229 (a mythic drop is its own announcement to every hunter; the crown on the card and feed names) and W1230 (ultra-rares stay friends-only: the owner wanted only mythics). [history] W1205 — 3.0.25 opened 2026-11-14 BEFORE 3.0.24 was approved (3.0.24 = build 649, waiting for review since 2026-11-13): an upload under 3.0.24 is refused the moment Apple approves it, so build 650 goes up as 3.0.25 carrying W1202 (every boss in the Kill Log, the Raid group), W1203 (no 150k step cap) and W1204 (hunts named by partner). [history] W1169 — 3.0.23 APPROVED 2026-11-08 (submitted 2026-11-07 5:00 PM PST, LIVE 2:33 PM PST on the 8th; almost certainly build 628 = w1161: pins, the Wardrobe tap fix), so 3.0.24 opened carrying W1162-W1169 (the 3.0.23 store notes, the board update, matched hunt partners, Add as friend, late steps reach the board, The Patient Flame falls by itself, earned ultimates behind their flag). [history] W1134 — 3.0.22 APPROVED 2026-11-06 (submitted 4:53 AM PST from build 617 = w1132: the Shadowborn + the Elite Eight, the Rising redrawn, profile cards name the look, every open counted), so 3.0.23 opened carrying W1134 (the Worldgate counts a hunter's steps only after 2 days in the app that week). [history] W1127 — 3.0.21 LIVE on the App Store 2026-11-05 9:34 AM PST (built from w1126: no memberships, kill stamps without a title, the tier crests, the onboarding's "How did you find the Gate?"), so 3.0.22 opened carrying W1127 (the app-open ping says when it is a real open; the server counts every one per Pacific day). [history] W1124 — 3.0.20 LIVE on the App Store 2026-11-01 12:50 PM PST (built from w1120: final standings Sunday, shadows in the public feed, Shadow Army on Status); 3.0.21 opened carrying W1121 (its What's New, never shown: re-keyed to 3.0.21), W1122 (no memberships), W1124 (kill stamp without a title, inlined tier crests) and W1125 (the onboarding's last screen asks how the hunter found the app; W1126 keeps it in place when the keyboard opens). [history] W1114 — 3.0.19 approved 2026-10-30 (submitted 1:45 AM PST, w1113: shadows 1 in 5, armor upgrades, relic power by boss rank, relic cards three across); 3.0.20 opened with the feed's boss rank chips, no What's New entry yet. W1107 — 3.0.18 approved and LIVE 2026-10-28 8:02 AM PST (submitted 2026-10-27 7:41 PM PST, build 602 = w1106: the four steps trios, the Rising's nine looks, the earned line in the Wardrobe, the richer-backup offer); 3.0.19 opened at approval. [history] W1103 — 3.0.17 approved 2026-10-27 (build 600, submitted 2026-10-26 6:21 PM PST: the automatic friend hunts, the earned looks, the two-tab Wardrobe); 3.0.18 opened at approval, carrying W1102 (the app offers back a richer cloud backup). [history] W1097 — 3.0.16 approved + live 2026-10-26 (build 599, the iOS 27 fix); 3.0.17 opened at approval. Marketing version (single source of truth; prep-local-build.sh feeds this to agvtool new-marketing-version). 3.0.16 = the post-3.0.15 train, opened 2026-10-23 (W1085): 3.0.15 was submitted 2026-10-22 2:55 PM PST from build 595 (w1083: the tally, the preview row, the security pass) and approved the same day, so the train closed under it. It carries W1084 (the tally leads the 3.0.15 What's New) forward. [history] 3.0.15 = the post-3.0.14 train, opened 2026-10-22 (W1080): 3.0.14 was approved and LIVE 2026-10-21 5:08 PM PST from build 591 (w1074) — the first 592 upload was refused ("train closed"), the sixth time an approval closed a train under a build. It carries W1077/W1078 (sign-out ends the session, cloud save checksum + gzip, socket token out of the URL, invite links ask first) forward. [history] 3.0.14 = the post-3.0.13 train, opened 2026-10-21 (W1074): 3.0.13 was approved and went LIVE 2026-10-20 3:50 AM PST from build 587 (w1068), so it carries W1069 (the floor 100 curve), W1070-W1073 (the ten weekly step and sleep bosses and their drops) and the real-screen screenshots and header Apple asked for (App Review 2.3.3) forward. [history] 3.0.11 = the post-3.0.10 train, opened 2026-10-05: Apple's store lookup showed 3.0.10 LIVE (released 11:35 AM PST that day, built from w1024, so it carried W1023 the 9:45 PM finish-strong reminder and nothing after). It carries forward W1025 (Myrmidon King art), W1026 (one request for every co-op hunt) and W1027 (steps 'today' = the device's day), all pushed under the 3.0.10 tag after that build was cut. [history] 3.0.10 = the post-3.0.9 train, opened 2026-10-04 when the owner passed on Apple's approval of 3.0.9 (submitted 2026-10-02 12:41 PM PST, approved 2026-10-03; carried W1002–W1022: weekly to-do planner, to-dos first in the briefing, the Monday recap, times-a-week vows, the interactive Status tab, the Jump Manual program, the flights-hunt result fix). It carries W1023 (the 9:45 PM finish-strong reminder) forward. First TWO-DIGIT patch: every version compare in the app is numeric (_updVersionNewer, the What's New compare), never a string compare. [history] 3.0.9 = the post-3.0.8 train, opened 2026-09-25 the moment Apple approved 3.0.8 (submitted 4:57 PM PST, approved the same evening; carried W989–W1001: Items overhaul, Resolved + mod view counts, the sectioned Habits tab + to-dos v2, topic edit). [history] 3.0.8 = the post-3.0.7 train, opened 2026-09-24 the moment Apple approved 3.0.7 (build 543, submitted 1:15 AM PST, approved same day; the Worldgate In-App Event was approved in the same hour). Carries forward: the three description corrections (Ranked PvP / Streak Shields / five-hunter raid = Premium) go out WITH this version, since a description only changes with a new version. [history] 3.0.7 carried W968–W987 (vows yours + glory verified, morning briefing v2, hunt results, Worldgate MVPs + weekly line + strike freeze, Community Updates + briefing line, mod preview rows, awakened:// scheme). [history] 3.0.7 = the post-3.0.6 train, opened 2026-09-20 the moment Apple approved 3.0.6 (submitted 3:14 AM PST that day, approved same day) — an approval CLOSES a train, and uploading under the approved number is refused (CFBundleShortVersionString must exceed it). This has now bitten FOUR times; the bump is done at approval, not at upload. [history] 3.0.6 carried W960–W967 (Manage Vows fix, rank-bar hairline, Worldgate kill ceremony, division-up celebration, owner preview row, 3.0.6 release notes). [history] 3.0.4 = the post-3.0.3 train, opened 2026-09-11 because Apple approved 3.0.3 (live 2026-09-09) and an approval closes a train — carries W935 (weekly-board upload fix + Apple Health asked on every onboarding path). [history] 3.0.3 = the post-3.0.2 train, opened 2026-09-07 the morning after Apple approved 3.0.2 (submitted 2026-09-06 4:41 PM PT; approval closes a train — twice-bitten lesson) — carries W917-W919b (Ledger view, Streak Shields deleted, handoff 29) forward under the new number. [history] 3.0.2 = the post-release train, opened 2026-09-04 because Apple closes a train on approval (build 493 under 3.0.1 was refused: CFBundleShortVersionString must exceed the approved 3.0.1) — carries W903 (boss-sheet hotfix) + W905 (Status is the hunter profile again). 3.0.1 "MAKE IT LAND" = the repair release (W882-W890): Wave-2 progression joins cloud sync, the activation funnel is instrumented end to end, silent Wave-2 server failures leave breadcrumbs, the altar routes to a same-day first kill, the Double Dungeon stops reporting false failures and yields when the stair is unavailable, the beat What's New used to eat is chained, and every banked free engage is visible before the tap. 3.0.0 = v3 Train V1 "Ask at the Peak" (W847 review escalation ladder + W848 haptics resurrection + capstone ceremonies) FOLDED TOGETHER WITH the never-built-separately 2.5.1 (Trains 3-5 client bits: W839 funnel emitters, W840 shield notification, W843 invite links, W845 THE HUNGER client, W846 SIWA "null"-sub fix) — 2.5.1 was never uploaded, so its content ships under the v3 banner. [history] 2.5.1 opened with Train 3 "Reach Out, Measure Everything" (W834–W839: build+funnel reporting, Monday-push version gate + 600/wk ceiling, win-back push, pact-flame-at-risk push, hunt-lost push — backend already live; client = build tag on the app-open ping + funnel emitters). [history] 2.5.0 = Trains 1+2 (W820–W833), TestFlight builds 482–485, Health-blackout saga epilogues (W829–W833) — submit build 485 for App Store review. 2.4.8 SUBMITTED 2026-08-20 build 481 (W815–W819 auth saga). 2.4.9 was never uploaded — Train 1 "Honest Rails" (W820 release-gated Monday push + retirement defusal; W821 entitlement hardening, guest telemetry, quarantine recovery, PT weekly reset, relic precache, honest LB errors) folds into 2.5.0 with Train 2 "Say What's True" (W822+ legibility sweep: honest rankings hub + floor row, All-Streaks re-host, What's New unfrozen). [history] 2.4.7 APPROVED ~2026-08-14 while owner traveled (carried W805–W814: vitals row, sleep accuracy, commitment pacts, iOS 15 floor) → 2.4.8 opened with W815 session refresh (the 90-day JWT cliff fix). [history] 2.4.6 APPROVED 2026-07-30 (carried W789–W804) → 2.4.7 opened with W805 pact-flame roster chips + W806 sims-off (real-hunter boards). [history] 2.4.5 APPROVED + RELEASED (train closed by Apple 2026-07-28, upload 90186); 2.4.6 carried W789–W795 (Pacts raid sort, guest-mode toasts, version-checked Monday banner, raid start time, Hunt History breakdowns + MVP carry bonus, ranked-PvP seal) + W796–W804 (System Notice modal, crunch sync, crunch push, anti-cheat, dual-metric damage, emotes, live solo resolve, market squeeze). [history] (2.4.4 approved + eligible for distribution 2026-07-21). 2.4.5 carries W739 security-day fixes, W740 auth hardening (session-invalidate-on-delete + SIWA nonce), W741 GEAR POWER now reflects relic upgrades + set bonuses, W742 tappable "How Gear Power works" breakdown. Prior 2.4.4 carried: W656 Founder Marker, W664–W667 Pact Flames (co-op daily-streak hub + Guild-roster reskin) + W665 server-authoritative pacts, W661 First-Awakened buff/floor determinism, W662 cleared-boss fade + push, W663 co-op UX fixes, W659/660 perf sweep. [history] 2.4.1 approved; 2.4.3 carried W527–W560 (Forged Plate, ranger evasion + Bulwark, F100 Ascension finale, TIME TO SUMMIT, Accept-All, new icon/splash)
+  const APP_VERSION = '3.0.35';   // W1358 (the Signet, floor 100's ring) rides along. W1357 — 3.0.34 APPROVED 2026-11-29 (build 704 = w1356, released 10:24 AM PST), so 3.0.35 opened carrying W1357 (the profile card's step average skips zero days). [history] W1356 — 3.0.33 PULLED from review by the owner 2026-11-28 (never released; 3.0.31 is live), so 3.0.34 goes out in its place, its news in the 3.0.34 sheet. [history] W1343 — 3.0.33 SUBMITTED for review 2026-11-27 ~3:12 AM PST from build 694 (3.0.33-w1342: the half-each duo bosses, set bonuses, the 3.0.32 news), so 3.0.34 opened early (an approval refuses an upload under the approved number), carrying W1343 (the onboarding without its kicker lines; the Apple Health line says only daily totals leave the phone). [history] W1340 — 3.0.32 goes to review from build 692 (3.0.32-w1337, VALID 2026-11-26 10:28 PM PST), so 3.0.33 opened early, as W1205 and W1233 did (an approval refuses an upload under the approved number), carrying W1338 (the Shadow Army in rank order) and W1340 (the four half-each duo bosses). [history] W1324 — 3.0.31 APPROVED 2026-11-25 (submitted 10:36 PM PST from build 690 = 3.0.31-w1323: the cleaner hunter card, five new pins, title colors and Master/Grandmaster, XP past level 20, the organized Hunter Activity, the Worldgate bar locks), so 3.0.32 opened at approval. 3.0.30 and 3.0.31 shipped without an in-app What's New sheet (the newest is 3.0.29): 3.0.32's sheet should carry their news, as W1237 did. [history] W1310 — 3.0.30 RELEASED 2026-11-24 (build 683, W1305: hunters on 3.0.30-w1305 from 1:45 PM PST; Apple refused build 685 under 3.0.30: "The train version '3.0.30' is closed for new build submissions"), so 3.0.31 opened carrying W1306 (the friend feed returns every event of the last 24 hours), W1307 (every repeat rare, ultra-rare and mythic drop reaches Hunter Activity; a sold rare names its souls) and W1308/W1309 (the cleaned-up hunter card, its frame invisible). [history] W1292 — 3.0.29 APPROVED 2026-11-23 (build 674, submitted 2026-11-22 6:25 PM PST; Apple: "eligible for distribution"), so 3.0.30 opened before build 678 went up, carrying W1285-W1287 (What's New 3.0.29 rewritten, the 200K/300K pins, a drop past its cap sells for souls), W1288/W1289 (the Violet Queen), W1290 (each strike says what it hit with) and W1291 (Friends tab badges, rank-coloured strike circles, coloured strike parts). [history] W1270 — 3.0.28 APPROVED by 2026-11-21 7:06 PM PST (build 667; Apple refused build 670 under 3.0.28: "The train version '3.0.28' is closed for new build submissions"), so 3.0.29 opened carrying W1259 (the 200K pin), W1263 (waiting raid teams), W1264-W1266 (the 300K badge), W1267 (no twin hunts) and W1268/W1269 (Auto Hunts). [history] W1246 — 3.0.27 APPROVED by 2026-11-19 12:15 PM PST (Apple refused build 664 under 3.0.27: "train version '3.0.27' is closed"), so 3.0.28 opened carrying W1245 (steps: one device per day, the legitimate one with the most). [history] W1233 — 3.0.26 SUBMITTED for review 2026-11-17 (build 655, tag 3.0.26-w1230), so 3.0.27 opened early, as W1205 did (an approval refuses an upload under the approved number), carrying W1233 (duels: your ultimate, special attack and shadows, and the Echo's own). [history] W1220 — 3.0.25 APPROVED 2026-11-16 9:44 AM PST (submitted 2026-11-15 2:06 PM PST, build 651, tag 3.0.25-w1213), so 3.0.26 opened carrying W1220 (strangers' shadows fold into one feed row), W1221 (your pinned row under a board opens your card), W1222 (the like limit says what it is), W1225 (invites say "You both get 500 souls"), W1226 (a refused audio start is caught, not reported as an error), W1227 (six calorie bosses, E to S, dropping the sleep bosses' relics), W1228 (the S calorie boss drops a mythic at 1%), W1229 (a mythic drop is its own announcement to every hunter; the crown on the card and feed names) and W1230 (ultra-rares stay friends-only: the owner wanted only mythics). [history] W1205 — 3.0.25 opened 2026-11-14 BEFORE 3.0.24 was approved (3.0.24 = build 649, waiting for review since 2026-11-13): an upload under 3.0.24 is refused the moment Apple approves it, so build 650 goes up as 3.0.25 carrying W1202 (every boss in the Kill Log, the Raid group), W1203 (no 150k step cap) and W1204 (hunts named by partner). [history] W1169 — 3.0.23 APPROVED 2026-11-08 (submitted 2026-11-07 5:00 PM PST, LIVE 2:33 PM PST on the 8th; almost certainly build 628 = w1161: pins, the Wardrobe tap fix), so 3.0.24 opened carrying W1162-W1169 (the 3.0.23 store notes, the board update, matched hunt partners, Add as friend, late steps reach the board, The Patient Flame falls by itself, earned ultimates behind their flag). [history] W1134 — 3.0.22 APPROVED 2026-11-06 (submitted 4:53 AM PST from build 617 = w1132: the Shadowborn + the Elite Eight, the Rising redrawn, profile cards name the look, every open counted), so 3.0.23 opened carrying W1134 (the Worldgate counts a hunter's steps only after 2 days in the app that week). [history] W1127 — 3.0.21 LIVE on the App Store 2026-11-05 9:34 AM PST (built from w1126: no memberships, kill stamps without a title, the tier crests, the onboarding's "How did you find the Gate?"), so 3.0.22 opened carrying W1127 (the app-open ping says when it is a real open; the server counts every one per Pacific day). [history] W1124 — 3.0.20 LIVE on the App Store 2026-11-01 12:50 PM PST (built from w1120: final standings Sunday, shadows in the public feed, Shadow Army on Status); 3.0.21 opened carrying W1121 (its What's New, never shown: re-keyed to 3.0.21), W1122 (no memberships), W1124 (kill stamp without a title, inlined tier crests) and W1125 (the onboarding's last screen asks how the hunter found the app; W1126 keeps it in place when the keyboard opens). [history] W1114 — 3.0.19 approved 2026-10-30 (submitted 1:45 AM PST, w1113: shadows 1 in 5, armor upgrades, relic power by boss rank, relic cards three across); 3.0.20 opened with the feed's boss rank chips, no What's New entry yet. W1107 — 3.0.18 approved and LIVE 2026-10-28 8:02 AM PST (submitted 2026-10-27 7:41 PM PST, build 602 = w1106: the four steps trios, the Rising's nine looks, the earned line in the Wardrobe, the richer-backup offer); 3.0.19 opened at approval. [history] W1103 — 3.0.17 approved 2026-10-27 (build 600, submitted 2026-10-26 6:21 PM PST: the automatic friend hunts, the earned looks, the two-tab Wardrobe); 3.0.18 opened at approval, carrying W1102 (the app offers back a richer cloud backup). [history] W1097 — 3.0.16 approved + live 2026-10-26 (build 599, the iOS 27 fix); 3.0.17 opened at approval. Marketing version (single source of truth; prep-local-build.sh feeds this to agvtool new-marketing-version). 3.0.16 = the post-3.0.15 train, opened 2026-10-23 (W1085): 3.0.15 was submitted 2026-10-22 2:55 PM PST from build 595 (w1083: the tally, the preview row, the security pass) and approved the same day, so the train closed under it. It carries W1084 (the tally leads the 3.0.15 What's New) forward. [history] 3.0.15 = the post-3.0.14 train, opened 2026-10-22 (W1080): 3.0.14 was approved and LIVE 2026-10-21 5:08 PM PST from build 591 (w1074) — the first 592 upload was refused ("train closed"), the sixth time an approval closed a train under a build. It carries W1077/W1078 (sign-out ends the session, cloud save checksum + gzip, socket token out of the URL, invite links ask first) forward. [history] 3.0.14 = the post-3.0.13 train, opened 2026-10-21 (W1074): 3.0.13 was approved and went LIVE 2026-10-20 3:50 AM PST from build 587 (w1068), so it carries W1069 (the floor 100 curve), W1070-W1073 (the ten weekly step and sleep bosses and their drops) and the real-screen screenshots and header Apple asked for (App Review 2.3.3) forward. [history] 3.0.11 = the post-3.0.10 train, opened 2026-10-05: Apple's store lookup showed 3.0.10 LIVE (released 11:35 AM PST that day, built from w1024, so it carried W1023 the 9:45 PM finish-strong reminder and nothing after). It carries forward W1025 (Myrmidon King art), W1026 (one request for every co-op hunt) and W1027 (steps 'today' = the device's day), all pushed under the 3.0.10 tag after that build was cut. [history] 3.0.10 = the post-3.0.9 train, opened 2026-10-04 when the owner passed on Apple's approval of 3.0.9 (submitted 2026-10-02 12:41 PM PST, approved 2026-10-03; carried W1002–W1022: weekly to-do planner, to-dos first in the briefing, the Monday recap, times-a-week vows, the interactive Status tab, the Jump Manual program, the flights-hunt result fix). It carries W1023 (the 9:45 PM finish-strong reminder) forward. First TWO-DIGIT patch: every version compare in the app is numeric (_updVersionNewer, the What's New compare), never a string compare. [history] 3.0.9 = the post-3.0.8 train, opened 2026-09-25 the moment Apple approved 3.0.8 (submitted 4:57 PM PST, approved the same evening; carried W989–W1001: Items overhaul, Resolved + mod view counts, the sectioned Habits tab + to-dos v2, topic edit). [history] 3.0.8 = the post-3.0.7 train, opened 2026-09-24 the moment Apple approved 3.0.7 (build 543, submitted 1:15 AM PST, approved same day; the Worldgate In-App Event was approved in the same hour). Carries forward: the three description corrections (Ranked PvP / Streak Shields / five-hunter raid = Premium) go out WITH this version, since a description only changes with a new version. [history] 3.0.7 carried W968–W987 (vows yours + glory verified, morning briefing v2, hunt results, Worldgate MVPs + weekly line + strike freeze, Community Updates + briefing line, mod preview rows, awakened:// scheme). [history] 3.0.7 = the post-3.0.6 train, opened 2026-09-20 the moment Apple approved 3.0.6 (submitted 3:14 AM PST that day, approved same day) — an approval CLOSES a train, and uploading under the approved number is refused (CFBundleShortVersionString must exceed it). This has now bitten FOUR times; the bump is done at approval, not at upload. [history] 3.0.6 carried W960–W967 (Manage Vows fix, rank-bar hairline, Worldgate kill ceremony, division-up celebration, owner preview row, 3.0.6 release notes). [history] 3.0.4 = the post-3.0.3 train, opened 2026-09-11 because Apple approved 3.0.3 (live 2026-09-09) and an approval closes a train — carries W935 (weekly-board upload fix + Apple Health asked on every onboarding path). [history] 3.0.3 = the post-3.0.2 train, opened 2026-09-07 the morning after Apple approved 3.0.2 (submitted 2026-09-06 4:41 PM PT; approval closes a train — twice-bitten lesson) — carries W917-W919b (Ledger view, Streak Shields deleted, handoff 29) forward under the new number. [history] 3.0.2 = the post-release train, opened 2026-09-04 because Apple closes a train on approval (build 493 under 3.0.1 was refused: CFBundleShortVersionString must exceed the approved 3.0.1) — carries W903 (boss-sheet hotfix) + W905 (Status is the hunter profile again). 3.0.1 "MAKE IT LAND" = the repair release (W882-W890): Wave-2 progression joins cloud sync, the activation funnel is instrumented end to end, silent Wave-2 server failures leave breadcrumbs, the altar routes to a same-day first kill, the Double Dungeon stops reporting false failures and yields when the stair is unavailable, the beat What's New used to eat is chained, and every banked free engage is visible before the tap. 3.0.0 = v3 Train V1 "Ask at the Peak" (W847 review escalation ladder + W848 haptics resurrection + capstone ceremonies) FOLDED TOGETHER WITH the never-built-separately 2.5.1 (Trains 3-5 client bits: W839 funnel emitters, W840 shield notification, W843 invite links, W845 THE HUNGER client, W846 SIWA "null"-sub fix) — 2.5.1 was never uploaded, so its content ships under the v3 banner. [history] 2.5.1 opened with Train 3 "Reach Out, Measure Everything" (W834–W839: build+funnel reporting, Monday-push version gate + 600/wk ceiling, win-back push, pact-flame-at-risk push, hunt-lost push — backend already live; client = build tag on the app-open ping + funnel emitters). [history] 2.5.0 = Trains 1+2 (W820–W833), TestFlight builds 482–485, Health-blackout saga epilogues (W829–W833) — submit build 485 for App Store review. 2.4.8 SUBMITTED 2026-08-20 build 481 (W815–W819 auth saga). 2.4.9 was never uploaded — Train 1 "Honest Rails" (W820 release-gated Monday push + retirement defusal; W821 entitlement hardening, guest telemetry, quarantine recovery, PT weekly reset, relic precache, honest LB errors) folds into 2.5.0 with Train 2 "Say What's True" (W822+ legibility sweep: honest rankings hub + floor row, All-Streaks re-host, What's New unfrozen). [history] 2.4.7 APPROVED ~2026-08-14 while owner traveled (carried W805–W814: vitals row, sleep accuracy, commitment pacts, iOS 15 floor) → 2.4.8 opened with W815 session refresh (the 90-day JWT cliff fix). [history] 2.4.6 APPROVED 2026-07-30 (carried W789–W804) → 2.4.7 opened with W805 pact-flame roster chips + W806 sims-off (real-hunter boards). [history] 2.4.5 APPROVED + RELEASED (train closed by Apple 2026-07-28, upload 90186); 2.4.6 carried W789–W795 (Pacts raid sort, guest-mode toasts, version-checked Monday banner, raid start time, Hunt History breakdowns + MVP carry bonus, ranked-PvP seal) + W796–W804 (System Notice modal, crunch sync, crunch push, anti-cheat, dual-metric damage, emotes, live solo resolve, market squeeze). [history] (2.4.4 approved + eligible for distribution 2026-07-21). 2.4.5 carries W739 security-day fixes, W740 auth hardening (session-invalidate-on-delete + SIWA nonce), W741 GEAR POWER now reflects relic upgrades + set bonuses, W742 tappable "How Gear Power works" breakdown. Prior 2.4.4 carried: W656 Founder Marker, W664–W667 Pact Flames (co-op daily-streak hub + Guild-roster reskin) + W665 server-authoritative pacts, W661 First-Awakened buff/floor determinism, W662 cleared-boss fade + push, W663 co-op UX fixes, W659/660 perf sweep. [history] 2.4.1 approved; 2.4.3 carried W527–W560 (Forged Plate, ranger evasion + Bulwark, F100 Ascension finale, TIME TO SUMMIT, Accept-All, new icon/splash)
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '3.0.35-w1357';   // W1357 the profile card's step average skips zero days
+  const APP_BUILD_TAG = '3.0.35-w1358';   // W1358 the Signet of the Second Awakened: floor 100's ring, a mythic, untradeable
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -5786,6 +5786,21 @@
       bonuses:       { str: 3, vit: 6, int: 2, focus: 13, will: 9, wlt: 0 },
       bonus_ranges:  { str: [1,5], vit: [4,8], int: [0,4], focus: [11,15], will: [7,11], wlt: [0,0] },
       set_id: null, required_level: null, special_effect: 'A ranger’s volley — Arrow Volley / Snap Shot / Flame Arrow / Tumble kit.', on_equip: null, cooldown_seconds: null,
+    },
+    // W1358 — THE FLOOR-100 RING (owner 2026-11-29: "the best ring in the game ... Untradeable item as well, you can't
+    // sell it or buy it", then "maybe as a reward for defeating floor 100", "make this ring give the wakeful vigil bonus
+    // as well" and "we could make it a mythic"). `earned` = given once for beating that Ascent floor and never dropped:
+    // source_boss null keeps it out of every drop pool and out of the Collection Log. A mythic is never bought or sold
+    // already (W645/W693) and still upgrades. The rewards for DROPPING a mythic (the mega backgrounds, the mega count,
+    // the feed's "found") leave an earned one out.
+    signet_of_the_second_awakened: {
+      id: 'signet_of_the_second_awakened', name: 'Signet of the Second Awakened', slot: 'ring',
+      source_boss: null, rarity: 'mythic', tier: 'S', earned: { floor: 100 },
+      flavor: 'Taken from the hand of the First Awakened. It had been waiting for a second.',
+      art_path: 'assets/items/signet-of-the-second-awakened.webp',
+      bonuses:       { str: 8, vit: 13, int: 4, focus: 10, will: 9, wlt: 0 },
+      bonus_ranges:  { str: [6,10], vit: [11,15], int: [2,6], focus: [8,12], will: [7,11], wlt: [0,0] },
+      set_id: 'wakeful_vigil', required_level: null, special_effect: null, on_equip: null, cooldown_seconds: null,
     },
     forgewarden_gauntlets: {
       id: 'forgewarden_gauntlets', name: 'Forgewarden Gauntlets', slot: 'gloves',
@@ -17028,6 +17043,7 @@
       }
     }
     _persistAscentState(st);
+    if (advanced) { try { _grantEarnedRelics(); } catch (_) {} }   // W1358 — beating floor 100 gives the Signet
     // W618 — the fight has resolved (win / loss / forfeit all route through here), so the
     // pending-attempt marker is discharged. Clearing at the single commit point means only a
     // true mid-fight OS kill leaves it behind for _ascentReconcilePending to burn.
@@ -26031,6 +26047,37 @@
     const card = CARDS[cardId];
     return !!(card && RELIC_TRADEABLE_RARITIES[card.rarity]);
   }
+  // ── W1358 — EARNED RELICS: given once for beating an Ascent floor. Keyed to the climb itself, not to a flag: at every
+  // boot, and the moment the floor is beaten, a hunter past the floor who does not own the relic is given it (so a lost
+  // or restored inventory gets it back, and a hunter already past the floor has it on the first open).
+  function _relicEarnedHow(card) { return (card && card.earned) ? 'Beat floor ' + card.earned.floor + ' of the Ascent' : ''; }
+  function _grantEarnedRelics() {
+    try {
+      const inv = getInventory();
+      if (!inv || !inv.cards || _inventoryCorrupt) return 0;   // a corrupt save is left alone (W494: a write would wipe it)
+      const best = getAscentState().highestCleared | 0;
+      let n = 0;
+      Object.keys(CARDS).forEach(function (id) {
+        const c = CARDS[id];
+        if (!c.earned || best < c.earned.floor) return;
+        const e = inv.cards[id] || _stubCard();
+        if (e.discovered && (e.count || 0) >= 1) return;
+        e.discovered = true; e.count = 1;
+        if (!e.first_acquired_date) e.first_acquired_date = getDeviceLocalDate();
+        inv.cards[id] = e;
+        try { _stampRelicArchiveNew(id); } catch (_) {}
+        if (!Array.isArray(inv.reveal_queue)) inv.reveal_queue = [];
+        if (!inv.reveal_queue.includes(id)) inv.reveal_queue.push(id);
+        n++;
+      });
+      if (n) {
+        persistInventory();
+        setTimeout(function () { try { processRevealQueue(); } catch (_) {} }, 1200);   // waits its turn behind whatever is open (W950)
+      }
+      return n;
+    } catch (_) { return 0; }
+  }
+  try { window.__earnedRelics = { grant: _grantEarnedRelics }; } catch (_) {}   // QA
   // W671 — items were far too cheap to buy once co-op souls-farming scaled up, so
   // the BUY price is marked up 25% while the SELL price is UNCHANGED. Both used to
   // derive from one figure (sell = buy x ratio), so a naive buy bump would have
@@ -26254,6 +26301,11 @@
   // Per-card trade affordance. Owned tradeable → SELL; un-owned tradeable
   // → BUY (affordable / insufficient). Commons → '' (no control).
   function _marketAffordanceHtml(card, entry) {
+    if (card && card.earned) {   // W1358 — never bought, never sold
+      return '<button class="market-trade market-trade--sell is-disabled" type="button" disabled>' +
+        '<span class="market-trade-label">UNTRADEABLE</span>' +
+      '</button>';
+    }
     if (!card || !_relicIsTradeable(card.id)) return '';
     const owned = !!(entry && (entry.count || 0) > 0);
     if (owned) {
@@ -27645,10 +27697,12 @@
   function _buildMegaRevealDOM(card) {
     const stage = document.getElementById('sigil-bloom-stage');
     if (!stage) return;
-    const bossName = (card && _relicDroppedBy(card)) || 'Erebus, the Shadow Sovereign';   // W1109 — the boss that dropped it
+    const earned = (card && card.earned) || null;   // W1358 — given for a floor, not dropped by a boss
+    const bossName = earned ? 'Floor ' + earned.floor : (card && _relicDroppedBy(card)) || 'Erebus, the Shadow Sovereign';   // W1109 — the boss that dropped it
     const bossUpper = String(bossName).toUpperCase();
     const nm = (card && card.name) || 'Nightfall';
-    const ci = nm.indexOf(',');
+    const oi = earned ? nm.indexOf(' of ') : -1;   // W1358 — "SIGNET" / "of the Second Awakened"
+    const ci = oi >= 0 ? oi : nm.indexOf(',');
     const name1 = (ci >= 0 ? nm.slice(0, ci) : nm).trim().toUpperCase();
     const name2 = (ci >= 0 ? nm.slice(ci + 1) : '').trim();
     const flavor = (card && card.flavor) || 'Forged from the eclipse itself, its edge falls twice \u2014 once through the light, and once through the shadow that follows. The only Mythic blade in existence. Best in slot, and beyond it.';
@@ -27657,7 +27711,7 @@
     const dateStamp = _megaDateStamp();
     const art = (card && card.art_path) || 'assets/items/nightfall-blade-of-the-sovereign.webp';
     stage.innerHTML =
-      '<div class="pre-snapshot"><b>' + esc(bossUpper) + ' \u2014 DEFEATED</b></div>' +
+      '<div class="pre-snapshot"><b>' + esc(bossUpper) + ' \u2014 ' + (earned ? 'CLEARED' : 'DEFEATED') + '</b></div>' +
       '<div class="light-drain"></div>' +
       '<div class="mega-vignette"></div>' +
       '<div class="mega-rays mega-rays--umbral"></div>' +
@@ -27668,12 +27722,12 @@
       '<div class="mega-rays mega-rays--prism"></div>' +
       '<div class="mega-flash mega-flash--1"></div><div class="mega-flash mega-flash--2"></div><div class="mega-flash mega-flash--ghost"></div>' +
       '<div class="mega-systemline"></div>' +
-      '<div class="mega-wordmark"><div class="mega-wordmark-kicker">S-RANK ' + (card && card.id === 'nightfall_blade' ? 'SOVEREIGN' : 'CROWN') + ' DEFEATED</div><div class="mega-wordmark-whisper">' + (card && card.id === 'nightfall_blade' ? 'The eclipse answers.' : 'The long watch ends.') + '</div></div>' +
+      '<div class="mega-wordmark"><div class="mega-wordmark-kicker">' + (earned ? 'THE SUMMIT CLEARED' : 'S-RANK ' + (card && card.id === 'nightfall_blade' ? 'SOVEREIGN' : 'CROWN') + ' DEFEATED') + '</div><div class="mega-wordmark-whisper">' + (card && card.id === 'nightfall_blade' ? 'The eclipse answers.' : 'The long watch ends.') + '</div></div>' +
       '<div class="reveal-group">' +
         '<div class="mega-card-wrap"><div class="prism-ring"></div>' +
           '<div class="mega-card"><div class="mega-card-inner">' +
             '<div class="blade-stage">' +
-              '<div class="blade-fallback"><div class="blade-shape"></div><div class="blade-guard"></div><div class="blade-grip"></div><div class="blade-pommel"></div></div>' +
+              '<div class="blade-fallback"' + (earned ? ' style="display:none"' : '') + '><div class="blade-shape"></div><div class="blade-guard"></div><div class="blade-grip"></div><div class="blade-pommel"></div></div>' +
               '<div class="blade-art" id="megaBladeArt" style="background-image:url(\'' + art + '\')"></div>' +
               '<div class="blade-specular"></div>' +
             '</div>' +
@@ -27683,16 +27737,16 @@
           '</div></div>' +
         '</div>' +
         '<div class="rc-beats">' +
-          '<div class="rc-flex">DROP RATE <span class="odo" id="megaOdo">1%</span>\u00a0 \u2014 \u00a0' + (card && card.id === 'nightfall_blade' ? 'A MYTHIC BLADE, EARNED NOT BOUGHT' : card && card.id === 'reverie_staff' ? 'A MYTHIC FOCUS, EARNED NOT BOUGHT' : card && card.id === 'vigil_bow' ? 'A MYTHIC BOW, EARNED NOT BOUGHT' : 'A MYTHIC OF THE REALM') + '</div>' +   // W693 \u2014 mythics are uncapped now; no "1 of 1"/"only in existence" claims
-          '<div class="rc-onlypill">\u25c6 MYTHIC \u00b7 TROPHY OF THE HUNT</div>' +
-          '<div class="rc-source">DEFEATED: ' + esc(bossUpper) + '</div>' +
+          '<div class="rc-flex">' + (earned ? 'EARNED, NOT BOUGHT</div>' : 'DROP RATE <span class="odo" id="megaOdo">1%</span>\u00a0 \u2014 \u00a0' + (card && card.id === 'nightfall_blade' ? 'A MYTHIC BLADE, EARNED NOT BOUGHT' : card && card.id === 'reverie_staff' ? 'A MYTHIC FOCUS, EARNED NOT BOUGHT' : card && card.id === 'vigil_bow' ? 'A MYTHIC BOW, EARNED NOT BOUGHT' : 'A MYTHIC OF THE REALM') + '</div>') +   // W693 \u2014 mythics are uncapped now; no "1 of 1"/"only in existence" claims
+          '<div class="rc-onlypill">\u25c6 MYTHIC \u00b7 ' + (earned ? 'UNTRADEABLE' : 'TROPHY OF THE HUNT') + '</div>' +
+          '<div class="rc-source">' + (earned ? 'CLEARED: ' : 'DEFEATED: ') + esc(bossUpper) + '</div>' +
           '<div class="rc-stats">' + _megaStatBadges(card) + ((typeof WEAPON_MOVES !== 'undefined' && card && WEAPON_MOVES[card.id] && WEAPON_MOVES[card.id].indexOf('eclipse') !== -1) ? '<span class="eclipse-badge"><span class="glyph"></span>ECLIPSE \u00b7 STRIKE LANDS TWICE (\u00d72)</span>' : '') + '</div>' +
           '<div class="rc-flavor">' + esc(flavor) + '</div>' +
         '</div>' +
         '<div class="forever-mark">' +
-          '<div class="fm-label">HALL OF THE FIRST WIELDER</div>' +
-          '<div class="fm-name">FIRST WIELDER: ' + esc(wielder) + '</div>' +
-          '<div class="fm-stamp">ECLIPSE \u00b7 ' + esc(dateStamp) + '</div>' +
+          '<div class="fm-label">' + (earned ? 'THE SUMMIT' : 'HALL OF THE FIRST WIELDER') + '</div>' +
+          '<div class="fm-name">' + (earned ? 'WORN BY ' : 'FIRST WIELDER: ') + esc(wielder) + '</div>' +
+          '<div class="fm-stamp">' + (earned ? 'FLOOR ' + earned.floor : 'ECLIPSE') + ' \u00b7 ' + esc(dateStamp) + '</div>' +
           '<div class="fm-copy">Your name is now written into the Ascent.</div>' +
         '</div>' +
         '<div class="aftermath-actions"><div class="mega-continue-hint">TAP TO CLAIM YOUR LEGEND</div></div>' +
@@ -29572,7 +29626,7 @@
     // would fall to the lesser card_drop row — the card_drop write below is
     // coordinated to skip mythic so there's exactly one row.
     try {
-      if (card && (card.rarity === 'ultra_rare' || card.rarity === 'mythic')) {
+      if (card && !card.earned && (card.rarity === 'ultra_rare' || card.rarity === 'mythic')) {   // W1358 — an earned relic is not a drop
         const _isMyth = card.rarity === 'mythic';
         recordGuildActivity('ultra_rare_drop', {
           cardId:   card.id || null,
@@ -29664,7 +29718,7 @@
     document.getElementById('reveal-slot-icon').textContent  = slotIcon;
     setModalCardArt('reveal-card-art-img', card.art_path);
     document.getElementById('reveal-card-name').textContent  = card.name;
-    document.getElementById('reveal-card-source').textContent = 'From: ' + (_relicDroppedBy(card) || '—');   // W1109
+    document.getElementById('reveal-card-source').textContent = card.earned ? _relicEarnedHow(card) : 'From: ' + (_relicDroppedBy(card) || '—');   // W1109 · W1358
     document.getElementById('reveal-card-rarity').innerHTML = _relicTierChipHtml(card, { cls: 'relic-tier--lg', long: true }) +   // W991
       '<span class="carddetail-rarity-sep" aria-hidden="true">·</span><span class="reveal-card-rarity-txt">' + esc(RARITY_LABELS[card.rarity] || card.rarity) + '</span>';
     document.getElementById('reveal-card-flavor').textContent = card.flavor || '';
@@ -30029,6 +30083,7 @@
   // A card tile's one line: the first source, and how many more.
   function getCardDropSourceLabel(card) {
     if (!card) return '';
+    if (card.earned) return 'Ascent floor ' + card.earned.floor;   // W1358
     const src = relicDropSources(card.id);
     if (!src.length) return '';
     return src[0].name + (src.length > 1 ? ' +' + (src.length - 1) : '');
@@ -30477,7 +30532,7 @@
         // source hint so the user knows where to hunt. Item name
         // stays hidden until discovered.
         const rarityTeaser = RARITY_LABELS[c.rarity] || c.rarity;
-        const mysteryHint = sourceLabel
+        const mysteryHint = c.earned ? 'Beat ' + sourceLabel : sourceLabel   // W1358
           ? 'Drops from ' + sourceLabel
           : '';
         return '<div class="pokedex-cell pokedex-cell--mystery">' + (
@@ -30661,9 +30716,9 @@
     const sources = relicDropSources(card.id);   // W1109 — every boss that drops it
     if (sourceEl) sourceEl.innerHTML = sources.length
       ? sources.map(function (s) { return '<span class="mcs-src">' + esc(s.name) + (s.coop ? '<span class="mcs-coop">CO-OP</span>' : '') + '</span>'; }).join('')
-      : 'Unknown';
+      : (card.earned ? esc(_relicEarnedHow(card)) : 'Unknown');   // W1358
     if (howEl) howEl.textContent = '';   // W1332 — the sources and the HUNT BOSS button say how
-    if (huntBtn) huntBtn.disabled = !sources.length; // No boss known → can't navigate
+    if (huntBtn) { huntBtn.disabled = !sources.length; huntBtn.classList.toggle('hidden', !!card.earned); } // No boss known → can't navigate · W1358 — no boss drops it
     overlay.classList.remove('hidden');
     modal.classList.remove('hidden');
   }
@@ -30757,7 +30812,7 @@
     document.getElementById('carddetail-slot-icon').textContent = slotIcon;
     setModalCardArt('carddetail-card-art-img', card.art_path);
     document.getElementById('carddetail-name').textContent = card.name;
-    document.getElementById('carddetail-source').textContent =
+    document.getElementById('carddetail-source').textContent = card.earned ? _relicEarnedHow(card) + '. Can\u2019t be bought or sold.' :   // W1358
       'Dropped from ' + (relicSourcesText(card.id) || '—');   // W1109 — every boss that drops it
     document.getElementById('carddetail-rarity').innerHTML = _relicTierChipHtml(card, { cls: 'relic-tier--lg', long: true }) +   // W991 — "A-RANK · ULTRA-RARE"
       '<span class="carddetail-rarity-sep" aria-hidden="true">·</span><span class="carddetail-rarity-txt">' + esc(RARITY_LABELS[card.rarity] || card.rarity) + '</span>';
@@ -30787,7 +30842,7 @@
     _fillCardDetailUpgrade(card, entry); // W494 — relic upgrade row
     const acqEl = document.getElementById('carddetail-acquired');
     if (acqEl) acqEl.textContent = entry.first_acquired_date
-      ? 'First found ' + formatAcquiredDate(entry.first_acquired_date)
+      ? (card.earned ? 'Earned ' : 'First found ') + formatAcquiredDate(entry.first_acquired_date)   // W1358
       : '';
     const stackEl = document.getElementById('carddetail-stack');
     if (stackEl) stackEl.textContent = (entry.count > 1 ? 'You have ' + entry.count : '');
@@ -60057,7 +60112,7 @@
         case 'bg-boss500':   return (_publicAchievementsSummary().bossesSlainTotal | 0) >= 500;
         case 'bg-arena':     return !!_pvpRating && (_pvpTier(_pvpRating.peakElo || _pvpRating.elo).name === 'Awakened' || _pvpRating.rank === 1);
         case 'bg-mega':      return typeof getInventory === 'function' && Object.keys(CARDS).some(function (cid) {
-          return CARDS[cid].rarity === 'mythic' && (((getInventory().cards || {})[cid] || {}).count || 0) > 0;
+          return CARDS[cid].rarity === 'mythic' && !CARDS[cid].earned && (((getInventory().cards || {})[cid] || {}).count || 0) > 0;   // W1358 — dropped ones
         });
         case 'bg-streak365': return (buildAchievementContext().maxStreak | 0) >= 365;
         case 'bg-god':       return ((_loadCoopKills()['the_grinning_god'] || {}).count | 0) > 0;
@@ -60068,7 +60123,7 @@
         case 'bg-allmega': {
           if (typeof getInventory !== 'function') return false;
           const inv = getInventory().cards || {};
-          const myth = Object.keys(CARDS).filter(function (cid) { return CARDS[cid].rarity === 'mythic'; });
+          const myth = Object.keys(CARDS).filter(function (cid) { return CARDS[cid].rarity === 'mythic' && !CARDS[cid].earned; });   // W1358 — dropped ones
           return myth.length > 0 && myth.every(function (cid) { return ((inv[cid] || {}).count || 0) > 0; });
         }
         // W714 — Collection Log 100%: every discoverable relic owned. Sums have/total
@@ -63535,7 +63590,7 @@
     try { st.anomalies = Object.keys((_stirsLoad() || {}).fired || {}).length; } catch (_) {}   // W1313 — hidden quests found
     try { st.flightsLife = loadLeaderboardState().lifetime_flights_total | 0; } catch (_) {}   // W1313 — flights since this hunter began
     try { if (_pvpRating) st.tier = String(_pvpTier(_pvpRating.peakElo || _pvpRating.elo).name || 'Bronze').toLowerCase(); } catch (_) {}
-    try { const inv = getInventory().cards || {}; st.mega = Object.keys(CARDS).filter(function (cid) { return CARDS[cid].rarity === 'mythic' && ((inv[cid] || {}).count || 0) > 0; }).length; } catch (_) {}
+    try { const inv = getInventory().cards || {}; st.mega = Object.keys(CARDS).filter(function (cid) { return CARDS[cid].rarity === 'mythic' && !CARDS[cid].earned && ((inv[cid] || {}).count || 0) > 0; }).length; } catch (_) {}
     try { const inv = getInventory().cards || {}; st.mythics = MYTHIC_PIN_SLOTS.reduce(function (m, x, i) { return m | ((((inv[x.id] || {}).count) || 0) > 0 ? (1 << i) : 0); }, 0); } catch (_) {}   // W1312
     try {
       let have = 0, total = 0;
@@ -83618,6 +83673,7 @@
       // stampless devices heal from the submit response's server best instead.
       try { _ascentSelfHealFromStamps(); } catch (_) {}
       try { _rareUpgradeRefund(); } catch (_) {}   // W1174 — rares no longer upgrade: reset + refund
+      try { _grantEarnedRelics(); } catch (_) {}   // W1358 — a hunter already past floor 100 has the Signet
       // W819 — EMPTY-TOWER boot heal, throttle-proof. The W818 server-best heal
       // rides lbSubmitAllMetrics, which the 5-min debounce (and the SW's
       // stale-first-launch) can skip — the owner's first 480 boot submitted 0

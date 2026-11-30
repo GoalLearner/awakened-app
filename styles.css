@@ -21806,6 +21806,7 @@ body.habit-drag-active * {
   opacity: 0;
 }
 .reveal-overlay--sigil .sigil-bloom-stage { opacity: 1; }
+.reveal-overlay--mythic .sigil-bloom-stage { opacity: 1; }   /* W1358 - the mythic reveal plays on this stage too; without it every mythic was a dark screen */
 
 /* When sigil bloom is active, suppress the existing materialize +
    pulse on .reveal-card. The card stays hidden through every bloom
