@@ -49028,6 +49028,7 @@
   const HISTORY_UNLOCK_DAYS = 3;
   const _HIST_UNLOCK_KEY = 'hb_history_unlocked_v1';
   function _historyActiveDays() {
+    if (!HABITS_ON) return _activeDayCount();   // 4.0
     try { return Object.keys(completions).filter(d => (completions[d] || []).length > 0).length; }
     catch (_) { return 0; }   // unreadable state -> treat as new, tab stays hidden
   }

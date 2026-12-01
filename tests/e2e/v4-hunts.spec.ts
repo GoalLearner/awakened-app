@@ -1,0 +1,296 @@
+/**
+ * Awakened 4.0 -- habits are off; the game runs on boss wins.
+ *
+ * Owner, 2026-12-01: "what if you get XP for completing dungeons", "I will say just switch it off for now", "start of
+ * version 4.0". Rank XP, stats and the streak come from wins (payWin); the second tab is Hunts; everyone keeps everything.
+ */
+import { test, expect, Page } from '@playwright/test';
+
+const key = (n: number) => { const d = new Date(); d.setDate(d.getDate() - n); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const beaten = (n: number, hoursAgo: number) => ({ kill_count: n, streak: 0, engaged: false, last_defeated_at: new Date(Date.now() - hoursAgo * 3600e3).toISOString() });
+
+async function boot(page: Page, extra: Record<string, string> = {}, opts: { letter?: boolean; steps?: number; habitsOn?: boolean } = {}) {
+  await page.addInitScript(([ls, letter, on]) => {
+    const css = '#aw-notice,#boss-result-overlay,#daily-insight-sheet,#daily-insight-overlay,#awakened-splash,#fri-challenge-overlay,#fri-challenge-modal,#upd-banner,.habit-toast,#rh-sheet,#rh-scrim{display:none!important;visibility:hidden!important;pointer-events:none!important}';
+    const inject = () => { const r = document.head || document.documentElement; if (r && !document.getElementById('e2e-k')) { const s = document.createElement('style'); s.id = 'e2e-k'; s.textContent = css; r.appendChild(s); } };
+    inject(); document.addEventListener('DOMContentLoaded', inject);
+    if (sessionStorage.getItem('__v4')) return; sessionStorage.setItem('__v4', '1');
+    { const d = new Date(); localStorage.setItem('hb_daily_insight_last_shown', d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0')); }
+    ['hb_onboarding_seen_v2', 'hb_welcomed', 'hb_hunter_name_claimed', 'hb_cloud_restore_dismissed', 'hb_bosses_engagement_migrated', 'hb_first_completion_bonus_v1', 'hb_tour_first_vow_v1', 'hb_tour_welcome_back_v1', 'hb_tour_day3_v1', 'hb_tour_day7_v1',
+      'hb_fg_guide_v1', 'hb_fm_pointer_seen', 'hb_notif_perm_requested', 'hb_tour_quests_v1', 'hb_tour_items_v1', 'hb_healthkit_prompted', 'hb_asc_nudge_v1'].forEach((k) => localStorage.setItem(k, '1'));
+    localStorage.setItem('hb_habits', JSON.stringify([{ id: 'r-a', name: 'Hydrate', emoji: '', difficulty: 'easy', type: 'build', primaryStat: 'VIT' }, { id: 'r-b', name: 'Read', emoji: '', difficulty: 'hard', type: 'build', custom: true, primaryStat: 'INT' }]));
+    localStorage.setItem('hb_completions', JSON.stringify({ '2026-06-01': ['r-a'], '2026-06-02': ['r-a', 'r-b'] }));
+    localStorage.setItem('hb_points', '0');
+    localStorage.setItem('hb_whats_new_seen', '99.99.99'); localStorage.setItem('hb_onboarding_first_xp_date', '2026-01-01');
+    localStorage.setItem('hb_dd_v1', JSON.stringify({ day: 3, sealed: [true, true, true], done: true, startedAt: 1 }));
+    localStorage.setItem('hb_souls', JSON.stringify({ balance: 500, totalEarned: 500, totalSpent: 0, lastDailyBonusDate: '2999-01-01' }));
+    if (!letter) localStorage.setItem('hb_v4_letter', '1');
+    if (on) localStorage.setItem('aw_habits_on', '1');
+    Object.entries(ls as Record<string, string>).forEach(([k, v]) => localStorage.setItem(k, v));
+  }, [extra, !!opts.letter, !!opts.habitsOn] as [Record<string, string>, boolean, boolean]);
+  await page.goto('/');
+  await page.waitForFunction(() => !!(window as any).__v4 && !!(window as any).Health);
+  await page.waitForTimeout(700);
+}
+const ls = (page: Page, k: string) => page.evaluate((x) => { try { return JSON.parse(localStorage.getItem(x)!); } catch (_) { return localStorage.getItem(x); } }, k);
+const pts = (page: Page) => page.evaluate(() => { (window as any).__v4.settle(); return Number(localStorage.getItem('hb_points')); });
+const win = (page: Page, kind: string, id: string, rank: string, day = '') => page.evaluate((a) => (window as any).__v4.payWin(...a), [kind, id, rank, day] as any);
+const statPts = async (page: Page) => { const s = await ls(page, 'hb_stats'); return Object.fromEntries(['STR', 'VIT', 'INT', 'FOCUS', 'WILL', 'WLT'].map((k) => [k, (s[k] && s[k].pts) || 0])); };
+// the marks a new stat level and a first class add are not what is tested here
+const NOBONUS = { hb_stat_bonuses: JSON.stringify(['STR', 'VIT', 'INT', 'FOCUS', 'WILL', 'WLT'].flatMap((s) => [5, 10, 15, 20].map((l) => s + '_' + l))) };
+
+test.describe('a win pays', () => {
+  test('by the boss\'s rank, and the day after 150 pays half', async ({ page }) => {
+    await boot(page, { ...NOBONUS, hb_points: '40000' });
+    expect(await win(page, 'daily', 'the_worldspine', 'S')).toBe(75);
+    expect(await win(page, 'daily', 'the_calorie_colossus', 'S')).toBe(75);
+    expect(await win(page, 'daily', 'erebus_the_shadow_sovereign', 'S')).toBe(38);   // past 150
+    expect(await win(page, 'weekly', 'the_seventh_night', 'S')).toBe(225);           // weekly: three times, and no day's cap
+    expect(await win(page, 'raid', 'the_grinning_god', 'S')).toBe(150);
+    expect(await win(page, 'worldgate', 'worldgate', '')).toBe(50);
+    expect(await pts(page)).toBe(40000 + 75 + 75 + 38 + 225 + 150 + 50);
+  });
+  test('less for a boss the hunter has outgrown', async ({ page }) => {
+    await boot(page, { ...NOBONUS, hb_points: '3000' });   // B
+    expect(await win(page, 'daily', 'a', 'B')).toBe(45);
+    expect(await win(page, 'daily', 'b', 'C')).toBe(15);
+    expect(await win(page, 'daily', 'c', 'D')).toBe(5);
+    expect(await win(page, 'daily', 'd', 'E')).toBe(2);
+  });
+  test('trains what was chosen, and Wealth whatever was', async ({ page }) => {
+    await boot(page, { ...NOBONUS, hb_points: '40000' });
+    const zero = { STR: 0, VIT: 0, INT: 0, FOCUS: 0, WILL: 0, WLT: 0 };
+    expect(await statPts(page)).toEqual(zero);
+    await page.evaluate(() => (window as any).__v4.train('magic'));
+    await win(page, 'raid', 'the_grinning_god', 'S');   // 150: 75 to Magic, 37.5 to Wealth
+    expect(await statPts(page)).toEqual({ ...zero, INT: 75, VIT: 75, WLT: 37 });
+    await page.evaluate(() => (window as any).__v4.train('balanced'));
+    await win(page, 'raid', 'the_grinning_god', 'S');   // 25 to each, and the half point waits for its other half
+    expect(await statPts(page)).toEqual({ STR: 25, VIT: 100, INT: 100, FOCUS: 25, WILL: 25, WLT: 75 });
+    expect(await page.evaluate(() => (window as any).__v4.train('nonsense'))).toBe(false);
+  });
+  test('a real hunt pays once: the Wolf, from the steps to the strike', async ({ page }) => {
+    await boot(page, NOBONUS);
+    await page.evaluate(() => { const H = (window as any).Health; H.isAvailable = () => true; H.permissionStatus = () => 'granted'; const t0 = new Date(); t0.setHours(0, 0, 0, 0);
+      H.getStepsToday = async () => 2600; H.getStepsBetween = async (s: string) => (Date.parse(s) >= t0.getTime() ? 2600 : 0);
+      for (const z of ['getFlightsClimbedToday', 'getFlightsClimbedBetween', 'getActiveEnergyBetween']) H[z] = async () => 0;
+      for (const z of ['getStrengthWorkoutsBetween', 'getAnyWorkoutsBetween']) H[z] = async () => []; for (const z of ['getSleepLastNight', 'getAnyWorkoutsToday', 'getStrengthWorkoutsToday']) H[z] = async () => null; H.getSleepBetween = async () => ({ byDate: {} }); });
+    await page.locator('#tab-habits').dispatchEvent('click');
+    await page.evaluate(() => (window as any).__readyHunt.scan());
+    const offers: string[] = await page.evaluate(() => (window as any).__readyHunt.offers());
+    const before = await pts(page);
+    if (offers.includes('the_steel_wolf')) await page.evaluate(() => { (window as any).openReadyHunt && (window as any).openReadyHunt(); });
+    await page.locator('[data-hb-boss="the_steel_wolf"]').dispatchEvent('click');
+    await page.waitForTimeout(400);
+    await page.evaluate(() => { const b = document.querySelector('#rh-sheet [data-rh-strike], #rh-sheet .rh-strike') as HTMLElement | null; if (b) b.click(); });
+    await expect.poll(async () => (await pts(page)) - before, { timeout: 12_000 }).toBe(15);
+    await page.evaluate(() => (window as any).__readyHunt.scan());
+    await page.waitForTimeout(1500);
+    expect((await pts(page)) - before).toBe(15);
+    expect((await ls(page, 'hb_win_days'))[key(0)]).toBe(1);
+  });
+});
+
+test.describe('the switch, once, for a hunter who was here before 4.0', () => {
+  const HIST = JSON.stringify([
+    { mode: 'solo', boss_id: 'the_steel_wolf', result: 'win', ts: Date.now() - 2 * 3600e3 },
+    { mode: 'solo', boss_id: 'the_glass_strider', result: 'win', ts: Date.now() - 26 * 3600e3 },
+    { mode: 'coop', boss_id: 'the_twin_maw', result: 'win', ts: Date.now() - 50 * 3600e3 },
+    { mode: 'solo', boss_id: 'the_steel_wolf', result: 'loss', ts: Date.now() - 60 * 3600e3 },
+    { mode: 'solo', boss_id: 'the_steel_wolf', result: 'win', ts: Date.now() - 20 * 86400e3 },   // too long ago
+  ]);
+  test('the last 14 days of wins are paid once, and never again', async ({ page }) => {
+    await boot(page, { ...NOBONUS, hb_hunt_history: HIST });
+    expect(await ls(page, 'hb_v4')).toMatchObject({ wins: 3, xp: 50 });   // 15 (the duo, E) + 20 (D) + 15
+    const p = await pts(page);
+    expect(p).toBe(50);
+    await page.reload(); await page.waitForFunction(() => !!(window as any).__v4); await page.waitForTimeout(1500);
+    expect(await pts(page)).toBe(p);
+    expect(await page.evaluate(() => (window as any).__v4.sw())).toBe(false);
+  });
+  test('the letter says it, and is read once', async ({ page }) => {
+    await boot(page, { ...NOBONUS, hb_hunt_history: HIST }, { letter: true });
+    const l = page.locator('#v4-letter');
+    await expect(l).toBeVisible({ timeout: 8000 });
+    await expect(l).toContainText('You keep everything.');
+    await expect(l).toContainText('3 wins, 50 XP');
+    await l.locator('[data-train="ranged"]').click();
+    await l.locator('.v4l-go').click();
+    await expect(l).toHaveCount(0);
+    expect(await page.evaluate(() => (window as any).__v4.training())).toBe('ranged');
+    await page.reload(); await page.waitForFunction(() => !!(window as any).__v4); await page.waitForTimeout(2500);
+    await expect(l).toHaveCount(0);
+  });
+  test('rank, XP, stats, souls and habits are what they were', async ({ page }) => {
+    const st = JSON.stringify({ STR: { pts: 3777 }, VIT: { pts: 4309 }, INT: { pts: 3174 }, FOCUS: { pts: 4977 }, WILL: { pts: 6650, over: 315 }, WLT: { pts: 2296 } });
+    await boot(page, { ...NOBONUS, hb_points: '34796', hb_stats: st, hb_class: 'WILL' });
+    expect(await pts(page)).toBe(34796);
+    expect(await ls(page, 'hb_stats')).toEqual(JSON.parse(st));
+    expect((await ls(page, 'hb_souls')).balance).toBeGreaterThanOrEqual(500);
+    expect((await ls(page, 'hb_habits')).length).toBe(2);
+    expect(Object.keys(await ls(page, 'hb_completions')).length).toBe(2);
+    expect(await page.evaluate(() => localStorage.getItem('hb_class'))).toContain('WILL');
+  });
+  test('a hunter who begins in 4.0 has nothing to catch up and no letter', async ({ page }) => {
+    await boot(page, { hb_v4: JSON.stringify({ at: 1, fresh: 1 }), hb_hunt_history: HIST }, { letter: true });
+    await page.waitForTimeout(2500);
+    expect(await pts(page)).toBe(0);
+    await expect(page.locator('#v4-letter')).toHaveCount(0);
+  });
+  test('what the switch writes rides the cloud save', async ({ page }) => {
+    await boot(page, NOBONUS);
+    const src = await page.evaluate(async () => (await fetch('/app.js')).text());
+    for (const k of ['hb_training', 'hb_train_carry', 'hb_win_days', 'hb_day_streak_seed', 'hb_day_streak_best', 'hb_day_streak_paid', 'hb_v4', 'hb_v4_letter']) expect(src, k).toContain("'" + k + "'");
+  });
+});
+
+test.describe('the day streak', () => {
+  const days = (...n: number[]) => JSON.stringify(Object.fromEntries(n.map((x) => [key(x), 1])));
+  const streak = (page: Page) => page.evaluate(() => (window as any).__v4.dayStreak());
+  test('days with a win, back from today; today is still to play for', async ({ page }) => {
+    await boot(page, { ...NOBONUS, hb_win_days: days(0, 1, 2) });
+    expect(await streak(page)).toMatchObject({ count: 3, today: true });
+    await page.evaluate((v) => localStorage.setItem('hb_win_days', v), days(1, 2, 3));
+    expect(await streak(page)).toMatchObject({ count: 3, today: false });
+  });
+  test('one day off a week, not two', async ({ page }) => {
+    await boot(page, { ...NOBONUS, hb_win_days: days(0) });
+    const n = await page.evaluate(() => {
+      // a fixed run: a day off in each of two different weeks holds, two in one week end it
+      const k = (d: Date) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      const at = (back: number) => { const d = new Date(); d.setDate(d.getDate() - back); return d; };
+      const put = (off: number[]) => { const m: Record<string, number> = {}; for (let i = 0; i < 20; i++) if (off.indexOf(i) < 0) m[k(at(i))] = 1; localStorage.setItem('hb_win_days', JSON.stringify(m)); return (window as any).__v4.dayStreak().count; };
+      const sat = (new Date().getDay() + 1) % 7 || 7;            // days back to the last Saturday
+      const oneEach = put([sat, sat + 7]);                        // one in each of two weeks
+      const two = put([sat, sat - 0 + 1]);                        // two in one week
+      return { oneEach, two, sat };
+    });
+    expect(n.oneEach).toBe(18);
+    expect(n.two).toBe(n.sat);
+  });
+  test('Perfect Days from before carry over and count on', async ({ page }) => {
+    await boot(page, { ...NOBONUS, hb_perfect_streak: JSON.stringify({ count: 66, lastDate: key(1), prevCount: 65, prevLastDate: key(2) }) });
+    expect(await streak(page)).toMatchObject({ count: 66, best: 66 });
+    await win(page, 'daily', 'the_steel_wolf', 'E');
+    expect(await streak(page)).toMatchObject({ count: 67, best: 67, today: true });
+    expect((await ls(page, 'hb_souls')).balance).toBeLessThan(800);   // 30 days was reached before: nothing is paid for it now
+  });
+  test('thirty days pay 300 souls, once', async ({ page }) => {
+    await boot(page, { ...NOBONUS, hb_win_days: days(...Array.from({ length: 29 }, (_, i) => i + 1)) });
+    const before = (await ls(page, 'hb_souls')).balance;
+    await win(page, 'daily', 'the_steel_wolf', 'E');
+    expect((await ls(page, 'hb_souls')).balance - before).toBe(300);
+    await win(page, 'daily', 'the_insomniac', 'E');
+    expect((await ls(page, 'hb_souls')).balance - before).toBe(300);
+  });
+});
+
+test.describe('the Hunts tab', () => {
+  const LB = (steps: number) => JSON.stringify({ steps_daily: { [key(0)]: steps, [key(1)]: 5000 }, flights_daily: { [key(0)]: 5 }, energy_daily: { [key(0)]: 160 }, sleep_hours_daily: { [key(0)]: 7.2 }, workout_daily: {} });
+  test('an E hunter sees the E bosses on their roads, beaten and not', async ({ page }) => {
+    await boot(page, { ...NOBONUS, hb_leaderboard: LB(1200), hb_bosses: JSON.stringify({ the_insomniac: beaten(1, 0) }) });
+    await page.locator('#tab-habits').dispatchEvent('click');
+    const b = page.locator('#hunt-board');
+    await expect(b.locator('.hb-road-label').first()).toHaveText('Steps');
+    await expect(b.locator('.hb-road-value').first()).toHaveText('1,200');
+    await expect(b.locator('[data-hb-boss="the_steel_wolf"]')).toHaveClass(/hb-boss--open/);
+    await expect(b.locator('[data-hb-boss="the_insomniac"]')).toHaveClass(/hb-boss--beaten/);
+    await expect(b.locator('[data-hb-boss="the_marathon_wraith"]')).toHaveCount(0);   // C: not opened yet
+    await expect(b.locator('[data-hb-boss="the_footsore_herald"]')).toHaveCount(1);
+    expect(await b.locator('.hb-boss, .hb-row').count()).toBe(5);
+  });
+  test('an S hunter sees all thirty-five', async ({ page }) => {
+    await boot(page, { ...NOBONUS, hb_points: '13000', hb_leaderboard: LB(1200) });
+    await page.locator('#tab-habits').dispatchEvent('click');
+    await expect(page.locator('#hunt-board [data-hb-boss]')).toHaveCount(35);
+    await expect(page.locator('#hunt-board .hb-row')).toHaveCount(9);
+  });
+  test('a boss opens its own sheet', async ({ page }) => {
+    await boot(page, { ...NOBONUS, hb_leaderboard: LB(300) });
+    await page.locator('#tab-habits').dispatchEvent('click');
+    await page.locator('[data-hb-boss="the_carouser"]').dispatchEvent('click');
+    await expect(page.locator('#boss-fs-overlay')).toContainText('The Carouser');
+  });
+  test('the phone, small and large, with the longest boards: nothing spills sideways', async ({ page }) => {
+    for (const w of [320, 430]) {
+      await page.setViewportSize({ width: w, height: 800 });
+      await boot(page, { ...NOBONUS, hb_points: '13000', hb_leaderboard: LB(1200) });
+      await page.locator('#tab-habits').dispatchEvent('click');
+      await page.waitForTimeout(300);
+      const over = await page.evaluate(() => { const b = document.getElementById('hunt-board')!; return Array.from(b.querySelectorAll('.hb-boss,.hb-row,.hb-road-top')).filter((e) => { const r = e.getBoundingClientRect(); return r.left < -0.5 || r.right > innerWidth + 0.5; }).length; });
+      expect(over, String(w)).toBe(0);
+      await page.evaluate(() => sessionStorage.clear());
+    }
+  });
+  test('the views: Hunts, To-do, Ledger, and no habit button anywhere', async ({ page }) => {
+    await boot(page, { ...NOBONUS, hb_leaderboard: LB(4200), hb_win_days: JSON.stringify({ [key(0)]: 2, [key(1)]: 1, [key(2)]: 1 }) });
+    await page.locator('#tab-habits').dispatchEvent('click');
+    await expect(page.locator('#main-footer')).toBeHidden();
+    await expect(page.locator('.hb-streak')).toHaveText('3 day streak');
+    await page.locator('[data-vows-view="todo"]').dispatchEvent('click');
+    await expect(page.locator('#hunt-board')).toBeHidden();
+    await page.locator('[data-vows-view="ledger"]').dispatchEvent('click');
+    await expect(page.locator('.lg-row').first()).toContainText('Hunts won');
+    for (const i of [1, 2, 3]) { await page.locator('.hg-view-tab').nth(i).dispatchEvent('click'); await page.waitForTimeout(150); }
+    await expect(page.locator('.hg-ach-count')).toBeVisible();
+    await page.locator('[data-vows-view="today"]').dispatchEvent('click');
+    await expect(page.locator('#hunt-board')).toBeVisible();
+  });
+});
+
+test.describe('Status and gear', () => {
+  test('three styles, and what is trained', async ({ page }) => {
+    await boot(page, { ...NOBONUS, hb_stats: JSON.stringify({ STR: { pts: 6650 }, VIT: { pts: 0 }, INT: { pts: 1650 }, FOCUS: { pts: 825 }, WILL: { pts: 825 }, WLT: { pts: 825 } }), hb_class: 'STR' });
+    await page.locator('#tab-profile').dispatchEvent('click');
+    const r = page.locator('#sc-radar-wrap');
+    await expect(r).toContainText('MELEE'); await expect(r).toContainText('MAX');
+    await expect(r).toContainText('MAGIC'); await expect(r).toContainText('Lv.10');   // (0 + 1,650) / 2 = 825
+    await expect(r).toContainText('RANGED');
+    for (const gone of ['STR', 'VIT', 'FOCUS', 'WILL', 'WLT']) await expect(r).not.toContainText(gone);
+    await expect(page.locator('.sc-metrics--three')).toContainText('+10%');
+    await page.locator('.sc-train [data-train="magic"]').dispatchEvent('click');
+    expect(await page.evaluate(() => (window as any).__v4.training())).toBe('magic');
+    await page.locator('#sc-radar-wrap [data-statid="MAGIC"]').first().dispatchEvent('click');
+    await expect(page.locator('#stat-detail-train')).toHaveText('Training Magic');
+    await expect(page.locator('#stat-detail-habits')).toBeHidden();
+  });
+  test('a relic says what it does in the three', async ({ page }) => {
+    await boot(page, NOBONUS);
+    const t = await page.evaluate(() => { const w = window as any; return { b: w.cardStatBadgesHtml ? w.cardStatBadgesHtml({ bonuses: { str: 2, vit: 6, int: 1, focus: 3, will: 4, wlt: 0 } }) : null }; });
+    if (t.b) { expect(t.b).toContain('MAGIC'); expect(t.b).toContain('RANGED'); expect(t.b).not.toContain('VIT'); }
+  });
+});
+
+test.describe('nothing speaks of habits', () => {
+  const RX = /\b(habits?|vows?|perfect days?|morning routine)\b/i;
+  const OK = [/The Vow Keeper/g, /Vow Ring/g, /Ring of the Unbroken Vow/g, /Last Vow/g, /The Vow-Eater/g];
+  for (const points of ['0', '13000']) test('on any tab, at ' + points + ' XP', async ({ page }) => {
+    await boot(page, { ...NOBONUS, hb_points: points, hb_win_days: JSON.stringify({ [key(0)]: 2, [key(1)]: 1, [key(2)]: 1 }) });
+    for (const id of ['tab-habits', 'tab-profile', 'tab-quests', 'tab-items', 'tab-social']) {
+      await page.locator('#' + id).dispatchEvent('click'); await page.waitForTimeout(500);
+      let t = await page.evaluate(() => (document.body as HTMLElement).innerText);
+      OK.forEach((r) => { t = t.replace(r, ''); });
+      const m = t.match(RX);
+      expect(m ? t.slice(Math.max(0, m.index! - 60), m.index! + 60) : '', id).toBe('');
+    }
+  });
+  test('in Settings', async ({ page }) => {
+    await boot(page, NOBONUS);
+    await page.locator('#settings-btn').dispatchEvent('click'); await page.waitForTimeout(400);
+    await page.evaluate(() => document.querySelectorAll('#settings-sheet .settings-collapsible-body').forEach((b) => b.classList.remove('settings-collapsible-body--collapsed')));
+    const t = await page.locator('#settings-sheet').evaluate((e) => (e as HTMLElement).innerText);
+    const m = t.match(RX);
+    expect(m ? t.slice(Math.max(0, m.index! - 60), m.index! + 60) : '').toBe('');
+  });
+});
+
+test.describe('the switch back', () => {
+  test('with habits on, the list is there and a win pays no XP', async ({ page }) => {
+    await boot(page, NOBONUS, { habitsOn: true });
+    await page.locator('#tab-habits').dispatchEvent('click');
+    await expect(page.locator('#habit-list .habit-item')).toHaveCount(2);
+    await expect(page.locator('#hunt-board')).toHaveCount(0);
+    expect(await win(page, 'daily', 'the_steel_wolf', 'E')).toBe(0);
+    expect(await ls(page, 'hb_v4')).toBe(null);
+  });
+});
