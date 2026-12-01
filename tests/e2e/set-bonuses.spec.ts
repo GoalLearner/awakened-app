@@ -120,6 +120,9 @@ test.describe('W1361 — set bonuses', () => {
       await page.setViewportSize({ width: w, height: 800 });
       await open(page, OWNER);
       await panel(page, 'wakeful_vigil').locator('.set-more').click();
+      // The sets' own box, from the page's left edge: the Armory's header can be wider than a 320-point screen while the web
+      // fonts are still loading, and the tap above then scrolls the page sideways under everything (failed CI on 2026-11-30).
+      await page.evaluate(() => { document.getElementById('equipment-modal')!.scrollLeft = 0; });
       const off = await page.evaluate(() => [].filter.call(document.querySelectorAll('#hunter-build-sets *'), (e: any) => { const r = e.getBoundingClientRect(); return r.width > 0 && (r.right > innerWidth + 0.5 || r.left < -0.5); }).length);
       expect(off).toBe(0);
       const tiles = await page.evaluate(() => [].map.call(document.querySelectorAll('[data-set="sovereign_regalia"] .set-relic__thumb'), (e: any) => Math.round(e.getBoundingClientRect().width)) as number[]);
