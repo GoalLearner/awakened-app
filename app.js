@@ -38946,7 +38946,13 @@
     const ups = [];
     let statRose = false;
     STATS.forEach(function (st) { if (statLevel((stats[st.id] && stats[st.id].pts) || 0) > b.lv[st.id]) statRose = true; });
-    STYLES3.forEach(function (st) { const from = b.lv[st.id], to = styleLevel(st); if (to > from) ups.push({ stat: st, from: from, to: to, bonusPts: 0 }); });
+    STYLES3.forEach(function (st) {
+      const from = b.lv[st.id], to = styleLevel(st);
+      if (to <= from) return;
+      let bonus = 0;   // what its own stats' marks (5, 10, 15, 20) added to rank XP
+      st.of.forEach(function (id) { const lv = statLevel((stats[id] && stats[id].pts) || 0); for (let l = b.lv[id] + 1; l <= lv; l++) { const t = STAT_BONUS_THRESHOLDS.find(function (x) { return x.level === l; }); if (t) bonus += t.pts; } });
+      ups.push({ stat: st, from: from, to: to, bonusPts: bonus });
+    });
     if (ups.length) levelUpQueue.push({ type: 'statUp', ups: ups });
     if (!major && b.div) {
       try {
@@ -39273,6 +39279,7 @@
           statBonuses.add(key);
           totalPoints += thr.pts;
           bonusAwarded = true;
+          if (!HABITS_ON) return;   // 4.0 — the LEVEL UP screen says the bonus, by style
           achQueue.push({
             label: 'STAT BONUS',
             icon: st.icon,
@@ -39354,6 +39361,7 @@
   }
 
   function isClassShifting() {
+    if (!HABITS_ON) return false;   // 4.0 — a class is kept
     if (!currentClass || currentClass === 'CIVILIAN' || currentClass === 'SAGE') return false;
     const levels    = _statLevels();
     const top       = levels[0];
@@ -42374,7 +42382,7 @@
     });
     const long = _hbLong();
     if (long.length) {
-      h += '<h3 class="hb-h">Over days</h3><div class="hb-long">' + long.map(function (b) {
+      h += '<h3 class="hb-h">Longer hunts</h3><div class="hb-long">' + long.map(function (b) {
         return '<button type="button" class="hb-row hb-row--' + b.state + '" data-hb-boss="' + esc(b.id) + '"><span class="hb-face"><img src="' + esc(getBossArtPath(b.id)) + '" alt="" loading="lazy" decoding="async">' +
           (b.state === 'beaten' ? '<svg class="hb-tick" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 7.3l2.8 2.7L11 4.5" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>' : '') + '</span>' +
           '<span class="hb-row-main"><span class="hb-row-name">' + esc(b.cfg.name) + '</span><span class="hb-row-line">' + esc(b.state === 'beaten' ? 'Beaten today' : b.line) + '</span>' +
@@ -42572,6 +42580,7 @@
     // still comes first), and shows even where the idle line was dismissed.
     let _ready = null;
     try { if (!(items.length && items[0].defeated)) _ready = _rhLead(); } catch (_) {}
+    if (!items.length && !_ready && !HABITS_ON) { kill(); return; }   // 4.0
     if (!items.length && !_ready) {
       try { if (!_huntRowIdleHidden) _huntRowIdleHidden = localStorage.getItem(HUNT_ROW_IDLE_KEY) === '1'; } catch (_) {}
       if (_huntRowIdleHidden) { kill(); return; }

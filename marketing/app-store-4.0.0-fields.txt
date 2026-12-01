@@ -1,0 +1,32 @@
+APP STORE FIELDS FOR 4.0.0 (nothing here is live; paste when 4.0.0 is submitted)
+
+Name (30 max)
+Awakened: Walking RPG            (21)
+
+Subtitle (30 max)
+Steps, Sleep & Boss Battles      (27)
+
+Keywords (100 max)
+habit,quest,level,dungeon,anime,pedometer,walk,counter,stairs,calorie,workout,fitness,streak,tracker
+(100. "habit" and "tracker" stay so people who search for a habit tracker still find it.)
+
+Promotional text (170 max, changes without review)
+Walk 2,000 steps and you beat your first boss tonight. Your steps, stairs, workouts and sleep raise your rank. Hunt, train, climb the Ascent.
+(141)
+
+Screenshots to replace
+02 was the habit list: replace with the Hunts tab. 01's caption "Your habits power the fight." becomes "Your day powers the fight."
+
+Community post, a week before it ships (one topic, pinned)
+
+Title: Awakened is changing
+Body:
+In the next big update, 4.0, your rank and stats will grow when you beat bosses. Habits are going away.
+
+Most of you play for the bosses, and bosses run on what you really do: your steps, stairs, calories, workouts and sleep. So the whole game will.
+
+You keep everything. Your rank, levels, souls, gear, kills and streak all stay, and your habit history is saved. When you update, your last 14 days of boss wins are paid in XP.
+
+If you check your habits here every day, I want to hear from you before it ships. Reply and tell me what you would miss.
+
+Richie
