@@ -420,6 +420,9 @@ describe('W1101 · a thin save from another device does not replace a richer bac
       hb_completions_auto_arch_2026_08: JSON.stringify(days(31, '2026-08-01')),
       hb_completions_arch_2026_10: JSON.stringify(days(3, '2026-10-01')),   // overlaps the hot blob
     } })).toBe(40);
+    // 4.0 — hunts won count too, a day that has both once
+    expect(historyDays({ keys: { hb_completions: JSON.stringify(days(10, '2026-10-01')), hb_win_days: JSON.stringify(Object.fromEntries(Object.keys(days(12, '2026-10-05')).map((d) => [d, 2]))) } })).toBe(16);
+    expect(historyDays({ keys: { hb_win_days: JSON.stringify({ '2026-12-01': 3 }) } })).toBe(1);
     expect(historyDays({ keys: { hb_completions: 'not json' } })).toBe(0);
     expect(historyDays(null)).toBe(0);
   });

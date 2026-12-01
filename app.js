@@ -42335,8 +42335,24 @@
     const R = 'EDCBAS';
     return out.sort(function (a, b) { return (a.state === 'beaten') - (b.state === 'beaten') || b.pct - a.pct || R.indexOf(a.cfg.rank) - R.indexOf(b.cfg.rank); });
   }
+  // Off: never allowed, or allowed and silent. Apple Health does not say when reading was refused, so three days with no
+  // step at all (not counting the day a hunter joins) is taken as refused.
   function _hbHealthOff() {
-    try { return !!(Health && Health.isAvailable() && Health.permissionStatus() !== 'granted'); } catch (_) { return false; }
+    try {
+      if (!Health || !Health.isAvailable()) return false;
+      if (Health.permissionStatus() !== 'granted') return true;
+      if (_newHunterQuiet()) return false;
+      const daily = (loadLeaderboardState() || {}).steps_daily || {};
+      let d = getDeviceLocalDate();
+      for (let i = 0; i < 3; i++) { if ((Number(daily[d]) || 0) > 0) return false; d = _dayBefore(d); }
+      return true;
+    } catch (_) { return false; }
+  }
+  function requestHealthFromBoard() {
+    let asked = false;
+    try { asked = localStorage.getItem('hb_hk_answered_v1') === '1' || Health.permissionStatus() === 'granted'; } catch (_) {}
+    if (!asked) { showHealthKitPreprompt(); return; }
+    showNoticeCard({ title: 'Turn on Apple Health', bodyHtml: 'Open the Health app, tap your picture, then Apps, then Awakened, and turn everything on.', cta: 'OK' });   // iOS asks once; after that it is a switch in Health
   }
   function _huntBoardHtml() {
     const now = _hbReadings(), roads = {};
@@ -81778,7 +81794,7 @@
             '<p class="hk-preprompt-body">' +
               'Awakened reads your steps, sleep and workouts from Apple Health. They power your ' +
               'boss hunts, the Worldgate and every leaderboard &mdash; the things other hunters ' +
-              'see. Your vows stay yours to tick.' +
+              'see.' + (HABITS_ON ? ' Your vows stay yours to tick.' : '') +
             '</p>') +
         // Inline chip picker — collapsed by default, opens when the
         // step-goal value above is tapped. Reuses .habit-edit-stepgoal-*
@@ -83105,6 +83121,10 @@
       'hb_habits',
       'hb_todos_v1',              // W995 — to-dos (bounded: done ones clear after seven days)
       'hb_completions',
+      'hb_training', 'hb_train_carry',          // 4.0 — what the hunter trains, and the part of a point left over
+      'hb_win_days',                            // 4.0 — hunts won per day: the streak is read from it (bounded: 420 days)
+      'hb_day_streak_seed', 'hb_day_streak_best', 'hb_day_streak_paid',   // 4.0
+      'hb_v4', 'hb_v4_letter',                  // 4.0 — the switch happened (its catch-up must never pay twice), the letter was read
       'hb_streaks',
       'hb_points',
       'hb_achievements',
@@ -83370,6 +83390,8 @@
         }
         const pts = parseInt(localStorage.getItem('hb_points') || '0', 10);
         if (pts > 0) return true;
+        const won = localStorage.getItem('hb_win_days');   // 4.0
+        if (won && Object.keys(JSON.parse(won) || {}).length > 0) return true;
         const compl = localStorage.getItem('hb_completions');
         if (compl) {
           const obj = JSON.parse(compl);
@@ -83429,14 +83451,16 @@
     // answers; while it is set, a push first asks again and, if the cloud holds the richer
     // copy, offers that instead of uploading.
     const LS_KEY_CLOUD_UNANSWERED = 'hb_cloud_unanswered_v1';
-    function _completionDays(json) {
-      try { const o = JSON.parse(json || '{}'); return (o && typeof o === 'object') ? Object.keys(o).length : 0; } catch (_) { return 0; }
-    }
     function _cloudRicherThanLocal(cloud) {
       try {
         const keys = cloud && cloud.state && cloud.state.keys;
-        const cloudDays = _completionDays(keys && keys.hb_completions);
-        const localDays = _completionDays(localStorage.getItem('hb_completions'));
+        const both = function (c, w) {   // 4.0 — days played: habits sealed before it, hunts won since, each day once
+          const s = new Set();
+          [c, w].forEach(function (j) { try { const o = JSON.parse(j || '{}'); if (o && typeof o === 'object') Object.keys(o).forEach(function (d) { s.add(d); }); } catch (_) {} });
+          return s.size;
+        };
+        const cloudDays = both(keys && keys.hb_completions, keys && keys.hb_win_days);
+        const localDays = both(localStorage.getItem('hb_completions'), localStorage.getItem('hb_win_days'));
         return cloudDays > localDays + 7;
       } catch (_) { return false; }
     }

@@ -86,6 +86,10 @@ function seed(a) {
   }
   if (only && only.includes('letter')) { await page.evaluate(() => window.__v4Letter()); await page.waitForTimeout(700); await shot('letter'); await page.evaluate(() => { const e = document.getElementById('v4-letter'); if (e) e.remove(); }); }
   if (only && only.includes('brief')) { await tab('tab-habits'); await page.evaluate(() => { const b = document.querySelector('[data-vows-brief]'); if (b) b.click(); }); await page.waitForTimeout(3000); await shot('brief'); }
+  if (only && only.includes('win')) {
+    const ev = (id, name, rank, xp, souls, k) => page.evaluate((a) => window.__queueBossResult({ bossId: a[0], bossName: a[1], rank: a[2], kill_count: a[5], conditionLabel: 'Walk 4,000 steps', souls: a[4], xp: a[3], drop: null }), [id, name, rank, xp, souls, k]);
+    await ev('the_marathon_wraith', 'The Marathon Wraith', 'C', 30, 200, 99); await page.waitForTimeout(5200); await shot('win'); await page.mouse.click(196, 800); await page.waitForTimeout(1500);
+  }
   if (want('ledger')) {
     await tab('tab-habits');
     for (const [k, i] of [['week', 0], ['month', 1], ['year', 2], ['marks', 3]]) {

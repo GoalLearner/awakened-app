@@ -52,8 +52,8 @@ fi
 
 # Apple-accepted purpose strings (2.2.3 build 92, May 20, 2026 upload).
 # KEEP IN SYNC with scripts/prep-local-build.sh.
-SHARE_TEXT="Awakened reads selected Apple Health data, such as steps, sleep, and workouts, to verify habit completion and personalize your progress."
-UPDATE_TEXT="Awakened may request Health access through its HealthKit integration. Health data is used only to support habit verification and progress tracking."
+SHARE_TEXT="Awakened reads your steps, flights climbed, active calories, workouts and sleep to see which bosses you have beaten and to grow your hunter."
+UPDATE_TEXT="Awakened may request Health access through its HealthKit integration. Health data is used only to judge your hunts and show your progress."
 
 echo "── Patching HealthKit Info.plist purpose strings ──"
 echo "  PLIST: $PLIST"

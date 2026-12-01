@@ -367,8 +367,8 @@ echo ""
 # wording below. KEEP IN SYNC with scripts/patch-ios-health-plist.sh.
 echo "── [7/9] HealthKit Info.plist + entitlement ──"
 ENTITLEMENTS="ios/App/App/App.entitlements"
-SHARE_DESC="Awakened reads selected Apple Health data, such as steps, sleep, and workouts, to verify habit completion and personalize your progress."
-UPDATE_DESC="Awakened may request Health access through its HealthKit integration. Health data is used only to support habit verification and progress tracking."
+SHARE_DESC="Awakened reads your steps, flights climbed, active calories, workouts and sleep to see which bosses you have beaten and to grow your hunter."
+UPDATE_DESC="Awakened may request Health access through its HealthKit integration. Health data is used only to judge your hunts and show your progress."
 
 /usr/libexec/PlistBuddy -c "Add :NSHealthShareUsageDescription string '$SHARE_DESC'" "$PLIST" 2>/dev/null || \
 /usr/libexec/PlistBuddy -c "Set :NSHealthShareUsageDescription '$SHARE_DESC'" "$PLIST"

@@ -38,7 +38,7 @@ const PAGE = 25; // per eligible run; idempotency makes the cap safe, the log ma
 
 export const WIN_BACK_NOTIF = {
   title: 'The Gate remembers',
-  body: 'Your vows still stand, Hunter. One mark tonight rekindles the climb.',
+  body: 'Your hunts are waiting, Hunter. One win tonight rekindles the climb.',
   type: 'win_back',
 } as const;
 
@@ -71,7 +71,7 @@ const WIN_BACK_ROOKIE = {
 } as const;
 
 const WIN_BACK_VARIANTS = [
-  { title: 'The Gate remembers', body: 'Your vows still stand, {alias}. One mark tonight rekindles the climb.' },
+  { title: 'The Gate remembers', body: 'Your hunts are waiting, {alias}. One win tonight rekindles the climb.' },
   { title: 'Rank {rank} does not decay', body: 'The tower kept your floor, {alias}. It will not keep it forever.' },
   { title: 'The Gate remembers', body: '{alias}. The System logged your absence and nothing else. One verified day closes it.' },
 ] as const;

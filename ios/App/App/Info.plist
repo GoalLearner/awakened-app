@@ -36,9 +36,9 @@
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>NSHealthShareUsageDescription</key>
-	<string>Awakened reads selected Apple Health data, such as steps, sleep, and workouts, to verify habit completion and personalize your progress.</string>
+	<string>Awakened reads your steps, flights climbed, active calories, workouts and sleep to see which bosses you have beaten and to grow your hunter.</string>
 	<key>NSHealthUpdateUsageDescription</key>
-	<string>Awakened may request Health access through its HealthKit integration. Health data is used only to support habit verification and progress tracking.</string>
+	<string>Awakened may request Health access through its HealthKit integration. Health data is used only to judge your hunts and show your progress.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

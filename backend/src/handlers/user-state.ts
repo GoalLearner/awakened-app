@@ -36,13 +36,13 @@ const MAX_PAYLOAD_BYTES = 1024 * 1024;
 const RICHER_MARGIN_DAYS = 7;
 const RICHER_HOLD_MS = 14 * 24 * 60 * 60 * 1000;
 
-/** Distinct days in a save's completion history: the hot blob plus its archived month chunks. */
+/** Distinct days played in a save: habits sealed (the hot blob plus its archived month chunks) and, since 4.0, hunts won. */
 export function historyDays(state: unknown): number {
   const keys = state && typeof state === 'object' ? (state as { keys?: unknown }).keys : null;
   if (!keys || typeof keys !== 'object') return 0;
   const days = new Set<string>();
   for (const [k, v] of Object.entries(keys as Record<string, unknown>)) {
-    if ((k !== 'hb_completions' && !k.startsWith('hb_completions_arch_')) || typeof v !== 'string') continue;
+    if ((k !== 'hb_completions' && k !== 'hb_win_days' && !k.startsWith('hb_completions_arch_')) || typeof v !== 'string') continue;
     try {
       const o = JSON.parse(v);
       if (o && typeof o === 'object' && !Array.isArray(o)) for (const d of Object.keys(o)) days.add(d);

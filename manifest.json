@@ -1,7 +1,7 @@
 {
   "name": "Awakened",
   "short_name": "Awakened",
-  "description": "Build daily habits. Level up your character. Awaken your potential.",
+  "description": "Your steps, stairs, workouts and sleep beat the bosses.",
   "start_url": "/",
   "display": "standalone",
   "orientation": "portrait",
