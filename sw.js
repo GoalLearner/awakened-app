@@ -1,6 +1,6 @@
 // ─────────────────────────────────────────────────────────────
 // INCREMENT THIS VERSION NUMBER WITH EVERY NETLIFY DEPLOYMENT
-const CACHE_VERSION = 'v7.000';
+const CACHE_VERSION = 'v7.001';
 // ─────────────────────────────────────────────────────────────
 
 const CACHE_NAME = 'awakened-cache-' + CACHE_VERSION;
@@ -130,6 +130,8 @@ const PRECACHE_ASSETS = [
   '/assets/stat-icons/stat-vit.png',
   '/assets/stat-icons/stat-int.png',
   '/assets/stat-icons/stat-focus.png',
+  '/assets/stat-icons/stat-def.png',
+  '/assets/stat-icons/stat-spd.png',
   '/assets/stat-icons/stat-will.png',
   '/assets/stat-icons/stat-wlt.png',
   // Habit icons (DALL-E art) — full curated coverage

@@ -87,7 +87,7 @@ function seed(a) {
   }
   if (only && only.includes('letter')) { await page.evaluate(() => window.__v4Letter()); await page.waitForTimeout(700); await shot('letter'); await page.evaluate(() => { const e = document.getElementById('v4-letter'); if (e) e.remove(); }); }
   if (only && only.includes('brief')) { await tab('tab-habits'); await page.evaluate(() => { const b = document.querySelector('[data-vows-brief]'); if (b) b.click(); }); await page.waitForTimeout(3000); await shot('brief'); }
-  if (only && only.includes('statsheet')) { await tab('tab-profile'); await page.evaluate(() => document.querySelector('#sc-radar-wrap [data-statid="MAGIC"]').dispatchEvent(new MouseEvent('click', { bubbles: true }))); await page.waitForTimeout(900); await shot('statsheet'); await page.evaluate(() => { const c = document.getElementById('stat-detail-close'); if (c) c.click(); }); await page.waitForTimeout(500); }
+  if (only && only.includes('statsheet')) { await tab('tab-profile'); await page.evaluate(() => document.querySelector('#sc-radar-wrap [data-statid="DEFENSE"]').dispatchEvent(new MouseEvent('click', { bubbles: true }))); await page.waitForTimeout(900); await shot('statsheet'); await page.evaluate(() => { const c = document.getElementById('stat-detail-close'); if (c) c.click(); }); await page.waitForTimeout(500); }
   if (only && only.includes('more')) {
     await page.evaluate(() => document.getElementById('settings-btn').click()); await page.waitForTimeout(900);
     await page.evaluate(() => document.querySelectorAll('#settings-sheet .settings-collapsible-toggle').forEach((b, i) => { if (/reminders|health|sound/.test(b.getAttribute('data-collapsible') || '')) b.click(); })); await page.waitForTimeout(900);
@@ -100,7 +100,7 @@ function seed(a) {
   if (only && only.includes('win')) {
     await page.evaluate(() => { const c = document.querySelector('#rh-sheet [data-rh-close]'); if (c) c.click(); }); await page.waitForTimeout(900);
     const ev = (id, name, rank, xp, souls, k) => page.evaluate((a) => window.__queueBossResult({ bossId: a[0], bossName: a[1], rank: a[2], kill_count: a[5], conditionLabel: 'Walk 4,000 steps', souls: a[4], xp: a[3], drop: null }), [id, name, rank, xp, souls, k]);
-    await ev('the_marathon_wraith', 'The Marathon Wraith', 'C', 30, 200, 99); await page.waitForTimeout(5200); await shot('win'); await page.mouse.click(196, 800); await page.waitForTimeout(1500);
+    await ev('the_marathon_wraith', 'The Marathon Wraith', 'C', 30, 200, 99); await page.waitForTimeout(5200); await shot('win'); await page.waitForTimeout(5000); await shot('win-late'); await page.mouse.click(196, 800); await page.waitForTimeout(1500);
   }
   if (want('ledger')) {
     await tab('tab-habits');

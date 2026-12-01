@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=JetBrains+Mono:wght@400;500;700;800&family=Grenze+Gotisch:wght@400..900&family=Chakra+Petch:wght@500;600;700&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400;1,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=900">
+  <link rel="stylesheet" href="styles.css?v=901">
   <!-- Preload tab-bar icons so they render instantly on first paint
        instead of pop-in. Above the fold, always visible — eager load. -->
   <link rel="preload" as="image" href="assets/tab-icons/tab-status.png">
@@ -32,8 +32,8 @@
        sheet, and various popups. Preload so they render without pop-in. -->
   <link rel="preload" as="image" href="assets/stat-icons/stat-str.png">
   <link rel="preload" as="image" href="assets/stat-icons/stat-vit.png">
-  <link rel="preload" as="image" href="assets/stat-icons/stat-int.png">
-  <link rel="preload" as="image" href="assets/stat-icons/stat-focus.png">
+  <link rel="preload" as="image" href="assets/stat-icons/stat-def.png">
+  <link rel="preload" as="image" href="assets/stat-icons/stat-spd.png">
   <link rel="preload" as="image" href="assets/stat-icons/stat-will.png">
   <link rel="preload" as="image" href="assets/stat-icons/stat-wlt.png">
 </head>
@@ -1638,11 +1638,11 @@
     <button id="ct-close" class="souls-info-close" type="button" aria-label="Close">&#10005;</button>
     <div class="souls-info-body-scroll">
       <div class="souls-info-header">
-        <h2 id="ct-title" class="souls-info-title">COMBAT STYLES</h2>
-        <p class="souls-info-subtitle">Your top stats set your fighting style.</p>
+        <h2 id="ct-title" class="souls-info-title">THE THREE STATS</h2>
+        <p class="souls-info-subtitle">You fight as your highest stat.</p>
       </div>
       <div class="ct-tri">
-        <svg viewBox="0 0 340 290" xmlns="http://www.w3.org/2000/svg" class="ct-svg" role="img" aria-label="Combat triangle: Melee beats Ranged, Ranged beats Magic, Magic beats Melee">
+        <svg viewBox="0 0 340 290" xmlns="http://www.w3.org/2000/svg" class="ct-svg" role="img" aria-label="Strength beats Speed, Speed beats Defense, Defense beats Strength">
           <defs>
             <marker id="ctm-r" markerWidth="8" markerHeight="8" refX="5" refY="3" orient="auto"><path d="M0 0L5 3L0 6z" fill="#ef4444"/></marker>
             <marker id="ctm-g" markerWidth="8" markerHeight="8" refX="5" refY="3" orient="auto"><path d="M0 0L5 3L0 6z" fill="#22c55e"/></marker>
@@ -1652,30 +1652,30 @@
           <line x1="242" y1="200" x2="98" y2="200" stroke="#22c55e" stroke-width="2.4" marker-end="url(#ctm-g)"/>
           <line x1="84" y1="173" x2="150" y2="83" stroke="#3b82f6" stroke-width="2.4" marker-end="url(#ctm-b)"/>
           <g font-family="ui-sans-serif,system-ui,sans-serif" font-size="10.5" font-weight="700">
-            <rect x="185" y="118" width="78" height="18" rx="5" fill="#ef4444"/><text x="224" y="131" fill="#fff" text-anchor="middle">out-muscles</text>
-            <rect x="131" y="191" width="78" height="18" rx="5" fill="#22c55e"/><text x="170" y="204" fill="#fff" text-anchor="middle">out-ranges</text>
-            <rect x="73" y="118" width="88" height="18" rx="5" fill="#3b82f6"/><text x="117" y="131" fill="#fff" text-anchor="middle">pierces armor</text>
+            <rect x="202" y="118" width="44" height="18" rx="5" fill="#ef4444"/><text x="224" y="131" fill="#fff" text-anchor="middle">beats</text>
+            <rect x="148" y="191" width="44" height="18" rx="5" fill="#22c55e"/><text x="170" y="204" fill="#fff" text-anchor="middle">beats</text>
+            <rect x="95" y="118" width="44" height="18" rx="5" fill="#3b82f6"/><text x="117" y="131" fill="#fff" text-anchor="middle">beats</text>
           </g>
           <g font-family="ui-sans-serif,system-ui,sans-serif" text-anchor="middle">
             <circle cx="170" cy="56" r="34" fill="rgba(239,68,68,0.14)" stroke="#ef4444" stroke-width="2"/>
-            <text x="170" y="65" font-size="23">&#9876;&#65039;</text>
-            <text x="170" y="108" font-size="13" font-weight="800" fill="#ef6a6a">MELEE</text>
+            <image href="assets/stat-icons/stat-str.png" x="146" y="32" width="48" height="48"/>
+            <text x="170" y="14" font-size="13" font-weight="800" fill="#ef6a6a">STRENGTH</text>
             <circle cx="64" cy="200" r="34" fill="rgba(59,130,246,0.14)" stroke="#3b82f6" stroke-width="2"/>
-            <text x="64" y="209" font-size="23">&#128302;</text>
-            <text x="64" y="252" font-size="13" font-weight="800" fill="#6aa0f6">MAGIC</text>
+            <image href="assets/stat-icons/stat-def.png" x="40" y="176" width="48" height="48"/>
+            <text x="64" y="252" font-size="13" font-weight="800" fill="#6aa0f6">DEFENSE</text>
             <circle cx="276" cy="200" r="34" fill="rgba(34,197,94,0.14)" stroke="#22c55e" stroke-width="2"/>
-            <text x="276" y="209" font-size="23">&#127993;</text>
-            <text x="276" y="252" font-size="13" font-weight="800" fill="#4ade80">RANGED</text>
+            <image href="assets/stat-icons/stat-spd.png" x="252" y="176" width="48" height="48"/>
+            <text x="276" y="252" font-size="13" font-weight="800" fill="#4ade80">SPEED</text>
           </g>
         </svg>
       </div>
       <section class="souls-info-section">
         <ul class="ct-styles">
-          <li><span class="ct-dot" style="background:#ef4444"></span><span><b>Melee</b> &mdash; Strength</span></li>
-          <li><span class="ct-dot" style="background:#3b82f6"></span><span><b>Magic</b> &mdash; Intelligence + Vitality</span></li>
-          <li><span class="ct-dot" style="background:#22c55e"></span><span><b>Ranged</b> &mdash; Focus + Will</span></li>
+          <li><span class="ct-dot" style="background:#ef4444"></span><span><b>Strength</b>: how hard you hit</span></li>
+          <li><span class="ct-dot" style="background:#3b82f6"></span><span><b>Defense</b>: how much you can take</span></li>
+          <li><span class="ct-dot" style="background:#22c55e"></span><span><b>Speed</b>: who strikes first, how often you land and crit</span></li>
         </ul>
-        <p class="souls-info-body">Each style beats one and loses to another. Match a foe&rsquo;s weakness and you hit harder; lose the matchup and you hit softer. A <b>Neutral</b> build (no stat clearly leading) trades evenly with everyone.</p>
+        <p class="souls-info-body">Beat a foe&rsquo;s type and you hit harder. Lose to it and you hit softer. A <b>Balanced</b> hunter trades evenly with everyone.</p>
       </section>
     </div>
   </div>
@@ -2891,9 +2891,9 @@
        Loaded BEFORE app.js so window.SimulatedLeaderboard is available when
        openLeaderboardRanking renders. Backend is never touched. -->
   <script src="simulated-leaderboard.js?v=13"></script>
-  <script src="lib/economy.js?v=5"></script>
+  <script src="lib/economy.js?v=6"></script>
   <script src="lib/drops.js?v=2"></script>
-  <script src="app.js?v=1800"></script>
+  <script src="app.js?v=1801"></script>
 
   <!-- Schedule picker sheet -->
   <div id="sched-overlay" class="sched-overlay hidden"></div>

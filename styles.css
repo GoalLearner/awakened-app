@@ -38249,7 +38249,7 @@ button.pcc-quote { width: calc(100% - 40px); cursor: pointer; -webkit-appearance
 /* Status: what is being trained, and three numbers */
 .sc-train { padding: 18px 18px 4px; }
 .sc-train-h { margin-bottom: 8px; font-size: 14px; font-weight: 600; color: #b4b0c6; }
-.sc-train-seg .seg-btn { font-size: 12.5px; letter-spacing: 0.6px; }
+.sc-train-seg .seg-btn { font-size: 11px; letter-spacing: 0.2px; }
 .sc-metrics--three { grid-template-columns: repeat(3, 1fr) !important; }
 .stat-detail-train { width: calc(100% - 40px); margin: 6px 20px 4px; padding: 14px; border: 1px solid var(--sd-color); border-radius: 12px; background: none; color: #f5f3fb; font: inherit; font-size: 15px; font-weight: 700; }
 .stat-detail-train.is-on { border-color: rgba(255,255,255,0.12); color: #a5a1b8; }
@@ -38324,3 +38324,5 @@ html:not(.v4) .v4-only { display: none !important; }
   .hb-goal { margin-top: 1px; font-size: 11px; }
   .hb-tick { width: 16px; height: 16px; padding: 2px; }
 }
+html.v4 .stat-badge--focus { background: rgba(34, 197, 94, 0.12); border-color: rgba(34, 197, 94, 0.40); color: #86efac; }
+html.v4 .pdx-seg-btn { padding: 6px 7px; letter-spacing: 0.2px; }

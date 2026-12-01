@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.0';   // 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.0-w1400';   // 4.0
+  const APP_BUILD_TAG = '4.0.0-w1401';   // 4.0
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -618,10 +618,10 @@
   // tests keep the old code working; it is not an hb_ key, so it never reaches a hunter's save.
   const HABITS_ON = (function () { try { return localStorage.getItem('aw_habits_on') === '1'; } catch (_) { return false; } })();
   if (!HABITS_ON) { try { document.documentElement.classList.add('v4'); } catch (_) {} }
-  // 4.0 — a relic's six numbers as the hunter reads them: Melee, Magic, Ranged, Wealth. What a relic does in a fight is
+  // 4.0 — a relic's six numbers as the hunter reads them: Strength, Defense, Speed, Wealth. What a relic does in a fight is
   // still its six (nothing about combat moved); only what is written on it.
   const GEAR_KEYS = HABITS_ON ? ['str', 'vit', 'int', 'focus', 'will', 'wlt'] : ['str', 'int', 'focus', 'wlt'];
-  const GEAR_LABEL = HABITS_ON ? { str: 'STR', vit: 'VIT', int: 'INT', focus: 'FOCUS', will: 'WILL', wlt: 'WLT' } : { str: 'MELEE', int: 'MAGIC', focus: 'RANGED', wlt: 'WEALTH' };
+  const GEAR_LABEL = HABITS_ON ? { str: 'STR', vit: 'VIT', int: 'INT', focus: 'FOCUS', will: 'WILL', wlt: 'WLT' } : { str: 'STRENGTH', int: 'DEFENSE', focus: 'SPEED', wlt: 'WEALTH' };
   function gearShown(b) {
     if (HABITS_ON) return b || {};
     const n = function (k) { return Number(b && b[k]) || 0; };
@@ -14505,7 +14505,7 @@
     const sum = (k) => members.reduce((t, m) => t + m[k], 0);
     members.forEach((m) => { m.outPow = sum('power'); });   // the one-hit cliff (_OUTCLASS) reads the whole dragon, never one head
     const b = ASCENT_BOSSES[ASCENT_DRAGON_FLOOR];
-    return { name: b.name, taunt: b.taunt, rankLabel: 'S', archetype: 'Three Heads', archKey: 'balanced',   // "Melee + Magic + Ranged" wrapped the tower card
+    return { name: b.name, taunt: b.taunt, rankLabel: 'S', archetype: 'Three Heads', archKey: 'balanced',   // the three types in a row wrapped the tower card
       attack: sum('attack'), defense: sum('defense'), edge: sum('edge'), power: sum('power'), art: ASCENT_DRAGON_LOOK.art,
       floor: ASCENT_DRAGON_FLOOR, isBoss: true, isBot: true, isDuo: true, isDragon: true, _duo: members };
   }
@@ -14535,15 +14535,16 @@
   // W293 — labels are the player-facing OSRS combat-style names; the KEYS stay
   // (aggressor/sentinel/trickster) so _ARENA_EFF_EDGES, ARCH_MOVES, _WEAPON_ATTUNE,
   // sprite paths + selfTest are all untouched. Key→style: aggressor=Melee,
-  // sentinel=Magic, trickster=Ranged. (Independent of the dungeon BOSS_CONFIG
+  // sentinel=Magic, trickster=Ranged; 4.0 names them by the stat they lean on: Strength,
+  // Defense, Speed. (Independent of the dungeon BOSS_CONFIG
   // 'aggressor/sustainer/caster' flavor field — a different system.)
   const ASCENT_ARCHETYPES = {
-    balanced:    { label: 'Neutral',       atk: 1.00, def: 1.00, edge: 1.00 },
-    aggressor:   { label: 'Melee',         atk: 1.45, def: 0.80, edge: 0.75 },
-    sentinel:    { label: 'Magic',         atk: 0.80, def: 1.45, edge: 0.75 },
-    trickster:   { label: 'Ranged',        atk: 0.78, def: 0.77, edge: 1.45 },
-    glasscannon: { label: 'Intense Melee', atk: 1.70, def: 0.55, edge: 0.75 },
-    juggernaut:  { label: 'Intense Magic', atk: 0.75, def: 1.70, edge: 0.55 },
+    balanced:    { label: 'Balanced',      atk: 1.00, def: 1.00, edge: 1.00 },
+    aggressor:   { label: 'Strength',      atk: 1.45, def: 0.80, edge: 0.75 },
+    sentinel:    { label: 'Defense',       atk: 0.80, def: 1.45, edge: 0.75 },
+    trickster:   { label: 'Speed',         atk: 0.78, def: 0.77, edge: 1.45 },
+    glasscannon: { label: 'All Strength',  atk: 1.70, def: 0.55, edge: 0.75 },
+    juggernaut:  { label: 'All Defense',   atk: 0.75, def: 1.70, edge: 0.55 },
   };
 
   // 10 hand-crafted milestone bosses (floor → boss). Each grants a title.
@@ -18314,7 +18315,7 @@
           '<span class="num">' + pwr.toLocaleString('en-US') + '</span></button>' + _twUltChipHtml() + '</div>' +   // W1173 — the equipped ultimate, beside POWER
         '<div class="tw-lives"><span class="tw-lbl">LIVES</span>' +
           '<div class="row">' + (capped ? hearts : '<span class="inf">∞</span>') +
-          '<button class="tw-q" data-ar="tips" type="button" aria-label="Combat styles">?</button></div></div>' +
+          '<button class="tw-q" data-ar="tips" type="button" aria-label="Strength, Defense and Speed">?</button></div></div>' +
       '</div></header>';
   }
   // The boosts the fight will apply on floor f: arenaMatchup's own rules (every floor, W1060),
@@ -18542,9 +18543,9 @@
   // floors and milestone bosses (the boss intro is this screen with a ribbon, a taunt and a
   // bigger portrait). W1060 — the boosts count on milestone floors too.
   const MX_ROLES = [
-    { key: 'ATTACK',  style: 'Melee',  parts: [['STR', 2.3]] },
-    { key: 'DEFENSE', style: 'Magic',  parts: [['INT', 1.15], ['VIT', 1.15]] },
-    { key: 'EDGE',    style: 'Ranged', parts: [['FOCUS', 1.15], ['WILL', 1.15]] },
+    { key: 'STRENGTH', name: 'Strength', parts: [['STR', 2.3]] },
+    { key: 'DEFENSE',  name: 'Defense',  parts: [['INT', 1.15], ['VIT', 1.15]] },
+    { key: 'SPEED',    name: 'Speed',    parts: [['FOCUS', 1.15], ['WILL', 1.15]] },
   ];
   const MX_RANK_COLOR = { E: '#8b5cf6', D: '#22d3ee', C: '#34d399', B: '#fbbf24', A: '#ef4444', S: '#e879f9' };
   const MX_X_SVG = '<svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
@@ -18747,11 +18748,11 @@
         cur += add;
         return bl(s.id, boostName(s.id), '+' + add);
       }).join('');
-      const lines = (HABITS_ON ? lv : [[r.style, lv.reduce(function (s, p) { return s + p[1]; }, 0)]]).map(function (p) { return bl('', p[0] + ' level', p[1]); }).join('') +
+      const lines = (HABITS_ON ? lv : [[r.name, lv.reduce(function (s, p) { return s + p[1]; }, 0)]]).map(function (p) { return bl('', p[0] + ' level', p[1]); }).join('') +
         (relics ? bl('', 'Relics', '+' + relics) : '') + boosts + bl('sum', r.key, yv);
       return '<div class="mx-row' + (lead ? ' lead' : '') + '" data-ar="mxrow">' +
         '<div class="mx-row-h"><span class="y">' + yv + '</span>' +
-          '<div class="mx-row-c"><div class="mx-row-l">' + r.key + '<em>· ' + r.style + '</em>' + MX_CHEV + '</div>' +
+          '<div class="mx-row-c"><div class="mx-row-l">' + r.key + MX_CHEV + '</div>' +
             '<div class="mx-bars"><i><b style="width:' + (yv / max * 100).toFixed(1) + '%"></b></i><i><b style="width:' + (fv / max * 100).toFixed(1) + '%"></b></i></div></div>' +
           '<span class="f">' + fv + '</span></div>' +
         '<div class="mx-brk">' + lines + '</div></div>';
@@ -18821,7 +18822,7 @@
     _mxLast = c;
     const playerArch = _arenaArchOf(P), foeArch = F.archKey || _arenaArchOf(F);
     const eff = _arenaEffectiveness(playerArch, foeArch);
-    const paLabel = (ASCENT_ARCHETYPES[playerArch] || {}).label || 'Neutral';
+    const paLabel = (ASCENT_ARCHETYPES[playerArch] || {}).label || 'Balanced';
     const o = _ascOdds(P.power, F.power), d = _ascDiff(P.power, F.power);
     let avatar = ''; try { avatar = getAvatarSrc(); } catch (_) {}
     let echo = '';
@@ -25447,11 +25448,11 @@
   // The biggest of those three IS the role; POWER = their sum. Both COMPUTED from existing
   // bonuses — zero schema change. (3 combat roles only: Melee / Ranger / Mage.)
   const _RELIC_ROLES = {
-    melee:  { label: 'Melee',  color: '#ef4444', glyph: '<path d="M11.5 2.5L6 8m-3 3l1.6-1.6M3 11l-1 1m4-4L4.4 6.4M11.5 2.5l-.2 2.3-5 5" stroke="currentColor" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>' },
-    ranged: { label: 'Ranger', color: '#22c55e', glyph: '<path d="M2 12L12 2M12 2H8M12 2v4M2.5 7.5l4 4" stroke="currentColor" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>' },
-    magic:  { label: 'Mage',   color: '#3b82f6', glyph: '<path d="M7 1.5l1.3 3.9 3.9.1-3.1 2.4 1.1 3.8L7 9.9 3.8 11.7l1.1-3.8L1.8 5.5l3.9-.1z" stroke="currentColor" stroke-width="1.1" fill="none" stroke-linejoin="round"/>' },
+    melee:  { label: 'Strength', color: '#ef4444', glyph: '<path d="M11.5 2.5L6 8m-3 3l1.6-1.6M3 11l-1 1m4-4L4.4 6.4M11.5 2.5l-.2 2.3-5 5" stroke="currentColor" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>' },
+    ranged: { label: 'Speed',    color: '#22c55e', glyph: '<path d="M2 12L12 2M12 2H8M12 2v4M2.5 7.5l4 4" stroke="currentColor" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>' },
+    magic:  { label: 'Defense',  color: '#3b82f6', glyph: '<path d="M7 1.5l1.3 3.9 3.9.1-3.1 2.4 1.1 3.8L7 9.9 3.8 11.7l1.1-3.8L1.8 5.5l3.9-.1z" stroke="currentColor" stroke-width="1.1" fill="none" stroke-linejoin="round"/>' },
   };
-  const _RELIC_ARCH_LABEL = { melee: 'Melee', ranged: 'Ranger', magic: 'Mage' };   // filter-segment labels
+  const _RELIC_ARCH_LABEL = { melee: 'Strength', magic: 'Defense', ranged: 'Speed' };   // filter-segment labels
   function _relicProfile(card) {
     const b = (card && card.bonuses) || {};
     const STR = b.str | 0, VIT = b.vit | 0, INT = b.int | 0, FOCUS = b.focus | 0, WILL = b.will | 0;
@@ -25542,7 +25543,7 @@
     const body =
       'A weighted measure of your build’s fighting strength — the very stats your hunter carries into the Ascent and PvP.' +
       '<div class="gp-info-formula">Each relic’s stats count by combat role:<br>' +
-        (HABITS_ON ? '<b>STR</b> ×2.3 · <b>INT·VIT</b> ×1.15 · <b>FOCUS·WILL</b> ×1.15' : '<b>Melee</b> ×2.3 · <b>Magic</b> ×1.15 · <b>Ranged</b> ×1.15') + '</div>' +
+        (HABITS_ON ? '<b>STR</b> ×2.3 · <b>INT·VIT</b> ×1.15 · <b>FOCUS·WILL</b> ×1.15' : '<b>Strength</b> ×2.3 · <b>Defense</b> ×1.15 · <b>Speed</b> ×1.15') + '</div>' +
       list +
       '<div class="gp-info-foot">Upgrading relics and completing sets raises it.</div>';
     showNoticeCard({ icon: '⚔️', amount: String(bd.total), title: 'How Gear Power works', bodyHtml: body, cta: 'Tap to close' });
@@ -25617,7 +25618,7 @@
   let _pokedexArch = 'all';     // 'all' | 'melee' | 'ranged' | 'magic'
   let _pokedexSortPwr = true;  // W587 — DEFAULT to power desc (highest first, best-to-equip at a glance); toggle flips to acquisition chronology (the discovery log)
   function _pokedexFilterBarHtml() {
-    const seg = ['all', 'melee', 'ranged', 'magic'].map((a) =>
+    const seg = ['all', 'melee', 'magic', 'ranged'].map((a) =>
       '<button type="button" class="pdx-seg-btn pdx-seg-btn--' + a + '" data-pdx-arch="' + a + '"' + (_pokedexArch === a ? ' data-active="1"' : '') + '>' +
         (a === 'all' ? 'All' : _RELIC_ARCH_LABEL[a]) + '</button>').join('');
     return '<div class="pdx-controls">' +
@@ -25625,7 +25626,7 @@
         // W616 — Rewards (Drop History) entry moved here from the header (owner:
         // "the middle of MAGE and the PWR"). Own margin-left:auto → sits centered
         // in the gap between the archetype segment and the PWR sort.
-        '<button type="button" class="pdx-rewardsbtn" data-drop-history="1" aria-label="Open reward drop history"><span aria-hidden="true">⏱</span> Rewards</button>' +
+        '<button type="button" class="pdx-rewardsbtn" data-drop-history="1" aria-label="Open reward drop history">Rewards</button>' +
         '<button type="button" class="pdx-sortbtn' + (_pokedexSortPwr ? ' is-on' : '') + '" data-pdx-sort="1" aria-pressed="' + (_pokedexSortPwr ? 'true' : 'false') + '">PWR ' + (_pokedexSortPwr ? '▼' : '↕') + '</button>' +
       '</div>';
   }
@@ -28484,7 +28485,7 @@
         if (d.mvp) T.push([END + 350, function () { const m = q('.hr-mvp'); if (m) { m.classList.add('hr-on'); if (fx()) m.classList.add('hr-shine'); } hap('medium'); snd(function () { _hrChord([_HR_N.B5, _HR_N.E6], 0.09, 1.4, 0.065); }); }]);
         R = END + (d.mvp ? 950 : 400);
       }
-      T.push([R, function () { on('.hr-rc'); count(q('.hr-rc .hr-cnt'), 600); hap('success'); snd(function () { _hrChord([_HR_N.E5, _HR_N.G5, _HR_N.C6], 0.07, 1.6, 0.065); }); }]);
+      T.push([R, function () { on('.hr-rc'); qa('.hr-rc .hr-cnt').forEach(function (c) { count(c, 600); }); hap('success'); snd(function () { _hrChord([_HR_N.E5, _HR_N.G5, _HR_N.C6], 0.07, 1.6, 0.065); }); }]);
       qa('.hr-chip').forEach(function (c, i) { T.push([R + 350 + i * 120, function () { c.classList.add('hr-on'); }]); });
       qa('.hr-friend').forEach(function (b, i) { T.push([R + 600 + i * 120, function () { b.classList.add('hr-on'); }]); });   // W1165
       T.push([R + 1100, function () { const h = q('.hr-hint'); if (h) h.classList.add('hr-on'); S.done = true; }]);
@@ -28623,7 +28624,7 @@
     const rowsEl = qa('.hr-tr');
     rowsEl.forEach(function (r, i) { T.push([2500 + i * 140, function () { r.classList.add('hr-on'); r.querySelectorAll('.hr-cnt').forEach(function (c) { count(c, 500); }); hap('light'); snd(function () { _hrTone([_HR_N.C5, _HR_N.E5, _HR_N.G5][i % 3], 0, 0.45, 0.045); }); }]); });
     const R = 2500 + rowsEl.length * 140 + 300;
-    T.push([R, function () { on('.hr-rc'); count(q('.hr-rc .hr-cnt'), 700); hap('success'); snd(function () { _hrChord([_HR_N.E5, _HR_N.G5, _HR_N.C6], 0.07, 1.6, 0.065); }); }]);
+    T.push([R, function () { on('.hr-rc'); qa('.hr-rc .hr-cnt').forEach(function (c) { count(c, 700); }); hap('success'); snd(function () { _hrChord([_HR_N.E5, _HR_N.G5, _HR_N.C6], 0.07, 1.6, 0.065); }); }]);
     qa('.hr-friend').forEach(function (b, i) { T.push([R + 450 + i * 120, function () { b.classList.add('hr-on'); }]); });   // W1165
     T.push([R + 900, function () { const h = q('.hr-hint'); if (h) h.classList.add('hr-on'); S.done = true; }]);
     S.steps = T.sort(function (a, b) { return a[0] - b[0]; });
@@ -30644,8 +30645,8 @@
     const icons  = {
       str:   'assets/stat-icons/stat-str.png',
       vit:   'assets/stat-icons/stat-vit.png',
-      int:   'assets/stat-icons/stat-int.png',
-      focus: 'assets/stat-icons/stat-focus.png',
+      int:   HABITS_ON ? 'assets/stat-icons/stat-int.png' : 'assets/stat-icons/stat-def.png',
+      focus: HABITS_ON ? 'assets/stat-icons/stat-focus.png' : 'assets/stat-icons/stat-spd.png',
       will:  'assets/stat-icons/stat-will.png',
       wlt:   'assets/stat-icons/stat-wlt.png',
     };
@@ -33387,9 +33388,9 @@
       subtitle: 'The whole game runs on your hunts.',
       items: [
         { emoji: '', title: 'Hunts pay XP', description: "Every boss you beat raises your rank. The harder the boss, the more it pays, and a boss far below you pays less." },
-        { emoji: '', title: 'Choose what to train', description: "Melee, Magic, Ranged, or all three evenly. Your wins grow the one you pick. Change it on Status any day." },
+        { emoji: '', title: 'Choose what to train', description: "Strength, Defense, Speed, or all three evenly. Your wins grow the one you pick. Change it on Status any day." },
         { emoji: '', title: 'The Hunts tab', description: "Your steps, flights, calories, sleep and workouts, with every boss they beat standing on the road." },
-        { emoji: '', title: 'Three stats', description: "Melee, Magic and Ranged, the three your fights always used. Relics and sets read the same way. No level went down." },
+        { emoji: '', title: 'Three stats', description: "Strength is how hard you hit, Defense is how much you can take, and Speed is who strikes first, how often you land and how often you crit. Relics and sets read the same way. No level went down." },
         { emoji: '', title: 'Your streak', description: "A day counts when you win a hunt, and one day off a week is fine. Perfect Days carried over." },
         { emoji: '', title: 'A new Ledger', description: "Every week, month and year of what you walked, climbed, slept and won." },
         { emoji: '', title: 'New achievements', description: "Thirteen new ones for hunts, steps, flights, sleep and training." },
@@ -34311,11 +34312,11 @@
       the_one:       ['Reach S+ rank',  function (c) { return [c.totalPoints, 36000]; }],
       golden_hour:   ['Earn 7,500 XP',  function (c) { return [c.totalPoints, 7500]; }],
       first_awakening: ['Awaken a class', function (c) { return [c.hasClass ? 1 : 0, 1]; }],
-      specialist:    ['Level 10 in a style', function (c) { return [c.maxStyleLv, 10]; }],
-      master:        ['Level 20 in a style', function (c) { return [c.maxStyleLv, 20]; }],
-      polymath:      ['Level 5 in all three styles', function (c) { return [c.minStyleLv, 5]; }],
+      specialist:    ['Level 10 in a stat', function (c) { return [c.maxStyleLv, 10]; }],
+      master:        ['Level 20 in a stat', function (c) { return [c.maxStyleLv, 20]; }],
+      polymath:      ['Level 5 in all three stats', function (c) { return [c.minStyleLv, 5]; }],
       the_sage:      ['Awaken as a Sage', function (c) { return [c.isSage ? 1 : 0, 1]; }],
-      fully_awakened:['Level 20 in all three styles (+2,000 XP)', function (c) { return [c.minStyleLv, 20]; }],
+      fully_awakened:['Level 20 in all three stats (+2,000 XP)', function (c) { return [c.minStyleLv, 20]; }],
       year_active:   ['365 days active', function (c) { return [c.activeDays, 365]; }],
     };
     ACHIEVEMENTS.forEach(function (ach) {
@@ -34713,14 +34714,14 @@
   };
 
   const CLASSES = {
-    CIVILIAN: { emoji: '🧍', name: 'Civilian', color: '#6b7280', desc: HABITS_ON ? 'Train any stat to Lv5 to awaken your path.' : 'Reach level 5 in a style to awaken your class.' },
-    STR:   { emoji: '⚔️',  name: 'Warrior',  color: '#ef4444', desc: HABITS_ON ? 'You build your body like a fortress. Discipline is your weapon.' : 'You fight up close, and you hit hardest.' },
+    CIVILIAN: { emoji: '🧍', name: 'Civilian', color: '#6b7280', desc: HABITS_ON ? 'Train any stat to Lv5 to awaken your path.' : 'Reach level 5 in a stat to awaken your class.' },
+    STR:   { emoji: '⚔️',  name: 'Warrior',  color: '#ef4444', desc: HABITS_ON ? 'You build your body like a fortress. Discipline is your weapon.' : 'You hit hardest.' },
     VIT:   { emoji: '🏹',  name: 'Ranger',   color: '#22c55e', desc: HABITS_ON ? 'Your body is your temple. Recovery and endurance are your edge.' : 'You strike first, and from far away.' },
     INT:   { emoji: '🧙',  name: 'Mage',     color: '#3b82f6', desc: HABITS_ON ? 'Your mind is your greatest asset. Knowledge compounds like interest.' : 'You outlast what you fight.' },
-    FOCUS: { emoji: '🥷',  name: 'Assassin', color: '#475569', desc: 'Precise, locked in, distraction-proof. You operate in silence.' },
-    WILL:  { emoji: '🛡️', name: 'Paladin',  color: '#f97316', desc: "Unbreakable. You do what others won't on the days they can't." },
+    FOCUS: { emoji: '🥷',  name: 'Assassin', color: '#475569', desc: HABITS_ON ? 'Precise, locked in, distraction-proof. You operate in silence.' : 'You strike first.' },
+    WILL:  { emoji: '🛡️', name: 'Paladin',  color: '#f97316', desc: HABITS_ON ? "Unbreakable. You do what others won't on the days they can't." : 'You take the blow and stay standing.' },
     WLT:   { emoji: '👑',  name: 'Merchant', color: '#f59e0b', desc: HABITS_ON ? 'Every day is an investment. You play the long financial game.' : 'Every hunt is an investment.' },
-    SAGE:  { emoji: '🌟',  name: 'Sage',     color: '#8b5cf6', desc: HABITS_ON ? 'No single path defines you. You are building a complete human.' : 'No single style defines you.' },
+    SAGE:  { emoji: '🌟',  name: 'Sage',     color: '#8b5cf6', desc: HABITS_ON ? 'No single path defines you. You are building a complete human.' : 'No single stat defines you.' },
   };
   const CLASS_LV5_THRESHOLD = 5;
   const CLASS_SHIFT_DOMINANCE = 1.20;  // 20%+ over current class to shift
@@ -38829,9 +38830,9 @@
   // ══════════════════════════════════════════════════════════════════════════════════════════════
   const TRAINING = [
     { id: 'balanced', name: 'Balanced' },
-    { id: 'melee',    name: 'Melee'    },
-    { id: 'magic',    name: 'Magic'    },
-    { id: 'ranged',   name: 'Ranged'   },
+    { id: 'strength', name: 'Strength' },
+    { id: 'defense',  name: 'Defense'  },
+    { id: 'speed',    name: 'Speed'    },
   ];
   const TRAINING_KEY = 'hb_training', TRAIN_CARRY_KEY = 'hb_train_carry';
   function getTraining() {
@@ -38857,12 +38858,13 @@
     try { localStorage.setItem(TRAIN_CARRY_KEY, JSON.stringify(carry)); } catch (e) { _logSwallow('training:carry', e); }
   }
 
-  // What the hunter sees is three: combat has always been Melee (STR), Magic (INT + VIT) and Ranged (FOCUS + WILL). The six
-  // stay underneath (every relic, set and duel reads them); a style's number is the average of its stats' XP.
+  // What the hunter sees is three. A fight has only ever used three numbers (_arenaCombatProfile): attack is STR, defense is
+  // INT + VIT, edge is FOCUS + WILL. Their names are Strength, Defense and Speed (owner 2026-12-01: "It should be defense,
+  // strength, speed"). The six stay underneath (every relic, set and duel reads them); a stat's number is the average of its XP.
   const STYLES3 = [
-    { id: 'MELEE',  train: 'melee',  label: 'MELEE',  name: 'Melee',  color: '#ef4444', of: ['STR'],           iconImg: 'assets/stat-icons/stat-str.png' },
-    { id: 'MAGIC',  train: 'magic',  label: 'MAGIC',  name: 'Magic',  color: '#3b82f6', of: ['INT', 'VIT'],    iconImg: 'assets/stat-icons/stat-int.png' },
-    { id: 'RANGED', train: 'ranged', label: 'RANGED', name: 'Ranged', color: '#22c55e', of: ['FOCUS', 'WILL'], iconImg: 'assets/stat-icons/stat-focus.png' },
+    { id: 'STRENGTH', train: 'strength', label: 'STRENGTH', name: 'Strength', color: '#ef4444', of: ['STR'],           iconImg: 'assets/stat-icons/stat-str.png' },
+    { id: 'DEFENSE',  train: 'defense',  label: 'DEFENSE',  name: 'Defense',  color: '#3b82f6', of: ['INT', 'VIT'],    iconImg: 'assets/stat-icons/stat-def.png' },
+    { id: 'SPEED',    train: 'speed',    label: 'SPEED',    name: 'Speed',    color: '#22c55e', of: ['FOCUS', 'WILL'], iconImg: 'assets/stat-icons/stat-spd.png' },
   ];
   function styleXp(st) {
     let pts = 0, over = 0;
@@ -39154,6 +39156,8 @@
     } catch (e) { _logSwallow('v4:catchup', e); }
     return true;
   }
+  try { window.__v4Types = function () { const o = {}; Object.keys(ASCENT_ARCHETYPES).forEach(function (k) { o[k] = ASCENT_ARCHETYPES[k].label; }); return o; };
+    window.__v4ClassFor = function (s) { const keep = stats; try { stats = {}; STATS.forEach(function (x) { stats[x.id] = { pts: 0 }; }); Object.assign(stats, s); return evaluateClass('CIVILIAN').class; } finally { stats = keep; } }; } catch (_) {}   // QA
   try { window.__v4 = { payWin: payWin, dayStreak: dayStreak, training: getTraining, train: setTraining, sw: _v4Switch, state: _v4State, winDays: _winDays, settle: _progressSettle, note: function () { const n = _eveningNote(); return n && { title: n.title, body: n.body, at: n.at.getTime() }; } }; } catch (_) {}   // QA
 
   // ── ACHIEVEMENTS ──────────────────────────────────────────
@@ -39365,9 +39369,9 @@
   // Returns { class, choice? }. If `choice` is set, the user must pick from
   // those class ids before the new class is committed.
   function evaluateClass(currentCls) {
-    if (!HABITS_ON) {   // 4.0 — a class is kept for good. A Civilian takes the one of the first style to level 5; Sage, all three within 15%
+    if (!HABITS_ON) {   // 4.0 — a class is kept for good. A Civilian takes the one of the first stat to level 5; Sage, all three within 15%
       if (currentCls && currentCls !== 'CIVILIAN') return { class: currentCls };
-      const CLS = { MELEE: 'STR', MAGIC: 'INT', RANGED: 'VIT' };   // Warrior, Mage, Ranger
+      const CLS = { STRENGTH: 'STR', DEFENSE: 'WILL', SPEED: 'FOCUS' };   // Warrior, Paladin, Assassin
       const lv = STYLES3.map(function (s) { return { id: CLS[s.id], lv: styleLevel(s) }; }).sort(function (x, y) { return y.lv - x.lv; });
       const ok = lv.filter(function (l) { return l.lv >= CLASS_LV5_THRESHOLD; });
       if (!ok.length) return { class: 'CIVILIAN' };
@@ -41665,7 +41669,7 @@
     if (classKey === 'CIVILIAN') {
       linkedStatsHTML =
         '<div class="cd-stats-label">UNAWAKENED</div>' +
-        '<div class="cd-stats-hint">' + (HABITS_ON ? 'Train any stat to Lv5 to find your path.' : 'Reach level 5 in a style.') + '</div>';
+        '<div class="cd-stats-hint">' + (HABITS_ON ? 'Train any stat to Lv5 to find your path.' : 'Reach level 5 in a stat.') + '</div>';
     } else if (classKey === 'SAGE') {
       const tiles = (HABITS_ON ? STATS : STYLES3).map(st =>
         '<div class="cd-stat-tile" style="--cd-tile-color:' + st.color + '">' +
@@ -41674,17 +41678,17 @@
         '</div>'
       ).join('');
       linkedStatsHTML =
-        '<div class="cd-stats-label">' + (HABITS_ON ? 'UNIFIES ALL SIX STATS' : 'ALL THREE STYLES') + '</div>' +
+        '<div class="cd-stats-label">' + (HABITS_ON ? 'UNIFIES ALL SIX STATS' : 'ALL THREE STATS') + '</div>' +
         '<div class="cd-stats-grid cd-stats-grid--six">' + tiles + '</div>';
     } else {
-      const sty = HABITS_ON ? null : STYLES3.find(s => s.of.indexOf(classKey) >= 0 && classKey !== 'VIT') || (classKey === 'VIT' ? STYLES3[2] : null);   // 4.0 — the Ranger's style is Ranged
+      const sty = HABITS_ON ? null : STYLES3[{ STR: 0, WILL: 1, INT: 1, FOCUS: 2, VIT: 2 }[classKey]] || null;   // 4.0 — Warrior; Paladin and Mage; Assassin and Ranger
       const st = HABITS_ON ? STATS.find(s => s.id === classKey) : sty;
       if (st) {
         const lv = sty ? styleLevel(sty) : (typeof statLevel === 'function')
           ? statLevel((stats[st.id] && stats[st.id].pts) || 0)
           : 0;
         linkedStatsHTML =
-          '<div class="cd-stats-label">' + (HABITS_ON ? 'PRIMARY STAT' : 'STYLE') + '</div>' +
+          '<div class="cd-stats-label">' + (HABITS_ON ? 'PRIMARY STAT' : 'STAT') + '</div>' +
           '<div class="cd-stat-tile cd-stat-tile--single" style="--cd-tile-color:' + st.color + '">' +
             statIconHtml(st, { size: 28 }) +
             '<span class="cd-stat-tile-label">' + esc(st.label) + '</span>' +
@@ -48483,9 +48487,9 @@
   // FOCUS uses silver/slate per the radar palette; a 0 0 8px
   // glow keeps it readable on the navy ground.
   const HUNTER_BUILD_BONUS_SHOWN = HABITS_ON ? null : [   // 4.0
-    { key: 'str',   label: 'MELEE',  color: '#ef4444', glyph: 'sword' },
-    { key: 'int',   label: 'MAGIC',  color: '#3b82f6', glyph: 'rune'  },
-    { key: 'focus', label: 'RANGED', color: '#22c55e', glyph: 'eye'   },
+    { key: 'str',   label: 'STRENGTH', color: '#ef4444', glyph: 'sword' },
+    { key: 'int',   label: 'DEFENSE',  color: '#3b82f6', glyph: 'shield' },
+    { key: 'focus', label: 'SPEED',    color: '#22c55e', glyph: 'bolt'  },
     { key: 'wlt',   label: 'WEALTH', color: '#a78bfa', glyph: 'coin'  },
   ];
   const HUNTER_BUILD_BONUS_STATS = [
@@ -48509,6 +48513,10 @@
       inner = '<path d="M12 2 L14 4 L7 11 L5 11 L5 9 Z M5 11 L3 13 M4 12 L2 14" stroke="' + stroke + '" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
     } else if (kind === 'heart') {
       inner = '<path d="M8 14 C2 10 2 5 5 4 C6.5 3.4 8 4 8 5.5 C8 4 9.5 3.4 11 4 C14 5 14 10 8 14 Z" fill="' + stroke + '"/>';
+    } else if (kind === 'shield') {
+      inner = '<path d="M8 2 L13 3.8 V7.6 C13 11 10.8 13.1 8 14 C5.2 13.1 3 11 3 7.6 V3.8 Z" fill="none" stroke="' + stroke + '" stroke-width="1.4" stroke-linejoin="round"/>';
+    } else if (kind === 'bolt') {
+      inner = '<path d="M9.4 1.8 L3.8 9 H7.4 L6.6 14.2 L12.2 6.8 H8.6 Z" fill="none" stroke="' + stroke + '" stroke-width="1.4" stroke-linejoin="round"/>';
     } else if (kind === 'rune') {
       inner = '<path d="M8 2 L13 8 L8 14 L3 8 Z" fill="none" stroke="' + stroke + '" stroke-width="1.3"/>' +
               '<path d="M8 5 L8 11 M5.5 8 L10.5 8" stroke="' + stroke + '" stroke-width="1.1" stroke-linecap="round"/>';
@@ -50994,7 +51002,7 @@
       body: 'A win pays experience by the boss’s rank: 15 at E, 20 at D, 30 at C, 45 at B, 60 at A, 75 at S. A boss below your rank pays less: half one rank down, a quarter two down, a tenth after that. Weekly bosses pay three times. Past 150 in a day, wins pay half. Each rank is cut into three divisions, and opens the next gate.',
       tip:  'Hunt at your own rank.' },
     { id: 'compound', glyph: 'stats', title: 'TRAINING',
-      body: 'You choose what a win trains: Melee, Magic, Ranged, or all three evenly. Half of its XP goes there. At level 5 a style awakens your class, and level 20 is the top. Your souls bonus grows with every win, whatever you train.',
+      body: 'You choose what a win trains: Strength, Defense, Speed, or all three evenly. Half of its XP goes there. At level 5 a stat awakens your class, and level 20 is the top. Your souls bonus grows with every win, whatever you train.',
       tip:  'Change it on Status whenever you like.' },
     { id: 'stats', glyph: 'vows', title: 'THE STREAK',
       body: 'A day counts when you win a hunt. One day off a week does not break it. At 30, 90 and 365 days it pays souls.',
@@ -77549,9 +77557,9 @@
     // Nothing is chosen for a hunter who skips (Balanced), and Status changes it any day.
     if (!HABITS_ON) ctx.add('vow', (() => {
       const PICK = [
-        { id: 'melee',  name: 'Melee',  bg: 'assets/backgrounds/lb-bg-arena.webp', pos: '50% 60%', fig: 'avatar-warrior.png' },
-        { id: 'magic',  name: 'Magic',  bg: 'assets/backgrounds/lb-hero.webp',     pos: '62% 30%', fig: 'avatar-mage.png' },
-        { id: 'ranged', name: 'Ranged', bg: 'assets/backgrounds/bg_e.webp',        pos: '50% 70%', fig: 'avatar-ranger.png' },
+        { id: 'strength', name: 'Strength', bg: 'assets/backgrounds/lb-bg-arena.webp', pos: '50% 60%', fig: 'avatar-warrior.png' },
+        { id: 'defense',  name: 'Defense',  bg: 'assets/backgrounds/lb-hero.webp',     pos: '62% 30%', fig: 'avatar-paladin.png' },
+        { id: 'speed',    name: 'Speed',    bg: 'assets/backgrounds/bg_e.webp',        pos: '50% 70%', fig: 'avatar-assassin.png' },
       ];
       const e = el('<section class="ob4-s ob4-s-vow ob4-s-train"><h1 class="ob4-title ob4-vow-t">Choose a path.</h1>' +
         '<div class="ob4-banners" id="cn-paths">' + PICK.map((p) =>

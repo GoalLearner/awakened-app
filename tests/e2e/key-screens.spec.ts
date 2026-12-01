@@ -156,7 +156,7 @@ test.describe('X · Reveal compare + equip (W927)', () => {
     await openReveal(page, 'ember_anvil_circlet');
     await expect(page.locator('#reveal-equip')).toHaveText('EQUIP · +7');
     await expect(page.locator('#reveal-keep')).toBeHidden();
-    await expect(page.locator('#reveal-compare .rcmp-stat--up')).toHaveCount(2);   // 4.0 — Magic (VIT) and Ranged (FOCUS + WILL)
+    await expect(page.locator('#reveal-compare .rcmp-stat--up')).toHaveCount(2);   // 4.0 — Defense (VIT) and Speed (FOCUS + WILL)
     await expect(page.locator('#reveal-compare .rcmp-stat--down')).toHaveCount(1);
     await page.evaluate(() => document.getElementById('reveal-equip')!.click());
     await expect(page.locator('#reveal-overlay')).toBeHidden({ timeout: 5_000 });

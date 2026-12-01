@@ -63,8 +63,8 @@ test.describe('a win pays', () => {
     await boot(page, { ...NOBONUS, hb_points: '40000' });
     const zero = { STR: 0, VIT: 0, INT: 0, FOCUS: 0, WILL: 0, WLT: 0 };
     expect(await statPts(page)).toEqual(zero);
-    await page.evaluate(() => (window as any).__v4.train('magic'));
-    await win(page, 'raid', 'the_grinning_god', 'S');   // 150: 75 to Magic, 37.5 to Wealth
+    await page.evaluate(() => (window as any).__v4.train('defense'));
+    await win(page, 'raid', 'the_grinning_god', 'S');   // 150: 75 to Defense, 37.5 to Wealth
     expect(await statPts(page)).toEqual({ ...zero, INT: 75, VIT: 75, WLT: 37 });
     await page.evaluate(() => (window as any).__v4.train('balanced'));
     await win(page, 'raid', 'the_grinning_god', 'S');   // 25 to each, and the half point waits for its other half
@@ -103,20 +103,20 @@ test.describe('what a win raises', () => {
   });
   test('a level, under the name of its style', async ({ page }) => {
     await boot(page, { ...NOBONUS, hb_points: '40000', hb_class: 'STR', hb_stats: JSON.stringify({ STR: { pts: 95 }, VIT: { pts: 0 }, INT: { pts: 0 }, FOCUS: { pts: 0 }, WILL: { pts: 0 }, WLT: { pts: 0 } }) });
-    await page.evaluate(() => (window as any).__v4.train('melee'));
+    await page.evaluate(() => (window as any).__v4.train('strength'));
     await win(page, 'daily', 'the_worldspine', 'S');
-    await expect.poll(() => page.evaluate(() => document.body.innerText), { timeout: 8000 }).toMatch(/MELEE/);
+    await expect.poll(() => page.evaluate(() => document.body.innerText), { timeout: 8000 }).toMatch(/STRENGTH/);
   });
-  test('the first style to level 5 awakens its class, and a class never moves', async ({ page }) => {
+  test('the first stat to level 5 awakens its class, and a class never moves', async ({ page }) => {
     await boot(page, { ...NOBONUS, hb_points: '40000', hb_class: 'CIVILIAN', hb_stats: JSON.stringify({ STR: { pts: 0 }, VIT: { pts: 0 }, INT: { pts: 0 }, FOCUS: { pts: 90 }, WILL: { pts: 90 }, WLT: { pts: 0 } }) });
-    await page.evaluate(() => (window as any).__v4.train('ranged'));
+    await page.evaluate(() => (window as any).__v4.train('speed'));
     await win(page, 'daily', 'the_worldspine', 'S');
     await page.evaluate(() => (window as any).__v4.settle());
-    await expect.poll(() => page.evaluate(() => localStorage.getItem('hb_class')), { timeout: 8000 }).toContain('VIT');   // the Ranger
-    await page.evaluate(() => (window as any).__v4.train('melee'));
+    await expect.poll(() => page.evaluate(() => localStorage.getItem('hb_class')), { timeout: 8000 }).toContain('FOCUS');   // the Assassin
+    await page.evaluate(() => (window as any).__v4.train('strength'));
     for (let i = 0; i < 8; i++) await win(page, 'raid', 'the_grinning_god', 'S');
     await page.evaluate(() => (window as any).__v4.settle());
-    expect(await page.evaluate(() => localStorage.getItem('hb_class'))).toContain('VIT');
+    expect(await page.evaluate(() => localStorage.getItem('hb_class'))).toContain('FOCUS');
   });
 });
 
@@ -127,14 +127,14 @@ test.describe('new hunters', () => {
     await page.evaluate(() => (window as any).__ob.go('vow'));
     await expect(page.locator('[data-cn-train]')).toHaveCount(3);
     await expect(page.locator('#cn-enter')).toBeDisabled();
-    await page.locator('[data-cn-train="magic"]').dispatchEvent('click');
+    await page.locator('[data-cn-train="defense"]').dispatchEvent('click');
     await page.locator('#cn-enter').dispatchEvent('click');
     await expect(page.locator('.ob4-src-skip')).toBeVisible({ timeout: 8000 });
     await page.locator('.ob4-src-skip').dispatchEvent('click');
     await page.waitForTimeout(6000);
     await page.evaluate(() => { const b = document.getElementById('notif-explain-enable'); if (b) b.click(); });
     await expect.poll(() => page.evaluate(() => localStorage.getItem('hb_v4')), { timeout: 12_000 }).toContain('"fresh":1');
-    expect(await page.evaluate(() => [localStorage.getItem('hb_training'), localStorage.getItem('hb_habits')])).toEqual(['magic', '[]']);
+    expect(await page.evaluate(() => [localStorage.getItem('hb_training'), localStorage.getItem('hb_habits')])).toEqual(['defense', '[]']);
     await expect(page.locator('#v4-letter')).toHaveCount(0);
   });
 });
@@ -160,10 +160,10 @@ test.describe('the switch, once, for a hunter who was here before 4.0', () => {
     await expect(l).toBeVisible({ timeout: 8000 });
     await expect(l).toContainText('You keep everything.');
     await expect(l).toContainText('3 wins, 50 XP');
-    await l.locator('[data-train="ranged"]').click();
+    await l.locator('[data-train="speed"]').click();
     await l.locator('.v4l-go').click();
     await expect(l).toHaveCount(0);
-    expect(await page.evaluate(() => (window as any).__v4.training())).toBe('ranged');
+    expect(await page.evaluate(() => (window as any).__v4.training())).toBe('speed');
     await page.reload(); await page.waitForFunction(() => !!(window as any).__v4); await page.waitForTimeout(2500);
     await expect(l).toHaveCount(0);
   });
@@ -323,25 +323,54 @@ test.describe('the Hunts tab', () => {
 });
 
 test.describe('Status and gear', () => {
-  test('three styles, and what is trained', async ({ page }) => {
+  test('three stats, and what is trained', async ({ page }) => {
     await boot(page, { ...NOBONUS, hb_stats: JSON.stringify({ STR: { pts: 6650 }, VIT: { pts: 0 }, INT: { pts: 1650 }, FOCUS: { pts: 825 }, WILL: { pts: 825 }, WLT: { pts: 825 } }), hb_class: 'STR' });
     await page.locator('#tab-profile').dispatchEvent('click');
     const r = page.locator('#sc-radar-wrap');
-    await expect(r).toContainText('MELEE'); await expect(r).toContainText('MAX');
-    await expect(r).toContainText('MAGIC'); await expect(r).toContainText('Lv.10');   // (0 + 1,650) / 2 = 825
-    await expect(r).toContainText('RANGED');
-    for (const gone of ['STR', 'VIT', 'FOCUS', 'WILL', 'WLT']) await expect(r).not.toContainText(gone);
+    await expect(r).toContainText('STRENGTH'); await expect(r).toContainText('MAX');
+    await expect(r).toContainText('DEFENSE'); await expect(r).toContainText('Lv.10');   // (0 + 1,650) / 2 = 825
+    await expect(r).toContainText('SPEED');
+    for (const gone of [/STR(?!ENGTH)/, 'VIT', 'FOCUS', 'WILL', 'WLT']) await expect(r).not.toContainText(gone);
     await expect(page.locator('.sc-metrics--three')).toContainText('+10%');
-    await page.locator('.sc-train [data-train="magic"]').dispatchEvent('click');
-    expect(await page.evaluate(() => (window as any).__v4.training())).toBe('magic');
-    await page.locator('#sc-radar-wrap [data-statid="MAGIC"]').first().dispatchEvent('click');
-    await expect(page.locator('#stat-detail-train')).toHaveText('Training Magic');
+    await page.locator('.sc-train [data-train="defense"]').dispatchEvent('click');
+    expect(await page.evaluate(() => (window as any).__v4.training())).toBe('defense');
+    await page.locator('#sc-radar-wrap [data-statid="DEFENSE"]').first().dispatchEvent('click');
+    await expect(page.locator('#stat-detail-train')).toHaveText('Training Defense');
     await expect(page.locator('#stat-detail-habits')).toBeHidden();
   });
   test('a relic says what it does in the three', async ({ page }) => {
+    await boot(page, { ...NOBONUS, hb_dev_pdx_open: '1', hb_inventory: JSON.stringify({ cards: { mantle_of_the_sovereign: { discovered: true, count: 1, first_acquired_date: '2026-09-01', upgrade_level: 0 } } }) });
+    await page.locator('#tab-items').dispatchEvent('click');
+    await expect(page.locator('.pdx-seg')).toHaveText('AllStrengthDefenseSpeed');
+    await page.locator('.pokedex-card[data-card-id="mantle_of_the_sovereign"]').dispatchEvent('click');
+    await expect(page.locator('#carddetail-modal .stat-badge, #carddetail .stat-badge, [id^="carddetail"] .stat-badge')).toHaveText(['+9STRENGTH', '+16DEFENSE', '+12SPEED']);   // STR 9 · VIT 13 + INT 3 · FOCUS 6 + WILL 6
+  });
+  test('a fighter is named by the stat it leans on, and each stat has its class', async ({ page }) => {
+    await boot(page, { ...NOBONUS, hb_points: '7400' });
+    await expect(page.locator('#ct-modal')).toContainText('Strength'); await expect(page.locator('#ct-modal')).not.toContainText(/melee|magic|ranged/i);
+    const labels = await page.evaluate(() => (window as any).__v4Types());
+    expect(labels).toEqual({ balanced: 'Balanced', aggressor: 'Strength', sentinel: 'Defense', trickster: 'Speed', glasscannon: 'All Strength', juggernaut: 'All Defense' });
+    for (const [stats, cls] of [[{ STR: { pts: 900 } }, 'STR'], [{ INT: { pts: 900 }, VIT: { pts: 900 } }, 'WILL'], [{ FOCUS: { pts: 900 }, WILL: { pts: 900 } }, 'FOCUS']] as [Record<string, { pts: number }>, string][]) {
+      expect(await page.evaluate((s) => (window as any).__v4ClassFor(s), stats)).toBe(cls);   // Warrior, Paladin, Assassin
+    }
+  });
+});
+
+test.describe('the win screen', () => {
+  const cnt = (page: Page, sel: string) => page.evaluate((s) => { const e = document.querySelector('#boss-result-overlay ' + s + ' .hr-cnt'); return e ? e.textContent : null; }, sel);
+  const ask = (page: Page, list: [string, string, string, number, number][]) => page.evaluate((l) => l.forEach((a) => (window as any).__queueBossResult({ bossId: a[0], bossName: a[1], rank: a[2], kill_count: 9, conditionLabel: 'x', xp: a[3], souls: a[4], drop: null, mercy: null })), list);
+  test('counts up both the XP and the souls, with no tap', async ({ page }) => {
     await boot(page, NOBONUS);
-    const t = await page.evaluate(() => { const w = window as any; return { b: w.cardStatBadgesHtml ? w.cardStatBadgesHtml({ bonuses: { str: 2, vit: 6, int: 1, focus: 3, will: 4, wlt: 0 } }) : null }; });
-    if (t.b) { expect(t.b).toContain('MAGIC'); expect(t.b).toContain('RANGED'); expect(t.b).not.toContain('VIT'); }
+    await ask(page, [['the_marathon_wraith', 'The Marathon Wraith', 'C', 30, 200]]);
+    await expect.poll(() => cnt(page, '.hr-xp'), { timeout: 12_000 }).toBe('30');
+    await expect.poll(() => cnt(page, '.hr-souls'), { timeout: 4_000 }).toBe('200');
+  });
+  test('and so does the one for several wins', async ({ page }) => {
+    await boot(page, NOBONUS);
+    await ask(page, [['the_steel_wolf', 'The Steel Wolf', 'E', 15, 50], ['the_marathon_wraith', 'The Marathon Wraith', 'C', 30, 200]]);
+    await expect.poll(() => page.locator('#boss-result-overlay .hr-tally').count(), { timeout: 8_000 }).toBe(1);
+    await expect.poll(() => cnt(page, '.hr-xp'), { timeout: 12_000 }).toBe('45');
+    await expect.poll(() => cnt(page, '.hr-souls'), { timeout: 4_000 }).toBe('250');
   });
 });
 

@@ -11,7 +11,7 @@ WHO IT'S FOR
 HOW IT WORKS
 1. Allow Apple Health. Steps, flights, active calories, sleep and workouts count by themselves.
 2. Reach a boss's number and it is beaten, with XP, souls and relics to claim.
-3. Choose what your wins train: Melee, Magic, Ranged, or all three.
+3. Choose what your wins train: Strength, Defense, Speed, or all three.
 4. Climb from E rank to S+.
 
 Bosses, hunts and leaderboards count only what Apple Health recorded. Numbers typed in by hand are left out.
