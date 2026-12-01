@@ -40421,6 +40421,86 @@
     return out;
   }
 
+  // ── 4.0 — THE LEDGER of days walked: the week in bars, the month as a calendar of wins, the year month by month. ──
+  const LG_ROWS = [
+    { key: 'steps_daily',       label: 'Steps',    sum: function (v) { return Math.round(v).toLocaleString('en-US'); } },
+    { key: 'flights_daily',     label: 'Flights',  sum: function (v) { return Math.round(v).toLocaleString('en-US'); } },
+    { key: 'energy_daily',      label: 'Calories', sum: function (v) { return Math.round(v).toLocaleString('en-US'); } },
+    { key: 'sleep_hours_daily', label: 'Sleep',    avg: true, sum: function (v) { return _hbHours(v); } },
+    { key: 'workout_daily',     label: 'Workout',  sum: function (v) { return Math.round(v).toLocaleString('en-US') + ' min'; } },
+  ];
+  const _LG_MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  function _lgNav(el, title, canNext, onPrev, onNext) {
+    const nav = document.createElement('div'); nav.className = 'lg-nav';
+    nav.innerHTML = '<button type="button" class="lg-arrow" aria-label="Earlier">‹</button><span class="lg-nav-t">' + esc(title) + '</span><button type="button" class="lg-arrow" aria-label="Later"' + (canNext ? '' : ' disabled') + '>›</button>';
+    const b = nav.querySelectorAll('button');
+    b[0].addEventListener('click', onPrev); b[1].addEventListener('click', onNext);
+    el.appendChild(nav);
+  }
+  function _lgTotals(el, keys) {   // the same five lines under a month or a year
+    const ls = loadLeaderboardState() || {}, wins = _winDays(), n = { steps: 0, flights: 0, nights: 0, workouts: 0, wins: 0 };
+    keys.forEach(function (d) {
+      n.steps += Number((ls.steps_daily || {})[d]) || 0; n.flights += Number((ls.flights_daily || {})[d]) || 0;
+      if ((Number((ls.sleep_hours_daily || {})[d]) || 0) >= 7) n.nights++;
+      if ((Number((ls.workout_daily || {})[d]) || 0) >= 10) n.workouts++;
+      n.wins += Number(wins[d]) || 0;
+    });
+    const row = function (l, v) { return '<div class="lg-total"><span>' + l + '</span><b>' + Math.round(v).toLocaleString('en-US') + '</b></div>'; };
+    const box = document.createElement('div'); box.className = 'lg-totals';
+    box.innerHTML = row('Hunts won', n.wins) + row('Steps', n.steps) + row('Flights', n.flights) + row('Nights of 7h', n.nights) + row('Days trained', n.workouts);
+    el.appendChild(box);
+  }
+  function lgWeekly(el) {
+    const dates = getWeekDates(histWeekOffset), ls = loadLeaderboardState() || {}, wins = _winDays(), now = getDeviceLocalDate();
+    const f = function (d) { return _LG_MON[+d.slice(5, 7) - 1] + ' ' + (+d.slice(8)); };
+    _lgNav(el, f(dates[0]) + ' to ' + f(dates[6]), histWeekOffset < 0, function () { histWeekOffset--; renderHistory(); }, function () { if (histWeekOffset < 0) { histWeekOffset++; renderHistory(); } });
+    const box = document.createElement('div'); box.className = 'lg-week';
+    const bars = function (vals, top, cls) {
+      return '<div class="lg-bars">' + vals.map(function (v, i) { return '<span class="lg-bar' + (dates[i] === now ? ' lg-bar--now' : '') + (cls || '') + '"><i style="height:' + (v > 0 ? Math.max(4, Math.round(v / top * 100)) : 0) + '%"></i></span>'; }).join('') + '</div>';
+    };
+    const w = dates.map(function (d) { return Number(wins[d]) || 0; }), wSum = w.reduce(function (a, b) { return a + b; }, 0);
+    let h = '<section class="lg-row"><div class="lg-top"><span>Hunts won</span><b>' + wSum + '</b></div>' + bars(w, Math.max.apply(null, w.concat([1])), ' lg-bar--win') + '</section>';
+    LG_ROWS.forEach(function (r) {
+      const vals = dates.map(function (d) { return Number((ls[r.key] || {})[d]) || 0; }), got = vals.filter(function (v) { return v > 0; });
+      if (!got.length) return;
+      const total = got.reduce(function (a, b) { return a + b; }, 0);
+      h += '<section class="lg-row"><div class="lg-top"><span>' + r.label + (r.avg ? ', a night' : '') + '</span><b>' + esc(r.sum(r.avg ? total / got.length : total)) + '</b></div>' + bars(vals, Math.max.apply(null, vals)) + '</section>';
+    });
+    h += '<div class="lg-days">' + ['M', 'T', 'W', 'T', 'F', 'S', 'S'].map(function (x, i) { return '<span' + (dates[i] === now ? ' class="on"' : '') + '>' + x + '</span>'; }).join('') + '</div>';
+    box.innerHTML = h;
+    el.appendChild(box);
+  }
+  let _lgMonth = 0, _lgYear = 0;
+  function lgMonthly(el) {
+    const base = new Date(); base.setDate(1); base.setMonth(base.getMonth() + _lgMonth);
+    const y = base.getFullYear(), m = base.getMonth(), n = new Date(y, m + 1, 0).getDate(), now = getDeviceLocalDate(), wins = _winDays();
+    _lgNav(el, _LG_MON[m] + ' ' + y, _lgMonth < 0, function () { _lgMonth--; renderHistory(); }, function () { if (_lgMonth < 0) { _lgMonth++; renderHistory(); } });
+    const keys = [], lead = (new Date(y, m, 1).getDay() + 6) % 7;
+    let h = '<div class="lg-days">' + ['M', 'T', 'W', 'T', 'F', 'S', 'S'].map(function (x) { return '<span>' + x + '</span>'; }).join('') + '</div><div class="lg-cal">';
+    for (let i = 0; i < lead; i++) h += '<span class="lg-cell lg-cell--blank"></span>';
+    for (let d = 1; d <= n; d++) {
+      const k = y + '-' + String(m + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0'); keys.push(k);
+      const c = Number(wins[k]) || 0;
+      h += '<span class="lg-cell' + (c ? ' lg-cell--won' : '') + (k === now ? ' lg-cell--now' : '') + (k > now ? ' lg-cell--later' : '') + '" style="--w:' + Math.min(1, 0.22 + c * 0.13).toFixed(2) + '">' + d + '</span>';
+    }
+    const box = document.createElement('div'); box.className = 'lg-month'; box.innerHTML = h + '</div>';
+    el.appendChild(box);
+    _lgTotals(el, keys);
+  }
+  function lgYearly(el) {
+    const y = new Date().getFullYear() + _lgYear, ls = loadLeaderboardState() || {}, months = [], keys = [];
+    for (let m = 0; m < 12; m++) {
+      const n = new Date(y, m + 1, 0).getDate(); let s = 0;
+      for (let d = 1; d <= n; d++) { const k = y + '-' + String(m + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0'); keys.push(k); s += Number((ls.steps_daily || {})[k]) || 0; }
+      months.push(s);
+    }
+    _lgNav(el, String(y), _lgYear < 0, function () { _lgYear--; renderHistory(); }, function () { if (_lgYear < 0) { _lgYear++; renderHistory(); } });
+    const top = Math.max.apply(null, months.concat([1])), box = document.createElement('div'); box.className = 'lg-year';
+    box.innerHTML = months.map(function (s, i) { return '<div class="lg-mrow"><span>' + _LG_MON[i] + '</span><i class="lg-mbar"><b style="width:' + (s / top * 100).toFixed(1) + '%"></b></i><em>' + (s ? Math.round(s).toLocaleString('en-US') : '') + '</em></div>'; }).join('');
+    el.appendChild(box);
+    _lgTotals(el, keys);
+  }
+
   function renderHistory() {
     const el = document.getElementById('history-content');
     el.innerHTML = '';
@@ -40443,6 +40523,14 @@
       tabs.appendChild(btn);
     });
     el.appendChild(tabs);
+
+    if (!HABITS_ON) {   // 4.0
+      if      (histViewMode === 'weekly')  lgWeekly(el);
+      else if (histViewMode === 'monthly') lgMonthly(el);
+      else if (histViewMode === 'yearly')  lgYearly(el);
+      else                                 hgBuildAchievements(el);
+      return;
+    }
 
     // ── Mode content ──────────────────────────────────────
     if      (histViewMode === 'weekly')       hgBuildWeekly(el);

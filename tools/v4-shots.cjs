@@ -84,5 +84,14 @@ function seed(a) {
     }
     await page.evaluate(() => window.scrollTo(0, 0));
   }
+  if (want('ledger')) {
+    await tab('tab-habits');
+    for (const [k, i] of [['week', 0], ['month', 1], ['year', 2], ['marks', 3]]) {
+      await page.evaluate(() => document.querySelector('[data-vows-view="ledger"]').click()); await page.waitForTimeout(500);
+      await page.evaluate((n) => { const b = document.querySelectorAll('.hg-view-tab')[n]; if (b) b.click(); window.scrollTo(0, 0); }, i); await page.waitForTimeout(700);
+      await shot('ledger-' + k);
+    }
+    await page.evaluate(() => document.querySelector('[data-vows-view="todo"]').click()); await page.waitForTimeout(600); await shot('todo');
+  }
   await browser.close();
 })();
