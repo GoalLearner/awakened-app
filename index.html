@@ -2338,15 +2338,17 @@
        preserved so existing JS handlers fire unchanged. -->
   <div id="notif-explain-overlay" class="custom-overlay notif-explain notif-explain--codex hidden">
     <div class="custom-card notif-explain-card">
-      <div class="notif-explain-kicker-row">
+      <div class="notif-explain-kicker-row v4-hide">
         <span class="notif-explain-rune-line notif-explain-rune-line--l" aria-hidden="true"></span>
         <span class="notif-explain-kicker">The System</span>
         <span class="notif-explain-rune-line notif-explain-rune-line--r" aria-hidden="true"></span>
       </div>
-      <h2 class="notif-explain-title">Let the system <em>call you back</em>.</h2>
-      <p class="notif-explain-body">Awakened sends tactical reminders to help you start the day, protect momentum, and close the loop.</p>
+      <h2 class="notif-explain-title v4-hide">Let the system <em>call you back</em>.</h2>
+      <h2 class="notif-explain-title v4-only">Notifications</h2>
+      <p class="notif-explain-body v4-hide">Awakened sends tactical reminders to help you start the day, protect momentum, and close the loop.</p>
+      <p class="notif-explain-body v4-only">When a hunt is ready, when a friend hunts with you, and when your streak ends tonight.</p>
 
-      <div class="notif-explain-types">
+      <div class="notif-explain-types v4-hide">
         <div class="notif-type-card">
           <div class="notif-type-glyph notif-type-glyph--sunrise" aria-hidden="true">
             <svg width="22" height="22" viewBox="0 0 22 22">
@@ -2437,12 +2439,12 @@
            the real Allow / Don't Allow choice on the system sheet. -->
       <div class="notif-explain-actions notif-explain-actions--single">
         <button id="notif-explain-enable" class="notif-explain-btn notif-explain-btn--primary" type="button">
-          <span class="notif-explain-btn-rune" aria-hidden="true">✦</span>
+          <span class="notif-explain-btn-rune v4-hide" aria-hidden="true">✦</span>
           Continue
         </button>
       </div>
 
-      <p class="notif-explain-trust">
+      <p class="notif-explain-trust v4-hide">
         <span class="notif-explain-trust-icon" aria-hidden="true">
           <svg width="9" height="11" viewBox="0 0 9 11">
             <path d="M2 4.5V3a2.5 2.5 0 015 0v1.5" stroke="currentColor" stroke-width="0.9" fill="none" stroke-linecap="round"/>
