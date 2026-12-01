@@ -612,6 +612,12 @@
   // truth" patterns. The Edit Habit modal hosts the configuration UI.
   // Always read via getHabitStepGoal(habit) — never reference the
   // default directly outside the helper.
+  // 4.0 (owner 2026-12-01: "I will say just switch it off for now") — HABITS ARE SWITCHED OFF. The list, its XP, streaks,
+  // reminders and onboarding step are all still in this file and none of it shows or pays; every hunter's habits and
+  // history stay saved. The game runs on boss wins (payWin). Turning it back on is this one line. aw_habits_on lets the
+  // tests keep the old code working; it is not an hb_ key, so it never reaches a hunter's save.
+  const HABITS_ON = (function () { try { return localStorage.getItem('aw_habits_on') === '1'; } catch (_) { return false; } })();
+  if (!HABITS_ON) { try { document.documentElement.classList.add('v4'); } catch (_) {} }
   const HEALTH_SEALS_HABITS = false;   // W970 — see isAutoVerifyDisabled
   const HEALTHKIT_WALK_DEFAULT_THRESHOLD = 8000;
   // Data-layer floor — kept loose so EXISTING users who already saved
@@ -2164,6 +2170,7 @@
       _rhScanning = null;
       try { _rhAutoKill(); } catch (_) {}   // W1167 — automated bosses fall without the tap
       try { _renderHuntRow(); } catch (_) {}
+      if (!HABITS_ON) { try { _renderHuntBoard(); } catch (_) {} }   // 4.0 — a boss became ready
       try { _rhMaybePop(); } catch (_) {}
       try { _rhWatchSync(); _rhClearPhoneNote(); } catch (_) {}   // W1046
     }
@@ -8167,6 +8174,7 @@
           _w2Watch('worldgate_claim', Auth.claimWorldgate()).then(function (cl) {   // W884
             _wgmClaimInflight = false;
             if (!(cl && cl.ok && cl.first && cl.souls > 0)) { try { _wgmMaybe(); } catch (_) {} return; }
+            try { payWin('worldgate', 'worldgate', '', ''); } catch (_) {}   // 4.0
             try { earnSouls(cl.souls, 'worldgate_' + r.week_start); } catch (_) {}
             try { (Array.isArray(cl.drops) ? cl.drops : []).forEach(function (k) { _wgGrantDrop(k); }); } catch (_) {}   // W1283
             try { localStorage.setItem('hb_accolade_worldbreaker', String((parseInt(localStorage.getItem('hb_accolade_worldbreaker'), 10) || 0) + 1)); } catch (_) {}
@@ -27044,6 +27052,7 @@
           rank:           cfg.rank,
           kill_count:     _killCount,
           conditionLabel: cfg.killCondShort || cfg.killCondLong || '',
+          xp:             _winXpFor(cfg.id),                              // 4.0
           souls:          soulsReward,                                   // W980 — the results screen counts it in
           coop:           (opts && opts.coopData) || null,               // W980 — party, goal, MVP, hunger, pact
           drop: card ? {
@@ -28275,6 +28284,7 @@
     const cfg = (!coop && typeof BOSSES !== 'undefined') ? BOSSES[evt.bossId] : null;
     const artId = coop ? ((typeof COOP_BOSSES !== 'undefined' && COOP_BOSSES[evt.bossId] && COOP_BOSSES[evt.bossId].artId) || evt.bossId) : evt.bossId;
     const d = { kind: failed ? 'defeat' : 'victory', solo: !coop, boss: evt.bossName || 'The boss', rank: String(evt.rank || 'E').toUpperCase(), art: getBossArtPath(artId), short: _hrShort(evt.bossName) };
+    d.xp = Number(evt.xp) || 0;   // 4.0
     if (coop) { Object.assign(d, coop); d.souls = evt.souls; d.relic = _hrRelic(evt.drop); return d; }
     d.cond = evt.conditionLabel || (cfg && (cfg.killCondShort || cfg.killCondLong)) || 'Kill condition';
     const m = _hrSoloMetric(cfg);
@@ -28317,12 +28327,14 @@
     return '<div class="hr-burst">' + s + '</div>';
   }
   function _hrCnt(n, fmt) { return '<b class="hr-cnt" data-to="' + (Number(n) || 0) + '"' + (fmt === 'hm' ? ' data-fmt="hm"' : '') + '>' + (fmt === 'hm' ? '0h 00m' : '0') + '</b>'; }
+  function _hrXpCell(xp) { return '<div class="hr-rc hr-xp hr-rv"><span class="hr-lab">XP</span><b class="hr-big">+<span class="hr-cnt" data-to="' + (xp | 0) + '">0</span></b></div>'; }
   function _hrRewardHtml(d) {
     const souls = (d.souls != null && d.souls > 0) ? '<div class="hr-rc hr-souls hr-rv"><span class="hr-lab">Souls</span><b class="hr-big">+<span class="hr-cnt" data-to="' + (d.souls | 0) + '">0</span></b></div>' : '';
     const relic = d.relic === false ? ''   // W981 — not known on this device: say nothing rather than guess
       : d.relic ? '<div class="hr-rc hr-rv"><span class="hr-lab">Relic</span><span class="hr-rn">' + esc(d.relic.n) + '</span><span class="hr-rr">' + esc(d.relic.r) + '</span></div>'
       : '<div class="hr-rc hr-none hr-rv"><span class="hr-lab">Relic</span><span class="hr-rn">Souls only this time</span></div>';
-    return '<div class="hr-reward' + ((souls && relic) ? '' : ' hr-one') + '">' + souls + relic + '</div>';
+    const xp = d.xp > 0 ? _hrXpCell(d.xp) : '';   // 4.0
+    return '<div class="hr-reward' + (xp ? ((souls && relic) ? ' hr-three' : '') : ((souls && relic) ? '' : ' hr-one')) + '">' + xp + souls + relic + '</div>';
   }
   function _hrRowsHtml(d, cols) {
     const fl = d.fgoal > 0, unit = d.unit === 'flights' ? ' fl' : ' steps';
@@ -28548,6 +28560,7 @@
   function _hrTallyHtml(rows) {
     const lead = rows[0], n = rows.length, solo = !!lead.solo;
     const souls = rows.reduce(function (a, d) { return a + ((d.souls | 0) > 0 ? (d.souls | 0) : 0); }, 0);
+    const xp = rows.reduce(function (a, d) { return a + (Number(d.xp) || 0); }, 0);
     const relics = rows.filter(function (d) { return !!d.relic; }).length;
     const sealed = rows.filter(function (d) { return d.relic && /sealed/i.test(d.relic.n); }).length;
     const relicLine = relics === 0 ? 'Souls only this time' : relics === 1 ? '1 relic' : relics + ' relics';
@@ -28557,7 +28570,7 @@
       '<h1 class="hr-boss hr-rv">' + esc(_hrNumWord(n)) + ' bosses down</h1>' +
       '<div class="hr-stamp">' + (solo ? 'Beaten' : 'Beaten together') + '</div>' +
       '<div class="hr-tl">' + rows.map(_hrTallyRowHtml).join('') + '</div>' +
-      '<div class="hr-reward">' +
+      '<div class="hr-reward' + (xp ? ' hr-three' : '') + '">' + (xp ? _hrXpCell(xp) : '') +   // 4.0
         '<div class="hr-rc hr-souls hr-rv"><span class="hr-lab">Souls</span><b class="hr-big">+<span class="hr-cnt" data-to="' + souls + '">0</span></b></div>' +
         '<div class="hr-rc hr-rv' + (relics ? '' : ' hr-none') + '"><span class="hr-lab">Relics</span><span class="hr-rn">' + esc(relicLine) + '</span>' + (relicSub ? '<span class="hr-rr">' + esc(relicSub) + '</span>' : '') + '</div>' +
       '</div>' + (solo ? '' : _hrFriendHtml(rows.map(function (d) { return d.match; }))) + '<div class="hr-hint">Tap to continue</div>';   // W1165
@@ -31116,6 +31129,7 @@
         // the toast message can include the actual amount awarded.
         // W465 — reward once per (boss, night), independent of boss-state churn.
         const _firstKill = _claimBossKillReward(id, nightDate);
+        if (_firstKill) payWin(cfg.cadence === 'weekly' ? 'weekly' : 'daily', id, cfg.rank, nightDate);   // 4.0
         const reward = _firstKill ? killRewardSouls(cfg.rank) : 0;
         if (reward > 0) earnSouls(reward, 'kill_' + id);
         // v3 Phase 1z.277D — WLT Merchant bonus on kill reward.
@@ -31249,6 +31263,7 @@
         setBossState(id, state);
         // W465 — reward once per (boss, day), independent of boss-state churn.
         const _firstKill = _claimBossKillReward(id, dayDate);
+        if (_firstKill) payWin(cfg.cadence === 'weekly' ? 'weekly' : 'daily', id, cfg.rank, dayDate);   // 4.0
         const reward = _firstKill ? killRewardSouls(cfg.rank) : 0;
         if (reward > 0) earnSouls(reward, 'kill_' + id);
         // v3 Phase 1z.277D — WLT Merchant bonus (per-day boss path).
@@ -31407,6 +31422,7 @@
     state.last_defeated_at = new Date().toISOString();
     state.last_hunt_outcome = 'defeated';
     setBossState(id, state);
+    payWin(cfg.cadence === 'weekly' ? 'weekly' : 'daily', id, cfg.rank, _isWeekBoss(cfg) ? '' : dayDate);   // 4.0 (a week boss's dayDate is its week: its win is today's)
     const reward = killRewardSouls(cfg.rank);
     if (reward > 0) earnSouls(reward, 'kill_' + id);
     // v3 Phase 1z.277D — WLT Merchant bonus (single-shot kill path).
@@ -31704,6 +31720,7 @@
         steps_daily:               raw.steps_daily               || {},
         sleep_hours_daily:         raw.sleep_hours_daily         || {},
         bedtime_daily:             raw.bedtime_daily             || {},
+        energy_daily:              raw.energy_daily              || {},   // 4.0 — HK active kcal/day
         workout_daily:             raw.workout_daily             || {},   // W729 — HK workout minutes/day (verified)
         current_sleep_streak:      raw.current_sleep_streak      || 0,
         best_sleep_streak:         raw.best_sleep_streak         || 0,
@@ -31735,7 +31752,7 @@
     } catch (e) {
       _logSwallow('loadLeaderboardState:parse', e);   // W491 — silently resets step/sleep streaks + lifetime totals
       return {
-        steps_daily: {}, sleep_hours_daily: {}, bedtime_daily: {}, workout_daily: {},
+        steps_daily: {}, sleep_hours_daily: {}, bedtime_daily: {}, workout_daily: {}, energy_daily: {},
         current_sleep_streak: 0, best_sleep_streak: 0, last_sleep_eval_date: null,
         current_bedtime_streak: 0, best_bedtime_streak: 0, last_bedtime_eval_date: null,
         current_walk_streak: 0, best_walk_streak: 0, last_walk_eval_date: null,
@@ -38591,7 +38608,7 @@
   // celebrations keep the RAW value, so effort is fully recorded and only RANK
   // advances at a paced daily rate. NOT the rejected rank soft-cap — a per-day
   // VOLUME guardrail, not a curve change. Tunable knobs:
-  const DAILY_XP_SOFT_CAP_KNEE = 750;   // full credit up to this many raw XP/day
+  const DAILY_XP_SOFT_CAP_KNEE = HABITS_ON ? 750 : AwakenedEconomy.WIN_XP_DAY_KNEE;   // full credit up to this many raw XP/day (4.0: 150, of wins)
   const DAILY_XP_OVER_CAP_RATE = 0.5;   // fraction credited beyond the knee
 
   // Credit `raw` rank XP through the daily soft-cap and advance the persisted day
@@ -38722,6 +38739,220 @@
     applyStatPts(habit, pts, -1);
     save();
   }
+
+  // ══════════════════════════════════════════════════════════════════════════════════════════════
+  // 4.0 — A WIN PAYS (owner 2026-12-01: "what if you get XP for completing dungeons"). With habits
+  // switched off (HABITS_ON), rank XP, stats and the streak all come from boss wins. The amounts are
+  // lib/economy.js's; this is the one call every payout makes, once per win, and what hangs off it:
+  // the training style, Wealth, the days won, the streak, and the celebrations.
+  // ══════════════════════════════════════════════════════════════════════════════════════════════
+  const TRAINING = [
+    { id: 'balanced', name: 'Balanced' },
+    { id: 'melee',    name: 'Melee'    },
+    { id: 'magic',    name: 'Magic'    },
+    { id: 'ranged',   name: 'Ranged'   },
+  ];
+  const TRAINING_KEY = 'hb_training', TRAIN_CARRY_KEY = 'hb_train_carry';
+  function getTraining() {
+    try { const t = localStorage.getItem(TRAINING_KEY); if (TRAINING.some(function (x) { return x.id === t; })) return t; } catch (_) {}
+    return 'balanced';
+  }
+  function setTraining(id) {
+    if (!TRAINING.some(function (x) { return x.id === id; })) return false;
+    try { localStorage.setItem(TRAINING_KEY, id); } catch (e) { _logSwallow('training:persist', e); }
+    return true;
+  }
+  // Half of a win's XP goes to the style being trained, a quarter to Wealth. Levels are whole points, so the part of a
+  // point left over waits in hb_train_carry for the next win.
+  function _trainFromWin(xp, style) {
+    const add = AwakenedEconomy.trainSplit(xp, style);
+    let carry = {};
+    try { carry = JSON.parse(localStorage.getItem(TRAIN_CARRY_KEY) || '{}') || {}; } catch (_) {}
+    Object.keys(add).forEach(function (id) {
+      const t = add[id] + (Number(carry[id]) || 0), whole = Math.floor(t + 1e-9);
+      carry[id] = Math.max(0, Math.round((t - whole) * 1000) / 1000);
+      if (whole > 0) _statCredit(id, whole);
+    });
+    try { localStorage.setItem(TRAIN_CARRY_KEY, JSON.stringify(carry)); } catch (e) { _logSwallow('training:carry', e); }
+  }
+
+  // ── The days won, and the streak on them ──
+  // hb_win_days = { 'YYYY-MM-DD': wins }. The streak is read from it (nothing to keep in step): days with a win, back
+  // from today, one day off allowed per week (Sunday to Saturday). A day off adds nothing. Perfect Days from before
+  // 4.0 are the seed the chain runs back into, so nobody's count starts over.
+  const WIN_DAYS_KEY = 'hb_win_days', DAY_SEED_KEY = 'hb_day_streak_seed', DAY_BEST_KEY = 'hb_day_streak_best', DAY_PAID_KEY = 'hb_day_streak_paid';
+  const DAY_STREAK_SOULS = { 30: 300, 90: 900, 365: 3000 };   // what the routines paid
+  const _DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
+  function _winDays() { try { const m = JSON.parse(localStorage.getItem(WIN_DAYS_KEY) || '{}'); return (m && typeof m === 'object' && !Array.isArray(m)) ? m : {}; } catch (_) { return {}; } }
+  function _dayBefore(key) { const d = new Date(key + 'T12:00:00'); d.setDate(d.getDate() - 1); return _localDateKey(d); }
+  function _dayWeekKey(key) { const d = new Date(key + 'T12:00:00'); d.setDate(d.getDate() - d.getDay()); return _localDateKey(d); }
+  function _winDayAdd(day) {
+    const now = getDeviceLocalDate();
+    const key = (_DAY_RE.test(String(day || '')) && day <= now) ? day : now;
+    const m = _winDays();
+    m[key] = (Number(m[key]) || 0) + 1;
+    const keys = Object.keys(m).sort();
+    while (keys.length > 420) delete m[keys.shift()];
+    try { localStorage.setItem(WIN_DAYS_KEY, JSON.stringify(m)); } catch (e) { _logSwallow('winDays:persist', e); }
+  }
+  function _daySeed() { try { const s = JSON.parse(localStorage.getItem(DAY_SEED_KEY) || 'null'); return (s && _DAY_RE.test(s.last || '') && Number(s.count) > 0) ? { last: s.last, count: Math.floor(Number(s.count)) } : null; } catch (_) { return null; } }
+  function dayStreak() {
+    const days = _winDays(), seed = _daySeed(), rest = {};
+    let d = getDeviceLocalDate(), n = 0;
+    const wonToday = !!days[d];
+    if (!wonToday && !(seed && seed.last === d)) d = _dayBefore(d);   // today is still to play for
+    for (let i = 0; i < 3000; i++) {
+      if (seed && d === seed.last) { n += seed.count; break; }
+      if (days[d]) { n++; d = _dayBefore(d); continue; }
+      const wk = _dayWeekKey(d);
+      if (rest[wk]) break;
+      rest[wk] = 1; d = _dayBefore(d);
+    }
+    let best = 0;
+    try { best = parseInt(localStorage.getItem(DAY_BEST_KEY), 10) || 0; } catch (_) {}
+    return { count: n, best: Math.max(best, n), today: wonToday };
+  }
+  function _dayStreakSettle() {
+    const s = dayStreak();
+    try { if (s.count >= s.best) localStorage.setItem(DAY_BEST_KEY, String(s.best)); } catch (_) {}
+    let paid = {};
+    try { paid = JSON.parse(localStorage.getItem(DAY_PAID_KEY) || '{}') || {}; } catch (_) {}
+    Object.keys(DAY_STREAK_SOULS).map(Number).sort(function (a, b) { return a - b; }).forEach(function (n) {
+      if (s.count < n || paid[n]) return;
+      paid[n] = 1;
+      try { localStorage.setItem(DAY_PAID_KEY, JSON.stringify(paid)); } catch (e) { _logSwallow('dayStreak:paid', e); return; }   // no mark, no souls: never twice
+      try { earnSouls(DAY_STREAK_SOULS[n], 'day_streak_' + n); } catch (_) {}
+      try { achQueue.push({ label: 'DAY STREAK', icon: '', name: n + ' days', pts: 0, desc: '+' + DAY_STREAK_SOULS[n].toLocaleString('en-US') + ' souls' }); } catch (_) {}
+    });
+    return s;
+  }
+  // Every day the hunter really played: a win, or a habit sealed before 4.0.
+  function _activeDayCount() {
+    const set = new Set(Object.keys(_winDays()));
+    try { if (completions) Object.keys(completions).forEach(function (d) { if ((completions[d] || []).length > 0) set.add(d); }); } catch (_) {}
+    return set.size;
+  }
+
+  // ── The celebrations ── the same screens a habit's XP raised: rank, prestige star, stat levels, division, class.
+  // Opening the app can pay several wins at once, so they are gathered for a moment and shown as one set.
+  let _progHold = null, _progTimer = 0;
+  function _progressBefore() {
+    const lv = {};
+    STATS.forEach(function (st) { lv[st.id] = statLevel((stats[st.id] && stats[st.id].pts) || 0); });
+    let div = null, pre = null;
+    try { div = getRankDivisionInfo(totalPoints); } catch (_) {}
+    try { pre = getPrestigeLevel(totalPoints); } catch (_) {}
+    return { rank: getRank(totalPoints), lv: lv, div: div, prestige: pre };
+  }
+  function _progressSettle() {
+    clearTimeout(_progTimer); _progTimer = 0;
+    const b = _progHold; _progHold = null;
+    if (!b) return;
+    const now = getRank(totalPoints), major = now.id !== b.rank.id;
+    if (major) levelUpQueue.push({ type: 'rank', rank: now, oldRankId: b.rank.id });
+    try { const p = getPrestigeLevel(totalPoints); if (b.prestige != null && p > b.prestige) levelUpQueue.push({ type: 'prestige', level: p }); } catch (_) {}
+    const ups = [];
+    STATS.forEach(function (st) {
+      const from = b.lv[st.id], to = statLevel((stats[st.id] && stats[st.id].pts) || 0);
+      if (to <= from) return;
+      let bonus = 0;
+      for (let lv = from + 1; lv <= to; lv++) { const t = STAT_BONUS_THRESHOLDS.find(function (x) { return x.level === lv; }); if (t) bonus += t.pts; }
+      ups.push({ stat: st, from: from, to: to, bonusPts: bonus });
+    });
+    if (ups.length) levelUpQueue.push({ type: 'statUp', ups: ups });
+    if (!major && b.div) {
+      try {
+        const d = getRankDivisionInfo(totalPoints);
+        if (d && d.fullLabel && b.div.fullLabel && d.fullLabel !== b.div.fullLabel && d.divisionIndex > 0) {
+          const seen = d.majorRank + ':' + d.division;
+          if (!_divSeen(seen)) {
+            _divMarkSeen(seen);
+            levelUpQueue.push({ type: 'subrank', label: d.fullLabel, tier: d.majorRank, n: d.divisionIndex, nextLetter: d.nextMajorRank || '',
+              divisionXp: Math.max(0, Math.round((d.nextDivisionStartXp || 0) - (d.currentDivisionStartXp || 0))) });
+            if (['C', 'B', 'A', 'S'].indexOf(d.majorRank) >= 0) { try { _reviewArm('rank', { rankLabel: d.fullLabel, points: totalPoints }); } catch (_) {} }
+          }
+        }
+      } catch (_) {}
+    }
+    if (ups.length) { try { checkClassChange(false); } catch (_) {} }
+    if (levelUpQueue.length && !levelUpActive) drainLevelUpQueue();
+    else if (!levelUpActive && achQueue.length && !achPopupTimer) drainAchQueue();
+  }
+
+  // ── The payout ── kind: 'daily' (a solo boss), 'weekly', 'coop', 'raid', 'worldgate'. `day` = the local day it was won.
+  let _winPaid = null;   // the last win paid, for the results screen: { id, xp, style, at }
+  function payWin(kind, id, rank, day) {
+    if (HABITS_ON) return 0;
+    if (!_progHold) _progHold = _progressBefore();
+    const raw = AwakenedEconomy.winXp(rank, getRank(totalPoints).id, kind);
+    const xp = AwakenedEconomy.winXpCapped(kind) ? creditDailyXP(raw) : raw;
+    const style = getTraining();
+    totalPoints += xp;
+    _trainFromWin(xp, style);
+    _winDayAdd(day);
+    _winPaid = { id: id, xp: xp, style: style, at: Date.now() };
+    try { prUpdate('total_xp_lifetime', getPR('total_xp_lifetime').value + xp); } catch (_) {}
+    try { lastActiveDate = today; } catch (_) {}
+    save();
+    try { saveFlush(); } catch (_) {}   // the win is already marked as paid: its XP must not wait for a later save
+    try { checkAchievements(); } catch (_) {}
+    try { checkStatBonuses(); } catch (_) {}
+    try { _dayStreakSettle(); } catch (_) {}
+    try { renderRank(); } catch (_) {}
+    try { updateProgress(); } catch (_) {}
+    clearTimeout(_progTimer);
+    _progTimer = setTimeout(_progressSettle, 900);
+    return xp;
+  }
+  // XP and wins of one local day, for the strip under the header: what each paid win added.
+  function _winXpFor(id) { return (_winPaid && _winPaid.id === id && Date.now() - _winPaid.at < 15000) ? _winPaid.xp : 0; }
+
+  // ── The switch ── once per hunter, the first 4.0 boot that has a hunter in it: the streak is seeded from Perfect Days,
+  // the last 14 days of wins are paid, and the habit reminders stop. hb_v4 says it happened, and what it paid.
+  const V4_KEY = 'hb_v4', V4_CATCHUP_DAYS = 14;
+  function _v4State() { try { return JSON.parse(localStorage.getItem(V4_KEY) || 'null'); } catch (_) { return null; } }
+  function _v4Switch() {
+    if (HABITS_ON || _v4State()) return false;
+    if (typeof needsOnboarding !== 'undefined' && needsOnboarding) return false;
+    const rec = { at: Date.now(), wins: 0, xp: 0 };
+    try { localStorage.setItem(V4_KEY, JSON.stringify(rec)); } catch (e) { _logSwallow('v4:mark', e); return false; }   // unmarked, it would pay again next boot
+    try {
+      const n = Math.floor(Number(perfectStreak && perfectStreak.count) || 0), last = (perfectStreak && perfectStreak.lastDate) || '';
+      const now = getDeviceLocalDate();
+      if (n > 0 && _DAY_RE.test(last) && (last === now || last === _dayBefore(now))) localStorage.setItem(DAY_SEED_KEY, JSON.stringify({ count: n, last: last }));
+      const best = Math.max(n, Number(getPR('longest_perfect_streak') && getPR('longest_perfect_streak').value) || 0);
+      if (best > 0) localStorage.setItem(DAY_BEST_KEY, String(best));
+      const paid = {};
+      Object.keys(DAY_STREAK_SOULS).forEach(function (k) { if (n >= Number(k)) paid[k] = 1; });   // the streak came over, its old rewards do not pay again
+      localStorage.setItem(DAY_PAID_KEY, JSON.stringify(paid));
+    } catch (e) { _logSwallow('v4:streak', e); }
+    try {
+      const since = Date.now() - V4_CATCHUP_DAYS * 86400000, spent = {};
+      const rows = _loadHuntHistory().filter(function (r) { return r && r.result === 'win' && r.boss_id && Number(r.ts) > since && Number(r.ts) < Date.now() + 60000; })
+        .sort(function (a, b) { return a.ts - b.ts; });
+      if (rows.length && !_progHold) _progHold = _progressBefore();
+      rows.forEach(function (r) {
+        const coop = r.mode === 'coop', cfg = coop ? COOP_BOSSES[r.boss_id] : BOSSES[r.boss_id];
+        if (!cfg) return;
+        const kind = coop ? (AwakenedEconomy.RAID_BOSS === r.boss_id ? 'raid' : 'coop') : (cfg.cadence === 'weekly' ? 'weekly' : 'daily');
+        const raw = AwakenedEconomy.winXp(cfg.rank, getRank(totalPoints).id, kind), day = _localDateKey(new Date(Number(r.ts)));
+        let xp = raw;
+        if (AwakenedEconomy.winXpCapped(kind)) { xp = AwakenedEconomy.pacedDailyXp(raw, spent[day] || 0, DAILY_XP_SOFT_CAP_KNEE, DAILY_XP_OVER_CAP_RATE); spent[day] = (spent[day] || 0) + raw; }
+        totalPoints += xp; _trainFromWin(xp, 'balanced'); _winDayAdd(day);
+        rec.wins++; rec.xp += xp;
+      });
+      if (rec.wins) {
+        localStorage.setItem(V4_KEY, JSON.stringify(rec));
+        save(); try { saveFlush(); } catch (_) {}
+        try { checkAchievements(); } catch (_) {}
+        try { checkStatBonuses(); } catch (_) {}
+        clearTimeout(_progTimer); _progTimer = setTimeout(_progressSettle, 900);
+      }
+      _dayStreakSettle();
+    } catch (e) { _logSwallow('v4:catchup', e); }
+    return true;
+  }
+  try { window.__v4 = { payWin: payWin, dayStreak: dayStreak, training: getTraining, train: setTraining, sw: _v4Switch, state: _v4State, winDays: _winDays, settle: _progressSettle }; } catch (_) {}   // QA
 
   // ── ACHIEVEMENTS ──────────────────────────────────────────
   // Build the achievement evaluation context — used by both unlock checks
@@ -41760,6 +41991,189 @@
 
   // The co-op list is server data; reuse the badge poller's cache and refresh
   // it at most once a minute, then repaint when it lands.
+  // ══════════════════════════════════════════════════════════════════════════════════════════════
+  // 4.0 — THE HUNTS TAB. What a hunter's body did today, drawn as roads: each reading is a road, and
+  // the bosses stand on it at the number that beats them. A boss whose number is reached is lit and
+  // waits for the strike; one already beaten is ticked. Under the day's roads, the bosses that take
+  // two or three days, and the week's. Only bosses the hunter's rank has opened are on it.
+  // ══════════════════════════════════════════════════════════════════════════════════════════════
+  const HB_ROADS = [
+    { key: 'steps',   label: 'Steps',    fmt: function (v) { return Math.round(v).toLocaleString('en-US'); } },
+    { key: 'flights', label: 'Flights',  fmt: function (v) { return String(Math.round(v)); } },
+    { key: 'kcal',    label: 'Calories', fmt: function (v) { return Math.round(v).toLocaleString('en-US'); } },
+    { key: 'sleep',   label: 'Sleep',    fmt: function (v) { return _hbHours(v); }, floor: 4 },
+    { key: 'workout', label: 'Workout',  fmt: function (v) { return Math.round(v) + ' min'; } },
+  ];
+  function _hbHours(h) { const m = Math.max(0, Math.round((Number(h) || 0) * 60)); return Math.floor(m / 60) + 'h' + (m % 60 ? ' ' + String(m % 60) + 'm' : ''); }
+  function _hbReadings() {
+    const ls = loadLeaderboardState() || {}, d = getDeviceLocalDate();
+    const v = function (map) { return Number((ls[map] || {})[d]) || 0; };
+    return { steps: v('steps_daily'), flights: v('flights_daily'), kcal: v('energy_daily'), sleep: v('sleep_hours_daily'), workout: v('workout_daily') };
+  }
+  // A one-day boss's road and the number that beats it. The Furnace Knight (a strength workout and calories) stands on
+  // Workout at its own minutes; its sheet says the rest.
+  function _hbOneDay(cfg) {
+    if (!cfg || cfg.coopOnly || cfg.cadence !== 'daily' || cfg.streakTarget !== 1 || cfg.consecutiveDays || cfg.consecutiveNights) return null;
+    if (Number(cfg.workoutMinutes) > 0) return { road: 'workout', goal: Number(cfg.workoutMinutes), also: Number(cfg.activeEnergyKcal) || 0 };
+    if (Number(cfg.stepThreshold) > 0) return { road: 'steps', goal: Number(cfg.stepThreshold) };
+    if (Number(cfg.flightThreshold) > 0) return { road: 'flights', goal: Number(cfg.flightThreshold) };
+    if (Number(cfg.activeEnergyKcal) > 0) return { road: 'kcal', goal: Number(cfg.activeEnergyKcal) };
+    if (Number(cfg.sleepHours) > 0) return { road: 'sleep', goal: Number(cfg.sleepHours) };
+    return null;
+  }
+  function _hbState(id, cfg, reached) {
+    const st = getBossState(id) || {};
+    if (_isWeekBoss(cfg)) return _weekBossBeaten(id, _weekBossKey()) ? 'beaten' : 'open';
+    if (wasDailyBossDefeatedToday(st, new Date()) || _killRewardClaimed(id, getDeviceLocalDate())) return 'beaten';
+    let offered = false;
+    try { offered = _rhLiveOffers().some(function (o) { return o.bossId === id; }); } catch (_) {}
+    if (offered) return 'ready';
+    if (st.engaged === true) return 'hunting';
+    return reached ? 'reached' : 'open';
+  }
+  function _hbBoss(id, cfg, pos, goalText, state) {
+    return '<button type="button" class="hb-boss hb-boss--' + state + '" data-hb-boss="' + esc(id) + '" style="--p:' + (Math.max(0, Math.min(1, pos)) * 100).toFixed(2) + '" aria-label="' +
+      esc(cfg.name + ', ' + goalText + (state === 'beaten' ? ', beaten' : state === 'ready' ? ', ready' : '')) + '">' +
+      '<span class="hb-face"><img src="' + esc(getBossArtPath(id)) + '" alt="" loading="lazy" decoding="async">' +
+      (state === 'beaten' ? '<svg class="hb-tick" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 7.3l2.8 2.7L11 4.5" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>' : '') +
+      '</span><span class="hb-goal">' + esc(goalText) + '</span></button>';
+  }
+  function _hbRoad(label, valueText, value, floor, list) {
+    const max = Math.max.apply(null, list.map(function (b) { return b.goal; })), span = Math.max(1e-6, max - floor);
+    const fill = Math.max(0, Math.min(1, (value - floor) / span));
+    return '<section class="hb-road"><div class="hb-road-top"><span class="hb-road-label">' + esc(label) + '</span><span class="hb-road-value">' + esc(valueText) + '</span></div>' +
+      '<div class="hb-track"><i class="hb-line"></i>' + (fill > 0 ? '<i class="hb-fill" style="--f:' + (fill * 100).toFixed(2) + '"></i>' : '') +
+      list.map(function (b) { return _hbBoss(b.id, b.cfg, (b.goal - floor) / span, b.text, b.state); }).join('') + '</div></section>';
+  }
+  // The bosses that take days: name, what it asks, how far along.
+  function _hbLong() {
+    const out = [], now = Date.now(), ls = loadLeaderboardState() || {};
+    Object.keys(BOSSES).forEach(function (id) {
+      const cfg = BOSSES[id];
+      if (!cfg || cfg.coopOnly || _isWeekBoss(cfg) || _hbOneDay(cfg) || !isGateUnlocked(cfg.rank)) return;
+      const st = getBossState(id) || {};
+      let pct = 0, line = String(cfg.killCondShort || '');
+      try {
+        const plan = _bossTotalPlan(cfg);
+        if (plan) {
+          const loc = _bossTotalsLocal(id, cfg, plan);
+          line = _bossTotalsLine(cfg, plan, loc).line || line; pct = Number(_bossTotalsLine(cfg, plan, loc).pct) || 0;
+        } else if (cfg.cadence === 'weekly' && Number(cfg.flightThreshold) > 0) {
+          const w = _rhWindowFor(cfg, st, now), from = _localDateKey(new Date(w.start));
+          let sum = 0; Object.keys(ls.flights_daily || {}).forEach(function (d) { if (d >= from) sum += Number(ls.flights_daily[d]) || 0; });
+          pct = sum / cfg.flightThreshold; line = Math.min(Math.round(sum), cfg.flightThreshold) + ' / ' + cfg.flightThreshold + ' flights in 7 days';
+        } else if (Number(cfg.consecutiveNights) > 0) {
+          let n = 0, d = getDeviceLocalDate();
+          const lastKill = (st.last_defeated_at && (st.kill_count || 0) > 0) ? _localDateKey(st.last_defeated_at) : '';
+          for (let i = 0; i < cfg.consecutiveNights && d > lastKill; i++) { if ((Number((ls.sleep_hours_daily || {})[d]) || 0) >= cfg.sleepHours) n++; else break; d = _dayBefore(d); }
+          pct = n / cfg.consecutiveNights; line = n + ' / ' + cfg.consecutiveNights + ' nights of ' + cfg.sleepHours + 'h';
+        }
+      } catch (_) {}
+      out.push({ id: id, cfg: cfg, pct: Math.max(0, Math.min(1, pct)), line: line, state: _hbState(id, cfg, pct >= 1) });
+    });
+    const R = 'EDCBAS';
+    return out.sort(function (a, b) { return (a.state === 'beaten') - (b.state === 'beaten') || b.pct - a.pct || R.indexOf(a.cfg.rank) - R.indexOf(b.cfg.rank); });
+  }
+  function _hbHealthOff() {
+    try { return !!(Health && Health.isAvailable() && Health.permissionStatus() !== 'granted'); } catch (_) { return false; }
+  }
+  function _huntBoardHtml() {
+    const now = _hbReadings(), roads = {};
+    Object.keys(BOSSES).forEach(function (id) {
+      const cfg = BOSSES[id], o = _hbOneDay(cfg);
+      if (!o || !isGateUnlocked(cfg.rank)) return;
+      const reached = now[o.road] >= o.goal && (!o.also || now.kcal >= o.also);
+      (roads[o.road] = roads[o.road] || []).push({ id: id, cfg: cfg, goal: o.goal, state: _hbState(id, cfg, reached), also: o.also || 0 });
+    });
+    let h = '';
+    HB_ROADS.forEach(function (r) {
+      const list = roads[r.key];
+      if (!list || !list.length) return;
+      list.sort(function (a, b) { return a.goal - b.goal || a.also - b.also; });
+      // two bosses at one number (the two workout bosses): the second stands a step past the first
+      for (let i = 1; i < list.length; i++) if (list[i].goal <= list[i - 1].goal) list[i].goal = list[i - 1].goal * 1.5;
+      list.forEach(function (b) { const o = _hbOneDay(b.cfg); b.text = r.key === 'sleep' ? _hbHours(o.goal) : r.key === 'workout' ? (o.also ? 'Strength' : o.goal + ' min') : r.fmt(o.goal); });
+      h += _hbRoad(r.label, r.fmt(now[r.key]), now[r.key], r.floor || 0, list);
+    });
+    const long = _hbLong();
+    if (long.length) {
+      h += '<h3 class="hb-h">Over days</h3><div class="hb-long">' + long.map(function (b) {
+        return '<button type="button" class="hb-row hb-row--' + b.state + '" data-hb-boss="' + esc(b.id) + '"><span class="hb-face"><img src="' + esc(getBossArtPath(b.id)) + '" alt="" loading="lazy" decoding="async">' +
+          (b.state === 'beaten' ? '<svg class="hb-tick" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 7.3l2.8 2.7L11 4.5" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>' : '') + '</span>' +
+          '<span class="hb-row-main"><span class="hb-row-name">' + esc(b.cfg.name) + '</span><span class="hb-row-line">' + esc(b.state === 'beaten' ? 'Beaten today' : b.line) + '</span>' +
+          '<span class="hb-row-bar"><i style="width:' + (b.state === 'beaten' ? 100 : Math.round(b.pct * 100)) + '%"></i></span></span></button>';
+      }).join('') + '</div>';
+    }
+    // the week: steps, and nights
+    const wk = _weekBossKey(), wSteps = [], wNights = [];
+    _weekBossIds().forEach(function (id) {
+      const cfg = BOSSES[id]; if (!isGateUnlocked(cfg.rank)) return;
+      const e = { id: id, cfg: cfg, state: _hbState(id, cfg, false) };
+      if (cfg.weekSleep) { e.goal = cfg.weekSleep.nights; e.text = String(e.goal); wNights.push(e); }
+      else { e.goal = cfg.weekSteps; e.text = (cfg.weekSteps / 1000) + 'k'; wSteps.push(e); }
+    });
+    if (wSteps.length || wNights.length) {
+      const by = function (a, b) { return a.goal - b.goal; };
+      h += '<h3 class="hb-h">This week</h3>';
+      if (wSteps.length) { const n = _weekBossSteps(wk); h += _hbRoad('Steps', n.toLocaleString('en-US'), n, 0, wSteps.sort(by)); }
+      if (wNights.length) { const n = _weekBossSleepNights(wk, wNights[0].cfg.weekSleep.hours); h += _hbRoad('Nights of 7h', String(n), n, 0, wNights.sort(by)); }
+    }
+    return h;
+  }
+  let _hbLastHtml = '';
+  function _renderHuntBoard() {
+    const list = document.getElementById('habit-list');
+    if (!list || !list.parentNode) return;
+    let board = document.getElementById('hunt-board');
+    if (!board) {
+      board = document.createElement('div'); board.id = 'hunt-board'; board.className = 'hunt-board';
+      board.addEventListener('click', function (e) {
+        const t = e.target && e.target.closest ? e.target.closest('[data-hb-boss],[data-hb-health]') : null;
+        if (!t) return;
+        if (t.hasAttribute('data-hb-health')) { try { requestHealthFromBoard(); } catch (_) {} return; }
+        const id = t.getAttribute('data-hb-boss');
+        let live = [];
+        try { live = _rhLiveOffers().filter(function (o) { return o.bossId === id; }); } catch (_) {}
+        if (live.length) { try { openReadyHunt(live, {}); return; } catch (_) {} }
+        try { openBossFullScreen(id); } catch (_) {}
+      });
+      list.parentNode.insertBefore(board, list);
+    }
+    let h = '';
+    if (_hbHealthOff()) h += '<button type="button" class="hb-health" data-hb-health>Turn on Apple Health</button>';
+    h += _huntBoardHtml();
+    if (h !== _hbLastHtml) { board.innerHTML = h; _hbLastHtml = h; }
+    board.classList.toggle('hidden', _habitsView !== 'today');
+  }
+  function _huntTabHeader() {
+    const list = document.getElementById('habit-list');
+    if (!list || !list.parentNode) return;
+    let hdr = document.getElementById('vows-header');
+    if (!hdr) { hdr = document.createElement('div'); hdr.id = 'vows-header'; hdr.className = 'vows-header vows-header--hunts'; list.parentNode.insertBefore(hdr, list); }
+    hdr.classList.remove('hidden');
+    const s = dayStreak();
+    hdr.innerHTML =
+      '<div class="vows-header-row"><div class="vows-header-titles"><div class="vows-header-kicker" data-vows-kicker></div>' +
+      '<div class="vows-header-title" data-vows-title></div></div>' +
+      (s.count > 0 ? '<div class="hb-streak' + (s.today ? ' hb-streak--on' : '') + '"><b>' + s.count.toLocaleString('en-US') + '</b> day streak</div>' : '') +
+      '</div>' + _vowsSegHtml();
+  }
+  // renderHabits, with habits off.
+  function _renderHunts(opts) {
+    const list = document.getElementById('habit-list'), empty = document.getElementById('empty-state'), ftr = document.getElementById('main-footer');
+    if (list) { list.innerHTML = ''; list.classList.add('hidden'); }
+    if (empty) empty.classList.add('hidden');
+    if (ftr) ftr.classList.add('hidden');
+    try { _huntTabHeader(); } catch (e) { _logSwallow('hunts:header', e); }
+    try { _renderHuntBoard(); } catch (e) { _logSwallow('hunts:board', e); }
+    try { _applyHabitsView(); } catch (_) {}
+    updateProgress();
+    try { _renderHuntRow(); } catch (_) {}
+    if (opts && opts.skipSideEffects) return;
+    _armHabitsSideEffectsCoalesce();
+  }
+  try { window.__huntBoard = { html: _huntBoardHtml, render: _renderHuntBoard }; } catch (_) {}   // QA
+
   function _huntRowSyncCoop() {
     try {
       if (!window.Auth || typeof Auth.coopBossList !== 'function') return;
@@ -41849,7 +42263,7 @@
     const under = document.getElementById('hunt-row-running');   // W1369
     const kill = function () { if (existing) existing.remove(); if (under) under.remove(); };
     let completedFirst = false, onboardingDone = true;
-    try { completedFirst = localStorage.getItem('hb_first_completion_bonus_v1') === '1'; } catch (_) {}
+    try { completedFirst = !HABITS_ON || localStorage.getItem('hb_first_completion_bonus_v1') === '1'; } catch (_) {}
     onboardingDone = !(typeof needsOnboarding !== 'undefined' && needsOnboarding);
     if (!onboardingDone) { kill(); return; }
 
@@ -42870,6 +43284,7 @@
 
   function renderHabits(opts) {
     opts = opts || {};
+    if (!HABITS_ON) { _renderHunts(opts); return; }   // 4.0
     const list  = document.getElementById('habit-list');
     const empty = document.getElementById('empty-state');
     // W943 — Health-verified vows lead the list on EVERY paint, not only on
@@ -43031,8 +43446,46 @@
       try { _wolfTrailTick(); } catch (_) {}   // W952
       try { _weekBossTick(); } catch (_) {}   // W1070
       try { _readyHuntScan(); } catch (_) {}   // W1034 — after the trail, which may have engaged the Wolf
+      try { _effortDailySync(); } catch (_) {}   // 4.0
     }, 1500);
   }
+
+  // 4.0 — the day's active calories and workout minutes, stored like the day's steps and flights. Workouts were only kept
+  // on a day the app was opened, and calories not at all: the last two weeks are read once a day, today every minute.
+  let _effAt = 0, _effBackfilled = '', _effBusy = false;
+  async function _effortDailySync(force) {
+    if (_effBusy || !_rhHealthOk()) return 0;
+    const now = Date.now();
+    if (!force && now - _effAt < 60000) return 0;
+    _effBusy = true; _effAt = now;
+    let wrote = 0;
+    try {
+      const today0 = getDeviceLocalDate(), back = _effBackfilled === today0 ? 1 : 14, got = [];
+      for (let i = 0; i < back; i++) {
+        const s = new Date(_startOfLocalDayMs(now)); s.setDate(s.getDate() - i);
+        const e = new Date(s.getTime()); e.setDate(e.getDate() + 1);
+        const sIso = s.toISOString(), eIso = new Date(Math.min(now, e.getTime())).toISOString();
+        let kcal = null, mins = null;
+        try { kcal = await Health.getActiveEnergyBetween(sIso, eIso); } catch (_) {}
+        try { const w = await Health.getAnyWorkoutsBetween(sIso, eIso); if (Array.isArray(w)) mins = _bossWorkoutMinutes(w); } catch (_) {}
+        got.push({ day: _localDateKey(s), kcal: kcal, mins: mins });
+      }
+      const st = loadLeaderboardState();   // read after the awaits: another reader may have written meanwhile
+      got.forEach(function (g) {
+        if (typeof g.kcal === 'number' && g.kcal > 0 && Math.round(g.kcal) > (st.energy_daily[g.day] | 0)) { st.energy_daily[g.day] = Math.round(g.kcal); wrote++; }
+        if (typeof g.mins === 'number' && g.mins > 0 && Math.round(g.mins) > (st.workout_daily[g.day] | 0)) { st.workout_daily[g.day] = Math.round(g.mins); wrote++; }
+      });
+      if (wrote) {
+        lbPruneDailyMap(st.energy_daily, LB_DAILY_RETENTION_DAYS); lbPruneDailyMap(st.workout_daily, LB_DAILY_RETENTION_DAYS);
+        saveLeaderboardState(st);
+      }
+      _effBackfilled = today0;
+    } catch (e) { _logSwallow('effort:sync', e); }
+    _effBusy = false;
+    if (wrote && !HABITS_ON) { try { _renderHuntBoard(); } catch (_) {} }
+    return wrote;
+  }
+  try { window.__effortSync = _effortDailySync; } catch (_) {}   // QA
 
   function renderRank() {
     const rank = getRank(totalPoints);
@@ -46988,6 +47441,7 @@
     // place to re-check the History unlock: the tab can appear the moment a
     // hunter's third active day lands, with its one-time nudge (live:true).
     try { _syncHistoryTab({ live: true }); } catch (_) {}
+    if (!HABITS_ON) { _scheduleHeaderMetricsUpdate(); return; }   // 4.0 — nothing to count under the header
     const todayHabits = habits.filter(isScheduledToday);
     const total = todayHabits.length;
     const done  = todayHabits.filter(h => isChecked(h.id)).length;
@@ -48318,7 +48772,7 @@
     const locked = !_historyUnlocked();
     let openN = 0, openOd = false; try { openN = _todoOpenCount(); openOd = openN > 0 && _todoHasOverdue(); } catch (_) {}
     return '<div class="seg vows-seg' + (locked ? ' vows-seg--noledger' : '') + '" style="--seg-n:' + (locked ? 2 : 3) + '" data-vows-seg data-view="' + _habitsView + '" role="tablist" aria-label="Today, To-do or the Ledger">' +
-      '<button type="button" class="seg-btn vows-sg" role="tab" data-vows-view="today" aria-selected="' + (_habitsView === 'today' ? 'true' : 'false') + '">TODAY</button>' +
+      '<button type="button" class="seg-btn vows-sg" role="tab" data-vows-view="today" aria-selected="' + (_habitsView === 'today' ? 'true' : 'false') + '">' + (HABITS_ON ? 'TODAY' : 'HUNTS') + '</button>' +
       '<button type="button" class="seg-btn vows-sg" role="tab" data-vows-view="todo" aria-selected="' + (_habitsView === 'todo' ? 'true' : 'false') + '">TO-DO<span class="vows-sg-n' + (openN ? '' : ' hidden') + (openOd ? ' vows-sg-n--od' : '') + '" data-todo-n>' + openN + '</span></button>' +
       (locked ? '' :
       '<button type="button" class="seg-btn vows-sg" role="tab" data-vows-view="ledger" aria-selected="' + (_habitsView === 'ledger' ? 'true' : 'false') + '">LEDGER ' +
@@ -48345,11 +48799,12 @@
       hdr.classList.toggle('vows-header--ledger', ledger);
       hdr.classList.toggle('vows-header--todo', todo);
       const k = hdr.querySelector('[data-vows-kicker]'); if (k) k.textContent = todo ? _todoHeadKicker() : '';   // W1329 — the To-do keeps its week range
-      const t = hdr.querySelector('[data-vows-title]'); if (t) t.textContent = ledger ? 'Week ' + _hgWeekNum(today) : todo ? 'Plan the week' : 'Seal your vows';
+      const t = hdr.querySelector('[data-vows-title]'); if (t) t.textContent = ledger ? 'Week ' + _hgWeekNum(today) : todo ? 'Plan the week' : HABITS_ON ? 'Seal your vows' : 'Today';
       hdr.querySelectorAll('[data-vows-seg]').forEach(function (sg) { sg.setAttribute('data-view', _habitsView); });
       hdr.querySelectorAll('[data-vows-view]').forEach(function (b) { b.setAttribute('aria-selected', b.getAttribute('data-vows-view') === _habitsView ? 'true' : 'false'); });
     }
-    ['habit-list', 'empty-state', 'fa-program-guide'].forEach(function (id) {
+    if (!HABITS_ON) { const hb = document.getElementById('hunt-board'); if (hb) hb.classList.toggle('hidden', away); }   // 4.0
+    else ['habit-list', 'empty-state', 'fa-program-guide'].forEach(function (id) {
       const el = document.getElementById(id); if (!el) return;
       if (away) { if (!el.classList.contains('hidden')) { el.setAttribute('data-ledger-hid', '1'); el.classList.add('hidden'); } }
       else if (el.getAttribute('data-ledger-hid') === '1') { el.removeAttribute('data-ledger-hid'); el.classList.remove('hidden'); }
@@ -67641,6 +68096,7 @@
         }
       }
     }
+    try { payWin(cfg.id === AwakenedEconomy.RAID_BOSS ? 'raid' : 'coop', cfg.id, cfg.rank, ''); } catch (e) { _logSwallow('coopAward:xp', e); }   // 4.0
     try { earnSouls(reward, 'coop_' + cfg.id); } catch (e) { _logSwallow('coopAward:earnSouls', e); }
     try { _annotateCoopHistorySouls(inst.id, reward); } catch (_) {}   // W809 — history shows what was ACTUALLY earned (MVP + hunger mults included)
     let dropInfo = null;
@@ -83250,6 +83706,7 @@
     try { loadSouls(); } catch (_) {}
     try { tryGrantDailyLoginBonus(); } catch (_) {}
     try { refreshSoulsDisplay(); } catch (_) {}
+    try { _v4Switch(); } catch (e) { _logSwallow('v4:switch', e); }   // 4.0 — after the souls are loaded (a streak reward can pay)
     try { checkMissedNightForInsomniac(); } catch (_) {}
     try { checkMissedDayForSteelWolf(); } catch (_) {}
     // v3 Phase 1v D-rank — all three are streakTarget=1 daily, so

@@ -17,6 +17,9 @@
  */
 import { defineConfig, devices } from '@playwright/test';
 
+// PORT: the 4.0 worktree runs beside the main checkout, each on its own port
+const PORT = Number(process.env.PORT || 8080);
+
 export default defineConfig({
   testDir: './tests/e2e',
   fullyParallel: false,           // app is stateful (localStorage); avoid races
@@ -29,7 +32,7 @@ export default defineConfig({
   reporter: process.env.CI ? [['list'], ['github']] : [['list'], ['html', { open: 'never' }]],
 
   use: {
-    baseURL: 'http://localhost:8080',
+    baseURL: 'http://localhost:' + PORT,
     serviceWorkers: 'block',         // W492 — app registers sw.js; block it so cached assets can't interfere with reloads
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
@@ -58,7 +61,7 @@ export default defineConfig({
   // doesn't conflict during local dev iterations.
   webServer: {
     command: 'node serve.mjs',   // W492 — cross-platform (was Windows-only serve.ps1; can't run on Linux CI). serve.ps1 kept for local muscle-memory.
-    url: 'http://localhost:8080',
+    url: 'http://localhost:' + PORT,
     reuseExistingServer: !process.env.CI,
     timeout: 30_000,
     stdout: 'ignore',

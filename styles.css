@@ -38197,3 +38197,53 @@ button.pcc-quote { width: calc(100% - 40px); cursor: pointer; -webkit-appearance
 /* the King: a crimson past the gold of the summit */
 .tm-row--beyond { --tm-c: #e5484d; --tm-hi: #ffc2c4; }
 .lb-rank-class--beyond { --gem-c: #e5484d; --gem-hi: #ffc2c4; --gem-glow: rgba(229,72,77,0.40); }
+
+/* ══ 4.0 ═══════════════════════════════════════════════════════════════════
+   Habits are off: the strip that counted them is gone from the header, and
+   the second tab is Hunts. */
+.v4 .today-strip { display: none; }
+
+/* A reading is a road; the bosses stand on it. --p / --f run 0-100. */
+.hunt-board { padding: 4px 18px 40px; }
+.hunt-board.hidden { display: none; }
+.hb-road { padding: 14px 0 0; }
+.hb-road + .hb-road { border-top: 1px solid rgba(255,255,255,0.055); margin-top: 8px; }
+.hb-road-top { display: flex; align-items: baseline; justify-content: space-between; }
+.hb-road-label { font-size: 14px; font-weight: 600; color: #b4b0c6; }
+.hb-road-value { font-size: 20px; font-weight: 700; color: #f5f3fb; font-variant-numeric: tabular-nums; }
+.hb-track { position: relative; height: 68px; margin-top: 6px; }
+.hb-line, .hb-fill { position: absolute; left: 0; top: 23px; height: 2px; border-radius: 2px; }
+.hb-line { right: 24px; background: rgba(255,255,255,0.10); }
+.hb-fill { width: calc(var(--f) * 1% - (var(--f) * 0.48px) + 24px); background: #f5b842; }   /* a number equal to a boss's reaches its middle */
+.hb-boss { position: absolute; top: 0; left: calc(var(--p) * 1% - (var(--p) * 0.48px)); width: 48px; padding: 0; border: 0; background: none; font: inherit; display: flex; flex-direction: column; align-items: center; -webkit-tap-highlight-color: transparent; }
+.hb-face { position: relative; display: block; width: 46px; height: 46px; border-radius: 50%; background: #14131f; border: 2px solid #35333f; overflow: visible; }
+.hb-face img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; filter: grayscale(1) brightness(0.55); }
+.hb-goal { margin-top: 6px; font-size: 12px; font-weight: 600; color: #8f8ca2; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hb-boss--beaten .hb-face img, .hb-row--beaten .hb-face img,
+.hb-boss--ready .hb-face img, .hb-row--ready .hb-face img,
+.hb-boss--hunting .hb-face img, .hb-row--hunting .hb-face img,
+.hb-boss--reached .hb-face img, .hb-row--reached .hb-face img { filter: none; }
+.hb-boss--beaten .hb-face, .hb-row--beaten .hb-face { border-color: #3f3c4d; }
+.hb-boss--hunting .hb-face, .hb-row--hunting .hb-face { border-color: #ef4444; }
+.hb-boss--reached .hb-face, .hb-row--reached .hb-face { border-color: #f5b842; }
+.hb-boss--ready .hb-face, .hb-row--ready .hb-face { border-color: #f5b842; }
+.hb-boss--ready .hb-goal { color: #f5b842; }
+.hb-tick { position: absolute; right: -4px; bottom: -4px; width: 20px; height: 20px; padding: 3px; border-radius: 50%; background: #f5b842; color: #17131f; }
+.hb-h { margin: 30px 0 4px; font-family: "Cinzel", Georgia, serif; font-size: 19px; font-weight: 700; color: #f5f3fb; }
+.hb-row { width: 100%; display: flex; align-items: center; gap: 14px; padding: 11px 0; border: 0; background: none; font: inherit; text-align: left; color: inherit; -webkit-tap-highlight-color: transparent; }
+.hb-row + .hb-row { border-top: 1px solid rgba(255,255,255,0.055); }
+.hb-row-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.hb-row-name { font-size: 15px; font-weight: 600; color: #f5f3fb; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hb-row-line { margin-top: 2px; font-size: 13px; color: #a5a1b8; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hb-row-bar { margin-top: 7px; height: 2px; border-radius: 2px; background: rgba(255,255,255,0.10); overflow: hidden; }
+.hb-row-bar i { display: block; height: 100%; background: #f5b842; }
+.hb-row--beaten .hb-row-bar { display: none; }
+.hb-health { width: 100%; margin-top: 14px; padding: 15px; border: 1px solid rgba(245,184,66,0.55); border-radius: 12px; background: none; color: #f5b842; font: inherit; font-size: 15px; font-weight: 700; }
+.hb-streak { padding: 6px 0; color: #a5a1b8; font-size: 14px; }
+.hb-streak b { color: #f5f3fb; font-weight: 700; font-variant-numeric: tabular-nums; }
+.hb-streak--on b { color: #f5b842; }
+/* the win screen: XP, souls, relic */
+.hr-reward.hr-three { grid-template-columns: 1fr 1fr; }
+.hr-reward.hr-three .hr-rc:nth-child(3) { grid-column: 1 / -1; min-height: 60px; }
+.hr-rc.hr-xp .hr-big { color: var(--hr-ink); text-shadow: none; }
+
