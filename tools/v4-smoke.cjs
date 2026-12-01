@@ -1,0 +1,3 @@
+const { chromium } = require('@playwright/test');
+(async () => { const b = await chromium.launch(); const c = await b.newContext({ viewport: { width: 393, height: 852 }, serviceWorkers: 'block' }); const p = await c.newPage(); const errs = []; p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource|net::|CORS|fetch/.test(m.text())) errs.push('console ' + m.text().slice(0, 160)); });
+  await p.goto('http://localhost:' + (process.env.PORT || 8090) + '/'); await p.waitForTimeout(4000); console.log('errors', errs.length, errs.slice(0, 6)); await b.close(); })();

@@ -38246,4 +38246,21 @@ button.pcc-quote { width: calc(100% - 40px); cursor: pointer; -webkit-appearance
 .hr-reward.hr-three { grid-template-columns: 1fr 1fr; }
 .hr-reward.hr-three .hr-rc:nth-child(3) { grid-column: 1 / -1; min-height: 60px; }
 .hr-rc.hr-xp .hr-big { color: var(--hr-ink); text-shadow: none; }
-
+/* Status: what is being trained, and three numbers */
+.sc-train { padding: 18px 18px 4px; }
+.sc-train-h { margin-bottom: 8px; font-size: 14px; font-weight: 600; color: #b4b0c6; }
+.sc-train-seg .seg-btn { font-size: 12.5px; letter-spacing: 0.6px; }
+.sc-metrics--three { grid-template-columns: repeat(3, 1fr) !important; }
+.stat-detail-train { width: 100%; margin: 6px 0 4px; padding: 14px; border: 1px solid var(--sd-color); border-radius: 12px; background: none; color: #f5f3fb; font: inherit; font-size: 15px; font-weight: 700; }
+.stat-detail-train.is-on { border-color: rgba(255,255,255,0.12); color: #a5a1b8; }
+.stat-detail-train.hidden { display: none; }
+/* Onboarding: what you train */
+.ob4-s-train .ob4-banners { flex: 1 1 auto; min-height: 0; margin-bottom: 18px; }
+.ob4-s-train .ob4-banner { aspect-ratio: auto; height: 100%; max-height: 560px; align-self: center; clip-path: polygon(0 0,100% 0,100% 95%,50% 100%,0 95%); }
+.ob4-banner--fig .ob4-banner-bg { opacity: .55; }
+.ob4-banner--fig::before { background: linear-gradient(180deg, rgba(7,7,26,0) 45%, rgba(7,7,26,.92) 86%); z-index: 1; }
+.ob4-banner .ob4-banner-fig { position: absolute; left: 50%; right: auto; top: auto; bottom: 9%; width: auto; max-width: none; height: 82%; transform: translateX(-50%); object-fit: contain; opacity: 1; filter: drop-shadow(0 10px 18px rgba(0,0,0,.6)); }
+.ob4-banner.is-on .ob4-banner-fig { transform: translateX(-50%) scale(1.04); }
+.ob4-banner--fig .ob4-banner-t { z-index: 2; bottom: 9%; }
+.ob4-banner--fig .ob4-banner-n { font-size: 1.375rem; }
+.ob4-banner--fig .ob4-sworn { z-index: 3; }
