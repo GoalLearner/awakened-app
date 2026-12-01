@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.0';   // 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.0-w1402';   // 4.0
+  const APP_BUILD_TAG = '4.0.0-w1403';   // 4.0
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -33387,7 +33387,7 @@
     '4.0.0': {
       subtitle: 'The whole game runs on your hunts.',
       items: [
-        { emoji: '', title: 'Hunts pay XP', description: "Every boss you beat raises your rank. The harder the boss, the more it pays, and a boss far below you pays less." },
+        { emoji: '', title: 'Hunts pay XP', description: "Every boss you beat raises your rank. The harder the boss, the more it pays, and a boss far below you pays less. In co-op you earn the share you did." },
         { emoji: '', title: 'Choose what to train', description: "Strength, Defense, Speed, or all three evenly. Your wins grow the one you pick. Change it on Status any day." },
         { emoji: '', title: 'The Hunts tab', description: "Your steps, flights, calories, sleep and workouts, with every boss they beat standing on the road." },
         { emoji: '', title: 'Three stats', description: "Strength is how hard you hit, Defense is how much you can take, and Speed is who strikes first, how often you land and how often you crit. Relics and sets read the same way. No level went down." },
@@ -39031,10 +39031,11 @@
 
   // ── The payout ── kind: 'daily' (a solo boss), 'weekly', 'coop', 'raid', 'worldgate'. `day` = the local day it was won.
   let _winPaid = null;   // the last win paid, for the results screen: { id, xp, style, at }
-  function payWin(kind, id, rank, day) {
+  function payWin(kind, id, rank, day, share) {   // share: a co-op win's, 0 to 1 (nothing else has one)
     if (HABITS_ON) return 0;
+    const raw = AwakenedEconomy.shareXp(AwakenedEconomy.winXp(rank, getRank(totalPoints).id, kind), share);
+    if (!(raw > 0)) return 0;   // carried, with nothing done: no XP, and no day won
     if (!_progHold) _progHold = _progressBefore();
-    const raw = AwakenedEconomy.winXp(rank, getRank(totalPoints).id, kind);
     const xp = AwakenedEconomy.winXpCapped(kind) ? creditDailyXP(raw) : raw;
     const style = getTraining();
     totalPoints += xp;
@@ -39100,7 +39101,10 @@
         if (!cfg || !Number.isFinite(ts)) return;
         const day = _localDateKey(new Date(ts));
         if (day < since || day > now) return;
-        out.push({ rank: cfg.rank, kind: AwakenedEconomy.RAID_BOSS === r.boss_id ? 'raid' : 'coop', day: day, winDay: day });
+        const mine = Array.isArray(r.contrib) && r.contrib.find(function (c) { return c && c.me; });   // a row from before the shares were kept: an equal part
+        const share = mine && Number.isFinite(Number(mine.share)) && mine.share != null ? Number(mine.share) / 100 : 1 / (1 + Math.max(1, (r.partners || []).length));
+        if (!(share > 0)) return;
+        out.push({ rank: cfg.rank, kind: AwakenedEconomy.RAID_BOSS === r.boss_id ? 'raid' : 'coop', day: day, winDay: day, share: share });
       });
     } catch (_) {}
     return out.sort(function (x, y) { return x.day < y.day ? -1 : x.day > y.day ? 1 : 0; });
@@ -39131,7 +39135,7 @@
       const spent = {}, rows = _v4RecentWins();
       if (rows.length && !_progHold) _progHold = _progressBefore();
       rows.forEach(function (r) {
-        const raw = AwakenedEconomy.winXp(r.rank, getRank(totalPoints).id, r.kind);
+        const raw = AwakenedEconomy.shareXp(AwakenedEconomy.winXp(r.rank, getRank(totalPoints).id, r.kind), r.share);
         let xp = raw;
         if (AwakenedEconomy.winXpCapped(r.kind)) { xp = AwakenedEconomy.pacedWinXp(raw, spent[r.day] || 0); spent[r.day] = (spent[r.day] || 0) + raw; }
         totalPoints += xp; _trainFromWin(xp, 'balanced'); if (r.winDay) _winDayAdd(r.winDay);
@@ -51000,7 +51004,7 @@
       body: 'Every boss asks for something real: steps, flights, calories, a workout, a night of sleep. Reach its number and it is beaten. Some take a day, some two or three, some a whole week.',
       tip:  'Your Hunts tab shows how far you are from each one.' },
     { id: 'rank', glyph: 'rank', title: 'RANK · XP',
-      body: 'A win pays experience by the boss’s rank: 20 at E and D, 30 at C, 45 at B, 60 at A, 75 at S. A boss below your rank pays less: half one rank down, a quarter two down, a tenth after that. Weekly bosses pay three times. The Grinning God pays 300. Past 120 in a day wins pay half, and past 200 a tenth; weeklies and the raid always pay in full. Each rank is cut into three divisions, and opens the next gate.',
+      body: 'A win pays experience by the boss’s rank: 20 at E and D, 30 at C, 45 at B, 60 at A, 75 at S. A boss below your rank pays less: half one rank down, a quarter two down, a tenth after that. Weekly bosses pay three times. The Grinning God pays 300. In co-op you are paid your share: half the steps, half the XP. Past 120 in a day wins pay half, and past 200 a tenth; weeklies and the raid always pay in full. Each rank is cut into three divisions, and opens the next gate.',
       tip:  'Hunt at your own rank.' },
     { id: 'compound', glyph: 'stats', title: 'TRAINING',
       body: 'You choose what a win trains: Strength, Defense, Speed, or all three evenly. Half of its XP goes there. At level 5 a stat awakens your class, and level 20 is the top. Your souls bonus grows with every win, whatever you train.',
@@ -68529,7 +68533,7 @@
         }
       }
     }
-    try { payWin(cfg.id === AwakenedEconomy.RAID_BOSS ? 'raid' : 'coop', cfg.id, cfg.rank, ''); } catch (e) { _logSwallow('coopAward:xp', e); }   // 4.0
+    try { payWin(cfg.id === AwakenedEconomy.RAID_BOSS ? 'raid' : 'coop', cfg.id, cfg.rank, '', _coopMyShare(inst)); } catch (e) { _logSwallow('coopAward:xp', e); }   // 4.0
     try { earnSouls(reward, 'coop_' + cfg.id); } catch (e) { _logSwallow('coopAward:earnSouls', e); }
     try { _annotateCoopHistorySouls(inst.id, reward); } catch (_) {}   // W809 — history shows what was ACTUALLY earned (MVP + hunger mults included)
     let dropInfo = null;
@@ -69588,6 +69592,15 @@
     });
     return scores;
   }
+  // 4.0 — the part of a won hunt that was mine, 0 to 1: the share the result shows. Nobody's numbers known: an equal part.
+  function _coopMyShare(inst) {
+    try {
+      const roster = _coopBattleRoster(inst), sc = _coopDamageScores(inst, roster), sum = sc.reduce(function (s, v) { return s + v; }, 0);
+      const i = roster.findIndex(function (h) { return h.me; });
+      return sum > 0 && i >= 0 ? sc[i] / sum : 1 / Math.max(1, roster.length);
+    } catch (e) { _logSwallow('coopShare', e); return 0.5; }
+  }
+  try { window.__coopMyShare = _coopMyShare; } catch (_) {}   // QA
   // { pct: primary progress 0-1, binding: min across streams (drives vitality
   //   + phases — W686 house rule: the boss can't "break" while a stream is unmet) }
   function _coopBattleProgress(inst) {

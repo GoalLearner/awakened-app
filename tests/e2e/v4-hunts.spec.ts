@@ -52,6 +52,26 @@ test.describe('a win pays', () => {
     expect(await win(page, 'worldgate', 'worldgate', '')).toBe(50);
     expect(await pts(page)).toBe(40000 + 75 + 60 + 28 + 225 + 300 + 50);
   });
+  test('in co-op, the share that was done; with nothing done, no XP and no day won', async ({ page }) => {
+    await boot(page, { ...NOBONUS, hb_points: '1000' });   // C
+    const pay = (share: number) => page.evaluate((s) => (window as any).__v4.payWin('coop', 'the_threefold_court', 'C', '', s), share);
+    expect(await pay(0)).toBe(0);
+    expect(await ls(page, 'hb_win_days')).toBe(null);
+    expect(await pts(page)).toBe(1000);
+    expect([await pay(9091 / 13545), await pay(4238 / 13545), await pay(216 / 13545)]).toEqual([20, 9, 1]);
+    expect(await pts(page)).toBe(1030);
+    expect((await ls(page, 'hb_win_days'))[key(0)]).toBe(3);
+    const share = (me: object, party: object[], extra: object = {}) => page.evaluate((a) => (window as any).__coopMyShare(a), { id: 'i', boss_id: 'the_threefold_court', role: 'partner2', challenger: party[0], partner: party[1], partner2: me, goal_steps: 12000, ...extra });
+    expect(await share({ steps: 216 }, [{ steps: 4238, alias: 'a' }, { steps: 9091, alias: 'b' }])).toBeCloseTo(216 / 13545, 5);
+    expect(await share({ steps: 0 }, [{ steps: 4238, alias: 'a' }, { steps: 9091, alias: 'b' }])).toBe(0);
+    expect(await share({ steps: 4000, flights: 0 }, [{ steps: 4000, flights: 6, alias: 'a' }], { boss_id: 'the_gaunt_wardens', role: 'challenger', challenger: { steps: 4000, flights: 0 }, partner: { steps: 4000, flights: 6, alias: 'a' }, partner2: null, goal_steps: 8000, goal_flights: 6 })).toBeCloseTo(0.25, 5);   // half the steps, none of the flights
+    expect(await share({}, [{ alias: 'a' }, { alias: 'b' }], { role: 'challenger' })).toBeCloseTo(1 / 3, 5);   // nobody's numbers known
+  });
+  test('the catch-up pays the share the co-op history kept', async ({ page }) => {
+    const row = (id: string, share: number | null, boss = 'the_coursing_dread') => ({ id, boss_id: boss, result: 'win', ts: Date.now() - 50 * 3600e3, partners: ['a'], contrib: share == null ? null : [{ alias: 'You', me: true, val: 1, share }, { alias: 'a', me: false, val: 1, share: 100 - share }] });
+    await boot(page, { ...NOBONUS, hb_points: '1000', hb_coop_history: JSON.stringify([row('a', 70), row('b', 0), row('c', null)]) });
+    expect(await ls(page, 'hb_v4')).toMatchObject({ wins: 2, xp: 21 + 15 });
+  });
   test('thirty wins in a day', async ({ page }) => {
     await boot(page, { ...NOBONUS, hb_points: '1000' });   // C
     let total = 0;
@@ -159,9 +179,9 @@ test.describe('the switch, once, for a hunter who was here before 4.0', () => {
   };
   test('the last 14 days of wins are paid once, and never again', async ({ page }) => {
     await boot(page, { ...NOBONUS, ...PAST });
-    expect(await ls(page, 'hb_v4')).toMatchObject({ wins: 3, xp: 60 });   // 20 (the duo, E) + 20 (D) + 20
+    expect(await ls(page, 'hb_v4')).toMatchObject({ wins: 3, xp: 50 });   // 10 (half of the duo, E) + 20 (D) + 20
     const p = await pts(page);
-    expect(p).toBe(60);
+    expect(p).toBe(50);
     await page.reload(); await page.waitForFunction(() => !!(window as any).__v4); await page.waitForTimeout(1500);
     expect(await pts(page)).toBe(p);
     expect(await page.evaluate(() => (window as any).__v4.sw())).toBe(false);
@@ -171,7 +191,7 @@ test.describe('the switch, once, for a hunter who was here before 4.0', () => {
     const l = page.locator('#v4-letter');
     await expect(l).toBeVisible({ timeout: 8000 });
     await expect(l).toContainText('You keep everything.');
-    await expect(l).toContainText('3 wins, 60 XP');
+    await expect(l).toContainText('3 wins, 50 XP');
     await l.locator('[data-train="speed"]').click();
     await l.locator('.v4l-go').click();
     await expect(l).toHaveCount(0);
