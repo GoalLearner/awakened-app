@@ -1170,6 +1170,43 @@ export async function handleCoopBossGet(
 }
 
 // ── POST /v1/coop-boss/:id/join — partner accepts ───────────────────
+// W1370 — what stands in the way, by name (owner 2026-11-30: an accept was refused for an October pact of the same boss
+// with the same hunter, still waiting on a third, and nothing said so).
+export async function twinDetail(env: Env, me: string, others: string[], twinId: string | undefined): Promise<string> {
+  const generic = 'You already have this hunt with one of these hunters.';
+  try {
+    const twin = twinId ? await loadInstance(env, twinId) : null;
+    const shared = twin ? participantIds(twin).filter((u) => !!u && u !== me && others.includes(u)) : others;
+    const waiting = twin && twin.status === 'pending' ? (twin.participants ?? []).filter((x) => !x.joined_at && x.user_id !== me).map((x) => x.user_id) : [];
+    const names = await getAliasMap(env, Array.from(new Set([...shared, ...waiting])));
+    const list = (ids: string[]) => ids.map((u) => names.get(u) ?? '').filter(Boolean).join(' and ');
+    const who = shared.length === 1 || twin ? list(shared) : '';
+    if (!who) return generic;
+    const on = list(waiting);
+    return `You already have this hunt with ${who}.${on ? ` It is still waiting for ${on}.` : ''}`;
+  } catch {
+    return generic;
+  }
+}
+
+// W1370 — a pact nobody has answered for a week ends (owner 2026-11-30: "Yes fix the pacts too"; some had waited since
+// September, and each still counted as a live hunt of its boss with those hunters). Cancelled, never started: the app
+// returns any fee. Never a raid or a Summon & Fill party (those keep their own clocks), never one with steps banked.
+export const STALE_PACT_DAYS = 7;
+export async function sweepStalePacts(env: Env): Promise<number> {
+  const ago = `-${STALE_PACT_DAYS} days`;
+  const res = await env.DB.prepare(
+    `UPDATE coop_boss_instances
+        SET status = 'cancelled', resolved_at = CURRENT_TIMESTAMP, updated_at = CURRENT_TIMESTAMP
+      WHERE status = 'pending' AND starts_at IS NULL AND fill_target IS NULL
+        AND COALESCE(auto, 0) = 0 AND COALESCE(banked_steps, 0) = 0 AND COALESCE(banked_flights, 0) = 0 AND paused_remaining_ms IS NULL
+        AND created_at < datetime('now', ?) AND updated_at < datetime('now', ?)
+        AND NOT EXISTS (SELECT 1 FROM coop_boss_participants p
+                         WHERE p.instance_id = coop_boss_instances.id AND p.joined_at > datetime('now', ?))`,
+  ).bind(ago, ago, ago).run();
+  return res.meta ? Number(res.meta.changes) || 0 : 0;
+}
+
 export async function handleCoopBossJoin(
   _request: Request,
   env: Env,
@@ -1227,19 +1264,15 @@ export async function handleCoopBossJoin(
       const inList = others.map(() => '?').join(',');
       const me = session.userId;
       const twin = await env.DB.prepare(
-        `SELECT 1 AS dup FROM coop_boss_instances i /* W1267 join dup */
+        `SELECT 1 AS dup, i.id AS id FROM coop_boss_instances i /* W1267 join dup */
           WHERE i.boss_id = ? AND i.id <> ? AND i.status IN ('pending','active')
             AND ( i.challenger_user_id = ? OR i.partner_user_id = ? OR i.partner2_user_id = ?
                   OR EXISTS (SELECT 1 FROM coop_boss_participants p WHERE p.instance_id = i.id AND p.user_id = ?) )
             AND ( i.challenger_user_id IN (${inList}) OR i.partner_user_id IN (${inList}) OR i.partner2_user_id IN (${inList})
                   OR EXISTS (SELECT 1 FROM coop_boss_participants p2 WHERE p2.instance_id = i.id AND p2.user_id IN (${inList})) )
           LIMIT 1`,
-      ).bind(row.boss_id, row.id, me, me, me, me, ...others, ...others, ...others, ...others).first();
-      if (twin) {
-        let who = '';
-        if (others.length === 1) { try { who = (await getAliasMap(env, others)).get(others[0]) ?? ''; } catch { /* generic below */ } }
-        return jsonError(409, 'ALREADY_ACTIVE', who ? `You already have this hunt with ${who}.` : 'You already have this hunt with one of these hunters.');
-      }
+      ).bind(row.boss_id, row.id, me, me, me, me, ...others, ...others, ...others, ...others).first<{ dup: number; id?: string }>();
+      if (twin) return jsonError(409, 'ALREADY_ACTIVE', await twinDetail(env, me, others, twin.id));
     }
   }
 

@@ -21,6 +21,7 @@ vi.mock('./handlers/coop-boss', async (importOriginal) => ({
   ...(await importOriginal<typeof import('./handlers/coop-boss')>()),
   runRaidMatchmakeSweep: vi.fn(async () => undefined),
   sweepPendingSummonsReminders: vi.fn(async () => undefined),
+  sweepStalePacts: vi.fn(async () => 0),   // W1370
   sweepCrunchTimeReminders: vi.fn(async () => undefined),
 }));
 vi.mock('./lib/win-back', async (importOriginal) => ({
@@ -47,14 +48,14 @@ vi.mock('./handlers/steps-rank', async (importOriginal) => ({
 
 import worker from './index';
 import { runUpdatePushCron, UPDATE_PUSH_CRON } from './lib/update-push';
-import { runRaidMatchmakeSweep, sweepCrunchTimeReminders, sweepPendingSummonsReminders } from './handlers/coop-boss';
+import { runRaidMatchmakeSweep, sweepCrunchTimeReminders, sweepPendingSummonsReminders, sweepStalePacts } from './handlers/coop-boss';
 import { sweepWinBackPushes } from './lib/win-back';
 import { sweepPactFlameRisk } from './lib/pact-flame-risk';
 import { sweepCoopAutoHunts, sweepCoopResolve } from './handlers/coop-auto';
 import { sweepPushOutbox } from './lib/push-outbox';
 import { refreshStepRankCache } from './handlers/steps-rank';
 
-const SWEEPS = [runRaidMatchmakeSweep, sweepPendingSummonsReminders, sweepCrunchTimeReminders, sweepWinBackPushes, sweepPactFlameRisk, sweepCoopResolve, sweepCoopAutoHunts, sweepPushOutbox, refreshStepRankCache];   // W1094 — settle + automatic hunts; W1101 — the owner's outbox; W1212 — the shared step ranking
+const SWEEPS = [runRaidMatchmakeSweep, sweepPendingSummonsReminders, sweepStalePacts, sweepCrunchTimeReminders, sweepWinBackPushes, sweepPactFlameRisk, sweepCoopResolve, sweepCoopAutoHunts, sweepPushOutbox, refreshStepRankCache];   // W1094 — settle + automatic hunts; W1101 — the owner's outbox; W1212 — the shared step ranking
 
 async function fire(cron: string): Promise<{ env: Env; waited: number }> {
   const env = { DB: {} } as unknown as Env;
@@ -84,7 +85,7 @@ describe('scheduled() dispatch (W904)', () => {
     expect(waited).toBe(1);
   });
 
-  it('the 2-minute sweep trigger runs the update job TOO (self-gated) and all seven sweeps exactly once', async () => {
+  it('the 2-minute sweep trigger runs the update job TOO (self-gated) and every sweep exactly once', async () => {
     const { env, waited } = await fire('*/2 * * * *');
     expect(runUpdatePushCron).toHaveBeenCalledTimes(1);
     expect(runUpdatePushCron).toHaveBeenCalledWith(env, '*/2 * * * *');
