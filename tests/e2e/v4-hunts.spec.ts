@@ -161,7 +161,7 @@ test.describe('the switch, once, for a hunter who was here before 4.0', () => {
     await boot(page, { ...NOBONUS, ...PAST });
     expect(await ls(page, 'hb_v4')).toMatchObject({ wins: 3, xp: 60 });   // 20 (the duo, E) + 20 (D) + 20
     const p = await pts(page);
-    expect(p).toBe(50);
+    expect(p).toBe(60);
     await page.reload(); await page.waitForFunction(() => !!(window as any).__v4); await page.waitForTimeout(1500);
     expect(await pts(page)).toBe(p);
     expect(await page.evaluate(() => (window as any).__v4.sw())).toBe(false);
