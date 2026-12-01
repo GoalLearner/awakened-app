@@ -17755,7 +17755,8 @@ body.reveal-locked { overflow: hidden; }
    content box while EQUIPMENT BONUSES (283px) and SET BONUSES (284px) sat
    inset with dead black gutters either side. Stretching the sections makes
    every block share the modal's gutters — one consistent left/right edge. */
-.equipment-modal > .aw-section { align-self: stretch; }
+.equipment-modal > .aw-section,
+.equipment-modal > .armory-head { align-self: stretch; }   /* W1367 — the header sized to its own content: 23 points past a 320-point screen, and the page slid sideways */
 @keyframes equipment-modal-rise {
   from { opacity: 0; transform: translateY(20px) scale(0.96); }
   to   { opacity: 1; transform: translateY(0)    scale(1);    }
@@ -31615,25 +31616,18 @@ button.pc-shard { cursor: pointer; font: inherit; -webkit-appearance: none; appe
 }
 
 /* ── Armory header (v2, W606): title (left) · close-x + Gear Power pill (right) ── */
-.armory-head{padding-top:var(--sp-4);}
-.armory-head .head-main{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--sp-4);}
-.armory-head .head-left{min-width:0;}
-.armory-head .head-right{display:flex;flex-direction:column;align-items:flex-end;gap:var(--sp-3);flex:none;}
+.armory-head{padding:0;background:none;border:0;position:static;}   /* W1367 — the page header's own rule boxed it */
+.armory-row{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-4);}
+.armory-gp{display:inline-flex;align-items:center;gap:7px;margin:2px 0 -8px;padding:8px 0;font-family:var(--sans);font-size:14px;font-weight:500;line-height:1;color:var(--text-secondary);cursor:pointer;-webkit-tap-highlight-color:transparent;}
+.armory-gp b{font-family:var(--mono);font-size:17px;font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums;}
+.armory-gp:focus-visible{outline:1px solid rgba(245,158,11,.6);outline-offset:4px;border-radius:6px;}
 .close-x{width:32px;height:32px;flex:none;border-radius:50%;background:rgba(255,255,255,.05);border:1px solid var(--border);
   display:flex;align-items:center;justify-content:center;color:var(--text-secondary);cursor:pointer;
   -webkit-appearance:none;appearance:none;padding:0;margin:0;-webkit-tap-highlight-color:transparent;}
 .close-x:active{background:rgba(255,255,255,.09);color:var(--text-primary);}
-.gp-pill{display:flex;align-items:center;gap:8px;padding:7px 13px;border-radius:999px;
-  background:var(--gold-glow);border:1px solid rgba(245,158,11,.38);}
-.gp-num{font-family:var(--mono);font-size:19px;font-weight:800;color:var(--gold);line-height:1;letter-spacing:.3px;font-variant-numeric:tabular-nums;text-shadow:0 0 12px var(--gold-glow);}
-.gp-label{font-family:var(--mono);font-size:8px;font-weight:800;letter-spacing:1.4px;color:var(--text-secondary);text-transform:uppercase;line-height:1.25;}
-/* W742 — Gear Power pill is tappable (opens the "how it's calculated" breakdown). */
-.gp-pill{cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s ease,border-color .12s ease;}
-.gp-pill:hover,.gp-pill:focus-visible{border-color:rgba(245,158,11,.72);outline:none;}
-.gp-pill:active{transform:scale(.96);}
-.gp-info-dot{display:flex;align-items:center;justify-content:center;width:14px;height:14px;flex:none;border-radius:50%;
-  border:1px solid rgba(245,158,11,.55);color:var(--gold);font-family:var(--serif);font-style:italic;font-weight:700;
-  font-size:10px;line-height:1;opacity:.85;}
+.gp-info-dot{display:flex;align-items:center;justify-content:center;width:15px;height:15px;flex:none;border-radius:50%;
+  border:1px solid rgba(255,255,255,.28);color:var(--text-secondary);font-family:var(--sans);font-weight:600;
+  font-size:10px;line-height:1;}
 /* W742 — Gear Power breakdown rows (rendered inside the shared notice card). */
 .gp-info-formula{margin:11px 0;padding:9px 11px;border-radius:10px;background:rgba(245,158,11,.08);
   border:1px solid rgba(245,158,11,.18);font-family:var(--mono);font-size:11px;line-height:1.55;color:var(--text-secondary);}
@@ -31651,7 +31645,6 @@ button.pc-shard { cursor: pointer; font: inherit; -webkit-appearance: none; appe
 .gp-info-empty{margin:11px 0;color:var(--text-tertiary);font-size:13px;}
 .armory-title{font-family:var(--serif);font-size:29px;font-weight:800;letter-spacing:2.5px;line-height:1;margin:0;
   background:linear-gradient(180deg,#ffe6a8,var(--gold) 62%,#c17d0c);-webkit-background-clip:text;background-clip:text;color:transparent;}
-.armory-sub{font-family:var(--flavor);font-style:italic;font-size:15px;font-weight:500;color:var(--text-secondary);letter-spacing:.2px;margin:9px 0 0;}
 
 /* ── consistent section rhythm: mono eyebrow left · quiet meta right ─────── */
 .aw-section{margin-top:var(--sp-6);}

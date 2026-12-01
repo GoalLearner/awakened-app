@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=JetBrains+Mono:wght@400;500;700;800&family=Grenze+Gotisch:wght@400..900&family=Chakra+Petch:wght@500;600;700&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400;1,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=866">
+  <link rel="stylesheet" href="styles.css?v=867">
   <!-- Preload tab-bar icons so they render instantly on first paint
        instead of pop-in. Above the fold, always visible — eager load. -->
   <link rel="preload" as="image" href="assets/tab-icons/tab-status.png">
@@ -1529,27 +1529,18 @@
          (2) "VIEW YOUR ARMORY" button on Items tab -->
   <div id="equipment-overlay" class="equipment-overlay hidden"></div>
   <div id="equipment-modal" class="equipment-modal hidden" role="dialog" aria-labelledby="equipment-modal-title">
-    <!-- W606 — Armory v2 (ClaudeDesign handoff 13). Header: title (left) · close-x
-         + Gear Power pill stacked (top-right) — owner chose the v2 placement over
-         W601's in-row pill. Grid = .gear-card: names live in a caption strip
+    <!-- W606 — Armory v2 (ClaudeDesign handoff 13). Grid = .gear-card: names live in a caption strip
          BELOW the art (off it), so every card shares one clean baseline. -->
+    <!-- W1367 — no box, no pill: the title and the X on one row, Gear Power on a plain line under it (tap: how it is calculated). -->
     <header class="armory-head">
-      <div class="head-main">
-        <div class="head-left">
-          <h2 id="equipment-modal-title" class="armory-title">ARMORY</h2>
-          <p class="armory-sub">Equip gear. Shape your hunter build.</p>
-        </div>
-        <div class="head-right">
-          <button id="equipment-close" class="close-x" type="button" aria-label="Close">
-            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M1.5 1.5l9 9M10.5 1.5l-9 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-          </button>
-          <!-- W742 — tappable: opens the Gear Power breakdown (how it's calculated). -->
-          <div class="gp-pill" id="armory-gp-pill" role="button" tabindex="0" aria-label="How Gear Power is calculated">
-            <span class="gp-num" id="armory-gear-power">0</span>
-            <span class="gp-label">Gear<br>Power</span>
-            <span class="gp-info-dot" aria-hidden="true">i</span>
-          </div>
-        </div>
+      <div class="armory-row">
+        <h2 id="equipment-modal-title" class="armory-title">ARMORY</h2>
+        <button id="equipment-close" class="close-x" type="button" aria-label="Close">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M1.5 1.5l9 9M10.5 1.5l-9 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div class="armory-gp" id="armory-gp-pill" role="button" tabindex="0" aria-label="How Gear Power is calculated">
+        <b id="armory-gear-power">0</b> Gear Power<span class="gp-info-dot" aria-hidden="true">i</span>
       </div>
     </header>
 
@@ -2902,7 +2893,7 @@
   <script src="simulated-leaderboard.js?v=13"></script>
   <script src="lib/economy.js?v=4"></script>
   <script src="lib/drops.js?v=2"></script>
-  <script src="app.js?v=1698"></script>
+  <script src="app.js?v=1699"></script>
 
   <!-- Schedule picker sheet -->
   <div id="sched-overlay" class="sched-overlay hidden"></div>
