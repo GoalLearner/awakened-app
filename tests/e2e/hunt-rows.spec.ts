@@ -2,7 +2,8 @@
  * Awakened -- a ready hunt never hides the running ones (W1369).
  *
  * Julius, 2026-11-30: "the app still won't let see my other bosses I signed up for". A ready boss took the one row on Habits,
- * and the running hunts' list could not be opened from there until it was struck.
+ * and the running hunts' list could not be opened from there until it was struck. (Taps are dispatched: the app's own notices
+ * open over Habits at some hours, and they are not what is tested.)
  */
 import { test, expect, Page } from '@playwright/test';
 
@@ -10,11 +11,15 @@ test.use({ viewport: { width: 393, height: 852 } });
 const KNIGHT = { kill_count: 1, streak: 0, engaged: false, last_defeated_at: '2026-01-01T12:00:00.000Z' };   // opens the C gate
 const running = () => ({ kill_count: 0, streak: 0, engaged: true, engaged_at: new Date(Date.now() - 60_000).toISOString(), hunt_started_at: Date.now() - 60_000, hunt_expires_at: Date.now() + 23 * 3600_000 });
 
+// the Wolf and the Strider are beaten already today: left alone, the Wolf's trail takes 11,500 steps by itself on a slow run
+const TODAY = () => Object.fromEntries(['the_steel_wolf', 'the_glass_strider'].map((id) => [id, { kill_count: 3, streak: 0, engaged: false, last_defeated_at: new Date().toISOString() }]));
 async function boot(page: Page, bosses: Record<string, unknown>, steps: number) {
   await page.addInitScript((b) => {
-    const css = '#awakened-splash,#fri-challenge-overlay,#fri-challenge-modal,#upd-banner,.habit-toast{display:none!important;visibility:hidden!important;pointer-events:none!important}';
+    const css = '#aw-notice,#boss-result-overlay,#daily-insight-sheet,#daily-insight-overlay,#awakened-splash,#fri-challenge-overlay,#fri-challenge-modal,#upd-banner,.habit-toast{display:none!important;visibility:hidden!important;pointer-events:none!important}';
     const inject = () => { const r = document.head || document.documentElement; if (r && !document.getElementById('e2e-k')) { const s = document.createElement('style'); s.id = 'e2e-k'; s.textContent = css; r.appendChild(s); } };
     inject(); document.addEventListener('DOMContentLoaded', inject);
+    // a seeded vow makes the morning briefing eligible (it opens late and takes the taps: CI, 2026-12-01, 4 AM UTC): shown today
+    { const d = new Date(); localStorage.setItem('hb_daily_insight_last_shown', d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0')); }
     ['hb_onboarding_seen_v2', 'hb_welcomed', 'hb_hunter_name_claimed', 'hb_cloud_restore_dismissed', 'hb_bosses_engagement_migrated', 'hb_first_completion_bonus_v1', 'hb_tour_first_vow_v1', 'hb_tour_welcome_back_v1', 'hb_tour_day3_v1', 'hb_tour_day7_v1',
       'hb_fg_guide_v1', 'hb_fm_pointer_seen', 'hb_notif_perm_requested', 'hb_tour_quests_v1', 'hb_tour_items_v1', 'hb_healthkit_prompted'].forEach((k) => localStorage.setItem(k, '1'));
     localStorage.setItem('hb_habits', JSON.stringify([{ id: 'r-a', name: 'First vow', emoji: '-', difficulty: 'easy', type: 'build', custom: true, primaryStat: 'WILL' }]));
@@ -22,14 +27,15 @@ async function boot(page: Page, bosses: Record<string, unknown>, steps: number) 
     localStorage.setItem('hb_dd_v1', JSON.stringify({ day: 3, sealed: [true, true, true], done: true, startedAt: 1 }));
     localStorage.setItem('hb_souls', JSON.stringify({ balance: 500, totalEarned: 500, totalSpent: 0, lastDailyBonusDate: '2999-01-01' }));
     localStorage.setItem('hb_bosses', JSON.stringify(b));
-  }, bosses);
+  }, { ...TODAY(), ...bosses });
   await page.goto('/');
   await page.waitForFunction(() => !!(window as any).__readyHunt && !!(window as any).__renderHuntRow && !!(window as any).Health);
   await page.locator('#tab-habits').click();
   await page.evaluate((n) => {
     const H = (window as any).Health;
     H.isAvailable = () => true; H.permissionStatus = () => 'granted';
-    H.getStepsToday = async () => n; H.getStepsBetween = async () => n;
+    const t0 = new Date(); t0.setHours(0, 0, 0, 0);
+    H.getStepsToday = async () => n; H.getStepsBetween = async (s: string) => (Date.parse(s) >= t0.getTime() ? n : 0);   // today's alone: every day's would take the weekly bosses
     for (const z of ['getFlightsClimbedToday', 'getFlightsClimbedBetween', 'getActiveEnergyBetween']) H[z] = async () => 0;
     for (const z of ['getStrengthWorkoutsBetween', 'getAnyWorkoutsBetween']) H[z] = async () => [];
     for (const z of ['getSleepLastNight', 'getAnyWorkoutsToday', 'getStrengthWorkoutsToday']) H[z] = async () => null;
@@ -51,12 +57,12 @@ test("Julius's screen: the ready one, and the running hunts under it, one tap fr
   const order = await page.evaluate(() => document.getElementById('hunt-row')!.nextElementSibling!.id);
   expect(order).toBe('hunt-row-running');
   await expect(under(page).locator('.hunt-row-more')).toHaveText('+1');
-  await under(page).click();
+  await under(page).dispatchEvent('click');
   await expect(page.locator('#hunt-list-overlay')).toContainText('YOUR HUNTS');
   await expect(page.locator('#hunt-list-overlay')).toContainText('The Furnace Knight');
   await expect(page.locator('#hunt-list-overlay')).toContainText('The Carouser');
-  await page.locator('.hunt-list-close').click();
-  await ready(page).click();
+  await page.locator('.hunt-list-close').dispatchEvent('click');
+  await ready(page).dispatchEvent('click');
   await expect(page.locator('#rh-sheet.rh-sheet--on')).toBeVisible();   // the ready one still opens its strike
 });
 test('drawn again and again, there is one of each', async ({ page }) => {
@@ -75,7 +81,7 @@ test('hunts running and nothing ready: the one row, as before', async ({ page })
   await expect(page.locator('#hunt-row')).toBeVisible();
   await expect(ready(page)).toHaveCount(0);
   await expect(under(page)).toHaveCount(0);
-  await page.locator('#hunt-row').click();
+  await page.locator('#hunt-row').dispatchEvent('click');
   await expect(page.locator('#hunt-list-overlay')).toContainText('YOUR HUNTS');
 });
 test('once the ready one is gone, the running hunts take the row back', async ({ page }) => {
@@ -97,10 +103,10 @@ test("Julius's phone as it was on 3.0.34, opened on this build: the win is back,
   expect(await page.evaluate(() => (window as any).__readyHunt.offers() as string[])).not.toContain('the_marathon_wraith');
   await expect(page.locator('#hunt-row')).not.toContainText('Marathon Wraith');
   const list = page.locator('#hunt-list-overlay');
-  await (await under(page).count() ? under(page) : page.locator('#hunt-row')).click();
+  await (await under(page).count() ? under(page) : page.locator('#hunt-row')).dispatchEvent('click');
   await expect(list).toContainText('The Furnace Knight');
   await expect(list).toContainText('The Carouser');
-  await page.locator('.hunt-list-close').click();
+  await page.locator('.hunt-list-close').dispatchEvent('click');
   // the next day: yesterday's reward is not today's, so the Wraith can be taken again, and pays
   await page.evaluate((d) => { localStorage.removeItem('hb_kill_reward_the_marathon_wraith_' + d); const all = JSON.parse(localStorage.getItem('hb_bosses')!); all.the_marathon_wraith.last_defeated_at = new Date(Date.now() - 26 * 3600_000).toISOString(); localStorage.setItem('hb_bosses', JSON.stringify(all)); }, day(0));
   await page.evaluate(() => (window as any).__readyHunt.scan());

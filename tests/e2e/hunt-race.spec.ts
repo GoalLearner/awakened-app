@@ -17,6 +17,8 @@ async function boot(page: Page, o: Opts = {}) {
     const css = '#awakened-splash,#fri-challenge-overlay,#fri-challenge-modal,#upd-banner{display:none!important;visibility:hidden!important;pointer-events:none!important}';
     const inject = () => { const r = document.head || document.documentElement; if (r && !document.getElementById('e2e-k')) { const s = document.createElement('style'); s.id = 'e2e-k'; s.textContent = css; r.appendChild(s); } };
     inject(); document.addEventListener('DOMContentLoaded', inject);
+    // a seeded vow makes the morning briefing eligible (it opens late and takes the taps: CI, 2026-12-01, 4 AM UTC): shown today
+    { const d = new Date(); localStorage.setItem('hb_daily_insight_last_shown', d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0')); }
     if (sessionStorage.getItem('__race')) return; sessionStorage.setItem('__race', '1');
     ['hb_onboarding_seen_v2', 'hb_welcomed', 'hb_hunter_name_claimed', 'hb_cloud_restore_dismissed', 'hb_bosses_engagement_migrated', 'hb_first_completion_bonus_v1', 'hb_tour_first_vow_v1', 'hb_tour_welcome_back_v1', 'hb_tour_day3_v1', 'hb_tour_day7_v1',
       'hb_fg_guide_v1', 'hb_fm_pointer_seen', 'hb_notif_perm_requested', 'hb_tour_quests_v1', 'hb_tour_items_v1', 'hb_healthkit_prompted'].forEach((k) => localStorage.setItem(k, '1'));
@@ -38,7 +40,8 @@ const health = (page: Page, steps: number, delays: number[] = [0]) => page.evalu
   const H = (window as any).Health; let i = 0;
   H.isAvailable = () => true; H.permissionStatus = () => 'granted';
   H.getStepsToday = async () => n;
-  H.getStepsBetween = async () => { const d = (ds as number[])[Math.min(i++, (ds as number[]).length - 1)]; if (d) await new Promise((r) => setTimeout(r, d)); return n; };
+  const t0 = new Date(); t0.setHours(0, 0, 0, 0);
+  H.getStepsBetween = async (s: string) => { if (Date.parse(s) < t0.getTime()) return 0; const d = (ds as number[])[Math.min(i++, (ds as number[]).length - 1)]; if (d) await new Promise((r) => setTimeout(r, d)); return n; };
   for (const z of ['getFlightsClimbedToday', 'getFlightsClimbedBetween', 'getActiveEnergyBetween']) H[z] = async () => 0;
   for (const z of ['getStrengthWorkoutsBetween', 'getAnyWorkoutsBetween']) H[z] = async () => [];
   for (const z of ['getSleepLastNight', 'getAnyWorkoutsToday', 'getStrengthWorkoutsToday']) H[z] = async () => null;
