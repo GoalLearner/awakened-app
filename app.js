@@ -7679,6 +7679,7 @@
       const all = loadBosses();
       for (const k in all) { if (all[k] && (all[k].kill_count | 0) > 0) return false; }
       try { if (_coopKillTotal() > 0) return false; } catch (_) {}
+      if (!HABITS_ON) return !_newHunterQuiet();            // 4.0 — from the second day
       return _reviewDaysActive() >= 1;                      // first vow sealed — same floor as the W850 guide
     } catch (_) { return false; }
   }
@@ -35376,6 +35377,7 @@
 
   // Shows a one-time Friday challenge banner (once per Friday day, per device).
   function setupFridayBanner() {
+    if (!HABITS_ON) return;   // 4.0
     if (getTodayDayName() !== 'Fri') return;
     const bannerKey = 'hb_fri_banner_' + today;
     if (localStorage.getItem(bannerKey)) return;
@@ -38694,9 +38696,10 @@
   // knee). The ledger tracks RAW cappable XP earned today, resets on the
   // device-local day rollover, and self-persists so a mid-day reload can't reset
   // the cap. hb_ key is swept by Reset All Progress.
+  function _xpDay() { return HABITS_ON ? today : getDeviceLocalDate(); }   // 4.0 — a win's day is the hunter's own, as the streak's is
   function creditDailyXP(raw) {
     if (!(raw > 0)) return raw || 0;
-    if (!dayXpLedger || dayXpLedger.date !== today) dayXpLedger = { date: today, raw: 0 };
+    if (!dayXpLedger || dayXpLedger.date !== _xpDay()) dayXpLedger = { date: _xpDay(), raw: 0 };
     const before = dayXpLedger.raw;
     dayXpLedger.raw = before + raw;
     try { localStorage.setItem('hb_day_xp_ledger', JSON.stringify(dayXpLedger)); } catch (e) { _logSwallow('creditDailyXP:ledgerPersist', e); }   // W491 — silent failure resets the daily soft-cap (W461 bug class)
@@ -38884,7 +38887,7 @@
     const m = _winDays();
     m[key] = (Number(m[key]) || 0) + 1;
     const keys = Object.keys(m).sort();
-    while (keys.length > 420) delete m[keys.shift()];
+    while (keys.length > 2000) delete m[keys.shift()];   // five and a half years, about 36 KB
     try { localStorage.setItem(WIN_DAYS_KEY, JSON.stringify(m)); } catch (e) { _logSwallow('winDays:persist', e); }
   }
   function _daySeed() { try { const s = JSON.parse(localStorage.getItem(DAY_SEED_KEY) || 'null'); return (s && _DAY_RE.test(s.last || '') && Number(s.count) > 0) ? { last: s.last, count: Math.floor(Number(s.count)) } : null; } catch (_) { return null; } }
@@ -38939,7 +38942,8 @@
   }
   function _progressSettle() {
     clearTimeout(_progTimer); _progTimer = 0;
-    // the boss's own screen comes first: while a strike plays or a result waits, so does this
+    // the letter comes before everything; then the boss's own screen: while a strike plays or a result waits, so does this
+    try { if (_progHold && (_v4LetterDue() || document.getElementById('v4-letter'))) { _progTimer = setTimeout(_progressSettle, 600); return; } } catch (_) {}
     try { if (_progHold && _progWaits < 100 && (_rhHold || _bossResultBusy || _bossResultQueue.length)) { _progWaits++; _progTimer = setTimeout(_progressSettle, 600); return; } } catch (_) {}
     _progWaits = 0;
     const b = _progHold; _progHold = null;
@@ -39030,8 +39034,10 @@
     _winPaid = { id: id, xp: xp, style: style, at: Date.now() };
     try { prUpdate('total_xp_lifetime', getPR('total_xp_lifetime').value + xp); } catch (_) {}
     try { lastActiveDate = today; } catch (_) {}
-    save();
-    try { saveFlush(); } catch (_) {}   // the win is already marked as paid: its XP must not wait for a later save
+    if (!(typeof needsOnboarding !== 'undefined' && needsOnboarding)) {   // the onboarding's Wolf is saved when it finishes: a save before then would end it
+      save();
+      try { saveFlush(); } catch (_) {}   // the win is already marked as paid: its XP must not wait for a later save
+    }
     try { checkAchievements(); } catch (_) {}
     try { checkStatBonuses(); } catch (_) {}
     try { _dayStreakSettle(); } catch (_) {}
@@ -39043,12 +39049,20 @@
     _progTimer = setTimeout(_progressSettle, 900);
     return xp;
   }
+  // The 7 PM note guards a streak. Won today: it is set for tomorrow, so a day the app is never opened still hears it.
   function _eveningNote() {
     const s = dayStreak();
-    if (s.today || s.count < 2) return null;
-    let gap = 0;
-    try { gap = Math.max(0, (Number(BOSSES.the_steel_wolf.stepThreshold) || 2000) - _hbReadings().steps); } catch (_) {}
-    return { title: 'Keep your ' + s.count.toLocaleString('en-US') + ' day streak', body: gap > 0 ? 'The Steel Wolf is ' + gap.toLocaleString('en-US') + ' steps away.' : 'You have walked enough to win a hunt today.' };
+    if (s.count < 2) return null;
+    const at = new Date(); at.setHours(19, 0, 0, 0);
+    const tonight = !s.today && at.getTime() > Date.now();
+    if (!tonight) at.setDate(at.getDate() + 1);
+    let body = 'The Steel Wolf takes 2,000 steps.';
+    try {
+      const ask = Number(BOSSES.the_steel_wolf.stepThreshold) || 2000;
+      body = 'The Steel Wolf takes ' + ask.toLocaleString('en-US') + ' steps.';
+      if (tonight) { const gap = Math.max(0, ask - _hbReadings().steps); body = gap > 0 ? 'The Steel Wolf is ' + gap.toLocaleString('en-US') + ' steps away.' : 'You have walked enough to win a hunt today.'; }
+    } catch (_) {}
+    return { title: 'Keep your ' + s.count.toLocaleString('en-US') + ' day streak', body: body, at: at };
   }
   // The last win's XP, for the results screen that shows it.
   function _winXpFor(id) { return (_winPaid && _winPaid.id === id && Date.now() - _winPaid.at < 15000) ? _winPaid.xp : 0; }
@@ -39057,36 +39071,66 @@
   // the last 14 days of wins are paid, and the habit reminders stop. hb_v4 says it happened, and what it paid.
   const V4_KEY = 'hb_v4', V4_CATCHUP_DAYS = 14;
   function _v4State() { try { return JSON.parse(localStorage.getItem(V4_KEY) || 'null'); } catch (_) { return null; } }
+  // What was won in the last 14 days: every solo win leaves its paid day (hb_kill_reward_<boss>_<day>, written by the one
+  // claim all solo payouts go through), every co-op win its row in the co-op history.
+  function _v4RecentWins() {
+    const out = [], since = _localDateKey(new Date(Date.now() - V4_CATCHUP_DAYS * 86400000)), now = getDeviceLocalDate();
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const m = /^hb_kill_reward_(.+)_(\d{4}-\d{2}-\d{2})$/.exec(localStorage.key(i) || '');
+        if (!m || m[2] < since || m[2] > now) continue;
+        const cfg = BOSSES[m[1]];
+        if (!cfg || cfg.coopOnly) continue;
+        const week = _isWeekBoss(cfg);   // a week boss's day is its week's first
+        out.push({ rank: cfg.rank, kind: cfg.cadence === 'weekly' ? 'weekly' : 'daily', day: m[2], winDay: week ? '' : m[2] });
+      }
+    } catch (_) {}
+    try {
+      _loadCoopHistory().forEach(function (r) {
+        const cfg = r && r.result === 'win' && COOP_BOSSES[r.boss_id], ts = r && (Number(r.ts) || Date.parse(r.date || r.at || ''));
+        if (!cfg || !Number.isFinite(ts)) return;
+        const day = _localDateKey(new Date(ts));
+        if (day < since || day > now) return;
+        out.push({ rank: cfg.rank, kind: AwakenedEconomy.RAID_BOSS === r.boss_id ? 'raid' : 'coop', day: day, winDay: day });
+      });
+    } catch (_) {}
+    return out.sort(function (x, y) { return x.day < y.day ? -1 : x.day > y.day ? 1 : 0; });
+  }
   function _v4Switch() {
     if (HABITS_ON || _v4State()) return false;
     if (typeof needsOnboarding !== 'undefined' && needsOnboarding) return false;
+    // Not a hunter yet: onboarding was cut short (its Wolf already wrote a save), nothing was ever sealed.
+    let began = totalPoints > 50 || Object.keys(completions || {}).length > 0;
+    try { began = began || localStorage.getItem(ONBOARDING_FIRST_XP_GUARD_KEY) === '1'; } catch (_) {}
+    if (!began) return false;
     const rec = { at: Date.now(), wins: 0, xp: 0 };
     try { localStorage.setItem(V4_KEY, JSON.stringify(rec)); } catch (e) { _logSwallow('v4:mark', e); return false; }   // unmarked, it would pay again next boot
     try {
       const n = Math.floor(Number(perfectStreak && perfectStreak.count) || 0), last = (perfectStreak && perfectStreak.lastDate) || '';
-      const now = getDeviceLocalDate();
-      if (n > 0 && _DAY_RE.test(last) && (last === now || last === _dayBefore(now))) localStorage.setItem(DAY_SEED_KEY, JSON.stringify({ count: n, last: last }));
-      const best = Math.max(n, Number(getPR('longest_perfect_streak') && getPR('longest_perfect_streak').value) || 0);
+      // Perfect Days were dated by the Pacific day; wins are by the hunter's own. Alive = sealed on this Pacific day or the last.
+      const pt = getPTDate(), now = getDeviceLocalDate();
+      if (n > 0 && (last === pt || last === prevDay(pt))) localStorage.setItem(DAY_SEED_KEY, JSON.stringify({ count: n, last: last === pt ? now : _dayBefore(now) }));
+      let best = Math.max(n, Math.floor(Number(perfectStreak && perfectStreak.prevCount) || 0));
+      psAwarded.forEach(function (k) { const m = /(\d+)/.exec(String(k)); if (m && Number(m[1]) < 2000) best = Math.max(best, Number(m[1])); });   // the milestones it reached
+      try { if (unlockedAchievements.has('perfect_month')) best = Math.max(best, 30); else if (unlockedAchievements.has('perfect_week')) best = Math.max(best, 7); } catch (_) {}
       if (best > 0) localStorage.setItem(DAY_BEST_KEY, String(best));
       const paid = {};
       Object.keys(DAY_STREAK_SOULS).forEach(function (k) { if (n >= Number(k)) paid[k] = 1; });   // the streak came over, its old rewards do not pay again
       localStorage.setItem(DAY_PAID_KEY, JSON.stringify(paid));
     } catch (e) { _logSwallow('v4:streak', e); }
     try {
-      const since = Date.now() - V4_CATCHUP_DAYS * 86400000, spent = {};
-      const rows = _loadHuntHistory().filter(function (r) { return r && r.result === 'win' && r.boss_id && Number(r.ts) > since && Number(r.ts) < Date.now() + 60000; })
-        .sort(function (a, b) { return a.ts - b.ts; });
+      const spent = {}, rows = _v4RecentWins();
       if (rows.length && !_progHold) _progHold = _progressBefore();
       rows.forEach(function (r) {
-        const coop = r.mode === 'coop', cfg = coop ? COOP_BOSSES[r.boss_id] : BOSSES[r.boss_id];
-        if (!cfg) return;
-        const kind = coop ? (AwakenedEconomy.RAID_BOSS === r.boss_id ? 'raid' : 'coop') : (cfg.cadence === 'weekly' ? 'weekly' : 'daily');
-        const raw = AwakenedEconomy.winXp(cfg.rank, getRank(totalPoints).id, kind), day = _localDateKey(new Date(Number(r.ts)));
+        const raw = AwakenedEconomy.winXp(r.rank, getRank(totalPoints).id, r.kind);
         let xp = raw;
-        if (AwakenedEconomy.winXpCapped(kind)) { xp = AwakenedEconomy.pacedDailyXp(raw, spent[day] || 0, DAILY_XP_SOFT_CAP_KNEE, DAILY_XP_OVER_CAP_RATE); spent[day] = (spent[day] || 0) + raw; }
-        totalPoints += xp; _trainFromWin(xp, 'balanced'); _winDayAdd(day);
+        if (AwakenedEconomy.winXpCapped(r.kind)) { xp = AwakenedEconomy.pacedDailyXp(raw, spent[r.day] || 0, DAILY_XP_SOFT_CAP_KNEE, DAILY_XP_OVER_CAP_RATE); spent[r.day] = (spent[r.day] || 0) + raw; }
+        totalPoints += xp; _trainFromWin(xp, 'balanced'); if (r.winDay) _winDayAdd(r.winDay);
         rec.wins++; rec.xp += xp;
       });
+      // the day's cap from here: what today's caught-up wins used, and nothing the habits did
+      dayXpLedger = { date: _xpDay(), raw: spent[getDeviceLocalDate()] || 0 };
+      try { localStorage.setItem('hb_day_xp_ledger', JSON.stringify(dayXpLedger)); } catch (_) {}
       if (rec.wins) {
         localStorage.setItem(V4_KEY, JSON.stringify(rec));
         save(); try { saveFlush(); } catch (_) {}
@@ -39104,7 +39148,7 @@
     } catch (e) { _logSwallow('v4:catchup', e); }
     return true;
   }
-  try { window.__v4 = { payWin: payWin, dayStreak: dayStreak, training: getTraining, train: setTraining, sw: _v4Switch, state: _v4State, winDays: _winDays, settle: _progressSettle }; } catch (_) {}   // QA
+  try { window.__v4 = { payWin: payWin, dayStreak: dayStreak, training: getTraining, train: setTraining, sw: _v4Switch, state: _v4State, winDays: _winDays, settle: _progressSettle, note: function () { const n = _eveningNote(); return n && { title: n.title, body: n.body, at: n.at.getTime() }; } }; } catch (_) {}   // QA
 
   // ── ACHIEVEMENTS ──────────────────────────────────────────
   // Build the achievement evaluation context — used by both unlock checks
@@ -39883,7 +39927,7 @@
     try { playSfx('rank_fanfare'); } catch (_) {}
     const screen  = document.getElementById('rankup-screen');
     const fx      = isPrestige ? (RANK_EFFECTS['S+'] || RANK_EFFECTS['D']) : (RANK_EFFECTS[rank.id] || RANK_EFFECTS['D']);
-    const daysActive = Object.keys(completions).filter(d => completions[d].length > 0).length;
+    const daysActive = HABITS_ON ? Object.keys(completions).filter(d => completions[d].length > 0).length : _activeDayCount();
 
     // Reset, set color vars, apply rank class
     screen.className = 'rankup-screen ' + fx.cls;
@@ -40537,7 +40581,9 @@
     el.appendChild(box);
   }
   function lgWeekly(el) {
-    const dates = getWeekDates(histWeekOffset), ls = loadLeaderboardState() || {}, wins = _winDays(), now = getDeviceLocalDate();
+    const now = getDeviceLocalDate(), ls = loadLeaderboardState() || {}, wins = _winDays(), dates = [];
+    const mon = new Date(now + 'T12:00:00'); mon.setDate(mon.getDate() - ((mon.getDay() + 6) % 7) + histWeekOffset * 7);   // the hunter's own week, not the Pacific one
+    for (let i = 0; i < 7; i++) { const d = new Date(mon); d.setDate(mon.getDate() + i); dates.push(_localDateKey(d)); }
     const f = function (d) { return _LG_MON[+d.slice(5, 7) - 1] + ' ' + (+d.slice(8)); };
     _lgNav(el, f(dates[0]) + ' to ' + f(dates[6]), histWeekOffset < 0, function () { histWeekOffset--; renderHistory(); }, function () { if (histWeekOffset < 0) { histWeekOffset++; renderHistory(); } });
     const box = document.createElement('div'); box.className = 'lg-week';
@@ -42351,6 +42397,7 @@
           pct = sum / cfg.flightThreshold; line = Math.min(Math.round(sum), cfg.flightThreshold) + ' / ' + cfg.flightThreshold + ' flights in 7 days';
         } else if (Number(cfg.consecutiveNights) > 0) {
           let n = 0, d = getDeviceLocalDate();
+          if (!(Number((ls.sleep_hours_daily || {})[d]) > 0)) d = _dayBefore(d);   // last night has not arrived yet: the run up to it still stands
           const lastKill = (st.last_defeated_at && (st.kill_count || 0) > 0) ? _localDateKey(st.last_defeated_at) : '';
           for (let i = 0; i < cfg.consecutiveNights && d > lastKill; i++) { if ((Number((ls.sleep_hours_daily || {})[d]) || 0) >= cfg.sleepHours) n++; else break; d = _dayBefore(d); }
           pct = n / cfg.consecutiveNights; line = n + ' / ' + cfg.consecutiveNights + ' nights of ' + cfg.sleepHours + 'h';
@@ -42385,7 +42432,7 @@
     Object.keys(BOSSES).forEach(function (id) {
       const cfg = BOSSES[id], o = _hbOneDay(cfg);
       if (!o || !isGateUnlocked(cfg.rank)) return;
-      const reached = now[o.road] >= o.goal && (!o.also || now.kcal >= o.also);
+      const reached = !o.also && now[o.road] >= o.goal;   // the Furnace Knight's workout must be strength, which only its judge can tell
       (roads[o.road] = roads[o.road] || []).push({ id: id, cfg: cfg, goal: o.goal, state: _hbState(id, cfg, reached), also: o.also || 0 });
     });
     let h = '';
@@ -51613,7 +51660,7 @@
       return false;
     }
     if (!_firstHuntFreeAvailable()) return false;            // already at (or past) the gate
-    if (_reviewDaysActive() < 1) return false;               // first vow not sealed yet — the copy leans on it
+    if (!HABITS_ON ? _newHunterQuiet() : _reviewDaysActive() < 1) return false;               // first vow not sealed yet — the copy leans on it
     if (HABITS_ON && (!Array.isArray(habits) || (typeof getActiveHabitCount === 'function' && getActiveHabitCount() === 0))) return false;
     try { if (typeof window.__funnelEmit === 'function') window.__funnelEmit('fg_guide_shown'); } catch (_) {}   // W883 (A2) — the DD-less activation path
     return _faRunCoachmark({
@@ -79468,7 +79515,7 @@
         const state = getCheckinProgressState(completed, total);
         if (!state) return false;     // no scheduled habits today
         cc = pickCheckinCopy(state, completed, total);   // W586 — {title, body}
-      } else cc = _eveningNote();   // 4.0 — only when a streak is alive and today has no win yet
+      } else cc = _eveningNote();   // 4.0 — only while a streak is alive
       if (!cc || !cc.body) return false;
 
       // Quiet hours — skip if 18:00 falls inside the user's quiet window.
@@ -79479,7 +79526,7 @@
       if (checkinHM && isInQuietHours(checkinHM)) return false;
 
       try {
-        const fireAt = computeNextCheckinDate();
+        const fireAt = cc.at || computeNextCheckinDate();
         await p.schedule({
           notifications: [{
             id:       CHECKIN_NOTIF_ID,
@@ -83153,7 +83200,7 @@
       'hb_todos_v1',              // W995 — to-dos (bounded: done ones clear after seven days)
       'hb_completions',
       'hb_training', 'hb_train_carry',          // 4.0 — what the hunter trains, and the part of a point left over
-      'hb_win_days',                            // 4.0 — hunts won per day: the streak is read from it (bounded: 420 days)
+      'hb_win_days',                            // 4.0 — hunts won per day: the streak is read from it (bounded: 2,000 days)
       'hb_day_streak_seed', 'hb_day_streak_best', 'hb_day_streak_paid',   // 4.0
       'hb_v4', 'hb_v4_letter',                  // 4.0 — the switch happened (its catch-up must never pay twice), the letter was read
       'hb_streaks',
@@ -83378,6 +83425,9 @@
             }
           }
         });
+        // 4.0 — a backup made before the switch has none of these: what this phone wrote (a new hunter's onboarding) must not
+        // stand in for them, or the switch never runs for the hunter who came back.
+        if (!Object.prototype.hasOwnProperty.call(snapshot.keys, 'hb_v4')) ['hb_v4', 'hb_v4_letter', 'hb_win_days', 'hb_training', 'hb_train_carry', 'hb_day_streak_seed', 'hb_day_streak_best', 'hb_day_streak_paid'].forEach(k => { try { localStorage.removeItem(k); } catch (_) {} });
         // W690 — restore the dynamic completions-archive chunks too (allowlisted
         // by PREFIX; everything else in the snapshot outside SNAPSHOT_KEYS is
         // still ignored, preserving the allowlist security posture).

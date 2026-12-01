@@ -94,15 +94,13 @@ test.describe('a win pays', () => {
 });
 
 test.describe('the switch, once, for a hunter who was here before 4.0', () => {
-  const HIST = JSON.stringify([
-    { mode: 'solo', boss_id: 'the_steel_wolf', result: 'win', ts: Date.now() - 2 * 3600e3 },
-    { mode: 'solo', boss_id: 'the_glass_strider', result: 'win', ts: Date.now() - 26 * 3600e3 },
-    { mode: 'coop', boss_id: 'the_twin_maw', result: 'win', ts: Date.now() - 50 * 3600e3 },
-    { mode: 'solo', boss_id: 'the_steel_wolf', result: 'loss', ts: Date.now() - 60 * 3600e3 },
-    { mode: 'solo', boss_id: 'the_steel_wolf', result: 'win', ts: Date.now() - 20 * 86400e3 },   // too long ago
-  ]);
+  // what a phone that played 3.0 holds: the paid day of each solo win, and the co-op history
+  const PAST = {
+    ['hb_kill_reward_the_steel_wolf_' + key(0)]: '1', ['hb_kill_reward_the_glass_strider_' + key(1)]: '1', ['hb_kill_reward_the_steel_wolf_' + key(20)]: '1',
+    hb_coop_history: JSON.stringify([{ id: 'x1', boss_id: 'the_twin_maw', result: 'win', ts: Date.now() - 50 * 3600e3 }, { id: 'x2', boss_id: 'the_twin_maw', result: 'loss', ts: Date.now() - 60 * 3600e3 }]),
+  };
   test('the last 14 days of wins are paid once, and never again', async ({ page }) => {
-    await boot(page, { ...NOBONUS, hb_hunt_history: HIST });
+    await boot(page, { ...NOBONUS, ...PAST });
     expect(await ls(page, 'hb_v4')).toMatchObject({ wins: 3, xp: 50 });   // 15 (the duo, E) + 20 (D) + 15
     const p = await pts(page);
     expect(p).toBe(50);
@@ -111,7 +109,7 @@ test.describe('the switch, once, for a hunter who was here before 4.0', () => {
     expect(await page.evaluate(() => (window as any).__v4.sw())).toBe(false);
   });
   test('the letter says it, and is read once', async ({ page }) => {
-    await boot(page, { ...NOBONUS, hb_hunt_history: HIST }, { letter: true });
+    await boot(page, { ...NOBONUS, ...PAST }, { letter: true });
     const l = page.locator('#v4-letter');
     await expect(l).toBeVisible({ timeout: 8000 });
     await expect(l).toContainText('You keep everything.');
@@ -134,7 +132,7 @@ test.describe('the switch, once, for a hunter who was here before 4.0', () => {
     expect(await page.evaluate(() => localStorage.getItem('hb_class'))).toContain('WILL');
   });
   test('a hunter who begins in 4.0 has nothing to catch up and no letter', async ({ page }) => {
-    await boot(page, { hb_v4: JSON.stringify({ at: 1, fresh: 1 }), hb_hunt_history: HIST }, { letter: true });
+    await boot(page, { hb_v4: JSON.stringify({ at: 1, fresh: 1 }), ...PAST }, { letter: true });
     await page.waitForTimeout(2500);
     expect(await pts(page)).toBe(0);
     await expect(page.locator('#v4-letter')).toHaveCount(0);
@@ -143,6 +141,35 @@ test.describe('the switch, once, for a hunter who was here before 4.0', () => {
     await boot(page, NOBONUS);
     const src = await page.evaluate(async () => (await fetch('/app.js')).text());
     for (const k of ['hb_training', 'hb_train_carry', 'hb_win_days', 'hb_day_streak_seed', 'hb_day_streak_best', 'hb_day_streak_paid', 'hb_v4', 'hb_v4_letter']) expect(src, k).toContain("'" + k + "'");
+  });
+});
+
+test.describe('the switch, where it could go wrong', () => {
+  test('today\'s caught-up wins use today\'s cap, and the habits\' XP of that day does not', async ({ page }) => {
+    const paid = Object.fromEntries(['the_steel_wolf', 'the_insomniac', 'the_carouser', 'the_sweat_imp'].map((b) => ['hb_kill_reward_' + b + '_' + key(0), '1']));
+    await boot(page, { ...NOBONUS, ...paid, hb_points: '0', hb_day_xp_ledger: JSON.stringify({ date: key(0), raw: 700 }) });
+    expect(await ls(page, 'hb_v4')).toMatchObject({ wins: 4, xp: 60 });
+    expect((await ls(page, 'hb_day_xp_ledger')).raw).toBe(60);
+  });
+  test('an onboarding cut short is not a hunter from before', async ({ page }) => {
+    await boot(page, { ...NOBONUS, hb_completions: '{}', hb_habits: '[]', hb_points: '15' }, { letter: true });
+    await page.waitForTimeout(2200);
+    expect(await ls(page, 'hb_v4')).toBe(null);
+    await expect(page.locator('#v4-letter')).toHaveCount(0);
+  });
+  for (const tz of ['Australia/Sydney', 'Pacific/Honolulu', 'Europe/London']) test.describe(tz, () => {
+    test.use({ timezoneId: tz });
+    test('a Perfect Day streak alive on the Pacific day carries over', async ({ page }) => {
+      const pt = (n: number) => new Date(Date.now() - n * 86400e3).toLocaleDateString('en-CA', { timeZone: 'America/Los_Angeles' });
+      await boot(page, { ...NOBONUS, hb_perfect_streak: JSON.stringify({ count: 40, lastDate: pt(1), prevCount: 39, prevLastDate: pt(2) }) });
+      expect(await page.evaluate(() => (window as any).__v4.dayStreak().count)).toBe(40);
+    });
+  });
+  test('no Friday popup, and the note for tomorrow is set on a day already won', async ({ page }) => {
+    await boot(page, { ...NOBONUS, hb_win_days: JSON.stringify({ [key(0)]: 1, [key(1)]: 1, [key(2)]: 1 }) });
+    const n = await page.evaluate(() => (window as any).__v4.note());
+    expect(n.title).toBe('Keep your 3 day streak');
+    expect(new Date(n.at).getDate()).not.toBe(new Date().getDate());
   });
 });
 
