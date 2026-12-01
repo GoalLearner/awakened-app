@@ -10467,7 +10467,7 @@ test.describe('CB · The ready hunt (W1034 · W1039)', () => {
     const anvil = await boss(page, 'the_unbroken_anvil');
     expect([(await boss(page, 'the_steel_wolf')).kill_count, (await boss(page, 'the_carouser')).kill_count, anvil.kill_count, !!anvil.engaged]).toEqual([1, 1, 1, false]);
     const s = await souls(page);
-    expect([s.totalSpent, s.balance]).toEqual([50, 81]);   // 4.0 — the first win raised Wealth to 2, and the next paid 1% more
+    expect([s.totalSpent, s.balance]).toEqual([50, 82]);   // 4.0 — an E win trains 5 Wealth: level 2 at once, and both wins pay 1% more
     expect(await offers(page)).toEqual(['the_unbroken_anvil']);        // still his, when he can pay
   });
 
