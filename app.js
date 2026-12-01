@@ -39184,7 +39184,8 @@
     } catch (e) { _logSwallow('v4:catchup', e); }
     return true;
   }
-  try { window.__v4Types = function () { const o = {}; Object.keys(ASCENT_ARCHETYPES).forEach(function (k) { o[k] = ASCENT_ARCHETYPES[k].label; }); return o; };
+  try { window.__v4Rank = function () { return getRank(totalPoints).id; };
+    window.__v4Types = function () { const o = {}; Object.keys(ASCENT_ARCHETYPES).forEach(function (k) { o[k] = ASCENT_ARCHETYPES[k].label; }); return o; };
     window.__v4ClassFor = function (s) { const keep = stats; try { stats = {}; STATS.forEach(function (x) { stats[x.id] = { pts: 0 }; }); Object.assign(stats, s); return evaluateClass('CIVILIAN').class; } finally { stats = keep; } }; } catch (_) {}   // QA
   try { window.__v4 = { payWin: payWin, dayStreak: dayStreak, training: getTraining, train: setTraining, sw: _v4Switch, state: _v4State, winDays: _winDays, settle: _progressSettle, note: function () { const n = _eveningNote(); return n && { title: n.title, body: n.body, at: n.at.getTime() }; } }; } catch (_) {}   // QA
 

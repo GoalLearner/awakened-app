@@ -208,6 +208,15 @@ test.describe('the switch, once, for a hunter who was here before 4.0', () => {
     expect(await pts(page)).toBe(p);
     expect(await page.evaluate(() => (window as any).__v4.sw())).toBe(false);
   });
+  const KEPT = JSON.stringify({ STR: { pts: 980 }, VIT: { pts: 450 }, INT: { pts: 6650, over: 1200 }, FOCUS: { pts: 210 }, WILL: { pts: 840 }, WLT: { pts: 300 } });
+  for (const [had, rank] of [[99, 'E'], [100, 'D'], [600, 'C'], [2999, 'C'], [3000, 'B'], [7000, 'A'], [12000, 'S'], [36000, 'S+']] as [number, string][]) test('a hunter keeps their rank, XP, levels and class: ' + had + ' XP, ' + rank, async ({ page }) => {
+    await boot(page, { ...NOBONUS, hb_points: String(had), hb_stats: KEPT, hb_class: 'WILL' });
+    const read = () => page.evaluate(() => ({ pts: Number(localStorage.getItem('hb_points')), rank: (window as any).__v4Rank(), stats: JSON.parse(localStorage.getItem('hb_stats')!), cls: localStorage.getItem('hb_class') }));
+    const want = { pts: had, rank, cls: expect.stringContaining('WILL'), stats: JSON.parse(KEPT) };
+    expect(await read()).toMatchObject(want);
+    await page.reload(); await page.waitForFunction(() => !!(window as any).__v4); await page.waitForTimeout(900);
+    expect(await read()).toMatchObject(want);
+  });
   test('the letter says it, and is read once', async ({ page }) => {
     await boot(page, { ...NOBONUS, ...PAST }, { letter: true });
     const l = page.locator('#v4-letter');
