@@ -42,9 +42,9 @@ test.describe('W1361 — set bonuses', () => {
     expect(await ids(page, 'sovereign_regalia', '.is-worn')).toEqual(['nightfall_blade', 'mantle_of_the_sovereign', 'greaves_of_the_umbral_throne']);
     expect(await ids(page, 'sovereign_regalia')).toHaveLength(4);
     expect(await ids(page, 'dreaming_court', '.is-worn')).toEqual(['shroud_of_the_dreaming_court']);
-    await expect(panel(page, 'wakeful_vigil').locator('.set-line')).toHaveText(/^Any 4\+6 VIT · \+5 FOCUS · \+4 WILL$/);
+    await expect(panel(page, 'wakeful_vigil').locator('.set-line')).toHaveText('Any 4+6 MAGIC · +9 RANGED');   // 4.0
     await expect(panel(page, 'sovereign_regalia').locator('.set-line .pc')).toHaveText('Any 3');
-    await expect(panel(page, 'dreaming_court').locator('.set-line')).toHaveText(/^Any 2\+3 INT · \+2 VIT1 more$/);
+    await expect(panel(page, 'dreaming_court').locator('.set-line')).toHaveText('Any 2+5 MAGIC1 more');   // 4.0
   });
 
   test('the relics listed are exactly the relics the bonus counts, and the rest of a long set unfolds', async ({ page }) => {

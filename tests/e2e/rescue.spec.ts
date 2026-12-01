@@ -49,7 +49,7 @@ test.describe('W1177 · a way out when the app cannot start', () => {
     expect(href).toMatch(/^mailto:[^?]+@[^?]+\?subject=Awakened%3A%20a%20problem&body=/);
     const mail = decodeURIComponent(href);
     expect(mail).toContain('What happened:');
-    expect(mail).toMatch(/App: 3\.\d+\.\d+-w\d+/);
+    expect(mail).toMatch(/App: \d+\.\d+\.\d+-w\d+/);
     expect(mail).toContain('Hunter: ');
   });
 });

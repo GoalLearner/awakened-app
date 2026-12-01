@@ -7679,7 +7679,7 @@
       const all = loadBosses();
       for (const k in all) { if (all[k] && (all[k].kill_count | 0) > 0) return false; }
       try { if (_coopKillTotal() > 0) return false; } catch (_) {}
-      if (!HABITS_ON) return !_newHunterQuiet();            // 4.0 — from the second day
+      if (!HABITS_ON) return _playedBefore();               // 4.0
       return _reviewDaysActive() >= 1;                      // first vow sealed — same floor as the W850 guide
     } catch (_) { return false; }
   }
@@ -38921,6 +38921,12 @@
     });
     return s;
   }
+  // Not a hunter's first day: they joined before today, or already have a day to their name.
+  function _playedBefore() {
+    let joined = '';
+    try { joined = localStorage.getItem('hb_onboarding_first_xp_date') || ''; } catch (_) {}
+    return (!!joined && joined < getDeviceLocalDate()) || _activeDayCount() > 0;
+  }
   // Every day the hunter really played: a win, or a habit sealed before 4.0.
   function _activeDayCount() {
     const set = new Set(Object.keys(_winDays()));
@@ -51660,7 +51666,7 @@
       return false;
     }
     if (!_firstHuntFreeAvailable()) return false;            // already at (or past) the gate
-    if (!HABITS_ON ? _newHunterQuiet() : _reviewDaysActive() < 1) return false;               // first vow not sealed yet — the copy leans on it
+    if (!HABITS_ON ? !_playedBefore() : _reviewDaysActive() < 1) return false;               // first vow not sealed yet — the copy leans on it
     if (HABITS_ON && (!Array.isArray(habits) || (typeof getActiveHabitCount === 'function' && getActiveHabitCount() === 0))) return false;
     try { if (typeof window.__funnelEmit === 'function') window.__funnelEmit('fg_guide_shown'); } catch (_) {}   // W883 (A2) — the DD-less activation path
     return _faRunCoachmark({
