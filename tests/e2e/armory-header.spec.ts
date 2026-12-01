@@ -51,7 +51,7 @@ test('no box, no pill, no line of copy; Gear Power still opens how it is calcula
   const look = await page.evaluate(() => { const h = getComputedStyle(document.querySelector('.armory-head')!), p = getComputedStyle(document.getElementById('armory-gp-pill')!); return [h.backgroundColor, h.borderBottomWidth, p.backgroundColor, p.borderTopWidth]; });
   expect(look).toEqual(['rgba(0, 0, 0, 0)', '0px', 'rgba(0, 0, 0, 0)', '0px']);
   await expect(page.locator('#armory-gear-power')).not.toHaveText('0');
-  await expect(page.locator('.armory-head')).not.toContainText('Shape your hunter build');
+  for (const words of ['Shape your hunter build', 'Aggregated from gear', 'discipline you have earned']) await expect(page.locator('#equipment-modal')).not.toContainText(words, { ignoreCase: true });   // W1368 took the last two
   await expect(page.locator('.armory-head p')).toHaveCount(0);
   await page.locator('#armory-gp-pill').click();
   await expect(page.locator('.gp-info-rows')).toBeVisible();

@@ -18321,17 +18321,6 @@ body.reveal-locked { overflow: hidden; }
 .hbs-row--power { padding-bottom: 6px; border-bottom: 1px solid var(--border); }
 .hbs-row--hint  { padding-top: 4px; }
 
-.equipment-modal-footer {
-  text-align: center;
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 0.62rem;
-  letter-spacing: 0.08em;
-  color: var(--text-tertiary);
-  text-transform: uppercase;
-  margin: 8px auto 0;
-  max-width: 440px;
-}
-
 /* ═══════════════════════════════════════════════════════════════
    BUILD PICKER / "Select Relic" — compact MOBA-style item picker
    (v3 Phase 1d follow-up).
