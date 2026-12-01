@@ -3619,6 +3619,7 @@ test.describe('AC · Onboarding v4 (W936 → W1050)', () => {
 // AD. W937 — replaying the awakening changes nothing
 // ─────────────────────────────────────────────────────────────────────────
 test.describe('AD · Replay the awakening (W937)', () => {
+  test.use(habitsOn);   // 4.0 — the habit code, switched on
   // The keys a real first run WOULD write.
   const WATCHED = [
     'hb_healthkit_prompted', 'hb_hk_answered_v1', 'hb_hk_first_read_v1',
@@ -4288,6 +4289,7 @@ test.describe('AF · Sign in v2 (W939)', () => {
 // AG. W940 — One moment, one message: a hunter's first day is quiet
 // ─────────────────────────────────────────────────────────────────────────
 test.describe('AG · One moment, one message (W940)', () => {
+  test.use(habitsOn);   // 4.0 — the habit code, switched on
   /** A hunter with one hand-tapped vow, 25 points (onboarding's grant) and no first completion yet. */
   async function hunter(page: Page, onboardedDaysAgo: number) {
     await freshApp(page);
@@ -4393,6 +4395,7 @@ test.describe('AG · One moment, one message (W940)', () => {
 // AH. W941 — One rank-up screen; the day-one grants are small
 // ─────────────────────────────────────────────────────────────────────────
 test.describe('AH · One rank-up screen (W941)', () => {
+  test.use(habitsOn);   // 4.0 — the habit code, switched on
   /**
    * An established hunter (10 days in, past First Mark unless asked) sitting
    * just under a rank line, with one plain-tap vow. IAP is stubbed LIVE so the
@@ -5491,6 +5494,7 @@ test.describe('AN · Perfect Day only (W948)', () => {
 // AO. W950 — the stage: one blocking surface at a time
 // ─────────────────────────────────────────────────────────────────────────
 test.describe('AO · One surface at a time (W950)', () => {
+  test.use(habitsOn);   // 4.0 — the habit code, switched on
   async function quietHunter(page: Page, extra?: Record<string, string>) {
     await freshApp(page);
     await page.addInitScript((extra: Record<string, string>) => {
@@ -5594,6 +5598,7 @@ test.describe('AO · One surface at a time (W950)', () => {
 // AP. W951 — the hunt row leads the Habits tab
 // ─────────────────────────────────────────────────────────────────────────
 test.describe('AP · The hunt row (W951)', () => {
+  test.use(habitsOn);   // 4.0 — the habit code, switched on
   const HOUR = 3600_000;
   async function hunter(page: Page, bosses: Record<string, unknown>, extra?: Record<string, string>) {
     await freshApp(page);
@@ -5897,7 +5902,7 @@ test.describe('AQ · The Wolf\u2019s trail (W952)', () => {
     await page.waitForTimeout(4500);
     expect(await engagedWolf(page)).toBe(false);
     expect(await page.evaluate(() => (window as any).__wolfTrail().active)).toBe(false);
-    await expect(page.locator('#hunt-row')).toHaveClass(/hunt-row--idle/);
+    await expect(page.locator('#hunt-row')).toHaveCount(0);   // 4.0 — no idle line above a board of every hunt
   });
 });
 
@@ -6011,6 +6016,7 @@ test.describe('AR \u00b7 A second hunt, one tap away (W953)', () => {
 // AS. W954 — a new hunter sees the hunt on day one
 // ────────────────────────────────────────────────────────────────────────
 test.describe('AS · Day one shows the hunt (W954)', () => {
+  test.use(habitsOn);   // 4.0 — the habit code, switched on
   /** A hunter on their very first day: onboarded, nothing sealed yet. */
   async function dayOne(page: Page, extra?: Record<string, string>) {
     await freshApp(page);
@@ -9434,7 +9440,7 @@ test.describe('BH · Hunt results (W980)', () => {
     expect(v.kill.toUpperCase()).toBe('FIRST KILL');
     expect(v.rows[0]).toMatch(/Walk 6,000\+ steps in a single day ?8,214 steps/);
     expect(v.souls).toMatch(/\+120/);
-    expect(v.relic).toMatch(/Souls only this time/);
+    expect(v.relic).toMatch(/None this time/);   // 4.0 — XP and souls now
     expect(v.buttons).toBe(0);
     await tap(page);   // leave
     await expect.poll(() => view(page).then((x) => x.shown), { timeout: 3_000 }).toBe(false);
@@ -10438,7 +10444,7 @@ test.describe('CB · The ready hunt (W1034 · W1039)', () => {
     await expect(sheet(page).locator('.rh-name')).toHaveText('The Steel Wolf', { timeout: 8000 });
     await expect(sheet(page).locator('.rh-call')).toHaveText(/not enough souls/i);
     await expect(sheet(page).locator('.rh-call')).toBeDisabled();
-    await expect(sheet(page).locator('.rh-quiet')).toHaveText('Costs 25 · you have 20. Seal vows to earn souls.');
+    await expect(sheet(page).locator('.rh-quiet')).toHaveText('Costs 25 · you have 20.');
     await expect(sheet(page).locator('.rh-call')).toBeInViewport({ ratio: 1 });   // the sheet has slid up (a forced click does not wait for it)
     await sheet(page).locator('.rh-call').click({ force: true });
     await page.waitForTimeout(900);
@@ -10461,7 +10467,7 @@ test.describe('CB · The ready hunt (W1034 · W1039)', () => {
     const anvil = await boss(page, 'the_unbroken_anvil');
     expect([(await boss(page, 'the_steel_wolf')).kill_count, (await boss(page, 'the_carouser')).kill_count, anvil.kill_count, !!anvil.engaged]).toEqual([1, 1, 1, false]);
     const s = await souls(page);
-    expect([s.totalSpent, s.balance]).toEqual([50, 80]);
+    expect([s.totalSpent, s.balance]).toEqual([50, 81]);   // 4.0 — the first win raised Wealth to 2, and the next paid 1% more
     expect(await offers(page)).toEqual(['the_unbroken_anvil']);        // still his, when he can pay
   });
 
@@ -10522,7 +10528,7 @@ test.describe('CB · The ready hunt (W1034 · W1039)', () => {
       await page.waitForTimeout(350);
     }
     expect(shown).toEqual([
-      'The Marathon Wraith|A sealed relic', 'The Insomniac|Drowsy Signet', 'The Glass Strider|Glassstep Band', 'The Iron Warden|Souls only this time',
+      'The Marathon Wraith|A sealed relic', 'The Insomniac|Drowsy Signet', 'The Glass Strider|Glassstep Band', 'The Iron Warden|None this time',
     ]);
     // then the single-boss sheet
     await expect(sheet(page).locator('.rh-name')).toHaveText('The Steel Wolf', { timeout: 6000 });

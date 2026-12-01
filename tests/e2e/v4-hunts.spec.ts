@@ -93,6 +93,52 @@ test.describe('a win pays', () => {
   });
 });
 
+test.describe('what a win raises', () => {
+  test('a new rank, on its own screen, with the days played', async ({ page }) => {
+    await boot(page, { ...NOBONUS, hb_points: '95', hb_win_days: JSON.stringify({ [key(1)]: 1, [key(2)]: 1 }) });
+    await win(page, 'daily', 'the_steel_wolf', 'E');
+    await expect(page.locator('#rankup-screen')).toBeVisible({ timeout: 8000 });
+    await expect(page.locator('#rankup-screen')).toContainText('D');
+    expect(await page.evaluate(() => Number(localStorage.getItem('hb_points')))).toBe(110);
+  });
+  test('a level, under the name of its style', async ({ page }) => {
+    await boot(page, { ...NOBONUS, hb_points: '40000', hb_class: 'STR', hb_stats: JSON.stringify({ STR: { pts: 95 }, VIT: { pts: 0 }, INT: { pts: 0 }, FOCUS: { pts: 0 }, WILL: { pts: 0 }, WLT: { pts: 0 } }) });
+    await page.evaluate(() => (window as any).__v4.train('melee'));
+    await win(page, 'daily', 'the_worldspine', 'S');
+    await expect.poll(() => page.evaluate(() => document.body.innerText), { timeout: 8000 }).toMatch(/MELEE/);
+  });
+  test('the first style to level 5 awakens its class, and a class never moves', async ({ page }) => {
+    await boot(page, { ...NOBONUS, hb_points: '40000', hb_class: 'CIVILIAN', hb_stats: JSON.stringify({ STR: { pts: 0 }, VIT: { pts: 0 }, INT: { pts: 0 }, FOCUS: { pts: 90 }, WILL: { pts: 90 }, WLT: { pts: 0 } }) });
+    await page.evaluate(() => (window as any).__v4.train('ranged'));
+    await win(page, 'daily', 'the_worldspine', 'S');
+    await page.evaluate(() => (window as any).__v4.settle());
+    await expect.poll(() => page.evaluate(() => localStorage.getItem('hb_class')), { timeout: 8000 }).toContain('VIT');   // the Ranger
+    await page.evaluate(() => (window as any).__v4.train('melee'));
+    for (let i = 0; i < 8; i++) await win(page, 'raid', 'the_grinning_god', 'S');
+    await page.evaluate(() => (window as any).__v4.settle());
+    expect(await page.evaluate(() => localStorage.getItem('hb_class'))).toContain('VIT');
+  });
+});
+
+test.describe('new hunters', () => {
+  test('the last choice is what to train; what it picks is kept, and nothing is owed', async ({ page }) => {
+    await page.goto('/');
+    await page.waitForFunction(() => !!(window as any).__ob);
+    await page.evaluate(() => (window as any).__ob.go('vow'));
+    await expect(page.locator('[data-cn-train]')).toHaveCount(3);
+    await expect(page.locator('#cn-enter')).toBeDisabled();
+    await page.locator('[data-cn-train="magic"]').dispatchEvent('click');
+    await page.locator('#cn-enter').dispatchEvent('click');
+    await expect(page.locator('.ob4-src-skip')).toBeVisible({ timeout: 8000 });
+    await page.locator('.ob4-src-skip').dispatchEvent('click');
+    await page.waitForTimeout(6000);
+    await page.evaluate(() => { const b = document.getElementById('notif-explain-enable'); if (b) b.click(); });
+    await expect.poll(() => page.evaluate(() => localStorage.getItem('hb_v4')), { timeout: 12_000 }).toContain('"fresh":1');
+    expect(await page.evaluate(() => [localStorage.getItem('hb_training'), localStorage.getItem('hb_habits')])).toEqual(['magic', '[]']);
+    await expect(page.locator('#v4-letter')).toHaveCount(0);
+  });
+});
+
 test.describe('the switch, once, for a hunter who was here before 4.0', () => {
   // what a phone that played 3.0 holds: the paid day of each solo win, and the co-op history
   const PAST = {
