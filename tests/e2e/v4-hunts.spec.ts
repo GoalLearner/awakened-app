@@ -6,6 +6,8 @@
  */
 import { test, expect, Page } from '@playwright/test';
 
+test.use({ storageState: { cookies: [], origins: [] } });   // the switch and the letter are what is tested here
+
 const key = (n: number) => { const d = new Date(); d.setDate(d.getDate() - n); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
 const beaten = (n: number, hoursAgo: number) => ({ kill_count: n, streak: 0, engaged: false, last_defeated_at: new Date(Date.now() - hoursAgo * 3600e3).toISOString() });
 

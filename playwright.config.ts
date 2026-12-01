@@ -33,6 +33,9 @@ export default defineConfig({
 
   use: {
     baseURL: 'http://localhost:' + PORT,
+    // 4.0 — a hunter from before it is met by a letter over the whole screen, once. Every test starts with it read and the
+    // switch done; v4-hunts.spec.ts, which tests them, starts clean.
+    storageState: { cookies: [], origins: [{ origin: 'http://localhost:' + PORT, localStorage: [{ name: 'hb_v4', value: '{"at":1,"fresh":1}' }, { name: 'hb_v4_letter', value: '1' }] }] },
     serviceWorkers: 'block',         // W492 — app registers sw.js; block it so cached assets can't interfere with reloads
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
