@@ -51950,7 +51950,7 @@
     'The climb is not granted. It is recorded.',
     'A rank is not given. It is witnessed.',
     'What you repeated, you became.',
-    'The vow became record.',
+    HABITS_ON ? 'The vow became record.' : 'The hunt became record.',
     'The threshold remains. So do you.',
   ];
 
