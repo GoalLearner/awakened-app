@@ -36,7 +36,7 @@ async function boot(page: Page, extra: Record<string, string> = {}, opts: { lett
 }
 const ls = (page: Page, k: string) => page.evaluate((x) => { try { return JSON.parse(localStorage.getItem(x)!); } catch (_) { return localStorage.getItem(x); } }, k);
 const pts = (page: Page) => page.evaluate(() => { (window as any).__v4.settle(); return Number(localStorage.getItem('hb_points')); });
-const win = (page: Page, kind: string, id: string, rank: string, day = '') => page.evaluate((a) => (window as any).__v4.payWin(...a), [kind, id, rank, day] as any);
+const win = (page: Page, kind: string, id: string, rank: string, day = '', share: number | null = kind === 'raid' ? 1 / 6 : null) => page.evaluate((a) => (window as any).__v4.payWin(...a), [kind, id, rank, day, share] as any);   // a raid: an equal sixth of 1,800
 const statPts = async (page: Page) => { const s = await ls(page, 'hb_stats'); return Object.fromEntries(['STR', 'VIT', 'INT', 'FOCUS', 'WILL', 'WLT'].map((k) => [k, (s[k] && s[k].pts) || 0])); };
 // the marks a new stat level and a first class add are not what is tested here
 const NOBONUS = { hb_stat_bonuses: JSON.stringify(['STR', 'VIT', 'INT', 'FOCUS', 'WILL', 'WLT'].flatMap((s) => [5, 10, 15, 20].map((l) => s + '_' + l))) };
