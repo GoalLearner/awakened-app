@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.0';   // 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.0-w1401';   // 4.0
+  const APP_BUILD_TAG = '4.0.0-w1402';   // 4.0
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -38689,7 +38689,7 @@
   // celebrations keep the RAW value, so effort is fully recorded and only RANK
   // advances at a paced daily rate. NOT the rejected rank soft-cap — a per-day
   // VOLUME guardrail, not a curve change. Tunable knobs:
-  const DAILY_XP_SOFT_CAP_KNEE = HABITS_ON ? 750 : AwakenedEconomy.WIN_XP_DAY_KNEE;   // full credit up to this many raw XP/day (4.0: 150, of wins)
+  const DAILY_XP_SOFT_CAP_KNEE = 750;   // full credit up to this many raw XP/day (4.0's wins have their own steps: AwakenedEconomy.pacedWinXp)
   const DAILY_XP_OVER_CAP_RATE = 0.5;   // fraction credited beyond the knee
 
   // Credit `raw` rank XP through the daily soft-cap and advance the persisted day
@@ -38705,6 +38705,7 @@
     dayXpLedger.raw = before + raw;
     try { localStorage.setItem('hb_day_xp_ledger', JSON.stringify(dayXpLedger)); } catch (e) { _logSwallow('creditDailyXP:ledgerPersist', e); }   // W491 — silent failure resets the daily soft-cap (W461 bug class)
     // W471 — paced soft-cap math extracted to lib/economy.js (tested); state stays here.
+    if (!HABITS_ON) return AwakenedEconomy.pacedWinXp(raw, before);
     return AwakenedEconomy.pacedDailyXp(raw, before, DAILY_XP_SOFT_CAP_KNEE, DAILY_XP_OVER_CAP_RATE);
   }
 
@@ -39132,7 +39133,7 @@
       rows.forEach(function (r) {
         const raw = AwakenedEconomy.winXp(r.rank, getRank(totalPoints).id, r.kind);
         let xp = raw;
-        if (AwakenedEconomy.winXpCapped(r.kind)) { xp = AwakenedEconomy.pacedDailyXp(raw, spent[r.day] || 0, DAILY_XP_SOFT_CAP_KNEE, DAILY_XP_OVER_CAP_RATE); spent[r.day] = (spent[r.day] || 0) + raw; }
+        if (AwakenedEconomy.winXpCapped(r.kind)) { xp = AwakenedEconomy.pacedWinXp(raw, spent[r.day] || 0); spent[r.day] = (spent[r.day] || 0) + raw; }
         totalPoints += xp; _trainFromWin(xp, 'balanced'); if (r.winDay) _winDayAdd(r.winDay);
         rec.wins++; rec.xp += xp;
       });
@@ -50999,7 +51000,7 @@
       body: 'Every boss asks for something real: steps, flights, calories, a workout, a night of sleep. Reach its number and it is beaten. Some take a day, some two or three, some a whole week.',
       tip:  'Your Hunts tab shows how far you are from each one.' },
     { id: 'rank', glyph: 'rank', title: 'RANK · XP',
-      body: 'A win pays experience by the boss’s rank: 15 at E, 20 at D, 30 at C, 45 at B, 60 at A, 75 at S. A boss below your rank pays less: half one rank down, a quarter two down, a tenth after that. Weekly bosses pay three times. Past 150 in a day, wins pay half. Each rank is cut into three divisions, and opens the next gate.',
+      body: 'A win pays experience by the boss’s rank: 20 at E and D, 30 at C, 45 at B, 60 at A, 75 at S. A boss below your rank pays less: half one rank down, a quarter two down, a tenth after that. Weekly bosses pay three times. The Grinning God pays 300. Past 120 in a day wins pay half, and past 200 a tenth; weeklies and the raid always pay in full. Each rank is cut into three divisions, and opens the next gate.',
       tip:  'Hunt at your own rank.' },
     { id: 'compound', glyph: 'stats', title: 'TRAINING',
       body: 'You choose what a win trains: Strength, Defense, Speed, or all three evenly. Half of its XP goes there. At level 5 a stat awakens your class, and level 20 is the top. Your souls bonus grows with every win, whatever you train.',

@@ -42,15 +42,23 @@ const statPts = async (page: Page) => { const s = await ls(page, 'hb_stats'); re
 const NOBONUS = { hb_stat_bonuses: JSON.stringify(['STR', 'VIT', 'INT', 'FOCUS', 'WILL', 'WLT'].flatMap((s) => [5, 10, 15, 20].map((l) => s + '_' + l))) };
 
 test.describe('a win pays', () => {
-  test('by the boss\'s rank, and the day after 150 pays half', async ({ page }) => {
+  test('by the boss\'s rank, and a long day pays less and less', async ({ page }) => {
     await boot(page, { ...NOBONUS, hb_points: '40000' });
     expect(await win(page, 'daily', 'the_worldspine', 'S')).toBe(75);
-    expect(await win(page, 'daily', 'the_calorie_colossus', 'S')).toBe(75);
-    expect(await win(page, 'daily', 'erebus_the_shadow_sovereign', 'S')).toBe(38);   // past 150
+    expect(await win(page, 'daily', 'the_calorie_colossus', 'S')).toBe(60);           // past 120: half
+    expect(await win(page, 'daily', 'erebus_the_shadow_sovereign', 'S')).toBe(28);   // past 200: a tenth
     expect(await win(page, 'weekly', 'the_seventh_night', 'S')).toBe(225);           // weekly: three times, and no day's cap
-    expect(await win(page, 'raid', 'the_grinning_god', 'S')).toBe(150);
+    expect(await win(page, 'raid', 'the_grinning_god', 'S')).toBe(300);
     expect(await win(page, 'worldgate', 'worldgate', '')).toBe(50);
-    expect(await pts(page)).toBe(40000 + 75 + 75 + 38 + 225 + 150 + 50);
+    expect(await pts(page)).toBe(40000 + 75 + 60 + 28 + 225 + 300 + 50);
+  });
+  test('thirty wins in a day', async ({ page }) => {
+    await boot(page, { ...NOBONUS, hb_points: '1000' });   // C
+    let total = 0;
+    for (let i = 0; i < 30; i++) total += await win(page, 'coop', 'the_coursing_dread', 'C');
+    expect(total).toBe(120 + 41 + 69);                     // 4 in full, 3 that cross the half, 23 at a tenth
+    expect(await pts(page)).toBe(1000 + total);
+    expect((await ls(page, 'hb_win_days'))[key(0)]).toBe(30);
   });
   test('less for a boss the hunter has outgrown', async ({ page }) => {
     await boot(page, { ...NOBONUS, hb_points: '3000' });   // B
@@ -64,11 +72,15 @@ test.describe('a win pays', () => {
     const zero = { STR: 0, VIT: 0, INT: 0, FOCUS: 0, WILL: 0, WLT: 0 };
     expect(await statPts(page)).toEqual(zero);
     await page.evaluate(() => (window as any).__v4.train('defense'));
-    await win(page, 'raid', 'the_grinning_god', 'S');   // 150: 75 to Defense, 37.5 to Wealth
-    expect(await statPts(page)).toEqual({ ...zero, INT: 75, VIT: 75, WLT: 37 });
+    await win(page, 'raid', 'the_grinning_god', 'S');   // 300: 150 to Defense, 75 to Wealth
+    expect(await statPts(page)).toEqual({ ...zero, INT: 150, VIT: 150, WLT: 75 });
     await page.evaluate(() => (window as any).__v4.train('balanced'));
-    await win(page, 'raid', 'the_grinning_god', 'S');   // 25 to each, and the half point waits for its other half
-    expect(await statPts(page)).toEqual({ STR: 25, VIT: 100, INT: 100, FOCUS: 25, WILL: 25, WLT: 75 });
+    await win(page, 'raid', 'the_grinning_god', 'S');   // 50 to each
+    expect(await statPts(page)).toEqual({ STR: 50, VIT: 200, INT: 200, FOCUS: 50, WILL: 50, WLT: 150 });
+    await win(page, 'worldgate', 'worldgate', '');        // 50: 8.33 to each and 12.5 to Wealth; the parts of a point wait
+    expect(await statPts(page)).toEqual({ STR: 58, VIT: 208, INT: 208, FOCUS: 58, WILL: 58, WLT: 162 });
+    await win(page, 'worldgate', 'worldgate', '');
+    expect(await statPts(page)).toEqual({ STR: 66, VIT: 216, INT: 216, FOCUS: 66, WILL: 66, WLT: 175 });
     expect(await page.evaluate(() => (window as any).__v4.train('nonsense'))).toBe(false);
   });
   test('a real hunt pays once: the Wolf, from the steps to the strike', async ({ page }) => {
@@ -85,10 +97,10 @@ test.describe('a win pays', () => {
     await page.locator('[data-hb-boss="the_steel_wolf"]').dispatchEvent('click');
     await page.waitForTimeout(400);
     await page.evaluate(() => { const b = document.querySelector('#rh-sheet [data-rh-strike], #rh-sheet .rh-strike') as HTMLElement | null; if (b) b.click(); });
-    await expect.poll(async () => (await pts(page)) - before, { timeout: 12_000 }).toBe(15);
+    await expect.poll(async () => (await pts(page)) - before, { timeout: 12_000 }).toBe(20);
     await page.evaluate(() => (window as any).__readyHunt.scan());
     await page.waitForTimeout(1500);
-    expect((await pts(page)) - before).toBe(15);
+    expect((await pts(page)) - before).toBe(20);
     expect((await ls(page, 'hb_win_days'))[key(0)]).toBe(1);
   });
 });
@@ -99,7 +111,7 @@ test.describe('what a win raises', () => {
     await win(page, 'daily', 'the_steel_wolf', 'E');
     await expect(page.locator('#rankup-screen')).toBeVisible({ timeout: 8000 });
     await expect(page.locator('#rankup-screen')).toContainText('D');
-    expect(await page.evaluate(() => Number(localStorage.getItem('hb_points')))).toBe(110);
+    expect(await page.evaluate(() => Number(localStorage.getItem('hb_points')))).toBe(115);
   });
   test('a level, under the name of its style', async ({ page }) => {
     await boot(page, { ...NOBONUS, hb_points: '40000', hb_class: 'STR', hb_stats: JSON.stringify({ STR: { pts: 95 }, VIT: { pts: 0 }, INT: { pts: 0 }, FOCUS: { pts: 0 }, WILL: { pts: 0 }, WLT: { pts: 0 } }) });
@@ -147,7 +159,7 @@ test.describe('the switch, once, for a hunter who was here before 4.0', () => {
   };
   test('the last 14 days of wins are paid once, and never again', async ({ page }) => {
     await boot(page, { ...NOBONUS, ...PAST });
-    expect(await ls(page, 'hb_v4')).toMatchObject({ wins: 3, xp: 50 });   // 15 (the duo, E) + 20 (D) + 15
+    expect(await ls(page, 'hb_v4')).toMatchObject({ wins: 3, xp: 60 });   // 20 (the duo, E) + 20 (D) + 20
     const p = await pts(page);
     expect(p).toBe(50);
     await page.reload(); await page.waitForFunction(() => !!(window as any).__v4); await page.waitForTimeout(1500);
@@ -159,7 +171,7 @@ test.describe('the switch, once, for a hunter who was here before 4.0', () => {
     const l = page.locator('#v4-letter');
     await expect(l).toBeVisible({ timeout: 8000 });
     await expect(l).toContainText('You keep everything.');
-    await expect(l).toContainText('3 wins, 50 XP');
+    await expect(l).toContainText('3 wins, 60 XP');
     await l.locator('[data-train="speed"]').click();
     await l.locator('.v4l-go').click();
     await expect(l).toHaveCount(0);
@@ -194,8 +206,8 @@ test.describe('the switch, where it could go wrong', () => {
   test('today\'s caught-up wins use today\'s cap, and the habits\' XP of that day does not', async ({ page }) => {
     const paid = Object.fromEntries(['the_steel_wolf', 'the_insomniac', 'the_carouser', 'the_sweat_imp'].map((b) => ['hb_kill_reward_' + b + '_' + key(0), '1']));
     await boot(page, { ...NOBONUS, ...paid, hb_points: '0', hb_day_xp_ledger: JSON.stringify({ date: key(0), raw: 700 }) });
-    expect(await ls(page, 'hb_v4')).toMatchObject({ wins: 4, xp: 60 });
-    expect((await ls(page, 'hb_day_xp_ledger')).raw).toBe(60);
+    expect(await ls(page, 'hb_v4')).toMatchObject({ wins: 4, xp: 80 });
+    expect((await ls(page, 'hb_day_xp_ledger')).raw).toBe(80);
   });
   test('an onboarding cut short is not a hunter from before', async ({ page }) => {
     await boot(page, { ...NOBONUS, hb_completions: '{}', hb_habits: '[]', hb_points: '15' }, { letter: true });
