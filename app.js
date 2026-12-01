@@ -618,6 +618,16 @@
   // tests keep the old code working; it is not an hb_ key, so it never reaches a hunter's save.
   const HABITS_ON = (function () { try { return localStorage.getItem('aw_habits_on') === '1'; } catch (_) { return false; } })();
   if (!HABITS_ON) { try { document.documentElement.classList.add('v4'); } catch (_) {} }
+  // 4.0 — a relic's six numbers as the hunter reads them: Melee, Magic, Ranged, Wealth. What a relic does in a fight is
+  // still its six (nothing about combat moved); only what is written on it.
+  const GEAR_KEYS = HABITS_ON ? ['str', 'vit', 'int', 'focus', 'will', 'wlt'] : ['str', 'int', 'focus', 'wlt'];
+  const GEAR_LABEL = HABITS_ON ? { str: 'STR', vit: 'VIT', int: 'INT', focus: 'FOCUS', will: 'WILL', wlt: 'WLT' } : { str: 'MELEE', int: 'MAGIC', focus: 'RANGED', wlt: 'WEALTH' };
+  function gearShown(b) {
+    if (HABITS_ON) return b || {};
+    const n = function (k) { return Number(b && b[k]) || 0; };
+    return { str: n('str'), int: n('int') + n('vit'), focus: n('focus') + n('will'), wlt: n('wlt') };
+  }
+  function gearText(b, sep) { const g = gearShown(b); return GEAR_KEYS.filter(function (k) { return g[k] > 0; }).map(function (k) { return '+' + g[k] + ' ' + GEAR_LABEL[k]; }).join(sep || ' · '); }
   const SHARE_LINE = HABITS_ON ? 'Turn your habits into an RPG.' : 'Turn your steps and sleep into an RPG.';   // 4.0
   const HEALTH_SEALS_HABITS = false;   // W970 — see isAutoVerifyDisabled
   const HEALTHKIT_WALK_DEFAULT_THRESHOLD = 8000;
@@ -5957,6 +5967,10 @@
       ],
     },
   };
+  if (!HABITS_ON) {   // 4.0 — sets and the lines that named the six stats read in the three
+    Object.keys(SET_BONUSES).forEach(function (k) { (SET_BONUSES[k].tiers || []).forEach(function (t) { t.label = gearText(t.bonus); }); });
+    Object.keys(CARDS).forEach(function (k) { const c = CARDS[k]; if (c && typeof c.flavor === 'string') c.flavor = c.flavor.replace(/\s*Best in slot for [^.]*\./g, ''); });
+  }
   // Counts equipped pieces per set over the LIVE Hunter Build, resolves the
   // single highest qualifying tier per set, and sums those tier bonuses.
   // Returns { totals, active } — `active` drives the UI (set name, n equipped,
@@ -18217,7 +18231,7 @@
     const bodyHtml =
       '<div class="pwr-bd">' +
         '<div class="pwr-bd-row"><span class="pwr-bd-n">' + n(statsDisp) + '</span>' +
-          '<span class="pwr-bd-l"><b>Stats</b> · from vows</span></div>' +
+          '<span class="pwr-bd-l"><b>Stats</b>' + (HABITS_ON ? ' · from vows' : '') + '</span></div>' +
         '<div class="pwr-bd-row"><span class="pwr-bd-n">' + n(relicsDisp) + '</span>' +
           '<span class="pwr-bd-l"><b>Relics</b> · gear</span></div>' +
       '</div>';
@@ -18511,8 +18525,8 @@
       const id = s[i]; return (id && typeof CARDS !== 'undefined') ? CARDS[id] : null; } catch (_) { return null; }
   }
   function _ldtBonuses(card) {
-    const b = (card && card.bonuses) || {};
-    return Object.keys(b).filter((k) => (b[k] || 0) !== 0).map((k) => [k.toUpperCase(), b[k]]).sort((a, c) => c[1] - a[1]);
+    const b = gearShown((card && card.bonuses) || {});
+    return Object.keys(b).filter((k) => (b[k] || 0) !== 0).map((k) => [GEAR_LABEL[k] || k.toUpperCase(), b[k]]).sort((a, c) => c[1] - a[1]);
   }
   // ── W1058 · THE MATCHUP (ClaudeDesign handoff 31, "The Matchup — Boosts") ─────────
   // Owner 2026-10-15: "make sure the shadows get shown on this stats page for the boosts",
@@ -18731,7 +18745,7 @@
         cur += add;
         return bl(s.id, boostName(s.id), '+' + add);
       }).join('');
-      const lines = lv.map(function (p) { return bl('', p[0] + ' level', p[1]); }).join('') +
+      const lines = (HABITS_ON ? lv : [[r.style, lv.reduce(function (s, p) { return s + p[1]; }, 0)]]).map(function (p) { return bl('', p[0] + ' level', p[1]); }).join('') +
         (relics ? bl('', 'Relics', '+' + relics) : '') + boosts + bl('sum', r.key, yv);
       return '<div class="mx-row' + (lead ? ' lead' : '') + '" data-ar="mxrow">' +
         '<div class="mx-row-h"><span class="y">' + yv + '</span>' +
@@ -18761,9 +18775,10 @@
     }
     let totals = {}; try { totals = (_aggregateBuildBonuses() || {}).totals || {}; } catch (_) {}
     if (_ascTestBuild) totals = _ascTestBuild.gear;   // W1061
-    const keys = ['str', 'vit', 'int', 'focus', 'will'].filter(function (k) { return Math.round(Number(totals[k]) || 0) > 0; });
+    totals = gearShown(totals);
+    const keys = GEAR_KEYS.filter(function (k) { return k !== 'wlt' && Math.round(Number(totals[k]) || 0) > 0; });
     const sum = keys.reduce(function (a, k) { return a + Math.round(Number(totals[k])); }, 0);
-    const tot = keys.map(function (k) { return '<span>+' + Math.round(Number(totals[k])) + ' ' + k.toUpperCase() + '</span>'; }).join('');
+    const tot = keys.map(function (k) { return '<span>+' + Math.round(Number(totals[k])) + ' ' + GEAR_LABEL[k] + '</span>'; }).join('');
     return '<div class="mx-ldt"><div class="mx-ldt-h" data-ar="mxldt" role="button" tabindex="0"><span>YOUR LOADOUT</span>' +
         '<span class="r">' + (n ? n + (n === 1 ? ' RELIC' : ' RELICS') + ' · +' + sum : 'NO RELICS') + MX_CHEV + '</span></div>' +
       '<div class="mx-ldt-b"><div class="mx-grid">' + cells + '</div><div class="mx-detail" id="mx-detail"></div>' +
@@ -25525,7 +25540,7 @@
     const body =
       'A weighted measure of your build’s fighting strength — the very stats your hunter carries into the Ascent and PvP.' +
       '<div class="gp-info-formula">Each relic’s stats count by combat role:<br>' +
-        '<b>STR</b> ×2.3 · <b>INT·VIT</b> ×1.15 · <b>FOCUS·WILL</b> ×1.15</div>' +
+        (HABITS_ON ? '<b>STR</b> ×2.3 · <b>INT·VIT</b> ×1.15 · <b>FOCUS·WILL</b> ×1.15' : '<b>Melee</b> ×2.3 · <b>Magic</b> ×1.15 · <b>Ranged</b> ×1.15') + '</div>' +
       list +
       '<div class="gp-info-foot">Upgrading relics and completing sets raises it.</div>';
     showNoticeCard({ icon: '⚔️', amount: String(bd.total), title: 'How Gear Power works', bodyHtml: body, cta: 'Tap to close' });
@@ -25557,8 +25572,8 @@
     const cur = curId ? (CARDS[curId] || null) : null;
     const newPower = _equippedRelicPower(card.id, card);
     const curPower = cur ? _equippedRelicPower(curId, cur) : 0;
-    const nb = _relicEffectiveBonuses(card.id, card); const cb = cur ? _relicEffectiveBonuses(curId, cur) : {};
-    const stats = _RCMP_STATS.map(function (k) { const c = cb[k] | 0, n = nb[k] | 0; return { k: k, label: k.toUpperCase(), cur: c, nu: n, d: n - c }; });
+    const nb = gearShown(_relicEffectiveBonuses(card.id, card)); const cb = gearShown(cur ? _relicEffectiveBonuses(curId, cur) : {});
+    const stats = GEAR_KEYS.map(function (k) { const c = cb[k] | 0, n = nb[k] | 0; return { k: k, label: GEAR_LABEL[k], cur: c, nu: n, d: n - c }; });
     const delta = newPower - curPower;
     const state = (curId === card.id) ? 'equipped' : !cur ? 'empty' : delta > 0 ? 'up' : delta < 0 ? 'down' : 'even';
     return { state: state, id: card.id, name: card.name || '', slotKey: slotKey, slotIndex: slotIndex, slotLabel: slotLabel, curId: curId, cur: cur, newPower: newPower, curPower: curPower, delta: delta, stats: stats };
@@ -25971,9 +25986,8 @@
   }
   // "+1 STR +2 VIT" — what going from level `from` to level `to` adds.
   function relicUpgradeGainText(card, from, to) {
-    const a = relicUpgradeGain(card, from), b = relicUpgradeGain(card, to);
-    const L = { str: 'STR', vit: 'VIT', int: 'INT', focus: 'FOCUS', will: 'WILL' };
-    return Object.keys(L).filter(function (k) { return b[k] - a[k] > 0; }).map(function (k) { return '+' + (b[k] - a[k]) + ' ' + L[k]; }).join(' ');
+    const a = gearShown(relicUpgradeGain(card, from)), b = gearShown(relicUpgradeGain(card, to));
+    return GEAR_KEYS.filter(function (k) { return (b[k] || 0) - (a[k] || 0) > 0; }).map(function (k) { return '+' + (b[k] - a[k]) + ' ' + GEAR_LABEL[k]; }).join(' ');
   }
   try { window.__relicUpgradeGain = function (id, lvl) { return relicUpgradeGain(CARDS[id], lvl); }; } catch (_) {}
   // Souls to go from `fromLevel` → `fromLevel+1`. null when already at max or
@@ -27700,9 +27714,9 @@
     } catch (_) { return ''; }
   }
   function _megaStatBadges(card) {
-    const b = (card && card.bonuses) || {};
-    const order = ['str','vit','int','focus','will'];
-    const lbl = { str:'STR', vit:'VIT', int:'INT', focus:'FOCUS', will:'WILL' };
+    const b = gearShown((card && card.bonuses) || {});
+    const order = GEAR_KEYS.filter(function (k) { return k !== 'wlt'; });
+    const lbl = GEAR_LABEL;
     let out = '';
     order.forEach(function(k){ if (b[k]) out += '<span class="rc-stat">+' + b[k] + ' ' + lbl[k] + '</span>'; });
     return out;
@@ -30624,8 +30638,7 @@
   // Order matches CLAUDE.md canonical: STR, VIT, INT, FOCUS, WILL, WLT.
   function cardStatBadgesHtml(card) {
     if (!card || !card.bonuses) return '';
-    const order = ['str', 'vit', 'int', 'focus', 'will', 'wlt'];
-    const labels = { str: 'STR', vit: 'VIT', int: 'INT', focus: 'FOCUS', will: 'WILL', wlt: 'WLT' };
+    const bon = gearShown(card.bonuses), order = GEAR_KEYS, labels = GEAR_LABEL;   // 4.0
     const icons  = {
       str:   'assets/stat-icons/stat-str.png',
       vit:   'assets/stat-icons/stat-vit.png',
@@ -30635,11 +30648,11 @@
       wlt:   'assets/stat-icons/stat-wlt.png',
     };
     const badges = order
-      .filter(k => (card.bonuses[k] || 0) > 0)
+      .filter(k => (bon[k] || 0) > 0)
       .map(k => (
         '<span class="stat-badge stat-badge--' + k + '">' +
           '<img class="stat-badge-icon" src="' + icons[k] + '" alt="" aria-hidden="true">' +
-          '<span class="stat-badge-value">+' + card.bonuses[k] + '</span>' +
+          '<span class="stat-badge-value">+' + bon[k] + '</span>' +
           '<span class="stat-badge-label">' + labels[k] + '</span>' +
         '</span>'
       ));
@@ -41575,25 +41588,26 @@
     if (classKey === 'CIVILIAN') {
       linkedStatsHTML =
         '<div class="cd-stats-label">UNAWAKENED</div>' +
-        '<div class="cd-stats-hint">Train any stat to Lv5 to find your path.</div>';
+        '<div class="cd-stats-hint">' + (HABITS_ON ? 'Train any stat to Lv5 to find your path.' : 'Reach level 5 in a style.') + '</div>';
     } else if (classKey === 'SAGE') {
-      const tiles = STATS.map(st =>
+      const tiles = (HABITS_ON ? STATS : STYLES3).map(st =>
         '<div class="cd-stat-tile" style="--cd-tile-color:' + st.color + '">' +
           statIconHtml(st, { size: 22 }) +
           '<span class="cd-stat-tile-label">' + esc(st.label) + '</span>' +
         '</div>'
       ).join('');
       linkedStatsHTML =
-        '<div class="cd-stats-label">UNIFIES ALL SIX STATS</div>' +
+        '<div class="cd-stats-label">' + (HABITS_ON ? 'UNIFIES ALL SIX STATS' : 'ALL THREE STYLES') + '</div>' +
         '<div class="cd-stats-grid cd-stats-grid--six">' + tiles + '</div>';
     } else {
-      const st = STATS.find(s => s.id === classKey);
+      const sty = HABITS_ON ? null : STYLES3.find(s => s.of.indexOf(classKey) >= 0 && classKey !== 'VIT') || (classKey === 'VIT' ? STYLES3[2] : null);   // 4.0 — the Ranger's style is Ranged
+      const st = HABITS_ON ? STATS.find(s => s.id === classKey) : sty;
       if (st) {
-        const lv = (typeof statLevel === 'function')
+        const lv = sty ? styleLevel(sty) : (typeof statLevel === 'function')
           ? statLevel((stats[st.id] && stats[st.id].pts) || 0)
           : 0;
         linkedStatsHTML =
-          '<div class="cd-stats-label">PRIMARY STAT</div>' +
+          '<div class="cd-stats-label">' + (HABITS_ON ? 'PRIMARY STAT' : 'STYLE') + '</div>' +
           '<div class="cd-stat-tile cd-stat-tile--single" style="--cd-tile-color:' + st.color + '">' +
             statIconHtml(st, { size: 28 }) +
             '<span class="cd-stat-tile-label">' + esc(st.label) + '</span>' +
@@ -48356,6 +48370,12 @@
   // no icon library — small enough to embed once per cell).
   // FOCUS uses silver/slate per the radar palette; a 0 0 8px
   // glow keeps it readable on the navy ground.
+  const HUNTER_BUILD_BONUS_SHOWN = HABITS_ON ? null : [   // 4.0
+    { key: 'str',   label: 'MELEE',  color: '#ef4444', glyph: 'sword' },
+    { key: 'int',   label: 'MAGIC',  color: '#3b82f6', glyph: 'rune'  },
+    { key: 'focus', label: 'RANGED', color: '#22c55e', glyph: 'eye'   },
+    { key: 'wlt',   label: 'WEALTH', color: '#a78bfa', glyph: 'coin'  },
+  ];
   const HUNTER_BUILD_BONUS_STATS = [
     { key: 'str',   label: 'STR',   color: '#ef4444', glyph: 'sword' },
     { key: 'vit',   label: 'VIT',   color: '#22c55e', glyph: 'heart' },
@@ -48545,8 +48565,9 @@
     let cellsHtml = '';
     let visible = 0;
     let totalSum = 0;
-    for (const s of HUNTER_BUILD_BONUS_STATS) {
-      const v = agg.totals[s.key];
+    const shownTotals = gearShown(agg.totals);   // 4.0
+    for (const s of (HUNTER_BUILD_BONUS_SHOWN || HUNTER_BUILD_BONUS_STATS)) {
+      const v = shownTotals[s.key];
       if (!Number.isFinite(v) || v === 0) continue;
       visible++;
       totalSum += v;
@@ -48656,9 +48677,10 @@
 
         // Compact stat chips (max 2 shown). Filter zero entries; if a
         // card has >2 stats we ellipsize the rest with a +N chip.
-        const bonusEntries = Object.keys(c.bonuses || {})
-          .filter(k => (c.bonuses[k] | 0) > 0)
-          .map(k => '+' + c.bonuses[k] + ' ' + k.toUpperCase());
+        const shownB = gearShown(c.bonuses || {});   // 4.0
+        const bonusEntries = GEAR_KEYS
+          .filter(k => (shownB[k] | 0) > 0)
+          .map(k => '+' + shownB[k] + ' ' + GEAR_LABEL[k]);
         const shownStats = bonusEntries.slice(0, 2);
         const extraStats = bonusEntries.length - shownStats.length;
         let statHtml = '';
