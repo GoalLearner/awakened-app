@@ -27,6 +27,7 @@
  *   - waits for the bottom-tab bar (mount signal)
  */
 import { test, expect, Page } from '@playwright/test';
+import { habitsOn } from './habits-on';
 
 // ── Global full-screen-overlay neutralizer (CI click-interception fix) ───────
 // Two full-screen overlays were silently intercepting tab/card clicks on the CI
@@ -238,6 +239,7 @@ test.describe('B · Status tab', () => {
 // C. Habits tab
 // ─────────────────────────────────────────────────────────────
 test.describe('C · Habits tab', () => {
+  test.use(habitsOn);   // 4.0 — the habit code, switched on
   test('opens and shows the habit list area', async ({ page }) => {
     await freshApp(page);
     await page.locator('#tab-habits').click();
@@ -266,6 +268,7 @@ test.describe('C · Habits tab', () => {
 // D. Edit Habit modal — open + close (post-save freeze regression)
 // ─────────────────────────────────────────────────────────────
 test.describe('D · Edit Habit modal', () => {
+  test.use(habitsOn);   // 4.0 — the habit code, switched on
   test('opens and closes cleanly without stranding the overlay', async ({ page }) => {
     await freshApp(page);
     await page.locator('#tab-habits').click();
@@ -463,6 +466,7 @@ test.describe('F · Boss detail Souls readout', () => {
 // This covers the freeze regression AND the already-added invariant
 // in a single deterministic flow.
 test.describe('H · Add Habits preset add path (1z.91)', () => {
+  test.use(habitsOn);   // 4.0 — the habit code, switched on
   test('library preset add closes cleanly, breadcrumbs trace path, watchdog runs, app stays responsive', async ({ page }) => {
     await freshApp(page);
 
@@ -573,6 +577,7 @@ test.describe('H · Add Habits preset add path (1z.91)', () => {
 // + lib-overlay mounted, intercepting pointer events on the tab bar.
 // 1z.106 mirrors confirmPackAdd's 1z.89 fix — closes the library too.
 test.describe('I · Create Your Own Habit (1z.106)', () => {
+  test.use(habitsOn);   // 4.0 — the habit code, switched on
   test('custom habit save closes both modals, drops overlay, app stays responsive', async ({ page }) => {
     await freshApp(page);
 
@@ -667,6 +672,7 @@ test.describe('I · Create Your Own Habit (1z.106)', () => {
 // Also asserts the migration does NOT rename custom user habits
 // that happen to share the legacy name.
 test.describe('J · Legacy Strength training → Workout migration (1z.107)', () => {
+  test.use(habitsOn);   // 4.0 — the habit code, switched on
   test('renames non-custom legacy row, preserves id, leaves custom habits alone, no duplicates', async ({ page }) => {
     // Seed BEFORE app boot: a legacy 'Strength training' default habit
     // plus a custom user habit that happens to share the legacy name.
@@ -1136,6 +1142,7 @@ async function freshAppForLedgerTest(page: Page) {
 }
 
 test.describe('L · Sleep streak derived from completion ledger (1z.115)', () => {
+  test.use(habitsOn);   // 4.0 — the habit code, switched on
   test('5 consecutive Sleep completions → streak = 5 even when state.current_sleep_streak = 1', async ({ page }) => {
     await freshAppForLedgerTest(page);
 
@@ -1533,6 +1540,7 @@ test.describe('O · Workout streak leaderboard card (1z.118)', () => {
 //      toggleHabit (which would permanently block re-verify via
 //      markUnchecked).
 test.describe('Q · Sleep verify no false positives (1z.123)', () => {
+  test.use(habitsOn);   // 4.0 — the habit code, switched on
   test('main session ending YESTERDAY does not seal today\'s habit (Priority 2 fallback gate)', async ({ page }) => {
     await freshAppForLedgerTest(page);
     await page.waitForFunction(() => {
@@ -1697,6 +1705,7 @@ test.describe('Q · Sleep verify no false positives (1z.123)', () => {
 //      routine-spine element and its banked-XP bar must NOT reappear
 //      (the regression guard that the double-bar slip lacked).
 test.describe('R · Compound reward caption on the Habits tab (W514/W515)', () => {
+  test.use(habitsOn);   // 4.0 — the habit code, switched on
   test('caption renders the routine XP projection; no second progress bar', async ({ page }) => {
     await page.addInitScript(() => {
       try {
@@ -1859,6 +1868,7 @@ test.describe('T · Account-switch purge (W689)', () => {
 // FULL history for readers. Pins: split correctness, chunk content, merge
 // round-trip (no history loss), and hot-wins collision semantics.
 test.describe('U · Completions month-chunk archive (W690)', () => {
+  test.use(habitsOn);   // 4.0 — the habit code, switched on
   test('cold months archive, hot slice sheds them, merge restores full history', async ({ page }) => {
     await page.goto('/');
     await expect(page.locator('#tab-profile')).toBeVisible({ timeout: 15_000 });
@@ -2024,6 +2034,7 @@ test.describe('Q · Community board (W907)', () => {
 // R. The Ledger sheet (W917) — History left the tab bar
 // ─────────────────────────────────────────────────────────────────────────
 test.describe('R · The Ledger view (W917 → W919)', () => {
+  test.use(habitsOn);   // 4.0 — the habit code, switched on
   test('the tab bar has no History tab; LEDGER renders the same screen in place of the vow list', async ({ page }) => {
     await freshApp(page);
     await expect(page.locator('#tab-history')).toHaveCount(0);
@@ -2067,6 +2078,7 @@ test.describe('S · Community badge (W921)', () => {
 // T. W922 — one segmented switch: every pane switcher is `.seg` > `.seg-btn`
 // ─────────────────────────────────────────────────────────────────────────
 test.describe('T · Segmented switch (W922)', () => {
+  test.use(habitsOn);   // 4.0 — the habit code, switched on
   test('Today|Ledger, the Ledger range, Archive|Collection and Board|Friends all share the recipe', async ({ page }) => {
     await freshApp(page);
     // Habits — the TODAY | LEDGER switch only exists once the ledger unlocks (W785).
@@ -2125,6 +2137,7 @@ test.describe('U · Auto-seen friend feats (W923)', () => {
 // V. W926 — MY ORDER: arrows on Manage Vows set the real list order
 // ─────────────────────────────────────────────────────────────────────────
 test.describe('V · My order (W926)', () => {
+  test.use(habitsOn);   // 4.0 — the habit code, switched on
   test('arrows reorder the list; the group edges are disabled; the Habits tab follows', async ({ page }) => {
     await freshApp(page);
     // freshApp's init script re-seeds hb_habits = [] on every navigation; register this
@@ -2730,6 +2743,7 @@ async function obAcknowledgeNotices(page: Page) {
 //     numbers, and every beat is one touch that pays back
 // ─────────────────────────────────────────────────────────────────────────
 test.describe('AC · Onboarding v4 (W936 → W1050)', () => {
+  test.use(habitsOn);   // 4.0 — the habit code, switched on
   const funnel = (page: Page) => page.evaluate(() => localStorage.getItem('hb_funnel_queue') || '');
   // Skip out of reach: not merely faded, but disabled and gone from the tab
   // order and from what VoiceOver reads (a faded button is neither).
@@ -4684,6 +4698,7 @@ test.describe('AI · The First Awakened speaks plainly (W942)', () => {
 // AJ. W943 — Health-verified vows lead the list on the very paint they land
 // ─────────────────────────────────────────────────────────────────────────
 test.describe('AJ · Health vows lead the list at once (W943)', () => {
+  test.use(habitsOn);   // 4.0 — the habit code, switched on
   test('W970: adding Sleep before midnight from the library lands it after the hand-tapped vows like any vow', async ({ page }) => {
     await freshApp(page);
     // Two hand-tapped vows already on the list; no Health vow yet.
@@ -4731,6 +4746,7 @@ test.describe('AJ · Health vows lead the list at once (W943)', () => {
 // AK. W945 — Add Habits v3 (Claude Design handoff 26)
 // ─────────────────────────────────────────────────────────────────────────
 test.describe('AK · Add Habits v3 (W945)', () => {
+  test.use(habitsOn);   // 4.0 — the habit code, switched on
   const MR_HAND = ['Wake up at consistent time', 'No phone or social media after waking', 'Get morning sunlight', 'Morning gratitude practice'];
 
   async function openLibWith(page: any, names: string[]) {
@@ -4914,6 +4930,7 @@ test.describe('AK · Add Habits v3 (W945)', () => {
 // AL. W946 — the "Vows now show live progress" tip is gone
 // ─────────────────────────────────────────────────────────────────────────
 test.describe('AL · No list-view tip (W946)', () => {
+  test.use(habitsOn);   // 4.0 — the habit code, switched on
   test('a hunter whose device never saw the tip gets a Habits tab without it', async ({ page }) => {
     await freshApp(page);
     await page.addInitScript(() => {
@@ -4947,6 +4964,7 @@ test.describe('AL · No list-view tip (W946)', () => {
 //     carved type the owner picked
 // ─────────────────────────────────────────────────────────────────────────
 test.describe('AM · Onboarding v4, the touches (W947 → W1050)', () => {
+  test.use(habitsOn);   // 4.0 — the habit code, switched on
   const WOLF = OB + ' .ob4-s-wolf';
   /** A first run with Health open: 1,544 today (short of the 2,000 Wolf), 18,860 this week, one hunter above on the board. */
   async function boot(page: Page, today = 1544, week = 18860) {
@@ -5375,6 +5393,7 @@ test.describe('AM · Onboarding v4, the touches (W947 → W1050)', () => {
 // AN. W948 — the last vow of the day opens the Perfect Day seal and nothing else
 // ─────────────────────────────────────────────────────────────────────────
 test.describe('AN · Perfect Day only (W948)', () => {
+  test.use(habitsOn);   // 4.0 — the habit code, switched on
   async function routineOfThree(page: Page, perfectAlreadyLogged: boolean) {
     await freshApp(page);
     await page.addInitScript((logged: boolean) => {
@@ -6051,6 +6070,7 @@ test.describe('AS · Day one shows the hunt (W954)', () => {
 // AT. W956 — the First Vow picker fits one screen
 // ────────────────────────────────────────────────────────────────────────
 test.describe('AT · The First Vow picker fits one screen (W956)', () => {
+  test.use(habitsOn);   // 4.0 — the habit code, switched on
   test.use({ viewport: { width: 375, height: 812 } });   // the smallest modern iPhone
 
   async function firstVow(page: Page, withHunt = true) {
@@ -6119,6 +6139,7 @@ test.describe('AT · The First Vow picker fits one screen (W956)', () => {
 // AU. W958 — SEAL A NEW VOW: the control is the window's bottom edge
 // ─────────────────────────────────────────────────────────────────────
 test.describe('AU · Seal a new vow (W958)', () => {
+  test.use(habitsOn);   // 4.0 — the habit code, switched on
   async function habits(page: Page, vows = 3) {
     await freshApp(page);
     await page.addInitScript((vows: number) => {
@@ -6273,6 +6294,7 @@ test.describe('AV · The stylesheet parses (W960)', () => {
 // AW. W963 — the rank bar moves on the tap you just made
 // ─────────────────────────────────────────────────────────────────────────
 test.describe('AW · The rank bar moves on the seal (W963)', () => {
+  test.use(habitsOn);   // 4.0 — the habit code, switched on
   // Seed shape matters: a vow must carry custom:true to seal by row tap in the
   // list language — library-named vows without it route elsewhere.
   async function hunterAt5(page: Page) {
@@ -6355,6 +6377,7 @@ test.describe('AW · The rank bar moves on the seal (W963)', () => {
 // AY. W965 — DIVISION UP: the mark lights, and it waits for you
 // ─────────────────────────────────────────────────────────────────────────
 test.describe('AY · Division up (W965)', () => {
+  test.use(habitsOn);   // 4.0 — the habit code, switched on
   // D spans 100-599, so its three divisions are III 100-266, II 267-433,
   // I 434-599. Seeding 266 puts a custom vow's +1 (or +2 at the weekend)
   // across the II boundary either way.
@@ -6660,6 +6683,7 @@ test.describe('BA · The crown is part of the name (W969)', () => {
 // BB. W970 — vows are yours to tick; recognition is verified by Apple Health
 // ─────────────────────────────────────────────────────────────────────────
 test.describe('BB · Vows are yours, recognition is verified (W970)', () => {
+  test.use(habitsOn);   // 4.0 — the habit code, switched on
   const ymd = (off: number) => {
     const d = new Date(); d.setDate(d.getDate() - off);
     return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
@@ -6791,6 +6815,7 @@ test.describe('BB · Vows are yours, recognition is verified (W970)', () => {
 // BC. W971 — a Morning Routine you can finish (new hunters only)
 // ─────────────────────────────────────────────────────────────────────────
 test.describe('BC · A morning you can finish (W971)', () => {
+  test.use(habitsOn);   // 4.0 — the habit code, switched on
   const V1 = ['Sleep', 'Wake up at consistent time', 'No phone or social media after waking', 'Get morning sunlight',
     'Morning gratitude practice', 'Daily walk', 'Vitamins and minerals', 'Meditate & Breathwork', 'Workout', 'Whole foods diet'];
   const V2 = ['Wake up at consistent time', 'Hydrate', 'No phone or social media after waking', 'Get morning sunlight',
@@ -7305,6 +7330,7 @@ test.describe('BF · Worldgate MVPs (W975)', () => {
 // BG. W978 — TODAY'S BRIEFING v2 (Claude Design handoff 30): one screen + a seal
 // ─────────────────────────────────────────────────────────────────────────
 test.describe('BG · Today’s Briefing v2 (W978)', () => {
+  test.use(habitsOn);   // 4.0 — the habit code, switched on
   // The app's `today` is Pacific (getPTDate) — seed in Pacific time (the 5 PM PST trap).
   const pt = (off: number) => { const la = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles' }); return la.format(new Date(Date.parse(la.format(new Date()) + 'T20:00:00Z') - off * 86400000)); };   // W1142b — calendar-day steps (DST-safe)
   const VOWS = [
@@ -7779,6 +7805,7 @@ test.describe('BK · Resolved topics (W990)', () => {
 // seals still needed no longer fit in the days left. Everything date-dependent is computed from
 // the app's day (PT) in the browser, so the suite passes on any weekday.
 test.describe('BO · Weekly-goal vows (W1005)', () => {
+  test.use(habitsOn);   // 4.0 — the habit code, switched on
   async function seed(page: Page, weekly: number, extra?: { streak?: number; seals?: string[] }) {
     await freshApp(page);
     await page.addInitScript(([weekly, extra]) => {
@@ -7877,6 +7904,7 @@ test.describe('BO · Weekly-goal vows (W1005)', () => {
 // every stat level (one screen for every stat that rose), the living hunter (evening flicker
 // only), the title chip, one SHARE CARD button, souls counting up.
 test.describe('BT · Status tab interactive (W1020)', () => {
+  test.use(habitsOn);   // 4.0 — the habit code, switched on
   test.use({ timezoneId: 'America/Los_Angeles' });
   // names matter: a vow named like a goal-based one (Read, Get morning sunlight…) will not seal without a goal
   const custom = (id: string, name: string, stat: string, x?: Record<string, unknown>) => Object.assign({ id, name, emoji: '⚡', difficulty: 'easy', type: 'build', primaryStat: stat, custom: true }, x || {});
@@ -7986,6 +8014,7 @@ test.describe('BT · Status tab interactive (W1020)', () => {
 // sheet). Each session lists in the manual's own order; the other ten days are rest (the three
 // dailies only); an account on the prototype program is moved over and asked for its start day.
 test.describe('BU · Jump Program by the manual (W1021)', () => {
+  test.use(habitsOn);   // 4.0 — the habit code, switched on
   test.use({ timezoneId: 'America/Los_Angeles' });
   const NOW = new Date('2026-10-05T10:00:00-07:00');   // a Monday
   const D1  = ['Depth Jumps (4x8)', 'Side to Side Box Jumps (4x8)', 'Weighted Explosions (3x8)', 'Medicine Ball Approach (4x6-8)', 'Zig Zags (3x10 + 2 back and forth)', 'Medicine Throws (3x8)', 'Rim Jumps (4 sets)', 'Speed Rope (3x30 sec)'];
@@ -8224,6 +8253,7 @@ test.describe('BU · Jump Program by the manual (W1021)', () => {
 // at a perfect day (82%+ of today's vows sealed, or exactly one left). Today only; a hunter's own
 // quiet hours win; nothing for anyone else.
 test.describe('BV · Finish strong (W1023)', () => {
+  test.use(habitsOn);   // 4.0 — the habit code, switched on
   test.use({ timezoneId: 'America/Los_Angeles' });
   const AT_2PM = new Date('2026-10-05T14:00:00-07:00');   // a Monday
   const QUIET = ['hb_tour_first_vow_v1', 'hb_tour_welcome_back_v1', 'hb_fg_guide_v1', 'hb_fm_pointer_seen', 'hb_notif_perm_requested', 'hb_healthkit_prompted', 'hb_first_completion_bonus_v1', 'hb_first_vow_pointer_seen'];
@@ -8322,6 +8352,7 @@ test.describe('BV · Finish strong (W1023)', () => {
 });
 
 test.describe('BV · Finish strong, west of Pacific (W1023)', () => {
+  test.use(habitsOn);   // 4.0 — the habit code, switched on
   test.use({ timezoneId: 'Pacific/Honolulu' });
   test('where 9:45 PM local is already the next Pacific day, there is no reminder', async ({ page }) => {
     await page.clock.setFixedTime(new Date('2026-10-05T14:00:00-10:00'));
@@ -8522,6 +8553,7 @@ test.describe('BZ · A bought skin gets worn (W1032)', () => {
 // W1014 — the Monday recap: the first briefing of a new week leads with last week (Mon–Sun PST)
 // in 1-3 plain sentences. Clock pinned to Monday 5 Oct 2026, 9:00 AM PST; last week = Sep 28 – Oct 4.
 test.describe('BS · Monday recap (W1014)', () => {
+  test.use(habitsOn);   // 4.0 — the habit code, switched on
   test.use({ timezoneId: 'America/Los_Angeles' });
   const MON = new Date('2026-10-05T09:00:00-07:00');
   const pt = (off: number) => { const d = new Date(2026, 9, 5 + off, 12); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
@@ -9796,6 +9828,7 @@ test.describe('BH · Hunt results (W980)', () => {
 // no XP since W1013, done ones clear after seven days); the briefing's to-do line; TIME OF
 // DAY on the create / edit sheets. Dates are the app's day (Pacific) — computed in-browser.
 test.describe('BM · Vows by time of day + to-dos (W995)', () => {
+  test.use(habitsOn);   // 4.0 — the habit code, switched on
   // freshApp's init script re-seeds hb_habits='[]' on EVERY navigation, so the vows must come
   // from a LATER init script (it runs after freshApp's). Every due day is the APP's day (PT),
   // computed in-browser, never the runner's.
