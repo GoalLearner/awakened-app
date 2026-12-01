@@ -53,7 +53,7 @@ test.describe('Relic cards, three across (W1113)', () => {
     await expect(dusk).toBeVisible({ timeout: 10_000 });
     // The art: slot + class along its foot, EQUIPPED + the level up top.
     await expect(dusk.locator('.pokedex-card-art .archive-slot-badge')).toHaveText('WEAPON');
-    await expect(dusk.locator('.pokedex-card-art .pdx-class')).toHaveText(/melee/i);
+    await expect(dusk.locator('.pokedex-card-art .pdx-class')).toHaveText(/strength/i);
     await expect(dusk.locator('.pdx-art-top .archive-equipped-badge')).toHaveText('EQUIPPED');
     await expect(dusk.locator('.pdx-art-top .relic-lv')).toHaveText('LV 3');
     // Tier, count and power on their own row, off the picture.

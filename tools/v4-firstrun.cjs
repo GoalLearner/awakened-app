@@ -6,7 +6,7 @@ const path = require('path'); const { chromium } = require('@playwright/test');
   await p.goto('http://localhost:' + (process.env.PORT || 8090) + '/');
   await p.waitForFunction(() => !!window.__ob, null, { timeout: 30000 }); await p.waitForTimeout(1200);
   await p.evaluate(() => window.__ob.go('vow')); await p.waitForTimeout(2500);
-  await p.evaluate(() => document.querySelector('[data-cn-train="ranged"]').click()); await p.waitForTimeout(400);
+  await p.evaluate(() => document.querySelector('[data-cn-train="speed"]').click()); await p.waitForTimeout(400);
   await p.evaluate(() => document.querySelector('#cn-enter').click()); await p.waitForTimeout(3500);
   await p.screenshot({ path: path.join(OUT, 'fr-1.png') });
   await p.evaluate(() => { const s = document.querySelector('.ob4-src-skip'); if (s) s.click(); }); await p.waitForTimeout(9000);

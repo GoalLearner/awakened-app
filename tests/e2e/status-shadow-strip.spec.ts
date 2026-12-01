@@ -68,6 +68,6 @@ test.describe('The Shadow Army strip sits on the Status card (W1119)', () => {
 
   test('a Civilian keeps the line that says how to awaken', async ({ page }) => {
     await openStatus(page, { cls: 'CIVILIAN' });
-    await expect(page.locator('.sc-awakening-msg')).toHaveText('Reach level 5 in a style to awaken your class.');
+    await expect(page.locator('.sc-awakening-msg')).toHaveText('Reach level 5 in a stat to awaken your class.');
   });
 });
