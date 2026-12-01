@@ -87,6 +87,15 @@ function seed(a) {
   if (only && only.includes('letter')) { await page.evaluate(() => window.__v4Letter()); await page.waitForTimeout(700); await shot('letter'); await page.evaluate(() => { const e = document.getElementById('v4-letter'); if (e) e.remove(); }); }
   if (only && only.includes('brief')) { await tab('tab-habits'); await page.evaluate(() => { const b = document.querySelector('[data-vows-brief]'); if (b) b.click(); }); await page.waitForTimeout(3000); await shot('brief'); }
   if (only && only.includes('statsheet')) { await tab('tab-profile'); await page.evaluate(() => document.querySelector('#sc-radar-wrap [data-statid="MAGIC"]').dispatchEvent(new MouseEvent('click', { bubbles: true }))); await page.waitForTimeout(900); await shot('statsheet'); await page.evaluate(() => { const c = document.getElementById('stat-detail-close'); if (c) c.click(); }); await page.waitForTimeout(500); }
+  if (only && only.includes('more')) {
+    await page.evaluate(() => document.getElementById('settings-btn').click()); await page.waitForTimeout(900);
+    await page.evaluate(() => document.querySelectorAll('#settings-sheet .settings-collapsible-toggle').forEach((b, i) => { if (/reminders|health|sound/.test(b.getAttribute('data-collapsible') || '')) b.click(); })); await page.waitForTimeout(900);
+    await shot('settings'); await page.evaluate(() => { const b = document.getElementById('settings-sheet'); const s = b.querySelector('.settings-sheet-body, .settings-body') || b; s.scrollTop = 620; }); await page.waitForTimeout(400); await shot('settings-1');
+    await page.evaluate(() => document.getElementById('settings-close').click()); await page.waitForTimeout(700);
+    await tab('tab-profile'); await page.evaluate(() => { const c = document.querySelector('.sc-hero-class'); if (c) c.click(); }); await page.waitForTimeout(900); await shot('class');
+    await page.keyboard.press('Escape'); await page.evaluate(() => { document.querySelectorAll('[id$="-overlay"],[id$="-sheet"]').forEach((e) => { if (/class/.test(e.id)) e.classList.add('hidden'); }); }); await page.waitForTimeout(400);
+    await page.evaluate(() => { try { window.openCardDetailModal ? window.openCardDetailModal('steelsole_boots') : 0; } catch (e) {} }); await page.waitForTimeout(900); await shot('relic');
+  }
   if (only && only.includes('win')) {
     await page.evaluate(() => { const c = document.querySelector('#rh-sheet [data-rh-close]'); if (c) c.click(); }); await page.waitForTimeout(900);
     const ev = (id, name, rank, xp, souls, k) => page.evaluate((a) => window.__queueBossResult({ bossId: a[0], bossName: a[1], rank: a[2], kill_count: a[5], conditionLabel: 'Walk 4,000 steps', souls: a[4], xp: a[3], drop: null }), [id, name, rank, xp, souls, k]);

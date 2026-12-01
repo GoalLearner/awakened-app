@@ -34700,27 +34700,27 @@
   const BEGINNING_TEMPLATE =
     '{NAME} was nothing yet.\n' +
     'Not a Warrior. Not a Mage. Not a Hunter — only the idea of one.\n' +
-    'But on this day he made the only choice that matters: to begin.';
+    'But this was the day of the only choice that matters: to begin.';
 
   const ORIGIN_TEMPLATES = {
     STR:   '{NAME} chose the path of the Warrior.\nNot because strength came naturally. Because weakness had become unbearable.\nThe Awakening had begun.',
     INT:   '{NAME} chose the path of the Mage.\nNot because the world demanded knowledge. Because ignorance had become the cage.\nThe Awakening had begun.',
-    FOCUS: '{NAME} chose the path of the Assassin.\nNot because focus came easily. Because distraction had cost him too much.\nThe Awakening had begun.',
-    WILL:  '{NAME} chose the path of the Paladin.\nNot because nothing tested him. Because breaking had stopped being an option.\nThe Awakening had begun.',
-    VIT:   '{NAME} chose the path of the Ranger.\nNot because his body was given. Because depletion had become the default he refused.\nThe Awakening had begun.',
+    FOCUS: '{NAME} chose the path of the Assassin.\nNot because focus came easily. Because distraction had cost too much.\nThe Awakening had begun.',
+    WILL:  '{NAME} chose the path of the Paladin.\nNot because nothing tested it. Because breaking had stopped being an option.\nThe Awakening had begun.',
+    VIT:   '{NAME} chose the path of the Ranger.\nNot because the body was given. Because depletion was no way to live.\nThe Awakening had begun.',
     WLT:   '{NAME} chose the path of the Merchant.\nNot because comfort was the goal. Because dependence had been seen for what it was.\nThe Awakening had begun.',
-    SAGE:  '{NAME} walked all six paths.\nNot because he was lucky. Because he refused to specialize before knowing himself.\nThe Awakening had begun.',
+    SAGE:  '{NAME} walked every path.\nNot because of luck. Because one path was never enough.\nThe Awakening had begun.',
   };
 
   const CLASSES = {
     CIVILIAN: { emoji: '🧍', name: 'Civilian', color: '#6b7280', desc: HABITS_ON ? 'Train any stat to Lv5 to awaken your path.' : 'Reach level 5 in a style to awaken your class.' },
-    STR:   { emoji: '⚔️',  name: 'Warrior',  color: '#ef4444', desc: 'You build your body like a fortress. Discipline is your weapon.' },
-    VIT:   { emoji: '🏹',  name: 'Ranger',   color: '#22c55e', desc: 'Your body is your temple. Recovery and endurance are your edge.' },
-    INT:   { emoji: '🧙',  name: 'Mage',     color: '#3b82f6', desc: 'Your mind is your greatest asset. Knowledge compounds like interest.' },
+    STR:   { emoji: '⚔️',  name: 'Warrior',  color: '#ef4444', desc: HABITS_ON ? 'You build your body like a fortress. Discipline is your weapon.' : 'You fight up close, and you hit hardest.' },
+    VIT:   { emoji: '🏹',  name: 'Ranger',   color: '#22c55e', desc: HABITS_ON ? 'Your body is your temple. Recovery and endurance are your edge.' : 'You strike first, and from far away.' },
+    INT:   { emoji: '🧙',  name: 'Mage',     color: '#3b82f6', desc: HABITS_ON ? 'Your mind is your greatest asset. Knowledge compounds like interest.' : 'You outlast what you fight.' },
     FOCUS: { emoji: '🥷',  name: 'Assassin', color: '#475569', desc: 'Precise, locked in, distraction-proof. You operate in silence.' },
     WILL:  { emoji: '🛡️', name: 'Paladin',  color: '#f97316', desc: "Unbreakable. You do what others won't on the days they can't." },
-    WLT:   { emoji: '👑',  name: 'Merchant', color: '#f59e0b', desc: 'Every day is an investment. You play the long financial game.' },
-    SAGE:  { emoji: '🌟',  name: 'Sage',     color: '#8b5cf6', desc: 'No single path defines you. You are building a complete human.' },
+    WLT:   { emoji: '👑',  name: 'Merchant', color: '#f59e0b', desc: HABITS_ON ? 'Every day is an investment. You play the long financial game.' : 'Every hunt is an investment.' },
+    SAGE:  { emoji: '🌟',  name: 'Sage',     color: '#8b5cf6', desc: HABITS_ON ? 'No single path defines you. You are building a complete human.' : 'No single style defines you.' },
   };
   const CLASS_LV5_THRESHOLD = 5;
   const CLASS_SHIFT_DOMINANCE = 1.20;  // 20%+ over current class to shift
