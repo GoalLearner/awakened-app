@@ -37,6 +37,7 @@ function seed(a) {
     the_iron_warden: beaten(4, 90), the_dream_tyrant: beaten(6, 40), the_ember_glutton: beaten(3, 60),
     the_marathon_wraith: { kill_count: 5, streak: 0, engaged: true, engaged_at: new Date(now - 3 * 3600e3).toISOString(), hunt_started_at: now - 3 * 3600e3, hunt_expires_at: now + 21 * 3600e3 },
   }));
+  if (a.wins) for (let i = 1; i < 13; i++) ['the_steel_wolf', 'the_carouser', 'the_glass_strider'].slice(0, 1 + (i % 3)).forEach((b) => localStorage.setItem('hb_kill_reward_' + b + '_' + a.days[i], '1'));
   if (a.v4seen) localStorage.setItem('hb_v4_letter', '1');
 }
 
@@ -45,7 +46,7 @@ function seed(a) {
   const ctx = await browser.newContext({ viewport: { width: opt('w', 393), height: opt('h', 852) }, deviceScaleFactor: 2, serviceWorkers: 'block' });
   const page = await ctx.newPage();
   page.on('pageerror', (e) => console.log('PAGEERROR', e.message.slice(0, 200)));
-  await page.addInitScript(seed, { fresh: FRESH, bare: args.includes('--bare'), points: opt('points', 2350), days: Array.from({ length: 60 }, (_, i) => day(i)), v4seen: !args.includes('--letter') });
+  await page.addInitScript(seed, { fresh: FRESH, wins: args.includes('--wins'), bare: args.includes('--bare'), points: opt('points', 2350), days: Array.from({ length: 60 }, (_, i) => day(i)), v4seen: !args.includes('--letter') });
   await page.goto('http://localhost:' + PORT + '/');
   await page.waitForFunction(() => !!document.querySelector('#tab-habits'));
   if (!args.includes('--bare')) await page.evaluate(() => {
