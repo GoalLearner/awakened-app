@@ -6350,6 +6350,7 @@
         ref_id: id || null,
       };
     }
+    if (/^day_streak_\d+$/.test(h)) return { type: 'streak', label: 'Day streak', detail: h.slice(11) + ' days', ref_id: null };   // 4.0
     if (h === 'owner_grant') return { type: 'owner_grant', label: 'Developer grant', detail: '', ref_id: null };   // W1368: build 709 gave it to one account, once; W1372 took the code out (this only names the row in its history)
     // W439 — Reclaim the Floor bounty. Hint shape: 'ascent_reclaim_<floor>' (15-char prefix).
     if (h.indexOf('ascent_reclaim_') === 0) {
@@ -38926,7 +38927,7 @@
 
   // ── The celebrations ── the same screens a habit's XP raised: rank, prestige star, stat levels, division, class.
   // Opening the app can pay several wins at once, so they are gathered for a moment and shown as one set.
-  let _progHold = null, _progTimer = 0;
+  let _progHold = null, _progTimer = 0, _progWaits = 0;
   function _progressBefore() {
     const lv = {};
     STATS.forEach(function (st) { lv[st.id] = statLevel((stats[st.id] && stats[st.id].pts) || 0); });
@@ -38938,6 +38939,9 @@
   }
   function _progressSettle() {
     clearTimeout(_progTimer); _progTimer = 0;
+    // the boss's own screen comes first: while a strike plays or a result waits, so does this
+    try { if (_progHold && _progWaits < 100 && (_rhHold || _bossResultBusy || _bossResultQueue.length)) { _progWaits++; _progTimer = setTimeout(_progressSettle, 600); return; } } catch (_) {}
+    _progWaits = 0;
     const b = _progHold; _progHold = null;
     if (!b) return;
     const now = getRank(totalPoints), major = now.id !== b.rank.id;
@@ -43783,9 +43787,12 @@
         saveLeaderboardState(st);
       }
       _effBackfilled = today0;
+      // the two the board reads most, fresh: the flights refresh is throttled, and the step read may have ended early
+      try { const s = await Health.getStepsToday(); if (typeof s === 'number') lbRecordStepsToday(s); } catch (_) {}
+      try { const f = await Health.getFlightsClimbedToday(); if (typeof f === 'number') lbRecordFlightsToday(f); } catch (_) {}
     } catch (e) { _logSwallow('effort:sync', e); }
     _effBusy = false;
-    if (wrote && !HABITS_ON) { try { _renderHuntBoard(); } catch (_) {} }
+    if (!HABITS_ON) { try { _renderHuntBoard(); } catch (_) {} }
     return wrote;
   }
   try { window.__effortSync = _effortDailySync; } catch (_) {}   // QA
