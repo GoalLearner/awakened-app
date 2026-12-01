@@ -38318,3 +38318,9 @@ html:not(.v4) .v4-only { display: none !important; }
 .v4 .notif-explain-title { margin: 0 0 10px; font-family: "Cinzel", Georgia, serif; font-style: normal; font-size: 24px; color: #f5f3fb; text-align: left; text-shadow: none; }
 .v4 .notif-explain-body { margin: 0 0 22px; padding: 0; font-size: 16px; line-height: 1.5; color: #b4b0c6; text-align: left; max-width: none; }
 .v4 .notif-explain-btn--primary { width: 100%; padding: 16px; border: 0; border-radius: 12px; background: #f5b842; color: #17131f; font-size: 16px; font-weight: 800; box-shadow: none; text-shadow: none; }
+@media (max-width: 350px) {
+  .hb-face { width: 36px; height: 36px; }
+  .hb-boss .hb-face { margin: 5px 0; }
+  .hb-goal { margin-top: 1px; font-size: 11px; }
+  .hb-tick { width: 16px; height: 16px; padding: 2px; }
+}

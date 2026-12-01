@@ -205,6 +205,12 @@ test.describe('the Hunts tab', () => {
     await expect(page.locator('#hunt-board [data-hb-boss]')).toHaveCount(35);
     await expect(page.locator('#hunt-board .hb-row')).toHaveCount(9);
   });
+  test('the line reaches a boss exactly when the number does', async ({ page }) => {
+    await boot(page, { ...NOBONUS, hb_points: '13000', hb_leaderboard: LB(3000) });
+    await page.locator('#tab-habits').dispatchEvent('click');
+    const r = await page.evaluate(() => { const t = document.querySelector('#hunt-board .hb-track')!; const f = t.querySelector('.hb-fill')!.getBoundingClientRect(), b = t.querySelector('[data-hb-boss="the_glass_strider"] .hb-face')!.getBoundingClientRect(); return Math.abs(f.right - (b.left + b.right) / 2); });
+    expect(r).toBeLessThan(2);
+  });
   test('a boss opens its own sheet', async ({ page }) => {
     await boot(page, { ...NOBONUS, hb_leaderboard: LB(300) });
     await page.locator('#tab-habits').dispatchEvent('click');
@@ -219,6 +225,9 @@ test.describe('the Hunts tab', () => {
       await page.waitForTimeout(300);
       const over = await page.evaluate(() => { const b = document.getElementById('hunt-board')!; return Array.from(b.querySelectorAll('.hb-boss,.hb-row,.hb-road-top')).filter((e) => { const r = e.getBoundingClientRect(); return r.left < -0.5 || r.right > innerWidth + 0.5; }).length; });
       expect(over, String(w)).toBe(0);
+      // and no two bosses on a road touch
+      const touch = await page.evaluate(() => Array.from(document.querySelectorAll('#hunt-board .hb-track')).map((t) => { const f = Array.from(t.querySelectorAll('.hb-face')).map((e) => e.getBoundingClientRect()).sort((a, b) => a.left - b.left); return f.slice(1).filter((r, i) => r.left < f[i].right - 0.5).length; }).reduce((a, b) => a + b, 0));
+      expect(touch, 'touching at ' + w).toBe(0);
       await page.evaluate(() => sessionStorage.clear());
     }
   });

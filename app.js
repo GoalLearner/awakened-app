@@ -42307,12 +42307,26 @@
       (state === 'beaten' ? '<svg class="hb-tick" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 7.3l2.8 2.7L11 4.5" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>' : '') +
       '</span><span class="hb-goal">' + esc(goalText) + '</span></button>';
   }
+  // Each boss stands where its number is, pushed back only as far as it takes not to touch its neighbour; the line is
+  // drawn between them, so it reaches a boss exactly when the number does.
+  function _hbPlaces(list, floor) {
+    const n = list.length, max = list[n - 1].goal, span = Math.max(1e-6, max - floor), gap = Math.min(0.17, n > 1 ? 1 / (n - 1) : 1);
+    const p = list.map(function (b) { return (b.goal - floor) / span; });
+    for (let i = n - 2; i >= 0; i--) p[i] = Math.min(p[i], p[i + 1] - gap);
+    for (let i = 0; i < n; i++) p[i] = Math.max(p[i], i * gap);
+    return p;
+  }
   function _hbRoad(label, valueText, value, floor, list) {
-    const max = Math.max.apply(null, list.map(function (b) { return b.goal; })), span = Math.max(1e-6, max - floor);
-    const fill = Math.max(0, Math.min(1, (value - floor) / span));
+    const p = _hbPlaces(list, floor);
+    let fill = 0, g0 = floor, p0 = 0;
+    for (let i = 0; i < list.length; i++) {
+      if (value >= list[i].goal) { fill = p[i]; g0 = list[i].goal; p0 = p[i]; continue; }
+      fill = value > g0 ? p0 + (p[i] - p0) * (value - g0) / Math.max(1e-6, list[i].goal - g0) : p0;
+      break;
+    }
     return '<section class="hb-road"><div class="hb-road-top"><span class="hb-road-label">' + esc(label) + '</span><span class="hb-road-value">' + esc(valueText) + '</span></div>' +
-      '<div class="hb-track"><i class="hb-line"></i>' + (fill > 0 ? '<i class="hb-fill" style="--f:' + (fill * 100).toFixed(2) + '"></i>' : '') +
-      list.map(function (b) { return _hbBoss(b.id, b.cfg, (b.goal - floor) / span, b.text, b.state); }).join('') + '</div></section>';
+      '<div class="hb-track"><i class="hb-line"></i>' + (value > floor ? '<i class="hb-fill" style="--f:' + (Math.max(0, Math.min(1, fill)) * 100).toFixed(2) + '"></i>' : '') +
+      list.map(function (b, i) { return _hbBoss(b.id, b.cfg, p[i], b.text, b.state); }).join('') + '</div></section>';
   }
   // The bosses that take days: name, what it asks, how far along.
   function _hbLong() {
