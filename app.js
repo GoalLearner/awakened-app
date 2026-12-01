@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.0';   // 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.0-w1404';   // 4.0
+  const APP_BUILD_TAG = '4.0.0-w1406';   // 4.0
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -33387,7 +33387,7 @@
     '4.0.0': {
       subtitle: 'The whole game runs on your hunts.',
       items: [
-        { emoji: '', title: 'Hunts pay XP', description: "Every boss you beat raises your rank. The harder the boss, the more it pays, and a boss far below you pays less. In co-op you earn the share you did." },
+        { emoji: '', title: 'Hunts pay XP', description: "Every boss you beat raises your rank. The harder the boss, the more it pays, and a boss far below you pays less. In co-op you earn the share you did. Solo and co-op bosses pay up to 100 XP a day." },
         { emoji: '', title: 'Choose what to train', description: "Strength, Defense, Speed, or all three evenly. Your wins grow the one you pick. Change it on Status any day." },
         { emoji: '', title: 'The Hunts tab', description: "Your steps, flights, calories, sleep and workouts, with every boss they beat standing on the road." },
         { emoji: '', title: 'Three stats', description: "Strength is how hard you hit, Defense is how much you can take, and Speed is who strikes first, how often you land and how often you crit. Relics and sets read the same way. No level went down." },
@@ -34707,7 +34707,7 @@
     STR:   '{NAME} chose the path of the Warrior.\nNot because strength came naturally. Because weakness had become unbearable.\nThe Awakening had begun.',
     INT:   '{NAME} chose the path of the Mage.\nNot because the world demanded knowledge. Because ignorance had become the cage.\nThe Awakening had begun.',
     FOCUS: '{NAME} chose the path of the Assassin.\nNot because focus came easily. Because distraction had cost too much.\nThe Awakening had begun.',
-    WILL:  '{NAME} chose the path of the Paladin.\nNot because nothing tested it. Because breaking had stopped being an option.\nThe Awakening had begun.',
+    WILL:  '{NAME} chose the path of the ' + (HABITS_ON ? 'Paladin' : 'Tank') + '.\nNot because nothing tested it. Because breaking had stopped being an option.\nThe Awakening had begun.',
     VIT:   '{NAME} chose the path of the Ranger.\nNot because the body was given. Because depletion was no way to live.\nThe Awakening had begun.',
     WLT:   '{NAME} chose the path of the Merchant.\nNot because comfort was the goal. Because dependence had been seen for what it was.\nThe Awakening had begun.',
     SAGE:  '{NAME} walked every path.\nNot because of luck. Because one path was never enough.\nThe Awakening had begun.',
@@ -34719,7 +34719,7 @@
     VIT:   { emoji: '🏹',  name: 'Ranger',   color: '#22c55e', desc: HABITS_ON ? 'Your body is your temple. Recovery and endurance are your edge.' : 'You strike first, and from far away.' },
     INT:   { emoji: '🧙',  name: 'Mage',     color: '#3b82f6', desc: HABITS_ON ? 'Your mind is your greatest asset. Knowledge compounds like interest.' : 'You outlast what you fight.' },
     FOCUS: { emoji: '🥷',  name: 'Assassin', color: '#475569', desc: HABITS_ON ? 'Precise, locked in, distraction-proof. You operate in silence.' : 'You strike first.' },
-    WILL:  { emoji: '🛡️', name: 'Paladin',  color: '#f97316', desc: HABITS_ON ? "Unbreakable. You do what others won't on the days they can't." : 'You take the blow and stay standing.' },
+    WILL:  { emoji: '🛡️', name: HABITS_ON ? 'Paladin' : 'Tank', color: '#f97316', desc: HABITS_ON ? "Unbreakable. You do what others won't on the days they can't." : 'You take the blow and stay standing.' },
     WLT:   { emoji: '👑',  name: 'Merchant', color: '#f59e0b', desc: HABITS_ON ? 'Every day is an investment. You play the long financial game.' : 'Every hunt is an investment.' },
     SAGE:  { emoji: '🌟',  name: 'Sage',     color: '#8b5cf6', desc: HABITS_ON ? 'No single path defines you. You are building a complete human.' : 'No single stat defines you.' },
   };
@@ -38689,7 +38689,7 @@
   // celebrations keep the RAW value, so effort is fully recorded and only RANK
   // advances at a paced daily rate. NOT the rejected rank soft-cap — a per-day
   // VOLUME guardrail, not a curve change. Tunable knobs:
-  const DAILY_XP_SOFT_CAP_KNEE = 750;   // full credit up to this many raw XP/day (4.0's wins have their own steps: AwakenedEconomy.pacedWinXp)
+  const DAILY_XP_SOFT_CAP_KNEE = 750;   // full credit up to this many raw XP/day (4.0's wins have their own limit: _winCredit)
   const DAILY_XP_OVER_CAP_RATE = 0.5;   // fraction credited beyond the knee
 
   // Credit `raw` rank XP through the daily soft-cap and advance the persisted day
@@ -38705,7 +38705,6 @@
     dayXpLedger.raw = before + raw;
     try { localStorage.setItem('hb_day_xp_ledger', JSON.stringify(dayXpLedger)); } catch (e) { _logSwallow('creditDailyXP:ledgerPersist', e); }   // W491 — silent failure resets the daily soft-cap (W461 bug class)
     // W471 — paced soft-cap math extracted to lib/economy.js (tested); state stays here.
-    if (!HABITS_ON) return AwakenedEconomy.pacedWinXp(raw, before);
     return AwakenedEconomy.pacedDailyXp(raw, before, DAILY_XP_SOFT_CAP_KNEE, DAILY_XP_OVER_CAP_RATE);
   }
 
@@ -39030,13 +39029,37 @@
   try { window.__v4Letter = function () { return _v4LetterShow(true); }; } catch (_) {}   // QA
 
   // ── The payout ── kind: 'daily' (a solo boss), 'weekly', 'coop', 'raid', 'worldgate'. `day` = the local day it was won.
+  // ── The day's limit ── solo and co-op wins pay 100 XP a day between them, and a co-op boss pays once a day: the best kill
+  // of it (a better share later pays the difference). The day is the one the win happened on, so a hunter who opens the app
+  // every few days is not held to one day's limit. The Grinning God pays once a month, the best clear, the same way.
+  // hb_win_ledger = { 'YYYY-MM-DD': { raw: XP paid, co: { bossId: best } }, raid: { 'YYYY-MM': best } }.
+  const WIN_LEDGER_KEY = 'hb_win_ledger';
+  function _winLedger() { try { const m = JSON.parse(localStorage.getItem(WIN_LEDGER_KEY) || '{}'); return (m && typeof m === 'object' && !Array.isArray(m)) ? m : {}; } catch (_) { return {}; } }
+  function _winCreditIn(L, kind, id, raw, day) {
+    const now = getDeviceLocalDate(), d = (_DAY_RE.test(String(day || '')) && day <= now) ? day : now;
+    if (kind === 'raid') { const r = L.raid || (L.raid = {}), m = d.slice(0, 7), was = Number(r[m]) || 0; r[m] = Math.max(was, raw); return Math.max(0, raw - was); }
+    const e = (L[d] && typeof L[d] === 'object') ? L[d] : { raw: 0, co: {} };
+    let add = raw;
+    if (kind === 'coop') { const co = e.co || (e.co = {}), was = Number(co[id]) || 0; add = Math.max(0, raw - was); co[id] = Math.max(was, raw); }
+    const xp = AwakenedEconomy.cappedWinXp(add, Number(e.raw) || 0);
+    e.raw = (Number(e.raw) || 0) + xp;
+    L[d] = e;
+    return xp;
+  }
+  function _winLedgerSave(L) {
+    Object.keys(L).filter(function (k) { return k !== 'raid'; }).sort().slice(0, -30).forEach(function (k) { delete L[k]; });   // a hunt is never claimed a month late
+    if (L.raid) Object.keys(L.raid).sort().slice(0, -3).forEach(function (k) { delete L.raid[k]; });
+    try { localStorage.setItem(WIN_LEDGER_KEY, JSON.stringify(L)); } catch (e) { _logSwallow('winLedger:persist', e); }
+  }
+  function _winCredit(kind, id, raw, day) { const L = _winLedger(), xp = _winCreditIn(L, kind, id, raw, day); _winLedgerSave(L); return xp; }
+  function _winXpToday() { const e = _winLedger()[getDeviceLocalDate()]; return Math.min(AwakenedEconomy.WIN_XP_DAY_CAP, Math.max(0, Number(e && e.raw) || 0)); }
   let _winPaid = null;   // the last win paid, for the results screen: { id, xp, style, at }
   function payWin(kind, id, rank, day, share) {   // share: a co-op win's, 0 to 1 (nothing else has one)
     if (HABITS_ON) return 0;
     const raw = AwakenedEconomy.shareXp(AwakenedEconomy.winXp(rank, getRank(totalPoints).id, kind), share);
     if (!(raw > 0)) return 0;   // carried, with nothing done: no XP, and no day won
     if (!_progHold) _progHold = _progressBefore();
-    const xp = AwakenedEconomy.winXpCapped(kind) ? creditDailyXP(raw) : raw;
+    const xp = (AwakenedEconomy.winXpCapped(kind) || kind === 'raid') ? _winCredit(kind, id, raw, day) : raw;
     const style = getTraining();
     totalPoints += xp;
     _trainFromWin(xp, style);
@@ -39080,6 +39103,7 @@
   // ── The switch ── once per hunter, the first 4.0 boot that has a hunter in it: the streak is seeded from Perfect Days,
   // the last 14 days of wins are paid, and the habit reminders stop. hb_v4 says it happened, and what it paid.
   const V4_KEY = 'hb_v4', V4_CATCHUP_DAYS = 14;
+  const V4_CATCHUP_MAX = 300;   // those days were paid by habits too: three days' worth, so nobody leaps a rank on the update
   function _v4State() { try { return JSON.parse(localStorage.getItem(V4_KEY) || 'null'); } catch (_) { return null; } }
   // What was won in the last 14 days: every solo win leaves its paid day (hb_kill_reward_<boss>_<day>, written by the one
   // claim all solo payouts go through), every co-op win its row in the co-op history.
@@ -39092,7 +39116,7 @@
         const cfg = BOSSES[m[1]];
         if (!cfg || cfg.coopOnly) continue;
         const week = _isWeekBoss(cfg);   // a week boss's day is its week's first
-        out.push({ rank: cfg.rank, kind: cfg.cadence === 'weekly' ? 'weekly' : 'daily', day: m[2], winDay: week ? '' : m[2] });
+        out.push({ id: m[1], rank: cfg.rank, kind: cfg.cadence === 'weekly' ? 'weekly' : 'daily', day: m[2], winDay: week ? '' : m[2] });
       }
     } catch (_) {}
     try {
@@ -39104,7 +39128,7 @@
         const mine = Array.isArray(r.contrib) && r.contrib.find(function (c) { return c && c.me; });   // a row from before the shares were kept: an equal part
         const share = mine && Number.isFinite(Number(mine.share)) && mine.share != null ? Number(mine.share) / 100 : 1 / (1 + Math.max(1, (r.partners || []).length));
         if (!(share > 0)) return;
-        out.push({ rank: cfg.rank, kind: AwakenedEconomy.RAID_BOSS === r.boss_id ? 'raid' : 'coop', day: day, winDay: day, share: share });
+        out.push({ id: r.boss_id, rank: cfg.rank, kind: AwakenedEconomy.RAID_BOSS === r.boss_id ? 'raid' : 'coop', day: day, winDay: day, share: share });
       });
     } catch (_) {}
     return out.sort(function (x, y) { return x.day < y.day ? -1 : x.day > y.day ? 1 : 0; });
@@ -39132,18 +39156,17 @@
       localStorage.setItem(DAY_PAID_KEY, JSON.stringify(paid));
     } catch (e) { _logSwallow('v4:streak', e); }
     try {
-      const spent = {}, rows = _v4RecentWins();
+      const L = {}, rows = _v4RecentWins();   // nothing the habits paid counts toward a day's limit
       if (rows.length && !_progHold) _progHold = _progressBefore();
       rows.forEach(function (r) {
         const raw = AwakenedEconomy.shareXp(AwakenedEconomy.winXp(r.rank, getRank(totalPoints).id, r.kind), r.share);
         let xp = raw;
-        if (AwakenedEconomy.winXpCapped(r.kind)) { xp = AwakenedEconomy.pacedWinXp(raw, spent[r.day] || 0); spent[r.day] = (spent[r.day] || 0) + raw; }
+        if (AwakenedEconomy.winXpCapped(r.kind) || r.kind === 'raid') xp = _winCreditIn(L, r.kind, r.id, raw, r.day);
+        xp = Math.min(xp, V4_CATCHUP_MAX - rec.xp);
         totalPoints += xp; _trainFromWin(xp, 'balanced'); if (r.winDay) _winDayAdd(r.winDay);
         rec.wins++; rec.xp += xp;
       });
-      // the day's cap from here: what today's caught-up wins used, and nothing the habits did
-      dayXpLedger = { date: _xpDay(), raw: spent[getDeviceLocalDate()] || 0 };
-      try { localStorage.setItem('hb_day_xp_ledger', JSON.stringify(dayXpLedger)); } catch (_) {}
+      _winLedgerSave(L);
       if (rec.wins) {
         localStorage.setItem(V4_KEY, JSON.stringify(rec));
         save(); try { saveFlush(); } catch (_) {}
@@ -39376,7 +39399,7 @@
   function evaluateClass(currentCls) {
     if (!HABITS_ON) {   // 4.0 — a class is kept for good. A Civilian takes the one of the first stat to level 5; Sage, all three within 15%
       if (currentCls && currentCls !== 'CIVILIAN') return { class: currentCls };
-      const CLS = { STRENGTH: 'STR', DEFENSE: 'WILL', SPEED: 'FOCUS' };   // Warrior, Paladin, Assassin
+      const CLS = { STRENGTH: 'STR', DEFENSE: 'WILL', SPEED: 'FOCUS' };   // Warrior, Tank, Assassin
       const lv = STYLES3.map(function (s) { return { id: CLS[s.id], lv: styleLevel(s) }; }).sort(function (x, y) { return y.lv - x.lv; });
       const ok = lv.filter(function (l) { return l.lv >= CLASS_LV5_THRESHOLD; });
       if (!ok.length) return { class: 'CIVILIAN' };
@@ -41686,7 +41709,7 @@
         '<div class="cd-stats-label">' + (HABITS_ON ? 'UNIFIES ALL SIX STATS' : 'ALL THREE STATS') + '</div>' +
         '<div class="cd-stats-grid cd-stats-grid--six">' + tiles + '</div>';
     } else {
-      const sty = HABITS_ON ? null : STYLES3[{ STR: 0, WILL: 1, INT: 1, FOCUS: 2, VIT: 2 }[classKey]] || null;   // 4.0 — Warrior; Paladin and Mage; Assassin and Ranger
+      const sty = HABITS_ON ? null : STYLES3[{ STR: 0, WILL: 1, INT: 1, FOCUS: 2, VIT: 2 }[classKey]] || null;   // 4.0 — Warrior; Tank and Mage; Assassin and Ranger
       const st = HABITS_ON ? STATS.find(s => s.id === classKey) : sty;
       if (st) {
         const lv = sty ? styleLevel(sty) : (typeof statLevel === 'function')
@@ -42516,12 +42539,13 @@
     let hdr = document.getElementById('vows-header');
     if (!hdr) { hdr = document.createElement('div'); hdr.id = 'vows-header'; hdr.className = 'vows-header vows-header--hunts'; list.parentNode.insertBefore(hdr, list); }
     hdr.classList.remove('hidden');
-    const s = dayStreak();
+    const s = dayStreak(), xpDay = _winXpToday();
     hdr.innerHTML =
       '<div class="vows-header-row"><div class="vows-header-titles"><div class="vows-header-kicker" data-vows-kicker></div>' +
       '<div class="vows-header-title" data-vows-title></div></div>' +
       (_tbCanReopen() ? '<button class="vows-brief-btn" type="button" aria-label="Today’s briefing" data-vows-brief><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M5.6 14.5a4.4 4.4 0 0 1 8.8 0"/><path d="M2.5 14.5h15M4 17.3h12"/><path d="M10 4.2v2.3M4.3 6.6l1.6 1.6M15.7 6.6l-1.6 1.6M1.8 11h2M16.2 11h2"/></svg></button>' : '') +
-      (s.count > 0 ? '<div class="hb-streak' + (s.today ? ' hb-streak--on' : '') + '"><b>' + s.count.toLocaleString('en-US') + '</b> day streak</div>' : '') +
+      '<div class="hb-day">' + (s.count > 0 ? '<div class="hb-streak' + (s.today ? ' hb-streak--on' : '') + '"><b>' + s.count.toLocaleString('en-US') + '</b> day streak</div>' : '') +
+      (xpDay > 0 ? '<div class="hb-xp"><b>' + xpDay + '</b> / ' + AwakenedEconomy.WIN_XP_DAY_CAP + ' XP</div>' : '') + '</div>' +
       '</div>' + _vowsSegHtml();
     const tb = hdr.querySelector('[data-vows-brief]');
     if (tb) tb.addEventListener('click', function () { try { reopenTodaysBriefing(); } catch (e) { _logSwallow('tb:reopen', e); } });
@@ -44097,7 +44121,7 @@
     { id: 'avatar-ranger.png',   name: 'Ranger',   file: 'avatar-ranger.png'   },
     { id: 'avatar-mage.png',     name: 'Mage',     file: 'avatar-mage.png'     },
     { id: 'avatar-assassin.png', name: 'Assassin', file: 'avatar-assassin.png' },
-    { id: 'avatar-paladin.png',  name: 'Paladin',  file: 'avatar-paladin.png'  },
+    { id: 'avatar-paladin.png',  name: HABITS_ON ? 'Paladin' : 'Tank', file: 'avatar-paladin.png'  },
     { id: 'avatar-merchant.png', name: 'Merchant', file: 'avatar-merchant.png' },
     { id: 'avatar-sage.png',     name: 'Sage',     file: 'avatar-sage.png'     },
     { id: 'avatar-base.png',     name: 'Wanderer', file: 'avatar-base.png'     },
@@ -51004,7 +51028,7 @@
       body: 'Every boss asks for something real: steps, flights, calories, a workout, a night of sleep. Reach its number and it is beaten. Some take a day, some two or three, some a whole week.',
       tip:  'Your Hunts tab shows how far you are from each one.' },
     { id: 'rank', glyph: 'rank', title: 'RANK · XP',
-      body: 'A win pays experience by the boss’s rank: 20 at E and D, 30 at C, 45 at B, 60 at A, 75 at S. A boss below your rank pays less: half one rank down, a quarter two down, a tenth after that. Weekly bosses pay three times. In co-op you are paid your share: half the steps, half the XP. The Grinning God is worth 1,800, split by what each hunter did. Past 120 in a day wins pay half, and past 200 a tenth; weeklies and the raid always pay in full. Each rank is cut into three divisions, and opens the next gate.',
+      body: 'A win pays experience by the boss’s rank: 20 at E, 25 at D, 30 at C, 45 at B, 60 at A, 75 at S. A boss below your rank pays less: half one rank down, a quarter two down, a tenth after that. Weekly bosses pay three times. In co-op you are paid your share: half the steps, half the XP. The Grinning God is worth 1,800, split by what each hunter did. Solo and co-op wins pay up to 100 a day, and a co-op boss pays once a day, for your best kill of it. Weeklies, the Worldgate and the Grinning God pay on top of that; the Grinning God once a month. Each rank is cut into three divisions, and opens the next gate.',
       tip:  'Hunt at your own rank.' },
     { id: 'compound', glyph: 'stats', title: 'TRAINING',
       body: 'You choose what a win trains: Strength, Defense, Speed, or all three evenly. Half of its XP goes there. At level 5 a stat awakens your class, and level 20 is the top. Your souls bonus grows with every win, whatever you train.',
@@ -52034,7 +52058,7 @@
     VIT:   { name: 'Ranger',   color: '#ec4899', asset: 'avatar-ranger.png'   },
     INT:   { name: 'Mage',     color: '#3b82f6', asset: 'avatar-mage.png'     },
     FOCUS: { name: 'Assassin', color: '#eab308', asset: 'avatar-assassin.png' },
-    WILL:  { name: 'Paladin',  color: '#f97316', asset: 'avatar-paladin.png'  },
+    WILL:  { name: HABITS_ON ? 'Paladin' : 'Tank', color: '#f97316', asset: 'avatar-paladin.png'  },
     WLT:   { name: 'Merchant', color: '#f59e0b', asset: 'avatar-merchant.png' },
     SAGE:  { name: 'Sage',     color: '#8b5cf6', asset: 'avatar-sage.png'     },
   };
@@ -68533,7 +68557,7 @@
         }
       }
     }
-    try { payWin(cfg.id === AwakenedEconomy.RAID_BOSS ? 'raid' : 'coop', cfg.id, cfg.rank, '', _coopMyShare(inst)); } catch (e) { _logSwallow('coopAward:xp', e); }   // 4.0
+    try { payWin(cfg.id === AwakenedEconomy.RAID_BOSS ? 'raid' : 'coop', cfg.id, cfg.rank, _coopWonDay(inst), _coopMyShare(inst)); } catch (e) { _logSwallow('coopAward:xp', e); }   // 4.0
     try { earnSouls(reward, 'coop_' + cfg.id); } catch (e) { _logSwallow('coopAward:earnSouls', e); }
     try { _annotateCoopHistorySouls(inst.id, reward); } catch (_) {}   // W809 — history shows what was ACTUALLY earned (MVP + hunger mults included)
     let dropInfo = null;
@@ -69591,6 +69615,10 @@
       vals.forEach(function (v, i) { scores[i] += (Math.max(0, Number(v) || 0) / comb) * unitWeight; });
     });
     return scores;
+  }
+  // 4.0 — the day a hunt was finished, by the hunter's own clock ('' when it is not known: today).
+  function _coopWonDay(inst) {
+    try { const t = _hrTs(inst.resolved_at || inst.updated_at || inst.ends_at); return t > 0 && t <= Date.now() ? _localDateKey(new Date(t)) : ''; } catch (_) { return ''; }
   }
   // 4.0 — the part of a won hunt that was mine, 0 to 1: the share the result shows. Nobody's numbers known: an equal part.
   function _coopMyShare(inst) {
@@ -83228,7 +83256,7 @@
       'hb_todos_v1',              // W995 — to-dos (bounded: done ones clear after seven days)
       'hb_completions',
       'hb_training', 'hb_train_carry',          // 4.0 — what the hunter trains, and the part of a point left over
-      'hb_win_days',                            // 4.0 — hunts won per day: the streak is read from it (bounded: 2,000 days)
+      'hb_win_days', 'hb_win_ledger',                            // 4.0 — hunts won per day: the streak is read from it (bounded: 2,000 days)
       'hb_day_streak_seed', 'hb_day_streak_best', 'hb_day_streak_paid',   // 4.0
       'hb_v4', 'hb_v4_letter',                  // 4.0 — the switch happened (its catch-up must never pay twice), the letter was read
       'hb_streaks',
@@ -83455,7 +83483,7 @@
         });
         // 4.0 — a backup made before the switch has none of these: what this phone wrote (a new hunter's onboarding) must not
         // stand in for them, or the switch never runs for the hunter who came back.
-        if (!Object.prototype.hasOwnProperty.call(snapshot.keys, 'hb_v4')) ['hb_v4', 'hb_v4_letter', 'hb_win_days', 'hb_training', 'hb_train_carry', 'hb_day_streak_seed', 'hb_day_streak_best', 'hb_day_streak_paid'].forEach(k => { try { localStorage.removeItem(k); } catch (_) {} });
+        if (!Object.prototype.hasOwnProperty.call(snapshot.keys, 'hb_v4')) ['hb_v4', 'hb_v4_letter', 'hb_win_days', 'hb_win_ledger', 'hb_training', 'hb_train_carry', 'hb_day_streak_seed', 'hb_day_streak_best', 'hb_day_streak_paid'].forEach(k => { try { localStorage.removeItem(k); } catch (_) {} });
         // W690 — restore the dynamic completions-archive chunks too (allowlisted
         // by PREFIX; everything else in the snapshot outside SNAPSHOT_KEYS is
         // still ignored, preserving the allowlist security posture).

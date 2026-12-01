@@ -38239,7 +38239,9 @@ button.pcc-quote { width: calc(100% - 40px); cursor: pointer; -webkit-appearance
 .hb-row-bar i { display: block; height: 100%; background: #f5b842; }
 .hb-row--beaten .hb-row-bar { display: none; }
 .hb-health { width: 100%; margin-top: 14px; padding: 15px; border: 1px solid rgba(245,184,66,0.55); border-radius: 12px; background: none; color: #f5b842; font: inherit; font-size: 15px; font-weight: 700; }
-.hb-streak { padding: 6px 0; color: #a5a1b8; font-size: 14px; }
+.hb-day { text-align: right; padding: 4px 0; line-height: 1.35; }
+.hb-streak, .hb-xp { color: #a5a1b8; font-size: 14px; white-space: nowrap; }
+.hb-xp b { color: #f5f3fb; font-weight: 700; font-variant-numeric: tabular-nums; }
 .hb-streak b { color: #f5f3fb; font-weight: 700; font-variant-numeric: tabular-nums; }
 .hb-streak--on b { color: #f5b842; }
 /* the win screen: XP, souls, relic */

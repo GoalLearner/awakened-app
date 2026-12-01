@@ -4,7 +4,7 @@ name: CI
 # codemagic stays the last-line gate; this catches reds at commit time on the Windows-dev flow.
 on:
   push:
-    branches: [main]
+    branches: [main, v4]   # 4.0 is built and tested on its own branch until it ships
   pull_request:
 
 jobs:
