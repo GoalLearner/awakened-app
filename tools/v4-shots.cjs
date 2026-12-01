@@ -84,6 +84,8 @@ function seed(a) {
     }
     await page.evaluate(() => window.scrollTo(0, 0));
   }
+  if (only && only.includes('letter')) { await page.evaluate(() => window.__v4Letter()); await page.waitForTimeout(700); await shot('letter'); await page.evaluate(() => { const e = document.getElementById('v4-letter'); if (e) e.remove(); }); }
+  if (only && only.includes('brief')) { await tab('tab-habits'); await page.evaluate(() => { const b = document.querySelector('[data-vows-brief]'); if (b) b.click(); }); await page.waitForTimeout(3000); await shot('brief'); }
   if (want('ledger')) {
     await tab('tab-habits');
     for (const [k, i] of [['week', 0], ['month', 1], ['year', 2], ['marks', 3]]) {

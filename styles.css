@@ -38234,7 +38234,7 @@ button.pcc-quote { width: calc(100% - 40px); cursor: pointer; -webkit-appearance
 .hb-row + .hb-row { border-top: 1px solid rgba(255,255,255,0.055); }
 .hb-row-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .hb-row-name { font-size: 15px; font-weight: 600; color: #f5f3fb; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.hb-row-line { margin-top: 2px; font-size: 13px; color: #a5a1b8; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hb-row-line { margin-top: 1px; font-size: 13px; line-height: 1.4; color: #a5a1b8; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .hb-row-bar { margin-top: 7px; height: 2px; border-radius: 2px; background: rgba(255,255,255,0.10); overflow: hidden; }
 .hb-row-bar i { display: block; height: 100%; background: #f5b842; }
 .hb-row--beaten .hb-row-bar { display: none; }
@@ -38296,3 +38296,17 @@ button.pcc-quote { width: calc(100% - 40px); cursor: pointer; -webkit-appearance
 .lg-mbar { display: block; height: 8px; border-radius: 4px; background: rgba(255,255,255,0.05); overflow: hidden; }
 .lg-mbar b { display: block; height: 100%; background: #8b7bc4; }
 .lg-mrow em { font-style: normal; text-align: right; color: #f5f3fb; font-variant-numeric: tabular-nums; }
+.v4 .v4-hide { display: none !important; }
+/* The letter to everyone who was here before 4.0 */
+.v4-letter { position: fixed; inset: 0; z-index: 100020; display: flex; flex-direction: column; background: #0b0a12; opacity: 0; transition: opacity .3s ease; padding: calc(env(safe-area-inset-top, 0px) + 26px) 0 calc(env(safe-area-inset-bottom, 0px) + 18px); }
+.v4-letter.is-on { opacity: 1; }
+.v4l-in { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 0 26px; max-width: 560px; width: 100%; margin: 0 auto; }
+.v4-letter h1 { margin: 6px 0 20px; font-family: "Cinzel", Georgia, serif; font-size: 28px; line-height: 1.15; font-weight: 700; color: #f5b842; }
+.v4-letter p { margin: 0 0 16px; font-size: 17px; line-height: 1.5; color: #e6e3ef; }
+.v4-letter .v4l-sign { margin: 22px 0 26px; font-family: "Cinzel", Georgia, serif; font-size: 20px; color: #f5f3fb; }
+.v4l-train .sc-train { padding: 18px 0 8px; border-top: 1px solid rgba(255,255,255,0.08); }
+.v4l-foot { padding: 12px 26px 0; max-width: 560px; width: 100%; margin: 0 auto; }
+.v4l-go { width: 100%; padding: 17px; border: 0; border-radius: 14px; background: #f5b842; color: #17131f; font: inherit; font-size: 17px; font-weight: 800; }
+@media (prefers-reduced-motion: reduce) { .v4-letter { transition: none; } }
+.vows-header--hunts .vows-header-row { align-items: center; }
+.vows-header--hunts .vows-brief-btn { margin-left: auto; margin-right: 12px; }

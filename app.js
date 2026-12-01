@@ -35272,7 +35272,7 @@
   function updateDoubleXpBanner() {
     const el = document.getElementById('double-xp-banner');
     if (!el) return;
-    if (!isWeekend()) {
+    if (!HABITS_ON || !isWeekend()) {
       el.classList.add('hidden');
       return;
     }
@@ -36118,7 +36118,7 @@
         { title: '{rivalName} thinks you quit', body: 'A week out will do that. One session says otherwise. Show up and shut it down.' },
         { title: 'We kept the light on', body: "{daysGone} days is a while, but your board's still here and so is {rank}. Ready when you are." },
         { title: 'Your rank dropped to {rank} 📉', body: "A week away moved the whole pack past you. It's a climb back — but you've done harder. Start now." },
-        { title: 'Come home, {name}', body: "It's been a week. No lecture — just your spot, waiting. Log one vow and you're back in it." },
+        { title: 'Come home, {name}', body: HABITS_ON ? "It's been a week. No lecture — just your spot, waiting. Log one vow and you're back in it." : "It's been a week. Your spot is waiting. One hunt and you're back in it." },
         { title: 'Still time to answer', body: '{daysGone} days gone, {rank} on the board, {rivalName} out in front. One step back in changes everything.' },
         { title: '{rivalName} pulled way ahead', body: "A full week's head start. Big gap, not a wall. Get back in and start closing it tonight." },
       ],
@@ -36840,6 +36840,7 @@
   // yesterday, absorbing each via Honest Day. Otherwise the streak breaks
   // and a comeback flag is queued. (W918: the Shield absorb is gone.)
   function processStreakRollover() {
+    if (!HABITS_ON) return;   // 4.0 — switched off, the old streaks stand still
     FORGIVENESS_PACK_IDS.forEach(packId => {   // W482 — includes 'custom' so a missed custom day consumes a shield / Honest-Rest, same as a pack
       // W482 review fix — a custom streak is DORMANT while the user is on a preset pack (the custom
       // compound is latched off then). Don't roll it over: leave it frozen — no break — for a
@@ -38940,6 +38941,45 @@
     else if (!levelUpActive && achQueue.length && !achPopupTimer) drainAchQueue();
   }
 
+  // ── The letter ── once, to a hunter who was here before 4.0, the first time it opens. It comes before everything else.
+  const V4_LETTER_KEY = 'hb_v4_letter';
+  function _v4LetterHtml(rec) {
+    const n = function (v) { return Number(v || 0).toLocaleString('en-US'); };
+    return '<div class="v4l-in"><h1>Awakened is changing</h1>' +
+      '<p>From now on, your rank and stats grow when you beat bosses. Habits are gone.</p>' +
+      '<p>Most of you play for the bosses, and bosses run on what you really do: your steps, stairs, calories, workouts and sleep. So now the whole game does.</p>' +
+      '<p>You keep everything. Your rank, levels, souls, gear, kills and streak are all here, and your habit history is saved.</p>' +
+      (rec.wins > 0 ? '<p>Your last 14 days are already counted: ' + n(rec.wins) + (rec.wins === 1 ? ' win, ' : ' wins, ') + n(rec.xp) + ' XP.</p>' : '') +
+      '<p class="v4l-sign">Richie</p>' +
+      '<div class="v4l-train">' + _trainingHtml() + '</div></div>' +
+      '<div class="v4l-foot"><button type="button" class="v4l-go">Hunt</button></div>';
+  }
+  function _v4LetterDue() {
+    const rec = _v4State();
+    if (HABITS_ON || !rec || rec.fresh) return null;
+    try { if (localStorage.getItem(V4_LETTER_KEY)) return null; } catch (_) { return null; }
+    if (typeof needsOnboarding !== 'undefined' && needsOnboarding) return null;
+    return rec;
+  }
+  function _v4LetterShow(force) {
+    const rec = force ? (_v4State() || { wins: 0, xp: 0 }) : _v4LetterDue();
+    if (!rec || document.getElementById('v4-letter')) return false;
+    if (!force && _stageDefer('v4letter', 1, function () { _v4LetterShow(false); }, ['v4letter'])) return true;
+    const el = document.createElement('div');
+    el.id = 'v4-letter'; el.className = 'v4-letter'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Awakened is changing');
+    el.innerHTML = _v4LetterHtml(rec);
+    document.body.appendChild(el);
+    void el.offsetWidth; el.classList.add('is-on');
+    el.querySelector('.v4l-go').addEventListener('click', function () {
+      try { localStorage.setItem(V4_LETTER_KEY, '1'); } catch (_) {}
+      try { _hapticTick('MEDIUM'); } catch (_) {}
+      el.classList.remove('is-on');
+      setTimeout(function () { el.remove(); try { if (currentTab !== 'habits') switchTab('habits'); } catch (_) {} try { if (levelUpQueue.length && !levelUpActive) drainLevelUpQueue(); } catch (_) {} }, 320);
+    });
+    return true;
+  }
+  try { window.__v4Letter = function () { return _v4LetterShow(true); }; } catch (_) {}   // QA
+
   // ── The payout ── kind: 'daily' (a solo boss), 'weekly', 'coop', 'raid', 'worldgate'. `day` = the local day it was won.
   let _winPaid = null;   // the last win paid, for the results screen: { id, xp, style, at }
   function payWin(kind, id, rank, day) {
@@ -38962,11 +39002,19 @@
     try { renderRank(); } catch (_) {}
     try { updateProgress(); } catch (_) {}
     try { if (currentTab === 'habits') { _huntTabHeader(); _applyHabitsView(); _renderHuntBoard(); } } catch (_) {}
+    try { Notif.scheduleDailyCheckin(); } catch (_) {}   // the evening note has nothing to say now
     clearTimeout(_progTimer);
     _progTimer = setTimeout(_progressSettle, 900);
     return xp;
   }
-  // XP and wins of one local day, for the strip under the header: what each paid win added.
+  function _eveningNote() {
+    const s = dayStreak();
+    if (s.today || s.count < 2) return null;
+    let gap = 0;
+    try { gap = Math.max(0, (Number(BOSSES.the_steel_wolf.stepThreshold) || 2000) - _hbReadings().steps); } catch (_) {}
+    return { title: 'Keep your ' + s.count.toLocaleString('en-US') + ' day streak', body: gap > 0 ? 'The Steel Wolf is ' + gap.toLocaleString('en-US') + ' steps away.' : 'You have walked enough to win a hunt today.' };
+  }
+  // The last win's XP, for the results screen that shows it.
   function _winXpFor(id) { return (_winPaid && _winPaid.id === id && Date.now() - _winPaid.at < 15000) ? _winPaid.xp : 0; }
 
   // ── The switch ── once per hunter, the first 4.0 boot that has a hunter in it: the streak is seeded from Perfect Days,
@@ -42012,6 +42060,7 @@
   // gate already retires it forever once they've earned any XP).
   let _firstVowPointerDismissed = false;
   function _maybeShowFirstVowPointer() {
+    if (!HABITS_ON) return;   // 4.0
     const existing = document.getElementById('first-vow-pointer');
     if (_firstVowPointerDismissed || localStorage.getItem('hb_first_vow_pointer_seen')) {
       if (existing) existing.remove();
@@ -42340,8 +42389,11 @@
     hdr.innerHTML =
       '<div class="vows-header-row"><div class="vows-header-titles"><div class="vows-header-kicker" data-vows-kicker></div>' +
       '<div class="vows-header-title" data-vows-title></div></div>' +
+      (_tbCanReopen() ? '<button class="vows-brief-btn" type="button" aria-label="Today’s briefing" data-vows-brief><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M5.6 14.5a4.4 4.4 0 0 1 8.8 0"/><path d="M2.5 14.5h15M4 17.3h12"/><path d="M10 4.2v2.3M4.3 6.6l1.6 1.6M15.7 6.6l-1.6 1.6M1.8 11h2M16.2 11h2"/></svg></button>' : '') +
       (s.count > 0 ? '<div class="hb-streak' + (s.today ? ' hb-streak--on' : '') + '"><b>' + s.count.toLocaleString('en-US') + '</b> day streak</div>' : '') +
       '</div>' + _vowsSegHtml();
+    const tb = hdr.querySelector('[data-vows-brief]');
+    if (tb) tb.addEventListener('click', function () { try { reopenTodaysBriefing(); } catch (e) { _logSwallow('tb:reopen', e); } });
   }
   // renderHabits, with habits off.
   function _renderHunts(opts) {
@@ -46637,6 +46689,7 @@
   function checkStreakDanger() {
     const el = document.getElementById('streak-danger');
     if (!el) return;
+    if (!HABITS_ON) { el.classList.add('hidden'); return; }
 
     // Only show on the habits tab and only if there are incomplete habits
     if (currentTab !== 'habits') { el.classList.add('hidden'); return; }
@@ -46726,6 +46779,7 @@
   function checkLockedInNudge() {
     const el = document.getElementById('lockedin-nudge');
     if (!el) return;
+    if (!HABITS_ON) { el.classList.add('hidden'); return; }
 
     if (!shouldShowLockedInNudge()) {
       el.classList.add('hidden');
@@ -46755,6 +46809,7 @@
   function checkMorningRoutineNudge() {
     const el = document.getElementById('morning-nudge');
     if (!el) return;
+    if (!HABITS_ON) { el.classList.add('hidden'); return; }
 
     // Always evaluate Locked-In first so its visibility state is current
     checkLockedInNudge();
@@ -51324,7 +51379,7 @@
   function _faGuideSync() {
     const el = document.getElementById('fa-program-guide');
     if (!el) return;
-    const show = (typeof _jumpProgramUnlocked === 'function') && _jumpProgramUnlocked();
+    const show = HABITS_ON && (typeof _jumpProgramUnlocked === 'function') && _jumpProgramUnlocked();
     el.classList.toggle('hidden', !show);
     if (!show) return;
     try {   // W1021 — the row names the program day
@@ -51544,7 +51599,7 @@
   // existing XP reward. The per-break storage key alone prevents
   // re-fire of the retention moment for the same break.
   function showStreakLossCoachmark() {
-    if (!pendingComeback) return false;
+    if (!HABITS_ON || !pendingComeback) return false;
     if (typeof pendingComeback.brokenStreak !== 'number' || pendingComeback.brokenStreak < 3) return false;
     const breakDate = String(pendingComeback.breakDate || '');
     if (!/^\d{4}-\d{2}-\d{2}$/.test(breakDate)) return false;
@@ -51644,6 +51699,7 @@
     ['recap',    'dom',  function () { return _stageOn('#wr-overlay'); }],
     ['friday',   'dom',  function () { return _stageVis('fri-challenge-overlay'); }],
     ['notif',    'dom',  function () { return _stageVis('notif-explain-overlay'); }],
+    ['v4letter', 'dom',  function () { return _stageOn('#v4-letter'); }],   // 4.0
     ['health',   'dom',  function () { return _stageOn('#hk-preprompt-overlay'); }],
     ['stone',    'dom',  function () { return _stageOn('#stone-overlay'); }],
     ['arise',    'dom',  function () { return _stageOn('.arise-overlay'); }],
@@ -72199,7 +72255,7 @@
     if (localStorage.getItem('hb_welcomed') !== '1') return false;
     // v3 Phase 1z.283 W176 — Active-count gate. The briefing is built
     // from active vows (W172); no active vows = nothing to brief on.
-    if (!habits || getActiveHabitCount() === 0) return false;
+    if (HABITS_ON && (!habits || getActiveHabitCount() === 0)) return false;
 
     // Day 1 grace period — origin date is today's local date. The user
     // is fresh from onboarding; don't pile another modal on top.
@@ -72252,6 +72308,7 @@
   }
   /** Consecutive days with a sealed vow, counting back from yesterday (and today once it has one). */
   function _tbStreak() {
+    if (!HABITS_ON) return dayStreak().count;   // 4.0
     let d = _tbSealsOn(today) ? today : prevDay(today), n = 0;
     while (n < 3650 && _tbSealsOn(d)) { n++; d = prevDay(d); }
     return n;
@@ -72316,6 +72373,7 @@
    *  perfect days. "Best week yet" is by RATE (kept ÷ scheduled) so adding vows never fakes it. */
   function _tbRecap(opts) {
     opts = opts || {};
+    if (!HABITS_ON) return null;   // 4.0 — it recapped vows
     const thisWs = _weekStartOf(today);
     if (!opts.force) { try { if (localStorage.getItem(TB_RECAP_KEY) === thisWs) return null; } catch (_) {} }
     let ws = thisWs; for (let i = 0; i < 7; i++) ws = prevDay(ws);   // last week's Monday
@@ -72997,7 +73055,7 @@
   function _tbCanReopen() {
     try {
       if (localStorage.getItem('hb_welcomed') !== '1') return false;
-      if (!habits || getActiveHabitCount() === 0) return false;
+      if (HABITS_ON && (!habits || getActiveHabitCount() === 0)) return false;
       const origin = (originBeginning && originBeginning.dateISO) || null;
       return origin !== getDeviceLocalDate();
     } catch (_) { return false; }
@@ -78983,7 +79041,7 @@
     async function rescheduleAll(habitsList, todayStr, completionsToday) {
       await cancelAll();
       if (isDisabled() || isPaused()) return;
-      const r = reminders();
+      const r = HABITS_ON ? reminders() : {};   // 4.0
       const entries = [];
       Object.keys(r).forEach(habitId => {
         const habit = habitsList.find(h => h.id === habitId);
@@ -79200,6 +79258,7 @@
         const _clear = [{ id: DIGEST_NOTIF_ID }];
         for (let i = 0; i < DIGEST_RUN_DAYS; i++) _clear.push({ id: DIGEST_ID_BASE + i });
         await p.cancel({ notifications: _clear });
+        if (!HABITS_ON) return false;   // 4.0 — it counted the day's vows
         // TIMEZONE: Capacitor's schedule.on.{hour,minute} is interpreted
         // by iOS as DEVICE-LOCAL time, not UTC and not the app's PT
         // anchor. That's the right behavior — a user in NYC who picks
@@ -79276,6 +79335,7 @@
     }
     async function scheduleLastCall() {
       await cancelLastCall();
+      if (!HABITS_ON) return false;   // 4.0
       const p = plugin();
       if (!p || !isNative()) return false;
       if (isDisabled() || isPaused()) return false;
@@ -79319,10 +79379,13 @@
       // Compute progress + copy at SCHEDULE time. (We re-schedule on
       // every meaningful change, so this is always fresh for the next
       // fire.)
-      const { completed, total } = getTodaysHabitProgress();
-      const state = getCheckinProgressState(completed, total);
-      if (!state) return false;     // no scheduled habits today
-      const cc = pickCheckinCopy(state, completed, total);   // W586 — {title, body}
+      let cc = null;
+      if (HABITS_ON) {
+        const { completed, total } = getTodaysHabitProgress();
+        const state = getCheckinProgressState(completed, total);
+        if (!state) return false;     // no scheduled habits today
+        cc = pickCheckinCopy(state, completed, total);   // W586 — {title, body}
+      } else cc = _eveningNote();   // 4.0 — only when a streak is alive and today has no win yet
       if (!cc || !cc.body) return false;
 
       // Quiet hours — skip if 18:00 falls inside the user's quiet window.
@@ -79368,6 +79431,7 @@
     }
     async function scheduleMidDayCheckin() {
       await cancelMidDayCheckin();
+      if (!HABITS_ON) return false;   // 4.0
       const p = plugin();
       if (!p || !isNative()) return false;
       if (isDisabled() || isPaused()) return false;
@@ -83986,7 +84050,7 @@
     try { loadSouls(); } catch (_) {}
     try { tryGrantDailyLoginBonus(); } catch (_) {}
     try { refreshSoulsDisplay(); } catch (_) {}
-    try { _v4Switch(); } catch (e) { _logSwallow('v4:switch', e); }   // 4.0 — after the souls are loaded (a streak reward can pay)
+    try { _v4Switch(); setTimeout(function () { try { _v4LetterShow(false); } catch (_) {} }, 1200); } catch (e) { _logSwallow('v4:switch', e); }   // 4.0 — after the souls are loaded (a streak reward can pay)
     try { checkMissedNightForInsomniac(); } catch (_) {}
     try { checkMissedDayForSteelWolf(); } catch (_) {}
     // v3 Phase 1v D-rank — all three are streakTarget=1 daily, so
