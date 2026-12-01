@@ -90,15 +90,15 @@ test.describe('Armor upgrades worth the souls (W1110)', () => {
   test('the relic sheet names every stat the levels add', async ({ page }) => {
     await boot(page, { mantle_of_the_sovereign: owned(3) });
     await openRelic(page, 'mantle_of_the_sovereign');
-    await expect(page.locator('#carddetail-upgrade .cdu-current')).toHaveText('+3 STR +4 VIT +1 INT +2 FOCUS +2 WILL from upgrades');
+    await expect(page.locator('#carddetail-upgrade .cdu-current')).toHaveText('+3 MELEE +5 MAGIC +4 RANGED from upgrades');
     await expect(page.locator('#carddetail-upgrade-btn')).toHaveText('MAX LEVEL');
   });
 
   test("the next level's gain, before buying it", async ({ page }) => {
     await boot(page, { mantle_of_the_sovereign: owned(1) }, 100000);
     await openRelic(page, 'mantle_of_the_sovereign');
-    await expect(page.locator('#carddetail-upgrade .cdu-current')).toHaveText('+1 STR +1 VIT +1 FOCUS +1 WILL from upgrades');
-    await expect(page.locator('#carddetail-upgrade .cdu-gain')).toHaveText('Next: +1 STR +2 VIT +1 INT');
+    await expect(page.locator('#carddetail-upgrade .cdu-current')).toHaveText('+1 MELEE +1 MAGIC +2 RANGED from upgrades');
+    await expect(page.locator('#carddetail-upgrade .cdu-gain')).toHaveText('Next: +1 MELEE +3 MAGIC');
   });
 
   test("the relic's PWR counts the whole gain", async ({ page }) => {

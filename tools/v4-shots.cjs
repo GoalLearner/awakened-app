@@ -25,14 +25,14 @@ function seed(a) {
   localStorage.setItem('hb_perfect_streak', JSON.stringify({ count: 12, lastDate: a.days[1], prevCount: 11, prevLastDate: a.days[2] }));
   localStorage.setItem('hb_stats', JSON.stringify({ STR: { pts: 980 }, VIT: { pts: 1450 }, INT: { pts: 620 }, FOCUS: { pts: 1210 }, WILL: { pts: 840 }, WLT: { pts: 300 } }));
   localStorage.setItem('hb_class', JSON.stringify('VIT'));
-  localStorage.setItem('hb_leaderboard', JSON.stringify({ steps_daily: steps, flights_daily: fl, sleep_hours_daily: sl, workout_daily: wo, energy_daily: en, lifetime_steps_total: 812000 }));
+  if (!a.bare) localStorage.setItem('hb_leaderboard', JSON.stringify({ steps_daily: steps, flights_daily: fl, sleep_hours_daily: sl, workout_daily: wo, energy_daily: en, lifetime_steps_total: 812000 }));
   localStorage.setItem('hb_whats_new_seen', '99.99.99'); localStorage.setItem('hb_onboarding_first_xp_date', '2026-01-01');
   localStorage.setItem('hb_dd_v1', JSON.stringify({ day: 3, sealed: [true, true, true], done: true, startedAt: 1 }));
   localStorage.setItem('hb_souls', JSON.stringify({ balance: 2460, totalEarned: 9000, totalSpent: 6540, lastDailyBonusDate: '2999-01-01' }));
   localStorage.setItem('hb_daily_insight_last_shown', a.days[0]);
   const now = Date.now();
   const beaten = (n, ago) => ({ kill_count: n, streak: 0, engaged: false, last_defeated_at: new Date(now - ago * 3600e3).toISOString() });
-  localStorage.setItem('hb_bosses', JSON.stringify({
+  if (!a.bare) localStorage.setItem('hb_bosses', JSON.stringify({
     the_steel_wolf: beaten(31, 1), the_insomniac: beaten(12, 4), the_sweat_imp: beaten(20, 30), the_carouser: beaten(9, 50), the_glass_strider: beaten(14, 1),
     the_iron_warden: beaten(4, 90), the_dream_tyrant: beaten(6, 40), the_ember_glutton: beaten(3, 60),
     the_marathon_wraith: { kill_count: 5, streak: 0, engaged: true, engaged_at: new Date(now - 3 * 3600e3).toISOString(), hunt_started_at: now - 3 * 3600e3, hunt_expires_at: now + 21 * 3600e3 },
@@ -45,10 +45,10 @@ function seed(a) {
   const ctx = await browser.newContext({ viewport: { width: opt('w', 393), height: opt('h', 852) }, deviceScaleFactor: 2, serviceWorkers: 'block' });
   const page = await ctx.newPage();
   page.on('pageerror', (e) => console.log('PAGEERROR', e.message.slice(0, 200)));
-  await page.addInitScript(seed, { fresh: FRESH, points: opt('points', 2350), days: Array.from({ length: 60 }, (_, i) => day(i)), v4seen: !args.includes('--letter') });
+  await page.addInitScript(seed, { fresh: FRESH, bare: args.includes('--bare'), points: opt('points', 2350), days: Array.from({ length: 60 }, (_, i) => day(i)), v4seen: !args.includes('--letter') });
   await page.goto('http://localhost:' + PORT + '/');
   await page.waitForFunction(() => !!document.querySelector('#tab-habits'));
-  await page.evaluate(() => {
+  if (!args.includes('--bare')) await page.evaluate(() => {
     const H = window.Health; if (!H) return;
     H.isAvailable = () => true; H.permissionStatus = () => 'granted'; H.hasReadPermission = () => true;
     const t0 = new Date(); t0.setHours(0, 0, 0, 0); const t = t0.getTime();
@@ -86,7 +86,9 @@ function seed(a) {
   }
   if (only && only.includes('letter')) { await page.evaluate(() => window.__v4Letter()); await page.waitForTimeout(700); await shot('letter'); await page.evaluate(() => { const e = document.getElementById('v4-letter'); if (e) e.remove(); }); }
   if (only && only.includes('brief')) { await tab('tab-habits'); await page.evaluate(() => { const b = document.querySelector('[data-vows-brief]'); if (b) b.click(); }); await page.waitForTimeout(3000); await shot('brief'); }
+  if (only && only.includes('statsheet')) { await tab('tab-profile'); await page.evaluate(() => document.querySelector('#sc-radar-wrap [data-statid="MAGIC"]').dispatchEvent(new MouseEvent('click', { bubbles: true }))); await page.waitForTimeout(900); await shot('statsheet'); await page.evaluate(() => { const c = document.getElementById('stat-detail-close'); if (c) c.click(); }); await page.waitForTimeout(500); }
   if (only && only.includes('win')) {
+    await page.evaluate(() => { const c = document.querySelector('#rh-sheet [data-rh-close]'); if (c) c.click(); }); await page.waitForTimeout(900);
     const ev = (id, name, rank, xp, souls, k) => page.evaluate((a) => window.__queueBossResult({ bossId: a[0], bossName: a[1], rank: a[2], kill_count: a[5], conditionLabel: 'Walk 4,000 steps', souls: a[4], xp: a[3], drop: null }), [id, name, rank, xp, souls, k]);
     await ev('the_marathon_wraith', 'The Marathon Wraith', 'C', 30, 200, 99); await page.waitForTimeout(5200); await shot('win'); await page.mouse.click(196, 800); await page.waitForTimeout(1500);
   }

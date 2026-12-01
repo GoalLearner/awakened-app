@@ -38251,7 +38251,7 @@ button.pcc-quote { width: calc(100% - 40px); cursor: pointer; -webkit-appearance
 .sc-train-h { margin-bottom: 8px; font-size: 14px; font-weight: 600; color: #b4b0c6; }
 .sc-train-seg .seg-btn { font-size: 12.5px; letter-spacing: 0.6px; }
 .sc-metrics--three { grid-template-columns: repeat(3, 1fr) !important; }
-.stat-detail-train { width: 100%; margin: 6px 0 4px; padding: 14px; border: 1px solid var(--sd-color); border-radius: 12px; background: none; color: #f5f3fb; font: inherit; font-size: 15px; font-weight: 700; }
+.stat-detail-train { width: calc(100% - 40px); margin: 6px 20px 4px; padding: 14px; border: 1px solid var(--sd-color); border-radius: 12px; background: none; color: #f5f3fb; font: inherit; font-size: 15px; font-weight: 700; }
 .stat-detail-train.is-on { border-color: rgba(255,255,255,0.12); color: #a5a1b8; }
 .stat-detail-train.hidden { display: none; }
 /* Onboarding: what you train */

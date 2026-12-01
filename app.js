@@ -28348,7 +28348,7 @@
     const souls = (d.souls != null && d.souls > 0) ? '<div class="hr-rc hr-souls hr-rv"><span class="hr-lab">Souls</span><b class="hr-big">+<span class="hr-cnt" data-to="' + (d.souls | 0) + '">0</span></b></div>' : '';
     const relic = d.relic === false ? ''   // W981 — not known on this device: say nothing rather than guess
       : d.relic ? '<div class="hr-rc hr-rv"><span class="hr-lab">Relic</span><span class="hr-rn">' + esc(d.relic.n) + '</span><span class="hr-rr">' + esc(d.relic.r) + '</span></div>'
-      : '<div class="hr-rc hr-none hr-rv"><span class="hr-lab">Relic</span><span class="hr-rn">Souls only this time</span></div>';
+      : '<div class="hr-rc hr-none hr-rv"><span class="hr-lab">Relic</span><span class="hr-rn">' + (HABITS_ON ? 'Souls only this time' : 'None this time') + '</span></div>';
     const xp = d.xp > 0 ? _hrXpCell(d.xp) : '';   // 4.0
     return '<div class="hr-reward' + (xp ? ((souls && relic) ? ' hr-three' : '') : ((souls && relic) ? '' : ' hr-one')) + '">' + xp + souls + relic + '</div>';
   }
@@ -28579,7 +28579,7 @@
     const xp = rows.reduce(function (a, d) { return a + (Number(d.xp) || 0); }, 0);
     const relics = rows.filter(function (d) { return !!d.relic; }).length;
     const sealed = rows.filter(function (d) { return d.relic && /sealed/i.test(d.relic.n); }).length;
-    const relicLine = relics === 0 ? 'Souls only this time' : relics === 1 ? '1 relic' : relics + ' relics';
+    const relicLine = relics === 0 ? (HABITS_ON ? 'Souls only this time' : 'None this time') : relics === 1 ? '1 relic' : relics + ' relics';
     const relicSub = sealed ? (sealed === 1 ? '1 sealed · revealed next' : sealed + ' sealed · revealed next') : '';
     return '<div class="hr-eyebrow hr-rv">' + (solo ? 'Solo hunts' : 'Co-op hunts') + ' · ' + n + ' down</div>' +
       '<div class="hr-hero">' + _hrPortHtml(lead) + _hrBurstHtml() + '</div>' +
