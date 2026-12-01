@@ -1,0 +1,13 @@
+A quote on your card, a ring for floor 100, and fixes.
+
+• A quote on your card: pick one of the app's quotes for your player card. Anyone who opens your card sees it.
+• A ring for floor 100: beat floor 100 of the Ascent and the Signet of the Second Awakened is yours, a mythic ring that can't be bought or sold. If you've already beaten it, it's waiting for you.
+• See every set: set bonuses show their relics. The ones you wear, the ones you own, and where to find the rest.
+• Your hunts stay in view: a boss that is ready to strike no longer hides the hunts you have running.
+• Wins that went missing: a boss win could be erased and the boss offered again. That can't happen now, and recent wins lost that way come back.
+• Pacts that answer: a pact nobody answers ends after a week and returns your souls. If you can't join one, the app says what is in the way.
+• Ranks on your drops: Drop History and Hunter Activity show each relic's rank and the boss it came from.
+• Collection Log: every gate counts exactly the relics it lists.
+• A mythic drop no longer leaves you on a dark screen.
+• The step average on your card leaves out days with no steps recorded.
+• The Armory and the leaderboards are simpler.
