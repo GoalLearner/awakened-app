@@ -1,7 +1,8 @@
 /**
- * Awakened -- the owner's souls (W1368).
+ * Awakened -- the owner's souls are closed (W1372).
  *
- * Owner 2026-11-30: "can you also give my account 500K Souls?" Once, to the account the server calls the owner; nobody else.
+ * Owner 2026-11-30: "can you also give my account 500K Souls?" (W1368, build 709, taken), then "make sure to close the 500,000
+ * souls for anyone else". The grant is gone from the app: nobody gets souls for a role, the owner included.
  */
 import { test, expect, Page } from '@playwright/test';
 
@@ -23,33 +24,21 @@ async function boot(page: Page, role: string | null, extra: Record<string, strin
   await page.waitForTimeout(5200);
 }
 const balance = (page: Page) => page.evaluate(() => JSON.parse(localStorage.getItem('hb_souls')!).balance as number);
-const grants = (page: Page) => page.evaluate(() => JSON.parse(localStorage.getItem('hb_souls_ledger') || '[]').filter((x: any) => x.type === 'owner_grant').map((x: any) => [x.delta, x.label]));
 
-test('the owner gets 500,000 once, listed as a developer grant; opening the app again pays nothing', async ({ page }) => {
-  await boot(page, 'owner');
-  const after = await balance(page);
-  expect(after).toBeGreaterThanOrEqual(502_173); expect(after).toBeLessThan(502_400);
-  expect(await grants(page)).toEqual([[500_000, 'Developer grant']]);
-  await page.reload(); await page.waitForTimeout(5200);
-  expect(await balance(page)).toBe(after);
-  expect(await grants(page)).toHaveLength(1);
-});
-for (const role of ['mod', 'none', null]) {
-  test('nobody else gets it: ' + (role || 'never opened the Community'), async ({ page }) => {
+for (const role of ['owner', 'mod', 'none', null]) {
+  test('no souls for a role: ' + (role || 'never opened the Community'), async ({ page }) => {
     await boot(page, role);
     expect(await balance(page)).toBeLessThan(2_500);
-    expect(await grants(page)).toEqual([]);
-    expect(await page.evaluate(() => localStorage.getItem('hb_owner_souls_2026_11_30'))).toBeNull();
+    expect(await page.evaluate(() => JSON.parse(localStorage.getItem('hb_souls_ledger') || '[]').filter((x: any) => x.type === 'owner_grant').length)).toBe(0);
   });
 }
-test('a restored save that already has it pays nothing', async ({ page }) => {
-  await boot(page, 'owner', { hb_owner_souls_2026_11_30: '1' });
-  expect(await balance(page)).toBeLessThan(2_500);
+test('the one grant that was taken keeps its souls and its name in the history', async ({ page }) => {
+  await boot(page, 'owner', { hb_owner_souls_2026_11_30: '1', hb_souls: JSON.stringify({ balance: 502_173, totalEarned: 502_173, totalSpent: 0, lastDailyBonusDate: '2999-01-01' }) });
+  expect(await balance(page)).toBeGreaterThanOrEqual(502_173);
+  expect(await balance(page)).toBeLessThan(503_000);
 });
-test('a test hunter never gets it', async ({ page }) => {
+test('the app carries no such grant', async ({ page }) => {
   await boot(page, null);
-  await page.evaluate(() => { (window as any).__awkSandbox.active = () => true; localStorage.setItem('hb_board_cache_v1', JSON.stringify({ topics: [], me: { role: 'owner' } })); });
-  await page.evaluate(() => (document.querySelector('#settings-btn, [aria-label="Settings"]') as HTMLElement | null)?.click());
-  await page.waitForTimeout(800);
-  expect(await balance(page)).toBeLessThan(2_500);
+  const src = await page.evaluate(async () => (await fetch('/app.js')).text());
+  for (const gone of ['_ownerSoulsGrant', 'OWNER_SOULS', "earnSouls(500"]) expect(src.includes(gone), gone).toBe(false);
 });
