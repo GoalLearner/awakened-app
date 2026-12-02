@@ -84,7 +84,7 @@ for icon in tab-status tab-habits tab-stats tab-history tab-dungeon tab-items ta
   cp "assets/tab-icons/$icon.png" "www/assets/tab-icons/$icon.png"
 done
 mkdir -p www/assets/stat-icons
-for icon in stat-str stat-vit stat-int stat-focus stat-will stat-wlt; do
+for icon in stat-str stat-vit stat-int stat-focus stat-will stat-wlt stat-def stat-spd; do
   cp "assets/stat-icons/$icon.png" "www/assets/stat-icons/$icon.png"
 done
 mkdir -p www/assets/habit-icons
