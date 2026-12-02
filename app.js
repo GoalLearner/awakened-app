@@ -14403,13 +14403,24 @@
   // Nightfall ~85% / Duskforge ~63%, F1-90 ~100%. Floor curve UNCHANGED. All three
   // styles stay reachable by skewed builds; the ~0.55×maxHP per-move damage cap
   // still pins fights at ~5 turns — see Arena.simAscent.)
+  // Stats that matter (owner 2026-12-01: "Retune per floor"): stat levels now power up relics, so a hunter is stronger than
+  // the curve above was drawn for. Each floor is raised by what a hunter there gains, so it stays about as hard as it was:
+  // nothing on floors 1-5 (new hunters have no levels to speak of), rising to the summit, where a fully trained hunter with
+  // the best relics gains the most. Floors 101 and 102 build on floor 100, so they rise with it. Fitted by the balance sim
+  // against the real hunters' saves (read-only) and the W1069/W1344/W1348 summit numbers.
+  let STAT_RETUNE_TOP = 0.32, STAT_RETUNE_EXP = 2.5;
+  function _ascentStatRetune(f) {
+    if (f <= 5) return 1;
+    const t = Math.min(1, (Math.min(f, ASCENT_FLOORS) - 5) / (ASCENT_FLOORS - 5));
+    return 1 + STAT_RETUNE_TOP * Math.pow(t, STAT_RETUNE_EXP);
+  }
   function _ascentFloorPower(floor) {
     const f = Math.max(1, floor);
     if (f <= 5) return _ASCENT_RAMP_ANCHOR + _ASCENT_RAMP_SLOPE * (f - 1);
     let p = _ASCENT_BASE * Math.pow(f, _ASCENT_EXP);
     if (f >= 91 && f <= 99) p *= _ASCENT_SUMMIT_PLATEAU;   // W511 — summit-approach plateau (regulars only; boss floors excluded)
     if (f >= 75 && f <= 99) p *= _ASCENT_LATE_BUFF;        // W671 — late-tower +25% challenge (F100/First Awakened excluded)
-    return (f % 10 === 0) ? p * _ASCENT_BOSS_BUMP : p;
+    return ((f % 10 === 0) ? p * _ASCENT_BOSS_BUMP : p) * _ascentStatRetune(f);   // stats that matter
   }
   function _ascentIsBoss(floor) { return floor % 10 === 0 || floor > ASCENT_FLOORS; }   // W1344 — every floor past the summit is a boss floor
 
@@ -14836,6 +14847,10 @@
   // ── combat derivation ────────────────────────────────────────────
   // effective stat = stat LEVEL (1..20) + equipped-gear bonus for that
   // stat. Gear bonuses are lowercase-keyed; stats are uppercase-id'd.
+  // Stats that matter (owner 2026-12-01, "Stats multiply relics"): a stat's level adds 2% to the relic power on its side, so
+  // level 20 is +40%. Before this a fully trained hunter got a fifth of their power from stats; now about two fifths.
+  const STAT_RELIC_BOOST = 0.02;
+  function _statRelic(lv, g) { return (Number(g) || 0) * (1 + STAT_RELIC_BOOST * Math.max(0, Math.min(20, Number(lv) || 0))); }
   function _arenaPlayerStatline() {
     // v3 W209 — read the LIVE Hunter Build (hb_hunter_build) gear — the
     // SAME source the Armory's EQUIPMENT BONUSES panel displays — via
@@ -14856,7 +14871,7 @@
       // string (not a number) would string-concat here and poison the whole power calc to
       // NaN (which renders as POWER 0). Force a finite number; bad data contributes 0.
       const g = Number(gear[st.id.toLowerCase()]);
-      out[st.id] = lv + (Number.isFinite(g) ? g : 0);
+      out[st.id] = lv + (Number.isFinite(g) ? _statRelic(lv, g) : 0);   // stats that matter: the level powers up the relics
     });
     return out; // { STR, VIT, INT, FOCUS, WILL, WLT }
   }
@@ -14931,6 +14946,7 @@
   // ── W218 combat RNG: archetype derived from build → type triangle,
   //    plus per-round crits & misses. Bounded ("dramatic but fair") so a
   //    clearly stronger build still wins; floor reached still = build.
+  const _ARENA_TYPES_ON = false;  // stats that matter (owner 2026-12-01): the beats triangle is gone
   const _ARENA_EFF_MULT  = 1.20;  // SUPER EFFECTIVE bonus to player power
   const _ARENA_EFF_PEN   = 0.83;  // NOT VERY EFFECTIVE penalty (≈1/1.20)
   // W566 — magnitude threshold for the effectiveness LABEL only. The edges
@@ -14967,6 +14983,9 @@
   }
   function _arenaBaseArch(k) { return k === 'glasscannon' ? 'aggressor' : k === 'juggernaut' ? 'sentinel' : k; }
   function _arenaEffectiveness(pa, fa) {
+    // No type triangle (owner 2026-12-01): every stat just does its job; no fight is won or lost by type. The edge table
+    // below stays only for the record and the old self-test numbers.
+    if (!_ARENA_TYPES_ON) return { key: 'neutral', tier: 'none', label: '', mult: 1.0 };
     const p = _arenaBaseArch(pa), f = _arenaBaseArch(fa);
     if (p === 'balanced' || f === 'balanced' || p === f) return { key: 'neutral', tier: 'none', label: 'EVEN MATCH', mult: 1.0 };
     // W233 — per-edge map (per-edge tuning hook, see _ARENA_EFF_EDGES)
@@ -15110,7 +15129,7 @@
   function _ascMakeTestBuild() {
     const slots = ASC_TEST_SLOTS.map((id) => (CARDS[id] ? id : null));
     const gear = _ascBuildGear(slots.filter(Boolean), 'max');
-    const sline = { STR: 20 + gear.str, VIT: 20 + gear.vit, INT: 20 + gear.int, FOCUS: 20 + gear.focus, WILL: 20 + gear.will, WLT: 20 + gear.wlt };
+    const sline = { STR: 20 + _statRelic(20, gear.str), VIT: 20 + _statRelic(20, gear.vit), INT: 20 + _statRelic(20, gear.int), FOCUS: 20 + _statRelic(20, gear.focus), WILL: 20 + _statRelic(20, gear.will), WLT: 20 + gear.wlt };   // a level-20 hunter's relics, powered up
     const army = Object.keys(BOSSES).filter((id) => BOSSES[id] && !BOSSES[id].coopOnly).sort((a, b) => _shPct(b) - _shPct(a));
     let pct = 0; army.forEach((id) => { pct += _shPct(id); });
     return { slots: slots, gear: gear, sline: sline, weapon: slots[3], army: army, armyPct: Math.round(pct * 100) / 100 };
@@ -15433,7 +15452,7 @@
     return 'Bare Fists';
   }
   function _arenaAttuned(playerArch) {
-    try { const b = getHunterBuild(); const id = _ascTestBuild ? _ascTestBuild.weapon : (b && b.slots ? b.slots[3] : null); const list = id && _WEAPON_ATTUNE[id]; if (list && list.indexOf(playerArch) !== -1) return _ATTUNED_MULT; } catch (_) {}
+    try { const b = getHunterBuild(); const id = _ascTestBuild ? _ascTestBuild.weapon : (b && b.slots ? b.slots[3] : null); const list = id && _WEAPON_ATTUNE[id]; if (list && (!_ARENA_TYPES_ON || list.indexOf(playerArch) !== -1)) return _ATTUNED_MULT; } catch (_) {}   // no types: a weapon always gives its +15%
     return 1;
   }
   // W757 -- the EXECUTE is a MAX-UPGRADE reward: any ULTRA-RARE+ weapon at relic
@@ -17781,7 +17800,7 @@
       const gs = +opts.gearScale;
       ['str', 'vit', 'int', 'focus', 'will', 'wlt'].forEach((k) => { gear[k] *= gs; });
     }
-    const sline = { STR: 20 + gear.str, VIT: 20 + gear.vit, INT: 20 + gear.int, FOCUS: 20 + gear.focus, WILL: 20 + gear.will, WLT: 20 + gear.wlt };
+    const sline = { STR: 20 + _statRelic(20, gear.str), VIT: 20 + _statRelic(20, gear.vit), INT: 20 + _statRelic(20, gear.int), FOCUS: 20 + _statRelic(20, gear.focus), WILL: 20 + _statRelic(20, gear.will), WLT: 20 + gear.wlt };   // a level-20 hunter's relics, powered up
     const prof = _arenaCombatProfile(sline);
     // W1069 — opts.shadows: the k strongest solo shadows marching (the test build's order), applied
     // to attack, defense and edge exactly as arenaMatchup applies a marching army.
@@ -17793,6 +17812,10 @@
     const armyM = 1 + armyPct / 100;
     const player = { name: 'Hunter', attack: prof.attack * armyM, defense: prof.defense * armyM, edge: prof.edge * armyM, stats: sline, isBot: false,
       shadows: opts.shadows | 0 };   // W1168 — Arise reads the marching count (combat reads only the stats above)
+    if (opts.player) {   // dev knob (stat rework, 2026-12-01): fight as this exact hunter (a real one's matchup player, army and all)
+      const q = opts.player;
+      player.attack = q.attack; player.defense = q.defense; player.edge = q.edge; player.stats = q.stats; player.shadows = q.shadows | 0;
+    }
     // W1168 — opts.ult: an ultimate id ('signature' default, 'none' = never fires); opts.ultFire 'smart' (its use())
     // or 'full' (fires the moment the bar fills).
     const ultMode = opts.ult || 'signature', ultFire = opts.ultFire || 'smart';
@@ -17802,7 +17825,7 @@
     // UNLOCK the ultra+ weapon's execute; lower tiers fight without it.
     if (invest === 'max') { const ex = _weaponExecuteId(weaponId); if (ex && kitIds.indexOf(ex) === -1) kitIds.push(ex); }
     const kit = kitIds.map((id) => Object.assign({ id }, ARENA_MOVE_LIB[id]));
-    const attuned = (_WEAPON_ATTUNE[weaponId] || []).indexOf(playerArch) !== -1 ? _ATTUNED_MULT : 1;
+    const attuned = (_WEAPON_ATTUNE[weaponId] && (!_ARENA_TYPES_ON || _WEAPON_ATTUNE[weaponId].indexOf(playerArch) !== -1)) ? _ATTUNED_MULT : 1;   // no types: always
     let wins = 0, koWins = 0, toWins = 0, foePower = 0, ultFights = 0, readTurns = 0, parryTurns = 0, sgTurns = 0;
     const turnsArr = [], marginArr = [], ultTurnArr = [], firstFallArr = [];
     let enr = 0, enrWon = 0;   // W1344 — the duo's enrage
@@ -17941,6 +17964,7 @@
                            if (o.DRAGON_POWER != null) DRAGON_POWER = o.DRAGON_POWER; if (o.DRAGON_ENRAGE_ATK != null) DRAGON_ENRAGE_ATK = o.DRAGON_ENRAGE_ATK; if (o.DRAGON_ENRAGE_EDGE != null) DRAGON_ENRAGE_EDGE = o.DRAGON_ENRAGE_EDGE; if (o.DRAGON_RISE != null) DRAGON_RISE = o.DRAGON_RISE;
                            if (o.DRAGON_SHARES) DRAGON_SHARES = o.DRAGON_SHARES.slice(); if (o.DF_PCT != null) DF_PCT = o.DF_PCT; if (o.DF_FIRE != null) DF_FIRE = o.DF_FIRE; if (o.DF_DUR != null) DF_DUR = o.DF_DUR; if (o.DF_GROW != null) DF_GROW = o.DF_GROW;
                            if (o.DRAGON_LOOK) ASCENT_DRAGON_LOOK = o.DRAGON_LOOK;
+                           if (o.STAT_RETUNE_TOP != null) STAT_RETUNE_TOP = o.STAT_RETUNE_TOP; if (o.STAT_RETUNE_EXP != null) STAT_RETUNE_EXP = o.STAT_RETUNE_EXP;   // stats that matter
                            if (o.DRAGON_KITS) o.DRAGON_KITS.forEach((k, i) => { if (k && ASCENT_DRAGON[i]) ASCENT_DRAGON[i].kit = k.slice(); }); if (o.DRAGON_ARCHS) o.DRAGON_ARCHS.forEach((a, i) => { if (a && ASCENT_DRAGON[i]) ASCENT_DRAGON[i].arch = a; }); },   // dev-only: the balance sim's dials (W1344: the duo's · W1348: the dragon's)
                          lib: (id) => (ARENA_MOVE_LIB[id] ? Object.assign({ id }, ARENA_MOVE_LIB[id]) : null) },
       _live:           { sess: () => _arSess, paint: () => { try { const s = _arSess; if (s && s._duo) { s.foes.map((x, k) => k).filter((k) => k !== s.target).concat([s.target]).forEach((i) => { _pkbBindFoe(i); _pkbHPm.b = s.bHP; _pkbSetHP('b', s.bHP, false); _pkbChips('b'); const sp = _pkbEl('pkb-spot-b'), pl = _pkbEl('pkb-plate-b'); [sp, pl].forEach((el) => { if (el) { el.classList.toggle('ko', !!s.foes[i].dead); el.classList.toggle('enraged', !!s.foes[i].enraged); } }); }); _pkbHPm.p = s.pHP; _pkbSetHP('p', s.pHP, false); _pkbTargetPaint(); _pkbIntentPaint(); } else if (s) { _pkbHPm = { p: s.pHP, b: s.bHP }; _pkbSetHP('p', s.pHP, false); _pkbSetHP('b', s.bHP, false); } _pkbHudPaint(); _pkbRefreshMoves(); } catch (_) {} } },   // W1344 — both monsters   // W1135 debug: the open fight (paint = resync the screen to the session)
@@ -18844,7 +18868,7 @@
           '<div class="mx-fighter foe"><div class="mx-portrait foe">' + _arFoeArt(F, boss) + '</div>' +
             '<div class="mx-name">' + esc(F.name) + '</div><span class="mx-tag">' + (boss ? 'BOSS · ' : '') + esc(String(F.archetype || '').toUpperCase()) + '</span></div>' +
         '</div>' +
-        '<div class="mx-read' + (eff.key === 'super' ? ' super' : eff.key === 'weak' ? ' weak' : '') + '">' + esc(eff.label) + '</div>' +
+        (eff.label ? '<div class="mx-read' + (eff.key === 'super' ? ' super' : eff.key === 'weak' ? ' weak' : '') + '">' + esc(eff.label) + '</div>' : '') +   // no types, no read
         (taunt ? '<div class="mx-taunt">“' + esc(taunt) + '”</div>' : '') +
         '<div class="mx-power' + (marks ? ' has-marks' : '') + '"><div class="mx-pw-row">' +
           '<div class="mx-pw you"><div class="n" id="mx-you" data-ar="mxreplay">' + c.fight + '</div><div class="l">YOUR POWER</div></div>' +
@@ -38849,7 +38873,10 @@
   // Half of a win's XP goes to the style being trained. Levels are whole points, so the part of a
   // point left over waits in hb_train_carry for the next win.
   function _trainFromWin(xp, style) {
-    const add = AwakenedEconomy.trainSplit(xp, style);
+    // A style whose every part is at level 20 takes nothing; its share goes to the styles still growing (trainSplit).
+    const capPts = AwakenedEconomy.xpForLevel(20);
+    const isFull = function (ids) { return ids.every(function (id) { return ((stats[id] && stats[id].pts) || 0) >= capPts; }); };
+    const add = AwakenedEconomy.trainSplit(xp, style, { strength: isFull(['STR']), defense: isFull(['INT', 'VIT']), speed: isFull(['FOCUS', 'WILL']) });
     let carry = {};
     try { carry = JSON.parse(localStorage.getItem(TRAIN_CARRY_KEY) || '{}') || {}; } catch (_) {}
     Object.keys(add).forEach(function (id) {
