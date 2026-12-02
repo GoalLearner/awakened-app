@@ -126,6 +126,26 @@ test.describe('the 60% cap', () => {
     await page.locator('#hunt-row').click();
     await expect(page.locator('.hunt-list-sheet .ah-status')).toHaveCount(1);
   });
+  test('the hunt screen says it: each hunter counts up to 60%, and a hunter at the cap reads max', async ({ page }) => {
+    await boot(page, [inst({ id: 'c3', boss: 'the_twin_maw', rank: 'E', goal: 4000, mine: 4100, theirs: 500 })]);
+    await page.evaluate(() => (window as any).__coopOpenDashboard());
+    await page.locator('[data-coop-hunt="c3"]').click();
+    await expect(page.locator('.chd-battle')).toBeVisible({ timeout: 10_000 });
+    await expect(page.locator('.chd-cap')).toHaveText('Each hunter counts up to 60% · 2,400 steps');
+    await expect(page.locator('.chd-big b')).toHaveText('2,900');                       // 2,400 of my 4,100 counts, + their 500
+    await expect(page.locator('.chd-row .chd-val')).toHaveText(['2,400', '500']);
+    await expect(page.locator('.chd-row .chd-share')).toHaveText(['60% · max', '13% of the goal']);
+  });
+  test('a hunt begun before the cap: no cap line, and the shares are of the damage as before', async ({ page }) => {
+    const i = inst({ id: 'c4', boss: 'the_twin_maw', rank: 'E', goal: 4000, mine: 3000, theirs: 500 });
+    delete (i as any).part_cap; (i as any).combined_steps = 3500;
+    await boot(page, [i]);
+    await page.evaluate(() => (window as any).__coopOpenDashboard());
+    await page.locator('[data-coop-hunt="c4"]').click();
+    await expect(page.locator('.chd-battle')).toBeVisible({ timeout: 10_000 });
+    await expect(page.locator('.chd-cap')).toHaveCount(0);
+    await expect(page.locator('.chd-row .chd-share')).toHaveText(['86% of damage', '14% of damage']);
+  });
   test('the shares count each hunter up to the cap', async ({ page }) => {
     await boot(page, []);
     const s = await page.evaluate((i) => (window as any).__coopMyShare(i), inst({ id: 'c2', boss: 'the_twin_maw', rank: 'E', goal: 4000, mine: 4000, theirs: 500 }));

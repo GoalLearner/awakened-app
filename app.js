@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.0';   // 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.0-w1419';   // 4.0
+  const APP_BUILD_TAG = '4.0.0-w1420';   // 4.0
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -70779,6 +70779,12 @@
     const half = _coopIsHalfEach(inst) ? _coopHalfProgress(inst) : null;   // W1340
     const pGoal = half ? half.goal : unit === 'flights' ? (inst.goal_flights || inst.goal_steps || cfg.coopGoalFlights || cfg.coopGoalSteps || 0) : (inst.goal_steps || cfg.coopGoalSteps || 0);
     const pVal = half ? half.done : unit === 'flights' ? (inst.combined_flights != null ? inst.combined_flights : (inst.combined_steps || 0)) : (inst.combined_steps || 0);
+    // 2026-12-02 (owner: "users need to know that the max capacity is 60%"): on a hunt the server caps (part_cap), each hunter
+    // counts up to 60% of each goal. The screen says so under the legend; a row shows the part that counts, as a share of
+    // the goal, and "max" once it is reached. A hunt begun before the cap (no part_cap) reads as it always did.
+    const capN = !half && _coopCapped(inst) ? Number(inst.part_cap) || 0 : 0;
+    const fCapN = capN && _coopIsBoth(inst) ? _coopPartCap(inst.goal_flights || cfg.coopGoalFlights || 0) : 0;
+    const sCapN = capN && _coopIsSleep(inst) ? _coopPartCap(inst.goal_sleep_minutes || cfg.coopGoalSleepMinutes || 0) : 0;
 
     // Phase tag mirrors the design's escalation copy.
     const tag = phase === 3 ? '<span class="chd-phase-tag chd-p3">It Breaks — Finish It</span>'
@@ -70789,7 +70795,7 @@
     const total = roster.reduce(function (s, h) { return s + _coopBattlePrimary(inst, h.raw); }, 0);
     let used = 0, segs = '';
     roster.forEach(function (h, i) {
-      const val = half ? Math.min(half.share, _coopBattlePrimary(inst, h.raw)) : _coopBattlePrimary(inst, h.raw);   // W1340 — a half at most
+      const val = half ? Math.min(half.share, _coopBattlePrimary(inst, h.raw)) : capN ? Math.min(capN, _coopBattlePrimary(inst, h.raw)) : _coopBattlePrimary(inst, h.raw);   // W1340 — a half at most · the 60% cap
       const w = pGoal > 0 ? Math.min(Math.max(0, prog.pct * 100 - used), val / pGoal * 100) : 0;
       segs += '<div class="chd-seg chd-c' + Math.min(i, 4) + '" style="left:' + used.toFixed(1) + '%;width:' + w.toFixed(1) + '%"></div>';
       used += w;
@@ -70814,7 +70820,7 @@
       // the primary rail, so the stack can never overflow the goal.
       let fUsed = 0, fSegs = '';
       roster.forEach(function (h, i) {
-        const fval = Math.max(0, (h.raw && h.raw.flights) || 0);
+        const fval = Math.min(fCapN || Infinity, Math.max(0, (h.raw && h.raw.flights) || 0));   // the 60% cap
         const w = fg > 0 ? Math.min(Math.max(0, fp - fUsed), fval / fg * 100) : 0;
         fSegs += '<div class="chd-sec-seg chd-c' + Math.min(i, 4) + '" style="left:' + fUsed.toFixed(1) + '%;width:' + w.toFixed(1) + '%"></div>';
         fUsed += w;
@@ -70856,7 +70862,7 @@
     let _flFactor = 1;
     if (_coopIsBoth(inst)) {
       const _fGoal = inst.goal_flights || cfg.coopGoalFlights || 0;
-      const _fComb = roster.reduce(function (s, h) { return s + ((h.raw && h.raw.flights) || 0); }, 0);
+      const _fComb = roster.reduce(function (s, h) { return s + Math.min(fCapN || Infinity, (h.raw && h.raw.flights) || 0); }, 0);
       if (_fGoal > 0 && _fComb > _fGoal) _flFactor = _fGoal / _fComb;
     }
     const rows = roster.map(function (h, i) {
@@ -70873,20 +70879,23 @@
       }
       const val = _coopBattlePrimary(inst, h.raw);
       const share = dmgTotal > 0 ? Math.round(dmgScores[i] / dmgTotal * 100) : 0;
+      // the 60% cap: the part that counts, of the goal (two goals: their average); "max" once every goal's part is reached
+      const capPct = !capN ? 0 : Math.round(100 * (fCapN || sCapN ? dmgScores[i] / 2 : pGoal > 0 ? Math.min(val, capN) / pGoal : 0));
+      const capMax = !!capN && val >= capN && (!fCapN || ((h.raw && h.raw.flights) || 0) >= fCapN) && (!sCapN || ((h.raw && h.raw.sleep_minutes) || 0) >= sCapN);
       const initial = esc((h.me ? (localStorage.getItem('hb_name') || 'Y') : h.alias).charAt(0).toUpperCase());
       return '<div class="chd-row">' +
         '<div class="chd-av chd-c' + c + '" data-chd-av="' + i + '"><div class="chd-av-in">' + initial + '</div></div>' +
         // W793 — the crown is now MVP (tap → incentive explainer via the global [data-mvp-info] handler).
         '<div class="chd-info"><div class="chd-name">' + esc(_dn(h.alias)) + _crownFor(h.alias) + (i === leadIdx ? '<span class="chd-crown" data-mvp-info role="button" tabindex="0">MVP</span>' : '') + pactChip + '</div>' +
         '<div class="chd-status"><span class="chd-pulse"></span>Hunting now</div></div>' +
-        '<div class="chd-num"><div class="chd-val">' + _N(half ? Math.min(val, half.share) : val) + '</div><div class="chd-share chd-c' + c + '">' + (half ? (val >= half.share ? 'Done' : _N(half.share - val) + ' to go') : share + '% of damage') + '</div>' +
+        '<div class="chd-num"><div class="chd-val">' + _N(half ? Math.min(val, half.share) : capN ? Math.min(val, capN) : val) + '</div><div class="chd-share chd-c' + c + '">' + (half ? (val >= half.share ? 'Done' : _N(half.share - val) + ' to go') : capN ? (capMax ? '60% · max' : Math.min(60, capPct) + '% of the goal') : share + '% of damage') + '</div>' +
           // W783 — a dual-metric hunt owes each hunter BOTH numbers. The big value is
           // the primary stream (steps); this line is their own climbed flights, so the
           // second goal stops being an anonymous team total.
           // W808 (review F4) — floor, not round: independent per-row rounding could sum
           // PAST the sealed goal (two hunters at 47/94 on a 75 goal rounded to 38+38=76).
           // Floor keeps the sum ≤ goal (may undershoot by ≤n−1 — honest, never inflated).
-          (_coopIsBoth(inst) ? '<div class="chd-sub">' + _N(Math.floor(((h.raw && h.raw.flights) || 0) * _flFactor)) + ' flights</div>' :
+          (_coopIsBoth(inst) ? '<div class="chd-sub">' + _N(Math.floor(Math.min(fCapN || Infinity, (h.raw && h.raw.flights) || 0) * _flFactor)) + ' flights</div>' :
            _coopIsSleep(inst) ? '<div class="chd-sub">' + esc(_coopFmtSleep((h.raw && h.raw.sleep_minutes) || 0)) + ' slept</div>' : '') +
         '</div>' +
       '</div>';
@@ -70907,6 +70916,7 @@
         '</div>' +
         second +
         '<div class="chd-legend">' + legend + '</div>' +
+        (capN ? '<div class="chd-cap">Each hunter counts up to 60% · ' + _N(capN) + ' ' + unitWord + (fCapN ? ', ' + _N(fCapN) + ' flights' : '') + (sCapN ? ', ' + esc(_coopFmtSleep(sCapN)) + ' sleep' : '') + '</div>' : '') +
         '<div class="chd-party">' + rows + '<div class="chd-log">' + log + '</div></div>' +
         (function () {
           // W750 — the 4h battle-cry budget: inside the window all three render
