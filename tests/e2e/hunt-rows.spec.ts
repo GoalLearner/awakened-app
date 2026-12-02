@@ -6,8 +6,10 @@
  * open over Habits at some hours, and they are not what is tested.)
  */
 import { test, expect, Page } from '@playwright/test';
+import { habitsOn } from './habits-on';
 
 test.use({ viewport: { width: 393, height: 852 } });
+test.use(habitsOn);   // 4.0 — the hunt row is the habits screen's: the Hunts tab draws Ready, the longer hunts and the co-op itself
 const KNIGHT = { kill_count: 1, streak: 0, engaged: false, last_defeated_at: '2026-01-01T12:00:00.000Z' };   // opens the C gate
 const running = () => ({ kill_count: 0, streak: 0, engaged: true, engaged_at: new Date(Date.now() - 60_000).toISOString(), hunt_started_at: Date.now() - 60_000, hunt_expires_at: Date.now() + 23 * 3600_000 });
 

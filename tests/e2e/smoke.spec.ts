@@ -5827,8 +5827,8 @@ test.describe('AQ · The Wolf\u2019s trail (W952)', () => {
     // Explained once, in the lightest surface there is.
     expect(after.told).toBe('1');
     await expect(page.locator('.habit-toast', { hasText: 'free every day' })).toBeVisible({ timeout: 5_000 });
-    // And it leads the Habits tab like any other hunt.
-    await expect(page.locator('#hunt-row .hunt-row-name')).toHaveText('The Steel Wolf');
+    // And it stands on the Hunts tab's Steps road like any other hunt (4.0: the board, not the hunt row).
+    await expect(page.locator('#hunt-board .hx-rb[data-hx-id="the_steel_wolf"]')).toHaveCount(1);
   });
 
   test('a day that closes unclear is not a failure: no HUNT FAILED, tomorrow\u2019s hunt opens on its own', async ({ page }) => {
@@ -5910,6 +5910,7 @@ test.describe('AQ · The Wolf\u2019s trail (W952)', () => {
 // AR. W953 — the card opens the list, and a lone hunt is offered a second
 // ─────────────────────────────────────────────────────────────────────────
 test.describe('AR \u00b7 A second hunt, one tap away (W953)', () => {
+  test.use(habitsOn);   // 4.0 — the hunt row and its list are the habits screen's: the Hunts tab draws the hunts itself
   const HOUR = 3600_000;
   async function hunter(page: Page, bosses: Record<string, unknown>, souls = 500) {
     await freshApp(page);
@@ -8424,9 +8425,9 @@ test.describe('BX · The pop-up leads to the marks (W1029)', () => {
     await expect(pop.locator('.ach-popup-hint')).toHaveText('Tap to see your marks');
     await pop.click();
     await expect(pop).toBeHidden();
-    await expect(page.locator('.hg-view-tab--active')).toHaveText('MARKS');
-    await expect(page.locator('#history-content .hg-ach-header')).toBeVisible();
-    await expect(page.locator('#history-content .hg-ach-row').first()).toBeVisible();
+    await expect(page.locator('#history-content .hx-rt button[aria-selected="true"]')).toHaveText('Marks');   // 4.0 — the Ledger in boxes
+    await expect(page.locator('#history-content .hx-ph h4')).toHaveText('Marks');
+    await expect(page.locator('#history-content .hx-mk').first()).toBeVisible();
   });
 
   test('left alone it only goes away; an ad-hoc pop-up and a locked Ledger only dismiss', async ({ page }) => {
@@ -8695,6 +8696,7 @@ test.describe('BS · Monday recap (W1014)', () => {
 // W1008 — the weekly to-do planner (handoff 29). The clock is pinned to Wednesday 30 Sep 2026,
 // 10:00 AM PST, so the week is always Sun 27 Sep – Sat 3 Oct with past, today and future days.
 test.describe('BR · Weekly to-do planner (W1008)', () => {
+  test.use(habitsOn);   // 4.0 — the To-do planner is the habits screen's (4.0 has none)
   test.use({ timezoneId: 'America/Los_Angeles' });
   const WED = new Date('2026-09-30T10:00:00-07:00');
   const pt = (off: number) => { const d = new Date(2026, 8, 30 + off, 12); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
@@ -10053,6 +10055,7 @@ test.describe('CA · The ready hunt, groundwork (W1033)', () => {
 // solo boss (any of the nineteen, at or below their rank) is told in the app, and finishes it
 // with one free tap. Several at once: one STRIKE ALL, each boss paying its own reward.
 test.describe('CB · The ready hunt (W1034 · W1039)', () => {
+  test.use(habitsOn);   // 4.0 — the ready sheet rises over the habits screen; on 4.0's Hunts tab Ready strikes on the row (v4-hunts.spec)
   // One day of Apple Health. `days[0]` is today, `days[1]` yesterday, and so on.
   type Day = { steps?: number; flights?: number; sleepH?: number; workoutMin?: number; kcal?: number };
   type H = Day & { granted?: boolean; days?: Record<number, Day> };
@@ -10444,7 +10447,7 @@ test.describe('CB · The ready hunt (W1034 · W1039)', () => {
     await expect(sheet(page).locator('.rh-name')).toHaveText('The Steel Wolf', { timeout: 8000 });
     await expect(sheet(page).locator('.rh-call')).toHaveText(/not enough souls/i);
     await expect(sheet(page).locator('.rh-call')).toBeDisabled();
-    await expect(sheet(page).locator('.rh-quiet')).toHaveText('Costs 25 · you have 20.');
+    await expect(sheet(page).locator('.rh-quiet')).toHaveText('Costs 25 · you have 20. Seal vows to earn souls.');   // habits on: the vows still pay souls
     await expect(sheet(page).locator('.rh-call')).toBeInViewport({ ratio: 1 });   // the sheet has slid up (a forced click does not wait for it)
     await sheet(page).locator('.rh-call').click({ force: true });
     await page.waitForTimeout(900);
@@ -10467,7 +10470,7 @@ test.describe('CB · The ready hunt (W1034 · W1039)', () => {
     const anvil = await boss(page, 'the_unbroken_anvil');
     expect([(await boss(page, 'the_steel_wolf')).kill_count, (await boss(page, 'the_carouser')).kill_count, anvil.kill_count, !!anvil.engaged]).toEqual([1, 1, 1, false]);
     const s = await souls(page);
-    expect([s.totalSpent, s.balance]).toEqual([50, 82]);   // 4.0 — an E win trains 5 Wealth: level 2 at once, and both wins pay 1% more
+    expect([s.totalSpent, s.balance]).toEqual([50, 80]);   // habits on: a win trains no Wealth (4.0's 82 is the Ready row's, v4-hunts.spec)
     expect(await offers(page)).toEqual(['the_unbroken_anvil']);        // still his, when he can pay
   });
 
@@ -10528,7 +10531,7 @@ test.describe('CB · The ready hunt (W1034 · W1039)', () => {
       await page.waitForTimeout(350);
     }
     expect(shown).toEqual([
-      'The Marathon Wraith|A sealed relic', 'The Insomniac|Drowsy Signet', 'The Glass Strider|Glassstep Band', 'The Iron Warden|None this time',
+      'The Marathon Wraith|A sealed relic', 'The Insomniac|Drowsy Signet', 'The Glass Strider|Glassstep Band', 'The Iron Warden|Souls only this time',   // habits on: the sample's words for a win with no relic
     ]);
     // then the single-boss sheet
     await expect(sheet(page).locator('.rh-name')).toHaveText('The Steel Wolf', { timeout: 6000 });

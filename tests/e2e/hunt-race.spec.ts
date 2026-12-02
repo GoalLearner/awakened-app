@@ -77,11 +77,11 @@ test.describe('W1363 — two checks at once', () => {
     await boot(page);
     await health(page, 11_500);
     expect(await offers(page)).toContain(W);
-    await expect(page.locator('#rh-sheet.rh-sheet--on')).toBeVisible({ timeout: 8000 });
+    await expect(page.locator('#hunt-board [data-hx-strike="' + W + '"]')).toBeVisible({ timeout: 8000 });   // 4.0 — STRIKE on the Hunts tab's Ready row
     await page.waitForTimeout(500);
     await health(page, 11_500, [40, 260, 40, 40]);
     const before = await souls(page);
-    await page.evaluate(() => { const go = (window as any).resolveBossHuntsAcrossWindow; (document.querySelector('#rh-sheet [data-rh-strike]') as HTMLElement).click(); setTimeout(go, 5); setTimeout(go, 15); });
+    await page.evaluate((w) => { const go = (window as any).resolveBossHuntsAcrossWindow; (document.querySelector('#hunt-board [data-hx-strike="' + w + '"]') as HTMLElement).click(); setTimeout(go, 5); setTimeout(go, 15); }, W);
     await expect.poll(async () => (await boss(page)).kill_count || 0, { timeout: 8000 }).toBe(1);
     await page.waitForTimeout(1500);
     const b = await boss(page);
