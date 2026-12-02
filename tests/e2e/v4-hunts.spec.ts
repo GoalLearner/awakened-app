@@ -476,8 +476,8 @@ test.describe('the Hunts tab', () => {
       await boot(page, { ...NOBONUS, ...V4, hb_points: '13000', hb_leaderboard: LB(1200) });
       await onTab(page);
       await page.waitForTimeout(300);
-      const over = await page.evaluate(() => Array.from(document.querySelectorAll('#hunt-board *, #vows-header *, #xp-strip *')).filter((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && (r.left < -0.5 || r.right > innerWidth + 0.5); }).length);
-      expect(over, String(w)).toBe(0);
+      const over = await page.evaluate(() => Array.from(document.querySelectorAll('#hunt-board *, #vows-header *, #xp-strip *')).filter((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && !e.matches('.r5-fl i') && (r.left < -0.5 || r.right > innerWidth + 0.5); }).length);
+      expect(over, String(w)).toBe(0);   // the bar's sweeping shine rides past a full bar's end, but the bar clips it (overflow:hidden)
       // and no two bosses on a road touch
       const touch = await page.evaluate(() => Array.from(document.querySelectorAll('#hunt-board .r5-tk')).map((t) => { const f = Array.from(t.querySelectorAll('.b5-po')).map((e) => e.getBoundingClientRect()).sort((a, b) => a.left - b.left); return f.slice(1).filter((r, i) => r.left < f[i].right - 0.5).length; }).reduce((a, b) => a + b, 0));
       expect(touch, 'touching at ' + w).toBe(0);
