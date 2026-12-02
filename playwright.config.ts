@@ -19,6 +19,9 @@ import { defineConfig, devices } from '@playwright/test';
 
 // PORT: the 4.0 worktree runs beside the main checkout, each on its own port
 const PORT = Number(process.env.PORT || 8080);
+// 4.0 — every hunter gets the morning briefing now (it no longer waits for a habit), so a test that does not mean to see it
+// starts with today's already shown. A spec that tests the briefing sets the key itself.
+const TODAY = ((d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'))(new Date());
 
 export default defineConfig({
   testDir: './tests/e2e',
@@ -35,7 +38,7 @@ export default defineConfig({
     baseURL: 'http://localhost:' + PORT,
     // 4.0 — a hunter from before it is met by a letter over the whole screen, once. Every test starts with it read and the
     // switch done; v4-hunts.spec.ts, which tests them, starts clean.
-    storageState: { cookies: [], origins: [{ origin: 'http://localhost:' + PORT, localStorage: [{ name: 'hb_v4', value: '{"at":1,"fresh":1}' }, { name: 'hb_v4_letter', value: '1' }] }] },
+    storageState: { cookies: [], origins: [{ origin: 'http://localhost:' + PORT, localStorage: [{ name: 'hb_v4', value: '{"at":1,"fresh":1}' }, { name: 'hb_v4_letter', value: '1' }, { name: 'hb_daily_insight_last_shown', value: TODAY }] }] },
     serviceWorkers: 'block',         // W492 — app registers sw.js; block it so cached assets can't interfere with reloads
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',

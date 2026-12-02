@@ -39146,7 +39146,8 @@
       const n = Math.floor(Number(perfectStreak && perfectStreak.count) || 0), last = (perfectStreak && perfectStreak.lastDate) || '';
       // Perfect Days were dated by the Pacific day; wins are by the hunter's own. Alive = sealed on this Pacific day or the last.
       const pt = getPTDate(), now = getDeviceLocalDate();
-      if (n > 0 && (last === pt || last === prevDay(pt))) localStorage.setItem(DAY_SEED_KEY, JSON.stringify({ count: n, last: last === pt ? now : _dayBefore(now) }));
+      // A clock ahead of Pacific is already on the next day: its last Perfect Day was yesterday, so today's win counts on
+      if (n > 0 && (last === pt || last === prevDay(pt))) localStorage.setItem(DAY_SEED_KEY, JSON.stringify({ count: n, last: (last === pt && now <= pt) ? now : _dayBefore(now) }));
       let best = Math.max(n, Math.floor(Number(perfectStreak && perfectStreak.prevCount) || 0));
       psAwarded.forEach(function (k) { const m = /(\d+)/.exec(String(k)); if (m && Number(m[1]) < 2000) best = Math.max(best, Number(m[1])); });   // the milestones it reached
       try { if (unlockedAchievements.has('perfect_month')) best = Math.max(best, 30); else if (unlockedAchievements.has('perfect_week')) best = Math.max(best, 7); } catch (_) {}
