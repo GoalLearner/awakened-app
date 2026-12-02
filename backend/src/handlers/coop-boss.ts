@@ -382,15 +382,30 @@ export async function getCoopProgressForInstances(env: Env, ids: string[]): Prom
 // W1248 — what raiders swapped out for stand-ins had walked: kept in the team's totals, so a bar never drops.
 function bankedSteps(row: CoopBossRow): number { return Math.max(0, Number(row.banked_steps) || 0); }
 function bankedFlights(row: CoopBossRow): number { return Math.max(0, Number(row.banked_flights) || 0); }
+// 2026-12-02 — THE CAP (owner: "I want the co-op to cap at 60%"): no hunter's part of a goal counts past 60% of it, so a
+// hunt falls only when the others bring the rest (a duo: at least 40% from the partner). Each stream is capped against its
+// own goal. What swapped-out raiders left (banked) counts as it was. The four half-each bosses keep their own 50% rule.
+export const COOP_PART_CAP = 0.6;
+export function partCap(goal: number): number { return Math.ceil(Math.max(0, Number(goal) || 0) * COOP_PART_CAP); }
+function capped(row: CoopBossRow, m: Map<string, number>, goal: number): number {
+  const cap = goal > 0 ? partCap(goal) : Infinity;
+  return participantIds(row).reduce((sum, uid) => sum + Math.min(m.get(uid) || 0, cap), 0);
+}
+/** The goal each stream is measured against (a flights boss carries its flights goal in goal_steps). */
+function streamGoal(row: CoopBossRow, stream: 'steps' | 'flights' | 'sleep'): number {
+  if (stream === 'steps') return Number(row.goal_steps) || 0;
+  if (stream === 'flights') return bossMetric(row.boss_id) === 'flights' ? Number(row.goal_steps) || 0 : Number(row.goal_flights) || 0;
+  return Number(row.goal_flights) || 0;   // steps_sleep: the sleep goal rides in goal_flights
+}
 function combinedSteps(row: CoopBossRow, p: CoopProgress): number {
-  return participantIds(row).reduce((sum, uid) => sum + (p.steps.get(uid) || 0), 0) + bankedSteps(row);
+  return capped(row, p.steps, streamGoal(row, 'steps')) + bankedSteps(row);
 }
 function combinedFlights(row: CoopBossRow, p: CoopProgress): number {
-  return participantIds(row).reduce((sum, uid) => sum + (p.flights.get(uid) || 0), 0) + bankedFlights(row);
+  return capped(row, p.flights, streamGoal(row, 'flights')) + bankedFlights(row);
 }
-// W686 — combined minutes asleep across the party.
+// W686 — combined minutes asleep across the party (each hunter's part capped, as above).
 function combinedSleep(row: CoopBossRow, p: CoopProgress): number {
-  return participantIds(row).reduce((sum, uid) => sum + (p.sleep.get(uid) || 0), 0);
+  return capped(row, p.sleep, streamGoal(row, 'sleep'));
 }
 /** W1339 — a half-each boss (cfg.halfEach): each hunter must finish their own share. */
 export function isHalfEach(bossId: string): boolean { return COOP_BOSS_CFG[bossId]?.halfEach === true; }
@@ -550,7 +565,9 @@ function serializeCoop(
         joined: answered,
       };
     }),
-    combined_steps: participantIds(row).reduce((s, uid) => s + cPrimary(uid), 0) + (metric === 'flights' ? bankedFlights(row) : bankedSteps(row)),
+    // 2026-12-02 — the bar counts each hunter up to the cap (part_cap); a hunter's own number above stays what they walked.
+    combined_steps: participantIds(row).reduce((s, uid) => s + Math.min(cPrimary(uid), isHalfEach(row.boss_id) ? Infinity : partCap(Number(row.goal_steps) || 0)), 0) + (metric === 'flights' ? bankedFlights(row) : bankedSteps(row)),
+    ...(isHalfEach(row.boss_id) ? {} : { part_cap: partCap(Number(row.goal_steps) || 0) }),
     // W1248 — what hunters swapped out for stand-ins left with the team (already inside the combined totals).
     ...(bankedSteps(row) || bankedFlights(row) ? { banked_steps: bankedSteps(row), banked_flights: bankedFlights(row) } : {}),
     // W447 — dual-metric bosses also surface the SECOND (flights) stream + goal so the

@@ -27723,6 +27723,11 @@ body.combat-active #app * { animation-play-state: paused !important; }
 .ct-modal { z-index: 12401; max-width: 380px; }
 .ct-tri { display: flex; justify-content: center; padding: 8px 0 2px; }
 .ct-svg { width: 100%; max-width: 320px; height: auto; }
+/* stats that matter (2026-12-02): the three side by side; no type beats another */
+.ct-three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 10px 0 6px; }
+.ct-st { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.ct-st img { width: 56px; height: 56px; padding: 8px; border-radius: 50%; border: 2px solid var(--c); background: color-mix(in srgb, var(--c) 14%, transparent); box-sizing: border-box; }
+.ct-st b { font-size: 12.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--c); }
 .ct-styles { list-style: none; padding: 0; margin: 4px 0 12px; display: flex; flex-direction: column; gap: 7px; }
 .ct-styles li { display: flex; align-items: center; gap: 9px; font-size: 13px; color: #b8b6c8; }
 .ct-styles li b { color: #e8e8ea; }
@@ -38605,7 +38610,7 @@ html.v4 .pdx-seg-btn { padding: 6px 7px; letter-spacing: 0.2px; }
 .hl-nm{min-width:0;font:700 13.5px/1.25 var(--fs);letter-spacing:.02em;color:var(--parch);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .3s,text-shadow .3s}
 .hl-nm.on{color:var(--gold);text-shadow:0 0 12px rgba(245,184,66,.35)}
 /* the framed panel, as THE ARENA on Status */
-.hl-pn{position:relative;border-radius:16px;border:1px solid rgba(255,255,255,.08);background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.012));box-shadow:0 10px 30px rgba(0,0,0,.35);--sep:#19192f}
+.hl-pn{position:relative;border-radius:16px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.025);--sep:#19192f}
 .hl-tt{display:flex;align-items:center;justify-content:center;gap:11px;min-width:0;padding:13px 16px 2px}
 .hl-tt::before,.hl-tt::after{content:"";flex:none;width:26px;height:1px}
 .hl-tt::before{background:linear-gradient(90deg,transparent,rgba(217,203,168,.55))}
@@ -38649,6 +38654,8 @@ html.v4 .pdx-seg-btn { padding: 6px 7px; letter-spacing: 0.2px; }
 .hl-sh s.pt{background:var(--pt)}
 .hl-sh b{font:700 13.5px/1 var(--fc);color:var(--ink)}
 .hl-sh em{font:600 13.5px/1 var(--fc);font-style:normal;color:var(--ink);margin-left:2px;padding-left:7px;box-shadow:inset 1px 0 0 var(--line)}
+.hl-dn{display:inline-grid;place-items:center;width:12px;height:12px;color:var(--ink)}
+.hl-dn svg{width:12px;height:12px}
 .hl-f{position:absolute;left:-24px;right:-24px;top:26%;z-index:6;text-align:center;white-space:nowrap;font:800 20px/1 var(--fc);color:var(--gold);text-shadow:0 0 12px rgba(245,184,66,.5),0 1px 0 rgba(0,0,0,.5);pointer-events:none;animation:hl-rise4 .95s cubic-bezier(.2,.7,.3,1) forwards}
 .hl-f.so{color:var(--ink);text-shadow:0 1px 0 rgba(0,0,0,.5)}
 .hl-g{display:inline-flex;align-items:center;gap:9px;white-space:nowrap;font:700 13.5px/1 var(--fc);animation:hl-in-up .26s .08s ease-out both}

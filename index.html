@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=JetBrains+Mono:wght@400;500;700;800&family=Grenze+Gotisch:wght@400..900&family=Chakra+Petch:wght@500;600;700&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Sofia+Sans:wght@400;500;600;700;800&family=Sofia+Sans+Condensed:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=905">
+  <link rel="stylesheet" href="styles.css?v=906">
   <!-- Preload tab-bar icons so they render instantly on first paint
        instead of pop-in. Above the fold, always visible — eager load. -->
   <link rel="preload" as="image" href="assets/tab-icons/tab-status.png">
@@ -1639,35 +1639,12 @@
     <div class="souls-info-body-scroll">
       <div class="souls-info-header">
         <h2 id="ct-title" class="souls-info-title">THE THREE STATS</h2>
-        <p class="souls-info-subtitle">You fight as your highest stat.</p>
+        <p class="souls-info-subtitle">Every win trains all three. The one you pick trains most.</p>
       </div>
-      <div class="ct-tri">
-        <svg viewBox="0 0 340 290" xmlns="http://www.w3.org/2000/svg" class="ct-svg" role="img" aria-label="Strength beats Speed, Speed beats Defense, Defense beats Strength">
-          <defs>
-            <marker id="ctm-r" markerWidth="8" markerHeight="8" refX="5" refY="3" orient="auto"><path d="M0 0L5 3L0 6z" fill="#ef4444"/></marker>
-            <marker id="ctm-g" markerWidth="8" markerHeight="8" refX="5" refY="3" orient="auto"><path d="M0 0L5 3L0 6z" fill="#22c55e"/></marker>
-            <marker id="ctm-b" markerWidth="8" markerHeight="8" refX="5" refY="3" orient="auto"><path d="M0 0L5 3L0 6z" fill="#3b82f6"/></marker>
-          </defs>
-          <line x1="190" y1="83" x2="256" y2="173" stroke="#ef4444" stroke-width="2.4" marker-end="url(#ctm-r)"/>
-          <line x1="242" y1="200" x2="98" y2="200" stroke="#22c55e" stroke-width="2.4" marker-end="url(#ctm-g)"/>
-          <line x1="84" y1="173" x2="150" y2="83" stroke="#3b82f6" stroke-width="2.4" marker-end="url(#ctm-b)"/>
-          <g font-family="ui-sans-serif,system-ui,sans-serif" font-size="10.5" font-weight="700">
-            <rect x="202" y="118" width="44" height="18" rx="5" fill="#ef4444"/><text x="224" y="131" fill="#fff" text-anchor="middle">beats</text>
-            <rect x="148" y="191" width="44" height="18" rx="5" fill="#22c55e"/><text x="170" y="204" fill="#fff" text-anchor="middle">beats</text>
-            <rect x="95" y="118" width="44" height="18" rx="5" fill="#3b82f6"/><text x="117" y="131" fill="#fff" text-anchor="middle">beats</text>
-          </g>
-          <g font-family="ui-sans-serif,system-ui,sans-serif" text-anchor="middle">
-            <circle cx="170" cy="56" r="34" fill="rgba(239,68,68,0.14)" stroke="#ef4444" stroke-width="2"/>
-            <image href="assets/stat-icons/stat-str.png" x="146" y="32" width="48" height="48"/>
-            <text x="170" y="14" font-size="13" font-weight="800" fill="#ef6a6a">STRENGTH</text>
-            <circle cx="64" cy="200" r="34" fill="rgba(59,130,246,0.14)" stroke="#3b82f6" stroke-width="2"/>
-            <image href="assets/stat-icons/stat-def.png" x="40" y="176" width="48" height="48"/>
-            <text x="64" y="252" font-size="13" font-weight="800" fill="#6aa0f6">DEFENSE</text>
-            <circle cx="276" cy="200" r="34" fill="rgba(34,197,94,0.14)" stroke="#22c55e" stroke-width="2"/>
-            <image href="assets/stat-icons/stat-spd.png" x="252" y="176" width="48" height="48"/>
-            <text x="276" y="252" font-size="13" font-weight="800" fill="#4ade80">SPEED</text>
-          </g>
-        </svg>
+      <div class="ct-three" role="img" aria-label="Strength, Defense, Speed">
+        <span class="ct-st" style="--c:#ef4444"><img src="assets/stat-icons/stat-str.png" alt=""><b>Strength</b></span>
+        <span class="ct-st" style="--c:#3b82f6"><img src="assets/stat-icons/stat-def.png" alt=""><b>Defense</b></span>
+        <span class="ct-st" style="--c:#22c55e"><img src="assets/stat-icons/stat-spd.png" alt=""><b>Speed</b></span>
       </div>
       <section class="souls-info-section">
         <ul class="ct-styles">
@@ -1675,7 +1652,7 @@
           <li><span class="ct-dot" style="background:#3b82f6"></span><span><b>Defense</b>: how much you can take</span></li>
           <li><span class="ct-dot" style="background:#22c55e"></span><span><b>Speed</b>: who strikes first, how often you land and crit</span></li>
         </ul>
-        <p class="souls-info-body">Beat a foe&rsquo;s type and you hit harder. Lose to it and you hit softer. A <b>Balanced</b> hunter trades evenly with everyone.</p>
+        <p class="souls-info-body">Each level also adds 2% to what your relics give that stat, up to 40% at level 20.</p>
       </section>
     </div>
   </div>
@@ -2893,7 +2870,7 @@
   <script src="simulated-leaderboard.js?v=13"></script>
   <script src="lib/economy.js?v=14"></script>
   <script src="lib/drops.js?v=2"></script>
-  <script src="app.js?v=1811"></script>
+  <script src="app.js?v=1812"></script>
 
   <!-- Schedule picker sheet -->
   <div id="sched-overlay" class="sched-overlay hidden"></div>

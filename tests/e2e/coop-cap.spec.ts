@@ -1,0 +1,123 @@
+/**
+ * Awakened — the co-op cap (2026-12-02). Owner: "I want the co-op to cap at 60% and xp to just split evenly." No hunter's
+ * part of a goal counts past 60% of it (the server decides the kill; the app counts the same for the bar, the shares and
+ * the MVP), and a won hunt's XP is split evenly between the hunters who did something. Stubbed hunt list (coop-half-each).
+ */
+import { test, expect, Page } from '@playwright/test';
+
+const H = 3_600_000;
+
+function inst(o: { id: string; boss: string; rank: string; goal: number; mine: number; theirs: number; status?: string; result?: string | null; flights?: boolean; award?: { owed: boolean; claimed: boolean } }): Record<string, unknown> {
+  const now = Date.now();
+  const status = o.status ?? 'active';
+  const live = status === 'active';
+  return {
+    id: o.id,
+    boss_id: o.boss,
+    boss_rank: o.rank,
+    metric: o.flights ? 'flights' : 'steps',
+    status,
+    result: o.result ?? null,
+    role: 'challenger',
+    auto: false,
+    ...(o.award ? { award: o.award } : {}),
+    goal_steps: o.goal,
+    reward_souls: o.rank === 'S' ? 800 : 400,
+    party_size: 2,
+    party: [
+      { user_id: 'me', alias: 'richie', role: 'challenger', steps: o.mine, joined: true },
+      { user_id: 'f1', alias: 'anthony', role: 'ally', steps: o.theirs, joined: true },
+    ],
+    combined_steps: Math.min(o.mine, Math.ceil(o.goal * 0.6)) + Math.min(o.theirs, Math.ceil(o.goal * 0.6)),   // the server counts each part up to 60%
+    part_cap: Math.ceil(o.goal * 0.6),
+    challenger: { user_id: 'me', alias: 'richie', steps: o.mine },
+    partner: { user_id: 'f1', alias: 'anthony', steps: o.theirs },
+    starts_at: new Date(now - 6 * H).toISOString(),
+    ends_at: new Date(now + (live ? 18 : -1) * H).toISOString(),
+    time_remaining_ms: live ? 18 * H : null,
+    resolved_at: live ? null : new Date(now - 0.5 * H).toISOString(),
+    created_at: '2026-11-27 08:00:00',
+    updated_at: '2026-11-27 08:00:00',
+  };
+}
+
+async function boot(page: Page, instances: Record<string, unknown>[], rankXp = 0) {
+  await page.addInitScript((a: { instances: Record<string, unknown>[]; xp: number }) => {
+    const css = '#awakened-splash,#fri-challenge-overlay,#fri-challenge-modal,#upd-banner{display:none!important;visibility:hidden!important;pointer-events:none!important}';
+    const inject = () => {
+      const root = document.head || document.documentElement;
+      if (root && !document.getElementById('e2e-splash-kill')) {
+        const s = document.createElement('style'); s.id = 'e2e-splash-kill'; s.textContent = css; root.appendChild(s);
+      }
+    };
+    inject();
+    document.addEventListener('DOMContentLoaded', inject);
+    (window as any).__shadowDice = () => 1;
+    (window as any).__weekJackpotDice = () => 1;
+    try {
+      ['hb_onboarding_seen_v2', 'hb_welcomed', 'hb_hunter_name_claimed', 'hb_cloud_restore_dismissed', 'hb_tour_first_vow_v1', 'hb_tour_welcome_back_v1', 'hb_fg_guide_v1', 'hb_fm_pointer_seen', 'hb_notif_perm_requested', 'hb_healthkit_prompted', 'hb_first_completion_bonus_v1', 'hb_coop_ever'].forEach((k) => localStorage.setItem(k, '1'));
+      localStorage.setItem('hb_habits', '[]');
+      localStorage.setItem('hb_whats_new_seen', '99.99.99');
+      localStorage.setItem('hb_dd_v1', JSON.stringify({ day: 3, sealed: [true, true, true], done: true, startedAt: 1 }));
+      localStorage.setItem('hb_onboarding_first_xp_date', '2026-01-01'); localStorage.setItem('hb_v4', '{"at":1,"fresh":1}'); localStorage.setItem('hb_v4_letter', '1');
+      if (a.xp) localStorage.setItem('hb_points', String(a.xp));
+    } catch (_) { /* noop */ }
+    const calls = { resolve: [] as string[] };
+    (window as any).__coopCalls = calls;
+    const patch = (au: any) => {
+      if (!au || au.__w1340Patched) return;
+      au.__w1340Patched = true;
+      au.getBackendUserId = () => 'me';
+      au.isMember = () => true;
+      au.coopBossList = async () => ({ ok: true, instances: a.instances, auto_off: [] });
+      au.coopBossGet = async (id: string) => ({ ok: true, instance: a.instances.find((i: any) => i.id === id) });
+      au.coopBossResolve = async (id: string) => {
+        calls.resolve.push(id);
+        const it: any = a.instances.find((i: any) => i.id === id);
+        // like the server (W1339): the kill only when EVERY hunter reached their own share
+        const won = it && it.status === 'active' && it.party.every((p: any) => p.steps >= it.share_goal);
+        return { ok: true, resolved: !!won, instance: won ? { ...it, status: 'completed', result: 'success', time_remaining_ms: null } : it };
+      };
+      au.coopBossClaim = async () => ({ ok: true, first: true });
+      au.submitVerifiedEvents = async () => ({ ok: true });
+      au.coopPacts = async () => ({ ok: true, day: '', pacts: {} });
+    };
+    let real: any;
+    Object.defineProperty(window, 'Auth', {
+      configurable: true,
+      get() { return real; },
+      set(v) { real = v; try { patch(v); } catch (_) { /* noop */ } },
+    });
+  }, { instances, xp: rankXp });
+  await page.goto('/');
+  await expect(page.locator('#tab-profile')).toBeVisible({ timeout: 15_000 });
+}
+
+
+test.describe('the 60% cap', () => {
+  test('on the Hunts tab: my part is done at 60%, the bar stops there, and it says what is left', async ({ page }) => {
+    await boot(page, [inst({ id: 'c1', boss: 'the_twin_maw', rank: 'E', goal: 4000, mine: 4000, theirs: 500 })]);
+    await page.locator('#tab-habits').dispatchEvent('click');
+    const strip = page.locator('[data-hl-strip]');
+    await expect(strip.locator('.hl-c3')).toHaveText('Your part is done · 1,100 to go', { timeout: 10_000 });   // 2,400 of mine + 500 of 4,000
+    expect(await strip.locator('.hl-cm .hl-tb i.me').evaluate((e) => (e as HTMLElement).style.width)).toBe('60%');
+    await strip.locator('[data-hl-feat]').dispatchEvent('click');
+    await expect(strip.locator('.hl-cf .hl-sh > span').first()).toContainText('83%');   // 2,400 of the 2,900 that count
+    await expect(strip.locator('.hl-cf .hl-sh > span').first().locator('.hl-dn')).toHaveCount(1);
+  });
+  test('the shares count each hunter up to the cap', async ({ page }) => {
+    await boot(page, []);
+    const s = await page.evaluate((i) => (window as any).__coopMyShare(i), inst({ id: 'c2', boss: 'the_twin_maw', rank: 'E', goal: 4000, mine: 4000, theirs: 500 }));
+    expect(s).toBeCloseTo(2400 / 2900, 3);
+  });
+});
+
+test.describe('the XP, split evenly', () => {
+  test('half each in a duo, whoever walked more; nothing done, nothing paid', async ({ page }) => {
+    await boot(page, []);
+    const x = (o: any) => page.evaluate((i) => (window as any).__coopXpShare(i), inst(o));
+    expect(await x({ id: 'x1', boss: 'the_twin_maw', rank: 'E', goal: 4000, mine: 3000, theirs: 1000 })).toBe(0.5);
+    expect(await x({ id: 'x2', boss: 'the_twin_maw', rank: 'E', goal: 4000, mine: 400, theirs: 3600 })).toBe(0.5);
+    expect(await x({ id: 'x3', boss: 'the_twin_maw', rank: 'E', goal: 4000, mine: 0, theirs: 4000 })).toBe(0);
+  });
+});

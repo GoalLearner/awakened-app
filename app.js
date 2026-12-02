@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.0';   // 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.0-w1411';   // 4.0
+  const APP_BUILD_TAG = '4.0.0-w1412';   // 4.0
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -11023,7 +11023,7 @@
         var scoreSum = scores.reduce(function (s, v) { return s + v; }, 0);
         contrib = roster.map(function (h, i) {
           var c = { alias: h.alias, me: !!h.me, val: _coopBattlePrimary(inst, h.raw) };
-          if (_coopIsHalfEach(inst)) { try { c.val = Math.min(c.val, _coopHalfProgress(inst).share); } catch (_) {} }   // W1340 — never past their half
+          try { c.val = Math.min(c.val, _coopPartCapOf(inst)); } catch (_) {}   // W1340 — never past their half · 2026-12-02 — nor past the 60% cap
           if (_coopIsBoth(inst)) c.fl = (h.raw && h.raw.flights) || 0;
           if (_coopIsSleep(inst)) c.sl = (h.raw && h.raw.sleep_minutes) || 0;   // W808 (review F3) — sleep leg was invisible in history
           if (scoreSum > 0) c.share = Math.round(scores[i] / scoreSum * 100);
@@ -17234,10 +17234,11 @@
       let edgeOK = true;
       Object.keys(_ARENA_EFF_EDGES).forEach((key) => {
         const parts = key.split('>'), e = _ARENA_EFF_EDGES[key];
-        if (Math.abs(_arenaEffectiveness(parts[0], parts[1]).mult - e.win) > 1e-9) edgeOK = false;
-        if (Math.abs(_arenaEffectiveness(parts[1], parts[0]).mult - e.lose) > 1e-9) edgeOK = false;
+        // stats that matter (2026-12-02): with the triangle off, every pairing is an even match
+        if (Math.abs(_arenaEffectiveness(parts[0], parts[1]).mult - (_ARENA_TYPES_ON ? e.win : 1)) > 1e-9) edgeOK = false;
+        if (Math.abs(_arenaEffectiveness(parts[1], parts[0]).mult - (_ARENA_TYPES_ON ? e.lose : 1)) > 1e-9) edgeOK = false;
       });
-      ok('T13 per-edge mults match the map', edgeOK);
+      ok('T13 per-edge mults match the map (all even with the triangle off)', edgeOK);
       // T14 reciprocal-pair invariant: win × lose ≈ 1.0 for every edge
       ok('T14 reciprocal pairs', Object.keys(_ARENA_EFF_EDGES).every((key) => {
         const e = _ARENA_EFF_EDGES[key];
@@ -18863,10 +18864,10 @@
         '<div class="mx-top">' + top + '</div>' +
         '<div class="mx-hero">' +
           '<div class="mx-fighter you"><div class="mx-portrait you">' + (avatar ? '<img src="' + esc(avatar) + '" alt="">' : '') + '</div>' +
-            '<div class="mx-name">' + esc(P.name) + '</div><span class="mx-tag">' + esc(paLabel.toUpperCase()) + '</span></div>' +
+            '<div class="mx-name">' + esc(P.name) + '</div>' + (_ARENA_TYPES_ON ? '<span class="mx-tag">' + esc(paLabel.toUpperCase()) + '</span>' : '') + '</div>' +
           '<div class="mx-vs">VS</div>' +
           '<div class="mx-fighter foe"><div class="mx-portrait foe">' + _arFoeArt(F, boss) + '</div>' +
-            '<div class="mx-name">' + esc(F.name) + '</div><span class="mx-tag">' + (boss ? 'BOSS · ' : '') + esc(String(F.archetype || '').toUpperCase()) + '</span></div>' +
+            '<div class="mx-name">' + esc(F.name) + '</div>' + (boss || _ARENA_TYPES_ON ? '<span class="mx-tag">' + (boss ? 'BOSS' : '') + (_ARENA_TYPES_ON ? (boss ? ' · ' : '') + esc(String(F.archetype || '').toUpperCase()) : '') + '</span>' : '') + '</div>' +
         '</div>' +
         (eff.label ? '<div class="mx-read' + (eff.key === 'super' ? ' super' : eff.key === 'weak' ? ' weak' : '') + '">' + esc(eff.label) + '</div>' : '') +   // no types, no read
         (taunt ? '<div class="mx-taunt">“' + esc(taunt) + '”</div>' : '') +
@@ -42894,21 +42895,23 @@
         const it = _huntCoopItem(inst), cfg = (typeof COOP_BOSSES !== 'undefined' && COOP_BOSSES[inst.boss_id]) || {};
         const roster = _coopBattleRoster(inst), unit = _coopUnit(inst) === 'flights' ? 'flights' : 'steps';
         const team = roster.map(function (h, i) { return { n: i === 0 ? 'You' : String(h.alias || 'Partner'), v: Math.max(0, Number(_coopBattlePrimary(inst, h.raw)) || 0) }; });
-        const tot = team.reduce(function (a, t) { return a + t.v; }, 0);
-        const goal = Number(unit === 'flights' ? (inst.goal_flights || inst.goal_steps) : inst.goal_steps) || cfg.coopGoalSteps || Math.max(1, tot);
-        const raw = AwakenedEconomy.shareXp(AwakenedEconomy.winXp(String(inst.boss_rank || cfg.rank || 'E'), _hxMyRank(), 'coop'), _coopMyShare(inst));
+        const goal = Number(unit === 'flights' ? (inst.goal_flights || inst.goal_steps) : inst.goal_steps) || cfg.coopGoalSteps || Math.max(1, team.reduce(function (a, t) { return a + t.v; }, 0));
+        const cap = _coopPartCapOf(inst) || Infinity;   // 2026-12-02 — the 60% cap (half-each: the half)
+        const tot = team.reduce(function (a, t) { return a + Math.min(t.v, cap); }, 0);
+        const raw = AwakenedEconomy.shareXp(AwakenedEconomy.winXp(String(inst.boss_rank || cfg.rank || 'E'), _hxMyRank(), 'coop'), _coopXpShare(inst));
         const xp = AwakenedEconomy.cappedWinXp(Math.max(0, raw - (Number((L.co || {})[inst.boss_id]) || 0)), day.xp);
-        return { inst: inst, id: inst.boss_id, name: String(cfg.name || inst.boss_name || 'Co-op hunt'), rank: String(inst.boss_rank || cfg.rank || ''), unit: unit, team: team, tot: tot, goal: goal, xp: xp, remain: Number(it.remainMs) || 0 };
+        return { inst: inst, id: inst.boss_id, name: String(cfg.name || inst.boss_name || 'Co-op hunt'), rank: String(inst.boss_rank || cfg.rank || ''), unit: unit, team: team, tot: tot, goal: goal, cap: cap, xp: xp, remain: Number(it.remainMs) || 0 };
       } catch (e) { _logSwallow('hl:coop', e); return null; }
     }).filter(Boolean);
   }
   function _hlTeamBar(c) {
-    return '<span class="hl-tb">' + c.team.map(function (t, i) { return t.v > 0 ? '<i class="' + (i ? 'pt' : 'me') + '" style="width:' + Math.min(100, t.v / c.goal * 100).toFixed(2) + '%"></i>' : ''; }).join('') + '</span>';
+    return '<span class="hl-tb">' + c.team.map(function (t, i) { return t.v > 0 ? '<i class="' + (i ? 'pt' : 'me') + '" style="width:' + Math.min(100, Math.min(t.v, c.cap) / c.goal * 100).toFixed(2) + '%"></i>' : ''; }).join('') + '</span>';
   }
   function _hlShares(c, all, pct) {
     const t = all ? c.team : c.team.slice(0, 3), more = c.team.length - t.length;
     return '<span class="hl-sh">' + t.map(function (m, i) {
-      return '<span><s class="' + (i ? 'pt' : 'me') + '"></s>' + esc(m.n) + ' <b>' + _hxN(m.v) + '</b>' + (pct ? '<em>' + (c.tot ? Math.round(m.v / c.tot * 100) : 0) + '%</em>' : '') + '</span>';
+      const mv = Math.min(m.v, c.cap);   // 2026-12-02 — a part counts up to the cap; a hunter at it is done (the tick)
+      return '<span><s class="' + (i ? 'pt' : 'me') + '"></s>' + esc(m.n) + ' <b>' + _hxN(m.v) + '</b>' + (m.v >= c.cap ? '<i class="hl-dn">' + HL_CK + '</i>' : '') + (pct ? '<em>' + (c.tot ? Math.round(mv / c.tot * 100) : 0) + '%</em>' : '') + '</span>';
     }).join('') + (more > 0 ? '<span>+' + more + '</span>' : '') + '</span>';
   }
   function _hlStripHtml() {
@@ -42921,7 +42924,8 @@
     const inner = '<div class="hl-cot' + (rest.length ? '' : ' solo') + '">' +
         '<button type="button" class="hl-cm" data-hl-feat aria-expanded="' + !!_hx.feat + '">' + _hlP(f.id, _hlNarrow() ? 48 : 56, 'prog', { rank: f.rank }) +
           '<span class="hl-cx"><span class="hl-c1"><b>' + esc(names) + '</b>' + _hlClock(f.remain) + '</span>' + _hlTeamBar(f) +
-            '<span class="hl-c3"><b>' + _hxN(f.tot) + '</b> / ' + _hxN(f.goal) + ' ' + f.unit + ' together</span></span></button>' +
+            (f.team[0].v >= f.cap && f.tot < f.goal ? '<span class="hl-c3">Your part is done · <b>' + _hxN(f.goal - f.tot) + '</b> to go</span>'   // the 60% cap
+              : '<span class="hl-c3"><b>' + _hxN(f.tot) + '</b> / ' + _hxN(f.goal) + ' ' + f.unit + ' together</span>') + '</span></button>' +
         (rest.length ? '<button type="button" class="hl-more" data-hl-coop aria-expanded="' + !!_hx.coop + '" aria-label="' + rest.length + ' more co-op hunts"><b>+' + rest.length + '</b>' + HL_CHEV + '</button>' : '') +
       '</div>' +
       _hlFold(!!_hx.feat, '<div class="hl-cf">' + _hlShares(f, true, true) + (f.xp > 0 ? '<span class="hl-xp">+' + f.xp + ' XP</span>' : '') + '</div>', 'feat') +
@@ -69067,6 +69071,19 @@
   // W1340 — a HALF-EACH hunt (owner 2026-11-26: "one player can't carry the load"): each hunter must finish their own
   // share (the goal split over the seats: a duo, half). The server sends half_each + share_goal; the boss config says
   // so too. Mirrors the server's isGoalMet (coop-boss.ts) so the phone never resolves a hunt the server won't call won.
+  // 2026-12-02 — THE CAP (owner: "I want the co-op to cap at 60%"): no hunter's part of a goal counts past 60% of it; a hunt
+  // falls only when the others bring the rest. The server decides the kill (coop-boss.ts partCap); the app counts the same way
+  // for the bar, the shares and the MVP. The half-each bosses keep their own 50% (_coopHalfProgress).
+  const COOP_PART_CAP = 0.6;
+  function _coopPartCap(goal) { return Math.ceil(Math.max(0, Number(goal) || 0) * COOP_PART_CAP); }
+  function _coopPrimaryGoal(inst) {
+    const cfg = (inst && COOP_BOSSES[inst.boss_id]) || {};
+    return _coopUnit(inst) === 'flights' ? Number(inst.goal_flights || inst.goal_steps || cfg.coopGoalFlights || cfg.coopGoalSteps) || 0 : Number(inst.goal_steps || cfg.coopGoalSteps) || 0;
+  }
+  // A hunter's most that counts toward this hunt's primary goal. The cap counts once the server does (it says so with part_cap):
+  // until then a hunt is counted as it always was, so the app never disagrees with the server about a kill.
+  function _coopCapped(inst) { return Number(inst && inst.part_cap) > 0; }
+  function _coopPartCapOf(inst) { return _coopIsHalfEach(inst) ? _coopHalfProgress(inst).share : _coopCapped(inst) ? Number(inst.part_cap) : Infinity; }
   function _coopIsHalfEach(inst) {
     if (!inst) return false;
     if (inst.half_each === true) return true;
@@ -69324,7 +69341,7 @@
         }
       }
     }
-    try { payWin(cfg.id === AwakenedEconomy.RAID_BOSS ? 'raid' : 'coop', cfg.id, cfg.rank, _coopWonDay(inst), _coopMyShare(inst)); } catch (e) { _logSwallow('coopAward:xp', e); }   // 4.0
+    try { payWin(cfg.id === AwakenedEconomy.RAID_BOSS ? 'raid' : 'coop', cfg.id, cfg.rank, _coopWonDay(inst), _coopXpShare(inst)); } catch (e) { _logSwallow('coopAward:xp', e); }   // 4.0 · 2026-12-02: the XP split evenly (_coopXpShare)
     try { earnSouls(reward, 'coop_' + cfg.id); } catch (e) { _logSwallow('coopAward:earnSouls', e); }
     try { _annotateCoopHistorySouls(inst.id, reward); } catch (_) {}   // W809 — history shows what was ACTUALLY earned (MVP + hunger mults included)
     let dropInfo = null;
@@ -70369,11 +70386,12 @@
       streams.push({ get: function (h) { return (h.raw && h.raw.steps) || 0; }, goal: inst.goal_steps || 0 });
       streams.push({ get: function (h) { return (h.raw && h.raw.sleep_minutes) || 0; }, goal: inst.goal_sleep_minutes || 0 });
     } else {
-      streams.push({ get: function (h) { return _coopBattlePrimary(inst, h.raw); }, goal: 0 });   // goal 0 = uncapped raw shares
+      streams.push({ get: function (h) { return _coopBattlePrimary(inst, h.raw); }, goal: 0, cap: Number(inst.part_cap) || _coopPartCap(_coopPrimaryGoal(inst)) });   // goal 0 = raw shares
     }
     const scores = roster.map(function () { return 0; });
     streams.forEach(function (st) {
-      const vals = roster.map(st.get);
+      const cap = !_coopCapped(inst) ? Infinity : st.cap > 0 ? st.cap : st.goal > 0 ? _coopPartCap(st.goal) : Infinity;   // the 60% cap, once the server counts it
+      const vals = roster.map(st.get).map(function (v) { return Math.min(Math.max(0, Number(v) || 0), cap); });
       const comb = vals.reduce(function (s, v) { return s + (Number(v) > 0 ? Number(v) : 0); }, 0);
       if (comb <= 0) return;
       // counted = the stream's live weight: capped at goal (closed once hit).
@@ -70396,6 +70414,18 @@
     } catch (e) { _logSwallow('coopShare', e); return 0.5; }
   }
   try { window.__coopMyShare = _coopMyShare; } catch (_) {}   // QA
+  // 2026-12-02 (owner: "xp to just split evenly"): a won hunt's XP is split evenly between the hunters who did something;
+  // nothing done, nothing paid. The shares above still say who did how much.
+  function _coopXpShare(inst) {
+    try {
+      const roster = _coopBattleRoster(inst), sc = _coopDamageScores(inst, roster);
+      const i = roster.findIndex(function (h) { return h.me; }), n = sc.filter(function (v) { return v > 0; }).length;
+      if (i < 0) return 0;
+      if (!n) return 1 / Math.max(1, roster.length);   // nobody's numbers known: an equal part
+      return sc[i] > 0 ? 1 / n : 0;
+    } catch (e) { _logSwallow('coopXpShare', e); return 0.5; }
+  }
+  try { window.__coopXpShare = _coopXpShare; } catch (_) {}   // QA
   // { pct: primary progress 0-1, binding: min across streams (drives vitality
   //   + phases — W686 house rule: the boss can't "break" while a stream is unmet) }
   function _coopBattleProgress(inst) {
@@ -75410,7 +75440,9 @@
     // slot is missing on stale cached HTML. textContent — no XSS
     // surface even if STAT_ROLES strings were ever templated.
     const roleEl = document.getElementById('stat-detail-role');
-    if (roleEl) roleEl.textContent = style ? '' : (STAT_ROLES[st.id] || '');
+    // 4.0 (owner 2026-12-01: "I wish it said why to train each"): what the stat does, and what each level adds to the relics
+    const STYLE_WHY = { strength: 'How hard you hit.', defense: 'How much you can take.', speed: 'Who strikes first, how often you land and crit.' };
+    if (roleEl) roleEl.textContent = style ? (STYLE_WHY[style.train] || '') + ' Each level also adds 2% to the ' + style.name + ' from your relics.' : (STAT_ROLES[st.id] || '');
 
     // Linked habits — each row shows an Add button if the user doesn't
     // have the habit yet, or an "Active" indicator if they do. Tap → add.

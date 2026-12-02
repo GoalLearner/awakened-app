@@ -33,6 +33,8 @@ import {
   halfEachDone,
   emptyProgress,
   HALF_EACH_MIN_W,
+  COOP_PART_CAP,
+  partCap,
   type CoopBossRow,
 } from './coop-boss';
 
@@ -1056,6 +1058,43 @@ describe('W1267 — answering a summons never makes a second live hunt of the sa
 });
 
 // ── W1339 — half-each duos (owner 2026-11-26: "one player can't carry the load so it has to be a 50/50 split") ──
+// ── 2026-12-02 — the cap (owner: "I want the co-op to cap at 60%"): no hunter's part counts past 60% of the goal ──
+describe('the 60% cap: a hunt falls only when the others bring the rest', () => {
+  const row = (boss: string) => ({
+    ...PENDING_ROW, id: 'inst-c', boss_id: boss, boss_rank: COOP_BOSS_CFG[boss].rank, goal_steps: COOP_BOSS_CFG[boss].goalSteps,
+    reward_souls: COOP_BOSS_CFG[boss].rewardSouls, status: 'active', partner_joined_at: '2026-12-02 08:00:00',
+    starts_at: new Date(Date.now() - 3600_000).toISOString(), ends_at: new Date(Date.now() + 3600_000).toISOString(),
+    participants: [{ user_id: 'u2', joined_at: 'x' }],
+  }) as unknown as CoopBossRow;
+  const prog = (stream: 'steps' | 'flights', a: number, b: number) => { const p = emptyProgress(); p[stream].set('u1', a); p[stream].set('u2', b); return p; };
+
+  it('60% of a goal, rounded up', () => {
+    expect(COOP_PART_CAP).toBe(0.6);
+    expect(partCap(4000)).toBe(2400);
+    expect(partCap(12)).toBe(8);   // 7.2 flights: the cap is 8
+    expect(partCap(0)).toBe(0);
+  });
+  it('steps (the Twin Maw, 4,000): one hunter alone never kills it; 2,400 + 1,600 does; 4,000 + 1,599 does not', () => {
+    const r = row('the_twin_maw');
+    expect(isGoalMet(r)(prog('steps', 4000, 0))).toBe(false);
+    expect(isGoalMet(r)(prog('steps', 9000, 1000))).toBe(false);
+    expect(isGoalMet(r)(prog('steps', 2400, 1600))).toBe(true);
+    expect(isGoalMet(r)(prog('steps', 4000, 1600))).toBe(true);
+    expect(isGoalMet(r)(prog('steps', 4000, 1599))).toBe(false);
+  });
+  it('flights (the Hollow Monarch, 12): 8 + 4 kills it; 12 + 3 does not; steps never count', () => {
+    const r = row('the_hollow_monarch');
+    expect(isGoalMet(r)(prog('flights', 8, 4))).toBe(true);
+    expect(isGoalMet(r)(prog('flights', 12, 3))).toBe(false);
+    expect(isGoalMet(r)(prog('steps', 99999, 99999))).toBe(false);
+  });
+  it('the half-each bosses keep their own rule (50% each)', () => {
+    const r = row('the_yoked_wanderers');
+    expect(isGoalMet(r)(prog('steps', 7200, 4800))).toBe(false);   // 60/40 is not enough for a half-each boss
+    expect(isGoalMet(r)(prog('steps', 6000, 6000))).toBe(true);
+  });
+});
+
 describe('W1339 — half-each duos: each hunter finishes their own half', () => {
   const row = (boss: string, extra: Record<string, unknown> = {}) => ({
     ...PENDING_ROW, id: 'inst-h', boss_id: boss, boss_rank: COOP_BOSS_CFG[boss].rank, goal_steps: COOP_BOSS_CFG[boss].goalSteps,
@@ -1108,9 +1147,10 @@ describe('W1339 — half-each duos: each hunter finishes their own half', () => 
     expect(isGoalMet(asRow(row('the_halved_seraph')))(prog('flights', 19, 9))).toBe(false);
   });
 
-  it('every other boss still counts the pair together (a carry still wins the Twin Maw)', () => {
+  it('every other boss counts the pair together, each part up to 60% (2026-12-02: a carry no longer wins the Twin Maw)', () => {
     const r = asRow({ ...row('the_twin_maw'), goal_steps: 4000 });
-    expect(isGoalMet(r)(prog('steps', 3500, 500))).toBe(true);
+    expect(isGoalMet(r)(prog('steps', 3500, 500))).toBe(false);   // 2,400 + 500
+    expect(isGoalMet(r)(prog('steps', 2400, 1600))).toBe(true);
   });
 
   it('GET tells the phone it is half each and each hunter\'s share', async () => {

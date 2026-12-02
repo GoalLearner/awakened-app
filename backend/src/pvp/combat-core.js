@@ -256,7 +256,11 @@ function _arenaArchOf(c) {
   return 'trickster';
 }
 function _arenaBaseArch(k) { return k === 'glasscannon' ? 'aggressor' : k === 'juggernaut' ? 'sentinel' : k; }
+// Stats that matter (owner 2026-12-01, the app's twin of _ARENA_TYPES_ON): the beats triangle is gone. No type wins or
+// loses a fight, and a weapon always gives its +15%. The edge table stays for the record and the old self-test numbers.
+const _ARENA_TYPES_ON = false;
 function _arenaEffectiveness(pa, fa) {
+  if (!_ARENA_TYPES_ON) return { key: 'neutral', tier: 'none', label: '', mult: 1.0 };
   const p = _arenaBaseArch(pa), f = _arenaBaseArch(fa);
   if (p === 'balanced' || f === 'balanced' || p === f) return { key: 'neutral', tier: 'none', label: 'EVEN MATCH', mult: 1.0 };
   // W566 — label graduated to the real magnitude (>=_ARENA_EFF_STRONG => "super").
@@ -309,7 +313,7 @@ function kitForWeapon(weaponId, exeMax) {
 }
 function attuneForWeapon(weaponId, arch) {
   const list = weaponId && _WEAPON_ATTUNE[weaponId];
-  return (list && list.indexOf(arch) !== -1) ? _ATTUNED_MULT : 1;
+  return (list && (!_ARENA_TYPES_ON || list.indexOf(arch) !== -1)) ? _ATTUNED_MULT : 1;   // no types: always
 }
 
 // ── v2 (tier-2) AI picker — verbatim ~6993. PvP never calls this (foe move is
