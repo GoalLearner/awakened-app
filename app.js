@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.0';   // 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.0-w1420';   // 4.0
+  const APP_BUILD_TAG = '4.0.0-w1421';   // 4.0
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -69864,7 +69864,8 @@
         });
       } catch (_) {}
       try { const lg = document.querySelector('#coop-fs-body .chd-log');
-        if (lg) lg.innerHTML = _coopBattle.logs.map(function (l) { return '<div class="chd-log-line"><span class="chd-t">' + esc(l.t) + '</span><span>' + l.html + '</span></div>'; }).join('');
+        const rule = lg && lg.querySelector('.chd-log-rule');   // the 60% line stays first
+        if (lg) lg.innerHTML = (rule ? rule.outerHTML : '') + _coopBattle.logs.map(function (l) { return '<div class="chd-log-line"><span class="chd-t">' + esc(l.t) + '</span><span>' + l.html + '</span></div>'; }).join('');
       } catch (_) {}
       // W808 (review F2) — the lockout is stamped OPTIMISTICALLY above; if the
       // server never counted the cry (network failure, RATE_LIMITED, NOT_ACTIVE,
@@ -70905,6 +70906,8 @@
     }).join('');
 
     const unitWord = unit === 'flights' ? 'flights' : 'steps';
+    // the 60% cap, the chat box's first line (owner: "put it in that chat box here as the first thing"); a cry keeps it on top
+    const rule = capN ? '<div class="chd-log-line chd-log-rule"><span>Each hunter counts up to <b class="chd-gold">60%</b> · ' + _N(capN) + ' ' + unitWord + (fCapN ? ', ' + _N(fCapN) + ' flights' : '') + (sCapN ? ', ' + esc(_coopFmtSleep(sCapN)) + ' sleep' : '') + '</span></div>' : '';
     return (
       '<div class="chd-battle">' +
         '<div class="chd-timer-row"><span>' + esc(_coopFmtRemaining(inst.time_remaining_ms)) + '</span>' + tag + '</div>' +
@@ -70916,8 +70919,7 @@
         '</div>' +
         second +
         '<div class="chd-legend">' + legend + '</div>' +
-        (capN ? '<div class="chd-cap">Each hunter counts up to 60% · ' + _N(capN) + ' ' + unitWord + (fCapN ? ', ' + _N(fCapN) + ' flights' : '') + (sCapN ? ', ' + esc(_coopFmtSleep(sCapN)) + ' sleep' : '') + '</div>' : '') +
-        '<div class="chd-party">' + rows + '<div class="chd-log">' + log + '</div></div>' +
+        '<div class="chd-party">' + rows + '<div class="chd-log">' + rule + log + '</div></div>' +
         (function () {
           // W750 — the 4h battle-cry budget: inside the window all three render
           // greyed + disabled (persisted, so re-opens and restarts stay locked).

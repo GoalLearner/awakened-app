@@ -32265,9 +32265,6 @@ button.pc-shard { cursor: pointer; font: inherit; -webkit-appearance: none; appe
 .chd-sec-fill { height: 100%; border-radius: 4px; background: linear-gradient(90deg, #0f766e, #5eead4); transition: width .7s cubic-bezier(.22,1,.36,1); }
 .chd-legend { margin-top: 14px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 18px; font-family: ui-monospace, monospace;
   font-size: 9.5px; font-weight: 700; letter-spacing: 1.8px; color: var(--text-secondary); text-transform: uppercase; }
-/* 2026-12-02 — the 60% cap, said under the legend on a hunt the server caps. */
-.chd-cap { margin-top: 10px; text-align: center; font-family: ui-monospace, monospace; font-size: 11px; font-weight: 700;
-  color: var(--text-secondary); font-variant-numeric: tabular-nums; }
 .chd-legend i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 7px; }
 .chd-legend .chd-c0 i { background: var(--gold); } .chd-legend .chd-c1 i { background: var(--accent); }
 .chd-legend .chd-c2 i { background: #14b8a6; } .chd-legend .chd-c3 i { background: #f43f5e; } .chd-legend .chd-c4 i { background: #0ea5e9; }
@@ -32309,6 +32306,8 @@ button.pc-shard { cursor: pointer; font: inherit; -webkit-appearance: none; appe
 .chd-log { border-top: 1px solid rgba(255,255,255,.06); padding: 10px 16px 11px; display: flex; flex-direction: column; gap: 6px; min-height: 58px; }
 .chd-log-line { display: flex; gap: 9px; align-items: baseline; font-family: ui-monospace, monospace; font-size: 10px; font-weight: 600; letter-spacing: .4px; color: var(--text-secondary); animation: chdLogIn .4s ease; }
 .chd-log-line .chd-t { color: var(--text-tertiary); flex: none; }
+/* 2026-12-02 — the 60% cap, the chat box's first line (stays put when a cry redraws the box). */
+.chd-log-line.chd-log-rule { animation: none; }
 .chd-log-line b { font-weight: 800; } .chd-log-line .chd-gold { color: #ffd574; } .chd-log-line .chd-vio { color: #c4b5fd; } .chd-log-line .chd-red { color: #fda4af; }
 @keyframes chdLogIn { from { opacity: 0; transform: translateY(5px); } }
 
