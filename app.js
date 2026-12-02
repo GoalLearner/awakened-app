@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.0';   // 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.0-w1415';   // 4.0
+  const APP_BUILD_TAG = '4.0.0-w1416';   // 4.0
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -43385,10 +43385,9 @@
     // still comes first), and shows even where the idle line was dismissed.
     let _ready = null;
     try { if (HABITS_ON && !(items.length && items[0].defeated)) _ready = _rhLead(); } catch (_) {}   // 4.0: the Hunts tab strikes
-    if (!items.length && !_ready && !HABITS_ON) { kill(); return; }   // 4.0
-    if (!items.length && !_ready) {
+    if (!items.length && !_ready) {   // 4.0 too: the idle row is the way to the list, and Auto Hunts (owner 2026-12-02)
       try { if (!_huntRowIdleHidden) _huntRowIdleHidden = localStorage.getItem(HUNT_ROW_IDLE_KEY) === '1'; } catch (_) {}
-      if (_huntRowIdleHidden) { kill(); return; }
+      if (_huntRowIdleHidden && HABITS_ON) { kill(); return; }   // 4.0: never hidden (it is the way to Auto Hunts)
     }
 
     const row = existing || document.createElement('div');
@@ -43403,8 +43402,8 @@
       : items.length
       ? _huntRowHtml(items[0], items.length - 1)
       : ('<span class="hunt-row-spark" aria-hidden="true">⚔</span>' +
-         '<span class="hunt-row-idle-text">No hunt running · <b>Start one</b></span>' +
-         '<button class="hunt-row-x" type="button" aria-label="Dismiss">&times;</button>');
+         '<span class="hunt-row-idle-text">No hunt running · <b>' + (HABITS_ON ? 'Start one' : 'Auto Hunts') + '</b></span>' +
+         (HABITS_ON ? '<button class="hunt-row-x" type="button" aria-label="Dismiss">&times;</button>' : ''));
     // W1369 — Julius 2026-11-30: "the app still won't let see my other bosses I signed up for". A ready hunt took this row
     // and the running hunts had none, so their list could not be opened from here until it was struck. Both show now:
     // the ready one first, the running hunts (and the way to their list) under it.
@@ -43444,7 +43443,8 @@
       if (items.length) {
         if (items[0].defeated) { try { items[0].open(); } catch (_) {} }
         else { _openHuntList(); }
-      } else { try { switchTab('quests'); } catch (_) {} }
+      } else if (!HABITS_ON) { _openHuntList(); }   // 4.0: the list, with Auto Hunts on top
+      else { try { switchTab('quests'); } catch (_) {} }
     };
   }
   try { window.__renderHuntRow = _renderHuntRow; } catch (_) {}   // QA hook

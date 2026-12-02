@@ -110,6 +110,22 @@ test.describe('the 60% cap', () => {
     await expect(page.locator('#hunt-row .hunt-row-line')).toHaveText('3,500 / 4,000 steps together', { timeout: 10_000 });
     expect(await page.evaluate((x) => (window as any).__coopMyShare(x), i)).toBeCloseTo(3000 / 3500, 3);
   });
+  test('Auto Hunts is one tap from the hunt row: the list, then Chasing / Change', async ({ page }) => {
+    await boot(page, [inst({ id: 'a1', boss: 'the_twin_maw', rank: 'E', goal: 4000, mine: 800, theirs: 500 })]);
+    await page.locator('#tab-habits').dispatchEvent('click');
+    await page.locator('#hunt-row').click({ timeout: 10_000 });
+    await expect(page.locator('.hunt-list-sheet')).toBeVisible();
+    await expect(page.locator('.hunt-list-sheet .ah-status')).toHaveCount(1);
+    await page.locator('.hunt-list-sheet .ah-status').click();
+    await expect(page.locator('#ah-overlay')).toBeVisible({ timeout: 8000 });
+  });
+  test('with no hunt running, the idle row still opens the list, and Auto Hunts', async ({ page }) => {
+    await boot(page, []);
+    await page.locator('#tab-habits').dispatchEvent('click');
+    await expect(page.locator('#hunt-row .hunt-row-idle-text')).toHaveText('No hunt running · Auto Hunts', { timeout: 10_000 });
+    await page.locator('#hunt-row').click();
+    await expect(page.locator('.hunt-list-sheet .ah-status')).toHaveCount(1);
+  });
   test('the shares count each hunter up to the cap', async ({ page }) => {
     await boot(page, []);
     const s = await page.evaluate((i) => (window as any).__coopMyShare(i), inst({ id: 'c2', boss: 'the_twin_maw', rank: 'E', goal: 4000, mine: 4000, theirs: 500 }));
