@@ -429,10 +429,10 @@ test.describe('the Hunts tab', () => {
     expect(await b.locator('.r5[data-hl-road="weeksteps"] .b5[data-hl-id="the_footsore_herald"]').count()).toBeGreaterThan(0);   // on the week's road
     expect(await b.evaluate((el) => new Set(Array.from(el.querySelectorAll('.b5[data-b]')).map((p) => p.getAttribute('data-b'))).size)).toBe(5);
   });
-  test('an S hunter with a watch sees all thirty-five', async ({ page }) => {
+  test('an S hunter with a watch sees all thirty-eight', async ({ page }) => {
     await boot(page, { ...NOBONUS, ...V4, hb_points: '13000', hb_leaderboard: LB(1200).replace('"workout_daily":{}', '"workout_daily":{"' + key(1) + '":20}') });
     await onTab(page);
-    await expect(page.locator('#hunt-board .r5 .b5')).toHaveCount(26);
+    await expect(page.locator('#hunt-board .r5 .b5')).toHaveCount(29);   // 2026-12-02 — the three steps bosses past the Wraith
     await expect(page.locator('#hunt-board .hl-li')).toHaveCount(9);
   });
   test('the road is walked toward the next boss', async ({ page }) => {

@@ -150,6 +150,19 @@ test.describe('the 60% cap', () => {
     await expect(page.locator('.chd-log-rule')).toHaveCount(0);
     await expect(page.locator('.chd-row .chd-share')).toHaveText(['86% of damage', '14% of damage']);
   });
+  test('a trio counts each hunter up to 40%: the chat box says so, and a hunter at it reads max', async ({ page }) => {
+    const i: any = inst({ id: 't1', boss: 'the_crossroads_hound', rank: 'D', goal: 9000, mine: 161, theirs: 7305 });
+    i.party_size = 3; i.party.push({ user_id: 'f2', alias: 'galilea', role: 'ally', steps: 0, joined: true });
+    i.part_cap = 3600; i.combined_steps = 161 + 3600;
+    await boot(page, [i]);
+    expect(await page.evaluate((x) => (window as any).__coopCapRate(x), i)).toBe(0.4);
+    await page.evaluate(() => (window as any).__coopOpenDashboard());
+    await page.locator('[data-coop-hunt="t1"]').click();
+    await expect(page.locator('.chd-battle')).toBeVisible({ timeout: 10_000 });
+    await expect(page.locator('.chd-log > .chd-log-line').first()).toHaveText('Each hunter counts up to 40% · 3,600 steps');
+    await expect(page.locator('.chd-row .chd-val')).toHaveText(['161', '3,600', '0']);
+    await expect(page.locator('.chd-row .chd-share')).toHaveText(['2% of the goal', '40% · max', '0% of the goal']);
+  });
   test('the shares count each hunter up to the cap', async ({ page }) => {
     await boot(page, []);
     const s = await page.evaluate((i) => (window as any).__coopMyShare(i), inst({ id: 'c2', boss: 'the_twin_maw', rank: 'E', goal: 4000, mine: 4000, theirs: 500 }));

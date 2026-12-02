@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.0';   // 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.0-w1421';   // 4.0
+  const APP_BUILD_TAG = '4.0.0-w1423';   // 4.0
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -1177,6 +1177,71 @@
       stepThreshold:    4000,   // W1189 — the C bar (was 6,500)
       cadence:          'daily',
       statDomain:       'VIT',
+    },
+    // 2026-12-02 (owner: "continue on and make a B - 5,000 ; A - 6,000 ; S - 7,000 step boss for the daily. No new drop tables,
+    // just pick the ultra rare and rare drops that appear in these respective tiers that aren't occurring. Follow the same
+    // drop pattern as their respective tiers exception of no commons.") — the steps road goes on past the Wraith, one day each.
+    // Pools: the rank's relics no one-day boss drops today (B: the Hollow Monarch's and the Sundered Choir's, co-op only until
+    // now, and the two-day Forge's and Patient Flame's; A: the two-day Tideless Marcher's; S: the Myrmidon King's regalia, co-op
+    // only until now; the game has no S rares). Odds: the rank's one-day pattern without the commons (B: its rank rates, 5%
+    // ultra and 12% rare; A: the Unbroken Anvil's 8% / 25%; S: the Calorie Colossus's 7% ultra, and — owner: "S can also drop
+    // a mythic as well" — its 1% mythic, the three mythic weapons, never forced by mercy). Mercy is the rank's.
+    the_ashen_courier: {
+      id:               'the_ashen_courier',
+      name:             'The Ashen Courier',
+      rank:             'B',
+      archetype:        'sustainer',   // step endurance, like the Wolf, the Strider and the Wraith
+      flavorShort:      'It carries a letter it will never deliver.',
+      flavorLong:       'A courier burned grey by a road with no end, still carrying a letter nobody will ever read. It has never once stopped walking. Walk farther than it does in one day and the letter is finally set down.',
+      killCondShort:    'Walk 5,000+ verified steps before the hunt expires',
+      killCondLong:     'Walk at least 5,000 Apple Health verified steps during the 24-hour hunt window. Any device-local day inside the window that reaches the threshold defeats the boss.',
+      failedCopy:       'The courier walked on. The letter is still sealed.',
+      streakTarget:     1,
+      stepThreshold:    5000,
+      cadence:          'daily',
+      statDomain:       'VIT',
+      lateAdd:          true,   // kept out of the gate backgrounds, the wardrobe gate goals, the Hunger and the weekly pools
+      artPending:       true,   // the gate's art until its portrait lands
+      dropTable:        { ultra_rare: 0.05, rare: 0.12 },
+      pool:             { ultra_rare: ['the_hollow_crown', 'the_choirmasters_vestment', 'gauntlets_of_ten_thousand_days', 'ember_ledger_of_the_patient_flame'], rare: ['the_monarchs_writ', 'crownpiercer', 'the_discordant_crown', 'the_sundered_grips', 'the_antiphon_striders', 'hammerfall_warmaul', 'boots_of_the_long_road'] },
+    },
+    the_pale_outrider: {
+      id:               'the_pale_outrider',
+      name:             'The Pale Outrider',
+      rank:             'A',
+      archetype:        'sustainer',   // step endurance, like the Wolf, the Strider and the Wraith
+      flavorShort:      'It rides ahead of every road and waits where you stop.',
+      flavorLong:       'A rider with no face on a horse with no breath. It goes ahead of every traveller and waits at the place they quit, counting. Outwalk it for one day and it has nowhere left to wait.',
+      killCondShort:    'Walk 6,000+ verified steps before the hunt expires',
+      killCondLong:     'Walk at least 6,000 Apple Health verified steps during the 24-hour hunt window. Any device-local day inside the window that reaches the threshold defeats the boss.',
+      failedCopy:       'The outrider waited at the place you stopped.',
+      streakTarget:     1,
+      stepThreshold:    6000,
+      cadence:          'daily',
+      statDomain:       'VIT',
+      lateAdd:          true,   // kept out of the gate backgrounds, the wardrobe gate goals, the Hunger and the weekly pools
+      artPending:       true,   // the gate's art until its portrait lands
+      dropTable:        { ultra_rare: 0.08, rare: 0.25 },
+      pool:             { ultra_rare: ['striders_of_the_tideless_road', 'mantle_of_the_long_vigil', 'wraithwind_bow'], rare: ['band_of_the_roadkeeper', 'restplate_of_the_wanderer'] },
+    },
+    the_horizon_eater: {
+      id:               'the_horizon_eater',
+      name:             'The Horizon Eater',
+      rank:             'S',
+      archetype:        'sustainer',   // step endurance, like the Wolf, the Strider and the Wraith
+      flavorShort:      'It walks to the edge of the world and swallows it.',
+      flavorLong:       'Something vast that walks toward the horizon and eats it, mile by mile, so no one else can ever reach it. Only a hunter who walks farther in one day than it can swallow takes the horizon back.',
+      killCondShort:    'Walk 7,000+ verified steps before the hunt expires',
+      killCondLong:     'Walk at least 7,000 Apple Health verified steps during the 24-hour hunt window. Any device-local day inside the window that reaches the threshold defeats the boss.',
+      failedCopy:       'The horizon was eaten before you reached it.',
+      streakTarget:     1,
+      stepThreshold:    7000,
+      cadence:          'daily',
+      statDomain:       'VIT',
+      lateAdd:          true,   // kept out of the gate backgrounds, the wardrobe gate goals, the Hunger and the weekly pools
+      artPending:       true,   // the gate's art until its portrait lands
+      dropTable:        { mythic: 0.01, ultra_rare: 0.07 },
+      pool:             { mythic: ['nightfall_blade', 'reverie_staff', 'vigil_bow'], ultra_rare: ['watchkeepers_carapace', 'grips_of_the_third_night', 'striders_of_the_waking_march', 'circlet_of_lucid_sleep', 'shroud_of_the_dreaming_court', 'pendant_of_the_seventh_hour'] },
     },
 
     // v3 Phase 1z.67 — first dual-condition C-rank boss. Requires
@@ -6977,6 +7042,7 @@
       if (dt.mythic || (cfg.pool && cfg.pool.mythic)) return;   // mythic sources stay pristine
       if (_isWeekBoss(cfg)) return;   // W1070 — never engaged, and the week's pick stays the same on every build
       if (_isCalorieBoss(cfg)) return;   // W1227 — six new ids would reshuffle this week's pick mid-week
+      if (cfg.lateAdd) return;   // 2026-12-02 — the three new steps bosses, for the same reason
       if (cfg.coopHalfEach) return;   // W1340 — the four half-each duos, for the same reason
       seen[id] = true; out.push(id);
     };
@@ -26634,7 +26700,7 @@
       const add = function (c) { if (c && !seen[c.id] && c.rarity !== 'mythic') { seen[c.id] = 1; bossCards.push(c); } };
       Object.keys(BOSSES).forEach(function (k) {
         const b = BOSSES[k];
-        if (!b || b.coopOnly || b.poolOfRank || b.rank !== cfg.rank) return;
+        if (!b || b.coopOnly || b.poolOfRank || b.lateAdd || b.rank !== cfg.rank) return;   // 2026-12-02 — the weekly pools stay as they were
         Object.values(CARDS).forEach(function (c) { if (c.source_boss === k) add(c); });
         if (b.pool) Object.keys(b.pool).forEach(function (rk) { (b.pool[rk] || []).forEach(function (cid) { add(CARDS[cid]); }); });
       });
@@ -51966,7 +52032,7 @@
       body: 'Every boss asks for something real: steps, flights, calories, a workout, a night of sleep. Reach its number and it is beaten. Some take a day, some two or three, some a whole week.',
       tip:  'Your Hunts tab shows how far you are from each one.' },
     { id: 'rank', glyph: 'rank', title: 'RANK · XP',
-      body: 'A win pays experience by the boss’s rank: 20 at E, 25 at D, 30 at C, 45 at B, 60 at A, 75 at S. A boss below your rank pays less: half one rank down, a quarter two down, a tenth after that. Weekly bosses pay three times. A co-op hunt’s XP is split evenly between the hunters who did something, and no hunter’s part counts past 60% of its goal. The Grinning God is worth 1,800, split by what each hunter did. Solo and co-op wins pay up to 100 a day, and a co-op boss pays once a day, for your best kill of it. Weekly bosses, bosses that take two or three days (solo or co-op), the Worldgate and the Grinning God pay on top of that; the Grinning God once a month. Each rank is cut into three divisions, and opens the next gate.',
+      body: 'A win pays experience by the boss’s rank: 20 at E, 25 at D, 30 at C, 45 at B, 60 at A, 75 at S. A boss below your rank pays less: half one rank down, a quarter two down, a tenth after that. Weekly bosses pay three times. A co-op hunt’s XP is split evenly between the hunters who did something, and no hunter’s part counts past 60% of its goal (40% in a hunt for three). The Grinning God is worth 1,800, split by what each hunter did. Solo and co-op wins pay up to 100 a day, and a co-op boss pays once a day, for your best kill of it. Weekly bosses, bosses that take two or three days (solo or co-op), the Worldgate and the Grinning God pay on top of that; the Grinning God once a month. Each rank is cut into three divisions, and opens the next gate.',
       tip:  'Hunt at your own rank.' },
     { id: 'compound', glyph: 'stats', title: 'TRAINING',
       body: 'You choose what a win trains: Strength, Defense, Speed, or all three evenly. Half of its XP goes there. At level 5 a stat awakens your class, and level 20 is the top.',
@@ -62162,7 +62228,7 @@
       if (typeof loadBosses !== 'function' || typeof BOSSES === 'undefined') return false;
       const solo = loadBosses() || {};
       const ids = Object.keys(BOSSES).filter(function (id) {
-        return !BOSSES[id].coopOnly && BOSSES[id].rank === rank && !_isWeekBoss(BOSSES[id]) && !_isCalorieBoss(BOSSES[id]);   // W1070/W1227 — nobody loses a background they earned
+        return !BOSSES[id].coopOnly && BOSSES[id].rank === rank && !_isWeekBoss(BOSSES[id]) && !_isCalorieBoss(BOSSES[id]) && !BOSSES[id].lateAdd;   // W1070/W1227/2026-12-02 — nobody loses a background they earned
       });
       return ids.length > 0 && ids.every(function (id) { return ((solo[id] || {}).kill_count | 0) > 0; });
     } catch (_) { return false; }
@@ -65614,7 +65680,7 @@
     try {
       const solo = loadBosses() || {};
       ['E', 'D', 'C', 'B', 'A', 'S'].forEach(function (rk) {
-        st.gates[rk] = Object.keys(BOSSES).filter(function (id) { return !BOSSES[id].coopOnly && BOSSES[id].rank === rk && !_isWeekBoss(BOSSES[id]) && !_isCalorieBoss(BOSSES[id]); })   // W1227 — a goal already met stays met
+        st.gates[rk] = Object.keys(BOSSES).filter(function (id) { return !BOSSES[id].coopOnly && BOSSES[id].rank === rk && !_isWeekBoss(BOSSES[id]) && !_isCalorieBoss(BOSSES[id]) && !BOSSES[id].lateAdd; })   // W1227 — a goal already met stays met
           .map(function (id) { return { n: BOSSES[id].name, done: ((solo[id] || {}).kill_count | 0) > 0 }; });
       });
     } catch (_) {}
@@ -69242,7 +69308,14 @@
   // falls only when the others bring the rest. The server decides the kill (coop-boss.ts partCap); the app counts the same way
   // for the bar, the shares and the MVP. The half-each bosses keep their own 50% (_coopHalfProgress).
   const COOP_PART_CAP = 0.6;
-  function _coopPartCap(goal) { return Math.ceil(Math.max(0, Number(goal) || 0) * COOP_PART_CAP); }
+  function _coopPartCap(goal, rate) { return Math.ceil(Math.max(0, Number(goal) || 0) * (rate || COOP_PART_CAP)); }
+  // 2026-12-02 (owner: "make trios 40%") — the server's rate for this hunt, read off the part_cap it sends: 0.6, or 0.4 on a
+  // trio begun since the trio cap (to the nearest 5%, so the rounding up of a small goal never moves it).
+  function _coopCapRate(inst) {
+    const pc = Number(inst && inst.part_cap) || 0, g = Number(inst && inst.goal_steps) || 0;
+    return pc > 0 && g > 0 ? Math.round(pc / g * 20) / 20 : COOP_PART_CAP;
+  }
+  try { window.__coopCapRate = _coopCapRate; } catch (_) {}   // QA
   function _coopPrimaryGoal(inst) {
     const cfg = (inst && COOP_BOSSES[inst.boss_id]) || {};
     return _coopUnit(inst) === 'flights' ? Number(inst.goal_flights || inst.goal_steps || cfg.coopGoalFlights || cfg.coopGoalSteps) || 0 : Number(inst.goal_steps || cfg.coopGoalSteps) || 0;
@@ -70558,7 +70631,7 @@
     }
     const scores = roster.map(function () { return 0; });
     streams.forEach(function (st) {
-      const cap = !_coopCapped(inst) ? Infinity : st.cap > 0 ? st.cap : st.goal > 0 ? _coopPartCap(st.goal) : Infinity;   // the 60% cap, once the server counts it
+      const cap = !_coopCapped(inst) ? Infinity : st.cap > 0 ? st.cap : st.goal > 0 ? _coopPartCap(st.goal, _coopCapRate(inst)) : Infinity;   // the 60% cap (40% on a trio), once the server counts it
       const vals = roster.map(st.get).map(function (v) { return Math.min(Math.max(0, Number(v) || 0), cap); });
       const comb = vals.reduce(function (s, v) { return s + (Number(v) > 0 ? Number(v) : 0); }, 0);
       if (comb <= 0) return;
@@ -70784,8 +70857,9 @@
     // counts up to 60% of each goal. The screen says so under the legend; a row shows the part that counts, as a share of
     // the goal, and "max" once it is reached. A hunt begun before the cap (no part_cap) reads as it always did.
     const capN = !half && _coopCapped(inst) ? Number(inst.part_cap) || 0 : 0;
-    const fCapN = capN && _coopIsBoth(inst) ? _coopPartCap(inst.goal_flights || cfg.coopGoalFlights || 0) : 0;
-    const sCapN = capN && _coopIsSleep(inst) ? _coopPartCap(inst.goal_sleep_minutes || cfg.coopGoalSleepMinutes || 0) : 0;
+    const capRate = capN ? _coopCapRate(inst) : 0, capRule = Math.round(capRate * 100);   // 60, or 40 on a trio
+    const fCapN = capN && _coopIsBoth(inst) ? _coopPartCap(inst.goal_flights || cfg.coopGoalFlights || 0, capRate) : 0;
+    const sCapN = capN && _coopIsSleep(inst) ? _coopPartCap(inst.goal_sleep_minutes || cfg.coopGoalSleepMinutes || 0, capRate) : 0;
 
     // Phase tag mirrors the design's escalation copy.
     const tag = phase === 3 ? '<span class="chd-phase-tag chd-p3">It Breaks — Finish It</span>'
@@ -70889,7 +70963,7 @@
         // W793 — the crown is now MVP (tap → incentive explainer via the global [data-mvp-info] handler).
         '<div class="chd-info"><div class="chd-name">' + esc(_dn(h.alias)) + _crownFor(h.alias) + (i === leadIdx ? '<span class="chd-crown" data-mvp-info role="button" tabindex="0">MVP</span>' : '') + pactChip + '</div>' +
         '<div class="chd-status"><span class="chd-pulse"></span>Hunting now</div></div>' +
-        '<div class="chd-num"><div class="chd-val">' + _N(half ? Math.min(val, half.share) : capN ? Math.min(val, capN) : val) + '</div><div class="chd-share chd-c' + c + '">' + (half ? (val >= half.share ? 'Done' : _N(half.share - val) + ' to go') : capN ? (capMax ? '60% · max' : Math.min(60, capPct) + '% of the goal') : share + '% of damage') + '</div>' +
+        '<div class="chd-num"><div class="chd-val">' + _N(half ? Math.min(val, half.share) : capN ? Math.min(val, capN) : val) + '</div><div class="chd-share chd-c' + c + '">' + (half ? (val >= half.share ? 'Done' : _N(half.share - val) + ' to go') : capN ? (capMax ? capRule + '% · max' : Math.min(capRule, capPct) + '% of the goal') : share + '% of damage') + '</div>' +
           // W783 — a dual-metric hunt owes each hunter BOTH numbers. The big value is
           // the primary stream (steps); this line is their own climbed flights, so the
           // second goal stops being an anonymous team total.
@@ -70907,7 +70981,7 @@
 
     const unitWord = unit === 'flights' ? 'flights' : 'steps';
     // the 60% cap, the chat box's first line (owner: "put it in that chat box here as the first thing"); a cry keeps it on top
-    const rule = capN ? '<div class="chd-log-line chd-log-rule"><span>Each hunter counts up to <b class="chd-gold">60%</b> · ' + _N(capN) + ' ' + unitWord + (fCapN ? ', ' + _N(fCapN) + ' flights' : '') + (sCapN ? ', ' + esc(_coopFmtSleep(sCapN)) + ' sleep' : '') + '</span></div>' : '';
+    const rule = capN ? '<div class="chd-log-line chd-log-rule"><span>Each hunter counts up to <b class="chd-gold">' + capRule + '%</b> · ' + _N(capN) + ' ' + unitWord + (fCapN ? ', ' + _N(fCapN) + ' flights' : '') + (sCapN ? ', ' + esc(_coopFmtSleep(sCapN)) + ' sleep' : '') + '</span></div>' : '';
     return (
       '<div class="chd-battle">' +
         '<div class="chd-timer-row"><span>' + esc(_coopFmtRemaining(inst.time_remaining_ms)) + '</span>' + tag + '</div>' +

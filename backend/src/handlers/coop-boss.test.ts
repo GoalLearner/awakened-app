@@ -35,6 +35,9 @@ import {
   HALF_EACH_MIN_W,
   COOP_PART_CAP,
   COOP_CAP_FROM,
+  COOP_TRIO_CAP,
+  TRIO_CAP_FROM,
+  capRate,
   partCap,
   type CoopBossRow,
 } from './coop-boss';
@@ -1095,6 +1098,26 @@ describe('the 60% cap: a hunt falls only when the others bring the rest', () => 
     const r = { ...row('the_twin_maw'), created_at: '2026-12-02 12:29:59' } as unknown as CoopBossRow;
     expect(isGoalMet(r)(prog('steps', 4000, 0))).toBe(true);
     expect(isGoalMet({ ...r, created_at: '2026-12-02 12:30:00' } as unknown as CoopBossRow)(prog('steps', 4000, 0))).toBe(false);
+  });
+  // 2026-12-02 (owner: "make trios 40%")
+  const trio = (created: string) => ({ ...row('the_crossroads_hound'), created_at: created,
+    participants: [{ user_id: 'u2', joined_at: 'x' }, { user_id: 'u3', joined_at: 'x' }] }) as unknown as CoopBossRow;
+  const prog3 = (a: number, b: number, c: number) => { const p = emptyProgress(); p.steps.set('u1', a); p.steps.set('u2', b); p.steps.set('u3', c); return p; };
+  it('a trio counts each hunter up to 40% (the Crossroads Hound, 9,000: 3,600 each), so all three must walk', () => {
+    expect([COOP_TRIO_CAP, TRIO_CAP_FROM]).toEqual([0.4, '2026-12-02 23:15:00']);
+    const r = trio('2026-12-03 08:00:00');
+    expect(capRate(r)).toBe(0.4);
+    expect(partCap(9000, capRate(r))).toBe(3600);
+    expect(isGoalMet(r)(prog3(5400, 3600, 0))).toBe(false);      // two hunters at 60/40: not without the third
+    expect(isGoalMet(r)(prog3(9000, 9000, 1799))).toBe(false);   // 3,600 + 3,600 + 1,799
+    expect(isGoalMet(r)(prog3(3600, 3600, 1800))).toBe(true);
+    expect(capRate(row('the_twin_maw'))).toBe(0.6);              // a duo stays at 60%
+  });
+  it('a trio begun before the trio cap keeps 60%', () => {
+    const r = trio('2026-12-02 23:14:59');
+    expect(capRate(r)).toBe(0.6);
+    expect(isGoalMet(r)(prog3(5400, 3600, 0))).toBe(true);
+    expect(capRate(trio('2026-12-02 23:15:00'))).toBe(0.4);
   });
   it('the half-each bosses keep their own rule (50% each)', () => {
     const r = row('the_yoked_wanderers');

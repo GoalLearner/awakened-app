@@ -174,6 +174,10 @@ export const SHADOW_BOSS_NAMES: Readonly<Record<string, string>> = {
   the_furnace_hydra: "The Furnace Hydra",
   the_inferno_devourer: "The Inferno Devourer",
   the_calorie_colossus: "The Calorie Colossus",
+  // 2026-12-02 — the steps road past the Wraith (deployed before the 4.0 build that can raise them)
+  the_ashen_courier: "The Ashen Courier",
+  the_pale_outrider: "The Pale Outrider",
+  the_horizon_eater: "The Horizon Eater",
 };
 // W1229 — the mythic weapons a mythic_drop may name, as app.js CARDS names them;
 // tests/e2e/feed-drops.spec.ts fails if the two lists drift.

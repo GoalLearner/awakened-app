@@ -389,10 +389,17 @@ export const COOP_PART_CAP = 0.6;
 // The cap counts for hunts created from the deploy on (created_at is D1's UTC 'YYYY-MM-DD HH:MM:SS'); a hunt already running
 // keeps the rule it began with.
 export const COOP_CAP_FROM = '2026-12-02 12:30:00';
-export function partCap(goal: number): number { return Math.ceil(Math.max(0, Number(goal) || 0) * COOP_PART_CAP); }
+// 2026-12-02 (owner: "make trios 40%") — a trio boss (partySize 3) counts each hunter's part up to 40% of the goal, so all
+// three must bring some of it (each at least 20%). For trios created from TRIO_CAP_FROM on; a trio already running keeps 60%.
+export const COOP_TRIO_CAP = 0.4;
+export const TRIO_CAP_FROM = '2026-12-02 23:15:00';
+export function capRate(row: CoopBossRow): number {
+  return COOP_BOSS_CFG[row.boss_id]?.partySize === 3 && String(row.created_at || '') >= TRIO_CAP_FROM ? COOP_TRIO_CAP : COOP_PART_CAP;
+}
+export function partCap(goal: number, rate: number = COOP_PART_CAP): number { return Math.ceil(Math.max(0, Number(goal) || 0) * rate); }
 export function capOn(row: CoopBossRow): boolean { return !isHalfEach(row.boss_id) && String(row.created_at || '') >= COOP_CAP_FROM; }
 function capped(row: CoopBossRow, m: Map<string, number>, goal: number): number {
-  const cap = goal > 0 && capOn(row) ? partCap(goal) : Infinity;
+  const cap = goal > 0 && capOn(row) ? partCap(goal, capRate(row)) : Infinity;
   return participantIds(row).reduce((sum, uid) => sum + Math.min(m.get(uid) || 0, cap), 0);
 }
 /** The goal each stream is measured against (a flights boss carries its flights goal in goal_steps). */
@@ -570,8 +577,8 @@ function serializeCoop(
       };
     }),
     // 2026-12-02 — the bar counts each hunter up to the cap (part_cap); a hunter's own number above stays what they walked.
-    combined_steps: participantIds(row).reduce((s, uid) => s + Math.min(cPrimary(uid), capOn(row) ? partCap(Number(row.goal_steps) || 0) : Infinity), 0) + (metric === 'flights' ? bankedFlights(row) : bankedSteps(row)),
-    ...(capOn(row) ? { part_cap: partCap(Number(row.goal_steps) || 0) } : {}),
+    combined_steps: participantIds(row).reduce((s, uid) => s + Math.min(cPrimary(uid), capOn(row) ? partCap(Number(row.goal_steps) || 0, capRate(row)) : Infinity), 0) + (metric === 'flights' ? bankedFlights(row) : bankedSteps(row)),
+    ...(capOn(row) ? { part_cap: partCap(Number(row.goal_steps) || 0, capRate(row)) } : {}),   // 60%, or 40% on a trio
     // W1248 — what hunters swapped out for stand-ins left with the team (already inside the combined totals).
     ...(bankedSteps(row) || bankedFlights(row) ? { banked_steps: bankedSteps(row), banked_flights: bankedFlights(row) } : {}),
     // W447 — dual-metric bosses also surface the SECOND (flights) stream + goal so the

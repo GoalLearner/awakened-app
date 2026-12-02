@@ -115,7 +115,7 @@ test.describe('The calorie bosses (W1227)', () => {
     for (const c of CAL) expect(r.solo).toContain(c.id);
     expect(r.pct).toEqual(CAL.map((c) => c.pct));
     expect(r.slotsS).toBe(r.solo.length);
-    expect(r.solo.length).toBe(35);
+    expect(r.solo.length).toBe(38);   // 2026-12-02 — 35 + the three steps bosses past the Wraith
     for (const c of CAL) expect(BACKEND).toContain(`  ${c.id}: "${c.name}",`);
   });
 
