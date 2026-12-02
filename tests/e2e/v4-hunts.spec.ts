@@ -582,10 +582,21 @@ test.describe('the Ledger, in boxes', () => {
     const lg = page.locator('#ledger-view');
     await expect(lg.locator('.hx-wb')).toHaveCount(3);
     const wolf = lg.locator('.hx-wb', { hasText: 'The Steel Wolf' });
-    const monday = await page.evaluate(() => new Date().getDay() === 1);   // yesterday is last week on a Monday
-    await expect(wolf.locator('i.on')).toHaveCount(monday ? 1 : 2);
+    const sunday = await page.evaluate(() => new Date().getDay() === 0);   // the week starts on Sunday: yesterday is last week on a Sunday
+    await expect(wolf.locator('i.on')).toHaveCount(sunday ? 1 : 2);
     await expect(lg.locator('.hx-wgx b.gold')).toHaveText('130');
     await expect(lg.locator('.hx-wb', { hasText: 'The Coursing Dread' }).locator('i.on')).toHaveCount(1);
+  });
+  test('the week and the month start on Sunday', async ({ page }) => {
+    await boot(page, { ...NOBONUS, ...V4, ...UNLOCK });
+    await open(page);
+    const heads = await page.locator('#ledger-view .hx-wgh > span:not(:first-child)').evaluateAll(els => els.map(e => (e.firstChild && e.firstChild.textContent) || ''));
+    expect(heads).toEqual(['S', 'M', 'T', 'W', 'T', 'F', 'S']);
+    await open(page, 1);
+    await expect(page.locator('.hx-cal .hx-wd')).toHaveText(['S', 'M', 'T', 'W', 'T', 'F', 'S']);
+    const lead = await page.evaluate(() => { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), 1).getDay(); });
+    const firstDay = page.locator('.hx-cal > *').nth(7 + lead);
+    await expect(firstDay).toHaveAttribute('data-hx-day', /-01$/);
   });
   test('the month: a 100 XP day is solid gold, a day with a win light gold, the rest empty', async ({ page }) => {
     await boot(page, { ...NOBONUS, ...V4, ...UNLOCK, hb_win_ledger: JSON.stringify({ [key(0)]: { raw: 100, co: {} }, [key(1)]: { raw: 30, co: {} } }), hb_win_days: JSON.stringify({ [key(0)]: 4, [key(1)]: 2 }) });

@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.0';   // 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.0-w1416';   // 4.0
+  const APP_BUILD_TAG = '4.0.0-w1417';   // 4.0
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -40751,9 +40751,9 @@
         '<button type="button" aria-label="Later" data-hx-nav="' + nav + ':1"' + (later ? '' : ' disabled') + '>' + _hxChev(false) + '</button></div>' : '') + '</div>';
   }
   function _hxWeekHtml(D) {
-    const now = getDeviceLocalDate(), mon = new Date(now + 'T12:00:00'), days = [];
-    mon.setDate(mon.getDate() - ((mon.getDay() + 6) % 7) + _hxL.wk * 7);
-    for (let i = 0; i < 7; i++) { const d = new Date(mon); d.setDate(mon.getDate() + i); days.push(_localDateKey(d)); }
+    const now = getDeviceLocalDate(), sun = new Date(now + 'T12:00:00'), days = [];
+    sun.setDate(sun.getDate() - sun.getDay() + _hxL.wk * 7);   // Sunday to Saturday (owner 2026-12-02)
+    for (let i = 0; i < 7; i++) { const d = new Date(sun); d.setDate(sun.getDate() + i); days.push(_localDateKey(d)); }
     const won = _hxWinsBetween(days[0], days[6]), seen = {};
     days.forEach(function (d) { Object.keys(won[d] || {}).forEach(function (id) { seen[id] = 1; }); });
     const rows = Object.keys(seen).sort(function (a, b) { return _hxRowOrder(a) - _hxRowOrder(b) || String((_hxCfg(a) || {}).name).localeCompare(String((_hxCfg(b) || {}).name)); });
@@ -40782,13 +40782,13 @@
   }
   function _hxMonthHtml(D) {
     const now = getDeviceLocalDate(), base = new Date(now + 'T12:00:00'); base.setDate(1); base.setMonth(base.getMonth() + _hxL.mo);
-    const y = base.getFullYear(), m = base.getMonth(), n = new Date(y, m + 1, 0).getDate(), lead = (new Date(y, m, 1).getDay() + 6) % 7, keys = [];
+    const y = base.getFullYear(), m = base.getMonth(), n = new Date(y, m + 1, 0).getDate(), lead = new Date(y, m, 1).getDay(), keys = [];   // Sunday first
     for (let d = 1; d <= n; d++) keys.push(_hxKey(y, m, d));
     const past = keys.filter(function (k) { return k <= now; });
     let sel = _hxL.moSel && keys.indexOf(_hxL.moSel) !== -1 && _hxL.moSel <= now ? _hxL.moSel : (past.indexOf(now) !== -1 ? now : past[past.length - 1] || keys[0]);
     const cap = AwakenedEconomy.WIN_XP_DAY_CAP, earliest = D.first || now;
     let h = _hxPeriod(MONTH_NAMES[m] + ' ' + y, _hxL.mo ? '' : 'So far', 'mo', keys[0] > earliest, _hxL.mo < 0) +
-      '<div class="hx-card"><div class="hx-cal">' + ['M', 'T', 'W', 'T', 'F', 'S', 'S'].map(function (w) { return '<span class="hx-wd">' + w + '</span>'; }).join('') +
+      '<div class="hx-card"><div class="hx-cal">' + ['S', 'M', 'T', 'W', 'T', 'F', 'S'].map(function (w) { return '<span class="hx-wd">' + w + '</span>'; }).join('') +
       new Array(lead + 1).join('<span></span>') +
       keys.map(function (k, i) {
         const fut = k > now, e = D.xp[k], c = fut ? 'dfut' : e && e.cap >= cap ? 'd100' : (Number(D.wins[k]) || 0) > 0 ? 'dwin' : 'dnone';
