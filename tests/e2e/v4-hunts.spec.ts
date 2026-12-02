@@ -111,24 +111,24 @@ test.describe('a win pays', () => {
     expect(await win(page, 'daily', 'c', 'D')).toBe(7);
     expect(await win(page, 'daily', 'd', 'E')).toBe(2);
   });
-  test('trains what was chosen, and Wealth whatever was', async ({ page }) => {
+  test('trains what was chosen, and nothing to Wealth', async ({ page }) => {
     await boot(page, { ...NOBONUS, hb_points: '40000' });
     const zero = { STR: 0, VIT: 0, INT: 0, FOCUS: 0, WILL: 0, WLT: 0 };
     expect(await statPts(page)).toEqual(zero);
     await page.evaluate(() => (window as any).__v4.train('defense'));
-    await win(page, 'raid', 'the_grinning_god', 'S');   // 300: 150 to Defense, 75 to Wealth
-    expect(await statPts(page)).toEqual({ ...zero, INT: 150, VIT: 150, WLT: 75 });
+    await win(page, 'raid', 'the_grinning_god', 'S');   // 300: 150 to Defense
+    expect(await statPts(page)).toEqual({ ...zero, INT: 150, VIT: 150 });
     await page.evaluate(() => (window as any).__v4.train('balanced'));
     await win(page, 'raid', 'the_grinning_god', 'S', key(40));   // another month's: 50 to each
-    expect(await statPts(page)).toEqual({ STR: 50, VIT: 200, INT: 200, FOCUS: 50, WILL: 50, WLT: 150 });
-    await win(page, 'worldgate', 'worldgate', '');        // 50: 8.33 to each and 12.5 to Wealth; the parts of a point wait
-    expect(await statPts(page)).toEqual({ STR: 58, VIT: 208, INT: 208, FOCUS: 58, WILL: 58, WLT: 162 });
+    expect(await statPts(page)).toEqual({ STR: 50, VIT: 200, INT: 200, FOCUS: 50, WILL: 50, WLT: 0 });
+    await win(page, 'worldgate', 'worldgate', '');        // 50: 8.33 to each; the parts of a point wait
+    expect(await statPts(page)).toEqual({ STR: 58, VIT: 208, INT: 208, FOCUS: 58, WILL: 58, WLT: 0 });
     await win(page, 'worldgate', 'worldgate', '');
-    expect(await statPts(page)).toEqual({ STR: 66, VIT: 216, INT: 216, FOCUS: 66, WILL: 66, WLT: 175 });
+    expect(await statPts(page)).toEqual({ STR: 66, VIT: 216, INT: 216, FOCUS: 66, WILL: 66, WLT: 0 });
     expect(await page.evaluate(() => (window as any).__v4.train('nonsense'))).toBe(false);
   });
   test('a real hunt pays once: the Wolf, from the steps to the strike', async ({ page }) => {
-    await boot(page, NOBONUS);
+    await boot(page, { ...NOBONUS, hb_stats: JSON.stringify({ STR: { pts: 0 }, VIT: { pts: 0 }, INT: { pts: 0 }, FOCUS: { pts: 0 }, WILL: { pts: 0 }, WLT: { pts: 6650 } }) });   // Wealth 20, from before 4.0
     await page.evaluate(() => { const H = (window as any).Health; H.isAvailable = () => true; H.permissionStatus = () => 'granted'; const t0 = new Date(); t0.setHours(0, 0, 0, 0);
       H.getStepsToday = async () => 2600; H.getStepsBetween = async (s: string) => (Date.parse(s) >= t0.getTime() ? 2600 : 0);
       for (const z of ['getFlightsClimbedToday', 'getFlightsClimbedBetween', 'getActiveEnergyBetween']) H[z] = async () => 0;
@@ -144,6 +144,9 @@ test.describe('a win pays', () => {
     await page.waitForTimeout(1500);
     expect((await pts(page)) - before).toBe(20);
     expect((await ls(page, 'hb_win_days'))[key(0)]).toBe(1);
+    const rows = (await ls(page, 'hb_souls_ledger')) || [];
+    expect(rows.some((r: { type: string }) => r.type === 'boss_kill')).toBe(true);
+    expect(rows.filter((r: { type: string }) => r.type === 'wlt_bonus_kill')).toEqual([]);   // 4.0 has no Merchant bonus
   });
 });
 
@@ -597,7 +600,9 @@ test.describe('Status and gear', () => {
     await expect(r).toContainText('DEFENSE'); await expect(r).toContainText('Lv.10');   // (0 + 1,650) / 2 = 825
     await expect(r).toContainText('SPEED');
     for (const gone of [/STR(?!ENGTH)/, 'VIT', 'FOCUS', 'WILL', 'WLT']) await expect(r).not.toContainText(gone);
-    await expect(page.locator('.sc-metrics--three')).toContainText('+10%');
+    const tiles = page.locator('.sc-metrics--sigil').first();
+    await expect(tiles).toContainText('Day Streak'); await expect(tiles).toContainText('Days Active');
+    await expect(tiles).not.toContainText('Souls Bonus'); await expect(page.locator('.sc-metrics--three')).toHaveCount(0);
     await page.locator('.sc-train [data-train="defense"]').dispatchEvent('click');
     expect(await page.evaluate(() => (window as any).__v4.training())).toBe('defense');
     await page.locator('#sc-radar-wrap [data-statid="DEFENSE"]').first().dispatchEvent('click');

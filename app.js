@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.0';   // 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.0-w1408';   // 4.0
+  const APP_BUILD_TAG = '4.0.0-w1409';   // 4.0
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -618,14 +618,15 @@
   // tests keep the old code working; it is not an hb_ key, so it never reaches a hunter's save.
   const HABITS_ON = (function () { try { return localStorage.getItem('aw_habits_on') === '1'; } catch (_) { return false; } })();
   if (!HABITS_ON) { try { document.documentElement.classList.add('v4'); } catch (_) {} }
-  // 4.0 — a relic's six numbers as the hunter reads them: Strength, Defense, Speed, Wealth. What a relic does in a fight is
-  // still its six (nothing about combat moved); only what is written on it.
-  const GEAR_KEYS = HABITS_ON ? ['str', 'vit', 'int', 'focus', 'will', 'wlt'] : ['str', 'int', 'focus', 'wlt'];
-  const GEAR_LABEL = HABITS_ON ? { str: 'STR', vit: 'VIT', int: 'INT', focus: 'FOCUS', will: 'WILL', wlt: 'WLT' } : { str: 'STRENGTH', int: 'DEFENSE', focus: 'SPEED', wlt: 'WEALTH' };
+  // 4.0 — a relic's six numbers as the hunter reads them: Strength, Defense, Speed. What a relic does in a fight is still its
+  // six (nothing about combat moved); only what is written on it. No Wealth (owner 2026-12-01: "Let's remove wealth because
+  // this doesn't make any sense"); no relic ever had any.
+  const GEAR_KEYS = HABITS_ON ? ['str', 'vit', 'int', 'focus', 'will', 'wlt'] : ['str', 'int', 'focus'];
+  const GEAR_LABEL = HABITS_ON ? { str: 'STR', vit: 'VIT', int: 'INT', focus: 'FOCUS', will: 'WILL', wlt: 'WLT' } : { str: 'STRENGTH', int: 'DEFENSE', focus: 'SPEED' };
   function gearShown(b) {
     if (HABITS_ON) return b || {};
     const n = function (k) { return Number(b && b[k]) || 0; };
-    return { str: n('str'), int: n('int') + n('vit'), focus: n('focus') + n('will'), wlt: n('wlt') };
+    return { str: n('str'), int: n('int') + n('vit'), focus: n('focus') + n('will') };
   }
   function gearText(b, sep) { const g = gearShown(b); return GEAR_KEYS.filter(function (k) { return g[k] > 0; }).map(function (k) { return '+' + g[k] + ' ' + GEAR_LABEL[k]; }).join(sep || ' · '); }
   const SHARE_LINE = HABITS_ON ? 'Turn your habits into an RPG.' : 'Turn your steps and sleep into an RPG.';   // 4.0
@@ -6917,6 +6918,7 @@
   // Try/catch makes this defensively no-op if state is missing —
   // never throws into the kill-resolver path.
   function wltSoulsBonusFraction() {
+    if (!HABITS_ON) return 0;   // 4.0 has no Wealth, so no Merchant bonus (owner 2026-12-01); the points a hunter has stay saved
     try {
       const pts = (stats && stats.WLT && typeof stats.WLT.pts === 'number')
         ? stats.WLT.pts
@@ -38844,7 +38846,7 @@
     try { localStorage.setItem(TRAINING_KEY, id); } catch (e) { _logSwallow('training:persist', e); }
     return true;
   }
-  // Half of a win's XP goes to the style being trained, a quarter to Wealth. Levels are whole points, so the part of a
+  // Half of a win's XP goes to the style being trained. Levels are whole points, so the part of a
   // point left over waits in hb_train_carry for the next win.
   function _trainFromWin(xp, style) {
     const add = AwakenedEconomy.trainSplit(xp, style);
@@ -45573,10 +45575,9 @@
         // header already shows the points and the header bar already shows today's
         // count (owner: "less is more"). Reduction means reduction — not relocated.
         (HABITS_ON ? '' : _trainingHtml()) +   // 4.0
-        (v4Streak ? '<div class="sc-metrics sc-metrics--sigil sc-metrics--three">' +
+        (v4Streak ? '<div class="sc-metrics sc-metrics--sigil sc-metrics--two">' +
           '<div class="sc-metric sc-metric--sigil"><span class="sc-metric-val">' + v4Streak.count.toLocaleString('en-US') + '</span><span class="sc-metric-lbl">Day Streak</span></div>' +
           '<div class="sc-metric sc-metric--sigil"><span class="sc-metric-val">' + (daysActive || 0).toLocaleString('en-US') + '</span><span class="sc-metric-lbl">Days Active</span></div>' +
-          '<div class="sc-metric sc-metric--sigil"><span class="sc-metric-val">+' + Math.min(20, statLevel((stats.WLT && stats.WLT.pts) || 0)) + '%</span><span class="sc-metric-lbl">Souls Bonus</span></div>' +
         '</div>' :
         '<div class="sc-metrics sc-metrics--sigil sc-metrics--two">' +
           // W822 (Train 2, L2) — the All-Streaks sheet's only opener died in
@@ -49228,7 +49229,6 @@
     { key: 'str',   label: 'STRENGTH', color: '#ef4444', glyph: 'sword' },
     { key: 'int',   label: 'DEFENSE',  color: '#3b82f6', glyph: 'shield' },
     { key: 'focus', label: 'SPEED',    color: '#22c55e', glyph: 'bolt'  },
-    { key: 'wlt',   label: 'WEALTH', color: '#a78bfa', glyph: 'coin'  },
   ];
   const HUNTER_BUILD_BONUS_STATS = [
     { key: 'str',   label: 'STR',   color: '#ef4444', glyph: 'sword' },
@@ -51742,7 +51742,7 @@
       body: 'A win pays experience by the boss’s rank: 20 at E, 25 at D, 30 at C, 45 at B, 60 at A, 75 at S. A boss below your rank pays less: half one rank down, a quarter two down, a tenth after that. Weekly bosses pay three times. In co-op you are paid your share: half the steps, half the XP. The Grinning God is worth 1,800, split by what each hunter did. Solo and co-op wins pay up to 100 a day, and a co-op boss pays once a day, for your best kill of it. Weekly bosses, bosses that take two or three days, the Worldgate and the Grinning God pay on top of that; the Grinning God once a month. Each rank is cut into three divisions, and opens the next gate.',
       tip:  'Hunt at your own rank.' },
     { id: 'compound', glyph: 'stats', title: 'TRAINING',
-      body: 'You choose what a win trains: Strength, Defense, Speed, or all three evenly. Half of its XP goes there. At level 5 a stat awakens your class, and level 20 is the top. Your souls bonus grows with every win, whatever you train.',
+      body: 'You choose what a win trains: Strength, Defense, Speed, or all three evenly. Half of its XP goes there. At level 5 a stat awakens your class, and level 20 is the top.',
       tip:  'Change it on Status whenever you like.' },
     { id: 'stats', glyph: 'vows', title: 'THE STREAK',
       body: 'A day counts when you win a hunt. One day off a week does not break it. At 30, 90 and 365 days it pays souls.',
