@@ -413,49 +413,55 @@ test.describe('the Hunts tab', () => {
     await boot(page, { ...NOBONUS, ...V4, hb_leaderboard: LB(1200), hb_bosses: JSON.stringify({ the_insomniac: beaten(1, 0) }) });
     await onTab(page);
     const b = page.locator('#hunt-board');
-    const steps = b.locator('.hx-road[data-hl-road="steps"]');
-    await expect(b.locator('.hx-lab').first()).toHaveText('Today’s roads');
-    await expect(steps.locator('.hx-rl')).toHaveText('Steps');
-    await expect(steps.locator('.hx-rv')).toHaveText('1,200');
-    await expect(steps.locator('[data-hl-line]')).toHaveText('The Steel Wolf in 800 steps');   // the next to reach
-    await expect(steps.locator('.hx-rb[data-hl-id="the_steel_wolf"] em')).toHaveText('2,000');   // it stands where its number is
-    await expect(steps.locator('.hx-rb[data-hl-id="the_steel_wolf"] .hx-po')).toHaveClass(/\bfar\b/);
-    await expect(b.locator('.hx-rb[data-hl-id="the_insomniac"] .hx-po')).toHaveClass(/\bwon\b/);
-    await expect(b.locator('.hx-rb[data-hl-id="the_insomniac"] .hx-tk')).toHaveCount(1);   // beaten: the gold check
-    await expect(b.locator('[data-hl-id="the_marathon_wraith"], [data-hl-p="the_marathon_wraith"]')).toHaveCount(0);   // C: not opened yet
-    expect(await b.locator('.hx-road[data-hl-road="weeksteps"] .hx-rb[data-hl-id="the_footsore_herald"]').count()).toBeGreaterThan(0);   // on the week's road
-    expect(await b.evaluate((el) => new Set(Array.from(el.querySelectorAll('.hx-rb[data-hl-id], .hl-p[data-hl-p]')).map((p) => p.getAttribute('data-hl-id') || p.getAttribute('data-hl-p'))).size)).toBe(5);
+    const steps = b.locator('.r5[data-hl-road="steps"]');
+    await expect(b.locator('.s5 > b').first()).toHaveText('Today’s roads');
+    await expect(steps.locator('.r5-v b')).toHaveText('1,200');
+    await expect(steps.locator('.r5-v')).toContainText('steps');
+    await expect(steps.locator('[data-hl-line] .hl-nm')).toHaveText('The Steel Wolf');   // the next to reach
+    await expect(steps.locator('[data-hl-line]')).toContainText('800 to go');
+    await expect(steps.locator('.b5[data-hl-id="the_steel_wolf"] .b5-pl')).toHaveText('2,000');   // it stands where its number is
+    await expect(steps.locator('.b5[data-hl-id="the_steel_wolf"]')).toHaveClass(/\bs-target\b/);   // the next: its colour rises, its ring fills
+    await expect(steps.locator('.b5[data-hl-id="the_steel_wolf"] .b5-arc')).toHaveCount(1);
+    await expect(b.locator('.b5[data-hl-id="the_insomniac"]')).toHaveClass(/\bs-won\b/);
+    await expect(b.locator('.b5[data-hl-id="the_insomniac"] .b5-cut')).toHaveCount(1);   // beaten: cut through
+    await expect(b.locator('.b5[data-hl-id="the_insomniac"] .b5-pl svg')).toHaveCount(1);   // and its number checked
+    await expect(b.locator('[data-b="the_marathon_wraith"]')).toHaveCount(0);   // C: not opened yet
+    expect(await b.locator('.r5[data-hl-road="weeksteps"] .b5[data-hl-id="the_footsore_herald"]').count()).toBeGreaterThan(0);   // on the week's road
+    expect(await b.evaluate((el) => new Set(Array.from(el.querySelectorAll('.b5[data-b]')).map((p) => p.getAttribute('data-b'))).size)).toBe(5);
   });
   test('an S hunter with a watch sees all thirty-five', async ({ page }) => {
     await boot(page, { ...NOBONUS, ...V4, hb_points: '13000', hb_leaderboard: LB(1200).replace('"workout_daily":{}', '"workout_daily":{"' + key(1) + '":20}') });
     await onTab(page);
-    await expect(page.locator('#hunt-board .hx-rb')).toHaveCount(26);
+    await expect(page.locator('#hunt-board .r5 .b5')).toHaveCount(26);
     await expect(page.locator('#hunt-board .hl-li')).toHaveCount(9);
   });
   test('the road is walked toward the next boss', async ({ page }) => {
     await boot(page, { ...NOBONUS, ...V4, hb_points: '13000', hb_leaderboard: LB(2500) });
     await onTab(page);
-    const steps = page.locator('#hunt-board .hx-road[data-hl-road="steps"]');
-    await expect(steps.locator('[data-hl-line]')).toHaveText('The Glass Strider in 500 steps');
+    const steps = page.locator('#hunt-board .r5[data-hl-road="steps"]');
+    await expect(steps.locator('[data-hl-line] .hl-nm')).toHaveText('The Glass Strider');
+    await expect(steps.locator('[data-hl-line]')).toContainText('500 to go');
+    await page.waitForTimeout(1000);   // the line runs to where the number is
     const x = await steps.evaluate((r) => {
       const mid = (s: string) => { const e = r.querySelector(s)!.getBoundingClientRect(); return e.left + e.width / 2; };
-      return { fill: r.querySelector('.hx-fill')!.getBoundingClientRect().right, wolf: mid('.hx-rb[data-hl-id="the_steel_wolf"]'), strider: mid('.hx-rb[data-hl-id="the_glass_strider"]') };
+      return { fill: r.querySelector('.r5-fl')!.getBoundingClientRect().right, wolf: mid('.b5[data-hl-id="the_steel_wolf"]'), strider: mid('.b5[data-hl-id="the_glass_strider"]') };
     });
     expect(x.fill).toBeGreaterThan(x.wolf); expect(x.fill).toBeLessThan(x.strider);   // past the Wolf, toward the Strider
   });
   test('tap a boss on a road and its line names it; tap it again and the next one is back; a longer hunt opens in place', async ({ page }) => {
     await boot(page, { ...NOBONUS, ...V4, hb_points: '1000', hb_leaderboard: LB(300) });   // C: more than one on the Flights road, and longer hunts
     await onTab(page);
-    const fl = page.locator('#hunt-board .hx-road[data-hl-road="flights"]');
+    const fl = page.locator('#hunt-board .r5[data-hl-road="flights"]');
     const before = await fl.locator('[data-hl-line]').innerText();
-    await page.locator('.hx-rb[data-hl-id="the_carouser"]').dispatchEvent('click');
-    await expect(fl).toHaveAttribute('data-hl-lead', 'the_carouser');
-    await expect(fl.locator('[data-hl-line] b')).toHaveText('The Carouser');
-    await expect(fl.locator('.hx-rb[data-hl-id="the_carouser"]')).toHaveAttribute('aria-pressed', 'true');
-    await expect(fl.locator('.hx-rb[data-hl-id="the_carouser"] .hx-po')).toHaveClass(/\bsel\b/);
-    await page.locator('.hx-rb[data-hl-id="the_carouser"]').dispatchEvent('click');
-    await expect(fl.locator('[data-hl-line]')).toHaveText(before);
-    await expect(fl).not.toHaveAttribute('data-hl-lead', 'the_carouser');
+    const far = fl.locator('.b5:not(.s-ready)').last(), id0 = await far.getAttribute('data-b'), name = await far.getAttribute('aria-label');
+    await far.dispatchEvent('click');
+    await expect(fl.locator('[data-hl-line] .hl-nm')).toHaveText(name!);
+    await expect(fl.locator('[data-hl-line]')).toContainText('to go');
+    await expect(fl.locator('.b5[data-hl-id="' + id0 + '"]')).toHaveAttribute('aria-pressed', 'true');
+    await expect(fl.locator('.b5[data-hl-id="' + id0 + '"]')).toHaveClass(/\bsel\b/);
+    await fl.locator('.b5[data-hl-id="' + id0 + '"]').dispatchEvent('click');
+    await expect(fl.locator('[data-hl-line]')).toHaveText(before, { useInnerText: true });
+    await expect(fl.locator('.b5.sel')).toHaveCount(0);
     await expect(page.locator('#boss-fs-overlay:not(.hidden)')).toHaveCount(0);
     const row = page.locator('#hunt-board .hl-li').first(), id = await row.getAttribute('data-hl-row');
     await row.locator('[data-hl-long]').dispatchEvent('click');
@@ -473,7 +479,7 @@ test.describe('the Hunts tab', () => {
       const over = await page.evaluate(() => Array.from(document.querySelectorAll('#hunt-board *, #vows-header *, #xp-strip *')).filter((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && (r.left < -0.5 || r.right > innerWidth + 0.5); }).length);
       expect(over, String(w)).toBe(0);
       // and no two bosses on a road touch
-      const touch = await page.evaluate(() => Array.from(document.querySelectorAll('#hunt-board .hx-trk')).map((t) => { const f = Array.from(t.querySelectorAll('.hx-po')).map((e) => e.getBoundingClientRect()).sort((a, b) => a.left - b.left); return f.slice(1).filter((r, i) => r.left < f[i].right - 0.5).length; }).reduce((a, b) => a + b, 0));
+      const touch = await page.evaluate(() => Array.from(document.querySelectorAll('#hunt-board .r5-tk')).map((t) => { const f = Array.from(t.querySelectorAll('.b5-po')).map((e) => e.getBoundingClientRect()).sort((a, b) => a.left - b.left); return f.slice(1).filter((r, i) => r.left < f[i].right - 0.5).length; }).reduce((a, b) => a + b, 0));
       expect(touch, 'touching at ' + w).toBe(0);
       await page.evaluate(() => sessionStorage.clear());
     }
@@ -482,11 +488,11 @@ test.describe('the Hunts tab', () => {
     const lb = (sleep: boolean) => { const steps: Record<string, number> = {}, sl: Record<string, number> = {}; for (let i = 0; i < 10; i++) { steps[key(i)] = 3000; if (sleep) sl[key(i + 1)] = 7; } return JSON.stringify({ steps_daily: steps, sleep_hours_daily: sl, flights_daily: {}, energy_daily: {}, workout_daily: {} }); };
     await boot(page, { ...NOBONUS, ...V4, hb_points: '700', hb_leaderboard: lb(false) });
     await onTab(page);
-    await expect(page.locator('#hunt-board .hx-road[data-hl-road="steps"]')).toHaveCount(1);
-    for (const r of ['sleep', 'workout', 'nights']) await expect(page.locator('#hunt-board .hx-road[data-hl-road="' + r + '"]'), r).toHaveCount(0);
+    await expect(page.locator('#hunt-board .r5[data-hl-road="steps"]')).toHaveCount(1);
+    for (const r of ['sleep', 'workout', 'nights']) await expect(page.locator('#hunt-board .r5[data-hl-road="' + r + '"]'), r).toHaveCount(0);
     await page.evaluate((v) => { localStorage.setItem('hb_leaderboard', v); }, lb(true));
     await page.reload(); await page.waitForFunction(() => !!(window as any).__v4); await onTab(page);
-    await expect(page.locator('#hunt-board .hx-road[data-hl-road="sleep"]')).toHaveCount(1);
+    await expect(page.locator('#hunt-board .r5[data-hl-road="sleep"]')).toHaveCount(1);
   });
   test('the day\'s XP of 100 and the streak in the header, on every tab; Hunts | Ledger on the tab; what is trained lives on Status; no To-do, no habit button', async ({ page }) => {
     await boot(page, { ...NOBONUS, ...V4, hb_leaderboard: LB(4200), hb_win_days: JSON.stringify({ [key(0)]: 2, [key(1)]: 1, [key(2)]: 1 }), hb_win_ledger: JSON.stringify({ [key(0)]: { raw: 41, co: {}, top: 90 } }), hb_training: 'speed' });
@@ -530,19 +536,20 @@ test.describe('the Hunts tab', () => {
     await phone(page, 4200);
     await onTab(page);
     await scan(page);
-    const card = page.locator('#hunt-board .hx-road[data-hl-road="steps"]');
-    await expect(card).toHaveAttribute('data-hl-lead', 'the_steel_wolf');   // the first ready: the line names it
-    await expect(card.locator('[data-hl-line]')).toContainText('The Steel Wolf is ready');
-    await expect(card.locator('.hx-rb[data-hl-id="the_marathon_wraith"] .hx-po')).toHaveClass(/\bready\b/);
-    await page.locator('.hx-rb[data-hl-id="the_marathon_wraith"]').dispatchEvent('click');   // the Wraith glows on its road: tap it
-    await expect(card).toHaveAttribute('data-hl-lead', 'the_marathon_wraith');   // the line is about the one struck
-    await expect(card.locator('.hx-rb[data-hl-id="the_marathon_wraith"] .hl-f')).toHaveText('+30 XP', { timeout: 8000 });
-    await expect(page.locator('#xp-strip [data-hx-xp]')).toHaveText('30', { timeout: 3000 });
-    await expect(card.locator('[data-hl-line]')).toContainText('The Marathon Wraith · +30 XP', { timeout: 3000 });
+    const card = page.locator('#hunt-board .r5[data-hl-road="steps"]');
+    await expect(card).toHaveClass(/\bhot\b/);
+    await expect(card.locator('[data-hl-line]')).toContainText('3 ready');   // the Wolf, the Strider, the Wraith
+    await expect(card.locator('.b5[data-hl-id="the_marathon_wraith"]')).toHaveClass(/\bs-ready\b/);
+    await page.locator('.b5[data-hl-id="the_marathon_wraith"]').dispatchEvent('click');   // the Wraith glows on its road: tap it
+    await expect(page.locator('.fx5-fl')).toHaveText('+30 XP', { timeout: 8000 });   // the XP rises off it
+    await expect(page.locator('#xp-strip [data-hx-xp]')).toHaveText('30', { timeout: 3000 });   // and lands in the day's count
+    await expect(card.locator('[data-hl-line] .hl-nm')).toHaveText('The Marathon Wraith');   // the line says what it paid
+    await expect(card.locator('[data-hl-line]')).toContainText('+30 XP');
     await expect(card.locator('[data-hl-line] .hl-g [aria-label="+10 Strength"]')).toHaveCount(1);   // every win trains all three, the pick the most
     await expect(card.locator('[data-hl-line] .hl-g > span')).toHaveCount(3);
-    await expect(card.locator('.hx-rb[data-hl-id="the_marathon_wraith"] .hx-po')).toHaveClass(/\bwon\b/);
-    await expect(card.locator('.hx-rb[data-hl-id="the_marathon_wraith"] .hx-tk')).toHaveCount(1);
+    await expect(card.locator('.b5[data-hl-id="the_marathon_wraith"]')).toHaveClass(/\bs-won\b/);
+    await expect(card.locator('.b5[data-hl-id="the_marathon_wraith"] .b5-cut')).toHaveCount(1);
+    await expect(card.locator('[data-hl-line]')).toContainText('2 ready', { timeout: 7000 });   // four seconds on, it names what is left
     expect(await pts(page)).toBe(1030);
     await expect(page.locator('#rh-sheet.rh-sheet--on')).toHaveCount(0);   // the sheet does not rise over the tab
   });
@@ -551,19 +558,19 @@ test.describe('the Hunts tab', () => {
     await phone(page, 4200);
     await onTab(page);
     await scan(page);
-    await expect(page.locator('.hl-all-row .hl-rn')).toHaveText('3');   // the Wolf, the Strider, the Wraith
+    await expect(page.locator('.s5-all')).toHaveText('Strike all · 3');   // the Wolf, the Strider, the Wraith
     await page.locator('[data-hx-all]').dispatchEvent('click');
     await expect.poll(() => pts(page), { timeout: 15_000 }).toBe(1000 + 30 + 13 + 5);
-    for (const id of ['the_steel_wolf', 'the_glass_strider', 'the_marathon_wraith']) await expect(page.locator('.hx-rb[data-hl-id="' + id + '"] .hx-po'), id).toHaveClass(/\bwon\b/, { timeout: 8000 });
+    for (const id of ['the_steel_wolf', 'the_glass_strider', 'the_marathon_wraith']) await expect(page.locator('.b5[data-hl-id="' + id + '"]'), id).toHaveClass(/\bs-won\b/, { timeout: 8000 });
     await expect(page.locator('[data-hx-strike]')).toHaveCount(0, { timeout: 8000 });
-    await expect(page.locator('.hl-all-row')).toHaveCount(0);
+    await expect(page.locator('.s5-all')).toHaveCount(0);
   });
   test('a fee the purse cannot meet is never waived: the road says what is missing', async ({ page }) => {
     await boot(page, { ...NOBONUS, ...V4, hb_points: '1000', hb_leaderboard: LB(4200), hb_souls: JSON.stringify({ balance: 0, totalEarned: 0, totalSpent: 0, lastDailyBonusDate: '2999-01-01' }), hb_first_hunt_free_used: '1' });
     await phone(page, 4200);
     await onTab(page);
     await scan(page);
-    await expect(page.locator('.hx-road[data-hl-lead="the_steel_wolf"] .hl-need')).toContainText('Need');
+    await expect(page.locator('.r5[data-hl-road="steps"] .hl-need')).toContainText('Need');
     await expect(page.locator('[data-hx-strike="the_steel_wolf"]').first()).toBeDisabled();
   });
   test('the day\'s 100 is full: what still pays moves up, and a day\'s boss pays souls', async ({ page }) => {
@@ -572,8 +579,8 @@ test.describe('the Hunts tab', () => {
     await onTab(page);
     await scan(page);
     await expect(page.locator('#hunt-board .hl-tt b').first()).toHaveText('Still pays XP today');
-    expect(await page.evaluate(() => { const b = document.getElementById('hunt-board')!; const l = b.querySelector('.hl-lgw'), r = b.querySelector('.hx-road'); return !!l && !!r && !!(l.compareDocumentPosition(r) & Node.DOCUMENT_POSITION_FOLLOWING); })).toBe(true);
-    await expect(page.locator('.hx-road[data-hl-road="steps"] [data-hl-line]')).toContainText(/is ready · \+\d+ souls/);   // ready, and the day's XP is spent: it pays its souls
+    expect(await page.evaluate(() => { const b = document.getElementById('hunt-board')!; const l = b.querySelector('.hl-lgw'), r = b.querySelector('.r5'); return !!l && !!r && !!(l.compareDocumentPosition(r) & Node.DOCUMENT_POSITION_FOLLOWING); })).toBe(true);
+    await expect(page.locator('.r5[data-hl-road="steps"] [data-hl-line]')).toContainText(/ready · \+[\d,]+ souls/);   // ready, and the day's XP is spent: it pays its souls
   });
   test('a week\'s boss pays on top of the 100, and the head says so', async ({ page }) => {
     await boot(page, { ...NOBONUS, ...V4, hb_points: '1000' });

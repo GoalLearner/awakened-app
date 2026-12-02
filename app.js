@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.0';   // 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.0-w1418';   // 4.0
+  const APP_BUILD_TAG = '4.0.0-w1419';   // 4.0
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -42720,7 +42720,7 @@
   function _hxChev(left) { return '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="' + (left ? 'M10 3.5 5.5 8l4.5 4.5' : 'M6 3.5 10.5 8 6 12.5') + '" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'; }
   // open: the boss shown in place ({ k: 'road:steps' | 'long:<id>', id }). kept: what each strike paid, while the hunter stays
   // on the tab. run: strikes in flight (the board waits to redraw until they have played).
-  const _hx = { open: null, kept: {}, keptDay: '', run: false, loop: false, dirty: false, plain: 0, queue: [], plan: {}, tween: 0, tick: 0, m: null, focus: {}, hold: {}, feat: false, coop: false, swap: null };
+  const _hx = { open: null, kept: {}, keptDay: '', run: false, loop: false, dirty: false, plain: 0, queue: [], plan: {}, tween: 0, tick: 0, m: null, focus: {}, hold: {}, feat: false, coop: false, swap: null, paid: {}, prev5: {}, woke: false };
   function _hxN(v) { return Math.round(Number(v) || 0).toLocaleString('en-US'); }
   function _hxQty(road, v) {
     v = Math.max(0, Number(v) || 0);
@@ -42876,7 +42876,7 @@
     };
     cancelAnimationFrame(_hx.tween);
     if (_rhRM() || (x0 === d.xp && t0v === d.top)) { paint(d.xp, d.top); return; }
-    num.classList.remove('bump'); void num.offsetWidth; num.classList.add('bump');
+    _h5Bump(num, 'bump');
     const s = performance.now();
     const step = function (now) {
       const k = Math.min(1, (now - s) / 600), e = 1 - Math.pow(1 - k, 3);
@@ -42964,92 +42964,236 @@
       b.hl = _hx.kept[b.id] || b.st === 'won' ? 'won' : b.st === 'ready' ? 'ready' : v >= b.at ? 'close' : i === first ? (b.left <= near && !b.also ? 'close' : 'target') : 'far';   // reached, Apple Health still to confirm: lit
     });
   }
-  // 2026-12-02 (owner, on 713, of 711's roads: "much better. Easier to read, don't have to scroll... no unwanted space"): each
-  // road is 711's card again (Claude Design handoff 15): its name and its count, its bosses standing where their numbers are on
-  // the road, and one line under it. Gold is still ready and nothing else: tap a glowing boss to strike it; tap any other and the
-  // line names it (tap it again to go back).
-  // A road ends a quarter past its last boss; sleep starts at 5 hours. Bosses too close to tell apart are eased back from
-  // each other, and the line between them is drawn so it reaches each boss exactly when the number does.
-  function _hxPlaces(list, floor) {
-    const n = list.length, last = list[n - 1].goal, max = floor + (last - floor) * 1.25, span = Math.max(1e-6, max - floor);
-    const gap = Math.min(0.19, n > 1 ? 0.8 / (n - 1) : 1);
-    const p = list.map(function (b) { return (b.goal - floor) / span; });
-    for (let i = n - 2; i >= 0; i--) p[i] = Math.min(p[i], p[i + 1] - gap);
-    for (let i = 0; i < n; i++) p[i] = Math.max(p[i], i * gap);
-    return { p: p, max: max };
+  // 2026-12-02 (owner, of Claude Design handoff 18, "Hunts Tab v5": "This is the final version that we are going for....so much
+  // more life and interactive. Implement this."): each road is a card, its count on the left and one line on the right that
+  // names its boss: what a strike just paid (for four seconds), else the boss tapped, else what is ready, else the next to reach.
+  // The road runs under it, each boss standing where its number is: in shadow until it is next; then its colour rises from the
+  // bottom and a ring fills round it as the number nears it; ready, it glows gold and breathes; beaten, it is spent and cut
+  // through. Gold means ready and nothing else: tap a glowing boss to strike it; tap any other and the line names it (tap it
+  // again to go back). A boss that comes into reach while the tab is open wakes up.
+  function _h5Size() { return _hlNarrow() ? 36 : 40; }
+  // The road's width: the board's, less its sides and the card's.
+  function _h5W() {
+    const nw = _hlNarrow(), b = document.getElementById('hunt-board');
+    let w = b ? b.clientWidth : 0;
+    if (!w && b && b.parentNode) w = b.parentNode.clientWidth;
+    if (!w) w = document.documentElement.clientWidth || 390;
+    return Math.max(140, w - (nw ? 24 : 32) - (nw ? 20 : 24));
   }
-  function _hxFillAt(v, list, p, floor, max) {
-    if (v <= floor) return 0;
-    let g0 = floor, p0 = 0;
-    for (let i = 0; i < list.length; i++) {
-      if (v < list[i].goal) return p0 + (p[i] - p0) * (v - g0) / Math.max(1e-6, list[i].goal - g0);
-      g0 = list[i].goal; p0 = p[i];
+  // Where each boss stands: by its number, eased apart so no two plates touch; the last at the road's right end.
+  function _h5Place(goals, W, s) {
+    const L = 5, R = W - s / 2 - 1, d = s + 6, n = goals.length, max = goals[n - 1] || 1;
+    const xs = goals.map(function (g) { return L + g / max * (R - L); });
+    xs[0] = Math.max(xs[0], L + s / 2 + 18);
+    for (let i = 1; i < n; i++) xs[i] = Math.max(xs[i], xs[i - 1] + d);
+    xs[n - 1] = Math.min(xs[n - 1], R);
+    for (let i = n - 2; i >= 0; i--) xs[i] = Math.min(xs[i], xs[i + 1] - d);
+    return xs;
+  }
+  // The line runs straight from plate to plate, so it reaches each boss exactly when the number does.
+  function _h5At(v, goals, xs, W) {
+    const L = 5;
+    if (v <= 0) return L;
+    for (let i = 0; i < goals.length; i++) {
+      if (v < goals[i]) { const g0 = i ? goals[i - 1] : 0, x0 = i ? xs[i - 1] : L; return x0 + (v - g0) / Math.max(1e-6, goals[i] - g0) * (xs[i] - x0); }
     }
-    return v >= max ? 1 : p0 + (1 - p0) * (v - g0) / Math.max(1e-6, max - g0);
+    return W;
   }
-  function _hxAt(p) { return 'calc(20px + ' + (Math.max(0, Math.min(1, p))).toFixed(4) + ' * (100% - 40px))'; }
-  function _hxRoadValue(key, v) {
-    if (key === 'sleep') { const m = Math.max(0, Math.round((Number(v) || 0) * 60)); return Math.floor(m / 60) + '<i>h</i>' + (m % 60) + '<i>m</i>'; }
-    if (key === 'workout') return _hxN(v) + '<i>min</i>';
-    if (key === 'nights') return _hxN(v) + '<i>' + (Math.round(v) === 1 ? 'night' : 'nights') + '</i>';
-    return _hxN(v);
+  // far · target (the next to reach, or reached with Apple Health still to confirm it) · ready · won
+  function _h5St(b) { return _hx.kept[b.id] || b.st === 'won' ? 'won' : b.st === 'ready' ? 'ready' : b.hl === 'close' || b.hl === 'target' ? 'target' : 'far'; }
+  const H5_C = 2 * Math.PI * 48;
+  // The plate. o: { x, s, st, frac, sel, pop, wake, lab, still, attrs }
+  function _h5P(id, o) {
+    const st = o.st, tg = st === 'target', f = Math.max(0, Math.min(1, Number(o.frac) || 0)), art = esc(getBossArtPath(id) || ''), tag = o.still ? 'span' : 'button';
+    return '<' + tag + (o.still ? '' : ' type="button"') + ' class="b5 s-' + st + (o.sel ? ' sel' : '') + (o.pop ? ' pop' : '') + (o.wake ? ' wake' : '') + '" data-b="' + esc(id) + '"' + (o.attrs || '') +
+        ' style="--s:' + o.s + 'px;--cut:' + ((1 - f) * 100).toFixed(1) + '%' + (o.x != null ? ';left:' + o.x.toFixed(1) + 'px' : '') + '">' +
+      '<span class="b5-po"><img src="' + art + '" alt="" draggable="false">' +
+        (tg ? '<img class="rv" src="' + art + '" alt="" draggable="false">' : '') + (tg && f > 0 ? '<i class="b5-wl"></i>' : '') + (st === 'won' ? '<i class="b5-cut"></i>' : '') + '</span>' +
+      (tg ? '<svg class="b5-arc" viewBox="0 0 100 100" aria-hidden="true"><circle class="tr" cx="50" cy="50" r="48"></circle><circle class="fl" cx="50" cy="50" r="48" style="stroke-dasharray:' +
+        Math.max(0.01, f * H5_C).toFixed(1) + ' ' + H5_C.toFixed(1) + '"></circle></svg>' : '') +
+      (st === 'ready' ? '<i class="b5-rp"></i>' : '') +
+      (o.lab != null ? '<em class="b5-pl">' + (st === 'won' ? HL_CK : '') + esc(o.lab) + '</em>' : '') + '</' + tag + '>';
   }
-  function _hxUnit(key) { return key === 'weeksteps' ? 'steps' : key; }
+  // A boss that comes into reach while the tab is open wakes: it pops, a ring leaves it, the phone ticks (_renderHuntBoard).
+  function _h5Wake(id, st) {
+    const was = _hx.prev5[id]; _hx.prev5[id] = st;
+    if (st !== 'ready' || !was || was === 'ready' || was === 'won') return false;
+    try { if (currentTab !== 'habits' || _habitsView === 'ledger' || document.hidden) return false; } catch (_) { return false; }
+    _hx.woke = true;
+    return true;
+  }
+  function _h5Count(r) {
+    const v = Number(r.value) || 0;
+    if (r.key === 'sleep') { const m = Math.max(0, Math.round(v * 60)); return '<b>' + Math.floor(m / 60) + 'h ' + String(m % 60).padStart(2, '0') + 'm</b>asleep'; }
+    if (r.key === 'workout') return '<b>' + _hxN(v) + '</b>workout min';
+    if (r.key === 'nights') { const h = ((r.list[0] && r.list[0].cfg.weekSleep) || {}).hours; return '<b>' + _hxN(v) + '</b>' + (Math.round(v) === 1 ? 'night' : 'nights') + (h ? ' of ' + h + 'h' : ''); }
+    const u = r.key === 'flights' ? ['flight', 'flights'] : r.key === 'kcal' ? ['calorie', 'calories'] : ['step', 'steps'];
+    return '<b>' + _hxN(v) + '</b>' + u[Math.round(v) === 1 ? 0 : 1];
+  }
+  function _h5ToGo(r, b) {
+    if (b.also) return 'with a strength workout';
+    if (!(b.left > 0)) return 'reached';
+    if (r.key === 'sleep') return 'at ' + _hbHours(b.at) + ' tonight';
+    const q = r.key === 'workout' ? _hxN(b.left) + ' min' : r.key === 'nights' ? _hxN(b.left) + (Math.round(b.left) === 1 ? ' night' : ' nights') : _hxN(b.left);
+    return '<b>' + q + '</b> to go';
+  }
   function _hlShort(id) { const p = _hx.m && _hx.m.plan && _hx.m.plan.by[id]; return p && !p.ok ? p.need : 0; }
   function _hlSouls(id) { return '+' + _hxN(killRewardSouls(((BOSSES[id] || {}).rank) || 'E')) + ' souls'; }
-  // The line under a road: the next boss it has not reached, else that every boss on it is beaten, and when.
-  function _hxNextHtml(r) {
-    const far = r.list.filter(function (b) { return b.st === 'far'; })[0];
-    if (far) {
-      if (far.also) return '<b>' + esc(far.cfg.name) + '</b> with a strength workout';
-      return '<b>' + esc(far.cfg.name) + '</b> ' + (r.key === 'sleep' ? 'at ' + _hbHours(far.at) + ' tonight' : 'in ' + esc(_hxQty(_hxUnit(r.key), far.at - r.value)));
-    }
-    if (r.key === 'steps') {   // the week's next boss is the steps road's next one
-      try {
-        const wk = _hxRoadsWeek().filter(function (w) { return w.key === 'weeksteps'; })[0];
-        const nx = wk && wk.list.filter(function (b) { return b.st === 'far'; })[0];
-        if (nx) return '<b>' + esc(nx.cfg.name) + '</b> in ' + esc(_hxQty('steps', nx.at - wk.value));
-      } catch (_) {}
-    }
-    if (r.key !== 'weeksteps' && r.key !== 'nights' && r.list.every(function (b) { return b.st === 'won'; })) {
-      let last = 0;
-      r.list.forEach(function (b) { const t = Date.parse((getBossState(b.id) || {}).last_defeated_at || ''); if (t > last) last = t; });
-      return last ? 'Cleared at ' + esc(_hxTime(last)) : '';
-    }
-    return '';
+  // What these would pay, struck in turn: a day's bosses share what is left of the 100.
+  function _h5Pay(ids) {
+    let xp = _hx.m.day.xp, sum = 0;
+    ids.forEach(function (id) {
+      const p = _hxPayOf(id, xp); sum += p;
+      try { if (AwakenedEconomy.winXpCapped(_winKind(BOSSES[id]))) xp += p; } catch (_) {}
+    });
+    return sum;
   }
-  // The boss the line is about: the one just struck, else the one tapped, else the first ready; else none (the next to reach).
-  function _hxLead(r) {
-    const pick = function (id) { return id && r.list.filter(function (b) { return b.id === id; })[0]; };
-    return pick(_hx.hold[r.key]) || pick(_hx.focus[r.key]) || r.list.filter(function (b) { return b.hl === 'ready' && !_hx.kept[b.id]; })[0] || null;
-  }
-  function _hxKeptLine(k) { return (k.pay > 0 ? '· +' + k.pay + ' XP' : '') + _hlGainHtml(k); }
-  function _hxLineHtml(r, b) {
-    if (!b) return _hxNextHtml(r);
-    const k = _hx.kept[b.id], ready = !k && b.hl === 'ready', nm = '<b' + (ready ? ' class="gold"' : '') + '>' + esc(b.cfg.name) + '</b> ';
-    if (k) return nm + _hxKeptLine(k);
-    const pay = _hxPayOf(b.id, _hx.m.day.xp), xp = pay > 0 ? ' · +' + pay + ' XP' : '';
-    if (ready) { const sh = _hlShort(b.id); return nm + '<span class="gold">is ready · ' + (pay > 0 ? '+' + pay + ' XP' : _hlSouls(b.id)) + '</span>' + (sh ? ' <span class="hl-need">Need ' + _hxN(sh) + ' souls</span>' : ''); }
-    if (b.st === 'won') { const t = _hxWonAt(b.id); return nm + (t ? 'beaten ' + (/\d/.test(t) ? 'at ' : 'on ') + esc(t) : 'beaten'); }
-    if (b.also) return nm + 'with a strength workout';
-    if (b.left > 0) return nm + (r.key === 'sleep' ? 'at ' + _hbHours(b.at) + ' tonight' : 'in ' + esc(_hxQty(_hxUnit(r.key), b.left))) + xp;
-    return nm + 'reached' + xp;
+  function _h5PaidHtml(id, k) { return _hlNm((BOSSES[id] || {}).name || '') + (k.pay > 0 ? '<b class="gold">+' + k.pay + ' XP</b>' : '') + _hlGainHtml(k); }
+  // The line beside the count: { k: what it is about (a new one fades in), h }
+  function _h5Say(r, rdy) {
+    const find = function (id) { return id ? r.list.filter(function (b) { return b.id === id; })[0] : null; };
+    const pd = _hx.paid[r.key], pb = pd && pd.until > Date.now() && _hx.kept[pd.id] ? find(pd.id) : null;
+    if (pb) return { k: 'p:' + pb.id, h: _h5PaidHtml(pb.id, _hx.kept[pb.id]) };
+    const sel = find(_hx.focus[r.key]);
+    if (sel && sel.h5 !== 'ready') {
+      if (sel.h5 === 'won') { const t = _hxWonAt(sel.id); return { k: 's:' + sel.id, h: _hlNm(sel.cfg.name) + '<span>beaten' + (t ? ' ' + esc(t) : '') + '</span>' }; }
+      const pay = _hxPayOf(sel.id, _hx.m.day.xp);
+      return { k: 's:' + sel.id, h: _hlNm(sel.cfg.name) + '<span>' + _h5ToGo(r, sel) + (pay > 0 ? ' · +' + pay + ' XP' : '') + '</span>' };
+    }
+    if (rdy.length === 1) {
+      const b = rdy[0], p = _h5Pay([b.id]), sh = _hlShort(b.id);
+      return { k: 'r:' + b.id, h: _hlNm(b.cfg.name, true) + '<span class="gold">is ready · <b>' + (p > 0 ? '+' + p + ' XP' : _hlSouls(b.id)) + '</b></span>' + (sh ? '<span class="hl-need">Need ' + _hxN(sh) + ' souls</span>' : '') };
+    }
+    if (rdy.length > 1) {
+      const ids = rdy.map(function (b) { return b.id; }), p = _h5Pay(ids);
+      const so = ids.reduce(function (a, id) { return a + killRewardSouls(((BOSSES[id] || {}).rank) || 'E'); }, 0);
+      const sh = ids.map(_hlShort).filter(Boolean)[0];
+      return { k: 'rn', h: '<span class="gold"><b>' + rdy.length + '</b> ready · <b>' + (p > 0 ? '+' + p + ' XP' : '+' + _hxN(so) + ' souls') + '</b></span>' + (sh ? '<span class="hl-need">Need ' + _hxN(sh) + ' souls</span>' : '') };
+    }
+    const t = r.list.filter(function (b) { return b.h5 === 'target' && b.left > 0; })[0] || r.list.filter(function (b) { return b.h5 === 'target'; })[0];   // the next to reach, before one reached that Apple Health has still to confirm
+    if (t) return { k: 't:' + t.id, h: _hlNm(t.cfg.name) + '<span>' + _h5ToGo(r, t) + '</span>' };
+    if (r.list.every(function (b) { return b.h5 === 'won'; })) return { k: 'c', h: '<span>All beaten ' + (r.key === 'weeksteps' || r.key === 'nights' ? 'this week' : 'today') + '</span>' };
+    const f = r.list.filter(function (b) { return b.h5 === 'far'; })[0];
+    return f ? { k: 't:' + f.id, h: _hlNm(f.cfg.name) + '<span>' + _h5ToGo(r, f) + '</span>' } : { k: 'c', h: '' };
   }
   function _hlRoadHtml(r) {
     _hlRoadModel(r);
-    const pl = _hxPlaces(r.list, r.floor), f = _hxFillAt(r.value, r.list, pl.p, r.floor, pl.max), lead = _hxLead(r), line = _hxLineHtml(r, lead);
-    return '<div class="hx-road" data-hl-road="' + esc(r.key) + '"' + (lead ? ' data-hl-lead="' + esc(lead.id) + '"' : '') + '>' +
-      '<div class="hx-rh"><span class="hx-rl">' + esc(r.label) + '</span><span class="hx-rv">' + _hxRoadValue(r.key, r.value) + '</span></div>' +
-      '<div class="hx-trk' + (r.list.length >= 5 ? ' hx-trk--n' : '') + '"><span class="hx-ln"></span><span class="hx-fill" style="width:' + (r.value >= pl.max ? '100%' : _hxAt(f)) + '"></span>' +
-        (r.value < pl.max ? '<span class="hx-now" style="left:' + _hxAt(f) + '"></span>' : '') +
+    const n = r.list.length, W = _h5W(), fl = r.floor || 0;
+    let s = _h5Size();
+    while (s > 28 && (n - 1) * (s + 6) > W - s - 24) s -= 2;   // a long lineup: smaller plates rather than plates on top of each other
+    const goals = r.list.map(function (b) { return Math.max(0, b.goal - fl); }), v = Math.max(0, (Number(r.value) || 0) - fl);
+    const xs = _h5Place(goals, W, s), hx = _h5At(v, goals, xs, W), clear = v >= goals[n - 1];
+    r.list.forEach(function (b) { b.h5 = _h5St(b); });
+    const rdy = r.list.filter(function (b) { return b.h5 === 'ready'; });
+    let ti = -1;
+    r.list.forEach(function (b, i) { if (ti < 0 && b.h5 === 'target' && b.left > 0) ti = i; });
+    const feat = rdy[0] || r.list[ti] || r.list.filter(function (b) { return b.h5 === 'target'; })[0] || r.list[n - 1];
+    const say = _h5Say(r, rdy);
+    return '<div class="r5' + (rdy.length ? ' hot' : '') + '" data-hl-road="' + esc(r.key) + '" style="--s:' + s + 'px">' +
+      '<span class="r5-bg" data-h5-k="' + esc(feat.id) + '" aria-hidden="true"><img src="' + esc(getBossArtPath(feat.id) || '') + '" alt="" draggable="false"></span>' +
+      (rdy.length ? '<i class="r5-glow" style="--gx:' + xs[r.list.indexOf(rdy[0])].toFixed(1) + 'px"></i>' : '') +
+      '<div class="r5-h"><span class="r5-v">' + _h5Count(r) + '</span><span class="r5-s" data-hl-line data-h5-k="' + esc(say.k) + '">' + say.h + '</span></div>' +
+      '<div class="r5-tk"><span class="r5-ln"></span><span class="r5-fl" style="width:' + (clear ? '100%' : hx.toFixed(1) + 'px') + '"><i></i></span>' +
+        (ti >= 0 ? '<span class="r5-ah" style="left:' + (hx + 7).toFixed(1) + 'px;width:' + Math.max(0, xs[ti] - s / 2 - 5 - (hx + 7)).toFixed(1) + 'px"></span>' : '') +
+        (clear ? '' : '<span class="r5-hd" style="left:' + hx.toFixed(1) + 'px"></span>') +
         r.list.map(function (b, i) {
-          const k = _hx.kept[b.id], st = k ? 'won' : b.st, rdy = st === 'ready', sel = !rdy && _hx.focus[r.key] === b.id, nm = esc(b.cfg.name);
-          const tap = rdy ? ' data-hx-strike="' + esc(b.id) + '" data-hl-on="' + esc(r.key) + '"' + (_hlShort(b.id) ? ' disabled' : '') + ' aria-label="Strike ' + nm + '"'
-            : ' data-hl-focus="' + esc(r.key) + '" aria-label="' + nm + '" aria-pressed="' + sel + '"';
-          return '<button type="button" class="hx-rb" data-hl-id="' + esc(b.id) + '"' + tap + ' style="left:' + _hxAt(pl.p[i]) + '">' +
-            _hxPo(b.id, 40, st, sel) + '<em' + (rdy ? ' class="ready"' : '') + '>' + esc(b.tag) + '</em></button>';
-        }).join('') + '</div>' +
-      '<p class="hx-next" data-hl-line' + (line ? '' : ' hidden') + '>' + line + '</p></div>';
+          const st = b.h5, can = st === 'ready', nm = esc(b.cfg.name), sel = !can && _hx.focus[r.key] === b.id;
+          const attrs = ' data-hl-id="' + esc(b.id) + '"' + (can ? ' data-hx-strike="' + esc(b.id) + '" data-hl-on="' + esc(r.key) + '"' + (_hlShort(b.id) ? ' disabled' : '') + ' aria-label="Strike ' + nm + '"'
+            : ' data-hl-focus="' + esc(r.key) + '" aria-label="' + nm + '" aria-pressed="' + sel + '"');
+          return _h5P(b.id, { x: xs[i], s: s, st: st, frac: b.frac, sel: sel, wake: _h5Wake(b.id, st), lab: b.tag, attrs: attrs });
+        }).join('') + '</div></div>';
+  }
+  // A redraw moves what is on the board to where it now stands (so the road runs on as the numbers come in, and what was
+  // breathing keeps breathing); a line or a backdrop about something new fades in.
+  function _h5Morph(a, b) {
+    if (a.nodeType !== b.nodeType || a.nodeName !== b.nodeName) return false;
+    if (a.nodeType === 3) { if (a.nodeValue !== b.nodeValue) a.nodeValue = b.nodeValue; return true; }
+    if (a.nodeType !== 1) return true;
+    const ka = a.getAttribute('data-h5-k'), kb = b.getAttribute('data-h5-k');
+    if (ka !== kb) return false;
+    const ba = b.attributes;
+    for (let i = a.attributes.length - 1; i >= 0; i--) { const nm = a.attributes[i].name; if (!b.hasAttribute(nm)) a.removeAttribute(nm); }
+    for (let i = 0; i < ba.length; i++) { if (a.getAttribute(ba[i].name) !== ba[i].value) a.setAttribute(ba[i].name, ba[i].value); }
+    _h5Kids(a, b);
+    return true;
+  }
+  function _h5Kids(a, b) {
+    const ac = a.childNodes, bc = b.childNodes;
+    if (ac.length !== bc.length) { a.innerHTML = b.innerHTML; return; }
+    for (let i = 0; i < bc.length; i++) { if (!_h5Morph(ac[i], bc[i])) a.replaceChild(bc[i].cloneNode(true), ac[i]); }
+  }
+
+  // The strike, drawn over the screen: a shock ring and sparks off the plate, the XP rising off it, and sparks that fly into
+  // the day's XP in the header.
+  function _h5Fx(cls, css, txt) {
+    const e = document.createElement(txt != null ? 'span' : 'i');
+    e.className = 'fx5 ' + cls; e.style.cssText = css;
+    if (txt != null) e.textContent = txt;
+    document.body.appendChild(e);
+    setTimeout(function () { try { e.remove(); } catch (_) {} }, 2400);   // in case its animation never finishes (the app went to the background)
+    return e;
+  }
+  function _h5Box(el) { const b = el.getBoundingClientRect(); return { x: b.left + b.width / 2, y: b.top + b.height / 2, w: b.width, h: b.height }; }
+  function _h5Burst(el) {
+    const c = _h5Box(el);
+    const ring = _h5Fx('fx5-ring', 'left:' + c.x + 'px;top:' + c.y + 'px;width:' + c.w + 'px;height:' + c.h + 'px');
+    ring.animate([{ transform: 'translate(-50%,-50%) scale(1)', opacity: 1 }, { transform: 'translate(-50%,-50%) scale(2.2)', opacity: 0 }], { duration: 540, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'forwards' }).onfinish = function () { ring.remove(); };
+    for (let i = 0; i < 12; i++) {
+      const p = _h5Fx('fx5-sp', 'left:' + c.x + 'px;top:' + c.y + 'px');
+      const a = i / 12 * Math.PI * 2 + Math.random() * 0.45, d = c.w * 0.55 + 8 + Math.random() * 20;
+      p.animate([{ transform: 'translate(-50%,-50%) scale(1)', opacity: 1 },
+        { transform: 'translate(calc(-50% + ' + (Math.cos(a) * d).toFixed(1) + 'px),calc(-50% + ' + (Math.sin(a) * d).toFixed(1) + 'px)) scale(.2)', opacity: 0 }],
+        { duration: 460 + Math.random() * 280, easing: 'cubic-bezier(.15,.7,.3,1)', fill: 'forwards' }).onfinish = function () { p.remove(); };
+    }
+  }
+  function _h5Float(el, text, so) {
+    const c = _h5Box(el), f = _h5Fx('fx5-fl' + (so ? ' so' : ''), 'left:' + c.x + 'px;top:' + (c.y - c.h / 2 - 6) + 'px', text);
+    f.animate([{ transform: 'translate(-50%,0) scale(.9)', opacity: 0 }, { transform: 'translate(-50%,-12px) scale(1.12)', opacity: 1, offset: 0.15 }, { transform: 'translate(-50%,-48px) scale(1)', opacity: 0 }],
+      { duration: 980, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'both' }).onfinish = function () { f.remove(); };
+  }
+  function _h5Fly(el, to, done) {
+    const a = _h5Box(el), b = _h5Box(to);
+    let fired = false;
+    const fire = function () { if (!fired) { fired = true; done(); } };
+    for (let j = 0; j < 5; j++) {
+      const o = _h5Fx('fx5-orb', '');
+      const cx = (a.x + b.x) / 2 + (j - 2) * 22 + 36, cy = Math.min(a.y, b.y) - 30 - j * 10, fr = [];
+      for (let k = 0; k <= 18; k++) {
+        const t = k / 18, u = 1 - t, x = u * u * a.x + 2 * u * t * cx + t * t * b.x, y = u * u * a.y + 2 * u * t * cy + t * t * b.y;
+        fr.push({ transform: 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) translate(-50%,-50%) scale(' + (1 - 0.45 * t).toFixed(2) + ')', opacity: t > 0.94 ? 0 : 1 });
+      }
+      o.animate(fr, { duration: 600 + j * 45, delay: 110 + j * 50, easing: 'cubic-bezier(.55,0,.3,1)', fill: 'both' }).onfinish = function () { o.remove(); fire(); };
+    }
+    setTimeout(fire, 1400);
+  }
+  function _h5Bump(el, cls) { if (!el) return; el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); setTimeout(function () { el.classList.remove(cls); }, 900); }
+  // The boss beaten in place: spent, cut through, its number checked; its road cools if nothing else on it is ready.
+  function _h5Won(id, k) {
+    const board = document.getElementById('hunt-board'); if (!board) return;
+    const name = (BOSSES[id] || {}).name || '';
+    board.querySelectorAll('.b5[data-b="' + id + '"]').forEach(function (p) {
+      ['s-far', 's-target', 's-ready', 'hit', 'wake', 'sel'].forEach(function (c) { p.classList.remove(c); });
+      p.classList.add('s-won', 'pop');
+      p.querySelectorAll('.rv,.b5-wl,.b5-arc,.b5-rp,.b5-x').forEach(function (x) { x.remove(); });
+      const po = p.querySelector('.b5-po'); if (po && !po.querySelector('.b5-cut')) po.insertAdjacentHTML('beforeend', '<i class="b5-cut"></i>');
+      const pl = p.querySelector('.b5-pl'); if (pl && !pl.querySelector('svg')) pl.insertAdjacentHTML('afterbegin', HL_CK);
+      const rd = p.closest('.r5');
+      if (rd) {
+        p.removeAttribute('data-hx-strike'); p.removeAttribute('data-hl-on'); p.classList.remove('busy'); p.disabled = false;
+        p.setAttribute('data-hl-focus', rd.getAttribute('data-hl-road')); p.setAttribute('aria-label', name); p.setAttribute('aria-pressed', 'false');
+        const next = rd.querySelector('.b5.s-ready'), gl = rd.querySelector('.r5-glow');
+        if (!next) { rd.classList.remove('hot'); if (gl) gl.remove(); }
+        else if (gl) gl.style.setProperty('--gx', next.style.left);
+      }
+    });
+    board.querySelectorAll('[data-hx-strike="' + id + '"]').forEach(function (b) { b.removeAttribute('data-hx-strike'); b.disabled = false; b.classList.remove('busy'); });
+    const row = board.querySelector('[data-hl-row="' + id + '"]');
+    if (row && k) {
+      const nm = row.querySelector('.hl-nm'); if (nm) nm.classList.remove('on');
+      const x = row.querySelector('.hl-l1 .hl-xp'); if (x) { x.classList.remove('on'); x.textContent = '+' + k.pay + ' XP'; }
+      const l2 = row.querySelector('.hl-l2'); if (l2) l2.innerHTML = _hlGainHtml(k);
+    }
+    if (!board.querySelector('[data-hx-strike]')) { const sn = board.querySelector('.s5-n'); if (sn) sn.remove(); }
   }
 
   // ── Longer hunts: two or three days running, a total over days, the week's flights ──
@@ -43094,7 +43238,7 @@
         (main ? '<span class="hl-ct"><b>' + _hxN(main.have) + '</b> / ' + esc(l.unitOf(main, main.need)) + '</span>' : '<span class="hl-ct">' + l.line + '</span>') + '</span>';
     const also = l.parts.slice(1).map(function (p) { return '<span' + (p.have >= p.need ? ' class="ok"' : '') + '>' + _hxN(p.have) + ' / ' + esc(l.unitOf(p, p.need)) + (p.have >= p.need ? HL_CK : '') + '</span>'; }).join('');
     return '<div class="hl-li" data-hl-row="' + esc(l.id) + '"><button type="button" class="hl-lr"' + tap + '>' +
-        '<span class="hl-lp">' + _hlP(l.id, 44, on || st === 'won' ? st : 'prog', { sel: open, rank: true, pop: !!k }) + '</span>' +
+        '<span class="hl-lp">' + _h5P(l.id, { still: true, x: 20, s: 40, st: st === 'prog' ? 'target' : st, frac: st === 'won' ? 1 : l.pct, sel: open, pop: !!k }) + '</span>' +
         '<span class="hl-lx"><span class="hl-l1">' + _hlNm(l.cfg.name, on) + '<span class="hl-xp' + (on ? ' on' : '') + '">+' + (k ? k.pay : l.xp) + ' XP</span></span>' + line2 + '</span></button>' +
       _hlFold(open, '<div class="hl-ld"><span>' + esc(l.span || 'Longer hunt') + '</span><span>' + _hxN(killRewardSouls(l.cfg.rank)) + ' souls</span>' + also + (st === 'won' ? '' : _hlClock(l.remain)) + '</div>', 'long:' + l.id) + '</div>';
   }
@@ -43103,14 +43247,14 @@
     const cfg = BOSSES[id], k = _hx.kept[id], busy = _hx.queue.indexOf(id) !== -1, pay = k ? k.pay : _hxPayOf(id, _hx.m.day.xp), short = k ? 0 : _hlShort(id);
     const tap = !k && !busy ? ' data-hx-strike="' + esc(id) + '"' + (short ? ' disabled' : '') + ' aria-label="Strike ' + esc(cfg.name) + '"' : '';
     return '<div class="hl-li" data-hl-row="' + esc(id) + '"><button type="button" class="hl-lr"' + tap + '>' +
-      '<span class="hl-lp">' + _hlP(id, 44, k ? 'won' : 'ready', { rank: true, pop: !!k }) + '</span>' +
+      '<span class="hl-lp">' + _h5P(id, { still: true, x: 20, s: 40, st: k ? 'won' : 'ready', pop: !!k }) + '</span>' +
       '<span class="hl-lx"><span class="hl-l1">' + _hlNm(cfg.name, !k) + '<span class="hl-xp' + (k ? '' : ' on') + '">' + (pay > 0 || k ? '+' + pay + ' XP' : _hlSouls(id)) + '</span></span>' +
       '<span class="hl-l2">' + (k ? _hlGainHtml(k) : short ? '<span class="hl-need">Need ' + _hxN(short) + ' souls</span>' : '<span class="hl-ct">' + esc(_hxGoal(id)) + '</span>') + '</span></span></button></div>';
   }
 
   function _huntBoardHtml() {
     const now = _hbReadings(), day = _hxDay(), full = day.xp >= AwakenedEconomy.WIN_XP_DAY_CAP;
-    if (_hx.keptDay !== getDeviceLocalDate()) { _hx.kept = {}; _hx.focus = {}; _hx.hold = {}; _hx.keptDay = getDeviceLocalDate(); }
+    if (_hx.keptDay !== getDeviceLocalDate()) { _hx.kept = {}; _hx.focus = {}; _hx.hold = {}; _hx.paid = {}; _hx.keptDay = getDeviceLocalDate(); }
     const live = _rhLiveOffers(), ready = {};
     live.forEach(function (o) { ready[o.bossId] = 1; });
     let plan = null; try { plan = _rhPlan(live.filter(function (o) { return !_hx.kept[o.bossId]; }), false); } catch (_) {}
@@ -43121,14 +43265,15 @@
     const open = live.filter(function (o) { return !_hx.kept[o.bossId] && BOSSES[o.bossId] && _hx.queue.indexOf(o.bossId) === -1; });
     let h = '';
     if (_hbHealthOff()) h += '<button type="button" class="hl-health" data-hb-health>Turn on Apple Health</button>';
-    // two or more ready: one Strike all at the top
-    if (open.length >= 2) h += '<div class="hl-all-row" data-hl-all-bar><span class="hl-rt">Ready</span><b class="hl-rn">' + open.length + '</b><i></i>' +
-      '<button type="button" class="hl-all" data-hx-all' + (_hx.run ? ' hidden' : '') + '>Strike all</button></div>';
+    // two or more ready: one Strike all, on the first head; one: "1 ready"
+    let lead = open.length >= 2 ? '<button type="button" class="s5-all" data-hx-all' + (_hx.run ? ' hidden' : '') + '>Strike all · ' + open.length + '</button>' : open.length === 1 ? '<span class="s5-n">1 ready</span>' : '';
+    const head = function (title) { const x = lead; lead = ''; return '<div class="s5"><b>' + title + '</b><i></i>' + x + '</div>'; };
+    const sec = function (title, list) { return list.length ? head(title) + '<div class="r5l">' + list.map(_hlRoadHtml).join('') + '</div>' : ''; };
+    const wk = function (r) { return r.key === 'weeksteps' || r.key === 'nights'; };
+    let roadsH = sec('Today’s roads', roads.filter(function (r) { return !wk(r); })) + sec('This week', roads.filter(wk));
+    if (lead) h += head('Ready');
     const loose = Object.keys(ready).filter(function (id) { return !shown[id] && BOSSES[id]; }).concat(Object.keys(_hx.kept).filter(function (id) { return !shown[id] && !ready[id] && BOSSES[id]; }));
     if (loose.length) h += '<div class="hl-loose">' + _hlPanel('Ready', 'hl-lg', loose.map(_hlLooseRow).join('')) + '</div>';
-    const sec = function (title, list) { return list.length ? '<section class="hx-sec"><div class="hx-sh"><span class="hx-lab">' + title + '</span></div><div class="hx-roads">' + list.map(_hlRoadHtml).join('') + '</div></section>' : ''; };
-    const wk = function (r) { return r.key === 'weeksteps' || r.key === 'nights'; };
-    const roadsH = roads.length ? '<div class="hx hl-r7">' + sec('Today’s roads', roads.filter(function (r) { return !wk(r); })) + sec('This week', roads.filter(wk)) + '</div>' : '';
     const longH = longs.length ? '<div class="hl-lgw' + (full ? ' full' : '') + '">' + _hlPanel(full ? 'Still pays XP today' : 'Longer hunts', 'hl-lg', longs.map(function (l) { return _hlLongRow(l, !!ready[l.id]); }).join('')) + '</div>' : '';
     return h + (full ? longH + roadsH : roadsH + longH);
   }
@@ -43139,15 +43284,32 @@
     if (!list || !list.parentNode) return;
     let board = document.getElementById('hunt-board');
     if (!board) {
-      board = document.createElement('div'); board.id = 'hunt-board'; board.className = 'hunt-board hl';
+      board = document.createElement('div'); board.id = 'hunt-board'; board.className = 'hunt-board hl h5';
       board.addEventListener('click', _hxClick);
       board.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target && e.target.matches && e.target.matches('[role="button"]')) { e.preventDefault(); _hxClick(e); } });
       list.parentNode.insertBefore(board, list);
     }
     try { _huntRowSyncCoop(); } catch (_) {}
-    const h = _huntBoardHtml();
-    if (h !== _hbLastHtml) { board.innerHTML = h; _hbLastHtml = h; }
     board.classList.toggle('hidden', _habitsView !== 'today');
+    _hx.woke = false;
+    const h = _huntBoardHtml();
+    if (h !== _hbLastHtml) {
+      if (board.firstChild && _hbLastHtml) { const t = document.createElement('div'); t.innerHTML = h; _h5Kids(board, t); } else board.innerHTML = h;
+      _hbLastHtml = h;
+      board._w = _h5W();
+    }
+    if (_hx.woke) {
+      try { _hapticTick('LIGHT'); } catch (_) {}
+      setTimeout(function () { board.querySelectorAll('.b5.wake').forEach(function (p) { p.classList.remove('wake'); }); }, 900);
+    }
+    if (!_hx.rsz) {   // a new width (the phone turned, a split view): the roads are laid out again
+      _hx.rsz = true;
+      let tm = 0;
+      window.addEventListener('resize', function () {
+        clearTimeout(tm);
+        tm = setTimeout(function () { const b = document.getElementById('hunt-board'); if (b && !HABITS_ON && !b.classList.contains('hidden') && b._w !== _h5W()) _renderHuntBoard(); }, 150);
+      });
+    }
     if (document.querySelector('#hunt-board [data-hx-end], #vows-header [data-hx-end]') && !_hx.tick) _hx.tick = setInterval(_hxClocks, 1000);
   }
   function _hxClick(e) {
@@ -43157,8 +43319,7 @@
     if (t.hasAttribute('data-hx-strike')) {
       if (t.disabled) return;
       const id = t.getAttribute('data-hx-strike'), road = t.getAttribute('data-hl-on');
-      // struck from its lineup: the road brings it forward to take the hit, and keeps it there until the board redraws
-      if (road && !_hx.run) { _hx.hold[road] = id; delete _hx.focus[road]; _hx.swap = road; _renderHuntBoard(); _hx.swap = null; }
+      if (road) delete _hx.focus[road];
       _hxStrike([id], false);
       return;
     }
@@ -43171,10 +43332,12 @@
       _hlFoldSet('long:' + id, was !== id, t);
       return;
     }
-    if (t.hasAttribute('data-hl-focus')) {   // bring this boss forward on its road (tap the one in front to go back to the next)
+    if (t.hasAttribute('data-hl-focus')) {   // the road's line names this boss (tap it again to go back to the next)
+      if (_hx.run) return;
       const road = t.getAttribute('data-hl-focus'), id = t.getAttribute('data-hl-id');
       if (_hx.focus[road] === id) delete _hx.focus[road]; else _hx.focus[road] = id;
-      _hx.swap = road; _renderHuntBoard(); _hx.swap = null;
+      delete _hx.paid[road];
+      _renderHuntBoard();
     }
   }
   // A fold opens or closes in place (the transition is the animation); what is open is kept for the next redraw.
@@ -43257,46 +43420,42 @@
       try { _readyHuntScan(true); } catch (_) {}
     }, kills && !rm ? 2000 : 0);
   }
-  // The drop: the plate takes the hit and the XP rises off it (0), the day's XP counts up (250), the boss is beaten, cut
-  // through, and its road keeps what it paid (650). After the last one the board redraws and each road brings its next forward.
+  // The drop (handoff 18): the plate shakes, flashes and is cut, a ring and sparks leave it and the XP rises off it, and its
+  // road's line says what it paid (0); sparks fly into the day's XP in the header, which counts up as they land and bumps
+  // (110-850); the boss is beaten, cut through (560); the line names the next boss again (4000).
   function _hxDrop(id, pay, souls) {
     const rm = _rhRM(), k = _hx.kept[id], board = document.getElementById('hunt-board');
     if (!board) return;
     const text = pay > 0 ? '+' + pay + ' XP' : '+' + _hxN(souls) + ' souls';
-    const road = board.querySelector('.hx-road[data-hl-lead="' + id + '"]'), row = board.querySelector('[data-hl-row="' + id + '"]');
-    const hosts = [board.querySelector('.hx-rb[data-hl-id="' + id + '"]'), row && row.querySelector('.hl-lp')].filter(Boolean);
+    const plates = board.querySelectorAll('.b5[data-b="' + id + '"]'), po = plates[0] && plates[0].querySelector('.b5-po');
+    const rd = plates[0] && plates[0].closest('.r5'), rk = rd && rd.getAttribute('data-hl-road');
+    if (rk && k) {
+      _hx.paid[rk] = { id: id, until: Date.now() + 4000 }; delete _hx.focus[rk];
+      rd.querySelectorAll('.b5.sel').forEach(function (p) { p.classList.remove('sel'); p.setAttribute('aria-pressed', 'false'); });
+      const ln = rd.querySelector('[data-hl-line]');
+      if (ln) ln.outerHTML = '<span class="r5-s" data-hl-line data-h5-k="p:' + esc(id) + '">' + _h5PaidHtml(id, k) + '</span>';
+    }
     if (!rm) {
-      hosts.forEach(function (h) { const f = document.createElement('span'); f.className = 'hl-f' + (pay > 0 ? '' : ' so'); f.textContent = text; h.appendChild(f); setTimeout(function () { try { f.remove(); } catch (_) {} }, 1000); });
-      board.querySelectorAll('.hl-p[data-hl-p="' + id + '"]').forEach(function (p) {
-        p.classList.add('hit'); p.insertAdjacentHTML('beforeend', '<i class="hl-p-x"></i>');
-        setTimeout(function () { p.classList.remove('hit'); const x = p.querySelector('.hl-p-x'); if (x) x.remove(); }, 400);
+      plates.forEach(function (p) {
+        p.classList.remove('hit'); void p.offsetWidth; p.classList.add('hit');
+        const q = p.querySelector('.b5-po'); if (q && !q.querySelector('.b5-x')) q.insertAdjacentHTML('beforeend', '<i class="b5-x"></i>');
       });
+      if (po) { try { _h5Burst(po); _h5Float(po, text, !(pay > 0)); } catch (e) { _logSwallow('hx:fx', e); } }
     }
     try { _hapticTick('MEDIUM'); } catch (_) {}
     try { _hrTone(_HR_N.A1, 0, 0.5, 0.14); } catch (_) {}
-    setTimeout(_hxTweenHead, rm ? 0 : 250);
-    setTimeout(function () {
-      board.querySelectorAll('.hl-p[data-hl-p="' + id + '"]').forEach(function (p) {
-        p.className = p.className.replace(/\bs-[a-z]+/, 's-won') + ' pop';
-        p.querySelectorAll('.rv,.hl-p-ln').forEach(function (x) { x.remove(); });
-        if (!p.querySelector('.hl-p-cut')) p.insertAdjacentHTML('beforeend', '<i class="hl-p-cut"></i>');
-      });
-      board.querySelectorAll('.hx-rb[data-hl-id="' + id + '"]').forEach(function (b) {
-        const po = b.querySelector('.hx-po'); if (po) { po.classList.remove('ready', 'far'); po.classList.add('won'); if (!po.querySelector('.hx-tk')) po.insertAdjacentHTML('beforeend', '<span class="hx-tk pop">' + HX_CHECK + '</span>'); }
-        const em = b.querySelector('em'); if (em) em.classList.remove('ready');
-      });
-      board.querySelectorAll('[data-hx-strike="' + id + '"]').forEach(function (b) { b.removeAttribute('data-hx-strike'); b.disabled = false; b.classList.remove('busy'); });
-      if (road) {
-        const ln = road.querySelector('[data-hl-line]');
-        if (ln) { ln.hidden = false; ln.innerHTML = '<b>' + esc((BOSSES[id] || {}).name || '') + '</b> ' + _hxKeptLine(k); }
-      }
-      if (row) {
-        const nm = row.querySelector('.hl-nm'); if (nm) nm.classList.remove('on');
-        const x = row.querySelector('.hl-l1 .hl-xp'); if (x) { x.classList.remove('on'); x.textContent = '+' + pay + ' XP'; }
-        const l2 = row.querySelector('.hl-l2'); if (l2) l2.innerHTML = _hlGainHtml(k);
-      }
-      const n = board.querySelector('[data-hl-all-bar] .hl-rn'); if (n) { const left = Math.max(0, (Number(n.textContent) || 0) - 1); n.textContent = String(left); }
-    }, rm ? 0 : 650);
+    let landed = false;
+    const land = function () {
+      if (landed) return; landed = true;
+      _hxTweenHead();
+      try { _scheduleHeaderMetricsUpdate(); } catch (_) {}
+      _h5Bump(document.getElementById('top-bosses-slain-total'), 'h5-bump');
+    };
+    const to = document.querySelector('#xp-strip [data-hx-xp]'), tb = to && to.getBoundingClientRect();
+    if (!rm && po && pay > 0 && tb && tb.width > 0 && typeof po.animate === 'function') { try { _h5Fly(po, to, land); } catch (e) { setTimeout(land, 250); } }
+    else setTimeout(land, rm ? 0 : 250);
+    setTimeout(function () { _h5Won(id, k); }, rm ? 0 : 560);
+    if (rk) setTimeout(function () { if (_hx.paid[rk] && _hx.paid[rk].id === id) { _hbLastHtml = ''; _renderHuntBoard(); } }, 4050);
   }
 
   function _huntTabHeader() {
@@ -43422,7 +43581,7 @@
 
     _huntRowSyncCoop();
     const items = _huntRowItems();
-    if (!HABITS_ON && _hx.run) { kill(); return; }   // 4.0 — a strike playing on the Hunts tab is its own result
+    if (!HABITS_ON && _hx.run) return;   // 4.0 — a strike playing on the Hunts tab is its own result: the row stays as it was (the board under it must not move while the sparks fly)
     // W954 — DAY ONE. The tease this replaced had nothing to say to a hunter
     // who had not started anything, so it stayed away until the First Mark and
     // the hunt row inherited that silence. The Wolf's trail changed the facts:
@@ -43462,7 +43621,7 @@
          '<span class="hunt-row-chev" aria-hidden="true">›</span>')
       : items.length
       ? _huntRowHtml(items[0], items.length - 1)
-      : ('<span class="hunt-row-spark" aria-hidden="true">⚔</span>' +
+      : ((HABITS_ON ? '<span class="hunt-row-spark" aria-hidden="true">⚔</span>' : '<img class="hunt-row-ic" src="assets/tab-icons/tab-habits.png" alt="" aria-hidden="true" draggable="false">') +
          '<span class="hunt-row-idle-text">No hunt running · <b>' + (HABITS_ON ? 'Start one' : 'Auto Hunts') + '</b></span>' +
          (HABITS_ON ? '<button class="hunt-row-x" type="button" aria-label="Dismiss">&times;</button>' : ''));
     // W1369 — Julius 2026-11-30: "the app still won't let see my other bosses I signed up for". A ready hunt took this row
