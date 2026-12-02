@@ -77,7 +77,7 @@ test.describe('W1363 — two checks at once', () => {
     await boot(page);
     await health(page, 11_500);
     expect(await offers(page)).toContain(W);
-    await expect(page.locator('#hunt-board [data-hx-strike="' + W + '"]')).toBeVisible({ timeout: 8000 });   // 4.0 — STRIKE on the Hunts tab's Ready row
+    await expect(page.locator('#hunt-board [data-hx-strike="' + W + '"]').first()).toBeVisible({ timeout: 8000 });   // 4.0 — the Wraith glows on its road: tap it to strike
     await page.waitForTimeout(500);
     await health(page, 11_500, [40, 260, 40, 40]);
     const before = await souls(page);

@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.0';   // 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.0-w1409';   // 4.0
+  const APP_BUILD_TAG = '4.0.0-w1411';   // 4.0
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -42693,7 +42693,8 @@
     showNoticeCard({ title: 'Turn on Apple Health', bodyHtml: 'Open the Health app, tap your picture, then Apps, then Awakened, and turn everything on.', cta: 'OK' });   // iOS asks once; after that it is a switch in Health
   }
   // ═════════════════════════════════════════════════════════════════════════════════════
-  // 4.0 — THE HUNTS TAB as the owner's Claude Design handoff (15) drew it. The head: Today and the streak, the day's XP of
+  // 4.0 — THE HUNTS TAB. Its pieces below are from the owner's Claude Design handoff (15); the tab itself is direction B of
+  // handoff (17), "Hunts Tab v4" (see "THE HUNTS TAB, direction B" further down). Handoff (15)'s notes: the head: Today and the streak, the day's XP of
   // 100, what is trained, Hunts | Ledger. Hunts: what is READY (STRIKE on the row itself: the XP rises off it and fills the
   // bar, the row keeps what it paid), TODAY'S ROADS (a boss stands where its number is; tap one and it opens in place),
   // the LONGER HUNTS (two and three days, the week), the CO-OP. When the day's 100 is full, what still pays moves up.
@@ -42711,7 +42712,7 @@
   function _hxChev(left) { return '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="' + (left ? 'M10 3.5 5.5 8l4.5 4.5' : 'M6 3.5 10.5 8 6 12.5') + '" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'; }
   // open: the boss shown in place ({ k: 'road:steps' | 'long:<id>', id }). kept: what each strike paid, while the hunter stays
   // on the tab. run: strikes in flight (the board waits to redraw until they have played).
-  const _hx = { open: null, kept: {}, keptDay: '', run: false, loop: false, dirty: false, plain: 0, queue: [], plan: {}, tween: 0, tick: 0, m: null };
+  const _hx = { open: null, kept: {}, keptDay: '', run: false, loop: false, dirty: false, plain: 0, queue: [], plan: {}, tween: 0, tick: 0, m: null, focus: {}, hold: {}, feat: false, coop: false, swap: null };
   function _hxN(v) { return Math.round(Number(v) || 0).toLocaleString('en-US'); }
   function _hxQty(road, v) {
     v = Math.max(0, Number(v) || 0);
@@ -42776,18 +42777,18 @@
     return '<span class="hx-clk" data-hx-end="' + Math.round(Date.now() + remainMs) + '">' + HX_CLOCK + '<span>' + _hxClockText(remainMs) + '</span></span>';
   }
   function _hxClocks() {
-    const els = document.querySelectorAll('#hunt-board [data-hx-end]');
+    const els = document.querySelectorAll('#hunt-board [data-hx-end], #vows-header [data-hx-end]');
     if (!els.length || currentTab !== 'habits') { clearInterval(_hx.tick); _hx.tick = 0; return; }
     if (document.hidden) return;
     const now = Date.now();
     els.forEach(function (el) { const t = el.lastElementChild; if (t) t.textContent = _hxClockText(Number(el.getAttribute('data-hx-end')) - now); });
   }
+  // What a win of `pay` XP trained: every win trains all three, the pick the most (AwakenedEconomy.trainSplit).
   function _hxGain(pay, style) {
     if (!(pay > 0)) return null;
-    const half = pay / 2, out = {};
-    if (style === 'balanced') { const e = Math.max(1, Math.round(half / 3)); out.strength = e; out.defense = e; out.speed = e; }
-    else if (HX_STATS[style]) out[style] = Math.max(1, Math.round(half));
-    return out;
+    const a = AwakenedEconomy.trainSplit(pay, style), r = function (x) { return x > 0 ? Math.max(1, Math.round(x)) : 0; };
+    const out = { strength: r(a.STR), defense: r(a.INT), speed: r(a.FOCUS) };
+    return out.strength + out.defense + out.speed > 0 ? out : null;
   }
   function _hxGainHtml(g) {
     if (!g) return '';
@@ -42803,26 +42804,64 @@
       : '<div class="hx-res"><b class="zero">+0 XP</b><span class="hx-gn souls">+' + _hxN(k.souls) + ' souls</span></div>';
   }
 
-  // ── The head ──
-  function _hxHeadHtml() {
-    const s = dayStreak(), d = _hxDay(), cur = getTraining();
-    return '<div class="hx-top">' +
-      '<div class="hx-ti"><h1>Today</h1>' + (s.count > 0 ? '<span class="hx-stk"><b>' + _hxN(s.count) + '</b>day streak</span>' : '') + '</div>' +
-      '<div class="hx-xp"><div class="hx-xr"><span class="hx-lab">XP today</span><span class="hx-xv"><b data-hx-xp="' + d.xp + '">' + d.xp + '</b><span>/ ' + AwakenedEconomy.WIN_XP_DAY_CAP + '</span>' +
-        '<em data-hx-top="' + d.top + '"' + (d.top >= 1 ? '' : ' hidden') + '>+' + d.top + '<small>on top</small></em></span></div>' +
-        '<div class="hx-bar"><i data-hx-bar style="width:' + Math.min(100, d.xp / AwakenedEconomy.WIN_XP_DAY_CAP * 100) + '%"></i></div></div>' +
-      '<div class="hx-tr"><span class="hx-lab">Training</span><div class="hx-seg" role="radiogroup" aria-label="Training">' +
-        TRAINING.map(function (t) {
-          const ic = t.id === 'balanced' ? '<span class="hx-trio">' + ['strength', 'defense', 'speed'].map(function (k) { return '<img src="' + HX_STATS[k].i + '" alt="">'; }).join('') + '</span>'
-            : '<img src="' + HX_STATS[t.id].i + '" alt="">';
-          return '<button type="button" class="hx-sg" role="radio" aria-checked="' + (t.id === cur) + '" data-train="' + t.id + '">' + ic + esc(t.name) + '</button>';
-        }).join('') + '</div></div>' +
-      '<div class="hx-sw" data-v="' + (_habitsView === 'ledger' ? 'ledger' : 'hunts') + '" role="tablist">' +
-        '<button type="button" role="tab" data-vows-view="today" aria-selected="' + (_habitsView !== 'ledger') + '">Hunts</button>' +
-        '<button type="button" role="tab" data-vows-view="ledger" aria-selected="' + (_habitsView === 'ledger') + '">Ledger</button><i></i></div>' +
-    '</div>';
+  // ═════════════════════════════════════════════════════════════════════════════════════
+  // 4.0 — THE HUNTS TAB, direction B "Lineup" of the owner's Claude Design handoff (17), "Hunts Tab v4" (owner 2026-12-02:
+  // the first B "looks so vibe coded"; "This is the revised version"). On top, a framed panel titled with the co-op hunt that
+  // ends first (tap it for everyone's part; +N opens the others); the day's XP and the streak over one thin bar; Hunts | Ledger.
+  // Each road is a line led by its next boss (ready first, else the next to reach, else the last beaten) with its count, and its
+  // lineup on the road underneath. Gold means ready and nothing else: tap a glowing boss to strike it, any other in a lineup to
+  // bring it forward; two or more ready, Strike all. Longer hunts sit in a framed panel; tap a glowing one to strike it, any
+  // other to open it. Names in the game's lettering (Cinzel), text in Sofia Sans, numbers in its condensed cut.
+  // The strike is the one the tab already had (_hxStrike/_hxRun → _rhStrikeOne): fees, Apple Health, the kill, the drop.
+  // ═════════════════════════════════════════════════════════════════════════════════════
+  const HL_CK = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.4 6.3l2.4 2.4 4.8-5.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const HL_CHEV = '<svg class="hl-cv" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.8 4.6 6 7.8l3.2-3.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  // How close lights a boss's frame: what a short walk covers.
+  const HL_NEAR = { steps: 1200, flights: 2, kcal: 60, sleep: 0.5, workout: 10, weeksteps: 1200, nights: 1 };
+  function _hlNarrow() { try { return (document.documentElement.clientWidth || 390) < 360; } catch (_) { return false; } }
+  // The plate: far sits in shadow; target and close come out of shadow from the bottom as the number nears it (close adds the
+  // frame); ready glows gold; beaten is spent, cut through; prog (a longer or co-op hunt) is plain. o.rank: the corner seal.
+  function _hlP(id, size, st, o) {
+    o = o || {};
+    const rv = (st === 'target' || st === 'close') && o.frac > 0;
+    const rs = size < 50 ? 15 : size < 70 ? 17 : 20;
+    const cfg = BOSSES[id] || ((typeof COOP_BOSSES !== 'undefined' && COOP_BOSSES[id]) || {}), art = esc(getBossArtPath(id) || '');
+    const r = o.rank === true ? String(cfg.rank || '') : (o.rank || '');
+    return '<span class="hl-p s-' + st + (o.sel ? ' sel' : '') + (o.pop ? ' pop' : '') + '" data-hl-p="' + esc(id) + '" style="--w:' + size + 'px;--h:' + size + 'px;--rs:' + rs + 'px' +
+        (rv ? ';--cut:' + ((1 - Math.min(1, o.frac)) * 100).toFixed(1) + '%' : '') + '">' +
+      '<img src="' + art + '" alt="" draggable="false">' +
+      (rv ? '<img class="rv" src="' + art + '" alt="" draggable="false"><i class="hl-p-ln"></i>' : '') +
+      (st === 'won' ? '<i class="hl-p-cut"></i>' : '') + (r ? '<b class="hl-p-r">' + esc(r) + '</b>' : '') + '</span>';
   }
-  // The day's XP and the bar run to where the ledger now stands (600 ms, ease-out).
+  function _hlNm(name, on, cls) { return '<span class="hl-nm' + (on ? ' on' : '') + (cls ? ' ' + cls : '') + '">' + esc(name) + '</span>'; }
+  function _hlPanel(title, cls, inner) { return '<section class="hl-pn' + (cls ? ' ' + cls : '') + '">' + (title ? '<div class="hl-tt"><b>' + esc(title) + '</b></div>' : '') + inner + '</section>'; }
+  function _hlClock(remainMs) {
+    if (!(remainMs > 0)) return '';
+    return '<span class="hl-ck" data-hx-end="' + Math.round((Date.now() + remainMs) / 1000) * 1000 + '">' + HX_CLOCK + '<span>' + _hxClockText(remainMs) + '</span></span>';
+  }
+  function _hlFold(on, inner, key) { return '<div class="hl-fd' + (on ? ' on' : '') + '"' + (key ? ' data-hl-fold="' + esc(key) + '"' : '') + '><div>' + inner + '</div></div>'; }
+  function _hlGainHtml(k) {
+    if (!k || !(k.pay > 0)) return k ? '<span class="hl-g so">+' + _hxN(k.souls) + ' souls</span>' : '';
+    const g = k.gain || {};
+    return '<span class="hl-g">' + ['strength', 'defense', 'speed'].filter(function (s) { return g[s] > 0; }).map(function (s) {
+      return '<span style="color:' + HX_STATS[s].c + '" aria-label="+' + g[s] + ' ' + HX_STATS[s].n + '"><img src="' + HX_STATS[s].i + '" alt="">+' + g[s] + '</span>';
+    }).join('') + '</span>';
+  }
+
+  // ── The head: the co-op panel, the day, Hunts | Ledger ──
+  function _hxHeadHtml() {
+    const s = dayStreak(), d = _hxDay(), cap = AwakenedEconomy.WIN_XP_DAY_CAP;
+    return _hlStripHtml() +
+      '<div class="hl-td"><div class="hl-t1">' +
+        '<span class="hl-xpv"><b data-hx-xp="' + d.xp + '">' + d.xp + '</b><span>/ ' + cap + ' XP today</span>' +
+          '<em data-hx-top="' + d.top + '"' + (d.top >= 1 ? '' : ' hidden') + '>+' + d.top + ' on top</em></span>' +
+        (s.count > 0 ? '<span class="hl-sk"><b>' + _hxN(s.count) + '</b> day streak</span>' : '') +
+      '</div><div class="hl-xb"><i data-hx-bar style="width:' + Math.min(100, d.xp / cap * 100) + '%"></i></div></div>' +
+      '<div class="hl-sw" data-v="' + (_habitsView === 'ledger' ? 'ledger' : 'hunts') + '" role="tablist">' +
+        '<button type="button" role="tab" data-vows-view="today" aria-selected="' + (_habitsView !== 'ledger') + '">Hunts</button>' +
+        '<button type="button" role="tab" data-vows-view="ledger" aria-selected="' + (_habitsView === 'ledger') + '">Ledger</button><i></i></div>';
+  }
+  // The day's XP and its bar run to where the ledger now stands (600 ms, ease-out); the number bumps once it lands.
   function _hxTweenHead() {
     const hdr = document.getElementById('vows-header');
     const num = hdr && hdr.querySelector('[data-hx-xp]'), bar = hdr && hdr.querySelector('[data-hx-bar]'), top = hdr && hdr.querySelector('[data-hx-top]');
@@ -42832,10 +42871,11 @@
     num.setAttribute('data-hx-xp', d.xp); if (top) top.setAttribute('data-hx-top', d.top);
     const paint = function (x, t) {
       num.textContent = String(Math.round(x)); bar.style.width = Math.min(100, x / cap * 100) + '%';
-      if (top) { if (t >= 1) { top.hidden = false; top.innerHTML = '+' + Math.round(t) + '<small>on top</small>'; } else top.hidden = true; }
+      if (top) { if (t >= 1) { top.hidden = false; top.textContent = '+' + Math.round(t) + ' on top'; } else top.hidden = true; }
     };
     cancelAnimationFrame(_hx.tween);
     if (_rhRM() || (x0 === d.xp && t0v === d.top)) { paint(d.xp, d.top); return; }
+    num.classList.remove('bump'); void num.offsetWidth; num.classList.add('bump');
     const s = performance.now();
     const step = function (now) {
       const k = Math.min(1, (now - s) / 600), e = 1 - Math.pow(1 - k, 3);
@@ -42845,49 +42885,57 @@
     _hx.tween = requestAnimationFrame(step);
   }
 
-  // ── Ready ──
-  function _hxReadyHtml(day) {
-    const live = _rhLiveOffers().filter(function (o) { return !_hx.kept[o.bossId]; });
-    let plan = null; try { plan = _rhPlan(live, false); } catch (_) {}
-    const rows = live.map(function (o) { return { id: o.bossId, pay: _hxPayOf(o.bossId, day.xp), souls: killRewardSouls(o.rank), p: plan && plan.by[o.bossId] }; });
-    Object.keys(_hx.kept).forEach(function (id) { if (BOSSES[id]) rows.push({ id: id, pay: _hx.kept[id].pay, souls: _hx.kept[id].souls, k: _hx.kept[id] }); });
-    if (!rows.length) return '';
-    rows.sort(function (a, b) { return (a.k ? a.k.ord : 1e9) - (b.k ? b.k.ord : 1e9) || b.pay - a.pay || b.souls - a.souls; });
-    const left = rows.filter(function (r) { return !r.k && _hx.queue.indexOf(r.id) === -1; }).length;
-    return '<section class="hx-sec" data-hx-ready><div class="hx-sh gold"><span class="hx-lab">Ready<b data-hx-left' + (left > 0 ? '' : ' hidden') + '>' + left + '</b></span>' +
-      '<button type="button" class="hx-all" data-hx-all' + (left >= 2 && !_hx.run ? '' : ' hidden') + '>Strike all</button></div>' +
-      '<div class="hx-card">' + rows.map(function (r) { return _hxReadyRowHtml(r); }).join('') + '</div></section>';
+  // ── The co-op panel: titled with the boss of the hunt that ends first; everyone's part; +N opens the rest ──
+  function _hlCoops() {
+    const list = (_huntCoop.list || []).filter(function (x) { return x && x.boss_id; });
+    const L = _winLedger()[getDeviceLocalDate()] || {}, day = _hxDay();
+    return list.map(function (inst) {
+      try {
+        const it = _huntCoopItem(inst), cfg = (typeof COOP_BOSSES !== 'undefined' && COOP_BOSSES[inst.boss_id]) || {};
+        const roster = _coopBattleRoster(inst), unit = _coopUnit(inst) === 'flights' ? 'flights' : 'steps';
+        const team = roster.map(function (h, i) { return { n: i === 0 ? 'You' : String(h.alias || 'Partner'), v: Math.max(0, Number(_coopBattlePrimary(inst, h.raw)) || 0) }; });
+        const tot = team.reduce(function (a, t) { return a + t.v; }, 0);
+        const goal = Number(unit === 'flights' ? (inst.goal_flights || inst.goal_steps) : inst.goal_steps) || cfg.coopGoalSteps || Math.max(1, tot);
+        const raw = AwakenedEconomy.shareXp(AwakenedEconomy.winXp(String(inst.boss_rank || cfg.rank || 'E'), _hxMyRank(), 'coop'), _coopMyShare(inst));
+        const xp = AwakenedEconomy.cappedWinXp(Math.max(0, raw - (Number((L.co || {})[inst.boss_id]) || 0)), day.xp);
+        return { inst: inst, id: inst.boss_id, name: String(cfg.name || inst.boss_name || 'Co-op hunt'), rank: String(inst.boss_rank || cfg.rank || ''), unit: unit, team: team, tot: tot, goal: goal, xp: xp, remain: Number(it.remainMs) || 0 };
+      } catch (e) { _logSwallow('hl:coop', e); return null; }
+    }).filter(Boolean);
   }
-  function _hxReadyRowHtml(r) {
-    const cfg = BOSSES[r.id], k = r.k, busy = _hx.queue.indexOf(r.id) !== -1, short = !k && r.p && !r.p.ok;
-    const meta = k ? '' : short ? '<span class="hx-need">Need ' + _hxN(r.p.need) + ' souls</span>'
-      : '<span class="hx-x' + (r.pay > 0 ? '' : ' souls') + (busy ? ' gone' : '') + '">' + (r.pay > 0 ? '+' + r.pay + ' XP' : '+' + _hxN(r.souls) + ' souls') + '</span>';
-    return '<div class="hx-rr" data-hx-row="' + esc(r.id) + '">' + _hxPo(r.id, 44, k ? 'won' : 'ready') +
-      '<div class="hx-tx"><div class="hx-nm">' + esc(cfg.name) + '</div><div class="hx-mt">' + _hxSeal(cfg.rank) + '<span>' + esc(_hxGoal(r.id)) + '</span>' + meta + '</div></div>' +
-      '<div>' + (k ? _hxResultHtml(k) : '<button type="button" class="hx-st' + (busy ? ' gone' : '') + '" data-hx-strike="' + esc(r.id) + '"' + (short ? ' disabled' : '') + '>Strike</button>') + '</div></div>';
+  function _hlTeamBar(c) {
+    return '<span class="hl-tb">' + c.team.map(function (t, i) { return t.v > 0 ? '<i class="' + (i ? 'pt' : 'me') + '" style="width:' + Math.min(100, t.v / c.goal * 100).toFixed(2) + '%"></i>' : ''; }).join('') + '</span>';
+  }
+  function _hlShares(c, all, pct) {
+    const t = all ? c.team : c.team.slice(0, 3), more = c.team.length - t.length;
+    return '<span class="hl-sh">' + t.map(function (m, i) {
+      return '<span><s class="' + (i ? 'pt' : 'me') + '"></s>' + esc(m.n) + ' <b>' + _hxN(m.v) + '</b>' + (pct ? '<em>' + (c.tot ? Math.round(m.v / c.tot * 100) : 0) + '%</em>' : '') + '</span>';
+    }).join('') + (more > 0 ? '<span>+' + more + '</span>' : '') + '</span>';
+  }
+  function _hlStripHtml() {
+    const cs = _hlCoops();
+    if (!cs.length) return '';
+    const end = function (c) { return c.remain > 0 ? c.remain : 9e15; };
+    const f = cs.reduce(function (a, c) { return end(c) < end(a) ? c : a; }, cs[0]);
+    const rest = cs.filter(function (c) { return c !== f; }).sort(function (a, b) { return end(a) - end(b); });
+    const names = f.team.slice(1).map(function (t) { return t.n; }).join(' & ') || 'Your party';
+    const inner = '<div class="hl-cot' + (rest.length ? '' : ' solo') + '">' +
+        '<button type="button" class="hl-cm" data-hl-feat aria-expanded="' + !!_hx.feat + '">' + _hlP(f.id, _hlNarrow() ? 48 : 56, 'prog', { rank: f.rank }) +
+          '<span class="hl-cx"><span class="hl-c1"><b>' + esc(names) + '</b>' + _hlClock(f.remain) + '</span>' + _hlTeamBar(f) +
+            '<span class="hl-c3"><b>' + _hxN(f.tot) + '</b> / ' + _hxN(f.goal) + ' ' + f.unit + ' together</span></span></button>' +
+        (rest.length ? '<button type="button" class="hl-more" data-hl-coop aria-expanded="' + !!_hx.coop + '" aria-label="' + rest.length + ' more co-op hunts"><b>+' + rest.length + '</b>' + HL_CHEV + '</button>' : '') +
+      '</div>' +
+      _hlFold(!!_hx.feat, '<div class="hl-cf">' + _hlShares(f, true, true) + (f.xp > 0 ? '<span class="hl-xp">+' + f.xp + ' XP</span>' : '') + '</div>', 'feat') +
+      (rest.length ? _hlFold(!!_hx.coop, '<div class="hl-cl">' + rest.map(_hlCoopRow).join('') + '</div>', 'coop') : '');
+    return '<div class="hl-top" data-hl-strip>' + _hlPanel(f.name, 'hl-co', inner) + '</div>';
+  }
+  function _hlCoopRow(c) {
+    return '<div class="hl-cr">' + _hlP(c.id, 44, 'prog', { rank: c.rank }) + '<div class="hl-crx">' +
+      '<div class="hl-r1">' + _hlNm(c.name) + (c.xp > 0 ? '<span class="hl-xp">+' + c.xp + ' XP</span>' : '') + '</div>' +
+      '<div class="hl-r2">' + _hlTeamBar(c) + '<span class="hl-ct"><b>' + _hxN(c.tot) + '</b> / ' + _hxN(c.goal) + '</span></div>' +
+      '<div class="hl-r3">' + _hlShares(c, false, false) + _hlClock(c.remain) + '</div></div></div>';
   }
 
   // ── Roads ──
-  // A road ends a quarter past its last boss; sleep starts at 5 hours. Bosses too close to tell apart are eased back from
-  // each other, and the line between them is drawn so it reaches each boss exactly when the number does.
-  function _hxPlaces(list, floor) {
-    const n = list.length, last = list[n - 1].goal, max = floor + (last - floor) * 1.25, span = Math.max(1e-6, max - floor);
-    const gap = Math.min(0.19, n > 1 ? 0.8 / (n - 1) : 1);
-    const p = list.map(function (b) { return (b.goal - floor) / span; });
-    for (let i = n - 2; i >= 0; i--) p[i] = Math.min(p[i], p[i + 1] - gap);
-    for (let i = 0; i < n; i++) p[i] = Math.max(p[i], i * gap);
-    return { p: p, max: max };
-  }
-  function _hxFillAt(v, list, p, floor, max) {
-    if (v <= floor) return 0;
-    let g0 = floor, p0 = 0;
-    for (let i = 0; i < list.length; i++) {
-      if (v < list[i].goal) return p0 + (p[i] - p0) * (v - g0) / Math.max(1e-6, list[i].goal - g0);
-      g0 = list[i].goal; p0 = p[i];
-    }
-    return v >= max ? 1 : p0 + (1 - p0) * (v - g0) / Math.max(1e-6, max - g0);
-  }
-  function _hxAt(p) { return 'calc(20px + ' + (Math.max(0, Math.min(1, p))).toFixed(4) + ' * (100% - 40px))'; }
   function _hxRoadsToday(now) {
     const roads = {};
     Object.keys(BOSSES).forEach(function (id) {
@@ -42924,77 +42972,72 @@
     if (nights.length) { const h = nights[0].cfg.weekSleep.hours, v = _weekBossSleepNights(wk, h); fix(nights, v); out.push({ key: 'nights', label: 'Nights of ' + h + 'h this week', value: v, list: nights.sort(by), floor: 0 }); }
     return out;
   }
-  function _hxRoadValue(key, v) {
-    if (key === 'sleep') { const m = Math.max(0, Math.round((Number(v) || 0) * 60)); return Math.floor(m / 60) + '<i>h</i>' + (m % 60) + '<i>m</i>'; }
-    if (key === 'workout') return _hxN(v) + '<i>min</i>';
-    if (key === 'nights') return _hxN(v) + '<i>' + (Math.round(v) === 1 ? 'night' : 'nights') + '</i>';
-    return _hxN(v);
+  // Each boss's state on its road (see _hlP), how far it is, and how much of the stretch up to it is walked.
+  function _hlRoadModel(r) {
+    const near = HL_NEAR[r.key] || 0, v = Number(r.value) || 0;
+    let first = -1;
+    r.list.forEach(function (b, i) { if (first < 0 && b.st !== 'won' && b.st !== 'ready' && v < b.at) first = i; });
+    r.list.forEach(function (b, i) {
+      const prev = i ? r.list[i - 1].at : (r.floor || 0);
+      b.frac = Math.max(0, Math.min(1, (v - prev) / Math.max(1e-6, b.at - prev)));
+      b.left = Math.max(0, b.at - v);
+      b.hl = _hx.kept[b.id] || b.st === 'won' ? 'won' : b.st === 'ready' ? 'ready' : v >= b.at ? 'close' : i === first ? (b.left <= near && !b.also ? 'close' : 'target') : 'far';   // reached, Apple Health still to confirm: lit
+    });
   }
-  function _hxUnit(key) { return key === 'weeksteps' ? 'steps' : key; }
-  // The line under a road: the next boss it has not reached, else that every boss on it is beaten, and when.
-  function _hxNextHtml(r) {
-    const far = r.list.filter(function (b) { return b.st === 'far'; })[0];
-    if (far) {
-      if (far.also) return '<b>' + esc(far.cfg.name) + '</b> with a strength workout';
-      return '<b>' + esc(far.cfg.name) + '</b> ' + (r.key === 'sleep' ? 'at ' + _hbHours(far.at) + ' tonight' : 'in ' + esc(_hxQty(_hxUnit(r.key), far.at - r.value)));
-    }
-    if (r.key === 'steps') {   // the week's next boss is the steps road's next one
-      try {
-        const wk = _hxRoadsWeek().filter(function (w) { return w.key === 'weeksteps'; })[0];
-        const nx = wk && wk.list.filter(function (b) { return b.st === 'far'; })[0];
-        if (nx) return '<b>' + esc(nx.cfg.name) + '</b> in ' + esc(_hxQty('steps', nx.at - wk.value));
-      } catch (_) {}
-    }
-    if (r.key !== 'weeksteps' && r.key !== 'nights' && r.list.every(function (b) { return b.st === 'won'; })) {
-      let last = 0;
-      r.list.forEach(function (b) { const t = Date.parse((getBossState(b.id) || {}).last_defeated_at || ''); if (t > last) last = t; });
-      return last ? 'Cleared at ' + esc(_hxTime(last)) : '';
-    }
-    return '';
+  // The boss the road leads with: the one tapped, else the one just struck, else the first ready, else the next to reach,
+  // else the last beaten.
+  function _hlLead(r) {
+    const pick = function (id) { return id && r.list.filter(function (b) { return b.id === id; })[0]; };
+    return pick(_hx.focus[r.key]) || pick(_hx.hold[r.key]) ||
+      r.list.filter(function (b) { return b.hl === 'ready' && !_hx.kept[b.id]; })[0] ||
+      r.list.filter(function (b) { return b.hl !== 'won' && b.left > 0; })[0] ||
+      r.list.slice().reverse().filter(function (b) { return b.hl === 'won'; })[0] || r.list[r.list.length - 1];
   }
-  function _hxRoadHtml(r) {
-    const pl = _hxPlaces(r.list, r.floor), f = _hxFillAt(r.value, r.list, pl.p, r.floor, pl.max);
-    const k = 'road:' + r.key, open = _hx.open && _hx.open.k === k ? _hx.open.id : null, nx = _hxNextHtml(r);
-    r.list.forEach(function (b) { _hx.m.b[b.id] = { kind: 'road', road: r, b: b }; });
-    return '<div class="hx-road" data-hx-road="' + r.key + '">' +
-      '<div class="hx-rh"><span class="hx-rl">' + esc(r.label) + '</span><span class="hx-rv">' + _hxRoadValue(r.key, r.value) + '</span></div>' +
-      '<div class="hx-trk' + (r.list.length >= 5 ? ' hx-trk--n' : '') + '"><span class="hx-ln"></span><span class="hx-fill" style="width:' + (r.value >= pl.max ? '100%' : _hxAt(f)) + '"></span>' +
-        (r.value < pl.max ? '<span class="hx-now" style="left:' + _hxAt(f) + '"></span>' : '') +
-        r.list.map(function (b, i) {
-          return '<button type="button" class="hx-rb" data-hx-open="' + k + '" data-hx-id="' + esc(b.id) + '" style="left:' + _hxAt(pl.p[i]) + '" aria-label="' + esc(b.cfg.name) + '" aria-expanded="' + (open === b.id) + '">' +
-            _hxPo(b.id, 40, b.st, open === b.id) + '<em' + (b.st === 'ready' ? ' class="ready"' : '') + '>' + esc(b.tag) + '</em></button>';
-        }).join('') + '</div>' +
-      (nx ? '<p class="hx-next">' + nx + '</p>' : '') +
-      _hxDetHtml(k, open, false) + '</div>';
+  function _hlCount(r) {
+    const v = Number(r.value) || 0;
+    if (r.key === 'sleep') { const m = Math.max(0, Math.round(v * 60)); return { big: Math.floor(m / 60) + 'h ' + String(m % 60).padStart(2, '0') + 'm', tail: 'asleep' }; }
+    if (r.key === 'workout') return { big: _hxN(v), tail: 'workout min' };
+    if (r.key === 'nights') return { big: _hxN(v), tail: (Math.round(v) === 1 ? 'night' : 'nights') + ' this week' };
+    if (r.key === 'weeksteps') return { big: _hxN(v), tail: 'this week' };
+    const u = r.key === 'flights' ? ['flight', 'flights'] : r.key === 'kcal' ? ['calorie', 'calories'] : ['step', 'steps'];
+    return { big: _hxN(v), tail: u[Math.round(v) === 1 ? 0 : 1] };
   }
-  // The boss, opened in place under its road (or its longer hunt). It keeps its boss while it closes, so the fold animates.
-  function _hxDetHtml(k, id, bare) {
-    return '<div class="hx-det' + (id ? ' on' : '') + '" data-hx-det="' + esc(k) + '"><div>' + (id ? _hxDetBody(id, bare) : '') + '</div></div>';
-  }
-  function _hxDetBody(id, bare) {
-    const e = (_hx.m && _hx.m.b[id]) || {}, cfg = BOSSES[id]; if (!cfg) return '';
-    const b = e.b || {}, st = b.st, kept = _hx.kept[id], day = (_hx.m && _hx.m.day) || _hxDay();
-    const xp = kept ? kept.pay : st === 'won' ? _hxBaseXp(id) : _hxPayOf(id, day.xp);
-    let sub;
-    if (st === 'ready' && !kept) sub = '<p class="gold">Ready</p>';
-    else if (st === 'won' || kept) { const t = _hxWonAt(id); sub = '<p>' + (t ? 'Beaten ' + (/\d/.test(t) ? 'at ' : 'on ') + esc(t) : 'Beaten') + '</p>'; }
-    else sub = '<p>' + esc(_hxGap(e)) + '</p>';
-    const head = bare ? '<div class="hx-tx"><p>' + esc(e.ends || '') + '</p></div>'
-      : _hxPo(id, 52, st === 'far' ? 'far' : '') + '<div class="hx-tx"><h3>' + esc(cfg.name) + '</h3>' + sub + '</div>';
-    const ask = e.kind === 'long' ? (e.ask || _hxAsk(id)) : e.road && (e.road.key === 'weeksteps' || e.road.key === 'nights') ? _hxGoal(id) : _hxAsk(id);
-    return '<div class="hx-dc"><div class="hx-dh">' + head + '<button type="button" class="hx-x0" data-hx-close aria-label="Close">' + HX_XICON + '</button></div>' +
-      '<dl class="hx-dg"><div><dt>Asks</dt><dd class="ask">' + esc(ask) + '</dd></div><div><dt>Rank</dt><dd class="rk">' + esc(cfg.rank) + '</dd></div>' +
-        '<div><dt>XP</dt><dd class="' + (xp ? 'gold' : 'zero') + '" data-hx-dxp>+' + xp + '</dd></div><div><dt>Souls</dt><dd>' + _hxN(killRewardSouls(cfg.rank)) + '</dd></div></dl>' +
-      (st === 'ready' && !kept && _hx.queue.indexOf(id) === -1 ? '<div class="hx-df"><button type="button" class="hx-st" data-hx-strike="' + esc(id) + '">Strike</button></div>' : '') + '</div>';
-  }
-  function _hxGap(e) {
-    const b = e.b || {}, r = e.road;
-    if (e.kind === 'long') return e.togo || '';
-    if (!r) return '';
+  function _hlToGo(r, b) {
     if (b.also) return String(b.cfg.killCondShort || 'A strength workout');
-    if (r.value >= b.at) return 'Reached';
-    if (r.key === 'sleep') return r.value > 0 && r.value < b.at ? 'Short by ' + _hbHours(b.at - r.value) + ' · tonight' : _hbHours(b.at) + ' tonight';
-    return _hxQty(_hxUnit(r.key), b.at - r.value) + ' to go';
+    if (!(b.left > 0)) return 'Reached';
+    if (r.key === 'sleep') return _hbHours(b.left) + ' to go';
+    if (r.key === 'workout') return _hxN(b.left) + ' min to go';
+    if (r.key === 'nights') return _hxN(b.left) + (Math.round(b.left) === 1 ? ' night' : ' nights') + ' to go';
+    return _hxN(b.left) + ' to go';
+  }
+  function _hlShort(id) { const p = _hx.m && _hx.m.plan && _hx.m.plan.by[id]; return p && !p.ok ? p.need : 0; }
+  function _hlSouls(id) { return '+' + _hxN(killRewardSouls(((BOSSES[id] || {}).rank) || 'E')) + ' souls'; }
+  // What the road's lead says under its name.
+  function _hlMeta(id, st, pay, held, extra) {
+    const k = _hx.kept[id];
+    if (k && held) return (k.pay > 0 ? '<b class="ink">+' + k.pay + ' XP</b>' : '<b class="ink">+0 XP</b>') + _hlGainHtml(k);
+    if (st === 'ready') return '<b class="gold">Ready</b>' + (extra.short ? '<span class="hl-need">Need ' + _hxN(extra.short) + ' souls</span>' : '<b class="gold">' + (pay > 0 ? '+' + pay + ' XP' : _hlSouls(id)) + '</b>');
+    if (st === 'won') { const t = _hxWonAt(id); return '<span>' + (t ? 'Beaten ' + esc(t) : 'Beaten') + '</span><span>' + pay + ' XP</span>'; }
+    return '<b class="ink">' + esc(extra.togo || '') + '</b>' + (pay > 0 ? '<span>+' + pay + ' XP</span>' : '');
+  }
+  function _hlRoadHtml(r) {
+    _hlRoadModel(r);
+    const day = _hx.m.day, lead = _hlLead(r), id = lead.id, cfg = lead.cfg, k = _hx.kept[id], busy = _hx.queue.indexOf(id) !== -1;
+    const st = k ? 'won' : lead.hl, ready = st === 'ready' && !busy, short = st === 'ready' ? _hlShort(id) : 0;
+    const pay = k ? k.pay : st === 'won' ? _hxBaseXp(id) : _hxPayOf(id, day.xp);
+    const c = _hlCount(r), nw = _hlNarrow(), n = r.list.length, pos = function (i) { return n > 1 ? i / (n - 1) : 0; };
+    let kk = -1; r.list.forEach(function (b, i) { if (b.left === 0) kk = i; });
+    const fill = kk < 0 ? 0 : kk === n - 1 ? 1 : pos(kk) + (pos(kk + 1) - pos(kk)) * r.list[kk + 1].frac;
+    const strike = function (bid, sh) { return ' data-hx-strike="' + esc(bid) + '"' + (sh ? ' disabled' : '') + ' aria-label="Strike ' + esc(BOSSES[bid] ? BOSSES[bid].name : '') + '"'; };
+    return '<div class="hl-rd' + (_hx.swap === r.key ? ' swap' : '') + '" data-hl-road="' + esc(r.key) + '" data-hl-lead="' + esc(id) + '">' +
+      '<div class="hl-hr"><button type="button" class="hl-hp"' + (ready ? strike(id, short) : ' aria-label="' + esc(cfg.name) + '"') + '>' + _hlP(id, nw ? 64 : 76, st, { frac: lead.frac, rank: true, pop: !!k }) + '</button>' +
+        '<div class="hl-ht">' + _hlNm(cfg.name, st === 'ready', 'hl-hn') + '<div class="hl-hm" data-hl-line>' + _hlMeta(id, st, pay, _hx.hold[r.key] === id, { short: short, togo: _hlToGo(r, lead) }) + '</div></div>' +
+        '<div class="hl-hc"><b>' + esc(c.big) + '</b><span>' + esc(c.tail) + '</span></div></div>' +
+      (n < 2 ? '' : '<div class="hl-ln" style="--ns:' + (nw ? 26 : 30) + 'px"><span class="hl-rl"><i style="width:' + (fill * 100).toFixed(1) + '%"></i></span>' + r.list.map(function (b) {
+        const s = b.hl, rdy = s === 'ready' && _hx.queue.indexOf(b.id) === -1, sh = rdy ? _hlShort(b.id) : 0;
+        return '<button type="button" class="hl-lc" data-hl-id="' + esc(b.id) + '"' + (rdy ? strike(b.id, sh) + ' data-hl-from="line" data-hl-on="' + esc(r.key) + '"' : ' data-hl-focus="' + esc(r.key) + '" aria-label="' + esc(b.cfg.name) + '"') + ' aria-pressed="' + (b.id === id) + '">' +
+          _hlP(b.id, nw ? 26 : 30, s, { frac: b.frac, sel: b.id === id && !rdy }) + '</button>';
+      }).join('') + '</div>') + '</div>';   // a road of one boss has no lineup: it leads
   }
 
   // ── Longer hunts: two or three days running, a total over days, the week's flights ──
@@ -43009,87 +43052,71 @@
           const loc = _bossTotalsLocal(id, cfg, plan);
           Object.keys(plan.totals).forEach(function (key) { parts.push({ have: Math.min(Number(loc[key]) || 0, plan.totals[key]), need: plan.totals[key], u: key === 'workout' ? 'workout min' : key }); });
           if (plan.nightHours) parts.push({ have: loc.nights, need: plan.n, u: 'nights of ' + plan.nightHours + 'h' });
-          span = 'in ' + plan.n + ' days';
+          span = plan.n + '-day hunt';
         } else if (cfg.cadence === 'weekly' && Number(cfg.flightThreshold) > 0) {
           const w = _rhWindowFor(cfg, st, now), from = _localDateKey(new Date(w.start));
           let sum = 0; Object.keys(ls.flights_daily || {}).forEach(function (d) { if (d >= from) sum += Number(ls.flights_daily[d]) || 0; });
-          parts.push({ have: Math.min(Math.round(sum), cfg.flightThreshold), need: cfg.flightThreshold, u: 'flights' }); span = 'in 7 days';
+          parts.push({ have: Math.min(Math.round(sum), cfg.flightThreshold), need: cfg.flightThreshold, u: 'flights' }); span = '7-day hunt';
         } else if (Number(cfg.consecutiveNights) > 0) {
-          parts.push({ have: Math.round(L.pct * cfg.consecutiveNights), need: cfg.consecutiveNights, u: 'nights of ' + cfg.sleepHours + 'h' }); span = 'in a row';
+          parts.push({ have: Math.round(L.pct * cfg.consecutiveNights), need: cfg.consecutiveNights, u: 'nights of ' + cfg.sleepHours + 'h' }); span = 'Nights in a row';
         }
       } catch (_) {}
-      const behind = parts.slice().sort(function (a, b) { return a.have / a.need - b.have / b.need; })[0];
       const unitOf = function (p, v) { return p.u === 'steps' || p.u === 'flights' ? _hxQty(p.u, v) : _hxN(v) + ' ' + p.u; };
+      const main = parts[0] || null;
       out.push({
-        id: id, cfg: cfg, st: _hxSt(L.state), pct: behind ? Math.min(1, behind.have / behind.need) : L.pct,
-        l2: parts.length ? parts.map(function (p, i) { return '<b>' + _hxN(p.have) + '</b> of ' + esc(unitOf(p, p.need)) + (i === 0 && span ? ' ' + span : ''); }).join(' · ') : esc(L.line),
-        togo: behind && behind.have < behind.need ? unitOf(behind, behind.need - behind.have) + ' to go' : '',
+        id: id, cfg: cfg, st: _hxSt(L.state), parts: parts, span: span, unitOf: unitOf,
+        pct: main ? Math.min(1, main.have / Math.max(1, main.need)) : L.pct,
         remain: st.engaged === true ? _bossHuntRemainingMs(st, cfg) : null,
-        xp: _hxBaseXp(id),
+        line: esc(L.line || ''), xp: _hxBaseXp(id),
       });
     });
     return out;
   }
-  function _hxLongerHtml(full) {
-    const longs = _hxLongs().filter(function (l) { return !_hx.kept[l.id]; }), weeks = _hxRoadsWeek();
-    if (!longs.length && !weeks.length) return '';
-    const rows = longs.map(function (l) {
-      const k = 'long:' + l.id, open = _hx.open && _hx.open.k === k;
-      _hx.m.b[l.id] = { kind: 'long', b: { st: l.st, cfg: l.cfg }, togo: l.togo, ask: String(l.cfg.killCondShort || l.cfg.killCondLong || ''),
-        ends: l.remain ? 'Ends in ' + _formatHuntRemaining(l.remain) : String(l.cfg.killCondLong || l.cfg.killCondShort || '') };
-      return '<div class="hx-li"><div class="hx-lr" role="button" tabindex="0" data-hx-open="' + k + '" data-hx-id="' + esc(l.id) + '" aria-expanded="' + open + '">' +
-        _hxPo(l.id, 44, l.st === 'won' ? 'won' : '', open) +
-        '<div class="hx-tx"><div class="hx-l1"><span class="hx-nm">' + esc(l.cfg.name) + '</span><b>+' + l.xp + ' XP</b></div>' +
-          '<p class="hx-l2">' + l.l2 + '</p>' +
-          '<div class="hx-pb"><i style="width:' + (l.st === 'won' ? 100 : Math.round(l.pct * 100)) + '%"></i></div>' +
-          '<div class="hx-l4"><span>' + esc(l.st === 'won' ? 'Beaten' : l.togo) + '</span>' + (l.st === 'won' ? '' : _hxClock(l.remain)) + '</div></div></div>' +
-        _hxDetHtml(k, open ? l.id : null, true) + '</div>';
-    }).join('');
-    return '<section class="hx-sec"><div class="hx-sh' + (full ? ' gold' : '') + '"><span class="hx-lab">' + (full ? 'Still pays XP today' : 'Longer hunts') + '</span></div>' +
-      (rows ? '<div class="hx-card">' + rows + '</div>' : '') +
-      (weeks.length ? '<div class="hx-roads">' + weeks.map(_hxRoadHtml).join('') + '</div>' : '') + '</section>';
+  // A row: tap a glowing one to strike it, any other to open it.
+  function _hlLongRow(l, ready) {
+    const k = _hx.kept[l.id], busy = _hx.queue.indexOf(l.id) !== -1, open = !!(_hx.open && _hx.open.k === 'long' && _hx.open.id === l.id);
+    const st = k || l.st === 'won' ? 'won' : ready ? 'ready' : 'prog', on = st === 'ready', main = l.parts[0], short = on && !k ? _hlShort(l.id) : 0;
+    const tap = on && !busy ? ' data-hx-strike="' + esc(l.id) + '"' + (short ? ' disabled' : '') + ' aria-label="Strike ' + esc(l.cfg.name) + '"' : ' data-hl-long="' + esc(l.id) + '" aria-expanded="' + open + '"';
+    const line2 = k ? '<span class="hl-l2">' + _hlGainHtml(k) + '</span>' : short ? '<span class="hl-l2"><span class="hl-need">Need ' + _hxN(short) + ' souls</span></span>' :
+      '<span class="hl-l2"><span class="hl-pb"><i style="width:' + (st === 'won' ? 100 : Math.round(l.pct * 100)) + '%"></i></span>' +
+        (main ? '<span class="hl-ct"><b>' + _hxN(main.have) + '</b> / ' + esc(l.unitOf(main, main.need)) + '</span>' : '<span class="hl-ct">' + l.line + '</span>') + '</span>';
+    const also = l.parts.slice(1).map(function (p) { return '<span' + (p.have >= p.need ? ' class="ok"' : '') + '>' + _hxN(p.have) + ' / ' + esc(l.unitOf(p, p.need)) + (p.have >= p.need ? HL_CK : '') + '</span>'; }).join('');
+    return '<div class="hl-li" data-hl-row="' + esc(l.id) + '"><button type="button" class="hl-lr"' + tap + '>' +
+        '<span class="hl-lp">' + _hlP(l.id, 44, on || st === 'won' ? st : 'prog', { sel: open, rank: true, pop: !!k }) + '</span>' +
+        '<span class="hl-lx"><span class="hl-l1">' + _hlNm(l.cfg.name, on) + '<span class="hl-xp' + (on ? ' on' : '') + '">+' + (k ? k.pay : l.xp) + ' XP</span></span>' + line2 + '</span></button>' +
+      _hlFold(open, '<div class="hl-ld"><span>' + esc(l.span || 'Longer hunt') + '</span><span>' + _hxN(killRewardSouls(l.cfg.rank)) + ' souls</span>' + also + (st === 'won' ? '' : _hlClock(l.remain)) + '</div>', 'long:' + l.id) + '</div>';
   }
-
-  // ── Co-op ──
-  function _hxCoopHtml(day) {
-    const list = (_huntCoop.list || []).filter(function (x) { return x && x.boss_id; });
-    if (!list.length) return '';
-    _hx.m.coop = list;
-    const L = _winLedger()[getDeviceLocalDate()] || {};
-    return '<section class="hx-sec"><div class="hx-sh"><span class="hx-lab">Co-op</span></div>' + list.map(function (inst, i) {
-      try {
-        const it = _huntCoopItem(inst), cfg = (typeof COOP_BOSSES !== 'undefined' && COOP_BOSSES[inst.boss_id]) || {};
-        const roster = _coopBattleRoster(inst), unit = _coopUnit(inst) === 'flights' ? 'flights' : 'steps';
-        const mine = Number(_coopBattlePrimary(inst, roster[0].raw)) || 0;
-        let theirs = 0; roster.slice(1).forEach(function (h) { theirs += Number(_coopBattlePrimary(inst, h.raw)) || 0; });
-        const goal = Number(unit === 'flights' ? (inst.goal_flights || inst.goal_steps) : inst.goal_steps) || cfg.coopGoalSteps || Math.max(1, mine + theirs);
-        const share = _coopMyShare(inst), pct = Math.round(share * 100);
-        const raw = AwakenedEconomy.shareXp(AwakenedEconomy.winXp(String(inst.boss_rank || cfg.rank || 'E'), _hxMyRank(), 'coop'), share);
-        const pay = AwakenedEconomy.cappedWinXp(Math.max(0, raw - (Number((L.co || {})[inst.boss_id]) || 0)), day.xp);
-        const them = it.name && it.name !== cfg.name ? it.name : (roster.length > 2 ? 'your party' : 'your partner');
-        const wy = Math.min(100, mine / goal * 100), wt = Math.min(100 - wy, theirs / goal * 100);
-        return '<div class="hx-card hx-co" role="button" tabindex="0" data-hx-coop="' + i + '">' +
-          '<div class="hx-ch">' + _hxPo(inst.boss_id, 44, '') + '<div class="hx-tx"><div class="hx-nm">' + esc(cfg.name || inst.boss_name || 'Co-op hunt') + '</div>' +
-            '<div class="hx-mt">' + _hxSeal(String(inst.boss_rank || cfg.rank || '')) + '<span class="hx-with">With ' + esc(them) + '</span>' + (pay > 0 ? '<span class="hx-x">+' + pay + ' XP</span>' : '') + '</div></div>' +
-            _hxClock(it.remainMs) + '</div>' +
-          '<p class="hx-l2 hx-ct"><b>' + _hxN(mine + theirs) + '</b> of ' + esc(_hxQty(unit, goal)) + ' together</p>' +
-          '<div class="hx-cb"><i style="width:' + wy.toFixed(1) + '%"></i><i style="width:' + wt.toFixed(1) + '%"></i></div>' +
-          '<div class="hx-cl"><span><s></s>You <b>' + _hxN(mine) + '</b><em>' + pct + '%</em></span><span><s class="pt"></s><span class="hx-with">' + esc(roster.length > 2 ? 'Others' : (roster[1] ? roster[1].alias : 'Partner')) + '</span> <b>' + _hxN(theirs) + '</b><em>' + (100 - pct) + '%</em></span></div>' +
-        '</div>';
-      } catch (e) { _logSwallow('hx:coop', e); return ''; }
-    }).join('') + '</section>';
+  // A ready boss that stands on no road and no longer hunt (a sleep or workout road with no data yet) still gets its row.
+  function _hlLooseRow(id) {
+    const cfg = BOSSES[id], k = _hx.kept[id], busy = _hx.queue.indexOf(id) !== -1, pay = k ? k.pay : _hxPayOf(id, _hx.m.day.xp), short = k ? 0 : _hlShort(id);
+    const tap = !k && !busy ? ' data-hx-strike="' + esc(id) + '"' + (short ? ' disabled' : '') + ' aria-label="Strike ' + esc(cfg.name) + '"' : '';
+    return '<div class="hl-li" data-hl-row="' + esc(id) + '"><button type="button" class="hl-lr"' + tap + '>' +
+      '<span class="hl-lp">' + _hlP(id, 44, k ? 'won' : 'ready', { rank: true, pop: !!k }) + '</span>' +
+      '<span class="hl-lx"><span class="hl-l1">' + _hlNm(cfg.name, !k) + '<span class="hl-xp' + (k ? '' : ' on') + '">' + (pay > 0 || k ? '+' + pay + ' XP' : _hlSouls(id)) + '</span></span>' +
+      '<span class="hl-l2">' + (k ? _hlGainHtml(k) : short ? '<span class="hl-need">Need ' + _hxN(short) + ' souls</span>' : '<span class="hl-ct">' + esc(_hxGoal(id)) + '</span>') + '</span></span></button></div>';
   }
 
   function _huntBoardHtml() {
     const now = _hbReadings(), day = _hxDay(), full = day.xp >= AwakenedEconomy.WIN_XP_DAY_CAP;
-    if (_hx.keptDay !== getDeviceLocalDate()) { _hx.kept = {}; _hx.keptDay = getDeviceLocalDate(); }
-    _hx.m = { b: {}, day: day, coop: [] };
-    const roads = _hxRoadsToday(now);
-    const roadsH = roads.length ? '<section class="hx-sec"><div class="hx-sh"><span class="hx-lab">Today’s roads</span></div><div class="hx-roads">' + roads.map(_hxRoadHtml).join('') + '</div></section>' : '';
-    const longer = _hxLongerHtml(full);
+    if (_hx.keptDay !== getDeviceLocalDate()) { _hx.kept = {}; _hx.focus = {}; _hx.hold = {}; _hx.keptDay = getDeviceLocalDate(); }
+    const live = _rhLiveOffers(), ready = {};
+    live.forEach(function (o) { ready[o.bossId] = 1; });
+    let plan = null; try { plan = _rhPlan(live.filter(function (o) { return !_hx.kept[o.bossId]; }), false); } catch (_) {}
+    _hx.m = { b: {}, day: day, plan: plan };
+    const roads = _hxRoadsToday(now).concat(_hxRoadsWeek()), longs = _hxLongs(), shown = {};
+    roads.forEach(function (r) { r.list.forEach(function (b) { shown[b.id] = 1; }); });
+    longs.forEach(function (l) { shown[l.id] = 1; });
+    const open = live.filter(function (o) { return !_hx.kept[o.bossId] && BOSSES[o.bossId] && _hx.queue.indexOf(o.bossId) === -1; });
     let h = '';
-    if (_hbHealthOff()) h += '<button type="button" class="hx-health" data-hb-health>Turn on Apple Health</button>';
-    return h + _hxReadyHtml(day) + (full ? longer : '') + roadsH + (full ? '' : longer) + _hxCoopHtml(day);
+    if (_hbHealthOff()) h += '<button type="button" class="hl-health" data-hb-health>Turn on Apple Health</button>';
+    // two or more ready: one Strike all at the top
+    if (open.length >= 2) h += '<div class="hl-all-row" data-hl-all-bar><span class="hl-rt">Ready</span><b class="hl-rn">' + open.length + '</b><i></i>' +
+      '<button type="button" class="hl-all" data-hx-all' + (_hx.run ? ' hidden' : '') + '>Strike all</button></div>';
+    const loose = Object.keys(ready).filter(function (id) { return !shown[id] && BOSSES[id]; }).concat(Object.keys(_hx.kept).filter(function (id) { return !shown[id] && !ready[id] && BOSSES[id]; }));
+    if (loose.length) h += '<div class="hl-loose">' + _hlPanel('Ready', 'hl-lg', loose.map(_hlLooseRow).join('')) + '</div>';
+    const roadsH = roads.length ? '<div class="hl-roads">' + roads.map(_hlRoadHtml).join('') + '</div>' : '';
+    const longH = longs.length ? '<div class="hl-lgw' + (full ? ' full' : '') + '">' + _hlPanel(full ? 'Still pays XP today' : 'Longer hunts', 'hl-lg', longs.map(function (l) { return _hlLongRow(l, !!ready[l.id]); }).join('')) + '</div>' : '';
+    return h + (full ? longH + roadsH : roadsH + longH);
   }
   let _hbLastHtml = '';
   function _renderHuntBoard() {
@@ -43098,7 +43125,7 @@
     if (!list || !list.parentNode) return;
     let board = document.getElementById('hunt-board');
     if (!board) {
-      board = document.createElement('div'); board.id = 'hunt-board'; board.className = 'hunt-board hx';
+      board = document.createElement('div'); board.id = 'hunt-board'; board.className = 'hunt-board hl';
       board.addEventListener('click', _hxClick);
       board.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target && e.target.matches && e.target.matches('[role="button"]')) { e.preventDefault(); _hxClick(e); } });
       list.parentNode.insertBefore(board, list);
@@ -43107,45 +43134,46 @@
     const h = _huntBoardHtml();
     if (h !== _hbLastHtml) { board.innerHTML = h; _hbLastHtml = h; }
     board.classList.toggle('hidden', _habitsView !== 'today');
-    if (board.querySelector('[data-hx-end]') && !_hx.tick) _hx.tick = setInterval(_hxClocks, 1000);
+    if (document.querySelector('#hunt-board [data-hx-end], #vows-header [data-hx-end]') && !_hx.tick) _hx.tick = setInterval(_hxClocks, 1000);
   }
   function _hxClick(e) {
-    const t = e.target && e.target.closest ? e.target.closest('[data-hx-strike],[data-hx-all],[data-hx-open],[data-hx-close],[data-hx-coop],[data-hb-health]') : null;
+    const t = e.target && e.target.closest ? e.target.closest('[data-hx-strike],[data-hx-all],[data-hl-focus],[data-hl-long],[data-hl-feat],[data-hl-coop],[data-hb-health]') : null;
     if (!t) return;
     if (t.hasAttribute('data-hb-health')) { try { requestHealthFromBoard(); } catch (_) {} return; }
-    if (t.hasAttribute('data-hx-strike')) { if (!t.disabled) _hxStrike([t.getAttribute('data-hx-strike')], false); return; }
-    if (t.hasAttribute('data-hx-all')) { _hxStrike(null, true); return; }
-    if (t.hasAttribute('data-hx-close')) { _hx.open = null; _hxApplyOpen(); return; }
-    if (t.hasAttribute('data-hx-coop')) {
-      const inst = (_hx.m && _hx.m.coop || [])[Number(t.getAttribute('data-hx-coop'))];
-      if (inst) { try { _coopOpenHuntDetail(inst); } catch (_) { try { openCoopSheet(inst.boss_id); } catch (_) {} } }
+    if (t.hasAttribute('data-hx-strike')) {
+      if (t.disabled) return;
+      const id = t.getAttribute('data-hx-strike'), road = t.getAttribute('data-hl-on');
+      // struck from its lineup: the road brings it forward to take the hit, and keeps it there until the board redraws
+      if (road && !_hx.run) { _hx.hold[road] = id; delete _hx.focus[road]; _hx.swap = road; _renderHuntBoard(); _hx.swap = null; }
+      _hxStrike([id], false);
       return;
     }
-    const k = t.getAttribute('data-hx-open'), id = t.getAttribute('data-hx-id');
-    _hx.open = (_hx.open && _hx.open.k === k && _hx.open.id === id) ? null : { k: k, id: id };
+    if (t.hasAttribute('data-hx-all')) { _hxStrike(null, true); return; }
     try { _hapticTick('LIGHT'); } catch (_) {}
-    _hxApplyOpen();
+    if (t.hasAttribute('data-hl-feat')) { _hx.feat = !_hx.feat; _hlFoldSet('feat', _hx.feat, t); return; }
+    if (t.hasAttribute('data-hl-coop')) { _hx.coop = !_hx.coop; _hlFoldSet('coop', _hx.coop, t); t.classList.toggle('on', _hx.coop); return; }
+    if (t.hasAttribute('data-hl-long')) {
+      const id = t.getAttribute('data-hl-long'), was = _hx.open && _hx.open.k === 'long' ? _hx.open.id : null;
+      if (was && was !== id) { const pb = document.querySelector('#hunt-board [data-hl-long="' + was + '"]'); _hlFoldSet('long:' + was, false, pb); }
+      _hx.open = was === id ? null : { k: 'long', id: id };
+      _hlFoldSet('long:' + id, was !== id, t);
+      return;
+    }
+    if (t.hasAttribute('data-hl-focus')) {   // bring this boss forward on its road (tap the one in front to go back to the next)
+      const road = t.getAttribute('data-hl-focus'), id = t.getAttribute('data-hl-id');
+      if (_hx.focus[road] === id) delete _hx.focus[road]; else _hx.focus[road] = id;
+      _hx.swap = road; _renderHuntBoard(); _hx.swap = null;
+    }
   }
-  // Opens (or closes) the boss in place, with no redraw: the fold is a transition.
-  function _hxApplyOpen() {
-    const board = document.getElementById('hunt-board'); if (!board) return;
-    const o = _hx.open;
-    board.querySelectorAll('.hx-det').forEach(function (det) {
-      const on = !!o && det.getAttribute('data-hx-det') === o.k;
-      if (on && det.getAttribute('data-hx-for') !== o.id) { det.firstElementChild.innerHTML = _hxDetBody(o.id, o.k.indexOf('long:') === 0); det.setAttribute('data-hx-for', o.id); }
-      det.classList.toggle('on', on);
-    });
-    board.querySelectorAll('[data-hx-open]').forEach(function (b) {
-      const on = !!o && b.getAttribute('data-hx-open') === o.k && b.getAttribute('data-hx-id') === o.id;
-      b.setAttribute('aria-expanded', on ? 'true' : 'false');
-      const po = b.querySelector('.hx-po'); if (po) po.classList.toggle('sel', on);
-    });
-    _hbLastHtml = '';   // the next redraw writes what is open now
+  // A fold opens or closes in place (the transition is the animation); what is open is kept for the next redraw.
+  function _hlFoldSet(key, on, btn) {
+    document.querySelectorAll('[data-hl-fold="' + key + '"]').forEach(function (f) { f.classList.toggle('on', !!on); });
+    if (btn) btn.setAttribute('aria-expanded', on ? 'true' : 'false');
+    if (key.indexOf('long:') === 0) { const p = btn && btn.querySelector('.hl-p'); if (p) p.classList.toggle('sel', !!on); }
+    _hbLastHtml = '';
   }
 
   // ── The strike ──
-  // ids: bosses tapped (all: every one that is ready, cheapest first, so each win pays the next fee). Each kill drops its XP
-  // on its row as soon as Apple Health confirms it, at least 280 ms after the last one.
   function _hxStrike(ids, all) {
     if (_rhBusy && !_hx.run) return;
     const live = _rhLiveOffers().filter(function (o) { return !_hx.kept[o.bossId] && _hx.queue.indexOf(o.bossId) === -1; });
@@ -43159,15 +43187,9 @@
     const btn = document.querySelector('#hunt-board [data-hx-all]'); if (btn) btn.hidden = true;
     if (!_hx.loop) _hxRun();
   }
+  // In flight: the boss can be tapped only once (or again, if Apple Health had not confirmed it).
   function _hxRowPhase(id, gone) {
-    document.querySelectorAll('#hunt-board [data-hx-strike="' + id + '"]').forEach(function (b) {
-      b.classList.toggle('gone', gone);
-      if (gone && b.closest('.hx-rr')) { b.classList.add('press'); setTimeout(function () { b.classList.remove('press'); }, 120); }
-      if (gone && b.closest('.hx-df')) b.closest('.hx-df').hidden = true;
-      if (!gone && b.closest('.hx-df')) b.closest('.hx-df').hidden = false;
-    });
-    const row = document.querySelector('#hunt-board .hx-rr[data-hx-row="' + id + '"] .hx-x');
-    if (row) row.classList.toggle('gone', gone);
+    document.querySelectorAll('#hunt-board [data-hx-strike="' + id + '"]').forEach(function (b) { b.classList.toggle('busy', gone); b.disabled = !!gone; });
   }
   async function _hxRun() {
     _hx.run = true; _hx.loop = true; _rhBusy = true; _rhHold = true;
@@ -43214,7 +43236,7 @@
     // what was earned past the drop (a rank, a level, a relic) opens two seconds after the last one
     setTimeout(function () {
       if (_hx.queue.length || _hx.loop) return;   // another strike began: it lets go when it is done
-      _hx.run = false; _rhBusy = false; _rhHold = null; _readyHunt.at = 0;
+      _hx.run = false; _rhBusy = false; _rhHold = null; _readyHunt.at = 0; _hx.hold = {};   // a road keeps the boss it just struck until here
       const dirty = _hx.dirty, plain = _hx.plain; _hx.dirty = false; _hx.plain = 0;
       if (dirty) { try { _huntTabHeader(); _applyHabitsView(); _renderHuntBoard(); } catch (e) { _logSwallow('hx:redraw', e); } }
       try { _renderHuntRow(); } catch (_) {}
@@ -43223,36 +43245,42 @@
       try { _readyHuntScan(true); } catch (_) {}
     }, kills && !rm ? 2000 : 0);
   }
-  // The drop: the XP rises off the row (0), the bar and the count run (250), the row keeps what it paid (650).
+  // The drop: the plate takes the hit and the XP rises off it (0), the day's XP counts up (250), the boss is beaten, cut
+  // through, and its road keeps what it paid (650). After the last one the board redraws and each road brings its next forward.
   function _hxDrop(id, pay, souls) {
-    const rm = _rhRM(), k = _hx.kept[id];
+    const rm = _rhRM(), k = _hx.kept[id], board = document.getElementById('hunt-board');
+    if (!board) return;
     const text = pay > 0 ? '+' + pay + ' XP' : '+' + _hxN(souls) + ' souls';
-    const float = function (host) {
-      if (!host || rm) return;
-      const f = document.createElement('span'); f.className = 'hx-fl' + (pay > 0 ? '' : ' souls'); f.textContent = text;
-      host.appendChild(f); setTimeout(function () { try { f.remove(); } catch (_) {} }, 1000);
-    };
-    const row = document.querySelector('#hunt-board .hx-rr[data-hx-row="' + id + '"]');
-    float(row && row.lastElementChild);
-    float(document.querySelector('#hunt-board .hx-det.on[data-hx-for="' + id + '"] [data-hx-dxp]'));
+    const road = board.querySelector('.hl-rd[data-hl-lead="' + id + '"]'), row = board.querySelector('[data-hl-row="' + id + '"]');
+    const hosts = [road && road.querySelector('.hl-hp'), row && row.querySelector('.hl-lp')].filter(Boolean);
+    if (!hosts.length) { const lc = board.querySelector('.hl-lc[data-hl-id="' + id + '"]'); if (lc) hosts.push(lc); }
+    if (!rm) {
+      hosts.forEach(function (h) { const f = document.createElement('span'); f.className = 'hl-f' + (pay > 0 ? '' : ' so'); f.textContent = text; h.appendChild(f); setTimeout(function () { try { f.remove(); } catch (_) {} }, 1000); });
+      board.querySelectorAll('.hl-p[data-hl-p="' + id + '"]').forEach(function (p) {
+        p.classList.add('hit'); p.insertAdjacentHTML('beforeend', '<i class="hl-p-x"></i>');
+        setTimeout(function () { p.classList.remove('hit'); const x = p.querySelector('.hl-p-x'); if (x) x.remove(); }, 400);
+      });
+    }
     try { _hapticTick('MEDIUM'); } catch (_) {}
     try { _hrTone(_HR_N.A1, 0, 0.5, 0.14); } catch (_) {}
     setTimeout(_hxTweenHead, rm ? 0 : 250);
     setTimeout(function () {
-      if (row) {
-        row.lastElementChild.innerHTML = _hxResultHtml(k);
-        const po = row.querySelector('.hx-po'); if (po) { po.className = 'hx-po won'; if (!po.querySelector('.hx-tk')) po.insertAdjacentHTML('beforeend', '<span class="hx-tk pop">' + HX_CHECK + '</span>'); }
-        const x = row.querySelector('.hx-x'); if (x) x.remove();
-      }
-      document.querySelectorAll('#hunt-board .hx-rb[data-hx-id="' + id + '"] .hx-po').forEach(function (po) {
-        po.classList.remove('ready', 'far'); po.classList.add('won');
-        if (!po.querySelector('.hx-tk')) po.insertAdjacentHTML('beforeend', '<span class="hx-tk pop">' + HX_CHECK + '</span>');
+      board.querySelectorAll('.hl-p[data-hl-p="' + id + '"]').forEach(function (p) {
+        p.className = p.className.replace(/\bs-[a-z]+/, 's-won') + ' pop';
+        p.querySelectorAll('.rv,.hl-p-ln').forEach(function (x) { x.remove(); });
+        if (!p.querySelector('.hl-p-cut')) p.insertAdjacentHTML('beforeend', '<i class="hl-p-cut"></i>');
       });
-      document.querySelectorAll('#hunt-board .hx-rb[data-hx-id="' + id + '"] em').forEach(function (em) { em.classList.remove('ready'); });
-      const dd = document.querySelector('#hunt-board .hx-det.on[data-hx-for="' + id + '"] [data-hx-dxp]');
-      if (dd) { dd.textContent = '+' + pay; dd.className = pay ? 'gold' : 'zero'; }
-      const left = document.querySelectorAll('#hunt-board .hx-rr .hx-st:not(.gone)').length, lb = document.querySelector('#hunt-board [data-hx-left]');
-      if (lb) { lb.textContent = String(left); lb.hidden = left < 1; }
+      board.querySelectorAll('[data-hx-strike="' + id + '"]').forEach(function (b) { b.removeAttribute('data-hx-strike'); b.disabled = false; b.classList.remove('busy'); });
+      if (road) {
+        const nm = road.querySelector('.hl-hn'); if (nm) nm.classList.remove('on');
+        const ln = road.querySelector('[data-hl-line]'); if (ln) ln.innerHTML = (pay > 0 ? '<b class="ink">+' + pay + ' XP</b>' : '<b class="ink">+0 XP</b>') + _hlGainHtml(k);
+      }
+      if (row) {
+        const nm = row.querySelector('.hl-nm'); if (nm) nm.classList.remove('on');
+        const x = row.querySelector('.hl-l1 .hl-xp'); if (x) { x.classList.remove('on'); x.textContent = '+' + pay + ' XP'; }
+        const l2 = row.querySelector('.hl-l2'); if (l2) l2.innerHTML = _hlGainHtml(k);
+      }
+      const n = board.querySelector('[data-hl-all-bar] .hl-rn'); if (n) { const left = Math.max(0, (Number(n.textContent) || 0) - 1); n.textContent = String(left); }
     }, rm ? 0 : 650);
   }
 
@@ -43262,7 +43290,8 @@
     if (!list || !list.parentNode) return;
     let hdr = document.getElementById('vows-header');
     if (!hdr) { hdr = document.createElement('div'); hdr.id = 'vows-header'; list.parentNode.insertBefore(hdr, list); }
-    hdr.className = 'vows-header vows-header--hunts hx';
+    hdr.className = 'vows-header vows-header--hunts hl';
+    if (!hdr._hlClick) { hdr._hlClick = true; hdr.addEventListener('click', _hxClick); }   // the co-op strip's folds
     hdr.classList.remove('hidden');
     hdr.innerHTML = _hxHeadHtml();
   }
@@ -43296,7 +43325,7 @@
         if (!res || !res.ok || !Array.isArray(res.instances)) return;
         _huntCoop.list = res.instances.filter(function (x) { return x && x.status === 'active'; });
         try { _renderHuntRow(); } catch (_) {}
-        if (!HABITS_ON) { try { _renderHuntBoard(); } catch (_) {} }   // 4.0 — the Co-op section
+        if (!HABITS_ON) { try { _huntTabHeader(); _renderHuntBoard(); } catch (_) {} }   // 4.0 — the co-op strip (in the head) and the board
       }, function () {});
     } catch (_) {}
   }
@@ -49981,7 +50010,7 @@
       const t = hdr.querySelector('[data-vows-title]'); if (t) t.textContent = ledger ? 'Week ' + _hgWeekNum(today) : todo ? 'Plan the week' : HABITS_ON ? 'Seal your vows' : 'Today';
       hdr.querySelectorAll('[data-vows-seg]').forEach(function (sg) { sg.setAttribute('data-view', _habitsView); });
       hdr.querySelectorAll('[data-vows-view]').forEach(function (b) { b.setAttribute('aria-selected', b.getAttribute('data-vows-view') === _habitsView ? 'true' : 'false'); });
-      hdr.querySelectorAll('.hx-sw').forEach(function (sw) { sw.setAttribute('data-v', ledger ? 'ledger' : 'hunts'); });   // 4.0
+      hdr.querySelectorAll('.hx-sw, .hl-sw').forEach(function (sw) { sw.setAttribute('data-v', ledger ? 'ledger' : 'hunts'); });   // 4.0
     }
     if (!HABITS_ON) { const hb = document.getElementById('hunt-board'); if (hb) hb.classList.toggle('hidden', away); }   // 4.0
     else ['habit-list', 'empty-state', 'fa-program-guide'].forEach(function (id) {
