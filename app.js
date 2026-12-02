@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.0';   // 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.0-w1406';   // 4.0
+  const APP_BUILD_TAG = '4.0.0-w1407';   // 4.0
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -42426,6 +42426,23 @@
       list.map(function (b, i) { return _hbBoss(b.id, b.cfg, p[i], b.text, b.state); }).join('') + '</div></section>';
   }
   // The bosses that take days: name, what it asks, how far along.
+  // 4.0 — a road the hunter's phone never fills is not shown: about half have no sleep tracker, fewer log workouts. Seen in the
+  // last 14 days counts. A boss already beaten or hunted on it keeps it showing.
+  const _HB_FEED = { sleep: 'sleep_hours_daily', workout: 'workout_daily' };
+  function _hbHasData(road) {
+    const map = _HB_FEED[road]; if (!map) return true;
+    try {
+      const m = (loadLeaderboardState() || {})[map] || {}, from = _localDateKey(new Date(Date.now() - 14 * 86400000));
+      return Object.keys(m).some(function (d) { return d >= from && Number(m[d]) > 0; });
+    } catch (_) { return true; }
+  }
+  function _hbNeeds(cfg) {
+    const out = [];
+    if (cfg.sleepHours || cfg.consecutiveNights || cfg.weekSleep) out.push('sleep');
+    if (cfg.workoutMinutes) out.push('workout');
+    return out;
+  }
+  function _hbCanSee(cfg, state) { return state === 'beaten' || state === 'hunting' || state === 'ready' || _hbNeeds(cfg).every(_hbHasData); }
   function _hbLong() {
     const out = [], now = Date.now(), ls = loadLeaderboardState() || {};
     Object.keys(BOSSES).forEach(function (id) {
@@ -42450,7 +42467,8 @@
           pct = n / cfg.consecutiveNights; line = n + ' / ' + cfg.consecutiveNights + ' nights of ' + cfg.sleepHours + 'h';
         }
       } catch (_) {}
-      out.push({ id: id, cfg: cfg, pct: Math.max(0, Math.min(1, pct)), line: line, state: _hbState(id, cfg, pct >= 1) });
+      const state = _hbState(id, cfg, pct >= 1);
+      if (_hbCanSee(cfg, state)) out.push({ id: id, cfg: cfg, pct: Math.max(0, Math.min(1, pct)), line: line, state: state });
     });
     const R = 'EDCBAS';
     return out.sort(function (a, b) { return (a.state === 'beaten') - (b.state === 'beaten') || b.pct - a.pct || R.indexOf(a.cfg.rank) - R.indexOf(b.cfg.rank); });
@@ -42486,6 +42504,7 @@
     HB_ROADS.forEach(function (r) {
       const list = roads[r.key];
       if (!list || !list.length) return;
+      if (!_hbHasData(r.key) && !list.some(function (b) { return b.state !== 'open' && b.state !== 'reached'; })) return;
       list.sort(function (a, b) { return a.goal - b.goal || a.also - b.also; });
       // two bosses at one number (the two workout bosses): the second stands a step past the first
       for (let i = 1; i < list.length; i++) if (list[i].goal <= list[i - 1].goal) list[i].goal = list[i - 1].goal * 1.5;
@@ -42506,6 +42525,7 @@
     _weekBossIds().forEach(function (id) {
       const cfg = BOSSES[id]; if (!isGateUnlocked(cfg.rank)) return;
       const e = { id: id, cfg: cfg, state: _hbState(id, cfg, false) };
+      if (!_hbCanSee(cfg, e.state)) return;
       if (cfg.weekSleep) { e.goal = cfg.weekSleep.nights; e.text = String(e.goal); wNights.push(e); }
       else { e.goal = cfg.weekSteps; e.text = (cfg.weekSteps / 1000) + 'k'; wSteps.push(e); }
     });
@@ -49221,14 +49241,14 @@
     const ringLen = 28.3; const off = (ringLen * (1 - (dow + 1) / 7)).toFixed(1);
     // W995 (handoff 33) — TODAY · TO-DO · LEDGER. The control shows from day one
     // (TO-DO needs no unlock); LEDGER joins it when the ledger unlocks (W785).
-    const locked = !_historyUnlocked();
+    const locked = !_historyUnlocked(), todoOn = HABITS_ON;   // 4.0 — no To-do (one hunter in 75 had ever used it); its items stay saved
     let openN = 0, openOd = false; try { openN = _todoOpenCount(); openOd = openN > 0 && _todoHasOverdue(); } catch (_) {}
-    return '<div class="seg vows-seg' + (locked ? ' vows-seg--noledger' : '') + '" style="--seg-n:' + (locked ? 2 : 3) + '" data-vows-seg data-view="' + _habitsView + '" role="tablist" aria-label="Today, To-do or the Ledger">' +
+    return '<div class="seg vows-seg' + (locked ? ' vows-seg--noledger' : '') + '" style="--seg-n:' + (1 + (todoOn ? 1 : 0) + (locked ? 0 : 1)) + '" data-vows-seg data-view="' + _habitsView + '" role="tablist" aria-label="Today, To-do or the Ledger">' +
       '<button type="button" class="seg-btn vows-sg" role="tab" data-vows-view="today" aria-selected="' + (_habitsView === 'today' ? 'true' : 'false') + '">' + (HABITS_ON ? 'TODAY' : 'HUNTS') + '</button>' +
-      '<button type="button" class="seg-btn vows-sg" role="tab" data-vows-view="todo" aria-selected="' + (_habitsView === 'todo' ? 'true' : 'false') + '">TO-DO<span class="vows-sg-n' + (openN ? '' : ' hidden') + (openOd ? ' vows-sg-n--od' : '') + '" data-todo-n>' + openN + '</span></button>' +
+      (todoOn ? '<button type="button" class="seg-btn vows-sg" role="tab" data-vows-view="todo" aria-selected="' + (_habitsView === 'todo' ? 'true' : 'false') + '">TO-DO<span class="vows-sg-n' + (openN ? '' : ' hidden') + (openOd ? ' vows-sg-n--od' : '') + '" data-todo-n>' + openN + '</span></button>' : '') +
       (locked ? '' :
       '<button type="button" class="seg-btn vows-sg" role="tab" data-vows-view="ledger" aria-selected="' + (_habitsView === 'ledger' ? 'true' : 'false') + '">LEDGER ' +
-        '<span class="vows-sg-wk"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="4.5" stroke="currentColor" stroke-opacity=".25" stroke-width="2" fill="none"/><circle cx="6" cy="6" r="4.5" stroke="currentColor" stroke-width="2" fill="none" stroke-dasharray="' + ringLen + '" stroke-dashoffset="' + off + '" stroke-linecap="round"/></svg>WK ' + _hgWeekNum(today) + '</span>' +
+        (HABITS_ON ? '<span class="vows-sg-wk"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="4.5" stroke="currentColor" stroke-opacity=".25" stroke-width="2" fill="none"/><circle cx="6" cy="6" r="4.5" stroke="currentColor" stroke-width="2" fill="none" stroke-dasharray="' + ringLen + '" stroke-dashoffset="' + off + '" stroke-linecap="round"/></svg>WK ' + _hgWeekNum(today) + '</span>' : '') +
       '</button>') +
     '</div>';
   }
@@ -49270,7 +49290,7 @@
     if (footer && typeof currentTab !== 'undefined' && currentTab === 'habits') footer.style.display = ledger ? 'none' : '';
   }
   function _setHabitsView(view) {
-    view = view === 'ledger' ? 'ledger' : view === 'todo' ? 'todo' : 'today';   // W995 — the third pill
+    view = view === 'ledger' ? 'ledger' : (view === 'todo' && HABITS_ON) ? 'todo' : 'today';   // W995 — the third pill (4.0: none)
     if (view === 'ledger' && !_historyUnlocked()) { try { showHabitToast('Your ledger opens after ' + HISTORY_UNLOCK_DAYS + ' active days.'); } catch (_) {} return; }
     const changed = view !== _habitsView;
     _habitsView = view;

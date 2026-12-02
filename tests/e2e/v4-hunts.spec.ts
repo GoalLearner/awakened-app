@@ -338,8 +338,8 @@ test.describe('the Hunts tab', () => {
     await expect(b.locator('[data-hb-boss="the_footsore_herald"]')).toHaveCount(1);
     expect(await b.locator('.hb-boss, .hb-row').count()).toBe(5);
   });
-  test('an S hunter sees all thirty-five', async ({ page }) => {
-    await boot(page, { ...NOBONUS, hb_points: '13000', hb_leaderboard: LB(1200) });
+  test('an S hunter with a watch sees all thirty-five', async ({ page }) => {
+    await boot(page, { ...NOBONUS, hb_points: '13000', hb_leaderboard: LB(1200).replace('"workout_daily":{}', '"workout_daily":{"' + key(1) + '":20}') });
     await page.locator('#tab-habits').dispatchEvent('click');
     await expect(page.locator('#hunt-board [data-hb-boss]')).toHaveCount(35);
     await expect(page.locator('#hunt-board .hb-row')).toHaveCount(9);
@@ -370,13 +370,25 @@ test.describe('the Hunts tab', () => {
       await page.evaluate(() => sessionStorage.clear());
     }
   });
-  test('the views: Hunts, To-do, Ledger, and no habit button anywhere', async ({ page }) => {
+  test('no sleep tracker, no Sleep road; a watch that records sleep brings it back', async ({ page }) => {
+    const lb = (sleep: boolean) => { const steps: Record<string, number> = {}, sl: Record<string, number> = {}; for (let i = 0; i < 10; i++) { steps[key(i)] = 3000; if (sleep) sl[key(i + 1)] = 7; } return JSON.stringify({ steps_daily: steps, sleep_hours_daily: sl }); };
+    await boot(page, { ...NOBONUS, hb_points: '700', hb_leaderboard: lb(false) });
+    await page.locator('#tab-habits').dispatchEvent('click');
+    await expect(page.locator('#hunt-board')).toContainText('Steps');
+    await expect(page.locator('#hunt-board')).not.toContainText('Sleep');
+    await expect(page.locator('#hunt-board')).not.toContainText('Workout');
+    await expect(page.locator('#hunt-board')).not.toContainText('Nights of 7h');
+    await page.evaluate((v) => { localStorage.setItem('hb_leaderboard', v); }, lb(true));
+    await page.reload(); await page.waitForFunction(() => !!(window as any).__v4); await page.locator('#tab-habits').dispatchEvent('click');
+    await expect(page.locator('#hunt-board')).toContainText('Sleep');
+  });
+  test('the views: Hunts and Ledger, no To-do, and no habit button anywhere', async ({ page }) => {
     await boot(page, { ...NOBONUS, hb_leaderboard: LB(4200), hb_win_days: JSON.stringify({ [key(0)]: 2, [key(1)]: 1, [key(2)]: 1 }) });
     await page.locator('#tab-habits').dispatchEvent('click');
     await expect(page.locator('#main-footer')).toBeHidden();
     await expect(page.locator('.hb-streak')).toHaveText('3 day streak');
-    await page.locator('[data-vows-view="todo"]').dispatchEvent('click');
-    await expect(page.locator('#hunt-board')).toBeHidden();
+    await expect(page.locator('[data-vows-view="todo"]')).toHaveCount(0);
+    await expect(page.locator('.vows-sg-wk')).toHaveCount(0);
     await page.locator('[data-vows-view="ledger"]').dispatchEvent('click');
     await expect(page.locator('.lg-row').first()).toContainText('Hunts won');
     for (const i of [1, 2, 3]) { await page.locator('.hg-view-tab').nth(i).dispatchEvent('click'); await page.waitForTimeout(150); }
