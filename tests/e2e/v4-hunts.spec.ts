@@ -81,10 +81,11 @@ test.describe('a win pays', () => {
     let solo = 0; for (let i = 0; i < 6; i++) solo += await win(page, 'daily', 'x' + i, 'C');
     expect(solo).toBe(50);                                                    // 20 + 30 + 50 = 100
     expect(await win(page, 'weekly', 'w', 'C')).toBe(90);                     // outside it
+    expect(await win(page, 'multi', 'the_patient_flame', 'C')).toBe(30);      // a boss of two days: outside it too
     expect(await win(page, 'daily', 'late', 'C', key(2))).toBe(30);           // won two days ago, claimed now
     expect(await co('the_coursing_dread', 1, key(1))).toBe(30);
-    expect(await pts(page)).toBe(1000 + 100 + 90 + 60);
-    expect((await ls(page, 'hb_win_days'))[key(0)]).toBe(41);
+    expect(await pts(page)).toBe(1000 + 100 + 90 + 30 + 60);
+    expect((await ls(page, 'hb_win_days'))[key(0)]).toBe(42);
     await page.locator('#tab-habits').dispatchEvent('click');
     await expect(page.locator('.hb-xp')).toHaveText('100 / 100 XP');
   });

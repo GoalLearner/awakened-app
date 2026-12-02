@@ -31146,7 +31146,7 @@
         // the toast message can include the actual amount awarded.
         // W465 — reward once per (boss, night), independent of boss-state churn.
         const _firstKill = _claimBossKillReward(id, nightDate);
-        if (_firstKill) payWin(cfg.cadence === 'weekly' ? 'weekly' : 'daily', id, cfg.rank, nightDate);   // 4.0
+        if (_firstKill) payWin(_winKind(cfg), id, cfg.rank, nightDate);   // 4.0
         const reward = _firstKill ? killRewardSouls(cfg.rank) : 0;
         if (reward > 0) earnSouls(reward, 'kill_' + id);
         // v3 Phase 1z.277D — WLT Merchant bonus on kill reward.
@@ -31280,7 +31280,7 @@
         setBossState(id, state);
         // W465 — reward once per (boss, day), independent of boss-state churn.
         const _firstKill = _claimBossKillReward(id, dayDate);
-        if (_firstKill) payWin(cfg.cadence === 'weekly' ? 'weekly' : 'daily', id, cfg.rank, dayDate);   // 4.0
+        if (_firstKill) payWin(_winKind(cfg), id, cfg.rank, dayDate);   // 4.0
         const reward = _firstKill ? killRewardSouls(cfg.rank) : 0;
         if (reward > 0) earnSouls(reward, 'kill_' + id);
         // v3 Phase 1z.277D — WLT Merchant bonus (per-day boss path).
@@ -31439,7 +31439,7 @@
     state.last_defeated_at = new Date().toISOString();
     state.last_hunt_outcome = 'defeated';
     setBossState(id, state);
-    payWin(cfg.cadence === 'weekly' ? 'weekly' : 'daily', id, cfg.rank, _isWeekBoss(cfg) ? '' : dayDate);   // 4.0 (a week boss's dayDate is its week: its win is today's)
+    payWin(_winKind(cfg), id, cfg.rank, _isWeekBoss(cfg) ? '' : dayDate);   // 4.0 (a week boss's dayDate is its week: its win is today's)
     const reward = killRewardSouls(cfg.rank);
     if (reward > 0) earnSouls(reward, 'kill_' + id);
     // v3 Phase 1z.277D — WLT Merchant bonus (single-shot kill path).
@@ -39053,6 +39053,13 @@
   }
   function _winCredit(kind, id, raw, day) { const L = _winLedger(), xp = _winCreditIn(L, kind, id, raw, day); _winLedgerSave(L); return xp; }
   function _winXpToday() { const e = _winLedger()[getDeviceLocalDate()]; return Math.min(AwakenedEconomy.WIN_XP_DAY_CAP, Math.max(0, Number(e && e.raw) || 0)); }
+  // A solo boss's kind of win: a week's, one that takes two or three days (outside the day's limit: days of work never land on a
+  // full day for nothing), or a day's.
+  function _winKind(cfg) {
+    if (!cfg) return 'daily';
+    if (cfg.cadence === 'weekly') return 'weekly';
+    return ((Number(cfg.streakTarget) || 1) > 1 || cfg.consecutiveDays || cfg.consecutiveNights) ? 'multi' : 'daily';
+  }
   let _winPaid = null;   // the last win paid, for the results screen: { id, xp, style, at }
   function payWin(kind, id, rank, day, share) {   // share: a co-op win's, 0 to 1 (nothing else has one)
     if (HABITS_ON) return 0;
@@ -39116,7 +39123,7 @@
         const cfg = BOSSES[m[1]];
         if (!cfg || cfg.coopOnly) continue;
         const week = _isWeekBoss(cfg);   // a week boss's day is its week's first
-        out.push({ id: m[1], rank: cfg.rank, kind: cfg.cadence === 'weekly' ? 'weekly' : 'daily', day: m[2], winDay: week ? '' : m[2] });
+        out.push({ id: m[1], rank: cfg.rank, kind: _winKind(cfg), day: m[2], winDay: week ? '' : m[2] });
       }
     } catch (_) {}
     try {
@@ -51030,7 +51037,7 @@
       body: 'Every boss asks for something real: steps, flights, calories, a workout, a night of sleep. Reach its number and it is beaten. Some take a day, some two or three, some a whole week.',
       tip:  'Your Hunts tab shows how far you are from each one.' },
     { id: 'rank', glyph: 'rank', title: 'RANK · XP',
-      body: 'A win pays experience by the boss’s rank: 20 at E, 25 at D, 30 at C, 45 at B, 60 at A, 75 at S. A boss below your rank pays less: half one rank down, a quarter two down, a tenth after that. Weekly bosses pay three times. In co-op you are paid your share: half the steps, half the XP. The Grinning God is worth 1,800, split by what each hunter did. Solo and co-op wins pay up to 100 a day, and a co-op boss pays once a day, for your best kill of it. Weeklies, the Worldgate and the Grinning God pay on top of that; the Grinning God once a month. Each rank is cut into three divisions, and opens the next gate.',
+      body: 'A win pays experience by the boss’s rank: 20 at E, 25 at D, 30 at C, 45 at B, 60 at A, 75 at S. A boss below your rank pays less: half one rank down, a quarter two down, a tenth after that. Weekly bosses pay three times. In co-op you are paid your share: half the steps, half the XP. The Grinning God is worth 1,800, split by what each hunter did. Solo and co-op wins pay up to 100 a day, and a co-op boss pays once a day, for your best kill of it. Weekly bosses, bosses that take two or three days, the Worldgate and the Grinning God pay on top of that; the Grinning God once a month. Each rank is cut into three divisions, and opens the next gate.',
       tip:  'Hunt at your own rank.' },
     { id: 'compound', glyph: 'stats', title: 'TRAINING',
       body: 'You choose what a win trains: Strength, Defense, Speed, or all three evenly. Half of its XP goes there. At level 5 a stat awakens your class, and level 20 is the top. Your souls bonus grows with every win, whatever you train.',
