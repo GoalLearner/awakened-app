@@ -386,9 +386,13 @@ function bankedFlights(row: CoopBossRow): number { return Math.max(0, Number(row
 // hunt falls only when the others bring the rest (a duo: at least 40% from the partner). Each stream is capped against its
 // own goal. What swapped-out raiders left (banked) counts as it was. The four half-each bosses keep their own 50% rule.
 export const COOP_PART_CAP = 0.6;
+// The cap counts for hunts created from the deploy on (created_at is D1's UTC 'YYYY-MM-DD HH:MM:SS'); a hunt already running
+// keeps the rule it began with.
+export const COOP_CAP_FROM = '2026-12-02 12:30:00';
 export function partCap(goal: number): number { return Math.ceil(Math.max(0, Number(goal) || 0) * COOP_PART_CAP); }
+export function capOn(row: CoopBossRow): boolean { return !isHalfEach(row.boss_id) && String(row.created_at || '') >= COOP_CAP_FROM; }
 function capped(row: CoopBossRow, m: Map<string, number>, goal: number): number {
-  const cap = goal > 0 ? partCap(goal) : Infinity;
+  const cap = goal > 0 && capOn(row) ? partCap(goal) : Infinity;
   return participantIds(row).reduce((sum, uid) => sum + Math.min(m.get(uid) || 0, cap), 0);
 }
 /** The goal each stream is measured against (a flights boss carries its flights goal in goal_steps). */
@@ -566,8 +570,8 @@ function serializeCoop(
       };
     }),
     // 2026-12-02 — the bar counts each hunter up to the cap (part_cap); a hunter's own number above stays what they walked.
-    combined_steps: participantIds(row).reduce((s, uid) => s + Math.min(cPrimary(uid), isHalfEach(row.boss_id) ? Infinity : partCap(Number(row.goal_steps) || 0)), 0) + (metric === 'flights' ? bankedFlights(row) : bankedSteps(row)),
-    ...(isHalfEach(row.boss_id) ? {} : { part_cap: partCap(Number(row.goal_steps) || 0) }),
+    combined_steps: participantIds(row).reduce((s, uid) => s + Math.min(cPrimary(uid), capOn(row) ? partCap(Number(row.goal_steps) || 0) : Infinity), 0) + (metric === 'flights' ? bankedFlights(row) : bankedSteps(row)),
+    ...(capOn(row) ? { part_cap: partCap(Number(row.goal_steps) || 0) } : {}),
     // W1248 — what hunters swapped out for stand-ins left with the team (already inside the combined totals).
     ...(bankedSteps(row) || bankedFlights(row) ? { banked_steps: bankedSteps(row), banked_flights: bankedFlights(row) } : {}),
     // W447 — dual-metric bosses also surface the SECOND (flights) stream + goal so the

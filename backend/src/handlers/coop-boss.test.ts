@@ -34,6 +34,7 @@ import {
   emptyProgress,
   HALF_EACH_MIN_W,
   COOP_PART_CAP,
+  COOP_CAP_FROM,
   partCap,
   type CoopBossRow,
 } from './coop-boss';
@@ -1064,6 +1065,7 @@ describe('the 60% cap: a hunt falls only when the others bring the rest', () => 
     ...PENDING_ROW, id: 'inst-c', boss_id: boss, boss_rank: COOP_BOSS_CFG[boss].rank, goal_steps: COOP_BOSS_CFG[boss].goalSteps,
     reward_souls: COOP_BOSS_CFG[boss].rewardSouls, status: 'active', partner_joined_at: '2026-12-02 08:00:00',
     starts_at: new Date(Date.now() - 3600_000).toISOString(), ends_at: new Date(Date.now() + 3600_000).toISOString(),
+    created_at: '2026-12-03 08:00:00',
     participants: [{ user_id: 'u2', joined_at: 'x' }],
   }) as unknown as CoopBossRow;
   const prog = (stream: 'steps' | 'flights', a: number, b: number) => { const p = emptyProgress(); p[stream].set('u1', a); p[stream].set('u2', b); return p; };
@@ -1087,6 +1089,12 @@ describe('the 60% cap: a hunt falls only when the others bring the rest', () => 
     expect(isGoalMet(r)(prog('flights', 8, 4))).toBe(true);
     expect(isGoalMet(r)(prog('flights', 12, 3))).toBe(false);
     expect(isGoalMet(r)(prog('steps', 99999, 99999))).toBe(false);
+  });
+  it('a hunt created before the cap keeps the rule it began with: a carry still wins it', () => {
+    expect(COOP_CAP_FROM).toBe('2026-12-02 12:30:00');
+    const r = { ...row('the_twin_maw'), created_at: '2026-12-02 12:29:59' } as unknown as CoopBossRow;
+    expect(isGoalMet(r)(prog('steps', 4000, 0))).toBe(true);
+    expect(isGoalMet({ ...r, created_at: '2026-12-02 12:30:00' } as unknown as CoopBossRow)(prog('steps', 4000, 0))).toBe(false);
   });
   it('the half-each bosses keep their own rule (50% each)', () => {
     const r = row('the_yoked_wanderers');
@@ -1148,7 +1156,7 @@ describe('W1339 — half-each duos: each hunter finishes their own half', () => 
   });
 
   it('every other boss counts the pair together, each part up to 60% (2026-12-02: a carry no longer wins the Twin Maw)', () => {
-    const r = asRow({ ...row('the_twin_maw'), goal_steps: 4000 });
+    const r = asRow({ ...row('the_twin_maw'), goal_steps: 4000, created_at: '2026-12-03 08:00:00' });
     expect(isGoalMet(r)(prog('steps', 3500, 500))).toBe(false);   // 2,400 + 500
     expect(isGoalMet(r)(prog('steps', 2400, 1600))).toBe(true);
   });
