@@ -5827,8 +5827,9 @@ test.describe('AQ · The Wolf\u2019s trail (W952)', () => {
     // Explained once, in the lightest surface there is.
     expect(after.told).toBe('1');
     await expect(page.locator('.habit-toast', { hasText: 'free every day' })).toBeVisible({ timeout: 5_000 });
-    // And it stands on the Hunts tab's Steps road like any other hunt (4.0: the board, not the hunt row).
-    await expect(page.locator('#hunt-board .hx-rb[data-hx-id="the_steel_wolf"]')).toHaveCount(1);
+    // And it stands on the Hunts tab's Steps road like any other hunt (4.0 B: it leads the road, or sits on its lineup).
+    const road = page.locator('#hunt-board .hl-rd[data-hl-road="steps"]');
+    await expect(page.locator('#hunt-board .hl-rd[data-hl-road="steps"][data-hl-lead="the_steel_wolf"]').or(road.locator('.hl-lc[data-hl-id="the_steel_wolf"]')).first()).toBeAttached();
   });
 
   test('a day that closes unclear is not a failure: no HUNT FAILED, tomorrow\u2019s hunt opens on its own', async ({ page }) => {
@@ -5902,7 +5903,7 @@ test.describe('AQ · The Wolf\u2019s trail (W952)', () => {
     await page.waitForTimeout(4500);
     expect(await engagedWolf(page)).toBe(false);
     expect(await page.evaluate(() => (window as any).__wolfTrail().active)).toBe(false);
-    await expect(page.locator('#hunt-row')).toHaveCount(0);   // 4.0 — no idle line above a board of every hunt
+    await expect(page.locator('#hunt-row .hunt-row-idle-text')).toHaveText('No hunt running · Auto Hunts');   // 4.0 — the row stays, idle (owner 2026-12-02: Auto Hunts one tap away)
   });
 });
 

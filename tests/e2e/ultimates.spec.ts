@@ -118,8 +118,9 @@ test.describe('W1168/W1169 — earned ultimates', () => {
   test('an earned ultimate that misses plays its own ending, not the plain whiff', async ({ page }) => {
     await boot(page, 37, Object.assign({}, EARNED, { hb_ult_choice: 'hellfire' }));
     await intoFight(page, 37);
-    // force the miss: a perfect dodge on the foe for this turn (the Hellfire blow has no pierce)
-    await page.evaluate(() => { const s = (window as any).Arena._live.sess(); s._surge = 1; s.bS.mods.push({ k: 'dodge', kind: 'evade', mag: 0.5, dur: 2 }); s.rng = () => 0.001; (window as any).Arena._live.paint(); });
+    // force the miss: a perfect dodge on the foe for this turn (the Hellfire blow has no pierce). The hunter moves first
+    // (2026-12-02: the tower retune made the floor-37 foe quicker, and its turn played before the ultimate's ending).
+    await page.evaluate(() => { const s = (window as any).Arena._live.sess(); s._surge = 1; s.m.bot.edge = 0; s.bS.mods.push({ k: 'dodge', kind: 'evade', mag: 0.5, dur: 2 }); s.rng = () => 0.001; (window as any).Arena._live.paint(); });
     await page.locator('#pkb-surge').click();
     await expect(page.locator('#arena-body .pkb2-cutin')).toBeVisible();
     await expect(page.locator('#arena-body .pkb2-cutin')).toHaveCount(0, { timeout: 4000 });
