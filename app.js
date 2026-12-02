@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.0';   // 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.0-w1414';   // 4.0
+  const APP_BUILD_TAG = '4.0.0-w1415';   // 4.0
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -42536,6 +42536,13 @@
         halfLine = 'Your half ' + _huntFmt(mineRow.part) + ' / ' + _huntFmt(hp.share) + ' ' + (flights ? 'flights' : 'steps') + (theirsDone ? ' · theirs done' : '');
       }
     } catch (_) {}
+    // 2026-12-02 — the 60% cap: once my part is done, the line says so and what is left for the others
+    try {
+      if (halfLine == null && !both && _coopCapped(inst)) {
+        const mine = Number(_coopBattlePrimary(inst, _coopBattleRoster(inst)[0].raw)) || 0;
+        if (mine >= Number(inst.part_cap) && goal > cur) halfLine = 'Your part is done · ' + _huntFmt(goal - cur) + ' ' + (flights ? 'flights' : 'steps') + ' to go';
+      }
+    } catch (_) {}
     return {
       key: 'coop:' + (inst.id || inst.boss_id),
       name: them || cfg.name || inst.boss_name || 'Co-op hunt',
@@ -42816,7 +42823,6 @@
   // The strike is the one the tab already had (_hxStrike/_hxRun → _rhStrikeOne): fees, Apple Health, the kill, the drop.
   // ═════════════════════════════════════════════════════════════════════════════════════
   const HL_CK = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.4 6.3l2.4 2.4 4.8-5.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  const HL_CHEV = '<svg class="hl-cv" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.8 4.6 6 7.8l3.2-3.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   // How close lights a boss's frame: what a short walk covers.
   const HL_NEAR = { steps: 1200, flights: 2, kcal: 60, sleep: 0.5, workout: 10, weeksteps: 1200, nights: 1 };
   function _hlNarrow() { try { return (document.documentElement.clientWidth || 390) < 360; } catch (_) { return false; } }
@@ -42850,10 +42856,10 @@
   }
 
   // ── The head: the co-op panel, the day, Hunts | Ledger ──
+  // The co-op hunts: 3.0's hunt row on top of the tab, its "Your hunts" list one tap away (_renderHuntRow; owner 2026-12-02).
   function _hxHeadHtml() {
     const s = dayStreak(), d = _hxDay(), cap = AwakenedEconomy.WIN_XP_DAY_CAP;
-    return _hlStripHtml() +
-      '<div class="hl-td"><div class="hl-t1">' +
+    return '<div class="hl-td"><div class="hl-t1">' +
         '<span class="hl-xpv"><b data-hx-xp="' + d.xp + '">' + d.xp + '</b><span>/ ' + cap + ' XP today</span>' +
           '<em data-hx-top="' + d.top + '"' + (d.top >= 1 ? '' : ' hidden') + '>+' + d.top + ' on top</em></span>' +
         (s.count > 0 ? '<span class="hl-sk"><b>' + _hxN(s.count) + '</b> day streak</span>' : '') +
@@ -42884,60 +42890,6 @@
       if (k < 1) _hx.tween = requestAnimationFrame(step);
     };
     _hx.tween = requestAnimationFrame(step);
-  }
-
-  // ── The co-op panel: titled with the boss of the hunt that ends first; everyone's part; +N opens the rest ──
-  function _hlCoops() {
-    const list = (_huntCoop.list || []).filter(function (x) { return x && x.boss_id; });
-    const L = _winLedger()[getDeviceLocalDate()] || {}, day = _hxDay();
-    return list.map(function (inst) {
-      try {
-        const it = _huntCoopItem(inst), cfg = (typeof COOP_BOSSES !== 'undefined' && COOP_BOSSES[inst.boss_id]) || {};
-        const roster = _coopBattleRoster(inst), unit = _coopUnit(inst) === 'flights' ? 'flights' : 'steps';
-        const team = roster.map(function (h, i) { return { n: i === 0 ? 'You' : String(h.alias || 'Partner'), v: Math.max(0, Number(_coopBattlePrimary(inst, h.raw)) || 0) }; });
-        const goal = Number(unit === 'flights' ? (inst.goal_flights || inst.goal_steps) : inst.goal_steps) || cfg.coopGoalSteps || Math.max(1, team.reduce(function (a, t) { return a + t.v; }, 0));
-        const cap = _coopPartCapOf(inst) || Infinity;   // 2026-12-02 — the 60% cap (half-each: the half)
-        const tot = team.reduce(function (a, t) { return a + Math.min(t.v, cap); }, 0);
-        const multi = _coopMultiDay(inst);   // a hunt longer than a day pays on top of the 100
-        const raw = AwakenedEconomy.shareXp(AwakenedEconomy.winXp(String(inst.boss_rank || cfg.rank || 'E'), _hxMyRank(), multi ? 'multi' : 'coop'), inst.boss_id === AwakenedEconomy.RAID_BOSS ? _coopMyShare(inst) : _coopXpShare(inst));   // the raid pays by what each did
-        const xp = multi ? raw : AwakenedEconomy.cappedWinXp(Math.max(0, raw - (Number((L.co || {})[inst.boss_id]) || 0)), day.xp);
-        return { inst: inst, id: inst.boss_id, name: String(cfg.name || inst.boss_name || 'Co-op hunt'), rank: String(inst.boss_rank || cfg.rank || ''), unit: unit, team: team, tot: tot, goal: goal, cap: cap, xp: xp, remain: Number(it.remainMs) || 0 };
-      } catch (e) { _logSwallow('hl:coop', e); return null; }
-    }).filter(Boolean);
-  }
-  function _hlTeamBar(c) {
-    return '<span class="hl-tb">' + c.team.map(function (t, i) { return t.v > 0 ? '<i class="' + (i ? 'pt' : 'me') + '" style="width:' + Math.min(100, Math.min(t.v, c.cap) / c.goal * 100).toFixed(2) + '%"></i>' : ''; }).join('') + '</span>';
-  }
-  function _hlShares(c, all, pct) {
-    const t = all ? c.team : c.team.slice(0, 3), more = c.team.length - t.length;
-    return '<span class="hl-sh">' + t.map(function (m, i) {
-      const mv = Math.min(m.v, c.cap);   // 2026-12-02 — a part counts up to the cap; a hunter at it is done (the tick)
-      return '<span><s class="' + (i ? 'pt' : 'me') + '"></s>' + esc(m.n) + ' <b>' + _hxN(m.v) + '</b>' + (m.v >= c.cap ? '<i class="hl-dn">' + HL_CK + '</i>' : '') + (pct ? '<em>' + (c.tot ? Math.round(mv / c.tot * 100) : 0) + '%</em>' : '') + '</span>';
-    }).join('') + (more > 0 ? '<span>+' + more + '</span>' : '') + '</span>';
-  }
-  function _hlStripHtml() {
-    const cs = _hlCoops();
-    if (!cs.length) return '';
-    const end = function (c) { return c.remain > 0 ? c.remain : 9e15; };
-    const f = cs.reduce(function (a, c) { return end(c) < end(a) ? c : a; }, cs[0]);
-    const rest = cs.filter(function (c) { return c !== f; }).sort(function (a, b) { return end(a) - end(b); });
-    const names = f.team.slice(1).map(function (t) { return t.n; }).join(' & ') || 'Your party';
-    const inner = '<div class="hl-cot' + (rest.length ? '' : ' solo') + '">' +
-        '<button type="button" class="hl-cm" data-hl-feat aria-expanded="' + !!_hx.feat + '">' + _hlP(f.id, _hlNarrow() ? 48 : 56, 'prog', { rank: f.rank }) +
-          '<span class="hl-cx"><span class="hl-c1"><b>' + esc(names) + '</b>' + _hlClock(f.remain) + '</span>' + _hlTeamBar(f) +
-            (f.team[0].v >= f.cap && f.tot < f.goal ? '<span class="hl-c3">Your part is done · <b>' + _hxN(f.goal - f.tot) + '</b> to go</span>'   // the 60% cap
-              : '<span class="hl-c3"><b>' + _hxN(f.tot) + '</b> / ' + _hxN(f.goal) + ' ' + f.unit + ' together</span>') + '</span></button>' +
-        (rest.length ? '<button type="button" class="hl-more" data-hl-coop aria-expanded="' + !!_hx.coop + '" aria-label="' + rest.length + ' more co-op hunts"><b>+' + rest.length + '</b>' + HL_CHEV + '</button>' : '') +
-      '</div>' +
-      _hlFold(!!_hx.feat, '<div class="hl-cf">' + _hlShares(f, true, true) + (f.xp > 0 ? '<span class="hl-xp">+' + f.xp + ' XP</span>' : '') + '</div>', 'feat') +
-      (rest.length ? _hlFold(!!_hx.coop, '<div class="hl-cl">' + rest.map(_hlCoopRow).join('') + '</div>', 'coop') : '');
-    return '<div class="hl-top" data-hl-strip>' + _hlPanel(f.name, 'hl-co', inner) + '</div>';
-  }
-  function _hlCoopRow(c) {
-    return '<div class="hl-cr">' + _hlP(c.id, 44, 'prog', { rank: c.rank }) + '<div class="hl-crx">' +
-      '<div class="hl-r1">' + _hlNm(c.name) + (c.xp > 0 ? '<span class="hl-xp">+' + c.xp + ' XP</span>' : '') + '</div>' +
-      '<div class="hl-r2">' + _hlTeamBar(c) + '<span class="hl-ct"><b>' + _hxN(c.tot) + '</b> / ' + _hxN(c.goal) + '</span></div>' +
-      '<div class="hl-r3">' + _hlShares(c, false, false) + _hlClock(c.remain) + '</div></div></div>';
   }
 
   // ── Roads ──
@@ -43142,7 +43094,7 @@
     if (document.querySelector('#hunt-board [data-hx-end], #vows-header [data-hx-end]') && !_hx.tick) _hx.tick = setInterval(_hxClocks, 1000);
   }
   function _hxClick(e) {
-    const t = e.target && e.target.closest ? e.target.closest('[data-hx-strike],[data-hx-all],[data-hl-focus],[data-hl-long],[data-hl-feat],[data-hl-coop],[data-hb-health]') : null;
+    const t = e.target && e.target.closest ? e.target.closest('[data-hx-strike],[data-hx-all],[data-hl-focus],[data-hl-long],[data-hb-health]') : null;
     if (!t) return;
     if (t.hasAttribute('data-hb-health')) { try { requestHealthFromBoard(); } catch (_) {} return; }
     if (t.hasAttribute('data-hx-strike')) {
@@ -43155,8 +43107,6 @@
     }
     if (t.hasAttribute('data-hx-all')) { _hxStrike(null, true); return; }
     try { _hapticTick('LIGHT'); } catch (_) {}
-    if (t.hasAttribute('data-hl-feat')) { _hx.feat = !_hx.feat; _hlFoldSet('feat', _hx.feat, t); return; }
-    if (t.hasAttribute('data-hl-coop')) { _hx.coop = !_hx.coop; _hlFoldSet('coop', _hx.coop, t); t.classList.toggle('on', _hx.coop); return; }
     if (t.hasAttribute('data-hl-long')) {
       const id = t.getAttribute('data-hl-long'), was = _hx.open && _hx.open.k === 'long' ? _hx.open.id : null;
       if (was && was !== id) { const pb = document.querySelector('#hunt-board [data-hl-long="' + was + '"]'); _hlFoldSet('long:' + was, false, pb); }
@@ -43296,7 +43246,6 @@
     let hdr = document.getElementById('vows-header');
     if (!hdr) { hdr = document.createElement('div'); hdr.id = 'vows-header'; list.parentNode.insertBefore(hdr, list); }
     hdr.className = 'vows-header vows-header--hunts hl';
-    if (!hdr._hlClick) { hdr._hlClick = true; hdr.addEventListener('click', _hxClick); }   // the co-op strip's folds
     hdr.classList.remove('hidden');
     hdr.innerHTML = _hxHeadHtml();
   }
@@ -43412,10 +43361,7 @@
 
     _huntRowSyncCoop();
     const items = _huntRowItems();
-    if (!HABITS_ON) {   // 4.0 — the Hunts tab draws what is ready, running and co-op itself: the row stays only for a kill not yet seen
-      if (_hx.run || !(items.length && items[0].defeated)) { kill(); return; }   // a strike playing on the tab is its own result
-      items.length = 1;
-    }
+    if (!HABITS_ON && _hx.run) { kill(); return; }   // 4.0 — a strike playing on the Hunts tab is its own result
     // W954 — DAY ONE. The tease this replaced had nothing to say to a hunter
     // who had not started anything, so it stayed away until the First Mark and
     // the hunt row inherited that silence. The Wolf's trail changed the facts:
@@ -43438,7 +43384,7 @@
     // W1034 — a hunt the day has already won leads the row (a kill waiting to be claimed
     // still comes first), and shows even where the idle line was dismissed.
     let _ready = null;
-    try { if (!(items.length && items[0].defeated)) _ready = _rhLead(); } catch (_) {}
+    try { if (HABITS_ON && !(items.length && items[0].defeated)) _ready = _rhLead(); } catch (_) {}   // 4.0: the Hunts tab strikes
     if (!items.length && !_ready && !HABITS_ON) { kill(); return; }   // 4.0
     if (!items.length && !_ready) {
       try { if (!_huntRowIdleHidden) _huntRowIdleHidden = localStorage.getItem(HUNT_ROW_IDLE_KEY) === '1'; } catch (_) {}

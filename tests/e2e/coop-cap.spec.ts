@@ -95,15 +95,20 @@ async function boot(page: Page, instances: Record<string, unknown>[], rankXp = 0
 
 
 test.describe('the 60% cap', () => {
-  test('on the Hunts tab: my part is done at 60%, the bar stops there, and it says what is left', async ({ page }) => {
+  test('on the Hunts tab: the hunt row says my part is done at 60%, and what is left; the list says it too', async ({ page }) => {
     await boot(page, [inst({ id: 'c1', boss: 'the_twin_maw', rank: 'E', goal: 4000, mine: 4000, theirs: 500 })]);
     await page.locator('#tab-habits').dispatchEvent('click');
-    const strip = page.locator('[data-hl-strip]');
-    await expect(strip.locator('.hl-c3')).toHaveText('Your part is done · 1,100 to go', { timeout: 10_000 });   // 2,400 of mine + 500 of 4,000
-    expect(await strip.locator('.hl-cm .hl-tb i.me').evaluate((e) => (e as HTMLElement).style.width)).toBe('60%');
-    await strip.locator('[data-hl-feat]').dispatchEvent('click');
-    await expect(strip.locator('.hl-cf .hl-sh > span').first()).toContainText('83%');   // 2,400 of the 2,900 that count
-    await expect(strip.locator('.hl-cf .hl-sh > span').first().locator('.hl-dn')).toHaveCount(1);
+    const row = page.locator('#hunt-row');
+    await expect(row.locator('.hunt-row-line')).toHaveText('Your part is done · 1,100 steps to go', { timeout: 10_000 });   // 2,400 of mine + 500 of 4,000
+    const w = await row.locator('.hunt-row-bar i').evaluate((e) => parseFloat((e as HTMLElement).style.width)); expect(w).toBeGreaterThan(72); expect(w).toBeLessThan(74);   // 2,900 of 4,000
+  });
+  test('a hunt the server does not cap (started before the cap) reads as it always did', async ({ page }) => {
+    const i = inst({ id: 'c0', boss: 'the_twin_maw', rank: 'E', goal: 4000, mine: 3000, theirs: 500 });
+    delete (i as any).part_cap; (i as any).combined_steps = 3500;
+    await boot(page, [i]);
+    await page.locator('#tab-habits').dispatchEvent('click');
+    await expect(page.locator('#hunt-row .hunt-row-line')).toHaveText('3,500 / 4,000 steps together', { timeout: 10_000 });
+    expect(await page.evaluate((x) => (window as any).__coopMyShare(x), i)).toBeCloseTo(3000 / 3500, 3);
   });
   test('the shares count each hunter up to the cap', async ({ page }) => {
     await boot(page, []);
