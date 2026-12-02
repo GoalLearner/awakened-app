@@ -10014,7 +10014,8 @@ test.describe('CA · The ready hunt, groundwork (W1033)', () => {
   test('the ladders are the one-day, one-metric solo bosses, easiest first', async ({ page }) => {
     await freshApp(page);
     const l = await page.evaluate(() => { const r = (window as any).__readyHunt; return ['steps', 'flights', 'sleep'].map((m) => r.ladder(m).map((x: any) => x.bossId + ':' + x.rank + ':' + x.bar)); });
-    expect(l[0]).toEqual(['the_steel_wolf:E:2000', 'the_glass_strider:D:3000', 'the_marathon_wraith:C:4000']);   // W1189 ladder (E 2,000 · D 3,000 · C 4,000)
+    expect(l[0]).toEqual(['the_steel_wolf:E:2000', 'the_glass_strider:D:3000', 'the_marathon_wraith:C:4000',   // W1189 ladder (E 2,000 · D 3,000 · C 4,000)
+      'the_ashen_courier:B:5000', 'the_pale_outrider:A:6000', 'the_horizon_eater:S:7000']);                       // 2026-12-02 — on to S (B 5,000 · A 6,000 · S 7,000)
     expect(l[1]).toEqual(['the_carouser:E:4', 'the_ascendant_colossus:C:6', 'the_unbroken_anvil:A:7']);
     expect(l[2]).toEqual(['the_insomniac:E:6.5', 'the_dream_tyrant:D:7']);
   });
@@ -10341,7 +10342,7 @@ test.describe('CB · The ready hunt (W1034 · W1039)', () => {
     const o = await offers(page);
     expect(o).toContain('erebus_the_shadow_sovereign');
     expect(o).toContain('the_gray_pilgrim');
-    expect(o[0]).toBe('erebus_the_shadow_sovereign');                  // S rank leads
+    expect(o.slice(0, 2).sort()).toEqual(['erebus_the_shadow_sovereign', 'the_horizon_eater']);   // S rank leads (2026-12-02: 10,400 steps beat the S steps boss too)
     // W1196 — Erebus is a total: 20,999 steps in three days is not 21,000
     await page.evaluate(() => (window as any).closeReadyHunt && (window as any).closeReadyHunt());
     await health(page, { days: { 0: d, 1: d, 2: { steps: 199, flights: 10 } } });
@@ -10460,7 +10461,7 @@ test.describe('CB · The ready hunt (W1034 · W1039)', () => {
   test('W1039 — a fee out of reach leaves that boss out: two of three are struck, the third says what is missing', async ({ page }) => {
     // E bosses cost 25 each, the A-rank Anvil 400. From 30 souls: 30 - 25 + 50 = 55, 55 - 25 + 50 = 80, and 80 is not 400.
     await hunter(page, { ...GATE.A }, purse(30));
-    await health(page, { steps: 9632, flights: 15 });
+    await health(page, { steps: 4800, flights: 15 });   // under the Pale Outrider's 6,000 (2026-12-02), so the sheet stays these three
     expect(await offers(page)).toEqual(['the_unbroken_anvil', 'the_steel_wolf', 'the_carouser']);
     await expect(sheet(page).locator('.rh-call')).toHaveText(/strike 2 of 3/i, { timeout: 8000 });
     await expect(sheet(page).locator('.rh-row--short .rh-row-name')).toHaveText('The Unbroken Anvil');
@@ -10478,7 +10479,7 @@ test.describe('CB · The ready hunt (W1034 · W1039)', () => {
     // 30 souls, the stone's free hunt banked. The Wolf and the Carouser cost 25 each, the Anvil 400.
     // Spent on the Anvil, the credit opens all three (0, then 25 from 830, then 25).
     await hunter(page, { ...GATE.A }, { ...purse(30), hb_stone_free_engage: '1' });
-    await health(page, { steps: 9632, flights: 15 });
+    await health(page, { steps: 4800, flights: 15 });   // under the Pale Outrider's 6,000 (2026-12-02)
     await expect(sheet(page).locator('.rh-call')).toHaveText(/strike all/i, { timeout: 8000 });
     await expect(sheet(page).locator('.rh-row--short')).toHaveCount(0);
     await expect(sheet(page).locator('.rh-quiet')).toHaveText('Fees 50 souls · you have 30. Each win pays for the next.');
