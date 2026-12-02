@@ -38206,7 +38206,7 @@ button.pcc-quote { width: calc(100% - 40px); cursor: pointer; -webkit-appearance
 /* ══ 4.0 ═══════════════════════════════════════════════════════════════════
    Habits are off: the strip that counted them is gone from the header, and
    the second tab is Hunts. */
-.v4 .today-strip { display: none; }
+.v4 #today-strip { display: none; }
 
 /* A reading is a road; the bosses stand on it. --p / --f run 0-100. */
 .hunt-board { padding: 4px 18px 40px; }
@@ -38796,3 +38796,22 @@ html.v4 .pdx-seg-btn { padding: 6px 7px; letter-spacing: 0.2px; }
 @keyframes hl-swap4{from{opacity:0;transform:translateX(8px)}to{opacity:1;transform:none}}
 @keyframes hl-vis4{to{overflow:visible}}
 @media (prefers-reduced-motion:reduce){.hl *{animation-duration:1ms!important;animation-iteration-count:1!important;transition-duration:1ms!important}}
+
+/* 4.0 — the day's XP in the header, where 3.0 counts the vows (owner 2026-12-02); the briefing's sun at its end */
+html:not(.v4) #xp-strip{display:none}
+.xp-strip{cursor:default}
+.xp-strip:hover{background:rgba(139,92,246,.06);border-color:rgba(139,92,246,.30)}
+.xp-strip:active{transform:none}
+.xp-strip .today-strip-left{align-items:baseline}
+.xp-strip-lab{margin-left:4px;font-size:14px;color:var(--text-secondary);white-space:nowrap}
+.xp-strip-top{margin-left:6px;font:600 13px/1 'JetBrains Mono',ui-monospace,monospace;font-style:normal;color:var(--text-secondary);white-space:nowrap}
+.xp-strip-top[hidden]{display:none}
+.xp-strip .today-strip-right{display:flex;align-items:center;gap:12px;min-width:0}
+.xp-strip-stk{font-size:14px;color:var(--text-secondary);white-space:nowrap}
+.xp-strip-stk b{font:700 16px/1 'JetBrains Mono',ui-monospace,monospace;color:var(--text-primary);margin-right:3px}
+.xp-strip-brief{display:grid;place-items:center;width:32px;height:32px;padding:0;margin:0;border-radius:8px;border:1px solid rgba(245,184,66,.45);background:none;color:#f5b842;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.xp-strip-brief:active{background:rgba(245,184,66,.12)}
+header.header--compact .xp-strip-top{display:none}
+header.header--compact .xp-strip-brief{width:26px;height:26px}
+.hx-next .hl-g{margin-left:8px;vertical-align:-2px}
+.hl-r7 .hx-sec:first-child{margin-top:14px}

@@ -5827,9 +5827,8 @@ test.describe('AQ · The Wolf\u2019s trail (W952)', () => {
     // Explained once, in the lightest surface there is.
     expect(after.told).toBe('1');
     await expect(page.locator('.habit-toast', { hasText: 'free every day' })).toBeVisible({ timeout: 5_000 });
-    // And it stands on the Hunts tab's Steps road like any other hunt (4.0 B: it leads the road, or sits on its lineup).
-    const road = page.locator('#hunt-board .hl-rd[data-hl-road="steps"]');
-    await expect(page.locator('#hunt-board .hl-rd[data-hl-road="steps"][data-hl-lead="the_steel_wolf"]').or(road.locator('.hl-lc[data-hl-id="the_steel_wolf"]')).first()).toBeAttached();
+    // And it stands on the Hunts tab's Steps road like any other hunt.
+    await expect(page.locator('#hunt-board .hx-road[data-hl-road="steps"] .hx-rb[data-hl-id="the_steel_wolf"]')).toBeAttached();
   });
 
   test('a day that closes unclear is not a failure: no HUNT FAILED, tomorrow\u2019s hunt opens on its own', async ({ page }) => {
