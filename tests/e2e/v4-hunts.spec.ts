@@ -53,6 +53,16 @@ test.describe('a win pays', () => {
     expect(await win(page, 'worldgate', 'worldgate', '')).toBe(50);
     expect(await pts(page)).toBe(40000 + 75 + 25 + 225 + 300 + 50);
   });
+  test('a boss that takes days pays on top of the 100, solo or co-op; a one-day co-op boss counts toward it', async ({ page }) => {
+    await boot(page, { ...NOBONUS, hb_points: '40000' });   // S
+    expect(await win(page, 'daily', 'the_worldspine', 'S')).toBe(75);
+    expect(await win(page, 'daily', 'the_calorie_colossus', 'S')).toBe(25);   // the day's 100 is full
+    expect(await win(page, 'multi', 'erebus_the_shadow_sovereign', 'S')).toBe(75);   // a solo boss that takes days: on top, in full
+    expect(await page.evaluate(() => (window as any).__v4.payWin('multi', 'the_cloven_titan', 'A', '', 0.5))).toBe(15);   // a 48-hour co-op boss: on top (an A boss pays an S hunter 30, split evenly)
+    expect(await page.evaluate(() => (window as any).__v4.payWin('coop', 'the_coursing_dread', 'C', '', 0.5))).toBe(0);   // a one-day co-op boss: the 100 is full
+    expect(await page.evaluate(() => [(window as any).__coopMultiDay({ boss_id: 'the_cloven_titan' }), (window as any).__coopMultiDay({ boss_id: 'the_unresting_march' }), (window as any).__coopMultiDay({ boss_id: 'the_sleepless_crown' }), (window as any).__coopMultiDay({ boss_id: 'the_twin_maw' }), (window as any).__coopMultiDay({ boss_id: 'the_coursing_dread' })])).toEqual([true, true, true, false, false]);
+    expect((await ls(page, 'hb_win_ledger'))[key(0)]).toMatchObject({ raw: 100 });
+  });
   test('in co-op, the share that was done; with nothing done, no XP and no day won', async ({ page }) => {
     await boot(page, { ...NOBONUS, hb_points: '1000' });   // C
     const pay = (share: number, id = 'the_threefold_court') => page.evaluate((a) => (window as any).__v4.payWin('coop', a[1], 'C', '', a[0]), [share, id] as [number, string]);

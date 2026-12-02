@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.0';   // 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.0-w1413';   // 4.0
+  const APP_BUILD_TAG = '4.0.0-w1414';   // 4.0
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -42898,8 +42898,9 @@
         const goal = Number(unit === 'flights' ? (inst.goal_flights || inst.goal_steps) : inst.goal_steps) || cfg.coopGoalSteps || Math.max(1, team.reduce(function (a, t) { return a + t.v; }, 0));
         const cap = _coopPartCapOf(inst) || Infinity;   // 2026-12-02 — the 60% cap (half-each: the half)
         const tot = team.reduce(function (a, t) { return a + Math.min(t.v, cap); }, 0);
-        const raw = AwakenedEconomy.shareXp(AwakenedEconomy.winXp(String(inst.boss_rank || cfg.rank || 'E'), _hxMyRank(), 'coop'), inst.boss_id === AwakenedEconomy.RAID_BOSS ? _coopMyShare(inst) : _coopXpShare(inst));   // the raid pays by what each did
-        const xp = AwakenedEconomy.cappedWinXp(Math.max(0, raw - (Number((L.co || {})[inst.boss_id]) || 0)), day.xp);
+        const multi = _coopMultiDay(inst);   // a hunt longer than a day pays on top of the 100
+        const raw = AwakenedEconomy.shareXp(AwakenedEconomy.winXp(String(inst.boss_rank || cfg.rank || 'E'), _hxMyRank(), multi ? 'multi' : 'coop'), inst.boss_id === AwakenedEconomy.RAID_BOSS ? _coopMyShare(inst) : _coopXpShare(inst));   // the raid pays by what each did
+        const xp = multi ? raw : AwakenedEconomy.cappedWinXp(Math.max(0, raw - (Number((L.co || {})[inst.boss_id]) || 0)), day.xp);
         return { inst: inst, id: inst.boss_id, name: String(cfg.name || inst.boss_name || 'Co-op hunt'), rank: String(inst.boss_rank || cfg.rank || ''), unit: unit, team: team, tot: tot, goal: goal, cap: cap, xp: xp, remain: Number(it.remainMs) || 0 };
       } catch (e) { _logSwallow('hl:coop', e); return null; }
     }).filter(Boolean);
@@ -51799,7 +51800,7 @@
       body: 'Every boss asks for something real: steps, flights, calories, a workout, a night of sleep. Reach its number and it is beaten. Some take a day, some two or three, some a whole week.',
       tip:  'Your Hunts tab shows how far you are from each one.' },
     { id: 'rank', glyph: 'rank', title: 'RANK · XP',
-      body: 'A win pays experience by the boss’s rank: 20 at E, 25 at D, 30 at C, 45 at B, 60 at A, 75 at S. A boss below your rank pays less: half one rank down, a quarter two down, a tenth after that. Weekly bosses pay three times. In co-op you are paid your share: half the steps, half the XP. The Grinning God is worth 1,800, split by what each hunter did. Solo and co-op wins pay up to 100 a day, and a co-op boss pays once a day, for your best kill of it. Weekly bosses, bosses that take two or three days, the Worldgate and the Grinning God pay on top of that; the Grinning God once a month. Each rank is cut into three divisions, and opens the next gate.',
+      body: 'A win pays experience by the boss’s rank: 20 at E, 25 at D, 30 at C, 45 at B, 60 at A, 75 at S. A boss below your rank pays less: half one rank down, a quarter two down, a tenth after that. Weekly bosses pay three times. A co-op hunt’s XP is split evenly between the hunters who did something, and no hunter’s part counts past 60% of its goal. The Grinning God is worth 1,800, split by what each hunter did. Solo and co-op wins pay up to 100 a day, and a co-op boss pays once a day, for your best kill of it. Weekly bosses, bosses that take two or three days (solo or co-op), the Worldgate and the Grinning God pay on top of that; the Grinning God once a month. Each rank is cut into three divisions, and opens the next gate.',
       tip:  'Hunt at your own rank.' },
     { id: 'compound', glyph: 'stats', title: 'TRAINING',
       body: 'You choose what a win trains: Strength, Defense, Speed, or all three evenly. Half of its XP goes there. At level 5 a stat awakens your class, and level 20 is the top.',
@@ -69341,7 +69342,7 @@
         }
       }
     }
-    try { payWin(cfg.id === AwakenedEconomy.RAID_BOSS ? 'raid' : 'coop', cfg.id, cfg.rank, _coopWonDay(inst), cfg.id === AwakenedEconomy.RAID_BOSS ? _coopMyShare(inst) : _coopXpShare(inst)); } catch (e) { _logSwallow('coopAward:xp', e); }   // 4.0 · 2026-12-02: a co-op hunt's XP split evenly (_coopXpShare); the raid keeps paying by what each did (owner)
+    try { payWin(cfg.id === AwakenedEconomy.RAID_BOSS ? 'raid' : _coopMultiDay(inst) ? 'multi' : 'coop', cfg.id, cfg.rank, _coopWonDay(inst), cfg.id === AwakenedEconomy.RAID_BOSS ? _coopMyShare(inst) : _coopXpShare(inst)); } catch (e) { _logSwallow('coopAward:xp', e); }   // 4.0 · 2026-12-02: a co-op hunt's XP split evenly (_coopXpShare); the raid keeps paying by what each did (owner)
     try { earnSouls(reward, 'coop_' + cfg.id); } catch (e) { _logSwallow('coopAward:earnSouls', e); }
     try { _annotateCoopHistorySouls(inst.id, reward); } catch (_) {}   // W809 — history shows what was ACTUALLY earned (MVP + hunger mults included)
     let dropInfo = null;
@@ -70426,6 +70427,14 @@
     } catch (e) { _logSwallow('coopXpShare', e); return 0.5; }
   }
   try { window.__coopXpShare = _coopXpShare; } catch (_) {}   // QA
+  // 2026-12-02 (owner: "multi-day co-op bosses are in this category as well that excludes the 100 xp cap"): a co-op boss whose
+  // hunt runs longer than a day (the Unresting March, the Cloven Titan: 48 hours; the Sleepless Crown: 72) pays on top of the
+  // day's 100, like a solo boss that takes days. The Grinning God is the raid (once a month, on top).
+  function _coopMultiDay(inst) {
+    const cfg = (inst && typeof COOP_BOSSES === 'object' && COOP_BOSSES[inst.boss_id]) || {};
+    return (Number(cfg.coopWindowHours) || 24) > 24;
+  }
+  try { window.__coopMultiDay = _coopMultiDay; } catch (_) {}   // QA
   // { pct: primary progress 0-1, binding: min across streams (drives vitality
   //   + phases — W686 house rule: the boss can't "break" while a stream is unmet) }
   function _coopBattleProgress(inst) {
