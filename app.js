@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.0';   // 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.0-w1412';   // 4.0
+  const APP_BUILD_TAG = '4.0.0-w1413';   // 4.0
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -42898,7 +42898,7 @@
         const goal = Number(unit === 'flights' ? (inst.goal_flights || inst.goal_steps) : inst.goal_steps) || cfg.coopGoalSteps || Math.max(1, team.reduce(function (a, t) { return a + t.v; }, 0));
         const cap = _coopPartCapOf(inst) || Infinity;   // 2026-12-02 — the 60% cap (half-each: the half)
         const tot = team.reduce(function (a, t) { return a + Math.min(t.v, cap); }, 0);
-        const raw = AwakenedEconomy.shareXp(AwakenedEconomy.winXp(String(inst.boss_rank || cfg.rank || 'E'), _hxMyRank(), 'coop'), _coopXpShare(inst));
+        const raw = AwakenedEconomy.shareXp(AwakenedEconomy.winXp(String(inst.boss_rank || cfg.rank || 'E'), _hxMyRank(), 'coop'), inst.boss_id === AwakenedEconomy.RAID_BOSS ? _coopMyShare(inst) : _coopXpShare(inst));   // the raid pays by what each did
         const xp = AwakenedEconomy.cappedWinXp(Math.max(0, raw - (Number((L.co || {})[inst.boss_id]) || 0)), day.xp);
         return { inst: inst, id: inst.boss_id, name: String(cfg.name || inst.boss_name || 'Co-op hunt'), rank: String(inst.boss_rank || cfg.rank || ''), unit: unit, team: team, tot: tot, goal: goal, cap: cap, xp: xp, remain: Number(it.remainMs) || 0 };
       } catch (e) { _logSwallow('hl:coop', e); return null; }
@@ -69341,7 +69341,7 @@
         }
       }
     }
-    try { payWin(cfg.id === AwakenedEconomy.RAID_BOSS ? 'raid' : 'coop', cfg.id, cfg.rank, _coopWonDay(inst), _coopXpShare(inst)); } catch (e) { _logSwallow('coopAward:xp', e); }   // 4.0 · 2026-12-02: the XP split evenly (_coopXpShare)
+    try { payWin(cfg.id === AwakenedEconomy.RAID_BOSS ? 'raid' : 'coop', cfg.id, cfg.rank, _coopWonDay(inst), cfg.id === AwakenedEconomy.RAID_BOSS ? _coopMyShare(inst) : _coopXpShare(inst)); } catch (e) { _logSwallow('coopAward:xp', e); }   // 4.0 · 2026-12-02: a co-op hunt's XP split evenly (_coopXpShare); the raid keeps paying by what each did (owner)
     try { earnSouls(reward, 'coop_' + cfg.id); } catch (e) { _logSwallow('coopAward:earnSouls', e); }
     try { _annotateCoopHistorySouls(inst.id, reward); } catch (_) {}   // W809 — history shows what was ACTUALLY earned (MVP + hunger mults included)
     let dropInfo = null;
