@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.0';   // 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.0-w1425';   // 4.0
+  const APP_BUILD_TAG = '4.0.0-w1426';   // 4.0
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -13632,8 +13632,9 @@
     const time = _guildhallFormatRelativeTs(v.ts);
     const iconHtml = _guildhallActivityIconHtml('boss_kill');
     const verb = v.coop ? 'cleared' : 'defeated';
-    const souls = (v.souls | 0) > 0
-      ? ' <span class="guildhall-activity-target-sub">· +' + (v.souls | 0).toLocaleString('en-US') + ' souls</span>' : '';
+    const souls = ((v.souls | 0) > 0
+      ? ' <span class="guildhall-activity-target-sub">· +' + (v.souls | 0).toLocaleString('en-US') + ' souls</span>' : '') +
+      (v.xp != null ? ' <span class="guildhall-activity-target-sub">· +' + (v.xp | 0).toLocaleString('en-US') + ' XP</span>' : '');   // W1426
     return (
       '<div class="guildhall-activity-row">' + iconHtml +
         '<div class="guildhall-activity-text">' +
@@ -13663,13 +13664,18 @@
         ? '<span class="guildhall-boss-sub-rank" style="--rc:' + (typeof _lbRankColor === 'function' ? _lbRankColor(b.rk) : '#a78bfa') + '">' + esc(b.rk) + '</span>' : '';
       const coopTag = b.coop ? '<span class="guildhall-boss-sub-coop">CO-OP</span>' : '';
       const souls = (b.souls | 0) > 0 ? '<span class="guildhall-boss-sub-souls">+' + (b.souls | 0).toLocaleString('en-US') + '</span>' : '';
+      const xp = b.xp != null ? '<span class="guildhall-boss-sub-xp">+' + (b.xp | 0).toLocaleString('en-US') + ' XP</span>' : '';   // W1426
       return '<div class="guildhall-boss-sub-row">' +
                '<span class="guildhall-boss-sub-name">' + rkChip + esc(b.name) + coopTag + '</span>' +
-               souls +
+               '<span class="guildhall-boss-sub-pay">' + souls + xp + '</span>' +
              '</div>';
     }).join('');
-    const totalStr = (g.totalSouls | 0) > 0
-      ? ' <span class="guildhall-activity-target-sub">· +' + (g.totalSouls | 0).toLocaleString('en-US') + ' souls</span>' : '';
+    // W1426 — the day's XP beside its souls, once every win in it has its XP (a day from before the record shows none)
+    const allXp = g.bosses.every(function (b) { return b.xp != null; });
+    const totalXp = allXp ? g.bosses.reduce(function (t, b) { return t + (b.xp | 0); }, 0) : null;
+    const totalStr = ((g.totalSouls | 0) > 0
+      ? ' <span class="guildhall-activity-target-sub">· +' + (g.totalSouls | 0).toLocaleString('en-US') + ' souls</span>' : '') +
+      (totalXp != null ? ' <span class="guildhall-activity-target-sub">· +' + totalXp.toLocaleString('en-US') + ' XP</span>' : '');
     return (
       '<div class="guildhall-activity-row guildhall-boss-group" data-boss-group="' + id + '" role="button" tabindex="0" aria-expanded="false">' +
         iconHtml +
@@ -13717,7 +13723,7 @@
     // emitted BOTH a stray "defeated X" activity row AND a separate "cleared
     // X · +souls" row — the redundancy the owner flagged. The co-op kill
     // activity is now suppressed; the coop_kill souls row is the single record.
-    const bossVics = [];   // { ts, name, rk, souls, coop }
+    const bossVics = [];   // { ts, id, name, rk, souls, coop, xp? }
     const soulsMisc = [];  // W774 — leftover plain souls gains, coalesced per-day below
     const _isCoopBossId = function (bid) { return !!(bid && typeof COOP_BOSSES === 'object' && COOP_BOSSES && COOP_BOSSES[bid]); };
 
@@ -13741,7 +13747,7 @@
         let souls = 0;
         if (matchIdx >= 0) { const m = eligibleSouls[matchIdx]; consumedSoulIds.add(m.id); collapsedBossKillCount++; souls = m.delta || 0; }
         const nm = (e.payload && e.payload.bossName) || 'a boss';
-        bossVics.push({ ts: e.ts || 0, name: nm, rk: _guildBossRankFromName(nm), souls: souls, coop: false });
+        bossVics.push({ ts: e.ts || 0, id: eBossId, name: nm, rk: _guildBossRankFromName(nm), souls: souls, coop: false });
         continue;
       }
       merged.push({ ts: e.ts || 0, html: _guildhallRowHtml(e), k: _hfKind(e.type), t: e.type });   // W1352 — its group
@@ -13756,17 +13762,33 @@
       if (s.type === 'coop_kill') {
         const cfg = (typeof COOP_BOSSES === 'object' && COOP_BOSSES && s.ref_id) ? COOP_BOSSES[s.ref_id] : null;
         const nm = (cfg && cfg.name) ? cfg.name : String(s.label || 'a dungeon').replace(/^cleared\s+/i, '');
-        bossVics.push({ ts: s.ts || 0, name: nm, rk: _guildBossRankFromName(nm), souls: s.delta || 0, coop: true });
+        bossVics.push({ ts: s.ts || 0, id: s.ref_id || null, name: nm, rk: _guildBossRankFromName(nm), souls: s.delta || 0, coop: true });
         continue;
       }
       if (s.type === 'boss_kill') {
         const cfg = (typeof BOSSES === 'object' && BOSSES && s.ref_id) ? BOSSES[s.ref_id] : null;
         const nm = (cfg && cfg.name) ? cfg.name : String(s.label || 'a boss').replace(/^defeated\s+/i, '');
-        bossVics.push({ ts: s.ts || 0, name: nm, rk: _guildBossRankFromName(nm), souls: s.delta || 0, coop: false });
+        bossVics.push({ ts: s.ts || 0, id: s.ref_id || null, name: nm, rk: _guildBossRankFromName(nm), souls: s.delta || 0, coop: false });
         continue;
       }
       soulsMisc.push(s);   // W774 — held for per-day coalescing (was a row per gain)
     }
+
+    // W1426 — each victory takes its XP from the win's record: the same boss, paid within a minute of it (the win is paid,
+    // then its souls, then its feat row). One record per victory; a victory from before the record has none.
+    (function () {
+      const log = _winXpLog(), used = new Set();
+      bossVics.forEach(function (v) {
+        if (!v.id) return;
+        let best = -1, bd = Infinity;
+        log.forEach(function (x, i) {
+          if (used.has(i) || !x || x.id !== v.id) return;
+          const d = Math.abs((Number(x.ts) || 0) - (v.ts || 0));
+          if (d <= 60000 && d < bd) { bd = d; best = i; }
+        });
+        if (best >= 0) { used.add(best); v.xp = Math.max(0, log[best].xp | 0); }
+      });
+    })();
 
     // Group boss victories by local calendar day (matches the feed's day
     // sections + the W722 guild grouping): 2+ in a day → one expandable group
@@ -39232,6 +39254,13 @@
     if (cfg.cadence === 'weekly') return 'weekly';
     return ((Number(cfg.streakTarget) || 1) > 1 || cfg.consecutiveDays || cfg.consecutiveNights) ? 'multi' : 'daily';
   }
+  // W1426 — each win's XP, for the Hunter feed: owner 2026-12-02, "maybe include the xp gained next to the souls here to keep
+  // track" (15 wins, 25 XP toward the day's 100). [{ id, xp, ts }], newest last; a win the day's limit left at 0 is kept as 0.
+  const WIN_XP_LOG_KEY = 'hb_win_xp_log', WIN_XP_LOG_MAX = 300;
+  function _winXpLog() { try { const a = JSON.parse(localStorage.getItem(WIN_XP_LOG_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (_) { return []; } }
+  function _winXpLogAdd(id, xp) {
+    try { const a = _winXpLog(); a.push({ id: String(id || ''), xp: Math.max(0, xp | 0), ts: Date.now() }); localStorage.setItem(WIN_XP_LOG_KEY, JSON.stringify(a.slice(-WIN_XP_LOG_MAX))); } catch (_) {}
+  }
   let _winPaid = null;   // the last win paid, for the results screen: { id, xp, style, at }
   function payWin(kind, id, rank, day, share) {   // share: a co-op win's, 0 to 1 (nothing else has one)
     if (HABITS_ON) return 0;
@@ -39240,6 +39269,7 @@
     if (!_progHold) _progHold = _progressBefore();
     const xp = (AwakenedEconomy.winXpCapped(kind) || kind === 'raid') ? _winCredit(kind, id, raw, day) : raw;
     if (!AwakenedEconomy.winXpCapped(kind)) _winTopAdd(day, xp);   // the Ledger's "on top"
+    _winXpLogAdd(id, xp);   // W1426 — the feed shows it beside the win's souls
     const style = getTraining();
     totalPoints += xp;
     _trainFromWin(xp, style);

@@ -108,3 +108,64 @@ test('W1352 — a day with one kind needs no label', async ({ page }) => {
   await expect(page.locator(DAY + ' .guildhall-activity-row')).toHaveCount(2);
   await expect(page.locator(DAY + ' .fa-sec')).toHaveCount(0);
 });
+
+// W1426 — owner 2026-12-02, after 15 wins showed only their souls ("25 / 100 XP today"): "maybe include the xp gained next
+// to the souls here to keep track". Every win records what it paid; the feed puts it beside the souls, per boss and for the
+// day. A win from before the record shows no XP, and then neither does its day's total.
+test('W1426 — each win shows its XP beside its souls, and the day its total', async ({ page }) => {
+  await boot(page, [], []);
+  const paid = await page.evaluate(() => {
+    const p = (window as any).__v4.payWin;
+    return [p('daily', 'the_steel_wolf', 'E'), p('coop', 'the_twin_maw', 'E', '', 0.5), p('weekly', 'the_footsore_herald', 'E')];
+  });
+  expect(paid).toEqual([25, 13, 60]);   // an E hunter: own rank 25; half a co-op 13; a week's E boss 20 x 3, outside the 100
+  const feed = async (extra: unknown[]) => page.evaluate((extra) => {
+    const now = Date.now();
+    localStorage.setItem('hb_guild_activity', JSON.stringify([
+      { type: 'boss_kill', ts: now, payload: { bossId: 'the_steel_wolf', bossName: 'The Steel Wolf' } },
+      { type: 'boss_kill', ts: now, payload: { bossId: 'the_footsore_herald', bossName: 'The Footsore Herald' } },
+      ...(extra as any[]).map((r) => ({ ...r, ts: now - 120_000 })),
+    ]));
+    localStorage.setItem('hb_souls_ledger', JSON.stringify([
+      { id: 'k1', type: 'boss_kill', ref_id: 'the_steel_wolf', delta: 50, label: 'Defeated The Steel Wolf', ts: now },
+      { id: 'k2', type: 'coop_kill', ref_id: 'the_twin_maw', delta: 25, label: 'Cleared The Twin Maw', ts: now },
+      { id: 'k3', type: 'boss_kill', ref_id: 'the_footsore_herald', delta: 50, label: 'Defeated The Footsore Herald', ts: now },
+    ]));
+    (window as any).renderGuildActivity();
+  }, extra);
+  const group = page.locator(DAY + ' .guildhall-boss-group');
+  const subs = () => page.locator(DAY + ' .guildhall-boss-sub-row').evaluateAll((els) => els.map((el) => [
+    el.querySelector('.guildhall-boss-sub-name')!.textContent!.replace(/CO-OP$/, '').replace(/^[A-Z]/, '').trim(),
+    (el.querySelector('.guildhall-boss-sub-xp') || { textContent: null }).textContent,
+    (el.querySelector('.guildhall-boss-sub-souls') || { textContent: null }).textContent,
+  ]).sort());
+
+  await feed([]);
+  await expect(group).toContainText('3 bosses');
+  await expect(group).toContainText('+125 souls · +98 XP');
+  expect(await subs()).toEqual([
+    ['The Footsore Herald', '+60 XP', '+50'],
+    ['The Steel Wolf', '+25 XP', '+50'],
+    ['The Twin Maw', '+13 XP', '+25'],
+  ]);
+  if (SHOTS) { await group.click(); await page.locator(DAY).scrollIntoViewIfNeeded(); await page.screenshot({ path: SHOTS + '/hunter-activity-xp.png' }); }
+
+  // a win paid before the record: its row has no XP, and the day shows no total it cannot add up
+  await feed([{ type: 'boss_kill', payload: { bossId: 'the_carouser', bossName: 'The Carouser' } }]);
+  await expect(group).toContainText('4 bosses');
+  await expect(group).not.toContainText('XP');
+  expect((await subs()).find((r) => r[0] === 'The Carouser')).toEqual(['The Carouser', null, null]);
+  expect((await subs()).find((r) => r[0] === 'The Steel Wolf')).toEqual(['The Steel Wolf', '+25 XP', '+50']);
+});
+
+test('W1426 — a lone win reads its XP after its souls', async ({ page }) => {
+  await boot(page, [], []);
+  await page.evaluate(() => {
+    (window as any).__v4.payWin('daily', 'the_steel_wolf', 'E');
+    const now = Date.now();
+    localStorage.setItem('hb_guild_activity', JSON.stringify([{ type: 'boss_kill', ts: now, payload: { bossId: 'the_steel_wolf', bossName: 'The Steel Wolf' } }]));
+    localStorage.setItem('hb_souls_ledger', JSON.stringify([{ id: 'k1', type: 'boss_kill', ref_id: 'the_steel_wolf', delta: 50, label: 'Defeated The Steel Wolf', ts: now }]));
+    (window as any).renderGuildActivity();
+  });
+  await expect(page.locator(DAY + ' .guildhall-activity-row').filter({ hasText: 'The Steel Wolf' })).toContainText('The Steel Wolf · +50 souls · +25 XP');
+});

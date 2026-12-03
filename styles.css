@@ -22904,6 +22904,15 @@ button.guildhall-summary-tile:active {
   border: 1px solid var(--rc, #a78bfa);
 }
 /* W735 — Hunter feed boss group: per-boss souls + a co-op tag in the expansion */
+/* W1426 — a win's XP beside its souls */
+.guildhall-boss-sub-pay { flex: none; display: inline-flex; align-items: baseline; gap: 8px; }
+.guildhall-boss-sub-pay .guildhall-boss-sub-souls { min-width: 6ch; text-align: right; }
+.guildhall-boss-sub-xp {
+  min-width: 7ch; text-align: right; white-space: nowrap;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.3px;
+  color: #a78bfa;
+}
 .guildhall-boss-sub-souls {
   flex: none;
   font-family: "JetBrains Mono", ui-monospace, monospace;
