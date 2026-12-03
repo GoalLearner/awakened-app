@@ -776,14 +776,18 @@ describe('POST /v1/leaderboard/submit -- weekly scoping (1z.33)', () => {
 // floor_best now reads 101 for a hunter who beat the two claimants. An older app (100 at most) cannot pull it back down,
 // and it is told 100 at most, so its W818 self-heal never fires; a 3.0.34+ app reads the true best from best_beyond.
 describe('POST /v1/leaderboard/submit -- floor 101 (W1344)', () => {
-  it('accepts floor_best 101 and 102 (W1348, the King Black Dragon) and refuses 103', async () => {
+  it('accepts floor_best 101, 102 (W1348, the King Black Dragon) and 103 (W1429, the Eternal Juggernaut) and refuses 104', async () => {
     const ok = await handleLeaderboardSubmit(makeReq({ metric: 'floor_best', current_value: 101 }), makeEnv(makeDb({ current_value: 101, best_value: 101 })), session);
     expect(ok.status).toBe(200);
     const ok2 = await handleLeaderboardSubmit(makeReq({ metric: 'floor_best', current_value: 102 }), makeEnv(makeDb({ current_value: 102, best_value: 102 })), session);
     expect(ok2.status).toBe(200);
     const j2 = await ok2.json() as { current_value: number; best_value: number; best_beyond: number };
     expect([j2.current_value, j2.best_value, j2.best_beyond]).toEqual([100, 100, 102]);
-    const bad = await handleLeaderboardSubmit(makeReq({ metric: 'floor_best', current_value: 103 }), makeEnv(makeDb()), session);
+    const ok3 = await handleLeaderboardSubmit(makeReq({ metric: 'floor_best', current_value: 103 }), makeEnv(makeDb({ current_value: 103, best_value: 103 })), session);
+    expect(ok3.status).toBe(200);
+    const j3 = await ok3.json() as { current_value: number; best_value: number; best_beyond: number };
+    expect([j3.current_value, j3.best_value, j3.best_beyond]).toEqual([100, 100, 103]);
+    const bad = await handleLeaderboardSubmit(makeReq({ metric: 'floor_best', current_value: 104 }), makeEnv(makeDb()), session);
     expect(bad.status).toBe(400);
   });
 

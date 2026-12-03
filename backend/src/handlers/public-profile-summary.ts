@@ -141,6 +141,8 @@ const ARENA_TITLE_IDS = [
   'beyond_the_king',
   // W1348 — "Dragon Slayer": beat the King Black Dragon on floor 102
   'beyond_dragon_slayer',
+  // W1429 — "The Forbidden One": beat the Eternal Juggernaut on floor 103
+  'beyond_forbidden_one',
   // legacy W257-era ids — accepted from pre-W266 clients still in the wild;
   // the client remaps them forward on its next launch
   'asc_brawler', 'asc_wallbreaker', 'asc_ironbreaker', 'asc_edgewalker',

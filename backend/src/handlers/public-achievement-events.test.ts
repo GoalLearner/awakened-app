@@ -1692,6 +1692,20 @@ describe('arena_title_earned (W258)', () => {
     expect(db._calls().filter((c) => !/^SELECT COUNT/.test(c.sql))[0]?.binds[4]).toBe('earned the title "Dragon Slayer"');
   });
 
+  it('W1429 — the floor-103 title (The Forbidden One) is accepted with its exact label', async () => {
+    const db = makeDb({ perInsertChanges: [1] });
+    const res = await handlePublicAchievementEventsPost(
+      makeReq({ events: [{
+        ...VALID_ARENA_TITLE,
+        eventKey: 'beyond_forbidden_one',
+        eventLabel: 'earned the title "The Forbidden One"',
+        clientEventId: 'arena_title:beyond_forbidden_one',
+      }] }), makeEnv(db), session,
+    );
+    expect(res.status).toBe(200);
+    expect(db._calls().filter((c) => !/^SELECT COUNT/.test(c.sql))[0]?.binds[4]).toBe('earned the title "The Forbidden One"');
+  });
+
   it('W1344 — The King on another id is refused', async () => {
     const db = makeDb();
     const res = await handlePublicAchievementEventsPost(
