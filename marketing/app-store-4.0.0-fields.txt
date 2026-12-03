@@ -1,21 +1,283 @@
-APP STORE FIELDS FOR 4.0.0 (nothing here is live; paste when 4.0.0 is submitted)
+APP STORE FIELDS FOR 4.0.0 (written 2026-12-02; paste when 4.0.0 is submitted)
+Source of truth: marketing/aso-4.0/listing.py (it checks Apple's limits). Screenshots, header, search and
+event art: marketing/aso-4.0/out. Name, subtitle and keywords change together, with the version.
+Ratings: choose KEEP.
 
-Name (30 max)
-Awakened: Walking RPG            (21)
+== en-US (also en-GB, en-AU, en-CA) ==
 
-Subtitle (30 max)
-Steps, Sleep & Boss Battles      (27)
+Name (29/30)
+Awakened: Fitness Walking RPG
 
-Keywords (100 max)
-habit,quest,level,dungeon,anime,pedometer,walk,counter,stairs,calorie,workout,fitness,streak,tracker
-(100. "habit" and "tracker" stay so people who search for a habit tracker still find it.)
+Subtitle (27/30)
+Step Counter & Boss Battles
 
-Promotional text (170 max, changes without review)
-Walk 2,000 steps and you beat your first boss tonight. Your steps, stairs, workouts and sleep raise your rank. Hunt, train, climb the Ascent.
-(141)
+Keywords (99/100)
+game,gamify,life,gym,tracker,friends,habit,challenge,workout,quest,real,gamified,walk,up,rank,level
 
-Screenshots to replace
-02 was the habit list: replace with the Hunts tab. 01's caption "Your habits power the fight." becomes "Your day powers the fight."
+Promotional text (157/170)
+Walk 2,000 steps and beat your first boss tonight. Your steps, stairs, workouts and sleep raise your rank from E to S. Hunt with friends and climb the tower.
+
+What's New
+The whole game runs on your hunts now.
+
+• Hunts pay XP: every boss you beat raises your rank. The harder the boss, the more it pays, and a boss far below you pays less.
+• Choose what to train: Strength, Defense, Speed, or all three evenly. Your wins grow the one you pick.
+• The Hunts tab: your steps, flights, calories, sleep and workouts, with every boss they beat standing on the road.
+• The steps road now runs to S: three new bosses at 5,000, 6,000 and 7,000 steps.
+• Three stats: Strength, Defense and Speed. Relics and sets read the same way. No level went down.
+• Your streak: a day counts when you win a hunt, and one day off a week is fine. Perfect Days carried over.
+• A new Ledger: every week, month and year of what you walked, climbed, slept and won.
+• Thirteen new achievements for hunts, steps, flights, sleep and training.
+• Your last 14 days of boss wins are paid when you update.
+• Habits are gone. Your habit history is saved, and everything you earned is still yours.
+
+Description
+AWAKENED: A WALKING RPG WHERE YOUR STEPS BEAT THE BOSSES
+
+Awakened is a walking RPG and step counter game for iPhone. Your real steps, stairs, workouts and sleep from Apple Health beat the bosses, and every boss you beat raises your rank from E to S.
+
+Walk 2,000 steps and your first boss is beaten tonight.
+
+WHO IT'S FOR
+• Anyone who walks, trains or takes the stairs and wants it to count for something
+• People who quit plain pedometers because a number alone felt like nothing
+• Friends who want to keep each other moving
+• RPG and anime fans who like ranks, loot and boss fights
+
+HOW IT WORKS
+1. Allow Apple Health. Steps, flights, active calories, sleep and workouts count by themselves.
+2. Reach a boss's number and it is beaten, with XP, souls and relics to claim.
+3. Choose what your wins train: Strength, Defense, Speed, or all three.
+4. Climb from E rank to S+.
+
+Bosses, hunts and leaderboards count only what Apple Health recorded. Numbers typed in by hand are left out.
+
+BOSSES THAT ASK FOR REAL DAYS
+Every boss asks for something real: 2,000 steps a day at E up to 7,000 at S, a full night's sleep, a workout, a few flights of stairs. Two- and three-day bosses count totals, so one slow day can be made up. Weekly bosses ask for your whole week.
+
+THE ASCENT
+A tower of turn-based fights. Read what the foe is about to do, answer it, fill your Surge and unleash an ultimate. What you have trained and the relics you wear decide how strong you are. Clear floor 100 and two more wait above it: two bosses at once, then a three-headed dragon.
+
+HUNT TOGETHER
+• A daily duo hunt with a friend, or a partner matched to you
+• Duo and trio bosses where every hunter has to bring their share
+• Pact Flames that grow every day you both show up
+• The Worldgate: one giant boss the whole world fights each week with steps, flights and sleep
+• Raids for teams of four to six
+
+COMPETE
+• A weekly Steps leaderboard that resets every Sunday
+• The 100K Step Club and the raid Hall of Fame
+• The Highest Floor board for the Ascent
+
+YOUR DAYS
+• Every boss your day can beat, on one screen
+• A day streak that allows one day off a week
+• A ledger of every week, month and year
+• A morning briefing with yesterday's steps, flights, calories and sleep
+
+QUESTIONS
+Is it a step counter?
+Yes, and a game. Awakened reads the steps your iPhone or watch already records in Apple Health and turns each day into boss fights.
+
+Do I need an Apple Watch?
+No. An iPhone counts steps and flights by itself, and there are bosses for them at every rank. Sleep comes from whatever records it in Apple Health, such as a watch, a ring or a sleep app.
+
+Will my watch, ring or band count?
+Most do, if their app writes to Apple Health. The device with the most steps that day counts. Devices are never added together.
+
+Can I play alone?
+Yes. Solo bosses, the Ascent and the boards need no one else.
+
+I had habits here. Where are they?
+Saved. Habits no longer earn XP, and everything you earned with them is still yours: rank, levels, souls, relics and streak.
+
+Free to play.
+
+
+== es-MX ==
+
+Name (30/30)
+Awakened: Juego de Caminar RPG
+
+Subtitle (28/30)
+Contador de Pasos y Batallas
+
+Keywords (99/100)
+podometro,cuenta,ejercicio,amigos,nivel,rango,reto,tower,game,pedometer,fitness,leveling,anime,step
+
+Promotional text (151/170)
+Camina 2,000 pasos y vence a tu primer jefe hoy. Tus pasos, escaleras, entrenamientos y sueño suben tu rango de E a S. Caza con amigos y sube la torre.
+
+What's New
+Awakened 4.0: ahora todo el juego funciona con tus cacerías.
+
+• Cada jefe que vences da XP y sube tu rango.
+• Elige qué entrenar: Fuerza, Defensa, Velocidad o las tres.
+• La pestaña Hunts: tus pasos, pisos, calorías, sueño y entrenamientos, con cada jefe en el camino.
+• El camino de pasos llega a S: tres jefes nuevos de 5,000, 6,000 y 7,000 pasos.
+• Un nuevo Ledger de cada semana, mes y año.
+• Los hábitos se fueron. Tu historial está guardado y todo lo que ganaste sigue siendo tuyo.
+
+Description
+AWAKENED: EL RPG DONDE TUS PASOS VENCEN A LOS JEFES
+
+Awakened es un juego de caminar y un contador de pasos para iPhone. Tus pasos, escaleras, entrenamientos y sueño reales de Apple Health vencen a los jefes, y cada jefe que vences sube tu rango de E a S.
+
+Camina 2,000 pasos y vence a tu primer jefe hoy.
+
+CÓMO FUNCIONA
+1. Permite Apple Health. Pasos, pisos, calorías activas, sueño y entrenamientos cuentan solos.
+2. Llega al número de un jefe y queda vencido, con XP, almas y reliquias.
+3. Elige qué entrenan tus victorias: Fuerza, Defensa, Velocidad o las tres.
+4. Sube del rango E al S+.
+
+Solo cuenta lo que registró Apple Health. Los números escritos a mano no cuentan.
+
+LA TORRE
+Combates por turnos. Lee el siguiente movimiento del enemigo, respóndelo, llena tu Surge y lanza tu ataque definitivo. Tu entrenamiento y tus reliquias deciden tu fuerza.
+
+CAZA CON AMIGOS
+• Cacerías en dúo y en trío
+• El Worldgate: un jefe gigante que todo el mundo enfrenta cada semana
+• Raids para equipos de cuatro a seis
+
+COMPITE
+• Tabla semanal de pasos
+• La tabla del piso más alto de la torre
+
+¿Necesito un Apple Watch?
+No. El iPhone cuenta pasos y pisos solo.
+
+La app está en inglés.
+
+Gratis para jugar.
+
+
+== nb ==
+
+Name (25/30)
+Awakened: Skritteller RPG
+
+Subtitle (22/30)
+Gåspill med bosskamper
+
+Keywords (98/100)
+skritt,gå,gåtur,turgåing,trening,spill,venner,nivå,rang,anime,søvn,trapper,helse,utfordring,teller
+
+Promotional text (147/170)
+Gå 2 000 skritt og slå din første boss i kveld. Skritt, trapper, trening og søvn løfter rangen din fra E til S. Jakt med venner og klatre i tårnet.
+
+What's New
+Awakened 4.0: hele spillet går nå på jaktene dine.
+
+• Hver boss du slår, gir XP og løfter rangen din.
+• Velg hva du trener: Styrke, Forsvar, Fart eller alle tre.
+• Hunts-fanen: skritt, etasjer, kalorier, søvn og trening, med hver boss langs veien.
+• Skrittveien når S: tre nye bosser på 5 000, 6 000 og 7 000 skritt.
+• En ny Ledger for hver uke, måned og år.
+• Vanene er borte. Historikken din er lagret, og alt du har tjent, er fortsatt ditt.
+
+Description
+AWAKENED: ET GÅ-RPG DER SKRITTENE DINE SLÅR BOSSENE
+
+Awakened er et gåspill og en skritteller for iPhone. Dine ekte skritt, trapper, treningsøkter og søvn fra Apple Health slår bossene, og hver boss du slår, løfter rangen din fra E til S.
+
+Gå 2 000 skritt, og du slår din første boss i kveld.
+
+SLIK FUNGERER DET
+1. Gi tilgang til Apple Health. Skritt, etasjer, aktive kalorier, søvn og treningsøkter teller av seg selv.
+2. Nå bossens tall, så er den slått, med XP, sjeler og relikvier.
+3. Velg hva seirene dine trener: Styrke, Forsvar, Fart eller alle tre.
+4. Klatre fra rang E til S+.
+
+Bare det Apple Health har registrert, teller. Tall som er skrevet inn for hånd, teller ikke.
+
+TÅRNET
+Turbaserte kamper. Les fiendens neste trekk, svar på det, fyll Surge og slipp løs et superangrep. Treningen og relikviene dine avgjør hvor sterk du er.
+
+JAKT SAMMEN
+• Jakt i par og i trio med venner
+• Worldgate: én kjempeboss hele verden kjemper mot hver uke
+• Raid for lag på fire til seks
+
+KONKURRER
+• Ukentlig skrittliste
+• Listen over høyeste etasje i tårnet
+
+Trenger jeg Apple Watch?
+Nei. iPhone teller skritt og etasjer av seg selv.
+
+Appen er på engelsk.
+
+Gratis å spille.
+
+
+== ja ==
+
+Name (21/30)
+Awakened: 歩いて戦う歩数計RPG
+
+Subtitle (18/30)
+ウォーキングでボスを倒す万歩計ゲーム
+
+Keywords (93/100)
+歩数計ゲーム,ウォーキングゲーム,散歩,運動,筋トレ,フィットネス,レベルアップ,ランク,バトル,友達,睡眠,階段,アニメ,冒険,ダンジョン,タワー,ボス戦,ターン制,協力,育成,レイド
+
+Promotional text (59/170)
+今日2,000歩あるいて最初のボスを倒そう。歩数・階段・運動・睡眠でランクがEからSへ。仲間と狩りに出て、塔を登ろう。
+
+What's New
+Awakened 4.0：ゲームのすべてが狩りで進むようになりました。
+
+・ボスを倒すとXPが入り、ランクが上がります。
+・鍛える能力を選択：筋力、防御、スピード、または3つすべて。
+・Huntsタブ：歩数、階数、カロリー、睡眠、ワークアウトと、その道に立つボスを一画面で。
+・歩数の道がSランクまで：5,000歩、6,000歩、7,000歩の新ボス3体。
+・新しいLedger：毎週・毎月・毎年の記録。
+・習慣機能は終了しました。履歴は保存され、獲得したものはすべてそのままです。
+
+Description
+AWAKENED：歩いてボスを倒すウォーキングRPG
+
+Awakenedは、iPhone向けのウォーキングRPG兼歩数計ゲームです。Apple Healthに記録された実際の歩数・階段・ワークアウト・睡眠でボスを倒し、倒すたびにランクがEからSへ上がります。
+
+今日2,000歩あるけば、最初のボスを倒せます。
+
+遊び方
+1. Apple Healthへのアクセスを許可。歩数、上った階数、アクティブカロリー、睡眠、ワークアウトが自動で反映されます。
+2. ボスの目標に届けば撃破。XP、ソウル、レリックが手に入ります。
+3. 勝利で鍛える能力を選択：筋力、防御、スピード、または3つすべて。
+4. ランクEからS+を目指そう。
+
+Apple Healthに記録された数値だけが対象です。手入力の数値は含まれません。
+
+塔（The Ascent）
+ターン制バトル。敵の次の行動を読んで対応し、サージをためて必殺技を放とう。鍛えた能力と装備したレリックが強さを決めます。
+
+仲間と狩る
+・フレンドとのデュオ・トリオ狩り
+・ワールドゲート：世界中のハンターが毎週挑む巨大ボス
+・4〜6人のレイド
+
+競う
+・毎週の歩数ランキング
+・塔の最高到達階ランキング
+
+Apple Watchは必要？
+いいえ。iPhoneだけで歩数と階数を記録できます。
+
+アプリは英語表示です。
+
+基本プレイ無料。
+
+== In-App Event (default locale only) ==
+Name (26/30): Your Steps Now Beat Bosses
+Short description (47/50): Walk 2,000 steps. Beat your first boss tonight.
+Long description (119/120): Awakened 4.0 turns your steps, stairs and sleep into boss fights. Every win raises your rank, and new bosses wait at S.
+Badge: Major Update  ·  Purpose: Appropriate for all users  ·  Priority: High
+Media: out/event-card.png (16:9) and out/event-page.png (9:16). Starts the day 4.0 is live, runs 14 days.
+
 
 Community post, a week before it ships (one topic, pinned)
 

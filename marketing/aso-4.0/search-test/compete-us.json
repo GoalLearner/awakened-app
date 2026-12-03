@@ -1,0 +1,4314 @@
+{
+ "walking tracker": {
+  "count": 87,
+  "top": [
+   {
+    "id": 307861492,
+    "name": "Map My Walk: Walking Tracker",
+    "n": 487497
+   },
+   {
+    "id": 1037595083,
+    "name": "StepsApp Pedometer",
+    "n": 307368
+   },
+   {
+    "id": 1136617388,
+    "name": "Running Walking Tracker Goals",
+    "n": 109543
+   },
+   {
+    "id": 426826309,
+    "name": "Strava: Run, Bike, Walk",
+    "n": 382732
+   },
+   {
+    "id": 600446812,
+    "name": "Pacer Pedometer Step Counter",
+    "n": 338670
+   },
+   {
+    "id": 993667592,
+    "name": "ActivityTracker Pedometer",
+    "n": 102954
+   },
+   {
+    "id": 893236820,
+    "name": "Walking Distance Tracker",
+    "n": 3175
+   },
+   {
+    "id": 300235330,
+    "name": "ASICS Runkeeper—Run Tracker",
+    "n": 382128
+   },
+   {
+    "id": 708359518,
+    "name": "Steps - Activity Tracker",
+    "n": 136541
+   },
+   {
+    "id": 1027151285,
+    "name": "Pedometer α - Step Counter",
+    "n": 175553
+   }
+  ],
+  "mine": null
+ },
+ "walking app": {
+  "count": 94,
+  "top": [
+   {
+    "id": 1037595083,
+    "name": "StepsApp Pedometer",
+    "n": 307368
+   },
+   {
+    "id": 1454213029,
+    "name": "WeWard - Walking Rewards App",
+    "n": 137531
+   },
+   {
+    "id": 307861492,
+    "name": "Map My Walk: Walking Tracker",
+    "n": 487497
+   },
+   {
+    "id": 426826309,
+    "name": "Strava: Run, Bike, Walk",
+    "n": 382732
+   },
+   {
+    "id": 971023427,
+    "name": "Sweatcoin Walking Step Counter",
+    "n": 406111
+   },
+   {
+    "id": 1136617388,
+    "name": "Running Walking Tracker Goals",
+    "n": 109543
+   },
+   {
+    "id": 1457956232,
+    "name": "WalkFit: Steps counter",
+    "n": 165564
+   },
+   {
+    "id": 1556357398,
+    "name": "Pikmin Bloom: Walking Game",
+    "n": 71766
+   },
+   {
+    "id": 1609906813,
+    "name": "CashWalk - Daily Step Counter",
+    "n": 61555
+   },
+   {
+    "id": 600446812,
+    "name": "Pacer Pedometer Step Counter",
+    "n": 338670
+   }
+  ],
+  "mine": null
+ },
+ "walking app with friends": {
+  "count": 89,
+  "top": [
+   {
+    "id": 6477849675,
+    "name": "Stompers: Fun Step Challenge",
+    "n": 16997
+   },
+   {
+    "id": 979101825,
+    "name": "StepUp Pedometer Step Counter",
+    "n": 155091
+   },
+   {
+    "id": 6795368769,
+    "name": "gaggle: walk with friends",
+    "n": 7
+   },
+   {
+    "id": 6754540801,
+    "name": "Steps Club: Walk With Friends",
+    "n": 190
+   },
+   {
+    "id": 1638926773,
+    "name": "Charlie - Walking Charlie",
+    "n": 3333
+   },
+   {
+    "id": 1217028732,
+    "name": "Social Steps",
+    "n": 5207
+   },
+   {
+    "id": 1576484544,
+    "name": "Noom Vibe: Steps with Friends",
+    "n": 21273
+   },
+   {
+    "id": 6758922428,
+    "name": "Sidewalk – Walk Every Block",
+    "n": 1081
+   },
+   {
+    "id": 6761135886,
+    "name": "GiddyUp: Friend Step Challenge",
+    "n": 12
+   },
+   {
+    "id": 6636529552,
+    "name": "WalkTask-Walking Step Counter",
+    "n": 13087
+   }
+  ],
+  "mine": null
+ },
+ "walking app game": {
+  "count": 93,
+  "top": [
+   {
+    "id": 1556357398,
+    "name": "Pikmin Bloom: Walking Game",
+    "n": 71766
+   },
+   {
+    "id": 6795368769,
+    "name": "gaggle: walk with friends",
+    "n": 7
+   },
+   {
+    "id": 1638926773,
+    "name": "Charlie - Walking Charlie",
+    "n": 3333
+   },
+   {
+    "id": 1557127861,
+    "name": "Fantasy Hike",
+    "n": 15135
+   },
+   {
+    "id": 6477849675,
+    "name": "Stompers: Fun Step Challenge",
+    "n": 16997
+   },
+   {
+    "id": 6759085601,
+    "name": "TreasureSteps: Walking Game",
+    "n": 2
+   },
+   {
+    "id": 6756758632,
+    "name": "SideQuest - Walk & Level Up",
+    "n": 228
+   },
+   {
+    "id": 1459604614,
+    "name": "Walk Master",
+    "n": 27164
+   },
+   {
+    "id": 834805518,
+    "name": "Walkr - Gamified Fitness Walk",
+    "n": 8105
+   },
+   {
+    "id": 1454213029,
+    "name": "WeWard - Walking Rewards App",
+    "n": 137531
+   }
+  ],
+  "mine": null
+ },
+ "walking tracker with friends": {
+  "count": 86,
+  "top": [
+   {
+    "id": 6477849675,
+    "name": "Stompers: Fun Step Challenge",
+    "n": 16997
+   },
+   {
+    "id": 979101825,
+    "name": "StepUp Pedometer Step Counter",
+    "n": 155091
+   },
+   {
+    "id": 6754540801,
+    "name": "Steps Club: Walk With Friends",
+    "n": 190
+   },
+   {
+    "id": 1217028732,
+    "name": "Social Steps",
+    "n": 5207
+   },
+   {
+    "id": 6758587648,
+    "name": "Steppers - Step with Friends",
+    "n": 61
+   },
+   {
+    "id": 6768469919,
+    "name": "Step Up Challenge with Friends",
+    "n": 34
+   },
+   {
+    "id": 1576484544,
+    "name": "Noom Vibe: Steps with Friends",
+    "n": 21273
+   },
+   {
+    "id": 6755126064,
+    "name": "Steppa - Step Challenges",
+    "n": 2148
+   },
+   {
+    "id": 600446812,
+    "name": "Pacer Pedometer Step Counter",
+    "n": 338670
+   },
+   {
+    "id": 6795368769,
+    "name": "gaggle: walk with friends",
+    "n": 7
+   }
+  ],
+  "mine": null
+ },
+ "walking tracker game": {
+  "count": 90,
+  "top": [
+   {
+    "id": 1556357398,
+    "name": "Pikmin Bloom: Walking Game",
+    "n": 71766
+   },
+   {
+    "id": 6477849675,
+    "name": "Stompers: Fun Step Challenge",
+    "n": 16997
+   },
+   {
+    "id": 6738853524,
+    "name": "Go Steps Daily: Walking Fun",
+    "n": 83
+   },
+   {
+    "id": 6779428103,
+    "name": "Mettle: A Walking RPG",
+    "n": 58
+   },
+   {
+    "id": 1557127861,
+    "name": "Fantasy Hike",
+    "n": 15135
+   },
+   {
+    "id": 678971662,
+    "name": "The Walk: Fitness Tracker Game",
+    "n": 791
+   },
+   {
+    "id": 6743693862,
+    "name": "PaceFit",
+    "n": 34229
+   },
+   {
+    "id": 1638926773,
+    "name": "Charlie - Walking Charlie",
+    "n": 3333
+   },
+   {
+    "id": 6782560323,
+    "name": "The Snail: Walk for your life",
+    "n": 7
+   },
+   {
+    "id": 6785328555,
+    "name": "Pathlings: Step Tracker Game",
+    "n": 12
+   }
+  ],
+  "mine": null
+ },
+ "fitness walking tracker": {
+  "count": 86,
+  "top": [
+   {
+    "id": 1136617388,
+    "name": "Running Walking Tracker Goals",
+    "n": 109543
+   },
+   {
+    "id": 1208224953,
+    "name": "Apple Fitness",
+    "n": 11751
+   },
+   {
+    "id": 708359518,
+    "name": "Steps - Activity Tracker",
+    "n": 136541
+   },
+   {
+    "id": 1037595083,
+    "name": "StepsApp Pedometer",
+    "n": 307368
+   },
+   {
+    "id": 307861492,
+    "name": "Map My Walk: Walking Tracker",
+    "n": 487497
+   },
+   {
+    "id": 1027151285,
+    "name": "Pedometer α - Step Counter",
+    "n": 175553
+   },
+   {
+    "id": 839671656,
+    "name": "Stepz - Step Counter & Tracker",
+    "n": 32771
+   },
+   {
+    "id": 6787710655,
+    "name": "Walking Tracker - Step Counter",
+    "n": 1
+   },
+   {
+    "id": 426826309,
+    "name": "Strava: Run, Bike, Walk",
+    "n": 382732
+   },
+   {
+    "id": 1434647111,
+    "name": "Walking for Weight Loss",
+    "n": 5596
+   }
+  ],
+  "mine": null
+ },
+ "walking game": {
+  "count": 95,
+  "top": [
+   {
+    "id": 1147002179,
+    "name": "The Trail",
+    "n": 25762
+   },
+   {
+    "id": 6756758632,
+    "name": "SideQuest - Walk & Level Up",
+    "n": 228
+   },
+   {
+    "id": 1556357398,
+    "name": "Pikmin Bloom: Walking Game",
+    "n": 71766
+   },
+   {
+    "id": 1557127861,
+    "name": "Fantasy Hike",
+    "n": 15135
+   },
+   {
+    "id": 6787759710,
+    "name": "Ember Grove: Cozy Walking Game",
+    "n": 14
+   },
+   {
+    "id": 1459604614,
+    "name": "Walk Master",
+    "n": 27164
+   },
+   {
+    "id": 1094138419,
+    "name": "Steppy Pants",
+    "n": 50501
+   },
+   {
+    "id": 6786456056,
+    "name": "Tiny Worlds: Cozy Walking Game",
+    "n": 2
+   },
+   {
+    "id": 6790660223,
+    "name": "Sea Legs:  Walking Game",
+    "n": 0
+   },
+   {
+    "id": 6814282325,
+    "name": "Blocklord: Walking Game",
+    "n": 0
+   }
+  ],
+  "mine": null
+ },
+ "walking games": {
+  "count": 92,
+  "top": [
+   {
+    "id": 1556357398,
+    "name": "Pikmin Bloom: Walking Game",
+    "n": 71766
+   },
+   {
+    "id": 6787759710,
+    "name": "Ember Grove: Cozy Walking Game",
+    "n": 14
+   },
+   {
+    "id": 6756758632,
+    "name": "SideQuest - Walk & Level Up",
+    "n": 228
+   },
+   {
+    "id": 1557127861,
+    "name": "Fantasy Hike",
+    "n": 15135
+   },
+   {
+    "id": 1094591345,
+    "name": "Pokémon GO",
+    "n": 658141
+   },
+   {
+    "id": 6779428103,
+    "name": "Mettle: A Walking RPG",
+    "n": 58
+   },
+   {
+    "id": 834805518,
+    "name": "Walkr - Gamified Fitness Walk",
+    "n": 8105
+   },
+   {
+    "id": 503519713,
+    "name": "Zombies, Run!",
+    "n": 24162
+   },
+   {
+    "id": 6814282325,
+    "name": "Blocklord: Walking Game",
+    "n": 0
+   },
+   {
+    "id": 6786456056,
+    "name": "Tiny Worlds: Cozy Walking Game",
+    "n": 2
+   }
+  ],
+  "mine": null
+ },
+ "walking rpg": {
+  "count": 96,
+  "top": [
+   {
+    "id": 1252580641,
+    "name": "Walking RPG: Fitness Hero Walk",
+    "n": 2132
+   },
+   {
+    "id": 6475605844,
+    "name": "Prado Traveler: Walking RPG",
+    "n": 429
+   },
+   {
+    "id": 6779428103,
+    "name": "Mettle: A Walking RPG",
+    "n": 58
+   },
+   {
+    "id": 6822721906,
+    "name": "Aruquest: Walking RPG",
+    "n": 1
+   },
+   {
+    "id": 1451775309,
+    "name": "Orna: Fantasy RPG Adventure",
+    "n": 5133
+   },
+   {
+    "id": 6817972402,
+    "name": "Sheporia: Walking RPG",
+    "n": 0
+   },
+   {
+    "id": 6795234944,
+    "name": "AdventurePath: Walking RPG",
+    "n": 0
+   },
+   {
+    "id": 6756758632,
+    "name": "SideQuest - Walk & Level Up",
+    "n": 228
+   },
+   {
+    "id": 6791146201,
+    "name": "Kota Go: Walking RPG Adventure",
+    "n": 0
+   },
+   {
+    "id": 6760003631,
+    "name": "TeraStriders –Walking RPG",
+    "n": 19
+   }
+  ],
+  "mine": null
+ },
+ "walk game": {
+  "count": 92,
+  "top": [
+   {
+    "id": 1459604614,
+    "name": "Walk Master",
+    "n": 27164
+   },
+   {
+    "id": 1147002179,
+    "name": "The Trail",
+    "n": 25762
+   },
+   {
+    "id": 1094138419,
+    "name": "Steppy Pants",
+    "n": 50501
+   },
+   {
+    "id": 1544772273,
+    "name": "Fail Run",
+    "n": 34453
+   },
+   {
+    "id": 1556357398,
+    "name": "Pikmin Bloom: Walking Game",
+    "n": 71766
+   },
+   {
+    "id": 1560656677,
+    "name": "Hair Challenge",
+    "n": 429944
+   },
+   {
+    "id": 6738349199,
+    "name": "Walk King - Race on Stairs",
+    "n": 2647
+   },
+   {
+    "id": 1557127861,
+    "name": "Fantasy Hike",
+    "n": 15135
+   },
+   {
+    "id": 834805518,
+    "name": "Walkr - Gamified Fitness Walk",
+    "n": 8105
+   },
+   {
+    "id": 6817135263,
+    "name": "StepHaven: Cozy Walking Game",
+    "n": 34
+   }
+  ],
+  "mine": null
+ },
+ "walk with friends": {
+  "count": 93,
+  "top": [
+   {
+    "id": 6477849675,
+    "name": "Stompers: Fun Step Challenge",
+    "n": 16997
+   },
+   {
+    "id": 6754540801,
+    "name": "Steps Club: Walk With Friends",
+    "n": 190
+   },
+   {
+    "id": 979101825,
+    "name": "StepUp Pedometer Step Counter",
+    "n": 155091
+   },
+   {
+    "id": 6795368769,
+    "name": "gaggle: walk with friends",
+    "n": 7
+   },
+   {
+    "id": 1008343335,
+    "name": "Walk With Friends!",
+    "n": 3
+   },
+   {
+    "id": 6747953994,
+    "name": "Kanatago: Walk With Friends",
+    "n": 0
+   },
+   {
+    "id": 6796821545,
+    "name": "Walkmore: Walk With Friends",
+    "n": 0
+   },
+   {
+    "id": 1217028732,
+    "name": "Social Steps",
+    "n": 5207
+   },
+   {
+    "id": 6779945801,
+    "name": "Jaunt: walk with friends",
+    "n": 0
+   },
+   {
+    "id": 426826309,
+    "name": "Strava: Run, Bike, Walk",
+    "n": 382732
+   }
+  ],
+  "mine": null
+ },
+ "walking adventure": {
+  "count": 94,
+  "top": [
+   {
+    "id": 1556357398,
+    "name": "Pikmin Bloom: Walking Game",
+    "n": 71766
+   },
+   {
+    "id": 1557127861,
+    "name": "Fantasy Hike",
+    "n": 15135
+   },
+   {
+    "id": 6761420865,
+    "name": "Terra Incognita: Walking Game",
+    "n": 2
+   },
+   {
+    "id": 6753733703,
+    "name": "Thru: Virtual Hiking",
+    "n": 146
+   },
+   {
+    "id": 6471857055,
+    "name": "Quest Adventure",
+    "n": 0
+   },
+   {
+    "id": 503519713,
+    "name": "Zombies, Run!",
+    "n": 24162
+   },
+   {
+    "id": 1278846799,
+    "name": "Walks by Life’s an Adventure",
+    "n": 0
+   },
+   {
+    "id": 6736933313,
+    "name": "Destplore: Outdoor adventures",
+    "n": 3
+   },
+   {
+    "id": 1534844520,
+    "name": "Walk Your Hood Walking Spree",
+    "n": 0
+   },
+   {
+    "id": 6450685741,
+    "name": "StepEarth - Walking Adventure",
+    "n": 3
+   }
+  ],
+  "mine": null
+ },
+ "walking app tracker": {
+  "count": 91,
+  "top": [
+   {
+    "id": 307861492,
+    "name": "Map My Walk: Walking Tracker",
+    "n": 487497
+   },
+   {
+    "id": 1037595083,
+    "name": "StepsApp Pedometer",
+    "n": 307368
+   },
+   {
+    "id": 1136617388,
+    "name": "Running Walking Tracker Goals",
+    "n": 109543
+   },
+   {
+    "id": 426826309,
+    "name": "Strava: Run, Bike, Walk",
+    "n": 382732
+   },
+   {
+    "id": 600446812,
+    "name": "Pacer Pedometer Step Counter",
+    "n": 338670
+   },
+   {
+    "id": 300235330,
+    "name": "ASICS Runkeeper—Run Tracker",
+    "n": 382128
+   },
+   {
+    "id": 708359518,
+    "name": "Steps - Activity Tracker",
+    "n": 136541
+   },
+   {
+    "id": 993667592,
+    "name": "ActivityTracker Pedometer",
+    "n": 102954
+   },
+   {
+    "id": 893236820,
+    "name": "Walking Distance Tracker",
+    "n": 3175
+   },
+   {
+    "id": 1457956232,
+    "name": "WalkFit: Steps counter",
+    "n": 165564
+   }
+  ],
+  "mine": null
+ },
+ "step counter": {
+  "count": 93,
+  "top": [
+   {
+    "id": 1037595083,
+    "name": "StepsApp Pedometer",
+    "n": 307368
+   },
+   {
+    "id": 600446812,
+    "name": "Pacer Pedometer Step Counter",
+    "n": 338670
+   },
+   {
+    "id": 1208224953,
+    "name": "Apple Fitness",
+    "n": 11751
+   },
+   {
+    "id": 708359518,
+    "name": "Steps - Activity Tracker",
+    "n": 136541
+   },
+   {
+    "id": 712286167,
+    "name": "Pedometer++",
+    "n": 186105
+   },
+   {
+    "id": 1027151285,
+    "name": "Pedometer α - Step Counter",
+    "n": 175553
+   },
+   {
+    "id": 979101825,
+    "name": "StepUp Pedometer Step Counter",
+    "n": 155091
+   },
+   {
+    "id": 1602546738,
+    "name": "Steps  - Simple Pedometer",
+    "n": 6492
+   },
+   {
+    "id": 719208154,
+    "name": "Steps: Step Counter, Pedometer",
+    "n": 19513
+   },
+   {
+    "id": 971023427,
+    "name": "Sweatcoin Walking Step Counter",
+    "n": 406111
+   }
+  ],
+  "mine": null
+ },
+ "step tracker": {
+  "count": 91,
+  "top": [
+   {
+    "id": 1037595083,
+    "name": "StepsApp Pedometer",
+    "n": 307368
+   },
+   {
+    "id": 600446812,
+    "name": "Pacer Pedometer Step Counter",
+    "n": 338670
+   },
+   {
+    "id": 1208224953,
+    "name": "Apple Fitness",
+    "n": 11751
+   },
+   {
+    "id": 708359518,
+    "name": "Steps - Activity Tracker",
+    "n": 136541
+   },
+   {
+    "id": 1483193691,
+    "name": "Step Tracker · Step Counter",
+    "n": 1544
+   },
+   {
+    "id": 1027151285,
+    "name": "Pedometer α - Step Counter",
+    "n": 175553
+   },
+   {
+    "id": 979101825,
+    "name": "StepUp Pedometer Step Counter",
+    "n": 155091
+   },
+   {
+    "id": 1262697756,
+    "name": "MySteps - Step Counter",
+    "n": 45925
+   },
+   {
+    "id": 993667592,
+    "name": "ActivityTracker Pedometer",
+    "n": 102954
+   },
+   {
+    "id": 712286167,
+    "name": "Pedometer++",
+    "n": 186105
+   }
+  ],
+  "mine": null
+ },
+ "step counter with friends": {
+  "count": 88,
+  "top": [
+   {
+    "id": 6477849675,
+    "name": "Stompers: Fun Step Challenge",
+    "n": 16997
+   },
+   {
+    "id": 979101825,
+    "name": "StepUp Pedometer Step Counter",
+    "n": 155091
+   },
+   {
+    "id": 6761135886,
+    "name": "GiddyUp: Friend Step Challenge",
+    "n": 12
+   },
+   {
+    "id": 6762203999,
+    "name": "Stride: Social Step Counter",
+    "n": 2
+   },
+   {
+    "id": 6772221417,
+    "name": "Walkie - Step Counter",
+    "n": 0
+   },
+   {
+    "id": 1217028732,
+    "name": "Social Steps",
+    "n": 5207
+   },
+   {
+    "id": 1037595083,
+    "name": "StepsApp Pedometer",
+    "n": 307368
+   },
+   {
+    "id": 6755126064,
+    "name": "Steppa - Step Challenges",
+    "n": 2148
+   },
+   {
+    "id": 6758587648,
+    "name": "Steppers - Step with Friends",
+    "n": 61
+   },
+   {
+    "id": 6754540801,
+    "name": "Steps Club: Walk With Friends",
+    "n": 190
+   }
+  ],
+  "mine": null
+ },
+ "step counter game": {
+  "count": 91,
+  "top": [
+   {
+    "id": 6477849675,
+    "name": "Stompers: Fun Step Challenge",
+    "n": 16997
+   },
+   {
+    "id": 6779428103,
+    "name": "Mettle: A Walking RPG",
+    "n": 58
+   },
+   {
+    "id": 1556357398,
+    "name": "Pikmin Bloom: Walking Game",
+    "n": 71766
+   },
+   {
+    "id": 6781800629,
+    "name": "Stepies: Step Counter Game",
+    "n": 0
+   },
+   {
+    "id": 834805518,
+    "name": "Walkr - Gamified Fitness Walk",
+    "n": 8105
+   },
+   {
+    "id": 1557127861,
+    "name": "Fantasy Hike",
+    "n": 15135
+   },
+   {
+    "id": 6775110285,
+    "name": "Step Counter & Fish: AquaSteps",
+    "n": 0
+   },
+   {
+    "id": 6776268136,
+    "name": "Radstep: Step Counter RPG",
+    "n": 0
+   },
+   {
+    "id": 6762612202,
+    "name": "Walking Games : Pixel Step",
+    "n": 4
+   },
+   {
+    "id": 6578452451,
+    "name": "Joy Walk: Step Counter Game",
+    "n": 49
+   }
+  ],
+  "mine": null
+ },
+ "step tracker with friends": {
+  "count": 95,
+  "top": [
+   {
+    "id": 6477849675,
+    "name": "Stompers: Fun Step Challenge",
+    "n": 16997
+   },
+   {
+    "id": 979101825,
+    "name": "StepUp Pedometer Step Counter",
+    "n": 155091
+   },
+   {
+    "id": 6758587648,
+    "name": "Steppers - Step with Friends",
+    "n": 61
+   },
+   {
+    "id": 6754540801,
+    "name": "Steps Club: Walk With Friends",
+    "n": 190
+   },
+   {
+    "id": 1217028732,
+    "name": "Social Steps",
+    "n": 5207
+   },
+   {
+    "id": 6761135886,
+    "name": "GiddyUp: Friend Step Challenge",
+    "n": 12
+   },
+   {
+    "id": 6759309736,
+    "name": "Step Bro: Social Step Tracking",
+    "n": 21
+   },
+   {
+    "id": 1576484544,
+    "name": "Noom Vibe: Steps with Friends",
+    "n": 21273
+   },
+   {
+    "id": 708359518,
+    "name": "Steps - Activity Tracker",
+    "n": 136541
+   },
+   {
+    "id": 839671656,
+    "name": "Stepz - Step Counter & Tracker",
+    "n": 32771
+   }
+  ],
+  "mine": null
+ },
+ "step tracker game": {
+  "count": 96,
+  "top": [
+   {
+    "id": 6477849675,
+    "name": "Stompers: Fun Step Challenge",
+    "n": 16997
+   },
+   {
+    "id": 1556357398,
+    "name": "Pikmin Bloom: Walking Game",
+    "n": 71766
+   },
+   {
+    "id": 1638926773,
+    "name": "Charlie - Walking Charlie",
+    "n": 3333
+   },
+   {
+    "id": 834805518,
+    "name": "Walkr - Gamified Fitness Walk",
+    "n": 8105
+   },
+   {
+    "id": 1557127861,
+    "name": "Fantasy Hike",
+    "n": 15135
+   },
+   {
+    "id": 6817135263,
+    "name": "StepHaven: Cozy Walking Game",
+    "n": 34
+   },
+   {
+    "id": 979101825,
+    "name": "StepUp Pedometer Step Counter",
+    "n": 155091
+   },
+   {
+    "id": 708359518,
+    "name": "Steps - Activity Tracker",
+    "n": 136541
+   },
+   {
+    "id": 6760113106,
+    "name": "Lord of the Steps",
+    "n": 366
+   },
+   {
+    "id": 6755126064,
+    "name": "Steppa - Step Challenges",
+    "n": 2148
+   }
+  ],
+  "mine": null
+ },
+ "step game": {
+  "count": 91,
+  "top": [
+   {
+    "id": 1094138419,
+    "name": "Steppy Pants",
+    "n": 50501
+   },
+   {
+    "id": 6477849675,
+    "name": "Stompers: Fun Step Challenge",
+    "n": 16997
+   },
+   {
+    "id": 1556357398,
+    "name": "Pikmin Bloom: Walking Game",
+    "n": 71766
+   },
+   {
+    "id": 6779428103,
+    "name": "Mettle: A Walking RPG",
+    "n": 58
+   },
+   {
+    "id": 6781800629,
+    "name": "Stepies: Step Counter Game",
+    "n": 0
+   },
+   {
+    "id": 834805518,
+    "name": "Walkr - Gamified Fitness Walk",
+    "n": 8105
+   },
+   {
+    "id": 1557127861,
+    "name": "Fantasy Hike",
+    "n": 15135
+   },
+   {
+    "id": 6762612202,
+    "name": "Walking Games : Pixel Step",
+    "n": 4
+   },
+   {
+    "id": 6759688467,
+    "name": "Steppy: Step Challenge Game",
+    "n": 0
+   },
+   {
+    "id": 1254196799,
+    "name": "A Step Ahead Challenge",
+    "n": 7196
+   }
+  ],
+  "mine": null
+ },
+ "steps game": {
+  "count": 96,
+  "top": [
+   {
+    "id": 6477849675,
+    "name": "Stompers: Fun Step Challenge",
+    "n": 16997
+   },
+   {
+    "id": 6779428103,
+    "name": "Mettle: A Walking RPG",
+    "n": 58
+   },
+   {
+    "id": 1556357398,
+    "name": "Pikmin Bloom: Walking Game",
+    "n": 71766
+   },
+   {
+    "id": 1094138419,
+    "name": "Steppy Pants",
+    "n": 50501
+   },
+   {
+    "id": 1252580641,
+    "name": "Walking RPG: Fitness Hero Walk",
+    "n": 2132
+   },
+   {
+    "id": 834805518,
+    "name": "Walkr - Gamified Fitness Walk",
+    "n": 8105
+   },
+   {
+    "id": 1557127861,
+    "name": "Fantasy Hike",
+    "n": 15135
+   },
+   {
+    "id": 1532881399,
+    "name": "Stepets: Walking Pet Simulator",
+    "n": 264
+   },
+   {
+    "id": 6781800629,
+    "name": "Stepies: Step Counter Game",
+    "n": 0
+   },
+   {
+    "id": 6787759710,
+    "name": "Ember Grove: Cozy Walking Game",
+    "n": 14
+   }
+  ],
+  "mine": null
+ },
+ "steps with friends": {
+  "count": 92,
+  "top": [
+   {
+    "id": 6477849675,
+    "name": "Stompers: Fun Step Challenge",
+    "n": 16997
+   },
+   {
+    "id": 979101825,
+    "name": "StepUp Pedometer Step Counter",
+    "n": 155091
+   },
+   {
+    "id": 1217028732,
+    "name": "Social Steps",
+    "n": 5207
+   },
+   {
+    "id": 6761135886,
+    "name": "GiddyUp: Friend Step Challenge",
+    "n": 12
+   },
+   {
+    "id": 6757586222,
+    "name": "Steppy: Steps with Friends",
+    "n": 0
+   },
+   {
+    "id": 1576484544,
+    "name": "Noom Vibe: Steps with Friends",
+    "n": 21273
+   },
+   {
+    "id": 6754540801,
+    "name": "Steps Club: Walk With Friends",
+    "n": 190
+   },
+   {
+    "id": 6760978464,
+    "name": "Rivo - Steps with Friends",
+    "n": 21
+   },
+   {
+    "id": 6758908160,
+    "name": "Step Up: Walking With Friends",
+    "n": 1
+   },
+   {
+    "id": 1037595083,
+    "name": "StepsApp Pedometer",
+    "n": 307368
+   }
+  ],
+  "mine": null
+ },
+ "step challenge": {
+  "count": 97,
+  "top": [
+   {
+    "id": 979101825,
+    "name": "StepUp Pedometer Step Counter",
+    "n": 155091
+   },
+   {
+    "id": 6477849675,
+    "name": "Stompers: Fun Step Challenge",
+    "n": 16997
+   },
+   {
+    "id": 1056175729,
+    "name": "StepBet: Walk, Get Active, Win",
+    "n": 23700
+   },
+   {
+    "id": 1484402218,
+    "name": "Stridekick Activity Challenges",
+    "n": 4690
+   },
+   {
+    "id": 6761135886,
+    "name": "GiddyUp: Friend Step Challenge",
+    "n": 12
+   },
+   {
+    "id": 1051342211,
+    "name": "Challenges - Compete, Get Fit",
+    "n": 5729
+   },
+   {
+    "id": 1538884989,
+    "name": "Strive: Step Challenge App",
+    "n": 3081
+   },
+   {
+    "id": 1037595083,
+    "name": "StepsApp Pedometer",
+    "n": 307368
+   },
+   {
+    "id": 6745783333,
+    "name": "Lawa: Step Challenge",
+    "n": 0
+   },
+   {
+    "id": 1217028732,
+    "name": "Social Steps",
+    "n": 5207
+   }
+  ],
+  "mine": null
+ },
+ "step challenge with friends": {
+  "count": 99,
+  "top": [
+   {
+    "id": 979101825,
+    "name": "StepUp Pedometer Step Counter",
+    "n": 155091
+   },
+   {
+    "id": 6477849675,
+    "name": "Stompers: Fun Step Challenge",
+    "n": 16997
+   },
+   {
+    "id": 1484402218,
+    "name": "Stridekick Activity Challenges",
+    "n": 4690
+   },
+   {
+    "id": 6768469919,
+    "name": "Step Up Challenge with Friends",
+    "n": 34
+   },
+   {
+    "id": 6761135886,
+    "name": "GiddyUp: Friend Step Challenge",
+    "n": 12
+   },
+   {
+    "id": 6754540801,
+    "name": "Steps Club: Walk With Friends",
+    "n": 190
+   },
+   {
+    "id": 6760217445,
+    "name": "Outpace: Daily Step Challenges",
+    "n": 1
+   },
+   {
+    "id": 6755126064,
+    "name": "Steppa - Step Challenges",
+    "n": 2148
+   },
+   {
+    "id": 6762203999,
+    "name": "Stride: Social Step Counter",
+    "n": 2
+   },
+   {
+    "id": 6758587648,
+    "name": "Steppers - Step with Friends",
+    "n": 61
+   }
+  ],
+  "mine": null
+ },
+ "steps challenge": {
+  "count": 97,
+  "top": [
+   {
+    "id": 979101825,
+    "name": "StepUp Pedometer Step Counter",
+    "n": 155091
+   },
+   {
+    "id": 6477849675,
+    "name": "Stompers: Fun Step Challenge",
+    "n": 16997
+   },
+   {
+    "id": 1056175729,
+    "name": "StepBet: Walk, Get Active, Win",
+    "n": 23700
+   },
+   {
+    "id": 6761135886,
+    "name": "GiddyUp: Friend Step Challenge",
+    "n": 12
+   },
+   {
+    "id": 1484402218,
+    "name": "Stridekick Activity Challenges",
+    "n": 4690
+   },
+   {
+    "id": 1051342211,
+    "name": "Challenges - Compete, Get Fit",
+    "n": 5729
+   },
+   {
+    "id": 1538884989,
+    "name": "Strive: Step Challenge App",
+    "n": 3081
+   },
+   {
+    "id": 1217028732,
+    "name": "Social Steps",
+    "n": 5207
+   },
+   {
+    "id": 1454808513,
+    "name": "Steps: Make Money & Earn Cash",
+    "n": 14315
+   },
+   {
+    "id": 6745783333,
+    "name": "Lawa: Step Challenge",
+    "n": 0
+   }
+  ],
+  "mine": null
+ },
+ "step competition": {
+  "count": 95,
+  "top": [
+   {
+    "id": 6477849675,
+    "name": "Stompers: Fun Step Challenge",
+    "n": 16997
+   },
+   {
+    "id": 979101825,
+    "name": "StepUp Pedometer Step Counter",
+    "n": 155091
+   },
+   {
+    "id": 6761135886,
+    "name": "GiddyUp: Friend Step Challenge",
+    "n": 12
+   },
+   {
+    "id": 1037595083,
+    "name": "StepsApp Pedometer",
+    "n": 307368
+   },
+   {
+    "id": 6758587648,
+    "name": "Steppers - Step with Friends",
+    "n": 61
+   },
+   {
+    "id": 1217028732,
+    "name": "Social Steps",
+    "n": 5207
+   },
+   {
+    "id": 6759205235,
+    "name": "FTW - Step Competition",
+    "n": 1
+   },
+   {
+    "id": 1051342211,
+    "name": "Challenges - Compete, Get Fit",
+    "n": 5729
+   },
+   {
+    "id": 1538884989,
+    "name": "Strive: Step Challenge App",
+    "n": 3081
+   },
+   {
+    "id": 6759688467,
+    "name": "Steppy: Step Challenge Game",
+    "n": 0
+   }
+  ],
+  "mine": null
+ },
+ "pedometer": {
+  "count": 91,
+  "top": [
+   {
+    "id": 712286167,
+    "name": "Pedometer++",
+    "n": 186105
+   },
+   {
+    "id": 1027151285,
+    "name": "Pedometer α - Step Counter",
+    "n": 175553
+   },
+   {
+    "id": 1037595083,
+    "name": "StepsApp Pedometer",
+    "n": 307368
+   },
+   {
+    "id": 600446812,
+    "name": "Pacer Pedometer Step Counter",
+    "n": 338670
+   },
+   {
+    "id": 1286965867,
+    "name": "Pedometer & Step Counter",
+    "n": 12964
+   },
+   {
+    "id": 1602546738,
+    "name": "Steps  - Simple Pedometer",
+    "n": 6492
+   },
+   {
+    "id": 993667592,
+    "name": "ActivityTracker Pedometer",
+    "n": 102954
+   },
+   {
+    "id": 708359518,
+    "name": "Steps - Activity Tracker",
+    "n": 136541
+   },
+   {
+    "id": 1457975722,
+    "name": "Pedometer - Run & Step Counter",
+    "n": 3412
+   },
+   {
+    "id": 839671656,
+    "name": "Stepz - Step Counter & Tracker",
+    "n": 32771
+   }
+  ],
+  "mine": null
+ },
+ "pedometer step counter": {
+  "count": 90,
+  "top": [
+   {
+    "id": 1027151285,
+    "name": "Pedometer α - Step Counter",
+    "n": 175553
+   },
+   {
+    "id": 712286167,
+    "name": "Pedometer++",
+    "n": 186105
+   },
+   {
+    "id": 1037595083,
+    "name": "StepsApp Pedometer",
+    "n": 307368
+   },
+   {
+    "id": 1525549932,
+    "name": "Step Counter Pedometer doSteps",
+    "n": 1179
+   },
+   {
+    "id": 6743419822,
+    "name": "Pedometer Step Counter",
+    "n": 5
+   },
+   {
+    "id": 600446812,
+    "name": "Pacer Pedometer Step Counter",
+    "n": 338670
+   },
+   {
+    "id": 1286965867,
+    "name": "Pedometer & Step Counter",
+    "n": 12964
+   },
+   {
+    "id": 1602546738,
+    "name": "Steps  - Simple Pedometer",
+    "n": 6492
+   },
+   {
+    "id": 719208154,
+    "name": "Steps: Step Counter, Pedometer",
+    "n": 19513
+   },
+   {
+    "id": 1514710792,
+    "name": "Pedometer: Step counter",
+    "n": 1463
+   }
+  ],
+  "mine": null
+ },
+ "pedometer game": {
+  "count": 92,
+  "top": [
+   {
+    "id": 1556357398,
+    "name": "Pikmin Bloom: Walking Game",
+    "n": 71766
+   },
+   {
+    "id": 6795301776,
+    "name": "StepQuest: Pedometer RPG",
+    "n": 0
+   },
+   {
+    "id": 6817135263,
+    "name": "StepHaven: Cozy Walking Game",
+    "n": 34
+   },
+   {
+    "id": 6825537638,
+    "name": "WalkBuddy: Step Counter Pet",
+    "n": 0
+   },
+   {
+    "id": 686364904,
+    "name": "Wokamon: pedometer tamagotchi",
+    "n": 1546
+   },
+   {
+    "id": 6752858823,
+    "name": "Walking Simulator Fitness Game",
+    "n": 0
+   },
+   {
+    "id": 6475605844,
+    "name": "Prado Traveler: Walking RPG",
+    "n": 429
+   },
+   {
+    "id": 1557127861,
+    "name": "Fantasy Hike",
+    "n": 15135
+   },
+   {
+    "id": 834805518,
+    "name": "Walkr - Gamified Fitness Walk",
+    "n": 8105
+   },
+   {
+    "id": 6791067919,
+    "name": "StepCat: Step Tracker",
+    "n": 5
+   }
+  ],
+  "mine": null
+ },
+ "steps app pedometer": {
+  "count": 90,
+  "top": [
+   {
+    "id": 1037595083,
+    "name": "StepsApp Pedometer",
+    "n": 307368
+   },
+   {
+    "id": 719208154,
+    "name": "Steps: Step Counter, Pedometer",
+    "n": 19513
+   },
+   {
+    "id": 712286167,
+    "name": "Pedometer++",
+    "n": 186105
+   },
+   {
+    "id": 1027151285,
+    "name": "Pedometer α - Step Counter",
+    "n": 175553
+   },
+   {
+    "id": 1602546738,
+    "name": "Steps  - Simple Pedometer",
+    "n": 6492
+   },
+   {
+    "id": 426826309,
+    "name": "Strava: Run, Bike, Walk",
+    "n": 382732
+   },
+   {
+    "id": 708359518,
+    "name": "Steps - Activity Tracker",
+    "n": 136541
+   },
+   {
+    "id": 979101825,
+    "name": "StepUp Pedometer Step Counter",
+    "n": 155091
+   },
+   {
+    "id": 600446812,
+    "name": "Pacer Pedometer Step Counter",
+    "n": 338670
+   },
+   {
+    "id": 6450386039,
+    "name": "Steps Tracker & Counter App",
+    "n": 119
+   }
+  ],
+  "mine": null
+ },
+ "steps tracker": {
+  "count": 90,
+  "top": [
+   {
+    "id": 1037595083,
+    "name": "StepsApp Pedometer",
+    "n": 307368
+   },
+   {
+    "id": 708359518,
+    "name": "Steps - Activity Tracker",
+    "n": 136541
+   },
+   {
+    "id": 1208224953,
+    "name": "Apple Fitness",
+    "n": 11751
+   },
+   {
+    "id": 600446812,
+    "name": "Pacer Pedometer Step Counter",
+    "n": 338670
+   },
+   {
+    "id": 712286167,
+    "name": "Pedometer++",
+    "n": 186105
+   },
+   {
+    "id": 979101825,
+    "name": "StepUp Pedometer Step Counter",
+    "n": 155091
+   },
+   {
+    "id": 839671656,
+    "name": "Stepz - Step Counter & Tracker",
+    "n": 32771
+   },
+   {
+    "id": 1027151285,
+    "name": "Pedometer α - Step Counter",
+    "n": 175553
+   },
+   {
+    "id": 1602546738,
+    "name": "Steps  - Simple Pedometer",
+    "n": 6492
+   },
+   {
+    "id": 971023427,
+    "name": "Sweatcoin Walking Step Counter",
+    "n": 406111
+   }
+  ],
+  "mine": null
+ },
+ "fitness game": {
+  "count": 93,
+  "top": [
+   {
+    "id": 6448081563,
+    "name": "Liftoff - Ranked Gym Workouts",
+    "n": 105384
+   },
+   {
+    "id": 6624294081,
+    "name": "LEVELING: Fitness",
+    "n": 892
+   },
+   {
+    "id": 1574460221,
+    "name": "JustFit: Lazy Workout & Fit",
+    "n": 215880
+   },
+   {
+    "id": 503519713,
+    "name": "Zombies, Run!",
+    "n": 24162
+   },
+   {
+    "id": 1478629374,
+    "name": "Idle Fitness Gym Tycoon - Game",
+    "n": 58496
+   },
+   {
+    "id": 1602746868,
+    "name": "Fitscape - Fitness RPG Quests",
+    "n": 74
+   },
+   {
+    "id": 1525680837,
+    "name": "Idle Workout Master: Boxbun",
+    "n": 28436
+   },
+   {
+    "id": 1557127861,
+    "name": "Fantasy Hike",
+    "n": 15135
+   },
+   {
+    "id": 1406530780,
+    "name": "Fit the Fat 3",
+    "n": 14548
+   },
+   {
+    "id": 1553158383,
+    "name": "Active Arcade",
+    "n": 1135
+   }
+  ],
+  "mine": null
+ },
+ "fitness rpg": {
+  "count": 97,
+  "top": [
+   {
+    "id": 1252580641,
+    "name": "Walking RPG: Fitness Hero Walk",
+    "n": 2132
+   },
+   {
+    "id": 6824487790,
+    "name": "FitQuest Online: Fitness RPG",
+    "n": 0
+   },
+   {
+    "id": 1602746868,
+    "name": "Fitscape - Fitness RPG Quests",
+    "n": 74
+   },
+   {
+    "id": 6624294081,
+    "name": "LEVELING: Fitness",
+    "n": 892
+   },
+   {
+    "id": 6475605844,
+    "name": "Prado Traveler: Walking RPG",
+    "n": 429
+   },
+   {
+    "id": 6755092670,
+    "name": "Ascended: Fitness RPG",
+    "n": 89
+   },
+   {
+    "id": 6805216347,
+    "name": "Movelore: Fitness RPG",
+    "n": 2
+   },
+   {
+    "id": 6821288178,
+    "name": "CharacterSheet: Fitness RPG",
+    "n": 0
+   },
+   {
+    "id": 6822376451,
+    "name": "Heartforge: Fitness RPG",
+    "n": 3
+   },
+   {
+    "id": 6790967364,
+    "name": "Fitness RPG - GymQuest",
+    "n": 2
+   }
+  ],
+  "mine": null
+ },
+ "rpg fitness": {
+  "count": 97,
+  "top": [
+   {
+    "id": 6747327768,
+    "name": "RPGFitness: Workout Tracker",
+    "n": 37
+   },
+   {
+    "id": 6760130776,
+    "name": "Workout Tracker - RPG Fitness",
+    "n": 7
+   },
+   {
+    "id": 6624294081,
+    "name": "LEVELING: Fitness",
+    "n": 892
+   },
+   {
+    "id": 6475605844,
+    "name": "Prado Traveler: Walking RPG",
+    "n": 429
+   },
+   {
+    "id": 6790441989,
+    "name": "Battle Buddies: Fitness RPG",
+    "n": 0
+   },
+   {
+    "id": 1252580641,
+    "name": "Walking RPG: Fitness Hero Walk",
+    "n": 2132
+   },
+   {
+    "id": 6448081563,
+    "name": "Liftoff - Ranked Gym Workouts",
+    "n": 105384
+   },
+   {
+    "id": 6782316565,
+    "name": "Pushup RPG: Fitness Quest",
+    "n": 1346
+   },
+   {
+    "id": 6755092670,
+    "name": "Ascended: Fitness RPG",
+    "n": 89
+   },
+   {
+    "id": 6761436714,
+    "name": "GainsQuest: Fitness RPG",
+    "n": 0
+   }
+  ],
+  "mine": 89
+ },
+ "fitness quest": {
+  "count": 90,
+  "top": [
+   {
+    "id": 6502337174,
+    "name": "Quest Fitness Club",
+    "n": 0
+   },
+   {
+    "id": 6782316565,
+    "name": "Pushup RPG: Fitness Quest",
+    "n": 1346
+   },
+   {
+    "id": 6761634387,
+    "name": "Departure: Fitness Quest",
+    "n": 7
+   },
+   {
+    "id": 6760473341,
+    "name": "Fitness Quest",
+    "n": 0
+   },
+   {
+    "id": 6744162065,
+    "name": "Fitness Quest 10",
+    "n": 0
+   },
+   {
+    "id": 6806630880,
+    "name": "Repborne: Push-Up Duels",
+    "n": 65
+   },
+   {
+    "id": 6743036247,
+    "name": "Arise: Level Up Workout Game",
+    "n": 20990
+   },
+   {
+    "id": 6749405784,
+    "name": "PushUp Time: App Blocker",
+    "n": 11604
+   },
+   {
+    "id": 6760858467,
+    "name": "Iron Quest : Fitness RPG",
+    "n": 1
+   },
+   {
+    "id": 6760598527,
+    "name": "XPG: Fitness RPG",
+    "n": 3
+   }
+  ],
+  "mine": null
+ },
+ "fitness adventure": {
+  "count": 88,
+  "top": [
+   {
+    "id": 1557127861,
+    "name": "Fantasy Hike",
+    "n": 15135
+   },
+   {
+    "id": 6755092670,
+    "name": "Ascended: Fitness RPG",
+    "n": 89
+   },
+   {
+    "id": 6475605844,
+    "name": "Prado Traveler: Walking RPG",
+    "n": 429
+   },
+   {
+    "id": 1252580641,
+    "name": "Walking RPG: Fitness Hero Walk",
+    "n": 2132
+   },
+   {
+    "id": 6800484315,
+    "name": "The Fitness Adventure",
+    "n": 4
+   },
+   {
+    "id": 1661150864,
+    "name": "The Fan of the Rings",
+    "n": 14
+   },
+   {
+    "id": 1360949647,
+    "name": "Stealth Fitness",
+    "n": 8317
+   },
+   {
+    "id": 834805518,
+    "name": "Walkr - Gamified Fitness Walk",
+    "n": 8105
+   },
+   {
+    "id": 1602746868,
+    "name": "Fitscape - Fitness RPG Quests",
+    "n": 74
+   },
+   {
+    "id": 6499099763,
+    "name": "Level-UP : Fitness",
+    "n": 177
+   }
+  ],
+  "mine": null
+ },
+ "workout game": {
+  "count": 97,
+  "top": [
+   {
+    "id": 1574460221,
+    "name": "JustFit: Lazy Workout & Fit",
+    "n": 215880
+   },
+   {
+    "id": 1525680837,
+    "name": "Idle Workout Master: Boxbun",
+    "n": 28436
+   },
+   {
+    "id": 6448081563,
+    "name": "Liftoff - Ranked Gym Workouts",
+    "n": 105384
+   },
+   {
+    "id": 6762318743,
+    "name": "Push Up Arena - Fitness Game",
+    "n": 4561
+   },
+   {
+    "id": 1502821429,
+    "name": "Idle Workout !",
+    "n": 3025
+   },
+   {
+    "id": 1580007860,
+    "name": "Idle Gym Life: Muscle Clicker",
+    "n": 33359
+   },
+   {
+    "id": 6813092186,
+    "name": "Miyabi: Anime Fitness RPG",
+    "n": 5
+   },
+   {
+    "id": 6777393163,
+    "name": "MOVEGO: Immersive Workout",
+    "n": 2
+   },
+   {
+    "id": 1406530780,
+    "name": "Fit the Fat 3",
+    "n": 14548
+   },
+   {
+    "id": 1492453140,
+    "name": "Gym Workout Fitness Tycoon Sim",
+    "n": 2301
+   }
+  ],
+  "mine": null
+ },
+ "workout games": {
+  "count": 98,
+  "top": [
+   {
+    "id": 1525680837,
+    "name": "Idle Workout Master: Boxbun",
+    "n": 28436
+   },
+   {
+    "id": 1377062485,
+    "name": "Fitness Gym Bodybuilding Pump",
+    "n": 715
+   },
+   {
+    "id": 1574460221,
+    "name": "JustFit: Lazy Workout & Fit",
+    "n": 215880
+   },
+   {
+    "id": 1502821429,
+    "name": "Idle Workout !",
+    "n": 3025
+   },
+   {
+    "id": 1580007860,
+    "name": "Idle Gym Life: Muscle Clicker",
+    "n": 33359
+   },
+   {
+    "id": 992309647,
+    "name": "Fit the Fat 2",
+    "n": 9894
+   },
+   {
+    "id": 6812982362,
+    "name": "Camera Fitness: Workout Games",
+    "n": 0
+   },
+   {
+    "id": 1492453140,
+    "name": "Gym Workout Fitness Tycoon Sim",
+    "n": 2301
+   },
+   {
+    "id": 1478629374,
+    "name": "Idle Fitness Gym Tycoon - Game",
+    "n": 58496
+   },
+   {
+    "id": 6465176293,
+    "name": "Workout Master: Strongest Man",
+    "n": 0
+   }
+  ],
+  "mine": null
+ },
+ "workout rpg": {
+  "count": 95,
+  "top": [
+   {
+    "id": 6827804631,
+    "name": "Rankbound: Workout RPG",
+    "n": 0
+   },
+   {
+    "id": 6760130776,
+    "name": "Workout Tracker - RPG Fitness",
+    "n": 7
+   },
+   {
+    "id": 6755652663,
+    "name": "Ascend: Fitness RPG Gym Log",
+    "n": 35
+   },
+   {
+    "id": 6779678540,
+    "name": "Fitness Slayer: Workout RPG",
+    "n": 0
+   },
+   {
+    "id": 6747327768,
+    "name": "RPGFitness: Workout Tracker",
+    "n": 37
+   },
+   {
+    "id": 6763873483,
+    "name": "XPump - Workout RPG",
+    "n": 0
+   },
+   {
+    "id": 6773309148,
+    "name": "PumpUp Saga - Workout RPG",
+    "n": 0
+   },
+   {
+    "id": 6760598057,
+    "name": "Reps IV Lore",
+    "n": 1
+   },
+   {
+    "id": 6448081563,
+    "name": "Liftoff - Ranked Gym Workouts",
+    "n": 105384
+   },
+   {
+    "id": 6475605844,
+    "name": "Prado Traveler: Walking RPG",
+    "n": 429
+   }
+  ],
+  "mine": null
+ },
+ "gym rpg": {
+  "count": 95,
+  "top": [
+   {
+    "id": 6772619769,
+    "name": "GYM RPG: Workout Tracker Game",
+    "n": 3
+   },
+   {
+    "id": 6759845672,
+    "name": "GymScape",
+    "n": 89
+   },
+   {
+    "id": 6448081563,
+    "name": "Liftoff - Ranked Gym Workouts",
+    "n": 105384
+   },
+   {
+    "id": 6755652663,
+    "name": "Ascend: Fitness RPG Gym Log",
+    "n": 35
+   },
+   {
+    "id": 6798140186,
+    "name": "Gods of Pushups: Workout RPG",
+    "n": 7
+   },
+   {
+    "id": 6770222882,
+    "name": "Gymal: Gym Logs & Workout RPG",
+    "n": 4
+   },
+   {
+    "id": 1494523835,
+    "name": "Fit the Fat: Gym",
+    "n": 3242
+   },
+   {
+    "id": 6743036247,
+    "name": "Arise: Level Up Workout Game",
+    "n": 20990
+   },
+   {
+    "id": 6747327768,
+    "name": "RPGFitness: Workout Tracker",
+    "n": 37
+   },
+   {
+    "id": 6790967364,
+    "name": "Fitness RPG - GymQuest",
+    "n": 2
+   }
+  ],
+  "mine": null
+ },
+ "level up fitness": {
+  "count": 93,
+  "top": [
+   {
+    "id": 6499099763,
+    "name": "Level-UP : Fitness",
+    "n": 177
+   },
+   {
+    "id": 6743036247,
+    "name": "Arise: Level Up Workout Game",
+    "n": 20990
+   },
+   {
+    "id": 6746215600,
+    "name": "Level Up Fitness WI",
+    "n": 0
+   },
+   {
+    "id": 6624294081,
+    "name": "LEVELING: Fitness",
+    "n": 892
+   },
+   {
+    "id": 6448081563,
+    "name": "Liftoff - Ranked Gym Workouts",
+    "n": 105384
+   },
+   {
+    "id": 6748651657,
+    "name": "My Level Up",
+    "n": 0
+   },
+   {
+    "id": 6748238683,
+    "name": "UPLEVEL FITNESS",
+    "n": 0
+   },
+   {
+    "id": 1514754598,
+    "name": "Level Up  Fitness",
+    "n": 26
+   },
+   {
+    "id": 6754510739,
+    "name": "Monarch: Leveling Workout RPG",
+    "n": 96
+   },
+   {
+    "id": 6711331456,
+    "name": "Level Up Fitness: Get Moving",
+    "n": 5
+   }
+  ],
+  "mine": null
+ },
+ "level up workout": {
+  "count": 96,
+  "top": [
+   {
+    "id": 6743036247,
+    "name": "Arise: Level Up Workout Game",
+    "n": 20990
+   },
+   {
+    "id": 6448081563,
+    "name": "Liftoff - Ranked Gym Workouts",
+    "n": 105384
+   },
+   {
+    "id": 6783262397,
+    "name": "Arise: Level Up Workout",
+    "n": 0
+   },
+   {
+    "id": 6499099763,
+    "name": "Level-UP : Fitness",
+    "n": 177
+   },
+   {
+    "id": 6624294081,
+    "name": "LEVELING: Fitness",
+    "n": 892
+   },
+   {
+    "id": 6755731464,
+    "name": "GymLevels: Ranked Gym Workouts",
+    "n": 696
+   },
+   {
+    "id": 6762318743,
+    "name": "Push Up Arena - Fitness Game",
+    "n": 4561
+   },
+   {
+    "id": 6758204739,
+    "name": "Solo Grinding Workout Level Up",
+    "n": 2
+   },
+   {
+    "id": 6757163164,
+    "name": "Arc: Level Up Your Reality",
+    "n": 4
+   },
+   {
+    "id": 6451746641,
+    "name": "Arrow: Workout & Macro Tracker",
+    "n": 9796
+   }
+  ],
+  "mine": null
+ },
+ "leveling fitness": {
+  "count": 94,
+  "top": [
+   {
+    "id": 6624294081,
+    "name": "LEVELING: Fitness",
+    "n": 892
+   },
+   {
+    "id": 6743036247,
+    "name": "Arise: Level Up Workout Game",
+    "n": 20990
+   },
+   {
+    "id": 6499099763,
+    "name": "Level-UP : Fitness",
+    "n": 177
+   },
+   {
+    "id": 6744853345,
+    "name": "SYSTEM: Fitness Leveling",
+    "n": 3
+   },
+   {
+    "id": 6760130776,
+    "name": "Workout Tracker - RPG Fitness",
+    "n": 7
+   },
+   {
+    "id": 6754510739,
+    "name": "Monarch: Leveling Workout RPG",
+    "n": 96
+   },
+   {
+    "id": 6498150329,
+    "name": "SelfQuest",
+    "n": 490
+   },
+   {
+    "id": 6748594462,
+    "name": "Solo X Player Leveling Workout",
+    "n": 37
+   },
+   {
+    "id": 1004824537,
+    "name": "Keelo - Strength HIIT Workouts",
+    "n": 5983
+   },
+   {
+    "id": 648465971,
+    "name": "Camp Gladiator",
+    "n": 11889
+   }
+  ],
+  "mine": null
+ },
+ "gamified fitness": {
+  "count": 89,
+  "top": [
+   {
+    "id": 6770363388,
+    "name": "Gamified Fitness: Cooltivo",
+    "n": 9
+   },
+   {
+    "id": 6624294081,
+    "name": "LEVELING: Fitness",
+    "n": 892
+   },
+   {
+    "id": 6785639478,
+    "name": "FitRPG: Fitness Workout RPG",
+    "n": 1
+   },
+   {
+    "id": 6743036247,
+    "name": "Arise: Level Up Workout Game",
+    "n": 20990
+   },
+   {
+    "id": 1506162871,
+    "name": "Motion: Steps & Fitness Game",
+    "n": 714
+   },
+   {
+    "id": 834805518,
+    "name": "Walkr - Gamified Fitness Walk",
+    "n": 8105
+   },
+   {
+    "id": 6498150329,
+    "name": "SelfQuest",
+    "n": 490
+   },
+   {
+    "id": 6821288178,
+    "name": "CharacterSheet: Fitness RPG",
+    "n": 0
+   },
+   {
+    "id": 6743078752,
+    "name": "Gamified Workouts: Snapfit",
+    "n": 5
+   },
+   {
+    "id": 1553158383,
+    "name": "Active Arcade",
+    "n": 1135
+   }
+  ],
+  "mine": null
+ },
+ "gamify fitness": {
+  "count": 91,
+  "top": [
+   {
+    "id": 6743036247,
+    "name": "Arise: Level Up Workout Game",
+    "n": 20990
+   },
+   {
+    "id": 834805518,
+    "name": "Walkr - Gamified Fitness Walk",
+    "n": 8105
+   },
+   {
+    "id": 1056175729,
+    "name": "StepBet: Walk, Get Active, Win",
+    "n": 23700
+   },
+   {
+    "id": 6745513304,
+    "name": "Gamify: Habit Tracker RPG",
+    "n": 1
+   },
+   {
+    "id": 6770363388,
+    "name": "Gamified Fitness: Cooltivo",
+    "n": 9
+   },
+   {
+    "id": 6821288178,
+    "name": "CharacterSheet: Fitness RPG",
+    "n": 0
+   },
+   {
+    "id": 6448081563,
+    "name": "Liftoff - Ranked Gym Workouts",
+    "n": 105384
+   },
+   {
+    "id": 6743078752,
+    "name": "Gamified Workouts: Snapfit",
+    "n": 5
+   },
+   {
+    "id": 6748594462,
+    "name": "Solo X Player Leveling Workout",
+    "n": 37
+   },
+   {
+    "id": 6772619769,
+    "name": "GYM RPG: Workout Tracker Game",
+    "n": 3
+   }
+  ],
+  "mine": null
+ },
+ "fitness with friends": {
+  "count": 96,
+  "top": [
+   {
+    "id": 1051342211,
+    "name": "Challenges - Compete, Get Fit",
+    "n": 5729
+   },
+   {
+    "id": 6464426060,
+    "name": "Rival - Compete With Friends",
+    "n": 25
+   },
+   {
+    "id": 6757867442,
+    "name": "MoveWith: Fitness With Friends",
+    "n": 1
+   },
+   {
+    "id": 6740943229,
+    "name": "WeFit - Fitness With Friends",
+    "n": 10
+   },
+   {
+    "id": 1453444814,
+    "name": "GymRats · Fitness challenge",
+    "n": 4672
+   },
+   {
+    "id": 6477849675,
+    "name": "Stompers: Fun Step Challenge",
+    "n": 16997
+   },
+   {
+    "id": 1576484544,
+    "name": "Noom Vibe: Steps with Friends",
+    "n": 21273
+   },
+   {
+    "id": 1217028732,
+    "name": "Social Steps",
+    "n": 5207
+   },
+   {
+    "id": 1622639620,
+    "name": "Proof: Health With Friends",
+    "n": 207
+   },
+   {
+    "id": 6749591689,
+    "name": "Huddle: Workout With Friends",
+    "n": 0
+   }
+  ],
+  "mine": null
+ },
+ "fitness challenge": {
+  "count": 95,
+  "top": [
+   {
+    "id": 6760107862,
+    "name": "Steps: Fitness Challenge",
+    "n": 27
+   },
+   {
+    "id": 1453444814,
+    "name": "GymRats · Fitness challenge",
+    "n": 4672
+   },
+   {
+    "id": 1051342211,
+    "name": "Challenges - Compete, Get Fit",
+    "n": 5729
+   },
+   {
+    "id": 1167377348,
+    "name": "30 Day Fitness at Home",
+    "n": 28726
+   },
+   {
+    "id": 6450723685,
+    "name": "75 Days Challenge Tough & Soft",
+    "n": 8978
+   },
+   {
+    "id": 1099771240,
+    "name": "30 Day Fitness - Home Workout",
+    "n": 58578
+   },
+   {
+    "id": 1357527742,
+    "name": "Workout for Women: Fit at Home",
+    "n": 30988
+   },
+   {
+    "id": 6446773000,
+    "name": "90 Day Challenge",
+    "n": 5123
+   },
+   {
+    "id": 6796811801,
+    "name": "FitGether: Fitness Challenge",
+    "n": 0
+   },
+   {
+    "id": 1313192037,
+    "name": "Home Workout - No Equipments",
+    "n": 131219
+   }
+  ],
+  "mine": null
+ },
+ "fitness challenge with friends": {
+  "count": 93,
+  "top": [
+   {
+    "id": 1051342211,
+    "name": "Challenges - Compete, Get Fit",
+    "n": 5729
+   },
+   {
+    "id": 6529528601,
+    "name": "CouchTax: Gym Accountability",
+    "n": 25
+   },
+   {
+    "id": 6477849675,
+    "name": "Stompers: Fun Step Challenge",
+    "n": 16997
+   },
+   {
+    "id": 1453444814,
+    "name": "GymRats · Fitness challenge",
+    "n": 4672
+   },
+   {
+    "id": 6746784659,
+    "name": "Her 75",
+    "n": 5424
+   },
+   {
+    "id": 6761080398,
+    "name": "Sweater: Fitness with Friends",
+    "n": 5
+   },
+   {
+    "id": 6740943229,
+    "name": "WeFit - Fitness With Friends",
+    "n": 10
+   },
+   {
+    "id": 1484402218,
+    "name": "Stridekick Activity Challenges",
+    "n": 4690
+   },
+   {
+    "id": 6446773000,
+    "name": "90 Day Challenge",
+    "n": 5123
+   },
+   {
+    "id": 979101825,
+    "name": "StepUp Pedometer Step Counter",
+    "n": 155091
+   }
+  ],
+  "mine": null
+ },
+ "exercise game": {
+  "count": 93,
+  "top": [
+   {
+    "id": 1553158383,
+    "name": "Active Arcade",
+    "n": 1135
+   },
+   {
+    "id": 1252580641,
+    "name": "Walking RPG: Fitness Hero Walk",
+    "n": 2132
+   },
+   {
+    "id": 1574460221,
+    "name": "JustFit: Lazy Workout & Fit",
+    "n": 215880
+   },
+   {
+    "id": 1606417343,
+    "name": "FunFit: At-Home Workout Games",
+    "n": 228
+   },
+   {
+    "id": 882240858,
+    "name": "Fitness At Home Workouts App",
+    "n": 10946
+   },
+   {
+    "id": 834805518,
+    "name": "Walkr - Gamified Fitness Walk",
+    "n": 8105
+   },
+   {
+    "id": 6801538522,
+    "name": "RUNOVA: Exercise Game",
+    "n": 1
+   },
+   {
+    "id": 1502821429,
+    "name": "Idle Workout !",
+    "n": 3025
+   },
+   {
+    "id": 806995720,
+    "name": "7 Minute Workout: Exercise App",
+    "n": 123917
+   },
+   {
+    "id": 1475104897,
+    "name": "Get in Shape",
+    "n": 29154
+   }
+  ],
+  "mine": null
+ },
+ "health game": {
+  "count": 90,
+  "top": [
+   {
+    "id": 1523064586,
+    "name": "Human Body & Health: Quiz Game",
+    "n": 44
+   },
+   {
+    "id": 1643639238,
+    "name": "Happy Hospital®: ASMR Game",
+    "n": 82731
+   },
+   {
+    "id": 6786456056,
+    "name": "Tiny Worlds: Cozy Walking Game",
+    "n": 2
+   },
+   {
+    "id": 1252580641,
+    "name": "Walking RPG: Fitness Hero Walk",
+    "n": 2132
+   },
+   {
+    "id": 1611726111,
+    "name": "Fitness Club Tycoon-Idle Game",
+    "n": 9627
+   },
+   {
+    "id": 1090617661,
+    "name": "Steve | Widget Dinosaur Game",
+    "n": 128826
+   },
+   {
+    "id": 1451295827,
+    "name": "Impulse - Brain Training",
+    "n": 853951
+   },
+   {
+    "id": 1526098139,
+    "name": "Happy Clinic: Hospital Game",
+    "n": 28664
+   },
+   {
+    "id": 1073986257,
+    "name": "Run An Empire",
+    "n": 3543
+   },
+   {
+    "id": 6448893192,
+    "name": "Health Game - Vitality Streaks",
+    "n": 0
+   }
+  ],
+  "mine": null
+ },
+ "anime fitness rpg": {
+  "count": 87,
+  "top": [
+   {
+    "id": 6813092186,
+    "name": "Miyabi: Anime Fitness RPG",
+    "n": 5
+   },
+   {
+    "id": 6816249131,
+    "name": "AnimFits: Anime Fitness RPG",
+    "n": 0
+   },
+   {
+    "id": 1644170422,
+    "name": "The Eminence in Shadow RPG",
+    "n": 5615
+   },
+   {
+    "id": 1360949647,
+    "name": "Stealth Fitness",
+    "n": 8317
+   },
+   {
+    "id": 6498150329,
+    "name": "SelfQuest",
+    "n": 490
+   },
+   {
+    "id": 1571873795,
+    "name": "Blue Archive-Free Fest Choice",
+    "n": 5611
+   },
+   {
+    "id": 6624294081,
+    "name": "LEVELING: Fitness",
+    "n": 892
+   },
+   {
+    "id": 6799006635,
+    "name": "HunterFit: Push Up RPG Workout",
+    "n": 7
+   },
+   {
+    "id": 1630880836,
+    "name": "OUTERPLANE - Strategy Anime",
+    "n": 3745
+   },
+   {
+    "id": 6827804631,
+    "name": "Rankbound: Workout RPG",
+    "n": 0
+   }
+  ],
+  "mine": null
+ },
+ "fitness tracker game": {
+  "count": 99,
+  "top": [
+   {
+    "id": 1576857102,
+    "name": "Gentler Streak Workout Tracker",
+    "n": 8923
+   },
+   {
+    "id": 6448081563,
+    "name": "Liftoff - Ranked Gym Workouts",
+    "n": 105384
+   },
+   {
+    "id": 6499099763,
+    "name": "Level-UP : Fitness",
+    "n": 177
+   },
+   {
+    "id": 6772619769,
+    "name": "GYM RPG: Workout Tracker Game",
+    "n": 3
+   },
+   {
+    "id": 1360949647,
+    "name": "Stealth Fitness",
+    "n": 8317
+   },
+   {
+    "id": 6478579365,
+    "name": "Checkin: Fitness Arena Game",
+    "n": 87
+   },
+   {
+    "id": 1557127861,
+    "name": "Fantasy Hike",
+    "n": 15135
+   },
+   {
+    "id": 678971662,
+    "name": "The Walk: Fitness Tracker Game",
+    "n": 791
+   },
+   {
+    "id": 6748522391,
+    "name": "Diet&Fitness Tracker-Calove AI",
+    "n": 12
+   },
+   {
+    "id": 1472638797,
+    "name": "Fitness Coach - Workout Plan",
+    "n": 73081
+   }
+  ],
+  "mine": null
+ },
+ "rpg": {
+  "count": 98,
+  "top": [
+   {
+    "id": 6503872838,
+    "name": "Epic Stickman: RPG Idle War",
+    "n": 41219
+   },
+   {
+    "id": 6444598021,
+    "name": "F Class Adventurer: AFK RPG",
+    "n": 6641
+   },
+   {
+    "id": 1492005122,
+    "name": "Diablo Immortal",
+    "n": 311915
+   },
+   {
+    "id": 1365548683,
+    "name": "The Wanderer: Post-Nuclear RPG",
+    "n": 43771
+   },
+   {
+    "id": 1461467958,
+    "name": "Evil Lands: Epic MMORPG game",
+    "n": 19557
+   },
+   {
+    "id": 6503089848,
+    "name": "Eternal Hero: MMO Action RPG",
+    "n": 2279
+   },
+   {
+    "id": 6757722046,
+    "name": "Butcher Hero: Monster Idle RPG",
+    "n": 12930
+   },
+   {
+    "id": 1451775309,
+    "name": "Orna: Fantasy RPG Adventure",
+    "n": 5133
+   },
+   {
+    "id": 1375425432,
+    "name": "AFK Arena",
+    "n": 497707
+   },
+   {
+    "id": 1618701110,
+    "name": "Legend of Slime: Idle RPG",
+    "n": 41946
+   }
+  ],
+  "mine": null
+ },
+ "rpg games": {
+  "count": 96,
+  "top": [
+   {
+    "id": 6738343504,
+    "name": "Shadowborn",
+    "n": 6437
+   },
+   {
+    "id": 1492005122,
+    "name": "Diablo Immortal",
+    "n": 311915
+   },
+   {
+    "id": 1662742277,
+    "name": "Solo Leveling:Arise",
+    "n": 59257
+   },
+   {
+    "id": 1569917324,
+    "name": "Tiny Island Survival",
+    "n": 39729
+   },
+   {
+    "id": 1371565796,
+    "name": "RAID: Shadow Legends",
+    "n": 533133
+   },
+   {
+    "id": 1498731586,
+    "name": "Days After: Zombie Survival",
+    "n": 17037
+   },
+   {
+    "id": 1461467958,
+    "name": "Evil Lands: Epic MMORPG game",
+    "n": 19557
+   },
+   {
+    "id": 6472396866,
+    "name": "Where Winds Meet",
+    "n": 3493
+   },
+   {
+    "id": 1559150590,
+    "name": "Shadow Hunter: Offline Games",
+    "n": 14619
+   },
+   {
+    "id": 1451775309,
+    "name": "Orna: Fantasy RPG Adventure",
+    "n": 5133
+   }
+  ],
+  "mine": null
+ },
+ "rpg game": {
+  "count": 98,
+  "top": [
+   {
+    "id": 1461467958,
+    "name": "Evil Lands: Epic MMORPG game",
+    "n": 19557
+   },
+   {
+    "id": 1153329252,
+    "name": "Crush Them All - Idle RPG",
+    "n": 31683
+   },
+   {
+    "id": 1339238576,
+    "name": "Westland Survival - Cowboy RPG",
+    "n": 47726
+   },
+   {
+    "id": 6448900613,
+    "name": "SOULS",
+    "n": 12797
+   },
+   {
+    "id": 6815271423,
+    "name": "Arcane Survivor: Magic RPG",
+    "n": 0
+   },
+   {
+    "id": 1451775309,
+    "name": "Orna: Fantasy RPG Adventure",
+    "n": 5133
+   },
+   {
+    "id": 579931356,
+    "name": "Eternium",
+    "n": 63790
+   },
+   {
+    "id": 943690848,
+    "name": "ONE PIECE TREASURE CRUISE-RPG",
+    "n": 98242
+   },
+   {
+    "id": 1322399438,
+    "name": "Epic Seven",
+    "n": 49379
+   },
+   {
+    "id": 1371565796,
+    "name": "RAID: Shadow Legends",
+    "n": 533133
+   }
+  ],
+  "mine": null
+ },
+ "anime rpg": {
+  "count": 89,
+  "top": [
+   {
+    "id": 1322399438,
+    "name": "Epic Seven",
+    "n": 49379
+   },
+   {
+    "id": 6502326151,
+    "name": "Chaos Zero Nightmare",
+    "n": 15780
+   },
+   {
+    "id": 6450099588,
+    "name": "BrownDust2 - Full Burst RPG",
+    "n": 6528
+   },
+   {
+    "id": 6751086804,
+    "name": "Dragon Traveler",
+    "n": 19597
+   },
+   {
+    "id": 1329917539,
+    "name": "Grand Summoners - Anime RPG",
+    "n": 8116
+   },
+   {
+    "id": 6749404408,
+    "name": "Star Sailors: Turn-Based RPG",
+    "n": 955
+   },
+   {
+    "id": 1585915174,
+    "name": "GODDESS OF VICTORY: NIKKE",
+    "n": 72096
+   },
+   {
+    "id": 1630880836,
+    "name": "OUTERPLANE - Strategy Anime",
+    "n": 3745
+   },
+   {
+    "id": 6744205088,
+    "name": "The Seven Deadly Sins: Origin",
+    "n": 4994
+   },
+   {
+    "id": 1475440231,
+    "name": "The Seven Deadly Sins",
+    "n": 145098
+   }
+  ],
+  "mine": null
+ },
+ "turn based rpg": {
+  "count": 93,
+  "top": [
+   {
+    "id": 1645196122,
+    "name": "Hero of Aethric: 8 Bit Fantasy",
+    "n": 1978
+   },
+   {
+    "id": 6479595079,
+    "name": "Seven Knights Re:BIRTH",
+    "n": 4365
+   },
+   {
+    "id": 1175370741,
+    "name": "Age of Magic: Turn Based RPG",
+    "n": 25103
+   },
+   {
+    "id": 1453168527,
+    "name": "Battle Souls",
+    "n": 2378
+   },
+   {
+    "id": 1079884680,
+    "name": "Questland: Turn Based RPG",
+    "n": 28208
+   },
+   {
+    "id": 6749404408,
+    "name": "Star Sailors: Turn-Based RPG",
+    "n": 955
+   },
+   {
+    "id": 852912420,
+    "name": "Summoners War",
+    "n": 43312
+   },
+   {
+    "id": 1322399438,
+    "name": "Epic Seven",
+    "n": 49379
+   },
+   {
+    "id": 1542939957,
+    "name": "Vendir: Plague of Lies RPG",
+    "n": 357
+   },
+   {
+    "id": 6451019582,
+    "name": "Sword of Convallaria",
+    "n": 6129
+   }
+  ],
+  "mine": null
+ },
+ "tower rpg": {
+  "count": 91,
+  "top": [
+   {
+    "id": 1596750535,
+    "name": "Tap Wizard 2: Idle Magic Game",
+    "n": 2230
+   },
+   {
+    "id": 6748525811,
+    "name": "Dark Tower:Tactical RPG",
+    "n": 17
+   },
+   {
+    "id": 6800068516,
+    "name": "One Tower: Idle Tower Defense",
+    "n": 4
+   },
+   {
+    "id": 1599435437,
+    "name": "Tower of God: NEW WORLD",
+    "n": 7874
+   },
+   {
+    "id": 1601586278,
+    "name": "Tower of Fantasy",
+    "n": 22754
+   },
+   {
+    "id": 6502820312,
+    "name": "Boom Castle: Tower Defense TD",
+    "n": 9044
+   },
+   {
+    "id": 993117266,
+    "name": "Tower of Hero",
+    "n": 517
+   },
+   {
+    "id": 1526121033,
+    "name": "Rush Royale: Tower Defense RPG",
+    "n": 96231
+   },
+   {
+    "id": 705211891,
+    "name": "Royal Revolt 2: Tower Defense",
+    "n": 9852
+   },
+   {
+    "id": 1186847438,
+    "name": "Secret Tower : 500F (RPG)",
+    "n": 47
+   }
+  ],
+  "mine": null
+ },
+ "dungeon rpg": {
+  "count": 87,
+  "top": [
+   {
+    "id": 1644680332,
+    "name": "Dungeon RPG -Abyssal Dystopia-",
+    "n": 139
+   },
+   {
+    "id": 6799777768,
+    "name": "Rift Delver: Dungeon RPG",
+    "n": 1
+   },
+   {
+    "id": 885823239,
+    "name": "Dungeon Hunter 5",
+    "n": 30087
+   },
+   {
+    "id": 6475002750,
+    "name": "AI Game Master - Dungeon RPG",
+    "n": 5749
+   },
+   {
+    "id": 1492040231,
+    "name": "Moonshades: Dark Fantasy RPG",
+    "n": 10734
+   },
+   {
+    "id": 6794392740,
+    "name": "Ashfall Depths: Dungeon RPG",
+    "n": 3
+   },
+   {
+    "id": 1176312930,
+    "name": "Bit Heroes Quest",
+    "n": 22442
+   },
+   {
+    "id": 1480318524,
+    "name": "Minimal Dungeon RPG: Awakening",
+    "n": 8524
+   },
+   {
+    "id": 1079884680,
+    "name": "Questland: Turn Based RPG",
+    "n": 28208
+   },
+   {
+    "id": 6820753700,
+    "name": "Lamplight: Dungeon Crawler RPG",
+    "n": 0
+   }
+  ],
+  "mine": null
+ },
+ "boss battle": {
+  "count": 83,
+  "top": [
+   {
+    "id": 6466986289,
+    "name": "Boss Fight.",
+    "n": 2836
+   },
+   {
+    "id": 6505006227,
+    "name": "Ragdoll Hit:Wild puppet battle",
+    "n": 27139
+   },
+   {
+    "id": 572534490,
+    "name": "Beat the Boss 2",
+    "n": 4654
+   },
+   {
+    "id": 1568245971,
+    "name": "Count Masters: Crowd Runner 3D",
+    "n": 603654
+   },
+   {
+    "id": 6733247800,
+    "name": "Voidpet Dungeon",
+    "n": 29142
+   },
+   {
+    "id": 677463016,
+    "name": "Endless Boss Fight",
+    "n": 791
+   },
+   {
+    "id": 1034018838,
+    "name": "Beat the Boss 4: Stress-Relief",
+    "n": 3622
+   },
+   {
+    "id": 6473664535,
+    "name": "Gold Pixel Miner - Boss Battle",
+    "n": 0
+   },
+   {
+    "id": 1525597044,
+    "name": "Every Hero - Smash Action",
+    "n": 10180
+   },
+   {
+    "id": 6670371211,
+    "name": "Project Neona",
+    "n": 0
+   }
+  ],
+  "mine": null
+ },
+ "boss fight": {
+  "count": 84,
+  "top": [
+   {
+    "id": 6466986289,
+    "name": "Boss Fight.",
+    "n": 2836
+   },
+   {
+    "id": 932779605,
+    "name": "Real Boxing 2",
+    "n": 37471
+   },
+   {
+    "id": 677463016,
+    "name": "Endless Boss Fight",
+    "n": 791
+   },
+   {
+    "id": 1623395612,
+    "name": "Crazy Office — Slap & Smash",
+    "n": 104403
+   },
+   {
+    "id": 1034018838,
+    "name": "Beat the Boss 4: Stress-Relief",
+    "n": 3622
+   },
+   {
+    "id": 1565507349,
+    "name": "Martial Arts Fight Games 27",
+    "n": 3059
+   },
+   {
+    "id": 1380448783,
+    "name": "City Fighter vs Street Gang",
+    "n": 271605
+   },
+   {
+    "id": 1175714491,
+    "name": "Fight The Boss",
+    "n": 41
+   },
+   {
+    "id": 6443687308,
+    "name": "Retro Abyss : Game's Last Wish",
+    "n": 375
+   },
+   {
+    "id": 6753307478,
+    "name": "Gladiator Simulator: Arena War",
+    "n": 11126
+   }
+  ],
+  "mine": null
+ },
+ "real life rpg": {
+  "count": 94,
+  "top": [
+   {
+    "id": 6786354486,
+    "name": "Awaken: Real-Life RPG",
+    "n": 0
+   },
+   {
+    "id": 6755080871,
+    "name": "Earth Online: Real Life RPG",
+    "n": 87
+   },
+   {
+    "id": 6825004146,
+    "name": "Real Life RPG",
+    "n": 0
+   },
+   {
+    "id": 6771520216,
+    "name": "Quest Log: Real Life RPG",
+    "n": 0
+   },
+   {
+    "id": 1524045453,
+    "name": "Life Sim: Real Life Simulator",
+    "n": 4611
+   },
+   {
+    "id": 6755051094,
+    "name": "RPG Life",
+    "n": 6
+   },
+   {
+    "id": 1546543821,
+    "name": "Life Simulator: Real Life RPG",
+    "n": 796
+   },
+   {
+    "id": 1487310109,
+    "name": "GPS RPG Game: Magic Streets",
+    "n": 1916
+   },
+   {
+    "id": 1451775309,
+    "name": "Orna: Fantasy RPG Adventure",
+    "n": 5133
+   },
+   {
+    "id": 6812939393,
+    "name": "RealLifeRPG",
+    "n": 0
+   }
+  ],
+  "mine": null
+ },
+ "life rpg": {
+  "count": 98,
+  "top": [
+   {
+    "id": 994882113,
+    "name": "Habitica: Gamified Taskmanager",
+    "n": 3787
+   },
+   {
+    "id": 6755051094,
+    "name": "RPG Life",
+    "n": 6
+   },
+   {
+    "id": 6764729867,
+    "name": "SecondaryMission: Life RPG",
+    "n": 0
+   },
+   {
+    "id": 6747734242,
+    "name": "Life RPG - Life Simulator",
+    "n": 1
+   },
+   {
+    "id": 1524045453,
+    "name": "Life Sim: Real Life Simulator",
+    "n": 4611
+   },
+   {
+    "id": 6762061596,
+    "name": "Forgeborn: Life RPG",
+    "n": 3
+   },
+   {
+    "id": 6763556446,
+    "name": "Questify: Habit Tracker RPG",
+    "n": 1
+   },
+   {
+    "id": 1450486923,
+    "name": "Routine Planner, Habit Tracker",
+    "n": 18249
+   },
+   {
+    "id": 6502700262,
+    "name": "Lion XP: Gamify Life",
+    "n": 313
+   },
+   {
+    "id": 6755078506,
+    "name": "Slothbound Life RPG",
+    "n": 2
+   }
+  ],
+  "mine": null
+ },
+ "level up games": {
+  "count": 90,
+  "top": [
+   {
+    "id": 1354452189,
+    "name": "Rise Up! Protect the Balloon",
+    "n": 844584
+   },
+   {
+    "id": 1046846443,
+    "name": "Hungry Shark World",
+    "n": 634647
+   },
+   {
+    "id": 6754142988,
+    "name": "Skull Up",
+    "n": 1819
+   },
+   {
+    "id": 1560088359,
+    "name": "Darkest AFK: Offline RPG Games",
+    "n": 2682
+   },
+   {
+    "id": 1557259580,
+    "name": "Levelup RPG",
+    "n": 384
+   },
+   {
+    "id": 1158967485,
+    "name": "Hero Wars: Alliance Adventure",
+    "n": 222772
+   },
+   {
+    "id": 1586795332,
+    "name": "Level Up Runner",
+    "n": 32649
+   },
+   {
+    "id": 1620473280,
+    "name": "Hit & Run: Level Rush",
+    "n": 76012
+   },
+   {
+    "id": 1618701110,
+    "name": "Legend of Slime: Idle RPG",
+    "n": 41946
+   },
+   {
+    "id": 1570267036,
+    "name": "Crowd Defense",
+    "n": 24911
+   }
+  ],
+  "mine": null
+ },
+ "leveling games": {
+  "count": 98,
+  "top": [
+   {
+    "id": 6740618570,
+    "name": "XP Hero",
+    "n": 27139
+   },
+   {
+    "id": 6444598021,
+    "name": "F Class Adventurer: AFK RPG",
+    "n": 6641
+   },
+   {
+    "id": 1526599527,
+    "name": "Idle Slayer: Addictive Clicker",
+    "n": 28514
+   },
+   {
+    "id": 1662742277,
+    "name": "Solo Leveling:Arise",
+    "n": 59257
+   },
+   {
+    "id": 1618701110,
+    "name": "Legend of Slime: Idle RPG",
+    "n": 41946
+   },
+   {
+    "id": 1608898173,
+    "name": "Heroes vs Hordes Roguelike RPG",
+    "n": 34021
+   },
+   {
+    "id": 1371565796,
+    "name": "RAID: Shadow Legends",
+    "n": 533133
+   },
+   {
+    "id": 885823239,
+    "name": "Dungeon Hunter 5",
+    "n": 30087
+   },
+   {
+    "id": 1668807323,
+    "name": "Hunter Raid: Idle RPG Games",
+    "n": 622
+   },
+   {
+    "id": 1120294802,
+    "name": "Tap Titans 2 - Hero Legends",
+    "n": 82798
+   }
+  ],
+  "mine": null
+ },
+ "rank up": {
+  "count": 94,
+  "top": [
+   {
+    "id": 6789361848,
+    "name": "RankUp: Ranked Discipline",
+    "n": 8
+   },
+   {
+    "id": 6836914637,
+    "name": "RankUp: Promotion Exam Prep",
+    "n": 0
+   },
+   {
+    "id": 6754336749,
+    "name": "RankUp - Calisthenics Game",
+    "n": 2
+   },
+   {
+    "id": 6756327565,
+    "name": "Rankup: Self Improvement",
+    "n": 5
+   },
+   {
+    "id": 6448081563,
+    "name": "Liftoff - Ranked Gym Workouts",
+    "n": 105384
+   },
+   {
+    "id": 6755165323,
+    "name": "RankUp: Army Promotions",
+    "n": 1
+   },
+   {
+    "id": 6818105987,
+    "name": "Rank Up: Military Calisthenics",
+    "n": 0
+   },
+   {
+    "id": 6754980403,
+    "name": "Rank Up: Brain Quest",
+    "n": 0
+   },
+   {
+    "id": 6764603877,
+    "name": "Rank Up: Chess Puzzles",
+    "n": 0
+   },
+   {
+    "id": 1501865821,
+    "name": "The Power: Interactive Game",
+    "n": 2786
+   }
+  ],
+  "mine": null
+ },
+ "habit tracker": {
+  "count": 94,
+  "top": [
+   {
+    "id": 1438388363,
+    "name": "Habit Tracker",
+    "n": 149431
+   },
+   {
+    "id": 6443918070,
+    "name": "Habit Tracker - HabitKit",
+    "n": 2654
+   },
+   {
+    "id": 1547137474,
+    "name": "Onrise: Habit Tracker & Focus",
+    "n": 2634
+   },
+   {
+    "id": 1528595748,
+    "name": "Finch: Self-Care Pet",
+    "n": 781820
+   },
+   {
+    "id": 6480042457,
+    "name": "Habit Tracker - Daily Goals",
+    "n": 3613
+   },
+   {
+    "id": 983826477,
+    "name": "Productive - Habit Tracker",
+    "n": 91068
+   },
+   {
+    "id": 1450486923,
+    "name": "Routine Planner, Habit Tracker",
+    "n": 18249
+   },
+   {
+    "id": 6474421906,
+    "name": "Atoms - from Atomic Habits",
+    "n": 10845
+   },
+   {
+    "id": 1522121879,
+    "name": "Habit Rabbit: Habit Tracker",
+    "n": 8897
+   },
+   {
+    "id": 6446997766,
+    "name": "Grit: Daily Habit Tracker",
+    "n": 16531
+   }
+  ],
+  "mine": null
+ },
+ "habit tracker game": {
+  "count": 97,
+  "top": [
+   {
+    "id": 994882113,
+    "name": "Habitica: Gamified Taskmanager",
+    "n": 3787
+   },
+   {
+    "id": 6755640836,
+    "name": "Monke - Habit Game",
+    "n": 2037
+   },
+   {
+    "id": 6444766871,
+    "name": "Habicat - RPG Habit Tracker",
+    "n": 135
+   },
+   {
+    "id": 6761470365,
+    "name": "Pixelio - Habit tracker RPG",
+    "n": 19
+   },
+   {
+    "id": 6478942469,
+    "name": "Life Reset: 66 Day Habit",
+    "n": 13662
+   },
+   {
+    "id": 6773457342,
+    "name": "Haven: Cozy Habit Tracker",
+    "n": 4
+   },
+   {
+    "id": 1593891243,
+    "name": "(Not Boring) Habits",
+    "n": 6442
+   },
+   {
+    "id": 6446997766,
+    "name": "Grit: Daily Habit Tracker",
+    "n": 16531
+   },
+   {
+    "id": 6756308631,
+    "name": "Levla: Habit Tracker RPG",
+    "n": 172
+   },
+   {
+    "id": 6760324953,
+    "name": "modr8 - habit tracker game",
+    "n": 3
+   }
+  ],
+  "mine": null
+ },
+ "habit tracker with friends": {
+  "count": 96,
+  "top": [
+   {
+    "id": 1048191045,
+    "name": "HabitShare - Habit Tracker",
+    "n": 668
+   },
+   {
+    "id": 6792257692,
+    "name": "Pact: Compete With Friends",
+    "n": 2
+   },
+   {
+    "id": 1506466019,
+    "name": "Habitat - Group Accountability",
+    "n": 552
+   },
+   {
+    "id": 6744272260,
+    "name": "HabitLink: Habits with Friends",
+    "n": 361
+   },
+   {
+    "id": 6748985390,
+    "name": "Habit Tracker with Friends",
+    "n": 1
+   },
+   {
+    "id": 6821445411,
+    "name": "with. – Group Habit Tracker",
+    "n": 0
+   },
+   {
+    "id": 6756503862,
+    "name": "Todogether - Habit Tracker",
+    "n": 0
+   },
+   {
+    "id": 6446997766,
+    "name": "Grit: Daily Habit Tracker",
+    "n": 16531
+   },
+   {
+    "id": 6801827305,
+    "name": "Duosti: Habit Tracker for Two",
+    "n": 0
+   },
+   {
+    "id": 672401817,
+    "name": "Strides: Habit Tracker + Goals",
+    "n": 19297
+   }
+  ],
+  "mine": null
+ },
+ "habit game": {
+  "count": 93,
+  "top": [
+   {
+    "id": 6755640836,
+    "name": "Monke - Habit Game",
+    "n": 2037
+   },
+   {
+    "id": 994882113,
+    "name": "Habitica: Gamified Taskmanager",
+    "n": 3787
+   },
+   {
+    "id": 1528595748,
+    "name": "Finch: Self-Care Pet",
+    "n": 781820
+   },
+   {
+    "id": 6759739198,
+    "name": "Pixel Fantasy - Habit Game",
+    "n": 270
+   },
+   {
+    "id": 1593891243,
+    "name": "(Not Boring) Habits",
+    "n": 6442
+   },
+   {
+    "id": 1522121879,
+    "name": "Habit Rabbit: Habit Tracker",
+    "n": 8897
+   },
+   {
+    "id": 6749554014,
+    "name": "Habit Legends: Habit RPG",
+    "n": 8
+   },
+   {
+    "id": 6736410237,
+    "name": "Idle Habits RPG",
+    "n": 63
+   },
+   {
+    "id": 6754371326,
+    "name": "Waddle - Habit Tracker Game",
+    "n": 0
+   },
+   {
+    "id": 6736490183,
+    "name": "Gameify: Turn Life into a Game",
+    "n": 12
+   }
+  ],
+  "mine": null
+ },
+ "habit rpg": {
+  "count": 93,
+  "top": [
+   {
+    "id": 994882113,
+    "name": "Habitica: Gamified Taskmanager",
+    "n": 3787
+   },
+   {
+    "id": 6749554014,
+    "name": "Habit Legends: Habit RPG",
+    "n": 8
+   },
+   {
+    "id": 6736410237,
+    "name": "Idle Habits RPG",
+    "n": 63
+   },
+   {
+    "id": 6782271385,
+    "name": "XP Tracker: Habit RPG",
+    "n": 4
+   },
+   {
+    "id": 6759739198,
+    "name": "Pixel Fantasy - Habit Game",
+    "n": 270
+   },
+   {
+    "id": 6756308631,
+    "name": "Levla: Habit Tracker RPG",
+    "n": 172
+   },
+   {
+    "id": 1417258775,
+    "name": "Habit Hunter: Gamified Routine",
+    "n": 808
+   },
+   {
+    "id": 6778956504,
+    "name": "ASCENSION: Habit Tracker RPG",
+    "n": 13
+   },
+   {
+    "id": 6760650846,
+    "name": "HeroDay  — Habit RPG Tracker",
+    "n": 2
+   },
+   {
+    "id": 1522121879,
+    "name": "Habit Rabbit: Habit Tracker",
+    "n": 8897
+   }
+  ],
+  "mine": 55
+ },
+ "gamified habit tracker": {
+  "count": 97,
+  "top": [
+   {
+    "id": 6478942469,
+    "name": "Life Reset: 66 Day Habit",
+    "n": 13662
+   },
+   {
+    "id": 994882113,
+    "name": "Habitica: Gamified Taskmanager",
+    "n": 3787
+   },
+   {
+    "id": 6752905262,
+    "name": "Skillion: Gamify Your Life",
+    "n": 35
+   },
+   {
+    "id": 1417258775,
+    "name": "Habit Hunter: Gamified Routine",
+    "n": 808
+   },
+   {
+    "id": 6446997766,
+    "name": "Grit: Daily Habit Tracker",
+    "n": 16531
+   },
+   {
+    "id": 1438388363,
+    "name": "Habit Tracker",
+    "n": 149431
+   },
+   {
+    "id": 6755640836,
+    "name": "Monke - Habit Game",
+    "n": 2037
+   },
+   {
+    "id": 6756308631,
+    "name": "Levla: Habit Tracker RPG",
+    "n": 172
+   },
+   {
+    "id": 1394150432,
+    "name": "everyday - Habit Tracker",
+    "n": 4560
+   },
+   {
+    "id": 6761446121,
+    "name": "Gamified Lives: Habit Tracker",
+    "n": 6
+   }
+  ],
+  "mine": null
+ },
+ "gamify life": {
+  "count": 95,
+  "top": [
+   {
+    "id": 994882113,
+    "name": "Habitica: Gamified Taskmanager",
+    "n": 3787
+   },
+   {
+    "id": 6752905262,
+    "name": "Skillion: Gamify Your Life",
+    "n": 35
+   },
+   {
+    "id": 6739692758,
+    "name": "Dual: Solo Leveling For Life",
+    "n": 140
+   },
+   {
+    "id": 6748349056,
+    "name": "ASCEND AI: Gamify Life",
+    "n": 70
+   },
+   {
+    "id": 6789704163,
+    "name": "Habit World - Gamify life",
+    "n": 1
+   },
+   {
+    "id": 6787494089,
+    "name": "Odyssey: Gamify Life & Habits",
+    "n": 0
+   },
+   {
+    "id": 6502700262,
+    "name": "Lion XP: Gamify Life",
+    "n": 313
+   },
+   {
+    "id": 6755080871,
+    "name": "Earth Online: Real Life RPG",
+    "n": 87
+   },
+   {
+    "id": 6764729867,
+    "name": "SecondaryMission: Life RPG",
+    "n": 0
+   },
+   {
+    "id": 6444766871,
+    "name": "Habicat - RPG Habit Tracker",
+    "n": 135
+   }
+  ],
+  "mine": null
+ },
+ "streak tracker": {
+  "count": 94,
+  "top": [
+   {
+    "id": 6749051240,
+    "name": "Daily Habit Tracker - Flame",
+    "n": 266
+   },
+   {
+    "id": 1445348921,
+    "name": "Days Since: Quit Habit Tracker",
+    "n": 19974
+   },
+   {
+    "id": 1438388363,
+    "name": "Habit Tracker",
+    "n": 149431
+   },
+   {
+    "id": 672904239,
+    "name": "I Am Sober",
+    "n": 192555
+   },
+   {
+    "id": 963034692,
+    "name": "Streaks",
+    "n": 27356
+   },
+   {
+    "id": 1144352844,
+    "name": "Counter Tally Count",
+    "n": 14306
+   },
+   {
+    "id": 6742739243,
+    "name": "Simple Streak: Habit Tracker",
+    "n": 56
+   },
+   {
+    "id": 6769443048,
+    "name": "StreakTap: Daily Habit Tracker",
+    "n": 1
+   },
+   {
+    "id": 1630626343,
+    "name": "Goal Streak: Habit Tracker",
+    "n": 349
+   },
+   {
+    "id": 672401817,
+    "name": "Strides: Habit Tracker + Goals",
+    "n": 19297
+   }
+  ],
+  "mine": null
+ },
+ "awakened": {
+  "count": 83,
+  "top": [
+   {
+    "id": 6764727990,
+    "name": "Awakened: Habit RPG",
+    "n": 6
+   },
+   {
+    "id": 6596728171,
+    "name": "Awakened: Anxiety, Sleep & CBT",
+    "n": 14
+   },
+   {
+    "id": 1644118751,
+    "name": "Awakened Way",
+    "n": 468
+   },
+   {
+    "id": 6784793468,
+    "name": "Awakened Insights",
+    "n": 3
+   },
+   {
+    "id": 1281985213,
+    "name": "Awakened to Grace",
+    "n": 17
+   },
+   {
+    "id": 6760920862,
+    "name": "Awakening Soul: 7 Chakras",
+    "n": 1
+   },
+   {
+    "id": 1245805726,
+    "name": "Awakenings with Iyanla Vanzant",
+    "n": 10959
+   },
+   {
+    "id": 1611162665,
+    "name": "The Awakening of Fate",
+    "n": 2111
+   },
+   {
+    "id": 1333256716,
+    "name": "Harry Potter: Hogwarts Mystery",
+    "n": 1280087
+   },
+   {
+    "id": 6475638448,
+    "name": "Metal Slug: Awakening-Season8",
+    "n": 17546
+   }
+  ],
+  "mine": 1
+ },
+ "awakened habit rpg": {
+  "count": 93,
+  "top": [
+   {
+    "id": 6764727990,
+    "name": "Awakened: Habit RPG",
+    "n": 6
+   },
+   {
+    "id": 6736410237,
+    "name": "Idle Habits RPG",
+    "n": 63
+   },
+   {
+    "id": 1093714835,
+    "name": "Postknight",
+    "n": 8748
+   },
+   {
+    "id": 6749554014,
+    "name": "Habit Legends: Habit RPG",
+    "n": 8
+   },
+   {
+    "id": 6751270546,
+    "name": "Sword x Staff",
+    "n": 50085
+   },
+   {
+    "id": 1329917539,
+    "name": "Grand Summoners - Anime RPG",
+    "n": 8116
+   },
+   {
+    "id": 6755640836,
+    "name": "Monke - Habit Game",
+    "n": 2037
+   },
+   {
+    "id": 1644170422,
+    "name": "The Eminence in Shadow RPG",
+    "n": 5615
+   },
+   {
+    "id": 1561305688,
+    "name": "Valor Legends: Idle RPG",
+    "n": 9586
+   },
+   {
+    "id": 6749572068,
+    "name": "Twilight Chronicle: Idle RPG",
+    "n": 4563
+   }
+  ],
+  "mine": 1
+ }
+}

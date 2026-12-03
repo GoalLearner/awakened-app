@@ -3,6 +3,7 @@ The whole game runs on your hunts now.
 • Hunts pay XP: every boss you beat raises your rank. The harder the boss, the more it pays, and a boss far below you pays less.
 • Choose what to train: Strength, Defense, Speed, or all three evenly. Your wins grow the one you pick.
 • The Hunts tab: your steps, flights, calories, sleep and workouts, with every boss they beat standing on the road.
+• The steps road now runs to S: three new bosses at 5,000, 6,000 and 7,000 steps.
 • Three stats: Strength, Defense and Speed. Relics and sets read the same way. No level went down.
 • Your streak: a day counts when you win a hunt, and one day off a week is fine. Perfect Days carried over.
 • A new Ledger: every week, month and year of what you walked, climbed, slept and won.
