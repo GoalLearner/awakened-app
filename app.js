@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.0';   // 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.0-w1424';   // 4.0
+  const APP_BUILD_TAG = '4.0.0-w1425';   // 4.0
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -2676,16 +2676,21 @@
   }
 
   // ── W856 (Wave 2, ACKNOWLEDGED pt 2) — the device gets a pulse ──────────
-  // When any live solo hunt enters its final 10% of window, the app itself
-  // becomes tense: a crimson edge vignette breathes at the screen borders
-  // and the phone ticks a soft double-tap heartbeat every 1.1s. Rails:
-  // haptics cap at 90s per app session (the vignette stays — menace without
-  // buzz fatigue), reduced-motion skips everything, and the whole surface
-  // clears the moment no hunt is in crunch (win, loss, or disengage).
+  // When a live solo hunt enters its final 10% of window, the app itself
+  // becomes tense: a crimson edge vignette breathes at the screen borders.
+  // W1425 — owner 2026-12-02, after Galilea's phone ran red and buzzed through
+  // a Calorie Colossus she had no way to win (25 of 1,000 kcal, no calorie
+  // data): the pulse is for a hunt that can still be won, so it shows only
+  // when the hunter is at least halfway there (and not already done). A boss
+  // with no halfway (one night's sleep, one workout) never pulses. The phone
+  // gives three soft double-taps the first time a hunt enters its crunch, and
+  // never again for that hunt (it was a heartbeat every 1.1s for up to 90s
+  // every session); the red edge stays as the reminder. Reduced motion skips
+  // everything, and the whole surface clears the moment no hunt qualifies.
   // Checked by the existing 60s interval + a boot call — no new timers idle.
-  let _crunchHapticMs = 0;    // session haptic budget consumed (cap 90s)
-  let _crunchBeat = null;
-  function _sysCrunchActive() {
+  const CRUNCH_BEAT_KEY = 'hb_crunch_beat_v1';   // { bossId: hunt start ms } — the hunts that have had their beat
+  let _crunchBeatTimers = [];
+  function _sysCrunchHunt() {
     try {
       const all = loadBosses();
       for (const id in all) {
@@ -2697,15 +2702,38 @@
         const start = _bossHuntStartMs(st);
         const exp = _bossHuntExpiresMs(st, cfg);
         const total = exp - start;
-        if (total > 0 && rem < total * 0.10) return true;
+        if (!(total > 0 && rem < total * 0.10)) continue;
+        let pct = 0;
+        try { pct = Number(_huntSoloProgress(cfg, st).pct) || 0; } catch (_) {}
+        if (pct >= 0.5 && pct < 1) return { id: id, start: start };
       }
     } catch (_) {}
-    return false;
+    return null;
+  }
+  function _crunchBeatStop() { _crunchBeatTimers.forEach(function (t) { clearTimeout(t); }); _crunchBeatTimers = []; }
+  function _crunchBeatPlay() {
+    _crunchBeatStop();
+    [0, 1100, 2200].forEach(function (at) {
+      _crunchBeatTimers.push(setTimeout(function () {
+        try { _hapticTick('LIGHT'); setTimeout(function () { try { _hapticTick('LIGHT'); } catch (_) {} }, 120); } catch (_) {}
+      }, at));
+    });
+  }
+  // Once per hunt: the beat plays only if this hunt (boss + start) has not had it.
+  function _crunchBeatOnce(hunt) {
+    let seen = {};
+    try { seen = JSON.parse(localStorage.getItem(CRUNCH_BEAT_KEY) || '{}') || {}; } catch (_) { seen = {}; }
+    if (seen[hunt.id] === hunt.start) return false;
+    seen[hunt.id] = hunt.start;
+    try { localStorage.setItem(CRUNCH_BEAT_KEY, JSON.stringify(seen)); } catch (_) {}
+    _crunchBeatPlay();
+    return true;
   }
   function _sysCrunchTick(force) {
     let reduced = false;
     try { reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (_) {}
-    const active = force === true || (!reduced && force !== false && _sysCrunchActive());
+    const hunt = (force === true || force === false || reduced) ? null : _sysCrunchHunt();
+    const active = force === true || !!hunt;
     let v = document.getElementById('sys-crunch-vignette');
     if (active) {
       if (!v) {
@@ -2716,20 +2744,17 @@
         document.body.appendChild(v);
         requestAnimationFrame(function () { try { v.classList.add('on'); } catch (_) {} });
       }
-      if (!_crunchBeat && _crunchHapticMs < 90000 && !reduced) {
-        _crunchBeat = setInterval(function () {
-          _crunchHapticMs += 1100;
-          if (_crunchHapticMs >= 90000) { clearInterval(_crunchBeat); _crunchBeat = null; return; }
-          try { _hapticTick('LIGHT'); setTimeout(function () { try { _hapticTick('LIGHT'); } catch (_) {} }, 120); } catch (_) {}
-        }, 1100);
-      }
+      if (force === true) { if (!reduced) _crunchBeatPlay(); }   // the QA preview always beats
+      else if (hunt) _crunchBeatOnce(hunt);
     } else {
-      if (v) { v.classList.remove('on'); setTimeout(function () { try { v.remove(); } catch (_) {} }, 900); }
-      if (_crunchBeat) { clearInterval(_crunchBeat); _crunchBeat = null; }
+      if (v) { v.removeAttribute('id'); v.classList.remove('on'); setTimeout(function () { try { v.remove(); } catch (_) {} }, 900); }   // fades out; a new one can start at once
+      _crunchBeatStop();
     }
   }
   // W856 QA — __crunchPreview(true|false) forces the state on/off.
   try { window.__crunchPreview = function (on) { _sysCrunchTick(on !== false); }; } catch (_) {}
+  // W1425 QA — one real check; returns the hunt in its crunch (or null).
+  try { window.__crunchTick = function () { _sysCrunchTick(); return _sysCrunchHunt(); }; } catch (_) {}
 
   // Enumerate device-local YYYY-MM-DD day keys that fall inside
   // the hunt window [startMs, endMs] inclusive. Used to walk
