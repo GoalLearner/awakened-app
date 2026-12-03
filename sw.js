@@ -1,6 +1,6 @@
 // ─────────────────────────────────────────────────────────────
 // INCREMENT THIS VERSION NUMBER WITH EVERY NETLIFY DEPLOYMENT
-const CACHE_VERSION = 'v7.027';
+const CACHE_VERSION = 'v7.029';
 // ─────────────────────────────────────────────────────────────
 
 const CACHE_NAME = 'awakened-cache-' + CACHE_VERSION;
@@ -334,6 +334,10 @@ const PRECACHE_ASSETS = [
   '/assets/arena/boss_101a.webp',   // W1344 — floor 101's two
   '/assets/arena/boss_101b.webp',
   '/assets/arena/boss_102.webp',   // W1348 — floor 102, the King Black Dragon
+  '/assets/arena/boss_103.webp',   // W1428 — floor 103, the Eternal Juggernaut
+  '/assets/arena/boss_103_2.webp',   // its Awakened, Berserker and Ultimate forms
+  '/assets/arena/boss_103_3.webp',
+  '/assets/arena/boss_103_4.webp',
   // PWA app-icons (rendered from app-icon-source.png by scripts/generate-app-icons.ps1)
   '/icon-192.png',
   '/icon-512.png',

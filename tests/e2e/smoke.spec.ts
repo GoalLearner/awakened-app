@@ -11285,6 +11285,28 @@ test.describe('CC · The Shadow Army drops like a pet (W1035 · W1047)', () => {
     dk.forEach(([f102, f101]) => expect(f102).toBeLessThan(f101));
   });
 
+  // W1428 — owner 2026-12-03: floor 103 is the Eternal Juggernaut, "It must be stronger than both floor 101 and 102". Four
+  // forms at 75 / 50 / 25% (Dormant, Awakened, Berserker, Ultimate Evolution), an endurance fight of twenty-odd turns. The
+  // max build with Nightfall: next to nothing alone, about 2 in 5 with every shadow (0% / 0.5% / 40.7%); Duskforge about
+  // 3 in 5 with all of them (58%). Every number sits under floor 102's at the same army size, and shadows still help.
+  test('W1428 — floor 103: harder than floor 102 at every army size, and shadows still help', async ({ page }) => {
+    test.setTimeout(240_000);
+    await freshApp(page);
+    const r = await page.evaluate(() => [0, 10, 99].map((k) => {
+      const x = (window as any).Arena.simAscent(103, 'nightfall_blade', { n: 600, invest: 'max', shadows: k }); return [x.winRate, x.medianTurns]; }));
+    const r102 = await page.evaluate(() => [0, 10, 99].map((k) =>
+      (window as any).Arena.simAscent(102, 'nightfall_blade', { n: 600, invest: 'max', shadows: k }).winRate));
+    const dk = await page.evaluate(() => [0, 99].map((k) => [103, 102].map((f) =>
+      (window as any).Arena.simAscent(f, 'duskforge_greatblade', { n: 600, invest: 'max', shadows: k }).winRate)));
+    expect(r[0][0]).toBeLessThanOrEqual(0.02);
+    expect(r[1][0]).toBeLessThanOrEqual(0.05);
+    expect(r[2][0]).toBeGreaterThan(r[1][0]);
+    expect(r[2][0]).toBeGreaterThanOrEqual(0.30);
+    expect(r[2][0]).toBeLessThanOrEqual(0.52);
+    r.forEach(([w, t], i) => { expect(w).toBeLessThan(r102[i]); expect(t).toBeGreaterThanOrEqual(18); });   // an endurance fight
+    dk.forEach(([f103, f102]) => expect(f103).toBeLessThan(f102));
+  });
+
   test('W1048 — the slots by rank: 1, 2, 4, 7, 12, and at S one for every solo boss', async ({ page }) => {
     await freshApp(page);
     const r = await page.evaluate(() => { const f = (window as any).__shadowSlots; return ['E', 'D', 'C', 'B', 'A', 'S', 'S+', 'nonsense'].map((k) => f(k)); });

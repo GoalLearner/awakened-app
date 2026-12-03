@@ -139,7 +139,7 @@ test.describe('W1168/W1169 — earned ultimates', () => {
     await expect(usPg(page).locator('.us-kind')).toHaveText(/drain/i);
     await expect(usPg(page).locator('.us-eff')).toContainText('heals 10% of your health');
     await expect(usPg(page).locator('.us-how')).not.toHaveText('');
-    await expect(us(page).locator('.us-n')).toHaveText('2 / 9');   // the Signature first, then the found ones
+    await expect(us(page).locator('.us-n')).toHaveText('2 / 10');   // the Signature first, then the found ones (W1429 — ten: Eternal Form, sealed, is last)
     await page.waitForTimeout(500);
     await shot(page, 'ult-01-sheet');
     await usPg(page).locator('[data-us="eq"]').click();
@@ -151,7 +151,7 @@ test.describe('W1168/W1169 — earned ultimates', () => {
     // back to the Signature (found: EQUIP), then onward
     await us(page).locator('[data-us="prev"]').click();
     await expect(usPg(page).locator('[data-us="eq"]')).toBeVisible();
-    await expect(us(page).locator('.us-n')).toHaveText('1 / 9');
+    await expect(us(page).locator('.us-n')).toHaveText('1 / 10');
     await expect(us(page).locator('[data-us="prev"]')).toBeDisabled();
     await us(page).locator('[data-us="next"]').click();
     await us(page).locator('[data-us="next"]').click();
@@ -160,9 +160,16 @@ test.describe('W1168/W1169 — earned ultimates', () => {
     await us(page).locator('.us-x').click();
     await expect(us(page)).toHaveCount(0, { timeout: 2000 });
     await sec.locator('.ua-lock').last().click();
-    await expect(us(page).locator('.us-n')).toHaveText('9 / 9');
+    await expect(us(page).locator('.us-n')).toHaveText('9 / 10');
     await expect(usPg(page)).toHaveClass(/is-locked/);
     await expect(usPg(page).locator('.us-cond')).toHaveText(/Drops from any boss you beat: 1 kill in 40/);
+    await expect(usPg(page).locator('[data-us="eq"]')).toHaveCount(0);
+    // W1429 — the last page: Eternal Form, sealed until floor 103 is beaten (it never drops)
+    await us(page).locator('[data-us="next"]').click();
+    await expect(us(page).locator('.us-n')).toHaveText('10 / 10');
+    await expect(usPg(page).locator('.us-nm')).toHaveText('Eternal Form');
+    await expect(usPg(page)).toHaveClass(/is-locked/);
+    await expect(usPg(page).locator('.us-cond')).toHaveText('Beat the Eternal Juggernaut on floor 103');
     await expect(usPg(page).locator('[data-us="eq"]')).toHaveCount(0);
     await expect(us(page).locator('[data-us="next"]')).toBeDisabled();
     await page.waitForTimeout(500);
@@ -232,7 +239,7 @@ test.describe('W1168/W1169 — earned ultimates', () => {
     await chip.click();
     await expect(us(page)).toBeVisible();
     await expect(sheet(page)).toBeHidden();
-    await expect(us(page).locator('.us-n')).toHaveText('1 / 9');   // on the equipped one
+    await expect(us(page).locator('.us-n')).toHaveText('1 / 10');   // on the equipped one
     await expect(usPg(page).locator('.us-worn')).toHaveText(/EQUIPPED/);
     await us(page).locator('[data-us="next"]').click();
     await expect(usPg(page).locator('.us-nm')).toHaveText('Crimson Feast');
@@ -293,11 +300,12 @@ test.describe('W1168/W1169 — earned ultimates', () => {
     await sec.locator('[data-section-toggle="ultimates"]').click();
     await expect(sec).not.toHaveClass(/pokedex-section--collapsed/);
     expect(await page.evaluate(() => localStorage.getItem('hb_pokedex_collapsed'))).toBeNull();   // W1349 — nothing is saved
-    await expect(sec.locator('.pokedex-section-count')).toHaveText('3 / 9');   // the Signature is always there
-    await expect(sec.locator('.ua-card')).toHaveCount(3);
+    await expect(sec.locator('.pokedex-section-count')).toHaveText('3 / 10');   // the Signature is always there (W1429 — ten with Eternal Form)
+    await expect(sec.locator('.ua-card:not(.ua-card--sealed)')).toHaveCount(3);   // W1429 — the found ones (Eternal Form, sealed, is a card too)
     await expect(sec.locator('.ua-card').first()).toHaveAttribute('data-ua', 'signature');
     await expect(sec.locator('.ua-card[data-ua="signature"] .ua-kd')).toHaveText('Signature');
     await expect(sec.locator('.ua-lock')).toHaveCount(6);
+    await expect(sec.locator('.ua-card--sealed[data-ua="eternal"] .ua-kd')).toHaveText('Floor 103');   // W1429 — sealed, never a mystery
     await expect(sec.locator('.ua-lock').first()).toContainText('Drops from any boss');
     await expect(sec.locator('.ua-card[data-ua="arise"] .ua-kd')).toHaveText('Equipped');
     await shot(page, 'ult-11-items');
@@ -319,9 +327,9 @@ test.describe('W1168/W1169 — earned ultimates', () => {
     expect(await page.evaluate(() => (window as any).Arena._battle.ultEquipped())).toBe('signature');
     await page.evaluate(() => (document.querySelector('[data-tab="items"]') as HTMLElement).click());
     const sec = page.locator('#pokedex-sections .pokedex-section--ultimates');
-    await expect(sec.locator('.pokedex-section-count')).toHaveText('1 / 9', { timeout: 6000 });
+    await expect(sec.locator('.pokedex-section-count')).toHaveText('1 / 10', { timeout: 6000 });
     await expect(sec).toHaveClass(/pokedex-section--collapsed/);   // W1184 — closed until tapped
-    await expect(sec.locator('.ua-card')).toHaveCount(1);
+    await expect(sec.locator('.ua-card:not(.ua-card--sealed)')).toHaveCount(1);
     await expect(sec.locator('.ua-card[data-ua="signature"] .ua-kd')).toHaveText('Equipped');
     await expect(sec.locator('.ua-card[data-ua="signature"] .ua-nm')).not.toHaveText('');
     await expect(sec.locator('.ua-lock')).toHaveCount(8);
