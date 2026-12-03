@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.0';   // 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.0-w1423';   // 4.0
+  const APP_BUILD_TAG = '4.0.0-w1424';   // 4.0
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -52032,7 +52032,7 @@
       body: 'Every boss asks for something real: steps, flights, calories, a workout, a night of sleep. Reach its number and it is beaten. Some take a day, some two or three, some a whole week.',
       tip:  'Your Hunts tab shows how far you are from each one.' },
     { id: 'rank', glyph: 'rank', title: 'RANK · XP',
-      body: 'A win pays experience by the boss’s rank: 20 at E, 25 at D, 30 at C, 45 at B, 60 at A, 75 at S. A boss below your rank pays less: half one rank down, a quarter two down, a tenth after that. Weekly bosses pay three times. A co-op hunt’s XP is split evenly between the hunters who did something, and no hunter’s part counts past 60% of its goal (40% in a hunt for three). The Grinning God is worth 1,800, split by what each hunter did. Solo and co-op wins pay up to 100 a day, and a co-op boss pays once a day, for your best kill of it. Weekly bosses, bosses that take two or three days (solo or co-op), the Worldgate and the Grinning God pay on top of that; the Grinning God once a month. Each rank is cut into three divisions, and opens the next gate.',
+      body: 'A day’s boss pays by how hard it is for you: 25 for a boss of your own rank, so four of them fill your day at any rank. Each rank above you pays 10 more; a boss below pays less: 13 one rank down, 7 two down, 3 after that. Weekly bosses and bosses that take two or three days pay by their own rank instead: 20 at E, 25 at D, 30 at C, 45 at B, 60 at A, 75 at S (less for a boss below you), and weekly bosses three times that. A co-op hunt’s XP is split evenly between the hunters who did something, and no hunter’s part counts past 60% of its goal (40% in a hunt for three). The Grinning God is worth 1,800, split by what each hunter did. Solo and co-op wins pay up to 100 a day, and a co-op boss pays once a day, for your best kill of it. Weekly bosses, bosses that take two or three days (solo or co-op), the Worldgate and the Grinning God pay on top of that; the Grinning God once a month. Each rank is cut into three divisions, and opens the next gate.',
       tip:  'Hunt at your own rank.' },
     { id: 'compound', glyph: 'stats', title: 'TRAINING',
       body: 'You choose what a win trains: Strength, Defense, Speed, or all three evenly. Half of its XP goes there. At level 5 a stat awakens your class, and level 20 is the top.',
