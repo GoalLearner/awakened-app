@@ -38954,3 +38954,22 @@ html.v4 #hunt-row.hunt-row--idle .hunt-row-idle-text b{font-weight:700;color:#f5
 @media (prefers-reduced-motion:reduce){
   .h5 .r5-fl i,.h5 .r5-ah,.h5 .r5-hd::after,.h5 .b5-rp,.h5 .r5-glow,.h5 .r5-bg img,.h5 .b5.s-target .b5-po,.h5 .b5.s-ready .b5-po{animation:none}
 }
+
+/* W1427 — relic awareness: upgrade marks, Spares row, set-piece prices, sell from a hunt result */
+.archive-cta-gold { color: #f5b842; }
+.armory-open-btn.archive-spares-cta { margin-top: 10px; }
+.archive-spares-cta .armory-open-icon svg { display: block; }
+.gear-card__lv { position: absolute; right: 6px; bottom: 6px; z-index: 4; display: inline-flex; align-items: center; gap: 3px; font-family: var(--mono); font-size: 8px; font-weight: 800; letter-spacing: .6px; line-height: 1; padding: 3px 5px; border-radius: 5px; background: rgba(6,6,16,.78); color: #c9c9dc; border: 1px solid rgba(255,255,255,.16); }
+.gear-card__lv.is-max { color: #7d7d98; }
+.gear-card__lv.is-up { color: #f5b842; border-color: rgba(245,184,66,.75); background: rgba(22,15,2,.86); }
+.gear-card__lv.is-up::before { content: ''; position: absolute; inset: -12px -6px -6px -12px; }
+.gear-card__lv svg { width: 8px; height: 8px; flex: none; }
+.set-relic__buy { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 3px 4px; box-sizing: border-box; width: 100%; max-width: 100%; padding: 5px 3px; border-radius: 6px; border: 1px solid rgba(245,184,66,.55); background: rgba(245,184,66,.08); color: #f5b842; font-family: var(--mono); font-size: 8px; font-weight: 800; letter-spacing: 0; line-height: 1; white-space: nowrap; }
+#tab-items.active > #tab-items-badge { display: none !important; }
+.set-relic__buy.is-short { opacity: .55; }
+.set-relic__price { display: inline-flex; align-items: center; gap: 3px; }
+.set-relic__souls { width: 9px; height: 9px; flex: none; }
+.hr-sell { display: inline-flex; align-items: center; justify-content: center; gap: 5px; margin-top: 4px; padding: 8px 13px; border-radius: 9px; border: 1px solid rgba(245,184,66,.6); background: rgba(245,184,66,.08); color: #f5b842; font: 800 10px/1 var(--hr-mono); letter-spacing: .8px; cursor: pointer; -webkit-appearance: none; appearance: none; }
+.hr-sell:active { transform: scale(.97); }
+.hr-sell-souls { width: 10px; height: 10px; flex: none; }
+.market-sheet-rarity--plain { color: #9a9ab5; }

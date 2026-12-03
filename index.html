@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=JetBrains+Mono:wght@400;500;700;800&family=Grenze+Gotisch:wght@400..900&family=Chakra+Petch:wght@500;600;700&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Sofia+Sans:wght@400;500;600;700;800&family=Sofia+Sans+Condensed:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=911">
+  <link rel="stylesheet" href="styles.css?v=912">
   <!-- Preload tab-bar icons so they render instantly on first paint
        instead of pop-in. Above the fold, always visible — eager load. -->
   <link rel="preload" as="image" href="assets/tab-icons/tab-status.png">
@@ -427,6 +427,7 @@
       <button id="tab-items"    class="tab-btn"        data-tab="items"    aria-label="Items">
         <img class="tab-icon" src="assets/tab-icons/tab-items.png"   alt="" width="32" height="32" draggable="false" loading="eager" decoding="async">
         <span class="tab-label">Items</span>
+        <span id="tab-items-badge" class="tab-badge tab-badge--dot hidden" aria-hidden="true"></span><!-- W1427 — a worn relic's next level is affordable and not yet seen in the Armory -->
       </button>
       <button id="tab-social"   class="tab-btn"        data-tab="social"   aria-label="Community">
         <img class="tab-icon" src="assets/tab-icons/tab-social.png"  alt="" width="32" height="32" draggable="false" loading="eager" decoding="async">
@@ -718,6 +719,16 @@
             <span class="archive-armory-cta-text">
               <span class="armory-open-label archive-armory-cta-main">ARMORY</span>
               <span id="archive-armory-cta-sub" class="archive-armory-cta-sub">Open your build</span>
+              <span id="archive-armory-cta-ready" class="archive-armory-cta-sub archive-cta-gold hidden"></span><!-- W1427 -->
+            </span>
+            <span class="armory-open-chev" aria-hidden="true">›</span>
+          </button>
+          <!-- W1427 — every copy past the first, sold in one go (shown only when there are spares) -->
+          <button id="spares-open-btn" type="button" class="armory-open-btn archive-armory-cta archive-spares-cta hidden">
+            <span class="armory-open-icon" aria-hidden="true"><svg viewBox="0 0 12 12" width="18" height="18"><circle cx="6" cy="6" r="4.4" fill="none" stroke="currentColor" stroke-width="1.3" opacity="0.9"/><circle cx="6" cy="6" r="1.5" fill="currentColor"/></svg></span>
+            <span class="archive-armory-cta-text">
+              <span class="armory-open-label archive-armory-cta-main">SPARES</span>
+              <span id="archive-spares-sub" class="archive-armory-cta-sub"></span>
             </span>
             <span class="armory-open-chev" aria-hidden="true">›</span>
           </button>
@@ -2873,7 +2884,7 @@
   <script src="simulated-leaderboard.js?v=13"></script>
   <script src="lib/economy.js?v=14"></script>
   <script src="lib/drops.js?v=2"></script>
-  <script src="app.js?v=1826"></script>
+  <script src="app.js?v=1827"></script>
 
   <!-- Schedule picker sheet -->
   <div id="sched-overlay" class="sched-overlay hidden"></div>

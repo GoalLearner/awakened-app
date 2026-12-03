@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.0';   // 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.0-w1426';   // 4.0
+  const APP_BUILD_TAG = '4.0.0-w1427';   // 4.0
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -6266,6 +6266,7 @@
       void badge.offsetWidth; // force reflow
       badge.classList.add('souls-badge--flash');
     }
+    try { _paintItemsUpgradeDot(); } catch (_) {}   // W1427 — new souls can make an upgrade affordable
   }
 
   function earnSouls(amount, source) {
@@ -6468,6 +6469,7 @@
       const rcard = (typeof CARDS !== 'undefined') ? CARDS[rid] : null;
       return { type: 'relic_buy', label: 'Relic purchased', detail: rcard ? rcard.name : null, ref_id: rid || null };
     }
+    if (h === 'relic_sell_spares') return { type: 'relic_sell', label: 'Spares sold', detail: null, ref_id: null };   // W1427
     if (h.indexOf('relic_sell_') === 0) {
       const rid = h.slice(11);
       const rcard = (typeof CARDS !== 'undefined') ? CARDS[rid] : null;
@@ -26161,12 +26163,42 @@
     });
     return best;
   }
+  // W1427 — owner 2026-12-03: "I also want to have the mythic weapons already fully upgraded with their special attack
+  // already locked in...instead of having to pay for upgrades on those weapons". A mythic weapon (Nightfall, Reverie,
+  // Vigil, and any future one) is always at the top level, so its special attack is always on. The Signet (a mythic
+  // ring) still upgrades the usual way.
+  function _relicAlwaysMax(cardId) { const c = CARDS[cardId]; return !!(c && c.rarity === 'mythic' && c.slot === 'weapon'); }
   function getRelicLevel(cardId) {
+    if (_relicAlwaysMax(cardId)) return RELIC_UPGRADE_MAX;   // W1427
     const inv = (typeof getInventory === 'function') ? getInventory() : _inventory;
     const e = inv && inv.cards && inv.cards[cardId];
     const n = e && +e.upgrade_level;
     return (isFinite(n) && n > 0) ? Math.min(RELIC_UPGRADE_MAX, Math.trunc(n)) : 0;
   }
+  // W1427 — the save says so too (upgrade_level = max), so an older app reading the same cloud save shows the same
+  // weapon. Whatever a hunter already paid for those levels comes back at today's prices, once: the per-weapon mark
+  // (mythic_max) and the level are persisted before the souls land, the same order as the W1174 rare refund, and a
+  // restored older snapshot (no mark, its own balance) pays back once more, correctly. A corrupt inventory is left alone.
+  function _mythicWeaponMax() {
+    if (_inventoryCorrupt) return 0;
+    const inv = getInventory(); if (!inv || !inv.cards) return 0;
+    const paid = [];
+    Object.keys(inv.cards).forEach((id) => {
+      const e = inv.cards[id];
+      if (!_relicAlwaysMax(id) || !e || !(e.count > 0) || e.mythic_max) return;
+      const n = +e.upgrade_level, had = (isFinite(n) && n > 0) ? Math.min(RELIC_UPGRADE_MAX, Math.trunc(n)) : 0;
+      let souls = 0; for (let k = 0; k < had; k++) souls += relicUpgradeCost(id, k) || 0;
+      e.upgrade_level = RELIC_UPGRADE_MAX; e.mythic_max = 1;
+      paid.push({ id, souls });
+    });
+    if (!paid.length) return 0;
+    persistInventory();   // the levels go first
+    let total = 0;
+    paid.forEach((p) => { if (p.souls > 0) { earnSouls(p.souls, 'relic_refund_' + p.id); total += p.souls; } });
+    if (total > 0) setTimeout(() => { try { showHabitToast('Mythic weapons now come fully upgraded. ' + total.toLocaleString('en-US') + ' souls refunded.'); } catch (_) {} }, 4500);
+    return total;
+  }
+  try { window.__mythicWeaponMax = _mythicWeaponMax; } catch (_) {}   // QA
   // W1174 — owner 2026-11-09: rares stop upgrading → "Actually just reset and refund them". Every rare still above
   // level 0 goes back to 0 and pays back what its levels cost (at today's prices). Keyed to the STATE, not a flag: the
   // levels and the souls live in the same save and the same cloud snapshot, the levels are cleared and persisted before
@@ -26551,7 +26583,7 @@
     const priceRow = (label, value, big, tone) =>
       '<div class="market-row' + (big ? ' market-row--big' : '') + '">' +
         '<span class="market-row-label">' + esc(label) + '</span>' +
-        '<span class="market-row-val market-row-val--' + (tone || 'gold') + '">' + value + _marketSoulsSvg('market-souls' + (big ? ' market-souls--big' : '')) + '</span>' +
+        '<span class="market-row-val market-row-val--' + (tone || 'gold') + '">' + (typeof value === 'number' ? value.toLocaleString('en-US') : value) + _marketSoulsSvg('market-souls' + (big ? ' market-souls--big' : '')) + '</span>' +
       '</div>';
 
     if (action === 'buy') {
@@ -26625,7 +26657,43 @@
   }
   function _marketKeydown(e) { if (e.key === 'Escape') closeMarketSheet(); }
 
+  // W1427 — Spares: one confirm sells every copy past the first (the market sheet, in its own words).
+  function openSparesSheet() {
+    const overlay = document.getElementById('market-overlay'), sheet = document.getElementById('market-sheet');
+    const sp = _relicSpares();
+    if (!overlay || !sheet || !sp.copies) return;
+    const bal = (typeof getSoulsBalance === 'function') ? getSoulsBalance() : 0;
+    const row = (label, value, big, tone) => '<div class="market-row' + (big ? ' market-row--big' : '') + '"><span class="market-row-label">' + esc(label) + '</span>' +
+      '<span class="market-row-val market-row-val--' + tone + '">' + value.toLocaleString('en-US') + _marketSoulsSvg('market-souls' + (big ? ' market-souls--big' : '')) + '</span></div>';
+    _marketSheetAction = 'spares'; _marketSheetCardId = null;
+    sheet.innerHTML = '<div class="market-sheet-grabber" aria-hidden="true"></div><div class="market-sheet-hairline" aria-hidden="true"></div>' +
+      '<div class="market-sheet-head"><div class="market-sheet-headtext">' +
+        '<div class="market-sheet-rarity market-sheet-rarity--plain">Across ' + sp.kinds + (sp.kinds === 1 ? ' relic' : ' relics') + '</div>' +
+        '<div class="market-sheet-name">Sell ' + sp.copies.toLocaleString('en-US') + (sp.copies === 1 ? ' spare' : ' spares') + '</div>' +
+        '<div class="market-sheet-meta"><span class="market-sheet-source">You keep one of every relic. Mythics are never sold.</span></div>' +
+      '</div></div>' +
+      '<div class="market-ledger">' + row('Sell for', sp.value, true, 'gold') + '<div class="market-ledger-rule"></div>' +
+        row('Your balance', bal, false, 'ink') + row('After sale', bal + sp.value, false, 'gold') + '</div>' +
+      '<div class="market-actions"><button class="market-cta" type="button" data-market-confirm="spares">Sell All</button>' +
+        '<button class="market-dismiss" type="button" data-market-close="1">Cancel</button></div>';
+    overlay.classList.remove('hidden');
+    overlay.setAttribute('aria-hidden', 'false');
+    document.addEventListener('keydown', _marketKeydown, true);
+  }
+  try { window.openSparesSheet = openSparesSheet; } catch (_) {}
+
   function _marketConfirm(action) {
+    if (action === 'spares') {   // W1427
+      const res = _sellAllSpares();
+      if (res && res.ok) {
+        try { showHabitToast(res.copies.toLocaleString('en-US') + (res.copies === 1 ? ' spare' : ' spares') + ' sold +' + res.price.toLocaleString('en-US') + ' souls'); } catch (_) {}
+        closeMarketSheet();
+        try { renderPokedex(); } catch (_) {}
+        try { refreshSoulsDisplay(); } catch (_) {}
+        try { refreshEquipmentModalIfOpen(); } catch (_) {}
+      }
+      return;
+    }
     const cardId = _marketSheetCardId;
     if (!cardId) return;
     const res = (action === 'buy') ? buyRelic(cardId) : sellRelic(cardId);
@@ -26642,6 +26710,7 @@
       closeMarketSheet();
       try { renderPokedex(); } catch (_) {}
       try { if (typeof refreshSoulsDisplay === 'function') refreshSoulsDisplay(); } catch (_) {}
+      try { refreshEquipmentModalIfOpen(); } catch (_) {}   // W1427 — bought from a set in the Armory
     }
     // On failure (stale UI), leave the sheet open; the re-checked state
     // already reflects the block. Nothing to grant/charge.
@@ -28326,7 +28395,52 @@
     const r = (typeof RARITY_LABELS !== 'undefined' && RARITY_LABELS[drop.rarity]) || drop.rarity || '';
     const sold = Number(drop.soldFor) || 0;   // W1287 — past the cap: sold for souls
     return sealed ? { n: 'A sealed relic', r: r + ' · revealed next' }
-      : { n: drop.name || 'A relic', r: r + (sold > 0 ? ' · sold for ' + sold.toLocaleString('en-US') + ' souls' : drop.wasFirst === false ? ' · duplicate' : '') };
+      : { n: drop.name || 'A relic', r: r + (sold > 0 ? ' · sold for ' + sold.toLocaleString('en-US') + ' souls' : drop.wasFirst === false ? ' · duplicate' : ''),
+          id: drop.cardId || null, rl: r, dup: !(sold > 0) && drop.wasFirst === false };   // W1427 — a duplicate can be sold from here
+  }
+  // W1427 — the duplicates on a result screen that can still be sold: one copy per duplicate drop, never the last copy
+  // (the hunter may have sold or worn it since), never a mythic. [{ id, price }] in order.
+  function _hrSellable(relics) {
+    const out = [], left = {};
+    try {
+      const cards = getInventory().cards || {};
+      relics.forEach(function (rl) {
+        if (!rl || !rl.dup || !rl.id || !CARDS[rl.id]) return;
+        if (left[rl.id] == null) left[rl.id] = ((cards[rl.id] && cards[rl.id].count) | 0);
+        if (left[rl.id] < 2 || !canSellRelic(rl.id).ok) return;
+        const price = relicSellPrice(rl.id); if (!(price > 0)) return;
+        left[rl.id]--; out.push({ id: rl.id, price: price });
+      });
+    } catch (_) {}
+    return out;
+  }
+  function _hrSellBtnHtml(list, many) {
+    if (!list.length) return '';
+    const sum = list.reduce(function (a, x) { return a + x.price; }, 0);
+    return '<button type="button" class="hr-sell" data-hr-sell>' + (many ? 'SELL ' + list.length + (list.length === 1 ? ' DUPLICATE' : ' DUPLICATES') + ' ' : 'SELL ') +
+      '+' + sum.toLocaleString('en-US') + _marketSoulsSvg('hr-sell-souls') + '</button>';
+  }
+  // Sells them (each re-checked), then the screen says so and the souls cell counts the gain in.
+  function _hrDoSell(el, relics, many) {
+    let got = 0, n = 0;
+    _hrSellable(relics).forEach(function (x) {
+      const cnt = ((getInventory().cards[x.id] || {}).count) | 0;
+      if (cnt < 2) return;
+      const res = sellRelic(x.id); if (res && res.ok) { got += res.price; n++; }
+    });
+    const btn = el.querySelector('[data-hr-sell]'); if (btn) btn.remove();
+    if (!n) return;
+    const rc = el.querySelector('.hr-rc.hr-relic');
+    if (rc) {
+      let rr = many ? null : rc.querySelector('.hr-rr');   // the tally keeps its sealed line and adds this one
+      if (!rr) { rr = document.createElement('span'); rr.className = 'hr-rr'; rc.appendChild(rr); }
+      rr.textContent = many ? (n + ' sold for ' + got.toLocaleString('en-US') + ' souls') : ((relics[0] && relics[0].rl ? relics[0].rl + ' · ' : '') + 'sold for ' + got.toLocaleString('en-US') + ' souls');
+    }
+    const sc = el.querySelector('.hr-souls .hr-cnt');
+    if (sc) { const to = (+sc.getAttribute('data-to') || 0) + got; sc.setAttribute('data-to', String(to)); sc.textContent = _hrN(to); }
+    _hrHap('success');
+    try { refreshSoulsDisplay(); } catch (_) {}
+    try { if (currentTab === 'items') renderPokedex(); } catch (_) {}
   }
 
   /** Co-op party + goal from a hunt instance (the viewer is marked). */
@@ -28489,7 +28603,7 @@
   function _hrRewardHtml(d) {
     const souls = (d.souls != null && d.souls > 0) ? '<div class="hr-rc hr-souls hr-rv"><span class="hr-lab">Souls</span><b class="hr-big">+<span class="hr-cnt" data-to="' + (d.souls | 0) + '">0</span></b></div>' : '';
     const relic = d.relic === false ? ''   // W981 — not known on this device: say nothing rather than guess
-      : d.relic ? '<div class="hr-rc hr-rv"><span class="hr-lab">Relic</span><span class="hr-rn">' + esc(d.relic.n) + '</span><span class="hr-rr">' + esc(d.relic.r) + '</span></div>'
+      : d.relic ? '<div class="hr-rc hr-relic hr-rv"><span class="hr-lab">Relic</span><span class="hr-rn">' + esc(d.relic.n) + '</span><span class="hr-rr">' + esc(d.relic.r) + '</span>' + _hrSellBtnHtml(_hrSellable([d.relic]), false) + '</div>'   // W1427
       : '<div class="hr-rc hr-none hr-rv"><span class="hr-lab">Relic</span><span class="hr-rn">' + (HABITS_ON ? 'Souls only this time' : 'None this time') + '</span></div>';
     const xp = d.xp > 0 ? _hrXpCell(d.xp) : '';   // 4.0
     return '<div class="hr-reward' + (xp ? ((souls && relic) ? ' hr-three' : '') : ((souls && relic) ? '' : ' hr-one')) + '">' + xp + souls + relic + '</div>';
@@ -28686,6 +28800,8 @@
       if (later) { leave(opts.onClose); return; }
       const friend = e.target.closest && e.target.closest('[data-hr-friend]');   // W1165 — a still-hidden button only skips
       if (friend) { if (!S.done) skip(); else _hrSendFriend(friend); return; }
+      const sell = e.target.closest && e.target.closest('[data-hr-sell]');   // W1427
+      if (sell) { if (!S.done) skip(); else _hrDoSell(el, [d.relic], false); return; }
       if (!S.done) { skip(); return; }
       if (d.kind === 'victory') leave(opts.onClose);
     });
@@ -28730,7 +28846,8 @@
       '<div class="hr-tl">' + rows.map(_hrTallyRowHtml).join('') + '</div>' +
       '<div class="hr-reward' + (xp ? ' hr-three' : '') + '">' + (xp ? _hrXpCell(xp) : '') +   // 4.0
         '<div class="hr-rc hr-souls hr-rv"><span class="hr-lab">Souls</span><b class="hr-big">+<span class="hr-cnt" data-to="' + souls + '">0</span></b></div>' +
-        '<div class="hr-rc hr-rv' + (relics ? '' : ' hr-none') + '"><span class="hr-lab">Relics</span><span class="hr-rn">' + esc(relicLine) + '</span>' + (relicSub ? '<span class="hr-rr">' + esc(relicSub) + '</span>' : '') + '</div>' +
+        '<div class="hr-rc hr-relic hr-rv' + (relics ? '' : ' hr-none') + '"><span class="hr-lab">Relics</span><span class="hr-rn">' + esc(relicLine) + '</span>' + (relicSub ? '<span class="hr-rr">' + esc(relicSub) + '</span>' : '') +
+          _hrSellBtnHtml(_hrSellable(rows.map(function (d) { return d.relic; })), true) + '</div>' +   // W1427
       '</div>' + (solo ? '' : _hrFriendHtml(rows.map(function (d) { return d.match; }))) + '<div class="hr-hint">Tap to continue</div>';   // W1165
   }
   function _hrTallyShow(host, rows, opts) {
@@ -28799,6 +28916,8 @@
       if (leaving || S.dead) return;
       const friend = e.target.closest && e.target.closest('[data-hr-friend]');   // W1165
       if (friend) { if (!S.done) skip(); else _hrSendFriend(friend); return; }
+      const sell = e.target.closest && e.target.closest('[data-hr-sell]');   // W1427
+      if (sell) { if (!S.done) skip(); else _hrDoSell(el, rows.map(function (d) { return d.relic; }), true); return; }
       if (!S.done) { skip(); return; }
       leave(opts.onClose);
     });
@@ -30288,7 +30407,91 @@
       if (typeof countEquippedBuildItems === 'function') equipped = countEquippedBuildItems();
     } catch (_) {}
     sub.textContent = 'Gear Power ' + power + ' · ' + equipped + ' / ' + total + ' Equipped';
+    // W1427 — how many worn relics the hunter can upgrade right now, under the Armory row.
+    const rd = document.getElementById('archive-armory-cta-ready');
+    if (rd) { const n = _upgradesReady().length; rd.textContent = n ? n + (n === 1 ? ' upgrade ready' : ' upgrades ready') : ''; rd.classList.toggle('hidden', !n); }
+    try { _paintItemsUpgradeDot(); } catch (_) {}
+    try { _paintSparesRow(); } catch (_) {}
   }
+
+  // ── W1427 — RELIC AWARENESS (owner 2026-12-02: "many users don't know that they can buy/sell items" and "don't
+  // know that you can upgrade your weapons/armor"; he picked all four previews 2026-12-03). 1) worn relics whose next
+  // level is affordable: a count on the Armory row, a level mark on every Armory card, and a dot on the Items tab;
+  // 2) a duplicate drop can be sold from the hunt result; 3) a Spares row sells every copy past the first in one go;
+  // 4) a missing set piece in the Armory shows its price.
+  //
+  // 1) "id:level" for each worn relic whose next level the hunter can pay for now.
+  function _upgradesReady() {
+    const out = [];
+    try {
+      (getHunterBuild().slots || []).forEach((id) => {
+        if (!id || !canUpgradeRelic(id).ok) return;
+        const k = id + ':' + getRelicLevel(id); if (out.indexOf(k) < 0) out.push(k);
+      });
+    } catch (_) {}
+    return out;
+  }
+  // The Items tab's dot stays until the Armory has been opened with that upgrade in view; another relic or the next
+  // level brings it back. Seeing it is enough: the hunter is never nagged about an upgrade they chose to skip.
+  const _UPG_SEEN_KEY = 'hb_upg_seen_v1';
+  function _upgSeen() { try { const a = JSON.parse(localStorage.getItem(_UPG_SEEN_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (_) { return []; } }
+  function _paintItemsUpgradeDot() {
+    const b = document.getElementById('tab-items-badge'); if (!b) return;
+    const seen = _upgSeen();
+    b.classList.toggle('hidden', !_upgradesReady().some((k) => seen.indexOf(k) < 0));
+  }
+  function _markUpgradesSeen() {
+    const ready = _upgradesReady();
+    if (ready.length) {
+      const seen = _upgSeen(); let changed = false;
+      ready.forEach((k) => { if (seen.indexOf(k) < 0) { seen.push(k); changed = true; } });
+      if (changed) { if (seen.length > 40) seen.splice(0, seen.length - 40); try { localStorage.setItem(_UPG_SEEN_KEY, JSON.stringify(seen)); } catch (_) {} }
+    }
+    _paintItemsUpgradeDot();
+  }
+  // An Armory card's level mark: MAX, LV n, or (affordable) a gold arrow + LV n that opens the relic's sheet.
+  const _GEAR_UP_SVG = '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 1.5l3.5 4H6.2V8.5H3.8V5.5H1.5z" fill="currentColor"/></svg>';
+  function _gearLevelMarkHtml(cardId) {
+    const chk = canUpgradeRelic(cardId);
+    if (chk.reason === 'maxed') return '<span class="gear-card__lv is-max">MAX</span>';
+    if (!chk.ok && chk.reason !== 'insufficient') return '';   // rares, commons: no levels
+    const lv = 'LV ' + getRelicLevel(cardId);
+    return chk.ok ? '<span class="gear-card__lv is-up" data-gear-up="' + esc(cardId) + '">' + _GEAR_UP_SVG + lv + '</span>'
+      : '<span class="gear-card__lv">' + lv + '</span>';
+  }
+
+  // 3) Spares: every copy past the first of a relic that can be sold (never a mythic, never an earned relic).
+  function _relicSpares() {
+    const out = { copies: 0, value: 0, kinds: 0, list: [] };
+    try {
+      const cards = getInventory().cards || {};
+      Object.keys(cards).forEach((id) => {
+        const c = CARDS[id], e = cards[id], n = (e && e.count) | 0;
+        if (!c || n < 2 || c.earned || _relicIsTrophy(id) || !_relicIsTradeable(id)) return;
+        const price = relicSellPrice(id); if (!(price > 0)) return;
+        out.kinds++; out.copies += n - 1; out.value += (n - 1) * price; out.list.push({ id, extra: n - 1, price });
+      });
+    } catch (_) {}
+    return out;
+  }
+  function _paintSparesRow() {
+    const row = document.getElementById('spares-open-btn'), sub = document.getElementById('archive-spares-sub');
+    if (!row || !sub) return;
+    const sp = _relicSpares();
+    row.classList.toggle('hidden', !sp.copies);
+    if (sp.copies) sub.innerHTML = sp.copies.toLocaleString('en-US') + (sp.copies === 1 ? ' spare copy' : ' spare copies') + ' · <span class="archive-cta-gold">sell all +' + sp.value.toLocaleString('en-US') + '</span>';
+  }
+  // Sold in one save: the counts drop to one and persist first, then the souls land (one ledger line).
+  function _sellAllSpares() {
+    if (_inventoryCorrupt) return { ok: false, reason: 'corrupt' };
+    const sp = _relicSpares(); if (!sp.copies) return { ok: false, reason: 'none' };
+    const inv = getInventory();
+    sp.list.forEach((s) => { const e = inv.cards[s.id]; if (e) e.count = 1; });
+    persistInventory();
+    earnSouls(sp.value, 'relic_sell_spares');
+    return { ok: true, copies: sp.copies, price: sp.value };
+  }
+  try { window.__relicAware = { ready: _upgradesReady, spares: _relicSpares, sellAll: _sellAllSpares }; } catch (_) {}   // QA
 
   // ── Pokédex (Items tab) ─────────────────────────────────────
   // Three sections grouped by rarity (Ultra-Rare → Rare → Common)
@@ -31164,6 +31367,7 @@
     if (!modal || modal.classList.contains('hidden')) return;
     if (typeof renderHunterBuild        === 'function') renderHunterBuild();
     if (typeof renderHunterBuildSummary === 'function') renderHunterBuildSummary();
+    try { _markUpgradesSeen(); } catch (_) {}   // W1427 — anything new is in view
   }
   // Friendly date formatter for the card detail "first found" line.
   function formatAcquiredDate(iso) {
@@ -49454,6 +49658,7 @@
     renderHunterBuildSummary();
     overlay.classList.remove('hidden');
     modal.classList.remove('hidden');
+    try { _markUpgradesSeen(); } catch (_) {}   // W1427 — the Items dot has done its job
   }
   function closeEquipmentPanel() {
     const overlay = document.getElementById('equipment-overlay');
@@ -49512,6 +49717,7 @@
                     '<span class="gear-card__slot">' + slotLabel + '</span>' +
                     '<span class="gear-card__pwr"><span class="n">' + _pwr + '</span><span class="u">PWR</span></span>' +
                     _relicTierChipHtml(card, { cls: 'gear-card__tier' }) +   // W991
+                    _gearLevelMarkHtml(cardId) +   // W1427
                   '</div>' +
                   '<div class="gear-card__name">' + esc(card.name) + '</div>' +
                 '</button>';
@@ -49713,7 +49919,16 @@
           (r.worn ? '<span class="set-relic__on" aria-hidden="true">' + _SET_CHECK_SVG + '</span>' : '') +
         '</span>' +
         '<span class="set-relic__name">' + esc(name) + '</span>' +
+        (have ? '' : _setBuyChipHtml(c.id)) +   // W1427
       '</button>';
+  }
+  // W1427 — a missing set piece that can be bought shows its price; tapping it opens the purchase sheet over the
+  // Armory. Drop-only pieces (Nightfall) and earned ones keep their "From …" line alone.
+  function _setBuyChipHtml(cardId) {
+    const chk = canBuyRelic(cardId);
+    if (!chk.ok && chk.reason !== 'insufficient') return '';
+    const price = relicBuyPrice(cardId); if (!(price > 0)) return '';
+    return '<span class="set-relic__buy' + (chk.ok ? '' : ' is-short') + '" data-set-buy="' + esc(cardId) + '"><span>BUY</span> <span class="set-relic__price">' + price.toLocaleString('en-US') + _marketSoulsSvg('set-relic__souls') + '</span></span>';
   }
   function _setBonusPanelHtml() {
     let info;
@@ -49991,6 +50206,8 @@
     // Items-tab button
     const armoryBtn = document.getElementById('armory-open-btn');
     if (armoryBtn) armoryBtn.addEventListener('click', openEquipmentPanel);
+    const sparesBtn = document.getElementById('spares-open-btn');   // W1427
+    if (sparesBtn) sparesBtn.addEventListener('click', () => { try { openSparesSheet(); } catch (_) {} });
 
     // Modal close + overlay dismiss
     const overlay = document.getElementById('equipment-overlay');
@@ -50015,6 +50232,10 @@
     const grid = document.getElementById('hunter-build-grid');
     if (grid) {
       grid.addEventListener('click', (e) => {
+        // W1427 — the gold level mark opens that relic's sheet, where UPGRADE is.
+        const up = e.target.closest && e.target.closest('[data-gear-up]');
+        const upCard = up && CARDS[up.getAttribute('data-gear-up')];
+        if (upCard) { const ent = getInventory().cards[upCard.id]; if (ent && ent.discovered) { openCardDetailModal(upCard, ent); return; } }
         const btn = e.target.closest && e.target.closest('[data-slot-index]');
         if (!btn) return;
         const slotIndex = parseInt(btn.getAttribute('data-slot-index'), 10);
@@ -50037,6 +50258,8 @@
           setsBox.innerHTML = _setBonusPanelHtml();
           return;
         }
+        const buy = e.target.closest && e.target.closest('[data-set-buy]');   // W1427
+        if (buy && CARDS[buy.getAttribute('data-set-buy')]) { openMarketSheet('buy', buy.getAttribute('data-set-buy')); return; }
         const tile = e.target.closest && e.target.closest('[data-set-relic]');
         const card = tile && CARDS[tile.getAttribute('data-set-relic')];
         if (!card) return;
@@ -74390,7 +74613,7 @@
     };
     step(0);
   }
-  try { window.__previewHuntResults = previewHuntResults; window.__hr = { data: _hrData, coop: _hrCoopData, show: _hrShow, sheet: function (inst) { _coopOpenHuntDetail(inst, false); }, sheetNow: function (id) { return _coopSheetResult(id); } }; } catch (_) {}   // QA
+  try { window.__previewHuntResults = previewHuntResults; window.__hr = { data: _hrData, coop: _hrCoopData, show: _hrShow, tally: _hrTallyShow, sheet: function (inst) { _coopOpenHuntDetail(inst, false); }, sheetNow: function (id) { return _coopSheetResult(id); } }; } catch (_) {}   // QA
   try { window.__previewTodaysBriefing = previewTodaysBriefing; window.__tb = { data: _tbData, show: _tbShow, reopen: reopenTodaysBriefing, canReopen: _tbCanReopen, leadFirst: _tbLeadFirst, recap: _tbRecap, recapPrefetch: _tbRecapPrefetch, steps: _tb4Steps, fact: _tb4Fact, facts: function () { return TB4_FACTS.slice(); }, pact: _tb4Pact }; } catch (_) {}   // QA
 
   // ── EDIT MODAL ───────────────────────────────────────────
@@ -85962,6 +86185,7 @@
       // stampless devices heal from the submit response's server best instead.
       try { _ascentSelfHealFromStamps(); } catch (_) {}
       try { _rareUpgradeRefund(); } catch (_) {}   // W1174 — rares no longer upgrade: reset + refund
+      try { _mythicWeaponMax(); } catch (_) {}   // W1427 — mythic weapons come fully upgraded; paid levels refunded
       try { _grantEarnedRelics(); } catch (_) {}   // W1358 — a hunter already past floor 100 has the Signet
       // W819 — EMPTY-TOWER boot heal, throttle-proof. The W818 server-best heal
       // rides lbSubmitAllMetrics, which the 5-min debounce (and the SW's
