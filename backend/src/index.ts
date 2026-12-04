@@ -174,11 +174,25 @@ import {
   handlePvpHistory,
   handlePvpWs,
 } from './handlers/pvp';
+import {
+  // W1434 — the Co-op Tower (docs/COOP_TOWER_SPEC.md §5): two live friends over a CoopRoom Durable Object.
+  handleCoopTowerInvite,
+  handleCoopTowerJoin,
+  handleCoopTowerState,
+  handleCoopTowerPick,
+  handleCoopTowerLock,
+  handleCoopTowerLeave,
+  handleCoopTowerInvites,
+  handleCoopTowerMe,
+  handleCoopTowerBoard,
+  handleCoopTowerWs,
+} from './handlers/coop-tower';
 import { handlePreflight, withCors } from './lib/cors';
 
 // The MatchRoom Durable Object must be a named export of the worker module so the
 // runtime can instantiate it (matches class_name in wrangler.toml).
 export { MatchRoom } from './pvp/match-room';
+export { CoopRoom } from './coop/coop-room';   // W1434 — binding COOP
 import { jsonError } from './lib/responses';
 import { timingSafeEqual } from './lib/timing-safe';
 import { runUpdatePushCron, runUpdatePushPage, updatePushStatus, UPDATE_PUSH_CRON } from './lib/update-push';
@@ -344,6 +358,10 @@ export default {
       // handler) and lives BEFORE the Bearer gate below.
       else if (path === '/v1/pvp/ws' && request.headers.get('Upgrade') === 'websocket') {
         response = await handlePvpWs(request, env);
+      }
+      // W1434 — the Co-op Tower's WebSocket, authenticated exactly as /v1/pvp/ws (before the Bearer gate).
+      else if (path === '/v1/coop-tower/ws' && request.headers.get('Upgrade') === 'websocket') {
+        response = await handleCoopTowerWs(request, env);
       }
       // ── Authenticated routes ──
       else {
@@ -725,6 +743,26 @@ export default {
             response = await handlePvpLeaderboard(request, env, session);
           } else if (path === '/v1/pvp/history' && method === 'GET') {
             response = await handlePvpHistory(request, env, session);
+          }
+          // ── W1434 — the Co-op Tower (two live friends; the WS upgrade is above, pre-auth) ──
+          else if (path === '/v1/coop-tower/invite' && method === 'POST') {
+            response = await handleCoopTowerInvite(request, env, session, ctx);   // ctx for the invite push
+          } else if (path === '/v1/coop-tower/join' && method === 'POST') {
+            response = await handleCoopTowerJoin(request, env, session);
+          } else if (path === '/v1/coop-tower/state' && method === 'GET') {
+            response = await handleCoopTowerState(request, env, session);
+          } else if (path === '/v1/coop-tower/pick' && method === 'POST') {
+            response = await handleCoopTowerPick(request, env, session);
+          } else if (path === '/v1/coop-tower/lock' && method === 'POST') {
+            response = await handleCoopTowerLock(request, env, session);
+          } else if (path === '/v1/coop-tower/leave' && method === 'POST') {
+            response = await handleCoopTowerLeave(request, env, session);
+          } else if (path === '/v1/coop-tower/invites' && method === 'GET') {
+            response = await handleCoopTowerInvites(request, env, session);
+          } else if (path === '/v1/coop-tower/me' && method === 'GET') {
+            response = await handleCoopTowerMe(request, env, session);
+          } else if (path === '/v1/coop-tower/board' && method === 'GET') {
+            response = await handleCoopTowerBoard(request, env, session);
           } else {
             response = jsonError(404, 'NOT_FOUND', `No route for ${method} ${path}.`);
           }

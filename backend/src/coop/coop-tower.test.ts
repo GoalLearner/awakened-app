@@ -1,0 +1,410 @@
+/**
+ * coop-tower.test.ts — W1434: the Co-op Tower's routes and its CoopRoom, on REAL SQL (an in-memory SQLite database built
+ * from migration 0087 + the tables the gates read) and the REAL room class (a fake Durable Object state: storage + alarm,
+ * no sockets). The gates: an accepted friend, no block either way, Gate 1 the only gate, one open invite per host, only the
+ * invitee joins; the round: a stale round, an illegal move, a bad target, a lock is final, the partner sees a pick only
+ * as "picked" until it is locked; the AI at the deadline and for an away hunter; both gone -> abandoned; rewards once.
+ */
+import { readFileSync } from 'node:fs';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import Database from 'better-sqlite3';
+import type { Env } from '../env';
+import type { SessionPayload } from '../session-jwt';
+import {
+  handleCoopTowerInvite, handleCoopTowerJoin, handleCoopTowerState, handleCoopTowerPick, handleCoopTowerLock,
+  handleCoopTowerLeave, handleCoopTowerInvites, handleCoopTowerMe, handleCoopTowerBoard, coopCombatant,
+} from '../handlers/coop-tower';
+import { CoopRoom, type CoopRoomState } from './coop-room';
+import { persistWin, coopTowerReward } from './coop-tower-db';
+import { coopStart, coopAutoMove, coopResolveRound, coopSanitize } from './coop-core.js';
+
+let db: Database.Database;
+const ok = { limit: async () => ({ success: true }) };
+type Box = { room: CoopRoom; store: Map<string, unknown>; alarm: number | null };
+let rooms: Map<string, Box>;
+let E: Env;
+
+function d1() {
+  const prep = (sql: string) => {
+    let args: unknown[] = [];
+    const api: any = {
+      sql, get args() { return args; },
+      bind: (...a: unknown[]) => { args = a; return api; },
+      first: async () => (db.prepare(sql).get(...(args as never[])) as unknown) ?? null,
+      all: async () => ({ results: db.prepare(sql).all(...(args as never[])), success: true, meta: {} }),
+      run: async () => { const r = db.prepare(sql).run(...(args as never[])); return { success: true, meta: { changes: r.changes } }; },
+    };
+    return api;
+  };
+  // D1's batch is one transaction: all or nothing
+  const batch = async (stmts: any[]) => db.transaction(() => stmts.map((s) => {
+    const r = db.prepare(s.sql).run(...(s.args as never[]));
+    return { success: true, meta: { changes: r.changes } };
+  }))();
+  return { prepare: prep, batch };
+}
+function fakeState(box: Box) {
+  return {
+    storage: {
+      get: async (k: string) => (box.store.has(k) ? structuredClone(box.store.get(k)) : undefined),
+      put: async (k: string, v: unknown) => { box.store.set(k, structuredClone(v)); },
+      setAlarm: async (t: number) => { box.alarm = t; },
+      deleteAlarm: async () => { box.alarm = null; },
+      getAlarm: async () => box.alarm,
+    },
+    acceptWebSocket: () => {}, getWebSockets: () => [], getTags: () => [],
+  } as unknown as DurableObjectState;
+}
+function makeEnv(): Env {
+  rooms = new Map();
+  const env: any = {
+    DB: d1(), RL_PVP_WRITE: ok, RL_PVP_ACTION: ok, RL_HALL_READ: ok, COOP_TURN_MS: '10000',
+    COOP: {
+      idFromName: (n: string) => n,
+      get: (id: string) => ({
+        fetch: (req: Request) => {
+          let box = rooms.get(id);
+          if (!box) { box = { store: new Map(), alarm: null } as unknown as Box; box.room = new CoopRoom(fakeState(box), env); rooms.set(id, box); }
+          return box.room.fetch(req);
+        },
+      }),
+    },
+  };
+  return env as Env;
+}
+const S = (userId: string, alias: string): SessionPayload => ({ userId, alias });
+const host = S('ric', 'Richie'), guest = S('jul', 'Julius'), other = S('ren', 'RenDIESEL'), stranger = S('zed', 'Zed');
+// Maxed hunters with every shadow (Gate 1 is a fixed boss tuned against them; smaller builds never win it)
+const BUILD = { name: 'Hunter', weaponId: 'nightfall_blade', weaponName: 'Nightfall', exeMax: true, shadows: 29, shadowPct: 54.3, stats: { STR: 122, VIT: 168, INT: 75, FOCUS: 143, WILL: 129, WLT: 20 } };
+const BUILD2 = { name: 'Ally', weaponId: 'duskforge_greatblade', weaponName: 'Duskforge', exeMax: true, shadows: 29, shadowPct: 54.3, stats: { STR: 117, VIT: 167, INT: 72, FOCUS: 140, WILL: 126, WLT: 20 } };
+const post = (path: string, body: unknown) => new Request('https://api.test' + path, { method: 'POST', body: JSON.stringify(body) });
+const get = (path: string) => new Request('https://api.test' + path);
+const ctx = () => { const p: Promise<unknown>[] = []; return { waitUntil: (x: Promise<unknown>) => { p.push(x); }, passThroughOnException: () => {}, p } as unknown as ExecutionContext; };
+const J = async (r: Response) => ({ status: r.status, ...(await r.json() as any) });
+
+const invite = async (s: SessionPayload, friend: string, floor = 1, combatant: unknown = BUILD) => J(await handleCoopTowerInvite(post('/v1/coop-tower/invite', { friend, floor, combatant }), E, s, ctx()));
+const join = async (s: SessionPayload, code: string, combatant: unknown = BUILD2) => J(await handleCoopTowerJoin(post('/v1/coop-tower/join', { code, combatant }), E, s));
+const state = async (s: SessionPayload, code: string) => J(await handleCoopTowerState(get('/v1/coop-tower/state?code=' + code), E, s));
+const pick = async (s: SessionPayload, code: string, round: number, moveId: string, target?: string) => J(await handleCoopTowerPick(post('/v1/coop-tower/pick', { code, round, moveId, target }), E, s));
+const lock = async (s: SessionPayload, code: string, round: number) => J(await handleCoopTowerLock(post('/v1/coop-tower/lock', { code, round }), E, s));
+const leave = async (s: SessionPayload, code: string) => J(await handleCoopTowerLeave(post('/v1/coop-tower/leave', { code }), E, s));
+const roomOf = (code: string) => rooms.get(code)!;
+const stored = (code: string) => roomOf(code).store.get('room') as CoopRoomState;
+const count = (sql: string, ...a: unknown[]) => (db.prepare(sql).get(...(a as never[])) as { n: number }).n;
+
+beforeEach(() => {
+  db = new Database(':memory:');
+  db.exec(`CREATE TABLE users (id TEXT PRIMARY KEY, alias TEXT, token_version INTEGER NOT NULL DEFAULT 0);
+    CREATE TABLE friends (id TEXT PRIMARY KEY, requester_user_id TEXT, recipient_user_id TEXT, status TEXT);
+    CREATE TABLE board_blocks (blocker_id TEXT, blocked_id TEXT, created_at INTEGER, PRIMARY KEY (blocker_id, blocked_id));`);
+  db.exec(readFileSync(new URL('../../migrations/0087_coop_tower.sql', import.meta.url), 'utf8'));
+  for (const s of [host, guest, other, stranger]) db.prepare('INSERT INTO users (id, alias) VALUES (?, ?)').run(s.userId, s.alias);
+  for (const s of [host, guest, other, stranger]) db.prepare('INSERT INTO coop_tower_seen (user_id, seen_at) VALUES (?, 1)').run(s.userId);   // their apps have Co-op Gates
+  db.prepare("INSERT INTO friends VALUES ('f1', 'ric', 'jul', 'accepted')").run();
+  db.prepare("INSERT INTO friends VALUES ('f2', 'ren', 'ric', 'accepted')").run();
+  db.prepare("INSERT INTO friends VALUES ('f3', 'ric', 'zed', 'pending')").run();
+  E = makeEnv();
+});
+afterEach(() => { vi.useRealTimers(); });
+
+describe('invite gates', () => {
+  it('an accepted friend only (a pending request or a stranger is refused)', async () => {
+    expect(await invite(host, 'zed')).toMatchObject({ status: 403, error: 'NOT_FRIENDS', ok: false, code: 'NOT_FRIENDS' });
+    expect(await invite(host, 'nobody')).toMatchObject({ status: 404, error: 'NOT_FOUND' });
+    expect(await invite(host, 'ric')).toMatchObject({ status: 400, error: 'SELF' });
+    const r = await invite(host, 'jul');
+    expect(r).toMatchObject({ status: 200, ok: true, floor: 1 });
+    expect(r.code).toMatch(/^[A-Z2-9]{6}$/);
+    expect(r.view).toMatchObject({ phase: 'lobby', you: 0, floor: 1 });
+  });
+  it('an older build (it never asked for its invites or progress) gets no invite and no push; once it updates, it does', async () => {
+    db.prepare("INSERT INTO users (id, alias) VALUES ('old', 'OldPhone')").run();
+    db.prepare("INSERT INTO friends VALUES ('f4', 'old', 'ric', 'accepted')").run();
+    expect(await invite(host, 'old')).toMatchObject({ status: 409, error: 'NEEDS_UPDATE', ok: false, code: 'NEEDS_UPDATE' });
+    expect(count("SELECT COUNT(*) AS n FROM coop_tower_invites WHERE guest_id = 'old'")).toBe(0);
+    const me = async () => (await J(await handleCoopTowerMe(get('/x'), E, host))).ready.slice().sort();
+    expect(await me()).toEqual(['jul', 'ren']);   // accepted friends with Co-op Gates (not the pending zed, not old)
+    await J(await handleCoopTowerInvites(get('/x'), E, S('old', 'OldPhone')));   // the new build asks for its invites
+    expect(await me()).toEqual(['jul', 'old', 'ren']);
+    const r = await invite(host, 'old');
+    expect(r).toMatchObject({ status: 200, ok: true, pushed: true });
+  });
+  it('the app stamps itself at most once a day (a poll every 20 s writes nothing new)', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    const t0 = 1_800_000_000_000;
+    vi.setSystemTime(t0);
+    await J(await handleCoopTowerMe(get('/x'), E, S('new', 'New')));
+    const at = () => (db.prepare("SELECT seen_at FROM coop_tower_seen WHERE user_id = 'new'").get() as { seen_at: number }).seen_at;
+    expect(at()).toBe(t0);
+    vi.setSystemTime(t0 + 3600_000);
+    await J(await handleCoopTowerInvites(get('/x'), E, S('new', 'New')));
+    expect(at()).toBe(t0);
+    vi.setSystemTime(t0 + 25 * 3600_000);
+    await J(await handleCoopTowerInvites(get('/x'), E, S('new', 'New')));
+    expect(at()).toBe(t0 + 25 * 3600_000);
+  });
+  it('by user id (the app) or by alias', async () => {
+    expect((await invite(host, 'Julius')).ok).toBe(true);
+  });
+  it('no board block either way', async () => {
+    db.prepare("INSERT INTO board_blocks VALUES ('jul', 'ric', 0)").run();
+    expect(await invite(host, 'jul')).toMatchObject({ status: 403, error: 'BLOCKED' });
+    db.exec('DELETE FROM board_blocks');
+    db.prepare("INSERT INTO board_blocks VALUES ('ric', 'jul', 0)").run();
+    expect(await invite(host, 'jul')).toMatchObject({ status: 403, error: 'BLOCKED' });
+  });
+  it('one gate: Gate 1 is open to any pair; there is no Gate 2', async () => {
+    expect(await invite(host, 'jul', 2)).toMatchObject({ status: 400, error: 'BAD_FLOOR' });
+    expect(await invite(host, 'jul', 11)).toMatchObject({ status: 400, error: 'BAD_FLOOR' });
+    expect(await invite(host, 'jul', 1.5)).toMatchObject({ status: 400, error: 'BAD_FLOOR' });
+    expect((await invite(host, 'jul', 1)).ok).toBe(true);   // neither has cleared anything
+  });
+  it('the build: an object, cleaned by the co-op clamps (300 a stat, 1,500 in all, own-key weapon)', async () => {
+    expect(await invite(host, 'jul', 1, null)).toMatchObject({ status: 400, error: 'BAD_COMBATANT' });
+    expect(await invite(host, 'jul', 1, { stats: [1, 2] })).toMatchObject({ status: 400, error: 'BAD_COMBATANT' });
+    const c = coopCombatant({ name: 'x', weaponId: 'constructor', stats: { STR: 900, VIT: 900, INT: 900, FOCUS: 900, WILL: 900, WLT: 900 } })!;
+    expect(c.weaponId).toBe('unarmed');
+    expect(Math.max(...Object.values(c.stats))).toBeLessThanOrEqual(300);
+    expect(Object.values(c.stats).reduce((a, b) => a + b, 0)).toBeLessThanOrEqual(1500);
+    expect(c).toEqual(coopSanitize({ name: 'x', weaponId: 'constructor', stats: { STR: 900, VIT: 900, INT: 900, FOCUS: 900, WILL: 900, WLT: 900 } }));
+    expect(coopCombatant(BUILD)!.stats).toEqual(BUILD.stats);   // a maxed hunter keeps every point
+  });
+  it('one open invite per host; a cancelled lobby frees it; a friend seated in a fight is BUSY', async () => {
+    const a = await invite(host, 'jul');
+    expect(await invite(host, 'ren')).toMatchObject({ status: 409, error: 'ALREADY_IN_ROOM', open: a.code });
+    expect((await leave(host, a.code)).view).toMatchObject({ phase: 'cancelled', reason: 'cancelled' });
+    expect(db.prepare('SELECT status FROM coop_tower_invites WHERE code = ?').get(a.code)).toEqual({ status: 'closed' });
+    const b = await invite(host, 'jul');
+    expect(b.ok).toBe(true);
+    expect((await join(guest, b.code)).ok).toBe(true);
+    expect(await invite(other, 'ric')).toMatchObject({ status: 409, error: 'BUSY' });
+  });
+  it('the push: one per pair per 10 minutes (either direction)', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(1_800_000_000_000);
+    const a = await invite(host, 'jul');
+    expect(a.pushed).toBe(true);
+    await leave(host, a.code);
+    expect((await J(await handleCoopTowerInvite(post('/x', { friend: 'ric', floor: 1, combatant: BUILD }), E, guest, ctx()))).pushed).toBe(false);
+    vi.setSystemTime(1_800_000_000_000 + 11 * 60_000);
+    await leave(guest, (db.prepare("SELECT code FROM coop_tower_invites WHERE host_id = 'jul'").get() as { code: string }).code);
+    expect((await invite(host, 'jul')).pushed).toBe(true);
+  });
+  it('the invited friend sees it in /invites; the host sees nothing to answer', async () => {
+    const a = await invite(host, 'jul', 1);
+    const mine = await J(await handleCoopTowerInvites(get('/x'), E, guest));
+    expect(mine.invites).toEqual([{ code: a.code, floor: 1, fromAlias: 'Richie', from: { alias: 'Richie' }, createdAt: expect.any(Number) }]);
+    const h = await J(await handleCoopTowerInvites(get('/x'), E, host));
+    expect(h.invites).toEqual([]);
+    expect(h.mine).toMatchObject({ code: a.code, toAlias: 'Julius' });
+  });
+});
+
+describe('join: only the invited friend', () => {
+  it('a non-friend, a friend who was not invited, the host, an unknown code', async () => {
+    const a = await invite(host, 'jul');
+    expect(await join(stranger, a.code)).toMatchObject({ status: 403, error: 'NOT_FRIENDS' });
+    expect(await join(other, a.code)).toMatchObject({ status: 403, error: 'ROOM_FULL' });
+    expect(await join(host, a.code)).toMatchObject({ status: 409, error: 'ALREADY_IN_ROOM' });
+    expect(await join(guest, 'ZZZZZZ')).toMatchObject({ status: 404, error: 'NO_ROOM' });
+    const r = await join(guest, a.code);
+    expect(r).toMatchObject({ ok: true, code: a.code });
+    expect(r.view).toMatchObject({ phase: 'active', you: 1, round: 1, floor: 1 });
+    expect(r.view.moves.length).toBeGreaterThan(0);
+    expect(r.view.hunters.map((h: any) => h.alias)).toEqual(['Richie', 'Julius']);
+    expect(db.prepare('SELECT status FROM coop_tower_invites WHERE code = ?').get(a.code)).toEqual({ status: 'active' });
+    expect((await join(guest, a.code)).ok).toBe(true);   // idempotent
+  });
+  it('a declined invite (the friend says no) cannot be joined', async () => {
+    const a = await invite(host, 'jul');
+    expect((await leave(guest, a.code)).view).toMatchObject({ phase: 'cancelled', reason: 'declined' });
+    expect(await join(guest, a.code)).toMatchObject({ ok: false, code: 'EXPIRED' });
+  });
+  it('the room itself refuses anyone but the invitee (defense in depth)', async () => {
+    const a = await invite(host, 'jul');
+    const r = await roomOf(a.code).room.doJoin('ren', 'RenDIESEL', { combatant: BUILD2 });
+    expect(r).toMatchObject({ ok: false, code: 'ROOM_FULL' });
+  });
+});
+
+async function started() {
+  const a = await invite(host, 'jul');
+  await join(guest, a.code);
+  return a.code as string;
+}
+const firstAttack = (v: any) => v.moves.find((m: any) => m.kind === 'attack' || m.kind === 'curse' || m.kind === 'struggle');
+
+describe('the round', () => {
+  it('a stale round, an illegal move, a bad target, Link Strike before the meter is full', async () => {
+    const code = await started();
+    const v = (await state(host, code)).view;
+    const atk = firstAttack(v);
+    expect(await pick(host, code, 2, atk.id)).toMatchObject({ ok: false, code: 'STALE_ROUND', round: 1 });
+    expect(await pick(host, code, 0, atk.id)).toMatchObject({ ok: false, code: 'STALE_ROUND' });
+    expect(await pick(host, code, 1, 'nope')).toMatchObject({ ok: false, code: 'ILLEGAL_MOVE' });
+    expect(await pick(host, code, 1, 'link')).toMatchObject({ ok: false, code: 'ILLEGAL_MOVE' });
+    expect(await pick(host, code, 1, atk.id, 'f9')).toMatchObject({ ok: false, code: 'BAD_TARGET' });
+    expect(await lock(host, code, 1)).toMatchObject({ ok: false, code: 'NO_PICK' });
+    expect(await pick(stranger, code, 1, atk.id)).toMatchObject({ ok: false, code: 'NOT_PARTICIPANT' });
+    expect((await pick(host, code, 1, atk.id, 'f0')).ok).toBe(true);
+  });
+  it('the partner sees "picked" at once and the move only once it is locked; a lock is final', async () => {
+    const code = await started();
+    const v = (await state(host, code)).view;
+    const [a, b] = v.moves.filter((m: any) => m.kind !== 'cover' && m.kind !== 'link');
+    await pick(host, code, 1, a.id);
+    let p = (await state(guest, code)).view.partner;
+    expect(p).toMatchObject({ picked: true, locked: false, connected: true });
+    expect(p.moveId).toBeUndefined();
+    await pick(host, code, 1, b.id);   // changeable until locked
+    expect((await state(host, code)).view.mine).toEqual({ moveId: b.id, locked: false });
+    expect((await lock(host, code, 1)).ok).toBe(true);
+    p = (await state(guest, code)).view.partner;
+    expect(p).toMatchObject({ picked: true, locked: true, moveId: b.id, name: b.name });
+    expect(await pick(host, code, 1, a.id)).toMatchObject({ ok: false, code: 'LOCKED' });
+    expect((await lock(host, code, 1)).ok).toBe(true);   // the same lock again
+    expect(stored(code).round).toBe(1);   // the guest has not locked: the round waits
+  });
+  it('both lock -> the round resolves; the next view is round 2 with fresh picks and a fresh deadline', async () => {
+    const code = await started();
+    const v = (await state(host, code)).view;
+    await pick(host, code, 1, firstAttack(v).id);
+    await pick(guest, code, 1, firstAttack((await state(guest, code)).view).id);
+    await lock(host, code, 1);
+    const r = await lock(guest, code, 1);
+    expect(r.view).toMatchObject({ round: 2, phase: 'active', mine: null });
+    expect(r.view.partner).toMatchObject({ picked: false, locked: false });
+    expect(r.view.deadlineMs).toBeGreaterThan(Date.now());
+    expect(stored(code).history.length).toBe(1);
+    expect(stored(code).auto).toEqual([false, false]);
+  });
+  it('the deadline: a missing pick is the AI\'s, a picked-but-unlocked move stands', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    let t = 1_800_000_000_000; vi.setSystemTime(t);
+    const code = await started();
+    const v = (await state(host, code)).view;
+    const atk = firstAttack(v);
+    await pick(host, code, 1, atk.id);   // the host picks, never locks; the guest does nothing
+    vi.setSystemTime(t += 10_500);
+    await roomOf(code).room.alarm();
+    const m = stored(code);
+    expect(m.round).toBe(2);
+    expect(m.history[0][0]).toMatchObject({ moveId: atk.id });
+    expect(m.auto).toEqual([false, true]);
+  });
+  it('an away hunter (walked off) is played by the AI at once; a return takes the seat back; both gone -> abandoned', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    let t = 1_800_000_000_000; vi.setSystemTime(t);
+    const code = await started();
+    await leave(guest, code);
+    expect(stored(code).left).toEqual([false, true]);
+    const v = (await state(host, code)).view;
+    expect(v.partner.connected).toBe(false);
+    await pick(host, code, 1, firstAttack(v).id);
+    const r = await lock(host, code, 1);
+    expect(r.view.round).toBe(2);            // no 10 s wait: the AI played the guest's seat
+    expect(stored(code).auto).toEqual([false, true]);
+    expect((await state(guest, code)).view.hunters[1].connected).toBe(true);   // back
+    expect(stored(code).left).toEqual([false, false]);
+    // both go quiet: the round timer pauses, 5 minutes later the fight is abandoned (no rewards)
+    vi.setSystemTime(t += 25_000);
+    await roomOf(code).room.alarm();
+    expect(stored(code).phase).toBe('active');
+    expect(stored(code).round).toBe(2);
+    vi.setSystemTime(t += 5 * 60_000);
+    await roomOf(code).room.alarm();
+    expect(stored(code)).toMatchObject({ phase: 'abandoned', persisted: true });
+    expect(count('SELECT COUNT(*) AS n FROM coop_tower_clears')).toBe(0);
+    expect(db.prepare('SELECT status FROM coop_tower_invites WHERE code = ?').get(code)).toEqual({ status: 'closed' });
+  });
+  it('both leave a running fight -> abandoned at once', async () => {
+    const code = await started();
+    await leave(host, code);
+    await leave(guest, code);
+    expect(stored(code).phase).toBe('abandoned');
+  });
+});
+
+describe('rewards: written once', () => {
+  it('the batch is guarded: the same fight twice changes nothing; a rematch pays nothing but adds Bond', async () => {
+    const args = { fightId: 'fight-a', code: 'AAAAAA', floor: 1, rounds: 14, users: ['jul', 'ric'] as [string, string], now: 1000 };
+    const r1 = await persistWin(E, args);
+    expect(r1.rewards[0]).toEqual({ first: true, souls: 175, xp: 60, tier: 'A' });
+    expect(r1.rewards[1]).toEqual(r1.rewards[0]);
+    expect(r1.bond).toBe(1);
+    const r2 = await persistWin(E, args);   // replaying the end
+    expect(r2).toEqual(r1);
+    expect(count('SELECT COUNT(*) AS n FROM coop_tower_rewards')).toBe(2);
+    expect(count('SELECT COUNT(*) AS n FROM coop_tower_clears')).toBe(1);
+    expect(db.prepare('SELECT clears, best_floor, best_rounds FROM coop_tower_bonds').get()).toEqual({ clears: 1, best_floor: 1, best_rounds: 14 });
+    expect(db.prepare("SELECT best_floor, clears FROM coop_tower_progress WHERE user_id = 'ric'").get()).toEqual({ best_floor: 1, clears: 1 });
+    const r3 = await persistWin(E, { ...args, fightId: 'fight-b', rounds: 11, now: 2000 });   // a rematch, faster
+    expect(r3.rewards).toEqual([{ first: false, souls: 0, xp: 0, tier: 'A' }, { first: false, souls: 0, xp: 0, tier: 'A' }]);
+    expect(r3.bond).toBe(2);
+    expect(count('SELECT COUNT(*) AS n FROM coop_tower_rewards')).toBe(2);
+    expect(db.prepare('SELECT clears, best_floor, best_rounds, best_at FROM coop_tower_bonds').get()).toEqual({ clears: 2, best_floor: 1, best_rounds: 11, best_at: 2000 });
+    await persistWin(E, { ...args, fightId: 'fight-c', rounds: 18, now: 3000 });   // a slower kill never worsens the line; every kill counts
+    expect(db.prepare('SELECT best_floor, best_rounds FROM coop_tower_bonds').get()).toEqual({ best_floor: 1, best_rounds: 11 });
+    expect(db.prepare("SELECT best_floor, clears FROM coop_tower_progress WHERE user_id = 'jul'").get()).toEqual({ best_floor: 1, clears: 3 });
+  });
+  it('Gate 1 pays the A-tier XP (never shown) and no title; a new hunter in a rematch pair is paid alone', async () => {
+    expect(coopTowerReward(1)).toEqual({ first: true, souls: 175, xp: 60, tier: 'A' });
+    await persistWin(E, { fightId: 'x1', code: 'X', floor: 1, rounds: 9, users: ['ric', 'jul'] });
+    const r = await persistWin(E, { fightId: 'x2', code: 'Y', floor: 1, rounds: 9, users: ['ren', 'ric'] });
+    expect(r.rewards[0].first).toBe(true);
+    expect(r.rewards[1].first).toBe(false);
+  });
+
+  // A seed both AIs win floor 1 with (the room plays both seats at every deadline, as a pair that never picks).
+  function winningSeed(bond: number): number {
+    const H = [coopSanitize(BUILD), coopSanitize(BUILD2)] as any;
+    for (let seed = 1; seed < 500; seed++) {
+      const s = coopStart(1, H, seed, { bond });
+      let n = 0;
+      while (!s.done && n++ < 45) coopResolveRound(s, [0, 1].map((i) => (s.hunters[i].alive ? coopAutoMove(s, i as 0 | 1, { partner: null }) : null)) as any);
+      if (s.won) return seed;
+    }
+    throw new Error('no winning seed');
+  }
+  async function playOut(code: string, seed: number) {
+    const box = roomOf(code);
+    const m = stored(code); m.seed = seed; box.store.set('room', m);
+    let t = Date.now();
+    for (let i = 0; i < 60 && stored(code).phase === 'active'; i++) {
+      await state(host, code);            // the host is here (HTTP), so the deadline resolves rather than pauses
+      vi.setSystemTime(t += 10_500);
+      await box.room.alarm();
+    }
+    return stored(code);
+  }
+  it('through the room: a win pays both once and writes the board; a second win on the floor pays nothing; /me and /board read it', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(1_800_000_000_000);
+    const c1 = await started();
+    const m1 = await playOut(c1, winningSeed(0));
+    expect(m1).toMatchObject({ phase: 'ended', reason: 'won', persisted: true, bondAfter: 1 });
+    expect(m1.rewards).toEqual([coopTowerReward(1), coopTowerReward(1)]);
+    const end = (await state(guest, c1));
+    expect(end.end).toMatchObject({ won: true, floor: 1, rewards: { first: true, souls: 175, xp: 60, tier: 'A' }, bond: { level: 1, gained: 1 } });
+    expect(end.view.phase).toBe('ended');
+    expect(db.prepare('SELECT status FROM coop_tower_invites WHERE code = ?').get(c1)).toEqual({ status: 'closed' });
+
+    const c2 = await started();
+    const m2 = await playOut(c2, winningSeed(1));
+    expect(m2).toMatchObject({ phase: 'ended', reason: 'won', bondAfter: 2 });
+    expect(m2.rewards).toEqual([{ first: false, souls: 0, xp: 0, tier: 'A' }, { first: false, souls: 0, xp: 0, tier: 'A' }]);
+    expect(count('SELECT COUNT(*) AS n FROM coop_tower_rewards')).toBe(2);
+    expect(count('SELECT COUNT(*) AS n FROM coop_tower_clears')).toBe(2);
+
+    const me = await J(await handleCoopTowerMe(get('/x'), E, host));
+    expect(me).toMatchObject({ ok: true, bestFloor: 1, clears: 2, cleared: [1], active: null });
+    expect(me.bonds).toEqual([{ alias: 'Julius', level: 2, bestFloor: 1, bestRounds: expect.any(Number) }]);
+    expect(me.floors[0]).toMatchObject({ floor: 1, recPower: 13000, recPowerRaw: 1300 });   // Gate 1 is fixed: a maxed hunter with every shadow
+    const board = await J(await handleCoopTowerBoard(get('/x'), E, other));
+    expect(board.pairs).toEqual([{ rank: 1, aliases: ['Julius', 'Richie'], bestFloor: 1, rounds: expect.any(Number), me: false }]);
+    expect(JSON.stringify(board)).not.toMatch(/"ric"|"jul"/);   // aliases only
+    // a clear opens nothing new: there is no Gate 2, and Gate 1 can be fought again
+    expect(await invite(host, 'jul', 2)).toMatchObject({ status: 400, error: 'BAD_FLOOR' });
+    expect((await invite(host, 'jul', 1)).ok).toBe(true);
+  }, 30_000);
+});

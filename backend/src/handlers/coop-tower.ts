@@ -1,0 +1,292 @@
+// handlers/coop-tower.ts — the Co-op Tower's routes (docs/COOP_TOWER_SPEC.md §5). The worker is the auth + gate edge:
+// it checks the friendship, the blocks, the floor gate and the build, keeps the room index (coop_tower_invites), rings the
+// invited friend's phone, and forwards everything about the fight to the CoopRoom Durable Object (idFromName(code)).
+// Auth is the PvP routes' exactly: the Bearer gate in index.ts for HTTP, the subprotocol / ?token= JWT for the WebSocket.
+// Rate limits reuse the PvP buckets: RL_PVP_WRITE (invite / join), RL_PVP_ACTION (state / pick / lock / leave / ws),
+// RL_HALL_READ (invites / me / board — PvP's rating and leaderboard reads).
+import type { Env } from '../env';
+import type { SessionPayload } from '../session-jwt';
+import { verifySessionJwt, sessionLiveness } from '../session-jwt';
+import { jsonError, jsonOk, readJsonObject } from '../lib/responses';
+import { notifyUser } from '../lib/apns';
+import { areAcceptedFriends } from './coop-boss';
+import { blockedBetween } from './board';
+import { COOP_FLOORS, coopSanitize } from '../coop/coop-core.js';
+import { COOP_LOBBY_MS } from '../coop/coop-room';
+import { coopBestFloors, coopBond } from '../coop/coop-tower-db';
+
+export const COOP_PUSH_GAP_MS = 10 * 60_000;      // at most one invite push per pair per 10 minutes
+const ACTIVE_FRESH_MS = 2 * 3600_000;              // a room index row this old is not offered as "rejoin"
+const BUSY_FRESH_MS = 60 * 60_000;                 // a friend seated in a fight this recent is BUSY (40 rounds x 40 s < 30 min)
+/** The app shows POWER x10 (app.js _ASC_DISP); the engine's recPower is raw combat power. */
+const DISPLAY_POWER = 10;
+const CODE_RE = /^[A-Z0-9]{4,12}$/;
+const SEEN_REFRESH_MS = 24 * 3600_000;            // coop_tower_seen is rewritten at most once a day per hunter
+
+/** This hunter's app has Co-op Gates (only such an app calls these routes): an invite may reach them. Best effort. */
+async function markSeen(env: Env, userId: string): Promise<void> {
+  const now = Date.now();
+  try {
+    await env.DB.prepare(
+      `INSERT INTO coop_tower_seen (user_id, seen_at) VALUES (?, ?)
+         ON CONFLICT(user_id) DO UPDATE SET seen_at = excluded.seen_at WHERE coop_tower_seen.seen_at < ?`,
+    ).bind(userId, now, now - SEEN_REFRESH_MS).run();
+  } catch { /* a missed stamp only delays an invite */ }
+}
+
+// The PvP invite alphabet (no 0/O/1/I).
+function genCode(): string {
+  const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  const b = crypto.getRandomValues(new Uint8Array(6));
+  let s = '';
+  for (let i = 0; i < 6; i++) s += A[b[i] % A.length];
+  return s;
+}
+/** A refusal both readers understand: { error, detail } like every route, plus { ok:false, code } like the room. */
+function fail(status: number, code: string, detail: string, extra?: Record<string, unknown>): Response {
+  return jsonError(status, code, detail, { ok: false, code, ...(extra || {}) });
+}
+function forward(env: Env, code: string, action: string, userId: string, alias: string, body: unknown): Promise<Response> {
+  const stub = env.COOP.get(env.COOP.idFromName(code));
+  return stub.fetch(new Request('https://coop/?action=' + action, {
+    method: 'POST',
+    headers: { 'X-Coop-User': userId, 'X-Coop-Alias': alias, 'content-type': 'application/json' },
+    body: JSON.stringify(body || {}),
+  }));
+}
+function codeOf(v: unknown): string { return String(v == null ? '' : v).trim().toUpperCase(); }
+
+/** The build the room fights with: an object, cleaned by the engine's co-op clamps (300 a stat, 1,500 in all, own-key weapon). */
+export function coopCombatant(raw: unknown): ReturnType<typeof coopSanitize> | null {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+  const st = (raw as { stats?: unknown }).stats;
+  if (st != null && (typeof st !== 'object' || Array.isArray(st))) return null;
+  const c = coopSanitize(raw) as ReturnType<typeof coopSanitize> & { bag?: string[] };
+  const bag = (raw as { bag?: unknown }).bag;   // the Co-op Gates bag; the room's engine clamps it
+  if (Array.isArray(bag)) c.bag = bag.slice(0, 40).map((x) => String(x));
+  return c;
+}
+
+/** A friend named by user id (what the app's picker sends); an alias is accepted as a fallback. */
+async function findHunter(env: Env, ref: string): Promise<{ id: string; alias: string } | null> {
+  if (!ref) return null;
+  const byId = await env.DB.prepare('SELECT id, alias FROM users WHERE id = ? LIMIT 1').bind(ref).first<{ id: string; alias: string }>();
+  if (byId) return { id: String(byId.id), alias: String(byId.alias || '') };
+  const byAlias = await env.DB.prepare('SELECT id, alias FROM users WHERE LOWER(alias) = LOWER(?) LIMIT 1').bind(ref).first<{ id: string; alias: string }>();
+  return byAlias ? { id: String(byAlias.id), alias: String(byAlias.alias || '') } : null;
+}
+
+// POST /v1/coop-tower/invite { friend (the friend's user id), floor, combatant } -> { ok, code, floor, view }
+export async function handleCoopTowerInvite(request: Request, env: Env, session: SessionPayload, ctx?: ExecutionContext): Promise<Response> {
+  const rl = await env.RL_PVP_WRITE.limit({ key: 'ct:' + session.userId });
+  if (!rl.success) return fail(429, 'RATE_LIMITED', 'Slow down.');
+  const body: any = (await readJsonObject(request)) ?? {};
+  const ref = String(body.friend ?? body.friendId ?? body.friendAlias ?? '').trim().slice(0, 64);
+  if (!ref) return fail(400, 'NO_FRIEND', 'Pick a friend.');
+  const friend = await findHunter(env, ref);
+  if (!friend) return fail(404, 'NOT_FOUND', 'No hunter with that name.');
+  if (friend.id === session.userId) return fail(400, 'SELF', 'Pick a friend.');
+  if (!(await areAcceptedFriends(env, session.userId, friend.id))) return fail(403, 'NOT_FRIENDS', 'You can only climb with a friend.');
+  if (await blockedBetween(env, session.userId, friend.id)) return fail(403, 'BLOCKED', 'That hunter is not available.');
+  await markSeen(env, session.userId);
+  // an older build has no Co-op Gates: no invite (and no push) it could not open
+  const ready = await env.DB.prepare('SELECT 1 FROM coop_tower_seen WHERE user_id = ?').bind(friend.id).first();
+  if (!ready) return fail(409, 'NEEDS_UPDATE', 'That hunter needs the latest update first.');
+  const floor = Number(body.floor);
+  if (!Number.isInteger(floor) || floor < 1 || floor > COOP_FLOORS.length) return fail(400, 'BAD_FLOOR', 'No such gate.');
+  const best = await coopBestFloors(env, [session.userId, friend.id]);
+  const maxFloor = Math.min(best.get(session.userId) || 0, best.get(friend.id) || 0) + 1;
+  if (floor > maxFloor) return fail(403, 'FLOOR_LOCKED', 'One of you has not reached this gate yet.', { maxFloor });
+  const combatant = coopCombatant(body.combatant);
+  if (!combatant) return fail(400, 'BAD_COMBATANT', 'Your build did not arrive.');
+
+  const now = Date.now();
+  // one open invite per host: an expired lobby's row is closed first (the room closes its own row; this is the backstop)
+  await env.DB.prepare("UPDATE coop_tower_invites SET status = 'closed', updated_at = ? WHERE host_id = ? AND status = 'open' AND created_at < ?")
+    .bind(now, session.userId, now - COOP_LOBBY_MS).run();
+  const open = await env.DB.prepare("SELECT code FROM coop_tower_invites WHERE host_id = ? AND status = 'open' LIMIT 1").bind(session.userId).first<{ code: string }>();
+  if (open) return fail(409, 'ALREADY_IN_ROOM', 'You already have an invite open.', { open: open.code });
+  // the friend is seated in a fight right now (the room closes its row when the fight ends)
+  const busy = await env.DB.prepare(
+    "SELECT 1 FROM coop_tower_invites WHERE (host_id = ? OR guest_id = ?) AND status = 'active' AND updated_at > ? LIMIT 1",
+  ).bind(friend.id, friend.id, now - BUSY_FRESH_MS).first();
+  if (busy) return fail(409, 'BUSY', 'That hunter is already in a fight.');
+  const bond = await coopBond(env, session.userId, friend.id);
+  const code = genCode();
+  try {
+    await env.DB.prepare('INSERT INTO coop_tower_invites (code, host_id, guest_id, floor, status, created_at, updated_at) VALUES (?, ?, ?, ?, \'open\', ?, ?)')
+      .bind(code, session.userId, friend.id, floor, now, now).run();
+  } catch {
+    return fail(409, 'ALREADY_IN_ROOM', 'You already have an invite open.');   // the unique open-invite index caught a double tap
+  }
+  let j: any = null;
+  try {
+    const res = await forward(env, code, 'create', session.userId, session.alias, { code, floor, combatant, guestId: friend.id, guestAlias: friend.alias, bond });
+    j = await res.json();
+  } catch { j = null; }
+  if (!j || !j.ok) {
+    await env.DB.prepare("UPDATE coop_tower_invites SET status = 'closed', updated_at = ? WHERE code = ?").bind(Date.now(), code).run();
+    return fail(503, 'COOP_UNAVAILABLE', 'Could not open the gate. Try again.');
+  }
+  // the push: at most one per pair (either direction) per 10 minutes; a second invite inside that still shows in-app
+  let recent = false;
+  try {
+    recent = !!(await env.DB.prepare(
+      `SELECT 1 FROM coop_tower_invites
+        WHERE ((host_id = ? AND guest_id = ?) OR (host_id = ? AND guest_id = ?)) AND pushed_at > ? LIMIT 1`,
+    ).bind(session.userId, friend.id, friend.id, session.userId, now - COOP_PUSH_GAP_MS).first());
+  } catch { /* a failed check sends the push */ }
+  let pushed = false;
+  if (!recent) {
+    try { await env.DB.prepare('UPDATE coop_tower_invites SET pushed_at = ? WHERE code = ?').bind(now, code).run(); pushed = true; } catch { /* */ }
+    const send = notifyUser(env, friend.id, {
+      title: 'Co-op Gates',
+      body: `${session.alias} invites you to Gate ${floor} · ${COOP_FLOORS[floor - 1] ? COOP_FLOORS[floor - 1].name : 'Co-op Gates'}`,
+      type: 'coop_tower_invite',
+      data: { code, floor: String(floor) },
+    });
+    if (ctx) ctx.waitUntil(send); else await send;
+  }
+  return jsonOk({ ok: true, code, floor, pushed, view: j.view });
+}
+
+// POST /v1/coop-tower/join { code, combatant } -> { ok, code, view }   (only the invited friend)
+// Codes (the app's): NO_ROOM (no such invite), ALREADY_IN_ROOM (your own invite), NOT_FRIENDS (not a friend of the
+// host), BLOCKED, ROOM_FULL (a friend of the host, but the invite is someone else's), EXPIRED (the room ended).
+export async function handleCoopTowerJoin(request: Request, env: Env, session: SessionPayload): Promise<Response> {
+  const rl = await env.RL_PVP_WRITE.limit({ key: 'ct:' + session.userId });
+  if (!rl.success) return fail(429, 'RATE_LIMITED', 'Slow down.');
+  const body: any = (await readJsonObject(request)) ?? {};
+  const code = codeOf(body.code);
+  if (!CODE_RE.test(code)) return fail(400, 'NO_CODE', 'code required');
+  const inv = await env.DB.prepare('SELECT host_id, guest_id, status FROM coop_tower_invites WHERE code = ?').bind(code).first<{ host_id: string; guest_id: string; status: string }>();
+  if (!inv) return fail(404, 'NO_ROOM', 'That invite has ended.');
+  if (inv.host_id === session.userId) return fail(409, 'ALREADY_IN_ROOM', 'That is your own invite.');
+  // the friendship and the blocks are checked again (either may have changed since the invite), then the seat
+  if (!(await areAcceptedFriends(env, session.userId, inv.host_id))) return fail(403, 'NOT_FRIENDS', 'You can only climb with a friend.');
+  if (await blockedBetween(env, session.userId, inv.host_id)) return fail(403, 'BLOCKED', 'That hunter is not available.');
+  if (inv.guest_id !== session.userId) return fail(403, 'ROOM_FULL', 'That invite is for someone else.');
+  const combatant = coopCombatant(body.combatant);
+  if (!combatant) return fail(400, 'BAD_COMBATANT', 'Your build did not arrive.');
+  return forward(env, code, 'join', session.userId, session.alias, { combatant });
+}
+
+async function roomCall(request: Request, env: Env, session: SessionPayload, action: 'state' | 'pick' | 'lock' | 'leave'): Promise<Response> {
+  const rl = await env.RL_PVP_ACTION.limit({ key: session.userId });
+  if (!rl.success) return fail(429, 'RATE_LIMITED', 'Slow down.');
+  let body: any = {};
+  if (action !== 'state') body = (await readJsonObject(request)) ?? {};
+  const code = codeOf(action === 'state' ? new URL(request.url).searchParams.get('code') : body.code);
+  if (!CODE_RE.test(code)) return fail(400, 'NO_CODE', 'code required');
+  const fwd = action === 'pick' ? { round: body.round, moveId: body.moveId, target: body.target }
+    : action === 'lock' ? { round: body.round } : {};
+  return forward(env, code, action, session.userId, session.alias, fwd);
+}
+// GET /v1/coop-tower/state?code=  ·  POST /v1/coop-tower/pick { code, round, moveId, target? }
+// POST /v1/coop-tower/lock { code, round }  ·  POST /v1/coop-tower/leave { code }
+export const handleCoopTowerState = (r: Request, e: Env, s: SessionPayload) => roomCall(r, e, s, 'state');
+export const handleCoopTowerPick = (r: Request, e: Env, s: SessionPayload) => roomCall(r, e, s, 'pick');
+export const handleCoopTowerLock = (r: Request, e: Env, s: SessionPayload) => roomCall(r, e, s, 'lock');
+export const handleCoopTowerLeave = (r: Request, e: Env, s: SessionPayload) => roomCall(r, e, s, 'leave');
+
+// GET /v1/coop-tower/invites -> { ok, invites: [{ code, floor, fromAlias, from: { alias }, createdAt }], mine }
+export async function handleCoopTowerInvites(_request: Request, env: Env, session: SessionPayload): Promise<Response> {
+  const rl = await env.RL_HALL_READ.limit({ key: session.userId });
+  if (!rl.success) return fail(429, 'RATE_LIMITED', 'Slow down.');
+  await markSeen(env, session.userId);
+  const since = Date.now() - COOP_LOBBY_MS;
+  const rows = await env.DB.prepare(
+    `SELECT i.code, i.floor, i.created_at, u.alias AS from_alias
+       FROM coop_tower_invites i LEFT JOIN users u ON u.id = i.host_id
+      WHERE i.guest_id = ? AND i.status = 'open' AND i.created_at > ?
+        AND NOT EXISTS (SELECT 1 FROM board_blocks b WHERE (b.blocker_id = i.guest_id AND b.blocked_id = i.host_id) OR (b.blocker_id = i.host_id AND b.blocked_id = i.guest_id))
+      ORDER BY i.created_at DESC LIMIT 10`,
+  ).bind(session.userId, since).all<{ code: string; floor: number; created_at: number; from_alias: string | null }>();
+  const invites = (rows.results || []).map((r) => {
+    const alias = String(r.from_alias || 'A friend');
+    return { code: r.code, floor: Number(r.floor), fromAlias: alias, from: { alias }, createdAt: Number(r.created_at) };
+  });
+  const mineRow = await env.DB.prepare(
+    `SELECT i.code, i.floor, i.created_at, u.alias AS to_alias FROM coop_tower_invites i LEFT JOIN users u ON u.id = i.guest_id
+      WHERE i.host_id = ? AND i.status = 'open' AND i.created_at > ? LIMIT 1`,
+  ).bind(session.userId, since).first<{ code: string; floor: number; created_at: number; to_alias: string | null }>();
+  const mine = mineRow ? { code: mineRow.code, floor: Number(mineRow.floor), toAlias: String(mineRow.to_alias || ''), createdAt: Number(mineRow.created_at) } : null;
+  return jsonOk({ ok: true, invites, mine });
+}
+
+// GET /v1/coop-tower/me -> { ok, bestFloor, clears, bonds, cleared, floors, active, ready }
+// ready: the user ids of your accepted friends whose app has Co-op Gates (the picker marks the rest "Needs the update")
+export async function handleCoopTowerMe(_request: Request, env: Env, session: SessionPayload): Promise<Response> {
+  const rl = await env.RL_HALL_READ.limit({ key: session.userId });
+  if (!rl.success) return fail(429, 'RATE_LIMITED', 'Slow down.');
+  const uid = session.userId;
+  await markSeen(env, uid);
+  const prog = await env.DB.prepare('SELECT best_floor, clears FROM coop_tower_progress WHERE user_id = ?').bind(uid).first<{ best_floor: number; clears: number }>();
+  const bondRows = await env.DB.prepare(
+    `SELECT b.clears, b.best_floor, b.best_rounds, u.alias
+       FROM coop_tower_bonds b LEFT JOIN users u ON u.id = CASE WHEN b.user_lo = ? THEN b.user_hi ELSE b.user_lo END
+      WHERE b.user_lo = ? OR b.user_hi = ? ORDER BY b.clears DESC, b.best_floor DESC LIMIT 50`,
+  ).bind(uid, uid, uid).all<{ clears: number; best_floor: number; best_rounds: number | null; alias: string | null }>();
+  const cleared = await env.DB.prepare('SELECT floor FROM coop_tower_rewards WHERE user_id = ? ORDER BY floor').bind(uid).all<{ floor: number }>();
+  const act = await env.DB.prepare(
+    `SELECT i.code, i.floor, i.host_id, hu.alias AS host_alias, gu.alias AS guest_alias
+       FROM coop_tower_invites i LEFT JOIN users hu ON hu.id = i.host_id LEFT JOIN users gu ON gu.id = i.guest_id
+      WHERE (i.host_id = ? OR i.guest_id = ?) AND i.status = 'active' AND i.updated_at > ?
+      ORDER BY i.updated_at DESC LIMIT 1`,
+  ).bind(uid, uid, Date.now() - ACTIVE_FRESH_MS).first<{ code: string; floor: number; host_id: string; host_alias: string | null; guest_alias: string | null }>();
+  const readyRows = await env.DB.prepare(
+    `SELECT s.user_id AS uid FROM friends f
+       JOIN coop_tower_seen s ON s.user_id = CASE WHEN f.requester_user_id = ? THEN f.recipient_user_id ELSE f.requester_user_id END
+      WHERE f.status = 'accepted' AND (f.requester_user_id = ? OR f.recipient_user_id = ?) LIMIT 500`,
+  ).bind(uid, uid, uid).all<{ uid: string }>();
+  return jsonOk({
+    ok: true,
+    bestFloor: Number(prog?.best_floor ?? 0) || 0,
+    clears: Number(prog?.clears ?? 0) || 0,
+    bonds: (bondRows.results || []).map((r) => ({ alias: String(r.alias || 'Hunter'), level: Number(r.clears) || 0, bestFloor: Number(r.best_floor) || 0, bestRounds: r.best_rounds == null ? null : Number(r.best_rounds) })),
+    cleared: (cleared.results || []).map((r) => Number(r.floor)),
+    // recPower in the app's displayed POWER units (raw x10, as the Ascent header); recPowerRaw = the engine's number
+    floors: COOP_FLOORS.map((f) => ({ floor: f.floor, name: f.name, twist: f.twist, tagline: f.tagline, recPower: Math.round(f.recPower * DISPLAY_POWER), recPowerRaw: f.recPower, boss: !!f.boss })),
+    active: act ? { code: act.code, floor: Number(act.floor), partner: String((act.host_id === uid ? act.guest_alias : act.host_alias) || '') } : null,
+    ready: (readyRows.results || []).map((r) => String(r.uid)),
+  });
+}
+
+// GET /v1/coop-tower/board?limit=50 -> { ok, pairs: [{ rank, aliases: [a, b], bestFloor, rounds, me }] }  (aliases only)
+export async function handleCoopTowerBoard(request: Request, env: Env, session: SessionPayload): Promise<Response> {
+  const rl = await env.RL_HALL_READ.limit({ key: session.userId });
+  if (!rl.success) return fail(429, 'RATE_LIMITED', 'Slow down.');
+  const limit = Math.min(100, Math.max(1, parseInt(new URL(request.url).searchParams.get('limit') || '50', 10) || 50));
+  const rows = await env.DB.prepare(
+    `SELECT b.user_lo, b.user_hi, b.best_floor, b.best_rounds, ua.alias AS a, ub.alias AS b
+       FROM coop_tower_bonds b JOIN users ua ON ua.id = b.user_lo JOIN users ub ON ub.id = b.user_hi
+      WHERE b.best_floor > 0
+      ORDER BY b.best_floor DESC, b.best_rounds ASC, b.best_at ASC LIMIT ?`,
+  ).bind(limit).all<{ user_lo: string; user_hi: string; best_floor: number; best_rounds: number | null; a: string; b: string }>();
+  const pairs = (rows.results || []).map((r, i) => ({
+    rank: i + 1, aliases: [String(r.a || 'Hunter'), String(r.b || 'Hunter')], bestFloor: Number(r.best_floor) || 0,
+    rounds: r.best_rounds == null ? null : Number(r.best_rounds), me: r.user_lo === session.userId || r.user_hi === session.userId,
+  }));
+  return jsonOk({ ok: true, pairs });
+}
+
+// GET /v1/coop-tower/ws?code=  (Upgrade: websocket) — auth exactly as /v1/pvp/ws (handlers/pvp.ts handlePvpWs).
+export async function handleCoopTowerWs(request: Request, env: Env): Promise<Response> {
+  const url = new URL(request.url);
+  const code = codeOf(url.searchParams.get('code'));
+  const offered = (request.headers.get('Sec-WebSocket-Protocol') || '').split(',').map((s) => s.trim());
+  const fromProtocol = offered.find((s) => s.startsWith('jwt.'));
+  const token = fromProtocol ? fromProtocol.slice(4) : (url.searchParams.get('token') || '');
+  if (!CODE_RE.test(code)) return jsonError(400, 'NO_CODE', 'code required');
+  let session: SessionPayload;
+  try { session = await verifySessionJwt(token, env); } catch { return jsonError(401, 'INVALID_SESSION', 'bad token'); }
+  const rl = await env.RL_PVP_ACTION.limit({ key: 'ws:' + session.userId });
+  if (!rl.success) return jsonError(429, 'RATE_LIMITED', 'Slow down.');
+  const liveness = await sessionLiveness(env, session);
+  if (liveness === 'gone' || liveness === 'revoked') return jsonError(401, 'SESSION_REVOKED', 'Sign in again.');
+  const stub = env.COOP.get(env.COOP.idFromName(code));
+  const headers = new Headers(request.headers);
+  headers.set('X-Coop-User', session.userId);
+  headers.set('X-Coop-Alias', session.alias);
+  return stub.fetch(new Request(url.toString(), { method: 'GET', headers }));
+}

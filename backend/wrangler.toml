@@ -86,6 +86,16 @@ class_name = "MatchRoom"
 tag = "v1-pvp"
 new_sqlite_classes = ["MatchRoom"]
 
+# W1434 — the Co-op Tower (docs/COOP_TOWER_SPEC.md §5): one CoopRoom per fight, addressed by
+# idFromName(inviteCode); two seats, hibernating WebSockets, the round deadline on its alarm.
+[[durable_objects.bindings]]
+name = "COOP"
+class_name = "CoopRoom"
+
+[[migrations]]
+tag = "v2-coop"
+new_sqlite_classes = ["CoopRoom"]
+
 # ── Secrets (set via `wrangler secret put NAME`) ─────────────────
 # Not declared here — secret values never appear in this file.
 # Set via Wrangler CLI prior to first deploy:

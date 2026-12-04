@@ -112,6 +112,14 @@ export async function handleAccountDelete(
   await bestEffortDelete(env, 'DELETE FROM coop_emotes WHERE user_id = ?', uid);
   await bestEffortDelete(env, 'DELETE FROM coop_emote_cooldowns WHERE user_id = ?', uid);
   await bestEffortDelete(env, 'DELETE FROM board_topic_views WHERE user_id = ?', uid);
+  // W1434 — the Co-op Tower (0087): the hunter's progress and first-clear rewards, every pair line and clear they are
+  // in, and the room index rows they host or were invited to. No cascade on any of them.
+  await bestEffortDelete(env, 'DELETE FROM coop_tower_progress WHERE user_id = ?', uid);
+  await bestEffortDelete(env, 'DELETE FROM coop_tower_rewards WHERE user_id = ?', uid);
+  await bestEffortDelete(env, 'DELETE FROM coop_tower_bonds WHERE user_lo = ? OR user_hi = ?', uid, uid);
+  await bestEffortDelete(env, 'DELETE FROM coop_tower_clears WHERE user_lo = ? OR user_hi = ?', uid, uid);
+  await bestEffortDelete(env, 'DELETE FROM coop_tower_invites WHERE host_id = ? OR guest_id = ?', uid, uid);
+  await bestEffortDelete(env, 'DELETE FROM coop_tower_seen WHERE user_id = ?', uid);
   // W1212 — the shared step ranking (0076) lists user ids; drop it, the next read rebuilds it
   await bestEffortDelete(env, 'DELETE FROM steps_rank_cache');
 

@@ -34,6 +34,15 @@ export interface Env {
    *  [[durable_objects.bindings]] (binding="MATCH", class_name="MatchRoom"). */
   MATCH: DurableObjectNamespace;
 
+  /** W1434 — the Co-op Tower's CoopRoom Durable Object namespace (docs/COOP_TOWER_SPEC.md §5). One instance per
+   *  fight, addressed by idFromName(inviteCode). Declared in wrangler.toml [[durable_objects.bindings]]
+   *  (binding="COOP", class_name="CoopRoom"), migration tag "v2-coop". */
+  COOP: DurableObjectNamespace;
+  /** W1434 — test-only overrides (a [vars] / .dev.vars entry): a round's deadline (default 40 s) and how long both
+   *  hunters may be gone before a fight is abandoned (default 5 min). Unset in production. */
+  COOP_TURN_MS?: string;
+  COOP_ABANDON_MS?: string;
+
   /** HMAC key for HS256-signing backend session JWTs. 32-byte hex string.
    * Generate via `openssl rand -hex 32`. Set with `wrangler secret put
    * JWT_SIGNING_KEY`. Never log or echo. */

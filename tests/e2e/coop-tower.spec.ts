@@ -1,0 +1,698 @@
+/**
+ * Awakened — the Co-op Gates screens (W1434, prototype on branch coop-tower; docs/COOP_TOWER_SPEC.md).
+ *
+ * Owner 2026-12-03: live friends; "gates instead of floors", every gate a boss, "brutally hard for two hunters", "No rank
+ * letters". The server runs every round; the app only shows it. Pinned here without a server (window.__coopTower's
+ * scripted mock room and rendered views):
+ *   - with COOP_TOWER_ON the home tile reads Gates / OPEN and opens Co-op Gates: Gate 1 as the hero, the only gate (owner
+ *     2026-12-03: "there is no other gates besides gate 1"), no list below it, KILLS in the header, no rank letters;
+ *   - the mock fight: the intent badge names its target, the partner line shows the ally's locked move, Cover / Hold /
+ *     Bag share a row, the bag opens and closes on its pick, the Link meter fills, the Link Strike card is there only at
+ *     100, the result screen closes it (and the mock pays nothing);
+ *   - a hunter down: the DOWN count, ALONE on the last one standing, the revive in the bag, the lift; you down: no moves;
+ *   - EXIT steps back: battle -> Co-op Gates -> home;
+ *   - with the flag off the tile stays SEALED and its tap is the notice;
+ *   - nothing runs off the side at 320 / 375 / 430 px.
+ *
+ * CT_SHOTS=1 also saves the owner's phone-size screenshots to docs/coop-shots/ (393x852 @2x).
+ */
+import { test, expect, Page } from '@playwright/test';
+import * as path from 'path';
+
+const SHOTS = process.env.CT_SHOTS ? path.resolve(__dirname, '../../docs/coop-shots') : '';
+
+const FRIENDS = [
+  { id: 'f1', user_id: 'u1', alias: 'julius', status: 'accepted', rankTier: 'B' },
+  { id: 'f2', user_id: 'u2', alias: 'galilea', status: 'accepted', rankTier: 'A' },
+  { id: 'f3', user_id: 'u3', alias: 'rendell', status: 'accepted', rankTier: 'C' },
+];
+
+async function boot(page: Page, best = 3) {
+  await page.addInitScript(([best, friends]) => {
+    const css = '#awakened-splash,#fri-challenge-overlay,#fri-challenge-modal,#upd-banner,#fa-coachmark-overlay,.habit-toast{display:none!important;visibility:hidden!important;pointer-events:none!important}';
+    const inject = () => {
+      const root = document.head || document.documentElement;
+      if (root && !document.getElementById('e2e-splash-kill')) { const s = document.createElement('style'); s.id = 'e2e-splash-kill'; s.textContent = css; root.appendChild(s); }
+    };
+    inject();
+    document.addEventListener('DOMContentLoaded', inject);
+    try {
+      if (sessionStorage.getItem('__ct')) return; sessionStorage.setItem('__ct', '1');
+      ['hb_onboarding_seen_v2', 'hb_welcomed', 'hb_hunter_name_claimed', 'hb_cloud_restore_dismissed', 'hb_tour_first_vow_v1', 'hb_tour_welcome_back_v1', 'hb_fg_guide_v1',
+        'hb_fm_pointer_seen', 'hb_notif_perm_requested', 'hb_healthkit_prompted', 'hb_first_completion_bonus_v1', 'hb_ascent_opening_seen_v1'].forEach((k) => localStorage.setItem(k, '1'));
+      localStorage.setItem('hb_habits', '[]');
+      localStorage.setItem('hb_whats_new_seen', '99.99.99');
+      localStorage.setItem('hb_dd_v1', JSON.stringify({ day: 3, sealed: [true, true, true], done: true, startedAt: 1 }));
+      localStorage.setItem('hb_onboarding_first_xp_date', '2026-01-01');
+      const st = { pts: 2400 };
+      localStorage.setItem('hb_stats', JSON.stringify({ STR: st, VIT: st, INT: st, FOCUS: st, WILL: st, WLT: st }));
+      localStorage.setItem('hb_ct_me_v1', JSON.stringify({ bestFloor: best, floors: [{ floor: (best as number) + 1, recPower: 1450 }] }));
+      const d = new Date(), today = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      localStorage.setItem('hb_souls', JSON.stringify({ balance: 4000, totalEarned: 4000, totalSpent: 0, lastDailyBonusDate: today }));   // today's bonus taken
+      localStorage.setItem('hb_stirs_v1', JSON.stringify({ fired: { soul_hoard: 1, the_empty_purse: 1 }, dawns: {}, fragments: [] }));   // the souls hidden quests already paid
+      const fr = (friends as any[]).map((f, i) => (i === 0 ? Object.assign({ rankUpdatedAt: new Date().toISOString() }, f) : f));
+      localStorage.setItem('hb_friends_cache_v1', JSON.stringify({ ts: Date.now(), friends: fr }));
+    } catch (_) { /* noop */ }
+  }, [best, FRIENDS] as [number, typeof FRIENDS]);
+  await page.goto('/');
+  await page.waitForFunction(() => !!(window as any).__coopTower && !!document.querySelector('[data-tab="profile"]'));
+}
+async function toHome(page: Page) {
+  await page.evaluate(async () => {
+    (document.querySelector('[data-tab="profile"]') as HTMLElement).click();
+    await new Promise((r) => setTimeout(r, 400));
+    document.getElementById('sc-coop-btn')!.scrollIntoView({ block: 'center' });
+  });
+}
+// the app reads souls once: write them, then reload (boot's seed runs only on the first load)
+async function setSouls(page: Page, n: number) {
+  await page.evaluate((n) => { const s = JSON.parse(localStorage.getItem('hb_souls') || '{}'); s.balance = n; localStorage.setItem('hb_souls', JSON.stringify(s)); }, n);
+  await page.reload();
+  await page.waitForFunction(() => !!(window as any).__coopTower && !!document.querySelector('[data-tab="profile"]'));
+}
+const tapTile = (page: Page) => page.evaluate(() => (document.getElementById('sc-coop-btn') as HTMLElement).click());
+const ct = (page: Page) => page.evaluate(() => (window as any).__coopTower.state());
+const shot = async (page: Page, name: string) => { if (SHOTS) await page.screenshot({ path: SHOTS + '/' + name + '.png' }); };
+
+// pick a move, lock it, and wait for the next round (or the result)
+async function playRound(page: Page, mv: string) {
+  const before = (await ct(page)).view.round;
+  await page.locator('#ct-moves [data-mv="' + mv + '"]').click();
+  await page.locator('#ct-moves .ct-lock').click();
+  await page.waitForFunction((r) => {
+    const s = (window as any).__coopTower.state();
+    return s.arView === 'ct-result' || s.ended || (s.view && s.view.round > r && !s.playing);
+  }, before, { timeout: 15_000 });
+}
+
+// every visible element of the Arena card, the overlay and the invite card stays inside the viewport, unless a clipping
+// parent that is itself on screen hides the overflow (the home header's own overflow at 320 px is not this screen's)
+async function offSide(page: Page) {
+  return page.evaluate(() => {
+    const vw = window.innerWidth, bad: string[] = [];
+    const ov = document.getElementById('arena-overlay')!;
+    const open = getComputedStyle(ov).display !== 'none';
+    const roots = [open ? ov : document.querySelector('.sc-arena-merged'), document.getElementById('ct-inv')].filter((r) => r && getComputedStyle(r).display !== 'none') as HTMLElement[];
+    roots.forEach((root) => { const r = root.getBoundingClientRect(); if (r.right > vw + 1 || r.left < -1) bad.push('root ' + (root.id || root.className)); });
+    // an inner box that crops on purpose (the stage, a portrait frame, a bar) excuses what it crops; the sheet, the
+    // overlay and the scrolling body do not, and nothing may scroll sideways
+    const shell = (p: Element) => p.matches('.ar-overlay, .ar-sheet, .ar-body, .notice-card-wrap');
+    const cropped = (el: Element) => {
+      if (el.closest('.ct-intent')) return false;   // a badge is read, never cropped
+      for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) {
+        if (shell(p)) return false;
+        const cs = getComputedStyle(p);
+        if (cs.overflowX === 'hidden' || cs.overflowX === 'clip') { const r = p.getBoundingClientRect(); if (r.left >= -1 && r.right <= vw + 1) return true; }
+      }
+      return false;
+    };
+    const name = (el: Element) => (el.id || (typeof el.className === 'string' ? el.className : '') || el.tagName).toString().slice(0, 50);
+    roots.forEach((root) => [root as Element].concat(Array.from(root.querySelectorAll('*'))).forEach((el) => {
+      const cs = getComputedStyle(el);
+      if (cs.visibility === 'hidden') return;
+      if ((cs.overflowX === 'auto' || cs.overflowX === 'scroll') && el.scrollWidth > el.clientWidth + 1) bad.push('scrolls sideways: ' + name(el) + ' ' + el.scrollWidth + '>' + el.clientWidth);
+      const r = el.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      if ((r.right > vw + 1 || r.left < -1) && !cropped(el)) bad.push(name(el) + ' ' + Math.round(r.left) + '..' + Math.round(r.right));
+    }));
+    return bad.slice(0, 8);
+  });
+}
+
+// coop-core's view (backend/src/coop/coop-core.d.ts CoopView) plus what the room adds per seat: you, moves (my legal
+// moves; cd = the rest a move imposes), partner, deadlineMs, phase, code
+const ST = { stun: 0, guard: 0, mods: [] as any[] };
+// an ally down (2 rounds to lift), you alone, a Revive in your bag; the boss in its second phase
+const DOWN = {
+  code: 'QA', floor: 1, phase: 'active', round: 9, you: 0, link: 20, linkMax: 100, deadlineMs: 0,
+  hunters: [{ id: 'h0', name: 'maximiliana', hp: 150, max: 240, alive: true, cd: {}, status: ST, doom: null, connected: true, bag: ['revive', 'potion', 'potion', 'food'], down: 0, hold: 0, alone: true },
+    { id: 'h1', name: 'bartholomew', hp: 0, max: 260, alive: false, cd: {}, status: ST, doom: null, connected: true, bag: ['potion'], down: 2, hold: 0 }],
+  foes: [{ id: 'f0', kind: 'main', name: 'The Gatewarden', art: 'assets/arena/boss_g1b.webp', hp: 700, max: 2000, alive: true, status: ST, form: 2, forms: 2 }],
+  intent: [{ foe: 0, foeId: 'f0', moveId: 'oathstrike', badge: 'HEAVY', name: 'The Gate Falls', target: 0 }],
+  moves: [{ id: 'slash', name: 'Slash', kind: 'attack', cd: 0, targets: ['f0'] }, { id: 'guard', name: 'Guard', kind: 'guard', cd: 2 },
+    { id: 'item:revive', name: 'Revive', kind: 'item', cd: 0, item: 'revive', count: 1, partner: true },
+    { id: 'item:potion', name: 'Healing Potion', kind: 'item', cd: 0, item: 'potion', count: 2 }, { id: 'item:food', name: 'Food', kind: 'item', cd: 0, item: 'food', count: 1 }],
+};
+// you are the one down: nothing to pick
+const ME_DOWN = Object.assign({}, DOWN, {
+  hunters: [Object.assign({}, DOWN.hunters[0], { hp: 0, alive: false, down: 1, alone: undefined }), Object.assign({}, DOWN.hunters[1], { hp: 120, alive: true, down: 0, alone: true })],
+  intent: [{ foe: 0, foeId: 'f0', moveId: 'slash', badge: 'STRIKE', name: 'Cut', target: 1 }], moves: [] });
+test.describe('W1434 — Co-op Gates', () => {
+  test.use({ viewport: { width: 393, height: 852 } });
+
+  test('the home tile reads Gates / OPEN and opens Co-op Gates: Gate 1, the only gate, no list, no rank letters', async ({ page }) => {
+    await boot(page, 0);
+    await toHome(page);
+    const tile = page.locator('#sc-coop-btn');
+    await expect(tile).toContainText('Gates');
+    await expect(tile.locator('.sc-am-cta')).toHaveText('OPEN');
+    await expect(tile).not.toHaveClass(/sc-am-tile--locked/);
+    await tapTile(page);
+    await expect(page.locator('#arena-overlay')).toBeVisible();
+    await expect(page.locator('#arena-body .ct-tw .tw-brand')).toHaveText('CO-OP GATES');
+    // the hero is Gate 1: its twist, its recommended power, the invite
+    const hero = page.locator('#ct-hero');
+    await expect(hero.locator('.tw-hl')).toHaveText('GATE 1');
+    await expect(hero.locator('.tw-read p')).toContainText('Past half');
+    await expect(hero.locator('.tw-fname')).toHaveText('The Gatewarden');
+    await expect(hero.locator('.ct-word')).toHaveText('TARGET CALLS');
+    await expect(hero.locator('.tw-read .pct')).toHaveText('REC 1,450');
+    await expect(hero.locator('[data-ct="invite"]')).toBeVisible();
+    await expect(hero.locator('.tw-art img')).toHaveAttribute('src', /assets\/arena\/boss_g1b\.webp/);
+    // one gate: no list of gates, and the header counts kills (not BEST x / 10)
+    await expect(page.locator('#arena-body .ct-floor')).toHaveCount(0);
+    await expect(page.locator('#arena-body .ct-fhead')).toHaveCount(0);
+    await expect(page.locator('#arena-body .tw-lives .tw-lbl')).toHaveText('KILLS');
+    await expect(page.locator('#arena-body .tw-lives .inf')).toHaveText('0');
+    const all = await page.locator('#arena-body .ct-tw').innerText();
+    expect(all).not.toMatch(/\b[EDCBAS]-RANK\b|\bRANK [EDCBAS]\b|FLOOR|GATE [2-9]|GATE 10|\/ ?10\b/);
+    // the board and the picker are one tap away
+    await page.locator('#arena-body [data-ct="board"]').click();
+    await expect(page.locator('#arena-body .ct-board')).toBeVisible();
+    await page.locator('#arena-body [data-ct="tower"]').click();
+    await page.locator('#arena-body [data-ct="invite"]').click();
+    await expect(page.locator('#arena-body .ct-pack')).toBeVisible();   // the bag and the risk come first
+    await page.locator('#arena-body [data-ct="enter"]').click();
+    await expect(page.locator('#arena-body .ct-fr')).toHaveCount(3);
+    await expect(page.locator('#arena-body .ct-fr').first()).toContainText('julius');
+    await expect(page.locator('#arena-body .ct-fr .ct-on')).toHaveCount(1);
+  });
+
+  test('the mock fight: the call, the partner lock, the Link, the Link Strike at 100, the result', async ({ page }) => {
+    await boot(page, 0);
+    const souls = await page.evaluate(() => localStorage.getItem('hb_souls'));
+    await page.evaluate(() => (window as any).__coopTower.mockRoom({ fast: true }));
+    await expect(page.locator('#arena-body .ct-bt')).toBeVisible();
+    // the monster's call names its target: you
+    const badge = page.locator('#ct-intents .ct-intent');
+    await expect(badge).toHaveCount(1);
+    await expect(badge).toContainText('HEAVY');
+    await expect(badge.locator('.ct-it')).toHaveText('→ YOU');
+    await expect(page.locator('#ct-hp-h0')).toHaveClass(/tgt/);
+    await expect(page.locator('#ct-hp-h1')).not.toHaveClass(/tgt/);
+    // the ally's choice shows the moment it is locked
+    await expect(page.locator('#ct-partner')).toContainText('Locked: Cleave');
+    await expect(page.locator('#ct-link')).toHaveAttribute('aria-valuenow', '0');
+    await expect(page.locator('#ct-moves [data-mv="link"]')).toHaveCount(0);
+    await expect(page.locator('#ct-moves [data-mv="guard"] .tag')).toHaveText('PARRY');
+    await expect(page.locator('#ct-moves .ct-lock')).toBeDisabled();
+    // the boss has two phases (pips), and Cover / Hold / Bag share one row
+    await expect(page.locator('#ct-fplates .ct-pips i')).toHaveCount(2);
+    await expect(page.locator('#ct-moves .ct-trio .ar-bmove')).toHaveCount(3);
+    await expect(page.locator('#ct-moves .ct-trio [data-mv="hold"]')).toContainText('Hold');
+    await expect(page.locator('#ct-moves .ct-trio [data-ct="bag"]')).toContainText('5 supplies');
+    // the bag: every supply, a Revive waiting (no one to lift), the pick closes it and the Bag card wears it
+    await page.locator('#ct-moves [data-ct="bag"]').click();
+    await expect(page.locator('#ct-moves .ct-bagopen')).toBeVisible();
+    await expect(page.locator('#ct-moves [data-mv="item:potion"] .nm')).toHaveText('Healing Potion');
+    await expect(page.locator('#ct-moves [data-mv="item:potion"] .desc')).toHaveText('×2 · Heal 35%');
+    await expect(page.locator('#ct-moves .ct-mitem.ct-off')).toContainText('Revive');
+    await expect(page.locator('#ct-moves .ct-mitem.ct-off')).toBeDisabled();
+    await page.locator('#ct-moves [data-mv="item:potion"]').click();
+    await expect(page.locator('#ct-moves .ct-bagopen')).toHaveCount(0);
+    await expect(page.locator('#ct-moves [data-ct="bag"]')).toHaveClass(/sel/);
+    await expect(page.locator('#ct-moves [data-ct="bag"]')).toContainText('Potion');
+    await expect(page.locator('#ct-moves .ct-lock')).toBeEnabled();
+    await page.locator('#ct-moves [data-ct="bag"]').click();
+    await page.locator('#ct-moves .ct-mback').click();
+    await expect(page.locator('#ct-moves .ct-bagopen')).toHaveCount(0);
+    // round 1: a clean read, +20
+    await playRound(page, 'guard');
+    await expect(page.locator('#ct-link')).toHaveAttribute('aria-valuenow', '20');
+    expect(await page.locator('#ct-link .ct-sg i').first().evaluate((el) => (el as HTMLElement).style.width)).toBe('100%');
+    await expect(page.locator('#ct-moves [data-mv="link"]')).toHaveCount(0);
+    // round 2: the call is on your ally, so Cover is the answer
+    await expect(page.locator('#ct-intents .ct-it')).toHaveText('→ JULIUS');
+    await expect(page.locator('#ct-moves [data-mv="cover"] .tag')).toHaveText('COVER');
+    await playRound(page, 'cover');
+    await expect(page.locator('#ct-link')).toHaveAttribute('aria-valuenow', '45');
+    await expect(page.locator('#ct-moves [data-mv="link"]')).toHaveCount(0);
+    await expect(page.locator('#ct-moves .ct-mcover')).toHaveClass(/cd/);   // Cover rests two rounds
+    await playRound(page, 'slash');
+    await expect(page.locator('#ct-link')).toHaveAttribute('aria-valuenow', '80');
+    await expect(page.locator('#ct-moves [data-mv="link"]')).toHaveCount(0);
+    await playRound(page, 'lunge');
+    // the Link is full: the Link Strike card is there, and only now
+    await expect(page.locator('#ct-link')).toHaveAttribute('aria-valuenow', '100');
+    await expect(page.locator('#ct-link')).toHaveClass(/full/);
+    await expect(page.locator('#ct-moves [data-mv="link"]')).toBeVisible();
+    await expect(page.locator('#ct-partner')).toContainText('Locked: Link Strike');
+    await playRound(page, 'link');
+    // the result
+    const res = page.locator('#ct-res');
+    await expect(res).toBeVisible({ timeout: 10_000 });
+    await expect(res.locator('.tw-hl')).toHaveText('GATE 1 · BOSS SLAIN');
+    await expect(res.locator('.tw-fname')).toHaveText('The Gatewarden is broken');
+    await expect(res.locator('.ct-cell').nth(0)).toContainText('5');
+    await expect(res.locator('.ct-cell').nth(1)).toContainText('+1');
+    await expect(res.locator('.ct-cell').nth(2)).toContainText('+175');
+    // the mock never pays
+    expect(await page.evaluate(() => localStorage.getItem('hb_ct_granted_v1'))).toBeNull();
+    expect(await page.evaluate(() => localStorage.getItem('hb_souls'))).toBe(souls);
+    await res.locator('[data-ct="tower"]').click();
+    await expect(page.locator('#arena-body .ct-tw #ct-hero')).toBeVisible();
+  });
+
+  test('healing items work on your ally: USE ON in the bag, the pick goes to them, the heal lands on them', async ({ page }) => {
+    await boot(page, 0);
+    await page.evaluate(() => (window as any).__coopTower.mockRoom({ fast: true, hp: [240, 90] }));
+    await expect(page.locator('#arena-body .ct-bt')).toBeVisible();
+    const useOn = page.locator('#ct-moves .ct-useon');
+    await expect(useOn).toHaveCount(0);   // the moves: no USE ON
+    await page.locator('#ct-moves [data-ct="bag"]').click();
+    await expect(useOn.locator('.ct-tgtb')).toHaveText(['You', 'julius']);
+    await expect(useOn.locator('.ct-tgtb.on')).toHaveText('You');
+    await useOn.locator('[data-id="h1"]').click();
+    await expect(useOn.locator('.ct-tgtb.on')).toHaveText('julius');
+    await page.waitForTimeout(400);
+    await shot(page, '6f-bag-use-on-ally');
+    await page.locator('#ct-moves [data-mv="item:potion"]').click();
+    const pick = () => page.evaluate(() => (window as any).__coopTower.state().pick);
+    expect(await pick()).toEqual({ moveId: 'item:potion', target: 'h1' });
+    await expect(page.locator('#ct-moves [data-ct="bag"]')).toContainText('For julius');
+    await expect(useOn.locator('.ct-tgtb.on')).toHaveText('julius');   // a heal picked: still switchable
+    await useOn.locator('[data-id="me"]').click();
+    expect(await pick()).toEqual({ moveId: 'item:potion' });
+    await expect(page.locator('#ct-moves [data-ct="bag"]')).toContainText('From the bag');
+    await useOn.locator('[data-id="h1"]').click();
+    expect(await pick()).toEqual({ moveId: 'item:potion', target: 'h1' });
+    await page.waitForTimeout(300);
+    await shot(page, '6g-potion-for-ally');
+    // a pick that is not a heal: no USE ON
+    await page.locator('#ct-moves [data-mv="guard"]').click();
+    await expect(useOn).toHaveCount(0);
+    expect(await pick()).toEqual({ moveId: 'guard' });
+    await page.locator('#ct-moves [data-ct="bag"]').click();
+    await page.locator('#ct-moves [data-mv="item:potion"]').click();
+    expect(await pick()).toEqual({ moveId: 'item:potion', target: 'h1' });
+    await page.locator('#ct-moves .ct-lock').click();
+    await page.waitForFunction(() => (window as any).__coopTower.state().view.round === 2 && !(window as any).__coopTower.state().playing);
+    await expect(page.locator('#ct-hp-h1 .num')).toHaveText('181 / 260');   // 90 + 35% of 260
+    await expect(page.locator('#ct-moves [data-ct="bag"]')).toContainText('4 supplies');
+    await page.locator('#ct-moves [data-ct="bag"]').click();
+    await expect(useOn.locator('.ct-tgtb.on')).toHaveText('You');        // a new round starts on you
+    // the line, both ways, and the partner's lock on you
+    await page.evaluate(() => (window as any).__coopTower.play([{ t: 'item', who: 'h0', target: 'h1', item: 'food', name: 'Food', amt: 39 }]));
+    await expect(page.locator('#ct-line')).toHaveText('You use Food on julius.');
+    await expect(page.locator('#ct-hp-h1 .num')).toHaveText('220 / 260');
+    await page.evaluate(() => (window as any).__coopTower.play([{ t: 'item', who: 'h1', target: 'h0', item: 'potion', name: 'Healing Potion', amt: 10 }]));
+    await expect(page.locator('#ct-line')).toHaveText('julius uses Healing Potion on you.');
+    await page.evaluate(() => { const T = (window as any).__coopTower, v = T.state().view; T.render(Object.assign({}, v, { partner: { round: v.round, picked: true, locked: true, connected: true, moveId: 'item:potion', name: 'Healing Potion', target: 'h0' } })); });
+    await expect(page.locator('#ct-partner')).toContainText('Locked: Healing Potion on you');
+  });
+
+  test("the Gatewarden's stance is his tell: sword planted, low thrust, raised sword", async ({ page }) => {
+    await boot(page, 0);
+    const spr = page.locator('#ct-foes .ct-foe:not(.sp) .ct-spr img');
+    await page.evaluate(() => (window as any).__coopTower.mockRoom({ fast: true }));
+    await expect(spr).toHaveAttribute('src', 'assets/arena/boss_g1b.webp');   // The Gate Falls is coming
+    await playRound(page, 'guard');
+    await expect(spr).toHaveAttribute('src', 'assets/arena/boss_g1a.webp');   // Warden's Thrust
+    await playRound(page, 'cover');
+    await expect(spr).toHaveAttribute('src', 'assets/arena/boss_g1c.webp');   // Gate Slam
+    await playRound(page, 'slash');
+    await expect(spr).toHaveAttribute('src', 'assets/arena/boss_g1b.webp');
+    // his picture outside the fight is the planted knight
+    await page.evaluate(() => (window as any).__coopTower.invite({ code: 'MOCKINV', from: { alias: 'julius' }, floor: 1 }));
+    await expect(page.locator('#ct-inv img')).toHaveAttribute('src', 'assets/arena/boss_g1b.webp');
+  });
+
+  test('an ally down: DOWN 2, ALONE, the Revive in the bag, the lift; you down: no moves', async ({ page }) => {
+    await boot(page);
+    await page.evaluate((v) => (window as any).__coopTower.render(v), DOWN);
+    await expect(page.locator('#ct-hp-h1')).toHaveClass(/down/);
+    await expect(page.locator('#ct-hp-h1 .chips')).toContainText('DOWN 2');
+    await expect(page.locator('#ct-hp-h0 .chips')).toContainText('ALONE');
+    await expect(page.locator('#ct-line')).toHaveText('bartholomew is down. Lift them from your bag.');
+    await expect(page.locator('#ct-fplates .ct-pips i.on')).toHaveCount(2);   // phase II of II
+    await expect(page.locator('#ct-moves [data-mv="hold"], #ct-moves [data-mv="cover"]')).toHaveCount(0);   // nobody to hold or cover for
+    await page.locator('#ct-moves [data-ct="bag"]').click();
+    await page.locator('#ct-moves [data-mv="item:revive"]').click();
+    await expect(page.locator('#ct-moves [data-ct="bag"]')).toContainText('Revive');
+    await page.evaluate(() => (window as any).__coopTower.play([{ t: 'revive', who: 'h0', target: 'h1', item: 'revive', name: 'Revive', amt: 78, hp: 78 }]));
+    await expect(page.locator('#ct-line')).toHaveText('You lift bartholomew.');
+    await expect(page.locator('#ct-hp-h1')).not.toHaveClass(/\bko\b/);
+    await expect(page.locator('#ct-hp-h1 .num')).toHaveText('78 / 260');
+    await page.evaluate(() => (window as any).__coopTower.play([{ t: 'taunt', who: 'h0', rounds: 2 }, { t: 'item', who: 'h0', target: 'h0', item: 'potion', name: 'Healing Potion', amt: 84 }, { t: 'out', target: 'h1' }]));
+    await expect(page.locator('#ct-line')).toHaveText('bartholomew is out.', { timeout: 8_000 });
+    await expect(page.locator('#ct-hp-h0 .num')).toHaveText('234 / 240');
+    await page.evaluate((v) => (window as any).__coopTower.render(v), ME_DOWN);
+    await expect(page.locator('#ct-moves .ct-downnote b')).toHaveText('DOWN');
+    await expect(page.locator('#ct-moves .ct-downnote span')).toHaveText('1 round to be lifted');
+    await expect(page.locator('#ct-moves .ar-bmove')).toHaveCount(0);
+    await expect(page.locator('#ct-line')).toHaveText('You are down. bartholomew can lift you.');
+  });
+
+  test('EXIT steps back: the battle to Co-op Gates, Co-op Gates to home', async ({ page }) => {
+    await boot(page);
+    await page.evaluate(() => (window as any).__coopTower.mockRoom({ fast: true }));
+    await expect(page.locator('#arena-body .ct-bt')).toBeVisible();
+    await page.locator('#arena-close').click();
+    await expect(page.locator('#arena-body .ct-tw #ct-hero')).toBeVisible();
+    expect((await ct(page)).arView).toBe('ct-tower');
+    await page.locator('#arena-close').click();
+    await expect(page.locator('#arena-overlay')).toBeHidden();
+  });
+
+  test('the invite card: JOIN starts the room, Not now closes it', async ({ page }) => {
+    await boot(page);
+    await page.evaluate(() => (window as any).__coopTower.invite({ code: 'MOCKINV', from: { alias: 'julius' }, floor: 1 }));
+    const card = page.locator('#ct-inv');
+    await expect(card).toBeVisible();
+    await expect(card.locator('.notice-card-title')).toHaveText('julius invites you');
+    await expect(card.locator('.ct-inv-sub')).toHaveText('GATE 1 · THE GATEWARDEN');
+    await page.waitForTimeout(400);
+    await card.locator('.ct-inv-later').click();
+    await expect(card).toHaveCount(0);
+    await page.evaluate(() => (window as any).__coopTower.invite({ code: 'MOCKINV2', from: { alias: 'julius' }, floor: 1 }));
+    await page.waitForTimeout(400);
+    await page.locator('#ct-inv .ct-inv-join').click();
+    await expect(page.locator('#arena-body .ct-bt')).toBeVisible();
+    await expect(page.locator('#ct-hp-h1 .nm')).toHaveText('julius');
+  });
+
+  test('invites: Not now tells the host; a tapped notification opens that invite; one arriving while the app is open shows its card', async ({ page }) => {
+    await boot(page);
+    await page.evaluate(() => {   // the client's calls, stubbed (no server here)
+      const w = window as any, net = w.__coopTower.net;
+      w.__declined = []; w.__open = [];
+      net.decline = (c: string) => { w.__declined.push(c); return Promise.resolve({ ok: true }); };
+      net.invites = () => Promise.resolve({ ok: true, invites: w.__open });
+    });
+    const card = page.locator('#ct-inv');
+    // Not now: the host is told at once
+    await page.evaluate(() => (window as any).__coopTower.invite({ code: 'ROOM42', from: { alias: 'julius' }, floor: 1 }));
+    await page.waitForTimeout(400);
+    await card.locator('.ct-inv-later').click();
+    await expect(card).toHaveCount(0);
+    expect(await page.evaluate(() => (window as any).__declined)).toEqual(['ROOM42']);
+    // a tapped notification: that invite's card, over the screen that is open (no tab change)
+    const tab = await page.evaluate(() => (document.querySelector('.tab-btn.active, [data-tab].active') as HTMLElement | null)?.getAttribute('data-tab') || '');
+    await page.evaluate(() => { (window as any).__open = [{ code: 'ROOM43', floor: 1, fromAlias: 'galilea', from: { alias: 'galilea' } }]; });
+    await page.evaluate(() => (window as any).__ctInvitePush({ type: 'coop_tower_invite', code: 'ROOM43', floor: '1' }, true));
+    await expect(card.locator('.notice-card-title')).toHaveText('galilea invites you');
+    expect(await page.evaluate(() => (document.querySelector('.tab-btn.active, [data-tab].active') as HTMLElement | null)?.getAttribute('data-tab') || '')).toBe(tab);
+    await page.waitForTimeout(400);
+    await card.locator('.ct-inv-later').click();
+    await expect(card).toHaveCount(0);
+    // a tapped notification for an invite that has ended: no card
+    await page.evaluate(() => { (window as any).__open = []; });
+    await page.evaluate(() => (window as any).__ctInvitePush({ type: 'coop_tower_invite', code: 'ROOM44', floor: '1' }, true));
+    await page.waitForTimeout(500);
+    await expect(card).toHaveCount(0);
+    // arriving while the app is open: the card shows at once
+    await page.evaluate(() => { (window as any).__open = [{ code: 'ROOM45', floor: 1, fromAlias: 'rendell', from: { alias: 'rendell' } }]; });
+    await page.evaluate(() => (window as any).__ctInvitePush({ type: 'coop_tower_invite', code: 'ROOM45', floor: '1' }, false));
+    await expect(card.locator('.notice-card-title')).toHaveText('rendell invites you');
+    await page.waitForTimeout(400);
+    await shot(page, '5b-invite-from-push');
+  });
+
+  test("the host is told when the friend says Not now: back to the friends list", async ({ page }) => {
+    await boot(page);
+    await page.evaluate(() => (window as any).__coopTower.lobby('julius', 1));
+    await expect(page.locator('#arena-body')).toContainText('Waiting for julius');
+    await page.evaluate(() => (window as any).__coopTower.onState({ code: 'ROOM9', phase: 'cancelled', reason: 'declined', floor: 1, you: 0 }));
+    await expect(page.locator('#arena-body .ct-fr')).toHaveCount(3);
+    expect(await page.evaluate(() => (window as any).__coopTower.state().arView)).toBe('ct-pick');
+    // the host's own cancel, or the 15 minutes: the Co-op Gates screen
+    await page.evaluate(() => (window as any).__coopTower.lobby('julius', 1));
+    await page.evaluate(() => (window as any).__coopTower.onState({ code: 'ROOM9', phase: 'cancelled', reason: 'expired', floor: 1, you: 0 }));
+    await expect(page.locator('#ct-hero')).toBeVisible();
+  });
+
+  test('the friends list marks a friend whose app has no Co-op Gates yet; the server refusing an invite marks them too', async ({ page }) => {
+    await boot(page);
+    const setReady = (ready: string[], ageMs: number) => page.evaluate(([ready, ageMs]) => {
+      const m = JSON.parse(localStorage.getItem('hb_ct_me_v1')!); m.ready = ready; m.at = Date.now() - (ageMs as number); localStorage.setItem('hb_ct_me_v1', JSON.stringify(m));
+    }, [ready, ageMs] as [string[], number]);
+    await setReady(['u1', 'u3'], 0);
+    await page.evaluate(() => (window as any).__coopTower.picker(1));
+    const rows = page.locator('#arena-body .ct-fr');
+    await expect(rows).toHaveCount(3);
+    await expect(page.locator('#arena-body .ct-fr.off')).toHaveCount(1);
+    await expect(rows.nth(2)).toHaveClass(/off/);                     // galilea, at the end
+    await expect(rows.nth(2).locator('.nm')).toHaveText('galilea');
+    await expect(rows.nth(2).locator('.ct-upd')).toHaveText('Needs the update');
+    await expect(rows.nth(2)).toBeDisabled();
+    await page.waitForTimeout(400);
+    await shot(page, '3b-friend-needs-update');
+    // an old list (over 10 minutes) marks no one: the server decides
+    await setReady(['u1'], 11 * 60_000);
+    await page.evaluate(() => (window as any).__coopTower.picker(1));
+    await expect(page.locator('#arena-body .ct-fr.off')).toHaveCount(0);
+    // the server refuses: that friend is marked, and the line says why
+    await page.evaluate(() => { (window as any).__coopTower.net.invite = () => Promise.resolve({ ok: false, code: 'NEEDS_UPDATE' }); });
+    await page.locator('#arena-body .ct-fr[data-alias="rendell"]').click();
+    await expect(page.locator('#arena-body .ct-err')).toHaveText('rendell needs the latest update first.');
+    await expect(page.locator('#arena-body .ct-fr.off .nm')).toHaveText('rendell');
+  });
+
+  test('with the flag off the tile stays SEALED and its tap is the notice', async ({ page }) => {
+    await page.route('**/app.js*', async (route) => {
+      const res = await route.fetch();
+      const body = (await res.text()).replace('const COOP_TOWER_ON = true;', 'const COOP_TOWER_ON = false;');
+      await route.fulfill({ response: res, body });
+    });
+    await boot(page);
+    await toHome(page);
+    const tile = page.locator('#sc-coop-btn');
+    await expect(tile).toHaveClass(/sc-am-tile--locked/);
+    await expect(tile.locator('.sc-am-cta')).toHaveText('SEALED');
+    await tapTile(page);
+    await expect(page.locator('.notice-card-wrap .notice-card-title')).toHaveText('Co-op Gates');
+    await expect(page.locator('#arena-overlay')).toBeHidden();
+  });
+
+  for (const w of [320, 375, 430]) {
+    test('nothing runs off the side at ' + w + ' px', async ({ page }) => {
+      await page.setViewportSize({ width: w, height: 760 });
+      await boot(page);
+      await toHome(page);
+      expect(await offSide(page)).toEqual([]);
+      await tapTile(page);
+      await expect(page.locator('#ct-hero')).toBeVisible();
+      expect(await offSide(page)).toEqual([]);
+      await page.evaluate(() => (window as any).__coopTower.store());
+      await expect(page.locator('#arena-body .ct-srow').first()).toBeVisible();
+      expect(await offSide(page)).toEqual([]);
+      await page.evaluate(() => localStorage.setItem('hb_ct_stock_v1', JSON.stringify({ food: 9, potion: 9, revive: 9, atk_tonic: 9, guard_tonic: 9, full_restore: 9, full_revival: 9 })));
+      await page.evaluate(() => (window as any).__coopTower.pack(1));
+      await page.locator('#arena-body [data-ct="put"][data-id="full_revival"]').click();
+      await expect(page.locator('#arena-body .ct-slot.full')).toHaveCount(1);
+      expect(await offSide(page)).toEqual([]);
+      await page.evaluate(() => (window as any).__coopTower.picker());
+      await expect(page.locator('#arena-body .ct-fr').first()).toBeVisible();
+      expect(await offSide(page)).toEqual([]);
+      await page.evaluate(() => (window as any).__coopTower.lobby('bartholomewthegreat', 1));
+      expect(await offSide(page)).toEqual([]);
+      await page.evaluate(() => (window as any).__coopTower.invite({ code: 'MOCKW', from: { alias: 'bartholomewthegreat' }, floor: 1 }));
+      await expect(page.locator('#ct-inv')).toBeVisible();
+      expect(await offSide(page)).toEqual([]);
+      await page.evaluate(() => document.getElementById('ct-inv')!.remove());
+      await page.evaluate(() => (window as any).__coopTower.mockRoom({ fast: true, ally: 'bartholomewthegreat' }));
+      await expect(page.locator('#ct-partner')).toContainText('Locked');
+      expect(await offSide(page)).toEqual([]);
+      await page.locator('#ct-moves [data-ct="bag"]').click();
+      await expect(page.locator('#ct-moves .ct-bagopen')).toBeVisible();
+      expect(await offSide(page)).toEqual([]);
+      for (const v of [DOWN, ME_DOWN]) {
+        await page.evaluate((x) => (window as any).__coopTower.render(x), v);
+        await expect(page.locator('#ct-hp-h0')).toBeVisible();
+        expect(await offSide(page)).toEqual([]);
+      }
+      await page.evaluate(() => (window as any).__coopTower.result({ won: true, rounds: 14, floor: 1, rewards: { souls: 250, xp: 60, tier: 'A' }, bond: { level: 10, gained: 1 } }));
+      await expect(page.locator('#ct-res')).toBeVisible();
+      expect(await offSide(page)).toEqual([]);
+      await page.evaluate(() => (window as any).__coopTower.board([{ aliases: ['bartholomewthegreat', 'maximilianathebold'], bestFloor: 1, rounds: 18, me: true }, { aliases: ['galilea', 'rendell'], bestFloor: 1, rounds: 14 }]));
+      await expect(page.locator('#arena-body .ct-brow')).toHaveCount(2);
+      expect(await offSide(page)).toEqual([]);
+    });
+  }
+});
+
+// The owner's screenshots (CT_SHOTS=1): the phone size, at 2x.
+test.describe('Co-op Gates: the store and the bag', () => {
+  test('buy supplies with souls, pack the bag by the rules, read the risk, pay the toll when the fight starts, a win brings the rest home', async ({ page }) => {
+    await boot(page, 0);
+    await setSouls(page, 12000);
+    await page.evaluate(() => (window as any).__coopTower.open());
+    await expect(page.locator('#ct-hero')).toBeVisible();
+    // the store sits in plain sight under the boss: every supply's picture, your souls, NEW until it is opened once
+    const card = page.locator('#arena-body .ct-supply');
+    await expect(card).toBeVisible();
+    await expect(card.locator('.ct-spic')).toHaveCount(7);
+    await expect(card.locator('.ct-new')).toHaveText('NEW');
+    await expect(card.locator('.ct-supbal')).toContainText('12,000');
+    await expect(page.locator('#arena-body .tw-hdr [data-ct="store"]')).toHaveCount(0);
+    // the store: seven supplies with their pictures, souls on top
+    await card.click();
+    const rows = page.locator('#arena-body .ct-srow');
+    await expect(rows).toHaveCount(7);
+    await expect(page.locator('#arena-body .ct-bal')).toContainText('12,000');
+    await expect(rows.locator('img[src="assets/items/supply_full_revival.webp"]')).toHaveCount(1);
+    await expect(page.locator('#arena-body .ct-srow.rare')).toHaveCount(2);   // Full Restore, Full Revival
+    for (const id of ['potion', 'potion', 'food', 'revive', 'full_revival', 'full_restore']) await page.locator('#arena-body [data-ct="buy"][data-id="' + id + '"]').click();
+    await expect(page.locator('#arena-body .ct-bal')).toContainText('3,300');   // 12,000 - 250 - 250 - 100 - 600 - 5,000 - 2,500
+    expect(await page.evaluate(() => (window as any).__coopTower.stock())).toMatchObject({ potion: 2, food: 1, revive: 1, full_revival: 1, full_restore: 1, atk_tonic: 0 });
+    // back on the Gates screen: no NEW, and the card shows what you own
+    await page.locator('#arena-body [data-ct="storeback"]').click();
+    await expect(page.locator('#arena-body .ct-supply .ct-new')).toHaveCount(0);
+    await expect(page.locator('#arena-body .ct-supply .ct-spic .n')).toHaveCount(5);
+    await expect(page.locator('#arena-body .ct-supply .ct-supbal')).toContainText('3,300');
+    // too few souls: that BUY is off
+    await setSouls(page, 200);
+    await page.evaluate(() => (window as any).__coopTower.store());
+    await expect(page.locator('#arena-body [data-ct="buy"][data-id="potion"]')).toHaveClass(/off/);
+    await expect(page.locator('#arena-body [data-ct="buy"][data-id="food"]')).not.toHaveClass(/off/);
+    await setSouls(page, 3300);
+    // the bag: five slots, one revive item, one Full Restore
+    await page.evaluate(() => (window as any).__coopTower.pack(1));
+    await expect(page.locator('#arena-body .ct-slot')).toHaveCount(5);
+    await expect(page.locator('#arena-body .ct-slot.full')).toHaveCount(0);
+    await expect(page.locator('#arena-body .ct-risk')).toContainText('Toll: 100 souls');
+    await expect(page.locator('#arena-body .ct-risk')).toContainText("If you're both down, everything left in your bag is lost.");
+    await expect(page.locator('#arena-body .ct-risk')).toContainText('Win and unused items come home.');
+    await page.locator('#arena-body [data-ct="put"][data-id="revive"]').click();
+    await expect(page.locator('#arena-body [data-ct="put"][data-id="full_revival"]')).toHaveClass(/off/);   // one revive item
+    await page.locator('#arena-body [data-ct="put"][data-id="full_restore"]').click();
+    await expect(page.locator('#arena-body [data-ct="put"][data-id="full_restore"]')).toHaveClass(/off/);
+    await page.locator('#arena-body [data-ct="put"][data-id="potion"]').click();
+    await page.locator('#arena-body [data-ct="put"][data-id="potion"]').click();
+    await expect(page.locator('#arena-body [data-ct="put"][data-id="potion"]')).toHaveClass(/off/);       // none left
+    await page.locator('#arena-body [data-ct="put"][data-id="food"]').click();
+    await expect(page.locator('#arena-body .ct-slot.full')).toHaveCount(5);
+    await expect(page.locator('#arena-body .ct-tile:not(.off)')).toHaveCount(0);                              // full
+    await page.locator('#arena-body [data-ct="unpack"]').nth(1).click();                                     // the Full Restore comes out
+    await expect(page.locator('#arena-body .ct-slot.full')).toHaveCount(4);
+    // ENTER -> pick a friend; Back keeps the bag
+    await page.locator('#arena-body [data-ct="enter"]').click();
+    await expect(page.locator('#arena-body .ct-fr')).toHaveCount(3);
+    await page.locator('#arena-body [data-ct="repack"]').click();
+    await expect(page.locator('#arena-body .ct-slot.full')).toHaveCount(4);
+    // the fight starts: the toll is paid once, the bag leaves the stock
+    const view = (code: string, bag: string[]) => ({ code, floor: 1, round: 1, you: 0, hunters: [{ id: 'h0', bag }, { id: 'h1', bag: [] }] });
+    const packed = ['revive', 'potion', 'potion', 'food'];
+    const st = await page.evaluate((v) => (window as any).__coopTower.entry(v), view('R1', packed));
+    expect(st).toMatchObject({ revive: 0, potion: 0, food: 0, full_restore: 1, full_revival: 1 });
+    const bal = () => page.evaluate(() => JSON.parse(localStorage.getItem('hb_souls')!).balance);
+    expect(await bal()).toBe(3200);
+    await page.evaluate((v) => (window as any).__coopTower.entry(v), view('R1', packed));                        // a resync: nothing twice
+    expect(await bal()).toBe(3200);
+    // a win: what is left comes home (once)
+    expect(await page.evaluate((v) => (window as any).__coopTower.settle({ won: true }, v), view('R1', ['potion', 'food']))).toEqual({ won: true, left: ['potion', 'food'] });
+    await page.evaluate((v) => (window as any).__coopTower.settle({ won: true }, v), view('R1', ['potion', 'food']));
+    expect(await page.evaluate(() => (window as any).__coopTower.stock())).toMatchObject({ potion: 1, food: 1, revive: 0 });
+    // a wipe: the rest is lost
+    await page.evaluate((v) => (window as any).__coopTower.entry(v), view('R2', ['potion', 'food']));
+    expect(await page.evaluate((v) => (window as any).__coopTower.settle({ won: false }, v), view('R2', ['food']))).toEqual({ won: false, left: ['food'] });
+    expect(await page.evaluate(() => (window as any).__coopTower.stock())).toMatchObject({ potion: 0, food: 0 });
+    expect(await bal()).toBe(3100);
+  });
+
+  test("a friend's invite: JOIN packs the bag first, with the gate's toll; too few souls and ENTER is locked", async ({ page }) => {
+    await boot(page, 0);
+    await page.evaluate(() => (window as any).__coopTower.pack(1, { code: 'ROOM7', from: { alias: 'julius' }, floor: 1 }));
+    await expect(page.locator('#arena-body .ct-pack .tw-hl')).toContainText('GATE 1');
+    await expect(page.locator('#arena-body .ct-risk')).toContainText('Toll: 100 souls');
+    await expect(page.locator('#arena-body .ct-note')).toHaveText('No supplies yet.');
+    await setSouls(page, 60);
+    await page.evaluate(() => (window as any).__coopTower.pack(1, { code: 'ROOM7', from: { alias: 'julius' }, floor: 1 }));
+    await expect(page.locator('#arena-body [data-ct="enter"]')).toHaveClass(/locked/);
+    await expect(page.locator('#arena-body .ct-pack .ct-err')).toContainText('You need 100 souls for the toll.');
+  });
+});
+
+test.describe('W1434 — Co-op Gates, screenshots', () => {
+  test.skip(!SHOTS, 'CT_SHOTS=1 to save them');
+  test.use({ viewport: { width: 393, height: 852 }, deviceScaleFactor: 2 });
+  test("the Gatewarden's three stances", async ({ page }) => {
+    test.skip(!SHOTS, 'screenshots only');
+    await boot(page, 0);
+    await page.evaluate(() => (window as any).__coopTower.mockRoom({ fast: true }));
+    await page.waitForTimeout(900);
+    await shot(page, '6e-stance-planted');
+    await playRound(page, 'guard');
+    await page.waitForTimeout(1500);
+    await shot(page, '6c-stance-thrust');
+    await playRound(page, 'cover');
+    await page.waitForTimeout(1500);
+    await shot(page, '6d-stance-slam');
+  });
+
+  test('every screen, from the mock room', async ({ page }) => {
+    await boot(page, 0);
+    await toHome(page);
+    await page.waitForTimeout(500);
+    await shot(page, '1-home-tile');
+    await tapTile(page);
+    await expect(page.locator('#ct-hero')).toBeVisible();
+    await page.waitForTimeout(900);
+    await shot(page, '2-gates');
+    await page.evaluate(() => {   // something in the stock to pack
+      localStorage.setItem('hb_ct_stock_v1', JSON.stringify({ food: 2, potion: 3, revive: 1, atk_tonic: 1, full_restore: 1, full_revival: 1 }));
+      localStorage.setItem('hb_ct_pack_v1', JSON.stringify(['revive', 'potion', 'potion', 'food', 'atk_tonic']));
+    });
+    await page.locator('#arena-body [data-ct="store"]').first().click();
+    await expect(page.locator('#arena-body .ct-srow')).toHaveCount(7);
+    await page.waitForTimeout(900);
+    await shot(page, '2b-store');
+    await page.locator('#arena-body [data-ct="storeback"]').click();
+    await page.locator('#arena-body [data-ct="invite"]').click();
+    await expect(page.locator('#arena-body .ct-slot.full')).toHaveCount(5);
+    await page.waitForTimeout(900);
+    await shot(page, '2c-bag');
+    await page.locator('#arena-body [data-ct="enter"]').click();
+    await expect(page.locator('#arena-body .ct-fr').first()).toBeVisible();
+    await page.waitForTimeout(500);
+    await shot(page, '3-friend-picker');
+    await page.evaluate(() => (window as any).__coopTower.lobby('julius', 1));
+    await page.waitForTimeout(700);
+    await shot(page, '4-lobby');
+    await page.evaluate(() => (window as any).__coopTower.invite({ code: 'MOCKINV', from: { alias: 'julius' }, floor: 1 }));
+    await page.waitForTimeout(700);
+    await shot(page, '5-invite-card');
+    await page.evaluate(() => document.getElementById('ct-inv')!.remove());
+    await page.evaluate(() => (window as any).__coopTower.mockRoom({ fast: true }));
+    await expect(page.locator('#ct-partner')).toContainText('Locked: Cleave');
+    await page.locator('#ct-moves [data-mv="guard"]').click();
+    await page.waitForTimeout(600);
+    await shot(page, '6-battle-target-call');
+    await page.locator('#ct-moves [data-ct="bag"]').click();
+    await page.waitForTimeout(400);
+    await shot(page, '6b-battle-bag-open');
+    await page.locator('#ct-moves .ct-mback').click();
+    await page.locator('#ct-moves [data-mv="guard"]').click();
+    await page.locator('#ct-moves .ct-lock').click();
+    await page.waitForFunction(() => (window as any).__coopTower.state().view.round === 2 && !(window as any).__coopTower.state().playing);
+    for (const mv of ['cover', 'slash', 'lunge']) await playRound(page, mv);
+    await expect(page.locator('#ct-partner')).toContainText('Locked: Link Strike');
+    await page.locator('#ct-moves [data-mv="link"]').click();
+    await page.waitForTimeout(600);
+    await shot(page, '7-battle-link-strike-ready');
+    await page.locator('#ct-moves .ct-lock').click();
+    await expect(page.locator('#ct-res')).toBeVisible({ timeout: 10_000 });
+    await page.waitForTimeout(900);
+    await shot(page, '8-result');
+    // an ally down, you alone, the Revive in your bag
+    await page.evaluate((v) => (window as any).__coopTower.render(v), DOWN);
+    await page.waitForTimeout(900);
+    await shot(page, '9-ally-down');
+    await page.locator('#ct-moves [data-ct="bag"]').click();
+    await page.waitForTimeout(400);
+    await shot(page, '10-ally-down-bag');
+    await page.evaluate((v) => (window as any).__coopTower.render(v), ME_DOWN);
+    await page.waitForTimeout(900);
+    await shot(page, '11-you-down');
+    // the boss turns at half
+    await page.evaluate((v) => (window as any).__coopTower.render(Object.assign({}, v, { hunters: [Object.assign({}, v.hunters[0], { alone: undefined }), Object.assign({}, v.hunters[1], { hp: 200, alive: true, down: 0 })], foes: [Object.assign({}, v.foes[0], { form: 1, hp: 1001 })] })), DOWN);
+    await page.waitForTimeout(700);
+    await page.evaluate(() => (window as any).__coopTower.play([{ t: 'form', who: 'f0', form: 2, name: 'Unbarred' }]));
+    await page.waitForTimeout(450);
+    await shot(page, '12-phase-two');
+    await page.waitForTimeout(1800);
+    await page.evaluate(() => (window as any).__coopTower.result({ won: false, rounds: 23, floor: 1, bond: { level: 2, gained: 0 } }));
+    await page.waitForTimeout(900);
+    await shot(page, '13-defeat');
+  });
+});

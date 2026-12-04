@@ -15081,6 +15081,7 @@
       burst:  '<path d="M7 1.2v3M7 9.8v3M1.2 7h3M9.8 7h3M2.9 2.9l2.1 2.1M9 9l2.1 2.1M11.1 2.9L9 5M5 9l-2.1 2.1" stroke="' + color + '" stroke-width="1.3" fill="none" stroke-linecap="round"/>',
       magic:  '<path d="M7 1.4L8.2 5.8 12.6 7 8.2 8.2 7 12.6 5.8 8.2 1.4 7 5.8 5.8z" stroke="' + color + '" stroke-width="1.2" fill="none" stroke-linejoin="round"/>',
       ranged: '<path d="M1.8 7h8.4M8 4.6L11.2 7 8 9.4M1.8 7l1.6-1.5M1.8 7l1.6 1.5" ' + rc + '/>',
+      pouch:  '<path d="M5 3.4h4M5.4 3.4L4.2 5.3C2.6 6.6 2 8.5 2.5 10.3c.4 1.4 1.6 2.3 3 2.3h3c1.4 0 2.6-.9 3-2.3.5-1.8-.1-3.7-1.7-5L8.6 3.4M5.5 1.6L7 3.2l1.5-1.6" ' + rc + '/>',
       eye:    '<g stroke="' + color + '" stroke-width="1.2" fill="none"><path d="M1.5 7C3 4.2 5 2.8 7 2.8S11 4.2 12.5 7C11 9.8 9 11.2 7 11.2S3 9.8 1.5 7z" stroke-linejoin="round"/><circle cx="7" cy="7" r="1.7"/></g>',
     };
     return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 14 14" style="display:block;flex:none" aria-hidden="true">' + (p[type] || '') + '</svg>';
@@ -18246,13 +18247,6 @@
     const chev = function (stroke) {
       return '<svg class="sc-am-chev" width="9" height="13" viewBox="0 0 8 12" aria-hidden="true"><path d="M1.5 1l5 5-5 5" stroke="' + stroke + '" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     };
-    // Crossed-swords glyph (ported 1:1 from the mock's <Swords/>).
-    const swords = '<svg class="sc-am-swords" width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">' +
-        '<g stroke="#cfd3e6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">' +
-          '<path d="M6 6 L20 20"/><path d="M24 6 L10 20"/><path d="M4 22 L8 18"/><path d="M6 24 L10 20"/><path d="M26 22 L22 18"/><path d="M24 24 L20 20"/>' +
-        '</g>' +
-        '<g stroke="#cfd3e6" stroke-width="2.4" stroke-linecap="round"><path d="M5 21 L9 25"/><path d="M25 21 L21 25"/></g>' +
-      '</svg>';
     // W897 — the window is invisible until you are already in a fight; surface it
     // where the decision to climb is actually made.
     let _bhChip = '';
@@ -18275,30 +18269,39 @@
         _bhChip +
         '<span class="sc-am-foot"><span class="sc-am-cta sc-am-cta--gold">' + climbCta + '</span>' + chev('#f5b842') + '</span>' +
       '</button>';
-    // W795 — while the ranked queue is sealed the tile stays visible (a tease, not a
-    // hole in the layout) but reads LOCKED; the tap explains + points at the Ascent.
-    const _pvpLocked = (typeof PVP_RANKED_LOCKED !== 'undefined') && PVP_RANKED_LOCKED;
+    // W1434 — owner 2026-12-03: "Instead of duel... let's change it to co-op tower where it's like the ascent tower but
+    // co-op version of it". The Ranked PvP tile (sealed since W795) gives its place to the Co-op Tower: the Ascent's
+    // climb, fought with a friend. Sealed until it opens; the tap says so. Ranked PvP itself is untouched (a friend's
+    // Echo still opens from their card; openArenaPvP stays for the deep link).
     const lockGlyph = '<svg class="sc-am-lock" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#8a8aa6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
-    const duelTile = PVP_ENABLED ?
-      '<button class="sc-am-tile sc-am-tile--duel' + (_pvpLocked ? ' sc-am-tile--locked' : '') + '" id="sc-pvp-btn" type="button" aria-label="' + (_pvpLocked ? 'Ranked PvP - locked until more hunters join. Climb the Ascent meanwhile.' : 'Ranked PvP - duel another hunter') + '">' +
+    const towers = '<svg class="sc-am-swords sc-am-twin" width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">' +   // a gate: arch + portcullis
+        '<g stroke="#cfd3e6" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none">' +
+          '<path d="M4 27V13a11 11 0 0 1 22 0v14"/><path d="M9 27V15a6 6 0 0 1 12 0v12"/>' +
+        '</g>' +
+        '<g stroke="#cfd3e6" stroke-width="1.3" stroke-linecap="round"><path d="M12 10.5V27M15 9v18M18 10.5V27M9.5 17.5h11M9.5 22.5h11"/></g>' +
+        '<path d="M1.5 27.5h27" stroke="#cfd3e6" stroke-width="1.8" stroke-linecap="round"/>' +
+      '</svg>';
+    let ctOpen = false; try { ctOpen = COOP_TOWER_ON; } catch (_) {}   // W1434 — open: OPEN in teal, like the old FIGHT
+    const coopTile =
+      '<button class="sc-am-tile sc-am-tile--duel' + (ctOpen ? '' : ' sc-am-tile--locked') + '" id="sc-coop-btn" type="button" aria-label="' + (ctOpen ? 'Co-op Gates - fight bosses with a friend' : 'Co-op Gates - fight bosses with a friend. Sealed for now.') + '">' +
         '<span class="sc-am-tile-top">' +
-          swords +
+          towers +
           '<span class="sc-am-tx">' +
-            '<span class="sc-am-kick sc-am-kick--teal">Ranked PvP</span>' +
-            '<span class="sc-am-duel">Duel</span>' +
+            '<span class="sc-am-kick sc-am-kick--teal">Co-op</span>' +
+            '<span class="sc-am-duel">Gates</span>' +
           '</span>' +
         '</span>' +
-        (_pvpLocked
-          ? '<span class="sc-am-foot"><span class="sc-am-cta sc-am-cta--locked">' + lockGlyph + 'SEALED</span></span>'
-          : '<span class="sc-am-foot"><span class="sc-am-cta sc-am-cta--teal">FIGHT</span>' + chev('#5eead4') + '</span>') +
-      '</button>' : '';
-    return '<div class="sc-arena-merged' + (PVP_ENABLED ? '' : ' sc-arena-merged--solo') + '">' +
+        (ctOpen
+          ? '<span class="sc-am-foot"><span class="sc-am-cta sc-am-cta--teal">OPEN</span>' + chev('#5eead4') + '</span>'
+          : '<span class="sc-am-foot"><span class="sc-am-cta sc-am-cta--locked">' + lockGlyph + 'SEALED</span></span>') +
+      '</button>';
+    return '<div class="sc-arena-merged">' +
         '<div class="sc-am-head">' +
           '<span class="sc-am-rule sc-am-rule--l" aria-hidden="true"></span>' +
           '<span class="sc-am-word">THE ARENA</span>' +
           '<span class="sc-am-rule sc-am-rule--r" aria-hidden="true"></span>' +
         '</div>' +
-        '<div class="sc-am-tiles">' + climbTile + duelTile + '</div>' +
+        '<div class="sc-am-tiles">' + climbTile + coopTile + '</div>' +
         // W522 — habit→power thread, home-screen end. The stat radar (discipline) sits
         // right above this card; this quiet line connects it to the combat below, so the
         // OSRS "habits are the engine" loop is legible at the entry point (the tappable
@@ -23338,6 +23341,7 @@
     if (!ov) return;
     _arClearTimers();
     try { _pvpTeardown(); } catch (_) {}   // W404 — a live duel never outlives the Arena overlay
+    try { _ctTeardown(); } catch (_) {}    // W1434 — nor does a co-op room
     _arSess = null;
     _ascTestBuild = null;   // W1061 — leaving the Arena ends a test build
     try { _AUD.want = null; _audStopMusic(0.25); } catch (_) {}   // W243/W248 — music never outlives the Arena
@@ -23351,6 +23355,7 @@
   // it returns to the tower (the Arena's main page); it only leaves the Arena
   // entirely when you're already on the tower.
   function _arExit() {
+    if (typeof _arView === 'string' && _arView.indexOf('ct-') === 0) { _ctExit(); return; }   // W1434 — the Co-op Tower's views own their exit
     // W1318 — the Titles view opened from the card goes back to the card
     if (_arView === 'titles' && _arTitlesFromCard) { const al = _arTitlesFromCard; closeArena(); try { _openProfileCard(al); } catch (_) {} return; }
     // W404 — duel views own their own exit (forfeit a live duel, then to the tower).
@@ -23577,6 +23582,8 @@
   // stays deployed + untouched; flip to false to re-open the queue, no rebuild
   // of anything else needed.
   const PVP_RANKED_LOCKED = true;
+  // W1434 — the Co-op Tower (prototype, branch coop-tower): on, the home tile opens it; off, the tile stays SEALED.
+  const COOP_TOWER_ON = true;
   function _pvpLockedNudge() {
     // W796 — full-card notice, not a truncating toast (readability).
     try {
@@ -23735,6 +23742,1751 @@
     };
   })();
   try { window.PvP = PvP; } catch (_) {}
+
+  // ═══════════════════════════════════════════════════════════════
+  // W1434 — CO-OP GATES (prototype on branch coop-tower; docs/COOP_TOWER_SPEC.md). Owner 2026-12-03: "I want it to be
+  // live friends", then "gates instead of floors", every gate a boss, "brutally hard for two hunters" ("one person will get
+  // obliterated"), and "No rank letters". Internal names (floor, /v1/coop-tower, the ct- prefix) stay for the prototype.
+  // Two live friends against one monster. The server's CoopRoom runs every round; this client only shows what it is sent
+  // (there is no co-op engine here, so nothing can drift): the tower, the friend picker, the lobby, the invite card, the
+  // battle (each round's events played in order, in the Ascent's stage language) and the result. The transport mirrors
+  // PvP's: a WebSocket first, an HTTP poll when it fails, both backing off. window.__coopTower shows every screen without a
+  // server (a scripted mock room for screenshots and tests; it never grants anything and never touches a real fight).
+  // ═══════════════════════════════════════════════════════════════
+  // The gate (the same name, tagline and art as backend/src/coop/coop-core.js COOP_FLOORS). Only Gate 1 exists (owner
+  // 2026-12-03: "there is no other gates besides gate 1"); the next gates are added one at a time. phases = the boss's
+  // forms, poses = its stance for each move, bg = the battle background. No combat numbers live here: the server owns
+  // them, and sends the gate's recommended power with GET /v1/coop-tower/me.
+  const CT_FLOORS = [
+    { f: 1, name: 'The Gatewarden', word: 'TARGET CALLS', twist: 'It calls its target. Past half, the heavy blows come faster.', art: ['boss_g1b'], phases: 2, bg: 'e',
+      poses: { slash: 'boss_g1a', cleave: 'boss_g1c', oathstrike: 'boss_g1b' } },
+  ].map((g) => Object.assign({ boss: true }, g));
+  const CT_TIER = ['A'];   // a gate's hidden XP tier for payWin's table (never shown; when end.rewards has none)
+  // intent badge word -> [badge class, icon]; the Ascent's badges plus the co-op words
+  const CT_BADGE = { HEAVY: ['heavy', 'HEAVY'], CURSE: ['curse', 'CURSE'], CHARGE: ['charge', 'CHARGE'], GUARD: ['guard', 'GUARD'], STRIKE: ['strike', 'STRIKE'],
+    AOE: ['heavy', 'HEAVY'], SUMMON: ['curse', 'relic'], DOOM: ['heavy', 'skull'], STAGGERED: ['stunned', 'STUNNED'] };
+  const CT_READ = { guard: 'PARRY', dodge: 'SIDESTEP', cleanse: 'REFLECT', ward: 'WARD', interrupt: 'INTERRUPT', doom: 'BRACED' };
+  const CT_ST = { guard: ['GUARD', 'up'], dodge: ['DODGE', 'up'], evade: ['DODGE', 'up'], ward: ['WARD', 'up'], cover: ['COVER', 'up'], focus: ['FOCUS', 'up'],
+    doom: ['DOOM', 'down'], marked: ['DOOM', 'down'], stun: ['STUN', 'down'], bleed: ['BLEED', 'burn'], burn: ['BURN', 'burn'], dot: ['BURN', 'burn'],
+    shred: ['SHRED', 'down'], weaken: ['WEAK', 'down'], blind: ['BLIND', 'down'], tether: ['TETHER', 'down'], armor: ['ARMOR', 'up'], broken: ['BROKEN', 'down'],
+    enrage: ['ENRAGE', 'burn'], staggered: ['STAGGER', 'down'], stagger: ['STAGGER', 'down'],
+    down: ['DOWN', 'down'], out: ['OUT', 'down'], hold: ['HOLD', 'up'], alone: ['ALONE', 'burn'], tonic: ['TONIC', 'up'] };
+  // the supplies (backend/src/coop/coop-core.js COOP_ITEMS): [name, what it does, short name for the Bag card]
+  const CT_ITEMS = { food: ['Food', 'Heal 15%', 'Food'], potion: ['Healing Potion', 'Heal 35%', 'Potion'], atk_tonic: ['Attack Tonic', '+30% attack, 5 rounds', 'Tonic'],
+    guard_tonic: ['Guard Tonic', '30% less damage, 5 rounds', 'Tonic'], revive: ['Revive', 'Lift your ally at 30%', 'Revive'],
+    full_restore: ['Full Restore', 'Heal to full', 'Restore'], full_revival: ['Full Revival', 'Lift your ally at full', 'Revival'] };
+  const CT_ME_KEY = 'hb_ct_me_v1', CT_GRANT_KEY = 'hb_ct_granted_v1';
+  function _ctOn() { try { return !!COOP_TOWER_ON; } catch (_) { return false; } }
+  function _ctFloor(f) { return CT_FLOORS[Math.max(1, Math.min(CT_FLOORS.length, (f | 0) || 1)) - 1]; }
+  function _ctImg(name, cls) {
+    return /^(boss|foe)_[a-z0-9]+$/.test(String(name || ''))
+      ? '<img src="assets/arena/' + name + '.webp" alt="" class="ar-foe-art' + (cls ? ' ' + cls : '') + '" onerror="window.__arFoeArtFail(this)">'
+      : '<div class="ar-foe-sil-wrap">' + _arFoeSil() + '</div>';
+  }
+  function _ctAlias(a) { try { return _coopAlias(String(a || '')); } catch (_) { return String(a || ''); } }
+  function _ctMe() { try { const m = JSON.parse(localStorage.getItem(CT_ME_KEY) || 'null'); if (m && typeof m === 'object') return m; } catch (_) {} return { bestFloor: 0 }; }
+  function _ctMeSave(m) { try { localStorage.setItem(CT_ME_KEY, JSON.stringify(m)); } catch (_) {} }
+  function _ctBest() { return Math.max(0, Math.min(CT_FLOORS.length, (_ctMe().bestFloor | 0))); }
+  function _ctRec(f) {
+    const fl = (Array.isArray(_ctMe().floors) ? _ctMe().floors : []).find((x) => x && (x.floor | 0) === f);
+    const n = fl ? Number(fl.recPower) : NaN;
+    return Number.isFinite(n) && n > 0 ? Math.round(n) : 0;
+  }
+  // the build sent to the room, with the packed bag (coop-core cleans it again: 5 slots, one revive item, one Full Restore)
+  function _ctCombatant() {
+    let c; try { c = _pvpBuildMyCombatant(); } catch (_) { c = { name: 'Hunter', weaponId: 'unarmed', weaponName: 'Bare Fists', stats: {} }; }
+    return Object.assign({}, c, { bag: (Array.isArray(_ct.pack) ? _ct.pack : []).filter((id) => CT_ITEMS[id]) });
+  }
+
+  // ── the store and the bag (owner 2026-12-03: "there needs to be an item store"). Supplies are bought with souls and kept
+  // on the phone (CT_STOCK_KEY). Before a gate each hunter packs up to 5; the toll is paid and the bag leaves the stock
+  // when the fight starts (once per room); a win brings the unused supplies home, a wipe loses them. Phone-side, like
+  // souls: a server-side stock is needed before this ships. ──
+  // Prices (owner 2026-12-03: "these items should cost more souls"): a standard bag (Revive, 2 Potions, Food, a tonic)
+  // costs 1,600, about one Gate 1 kill (1,500), so a wipe costs a kill's worth; a premium bag costs 8,400.
+  const CT_STORE = [['food', 100], ['potion', 250], ['full_restore', 2500], ['atk_tonic', 400], ['guard_tonic', 400], ['revive', 600], ['full_revival', 5000]];
+  const CT_RARE = { full_restore: 1, full_revival: 1 }, CT_LIFT = { revive: 1, full_revival: 1 }, CT_BAG_SLOTS = 5;
+  const CT_STOCK_KEY = 'hb_ct_stock_v1', CT_PACK_KEY = 'hb_ct_pack_v1', CT_ENTRY_KEY = 'hb_ct_entry_v1', CT_STORE_SEEN_KEY = 'hb_ct_store_seen_v1';
+  function _ctToll(f) { return 100 * Math.max(1, f | 0); }   // coop-core FLOOR_DEFS: 100 souls x the gate
+  function _ctStock() {
+    let s = {}; try { s = JSON.parse(localStorage.getItem(CT_STOCK_KEY) || '{}') || {}; } catch (_) {}
+    const o = {}; CT_STORE.forEach(([id]) => { o[id] = Math.max(0, Math.floor(Number(s[id]) || 0)); }); return o;
+  }
+  function _ctStockSave(st) { try { localStorage.setItem(CT_STOCK_KEY, JSON.stringify(st)); } catch (_) {} }
+  function _ctItemImg(id) { return '<img src="assets/items/supply_' + id + '.webp" alt="" draggable="false" decoding="async">'; }
+  const _CT_SOUL = '<img class="ct-soul" src="assets/icons/souls-icon.png" alt="" draggable="false" decoding="async">';
+  // coop-core _sanitizeBag's rules: 5 slots, one revive item (Revive or Full Revival), one Full Restore
+  function _ctCanPack(bag, id) {
+    if (bag.length >= CT_BAG_SLOTS) return false;
+    if (CT_RARE[id] && bag.indexOf(id) !== -1) return false;
+    if (CT_LIFT[id] && bag.some((x) => CT_LIFT[x])) return false;
+    return true;
+  }
+  function _ctPackLeft(bag) { const st = _ctStock(); bag.forEach((id) => { st[id] = Math.max(0, st[id] - 1); }); return st; }
+  function _ctPackFresh() {   // the last bag you packed, as far as your supplies still cover it
+    let last = []; try { last = JSON.parse(localStorage.getItem(CT_PACK_KEY) || '[]'); } catch (_) {}
+    const st = _ctStock(), bag = [];
+    (Array.isArray(last) ? last : []).forEach((id) => { if (st[id] > 0 && _ctCanPack(bag, id)) { bag.push(id); st[id]--; } });
+    return bag;
+  }
+
+  // the store
+  function _ctRenderStore(from) {
+    _ctClear();
+    _arView = 'ct-store';
+    _arBodyMode(true);
+    _ct.storeFrom = from || 'tower';
+    try { localStorage.setItem(CT_STORE_SEEN_KEY, '1'); } catch (_) {}
+    _ctStorePaint();
+  }
+  function _ctStorePaint() {
+    const st = _ctStock(), bal = Math.max(0, getSoulsBalance() | 0);
+    const rows = CT_STORE.map(([id, price]) => {
+      const it = CT_ITEMS[id], can = bal >= price;
+      return '<div class="ct-srow' + (CT_RARE[id] ? ' rare' : '') + '">' +
+        '<span class="ct-sart">' + _ctItemImg(id) + '</span>' +
+        '<span class="ct-stx"><span class="nm">' + esc(it[0]) + '</span><span class="fx">' + esc(it[1]) + '</span></span>' +
+        '<span class="ct-sown">' + (st[id] ? '&times;' + st[id] : '') + '</span>' +
+        '<button class="ct-buy' + (can ? '' : ' off') + '" type="button" data-ct="buy" data-id="' + id + '"' + (can ? '' : ' aria-disabled="true"') +
+          ' aria-label="Buy ' + esc(it[0]) + ', ' + price + ' souls">' + _CT_SOUL + price.toLocaleString('en-US') + '</button>' +
+      '</div>';
+    }).join('');
+    _arSet(_ctShell(
+      '<section class="ct-sec ct-store">' +
+        '<div class="tw-hl"><span class="hf">STORE</span> · SUPPLIES</div>' +
+        '<div class="ct-bal">' + _CT_SOUL + '<b>' + bal.toLocaleString('en-US') + '</b></div>' +
+        '<div class="ct-slist">' + rows + '</div>' +
+      '</section>' +
+      '<button class="ar-ghost" data-ct="storeback" type="button">‹ Back</button>'));
+    _ctReady();
+  }
+  function _ctBuy(id) {
+    const row = CT_STORE.find((x) => x[0] === id); if (!row) return;
+    if (!spendSouls(row[1], 'coop_store_' + id)) { try { _audCue('ui_denied'); } catch (_) {} return; }
+    const st = _ctStock(); st[id] += 1; _ctStockSave(st);
+    try { _audCue('status_buff'); _hapticTick('LIGHT'); } catch (_) {}
+    const sc = document.getElementById('ct-scroll'), y = sc ? sc.scrollTop : 0;
+    _ctStorePaint();
+    const sc2 = document.getElementById('ct-scroll'); if (sc2) sc2.scrollTop = y;
+  }
+  function _ctStoreBack() { if (_ct.storeFrom === 'pack') _ctRenderPack(_ct.packMode, _ct.packInv); else _ctRenderTower(); }
+
+  // the bag: pack it, read the risk, enter (host: then pick a friend; guest: then join)
+  function _ctRenderPack(mode, inv) {
+    _ctClear();
+    _arView = 'ct-pack';
+    _arBodyMode(true);
+    _ct.packMode = mode === 'guest' ? 'guest' : 'host';
+    _ct.packInv = _ct.packMode === 'guest' ? (inv || _ct.packInv) : null;
+    if (!Array.isArray(_ct.pack)) _ct.pack = _ctPackFresh();
+    const st = _ctStock(); _ct.pack = _ct.pack.filter((id) => { if (st[id] > 0) { st[id]--; return true; } return false; });   // the stock may have moved
+    _ctPackPaint();
+  }
+  function _ctPackFloor() { return _ct.packMode === 'guest' && _ct.packInv ? Math.max(1, _ct.packInv.floor | 0) : (_ct.sel || _ctNext()); }
+  function _ctPackPaint() {
+    const f = _ctPackFloor(), fl = _ctFloor(f), toll = _ctToll(f), bal = Math.max(0, getSoulsBalance() | 0), bag = _ct.pack;
+    const left = _ctPackLeft(bag), have = _ctStock();
+    let slots = '';
+    for (let i = 0; i < CT_BAG_SLOTS; i++) {
+      const id = bag[i];
+      slots += id ? '<button class="ct-slot full" type="button" data-ct="unpack" data-i="' + i + '" aria-label="Take out ' + esc(CT_ITEMS[id][0]) + '">' + _ctItemImg(id) + '</button>'
+        : '<span class="ct-slot"></span>';
+    }
+    const tiles = CT_STORE.filter(([id]) => have[id] > 0).map(([id]) => {
+      const ok = left[id] > 0 && _ctCanPack(bag, id);
+      return '<button class="ct-tile' + (ok ? '' : ' off') + '" type="button" data-ct="put" data-id="' + id + '"' + (ok ? '' : ' aria-disabled="true"') + ' aria-label="Pack ' + esc(CT_ITEMS[id][0]) + '">' +
+        '<span class="ct-tart">' + _ctItemImg(id) + '<span class="n">' + left[id] + '</span></span><span class="nm">' + esc(CT_ITEMS[id][2]) + '</span></button>';
+    }).join('');
+    const short = bal < toll;
+    _arSet(_ctShell(
+      '<section class="ct-sec ct-pack">' +
+        '<div class="tw-hl"><span class="hf">GATE ' + f + '</span> · ' + esc(fl.name.toUpperCase()) + '</div>' +
+        '<div class="ct-slots">' + slots + '</div>' +
+        (tiles ? '<div class="ct-tiles">' + tiles + '</div>' : '<div class="ct-note">No supplies yet.</div>') +
+        '<button class="ct-tostore" type="button" data-ct="store" data-from="pack">SHOP SUPPLIES ' + TW_I.chevR + '</button>' +
+        '<ul class="ct-risk">' +
+          '<li><b>Toll: ' + toll.toLocaleString('en-US') + ' souls</b>, spent win or lose.</li>' +
+          '<li>If you\'re both down, everything left in your bag is lost.</li>' +
+          '<li>Win and unused items come home.</li>' +
+        '</ul>' +
+        (short ? '<div class="ct-err">You need ' + toll.toLocaleString('en-US') + ' souls for the toll.</div>' : '') +
+        '<button class="tw-fight' + (short ? ' locked' : '') + '" type="button" data-ct="enter"' + (short ? ' aria-disabled="true"' : '') + '>ENTER THE GATE ' + TW_I.play + '</button>' +
+      '</section>' +
+      '<button class="ar-ghost" data-ct="packquit" type="button">‹ Back</button>'));
+    _ctReady();
+  }
+  function _ctPut(id) {
+    if (!CT_ITEMS[id] || !Array.isArray(_ct.pack)) return;
+    if (!(_ctPackLeft(_ct.pack)[id] > 0) || !_ctCanPack(_ct.pack, id)) { try { _audCue('ui_denied'); } catch (_) {} return; }
+    _ct.pack.push(id);
+    try { _audCue('ui_tap'); } catch (_) {}
+    _ctPackPaint();
+  }
+  function _ctUnpack(i) {
+    if (!Array.isArray(_ct.pack) || !(i >= 0 && i < _ct.pack.length)) return;
+    _ct.pack.splice(i, 1);
+    try { _audCue('ui_tap'); } catch (_) {}
+    _ctPackPaint();
+  }
+  function _ctPackQuit() {
+    if (_ct.packMode === 'guest' && _ct.packInv) { try { delete _ct.shown[String(_ct.packInv.code)]; } catch (_) {} }   // the invite card can come back
+    _ct.pack = null; _ct.packInv = null;
+    _ctRenderTower();
+  }
+  function _ctEnter() {
+    const f = _ctPackFloor();
+    if ((getSoulsBalance() | 0) < _ctToll(f)) { try { _audCue('ui_denied'); } catch (_) {} return; }
+    try { localStorage.setItem(CT_PACK_KEY, JSON.stringify(_ct.pack || [])); } catch (_) {}
+    if (_ct.packMode === 'guest' && _ct.packInv) { const inv = _ct.packInv; _ct.packInv = null; _ctJoin(inv); }
+    else _ctRenderPick();
+  }
+  // the fight has started: the toll is paid and the packed supplies leave the stock (once per room, keyed by its code)
+  function _ctEntries() { let m = {}; try { m = JSON.parse(localStorage.getItem(CT_ENTRY_KEY) || '{}') || {}; } catch (_) {} return m; }
+  function _ctEntriesSave(m) {
+    try { const ks = Object.keys(m).sort((a, b) => (m[a].at || 0) - (m[b].at || 0)); ks.slice(0, Math.max(0, ks.length - 60)).forEach((k) => delete m[k]); localStorage.setItem(CT_ENTRY_KEY, JSON.stringify(m)); } catch (_) {}
+  }
+  function _ctChargeEntry(v) {
+    const code = String((v && v.code) || _ct.code || '');
+    if (_ct.mock || !code || /^MOCK/.test(code)) return;
+    const m = _ctEntries(); if (m[code]) return;
+    const me = ((v && v.hunters) || [])[(v && (v.you | 0) === 1) ? 1 : 0] || {};
+    const seen = (Array.isArray(me.bag) ? me.bag : []).filter((id) => CT_ITEMS[id]);
+    const bag = ((v.round | 0) <= 1 || !Array.isArray(_ct.pack)) ? seen : _ct.pack.slice();   // first seen mid-fight: what was packed
+    const f = Math.max(1, v.floor | 0), toll = _ctToll(f);
+    let paid = 0; try { if (spendSouls(toll, 'coop_toll_f' + f)) paid = toll; } catch (_) {}
+    const st = _ctStock(); bag.forEach((id) => { if (st[id] != null) st[id] = Math.max(0, st[id] - 1); }); _ctStockSave(st);
+    m[code] = { at: Date.now(), floor: f, toll: paid, bag: bag };
+    _ctEntriesSave(m);
+    _ct.pack = null;
+  }
+  // the end: a win brings what is left in your bag home; a wipe loses it. Returns what to say, once.
+  function _ctSettleBag(end) {
+    const code = String(_ct.code || '');
+    if (_ct.mock || !code || /^MOCK/.test(code)) return null;
+    const m = _ctEntries(), e = m[code]; if (!e) return null;
+    const me = _ct.view && (_ct.view.hunters || [])[_ctYou()];
+    const left = (me && Array.isArray(me.bag) ? me.bag : []).filter((id) => CT_ITEMS[id]);
+    if (!e.settled) {
+      if (end && end.won && left.length) { const st = _ctStock(); left.forEach((id) => { if (st[id] != null) st[id] += 1; }); _ctStockSave(st); }
+      e.settled = true; e.won = !!(end && end.won); e.left = left; _ctEntriesSave(m);
+    }
+    return { won: !!e.won, left: e.left || [] };
+  }
+  function _ctBagWords(ids) {
+    const n = {}; ids.forEach((id) => { n[id] = (n[id] || 0) + 1; });
+    return Object.keys(n).map((id) => CT_ITEMS[id][0] + (n[id] > 1 ? ' &times;' + n[id] : '')).join(', ');
+  }
+
+  // ── the transport (PvP's, pointed at the co-op room) ──
+  const CoopNet = (function () {
+    let ws = null, code = null, closed = true, wsReady = false, lastPhase = null, onMsg = null, mock = null;
+    let pollTimer = null, pingTimer = null, reconnectTimer = null, reconnectDelay = 2500, pollDelay = 1500;
+    function base() {
+      try {
+        const native = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+        const h = location.hostname, proto = location.protocol;
+        if (!native && (proto === 'http:' || proto === 'https:') && (h === 'localhost' || h === '127.0.0.1')) return 'http://localhost:8787';
+      } catch (_) {}
+      try { if (window.Auth && Auth.getBackendBase) return Auth.getBackendBase(); } catch (_) {}
+      return 'https://awakened-backend.richmondcampano93.workers.dev';
+    }
+    function wsBase() { return base().replace(/^http/, 'ws'); }
+    // a stub session (localhost dev, guest) has nothing to say to the room
+    function jwt() { let j = ''; try { j = String((window.Auth && Auth.getJwt && Auth.getJwt()) || ''); } catch (_) {} return /_STUB$/.test(j) ? '' : j; }
+    async function http(method, path, body) {
+      if (!jwt()) return { ok: false, code: 'NOT_SIGNED_IN' };
+      try {
+        const res = await fetch(base() + path, {
+          method: method,
+          headers: { 'Authorization': 'Bearer ' + jwt(), 'content-type': 'application/json' },
+          body: body ? JSON.stringify(body) : undefined,
+        });
+        let j = {}; try { j = (await res.json()) || {}; } catch (_) {}
+        if (typeof j.ok !== 'boolean') j.ok = res.ok;
+        return j;
+      } catch (_) { return { ok: false, code: 'NETWORK' }; }
+    }
+    function emit(m) { try { if (onMsg) onMsg(m); } catch (e) { try { console.error('[coop] handler', e); } catch (_) {} } }
+    function ackState(r) { if (r && r.ok && (r.view || r.state)) emit({ type: 'state', view: r.view || r.state }); }
+    function connect() {
+      if (closed || !code || mock) return;
+      try { if (ws) { ws.onopen = ws.onmessage = ws.onclose = ws.onerror = null; ws.close(); } } catch (_) {}
+      ws = null; wsReady = false;
+      let url, protocols;
+      try { url = wsBase() + '/v1/coop-tower/ws?code=' + encodeURIComponent(code); protocols = ['awakened', 'jwt.' + jwt()]; } catch (_) { startPoll(); return; }
+      let sock;
+      try { sock = new WebSocket(url, protocols); } catch (_) { startPoll(); return; }
+      ws = sock;
+      const failTimer = setTimeout(function () { if (ws === sock && !wsReady) { try { sock.close(); } catch (_) {} startPoll(); } }, 4000);
+      sock.addEventListener('open', function () { if (ws !== sock) return; wsReady = true; reconnectDelay = 2500; pollDelay = 1500; clearTimeout(failTimer); stopPoll(); startPing(); });
+      sock.addEventListener('message', function (ev) { if (ws !== sock) return; let m; try { m = JSON.parse(ev.data); } catch (_) { return; } emit(m); });
+      sock.addEventListener('close', function () { if (ws !== sock) return; wsReady = false; stopPing(); if (!closed) { startPoll(); scheduleReconnect(); } });
+      sock.addEventListener('error', function () { if (ws !== sock) return; if (!wsReady) { clearTimeout(failTimer); startPoll(); } });
+    }
+    function scheduleReconnect() {
+      if (closed || reconnectTimer) return;
+      reconnectTimer = setTimeout(function () { reconnectTimer = null; if (!closed && (!ws || ws.readyState > 1)) connect(); }, reconnectDelay);
+      reconnectDelay = Math.min(20000, reconnectDelay * 2);
+    }
+    function startPing() { stopPing(); pingTimer = setInterval(function () { try { if (ws && ws.readyState === 1) ws.send(JSON.stringify({ type: 'ping' })); } catch (_) {} }, 20000); }
+    function stopPing() { if (pingTimer) { clearInterval(pingTimer); pingTimer = null; } }
+    // HTTP fallback: no per-round events, so the screen snaps to each view (as a duel does).
+    function startPoll() {
+      if (closed || pollTimer || mock) return;
+      const tick = async function () {
+        if (closed) return;
+        let good = false;
+        const r = await http('GET', '/v1/coop-tower/state?code=' + encodeURIComponent(code));
+        const s = r && r.ok ? (r.view || r.state) : null;
+        if (s) {
+          good = true;
+          emit({ type: 'state', view: s });
+          if (s.partner) emit(Object.assign({ type: 'partner', round: s.round }, s.partner));
+          if (s.phase === 'ended' && lastPhase !== 'ended' && (r.end || s.end)) emit(Object.assign({ type: 'end' }, r.end || s.end));
+          lastPhase = s.phase;
+        }
+        pollDelay = good ? 1500 : Math.min(15000, pollDelay * 2);
+        if (!closed) pollTimer = setTimeout(tick, pollDelay);
+      };
+      tick();
+    }
+    function stopPoll() { if (pollTimer) { clearTimeout(pollTimer); pollTimer = null; } }
+    function sendWs(o) { if (ws && ws.readyState === 1) { try { ws.send(JSON.stringify(o)); return true; } catch (_) {} } return false; }
+    return {
+      onMessage(fn) { onMsg = fn; },
+      useMock(fn) { this.close(); mock = fn; closed = false; code = 'MOCK'; },
+      attach(c) { this.close(); code = String(c || ''); closed = false; lastPhase = null; connect(); },
+      async invite(friend, floor, combatant) {
+        this.close();
+        const r = await http('POST', '/v1/coop-tower/invite', { friend: friend, floor: floor, combatant: combatant });
+        if (r && r.ok && r.code) { code = String(r.code); closed = false; lastPhase = null; connect(); }
+        return r;
+      },
+      async join(c, combatant) {
+        this.close();
+        const r = await http('POST', '/v1/coop-tower/join', { code: c, combatant: combatant });
+        if (r && r.ok) { code = String(r.code || c); closed = false; lastPhase = null; connect(); }
+        return r;
+      },
+      send(o) {
+        if (mock) { const m = mock; setTimeout(function () { try { m(o); } catch (_) {} }, 0); return; }
+        if (closed || !code) return;
+        if (sendWs(o)) return;
+        if (o.type === 'pick') http('POST', '/v1/coop-tower/pick', { code: code, round: o.round, moveId: o.moveId, target: o.target }).then(ackState);
+        else if (o.type === 'lock') http('POST', '/v1/coop-tower/lock', { code: code, round: o.round }).then(ackState);
+        else if (o.type === 'resync') startPoll();
+      },
+      leave() {
+        if (mock) { const m = mock; try { m({ type: 'leave' }); } catch (_) {} return; }
+        if (!code) return;
+        sendWs({ type: 'leave' });
+        http('POST', '/v1/coop-tower/leave', { code: code });
+      },
+      invites() { return http('GET', '/v1/coop-tower/invites'); },
+      decline(c) { return http('POST', '/v1/coop-tower/leave', { code: String(c || '') }); },   // the invited friend's Not now (never seated)
+      me() { return http('GET', '/v1/coop-tower/me'); },
+      board() { return http('GET', '/v1/coop-tower/board'); },
+      close() {
+        closed = true; mock = null; stopPoll(); stopPing();
+        if (reconnectTimer) { clearTimeout(reconnectTimer); reconnectTimer = null; }
+        try { if (ws) { ws.onclose = null; ws.close(); } } catch (_) {}
+        ws = null; wsReady = false; code = null;
+      },
+      get code() { return code; },
+      get connected() { return !!mock || !!(ws && ws.readyState === 1); },
+    };
+  })();
+
+  // ── screen state ──
+  const _ct = {
+    view: null, code: '', sel: 0, pick: null, locked: false, partner: null, partnerPending: null, pendingView: null,
+    playing: false, endMsg: null, ended: false, resultShown: false, hp: {}, foeKey: '', link: 0, lastRound: 0,
+    timers: [], mockT: [], tick: null, deadline: 0, mock: false, speed: 1, friend: null, lobbyFloor: 0, target: null, healOn: null, needsUpdate: {}, pack: null, packMode: 'host', packInv: null, storeFrom: 'tower',
+    onReady: null, busy: false, shown: {}, invAt: 0, invT: null, kitOrder: [],
+  };
+  function _ctAfter(ms, fn) { const id = setTimeout(fn, Math.max(0, ms)); _ct.timers.push(id); return id; }
+  function _ctMs(ms) { return Math.round(ms * (_ct.speed || 1)); }
+  function _ctTimerStop() { if (_ct.tick) { clearInterval(_ct.tick); _ct.tick = null; } }
+  function _ctClear() { _ct.timers.forEach((t) => { try { clearTimeout(t); } catch (_) {} }); _ct.timers = []; _ctTimerStop(); }
+  function _ctTeardown() {
+    _ctClear();
+    _ct.mockT.forEach((t) => { try { clearTimeout(t); } catch (_) {} }); _ct.mockT = [];
+    try { CoopNet.close(); } catch (_) {}
+    if (_ct.invT) { clearInterval(_ct.invT); _ct.invT = null; }
+    Object.assign(_ct, { view: null, code: '', pick: null, locked: false, partner: null, partnerPending: null, pendingView: null, playing: false,
+      endMsg: null, ended: false, resultShown: false, hp: {}, foeKey: '', link: 0, lastRound: 0, deadline: 0, mock: false, speed: 1, target: null, healOn: null, onReady: null, busy: false });
+  }
+  function _ctInRoom() { return _arView === 'ct-lobby' || _arView === 'ct-battle' || _arView === 'ct-joining'; }
+
+  // ── open / exit (the Arena overlay hosts every co-op view; EXIT and Escape come through _arExit) ──
+  function _ctOpen(noRender) {
+    const ov = document.getElementById('arena-overlay');
+    if (!ov) return;
+    try { _ascTestBuild = null; } catch (_) {}
+    setupArena();
+    _ctWire(ov);
+    _arClearTimers();
+    _arSess = null;
+    try { _audUnlock(); _audLoadMusic(); } catch (_) {}
+    if (!noRender) _ctRenderTower();
+    ov.classList.remove('hidden');
+    ov.setAttribute('aria-hidden', 'false');
+    try { document.body.classList.add('combat-active'); } catch (_) {}
+    document.removeEventListener('keydown', _arKeydown, true);
+    document.addEventListener('keydown', _arKeydown, true);
+  }
+  function _ctExit() {
+    const v = _arView;
+    if (v === 'ct-tower') { closeArena(); return; }
+    if (v === 'ct-lobby') { _ctCancel(); return; }
+    if (v === 'ct-battle' && _ct.endMsg && !_ct.resultShown) { _ctClear(); _ctResult(_ct.endMsg); return; }   // the result (and its grant) is never skipped
+    _ctRenderTower();   // a live fight: the AI plays your seat until you come back (spec §5); REJOIN is on the tower
+  }
+  function _ctWire(ov) {
+    if (ov.getAttribute('data-ct-wired') === '1') return;
+    ov.setAttribute('data-ct-wired', '1');
+    ov.addEventListener('click', (e) => {
+      const el = e.target && e.target.closest ? e.target.closest('[data-ct]') : null;
+      if (!el || !ov.contains(el)) return;
+      const a = el.getAttribute('data-ct');
+      if (a === 'board') _ctRenderBoard();
+      else if (a === 'tower') _ctRenderTower();
+      else if (a === 'floor') { _ct.sel = (+el.getAttribute('data-f')) || _ct.sel; _ctHeroRepaint(); }
+      else if (a === 'invite') { _ct.pack = null; _ctRenderPack('host'); }
+      else if (a === 'repack') _ctRenderPack(_ct.packMode, _ct.packInv);
+      else if (a === 'put') _ctPut(el.getAttribute('data-id'));
+      else if (a === 'unpack') _ctUnpack(+el.getAttribute('data-i'));
+      else if (a === 'enter') _ctEnter();
+      else if (a === 'packquit') _ctPackQuit();
+      else if (a === 'store') _ctRenderStore(el.getAttribute('data-from'));
+      else if (a === 'storeback') _ctStoreBack();
+      else if (a === 'buy') _ctBuy(el.getAttribute('data-id'));
+      else if (a === 'friend') _ctInvite(el.getAttribute('data-uid'), el.getAttribute('data-alias'));
+      else if (a === 'cancel') _ctCancel();
+      else if (a === 'rejoin') _ctRejoin();
+      else if (a === 'mv') _ctPick(el.getAttribute('data-mv'));
+      else if (a === 'tgt') _ctSetTarget(el.getAttribute('data-id'));
+      else if (a === 'healon') _ctSetHealOn(el.getAttribute('data-id'));
+      else if (a === 'lock') _ctLock();
+      else if (a === 'bag') { if (!_ct.locked && !_ct.playing) { _ct.bagOpen = !_ct.bagOpen; try { _audCue('ui_tap'); } catch (_) {} _ctRenderMoves(); } }
+    });
+  }
+
+  // ── the tower ──
+  function _ctShell(inner, o) {
+    o = o || {};
+    let pwr = 0; try { pwr = _arD(_ascFightPower()); } catch (_) {}
+    return '<div class="tw ct-tw" style="' + _twVars('#5eead4') + '">' +
+      '<div class="tw-bgfx"></div>' +
+      '<header class="tw-hdr"><div class="tw-r1"><span class="tw-brand">CO-OP GATES</span>' +
+        (o.board ? '<span class="ct-chips"><button class="tw-chip" data-ct="board" type="button">BOARD' + TW_I.chevR + '</button></span>' : '') + '</div>' +
+        (o.stats ? '<div class="tw-r2"><div class="tw-r2l"><div class="tw-power"><span class="tw-lbl">POWER</span><span class="num">' + pwr.toLocaleString('en-US') + '</span></div></div>' +
+          '<div class="tw-lives"><span class="tw-lbl">KILLS</span><div class="row"><span class="inf">' + Math.max(0, _ctMe().clears | 0).toLocaleString('en-US') + '</span></div></div></div>' : '') +
+      '</header>' +
+      '<div class="tw-scroll ct-scroll" id="ct-scroll">' + inner + '</div></div>';
+  }
+  function _ctReady() {
+    const root = document.querySelector('#arena-body .ct-tw');
+    const go = () => { if (root && root.isConnected) root.classList.add('ready'); };
+    requestAnimationFrame(go); setTimeout(go, 60);
+  }
+  function _ctNext() { return Math.min(CT_FLOORS.length, _ctBest() + 1); }
+  function _ctHeroHtml() {
+    const best = _ctBest(), next = _ctNext();
+    if (!_ct.sel || _ct.sel > next) _ct.sel = next;
+    const fl = _ctFloor(_ct.sel), f = fl.f, cleared = f <= best, rec = _ctRec(f), act = _ctMe().active;
+    const art = fl.art.length > 1 ? '<span class="ct-twin">' + fl.art.map((a) => _ctImg(a, 'big')).join('') + '</span>' : _ctImg(fl.art[0], 'big');
+    return '<section class="tw-hero' + (fl.boss ? ' boss' : '') + '" id="ct-hero" data-f="' + f + '">' +
+      '<div class="tw-hl"><span class="hf">GATE ' + f + '</span>' + (cleared ? ' · CLEARED' : '') + '</div>' +
+      '<div class="tw-art">' + art + '</div>' +
+      '<h2 class="tw-fname">' + esc(fl.name) + '</h2>' +
+      '<span class="tw-style ct-word">' + esc(fl.word) + '</span>' +
+      '<div class="tw-read"><p>' + esc(fl.twist) + '</p>' + (rec ? '<span class="pct">REC ' + rec.toLocaleString('en-US') + '</span>' : '') + '</div>' +
+      (act && act.code
+        ? '<button class="tw-fight" data-ct="rejoin" type="button">REJOIN THE FIGHT ' + TW_I.play + '</button>'
+        : '<button class="tw-fight" data-ct="invite" type="button">INVITE A FRIEND ' + TW_I.play + '</button>') +
+    '</section>';
+  }
+  // the supply store, in plain sight under the boss (owner 2026-12-03: "make sure the store is well known to the user
+  // because it looks hidden"): every supply's picture with what you own, your souls, and NEW until the store is opened once
+  function _ctSupplyHtml() {
+    const st = _ctStock(), bal = Math.max(0, getSoulsBalance() | 0);
+    let seen = true; try { seen = localStorage.getItem(CT_STORE_SEEN_KEY) === '1'; } catch (_) {}
+    const pics = CT_STORE.map(([id]) => '<span class="ct-spic' + (CT_RARE[id] ? ' rare' : '') + '">' + _ctItemImg(id) +
+      (st[id] ? '<span class="n">' + st[id] + '</span>' : '') + '</span>').join('');
+    return '<button class="ct-supply" type="button" data-ct="store" data-from="tower">' +
+      '<span class="ct-suphd"><span class="t">SUPPLY STORE</span>' + (seen ? '' : '<span class="ct-new">NEW</span>') +
+        '<span class="ct-supbal">' + _CT_SOUL + bal.toLocaleString('en-US') + '</span></span>' +
+      '<span class="ct-spics">' + pics + '</span>' +
+      '<span class="ct-supgo">SHOP SUPPLIES ' + TW_I.chevR + '</span>' +
+    '</button>';
+  }
+  function _ctFloorsHtml() {
+    const best = _ctBest(), next = _ctNext();
+    let rows = '';
+    for (let f = CT_FLOORS.length; f >= 1; f--) {
+      const fl = _ctFloor(f), st = f <= best ? 'cleared' : f === next ? 'next' : 'locked';
+      const tail = st === 'cleared' ? TW_I.re : st === 'next' ? '<span class="tw-fnext">NEXT</span>' : '<span class="tw-flock">' + TW_I.lock + '</span>';
+      const inner = '<span class="fn' + (fl.boss ? ' ms' : '') + '">' + f + '</span><span class="name">' + esc(fl.name) + '</span><span class="ct-fw">' + esc(fl.word) + '</span>' + tail;
+      rows += st === 'locked'
+        ? '<div class="tw-floor ct-floor locked" data-f="' + f + '" aria-disabled="true">' + inner + '</div>'
+        : '<button class="tw-floor ct-floor ' + st + (f === _ct.sel ? ' sel' : '') + '" data-ct="floor" data-f="' + f + '" type="button">' + inner + '</button>';
+    }
+    return '<div class="tw-bands"><div class="tw-band cur open ct-fband">' +
+      '<div class="tw-bhead ct-fhead"><span class="bt"><span class="bn">Gates</span><span class="bm">' + best + ' OF ' + CT_FLOORS.length + '</span></span></div>' +
+      '<div class="tw-wrap"><div><div class="tw-floors">' + rows + '</div></div></div></div></div>';
+  }
+  function _ctHeroRepaint() {
+    const h = document.getElementById('ct-hero'); if (!h) return;
+    h.outerHTML = _ctHeroHtml();
+    const n = document.getElementById('ct-hero'); if (n) { n.style.transition = 'none'; }
+    document.querySelectorAll('#arena-body .ct-floor').forEach((el) => el.classList.toggle('sel', +el.getAttribute('data-f') === _ct.sel));
+    try { _audCue('ui_tap'); } catch (_) {}
+  }
+  function _ctRenderTower(soft) {
+    if (!soft) _ctTeardown();
+    _arView = 'ct-tower';
+    _arBodyMode(true);
+    try { _audWantMusic('arena_menu'); } catch (_) {}
+    _arSet(_ctShell(_ctHeroHtml() + _ctSupplyHtml() + (CT_FLOORS.length > 1 ? _ctFloorsHtml() : ''), { board: true, stats: true }));   // one gate: no list
+    _ctReady();
+    if (soft) return;
+    _ctRefreshMe();
+    _ctPollInvites(true);
+    if (!_ct.invT) _ct.invT = setInterval(() => { if (_arView === 'ct-tower') _ctPollInvites(true); }, 20000);
+  }
+  async function _ctRefreshMe() {
+    let r = null; try { r = await CoopNet.me(); } catch (_) {}
+    if (!r || !r.ok) return;
+    const best = Number(r.bestFloor != null ? r.bestFloor : r.best_floor);
+    _ctMeSave({ bestFloor: Number.isFinite(best) ? best : 0, clears: r.clears | 0, bonds: Array.isArray(r.bonds) ? r.bonds : [],
+      floors: Array.isArray(r.floors) ? r.floors : [], active: (r.active && r.active.code) ? r.active : null, at: Date.now(),
+      ready: Array.isArray(r.ready) ? r.ready.map(String) : null });   // the friends whose app has Co-op Gates
+    if (_arView === 'ct-tower') _ctRenderTower(true);
+  }
+
+  // ── the friend picker ──
+  function _ctFriendList() {
+    const fs = (typeof _friendsCache === 'object' && _friendsCache && Array.isArray(_friendsCache.friends)) ? _friendsCache.friends : [];
+    return fs.filter((f) => f && f.user_id && f.alias && (!f.status || f.status === 'accepted'));
+  }
+  function _ctOnline(f) {
+    if (f.online === true) return true;
+    const t = Date.parse(f.rankUpdatedAt || '');
+    return Number.isFinite(t) && Date.now() - t < 10 * 60000;
+  }
+  // a friend whose app has no Co-op Gates yet (the server's list, fresh; or a NEEDS_UPDATE this session) cannot be invited
+  function _ctNeedsUpdate(f) {
+    const id = String(f.user_id);
+    if (_ct.needsUpdate[id]) return true;
+    const m = _ctMe();
+    return Array.isArray(m.ready) && Date.now() - (Number(m.at) || 0) < 10 * 60000 && m.ready.indexOf(id) === -1;
+  }
+  function _ctPickPaint(friends, err) {
+    const fl = _ctFloor(_ct.sel || _ctNext());
+    let body;
+    if (friends === null) body = (typeof _skelHtml === 'function') ? _skelHtml('rows', 4) : '';
+    else if (!friends.length) body = '<div class="ct-note">No friends yet.</div>';
+    else body = friends.map((f) => [f, _ctNeedsUpdate(f)]).sort((a, b) => a[1] - b[1]).map(([f, old]) => {
+      const al = String(f.alias), tier = (typeof f.rankTier === 'string' && f.rankTier) ? f.rankTier : '';
+      return '<button class="ct-fr' + (old ? ' off' : '') + '" type="button"' + (old ? ' disabled' : ' data-ct="friend"') + ' data-uid="' + esc(f.user_id) + '" data-alias="' + esc(al) + '">' +
+        '<span class="ct-av">' + esc((_ctAlias(al)[0] || '?').toUpperCase()) + (_ctOnline(f) && !old ? '<i class="ct-on" aria-label="Online"></i>' : '') + '</span>' +
+        '<span class="nm">' + esc(_ctAlias(al)) + '</span>' +
+        (old ? '<span class="ct-upd">Needs the update</span>' : (tier ? '<span class="ct-rk">' + esc(tier) + '</span>' : '') + '<span class="go">' + TW_I.chevR + '</span>') + '</button>';
+    }).join('');
+    _arSet(_ctShell(
+      '<section class="ct-sec ct-pick">' +
+        '<div class="tw-hl"><span class="hf">GATE ' + fl.f + '</span> · INVITE A FRIEND</div>' +
+        (err ? '<div class="ct-err">' + esc(err) + '</div>' : '') +
+        '<div class="ct-list">' + body + '</div>' +
+      '</section>' +
+      '<button class="ar-ghost" data-ct="repack" type="button">‹ Back</button>'));
+    _ctReady();
+  }
+  async function _ctRenderPick(err) {
+    _ctClear();
+    _arView = 'ct-pick';
+    _arBodyMode(true);
+    const cached = _ctFriendList();
+    _ctPickPaint(cached.length || err ? cached : null, err);
+    if (err) return;
+    const friends = (async () => {
+      try {
+        if (window.Auth && Auth.fetchFriends) {
+          const r = await Auth.fetchFriends();
+          if (r && r.ok && Array.isArray(r.friends)) _friendsCache = r;
+        }
+      } catch (_) {}
+    })();
+    await Promise.all([friends, _ctRefreshMe()]);   // and who has Co-op Gates
+    if (_arView !== 'ct-pick') return;
+    _ctPickPaint(_ctFriendList());
+  }
+  function _ctErrText(r) {
+    const c = (r && (r.code || r.error)) || '';
+    const M = {
+      NOT_FRIENDS: 'You can only enter with a friend.', BLOCKED: 'That hunter is not available.', FLOOR_LOCKED: 'One of you has not reached this gate yet.',
+      BUSY: 'That hunter is already in a fight.', NEEDS_UPDATE: 'They need the latest update first.', ALREADY_IN_ROOM: 'You are already in a fight.', RATE_LIMITED: 'Slow down a moment, then try again.',
+      NOT_SIGNED_IN: 'Sign in to fight with a friend.', NO_ROOM: 'That invite has ended.', ROOM_FULL: 'That fight is already full.', EXPIRED: 'That invite has ended.',
+    };
+    return M[c] || 'Could not reach the gate. Check your connection and try again.';
+  }
+  async function _ctInvite(uid, alias) {
+    if (!uid || _ct.busy) return;
+    const floor = _ct.sel || _ctNext();
+    _ctTeardown();
+    _ct.busy = true;
+    _ct.friend = { user_id: uid, alias: alias || '' };
+    _ct.lobbyFloor = floor; _ct.sel = floor;
+    CoopNet.onMessage(_ctOnMessage);
+    _ctRenderLobby('sending');
+    let r = null; try { r = await CoopNet.invite(uid, floor, _ctCombatant()); } catch (_) {}
+    _ct.busy = false;
+    if (_arView !== 'ct-lobby') { if (r && r.ok) { try { CoopNet.leave(); CoopNet.close(); } catch (_) {} } return; }   // left while it was sending
+    if (r && r.code === 'NEEDS_UPDATE') { _ct.needsUpdate[String(uid)] = 1; _ctRenderPick(_ctAlias(alias || 'They') + ' needs the latest update first.'); return; }
+    if (!r || !r.ok || !r.code) { _ctRenderPick(_ctErrText(r)); return; }
+    _ct.code = String(r.code);
+    _ctRenderLobby('waiting');
+    if (r.view || r.state) _ctOnState(r.view || r.state);
+  }
+
+  // ── the lobby ──
+  function _ctRenderLobby(mode) {
+    _ctClear();
+    _arView = 'ct-lobby';
+    _arBodyMode(true);
+    const fl = _ctFloor(_ct.lobbyFloor || _ct.sel || 1);
+    const who = _ctAlias((_ct.friend && _ct.friend.alias) || 'your friend');
+    const mine = (function () { try { return String(playerName || 'H'); } catch (_) { return 'H'; } })();
+    const line = mode === 'joining' ? 'Joining ' + who + '…' : mode === 'sending' ? 'Inviting ' + who + '…' : 'Waiting for ' + who + '…';
+    _arSet(_ctShell(
+      '<section class="tw-hero ct-lobby' + (fl.boss ? ' boss' : '') + '">' +
+        '<div class="tw-hl"><span class="hf">GATE ' + fl.f + '</span> · LOBBY</div>' +
+        '<div class="tw-art">' + _ctImg(fl.art[0], 'big') + '</div>' +
+        '<h2 class="tw-fname">' + esc(fl.name) + '</h2>' +
+        '<div class="ct-pairrow"><span class="ct-av">' + esc((mine[0] || 'H').toUpperCase()) + '</span><span class="x">+</span>' +
+          '<span class="ct-av wait">' + esc((who[0] || '?').toUpperCase()) + '</span></div>' +
+        '<p class="ct-wait" id="ct-wait">' + esc(line) + '</p>' +
+        '<button class="tw-fight locked ct-cancel" data-ct="cancel" type="button">CANCEL</button>' +
+      '</section>'));
+    _ctReady();
+  }
+  function _ctCancel() { try { CoopNet.leave(); } catch (_) {} _ctRenderTower(); }
+  function _ctRoomGone(ph) {
+    if (ph === 'declined') {   // the friend said Not now: back to your friends, to ask someone else
+      const who = _ctAlias((_ct.friend && _ct.friend.alias) || '') || 'Your friend';
+      _ctTeardown();
+      _ctRenderPick();
+      try { showHabitToast(who + ' said not now.'); } catch (_) {}
+      return;
+    }
+    _ctRenderTower();
+    try { showHabitToast(ph === 'abandoned' ? 'The fight was abandoned.' : 'The invite has ended.'); } catch (_) {}
+  }
+  function _ctRejoin() {
+    const a = _ctMe().active; if (!a || !a.code) return;
+    _ctTeardown();
+    _ct.friend = { alias: a.partner || a.partnerAlias || '' };
+    _ct.lobbyFloor = a.floor | 0;
+    CoopNet.onMessage(_ctOnMessage);
+    _ctRenderLobby('joining');
+    CoopNet.attach(String(a.code));
+  }
+  async function _ctJoin(inv) {
+    const code = String(inv.code || '');
+    const from = _ctInvFrom(inv);
+    if (/^MOCK/.test(code)) { _ctMockRoom({ ally: from }); return; }   // the QA card's own room
+    _ctOpen(true);
+    _ctTeardown();
+    _ct.friend = { alias: from };
+    _ct.lobbyFloor = inv.floor | 0;
+    CoopNet.onMessage(_ctOnMessage);
+    _ctRenderLobby('joining');
+    let r = null; try { r = await CoopNet.join(code, _ctCombatant()); } catch (_) {}
+    if (_arView !== 'ct-lobby') return;
+    if (!r || !r.ok) { _ctRenderTower(); try { showHabitToast(_ctErrText(r)); } catch (_) {} return; }
+    _ct.code = String(r.code || code);
+    if (r.view || r.state) _ctOnState(r.view || r.state);
+  }
+
+  // ── the invite card (app open + the Co-op Tower screen) ──
+  function _ctInvFrom(inv) { return _ctAlias(inv.fromAlias || (inv.from && typeof inv.from === 'object' ? inv.from.alias : inv.from) || 'A friend'); }
+  function _ctShowInvite(inv, force) {
+    if (!inv || !inv.code || document.getElementById('ct-inv')) return;
+    if (!force) {
+      if (_ct.shown[String(inv.code)] || _ctInRoom()) return;
+      try { if (_arView === 'battle' && !document.getElementById('arena-overlay').classList.contains('hidden')) return; } catch (_) {}   // mid-Ascent fight
+      if (document.querySelector('.notice-card-wrap')) return;
+      try { if (typeof needsOnboarding !== 'undefined' && needsOnboarding) return; } catch (_) {}
+    }
+    _ct.shown[String(inv.code)] = 1;
+    const fl = _ctFloor(inv.floor), from = _ctInvFrom(inv);
+    const wrap = document.createElement('div');
+    wrap.id = 'ct-inv';
+    wrap.className = 'notice-card-wrap ct-inv-wrap';
+    wrap.setAttribute('role', 'dialog');
+    wrap.setAttribute('aria-label', from + ' invites you to Gate ' + fl.f);
+    wrap.innerHTML = '<div class="notice-card ct-inv">' +
+      '<div class="ct-inv-art">' + _ctImg(fl.art[0]) + '</div>' +
+      '<div class="notice-card-title">' + esc(from) + ' invites you</div>' +
+      '<div class="ct-inv-sub">GATE ' + fl.f + ' · ' + esc(fl.name.toUpperCase()) + '</div>' +
+      '<div class="ct-inv-acts"><button type="button" class="ct-inv-join" data-ctinv="join">JOIN</button>' +
+        '<button type="button" class="ct-inv-later" data-ctinv="later">Not now</button></div></div>';
+    document.body.appendChild(wrap);
+    requestAnimationFrame(() => requestAnimationFrame(() => wrap.classList.add('notice-card-wrap--visible')));
+    const shownAt = Date.now();
+    const close = () => { wrap.classList.remove('notice-card-wrap--visible'); setTimeout(() => { try { wrap.remove(); } catch (_) {} }, 260); };
+    wrap.addEventListener('click', (e) => {
+      const b = e.target && e.target.closest ? e.target.closest('[data-ctinv]') : null;
+      if (!b || Date.now() - shownAt < 350) return;
+      close();
+      if (b.getAttribute('data-ctinv') !== 'join') {   // Not now: the host is told at once, not after 15 minutes
+        if (!/^MOCK/.test(String(inv.code || ''))) { try { CoopNet.decline(inv.code); } catch (_) {} }
+        return;
+      }
+      if (/^MOCK/.test(String(inv.code || ''))) { _ctJoin(inv); return; }
+      _ctOpen(true); _ct.pack = null; _ctRenderPack('guest', inv);
+    });
+    try { _hapticTick('LIGHT'); } catch (_) {}
+  }
+  async function _ctPollInvites(force) {
+    if (!_ctOn()) return;
+    if (!force && Date.now() - _ct.invAt < 60000) return;
+    _ct.invAt = Date.now();
+    let r = null; try { r = await CoopNet.invites(); } catch (_) {}
+    const list = (r && r.ok && Array.isArray(r.invites)) ? r.invites : [];
+    const inv = list.find((i) => i && i.code && !_ct.shown[String(i.code)]);
+    if (inv) _ctShowInvite(inv);
+  }
+  // A Co-op Gates invite notification. Tapped: that invite's card, over whatever screen opens. Arriving while the app is
+  // open (iOS shows no banner then): the card now, unless a fight or another card is on screen (the next check shows it).
+  async function _ctOnInvitePush(data, tapped) {
+    if (!_ctOn() || _ctInRoom()) return;
+    const code = String((data && data.code) || '').toUpperCase();
+    _ct.invAt = Date.now();
+    let r = null; try { r = await CoopNet.invites(); } catch (_) {}
+    const list = (r && r.ok && Array.isArray(r.invites)) ? r.invites : [];
+    const inv = list.find((i) => i && String(i.code) === code) || list.find((i) => i && i.code && !_ct.shown[String(i.code)]);
+    if (inv) { _ctShowInvite(inv, !!tapped); return; }
+    if (tapped && r && r.ok) { try { showHabitToast('That invite has ended.'); } catch (_) {} }
+  }
+
+  // ── the board ──
+  function _ctBoardPaint(rows, err) {
+    let body;
+    if (rows === null) body = (typeof _skelHtml === 'function') ? _skelHtml('rows', 5) : '';
+    else if (!rows.length) body = '<div class="ct-note">' + (err ? 'Could not load the board.' : 'No pairs yet.') + '</div>';
+    else body = '<div class="ct-bhd"><span></span><span class="tw-lbl">PAIR</span><span class="tw-lbl">GATE</span><span class="tw-lbl">ROUNDS</span></div>' +
+      rows.slice(0, 50).map((p, i) => {
+        const names = Array.isArray(p.aliases) ? p.aliases : Array.isArray(p.names) ? p.names
+          : [p.a && typeof p.a === 'object' ? p.a.alias : p.a, p.b && typeof p.b === 'object' ? p.b.alias : p.b];
+        const floor = Number(p.bestFloor != null ? p.bestFloor : p.best_floor != null ? p.best_floor : p.floor) || 0;
+        const rd = Number(p.rounds != null ? p.rounds : p.fewestRounds != null ? p.fewestRounds : p.fewest_rounds) || 0;
+        return '<div class="ct-brow' + (p.me || p.isMe ? ' me' : '') + '"><span class="rk">' + ((p.rank | 0) || i + 1) + '</span>' +
+          '<span class="pr">' + esc(names.filter(Boolean).map(_ctAlias).join(' & ')) + '</span>' +
+          '<span class="fl">' + floor + '</span><span class="rd">' + (rd ? rd : '—') + '</span></div>';
+      }).join('');
+    _arSet(_ctShell('<section class="ct-sec ct-board"><div class="tw-hl"><span class="hf">BOARD</span> · BEST GATE, FEWEST ROUNDS</div>' + body + '</section>' +
+      '<button class="ar-ghost" data-ct="tower" type="button">‹ Back</button>'));
+    _ctReady();
+  }
+  async function _ctRenderBoard(rows) {
+    _ctClear();
+    _arView = 'ct-board';
+    _arBodyMode(true);
+    if (Array.isArray(rows)) { _ctBoardPaint(rows); return; }
+    _ctBoardPaint(null);
+    let r = null; try { r = await CoopNet.board(); } catch (_) {}
+    if (_arView !== 'ct-board') return;
+    const list = r && r.ok ? (r.pairs || r.rows || r.board || []) : [];
+    _ctBoardPaint(Array.isArray(list) ? list : [], !(r && r.ok));
+  }
+
+  // ── the battle ──
+  function _ctYou() { return (_ct.view && (_ct.view.you | 0) === 1) ? 1 : 0; }
+  function _ctHunters(v) {
+    const hs = (v && Array.isArray(v.hunters)) ? v.hunters : [];
+    return [0, 1].map((i) => hs.find((x) => x && x.seat != null && (x.seat | 0) === i) || hs[i] || {});
+  }
+  function _ctHName(seat) {
+    if (seat === _ctYou()) return 'You';
+    const h = _ctHunters(_ct.view)[seat] || {};
+    return _ctAlias(h.name || h.alias || (_ct.friend && _ct.friend.alias) || 'Ally');
+  }
+  function _ctMyName() {
+    const h = _ctHunters(_ct.view)[_ctYou()] || {};
+    let n = h.name || h.alias || ''; if (!n) { try { n = playerName; } catch (_) {} }
+    return _ctAlias(String(n || 'Hunter'));
+  }
+  function _ctFoes(v) { return (v && Array.isArray(v.foes)) ? v.foes.filter((f) => f && f.id != null) : []; }
+  function _ctFKey(id) { return String(id).replace(/[^A-Za-z0-9_-]/g, '_'); }
+  function _ctFoeName(fo) {
+    if (fo && fo.name) return String(fo.name);
+    return fo && fo.kind === 'spawn' ? 'Spawn' : _ctFloor(_ct.view && _ct.view.floor).name;
+  }
+  function _ctDown(x) { return !x || x.alive === false || !!x.dead || (x.hp != null && x.hp <= 0); }
+  function _ctLiveFoes() { return _ctFoes(_ct.view).filter((f) => !_ctDown(f)); }
+  // a monster's picture: the server's art (a bare name or its assets/arena path, nothing else), else the floor's; a Spawn
+  // always wears the floor's spawn art so it never reads as a second boss
+  function _ctFoeArt(fo, idx, v) {
+    const fl = _ctFloor(v && v.floor);
+    if (fo && fo.kind === 'spawn') return fl.spawn || 'foe_trickster';
+    const m = String((fo && fo.art) || '').match(/^(?:assets\/arena\/)?((?:boss|foe)_[a-z0-9]+)(?:\.webp)?$/);
+    if (m) return m[1];
+    return fl.art[Math.min(fl.art.length - 1, Math.max(0, idx))] || fl.art[0];
+  }
+  // An event names its actor and its target: a hunter by seat (0 / 1, or 'h0' / 'h1'), a monster by its id in view.foes,
+  // 'both' for the two hunters. Refs here: 'h0', 'h1', 'f:<id>', 'both'.
+  function _ctRef(x) {
+    if (x === 'both') return 'both';
+    if (typeof x === 'number') return 'h' + (x === 1 ? 1 : 0);
+    const s = String(x == null ? '' : x);
+    if (_ctFoes(_ct.view).some((f) => String(f.id) === s)) return 'f:' + s;
+    if (/^h?[01]$/.test(s)) return 'h' + s.slice(-1);
+    return 'f:' + s;
+  }
+  function _ctRefName(r) {
+    if (r === 'both') return 'Both of you';
+    if (r.charAt(0) === 'h') return _ctHName(+r.charAt(1));
+    const id = r.slice(2);
+    return _ctFoeName(_ctFoes(_ct.view).find((f) => String(f.id) === id) || { id: id });
+  }
+  function _ctRefEl(r) {
+    if (r.charAt(0) === 'h') return document.getElementById('ct-hp-' + r);
+    return document.getElementById('ct-foe-' + _ctFKey(r.slice(2)));
+  }
+  // statuses as chips: the engine's { stun, guard, mods: [{ k, kind, mag, dur }] }, a list of { k, n } / names, or a plain map
+  function _ctStatusList(st) {
+    const a = [];
+    if (Array.isArray(st)) st.forEach((s) => { if (s) a.push(typeof s === 'string' ? { k: s } : s); });
+    else if (st && typeof st === 'object') {
+      if (st.stun > 0) a.push({ k: 'stun', n: st.stun });
+      if (st.guard > 0) a.push({ k: 'guard', n: st.guard });
+      (Array.isArray(st.mods) ? st.mods : []).forEach((m) => { if (m && (m.kind || m.k)) a.push({ k: m.kind || m.k, n: m.dur }); });
+      Object.keys(st).forEach((k) => { if (k !== 'stun' && k !== 'guard' && k !== 'mods' && st[k] && typeof st[k] !== 'object') a.push({ k: k, n: typeof st[k] === 'number' ? st[k] : null }); });
+    }
+    return a;
+  }
+  function _ctChips(list) {
+    const a = _ctStatusList(list);
+    return a.slice(0, 3).map((s) => {
+      const k = String(s.k || s.id || s.t || '').toLowerCase(), d = CT_ST[k] || [k.toUpperCase().slice(0, 8), 'down'];
+      const n = s.n != null ? s.n : s.turns;
+      return '<span class="ar-st ' + d[1] + '">' + esc(d[0]) + (n > 0 && n < 100 ? ' ' + (n | 0) : '') + '</span>';
+    }).join('');
+  }
+  function _ctBar(el, hp, max, quick) {
+    if (!el) return;
+    const fr = max > 0 ? Math.max(0, Math.min(1, hp / max)) : 0, tx = 'scaleX(' + fr.toFixed(4) + ')';
+    const f = el.querySelector('.f'), g = el.querySelector('.g');
+    if (f) { f.style.transform = tx; f.className = 'f ' + (fr > 0.5 ? 'ok' : fr > 0.25 ? 'warn' : 'crit'); }
+    if (g) { if (quick) g.style.transform = tx; else _ctAfter(420, () => { g.style.transform = tx; }); }
+  }
+  function _ctSetHP(ref, hp, max, quick) {
+    const cur = _ct.hp[ref] || { hp: 0, max: 0 };
+    const m = (max != null && Number(max) > 0) ? Number(max) : cur.max, h = Math.max(0, Math.round(Number(hp) || 0));
+    _ct.hp[ref] = { hp: h, max: m };
+    const plate = ref.charAt(0) === 'h' ? document.getElementById('ct-hp-' + ref) : document.getElementById('ct-fp-' + _ctFKey(ref.slice(2)));
+    if (!plate) return;
+    _ctBar(plate.querySelector('.ct-bar'), h, m, quick);
+    const num = plate.querySelector('.num'); if (num) num.textContent = h.toLocaleString('en-US') + ' / ' + m.toLocaleString('en-US');
+    plate.classList.toggle('ko', h <= 0);
+  }
+  function _ctHPlateHtml(h, seat, me) {
+    const nm = me ? _ctMyName() : _ctAlias((h && (h.name || h.alias)) || (_ct.friend && _ct.friend.alias) || 'Ally');
+    return '<div class="ct-hpl ' + (me ? 'me' : 'ally') + '" id="ct-hp-h' + seat + '">' +
+      '<div class="ct-hpn"><span class="who">' + (me ? 'YOU' : 'ALLY') + '</span><span class="nm">' + esc(nm) + '</span><span class="ct-tg">TARGET</span></div>' +
+      '<div class="ct-bar"><i class="g"></i><i class="f ok"></i></div>' +
+      '<div class="ct-hpm"><span class="num"></span><span class="chips"></span></div></div>';
+  }
+  function _ctBattleHtml(v) {
+    const fl = _ctFloor(v.floor), you = _ctYou(), hs = _ctHunters(v);
+    let motes = ''; for (let i = 0; i < 6; i++) motes += '<i></i>';
+    let segs = ''; for (let i = 0; i < 5; i++) segs += '<span class="ct-sg"><i></i></span>';
+    return '<div class="pkb pkb2 ct-bt' + (fl.boss ? ' ct-boss' : '') + '">' +
+      '<div class="pkb-stage ct-stage" id="ct-stage">' +
+        '<div class="pkb-bgwrap" aria-hidden="true"></div>' +
+        '<div class="pkb-motes' + (fl.boss ? ' embers' : '') + '" aria-hidden="true">' + motes + '</div>' +
+        '<div class="ct-foes" id="ct-foes"></div>' +
+        '<div class="pkb2-scrim" aria-hidden="true"></div>' +
+        '<div class="ct-fplates" id="ct-fplates"></div>' +
+        '<div class="ct-intents" id="ct-intents"></div>' +
+        '<div class="pkb-fx" id="ct-sfx"></div>' +
+      '</div>' +
+      '<div class="pkb2-chrome"><span class="ct-rd" id="ct-rd"></span></div>' +
+      '<div class="pkb2-band ct-band">' +
+        '<div class="ct-hplates">' + _ctHPlateHtml(hs[you], you, true) + _ctHPlateHtml(hs[1 - you], 1 - you, false) + '</div>' +
+        '<div class="ct-link" id="ct-link" role="meter" aria-label="Link" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">' +
+          '<span class="ct-ll">LINK</span><span class="ct-segs">' + segs + '</span><span class="ct-lv" id="ct-lv">0</span></div>' +
+      '</div>' +
+      '<div class="ct-row2"><span class="ct-partner" id="ct-partner"></span><span class="ct-timer" id="ct-timer"></span></div>' +
+      '<div class="pkb-text ct-text"><span id="ct-line"></span></div>' +
+      '<div class="pkb-moves ct-moves" id="ct-moves"></div>' +
+      '<div class="ct-fx" id="ct-fx" aria-hidden="true"></div>' +
+    '</div>';
+  }
+  function _ctMountBg(floor) {
+    const wrap = document.querySelector('#ct-stage .pkb-bgwrap'); if (!wrap) return;
+    const img = document.createElement('img');
+    img.className = 'pkb-bg'; img.alt = ''; img.decoding = 'async';
+    img.onload = () => requestAnimationFrame(() => img.classList.add('on'));
+    img.onerror = () => { try { img.remove(); } catch (_) {} };
+    img.src = 'assets/backgrounds/bg_' + (_ctFloor(floor).bg || 'e') + '.webp';
+    wrap.appendChild(img);
+  }
+  function _ctFoesPaint(v, quick) {
+    const foes = _ctFoes(v);
+    const key = foes.map((f) => String(f.id) + ':' + (f.kind || '')).join('|');
+    if (key !== _ct.foeKey) {
+      _ct.foeKey = key;
+      const mains = foes.filter((f) => f.kind !== 'spawn'), sps = foes.filter((f) => f.kind === 'spawn');
+      const fb = document.getElementById('ct-foes'), fp = document.getElementById('ct-fplates');
+      if (fb) {
+        fb.className = 'ct-foes n' + mains.length + (sps.length ? ' has-sp' : '');
+        fb.innerHTML = sps.map((fo) => '<div class="ct-foe sp" id="ct-foe-' + _ctFKey(fo.id) + '"><div class="ct-spr">' + _ctImg(_ctFoeArt(fo, 0, v)) + '</div></div>').join('') +
+          mains.map((fo, i) => '<div class="ct-foe" id="ct-foe-' + _ctFKey(fo.id) + '"><div class="ct-spr">' + _ctImg(_ctFoeArt(fo, i, v)) + '</div></div>').join('');
+      }
+      if (fp) fp.innerHTML = mains.concat(sps).map((fo) => '<div class="ct-fpl' + (fo.kind === 'spawn' ? ' sp' : '') + '" id="ct-fp-' + _ctFKey(fo.id) + '">' +
+        '<div class="ct-fpn"><span class="nm">' + esc(_ctFoeName(fo)) + '</span>' + (fo.kind !== 'spawn' && (fo.forms | 0) > 1 ? '<span class="ct-pips" aria-label="Phase">' + '<i></i>'.repeat(fo.forms | 0) + '</span>' : '') + '</div>' +
+        '<div class="ct-bar foe"><i class="g"></i><i class="f ok"></i></div>' +
+        '<div class="ct-fpm"><span class="chips"></span><span class="num"></span></div></div>').join('');
+    }
+    foes.forEach((fo) => {
+      _ctSetHP('f:' + fo.id, fo.hp != null ? fo.hp : (fo.max || 0), fo.max != null ? fo.max : fo.hp, quick);
+      const pl = document.getElementById('ct-fp-' + _ctFKey(fo.id));
+      if (pl) {
+        const st = _ctStatusList(fo.status), ar = fo.armor;
+        if (ar === true || (ar && ar.up)) st.unshift({ k: 'armor' });
+        else if (ar && ar.brokenFor > 0) st.unshift({ k: 'broken', n: ar.brokenFor });
+        if (fo.enrage || fo.enraged) st.push({ k: 'enrage', n: typeof fo.enrage === 'number' ? fo.enrage : null });
+        if (fo.staggered) st.unshift({ k: 'staggered' });
+        const c = pl.querySelector('.chips'); if (c) c.innerHTML = _ctChips(st);
+        pl.querySelectorAll('.ct-pips i').forEach((p, k) => { p.classList.toggle('on', k < Math.max(1, fo.form | 0)); p.style.display = k < ((fo.forms | 0) || 3) ? '' : 'none'; });
+      }
+      const sp = document.getElementById('ct-foe-' + _ctFKey(fo.id));
+      if (sp) sp.classList.toggle('ko', _ctDown(fo));
+    });
+  }
+  function _ctHuntersPaint(v, quick) {
+    _ctHunters(v).forEach((h, s) => {
+      _ctSetHP('h' + s, h.hp != null ? h.hp : 0, h.max, quick);
+      const pl = document.getElementById('ct-hp-h' + s); if (!pl) return;
+      const st = _ctStatusList(h.status || h.statuses);
+      if (h.doom) st.unshift({ k: 'doom', n: h.doom.inRounds != null ? h.doom.inRounds : h.doom.lands });   // the engine's doom mark on a hunter
+      if (h.alone) st.unshift({ k: 'alone' });                     // the last one standing: the boss hits harder
+      if (h.hold > 0) st.unshift({ k: 'hold', n: h.hold });        // Hold: the boss's blows come to this hunter
+      if (h.out) st.unshift({ k: 'out' });
+      else if (h.down > 0) st.unshift({ k: 'down', n: h.down });   // down: rounds left to be lifted
+      const c = pl.querySelector('.chips'); if (c) c.innerHTML = _ctChips(st);
+      pl.classList.toggle('down', h.down > 0 && !h.out);
+      pl.classList.toggle('out', !!h.out);
+      pl.classList.toggle('away', h.connected === false);
+      pl.classList.toggle('ko', _ctDown(h));
+    });
+  }
+  function _ctLinkPaint(n, pop) {
+    n = Math.max(0, Math.min(100, Math.round(Number(n) || 0)));
+    _ct.link = n;
+    const el = document.getElementById('ct-link'); if (!el) return;
+    el.setAttribute('aria-valuenow', String(n));
+    el.querySelectorAll('.ct-sg i').forEach((i, k) => { i.style.width = (Math.max(0, Math.min(1, (n - k * 20) / 20)) * 100).toFixed(1) + '%'; });
+    const lv = document.getElementById('ct-lv'); if (lv) lv.textContent = n >= 100 ? 'FULL' : String(n);
+    el.classList.toggle('full', n >= 100);
+    if (pop) { el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); }
+  }
+  function _ctTgtSeat(t) {
+    if (t === 'both') return 'both';
+    if (t === 0 || t === '0' || t === 'h0') return 0;
+    if (t === 1 || t === '1' || t === 'h1') return 1;
+    return null;
+  }
+  function _ctIntentPaint(list) {
+    const v = _ct.view, box = document.getElementById('ct-intents'); if (!box || !v) return;
+    const foes = _ctFoes(v), mains = foes.filter((f) => f.kind !== 'spawn'), hasSp = foes.some((f) => f.kind === 'spawn');
+    if (!Array.isArray(list)) list = Array.isArray(v.intent) ? v.intent : (v.intent ? [v.intent] : []);
+    _ct.intent = list;
+    let h = '';
+    list.forEach((it) => {
+      if (!it) return;
+      const fid = it.foeId != null ? it.foeId : (typeof it.foe === 'string' ? it.foe : (it.t === 'intent' ? it.who : null));
+      let fo = fid != null ? foes.find((f) => String(f.id) === String(fid)) : (typeof it.foe === 'number' ? (mains[it.foe] || foes[it.foe]) : null);
+      if (!fo) fo = mains[0];
+      if (!fo || _ctDown(fo)) return;
+      const n = Math.max(1, mains.length), mi = Math.max(0, mains.indexOf(fo)), lo = hasSp ? 30 : 0;
+      const left = fo.kind === 'spawn' ? 15 : lo + (mi + 0.5) * ((100 - lo) / n);
+      const word = it.stunned ? 'STAGGERED' : String(it.badge || 'STRIKE').toUpperCase(), b = CT_BADGE[word] || CT_BADGE.STRIKE;
+      const seat = _ctTgtSeat(it.target);
+      const tg = it.stunned || seat === null ? '' : seat === 'both' ? 'BOTH' : seat === _ctYou() ? 'YOU' : _ctHName(seat).toUpperCase();
+      h += '<div class="pkb2-intent ct-intent ' + b[0] + ' pop" style="left:' + left.toFixed(1) + '%" data-x="' + left.toFixed(1) + '" role="img" aria-label="' + esc(word + (it.name ? ' ' + it.name : '') + (tg ? ' on ' + tg : '')) + '">' +
+        _pkb2Svg(b[1]) + '<span>' + esc(word) + '</span>' + (tg ? '<b class="ct-it">→ ' + esc(tg) + '</b>' : '') + '</div>';
+    });
+    box.className = 'ct-intents n' + mains.length;
+    box.innerHTML = h;
+    _ctIntentPlace();
+    _ctPose(list);
+    [0, 1].forEach((s) => {
+      const p = document.getElementById('ct-hp-h' + s);
+      if (p) p.classList.toggle('tgt', list.some((it) => it && !it.stunned && (_ctTgtSeat(it.target) === s || _ctTgtSeat(it.target) === 'both')));
+    });
+  }
+  // A boss with stances (CT_FLOORS poses: move id -> picture) shows the one for the move it is about to make, so its
+  // pose is the tell; staggered or between moves it shows its own picture
+  function _ctPose(list) {
+    const v = _ct.view, fl = _ctFloor(v && v.floor), poses = fl && fl.poses; if (!poses) return;
+    if (_ct.posesFor !== fl.f) { _ct.posesFor = fl.f; Object.keys(poses).forEach((k) => { const i = new Image(); i.src = 'assets/arena/' + poses[k] + '.webp'; }); }
+    _ctFoes(v).filter((f) => f.kind !== 'spawn').forEach((fo, i) => {
+      if (_ctDown(fo)) return;
+      const it = (list || []).find((x) => x && String(x.foeId != null ? x.foeId : (x.t === 'intent' ? x.who : fo.id)) === String(fo.id));
+      const want = 'assets/arena/' + ((it && !it.stunned && poses[it.moveId]) || _ctFoeArt(fo, i, v)) + '.webp';
+      const img = document.querySelector('#ct-foe-' + _ctFKey(fo.id) + ' .ct-spr img');
+      if (!img || img.getAttribute('src') === want) return;
+      img.setAttribute('src', want);
+      img.classList.remove('ct-pose'); void img.offsetWidth; img.classList.add('ct-pose');
+    });
+  }
+  // a badge stays whole on the stage: its centre is held in from either edge by half its width
+  function _ctIntentPlace() {
+    const box = document.getElementById('ct-intents'), W = box ? box.clientWidth : 0;
+    if (!W) return;
+    box.querySelectorAll('.ct-intent').forEach((el) => {
+      const bw = el.offsetWidth || 120, x = W * (parseFloat(el.getAttribute('data-x')) || 50) / 100;
+      el.style.left = Math.round(Math.max(bw / 2 + 6, Math.min(W - bw / 2 - 6, x))) + 'px';
+    });
+  }
+  function _ctMoveName(id, name) {
+    if (name) return String(name);
+    if (!id) return '';
+    if (id === 'cover') return 'Cover';
+    if (id === 'hold') return 'Hold';
+    if (id === 'link') return 'Link Strike';
+    if (/^item:/.test(id)) { const it = CT_ITEMS[id.slice(5)]; return it ? it[0] : 'an item'; }
+    const lib = ARENA_MOVE_LIB[id];
+    return lib ? lib.name : String(id);
+  }
+  function _ctPartnerPaint() {
+    const el = document.getElementById('ct-partner'); if (!el) return;
+    const p = _ct.partner || {};
+    const st = p.connected === false ? '<span class="away">Away · AI plays</span>'
+      : p.locked ? '<span class="lk">Locked: ' + esc((_ctMoveName(p.moveId, p.name) || 'ready') + (p.target && String(p.target) === 'h' + _ctYou() ? ' on you' : '')) + '</span>'
+      : '<span class="ch">Choosing…</span>';
+    el.innerHTML = '<b>' + esc(_ctHName(1 - _ctYou())) + '</b>' + st;
+    el.classList.toggle('locked', !!p.locked && p.connected !== false);
+  }
+  function _ctRoundPaint(v) {
+    const el = document.getElementById('ct-rd');
+    if (el) el.textContent = 'GATE ' + _ctFloor(v.floor).f + ' · ROUND ' + Math.max(1, v.round | 0);
+  }
+  function _ctTimerStart(v) {
+    _ctTimerStop();
+    const dl = Number(v && (v.deadlineMs || v.deadline)) || ((v && Number(v.msLeft) > 0) ? Date.now() + Number(v.msLeft) : 0);
+    _ct.deadline = dl;
+    const paint = () => {
+      const el = document.getElementById('ct-timer'); if (!el) return;
+      if (!_ct.deadline || _ct.playing || _ct.ended) { el.textContent = ''; return; }
+      const s = Math.max(0, Math.ceil((_ct.deadline - Date.now()) / 1000));
+      el.textContent = '0:' + String(Math.min(59, s)).padStart(2, '0');
+      el.classList.toggle('low', s <= 10);
+    };
+    paint();
+    _ct.tick = setInterval(paint, 250);
+  }
+  function _ctSay(t) { const el = document.getElementById('ct-line'); if (el) el.textContent = String(t || ''); }
+  // the read a card answers (the Ascent's tags): the monster's call on you, and Cover when it calls your ally
+  function _ctReadTag(mv, lib) {
+    const you = _ctYou(), ally = 1 - you, list = _ct.intent || [];
+    let tag = null;
+    list.forEach((it) => {
+      if (!it || tag) return;
+      const w = String(it.badge || '').toUpperCase(), seat = _ctTgtSeat(it.target), onMe = seat === you || seat === 'both';
+      if (mv.id === 'cover' || mv.kind === 'cover') { if (seat === ally && w !== 'AOE') tag = 'COVER'; return; }
+      if (!lib) return;
+      let fam = ''; try { fam = _arMoveFamily(lib); } catch (_) {}
+      if (w === 'CHARGE' && (lib.power || 0) > 0) tag = 'INTERRUPT';
+      else if (onMe && (w === 'HEAVY' || w === 'DOOM') && (fam === 'guard' || fam === 'cleanse')) tag = 'PARRY';
+      else if (onMe && w === 'HEAVY' && fam === 'dodge') tag = 'SIDESTEP';
+      else if (onMe && w === 'CURSE' && (fam === 'cleanse' || fam === 'guard')) tag = fam === 'cleanse' ? 'REFLECT' : 'WARD';
+    });
+    return tag;
+  }
+  function _ctTargetFor(mv) {
+    if (mv && (mv.kind === 'item' || /^item:/.test(String(mv.id || '')))) {   // a heal: yourself (no target) or your standing ally
+      const to = _ct.healOn;
+      return to != null && Array.isArray(mv.targets) && mv.targets.map(String).indexOf(String(to)) !== -1 ? to : undefined;
+    }
+    if (mv && !(Array.isArray(mv.targets) && mv.targets.length)) return undefined;   // a self move (a guard, Cover, Hold) is aimed at no one
+    const live = _ctLiveFoes();
+    if (live.length < 2) return undefined;
+    const ok = Array.isArray(mv && mv.targets) && mv.targets.length ? live.filter((f) => mv.targets.map(String).indexOf(String(f.id)) !== -1) : live;
+    const pool = ok.length ? ok : live;
+    return (_ct.target != null && pool.some((f) => String(f.id) === String(_ct.target))) ? _ct.target : pool[0].id;
+  }
+  function _ctRenderMoves() {
+    const box = document.getElementById('ct-moves'), v = _ct.view;
+    if (!box || !v) return;
+    if (_ct.ended || v.done) { box.innerHTML = ''; return; }
+    // v.moves = what I may pick now (the engine's coopLegalMoves: its cd is the rest a move imposes); a move resting is
+    // in my seat's cd map, shown greyed with its rounds left
+    const legal = (Array.isArray(v.moves) ? v.moves : []).filter((m) => m && m.id);
+    const meH = _ctHunters(v)[_ctYou()] || {}, rest = (meH.cd && typeof meH.cd === 'object') ? meH.cd : {};
+    const ally = _ctHName(1 - _ctYou());
+    if (meH.out || meH.down > 0 || meH.alive === false) {   // down: nothing to pick; your ally's bag decides
+      const dn = Math.max(1, meH.down | 0);
+      box.innerHTML = '<div class="ct-downnote' + (meH.out ? ' out' : '') + '"><b>' + (meH.out ? 'OUT' : 'DOWN') + '</b><span>' +
+        (meH.out ? esc(ally) + ' fights on' : dn + (dn === 1 ? ' round' : ' rounds') + ' to be lifted') + '</span></div>';
+      return;
+    }
+    const left = (id) => Math.max(0, rest[id] | 0);
+    const moves = legal.concat(Object.keys(rest).filter((id) => left(id) > 0 && id !== 'ultimate' && !legal.some((m) => m.id === id)).map((id) => ({ id: id, resting: true })));
+    const live = _ctLiveFoes(), busy = _ct.playing || _ct.locked;
+    const isCover = (m) => m.id === 'cover' || m.kind === 'cover', isLink = (m) => m.id === 'link' || m.kind === 'link', isUlt = (m) => m.id === 'ultimate' || m.kind === 'ultimate';
+    const isHold = (m) => m.id === 'hold' || m.kind === 'hold', isItem = (m) => m.kind === 'item' || /^item:/.test(m.id);
+    // the kit keeps its places all fight (a move resting does not jump to the end)
+    const kit = moves.filter((m) => !isCover(m) && !isLink(m) && !isUlt(m) && !isHold(m) && !isItem(m));
+    kit.forEach((m) => { if (_ct.kitOrder.indexOf(m.id) === -1) _ct.kitOrder.push(m.id); });
+    kit.sort((p, q) => _ct.kitOrder.indexOf(p.id) - _ct.kitOrder.indexOf(q.id));
+    const cover = moves.find(isCover), hold = moves.find(isHold), ult = moves.find(isUlt), link = _ct.link >= 100 ? moves.find(isLink) : null;
+    const items = moves.filter(isItem), bag = Array.isArray(meH.bag) ? meH.bag : [];
+    const picked = _ct.pick && /^item:/.test(_ct.pick.moveId) ? _ct.pick.moveId.slice(5) : null;
+    const allyId = 'h' + (1 - _ctYou()), healsAlly = (m) => !!m && Array.isArray(m.targets) && m.targets.map(String).indexOf(allyId) !== -1;
+    const pickMv = _ct.pick ? moves.find((m) => m.id === _ct.pick.moveId) : null;
+    const card = (mv, special) => {
+      const lib = ARENA_MOVE_LIB[mv.id] || null, it = special === 'item' ? (CT_ITEMS[mv.item] || [mv.name || 'Item', '']) : null;
+      const name = special === 'cover' ? 'Cover' : special === 'hold' ? 'Hold' : special === 'link' ? 'Link Strike'
+        : special === 'bag' ? (picked ? (CT_ITEMS[picked] || [0, 0, 'Bag'])[2] : 'Bag')
+        : it ? it[0] : (mv.name || (lib && lib.name) || String(mv.id));
+      const desc = special === 'cover' ? 'For ' + ally : special === 'hold' ? 'Draw the boss' : special === 'link' ? 'You both pick it. One strike.'
+        : special === 'ult' ? 'Your Surge is full.' : special === 'bag' ? (picked ? (_ct.pick.target ? 'For ' + ally : 'From the bag') : bag.length + (bag.length === 1 ? ' supply' : ' supplies'))
+        : it ? (mv.count > 1 ? '×' + mv.count + ' · ' : '') + it[1] : (mv.desc || (lib && lib.desc) || '');
+      let ty = special === 'cover' || special === 'hold' || special === 'bag' ? 'defense' : (special === 'link' || special === 'ult') ? 'attack'
+        : special === 'item' ? (mv.item === 'atk_tonic' ? 'attack' : 'defense')
+        : lib ? _arMoveType(lib) : (/guard|dodge|ward|cleanse|setup|heal/.test(String(mv.kind || '')) ? 'defense' : /curse/.test(String(mv.kind || '')) ? 'debuff' : 'attack');
+      const A = _AR_MOVE_ACCENT[ty] || _AR_MOVE_ACCENT.attack;
+      const cd = left(mv.id), onCd = cd > 0, sel = special === 'bag' ? !!picked : !!(_ct.pick && _ct.pick.moveId === mv.id);
+      const gl = special === 'cover' ? 'shield' : special === 'hold' ? 'eye' : special === 'link' ? 'burst' : special === 'ult' || special === 'item' ? 'magic' : special === 'bag' ? 'pouch' : (lib && lib.gl) || (ty === 'defense' ? 'shield' : 'sword');
+      const read = onCd || busy ? null : _ctReadTag(mv, lib);
+      const icon = onCd ? '<span class="cdn">' + cd + '</span>' : _arGlyph(gl, special === 'link' ? '#ffd574' : A.acc, 16);
+      const tag = onCd ? '<span class="tag cd">' + cd + (cd === 1 ? ' TURN' : ' TURNS') + '</span>' : read ? '<span class="tag brace">' + read + '</span>' : '';
+      const kind = ty === 'attack' ? 'atk' : ty === 'debuff' ? 'deb' : 'def';
+      const wide = special === 'ult' || special === 'link';   // Cover, Hold and the Bag share a row; supplies fill the grid
+      const off = onCd || mv.off;
+      const act = special === 'bag' ? ' data-ct="bag"' : ' data-ct="mv" data-mv="' + esc(mv.id) + '"';
+      return '<button type="button" class="ar-bmove ' + kind + (special ? (wide ? ' ct-wide' : '') + ' ct-m' + special : '') + (sel ? ' sel' : '') + (onCd ? ' cd' : '') + (mv.off ? ' ct-off' : '') + (read ? ' best brace' : '') + '"' +
+        ' style="--acc:' + A.acc + ';--rgb:' + A.rgb + '"' + (off ? ' disabled' : act) + '>' +
+        '<span class="top"><span class="ic">' + icon + '</span><span class="tx"><span class="nm">' + esc(name) + '</span>' + (tag || '<span class="desc">' + esc(desc) + '</span>') + '</span></span></button>';   // the read (or the rest) sits under the name
+    };
+    let tg = '';
+    if ((_ct.bagOpen && bag.length && items.some(healsAlly)) || (pickMv && isItem(pickMv) && healsAlly(pickMv))) {   // a heal: on you or your ally
+      const onAlly = _ct.healOn != null && String(_ct.healOn) === allyId;
+      tg = '<div class="ct-tgts ct-useon" role="group" aria-label="Use on"><span class="ct-tgl">USE ON</span>' +
+        '<button type="button" class="ct-tgtb' + (onAlly ? '' : ' on') + '" data-ct="healon" data-id="me"' + (busy ? ' disabled' : '') + '>You</button>' +
+        '<button type="button" class="ct-tgtb' + (onAlly ? ' on' : '') + '" data-ct="healon" data-id="' + allyId + '"' + (busy ? ' disabled' : '') + '>' + esc(ally) + '</button></div>';
+    } else if (live.length > 1) {
+      const cur = _ctTargetFor(pickMv && Array.isArray(pickMv.targets) && pickMv.targets.length ? pickMv : null);
+      tg = '<div class="ct-tgts" role="group" aria-label="Target">' + live.map((f) => '<button type="button" class="ct-tgtb' + (String(f.id) === String(cur) ? ' on' : '') + '" data-ct="tgt" data-id="' + esc(f.id) + '"' + (busy ? ' disabled' : '') + '>' + esc(_ctFoeName(f)) + '</button>').join('') + '</div>';
+    }
+    const lockOff = !_ct.pick || _ct.locked || _ct.playing;
+    let grid;
+    if (_ct.bagOpen && bag.length) {   // the bag: every supply you carry; a revive item waits until your ally is down
+      const ids = []; bag.forEach((id) => { if (ids.indexOf(id) === -1) ids.push(id); });
+      grid = ids.map((id) => {
+        const lm = items.find((m) => m.item === id || m.id === 'item:' + id);
+        return card(Object.assign({ id: 'item:' + id, item: id, count: bag.filter((x) => x === id).length }, lm || { off: true }), 'item');
+      }).join('') + '<button type="button" class="ar-bmove def ct-wide ct-mback" data-ct="bag"><span class="top"><span class="tx"><span class="nm">‹ Moves</span></span></span></button>';
+    } else {
+      const trio = (cover ? card(cover, 'cover') : '') + (hold ? card(hold, 'hold') : '') + (bag.length ? card({ id: 'bag' }, 'bag') : '');
+      grid = kit.map((m) => card(m)).join('') + (ult ? card(ult, 'ult') : '') + (trio ? '<div class="ct-trio">' + trio + '</div>' : '') + (link ? card(link, 'link') : '');
+    }
+    box.innerHTML = tg + '<div class="ar-bmoves ct-grid' + (busy ? ' lock' : '') + (_ct.bagOpen && bag.length ? ' ct-bagopen' : '') + '">' + grid + '</div>' +
+      '<button type="button" class="ct-lock' + (_ct.locked ? ' done' : '') + '" data-ct="lock"' + (lockOff ? ' disabled' : '') + '>' + (_ct.locked ? 'LOCKED' : 'LOCK') + '</button>';
+  }
+  function _ctPick(id) {
+    const v = _ct.view;
+    if (!v || _ct.locked || _ct.playing || _ct.ended) return;
+    const mv = (v.moves || []).find((m) => m && m.id === id), meH = _ctHunters(v)[_ctYou()] || {};
+    if (!mv || ((meH.cd && meH.cd[id]) | 0) > 0) return;
+    if ((mv.id === 'link' || mv.kind === 'link') && _ct.link < 100) return;
+    _ct.pick = { moveId: id, target: _ctTargetFor(mv) };
+    if (/^item:/.test(id)) _ct.bagOpen = false;   // the bag closes on its pick; the Bag card shows what you chose
+    const msg = { type: 'pick', round: v.round | 0, moveId: id };
+    if (_ct.pick.target !== undefined) msg.target = _ct.pick.target;
+    CoopNet.send(msg);
+    try { _audCue('ui_tap'); } catch (_) {}
+    _ctRenderMoves();
+  }
+  function _ctSetTarget(id) {
+    if (_ct.locked || _ct.playing) return;
+    _ct.target = id;
+    const was = _ct.pick && _ct.pick.moveId;
+    if (was) { _ct.pick = null; _ctPick(was); return; }   // the pick goes again, at the new target
+    _ctRenderMoves();
+  }
+  function _ctSetHealOn(id) {
+    if (_ct.locked || _ct.playing) return;
+    _ct.healOn = id === 'me' ? null : id;
+    const v = _ct.view, was = _ct.pick && _ct.pick.moveId;
+    if (v && was && /^item:/.test(was)) {   // a heal already picked goes again, at the new hunter
+      _ct.pick = { moveId: was, target: _ctTargetFor((v.moves || []).find((m) => m && m.id === was)) };
+      const msg = { type: 'pick', round: v.round | 0, moveId: was };
+      if (_ct.pick.target !== undefined) msg.target = _ct.pick.target;
+      CoopNet.send(msg);
+    }
+    try { _audCue('ui_tap'); } catch (_) {}
+    _ctRenderMoves();
+  }
+  function _ctLock() {
+    const v = _ct.view;
+    if (!v || !_ct.pick || _ct.locked || _ct.playing || _ct.ended) return;
+    _ct.locked = true;
+    CoopNet.send({ type: 'lock', round: v.round | 0 });
+    try { _audCue('ui_tap'); _hapticTick('LIGHT'); } catch (_) {}
+    _ctRenderMoves();
+    _ctSay(_ct.partner && _ct.partner.locked ? 'Both locked.' : 'Locked. Waiting for ' + _ctHName(1 - _ctYou()) + '…');
+  }
+  function _ctRenderBattle(v) {
+    _ctClear();
+    _arView = 'ct-battle';
+    _arBodyMode(true);
+    Object.assign(_ct, { view: v, foeKey: '', hp: {}, playing: false, ended: false, resultShown: false, endMsg: null, pendingView: null, pick: null, locked: false, kitOrder: [], bagOpen: false, healOn: null });
+    _ct.lastRound = Math.max(0, (v.round | 0) - 1);
+    if (v.code) _ct.code = String(v.code);
+    _ctChargeEntry(v);
+    _arSet(_ctBattleHtml(v));
+    _ctMountBg(v.floor);
+    _ctApply(v, true);
+    const fl = _ctFloor(v.floor);
+    try { if (fl.boss) _audCue('boss_intro'); _AUD.want = null; _audPlayMusic(fl.boss ? 'boss_loop' : 'battle_loop', true); } catch (_) {}
+  }
+  // the server's view, as it stands (after a round's events, on a resync, on the poll)
+  function _ctApply(v, first) {
+    if (!v) return;
+    const newRound = first || !_ct.view || (v.round | 0) !== (_ct.view.round | 0);
+    _ct.view = v;
+    if (v.code) _ct.code = String(v.code);
+    const allyOn = (_ctHunters(v)[1 - _ctYou()] || {}).connected !== false;   // the view's seat says whether your ally is here
+    if (newRound) {
+      _ct.pick = null; _ct.locked = false; _ct.bagOpen = false; _ct.healOn = null;
+      _ct.partner = v.partner ? Object.assign({}, v.partner) : { picked: false, locked: false, connected: allyOn };
+    } else if (v.partner) _ct.partner = Object.assign({}, v.partner);
+    else if (_ct.partner) _ct.partner.connected = allyOn;
+    const mine = v.mine || (v.picks && v.picks.mine);
+    if (mine && mine.moveId) { _ct.pick = { moveId: mine.moveId, target: mine.target }; _ct.locked = !!mine.locked; }
+    if (_ct.partnerPending) {
+      const pp = _ct.partnerPending; _ct.partnerPending = null;
+      if (pp.round == null || (pp.round | 0) === (v.round | 0)) _ct.partner = pp;
+    }
+    _ctFoesPaint(v, true);
+    _ctHuntersPaint(v, true);
+    _ctLinkPaint(v.link);
+    _ctIntentPaint();
+    _ctRoundPaint(v);
+    _ctPartnerPaint();
+    _ctRenderMoves();
+    _ctTimerStart(v);
+    if (newRound) {
+      const hsR = _ctHunters(v), meR = hsR[_ctYou()] || {}, palR = hsR[1 - _ctYou()] || {}, palN = _ctHName(1 - _ctYou());
+      const canLift = (Array.isArray(v.moves) ? v.moves : []).some((m) => m && m.kind === 'item' && m.partner);
+      _ctSay(meR.out ? 'You are out.' : meR.down > 0 ? 'You are down. ' + palN + ' can lift you.'
+        : palR.down > 0 && !palR.out ? palN + ' is down.' + (canLift ? ' Lift them from your bag.' : ' You are alone.')
+        : palR.out ? 'You are alone.' : _ct.link >= 100 ? 'The Link is full. Strike together.' : 'What will you do?');
+      if (_ct.onReady) { try { _ct.onReady(v.round | 0); } catch (_) {} }
+    }
+  }
+
+  // ── the room's messages ──
+  function _ctOnMessage(m) {
+    if (!m || !m.type || !_ctInRoom()) return;
+    if (m.type === 'state') { const v = m.view || Object.assign({}, m); delete v.type; _ctOnState(v); }
+    else if (m.type === 'partner') {
+      if (_ct.playing || (m.round != null && _ct.view && (m.round | 0) !== (_ct.view.round | 0))) { _ct.partnerPending = m; return; }
+      _ct.partner = m; _ctPartnerPaint();
+      if (m.locked) { try { _audCue('ui_tap'); } catch (_) {} }
+    }
+    else if (m.type === 'round') _ctOnRound(m);
+    else if (m.type === 'end') { _ct.endMsg = m; if (!_ct.playing) _ctFinish(); }
+    else if (m.type === 'error') _ctOnError(m);
+  }
+  function _ctOnState(v) {
+    if (!v) return;
+    if (v.code) _ct.code = String(v.code);
+    const ph = v.phase || 'active';
+    if (ph === 'lobby') { _ct.view = v; if (_arView !== 'ct-lobby') _ctRenderLobby('waiting'); return; }
+    if (ph === 'cancelled' || ph === 'abandoned' || ph === 'declined' || ph === 'expired') { _ctRoomGone(v.reason === 'declined' ? 'declined' : ph); return; }
+    if (ph === 'ended') {
+      if (_arView !== 'ct-battle') { _ctRenderBattle(v); }
+      if (v.end || v.result) { _ct.endMsg = Object.assign({ type: 'end' }, v.end || v.result); if (!_ct.playing) _ctFinish(); }
+      return;
+    }
+    if (_arView !== 'ct-battle') { _ctRenderBattle(v); return; }
+    if (_ct.playing) { _ct.pendingView = v; return; }
+    if ((v.round | 0) > (_ct.lastRound + 1)) _ct.lastRound = (v.round | 0) - 1;   // the poll skipped a round: snap to it
+    _ctApply(v);
+  }
+  function _ctOnRound(m) {
+    const r = m.round | 0;
+    if (_arView !== 'ct-battle') { if (m.view) _ctRenderBattle(m.view); return; }
+    if (r && r <= _ct.lastRound) { if (m.view && !_ct.playing) _ctApply(m.view); return; }   // redelivered (resync, poll)
+    _ct.lastRound = r;
+    _ctPlay(Array.isArray(m.events) ? m.events : [], () => {
+      let v = m.view || null;
+      if (_ct.pendingView && (!v || (_ct.pendingView.round | 0) > (v.round | 0))) v = _ct.pendingView;
+      _ct.pendingView = null;
+      if (v) _ctApply(v);
+      if (_ct.endMsg) _ctFinish();
+    });
+  }
+  function _ctOnError(m) {
+    try { _audCue('ui_denied'); } catch (_) {}
+    if (_arView === 'ct-lobby') { _ctRenderPick(_ctErrText(m)); return; }
+    if (_ct.locked && !_ct.playing) { _ct.locked = false; _ct.pick = null; _ctRenderMoves(); }
+    CoopNet.send({ type: 'resync' });
+  }
+
+  // ── the beats: one per event, in order, in the Ascent's stage language ──
+  function _ctPlay(events, done) {
+    _ct.playing = true;
+    _ctRenderMoves();
+    const q = (events || []).slice();
+    const step = () => {
+      if (_arView !== 'ct-battle') { _ct.playing = false; return; }
+      const e = q.shift();
+      if (!e) { _ct.playing = false; if (done) done(); return; }
+      let ms = 0; try { ms = _ctBeat(e) || 0; } catch (err) { try { console.warn('[coop] beat', err); } catch (_) {} }
+      _ctAfter(_ctMs(ms) + (ms ? 60 : 0), step);
+    };
+    step();
+  }
+  function _ctToast(txt, cls, hold) {
+    const fx = document.getElementById('ct-sfx'); if (!fx) return;
+    const t = document.createElement('div');
+    t.className = 'pkb-toast ' + (cls || '');
+    t.textContent = txt;
+    fx.appendChild(t);
+    _ctAfter(_ctMs(hold || 800), () => { t.style.transition = 'opacity .25s ease'; t.style.opacity = '0'; _ctAfter(260, () => { try { t.remove(); } catch (_) {} }); });
+  }
+  function _ctFloat(ref, txt, side, cls) {
+    const fx = document.getElementById('ct-fx'), el = _ctRefEl(ref);
+    if (!fx || !el) return;
+    const root = fx.parentElement, r = el.getBoundingClientRect(), rr = root.getBoundingClientRect();
+    const d = document.createElement('div');
+    d.className = 'pkb-float ' + side + (cls ? ' ' + cls : '');
+    d.textContent = txt;
+    d.style.left = Math.round(r.left - rr.left + r.width / 2) + 'px';
+    d.style.top = Math.round(r.top - rr.top + (ref.charAt(0) === 'h' ? -8 : r.height * 0.32)) + 'px';
+    fx.appendChild(d);
+    _ctAfter(1100, () => { try { d.remove(); } catch (_) {} });
+  }
+  function _ctFlash(el, cls) { if (!el) return; el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); _ctAfter(700, () => el.classList.remove(cls)); }
+  function _ctHurt(ref, amt, hpAfter, cls) {
+    if (ref === 'both') { ['h0', 'h1'].forEach((r) => _ctHurt(r, amt, null, cls)); return; }
+    const cur = _ct.hp[ref] || { hp: 0, max: 0 };
+    const hp = (hpAfter != null && Number.isFinite(Number(hpAfter))) ? Number(hpAfter) : cur.hp - amt;
+    _ctSetHP(ref, hp, null, false);
+    if (amt > 0) _ctFloat(ref, amt.toLocaleString('en-US'), ref.charAt(0) === 'h' ? 'foe' : 'you', cls);
+    _ctFlash(_ctRefEl(ref), 'ct-hit');
+    try { _hapticTick(ref === 'h' + _ctYou() ? 'MEDIUM' : 'LIGHT'); } catch (_) {}
+  }
+  function _ctActor(ref) {
+    if (ref === 'both') { _ctFlash(document.getElementById('ct-hp-h0'), 'ct-act'); _ctFlash(document.getElementById('ct-hp-h1'), 'ct-act'); return; }
+    _ctFlash(_ctRefEl(ref), ref.charAt(0) === 'h' ? 'ct-act' : 'ct-atk');
+  }
+  // One beat per event (backend/src/coop/coop-core.js CoopEvent): it shows itself and returns how long it holds.
+  function _ctIntentFoe(it) { return it ? String(it.foeId != null ? it.foeId : (it.t === 'intent' ? it.who : it.foe)) : ''; }
+  function _ctBeat(e) {
+    if (!e || typeof e !== 'object') return 0;
+    const who = _ctRef(e.who), tg = _ctRef(e.target);
+    const amt = Math.max(0, Math.round(Number(e.amt) || 0)), mv = String(e.move || e.name || '');
+    const wn = (r) => _ctRefName(r), me = (r) => r === 'h' + _ctYou();
+    const lc = (r) => (me(r) ? 'you' : r === 'both' ? 'you both' : wn(r));   // a name mid-line
+    const n = (x) => x.toLocaleString('en-US');
+    switch (e.t) {
+      case 'intent': {   // one per monster: it replaces that monster's badge only
+        const id = _ctIntentFoe(e);
+        _ctIntentPaint((_ct.intent || []).filter((x) => _ctIntentFoe(x) !== id).concat([e]));
+        return 300;
+      }
+      case 'hit':
+        _ctActor(who);
+        _ctAfter(_ctMs(200), () => _ctHurt(tg, amt, e.hp, e.crit ? 'crit' : ''));
+        if (who.charAt(0) !== 'h' && (tg.charAt(0) === 'h' || tg === 'both')) _ctSay((mv || wn(who)) + ' hits ' + lc(tg) + (amt ? ' for ' + n(amt) : '') + (e.covered ? ', covered' : e.guarded || e.read ? ', braced' : ''));
+        else _ctSay(wn(who) + (mv ? ' — ' + mv : '') + (amt ? ' for ' + n(amt) : '') + (e.armored ? ', armored' : ''));
+        try { _audCue(e.crit ? 'hit_crit' : who.charAt(0) === 'h' ? 'hit_normal' : 'hit_heavy'); } catch (_) {}
+        return 850;
+      case 'miss':
+        _ctActor(who);
+        _ctToast(e.dodged ? 'DODGED' : 'MISS', 'miss');
+        _ctSay(wn(who) + (mv ? ' — ' + mv : '') + ' misses');
+        try { _audCue('miss_dodge'); } catch (_) {}
+        return 800;
+      case 'skip':
+        _ctToast(e.why === 'staggered' ? 'STAGGERED' : 'STUNNED', 'weak');
+        _ctSay(wn(who) + (me(who) ? ' are ' : ' is ') + (e.why === 'staggered' ? 'staggered.' : 'stunned.'));
+        return 700;
+      case 'cover':
+        _ctFlash(_ctRefEl(who), 'ct-cov'); _ctFlash(_ctRefEl(tg), 'ct-cov');
+        if (e.phase === 'raise') { _ctSay(wn(who) + (me(who) ? ' cover ' : ' covers ') + lc(tg) + '.'); return 600; }
+        _ctToast('COVER', 'cau');
+        _ctSay(wn(who) + (me(who) ? ' take' : ' takes') + ' the blow for ' + lc(tg) + '.');
+        try { _audCue('status_buff'); } catch (_) {}
+        return 900;
+      case 'read':
+        _ctFlash(_ctRefEl(who), 'ct-cov');
+        _ctToast(CT_READ[String(e.kind || '').toLowerCase()] || 'READ', 'super');
+        _ctSay(wn(who) + (me(who) ? ' read it.' : ' reads it.'));
+        try { _audCue('status_buff'); } catch (_) {}
+        return 850;
+      case 'link': {
+        const to = e.total != null ? Number(e.total) : e.link != null ? Number(e.link) : _ct.link + (Number(e.amt) || 0), up = Math.round(to - _ct.link);
+        _ctLinkPaint(to, up > 0);
+        if (e.why === 'spent') return 250;
+        _ctSay(to >= 100 ? 'The Link is full.' : 'Link ' + (up >= 0 ? '+' : '') + up + '.');
+        return 650;
+      }
+      case 'linkStrike': {
+        const st = document.getElementById('ct-stage');
+        _ctActor('both');
+        _ctToast('LINK STRIKE', 'crit', 1100);
+        _ctAfter(_ctMs(350), () => { _ctHurt(tg, amt, e.hp, 'crit'); if (st) _ctFlash(st, 'ct-shake'); });
+        if (e.link != null) _ctLinkPaint(e.link);
+        _ctSay('Link Strike for ' + n(amt));
+        try { _audCue('hit_execute'); _hapticTick('HEAVY'); } catch (_) {}
+        return 1500;
+      }
+      case 'hold':
+        _ctSay(wn(who) + (me(who) ? ' hold' : ' holds') + ' for the Link Strike.');
+        return 700;
+      case 'taunt':   // Hold: the boss turns on this hunter
+        _ctFlash(_ctRefEl(who), 'ct-cov');
+        _ctToast('HOLD', 'cau');
+        _ctSay((me(who) ? 'You draw' : wn(who) + ' draws') + ' the boss.');
+        try { _audCue('status_buff'); } catch (_) {}
+        return 800;
+      case 'item': {
+        const nm = e.name || (CT_ITEMS[e.item] || [])[0] || 'an item', on = tg && tg !== who ? tg : who;   // a heal may land on the ally
+        if (amt > 0) {
+          const cur = _ct.hp[on] || { hp: 0, max: 0 };
+          _ctSetHP(on, cur.hp + amt, null, false);
+          _ctFloat(on, '+' + n(amt), 'you', 'heal');
+          try { _audCue('heal'); } catch (_) {}
+        } else if (e.fx) { _ctToast(e.fx === 'atkUp' ? 'ATTACK UP' : 'GUARD UP', 'super'); try { _audCue('status_buff'); } catch (_) {} }
+        _ctSay((me(who) ? 'You use ' : wn(who) + ' uses ') + nm + (on !== who ? ' on ' + lc(on) : '') + '.');
+        return 800;
+      }
+      case 'revive': {   // the partner lifts a downed hunter
+        _ctSetHP(tg, e.hp != null ? e.hp : amt, null, false);
+        const el = _ctRefEl(tg); if (el) el.classList.remove('ko', 'down');
+        _ctToast('LIFTED', 'super');
+        _ctSay((me(who) ? 'You lift ' : wn(who) + ' lifts ') + lc(tg) + '.');
+        try { _audCue('heal'); _hapticTick('MEDIUM'); } catch (_) {}
+        return 1000;
+      }
+      case 'out':
+        _ctToast('OUT', 'crit');
+        _ctSay(me(tg) ? 'You are out.' : wn(tg) + ' is out.');
+        return 900;
+      case 'stagger':
+        _ctToast('STAGGERED', 'cau');
+        _ctSay(wn(tg) + ' is staggered.');
+        return 800;
+      case 'armor': {
+        const broken = e.state === 'break' || e.on === false || !!e.broken;
+        _ctToast(broken ? 'ARMOR BROKEN' : 'ARMORED', broken ? 'super' : 'weak');
+        if (broken) _ctSay('The armor breaks' + (e.rounds ? ' for ' + e.rounds + ' rounds.' : '.'));
+        return 800;
+      }
+      case 'summon': {
+        const sp = e.spawn || (e.target != null ? { id: e.target, name: 'Spawn', hp: e.hp, max: e.hp } : null);
+        if (sp && sp.id != null && _ct.view && !_ctFoes(_ct.view).some((f) => String(f.id) === String(sp.id))) {
+          _ct.view.foes = _ctFoes(_ct.view).concat([Object.assign({ kind: 'spawn', alive: true }, sp)]);
+          _ctFoesPaint(_ct.view, true);
+        }
+        _ctToast('SPAWN', 'weak');
+        _ctSay(wn(who) + ' calls a Spawn.');
+        return 900;
+      }
+      case 'doom':
+        if (e.phase === 'land' || e.land) { _ctHurt(tg, amt, e.hp, 'crit'); _ctToast('DOOM', 'crit'); _ctSay('Doom lands on ' + lc(tg) + (amt ? ' for ' + n(amt) : '') + '.'); return 1000; }
+        if (e.phase === 'blocked') { _ctToast('DOOM BLOCKED', 'super'); _ctSay(e.by != null && _ctRef(e.by) !== tg ? wn(_ctRef(e.by)) + ' stops the Doom.' : lc(tg).replace(/^./, (c) => c.toUpperCase()) + ' braced for it.'); return 900; }
+        if (e.phase === 'fizzle') { _ctSay('The Doom fades.'); return 500; }
+        _ctFlash(_ctRefEl(tg), 'ct-hit'); _ctToast('DOOM', 'weak');
+        _ctSay(wn(tg) + (me(tg) ? ' are marked.' : ' is marked.') + (e.lands ? ' It lands in ' + e.lands + '.' : ''));
+        return 900;
+      case 'form': {
+        const root = document.querySelector('#arena-body .ct-bt'), f = e.form | 0;
+        if (root) {
+          const el = document.createElement('div');
+          el.className = 'pkb2-ovl pkb2-phase';
+          el.innerHTML = '<div class="flash"></div><div class="line"><span class="k">PHASE ' + ['I', 'II', 'III'][Math.max(0, Math.min(2, f - 1))] + '</span>' + ((e.name || e.line) ? '<span class="q">' + esc(e.name || e.line) + '</span>' : '') + '</div>';
+          root.appendChild(el);
+          _ctAfter(_ctMs(1500), () => { el.classList.add('bye'); _ctAfter(250, () => { try { el.remove(); } catch (_) {} }); });
+        }
+        document.querySelectorAll('#ct-fplates .ct-pips i').forEach((p, k) => p.classList.toggle('on', k < Math.max(1, f)));
+        try { _audCue('boss_intro'); _hapticTick('MEDIUM'); } catch (_) {}
+        return 1700;
+      }
+      case 'enrage':
+        if (e.cut) { _ctToast('TURNED BACK', 'super'); _ctSay(wn(who) + ' slows.'); return 800; }
+        _ctToast('ENRAGED', 'crit');
+        _ctSay(wn(who) + (e.twin ? ' rages.' : ' grows stronger.'));
+        return 800;
+      case 'storm': {
+        const st = document.getElementById('ct-stage'); if (st) _ctFlash(st, 'ct-shake');
+        _ctToast('STORM', 'crit');
+        (Array.isArray(e.hits) ? e.hits : []).forEach((h) => _ctAfter(_ctMs(250), () => _ctHurt(_ctRef(h.target), Math.max(0, Math.round(Number(h.amt) || 0)), h.hp, '')));
+        _ctSay((mv || 'The storm') + ' breaks over you both.');
+        return 1000;
+      }
+      case 'adapt':
+        _ctHurt(tg, amt, e.hp, '');
+        _ctToast('MIRRORED', 'weak');
+        _ctSay(lc(tg).replace(/^./, (c) => c.toUpperCase()) + ' repeated a move' + (amt ? ': ' + n(amt) + ' back.' : '.'));
+        return 800;
+      case 'tether':
+        _ctHurt(tg, amt, e.hp, '');
+        _ctSay('The tether: ' + lc(tg) + ' shares' + (amt ? ' ' + n(amt) : ' it') + '.');
+        return 650;
+      case 'heal': {
+        const cur = _ct.hp[tg] || { hp: 0, max: 0 };
+        _ctSetHP(tg, e.hp != null ? e.hp : cur.hp + amt, null, false);
+        if (amt) _ctFloat(tg, '+' + n(amt), 'you', 'heal');
+        try { _audCue('heal'); } catch (_) {}
+        return 700;
+      }
+      case 'dot':
+        _ctHurt(tg, amt, e.hp, '');
+        try { _audCue('dot_tick'); } catch (_) {}
+        return 500;
+      case 'fx':
+        if (e.resisted) { _ctToast('RESISTED', 'weak'); return 600; }
+        return 0;   // a status taking hold: the plates show it when the round settles
+      case 'ko': {
+        const el = _ctRefEl(tg); if (el) el.classList.add('ko');
+        if (tg.charAt(0) === 'f') { const fo = _ctFoes(_ct.view).find((f) => 'f:' + f.id === tg); if (fo) { fo.alive = false; fo.hp = 0; } _ctIntentPaint(_ct.intent); }
+        else if (e.downed) { _ctToast('DOWN', 'crit'); if (el) el.classList.add('down'); }
+        _ctSay(wn(tg) + (me(tg) ? ' are down.' : ' is down.') + (e.downed && !me(tg) ? ' Lift them.' : ''));
+        try { _audCue('ko'); _hapticTick('HEAVY'); } catch (_) {}
+        return e.why === 'unbound' ? 500 : 1000;
+      }
+      case 'end':
+        return 0;   // the room's end message closes the fight
+    }
+    return 0;
+  }
+
+  // ── the end ──
+  function _ctFinish() {
+    if (_ct.ended) return;
+    _ct.ended = true;
+    const end = _ct.endMsg || {};
+    _ctTimerStop();
+    if (_arView !== 'ct-battle') { _ctResult(end); return; }
+    _ctRenderMoves();
+    const won = !!end.won, fl = _ctFloor((end.floor | 0) || (_ct.view && _ct.view.floor));
+    const fx = document.getElementById('ct-sfx');
+    if (fx) { const s = document.createElement('div'); s.className = 'pkb2-stamp' + (won ? '' : ' lose'); s.textContent = won ? 'BOSS SLAIN' : 'DEFEAT'; fx.appendChild(s); }
+    _ctSay(won ? fl.name + ' is slain.' : 'The gate holds.');
+    const t = document.getElementById('ct-timer'); if (t) t.textContent = '';
+    try { _audStopMusic(0.5); setTimeout(() => { try { _audPlayMusic(won ? 'victory_sting' : 'defeat_sting', false); } catch (_) {} }, 350); } catch (_) {}
+    _ctAfter(_ctMs(1700) + 300, () => _ctResult(end));
+  }
+  // Souls and XP, once per room (keyed by its code): souls as the server counted them (first clear only, spec §5),
+  // XP through payWin and the boss table, as a co-op hunt pays. The mock room never pays.
+  function _ctGrant(end, floor) {
+    const rw = (end && end.rewards) || {}, shown = { souls: Math.max(0, rw.souls | 0), xp: Math.max(0, rw.xp | 0) };
+    const code = String(_ct.code || '');
+    if (_ct.mock || !code || /^MOCK/.test(code) || !end.won) return shown;
+    let map = {}; try { map = JSON.parse(localStorage.getItem(CT_GRANT_KEY) || '{}') || {}; } catch (_) {}
+    if (map[code]) return { souls: map[code].souls | 0, xp: map[code].xp | 0 };
+    map[code] = { souls: shown.souls, xp: 0, at: Date.now() };   // the guard is written first: a second end for this room pays nothing
+    const save = () => { try { const ks = Object.keys(map).sort((a, b) => (map[a].at || 0) - (map[b].at || 0)); ks.slice(0, Math.max(0, ks.length - 60)).forEach((k) => delete map[k]); localStorage.setItem(CT_GRANT_KEY, JSON.stringify(map)); } catch (_) {} };
+    save();
+    if (shown.souls > 0) { try { earnSouls(shown.souls, 'coop_tower_f' + floor); } catch (e) { _logSwallow('coopTower:souls', e); } }
+    let xp = 0;
+    if (shown.xp > 0 || rw.first) {
+      const rank = /^[AS]$/.test(String(rw.tier || '')) ? rw.tier : CT_TIER[floor - 1];
+      try { xp = payWin('multi', 'coop_tower_f' + floor, rank, getDeviceLocalDate(), null) || 0; } catch (e) { _logSwallow('coopTower:xp', e); }
+    }
+    map[code].xp = xp; save();
+    return { souls: shown.souls, xp: xp };
+  }
+  function _ctBond(end) {
+    const b = end && end.bond;
+    if (b == null) return null;
+    if (typeof b === 'number') return { level: b, gained: end.won ? 1 : 0 };
+    return { level: Number(b.level != null ? b.level : b.clears) || 0, gained: Number(b.gained != null ? b.gained : (end.won ? 1 : 0)) || 0 };
+  }
+  function _ctResult(end) {
+    if (_ct.resultShown) return;
+    _ct.resultShown = true;
+    end = end || {};
+    const fl = _ctFloor((end.floor | 0) || (_ct.view && _ct.view.floor)), won = !!end.won;
+    const g = _ctGrant(end, fl.f), bond = _ctBond(end), bagEnd = _ctSettleBag(end);
+    const ally = _ctHName(1 - _ctYou()), me = _ctMyName();
+    if (won && !_ct.mock) {
+      const m = _ctMe(); m.bestFloor = Math.max(m.bestFloor | 0, fl.f); m.active = null; _ctMeSave(m);
+    }
+    try { CoopNet.close(); } catch (_) {}
+    _ctClear();
+    _ct.mockT.forEach((t) => { try { clearTimeout(t); } catch (_) {} }); _ct.mockT = [];
+    _arView = 'ct-result';
+    _arBodyMode(true);
+    const cell = (k, v, cls, up) => '<div class="ct-cell"><span class="tw-lbl">' + k + '</span><b class="v' + (cls ? ' ' + cls : '') + '">' + v + (up ? '<span class="up">' + up + '</span>' : '') + '</b></div>';
+    const rounds = Number(end.rounds) || (_ct.view ? _ct.view.round | 0 : 0);
+    const art = fl.art.length > 1 ? '<span class="ct-twin">' + fl.art.map((a) => _ctImg(a, 'big')).join('') + '</span>' : _ctImg(fl.art[0], 'big');
+    _arSet(_ctShell(
+      '<section class="tw-hero ct-res ' + (won ? 'won' : 'lost') + (fl.boss ? ' boss' : '') + '" id="ct-res">' +
+        '<div class="tw-hl"><span class="hf">GATE ' + fl.f + '</span> · ' + (won ? 'BOSS SLAIN' : 'DEFEAT') + '</div>' +
+        '<div class="tw-art">' + art + '</div>' +
+        '<h2 class="tw-fname">' + (won ? esc(fl.name) + ' is broken' : 'The gate holds') + '</h2>' +
+        '<div class="ct-pair">' + esc(me) + ' &amp; ' + esc(ally) + '</div>' +
+        '<div class="ct-grid4">' +
+          cell('ROUNDS', rounds ? String(rounds) : '—') +
+          cell('BOND', bond ? String(bond.level) : '—', '', bond && bond.gained > 0 ? '+' + bond.gained : '') +
+          cell('SOULS', g.souls > 0 ? '+' + g.souls.toLocaleString('en-US') : '—', g.souls > 0 ? 'gold' : '') +
+          cell('XP', g.xp > 0 ? '+' + g.xp.toLocaleString('en-US') : '—', g.xp > 0 ? 'gold' : '') +
+        '</div>' +
+        (bagEnd && bagEnd.left.length ? '<p class="ct-bagline' + (bagEnd.won ? '' : ' lost') + '">' + (bagEnd.won ? 'Home with you: ' : 'Lost in the gate: ') + _ctBagWords(bagEnd.left) + '</p>' : '') +
+        '<button class="tw-fight" data-ct="tower" type="button">CONTINUE ' + TW_I.play + '</button>' +
+      '</section>'));
+    _ctReady();
+  }
+
+  // ── QA: a scripted room (screenshots, tests). Floor 1, five rounds: the target call, a Cover, an interrupt, a parry,
+  // a full Link and the Link Strike that ends it. It answers your pick and lock like the server would; nothing is paid.
+  function _ctMockRoom(opts) {
+    opts = opts || {};
+    _ctOpen(true);
+    _ctTeardown();
+    _ct.mock = true;
+    _ct.speed = opts.fast ? 0.15 : 1;
+    const meName = (function () { try { return String(playerName || 'Hunter'); } catch (_) { return 'Hunter'; } })();
+    const ally = String(opts.ally || 'Julius'), F = _ctFloor(1), BOSS = 'f0', MAXB = 1200, MAXH = [240, 260];
+    const st = { link: 0, b: MAXB, h: Array.isArray(opts.hp) ? opts.hp.slice(0, 2) : MAXH.slice(), cd: {}, bag: ['potion', 'potion', 'food', 'revive', 'atk_tonic'] };
+    const HEAL = { food: 0.15, potion: 0.35, full_restore: 1 };   // coop-core's COOP_ITEMS
+    const kit = ['slash', 'lunge', 'guard', 'focus'];
+    const S = [   // the shapes are coop-core's own (views, intents, legal moves, events)
+      { intent: { badge: 'HEAVY', moveId: 'oathstrike', name: 'The Gate Falls', target: 0 }, ally: ['cleave', 'Cleave'], mine: 'guard',
+        ev: [{ t: 'read', who: 'h0', kind: 'guard', badge: 'HEAVY', by: BOSS }, { t: 'hit', who: BOSS, target: 'h0', amt: 14, move: 'The Gate Falls', read: true }, { t: 'hit', who: 'h1', target: BOSS, amt: 96, move: 'Cleave' }, { t: 'link', amt: 20, why: 'read' }] },
+      { intent: { badge: 'STRIKE', moveId: 'slash', name: "Warden's Thrust", target: 1 }, ally: ['lunge', 'Lunge'], mine: 'cover',
+        ev: [{ t: 'cover', phase: 'raise', who: 'h0', target: 'h1' }, { t: 'hit', who: 'h1', target: BOSS, amt: 70, move: 'Lunge' }, { t: 'cover', phase: 'absorb', who: 'h0', target: 'h1', by: BOSS }, { t: 'hit', who: BOSS, target: 'h0', amt: 22, move: "Warden's Thrust", covered: true }, { t: 'link', amt: 25, why: 'cover' }] },
+      { intent: { badge: 'CHARGE', moveId: 'cleave', name: 'Gate Slam', target: 'both' }, ally: ['cleave', 'Cleave'], mine: 'slash',
+        ev: [{ t: 'hit', who: 'h0', target: BOSS, amt: 64, move: 'Slash' }, { t: 'hit', who: 'h1', target: BOSS, amt: 110, move: 'Cleave' }, { t: 'read', who: 'h1', kind: 'interrupt', badge: 'CHARGE', by: BOSS }, { t: 'link', amt: 15, why: 'both' }, { t: 'link', amt: 20, why: 'read' }] },
+      { intent: { badge: 'HEAVY', moveId: 'oathstrike', name: 'The Gate Falls', target: 1 }, ally: ['guard', 'Guard'], mine: 'lunge',
+        ev: [{ t: 'hit', who: 'h0', target: BOSS, amt: 58, move: 'Lunge' }, { t: 'read', who: 'h1', kind: 'guard', badge: 'HEAVY', by: BOSS }, { t: 'hit', who: BOSS, target: 'h1', amt: 18, move: 'The Gate Falls', read: true }, { t: 'link', amt: 20, why: 'read' }] },
+      { intent: { badge: 'STRIKE', moveId: 'slash', name: "Warden's Thrust", target: 0 }, ally: ['link', 'Link Strike'], mine: 'link', end: true,
+        ev: [{ t: 'linkStrike', who: 'both', target: BOSS, amt: 802, parts: [388, 414] }, { t: 'link', amt: -100, why: 'spent' }, { t: 'stagger', who: 'both', target: BOSS }, { t: 'ko', target: BOSS }, { t: 'end', won: true, rounds: 5 }] },
+    ];
+    let r = 1, done = false, partnerLocked = false, mine = null, mineTo = null;
+    const later = (ms, fn) => { _ct.mockT.push(setTimeout(fn, Math.max(30, _ctMs(ms)))); };
+    const emit = (m) => _ctOnMessage(m);
+    const blank = () => ({ stun: 0, guard: 0, mods: [] });
+    const view = (rr, last) => {
+      const s = S[rr - 1] || S[S.length - 1];
+      const moves = kit.filter((id) => !(st.cd[id] > 0)).map((id) => { const L = ARENA_MOVE_LIB[id] || {}; return { id: id, name: L.name || id, kind: id === 'guard' ? 'guard' : id === 'focus' ? 'setup' : 'attack', cd: L.cd | 0, targets: (L.power || 0) > 0 ? [BOSS] : undefined }; });
+      if (!(st.cd.cover > 0)) moves.push({ id: 'cover', name: 'Cover', kind: 'cover', cd: 2 });
+      if (!(st.cd.hold > 0)) moves.push({ id: 'hold', name: 'Hold', kind: 'hold', cd: 3 });
+      const seen = {}; st.bag.forEach((id) => { seen[id] = (seen[id] || 0) + 1; });
+      Object.keys(seen).forEach((id) => { if (id !== 'revive') moves.push({ id: 'item:' + id, name: CT_ITEMS[id][0], kind: 'item', cd: 0, item: id, count: seen[id], targets: HEAL[id] ? ['h0', 'h1'] : undefined }); });   // a revive waits for a downed ally
+      if (st.link >= 100) moves.push({ id: 'link', name: 'Link Strike', kind: 'link', cd: 0, targets: [BOSS] });
+      return { code: 'MOCK', floor: 1, toll: 100, souls: 250, boss: true, name: F.name, twist: 'Target calls', phase: 'active', round: rr, roundCap: 40, deadlineMs: last ? 0 : Date.now() + 40000, you: 0,
+        link: st.link, linkMax: 100, linkReady: st.link >= 100, done: !!last, won: !!last, bond: 0,
+        hunters: [{ id: 'h0', name: meName, hp: st.h[0], max: MAXH[0], alive: true, cd: Object.assign({}, st.cd), status: blank(), doom: null, connected: true, bag: st.bag.slice(), down: 0, hold: 0 },
+          { id: 'h1', name: ally, hp: st.h[1], max: MAXH[1], alive: true, cd: {}, status: blank(), doom: null, connected: true, bag: ['potion', 'food', 'revive'], down: 0, hold: 0 }],
+        foes: [{ id: BOSS, kind: 'main', name: F.name, art: 'assets/arena/' + F.art[0] + '.webp', hp: st.b, max: MAXB, alive: st.b > 0, status: blank(), form: st.b > MAXB / 2 ? 1 : 2, forms: 2 }],
+        intent: last ? [] : [Object.assign({ foe: 0, foeId: BOSS }, s.intent)], moves: moves, partner: { round: rr, picked: false, locked: false, connected: true } };
+    };
+    const lockAlly = (rr) => {
+      if (r !== rr || done || partnerLocked) return;
+      partnerLocked = true;
+      const a = S[rr - 1].ally;
+      emit({ type: 'partner', round: rr, picked: true, locked: true, moveId: a[0], name: a[1], connected: true });
+    };
+    const resolve = () => {
+      if (done) return;
+      const s = S[r - 1];
+      lockAlly(r);
+      const lib = ARENA_MOVE_LIB[mine];
+      let pre = [], script = s.ev;
+      if (/^item:/.test(mine || '')) {   // a supply is your turn: it goes first, and your scripted move is not made
+        const id = mine.slice(5), k = st.bag.indexOf(id), to = mineTo === 'h1' ? 1 : 0;
+        script = s.ev.filter((e) => e.who !== 'h0');
+        if (k !== -1) {
+          st.bag.splice(k, 1);
+          if (HEAL[id]) { const amt = Math.round(Math.min(MAXH[to] - st.h[to], MAXH[to] * HEAL[id])); st.h[to] += amt; pre = [{ t: 'item', who: 'h0', target: 'h' + to, item: id, name: CT_ITEMS[id][0], amt: amt }]; }
+          else pre = [{ t: 'item', who: 'h0', target: 'h0', item: id, name: CT_ITEMS[id][0], fx: id === 'atk_tonic' ? 'atkUp' : 'defUp' }];
+        }
+      }
+      const ev = pre.concat(script.map((e0) => {
+        const e = Object.assign({}, e0);
+        if (e.t === 'hit' || e.t === 'linkStrike') {
+          if (e.target === BOSS) st.b = Math.max(0, st.b - e.amt); else { const i = e.target === 'h1' ? 1 : 0; st.h[i] = Math.max(0, st.h[i] - e.amt); }
+          if (e.t === 'hit' && e.who === 'h0' && lib && (lib.power || 0) > 0) e.move = lib.name;   // your swing wears the move you picked
+        }
+        if (e.t === 'link') { st.link = Math.max(0, Math.min(100, st.link + e.amt)); e.total = st.link; }
+        return e;
+      }));
+      Object.keys(st.cd).forEach((k) => { st.cd[k] = Math.max(0, st.cd[k] - 1); if (!st.cd[k]) delete st.cd[k]; });
+      if (mine === 'cover') st.cd.cover = 2;
+      else if (lib && lib.cd) st.cd[mine] = lib.cd;
+      const resolved = r;
+      mine = null; mineTo = null; partnerLocked = false;
+      if (s.end) {
+        done = true;
+        emit({ type: 'round', round: resolved, events: ev, view: view(resolved, true) });
+        emit({ type: 'end', won: true, rounds: resolved, floor: 1, rewards: { first: true, souls: 150 + 25 * 1, xp: 60, tier: 'A' }, bond: { level: 1, gained: 1 } });
+        return;
+      }
+      r += 1;
+      emit({ type: 'round', round: resolved, events: ev, view: view(r) });
+    };
+    _ct.friend = { alias: ally };
+    CoopNet.useMock((m) => {
+      if (!m || done) return;
+      if (m.type === 'pick') { mine = m.moveId; mineTo = m.target || null; }
+      else if (m.type === 'lock') later(250, resolve);
+    });
+    CoopNet.onMessage(_ctOnMessage);
+    _ct.onReady = (rr) => {
+      later(700, () => { if (r === rr && !done && !partnerLocked) emit({ type: 'partner', round: rr, picked: true, locked: false, connected: true }); });
+      later(1500, () => lockAlly(rr));
+      if (opts.auto) later(2000, () => { if (r !== rr || done) return; _ctPick(S[rr - 1].mine); later(450, () => _ctLock()); });
+    };
+    _arView = 'ct-joining';
+    emit({ type: 'state', view: view(1) });
+  }
+
+  // window.__coopTower — QA only: every screen without a server.
+  try {
+    window.__coopTower = {
+      open: function () { _ctOpen(); },
+      render: function (view) { _ctOpen(true); _ctTeardown(); _ct.mock = true; CoopNet.useMock(function () {}); CoopNet.onMessage(_ctOnMessage); _ctRenderBattle(view); },
+      play: function (events) { if (_arView === 'ct-battle') _ctPlay(events, function () {}); },
+      mockRoom: _ctMockRoom,
+      invite: function (inv) { _ctShowInvite(inv || { code: 'MOCKINV', from: { alias: 'julius' }, floor: 1 }, true); },
+      picker: function (floor) { _ctOpen(true); _ctTeardown(); if (floor) _ct.sel = floor | 0; _ctRenderPick(); },
+      lobby: function (alias, floor) { _ctOpen(true); _ctTeardown(); _ct.friend = { alias: alias || 'julius' }; _ct.lobbyFloor = floor || _ctNext(); _ctRenderLobby('waiting'); },
+      result: function (end, view) { _ctOpen(true); _ctTeardown(); _ct.mock = true; _ct.view = view || null; _ctResult(end || { won: true, rounds: 9, floor: 1, rewards: { souls: 175, xp: 60, tier: 'A' }, bond: { level: 1, gained: 1 } }); },
+      board: function (rows) { _ctOpen(true); _ctTeardown(); _ctRenderBoard(Array.isArray(rows) ? rows : undefined); },
+      store: function () { _ctOpen(true); _ctTeardown(); _ctRenderStore('tower'); },
+      pack: function (floor, inv) { _ctOpen(true); _ctTeardown(); if (floor) _ct.sel = floor | 0; _ct.pack = null; _ctRenderPack(inv ? 'guest' : 'host', inv); },
+      // the bag's economics without a server: a fight's first view (pays the toll, takes the bag), its end (brings it home)
+      entry: function (view) { _ct.mock = false; _ct.code = String(view.code); _ctChargeEntry(view); return _ctStock(); },
+      settle: function (end, view) { _ct.mock = false; _ct.code = String(view.code); _ct.view = view; return _ctSettleBag(end); },
+      stock: function () { return _ctStock(); },
+      state: function () { return { arView: _arView, view: _ct.view, pick: _ct.pick, locked: _ct.locked, link: _ct.link, playing: _ct.playing, ended: _ct.ended }; },
+      net: CoopNet,                                    // the client (a test stubs its calls)
+      onState: function (v) { _ctOnState(v); },        // a room view as if it arrived
+      reset: function () { _ct.shown = {}; _ct.needsUpdate = {}; _ct.invAt = 0; },
+    };
+  } catch (_) {}
+  // An invite waiting for you: looked for on app open, when the app comes back, and on the Co-op Tower screen.
+  try {
+    setTimeout(function () { try { _ctPollInvites(true); } catch (_) {} }, 6000);
+    // while the app is open: once a minute (for a friend with notifications off, or a card held back by a fight)
+    setInterval(function () { try { if (document.visibilityState === 'visible') _ctPollInvites(false); } catch (_) {} }, 30000);
+    window.__ctInvitePush = _ctOnInvitePush;   // the push module's tap / arrival
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') { try { _ctPollInvites(false); } catch (_) {} } });
+  } catch (_) {}
+
 
   // ── duel controller state ──
   let _pvpView = null;       // last server view (the shape from viewBySlot)
@@ -59189,6 +60941,13 @@
         try { openArenaPvP(); } catch (_) {}
         return;
       }
+      if (t.closest('#sc-coop-btn')) {          // W1434 — the Co-op Tower; sealed (the notice) while COOP_TOWER_ON is off
+        e.preventDefault(); e.stopPropagation();
+        let on = false; try { on = COOP_TOWER_ON; } catch (_) {}
+        if (on) { try { _ctOpen(); } catch (_) {} return; }
+        try { showNoticeCard({ title: 'Co-op Gates', body: 'Ten bosses, fought with a friend. Sealed for now.' }); } catch (_) {}
+        return;
+      }
       const btn = t.closest('#sc-arena-btn');
       if (!btn) return;
       e.preventDefault();
@@ -81184,6 +82943,8 @@
           }, 400);
           return;
         }
+        // Co-op Gates: a tapped invite opens that invite's card over the current screen (no tab change)
+        if (type === 'coop_tower_invite' && typeof window.__ctInvitePush === 'function') { window.__ctInvitePush(data, true); return; }
         if (type === 'coop_invite' || type === 'coop_joined' || type === 'coop_complete') {
           const bossId = data && data.bossId;   // W662 — coop_complete taps open the resolved hunt (re-pulls instances)
           if (bossId && typeof openCoopSheet === 'function') { openCoopSheet(bossId); return; }
@@ -81225,9 +82986,13 @@
         // BYPASSES the pollers' 20s/90s throttles: a push is a definitive
         // new-event signal, so refresh + pop the banner NOW instead of waiting
         // out the poll window (which is why the in-app banner wasn't appearing).
-        plug.addListener('pushNotificationReceived', () => {
+        plug.addListener('pushNotificationReceived', (n) => {
           try { if (typeof _coopRefreshBadge === 'function') _coopRefreshBadge(true); } catch (_) {}
           try { if (typeof _friendReqRefresh === 'function') _friendReqRefresh(true); } catch (_) {}
+          try {   // Co-op Gates: the invite card now (iOS shows no banner while the app is open)
+            const d = n && n.data;
+            if (d && d.type === 'coop_tower_invite' && typeof window.__ctInvitePush === 'function') window.__ctInvitePush(d, false);
+          } catch (_) {}
         });
         // Tapped a delivered push → deep-link to the relevant screen.
         plug.addListener('pushNotificationActionPerformed', (event) => {
