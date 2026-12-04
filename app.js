@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.1';   // 4.0.1 (W1432): floor 103, Eternal Form, the Ascent's music on by default. 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.1-w1436';   // 4.0.1
+  const APP_BUILD_TAG = '4.0.1-w1437';   // 4.0.1
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -13656,13 +13656,29 @@
   // One boss victory as a single row: solo → "You defeated X", co-op → "You
   // cleared X", souls appended when earned. Reproduces the pre-W735 solo/co-op
   // rows so a lone win looks unchanged.
+  // W1437 — a win whose XP is outside the day's 100 (owner 2026-12-03, the header read 17 / 100 while the feed said +26: "that
+  // can be confusing to a user ... Maybe just put it in the hunter tab"): a weekly boss, one that takes days (solo or co-op), the
+  // raid. Its XP reads "on top", the header's word for it, and the day's line splits the two so its XP matches the header.
+  function _hunterWinOnTop(v) {
+    try {
+      if (!v || !v.id) return false;
+      if (v.coop) {
+        if (typeof AwakenedEconomy !== 'undefined' && v.id === AwakenedEconomy.RAID_BOSS) return true;
+        const c = (typeof COOP_BOSSES === 'object' && COOP_BOSSES) ? COOP_BOSSES[v.id] : null;
+        return !!c && (Number(c.coopWindowHours) || 24) > 24;
+      }
+      const cfg = (typeof BOSSES === 'object' && BOSSES) ? BOSSES[v.id] : null;
+      return !!cfg && (cfg.cadence === 'weekly' || (Number(cfg.streakTarget) || 1) > 1 || !!cfg.consecutiveDays || !!cfg.consecutiveNights);
+    } catch (_) { return false; }
+  }
+  function _hunterXpLabel(xp, top) { return '+' + (xp | 0).toLocaleString('en-US') + ' XP' + (top ? ' on top' : ''); }
   function _hunterBossVictoryRowHtml(v) {
     const time = _guildhallFormatRelativeTs(v.ts);
     const iconHtml = _guildhallActivityIconHtml('boss_kill');
     const verb = v.coop ? 'cleared' : 'defeated';
     const souls = ((v.souls | 0) > 0
       ? ' <span class="guildhall-activity-target-sub">· +' + (v.souls | 0).toLocaleString('en-US') + ' souls</span>' : '') +
-      (v.xp != null ? ' <span class="guildhall-activity-target-sub">· +' + (v.xp | 0).toLocaleString('en-US') + ' XP</span>' : '');   // W1426
+      (v.xp != null ? ' <span class="guildhall-activity-target-sub">· ' + _hunterXpLabel(v.xp, v.top) + '</span>' : '');   // W1426 · W1437
     return (
       '<div class="guildhall-activity-row">' + iconHtml +
         '<div class="guildhall-activity-text">' +
@@ -13692,7 +13708,7 @@
         ? '<span class="guildhall-boss-sub-rank" style="--rc:' + (typeof _lbRankColor === 'function' ? _lbRankColor(b.rk) : '#a78bfa') + '">' + esc(b.rk) + '</span>' : '';
       const coopTag = b.coop ? '<span class="guildhall-boss-sub-coop">CO-OP</span>' : '';
       const souls = (b.souls | 0) > 0 ? '<span class="guildhall-boss-sub-souls">+' + (b.souls | 0).toLocaleString('en-US') + '</span>' : '';
-      const xp = b.xp != null ? '<span class="guildhall-boss-sub-xp">+' + (b.xp | 0).toLocaleString('en-US') + ' XP</span>' : '';   // W1426
+      const xp = b.xp != null ? '<span class="guildhall-boss-sub-xp' + (b.top ? ' guildhall-boss-sub-xp--top' : '') + '">+' + (b.xp | 0).toLocaleString('en-US') + (b.top ? ' on top' : ' XP') + '</span>' : '';   // W1426 · W1437
       return '<div class="guildhall-boss-sub-row">' +
                '<span class="guildhall-boss-sub-name">' + rkChip + esc(b.name) + coopTag + '</span>' +
                '<span class="guildhall-boss-sub-pay">' + souls + xp + '</span>' +
@@ -13700,10 +13716,14 @@
     }).join('');
     // W1426 — the day's XP beside its souls, once every win in it has its XP (a day from before the record shows none)
     const allXp = g.bosses.every(function (b) { return b.xp != null; });
-    const totalXp = allXp ? g.bosses.reduce(function (t, b) { return t + (b.xp | 0); }, 0) : null;
+    // W1437 — the day's XP (what the header's 100 counts) and what came on top of it, apart
+    const dayXp = allXp ? g.bosses.reduce(function (t, b) { return t + (b.top ? 0 : (b.xp | 0)); }, 0) : null;
+    const topXp = allXp ? g.bosses.reduce(function (t, b) { return t + (b.top ? (b.xp | 0) : 0); }, 0) : 0;
+    const xpStr = dayXp == null ? '' : (dayXp > 0 || topXp <= 0)
+      ? ' <span class="guildhall-activity-target-sub">· +' + dayXp.toLocaleString('en-US') + ' XP</span>' + (topXp > 0 ? ' <span class="guildhall-activity-target-sub">· +' + topXp.toLocaleString('en-US') + ' on top</span>' : '')
+      : ' <span class="guildhall-activity-target-sub">· ' + _hunterXpLabel(topXp, true) + '</span>';
     const totalStr = ((g.totalSouls | 0) > 0
-      ? ' <span class="guildhall-activity-target-sub">· +' + (g.totalSouls | 0).toLocaleString('en-US') + ' souls</span>' : '') +
-      (totalXp != null ? ' <span class="guildhall-activity-target-sub">· +' + totalXp.toLocaleString('en-US') + ' XP</span>' : '');
+      ? ' <span class="guildhall-activity-target-sub">· +' + (g.totalSouls | 0).toLocaleString('en-US') + ' souls</span>' : '') + xpStr;
     return (
       '<div class="guildhall-activity-row guildhall-boss-group" data-boss-group="' + id + '" role="button" tabindex="0" aria-expanded="false">' +
         iconHtml +
@@ -13814,7 +13834,7 @@
           const d = Math.abs((Number(x.ts) || 0) - (v.ts || 0));
           if (d <= 60000 && d < bd) { bd = d; best = i; }
         });
-        if (best >= 0) { used.add(best); v.xp = Math.max(0, log[best].xp | 0); }
+        if (best >= 0) { used.add(best); v.xp = Math.max(0, log[best].xp | 0); v.top = _hunterWinOnTop(v); }
       });
     })();
 

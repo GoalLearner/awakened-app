@@ -22913,6 +22913,8 @@ button.guildhall-summary-tile:active {
   font-size: 0.72rem; font-weight: 700; letter-spacing: 0.3px;
   color: #a78bfa;
 }
+/* W1437 — XP outside the day's 100 reads "on top", quieter than the day's */
+.guildhall-boss-sub-xp--top { color: var(--text-secondary, #9a96b0); }
 .guildhall-boss-sub-souls {
   flex: none;
   font-family: "JetBrains Mono", ui-monospace, monospace;
