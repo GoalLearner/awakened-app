@@ -1059,6 +1059,15 @@ describe('W1267 — answering a summons never makes a second live hunt of the sa
     const res = await handleCoopBossJoin(createReq(), makeEnv(makeDb({ joinDup: false })), session('u2'), 'inst-1');
     expect(res.status).toBe(200);
   });
+  // W1442 — owner 2026-12-03: two Threefold Court summons, each naming him and RenDIESEL, refused each other, so neither
+  // could be answered. Only a hunt you lead or have joined stands in the way; an invite you have not answered does not.
+  it('only a hunt you lead or have joined counts as the twin, never an unanswered invite', async () => {
+    const log: string[] = [];
+    await handleCoopBossJoin(createReq(), makeEnv(makeDb({ joinDup: false }, log)), session('u2'), 'inst-1');
+    const q = log.find((s) => s.includes('W1267 join dup')) ?? '';
+    expect(q).toContain('i.challenger_user_id = ?');
+    expect(q).toContain('p.joined_at IS NOT NULL');
+  });
 });
 
 // ── W1339 — half-each duos (owner 2026-11-26: "one player can't carry the load so it has to be a 50/50 split") ──

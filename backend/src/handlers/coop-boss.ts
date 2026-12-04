@@ -1286,6 +1286,10 @@ export async function handleCoopBossJoin(
   // (owner 2026-11-21: one live hunt per pair per boss). Ricin's Twin Maw invite to Anthony waited from
   // 11/20 7:30 AM PST until 11/21 11:16 AM, by when the midnight pass had made their automatic Twin Maw.
   // The invite stays: it can be answered once the other hunt ends, or declined.
+  // W1442 — only a hunt you are IN stands in the way: one you lead, or one you have joined. An invite you have not answered
+  // is not yours yet (owner 2026-12-03, 11:00 PM PST: Julius's and Ricin's Threefold Court summons each named him and
+  // RenDIESEL, so each refused the other, his Accept all was refused twice and the Co-op tab still read 2: "i've already
+  // answered"). The first answer now goes through; the second is the true twin and says so.
   {
     const others = Array.from(new Set(participantIds(row).filter((u) => !!u && u !== session.userId)));
     if (others.length) {
@@ -1294,12 +1298,12 @@ export async function handleCoopBossJoin(
       const twin = await env.DB.prepare(
         `SELECT 1 AS dup, i.id AS id FROM coop_boss_instances i /* W1267 join dup */
           WHERE i.boss_id = ? AND i.id <> ? AND i.status IN ('pending','active')
-            AND ( i.challenger_user_id = ? OR i.partner_user_id = ? OR i.partner2_user_id = ?
-                  OR EXISTS (SELECT 1 FROM coop_boss_participants p WHERE p.instance_id = i.id AND p.user_id = ?) )
+            AND ( i.challenger_user_id = ?
+                  OR EXISTS (SELECT 1 FROM coop_boss_participants p WHERE p.instance_id = i.id AND p.user_id = ? AND p.joined_at IS NOT NULL) )
             AND ( i.challenger_user_id IN (${inList}) OR i.partner_user_id IN (${inList}) OR i.partner2_user_id IN (${inList})
                   OR EXISTS (SELECT 1 FROM coop_boss_participants p2 WHERE p2.instance_id = i.id AND p2.user_id IN (${inList})) )
           LIMIT 1`,
-      ).bind(row.boss_id, row.id, me, me, me, me, ...others, ...others, ...others, ...others).first<{ dup: number; id?: string }>();
+      ).bind(row.boss_id, row.id, me, me, ...others, ...others, ...others, ...others).first<{ dup: number; id?: string }>();
       if (twin) return jsonError(409, 'ALREADY_ACTIVE', await twinDetail(env, me, others, twin.id));
     }
   }

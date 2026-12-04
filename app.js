@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.1';   // 4.0.1 (W1432): floor 103, Eternal Form, the Ascent's music on by default. 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.1-w1440';   // 4.0.1
+  const APP_BUILD_TAG = '4.0.1-w1442';   // 4.0.1
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -72707,13 +72707,34 @@
     return out;
   }
   function _coopNames(names) { return names.length <= 2 ? names.join(' and ') : names.length + ' hunters'; }
+  // W1442 — am I IN this hunt: I lead it, or I have joined it (an unanswered seat is not in it yet).
+  function _coopIamIn(y) {
+    if (!y) return false;
+    if (y.role === 'challenger') return true;
+    if (Array.isArray(y.party) && y.party.length) { const me = _coopMyId(); for (let i = 0; i < y.party.length; i++) { const p = y.party[i]; if (p && p.user_id === me) return p.role === 'challenger' || !!p.joined; } return false; }
+    if (y.role === 'partner') return !!(y.partner && y.partner.joined);
+    if (y.role === 'partner2') return !!(y.partner2 && y.partner2.joined);
+    return false;
+  }
+  // W1442 — an invite you cannot accept: you are already IN a live or pending hunt of this boss with one of its hunters (the
+  // server refuses it: one hunt per pair per boss). It waits on a Decline, not an answer, so it does not count as waiting on you
+  // (owner 2026-12-03, 11:00 PM PST: "That 2 notification should only appear on the hunter that is yet to answer").
+  function _coopInviteBlocked(x, list) {
+    if (!x || !Array.isArray(list)) return false;
+    const theirs = {}; _coopOthers(x).forEach(function (o) { if (o && o.user_id) theirs[o.user_id] = 1; });
+    return list.some(function (y) {
+      if (!y || y.id === x.id || y.boss_id !== x.boss_id || (y.status !== 'pending' && y.status !== 'active') || !_coopIamIn(y)) return false;
+      return _coopOthers(y).some(function (o) { return o && theirs[o.user_id]; });
+    });
+  }
+  function _coopOwedAnswers(list) { const a = Array.isArray(list) ? list : []; return a.filter(function (x) { return x && x.id && _coopIsMyInvite(x) && !_coopInviteBlocked(x, a); }); }
   // The Co-op tab carries the count of pacts waiting on your answer until you answer them (a summons banner can be closed;
   // this cannot).
   function _coopTabBadgePaint(res) {
     if (!res || !res.ok) return;
     const tb = document.getElementById('tab-quests-badge'); if (!tb) return;
     const seen = {}; let n = 0;
-    (Array.isArray(res.instances) ? res.instances : []).forEach(function (x) { if (x && x.id && !seen[x.id] && _coopIsMyInvite(x)) { seen[x.id] = 1; n++; } });
+    _coopOwedAnswers(res.instances).forEach(function (x) { if (!seen[x.id]) { seen[x.id] = 1; n++; } });   // W1442 — not one you cannot accept
     tb.textContent = n > 99 ? '99+' : String(n);
     tb.classList.toggle('hidden', !(n > 0));
     const btn = document.getElementById('tab-quests');
@@ -74082,8 +74103,9 @@
     // W554 — pass the full invite set so the banner can offer "Accept all N".
     // W1438 — the first one you have not closed: closing the oldest no longer hides every summons after it
     try {
-      const closed = _coopBannerDismissed(), open = allInvites.filter(function (x) { return x && x.id && closed.indexOf(x.id) < 0; });
-      if (open.length) _coopShowInviteBanner(open[0], allInvites); else if (!firstInvite) _coopHideInviteBanner();
+      const owed = _coopOwedAnswers(list);   // W1442 — Accept all answers only what can be accepted
+      const closed = _coopBannerDismissed(), open = owed.filter(function (x) { return closed.indexOf(x.id) < 0; });
+      if (open.length) _coopShowInviteBanner(open[0], owed); else if (!owed.length) _coopHideInviteBanner();
     } catch (_) {}
   }
 
@@ -74138,7 +74160,7 @@
       } else {
         let h = '<span class="pe-ava a1">' + esc(inits[0] || 'H') + '</span>';
         if (inits[1]) h += '<span class="pe-ava a2">' + esc(inits[1]) + '</span>';
-        const _mine = pending.filter(_coopIsMyInvite).length;   // W1438 — the count is what waits on you
+        const _mine = _coopOwedAnswers(src).length;   // W1438 — the count is what waits on you · W1442 that you can answer
         if (state === 'pending' && _mine > 0) h += '<span class="pe-count">' + _mine + '</span>';
         emblem.innerHTML = h;
       }
@@ -74147,7 +74169,7 @@
     if (standing) {
       if (state === 'pending') {
         // W1438 — who it waits on: you first; otherwise the allies who have not answered
-        const mine = pending.filter(_coopIsMyInvite).length, names = [];
+        const mine = _coopOwedAnswers(src).length, names = [];   // W1442
         if (!mine) pending.forEach(function (x) { _coopWaitingOn(x).names.forEach(function (a) { if (names.indexOf(a) < 0) names.push(a); }); });
         standing.innerHTML = '<span class="dot"></span><b>' + (mine ? mine + ' waiting on you' : names.length ? 'Waiting on ' + esc(_coopNames(names)) : pending.length + ' pending') + '</b>';
       } else if (state === 'live') {
