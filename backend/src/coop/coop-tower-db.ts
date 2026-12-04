@@ -16,23 +16,69 @@ export const COOP_GATE_TIER = ['A'] as const;
 /** The app's "by their own rank" boss XP (Settings > How XP works): 60 at A, 75 at S. */
 const XP_BY_TIER: Record<string, number> = { A: 60, S: 75 };
 
-/** What a fight pays one hunter (the end frame's `rewards`). first = this hunter's first-clear row was NEW (spec §5);
- *  otherwise souls / xp are 0. tier = the gate's hidden XP tier (never shown). */
+/** One drop from a kill. kind: relic (one of the gate's relic table), helm (the gate's mythic, once), bg (its card
+ *  background, once), shadow (its mythic shadow, once). id = the app's id (CARDS / CARD_BG_CATALOG / the shadow's id). */
+export interface CoopLootItem { kind: 'relic' | 'helm' | 'bg' | 'shadow'; id: string }
+
+/** What a fight pays one hunter (the end frame's `rewards`).
+ *  W1435 (owner 2026-12-03, "build all the gate 1 loot"): EVERY kill pays the gate's kill souls and rolls the loot, for
+ *  each hunter on their own. first = this hunter's first clear of the gate (the once-ever XP, spec §5); kills = this
+ *  hunter's kills after this fight (the title counts them); tier = the gate's hidden XP tier (never shown). */
 export interface CoopTowerReward {
   first: boolean;
   souls: number;
   xp: number;
   tier: string;
+  kills: number;
+  loot: CoopLootItem[];
 }
 
+/** W1435 — Gate 1's drops. Rates from the cost/reward sim (scratchpad econ, 2026-12-03): two maxed hunters win about
+ *  38% with the standard bag, so a kill costs about 4,150 souls in tolls and supplies; at these odds every relic in the
+ *  table drops 1 in 30 (the A-rank bosses' ultra odds are 1 in 25), the helm lands in a median 21 kills and the card
+ *  background about with the 50-kill title. Rolls are independent; the helm, the background and the shadow come once. */
+export const GATE_LOOT = Object.freeze({
+  1: Object.freeze({
+    souls: 1500,
+    relic: Object.freeze({ oneIn: 6, ids: Object.freeze(['crown_of_eternal_night', 'mantle_of_the_sovereign', 'greaves_of_the_umbral_throne', 'grips_of_the_third_night', 'striders_of_the_waking_march']) }),
+    helm: Object.freeze({ oneIn: 30, id: 'gatewarden_helm' }),
+    bg: Object.freeze({ oneIn: 75, id: 'bg-gatewarden' }),
+    shadow: Object.freeze({ oneIn: 5, id: 'gate_gatewarden' }),
+    title: Object.freeze({ kills: 50, id: 'gate_blood_red' }),
+  }),
+} as const);
+type GateLoot = (typeof GATE_LOOT)[1];
+function gateLoot(floor: number): GateLoot { return (GATE_LOOT as Record<number, GateLoot>)[Math.floor(floor)] || GATE_LOOT[1]; }
+
+/** A seeded roll: the same fight and hunter always roll the same (a retried win batch pays what the first try rolled). */
+function lootRng(key: string): () => number {
+  let h = 2166136261;
+  for (let i = 0; i < key.length; i++) { h ^= key.charCodeAt(i); h = Math.imul(h, 16777619); }
+  let a = h >>> 0;
+  return () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+}
+/** One hunter's loot for one kill. owned = the once-ever items this hunter already has ('helm' | 'bg' | 'shadow'):
+ *  those are not rolled again. Always rolls in the same order (shadow, helm, background, relic). */
+export function rollGateLoot(floor: number, fightId: string, userId: string, owned: ReadonlySet<string>): CoopLootItem[] {
+  const L = gateLoot(floor), r = lootRng(fightId + '|' + userId + '|' + floor), out: CoopLootItem[] = [];
+  const once = (kind: 'shadow' | 'helm' | 'bg', oneIn: number, id: string) => { const hit = r() < 1 / oneIn; if (hit && !owned.has(kind)) out.push({ kind, id }); };
+  once('shadow', L.shadow.oneIn, L.shadow.id);
+  once('helm', L.helm.oneIn, L.helm.id);
+  once('bg', L.bg.oneIn, L.bg.id);
+  if (r() < 1 / L.relic.oneIn) out.push({ kind: 'relic', id: L.relic.ids[Math.min(L.relic.ids.length - 1, Math.floor(r() * L.relic.ids.length))] });
+  return out;
+}
+const ONCE_KINDS = new Set(['helm', 'bg', 'shadow']);
+
+/** The first-clear part of a reward (the once-ever XP); the kill's souls and loot are added by persistWin. */
 export function coopTowerReward(floor: number): CoopTowerReward {
   const f = Math.max(1, Math.min(COOP_GATE_TIER.length, Math.floor(floor)));
   const tier = COOP_GATE_TIER[f - 1];
-  return { first: true, souls: 150 + 25 * f, xp: XP_BY_TIER[tier], tier };
+  return { first: true, souls: gateLoot(f).souls, xp: XP_BY_TIER[tier], tier, kills: 0, loot: [] };
 }
-/** A fight that paid this hunter nothing (a rematch of a cleared floor, a loss, an abandoned fight). */
+/** A fight that paid this hunter nothing (a loss, an abandoned fight, a win batch that never landed). */
 export function coopTowerNoReward(floor: number): CoopTowerReward {
-  return { first: false, souls: 0, xp: 0, tier: COOP_GATE_TIER[Math.max(1, Math.min(COOP_GATE_TIER.length, Math.floor(floor))) - 1] };
+  return { first: false, souls: 0, xp: 0, tier: COOP_GATE_TIER[Math.max(1, Math.min(COOP_GATE_TIER.length, Math.floor(floor))) - 1], kills: 0, loot: [] };
 }
 
 /** A pair of friends, sorted (the bonds / clears key). */
@@ -47,7 +93,7 @@ export interface PersistWinArgs {
   now?: number;
 }
 export interface PersistWinResult {
-  /** per seat: what this fight paid (first: false, 0 / 0 when that hunter had cleared the floor before) */
+  /** per seat: what this fight paid (kill souls + loot every kill; xp only on the hunter's first clear) */
   rewards: [CoopTowerReward, CoopTowerReward];
   /** the pair's Bond after this fight (floors cleared together) */
   bond: number;
@@ -70,7 +116,19 @@ export async function persistWin(env: Env, a: PersistWinArgs): Promise<PersistWi
   const reward = (uid: string) => env.DB.prepare(
     `INSERT OR IGNORE INTO coop_tower_rewards (user_id, floor, granted_at, room, souls, xp, title)
        SELECT ?, ?, ?, ?, ?, ?, ? WHERE ${UNAPPLIED}`,
-  ).bind(uid, a.floor, now, id, rw.souls, rw.xp, null, id);   // title: no gate pays one yet
+  ).bind(uid, a.floor, now, id, 0, rw.xp, null, id);   // the first clear: its XP (the kill's souls are on the kill row)
+  // W1435 — the loot, rolled before the batch from what each hunter already owns (a retry rolls the same: seeded).
+  const ownedRows = await env.DB.prepare('SELECT user_id, item FROM coop_gate_once WHERE user_id IN (?, ?)')
+    .bind(a.users[0], a.users[1]).all<{ user_id: string; item: string }>();
+  const owned = (uid: string) => new Set((ownedRows.results || []).filter((r) => String(r.user_id) === uid).map((r) => String(r.item)));
+  const loot = a.users.map((uid) => rollGateLoot(a.floor, id, uid, owned(uid)));
+  const L = gateLoot(a.floor);
+  const killRow = (k: 0 | 1) => env.DB.prepare(
+    `INSERT OR IGNORE INTO coop_gate_kills (fight_id, user_id, floor, souls, loot, at) SELECT ?, ?, ?, ?, ?, ? WHERE ${UNAPPLIED}`,
+  ).bind(id, a.users[k], a.floor, L.souls, JSON.stringify(loot[k]), now, id);
+  const onceRows = ([0, 1] as const).flatMap((k) => loot[k].filter((x) => ONCE_KINDS.has(x.kind)).map((x) => env.DB.prepare(
+    `INSERT OR IGNORE INTO coop_gate_once (user_id, item, fight_id, at) SELECT ?, ?, ?, ? WHERE ${UNAPPLIED}`,
+  ).bind(a.users[k], x.kind, id, now, id)));
   await env.DB.batch([
     env.DB.prepare(
       'INSERT OR IGNORE INTO coop_tower_clears (id, floor, user_lo, user_hi, rounds, won_at, room, applied) VALUES (?, ?, ?, ?, ?, ?, ?, 0)',
@@ -94,6 +152,9 @@ export async function persistWin(env: Env, a: PersistWinArgs): Promise<PersistWi
     ).bind(lo, hi, a.floor, a.rounds, now, now, id),
     reward(a.users[0]),
     reward(a.users[1]),
+    killRow(0),
+    killRow(1),
+    ...onceRows,
     env.DB.prepare('UPDATE coop_tower_clears SET applied = 1 WHERE id = ?').bind(id),
   ]);
   // Read back what THIS fight paid (a reward row whose room is this fight) and the pair's Bond.
@@ -101,8 +162,30 @@ export async function persistWin(env: Env, a: PersistWinArgs): Promise<PersistWi
     .bind(a.floor, id, a.users[0], a.users[1]).all<{ user_id: string }>();
   const mine = new Set((paid.results || []).map((r) => String(r.user_id)));
   const bondRow = await env.DB.prepare('SELECT clears FROM coop_tower_bonds WHERE user_lo = ? AND user_hi = ?').bind(lo, hi).first<{ clears: number }>();
-  const out = (uid: string): CoopTowerReward => (mine.has(uid) ? { ...rw } : coopTowerNoReward(a.floor));
+  // W1435 — what THIS fight's kill rows say (a replayed batch reads the first try's rows), a once-ever item only when its
+  // once row is this fight's (never twice), and each hunter's kills after it.
+  const kills = await env.DB.prepare('SELECT user_id, souls, loot FROM coop_gate_kills WHERE fight_id = ?').bind(id).all<{ user_id: string; souls: number; loot: string }>();
+  const onceMine = await env.DB.prepare('SELECT user_id, item FROM coop_gate_once WHERE fight_id = ?').bind(id).all<{ user_id: string; item: string }>();
+  const progRows = await env.DB.prepare('SELECT user_id, clears FROM coop_tower_progress WHERE user_id IN (?, ?)').bind(a.users[0], a.users[1]).all<{ user_id: string; clears: number }>();
+  const out = (uid: string): CoopTowerReward => {
+    const k = (kills.results || []).find((r) => String(r.user_id) === uid);
+    const base = mine.has(uid) ? { ...rw } : { ...coopTowerNoReward(a.floor) };
+    if (!k) return base;   // no kill row: nothing was paid (cannot happen once the batch landed)
+    let items: CoopLootItem[] = [];
+    try { const v = JSON.parse(String(k.loot || '[]')); if (Array.isArray(v)) items = v; } catch { items = []; }
+    const mineOnce = new Set((onceMine.results || []).filter((r) => String(r.user_id) === uid).map((r) => String(r.item)));
+    items = items.filter((x) => x && typeof x.id === 'string' && (!ONCE_KINDS.has(x.kind) || mineOnce.has(x.kind)));
+    const p = (progRows.results || []).find((r) => String(r.user_id) === uid);
+    return { ...base, souls: Number(k.souls) || 0, kills: Number(p?.clears ?? 0) || 0, loot: items };
+  };
   return { rewards: [out(a.users[0]), out(a.users[1])], bond: Number(bondRow?.clears ?? 0) || 0 };
+}
+
+/** W1435 — the once-ever Gate drops a hunter owns ('helm' | 'bg' | 'shadow'), for the app to give back what a lost save
+ *  dropped (/me). */
+export async function coopGateOwned(env: Env, uid: string): Promise<string[]> {
+  const rows = await env.DB.prepare('SELECT item FROM coop_gate_once WHERE user_id = ? ORDER BY item').bind(uid).all<{ item: string }>();
+  return (rows.results || []).map((r) => String(r.item));
 }
 
 /** The pair's Bond now (0 when they have never cleared a floor together). */

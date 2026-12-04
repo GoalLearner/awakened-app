@@ -39308,3 +39308,51 @@ html.v4 #hunt-row.hunt-row--idle .hunt-row-idle-text b{font-weight:700;color:#f5
 @media (prefers-reduced-motion: reduce) {
   .ct-foe.ct-hit .ct-spr, .ct-foe.ct-atk .ct-spr, .ct-stage.ct-shake, .ct-link.pop, .ct-pairrow .ct-av.wait { animation: none !important; }
 }
+/* W1435 — Co-op Gates loot: the drop table under the boss, the drops on the result screen, the mythic gate shadow */
+.ct-dt { display: flex; flex-direction: column; gap: 6px; width: 100%; margin-top: 12px; padding: 12px 14px; background: var(--tw-card); border: 1px solid var(--tw-line); border-radius: 16px; opacity: 0; transform: translateY(14px); transition: opacity 0.6s ease 0.14s, transform 0.6s cubic-bezier(0.2,0.7,0.2,1) 0.14s; }
+.tw.ready .ct-dt { opacity: 1; transform: none; }
+.ct-dt-hd { display: flex; align-items: center; gap: 8px; margin-bottom: 2px; }
+.ct-dt-hd .t { font: 800 11px/1 var(--tw-mono); letter-spacing: 0.16em; color: var(--tw-ink); }
+.ct-dt-hd .s { margin-left: auto; display: inline-flex; align-items: center; gap: 5px; font: 800 10px/1 var(--tw-mono); letter-spacing: 0.1em; color: var(--tw-gold); white-space: nowrap; }
+.ct-dt-row { display: grid; grid-template-columns: 38px minmax(0,1fr) auto; align-items: center; gap: 10px; min-height: 44px; }
+.ct-dt-row .pic { position: relative; width: 38px; height: 38px; border-radius: 9px; overflow: hidden; border: 1px solid var(--tw-line); background: #07070b; display: flex; align-items: center; justify-content: center; }
+.ct-dt-row .pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ct-dt-row .pic .x { position: absolute; right: 1px; bottom: 1px; padding: 1px 3px; border-radius: 4px; background: rgba(0,0,0,0.8); font: 800 8px/1.2 var(--tw-mono); color: var(--tw-ink); }
+.ct-dt-row .nm { font: 600 13px/1.25 -apple-system, system-ui, sans-serif; color: var(--tw-ink); overflow-wrap: anywhere; }
+.ct-dt-row .od { font: 800 10px/1 var(--tw-mono); letter-spacing: 0.08em; color: var(--tw-ink2); white-space: nowrap; }
+.ct-dt-row.mythic .pic { border-color: rgba(245,184,66,0.6); }
+.ct-dt-row.ultra .pic { border-color: rgba(167,139,250,0.55); }
+.ct-dt-row.shadow .pic { border-color: rgba(139,92,246,0.55); background: radial-gradient(70% 70% at 50% 40%, #2a1747, #07070b 80%); }
+.ct-dt-row.title .pic { border-color: rgba(229,72,77,0.55); }
+.ct-dt-row.have .od { color: var(--tw-teal); }
+.ct-dt-row .gem, .ct-drop .gem { width: 12px; height: 12px; transform: rotate(45deg); background: #e5484d; box-shadow: 0 0 10px rgba(229,72,77,0.7); border-radius: 2px; }
+.ct-shimg { filter: brightness(0.18) saturate(0) drop-shadow(0 0 4px rgba(139,92,246,0.95)); object-fit: contain !important; }
+.ct-bgimg { object-position: 66% 50%; }
+@media (prefers-reduced-motion: reduce) { .ct-dt { transition: none; opacity: 1; transform: none; } }
+.ct-drops { position: relative; margin-top: 14px; padding: 12px; border-radius: 14px; border: 1px solid var(--tw-line); background: rgba(255,255,255,0.02); text-align: left; }
+.ct-drops-hd { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.ct-kc { margin-left: auto; font: 800 10px/1 var(--tw-mono); letter-spacing: 0.12em; color: var(--tw-ink2); }
+.ct-droplist { display: flex; flex-direction: column; gap: 8px; }
+.ct-drop { display: grid; grid-template-columns: 52px minmax(0,1fr); align-items: center; gap: 12px; padding: 6px; border-radius: 12px; border: 1px solid var(--tw-line); background: #0b0a16; animation: ct-drop-in 0.5s cubic-bezier(0.2,0.7,0.2,1) both; }
+.ct-drop:nth-child(2) { animation-delay: 0.15s; } .ct-drop:nth-child(3) { animation-delay: 0.3s; } .ct-drop:nth-child(4) { animation-delay: 0.45s; } .ct-drop:nth-child(5) { animation-delay: 0.6s; }
+.ct-drop .pic { width: 52px; height: 52px; border-radius: 10px; overflow: hidden; background: #07070b; display: flex; align-items: center; justify-content: center; }
+.ct-drop .pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ct-drop .txt { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.ct-drop .nm { font: 700 15px/1.2 var(--tw-serif); color: var(--tw-ink); overflow-wrap: anywhere; }
+.ct-drop .k { font: 800 9px/1.2 var(--tw-mono); letter-spacing: 0.14em; color: var(--tw-ink2); }
+.ct-drop.mythic { border-color: rgba(245,184,66,0.6); box-shadow: 0 0 18px rgba(245,184,66,0.18); }
+.ct-drop.mythic .k { color: var(--tw-gold); }
+.ct-drop.ultra { border-color: rgba(167,139,250,0.5); }
+.ct-drop.ultra .k { color: #c4b5fd; }
+.ct-drop.shadow { border-color: rgba(139,92,246,0.6); box-shadow: 0 0 18px rgba(139,92,246,0.2); }
+.ct-drop.shadow .pic { background: radial-gradient(70% 70% at 50% 40%, #2a1747, #07070b 80%); }
+.ct-drop.shadow .k { color: #c4b5fd; }
+.ct-drop.bg .k { color: var(--tw-teal); }
+.ct-drop.title { border-color: rgba(229,72,77,0.55); }
+.ct-drop.title .k { color: #ff9a9a; }
+.ct-nodrop { margin: 0; font: 600 12.5px/1.35 -apple-system, system-ui, sans-serif; color: var(--tw-ink2); }
+@keyframes ct-drop-in { from { opacity: 0; transform: translateY(8px) scale(0.98); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .ct-drop { animation: none; } }
+.shr-row--mythic { border-color: rgba(245,184,66,0.45) !important; }
+.shr-art--gate, .arise-art--gate { filter: brightness(0.2) saturate(0) drop-shadow(0 0 6px rgba(139,92,246,0.95)); object-fit: contain; }
+.shr-toggle.shr-fixed { pointer-events: none; }

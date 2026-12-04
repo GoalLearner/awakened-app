@@ -6,8 +6,9 @@
  * Pinned here:
  *   - beating floor 100 gives it; a hunter already past 100 has it on the next open, once; a lost one comes back;
  *   - floor 99 does not; a corrupt save is never written over;
- *   - it is the strongest ring, a Wakeful Vigil piece, never bought, never sold, never dropped, and it upgrades;
- *   - it sits in the MYTHIC row (n / 4) and says UNTRADEABLE; the reveal names the floor, never a boss or a drop rate;
+ *   - it is the strongest ring, a Wakeful Vigil piece, never bought, never sold, never dropped, and it comes fully upgraded
+ *     (W1435: every mythic does);
+ *   - it sits in the MYTHIC row (n / 5 since W1435's Gatewarden's Helm) and says UNTRADEABLE; the reveal names the floor, never a boss or a drop rate;
  *   - it is not a dropped mythic: no background or feed event for finding one.
  */
 import { test, expect, Page } from '@playwright/test';
@@ -89,13 +90,13 @@ test.describe('W1358 — the Signet of the Second Awakened', () => {
     expect(r.over).toEqual([]);   // nothing is painted beneath the dark layer
   });
 
-  test('floor 99 does not have it; the row reads 0 / 4 and the sheet says how', async ({ page }) => {
+  test('floor 99 does not have it; the row reads 0 / 5 and the sheet says how', async ({ page }) => {
     await boot(page, { cleared: 99 });
     await page.waitForTimeout(6000);
     expect((await entry(page)).count).toBe(0);
     await items(page);
     const sec = page.locator('#pokedex-sections .pokedex-section--mythic');
-    await expect(sec.locator('.pokedex-section-count')).toHaveText('0 / 4');
+    await expect(sec.locator('.pokedex-section-count')).toHaveText('0 / 5');   // W1435: + the Gatewarden's Helm
     await expect(page.locator('#pokedex-sections .pokedex-section--ultra_rare .pokedex-section-count')).toHaveText(/\/ 36$/);   // the ultra-rares stay 36
     const cell = sec.locator('.pokedex-card[data-card-id="' + RING + '"]');
     await expect(cell.locator('.archive-mystery-hint')).toHaveText('Beat Ascent floor 100');
@@ -115,7 +116,7 @@ test.describe('W1358 — the Signet of the Second Awakened', () => {
     expect((await entry(page)).count).toBe(1);
   });
 
-  test('never bought, never sold, never dropped; it upgrades', async ({ page }) => {
+  test('never bought, never sold, never dropped; it comes fully upgraded', async ({ page }) => {
     await boot(page, { cleared: 100, souls: 500000 });
     await expect.poll(async () => (await entry(page)).count, { timeout: 15_000 }).toBe(1);
     const r = await page.evaluate((id) => {
@@ -124,7 +125,7 @@ test.describe('W1358 — the Signet of the Second Awakened', () => {
       return { buy: w.canBuyRelic(id).ok, sell: w.canSellRelic(id).ok, didBuy: w.buyRelic(id).ok, didSell: w.sellRelic(id).ok, src: w.__relicSources(id), up: cost.ok || cost.reason, count: w.Drops.state.cards[id].count };
     }, RING);
     expect(r).toMatchObject({ buy: false, sell: false, didBuy: false, didSell: false, src: [], count: 1 });
-    expect([true, 'insufficient']).toContain(r.up);   // an upgrade is offered; only souls can stop it
+    expect(r.up).toBe('maxed');   // W1435: every mythic comes fully upgraded (was: an upgrade offered)
     const pools = await page.evaluate((id) => {
       const w = window as any, B = w.Drops.BOSSES || {};
       return Object.keys(B).filter((k) => JSON.stringify(B[k]).indexOf(id) !== -1);
@@ -150,7 +151,7 @@ test.describe('W1358 — the Signet of the Second Awakened', () => {
     await items(page);
     const cell = page.locator('.pokedex-section--mythic .pokedex-card[data-card-id="' + RING + '"]');
     await expect(cell.locator('.archive-item-source')).toHaveText('Ascent floor 100');
-    await expect(cell.locator('.pdx-pwr .pn')).toHaveText('60');
+    await expect(cell.locator('.pdx-pwr .pn')).toHaveText('77');   // fully upgraded, whatever the save says (W1435)
     await cell.evaluate((n) => (n as HTMLElement).click());
     await expect(page.locator('#carddetail-source')).toHaveText('Beat floor 100 of the Ascent. Can’t be bought or sold.');
     await expect(page.locator('#carddetail-acquired')).toHaveText(/^Earned /);

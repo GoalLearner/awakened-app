@@ -611,13 +611,13 @@ describe('Co-op Gates — bosses, Hold, downed, Alone, the bag', () => {
   }
   const firstFoeBlow = (ev: any[]) => ev.findIndex((e) => (e.t === 'hit' || e.t === 'miss') && /^f/.test(e.who));
 
-  it('Gate 1 is a boss: toll 100, kill souls 250, a second phase at half; the drafts keep their shapes (twins, three forms)', () => {
+  it('Gate 1 is a boss: toll 100, kill souls 1,500, a second phase at half; the drafts keep their shapes (twins, three forms)', () => {
     const g = C.COOP_FLOORS[0];
-    expect(g).toMatchObject({ boss: true, toll: 100, souls: 250, formAt: [0.5] });
+    expect(g).toMatchObject({ boss: true, toll: 100, souls: 1500, formAt: [0.5] });
     expect(g.forms!.length).toBe(2);
     expect(D[8].forms).toBeUndefined(); expect(D[8].foes.length).toBe(2);
     expect(D[10].forms.length).toBe(3); expect(D[10].formAt).toEqual([0.66, 0.33]);
-    expect(C.coopView(start(1, [ALICE, BOB], 1))).toMatchObject({ floor: 1, toll: 100, souls: 250, boss: true, name: 'The Gatewarden' });
+    expect(C.coopView(start(1, [ALICE, BOB], 1))).toMatchObject({ floor: 1, toll: 100, souls: 1500, boss: true, name: 'The Gatewarden' });
     expect(C.coopView(start(3, [ALICE, BOB], 1))).toMatchObject({ floor: 3, name: 'Doom' });   // a draft runs as numbered
   });
 

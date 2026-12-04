@@ -120,6 +120,8 @@ export async function handleAccountDelete(
   await bestEffortDelete(env, 'DELETE FROM coop_tower_clears WHERE user_lo = ? OR user_hi = ?', uid, uid);
   await bestEffortDelete(env, 'DELETE FROM coop_tower_invites WHERE host_id = ? OR guest_id = ?', uid, uid);
   await bestEffortDelete(env, 'DELETE FROM coop_tower_seen WHERE user_id = ?', uid);
+  await bestEffortDelete(env, 'DELETE FROM coop_gate_kills WHERE user_id = ?', uid);   // W1435
+  await bestEffortDelete(env, 'DELETE FROM coop_gate_once WHERE user_id = ?', uid);
   // W1212 — the shared step ranking (0076) lists user ids; drop it, the next read rebuilds it
   await bestEffortDelete(env, 'DELETE FROM steps_rank_cache');
 

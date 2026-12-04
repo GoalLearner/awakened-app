@@ -13,7 +13,7 @@ import { areAcceptedFriends } from './coop-boss';
 import { blockedBetween } from './board';
 import { COOP_FLOORS, coopSanitize } from '../coop/coop-core.js';
 import { COOP_LOBBY_MS } from '../coop/coop-room';
-import { coopBestFloors, coopBond } from '../coop/coop-tower-db';
+import { coopBestFloors, coopBond, coopGateOwned, GATE_LOOT } from '../coop/coop-tower-db';
 
 export const COOP_PUSH_GAP_MS = 10 * 60_000;      // at most one invite push per pair per 10 minutes
 const ACTIVE_FRESH_MS = 2 * 3600_000;              // a room index row this old is not offered as "rejoin"
@@ -214,7 +214,8 @@ export async function handleCoopTowerInvites(_request: Request, env: Env, sessio
   return jsonOk({ ok: true, invites, mine });
 }
 
-// GET /v1/coop-tower/me -> { ok, bestFloor, clears, bonds, cleared, floors, active, ready }
+// GET /v1/coop-tower/me -> { ok, bestFloor, clears, bonds, cleared, floors, active, ready, owned, loot }
+// owned: the once-ever Gate drops this hunter has (W1435: helm | bg | shadow); loot: the drop table the Gates screen shows
 // ready: the user ids of your accepted friends whose app has Co-op Gates (the picker marks the rest "Needs the update")
 export async function handleCoopTowerMe(_request: Request, env: Env, session: SessionPayload): Promise<Response> {
   const rl = await env.RL_HALL_READ.limit({ key: session.userId });
@@ -249,6 +250,8 @@ export async function handleCoopTowerMe(_request: Request, env: Env, session: Se
     floors: COOP_FLOORS.map((f) => ({ floor: f.floor, name: f.name, twist: f.twist, tagline: f.tagline, recPower: Math.round(f.recPower * DISPLAY_POWER), recPowerRaw: f.recPower, boss: !!f.boss })),
     active: act ? { code: act.code, floor: Number(act.floor), partner: String((act.host_id === uid ? act.guest_alias : act.host_alias) || '') } : null,
     ready: (readyRows.results || []).map((r) => String(r.uid)),
+    owned: await coopGateOwned(env, uid),
+    loot: GATE_LOOT[1],
   });
 }
 

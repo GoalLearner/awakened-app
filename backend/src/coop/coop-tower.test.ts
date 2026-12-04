@@ -15,7 +15,7 @@ import {
   handleCoopTowerLeave, handleCoopTowerInvites, handleCoopTowerMe, handleCoopTowerBoard, coopCombatant,
 } from '../handlers/coop-tower';
 import { CoopRoom, type CoopRoomState } from './coop-room';
-import { persistWin, coopTowerReward } from './coop-tower-db';
+import { persistWin, coopTowerReward, rollGateLoot, coopGateOwned, GATE_LOOT } from './coop-tower-db';
 import { coopStart, coopAutoMove, coopResolveRound, coopSanitize } from './coop-core.js';
 
 let db: Database.Database;
@@ -329,8 +329,9 @@ describe('rewards: written once', () => {
   it('the batch is guarded: the same fight twice changes nothing; a rematch pays nothing but adds Bond', async () => {
     const args = { fightId: 'fight-a', code: 'AAAAAA', floor: 1, rounds: 14, users: ['jul', 'ric'] as [string, string], now: 1000 };
     const r1 = await persistWin(E, args);
-    expect(r1.rewards[0]).toEqual({ first: true, souls: 175, xp: 60, tier: 'A' });
-    expect(r1.rewards[1]).toEqual(r1.rewards[0]);
+    // W1435: 1,500 souls every kill, the first clear's XP once, each hunter's own seeded loot and kill count
+    expect(r1.rewards[0]).toEqual({ first: true, souls: 1500, xp: 60, tier: 'A', kills: 1, loot: rollGateLoot(1, 'fight-a', 'jul', new Set()) });
+    expect(r1.rewards[1]).toEqual({ first: true, souls: 1500, xp: 60, tier: 'A', kills: 1, loot: rollGateLoot(1, 'fight-a', 'ric', new Set()) });
     expect(r1.bond).toBe(1);
     const r2 = await persistWin(E, args);   // replaying the end
     expect(r2).toEqual(r1);
@@ -339,16 +340,17 @@ describe('rewards: written once', () => {
     expect(db.prepare('SELECT clears, best_floor, best_rounds FROM coop_tower_bonds').get()).toEqual({ clears: 1, best_floor: 1, best_rounds: 14 });
     expect(db.prepare("SELECT best_floor, clears FROM coop_tower_progress WHERE user_id = 'ric'").get()).toEqual({ best_floor: 1, clears: 1 });
     const r3 = await persistWin(E, { ...args, fightId: 'fight-b', rounds: 11, now: 2000 });   // a rematch, faster
-    expect(r3.rewards).toEqual([{ first: false, souls: 0, xp: 0, tier: 'A' }, { first: false, souls: 0, xp: 0, tier: 'A' }]);
+    expect(r3.rewards.map((r) => ({ ...r, loot: [] }))).toEqual([{ first: false, souls: 1500, xp: 0, tier: 'A', kills: 2, loot: [] }, { first: false, souls: 1500, xp: 0, tier: 'A', kills: 2, loot: [] }]);
     expect(r3.bond).toBe(2);
     expect(count('SELECT COUNT(*) AS n FROM coop_tower_rewards')).toBe(2);
+    expect(count('SELECT COUNT(*) AS n FROM coop_gate_kills')).toBe(4);   // a kill row per hunter per win; the replay added none
     expect(db.prepare('SELECT clears, best_floor, best_rounds, best_at FROM coop_tower_bonds').get()).toEqual({ clears: 2, best_floor: 1, best_rounds: 11, best_at: 2000 });
     await persistWin(E, { ...args, fightId: 'fight-c', rounds: 18, now: 3000 });   // a slower kill never worsens the line; every kill counts
     expect(db.prepare('SELECT best_floor, best_rounds FROM coop_tower_bonds').get()).toEqual({ best_floor: 1, best_rounds: 11 });
     expect(db.prepare("SELECT best_floor, clears FROM coop_tower_progress WHERE user_id = 'jul'").get()).toEqual({ best_floor: 1, clears: 3 });
   });
   it('Gate 1 pays the A-tier XP (never shown) and no title; a new hunter in a rematch pair is paid alone', async () => {
-    expect(coopTowerReward(1)).toEqual({ first: true, souls: 175, xp: 60, tier: 'A' });
+    expect(coopTowerReward(1)).toEqual({ first: true, souls: 1500, xp: 60, tier: 'A', kills: 0, loot: [] });
     await persistWin(E, { fightId: 'x1', code: 'X', floor: 1, rounds: 9, users: ['ric', 'jul'] });
     const r = await persistWin(E, { fightId: 'x2', code: 'Y', floor: 1, rounds: 9, users: ['ren', 'ric'] });
     expect(r.rewards[0].first).toBe(true);
@@ -383,21 +385,22 @@ describe('rewards: written once', () => {
     const c1 = await started();
     const m1 = await playOut(c1, winningSeed(0));
     expect(m1).toMatchObject({ phase: 'ended', reason: 'won', persisted: true, bondAfter: 1 });
-    expect(m1.rewards).toEqual([coopTowerReward(1), coopTowerReward(1)]);
+    expect(m1.rewards).toEqual([0, 1].map(() => expect.objectContaining({ first: true, souls: 1500, xp: 60, tier: 'A', kills: 1 })));
     const end = (await state(guest, c1));
-    expect(end.end).toMatchObject({ won: true, floor: 1, rewards: { first: true, souls: 175, xp: 60, tier: 'A' }, bond: { level: 1, gained: 1 } });
+    expect(end.end).toMatchObject({ won: true, floor: 1, rewards: { first: true, souls: 1500, xp: 60, tier: 'A', kills: 1, loot: m1.rewards![1].loot }, bond: { level: 1, gained: 1 } });
     expect(end.view.phase).toBe('ended');
     expect(db.prepare('SELECT status FROM coop_tower_invites WHERE code = ?').get(c1)).toEqual({ status: 'closed' });
 
     const c2 = await started();
     const m2 = await playOut(c2, winningSeed(1));
     expect(m2).toMatchObject({ phase: 'ended', reason: 'won', bondAfter: 2 });
-    expect(m2.rewards).toEqual([{ first: false, souls: 0, xp: 0, tier: 'A' }, { first: false, souls: 0, xp: 0, tier: 'A' }]);
+    expect(m2.rewards).toEqual([0, 1].map(() => expect.objectContaining({ first: false, souls: 1500, xp: 0, tier: 'A', kills: 2 })));
     expect(count('SELECT COUNT(*) AS n FROM coop_tower_rewards')).toBe(2);
     expect(count('SELECT COUNT(*) AS n FROM coop_tower_clears')).toBe(2);
 
     const me = await J(await handleCoopTowerMe(get('/x'), E, host));
-    expect(me).toMatchObject({ ok: true, bestFloor: 1, clears: 2, cleared: [1], active: null });
+    expect(me).toMatchObject({ ok: true, bestFloor: 1, clears: 2, cleared: [1], active: null, loot: GATE_LOOT[1] });
+    expect(me.owned).toEqual(await coopGateOwned(E, 'ric'));   // what the app gives back if a lost save dropped it
     expect(me.bonds).toEqual([{ alias: 'Julius', level: 2, bestFloor: 1, bestRounds: expect.any(Number) }]);
     expect(me.floors[0]).toMatchObject({ floor: 1, recPower: 13000, recPowerRaw: 1300 });   // Gate 1 is fixed: a maxed hunter with every shadow
     const board = await J(await handleCoopTowerBoard(get('/x'), E, other));
@@ -407,4 +410,55 @@ describe('rewards: written once', () => {
     expect(await invite(host, 'jul', 2)).toMatchObject({ status: 400, error: 'BAD_FLOOR' });
     expect((await invite(host, 'jul', 1)).ok).toBe(true);
   }, 30_000);
+});
+
+// W1435 — Gate 1's loot: the seeded roll, the odds, the once-ever drops written once and never given twice.
+describe('Gate 1 loot', () => {
+  const none = new Set<string>();
+  // the first fight id (f-0, f-1, ...) whose roll for this hunter gives this kind
+  const fightWith = (uid: string, kind: string, from = 0) => { for (let i = from; i < 5000; i++) if (rollGateLoot(1, 'f-' + i, uid, none).some((x) => x.kind === kind)) return 'f-' + i; throw new Error('none'); };
+  it('the roll is seeded: the same fight and hunter roll the same; the two hunters roll their own', () => {
+    for (let i = 0; i < 50; i++) expect(rollGateLoot(1, 'fx-' + i, 'ric', none)).toEqual(rollGateLoot(1, 'fx-' + i, 'ric', none));
+    const a = Array.from({ length: 200 }, (_, i) => JSON.stringify(rollGateLoot(1, 'fy-' + i, 'ric', none)));
+    const b = Array.from({ length: 200 }, (_, i) => JSON.stringify(rollGateLoot(1, 'fy-' + i, 'jul', none)));
+    expect(a).not.toEqual(b);
+  });
+  it('the odds match the table: shadow 1 in 5, helm 1 in 30, background 1 in 75, a relic 1 in 6 (each of five alike)', () => {
+    const N = 60000, n: Record<string, number> = { shadow: 0, helm: 0, bg: 0, relic: 0 }, per: Record<string, number> = {};
+    for (let i = 0; i < N; i++) for (const x of rollGateLoot(1, 'odds-' + i, 'u' + (i % 7), none)) { n[x.kind]++; if (x.kind === 'relic') per[x.id] = (per[x.id] || 0) + 1; }
+    const near = (k: string, oneIn: number) => expect(Math.abs(n[k] / N - 1 / oneIn)).toBeLessThan(0.15 / oneIn);
+    near('shadow', 5); near('helm', 30); near('bg', 75); near('relic', 6);
+    expect(Object.keys(per).sort()).toEqual([...GATE_LOOT[1].relic.ids].sort());
+    for (const id of GATE_LOOT[1].relic.ids) expect(Math.abs(per[id] / N - 1 / 30)).toBeLessThan(0.2 / 30);
+  });
+  it('an owned once-ever drop is never rolled again; relics always can be', () => {
+    const f = fightWith('ric', 'helm');
+    expect(rollGateLoot(1, f, 'ric', none).some((x) => x.kind === 'helm')).toBe(true);
+    expect(rollGateLoot(1, f, 'ric', new Set(['helm'])).some((x) => x.kind === 'helm')).toBe(false);
+    const g = fightWith('ric', 'relic');
+    expect(rollGateLoot(1, g, 'ric', new Set(['helm', 'bg', 'shadow'])).filter((x) => x.kind === 'relic')).toEqual(rollGateLoot(1, g, 'ric', none).filter((x) => x.kind === 'relic'));
+  });
+  it('the win writes a kill row per hunter and the once-ever rows; a replay pays the same; the next shadow roll gives nothing', async () => {
+    const f1 = fightWith('ric', 'shadow');
+    const r1 = await persistWin(E, { fightId: f1, code: 'S1', floor: 1, rounds: 12, users: ['ric', 'jul'], now: 1000 });
+    expect(r1.rewards[0].loot).toEqual(rollGateLoot(1, f1, 'ric', none));
+    expect(r1.rewards[0].loot.some((x) => x.kind === 'shadow')).toBe(true);
+    expect(await coopGateOwned(E, 'ric')).toEqual(expect.arrayContaining(['shadow']));
+    expect(db.prepare("SELECT souls, loot FROM coop_gate_kills WHERE fight_id = ? AND user_id = 'ric'").get(f1)).toEqual({ souls: 1500, loot: JSON.stringify(r1.rewards[0].loot) });
+    expect(await persistWin(E, { fightId: f1, code: 'S1', floor: 1, rounds: 12, users: ['ric', 'jul'], now: 1000 })).toEqual(r1);   // the replay
+    expect(count('SELECT COUNT(*) AS n FROM coop_gate_kills')).toBe(2);
+    // a later fight whose roll would give ric the shadow again: not rolled (owned), and not on the kill row
+    const f2 = fightWith('ric', 'shadow', Number(f1.slice(2)) + 1);
+    const r2 = await persistWin(E, { fightId: f2, code: 'S2', floor: 1, rounds: 12, users: ['ric', 'jul'], now: 2000 });
+    expect(r2.rewards[0].loot.some((x) => x.kind === 'shadow')).toBe(false);
+    expect(r2.rewards[0].kills).toBe(2);
+    expect(count("SELECT COUNT(*) AS n FROM coop_gate_once WHERE user_id = 'ric' AND item = 'shadow'")).toBe(1);
+  });
+  it('a once-ever row from another fight hides it from this one (two fights at once never give it twice)', async () => {
+    const f = fightWith('ric', 'helm');
+    db.prepare("INSERT INTO coop_gate_once (user_id, item, fight_id, at) VALUES ('ric', 'helm', 'elsewhere', 1)").run();
+    const r = await persistWin(E, { fightId: f, code: 'H1', floor: 1, rounds: 12, users: ['ric', 'jul'], now: 1000 });
+    expect(r.rewards[0].loot.some((x) => x.kind === 'helm')).toBe(false);
+    expect(await coopGateOwned(E, 'ric')).toEqual(['helm']);
+  });
 });

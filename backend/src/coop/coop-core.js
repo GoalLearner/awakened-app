@@ -195,7 +195,7 @@ const FX_SELF = new Set(['atkUp', 'defUp', 'dodge', 'guard', 'guardCleanse', 'bu
 const ART = (n) => 'assets/arena/' + n + '.webp';
 const HALF = [0.5];                       // a two-form boss turns at half health
 const FLOOR_DEFS = [
-  { floor: 1, toll: 100, souls: 250, name: 'The Gatewarden', art: ART('boss_g1b'), twist: 'Target calls', tagline: 'It calls its target. Past half, the heavy blows come faster.',
+  { floor: 1, toll: 100, souls: 1500, name: 'The Gatewarden', art: ART('boss_g1b'), twist: 'Target calls', tagline: 'It calls its target. Past half, the heavy blows come faster.',
     // FIXED (see FIXED GATES above). recPower = the power a hunter needs for a real chance (raw; the app shows x10):
     // a maxed hunter with every shadow is about 1,350. Two of them with the standard bag win about 37%.
     recPower: 1300, line: { attack: 843, defense: 1389, edge: 449 }, boss: true, formAt: HALF,

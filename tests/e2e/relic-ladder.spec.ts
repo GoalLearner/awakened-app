@@ -80,9 +80,9 @@ test.describe('Relic power follows boss rank (W1112)', () => {
     const weakestRare = Math.min(...drops.map((r) => r.pwr));
     commons.forEach((c) => { if (c.pwr >= weakestRare) bad.push(c.id + ' (common) ' + c.pwr + ' >= weakest rare ' + weakestRare); });
     expect(bad).toEqual([]);
-    // No upgrades here, so no level tags, except the mythic weapons: always at max (W1427).
+    // No upgrades here, so no level tags, except the mythics: always at max (W1427 weapons; W1435 every mythic).
     expect(await page.locator('.pokedex-card .relic-lv').evaluateAll((l) => l.map((x) => x.closest('[data-card-id]')!.getAttribute('data-card-id') + ' ' + x.textContent).sort()))
-      .toEqual(['nightfall_blade LV 3', 'reverie_staff LV 3', 'vigil_bow LV 3']);
+      .toEqual(['gatewarden_helm LV 3', 'nightfall_blade LV 3', 'reverie_staff LV 3', 'signet_of_the_second_awakened LV 3', 'vigil_bow LV 3']);
   });
 
   test("the owner's amulet sheet: rank order, the upgraded ones marked", async ({ page }) => {

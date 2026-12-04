@@ -14,7 +14,7 @@ Build stages (one at a time, screenshots before any commit, commit on the owner'
 1. **Gates and the fight** (this stage): the rename, Gate 1, Hold, downed / revive / out, Alone, the bag and its
    items in the engine, brutal tuning, engine tests, the screens with a mock bag.
 2. Toll, the supplies shop and bag picker, the risk card, win / wipe outcome on the bag (planned).
-3. Loot on every kill: migration 0088, the server roll, client grants, kill counts (planned).
+3. **Loot on every kill** (W1435, §8): the server roll, the kill rows in 0087, client grants, kill counts, the title.
 4. Boss portraits (prompts shown first), unique art, unique weapons (planned).
 
 ## 0. Shape
@@ -86,7 +86,7 @@ The boss turns harder at half HP (it cannot be pushed past half in phase 1; the 
 
 | Gate | Boss | Phase 1 | Phase 2 | Toll | Kill souls |
 |---|---|---|---|---|---|
-| 1 | The Gatewarden | target calls (Sentinel) | heavy blows come faster (Unbarred) | 100 | 250 |
+| 1 | The Gatewarden | target calls (Sentinel) | heavy blows come faster (Unbarred) | 100 | 1,500 |
 
 XP uses a hidden tier for the app's boss XP table (Gate 1 pays as A; never shown).
 
@@ -150,7 +150,8 @@ dot fx item revive ko (downed) out intent end`. Tests: `backend/src/coop/coop-co
   - The friend's "Not now" is a decline (`leave` before joining). The host's lobby is told at once ("<friend> said not now.")
     and goes back to the friends list.
 - D1 (migration 0087): progress, clears, bonds, rewards (first clear per gate per hunter, once, one guarded batch).
-  First clear pays souls 150 + 25·g and the hidden-tier XP (Gate 1: 175 souls, 60 XP). Every kill counts (KILLS).
+  First clear pays the hidden-tier XP once (Gate 1: 60 XP). Every kill pays 1,500 souls and rolls the loot (§8); every
+  kill counts (KILLS).
 - `backend/src/coop/coop-room.itest.mjs` against local `wrangler dev`: the bot carries a bag and wins Gate 1 within 8
   tries (59 checks; one round heals the ally through the room; an older build gets NEEDS_UPDATE; a decline reaches the host).
 
@@ -165,3 +166,32 @@ dot fx item revive ko (downed) out intent end`. Tests: `backend/src/coop/coop-co
   round; the Bag card reads "For <ally>"; "Locked: Healing Potion on you" on the partner line; LOCK. You down: no moves, "DOWN · n rounds to be lifted".
 - Result: "GATE N · BOSS SLAIN" / "<boss> is broken", or "GATE N · DEFEAT" / "The gate holds".
 - No emoji, never "fell / felled" in copy, no instructions for the obvious, nothing vibe coded.
+
+## 8. Loot (W1435; owner 2026-12-03: "build all the gate 1 loot", "be more generous with drop percentages ... Do a simulation")
+Gate 1 is hard on purpose (for hunters who know the game). The rates come from a cost/reward simulation: the real engine
+plays two maxed hunters (every shadow) with each bag for 2,000 seeds, then 4,000 simulated hunters farm until they own
+everything. Rolls are per hunter (each hunter rolls their own), independent, and seeded per fight + hunter.
+
+| Drop | Odds per kill | Once? | Notes |
+|---|---|---|---|
+| 1,500 souls | every kill | no | on the kill row |
+| The Gatewarden's Helm (mythic helm, untradeable) | 1 in 30 | once | always fully upgraded (56 stat points) |
+| His shadow (mythic shadow, +3% power) | 1 in 5 | once | marches in its own slot, never takes an army slot |
+| An S relic: Crown of Eternal Night, Mantle of the Shadow Sovereign, Greaves of the Umbral Throne, Grips of the Third Night, Striders of the Waking March | 1 in 6 (each 1 in 30) | no | duplicates stack or sell as any relic |
+| His card background ("The Gatewarden's Gate") | 1 in 75 | once | lb-bg-gatewarden.webp, made from existing art |
+| Title "The Blood-Red" | 50 kills | once | the kill count is the server's |
+
+With the standard bag (37.7% win, ~4,150 souls a kill in tolls and supplies, 1,500 back) the median hunter has the
+shadow in 4 kills, the helm in 21 kills, the background in ~52, the title at 50. Every mythic in the game now comes fully
+upgraded (the Signet included; the live change refunds as W1427 did).
+
+- Server: `GATE_LOOT` + `rollGateLoot` in coop-tower-db.ts. `persistWin` rolls before the guarded batch from what each
+  hunter owns, writes `coop_gate_kills` (fight, user, souls, loot JSON) and `coop_gate_once` (user, item: helm / bg /
+  shadow; PK user+item) in the same batch, and reads back this fight's rows: a replay pays what the first try rolled, a
+  once-ever item shows only when its once row is this fight's (never twice). The end frame's rewards:
+  `{ first, souls, xp, tier, kills, loot: [{ kind, id }] }`. `/me` adds `owned` (the once-ever items) and `loot` (the table).
+- App: `_ctGrant` pays the souls and the drops once per room code (relics like the Worldgate's drops: stack caps, the
+  ledger, the reveal; the helm maxed; the background into the Wardrobe's earned moment; the shadow into the Arise
+  ceremony); `_ctKillsSeen` announces the title on crossing 50; `/me`'s `owned` gives back what a lost save dropped. The
+  drop table sits under the boss (OWNED once you have it); the result shows DROPS with the kill number.
+- Account delete erases both tables. The title and background are on the server's allowlists (profile summary, feed).

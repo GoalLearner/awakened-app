@@ -176,6 +176,7 @@ export const SHADOW_BOSS_NAMES: Readonly<Record<string, string>> = {
   the_calorie_colossus: "The Calorie Colossus",
   // 2026-12-02 — the steps road past the Wraith (deployed before the 4.0 build that can raise them)
   the_ashen_courier: "The Ashen Courier",
+  gate_gatewarden: "The Gatewarden",   // W1435 — the first mythic shadow (Co-op Gate 1, 1 in 5, once); not a solo boss
   the_pale_outrider: "The Pale Outrider",
   the_horizon_eater: "The Horizon Eater",
 };
@@ -239,6 +240,7 @@ const ARENA_TITLE_LABELS: Record<string, string> = {
   beyond_the_king:    'The King',      // W1344 — floor 101, the two claimants (past the summit; never rated)
   beyond_dragon_slayer: 'Dragon Slayer', // W1348 — floor 102, the King Black Dragon (past the summit; never rated)
   beyond_forbidden_one: 'The Forbidden One', // W1429 — floor 103, the Eternal Juggernaut (past the summit; never rated)
+  gate_blood_red:     'The Blood-Red', // W1435 — 50 kills of The Gatewarden, Co-op Gate 1 (no floor: never suppressed)
   // legacy W257-era ids — events from pre-W266 clients still validate
   asc_brawler:        'Brawler',
   asc_wallbreaker:    'Wallbreaker',

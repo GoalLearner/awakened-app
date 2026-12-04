@@ -140,6 +140,8 @@ function seed() {
     `DELETE FROM coop_tower_progress WHERE user_id IN (${ids});`,
     `DELETE FROM coop_tower_clears WHERE user_lo IN (${ids}) OR user_hi IN (${ids});`,
     `DELETE FROM coop_tower_bonds WHERE user_lo IN (${ids}) OR user_hi IN (${ids});`,
+    `DELETE FROM coop_gate_kills WHERE user_id IN (${ids});`,
+    `DELETE FROM coop_gate_once WHERE user_id IN (${ids});`,
     "INSERT INTO coop_tower_bonds (user_lo, user_hi, clears, best_floor, best_rounds, best_at, updated_at) VALUES ('ct-e','ct-f',10,0,NULL,NULL,0);",
     // the link pair has cleared Gate 1 before (bond 10)
     "INSERT INTO coop_tower_progress (user_id, best_floor, clears, updated_at) VALUES ('ct-e',1,1,0), ('ct-f',1,1,0);",
@@ -190,7 +192,7 @@ async function playFloorOne() {
     }
     if (eh.won) {
       first = { r, eh, eg };
-      ok('a first clear pays both: rewards { first, souls 175, xp 60, tier A }', eh.rewards.first === true && eg.rewards.first === true && eh.rewards.souls === 175 && eh.rewards.xp === 60 && eh.rewards.tier === 'A', { h: eh.rewards, g: eg.rewards });
+      ok('a first clear pays both: rewards { first, souls 1500, xp 60, tier A, kills 1, loot [] }', eh.rewards.first === true && eg.rewards.first === true && eh.rewards.souls === 1500 && eh.rewards.xp === 60 && eh.rewards.tier === 'A' && eh.rewards.kills === 1 && Array.isArray(eh.rewards.loot) && Array.isArray(eg.rewards.loot), { h: eh.rewards, g: eg.rewards });
       ok('Bond { level 1, gained 1 }', eh.bond && eh.bond.level === 1 && eh.bond.gained === 1 && eg.bond.level === 1, eh.bond);
     } else losses++;
     r.H.close(); r.G.close();
@@ -202,8 +204,10 @@ async function playFloorOne() {
   // re-reading the end (HTTP state, a socket resync) shows the same end and writes nothing
   const before = d1("SELECT (SELECT COUNT(*) FROM coop_tower_rewards WHERE user_id IN ('ct-a','ct-b')) AS rw, (SELECT COUNT(*) FROM coop_tower_clears WHERE user_lo='ct-a' AND user_hi='ct-b') AS cl, (SELECT clears FROM coop_tower_bonds WHERE user_lo='ct-a' AND user_hi='ct-b') AS bond")[0];
   ok('the win wrote 2 reward rows, 1 clear, Bond 1', before.rw === 2 && before.cl === 1 && before.bond === 1, before);
+  const kr = d1("SELECT user_id, souls, loot FROM coop_gate_kills WHERE user_id IN ('ct-a','ct-b') ORDER BY user_id");
+  ok('the win wrote a kill row per hunter: 1,500 souls and the loot the end frame showed', kr.length === 2 && kr.every((k) => k.souls === 1500) && kr[0].loot === JSON.stringify(first.eh.rewards.loot) && kr[1].loot === JSON.stringify(first.eg.rewards.loot), { kr, h: first.eh.rewards.loot, g: first.eg.rewards.loot });
   const st = await api(T.b, 'GET', '/v1/coop-tower/state?code=' + r.code);
-  ok('GET /state after the end -> { view (ended), end } with the same rewards', st.ok && st.view.phase === 'ended' && st.end && st.end.rewards.first === true && st.end.rewards.souls === 175, st.end);
+  ok('GET /state after the end -> { view (ended), end } with the same rewards', st.ok && st.view.phase === 'ended' && st.end && st.end.rewards.first === true && st.end.rewards.souls === 1500 && JSON.stringify(st.end.rewards.loot) === JSON.stringify(first.eg.rewards.loot), st.end);
   const re = new Hunter('Alice2', T.a);
   await re.open(r.code);
   re.send({ type: 'resync' });
@@ -212,6 +216,7 @@ async function playFloorOne() {
   re.close();
   const after = d1("SELECT (SELECT COUNT(*) FROM coop_tower_rewards WHERE user_id IN ('ct-a','ct-b')) AS rw, (SELECT COUNT(*) FROM coop_tower_clears WHERE user_lo='ct-a' AND user_hi='ct-b') AS cl, (SELECT clears FROM coop_tower_bonds WHERE user_lo='ct-a' AND user_hi='ct-b') AS bond")[0];
   ok('replaying the end does not double (rows unchanged)', after.rw === before.rw && after.cl === before.cl && after.bond === before.bond, { before, after });
+  ok('...nor the kill rows', d1("SELECT COUNT(*) AS n FROM coop_gate_kills WHERE user_id IN ('ct-a','ct-b')")[0].n === 2);
   // a second win on the same floor: no reward, Bond +1
   let second = null, n = 0;
   while (!second && n++ < 6) {
@@ -222,13 +227,17 @@ async function playFloorOne() {
   }
   ok('a second win on floor 1 (rematch)', !!second);
   if (second) {
-    ok('the rematch pays nothing: rewards { first: false, souls 0, xp 0, tier A }', second.rewards.first === false && second.rewards.souls === 0 && second.rewards.xp === 0 && second.rewards.tier === 'A', second.rewards);
+    ok('the rematch pays the kill only: rewards { first: false, souls 1500, xp 0, tier A, kills 2 }', second.rewards.first === false && second.rewards.souls === 1500 && second.rewards.xp === 0 && second.rewards.tier === 'A' && second.rewards.kills === 2, second.rewards);
     ok('the rematch still adds Bond (level 2)', second.bond.level === 2 && second.bond.gained === 1, second.bond);
     const rows = d1("SELECT (SELECT COUNT(*) FROM coop_tower_rewards WHERE user_id IN ('ct-a','ct-b')) AS rw, (SELECT COUNT(*) FROM coop_tower_clears WHERE user_lo='ct-a' AND user_hi='ct-b') AS cl")[0];
     ok('reward rows still 2 (once per hunter per floor); clears 2', rows.rw === 2 && rows.cl === 2, rows);
+    const once = d1("SELECT user_id, item FROM coop_gate_once WHERE user_id IN ('ct-a','ct-b')");
+    ok('kill rows 4; every once-ever row is unique per hunter', d1("SELECT COUNT(*) AS n FROM coop_gate_kills WHERE user_id IN ('ct-a','ct-b')")[0].n === 4 && new Set(once.map((o) => o.user_id + o.item)).size === once.length, once);
   }
   const me = await api(T.a, 'GET', '/v1/coop-tower/me');
   ok('/me -> bestFloor 1, one gate in floors[] (recPower in display units), active null', me.ok && me.bestFloor === 1 && me.floors.length === 1 && me.floors[0].recPower === 13000 && me.active === null, { bestFloor: me.bestFloor, f0: me.floors && me.floors[0], active: me.active });
+  const ownA = d1("SELECT item FROM coop_gate_once WHERE user_id = 'ct-a' ORDER BY item").map((o) => o.item);
+  ok('/me -> owned (the once-ever drops) and the loot table (1,500 souls, helm 1 in 30)', JSON.stringify(me.owned) === JSON.stringify(ownA) && me.loot && me.loot.souls === 1500 && me.loot.helm.oneIn === 30, { owned: me.owned, ownA, loot: me.loot });
   const board = await api(T.x, 'GET', '/v1/coop-tower/board');
   const line = board.pairs && board.pairs.find((p) => p.aliases.includes('CtAlice') && p.aliases.includes('CtBob'));
   ok('/board lists the pair by alias (best floor 1, rounds)', !!(line && line.bestFloor === 1 && line.rounds > 0 && !JSON.stringify(board).includes('ct-a')), line);

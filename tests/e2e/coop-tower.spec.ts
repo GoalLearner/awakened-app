@@ -245,7 +245,9 @@ test.describe('W1434 — Co-op Gates', () => {
     await expect(res.locator('.tw-fname')).toHaveText('The Gatewarden is broken');
     await expect(res.locator('.ct-cell').nth(0)).toContainText('5');
     await expect(res.locator('.ct-cell').nth(1)).toContainText('+1');
-    await expect(res.locator('.ct-cell').nth(2)).toContainText('+175');
+    await expect(res.locator('.ct-cell').nth(2)).toContainText('+1,500');   // W1435: 1,500 souls every kill
+    await expect(res.locator('.ct-kc')).toHaveText('KILL 1');
+    await expect(res.locator('.ct-nodrop')).toHaveText('No drop this kill.');
     // the mock never pays
     expect(await page.evaluate(() => localStorage.getItem('hb_ct_granted_v1'))).toBeNull();
     expect(await page.evaluate(() => localStorage.getItem('hb_souls'))).toBe(souls);
@@ -694,5 +696,143 @@ test.describe('W1434 — Co-op Gates, screenshots', () => {
     await page.evaluate(() => (window as any).__coopTower.result({ won: false, rounds: 23, floor: 1, bond: { level: 2, gained: 0 } }));
     await page.waitForTimeout(900);
     await shot(page, '13-defeat');
+  });
+
+  test('W1435 — the loot: the drop table, a kill with every drop, the title, the gate shadow', async ({ page }) => {
+    await boot(page, 0);
+    await toHome(page);
+    await tapTile(page);
+    await expect(page.locator('#ct-dt')).toBeVisible();
+    await page.waitForTimeout(900);
+    await page.evaluate(() => document.getElementById('ct-dt')!.scrollIntoView({ block: 'center' }));
+    await page.waitForTimeout(400);
+    await shot(page, '14-drop-table');
+    await page.evaluate(() => (window as any).__coopTower.result({ won: true, rounds: 13, floor: 1, bond: { level: 6, gained: 1 }, rewards: { souls: 1500, xp: 0, tier: 'A', kills: 21,
+      loot: [{ kind: 'helm', id: 'gatewarden_helm' }, { kind: 'shadow', id: 'gate_gatewarden' }, { kind: 'relic', id: 'grips_of_the_third_night' }] } }));
+    await page.waitForTimeout(1400);
+    await shot(page, '15-result-drops');
+    await page.evaluate(() => (window as any).__coopTower.result({ won: true, rounds: 15, floor: 1, bond: { level: 30, gained: 1 }, rewards: { souls: 1500, xp: 0, tier: 'A', kills: 52,
+      loot: [{ kind: 'bg', id: 'bg-gatewarden' }] } }));
+    await page.waitForTimeout(1400);
+    await shot(page, '16-result-background');
+    await page.evaluate(() => (window as any).__coopTower.result({ won: true, rounds: 11, floor: 1, bond: { level: 31, gained: 1 }, rewards: { souls: 1500, xp: 0, tier: 'A', kills: 53, loot: [] } }));
+    await page.waitForTimeout(1400);
+    await shot(page, '17-result-no-drop');
+  });
+});
+
+// W1435 — Gate 1's loot (owner 2026-12-03: "build all the gate 1 loot", rates from the economy sim). The server rolls it
+// (seeded, written once with the win); the phone shows it and gives it once per room code. Pinned here without a server:
+//   - the drop table under the boss: the helm 1 in 30, his shadow 1 in 5, an S relic 1 in 6 (five of them), his card
+//     background 1 in 75, the title at 50 kills, 1,500 souls every kill; the once-ever ones read OWNED when you have them;
+//   - a won end pays its souls and every drop once (the same room code again pays nothing): the relic, the helm fully
+//     upgraded (every mythic comes maxed), the background, the shadow waiting for its ceremony; the 50th kill earns the title;
+//   - /me's owned list gives back what a lost save dropped, once;
+//   - the result screen: DROPS with the kill count, "No drop this kill." when the roll gave nothing, nothing on a loss.
+test.describe('W1435 — Gate 1 loot', () => {
+  test.use({ viewport: { width: 393, height: 852 } });
+  const inv = (page: Page) => page.evaluate(() => JSON.parse(localStorage.getItem('hb_inventory') || '{"cards":{}}').cards || {});
+  const shadows = (page: Page) => page.evaluate(() => JSON.parse(localStorage.getItem('hb_shadows_v1') || '{}'));
+  const souls = (page: Page) => page.evaluate(() => JSON.parse(localStorage.getItem('hb_souls') || '{}').balance);
+
+  test('the drop table under the boss: the odds, the souls, OWNED once you have it', async ({ page }) => {
+    await boot(page, 0);
+    await toHome(page);
+    await tapTile(page);
+    const dt = page.locator('#ct-dt');
+    await expect(dt).toBeVisible();
+    await expect(dt.locator('.ct-dt-hd')).toContainText('1,500 EVERY KILL');
+    await expect(dt.locator('.ct-dt-row')).toHaveCount(5);
+    await expect(dt.locator('.ct-dt-row.mythic')).toContainText("The Gatewarden’s Helm");
+    await expect(dt.locator('.ct-dt-row.mythic .od')).toHaveText('1 in 30');
+    await expect(dt.locator('.ct-dt-row.shadow .od')).toHaveText('1 in 5');
+    await expect(dt.locator('.ct-dt-row.ultra .od')).toHaveText('1 in 6');
+    await expect(dt.locator('.ct-dt-row.ultra .x')).toHaveText('5');
+    await expect(dt.locator('.ct-dt-row.bg .od')).toHaveText('1 in 75');
+    await expect(dt.locator('.ct-dt-row.title')).toContainText('The Blood-Red');
+    await expect(dt.locator('.ct-dt-row.title .od')).toHaveText('0 / 50 KILLS');
+    expect(await page.evaluate(() => (window as any).__coopTower.rates())).toMatchObject({ souls: 1500, helm: 30, shadow: 5, relic: 6, bg: 75, title: 50 });
+    // you have the helm and the background: they read OWNED
+    await page.evaluate(() => (window as any).__coopTower.restore(['helm', 'bg']));
+    await page.locator('#arena-body [data-ct="board"]').click();
+    await page.locator('#arena-body [data-ct="tower"]').click();
+    await expect(dt.locator('.ct-dt-row.mythic .od')).toHaveText('OWNED');
+    await expect(dt.locator('.ct-dt-row.mythic')).toHaveClass(/have/);
+    await expect(dt.locator('.ct-dt-row.bg .od')).toHaveText('OWNED');
+    await expect(dt.locator('.ct-dt-row.shadow .od')).toHaveText('1 in 5');
+  });
+
+  test('a won end pays its souls and every drop once; the 50th kill earns the title', async ({ page }) => {
+    await boot(page, 0);
+    const before = await souls(page);
+    const end = { won: true, floor: 1, rounds: 14, rewards: { first: false, souls: 1500, xp: 0, tier: 'A', kills: 50,
+      loot: [{ kind: 'shadow', id: 'gate_gatewarden' }, { kind: 'helm', id: 'gatewarden_helm' }, { kind: 'bg', id: 'bg-gatewarden' }, { kind: 'relic', id: 'grips_of_the_third_night' },
+        { kind: 'relic', id: 'not_a_relic' }, { kind: 'pet', id: 'x' }] } };
+    const g = await page.evaluate((e) => (window as any).__coopTower.grant(e, 'ROOMA'), end);
+    expect(g.souls).toBe(1500);
+    expect(g.kills).toBe(50);
+    expect(g.loot.map((x: any) => x.kind + ':' + x.id)).toEqual(['shadow:gate_gatewarden', 'helm:gatewarden_helm', 'bg:bg-gatewarden', 'relic:grips_of_the_third_night']);   // unknown ids dropped
+    expect(g.title && g.title.id).toBe('gate_blood_red');
+    expect(await souls(page)).toBe(before + 1500);
+    const c = await inv(page);
+    expect(c.grips_of_the_third_night.count).toBe(1);
+    expect(c.gatewarden_helm.count).toBe(1);
+    expect(c.gatewarden_helm.upgrade_level).toBe(3);   // every mythic comes fully upgraded
+    expect(await page.evaluate(() => (window as any).__coopTower.owned())).toEqual(expect.arrayContaining(['helm', 'bg', 'shadow']));
+    expect((await shadows(page)).pending.gate_gatewarden).toBeGreaterThan(0);
+    expect(await page.evaluate(() => JSON.parse(localStorage.getItem('hb_ct_me_v1') || '{}').clears)).toBe(50);
+    // the same room's end again (a reconnect, a second frame): nothing more
+    const g2 = await page.evaluate((e) => (window as any).__coopTower.grant(e, 'ROOMA'), end);
+    expect(g2.souls).toBe(1500);
+    expect(await souls(page)).toBe(before + 1500);
+    expect((await inv(page)).grips_of_the_third_night.count).toBe(1);
+    // the next kill's relic is a second copy; the helm never comes twice
+    await page.evaluate((e) => (window as any).__coopTower.grant(Object.assign({}, e, { rewards: Object.assign({}, e.rewards, { kills: 51 }) }), 'ROOMB'), end);
+    const c2 = await inv(page);
+    expect(c2.grips_of_the_third_night.count).toBe(2);
+    expect(c2.gatewarden_helm.count).toBe(1);
+    expect(await souls(page)).toBe(before + 3000);
+  });
+
+  test("the helm's reveal names the gate, not the Ascent's summit", async ({ page }) => {
+    await boot(page, 0);
+    await page.evaluate(() => (window as any).__coopTower.grant({ won: true, floor: 1, rewards: { souls: 1500, kills: 3, loot: [{ kind: 'helm', id: 'gatewarden_helm' }] } }, 'ROOMH'));
+    const stage = page.locator('#sigil-bloom-stage');
+    await expect(stage.locator('.mega-wordmark-kicker')).toHaveText('GATE 1 BROKEN', { timeout: 15_000 });
+    await expect(stage.locator('.rc-source')).toHaveText(/^DEFEATED: THE GATEWARDEN/);
+    await expect(stage.locator('.fm-label')).toHaveText('CO-OP GATE 1');
+    await expect(stage.locator('.fm-stamp')).toContainText('GATE 1');
+    await expect(stage.locator('.fm-copy')).toHaveText('Taken from the gate, with your ally.');
+    expect(await stage.innerText()).not.toMatch(/SUMMIT|FLOOR|undefined/);
+  });
+
+  test("/me's owned list gives back what a lost save dropped, once", async ({ page }) => {
+    await boot(page, 0);
+    expect((await page.evaluate(() => (window as any).__coopTower.restore(['helm', 'bg', 'shadow', 'junk']))).sort()).toEqual(['bg', 'helm', 'shadow']);
+    expect((await page.evaluate(() => (window as any).__coopTower.restore(['helm', 'bg', 'shadow']))).sort()).toEqual(['bg', 'helm', 'shadow']);
+    const c = await inv(page);
+    expect(c.gatewarden_helm.count).toBe(1);
+    expect(c.gatewarden_helm.upgrade_level).toBe(3);
+    expect(Object.keys((await shadows(page)).pending || {})).toEqual(['gate_gatewarden']);
+  });
+
+  test('the result screen: DROPS with the kill count; No drop this kill; nothing on a loss', async ({ page }) => {
+    await boot(page, 0);
+    await page.evaluate(() => (window as any).__coopTower.result({ won: true, rounds: 12, floor: 1, bond: { level: 4, gained: 1 }, rewards: { souls: 1500, xp: 0, tier: 'A', kills: 21,
+      loot: [{ kind: 'helm', id: 'gatewarden_helm' }, { kind: 'shadow', id: 'gate_gatewarden' }, { kind: 'relic', id: 'crown_of_eternal_night' }, { kind: 'bg', id: 'bg-gatewarden' }] } }));
+    const res = page.locator('#ct-res');
+    await expect(res.locator('.ct-drops')).toBeVisible();
+    await expect(res.locator('.ct-kc')).toHaveText('KILL 21');
+    await expect(res.locator('.ct-drop')).toHaveCount(4);
+    await expect(res.locator('.ct-drop.mythic')).toContainText('MYTHIC');
+    await expect(res.locator('.ct-drop.shadow')).toContainText('Shadow of The Gatewarden');
+    await expect(res.locator('.ct-drop.ultra')).toContainText('Crown of Eternal Night');
+    await expect(res.locator('.ct-drop.bg')).toContainText('CARD BACKGROUND');
+    await expect(res).toContainText('+1,500');
+    await page.evaluate(() => (window as any).__coopTower.result({ won: true, rounds: 12, floor: 1, rewards: { souls: 1500, kills: 22, loot: [] } }));
+    await expect(page.locator('#ct-res .ct-nodrop')).toHaveText('No drop this kill.');
+    await page.evaluate(() => (window as any).__coopTower.result({ won: false, rounds: 18, floor: 1, rewards: { souls: 0, kills: 0, loot: [] } }));
+    await expect(page.locator('#ct-res')).toBeVisible();
+    await expect(page.locator('#ct-res .ct-drops')).toHaveCount(0);
   });
 });

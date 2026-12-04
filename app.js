@@ -5921,6 +5921,19 @@
       bonus_ranges:  { str: [6,10], vit: [11,15], int: [2,6], focus: [8,12], will: [7,11], wlt: [0,0] },
       set_id: 'wakeful_vigil', required_level: null, special_effect: null, on_equip: null, cooldown_seconds: null,
     },
+    // W1435 — THE GATEWARDEN'S HELM (owner 2026-12-03): Co-op Gate 1's mythic, the first mythic armor. Each hunter rolls
+    // 1 in 30 a kill (the server rolls it, once per hunter), untradeable, and like every mythic always fully upgraded:
+    // 14 / 16 / 4 / 12 / 10 = 56, the best helm in the game. `earned.gate` = a gate's drop, never a boss table's:
+    // source_boss null keeps it out of the drop pools and the Collection Log, as the Signet.
+    gatewarden_helm: {
+      id: 'gatewarden_helm', name: 'The Gatewarden\u2019s Helm', slot: 'helm',
+      source_boss: null, rarity: 'mythic', tier: 'S', earned: { gate: 1, boss: 'The Gatewarden' },
+      flavor: 'The great helm of the knight who keeps the first gate. Two red lights still burn behind the visor.',
+      art_path: 'assets/items/gatewarden_helm.webp',
+      bonuses:       { str: 11, vit: 12, int: 3, focus: 9, will: 8, wlt: 0 },
+      bonus_ranges:  { str: [11,11], vit: [12,12], int: [3,3], focus: [9,9], will: [8,8], wlt: [0,0] },
+      set_id: null, required_level: null, special_effect: null, on_equip: null, cooldown_seconds: null,
+    },
     forgewarden_gauntlets: {
       id: 'forgewarden_gauntlets', name: 'Forgewarden Gauntlets', slot: 'gloves',
       source_boss: 'the_unbroken_anvil', rarity: 'ultra_rare', tier: 'A',
@@ -9470,7 +9483,14 @@
   // hunter's best twelve +19.5% (was +12%). Sim that day, strong A-rank build, regular floors:
   // floor 75 91% (was 84%), 85 54% (31%), 95 15% (9%).
   const SHADOW_RANK_PCT = { E: 0.75, D: 1, C: 1.25, B: 1.5, A: 1.75, S: 2 };
+  // W1435 — gate shadows (owner 2026-12-03): a co-op gate boss's MYTHIC shadow. The Gatewarden's (Co-op Gate 1) is 3%,
+  // 1 in 5 a kill, once; the server rolls it. Not a solo boss: it marches in a slot of its own, never one of the rank's.
+  const SHADOW_GATE = { gate_gatewarden: { name: 'The Gatewarden', pct: 3, art: 'assets/arena/boss_g1b.webp', gate: 1 } };
+  function _shIsGate(id) { return Object.prototype.hasOwnProperty.call(SHADOW_GATE, id); }
+  function _shArt(id) { return _shIsGate(id) ? SHADOW_GATE[id].art : getBossArtPath(id); }
+  function _shGatePct(s) { let p = 0; Object.keys(s.extracted || {}).forEach(function (id) { if (_shIsGate(id)) p += SHADOW_GATE[id].pct; }); return p; }
   function _shPct(bossId) {
+    if (_shIsGate(bossId)) return SHADOW_GATE[bossId].pct;
     const r = (BOSSES[bossId] || {}).rank;
     return SHADOW_RANK_PCT[r === 'S+' ? 'S' : r] || SHADOW_RANK_PCT.E;
   }
@@ -9519,8 +9539,8 @@
       const s = _shLoad(), slots = _shSlots();
       if ((s.slotsSeen | 0) >= slots) return;
       // W1057 — the strongest step in first (then the oldest), now that shadows are not equal
-      const owned = Object.keys(s.extracted).sort(function (a, b) { return (_shPct(b) - _shPct(a)) || (((s.extracted[a] || {}).at || 0) - ((s.extracted[b] || {}).at || 0)); });
-      s.active = s.active.filter(function (id) { return !!s.extracted[id]; });
+      const owned = Object.keys(s.extracted).filter(function (id) { return !_shIsGate(id); }).sort(function (a, b) { return (_shPct(b) - _shPct(a)) || (((s.extracted[a] || {}).at || 0) - ((s.extracted[b] || {}).at || 0)); });
+      s.active = s.active.filter(function (id) { return !!s.extracted[id] && !_shIsGate(id); });   // W1435 — a gate shadow has its own slot
       for (let i = 0; i < owned.length && s.active.length < slots; i++) {
         if (s.active.indexOf(owned[i]) === -1) s.active.push(owned[i]);
       }
@@ -9533,7 +9553,8 @@
       _shFillSlots();
       const s = _shLoad();
       if (s.dormant) return 0;
-      return Math.min(s.active.length, _shSlots());
+      const gate = Object.keys(s.extracted).filter(_shIsGate).length;   // W1435 — in its own slot
+      return Math.min(s.active.filter(function (id) { return !_shIsGate(id); }).length, _shSlots()) + gate;
     } catch (_) { return 0; }
   }
   // W1057 — the army's power: each marching shadow at its boss's rank (the strongest count first
@@ -9543,9 +9564,9 @@
       _shFillSlots();
       const s = _shLoad();
       if (s.dormant) return 0;
-      const ids = s.active.filter(function (id) { return !!s.extracted[id]; })
+      const ids = s.active.filter(function (id) { return !!s.extracted[id] && !_shIsGate(id); })
         .sort(function (a, b) { return _shPct(b) - _shPct(a); }).slice(0, _shSlots());
-      let p = 0;
+      let p = _shGatePct(s);   // W1435 — a gate shadow always marches, in its own slot
       ids.forEach(function (id) { p += _shPct(id); });
       return Math.round(p * 100) / 100;
     } catch (_) { return 0; }
@@ -9572,7 +9593,7 @@
   function _shadowPendingTick() {
     try {
       const s = _shLoad();
-      const ids = Object.keys(s.pending).filter(function (id) { return !s.extracted[id] && !!BOSSES[id]; });
+      const ids = Object.keys(s.pending).filter(function (id) { return !s.extracted[id] && (!!BOSSES[id] || _shIsGate(id)); });   // W1435 — and a gate's
       if (!ids.length) return;
       if (document.querySelector('.arise-overlay')) return;   // one is playing; its seal comes back here
       if (_bossResultBusy || _bossResultQueue.length || _rhHold) {
@@ -9736,7 +9757,7 @@
   }
   /** The ARISE ceremony — black cut, the silhouette rises, the word lands. */
   function _ariseCeremony(bossId) {
-    const cfg = BOSSES[bossId]; if (!cfg) return;
+    const cfg = BOSSES[bossId] || (_shIsGate(bossId) ? { name: SHADOW_GATE[bossId].name } : null); if (!cfg) return;   // W1435 — a gate shadow too
     const s = _shLoad();
     if (s.extracted[bossId]) return;
     // W950 — waits its turn; nothing is saved until it plays, so a closed app
@@ -9745,7 +9766,7 @@
     s.extracted[bossId] = { at: Date.now(), name: 'Shadow of ' + (cfg.name || 'the Slain') };
     delete s.windows[bossId];
     delete s.pending[bossId];   // W1047 — it has risen
-    if (s.active.indexOf(bossId) === -1 && s.active.length < _shSlots()) s.active.push(bossId);
+    if (!_shIsGate(bossId) && s.active.indexOf(bossId) === -1 && s.active.length < _shSlots()) s.active.push(bossId);   // W1435 — a gate shadow needs no slot
     _shSave(s);
     // W1093 — owner 2026-10-25: "make shadow drops a big announcement ... to all other hunters". The
     // shadow is its own feed feat (no longer a boss_kill row named "Shadow of ..."), and it goes to the
@@ -9769,7 +9790,7 @@
     ov.className = 'arise-overlay';
     ov.innerHTML =
       '<div class="arise-stage">' +
-        '<img class="arise-art" src="' + esc(getBossArtPath(bossId)) + '" alt="" onerror="this.style.display=\'none\'">' +
+        '<img class="arise-art' + (_shIsGate(bossId) ? ' arise-art--gate' : '') + '" src="' + esc(_shArt(bossId)) + '" alt="" onerror="this.style.display=\'none\'">' +
         '<div class="arise-word"></div>' +
         '<div class="arise-name"></div>' +
         '<div class="arise-does"></div>' +
@@ -9789,7 +9810,9 @@
       // W1035 — and what that means. It marches only when a slot was free for it.
       const doesEl = ov.querySelector('.arise-does');
       if (doesEl) {
-        doesEl.textContent = s.active.indexOf(bossId) !== -1
+        doesEl.textContent = _shIsGate(bossId)
+          ? 'A mythic shadow. It marches in a slot of its own. +' + _shPctText(_shPct(bossId)) + '% power.'   // W1435
+          : s.active.indexOf(bossId) !== -1
           ? 'It marches with you in the Ascent. +' + _shPctText(_shPct(bossId)) + '% power.'
           : 'Your slots are full. Rest a shadow in your Shadow Army to let it march.';
         doesEl.classList.add('show');
@@ -9811,7 +9834,7 @@
   // A rest by hand is kept: _shFillSlots only fills slots that are new.
   function _shToggleMarch(id) {
     const cur = _shLoad();
-    if (!cur.extracted[id]) return { ok: false };
+    if (!cur.extracted[id] || _shIsGate(id)) return { ok: false };   // W1435 — a gate shadow always marches
     cur.active = cur.active.filter(function (x) { return !!cur.extracted[x]; });
     const i = cur.active.indexOf(id);
     if (i !== -1) cur.active.splice(i, 1);
@@ -9830,17 +9853,19 @@
       // W1338 — owner 2026-11-26 ("arrange these in order instead of randomly placed"): strongest rank first
       // (S, then A down to E), A to Z inside a rank. Marching or resting never moves a row (a tap would make it jump).
       const _shRk = { 'S+': 0, S: 1, A: 2, B: 3, C: 4, D: 5, E: 6 };
-      const _shOrd = function (id) { const r = String((BOSSES[id] || {}).rank || '').toUpperCase(); return (r in _shRk) ? _shRk[r] : 9; };
+      const _shOrd = function (id) { if (_shIsGate(id)) return -1; const r = String((BOSSES[id] || {}).rank || '').toUpperCase(); return (r in _shRk) ? _shRk[r] : 9; };   // W1435 — a mythic first
       const _shNm = function (id) { return String((s.extracted[id] || {}).name || id).replace(/^Shadow of (The )?/i, ''); };
       const ids = Object.keys(s.extracted).sort(function (a, b) { return (_shOrd(a) - _shOrd(b)) || _shNm(a).localeCompare(_shNm(b)); });
       const rows = ids.length ? ids.map(function (id) {
         const cfg = BOSSES[id] || {};
-        const marching = s.active.indexOf(id) !== -1;
-        return '<div class="shr-row">' +
-          '<img class="shr-art" src="' + esc(getBossArtPath(id)) + '" alt="" onerror="this.style.display=\'none\'">' +
+        const gate = _shIsGate(id);   // W1435 — a mythic gate shadow: its own slot, no toggle
+        const marching = gate || s.active.indexOf(id) !== -1;
+        return '<div class="shr-row' + (gate ? ' shr-row--mythic' : '') + '">' +
+          '<img class="shr-art' + (gate ? ' shr-art--gate' : '') + '" src="' + esc(_shArt(id)) + '" alt="" onerror="this.style.display=\'none\'">' +
           '<div class="shr-main"><div class="shr-name">' + esc(s.extracted[id].name) + '</div>' +
-          '<div class="shr-sub">' + esc(cfg.rank || '?') + '-RANK SHADOW · +' + _shPctText(_shPct(id)) + '%' + (s.dormant ? ' · KNEELING' : '') + '</div></div>' +
-          '<button type="button" class="shr-toggle' + (marching ? ' on' : '') + '" data-shadow-toggle="' + esc(id) + '">' + (marching ? 'MARCHING' : 'REST') + '</button>' +
+          '<div class="shr-sub">' + (gate ? 'MYTHIC SHADOW' : esc(cfg.rank || '?') + '-RANK SHADOW') + ' · +' + _shPctText(_shPct(id)) + '%' + (gate ? ' · OWN SLOT' : '') + (s.dormant ? ' · KNEELING' : '') + '</div></div>' +
+          (gate ? '<span class="shr-toggle on shr-fixed">MARCHING</span>'
+            : '<button type="button" class="shr-toggle' + (marching ? ' on' : '') + '" data-shadow-toggle="' + esc(id) + '">' + (marching ? 'MARCHING' : 'REST') + '</button>') +
         '</div>';
       }).join('') : '<div class="shr-empty">No shadows yet. ' + SHADOW_HOW + '</div>';
       const ov = document.createElement('div');
@@ -9848,7 +9873,7 @@
       ov.innerHTML =
         '<div class="sw-window" role="dialog" aria-modal="true" aria-label="Shadow Army">' +
           '<div class="sw-titlebar">SHADOW ARMY</div>' +
-          '<div class="shr-slots">' + Math.min(s.active.length, slots) + ' MARCHING · ' + slots + ' SLOT' + (slots === 1 ? '' : 'S') + ' AT YOUR RANK' + (s.dormant ? ' · THE ARMY KNEELS (unfed ' + s.zeroDays + ' days)' : '') + '</div>' +
+          '<div class="shr-slots">' + Math.min(s.active.filter(function (id) { return !_shIsGate(id); }).length, slots) + ' MARCHING · ' + slots + ' SLOT' + (slots === 1 ? '' : 'S') + ' AT YOUR RANK' + (s.dormant ? ' · THE ARMY KNEELS (unfed ' + s.zeroDays + ' days)' : '') + '</div>' +
           rows +
           (ids.length ? '<div class="shr-how">' + SHADOW_HOW + '</div>' : '') +
           '<button type="button" class="sw-close" aria-label="Close">CLOSE</button>' +
@@ -9897,6 +9922,7 @@
     window.__shadowKill = function (bossId) { _shadowOnBossKill(bossId); return _shLoad(); };
     window.__shadowRoll = _shadowRolls;
     window.__shadowSoloIds = function () { return Object.keys(BOSSES).filter(function (id) { return !BOSSES[id].coopOnly; }); };   // W1117 QA
+    window.__shadowGateIds = function () { return Object.keys(SHADOW_GATE); };   // W1435 QA
     // W1048 QA — slots for a rank (or the hunter's own), and how many march right now.
     window.__shadowSlots = function (rankId) { return rankId ? _shSlotsFor(rankId) : _shSlots(); };
     window.__shadowMarching = _shadowActiveCount;
@@ -14770,7 +14796,12 @@
      blurb: 'Beat the King Black Dragon on floor 102.' }])
    // W1429 — owner 2026-12-03: floor 103's title, "The Forbidden One" (his pick).
    .concat([{ id: 'beyond_forbidden_one', name: 'The Forbidden One', kind: 'beyond', floor: 103, tier: 'beyond',
-     blurb: 'Beat the Eternal Juggernaut on floor 103.' }]);
+     blurb: 'Beat the Eternal Juggernaut on floor 103.' }])
+   // W1435 — owner 2026-12-03: "50 kills is enough for title: The Blood-Red" (Co-op Gate 1, The Gatewarden).
+   .concat([{ id: 'gate_blood_red', name: 'The Blood-Red', kind: 'gate', gate: 1, kills: 50, tier: 'beyond',
+     blurb: 'Beat The Gatewarden 50 times.' }]);
+  // W1435 — Gate kills, as the server counted them (Co-op Gates /me and every win's end).
+  function _titleGateKills() { try { return Math.max(0, (JSON.parse(localStorage.getItem('hb_ct_me_v1') || '{}') || {}).clears | 0); } catch (_) { return 0; } }
   // Legacy id remap (W257-era equipped titles on devices). Ids whose meaning
   // survives map to their successor; retired boss-only ids simply stop
   // resolving (getEquippedArenaTitle returns null for unknown ids — no crash,
@@ -14791,6 +14822,7 @@
   function _arenaTitleUnlocked(t, st) {
     if (t.kind === 'summit') return (st.highestCleared || 0) >= ASCENT_FLOORS;   // W269 — the summit trophy: clear all 100 floors
     if (t.kind === 'beyond') return (st.beyondCleared || 0) >= (t.floor || Infinity);   // W1344 — floors past the summit
+    if (t.kind === 'gate') return _titleGateKills() >= (t.kills || Infinity);   // W1435 — Gate kills
     return (st.highestCleared || 0) >= (t.floor || Infinity);   // W280 — unlock by Ascent floor (rating wiped)
   }
 
@@ -23683,6 +23715,11 @@
         right = '<span class="tm-prog tm-prog--summit"><span class="n">FLOOR ' + fc + ' / ' + ASCENT_FLOORS + '</span>' +
           '<span class="bar"><span style="width:' + Math.round(Math.min(1, fc / ASCENT_FLOORS) * 100) + '%"></span></span></span>';
       }
+      else if (t.kind === 'gate') {   // W1435 — a kill count, not a floor
+        const kc = _titleGateKills();
+        right = '<span class="tm-prog"><span class="n">KILLS ' + kc + ' / ' + t.kills + '</span>' +
+          '<span class="bar"><span style="width:' + Math.round(Math.min(1, kc / t.kills) * 100) + '%"></span></span></span>';
+      }
       else if (isNext && t.kind !== 'beyond') {   // W1344 — the King shows a lock, never a FLOOR 100 / 101 bar
         const prevFloor = i > 0 ? (ARENA_TITLES[i - 1].floor || 0) : 0;
         const fc = st.highestCleared || 0;
@@ -23697,7 +23734,7 @@
         (unlocked ? ' tm-row--open' : isNext ? ' tm-row--next' : ' tm-row--deep');
       const tap = unlocked ? ' data-ar="equip" data-tid="' + esc(t.id) + '"' : '';
       return '<div class="' + cls + '"' + tap + '>' +
-        '<span class="at">' + (t.kind === 'summit' ? 'F' + ASCENT_FLOORS : 'F' + t.floor) + '</span>' +
+        '<span class="at">' + (t.kind === 'summit' ? 'F' + ASCENT_FLOORS : t.kind === 'gate' ? 'G' + t.gate : 'F' + t.floor) + '</span>' +
         '<span class="tm-gem' + (unlocked ? '' : ' locked') + (burn ? ' ttl-flame' : '') + '"' + (isEq ? wornGem : '') + '></span>' +
         '<span class="nm' + (isEq ? wornNm.cls : '') + (burn ? ' ttl-fire' : '') + '"' + (isEq ? wornNm.attr : '') + '>' + esc(t.name) + '</span>' + right + '</div>';
     }).join('');
@@ -24187,6 +24224,13 @@
     guard_tonic: ['Guard Tonic', '30% less damage, 5 rounds', 'Tonic'], revive: ['Revive', 'Lift your ally at 30%', 'Revive'],
     full_restore: ['Full Restore', 'Heal to full', 'Restore'], full_revival: ['Full Revival', 'Lift your ally at full', 'Revival'] };
   const CT_ME_KEY = 'hb_ct_me_v1', CT_GRANT_KEY = 'hb_ct_granted_v1';
+  // W1435 — Gate 1's drops (backend coop-tower-db.ts GATE_LOOT, the server rolls them; /me sends its own copy, which wins).
+  // Each hunter, every kill: 1,500 souls; the helm 1 in 30, the shadow 1 in 5, the card background 1 in 75 (each once);
+  // one of five S relics 1 in 6; the title at 50 kills.
+  const CT_LOOT = { souls: 1500, helm: 30, shadow: 5, relic: 6, bg: 75, title: 50,
+    relics: ['crown_of_eternal_night', 'mantle_of_the_sovereign', 'greaves_of_the_umbral_throne', 'grips_of_the_third_night', 'striders_of_the_waking_march'] };
+  const CT_OWNED_KEY = 'hb_ct_owned_v1';   // the once-ever drops this hunter has: 'helm' | 'bg' | 'shadow' (the server's list)
+  const CT_HELM = 'gatewarden_helm', CT_BG = 'bg-gatewarden', CT_SHADOW = 'gate_gatewarden';
   function _ctOn() { try { return !!COOP_TOWER_ON; } catch (_) { return false; } }
   function _ctFloor(f) { return CT_FLOORS[Math.max(1, Math.min(CT_FLOORS.length, (f | 0) || 1)) - 1]; }
   function _ctImg(name, cls) {
@@ -24659,7 +24703,7 @@
     _arView = 'ct-tower';
     _arBodyMode(true);
     try { _audWantMusic('arena_menu'); } catch (_) {}
-    _arSet(_ctShell(_ctHeroHtml() + _ctSupplyHtml() + (CT_FLOORS.length > 1 ? _ctFloorsHtml() : ''), { board: true, stats: true }));   // one gate: no list
+    _arSet(_ctShell(_ctHeroHtml() + _ctSupplyHtml() + _ctDropTableHtml() + (CT_FLOORS.length > 1 ? _ctFloorsHtml() : ''), { board: true, stats: true }));   // one gate: no list · W1435 the drops
     _ctReady();
     if (soft) return;
     _ctRefreshMe();
@@ -24670,9 +24714,16 @@
     let r = null; try { r = await CoopNet.me(); } catch (_) {}
     if (!r || !r.ok) return;
     const best = Number(r.bestFloor != null ? r.bestFloor : r.best_floor);
+    const prevKills = _ctMe().clears | 0;
     _ctMeSave({ bestFloor: Number.isFinite(best) ? best : 0, clears: r.clears | 0, bonds: Array.isArray(r.bonds) ? r.bonds : [],
       floors: Array.isArray(r.floors) ? r.floors : [], active: (r.active && r.active.code) ? r.active : null, at: Date.now(),
-      ready: Array.isArray(r.ready) ? r.ready.map(String) : null });   // the friends whose app has Co-op Gates
+      ready: Array.isArray(r.ready) ? r.ready.map(String) : null,   // the friends whose app has Co-op Gates
+      loot: (r.loot && typeof r.loot === 'object') ? r.loot : null });   // W1435 — the server's drop table
+    try {   // W1435 — a title crossed while away, and the once-ever drops a lost save dropped
+      const t = ARENA_TITLES.find((x) => x.kind === 'gate');
+      if (t && prevKills < t.kills && (r.clears | 0) >= t.kills) _arAnnounceNewTitles({ won: true, newTitles: [t] });
+      _ctRestoreOwned(r.owned);
+    } catch (e) { _logSwallow('coopTower:me', e); }
     if (_arView === 'ct-tower') _ctRenderTower(true);
   }
 
@@ -25699,25 +25750,142 @@
     try { _audStopMusic(0.5); setTimeout(() => { try { _audPlayMusic(won ? 'victory_sting' : 'defeat_sting', false); } catch (_) {} }, 350); } catch (_) {}
     _ctAfter(_ctMs(1700) + 300, () => _ctResult(end));
   }
-  // Souls and XP, once per room (keyed by its code): souls as the server counted them (first clear only, spec §5),
-  // XP through payWin and the boss table, as a co-op hunt pays. The mock room never pays.
+  // ── W1435 — the loot. The server rolls it (seeded, written once with the win); the phone shows it and gives it, once.
+  function _ctOwned() { try { const a = JSON.parse(localStorage.getItem(CT_OWNED_KEY) || '[]'); return Array.isArray(a) ? a.map(String) : []; } catch (_) { return []; } }
+  function _ctOwnedAdd(kind) { const a = _ctOwned(); if (a.indexOf(kind) === -1) { a.push(kind); try { localStorage.setItem(CT_OWNED_KEY, JSON.stringify(a)); } catch (_) {} } }
+  function _ctLootRates() {
+    const l = _ctMe().loot, o = Object.assign({}, CT_LOOT);
+    if (l && typeof l === 'object') {
+      if (l.souls > 0) o.souls = l.souls | 0;
+      ['helm', 'shadow', 'bg', 'relic'].forEach((k) => { if (l[k] && l[k].oneIn > 0) o[k] = l[k].oneIn | 0; });
+      if (l.title && l.title.kills > 0) o.title = l.title.kills | 0;
+      if (l.relic && Array.isArray(l.relic.ids) && l.relic.ids.length) o.relics = l.relic.ids.filter((id) => !!CARDS[id]);
+    }
+    return o;
+  }
+  /** A kill's drops as the end frame carried them, kept to what this app knows. */
+  function _ctLootList(raw) {
+    return (Array.isArray(raw) ? raw : []).filter((x) => x && typeof x.id === 'string' && (
+      ((x.kind === 'relic' || x.kind === 'helm') && !!CARDS[x.id]) || (x.kind === 'bg' && !!_cardBgById(x.id)) || (x.kind === 'shadow' && _shIsGate(x.id))))
+      .map((x) => ({ kind: x.kind, id: x.id }));
+  }
+  /** One relic into the inventory, as the Worldgate gives its drops (W1283): stack caps, the drop ledger, the reveal. */
+  function _ctGrantRelic(id) {
+    const card = CARDS[id]; if (!card) return null;
+    const inv = getInventory();
+    if (!Array.isArray(inv.reveal_queue)) inv.reveal_queue = [];
+    const entry = inv.cards[card.id] || { discovered: false, count: 0, first_acquired_date: null };
+    const first = !entry.discovered;
+    const cap = STACK_CAPS[card.rarity] != null ? STACK_CAPS[card.rarity] : Infinity;
+    const capped = (entry.count || 0) >= cap;
+    if (!capped) {
+      entry.discovered = true; entry.count = (entry.count || 0) + 1;
+      if (_relicAlwaysMax(card.id)) { entry.upgrade_level = RELIC_UPGRADE_MAX; entry.mythic_max = 1; }   // nothing to refund
+      if (first) { entry.first_acquired_date = getDeviceLocalDate(); try { _stampRelicArchiveNew(card.id); } catch (_) {} }
+      inv.cards[card.id] = entry;
+      if (first && !inv.reveal_queue.includes(card.id)) inv.reveal_queue.push(card.id);
+    }
+    const sold = capped ? _sellCappedDrop(card) : 0;
+    persistInventory();
+    try { recordDropTransaction({ card: card, wasFirst: first && !capped, wasCapped: capped, count: entry.count, soldFor: sold }, null, { source: 'dungeon', sourceName: 'The Gatewarden' }); } catch (_) {}
+    return card;
+  }
+  function _ctHasHelm() { try { return ((getInventory().cards || {})[CT_HELM] || {}).count > 0; } catch (_) { return false; } }
+  /** The once-ever drops: given only when this phone does not have them yet (an end frame and /me can both say so). */
+  function _ctGiveOnce(kind, quiet) {
+    if (kind === 'helm') { if (!_ctHasHelm()) _ctGrantRelic(CT_HELM); }
+    else if (kind === 'bg') { _ctOwnedAdd('bg'); if (!quiet) setTimeout(() => { try { _earnTick(true); } catch (_) {} }, 2500); }   // the Wardrobe's earned moment
+    else if (kind === 'shadow') {
+      const s = _shLoad();
+      if (!s.extracted[CT_SHADOW] && !s.pending[CT_SHADOW]) {
+        s.pending[CT_SHADOW] = Date.now(); _shSave(s);
+        try { if (typeof window.__funnelEmit === 'function') window.__funnelEmit('arise_extracted', CT_SHADOW); } catch (_) {}
+        setTimeout(_shadowPendingTick, quiet ? 4000 : 2200);   // after the result screen
+      }
+    }
+    if (kind === 'helm' || kind === 'shadow') _ctOwnedAdd(kind);
+  }
+  function _ctGrantLoot(items) {
+    let relics = 0;
+    items.forEach((x) => {
+      if (x.kind === 'relic') { if (_ctGrantRelic(x.id)) relics++; }
+      else _ctGiveOnce(x.kind, false);
+    });
+    if (relics || items.some((x) => x.kind === 'helm')) setTimeout(() => { try { processRevealQueue(); } catch (_) {} }, 1800);
+  }
+  /** Kills as the server counted them; crossing the title's count earns it (announced once, like an Ascent title). */
+  function _ctKillsSeen(kills) {
+    const m = _ctMe(), before = m.clears | 0;
+    if (!(kills > before)) return null;
+    m.clears = kills; _ctMeSave(m);
+    const t = ARENA_TITLES.find((x) => x.kind === 'gate');
+    if (t && before < t.kills && kills >= t.kills) { try { _arAnnounceNewTitles({ won: true, newTitles: [t] }); } catch (_) {} return t; }
+    return null;
+  }
+  /** What /me says this hunter owns: given back if a lost save dropped it (and the end frame never came). */
+  function _ctRestoreOwned(owned) {
+    if (!Array.isArray(owned)) return;
+    owned.map(String).forEach((k) => { if (k === 'helm' || k === 'bg' || k === 'shadow') _ctGiveOnce(k, true); });
+    if (owned.indexOf('helm') !== -1) setTimeout(() => { try { processRevealQueue(); } catch (_) {} }, 1500);
+  }
+  // Souls and XP, once per room (keyed by its code): the kill's souls as the server counted them (every kill, W1435),
+  // XP through payWin and the boss table on the first clear, as a co-op hunt pays; the loot and the kill count. The mock
+  // room never pays.
   function _ctGrant(end, floor) {
-    const rw = (end && end.rewards) || {}, shown = { souls: Math.max(0, rw.souls | 0), xp: Math.max(0, rw.xp | 0) };
+    const rw = (end && end.rewards) || {};
+    const shown = { souls: Math.max(0, rw.souls | 0), xp: Math.max(0, rw.xp | 0), loot: _ctLootList(rw.loot), kills: Math.max(0, rw.kills | 0), title: null };
     const code = String(_ct.code || '');
     if (_ct.mock || !code || /^MOCK/.test(code) || !end.won) return shown;
     let map = {}; try { map = JSON.parse(localStorage.getItem(CT_GRANT_KEY) || '{}') || {}; } catch (_) {}
-    if (map[code]) return { souls: map[code].souls | 0, xp: map[code].xp | 0 };
+    if (map[code]) return Object.assign(shown, { souls: map[code].souls | 0, xp: map[code].xp | 0, title: map[code].title ? ARENA_TITLES.find((x) => x.id === map[code].title) || null : null });
     map[code] = { souls: shown.souls, xp: 0, at: Date.now() };   // the guard is written first: a second end for this room pays nothing
     const save = () => { try { const ks = Object.keys(map).sort((a, b) => (map[a].at || 0) - (map[b].at || 0)); ks.slice(0, Math.max(0, ks.length - 60)).forEach((k) => delete map[k]); localStorage.setItem(CT_GRANT_KEY, JSON.stringify(map)); } catch (_) {} };
     save();
     if (shown.souls > 0) { try { earnSouls(shown.souls, 'coop_tower_f' + floor); } catch (e) { _logSwallow('coopTower:souls', e); } }
+    try { _ctGrantLoot(shown.loot); } catch (e) { _logSwallow('coopTower:loot', e); }
+    try { shown.title = _ctKillsSeen(shown.kills); } catch (e) { _logSwallow('coopTower:kills', e); }
+    map[code].title = shown.title ? shown.title.id : null;
     let xp = 0;
     if (shown.xp > 0 || rw.first) {
       const rank = /^[AS]$/.test(String(rw.tier || '')) ? rw.tier : CT_TIER[floor - 1];
       try { xp = payWin('multi', 'coop_tower_f' + floor, rank, getDeviceLocalDate(), null) || 0; } catch (e) { _logSwallow('coopTower:xp', e); }
     }
     map[code].xp = xp; save();
-    return { souls: shown.souls, xp: xp };
+    return Object.assign(shown, { xp: xp });
+  }
+  // A drop on the result screen and in the drop table: its picture, name and kind.
+  function _ctLootDesc(x) {
+    if (x.kind === 'helm' || x.kind === 'relic') {
+      const c = CARDS[x.id] || {};
+      return { cls: x.kind === 'helm' ? 'mythic' : 'ultra', name: c.name || x.id, tag: x.kind === 'helm' ? 'MYTHIC' : 'S · ULTRA RARE',
+        img: '<img src="' + esc(c.art_path || '') + '" alt="" loading="lazy" decoding="async">' };
+    }
+    if (x.kind === 'shadow') return { cls: 'shadow', name: 'Shadow of ' + SHADOW_GATE[x.id].name, tag: 'MYTHIC SHADOW · +' + SHADOW_GATE[x.id].pct + '%',
+      img: '<img class="ct-shimg" src="' + esc(SHADOW_GATE[x.id].art) + '" alt="" loading="lazy" decoding="async">' };
+    const b = _cardBgById(x.id) || {};
+    return { cls: 'bg', name: b.name || x.id, tag: 'CARD BACKGROUND', img: '<img class="ct-bgimg" src="' + esc(_cardBgArt(x.id)) + '" alt="" loading="lazy" decoding="async">' };
+  }
+  function _ctLootHtml(g) {
+    const chips = (g.loot || []).map((x) => { const d = _ctLootDesc(x); return '<div class="ct-drop ' + d.cls + '"><span class="pic">' + d.img + '</span><span class="txt"><span class="nm">' + esc(d.name) + '</span><span class="k">' + d.tag + '</span></span></div>'; });
+    if (g.title) chips.push('<div class="ct-drop title"><span class="pic ttl"><span class="gem"></span></span><span class="txt"><span class="nm">' + esc(g.title.name) + '</span><span class="k">TITLE EARNED</span></span></div>');
+    return '<div class="ct-drops"><div class="ct-drops-hd"><span class="tw-lbl">DROPS</span>' + (g.kills > 0 ? '<span class="ct-kc">KILL ' + g.kills.toLocaleString('en-US') + '</span>' : '') + '</div>' +
+      (chips.length ? '<div class="ct-droplist">' + chips.join('') + '</div>' : '<p class="ct-nodrop">No drop this kill.</p>') + '</div>';
+  }
+  // The drop table under the boss (what every kill can give; the once-ever ones read OWNED when you have them).
+  function _ctDropTableHtml() {
+    const L = _ctLootRates(), own = _ctOwned(), kills = Math.max(0, _ctMe().clears | 0), t = ARENA_TITLES.find((x) => x.kind === 'gate');
+    const row = (cls, pic, name, odds, have) => '<div class="ct-dt-row ' + cls + (have ? ' have' : '') + '"><span class="pic">' + pic + '</span><span class="nm">' + name + '</span><span class="od">' + odds + '</span></div>';
+    const img = (src, c) => '<img' + (c ? ' class="' + c + '"' : '') + ' src="' + esc(src) + '" alt="" loading="lazy" decoding="async">';
+    const helm = CARDS[CT_HELM] || {}, relic = CARDS[L.relics[0]] || {}, hasHelm = own.indexOf('helm') !== -1 || _ctHasHelm();
+    let hasShadow = own.indexOf('shadow') !== -1; try { const s = _shLoad(); hasShadow = hasShadow || !!s.extracted[CT_SHADOW]; } catch (_) {}
+    return '<section class="ct-dt" id="ct-dt">' +
+      '<div class="ct-dt-hd"><span class="t">DROPS</span><span class="s">' + _CT_SOUL + L.souls.toLocaleString('en-US') + ' EVERY KILL</span></div>' +
+      row('mythic', img(helm.art_path || ''), esc(helm.name || 'Helm'), hasHelm ? 'OWNED' : '1 in ' + L.helm, hasHelm) +
+      row('shadow', img(SHADOW_GATE[CT_SHADOW].art, 'ct-shimg'), 'His shadow · +' + SHADOW_GATE[CT_SHADOW].pct + '%', hasShadow ? 'OWNED' : '1 in ' + L.shadow, hasShadow) +
+      row('ultra', img(relic.art_path || '') + '<span class="x">' + L.relics.length + '</span>', 'An S relic', '1 in ' + L.relic, false) +
+      row('bg', img(_cardBgArt(CT_BG), 'ct-bgimg'), 'His card background', own.indexOf('bg') !== -1 ? 'OWNED' : '1 in ' + L.bg, own.indexOf('bg') !== -1) +
+      (t ? row('title', '<span class="gem"></span>', 'Title: ' + esc(t.name), kills >= L.title ? 'EARNED' : kills.toLocaleString('en-US') + ' / ' + L.title + ' KILLS', kills >= L.title) : '') +
+    '</section>';
   }
   function _ctBond(end) {
     const b = end && end.bond;
@@ -25755,6 +25923,7 @@
           cell('SOULS', g.souls > 0 ? '+' + g.souls.toLocaleString('en-US') : '—', g.souls > 0 ? 'gold' : '') +
           cell('XP', g.xp > 0 ? '+' + g.xp.toLocaleString('en-US') : '—', g.xp > 0 ? 'gold' : '') +
         '</div>' +
+        (won ? _ctLootHtml(g) : '') +   // W1435
         (bagEnd && bagEnd.left.length ? '<p class="ct-bagline' + (bagEnd.won ? '' : ' lost') + '">' + (bagEnd.won ? 'Home with you: ' : 'Lost in the gate: ') + _ctBagWords(bagEnd.left) + '</p>' : '') +
         '<button class="tw-fight" data-ct="tower" type="button">CONTINUE ' + TW_I.play + '</button>' +
       '</section>'));
@@ -25798,7 +25967,7 @@
       const seen = {}; st.bag.forEach((id) => { seen[id] = (seen[id] || 0) + 1; });
       Object.keys(seen).forEach((id) => { if (id !== 'revive') moves.push({ id: 'item:' + id, name: CT_ITEMS[id][0], kind: 'item', cd: 0, item: id, count: seen[id], targets: HEAL[id] ? ['h0', 'h1'] : undefined }); });   // a revive waits for a downed ally
       if (st.link >= 100) moves.push({ id: 'link', name: 'Link Strike', kind: 'link', cd: 0, targets: [BOSS] });
-      return { code: 'MOCK', floor: 1, toll: 100, souls: 250, boss: true, name: F.name, twist: 'Target calls', phase: 'active', round: rr, roundCap: 40, deadlineMs: last ? 0 : Date.now() + 40000, you: 0,
+      return { code: 'MOCK', floor: 1, toll: 100, souls: 1500, boss: true, name: F.name, twist: 'Target calls', phase: 'active', round: rr, roundCap: 40, deadlineMs: last ? 0 : Date.now() + 40000, you: 0,
         link: st.link, linkMax: 100, linkReady: st.link >= 100, done: !!last, won: !!last, bond: 0,
         hunters: [{ id: 'h0', name: meName, hp: st.h[0], max: MAXH[0], alive: true, cd: Object.assign({}, st.cd), status: blank(), doom: null, connected: true, bag: st.bag.slice(), down: 0, hold: 0 },
           { id: 'h1', name: ally, hp: st.h[1], max: MAXH[1], alive: true, cd: {}, status: blank(), doom: null, connected: true, bag: ['potion', 'food', 'revive'], down: 0, hold: 0 }],
@@ -25843,7 +26012,7 @@
       if (s.end) {
         done = true;
         emit({ type: 'round', round: resolved, events: ev, view: view(resolved, true) });
-        emit({ type: 'end', won: true, rounds: resolved, floor: 1, rewards: { first: true, souls: 150 + 25 * 1, xp: 60, tier: 'A' }, bond: { level: 1, gained: 1 } });
+        emit({ type: 'end', won: true, rounds: resolved, floor: 1, rewards: { first: true, souls: 1500, xp: 60, tier: 'A', kills: 1, loot: [] }, bond: { level: 1, gained: 1 } });
         return;
       }
       r += 1;
@@ -25875,7 +26044,7 @@
       invite: function (inv) { _ctShowInvite(inv || { code: 'MOCKINV', from: { alias: 'julius' }, floor: 1 }, true); },
       picker: function (floor) { _ctOpen(true); _ctTeardown(); if (floor) _ct.sel = floor | 0; _ctRenderPick(); },
       lobby: function (alias, floor) { _ctOpen(true); _ctTeardown(); _ct.friend = { alias: alias || 'julius' }; _ct.lobbyFloor = floor || _ctNext(); _ctRenderLobby('waiting'); },
-      result: function (end, view) { _ctOpen(true); _ctTeardown(); _ct.mock = true; _ct.view = view || null; _ctResult(end || { won: true, rounds: 9, floor: 1, rewards: { souls: 175, xp: 60, tier: 'A' }, bond: { level: 1, gained: 1 } }); },
+      result: function (end, view) { _ctOpen(true); _ctTeardown(); _ct.mock = true; _ct.view = view || null; _ctResult(end || { won: true, rounds: 9, floor: 1, rewards: { souls: 1500, xp: 60, tier: 'A', kills: 12, loot: [{ kind: 'relic', id: 'crown_of_eternal_night' }] }, bond: { level: 1, gained: 1 } }); },
       board: function (rows) { _ctOpen(true); _ctTeardown(); _ctRenderBoard(Array.isArray(rows) ? rows : undefined); },
       store: function () { _ctOpen(true); _ctTeardown(); _ctRenderStore('tower'); },
       pack: function (floor, inv) { _ctOpen(true); _ctTeardown(); if (floor) _ct.sel = floor | 0; _ct.pack = null; _ctRenderPack(inv ? 'guest' : 'host', inv); },
@@ -25887,11 +26056,17 @@
       net: CoopNet,                                    // the client (a test stubs its calls)
       onState: function (v) { _ctOnState(v); },        // a room view as if it arrived
       reset: function () { _ct.shown = {}; _ct.needsUpdate = {}; _ct.invAt = 0; },
+      // W1435 — the loot without a server: a won end for a room code (pays once), /me's owned list, the drop table
+      grant: function (end, code) { _ct.mock = false; _ct.code = String(code || 'R1'); return _ctGrant(end, (end && end.floor) || 1); },
+      restore: function (owned) { _ctRestoreOwned(owned); return _ctOwned(); },
+      owned: function () { return _ctOwned(); },
+      rates: function () { return _ctLootRates(); },
     };
   } catch (_) {}
   // An invite waiting for you: looked for on app open, when the app comes back, and on the Co-op Tower screen.
   try {
     setTimeout(function () { try { _ctPollInvites(true); } catch (_) {} }, 6000);
+    setTimeout(function () { try { if (_ctOn() && window.Auth && typeof Auth.getCurrentUser === 'function' && Auth.getCurrentUser()) _ctRefreshMe(); } catch (_) {} }, 9000);   // W1435
     // while the app is open: once a minute (for a friend with notifications off, or a card held back by a fight)
     setInterval(function () { try { if (document.visibilityState === 'visible') _ctPollInvites(false); } catch (_) {} }, 30000);
     window.__ctInvitePush = _ctOnInvitePush;   // the push module's tap / arrival
@@ -28328,9 +28503,10 @@
   }
   // W1427 — owner 2026-12-03: "I also want to have the mythic weapons already fully upgraded with their special attack
   // already locked in...instead of having to pay for upgrades on those weapons". A mythic weapon (Nightfall, Reverie,
-  // Vigil, and any future one) is always at the top level, so its special attack is always on. The Signet (a mythic
-  // ring) still upgrades the usual way.
-  function _relicAlwaysMax(cardId) { const c = CARDS[cardId]; return !!(c && c.rarity === 'mythic' && c.slot === 'weapon'); }
+  // Vigil, and any future one) is always at the top level, so its special attack is always on.
+  // W1435 — owner the same day: "mythic items are already fully upgraded - no matter what". EVERY mythic now: the Signet
+  // and the Gatewarden's Helm too. Levels already paid on the Signet come back once (_mythicWeaponMax).
+  function _relicAlwaysMax(cardId) { const c = CARDS[cardId]; return !!(c && c.rarity === 'mythic'); }
   function getRelicLevel(cardId) {
     if (_relicAlwaysMax(cardId)) return RELIC_UPGRADE_MAX;   // W1427
     const inv = (typeof getInventory === 'function') ? getInventory() : _inventory;
@@ -28358,7 +28534,7 @@
     persistInventory();   // the levels go first
     let total = 0;
     paid.forEach((p) => { if (p.souls > 0) { earnSouls(p.souls, 'relic_refund_' + p.id); total += p.souls; } });
-    if (total > 0) setTimeout(() => { try { showHabitToast('Mythic weapons now come fully upgraded. ' + total.toLocaleString('en-US') + ' souls refunded.'); } catch (_) {} }, 4500);
+    if (total > 0) setTimeout(() => { try { showHabitToast('Mythic relics now come fully upgraded. ' + total.toLocaleString('en-US') + ' souls refunded.'); } catch (_) {} }, 4500);   // W1435 — every mythic
     return total;
   }
   try { window.__mythicWeaponMax = _mythicWeaponMax; } catch (_) {}   // QA
@@ -28414,7 +28590,10 @@
   // ── W1358 — EARNED RELICS: given once for beating an Ascent floor. Keyed to the climb itself, not to a flag: at every
   // boot, and the moment the floor is beaten, a hunter past the floor who does not own the relic is given it (so a lost
   // or restored inventory gets it back, and a hunter already past the floor has it on the first open).
-  function _relicEarnedHow(card) { return (card && card.earned) ? 'Beat floor ' + card.earned.floor + ' of the Ascent' : ''; }
+  function _relicEarnedHow(card) {
+    const e = card && card.earned; if (!e) return '';
+    return e.gate ? 'Drops from ' + (e.boss || 'a gate boss') + ' in Co-op Gate ' + e.gate : 'Beat floor ' + e.floor + ' of the Ascent';   // W1435
+  }
   function _grantEarnedRelics() {
     try {
       const inv = getInventory();
@@ -28423,7 +28602,7 @@
       let n = 0;
       Object.keys(CARDS).forEach(function (id) {
         const c = CARDS[id];
-        if (!c.earned || best < c.earned.floor) return;
+        if (!c.earned || !c.earned.floor || best < c.earned.floor) return;   // W1435 — a gate's drop is never given for a floor
         const e = inv.cards[id] || _stubCard();
         if (e.discovered && (e.count || 0) >= 1) return;
         e.discovered = true; e.count = 1;
@@ -30100,7 +30279,8 @@
     const stage = document.getElementById('sigil-bloom-stage');
     if (!stage) return;
     const earned = (card && card.earned) || null;   // W1358 — given for a floor, not dropped by a boss
-    const bossName = earned ? 'Floor ' + earned.floor : (card && _relicDroppedBy(card)) || 'Erebus, the Shadow Sovereign';   // W1109 — the boss that dropped it
+    const gateN = earned && earned.gate ? earned.gate : 0;   // W1435 — a co-op gate's mythic (the Gatewarden's Helm)
+    const bossName = earned ? (earned.gate ? (earned.boss || 'Co-op Gate ' + earned.gate) : 'Floor ' + earned.floor) : (card && _relicDroppedBy(card)) || 'Erebus, the Shadow Sovereign';   // W1435   // W1109 — the boss that dropped it
     const bossUpper = String(bossName).toUpperCase();
     const nm = (card && card.name) || 'Nightfall';
     const oi = earned ? nm.indexOf(' of ') : -1;   // W1358 — "SIGNET" / "of the Second Awakened"
@@ -30113,7 +30293,7 @@
     const dateStamp = _megaDateStamp();
     const art = (card && card.art_path) || 'assets/items/nightfall-blade-of-the-sovereign.webp';
     stage.innerHTML =
-      '<div class="pre-snapshot"><b>' + esc(bossUpper) + ' \u2014 ' + (earned ? 'CLEARED' : 'DEFEATED') + '</b></div>' +
+      '<div class="pre-snapshot"><b>' + esc(bossUpper) + ' \u2014 ' + (earned && !gateN ? 'CLEARED' : 'DEFEATED') + '</b></div>' +
       '<div class="light-drain"></div>' +
       '<div class="mega-vignette"></div>' +
       '<div class="mega-rays mega-rays--umbral"></div>' +
@@ -30124,7 +30304,7 @@
       '<div class="mega-rays mega-rays--prism"></div>' +
       '<div class="mega-flash mega-flash--1"></div><div class="mega-flash mega-flash--2"></div><div class="mega-flash mega-flash--ghost"></div>' +
       '<div class="mega-systemline"></div>' +
-      '<div class="mega-wordmark"><div class="mega-wordmark-kicker">' + (earned ? 'THE SUMMIT CLEARED' : 'S-RANK ' + (card && card.id === 'nightfall_blade' ? 'SOVEREIGN' : 'CROWN') + ' DEFEATED') + '</div><div class="mega-wordmark-whisper">' + (card && card.id === 'nightfall_blade' ? 'The eclipse answers.' : 'The long watch ends.') + '</div></div>' +
+      '<div class="mega-wordmark"><div class="mega-wordmark-kicker">' + (earned ? (gateN ? 'GATE ' + gateN + ' BROKEN' : 'THE SUMMIT CLEARED') : 'S-RANK ' + (card && card.id === 'nightfall_blade' ? 'SOVEREIGN' : 'CROWN') + ' DEFEATED') + '</div><div class="mega-wordmark-whisper">' + (card && card.id === 'nightfall_blade' ? 'The eclipse answers.' : 'The long watch ends.') + '</div></div>' +
       '<div class="reveal-group">' +
         '<div class="mega-card-wrap"><div class="prism-ring"></div>' +
           '<div class="mega-card"><div class="mega-card-inner">' +
@@ -30141,15 +30321,15 @@
         '<div class="rc-beats">' +
           '<div class="rc-flex">' + (earned ? 'EARNED, NOT BOUGHT</div>' : 'DROP RATE <span class="odo" id="megaOdo">1%</span>\u00a0 \u2014 \u00a0' + (card && card.id === 'nightfall_blade' ? 'A MYTHIC BLADE, EARNED NOT BOUGHT' : card && card.id === 'reverie_staff' ? 'A MYTHIC FOCUS, EARNED NOT BOUGHT' : card && card.id === 'vigil_bow' ? 'A MYTHIC BOW, EARNED NOT BOUGHT' : 'A MYTHIC OF THE REALM') + '</div>') +   // W693 \u2014 mythics are uncapped now; no "1 of 1"/"only in existence" claims
           '<div class="rc-onlypill">\u25c6 MYTHIC \u00b7 ' + (earned ? 'UNTRADEABLE' : 'TROPHY OF THE HUNT') + '</div>' +
-          '<div class="rc-source">' + (earned ? 'CLEARED: ' : 'DEFEATED: ') + esc(bossUpper) + '</div>' +
+          '<div class="rc-source">' + (earned && !gateN ? 'CLEARED: ' : 'DEFEATED: ') + esc(bossUpper) + '</div>' +
           '<div class="rc-stats">' + _megaStatBadges(card) + ((typeof WEAPON_MOVES !== 'undefined' && card && WEAPON_MOVES[card.id] && WEAPON_MOVES[card.id].indexOf('eclipse') !== -1) ? '<span class="eclipse-badge"><span class="glyph"></span>ECLIPSE \u00b7 STRIKE LANDS TWICE (\u00d72)</span>' : '') + '</div>' +
           '<div class="rc-flavor">' + esc(flavor) + '</div>' +
         '</div>' +
         '<div class="forever-mark">' +
-          '<div class="fm-label">' + (earned ? 'THE SUMMIT' : 'HALL OF THE FIRST WIELDER') + '</div>' +
+          '<div class="fm-label">' + (earned ? (gateN ? 'CO-OP GATE ' + gateN : 'THE SUMMIT') : 'HALL OF THE FIRST WIELDER') + '</div>' +
           '<div class="fm-name">' + (earned ? 'WORN BY ' : 'FIRST WIELDER: ') + esc(wielder) + '</div>' +
-          '<div class="fm-stamp">' + (earned ? 'FLOOR ' + earned.floor : 'ECLIPSE') + ' \u00b7 ' + esc(dateStamp) + '</div>' +
-          '<div class="fm-copy">Your name is now written into the Ascent.</div>' +
+          '<div class="fm-stamp">' + (earned ? (gateN ? 'GATE ' + gateN : 'FLOOR ' + earned.floor) : 'ECLIPSE') + ' \u00b7 ' + esc(dateStamp) + '</div>' +
+          '<div class="fm-copy">' + (gateN ? 'Taken from the gate, with your ally.' : 'Your name is now written into the Ascent.') + '</div>' +
         '</div>' +
         '<div class="aftermath-actions"><div class="mega-continue-hint">TAP TO CLAIM YOUR LEGEND</div></div>' +
       '</div>';
@@ -32547,7 +32727,7 @@
   // A card tile's one line: the first source, and how many more.
   function getCardDropSourceLabel(card) {
     if (!card) return '';
-    if (card.earned) return 'Ascent floor ' + card.earned.floor;   // W1358
+    if (card.earned) return card.earned.gate ? (card.earned.boss || 'Co-op Gate ' + card.earned.gate) : 'Ascent floor ' + card.earned.floor;   // W1358 · W1435
     const src = relicDropSources(card.id);
     if (!src.length) return '';
     return src[0].name + (src.length > 1 ? ' +' + (src.length - 1) : '');
@@ -64583,6 +64763,8 @@
     { id: 'bg-collog',    name: 'The Complete Log',   need: 'Complete the Collection Log' },
     { id: 'bg-streak30',  name: 'Thirty Days Sworn',  need: '30-Day Walk or Sleep Streak' },
     { id: 'bg-founder',   name: "Founder's Dawn",     need: 'Founder — only 20 exist' },
+    // W1435 — The Gatewarden's card background: Co-op Gate 1, 1 in 75 a kill, once (the server rolls it).
+    { id: 'bg-gatewarden', name: "The Gatewarden's Gate", need: 'A drop from The Gatewarden' },
   ];
   function _cardBgById(id) {
     return CARD_BG_CATALOG.find(function (b) { return b.id === id; }) || null;
@@ -64636,6 +64818,7 @@
         });
         case 'bg-streak365': return (buildAchievementContext().maxStreak | 0) >= 365;
         case 'bg-god':       return ((_loadCoopKills()['the_grinning_god'] || {}).count | 0) > 0;
+        case 'bg-gatewarden': { let o = []; try { o = JSON.parse(localStorage.getItem('hb_ct_owned_v1') || '[]'); } catch (_) {} return Array.isArray(o) && o.indexOf('bg') !== -1; }   // W1435 — the server's once-ever drop
         case 'bg-founder':   return !!(window.Auth && typeof Auth.founderSeq === 'function' && Auth.founderSeq() > 0);
         // W714 — own ALL mega-rares (vs bg-mega = own ANY one). Rarity-driven so it
         // becomes "all N" automatically if a 4th mythic is ever added. Today: exactly 3
@@ -67721,6 +67904,7 @@
     { id: 'bg-arena',     g: 'climb', w: 1, req: 'Awakened Arena tier',        cond: 'Reach the Awakened tier of the Arena',   k: 'tier',                                               pos: '50% 72%', line: 'Awakened arena tier' },
     { id: 'bg-boss500',   g: 'hunt',        req: '500 boss kills',             cond: 'Slay 500 bosses',                        k: 'num',  stat: 'kills',  goal: 500,  lab: 'Bosses slain',  pos: '50% 50%', line: 'Five hundred bosses slain' },
     { id: 'bg-god',       g: 'hunt',        req: 'Defeat the Grinning God',    cond: 'Defeat The Grinning God',                k: 'bin',  stat: 'grinning',                             pos: '50% 50%', line: 'The Grinning God, defeated' },
+    { id: 'bg-gatewarden', g: 'hunt',       req: 'The Gatewarden, 1 in 75',    cond: 'A drop from The Gatewarden in Co-op Gate 1', k: 'bin', stat: 'gatewarden',                       pos: '66% 50%', line: 'The Gatewarden\u2019s drop' },   // W1435
     { id: 'bg-egate', g: 'gates', rk: 'E', k: 'gate', pos: '78% 50%' },
     { id: 'bg-dgate', g: 'gates', rk: 'D', k: 'gate', pos: '62% 55%' },
     { id: 'bg-cgate', g: 'gates', rk: 'C', k: 'gate', pos: '56% 50%' },
@@ -68137,6 +68321,7 @@
       st.log = have; st.logTotal = Math.max(1, total);
     } catch (_) {}
     try { st.grinning = ((_loadCoopKills()['the_grinning_god'] || {}).count | 0) > 0 ? 1 : 0; } catch (_) {}
+    try { st.gatewarden = _cardBgUnlocked('bg-gatewarden') ? 1 : 0; } catch (_) {}   // W1435
     try { st.founder = (window.Auth && typeof Auth.founderSeq === 'function' && Auth.founderSeq() > 0) ? 1 : 0; } catch (_) {}
     try {
       const solo = loadBosses() || {};
@@ -69141,7 +69326,7 @@
   const EARN_PENDING_KEY = 'hb_earn_pending_v1';   // [{ t, id }] owed celebrations (survive an app close)
   const EARN_RISING_SEEN_KEY = 'hb_earn_rising_seen_v1';   // W1105 — Rising skins already announced on this hunter
   const EARN_BG_SEEN_KEY = 'hb_earn_bg_seen_v1';   // background ids already announced
-  const EARN_BG_PRIDE = ['bg-founder', 'bg-floor100', 'bg-splus', 'bg-srank', 'bg-arena', 'bg-god', 'bg-collog', 'bg-allmega', 'bg-boss500', 'bg-streak365',
+  const EARN_BG_PRIDE = ['bg-founder', 'bg-floor100', 'bg-splus', 'bg-srank', 'bg-arena', 'bg-god', 'bg-gatewarden', 'bg-collog', 'bg-allmega', 'bg-boss500', 'bg-streak365',
     'bg-sgate', 'bg-mega', 'bg-agate', 'bg-bgate', 'bg-cgate', 'bg-100k', 'bg-streak30', 'bg-dgate', 'bg-egate'];
   let _earnAt = 0, _earnLocalAt = 0, _earnInFlight = false, _earnPlaying = false, _earnSnoozeUntil = 0;
   function _earnPendingRead() { try { const a = JSON.parse(localStorage.getItem(EARN_PENDING_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (_) { return []; } }

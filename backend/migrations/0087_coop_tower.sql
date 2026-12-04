@@ -83,3 +83,26 @@ CREATE TABLE IF NOT EXISTS coop_tower_seen (
   user_id TEXT PRIMARY KEY,
   seen_at INTEGER NOT NULL
 );
+
+-- W1435 -- Gate kills and their loot: one row per hunter per won fight, written in the same guarded win batch.
+-- souls = the kill's souls; loot = what this hunter's seeded roll gave (JSON: [{ kind, id }]), as the end frame carried it.
+CREATE TABLE IF NOT EXISTS coop_gate_kills (
+  fight_id TEXT NOT NULL,
+  user_id  TEXT NOT NULL,
+  floor    INTEGER NOT NULL,
+  souls    INTEGER NOT NULL DEFAULT 0,
+  loot     TEXT NOT NULL DEFAULT '[]',
+  at       INTEGER NOT NULL,
+  PRIMARY KEY (fight_id, user_id)
+);
+CREATE INDEX IF NOT EXISTS idx_coop_gate_kills_user ON coop_gate_kills (user_id, at);
+
+-- W1435 -- The once-ever drops a hunter has (item: helm | bg | shadow). The primary key gives each one once; the app reads
+-- these back (/me) to give again what a lost save dropped.
+CREATE TABLE IF NOT EXISTS coop_gate_once (
+  user_id  TEXT NOT NULL,
+  item     TEXT NOT NULL,
+  fight_id TEXT NOT NULL,
+  at       INTEGER NOT NULL,
+  PRIMARY KEY (user_id, item)
+);
