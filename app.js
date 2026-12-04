@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.1';   // 4.0.1 (W1432): floor 103, Eternal Form, the Ascent's music on by default. 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.1-w1437';   // 4.0.1
+  const APP_BUILD_TAG = '4.0.1-w1438';   // 4.0.1
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -71836,6 +71836,7 @@
     _coopSheet.loading = true; _coopSheet.error = null; renderCoopSheet();
     let res;
     try { res = await Auth.coopBossList(); } catch (_) { res = { ok: false, code: 'NETWORK' }; }
+    try { _coopTabBadgePaint(res); } catch (_) {}   // W1438
     _coopSheet.loading = false;
     if (!res || !res.ok) { _coopSheet.error = (res && res.code) || 'ERROR'; _coopSheet.errorDetail = (res && res.detail) || ''; renderCoopSheet(); return; }
     const list = Array.isArray(res.instances) ? res.instances : [];
@@ -72381,6 +72382,7 @@
     try { res = await Auth.fetchFriends(); } catch (_) { res = { ok: false }; }
     try { listRes = await _coopBossListCached(); } catch (_) { listRes = null; }   // W663 — fade allies already on a hunt with you
     _coopSheet.busyPartnerIds = _coopLivePartnerIds(listRes);
+    _coopSheet.busyWhy = _coopBusyWhy(listRes);   // W1438
     if (res && res.ok) { _coopSheet.friends = Array.isArray(res.friends) ? res.friends : []; }
     else { _coopSheet.friends = []; _coopSheet.error = (res && res.code) || 'ERROR'; _coopSheet.errorDetail = (res && res.detail) || ''; }
     renderCoopSheet();
@@ -72692,6 +72694,29 @@
       { p: inst.partner2, mine: inst.role === 'partner2' },
     ];
     return seats.filter(function (s) { return s.p && !s.mine; }).map(function (s) { return s.p; });
+  }
+  // W1438 — owner 2026-12-03, his Pacts sheet showing Julius's and Ricin's pacts still waiting on his answer: "I didn't know
+  // that we are waiting for rendiesel's response. This needs to be known to us". Who a pending pact waits on: you (an answer of
+  // yours is owed), or the allies who have not answered.
+  function _coopWaitingOn(inst) {
+    const out = { you: false, names: [] };
+    if (!inst || inst.status !== 'pending') return out;
+    out.you = _coopIsMyInvite(inst);
+    _coopOthers(inst).forEach(function (p) { if (p && !p.joined && p.alias) { const a = _coopAlias(p.alias); if (out.names.indexOf(a) < 0) out.names.push(a); } });
+    return out;
+  }
+  function _coopNames(names) { return names.length <= 2 ? names.join(' and ') : names.length + ' hunters'; }
+  // The Co-op tab carries the count of pacts waiting on your answer until you answer them (a summons banner can be closed;
+  // this cannot).
+  function _coopTabBadgePaint(res) {
+    if (!res || !res.ok) return;
+    const tb = document.getElementById('tab-quests-badge'); if (!tb) return;
+    const seen = {}; let n = 0;
+    (Array.isArray(res.instances) ? res.instances : []).forEach(function (x) { if (x && x.id && !seen[x.id] && _coopIsMyInvite(x)) { seen[x.id] = 1; n++; } });
+    tb.textContent = n > 99 ? '99+' : String(n);
+    tb.classList.toggle('hidden', !(n > 0));
+    const btn = document.getElementById('tab-quests');
+    if (btn) btn.setAttribute('aria-label', n > 0 ? 'Co-op, ' + n + (n === 1 ? ' pact waits' : ' pacts wait') + ' on your answer' : 'Co-op');
   }
   // W677→W692 — is this instance an ACTIONABLE incoming summons for the viewer? True for
   // an invited ALLY seat on a pending hunt the viewer hasn't answered yet. Party-aware:
@@ -73719,6 +73744,27 @@
     return ids;
   }
 
+  // W1438 — a friend faded by a PENDING pact of this boss says who it waits on (Julius read only "You already have this
+  // hunt with RenDIESEL" while the pact sat waiting on RenDIESEL's answer).
+  function _coopBusyWhy(listRes) {
+    const why = {};
+    try {
+      const cfgId = _coopSheet.cfg && _coopSheet.cfg.id;
+      const list = (listRes && listRes.ok && Array.isArray(listRes.instances)) ? listRes.instances : [];
+      list.forEach(function (inst) {
+        if (!inst || inst.status !== 'pending' || (cfgId && inst.boss_id !== cfgId)) return;
+        const w = _coopWaitingOn(inst);
+        _coopOthers(inst).forEach(function (o) { if (o && o.user_id) why[String(o.user_id)] = w; });
+      });
+    } catch (_) {}
+    return why;
+  }
+  function _coopBusyText(f) {
+    const nm = _coopAlias(f.alias), w = (_coopSheet.busyWhy || {})[String(f.user_id)];
+    if (w && w.you) return esc(nm) + '\u2019s pact is waiting on you. Answer it in The Pacts.';
+    if (w && w.names.length) return 'Waiting for ' + esc(_coopNames(w.names)) + ' to accept.';
+    return 'You already have this hunt with ' + esc(nm) + '.';
+  }
   function _coopPickerHtml() {
     const friends = _coopSheet.friends;
     if (friends === null) return _skelHtml('rows', 4); // W594 — skeleton rows instead of plain "Loading hunters..."
@@ -73746,7 +73792,7 @@
           return '<div class="coop-friend coop-friend--locked" aria-disabled="true">' +
             '<span class="coop-friend-name">' + esc(_coopAlias(f.alias)) + _crownFor(f.alias) + '</span>' +
             rankBadge +
-            '<span class="coop-friend-need coop-friend-need--dup">' + _ahIc('warn', 13) + 'You already have this hunt with ' + esc(_coopAlias(f.alias)) + '.</span>' +   // W1269 — the handoff's RefusalNote
+            '<span class="coop-friend-need coop-friend-need--dup">' + _ahIc('warn', 13) + _coopBusyText(f) + '</span>' +   // W1269 — the handoff's RefusalNote · W1438 who it waits on
           '</div>';
         }
         // W483 \u2014 an ally below the boss's rank is shown (with their rank) but NOT invitable
@@ -73910,7 +73956,7 @@
     const p = Promise.resolve()
       .then(function () { return Auth.coopBossList(); })
       .then(
-        function (res) { if (res && res.ok) { _coopListRes = res; _coopListAt = Date.now(); if (Array.isArray(res.auto_off)) _coopAutoOff = res.auto_off; } return res; },
+        function (res) { if (res && res.ok) { _coopListRes = res; _coopListAt = Date.now(); if (Array.isArray(res.auto_off)) _coopAutoOff = res.auto_off; _coopTabBadgePaint(res); } return res; },
         function () { return null; },
       );
     _coopListInflight = p;
@@ -74033,7 +74079,11 @@
     // W393 — surface a pending invite as a top banner ANYWHERE in the app (the
     // "INVITE" badge alone was buried in the Dungeon tab). Same detection, no extra fetch.
     // W554 — pass the full invite set so the banner can offer "Accept all N".
-    try { if (firstInvite) _coopShowInviteBanner(firstInvite, allInvites); else _coopHideInviteBanner(); } catch (_) {}
+    // W1438 — the first one you have not closed: closing the oldest no longer hides every summons after it
+    try {
+      const closed = _coopBannerDismissed(), open = allInvites.filter(function (x) { return x && x.id && closed.indexOf(x.id) < 0; });
+      if (open.length) _coopShowInviteBanner(open[0], allInvites); else if (!firstInvite) _coopHideInviteBanner();
+    } catch (_) {}
   }
 
   // ── W564 — THE PACTS entry banner (ClaudeDesign handoff 8). A discoverable
@@ -74087,14 +74137,18 @@
       } else {
         let h = '<span class="pe-ava a1">' + esc(inits[0] || 'H') + '</span>';
         if (inits[1]) h += '<span class="pe-ava a2">' + esc(inits[1]) + '</span>';
-        if (state === 'pending') h += '<span class="pe-count">' + pending.length + '</span>';
+        const _mine = pending.filter(_coopIsMyInvite).length;   // W1438 — the count is what waits on you
+        if (state === 'pending' && _mine > 0) h += '<span class="pe-count">' + _mine + '</span>';
         emblem.innerHTML = h;
       }
     }
     const standing = el.querySelector('.pe-standing');
     if (standing) {
       if (state === 'pending') {
-        standing.innerHTML = '<span class="dot"></span><b>' + pending.length + ' pending</b>';
+        // W1438 — who it waits on: you first; otherwise the allies who have not answered
+        const mine = pending.filter(_coopIsMyInvite).length, names = [];
+        if (!mine) pending.forEach(function (x) { _coopWaitingOn(x).names.forEach(function (a) { if (names.indexOf(a) < 0) names.push(a); }); });
+        standing.innerHTML = '<span class="dot"></span><b>' + (mine ? mine + ' waiting on you' : names.length ? 'Waiting on ' + esc(_coopNames(names)) : pending.length + ' pending') + '</b>';
       } else if (state === 'live') {
         let soonest = null;
         live.forEach(function (x) { const t = x.time_remaining_ms; if (typeof t === 'number' && t > 0 && (soonest === null || t < soonest)) soonest = t; });
@@ -74801,6 +74855,7 @@
     if (!overlay || overlay.classList.contains('hidden')) return;
     let res;
     try { res = (window.Auth && typeof Auth.coopBossList === 'function') ? await Auth.coopBossList() : null; } catch (_) { res = null; }
+    try { _coopTabBadgePaint(res); } catch (_) {}   // W1438
     if (overlay.classList.contains('hidden')) return;   // closed during the fetch
     if (!res || !res.ok) {
       _coopRenderDashboardError();
