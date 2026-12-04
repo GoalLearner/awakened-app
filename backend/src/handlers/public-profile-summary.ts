@@ -75,7 +75,7 @@ const CARD_BG_IDS = [
   // server only allow-lists the ids + enforces membership on equip.
   'bg-egate', 'bg-dgate', 'bg-cgate', 'bg-bgate', 'bg-agate', 'bg-sgate',
   'bg-allmega', 'bg-collog', 'bg-streak30',
-  // W1435 — The Gatewarden's card background (Co-op Gate 1 drop, 1 in 75)
+  // W1435 — The Gatewarden's card background (Co-op Gate 1 drop, 1 in 50)
   'bg-gatewarden',
 ] as const;
 

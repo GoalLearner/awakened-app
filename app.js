@@ -5922,7 +5922,7 @@
       set_id: 'wakeful_vigil', required_level: null, special_effect: null, on_equip: null, cooldown_seconds: null,
     },
     // W1435 — THE GATEWARDEN'S HELM (owner 2026-12-03): Co-op Gate 1's mythic, the first mythic armor. Each hunter rolls
-    // 1 in 30 a kill (the server rolls it, once per hunter), untradeable, and like every mythic always fully upgraded:
+    // 1 in 20 a kill (W1439; the server rolls it, once per hunter), untradeable, and like every mythic always fully upgraded:
     // 14 / 16 / 4 / 12 / 10 = 56, the best helm in the game. `earned.gate` = a gate's drop, never a boss table's:
     // source_boss null keeps it out of the drop pools and the Collection Log, as the Signet.
     gatewarden_helm: {
@@ -24245,9 +24245,9 @@
     full_restore: ['Full Restore', 'Heal to full', 'Restore'], full_revival: ['Full Revival', 'Lift your ally at full', 'Revival'] };
   const CT_ME_KEY = 'hb_ct_me_v1', CT_GRANT_KEY = 'hb_ct_granted_v1';
   // W1435 — Gate 1's drops (backend coop-tower-db.ts GATE_LOOT, the server rolls them; /me sends its own copy, which wins).
-  // Each hunter, every kill: 1,500 souls; the helm 1 in 30, the shadow 1 in 5, the card background 1 in 75 (each once);
-  // one of five S relics 1 in 6; the title at 50 kills.
-  const CT_LOOT = { souls: 1500, helm: 30, shadow: 5, relic: 6, bg: 75, title: 50,
+  // Each hunter, every kill: 1,500 souls; the helm 1 in 20, the shadow 1 in 4, the card background 1 in 50 (each once);
+  // one of five S relics 1 in 4; the title at 50 kills. (W1439 — owner 2026-12-03: "a bit more generous"; was 30 / 5 / 75 / 6.)
+  const CT_LOOT = { souls: 1500, helm: 20, shadow: 4, relic: 4, bg: 50, title: 50,
     relics: ['crown_of_eternal_night', 'mantle_of_the_sovereign', 'greaves_of_the_umbral_throne', 'grips_of_the_third_night', 'striders_of_the_waking_march'] };
   const CT_OWNED_KEY = 'hb_ct_owned_v1';   // the once-ever drops this hunter has: 'helm' | 'bg' | 'shadow' (the server's list)
   const CT_HELM = 'gatewarden_helm', CT_BG = 'bg-gatewarden', CT_SHADOW = 'gate_gatewarden';
@@ -64783,7 +64783,7 @@
     { id: 'bg-collog',    name: 'The Complete Log',   need: 'Complete the Collection Log' },
     { id: 'bg-streak30',  name: 'Thirty Days Sworn',  need: '30-Day Walk or Sleep Streak' },
     { id: 'bg-founder',   name: "Founder's Dawn",     need: 'Founder — only 20 exist' },
-    // W1435 — The Gatewarden's card background: Co-op Gate 1, 1 in 75 a kill, once (the server rolls it).
+    // W1435 — The Gatewarden's card background: Co-op Gate 1, 1 in 50 a kill (W1439), once (the server rolls it).
     { id: 'bg-gatewarden', name: "The Warden's Galaxy", need: 'A drop from The Gatewarden' },   // W1436 — a galaxy that sparkles (an animated webp)
   ];
   function _cardBgById(id) {
@@ -67924,7 +67924,7 @@
     { id: 'bg-arena',     g: 'climb', w: 1, req: 'Awakened Arena tier',        cond: 'Reach the Awakened tier of the Arena',   k: 'tier',                                               pos: '50% 72%', line: 'Awakened arena tier' },
     { id: 'bg-boss500',   g: 'hunt',        req: '500 boss kills',             cond: 'Slay 500 bosses',                        k: 'num',  stat: 'kills',  goal: 500,  lab: 'Bosses slain',  pos: '50% 50%', line: 'Five hundred bosses slain' },
     { id: 'bg-god',       g: 'hunt',        req: 'Defeat the Grinning God',    cond: 'Defeat The Grinning God',                k: 'bin',  stat: 'grinning',                             pos: '50% 50%', line: 'The Grinning God, defeated' },
-    { id: 'bg-gatewarden', g: 'hunt',       req: 'The Gatewarden, 1 in 75',    cond: 'A drop from The Gatewarden in Co-op Gate 1', k: 'bin', stat: 'gatewarden',                       pos: '50% 43%', line: 'The Gatewarden\u2019s drop' },   // W1435
+    { id: 'bg-gatewarden', g: 'hunt',       req: 'The Gatewarden, 1 in 50',    cond: 'A drop from The Gatewarden in Co-op Gate 1', k: 'bin', stat: 'gatewarden',                       pos: '50% 43%', line: 'The Gatewarden\u2019s drop' },   // W1435
     { id: 'bg-egate', g: 'gates', rk: 'E', k: 'gate', pos: '78% 50%' },
     { id: 'bg-dgate', g: 'gates', rk: 'D', k: 'gate', pos: '62% 55%' },
     { id: 'bg-cgate', g: 'gates', rk: 'C', k: 'gate', pos: '56% 50%' },

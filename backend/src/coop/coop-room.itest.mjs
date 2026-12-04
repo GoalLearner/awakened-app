@@ -237,7 +237,7 @@ async function playFloorOne() {
   const me = await api(T.a, 'GET', '/v1/coop-tower/me');
   ok('/me -> bestFloor 1, one gate in floors[] (recPower in display units), active null', me.ok && me.bestFloor === 1 && me.floors.length === 1 && me.floors[0].recPower === 13000 && me.active === null, { bestFloor: me.bestFloor, f0: me.floors && me.floors[0], active: me.active });
   const ownA = d1("SELECT item FROM coop_gate_once WHERE user_id = 'ct-a' ORDER BY item").map((o) => o.item);
-  ok('/me -> owned (the once-ever drops) and the loot table (1,500 souls, helm 1 in 30)', JSON.stringify(me.owned) === JSON.stringify(ownA) && me.loot && me.loot.souls === 1500 && me.loot.helm.oneIn === 30, { owned: me.owned, ownA, loot: me.loot });
+  ok('/me -> owned (the once-ever drops) and the loot table (1,500 souls, helm 1 in 20)', JSON.stringify(me.owned) === JSON.stringify(ownA) && me.loot && me.loot.souls === 1500 && me.loot.helm.oneIn === 20, { owned: me.owned, ownA, loot: me.loot });
   const board = await api(T.x, 'GET', '/v1/coop-tower/board');
   const line = board.pairs && board.pairs.find((p) => p.aliases.includes('CtAlice') && p.aliases.includes('CtBob'));
   ok('/board lists the pair by alias (best floor 1, rounds)', !!(line && line.bestFloor === 1 && line.rounds > 0 && !JSON.stringify(board).includes('ct-a')), line);

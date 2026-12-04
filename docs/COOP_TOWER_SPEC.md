@@ -175,14 +175,15 @@ everything. Rolls are per hunter (each hunter rolls their own), independent, and
 | Drop | Odds per kill | Once? | Notes |
 |---|---|---|---|
 | 1,500 souls | every kill | no | on the kill row |
-| The Gatewarden's Helm (mythic helm, untradeable) | 1 in 30 | once | always fully upgraded (56 stat points) |
-| His shadow (mythic shadow, +3% power) | 1 in 5 | once | marches in its own slot, never takes an army slot |
-| An S relic: Crown of Eternal Night, Mantle of the Shadow Sovereign, Greaves of the Umbral Throne, Grips of the Third Night, Striders of the Waking March | 1 in 6 (each 1 in 30) | no | duplicates stack or sell as any relic |
-| His card background ("The Warden's Galaxy") | 1 in 75 | once | lb-bg-gatewarden.webp: a painted spiral galaxy (Seedream 4.5, videoforge awk-gate1-galaxy-paint.mjs, paint_1 of 3) with the painting's own stars twinkling, a 3 s looping animated WebP (awk-gate1-galaxy-twinkle.py) |
+| The Gatewarden's Helm (mythic helm, untradeable) | 1 in 20 | once | always fully upgraded (56 stat points) |
+| His shadow (mythic shadow, +3% power) | 1 in 4 | once | marches in its own slot, never takes an army slot |
+| An S relic: Crown of Eternal Night, Mantle of the Shadow Sovereign, Greaves of the Umbral Throne, Grips of the Third Night, Striders of the Waking March | 1 in 4 (each 1 in 20) | no | duplicates stack or sell as any relic |
+| His card background ("The Warden's Galaxy") | 1 in 50 | once | lb-bg-gatewarden.webp: a painted spiral galaxy (Seedream 4.5, videoforge awk-gate1-galaxy-paint.mjs, paint_1 of 3) with the painting's own stars twinkling, a 3 s looping animated WebP (awk-gate1-galaxy-twinkle.py) |
 | Title "The Blood-Red" | 50 kills | once | the kill count is the server's |
 
 With the standard bag (37.7% win, ~4,150 souls a kill in tolls and supplies, 1,500 back) the median hunter has the
-shadow in 4 kills, the helm in 21 kills, the background in ~52, the title at 50. Every mythic in the game now comes fully
+shadow in 3 kills, the helm in 14 (the unlucky tenth by 45), the background in ~35, all five relics in ~41, the title at
+50 (W1439, owner: "a bit more generous"; it was helm 21, background ~52). Every mythic in the game now comes fully
 upgraded (the Signet included; the live change refunds as W1427 did).
 
 - Server: `GATE_LOOT` + `rollGateLoot` in coop-tower-db.ts. `persistWin` rolls before the guarded batch from what each

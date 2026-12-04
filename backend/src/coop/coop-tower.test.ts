@@ -423,13 +423,13 @@ describe('Gate 1 loot', () => {
     const b = Array.from({ length: 200 }, (_, i) => JSON.stringify(rollGateLoot(1, 'fy-' + i, 'jul', none)));
     expect(a).not.toEqual(b);
   });
-  it('the odds match the table: shadow 1 in 5, helm 1 in 30, background 1 in 75, a relic 1 in 6 (each of five alike)', () => {
+  it('the odds match the table: shadow 1 in 4, helm 1 in 20, background 1 in 50, a relic 1 in 4 (each of five alike)', () => {
     const N = 60000, n: Record<string, number> = { shadow: 0, helm: 0, bg: 0, relic: 0 }, per: Record<string, number> = {};
     for (let i = 0; i < N; i++) for (const x of rollGateLoot(1, 'odds-' + i, 'u' + (i % 7), none)) { n[x.kind]++; if (x.kind === 'relic') per[x.id] = (per[x.id] || 0) + 1; }
     const near = (k: string, oneIn: number) => expect(Math.abs(n[k] / N - 1 / oneIn)).toBeLessThan(0.15 / oneIn);
-    near('shadow', 5); near('helm', 30); near('bg', 75); near('relic', 6);
+    near('shadow', 4); near('helm', 20); near('bg', 50); near('relic', 4);
     expect(Object.keys(per).sort()).toEqual([...GATE_LOOT[1].relic.ids].sort());
-    for (const id of GATE_LOOT[1].relic.ids) expect(Math.abs(per[id] / N - 1 / 30)).toBeLessThan(0.2 / 30);
+    for (const id of GATE_LOOT[1].relic.ids) expect(Math.abs(per[id] / N - 1 / 20)).toBeLessThan(0.2 / 20);
   });
   it('an owned once-ever drop is never rolled again; relics always can be', () => {
     const f = fightWith('ric', 'helm');
@@ -459,6 +459,8 @@ describe('Gate 1 loot', () => {
     db.prepare("INSERT INTO coop_gate_once (user_id, item, fight_id, at) VALUES ('ric', 'helm', 'elsewhere', 1)").run();
     const r = await persistWin(E, { fightId: f, code: 'H1', floor: 1, rounds: 12, users: ['ric', 'jul'], now: 1000 });
     expect(r.rewards[0].loot.some((x) => x.kind === 'helm')).toBe(false);
-    expect(await coopGateOwned(E, 'ric')).toEqual(['helm']);
+    // the helm is owned once, from the other fight (W1439: at 1 in 4 the same fight may also bring the shadow)
+    expect((await coopGateOwned(E, 'ric')).filter((k) => k === 'helm')).toEqual(['helm']);
+    expect(db.prepare("SELECT fight_id FROM coop_gate_once WHERE user_id = 'ric' AND item = 'helm'").all()).toEqual([{ fight_id: 'elsewhere' }]);
   });
 });
