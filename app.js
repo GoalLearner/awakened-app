@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.2';   // 4.0.2 (W1448, owner 2026-12-04 "Yes build" 727 as 4.0.2): floor 103 eased, the Collection Log counts all 75 relics. 4.0.1 (W1432): floor 103, Eternal Form, the Ascent's music on by default. 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.2-w1450';   // 4.0.2
+  const APP_BUILD_TAG = '4.0.2-w1451';   // 4.0.2
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -36111,10 +36111,10 @@
     // W1448 — 4.0.2. 4.0.1's sheet left out Co-op Gates, the 20K Day pin and the quotes (its store notes had them), so they
     // ride here, as W1237 did for 3.0.26. Co-op Gates leads.
     '4.0.2': {
-      subtitle: 'Co-op Gates, Walk on, and floor 103 eased.',
+      subtitle: 'Co-op Gates, and XP for going above and beyond.',
       items: [
         { emoji: '', title: 'Co-op Gates', description: "Fight The Gatewarden live with a friend, from the Arena. Every kill pays souls and can drop a mythic shadow, S relics, The Gatewarden’s Helm or The Warden’s Galaxy card background. 50 kills earns the title GOAT." },   // W1434-W1440, W1446
-        { emoji: '', title: 'Walk on', description: "Beat the step boss of your rank and keep walking. One and a half times its steps pays 25 XP more, and twice its steps another 25." },   // W1450
+        { emoji: '', title: 'Above and beyond', description: "Beat the step boss of your rank and keep walking. One and a half times its steps pays 25 XP more, and twice its steps another 25. Stairs pay the same way, and a night of 8 hours pays 25 more." },   // W1450, W1451
         { emoji: '', title: 'Floor 103 eased', description: "The Eternal Juggernaut’s armor is 15% lighter in every form." },   // W1445
         { emoji: '', title: 'The 20K Day pin', description: "For 20,000 steps in a single day." },   // W1444
         { emoji: '', title: '100 quotes', description: "Forty new ones to choose from for your player card." },   // W1444
@@ -45693,20 +45693,29 @@
   try { window.__xpStrip = _xpStripRender; } catch (_) {}   // QA
 
   // ── Walk on ── 4.0.2 (owner 2026-12-04: "I want to make sure E-Rank Hunters with no friends and no sleep device have an
-  // opportunity to level up quickly"; AwakenedEconomy.walkOnMarks). Once the step boss of the hunter's own rank is beaten today,
-  // the Steps road goes on to 1.5 and 2 times its goal: two more plates of that boss, each a day's win (25 XP, inside the 100).
-  // Reached, one glows gold like a ready boss; tapped, it plays a strike's drop (the XP rises off it and flies into the day's XP)
-  // with no fee, souls or relic. hb_walk_on = { 'YYYY-MM-DD': { bossId: [1, 2] } } (today only): a mark is kept before it pays.
+  // opportunity to level up quickly"; then "Also do the same mechanic for flights and sleep for 8+ hours ... they should get
+  // rewarded for going above and beyond their rank"; AwakenedEconomy.walkOnMarks). Once the road's top one-day boss at or below
+  // the hunter's rank is beaten today, its road goes on: Steps and Flights to 1.5 and 2 times its goal, Sleep to 8 hours. Each
+  // mark is a plate of that boss and a day's win of the hunter's rank (25 XP, inside the 100). Reached, it glows gold like a ready
+  // boss; tapped, it plays a strike's drop (the XP rises off it and flies into the day's XP) with no fee, souls or relic. The
+  // night is over by the time its boss is beaten, so the 8-hour mark shows only once it is reached.
+  // hb_walk_on = { 'YYYY-MM-DD': { bossId: [1, 2] } } (today only): a mark is kept before it pays.
   const WO_KEY = 'hb_walk_on';
+  const WO_ROADS = { steps: 'Walk on', flights: 'Climb on', sleep: 'Well rested' };
   function _woIs(id) { return /^walk_on_[12]_/.test(String(id || '')); }
-  function _woName(id) { return _woIs(id) ? 'Walk on' : ((BOSSES[id] || {}).name || ''); }
-  function _woBoss() {
-    const r = _hxMyRank() === 'S+' ? 'S' : _hxMyRank();
-    for (const id in BOSSES) {
-      const cfg = BOSSES[id], o = _hbOneDay(cfg);
-      if (o && o.road === 'steps' && cfg.rank === r) return { id: id, cfg: cfg, goal: o.goal, rank: r };
-    }
-    return null;
+  function _woRoadOf(id) { const o = _hbOneDay(BOSSES[String(id || '').replace(/^walk_on_[12]_/, '')]); return o ? o.road : ''; }
+  function _woName(id) { return _woIs(id) ? (WO_ROADS[_woRoadOf(id)] || 'Walk on') : ((BOSSES[id] || {}).name || ''); }
+  function _woRank() { const r = _hxMyRank(); return r === 'S+' ? 'S' : r; }
+  // The road's top one-day boss at or below the hunter's rank (Steps: the hunter's own; Flights at D: The Carouser).
+  function _woBoss(road) {
+    const R = 'EDCBAS', h = R.indexOf(_woRank());
+    let best = null;
+    Object.keys(BOSSES).forEach(function (id) {
+      const cfg = BOSSES[id], o = _hbOneDay(cfg), b = R.indexOf((cfg && cfg.rank) || '');
+      if (!o || o.road !== road || b < 0 || b > h || !WO_ROADS[road]) return;
+      if (!best || b > best.b || (b === best.b && o.goal > best.goal)) best = { id: id, cfg: cfg, goal: o.goal, b: b, road: road };
+    });
+    return best;
   }
   function _woPaid(id) {
     try { const m = JSON.parse(localStorage.getItem(WO_KEY) || '{}'), d = m && m[getDeviceLocalDate()]; return (d && Array.isArray(d[id])) ? d[id] : []; } catch (_) { return []; }
@@ -45721,25 +45730,27 @@
     try { localStorage.setItem(WO_KEY, JSON.stringify(out)); return true; } catch (e) { _logSwallow('walkOn:keep', e); return false; }
   }
   // What a mark pays now: a day's win of the hunter's rank, less what the day's 100 has already paid.
-  function _woPay(xpNow) { const b = _woBoss(); return b ? AwakenedEconomy.cappedWinXp(AwakenedEconomy.winXp(b.rank, b.rank, 'daily'), xpNow) : 0; }
-  // Today's two marks, or none: [{ id, i, at, st: won | ready | far }]. A mark reached with the day's 100 full stays unlit.
-  function _woToday(steps) {
-    const b = _woBoss();
+  function _woPay(xpNow) { const r = _woRank(); return AwakenedEconomy.cappedWinXp(AwakenedEconomy.winXp(r, r, 'daily'), xpNow); }
+  // A road's marks today, or none: { boss, marks: [{ id, i, at, st: won | ready | far }] }. A mark reached with the day's 100
+  // full stays unlit.
+  function _woToday(road, value) {
+    const b = _woBoss(road);
     if (!b || !isGateUnlocked(b.cfg.rank) || _hbState(b.id, b.cfg, false) !== 'beaten') return null;
-    const paid = _woPaid(b.id), pay = _woPay(_hxDay().xp) > 0;
-    return { boss: b, marks: AwakenedEconomy.walkOnMarks(b.goal).map(function (at, k) {
-      const i = k + 1, id = 'walk_on_' + i + '_' + b.id;
-      return { id: id, i: i, at: at, st: paid.indexOf(i) !== -1 || _hx.kept[id] ? 'won' : steps >= at && pay ? 'ready' : 'far' };
-    }) };
+    const paid = _woPaid(b.id), pay = _woPay(_hxDay().xp) > 0, v = Number(value) || 0;
+    const marks = AwakenedEconomy.walkOnMarks(b.goal, road).map(function (at, k) {
+      const i = k + 1, id = 'walk_on_' + i + '_' + b.id, won = paid.indexOf(i) !== -1 || !!_hx.kept[id];
+      return { id: id, i: i, at: at, st: won ? 'won' : v >= at && pay ? 'ready' : 'far', reached: won || v >= at };
+    }).filter(function (m) { return road !== 'sleep' || m.reached; });
+    return marks.length ? { boss: b, marks: marks } : null;
   }
   function _woClaim(id) {
     if (_hx.run || _rhBusy) return;
-    const w = _woToday(_hbReadings().steps), m = w && w.marks.filter(function (x) { return x.id === id; })[0];
+    const road = _woRoadOf(id), w = road && _woToday(road, _hbReadings()[road]), m = w && w.marks.filter(function (x) { return x.id === id; })[0];
     if (!m || m.st !== 'ready' || !_woKeep(w.boss.id, m.i)) return;
     _hx.run = true; _rhBusy = true; _rhHold = true; _hx.dirty = true;   // as a strike: the board, the header and what was earned wait for the drop
-    delete _hx.focus.steps;
+    delete _hx.focus[road];
     let xp = 0;
-    try { xp = payWin('daily', 'walk_on', w.boss.rank, getDeviceLocalDate()) || 0; } catch (e) { _logSwallow('walkOn:pay', e); }
+    try { xp = payWin('daily', 'walk_on', _woRank(), getDeviceLocalDate()) || 0; } catch (e) { _logSwallow('walkOn:pay', e); }
     _hx.kept[id] = { pay: xp, souls: 0, gain: _hxGain(xp, (_winPaid && _winPaid.style) || getTraining()), ord: Object.keys(_hx.kept).length };
     _hxDrop(id, xp, 0);
     setTimeout(function () {
@@ -45759,10 +45770,12 @@
       const reached = !o.also && now[o.road] >= o.goal;   // the Furnace Knight's workout must be strength, which only its judge can tell
       (roads[o.road] = roads[o.road] || []).push({ id: id, cfg: cfg, goal: o.goal, at: o.goal, also: o.also || 0, st: _hxSt(_hbState(id, cfg, reached)) });
     });
-    try {   // Walk on: the two marks past the hunter's own step boss, once it is beaten today
-      const w = roads.steps && _woToday(Number(now.steps) || 0);
-      if (w) w.marks.forEach(function (m) { roads.steps.push({ id: m.id, art: w.boss.id, wo: m.i, cfg: { name: 'Walk on', rank: w.boss.rank }, goal: m.at, at: m.at, also: 0, st: m.st }); });
-    } catch (e) { _logSwallow('walkOn:road', e); }
+    Object.keys(WO_ROADS).forEach(function (road) {   // Walk on: the marks past a road's top boss, once it is beaten today
+      try {
+        const w = roads[road] && _woToday(road, now[road]);
+        if (w) w.marks.forEach(function (m) { roads[road].push({ id: m.id, art: w.boss.id, wo: m.i, cfg: { name: WO_ROADS[road], rank: _woRank() }, goal: m.at, at: m.at, also: 0, st: m.st }); });
+      } catch (e) { _logSwallow('walkOn:road', e); }
+    });
     const out = [];
     HB_ROADS.forEach(function (r) {
       const list = roads[r.key];
@@ -45905,7 +45918,7 @@
     if (!rdy.length && walk.length) {   // Walk on: a mark reached
       let xp = _hx.m.day.xp, p = 0;
       walk.forEach(function () { const x = _woPay(xp); p += x; xp += x; });
-      return { k: 'w:' + walk.length, h: _hlNm('Walk on', true) + '<span class="gold">' + (walk.length > 1 ? '<b>' + walk.length + '</b> ready' : 'is ready') + ' · <b>+' + p + ' XP</b></span>' };
+      return { k: 'w:' + walk.length, h: _hlNm(walk[0].cfg.name, true) + '<span class="gold">' + (walk.length > 1 ? '<b>' + walk.length + '</b> ready' : 'is ready') + ' · <b>+' + p + ' XP</b></span>' };
     }
     if (rdy.length === 1) {
       const b = rdy[0], p = _h5Pay([b.id]), sh = _hlShort(b.id);
@@ -45945,7 +45958,7 @@
         (clear ? '' : '<span class="r5-hd" style="left:' + hx.toFixed(1) + 'px"></span>') +
         r.list.map(function (b, i) {
           const st = b.h5, can = st === 'ready', nm = esc(b.cfg.name), sel = !can && _hx.focus[r.key] === b.id;
-          const attrs = ' data-hl-id="' + esc(b.id) + '"' + (can && b.wo ? ' data-hx-walk="' + esc(b.id) + '" aria-label="' + nm + ', ' + _hxN(b.at) + ' steps"'
+          const attrs = ' data-hl-id="' + esc(b.id) + '"' + (can && b.wo ? ' data-hx-walk="' + esc(b.id) + '" aria-label="' + nm + ', ' + esc(r.key === 'sleep' ? _hbHours(b.at) + ' of sleep' : _hxQty(r.key, b.at)) + '"'
             : can ? ' data-hx-strike="' + esc(b.id) + '" data-hl-on="' + esc(r.key) + '"' + (_hlShort(b.id) ? ' disabled' : '') + ' aria-label="Strike ' + nm + '"'
             : ' data-hl-focus="' + esc(r.key) + '" aria-label="' + nm + '" aria-pressed="' + sel + '"');
           return _h5P(b.id, { x: xs[i], s: s, st: st, frac: b.frac, sel: sel, wake: _h5Wake(b.id, st), lab: b.tag, attrs: attrs, art: b.art });

@@ -113,3 +113,61 @@ test('an E hunter: The Steel Wolf beaten, 4,000 steps fills both marks', async (
   await expect(steps.locator('.b5[data-hl-id="walk_on_2_the_steel_wolf"] .b5-pl')).toHaveText('4,000');
   await expect(steps.locator('[data-hx-walk]')).toHaveCount(2);
 });
+
+// Then (owner 2026-12-04): "Also do the same mechanic for flights and sleep for 8+ hours ... they should get rewarded for going
+// above and beyond their rank". Flights: 1.5 and 2 times the road's top boss at or below the hunter's rank. Sleep: 8 hours.
+const LB2 = (o: { steps?: number; flights?: number; sleep?: number }) => JSON.stringify({ steps_daily: { [key(0)]: o.steps || 0 }, flights_daily: { [key(0)]: o.flights || 0 }, energy_daily: {}, sleep_hours_daily: o.sleep ? { [key(0)]: o.sleep } : {}, workout_daily: {} });
+const won = (id: string) => ({ hb_bosses: JSON.stringify({ [id]: beatenNow }), ['hb_kill_reward_' + id + '_' + key(0)]: '1' });
+
+test('the economy: flights like steps, sleep one mark at 8 hours', async ({ page }) => {
+  await boot(page, C(0, false));
+  expect(await page.evaluate(() => { const E = (window as any).AwakenedEconomy; return [E.walkOnMarks(4, 'flights'), E.walkOnMarks(6, 'flights'), E.walkOnMarks(7, 'flights'), E.walkOnMarks(6.5, 'sleep'), E.walkOnMarks(7, 'sleep')]; }))
+    .toEqual([[6, 8], [9, 12], [11, 14], [8], [8]]);
+});
+
+test('Climb on: a C hunter past The Ascendant Colossus (6 flights) gets marks at 9 and 12', async ({ page }) => {
+  await boot(page, { ...NOBONUS, hb_points: '1000', hb_leaderboard: LB2({ flights: 12 }), ...won('the_ascendant_colossus') });
+  const fl = page.locator('#hunt-board .r5[data-hl-road="flights"]');
+  const m1 = fl.locator('.b5[data-hl-id="walk_on_1_the_ascendant_colossus"]'), m2 = fl.locator('.b5[data-hl-id="walk_on_2_the_ascendant_colossus"]');
+  await expect(m1.locator('.b5-pl')).toHaveText('9'); await expect(m2.locator('.b5-pl')).toHaveText('12');
+  await expect(fl.locator('[data-hl-line]')).toContainText('Climb on');
+  await expect(fl.locator('[data-hl-line]')).toContainText('2 ready');
+  const p0 = await pts(page);
+  await m1.dispatchEvent('click');
+  await expect(fl.locator('[data-hl-line]')).toContainText('Climb on');
+  await expect(fl.locator('[data-hl-line]')).toContainText('+25 XP');
+  await expect(m1).toHaveClass(/\bs-won\b/, { timeout: 3000 });
+  expect(await pts(page)).toBe(p0 + 25);
+});
+
+test('Climb on at D: The Carouser (E) is the top Flights boss there; its marks pay a D win each', async ({ page }) => {
+  await boot(page, { ...NOBONUS, hb_points: '300', hb_leaderboard: LB2({ flights: 8 }), ...won('the_carouser') });
+  const fl = page.locator('#hunt-board .r5[data-hl-road="flights"]');
+  await expect(fl.locator('.b5[data-hl-id="walk_on_1_the_carouser"] .b5-pl')).toHaveText('6');
+  await expect(fl.locator('[data-hx-walk]')).toHaveCount(2);
+  const p0 = await pts(page);
+  await fl.locator('[data-hx-walk]').first().dispatchEvent('click');
+  await expect(fl.locator('.b5[data-hl-id="walk_on_1_the_carouser"]')).toHaveClass(/\bs-won\b/, { timeout: 3000 });
+  expect(await pts(page)).toBe(p0 + 25);
+});
+
+test('Well rested: 8 hours after The Dream Tyrant pays 25; a night short of 8 shows no mark', async ({ page }) => {
+  await boot(page, { ...NOBONUS, hb_points: '300', hb_leaderboard: LB2({ sleep: 8.2 }), ...won('the_dream_tyrant') });
+  const sl = page.locator('#hunt-board .r5[data-hl-road="sleep"]');
+  const m = sl.locator('.b5[data-hl-id="walk_on_1_the_dream_tyrant"]');
+  await expect(m.locator('.b5-pl')).toHaveText('8h');
+  await expect(m).toHaveClass(/\bs-ready\b/);
+  await expect(sl.locator('[data-hl-line]')).toContainText('Well rested');
+  await expect(sl.locator('[data-hl-line]')).toContainText('+25 XP');
+  const p0 = await pts(page);
+  await m.dispatchEvent('click');
+  await expect(m).toHaveClass(/\bs-won\b/, { timeout: 3000 });
+  expect(await pts(page)).toBe(p0 + 25);
+});
+
+test('Well rested: 7.5 hours beats The Dream Tyrant but shows no 8-hour mark', async ({ page }) => {
+  await boot(page, { ...NOBONUS, hb_points: '300', hb_leaderboard: LB2({ sleep: 7.5 }), ...won('the_dream_tyrant') });
+  const sl = page.locator('#hunt-board .r5[data-hl-road="sleep"]');
+  await expect(sl).toHaveCount(1);
+  await expect(sl.locator('.b5[data-hl-id^="walk_on_"]')).toHaveCount(0);
+});
