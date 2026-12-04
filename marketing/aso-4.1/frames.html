@@ -18,7 +18,7 @@
   .card { position: absolute; top: 0; width: 1320px; height: 2868px; overflow: hidden; background: #07060c; }
 
   /* the boss behind it all: full width, dimmed, fading into the dark well before the bottom */
-  .art { position: absolute; left: 0; top: 0; width: 1320px; height: 1900px; background-size: cover; background-position: center top;
+  .art { position: absolute; left: 0; top: 0; width: 100%; height: 1900px; background-size: cover; background-position: center top;
     filter: brightness(.82) saturate(1.12);
     -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 52%, rgba(0,0,0,.35) 78%, transparent 100%); }
   .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7,6,12,.78) 0%, rgba(7,6,12,.25) 22%, rgba(7,6,12,0) 40%); }
@@ -26,6 +26,8 @@
   .copy { position: absolute; left: 0; right: 0; top: 150px; text-align: center; z-index: 5; padding: 0 60px; }
   h1 { font: 900 156px/1.0 'Cinzel', serif; color: #fff; letter-spacing: .005em; text-shadow: 0 6px 0 rgba(0,0,0,.45), 0 14px 40px rgba(0,0,0,.55); }
   h1 em { font-style: normal; color: #f5b842; }
+  .ipad h1 { font-size: 172px; }
+  .ipad .copy { top: 120px; }
   .sub { margin-top: 44px; font: 800 38px/1 'JetBrains Mono', monospace; letter-spacing: .26em; text-transform: uppercase; color: rgba(255,255,255,.92);
     text-shadow: 0 2px 4px rgba(0,0,0,.95), 0 0 24px rgba(0,0,0,.9), 0 0 48px rgba(0,0,0,.8); }
   .sub b { color: #f5b842; font-weight: 800; }
@@ -48,7 +50,9 @@
 <body>
 <div class="strip" id="strip"></div>
 <script>
-  const W = 1320, RAW_W = 1320, RAW = '../aso-4.0/raw/', ART = '../../art-originals/bosses/';
+  // ?ipad: the 13-inch iPad set (2064×2752), same frames on a wider canvas
+  const IPAD = /ipad/.test(location.search);
+  const W = IPAD ? 2064 : 1320, H = IPAD ? 2752 : 2868, RAW_W = 1320, RAW = '../aso-4.0/raw/', ART = '../../art-originals/bosses/';
   const strip = document.getElementById('strip');
   const el = (tag, cls, css, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (css) e.style.cssText = css; if (html != null) e.innerHTML = html; return e; };
 
@@ -101,19 +105,20 @@
     screen.appendChild(st); screen.appendChild(img); p.appendChild(screen);
     card.appendChild(p);
   }
-  const PH = { x: 150, y: 900, w: 1020 };
+  const PH = IPAD ? { x: 452, y: 700, w: 1160 } : { x: 150, y: 900, w: 1020 };
   function lift(card, file, L) {
-    const k = L.k, s = (PH.w - 44) / RAW_W, sb = Math.round(177 * s);
+    const k = L.k * (IPAD ? 1.25 : 1), s = (PH.w - 44) / RAW_W, sb = Math.round(177 * s);
     const cx = PH.x + 22 + (L.x + L.w / 2) * s, cy = PH.y + 22 + sb + (L.y + L.h / 2) * s;
-    L.lx = Math.round(Math.max(24, Math.min(W - 24 - L.w * k, cx - L.w * k / 2))); L.ly = Math.round(cy - L.h * k / 2);
+    L.lx = Math.round(Math.max(24, Math.min(W - 24 - L.w * k, cx - L.w * k / 2))); L.ly = Math.round(Math.min(H - 60 - L.h * k, cy - L.h * k / 2));
     card.appendChild(el('div', 'lift', `left:${L.lx}px;top:${L.ly}px;width:${Math.round(L.w * k)}px;height:${Math.round(L.h * k)}px;` +
       `background-image:url(${RAW}${file}.png);background-size:${Math.round(RAW_W * k)}px auto;background-position:-${Math.round(L.x * k)}px -${Math.round(L.y * k)}px`));
   }
   const pre = (src) => ready.push(new Promise((res) => { const i = new Image(); i.onload = i.onerror = res; i.src = src; }));
 
   document.body.style.width = strip.style.width = (W * FRAMES.length) + 'px';
+  if (IPAD) { document.documentElement.style.height = document.body.style.height = strip.style.height = H + 'px'; document.body.classList.add('ipad'); }
   FRAMES.forEach((f, i) => {
-    const card = el('div', 'card', `left:${i * W}px`);
+    const card = el('div', 'card', `left:${i * W}px;width:${W}px;height:${H}px`);
     pre(ART + f.art + '.png');
     card.appendChild(el('div', 'art', `background-image:url(${ART}${f.art}.png);background-position:${f.pos}`));
     card.appendChild(el('div', 'shade'));

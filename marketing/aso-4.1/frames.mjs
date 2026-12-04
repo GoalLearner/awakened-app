@@ -15,9 +15,11 @@ import { chromium } from 'playwright';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..', '..');
-const OUT = join(HERE, 'out', 'frames');
+const IPAD = process.argv.includes('--ipad');   // node marketing/aso-4.1/frames.mjs --ipad -> out/frames/ipad-13/<nn>.png 2064×2752
+const OUT = IPAD ? join(HERE, 'out', 'frames', 'ipad-13') : join(HERE, 'out', 'frames');
+const FW = IPAD ? 2064 : 1320, FH = IPAD ? 2752 : 2868;
 const PORT = 8093;
-const SIZES = [['6.5-inch', 1284, 2778], ['6.3-inch', 1206, 2622]];
+const SIZES = IPAD ? [] : [['6.5-inch', 1284, 2778], ['6.3-inch', 1206, 2622]];
 const sharp = createRequire(import.meta.url)(join(ROOT, 'node_modules', 'sharp'));
 
 async function main() {
@@ -29,19 +31,19 @@ async function main() {
     try { browser = await chromium.launch({ channel, headless: true }); break; } catch (_) { /* next */ }
   }
   try {
-    const page = await browser.newPage({ viewport: { width: 1320 * 7, height: 2868 }, deviceScaleFactor: 1 });
-    await page.goto(`http://localhost:${PORT}/marketing/aso-4.1/frames.html`, { waitUntil: 'networkidle' });
+    const page = await browser.newPage({ viewport: { width: FW * 7, height: FH }, deviceScaleFactor: 1 });
+    await page.goto(`http://localhost:${PORT}/marketing/aso-4.1/frames.html${IPAD ? '?ipad' : ''}`, { waitUntil: 'networkidle' });
     await page.waitForFunction(() => document.body.dataset.ready === '1', null, { timeout: 30000 });
     await page.waitForTimeout(500);
     const n = await page.evaluate(() => window.FRAME_COUNT);
     for (let i = 0; i < n; i++) {
       const file = `${String(i + 1).padStart(2, '0')}.png`;
       const full = join(OUT, file);
-      await page.screenshot({ path: full, clip: { x: i * 1320, y: 0, width: 1320, height: 2868 } });
+      await page.screenshot({ path: full, clip: { x: i * FW, y: 0, width: FW, height: FH } });
       for (const [dir, w, h] of SIZES) await sharp(full).resize(w, h, { fit: 'fill' }).png().toFile(join(OUT, dir, file));
       console.log('saved out/frames/' + file + ' (+ 6.5 and 6.3)');
     }
-    await page.screenshot({ path: join(OUT, 'strip-preview.jpg'), type: 'jpeg', quality: 80, clip: { x: 0, y: 0, width: 1320 * n, height: 2868 } });
+    await page.screenshot({ path: join(OUT, 'strip-preview.jpg'), type: 'jpeg', quality: 80, clip: { x: 0, y: 0, width: FW * n, height: FH } });
   } finally {
     await browser.close();
     server.kill();
