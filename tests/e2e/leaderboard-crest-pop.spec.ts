@@ -4,7 +4,8 @@
  * Owner 2026-12-04, on the social-post edit of the Steps board ("I kind of like this leaderboard style...any way we can
  * implement this into the next update?"): bigger avatars, a dark drop shadow, a glow in the ring's own tier colour, and
  * a little more of each hunter's card art showing. Pinned here on a stubbed Steps board:
- *   - row crests are 62px (were 48) and the #1 crest 75px (was 60), and the rows did not grow to hold them;
+ *   - row crests are 56px (were 48) and the #1 crest 68px (was 60), and the rows did not grow to hold them
+ *     (halfway between the old crest and the first try, 62 / 75: "a bit smaller ... in the middle of before and after");
  *   - every board crest carries a glow in its ring colour (--rc), the leader keeps its gold halo;
  *   - the small pinned-you footer crest stays small.
  */
@@ -92,8 +93,8 @@ test.describe('W1449 — the board crests pop', () => {
         founder: (rowCrest.querySelector('.lb-crest-founder') as HTMLElement | null)?.getBoundingClientRect().width || 0,
       };
     });
-    expect(geo.row).toBeCloseTo(62, 0);
-    expect(geo.lead).toBeCloseTo(75, 0);
+    expect(geo.row).toBeCloseTo(56, 0);
+    expect(geo.lead).toBeCloseTo(68, 0);
     // the bigger crest overhangs its row's padding instead of stretching the row (66px min-height + border)
     for (const h of geo.heights) expect(h).toBeLessThanOrEqual(72);
     expect(geo.leadCard).toBeLessThanOrEqual(97);
@@ -102,6 +103,6 @@ test.describe('W1449 — the board crests pop', () => {
     // the leader keeps its gold halo and gains the glow of its ring (E rank, #8b5cf6)
     expect(geo.leadShadow).toMatch(/rgba?\(245, 184, 66/);
     expect(geo.leadShadow).toContain(geo.glowE);
-    expect(geo.founder).toBeGreaterThan(19);
+    expect(geo.founder).toBeCloseTo(19, 0);
   });
 });

@@ -29364,25 +29364,26 @@ button.pc-shard { cursor: pointer; font: inherit; -webkit-appearance: none; appe
    is the point now. */
 #lb-rank-sheet .lb-rank-row { min-height: 66px; padding: 8px 13px; }
 /* W1449 — the crests pop (owner 2026-12-04, on the social-post edit of the board: "I kind of like this leaderboard
-   style"): bigger busts, a dark drop shadow and a glow in the ring's own tier colour. The negative vertical margin lets
+   style"): bigger busts, a dark drop shadow and a glow in the ring's own tier colour. Sizes are halfway between the old
+   crest and the first try (owner: "a bit smaller ... in the middle of before and after"). The negative vertical margin lets
    the bigger crest overhang the row's padding, so the rows keep their height. The pinned-you footer crest stays small.
    The first box-shadow is the fallback for a WebView without color-mix (no glow, same shadow). */
 #lb-rank-sheet .lb-crest-frame:not(.lb-crest-frame--foot) {
-  width: 62px; height: 62px; margin: -4px 0;
+  width: 56px; height: 56px; margin: -1px 0;
   box-shadow: 0 3px 9px rgba(0,0,0,0.8), 0 0 0 1px rgba(0,0,0,0.4);
   box-shadow: 0 3px 9px rgba(0,0,0,0.8), 0 0 0 1px rgba(0,0,0,0.4),
     0 0 14px 1px color-mix(in srgb, var(--rc, #a78bfa) 60%, transparent);
 }
 #lb-rank-sheet .lb-crest-frame.lb-crest-frame--leader {
-  width: 75px; height: 75px; border-width: 3px; margin: -6px 10px -6px 2px;
+  width: 68px; height: 68px; border-width: 3px; margin: -2px 10px -2px 2px;
   box-shadow: 0 0 0 3px rgba(245,184,66,0.16), 0 0 22px rgba(245,184,66,0.4), 0 4px 12px rgba(0,0,0,0.8);
   box-shadow: 0 0 0 3px rgba(245,184,66,0.16), 0 0 22px rgba(245,184,66,0.4), 0 4px 12px rgba(0,0,0,0.8),
     0 0 16px 2px color-mix(in srgb, var(--rc, #a78bfa) 55%, transparent);
 }
 #lb-rank-sheet .lb-crest-frame:not(.lb-crest-frame--foot) .lb-crest-founder {
-  width: 21px; height: 21px; right: -3px; bottom: -3px; font-size: 12px;
+  width: 19px; height: 19px; right: -2px; bottom: -2px; font-size: 11px;
 }
-#lb-rank-sheet .lb-crest-frame:not(.lb-crest-frame--foot) .lb-crest-star { top: -10px; font-size: 14px; }
+#lb-rank-sheet .lb-crest-frame:not(.lb-crest-frame--foot) .lb-crest-star { top: -9px; font-size: 13px; }
 #lb-rank-sheet .lb-rank-fill {
   background: linear-gradient(90deg, rgba(245,184,66,0.055), rgba(245,184,66,0));
 }
