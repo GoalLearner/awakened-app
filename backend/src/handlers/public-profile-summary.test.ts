@@ -1109,6 +1109,14 @@ describe('W1155 — card pins (cardPins)', () => {
     }
   });
 
+  it('W1444 — the 20K Day pin is a pin the server keeps', async () => {
+    const db = makeDb();
+    const pins = [{ id: 'day20k', v: 20140 }, { id: 'bestday', v: 20140 }];
+    const res = await handlePublicProfileSummaryPut(makeReq({ ...validPayload, cardPins: pins }), makeEnv(db), session);
+    expect(res.status).toBe(200);
+    expect(JSON.parse(lookCalls(db)[0].binds[7] as string)).toEqual(pins);
+  });
+
   it('W1312 — the Mythics pin is a pin the server keeps', async () => {
     const db = makeDb();
     const res = await handlePublicProfileSummaryPut(

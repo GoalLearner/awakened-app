@@ -89,7 +89,7 @@ const CARD_AURA_IDS = ['none', 'motes', 'embers', 'storm', 'void', 'stardust'] a
 // not one of the name's inks.
 const CARD_TITLE_INK_IDS = [...CARD_INK_IDS, 'flames'] as const;
 // W1155 — the card's pins (up to two): the id names the badge, v the number it shows.
-const CARD_PIN_IDS = ['steps1m', 'club100k', 'club200k', 'club300k', 'prestige', 'shadows', 'wgmvp', 'bestday', 'mythics', 'godslayer', 'weekly1', 'anomalies', 'everest'] as const;   // W1312 — the Mythics pin (v = which weapons, one bit each); W1313 — God Slayer, Weekly Champion, Anomaly Hunter, Everest   // W1286 — the 200K and 300K week pins, their own pins in the Wardrobe (owner 2026-11-22)
+const CARD_PIN_IDS = ['steps1m', 'club100k', 'club200k', 'club300k', 'prestige', 'shadows', 'wgmvp', 'bestday', 'mythics', 'godslayer', 'weekly1', 'anomalies', 'everest', 'day20k'] as const;   // W1444 — the 20K Day pin (owner 2026-12-03);  W1312 — the Mythics pin (v = which weapons, one bit each); W1313 — God Slayer, Weekly Champion, Anomaly Hunter, Everest   // W1286 — the 200K and 300K week pins, their own pins in the Wardrobe (owner 2026-11-22)
 // W1157 — bosses and summit dropped (the card's stats say them already), wgmvp added, before any client shipped; W1158 — the 100K Step Club seal and the Prestige pill became pins
 const CARD_PINS_MAX = 2;
 

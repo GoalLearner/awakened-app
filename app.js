@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.1';   // 4.0.1 (W1432): floor 103, Eternal Form, the Ascent's music on by default. 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.1-w1443';   // 4.0.1
+  const APP_BUILD_TAG = '4.0.1-w1444';   // 4.0.1
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -36782,6 +36782,55 @@
     { id: 'q58', text: 'Focus on being productive instead of busy.',                                                  attr: '— Tim Ferriss' },
     { id: 'q59', text: 'What we fear doing most is usually what we most need to do.',                                 attr: '— Tim Ferriss' },
     { id: 'q60', text: 'It does not matter how slowly you go as long as you do not stop.',                            attr: '— Confucius' },
+    // W1444 — owner 2026-12-03, before build 726: "I want a 100 total quotes that people can select from". Forty more,
+    // each one checked to the person who said it (no misattributed internet quotes).
+    // The road (steps and stairs)
+    { id: 'q61', text: 'A journey of a thousand miles begins with a single step.',                                    attr: '— Lao Tzu' },
+    { id: 'q62', text: 'Methinks that the moment my legs begin to move, my thoughts begin to flow.',                  attr: '— Henry David Thoreau' },
+    { id: 'q63', text: 'Above all, do not lose your desire to walk.',                                                 attr: '— Søren Kierkegaard' },
+    { id: 'q64', text: 'All truly great thoughts are conceived by walking.',                                          attr: '— Friedrich Nietzsche' },
+    { id: 'q65', text: 'Little by little, one travels far.',                                                          attr: '— Spanish proverb' },
+    { id: 'q66', text: 'There is no elevator to success. You have to take the stairs.',                               attr: '— Zig Ziglar' },
+    { id: 'q67', text: "If you can't fly, run. If you can't run, walk. If you can't walk, crawl. But by all means, keep moving.", attr: '— Martin Luther King Jr.' },
+    { id: 'q68', text: 'Run when you can, walk if you have to, crawl if you must; just never give up.',               attr: '— Dean Karnazes' },
+    { id: 'q69', text: "The miracle isn't that I finished. The miracle is that I had the courage to start.",          attr: '— John Bingham' },
+    { id: 'q70', text: 'It is not the mountain we conquer, but ourselves.',                                           attr: '— Edmund Hillary' },
+
+    // The body / training
+    { id: 'q71', text: "Take care of your body. It's the only place you have to live.",                               attr: '— Jim Rohn' },
+    { id: 'q72', text: 'Those who think they have not time for bodily exercise will sooner or later have to find time for illness.', attr: '— Edward Stanley' },
+    { id: 'q73', text: 'Strength does not come from winning. Your struggles develop your strengths.',                 attr: '— Arnold Schwarzenegger' },
+    { id: 'q74', text: 'The last three or four reps is what makes the muscle grow.',                                  attr: '— Arnold Schwarzenegger' },
+    { id: 'q75', text: "I hated every minute of training, but I said, 'Don't quit. Suffer now and live the rest of your life as a champion.'", attr: '— Muhammad Ali' },
+    { id: 'q76', text: "Don't count the days. Make the days count.",                                                  attr: '— Muhammad Ali' },
+    { id: 'q77', text: 'The only easy day was yesterday.',                                                            attr: '— U.S. Navy SEALs' },
+    { id: 'q78', text: 'Hard choices, easy life. Easy choices, hard life.',                                           attr: '— Jerzy Gregorek' },
+    { id: 'q79', text: "Success isn't always about greatness. It's about consistency.",                               attr: '— Dwayne Johnson' },
+    { id: 'q80', text: 'Champions keep playing until they get it right.',                                             attr: '— Billie Jean King' },
+
+    // The work
+    { id: 'q81', text: 'We must all suffer one of two things: the pain of discipline or the pain of regret.',         attr: '— Jim Rohn' },
+    { id: 'q82', text: "Don't wish it were easier. Wish you were better.",                                            attr: '— Jim Rohn' },
+    { id: 'q83', text: 'Amateurs sit and wait for inspiration. The rest of us just get up and go to work.',           attr: '— Stephen King' },
+    { id: 'q84', text: 'Talent is cheaper than table salt. What separates the talented individual from the successful one is a lot of hard work.', attr: '— Stephen King' },
+    { id: 'q85', text: 'Genius is one percent inspiration and ninety-nine percent perspiration.',                     attr: '— Thomas Edison' },
+    { id: 'q86', text: 'There are no shortcuts to any place worth going.',                                            attr: '— Beverly Sills' },
+    { id: 'q87', text: 'Well done is better than well said.',                                                         attr: '— Benjamin Franklin' },
+    { id: 'q88', text: 'Lost time is never found again.',                                                             attr: '— Benjamin Franklin' },
+    { id: 'q89', text: 'Habit is either the best of servants or the worst of masters.',                               attr: '— Nathaniel Emmons' },
+    { id: 'q90', text: "Be so good they can't ignore you.",                                                           attr: '— Steve Martin' },
+
+    // The mind
+    { id: 'q91', text: 'He who has a why to live can bear almost any how.',                                           attr: '— Friedrich Nietzsche' },
+    { id: 'q92', text: 'We suffer more often in imagination than in reality.',                                        attr: '— Seneca' },
+    { id: 'q93', text: 'If it is not right, do not do it; if it is not true, do not say it.',                         attr: '— Marcus Aurelius' },
+    { id: 'q94', text: 'He who conquers others is strong; he who conquers himself is mighty.',                        attr: '— Lao Tzu' },
+    { id: 'q95', text: 'Fall seven times, stand up eight.',                                                           attr: '— Japanese proverb' },
+    { id: 'q96', text: 'The best way out is always through.',                                                         attr: '— Robert Frost' },
+    { id: 'q97', text: 'Never give in. Never, never, never, never.',                                                  attr: '— Winston Churchill' },
+    { id: 'q98', text: 'The harder the conflict, the more glorious the triumph.',                                     attr: '— Thomas Paine' },
+    { id: 'q99', text: 'Do what you can, with what you have, where you are.',                                         attr: '— Theodore Roosevelt' },
+    { id: 'q100', text: 'Arise, awake, and stop not till the goal is reached.',                                       attr: '— Swami Vivekananda' },
   ];
 
   // v2.0.1 rank-scaling overhaul: thresholds recalibrated so that
@@ -68043,6 +68092,9 @@
     // W1157 — Boss Slayer dropped (owner: "redundant to boss kills already presented"); the Worldgate podium takes its place
     { id: 'wgmvp',   n: 'Worldgate MVP', r: 'L', c: '#fb923c', k: 'num', stat: 'podium',  goal: 1,     lab: 'Worldgate podiums', cond: 'Top the damage at a Worldgate', line: 'A Worldgate podium',     label: function (v) { return (v > 1 ? v + '× ' : '') + 'WORLDGATE MVP'; } },
     { id: 'bestday', n: 'Best Day',      r: 'R', c: '#5eead4', k: 'num', stat: 'day',     goal: 15000, lab: 'Best day',       cond: 'Walk 15,000 steps in one day',    line: 'A 15,000-step day',       label: function (v) { return Number(v).toLocaleString('en-US') + ' IN A DAY'; } },
+    // W1444 — owner 2026-12-03, before build 726: "20,000 steps in a day pin". Best Day's next step, its own pin (as the 200K and
+    // 300K weeks are the 100K Step Club's): earned by the best verified day, the same number the feed's "20,000 steps" posts.
+    { id: 'day20k',  n: '20K Day',       r: 'L', c: '#fcd34d', k: 'num', stat: 'day',     goal: 20000, lab: 'Best day',       cond: 'Walk 20,000 steps in one day',    line: 'A 20,000-step day',       label: function () { return '20K DAY'; } },
   ];
   const WX_PINS_MAX = 2, WX_PINS_KEY = 'hb_card_pins';
   function _pinById(id) { return WX_PINS.find(function (p) { return p.id === id; }) || null; }
@@ -68149,6 +68201,10 @@
       return '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle class="sun" cx="9" cy="11" r="4" fill="#5eead4"/><path d="M1.5 11.5h15" stroke="#0b2d2c" stroke-width="2.4"/>' +
         '<path d="M1.5 11.5h15" stroke="#99f6e4" stroke-width=".8" opacity=".9"/><path d="M9 3.2v1.8M4.2 5.2l1.2 1.2M13.8 5.2l-1.2 1.2" stroke="#99f6e4" stroke-width=".9" stroke-linecap="round" opacity=".8"/>' +
         '<path d="M3 14.5h12" stroke="#5eead4" stroke-width=".6" opacity=".35"/></svg>';
+    },
+    day20k: function () {   // W1444 — high noon: the sun at its height, its rays turning
+      return '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><g class="rays"><path d="M9 3.1V.9M13.2 4.8l1.5-1.5M14.9 9h2.2M13.2 13.2l1.5 1.5M9 14.9v2.2M4.8 13.2l-1.5 1.5M3.1 9H.9M4.8 4.8 3.3 3.3" stroke="#fcd34d" stroke-width="1.3" stroke-linecap="round"/></g>' +
+        '<circle class="sun" cx="9" cy="9" r="4.4" fill="#fcd34d"/><circle cx="7.9" cy="7.8" r="1.6" fill="#fff7d1" opacity=".75"/></svg>';
     },
   };
   // W1259 — a 200,000-step week turns the 100K Step Club pin into the 200K pin (owner 2026-11-20: "Give killua the 200K

@@ -126,7 +126,7 @@ test.describe('W1143 — Frames, Inks and Auras', () => {
     await tab(page, 'pins').click();
     await expect(tab(page, 'pins')).toHaveClass(/\bon\b/);
     const pane = sheet(page).locator('.wx-pane[data-pane="pins"]');
-    await expect(pane.locator('.wx-sl')).toHaveCount(13);   // W1158 — the Step Club and Prestige joined; W1286 — the 200K and 300K weeks; W1312 — the Mythics; W1313 — four status pins
+    await expect(pane.locator('.wx-sl')).toHaveCount(14);   // W1444 — the 20K Day; W1158 — the Step Club and Prestige joined; W1286 — the 200K and 300K weeks; W1312 — the Mythics; W1313 — four status pins
     await expect(tile(page, 'pin', 'club200k')).toHaveClass(/is-locked/);   // W1286 — no 200K week here
     await expect(tile(page, 'pin', 'club300k')).toHaveClass(/is-locked/);
     await expect(tile(page, 'pin', 'steps1m')).toHaveClass(/is-earned/);
@@ -252,6 +252,38 @@ test.describe('W1143 — Frames, Inks and Auras', () => {
       await expect(body.locator('.pcc-seal--pin')).toHaveText(txt);
     }
     if (SHOTS) await page.screenshot({ path: SHOTS + '/forge-11-status-card.png' });
+  });
+
+  // W1444 — owner 2026-12-03, before build 726: "20,000 steps in a day pin". Its own pin beside Best Day, from the best verified day.
+  const daysAgo = (n: number) => { const d = new Date(); d.setDate(d.getDate() - n); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+  test('W1444 — a 20,000-step day earns the 20K Day pin, worn beside Best Day, and a visitor card names it', async ({ page }) => {
+    await boot(page, 50, { hb_leaderboard: JSON.stringify({ steps_daily: { [daysAgo(4)]: 20140, [daysAgo(1)]: 9000 }, lifetime_steps_start_date: '2026-05-15' }) });
+    await openWardrobe(page);
+    await tab(page, 'pins').click();
+    const pane = sheet(page).locator('.wx-pane[data-pane="pins"]');
+    expect((await pane.locator('.wx-sl').evaluateAll((els) => els.map((e) => e.getAttribute('data-id')))).slice(-2)).toEqual(['bestday', 'day20k']);
+    await expect(tile(page, 'pin', 'day20k')).toHaveClass(/is-earned/);
+    await expect(tile(page, 'pin', 'day20k').locator('.pc-pin--day20k')).toHaveText('20K DAY');
+    await tile(page, 'pin', 'day20k').click();
+    await tile(page, 'pin', 'bestday').click();
+    expect(await page.evaluate(() => (window as any).__wx.state().pins)).toEqual(['day20k', 'bestday']);
+    await expect(pane.locator('.wx-hl .pc-pins .pc-pin')).toHaveText(['20K DAY', '20,140 IN A DAY']);
+    await shot(page, 'forge-12-day20k');
+    await page.evaluate(() => document.getElementById('wd-overlay')!.click());
+    const body = page.locator('#pc-body');
+    await page.evaluate((d) => (window as any).__pcRender(Object.assign({}, d, { alias: 'RenDIESEL', cardPins: [{ id: 'day20k', v: 23512 }, { id: 'bestday', v: 23512 }] }), false), CARD);
+    await expect(body.locator('.pcc-seal--pin')).toHaveText(['20K DAY', '23,512 IN A DAY']);
+    await expect(body.locator('.pcc-seal--day20k .pcc-badge svg')).toHaveCount(1);
+    await expect(body.locator('.pcc-seal--day20k b')).toHaveText('20K');
+    if (SHOTS) await page.screenshot({ path: SHOTS + '/forge-13-day20k-card.png' });
+  });
+
+  test('W1444 — a best day of 19,999: Best Day is earned, the 20K Day is not', async ({ page }) => {
+    await boot(page, 50, { hb_leaderboard: JSON.stringify({ steps_daily: { [daysAgo(2)]: 19999 }, lifetime_steps_start_date: '2026-05-15' }) });
+    await openWardrobe(page);
+    await tab(page, 'pins').click();
+    await expect(tile(page, 'pin', 'bestday')).toHaveClass(/is-earned/);
+    await expect(tile(page, 'pin', 'day20k')).toHaveClass(/is-locked/);
   });
 
   test('W1313 — none earned: the four status tiles are locked with their goals', async ({ page }) => {

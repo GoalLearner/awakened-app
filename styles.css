@@ -36776,6 +36776,10 @@ button.mx-sh { cursor: pointer; min-height: 40px; }
 /* Best Day — a dawn: teal horizon, the sun up and breathing */
 .pc-pin--bestday { --c: #99f6e4; --rim: rgba(94,234,212,.55); --bgp: linear-gradient(180deg, #0b2d2c, #071418); }
 .pc-pin--bestday .sun { transform-origin: center; transform-box: fill-box; animation: wxPinPulse 3.2s ease-in-out infinite; }
+/* W1444 20K Day — high noon: a midday sky, the sun at its height, its rays turning */
+.pc-pin--day20k { --c: #fde68a; --rim: rgba(252,211,77,.6); --bgp: linear-gradient(180deg, #0f3460, #081a33); }
+.pc-pin--day20k .rays { transform-origin: 9px 9px; animation: wxPinSpin 14s linear infinite; }
+.pc-pin--day20k .sun { transform-origin: center; transform-box: fill-box; animation: wxPinPulse 2.8s ease-in-out infinite; }
 /* a locked tile shows the same art, dimmed and still; reduced motion stills every pin */
 .wx-sl.is-locked .pc-pin { filter: saturate(.3) brightness(.62); }
 .wx-sl.is-locked .pc-pin, .wx-sl.is-locked .pc-pin *, .wx-sl.is-locked .pc-pin::before, .wx-sl.is-locked .pc-pin::after { animation-play-state: paused; }

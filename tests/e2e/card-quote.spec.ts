@@ -43,7 +43,7 @@ test.describe('W1362 -- choosing your quote', () => {
     await boot(page); await show(page, true);
     await expect(quote(page)).toHaveText('Add a quote');
     const quotes = await all(page);
-    expect(quotes.length).toBeGreaterThanOrEqual(60);
+    expect(quotes.length).toBe(100);   // W1444 — owner 2026-12-03: "I want a 100 total quotes that people can select from"
     await quote(page).click();
     await expect(list(page)).toContainText('Choose a quote');
     const rows = list(page).locator('.dq-pick');
@@ -109,7 +109,7 @@ test.describe('W1362 -- choosing your quote', () => {
     await boot(page); await show(page, true); await quote(page).click();
     const ids = await list(page).locator('.dq-pick').evaluateAll((l) => l.map((x) => x.getAttribute('data-dq')));
     expect(new Set(ids).size).toBe(ids.length);
-    for (const [id, has] of [['q1', 'We are what we repeatedly do'], ['q16', 'Waste no more time'], ['q30', 'Discipline equals freedom'], ['q53', 'The supreme art of war'], ['q60', 'It does not matter how slowly']]) {
+    for (const [id, has] of [['q1', 'We are what we repeatedly do'], ['q16', 'Waste no more time'], ['q30', 'Discipline equals freedom'], ['q53', 'The supreme art of war'], ['q60', 'It does not matter how slowly'], ['q61', 'A journey of a thousand miles'], ['q100', 'Arise, awake, and stop not']]) {
       await expect(list(page).locator('.dq-pick[data-dq="' + id + '"]')).toContainText(has);   // an id is worn by hunters: it never moves
     }
   });
