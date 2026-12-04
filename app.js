@@ -64764,7 +64764,7 @@
     { id: 'bg-streak30',  name: 'Thirty Days Sworn',  need: '30-Day Walk or Sleep Streak' },
     { id: 'bg-founder',   name: "Founder's Dawn",     need: 'Founder — only 20 exist' },
     // W1435 — The Gatewarden's card background: Co-op Gate 1, 1 in 75 a kill, once (the server rolls it).
-    { id: 'bg-gatewarden', name: "The Gatewarden's Gate", need: 'A drop from The Gatewarden' },
+    { id: 'bg-gatewarden', name: "The Warden's Galaxy", need: 'A drop from The Gatewarden' },   // W1436 — a galaxy that sparkles (an animated webp)
   ];
   function _cardBgById(id) {
     return CARD_BG_CATALOG.find(function (b) { return b.id === id; }) || null;
@@ -67904,7 +67904,7 @@
     { id: 'bg-arena',     g: 'climb', w: 1, req: 'Awakened Arena tier',        cond: 'Reach the Awakened tier of the Arena',   k: 'tier',                                               pos: '50% 72%', line: 'Awakened arena tier' },
     { id: 'bg-boss500',   g: 'hunt',        req: '500 boss kills',             cond: 'Slay 500 bosses',                        k: 'num',  stat: 'kills',  goal: 500,  lab: 'Bosses slain',  pos: '50% 50%', line: 'Five hundred bosses slain' },
     { id: 'bg-god',       g: 'hunt',        req: 'Defeat the Grinning God',    cond: 'Defeat The Grinning God',                k: 'bin',  stat: 'grinning',                             pos: '50% 50%', line: 'The Grinning God, defeated' },
-    { id: 'bg-gatewarden', g: 'hunt',       req: 'The Gatewarden, 1 in 75',    cond: 'A drop from The Gatewarden in Co-op Gate 1', k: 'bin', stat: 'gatewarden',                       pos: '66% 50%', line: 'The Gatewarden\u2019s drop' },   // W1435
+    { id: 'bg-gatewarden', g: 'hunt',       req: 'The Gatewarden, 1 in 75',    cond: 'A drop from The Gatewarden in Co-op Gate 1', k: 'bin', stat: 'gatewarden',                       pos: '50% 47%', line: 'The Gatewarden\u2019s drop' },   // W1435
     { id: 'bg-egate', g: 'gates', rk: 'E', k: 'gate', pos: '78% 50%' },
     { id: 'bg-dgate', g: 'gates', rk: 'D', k: 'gate', pos: '62% 55%' },
     { id: 'bg-cgate', g: 'gates', rk: 'C', k: 'gate', pos: '56% 50%' },
