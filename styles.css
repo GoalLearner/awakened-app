@@ -38870,6 +38870,7 @@ html.v4 .pdx-seg-btn { padding: 6px 7px; letter-spacing: 0.2px; }
 /* 4.0 — the day's XP in the header, where 3.0 counts the vows (owner 2026-12-02); the briefing's sun at its end */
 html:not(.v4) #xp-strip{display:none}
 .xp-strip{cursor:default}
+.xp-strip{flex-wrap:wrap;row-gap:2px}.xp-strip .today-strip-right{margin-left:auto}   /* W1441 — a day too full for one line (100 / 100, +180 on top, a 123-day streak on a small phone) puts the streak on a second line, never over the XP */
 .xp-strip:hover{background:rgba(139,92,246,.06);border-color:rgba(139,92,246,.30)}
 .xp-strip:active{transform:none}
 .xp-strip .today-strip-left{align-items:baseline}
@@ -38881,7 +38882,8 @@ html:not(.v4) #xp-strip{display:none}
 .xp-strip-stk b{font:700 16px/1 'JetBrains Mono',ui-monospace,monospace;color:var(--text-primary);margin-right:3px}
 .xp-strip-brief{display:grid;place-items:center;width:32px;height:32px;padding:0;margin:0;border-radius:8px;border:1px solid rgba(245,184,66,.45);background:none;color:#f5b842;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .xp-strip-brief:active{background:rgba(245,184,66,.12)}
-header.header--compact .xp-strip-top{display:none}
+/* W1441 — the collapsed header keeps "+N on top" (owner 2026-12-03: "Also show +N on top in the collapsed header"); the header opens collapsed, so hiding it here hid it everywhere */
+header.header--compact .today-strip-left:has(.xp-strip-top:not([hidden])) .xp-strip-lab{display:none}   /* W1441 — the words "XP today" step aside for it, as they already do under 360 */
 header.header--compact .xp-strip-brief{width:26px;height:26px}
 @media (max-width:359px){.xp-strip-lab{display:none}}
 .hx-next .hl-g{margin-left:8px;vertical-align:-2px}

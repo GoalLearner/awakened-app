@@ -507,7 +507,8 @@ test.describe('the Hunts tab', () => {
     await expect(strip.locator('.xp-strip-stk')).toHaveText('3 day streak');
     await expect(strip.locator('[data-hx-xp]')).toHaveText('41');
     await expect(strip.locator('.today-strip-target')).toHaveText('100');
-    await expect(strip.locator('.xp-strip-lab')).toBeVisible();   // "XP today", even in the compact header
+    await expect(strip.locator('[data-hx-top]')).toBeVisible();   // W1441 — the collapsed header shows what is on top (owner 2026-12-03)
+    await expect(strip.locator('.xp-strip-lab')).toBeHidden();   // ...and "XP today" steps aside for it (header-on-top.spec: the words stay when nothing is on top)
     await expect(strip.locator('[data-hx-top]')).toHaveText('+90 on top');
     await expect(page.locator('#today-strip')).toBeHidden();   // 3.0's vow count
     await expect(page.locator('#vows-header [data-hx-xp]')).toHaveCount(0);   // the tab's head is Hunts | Ledger
