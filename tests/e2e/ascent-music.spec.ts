@@ -89,9 +89,11 @@ test('W1430 — opening the Arena decodes no theme; a fight decodes and plays it
   expect(errs).toEqual([]);
 });
 
-test('W1432 — music is on by default', async ({ page }) => {
+test('W1432 — music is on by default; W1433 — at the quieter default volumes', async ({ page }) => {
   await boot(page, 25);
   expect(await page.locator('#music-toggle').getAttribute('aria-checked')).toBe('true');
+  expect(await page.locator('#music-vol').inputValue()).toBe('25');   // W1433 — was 35
+  expect(await page.locator('#sfx-vol').inputValue()).toBe('50');     // W1433 — was 70
 });
 
 test('W1432 — a hunter who turned music off hears none', async ({ page: off }) => {

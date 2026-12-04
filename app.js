@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.1';   // 4.0.1 (W1432): floor 103, Eternal Form, the Ascent's music on by default. 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.1-w1432';   // 4.0.1
+  const APP_BUILD_TAG = '4.0.1-w1433';   // 4.0.1
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -19401,8 +19401,11 @@
   // W419 had made it opt-in; a stored 'off' (a hunter who turned it off in Settings) still wins. SFX stay on their own
   // `soundEnabled` gate.
   function _audMusicOn() { return _audSet('hb_music', 'on') === 'on'; }
-  function _audMusicVol() { const v = parseFloat(_audSet('hb_music_vol', '0.35')); return isFinite(v) ? Math.max(0, Math.min(1, v)) : 0.35; }
-  function _audSfxVol() { const v = parseFloat(_audSet('hb_sfx_vol', '0.7')); return isFinite(v) ? Math.max(0, Math.min(1, v)) : 0.7; }
+  // W1433 — quieter defaults, about 3 dB down (owner 2026-12-03 on build 722: "it may be too loud. Maybe the default setting
+  // for volume should be a bit lower"): music 35 -> 25, effects 70 -> 50 on the Settings sliders (step 5). A slider someone
+  // moved keeps its own value.
+  function _audMusicVol() { const v = parseFloat(_audSet('hb_music_vol', '0.25')); return isFinite(v) ? Math.max(0, Math.min(1, v)) : 0.25; }
+  function _audSfxVol() { const v = parseFloat(_audSet('hb_sfx_vol', '0.5')); return isFinite(v) ? Math.max(0, Math.min(1, v)) : 0.5; }
   function _audCtx() {
     if (_AUD.ctx) return _AUD.ctx;
     try {
