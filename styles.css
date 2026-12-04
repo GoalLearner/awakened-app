@@ -39160,6 +39160,13 @@ html.v4 #hunt-row.hunt-row--idle .hunt-row-idle-text b{font-weight:700;color:#f5
 .ct-risk { list-style: none; margin: 10px 2px 0; padding: 10px 12px; border-radius: 12px; border: 1px solid rgba(239,68,68,0.28); background: rgba(239,68,68,0.05); display: flex; flex-direction: column; gap: 6px; }
 .ct-risk li { font: 600 12.5px/1.35 -apple-system, system-ui, sans-serif; color: var(--tw-ink2); }
 .ct-risk b { color: var(--tw-ink); font-weight: 700; }
+/* W1452 — under the gate's recommended power: amber below it, red far below it */
+.ct-warn { position: relative; margin-top: 12px; padding: 10px 12px; border-radius: 12px; border: 1px solid rgba(245,184,66,0.35); background: rgba(245,184,66,0.06); display: flex; flex-direction: column; gap: 4px; text-align: left; }
+.ct-warn b { font: 800 10px/1.3 var(--tw-mono); letter-spacing: 0.2em; color: var(--tw-gold); }
+.ct-warn span { font: 600 13px/1.35 -apple-system, system-ui, sans-serif; color: var(--tw-ink); }
+.ct-warn.far { border-color: rgba(239,68,68,0.45); background: rgba(239,68,68,0.08); }
+.ct-warn.far b { color: #ff8a8a; }
+.ct-risk li.pw, .ct-risk li.pw b { color: #ff9a9a; }
 .ct-pack .ct-err { margin-top: 10px; }
 .ct-pack .tw-fight { margin: 12px 0 8px; }
 .ct-bagline { position: relative; margin: 12px 0 0; font: 600 12.5px/1.35 -apple-system, system-ui, sans-serif; color: var(--tw-teal); text-align: center; }

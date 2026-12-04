@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.2';   // 4.0.2 (W1448, owner 2026-12-04 "Yes build" 727 as 4.0.2): floor 103 eased, the Collection Log counts all 75 relics. 4.0.1 (W1432): floor 103, Eternal Form, the Ascent's music on by default. 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.2-w1451';   // 4.0.2
+  const APP_BUILD_TAG = '4.0.2-w1452';   // 4.0.2
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -24271,6 +24271,23 @@
     const n = fl ? Number(fl.recPower) : NaN;
     return Number.isFinite(n) && n > 0 ? Math.round(n) : 0;
   }
+  // W1452 — a hunter under the gate's recommended power is warned (owner 2026-12-04: "there should be a warning for lower level
+  // hunters to even try this boss"). Gate 1 is a fixed boss (coop-core FIXED GATES: the same for everyone, and a weak hunter can
+  // be one-tapped). Sim, two equal hunters, 300 fights each, win % with no bag / the standard bag / the premium bag: 4,700 power
+  // 0 / 0 / 6, 5,400 1 / 2 / 38, 6,100 7 / 30 / 78, 6,700 21 / 59 / 91. Far: under three quarters of it, where pairs almost never
+  // win. { far, pwr, rec } or null (at or over it, or the gate's numbers not in yet).
+  function _ctUnder(f) {
+    const rec = _ctRec(f); if (!(rec > 0)) return null;
+    let pwr = 0; try { pwr = Number(_arD(_ascFightPower())) || 0; } catch (_) { return null; }
+    if (!(pwr > 0) || pwr >= rec) return null;
+    return { far: pwr < rec * 0.75, pwr: pwr, rec: rec };
+  }
+  function _ctUnderHtml(u) {
+    if (!u) return '';
+    const n = (x) => Math.round(x).toLocaleString('en-US');
+    return '<div class="ct-warn' + (u.far ? ' far' : '') + '" role="note"><b>' + (u.far ? 'TOO STRONG FOR YOU' : 'BELOW RECOMMENDED') + '</b>' +
+      '<span>Your power is ' + n(u.pwr) + '. ' + (u.far ? 'Pairs this far under ' + n(u.rec) + ' almost never win.' : 'Under ' + n(u.rec) + ', most pairs lose without Full Restore and Full Revival.') + '</span></div>';
+  }
   // the build sent to the room, with the packed bag (coop-core cleans it again: 5 slots, one revive item, one Full Restore)
   function _ctCombatant() {
     let c; try { c = _pvpBuildMyCombatant(); } catch (_) { c = { name: 'Hunter', weaponId: 'unarmed', weaponName: 'Bare Fists', stats: {} }; }
@@ -24376,7 +24393,7 @@
       return '<button class="ct-tile' + (ok ? '' : ' off') + '" type="button" data-ct="put" data-id="' + id + '"' + (ok ? '' : ' aria-disabled="true"') + ' aria-label="Pack ' + esc(CT_ITEMS[id][0]) + '">' +
         '<span class="ct-tart">' + _ctItemImg(id) + '<span class="n">' + left[id] + '</span></span><span class="nm">' + esc(CT_ITEMS[id][2]) + '</span></button>';
     }).join('');
-    const short = bal < toll;
+    const short = bal < toll, under = _ctUnder(f);
     _arSet(_ctShell(
       '<section class="ct-sec ct-pack">' +
         '<div class="tw-hl"><span class="hf">GATE ' + f + '</span> · ' + esc(fl.name.toUpperCase()) + '</div>' +
@@ -24384,6 +24401,7 @@
         (tiles ? '<div class="ct-tiles">' + tiles + '</div>' : '<div class="ct-note">No supplies yet.</div>') +
         '<button class="ct-tostore" type="button" data-ct="store" data-from="pack">SHOP SUPPLIES ' + TW_I.chevR + '</button>' +
         '<ul class="ct-risk">' +
+          (under ? '<li class="pw"><b>Your power is ' + Math.round(under.pwr).toLocaleString('en-US') + '</b>, ' + (under.far ? 'far under' : 'under') + ' the ' + Math.round(under.rec).toLocaleString('en-US') + ' this boss is built for.' + (under.far ? ' Pairs that far under almost never win.' : '') + '</li>' : '') +   // W1452
           '<li><b>Toll: ' + toll.toLocaleString('en-US') + ' souls</b>, spent win or lose.</li>' +
           '<li>If you\'re both down, everything left in your bag is lost.</li>' +
           '<li>Win and unused items come home.</li>' +
@@ -24681,6 +24699,7 @@
       '<h2 class="tw-fname">' + esc(fl.name) + '</h2>' +
       '<span class="tw-style ct-word">' + esc(fl.word) + '</span>' +
       '<div class="tw-read"><p>' + esc(fl.twist) + '</p>' + (rec ? '<span class="pct">REC ' + rec.toLocaleString('en-US') + '</span>' : '') + '</div>' +
+      (act && act.code ? '' : _ctUnderHtml(_ctUnder(f))) +   // W1452
       (act && act.code
         ? '<button class="tw-fight" data-ct="rejoin" type="button">REJOIN THE FIGHT ' + TW_I.play + '</button>'
         : '<button class="tw-fight" data-ct="invite" type="button">INVITE A FRIEND ' + TW_I.play + '</button>') +

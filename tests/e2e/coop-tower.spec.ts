@@ -356,6 +356,60 @@ test.describe('W1434 — Co-op Gates', () => {
     await expect(page.locator('#arena-overlay')).toBeHidden();
   });
 
+  // W1452 — owner 2026-12-04: "there should be a warning for lower level hunters to even try this boss"
+  test('under the recommended power: a warning on the gate and in the pack; none at or over it', async ({ page }) => {
+    await boot(page, 0);
+    await toHome(page);
+    const open = async (rec: number) => {
+      await page.evaluate((rec) => localStorage.setItem('hb_ct_me_v1', JSON.stringify({ bestFloor: 0, floors: [{ floor: 1, recPower: rec }] })), rec);
+      if (await page.locator('#arena-overlay').isVisible()) await page.locator('#arena-close').click();
+      if (await page.locator('#arena-overlay').isVisible()) await page.locator('#arena-close').click();
+      await tapTile(page);
+      await expect(page.locator('#arena-body #ct-hero')).toBeVisible();
+    };
+    await open(1);
+    const pwr = Number((await page.locator('#arena-body .tw-power .num').innerText()).replace(/,/g, ''));
+    expect(pwr).toBeGreaterThan(0);
+    const n = (x: number) => x.toLocaleString('en-US');
+    const warn = page.locator('#arena-body #ct-hero .ct-warn');
+    await expect(warn).toHaveCount(0);                      // over it: nothing
+
+    // far under (under three quarters): red, on the card and first in the pack's risk list
+    const far = Math.max(6500, pwr * 2);                   // Gate 1's real REC when the hunter is that far under
+    await open(far);
+    await expect(warn).toHaveClass(/far/);
+    await expect(warn.locator('b')).toHaveText('TOO STRONG FOR YOU');
+    await expect(warn.locator('span')).toHaveText('Your power is ' + n(pwr) + '. Pairs this far under ' + n(far) + ' almost never win.');
+    await expect(page.locator('#arena-body #ct-hero [data-ct="invite"]')).toBeVisible();   // a warning, not a lock
+    if (SHOTS) { await page.waitForSelector('#arena-body .ct-tw.ready'); await page.waitForTimeout(900); }
+    await shot(page, 'w1452-far');
+    await page.setViewportSize({ width: 320, height: 700 });
+    expect(await offSide(page)).toEqual([]);
+    await page.setViewportSize({ width: 393, height: 852 });
+    await page.locator('#arena-body [data-ct="invite"]').click();
+    const pw = page.locator('#arena-body .ct-risk li').first();
+    await expect(pw).toHaveClass(/pw/);
+    await expect(pw).toHaveText('Your power is ' + n(pwr) + ', far under the ' + n(far) + ' this boss is built for. Pairs that far under almost never win.');
+    await expect(page.locator('#arena-body [data-ct="enter"]')).toBeEnabled();
+    await pw.scrollIntoViewIfNeeded();
+    await shot(page, 'w1452-pack');
+
+    // a little under: amber, the shorter line
+    const near = Math.ceil(pwr / 0.9);
+    await open(near);
+    await expect(warn).not.toHaveClass(/far/);
+    await expect(warn.locator('b')).toHaveText('BELOW RECOMMENDED');
+    await expect(warn.locator('span')).toHaveText('Your power is ' + n(pwr) + '. Under ' + n(near) + ', most pairs lose without Full Restore and Full Revival.');
+    await page.locator('#arena-body [data-ct="invite"]').click();
+    await expect(page.locator('#arena-body .ct-risk li.pw')).toHaveText('Your power is ' + n(pwr) + ', under the ' + n(near) + ' this boss is built for.');
+
+    // right at it: nothing, here or in the pack
+    await open(pwr);
+    await expect(warn).toHaveCount(0);
+    await page.locator('#arena-body [data-ct="invite"]').click();
+    await expect(page.locator('#arena-body .ct-risk li.pw')).toHaveCount(0);
+  });
+
   test('the invite card: JOIN starts the room, Not now closes it', async ({ page }) => {
     await boot(page);
     await page.evaluate(() => (window as any).__coopTower.invite({ code: 'MOCKINV', from: { alias: 'julius' }, floor: 1 }));
