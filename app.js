@@ -157,10 +157,10 @@
   // Single source of truth for the app's marketing version. Bump this
   // when shipping a new TestFlight / App Store build (and add the
   // matching WHATS_NEW entry below).
-  const APP_VERSION = '4.0.1';   // 4.0.1 (W1432): floor 103, Eternal Form, the Ascent's music on by default. 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
+  const APP_VERSION = '4.0.2';   // 4.0.2 (W1448, owner 2026-12-04 "Yes build" 727 as 4.0.2): floor 103 eased, the Collection Log counts all 75 relics. 4.0.1 (W1432): floor 103, Eternal Form, the Ascent's music on by default. 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.1-w1447';   // 4.0.1
+  const APP_BUILD_TAG = '4.0.2-w1448';   // 4.0.2
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -36108,6 +36108,18 @@
     // W1371 — 3.0.35.
     // W1432 — 4.0.1: the music leads (every fight now plays it), then the sounds, then floor 103 and what it gives. Someone
     // skipping 4.0.0 still meets the 4.0 letter (_v4LetterDue), which marks this sheet seen, so 4.0's news is not repeated.
+    // W1448 — 4.0.2. 4.0.1's sheet left out Co-op Gates, the 20K Day pin and the quotes (its store notes had them), so they
+    // ride here, as W1237 did for 3.0.26. Co-op Gates leads.
+    '4.0.2': {
+      subtitle: 'Co-op Gates, and floor 103 eased.',
+      items: [
+        { emoji: '', title: 'Co-op Gates', description: "Fight The Gatewarden live with a friend, from the Arena. Every kill pays souls and can drop a mythic shadow, S relics, The Gatewarden’s Helm or The Warden’s Galaxy card background. 50 kills earns the title GOAT." },   // W1434-W1440, W1446
+        { emoji: '', title: 'Floor 103 eased', description: "The Eternal Juggernaut’s armor is 15% lighter in every form." },   // W1445
+        { emoji: '', title: 'The 20K Day pin', description: "For 20,000 steps in a single day." },   // W1444
+        { emoji: '', title: '100 quotes', description: "Forty new ones to choose from for your player card." },   // W1444
+        { emoji: '', title: 'The Collection Log', description: "It counts all 75 relics now, the Signet and The Gatewarden’s Helm included." },   // W1447
+      ],
+    },
     '4.0.1': {
       subtitle: 'Floor 103, a new ultimate, and music.',
       items: [
