@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.2';   // 4.0.2 (W1448, owner 2026-12-04 "Yes build" 727 as 4.0.2): floor 103 eased, the Collection Log counts all 75 relics. 4.0.1 (W1432): floor 103, Eternal Form, the Ascent's music on by default. 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.2-w1449b';   // 4.0.2
+  const APP_BUILD_TAG = '4.0.2-w1450';   // 4.0.2
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -36111,9 +36111,10 @@
     // W1448 — 4.0.2. 4.0.1's sheet left out Co-op Gates, the 20K Day pin and the quotes (its store notes had them), so they
     // ride here, as W1237 did for 3.0.26. Co-op Gates leads.
     '4.0.2': {
-      subtitle: 'Co-op Gates, and floor 103 eased.',
+      subtitle: 'Co-op Gates, Walk on, and floor 103 eased.',
       items: [
         { emoji: '', title: 'Co-op Gates', description: "Fight The Gatewarden live with a friend, from the Arena. Every kill pays souls and can drop a mythic shadow, S relics, The Gatewarden’s Helm or The Warden’s Galaxy card background. 50 kills earns the title GOAT." },   // W1434-W1440, W1446
+        { emoji: '', title: 'Walk on', description: "Beat the step boss of your rank and keep walking. One and a half times its steps pays 25 XP more, and twice its steps another 25." },   // W1450
         { emoji: '', title: 'Floor 103 eased', description: "The Eternal Juggernaut’s armor is 15% lighter in every form." },   // W1445
         { emoji: '', title: 'The 20K Day pin', description: "For 20,000 steps in a single day." },   // W1444
         { emoji: '', title: '100 quotes', description: "Forty new ones to choose from for your player card." },   // W1444
@@ -41928,7 +41929,7 @@
     const style = getTraining();
     totalPoints += xp;
     _trainFromWin(xp, style);
-    _winDayAdd(day);
+    if (id !== 'walk_on') _winDayAdd(day);   // 4.0.2 — a Walk on mark wins no hunt (Five in a Day, the Ledger's wins); its boss already made the day
     _winPaid = { id: id, xp: xp, style: style, at: Date.now() };
     try { prUpdate('total_xp_lifetime', getPR('total_xp_lifetime').value + xp); } catch (_) {}
     try { lastActiveDate = today; } catch (_) {}
@@ -45691,6 +45692,64 @@
   }
   try { window.__xpStrip = _xpStripRender; } catch (_) {}   // QA
 
+  // ── Walk on ── 4.0.2 (owner 2026-12-04: "I want to make sure E-Rank Hunters with no friends and no sleep device have an
+  // opportunity to level up quickly"; AwakenedEconomy.walkOnMarks). Once the step boss of the hunter's own rank is beaten today,
+  // the Steps road goes on to 1.5 and 2 times its goal: two more plates of that boss, each a day's win (25 XP, inside the 100).
+  // Reached, one glows gold like a ready boss; tapped, it plays a strike's drop (the XP rises off it and flies into the day's XP)
+  // with no fee, souls or relic. hb_walk_on = { 'YYYY-MM-DD': { bossId: [1, 2] } } (today only): a mark is kept before it pays.
+  const WO_KEY = 'hb_walk_on';
+  function _woIs(id) { return /^walk_on_[12]_/.test(String(id || '')); }
+  function _woName(id) { return _woIs(id) ? 'Walk on' : ((BOSSES[id] || {}).name || ''); }
+  function _woBoss() {
+    const r = _hxMyRank() === 'S+' ? 'S' : _hxMyRank();
+    for (const id in BOSSES) {
+      const cfg = BOSSES[id], o = _hbOneDay(cfg);
+      if (o && o.road === 'steps' && cfg.rank === r) return { id: id, cfg: cfg, goal: o.goal, rank: r };
+    }
+    return null;
+  }
+  function _woPaid(id) {
+    try { const m = JSON.parse(localStorage.getItem(WO_KEY) || '{}'), d = m && m[getDeviceLocalDate()]; return (d && Array.isArray(d[id])) ? d[id] : []; } catch (_) { return []; }
+  }
+  function _woKeep(id, i) {   // true once
+    const day = getDeviceLocalDate();
+    let m = {}; try { m = JSON.parse(localStorage.getItem(WO_KEY) || '{}') || {}; } catch (_) {}
+    const d = (m[day] && typeof m[day] === 'object') ? m[day] : {}, a = Array.isArray(d[id]) ? d[id] : [];
+    if (a.indexOf(i) !== -1) return false;
+    a.push(i); d[id] = a;
+    const out = {}; out[day] = d;
+    try { localStorage.setItem(WO_KEY, JSON.stringify(out)); return true; } catch (e) { _logSwallow('walkOn:keep', e); return false; }
+  }
+  // What a mark pays now: a day's win of the hunter's rank, less what the day's 100 has already paid.
+  function _woPay(xpNow) { const b = _woBoss(); return b ? AwakenedEconomy.cappedWinXp(AwakenedEconomy.winXp(b.rank, b.rank, 'daily'), xpNow) : 0; }
+  // Today's two marks, or none: [{ id, i, at, st: won | ready | far }]. A mark reached with the day's 100 full stays unlit.
+  function _woToday(steps) {
+    const b = _woBoss();
+    if (!b || !isGateUnlocked(b.cfg.rank) || _hbState(b.id, b.cfg, false) !== 'beaten') return null;
+    const paid = _woPaid(b.id), pay = _woPay(_hxDay().xp) > 0;
+    return { boss: b, marks: AwakenedEconomy.walkOnMarks(b.goal).map(function (at, k) {
+      const i = k + 1, id = 'walk_on_' + i + '_' + b.id;
+      return { id: id, i: i, at: at, st: paid.indexOf(i) !== -1 || _hx.kept[id] ? 'won' : steps >= at && pay ? 'ready' : 'far' };
+    }) };
+  }
+  function _woClaim(id) {
+    if (_hx.run || _rhBusy) return;
+    const w = _woToday(_hbReadings().steps), m = w && w.marks.filter(function (x) { return x.id === id; })[0];
+    if (!m || m.st !== 'ready' || !_woKeep(w.boss.id, m.i)) return;
+    _hx.run = true; _rhBusy = true; _rhHold = true; _hx.dirty = true;   // as a strike: the board, the header and what was earned wait for the drop
+    delete _hx.focus.steps;
+    let xp = 0;
+    try { xp = payWin('daily', 'walk_on', w.boss.rank, getDeviceLocalDate()) || 0; } catch (e) { _logSwallow('walkOn:pay', e); }
+    _hx.kept[id] = { pay: xp, souls: 0, gain: _hxGain(xp, (_winPaid && _winPaid.style) || getTraining()), ord: Object.keys(_hx.kept).length };
+    _hxDrop(id, xp, 0);
+    setTimeout(function () {
+      if (_hx.loop) return;   // a strike began meanwhile: it lets go when it is done
+      _hx.run = false; _rhBusy = false; _rhHold = null;
+      const dirty = _hx.dirty; _hx.dirty = false;
+      if (dirty) { try { _huntTabHeader(); _applyHabitsView(); _renderHuntBoard(); } catch (e) { _logSwallow('walkOn:redraw', e); } }
+    }, _rhRM() ? 0 : 2000);
+  }
+
   // ── Roads ──
   function _hxRoadsToday(now) {
     const roads = {};
@@ -45700,6 +45759,10 @@
       const reached = !o.also && now[o.road] >= o.goal;   // the Furnace Knight's workout must be strength, which only its judge can tell
       (roads[o.road] = roads[o.road] || []).push({ id: id, cfg: cfg, goal: o.goal, at: o.goal, also: o.also || 0, st: _hxSt(_hbState(id, cfg, reached)) });
     });
+    try {   // Walk on: the two marks past the hunter's own step boss, once it is beaten today
+      const w = roads.steps && _woToday(Number(now.steps) || 0);
+      if (w) w.marks.forEach(function (m) { roads.steps.push({ id: m.id, art: w.boss.id, wo: m.i, cfg: { name: 'Walk on', rank: w.boss.rank }, goal: m.at, at: m.at, also: 0, st: m.st }); });
+    } catch (e) { _logSwallow('walkOn:road', e); }
     const out = [];
     HB_ROADS.forEach(function (r) {
       const list = roads[r.key];
@@ -45780,7 +45843,7 @@
   const H5_C = 2 * Math.PI * 48;
   // The plate. o: { x, s, st, frac, sel, pop, wake, lab, still, attrs }
   function _h5P(id, o) {
-    const st = o.st, tg = st === 'target', f = Math.max(0, Math.min(1, Number(o.frac) || 0)), art = esc(getBossArtPath(id) || ''), tag = o.still ? 'span' : 'button';
+    const st = o.st, tg = st === 'target', f = Math.max(0, Math.min(1, Number(o.frac) || 0)), art = esc(getBossArtPath(o.art || id) || ''), tag = o.still ? 'span' : 'button';
     return '<' + tag + (o.still ? '' : ' type="button"') + ' class="b5 s-' + st + (o.sel ? ' sel' : '') + (o.pop ? ' pop' : '') + (o.wake ? ' wake' : '') + '" data-b="' + esc(id) + '"' + (o.attrs || '') +
         ' style="--s:' + o.s + 'px;--cut:' + ((1 - f) * 100).toFixed(1) + '%' + (o.x != null ? ';left:' + o.x.toFixed(1) + 'px' : '') + '">' +
       '<span class="b5-po"><img src="' + art + '" alt="" draggable="false">' +
@@ -45824,7 +45887,7 @@
     });
     return sum;
   }
-  function _h5PaidHtml(id, k) { return _hlNm((BOSSES[id] || {}).name || '') + (k.pay > 0 ? '<b class="gold">+' + k.pay + ' XP</b>' : '') + _hlGainHtml(k); }
+  function _h5PaidHtml(id, k) { return _hlNm(_woName(id)) + (k.pay > 0 ? '<b class="gold">+' + k.pay + ' XP</b>' : '') + _hlGainHtml(k); }
   // The line beside the count: { k: what it is about (a new one fades in), h }
   function _h5Say(r, rdy) {
     const find = function (id) { return id ? r.list.filter(function (b) { return b.id === id; })[0] : null; };
@@ -45832,9 +45895,17 @@
     if (pb) return { k: 'p:' + pb.id, h: _h5PaidHtml(pb.id, _hx.kept[pb.id]) };
     const sel = find(_hx.focus[r.key]);
     if (sel && sel.h5 !== 'ready') {
+      if (sel.h5 === 'won' && sel.wo) return { k: 's:' + sel.id, h: _hlNm(sel.cfg.name) + '<span>paid today</span>' };
       if (sel.h5 === 'won') { const t = _hxWonAt(sel.id); return { k: 's:' + sel.id, h: _hlNm(sel.cfg.name) + '<span>beaten' + (t ? ' ' + esc(t) : '') + '</span>' }; }
-      const pay = _hxPayOf(sel.id, _hx.m.day.xp);
+      const pay = sel.wo ? _woPay(_hx.m.day.xp) : _hxPayOf(sel.id, _hx.m.day.xp);
       return { k: 's:' + sel.id, h: _hlNm(sel.cfg.name) + '<span>' + _h5ToGo(r, sel) + (pay > 0 ? ' · +' + pay + ' XP' : '') + '</span>' };
+    }
+    const walk = rdy.filter(function (b) { return b.wo; });
+    rdy = rdy.filter(function (b) { return !b.wo; });
+    if (!rdy.length && walk.length) {   // Walk on: a mark reached
+      let xp = _hx.m.day.xp, p = 0;
+      walk.forEach(function () { const x = _woPay(xp); p += x; xp += x; });
+      return { k: 'w:' + walk.length, h: _hlNm('Walk on', true) + '<span class="gold">' + (walk.length > 1 ? '<b>' + walk.length + '</b> ready' : 'is ready') + ' · <b>+' + p + ' XP</b></span>' };
     }
     if (rdy.length === 1) {
       const b = rdy[0], p = _h5Pay([b.id]), sh = _hlShort(b.id);
@@ -45847,7 +45918,7 @@
       return { k: 'rn', h: '<span class="gold"><b>' + rdy.length + '</b> ready · <b>' + (p > 0 ? '+' + p + ' XP' : '+' + _hxN(so) + ' souls') + '</b></span>' + (sh ? '<span class="hl-need">Need ' + _hxN(sh) + ' souls</span>' : '') };
     }
     const t = r.list.filter(function (b) { return b.h5 === 'target' && b.left > 0; })[0] || r.list.filter(function (b) { return b.h5 === 'target'; })[0];   // the next to reach, before one reached that Apple Health has still to confirm
-    if (t) return { k: 't:' + t.id, h: _hlNm(t.cfg.name) + '<span>' + _h5ToGo(r, t) + '</span>' };
+    if (t) { const wp = t.wo ? _woPay(_hx.m.day.xp) : 0; return { k: 't:' + t.id, h: _hlNm(t.cfg.name) + '<span>' + _h5ToGo(r, t) + (wp > 0 ? ' · +' + wp + ' XP' : '') + '</span>' }; }
     if (r.list.every(function (b) { return b.h5 === 'won'; })) return { k: 'c', h: '<span>All beaten ' + (r.key === 'weeksteps' || r.key === 'nights' ? 'this week' : 'today') + '</span>' };
     const f = r.list.filter(function (b) { return b.h5 === 'far'; })[0];
     return f ? { k: 't:' + f.id, h: _hlNm(f.cfg.name) + '<span>' + _h5ToGo(r, f) + '</span>' } : { k: 'c', h: '' };
@@ -45866,7 +45937,7 @@
     const feat = rdy[0] || r.list[ti] || r.list.filter(function (b) { return b.h5 === 'target'; })[0] || r.list[n - 1];
     const say = _h5Say(r, rdy);
     return '<div class="r5' + (rdy.length ? ' hot' : '') + '" data-hl-road="' + esc(r.key) + '" style="--s:' + s + 'px">' +
-      '<span class="r5-bg" data-h5-k="' + esc(feat.id) + '" aria-hidden="true"><img src="' + esc(getBossArtPath(feat.id) || '') + '" alt="" draggable="false"></span>' +
+      '<span class="r5-bg" data-h5-k="' + esc(feat.id) + '" aria-hidden="true"><img src="' + esc(getBossArtPath(feat.art || feat.id) || '') + '" alt="" draggable="false"></span>' +
       (rdy.length ? '<i class="r5-glow" style="--gx:' + xs[r.list.indexOf(rdy[0])].toFixed(1) + 'px"></i>' : '') +
       '<div class="r5-h"><span class="r5-v">' + _h5Count(r) + '</span><span class="r5-s" data-hl-line data-h5-k="' + esc(say.k) + '">' + say.h + '</span></div>' +
       '<div class="r5-tk"><span class="r5-ln"></span><span class="r5-fl" style="width:' + (clear ? '100%' : hx.toFixed(1) + 'px') + '"><i></i></span>' +
@@ -45874,9 +45945,10 @@
         (clear ? '' : '<span class="r5-hd" style="left:' + hx.toFixed(1) + 'px"></span>') +
         r.list.map(function (b, i) {
           const st = b.h5, can = st === 'ready', nm = esc(b.cfg.name), sel = !can && _hx.focus[r.key] === b.id;
-          const attrs = ' data-hl-id="' + esc(b.id) + '"' + (can ? ' data-hx-strike="' + esc(b.id) + '" data-hl-on="' + esc(r.key) + '"' + (_hlShort(b.id) ? ' disabled' : '') + ' aria-label="Strike ' + nm + '"'
+          const attrs = ' data-hl-id="' + esc(b.id) + '"' + (can && b.wo ? ' data-hx-walk="' + esc(b.id) + '" aria-label="' + nm + ', ' + _hxN(b.at) + ' steps"'
+            : can ? ' data-hx-strike="' + esc(b.id) + '" data-hl-on="' + esc(r.key) + '"' + (_hlShort(b.id) ? ' disabled' : '') + ' aria-label="Strike ' + nm + '"'
             : ' data-hl-focus="' + esc(r.key) + '" aria-label="' + nm + '" aria-pressed="' + sel + '"');
-          return _h5P(b.id, { x: xs[i], s: s, st: st, frac: b.frac, sel: sel, wake: _h5Wake(b.id, st), lab: b.tag, attrs: attrs });
+          return _h5P(b.id, { x: xs[i], s: s, st: st, frac: b.frac, sel: sel, wake: _h5Wake(b.id, st), lab: b.tag, attrs: attrs, art: b.art });
         }).join('') + '</div></div>';
   }
   // A redraw moves what is on the board to where it now stands (so the road runs on as the numbers come in, and what was
@@ -45946,7 +46018,7 @@
   // The boss beaten in place: spent, cut through, its number checked; its road cools if nothing else on it is ready.
   function _h5Won(id, k) {
     const board = document.getElementById('hunt-board'); if (!board) return;
-    const name = (BOSSES[id] || {}).name || '';
+    const name = _woName(id);
     board.querySelectorAll('.b5[data-b="' + id + '"]').forEach(function (p) {
       ['s-far', 's-target', 's-ready', 'hit', 'wake', 'sel'].forEach(function (c) { p.classList.remove(c); });
       p.classList.add('s-won', 'pop');
@@ -45955,7 +46027,7 @@
       const pl = p.querySelector('.b5-pl'); if (pl && !pl.querySelector('svg')) pl.insertAdjacentHTML('afterbegin', HL_CK);
       const rd = p.closest('.r5');
       if (rd) {
-        p.removeAttribute('data-hx-strike'); p.removeAttribute('data-hl-on'); p.classList.remove('busy'); p.disabled = false;
+        p.removeAttribute('data-hx-strike'); p.removeAttribute('data-hx-walk'); p.removeAttribute('data-hl-on'); p.classList.remove('busy'); p.disabled = false;
         p.setAttribute('data-hl-focus', rd.getAttribute('data-hl-road')); p.setAttribute('aria-label', name); p.setAttribute('aria-pressed', 'false');
         const next = rd.querySelector('.b5.s-ready'), gl = rd.querySelector('.r5-glow');
         if (!next) { rd.classList.remove('hot'); if (gl) gl.remove(); }
@@ -46089,9 +46161,10 @@
     if (document.querySelector('#hunt-board [data-hx-end], #vows-header [data-hx-end]') && !_hx.tick) _hx.tick = setInterval(_hxClocks, 1000);
   }
   function _hxClick(e) {
-    const t = e.target && e.target.closest ? e.target.closest('[data-hx-strike],[data-hx-all],[data-hl-focus],[data-hl-long],[data-hb-health]') : null;
+    const t = e.target && e.target.closest ? e.target.closest('[data-hx-strike],[data-hx-walk],[data-hx-all],[data-hl-focus],[data-hl-long],[data-hb-health]') : null;
     if (!t) return;
     if (t.hasAttribute('data-hb-health')) { try { requestHealthFromBoard(); } catch (_) {} return; }
+    if (t.hasAttribute('data-hx-walk')) { _woClaim(t.getAttribute('data-hx-walk')); return; }   // 4.0.2 — Walk on
     if (t.hasAttribute('data-hx-strike')) {
       if (t.disabled) return;
       const id = t.getAttribute('data-hx-strike'), road = t.getAttribute('data-hl-on');
@@ -46225,7 +46298,7 @@
       if (landed) return; landed = true;
       _hxTweenHead();
       try { _scheduleHeaderMetricsUpdate(); } catch (_) {}
-      _h5Bump(document.getElementById('top-bosses-slain-total'), 'h5-bump');
+      if (!_woIs(id)) _h5Bump(document.getElementById('top-bosses-slain-total'), 'h5-bump');   // Walk on slays nothing
     };
     const to = document.querySelector('#xp-strip [data-hx-xp]'), tb = to && to.getBoundingClientRect();
     if (!rm && po && pay > 0 && tb && tb.width > 0 && typeof po.animate === 'function') { try { _h5Fly(po, to, land); } catch (e) { setTimeout(land, 250); } }
