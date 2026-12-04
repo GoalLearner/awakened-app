@@ -12959,6 +12959,9 @@
     if (eventType === 'hall_of_fame_entry') {
       const m = /^entered the Steps Hall of Fame at (#\d+)$/.exec(label);
       if (m) return { prefix: 'entered the ', target: 'Steps Hall of Fame', suffix: ' at ' + m[1], cls: 'club' };
+      // W1443 — one row per hunter: a new best that moves the hunter up the top ten
+      const c = /^climbed to (#\d+) in the Steps Hall of Fame$/.exec(label);
+      if (c) return { prefix: 'climbed to ' + c[1] + ' in the ', target: 'Steps Hall of Fame', suffix: '', cls: 'club' };
     }
     // verified_streak — "reached a <N>-day verified streak" → mint green + ✓ (Tier 3, no glow)
     if (eventType === 'verified_streak') {
@@ -66421,6 +66424,18 @@
       if (da !== 0) return da;
       return String(a.week_start || '').localeCompare(String(b.week_start || ''));
     });
+    // W1443 — one row per hunter (their best week; owner 2026-12-03 "yes, do the hall of fame change"). The
+    // server already sends one row each; this also cleans a cached older response and the sims' extra weeks.
+    const seenHof = new Set();
+    const oneEach = merged.filter(r => {
+      const k = r && r.alias;
+      if (!k) return true;
+      if (seenHof.has(k)) return false;
+      seenHof.add(k);
+      return true;
+    });
+    merged.length = 0;
+    oneEach.forEach(r => merged.push(r));
     merged.forEach((r, i) => { r.rank = i + 1; });
 
     // v3 Phase 1z.142 — belt-and-suspenders top-N cap at the data
