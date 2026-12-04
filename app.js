@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.1';   // 4.0.1 (W1432): floor 103, Eternal Form, the Ascent's music on by default. 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.1-w1445';   // 4.0.1
+  const APP_BUILD_TAG = '4.0.1-w1447';   // 4.0.1
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -32901,6 +32901,15 @@
       return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); } catch (_) { return ''; }
   }
 
+  // W1447 — a relic EARNED on an Ascent floor or a co-op gate (CARDS[id].earned) has no source_boss, so the log and the
+  // Collection board left it out (73 of 75; owner 2026-12-04: "there's more than 73 items now right?"). Its node: the
+  // Signet under floor 100's First Awakened, the Gatewarden's Helm under The Gatewarden (co-op), both at the relic's tier.
+  function _clEarnedNode(c) {
+    const e = c && c.earned; if (!e) return null;
+    if (e.gate) return { nodeId: 'gate_' + e.gate, name: e.boss || ('Gate ' + e.gate), rank: c.tier || 'S', coopOnly: true };
+    if (e.floor) { let n = ''; try { n = (ASCENT_BOSSES[e.floor] || {}).name || ''; } catch (_) {} return { nodeId: 'floor_' + e.floor, name: n || ('Floor ' + e.floor), rank: c.tier || 'S' }; }
+    return null;
+  }
   // Live tree: [{rank, locked, current, have, total, bosses:[{name,coop,have,total,relics:[{id,name,rarity,slot,count,owned,date}]}]}]
   function _buildCollectionTree() {
     let inv = { cards: {} }; try { inv = getInventory() || inv; } catch (_) {}
@@ -32910,13 +32919,14 @@
     const byRank = {};
     for (const id in CARDS) {
       const c = CARDS[id];
-      if (!c || !c.source_boss || c.rarity === 'common') continue;
-      const b = (typeof BOSSES === 'object' && BOSSES && BOSSES[c.source_boss]) || coop[c.source_boss];
+      if (!c || c.rarity === 'common') continue;
+      const b = (c.source_boss && ((typeof BOSSES === 'object' && BOSSES && BOSSES[c.source_boss]) || coop[c.source_boss])) || _clEarnedNode(c);   // W1447 — or the floor / gate that earns it
       if (!b) continue;
+      const nodeId = b.nodeId || c.source_boss;
       const rank = b.rank || '?';
       const isCoop = !!(b.coopOnly || coop[c.source_boss]);
       byRank[rank] = byRank[rank] || {};
-      const bg = byRank[rank][c.source_boss] = byRank[rank][c.source_boss] || { name: b.name || c.source_boss, coop: isCoop, relics: [] };
+      const bg = byRank[rank][nodeId] = byRank[rank][nodeId] || { name: b.name || nodeId, coop: isCoop, relics: [] };
       const e = (inv.cards && inv.cards[id]) || {};
       bg.relics.push({ id: id, name: c.name, rarity: c.rarity, slot: c.slot, art: c.art_path || '', count: e.count || 0, owned: !!e.discovered, date: e.first_acquired_date || null });
     }
@@ -35408,8 +35418,9 @@
       const coop = (typeof COOP_BOSSES === 'object' && COOP_BOSSES) ? COOP_BOSSES : {};
       for (const id in CARDS) {
         const c = CARDS[id];
-        if (!c || !c.source_boss || c.rarity === 'common') continue;
-        if (!((typeof BOSSES === 'object' && BOSSES && BOSSES[c.source_boss]) || coop[c.source_boss])) continue;
+        if (!c || c.rarity === 'common') continue;
+        const fromBoss = !!(c.source_boss && ((typeof BOSSES === 'object' && BOSSES && BOSSES[c.source_boss]) || coop[c.source_boss]));
+        if (!fromBoss && !_clEarnedNode(c)) continue;   // W1447 — a relic earned on a floor or a gate counts too (75, not 73)
         total += 1;
         const e = inv.cards && inv.cards[id];
         if (e && e.discovered) have += 1;

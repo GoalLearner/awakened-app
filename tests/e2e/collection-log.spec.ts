@@ -88,6 +88,19 @@ test.describe('W1360 — the Collection Log adds up', () => {
     for (const n of ['The Burn Warden', 'The Gray Pilgrim']) expect(c.bosses.find((b: any) => b.name === n).frac).toBe('5 / 6');
   });
 
+  test('W1447 — every relic is in the log, the earned ones too: the Signet under the First Awakened, the Helm under the Gatewarden', async ({ page }) => {
+    const gates = await open(page, 'every relic, no common');
+    const relics = await page.evaluate(() => { const C = (window as any).Drops.CARDS; return Object.keys(C).filter((id) => C[id].rarity !== 'common').length; });
+    expect(relics).toBeGreaterThanOrEqual(75);
+    expect(gates.reduce((t, g) => t + g.total, 0), 'the gates add up to every relic').toBe(relics);
+    const s = gates.find((g) => g.gate === 'S-Rank Gate')!;
+    for (const [boss, relic] of [['The First Awakened', 'Signet of the Second Awakened'], ['The Gatewarden', 'The Gatewarden’s Helm']]) {
+      const b = s.bosses.find((x: any) => x.name === boss);
+      expect(b, boss + ' is in the S-Rank Gate').toBeTruthy();
+      expect(b.tiles.map((t: any) => t.name)).toEqual([relic]);
+    }
+  });
+
   test('every relic and no common: every boss is a Full Clear', async ({ page }) => {
     const gates = await open(page, 'every relic, no common');
     const open_ = gates.filter((g) => !g.locked);
