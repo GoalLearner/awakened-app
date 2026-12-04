@@ -74,7 +74,7 @@ function makeEnv(): Env {
 }
 const S = (userId: string, alias: string): SessionPayload => ({ userId, alias });
 const host = S('ric', 'Richie'), guest = S('jul', 'Julius'), other = S('ren', 'RenDIESEL'), stranger = S('zed', 'Zed');
-// Maxed hunters with every shadow (Gate 1 is a fixed boss tuned against them; smaller builds never win it)
+// Maxed hunters with every shadow (Gate 1 is a fixed boss; W1446 halved it, so they win it nearly every time)
 const BUILD = { name: 'Hunter', weaponId: 'nightfall_blade', weaponName: 'Nightfall', exeMax: true, shadows: 29, shadowPct: 54.3, stats: { STR: 122, VIT: 168, INT: 75, FOCUS: 143, WILL: 129, WLT: 20 } };
 const BUILD2 = { name: 'Ally', weaponId: 'duskforge_greatblade', weaponName: 'Duskforge', exeMax: true, shadows: 29, shadowPct: 54.3, stats: { STR: 117, VIT: 167, INT: 72, FOCUS: 140, WILL: 126, WLT: 20 } };
 const post = (path: string, body: unknown) => new Request('https://api.test' + path, { method: 'POST', body: JSON.stringify(body) });
@@ -402,7 +402,7 @@ describe('rewards: written once', () => {
     expect(me).toMatchObject({ ok: true, bestFloor: 1, clears: 2, cleared: [1], active: null, loot: GATE_LOOT[1] });
     expect(me.owned).toEqual(await coopGateOwned(E, 'ric'));   // what the app gives back if a lost save dropped it
     expect(me.bonds).toEqual([{ alias: 'Julius', level: 2, bestFloor: 1, bestRounds: expect.any(Number) }]);
-    expect(me.floors[0]).toMatchObject({ floor: 1, recPower: 13000, recPowerRaw: 1300 });   // Gate 1 is fixed: a maxed hunter with every shadow
+    expect(me.floors[0]).toMatchObject({ floor: 1, recPower: 6500, recPowerRaw: 650 });   // Gate 1 is fixed (W1446: half size, a mid hunter's power)
     const board = await J(await handleCoopTowerBoard(get('/x'), E, other));
     expect(board.pairs).toEqual([{ rank: 1, aliases: ['Julius', 'Richie'], bestFloor: 1, rounds: expect.any(Number), me: false }]);
     expect(JSON.stringify(board)).not.toMatch(/"ric"|"jul"/);   // aliases only

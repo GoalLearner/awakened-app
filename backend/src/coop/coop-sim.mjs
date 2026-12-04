@@ -9,8 +9,9 @@
 //   prem  = coopAutoMove, the premium bag (Full Revival, Full Restore, 2 Healing Potions, Attack Tonic)
 //   mash  = each hunter fires its strongest available attack at the main monster; never Cover / Hold / Link / a read / an item
 //   lone  = coopAutoMove with the standard bag, but the partner is out from round 1 (one hunter alone is obliterated)
-// A FIXED gate (a `line` in COOP_FLOORS) is the same boss for everyone, so its main-table row is played by two MAXED
-// Nightfall hunters with every shadow marching, and a second table walks the shadow count against floor 103 solo.
+// A FIXED gate (a `line` in COOP_FLOORS) is the same boss for everyone, so its main-table row is played by the pair it
+// is tuned for (W1446: two mid hunters, MAXED.MID), and a second table walks maxed pairs by shadow count (floor 103 solo
+// beside them for reference) and repeats the mid pair.
 // --save writes the printed table to SIM_RESULTS.txt beside this file.
 import { writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -51,7 +52,10 @@ const BUILDS = [
 export const MAXED = Object.freeze({
   NF: { name: 'Maxed Nightfall', weaponId: 'nightfall_blade', exeMax: true, stats: { STR: 122, VIT: 168, INT: 75, FOCUS: 143, WILL: 129, WLT: 20 } },
   DF: { name: 'Maxed Duskforge', weaponId: 'duskforge_greatblade', exeMax: true, stats: { STR: 117, VIT: 167, INT: 72, FOCUS: 140, WILL: 126, WLT: 20 } },
+  // W1446 — a mid hunter (a live S III Duskforge build on 2026-12-04, about 600 power): Gate 1's design target since it was halved
+  MID: { name: 'Mid Duskforge', weaponId: 'duskforge_greatblade', ultId: 'storm', stats: { STR: 68, VIT: 107, INT: 34, FOCUS: 94, WILL: 83, WLT: 4 } },
 });
+export const MID_ARMY = Object.freeze({ label: '13', shadows: 13, pct: 16.5 });
 export const ARMY = Object.freeze([{ label: '0', shadows: 0, pct: 0 }, { label: '10', shadows: 10, pct: 19.3 }, { label: '19', shadows: 19, pct: 33.8 }, { label: 'all', shadows: 29, pct: 54.3 }]);
 // Floor 103 (the Eternal Juggernaut) for ONE maxed hunter, win% at the same four army steps (tools/sim-ascent.js's
 // Arena.simAscent(103, weapon, { invest: 'max', shadows, seed0: 3 }), n 400, v4-next afbb797).
@@ -116,7 +120,7 @@ export function runGate(M, floor, seeds, modes) {
   (modes || MODES).forEach((m) => { W[m] = 0; });
   const fixed = !!M.COOP_FLOORS[floor - 1].line;
   for (let s = 1; s <= seeds; s++) {
-    const pair = fixed ? maxedPair('NF', 'NF', ARMY[ARMY.length - 1]) : pairFor(s, floor);
+    const pair = fixed ? maxedPair('MID', 'MID', MID_ARMY) : pairFor(s, floor);   // W1446 — a fixed gate is played by its target pair
     const seed = (s * 7919 + floor * 104729) >>> 0;
     for (const m of (modes || MODES)) {
       const r = play(M, floor, pair, seed, m);
@@ -152,6 +156,13 @@ export function runFixed(M, floor, seeds) {
       out.push(row);
     }
   }
+  const mid = { floor, pair: 'MID+MID', army: MID_ARMY.label, solo: null };   // W1446 — the target pair
+  for (const bag of ['none', 'std', 'prem']) {
+    let w = 0;
+    for (let s = 1; s <= seeds; s++) if (play(M, floor, maxedPair('MID', 'MID', MID_ARMY), (s * 7919 + floor * 104729) >>> 0, bag).won) w++;
+    mid[bag] = pct(w, seeds);
+  }
+  out.push(mid);
   return out;
 }
 
@@ -168,7 +179,7 @@ export function formatTable(rows, seeds) {
       pad(r.downs.toFixed(2), 7) + pad(r.revives.toFixed(2), 8) + pad(r.items.toFixed(2), 6) + pad(r.taunts.toFixed(2), 7) +
       pad(r.ls.toFixed(2), 10) + pad(r.cov.toFixed(2), 7) + pad(r.rd.toFixed(2), 6));
   }
-  if (rows.some((r) => r.fixed)) out.push('* a fixed gate: played by two maxed Nightfall hunters with every shadow (see the fixed-gate table)');
+  if (rows.some((r) => r.fixed)) out.push('* a fixed gate: played by two mid hunters (Duskforge, ~600 power, 13 shadows), its target since W1446 (see the fixed-gate table)');
   out.push('');
   const chk = (label, ok) => out.push((ok ? '  PASS  ' : '  FAIL  ') + label);
   // (the scaled-gate checks of the ten-gate draft, Gate 10 at ~10% and the slide down the gates, come back with a second gate)
@@ -184,15 +195,19 @@ export function formatTable(rows, seeds) {
 }
 export function formatFixed(rows, seeds) {
   if (!rows.length) return '';
-  const out = ['', 'Fixed gates: two MAXED hunters by shadows marching (' + seeds + ' seeds a cell), win% with no bag / standard / premium,',
-    'against ONE maxed hunter alone on floor 103 (the Eternal Juggernaut) with the same shadows ("F103 solo", the second weapon\'s).', '',
+  const out = ['', 'Fixed gates: two MAXED hunters by shadows marching, and the two mid hunters it is tuned for (' + seeds + ' seeds a cell),',
+    'win% with no bag / standard / premium; "F103 solo" = ONE maxed hunter alone on floor 103 with the same shadows (for reference).', '',
     ' G  pair    shadows   none    std   prem   F103 solo'];
-  for (const r of rows) out.push(pad(r.floor, 2) + '  ' + r.pair.padEnd(8) + pad(r.army, 7) + pad(r.none.toFixed(1), 7) + pad(r.std.toFixed(1), 7) + pad(r.prem.toFixed(1), 7) + pad(r.solo.toFixed(1), 11));
+  for (const r of rows) out.push(pad(r.floor, 2) + '  ' + r.pair.padEnd(8) + pad(r.army, 7) + pad(r.none.toFixed(1), 7) + pad(r.std.toFixed(1), 7) + pad(r.prem.toFixed(1), 7) + pad(r.solo == null ? '-' : r.solo.toFixed(1), 11));
   out.push('');
   const chk = (label, ok) => out.push((ok ? '  PASS  ' : '  FAIL  ') + label);
-  const nn = rows.filter((r) => r.pair === 'NF+NF'), top = nn[nn.length - 1];
-  chk('two maxed Nightfalls with the standard bag do no better than one on floor 103 (+2 for noise) at every shadow count', nn.every((r) => r.std <= r.solo + 2));
-  chk('and it can be beaten: with every shadow, the standard bag wins 25-45%: ' + top.std.toFixed(1), top.std >= 25 && top.std <= 45);
+  // W1446 (owner 2026-12-04: "let's do the boss size at 50%"): the old targets (two maxed hunters no better than one on
+  // floor 103; 25-45% with every shadow) are retired. Maxed pairs now win nearly every time, by his choice.
+  const mid = rows.find((r) => r.pair === 'MID+MID');
+  if (mid) {
+    chk('two mid hunters win 30-50% with the standard bag: ' + mid.std.toFixed(1), mid.std >= 30 && mid.std <= 50);
+    chk('and 75-90% with the premium bag: ' + mid.prem.toFixed(1), mid.prem >= 75 && mid.prem <= 90);
+  }
   return out.join('\n');
 }
 

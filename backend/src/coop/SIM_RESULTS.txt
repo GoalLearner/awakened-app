@@ -3,26 +3,27 @@ win% for a coordinating AI pair with no bag / the standard bag / the premium bag
 (rounds, round-cap losses and the per-fight averages are for the standard bag)
 
  G  Boss              none    std   prem   mash   lone   med rds  cap%  downs revives items  holds  LinkStrk Covers Reads
- 1* The Gatewarden    12.0   38.8   83.0    3.7    0.0       14   0.0   2.12    1.42  8.73   0.77      0.72   4.43  0.00
-* a fixed gate: played by two maxed Nightfall hunters with every shadow (see the fixed-gate table)
+ 1* The Gatewarden     6.8   31.9   77.6    0.0    0.0       17   0.0   2.19    1.46  8.72   0.70      0.98   2.71  3.77
+* a fixed gate: played by two mid hunters (Duskforge, ~600 power, 13 shadows), its target since W1446 (see the fixed-gate table)
 
-  PASS  no bag is at least 8 points harder than the standard bag on every gate: min gap 26.8
-  PASS  an attack-only pair wins <= 5% on every gate: max 3.7
+  PASS  no bag is at least 8 points harder than the standard bag on every gate: min gap 25.1
+  PASS  an attack-only pair wins <= 5% on every gate: max 0.0
   PASS  one hunter alone is obliterated (<= 2% on every gate): max 0.0
   PASS  median fight 12-25 rounds on every gate
   PASS  round-cap losses rare (<= 5% on every gate)
-Fixed gates: two MAXED hunters by shadows marching (400 seeds a cell), win% with no bag / standard / premium,
-against ONE maxed hunter alone on floor 103 (the Eternal Juggernaut) with the same shadows ("F103 solo", the second weapon's).
+Fixed gates: two MAXED hunters by shadows marching, and the two mid hunters it is tuned for (400 seeds a cell),
+win% with no bag / standard / premium; "F103 solo" = ONE maxed hunter alone on floor 103 with the same shadows (for reference).
 
  G  pair    shadows   none    std   prem   F103 solo
- 1  NF+NF         0    0.0    0.0    0.0        0.0
- 1  NF+NF        10    0.0    0.0    6.3        0.3
- 1  NF+NF        19    0.0    0.5   32.8        6.5
- 1  NF+NF       all   11.5   39.0   82.8       41.7
- 1  NF+DF         0    0.0    0.0    0.0        0.0
- 1  NF+DF        10    0.0    0.5   19.5        2.0
- 1  NF+DF        19    2.8    5.3   52.0       16.0
- 1  NF+DF       all   23.3   56.5   91.0       57.8
+ 1  NF+NF         0   72.8   91.3   99.0        0.0
+ 1  NF+NF        10   96.3   99.5  100.0        0.3
+ 1  NF+NF        19   99.3  100.0  100.0        6.5
+ 1  NF+NF       all  100.0  100.0  100.0       41.7
+ 1  NF+DF         0   80.8   95.3  100.0        0.0
+ 1  NF+DF        10   97.5   99.8  100.0        2.0
+ 1  NF+DF        19  100.0  100.0  100.0       16.0
+ 1  NF+DF       all  100.0  100.0  100.0       57.8
+ 1  MID+MID      13    6.8   33.0   78.0          -
 
-  PASS  two maxed Nightfalls with the standard bag do no better than one on floor 103 (+2 for noise) at every shadow count
-  PASS  and it can be beaten: with every shadow, the standard bag wins 25-45%: 39.0
+  PASS  two mid hunters win 30-50% with the standard bag: 33.0
+  PASS  and 75-90% with the premium bag: 78.0

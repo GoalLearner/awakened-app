@@ -16,7 +16,7 @@ const D = DRAFTS as Record<number, any>;
 const withDraft = (f: number, o?: any) => (f === 1 ? o : Object.assign({}, o, { draft: D[f] }));
 const start = (f: number, h: any, seed: number, o?: any): any => C.coopStart(f, h, seed, withDraft(f, o));
 const replay = (f: number, h: any, seed: number, hist: any, o?: any): any => C.coopReplay(f, h, seed, hist, withDraft(f, o));
-// jab hook guard focus. Maxed stats with every shadow: Gate 1 is a fixed boss tuned against maxed hunters (smaller ones are one-tapped)
+// jab hook guard focus. Maxed stats with every shadow: Gate 1 is a fixed boss (W1446: half its first size; tiny hunters are still one-tapped)
 const UNARMED: Raw = { name: 'Uno', weaponId: 'unarmed', shadows: 29, shadowPct: 54.3, stats: { STR: 122, VIT: 168, INT: 75, FOCUS: 143, WILL: 129, WLT: 20 } };
 const UNARMED2: Raw = { ...UNARMED, name: 'Duo' };
 const ALICE: Raw = { name: 'Alice', weaponId: 'nightfall_blade', weaponName: 'Nightfall', stats: { STR: 14, VIT: 10, INT: 6, FOCUS: 9, WILL: 7, WLT: 4 } };
