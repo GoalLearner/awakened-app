@@ -145,7 +145,7 @@ const ARENA_TITLE_IDS = [
   'beyond_dragon_slayer',
   // W1429 — "The Forbidden One": beat the Eternal Juggernaut on floor 103
   'beyond_forbidden_one',
-  // W1435 — "The Blood-Red": 50 kills of The Gatewarden (Co-op Gate 1)
+  // W1435 — "GOAT" (W1440; was "The Blood-Red"): 50 kills of The Gatewarden (Co-op Gate 1)
   'gate_blood_red',
   // legacy W257-era ids — accepted from pre-W266 clients still in the wild;
   // the client remaps them forward on its next launch

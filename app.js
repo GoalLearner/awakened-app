@@ -14798,7 +14798,8 @@
    .concat([{ id: 'beyond_forbidden_one', name: 'The Forbidden One', kind: 'beyond', floor: 103, tier: 'beyond',
      blurb: 'Beat the Eternal Juggernaut on floor 103.' }])
    // W1435 — owner 2026-12-03: "50 kills is enough for title: The Blood-Red" (Co-op Gate 1, The Gatewarden).
-   .concat([{ id: 'gate_blood_red', name: 'The Blood-Red', kind: 'gate', gate: 1, kills: 50, tier: 'beyond',
+   // W1440 — renamed (owner, same night: "Change the title to GOAT actually"); the id stays, so grants and the server's list hold.
+   .concat([{ id: 'gate_blood_red', name: 'GOAT', kind: 'gate', gate: 1, kills: 50, tier: 'beyond',
      blurb: 'Beat The Gatewarden 50 times.' }]);
   // W1435 — Gate kills, as the server counted them (Co-op Gates /me and every win's end).
   function _titleGateKills() { try { return Math.max(0, (JSON.parse(localStorage.getItem('hb_ct_me_v1') || '{}') || {}).clears | 0); } catch (_) { return 0; } }

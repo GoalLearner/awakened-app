@@ -749,7 +749,7 @@ test.describe('W1435 — Gate 1 loot', () => {
     await expect(dt.locator('.ct-dt-row.ultra .od')).toHaveText('1 in 4');
     await expect(dt.locator('.ct-dt-row.ultra .x')).toHaveText('5');
     await expect(dt.locator('.ct-dt-row.bg .od')).toHaveText('1 in 50');
-    await expect(dt.locator('.ct-dt-row.title')).toContainText('The Blood-Red');
+    await expect(dt.locator('.ct-dt-row.title')).toContainText('GOAT');
     await expect(dt.locator('.ct-dt-row.title .od')).toHaveText('0 / 50 KILLS');
     expect(await page.evaluate(() => (window as any).__coopTower.rates())).toMatchObject({ souls: 1500, helm: 20, shadow: 4, relic: 4, bg: 50, title: 50 });
     // you have the helm and the background: they read OWNED
