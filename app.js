@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.1';   // 4.0.1 (W1432): floor 103, Eternal Form, the Ascent's music on by default. 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.1-w1444b';   // 4.0.1
+  const APP_BUILD_TAG = '4.0.1-w1445';   // 4.0.1
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -14707,11 +14707,11 @@
   let JUGG_POWER = 1.12;  // let: the sim tunes it (TUNING below)
   let JUGG_DOT = 0.35;    // its gold skin barely burns: a burn or a bleed on it ticks at this share (else a % DoT ignores its health)
   const JUGG_STEPS = [0.75, 0.5, 0.25];   // the health share where each form ends
-  let JUGG_FORMS = [
-    { key: 'dormant',  name: 'Dormant Form',       atk: 0.55, def: 6.8, edge: 0.50, kit: ['shacklebash', 'harden'], still: true },
-    { key: 'awakened', name: 'Awakened Form', art: 'assets/arena/boss_103_2.webp',      atk: 0.80, def: 7.2, edge: 0.90, kit: ['shacklebash', 'chainlash', 'harden', 'earthbreaker'], line: 'The first seal breaks.' },
-    { key: 'berserk',  name: 'Berserker Form', art: 'assets/arena/boss_103_3.webp',     atk: 0.90, def: 6.2, edge: 1.75, kit: ['shacklebash', 'chainlash', 'earthbreaker', 'chainstorm'], flail: true, line: 'The second seal breaks.' },
-    { key: 'ultimate', name: 'Ultimate Evolution', tag: 'Ultimate Form', art: 'assets/arena/boss_103_4.webp', atk: 1.15, def: 7.0, edge: 1.75, kit: ['shacklebash', 'chainlash', 'chainstorm', 'worldbreaker'], flail: true, ult: 'worldbreaker', line: 'The last seal breaks.' },
+  let JUGG_FORMS = [   // W1445 — armor cut 15% in every form (owner 2026-12-04, 1:09 AM PST: "15% cut"; was def 6.8 / 7.2 / 6.2 / 7.0)
+    { key: 'dormant',  name: 'Dormant Form',       atk: 0.55, def: 5.78, edge: 0.50, kit: ['shacklebash', 'harden'], still: true },
+    { key: 'awakened', name: 'Awakened Form', art: 'assets/arena/boss_103_2.webp',      atk: 0.80, def: 6.12, edge: 0.90, kit: ['shacklebash', 'chainlash', 'harden', 'earthbreaker'], line: 'The first seal breaks.' },
+    { key: 'berserk',  name: 'Berserker Form', art: 'assets/arena/boss_103_3.webp',     atk: 0.90, def: 5.27, edge: 1.75, kit: ['shacklebash', 'chainlash', 'earthbreaker', 'chainstorm'], flail: true, line: 'The second seal breaks.' },
+    { key: 'ultimate', name: 'Ultimate Evolution', tag: 'Ultimate Form', art: 'assets/arena/boss_103_4.webp', atk: 1.15, def: 5.95, edge: 1.75, kit: ['shacklebash', 'chainlash', 'chainstorm', 'worldbreaker'], flail: true, ult: 'worldbreaker', line: 'The last seal breaks.' },
   ];
   // The Juggernaut in a form (1-4). Name, floor and art never change.
   function _ascentJugg(stage) {
