@@ -29348,7 +29348,8 @@ button.pc-shard { cursor: pointer; font: inherit; -webkit-appearance: none; appe
    design IS the point. The left-heavy scrim keeps name/value contrast on any art. */
 #lb-rank-sheet .lb-rank-row--painted {
   background:
-    linear-gradient(90deg, rgba(5,5,13,0.90) 0%, rgba(5,5,13,0.58) 34%, rgba(5,5,13,0.18) 64%, rgba(5,5,13,0.02) 100%),
+    /* W1449 — a lighter scrim (was 0.90 / 0.58 / 0.18 / 0.02): more of the hunter's card art shows */
+    linear-gradient(90deg, rgba(5,5,13,0.82) 0%, rgba(5,5,13,0.46) 34%, rgba(5,5,13,0.12) 64%, rgba(5,5,13,0) 100%),
     var(--lb-row-art) center / cover no-repeat,
     rgba(255,255,255,0.03) !important;
 }
@@ -29362,6 +29363,26 @@ button.pc-shard { cursor: pointer; font: inherit; -webkit-appearance: none; appe
    the cards larger to actually see the art"). ~8 rows/screen instead of 10 — the art
    is the point now. */
 #lb-rank-sheet .lb-rank-row { min-height: 66px; padding: 8px 13px; }
+/* W1449 — the crests pop (owner 2026-12-04, on the social-post edit of the board: "I kind of like this leaderboard
+   style"): bigger busts, a dark drop shadow and a glow in the ring's own tier colour. The negative vertical margin lets
+   the bigger crest overhang the row's padding, so the rows keep their height. The pinned-you footer crest stays small.
+   The first box-shadow is the fallback for a WebView without color-mix (no glow, same shadow). */
+#lb-rank-sheet .lb-crest-frame:not(.lb-crest-frame--foot) {
+  width: 62px; height: 62px; margin: -4px 0;
+  box-shadow: 0 3px 9px rgba(0,0,0,0.8), 0 0 0 1px rgba(0,0,0,0.4);
+  box-shadow: 0 3px 9px rgba(0,0,0,0.8), 0 0 0 1px rgba(0,0,0,0.4),
+    0 0 14px 1px color-mix(in srgb, var(--rc, #a78bfa) 60%, transparent);
+}
+#lb-rank-sheet .lb-crest-frame.lb-crest-frame--leader {
+  width: 75px; height: 75px; border-width: 3px; margin: -6px 10px -6px 2px;
+  box-shadow: 0 0 0 3px rgba(245,184,66,0.16), 0 0 22px rgba(245,184,66,0.4), 0 4px 12px rgba(0,0,0,0.8);
+  box-shadow: 0 0 0 3px rgba(245,184,66,0.16), 0 0 22px rgba(245,184,66,0.4), 0 4px 12px rgba(0,0,0,0.8),
+    0 0 16px 2px color-mix(in srgb, var(--rc, #a78bfa) 55%, transparent);
+}
+#lb-rank-sheet .lb-crest-frame:not(.lb-crest-frame--foot) .lb-crest-founder {
+  width: 21px; height: 21px; right: -3px; bottom: -3px; font-size: 12px;
+}
+#lb-rank-sheet .lb-crest-frame:not(.lb-crest-frame--foot) .lb-crest-star { top: -10px; font-size: 14px; }
 #lb-rank-sheet .lb-rank-fill {
   background: linear-gradient(90deg, rgba(245,184,66,0.055), rgba(245,184,66,0));
 }
