@@ -178,7 +178,7 @@ everything. Rolls are per hunter (each hunter rolls their own), independent, and
 | The Gatewarden's Helm (mythic helm, untradeable) | 1 in 30 | once | always fully upgraded (56 stat points) |
 | His shadow (mythic shadow, +3% power) | 1 in 5 | once | marches in its own slot, never takes an army slot |
 | An S relic: Crown of Eternal Night, Mantle of the Shadow Sovereign, Greaves of the Umbral Throne, Grips of the Third Night, Striders of the Waking March | 1 in 6 (each 1 in 30) | no | duplicates stack or sell as any relic |
-| His card background ("The Warden's Galaxy") | 1 in 75 | once | lb-bg-gatewarden.webp: a spiral galaxy with twinkling glints, a 3 s looping animated WebP drawn in code (videoforge awk-gate1-galaxy.py) |
+| His card background ("The Warden's Galaxy") | 1 in 75 | once | lb-bg-gatewarden.webp: a painted spiral galaxy (Seedream 4.5, videoforge awk-gate1-galaxy-paint.mjs, paint_1 of 3) with the painting's own stars twinkling, a 3 s looping animated WebP (awk-gate1-galaxy-twinkle.py) |
 | Title "The Blood-Red" | 50 kills | once | the kill count is the server's |
 
 With the standard bag (37.7% win, ~4,150 souls a kill in tolls and supplies, 1,500 back) the median hunter has the
