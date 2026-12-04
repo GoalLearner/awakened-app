@@ -36,7 +36,7 @@ function makeDb(opts: {
         return {
           all: async () => ({ results: topRows, success: true, meta: {} }),
           first: async () => {
-            if (sql.includes('COUNT(*) + 1')) return { rank };
+            if (sql.includes('+ 1 AS rank')) return { rank };
             if (sql.includes('weekly_step_records')) return myBest;
             return null;
           },
@@ -80,7 +80,7 @@ describe('GET /v1/leaderboard/hall-of-fame', () => {
       topRows: [
         { alias: 'Richie',     steps: 104821, week_start: '2026-05-17' },
         { alias: 'Alex',       steps:  98442, week_start: '2026-05-24' },
-        { alias: 'Richie',     steps:  92110, week_start: '2026-06-07' },
+        { alias: 'Ren',        steps:  92110, week_start: '2026-06-07' },
       ],
       myBest: { steps: 88420, week_start: '2026-05-17' },
       rank: 7,
@@ -101,8 +101,26 @@ describe('GET /v1/leaderboard/hall-of-fame', () => {
       card_ink: null,    // W1146 — the name's ink rides them too
       rankTier: null, prestige: 0, founderSeq: 0,   // W713 — tier ring + number, prestige/founder
     });
-    expect(body.records[2].alias).toBe('Richie');         // same user, second appearance
-    expect(body.records[2].week_start).toBe('2026-06-07'); // different week
+    expect(body.records[2].alias).toBe('Ren');
+    expect(body.records[2].week_start).toBe('2026-06-07');
+  });
+
+  // W1443 — one row per hunter (owner 2026-12-03: "yes, do the hall of fame change").
+  it('top query keeps only the best official week of each hunter (one row per hunter)', async () => {
+    const db = makeDb({ topRows: [], myBest: null });
+    await handleLeaderboardHallOfFame(makeReq(), makeEnv(db), session);
+    const calls = (db as unknown as { _calls(): CapturedCall[] })._calls();
+    const topQuery = calls.find(c => c.sql.includes('FROM merged m'))!;
+    expect(topQuery.sql).toMatch(/ROW_NUMBER\(\)\s+OVER\s*\(\s*PARTITION BY m\.user_id\s+ORDER BY m\.steps DESC,\s*m\.week_start ASC\s*\)/i);
+    expect(topQuery.sql).toMatch(/WHERE\s+b\.rn\s*=\s*1/i);
+  });
+
+  it('me_best rank counts hunters, not weeks', async () => {
+    const db = makeDb({ topRows: [], myBest: { steps: 3110, week_start: '2026-05-17' } });
+    await handleLeaderboardHallOfFame(makeReq(), makeEnv(db), session);
+    const calls = (db as unknown as { _calls(): CapturedCall[] })._calls();
+    const rankQuery = calls.find(c => c.sql.includes('+ 1 AS rank'))!;
+    expect(rankQuery.sql).toMatch(/COUNT\(DISTINCT merged\.user_id\)\s*\+\s*1 AS rank/i);
   });
 
   it('uses ORDER BY steps DESC, week_start ASC (older week wins ties)', async () => {
@@ -151,7 +169,7 @@ describe('GET /v1/leaderboard/hall-of-fame', () => {
     });
     await handleLeaderboardHallOfFame(makeReq(), makeEnv(db), session);
     const calls = (db as unknown as { _calls(): CapturedCall[] })._calls();
-    const rankQuery = calls.find(c => c.sql.includes('COUNT(*) + 1'));
+    const rankQuery = calls.find(c => c.sql.includes('+ 1 AS rank'));
     expect(rankQuery).toBeDefined();
     expect(rankQuery!.sql).toMatch(/merged AS/i);
     expect(rankQuery!.sql).toMatch(/UNION ALL/i);
@@ -255,7 +273,7 @@ describe('GET /v1/leaderboard/hall-of-fame', () => {
     });
     await handleLeaderboardHallOfFame(makeReq(), makeEnv(db), session);
     const calls = (db as unknown as { _calls(): CapturedCall[] })._calls();
-    const rankQuery = calls.find(c => c.sql.includes('COUNT(*) + 1'));
+    const rankQuery = calls.find(c => c.sql.includes('+ 1 AS rank'));
     expect(rankQuery).toBeDefined();
     expect(rankQuery!.sql).toMatch(/WHERE\s+steps\s*>\s*\?/i);
     expect(rankQuery!.binds).toEqual([88420]);

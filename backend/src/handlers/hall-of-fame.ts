@@ -7,8 +7,14 @@
  *
  * v3 Phase 1z.36 — Weekly Steps Hall of Fame (the all-time record
  * book for highest verified weekly step totals). Source table:
- * `weekly_step_records` (migration 0009). A single user can appear
- * multiple times in the response — once per qualifying week.
+ * `weekly_step_records` (migration 0009).
+ *
+ * W1443 — one row per hunter: each hunter's best official week only.
+ * Owner 2026-12-03, on one hunter holding #2 and #3: "Thoughts on
+ * maxxing out the hall of fame so that no one can just fill out the
+ * hall of fame?" → "yes, do the hall of fame change". A new personal
+ * record replaces the hunter's row (it moves up); it never adds one.
+ * me_best.rank counts hunters, not weeks.
  *
  * Simulated/test users (apple_sub LIKE 'sim_test_%') never appear:
  * the write path in leaderboard-submit excludes them, so the table
@@ -153,6 +159,10 @@ export async function handleLeaderboardHallOfFame(
   // Top-N global query. JOIN users so alias edits flow through.
   // Tie-breaker: older week wins (week_start ASC) -- first-to-the-
   // summit semantic.
+  //
+  // W1443 -- one row per hunter: `best` keeps each hunter's highest
+  // official week (rn = 1, same steps DESC / week_start ASC order),
+  // so nobody can fill the board with their own weeks.
   const topResult = await env.DB.prepare(
     `WITH merged AS (
        SELECT user_id, week_start, steps
@@ -168,15 +178,21 @@ export async function handleLeaderboardHallOfFame(
              SELECT 1 FROM weekly_step_records w
              WHERE w.user_id = ls.user_id AND w.week_start = ls.week_start
            )
+     ),
+     best AS (
+       SELECT m.user_id, m.week_start, m.steps,
+              ROW_NUMBER() OVER (PARTITION BY m.user_id ORDER BY m.steps DESC, m.week_start ASC) AS rn
+       FROM merged m
+       WHERE ${fameWeekOk('m.user_id', 'm.week_start')}
      )
-     SELECT u.alias AS alias, m.steps AS steps, m.week_start AS week_start,
+     SELECT u.alias AS alias, b.steps AS steps, b.week_start AS week_start,
             pps.avatar_id AS avatar_id, pps.card_bg AS card_bg, pps.card_ink AS card_ink,
             pps.rank_tier AS rank_tier, pps.prestige_level AS prestige, pps.founder_seq AS founder_seq
-     FROM merged m
-     JOIN users u ON u.id = m.user_id
-     LEFT JOIN public_profile_summary pps ON pps.user_id = m.user_id
-     WHERE ${fameWeekOk('m.user_id', 'm.week_start')}
-     ORDER BY m.steps DESC, m.week_start ASC
+     FROM best b
+     JOIN users u ON u.id = b.user_id
+     LEFT JOIN public_profile_summary pps ON pps.user_id = b.user_id
+     WHERE b.rn = 1
+     ORDER BY b.steps DESC, b.week_start ASC
      LIMIT ?`,
   )
     .bind(limit)
@@ -239,7 +255,10 @@ export async function handleLeaderboardHallOfFame(
     week_end: string;
   } | null = null;
   if (myBestRow) {
-    // Rank = count of records with strictly higher steps, plus 1.
+    // Rank = count of HUNTERS with an official week strictly higher
+    // than ours, plus 1 (W1443: one row per hunter, so a hunter with
+    // three bigger weeks counts once). None of our own weeks beat our
+    // best, so we never count ourselves.
     // Same convention as leaderboard-top.ts. Ties at our exact value
     // get our row's actual position (the older-week tiebreaker
     // determines which record at that value is "rank N" -- but for
@@ -266,7 +285,7 @@ export async function handleLeaderboardHallOfFame(
                WHERE w.user_id = ls.user_id AND w.week_start = ls.week_start
              )
        )
-       SELECT COUNT(*) + 1 AS rank
+       SELECT COUNT(DISTINCT merged.user_id) + 1 AS rank
        FROM merged
        WHERE steps > ? AND ${fameWeekOk('merged.user_id', 'merged.week_start')}`,
     )
