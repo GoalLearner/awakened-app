@@ -99,8 +99,9 @@ test('W1350 — Beyond the Summit: its own tile under the Hall, open, newest on 
   expect(await page.evaluate(() => { const hall = document.querySelector('#arena-body [data-ar="hall"]')!, t = document.querySelector('#arena-body .tw-band--beyond')!, s = document.querySelector('#arena-body .tw-band[data-b="9"]')!;
     return hall.getBoundingClientRect().bottom <= t.getBoundingClientRect().top && t.getBoundingClientRect().bottom <= s.getBoundingClientRect().top; })).toBe(true);
   await expect(page.locator(B + ' .tw-band[data-b="9"]')).not.toHaveClass(/open/);   // the Summit tile stays closed under it
-  await expect(tile.locator('.bm')).toContainText('1 OF 2');
-  await expect(tile.locator('.tw-floor .fn')).toHaveText(['102', '101']);
+  await expect(tile.locator('.bm')).toContainText('1 OF 3');   // W1428 — floor 103 joined the tile (locked until 102 falls)
+  await expect(tile.locator('.tw-floor .fn')).toHaveText(['103', '102', '101']);
+  await expect(tile.locator('.tw-floor.locked .fn')).toHaveText(['103']);
   await expect(tile.locator('[data-floor="102"] .tw-fnext')).toHaveText('FIGHT');
   await tile.locator('[data-floor="101"]').click();
   await expect(page.locator(B + ' .mx')).toContainText('No stakes');

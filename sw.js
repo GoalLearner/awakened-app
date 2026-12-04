@@ -1,6 +1,6 @@
 // ─────────────────────────────────────────────────────────────
 // INCREMENT THIS VERSION NUMBER WITH EVERY NETLIFY DEPLOYMENT
-const CACHE_VERSION = 'v7.027';
+const CACHE_VERSION = 'v7.033';
 // ─────────────────────────────────────────────────────────────
 
 const CACHE_NAME = 'awakened-cache-' + CACHE_VERSION;
@@ -252,6 +252,8 @@ const PRECACHE_ASSETS = [
   '/assets/audio/arena_menu.m4a',
   '/assets/audio/victory_sting.m4a',
   '/assets/audio/defeat_sting.m4a',
+  '/assets/audio/boss_victory_sting.m4a',   // W1430 — boss-floor stings (the Ascent's lazy themes are not precached, like first_awakened_*)
+  '/assets/audio/boss_defeat_sting.m4a',
   '/assets/audio/ascent_promote.mp3',
   '/assets/audio/ascent_apex.mp3',
   '/assets/audio/ascent_demote.mp3',
@@ -284,11 +286,17 @@ const PRECACHE_ASSETS = [
   '/assets/audio/sfx_status_stun.m4a',
   '/assets/audio/sfx_cauterize.m4a',
   '/assets/audio/sfx_mythic_reveal.m4a',
+  '/assets/audio/sfx_phase_shift.m4a',   // W1431
+  '/assets/audio/sfx_seal_break.m4a',
+  '/assets/audio/sfx_surge_full.m4a',
+  '/assets/audio/sfx_stamp.m4a',
   '/assets/audio/battle_loop.mp3',
   '/assets/audio/boss_loop.mp3',
   '/assets/audio/arena_menu.mp3',
   '/assets/audio/victory_sting.mp3',
   '/assets/audio/defeat_sting.mp3',
+  '/assets/audio/boss_victory_sting.mp3',
+  '/assets/audio/boss_defeat_sting.mp3',
   '/assets/audio/sfx_lunge.mp3',
   '/assets/audio/sfx_hit_normal.mp3',
   '/assets/audio/sfx_hit_crit.mp3',
@@ -313,6 +321,10 @@ const PRECACHE_ASSETS = [
   '/assets/audio/sfx_status_stun.mp3',
   '/assets/audio/sfx_cauterize.mp3',
   '/assets/audio/sfx_mythic_reveal.mp3',
+  '/assets/audio/sfx_phase_shift.mp3',
+  '/assets/audio/sfx_seal_break.mp3',
+  '/assets/audio/sfx_surge_full.mp3',
+  '/assets/audio/sfx_stamp.mp3',
   // W296 — mythic mega-rare hero art (the Eclipse Coronation reveal)
   '/assets/items/nightfall-blade-of-the-sovereign.webp',
   // W251 — NPC battle sprites (archetypes; boss portraits added as art lands)
@@ -334,6 +346,10 @@ const PRECACHE_ASSETS = [
   '/assets/arena/boss_101a.webp',   // W1344 — floor 101's two
   '/assets/arena/boss_101b.webp',
   '/assets/arena/boss_102.webp',   // W1348 — floor 102, the King Black Dragon
+  '/assets/arena/boss_103.webp',   // W1428 — floor 103, the Eternal Juggernaut
+  '/assets/arena/boss_103_2.webp',   // its Awakened, Berserker and Ultimate forms
+  '/assets/arena/boss_103_3.webp',
+  '/assets/arena/boss_103_4.webp',
   // PWA app-icons (rendered from app-icon-source.png by scripts/generate-app-icons.ps1)
   '/icon-192.png',
   '/icon-512.png',

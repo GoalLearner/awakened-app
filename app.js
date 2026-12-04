@@ -157,10 +157,10 @@
   // Single source of truth for the app's marketing version. Bump this
   // when shipping a new TestFlight / App Store build (and add the
   // matching WHATS_NEW entry below).
-  const APP_VERSION = '4.0.0';   // 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
+  const APP_VERSION = '4.0.1';   // 4.0.1 (W1432): floor 103, Eternal Form, the Ascent's music on by default. 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.0-w1427';   // 4.0
+  const APP_BUILD_TAG = '4.0.1-w1433';   // 4.0.1
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -14546,10 +14546,12 @@
   // reached only by its number, is never rated (no lives, no board, no tower post) and records its clear in
   // beyondCleared. Ascent-only: a PvP match never builds a duo (arenaStartBattle checks !m._pvp).
   const ASCENT_DUO_FLOOR = 101;
-  const ASCENT_DRAGON_FLOOR = 102, ASCENT_TOP = 102;   // W1348 — floor 102, the King Black Dragon; ASCENT_TOP = the tower's last floor
+  const ASCENT_DRAGON_FLOOR = 102;   // W1348 — floor 102, the King Black Dragon
+  const ASCENT_JUGG_FLOOR = 103, ASCENT_TOP = 103;   // W1428 — floor 103, the Eternal Juggernaut; ASCENT_TOP = the tower's last floor
   function _ascentClampFloor(floor) { const f = floor | 0; return (f > ASCENT_FLOORS && f <= ASCENT_TOP) ? f : Math.min(ASCENT_FLOORS, Math.max(1, f)); }
   // A floor past the summit: more than one foe at once (the duo engine, N slots). 101 = two claimants, 102 = three heads.
   function _ascentIsDuo(floor) { const f = floor | 0; return f === ASCENT_DUO_FLOOR || f === ASCENT_DRAGON_FLOOR; }
+  function _ascentIsBeyond(floor) { const f = floor | 0; return f > ASCENT_FLOORS && f <= ASCENT_TOP; }   // W1428 — any floor past the summit (101-103)
   // W1348 — floor 101 opens once the summit is cleared; every floor past it opens once the floor below is beaten.
   function _ascentBeyondOpen(floor, st) {
     const f = floor | 0;
@@ -14639,6 +14641,40 @@
   }
   function _ascentMulti(floor) { return (floor | 0) === ASCENT_DRAGON_FLOOR ? _ascentDragon() : _ascentDuo(); }
 
+  // ── W1428 — FLOOR 103, THE ETERNAL JUGGERNAUT (owner 2026-12-03, his spec "Evolution – The Eternal Juggernaut": a tank
+  // that evolves at 75 / 50 / 25% health into four forms, each a real change in how it fights, never skipped by a big
+  // blow; "it must be stronger than both floor 101 and 102"). The art is his pick of six: a golden god-giant in chains
+  // with three seal tablets on its chest, and each evolution breaks one seal. One foe on the 1v1 path; every hook keys
+  // off sess._jugg, which a PvP match never sets (arenaStartBattle checks !m._pvp):
+  //  • its health stops at the next threshold, the rest of that blow is lost, and it evolves there (a DoT tick too);
+  //  • each form brings its own stats (× its base), its own moves and its own rule, and sheds what was on it;
+  //  • Dormant acts only every other turn (the badge says STILL); Awakened unlocks Earthbreaker (a HEAVY);
+  //    Berserker drops its guard, unlocks Chain Storm and swings a Chain Flail after every move; Ultimate Evolution
+  //    hits hardest and opens with Worldbreaker, the biggest blow in the tower, whenever it is off cooldown;
+  //  • it cannot be beaten on time: at the turn cap it has outlasted you (a loss).
+  // Each form's attack, defense and edge are its own shares of a third of floor 100's power (× JUGG_POWER): a defense
+  // far above any hunter's attack makes the long fight (its health is that defense, and a blow's share of it shrinks
+  // with the gap), and the attack and edge climb form by form. The health bar is set by the Dormant form and kept.
+  let JUGG_POWER = 1.12;  // let: the sim tunes it (TUNING below)
+  let JUGG_DOT = 0.35;    // its gold skin barely burns: a burn or a bleed on it ticks at this share (else a % DoT ignores its health)
+  const JUGG_STEPS = [0.75, 0.5, 0.25];   // the health share where each form ends
+  let JUGG_FORMS = [
+    { key: 'dormant',  name: 'Dormant Form',       atk: 0.55, def: 6.8, edge: 0.50, kit: ['shacklebash', 'harden'], still: true },
+    { key: 'awakened', name: 'Awakened Form', art: 'assets/arena/boss_103_2.webp',      atk: 0.80, def: 7.2, edge: 0.90, kit: ['shacklebash', 'chainlash', 'harden', 'earthbreaker'], line: 'The first seal breaks.' },
+    { key: 'berserk',  name: 'Berserker Form', art: 'assets/arena/boss_103_3.webp',     atk: 0.90, def: 6.2, edge: 1.75, kit: ['shacklebash', 'chainlash', 'earthbreaker', 'chainstorm'], flail: true, line: 'The second seal breaks.' },
+    { key: 'ultimate', name: 'Ultimate Evolution', tag: 'Ultimate Form', art: 'assets/arena/boss_103_4.webp', atk: 1.15, def: 7.0, edge: 1.75, kit: ['shacklebash', 'chainlash', 'chainstorm', 'worldbreaker'], flail: true, ult: 'worldbreaker', line: 'The last seal breaks.' },
+  ];
+  // The Juggernaut in a form (1-4). Name, floor and art never change.
+  function _ascentJugg(stage) {
+    const st = Math.min(4, Math.max(1, stage | 0)), F = JUGG_FORMS[st - 1];
+    const a = ASCENT_ARCHETYPES.juggernaut, per = _ascentFloorPower(ASCENT_FLOORS) * JUGG_POWER / 3;
+    const b = ASCENT_BOSSES[ASCENT_JUGG_FLOOR];
+    const attack = per * F.atk, defense = per * F.def, edge = per * F.edge;
+    return { name: b.name, taunt: b.taunt, rankLabel: 'S', archetype: a.label, archKey: 'juggernaut',
+      attack, defense, edge, power: attack + defense + edge, floor: ASCENT_JUGG_FLOOR, isBoss: true, isBot: true,
+      isJugg: true, formStage: st, form: F.name, formTag: F.tag || F.name, formKey: F.key, art: F.art || '' };   // formTag: the plate's short name   // art: a form's own portrait once drawn (else boss_103)
+  }
+
   // 10 bands of 10 floors, rank-tiered + themed.
   const ASCENT_BANDS = [
     { from: 1,  to: 10,  name: 'The Threshold',     tier: 'E' },
@@ -14689,6 +14725,7 @@
     100: { name: 'The First Awakened',  arch: 'balanced',    taunt: 'I was the first to climb. No one has reached me since.' },
     101: { name: 'The Two Claimants',   arch: 'balanced',    taunt: 'One throne. Two of us. Kneel to both, or fall to both.' },   // W1344 — the pair (ASCENT_DUO); no rhythm pattern
     102: { name: 'King Black Dragon',   arch: 'balanced',    taunt: 'Three heads. One fire. It has never gone out.' },   // W1348 — the three heads (ASCENT_DRAGON); no rhythm pattern
+    103: { name: 'The Eternal Juggernaut', arch: 'juggernaut', taunt: 'Three seals hold me. Break them, and see what you have freed.' },   // W1428 — four forms (JUGG_FORMS); no rhythm pattern
   };
 
   // Procedural name pool for the 90 regular floors (stable per floor via
@@ -14730,7 +14767,10 @@
      blurb: 'Beat the Two Claimants on floor 101.' }])
    // W1348 — owner 2026-11-28: "The title earned is dragon slayer" (floor 102).
    .concat([{ id: 'beyond_dragon_slayer', name: 'Dragon Slayer', kind: 'beyond', floor: 102, tier: 'beyond',
-     blurb: 'Beat the King Black Dragon on floor 102.' }]);
+     blurb: 'Beat the King Black Dragon on floor 102.' }])
+   // W1429 — owner 2026-12-03: floor 103's title, "The Forbidden One" (his pick).
+   .concat([{ id: 'beyond_forbidden_one', name: 'The Forbidden One', kind: 'beyond', floor: 103, tier: 'beyond',
+     blurb: 'Beat the Eternal Juggernaut on floor 103.' }]);
   // Legacy id remap (W257-era equipped titles on devices). Ids whose meaning
   // survives map to their successor; retired boss-only ids simply stop
   // resolving (getEquippedArenaTitle returns null for unknown ids — no crash,
@@ -15016,8 +15056,9 @@
   // the ABSOLUTE floor curve (not scaled to the player) and is split
   // across roles by the archetype weights (sum 3 → total preserved).
   function _ascentOpponent(floor) {
-    const f = _ascentClampFloor(floor);   // W1344 — 101 by its number, else 1-100 · W1348 — and 102
+    const f = _ascentClampFloor(floor);   // W1344 — 101 by its number, else 1-100 · W1348 — and 102 · W1428 — and 103
     if (_ascentIsDuo(f)) return _ascentMulti(f);
+    if (f === ASCENT_JUGG_FLOOR) return _ascentJugg(1);   // W1428 — the Juggernaut, Dormant
     const band  = _ascentBandFor(f);
     const power = _ascentFloorPower(f);
     let name, archKey;
@@ -15485,7 +15526,24 @@
     ashgust:    { name: 'Ash Gust',    gl: 'magic',  power: 0.7,  acc: 0.99, prio: 1, cd: 1, desc: 'Always strikes first.' },
     cinder:     { name: 'Cinder Spit', gl: 'magic',  power: 1.0,  acc: 0.95, cd: 0, desc: 'A gob of burning ash.' },
     shroud:     { name: 'Shroud',      gl: 'magic',  power: 0,    acc: 1,    cd: 2, fx: { t: 'dodge', kind: 'evade', mag: 0.4, dur: 2 }, desc: 'Hides in its own smoke (40% dodge, 2t).' },
+    // ── W1428 — the Eternal Juggernaut's moves (floor 103 only; no weapon carries them). shacklebash≡slash,
+    // harden≡guard (its own kind), chainlash≡sunder+, earthbreaker≡cleave+, chainstorm≡thousand cuts on cooldown 3,
+    // worldbreaker = the tower's biggest blow (HEAVY: a guard, a dodge or a Surge parry answers it, as any heavy).
+    shacklebash:  { name: 'Shackle Bash',  gl: 'sword',  power: 1.0,  acc: 0.95, cd: 0, desc: 'An iron-bound fist.' },
+    harden:       { name: 'Harden',        gl: 'shield', power: 0,    acc: 1,    cd: 2, fx: { t: 'defUp', kind: 'harden', mag: -0.40, dur: 2 }, desc: 'Its gold skin hardens: it takes 40% less (2t).' },
+    chainlash:    { name: 'Chain Lash',    gl: 'sword',  power: 0.95, acc: 0.92, cd: 2, fx: { t: 'defDown', kind: 'chain', mag: 0.25, dur: 3 }, desc: 'The chain tears your armor −25% (3t).' },
+    earthbreaker: { name: 'Earthbreaker',  gl: 'sword',  power: 1.75, acc: 0.85, cd: 3, desc: 'Both fists, the whole weight of it.' },
+    chainstorm:   { name: 'Chain Storm',   gl: 'sword',  power: 0.5,  acc: 0.92, hits: 4, cd: 3, desc: 'The broken chains, swung in a storm.' },
+    worldbreaker: { name: 'Worldbreaker',  gl: 'sword',  power: 2.6,  acc: 0.92, cd: 4, desc: 'Everything it is, in one blow.' },
   };
+  // W1428 — the Juggernaut's two moves outside its kit: the Dormant form's still turn and the Chain Flail that follows
+  // every move of its last two forms.
+  function _arJuggAllMoves() { const ids = []; JUGG_FORMS.forEach((F) => F.kit.forEach((id) => { if (ids.indexOf(id) === -1) ids.push(id); })); return ids.map((id) => Object.assign({ id }, ARENA_MOVE_LIB[id])); }
+  function _arJuggStill() { return { id: 'still', name: 'Still', gl: 'shield', power: 0, acc: 1, cd: 0, still: true, desc: 'It does not stir.' }; }
+  function _arJuggFlail() { return { id: 'chainflail', name: 'Chain Flail', gl: 'sword', power: 0.55, pct: JUGG_FLAIL_PCT, acc: 0.95, cd: 0, desc: 'A broken chain, swung after every blow.' }; }
+  // The flail takes this share of your health, whatever your armor (a guard, a brace or a dodge still answer it): the one
+  // blow your stats do not soften, so a hunter's army is not the whole story (the dragonfire's role on floor 102).
+  let JUGG_FLAIL_PCT = 0.04;
   // Weapon id → 4 move ids (the weapon names your kit). Unknown weapon → unarmed.
   const WEAPON_MOVES = {
     unarmed:               ['jab', 'hook', 'guard', 'focus'],
@@ -15706,7 +15764,7 @@
     const eff        = _arenaEffectiveness(playerArch, foeArch);
     const pMax = _arenaMaxHP(m.player), bMax = _arenaMaxHP(m.bot);
     const s = (seed != null) ? (seed >>> 0) : (((Date.now() >>> 0) ^ (_arSeedCtr = (_arSeedCtr + 0x9E3779B9) | 0)) >>> 0);
-    return {
+    const sess = {
       m, eff, playerArch, foeArch, weaponName: _arenaWeaponName(),
       pEff: eff.mult, bEff: _arenaEffectiveness(foeArch, playerArch).mult,        // symmetric type-eff
       pCrit: _arenaSideOdds(m.player).crit, bCrit: _arenaSideOdds(m.bot).crit,
@@ -15721,6 +15779,39 @@
       _pattern: (!m._pvp && m.bot && m.bot.isBoss && ASCENT_BOSS_PATTERNS[m.bot.floor]) ? { idx: 0, step: -1 } : null,   // W1139 — a rhythm boss
       _ultId: m.ultId || 'signature', _ultShadows: (m.player && m.player.shadows) | 0,   // W1168 — filled by the caller, never read here
     };
+    if (m.bot && m.bot.isJugg && !m._pvp) {   // W1428 — the Juggernaut starts Dormant (its health bar is set by this form)
+      sess._jugg = { stage: m.bot.formStage | 0 || 1 };
+      sess.bMoves = JUGG_FORMS[sess._jugg.stage - 1].kit.map((id) => Object.assign({ id }, ARENA_MOVE_LIB[id]));
+    }
+    return sess;
+  }
+  // ── W1428 — the Juggernaut's turn hooks ──
+  // The health its current form cannot be pushed below (the next form's threshold; 0 in its last form).
+  function _arJuggFloor(sess) { const J = sess && sess._jugg; return (J && J.stage < 4) ? sess.bMax * JUGG_STEPS[J.stage - 1] : 0; }
+  // Its next move: the Dormant form is still every other turn; the last form opens with Worldbreaker when it can.
+  function _arJuggPick(sess) {
+    const J = sess._jugg, F = JUGG_FORMS[J.stage - 1];
+    if (F.still) { J.stillNext = !J.stillNext; if (!J.stillNext) return _arJuggStill(); }   // act, rest, act, rest…
+    if (F.ult) { const u = (sess.bMoves || []).find((mv) => mv.id === F.ult && !(sess.bcd[mv.id] > 0)); if (u) return u; }
+    return null;
+  }
+  // At (or under) its threshold: the next form. Everything it carried is shed (afflictions, stance, cooldowns); its
+  // health, and yours, carry on. Returns true when it evolved.
+  function _arJuggCheck(sess, events) {
+    const J = sess && sess._jugg;
+    if (!J || J.stage >= 4 || sess.bHP > _arJuggFloor(sess) + 1e-9) return false;
+    J.stage += 1;
+    const F = JUGG_FORMS[J.stage - 1], bot = Object.assign({}, sess.m.bot, _ascentJugg(J.stage));
+    sess.m.bot = bot;
+    sess.bCrit = _arenaSideOdds(bot).crit;
+    sess.bAccB = _arAccBonusOf(bot);
+    sess.bMoves = F.kit.map((id) => Object.assign({ id }, ARENA_MOVE_LIB[id]));
+    sess.bcd = {};
+    sess.bS = _arBlankStatus();
+    J.stillNext = false;
+    if (events) events.push({ side: 'b', t: 'evolve', stage: J.stage, form: F.name, formKey: F.key, line: F.line, name: bot.name, bHP: sess.bHP, bMax: sess.bMax, art: F.art || '', tag: F.tag || F.name,
+      text: F.line + ' ' + esc(bot.name) + ' evolves: ' + F.name + '.' });
+    return true;
   }
   // W235 AI v2 — strict-priority tree with UTILITY branches (§7.1 of the doc).
   // The W233 tree only reached 0-power moves in the <35% panic branch, so
@@ -16076,7 +16167,13 @@
       typeEff: sess.bEff, rng: sess.rng,
     });
   }
-  function _arEdge(sess, side) { return side === 'p' ? (sess.m.player.edge || 0) : (sess.m.bot.edge || 0); }
+  // The chance the one defending against `side`'s move slips it: its evasion, the ranger's (W529), Eternal Form's (W1429).
+  function _arDodgeOf(sess, side, move) {
+    const defS = side === 'p' ? sess.bS : sess.pS;
+    return Math.min(_DODGE_CAP, _arStatDodge(defS) + _arRangerEvade(side === 'p' ? sess.m.bot : sess.m.player, side === 'p' ? sess.bHP / Math.max(1, sess.bMax) : sess.pHP / Math.max(1, sess.pMax), move.power || 0)
+      + ((side === 'b' && sess._eternal) ? ETERNAL.dodge : 0));
+  }
+  function _arEdge(sess, side) { return side === 'p' ? (sess.m.player.edge || 0) * (sess._eternal ? ETERNAL.speed : 1) : (sess.m.bot.edge || 0); }   // W1429 — Eternal Form is faster
   // Execute one combatant's move (locked v2 pipeline). Pushes readable events.
   function _arExecMove(sess, side, move, events) {
     const atkS = side === 'p' ? sess.pS : sess.bS, defS = side === 'p' ? sess.bS : sess.pS;
@@ -16093,6 +16190,7 @@
       if (ctr.kind !== 'ward' && ctr.word === 'HEAVY') _arExecMove(sess, 'p', _arRiposteMove(sess), events);
       return;
     }
+    if (move.still) { events.push({ side, t: 'still', text: atkName + ' does not stir.' }); return; }   // W1428 — the Dormant Juggernaut rests
     const noStance = !!(ctr && side === 'p' && (ctr.kind === 'parry' || ctr.kind === 'sidestep' || ctr.kind === 'ward'));
     const power = move.power || 0;
     const pierce = !!move.pierce;   // W1168 — Storm of Blades: no brace / ward, no guard block, no dodge
@@ -16101,12 +16199,12 @@
       const atkBase  = (side === 'p' ? sess.m.player.attack : sess.m.bot.attack) || 0;
       const attuned  = side === 'p' ? sess.pAttuned : 1;
       const typeEff  = side === 'p' ? sess.pEff : sess.bEff;
-      const baseAtk  = atkBase * _arStatAtkMult(atkS) * attuned;
+      const baseAtk  = atkBase * _arStatAtkMult(atkS) * attuned * ((side === 'p' && sess._eternal) ? 1 + ETERNAL.atk : 1);   // W1429
       const critCh   = side === 'p' ? sess.pCrit : sess.bCrit;
       const defBase  = (side === 'p' ? sess.m.bot.defense : sess.m.player.defense) || 0;
       const shred    = _arStatArmorShred(defS);
       const takenM   = pierce ? Math.max(1, _arStatTakenMult(defS)) : _arStatTakenMult(defS);
-      const dodge    = pierce ? 0 : Math.min(_DODGE_CAP, _arStatDodge(defS) + _arRangerEvade(side === 'p' ? sess.m.bot : sess.m.player, side === 'p' ? sess.bHP / Math.max(1, sess.bMax) : sess.pHP / Math.max(1, sess.pMax), move.power || 0));   // W529 — ranger passive evasion
+      const dodge    = pierce ? 0 : _arDodgeOf(sess, side, move);   // W529 — ranger passive evasion · W1429 — Eternal Form slips more blows
       const accBonus = side === 'p' ? sess.pAccB : sess.bAccB;   // W233 — normalized edgeShare, scale-invariant
       const maxHPd   = side === 'p' ? sess.bMax : sess.pMax;
       const remBefore = side === 'p' ? sess.bHP : sess.pHP;
@@ -16125,7 +16223,8 @@
         if (dodge > 0 && sess.rng() < dodge) { dodged++; continue; }
         const crit = sess.rng() < critCh;
         const defEff = defBase * shred * (crit ? (1 - _CRIT_PIERCE) : 1);
-        let hit = maxHPd * _DMG_SHARE * power * exeM * typeEff * _arGapDmg(baseAtk, defEff);   // W1067
+        let hit = move.pct ? maxHPd * move.pct * _arStatAtkMult(atkS)   // W1428 — a share of the target's health, whatever the stats (the Chain Flail)
+          : maxHPd * _DMG_SHARE * power * exeM * typeEff * _arGapDmg(baseAtk, defEff);   // W1067
         if (crit) { hit *= _CRIT_MULT; anyCrit = true; }   // crit skips takenMult (ignores Brace/DEF-up)
         else { hit *= takenM; }
         hit *= 1 + (sess.rng() * 2 - 1) * _DMG_VAR;
@@ -16140,12 +16239,14 @@
                                     : _arPow(sess.m.bot) >= _OUTCLASS * _arPow(sess.m.player);
       if (anyLanded && !outclass) total = Math.min(total, (anyCrit ? _MAX_HIT_FRAC_CRIT : _MAX_HIT_FRAC) * maxHPd);
       if (anyLanded) {
-        const effective = Math.min(total, remBefore);          // overkill past 0 not credited to the tally
+        const stop = (side === 'p' && sess._jugg) ? _arJuggFloor(sess) : 0;   // W1428 — the Juggernaut's health stops at its next form
+        const effective = Math.min(total, Math.max(0, remBefore - stop));   // overkill past 0 not credited to the tally
         const shown = Math.max(1, Math.round(effective));      // W1067 — a one-hit kill reads as the HP it took, not 60,503
-        if (side === 'p') sess.bHP = Math.max(0, sess.bHP - total);
+        if (side === 'p') sess.bHP = Math.max(stop, sess.bHP - total);
         else { sess.pHP = Math.max(0, sess.pHP - total); sess.untouched = false; }
         sess.dmgDealt[side] += effective;
         events.push({ side, t: 'hit', gl: move.gl, crit: anyCrit, exe: exeM > 1, ult: !!move.ult, ultId: move.ult ? move.ultId : undefined, riposte: !!move.riposte, dmg: shown, text: atkName + ' — ' + move.name + (hits > 1 ? ' ×' + hits : '') + ' for ' + shown + (anyCrit ? ' (CRIT!)' : '') + '.' });   // W1135 — ult: the Surge ultimate (Ascent-only; the server core never sets it)
+        if (stop > 0) _arJuggCheck(sess, events);   // W1428 — the blow that reaches its threshold breaks a seal
       } else if (dodged && !missed) {
         events.push({ side, t: 'dodge', ultId: move.ult ? move.ultId : undefined, text: defName + ' dodges ' + move.name + '!' });
       } else {
@@ -16233,6 +16334,14 @@
         _arPushMod(selfS, 'dotImmune', 'cauterize', 1, 2);     // 2t DoT immunity (matches Refuse)
         events.push({ side, t: 'fx', text: atkName + ' raises a bulwark — warded, focused, afflictions cauterized.' }); break;
       }
+      case 'eternal': {   // W1429 — Eternal Form: every wound closes, and the form holds to the end of the fight
+        if (side !== 'p' || sess._eternal) break;
+        const amt = Math.max(0, Math.round(sess.pMax - sess.pHP));
+        sess.pHP = sess.pMax; sess._eternal = true;
+        sess.pCrit = Math.min(ETERNAL.critCap, Math.max(sess.pCrit, sess.pCrit * ETERNAL.crit));
+        events.push({ side, t: 'eternal', ultId: 'eternal', healed: amt, pHP: sess.pHP, text: 'You take your Eternal Form. Every wound closes.' });
+        break;
+      }
       case 'heal': {
         const max = side === 'p' ? sess.pMax : sess.bMax;
         const amt = Math.round(max * fx.mag);
@@ -16250,22 +16359,27 @@
       // credited their scaled share, so the timeout tally matches HP lost).
       const dots = S.mods.filter((x) => x.k === 'dot');
       if (dots.length) {
-        const raw = dots.map((d) => Math.max(1, Math.round(max * d.mag)));
+        const raw = dots.map((d) => Math.max(1, Math.round(max * d.mag * ((side === 'b' && sess._jugg) ? JUGG_DOT : 1))));   // W1428 — the Juggernaut barely burns
         const rawSum = raw.reduce((a, b) => a + b, 0);
         const capAmt = Math.round(max * _DOT_INTAKE_CAP);
         const scale = rawSum > capAmt ? capAmt / rawSum : 1;
         dots.forEach((d, i) => {
-          const dmg = Math.max(1, Math.round(raw[i] * scale));
+          const stop = (side === 'b' && sess._jugg) ? _arJuggFloor(sess) : 0;   // W1428 — a tick stops at the Juggernaut's next form too
           const before = side === 'p' ? sess.pHP : sess.bHP;
-          if (side === 'p') { sess.pHP = Math.max(0, sess.pHP - dmg); sess.untouched = false; } else sess.bHP = Math.max(0, sess.bHP - dmg);
+          const tick = Math.max(1, Math.round(raw[i] * scale));
+          const dmg = stop > 0 ? Math.min(tick, Math.max(0, before - stop)) : tick;
+          if (stop > 0 && dmg <= 0) return;   // W1428 — already at its threshold: nothing more this turn
+          if (side === 'p') { sess.pHP = Math.max(0, sess.pHP - dmg); sess.untouched = false; } else sess.bHP = Math.max(stop, sess.bHP - dmg);
           if (d.src) sess.dmgDealt[d.src] += Math.min(dmg, before);               // credit the applier (effective)
-          events.push({ side: side === 'p' ? 'b' : 'p', t: 'dot', dmg, text: (side === 'p' ? 'You take' : esc(sess.m.bot.name) + ' takes') + ' ' + dmg + ' from ' + d.kind + '.' });
+          const shown = Math.max(1, Math.round(dmg));
+          events.push({ side: side === 'p' ? 'b' : 'p', t: 'dot', dmg: shown, text: (side === 'p' ? 'You take' : esc(sess.m.bot.name) + ' takes') + ' ' + shown + ' from ' + d.kind + '.' });
         });
       }
       S.mods.forEach((x) => { x.dur -= 1; });
       S.mods = S.mods.filter((x) => x.dur > 0);
       // (stun no longer decrements here — W233 flinch model decrements on the skipped action)
     });
+    if (sess._jugg) _arJuggCheck(sess, events);   // W1428 — a burn or a bleed can break a seal too
     // W1139 — a rhythm boss (floors 10-90) breaks at half: its phase-2 cycle starts from the top next turn.
     if (sess._pattern && !sess._bossPhase2 && sess.bHP > 0 && sess.bHP / Math.max(1, sess.bMax) <= 0.5) { sess._bossPhase2 = true; sess._pattern.idx = 0; }
     if (only !== 'b') Object.keys(sess.cd).forEach((k) => { if (sess.cd[k] > 0) sess.cd[k] -= 1; });
@@ -16334,9 +16448,21 @@
                 fxs: [{ t: 'defUp', kind: 'dawn', mag: -0.3, dur: 2 }, { t: 'atkUp', kind: 'dawn', mag: 0.25, dur: 2 }],
                 use: null, patience: 0, unlock: { k: 'summit' },
                 eff: 'Strikes, then a dawn ward for 2 turns: 30% less damage taken, 25% harder hits.', how: 'Open a long fight with it.' },
+    // W1429 — owner 2026-12-03, the reward for beating floor 103: "a new ultimate that not only fully heals you but gives you
+    // a 25% speed/10% attack buff leading to more crits and dodges ... more unique and dramatic". Earned, never dropped
+    // (earn = the floor), and never in a duel. No blow: the turn is the change, and nothing moves before it (prio 3). The
+    // form holds to the end of the fight (ETERNAL); once a fight, then the ultimate is the weapon's Signature again.
+    eternal: { name: 'Eternal Form', kind: 'REBIRTH', tint: '#f5d98a', gl: 'magic', power: 0, acc: 1, cd: 0, prio: 3, eternal: true, earn: ASCENT_JUGG_FLOOR,
+                fxs: [{ t: 'eternal' }],
+                use: (s) => s.pHP / Math.max(1, s.pMax) <= 0.35, patience: 8,
+                eff: 'Restores all your health. For the rest of the fight you are 25% faster and 10% stronger, with more crits and more dodges.',
+                how: 'Once a fight. Hold it until you are nearly beaten.' },
   };
+  // W1429 — Eternal Form, for the rest of the fight: speed (turn order) x1.25, attack +10%, crit chance x1.25 (to a ceiling),
+  // and +10% to dodge every blow. Flags on the session, not mods, so nothing a foe strips or a read spends can end it.
+  const ETERNAL = { speed: 1.25, atk: 0.10, crit: 1.25, critCap: 0.40, dodge: 0.10 };
   const _ULT_SIGNATURE = { melee: 'verdict', magic: 'starfall', ranged: 'rain' };
-  const ULT_ORDER = ['signature', 'feast', 'quicksilver', 'hellfire', 'storm', 'worldbreaker', 'reaper', 'arise', 'dawnbreaker'];
+  const ULT_ORDER = ['signature', 'feast', 'quicksilver', 'hellfire', 'storm', 'worldbreaker', 'reaper', 'arise', 'dawnbreaker', 'eternal'];   // W1429 — eternal
   function _arUltStyle(sess) {
     const gl = (sess && sess.pMoves && sess.pMoves[0] && sess.pMoves[0].gl) || 'sword';
     return gl === 'magic' ? 'magic' : gl === 'ranged' ? 'ranged' : 'melee';
@@ -16344,7 +16470,7 @@
   // The ult the session fires: its chosen earned one, else the weapon's Signature.
   function _arUltId(sess) {
     const id = sess && sess._ultId, u = id && ASCENT_ULTIMATES[id];
-    return (u && !u.style) ? id : _ULT_SIGNATURE[_arUltStyle(sess)];
+    return (u && !u.style && !(u.eternal && sess._eternal)) ? id : _ULT_SIGNATURE[_arUltStyle(sess)];   // W1429 — Eternal Form once a fight, then the Signature
   }
   function _arUltimateFor(sess) {
     const uid = _arUltId(sess), u = ASCENT_ULTIMATES[uid];
@@ -16374,8 +16500,18 @@
     if (id === 'signature') return true;
     const u = ASCENT_ULTIMATES[id]; if (!u) return false;
     if (u.style) return true;
+    if (u.earn) return _ultEarned(id);   // W1429 — earned on the tower, not dropped
     return ultOwnedList().indexOf(id) !== -1;   // W1183 — found as a drop (or carried over from the old milestones), never derived
   }
+  // W1429 — an ultimate earned, not dropped: Eternal Form is floor 103 beaten, read from the tower's own record (so it is
+  // retroactive, and follows the climb's cloud copy).
+  function _ultEarned(id, st) {
+    const u = ASCENT_ULTIMATES[id]; if (!u || !u.earn) return false;
+    try { st = st || getAscentState(); } catch (_) { return false; }
+    return ((st && st.beyondCleared) | 0) >= u.earn;
+  }
+  // W1429 — a duel fights on the server's engine, which has no Eternal Form: there it is the Signature.
+  function _ultDuelId(id) { return (ASCENT_ULTIMATES[id] || {}).earn ? 'signature' : id; }
   function getEquippedUltimate(ctx) {
     let id = ''; try { id = localStorage.getItem(ULT_CHOICE_KEY) || ''; } catch (_) {}
     if (!id || id === 'signature' || !ASCENT_ULTIMATES[id] || ASCENT_ULTIMATES[id].style) return 'signature';
@@ -16392,9 +16528,10 @@
   const ULT_SEEN_KEY = 'hb_ult_seen';
   function ultCondText(id) {   // W1183 — every one but the Signature is a drop now
     if (id === 'signature' || (ASCENT_ULTIMATES[id] || {}).style) return 'Yours from the start';
+    if ((ASCENT_ULTIMATES[id] || {}).earn) return 'Beat the Eternal Juggernaut on floor ' + ASCENT_ULTIMATES[id].earn;   // W1429
     return 'Drops from any boss you beat: 1 kill in ' + ULT_DROP_ONE_IN;
   }
-  function ultCondShort(id) { return (id === 'signature' || (ASCENT_ULTIMATES[id] || {}).style) ? '' : 'DROP ONLY'; }
+  function ultCondShort(id) { const u = ASCENT_ULTIMATES[id] || {}; return (id === 'signature' || u.style) ? '' : u.earn ? 'FLOOR ' + u.earn : 'DROP ONLY'; }
   // the Signature this hunter's weapon gives right now (its name changes with the weapon's style)
   function ultSignatureId() { try { return _ULT_SIGNATURE[_arUltStyle({ pMoves: _arenaPlayerKit() })] || 'verdict'; } catch (_) { return 'verdict'; } }
   function ultSeenList() { try { const a = JSON.parse(localStorage.getItem(ULT_SEEN_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (_) { return []; } }
@@ -16412,7 +16549,8 @@
   // Wardrobe tab keeps what the milestones gave (_ultSeed, once). The Signature stays free.
   const ULT_OWNED_KEY = 'hb_ult_owned', ULT_PITY_KEY = 'hb_ult_pity', ULT_DROP_PENDING_KEY = 'hb_ult_drop_pending', ULT_SEEDED_KEY = 'hb_ult_seeded_v1';
   const ULT_DROP_ONE_IN = 40, ULT_PITY_AT = 60;
-  const ULT_DROPS = ULT_ORDER.filter(function (id) { return id !== 'signature'; });
+  const ULT_DROPS = ULT_ORDER.filter(function (id) { return id !== 'signature' && !(ASCENT_ULTIMATES[id] || {}).earn; });   // W1429 — an earned one never drops
+  const ULT_EARNED = ULT_ORDER.filter(function (id) { return !!(ASCENT_ULTIMATES[id] || {}).earn; });
   function _ultOldRule(id, c) {
     const k = (ASCENT_ULTIMATES[id] || {}).unlock || {};
     if (k.k === 'krank') return !!c.ranks[k.r];
@@ -16537,7 +16675,15 @@
     const sig = ultSignatureId(), su = ASCENT_ULTIMATES[sig] || {};
     const sigCell = '<div class="pokedex-cell"><button class="ua-card' + (eq === 'signature' ? ' ua-card--worn' : '') + '" type="button" data-ua="signature" style="--ut:' + (su.tint || '#f5b842') + '" aria-label="' + esc(su.name || 'Signature') + '">' +
       '<div class="ua-em">' + ultEmblem('signature', 76) + '</div><div class="ua-nm">' + esc(su.name || 'Signature') + '</div><div class="ua-kd">' + (eq === 'signature' ? 'Equipped' : 'Signature') + '</div></button></div>';
-    const n = owned.length + 1, all = ULT_DROPS.length + 1, pct = Math.round(n / all * 100);
+    // W1429 — an earned one (Eternal Form): found, it sits with the found ones; sealed, it closes the grid with its name and floor.
+    const earnedIn = ULT_EARNED.filter(function (id) { return ultUnlocked(id); });
+    const earnCell = function (id) {
+      const u = ASCENT_ULTIMATES[id], has = earnedIn.indexOf(id) !== -1;
+      return '<div class="pokedex-cell"><button class="ua-card' + (has ? '' : ' ua-card--sealed') + (eq === id ? ' ua-card--worn' : '') + '" type="button" data-ua="' + id + '" style="--ut:' + (u.tint || '#f5b842') + '" aria-label="' + esc(u.name) + (has ? '' : ', ' + esc(ultCondText(id))) + '">' +
+        '<div class="ua-em">' + ultEmblem(id, 76, !has) + '</div><div class="ua-nm">' + esc(u.name) + '</div><div class="ua-kd">' + (eq === id ? 'Equipped' : has ? esc(u.kind) : 'Floor ' + u.earn) + '</div></button></div>';
+    };
+    const earnFound = earnedIn.map(earnCell).join(''), earnSealed = ULT_EARNED.filter(function (id) { return earnedIn.indexOf(id) === -1; }).map(earnCell).join('');
+    const n = owned.length + earnedIn.length + 1, all = ULT_DROPS.length + ULT_EARNED.length + 1, pct = Math.round(n / all * 100);
     return '<div class="pokedex-section pokedex-section--ultimates' + (isC ? ' pokedex-section--collapsed' : '') + '" data-section-key="ultimates" style="--ac:#f472b6;--acg:rgba(244,114,182,.5)">' +
       '<button class="pokedex-section-header archive-rarity-header archive-rarity-header--mythic" type="button" data-section-toggle="ultimates" aria-expanded="' + (isC ? 'false' : 'true') + '">' +
         '<span class="pdx-sec-accent" aria-hidden="true"></span>' +
@@ -16546,7 +16692,7 @@
         '<span class="pdx-sec-right"><span class="pokedex-section-count"><b>' + n + '</b> / ' + all + '</span><span class="pdx-sec-minibar"><i style="width:' + pct + '%"></i></span></span>' +
         '<span class="pokedex-section-chevron" aria-hidden="true"><svg viewBox="0 0 9 14" width="9" height="14" fill="none"><path d="M1.5 1.5l6 5.5-6 5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>' +
       '</button>' +
-      '<div class="pokedex-section-body"><div class="pokedex-grid">' + sigCell + cells + '</div></div></div>';
+      '<div class="pokedex-section-body"><div class="pokedex-grid">' + sigCell + earnFound + cells + earnSealed + '</div></div></div>';
   }
   /** A card on Items opens that ultimate's sheet right there (W1185 — no longer the Wardrobe). */
   function _ultOpenFromItems(id) { openUltSheet(id); }
@@ -16562,8 +16708,9 @@
   let _usState = null;   // { order, i, el } while the sheet is open
   /** The section's order: the Signature, the found ones, then the rest. */
   function _ultSheetOrder() {
-    const owned = ultOwnedList();
-    return ['signature'].concat(ULT_DROPS.filter(function (id) { return owned.indexOf(id) !== -1; }), ULT_DROPS.filter(function (id) { return owned.indexOf(id) === -1; }));
+    const owned = ultOwnedList(), earned = ULT_EARNED.filter(function (id) { return ultUnlocked(id); });   // W1429 — as the grid: an earned one with the found, sealed last
+    return ['signature'].concat(earned, ULT_DROPS.filter(function (id) { return owned.indexOf(id) !== -1; }), ULT_DROPS.filter(function (id) { return owned.indexOf(id) === -1; }),
+      ULT_EARNED.filter(function (id) { return earned.indexOf(id) === -1; }));
   }
   function _ultInfo(id) {
     const u = ASCENT_ULTIMATES[id === 'signature' ? ultSignatureId() : id] || ASCENT_ULTIMATES.verdict;
@@ -16672,7 +16819,15 @@
     arise: { c: '#a78bfa', a: '#7c3aed', w: '#1c0f3a', g: (c, a, gl) => '<ellipse cx="32" cy="48.5" rx="17" ry="3.6" fill="' + _uFl(gl, a) + '" fill-opacity=".3" stroke="' + a + '"/>' + _uP2('M20.5 48C20.5 41 22 36.5 24.5 33.5C27 36.5 28.5 41 28.5 48M35.5 48C35.5 41 37 36.5 39.5 33.5C42 36.5 43.5 41 43.5 48', c) + _uP2('M27 48C27 36 29.5 27 32 22.5C34.5 27 37 36 37 48Z', c, _uFl(gl, '#0b0716')) + '<circle cx="30.4" cy="31" r="1" fill="' + _uFl(gl, '#ede9fe') + '" stroke="none"/><circle cx="33.6" cy="31" r="1" fill="' + _uFl(gl, '#ede9fe') + '" stroke="none"/>' },
     dawn: { c: '#ffd574', a: '#fb7185', w: '#3a2a12', g: (c, a, gl) => { let h = _uP2('M12 43.5H52', a) + _uP2('M21.5 43.5A10.5 10.5 0 0 1 42.5 43.5', c, _uFl(gl, c), ' fill-opacity=".28"'); [180, 210, 240, 270, 300, 330, 360].forEach((d, i) => { const r = d * Math.PI / 180, R = i % 2 ? 18 : 21; h += _uP2('M' + (32 + Math.cos(r) * 14).toFixed(1) + ' ' + (43.5 + Math.sin(r) * 14).toFixed(1) + 'L' + (32 + Math.cos(r) * R).toFixed(1) + ' ' + (43.5 + Math.sin(r) * R).toFixed(1), c); }); return h; } },
   };
-  const ULT_EM_ID = { verdict: 'verdict', starfall: 'starfall', rain: 'heartpiercer', feast: 'feast', quicksilver: 'quick', hellfire: 'hell', storm: 'blades', worldbreaker: 'quake', reaper: 'reaper', arise: 'arise', dawnbreaker: 'dawn' };
+  // W1429 — Eternal Form: three seal arcs broken open around a rising gold shard.
+  ULT_EM.eternal = { c: '#f5d98a', a: '#fff4d6', w: '#2e2410', g: (c, a, gl) => {
+    const pt = (d, r) => { const q = d * Math.PI / 180; return (32 + Math.cos(q) * r).toFixed(1) + ' ' + (32 + Math.sin(q) * r).toFixed(1); };
+    let h = '';
+    [[-75, 15], [45, 135], [165, 255]].forEach(([d0, d1]) => { h += _uP2('M' + pt(d0, 16.5) + 'A16.5 16.5 0 0 1 ' + pt(d1, 16.5), a); });
+    [30, 150, 270].forEach((d) => { h += _uP2('M' + pt(d, 19) + 'L' + pt(d, 23.5), c, null, ' stroke-width="1.6"'); });
+    return h + _uP2('M32 17.5L37 31 32 46.5 27 31Z', c, _uFl(gl, c), ' fill-opacity=".35"') + _uP2('M32 24V38', a);
+  } };
+  const ULT_EM_ID = { verdict: 'verdict', starfall: 'starfall', rain: 'heartpiercer', feast: 'feast', quicksilver: 'quick', hellfire: 'hell', storm: 'blades', worldbreaker: 'quake', reaper: 'reaper', arise: 'arise', dawnbreaker: 'dawn', eternal: 'eternal' };
   let _uEmN = 0;
   function ultEmblem(id, size, locked) {
     const uid = id === 'signature' ? ultSignatureId() : id, e = ULT_EM[ULT_EM_ID[uid]]; if (!e) return '';
@@ -16690,13 +16845,14 @@
   function _arPrimeIntent(sess) {
     if (!sess || sess.done || sess._pvp) return null;
     if (sess._duo) return _arDuoPrime(sess);   // W1344
-    if (!sess._bNext) sess._bNext = _arBossPatternPick(sess) || _arenaFoePick(sess);   // W1139 — a rhythm boss picks from its cycle
+    if (!sess._bNext) sess._bNext = (sess._jugg ? _arJuggPick(sess) : null) || _arBossPatternPick(sess) || _arenaFoePick(sess);   // W1139 — a rhythm boss picks from its cycle · W1428 — the Juggernaut's form rules
     return sess._bNext;
   }
   // What a move reads as above the foe. pFrac = the target's HP share (an execute in its window is HEAVY).
   function _arMoveWord(mv, pFrac) {
     if (!mv) return null;
     const pw = (mv.power || 0) * (mv.hits || 1), fx = mv.fx;
+    if (mv.still) return 'STILL';   // W1428 — the Dormant Juggernaut's rest
     if (pw <= 0) return fx && fx.t === 'atkUp' ? 'CHARGE' : 'GUARD';
     if ((mv.exe && pFrac <= mv.exe.thr) || pw > 1.5) return 'HEAVY';
     if (fx && /^(atkDown|defDown|stun|burn|bleed|blind)$/.test(fx.t)) return 'CURSE';   // W1348 — blind
@@ -16821,6 +16977,7 @@
       if (sess._aiSeen.length > 6) sess._aiSeen.shift();
     }
     const stunnedAtStart = sess.pS.stun > 0;
+    const bStunnedAtStart = sess.bS.stun > 0;   // W1428 — a stunned Juggernaut swings no flail either
     const d0p = sess.dmgDealt.p, d0b = sess.dmgDealt.b;
     const events = [];
     const pPrio = pMove.prio || 0, bPrio = bMove.prio || 0;
@@ -16845,6 +17002,9 @@
         events.push({ side: 'p', t: 'counter', kind: 'interrupt', read: true, text: 'Interrupted — the charge breaks.' });
       }
     }
+    // W1428 — the Berserker and the Ultimate Juggernaut swing a Chain Flail after every move (a plain strike; a read
+    // answers only the move its badge showed).
+    if (sess._jugg && !sess.done && !bStunnedAtStart && JUGG_FORMS[sess._jugg.stage - 1].flail) _arExecMove(sess, 'b', _arJuggFlail(), events);
     if (pMove.cd) sess.cd[pMove.id] = pMove.cd + 1;             // +1: ticked down at end of this turn
     if (bMove.cd && !(PARRY_RESETS_CD && sess._counterDone && sess._counterDone !== 'interrupt')) sess.bcd[bMove.id] = bMove.cd + 1;
     if (!sess.done) _arEndTurn(sess, events);
@@ -16873,7 +17033,9 @@
     sess.turn += 1;
     if (!sess.done && sess.turn > _BATTLE_TURN_CAP) {           // timeout → most EFFECTIVE damage dealt wins
       const dp = sess.dmgDealt.p, db = sess.dmgDealt.b;
-      sess.won = (dp !== db) ? (dp > db) : ((sess.pHP / sess.pMax !== sess.bHP / sess.bMax) ? (sess.pHP / sess.pMax > sess.bHP / sess.bMax) : (sess.rng() < 0.5));
+      sess.won = sess._jugg ? false   // W1428 — the Juggernaut cannot be beaten on time: it has outlasted you
+        : (dp !== db) ? (dp > db) : ((sess.pHP / sess.pMax !== sess.bHP / sess.bMax) ? (sess.pHP / sess.pMax > sess.bHP / sess.bMax) : (sess.rng() < 0.5));
+      if (sess._jugg) events.push({ side: 'b', t: 'outlast', text: esc(sess.m.bot.name) + ' outlasts you.' });
       sess.done = true;
     }
     if (!sess.done) _arPrimeIntent(sess);                       // W1135 — next turn's intent (after turn += 1 and any phase 2)
@@ -17195,7 +17357,7 @@
       // keeps clear-once, and the handler swallows the violation by design.
       if (won) { try { _towerOnFloorCleared(m.floor); } catch (_) {} }   // W870 plant/avenge, W893 any win
       if (!won) { try { _towerOnRunEnded(m.floor); } catch (_) {} }   // W870 — kneel here
-    } else if (won && !m.test && _ascentIsDuo(m.floor) && _ascentBeyondOpen(m.floor, st) && (st.beyondCleared | 0) < m.floor) {
+    } else if (won && !m.test && _ascentIsBeyond(m.floor) && _ascentBeyondOpen(m.floor, st) && (st.beyondCleared | 0) < m.floor) {   // W1428 — 103 too
       // W1344 — the first clear of floor 101: never rated (no lives, board or tower post), recorded in beyondCleared
       // W1348 — and of floor 102, once 101 is beaten
       st.beyondCleared = m.floor; floorCleared = m.floor; bossCleared = ASCENT_BOSSES[m.floor]; beyondFirst = true;
@@ -17234,7 +17396,7 @@
   function ascentFloorInfo(floor) {
     const st = getAscentState();
     const f  = _ascentClampFloor(floor);   // W1344 — 101 by its number
-    if (_ascentIsDuo(f)) return { floor: f, band: _ascentBandFor(f), isBoss: true, isDuo: true, isDragon: f === ASCENT_DRAGON_FLOOR, opponent: _ascentOpponent(f),
+    if (_ascentIsBeyond(f)) return { floor: f, band: _ascentBandFor(f), isBoss: true, isBeyond: true, isDuo: _ascentIsDuo(f), isDragon: f === ASCENT_DRAGON_FLOOR, isJugg: f === ASCENT_JUGG_FLOOR, opponent: _ascentOpponent(f),   // W1428 — isBeyond
       cleared: (st.beyondCleared | 0) >= f, current: false, locked: !_ascentBeyondOpen(f, st) };   // W1348 — 102 opens once 101 is beaten
     return {
       floor: f, band: _ascentBandFor(f), isBoss: _ascentIsBoss(f),
@@ -17702,7 +17864,7 @@
         const pAct = (ev) => (ev || []).find((e) => e.side === 'p' && (e.t === 'hit' || e.t === 'miss' || e.t === 'dodge'));
         // T55 every ultimate runs through the turn, is tagged with its id, and spends the Surge (no read on a STRIKE).
         let allRun = true;
-        ULT_ORDER.filter((u) => u !== 'signature').forEach((u, i) => {
+        ULT_ORDER.filter((u) => u !== 'signature' && !ASCENT_ULTIMATES[u].earn).forEach((u, i) => {   // W1429 — Eternal Form strikes nothing (T90)
           const t = ultT(u, 'slash', 140 + i, (x) => { x._ultShadows = 4; });
           const ev = arenaTakeTurn(t, 'ultimate'), a = pAct(ev);
           if (!ev || !a || a.ultId !== u || (t._surge || 0) !== 0) allRun = false;
@@ -17764,7 +17926,7 @@
         ok("T63 Dawnbreaker's ward survives a parry", dawn1 && !!counterOf(ev63, 'parry') && ud.pS.mods.some((m) => m.k === 'def' && m.kind === 'dawn') && !ud.pS.mods.some((m) => m.k === 'def' && m.kind !== 'dawn'));
         // T64 identity: an ult is an attack to the reads (never noStance); a Signature id or junk resolves to the weapon's
         //     Signature; a duel refuses an earned one; battle start never reads the hunter's choice.
-        const fams = ULT_ORDER.filter((u) => u !== 'signature').every((u) => _arMoveFamily(_arUltimateFor({ _ultId: u, _ultShadows: 0, pMoves: [lib('slash')] })) === 'attack');
+        const fams = ULT_ORDER.filter((u) => u !== 'signature' && !ASCENT_ULTIMATES[u].earn).every((u) => _arMoveFamily(_arUltimateFor({ _ultId: u, _ultShadows: 0, pMoves: [lib('slash')] })) === 'attack');
         const ids = _arUltId({ _ultId: 'bogus', pMoves: [lib('slash')] }) === 'verdict' && _arUltId({ _ultId: 'starfall', pMoves: [lib('slash')] }) === 'verdict' &&
           _arUltId({ _ultId: 'feast', pMoves: [lib('arcanebolt')] }) === 'feast' && _arUltId({ _ultId: 'signature', pMoves: [lib('arcanebolt')] }) === 'starfall';
         const tpe = arenaStartBattle(M(YOU(), FOE()), 220); tpe._pvp = true; tpe._surge = 1; tpe._ultId = 'feast';
@@ -17855,10 +18017,64 @@
         ok('T82 the Smoke head blinds: a curse badge, minus accuracy, shed by a cleanse', _arMoveWord(lib('smokecloud'), 1) === 'CURSE' && _arStatAcc(k82.pS) === -0.25 &&
           (_arApplyFx(k82, 'p', { t: 'guardCleanse' }, [], 'You', 'It'), !k82.pS.mods.some((x) => x.k === 'acc')));
         const st83 = { highestCleared: 100, beyondCleared: 100 };
-        ok('T83 102 opens once 101 is beaten; 103 clamps to 100; a duel never builds the dragon', _ascentBeyondOpen(101, st83) && !_ascentBeyondOpen(102, st83) &&
+        ok('T83 102 opens once 101 is beaten; 104 clamps to 100; a duel never builds the dragon', _ascentBeyondOpen(101, st83) && !_ascentBeyondOpen(102, st83) &&
           _ascentBeyondOpen(102, { highestCleared: 100, beyondCleared: 101 }) && !_ascentBeyondOpen(102, { highestCleared: 99, beyondCleared: 101 }) &&
-          _ascentOpponent(103).floor === 100 && !!_ascentOpponent(102).isDragon &&
+          _ascentOpponent(104).floor === 100 && !!_ascentOpponent(102).isDragon &&   // W1428 — 103 is a floor now (the Juggernaut)
           !arenaStartBattle({ floor: 102, advances: false, _pvp: true, player: DY(), bot: _ascentDragon() }, 316)._duo);
+        // ── W1428 — floor 103, the Eternal Juggernaut ──
+        const JG = (sd, st, pvp) => arenaStartBattle({ floor: 103, advances: false, _pvp: !!pvp, player: DY(), bot: _ascentJugg(st || 1) }, sd);
+        const j84 = JG(411);
+        ok('T84 jugg start: Dormant, one foe, its two-move kit; 103 opens once 102 is beaten', !!j84._jugg && j84._jugg.stage === 1 && !j84._duo && !j84._pattern &&
+          j84.bMoves.map((mv) => mv.id).join() === 'shacklebash,harden' && !!_ascentOpponent(103).isJugg && _ascentOpponent(103).formStage === 1 &&
+          _ascentBeyondOpen(103, { highestCleared: 100, beyondCleared: 102 }) && !_ascentBeyondOpen(103, { highestCleared: 100, beyondCleared: 101 }));
+        const j85 = JG(412), big85 = { id: 'x85', name: 'X', power: 400, acc: 9, pierce: true }, ev85 = [];
+        j85.bS.mods.push({ k: 'dot', kind: 'burn', mag: 0.1, dur: 3, src: 'p' });
+        _arExecMove(j85, 'p', big85, ev85); const hp85 = j85.bHP, st85 = j85._jugg.stage, clean85 = !j85.bS.mods.length;
+        _arExecMove(j85, 'p', big85, ev85); _arExecMove(j85, 'p', big85, ev85);
+        const hp85c = j85.bHP, st85c = j85._jugg.stage; _arExecMove(j85, 'p', big85, ev85);
+        ok('T85 no form is skipped: each blow stops at the next threshold, breaks one seal, sheds its afflictions; the last form can fall',
+          st85 === 2 && Math.abs(hp85 - j85.bMax * 0.75) < 1e-6 && clean85 && st85c === 4 && Math.abs(hp85c - j85.bMax * 0.25) < 1e-6 &&
+          ev85.filter((e) => e.t === 'evolve').map((e) => e.stage).join() === '2,3,4' && j85.bHP === 0);
+        const j86 = JG(413), seq86 = [];
+        for (let i = 0; i < 4; i++) { j86._bNext = null; _arPrimeIntent(j86); seq86.push(_arIntentWord(j86)); }   // each turn primes afresh
+        const p86 = j86.pHP, ev86 = []; _arExecMove(j86, 'b', _arJuggStill(), ev86);
+        ok('T86 Dormant acts, then rests (a STILL badge), and the rest does nothing', seq86[0] !== 'STILL' && seq86[1] === 'STILL' && seq86[2] !== 'STILL' && seq86[3] === 'STILL' &&
+          ev86.length === 1 && ev86[0].t === 'still' && j86.pHP === p86);
+        const j87 = JG(414, 3); j87.pMoves = [lib('guard')]; _arPrimeIntent(j87); const ev87 = arenaTakeTurn(j87, 'guard') || [];
+        const j87b = JG(415, 1); j87b.pMoves = [lib('guard')]; _arPrimeIntent(j87b); const ev87b = arenaTakeTurn(j87b, 'guard') || [];
+        ok('T87 Berserker flails on top of its move; Dormant never does', ev87.some((e) => e.side === 'b' && /Chain Flail/.test(e.text || '')) &&
+          !ev87b.some((e) => /Chain Flail/.test(e.text || '')) && !!JUGG_FORMS[3].flail && !JUGG_FORMS[1].flail);
+        const j88 = JG(416, 4), u88 = _arJuggPick(j88); j88.bcd.worldbreaker = 2; const u88b = _arJuggPick(j88);
+        ok('T88 Ultimate Evolution: Worldbreaker whenever it is ready (a HEAVY badge); nothing stops its fall', !!u88 && u88.id === 'worldbreaker' && !u88b &&
+          _arMoveWord(u88, 1) === 'HEAVY' && _arJuggFloor(j88) === 0);
+        const j89 = JG(417); j89.pMoves = [lib('guard')]; _arPrimeIntent(j89); j89.turn = _BATTLE_TURN_CAP; j89.dmgDealt.p = 1e6;
+        const ev89 = arenaTakeTurn(j89, 'guard') || [];
+        ok('T89 time runs out: it outlasts you, whatever the tally; a duel never builds the Juggernaut', j89.done && j89.won === false &&
+          ev89.some((e) => e.t === 'outlast') && !JG(418, 1, true)._jugg);
+        // ── W1429 — Eternal Form, floor 103's ultimate ──
+        const ET = (sd, tweak) => { const t = arenaStartBattle(M(mk(40, 36, 16, null, 'You'), mk(34, 30, 12, 'aggressor', 'Foe')), sd);
+          t.pMoves = [lib('slash')]; t.pAttuned = 1; t.bMoves = [lib('slash')]; t._bNext = t.bMoves[0]; t._surge = 1; t._ultId = 'eternal'; if (tweak) tweak(t); return t; };
+        const pAct9 = (ev) => (ev || []).find((e) => e.side === 'p' && (e.t === 'hit' || e.t === 'miss' || e.t === 'dodge'));
+        const e90 = ET(431, (x) => { x.pHP = Math.round(x.pMax * 0.2); x.bMoves = [lib('snapshot')]; x._bNext = x.bMoves[0]; });
+        const c90 = e90.pCrit, ev90 = arenaTakeTurn(e90, 'ultimate') || [];
+        const i90 = ev90.findIndex((e) => e.t === 'eternal'), iB90 = ev90.findIndex((e) => e.side === 'b' && (e.t === 'hit' || e.t === 'miss' || e.t === 'dodge'));
+        ok('T90 Eternal Form: no blow, before a quick foe, every wound closes, the Surge is spent', i90 !== -1 && (iB90 === -1 || i90 < iB90) && !pAct9(ev90) &&
+          ev90[i90].healed > 0 && ev90[i90].pHP === e90.pMax && e90._eternal === true && (e90._surge || 0) === 0 && Math.abs(e90.pCrit - Math.min(ETERNAL.critCap, c90 * ETERNAL.crit)) < 1e-9);
+        const x91 = ET(433, (x) => { x.bMoves = [lib('focus')]; x._bNext = x.bMoves[0]; x.pCrit = 0; }), y91 = ET(433, (x) => { x.bMoves = [lib('focus')]; x._bNext = x.bMoves[0]; x.pCrit = 0; x._eternal = true; });
+        const d91 = _arDodgeOf(y91, 'b', lib('slash')) - _arDodgeOf(x91, 'b', lib('slash'));
+        const h91x = (arenaTakeTurn(x91, 'slash') || []).find((e) => e.side === 'p' && e.t === 'hit'), h91y = (arenaTakeTurn(y91, 'slash') || []).find((e) => e.side === 'p' && e.t === 'hit');
+        ok('T91 the form holds: 25% faster, harder hits, 10% more dodges', Math.abs(_arEdge(y91, 'p') - y91.m.player.edge * ETERNAL.speed) < 1e-9 && _arEdge(x91, 'p') === x91.m.player.edge &&
+          Math.abs(d91 - ETERNAL.dodge) < 1e-9 && !!h91x && !!h91y && h91y.dmg > h91x.dmg);
+        const e92 = ET(434); arenaTakeTurn(e92, 'ultimate'); e92._surge = 1;
+        const u92 = _arUltimateFor(e92), ev92 = arenaTakeTurn(e92, 'ultimate') || [];
+        ok("T92 once a fight: then the ultimate is the weapon's Signature", u92.ultId === 'verdict' && !!pAct9(ev92) && pAct9(ev92).ultId === 'verdict' && !ev92.some((e) => e.t === 'eternal'));
+        ok('T93 earned on floor 103, never a drop; refused in a duel, the Signature in a duel profile', ULT_DROPS.indexOf('eternal') === -1 && ULT_EARNED.indexOf('eternal') !== -1 &&
+          _ultEarned('eternal', { beyondCleared: 103 }) && !_ultEarned('eternal', { beyondCleared: 102 }) && _ultDuelId('eternal') === 'signature' && _ultDuelId('feast') === 'feast' &&
+          arenaTakeTurn(Object.assign(ET(435), { _pvp: true }), 'ultimate') === null);
+        const e94 = ET(436, (x) => { x.bMoves = [lib('cleave')]; x._bNext = x.bMoves[0]; }), ev94 = arenaTakeTurn(e94, 'ultimate') || [];
+        const s94 = ET(437, (x) => { x.pS.stun = 1; }), ev94b = arenaTakeTurn(s94, 'ultimate') || [];
+        ok('T94 no read (a heavy still comes), and a stunned hunter keeps it and the Surge', !ev94.some((e) => e.t === 'counter') && e94._eternal === true &&
+          !s94._eternal && (s94._surge || 0) >= 1 && !ev94b.some((e) => e.t === 'eternal'));
       }
     } catch (e) {
       checks.push({ name: 'EXCEPTION: ' + (e && e.message), pass: false });
@@ -18021,7 +18237,9 @@
         });
         if (mv.id === 'ultimate' && !sess._ultAt) sess._ultAt = sess.turn;
         if (mv.id === 'parry') sess._sgN = (sess._sgN || 0) + 1;
-        if (!arenaTakeTurn(sess, mv.id)) break;
+        const _evs = arenaTakeTurn(sess, mv.id);
+        if (!_evs) break;
+        if (opts.trace && i === 0) opts.trace.push({ turn: sess.turn - 1, form: sess._jugg ? sess._jugg.stage : 0, pHP: Math.round(sess.pHP), pMax: sess.pMax, bHP: Math.round(sess.bHP), bMax: sess.bMax, ev: _evs.map((e) => e.text).join(' | ') });   // W1428 — dev: the first fight, turn by turn
         if (sess._duo && !sess._firstFall && sess.foes.some((s) => s.dead)) sess._firstFall = sess.turn - 1;   // W1344
         if (sess._lastRead) { sess._readN = (sess._readN || 0) + 1; if (sess._lastRead === 'parry' || sess._lastRead === 'sidestep') sess._parryN = (sess._parryN || 0) + 1; }
       }
@@ -18037,6 +18255,7 @@
     return {
       floor: floor, weaponId: weaponId, n: n,
       playerPower: Math.round(prof.power), playerArch: playerArch, attuned: attuned, armyPct: Math.round(armyPct * 100) / 100,
+      playerLine: { attack: Math.round(player.attack), defense: Math.round(player.defense), edge: Math.round(player.edge) },   // W1428 — the marching statline (army in)
       foePower: Math.round(foePower),
       winRate: +(wins / n).toFixed(3),
       medianTurns: med(turnsArr),
@@ -18073,6 +18292,8 @@
                          target: arenaSetTarget, intentWordAt: _arIntentWordAt, duo: () => ({ DUO_POWER, DUO_ENRAGE_ATK, DUO_ENRAGE_EDGE, DUO_ENRAGE_HEAL, DUO_SURGE_TAKEN }),   // W1344
                          dragon: () => ({ DRAGON_POWER, DRAGON_ENRAGE_ATK, DRAGON_ENRAGE_EDGE, DRAGON_RISE, DRAGON_SHARES: DRAGON_SHARES.slice(), DF_PCT, DF_FIRE, DF_DUR, DF_GROW }),   // W1348
                          dragonfireHeat: _arDragonfireHeat,
+                         jugg: () => ({ JUGG_POWER, JUGG_DOT, JUGG_FLAIL_PCT, JUGG_FORMS: JUGG_FORMS.map((F) => Object.assign({}, F, { kit: F.kit.slice() })) }),   // W1428
+                         music: { forFloor: _ascMusicFor, set: _ascMusicSet, jugg: _ascJuggMusic, lazy: () => [..._AUD_LAZY], decoded: () => Object.keys(_AUD.buffers) },   // W1430
                          consts: () => ({ READ_SURGE, SURGE_GUARD_COST, RIPOSTE_POWER, PARRY_RESETS_CD, REFLECT_MAG }),
                          tune: (o) => { o = o || {}; if (o.READ_SURGE != null) READ_SURGE = o.READ_SURGE; if (o.SURGE_GUARD_COST != null) SURGE_GUARD_COST = o.SURGE_GUARD_COST; if (o.RIPOSTE_POWER != null) RIPOSTE_POWER = o.RIPOSTE_POWER; if (o.PARRY_RESETS_CD != null) PARRY_RESETS_CD = o.PARRY_RESETS_CD; if (o.REFLECT_MAG != null) REFLECT_MAG = o.REFLECT_MAG;
                            if (o.DUO_POWER != null) DUO_POWER = o.DUO_POWER; if (o.DUO_ENRAGE_ATK != null) DUO_ENRAGE_ATK = o.DUO_ENRAGE_ATK; if (o.DUO_ENRAGE_EDGE != null) DUO_ENRAGE_EDGE = o.DUO_ENRAGE_EDGE;
@@ -18081,6 +18302,7 @@
                            if (o.DRAGON_POWER != null) DRAGON_POWER = o.DRAGON_POWER; if (o.DRAGON_ENRAGE_ATK != null) DRAGON_ENRAGE_ATK = o.DRAGON_ENRAGE_ATK; if (o.DRAGON_ENRAGE_EDGE != null) DRAGON_ENRAGE_EDGE = o.DRAGON_ENRAGE_EDGE; if (o.DRAGON_RISE != null) DRAGON_RISE = o.DRAGON_RISE;
                            if (o.DRAGON_SHARES) DRAGON_SHARES = o.DRAGON_SHARES.slice(); if (o.DF_PCT != null) DF_PCT = o.DF_PCT; if (o.DF_FIRE != null) DF_FIRE = o.DF_FIRE; if (o.DF_DUR != null) DF_DUR = o.DF_DUR; if (o.DF_GROW != null) DF_GROW = o.DF_GROW;
                            if (o.DRAGON_LOOK) ASCENT_DRAGON_LOOK = o.DRAGON_LOOK;
+                           if (o.JUGG_POWER != null) JUGG_POWER = o.JUGG_POWER; if (o.JUGG_DOT != null) JUGG_DOT = o.JUGG_DOT; if (o.JUGG_FLAIL_PCT != null) JUGG_FLAIL_PCT = o.JUGG_FLAIL_PCT; if (o.JUGG_FORMS) JUGG_FORMS = o.JUGG_FORMS.map((F) => Object.assign({}, F, { kit: F.kit.slice() }));   // W1428
                            if (o.STAT_RETUNE_TOP != null) STAT_RETUNE_TOP = o.STAT_RETUNE_TOP; if (o.STAT_RETUNE_EXP != null) STAT_RETUNE_EXP = o.STAT_RETUNE_EXP;   // stats that matter
                            if (o.DRAGON_KITS) o.DRAGON_KITS.forEach((k, i) => { if (k && ASCENT_DRAGON[i]) ASCENT_DRAGON[i].kit = k.slice(); }); if (o.DRAGON_ARCHS) o.DRAGON_ARCHS.forEach((a, i) => { if (a && ASCENT_DRAGON[i]) ASCENT_DRAGON[i].arch = a; }); },   // dev-only: the balance sim's dials (W1344: the duo's · W1348: the dragon's)
                          lib: (id) => (ARENA_MOVE_LIB[id] ? Object.assign({ id }, ARENA_MOVE_LIB[id]) : null) },
@@ -18392,7 +18614,7 @@
   function _ascFavoredMove(info) {
     let best = null;
     try {
-      (info.opponent._duo ? [].concat.apply([], info.opponent._duo.map((m) => _arDuoKit(m))) : _arenaFoeKit(info.opponent.archKey, info.floor)).forEach((mv) => {   // W1344
+      (info.opponent._duo ? [].concat.apply([], info.opponent._duo.map((m) => _arDuoKit(m))) : info.opponent.isJugg ? _arJuggAllMoves() : _arenaFoeKit(info.opponent.archKey, info.floor)).forEach((mv) => {   // W1344 · W1428
         if ((mv.power || 0) > 0 && (!best || mv.power > best.power)) best = mv;
       });
     } catch (_) {}
@@ -18489,16 +18711,16 @@
   // The next fight: the only card on screen.
   function _twHeroHtml(info, left) {
     const f = info.floor, apex = f === ASCENT_FLOORS, boss = !!info.isBoss, band = info.band;
-    const label = info.isDuo ? '<span class="hf">BEYOND THE SUMMIT</span> · FLOOR ' + f + (info.cleared ? ' · CLEARED' : '')   // W1344
+    const label = info.isBeyond ? '<span class="hf">BEYOND THE SUMMIT</span> · FLOOR ' + f + (info.cleared ? ' · CLEARED' : '')   // W1344
       : apex ? '<span class="hf">THE SUMMIT</span> · FLOOR 100 · FINAL BOSS'
       : boss ? '<span class="hf">MILESTONE</span> · FLOOR ' + f + ' · ' + esc(band.name.toUpperCase())
       : '<span class="hf">FLOOR ' + f + '</span> · ' + esc(band.name.toUpperCase());
     const tier = aiTierFor(f);
-    const styleL = ((info.isDuo ? info.opponent.archetype : (ASCENT_ARCHETYPES[info.opponent.archKey] || {}).label) || info.opponent.archetype || '').toUpperCase() +
+    const styleL = ((info.isBeyond ? info.opponent.archetype : (ASCENT_ARCHETYPES[info.opponent.archKey] || {}).label) || info.opponent.archetype || '').toUpperCase() +
       (tier > 2 ? ' · ' + AI_TIER_NAMES[tier] + '-CLASS' : '');
     // W260 — from floor 51 the foe's kit is one tap deep, on its style line
     let kit = [];
-    if (tier > 2 && !info.isDuo) { try { kit = _arenaFoeKit(info.opponent.archKey, f).map(function (mv) { return mv.name || mv.id; }); } catch (_) {} }
+    if (tier > 2 && !info.isBeyond) { try { kit = _arenaFoeKit(info.opponent.archKey, f).map(function (mv) { return mv.name || mv.id; }); } catch (_) {} }
     const fav = _ascFavoredMove(info);
     const moves = kit.length
       ? '<div class="tw-moves"><div>' + kit.map(function (n) { return '<span' + (n === fav ? ' class="fav"' : '') + '>' + esc(String(n).toUpperCase()) + '</span>'; }).join('') + '</div></div>'
@@ -18506,7 +18728,7 @@
     const fight = left > 0
       ? '<button class="tw-fight" data-ar="fight" data-floor="' + f + '" type="button">FIGHT ' + TW_I.play + '</button>'
       : '<button class="tw-fight locked" type="button" disabled>' + TW_I.lock + ' THE CLIMB RESUMES TOMORROW</button>';
-    return '<section class="tw-hero' + (boss ? ' boss' : '') + (apex ? ' summit' : '') + (info.isDuo ? ' duo' : '') + '" id="tw-hero">' +
+    return '<section class="tw-hero' + (boss ? ' boss' : '') + (apex ? ' summit' : '') + (info.isBeyond ? ' duo' : '') + '" id="tw-hero">' +
       '<div class="tw-hl">' + label + '</div>' +
       '<div class="tw-art">' + _twFoeImg(info) + '</div>' +
       '<h2 class="tw-fname">' + esc(info.opponent.name) + '</h2>' +
@@ -18535,7 +18757,7 @@
         : '<div class="tw-floor locked" aria-disabled="true"><span class="fn ms">' + f + '</span><span class="name">' + name + '</span><span class="tw-flock">' + TW_I.lock + '</span></div>';
     }
     const nextF = Math.min(ASCENT_TOP, Math.max(ASCENT_DUO_FLOOR, bc + 1));
-    const art = nextF === ASCENT_DRAGON_FLOOR ? ASCENT_DRAGON_LOOK.art : 'assets/arena/boss_101a.webp';
+    const art = nextF === ASCENT_JUGG_FLOOR ? 'assets/arena/boss_103.webp' : nextF === ASCENT_DRAGON_FLOOR ? ASCENT_DRAGON_LOOK.art : 'assets/arena/boss_101a.webp';   // W1428 — 103
     return '<div class="tw-band tw-band--beyond open" data-b="beyond" style="' + _twVars('#e5484d') + '">' +
       '<button class="tw-bhead" data-ar="twband" type="button">' +
         '<span class="tw-bossart' + (won >= total ? '' : ' dim') + '"><img src="' + art + '" alt="" onerror="this.remove()"></span>' +
@@ -18607,7 +18829,11 @@
     _arClearTimers();
     _arRevealing = false;
     _arSess = null;
-    try { _audWantMusic('arena_menu'); } catch (_) {}   // W248 — lofi menu loop (no-op if already playing)
+    try {   // W248 — lofi menu loop (no-op if already playing); W1430 — past the summit, the Beyond tower has its own theme
+      const _bt = (getAscentState().highestCleared | 0) >= ASCENT_FLOORS;
+      _audRelease(_bt ? ['beyond_loop'] : []);
+      _audWantMusic(_bt ? 'beyond_loop' : 'arena_menu', 'arena_menu');
+    } catch (_) {}
     _arBodyMode(true);
     const st = getAscentState();
     const left = _ascTestBuild ? Infinity : ascentLivesLeft();   // W620 — Infinity for members, so FIGHT never locks (W1061: and in a test build)
@@ -18771,10 +18997,10 @@
   function _mxStakesHtml(m) {
     if (m.test) return 'Test build. Nothing counts.';   // W1061
     const st = getAscentState();
-    if (_ascentIsDuo(m.floor)) {   // W1344 — never rated: the first clear earns the title
+    if (_ascentIsBeyond(m.floor)) {   // W1344 — never rated: the first clear earns the title · W1428 — 103 too
       if (!_ascentBeyondOpen(m.floor, st)) return 'Clear Floor ' + (m.floor === ASCENT_DUO_FLOOR ? ASCENT_FLOORS : m.floor - 1) + ' first';   // W1348
       const t = ARENA_TITLES.find((x) => x.kind === 'beyond' && x.floor === m.floor);
-      return (st.beyondCleared | 0) >= m.floor ? 'No stakes' : 'Win: the title ' + (t ? t.name : '');
+      return (st.beyondCleared | 0) >= m.floor ? 'No stakes' : t ? 'Win: the title ' + t.name : 'Win: the top of the tower';   // W1428 — 103 has no title yet
     }
     if (m.advances) {
       const win = m.floor >= ASCENT_FLOORS ? 'Win: the summit' : 'Win: Floor ' + (m.floor + 1);   // W1333
@@ -18963,6 +19189,7 @@
     _arView = boss ? 'bossintro' : 'vs';
     _arBodyMode(false);
     const m = _arMatchup, P = m.player, F = m.bot, apex = boss && m.floor === ASCENT_FLOORS, duo = !!F._duo;   // W1344
+    try { if (!m._pvp) { _audRelease(_ascMusicSet(m.floor, !!F.isBoss)); _audEnsure(_ascMusicSet(m.floor, !!F.isBoss)); } } catch (_) {}   // W1430 — decoded by the time they tap CHALLENGE
     const c = _mxCalc(m), marching = _mxMarching(), owned = _mxOwned();
     _mxLast = c;
     const playerArch = _arenaArchOf(P), foeArch = F.archKey || _arenaArchOf(F);
@@ -18975,7 +19202,7 @@
     const taunt = boss ? ((ASCENT_BOSSES[m.floor] || {}).taunt || 'You should not have climbed this high.') : '';
     const marks = _mxMarksHtml(c, marching, owned);
     const top = boss
-      ? '<span class="mx-ribbon">FLOOR ' + m.floor + ' · ' + (F.isDragon ? 'THREE HEADS' : duo ? 'TWO AT ONCE' : apex ? 'SUMMIT' : 'MILESTONE') + '</span>'   // fits beside EXIT at 375
+      ? '<span class="mx-ribbon">FLOOR ' + m.floor + ' · ' + (F.isDragon ? 'THREE HEADS' : F.isJugg ? 'FOUR FORMS' : duo ? 'TWO AT ONCE' : apex ? 'SUMMIT' : 'MILESTONE') + '</span>'   // fits beside EXIT at 375
       : '<span class="mx-floor">FLOOR ' + m.floor + '</span>';
     _arSet(
       '<div class="mx' + (boss ? ' mx--boss' : '') + (apex ? ' mx--apex' : '') + (duo ? ' mx--duo' : '') + '">' +
@@ -18995,7 +19222,7 @@
           '<div class="mx-pw foe"><div class="n">' + c.foePow + '</div><div class="l">' + (boss ? 'BOSS POWER' : 'FLOOR POWER') + '</div></div>' +
         '</div>' + marks + '</div>' +
         '<div class="mx-odds"><span class="mx-band' + (d.cls === 'tough' ? ' out' : '') + '"><i></i>' + d.key + '</span><span>≈ <b>' + o + '%</b> WIN</span></div>' +
-        '<button class="mx-fight" data-ar="introgo" type="button"><b>' + (F.isDragon ? 'CHALLENGE' : duo ? 'CHALLENGE BOTH' : apex ? 'CHALLENGE' : boss ? 'CHALLENGE BOSS' : 'FIGHT') + '</b>' +
+        '<button class="mx-fight" data-ar="introgo" type="button"><b>' + ((F.isDragon || F.isJugg) ? 'CHALLENGE' : duo ? 'CHALLENGE BOTH' : apex ? 'CHALLENGE' : boss ? 'CHALLENGE BOSS' : 'FIGHT') + '</b>' +
           '<span>FLOOR ' + m.floor + (duo ? '' : apex ? ' · THE SUMMIT' : boss ? ' · MILESTONE' : '') + '</span></button>' +
         '<div class="mx-stakes">' + _mxStakesHtml(m) + '</div>' + echo +
         _mxTapeHtml(m, c, boss) + _mxLoadoutHtml() +
@@ -19127,10 +19354,17 @@
     ctx: null, music: null, sfx: null, buffers: {}, musicSrc: null, musicGain: null,
     missing: {}, status: {}, lastPlay: null, voices: 0, loaded: false, duckT: null, log: false,
     musicSlot: null, want: null,   // W248 — want: slot to auto-start once its buffer decodes (menu-music race)
+    wantAlt: null, loading: {}, keep: null, cues: [],   // W1430 — wantAlt: what plays instead if `want` turns out absent; loading: fetches in flight; keep: the lazy themes the screen holds
     slots: ['battle_loop', 'boss_loop', 'victory_sting', 'defeat_sting', 'arena_menu',
             // W535 — The First Awakened (F100) two-phase boss music. Absent slots fall
             // back to boss_loop / victory_sting, so it ships safely before the Suno files land.
             'first_awakened_loop', 'first_awakened_phase2', 'first_awakened_win',
+            // W1430 — the Ascent's own music (Suno, 2026-12-03): a battle theme per rank band, a boss theme per pair of
+            // milestone bosses, floors 101-103 (one per Juggernaut form), the Beyond tower and the Hall. These are LAZY
+            // (see _AUD_LAZY): decoded only for the screen that plays them, then released. The two boss stings are small.
+            'battle_loop_d', 'battle_loop_b', 'battle_loop_s', 'boss_loop_d', 'boss_loop_c', 'boss_loop_b', 'boss_loop_a',
+            'f101_loop', 'f102_loop', 'f103_loop_1', 'f103_loop_2', 'f103_loop_3', 'f103_loop_4', 'beyond_loop', 'hall_loop',
+            'boss_victory_sting', 'boss_defeat_sting',
             // W423 — PvP tier-ceremony stings (Suno). Played on the SFX bus, not music.
             'ascent_promote', 'ascent_apex', 'ascent_demote',
             'sfx_lunge', 'sfx_hit_normal', 'sfx_hit_crit', 'sfx_miss_dodge', 'sfx_hp_drain', 'sfx_ko', 'sfx_boss_intro',
@@ -19143,8 +19377,17 @@
             // W250 — main-screen earned-moment cues (habit_check is a drop-in slot, absent today)
             'sfx_habit_check', 'sfx_rank_up', 'sfx_achievement', 'sfx_stat_up', 'sfx_rare_drop', 'sfx_perfect_day', 'sfx_hall_greeting',
             // W260 — clutch-mode heartbeat (drop-in slot; synth lub-dub until generated)
-            'sfx_heartbeat'],
+            'sfx_heartbeat',
+            // W1431 — the Ascent's own moments (Suno one-shots, 2026-12-03): a boss turning (Phase II, ENRAGED), a seal
+            // breaking (the Juggernaut's evolutions, Eternal Form's chains), the Surge filling, the result stamp
+            'sfx_phase_shift', 'sfx_seal_break', 'sfx_surge_full', 'sfx_stamp'],
   };
+  // W1430 — music decoded on demand. A 48-64 s loop is ~17-23 MB once decoded and the iPhone cannot hold every theme
+  // (opening the Arena used to decode all of them), so these load for the fight or screen that plays them and are
+  // released when it ends. The First Awakened's three tracks were eager before; they are the biggest of all.
+  const _AUD_LAZY = new Set(['first_awakened_loop', 'first_awakened_phase2', 'first_awakened_win',
+    'battle_loop_d', 'battle_loop_b', 'battle_loop_s', 'boss_loop_d', 'boss_loop_c', 'boss_loop_b', 'boss_loop_a',
+    'f101_loop', 'f102_loop', 'f103_loop_1', 'f103_loop_2', 'f103_loop_3', 'f103_loop_4', 'beyond_loop', 'hall_loop']);
   // W248 — file-preferred cues: when a generated sample exists for a cue, play
   // it (per-cue gain trim) instead of the synth; absent files fall back to the
   // procedural sound. Same drop-in pattern as the foe art and music slots.
@@ -19154,14 +19397,18 @@
     hit_slice: 0.7, hit_burst: 0.72, hit_heavy: 0.78, hit_magic: 0.72, hit_arrow: 0.72,  // W301 — drop-in
     heal: 0.6, status_burn: 0.5, status_stun: 0.6, cauterize: 0.6,  // W303 — drop-in
     hit_execute: 0.85, bleed_apply: 0.55, finisher_stop: 0.8,  // W753/W754 — drop-in (Suno one-shots; synth until then)
+    phase_shift: 0.85, seal_break: 0.8, surge_full: 0.7, stamp: 0.8,  // W1431
   };
   function _audSet(k, def) { try { const v = localStorage.getItem(k); return v === null ? def : v; } catch (_) { return def; } }
-  // W419 — music OFF by default (opt-in). Background-music loops autoplayed (Arena menu,
-  // battle/boss loops) with no obvious off switch; default silent and let it be turned on
-  // explicitly via hb_music='on'. SFX stay on their own `soundEnabled` gate.
-  function _audMusicOn() { return _audSet('hb_music', 'off') === 'on'; }
-  function _audMusicVol() { const v = parseFloat(_audSet('hb_music_vol', '0.35')); return isFinite(v) ? Math.max(0, Math.min(1, v)) : 0.35; }
-  function _audSfxVol() { const v = parseFloat(_audSet('hb_sfx_vol', '0.7')); return isFinite(v) ? Math.max(0, Math.min(1, v)) : 0.7; }
+  // W1432 — music ON by default (owner 2026-12-03: "Turn music on by default"), now that the Ascent has its own songs.
+  // W419 had made it opt-in; a stored 'off' (a hunter who turned it off in Settings) still wins. SFX stay on their own
+  // `soundEnabled` gate.
+  function _audMusicOn() { return _audSet('hb_music', 'on') === 'on'; }
+  // W1433 — quieter defaults, about 3 dB down (owner 2026-12-03 on build 722: "it may be too loud. Maybe the default setting
+  // for volume should be a bit lower"): music 35 -> 25, effects 70 -> 50 on the Settings sliders (step 5). A slider someone
+  // moved keeps its own value.
+  function _audMusicVol() { const v = parseFloat(_audSet('hb_music_vol', '0.25')); return isFinite(v) ? Math.max(0, Math.min(1, v)) : 0.25; }
+  function _audSfxVol() { const v = parseFloat(_audSet('hb_sfx_vol', '0.5')); return isFinite(v) ? Math.max(0, Math.min(1, v)) : 0.5; }
   function _audCtx() {
     if (_AUD.ctx) return _AUD.ctx;
     try {
@@ -19243,9 +19490,10 @@
   // ── the cue book — short, punchy, chiptune-adjacent. Per-cue gain trims. ──
   function _audCue(name) {
     if (!soundEnabled) return;                                  // SFX on/off = the app's existing Sound toggle
+    _AUD.cues.push(name); if (_AUD.cues.length > 24) _AUD.cues.shift();   // W1431 — the last cues asked for (__audState)
     const c = _audCtx(); if (!c) return;
     if (c.state === 'suspended') { try { c.resume().catch(function () {}); } catch (_) {} if (c.state === 'suspended') return; }
-    const pri = name === 'ko' || name === 'hit_crit' || name === 'boss_intro';
+    const pri = name === 'ko' || name === 'hit_crit' || name === 'boss_intro' || name === 'phase_shift' || name === 'seal_break' || name === 'stamp';
     if (!_audVoiceOk(pri)) return;
     if (_AUD.log) { try { console.log('[aud] cue:', name); } catch (_) {} }
     // file-preferred path (W248): generated sample wins over the synth
@@ -19330,6 +19578,14 @@
       case 'boss_intro':  _audSpend(1.2);
         _audOsc({ type: 'sine', f0: 50, f1: 38, dur: 1.1, peak: 0.4 });
         _audOsc({ type: 'sawtooth', f0: 98, f1: 110, t: 0.15, dur: 0.9, peak: 0.07, filter: { type: 'lowpass', f0: 300, f1: 700 } }); break;
+      // W1431 — file-preferred one-shots; until a file decodes, the voice the moment had before
+      case 'phase_shift': _audCue('boss_intro'); break;
+      case 'seal_break':  _audCue('hit_crit'); break;
+      case 'surge_full':  _audCue('hit_magic'); _audCue('status_buff'); break;
+      case 'stamp':       _audCue('hit_heavy'); break;
+      case 'smoke':       _audSpend(0.5);   // W1431 — the smoke blind hisses (it played the buff chime)
+        _audNoise({ dur: 0.45, peak: 0.1, filter: { type: 'bandpass', f0: 4200, f1: 900, q: 0.7 } });
+        _audNoise({ t: 0.04, dur: 0.38, peak: 0.05, filter: { type: 'lowpass', f0: 1200, f1: 300 } }); break;
     }
   }
   // ── music layer: gapless buffer loops, drop-in file slots ──
@@ -19340,6 +19596,8 @@
   // (its seam carries ~25ms codec padding — acceptable for a fallback).
   // Status lands in Copy Debug Info → payload.audio.
   function _audLoadSlot(slot) {
+    if (!_AUD.ctx) return;
+    _AUD.loading[slot] = true;   // W1430
     const attempt = (ext) => fetch('assets/audio/' + slot + '.' + ext)
       .then((r) => {
         // W247 — Capacitor's custom scheme (capacitor://localhost) serves
@@ -19357,26 +19615,30 @@
       });
     attempt('m4a')
       .then((buf) => {
+        _AUD.loading[slot] = false;
         _AUD.buffers[slot] = buf; _AUD.status[slot] = 'm4a ok ' + buf.duration.toFixed(1) + 's';
         if (_AUD.want === slot) { _AUD.want = null; _audPlayMusic(slot, true); }   // W248 — deferred start (menu race)
       })
       .catch((e1) => attempt('mp3')
         .then((buf) => {
+          _AUD.loading[slot] = false;
           _AUD.buffers[slot] = buf;
           _AUD.status[slot] = 'mp3 fallback ok (m4a: ' + e1 + ')';
           if (_AUD.want === slot) { _AUD.want = null; _audPlayMusic(slot, true); }
           try { console.log('[aud] ' + slot + ': ' + _AUD.status[slot]); } catch (_) {}
         })
         .catch((e2) => {
+          _AUD.loading[slot] = false;
           _AUD.missing[slot] = true;
           _AUD.status[slot] = 'absent (m4a: ' + e1 + ' · mp3: ' + e2 + ')';
+          if (_AUD.want === slot) { const alt = _AUD.wantAlt; _AUD.want = null; _AUD.wantAlt = null; if (alt) _audPlayMusic(alt, true); }   // W1430
           try { console.log('[aud] ' + slot + ': ' + _AUD.status[slot]); } catch (_) {}
         }));
   }
   function _audLoadMusic() {
     if (_AUD.loaded || !_audCtx()) return;
     _AUD.loaded = true;
-    _AUD.slots.forEach((slot) => { if (!_AUD.buffers[slot] && !_AUD.missing[slot]) _audLoadSlot(slot); });
+    _AUD.slots.forEach((slot) => { if (!_AUD_LAZY.has(slot) && !_AUD.buffers[slot] && !_AUD.missing[slot] && !_AUD.loading[slot]) _audLoadSlot(slot); });   // W1430 — lazy music waits for its screen
   }
   function _audStopMusic(fade) {
     const c = _AUD.ctx; if (!c || !_AUD.musicSrc) return;
@@ -19407,12 +19669,57 @@
       src.start();
       _AUD.musicSrc = src; _AUD.musicGain = g; _AUD.musicLoop = !!loop; _AUD.musicSlot = slot;
     } catch (_) {}
+    if (_AUD.keep) _audRelease(_AUD.keep);   // W1430 — the theme it replaced was still playing at the last release
   }
   // W248 — request a music slot: plays now if decoded, else defers to load-complete.
-  function _audWantMusic(slot) {
+  function _audWantMusic(slot, alt) {
     if (_AUD.musicSrc && _AUD.musicSlot === slot) return;        // already playing it
+    if (_AUD_LAZY.has(slot)) { _audPlayLoop(slot, alt); return; }   // W1430
     if (_AUD.buffers[slot]) { _AUD.want = null; _audPlayMusic(slot, true); }
     else if (!_AUD.missing[slot]) _AUD.want = slot;
+  }
+  // W1430 — start loading these music slots (no-op when decoded, in flight or absent). Music off: nothing loads.
+  function _audEnsure(slots) {
+    if (!_audMusicOn() || !_audCtx()) return;
+    (slots || []).forEach((sl) => { if (sl && !_AUD.buffers[sl] && !_AUD.missing[sl] && !_AUD.loading[sl]) _audLoadSlot(sl); });
+  }
+  // W1430 — drop decoded lazy music that is not in `keep` and not playing, so a long session never piles up buffers.
+  function _audRelease(keep) {
+    const k = new Set(keep || []); _AUD.keep = [...k];
+    Object.keys(_AUD.buffers).forEach((sl) => { if (_AUD_LAZY.has(sl) && !k.has(sl) && !(sl === _AUD.musicSlot && _AUD.musicSrc)) delete _AUD.buffers[sl]; });
+  }
+  // W1430 — loop `slot`: now if decoded, else the moment it decodes; `alt` plays instead when the file is absent.
+  function _audPlayLoop(slot, alt) {
+    if (_AUD.buffers[slot]) { _AUD.want = null; _AUD.wantAlt = null; _audPlayMusic(slot, true); return; }
+    if (_AUD.missing[slot] || !_audMusicOn()) { _AUD.want = null; _AUD.wantAlt = null; if (alt && alt !== slot) _audPlayMusic(alt, true); return; }
+    _AUD.want = slot; _AUD.wantAlt = alt || null;
+    _audEnsure([slot]);
+  }
+  // W1430 — the Ascent's music by floor (owner 2026-12-03: "the more music the merrier ... give it life"). Floors 1-20
+  // keep the first battle loop, then one per rank band; milestone bosses get one per pair (10 and 20 keep the first boss
+  // loop); 100-103 have their own, and the Juggernaut changes theme with each form.
+  function _ascMusicFor(floor, isBoss, stage) {
+    const f = floor | 0;
+    if (f === ASCENT_JUGG_FLOOR) return 'f103_loop_' + Math.max(1, Math.min(4, (stage | 0) || 1));
+    if (f === ASCENT_DRAGON_FLOOR) return 'f102_loop';
+    if (f === ASCENT_DUO_FLOOR) return 'f101_loop';
+    if (f === ASCENT_FLOORS) return 'first_awakened_loop';
+    if (isBoss) return f >= 90 ? 'boss_loop_a' : f >= 70 ? 'boss_loop_b' : f >= 50 ? 'boss_loop_c' : f >= 30 ? 'boss_loop_d' : 'boss_loop';
+    return f >= 81 ? 'battle_loop_s' : f >= 41 ? 'battle_loop_b' : f >= 21 ? 'battle_loop_d' : 'battle_loop';
+  }
+  // every lazy slot a fight on this floor starts with (loaded at the matchup, kept through the fight)
+  function _ascMusicSet(floor, isBoss) {
+    const f = floor | 0;
+    if (f === ASCENT_JUGG_FLOOR) return ['f103_loop_1', 'f103_loop_2'];   // the later forms load as the seals break
+    if (f === ASCENT_FLOORS) return ['first_awakened_loop', 'first_awakened_phase2'];   // the finale loads at the unbind
+    return [_ascMusicFor(f, isBoss)];
+  }
+  // W1430 — a seal breaks: the Juggernaut's new form brings its own theme; the next one starts loading.
+  function _ascJuggMusic(stage) {
+    const k = Math.max(1, Math.min(4, stage | 0)), slot = 'f103_loop_' + k;
+    const keep = [slot]; if (k < 4) keep.push('f103_loop_' + (k + 1));
+    if (!_AUD.missing[slot] && _AUD.musicSlot !== slot) _audPlayLoop(slot, null);
+    _audRelease(keep); _audEnsure(keep);
   }
   // W250 — main-screen file cue: play a decoded sample on the sfx bus. Returns
   // true if it played; callers fall back to their synth otherwise (the same
@@ -19496,7 +19803,7 @@
   try {
     window.__audState = function () {
       return { ctx: _AUD.ctx ? _AUD.ctx.state : 'none', slot: _AUD.musicSlot, playing: !!_AUD.musicSrc,
-               want: _AUD.want, lastPlay: _AUD.lastPlay, voices: _AUD.voices, status: Object.assign({}, _AUD.status) };
+               want: _AUD.want, lastPlay: _AUD.lastPlay, voices: _AUD.voices, status: Object.assign({}, _AUD.status), cues: _AUD.cues.slice() };
     };
   } catch (_) {}
   // duck music −4dB (×0.63) during crit/KO blocking beats
@@ -19769,7 +20076,9 @@
     const el = _pkbEl('pkb-chips-' + side);
     if (!el) return;
     const S = side === 'p' ? s.pS : s.bS;
-    el.innerHTML = _arBattleStatus(S);
+    const et = side === 'p' && !!(s._eternal && s._etShown);   // W1429 — the form holds to the end (shown once its beat has played)
+    el.innerHTML = (et ? '<span class="ar-st et">ETERNAL</span>' : '') + _arBattleStatus(S);
+    if (side === 'p') { const sp = _pkbEl('pkb-spot-p'); if (sp) sp.classList.toggle('eternal', et); }
     try { _pkbLoopsPaint(side, S); } catch (_) {}   // W1141 — the body carries the state the chip names
     if (pulse) { el.classList.remove('pulse'); void el.offsetWidth; el.classList.add('pulse'); }
     // W759 — held STANCES while a defensive state is live (chips re-render on
@@ -19916,6 +20225,7 @@
     CURSE: '<g fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M1.4 7c1.6-2.8 3.5-4.2 5.6-4.2S11 4.2 12.6 7c-1.6 2.8-3.5 4.2-5.6 4.2S3 9.8 1.4 7Z"/><circle cx="7" cy="7" r="1.8"/></g>',
     CHARGE: '<g fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 1.5h7M3.5 12.5h7"/><path d="M4.5 1.5c0 3 2.5 4 2.5 5.5S4.5 9.5 4.5 12.5M9.5 1.5c0 3-2.5 4-2.5 5.5s2.5 3 2.5 5.5"/></g>',
     STUNNED: '<g fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7c1.2-1.4 2.6-1.4 3.8 0s2.6 1.4 3.8 0 2.4-1.4 3.6 0"/><path d="M7 1.5v2M3.4 3l1.3 1.4M10.6 3 9.3 4.4"/></g>',
+    STILL: '<g fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M1.8 6.2c1.4 2 3.1 3 5.2 3s3.8-1 5.2-3"/><path d="M3.6 8.6 2.7 10M7 9.3v1.6M10.4 8.6l.9 1.4"/></g>',   // W1428 — the Juggernaut rests (a closed eye)
     skull: '<g fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M7 1.6a4.6 4.6 0 0 0-4.6 4.6c0 1.8.9 2.9 2 3.6v1.8h5.2V9.8c1.1-.7 2-1.8 2-3.6A4.6 4.6 0 0 0 7 1.6Z"/><circle cx="5.2" cy="6.3" r=".9" fill="currentColor"/><circle cx="8.8" cy="6.3" r=".9" fill="currentColor"/></g>',
     relic: '<path d="M7 1.4 9 5.2l4 .6-2.9 2.8.7 4L7 10.7l-3.8 1.9.7-4L1 5.8l4-.6Z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>',
   };
@@ -19950,6 +20260,7 @@
     GUARD:   'The foe braces. A plain attack does less this turn.',
     STRIKE:  'A plain strike.',
     STUNNED: 'The foe is stunned and cannot act this turn.',
+    STILL:   'It does not stir this turn.',   // W1428
   };
   function _pkbReadAnswer(word, s) {
     if (s.pS && s.pS.stun > 0) return 'You are stunned: nothing answers it this turn.';
@@ -19979,7 +20290,7 @@
       parts.push('A buff, a heal or a cleanse you can use is a free turn. An attack is wasted on it.');
     } else if (word === 'STRIKE') {
       parts.push('Nothing to read. Hit back.');
-    } else if (word === 'STUNNED') {
+    } else if (word === 'STUNNED' || word === 'STILL') {   // W1428 — STILL: the Dormant Juggernaut's rest turn
       parts.push('A free hit. Make it your biggest.');
     }
     return parts.slice(0, 2).join(' ');
@@ -20038,8 +20349,7 @@
   }
   // W1138 — the Surge fills: lightning strikes the hunter, the sky flashes, the bar jolts.
   function _pkbSurgeStrike(bar) {
-    try { _audCue('hit_magic'); } catch (_) {}
-    try { _audCue('status_buff'); } catch (_) {}
+    try { _audCue('surge_full'); } catch (_) {}   // W1431 — its own crackle and thunder (was the magic hit + the buff chime)
     try { _hapticTick('MEDIUM'); } catch (_) {}
     if (bar) { bar.classList.remove('zap'); void bar.offsetWidth; bar.classList.add('zap'); _arAfter(800, () => { try { bar.classList.remove('zap'); } catch (_) {} }); }
     const stage = _pkbEl('pkb-stage'), spot = _pkbEl('pkb-spot-p');
@@ -20135,7 +20445,7 @@
     el.innerHTML = '<div class="bgart"><img class="bg" src="assets/backgrounds/bg_' + _arBgTier(m.floor) + '.webp" alt="" onerror="this.remove()">' +
         '<div class="boss">' + _arFoeArt(m.bot, true) + '</div></div>' +
       '<div class="dark"></div>' +
-      '<div class="body"><div class="kick">FLOOR ' + m.floor + (m.bot.isDragon ? ' · THREE HEADS' : m.bot._duo ? ' · TWO AT ONCE' : ' · BOSS') + '</div><div class="ttl">' + esc(m.bot.name) + '</div>' +
+      '<div class="body"><div class="kick">FLOOR ' + m.floor + (m.bot.isDragon ? ' · THREE HEADS' : m.bot.isJugg ? ' · FOUR FORMS' : m.bot._duo ? ' · TWO AT ONCE' : ' · BOSS') + '</div><div class="ttl">' + esc(m.bot.name) + '</div>' +
         (band ? '<div class="sub">' + esc(band) + '</div>' : '') + '<div class="rule"><i></i></div>' +
         (bz.taunt && bz.taunt !== '…' ? '<div class="quote">“' + esc(bz.taunt) + '”</div>' : '<div class="quote">…</div>') +
         (rail ? '<div class="rhythm"><span class="k">ITS RHYTHM</span><span class="steps">' + _pkbRailHtml(Object.assign({}, rail, { on: -1 })) + '</span><span class="t">' + esc(rail.line || '') + '</span></div>' : '') + '</div>' +
@@ -20172,7 +20482,7 @@
     el.className = 'pkb2-ovl pkb2-phase';
     el.innerHTML = '<div class="flash"></div><div class="line"><span class="k">PHASE II</span><span class="q">“' + esc(ASCENT_BOSS_PHASE_LINES[m.floor] || 'Enough.') + '”</span></div>';
     root.appendChild(el);
-    try { _audCue('boss_intro'); } catch (_) {}
+    try { _audCue('phase_shift'); } catch (_) {}   // W1431 — its own turn (it shared the intro sound)
     try { _hapticTick('MEDIUM'); } catch (_) {}
     _pkbHold(1700, () => { el.classList.add('bye'); _pkbAfter(250, () => { try { el.remove(); } catch (_) {} cb(); }); });
   }
@@ -20180,6 +20490,7 @@
     const fx = _pkbEl('pkb-fx'); if (!fx) return;
     const d = document.createElement('div'); d.className = 'pkb2-stamp ' + (cls || ''); d.textContent = txt;
     fx.appendChild(d);
+    _pkbAfter(150, () => { try { _audCue('stamp'); } catch (_) {} });   // W1431 — BOSS SLAIN / FLOOR CLEARED / DEFEAT land with a thud
   }
   // The battle screen markup, shared by the Ascent and duels (every director id kept).
 
@@ -20293,9 +20604,88 @@
     el.className = 'pkb2-ovl pkb2-phase';
     el.innerHTML = '<div class="flash"></div><div class="line"><span class="k">ENRAGED</span><span class="q">“' + esc(e.line || 'Now it is only me.') + '”</span></div>';
     root.appendChild(el);
-    try { _audCue('boss_intro'); } catch (_) {}
+    try { _audCue('phase_shift'); } catch (_) {}   // W1431 — the survivor rises
     try { _hapticTick('MEDIUM'); } catch (_) {}
     _pkbHold(1600, () => { el.classList.add('bye'); _pkbAfter(250, () => { try { el.remove(); } catch (_) {} cb(); }); });
+  }
+  // W1428 — the Juggernaut breaks a seal: its spot, art and plate tag change, then the new form's name and line.
+  function _pkbJuggEvolve(e, cb) {
+    const spot = _pkbEl('pkb-spot-b'), plate = _pkbEl('pkb-plate-b');
+    try { _ascJuggMusic(e.stage | 0); } catch (_) {}   // W1430 — the new form's theme
+    if (spot) { spot.classList.remove('jf1', 'jf2', 'jf3', 'jf4'); spot.classList.add('jf' + (e.stage | 0)); }
+    if (spot && e.art) { const im = spot.querySelector('.spr img'); if (im) im.src = e.art; }
+    if (plate) { const tg = plate.querySelector('.pkb2-tag'); if (tg) tg.textContent = String(e.tag || e.form || '').toUpperCase(); }
+    if (e.bHP != null) { _pkbHPm.b = e.bHP; _pkbSetHP('b', e.bHP, true); }
+    _pkbChips('b', true);
+    const root = _pkb2Root();
+    if (!root) { cb(); return; }
+    try { _pkbMvLayers(null); _pkbMvApply({ cam: 'c-shake2', wash: 'rgba(245,184,66,.85)' }, null, null); } catch (_) {}
+    const el = document.createElement('div');
+    el.className = 'pkb2-ovl pkb2-phase jugg';
+    el.innerHTML = '<div class="flash"></div><div class="line"><span class="k">' + esc(String(e.form || '').toUpperCase()) + '</span><span class="q">' + esc(e.line || '') + '</span></div>';
+    root.appendChild(el);
+    try { _audCue('seal_break'); } catch (_) {}   // W1431 — a seal breaks
+    try { _hapticTick('HEAVY'); } catch (_) {}
+    _pkbHold(1700, () => { el.classList.add('bye'); _pkbAfter(250, () => { try { el.remove(); } catch (_) {} cb(); }); });
+  }
+  // ── W1429 · ETERNAL FORM (owner 2026-12-03: "Can we make this ultimate more unique and dramatic"). The one ultimate with
+  // no blow, so its picture is the hunter's own change, on the hunter: the stage darkens and three gold seals close around
+  // them, the seals break one after another (outer first), the two chains across them snap, a white-gold burst, every
+  // wound closes (the bar refills in gold) and the form takes (a gold edge, a gold ring, an ETERNAL chip for the rest of
+  // the fight). Then its name, its line and what it gives. pv = the Items preview (no fight behind it).
+  function _pkbEternal(e, cb, pv) {
+    const root = _pkb2Root(), spot = _pkbEl('pkb-spot-p');
+    if (!root || !spot) { cb(); return; }
+    root.querySelectorAll('.pkb2-eternal').forEach((x) => { try { x.remove(); } catch (_) {} });
+    spot.classList.remove('eternal');
+    let x = 0, y = 0;
+    try { const r = spot.getBoundingClientRect(), R = root.getBoundingClientRect(); x = r.left - R.left + r.width / 2; y = r.top - R.top + r.height * 0.46; } catch (_) {}
+    const seal = (cls, r) => {
+      let ta = '', tb = '';
+      for (let i = 0; i < 12; i++) {
+        const q = i * Math.PI / 6, a = r - 5, b = r + (i % 3 ? 3 : 7);
+        const d = '<path class="tk" d="M' + (Math.cos(q) * a).toFixed(1) + ' ' + (Math.sin(q) * a).toFixed(1) + 'L' + (Math.cos(q) * b).toFixed(1) + ' ' + (Math.sin(q) * b).toFixed(1) + '"/>';
+        if (Math.sin(q) < -1e-6 || (Math.abs(Math.sin(q)) < 1e-6 && Math.cos(q) < 0)) ta += d; else tb += d;
+      }
+      return '<g class="sl ' + cls + '"><g class="h a"><path d="M' + (-r) + ' 0A' + r + ' ' + r + ' 0 0 1 ' + r + ' 0"/>' + ta + '</g>' +
+        '<g class="h b"><path d="M' + r + ' 0A' + r + ' ' + r + ' 0 0 1 ' + (-r) + ' 0"/>' + tb + '</g></g>';
+    };
+    const link = (cls, x1, y1, x2, y2) => '<g class="ch ' + cls + '"><path class="o" d="M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2 + '"/><path class="i" d="M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2 + '"/></g>';
+    const stamp = '+' + Math.round((ETERNAL.speed - 1) * 100) + '% SPEED · +' + Math.round(ETERNAL.atk * 100) + '% ATTACK';
+    const el = document.createElement('div');
+    el.className = 'pkb2-ovl pkb2-eternal';
+    el.style.setProperty('--x', Math.round(x) + 'px'); el.style.setProperty('--y', Math.round(y) + 'px'); el.style.setProperty('--k', String(_pkbMs(1000) / 1000));
+    el.innerHTML = '<div class="dim"></div>' +
+      '<svg class="et-chains" viewBox="-100 -100 200 200" aria-hidden="true">' + link('l1', -96, -70, -4, -3) + link('l2', 4, 3, 96, 70) + link('l3', 96, -70, 4, -3) + link('l4', -4, 3, -96, 70) + '</svg>' +
+      '<svg class="et-seals" viewBox="-100 -100 200 200" aria-hidden="true">' + seal('s1', 88) + seal('s2', 67) + seal('s3', 46) + '</svg>' +
+      '<span class="ring" aria-hidden="true"></span>' +
+      '<div class="et-card"><span class="k">ETERNAL FORM</span><span class="q">Every wound closes.</span><span class="st">' + esc(stamp) + '</span></div>';
+    root.appendChild(el);
+    try { _audCue('heartbeat'); } catch (_) {}
+    try { _hapticTick('LIGHT'); } catch (_) {}
+    const at = (ms, fn) => _pkbAfter(ms, () => { if (!el.isConnected) return; try { fn(); } catch (_) {} });
+    at(1150, () => { el.classList.add('b1'); _audCue('hit_heavy'); _hapticTick('MEDIUM'); });
+    at(1400, () => { el.classList.add('b2'); _audCue('hit_heavy'); _hapticTick('MEDIUM'); });
+    at(1650, () => { el.classList.add('b3'); _audCue('seal_break'); _hapticTick('HEAVY'); });   // W1431
+    at(1900, () => { el.classList.add('snap'); _audCue('hit_slice'); });
+    at(2050, () => {
+      el.classList.add('burst');
+      try { _pkbMvLayers(null); _pkbMvApply({ cam: 'c-shake2', wash: 'rgba(255,240,200,.92)' }, null, null); } catch (_) {}
+      spot.classList.add('eternal');
+      const s = _arSess;
+      if (!pv && s) {
+        s._etShown = true;
+        const hp = e.pHP != null ? e.pHP : s.pMax;
+        _pkbHPm.p = hp; _pkbSetHP('p', hp, true);
+        const plate = _pkbEl('pkb-plate-p');
+        if (plate) { plate.classList.add('healed', 'et-fill'); _pkbAfter(1100, () => { try { plate.classList.remove('healed', 'et-fill'); } catch (_) {} }); }
+        if (e.healed > 0) { try { _pkbFloat('b', '+' + e.healed, false, 'heal'); } catch (_) {} }
+        _pkbChips('p', true);
+      }
+      try { _audCue('heal'); _audCue('boss_intro'); } catch (_) {}
+    });
+    at(2300, () => { el.classList.add('card'); _hapticTick('SUCCESS'); });
+    at(4100, () => { el.classList.add('bye'); _pkbAfter(250, () => { try { el.remove(); } catch (_) {} cb(); }); });
   }
   function _pkb2Html(o) {
     let motes = ''; for (let i = 0; i < 6; i++) motes += '<i></i>';
@@ -20330,7 +20720,7 @@
         '<div class="pkb-motes' + (o.isBoss ? ' embers' : '') + '" aria-hidden="true">' + motes + '</div>' +
         (o.dragonArt ? '<div class="pkb2-dragonbase" style="background-image:url(\'' + esc(o.dragonArt) + '\')" aria-hidden="true"></div>' : '') +   // W1348 — the whole dragon under its heads
         (o.duo ? o.duo.map((d, i) => '<div class="pkb-spot foe boss duo d' + i + (d.head ? ' head t' + d.third : '') + (i === 0 ? ' tgt' : '') + '" id="pkb-spot-b' + (i ? 'x' + i : '') + '" data-fi="' + i + '" data-ar="target"' + (d.head ? ' style="--a:' + d.win[0] + ';--w:' + d.win[1] + '" data-hx="' + d.hx + '" data-hy="' + d.hy + '"' : '') + '><span class="plat"></span><div class="spr">' + d.art + '</div></div>').join('')   // W1344 · W1348 — a head shows its window
-          : '<div class="pkb-spot foe' + (o.isBoss ? ' boss' : '') + (o.fa ? ' fa' : '') + '" id="pkb-spot-b"><span class="plat"></span><div class="spr">' + (o.foeArt || '') + '</div></div>') +
+          : '<div class="pkb-spot foe' + (o.isBoss ? ' boss' : '') + (o.fa ? ' fa' : '') + (o.jugg ? ' jugg jf' + o.jugg : '') + '" id="pkb-spot-b"><span class="plat"></span><div class="spr">' + (o.foeArt || '') + '</div></div>') +
         '<div class="pkb-spot you" id="pkb-spot-p"><span class="plat"></span><span class="aura" aria-hidden="true"></span><div class="spr">' + (o.youArt || '') + '</div></div>' +
         '<div class="pkb2-scrim" aria-hidden="true"></div>' +
         '<div class="pkb-top">' + esc(o.top || '') + '</div>' +
@@ -21232,6 +21622,7 @@
       if (!_ultPv || _ultPv !== P || P.gen !== g) return;
       const ctx = _pkbMvCtx('p'); if (!ctx) return;
       let army = 1; try { army = Math.max(1, _shadowActiveCount() | 0); } catch (_) {}
+      if ((ASCENT_ULTIMATES[P.id] || {}).eternal) { _pkbEternal({ healed: 0 }, function () {}, true); return; }   // W1429 — its change, not a blow
       let seq = null; try { seq = _pkbUltSeqFor({ ultId: P.id, t: 'hit' }, { pMoves: _arenaPlayerKit() }, ctx, { land: true, army: army, reaper: 'window' }); } catch (_) {}
       if (seq) _pkbMvPlay(seq, ctx, { ult: true });
     });
@@ -21588,6 +21979,7 @@
     reaper: { sl: 'rgba(255,255,255,.06)', s0: 'rgba(10,10,14,0)', s1: 'rgba(24,24,30,.92)', s2: 'rgba(113,113,122,.9)', s3: 'rgba(231,229,228,.92)', sp: 'rgba(82,82,91,.5)', sg: 'rgba(231,229,228,.55)', ck: '#e7e5e4', ci: '#d6d3d1' },
     arise: { sl: 'rgba(167,139,250,.1)', s0: 'rgba(8,4,20,0)', s1: 'rgba(20,10,40,.94)', s2: 'rgba(91,33,182,.9)', s3: 'rgba(167,139,250,.9)', sp: 'rgba(76,29,149,.6)', sg: 'rgba(139,92,246,.9)', ck: '#ddd6fe', ci: '#c4b5fd' },
     dawnbreaker: { sl: 'rgba(255,213,116,.08)', s0: 'rgba(251,113,133,0)', s1: 'rgba(190,70,90,.8)', s2: 'rgba(245,184,66,.9)', s3: 'rgba(255,226,150,.92)', sp: 'rgba(245,184,66,.45)', sg: 'rgba(255,213,116,.85)', ck: '#fff1cc', ci: '#ffd574' },
+    eternal: { sl: 'rgba(255,244,214,.07)', s0: 'rgba(20,14,4,0)', s1: 'rgba(28,20,6,.94)', s2: 'rgba(146,104,30,.9)', s3: 'rgba(255,236,186,.94)', sp: 'rgba(120,86,24,.55)', sg: 'rgba(245,217,138,.85)', ck: '#fff4d6', ci: '#f5d98a' },   // W1429
   };
   // ── press-and-hold on a HEAVY card: after 180 ms the stage darkens, an aura swells at the weapon hand, a tension
   //    line hums and the hunter holds the wind-up. Release swings (the wind-up is spent, the strike comes 120 ms
@@ -22039,6 +22431,14 @@
       });
       return;
     }
+    if (e.t === 'eternal') {   // W1429 — Eternal Form takes
+      _pkbEternal(e, () => { _pkbSay(e.text || '', _PKB_T.statusHold, next); });
+      return;
+    }
+    if (e.t === 'evolve') {   // W1428
+      _pkbJuggEvolve(e, () => { _pkbSay(esc(e.name) + ' evolves: ' + esc(e.form) + '.', _PKB_T.statusHold, next); });
+      return;
+    }
     if (e.t === 'enrage') {
       const spot = _pkbEl('pkb-spot-b'), plate = _pkbEl('pkb-plate-b');
       if (spot) spot.classList.add('enraged'); if (plate) plate.classList.add('enraged');
@@ -22064,7 +22464,7 @@
             const stage = _pkbEl('pkb-stage'); if (stage) stage.classList.add('fa-unbound-stage');
           } catch (_) {}
           try { _audCue('ko'); } catch (_) {}
-          try { _audPlayMusic(_AUD.buffers['first_awakened_phase2'] ? 'first_awakened_phase2' : (_AUD.buffers['first_awakened_loop'] ? 'first_awakened_loop' : 'boss_loop'), true); } catch (_) {}   // part 2 → distinct track, else continue the FA theme, else boss_loop
+          try { _audPlayLoop('first_awakened_phase2', _AUD.buffers['first_awakened_loop'] ? 'first_awakened_loop' : 'boss_loop'); _audEnsure(['first_awakened_win']); } catch (_) {}   // W1430 — part 2 (Suno 2026-12-03); the finale loads now   // part 2 → distinct track, else continue the FA theme, else boss_loop
         },
         // onDone (Beat 5) — fresh crimson bars, resume the live phase-2 fight.
         () => {
@@ -22304,7 +22704,8 @@
       try {
         if (cau || tx.indexOf('refuses') !== -1) _audCue('cauterize');
         else if (tx.indexOf('bleeding') !== -1) _audCue('bleed_apply');   // W753 — wet tear, its own voice
-        else if (tx.indexOf('burning') !== -1) _audCue('status_burn');
+        else if (tx.indexOf('burning') !== -1 || e.df) _audCue('status_burn');   // W1431 — dragonfire is fire, not the buff chime
+        else if (tx.indexOf('lost in the smoke') !== -1) _audCue('smoke');
         else if (tx.indexOf('stunned') !== -1 || tx.indexOf('armor shredded') !== -1 || tx.indexOf('reeling') !== -1) _audCue('status_stun');
         else _audCue('status_buff');     // atk up/down, braces, evasive, guards
       } catch (_) {}
@@ -22390,8 +22791,11 @@
       // KO resolution: crossfade the loop out, sting in (slot absent → silent). A draw
       // gets the neutral engage cue, not victory/defeat.
       try { _audStopMusic(0.5);
-        const _winSlot = (s.won && _arMatchup && _arMatchup.floor === ASCENT_FLOORS && _AUD.buffers['first_awakened_win']) ? 'first_awakened_win' : 'victory_sting';   // W535 — summit finale
-        setTimeout(() => _audPlayMusic(drawn ? 'ar_engage' : s.won ? _winSlot : 'defeat_sting', false), 350); } catch (_) {}
+        const _bossFl = !!(_arMatchup && _arMatchup.bot && _arMatchup.bot.isBoss && !_arMatchup._pvp);   // W1430 — boss floors (10-90, 100-103) get their own stings
+        const _winSlot = (s.won && _arMatchup && _arMatchup.floor === ASCENT_FLOORS && _AUD.buffers['first_awakened_win']) ? 'first_awakened_win'   // W535 — summit finale
+          : (_bossFl && _AUD.buffers['boss_victory_sting']) ? 'boss_victory_sting' : 'victory_sting';
+        const _loseSlot = (_bossFl && _AUD.buffers['boss_defeat_sting']) ? 'boss_defeat_sting' : 'defeat_sting';
+        setTimeout(() => _audPlayMusic(drawn ? 'ar_engage' : s.won ? _winSlot : _loseSlot, false), 350); } catch (_) {}
       // W404 — PvP KO: this is a duel, NOT the Ascent. Skip arenaFinalizeBattle
       // (no floor climb / titles / daily lives); present the duel result instead.
       if (s._pvp) {
@@ -22461,12 +22865,14 @@
     const effChip = s.pEff > 1.001 ? '<span class="pkb2-eff up">WEAK TO YOU</span>' : s.pEff < 0.999 ? '<span class="pkb2-eff dn">RESISTS YOU</span>' : '';
     _pkbBound = 0; _pkbOthers = {};   // W1344 · W1348 — every other monster's mirror
     if (s._duo) s.foes.forEach((sl, k) => { if (k) _pkbOthers[k] = { hp: sl.bHP, ghost: 1, last: false, eff: false }; });
+    if (s._jugg) JUGG_FORMS.forEach((F) => { if (F.art) { try { const im = new Image(); im.src = F.art; } catch (_) {} } });   // W1428 — every form's portrait, loaded before its seal breaks
     _arSet(_pkb2Html({
       pvp: false, isBoss, hasExe: (s.pMoves || []).some((mv) => mv && mv.exe),
       duo: s._duo ? s.foes.map((sl) => ({ name: sl.bot.name, art: _arFoeArt(sl.bot, true), head: !!sl.bot.isHead, third: sl.bot.third | 0, win: sl.bot.win, hx: sl.bot.hx, hy: sl.bot.hy })) : null,   // W1344 — floor 101's two · W1348 — 102's three heads
       dragon: !!s._dragon, dragonArt: s._dragon ? (s._duoBot.art || '') : '',
       top: 'FLOOR ' + m.floor + ' — ' + String(m.bot.name || '').toUpperCase(),
-      foeName: m.bot.name, foeArt: _arFoeArt(m.bot, isBoss), foeTag: 'FLOOR ' + m.floor, effChip, fa: isBoss && m.floor === ASCENT_FLOORS,
+      foeName: m.bot.name, foeArt: _arFoeArt(m.bot, isBoss), foeTag: s._jugg ? String(m.bot.formTag || m.bot.form || '').toUpperCase() : 'FLOOR ' + m.floor, effChip, fa: isBoss && m.floor === ASCENT_FLOORS,
+      jugg: s._jugg ? s._jugg.stage : 0,   // W1428 — the Juggernaut's form, on its spot and its plate tag
       rail: !!_arBossRail(s),   // W1140 — a rhythm boss shows its cycle in the band
       youName: s.weaponName, youArt: avatar ? '<img src="' + esc(avatar) + '" alt="">' : '',
       ultName: _arUltimateFor(s).name,
@@ -22492,13 +22898,15 @@
     // W243 — music: boss floors get boss_loop; regular floors battle_loop.
     // Decode is async — retry ladder for the cold first fight. Absent = silent.
     try {
-      const slot = (_arMatchup && _arMatchup.floor === ASCENT_FLOORS && _AUD.buffers['first_awakened_loop'])
-        ? 'first_awakened_loop'                                  // W535 — the summit's own theme (part 1)
-        : (isBoss ? 'boss_loop' : 'battle_loop');
+      // W1430 — each floor's own theme (_ascMusicFor; W535's summit theme is one of them). A theme still decoding starts
+      // when it lands (the matchup began loading it); an absent file falls back to the old two loops.
+      const fl = (_arMatchup && _arMatchup.floor) | 0;
+      const slot = _ascMusicFor(fl, isBoss, s._jugg ? s._jugg.stage : 1), alt = isBoss ? 'boss_loop' : 'battle_loop';
+      _audRelease(_ascMusicSet(fl, isBoss)); _audEnsure(_ascMusicSet(fl, isBoss));
       _AUD.want = null;   // W248 — cancel any pending menu-music start; battle owns the bus now
-      _audPlayMusic(slot, true);
+      _audPlayLoop(slot, alt);
       // cold first decode on-device can outlast a single retry — ladder it
-      [1200, 2600, 4500].forEach((ms) => _arAfter(ms, () => { if (!_AUD.musicSrc && _arView === 'battle') _audPlayMusic(slot, true); }));
+      [1200, 2600, 4500].forEach((ms) => _arAfter(ms, () => { if (!_AUD.musicSrc && !_AUD.want && _arView === 'battle') _audPlayLoop(slot, alt); }));
     } catch (_) {}
   }
 
@@ -23117,6 +23525,7 @@
   }
   function _arRenderHall() {
     _arView = 'hall';
+    try { _audWantMusic('hall_loop', null); } catch (_) {}   // W1430 — the Hall of the Awakened's own theme
     _arBodyMode(false);
     const finished = (getAscentState().highestCleared || 0) >= ASCENT_FLOORS;
     // W382 — self-heal the Hall finish. The summit clear records the eternal
@@ -23174,11 +23583,13 @@
       rows.push(row(_ascStar(), f.bossCleared ? 'BOSS SLAIN' : 'ASCENDED',
         f.bossCleared ? esc(f.bossCleared.name) + ' falls' : top ? 'The summit is yours' : 'Floor ' + (f.floorCleared + 1) + ' is open'));
     }
-    if (won && f.beyondFirst && f.bossCleared) rows.push(row(_ascStar(), 'BOSS SLAIN', esc(f.bossCleared.name) + (f.floorCleared === ASCENT_DRAGON_FLOOR ? ' falls' : ' fall')));   // W1344 — floor 101 · W1348 — 102
+    if (won && f.beyondFirst && f.bossCleared) rows.push(row(_ascStar(), 'BOSS SLAIN', esc(f.bossCleared.name) + (f.floorCleared === ASCENT_DUO_FLOOR ? ' fall' : ' falls')));   // W1428 — the two fall; the dragon, the Juggernaut falls   // W1344 — floor 101 · W1348 — 102
     if (won && f.newTitles && f.newTitles.length) {
       const nt = f.newTitles[0], ntBurn = _titleBurns(nt.id, '');   // W1348 — Dragon Slayer burns the moment it is earned
       rows.push(row(_pkb2Svg('relic', 16), 'NEW TITLE', ntBurn ? '<span class="ttl-fire">' + esc(nt.name) + '</span>' : esc(nt.name), '<span class="tag new">NEW</span>', ' data-ar="titles"'));
     }
+    // W1429 — beating floor 103 earns Eternal Form: its row opens its page (EQUIP is there)
+    if (won && f.beyondFirst && f.floorCleared === ASCENT_JUGG_FLOOR) rows.push(row(ultEmblem('eternal', 18), 'NEW ULTIMATE', esc(ASCENT_ULTIMATES.eternal.name), '<span class="tag new">NEW</span>', ' data-ar="ults" data-ult="eternal"'));
     if (f.reclaimedSouls > 0) {   // W439 — Reclaim the Floor payout
       const left = Math.max(0, ASCENT_RECLAIM_DAILY_CAP - ((f.state && f.state.reclaimSouls) || 0));
       rows.push(row('<i class="coin"></i>', 'SOULS RECLAIMED', '<b>+' + f.reclaimedSouls + '</b>', '<span class="aside">' + left + ' LEFT TODAY</span>'));
@@ -23344,7 +23755,7 @@
     try { _ctTeardown(); } catch (_) {}    // W1434 — nor does a co-op room
     _arSess = null;
     _ascTestBuild = null;   // W1061 — leaving the Arena ends a test build
-    try { _AUD.want = null; _audStopMusic(0.25); } catch (_) {}   // W243/W248 — music never outlives the Arena
+    try { _AUD.want = null; _audStopMusic(0.25); setTimeout(() => { try { _audRelease([]); } catch (_) {} }, 400); } catch (_) {}   // W243/W248 — music never outlives the Arena (W1430: nor do its decoded themes)
     ov.classList.add('hidden');
     ov.setAttribute('aria-hidden', 'true');
     _arTitlesFromCard = null;   // W1318
@@ -23508,7 +23919,7 @@
       else if (a === 'twrail')  { const v = act.getAttribute('data-b'); _twGoBand(v === 'beyond' ? 'beyond' : parseInt(v, 10)); }   // W1350 — and Beyond the Summit
       else if (a === 'twtestend') { _ascTestBuild = null; _arRenderTower(); }   // W1061 — back to your own build
       else if (a === 'titles')  _arRenderTitles();
-      else if (a === 'ults')    { try { openUltSheet(getEquippedUltimate()); } catch (_) {} }   // W1173 — the ultimates, from the Ascent (W1185: the ultimate's own sheet, above it)
+      else if (a === 'ults')    { try { openUltSheet(act.getAttribute('data-ult') || getEquippedUltimate()); } catch (_) {} }   // W1429 — or the one the row names   // W1173 — the ultimates, from the Ascent (W1185: the ultimate's own sheet, above it)
       else if (a === 'tips')    { try { _arOpenCombatTriangle(); } catch (_) {} }   // W294 combat-styles primer
       else if (a === 'powerinfo') { try { _arOpenPowerBreakdown(); } catch (_) {} }   // W518 — habit→power thread keystone
       else if (a === 'duel')      { if (PVP_ENABLED) { if (PVP_RANKED_LOCKED) { _pvpLockedNudge(); } else { try { _pvpOpenLobby(); } catch (_) {} } } }   // W404 — enter the PvP duel lobby (gated); W795 — sealed while the queue lock is on
@@ -25589,7 +26000,7 @@
     // W1233 — owner 2026-11-17: "make sure that your personal ultimate and special attack and shadows are there as
     // well". The server bounds all three and fights with them (the Echo you face carries its own).
     let ultId = 'signature', shadows = 0, shadowPct = 0;
-    try { ultId = _ultForFight(); } catch (_) {}
+    try { ultId = _ultDuelId(_ultForFight()); } catch (_) {}   // W1429 — Eternal Form is the Ascent's alone
     try { shadowPct = _shadowPowerPct(); if (shadowPct > 0) shadows = _shadowActiveCount(); } catch (_) {}
     return { name: name, weaponId: weaponId, weaponName: weaponName, stats: stats, avatar: avatar, exeMax: exeMax, ultId: ultId, shadows: shadows, shadowPct: shadowPct, duelUlt: true };
   }
@@ -34774,7 +35185,7 @@
     // — every floor_best submit was zeroed before sending, so the Highest-Floor
     // board showed every OTHER real player at Floor 0 (your own row was correct
     // only because it reads highestCleared directly, bypassing the sanitizer).
-    floor_best:     102,   // W1344 — floor 101, past the summit · W1348 — 102 (backend METRIC_CAPS.floor_best 102)
+    floor_best:     103,   // W1344 — floor 101, past the summit · W1348 — 102 · W1429 — 103 (backend METRIC_CAPS.floor_best 103, deployed c1216d32)
     // W622 — unique relics in the Collection Log (~59 eligible today; catalog
     // grows). Matches backend METRIC_CAPS.relics_collected.
     relics_collected: 200,
@@ -34945,9 +35356,9 @@
                 try { if (typeof CloudSync !== 'undefined' && CloudSync.markLocalStateChanged) CloudSync.markLocalStateChanged('ascent_self_heal'); } catch (_) {}
                 try { console.log('[Ascent] W818 self-heal — rebuilt to floor ' + st.highestCleared + ' from server best'); } catch (_) {}
                 try { showHabitToast('⚔ The Tower remembers — your climb has been restored to Floor ' + st.highestCleared); } catch (_) {}
-                try { await window.Auth.submitLeaderboardSnapshot('floor_best', ascentBoardFloor()); } catch (_) {}
+                try { await window.Auth.submitLeaderboardSnapshot('floor_best', lbSanitizeValue('floor_best', ascentBoardFloor())); } catch (_) {}   // W1428 — capped like every other submit (103 > the server's 102)
               }
-              if (_ascentHealBeyond(resp)) { try { await window.Auth.submitLeaderboardSnapshot('floor_best', ascentBoardFloor()); } catch (_) {} }   // W1344 — floor 101 back
+              if (_ascentHealBeyond(resp)) { try { await window.Auth.submitLeaderboardSnapshot('floor_best', lbSanitizeValue('floor_best', ascentBoardFloor())); } catch (_) {} }   // W1344 — floor 101 back
             } catch (_) {}
           }
           // v3 Phase 1z.127 — post-await result breadcrumb. Distinguishes
@@ -35480,6 +35891,18 @@
     // W1285 — owner 2026-11-22 "Write whats new": the three-bar Worldgate (W1283/W1284, live this week) leads, then the Raid
     // Hall of Fame (W1282) and the Twin Maw's commons (W1274); the two smallest fixes step aside to keep the sheet short.
     // W1371 — 3.0.35.
+    // W1432 — 4.0.1: the music leads (every fight now plays it), then the sounds, then floor 103 and what it gives. Someone
+    // skipping 4.0.0 still meets the 4.0 letter (_v4LetterDue), which marks this sheet seen, so 4.0's news is not repeated.
+    '4.0.1': {
+      subtitle: 'Floor 103, a new ultimate, and music.',
+      items: [
+        { emoji: '', title: 'Music for the Ascent', description: "Sixteen new songs. The floors, the bosses, the floors past 100 and the Hall of the Awakened each have their own. Battle music now plays unless you turned it off, and the switch is in Settings." },   // W1430, W1432
+        { emoji: '', title: 'New sounds', description: "A boss turning, a seal breaking, the Surge filling and the end of every fight each have their own sound." },   // W1431
+        { emoji: '', title: 'Floor 103', description: "The Eternal Juggernaut waits past the King Black Dragon. Each seal you break wakes a stronger form, four in all." },   // W1428
+        { emoji: '', title: 'Eternal Form', description: "Beat floor 103 for a new ultimate. Every wound closes, and for the rest of the fight you are faster and hit harder." },   // W1429
+        { emoji: '', title: 'The Forbidden One', description: "The title for beating floor 103." },   // W1429
+      ],
+    },
     '4.0.0': {
       subtitle: 'The whole game runs on your hunts.',
       items: [
@@ -56376,8 +56799,9 @@
   function _bksShareCopy(d) {
     if (d && d.source === 'ascent') {
       const cap = (typeof ASCENT_FLOORS === 'number') ? ASCENT_FLOORS : 100;
-      if (/^BEYOND/.test(d.context || '')) {   // W1344
-        return 'Just beat Floor ' + (d.floor || 0) + ' in Awakened, two bosses at once. ' +
+      if (/^BEYOND/.test(d.context || '')) {   // W1344 · W1429 — past 101 it names the boss (102 is no pair)
+        const bn = (d.floor | 0) > ASCENT_DUO_FLOOR ? ((ASCENT_BOSSES[d.floor | 0] || {}).name || '') : '';
+        return (bn ? 'Just beat ' + bn + ' on Floor ' + d.floor + ' in Awakened. ' : 'Just beat Floor ' + (d.floor || 0) + ' in Awakened, two bosses at once. ') +
           (HABITS_ON ? 'The whole game runs on real-world habits — turn yours into an RPG.' : 'The whole game runs on real steps, stairs and sleep.');
       }
       if (/SUMMIT/.test(d.context || '')) {
@@ -87975,7 +88399,7 @@
                 _persistAscentState(st);
                 try { console.log('[Ascent] W819 boot heal — rebuilt to floor ' + st.highestCleared); } catch (_) {}
                 try { showHabitToast('⚔ The Tower remembers — your climb has been restored to Floor ' + st.highestCleared); } catch (_) {}
-                try { _ascentHealBeyond(resp); Auth.submitLeaderboardSnapshot('floor_best', ascentBoardFloor()); } catch (_) {}   // W1344 — floor 101 back too
+                try { _ascentHealBeyond(resp); Auth.submitLeaderboardSnapshot('floor_best', lbSanitizeValue('floor_best', ascentBoardFloor())); } catch (_) {}   // W1344 — floor 101 back too
                 try { if (typeof updateHeaderMetrics === 'function') updateHeaderMetrics(); } catch (_) {}
               }
             } catch (_) {}
