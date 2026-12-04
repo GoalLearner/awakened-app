@@ -723,8 +723,8 @@ test.describe('W1434 — Co-op Gates, screenshots', () => {
 
 // W1435 — Gate 1's loot (owner 2026-12-03: "build all the gate 1 loot", rates from the economy sim). The server rolls it
 // (seeded, written once with the win); the phone shows it and gives it once per room code. Pinned here without a server:
-//   - the drop table under the boss: the helm 1 in 30, his shadow 1 in 5, an S relic 1 in 6 (five of them), his card
-//     background 1 in 75, the title at 50 kills, 1,500 souls every kill; the once-ever ones read OWNED when you have them;
+//   - the drop table under the boss: the helm 1 in 20, his shadow 1 in 4, an S relic 1 in 4 (five of them), his card
+//     background 1 in 50 (W1439, "a bit more generous"), the title at 50 kills, 1,500 souls every kill; the once-ever ones read OWNED when you have them;
 //   - a won end pays its souls and every drop once (the same room code again pays nothing): the relic, the helm fully
 //     upgraded (every mythic comes maxed), the background, the shadow waiting for its ceremony; the 50th kill earns the title;
 //   - /me's owned list gives back what a lost save dropped, once;
@@ -744,14 +744,14 @@ test.describe('W1435 — Gate 1 loot', () => {
     await expect(dt.locator('.ct-dt-hd')).toContainText('1,500 EVERY KILL');
     await expect(dt.locator('.ct-dt-row')).toHaveCount(5);
     await expect(dt.locator('.ct-dt-row.mythic')).toContainText("The Gatewarden’s Helm");
-    await expect(dt.locator('.ct-dt-row.mythic .od')).toHaveText('1 in 30');
-    await expect(dt.locator('.ct-dt-row.shadow .od')).toHaveText('1 in 5');
-    await expect(dt.locator('.ct-dt-row.ultra .od')).toHaveText('1 in 6');
+    await expect(dt.locator('.ct-dt-row.mythic .od')).toHaveText('1 in 20');
+    await expect(dt.locator('.ct-dt-row.shadow .od')).toHaveText('1 in 4');
+    await expect(dt.locator('.ct-dt-row.ultra .od')).toHaveText('1 in 4');
     await expect(dt.locator('.ct-dt-row.ultra .x')).toHaveText('5');
-    await expect(dt.locator('.ct-dt-row.bg .od')).toHaveText('1 in 75');
+    await expect(dt.locator('.ct-dt-row.bg .od')).toHaveText('1 in 50');
     await expect(dt.locator('.ct-dt-row.title')).toContainText('The Blood-Red');
     await expect(dt.locator('.ct-dt-row.title .od')).toHaveText('0 / 50 KILLS');
-    expect(await page.evaluate(() => (window as any).__coopTower.rates())).toMatchObject({ souls: 1500, helm: 30, shadow: 5, relic: 6, bg: 75, title: 50 });
+    expect(await page.evaluate(() => (window as any).__coopTower.rates())).toMatchObject({ souls: 1500, helm: 20, shadow: 4, relic: 4, bg: 50, title: 50 });
     // you have the helm and the background: they read OWNED
     await page.evaluate(() => (window as any).__coopTower.restore(['helm', 'bg']));
     await page.locator('#arena-body [data-ct="board"]').click();
@@ -759,7 +759,7 @@ test.describe('W1435 — Gate 1 loot', () => {
     await expect(dt.locator('.ct-dt-row.mythic .od')).toHaveText('OWNED');
     await expect(dt.locator('.ct-dt-row.mythic')).toHaveClass(/have/);
     await expect(dt.locator('.ct-dt-row.bg .od')).toHaveText('OWNED');
-    await expect(dt.locator('.ct-dt-row.shadow .od')).toHaveText('1 in 5');
+    await expect(dt.locator('.ct-dt-row.shadow .od')).toHaveText('1 in 4');
   });
 
   test('a won end pays its souls and every drop once; the 50th kill earns the title', async ({ page }) => {

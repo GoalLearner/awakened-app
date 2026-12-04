@@ -34,16 +34,17 @@ export interface CoopTowerReward {
 }
 
 /** W1435 — Gate 1's drops. Rates from the cost/reward sim (scratchpad econ, 2026-12-03): two maxed hunters win about
- *  38% with the standard bag, so a kill costs about 4,150 souls in tolls and supplies; at these odds every relic in the
- *  table drops 1 in 30 (the A-rank bosses' ultra odds are 1 in 25), the helm lands in a median 21 kills and the card
- *  background about with the 50-kill title. Rolls are independent; the helm, the background and the shadow come once. */
+ *  38% with the standard bag, so a kill costs about 4,150 souls in tolls and supplies. W1439 (owner 2026-12-03: "these need
+ *  to be a bit more generous", picked "Generous" from the re-run sim): every relic in the table drops 1 in 20, the helm
+ *  lands in a median 14 kills (the unlucky tenth by 45), the card background in about 35 and all five relics in about 41,
+ *  ahead of the 50-kill title. Rolls are independent; the helm, the background and the shadow come once. */
 export const GATE_LOOT = Object.freeze({
   1: Object.freeze({
     souls: 1500,
-    relic: Object.freeze({ oneIn: 6, ids: Object.freeze(['crown_of_eternal_night', 'mantle_of_the_sovereign', 'greaves_of_the_umbral_throne', 'grips_of_the_third_night', 'striders_of_the_waking_march']) }),
-    helm: Object.freeze({ oneIn: 30, id: 'gatewarden_helm' }),
-    bg: Object.freeze({ oneIn: 75, id: 'bg-gatewarden' }),
-    shadow: Object.freeze({ oneIn: 5, id: 'gate_gatewarden' }),
+    relic: Object.freeze({ oneIn: 4, ids: Object.freeze(['crown_of_eternal_night', 'mantle_of_the_sovereign', 'greaves_of_the_umbral_throne', 'grips_of_the_third_night', 'striders_of_the_waking_march']) }),
+    helm: Object.freeze({ oneIn: 20, id: 'gatewarden_helm' }),
+    bg: Object.freeze({ oneIn: 50, id: 'bg-gatewarden' }),
+    shadow: Object.freeze({ oneIn: 4, id: 'gate_gatewarden' }),
     title: Object.freeze({ kills: 50, id: 'gate_blood_red' }),
   }),
 } as const);

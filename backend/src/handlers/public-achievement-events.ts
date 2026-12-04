@@ -176,7 +176,7 @@ export const SHADOW_BOSS_NAMES: Readonly<Record<string, string>> = {
   the_calorie_colossus: "The Calorie Colossus",
   // 2026-12-02 — the steps road past the Wraith (deployed before the 4.0 build that can raise them)
   the_ashen_courier: "The Ashen Courier",
-  gate_gatewarden: "The Gatewarden",   // W1435 — the first mythic shadow (Co-op Gate 1, 1 in 5, once); not a solo boss
+  gate_gatewarden: "The Gatewarden",   // W1435 — the first mythic shadow (Co-op Gate 1, 1 in 4, once); not a solo boss
   the_pale_outrider: "The Pale Outrider",
   the_horizon_eater: "The Horizon Eater",
 };
