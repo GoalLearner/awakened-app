@@ -157,10 +157,10 @@
   // Single source of truth for the app's marketing version. Bump this
   // when shipping a new TestFlight / App Store build (and add the
   // matching WHATS_NEW entry below).
-  const APP_VERSION = '4.0.0';   // 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
+  const APP_VERSION = '4.0.1';   // 4.0.1 (W1432): floor 103, Eternal Form, the Ascent's music on by default. 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.0-w1429';   // 4.0
+  const APP_BUILD_TAG = '4.0.1-w1432';   // 4.0.1
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -18292,6 +18292,7 @@
                          dragon: () => ({ DRAGON_POWER, DRAGON_ENRAGE_ATK, DRAGON_ENRAGE_EDGE, DRAGON_RISE, DRAGON_SHARES: DRAGON_SHARES.slice(), DF_PCT, DF_FIRE, DF_DUR, DF_GROW }),   // W1348
                          dragonfireHeat: _arDragonfireHeat,
                          jugg: () => ({ JUGG_POWER, JUGG_DOT, JUGG_FLAIL_PCT, JUGG_FORMS: JUGG_FORMS.map((F) => Object.assign({}, F, { kit: F.kit.slice() })) }),   // W1428
+                         music: { forFloor: _ascMusicFor, set: _ascMusicSet, jugg: _ascJuggMusic, lazy: () => [..._AUD_LAZY], decoded: () => Object.keys(_AUD.buffers) },   // W1430
                          consts: () => ({ READ_SURGE, SURGE_GUARD_COST, RIPOSTE_POWER, PARRY_RESETS_CD, REFLECT_MAG }),
                          tune: (o) => { o = o || {}; if (o.READ_SURGE != null) READ_SURGE = o.READ_SURGE; if (o.SURGE_GUARD_COST != null) SURGE_GUARD_COST = o.SURGE_GUARD_COST; if (o.RIPOSTE_POWER != null) RIPOSTE_POWER = o.RIPOSTE_POWER; if (o.PARRY_RESETS_CD != null) PARRY_RESETS_CD = o.PARRY_RESETS_CD; if (o.REFLECT_MAG != null) REFLECT_MAG = o.REFLECT_MAG;
                            if (o.DUO_POWER != null) DUO_POWER = o.DUO_POWER; if (o.DUO_ENRAGE_ATK != null) DUO_ENRAGE_ATK = o.DUO_ENRAGE_ATK; if (o.DUO_ENRAGE_EDGE != null) DUO_ENRAGE_EDGE = o.DUO_ENRAGE_EDGE;
@@ -18825,7 +18826,11 @@
     _arClearTimers();
     _arRevealing = false;
     _arSess = null;
-    try { _audWantMusic('arena_menu'); } catch (_) {}   // W248 — lofi menu loop (no-op if already playing)
+    try {   // W248 — lofi menu loop (no-op if already playing); W1430 — past the summit, the Beyond tower has its own theme
+      const _bt = (getAscentState().highestCleared | 0) >= ASCENT_FLOORS;
+      _audRelease(_bt ? ['beyond_loop'] : []);
+      _audWantMusic(_bt ? 'beyond_loop' : 'arena_menu', 'arena_menu');
+    } catch (_) {}
     _arBodyMode(true);
     const st = getAscentState();
     const left = _ascTestBuild ? Infinity : ascentLivesLeft();   // W620 — Infinity for members, so FIGHT never locks (W1061: and in a test build)
@@ -19181,6 +19186,7 @@
     _arView = boss ? 'bossintro' : 'vs';
     _arBodyMode(false);
     const m = _arMatchup, P = m.player, F = m.bot, apex = boss && m.floor === ASCENT_FLOORS, duo = !!F._duo;   // W1344
+    try { if (!m._pvp) { _audRelease(_ascMusicSet(m.floor, !!F.isBoss)); _audEnsure(_ascMusicSet(m.floor, !!F.isBoss)); } } catch (_) {}   // W1430 — decoded by the time they tap CHALLENGE
     const c = _mxCalc(m), marching = _mxMarching(), owned = _mxOwned();
     _mxLast = c;
     const playerArch = _arenaArchOf(P), foeArch = F.archKey || _arenaArchOf(F);
@@ -19345,10 +19351,17 @@
     ctx: null, music: null, sfx: null, buffers: {}, musicSrc: null, musicGain: null,
     missing: {}, status: {}, lastPlay: null, voices: 0, loaded: false, duckT: null, log: false,
     musicSlot: null, want: null,   // W248 — want: slot to auto-start once its buffer decodes (menu-music race)
+    wantAlt: null, loading: {}, keep: null, cues: [],   // W1430 — wantAlt: what plays instead if `want` turns out absent; loading: fetches in flight; keep: the lazy themes the screen holds
     slots: ['battle_loop', 'boss_loop', 'victory_sting', 'defeat_sting', 'arena_menu',
             // W535 — The First Awakened (F100) two-phase boss music. Absent slots fall
             // back to boss_loop / victory_sting, so it ships safely before the Suno files land.
             'first_awakened_loop', 'first_awakened_phase2', 'first_awakened_win',
+            // W1430 — the Ascent's own music (Suno, 2026-12-03): a battle theme per rank band, a boss theme per pair of
+            // milestone bosses, floors 101-103 (one per Juggernaut form), the Beyond tower and the Hall. These are LAZY
+            // (see _AUD_LAZY): decoded only for the screen that plays them, then released. The two boss stings are small.
+            'battle_loop_d', 'battle_loop_b', 'battle_loop_s', 'boss_loop_d', 'boss_loop_c', 'boss_loop_b', 'boss_loop_a',
+            'f101_loop', 'f102_loop', 'f103_loop_1', 'f103_loop_2', 'f103_loop_3', 'f103_loop_4', 'beyond_loop', 'hall_loop',
+            'boss_victory_sting', 'boss_defeat_sting',
             // W423 — PvP tier-ceremony stings (Suno). Played on the SFX bus, not music.
             'ascent_promote', 'ascent_apex', 'ascent_demote',
             'sfx_lunge', 'sfx_hit_normal', 'sfx_hit_crit', 'sfx_miss_dodge', 'sfx_hp_drain', 'sfx_ko', 'sfx_boss_intro',
@@ -19361,8 +19374,17 @@
             // W250 — main-screen earned-moment cues (habit_check is a drop-in slot, absent today)
             'sfx_habit_check', 'sfx_rank_up', 'sfx_achievement', 'sfx_stat_up', 'sfx_rare_drop', 'sfx_perfect_day', 'sfx_hall_greeting',
             // W260 — clutch-mode heartbeat (drop-in slot; synth lub-dub until generated)
-            'sfx_heartbeat'],
+            'sfx_heartbeat',
+            // W1431 — the Ascent's own moments (Suno one-shots, 2026-12-03): a boss turning (Phase II, ENRAGED), a seal
+            // breaking (the Juggernaut's evolutions, Eternal Form's chains), the Surge filling, the result stamp
+            'sfx_phase_shift', 'sfx_seal_break', 'sfx_surge_full', 'sfx_stamp'],
   };
+  // W1430 — music decoded on demand. A 48-64 s loop is ~17-23 MB once decoded and the iPhone cannot hold every theme
+  // (opening the Arena used to decode all of them), so these load for the fight or screen that plays them and are
+  // released when it ends. The First Awakened's three tracks were eager before; they are the biggest of all.
+  const _AUD_LAZY = new Set(['first_awakened_loop', 'first_awakened_phase2', 'first_awakened_win',
+    'battle_loop_d', 'battle_loop_b', 'battle_loop_s', 'boss_loop_d', 'boss_loop_c', 'boss_loop_b', 'boss_loop_a',
+    'f101_loop', 'f102_loop', 'f103_loop_1', 'f103_loop_2', 'f103_loop_3', 'f103_loop_4', 'beyond_loop', 'hall_loop']);
   // W248 — file-preferred cues: when a generated sample exists for a cue, play
   // it (per-cue gain trim) instead of the synth; absent files fall back to the
   // procedural sound. Same drop-in pattern as the foe art and music slots.
@@ -19372,12 +19394,13 @@
     hit_slice: 0.7, hit_burst: 0.72, hit_heavy: 0.78, hit_magic: 0.72, hit_arrow: 0.72,  // W301 — drop-in
     heal: 0.6, status_burn: 0.5, status_stun: 0.6, cauterize: 0.6,  // W303 — drop-in
     hit_execute: 0.85, bleed_apply: 0.55, finisher_stop: 0.8,  // W753/W754 — drop-in (Suno one-shots; synth until then)
+    phase_shift: 0.85, seal_break: 0.8, surge_full: 0.7, stamp: 0.8,  // W1431
   };
   function _audSet(k, def) { try { const v = localStorage.getItem(k); return v === null ? def : v; } catch (_) { return def; } }
-  // W419 — music OFF by default (opt-in). Background-music loops autoplayed (Arena menu,
-  // battle/boss loops) with no obvious off switch; default silent and let it be turned on
-  // explicitly via hb_music='on'. SFX stay on their own `soundEnabled` gate.
-  function _audMusicOn() { return _audSet('hb_music', 'off') === 'on'; }
+  // W1432 — music ON by default (owner 2026-12-03: "Turn music on by default"), now that the Ascent has its own songs.
+  // W419 had made it opt-in; a stored 'off' (a hunter who turned it off in Settings) still wins. SFX stay on their own
+  // `soundEnabled` gate.
+  function _audMusicOn() { return _audSet('hb_music', 'on') === 'on'; }
   function _audMusicVol() { const v = parseFloat(_audSet('hb_music_vol', '0.35')); return isFinite(v) ? Math.max(0, Math.min(1, v)) : 0.35; }
   function _audSfxVol() { const v = parseFloat(_audSet('hb_sfx_vol', '0.7')); return isFinite(v) ? Math.max(0, Math.min(1, v)) : 0.7; }
   function _audCtx() {
@@ -19461,9 +19484,10 @@
   // ── the cue book — short, punchy, chiptune-adjacent. Per-cue gain trims. ──
   function _audCue(name) {
     if (!soundEnabled) return;                                  // SFX on/off = the app's existing Sound toggle
+    _AUD.cues.push(name); if (_AUD.cues.length > 24) _AUD.cues.shift();   // W1431 — the last cues asked for (__audState)
     const c = _audCtx(); if (!c) return;
     if (c.state === 'suspended') { try { c.resume().catch(function () {}); } catch (_) {} if (c.state === 'suspended') return; }
-    const pri = name === 'ko' || name === 'hit_crit' || name === 'boss_intro';
+    const pri = name === 'ko' || name === 'hit_crit' || name === 'boss_intro' || name === 'phase_shift' || name === 'seal_break' || name === 'stamp';
     if (!_audVoiceOk(pri)) return;
     if (_AUD.log) { try { console.log('[aud] cue:', name); } catch (_) {} }
     // file-preferred path (W248): generated sample wins over the synth
@@ -19548,6 +19572,14 @@
       case 'boss_intro':  _audSpend(1.2);
         _audOsc({ type: 'sine', f0: 50, f1: 38, dur: 1.1, peak: 0.4 });
         _audOsc({ type: 'sawtooth', f0: 98, f1: 110, t: 0.15, dur: 0.9, peak: 0.07, filter: { type: 'lowpass', f0: 300, f1: 700 } }); break;
+      // W1431 — file-preferred one-shots; until a file decodes, the voice the moment had before
+      case 'phase_shift': _audCue('boss_intro'); break;
+      case 'seal_break':  _audCue('hit_crit'); break;
+      case 'surge_full':  _audCue('hit_magic'); _audCue('status_buff'); break;
+      case 'stamp':       _audCue('hit_heavy'); break;
+      case 'smoke':       _audSpend(0.5);   // W1431 — the smoke blind hisses (it played the buff chime)
+        _audNoise({ dur: 0.45, peak: 0.1, filter: { type: 'bandpass', f0: 4200, f1: 900, q: 0.7 } });
+        _audNoise({ t: 0.04, dur: 0.38, peak: 0.05, filter: { type: 'lowpass', f0: 1200, f1: 300 } }); break;
     }
   }
   // ── music layer: gapless buffer loops, drop-in file slots ──
@@ -19558,6 +19590,8 @@
   // (its seam carries ~25ms codec padding — acceptable for a fallback).
   // Status lands in Copy Debug Info → payload.audio.
   function _audLoadSlot(slot) {
+    if (!_AUD.ctx) return;
+    _AUD.loading[slot] = true;   // W1430
     const attempt = (ext) => fetch('assets/audio/' + slot + '.' + ext)
       .then((r) => {
         // W247 — Capacitor's custom scheme (capacitor://localhost) serves
@@ -19575,26 +19609,30 @@
       });
     attempt('m4a')
       .then((buf) => {
+        _AUD.loading[slot] = false;
         _AUD.buffers[slot] = buf; _AUD.status[slot] = 'm4a ok ' + buf.duration.toFixed(1) + 's';
         if (_AUD.want === slot) { _AUD.want = null; _audPlayMusic(slot, true); }   // W248 — deferred start (menu race)
       })
       .catch((e1) => attempt('mp3')
         .then((buf) => {
+          _AUD.loading[slot] = false;
           _AUD.buffers[slot] = buf;
           _AUD.status[slot] = 'mp3 fallback ok (m4a: ' + e1 + ')';
           if (_AUD.want === slot) { _AUD.want = null; _audPlayMusic(slot, true); }
           try { console.log('[aud] ' + slot + ': ' + _AUD.status[slot]); } catch (_) {}
         })
         .catch((e2) => {
+          _AUD.loading[slot] = false;
           _AUD.missing[slot] = true;
           _AUD.status[slot] = 'absent (m4a: ' + e1 + ' · mp3: ' + e2 + ')';
+          if (_AUD.want === slot) { const alt = _AUD.wantAlt; _AUD.want = null; _AUD.wantAlt = null; if (alt) _audPlayMusic(alt, true); }   // W1430
           try { console.log('[aud] ' + slot + ': ' + _AUD.status[slot]); } catch (_) {}
         }));
   }
   function _audLoadMusic() {
     if (_AUD.loaded || !_audCtx()) return;
     _AUD.loaded = true;
-    _AUD.slots.forEach((slot) => { if (!_AUD.buffers[slot] && !_AUD.missing[slot]) _audLoadSlot(slot); });
+    _AUD.slots.forEach((slot) => { if (!_AUD_LAZY.has(slot) && !_AUD.buffers[slot] && !_AUD.missing[slot] && !_AUD.loading[slot]) _audLoadSlot(slot); });   // W1430 — lazy music waits for its screen
   }
   function _audStopMusic(fade) {
     const c = _AUD.ctx; if (!c || !_AUD.musicSrc) return;
@@ -19625,12 +19663,57 @@
       src.start();
       _AUD.musicSrc = src; _AUD.musicGain = g; _AUD.musicLoop = !!loop; _AUD.musicSlot = slot;
     } catch (_) {}
+    if (_AUD.keep) _audRelease(_AUD.keep);   // W1430 — the theme it replaced was still playing at the last release
   }
   // W248 — request a music slot: plays now if decoded, else defers to load-complete.
-  function _audWantMusic(slot) {
+  function _audWantMusic(slot, alt) {
     if (_AUD.musicSrc && _AUD.musicSlot === slot) return;        // already playing it
+    if (_AUD_LAZY.has(slot)) { _audPlayLoop(slot, alt); return; }   // W1430
     if (_AUD.buffers[slot]) { _AUD.want = null; _audPlayMusic(slot, true); }
     else if (!_AUD.missing[slot]) _AUD.want = slot;
+  }
+  // W1430 — start loading these music slots (no-op when decoded, in flight or absent). Music off: nothing loads.
+  function _audEnsure(slots) {
+    if (!_audMusicOn() || !_audCtx()) return;
+    (slots || []).forEach((sl) => { if (sl && !_AUD.buffers[sl] && !_AUD.missing[sl] && !_AUD.loading[sl]) _audLoadSlot(sl); });
+  }
+  // W1430 — drop decoded lazy music that is not in `keep` and not playing, so a long session never piles up buffers.
+  function _audRelease(keep) {
+    const k = new Set(keep || []); _AUD.keep = [...k];
+    Object.keys(_AUD.buffers).forEach((sl) => { if (_AUD_LAZY.has(sl) && !k.has(sl) && !(sl === _AUD.musicSlot && _AUD.musicSrc)) delete _AUD.buffers[sl]; });
+  }
+  // W1430 — loop `slot`: now if decoded, else the moment it decodes; `alt` plays instead when the file is absent.
+  function _audPlayLoop(slot, alt) {
+    if (_AUD.buffers[slot]) { _AUD.want = null; _AUD.wantAlt = null; _audPlayMusic(slot, true); return; }
+    if (_AUD.missing[slot] || !_audMusicOn()) { _AUD.want = null; _AUD.wantAlt = null; if (alt && alt !== slot) _audPlayMusic(alt, true); return; }
+    _AUD.want = slot; _AUD.wantAlt = alt || null;
+    _audEnsure([slot]);
+  }
+  // W1430 — the Ascent's music by floor (owner 2026-12-03: "the more music the merrier ... give it life"). Floors 1-20
+  // keep the first battle loop, then one per rank band; milestone bosses get one per pair (10 and 20 keep the first boss
+  // loop); 100-103 have their own, and the Juggernaut changes theme with each form.
+  function _ascMusicFor(floor, isBoss, stage) {
+    const f = floor | 0;
+    if (f === ASCENT_JUGG_FLOOR) return 'f103_loop_' + Math.max(1, Math.min(4, (stage | 0) || 1));
+    if (f === ASCENT_DRAGON_FLOOR) return 'f102_loop';
+    if (f === ASCENT_DUO_FLOOR) return 'f101_loop';
+    if (f === ASCENT_FLOORS) return 'first_awakened_loop';
+    if (isBoss) return f >= 90 ? 'boss_loop_a' : f >= 70 ? 'boss_loop_b' : f >= 50 ? 'boss_loop_c' : f >= 30 ? 'boss_loop_d' : 'boss_loop';
+    return f >= 81 ? 'battle_loop_s' : f >= 41 ? 'battle_loop_b' : f >= 21 ? 'battle_loop_d' : 'battle_loop';
+  }
+  // every lazy slot a fight on this floor starts with (loaded at the matchup, kept through the fight)
+  function _ascMusicSet(floor, isBoss) {
+    const f = floor | 0;
+    if (f === ASCENT_JUGG_FLOOR) return ['f103_loop_1', 'f103_loop_2'];   // the later forms load as the seals break
+    if (f === ASCENT_FLOORS) return ['first_awakened_loop', 'first_awakened_phase2'];   // the finale loads at the unbind
+    return [_ascMusicFor(f, isBoss)];
+  }
+  // W1430 — a seal breaks: the Juggernaut's new form brings its own theme; the next one starts loading.
+  function _ascJuggMusic(stage) {
+    const k = Math.max(1, Math.min(4, stage | 0)), slot = 'f103_loop_' + k;
+    const keep = [slot]; if (k < 4) keep.push('f103_loop_' + (k + 1));
+    if (!_AUD.missing[slot] && _AUD.musicSlot !== slot) _audPlayLoop(slot, null);
+    _audRelease(keep); _audEnsure(keep);
   }
   // W250 — main-screen file cue: play a decoded sample on the sfx bus. Returns
   // true if it played; callers fall back to their synth otherwise (the same
@@ -19714,7 +19797,7 @@
   try {
     window.__audState = function () {
       return { ctx: _AUD.ctx ? _AUD.ctx.state : 'none', slot: _AUD.musicSlot, playing: !!_AUD.musicSrc,
-               want: _AUD.want, lastPlay: _AUD.lastPlay, voices: _AUD.voices, status: Object.assign({}, _AUD.status) };
+               want: _AUD.want, lastPlay: _AUD.lastPlay, voices: _AUD.voices, status: Object.assign({}, _AUD.status), cues: _AUD.cues.slice() };
     };
   } catch (_) {}
   // duck music −4dB (×0.63) during crit/KO blocking beats
@@ -20260,8 +20343,7 @@
   }
   // W1138 — the Surge fills: lightning strikes the hunter, the sky flashes, the bar jolts.
   function _pkbSurgeStrike(bar) {
-    try { _audCue('hit_magic'); } catch (_) {}
-    try { _audCue('status_buff'); } catch (_) {}
+    try { _audCue('surge_full'); } catch (_) {}   // W1431 — its own crackle and thunder (was the magic hit + the buff chime)
     try { _hapticTick('MEDIUM'); } catch (_) {}
     if (bar) { bar.classList.remove('zap'); void bar.offsetWidth; bar.classList.add('zap'); _arAfter(800, () => { try { bar.classList.remove('zap'); } catch (_) {} }); }
     const stage = _pkbEl('pkb-stage'), spot = _pkbEl('pkb-spot-p');
@@ -20394,7 +20476,7 @@
     el.className = 'pkb2-ovl pkb2-phase';
     el.innerHTML = '<div class="flash"></div><div class="line"><span class="k">PHASE II</span><span class="q">“' + esc(ASCENT_BOSS_PHASE_LINES[m.floor] || 'Enough.') + '”</span></div>';
     root.appendChild(el);
-    try { _audCue('boss_intro'); } catch (_) {}
+    try { _audCue('phase_shift'); } catch (_) {}   // W1431 — its own turn (it shared the intro sound)
     try { _hapticTick('MEDIUM'); } catch (_) {}
     _pkbHold(1700, () => { el.classList.add('bye'); _pkbAfter(250, () => { try { el.remove(); } catch (_) {} cb(); }); });
   }
@@ -20402,6 +20484,7 @@
     const fx = _pkbEl('pkb-fx'); if (!fx) return;
     const d = document.createElement('div'); d.className = 'pkb2-stamp ' + (cls || ''); d.textContent = txt;
     fx.appendChild(d);
+    _pkbAfter(150, () => { try { _audCue('stamp'); } catch (_) {} });   // W1431 — BOSS SLAIN / FLOOR CLEARED / DEFEAT land with a thud
   }
   // The battle screen markup, shared by the Ascent and duels (every director id kept).
 
@@ -20515,13 +20598,14 @@
     el.className = 'pkb2-ovl pkb2-phase';
     el.innerHTML = '<div class="flash"></div><div class="line"><span class="k">ENRAGED</span><span class="q">“' + esc(e.line || 'Now it is only me.') + '”</span></div>';
     root.appendChild(el);
-    try { _audCue('boss_intro'); } catch (_) {}
+    try { _audCue('phase_shift'); } catch (_) {}   // W1431 — the survivor rises
     try { _hapticTick('MEDIUM'); } catch (_) {}
     _pkbHold(1600, () => { el.classList.add('bye'); _pkbAfter(250, () => { try { el.remove(); } catch (_) {} cb(); }); });
   }
   // W1428 — the Juggernaut breaks a seal: its spot, art and plate tag change, then the new form's name and line.
   function _pkbJuggEvolve(e, cb) {
     const spot = _pkbEl('pkb-spot-b'), plate = _pkbEl('pkb-plate-b');
+    try { _ascJuggMusic(e.stage | 0); } catch (_) {}   // W1430 — the new form's theme
     if (spot) { spot.classList.remove('jf1', 'jf2', 'jf3', 'jf4'); spot.classList.add('jf' + (e.stage | 0)); }
     if (spot && e.art) { const im = spot.querySelector('.spr img'); if (im) im.src = e.art; }
     if (plate) { const tg = plate.querySelector('.pkb2-tag'); if (tg) tg.textContent = String(e.tag || e.form || '').toUpperCase(); }
@@ -20534,7 +20618,7 @@
     el.className = 'pkb2-ovl pkb2-phase jugg';
     el.innerHTML = '<div class="flash"></div><div class="line"><span class="k">' + esc(String(e.form || '').toUpperCase()) + '</span><span class="q">' + esc(e.line || '') + '</span></div>';
     root.appendChild(el);
-    try { _audCue('boss_intro'); } catch (_) {}
+    try { _audCue('seal_break'); } catch (_) {}   // W1431 — a seal breaks
     try { _hapticTick('HEAVY'); } catch (_) {}
     _pkbHold(1700, () => { el.classList.add('bye'); _pkbAfter(250, () => { try { el.remove(); } catch (_) {} cb(); }); });
   }
@@ -20576,7 +20660,7 @@
     const at = (ms, fn) => _pkbAfter(ms, () => { if (!el.isConnected) return; try { fn(); } catch (_) {} });
     at(1150, () => { el.classList.add('b1'); _audCue('hit_heavy'); _hapticTick('MEDIUM'); });
     at(1400, () => { el.classList.add('b2'); _audCue('hit_heavy'); _hapticTick('MEDIUM'); });
-    at(1650, () => { el.classList.add('b3'); _audCue('hit_crit'); _hapticTick('HEAVY'); });
+    at(1650, () => { el.classList.add('b3'); _audCue('seal_break'); _hapticTick('HEAVY'); });   // W1431
     at(1900, () => { el.classList.add('snap'); _audCue('hit_slice'); });
     at(2050, () => {
       el.classList.add('burst');
@@ -22374,7 +22458,7 @@
             const stage = _pkbEl('pkb-stage'); if (stage) stage.classList.add('fa-unbound-stage');
           } catch (_) {}
           try { _audCue('ko'); } catch (_) {}
-          try { _audPlayMusic(_AUD.buffers['first_awakened_phase2'] ? 'first_awakened_phase2' : (_AUD.buffers['first_awakened_loop'] ? 'first_awakened_loop' : 'boss_loop'), true); } catch (_) {}   // part 2 → distinct track, else continue the FA theme, else boss_loop
+          try { _audPlayLoop('first_awakened_phase2', _AUD.buffers['first_awakened_loop'] ? 'first_awakened_loop' : 'boss_loop'); _audEnsure(['first_awakened_win']); } catch (_) {}   // W1430 — part 2 (Suno 2026-12-03); the finale loads now   // part 2 → distinct track, else continue the FA theme, else boss_loop
         },
         // onDone (Beat 5) — fresh crimson bars, resume the live phase-2 fight.
         () => {
@@ -22614,7 +22698,8 @@
       try {
         if (cau || tx.indexOf('refuses') !== -1) _audCue('cauterize');
         else if (tx.indexOf('bleeding') !== -1) _audCue('bleed_apply');   // W753 — wet tear, its own voice
-        else if (tx.indexOf('burning') !== -1) _audCue('status_burn');
+        else if (tx.indexOf('burning') !== -1 || e.df) _audCue('status_burn');   // W1431 — dragonfire is fire, not the buff chime
+        else if (tx.indexOf('lost in the smoke') !== -1) _audCue('smoke');
         else if (tx.indexOf('stunned') !== -1 || tx.indexOf('armor shredded') !== -1 || tx.indexOf('reeling') !== -1) _audCue('status_stun');
         else _audCue('status_buff');     // atk up/down, braces, evasive, guards
       } catch (_) {}
@@ -22700,8 +22785,11 @@
       // KO resolution: crossfade the loop out, sting in (slot absent → silent). A draw
       // gets the neutral engage cue, not victory/defeat.
       try { _audStopMusic(0.5);
-        const _winSlot = (s.won && _arMatchup && _arMatchup.floor === ASCENT_FLOORS && _AUD.buffers['first_awakened_win']) ? 'first_awakened_win' : 'victory_sting';   // W535 — summit finale
-        setTimeout(() => _audPlayMusic(drawn ? 'ar_engage' : s.won ? _winSlot : 'defeat_sting', false), 350); } catch (_) {}
+        const _bossFl = !!(_arMatchup && _arMatchup.bot && _arMatchup.bot.isBoss && !_arMatchup._pvp);   // W1430 — boss floors (10-90, 100-103) get their own stings
+        const _winSlot = (s.won && _arMatchup && _arMatchup.floor === ASCENT_FLOORS && _AUD.buffers['first_awakened_win']) ? 'first_awakened_win'   // W535 — summit finale
+          : (_bossFl && _AUD.buffers['boss_victory_sting']) ? 'boss_victory_sting' : 'victory_sting';
+        const _loseSlot = (_bossFl && _AUD.buffers['boss_defeat_sting']) ? 'boss_defeat_sting' : 'defeat_sting';
+        setTimeout(() => _audPlayMusic(drawn ? 'ar_engage' : s.won ? _winSlot : _loseSlot, false), 350); } catch (_) {}
       // W404 — PvP KO: this is a duel, NOT the Ascent. Skip arenaFinalizeBattle
       // (no floor climb / titles / daily lives); present the duel result instead.
       if (s._pvp) {
@@ -22804,13 +22892,15 @@
     // W243 — music: boss floors get boss_loop; regular floors battle_loop.
     // Decode is async — retry ladder for the cold first fight. Absent = silent.
     try {
-      const slot = (_arMatchup && _arMatchup.floor === ASCENT_FLOORS && _AUD.buffers['first_awakened_loop'])
-        ? 'first_awakened_loop'                                  // W535 — the summit's own theme (part 1)
-        : (isBoss ? 'boss_loop' : 'battle_loop');
+      // W1430 — each floor's own theme (_ascMusicFor; W535's summit theme is one of them). A theme still decoding starts
+      // when it lands (the matchup began loading it); an absent file falls back to the old two loops.
+      const fl = (_arMatchup && _arMatchup.floor) | 0;
+      const slot = _ascMusicFor(fl, isBoss, s._jugg ? s._jugg.stage : 1), alt = isBoss ? 'boss_loop' : 'battle_loop';
+      _audRelease(_ascMusicSet(fl, isBoss)); _audEnsure(_ascMusicSet(fl, isBoss));
       _AUD.want = null;   // W248 — cancel any pending menu-music start; battle owns the bus now
-      _audPlayMusic(slot, true);
+      _audPlayLoop(slot, alt);
       // cold first decode on-device can outlast a single retry — ladder it
-      [1200, 2600, 4500].forEach((ms) => _arAfter(ms, () => { if (!_AUD.musicSrc && _arView === 'battle') _audPlayMusic(slot, true); }));
+      [1200, 2600, 4500].forEach((ms) => _arAfter(ms, () => { if (!_AUD.musicSrc && !_AUD.want && _arView === 'battle') _audPlayLoop(slot, alt); }));
     } catch (_) {}
   }
 
@@ -23429,6 +23519,7 @@
   }
   function _arRenderHall() {
     _arView = 'hall';
+    try { _audWantMusic('hall_loop', null); } catch (_) {}   // W1430 — the Hall of the Awakened's own theme
     _arBodyMode(false);
     const finished = (getAscentState().highestCleared || 0) >= ASCENT_FLOORS;
     // W382 — self-heal the Hall finish. The summit clear records the eternal
@@ -23657,7 +23748,7 @@
     try { _pvpTeardown(); } catch (_) {}   // W404 — a live duel never outlives the Arena overlay
     _arSess = null;
     _ascTestBuild = null;   // W1061 — leaving the Arena ends a test build
-    try { _AUD.want = null; _audStopMusic(0.25); } catch (_) {}   // W243/W248 — music never outlives the Arena
+    try { _AUD.want = null; _audStopMusic(0.25); setTimeout(() => { try { _audRelease([]); } catch (_) {} }, 400); } catch (_) {}   // W243/W248 — music never outlives the Arena (W1430: nor do its decoded themes)
     ov.classList.add('hidden');
     ov.setAttribute('aria-hidden', 'true');
     _arTitlesFromCard = null;   // W1318
@@ -34045,6 +34136,18 @@
     // W1285 — owner 2026-11-22 "Write whats new": the three-bar Worldgate (W1283/W1284, live this week) leads, then the Raid
     // Hall of Fame (W1282) and the Twin Maw's commons (W1274); the two smallest fixes step aside to keep the sheet short.
     // W1371 — 3.0.35.
+    // W1432 — 4.0.1: the music leads (every fight now plays it), then the sounds, then floor 103 and what it gives. Someone
+    // skipping 4.0.0 still meets the 4.0 letter (_v4LetterDue), which marks this sheet seen, so 4.0's news is not repeated.
+    '4.0.1': {
+      subtitle: 'Floor 103, a new ultimate, and music.',
+      items: [
+        { emoji: '', title: 'Music for the Ascent', description: "Sixteen new songs. The floors, the bosses, the floors past 100 and the Hall of the Awakened each have their own. Battle music now plays unless you turned it off, and the switch is in Settings." },   // W1430, W1432
+        { emoji: '', title: 'New sounds', description: "A boss turning, a seal breaking, the Surge filling and the end of every fight each have their own sound." },   // W1431
+        { emoji: '', title: 'Floor 103', description: "The Eternal Juggernaut waits past the King Black Dragon. Each seal you break wakes a stronger form, four in all." },   // W1428
+        { emoji: '', title: 'Eternal Form', description: "Beat floor 103 for a new ultimate. Every wound closes, and for the rest of the fight you are faster and hit harder." },   // W1429
+        { emoji: '', title: 'The Forbidden One', description: "The title for beating floor 103." },   // W1429
+      ],
+    },
     '4.0.0': {
       subtitle: 'The whole game runs on your hunts.',
       items: [
