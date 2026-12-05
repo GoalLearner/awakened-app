@@ -7,9 +7,12 @@
  *     the hit-stop freezes the stage's running animations, statuses draw their own particles, reduced motion turns
  *     the shake, zoom and breathing off;
  *   - every tuning number is in window.BATTLE_FEEL, and enabled:false puts the game back as it was;
- *   - Phase 2: with the shipped (empty) Rive manifest every fighter stays its picture and the Rive runtime never
- *     loads; a listed rig takes over its fighter and the battle's events fire its triggers; the real runtime loads its
- *     wasm from the app, never a CDN; a listed rig whose file is missing falls back to the picture;
+ *   - Phase 2: a fighter not in the Rive manifest stays its picture and the Rive runtime never loads; the shipped
+ *     manifest lists the Eternal Juggernaut and the default hunter and both .riv files are there; a listed rig takes
+ *     over its fighter and the battle's events fire its triggers; the real rigs load on floor 103 with every input
+ *     of the contract; the Juggernaut hands back to its picture after its first form change; a browser whose WebGL
+ *     context is taken back keeps the pictures; the real runtime loads its wasm from the app, never a CDN; a listed
+ *     rig whose file is missing falls back to the picture;
  *   - Phase 3: the stage sits in the camera's clip box and rig without moving the layout; a swing drifts the camera,
  *     a crit punches in, a boss's signature pushes in with a blurred background and a vignette, a finisher brings
  *     letterbox bars and a parallax orbit; the camera is home (nothing running) before the player picks; it never
@@ -62,6 +65,23 @@ async function intoFight(page: Page, floor: number) {
   if (await page.locator('#arena-body .pkb2-intro').count()) await page.locator('#arena-body .pkb2-intro').click();
   await ready(page);
 }
+// floor 103, the Eternal Juggernaut: past floor 100 the climb goes on in the Beyond band
+async function into103(page: Page, before?: () => Promise<void>) {
+  await page.evaluate(() => { const s = JSON.parse(localStorage.getItem('hb_arena_v2') || '{}'); Object.assign(s, { currentFloor: 100, highestCleared: 100, beyondCleared: 102, wins: 100 }); localStorage.setItem('hb_arena_v2', JSON.stringify(s)); });
+  await page.reload();
+  await page.waitForFunction(() => !!(window as any).Arena && !!document.querySelector('[data-tab="profile"]'));
+  if (before) await before();
+  await page.evaluate(async () => {
+    (document.querySelector('[data-tab="profile"]') as HTMLElement).click();
+    await new Promise((r) => setTimeout(r, 400));
+    (document.getElementById('sc-arena-btn') as HTMLElement).click();
+  });
+  await page.locator('#arena-body .tw-band--beyond [data-floor="103"]').click();
+  await page.locator('#arena-body [data-ar="introgo"]').click();
+  await expect(page.locator('#arena-body .pkb2')).toBeVisible();
+  if (await page.locator('#arena-body .pkb2-intro').count()) await page.locator('#arena-body .pkb2-intro').click();
+  await ready(page);
+}
 const ready = (page: Page) => expect(page.locator('#arena-body .ar-bmoves:not(.lock) [data-ar="move"]').first()).toBeVisible({ timeout: 12_000 });
 const tapMove = (page: Page) => page.locator('#arena-body .pkb-moves .ar-bmoves:not(.lock) [data-ar="move"]').first().click();
 const shot = async (page: Page, name: string) => { if (SHOTS) await page.screenshot({ path: SHOTS + '/' + name + '.png' }); };
@@ -75,6 +95,8 @@ const keepTrading = (page: Page) => page.evaluate(() => {
 
 test.describe('battle feel (Phase 1) @390x844 touch', () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: 3 });
+  // Phase 1 on its own, on the pictures: the default hunter is a Rive rig now, and a rig breathes inside its own file
+  test.beforeEach(async ({ page }) => { await page.addInitScript(() => { document.addEventListener('DOMContentLoaded', () => { const f = (window as any).BATTLE_FEEL; if (f && f.rive) f.rive.enabled = false; }); }); });
 
   test('a hit: sparks on the canvas, a white flash, the number pops, the loop stops when the sparks die', async ({ page }) => {
     await boot(page, 37);
@@ -226,10 +248,11 @@ test.describe('battle feel (Phase 1) @390x844 touch', () => {
 test.describe('battle feel (Phase 2, Rive) @390x844 touch', () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
 
-  test('the shipped manifest is empty: both fighters stay static and no Rive file is requested', async ({ page }) => {
+  test('fighters not in the manifest stay static and no Rive file is requested', async ({ page }) => {
     const reqs: string[] = [], errs: string[] = [];
     page.on('request', (r) => { if (/lib\/rive\/|assets\/rive\//.test(r.url())) reqs.push(r.url()); });
     page.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });
+    await page.route('**/assets/rive/manifest.json', (r) => r.fulfill({ contentType: 'application/json', body: JSON.stringify({ characters: ['someone_else'] }) }));
     await boot(page, 37);
     await intoFight(page, 37);
     await page.waitForTimeout(300);
@@ -238,6 +261,65 @@ test.describe('battle feel (Phase 2, Rive) @390x844 touch', () => {
     expect(reqs.filter((u) => !/manifest\.json/.test(u))).toEqual([]);
     expect(reqs.some((u) => /assets\/rive\/manifest\.json/.test(u))).toBe(true);
     expect(errs.filter((e) => /rive/i.test(e))).toEqual([]);
+  });
+
+  test('the shipped manifest lists the Juggernaut and the default hunter, and both .riv files are there', async ({ page }) => {
+    await page.goto('/');
+    const got = await page.evaluate(async () => {
+      const m = await (await fetch('assets/rive/manifest.json', { cache: 'no-store' })).json();
+      const files: Record<string, { ok: boolean; magic: string; kb: number }> = {};
+      for (const id of m.characters) {
+        const r = await fetch('assets/rive/' + id + '.riv', { cache: 'no-store' }); const b = new Uint8Array(await r.arrayBuffer());
+        files[id] = { ok: r.ok, magic: String.fromCharCode(...b.slice(0, 4)), kb: Math.round(b.length / 1024) };
+      }
+      return { ids: m.characters, files };
+    });
+    expect(got.ids).toEqual(['eternal_juggernaut', 'avatar-base']);
+    for (const id of got.ids) { expect(got.files[id].ok).toBe(true); expect(got.files[id].magic).toBe('RIVE'); expect(got.files[id].kb).toBeGreaterThan(50); }
+  });
+
+  test('floor 103: the real rigs load with the whole contract, fire on a trade, and the Juggernaut hands back to its picture after its form change', async ({ page }) => {
+    test.setTimeout(90_000);
+    const errs: string[] = [];
+    page.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });
+    page.on('pageerror', (e) => errs.push(String(e)));
+    await boot(page, 37);
+    await into103(page, async () => { await page.evaluate(() => { (window as any).BATTLE_FEEL.rive.needsGL = false; }); });   // headless Chromium drops WebGL; the rigs still load
+    const ids = await page.evaluate(() => ['pkb-spot-p', 'pkb-spot-b'].map((i) => (window as any).FighterRive.idFor(document.getElementById(i))));
+    expect(ids[1]).toBe('eternal_juggernaut');
+    await page.waitForFunction(() => (window as any).FighterRive.state(document.getElementById('pkb-spot-b')) === 'rive', null, { timeout: 20_000 });
+    const contract = ['attack', 'heavyAttack', 'hit', 'crit', 'guard', 'cast', 'formChange', 'death', 'form'];
+    expect((await page.evaluate(() => (window as any).FighterRive._inputs(document.getElementById('pkb-spot-b')))).sort()).toEqual([...contract].sort());
+    if (ids[0] === 'avatar-base') {
+      await page.waitForFunction(() => (window as any).FighterRive.state(document.getElementById('pkb-spot-p')) === 'rive', null, { timeout: 20_000 });
+      expect((await page.evaluate(() => (window as any).FighterRive._inputs(document.getElementById('pkb-spot-p')))).sort()).toEqual([...contract].sort());
+    }
+    expect(await page.evaluate(() => getComputedStyle(document.querySelector('#pkb-spot-b .spr > img')!).opacity)).toBe('0');
+    await keepTrading(page);
+    await tapMove(page);
+    await ready(page);
+    await shot(page, 'p2-real-rigs-103');
+    // the first form change: the rig plays it, then the form 2 picture takes over
+    await page.evaluate(() => (window as any).BattleFeel.formChange(document.getElementById('pkb-stage'), { side: 'b', form: 1 }));
+    expect(await page.evaluate(() => (window as any).FighterRive.state(document.getElementById('pkb-spot-b')))).toBe('rive');
+    await page.waitForFunction(() => (window as any).FighterRive.state(document.getElementById('pkb-spot-b')) === 'static', null, { timeout: 3_000 });
+    expect(await page.evaluate(() => getComputedStyle(document.querySelector('#pkb-spot-b .spr > img')!).opacity)).toBe('1');
+    expect(errs.filter((e) => /rive|wasm/i.test(e))).toEqual([]);
+  });
+
+  test('when the runtime loses its WebGL context, every rig gives its fighter back the picture (no armless rigs)', async ({ page }) => {
+    test.setTimeout(60_000);
+    await boot(page, 37);
+    await into103(page);
+    // the runtime's mesh context was made and is watched; headless Chromium sometimes takes it back on its own
+    await page.waitForFunction(() => (window as any).FighterRive._meshGL().length > 0, null, { timeout: 20_000 });
+    await page.waitForFunction(() => ['pkb-spot-p', 'pkb-spot-b'].every((i) => (window as any).FighterRive.state(document.getElementById(i)) !== 'loading'), null, { timeout: 20_000 });
+    await page.evaluate(() => { const g = (window as any).FighterRive._meshGL()[0]; const x = g.getExtension('WEBGL_lose_context'); if (x && !g.isContextLost()) x.loseContext(); });
+    await page.waitForFunction(() => (window as any).FighterRive._glLost());
+    const st = await page.evaluate(() => [...document.querySelectorAll('#pkb-stage .pkb-spot')].map((s) => (window as any).FighterRive.state(s)));
+    expect(st).toEqual(['static', 'static']);
+    expect(await page.evaluate(() => [...document.querySelectorAll('#pkb-stage .pkb-spot .spr > img')].map((i) => getComputedStyle(i).opacity))).toEqual(['1', '1']);
+    expect(await page.locator('#pkb-stage canvas.bf-rive').count()).toBe(0);
   });
 
   test('a listed rig takes over its fighter; the swing, the hit and the guard fire its triggers', async ({ page }) => {
@@ -252,11 +334,13 @@ test.describe('battle feel (Phase 2, Rive) @390x844 touch', () => {
           const mk = (n: string) => ({ name: n, value: 0, fire() { self.fired.push(n); } });
           self.ins = ['attack', 'heavyAttack', 'hit', 'crit', 'guard', 'cast', 'formChange', 'death', 'form'].map(mk);
           self.resizeDrawingSurfaceToCanvas = () => {}; self.stateMachineInputs = () => self.ins; self.cleanup = () => {};
-          w.__rigs.push(self); setTimeout(() => o.onLoad && o.onLoad(), 0);
+          const g = o.canvas.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(o.canvas.width / 4, o.canvas.height / 4, o.canvas.width / 2, o.canvas.height / 2);   // it 'draws' the fighter
+          (o.canvas.classList.contains('bf-rive') ? w.__rigs : (w.__warm = w.__warm || [])).push(self); setTimeout(() => o.onLoad && o.onLoad(), 0);   // the intro's warm-up rig kept apart
         },
       };
     });
     await boot(page, 37);
+    await page.evaluate(() => { (window as any).BATTLE_FEEL.rive.needsGL = false; });
     await intoFight(page, 37);
     const ids = await page.evaluate(() => [...document.querySelectorAll('#pkb-stage .pkb-spot')].map((s) => (window as any).FighterRive.idFor(s)));
     await page.route('**/assets/rive/manifest.json', (r) => r.fulfill({ contentType: 'application/json', body: JSON.stringify({ characters: ids }) }));
@@ -296,6 +380,7 @@ test.describe('battle feel (Phase 2, Rive) @390x844 touch', () => {
     const reqs: string[] = [];
     page.on('request', (r) => reqs.push(r.url()));
     await boot(page, 37);
+    await page.evaluate(() => { (window as any).BATTLE_FEEL.rive.needsGL = false; });
     await intoFight(page, 37);
     const foeId = await page.evaluate(() => (window as any).FighterRive.idFor(document.getElementById('pkb-spot-b')));
     await page.route('**/assets/rive/manifest.json', (r) => r.fulfill({ contentType: 'application/json', body: JSON.stringify({ characters: [foeId] }) }));

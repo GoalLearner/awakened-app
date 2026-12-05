@@ -19288,6 +19288,7 @@
     const b = _arBody(); if (b) b.classList.add('ar-body--mx');
     if (opts.panel) { const root = b && b.querySelector('.mx'); if (root) root.classList.add('mx-panel-open'); }
     _mxCountUp(c, opts.still);
+    try { window.FighterRive && FighterRive.warm(b); } catch (_) {}   // battle feel: the rigs' first GPU draw happens here, on a still screen
     if (eff.key === 'super' && !opts.still) { try { playSfx('ar_super'); } catch (_) {} }
   }
   // Regular floor / milestone boss: one screen (W1058).

@@ -1,0 +1,1198 @@
+<Rive version="1" kind="fragment">
+<Artboard defaultStateMachineId="0:12" styleId="0:13" width="400" height="600" name="avatar-base" id="0:11">
+<LayoutComponentStyle name="Artboard Style" id="0:13"/>
+<Node name="body" id="0:14">
+  <RootBone x="205" y="392" rotation="-1.570796" length="20" name="hips" id="0:15">
+    <RootBone x="2" y="0" rotation="0" length="268" name="spine" id="0:16">
+      <RootBone x="128" y="-87" rotation="-3.083686" length="138.23169" name="bag" id="0:17">
+        <Image x="33.190653" y="-84.061766" rotation="-1.628703" assetId="0:18" name="weapon" id="0:19">
+        </Image>
+      </RootBone>
+      <Image x="90" y="-5" rotation="1.570796" assetId="0:20" name="arm_l" id="0:21">
+        <Mesh triangleIndexBytes="AB0eAB4BHRweHBseAR4CHh8CHhsaHhofAh8gAiADHxogGhkgAyAEICEEIBkYIBghBCEiBCIFIRgiGBciBSIGIiMGIhcWIhYjBiMkBiQHIxYkFhUkByQIJCUIJBUUJBQlCCUmCCYJJRQmFBMmCSYKJicKJhMSJhInCicoCigLJxIoEhEoCygMKCkMKBEQKBApDCkODA4NKRAOEA8O" name="Mesh">
+          <ContourMeshVertex x="-57.786406" y="-124.84605" u="0.355534" v="0.291923"><Weight values="255" indices="1"/></ContourMeshVertex>
+          <ContourMeshVertex x="-52.726761" y="-109.667117" u="0.368183" v="0.317221"><Weight values="255" indices="1"/></ContourMeshVertex>
+          <ContourMeshVertex x="-47.967117" y="-94.388184" u="0.380082" v="0.342686"><Weight values="255" indices="1"/></ContourMeshVertex>
+          <ContourMeshVertex x="-43.207473" y="-79.109252" u="0.391981" v="0.368151"><Weight values="255" indices="1"/></ContourMeshVertex>
+          <ContourMeshVertex x="-38.747829" y="-63.730319" u="0.40313" v="0.393783"><Weight values="255" indices="1"/></ContourMeshVertex>
+          <ContourMeshVertex x="-37.03079" y="-56.579203" u="0.407423" v="0.405701"><Weight values="7140" indices="513"/></ContourMeshVertex>
+          <ContourMeshVertex x="-36.756877" y="-46.408532" u="0.408108" v="0.422652"><Weight values="32895" indices="513"/></ContourMeshVertex>
+          <ContourMeshVertex x="-36.537169" y="-36.655057" u="0.408657" v="0.438908"><Weight values="7140" indices="258"/></ContourMeshVertex>
+          <ContourMeshVertex x="-36.68408" y="-26.329842" u="0.40829" v="0.456117"><Weight values="255" indices="2"/></ContourMeshVertex>
+          <ContourMeshVertex x="-35.33817" y="-10.386465" u="0.411655" v="0.482689"><Weight values="255" indices="2"/></ContourMeshVertex>
+          <ContourMeshVertex x="-34.949804" y="5.640908" u="0.412625" v="0.509402"><Weight values="255" indices="2"/></ContourMeshVertex>
+          <ContourMeshVertex x="-35.159223" y="14.219009" u="0.412102" v="0.523698"><Weight values="255" indices="2"/></ContourMeshVertex>
+          <ContourMeshVertex x="-34.5" y="22.2" u="0.41375" v="0.537"><Weight values="255" indices="2"/></ContourMeshVertex>
+          <ContourMeshVertex x="-34.5" y="39.254003" u="0.41375" v="0.565423"><Weight values="255" indices="2"/></ContourMeshVertex>
+          <ContourMeshVertex x="-53.5" y="39.254003" u="0.36625" v="0.565423"><Weight values="255" indices="2"/></ContourMeshVertex>
+          <ContourMeshVertex x="-72.5" y="39.254003" u="0.31875" v="0.565423"><Weight values="255" indices="2"/></ContourMeshVertex>
+          <ContourMeshVertex x="-72.5" y="22.2" u="0.31875" v="0.537"><Weight values="255" indices="2"/></ContourMeshVertex>
+          <ContourMeshVertex x="-72.749568" y="15.864549" u="0.318126" v="0.526441"><Weight values="255" indices="2"/></ContourMeshVertex>
+          <ContourMeshVertex x="-73.082931" y="8.985919" u="0.317293" v="0.514977"><Weight values="255" indices="2"/></ContourMeshVertex>
+          <ContourMeshVertex x="-73.871724" y="-7.006328" u="0.315321" v="0.488323"><Weight values="255" indices="2"/></ContourMeshVertex>
+          <ContourMeshVertex x="-74.869436" y="-22.980249" u="0.312826" v="0.4617"><Weight values="255" indices="2"/></ContourMeshVertex>
+          <ContourMeshVertex x="-74.374328" y="-33.336008" u="0.314064" v="0.44444"><Weight values="7140" indices="258"/></ContourMeshVertex>
+          <ContourMeshVertex x="-74.413486" y="-38.59375" u="0.313966" v="0.435677"><Weight values="32895" indices="513"/></ContourMeshVertex>
+          <ContourMeshVertex x="-93.12289" y="-37.881836" u="0.267193" v="0.436864"><Weight values="7140" indices="513"/></ContourMeshVertex>
+          <ContourMeshVertex x="-105.639928" y="-41.432952" u="0.2359" v="0.430945"><Weight values="255" indices="1"/></ContourMeshVertex>
+          <ContourMeshVertex x="-111.299573" y="-56.411885" u="0.221751" v="0.40598"><Weight values="255" indices="1"/></ContourMeshVertex>
+          <ContourMeshVertex x="-116.359217" y="-71.590818" u="0.209102" v="0.380682"><Weight values="255" indices="1"/></ContourMeshVertex>
+          <ContourMeshVertex x="-113.318861" y="-89.469751" u="0.216703" v="0.350884"><Weight values="255" indices="1"/></ContourMeshVertex>
+          <ContourMeshVertex x="-112.378505" y="-106.648683" u="0.219054" v="0.322252"><Weight values="255" indices="1"/></ContourMeshVertex>
+          <ContourMeshVertex x="-85.082456" y="-115.747367" u="0.287294" v="0.307088"><Weight values="255" indices="1"/></ContourMeshVertex>
+          <MeshVertex x="-83.022811" y="-99.568434" u="0.292443" v="0.334053"><Weight values="255" indices="1"/></MeshVertex>
+          <MeshVertex x="-82.163167" y="-82.989501" u="0.294592" v="0.361684"><Weight values="255" indices="1"/></MeshVertex>
+          <MeshVertex x="-77.253523" y="-67.760568" u="0.306866" v="0.387066"><Weight values="255" indices="1"/></MeshVertex>
+          <MeshVertex x="-72.193879" y="-52.581636" u="0.319515" v="0.412364"><Weight values="255" indices="1"/></MeshVertex>
+          <MeshVertex x="-65.07684" y="-47.23052" u="0.337308" v="0.421282"><Weight values="7140" indices="513"/></MeshVertex>
+          <MeshVertex x="-55.585182" y="-42.501141" u="0.361037" v="0.429165"><Weight values="32895" indices="513"/></MeshVertex>
+          <MeshVertex x="-55.455748" y="-34.995532" u="0.361361" v="0.441674"><Weight values="7140" indices="258"/></MeshVertex>
+          <MeshVertex x="-55.776758" y="-24.655045" u="0.360558" v="0.458908"><Weight values="255" indices="2"/></MeshVertex>
+          <MeshVertex x="-54.604947" y="-8.696396" u="0.363488" v="0.485506"><Weight values="255" indices="2"/></MeshVertex>
+          <MeshVertex x="-54.016367" y="7.313413" u="0.364959" v="0.512189"><Weight values="255" indices="2"/></MeshVertex>
+          <MeshVertex x="-53.954395" y="15.041779" u="0.365114" v="0.52507"><Weight values="255" indices="2"/></MeshVertex>
+          <MeshVertex x="-53.5" y="22.2" u="0.36625" v="0.537"><Weight values="255" indices="2"/></MeshVertex>
+          <Skin xx="1" xy="0" yx="0" yy="1" tx="200" ty="300" name="Skin">
+            <Tendon boneId="0:22" xx="0.316228" xy="0.948683" yx="-0.948683" yy="0.316228" tx="122" ty="198" name="upperarm_l"/>
+            <Tendon boneId="0:23" xx="0.060863" xy="0.998146" yx="-0.998146" yy="0.060863" tx="142" ty="258" name="forearm_l"/>
+          </Skin>
+        </Mesh>
+      </Image>
+      <Image x="90" y="-5" rotation="1.570796" assetId="0:24" name="arm_r" id="0:25">
+        <Mesh triangleIndexBytes="AB0eAB4BHRweHBseAR4CHh8CHhsaHhofAh8gAiADHxogGhkgAyAEICEEIBkYIBghBCEiBCIFIRgiGBciBSIGIiMGIhcWIhYjBiMkBiQHIxYkFhUkByQIJCUIJBUUJBQlCCUmCCYJJRQmFBMmCSYKJicKJhMSJhInCicoCigLJxIoEhEoCygMKCkMKBEQKBApDCkODA4NKRAOEA8O" name="Mesh">
+          <ContourMeshVertex x="106.056628" y="-105.063816" u="0.765142" v="0.324894"><Weight values="255" indices="1"/></ContourMeshVertex>
+          <ContourMeshVertex x="114.294132" y="-89.858419" u="0.785735" v="0.350236"><Weight values="255" indices="1"/></ContourMeshVertex>
+          <ContourMeshVertex x="116.007303" y="-73.9504" u="0.790018" v="0.376749"><Weight values="255" indices="1"/></ContourMeshVertex>
+          <ContourMeshVertex x="115.104658" y="-57.760679" u="0.787762" v="0.403732"><Weight values="255" indices="1"/></ContourMeshVertex>
+          <ContourMeshVertex x="114.125971" y="-41.562768" u="0.785315" v="0.430729"><Weight values="4335" indices="513"/></ContourMeshVertex>
+          <ContourMeshVertex x="112.376298" y="-33.215932" u="0.780941" v="0.44464"><Weight values="32895" indices="513"/></ContourMeshVertex>
+          <ContourMeshVertex x="110.355421" y="-25.968974" u="0.775889" v="0.456718"><Weight values="7140" indices="258"/></ContourMeshVertex>
+          <ContourMeshVertex x="110.657501" y="-9.452632" u="0.776644" v="0.484246"><Weight values="255" indices="2"/></ContourMeshVertex>
+          <ContourMeshVertex x="112.427082" y="6.451215" u="0.781068" v="0.510752"><Weight values="255" indices="2"/></ContourMeshVertex>
+          <ContourMeshVertex x="111.744256" y="15.229015" u="0.779361" v="0.525382"><Weight values="255" indices="2"/></ContourMeshVertex>
+          <ContourMeshVertex x="110.968557" y="23.797759" u="0.777421" v="0.539663"><Weight values="255" indices="2"/></ContourMeshVertex>
+          <ContourMeshVertex x="109.5" y="32.2" u="0.77375" v="0.553667"><Weight values="255" indices="2"/></ContourMeshVertex>
+          <ContourMeshVertex x="103.5" y="41.17865" u="0.75875" v="0.568631"><Weight values="255" indices="2"/></ContourMeshVertex>
+          <ContourMeshVertex x="103.5" y="53.5" u="0.75875" v="0.589167"><Weight values="255" indices="2"/></ContourMeshVertex>
+          <ContourMeshVertex x="91.5" y="53.5" u="0.72875" v="0.589167"><Weight values="255" indices="2"/></ContourMeshVertex>
+          <ContourMeshVertex x="79.5" y="53.5" u="0.69875" v="0.589167"><Weight values="255" indices="2"/></ContourMeshVertex>
+          <ContourMeshVertex x="75.5" y="41.17865" u="0.68875" v="0.568631"><Weight values="255" indices="2"/></ContourMeshVertex>
+          <ContourMeshVertex x="73.5" y="32.2" u="0.68375" v="0.553667"><Weight values="255" indices="2"/></ContourMeshVertex>
+          <ContourMeshVertex x="71.860098" y="26.276482" u="0.67965" v="0.543794"><Weight values="255" indices="2"/></ContourMeshVertex>
+          <ContourMeshVertex x="69.507298" y="20.604628" u="0.673768" v="0.534341"><Weight values="255" indices="2"/></ContourMeshVertex>
+          <ContourMeshVertex x="65.50242" y="12.423444" u="0.663756" v="0.520706"><Weight values="255" indices="2"/></ContourMeshVertex>
+          <ContourMeshVertex x="61.424772" y="-3.186648" u="0.653562" v="0.494689"><Weight values="255" indices="2"/></ContourMeshVertex>
+          <ContourMeshVertex x="58.259973" y="-19.338644" u="0.64565" v="0.467769"><Weight values="7140" indices="258"/></ContourMeshVertex>
+          <ContourMeshVertex x="56.286751" y="-26.627014" u="0.640717" v="0.455622"><Weight values="32895" indices="513"/></ContourMeshVertex>
+          <ContourMeshVertex x="52.93936" y="-34.973441" u="0.632348" v="0.441711"><Weight values="4335" indices="513"/></ContourMeshVertex>
+          <ContourMeshVertex x="50.633068" y="-50.817585" u="0.626583" v="0.415304"><Weight values="255" indices="1"/></ContourMeshVertex>
+          <ContourMeshVertex x="48.646148" y="-66.696122" u="0.621615" v="0.38884"><Weight values="255" indices="1"/></ContourMeshVertex>
+          <ContourMeshVertex x="46.659229" y="-82.57466" u="0.616648" v="0.362376"><Weight values="255" indices="1"/></ContourMeshVertex>
+          <ContourMeshVertex x="44.946058" y="-98.482678" u="0.612365" v="0.335862"><Weight values="255" indices="1"/></ContourMeshVertex>
+          <ContourMeshVertex x="75.501343" y="-101.773247" u="0.688753" v="0.330378"><Weight values="255" indices="1"/></ContourMeshVertex>
+          <MeshVertex x="80.47668" y="-86.216539" u="0.701192" v="0.356306"><Weight values="255" indices="1"/></MeshVertex>
+          <MeshVertex x="82.326726" y="-70.323261" u="0.705817" v="0.382795"><Weight values="255" indices="1"/></MeshVertex>
+          <MeshVertex x="82.868863" y="-54.289132" u="0.707172" v="0.409518"><Weight values="255" indices="1"/></MeshVertex>
+          <MeshVertex x="83.532666" y="-38.268105" u="0.708832" v="0.43622"><Weight values="4335" indices="513"/></MeshVertex>
+          <MeshVertex x="84.331525" y="-29.921473" u="0.710829" v="0.450131"><Weight values="32895" indices="513"/></MeshVertex>
+          <MeshVertex x="84.307697" y="-22.653809" u="0.710769" v="0.462244"><Weight values="7140" indices="258"/></MeshVertex>
+          <MeshVertex x="86.041137" y="-6.31964" u="0.715103" v="0.489467"><Weight values="255" indices="2"/></MeshVertex>
+          <MeshVertex x="88.964751" y="9.43733" u="0.722412" v="0.515729"><Weight values="255" indices="2"/></MeshVertex>
+          <MeshVertex x="90.625777" y="17.916821" u="0.726564" v="0.529861"><Weight values="255" indices="2"/></MeshVertex>
+          <MeshVertex x="91.414327" y="25.03712" u="0.728536" v="0.541729"><Weight values="255" indices="2"/></MeshVertex>
+          <MeshVertex x="91.5" y="32.2" u="0.72875" v="0.553667"><Weight values="255" indices="2"/></MeshVertex>
+          <MeshVertex x="89.5" y="41.17865" u="0.72375" v="0.568631"><Weight values="255" indices="2"/></MeshVertex>
+          <Skin xx="1" xy="0" yx="0" yy="1" tx="200" ty="300" name="Skin">
+            <Tendon boneId="0:26" xx="0.107073" xy="0.994251" yx="-0.994251" yy="0.107073" tx="278" ty="205" name="upperarm_r"/>
+            <Tendon boneId="0:27" xx="0.089384" xy="0.995997" yx="-0.995997" yy="0.089384" tx="285" ty="270" name="forearm_r"/>
+          </Skin>
+        </Mesh>
+      </Image>
+      <RootBone x="270" y="0" rotation="0" length="80" name="neck" id="0:28">
+        <Image x="-180" y="-5" rotation="1.570796" assetId="0:29" name="head" id="0:30">
+        </Image>
+      </RootBone>
+      <Image x="90" y="-5" rotation="1.570796" assetId="0:31" name="cape" id="0:32">
+        <Mesh triangleIndexBytes="ACcoACgBJyYoJikoJiUqJiopJSQqJCMqASgCKCsCKCksKCwrKSosKi0sKiMiKiItAisuAi4DKywuLC8uLC0wLDAvLSIwIiEwAy4ELjEELi8yLjIxLzAyMDMyMCEgMCAzBDE0BDQFMTI0MjU0MjM2MjY1MyA2IB82BTQGNDcGNDU4NDg3NTY4Njk4Nh8eNh45Bjc6BjoHNzg6ODs6ODk8ODw7OR48Hh08BzoIOj0IOjs+Oj49Ozw+PD8+PB0cPBw/CD1ACEAJPT5APkFAPj9CPkJBPxxCHBtCCUAKQEMKQEFEQERDQUJEQkVEQhsaQhpFCkNGCkYLQ0RGREdGREVIREhHRRpIGhlIC0YMRkkMRkdKRkpJR0hKSEtKSBkYSBhLDElMDEwNSUpMSk1MSktOSk5NSxhOGBdODUwOTE8OTE1QTFBPTU5QTlFQThcWThZRDk9SDlIPT1BSUFNSUFFUUFRTURZUFhVUD1IQUhEQUlMSUhIRU1QSVBMSVBUUVBQT" name="Mesh">
+          <ContourMeshVertex x="-116.132105" y="-123.466786" u="0.20967" v="0.294222"><Weight values="255" indices="1"/></ContourMeshVertex>
+          <ContourMeshVertex x="-108.498559" y="-144.216775" u="0.228754" v="0.259639"><Weight values="255" indices="1"/></ContourMeshVertex>
+          <ContourMeshVertex x="-97.584409" y="-160.158205" u="0.256039" v="0.23307"><Weight values="255" indices="1"/></ContourMeshVertex>
+          <ContourMeshVertex x="-94.014637" y="-186.864685" u="0.264963" v="0.188559"><Weight values="255" indices="1"/></ContourMeshVertex>
+          <ContourMeshVertex x="-96.710213" y="-222.754619" u="0.258224" v="0.128742"><Weight values="255" indices="1"/></ContourMeshVertex>
+          <ContourMeshVertex x="-81.841062" y="-232.898993" u="0.295397" v="0.111835"><Weight values="255" indices="1"/></ContourMeshVertex>
+          <ContourMeshVertex x="-64.1351" y="-238.885303" u="0.339662" v="0.101858"><Weight values="255" indices="1"/></ContourMeshVertex>
+          <ContourMeshVertex x="-35.569203" y="-228.953626" u="0.411077" v="0.118411"><Weight values="9690" indices="513"/></ContourMeshVertex>
+          <ContourMeshVertex x="5.551134" y="-197.329271" u="0.513878" v="0.171118"><Weight values="32895" indices="513"/></ContourMeshVertex>
+          <ContourMeshVertex x="28.802929" y="-203.799199" u="0.572007" v="0.160335"><Weight values="15300" indices="258"/></ContourMeshVertex>
+          <ContourMeshVertex x="45.444075" y="-195.498002" u="0.61361" v="0.17417"><Weight values="255" indices="2"/></ContourMeshVertex>
+          <ContourMeshVertex x="59.015397" y="-183.673484" u="0.647538" v="0.193878"><Weight values="255" indices="2"/></ContourMeshVertex>
+          <ContourMeshVertex x="71.900176" y="-171.061003" u="0.67975" v="0.214898"><Weight values="255" indices="2"/></ContourMeshVertex>
+          <ContourMeshVertex x="85.074284" y="-158.780592" u="0.712686" v="0.235366"><Weight values="255" indices="2"/></ContourMeshVertex>
+          <ContourMeshVertex x="93.677983" y="-141.254598" u="0.734195" v="0.264576"><Weight values="255" indices="2"/></ContourMeshVertex>
+          <ContourMeshVertex x="102.217931" y="-123.655435" u="0.755545" v="0.293908"><Weight values="255" indices="2"/></ContourMeshVertex>
+          <ContourMeshVertex x="109.396677" y="-107.370983" u="0.773492" v="0.321048"><Weight values="255" indices="2"/></ContourMeshVertex>
+          <ContourMeshVertex x="105.151451" y="-102.498621" u="0.762879" v="0.329169"><Weight values="255" indices="2"/></ContourMeshVertex>
+          <ContourMeshVertex x="100.906225" y="-97.626259" u="0.752266" v="0.33729"><Weight values="255" indices="2"/></ContourMeshVertex>
+          <ContourMeshVertex x="96.660999" y="-92.753898" u="0.741652" v="0.34541"><Weight values="255" indices="2"/></ContourMeshVertex>
+          <ContourMeshVertex x="92.415773" y="-87.881536" u="0.731039" v="0.353531"><Weight values="255" indices="2"/></ContourMeshVertex>
+          <ContourMeshVertex x="56.873026" y="-71.61185" u="0.642183" v="0.380647"><Weight values="255" indices="2"/></ContourMeshVertex>
+          <ContourMeshVertex x="32.944724" y="-71.54938" u="0.582362" v="0.380751"><Weight values="255" indices="2"/></ContourMeshVertex>
+          <ContourMeshVertex x="9.879505" y="-72.477493" u="0.524699" v="0.379204"><Weight values="255" indices="2"/></ContourMeshVertex>
+          <ContourMeshVertex x="-3.691817" y="-84.302011" u="0.49077" v="0.359497"><Weight values="255" indices="2"/></ContourMeshVertex>
+          <ContourMeshVertex x="-15.777266" y="-97.831906" u="0.460557" v="0.336947"><Weight values="255" indices="2"/></ContourMeshVertex>
+          <ContourMeshVertex x="-13.626771" y="-127.700782" u="0.465933" v="0.287165"><Weight values="255" indices="2"/></ContourMeshVertex>
+          <ContourMeshVertex x="-11.971567" y="-157.001198" u="0.470071" v="0.238331"><Weight values="15300" indices="258"/></ContourMeshVertex>
+          <ContourMeshVertex x="3.905374" y="-169.470822" u="0.509763" v="0.217549"><Weight values="32895" indices="513"/></ContourMeshVertex>
+          <ContourMeshVertex x="17.67833" y="-150.905872" u="0.544196" v="0.24849"><Weight values="9690" indices="513"/></ContourMeshVertex>
+          <ContourMeshVertex x="16.923614" y="-120.073216" u="0.542309" v="0.299878"><Weight values="255" indices="1"/></ContourMeshVertex>
+          <ContourMeshVertex x="13.989079" y="-92.435636" u="0.534973" v="0.345941"><Weight values="255" indices="1"/></ContourMeshVertex>
+          <ContourMeshVertex x="-0.880072" y="-82.291261" u="0.4978" v="0.362848"><Weight values="255" indices="1"/></ContourMeshVertex>
+          <ContourMeshVertex x="-16.38446" y="-73.077987" u="0.459039" v="0.378203"><Weight values="255" indices="1"/></ContourMeshVertex>
+          <ContourMeshVertex x="-38.241215" y="-73.175716" u="0.404397" v="0.37804"><Weight values="255" indices="1"/></ContourMeshVertex>
+          <ContourMeshVertex x="-60.097969" y="-73.273444" u="0.349755" v="0.377878"><Weight values="255" indices="1"/></ContourMeshVertex>
+          <ContourMeshVertex x="-98.67537" y="-97.879516" u="0.253312" v="0.336867"><Weight values="255" indices="1"/></ContourMeshVertex>
+          <ContourMeshVertex x="-103.039553" y="-104.276334" u="0.242401" v="0.326206"><Weight values="255" indices="1"/></ContourMeshVertex>
+          <ContourMeshVertex x="-107.403737" y="-110.673151" u="0.231491" v="0.315545"><Weight values="255" indices="1"/></ContourMeshVertex>
+          <ContourMeshVertex x="-111.767921" y="-117.069969" u="0.22058" v="0.304883"><Weight values="255" indices="1"/></ContourMeshVertex>
+          <MeshVertex x="-96.398412" y="-126.480942" u="0.259004" v="0.289198"><Weight values="255" indices="1"/></MeshVertex>
+          <MeshVertex x="-84.298264" y="-108.745109" u="0.289254" v="0.318758"><Weight values="255" indices="1"/></MeshVertex>
+          <MeshVertex x="-72.198117" y="-91.009277" u="0.319505" v="0.348318"><Weight values="255" indices="1"/></MeshVertex>
+          <MeshVertex x="-82.74861" y="-138.412583" u="0.293128" v="0.269312"><Weight values="255" indices="1"/></MeshVertex>
+          <MeshVertex x="-67.912812" y="-116.66696" u="0.330218" v="0.305555"><Weight values="255" indices="1"/></MeshVertex>
+          <MeshVertex x="-53.077013" y="-94.921338" u="0.367307" v="0.341798"><Weight values="255" indices="1"/></MeshVertex>
+          <MeshVertex x="-74.607093" y="-158.41801" u="0.313482" v="0.23597"><Weight values="255" indices="1"/></MeshVertex>
+          <MeshVertex x="-55.199549" y="-129.971336" u="0.362001" v="0.283381"><Weight values="255" indices="1"/></MeshVertex>
+          <MeshVertex x="-35.792005" y="-101.524662" u="0.41052" v="0.330792"><Weight values="255" indices="1"/></MeshVertex>
+          <MeshVertex x="-72.752678" y="-187.638779" u="0.318118" v="0.187269"><Weight values="255" indices="1"/></MeshVertex>
+          <MeshVertex x="-48.795143" y="-152.52294" u="0.378012" v="0.245795"><Weight values="255" indices="1"/></MeshVertex>
+          <MeshVertex x="-24.837607" y="-117.407101" u="0.437906" v="0.304321"><Weight values="255" indices="1"/></MeshVertex>
+          <MeshVertex x="-57.883526" y="-197.783154" u="0.355291" v="0.170361"><Weight values="255" indices="1"/></MeshVertex>
+          <MeshVertex x="-33.925991" y="-162.667314" u="0.415185" v="0.228888"><Weight values="255" indices="1"/></MeshVertex>
+          <MeshVertex x="-9.968456" y="-127.551475" u="0.475079" v="0.287414"><Weight values="255" indices="1"/></MeshVertex>
+          <MeshVertex x="-43.870421" y="-209.182281" u="0.390324" v="0.151363"><Weight values="255" indices="1"/></MeshVertex>
+          <MeshVertex x="-23.605743" y="-179.479259" u="0.440986" v="0.200868"><Weight values="255" indices="1"/></MeshVertex>
+          <MeshVertex x="-3.341064" y="-149.776238" u="0.491647" v="0.250373"><Weight values="255" indices="1"/></MeshVertex>
+          <MeshVertex x="-22.25732" y="-209.441687" u="0.444357" v="0.150931"><Weight values="9690" indices="513"/></MeshVertex>
+          <MeshVertex x="-8.945436" y="-189.929749" u="0.477636" v="0.18345"><Weight values="9690" indices="513"/></MeshVertex>
+          <MeshVertex x="4.366447" y="-170.417811" u="0.510916" v="0.21597"><Weight values="9690" indices="513"/></MeshVertex>
+          <MeshVertex x="5.139694" y="-190.364658" u="0.512849" v="0.182726"><Weight values="32895" indices="513"/></MeshVertex>
+          <MeshVertex x="4.728254" y="-183.400046" u="0.511821" v="0.194333"><Weight values="32895" indices="513"/></MeshVertex>
+          <MeshVertex x="4.316814" y="-176.435434" u="0.510792" v="0.205941"><Weight values="32895" indices="513"/></MeshVertex>
+          <MeshVertex x="18.609305" y="-192.099699" u="0.546523" v="0.179834"><Weight values="15300" indices="258"/></MeshVertex>
+          <MeshVertex x="8.415681" y="-180.400199" u="0.521039" v="0.199333"><Weight values="15300" indices="258"/></MeshVertex>
+          <MeshVertex x="-1.777943" y="-168.700699" u="0.495555" v="0.218832"><Weight values="15300" indices="258"/></MeshVertex>
+          <MeshVertex x="30.676364" y="-178.548697" u="0.576691" v="0.202419"><Weight values="255" indices="2"/></MeshVertex>
+          <MeshVertex x="15.908652" y="-161.599392" u="0.539772" v="0.230668"><Weight values="255" indices="2"/></MeshVertex>
+          <MeshVertex x="1.140941" y="-144.650087" u="0.502852" v="0.258917"><Weight values="255" indices="2"/></MeshVertex>
+          <MeshVertex x="40.317231" y="-162.21309" u="0.600793" v="0.229645"><Weight values="255" indices="2"/></MeshVertex>
+          <MeshVertex x="21.619066" y="-140.752695" u="0.554048" v="0.265412"><Weight values="255" indices="2"/></MeshVertex>
+          <MeshVertex x="2.9209" y="-119.292301" u="0.507302" v="0.301179"><Weight values="255" indices="2"/></MeshVertex>
+          <MeshVertex x="53.002178" y="-149.371255" u="0.632505" v="0.251048"><Weight values="255" indices="2"/></MeshVertex>
+          <MeshVertex x="34.10418" y="-127.681507" u="0.58526" v="0.287197"><Weight values="255" indices="2"/></MeshVertex>
+          <MeshVertex x="15.206181" y="-105.991759" u="0.538015" v="0.323347"><Weight values="255" indices="2"/></MeshVertex>
+          <MeshVertex x="66.275589" y="-137.204817" u="0.665689" v="0.271325"><Weight values="255" indices="2"/></MeshVertex>
+          <MeshVertex x="47.476894" y="-115.629042" u="0.618692" v="0.307285"><Weight values="255" indices="2"/></MeshVertex>
+          <MeshVertex x="28.678199" y="-94.053268" u="0.571695" v="0.343245"><Weight values="255" indices="2"/></MeshVertex>
+          <MeshVertex x="78.494668" y="-123.828293" u="0.696237" v="0.29362"><Weight values="255" indices="2"/></MeshVertex>
+          <MeshVertex x="63.311354" y="-106.401989" u="0.658278" v="0.322663"><Weight values="255" indices="2"/></MeshVertex>
+          <MeshVertex x="48.128039" y="-88.975685" u="0.62032" v="0.351707"><Weight values="255" indices="2"/></MeshVertex>
+          <MeshVertex x="90.881705" y="-110.644539" u="0.727204" v="0.315592"><Weight values="255" indices="2"/></MeshVertex>
+          <MeshVertex x="79.545478" y="-97.633643" u="0.698864" v="0.337277"><Weight values="255" indices="2"/></MeshVertex>
+          <MeshVertex x="68.209252" y="-84.622746" u="0.670523" v="0.358962"><Weight values="255" indices="2"/></MeshVertex>
+          <Skin xx="1" xy="0" yx="0" yy="1" tx="200" ty="300" name="Skin">
+            <Tendon boneId="0:33" xx="-0.826064" xy="0.563576" yx="-0.563576" yy="-0.826064" tx="205" ty="112" name="mantle_l"/>
+            <Tendon boneId="0:34" xx="0.753962" xy="0.656918" yx="-0.656918" yy="0.753962" tx="205" ty="112" name="mantle_r"/>
+          </Skin>
+        </Mesh>
+      </Image>
+      <Image x="90" y="-5" rotation="1.570796" assetId="0:35" name="torso" id="0:36">
+      </Image>
+      <RootBone x="192" y="-83" rotation="2.819842" length="63.245553" name="upperarm_l" id="0:22">
+        <Bone rotation="0.26085" length="82.152298" name="forearm_l" id="0:23">
+        </Bone>
+      </RootBone>
+      <RootBone x="185" y="73" rotation="3.034314" length="65.375837" name="upperarm_r" id="0:26">
+        <Bone rotation="0.017775" length="78.313473" name="forearm_r" id="0:27">
+        </Bone>
+      </RootBone>
+      <RootBone x="278" y="0" rotation="-2.169505" length="129.529919" name="mantle_l" id="0:33">
+      </RootBone>
+      <RootBone x="278" y="0" rotation="2.28752" length="133.958949" name="mantle_r" id="0:34">
+      </RootBone>
+    </RootBone>
+  </RootBone>
+  <RootBone x="205" y="578" rotation="-1.570796" length="186" name="legs" id="0:37">
+    <Image x="278" y="-5" rotation="1.570796" assetId="0:38" name="legs" id="0:39">
+    </Image>
+  </RootBone>
+</Node>
+<StateMachine name="Battle" id="0:12">
+  <StateMachineTrigger name="attack" id="0:40"/>
+  <StateMachineTrigger name="heavyAttack" id="0:41"/>
+  <StateMachineTrigger name="hit" id="0:42"/>
+  <StateMachineTrigger name="crit" id="0:43"/>
+  <StateMachineTrigger name="guard" id="0:44"/>
+  <StateMachineTrigger name="cast" id="0:45"/>
+  <StateMachineTrigger name="formChange" id="0:46"/>
+  <StateMachineTrigger name="death" id="0:47"/>
+  <StateMachineNumber name="form" value="0" id="0:48"/>
+  <StateMachineLayer name="Body" id="0:49">
+    <AnyState x="0" y="-160" id="0:50"/>
+    <ExitState x="900" y="-160" id="0:51"/>
+    <EntryState x="0" y="0" id="0:52"><StateTransition stateToId="0:53"/></EntryState>
+    <AnimationState x="200" y="0" animationId="0:54" reset="true" id="0:53">
+      <StateTransition stateToId="0:55" duration="60" enableEarlyExit="true"><TransitionTriggerCondition inputId="0:40"/></StateTransition>
+      <StateTransition stateToId="0:56" duration="60" enableEarlyExit="true"><TransitionTriggerCondition inputId="0:41"/></StateTransition>
+      <StateTransition stateToId="0:57" duration="60" enableEarlyExit="true"><TransitionTriggerCondition inputId="0:42"/></StateTransition>
+      <StateTransition stateToId="0:58" duration="60" enableEarlyExit="true"><TransitionTriggerCondition inputId="0:43"/></StateTransition>
+      <StateTransition stateToId="0:59" duration="60" enableEarlyExit="true"><TransitionTriggerCondition inputId="0:44"/></StateTransition>
+      <StateTransition stateToId="0:60" duration="60" enableEarlyExit="true"><TransitionTriggerCondition inputId="0:45"/></StateTransition>
+      <StateTransition stateToId="0:61" duration="60" enableEarlyExit="true"><TransitionTriggerCondition inputId="0:46"/></StateTransition>
+      <StateTransition stateToId="0:62" duration="60" enableEarlyExit="true"><TransitionTriggerCondition inputId="0:47"/></StateTransition>
+    </AnimationState>
+    <AnimationState x="450" y="-200" animationId="0:63" reset="true" id="0:55">
+      <StateTransition stateToId="0:56" duration="60" enableEarlyExit="true"><TransitionTriggerCondition inputId="0:41"/></StateTransition>
+      <StateTransition stateToId="0:57" duration="60" enableEarlyExit="true"><TransitionTriggerCondition inputId="0:42"/></StateTransition>
+      <StateTransition stateToId="0:58" duration="60" enableEarlyExit="true"><TransitionTriggerCondition inputId="0:43"/></StateTransition>
+      <StateTransition stateToId="0:59" duration="60" enableEarlyExit="true"><TransitionTriggerCondition inputId="0:44"/></StateTransition>
+      <StateTransition stateToId="0:60" duration="60" enableEarlyExit="true"><TransitionTriggerCondition inputId="0:45"/></StateTransition>
+      <StateTransition stateToId="0:61" duration="60" enableEarlyExit="true"><TransitionTriggerCondition inputId="0:46"/></StateTransition>
+      <StateTransition stateToId="0:62" duration="60" enableEarlyExit="true"><TransitionTriggerCondition inputId="0:47"/></StateTransition>
+      <StateTransition stateToId="0:53" duration="140" enableExitTime="true" exitTimeIsPercetange="true" exitTime="100" enableEarlyExit="true"/>
+    </AnimationState>
+    <AnimationState x="450" y="-120" animationId="0:64" reset="true" id="0:56">
+      <StateTransition stateToId="0:55" duration="60" enableEarlyExit="true"><TransitionTriggerCondition inputId="0:40"/></StateTransition>
+      <StateTransition stateToId="0:57" duration="60" enableEarlyExit="true"><TransitionTriggerCondition inputId="0:42"/></StateTransition>
+      <StateTransition stateToId="0:58" duration="60" enableEarlyExit="true"><TransitionTriggerCondition inputId="0:43"/></StateTransition>
+      <StateTransition stateToId="0:59" duration="60" enableEarlyExit="true"><TransitionTriggerCondition inputId="0:44"/></StateTransition>
+      <StateTransition stateToId="0:60" duration="60" enableEarlyExit="true"><TransitionTriggerCondition inputId="0:45"/></StateTransition>
+      <StateTransition stateToId="0:61" duration="60" enableEarlyExit="true"><TransitionTriggerCondition inputId="0:46"/></StateTransition>
+      <StateTransition stateToId="0:62" duration="60" enableEarlyExit="true"><TransitionTriggerCondition inputId="0:47"/></StateTransition>
+      <StateTransition stateToId="0:53" duration="140" enableExitTime="true" exitTimeIsPercetange="true" exitTime="100" enableEarlyExit="true"/>
+    </AnimationState>
+    <AnimationState x="450" y="-40" animationId="0:65" reset="true" id="0:57">
+      <StateTransition stateToId="0:55" duration="60" enableEarlyExit="true"><TransitionTriggerCondition inputId="0:40"/></StateTransition>
+      <StateTransition stateToId="0:56" duration="60" enableEarlyExit="true"><TransitionTriggerCondition inputId="0:41"/></StateTransition>
+      <StateTransition stateToId="0:58" duration="60" enableEarlyExit="true"><TransitionTriggerCondition inputId="0:43"/></StateTransition>
+      <StateTransition stateToId="0:59" duration="60" enableEarlyExit="true"><TransitionTriggerCondition inputId="0:44"/></StateTransition>
+      <StateTransition stateToId="0:60" duration="60" enableEarlyExit="true"><TransitionTriggerCondition inputId="0:45"/></StateTransition>
+      <StateTransition stateToId="0:61" duration="60" enableEarlyExit="true"><TransitionTriggerCondition inputId="0:46"/></StateTransition>
+      <StateTransition stateToId="0:62" duration="60" enableEarlyExit="true"><TransitionTriggerCondition inputId="0:47"/></StateTransition>
+      <StateTransition stateToId="0:53" duration="140" enableExitTime="true" exitTimeIsPercetange="true" exitTime="100" enableEarlyExit="true"/>
+    </AnimationState>
+    <AnimationState x="450" y="40" animationId="0:66" reset="true" id="0:58">
+      <StateTransition stateToId="0:55" duration="60" enableEarlyExit="true"><TransitionTriggerCondition inputId="0:40"/></StateTransition>
+      <StateTransition stateToId="0:56" duration="60" enableEarlyExit="true"><TransitionTriggerCondition inputId="0:41"/></StateTransition>
+      <StateTransition stateToId="0:57" duration="60" enableEarlyExit="true"><TransitionTriggerCondition inputId="0:42"/></StateTransition>
+      <StateTransition stateToId="0:59" duration="60" enableEarlyExit="true"><TransitionTriggerCondition inputId="0:44"/></StateTransition>
+      <StateTransition stateToId="0:60" duration="60" enableEarlyExit="true"><TransitionTriggerCondition inputId="0:45"/></StateTransition>
+      <StateTransition stateToId="0:61" duration="60" enableEarlyExit="true"><TransitionTriggerCondition inputId="0:46"/></StateTransition>
+      <StateTransition stateToId="0:62" duration="60" enableEarlyExit="true"><TransitionTriggerCondition inputId="0:47"/></StateTransition>
+      <StateTransition stateToId="0:53" duration="140" enableExitTime="true" exitTimeIsPercetange="true" exitTime="100" enableEarlyExit="true"/>
+    </AnimationState>
+    <AnimationState x="450" y="120" animationId="0:67" reset="true" id="0:59">
+      <StateTransition stateToId="0:55" duration="60" enableEarlyExit="true"><TransitionTriggerCondition inputId="0:40"/></StateTransition>
+      <StateTransition stateToId="0:56" duration="60" enableEarlyExit="true"><TransitionTriggerCondition inputId="0:41"/></StateTransition>
+      <StateTransition stateToId="0:57" duration="60" enableEarlyExit="true"><TransitionTriggerCondition inputId="0:42"/></StateTransition>
+      <StateTransition stateToId="0:58" duration="60" enableEarlyExit="true"><TransitionTriggerCondition inputId="0:43"/></StateTransition>
+      <StateTransition stateToId="0:60" duration="60" enableEarlyExit="true"><TransitionTriggerCondition inputId="0:45"/></StateTransition>
+      <StateTransition stateToId="0:61" duration="60" enableEarlyExit="true"><TransitionTriggerCondition inputId="0:46"/></StateTransition>
+      <StateTransition stateToId="0:62" duration="60" enableEarlyExit="true"><TransitionTriggerCondition inputId="0:47"/></StateTransition>
+      <StateTransition stateToId="0:53" duration="140" enableExitTime="true" exitTimeIsPercetange="true" exitTime="100" enableEarlyExit="true"/>
+    </AnimationState>
+    <AnimationState x="450" y="200" animationId="0:68" reset="true" id="0:60">
+      <StateTransition stateToId="0:55" duration="60" enableEarlyExit="true"><TransitionTriggerCondition inputId="0:40"/></StateTransition>
+      <StateTransition stateToId="0:56" duration="60" enableEarlyExit="true"><TransitionTriggerCondition inputId="0:41"/></StateTransition>
+      <StateTransition stateToId="0:57" duration="60" enableEarlyExit="true"><TransitionTriggerCondition inputId="0:42"/></StateTransition>
+      <StateTransition stateToId="0:58" duration="60" enableEarlyExit="true"><TransitionTriggerCondition inputId="0:43"/></StateTransition>
+      <StateTransition stateToId="0:59" duration="60" enableEarlyExit="true"><TransitionTriggerCondition inputId="0:44"/></StateTransition>
+      <StateTransition stateToId="0:61" duration="60" enableEarlyExit="true"><TransitionTriggerCondition inputId="0:46"/></StateTransition>
+      <StateTransition stateToId="0:62" duration="60" enableEarlyExit="true"><TransitionTriggerCondition inputId="0:47"/></StateTransition>
+      <StateTransition stateToId="0:53" duration="140" enableExitTime="true" exitTimeIsPercetange="true" exitTime="100" enableEarlyExit="true"/>
+    </AnimationState>
+    <AnimationState x="450" y="280" animationId="0:69" reset="true" id="0:61">
+      <StateTransition stateToId="0:55" duration="60" enableEarlyExit="true"><TransitionTriggerCondition inputId="0:40"/></StateTransition>
+      <StateTransition stateToId="0:56" duration="60" enableEarlyExit="true"><TransitionTriggerCondition inputId="0:41"/></StateTransition>
+      <StateTransition stateToId="0:57" duration="60" enableEarlyExit="true"><TransitionTriggerCondition inputId="0:42"/></StateTransition>
+      <StateTransition stateToId="0:58" duration="60" enableEarlyExit="true"><TransitionTriggerCondition inputId="0:43"/></StateTransition>
+      <StateTransition stateToId="0:59" duration="60" enableEarlyExit="true"><TransitionTriggerCondition inputId="0:44"/></StateTransition>
+      <StateTransition stateToId="0:60" duration="60" enableEarlyExit="true"><TransitionTriggerCondition inputId="0:45"/></StateTransition>
+      <StateTransition stateToId="0:62" duration="60" enableEarlyExit="true"><TransitionTriggerCondition inputId="0:47"/></StateTransition>
+      <StateTransition stateToId="0:53" duration="140" enableExitTime="true" exitTimeIsPercetange="true" exitTime="100" enableEarlyExit="true"/>
+    </AnimationState>
+    <AnimationState x="450" y="360" animationId="0:70" reset="true" id="0:62">
+    </AnimationState>
+  </StateMachineLayer>
+</StateMachine>
+<LinearAnimation loopValue="loop" fps="60" duration="150" name="idle" id="0:54">
+  <KeyedObject objectId="0:17">
+    <KeyedProperty propertyKey="15">
+      <KeyFrameDouble frame="0" value="-3.083686" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="75" value="-3.053686" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="150" value="-3.083686" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:14">
+    <KeyedProperty propertyKey="13">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty propertyKey="14">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:23">
+    <KeyedProperty propertyKey="15">
+      <KeyFrameDouble frame="0" value="0.26085" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:27">
+    <KeyedProperty propertyKey="15">
+      <KeyFrameDouble frame="0" value="0.017775" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:15">
+    <KeyedProperty propertyKey="91">
+      <KeyFrameDouble frame="0" value="392" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:37">
+    <KeyedProperty propertyKey="16">
+      <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:33">
+    <KeyedProperty propertyKey="15">
+      <KeyFrameDouble frame="0" value="-2.169505" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="80" value="-2.189505" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="150" value="-2.169505" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:34">
+    <KeyedProperty propertyKey="15">
+      <KeyFrameDouble frame="0" value="2.28752" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="85" value="2.30752" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="150" value="2.28752" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:28">
+    <KeyedProperty propertyKey="15">
+      <KeyFrameDouble frame="0" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="85" value="-0.0096" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="150" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:16">
+    <KeyedProperty propertyKey="15">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty propertyKey="16">
+      <KeyFrameDouble frame="0" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="75" value="1.012" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="150" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+    </KeyedProperty>
+    <KeyedProperty propertyKey="17">
+      <KeyFrameDouble frame="0" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="75" value="1.006" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="150" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:22">
+    <KeyedProperty propertyKey="15">
+      <KeyFrameDouble frame="0" value="2.819842" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="80" value="2.799842" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="150" value="2.819842" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:26">
+    <KeyedProperty propertyKey="15">
+      <KeyFrameDouble frame="0" value="3.034314" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="75" value="3.049314" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="150" value="3.034314" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+    </KeyedProperty>
+  </KeyedObject>
+</LinearAnimation>
+<LinearAnimation loopValue="oneShot" fps="60" duration="24" name="attack" id="0:63">
+  <KeyedObject objectId="0:17">
+    <KeyedProperty propertyKey="15">
+      <KeyFrameDouble frame="0" value="-3.083686" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:14">
+    <KeyedProperty propertyKey="13">
+      <KeyFrameDouble frame="0" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="9" value="-6" interpolationType="cubic"><CubicEaseInterpolator x1="0.6" y1="0" x2="0.85" y2="0.35"/></KeyFrameDouble>
+      <KeyFrameDouble frame="13" value="14" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="24" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+    </KeyedProperty>
+    <KeyedProperty propertyKey="14">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:23">
+    <KeyedProperty propertyKey="15">
+      <KeyFrameDouble frame="0" value="0.26085" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:27">
+    <KeyedProperty propertyKey="15">
+      <KeyFrameDouble frame="0" value="0.017775" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="9" value="-0.102225" interpolationType="cubic"><CubicEaseInterpolator x1="0.6" y1="0" x2="0.85" y2="0.35"/></KeyFrameDouble>
+      <KeyFrameDouble frame="13" value="0.197775" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="24" value="0.017775" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:15">
+    <KeyedProperty propertyKey="91">
+      <KeyFrameDouble frame="0" value="392" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:37">
+    <KeyedProperty propertyKey="16">
+      <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:33">
+    <KeyedProperty propertyKey="15">
+      <KeyFrameDouble frame="0" value="-2.169505" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:34">
+    <KeyedProperty propertyKey="15">
+      <KeyFrameDouble frame="0" value="2.28752" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:28">
+    <KeyedProperty propertyKey="15">
+      <KeyFrameDouble frame="0" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="9" value="-0.032" interpolationType="cubic"><CubicEaseInterpolator x1="0.6" y1="0" x2="0.85" y2="0.35"/></KeyFrameDouble>
+      <KeyFrameDouble frame="13" value="0.048" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="24" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:16">
+    <KeyedProperty propertyKey="15">
+      <KeyFrameDouble frame="0" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="9" value="-0.07" interpolationType="cubic"><CubicEaseInterpolator x1="0.6" y1="0" x2="0.85" y2="0.35"/></KeyFrameDouble>
+      <KeyFrameDouble frame="13" value="0.1" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="16" value="0.06" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="24" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+    </KeyedProperty>
+    <KeyedProperty propertyKey="16">
+      <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty propertyKey="17">
+      <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:22">
+    <KeyedProperty propertyKey="15">
+      <KeyFrameDouble frame="0" value="2.819842" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="13" value="2.879842" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="24" value="2.819842" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:26">
+    <KeyedProperty propertyKey="15">
+      <KeyFrameDouble frame="0" value="3.034314" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="9" value="3.284314" interpolationType="cubic"><CubicEaseInterpolator x1="0.6" y1="0" x2="0.85" y2="0.35"/></KeyFrameDouble>
+      <KeyFrameDouble frame="13" value="2.534314" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="16" value="2.614314" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="24" value="3.034314" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+    </KeyedProperty>
+  </KeyedObject>
+</LinearAnimation>
+<LinearAnimation loopValue="oneShot" fps="60" duration="42" name="heavyAttack" id="0:64">
+  <KeyedObject objectId="0:17">
+    <KeyedProperty propertyKey="15">
+      <KeyFrameDouble frame="0" value="-3.083686" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="20" value="-3.203686" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="27" value="-2.883686" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="35" value="-3.143686" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="42" value="-3.083686" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:14">
+    <KeyedProperty propertyKey="13">
+      <KeyFrameDouble frame="0" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="20" value="-12" interpolationType="cubic"><CubicEaseInterpolator x1="0.6" y1="0" x2="0.85" y2="0.35"/></KeyFrameDouble>
+      <KeyFrameDouble frame="26" value="24" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="42" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+    </KeyedProperty>
+    <KeyedProperty propertyKey="14">
+      <KeyFrameDouble frame="0" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="20" value="6" interpolationType="cubic"><CubicEaseInterpolator x1="0.6" y1="0" x2="0.85" y2="0.35"/></KeyFrameDouble>
+      <KeyFrameDouble frame="26" value="-4" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="42" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:23">
+    <KeyedProperty propertyKey="15">
+      <KeyFrameDouble frame="0" value="0.26085" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:27">
+    <KeyedProperty propertyKey="15">
+      <KeyFrameDouble frame="0" value="0.017775" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="20" value="-0.182225" interpolationType="cubic"><CubicEaseInterpolator x1="0.6" y1="0" x2="0.85" y2="0.35"/></KeyFrameDouble>
+      <KeyFrameDouble frame="26" value="0.267775" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="42" value="0.017775" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:15">
+    <KeyedProperty propertyKey="91">
+      <KeyFrameDouble frame="0" value="392" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:37">
+    <KeyedProperty propertyKey="16">
+      <KeyFrameDouble frame="0" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="20" value="0.97" interpolationType="cubic"><CubicEaseInterpolator x1="0.6" y1="0" x2="0.85" y2="0.35"/></KeyFrameDouble>
+      <KeyFrameDouble frame="26" value="1.01" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="42" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:33">
+    <KeyedProperty propertyKey="15">
+      <KeyFrameDouble frame="0" value="-2.169505" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="20" value="-2.119505" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="27" value="-2.249505" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="42" value="-2.169505" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:34">
+    <KeyedProperty propertyKey="15">
+      <KeyFrameDouble frame="0" value="2.28752" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="20" value="2.24752" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="27" value="2.36752" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="42" value="2.28752" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:28">
+    <KeyedProperty propertyKey="15">
+      <KeyFrameDouble frame="0" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="20" value="-0.064" interpolationType="cubic"><CubicEaseInterpolator x1="0.6" y1="0" x2="0.85" y2="0.35"/></KeyFrameDouble>
+      <KeyFrameDouble frame="26" value="0.08" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="42" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:16">
+    <KeyedProperty propertyKey="15">
+      <KeyFrameDouble frame="0" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="20" value="-0.14" interpolationType="cubic"><CubicEaseInterpolator x1="0.6" y1="0" x2="0.85" y2="0.35"/></KeyFrameDouble>
+      <KeyFrameDouble frame="26" value="0.16" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="31" value="0.11" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="42" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+    </KeyedProperty>
+    <KeyedProperty propertyKey="16">
+      <KeyFrameDouble frame="0" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="20" value="1.04" interpolationType="cubic"><CubicEaseInterpolator x1="0.6" y1="0" x2="0.85" y2="0.35"/></KeyFrameDouble>
+      <KeyFrameDouble frame="26" value="0.98" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="42" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+    </KeyedProperty>
+    <KeyedProperty propertyKey="17">
+      <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:22">
+    <KeyedProperty propertyKey="15">
+      <KeyFrameDouble frame="0" value="2.819842" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="20" value="2.719842" interpolationType="cubic"><CubicEaseInterpolator x1="0.6" y1="0" x2="0.85" y2="0.35"/></KeyFrameDouble>
+      <KeyFrameDouble frame="26" value="2.939842" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="42" value="2.819842" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:26">
+    <KeyedProperty propertyKey="15">
+      <KeyFrameDouble frame="0" value="3.034314" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="20" value="3.454314" interpolationType="cubic"><CubicEaseInterpolator x1="0.6" y1="0" x2="0.85" y2="0.35"/></KeyFrameDouble>
+      <KeyFrameDouble frame="26" value="2.234314" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="31" value="2.354314" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="42" value="3.034314" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+    </KeyedProperty>
+  </KeyedObject>
+</LinearAnimation>
+<LinearAnimation loopValue="oneShot" fps="60" duration="18" name="hit" id="0:65">
+  <KeyedObject objectId="0:17">
+    <KeyedProperty propertyKey="15">
+      <KeyFrameDouble frame="0" value="-3.083686" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="5" value="-3.203686" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="11" value="-3.033686" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="18" value="-3.083686" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:14">
+    <KeyedProperty propertyKey="13">
+      <KeyFrameDouble frame="0" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="4" value="-16" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="10" value="-5" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="18" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+    </KeyedProperty>
+    <KeyedProperty propertyKey="14">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:23">
+    <KeyedProperty propertyKey="15">
+      <KeyFrameDouble frame="0" value="0.26085" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:27">
+    <KeyedProperty propertyKey="15">
+      <KeyFrameDouble frame="0" value="0.017775" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:15">
+    <KeyedProperty propertyKey="91">
+      <KeyFrameDouble frame="0" value="392" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:37">
+    <KeyedProperty propertyKey="16">
+      <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:33">
+    <KeyedProperty propertyKey="15">
+      <KeyFrameDouble frame="0" value="-2.169505" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="5" value="-2.109505" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="18" value="-2.169505" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:34">
+    <KeyedProperty propertyKey="15">
+      <KeyFrameDouble frame="0" value="2.28752" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="5" value="2.34752" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="18" value="2.28752" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:28">
+    <KeyedProperty propertyKey="15">
+      <KeyFrameDouble frame="0" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="3" value="-0.112" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="12" value="0.016" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="18" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:16">
+    <KeyedProperty propertyKey="15">
+      <KeyFrameDouble frame="0" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="4" value="-0.09" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="18" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+    </KeyedProperty>
+    <KeyedProperty propertyKey="16">
+      <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty propertyKey="17">
+      <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:22">
+    <KeyedProperty propertyKey="15">
+      <KeyFrameDouble frame="0" value="2.819842" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="5" value="2.739842" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="18" value="2.819842" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:26">
+    <KeyedProperty propertyKey="15">
+      <KeyFrameDouble frame="0" value="3.034314" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="5" value="3.114314" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="18" value="3.034314" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+    </KeyedProperty>
+  </KeyedObject>
+</LinearAnimation>
+<LinearAnimation loopValue="oneShot" fps="60" duration="27" name="crit" id="0:66">
+  <KeyedObject objectId="0:17">
+    <KeyedProperty propertyKey="15">
+      <KeyFrameDouble frame="0" value="-3.083686" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="6" value="-3.283686" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="14" value="-3.003686" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="27" value="-3.083686" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:14">
+    <KeyedProperty propertyKey="13">
+      <KeyFrameDouble frame="0" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="5" value="-30" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="14" value="-8" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="27" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+    </KeyedProperty>
+    <KeyedProperty propertyKey="14">
+      <KeyFrameDouble frame="0" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="5" value="6" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="27" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:23">
+    <KeyedProperty propertyKey="15">
+      <KeyFrameDouble frame="0" value="0.26085" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:27">
+    <KeyedProperty propertyKey="15">
+      <KeyFrameDouble frame="0" value="0.017775" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="6" value="0.117775" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="27" value="0.017775" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:15">
+    <KeyedProperty propertyKey="91">
+      <KeyFrameDouble frame="0" value="392" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:37">
+    <KeyedProperty propertyKey="16">
+      <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:33">
+    <KeyedProperty propertyKey="15">
+      <KeyFrameDouble frame="0" value="-2.169505" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="6" value="-2.069505" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="27" value="-2.169505" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:34">
+    <KeyedProperty propertyKey="15">
+      <KeyFrameDouble frame="0" value="2.28752" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="6" value="2.38752" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="27" value="2.28752" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:28">
+    <KeyedProperty propertyKey="15">
+      <KeyFrameDouble frame="0" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="4" value="-0.208" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="14" value="0.032" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="27" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:16">
+    <KeyedProperty propertyKey="15">
+      <KeyFrameDouble frame="0" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="5" value="-0.16" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="16" value="-0.02" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="27" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+    </KeyedProperty>
+    <KeyedProperty propertyKey="16">
+      <KeyFrameDouble frame="0" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="4" value="0.96" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="12" value="1.01" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="27" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+    </KeyedProperty>
+    <KeyedProperty propertyKey="17">
+      <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:22">
+    <KeyedProperty propertyKey="15">
+      <KeyFrameDouble frame="0" value="2.819842" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="6" value="2.659842" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="27" value="2.819842" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:26">
+    <KeyedProperty propertyKey="15">
+      <KeyFrameDouble frame="0" value="3.034314" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="6" value="3.214314" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="16" value="2.994314" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="27" value="3.034314" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+    </KeyedProperty>
+  </KeyedObject>
+</LinearAnimation>
+<LinearAnimation loopValue="oneShot" fps="60" duration="18" name="guard" id="0:67">
+  <KeyedObject objectId="0:17">
+    <KeyedProperty propertyKey="15">
+      <KeyFrameDouble frame="0" value="-3.083686" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:14">
+    <KeyedProperty propertyKey="13">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty propertyKey="14">
+      <KeyFrameDouble frame="0" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="5" value="8" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="12" value="8" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="18" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:23">
+    <KeyedProperty propertyKey="15">
+      <KeyFrameDouble frame="0" value="0.26085" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="5" value="-0.13915" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="12" value="-0.13915" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="18" value="0.26085" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:27">
+    <KeyedProperty propertyKey="15">
+      <KeyFrameDouble frame="0" value="0.017775" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="5" value="0.617775" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="12" value="0.617775" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="18" value="0.017775" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:15">
+    <KeyedProperty propertyKey="91">
+      <KeyFrameDouble frame="0" value="392" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:37">
+    <KeyedProperty propertyKey="16">
+      <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:33">
+    <KeyedProperty propertyKey="15">
+      <KeyFrameDouble frame="0" value="-2.169505" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:34">
+    <KeyedProperty propertyKey="15">
+      <KeyFrameDouble frame="0" value="2.28752" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:28">
+    <KeyedProperty propertyKey="15">
+      <KeyFrameDouble frame="0" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="5" value="0.04" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="12" value="0.04" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="18" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:16">
+    <KeyedProperty propertyKey="15">
+      <KeyFrameDouble frame="0" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="5" value="0.04" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="12" value="0.04" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="18" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+    </KeyedProperty>
+    <KeyedProperty propertyKey="16">
+      <KeyFrameDouble frame="0" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="5" value="0.97" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="12" value="0.97" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="18" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+    </KeyedProperty>
+    <KeyedProperty propertyKey="17">
+      <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:22">
+    <KeyedProperty propertyKey="15">
+      <KeyFrameDouble frame="0" value="2.819842" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="5" value="3.119842" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="12" value="3.119842" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="18" value="2.819842" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:26">
+    <KeyedProperty propertyKey="15">
+      <KeyFrameDouble frame="0" value="3.034314" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="5" value="2.684314" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="12" value="2.684314" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="18" value="3.034314" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+    </KeyedProperty>
+  </KeyedObject>
+</LinearAnimation>
+<LinearAnimation loopValue="oneShot" fps="60" duration="30" name="cast" id="0:68">
+  <KeyedObject objectId="0:17">
+    <KeyedProperty propertyKey="15">
+      <KeyFrameDouble frame="0" value="-3.083686" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:14">
+    <KeyedProperty propertyKey="13">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty propertyKey="14">
+      <KeyFrameDouble frame="0" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="8" value="4" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="16" value="-6" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="30" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:23">
+    <KeyedProperty propertyKey="15">
+      <KeyFrameDouble frame="0" value="0.26085" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="16" value="0.38085" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="22" value="0.38085" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="30" value="0.26085" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:27">
+    <KeyedProperty propertyKey="15">
+      <KeyFrameDouble frame="0" value="0.017775" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="16" value="0.167775" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="30" value="0.017775" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:15">
+    <KeyedProperty propertyKey="91">
+      <KeyFrameDouble frame="0" value="392" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:37">
+    <KeyedProperty propertyKey="16">
+      <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:33">
+    <KeyedProperty propertyKey="15">
+      <KeyFrameDouble frame="0" value="-2.169505" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:34">
+    <KeyedProperty propertyKey="15">
+      <KeyFrameDouble frame="0" value="2.28752" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:28">
+    <KeyedProperty propertyKey="15">
+      <KeyFrameDouble frame="0" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="16" value="-0.064" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="30" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:16">
+    <KeyedProperty propertyKey="15">
+      <KeyFrameDouble frame="0" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="16" value="-0.05" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="30" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+    </KeyedProperty>
+    <KeyedProperty propertyKey="16">
+      <KeyFrameDouble frame="0" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="16" value="1.03" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="30" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+    </KeyedProperty>
+    <KeyedProperty propertyKey="17">
+      <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:22">
+    <KeyedProperty propertyKey="15">
+      <KeyFrameDouble frame="0" value="2.819842" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="16" value="3.119842" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="22" value="3.119842" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="30" value="2.819842" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:26">
+    <KeyedProperty propertyKey="15">
+      <KeyFrameDouble frame="0" value="3.034314" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="16" value="1.934314" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="22" value="1.934314" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="30" value="3.034314" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+    </KeyedProperty>
+  </KeyedObject>
+</LinearAnimation>
+<LinearAnimation loopValue="oneShot" fps="60" duration="48" name="formChange" id="0:69">
+  <KeyedObject objectId="0:17">
+    <KeyedProperty propertyKey="15">
+      <KeyFrameDouble frame="0" value="-3.083686" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:14">
+    <KeyedProperty propertyKey="13">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty propertyKey="14">
+      <KeyFrameDouble frame="0" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="12" value="12" interpolationType="cubic"><CubicEaseInterpolator x1="0.6" y1="0" x2="0.85" y2="0.35"/></KeyFrameDouble>
+      <KeyFrameDouble frame="20" value="-10" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="34" value="-2" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="48" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:23">
+    <KeyedProperty propertyKey="15">
+      <KeyFrameDouble frame="0" value="0.26085" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:27">
+    <KeyedProperty propertyKey="15">
+      <KeyFrameDouble frame="0" value="0.017775" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:15">
+    <KeyedProperty propertyKey="91">
+      <KeyFrameDouble frame="0" value="392" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:37">
+    <KeyedProperty propertyKey="16">
+      <KeyFrameDouble frame="0" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="12" value="0.96" interpolationType="cubic"><CubicEaseInterpolator x1="0.6" y1="0" x2="0.85" y2="0.35"/></KeyFrameDouble>
+      <KeyFrameDouble frame="20" value="1.02" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="48" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:33">
+    <KeyedProperty propertyKey="15">
+      <KeyFrameDouble frame="0" value="-2.169505" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:34">
+    <KeyedProperty propertyKey="15">
+      <KeyFrameDouble frame="0" value="2.28752" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:28">
+    <KeyedProperty propertyKey="15">
+      <KeyFrameDouble frame="0" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="12" value="0.08" interpolationType="cubic"><CubicEaseInterpolator x1="0.6" y1="0" x2="0.85" y2="0.35"/></KeyFrameDouble>
+      <KeyFrameDouble frame="20" value="-0.128" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="34" value="-0.08" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="48" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:16">
+    <KeyedProperty propertyKey="15">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty propertyKey="16">
+      <KeyFrameDouble frame="0" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="12" value="0.95" interpolationType="cubic"><CubicEaseInterpolator x1="0.6" y1="0" x2="0.85" y2="0.35"/></KeyFrameDouble>
+      <KeyFrameDouble frame="20" value="1.08" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="34" value="1.03" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="48" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+    </KeyedProperty>
+    <KeyedProperty propertyKey="17">
+      <KeyFrameDouble frame="0" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="12" value="0.98" interpolationType="cubic"><CubicEaseInterpolator x1="0.6" y1="0" x2="0.85" y2="0.35"/></KeyFrameDouble>
+      <KeyFrameDouble frame="20" value="1.07" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="34" value="1.02" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="48" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:22">
+    <KeyedProperty propertyKey="15">
+      <KeyFrameDouble frame="0" value="2.819842" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="12" value="2.699842" interpolationType="cubic"><CubicEaseInterpolator x1="0.6" y1="0" x2="0.85" y2="0.35"/></KeyFrameDouble>
+      <KeyFrameDouble frame="20" value="3.069842" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="34" value="3.019842" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="48" value="2.819842" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:26">
+    <KeyedProperty propertyKey="15">
+      <KeyFrameDouble frame="0" value="3.034314" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="12" value="2.914314" interpolationType="cubic"><CubicEaseInterpolator x1="0.6" y1="0" x2="0.85" y2="0.35"/></KeyFrameDouble>
+      <KeyFrameDouble frame="20" value="3.434314" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="34" value="3.334314" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="48" value="3.034314" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+    </KeyedProperty>
+  </KeyedObject>
+</LinearAnimation>
+<LinearAnimation loopValue="oneShot" fps="60" duration="60" name="death" id="0:70">
+  <KeyedObject objectId="0:17">
+    <KeyedProperty propertyKey="15">
+      <KeyFrameDouble frame="0" value="-3.083686" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="36" value="-3.383686" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="60" value="-3.283686" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:14">
+    <KeyedProperty propertyKey="13">
+      <KeyFrameDouble frame="0" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="12" value="-18" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="40" value="4" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="60" value="4" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+    </KeyedProperty>
+    <KeyedProperty propertyKey="14">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:23">
+    <KeyedProperty propertyKey="15">
+      <KeyFrameDouble frame="0" value="0.26085" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:27">
+    <KeyedProperty propertyKey="15">
+      <KeyFrameDouble frame="0" value="0.017775" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="40" value="-0.082225" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="60" value="-0.082225" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:15">
+    <KeyedProperty propertyKey="91">
+      <KeyFrameDouble frame="0" value="392" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="12" value="386" interpolationType="cubic"><CubicEaseInterpolator x1="0.6" y1="0" x2="0.85" y2="0.35"/></KeyFrameDouble>
+      <KeyFrameDouble frame="40" value="462" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="48" value="456" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="60" value="458" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:37">
+    <KeyedProperty propertyKey="16">
+      <KeyFrameDouble frame="0" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="12" value="1.01" interpolationType="cubic"><CubicEaseInterpolator x1="0.6" y1="0" x2="0.85" y2="0.35"/></KeyFrameDouble>
+      <KeyFrameDouble frame="40" value="0.8" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="48" value="0.83" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="60" value="0.82" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:33">
+    <KeyedProperty propertyKey="15">
+      <KeyFrameDouble frame="0" value="-2.169505" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="36" value="-2.269505" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="60" value="-2.229505" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:34">
+    <KeyedProperty propertyKey="15">
+      <KeyFrameDouble frame="0" value="2.28752" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="36" value="2.38752" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="60" value="2.34752" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:28">
+    <KeyedProperty propertyKey="15">
+      <KeyFrameDouble frame="0" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="12" value="-0.16" interpolationType="cubic"><CubicEaseInterpolator x1="0.6" y1="0" x2="0.85" y2="0.35"/></KeyFrameDouble>
+      <KeyFrameDouble frame="40" value="0.32" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="60" value="0.288" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:16">
+    <KeyedProperty propertyKey="15">
+      <KeyFrameDouble frame="0" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="12" value="-0.15" interpolationType="cubic"><CubicEaseInterpolator x1="0.6" y1="0" x2="0.85" y2="0.35"/></KeyFrameDouble>
+      <KeyFrameDouble frame="40" value="0.38" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="48" value="0.33" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="60" value="0.35" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+    </KeyedProperty>
+    <KeyedProperty propertyKey="16">
+      <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty propertyKey="17">
+      <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:22">
+    <KeyedProperty propertyKey="15">
+      <KeyFrameDouble frame="0" value="2.819842" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="12" value="2.699842" interpolationType="cubic"><CubicEaseInterpolator x1="0.6" y1="0" x2="0.85" y2="0.35"/></KeyFrameDouble>
+      <KeyFrameDouble frame="40" value="3.069842" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="60" value="3.039842" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:26">
+    <KeyedProperty propertyKey="15">
+      <KeyFrameDouble frame="0" value="3.034314" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="12" value="3.184314" interpolationType="cubic"><CubicEaseInterpolator x1="0.6" y1="0" x2="0.85" y2="0.35"/></KeyFrameDouble>
+      <KeyFrameDouble frame="40" value="3.234314" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="60" value="3.214314" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+    </KeyedProperty>
+  </KeyedObject>
+</LinearAnimation>
+</Artboard>
+<ImageAsset file="../legs.png" name="legs" id="0:38"/>
+<ImageAsset file="../torso.png" name="torso" id="0:35"/>
+<ImageAsset file="../cape.png" name="cape" id="0:31"/>
+<ImageAsset file="../head.png" name="head" id="0:29"/>
+<ImageAsset file="../arm_r.png" name="arm_r" id="0:24"/>
+<ImageAsset file="../arm_l.png" name="arm_l" id="0:20"/>
+<ImageAsset file="../weapon.png" name="weapon" id="0:18"/>
+</Rive>

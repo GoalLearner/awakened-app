@@ -82,9 +82,16 @@ def split(cid, cfg, check):
     for name in cfg['priority']:
         m = poly_mask((H, W), cfg['parts'][name]) & solid & (owner == '')
         owner[m] = name
-    ys, xs = np.nonzero(solid & (owner == ''))
-    for y, x in zip(ys, xs):
-        owner[y, x] = cfg['rest'](x, y)
+    # pixels no polygon claimed go to the nearest part (an arm's outline just past its polygon stays with the arm;
+    # handing it to the torso left a sliver floating in the air once the arm swung away)
+    left = solid & (owner == '')
+    if left.any():
+        names = cfg['priority']
+        dist = np.stack([cv2.distanceTransform((~poly_mask((H, W), cfg['parts'][n])).astype(np.uint8), cv2.DIST_L2, 3) for n in names])
+        near = np.argmin(dist, axis=0)
+        ys, xs = np.nonzero(left)
+        for y, x in zip(ys, xs):
+            owner[y, x] = names[near[y, x]]
     out_dir = os.path.join(OUT, cid)
     os.makedirs(out_dir, exist_ok=True)
     layers, layout = {}, {'character': cid, 'source': cfg['src'], 'size': [W, H], 'order_back_to_front': list(reversed(cfg['priority'])), 'layers': {}}
@@ -112,6 +119,15 @@ def split(cid, cfg, check):
             lay[add, 3] = 255
             # soften the painted-in patch a touch so it reads as shadowed (it sits behind a limb)
             lay[add, :3] = (lay[add, :3].astype(np.float32) * 0.82).astype(np.uint8)
+        # drop specks: islands of the layer cut off from its body (polygon corners, stray background pixels). Hidden at
+        # rest, they show as floating bits the moment the part in front of them moves.
+        a8 = (lay[..., 3] > 0).astype(np.uint8)
+        n, lab, stats, _ = cv2.connectedComponentsWithStats(a8, connectivity=8)
+        if n > 2:
+            big = stats[1:, cv2.CC_STAT_AREA].max()
+            for k in range(1, n):
+                if stats[k, cv2.CC_STAT_AREA] < max(60, big * 0.004):
+                    lay[lab == k] = 0
         layers[name] = lay
         Image.fromarray(lay).save(os.path.join(out_dir, name + '.png'), optimize=True)
         a = lay[..., 3] > 0

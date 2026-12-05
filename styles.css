@@ -39451,7 +39451,8 @@ html.v4 #hunt-row.hunt-row--idle .hunt-row-idle-text b{font-weight:700;color:#f5
 .pkb-stage > canvas.bf-3d-canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
 .pkb-stage.bf-3d .pkb-spot .spr, .pkb-stage.bf-3d .pkb-spot .plat, .pkb-stage.bf-3d .pkb-spot .aura { opacity: 0 !important; }
 /* Phase 2: a fighter in Rive mode draws its rig on a canvas over its (hidden) picture; the rig owns its hit flash */
-.pkb-spot .spr > canvas.bf-rive { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
+.pkb-spot .spr > canvas.bf-rive { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; visibility: hidden; }
+.pkb-spot.rive-on .spr > canvas.bf-rive { visibility: visible; }   /* hidden until the rig has drawn (an empty canvas read as a black box) */
 .pkb-spot.rive-on .spr > img, .pkb-spot.rive-on .spr > .bf-flash { opacity: 0 !important; }
 .pkb-stage > .bf-stageflash { position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: #fff; opacity: 0; pointer-events: none; z-index: 9; }
 @media (prefers-reduced-motion: no-preference) {
