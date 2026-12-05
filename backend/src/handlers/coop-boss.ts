@@ -397,7 +397,10 @@ export function capRate(row: CoopBossRow): number {
   return COOP_BOSS_CFG[row.boss_id]?.partySize === 3 && String(row.created_at || '') >= TRIO_CAP_FROM ? COOP_TRIO_CAP : COOP_PART_CAP;
 }
 export function partCap(goal: number, rate: number = COOP_PART_CAP): number { return Math.ceil(Math.max(0, Number(goal) || 0) * rate); }
-export function capOn(row: CoopBossRow): boolean { return !isHalfEach(row.boss_id) && String(row.created_at || '') >= COOP_CAP_FROM; }
+// W1454 — never the raid (owner 2026-12-04: "I thought we said grinning god doesn't do 60%?"). On 2026-11-17 the owner
+// sized the Grinning God by its goal with no per-hunter cap (W1234); the 12/02 co-op cap took it in by mistake. Off for
+// every raid, the ones already running too: lifting a cap only ever counts more of what the raiders walked.
+export function capOn(row: CoopBossRow): boolean { return !isHalfEach(row.boss_id) && !isRaidBoss(row.boss_id) && String(row.created_at || '') >= COOP_CAP_FROM; }
 function capped(row: CoopBossRow, m: Map<string, number>, goal: number): number {
   const cap = goal > 0 && capOn(row) ? partCap(goal, capRate(row)) : Infinity;
   return participantIds(row).reduce((sum, uid) => sum + Math.min(m.get(uid) || 0, cap), 0);

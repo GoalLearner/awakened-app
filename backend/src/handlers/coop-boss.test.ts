@@ -38,6 +38,7 @@ import {
   COOP_TRIO_CAP,
   TRIO_CAP_FROM,
   capRate,
+  capOn,
   partCap,
   type CoopBossRow,
 } from './coop-boss';
@@ -1127,6 +1128,14 @@ describe('the 60% cap: a hunt falls only when the others bring the rest', () => 
     expect(capRate(r)).toBe(0.6);
     expect(isGoalMet(r)(prog3(5400, 3600, 0))).toBe(true);
     expect(capRate(trio('2026-12-02 23:15:00'))).toBe(0.4);
+  });
+  // W1454 — owner 2026-12-04: "I thought we said grinning god doesn't do 60%?" (11/17: no per-hunter cap on the raid)
+  it('the Grinning God raid has no cap, the raids already running included: one big walker counts in full', () => {
+    const raid = { ...row('the_grinning_god'), goal_steps: 200000, goal_flights: 200, created_at: '2026-12-03 08:00:00' } as unknown as CoopBossRow;
+    expect(capOn(raid)).toBe(false);
+    const p = emptyProgress(); p.steps.set('u1', 190000); p.steps.set('u2', 10000); p.flights.set('u1', 180); p.flights.set('u2', 20);
+    expect(isGoalMet(raid)(p)).toBe(true);
+    expect(capOn(row('the_twin_maw'))).toBe(true);   // the co-op hunts keep theirs
   });
   it('the half-each bosses keep their own rule (50% each)', () => {
     const r = row('the_yoked_wanderers');
