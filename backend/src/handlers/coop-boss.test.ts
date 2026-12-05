@@ -37,6 +37,7 @@ import {
   COOP_CAP_FROM,
   COOP_TRIO_CAP,
   TRIO_CAP_FROM,
+  RULE_CLOCK_FROM,
   capRate,
   capOn,
   partCap,
@@ -1103,14 +1104,40 @@ describe('the 60% cap: a hunt falls only when the others bring the rest', () => 
     expect(isGoalMet(r)(prog('flights', 12, 3))).toBe(false);
     expect(isGoalMet(r)(prog('steps', 99999, 99999))).toBe(false);
   });
-  it('a hunt created before the cap keeps the rule it began with: a carry still wins it', () => {
+  it('a hunt begun before the cap keeps the rule it began with: a carry still wins it', () => {
     expect(COOP_CAP_FROM).toBe('2026-12-02 12:30:00');
-    const r = { ...row('the_twin_maw'), created_at: '2026-12-02 12:29:59' } as unknown as CoopBossRow;
+    const r = { ...row('the_twin_maw'), created_at: '2026-12-02 12:29:00', starts_at: '2026-12-02T12:29:59.000Z' } as unknown as CoopBossRow;
     expect(isGoalMet(r)(prog('steps', 4000, 0))).toBe(true);
-    expect(isGoalMet({ ...r, created_at: '2026-12-02 12:30:00' } as unknown as CoopBossRow)(prog('steps', 4000, 0))).toBe(false);
+    expect(isGoalMet({ ...r, starts_at: '2026-12-02T12:30:00.000Z' } as unknown as CoopBossRow)(prog('steps', 4000, 0))).toBe(false);
+    expect(isGoalMet({ ...r, starts_at: '2026-12-02 12:30:00' } as unknown as CoopBossRow)(prog('steps', 4000, 0))).toBe(false);   // D1's own format reads as UTC
+  });
+  // W1455 — owner 2026-12-04: "Investigate why it shows over the 60% cap". Julius's Threefold Court invite went out
+  // 12/02 11:27 AM PST (before the trio cap) and began 12/04: it was judged at 60%. It follows the rule of the day it began.
+  it('an invite sent before the cap but begun after it is capped: the Threefold Court, 17,953 + 8,266 + 2,399 is one step short at 40%', () => {
+    const tc = { ...row('the_threefold_court'), created_at: '2026-12-02 19:27:50', starts_at: '2026-12-04T08:39:20.016Z',
+      participants: [{ user_id: 'u2', joined_at: 'x' }, { user_id: 'u3', joined_at: 'x' }] } as unknown as CoopBossRow;
+    expect([capOn(tc), capRate(tc)]).toEqual([true, 0.4]);
+    const p = emptyProgress(); p.steps.set('u1', 17953); p.steps.set('u2', 8266); p.steps.set('u3', 2399);
+    expect(isGoalMet(tc)(p)).toBe(false);   // 4,800 + 4,800 + 2,399 = 11,999 of 12,000
+    p.steps.set('u3', 2400);
+    expect(isGoalMet(tc)(p)).toBe(true);
+    const old = { ...tc, created_at: '2026-12-02 07:57:43' } as unknown as CoopBossRow;   // sent before any cap at all
+    expect([capOn(old), capRate(old)]).toEqual([true, 0.4]);
+  });
+  it('an invite not answered yet shows the rule it will begin under (today\'s), however old it is', () => {
+    const inv = { ...row('the_twin_maw'), status: 'pending', starts_at: null, ends_at: null, created_at: '2026-12-02 10:36:16' } as unknown as CoopBossRow;
+    expect(capOn(inv)).toBe(true);
+  });
+  it('a hunt decided before the change keeps the rule it was decided by, so its result reads as it did', () => {
+    expect(RULE_CLOCK_FROM).toBe('2026-12-05 06:45:00');
+    const won = { ...row('the_threefold_court'), status: 'completed', created_at: '2026-12-02 19:27:50', starts_at: '2026-12-04T08:39:20.016Z',
+      resolved_at: '2026-12-05 06:12:19' } as unknown as CoopBossRow;
+    expect(capRate(won)).toBe(0.6);
+    expect(capRate({ ...won, resolved_at: '2026-12-05 06:45:00' } as unknown as CoopBossRow)).toBe(0.4);
+    expect(capOn({ ...won, boss_id: 'the_twin_maw', created_at: '2026-12-02 12:00:00' } as unknown as CoopBossRow)).toBe(false);
   });
   // 2026-12-02 (owner: "make trios 40%")
-  const trio = (created: string) => ({ ...row('the_crossroads_hound'), created_at: created,
+  const trio = (began: string) => ({ ...row('the_crossroads_hound'), created_at: began, starts_at: began.replace(' ', 'T') + '.000Z',   // W1455 — the rule of the day it began
     participants: [{ user_id: 'u2', joined_at: 'x' }, { user_id: 'u3', joined_at: 'x' }] }) as unknown as CoopBossRow;
   const prog3 = (a: number, b: number, c: number) => { const p = emptyProgress(); p.steps.set('u1', a); p.steps.set('u2', b); p.steps.set('u3', c); return p; };
   it('a trio counts each hunter up to 40% (the Crossroads Hound, 9,000: 3,600 each), so all three must walk', () => {

@@ -393,14 +393,29 @@ export const COOP_CAP_FROM = '2026-12-02 12:30:00';
 // three must bring some of it (each at least 20%). For trios created from TRIO_CAP_FROM on; a trio already running keeps 60%.
 export const COOP_TRIO_CAP = 0.4;
 export const TRIO_CAP_FROM = '2026-12-02 23:15:00';
+// W1455 — owner 2026-12-04 ("Investigate why it shows over the 60% cap"): "the rule it began with" was read off created_at,
+// the moment the INVITE went out. An invite sent before the cap and accepted days later began uncapped (or a trio at 60%):
+// Julius's Threefold Court invite of 12/02 11:27 AM PST began 12/04 and was judged at 60%, where 40% left it one step short.
+// A hunt now keeps the rule in force when it BEGAN (starts_at). One not begun yet (pending) takes today's rule. A hunt
+// decided before this change keeps the rule it was decided by (created_at), so no past win or loss reads differently.
+export const RULE_CLOCK_FROM = '2026-12-05 06:45:00';
+function ruleClock(row: CoopBossRow): string {
+  const created = String(row.created_at || '');
+  const decided = row.status !== 'active' && row.status !== 'pending';
+  if (decided && String(row.resolved_at || '') < RULE_CLOCK_FROM) return created;
+  if (row.status === 'pending' && !row.starts_at) return '9999-12-31 23:59:59';
+  const raw = String(row.starts_at || '');
+  const ms = Date.parse(/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/.test(raw) ? raw.replace(' ', 'T') + 'Z' : raw);
+  return Number.isFinite(ms) ? new Date(ms).toISOString().slice(0, 19).replace('T', ' ') : created;
+}
 export function capRate(row: CoopBossRow): number {
-  return COOP_BOSS_CFG[row.boss_id]?.partySize === 3 && String(row.created_at || '') >= TRIO_CAP_FROM ? COOP_TRIO_CAP : COOP_PART_CAP;
+  return COOP_BOSS_CFG[row.boss_id]?.partySize === 3 && ruleClock(row) >= TRIO_CAP_FROM ? COOP_TRIO_CAP : COOP_PART_CAP;
 }
 export function partCap(goal: number, rate: number = COOP_PART_CAP): number { return Math.ceil(Math.max(0, Number(goal) || 0) * rate); }
 // W1454 — never the raid (owner 2026-12-04: "I thought we said grinning god doesn't do 60%?"). On 2026-11-17 the owner
 // sized the Grinning God by its goal with no per-hunter cap (W1234); the 12/02 co-op cap took it in by mistake. Off for
 // every raid, the ones already running too: lifting a cap only ever counts more of what the raiders walked.
-export function capOn(row: CoopBossRow): boolean { return !isHalfEach(row.boss_id) && !isRaidBoss(row.boss_id) && String(row.created_at || '') >= COOP_CAP_FROM; }
+export function capOn(row: CoopBossRow): boolean { return !isHalfEach(row.boss_id) && !isRaidBoss(row.boss_id) && ruleClock(row) >= COOP_CAP_FROM; }   // W1455 — when it began
 function capped(row: CoopBossRow, m: Map<string, number>, goal: number): number {
   const cap = goal > 0 && capOn(row) ? partCap(goal, capRate(row)) : Infinity;
   return participantIds(row).reduce((sum, uid) => sum + Math.min(m.get(uid) || 0, cap), 0);

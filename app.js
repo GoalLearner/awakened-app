@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.3';   // 4.0.3 (W1453, owner 2026-12-04 "add the star prompt"): Apple's star sheet in the iOS app. 4.0.2 (W1448, owner 2026-12-04 "Yes build" 727 as 4.0.2): floor 103 eased, the Collection Log counts all 75 relics. 4.0.1 (W1432): floor 103, Eternal Form, the Ascent's music on by default. 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.3-w1453';   // 4.0.3
+  const APP_BUILD_TAG = '4.0.3-w1455';   // 4.0.3
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -30880,6 +30880,18 @@
     let half = 0;
     try { if (_coopIsHalfEach(inst)) { half = _coopHalfProgress(inst).share; mvp = null; } } catch (_) {}
     if (half) party.forEach(function (p) { p.s = Math.min(p.s, half); });   // owner 2026-11-27: "Make sure they don't go over 50%"
+    // W1455 — owner 2026-12-04 ("Investigate why it shows over the 60% cap": a Threefold Court win read 28,618 / 12,000 with
+    // Julius alone at 17,953). On a hunt the server caps (part_cap) this screen shows what COUNTED, as the hunt screen does:
+    // each hunter up to the cap (60%, or 40% on a trio), steps and, on a steps-and-flights hunt, flights.
+    else {
+      try {
+        if (_coopCapped(inst)) {
+          const capS = Number(inst.part_cap) || 0;
+          const capF = both ? _coopPartCap(inst.goal_flights || cfg.coopGoalFlights || 0, _coopCapRate(inst)) : 0;
+          party.forEach(function (p) { if (capS) p.s = Math.min(p.s, capS); if (capF) p.f = Math.min(p.f, capF); });
+        }
+      } catch (_) {}
+    }
     const shortBy = half ? party.filter(function (p) { return p.s < half; }).map(function (p) { return { n: p.n, you: p.you, by: half - p.s }; }) : [];
     return { id: inst.id || null, party: party, goal: goal, fgoal: fgoal, unit: (!both && unit === 'flights') ? 'flights' : 'steps', mvp: mvp, pact: pact, fed: !!extra.fed, time: took ? _hrHM(took) : '', match: match, half: half, shortBy: shortBy };
   }

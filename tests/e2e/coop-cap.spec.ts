@@ -163,6 +163,42 @@ test.describe('the 60% cap', () => {
     await expect(page.locator('.chd-row .chd-val')).toHaveText(['161', '3,600', '0']);
     await expect(page.locator('.chd-row .chd-share')).toHaveText(['2% of the goal', '40% · max', '0% of the goal']);
   });
+  // W1455 — owner 2026-12-04: "Investigate why it shows over the 60% cap". His Threefold Court win read 28,618 / 12,000 with
+  // Julius alone at 17,953. The win and loss screens count each hunter up to the cap, as the hunt screen does. Real rows.
+  test('W1455: the win screen counts each hunter up to the cap: the Threefold Court reads 16,799 / 12,000, not 28,618', async ({ page }) => {
+    await boot(page, []);
+    const tc = { id: '2eba21ba', boss_id: 'the_threefold_court', boss_rank: 'C', status: 'completed', result: 'success', goal_steps: 12000, part_cap: 7200, combined_steps: 16799,
+      party: [{ user_id: 'u-j', alias: 'Julius', steps: 17953 }, { user_id: 'u-r', alias: 'RenDIESEL', steps: 8266 }, { user_id: 'me', alias: 'richie', steps: 2399 }],
+      starts_at: '2026-12-04T08:39:20.016Z', resolved_at: '2026-12-05 06:12:19' };
+    const out = await page.evaluate((i) => {
+      const w = window as any, ov = document.getElementById('boss-result-overlay')!;
+      const coop = w.__hr.coop(i, {});
+      w.__hr.show(ov, w.__hr.data({ outcome: 'victory', bossId: 'the_threefold_court', bossName: 'The Threefold Court', rank: 'C', souls: 66, xp: 1, coop }), { onClose() {} });
+      ov.classList.remove('hidden');
+      const to = (sel: string) => [...ov.querySelectorAll(sel)].map((e) => Number(e.getAttribute('data-to')));
+      const widths = [...ov.querySelectorAll('.hr-goal .hr-sg')].map((e) => parseFloat((e as HTMLElement).style.getPropertyValue('--w')));
+      return { s: coop.party.map((p: any) => p.s), rows: to('.hr-party .hr-cnt'), line: to('.hr-goal .hr-gl .hr-cnt'), widths };
+    }, tc);
+    expect(out.s).toEqual([7200, 7200, 2399]);
+    expect(out.rows).toEqual([7200, 7200, 2399]);
+    expect(out.line).toEqual([16799, 140]);   // 16,799 / 12,000 steps · 140%
+    expect(out.widths.map((x) => Math.round(x))).toEqual([43, 43, 14]);   // the bar's parts are the counted parts
+  });
+  test('W1455: a lost capped hunt says how far the counted steps got; a steps-and-flights hunt caps the flights too', async ({ page }) => {
+    await boot(page, []);
+    const loss = { id: 'l1', boss_id: 'the_twin_maw', status: 'expired', result: 'defeat', goal_steps: 4000, part_cap: 2400, combined_steps: 2900,
+      party: [{ user_id: 'me', alias: 'richie', steps: 3900 }, { user_id: 'u-a', alias: 'anthony', steps: 500 }],
+      starts_at: new Date(Date.now() - 20 * H).toISOString(), resolved_at: new Date(Date.now() - H).toISOString() };
+    const d = await page.evaluate((i) => (window as any).__hr.coop(i, {}), loss);
+    expect(d.party.map((p: any) => p.s)).toEqual([2400, 500]);   // 73% of the goal, not 110%
+    const both = await page.evaluate(() => (window as any).__hr.coop({ boss_id: 'the_gaunt_wardens', goal_steps: 20000, goal_flights: 15, part_cap: 12000,
+      challenger: { user_id: 'u-a', alias: 'anthony', steps: 15000, flights: 12 }, partner: { user_id: 'me', alias: 'richie', steps: 9000, flights: 7 },
+      starts_at: '2026-12-04T14:00:00.000Z', resolved_at: '2026-12-04 20:30:00' }, {}));
+    expect(both.party.map((p: any) => [p.s, p.f])).toEqual([[12000, 9], [9000, 7]]);   // flights up to 60% of 15 = 9
+    const old = await page.evaluate(() => (window as any).__hr.coop({ boss_id: 'the_twin_maw', goal_steps: 4000,
+      party: [{ user_id: 'me', alias: 'richie', steps: 3900 }, { user_id: 'u-a', alias: 'anthony', steps: 500 }] }, {}));
+    expect(old.party.map((p: any) => p.s)).toEqual([3900, 500]);   // a hunt the server does not cap reads as it always did
+  });
   test('the shares count each hunter up to the cap', async ({ page }) => {
     await boot(page, []);
     const s = await page.evaluate((i) => (window as any).__coopMyShare(i), inst({ id: 'c2', boss: 'the_twin_maw', rank: 'E', goal: 4000, mine: 4000, theirs: 500 }));
