@@ -160,6 +160,14 @@ cp assets/fx/lottie/*.json www/assets/fx/lottie/
 mkdir -p www/assets/fx/ss   # W1237 — the sword pack's sheets + Kenney smoke
 cp assets/fx/ss/*.webp www/assets/fx/ss/
 cp lib/lottie_light.min.js www/lib/
+# Battle feel (Phase 2): the Rive runtime + its wasm (loaded on demand, like Lottie) and the rigs with their manifest.
+# The manifest must ship even when empty: the game reads it to know which rigs exist (no 404s for missing ones).
+mkdir -p www/lib/rive www/assets/rive
+cp lib/rive/rive.js lib/rive/rive.wasm www/lib/rive/
+cp assets/rive/manifest.json www/assets/rive/
+if compgen -G "assets/rive/*.riv" > /dev/null; then
+  cp assets/rive/*.riv www/assets/rive/
+fi
 mkdir -p www/assets/arena
 if compgen -G "assets/arena/*.webp" > /dev/null; then
   cp assets/arena/*.webp www/assets/arena/

@@ -6,7 +6,10 @@
  *     (no idle loop), the struck fighter flashes white, the damage number pops, both fighters breathe out of step,
  *     the hit-stop freezes the stage's running animations, statuses draw their own particles, reduced motion turns
  *     the shake, zoom and breathing off;
- *   - every tuning number is in window.BATTLE_FEEL, and enabled:false puts the game back as it was.
+ *   - every tuning number is in window.BATTLE_FEEL, and enabled:false puts the game back as it was;
+ *   - Phase 2: with the shipped (empty) Rive manifest every fighter stays its picture and the Rive runtime never
+ *     loads; a listed rig takes over its fighter and the battle's events fire its triggers; the real runtime loads its
+ *     wasm from the app, never a CDN; a listed rig whose file is missing falls back to the picture.
  *
  * FEEL_SHOTS=<dir> saves screenshots of each beat. FEEL_PERF=1 also measures frame times at 4x CPU throttle.
  */
@@ -211,5 +214,94 @@ test.describe('battle feel (Phase 1) @390x844 touch', () => {
       out[mode] = { frames: ft.length, fps: +(1000 / mean).toFixed(1), p50: +q(0.5).toFixed(1), p95: +q(0.95).toFixed(1), worst: +sorted[sorted.length - 1].toFixed(1), over33: ft.filter((x) => x > 33.4).length };
     }
     console.log('[feel-perf] ' + JSON.stringify(out));
+  });
+});
+
+test.describe('battle feel (Phase 2, Rive) @390x844 touch', () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+
+  test('the shipped manifest is empty: both fighters stay static and no Rive file is requested', async ({ page }) => {
+    const reqs: string[] = [], errs: string[] = [];
+    page.on('request', (r) => { if (/lib\/rive\/|assets\/rive\//.test(r.url())) reqs.push(r.url()); });
+    page.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });
+    await boot(page, 37);
+    await intoFight(page, 37);
+    await page.waitForTimeout(300);
+    const st = await page.evaluate(() => [...document.querySelectorAll('#pkb-stage .pkb-spot')].map((s) => (window as any).FighterRive.state(s)));
+    expect(st).toEqual(['static', 'static']);
+    expect(reqs.filter((u) => !/manifest\.json/.test(u))).toEqual([]);
+    expect(reqs.some((u) => /assets\/rive\/manifest\.json/.test(u))).toBe(true);
+    expect(errs.filter((e) => /rive/i.test(e))).toEqual([]);
+  });
+
+  test('a listed rig takes over its fighter; the swing, the hit and the guard fire its triggers', async ({ page }) => {
+    // a stand-in for the Rive runtime: records every trigger fired (the .riv itself needs the Rive editor)
+    await page.addInitScript(() => {
+      const w = window as any;
+      w.__rigs = [];
+      w.rive = {
+        RuntimeLoader: { setWasmUrl() {} },
+        Rive: function (this: any, o: any) {
+          const self = this; self.src = o.src; self.fired = [] as string[];
+          const mk = (n: string) => ({ name: n, value: 0, fire() { self.fired.push(n); } });
+          self.ins = ['attack', 'heavyAttack', 'hit', 'crit', 'guard', 'cast', 'formChange', 'death', 'form'].map(mk);
+          self.resizeDrawingSurfaceToCanvas = () => {}; self.stateMachineInputs = () => self.ins; self.cleanup = () => {};
+          w.__rigs.push(self); setTimeout(() => o.onLoad && o.onLoad(), 0);
+        },
+      };
+    });
+    await boot(page, 37);
+    await intoFight(page, 37);
+    const ids = await page.evaluate(() => [...document.querySelectorAll('#pkb-stage .pkb-spot')].map((s) => (window as any).FighterRive.idFor(s)));
+    await page.route('**/assets/rive/manifest.json', (r) => r.fulfill({ contentType: 'application/json', body: JSON.stringify({ characters: ids }) }));
+    await page.evaluate(() => { (window as any).FighterRive._resetManifest(); (window as any).BattleFeel.attach(document.getElementById('pkb-stage')); });
+    await page.waitForFunction(() => [...document.querySelectorAll('#pkb-stage .pkb-spot')].every((s) => (window as any).FighterRive.state(s) === 'rive'));
+    const look = await page.evaluate(() => [...document.querySelectorAll('#pkb-stage .pkb-spot')].map((s) => ({
+      img: getComputedStyle(s.querySelector('.spr > img')!).opacity, canvas: !!s.querySelector('.spr > canvas.bf-rive'), src: '' })));
+    expect(look.every((l) => l.img === '0' && l.canvas)).toBe(true);
+    const srcs = await page.evaluate(() => (window as any).__rigs.map((r: any) => r.src));
+    expect(srcs.sort()).toEqual(ids.map((i) => 'assets/rive/' + i + '.riv').sort());
+    await keepTrading(page);
+    await tapMove(page);
+    await ready(page);
+    const fired = await page.evaluate(() => {
+      const out: Record<string, string[]> = {};
+      [...document.querySelectorAll('#pkb-stage .pkb-spot')].forEach((s, i) => { out[s.classList.contains('you') ? 'you' : 'foe'] = (window as any).__rigs.find((r: any) => r.src.indexOf((window as any).FighterRive.idFor(s)) !== -1).fired; });
+      return out;
+    });
+    // the hunter swung and the foe was struck (or the other way round, then the trade back)
+    const swings = ['attack', 'heavyAttack', 'cast'];
+    expect(fired.you.some((t) => swings.includes(t)) || fired.foe.some((t) => swings.includes(t))).toBe(true);
+    expect(fired.you.concat(fired.foe).some((t) => t === 'hit' || t === 'crit')).toBe(true);
+    // a parry fires guard on the hunter; a form change sets the form input and fires formChange on the foe
+    const more = await page.evaluate(() => {
+      const BF = (window as any).BattleFeel, you = document.getElementById('pkb-spot-p'), st = document.getElementById('pkb-stage');
+      BF.parry(you); BF.formChange(st, { side: 'b', form: 2 });
+      const foeRig = (window as any).__rigs.find((r: any) => r.src.indexOf((window as any).FighterRive.idFor(document.getElementById('pkb-spot-b'))) !== -1);
+      const youRig = (window as any).__rigs.find((r: any) => r.src.indexOf((window as any).FighterRive.idFor(you)) !== -1);
+      return { youGuard: youRig.fired.includes('guard'), foeForm: foeRig.fired.includes('formChange'), form: foeRig.ins.find((i: any) => i.name === 'form').value };
+    });
+    expect(more).toEqual({ youGuard: true, foeForm: true, form: 2 });
+    await page.waitForTimeout(100);
+    await shot(page, 'p2-rive-mode-stand-in');
+  });
+
+  test('the real runtime loads its wasm from the app (no CDN); a listed rig with no file falls back to the picture', async ({ page }) => {
+    const reqs: string[] = [];
+    page.on('request', (r) => reqs.push(r.url()));
+    await boot(page, 37);
+    await intoFight(page, 37);
+    const foeId = await page.evaluate(() => (window as any).FighterRive.idFor(document.getElementById('pkb-spot-b')));
+    await page.route('**/assets/rive/manifest.json', (r) => r.fulfill({ contentType: 'application/json', body: JSON.stringify({ characters: [foeId] }) }));
+    await page.evaluate(() => { (window as any).FighterRive._resetManifest(); (window as any).BattleFeel.attach(document.getElementById('pkb-stage')); });
+    await page.waitForFunction(() => !!(window as any).rive && !!(window as any).rive.Rive, null, { timeout: 15_000 });
+    const ok = await page.evaluate(async () => { const rv = (window as any).rive; await rv.RuntimeLoader.awaitInstance(); return true; });
+    expect(ok).toBe(true);
+    // no .riv for it on disk: the rig gives the fighter back its picture
+    await page.waitForFunction(() => (window as any).FighterRive.state(document.getElementById('pkb-spot-b')) === 'static', null, { timeout: 15_000 });
+    const img = await page.evaluate(() => getComputedStyle(document.querySelector('#pkb-spot-b .spr > img')!).opacity);
+    expect(img).toBe('1');
+    expect(reqs.some((u) => /lib\/rive\/rive\.wasm/.test(u))).toBe(true);
+    expect(reqs.filter((u) => /unpkg|jsdelivr|cdn\.rive/.test(u))).toEqual([]);
   });
 });

@@ -15,6 +15,9 @@ const MIME = {
   '.js':   'application/javascript; charset=utf-8',
   '.mjs':  'application/javascript; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
+  '.wasm': 'application/wasm',            // battle feel: the Rive runtime
+  '.riv':  'application/octet-stream',    // battle feel: Rive rigs
+  '.glb':  'model/gltf-binary',           // battle feel: the 3D prototype's models
   '.png':  'image/png',
   '.svg':  'image/svg+xml',
   '.ico':  'image/x-icon',

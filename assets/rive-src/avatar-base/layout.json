@@ -1,0 +1,117 @@
+{
+  "character": "avatar-base",
+  "source": "avatar-base.png",
+  "size": [
+    400,
+    600
+  ],
+  "order_back_to_front": [
+    "legs",
+    "torso",
+    "cape",
+    "head",
+    "arm_r",
+    "arm_l",
+    "weapon"
+  ],
+  "layers": {
+    "weapon": {
+      "file": "weapon.png",
+      "box": {
+        "x0": 45,
+        "x1": 130,
+        "y0": 255,
+        "y1": 410
+      },
+      "pivot": [
+        118,
+        262
+      ],
+      "parent": "arm_l"
+    },
+    "arm_l": {
+      "file": "arm_l.png",
+      "box": {
+        "x0": 95,
+        "x1": 162,
+        "y0": 186,
+        "y1": 338
+      },
+      "pivot": [
+        122,
+        200
+      ],
+      "parent": "torso"
+    },
+    "arm_r": {
+      "file": "arm_r.png",
+      "box": {
+        "x0": 248,
+        "x1": 309,
+        "y0": 198,
+        "y1": 348
+      },
+      "pivot": [
+        278,
+        208
+      ],
+      "parent": "torso"
+    },
+    "head": {
+      "file": "head.png",
+      "box": {
+        "x0": 158,
+        "x1": 246,
+        "y0": 28,
+        "y1": 126
+      },
+      "pivot": [
+        205,
+        120
+      ],
+      "parent": "torso"
+    },
+    "cape": {
+      "file": "cape.png",
+      "box": {
+        "x0": 94,
+        "x1": 310,
+        "y0": 104,
+        "y1": 214
+      },
+      "pivot": [
+        205,
+        110
+      ],
+      "parent": "torso"
+    },
+    "torso": {
+      "file": "torso.png",
+      "box": {
+        "x0": 90,
+        "x1": 312,
+        "y0": 59,
+        "y1": 400
+      },
+      "pivot": [
+        205,
+        390
+      ],
+      "parent": null
+    },
+    "legs": {
+      "file": "legs.png",
+      "box": {
+        "x0": 107,
+        "x1": 309,
+        "y0": 388,
+        "y1": 578
+      },
+      "pivot": [
+        205,
+        392
+      ],
+      "parent": null
+    }
+  }
+}

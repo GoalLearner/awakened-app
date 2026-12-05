@@ -20539,7 +20539,7 @@
     el.innerHTML = '<div class="flash"></div><div class="line"><span class="k">PHASE II</span><span class="q">“' + esc(ASCENT_BOSS_PHASE_LINES[m.floor] || 'Enough.') + '”</span></div>';
     root.appendChild(el);
     try { _audCue('phase_shift'); } catch (_) {}   // W1431 — its own turn (it shared the intro sound)
-    try { if (window.BattleFeel) BattleFeel.formChange(stage); else _hapticTick('MEDIUM'); } catch (_) {}   // battleFeel — the form-change beat
+    try { if (window.BattleFeel) BattleFeel.formChange(stage, { side: 'b', form: 1 }); else _hapticTick('MEDIUM'); } catch (_) {}   // battleFeel — the form-change beat
     _pkbHold(1700, () => { el.classList.add('bye'); _pkbAfter(250, () => { try { el.remove(); } catch (_) {} cb(); }); });
   }
   function _pkbStamp(txt, cls) {
@@ -20681,7 +20681,7 @@
     el.innerHTML = '<div class="flash"></div><div class="line"><span class="k">' + esc(String(e.form || '').toUpperCase()) + '</span><span class="q">' + esc(e.line || '') + '</span></div>';
     root.appendChild(el);
     try { _audCue('seal_break'); } catch (_) {}   // W1431 — a seal breaks
-    try { if (window.BattleFeel) BattleFeel.formChange(_pkbEl('pkb-stage')); else _hapticTick('HEAVY'); } catch (_) {}   // battleFeel — the form-change beat
+    try { if (window.BattleFeel) BattleFeel.formChange(_pkbEl('pkb-stage'), { side: 'b', form: Math.max(0, (e.stage | 0) - 1) }); else _hapticTick('HEAVY'); } catch (_) {}   // battleFeel — the form-change beat
     _pkbHold(1700, () => { el.classList.add('bye'); _pkbAfter(250, () => { try { el.remove(); } catch (_) {} cb(); }); });
   }
   // ── W1429 · ETERNAL FORM (owner 2026-12-03: "Can we make this ultimate more unique and dramatic"). The one ultimate with
@@ -21042,7 +21042,7 @@
   }
   function _pkbFocusFx(side, kind, pc, pcg) {
     const spot = _pkbEl('pkb-spot-' + side); if (!spot) return;
-    try { window.BattleFeel && BattleFeel.buff(spot); } catch (_) {}   // battleFeel — two soft taps
+    try { window.BattleFeel && BattleFeel.buff(spot, pc === '#7dd3fc' ? 'guard' : 'cast'); } catch (_) {}   // battleFeel — two soft taps (#7dd3fc = the Brace/Guard colour)
     let rfx = spot.querySelector('.pkb-rfx');
     if (!rfx) { rfx = document.createElement('div'); rfx.className = 'pkb-rfx'; spot.appendChild(rfx); }
     spot.classList.remove('p-charge', 'p-buff');
@@ -22581,6 +22581,9 @@
       _pkbSay(used, _PKB_T.announceHold, () => {
         const atk = _pkbEl('pkb-spot-' + e.side);
         try { _audCue('lunge'); } catch (_) {}
+        try {   // battleFeel event stream (the Rive rig / 3D view): the swing starts
+          if (window.BattleFeel) { const fam = _pkbAtkFam(e); BattleFeel.event(fam === 'magic' ? 'cast' : (e.ult || e.exe || /heavy|cleave|crush|slam|smash|quake|break/i.test(mvName || '')) ? 'heavyAttack' : 'attack', e.side, { spot: atk, ult: !!e.ult }); }
+        } catch (_) {}
         // W1141 — the move's own motion (the motion library): body + strike shape + camera, keyed by move id; the
         // impact waits for its hit frame. The W758 family lunge stays as the fallback when the stage can't be measured.
         const row = _pkbMvRow(e), ctx = e.ult ? _pkbUltCtx(e.side) : row ? _pkbMvCtx(e.side) : null;   // W1233
@@ -22651,6 +22654,7 @@
         try { _pkbIntentFlare(); } catch (_) {}
         _pkbSay(foeName + ' used ' + mvN.toUpperCase() + '!', _PKB_T.announceHold, () => {
           try { _audCue('lunge'); } catch (_) {}
+          try { window.BattleFeel && BattleFeel.event(k === 'parry' ? 'heavyAttack' : 'attack', 'b', { spot: foeSpot }); } catch (_) {}   // battleFeel event stream
           // W1141 — the read as a clash (the motion library): the foe winds up and swings, the hunter answers — a fan
           // of white sparks at the meeting point (lightning catches the blade on a Surge parry), an afterimage where
           // the hunter stood, or the curse flattening against a teal dome. The W1140 lunge is the fallback.
