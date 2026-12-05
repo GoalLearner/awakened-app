@@ -13,7 +13,9 @@
  *   - Phase 3: the stage sits in the camera's clip box and rig without moving the layout; a swing drifts the camera,
  *     a crit punches in, a boss's signature pushes in with a blurred background and a vignette, a finisher brings
  *     letterbox bars and a parallax orbit; the camera is home (nothing running) before the player picks; it never
- *     paints over the moves; reduced motion keeps it still.
+ *     paints over the moves; reduced motion keeps it still;
+ *   - Phase 4: the 3D prototype stays off (three.js never loads) unless DEBUG_3D_BATTLE is set; with it, the two
+ *     stand-in models load and play a trade. FEEL_PERF=1 also measures its download, memory and frame rate.
  *
  * FEEL_SHOTS=<dir> saves screenshots of each beat. FEEL_PERF=1 also measures frame times at 4x CPU throttle.
  */
@@ -422,5 +424,67 @@ test.describe('battle feel (Phase 3, camera) @390x844 touch', () => {
     expect(await page.evaluate(() => (window as any).BattleCamera.active())).toBe(false);
     expect(await camAnims(page)).toBe(0);
     expect(await rigScale(page)).toBe(1);
+  });
+});
+
+test.describe('battle feel (Phase 4, DEBUG_3D_BATTLE) @390x844 touch', () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+
+  test('off by default: no three.js, no 3D canvas', async ({ page }) => {
+    const reqs: string[] = [];
+    page.on('request', (r) => { if (/three|\.glb/.test(r.url())) reqs.push(r.url()); });
+    await boot(page, 37);
+    await intoFight(page, 37);
+    await page.waitForTimeout(300);
+    expect(reqs).toEqual([]);
+    expect(await page.locator('#pkb-stage > canvas.bf-3d-canvas').count()).toBe(0);
+    expect(await page.evaluate(() => (window as any).Battle3D.state())).toBe('off');
+  });
+
+  test('on: the two stand-ins load, play a trade, and the camera runs in 3D (FEEL_PERF=1 measures)', async ({ page }) => {
+    test.setTimeout(150_000);
+    await page.addInitScript(() => { try { localStorage.setItem('DEBUG_3D_BATTLE', '1'); } catch (_) {} });
+    const errs: string[] = [];
+    page.on('pageerror', (e) => errs.push(String(e)));
+    const heap0 = { v: 0 };
+    await boot(page, 37);
+    heap0.v = await page.evaluate(() => ((performance as any).memory ? (performance as any).memory.usedJSHeapSize : 0));
+    await intoFight(page, 37);
+    await page.waitForFunction(() => (window as any).Battle3D.state() === 'ready', null, { timeout: 20_000 });
+    await page.waitForTimeout(400);
+    const st = await page.evaluate(() => (window as any).Battle3D.stats());
+    expect(st.triangles).toBeGreaterThan(500);
+    expect(st.fps).toBeGreaterThan(0);
+    await shot(page, 'p4-3d-idle');
+    await keepTrading(page);
+    await tapMove(page);
+    await page.waitForFunction(() => (window as any).Battle3D.stats().shot !== 'neutral', null, { timeout: 8000 });
+    await page.waitForTimeout(260);
+    await shot(page, 'p4-3d-swing');
+    await ready(page);
+    await page.evaluate(() => (window as any).BattleFeel.event('attack', 'p', { exe: true }));
+    await page.waitForTimeout(600);
+    await shot(page, 'p4-3d-orbit');
+    expect(errs).toEqual([]);
+    if (!process.env.FEEL_PERF) return;
+    // the numbers for the report: download, memory, frames per second at 4x CPU throttle through a trade
+    const size = await page.evaluate(() => performance.getEntriesByType('resource').filter((r: any) => /three-battle|\.glb/.test(r.name))
+      .map((r: any) => ({ file: r.name.split('/').pop(), bytes: r.encodedBodySize || r.transferSize })));
+    const heap1 = await page.evaluate(() => ((performance as any).memory ? (performance as any).memory.usedJSHeapSize : 0));
+    const cdp = await page.context().newCDPSession(page);
+    const fpsAt = async (rate: number) => {
+      await keepTrading(page);
+      await cdp.send('Emulation.setCPUThrottlingRate', { rate });
+      await page.evaluate(() => { const w = window as any; w.__ft = []; w.__ftOn = true; let last = 0;
+        const loop = (t: number) => { if (last) w.__ft.push(t - last); last = t; if (w.__ftOn) requestAnimationFrame(loop); }; requestAnimationFrame(loop); });
+      await tapMove(page); await page.waitForTimeout(400); await ready(page);
+      const ft: number[] = await page.evaluate(() => { const w = window as any; w.__ftOn = false; return w.__ft; });
+      await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 });
+      const sorted = [...ft].sort((a, b) => a - b), mean = ft.reduce((a, b) => a + b, 0) / ft.length;
+      return { fps: +(1000 / mean).toFixed(1), p95: +sorted[Math.floor(sorted.length * 0.95)].toFixed(1), worst: +sorted[sorted.length - 1].toFixed(1), over33: ft.filter((x) => x > 33.4).length, frames: ft.length };
+    };
+    const at1 = await fpsAt(1), at4 = await fpsAt(4);
+    const gl = await page.evaluate(() => (window as any).Battle3D.stats());
+    console.log('[3d-perf] ' + JSON.stringify({ size, heapAddedMB: +((heap1 - heap0.v) / 1048576).toFixed(1), at1, at4, gl }));
   });
 });
