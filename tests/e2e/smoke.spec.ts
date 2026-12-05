@@ -7147,6 +7147,61 @@ test.describe('BE · Rating moments (W974)', () => {
     expect(r).toEqual({ summit: false, mythic: false, oldCss: false });
   });
 
+  // W1453 — owner 2026-12-04 "add the star prompt": inside the iOS app, Apple's star sheet (the InAppReview plugin)
+  // takes the card's place, and a won boss result with no card moment waiting may ask too. Same limits as the card.
+  const asIosApp = (page: Page) => page.evaluate(() => {
+    const w = window as any;
+    w.__starCalls = 0;
+    w.Capacitor = { isNativePlatform: () => true, getPlatform: () => 'ios',
+      Plugins: { InAppReview: { requestReview: () => { w.__starCalls++; return Promise.resolve(); } } } };
+  });
+  const starCalls = (page: Page) => page.evaluate(() => (window as any).__starCalls as number);
+  const ledger = (page: Page) => page.evaluate(() => ({
+    asks: JSON.parse(localStorage.getItem('hb_review_asks_v2') || '[]').length,
+    stars: (JSON.parse(localStorage.getItem('hb_funnel_queue') || '[]') as Array<{ e: string; d?: string }>).filter((x) => x.e === 'rating_star'),
+  }));
+
+  test('W1453 — in the iOS app a rating moment asks with Apple’s star sheet, not the card', async ({ page }) => {
+    await seed(page);
+    await asIosApp(page);
+    await page.evaluate(() => (window as any).__rm.maybe('boss', { bossName: 'The Insomniac', bossRank: 'C' }));
+    await expect.poll(() => starCalls(page), { timeout: 5_000 }).toBe(1);
+    expect(await card(page)).toBeNull();
+    expect(await ledger(page)).toEqual({ asks: 1, stars: [{ e: 'rating_star', d: 'boss' }] });
+    expect(await page.evaluate(() => (window as any).__rm.shown())).toEqual(['boss']);
+  });
+
+  test('W1453 — a won boss result with no card waiting asks once, then waits 30 days', async ({ page }) => {
+    await seed(page);
+    await asIosApp(page);
+    await page.evaluate(() => (window as any).__rm.flush(['boss', 'coop']));
+    await expect.poll(() => starCalls(page), { timeout: 5_000 }).toBe(1);
+    expect(await ledger(page)).toEqual({ asks: 1, stars: [{ e: 'rating_star', d: 'win' }] });
+    // The 7-day spacing cleared, the 30 days between asks still hold it back.
+    await page.evaluate(() => { localStorage.removeItem('hb_review_shown_at'); (window as any).__rm.flush(['boss']); });
+    await page.waitForTimeout(1_500);
+    expect(await starCalls(page)).toBe(1);
+  });
+
+  test('W1453 — the star sheet waits for a seasoned hunter, a Not now, and never runs on the web', async ({ page }) => {
+    await seed(page);
+    await setDays(page, -4, [-4, -3, -2, -1]);   // only 4 days in
+    await asIosApp(page);
+    await page.evaluate(() => (window as any).__rm.flush(['boss']));
+    await page.waitForTimeout(1_500);
+    expect(await starCalls(page)).toBe(0);
+    await setDays(page, -8, [-8, -6, -4, -2]);   // seasoned, but a Not now 10 days ago
+    await page.evaluate(() => { localStorage.setItem('hb_review_notnow_at', String(Date.now() - 10 * 86400000)); (window as any).__rm.flush(['boss']); });
+    await page.waitForTimeout(1_500);
+    expect(await starCalls(page)).toBe(0);
+    // The web: no plugin, no sheet, and a won result with no card waiting shows nothing.
+    await page.evaluate(() => { localStorage.removeItem('hb_review_notnow_at'); (window as any).Capacitor = undefined; (window as any).__rm.flush(['boss']); });
+    await page.waitForTimeout(1_500);
+    expect(await page.evaluate(() => (window as any).__rm.starPlugin())).toBeNull();
+    expect(await card(page)).toBeNull();
+    expect((await ledger(page)).asks).toBe(0);
+  });
+
   test('the owner’s Settings row previews all five in order, opening and saving nothing', async ({ page }) => {
     await seed(page, { hb_board_cache_v1: JSON.stringify({ me: { role: 'owner' } }) });
     await page.locator('#settings-btn').click();

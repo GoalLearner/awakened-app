@@ -157,10 +157,10 @@
   // Single source of truth for the app's marketing version. Bump this
   // when shipping a new TestFlight / App Store build (and add the
   // matching WHATS_NEW entry below).
-  const APP_VERSION = '4.0.2';   // 4.0.2 (W1448, owner 2026-12-04 "Yes build" 727 as 4.0.2): floor 103 eased, the Collection Log counts all 75 relics. 4.0.1 (W1432): floor 103, Eternal Form, the Ascent's music on by default. 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
+  const APP_VERSION = '4.0.3';   // 4.0.3 (W1453, owner 2026-12-04 "add the star prompt"): Apple's star sheet in the iOS app. 4.0.2 (W1448, owner 2026-12-04 "Yes build" 727 as 4.0.2): floor 103 eased, the Collection Log counts all 75 relics. 4.0.1 (W1432): floor 103, Eternal Form, the Ascent's music on by default. 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.2-w1452';   // 4.0.2
+  const APP_BUILD_TAG = '4.0.3-w1453';   // 4.0.3
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -31484,7 +31484,10 @@
   // enjoying it?" fork, and NOTHING paid for a rating — a milestone's reward is
   // paid on its celebration, before this card; this card never mentions one.
   // "Write a review" opens the App Store composer (?action=write-review).
-  // requestReview() is deliberately not used: Apple may show nothing for it.
+  // W1453 — owner 2026-12-04 "add the star prompt": in the iOS app the card is replaced by Apple's own star sheet
+  // (requestReview, the patched @capacitor-community/in-app-review), at the same moments under the same limits, and a
+  // won boss result that closes with no card moment waiting may ask too (_starMaybe). Never from a button: Apple may
+  // show nothing (3 a year, never in TestFlight), so a tap would do nothing. The web keeps the card.
   // Limits (kept from W847): <=3 asks per rolling 365 days (an ask = the CTA
   // tapped), >=30 days between asks, "Not now" -> 30-day cooldown, a card shown
   // but unanswered -> 7-day spacing. The W847 tier ladder is gone (no tier-3
@@ -31645,7 +31648,11 @@
   }
   function _reviewFlush(allowed) {
     var p = _reviewPending;
-    if (!p || allowed.indexOf(p.trigger) < 0) return;
+    if (!p || allowed.indexOf(p.trigger) < 0) {
+      // W1453 — a won boss result closed and no card moment is waiting: the iOS app may still ask with the star sheet.
+      if (allowed.indexOf('boss') >= 0 && _starPlugin()) setTimeout(function () { try { _starMaybe('win'); } catch (_) {} }, 480);
+      return;
+    }
     _reviewPending = null;
     setTimeout(function () { try { _maybeReviewPrompt(p.trigger, p.ctx); } catch (_) {} }, 480);   // short gap after the celebration clears
   }
@@ -31656,7 +31663,48 @@
     if (_stageDefer('review', 90, function () { _maybeReviewPrompt(moment, ctx); })) return;
     _rvSet(_RV2.lastShown, String(Date.now()));
     _rmMarkShown(moment);                          // once, ever — whichever button, or none
+    if (_starPlugin()) { _starAsk(moment); return; }   // W1453 — the iOS app asks with Apple's star sheet
     _rmShow(moment, ctx, {});
+  }
+
+  // W1453 — APPLE'S STAR SHEET. The native InAppReview plugin, only inside the iOS app.
+  function _starPlugin() {
+    try {
+      var C = window.Capacitor;
+      if (!C || typeof C.isNativePlatform !== 'function' || !C.isNativePlatform()) return null;
+      var P = C.Plugins && C.Plugins.InAppReview;
+      return (P && typeof P.requestReview === 'function') ? P : null;
+    } catch (_) { return null; }
+  }
+  // The card's limits without its moment: seasoned (W1236), not day one, <=3 asks a year, 30 days apart, 30 days after
+  // a Not now, 7 days after any card or sheet.
+  function _starEligible() {
+    if (!_starPlugin()) return false;
+    _reviewMigrateLegacy();
+    if (!_rmSeasoned()) return false;
+    try { if (_newHunterQuiet()) return false; } catch (_) {}
+    var now = Date.now(), asks = _reviewAsks();
+    if (asks.length >= _REVIEW_MAX_ASKS_PER_YEAR) return false;
+    if (asks.length && now - asks[asks.length - 1] < _REVIEW_ASK_SPACING_MS) return false;
+    var notNow = parseInt(_rvGet(_RV2.notNow), 10) || 0;
+    if (notNow && now - notNow < _REVIEW_NOTNOW_COOLDOWN_MS) return false;
+    var shown = parseInt(_rvGet(_RV2.lastShown), 10) || 0;
+    if (shown && now - shown < _REVIEW_SHOWN_SPACING_MS) return false;
+    return true;
+  }
+  function _starMaybe(why) {
+    if (!_starEligible()) return;
+    if (_stageDefer('review', 90, function () { _starMaybe(why); })) return;   // W950 — after whatever is up
+    _rvSet(_RV2.lastShown, String(Date.now()));
+    _starAsk(why);
+  }
+  // Every sheet asked for is an ask spent: Apple shows it at most 3 times a year and never says whether it did.
+  function _starAsk(why) {
+    var P = _starPlugin(); if (!P) return false;
+    _reviewConsumeAsk();
+    try { if (typeof window.__funnelEmit === 'function') window.__funnelEmit('rating_star', String(why || '')); } catch (_) {}
+    try { var r = P.requestReview(); if (r && typeof r.catch === 'function') r.catch(function () {}); } catch (_) {}
+    return true;
   }
   function _reviewWriteReviewUrl() { return 'https://apps.apple.com/app/id' + _REVIEW_APP_ID + '?action=write-review'; }
 
@@ -32175,7 +32223,7 @@
     step(0);
   }
   try { window.__previewRatingMoments = previewRatingMoments; } catch (_) {}
-  try { window.__rm = { arm: _reviewArm, flush: _reviewFlush, eligible: _reviewEligible, checkWeek: _rmCheckWeek, maybe: _maybeReviewPrompt, shown: _rmShown, bossMoment: _rmBossMoment, show: _rmShow, seasoned: _rmSeasoned, played: _rmPlayed }; } catch (_) {}   // QA (W1236: seasoned, played)
+  try { window.__rm = { arm: _reviewArm, flush: _reviewFlush, eligible: _reviewEligible, checkWeek: _rmCheckWeek, maybe: _maybeReviewPrompt, shown: _rmShown, bossMoment: _rmBossMoment, show: _rmShow, seasoned: _rmSeasoned, played: _rmPlayed, starPlugin: _starPlugin, starEligible: _starEligible, starMaybe: _starMaybe }; } catch (_) {}   // QA (W1236: seasoned, played; W1453: star*)
 
   // ════════════════════════════════════════════════════════════════════════
   // W542 — DEV TEST PANEL (hidden; long-press the Settings "Version" line ~0.85s).

@@ -1,0 +1,47 @@
+diff --git a/node_modules/@capacitor-community/in-app-review/ios/Plugin/InAppReview.swift b/node_modules/@capacitor-community/in-app-review/ios/Plugin/InAppReview.swift
+index 7523edb..3124467 100644
+--- a/node_modules/@capacitor-community/in-app-review/ios/Plugin/InAppReview.swift
++++ b/node_modules/@capacitor-community/in-app-review/ios/Plugin/InAppReview.swift
+@@ -1,10 +1,26 @@
+ import Foundation
+ import Capacitor
+ import StoreKit
++import UIKit
+ 
++// Awakened W1453: the stock call was scene-less and ran off the main thread, which a
++// scene-based app can drop without a word. Ask on the main thread, in the active window scene.
+ @objc public class InAppReview: NSObject {
+     @objc func requestReview(_ call: CAPPluginCall) {
+-        SKStoreReviewController.requestReview()
+-        call.resolve()
++        DispatchQueue.main.async {
++            let scene = UIApplication.shared.connectedScenes
++                .compactMap { $0 as? UIWindowScene }
++                .first { $0.activationState == .foregroundActive }
++            if let scene = scene {
++                if #available(iOS 16.0, *) {
++                    AppStore.requestReview(in: scene)
++                } else {
++                    SKStoreReviewController.requestReview(in: scene)
++                }
++            } else {
++                SKStoreReviewController.requestReview()
++            }
++            call.resolve()
++        }
+     }
+ }
+diff --git a/node_modules/@capacitor-community/in-app-review/ios/Plugin/InAppReviewPlugin.swift b/node_modules/@capacitor-community/in-app-review/ios/Plugin/InAppReviewPlugin.swift
+index 0a67371..8422587 100644
+--- a/node_modules/@capacitor-community/in-app-review/ios/Plugin/InAppReviewPlugin.swift
++++ b/node_modules/@capacitor-community/in-app-review/ios/Plugin/InAppReviewPlugin.swift
+@@ -10,8 +10,6 @@ public class InAppReviewPlugin: CAPPlugin {
+     private let implementation = InAppReview()
+ 
+     @objc func requestReview(_ call: CAPPluginCall) {
+-        implementation.requestReview(call)
+-
+-        call.resolve()
++        implementation.requestReview(call)   // resolves once, on the main thread
+     }
+ }
