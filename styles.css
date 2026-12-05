@@ -39087,6 +39087,11 @@ html.v4 #hunt-row.hunt-row--idle .hunt-row-idle-text b{font-weight:700;color:#f5
 .ct-fr.off { cursor: default; }
 .ct-fr.off .nm, .ct-fr.off .ct-av { opacity: 0.45; }
 .ct-fr .ct-upd { flex: none; color: var(--tw-ink3); font: 600 11px/1 "JetBrains Mono", ui-monospace, monospace; letter-spacing: 0.06em; }
+/* W1456 — the picker's groups: in the app now, then the rest */
+.ct-grp { padding: 10px 8px 6px; font: 800 9px/1 var(--tw-mono); letter-spacing: 0.18em; color: var(--tw-ink3); }
+.ct-list > .ct-grp:first-child { padding-top: 0; }
+.ct-grp + .ct-fr { border-top: 0; }
+.ct-list > .ct-fr + .ct-grp { margin-top: 4px; border-top: 1px solid var(--tw-line); padding-top: 14px; }
 /* the lobby */
 .ct-lobby .tw-art { width: 140px; height: 140px; }
 .ct-pairrow { position: relative; display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 10px; }
@@ -39094,6 +39099,21 @@ html.v4 #hunt-row.hunt-row--idle .hunt-row-idle-text b{font-weight:700;color:#f5
 .ct-pairrow .ct-av.wait { border-style: dashed; animation: ctWait 1.6s ease-in-out infinite; }
 @keyframes ctWait { 0%, 100% { opacity: 0.35; } 50% { opacity: 0.95; } }
 .ct-wait { position: relative; margin: 12px 0 0; font: italic 500 18px/1.3 var(--tw-flavor); color: var(--tw-ink2); }
+/* W1456 — the waiting host follows the friend: SENT · SEEN · PACKING, and the time the invite stays open */
+.ct-pairrow .ct-av.wait.near { border-style: solid; border-color: #5eead4; animation-duration: 0.9s; }
+.ct-wsub { position: relative; margin: 4px 0 0; font: 500 13px/1.35 -apple-system, system-ui, sans-serif; color: var(--tw-ink3); }
+.ct-steps { position: relative; display: flex; justify-content: center; gap: 6px; margin: 14px 0 0; padding: 0; list-style: none; }
+.ct-steps li { display: flex; align-items: center; gap: 6px; font: 800 9px/1 var(--tw-mono); letter-spacing: 0.16em; color: var(--tw-ink3); }
+.ct-steps li::before { content: ""; width: 7px; height: 7px; border-radius: 50%; border: 1px solid var(--tw-line); background: transparent; }
+.ct-steps li + li { padding-left: 16px; position: relative; }
+.ct-steps li + li::after { content: ""; position: absolute; left: 2px; top: 50%; width: 10px; height: 1px; background: var(--tw-line); }
+.ct-steps li.done { color: var(--tw-ink2); }
+.ct-steps li.done::before { background: #5eead4; border-color: #5eead4; }
+.ct-steps li.cur { color: var(--tw-ink2); }
+.ct-steps li.cur::before { border-color: #5eead4; animation: ctWait 1.6s ease-in-out infinite; }
+.ct-left { position: relative; margin: 12px 0 0; font: 700 11px/1 var(--tw-mono); letter-spacing: 0.08em; color: var(--tw-ink3); font-variant-numeric: tabular-nums; }
+.ct-left span { color: var(--tw-ink2); }
+.ct-hostw { margin: -2px 0 10px; text-align: center; font: 600 12px/1.3 -apple-system, system-ui, sans-serif; color: var(--tw-ink2); font-variant-numeric: tabular-nums; }
 .ct-tw .tw-fight.ct-cancel { cursor: pointer; }
 /* the board */
 .ct-bhd, .ct-brow { display: grid; grid-template-columns: 22px minmax(0,1fr) 34px 52px; align-items: center; gap: 8px; padding: 0 8px; }
@@ -39343,7 +39363,7 @@ html.v4 #hunt-row.hunt-row--idle .hunt-row-idle-text b{font-weight:700;color:#f5
   .ct-foes { top: calc(env(safe-area-inset-top,0px) + 128px); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ct-foe.ct-hit .ct-spr, .ct-foe.ct-atk .ct-spr, .ct-stage.ct-shake, .ct-link.pop, .ct-pairrow .ct-av.wait { animation: none !important; }
+  .ct-foe.ct-hit .ct-spr, .ct-foe.ct-atk .ct-spr, .ct-stage.ct-shake, .ct-link.pop, .ct-pairrow .ct-av.wait, .ct-steps li.cur::before { animation: none !important; }
 }
 /* W1435 — Co-op Gates loot: the drop table under the boss, the drops on the result screen, the mythic gate shadow */
 .ct-dt { display: flex; flex-direction: column; gap: 6px; width: 100%; margin-top: 12px; padding: 12px 14px; background: var(--tw-card); border: 1px solid var(--tw-line); border-radius: 16px; opacity: 0; transform: translateY(14px); transition: opacity 0.6s ease 0.14s, transform 0.6s cubic-bezier(0.2,0.7,0.2,1) 0.14s; }

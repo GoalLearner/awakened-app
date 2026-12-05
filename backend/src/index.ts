@@ -183,6 +183,7 @@ import {
   handleCoopTowerLock,
   handleCoopTowerLeave,
   handleCoopTowerInvites,
+  handleCoopTowerGuest,
   handleCoopTowerMe,
   handleCoopTowerBoard,
   handleCoopTowerWs,
@@ -759,6 +760,8 @@ export default {
             response = await handleCoopTowerLeave(request, env, session);
           } else if (path === '/v1/coop-tower/invites' && method === 'GET') {
             response = await handleCoopTowerInvites(request, env, session);
+          } else if (path === '/v1/coop-tower/guest' && method === 'POST') {
+            response = await handleCoopTowerGuest(request, env, session);   // W1456 — the invited friend's progress, for the host
           } else if (path === '/v1/coop-tower/me' && method === 'GET') {
             response = await handleCoopTowerMe(request, env, session);
           } else if (path === '/v1/coop-tower/board' && method === 'GET') {

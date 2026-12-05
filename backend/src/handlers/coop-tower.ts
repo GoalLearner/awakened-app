@@ -34,6 +34,23 @@ async function markSeen(env: Env, userId: string): Promise<void> {
   } catch { /* a missed stamp only delays an invite */ }
 }
 
+// W1456 — "in the app now": every app with Co-op Gates asks for its invites about once a minute while it is open (and on
+// coming back to the foreground). That call stamps online_at, at most every 45 s per hunter; a stamp this recent reads as
+// online in the picker. A friend with no app open in RECENT_DAYS is left out of the picker.
+const ONLINE_STAMP_MS = 45_000;
+export const ONLINE_MS = 150_000;
+export const RECENT_DAYS = 30;
+async function touchPresence(env: Env, userId: string): Promise<void> {
+  const now = Date.now();
+  try {
+    await env.DB.prepare(
+      `INSERT INTO coop_tower_seen (user_id, seen_at, online_at) VALUES (?, ?, ?)
+         ON CONFLICT(user_id) DO UPDATE SET online_at = excluded.online_at
+         WHERE coop_tower_seen.online_at IS NULL OR coop_tower_seen.online_at < ?`,
+    ).bind(userId, now, now, now - ONLINE_STAMP_MS).run();
+  } catch { /* no online_at column yet (migration 0088): presence just reads as unknown */ }
+}
+
 // The PvP invite alphabet (no 0/O/1/I).
 function genCode(): string {
   const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -194,6 +211,7 @@ export async function handleCoopTowerInvites(_request: Request, env: Env, sessio
   const rl = await env.RL_HALL_READ.limit({ key: session.userId });
   if (!rl.success) return fail(429, 'RATE_LIMITED', 'Slow down.');
   await markSeen(env, session.userId);
+  await touchPresence(env, session.userId);   // W1456
   const since = Date.now() - COOP_LOBBY_MS;
   const rows = await env.DB.prepare(
     `SELECT i.code, i.floor, i.created_at, u.alias AS from_alias
@@ -211,10 +229,43 @@ export async function handleCoopTowerInvites(_request: Request, env: Env, sessio
       WHERE i.host_id = ? AND i.status = 'open' AND i.created_at > ? LIMIT 1`,
   ).bind(session.userId, since).first<{ code: string; floor: number; created_at: number; to_alias: string | null }>();
   const mine = mineRow ? { code: mineRow.code, floor: Number(mineRow.floor), toAlias: String(mineRow.to_alias || ''), createdAt: Number(mineRow.created_at) } : null;
+  // W1456 — the invites this friend's app now has: the waiting host's screen says so (once per invite)
+  if (invites.length) {
+    try {
+      const fresh = await env.DB.prepare(
+        `UPDATE coop_tower_invites SET seen_at = ? WHERE guest_id = ? AND status = 'open' AND seen_at IS NULL AND created_at > ? RETURNING code`,
+      ).bind(Date.now(), session.userId, since).all<{ code: string }>();
+      for (const r of fresh.results || []) {
+        try { await forward(env, String(r.code), 'guest', session.userId, session.alias, { status: 'delivered' }); } catch { /* the host's screen just waits */ }
+      }
+    } catch { /* no seen_at column yet (migration 0088) */ }
+  }
   return jsonOk({ ok: true, invites, mine });
 }
 
-// GET /v1/coop-tower/me -> { ok, bestFloor, clears, bonds, cleared, floors, active, ready, owned, loot }
+// POST /v1/coop-tower/guest { code, status: seen | packing | unpacked } -> { ok, phase, reason, hostAlias, expiresAt }
+// W1456 — the invited friend's app says how far they have got (their card is on screen; they tapped JOIN and are packing;
+// they backed out of packing), so the waiting host sees it. The answer carries the room's phase: a friend whose host
+// cancelled is told before packing, not after.
+export async function handleCoopTowerGuest(request: Request, env: Env, session: SessionPayload): Promise<Response> {
+  const rl = await env.RL_PVP_ACTION.limit({ key: session.userId });
+  if (!rl.success) return fail(429, 'RATE_LIMITED', 'Slow down.');
+  const body: any = (await readJsonObject(request)) ?? {};
+  const code = codeOf(body.code);
+  if (!CODE_RE.test(code)) return fail(400, 'NO_CODE', 'code required');
+  const status = String(body.status || '');
+  if (status !== 'seen' && status !== 'packing' && status !== 'unpacked') return fail(400, 'BAD_STATUS', 'status must be seen, packing or unpacked');
+  const inv = await env.DB.prepare('SELECT guest_id FROM coop_tower_invites WHERE code = ?').bind(code).first<{ guest_id: string }>();
+  if (!inv) return fail(404, 'NO_ROOM', 'That invite has ended.');
+  if (inv.guest_id !== session.userId) return fail(403, 'NOT_PARTICIPANT', 'That invite is for someone else.');
+  try {
+    const col = status === 'packing' ? 'packing_at' : status === 'seen' ? 'seen_at' : null;
+    if (col) await env.DB.prepare(`UPDATE coop_tower_invites SET ${col} = COALESCE(${col}, ?) WHERE code = ? AND status = 'open'`).bind(Date.now(), code).run();
+  } catch { /* no column yet (migration 0088) */ }
+  return forward(env, code, 'guest', session.userId, session.alias, { status });
+}
+
+// GET /v1/coop-tower/me -> { ok, bestFloor, clears, bonds, cleared, floors, active, ready, online?, recent?, owned, loot }
 // owned: the once-ever Gate drops this hunter has (W1435: helm | bg | shadow); loot: the drop table the Gates screen shows
 // ready: the user ids of your accepted friends whose app has Co-op Gates (the picker marks the rest "Needs the update")
 export async function handleCoopTowerMe(_request: Request, env: Env, session: SessionPayload): Promise<Response> {
@@ -240,6 +291,28 @@ export async function handleCoopTowerMe(_request: Request, env: Env, session: Se
        JOIN coop_tower_seen s ON s.user_id = CASE WHEN f.requester_user_id = ? THEN f.recipient_user_id ELSE f.requester_user_id END
       WHERE f.status = 'accepted' AND (f.requester_user_id = ? OR f.recipient_user_id = ?) LIMIT 500`,
   ).bind(uid, uid, uid).all<{ uid: string }>();
+  // W1456 — the picker: friends in the app now (online), and friends who opened the app in the last RECENT_DAYS (recent;
+  // the rest are left out). Either list is absent when it could not be read, and the app then shows everyone as before.
+  await touchPresence(env, uid);
+  let online: string[] | undefined;
+  let recent: string[] | undefined;
+  const now = Date.now();
+  const friendIds = `SELECT CASE WHEN f.requester_user_id = ? THEN f.recipient_user_id ELSE f.requester_user_id END AS uid
+       FROM friends f WHERE f.status = 'accepted' AND (f.requester_user_id = ? OR f.recipient_user_id = ?) LIMIT 500`;
+  try {
+    const on = await env.DB.prepare(`SELECT x.uid FROM (${friendIds}) x JOIN coop_tower_seen s ON s.user_id = x.uid WHERE s.online_at > ?`)
+      .bind(uid, uid, uid, now - ONLINE_MS).all<{ uid: string }>();
+    online = (on.results || []).map((r) => String(r.uid));
+  } catch { /* migration 0088 not applied */ }
+  try {
+    const cutDay = new Date(now - RECENT_DAYS * 86_400_000).toISOString().slice(0, 10);
+    const rc = await env.DB.prepare(
+      `SELECT x.uid FROM (${friendIds}) x
+        WHERE EXISTS (SELECT 1 FROM app_opens a WHERE a.user_id = x.uid AND a.date_utc >= ?)
+           OR EXISTS (SELECT 1 FROM coop_tower_seen s WHERE s.user_id = x.uid AND s.seen_at > ?)`,
+    ).bind(uid, uid, uid, cutDay, now - RECENT_DAYS * 86_400_000).all<{ uid: string }>();
+    recent = (rc.results || []).map((r) => String(r.uid));
+  } catch { /* leave everyone in */ }
   return jsonOk({
     ok: true,
     bestFloor: Number(prog?.best_floor ?? 0) || 0,
@@ -250,6 +323,8 @@ export async function handleCoopTowerMe(_request: Request, env: Env, session: Se
     floors: COOP_FLOORS.map((f) => ({ floor: f.floor, name: f.name, twist: f.twist, tagline: f.tagline, recPower: Math.round(f.recPower * DISPLAY_POWER), recPowerRaw: f.recPower, boss: !!f.boss })),
     active: act ? { code: act.code, floor: Number(act.floor), partner: String((act.host_id === uid ? act.guest_alias : act.host_alias) || '') } : null,
     ready: (readyRows.results || []).map((r) => String(r.uid)),
+    ...(online ? { online } : {}),
+    ...(recent ? { recent } : {}),
     owned: await coopGateOwned(env, uid),
     loot: GATE_LOOT[1],
   });

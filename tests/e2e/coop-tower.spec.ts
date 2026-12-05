@@ -467,7 +467,7 @@ test.describe('W1434 — Co-op Gates', () => {
   test("the host is told when the friend says Not now: back to the friends list", async ({ page }) => {
     await boot(page);
     await page.evaluate(() => (window as any).__coopTower.lobby('julius', 1));
-    await expect(page.locator('#arena-body')).toContainText('Waiting for julius');
+    await expect(page.locator('#arena-body')).toContainText('Invite sent to julius');
     await page.evaluate(() => (window as any).__coopTower.onState({ code: 'ROOM9', phase: 'cancelled', reason: 'declined', floor: 1, you: 0 }));
     await expect(page.locator('#arena-body .ct-fr')).toHaveCount(3);
     expect(await page.evaluate(() => (window as any).__coopTower.state().arView)).toBe('ct-pick');
@@ -888,5 +888,110 @@ test.describe('W1435 — Gate 1 loot', () => {
     await page.evaluate(() => (window as any).__coopTower.result({ won: false, rounds: 18, floor: 1, rewards: { souls: 0, kills: 0, loot: [] } }));
     await expect(page.locator('#ct-res')).toBeVisible();
     await expect(page.locator('#ct-res .ct-drops')).toHaveCount(0);
+  });
+});
+
+// W1456 — owner 2026-12-04: invites that closed before the friend could answer; "players currently online"; "Yes hide the
+// inactive ones"; "there needs to be a loading screen or something to let the user know that this person is setting up".
+test.describe('W1456 — the invite: who is on, the waiting screen, the friend packing', () => {
+  test.use({ viewport: { width: 393, height: 852 } });
+
+  test('the picker: in the app now first; a friend away 30+ days is left out; the server list beats the old hint', async ({ page }) => {
+    await boot(page);
+    await page.evaluate(() => (window as any).__coopTower.me({ ready: ['u1', 'u2', 'u3'], online: ['u3'], recent: ['u1', 'u3'] }));
+    await page.evaluate(() => (window as any).__coopTower.picker(1));
+    const rows = page.locator('#arena-body .ct-fr');
+    await expect(rows).toHaveCount(2);                                   // galilea: not on in 30 days
+    await expect(page.locator('#arena-body .ct-grp')).toHaveText(['IN THE APP NOW', 'FRIENDS']);
+    await expect(rows.nth(0).locator('.nm')).toHaveText('rendell');
+    await expect(rows.nth(0).locator('.ct-on')).toHaveCount(1);
+    await expect(rows.nth(1).locator('.nm')).toHaveText('julius');
+    await expect(rows.nth(1).locator('.ct-on')).toHaveCount(0);          // a fresh rank stamp is not "in the app"
+    // no one in the app: no headers
+    await page.evaluate(() => (window as any).__coopTower.me({ online: [] }));
+    await page.evaluate(() => (window as any).__coopTower.picker(1));
+    await expect(page.locator('#arena-body .ct-grp')).toHaveCount(0);
+    await expect(rows).toHaveCount(2);
+    // everyone away
+    await page.evaluate(() => (window as any).__coopTower.me({ recent: [], online: [] }));
+    await page.evaluate(() => (window as any).__coopTower.picker(1));
+    await expect(rows).toHaveCount(0);
+    await expect(page.locator('#arena-body .ct-note')).toHaveText('None of your friends have been on lately.');
+  });
+
+  test('the waiting host follows the friend: sent -> their app has it -> looking -> packing, and the time left', async ({ page }) => {
+    await boot(page);
+    const now = await page.evaluate(() => Date.now());
+    const inv = { createdAt: now, expiresAt: now + 15 * 60_000, deliveredAt: null, seenAt: null, packingAt: null };
+    await page.evaluate((inv) => (window as any).__coopTower.lobby('julius', 1, inv, false), inv);
+    const st = page.locator('#ct-lstat');
+    await expect(st.locator('.ct-wait')).toHaveText('Invite sent to julius');
+    await expect(st.locator('.ct-wsub')).toHaveText('julius gets a notification.');
+    await expect(st.locator('.ct-steps li')).toHaveText(['SENT', 'SEEN', 'PACKING']);
+    await expect(st.locator('.ct-steps li.done')).toHaveText(['SENT']);
+    await expect(st.locator('.ct-steps li.cur')).toHaveText(['SEEN']);
+    await expect(st.locator('.ct-left')).toContainText(/Invite open 1[45]:\d\d/);
+    await expect(page.locator('#arena-body .ct-cancel')).toHaveText('CANCEL INVITE');
+    const t0 = await st.locator('#ct-left').innerText();
+    await page.waitForTimeout(1300);
+    expect(await st.locator('#ct-left').innerText()).not.toBe(t0);     // the clock runs
+    await page.evaluate((inv) => (window as any).__coopTower.lobby('julius', 1, inv, true), inv);
+    await expect(st.locator('.ct-wsub')).toHaveText('julius is in the app now.');
+    const on = (o: any) => page.evaluate((v) => (window as any).__coopTower.onState({ code: 'ROOM9', phase: 'lobby', you: 0, floor: 1, invite: v }), Object.assign({}, inv, o));
+    await on({ deliveredAt: now + 2000 });
+    await expect(st.locator('.ct-wait')).toHaveText("julius's app has your invite");
+    await on({ deliveredAt: now + 2000, seenAt: now + 3000 });
+    await expect(st.locator('.ct-wait')).toHaveText('julius is looking at your invite');
+    await expect(st.locator('.ct-steps li.done')).toHaveText(['SENT', 'SEEN']);
+    await expect(st.locator('.ct-steps li.cur')).toHaveText(['PACKING']);
+    await on({ deliveredAt: now + 2000, seenAt: now + 3000, packingAt: now + 6000 });
+    await expect(st.locator('.ct-wait')).toHaveText('julius is packing supplies');
+    await expect(st.locator('.ct-wsub')).toHaveText('The fight starts when they enter the gate.');
+    await expect(st.locator('.ct-steps li.done')).toHaveCount(3);
+    await expect(st.locator('.ct-steps li.cur')).toHaveCount(0);
+    await expect(page.locator('#ct-pav')).toHaveClass(/near/);
+    expect(await page.evaluate(() => (window as any).__coopTower.lobbyMode())).toEqual({ mode: 'waiting', step: 3 });
+    // they backed out of packing: back to "looking"
+    await on({ deliveredAt: now + 2000, seenAt: now + 3000, packingAt: null });
+    await expect(st.locator('.ct-wait')).toHaveText('julius is looking at your invite');
+  });
+
+  test("the friend: the card tells the host it is seen; JOIN says packing (with the host's clock); Back says unpacked", async ({ page }) => {
+    await boot(page);
+    const now = await page.evaluate(() => Date.now());
+    await page.evaluate((now) => {
+      const w = window as any; w.__said = [];
+      w.__coopTower.net.guest = (code: string, status: string) => { w.__said.push(code + ':' + status); return Promise.resolve({ ok: true, phase: 'lobby', hostAlias: 'julius', expiresAt: now + 10 * 60_000 }); };
+    }, now);
+    await page.evaluate((now) => (window as any).__coopTower.invite({ code: 'ROOM77', floor: 1, fromAlias: 'julius', from: { alias: 'julius' }, createdAt: now - 5 * 60_000 }), now);
+    const card = page.locator('#ct-inv');
+    await expect(card).toBeVisible();
+    await expect.poll(() => page.evaluate(() => (window as any).__said)).toEqual(['ROOM77:seen']);
+    await page.waitForTimeout(400);
+    await card.locator('.ct-inv-join').click();
+    await expect(page.locator('#arena-body .ct-pack')).toBeVisible();
+    await expect.poll(() => page.evaluate(() => (window as any).__said)).toEqual(['ROOM77:seen', 'ROOM77:packing']);
+    await expect(page.locator('#arena-body .ct-hostw')).toContainText(/julius is waiting · (10:00|9:5\d)/);
+    await page.locator('#arena-body [data-ct="packquit"]').click();
+    await expect(page.locator('#ct-hero')).toBeVisible();
+    expect(await page.evaluate(() => (window as any).__said)).toEqual(['ROOM77:seen', 'ROOM77:packing', 'ROOM77:unpacked']);
+  });
+
+  test('the friend taps JOIN after the host cancelled: told at once, no packing', async ({ page }) => {
+    await boot(page);
+    await page.evaluate(() => {
+      const w = window as any;
+      w.__coopTower.net.guest = (_c: string, status: string) => Promise.resolve(status === 'seen' ? { ok: true, phase: 'lobby', hostAlias: 'julius' } : { ok: true, phase: 'cancelled', reason: 'cancelled', hostAlias: 'julius' });
+    });
+    await page.evaluate(() => (window as any).__coopTower.invite({ code: 'ROOM78', floor: 1, fromAlias: 'julius', from: { alias: 'julius' } }));
+    await page.waitForTimeout(400);
+    await page.locator('#ct-inv .ct-inv-join').click();
+    await expect(page.locator('#ct-hero')).toBeVisible();
+    await expect(page.locator('.habit-toast').last()).toContainText('julius cancelled the invite.');
+    // a card still on screen when the host cancels comes down
+    await page.evaluate(() => { (window as any).__coopTower.net.guest = () => Promise.resolve({ ok: true, phase: 'cancelled', reason: 'expired', hostAlias: 'julius' }); });
+    await page.evaluate(() => (window as any).__coopTower.invite({ code: 'ROOM79', floor: 1, fromAlias: 'julius', from: { alias: 'julius' } }));
+    await expect(page.locator('#ct-inv')).toHaveCount(0);
+    await expect(page.locator('.habit-toast').last()).toContainText('The invite ran out of time.');
   });
 });

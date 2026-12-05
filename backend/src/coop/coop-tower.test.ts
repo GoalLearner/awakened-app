@@ -13,6 +13,7 @@ import type { SessionPayload } from '../session-jwt';
 import {
   handleCoopTowerInvite, handleCoopTowerJoin, handleCoopTowerState, handleCoopTowerPick, handleCoopTowerLock,
   handleCoopTowerLeave, handleCoopTowerInvites, handleCoopTowerMe, handleCoopTowerBoard, coopCombatant,
+  handleCoopTowerGuest, ONLINE_MS, RECENT_DAYS,
 } from '../handlers/coop-tower';
 import { CoopRoom, type CoopRoomState } from './coop-room';
 import { persistWin, coopTowerReward, rollGateLoot, coopGateOwned, GATE_LOOT } from './coop-tower-db';
@@ -98,6 +99,8 @@ beforeEach(() => {
     CREATE TABLE friends (id TEXT PRIMARY KEY, requester_user_id TEXT, recipient_user_id TEXT, status TEXT);
     CREATE TABLE board_blocks (blocker_id TEXT, blocked_id TEXT, created_at INTEGER, PRIMARY KEY (blocker_id, blocked_id));`);
   db.exec(readFileSync(new URL('../../migrations/0087_coop_tower.sql', import.meta.url), 'utf8'));
+  db.exec(readFileSync(new URL('../../migrations/0088_coop_gates_presence.sql', import.meta.url), 'utf8'));
+  db.exec('CREATE TABLE app_opens (user_id TEXT NOT NULL, date_utc TEXT NOT NULL, opened_at INTEGER, build TEXT, PRIMARY KEY (user_id, date_utc))');
   for (const s of [host, guest, other, stranger]) db.prepare('INSERT INTO users (id, alias) VALUES (?, ?)').run(s.userId, s.alias);
   for (const s of [host, guest, other, stranger]) db.prepare('INSERT INTO coop_tower_seen (user_id, seen_at) VALUES (?, 1)').run(s.userId);   // their apps have Co-op Gates
   db.prepare("INSERT INTO friends VALUES ('f1', 'ric', 'jul', 'accepted')").run();
@@ -197,6 +200,101 @@ describe('invite gates', () => {
     const h = await J(await handleCoopTowerInvites(get('/x'), E, host));
     expect(h.invites).toEqual([]);
     expect(h.mine).toMatchObject({ code: a.code, toAlias: 'Julius' });
+  });
+});
+
+// W1456 — owner 2026-12-04: invites closed before the friend could answer; "players currently online"; "there needs to be a
+// loading screen or something to let the user know that this person is setting up".
+describe('W1456 the waiting host sees how far the friend has got; why an invite closed; who is online', () => {
+  const guestSays = async (s: SessionPayload, code: string, status: string) => J(await handleCoopTowerGuest(post('/v1/coop-tower/guest', { code, status }), E, s));
+  const col = (code: string) => db.prepare('SELECT status, seen_at, packing_at, close_reason FROM coop_tower_invites WHERE code = ?').get(code) as any;
+  it('delivered (their app fetched it) -> seen (card on screen) -> packing (JOIN) -> unpacked (backed out); the host view says each', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    const t0 = 1_800_000_000_000;
+    vi.setSystemTime(t0);
+    const a = await invite(host, 'jul');
+    expect(a.view.invite).toEqual({ createdAt: t0, expiresAt: t0 + 15 * 60_000, deliveredAt: null, seenAt: null, packingAt: null });
+    vi.setSystemTime(t0 + 2_000);
+    await J(await handleCoopTowerInvites(get('/x'), E, guest));
+    expect((await state(host, a.code)).view.invite).toMatchObject({ deliveredAt: t0 + 2_000, seenAt: null, packingAt: null });
+    expect(col(a.code).seen_at).toBe(t0 + 2_000);
+    vi.setSystemTime(t0 + 5_000);
+    await J(await handleCoopTowerInvites(get('/x'), E, guest));   // a second poll stamps nothing new
+    expect((await state(host, a.code)).view.invite.deliveredAt).toBe(t0 + 2_000);
+    expect(await guestSays(guest, a.code, 'seen')).toMatchObject({ status: 200, ok: true, phase: 'lobby', hostAlias: 'Richie', expiresAt: t0 + 15 * 60_000 });
+    expect((await state(host, a.code)).view.invite).toMatchObject({ seenAt: t0 + 5_000, packingAt: null });
+    vi.setSystemTime(t0 + 9_000);
+    await guestSays(guest, a.code, 'packing');
+    expect((await state(host, a.code)).view.invite.packingAt).toBe(t0 + 9_000);
+    expect(col(a.code).packing_at).toBe(t0 + 9_000);
+    await guestSays(guest, a.code, 'unpacked');
+    expect((await state(host, a.code)).view.invite.packingAt).toBe(null);
+    expect((await join(guest, a.code)).ok).toBe(true);
+    expect((await guestSays(guest, a.code, 'packing')).phase).toBe('active');   // nothing to report once the fight is on
+  });
+  it('only the invited friend reports; a bad status or code is refused', async () => {
+    const a = await invite(host, 'jul');
+    expect(await guestSays(host, a.code, 'seen')).toMatchObject({ status: 403, error: 'NOT_PARTICIPANT' });
+    expect(await guestSays(other, a.code, 'seen')).toMatchObject({ status: 403, error: 'NOT_PARTICIPANT' });
+    expect(await guestSays(guest, a.code, 'joined')).toMatchObject({ status: 400, error: 'BAD_STATUS' });
+    expect(await guestSays(guest, 'ZZZZZZ', 'seen')).toMatchObject({ status: 404, error: 'NO_ROOM' });
+    expect((await state(host, a.code)).view.invite.seenAt).toBe(null);
+  });
+  it('a friend who taps JOIN after the host cancelled is told so (before packing), and why', async () => {
+    const a = await invite(host, 'jul');
+    await leave(host, a.code);
+    expect(await guestSays(guest, a.code, 'packing')).toMatchObject({ ok: true, phase: 'cancelled', reason: 'cancelled', hostAlias: 'Richie' });
+    expect(col(a.code).packing_at).toBe(null);
+  });
+  it('every closed row says why: cancelled (host) | declined (friend) | expired | ended', async () => {
+    const a = await invite(host, 'jul');
+    await leave(host, a.code);
+    expect(col(a.code)).toMatchObject({ status: 'closed', close_reason: 'cancelled' });
+    const b = await invite(host, 'jul');
+    await leave(guest, b.code);
+    expect(col(b.code)).toMatchObject({ status: 'closed', close_reason: 'declined' });
+    vi.useFakeTimers({ toFake: ['Date'] });
+    let t = 1_800_000_000_000; vi.setSystemTime(t);
+    const c = await invite(host, 'jul');
+    vi.setSystemTime(t += 15 * 60_000 + 1_000);
+    await roomOf(c.code).room.alarm();
+    expect(col(c.code)).toMatchObject({ status: 'closed', close_reason: 'expired' });
+  });
+  it('/me: online = friends whose app asked in the last 150 s; recent = friends who opened the app in 30 days', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    const t0 = 1_800_000_000_000;
+    vi.setSystemTime(t0);
+    await J(await handleCoopTowerInvites(get('/x'), E, guest));   // Julius's app is open
+    const day = (ms: number) => new Date(ms).toISOString().slice(0, 10);
+    db.prepare('INSERT INTO app_opens (user_id, date_utc, opened_at) VALUES (?, ?, ?)').run('jul', day(t0), Math.floor(t0 / 1000));
+    db.prepare('INSERT INTO app_opens (user_id, date_utc, opened_at) VALUES (?, ?, ?)').run('ren', day(t0 - (RECENT_DAYS + 3) * 86_400_000), 1);
+    vi.setSystemTime(t0 + 60_000);
+    const me = await J(await handleCoopTowerMe(get('/x'), E, host));
+    expect(me.online).toEqual(['jul']);
+    expect(me.recent).toEqual(['jul']);   // RenDIESEL last opened the app 33 days ago; zed is not a friend
+    expect(me.ready.slice().sort()).toEqual(['jul', 'ren']);
+    vi.setSystemTime(t0 + ONLINE_MS + 1_000);
+    expect((await J(await handleCoopTowerMe(get('/x'), E, host))).online).toEqual([]);
+    // RenDIESEL opens a Co-op Gates build today: recent again
+    vi.setSystemTime(t0 + 2 * 86_400_000);
+    await J(await handleCoopTowerInvites(get('/x'), E, other));
+    const me2 = await J(await handleCoopTowerMe(get('/x'), E, host));
+    expect(me2.online).toEqual(['ren']);
+    expect(me2.recent.slice().sort()).toEqual(['jul', 'ren']);
+  });
+  it('the online stamp is written at most every 45 s per hunter', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    const t0 = 1_800_000_000_000;
+    vi.setSystemTime(t0);
+    const at = () => (db.prepare("SELECT online_at FROM coop_tower_seen WHERE user_id = 'jul'").get() as { online_at: number }).online_at;
+    await J(await handleCoopTowerInvites(get('/x'), E, guest));
+    expect(at()).toBe(t0);
+    vi.setSystemTime(t0 + 30_000);
+    await J(await handleCoopTowerInvites(get('/x'), E, guest));
+    expect(at()).toBe(t0);
+    vi.setSystemTime(t0 + 46_000);
+    await J(await handleCoopTowerInvites(get('/x'), E, guest));
+    expect(at()).toBe(t0 + 46_000);
   });
 });
 

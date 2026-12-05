@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.3';   // 4.0.3 (W1453, owner 2026-12-04 "add the star prompt"): Apple's star sheet in the iOS app. 4.0.2 (W1448, owner 2026-12-04 "Yes build" 727 as 4.0.2): floor 103 eased, the Collection Log counts all 75 relics. 4.0.1 (W1432): floor 103, Eternal Form, the Ascent's music on by default. 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.3-w1455';   // 4.0.3
+  const APP_BUILD_TAG = '4.0.3-w1456';   // 4.0.3
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -24377,6 +24377,11 @@
     if (!Array.isArray(_ct.pack)) _ct.pack = _ctPackFresh();
     const st = _ctStock(); _ct.pack = _ct.pack.filter((id) => { if (st[id] > 0) { st[id]--; return true; } return false; });   // the stock may have moved
     _ctPackPaint();
+    if (_ct.packMode === 'guest') _ct.tick = setInterval(() => { const t = document.getElementById('ct-pleft'); if (t) t.textContent = _ctPackLeftTime(); }, 1000);   // W1456
+  }
+  function _ctPackLeftTime() {
+    const s = Math.max(0, Math.ceil(((Number(_ct.packExp) || 0) - Date.now()) / 1000));
+    return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
   }
   function _ctPackFloor() { return _ct.packMode === 'guest' && _ct.packInv ? Math.max(1, _ct.packInv.floor | 0) : (_ct.sel || _ctNext()); }
   function _ctPackPaint() {
@@ -24397,6 +24402,8 @@
     _arSet(_ctShell(
       '<section class="ct-sec ct-pack">' +
         '<div class="tw-hl"><span class="hf">GATE ' + f + '</span> · ' + esc(fl.name.toUpperCase()) + '</div>' +
+        (_ct.packMode === 'guest' && _ct.packInv && _ct.packExp   // W1456 — whose invite, and how long it stays open
+          ? '<p class="ct-hostw">' + esc(_ctInvFrom(_ct.packInv)) + ' is waiting · <span id="ct-pleft">' + _ctPackLeftTime() + '</span></p>' : '') +
         '<div class="ct-slots">' + slots + '</div>' +
         (tiles ? '<div class="ct-tiles">' + tiles + '</div>' : '<div class="ct-note">No supplies yet.</div>') +
         '<button class="ct-tostore" type="button" data-ct="store" data-from="pack">SHOP SUPPLIES ' + TW_I.chevR + '</button>' +
@@ -24426,7 +24433,10 @@
     _ctPackPaint();
   }
   function _ctPackQuit() {
-    if (_ct.packMode === 'guest' && _ct.packInv) { try { delete _ct.shown[String(_ct.packInv.code)]; } catch (_) {} }   // the invite card can come back
+    if (_ct.packMode === 'guest' && _ct.packInv) {
+      try { delete _ct.shown[String(_ct.packInv.code)]; } catch (_) {}   // the invite card can come back
+      try { CoopNet.guest(_ct.packInv.code, 'unpacked'); } catch (_) {}   // W1456 — the host's screen stops saying "packing"
+    }
     _ct.pack = null; _ct.packInv = null;
     _ctRenderTower();
   }
@@ -24581,6 +24591,7 @@
       },
       invites() { return http('GET', '/v1/coop-tower/invites'); },
       decline(c) { return http('POST', '/v1/coop-tower/leave', { code: String(c || '') }); },   // the invited friend's Not now (never seated)
+      guest(c, status) { return http('POST', '/v1/coop-tower/guest', { code: String(c || ''), status: status }); },   // W1456 — seen | packing | unpacked, for the waiting host
       me() { return http('GET', '/v1/coop-tower/me'); },
       board() { return http('GET', '/v1/coop-tower/board'); },
       close() {
@@ -24636,6 +24647,7 @@
     const v = _arView;
     if (v === 'ct-tower') { closeArena(); return; }
     if (v === 'ct-lobby') { _ctCancel(); return; }
+    if (v === 'ct-pack') { _ctPackQuit(); return; }   // W1456 — a friend backing out of packing: the host's screen is told
     if (v === 'ct-battle' && _ct.endMsg && !_ct.resultShown) { _ctClear(); _ctResult(_ct.endMsg); return; }   // the result (and its grant) is never skipped
     _ctRenderTower();   // a live fight: the AI plays your seat until you come back (spec §5); REJOIN is on the tower
   }
@@ -24761,6 +24773,8 @@
     _ctMeSave({ bestFloor: Number.isFinite(best) ? best : 0, clears: r.clears | 0, bonds: Array.isArray(r.bonds) ? r.bonds : [],
       floors: Array.isArray(r.floors) ? r.floors : [], active: (r.active && r.active.code) ? r.active : null, at: Date.now(),
       ready: Array.isArray(r.ready) ? r.ready.map(String) : null,   // the friends whose app has Co-op Gates
+      online: Array.isArray(r.online) ? r.online.map(String) : null,   // W1456 — in the app now
+      recent: Array.isArray(r.recent) ? r.recent.map(String) : null,   // W1456 — opened the app in the last 30 days
       loot: (r.loot && typeof r.loot === 'object') ? r.loot : null });   // W1435 — the server's drop table
     try {   // W1435 — a title crossed while away, and the once-ever drops a lost save dropped
       const t = ARENA_TITLES.find((x) => x.kind === 'gate');
@@ -24775,10 +24789,20 @@
     const fs = (typeof _friendsCache === 'object' && _friendsCache && Array.isArray(_friendsCache.friends)) ? _friendsCache.friends : [];
     return fs.filter((f) => f && f.user_id && f.alias && (!f.status || f.status === 'accepted'));
   }
+  // W1456 — in the app now: the server's list while it is fresh (an app with Co-op Gates checks in about once a minute
+  // while open). An older server sends no list: the friends feed's own hints, as before.
   function _ctOnline(f) {
+    const m = _ctMe();
+    if (Array.isArray(m.online) && Date.now() - (Number(m.at) || 0) < 3 * 60000) return m.online.indexOf(String(f.user_id)) !== -1;
     if (f.online === true) return true;
     const t = Date.parse(f.rankUpdatedAt || '');
     return Number.isFinite(t) && Date.now() - t < 10 * 60000;
+  }
+  // W1456 — owner 2026-12-04 "Yes hide the inactive ones": a friend who has not opened the app in 30 days is left out
+  function _ctRecent(f) {
+    const m = _ctMe(), id = String(f.user_id);
+    if (!Array.isArray(m.recent)) return true;
+    return m.recent.indexOf(id) !== -1 || (Array.isArray(m.online) && m.online.indexOf(id) !== -1);
   }
   // a friend whose app has no Co-op Gates yet (the server's list, fresh; or a NEEDS_UPDATE this session) cannot be invited
   function _ctNeedsUpdate(f) {
@@ -24792,13 +24816,23 @@
     let body;
     if (friends === null) body = (typeof _skelHtml === 'function') ? _skelHtml('rows', 4) : '';
     else if (!friends.length) body = '<div class="ct-note">No friends yet.</div>';
-    else body = friends.map((f) => [f, _ctNeedsUpdate(f)]).sort((a, b) => a[1] - b[1]).map(([f, old]) => {
-      const al = String(f.alias), tier = (typeof f.rankTier === 'string' && f.rankTier) ? f.rankTier : '';
-      return '<button class="ct-fr' + (old ? ' off' : '') + '" type="button"' + (old ? ' disabled' : ' data-ct="friend"') + ' data-uid="' + esc(f.user_id) + '" data-alias="' + esc(al) + '">' +
-        '<span class="ct-av">' + esc((_ctAlias(al)[0] || '?').toUpperCase()) + (_ctOnline(f) && !old ? '<i class="ct-on" aria-label="Online"></i>' : '') + '</span>' +
-        '<span class="nm">' + esc(_ctAlias(al)) + '</span>' +
-        (old ? '<span class="ct-upd">Needs the update</span>' : (tier ? '<span class="ct-rk">' + esc(tier) + '</span>' : '') + '<span class="go">' + TW_I.chevR + '</span>') + '</button>';
-    }).join('');
+    else {
+      // W1456 — in the app now first, then the rest; a friend without Co-op Gates last; a friend away 30+ days not at all
+      const row = (f, old, on) => {
+        const al = String(f.alias), tier = (typeof f.rankTier === 'string' && f.rankTier) ? f.rankTier : '';
+        return '<button class="ct-fr' + (old ? ' off' : '') + '" type="button"' + (old ? ' disabled' : ' data-ct="friend"') + ' data-uid="' + esc(f.user_id) + '" data-alias="' + esc(al) + '">' +
+          '<span class="ct-av">' + esc((_ctAlias(al)[0] || '?').toUpperCase()) + (on ? '<i class="ct-on" aria-label="Online"></i>' : '') + '</span>' +
+          '<span class="nm">' + esc(_ctAlias(al)) + '</span>' +
+          (old ? '<span class="ct-upd">Needs the update</span>' : (tier ? '<span class="ct-rk">' + esc(tier) + '</span>' : '') + '<span class="go">' + TW_I.chevR + '</span>') + '</button>';
+      };
+      const rows = friends.filter(_ctRecent).map((f) => { const old = _ctNeedsUpdate(f); return { f: f, old: old, on: !old && _ctOnline(f) }; });
+      const on = rows.filter((r) => r.on), rest = rows.filter((r) => !r.on);
+      rest.sort((a, b) => a.old - b.old);
+      const head = (t) => '<div class="ct-grp">' + t + '</div>';
+      body = !rows.length ? '<div class="ct-note">None of your friends have been on lately.</div>'
+        : (on.length ? head('IN THE APP NOW') + on.map((r) => row(r.f, false, true)).join('') + (rest.length ? head('FRIENDS') : '') : '') +
+          rest.map((r) => row(r.f, r.old, false)).join('');
+    }
     _arSet(_ctShell(
       '<section class="ct-sec ct-pick">' +
         '<div class="tw-hl"><span class="hf">GATE ' + fl.f + '</span> · INVITE A FRIEND</div>' +
@@ -24842,6 +24876,7 @@
     _ctTeardown();
     _ct.busy = true;
     _ct.friend = { user_id: uid, alias: alias || '' };
+    _ct.friendOnline = _ctOnline({ user_id: uid });   // W1456 — the waiting screen says whether they are in the app
     _ct.lobbyFloor = floor; _ct.sel = floor;
     CoopNet.onMessage(_ctOnMessage);
     _ctRenderLobby('sending');
@@ -24856,26 +24891,67 @@
   }
 
   // ── the lobby ──
+  // W1456 — owner 2026-12-04: "Users will just invite a player and expect it quickly so there needs to be a loading screen
+  // or something to let the user know that this person is setting up." The host's waiting screen follows the friend:
+  // sent -> their app has it -> they're looking at it -> they're packing supplies, with the time the invite stays open.
   function _ctRenderLobby(mode) {
     _ctClear();
     _arView = 'ct-lobby';
     _arBodyMode(true);
+    if (_ct.lobbyMode !== mode || mode !== 'waiting') { _ct.lobbyAt = Date.now(); _ct.lobbyStep = -1; }
+    _ct.lobbyMode = mode;
     const fl = _ctFloor(_ct.lobbyFloor || _ct.sel || 1);
     const who = _ctAlias((_ct.friend && _ct.friend.alias) || 'your friend');
     const mine = (function () { try { return String(playerName || 'H'); } catch (_) { return 'H'; } })();
-    const line = mode === 'joining' ? 'Joining ' + who + '…' : mode === 'sending' ? 'Inviting ' + who + '…' : 'Waiting for ' + who + '…';
     _arSet(_ctShell(
       '<section class="tw-hero ct-lobby' + (fl.boss ? ' boss' : '') + '">' +
         '<div class="tw-hl"><span class="hf">GATE ' + fl.f + '</span> · LOBBY</div>' +
         '<div class="tw-art">' + _ctImg(fl.art[0], 'big') + '</div>' +
         '<h2 class="tw-fname">' + esc(fl.name) + '</h2>' +
         '<div class="ct-pairrow"><span class="ct-av">' + esc((mine[0] || 'H').toUpperCase()) + '</span><span class="x">+</span>' +
-          '<span class="ct-av wait">' + esc((who[0] || '?').toUpperCase()) + '</span></div>' +
-        '<p class="ct-wait" id="ct-wait">' + esc(line) + '</p>' +
-        '<button class="tw-fight locked ct-cancel" data-ct="cancel" type="button">CANCEL</button>' +
+          '<span class="ct-av wait" id="ct-pav">' + esc((who[0] || '?').toUpperCase()) + '</span></div>' +
+        '<div id="ct-lstat">' + _ctLobbyStatHtml() + '</div>' +
+        '<button class="tw-fight locked ct-cancel" data-ct="cancel" type="button">' + (mode === 'joining' ? 'CANCEL' : 'CANCEL INVITE') + '</button>' +
       '</section>'));
     _ctReady();
+    if (mode !== 'joining') _ct.tick = setInterval(_ctLobbyTick, 1000);
   }
+  function _ctLobbyState() {
+    const who = _ctAlias((_ct.friend && _ct.friend.alias) || 'your friend');
+    if (_ct.lobbyMode === 'joining') return { step: -1, line: 'Joining ' + who + '…', sub: '' };
+    if (_ct.lobbyMode === 'sending') return { step: 0, line: 'Sending your invite…', sub: '' };
+    const inv = (_ct.view && _ct.view.invite) || {};
+    if (inv.packingAt) return { step: 3, line: who + ' is packing supplies', sub: 'The fight starts when they enter the gate.' };
+    if (inv.seenAt) return { step: 2, line: who + ' is looking at your invite', sub: '' };
+    if (inv.deliveredAt) return { step: 1, line: who + '\'s app has your invite', sub: '' };
+    return { step: 0, line: 'Invite sent to ' + who, sub: _ct.friendOnline ? who + ' is in the app now.' : who + ' gets a notification.' };
+  }
+  function _ctLobbyLeft() {
+    const inv = (_ct.view && _ct.view.invite) || {};
+    const exp = Number(inv.expiresAt) || ((_ct.lobbyAt || Date.now()) + 15 * 60000);
+    const s = Math.max(0, Math.ceil((exp - Date.now()) / 1000));
+    return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+  }
+  function _ctLobbyStatHtml() {
+    const s = _ctLobbyState();
+    if (s.step < 0) return '<p class="ct-wait">' + esc(s.line) + '</p>';
+    // the track SENT · SEEN · PACKING: the steps reached, and the next one (a slow pulse) until they are all reached
+    const reached = _ct.lobbyMode === 'sending' ? 0 : s.step >= 3 ? 3 : s.step >= 2 ? 2 : 1;
+    const steps = ['SENT', 'SEEN', 'PACKING'].map((t, i) => '<li class="' + (i < reached ? 'done' : i === reached ? 'cur' : '') + '">' + t + '</li>').join('');
+    return '<p class="ct-wait" aria-live="polite">' + esc(s.line) + '</p>' +
+      '<p class="ct-wsub">' + (s.sub ? esc(s.sub) : '&nbsp;') + '</p>' +   // always there: the screen never jumps
+      '<ol class="ct-steps">' + steps + '</ol>' +
+      (_ct.lobbyMode === 'waiting' ? '<p class="ct-left">Invite open <span id="ct-left">' + _ctLobbyLeft() + '</span></p>' : '');
+  }
+  function _ctLobbyPaint() {
+    const el = document.getElementById('ct-lstat'); if (!el) return;
+    const s = _ctLobbyState();
+    if (s.step > (_ct.lobbyStep | 0) && _ct.lobbyStep >= 0) { try { _hapticTick('LIGHT'); } catch (_) {} }   // they moved: a tap you can feel
+    _ct.lobbyStep = s.step;
+    el.innerHTML = _ctLobbyStatHtml();
+    const av = document.getElementById('ct-pav'); if (av) av.classList.toggle('near', s.step >= 3);
+  }
+  function _ctLobbyTick() { if (_arView !== 'ct-lobby') { _ctTimerStop(); return; } const t = document.getElementById('ct-left'); if (t) t.textContent = _ctLobbyLeft(); }
   function _ctCancel() { try { CoopNet.leave(); } catch (_) {} _ctRenderTower(); }
   function _ctRoomGone(ph) {
     if (ph === 'declined') {   // the friend said Not now: back to your friends, to ask someone else
@@ -24938,9 +25014,9 @@
       '<div class="ct-inv-acts"><button type="button" class="ct-inv-join" data-ctinv="join">JOIN</button>' +
         '<button type="button" class="ct-inv-later" data-ctinv="later">Not now</button></div></div>';
     document.body.appendChild(wrap);
-    requestAnimationFrame(() => requestAnimationFrame(() => wrap.classList.add('notice-card-wrap--visible')));
+    requestAnimationFrame(() => requestAnimationFrame(() => { if (wrap.getAttribute('data-closing') !== '1') wrap.classList.add('notice-card-wrap--visible'); }));
     const shownAt = Date.now();
-    const close = () => { wrap.classList.remove('notice-card-wrap--visible'); setTimeout(() => { try { wrap.remove(); } catch (_) {} }, 260); };
+    const close = () => { wrap.setAttribute('data-closing', '1'); wrap.classList.remove('notice-card-wrap--visible'); setTimeout(() => { try { wrap.remove(); } catch (_) {} }, 260); };
     wrap.addEventListener('click', (e) => {
       const b = e.target && e.target.closest ? e.target.closest('[data-ctinv]') : null;
       if (!b || Date.now() - shownAt < 350) return;
@@ -24950,9 +25026,42 @@
         return;
       }
       if (/^MOCK/.test(String(inv.code || ''))) { _ctJoin(inv); return; }
-      _ctOpen(true); _ct.pack = null; _ctRenderPack('guest', inv);
+      _ctGuestPack(inv);
     });
     try { _hapticTick('LIGHT'); } catch (_) {}
+    if (!/^MOCK/.test(String(inv.code || ''))) { try { CoopNet.guest(inv.code, 'seen').then((r) => _ctGuestCheck(inv, r, wrap)); } catch (_) {} }   // W1456 — the host sees you have it
+  }
+  // W1456 — JOIN: pack at once (the host's screen says you are packing); a host who already cancelled is said so now,
+  // not after packing. While you pack, the invite is checked every 10 s.
+  function _ctGuestPack(inv) {
+    _ctOpen(true); _ct.pack = null; _ctRenderPack('guest', inv);
+    _ct.packExp = Number(inv.createdAt) ? Number(inv.createdAt) + 15 * 60000 : 0;
+    const check = () => { try { CoopNet.guest(inv.code, 'packing').then((r) => _ctGuestCheck(inv, r)); } catch (_) {} };
+    check();
+    if (_ct.packT) clearInterval(_ct.packT);
+    _ct.packT = setInterval(() => {
+      if (!_ctGuestPacking(inv)) { clearInterval(_ct.packT); _ct.packT = null; return; }
+      check();
+    }, 10000);
+  }
+  function _ctGuestPacking(inv) {   // packing for this invite (the store, opened from the bag, counts)
+    return (_arView === 'ct-pack' || (_arView === 'ct-store' && _ct.storeFrom === 'pack')) && _ct.packMode === 'guest' && !!_ct.packInv && String(_ct.packInv.code) === String(inv.code);
+  }
+  function _ctGuestCheck(inv, r, card) {
+    if (!r) return;
+    const gone = r.ok ? (r.phase && r.phase !== 'lobby' ? (r.reason || r.phase) : '') : (r.code === 'NO_ROOM' ? 'ended' : '');
+    if (r.ok && Number(r.expiresAt)) _ct.packExp = Number(r.expiresAt);
+    if (!gone) return;
+    const host = _ctAlias(r.hostAlias || _ctInvFrom(inv));
+    const msg = gone === 'cancelled' ? host + ' cancelled the invite.' : gone === 'expired' ? 'The invite ran out of time.' : 'That invite has ended.';
+    if (card) {   // still on the card: take it down
+      if (!card.isConnected || card.getAttribute('data-closing') === '1') return;   // answered already
+      card.setAttribute('data-closing', '1'); card.classList.remove('notice-card-wrap--visible'); setTimeout(() => { try { card.remove(); } catch (_) {} }, 260);
+    } else if (_ctGuestPacking(inv)) {
+      _ct.pack = null; _ct.packInv = null;
+      _ctRenderTower();
+    } else return;
+    try { showHabitToast(msg); } catch (_) {}
   }
   async function _ctPollInvites(force) {
     if (!_ctOn()) return;
@@ -25514,7 +25623,12 @@
     if (!v) return;
     if (v.code) _ct.code = String(v.code);
     const ph = v.phase || 'active';
-    if (ph === 'lobby') { _ct.view = v; if (_arView !== 'ct-lobby') _ctRenderLobby('waiting'); return; }
+    if (ph === 'lobby') {
+      _ct.view = v;
+      if (_arView !== 'ct-lobby' || (_ct.lobbyMode === 'sending' && (v.you | 0) === 0)) _ctRenderLobby('waiting');
+      _ctLobbyPaint();   // W1456 — how far the friend has got
+      return;
+    }
     if (ph === 'cancelled' || ph === 'abandoned' || ph === 'declined' || ph === 'expired') { _ctRoomGone(v.reason === 'declined' ? 'declined' : ph); return; }
     if (ph === 'ended') {
       if (_arView !== 'ct-battle') { _ctRenderBattle(v); }
@@ -26086,7 +26200,14 @@
       mockRoom: _ctMockRoom,
       invite: function (inv) { _ctShowInvite(inv || { code: 'MOCKINV', from: { alias: 'julius' }, floor: 1 }, true); },
       picker: function (floor) { _ctOpen(true); _ctTeardown(); if (floor) _ct.sel = floor | 0; _ctRenderPick(); },
-      lobby: function (alias, floor) { _ctOpen(true); _ctTeardown(); _ct.friend = { alias: alias || 'julius' }; _ct.lobbyFloor = floor || _ctNext(); _ctRenderLobby('waiting'); },
+      // W1456 — invite: the room's lobby view's invite ({ createdAt, expiresAt, deliveredAt, seenAt, packingAt }); online: they're in the app
+      lobby: function (alias, floor, invite, online) {
+        _ctOpen(true); _ctTeardown(); _ct.friend = { alias: alias || 'julius' }; _ct.lobbyFloor = floor || _ctNext(); _ct.friendOnline = !!online;
+        _ctRenderLobby('waiting');
+        if (invite) _ctOnState({ phase: 'lobby', you: 0, floor: _ct.lobbyFloor, invite: invite });
+      },
+      lobbyMode: function () { return { mode: _ct.lobbyMode, step: _ct.lobbyStep }; },
+      me: function (m) { _ctMeSave(Object.assign({}, _ctMe(), m || {}, { at: Date.now() })); return _ctMe(); },   // /me as if it answered
       result: function (end, view) { _ctOpen(true); _ctTeardown(); _ct.mock = true; _ct.view = view || null; _ctResult(end || { won: true, rounds: 9, floor: 1, rewards: { souls: 1500, xp: 60, tier: 'A', kills: 12, loot: [{ kind: 'relic', id: 'crown_of_eternal_night' }] }, bond: { level: 1, gained: 1 } }); },
       board: function (rows) { _ctOpen(true); _ctTeardown(); _ctRenderBoard(Array.isArray(rows) ? rows : undefined); },
       store: function () { _ctOpen(true); _ctTeardown(); _ctRenderStore('tower'); },

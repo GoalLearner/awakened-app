@@ -206,9 +206,17 @@ export async function coopBestFloors(env: Env, ids: string[]): Promise<Map<strin
   return out;
 }
 
-/** The routes' room index: the room moves its own row through open -> active -> closed (best-effort). */
-export async function setInviteStatus(env: Env, code: string, status: 'open' | 'active' | 'closed'): Promise<void> {
+/** The routes' room index: the room moves its own row through open -> active -> closed (best-effort). W1456 — a closed row
+ *  says why (cancelled | declined | expired | ended | abandoned); without migration 0088 the status still moves. */
+export async function setInviteStatus(env: Env, code: string, status: 'open' | 'active' | 'closed', reason?: string | null): Promise<void> {
+  const now = Date.now();
   try {
-    await env.DB.prepare('UPDATE coop_tower_invites SET status = ?, updated_at = ? WHERE code = ?').bind(status, Date.now(), code).run();
+    if (reason) {
+      await env.DB.prepare('UPDATE coop_tower_invites SET status = ?, updated_at = ?, close_reason = ? WHERE code = ?').bind(status, now, reason, code).run();
+      return;
+    }
+  } catch { /* no close_reason column yet: the status alone below */ }
+  try {
+    await env.DB.prepare('UPDATE coop_tower_invites SET status = ?, updated_at = ? WHERE code = ?').bind(status, now, code).run();
   } catch { /* the index is best-effort; the room is the authority */ }
 }

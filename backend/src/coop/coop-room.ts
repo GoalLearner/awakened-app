@@ -85,6 +85,11 @@ export interface CoopRoomState {
   bondAfter: number | null;
   persisted: boolean;                            // the end is settled (the win batch ran, or nothing was owed)
   persistTries: number;
+  // W1456 — the invited friend, as the waiting host sees it: their app has the invite (delivered), their card was on screen
+  // (seen), they tapped JOIN and are packing supplies (packing). Absent on rooms made before W1456.
+  guestDeliveredAt?: number | null;
+  guestSeenAt?: number | null;
+  guestPackingAt?: number | null;
 }
 
 function hex(n: number): string {
@@ -183,6 +188,7 @@ export class CoopRoom {
       case 'pick':   return json(await this.doPick(userId, body, true));
       case 'lock':   return json(await this.doLock(userId, body, true));
       case 'leave':  return json(await this.doLeave(userId));
+      case 'guest':  return json(await this.doGuest(userId, body));
       default:       return json({ ok: false, code: 'BAD_ACTION' }, 400);
     }
   }
@@ -302,6 +308,29 @@ export class CoopRoom {
     return { ok: true, view: this.viewFor(m, s, sess) };
   }
 
+  /** W1456 — the invited friend's progress toward the fight, for the waiting host: 'delivered' (their app fetched the
+   *  invite), 'seen' (their card is on screen), 'packing' (they tapped JOIN), 'unpacked' (they backed out of packing). Only
+   *  the invited friend, only in the lobby. Answers the room's phase either way, so a friend whose host cancelled knows. */
+  async doGuest(userId: string, body: any): Promise<any> {
+    const m = await this.load();
+    if (!m) return { ok: false, code: 'NO_ROOM' };
+    if (userId !== m.guestId) return { ok: false, code: 'NOT_PARTICIPANT' };
+    const out = () => ({ ok: true, phase: m.phase, reason: m.reason, hostAlias: m.seats[0].alias, createdAt: m.createdAt, expiresAt: m.createdAt + COOP_LOBBY_MS });
+    if (m.phase !== 'lobby') return out();
+    const now = Date.now();
+    const st = String(body && body.status || '');
+    let changed = false;
+    if (st === 'delivered' && !m.guestDeliveredAt) { m.guestDeliveredAt = now; changed = true; }
+    else if (st === 'seen' && !m.guestSeenAt) { m.guestSeenAt = now; m.guestDeliveredAt = m.guestDeliveredAt || now; changed = true; }
+    else if (st === 'packing' && !m.guestPackingAt) { m.guestPackingAt = now; m.guestSeenAt = m.guestSeenAt || now; m.guestDeliveredAt = m.guestDeliveredAt || now; changed = true; }
+    else if (st === 'unpacked' && m.guestPackingAt) { m.guestPackingAt = null; changed = true; }
+    if (changed) {
+      await this.save(m);
+      this.sendTo(0, { type: 'state', view: this.viewFor(m, 0, null) });
+    }
+    return out();
+  }
+
   /** Lobby: the host cancels / the friend declines. Fight: walk away (the AI plays the seat until you come back). */
   async doLeave(userId: string): Promise<any> {
     const m = await this.load();
@@ -316,7 +345,7 @@ export class CoopRoom {
       await this.save(m);
       await this.schedule(m);
       this.broadcast(m, (x) => ({ type: 'state', view: this.viewFor(m, x, null) }));
-      await setInviteStatus(this.env, m.code, 'closed');
+      await setInviteStatus(this.env, m.code, 'closed', m.reason);   // W1456 — cancelled (the host) | declined (the friend)
       return { ok: true, view: this.viewFor(m, invitee ? 1 : (s as Seat), null) };
     }
     if (m.phase !== 'active') return { ok: true, view: this.viewFor(m, s as Seat, this.rebuild(m)) };
@@ -391,7 +420,7 @@ export class CoopRoom {
 
   /** After the end is saved: the invite index, the win batch (retried by the alarm), then the end frame. */
   async settle(m: CoopRoomState): Promise<void> {
-    await setInviteStatus(this.env, m.code, 'closed');
+    await setInviteStatus(this.env, m.code, 'closed', 'ended');
     if (!m.persisted && m.result && m.result.won) {
       for (let k = 0; k < 2 && !m.persisted; k++) await this.persistOnce(m);
       if (!m.persisted) {
@@ -432,7 +461,7 @@ export class CoopRoom {
     await this.schedule(m);
     const sess = this.rebuild(m);
     this.broadcast(m, (s) => ({ type: 'state', view: this.viewFor(m, s, sess) }));
-    await setInviteStatus(this.env, m.code, 'closed');
+    await setInviteStatus(this.env, m.code, 'closed', 'abandoned');
   }
 
   async alarm(): Promise<void> {
@@ -445,7 +474,7 @@ export class CoopRoom {
         await this.save(m);
         await this.schedule(m);
         this.broadcast(m, (s) => ({ type: 'state', view: this.viewFor(m, s, null) }));
-        await setInviteStatus(this.env, m.code, 'closed');
+        await setInviteStatus(this.env, m.code, 'closed', 'expired');
       } else await this.schedule(m);
       return;
     }
@@ -616,6 +645,8 @@ export class CoopRoom {
         ...base, name: fd.name, art: fd.art, twist: fd.twist, tagline: fd.tagline, boss: !!fd.boss,
         hunters: [0, 1].map((i) => ({ seat: i, id: 'h' + i, alias: seatAlias(i as Seat), name: i === 0 ? m.seats[0].combatant.name : (m.seats[1] ? m.seats[1].combatant.name : ''), joined: !!m.seats[i], connected: !!m.connected[i] })),
         foes: [], intent: [], moves: [], mine: null, partner: null, end: null, done: m.phase !== 'lobby',
+        // W1456 — the waiting screen: how long the invite stays open, and how far the invited friend has got
+        invite: { createdAt: m.createdAt, expiresAt: m.createdAt + COOP_LOBBY_MS, deliveredAt: m.guestDeliveredAt || null, seenAt: m.guestSeenAt || null, packingAt: m.guestPackingAt || null },
       };
     }
     const v = coopView(sess);
