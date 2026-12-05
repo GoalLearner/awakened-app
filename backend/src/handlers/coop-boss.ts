@@ -398,7 +398,7 @@ export const TRIO_CAP_FROM = '2026-12-02 23:15:00';
 // Julius's Threefold Court invite of 12/02 11:27 AM PST began 12/04 and was judged at 60%, where 40% left it one step short.
 // A hunt now keeps the rule in force when it BEGAN (starts_at). One not begun yet (pending) takes today's rule. A hunt
 // decided before this change keeps the rule it was decided by (created_at), so no past win or loss reads differently.
-export const RULE_CLOCK_FROM = '2026-12-05 06:45:00';
+export const RULE_CLOCK_FROM = '2026-12-05 07:18:00';
 function ruleClock(row: CoopBossRow): string {
   const created = String(row.created_at || '');
   const decided = row.status !== 'active' && row.status !== 'pending';

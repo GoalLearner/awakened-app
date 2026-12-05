@@ -1129,11 +1129,11 @@ describe('the 60% cap: a hunt falls only when the others bring the rest', () => 
     expect(capOn(inv)).toBe(true);
   });
   it('a hunt decided before the change keeps the rule it was decided by, so its result reads as it did', () => {
-    expect(RULE_CLOCK_FROM).toBe('2026-12-05 06:45:00');
+    expect(RULE_CLOCK_FROM).toBe('2026-12-05 07:18:00');
     const won = { ...row('the_threefold_court'), status: 'completed', created_at: '2026-12-02 19:27:50', starts_at: '2026-12-04T08:39:20.016Z',
       resolved_at: '2026-12-05 06:12:19' } as unknown as CoopBossRow;
     expect(capRate(won)).toBe(0.6);
-    expect(capRate({ ...won, resolved_at: '2026-12-05 06:45:00' } as unknown as CoopBossRow)).toBe(0.4);
+    expect(capRate({ ...won, resolved_at: '2026-12-05 07:18:00' } as unknown as CoopBossRow)).toBe(0.4);
     expect(capOn({ ...won, boss_id: 'the_twin_maw', created_at: '2026-12-02 12:00:00' } as unknown as CoopBossRow)).toBe(false);
   });
   // 2026-12-02 (owner: "make trios 40%")
