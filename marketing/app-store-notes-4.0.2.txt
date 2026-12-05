@@ -1,9 +1,35 @@
+=== en-US, en-GB, en-AU, en-CA ===
 Co-op Gates, and XP for going above and beyond.
 
 • Co-op Gates: fight The Gatewarden live with a friend, from the Arena. Every kill pays souls and can drop a mythic shadow, S relics, The Gatewarden's Helm or The Warden's Galaxy card background. 50 kills earns the title GOAT. If your power is under what the gate is built for, it tells you before you go in.
 • Above and beyond: beat the step boss of your rank and keep walking. One and a half times its steps pays 25 XP more, and twice its steps another 25. Stairs pay the same way, and a night of 8 hours pays 25 more.
 • Floor 103 eased: the Eternal Juggernaut's armor is 15% lighter in every form.
-• The 20K Day pin, for 20,000 steps in a single day.
-• 100 quotes: forty new ones to choose from for your player card.
 • The Collection Log counts all 75 relics, the Signet and The Gatewarden's Helm included.
 • Bigger crests on the boards.
+
+=== es-MX ===
+Co-op Gates y XP por ir más allá.
+
+• Co-op Gates: pelea en vivo contra The Gatewarden con un amigo, desde la Arena. Cada victoria da almas y puede soltar una sombra mítica, reliquias S, The Gatewarden's Helm o el fondo de tarjeta The Warden's Galaxy. Con 50 victorias ganas el título GOAT. Si tu poder está por debajo de lo que pide la puerta, te avisa antes de entrar.
+• Más allá: vence al jefe de pasos de tu rango y sigue caminando. Una vez y media sus pasos da 25 XP más, y el doble, otros 25. Las escaleras pagan igual, y una noche de 8 horas da 25 más.
+• Piso 103 más fácil: la armadura del Eternal Juggernaut es 15% más ligera en todas sus formas.
+• El Collection Log cuenta las 75 reliquias, incluidos el Signet y The Gatewarden's Helm.
+• Escudos más grandes en las tablas.
+
+=== no ===
+Co-op Gates, og XP for å gå lenger.
+
+• Co-op Gates: kjemp mot The Gatewarden live med en venn, fra Arena. Hver seier gir sjeler og kan gi en mytisk skygge, S-relikvier, The Gatewarden's Helm eller kortbakgrunnen The Warden's Galaxy. 50 seire gir tittelen GOAT. Er kraften din under det porten er laget for, får du beskjed før du går inn.
+• Gå lenger: slå skrittbossen for rangen din og fortsett å gå. Halvannen gang skrittene gir 25 XP til, og dobbelt så mange 25 til. Trapper gir det samme, og en natt med 8 timers søvn gir 25 til.
+• Etasje 103 lettere: rustningen til Eternal Juggernaut er 15 % lettere i alle former.
+• Collection Log teller alle 75 relikviene, med Signet og The Gatewarden's Helm.
+• Større våpenskjold på tavlene.
+
+=== ja ===
+Co-op Gatesと、目標を超えて歩いた分のXP。
+
+・Co-op Gates：Arenaから、友達とリアルタイムでThe Gatewardenと戦えます。勝つたびにソウルが手に入り、神話級のシャドウ、Sレリック、The Gatewarden's Helm、カード背景「The Warden's Galaxy」がドロップすることも。50勝で称号「GOAT」。パワーがゲートの想定より低いときは、入る前にお知らせします。
+・さらに先へ：自分のランクの歩数ボスを倒したあとも歩き続けましょう。目標の1.5倍でXP+25、2倍でさらに+25。階段も同じで、8時間の睡眠でも+25。
+・103階を緩和：Eternal Juggernautの装甲が全形態で15%軽くなりました。
+・Collection Logが、SignetとThe Gatewarden's Helmを含む75個すべてのレリックを数えます。
+・ボードの紋章が大きくなりました。
