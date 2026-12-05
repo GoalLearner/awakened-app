@@ -36454,8 +36454,8 @@ button.mx-sh { cursor: pointer; min-height: 40px; }
 .pkb.pkb2 .pkb-spot.mp-back .spr { transform: translate(calc(-12px * var(--dir) * var(--amp)), 0) rotate(calc(-4deg * var(--dir))); transition-duration: calc(.15s * var(--spd)); }
 .pkb.pkb2 .pkb-spot.mp-crouch .spr { transform: translate(calc(-6px * var(--dir) * var(--amp)), 5px) scale(.97,.94); transition-duration: calc(.1s * var(--spd)); }
 .pkb.pkb2 .pkb-spot.mp-step .spr { transform: translate(calc(40px * var(--dir) * var(--amp)), -4px); transition-duration: calc(.16s * var(--spd)); transition-timing-function: cubic-bezier(.5,0,.9,.6); }
-.pkb.pkb2 .pkb-spot.mp-lunge .spr { transform: translate(calc(72px * var(--dir) * var(--amp)), -6px); transition-duration: calc(.18s * var(--spd)); transition-timing-function: cubic-bezier(.5,0,.9,.6); }
-.pkb.pkb2 .pkb-spot.mp-dash .spr { transform: translate(calc(104px * var(--dir) * var(--amp)), -4px) skewX(calc(-6deg * var(--dir))); transition-duration: calc(.14s * var(--spd)); transition-timing-function: cubic-bezier(.4,0,.8,.5); }
+.pkb.pkb2 .pkb-spot.mp-lunge .spr { transform: translate(calc(var(--bf-lunge, 72px) * var(--dir) * var(--amp)), -6px); transition-duration: calc(var(--bf-lunge-s, .18s) * var(--spd)); transition-timing-function: cubic-bezier(.5,0,.9,.6); }
+.pkb.pkb2 .pkb-spot.mp-dash .spr { transform: translate(calc(var(--bf-dash, 104px) * var(--dir) * var(--amp)), -4px) skewX(calc(-6deg * var(--dir))); transition-duration: calc(.14s * var(--spd)); transition-timing-function: cubic-bezier(.4,0,.8,.5); }
 .pkb.pkb2 .pkb-spot.mp-behind .spr { transform: translate(calc(var(--far) * var(--dir) * var(--amp)), -4px) scaleX(-1); transition-duration: 0s; }
 .pkb.pkb2 .pkb-spot.mp-wind .spr { transform: translate(calc(-16px * var(--dir) * var(--amp)), 0) rotate(calc(-9deg * var(--dir))) scale(1.04); transition-duration: calc(.3s * var(--spd)); }
 .pkb.pkb2 .pkb-spot.mp-sweep .spr { transform: translate(calc(56px * var(--dir) * var(--amp)), -2px) rotate(calc(6deg * var(--dir))); transition-duration: calc(.16s * var(--spd)); transition-timing-function: cubic-bezier(.5,0,.9,.6); }
@@ -39428,3 +39428,29 @@ html.v4 #hunt-row.hunt-row--idle .hunt-row-idle-text b{font-weight:700;color:#f5
 .shr-row--mythic { border-color: rgba(245,184,66,0.45) !important; }
 .shr-art--gate, .arise-art--gate { filter: brightness(0.2) saturate(0) drop-shadow(0 0 6px rgba(139,92,246,0.95)); object-fit: contain; }
 .shr-toggle.shr-fixed { pointer-events: none; }
+
+/* ── battleFeel.js (Phase 1 game feel): the particle canvas, the hit flash, the stage flash, the damage-number pop.
+   Every number lives in lib/battleFeel.js; these rules only place the pieces. Only transform and opacity animate. ── */
+.pkb-stage > canvas.bf-particles { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; z-index: 7; }
+.pkb-spot .spr > .bf-flash { position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: #fff; opacity: 0; pointer-events: none;
+  -webkit-mask-size: contain; mask-size: contain; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: 50% 100%; mask-position: 50% 100%; }
+.pkb.pkb2 .pkb-spot.you .spr > .bf-flash { transform: scaleX(-1); }
+.pkb-stage > .bf-stageflash { position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: #fff; opacity: 0; pointer-events: none; z-index: 9; }
+@media (prefers-reduced-motion: no-preference) {
+  .pkb.pkb2 .pkb-float { animation: bfNum var(--bf-num-ms, 760ms) linear forwards; will-change: transform, opacity; }
+  .pkb.pkb2 .pkb-float.crit { animation-name: bfNumCrit; }
+}
+@keyframes bfNum {
+  0% { opacity: 0; transform: translate(-50%, 0) scale(.6); animation-timing-function: cubic-bezier(.2, .9, .3, 1.2); }
+  14% { opacity: 1; transform: translate(-50%, -4px) scale(1.2); animation-timing-function: ease-out; }
+  28% { opacity: 1; transform: translate(-50%, -7px) scale(1); animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
+  72% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, var(--bf-num-rise, -34px)) scale(1); }
+}
+@keyframes bfNumCrit {
+  0% { opacity: 0; transform: translate(-50%, 0) scale(.6); animation-timing-function: cubic-bezier(.2, .9, .3, 1.2); }
+  14% { opacity: 1; transform: translate(-50%, -4px) scale(calc(var(--bf-num-crit, 1.2) * 1.25)); animation-timing-function: ease-out; }
+  30% { opacity: 1; transform: translate(-50%, -8px) scale(var(--bf-num-crit, 1.2)); animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
+  76% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, var(--bf-num-rise, -34px)) scale(var(--bf-num-crit, 1.2)); }
+}

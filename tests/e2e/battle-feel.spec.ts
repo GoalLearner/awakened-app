@@ -1,0 +1,215 @@
+/**
+ * Awakened — battle feel (lib/battleFeel.js), on a phone-size touch screen (390x844).
+ *
+ * Presentation only. Pinned here:
+ *   - Phase 1: a real hit draws sparks on the particle canvas, the canvas loop stops once the last particle dies
+ *     (no idle loop), the struck fighter flashes white, the damage number pops, both fighters breathe out of step,
+ *     the hit-stop freezes the stage's running animations, statuses draw their own particles, reduced motion turns
+ *     the shake, zoom and breathing off;
+ *   - every tuning number is in window.BATTLE_FEEL, and enabled:false puts the game back as it was.
+ *
+ * FEEL_SHOTS=<dir> saves screenshots of each beat. FEEL_PERF=1 also measures frame times at 4x CPU throttle.
+ */
+import { test, expect, Page } from '@playwright/test';
+
+const SHOTS = process.env.FEEL_SHOTS || '';
+
+async function boot(page: Page, floor: number, pts = 2400) {
+  await page.addInitScript(([floor, pts]) => {
+    const css = '#awakened-splash,#fri-challenge-overlay,#fri-challenge-modal,#upd-banner{display:none!important;visibility:hidden!important;pointer-events:none!important}';
+    const inject = () => {
+      const root = document.head || document.documentElement;
+      if (root && !document.getElementById('e2e-splash-kill')) { const s = document.createElement('style'); s.id = 'e2e-splash-kill'; s.textContent = css; root.appendChild(s); }
+    };
+    inject();
+    document.addEventListener('DOMContentLoaded', inject);
+    try {
+      if (sessionStorage.getItem('__feel')) return; sessionStorage.setItem('__feel', '1');
+      ['hb_onboarding_seen_v2', 'hb_welcomed', 'hb_hunter_name_claimed', 'hb_cloud_restore_dismissed', 'hb_tour_first_vow_v1', 'hb_tour_welcome_back_v1', 'hb_fg_guide_v1',
+        'hb_fm_pointer_seen', 'hb_notif_perm_requested', 'hb_healthkit_prompted', 'hb_first_completion_bonus_v1', 'hb_ascent_opening_seen_v1'].forEach((k) => localStorage.setItem(k, '1'));
+      localStorage.setItem('hb_habits', '[]');
+      localStorage.setItem('hb_whats_new_seen', '99.99.99');
+      localStorage.setItem('hb_dd_v1', JSON.stringify({ day: 3, sealed: [true, true, true], done: true, startedAt: 1 }));
+      localStorage.setItem('hb_onboarding_first_xp_date', '2026-01-01');
+      const st = { pts: pts as number };
+      localStorage.setItem('hb_stats', JSON.stringify({ STR: st, VIT: st, INT: st, FOCUS: st, WILL: st, WLT: st }));
+      localStorage.setItem('hb_arena_v2', JSON.stringify({ rating: 1000, bestRating: 1000, currentFloor: floor, highestCleared: (floor as number) - 1, wins: 0, losses: 0, streak: 0, bestStreak: 0,
+        dailyDate: '', dailyLosses: 0, reclaimDate: '', reclaimFloors: [], reclaimSouls: 0 }));
+    } catch (_) { /* noop */ }
+  }, [floor, pts]);
+  await page.goto('/');
+  await page.waitForFunction(() => !!(window as any).Arena && !!document.querySelector('[data-tab="profile"]'));
+}
+async function intoFight(page: Page, floor: number) {
+  await page.evaluate(async (f) => {
+    (document.querySelector('[data-tab="profile"]') as HTMLElement).click();
+    await new Promise((r) => setTimeout(r, 400));
+    (document.getElementById('sc-arena-btn') as HTMLElement).click();
+    await new Promise((r) => setTimeout(r, 400));
+    (document.querySelector('#arena-body [data-ar="fight"][data-floor="' + f + '"]') as HTMLElement).click();
+  }, floor);
+  await page.locator('#arena-body [data-ar="introgo"]').click();
+  await expect(page.locator('#arena-body .pkb2')).toBeVisible();
+  if (await page.locator('#arena-body .pkb2-intro').count()) await page.locator('#arena-body .pkb2-intro').click();
+  await ready(page);
+}
+const ready = (page: Page) => expect(page.locator('#arena-body .ar-bmoves:not(.lock) [data-ar="move"]').first()).toBeVisible({ timeout: 12_000 });
+const tapMove = (page: Page) => page.locator('#arena-body .pkb-moves .ar-bmoves:not(.lock) [data-ar="move"]').first().click();
+const shot = async (page: Page, name: string) => { if (SHOTS) await page.screenshot({ path: SHOTS + '/' + name + '.png' }); };
+
+// keeps every fighter alive and unguarded so each tap is a plain trade of hits
+const keepTrading = (page: Page) => page.evaluate(() => {
+  const s = (window as any).Arena._live.sess(); if (!s) return;
+  s.pHP = s.pMax; s.bHP = s.bMax; if (s.pS) { s.pS.guard = 0; s.pS.mods = []; } if (s.bS) { s.bS.guard = 0; s.bS.mods = []; }
+  (window as any).Arena._live.paint();
+});
+
+test.describe('battle feel (Phase 1) @390x844 touch', () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: 3 });
+
+  test('a hit: sparks on the canvas, a white flash, the number pops, the loop stops when the sparks die', async ({ page }) => {
+    await boot(page, 37);
+    await intoFight(page, 37);
+    const k = await page.evaluate(() => ({ has: !!(window as any).BATTLE_FEEL && !!(window as any).BattleFeel, canvas: !!document.querySelector('#pkb-stage > canvas.bf-particles') }));
+    expect(k.has).toBe(true);
+    expect(k.canvas).toBe(true);
+    // both fighters breathe, out of step
+    const breath = await page.evaluate(() => [...document.querySelectorAll('#pkb-stage .pkb-spot .spr')].map((s) => {
+      const a = (s as any).getAnimations().find((x: any) => x.id === 'bf-breathe'); return a ? { state: a.playState, start: a.effect.getTiming().iterationStart } : null;
+    }));
+    expect(breath.length).toBe(2);
+    expect(breath.every((b) => b && b.state === 'running')).toBe(true);
+    expect(new Set(breath.map((b) => b!.start)).size).toBe(2);
+    await keepTrading(page);
+    // spy the hit: sample the canvas, the flash and the hit-stop while the trade plays
+    await page.evaluate(() => {
+      const w = window as any; w.__feel = { sparks: 0, flash: 0, frozen: 0, num: 0 };
+      const BF = w.BattleFeel, imp = BF.impact;
+      BF.impact = function (o: any) {
+        imp.call(BF, o);
+        w.__feel.sparks = Math.max(w.__feel.sparks, BF._liveParticles());
+        const fl = o.def && o.def.querySelector('.bf-flash'); if (fl && fl.getAnimations().length) w.__feel.flash++;
+        const st = o.stage; w.__feel.frozen = Math.max(w.__feel.frozen, st.getAnimations({ subtree: true }).filter((a: any) => a.playState === 'paused').length);
+        const n = document.querySelector('#pkb-fx .pkb-float') as HTMLElement; if (n) w.__feel.num = Math.max(w.__feel.num, n.getAnimations().filter((a: any) => a.animationName === 'bfNum' || a.animationName === 'bfNumCrit').length);
+      };
+    });
+    await tapMove(page);
+    await page.waitForFunction(() => (window as any).__feel.sparks > 0, null, { timeout: 8000 });
+    await page.waitForTimeout(60);
+    await shot(page, 'p1-hit');
+    const f = await page.evaluate(() => (window as any).__feel);
+    expect(f.sparks).toBeGreaterThan(5);
+    expect(f.flash).toBeGreaterThan(0);
+    expect(f.num).toBeGreaterThan(0);
+    expect(f.frozen).toBeGreaterThan(0);   // the hit-stop paused the running stage animations
+    // no idle loop: once the turn is over and the sparks are gone, the canvas loop is not running
+    await expect(page.locator('#arena-body .ar-bmoves:not(.lock) [data-ar="move"], #arena-body .pkb2-result').first()).toBeVisible({ timeout: 15_000 });
+    await page.waitForFunction(() => (window as any).BattleFeel._liveParticles() === 0 && !(window as any).BattleFeel._rafRunning(), null, { timeout: 4000 });
+    // nothing left paused after the hit-stop
+    const paused = await page.evaluate(() => document.getElementById('pkb-stage')!.getAnimations({ subtree: true }).filter((a) => a.playState === 'paused').length);
+    expect(paused).toBe(0);
+  });
+
+  test('statuses draw their own particles: burn embers, a curse in violet wisps, a guard in cyan shards', async ({ page }) => {
+    await boot(page, 37);
+    await intoFight(page, 37);
+    const kinds = await page.evaluate(() => {
+      const BF = (window as any).BattleFeel, out: Record<string, number> = {};
+      const foe = document.getElementById('pkb-spot-b'), you = document.getElementById('pkb-spot-p');
+      for (const k of ['burn', 'sap', 'resist', 'bleed']) {
+        BF.react(k === 'resist' ? you : foe, k); out[k] = BF._liveParticles();
+      }
+      return out;
+    });
+    expect(kinds.burn).toBeGreaterThan(0);
+    expect(kinds.sap).toBeGreaterThan(kinds.burn);
+    expect(kinds.resist).toBeGreaterThan(kinds.sap);
+    expect(kinds.bleed).toBeGreaterThan(kinds.resist);
+    await page.waitForTimeout(140);
+    await shot(page, 'p1-status-particles');
+    // the pool caps every burst: 30 bursts never take more than the pool
+    const capped = await page.evaluate(() => {
+      const BF = (window as any).BattleFeel, foe = document.getElementById('pkb-spot-b');
+      for (let i = 0; i < 30; i++) BF.react(foe, 'burn');
+      return BF._liveParticles() <= (window as any).BATTLE_FEEL.particles.max;
+    });
+    expect(capped).toBe(true);
+  });
+
+  test('a boss form change: the stage slows to half speed, flashes white and pushes in', async ({ page }) => {
+    await boot(page, 37);
+    await intoFight(page, 37);
+    const r = await page.evaluate(async () => {
+      const st = document.getElementById('pkb-stage')!;
+      const probe = st.animate([{ opacity: 1 }, { opacity: 1 }], { duration: 5000 });
+      (window as any).BattleFeel.formChange(st);
+      const slowed = probe.playbackRate;
+      const flash = !!st.querySelector(':scope > .bf-stageflash');
+      const zoom = st.getAnimations().some((a: any) => a.id === 'bf-fx-zoom');
+      await new Promise((res) => setTimeout(res, (window as any).BATTLE_FEEL.formChange.slowMs + 80));
+      const back = probe.playbackRate; probe.cancel();
+      return { slowed, flash, zoom, back };
+    });
+    expect(r).toEqual({ slowed: 0.5, flash: true, zoom: true, back: 1 });
+  });
+
+  test('reduced motion: no shake, no zoom, no breathing, no freeze; fewer particles; the hit still flashes', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await boot(page, 37);
+    await intoFight(page, 37);
+    const r = await page.evaluate(() => {
+      const BF = (window as any).BattleFeel, st = document.getElementById('pkb-stage')!;
+      BF.impact({ stage: st, def: document.getElementById('pkb-spot-b'), atk: document.getElementById('pkb-spot-p'), dmg: 50, max: 100, crit: true, stop: 140 });
+      const ids = st.getAnimations({ subtree: true }).map((a: any) => a.id);
+      return { shake: ids.includes('bf-fx-shake'), zoom: ids.includes('bf-fx-zoom'), breathe: ids.includes('bf-breathe'), flash: ids.includes('bf-fx-flash'),
+        sparks: BF._liveParticles(), lunge: st.style.getPropertyValue('--bf-lunge') };
+    });
+    expect(r.shake).toBe(false);
+    expect(r.zoom).toBe(false);
+    expect(r.breathe).toBe(false);
+    expect(r.flash).toBe(true);
+    expect(r.sparks).toBeLessThanOrEqual(12);
+    expect(r.lunge).toBe('36px');
+  });
+
+  test('BATTLE_FEEL.enabled = false: no canvas work, no breathing, the old haptics answer', async ({ page }) => {
+    await page.addInitScript(() => { document.addEventListener('DOMContentLoaded', () => { (window as any).BATTLE_FEEL.enabled = false; }); });
+    await boot(page, 37);
+    await intoFight(page, 37);
+    const r = await page.evaluate(() => ({
+      canvas: !!document.querySelector('#pkb-stage > canvas.bf-particles'),
+      breathe: document.getElementById('pkb-stage')!.getAnimations({ subtree: true }).some((a: any) => a.id === 'bf-breathe'),
+      haptic: (window as any).BattleFeel.haptic('hit'),
+    }));
+    expect(r).toEqual({ canvas: false, breathe: false, haptic: false });
+  });
+
+  test('frame times through a full trade at 4x CPU throttle (FEEL_PERF=1)', async ({ page, browserName }) => {
+    test.skip(!process.env.FEEL_PERF || browserName !== 'chromium', 'perf run only');
+    test.setTimeout(120_000);
+    await boot(page, 37);
+    await intoFight(page, 37);
+    const cdp = await page.context().newCDPSession(page);
+    const out: Record<string, unknown> = {};
+    await keepTrading(page); await tapMove(page); await page.waitForTimeout(400); await ready(page);   // a warm-up trade (first decode, first sounds)
+    for (const mode of ['off', 'on', 'off2', 'on2']) {
+      await page.evaluate((m) => { (window as any).BATTLE_FEEL.enabled = m.startsWith('on'); if (m.startsWith('on')) (window as any).BattleFeel.attach(document.getElementById('pkb-stage')); }, mode);
+      await keepTrading(page);
+      await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+      await page.evaluate(() => {
+        const w = window as any; w.__ft = []; w.__ftOn = true; let last = 0;
+        const loop = (t: number) => { if (last) w.__ft.push(t - last); last = t; if (w.__ftOn) requestAnimationFrame(loop); };
+        requestAnimationFrame(loop);
+      });
+      await tapMove(page);
+      await page.waitForTimeout(400);
+      await ready(page);
+      const ft: number[] = await page.evaluate(() => { const w = window as any; w.__ftOn = false; return w.__ft; });
+      await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 });
+      const sorted = [...ft].sort((a, b) => a - b), q = (p: number) => sorted[Math.min(sorted.length - 1, Math.floor(sorted.length * p))];
+      const mean = ft.reduce((a, b) => a + b, 0) / ft.length;
+      out[mode] = { frames: ft.length, fps: +(1000 / mean).toFixed(1), p50: +q(0.5).toFixed(1), p95: +q(0.95).toFixed(1), worst: +sorted[sorted.length - 1].toFixed(1), over33: ft.filter((x) => x > 33.4).length };
+    }
+    console.log('[feel-perf] ' + JSON.stringify(out));
+  });
+});

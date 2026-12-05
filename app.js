@@ -20539,7 +20539,7 @@
     el.innerHTML = '<div class="flash"></div><div class="line"><span class="k">PHASE II</span><span class="q">“' + esc(ASCENT_BOSS_PHASE_LINES[m.floor] || 'Enough.') + '”</span></div>';
     root.appendChild(el);
     try { _audCue('phase_shift'); } catch (_) {}   // W1431 — its own turn (it shared the intro sound)
-    try { _hapticTick('MEDIUM'); } catch (_) {}
+    try { if (window.BattleFeel) BattleFeel.formChange(stage); else _hapticTick('MEDIUM'); } catch (_) {}   // battleFeel — the form-change beat
     _pkbHold(1700, () => { el.classList.add('bye'); _pkbAfter(250, () => { try { el.remove(); } catch (_) {} cb(); }); });
   }
   function _pkbStamp(txt, cls) {
@@ -20681,7 +20681,7 @@
     el.innerHTML = '<div class="flash"></div><div class="line"><span class="k">' + esc(String(e.form || '').toUpperCase()) + '</span><span class="q">' + esc(e.line || '') + '</span></div>';
     root.appendChild(el);
     try { _audCue('seal_break'); } catch (_) {}   // W1431 — a seal breaks
-    try { _hapticTick('HEAVY'); } catch (_) {}
+    try { if (window.BattleFeel) BattleFeel.formChange(_pkbEl('pkb-stage')); else _hapticTick('HEAVY'); } catch (_) {}   // battleFeel — the form-change beat
     _pkbHold(1700, () => { el.classList.add('bye'); _pkbAfter(250, () => { try { el.remove(); } catch (_) {} cb(); }); });
   }
   // ── W1429 · ETERNAL FORM (owner 2026-12-03: "Can we make this ultimate more unique and dramatic"). The one ultimate with
@@ -21011,6 +21011,7 @@
     rfx.innerHTML = r.html;
     void spot.offsetWidth;
     spot.classList.add('r-' + kind, 'pkb-reacting');
+    try { window.BattleFeel && BattleFeel.react(spot, kind); } catch (_) {}   // battleFeel — the status's particles
     if (r.label) {
       const lbl = document.createElement('div'); lbl.className = 'pkb-react-status'; lbl.textContent = r.label;
       try { lbl.style.color = r.color || '#f5f3fb'; } catch (_) {}
@@ -21041,6 +21042,7 @@
   }
   function _pkbFocusFx(side, kind, pc, pcg) {
     const spot = _pkbEl('pkb-spot-' + side); if (!spot) return;
+    try { window.BattleFeel && BattleFeel.buff(spot); } catch (_) {}   // battleFeel — two soft taps
     let rfx = spot.querySelector('.pkb-rfx');
     if (!rfx) { rfx = document.createElement('div'); rfx.className = 'pkb-rfx'; spot.appendChild(rfx); }
     spot.classList.remove('p-charge', 'p-buff');
@@ -21659,6 +21661,7 @@
     _ultPv = { root: ov.querySelector('.pkb2'), ov: ov, id: uid, gen: 0 };
     _ultPvFF = _pkbFF; _pkbFF = false;   // a preview always plays at 1×
     try { _pkbMountBg(1); } catch (_) {}
+    try { window.BattleFeel && BattleFeel.attach(_pkbEl('pkb-stage')); } catch (_) {}
     try { _audUnlock(); } catch (_) {}
     ov.addEventListener('click', function (e) {
       const b = e.target.closest && e.target.closest('[data-pv]');
@@ -22129,20 +22132,20 @@
     // crit also gives the whole stage a quick nudge for weight
     if (e.crit) { const stage = _pkbEl('pkb-stage'); if (stage) { stage.classList.add('nudge'); _pkbAfter(_PKB_T.impact, () => stage.classList.remove('nudge')); } }
     // W752 — crit zoom: the stage leans in for a beat on a crit (transform-only).
-    if (e.crit || e.ult) {
+    if ((e.crit || e.ult) && !(window.BattleFeel && BattleFeel.ownsZoom())) {   // battleFeel: its zoom punch replaces this when it can run
       const stage = _pkbEl('pkb-stage');
       if (stage) { stage.classList.add('critzoom'); _pkbAfter(420, () => stage.classList.remove('critzoom')); }
     }
     try { _audCue((e.exe || e.ult) ? 'hit_execute' : e.crit ? 'hit_crit' : _arHitCueFor(e.gl)); } catch (_) {}   // W753 — the execute owns its impact · W1135 the ultimate too
     // W752 — real Capacitor haptics (navigator.vibrate is a no-op in WKWebView):
     // LIGHT per hit, MEDIUM on a crit; the finisher beat adds HEAVY separately.
-    try { _hapticTick(e.crit ? 'MEDIUM' : 'LIGHT'); } catch (_) {}
+    try { if (!(window.BattleFeel && BattleFeel.haptic(e.riposte ? 'parry' : e.crit ? 'crit' : 'hit'))) _hapticTick(e.crit ? 'MEDIUM' : 'LIGHT'); } catch (_) {}
     // W752 — knockback with WEIGHT: the defender is shoved back proportional to
     // the chunk this hit took (4px poke → 16px haymaker), then rebounds.
     try {
       const s2 = _arSess;
       const defMax = s2 ? (defSide === 'p' ? s2.pMax : s2.bMax) : 0;
-      const kb = 4 + Math.min(12, defMax > 0 ? (dmgShown / defMax) * 60 : 0);
+      const kb = window.BattleFeel ? BattleFeel.knockback(dmgShown, defMax) : 4 + Math.min(12, defMax > 0 ? (dmgShown / defMax) * 60 : 0);
       const spot = _pkbEl('pkb-spot-' + defSide);
       if (spot && !(row && row.react)) {   // W1141 — a move with its own reaction pose (Quake's crush, Force Wave's push) skips the knockback
         spot.style.setProperty('--kb', kb.toFixed(1) + 'px');
@@ -22165,6 +22168,15 @@
     } catch (_) { try { _pkbReactFx(defSide, e.crit ? 'crit' : 'hit'); } catch (_2) {} }
     try { _bfxHit(e, defSide, !!stop && (_pkbHPm[defSide] - (e.dmg || 0)) <= 0); } catch (_) {}   // W1188 — the pack's slash/spark, crit + KO bursts
     _pkbFloat(e.side, '−' + dmgShown, !!e.crit);
+    try {
+      if (window.BattleFeel) {   // battleFeel (Phase 1): flash, sparks, a shake sized to the damage, the crit zoom punch, the hit-stop freeze
+        const stB = _pkbEl('pkb-stage'), sB = _arSess;
+        BattleFeel.impact({ stage: stB, def: _pkbEl('pkb-spot-' + defSide), atk: _pkbEl('pkb-spot-' + e.side), dmg: dmgShown || 0,
+          max: sB ? (defSide === 'p' ? sB.pMax : sB.bMax) : 0, crit: !!e.crit, ult: !!e.ult, gl: e.gl,
+          kill: !!stop && (_pkbHPm[defSide] - (e.dmg || 0)) <= 0, stop: stop ? _pkbMs(stop) : 0,
+          moveShakes: !!(stB && /\bmc-shake/.test(stB.className)) });
+      }
+    } catch (_) {}
   }
   // W752 — finisher beat: the hit that ENDS a fighter gets a longer freeze, a
   // saturate flash + speedlines on the stage, and a HEAVY haptic — the engine's
@@ -22507,7 +22519,7 @@
     if (e.t === 'phase') {
       // W539 — THE FIRST AWAKENED UNBINDS, as a full cinematic (ClaudeDesign).
       try { _audStopMusic(0.45); } catch (_) {}
-      try { _hapticTick('SUCCESS'); } catch (_) {}   // W848 — F100 phase-2 unbind; was raw vibrate (iOS no-op)
+      try { if (!(window.BattleFeel && BattleFeel.haptic('formChange'))) _hapticTick('SUCCESS'); } catch (_) {}   // battleFeel — the long form-change haptic · W848; was raw vibrate (iOS no-op)
       _faPlayUnbindCinematic(
         // onReveal (Beat 3) — make the battle behind the overlay phase-2-ready.
         () => {
@@ -22656,7 +22668,7 @@
                 const st = _pkbEl('pkb-stage'); if (st && k === 'parry') { st.classList.add('nudge'); _pkbAfter(_PKB_T.impact, () => st.classList.remove('nudge')); }
               }
             }
-            try { _hapticTick(k === 'parry' ? 'MEDIUM' : 'LIGHT'); } catch (_) {}
+            try { if (k === 'parry' && window.BattleFeel) BattleFeel.parry(you); else _hapticTick(k === 'parry' ? 'MEDIUM' : 'LIGHT'); } catch (_) {}   // battleFeel — shards + a rigid tap
             try { _audDuck(_pkbHoldMs(_PKB_T.critHold)); } catch (_) {}
             _pkbAfter(seq ? 120 : 0, () => _pkbToast(k === 'parry' ? 'PARRY!' : k === 'sidestep' ? 'SIDESTEP!' : 'WARDED!', 'read', 'crit', () => readDone(next)));
           });
@@ -22942,6 +22954,7 @@
     // with ZERO layout delta (the KO drift was this section changing height).
     try { const mvBox = _pkbEl('pkb-moves'); if (mvBox && mvBox.offsetHeight) mvBox.style.minHeight = mvBox.offsetHeight + 'px'; } catch (_) {}
     _pkbMountBg(m.floor);            // W249 Patch 1 — tier background (fallback ladder logs)
+    try { window.BattleFeel && BattleFeel.attach(_pkbEl('pkb-stage')); } catch (_) {}   // battleFeel — particles canvas, knobs, breathing
     // W249 Patch 3 — foe intro splash BEFORE the first text line; on boss
     // floors the boss_intro boom fires UNDER the splash (moved off the taunt
     // so the two beats never double-hit), then the taunt types in.
@@ -27255,6 +27268,7 @@
     _pkbTurnPaint();
     try { _pkbSurgePaint(); } catch (_) {}   // W1233
     try { _pkbMountBg(20); } catch (_) {}
+    try { window.BattleFeel && BattleFeel.attach(_pkbEl('pkb-stage')); } catch (_) {}
     try { _AUD.want = null; _audPlayMusic('battle_loop', true); } catch (_) {}
     _pkbSay('The duel begins. Choose your move.', 0, function () {});
     _pvpSyncTurnUI(view);
