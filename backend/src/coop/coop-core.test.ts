@@ -663,6 +663,50 @@ describe('Co-op Gates — bosses, Hold, downed, Alone, the bag', () => {
     expect(r).toBeLessThan(0.9);
   });
 
+  it('W1457 one guard at a time: while the partner holds, Cover and Hold are not offered and are refused', () => {
+    const s = start(1, [UNARMED, UNARMED2], 12);
+    res(s, [pk('hold'), pk('jab')]); refill(s);
+    expect(C.coopView(s).hunters[0].hold).toBe(1);
+    expect(C.coopLegalMoves(s, 1).some((m) => m.id === 'cover' || m.id === 'hold')).toBe(false);
+    const r = C.coopResolveRound(s, [pk('jab'), pk('cover')]) as any;
+    expect(r.ok).toBe(false);
+    const r2 = C.coopResolveRound(s, [pk('jab'), pk('hold')]) as any;
+    expect(r2.ok).toBe(false);
+    res(s, [pk('jab'), pk('jab')]); refill(s);   // the Hold runs out
+    expect(C.coopView(s).hunters[0].hold).toBe(0);
+    expect(C.coopLegalMoves(s, 1).some((m) => m.id === 'cover')).toBe(true);
+    expect(C.coopLegalMoves(s, 1).some((m) => m.id === 'hold')).toBe(true);
+  });
+
+  it('W1457 both pick a guard the same round: the healthier one\'s guard stands, the other swings instead; replay = live', () => {
+    for (const [a, b] of [['cover', 'cover'], ['cover', 'hold'], ['hold', 'cover'], ['hold', 'hold']]) {
+      const s = start(1, [UNARMED, UNARMED2], 21);
+      s.hunters[0].hp = Math.round(s.hunters[0].max * 0.4);   // h1 is healthier: h1 keeps the guard
+      const ev = res(s, [pk(a), pk(b)]);
+      const g = ev.find((e) => e.t === 'guard');
+      expect(g, a + '/' + b).toMatchObject({ phase: 'clash', who: 'h0', by: 'h1', was: a });
+      expect(C.coopIsGuard(g.moveId)).toBe(false);
+      expect(s.history[0][0].moveId).toBe(g.moveId);
+      expect(s.history[0][1].moveId).toBe(b);
+      const r = start(1, [UNARMED, UNARMED2], 21);   // the written picks replay to the same state, with no clash
+      r.hunters[0].hp = Math.round(r.hunters[0].max * 0.4);
+      expect(res(r, s.history[0]).some((e) => e.t === 'guard')).toBe(false);
+      expect(C.coopView(r)).toEqual(C.coopView(s));
+    }
+    const t = start(1, [UNARMED, UNARMED2], 21);   // a tie keeps h0's guard
+    const ev = res(t, [pk('cover'), pk('hold')]);
+    expect(ev.find((e) => e.t === 'guard')).toMatchObject({ who: 'h1', by: 'h0', was: 'hold' });
+  });
+
+  it('W1457 the AI never answers a partner\'s guard with one of its own', () => {
+    for (let seed = 1; seed <= 40; seed++) {
+      const s = start(1, [UNARMED, UNARMED2], seed);
+      for (const moveId of ['cover', 'hold']) {
+        for (const i of [0, 1] as const) expect(C.coopIsGuard(C.coopAutoMove(s, i, { partner: { moveId } }).moveId)).toBe(false);
+      }
+    }
+  });
+
   it('a hunter at 0 is DOWN for 2 rounds: no moves, never a target, the partner is ALONE; not lifted in time = out', () => {
     const s = start(1, [UNARMED, UNARMED2], 7);
     const ev = downOne(s, 1);
@@ -866,11 +910,11 @@ describe('Co-op Gates — bosses, Hold, downed, Alone, the bag', () => {
 
   it('replay = live with bags, Hold, items and revives in the history, on every gate', () => {
     let items = 0, holds = 0, allyHeals = 0;
-    for (let g = 1; g <= 10; g++) {
+    for (const base of [900, 1900]) for (let g = 1; g <= 10; g++) {   // W1457: two seeds a gate (an ally heal is rare in any one fight)
       const hs: [any, any] = [bagged(ALICE, ['revive', 'potion', 'potion', 'food', 'atk_tonic']), bagged(BOB, ['full_revival', 'full_restore', 'guard_tonic', 'potion'])];
-      const s = start(g, hs, 900 + g);
+      const s = start(g, hs, base + g);
       playSmart(s, 60);
-      const r = replay(g, hs, 900 + g, s.history);
+      const r = replay(g, hs, base + g, s.history);
       expect(C.coopView(r)).toEqual(C.coopView(s));
       expect(C.coopResult(r)).toEqual(C.coopResult(s));
       items += s.stats.items; holds += s.stats.taunts;

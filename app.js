@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.3';   // 4.0.3 (W1453, owner 2026-12-04 "add the star prompt"): Apple's star sheet in the iOS app. 4.0.2 (W1448, owner 2026-12-04 "Yes build" 727 as 4.0.2): floor 103 eased, the Collection Log counts all 75 relics. 4.0.1 (W1432): floor 103, Eternal Form, the Ascent's music on by default. 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.3-w1456';   // 4.0.3
+  const APP_BUILD_TAG = '4.0.3-w1457';   // 4.0.3
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -24674,6 +24674,7 @@
       else if (a === 'cancel') _ctCancel();
       else if (a === 'rejoin') _ctRejoin();
       else if (a === 'mv') _ctPick(el.getAttribute('data-mv'));
+      else if (a === 'ult') _ctPick('ultimate');   // W1457 — the Surge bar, full: UNLEASH
       else if (a === 'tgt') _ctSetTarget(el.getAttribute('data-id'));
       else if (a === 'healon') _ctSetHealOn(el.getAttribute('data-id'));
       else if (a === 'lock') _ctLock();
@@ -25232,6 +25233,7 @@
         '<div class="ct-hplates">' + _ctHPlateHtml(hs[you], you, true) + _ctHPlateHtml(hs[1 - you], 1 - you, false) + '</div>' +
         '<div class="ct-link" id="ct-link" role="meter" aria-label="Link" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">' +
           '<span class="ct-ll">LINK</span><span class="ct-segs">' + segs + '</span><span class="ct-lv" id="ct-lv">0</span></div>' +
+        _ctSurgeHtml(hs[you]) +
       '</div>' +
       '<div class="ct-row2"><span class="ct-partner" id="ct-partner"></span><span class="ct-timer" id="ct-timer"></span></div>' +
       '<div class="pkb-text ct-text"><span id="ct-line"></span></div>' +
@@ -25308,6 +25310,44 @@
     el.classList.toggle('full', n >= 100);
     if (pop) { el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); }
   }
+  // W1457 — the Surge bar, as in the solo fight: always in its place, filling; full, it names your ultimate and UNLEASH picks it
+  function _ctSurgeHtml(h) {
+    let sg = ''; for (let i = 0; i < 5; i++) sg += '<span class="seg"><i></i></span>';
+    return '<button type="button" class="pkb2-surge ct-surge lock" id="ct-surge" aria-label="Surge 0%">' +
+      '<span class="sl">SURGE</span><span class="segs">' + sg + '</span><span class="sv">0%</span>' +
+      '<span class="bolts" aria-hidden="true"><svg viewBox="0 0 300 44" preserveAspectRatio="none">' +
+        '<path class="b1" d="M0 22 L26 13 L44 29 L68 9 L92 31 L116 15 L140 27 L164 7 L190 31 L214 13 L238 27 L262 11 L300 21"/>' +
+        '<path class="b2" d="M0 27 L22 33 L48 17 L74 35 L98 19 L124 37 L150 17 L178 33 L202 15 L228 35 L254 19 L300 29"/>' +
+        '<path class="b3" d="M0 16 L30 24 L52 8 L80 22 L104 6 L130 24 L156 10 L184 26 L208 8 L236 22 L260 6 L300 14"/></svg></span>' +
+      '<span class="ult"><span class="ulx"><span class="k">SURGE READY</span><span class="n">' + esc((h && h.ult) || '') + '</span></span>' +
+        '<span class="go"><svg width="11" height="13" viewBox="0 0 11 13" aria-hidden="true"><path d="M6.6 0.6 1.2 7.4h3.6L3.9 12.4l5.9-7.3H6.1Z" fill="currentColor"/></svg>UNLEASH</span></span>' +
+      '<span class="shine" aria-hidden="true"></span></button>';
+  }
+  function _ctSurgePaint() {
+    const el = document.getElementById('ct-surge'), v = _ct.view; if (!el || !v) return;
+    const h = _ctHunters(v)[_ctYou()] || {}, n = Math.max(0, Math.min(1, Number(h.surge) || 0));
+    const up = !h.out && !(h.down > 0) && h.alive !== false && !_ct.ended && !v.done;
+    const ready = up && (Array.isArray(v.moves) ? v.moves : []).some((m) => m && (m.id === 'ultimate' || m.kind === 'ultimate'));
+    const segs = el.querySelectorAll('.seg i');
+    segs.forEach((i, k) => { i.style.width = (Math.max(0, Math.min(1, n * 5 - k)) * 100).toFixed(1) + '%'; });
+    const sv = el.querySelector('.sv'); if (sv) sv.textContent = Math.round(n * 100) + '%';
+    const un = el.querySelector('.ult .n'); if (un && h.ult && un.textContent !== h.ult) un.textContent = h.ult;
+    const busy = _ct.locked || _ct.playing, sel = !!(_ct.pick && _ct.pick.moveId === 'ultimate');
+    el.classList.toggle('full', ready);
+    el.classList.toggle('sel', ready && sel);
+    el.classList.toggle('lock', !ready || (busy && !sel));
+    if (ready && !busy) el.setAttribute('data-ct', 'ult'); else el.removeAttribute('data-ct');
+    el.disabled = !ready || busy;
+    el.setAttribute('aria-label', ready ? 'Unleash ' + (h.ult || 'your ultimate') : 'Surge ' + Math.round(n * 100) + '%');
+    if (ready && !_ct.surgeFull) {   // it just filled: the bar jolts, as in the solo fight
+      segs.forEach((i) => { i.classList.remove('justfull'); void i.offsetWidth; i.classList.add('justfull'); });
+      try { _audCue('surge_full'); } catch (_) {}
+      try { _hapticTick('MEDIUM'); } catch (_) {}
+      el.classList.remove('zap'); void el.offsetWidth; el.classList.add('zap');
+      _ctAfter(800, () => { try { el.classList.remove('zap'); } catch (_) {} });
+    }
+    _ct.surgeFull = ready;
+  }
   function _ctTgtSeat(t) {
     if (t === 'both') return 'both';
     if (t === 0 || t === '0' || t === 'h0') return 0;
@@ -25379,12 +25419,15 @@
   }
   function _ctPartnerPaint() {
     const el = document.getElementById('ct-partner'); if (!el) return;
-    const p = _ct.partner || {};
-    const st = p.connected === false ? '<span class="away">Away · AI plays</span>'
+    const p = _ct.partner || {}, aH = (_ct.view && _ctHunters(_ct.view)[1 - _ctYou()]) || {};
+    const st = aH.out ? '<span class="away">Out</span>'   // W1457 — out or down: never "Choosing…"
+      : aH.down > 0 ? '<span class="dn">Down · ' + (aH.down | 0) + (aH.down === 1 ? ' round' : ' rounds') + ' to lift</span>'
+      : p.connected === false ? '<span class="away">Away · AI plays</span>'
       : p.locked ? '<span class="lk">Locked: ' + esc((_ctMoveName(p.moveId, p.name) || 'ready') + (p.target && String(p.target) === 'h' + _ctYou() ? ' on you' : '')) + '</span>'
+      : p.guard ? '<span class="lk">Picked ' + esc(_ctMoveName(p.guard)) + '</span>'   // a guard shows at once (one guard at a time)
       : '<span class="ch">Choosing…</span>';
     el.innerHTML = '<b>' + esc(_ctHName(1 - _ctYou())) + '</b>' + st;
-    el.classList.toggle('locked', !!p.locked && p.connected !== false);
+    el.classList.toggle('locked', !aH.out && !(aH.down > 0) && (!!p.locked || !!p.guard) && p.connected !== false);
   }
   function _ctRoundPaint(v) {
     const el = document.getElementById('ct-rd');
@@ -25437,6 +25480,7 @@
   function _ctRenderMoves() {
     const box = document.getElementById('ct-moves'), v = _ct.view;
     if (!box || !v) return;
+    _ctSurgePaint();
     if (_ct.ended || v.done) { box.innerHTML = ''; return; }
     // v.moves = what I may pick now (the engine's coopLegalMoves: its cd is the rest a move imposes); a move resting is
     // in my seat's cd map, shown greyed with its rounds left
@@ -25458,7 +25502,19 @@
     const kit = moves.filter((m) => !isCover(m) && !isLink(m) && !isUlt(m) && !isHold(m) && !isItem(m));
     kit.forEach((m) => { if (_ct.kitOrder.indexOf(m.id) === -1) _ct.kitOrder.push(m.id); });
     kit.sort((p, q) => _ct.kitOrder.indexOf(p.id) - _ct.kitOrder.indexOf(q.id));
-    const cover = moves.find(isCover), hold = moves.find(isHold), ult = moves.find(isUlt), link = _ct.link >= 100 ? moves.find(isLink) : null;
+    const isExe = (m) => !!(ARENA_MOVE_LIB[m.id] && ARENA_MOVE_LIB[m.id].exe);
+    const plain = kit.filter((m) => !isExe(m)), exes = kit.filter(isExe);
+    let cover = moves.find(isCover), hold = moves.find(isHold);
+    const link = _ct.link >= 100 ? moves.find(isLink) : null;
+    // W1457 — one guard at a time: while your ally holds, or has picked a guard this round, yours wait (greyed, with why)
+    const allyH = _ctHunters(v)[1 - _ctYou()] || {}, allyUp = allyH.alive !== false && !allyH.out && !(allyH.down > 0);
+    const pg = _ct.partner && (_ct.partner.guard || (_ct.partner.locked && (_ct.partner.moveId === 'cover' || _ct.partner.moveId === 'hold') ? _ct.partner.moveId : null));
+    const guarded = allyUp ? (allyH.hold > 0 ? 'hold' : pg || null) : null;
+    if (guarded) {
+      const why = ally + (guarded === 'hold' ? ' holds' : ' covers you');
+      cover = Object.assign({}, cover || { id: 'cover', kind: 'cover' }, { off: true, why: why });
+      hold = Object.assign({}, hold || { id: 'hold', kind: 'hold' }, { off: true, why: why });
+    }
     const items = moves.filter(isItem), bag = Array.isArray(meH.bag) ? meH.bag : [];
     const picked = _ct.pick && /^item:/.test(_ct.pick.moveId) ? _ct.pick.moveId.slice(5) : null;
     const allyId = 'h' + (1 - _ctYou()), healsAlly = (m) => !!m && Array.isArray(m.targets) && m.targets.map(String).indexOf(allyId) !== -1;
@@ -25468,7 +25524,7 @@
       const name = special === 'cover' ? 'Cover' : special === 'hold' ? 'Hold' : special === 'link' ? 'Link Strike'
         : special === 'bag' ? (picked ? (CT_ITEMS[picked] || [0, 0, 'Bag'])[2] : 'Bag')
         : it ? it[0] : (mv.name || (lib && lib.name) || String(mv.id));
-      const desc = special === 'cover' ? 'For ' + ally : special === 'hold' ? 'Draw the boss' : special === 'link' ? 'You both pick it. One strike.'
+      const desc = mv.why ? mv.why : special === 'cover' ? 'For ' + ally : special === 'hold' ? 'Draw the boss' : special === 'link' ? 'You both pick it. One strike.'
         : special === 'ult' ? 'Your Surge is full.' : special === 'bag' ? (picked ? (_ct.pick.target ? 'For ' + ally : 'From the bag') : bag.length + (bag.length === 1 ? ' supply' : ' supplies'))
         : it ? (mv.count > 1 ? '×' + mv.count + ' · ' : '') + it[1] : (mv.desc || (lib && lib.desc) || '');
       let ty = special === 'cover' || special === 'hold' || special === 'bag' ? 'defense' : (special === 'link' || special === 'ult') ? 'attack'
@@ -25477,7 +25533,7 @@
       const A = _AR_MOVE_ACCENT[ty] || _AR_MOVE_ACCENT.attack;
       const cd = left(mv.id), onCd = cd > 0, sel = special === 'bag' ? !!picked : !!(_ct.pick && _ct.pick.moveId === mv.id);
       const gl = special === 'cover' ? 'shield' : special === 'hold' ? 'eye' : special === 'link' ? 'burst' : special === 'ult' || special === 'item' ? 'magic' : special === 'bag' ? 'pouch' : (lib && lib.gl) || (ty === 'defense' ? 'shield' : 'sword');
-      const read = onCd || busy ? null : _ctReadTag(mv, lib);
+      const read = onCd || busy || mv.off ? null : _ctReadTag(mv, lib);   // W1457 — a greyed guard answers nothing
       const icon = onCd ? '<span class="cdn">' + cd + '</span>' : _arGlyph(gl, special === 'link' ? '#ffd574' : A.acc, 16);
       const tag = onCd ? '<span class="tag cd">' + cd + (cd === 1 ? ' TURN' : ' TURNS') + '</span>' : read ? '<span class="tag brace">' + read + '</span>' : '';
       const kind = ty === 'attack' ? 'atk' : ty === 'debuff' ? 'deb' : 'def';
@@ -25487,6 +25543,21 @@
       return '<button type="button" class="ar-bmove ' + kind + (special ? (wide ? ' ct-wide' : '') + ' ct-m' + special : '') + (sel ? ' sel' : '') + (onCd ? ' cd' : '') + (mv.off ? ' ct-off' : '') + (read ? ' best brace' : '') + '"' +
         ' style="--acc:' + A.acc + ';--rgb:' + A.rgb + '"' + (off ? ' disabled' : act) + '>' +
         '<span class="top"><span class="ic">' + icon + '</span><span class="tx"><span class="nm">' + esc(name) + '</span>' + (tag || '<span class="desc">' + esc(desc) + '</span>') + '</span></span></button>';   // the read (or the rest) sits under the name
+    };
+    const exeCard = (mv) => {
+      const lib = ARENA_MOVE_LIB[mv.id] || {}, x = lib.exe, cd = left(mv.id), onCd = cd > 0;
+      const tid = _ctTargetFor(mv), fo = (tid != null ? live.find((f) => String(f.id) === String(tid)) : null) || live[0];
+      const lit = !onCd && !!fo && (Number(fo.max) || 0) > 0 && (Number(fo.hp) || 0) / Number(fo.max) <= x.thr;
+      const sel = !!(_ct.pick && _ct.pick.moveId === mv.id), read = onCd || busy ? null : _ctReadTag(mv, lib);
+      const A = _AR_MOVE_ACCENT.attack;
+      let emb = ''; [8, 22, 40, 57, 73, 88].forEach((l, i) => { emb += '<i style="left:' + l + '%;--d:' + (2 + (i % 3) * 0.5) + 's;--dl:' + (i * 0.37).toFixed(2) + 's"></i>'; });
+      return '<button type="button" class="ar-bmove atk exe' + (lit ? ' exe-ready' : '') + (onCd ? ' cd' : '') + (sel ? ' sel' : '') + (read ? ' best read' : '') + '"' +
+        ' style="--acc:' + A.acc + ';--rgb:' + A.rgb + '"' + (onCd ? ' disabled' : ' data-ct="mv" data-mv="' + esc(mv.id) + '"') + '>' +
+        '<span class="embers" aria-hidden="true">' + emb + '</span>' +
+        '<span class="ic">' + (onCd ? '<span class="cdn">' + cd + '</span>' : _arGlyph(lib.gl || 'sword', lit ? '#ffd574' : '#fda4af', 15)) + '</span>' +
+        '<span class="tx"><span class="nm">' + esc(mv.name || lib.name || mv.id) + '</span>' + (read ? '<span class="tag brace">' + read + '</span>' : '<span class="desc">' + esc(lib.desc || '') + '</span>') + '</span>' +
+        '<span class="stat"><span class="lab">PWR</span><span class="val">' + Math.round((lib.power || 0) * 100) + ' ×' + x.mult + '</span>' +
+          '<span class="c">' + (onCd ? cd + (cd === 1 ? ' TURN' : ' TURNS') : lit ? 'IGNITED' : '≤' + Math.round(x.thr * 100) + '%') + '</span></span></button>';
     };
     let tg = '';
     if ((_ct.bagOpen && bag.length && items.some(healsAlly)) || (pickMv && isItem(pickMv) && healsAlly(pickMv))) {   // a heal: on you or your ally
@@ -25508,7 +25579,7 @@
       }).join('') + '<button type="button" class="ar-bmove def ct-wide ct-mback" data-ct="bag"><span class="top"><span class="tx"><span class="nm">‹ Moves</span></span></span></button>';
     } else {
       const trio = (cover ? card(cover, 'cover') : '') + (hold ? card(hold, 'hold') : '') + (bag.length ? card({ id: 'bag' }, 'bag') : '');
-      grid = kit.map((m) => card(m)).join('') + (ult ? card(ult, 'ult') : '') + (trio ? '<div class="ct-trio">' + trio + '</div>' : '') + (link ? card(link, 'link') : '');
+      grid = plain.map((m) => card(m)).join('') + exes.map(exeCard).join('') + (trio ? '<div class="ct-trio">' + trio + '</div>' : '') + (link ? card(link, 'link') : '');
     }
     box.innerHTML = tg + '<div class="ar-bmoves ct-grid' + (busy ? ' lock' : '') + (_ct.bagOpen && bag.length ? ' ct-bagopen' : '') + '">' + grid + '</div>' +
       '<button type="button" class="ct-lock' + (_ct.locked ? ' done' : '') + '" data-ct="lock"' + (lockOff ? ' disabled' : '') + '>' + (_ct.locked ? 'LOCKED' : 'LOCK') + '</button>';
@@ -25560,7 +25631,7 @@
     _ctClear();
     _arView = 'ct-battle';
     _arBodyMode(true);
-    Object.assign(_ct, { view: v, foeKey: '', hp: {}, playing: false, ended: false, resultShown: false, endMsg: null, pendingView: null, pick: null, locked: false, kitOrder: [], bagOpen: false, healOn: null });
+    Object.assign(_ct, { view: v, foeKey: '', hp: {}, playing: false, ended: false, resultShown: false, endMsg: null, pendingView: null, pick: null, locked: false, kitOrder: [], bagOpen: false, healOn: null, surgeFull: true });
     _ct.lastRound = Math.max(0, (v.round | 0) - 1);
     if (v.code) _ct.code = String(v.code);
     _ctChargeEntry(v);
@@ -25601,7 +25672,8 @@
       const canLift = (Array.isArray(v.moves) ? v.moves : []).some((m) => m && m.kind === 'item' && m.partner);
       _ctSay(meR.out ? 'You are out.' : meR.down > 0 ? 'You are down. ' + palN + ' can lift you.'
         : palR.down > 0 && !palR.out ? palN + ' is down.' + (canLift ? ' Lift them from your bag.' : ' You are alone.')
-        : palR.out ? 'You are alone.' : _ct.link >= 100 ? 'The Link is full. Strike together.' : 'What will you do?');
+        : palR.out ? 'You are alone.' : _ct.link >= 100 ? 'The Link is full. Strike together.'
+        : _ct.surgeFull ? 'Your Surge is full. Unleash ' + (meR.ult || 'it') + '.' : 'What will you do?');
       if (_ct.onReady) { try { _ct.onReady(v.round | 0); } catch (_) {} }
     }
   }
@@ -25612,7 +25684,9 @@
     if (m.type === 'state') { const v = m.view || Object.assign({}, m); delete v.type; _ctOnState(v); }
     else if (m.type === 'partner') {
       if (_ct.playing || (m.round != null && _ct.view && (m.round | 0) !== (_ct.view.round | 0))) { _ct.partnerPending = m; return; }
+      const g0 = _ct.partner && _ct.partner.guard;
       _ct.partner = m; _ctPartnerPaint();
+      if ((m.guard || null) !== (g0 || null)) _ctRenderMoves();   // W1457 — their guard greys yours, and frees it again
       if (m.locked) { try { _audCue('ui_tap'); } catch (_) {} }
     }
     else if (m.type === 'round') _ctOnRound(m);
@@ -25656,6 +25730,14 @@
   function _ctOnError(m) {
     try { _audCue('ui_denied'); } catch (_) {}
     if (_arView === 'ct-lobby') { _ctRenderPick(_ctErrText(m)); return; }
+    if (m && m.code === 'PARTNER_GUARDS' && !_ct.playing) {   // W1457 — your ally got there first
+      _ct.pick = null; _ct.locked = false;
+      _ct.partner = Object.assign({}, _ct.partner || {}, { guard: _ct.partner && _ct.partner.guard || 'cover' });
+      _ctRenderMoves(); _ctPartnerPaint();
+      _ctSay(_ctHName(1 - _ctYou()) + ' is already guarding you.');
+      CoopNet.send({ type: 'resync' });
+      return;
+    }
     if (_ct.locked && !_ct.playing) { _ct.locked = false; _ct.pick = null; _ctRenderMoves(); }
     CoopNet.send({ type: 'resync' });
   }
@@ -25773,6 +25855,10 @@
       case 'hold':
         _ctSay(wn(who) + (me(who) ? ' hold' : ' holds') + ' for the Link Strike.');
         return 700;
+      case 'guard':   // W1457 — both picked a guard: the healthier one's stands, the other swings instead
+        if (e.phase !== 'clash') return 0;
+        _ctSay(wn(e.by) + (me(e.by) ? ' already guard ' : ' already guards ') + lc(who) + '. ' + wn(who) + (me(who) ? ' attack' : ' attacks') + ' instead.');
+        return 900;
       case 'taunt':   // Hold: the boss turns on this hunter
         _ctFlash(_ctRefEl(who), 'ct-cov');
         _ctToast('HOLD', 'cau');
@@ -26197,6 +26283,7 @@
       open: function () { _ctOpen(); },
       render: function (view) { _ctOpen(true); _ctTeardown(); _ct.mock = true; CoopNet.useMock(function () {}); CoopNet.onMessage(_ctOnMessage); _ctRenderBattle(view); },
       play: function (events) { if (_arView === 'ct-battle') _ctPlay(events, function () {}); },
+      message: function (m) { _ctOnMessage(m); },   // W1457 — a room message as if it arrived (an error, a partner's pick)
       mockRoom: _ctMockRoom,
       invite: function (inv) { _ctShowInvite(inv || { code: 'MOCKINV', from: { alias: 'julius' }, floor: 1 }, true); },
       picker: function (floor) { _ctOpen(true); _ctTeardown(); if (floor) _ct.sel = floor | 0; _ctRenderPick(); },

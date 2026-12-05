@@ -39319,6 +39319,18 @@ html.v4 #hunt-row.hunt-row--idle .hunt-row-idle-text b{font-weight:700;color:#f5
 .ct-lock:disabled { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); color: #6b6b86; box-shadow: none; cursor: default; transform: none; }
 .ct-lock.done:disabled { color: #5eead4; border-color: rgba(94,234,212,0.35); }
 .ct-fx { position: absolute; inset: 0; z-index: 20; pointer-events: none; overflow: hidden; }
+/* W1457 — the Surge bar in its solo place (under the Link); full, UNLEASH picks the ultimate and shows it picked */
+.ct-bt .pkb2-surge.ct-surge { height: 38px; margin-top: 6px; }
+.ct-bt .pkb2-surge.ct-surge:disabled { cursor: default; }
+.ct-bt .pkb2-surge.ct-surge.full.sel { border-color: #ffd574; box-shadow: 0 0 0 1px rgba(245,184,66,0.55), 0 0 18px rgba(245,184,66,0.3); }
+.ct-bt .pkb2-surge.ct-surge.full.sel .ult .go { color: #1a1405; background: linear-gradient(180deg, #ffe39a, #f5b842); }
+.ct-bt .pkb2-surge.ct-surge.full.sel.lock { opacity: 1; }
+/* the finisher strip (the solo fight's), full width under the kit */
+.pkb.pkb2.ct-bt .ar-bmove.exe { height: 50px; justify-content: flex-start; padding: 0 10px 0 15px; }
+.pkb.pkb2.ct-bt .ar-bmove.exe.sel { border-color: #ffd574; }
+.pkb.pkb2.ct-bt .ar-bmove.exe .tx .tag { margin-top: 2px; }
+.ct-partner { flex: 1 1 auto; }   /* its name's 45% is of the row, not of a short status ("Out") */
+.ct-partner .dn { color: #ff9a9a; }
 /* Co-op Gates: Cover / Hold / Bag share one row; the bag's supplies; a hunter down or out; the last one standing */
 .ct-trio { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
 .pkb.pkb2.ct-bt .ct-trio .ar-bmove { height: 46px; padding: 0 6px 0 10px; }
@@ -39357,6 +39369,9 @@ html.v4 #hunt-row.hunt-row--idle .hunt-row-idle-text b{font-weight:700;color:#f5
   .ct-tgtb { height: 28px; }
   .ct-bt .pkb-text.ct-text { height: 28px; }
   .ct-row2 { height: 26px; }
+  .ct-bt .pkb2-surge.ct-surge { height: 32px; margin-top: 5px; }
+  .ct-link { height: 26px; margin-top: 7px; }
+  .pkb.pkb2.ct-bt .ar-bmove.exe { height: 42px; }
   .ct-bt .pkb-stage { min-height: 176px; }
   .ct-fplates { top: calc(env(safe-area-inset-top,0px) + 52px); }
   .ct-bt .pkb2-intent.ct-intent { top: calc(env(safe-area-inset-top,0px) + 107px); }

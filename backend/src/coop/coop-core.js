@@ -379,6 +379,11 @@ function _holder(sess) {
   for (const h of sess.hunters) if (h.alive && h.holdUntil >= sess.round) return h.i;
   return null;
 }
+// W1457 — one guard at a time (owner 2026-12-04: "if your friend covers or holds for you...you can also cover / hold for
+// him as well so it's two people just covering / holding for each other"). While your partner's Hold is up, you are the
+// one being guarded: no Cover, no Hold. Two guards picked in the same round: the healthier hunter's stands (coopResolveRound).
+function _partnerHolds(sess, i) { const p = sess.hunters[1 - i]; return !!(p && p.alive && p.holdUntil >= sess.round); }
+export function coopIsGuard(id) { return id === 'cover' || id === 'hold'; }
 function _koFoe(sess, f, ev) {
   if (!f.alive || f.hp > 0) return;
   f.hp = 0; f.alive = false; ev.push({ t: 'ko', target: f.id });
@@ -505,8 +510,9 @@ export function coopLegalMoves(sess, i) {
     out.push(_legalEntry(mv, fam, (mv.power || 0) > 0 ? foes : null));
   });
   if (!out.length) out.push(_legalEntry(_arStruggleMove(), 'struggle', foes));
-  if (p.alive && !(h.cd.cover > 0)) out.push({ id: 'cover', name: 'Cover', kind: 'cover', cd: R_.coverCd });
-  if (p.alive && !(h.cd.hold > 0)) out.push({ id: 'hold', name: 'Hold', kind: 'hold', cd: R_.holdCd });
+  const guarded = _partnerHolds(sess, i);   // W1457
+  if (p.alive && !guarded && !(h.cd.cover > 0)) out.push({ id: 'cover', name: 'Cover', kind: 'cover', cd: R_.coverCd });
+  if (p.alive && !guarded && !(h.cd.hold > 0)) out.push({ id: 'hold', name: 'Hold', kind: 'hold', cd: R_.holdCd });
   const seen = {};
   h.bag.forEach((id) => { seen[id] = (seen[id] || 0) + 1; });
   Object.keys(seen).forEach((id) => {
@@ -528,8 +534,8 @@ function _checkPick(sess, i, pk) {
   const h = sess.hunters[i], id = pk.moveId;
   let move = null, fam;
   if (id === 'link') { if (!_linkReady(sess)) return bad('BAD_MOVE'); fam = 'link'; }
-  else if (id === 'cover') { if (!sess.hunters[1 - i].alive || h.cd.cover > 0) return bad('BAD_MOVE'); fam = 'cover'; }
-  else if (id === 'hold') { if (!sess.hunters[1 - i].alive || h.cd.hold > 0) return bad('BAD_MOVE'); fam = 'hold'; }
+  else if (id === 'cover') { if (!sess.hunters[1 - i].alive || h.cd.cover > 0 || _partnerHolds(sess, i)) return bad('BAD_MOVE'); fam = 'cover'; }
+  else if (id === 'hold') { if (!sess.hunters[1 - i].alive || h.cd.hold > 0 || _partnerHolds(sess, i)) return bad('BAD_MOVE'); fam = 'hold'; }
   else if (id.indexOf('item:') === 0) {
     const iid = id.slice(5), it = Object.prototype.hasOwnProperty.call(COOP_ITEMS, iid) ? COOP_ITEMS[iid] : null;
     if (!it || h.bag.indexOf(iid) === -1) return bad('BAD_MOVE');
@@ -576,8 +582,23 @@ export function coopResolveRound(sess, picks) {
     if (!v.ok) return { ok: false, code: v.code };
     norm[i] = v.pick;
   }
+  // W1457 — two guards in one round (a race, or the AI at the deadline): the healthier hunter's guard stands; the other
+  // swings their first ready attack instead. The swap is written to the history, so a replay never meets the clash.
+  const pre = [];
+  const H = sess.hunters, up = (i) => norm[i] && H[i].alive && !(H[i].S.stun > 0);
+  if (up(0) && up(1) && coopIsGuard(norm[0].moveId) && coopIsGuard(norm[1].moveId)) {
+    const fr = (i) => H[i].hp / Math.max(1, H[i].max);
+    const drop = fr(0) >= fr(1) ? 1 : 0;
+    const alt = coopLegalMoves(sess, drop).filter((m) => !coopIsGuard(m.id) && m.kind !== 'item' && m.kind !== 'link' && m.kind !== 'ultimate');
+    const pickId = (alt.find((m) => m.kind === 'attack' || m.kind === 'struggle') || alt[0] || { id: 'struggle' }).id;
+    const v = _checkPick(sess, drop, { moveId: pickId });
+    if (v.ok) {
+      pre.push({ t: 'guard', phase: 'clash', who: H[drop].id, by: H[1 - drop].id, was: norm[drop].moveId, moveId: pickId });
+      norm[drop] = v.pick;
+    }
+  }
   sess.history.push(norm.map((p) => (p ? (p.target ? { moveId: p.moveId, target: p.target } : { moveId: p.moveId }) : null)));
-  return { ok: true, events: _resolve(sess, norm) };
+  return { ok: true, events: pre.concat(_resolve(sess, norm)) };
 }
 
 function _resolve(sess, P) {
@@ -986,7 +1007,8 @@ export function coopAutoMove(sess, i, opts) {
 function _smart(sess, i, opts, depth) {
   const H = sess.hunters, h = H[i], j = 1 - i, p = H[j];
   const safe = !!(opts && opts.safeItems);
-  const legal = coopLegalMoves(sess, i).filter((m) => m.kind !== 'item' || !safe || AI_SAFE_ITEMS.has(m.item));
+  const pGuard = !!(opts && opts.partner && coopIsGuard(opts.partner.moveId));   // W1457 — the partner guards: no guard back
+  const legal = coopLegalMoves(sess, i).filter((m) => (m.kind !== 'item' || !safe || AI_SAFE_ITEMS.has(m.item)) && !(pGuard && coopIsGuard(m.id)));
   if (!legal.length) return { moveId: 'struggle' };
   const item = (...ids) => { for (const id of ids) { const m = legal.find((x) => x.item === id); if (m) return { moveId: m.id }; } return null; };
   const plain = (m) => m.kind !== 'link' && m.kind !== 'cover' && m.kind !== 'hold' && m.kind !== 'item';

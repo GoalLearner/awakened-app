@@ -363,6 +363,19 @@ describe('the round', () => {
     expect((await lock(host, code, 1)).ok).toBe(true);   // the same lock again
     expect(stored(code).round).toBe(1);   // the guest has not locked: the round waits
   });
+  it('W1457 one guard at a time: a guard pick shows at once; the second guard is refused (PARTNER_GUARDS); a switch frees it', async () => {
+    const code = await started();
+    expect((await pick(host, code, 1, 'cover')).ok).toBe(true);
+    const p = (await state(guest, code)).view.partner;
+    expect(p).toMatchObject({ picked: true, locked: false, guard: 'cover' });
+    expect(p.moveId).toBeUndefined();
+    expect(await pick(guest, code, 1, 'hold')).toMatchObject({ ok: false, code: 'PARTNER_GUARDS', round: 1 });
+    expect(await pick(guest, code, 1, 'cover')).toMatchObject({ ok: false, code: 'PARTNER_GUARDS' });
+    const v = (await state(host, code)).view;
+    await pick(host, code, 1, firstAttack(v).id);   // the host changes their mind
+    expect((await state(guest, code)).view.partner.guard).toBeUndefined();
+    expect((await pick(guest, code, 1, 'hold')).ok).toBe(true);
+  });
   it('both lock -> the round resolves; the next view is round 2 with fresh picks and a fresh deadline', async () => {
     const code = await started();
     const v = (await state(host, code)).view;

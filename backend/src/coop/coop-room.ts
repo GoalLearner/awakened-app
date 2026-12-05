@@ -22,12 +22,13 @@
 //
 // Co-op transparency (the client protocol, which supersedes spec §1's wording): the partner sees THAT you picked the
 // moment you pick (`partner {picked:true}`), and WHAT (moveId + name) the moment you lock. A pick may change until it is
-// locked; a lock is final. The AI standing in for a seat is given the partner's visible (locked) pick.
+// locked; a lock is final. The AI standing in for a seat is given the partner's visible (locked) pick. One exception
+// (W1457): a Cover or Hold shows at once (`partner {guard}`), since it takes the partner's own guard off the table.
 // ─────────────────────────────────────────────────────────────────────────
 import type { Env } from '../env';
 import {
   COOP_FLOORS, coopReplay, coopLegalMoves, coopAutoMove, coopResolveRound, coopView, coopResult,
-  coopSanitize,
+  coopSanitize, coopIsGuard,
 } from './coop-core.js';
 import type { CoopSession, CoopPick, CoopEvent, CoopHunterIndex, CoopHunterInput } from './coop-core.js';
 import { persistWin, setInviteStatus, coopTowerNoReward, type CoopTowerReward } from './coop-tower-db';
@@ -273,6 +274,9 @@ export class CoopRoom {
     const moveId = typeof body.moveId === 'string' ? body.moveId.slice(0, 40) : '';
     const legal = coopLegalMoves(sess, s as CoopHunterIndex).find((x) => x.id === moveId);
     if (!legal) return { ok: false, code: 'ILLEGAL_MOVE', round: m.round };
+    // W1457 — one guard at a time: your partner has picked Cover or Hold this round (locked or not), so you are guarded
+    const o = (1 - s) as Seat, theirs = m.picks[o];
+    if (coopIsGuard(moveId) && theirs && coopIsGuard(theirs.moveId) && sess.hunters[o].alive) return { ok: false, code: 'PARTNER_GUARDS', round: m.round };
     let target: string | undefined;
     if (body.target != null && body.target !== '') {
       const t = String(body.target);
@@ -377,7 +381,8 @@ export class CoopRoom {
     const auto: [boolean, boolean] = [false, false];
     for (const i of [0, 1] as Seat[]) if (up[i] && m.picks[i]) picks[i] = m.picks[i];
     const fill = (i: Seat) => {
-      const o = (1 - i) as Seat, vis = m.locked[o] ? m.picks[o] : null;   // the partner's VISIBLE pick: a locked one
+      const po = m.picks[(1 - i) as Seat];   // the partner's VISIBLE pick: a locked one, or a guard (W1457)
+      const vis = po && (m.locked[(1 - i) as Seat] || coopIsGuard(po.moveId)) ? po : null;
       // the AI spends only the cheap supplies (Food, Healing Potion, Revive) for a hunter who is away or out of time
       picks[i] = coopAutoMove(sess, i as CoopHunterIndex, { partner: vis ? { moveId: vis.moveId } : null, safeItems: true });
       auto[i] = true;
@@ -609,10 +614,11 @@ export class CoopRoom {
     this.sendTo(o, { type: 'partner', round: m.round, ...this.partnerInfo(m, s, sess) });
   }
   /** Seat `s` as its partner sees it: picked / locked / here; the move (moveId, name, target) only once it is LOCKED. */
-  partnerInfo(m: CoopRoomState, s: Seat, sess: CoopSession | null): { picked: boolean; locked: boolean; moveId?: string; name?: string; target?: string; connected: boolean; auto: boolean } {
+  partnerInfo(m: CoopRoomState, s: Seat, sess: CoopSession | null): { picked: boolean; locked: boolean; moveId?: string; name?: string; target?: string; connected: boolean; auto: boolean; guard?: string } {
     const p = m.picks[s];
-    const out: { picked: boolean; locked: boolean; moveId?: string; name?: string; target?: string; connected: boolean; auto: boolean } =
+    const out: { picked: boolean; locked: boolean; moveId?: string; name?: string; target?: string; connected: boolean; auto: boolean; guard?: string } =
       { picked: !!p, locked: !!m.locked[s], connected: !this.isAway(m, s), auto: !!m.auto[s] };
+    if (p && coopIsGuard(p.moveId)) out.guard = p.moveId;   // W1457 — a guard shows before the lock: the partner's own Cover / Hold waits
     if (p && m.locked[s]) {
       out.moveId = p.moveId;
       if (p.target) out.target = String(p.target);

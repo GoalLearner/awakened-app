@@ -204,6 +204,8 @@ export function coopSanitize(raw: unknown): CoopHunterInput & { name: string; we
 export function coopStart(floor: number, hunters: [CoopHunterInput, CoopHunterInput], seed: number, opts?: CoopStartOpts): CoopSession;
 export function coopIntent(sess: CoopSession): CoopIntent[];
 export function coopLegalMoves(sess: CoopSession, i: CoopHunterIndex): CoopLegalMove[];
+/** W1457 — Cover or Hold (one guard at a time between the two hunters). */
+export function coopIsGuard(id: string): boolean;
 /** A downed or out hunter's pick is ignored (may be null). Codes: DONE, BAD_PICKS, BAD_MOVE_<i>, BAD_TARGET_<i>, NO_SESSION. */
 export function coopResolveRound(sess: CoopSession, picks: [CoopPick | null, CoopPick | null]):
   { ok: true; events: CoopEvent[] } | { ok: false; code: string };

@@ -995,3 +995,101 @@ test.describe('W1456 — the invite: who is on, the waiting screen, the friend p
     await expect(page.locator('.habit-toast').last()).toContainText('The invite ran out of time.');
   });
 });
+// W1457 — a fight with the solo kit: four moves and Reckoning (the finisher), Dawnbreaker on the Surge bar
+function kitView(o: any = {}) {
+  const cd = o.cd || {}, L: any = { cleave: 'attack', oathstrike: 'attack', immolate: 'attack', bulwark: 'guard', reckoning: 'attack' };
+  const moves: any[] = Object.keys(L).filter((id) => !(cd[id] > 0)).map((id) => ({ id, kind: L[id], cd: 0, targets: L[id] === 'attack' ? ['f0'] : undefined }));
+  if (!o.noGuards) moves.push({ id: 'cover', name: 'Cover', kind: 'cover', cd: 2 }, { id: 'hold', name: 'Hold', kind: 'hold', cd: 3 });
+  if ((o.surge || 0) >= 1) moves.push({ id: 'ultimate', name: 'Dawnbreaker', kind: 'ultimate', cd: 0, targets: ['f0'] });
+  return { code: 'QA', floor: 1, phase: 'active', round: o.round || 3, you: 0, link: 35, linkMax: 100, deadlineMs: 0,
+    hunters: [{ id: 'h0', name: 'maximiliana', hp: 150, max: 240, alive: true, cd, status: ST, doom: null, connected: true, bag: ['potion'], down: 0, hold: 0, surge: o.surge || 0, ult: 'Dawnbreaker', ultId: 'dawnbreaker' },
+      Object.assign({ id: 'h1', name: 'bartholomew', hp: 200, max: 260, alive: true, cd: {}, status: ST, doom: null, connected: true, bag: [], down: 0, hold: 0, surge: 0.3, ult: 'Feast' }, o.ally || {})],
+    foes: [{ id: 'f0', kind: 'main', name: 'The Gatewarden', art: 'assets/arena/boss_g1b.webp', hp: o.bossHp || 1400, max: 2000, alive: true, status: ST, form: 1, forms: 2 }],
+    intent: [{ foe: 0, foeId: 'f0', moveId: 'oathstrike', badge: 'STRIKE', name: 'Cut', target: 1 }], moves,
+    partner: Object.assign({ round: o.round || 3, picked: false, locked: false, connected: true }, o.partner || {}) };
+}
+test.describe('W1457 — Dawnbreaker and Reckoning in their places; one guard at a time', () => {
+  test.use({ viewport: { width: 393, height: 852 } });
+  const render = (page: Page, o: any) => page.evaluate((v) => (window as any).__coopTower.render(v), kitView(o));
+
+  test('the Surge bar is always there; full, it names Dawnbreaker and UNLEASH picks it', async ({ page }) => {
+    await boot(page);
+    await render(page, { surge: 0.6 });
+    const sg = page.locator('.ct-band #ct-surge');
+    await expect(sg).toBeVisible();
+    await expect(sg.locator('.sv')).toHaveText('60%');
+    await expect(sg).not.toHaveClass(/full/);
+    await expect(sg).toBeDisabled();
+    expect(await sg.locator('.seg i').nth(2).evaluate((el) => (el as HTMLElement).style.width)).toBe('100%');
+    expect(parseFloat(await sg.locator('.seg i').nth(3).evaluate((el) => (el as HTMLElement).style.width))).toBe(0);
+    await expect(page.locator('#ct-moves [data-mv="ultimate"]')).toHaveCount(0);   // never a card in the grid
+    await render(page, { surge: 1 });
+    await expect(sg).toHaveClass(/full/);
+    await expect(sg.locator('.ult .n')).toHaveText('Dawnbreaker');
+    await expect(page.locator('#ct-line')).toHaveText('Your Surge is full. Unleash Dawnbreaker.');
+    await expect(page.locator('#ct-moves .ct-lock')).toBeDisabled();
+    await sg.click();
+    expect((await ct(page)).pick).toEqual({ moveId: 'ultimate', target: undefined });
+    await expect(sg).toHaveClass(/sel/);
+    await expect(page.locator('#ct-moves .ct-lock')).toBeEnabled();
+    await page.locator('#ct-moves [data-mv="cleave"]').click();   // another pick takes it back
+    await expect(sg).not.toHaveClass(/sel/);
+    expect(await offSide(page)).toEqual([]);
+  });
+
+  test('Reckoning is the full-width finisher strip under the 2x2 kit; it ignites at 30% and below', async ({ page }) => {
+    await boot(page);
+    await render(page, { surge: 0.2 });
+    const cards = page.locator('#ct-moves .ct-grid > .ar-bmove');
+    await expect(cards).toHaveCount(5);
+    const exe = page.locator('#ct-moves .ar-bmove.exe');
+    await expect(exe).toHaveAttribute('data-mv', 'reckoning');
+    await expect(cards.nth(4)).toHaveClass(/exe/);   // last, after the four
+    await expect(exe.locator('.stat .val')).toHaveText('105 ×2');
+    await expect(exe.locator('.stat .c')).toHaveText('≤30%');
+    await expect(exe).not.toHaveClass(/exe-ready/);
+    const w = await page.evaluate(() => { const g = document.querySelector('#ct-moves .ct-grid')!.getBoundingClientRect(), e = document.querySelector('#ct-moves .ar-bmove.exe')!.getBoundingClientRect(), k = document.querySelector('#ct-moves .ct-grid > .ar-bmove')!.getBoundingClientRect(); return [Math.round(e.width - g.width), k.width < g.width * 0.6]; });
+    expect(w).toEqual([0, true]);
+    await render(page, { surge: 0.2, bossHp: 600 });   // 30%
+    await expect(exe).toHaveClass(/exe-ready/);
+    await expect(exe.locator('.stat .c')).toHaveText('IGNITED');
+    await exe.click();
+    expect((await ct(page)).pick.moveId).toBe('reckoning');
+    await expect(exe).toHaveClass(/sel/);
+    await render(page, { surge: 0.2, bossHp: 600, cd: { reckoning: 2 } });   // resting: greyed, its turns left
+    await expect(exe).toHaveClass(/cd/);
+    await expect(exe.locator('.stat .c')).toHaveText('2 TURNS');
+    await expect(exe).toBeDisabled();
+  });
+
+  test('one guard at a time: your ally holds or picked a guard -> yours are greyed and say why; the server refusing a second one', async ({ page }) => {
+    await boot(page);
+    await render(page, { ally: { hold: 2 } });
+    await expect(page.locator('#ct-moves .ct-mcover')).toBeDisabled();
+    await expect(page.locator('#ct-moves .ct-mcover .desc')).toHaveText('bartholomew holds');
+    await expect(page.locator('#ct-moves .ct-mhold')).toBeDisabled();
+    await render(page, { partner: { picked: true, guard: 'cover' } });
+    await expect(page.locator('#ct-partner')).toContainText('Picked Cover');
+    await expect(page.locator('#ct-moves .ct-mcover .desc')).toHaveText('bartholomew covers you');
+    await expect(page.locator('#ct-moves .ct-mhold')).toBeDisabled();
+    await render(page, {});   // free again
+    await expect(page.locator('#ct-moves .ct-mcover')).toBeEnabled();
+    await expect(page.locator('#ct-moves .ct-mcover .tag')).toHaveText('COVER');   // the call is on your ally: Cover is the answer again
+    await expect(page.locator('#ct-partner')).toContainText('Choosing');
+    await page.locator('#ct-moves [data-mv="hold"]').click();
+    await page.evaluate(() => (window as any).__coopTower.message({ type: 'error', code: 'PARTNER_GUARDS', round: 3 }));
+    await expect(page.locator('#ct-line')).toHaveText('bartholomew is already guarding you.');
+    expect((await ct(page)).pick).toBeNull();
+    await expect(page.locator('#ct-moves .ct-mhold')).toBeDisabled();
+  });
+
+  test('an ally out or down reads Out / Down, never Choosing', async ({ page }) => {
+    await boot(page);
+    await render(page, { noGuards: true, ally: { hp: 0, alive: false, out: true } });
+    await expect(page.locator('#ct-partner')).toHaveText('bartholomewOut');
+    await render(page, { noGuards: true, ally: { hp: 0, alive: false, down: 2 } });
+    await expect(page.locator('#ct-partner')).toHaveText('bartholomewDown · 2 rounds to lift');
+    await expect(page.locator('#ct-moves .ct-mcover, #ct-moves .ct-mhold')).toHaveCount(0);
+    expect(await page.locator('#ct-partner b').evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+  });
+});
