@@ -39435,6 +39435,18 @@ html.v4 #hunt-row.hunt-row--idle .hunt-row-idle-text b{font-weight:700;color:#f5
 .pkb-spot .spr > .bf-flash { position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: #fff; opacity: 0; pointer-events: none;
   -webkit-mask-size: contain; mask-size: contain; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: 50% 100%; mask-position: 50% 100%; }
 .pkb.pkb2 .pkb-spot.you .spr > .bf-flash { transform: scaleX(-1); }
+/* Phase 3: the camera. .bf-cam takes the stage's place in the battle's column and clips (it never moves, so nothing
+   the camera does can paint over the band or the moves); .bf-rig is what the camera moves; the overlays sit on the
+   clip box, over the stage. */
+.pkb.pkb2 > .bf-cam { position: relative; z-index: 0; flex: 1 1 auto; min-height: 210px; overflow: hidden; display: flex; flex-direction: column; }
+.pkb.pkb2 > .bf-cam > .bf-rig { position: relative; flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+.pkb.pkb2 > .bf-cam > .bf-rig > .pkb-stage { flex: 1 1 auto; }
+.pkb-stage > .bf-bgblur { filter: blur(var(--bf-blur, 6px)); opacity: 0; pointer-events: none; }
+.bf-cam > .bf-bar { position: absolute; left: 0; right: 0; height: 10%; background: #000; transform: scaleY(0); pointer-events: none; z-index: 12; }
+.bf-cam > .bf-bar.t { top: 0; transform-origin: 50% 0; }
+.bf-cam > .bf-bar.b { bottom: 0; transform-origin: 50% 100%; }
+.bf-cam > .bf-vig { position: absolute; left: 0; top: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; z-index: 11;
+  background: radial-gradient(ellipse 75% 70% at 50% 46%, rgba(0,0,0,0) 40%, rgba(4,2,10,0.92) 100%); }
 /* Phase 2: a fighter in Rive mode draws its rig on a canvas over its (hidden) picture; the rig owns its hit flash */
 .pkb-spot .spr > canvas.bf-rive { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
 .pkb-spot.rive-on .spr > img, .pkb-spot.rive-on .spr > .bf-flash { opacity: 0 !important; }

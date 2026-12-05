@@ -20272,6 +20272,7 @@
     const grid = box && box.firstChild;
     if (grid && grid.classList) grid.classList.toggle('lock', !!on);
     const sg = _pkbEl('pkb-surge'); if (sg) sg.classList.toggle('lock', !!on);   // W1135
+    if (!on) { try { window.BattleFeel && BattleFeel.event('unlock', null, {}); } catch (_) {} }   // battle feel: the camera is home before the player picks
   }
   // ── W1135 — the redesign's live HUD: turn diamond, Surge meter, foe intent badge ──
   const _PKB2_ICON = {
@@ -20770,6 +20771,7 @@
           '<span class="go"><svg width="11" height="13" viewBox="0 0 11 13" aria-hidden="true"><path d="M6.6 0.6 1.2 7.4h3.6L3.9 12.4l5.9-7.3H6.1Z" fill="currentColor"/></svg>UNLEASH</span></span>' +
         '<span class="shine" aria-hidden="true"></span></button>';
     return '<div class="pkb pkb2' + (o.pvp ? ' pkb--pvp pkb2--pvp' : '') + (o.hasExe ? ' has-exe' : '') + (o.duo ? ' pkb2--duo' : '') + (o.dragon ? ' pkb2--dragon' : '') + '">' +
+      '<div class="bf-cam"><div class="bf-rig">' +   // battle feel, Phase 3: the camera's clip box (never moves) and rig (what it moves)
       '<div class="pkb-stage settle" id="pkb-stage">' +
         '<div class="pkb-bgwrap" aria-hidden="true"></div>' +
         '<div class="pkb2-tint" aria-hidden="true"></div>' +
@@ -20785,6 +20787,7 @@
         '<div class="pkb2-read hidden" id="pkb-read"></div>' +
         '<div class="pkb-fx" id="pkb-fx"></div>' +
       '</div>' +
+      '</div></div>' +   // .bf-rig, .bf-cam
       '<div class="pkb2-chrome">' + (o.pvp ? '<div class="pvp-status" id="pvp-status"></div>'
         : '<button type="button" class="pkb2-ff' + (_pkbFFSticky ? ' on' : '') + '" data-ar="ff" aria-label="Fast-forward">' + (_pkbFFSticky ? '2×' : '1×') + '</button>') + '</div>' +
       '<div class="pkb2-band">' +
@@ -22582,7 +22585,7 @@
         const atk = _pkbEl('pkb-spot-' + e.side);
         try { _audCue('lunge'); } catch (_) {}
         try {   // battleFeel event stream (the Rive rig / 3D view): the swing starts
-          if (window.BattleFeel) { const fam = _pkbAtkFam(e); BattleFeel.event(fam === 'magic' ? 'cast' : (e.ult || e.exe || /heavy|cleave|crush|slam|smash|quake|break/i.test(mvName || '')) ? 'heavyAttack' : 'attack', e.side, { spot: atk, ult: !!e.ult }); }
+          if (window.BattleFeel) { const fam = _pkbAtkFam(e); BattleFeel.event(fam === 'magic' ? 'cast' : (e.ult || e.exe || /heavy|cleave|crush|slam|smash|quake|break/i.test(mvName || '')) ? 'heavyAttack' : 'attack', e.side, { spot: atk, ult: !!e.ult, exe: !!e.exe }); }
         } catch (_) {}
         // W1141 — the move's own motion (the motion library): body + strike shape + camera, keyed by move id; the
         // impact waits for its hit frame. The W758 family lunge stays as the fallback when the stage can't be measured.

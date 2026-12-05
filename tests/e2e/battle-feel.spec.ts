@@ -9,7 +9,11 @@
  *   - every tuning number is in window.BATTLE_FEEL, and enabled:false puts the game back as it was;
  *   - Phase 2: with the shipped (empty) Rive manifest every fighter stays its picture and the Rive runtime never
  *     loads; a listed rig takes over its fighter and the battle's events fire its triggers; the real runtime loads its
- *     wasm from the app, never a CDN; a listed rig whose file is missing falls back to the picture.
+ *     wasm from the app, never a CDN; a listed rig whose file is missing falls back to the picture;
+ *   - Phase 3: the stage sits in the camera's clip box and rig without moving the layout; a swing drifts the camera,
+ *     a crit punches in, a boss's signature pushes in with a blurred background and a vignette, a finisher brings
+ *     letterbox bars and a parallax orbit; the camera is home (nothing running) before the player picks; it never
+ *     paints over the moves; reduced motion keeps it still.
  *
  * FEEL_SHOTS=<dir> saves screenshots of each beat. FEEL_PERF=1 also measures frame times at 4x CPU throttle.
  */
@@ -303,5 +307,120 @@ test.describe('battle feel (Phase 2, Rive) @390x844 touch', () => {
     expect(img).toBe('1');
     expect(reqs.some((u) => /lib\/rive\/rive\.wasm/.test(u))).toBe(true);
     expect(reqs.filter((u) => /unpkg|jsdelivr|cdn\.rive/.test(u))).toEqual([]);
+  });
+});
+
+const camAnims = (page: Page) => page.evaluate(() => {
+  const cam = document.querySelector('#arena-body .bf-cam')!;
+  return [cam, ...cam.querySelectorAll('*')].flatMap((n) => (n as any).getAnimations()).filter((a: any) => a.id === 'bf-cam' && a.playState !== 'idle').length;
+});
+const rigScale = (page: Page) => page.evaluate(() => parseFloat(getComputedStyle(document.querySelector('#arena-body .bf-rig')!).scale) || 1);
+
+test.describe('battle feel (Phase 3, camera) @390x844 touch', () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+
+  test('the camera wrappers keep the layout: the stage fills the clip box, the battle does not scroll', async ({ page }) => {
+    await boot(page, 37);
+    await intoFight(page, 37);
+    const r = await page.evaluate(() => {
+      const cam = document.querySelector('#arena-body .bf-cam')!.getBoundingClientRect(), st = document.getElementById('pkb-stage')!.getBoundingClientRect();
+      const band = document.querySelector('#arena-body .pkb2-band')!.getBoundingClientRect(), b = document.getElementById('arena-body') as HTMLElement;
+      return { same: Math.abs(cam.top - st.top) < 1 && Math.abs(cam.height - st.height) < 1 && Math.abs(cam.width - st.width) < 1,
+        above: cam.bottom <= band.top + 1, fits: b.scrollHeight <= b.clientHeight + 1, rig: (window as any).BattleCamera.active() };
+    });
+    expect(r).toEqual({ same: true, above: true, fits: true, rig: true });
+  });
+
+  test('a swing drifts the camera; when the moves unlock it is home with nothing running', async ({ page }) => {
+    await boot(page, 37);
+    await intoFight(page, 37);
+    await keepTrading(page);
+    await page.evaluate(() => {
+      const w = window as any; w.__shots = [] as string[];
+      const t = setInterval(() => { const s = w.BattleCamera.shot(); if (w.__shots[w.__shots.length - 1] !== s) w.__shots.push(s); }, 16);
+      w.__shotsStop = () => clearInterval(t);
+    });
+    await tapMove(page);
+    await page.waitForFunction(() => (window as any).__shots.includes('drift'), null, { timeout: 8000 });
+    await page.waitForTimeout(250);
+    await shot(page, 'p3-drift');
+    await ready(page);
+    await page.waitForTimeout(450);
+    const shots = await page.evaluate(() => { (window as any).__shotsStop(); return (window as any).__shots; });
+    expect(shots).toContain('drift');
+    expect(await page.evaluate(() => (window as any).BattleCamera.shot())).toBe('neutral');
+    expect(await camAnims(page)).toBe(0);
+    expect(await rigScale(page)).toBe(1);
+  });
+
+  test('a crit punches in to about 1.1 and comes back; it never paints over the moves', async ({ page }) => {
+    await boot(page, 37);
+    await intoFight(page, 37);
+    await page.evaluate(() => (window as any).BattleCamera.crit('b'));
+    await page.waitForTimeout(140);
+    const z = await rigScale(page);
+    expect(z).toBeGreaterThan(1.07);
+    await shot(page, 'p3-crit');
+    // the moves stay on top and tappable while the camera is pushed in
+    const top = await page.evaluate(() => {
+      const mv = document.querySelector('#arena-body .pkb-moves [data-ar="move"]')!.getBoundingClientRect();
+      const hit = document.elementFromPoint(mv.left + mv.width / 2, mv.top + 4);
+      const cam = document.querySelector('#arena-body .bf-cam')!.getBoundingClientRect();
+      return { onMove: !!(hit && hit.closest('.pkb-moves')), clipBottom: cam.bottom, moveTop: mv.top };
+    });
+    expect(top.onMove).toBe(true);
+    expect(top.clipBottom).toBeLessThanOrEqual(top.moveTop);
+    await page.evaluate(() => (window as any).BattleCamera.neutral(0));
+    expect(await rigScale(page)).toBe(1);
+  });
+
+  test("a boss's signature: slow push-in, the background blurs, a vignette closes in", async ({ page }) => {
+    await boot(page, 37);
+    await intoFight(page, 37);
+    await page.evaluate(() => (window as any).BattleCamera.signature('b'));
+    await page.waitForTimeout(950);
+    const r = await page.evaluate(() => ({
+      z: parseFloat(getComputedStyle(document.querySelector('#arena-body .bf-rig')!).scale),
+      blur: parseFloat(getComputedStyle(document.querySelector('#pkb-stage > .bf-bgblur')!).opacity),
+      vig: parseFloat(getComputedStyle(document.querySelector('#arena-body .bf-cam > .bf-vig')!).opacity),
+    }));
+    expect(r.z).toBeGreaterThan(1.1);
+    expect(r.blur).toBeGreaterThan(0.9);
+    expect(r.vig).toBeGreaterThan(0.5);
+    await shot(page, 'p3-signature');
+  });
+
+  test('a finisher: letterbox bars and a parallax orbit, then a hard cut back', async ({ page }) => {
+    await boot(page, 37);
+    await intoFight(page, 37);
+    const r = await page.evaluate(async () => {
+      const CAM = (window as any).BattleCamera;
+      CAM.finisher('b');
+      await new Promise((res) => setTimeout(res, 600));
+      const bar = document.querySelector('#arena-body .bf-cam > .bf-bar.t')!.getBoundingClientRect().height;
+      const you = new DOMMatrix(getComputedStyle(document.getElementById('pkb-spot-p')!).translate === 'none' ? '' : '').m41;
+      const tr = (id: string) => getComputedStyle(document.getElementById(id)!).translate;
+      const bg = getComputedStyle(document.querySelector('#pkb-stage > .pkb-bgwrap')!).translate;
+      return { bar, you: tr('pkb-spot-p'), foe: tr('pkb-spot-b'), bg, shot: CAM.shot(), _: you };
+    });
+    expect(r.bar).toBeGreaterThan(30);
+    expect(r.shot).toBe('finisher');
+    expect(r.you).not.toBe(r.foe);   // the near hunter and the far foe slide against each other
+    await shot(page, 'p3-finisher');
+    await page.evaluate(() => (window as any).BattleCamera.landed());
+    await page.waitForTimeout(1300);
+    expect(await page.evaluate(() => (window as any).BattleCamera.shot())).toBe('neutral');
+    expect(await camAnims(page)).toBe(0);
+  });
+
+  test('reduced motion: the camera stays still', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await boot(page, 37);
+    await intoFight(page, 37);
+    await page.evaluate(() => { const C = (window as any).BattleCamera; C.crit('b'); C.signature('b'); C.finisher('b'); });
+    await page.waitForTimeout(200);
+    expect(await page.evaluate(() => (window as any).BattleCamera.active())).toBe(false);
+    expect(await camAnims(page)).toBe(0);
+    expect(await rigScale(page)).toBe(1);
   });
 });
