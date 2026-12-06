@@ -13,6 +13,9 @@ logo  (artboard 800 x 800, transparent, state machine "Forge")
                    the fresh metal glows orange and cools, one shimmer crosses it, a 1.04 -> 1.0 settle
   event   settled  the mark is at rest, exactly assets/awknd-logo.png at full size (the app swaps in the <img>)
   image   logo     assets/awknd-logo.png (800 x 800) embedded, drawn 1:1 at the artboard's centre
+  image   glow     the ember halo: the A blurred (written here, glow.png, a quarter size, drawn x4 under the logo)
+  No Feather anywhere (the web runtime ignores it and draws the shape hard): the edge's glow is a gradient across it and
+  the halo is a picture of the blur the old Feather drew (a Feather of strength s blurs like a gaussian of sigma s / 2).
   Entry (before `play`) draws nothing. The forge is FORGE_FRAMES at 60 fps; the rest state fires `settled`.
 """
 import argparse, math, os, shutil, sys
@@ -45,11 +48,44 @@ TRAIL_FADE = (40, 62)                        # the heat trail's last glow cools 
 GLOW = dict(peak=0.55, at=34, out=68)        # the ember halo behind the mark
 SHIMMER = dict(f0=42, f1=62, x0=-380, x1=380, angle=0.3, peak=0.75)
 
+# soft edges without Feather (sigma = the gaussian blur a Feather of strength 2 * sigma draws in the CLI)
+EDGE_GLOW = dict(h=16, sigma=6, alpha=0xE6, step=2)     # the white-hot edge's glow: a 16-high bar blurred, as a gradient
+HALO = dict(sigma=17, shrink=4)                         # the ember halo: the A blurred, stored at 1/shrink size
+
 
 def path_shape(L, pad, name, pts, key=None, d=None, closed=True):
     L.append('%s<Shape name="%s"%s>' % (pad, name, (' id="%s"' % d.id(key)) if key else ''))
     poly_path(L, pad + '  ', pts, closed)
     return pad + '  '
+
+
+def phi(x):
+    return 0.5 * (1 + math.erf(x / math.sqrt(2)))
+
+
+def edge_glow_stops():
+    """the stops of a vertical gradient that draws a bar EDGE_GLOW['h'] high blurred by a gaussian of EDGE_GLOW['sigma']:
+    (extent, xml)"""
+    half, sg = EDGE_GLOW['h'] / 2.0, EDGE_GLOW['sigma']
+    ext = int(math.ceil(half + 3 * sg))
+    out = []
+    for i, y in enumerate(range(-ext, ext + 1, EDGE_GLOW['step'])):
+        a = EDGE_GLOW['alpha'] * (phi((half - y) / sg) - phi((-half - y) / sg))
+        out.append('<GradientStop colorValue="%02X%s" position="%s" name="s%d"/>' % (int(round(a)), HOT, fmt((y + ext) / (2.0 * ext)), i))
+    return ext, ''.join(out)
+
+
+def write_glow(path):
+    """glow.png: the A (A_POLY, placed as the logo is) in ember, blurred by HALO['sigma'] at full size, stored at 1/shrink"""
+    from PIL import Image, ImageDraw, ImageFilter
+    ss = 4                                   # supersampled, so the polygon's edge is smooth before the blur
+    im = Image.new('L', (W * ss, H * ss), 0)
+    ImageDraw.Draw(im).polygon([((CX + x) * ss, (CY + y) * ss) for x, y in A_POLY], fill=255)
+    k = HALO['shrink']
+    a = im.resize((W, H), Image.BOX).filter(ImageFilter.GaussianBlur(HALO['sigma'])).resize((W // k, H // k), Image.BOX)
+    out = Image.new('RGBA', a.size, tuple(int(EMBER[i:i + 2], 16) for i in (0, 2, 4)) + (0,))
+    out.putalpha(a)
+    out.save(path, optimize=True)
 
 
 def build(preview=False):
@@ -115,8 +151,9 @@ def build(preview=False):
     node_open(d, L, Q + '  ', 'edge', 0, WIPE['y0'], rot=WIPE['tilt'], opacity=0)
     R = Q + '    '
     L.append('%s<Shape name="edgeCore"><Rectangle width="900" height="4" name="r"/><Fill name="f"><SolidColor colorValue="FFFFFFFF" name="c"/></Fill></Shape>' % R)
-    L.append('%s<Shape name="edgeGlow"><Rectangle width="900" height="16" name="r"/><Fill fillRule="clockwise" name="f"><SolidColor colorValue="E6%s" name="c"/>'
-             '<Feather strength="12" name="fe"/></Fill></Shape>' % (R, HOT))
+    ext, stops = edge_glow_stops()
+    L.append('%s<Shape name="edgeGlow"><Rectangle width="900" height="%d" name="r"/><Fill name="f"><LinearGradient startX="0" startY="%d" endX="0" endY="%d" name="g">'
+             '%s</LinearGradient></Fill></Shape>' % (R, 2 * ext, -ext, ext, stops))
     L.append('%s</Node>' % (Q + '  '))
     node_open(d, L, Q + '  ', 'trail', 0, WIPE['y0'], rot=WIPE['tilt'], opacity=0)
     L.append('%s<Shape name="heat"><Rectangle width="900" height="300" originY="0" name="r"/><Fill name="f"><LinearGradient startX="0" startY="0" endX="0" endY="300" name="g">'
@@ -130,10 +167,7 @@ def build(preview=False):
     L.append('%s  <ClippingShape sourceId="%s" name="clip"/>' % (Q, d.id('wipeMask')))
     L.append('%s  <Image x="0" y="%d" assetId="%s" name="logo" id="%s"/>' % (Q, H // 2 - CY, d.id('asset:logo'), d.id('logoImg')))
     node_open(d, L, Q + '  ', 'glow', 0, 0, opacity=0)
-    R = Q + '    '
-    path_shape(L, R, 'halo', A_POLY)
-    L.append('%s  <Fill fillRule="clockwise" name="f"><SolidColor colorValue="FF%s" name="c"/><Feather strength="34" name="fe"/></Fill>' % (R, EMBER))
-    L.append('%s</Shape>' % R)
+    L.append('%s    <Image x="0" y="%d" scaleX="%d" scaleY="%d" assetId="%s" name="halo"/>' % (Q, H // 2 - CY, HALO['shrink'], HALO['shrink'], d.id('asset:glow')))
     L.append('%s</Node>' % (Q + '  '))
     L.append('%s</Node>' % Q)
     # the masks (no paint, never drawn): the wipe (everything below its edge) and the A
@@ -211,6 +245,7 @@ def build(preview=False):
     write_anims(d, L)
     L.append('</Artboard>')
     L.append('<ImageAsset file="logo.png" name="logo" id="%s"/>' % d.id('asset:logo'))
+    L.append('<ImageAsset file="glow.png" name="glow" id="%s"/>' % d.id('asset:glow'))
     L.append('</Rive>')
     return '\n'.join(L) + '\n'
 
@@ -223,6 +258,7 @@ def main():
     out = a.out or os.path.join(ROOT, 'assets', 'rive-src', 'logo', 'rig')
     os.makedirs(out, exist_ok=True)
     shutil.copyfile(LOGO_PNG, os.path.join(out, 'logo.png'))
+    write_glow(os.path.join(out, 'glow.png'))
     open(os.path.join(out, 'scene.rml'), 'w', encoding='utf-8', newline='\n').write(build(a.preview))
     open(os.path.join(out, 'rive.yaml'), 'w', encoding='utf-8', newline='\n').write('name: logo\noutput:\n  dir: build\n')
     if not a.preview:

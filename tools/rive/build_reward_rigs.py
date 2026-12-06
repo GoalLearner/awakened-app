@@ -29,7 +29,7 @@ rank_up  (artboard 768 x 768, state machine "Rank")
   events  impact, settled
   images  letterOld, letterNew  referenced 256 x 256 images: the app draws the letters in the screen's own font
 """
-import argparse, math, os
+import argparse, math, os, re
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -53,6 +53,11 @@ TIER = {
     3: dict(g=80, o=18, burst=100, out=(98, 126),  flip=(132, 156), settle=(156, 176), halo=1.0,  rays=1.0,  flash=0.75, shock=1.0,  motes=16, tremble=1.6, pulses=3),
 }
 SKIP_FRAMES = 14
+# the soft parts, with no Feather (see soft_ring_t): additive layers, (size, tint role)
+FRAME_GLOW = [(4, 'mainA38'), (8, 'mainA26'), (12, 'mainA1C'), (17, 'mainA14'), (23, 'mainA0C'), (30, 'mainA06')]       # the card frame: stroke widths
+RIFT_GLOW = dict(w=1.15, pad=34, h=96, stops=[('mainAD8', 0), ('mainA88', 0.3), ('mainA2C', 0.62), ('mainA00', 1)])
+                                                       # the tear: ovals along it, (its width x w + pad) by h
+SHOCK_RING = dict(r=110, width=10, role=('mainAE0', 'mainA70'))   # the burst ring (scaled 0.3 -> 3.4 by its node)
 CARD_W, CARD_H = 250, 350
 ART_W, ART_H, ART_Y = 225, 176, -73          # the art window inside the card (the reveal screen's art box, scaled)
 
@@ -68,6 +73,10 @@ IMPACT_PT = (-12, -18)                       # where the letter breaks from, in 
 SHARD_ANGLES = [-100, -48, -6, 38, 84, 128, 176, 222]   # degrees; one shard between each pair
 MARK_X, MARK_Y = (-56, 0, 56), 150
 CRACK_REACH = (0.26, 0.55)                   # how far the cracks run, as a share of the way to the picture's edge
+# the soft parts, with no Feather (see soft_ring_t): additive layers
+CRACK_GLOW = [(6, 'from:mainA90'), (12, 'from:mainA50'), (20, 'from:mainA24')]   # under each crack: (stroke width, role)
+LIT_GLOW = dict(w=32, h=50, stops=[('to:mainA90', 0), ('to:mainA48', 0.4), ('to:mainA00', 1)])   # round a lit mark
+RANK_SHOCK = dict(r=110, width=11, role=('to:mainAE0', 'to:mainA70'))   # the ring at the letter (0.4 -> 3.2)
 
 
 def fmt(v):
@@ -170,6 +179,44 @@ def radial(doc, L, pad, key, r, inner, outer, role_in=None, role_out=None):
     L.append('%s</RadialGradient>' % pad)
 
 
+def alpha_role(colours, role):
+    """a tint role's ARGB: 'main' / 'alt' are opaque, 'mainA60' / 'altA18' the same colour at that alpha"""
+    m = re.match(r'^(main|alt)(?:A?([0-9A-F]{2}))?$', role)
+    return (m.group(2) or 'FF') + colours[m.group(1)]
+
+
+def tinted_stops(doc, L, pad, key, stops):
+    """gradient stops [(role, position)], each keyed to its role's colour"""
+    for i, (role, pos) in enumerate(stops):
+        k = key + ':s%d' % i
+        L.append('%s<GradientStop colorValue="%s" position="%s" name="s%d" id="%s"/>' % (pad, 'FFFFFFFF', fmt(pos), i, doc.id(k)))
+        doc.tints.append((k, role)); doc.rest(k, 'colorValue', 'FFFFFFFF', 'color')
+
+
+# No Feather anywhere in these rigs: the web runtime the app ships (lib/rive) does not soften Feather, so a feathered
+# shape the CLI shows soft draws hard-edged in the app. Soft edges are radial gradients that fade to clear by
+# themselves, or nested layers (dense and narrow inside, faint and wide outside), which both renderers draw alike.
+def soft_ring_t(doc, L, pad, key, r, width, role, clear, name='ring'):
+    """a soft additive band of radius r, fading to clear `width` either side: a disc whose radial gradient is clear
+    except around r (the stand-in for a feathered stroke on an ellipse; it scales with its node as a stroke did)"""
+    ro = float(r + width)
+    L.append('%s<Shape name="%s"><Ellipse width="%s" height="%s" name="e"/><Fill blendModeValue="12" name="f">'
+             '<RadialGradient startX="0" startY="0" endX="%s" endY="0" name="g">' % (pad, name, fmt(2 * ro), fmt(2 * ro), fmt(ro)))
+    tinted_stops(doc, L, pad + '  ', key, [(clear, 0), (clear, (r - width) / ro), (role[1], (r - width * 0.45) / ro),
+                                           (role[0], r / ro), (role[1], (r + width * 0.45) / ro), (clear, 1)])
+    L.append('%s</RadialGradient></Fill></Shape>' % pad)
+
+
+def soft_oval_t(doc, L, pad, key, w, h, stops, name='glow', x=0, y=0):
+    """a soft additive glow w x h at (x, y): a round radial gradient fading to clear, squashed on a node"""
+    L.append('%s<Node x="%s" y="%s" scaleX="%s" scaleY="1" name="%s">' % (pad, fmt(x), fmt(y), fmt(w / float(h)), name))
+    L.append('%s  <Shape name="s"><Ellipse width="%s" height="%s" name="e"/><Fill blendModeValue="12" name="f">'
+             '<RadialGradient startX="0" startY="0" endX="%s" endY="0" name="g">' % (pad, fmt(h), fmt(h), fmt(h / 2.0)))
+    tinted_stops(doc, L, pad + '    ', key, stops)
+    L.append('%s  </RadialGradient></Fill></Shape>' % pad)
+    L.append('%s</Node>' % pad)
+
+
 def node_open(doc, L, pad, key, x=0, y=0, opacity=1.0, sx=1.0, sy=1.0, rot=0.0, name=None):
     L.append('%s<Node x="%s" y="%s" rotation="%s" scaleX="%s" scaleY="%s" opacity="%s" name="%s" id="%s">'
              % (pad, fmt(x), fmt(y), fmt(rot), fmt(sx), fmt(sy), fmt(opacity), name or key, doc.id(key)))
@@ -189,8 +236,7 @@ def poly_path(L, pad, pts, closed=True, radius=0):
 # ==================================================================================================================
 def relic_palette(tier):
     m, a = TIER_COLOUR[tier]
-    return lambda role: {'main': 'FF' + m, 'alt': 'FF' + a, 'mainA88': '88' + m, 'mainA55': '55' + m,
-                         'mainA00': '00' + m, 'altA00': '00' + a, 'mainAAA': 'AA' + m}[role]
+    return lambda role: alpha_role({'main': m, 'alt': a}, role)
 
 
 def build_relic(preview=None):
@@ -236,9 +282,10 @@ def build_relic(preview=None):
     L.append('%s  <Stroke thickness="3" name="crisp">' % F); solid(d, L, F + '    ', 'frontFrame', 'FFFFFFFF', 'main'); L.append('%s  </Stroke>' % F)
     L.append('%s</Shape>' % F)
     L.append('%s<Shape name="frameGlow"><Rectangle width="%d" height="%d" cornerRadiusTL="8" name="r"/>' % (F, CARD_W, CARD_H))
-    L.append('%s  <Stroke thickness="10" blendModeValue="12" name="glow">' % F); solid(d, L, F + '    ', 'frontGlow', 'FFFFFFFF', 'mainA88')
-    L.append('%s    <Feather strength="14" name="fe"/>' % F)
-    L.append('%s  </Stroke>' % F)
+    for j, (th, role) in enumerate(FRAME_GLOW):     # nested strokes: narrow and dense to wide and faint
+        L.append('%s  <Stroke thickness="%s" blendModeValue="12" name="glow%d">' % (F, fmt(th), j))
+        solid(d, L, F + '    ', 'frontGlow%d' % j, 'FFFFFFFF', role)
+        L.append('%s  </Stroke>' % F)
     L.append('%s</Shape>' % F)
     # the relic's picture, clipped to the art window
     node_open(d, L, F, 'art', 0, ART_Y)
@@ -268,9 +315,7 @@ def build_relic(preview=None):
     L.append('%s</Node>' % Q)
     # the shock ring
     node_open(d, L, Q, 'shock', 0, 0, opacity=0, sx=0.3, sy=0.3)
-    L.append('%s  <Shape name="ring"><Ellipse width="220" height="220" name="e"/><Stroke thickness="6" blendModeValue="12" name="s">' % Q)
-    solid(d, L, Q + '    ', 'shockC', 'FFFFFFFF', 'main'); L.append('%s    <Feather strength="6" name="fe"/>' % Q)
-    L.append('%s  </Stroke></Shape>' % Q)
+    soft_ring_t(d, L, Q + '  ', 'shockG', SHOCK_RING['r'], SHOCK_RING['width'], SHOCK_RING['role'], 'mainA00')
     L.append('%s</Node>' % Q)
     # the spark that waits (what the app sees drawn before it opens) and the tear
     node_open(d, L, Q, 'spark', 0, 0)
@@ -292,10 +337,16 @@ def build_relic(preview=None):
     lens = right + left
     L.append('%s  <Shape name="riftCore">' % Q); poly_path(L, Q + '    ', [(x * 0.38, y * 0.96) for x, y in lens])
     L.append('%s    <Fill name="f"><SolidColor colorValue="FFFFFFFF" name="c"/></Fill></Shape>' % Q)
-    L.append('%s  <Shape name="riftGlow">' % Q); poly_path(L, Q + '    ', lens)
-    L.append('%s    <Fill fillRule="clockwise" blendModeValue="12" name="f">' % Q); solid(d, L, Q + '      ', 'riftGlowC', 'FFFFFFFF', 'main')
-    L.append('%s      <Feather strength="22" name="fe"/>' % Q)
-    L.append('%s    </Fill></Shape>' % Q)
+    # its glow: soft ovals strung along the tear (at each jag and halfway between), each as wide as the tear is there
+    # plus a margin, overlapping, so the glow follows the jagged outline with no hard edge (a feathered copy of the
+    # outline drew hard in the app)
+    spots = [((right[i][0] + left[len(left) - i][0]) / 2.0, right[i][1], right[i][0] + abs(left[len(left) - i][0]))
+             for i in range(1, len(right) - 1)]
+    spots = [q for k, sp in enumerate(spots) for q in ([sp] if k == 0 else
+             [tuple((u + v) / 2.0 for u, v in zip(spots[k - 1], sp)), sp])]
+    for i, (cx, cy, wide) in enumerate(spots):
+        soft_oval_t(d, L, Q + '  ', 'riftGlow%d' % i, wide * RIFT_GLOW['w'] + RIFT_GLOW['pad'], RIFT_GLOW['h'],
+                    RIFT_GLOW['stops'], name='riftGlow%d' % i, x=cx, y=cy)
     L.append('%s</Node>' % Q)
     # the rays (a many-pointed star) and the halo
     node_open(d, L, Q, 'rays', 0, 0, opacity=0)
@@ -479,7 +530,7 @@ def square_walk(a0, a1, p, half=128.0):
 
 def rank_palette(i):
     m = RANK_COLOUR[i]
-    return lambda role: {'main': 'FF' + m, 'mainA88': '88' + m, 'mainA00': '00' + m, 'mainCC': 'CC' + m}[role]
+    return lambda role: alpha_role({'main': m}, role)
 
 
 def build_rank(preview=None):
@@ -512,10 +563,7 @@ def build_rank(preview=None):
         L.append('%s  <Shape name="lit">' % M); poly_path(L, M + '    ', dia)
         L.append('%s    <Fill name="f">' % M); solid(d, L, M + '      ', 'newLitC%d' % i, 'FFFFFFFF', 'to:main'); L.append('%s    </Fill>' % M)
         L.append('%s  </Shape>' % M)
-        L.append('%s  <Shape name="litGlow">' % M); poly_path(L, M + '    ', dia)
-        L.append('%s    <Fill fillRule="clockwise" blendModeValue="12" name="f">' % M); solid(d, L, M + '      ', 'newLitG%d' % i, 'FFFFFFFF', 'to:mainA88')
-        L.append('%s      <Feather strength="10" name="fe"/>' % M); L.append('%s    </Fill>' % M)
-        L.append('%s  </Shape>' % M)
+        soft_oval_t(d, L, M + '  ', 'newLitG%d' % i, LIT_GLOW['w'], LIT_GLOW['h'], LIT_GLOW['stops'], name='litGlow')
         L.append('%s</Node>' % M)
         node_open(d, L, M, 'newOut%d' % i, mx, 0, opacity=0)
         L.append('%s  <Shape name="out">' % M); poly_path(L, M + '    ', dia)
@@ -530,9 +578,7 @@ def build_rank(preview=None):
     L.append('%s</Node>' % Q)
     # the shock ring at the letter
     node_open(d, L, Q, 'shock', 0, 0, opacity=0, sx=0.4, sy=0.4)
-    L.append('%s  <Shape name="r"><Ellipse width="220" height="220" name="e"/><Stroke thickness="7" blendModeValue="12" name="s">' % Q)
-    solid(d, L, Q + '    ', 'shockC', 'FFFFFFFF', 'to:main'); L.append('%s    <Feather strength="6" name="fe"/>' % Q)
-    L.append('%s  </Stroke></Shape>' % Q)
+    soft_ring_t(d, L, Q + '  ', 'shockG', RANK_SHOCK['r'], RANK_SHOCK['width'], RANK_SHOCK['role'], 'to:mainA00', name='r')
     L.append('%s</Node>' % Q)
     # the cracks: polylines from the impact point, drawn on with a trim
     p = IMPACT_PT
@@ -549,11 +595,13 @@ def build_rank(preview=None):
         L.append('%s    <Stroke thickness="2.6" cap="round" join="round" name="core"><SolidColor colorValue="FFFFFFFF" name="c"/>'
                  '<TrimPath start="0" end="0" modeValue="1" name="t" id="%s"/></Stroke>' % (Q, d.id('crackTrim%d' % j)))
         d.rest('crackTrim%d' % j, 'end', 0.0)
-        L.append('%s    <Stroke thickness="9" cap="round" join="round" blendModeValue="12" name="glow">' % Q)
-        solid(d, L, Q + '      ', 'crackG%d' % j, 'FFFFFFFF', 'from:main')
-        L.append('%s      <Feather strength="7" name="fe"/><TrimPath start="0" end="0" modeValue="1" name="t" id="%s"/>' % (Q, d.id('crackTrimG%d' % j)))
-        d.rest('crackTrimG%d' % j, 'end', 0.0)
-        L.append('%s    </Stroke>' % Q)
+        # the glow: nested strokes, each with the same trim (keyed alike), narrow and dense to wide and faint
+        for g, (th, role) in enumerate(CRACK_GLOW):
+            L.append('%s    <Stroke thickness="%s" cap="round" join="round" blendModeValue="12" name="glow%d">' % (Q, fmt(th), g))
+            solid(d, L, Q + '      ', 'crackG%d_%d' % (j, g), 'FFFFFFFF', role)
+            L.append('%s      <TrimPath start="0" end="0" modeValue="1" name="t" id="%s"/>' % (Q, d.id('crackTrimG%d_%d' % (j, g))))
+            d.rest('crackTrimG%d_%d' % (j, g), 'end', 0.0)
+            L.append('%s    </Stroke>' % Q)
         L.append('%s  </Shape>' % Q)
     L.append('%s</Node>' % Q)
     # the new letter, then the old (whole, and in shards)
@@ -620,7 +668,7 @@ def build_rank(preview=None):
     a.k('cracks', 'opacity', [(0, 1, 'hold'), (I + 2, 0, 'hold')])
     for j in range(len(cracks)):
         f0 = ru['crackFrom'] + ru['crackStep'] * j
-        for tk in ('crackTrim%d' % j, 'crackTrimG%d' % j):
+        for tk in ['crackTrim%d' % j] + ['crackTrimG%d_%d' % (j, g) for g in range(len(CRACK_GLOW))]:
             a.k(tk, 'end', [(0, 0, 'hold'), (f0, 0, 'in'), (f0 + ru['crackLen'], 1, 'hold')])
     sk = [(0, 0, 'hold')]
     for fr in range(ru['shakeFrom'], I, 3):
@@ -661,7 +709,7 @@ def build_rank(preview=None):
         a.k('cracks', 'opacity', [(0, 0.7, 'hold'), (I, 0.7, 'io'), (I + 12, 0, 'hold')])
         for j in range(len(cracks)):
             f0 = dv['crackFrom'] + 3 * j
-            for tk in ('crackTrim%d' % j, 'crackTrimG%d' % j):
+            for tk in ['crackTrim%d' % j] + ['crackTrimG%d_%d' % (j, g) for g in range(len(CRACK_GLOW))]:
                 a.k(tk, 'end', [(0, 0, 'hold'), (f0, 0, 'in'), (f0 + dv['crackLen'], 1, 'hold')])
         for i in range(3):
             a.k('oldMk%d' % i, 'opacity', [(0, 0, 'hold')])

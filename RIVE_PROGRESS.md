@@ -26,9 +26,14 @@ Batch 1: relic drop reveal + rank-up / division-up rigs. Batch 2 + Blender: plan
 | 18 | 2026-12-05 9:18 PM | xpbar | batch 3: the header's XP-today bar |
 | 19 | 2026-12-05 9:22 PM | levelup | feathers replaced by self-fading gradients (the web runtime drew them hard) |
 | 20 | 2026-12-05 9:28 PM | shadow_wisp | feathers replaced by layered soft ribbons (same reason) |
+| 21 | 2026-12-05 9:58 PM | shadow | no Feather: soft rings + layered tendrils (ARISE's rings drew as solid bands in the app) |
+| 22 | 2026-12-05 10:03 PM | relic_reveal | no Feather: soft tear glow, burst ring, frame glow |
+| 23 | 2026-12-05 10:03 PM | rank_up | no Feather: soft impact ring, crack and mark glows |
+| 24 | 2026-12-05 10:11 PM | showcase | no Feather: layered ring glow; the sheen is a soft oval now (the bar's ends showed hard) |
+| 25 | 2026-12-05 10:11 PM | logo | no Feather: gradient edge glow; the ember halo is a blurred picture (glow.png); end frame still the PNG |
 
-Batch 2: 13 publishes, batch 3: 7 (Cadet allows 500 publishes a month, per rive.app/pricing; the Free plan 50). This month: 22 publishes in all
-(2 battle-rig publishes this morning plus these 20). The CLI does not show the count used (`rive whoami` gives the account only).
+Batch 2: 13 publishes, batch 3 and the glow fixes: 12 (Cadet allows 500 publishes a month, per rive.app/pricing; the Free plan 50). This month: 27 publishes in all
+(2 battle-rig publishes this morning plus these 25). The CLI does not show the count used (`rive whoami` gives the account only).
 The Free-plan exports are not kept in the repo; git history has them (battle-feel bd289f93 for the two battle rigs).
 `--verify`, `inspect`, `--screenshot` and `--commands` (frame captures) do not publish; the clips were made with them.
 
@@ -73,9 +78,22 @@ and check smoothness on the iPhone. (The earlier first-frame table used smaller 
 game's.)
 
 ## Settings preview (owner only)
-Settings > HELP & ABOUT > "Preview reward animations": a common, a rare and an ultra-rare relic reveal, a rank-up to the
-next letter, then both division screens, each after the one before is dismissed. Grants nothing (no souls, no seen
-marks, no feed or guild rows, no review ask), touches no queue. Same owner/mod gate as the other preview rows.
+Settings > HELP & ABOUT > "Preview reward animations": every Rive animation in the app, each after the one before is
+dismissed (app.js previewRewardAnimations):
+1. a common, a rare and an ultra-rare relic reveal; a rank-up to the next letter; both division screens;
+2. LEVEL UP on the real screen at tiers 0, 1 (a milestone, bonus XP) and 2 (a stat reaching 20, STAT MASTERED);
+   showStatUps({ preview, onClose }) skips the day-one quiet and never touches the level-up queue;
+3. a solo win with XP and souls on the real win screen (_hrShow), so the payout plays;
+4. ARISE with a shadow the hunter has (or the Steel Wolf); _ariseCeremony(id, { preview, onClose }) saves no shadow and
+   sends no feed, guild or public event, and calls onClose instead of the next pending shadow;
+5. the moments on screens hard to reach on demand, each on a plain stage (_rrPvMoments: the moment's name, a stand-in
+   with the app's own classes and pictures at real sizes, TAP TO CONTINUE): STRIKE (tier 0, then tier 1), the pact flame
+   (tierUp at tier 3, then risk at tier 1), the Wardrobe medallion (gold, then violet), the launch logo, the Status
+   hunter (RR.playHunter's `force` skips its 20 s gap; preview only), the Shadow Army wisps (stir, march, rest) and the
+   header XP bar (a gain 20 to 55, then 80 to 100 crossing the day's 100). #rr-layer is lifted over the stage while it
+   is up and put back after. A moment whose switch is off, or under reduced motion, is left out.
+Grants nothing (no souls, no seen marks, no feed or guild rows, no review ask), saves nothing, touches no queue. Same
+owner/mod gate as the other preview rows.
 
 ## Daily tap-reward action (vows are gone)
 The STRIKE on the Hunts tab (_rhStrikeOne / _hxStrike): a boss whose Apple Health number is met is struck, its XP rises
@@ -126,6 +144,6 @@ BATTLE_FEEL.rive.moments.<levelup|wisp|payout|xpbar>.enabled. Each falls back to
 - [x] header XP bar (xpbar.riv, 5.5 KB): a head of light rides the bar's edge as it fills (input `pos` follows the fill each frame); crossing the day's 100 adds a sweep and a flare at the end
 - [x] Status hunter: breath softened (v3), the CSS bob keeps running under the rig so the handoff never jumps
 - [x] the web runtime the app uses does not draw Feather: feathered shapes came out hard-edged (the CLI render softens them). levelup and shadow_wisp rebuilt without Feather and re-published; checked in the web runtime. xpbar's one feather is too faint to matter (left)
-- [ ] the same audit on the earlier rigs (web runtime vs CLI): shadow (ARISE), showcase, rank_up and relic_reveal draw their rings and glows
-  hard; logo loses its soft glow (mild); strike is fine. Not fixed in this batch: each needs a rebuild without Feather and one publish
+- [x] the earlier rigs had the same fault (shadow, showcase, rank_up, relic_reveal hard; logo's glow missing; strike fine): all five rebuilt
+  without Feather, re-published, checked in the web runtime. ARISE's canvas also fades out at its top, where the halo met the artboard's edge
 - [x] tests: rive-moments.spec.ts batch 3 (7; 17 with batch 2), reward-rive.spec.ts file list + manifest (10)

@@ -34344,6 +34344,21 @@ button.pc-shard { cursor: pointer; font: inherit; -webkit-appearance: none; appe
 .statup-bonus { margin-top: 18px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 10px; font-weight: 800; letter-spacing: 2px; color: #f59e0b; }
 .statup-tap { margin-top: 30px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 8.5px; font-weight: 800; letter-spacing: 2px; color: #5f5d78; }
 @keyframes statup-fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* the owner's Settings preview: a moment that lives on a screen hard to reach, on a plain stage (app.js _rrPvMoments).
+   #rr-layer is lifted to 901 while it is up, so STRIKE and the showcase draw over it. */
+.rrpv { position: fixed; inset: 0; z-index: 900; display: flex; flex-direction: column; align-items: center; padding: calc(env(safe-area-inset-top, 0px) + 34px) 0 calc(env(safe-area-inset-bottom, 0px) + 34px); background: #050513; cursor: pointer; animation: statup-fade .25s ease; -webkit-tap-highlight-color: transparent; }
+.rrpv-kick { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 10px; font-weight: 800; letter-spacing: 5px; color: #f5b842; }
+.rrpv-tap { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 8.5px; font-weight: 800; letter-spacing: 2px; color: #5f5d78; }
+.rrpv-box { position: relative; flex: 1; width: 100%; display: flex; align-items: center; justify-content: center; }
+.rrpv .h5 .b5.rrpv-plate { position: relative; top: auto; left: auto; margin-left: 0; }
+.rrpv .pf-hero { width: 100%; }
+.rrpv-wx { --wx-gold: #f5b842; --wx-gold-hi: #ffd574; --mc: #f5b842; --mc-rgb: 245,184,66; --rk: #8b5cf6; --rk-rgb: 139,92,246; }
+.rrpv-wx .wx-art { background-size: cover; background-position: center; background-repeat: no-repeat; background-color: #0c0b20; }
+.rrpv-splash { position: relative; width: 100%; }
+.rrpv-hunter { width: 100%; }
+.rrpv .sw-window.rrpv-sw { transform: none; overflow: visible; }   /* one row: the real roster has rows below it, so its wisps are not cut off */
+.rrpv .xp-strip.rrpv-xp { width: calc(100% - 32px); margin: 0; cursor: inherit; }
 @keyframes statup-pop { 0% { transform: scale(.5); opacity: 0; } 60% { transform: scale(1.12); opacity: 1; } 100% { transform: scale(1); } }
 @keyframes statup-burst { 0% { transform: rotate(var(--a)) translateY(0) scale(1); opacity: 1; } 100% { transform: rotate(var(--a)) translateY(-130px) scale(.2); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {

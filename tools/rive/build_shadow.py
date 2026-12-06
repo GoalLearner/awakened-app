@@ -19,6 +19,9 @@ shadow  (artboard 600 x 800, state machine "Arise", transparent, 60 fps)
   0.3 s   dark tendrils curl up around the figure as it rises; violet rings gather inward, the halo pulses twice
   1.6 s   burst: a ground shock ring, a violet flash behind the figure, tendrils and ground wisps flung outward, embers
   1.6-3 s it all thins and settles to the mist and the halo, which hold still
+  No feathers (the web runtime draws a feather hard): glows and rings are radial gradients that fade to clear by
+  themselves (soft_disc, soft_ring), and tendrils, veins and wisps are nested layers, dense and narrow inside faint and
+  wide outside, sharing one geometry and animation.
 """
 import argparse, math, os, sys
 
@@ -66,6 +69,13 @@ EMBERS = [(108, 580, 4.0, 260, -14, 0, 70), (152, 590, 3.0, 200, 10, 4, 60), (82
           (176, 574, 3.4, 330, -8, 2, 78), (492, 580, 4.0, 270, 14, 1, 72), (448, 592, 3.0, 210, -10, 5, 62),
           (520, 566, 2.6, 290, -18, 8, 74), (424, 574, 3.4, 320, 8, 3, 80), (268, 600, 3.0, 140, -20, 6, 56),
           (334, 602, 3.0, 150, 22, 7, 58)]
+# soft edges without feathers (the web runtime draws a feather hard): nested layers, dense and narrow inside faint and
+# wide outside, sharing the same geometry and animation
+VEIN_LAYERS = [(1.4, '44'), (3.6, '1A')]                                       # tendril vein: (stroke width, alpha)
+BODY_LAYERS = [(16, 4.0, '14'), (10, 3.0, '27'), (4, 2.0, '3B'), (-2, 1.2, '55'), (-8, 0.6, '73')]  # tendril body: (width change, tip, alpha)
+GLOW_LAYERS = [(4, 2, '10'), (14, 6, '0F'), (26, 11, '0C'), (40, 16, '09'), (58, 24, '06')]  # tendril glow, additive: same
+WISP_CORE = [(3, 0.4, '80'), (6, 0.6, '40'), (10, 1.0, '1C')]                                      # ground wisp's lit core, additive
+WISP_BODY = [(12, 0.8, 'B8'), (20, 1.2, '60'), (30, 2.0, '26')]                   # ground wisp's smoke
 
 
 def stops_xml(stops):
@@ -83,12 +93,22 @@ def soft_disc(d, L, pad, key, x, y, r, stops, squash=1.0, additive=False, opacit
     L.append('%s</Node>' % pad)
 
 
-def ring(d, L, pad, key, x, y, r, argb, thick, feather, squash=1.0):
+def soft_ring(d, L, pad, key, x, y, r, argb, core, fall, squash=1.0):
+    """a soft ring of radius r with no feather (the web runtime draws a feather hard): a disc whose radial gradient is
+    clear except for a band at r, full colour `core` px either side of r and easing to clear over `fall` px more"""
     node_open(d, L, pad, key, x, y, opacity=0)
     L.append('%s  <Node x="0" y="0" scaleX="1" scaleY="%s" name="squash">' % (pad, fmt(squash)))
-    L.append('%s    <Shape name="ring"><Ellipse width="%s" height="%s" name="e"/><Stroke thickness="%s" blendModeValue="12" name="s">'
-             '<SolidColor colorValue="%s" name="c"/><Feather strength="%s" name="fe"/></Stroke></Shape>'
-             % (pad, fmt(2 * r), fmt(2 * r), fmt(thick), argb, fmt(feather)))
+    ro = float(r + core + fall)
+    a0, rgb = int(argb[:2], 16), argb[2:]
+    col = lambda m: '%02X%s' % (int(round(a0 * m)), rgb)
+    side = [(1.0, 0.0), (0.75, 0.16), (0.5, 0.45), (0.25, 0.8)]    # (fraction of `fall` past the core, alpha multiplier)
+    stops = [(col(0), 0)]
+    stops += [(col(m), (r - core - fall * o) / ro) for o, m in side]
+    stops += [(col(1), (r - core) / ro)] + ([(col(1), (r + core) / ro)] if core > 0 else [])
+    stops += [(col(m), (r + core + fall * o) / ro) for o, m in side[::-1]]
+    L.append('%s    <Shape name="ring"><Ellipse width="%s" height="%s" name="e"/><Fill blendModeValue="12" name="f">'
+             '<RadialGradient startX="0" startY="0" endX="%s" endY="0" name="g">%s</RadialGradient></Fill></Shape>'
+             % (pad, fmt(2 * ro), fmt(2 * ro), fmt(ro), stops_xml(stops)))
     L.append('%s  </Node>' % pad)
     L.append('%s</Node>' % pad)
 
@@ -107,8 +127,9 @@ def curve(h, side, bow, curl, n=26):
     return pts
 
 
-def ribbon(pts, w0, w1=0.8):
-    """a closed tapered outline around a centreline: w0 wide at the root, w1 at the tip"""
+def ribbon(pts, w0, w1=0.8, cap=0.0):
+    """a closed tapered outline around a centreline: w0 wide at the root, w1 at the tip; `cap` > 0 rounds the root
+    into a half-ellipse that deep (as a fraction of the half width), so nested layers fade out at the root too"""
     left, right, n = [], [], len(pts)
     for i, (x, y) in enumerate(pts):
         a, b = pts[max(i - 1, 0)], pts[min(i + 1, n - 1)]
@@ -118,7 +139,17 @@ def ribbon(pts, w0, w1=0.8):
         t = i / (n - 1.0)
         hw = (w0 * (1 - t) ** 0.85 + w1 * t) / 2
         left.append((x + nx * hw, y + ny * hw)); right.append((x - nx * hw, y - ny * hw))
-    return (left + right[::-1])[::-1]   # clockwise on screen (y down): a feathered fill draws only clockwise contours
+    out = left + right[::-1]
+    if cap > 0:   # from the root's right edge round the back to its left edge
+        (x0, y0), (x1, y1) = pts[0], pts[1]
+        ln = math.hypot(x1 - x0, y1 - y0) or 1.0
+        ux, uy = (x1 - x0) / ln, (y1 - y0) / ln
+        nx, ny, hw = -uy, ux, w0 / 2.0
+        for k in range(1, 8):
+            ph = -math.pi / 2 + math.pi * k / 8.0
+            out.append((x0 + nx * hw * math.sin(ph) - ux * hw * cap * math.cos(ph),
+                        y0 + ny * hw * math.sin(ph) - uy * hw * cap * math.cos(ph)))
+    return out
 
 
 def build(preview=None, backdrop=False):
@@ -146,34 +177,40 @@ def build(preview=None, backdrop=False):
     for i, (side, y, ln, lift, _, _) in enumerate(WISPS):
         node_open(d, L, Q, 'wisp%d' % i, CX + side * 40, y, opacity=0, sx=side * 0.3, rot=0)
         pts = [(ln * t, -ln * 0.16 * math.sin(math.pi * t) - ln * 0.10 * t * t) for t in [k / 15.0 for k in range(16)]]
-        # (a Feather draws nothing on a gradient paint, and on a path only with fillRule clockwise and clockwise points)
-        L.append('%s  <Shape name="core">' % Q); poly_path(L, Q + '    ', ribbon(pts, 5, 0.5))
-        L.append('%s    <Fill fillRule="clockwise" blendModeValue="12" name="f"><SolidColor colorValue="AA%s" name="c"/><Feather strength="3" name="fe"/></Fill>' % (Q, LILAC))
-        L.append('%s  </Shape>' % Q)
-        L.append('%s  <Shape name="w">' % Q); poly_path(L, Q + '    ', ribbon(pts, 18, 1.0))
-        L.append('%s    <Fill fillRule="clockwise" name="f"><SolidColor colorValue="DD%s" name="c"/><Feather strength="7" name="fe"/></Fill>' % (Q, SMOKE_LIT))
-        L.append('%s  </Shape>' % Q)
+        # (no feather: the web runtime draws a feather hard. Nested ribbons, dense and narrow inside faint and wide)
+        for j, (w0, tip, al) in enumerate(WISP_CORE):
+            L.append('%s  <Shape name="core%d">' % (Q, j)); poly_path(L, Q + '    ', ribbon(pts, w0, tip, cap=0.6))
+            L.append('%s    <Fill blendModeValue="12" name="f"><SolidColor colorValue="%s%s" name="c"/></Fill>' % (Q, al, LILAC))
+            L.append('%s  </Shape>' % Q)
+        for j, (w0, tip, al) in enumerate(WISP_BODY):
+            L.append('%s  <Shape name="w%d">' % (Q, j)); poly_path(L, Q + '    ', ribbon(pts, w0, tip, cap=0.6))
+            L.append('%s    <Fill name="f"><SolidColor colorValue="%s%s" name="c"/></Fill>' % (Q, al, SMOKE_LIT))
+            L.append('%s  </Shape>' % Q)
         L.append('%s</Node>' % Q)
     # the shock rings on the ground
-    ring(d, L, Q, 'shock', CX, FEET_Y + 8, 100, 'FF' + LILAC, 5, 5, squash=0.24)
-    ring(d, L, Q, 'shock2', CX, FEET_Y + 8, 100, 'AA' + VIOLET, 9, 12, squash=0.24)
+    soft_ring(d, L, Q, 'shock', CX, FEET_Y + 8, 100, 'A0' + LILAC, 1.5, 6, squash=0.24)
+    soft_ring(d, L, Q, 'shock2', CX, FEET_Y + 8, 100, '6A' + VIOLET, 2.5, 13, squash=0.24)
     # tendrils: a dark body over a soft violet glow
     for i, (bx, by, h, side, bow, cu, _, wd) in enumerate(TENDRILS):
         pts = curve(h, side, bow, cu)
-        outline = ribbon(pts, wd, 1.2)
         node_open(d, L, Q, 'tendril%d' % i, bx, by, opacity=0, sx=0.6, sy=0.05)
-        # a thin lit vein along the spine, drawn on with a trim; the dark body; a violet rim glow under it
+        # a thin lit vein along the spine, drawn on with a trim (one per layer, keyed alike); the dark body; a violet
+        # rim glow under it. No feathers (the web runtime draws them hard): nested layers, dense and narrow inside
         L.append('%s  <Shape name="vein">' % Q); poly_path(L, Q + '    ', pts[:-2], closed=False)
-        L.append('%s    <Stroke thickness="2" cap="round" join="round" blendModeValue="12" name="s"><SolidColor colorValue="55%s" name="c"/>'
-                 '<Feather strength="1.5" name="fe"/><TrimPath start="0" end="0" modeValue="1" name="t" id="%s"/></Stroke>' % (Q, LILAC, d.id('vein%d' % i)))
-        d.rest('vein%d' % i, 'end', 0.0); d.rest('vein%d' % i, 'start', 0.0)
+        for j, (th, al) in enumerate(VEIN_LAYERS):
+            vk = 'vein%d' % i + ('_%d' % j if j else '')
+            L.append('%s    <Stroke thickness="%s" cap="round" join="round" blendModeValue="12" name="s%d"><SolidColor colorValue="%s%s" name="c"/>'
+                     '<TrimPath start="0" end="0" modeValue="1" name="t" id="%s"/></Stroke>' % (Q, fmt(th), j, al, LILAC, d.id(vk)))
+            d.rest(vk, 'end', 0.0); d.rest(vk, 'start', 0.0)
         L.append('%s  </Shape>' % Q)
-        L.append('%s  <Shape name="body">' % Q); poly_path(L, Q + '    ', outline)
-        L.append('%s    <Fill fillRule="clockwise" name="f"><SolidColor colorValue="F0%s" name="c"/><Feather strength="7" name="fe"/></Fill>' % (Q, SMOKE))
-        L.append('%s  </Shape>' % Q)
-        L.append('%s  <Shape name="glow">' % Q); poly_path(L, Q + '    ', ribbon(pts, wd + 16, 8))
-        L.append('%s    <Fill fillRule="clockwise" blendModeValue="12" name="f"><SolidColor colorValue="44%s" name="c"/><Feather strength="18" name="fe"/></Fill>' % (Q, VIOLET))
-        L.append('%s  </Shape>' % Q)
+        for j, (dw, tip, al) in enumerate(BODY_LAYERS):
+            L.append('%s  <Shape name="body%d">' % (Q, j)); poly_path(L, Q + '    ', ribbon(pts, max(3.0, wd + dw), tip, cap=0.7))
+            L.append('%s    <Fill name="f"><SolidColor colorValue="%s%s" name="c"/></Fill>' % (Q, al, SMOKE))
+            L.append('%s  </Shape>' % Q)
+        for j, (dw, tip, al) in enumerate(GLOW_LAYERS):
+            L.append('%s  <Shape name="glow%d">' % (Q, j)); poly_path(L, Q + '    ', ribbon(pts, wd + dw, tip, cap=0.7))
+            L.append('%s    <Fill blendModeValue="12" name="f"><SolidColor colorValue="%s%s" name="c"/></Fill>' % (Q, al, VIOLET))
+            L.append('%s  </Shape>' % Q)
         L.append('%s</Node>' % Q)
     for i, (x, y, r, _, _) in enumerate(PUFFS):
         soft_disc(d, L, Q, 'puff%d' % i, x, y, r, [('C0' + SMOKE_LIT, 0), ('60' + SMOKE, 0.5), ('00' + SMOKE, 1)], squash=1.3)
@@ -182,8 +219,8 @@ def build(preview=None, backdrop=False):
     for i, (x, y, r, sq, _, _, _) in enumerate(SMOKE_BLOBS):
         soft_disc(d, L, Q, 'smoke%d' % i, x, y, r, [('F0' + SMOKE, 0), ('B0' + SMOKE_DEEP, 0.5), ('00' + SMOKE_DEEP, 1)], squash=sq)
     # rings that gather inward before the burst
-    ring(d, L, Q, 'gather0', CX, CORE_Y, 150, '88' + VIOLET, 26, 24)
-    ring(d, L, Q, 'gather1', CX, CORE_Y, 150, '66' + LILAC, 12, 14)
+    soft_ring(d, L, Q, 'gather0', CX, CORE_Y, 150, '58' + VIOLET, 8, 26)
+    soft_ring(d, L, Q, 'gather1', CX, CORE_Y, 150, '40' + LILAC, 4, 14)
     # the flash and the halo behind the figure
     soft_disc(d, L, Q, 'flash', CX, CORE_Y + 20, 340, [('FF' + LILAC, 0), ('AA' + VIOLET, 0.42), ('00' + VIOLET, 1)], squash=1.08, additive=True)
     soft_disc(d, L, Q, 'halo', CX, CORE_Y, 330, [('99' + VIOLET, 0), ('44' + VIOLET, 0.5), ('00' + VIOLET, 1)], squash=1.12, additive=True)
@@ -228,8 +265,9 @@ def build(preview=None, backdrop=False):
         a.k(k, 'rotation', [(0, side * 0.12, 'hold'), (f0, side * 0.12, 'io'), (f0 + grow, -side * 0.02 + sway, 'io'), (I, 0, 'out'), (I + 30, side * 0.42, 'hold')])
         a.k(k, 'y', [(0, by + 40, 'hold'), (f0, by + 40, 'out'), (f0 + grow, by, 'hold'), (I, by, 'out'), (I + 30, by - 26, 'hold')])
         a.k(k, 'x', [(0, bx, 'hold'), (I, bx, 'out'), (I + 30, bx + side * 34, 'hold')])
-        a.k('vein%d' % i, 'end', [(0, 0, 'hold'), (f0 + 6, 0, 'io'), (f0 + grow + 6, 1, 'hold')])
-        a.k('vein%d' % i, 'start', [(0, 0, 'hold'), (I, 0, 'out'), (I + 26, 1, 'hold')])
+        for vk in ['vein%d' % i] + ['vein%d_%d' % (i, j) for j in range(1, len(VEIN_LAYERS))]:
+            a.k(vk, 'end', [(0, 0, 'hold'), (f0 + 6, 0, 'io'), (f0 + grow + 6, 1, 'hold')])
+            a.k(vk, 'start', [(0, 0, 'hold'), (I, 0, 'out'), (I + 26, 1, 'hold')])
     # the gathering: two rings close in on the figure while the halo pulses twice
     for j, (s0, s1) in enumerate(((36, 74), (60, I))):
         k = 'gather%d' % j

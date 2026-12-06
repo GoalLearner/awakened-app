@@ -17,6 +17,8 @@ showcase  (artboard 400 x 400, centred on the Wardrobe medallion `.wx-med`)
   number   tier     0 violet (#8b5cf6 / #c4b5fd), 1 gold (#F5B842 / #FFF4D6: two shock rings, more motes)
   event    settled  fired at the end (1.2 s, both tiers); by then everything has faded to alpha 0
   Entry draws nothing; the rest state draws nothing.
+  No Feather anywhere (the web runtime ignores it and draws the shape hard): the ring's glow is nested additive strokes
+  sharing the trims, the light sweep is a radial gradient that fades to clear by itself.
 """
 import argparse, math, os, sys
 
@@ -46,10 +48,30 @@ TIER = {
 }
 
 
+# soft edges without Feather. (A Feather of strength s blurs like a gaussian of sigma s / 2 in the CLI; the web runtime
+# ignores it.) The ring's glow was a 7-wide stroke with Feather 7: here six nested additive strokes, narrow and dense
+# inside, wide and faint outside, each with the same draw-on trim (fitted to the old glow's measured cross-section, and
+# six, not four, so the round caps at the trace's head step down softly): (width, alpha hex of the main colour)
+GLOW_LAYERS = [(4.5, '22'), (7.5, '25'), (10.5, '2A'), (14.5, '21'), (18.5, '0C'), (20.5, '09')]
+TRIM_G = tuple('trimG' if j == 0 else 'trimG%d' % j for j in range(len(GLOW_LAYERS)))
+# the light sweep: a soft lens (a round radial gradient, squashed across the band) instead of a hard-ended bar.
+# half_len along the band, half_w across it; its centre travels from -travel to +travel (x and y, top-left to
+# bottom-right); ramp = the share of the crossing it spends fading in, and again fading out; stops = (position, share of
+# the tier's peak alpha)
+SWEEP = dict(half_len=66, half_w=28, travel=28, ramp=0.42, stops=[(0, 1.0), (0.3, 0.95), (0.6, 0.6), (0.85, 0.15), (1, 0.0)])
+
+
 def palette(tier):
+    """role -> ARGB for a tier: 'main' / 'alt', 'main@XX' (the main colour at alpha hex XX), 'sweep@k' (the light colour
+    at k times the tier's sweep peak)"""
     m, a = COLOUR[tier]
-    return lambda role: {'main': 'FF' + m, 'alt': 'FF' + a, 'mainAA': 'AA' + m, 'main66': '66' + m, 'main40': '40' + m,
-                         'main00': '00' + m, 'alt00': '00' + a, 'altSweep': '%02X' % int(255 * TIER[tier]['sweep'][2]) + a}[role]
+    peak = TIER[tier]['sweep'][2]
+
+    def role(r):
+        if r.startswith('main@'): return r[5:] + m
+        if r.startswith('sweep@'): return '%02X' % int(255 * peak * float(r[6:])) + a
+        return {'main': 'FF' + m, 'alt': 'FF' + a}[r]
+    return role
 
 
 def smooth(u, ease=(0.45, 0, 0.55, 1)):
@@ -87,21 +109,17 @@ def build(preview=None):
     # the head of the trace
     node_open(d, L, Q, 'arm', 0, 0)                 # turns the head round the ring with the trim's own ease
     node_open(d, L, Q, 'head', 0, -RING_R, opacity=0)
+    # (the head and the flares once carried feathered discs; a feathered non-zero fill draws nothing in the CLI and a hard
+    # gold blob in the web runtime, so they are gone and the CLI look is unchanged)
     L.append('%s  <Shape name="headCore"><Ellipse width="6" height="6" name="e"/><Fill name="f"><SolidColor colorValue="FFFFFFFF" name="c"/></Fill></Shape>' % Q)
-    L.append('%s  <Shape name="headGlow"><Ellipse width="24" height="24" name="e"/><Fill blendModeValue="12" name="f">' % Q)
-    solid(d, L, Q + '    ', 'headGlowC', 'FFFFFFFF', 'mainAA'); L.append('%s    <Feather strength="7" name="fe"/>' % Q)
-    L.append('%s  </Fill></Shape>' % Q)
     L.append('%s</Node>' % Q)
     L.append('%s</Node>' % Q)
-    # gem flares: a thin four-point star over a soft disc, at each gem
+    # gem flares: a thin four-point star at each gem
     for g, deg in GEMS:
         a = math.radians(deg)
         node_open(d, L, Q, 'flare_' + g, RING_R * math.cos(a), RING_R * math.sin(a), opacity=0, sx=0.2, sy=0.2)
         L.append('%s  <Shape name="star"><Star width="40" height="40" points="4" innerRadius="0.12" name="p"/><Fill name="f">' % Q)
         solid(d, L, Q + '    ', 'flareStar_' + g, 'FFFFFFFF', 'alt'); L.append('%s  </Fill></Shape>' % Q)
-        L.append('%s  <Shape name="disc"><Ellipse width="22" height="22" name="e"/><Fill blendModeValue="12" name="f">' % Q)
-        solid(d, L, Q + '    ', 'flareDisc_' + g, 'FFFFFFFF', 'mainAA'); L.append('%s    <Feather strength="6" name="fe"/>' % Q)
-        L.append('%s  </Fill></Shape>' % Q)
         L.append('%s</Node>' % Q)
     # motes
     for i in range(MOTES):
@@ -118,10 +136,12 @@ def build(preview=None):
     L.append('%s      <TrimPath start="0" end="0" modeValue="1" name="t" id="%s"/>' % (Q, d.id('trim'))); d.rest('trim', 'end', 0.0)
     L.append('%s    </Stroke></Shape>' % Q)
     L.append('%s  <Shape name="traceGlow"><Ellipse width="%d" height="%d" name="e"/>' % (Q, RING_D, RING_D))
-    L.append('%s    <Stroke thickness="7" cap="round" blendModeValue="12" name="s">' % Q); solid(d, L, Q + '      ', 'traceGlowC', 'FFFFFFFF', 'main')
-    L.append('%s      <Feather strength="7" name="fe"/>' % Q)
-    L.append('%s      <TrimPath start="0" end="0" modeValue="1" name="t" id="%s"/>' % (Q, d.id('trimG'))); d.rest('trimG', 'end', 0.0)
-    L.append('%s    </Stroke></Shape>' % Q)
+    for j, (th, al) in enumerate(GLOW_LAYERS):
+        L.append('%s    <Stroke thickness="%s" cap="round" blendModeValue="12" name="s%d">' % (Q, fmt(th), j))
+        solid(d, L, Q + '      ', 'traceGlowC%d' % j, 'FFFFFFFF', 'main@' + al)
+        L.append('%s      <TrimPath start="0" end="0" modeValue="1" name="t" id="%s"/>' % (Q, d.id(TRIM_G[j]))); d.rest(TRIM_G[j], 'end', 0.0)
+        L.append('%s    </Stroke>' % Q)
+    L.append('%s  </Shape>' % Q)
     L.append('%s</Node>' % Q)
     # shock rings leaving the frame
     for j in range(2):
@@ -129,16 +149,20 @@ def build(preview=None):
         L.append('%s  <Shape name="r"><Ellipse width="%d" height="%d" name="e"/><Stroke thickness="2.2" transformAffectsStroke="false" name="s">' % (Q, FRAME_D, FRAME_D))
         solid(d, L, Q + '    ', 'shockC%d' % j, 'FFFFFFFF', 'alt'); L.append('%s  </Stroke></Shape>' % Q)
         L.append('%s</Node>' % Q)
-    # the light sweep: a soft diagonal band, clipped to the frame's circle, crossing the portrait once
+    # the light sweep: a soft diagonal lens, clipped to the frame's circle, crossing the portrait once. It fades to clear
+    # by itself (a round radial gradient squashed across the band), so neither its sides nor its ends are ever a hard edge
     node_open(d, L, Q, 'sweep', 0, 0, opacity=0)
     L.append('%s  <ClippingShape sourceId="%s" name="clip"/>' % (Q, d.id('sweepMask')))
     L.append('%s  <Shape name="sweepMask" id="%s"><Ellipse width="%d" height="%d" name="e"/></Shape>' % (Q, d.id('sweepMask'), FRAME_D - 8, FRAME_D - 8))
-    node_open(d, L, Q + '  ', 'band', -90, -90, rot=math.pi / 4)
-    L.append('%s    <Shape name="bandS"><Rectangle width="54" height="240" name="r"/><Fill name="f">' % Q)
-    L.append('%s      <LinearGradient startX="-27" startY="0" endX="27" endY="0" name="g">' % Q)
-    gradient_stops(d, L, Q + '        ', 'bandG', [(0, 'FFFFFFFF', 'alt00'), (0.5, 'FFFFFFFF', 'altSweep'), (1, 'FFFFFFFF', 'alt00')])
-    L.append('%s      </LinearGradient>' % Q)
-    L.append('%s    </Fill></Shape>' % Q)
+    hl, tv = SWEEP['half_len'], SWEEP['travel']
+    node_open(d, L, Q + '  ', 'band', -tv, -tv, rot=math.pi / 4)
+    L.append('%s    <Node scaleX="%s" scaleY="1" name="lens">' % (Q, fmt(SWEEP['half_w'] / float(hl))))
+    L.append('%s      <Shape name="bandS"><Ellipse width="%s" height="%s" name="e"/><Fill name="f">' % (Q, fmt(2 * hl), fmt(2 * hl)))
+    L.append('%s        <RadialGradient startX="0" startY="0" endX="%s" endY="0" name="g">' % (Q, fmt(hl)))
+    gradient_stops(d, L, Q + '          ', 'bandG', [(pos, 'FFFFFFFF', 'sweep@%g' % k) for pos, k in SWEEP['stops']])
+    L.append('%s        </RadialGradient>' % Q)
+    L.append('%s      </Fill></Shape>' % Q)
+    L.append('%s    </Node>' % Q)
     L.append('%s  </Node>' % Q)
     L.append('%s</Node>' % Q)
     L.append('%s</Node>' % P)   # stage
@@ -157,7 +181,7 @@ def build(preview=None):
         end = t['dur']
         r0, r1 = t['trace']
         # the trace: draws on clockwise from N, swells as it closes, fades
-        for tk in ('trim', 'trimG'):
+        for tk in ('trim',) + TRIM_G:
             a.k(tk, 'end', [(0, 0, 'hold'), (r0, 0, 'io'), (r1, 1, 'hold')])
         a.k('trace', 'opacity', [(0, 0, 'hold'), (r0, 1, 'hold'), (r1 + 4, 1, 'io'), (t['traceGone'], 0, 'hold')])
         a.k('arm', 'rotation', [(0, 0, 'hold'), (r0, 0, 'io'), (r1, 2 * math.pi, 'hold')])
@@ -213,9 +237,10 @@ def build(preview=None):
             a.k(key, 'opacity', [(0, 0, 'hold'), (f0, 0, 'out'), (f0 + 4, 1, 'io'), (f0 + int((f1 - f0) * 0.5), 0.9, 'in'), (f1, 0, 'hold')])
         # the sweep crosses the portrait once, top-left to bottom-right
         w0, w1, peak = t['sweep']
-        a.k('sweep', 'opacity', [(0, 0, 'hold'), (w0, 1, 'hold'), (w1, 0, 'hold')])
-        a.k('band', 'x', [(0, -90, 'hold'), (w0, -90, 'io'), (w1, 90, 'hold')])
-        a.k('band', 'y', [(0, -90, 'hold'), (w0, -90, 'io'), (w1, 90, 'hold')])
+        tv, rf = SWEEP['travel'], int(round((w1 - w0) * SWEEP['ramp']))
+        a.k('sweep', 'opacity', [(0, 0, 'hold'), (w0, 0, 'io'), (w0 + rf, 1, 'hold'), (w1 - rf, 1, 'io'), (w1, 0, 'hold')])
+        a.k('band', 'x', [(0, -tv, 'hold'), (w0, -tv, 'io'), (w1, tv, 'hold')])
+        a.k('band', 'y', [(0, -tv, 'hold'), (w0, -tv, 'io'), (w1, tv, 'hold')])
         r = Anim(d, 'rest_%d' % tier, 1, LY)
         tint_keys(d, r, palette(tier))
         for key in blank:

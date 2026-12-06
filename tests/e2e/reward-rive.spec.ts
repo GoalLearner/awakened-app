@@ -9,7 +9,9 @@
  *     relic's tier, the rig rests, hands the screen its card and is torn down (nothing left drawing); a tap fast-forwards
  *     it; the rank-up plays from the old letter to the new one and hands the badge back; the division-up plays the short
  *     version without the marks; a rig whose file fails to load hands each screen back its own animation;
- *   - the owner's Settings preview plays the three relic reveals, a rank-up and the division screens and saves nothing;
+ *   - the owner's Settings preview plays the three relic reveals, a rank-up, the division screens, LEVEL UP at its three
+ *     tiers, a win payout, ARISE and the stage moments (STRIKE, flame, Wardrobe, logo, hunter, wisps, XP bar), and saves
+ *     nothing;
  *   - the kill switches (BATTLE_FEEL.rive.drops.enabled, BATTLE_FEEL.rive.rankUp.enabled) put each screen back as it
  *     was; reduced motion never starts a rig; mythic keeps its Eclipse Coronation unless it is added to drops.tiers.
  */
@@ -49,7 +51,12 @@ async function standIn(page: Page, opts: { fail?: boolean } = {}) {
   await page.addInitScript((fail) => {
     const w = window as any;
     w.__rigs = [];
-    const INS: Record<string, string[]> = { Reveal: ['rarity', 'open', 'skip'], Rank: ['fromRank', 'toRank', 'division', 'marks', 'play'] };
+    const INS: Record<string, string[]> = {
+      Reveal: ['rarity', 'open', 'skip'], Rank: ['fromRank', 'toRank', 'division', 'marks', 'play'],
+      // batches 2 and 3 (the Settings preview plays them too): tests/e2e/rive-moments.spec.ts
+      Strike: ['strike', 'tier'], Flame: ['tier', 'risk', 'play', 'tierUp'], Arise: ['rise'], Show: ['play', 'tier'], Forge: ['play'], Idle: ['play'],
+      Level: ['play', 'tier'], Wisp: ['march', 'rest', 'stir'], Payout: ['play', 'kind'], Bar: ['pos', 'gain', 'cross'],
+    };
     w.rive = {
       RuntimeLoader: { setWasmUrl() {} },
       EventType: { RiveEvent: 'riveevent' },
@@ -62,7 +69,10 @@ async function standIn(page: Page, opts: { fail?: boolean } = {}) {
         const emit = (n: string, ms: number) => setTimeout(() => { if (!self.cleaned && on) on({ data: { name: n } }); }, ms);
         const mk = (n: string) => ({ name: n, value: 0, fire() {
           self.fired.push(n);
-          if (n === 'open' || n === 'play') { emit(n === 'open' ? 'burst' : 'impact', 150); emit('settled', 600); }
+          if (n === 'open' || n === 'play' || n === 'tierUp') { emit(n === 'open' ? 'burst' : self.sm === 'Payout' ? 'arrive' : 'impact', 150); emit('settled', 600); }
+          else if (n === 'strike') { emit('hit', 100); emit('settled', 400); }
+          else if (n === 'rise') { emit('impact', 500); emit('settled', 900); }
+          else if (n === 'march' || n === 'rest' || n === 'stir' || n === 'gain' || n === 'cross') emit('settled', 500);
           if (n === 'skip') emit('settled', 60);
         } });
         self.ins = (INS[o.stateMachines] || []).map(mk);
@@ -71,7 +81,7 @@ async function standIn(page: Page, opts: { fail?: boolean } = {}) {
         self.resizeDrawingSurfaceToCanvas = () => {};
         w.__rigs.push(self);
         if (fail) { setTimeout(() => o.onLoadError && o.onLoadError(), 0); return; }
-        ['relic', 'letterOld', 'letterNew'].forEach((nm) => { try { if (o.assetLoader({ isImage: true, name: nm, setRenderImage() { self.images.push(nm); } })) { /* supplied */ } } catch (_) {} });
+        ['relic', 'letterOld', 'letterNew', 'hunter'].forEach((nm) => { try { if (o.assetLoader({ isImage: true, name: nm, setRenderImage() { self.images.push(nm); } })) { /* supplied */ } } catch (_) {} });
         const g = o.canvas.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(o.canvas.width / 3, o.canvas.height / 3, o.canvas.width / 3, o.canvas.height / 3);
         setTimeout(() => o.onLoad && o.onLoad(), 0);
       },
@@ -190,6 +200,7 @@ test.describe('reward rigs', () => {
   });
 
   test("the owner's Settings preview plays every reward animation in turn and saves nothing", async ({ page }) => {
+    test.setTimeout(120000);
     await standIn(page);
     await boot(page);
     const snap = () => page.evaluate(() => { const o: Record<string, string> = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i)!; o[k] = localStorage.getItem(k)!; } return o; });
@@ -211,9 +222,64 @@ test.describe('reward rigs', () => {
     expect(await page.locator('#rankup-souls-line').getAttribute('class')).toContain('hidden');
     await expect(page.locator('canvas.rr-rive')).toHaveCount(0, { timeout: 4000 });
     await page.locator('#rankup-continue').click();
-    await expect(page.locator('.divup canvas.rr-rive')).toHaveCount(1, { timeout: 5000 });
+    // both division screens
+    for (let n = 0; n < 2; n++) {
+      await expect(page.locator('.divup canvas.rr-rive')).toHaveCount(1, { timeout: 5000 });
+      await expect(page.locator('canvas.rr-rive')).toHaveCount(0, { timeout: 4000 });
+      await page.waitForTimeout(300);
+      await page.locator('#divup-screen').click();
+      await expect(page.locator('#divup-screen')).toHaveClass(/hidden/, { timeout: 2000 });
+    }
+    // LEVEL UP at tiers 0, 1 and 2 (STAT MASTERED), on the rig
+    for (const tier of [0, 1, 2]) {
+      await page.waitForFunction((n) => (window as any).__rigs.filter((r: any) => r.sm === 'Level').length === n, tier + 1, { timeout: 5000 });
+      expect((await rig(page, 'Level'))!.ins.tier).toBe(tier);
+      await expect(page.locator('#statup-ov .statup-kick')).toHaveText(tier === 2 ? 'STAT MASTERED' : 'LEVEL UP');
+      await expect(page.locator('#statup-ov .statup-bonus')).toHaveCount(tier ? 1 : 0);
+      await page.waitForTimeout(600);
+      await page.locator('#statup-ov').click();
+    }
+    // a solo win: the payout plays on the XP and the souls cells
+    await expect(page.locator('#boss-result-overlay .hr-rc.hr-xp')).toHaveCount(1, { timeout: 5000 });
+    await page.waitForFunction(() => (window as any).__rigs.filter((r: any) => r.sm === 'Payout').length === 2, null, { timeout: 8000 });
+    expect(await page.evaluate(() => (window as any).__rigs.filter((r: any) => r.sm === 'Payout').map((r: any) => r.ins.find((i: any) => i.name === 'kind').value))).toEqual([0, 1]);
+    await expect(page.locator('#boss-result-overlay .hr-hint.hr-on')).toHaveCount(1, { timeout: 4000 });
+    await page.locator('#boss-result-overlay .hr-frame').click({ position: { x: 195, y: 100 } });
+    await expect(page.locator('#boss-result-overlay')).toHaveClass(/hidden/, { timeout: 2000 });
+    // ARISE: the word lands on the rig's impact; a tap after it seals and moves on
+    await expect(page.locator('.arise-overlay')).toHaveCount(1, { timeout: 3000 });
+    await expect.poll(() => rig(page, 'Arise').then((r) => r && r.fired), { timeout: 4000 }).toEqual(['rise']);
+    await expect(page.locator('.arise-word')).toHaveText('ARISE.', { timeout: 3000 });
+    await expect(page.locator('.arise-name')).toContainText('has joined your army', { timeout: 3000 });
+    await page.waitForTimeout(1500);
+    await page.locator('.arise-overlay').click();
+    await expect(page.locator('.arise-overlay')).toHaveCount(0, { timeout: 2000 });
+    // the moments on the plain stage, each tapped on after it played
+    const count = (sm: string) => page.evaluate((sm) => (window as any).__rigs.filter((r: any) => r.sm === sm).length, sm);
+    const all = (sm: string) => page.evaluate((sm) => (window as any).__rigs.filter((r: any) => r.sm === sm).map((r: any) => ({ fired: r.fired, ins: Object.fromEntries(r.ins.map((i: any) => [i.name, i.value])) })), sm);
+    const STAGE: [string, string, string, number][] = [['strike', 'STRIKE', 'Strike', 2], ['flame', 'PACT FLAME', 'Flame', 2], ['showcase', 'WARDROBE', 'Show', 2],
+      ['logo', 'LAUNCH LOGO', 'Forge', 1], ['hunter', 'STATUS HUNTER', 'Idle', 1], ['wisp', 'SHADOW ARMY', 'Wisp', 3], ['xpbar', 'XP BAR', 'Bar', 2]];
+    const logoBefore = await count('Forge');   // a launch may have played the logo already
+    for (const [on, label, sm, n] of STAGE) {
+      await expect(page.locator('.rrpv')).toHaveAttribute('data-rrpv', on, { timeout: 3000 });
+      await expect(page.locator('.rrpv-kick')).toHaveText(label);
+      await expect(page.locator('.rrpv-tap')).toHaveText('TAP TO CONTINUE');
+      await expect.poll(() => count(sm), { timeout: 6000 }).toBe(n + (sm === 'Forge' ? logoBefore : 0));
+      if (sm === 'Strike' || sm === 'Show') expect(await page.evaluate(() => getComputedStyle(document.getElementById('rr-layer')!).zIndex)).toBe('901');
+      await page.waitForTimeout(700);
+      await page.locator('.rrpv').click();
+    }
+    await expect(page.locator('.rrpv')).toHaveCount(0);
+    expect((await all('Strike')).map((r) => r.ins.tier)).toEqual([0, 1]);
+    expect((await all('Flame')).map((r) => [r.fired, r.ins.tier, r.ins.risk])).toEqual([[['tierUp'], 3, false], [['play'], 1, true]]);
+    expect((await all('Show')).map((r) => r.ins.tier)).toEqual([1, 0]);
+    expect((await all('Wisp')).map((r) => r.fired)).toEqual([['stir'], ['march'], ['rest']]);
+    expect((await all('Bar')).map((r) => r.fired)).toEqual([['gain'], ['gain', 'cross']]);
+    expect(await page.evaluate(() => document.getElementById('rr-layer')!.style.zIndex)).toBe('60');
     // nothing was granted, queued or recorded
     const after = await snap();
+    const shadows = (o: Record<string, string>) => Object.keys((JSON.parse(o.hb_shadows_v1 || '{}').extracted) || {}).sort();
+    expect(shadows(after)).toEqual(shadows(before));   // ARISE saved no shadow
     // these change in the same window with no preview at all (first-run defaults, a debug log, the cloud clock)
     const BACKGROUND = ['hb_health_verify_debug_v1', 'hb_shadows_v1', 'hb_cloud_last_local_change_at', 'hb_hall_greet_date', 'hb_pilgrim_arc_v1', 'hb_earn_bg_seen_v1'];
     const changed = Object.keys({ ...before, ...after }).filter((k) => before[k] !== after[k] && !BACKGROUND.includes(k));

@@ -6,231 +6,235 @@
     <Node x="0" y="0" rotation="0" scaleX="1" scaleY="1" opacity="1" name="arm" id="0:16">
     <Node x="0" y="-102" rotation="0" scaleX="1" scaleY="1" opacity="0" name="head" id="0:17">
       <Shape name="headCore"><Ellipse width="6" height="6" name="e"/><Fill name="f"><SolidColor colorValue="FFFFFFFF" name="c"/></Fill></Shape>
-      <Shape name="headGlow"><Ellipse width="24" height="24" name="e"/><Fill blendModeValue="12" name="f">
-        <SolidColor colorValue="FFFFFFFF" name="c" id="0:18"/>
-        <Feather strength="7" name="fe"/>
-      </Fill></Shape>
     </Node>
     </Node>
-    <Node x="0" y="-102" rotation="0" scaleX="0.2" scaleY="0.2" opacity="0" name="flare_n" id="0:19">
+    <Node x="0" y="-102" rotation="0" scaleX="0.2" scaleY="0.2" opacity="0" name="flare_n" id="0:18">
       <Shape name="star"><Star width="40" height="40" points="4" innerRadius="0.12" name="p"/><Fill name="f">
-        <SolidColor colorValue="FFFFFFFF" name="c" id="0:20"/>
-      </Fill></Shape>
-      <Shape name="disc"><Ellipse width="22" height="22" name="e"/><Fill blendModeValue="12" name="f">
-        <SolidColor colorValue="FFFFFFFF" name="c" id="0:21"/>
-        <Feather strength="6" name="fe"/>
+        <SolidColor colorValue="FFFFFFFF" name="c" id="0:19"/>
       </Fill></Shape>
     </Node>
-    <Node x="102" y="0" rotation="0" scaleX="0.2" scaleY="0.2" opacity="0" name="flare_e" id="0:22">
+    <Node x="102" y="0" rotation="0" scaleX="0.2" scaleY="0.2" opacity="0" name="flare_e" id="0:20">
+      <Shape name="star"><Star width="40" height="40" points="4" innerRadius="0.12" name="p"/><Fill name="f">
+        <SolidColor colorValue="FFFFFFFF" name="c" id="0:21"/>
+      </Fill></Shape>
+    </Node>
+    <Node x="0" y="102" rotation="0" scaleX="0.2" scaleY="0.2" opacity="0" name="flare_s" id="0:22">
       <Shape name="star"><Star width="40" height="40" points="4" innerRadius="0.12" name="p"/><Fill name="f">
         <SolidColor colorValue="FFFFFFFF" name="c" id="0:23"/>
       </Fill></Shape>
-      <Shape name="disc"><Ellipse width="22" height="22" name="e"/><Fill blendModeValue="12" name="f">
-        <SolidColor colorValue="FFFFFFFF" name="c" id="0:24"/>
-        <Feather strength="6" name="fe"/>
+    </Node>
+    <Node x="-102" y="0" rotation="0" scaleX="0.2" scaleY="0.2" opacity="0" name="flare_w" id="0:24">
+      <Shape name="star"><Star width="40" height="40" points="4" innerRadius="0.12" name="p"/><Fill name="f">
+        <SolidColor colorValue="FFFFFFFF" name="c" id="0:25"/>
       </Fill></Shape>
     </Node>
-    <Node x="0" y="102" rotation="0" scaleX="0.2" scaleY="0.2" opacity="0" name="flare_s" id="0:25">
-      <Shape name="star"><Star width="40" height="40" points="4" innerRadius="0.12" name="p"/><Fill name="f">
-        <SolidColor colorValue="FFFFFFFF" name="c" id="0:26"/>
-      </Fill></Shape>
-      <Shape name="disc"><Ellipse width="22" height="22" name="e"/><Fill blendModeValue="12" name="f">
+    <Node x="0" y="-102" rotation="0" scaleX="1" scaleY="1" opacity="0" name="mote0" id="0:26">
+      <Shape name="core"><Ellipse width="2.2" height="2.2" name="e"/><Fill name="f">
         <SolidColor colorValue="FFFFFFFF" name="c" id="0:27"/>
-        <Feather strength="6" name="fe"/>
       </Fill></Shape>
     </Node>
-    <Node x="-102" y="0" rotation="0" scaleX="0.2" scaleY="0.2" opacity="0" name="flare_w" id="0:28">
-      <Shape name="star"><Star width="40" height="40" points="4" innerRadius="0.12" name="p"/><Fill name="f">
+    <Node x="0" y="-102" rotation="0" scaleX="1" scaleY="1" opacity="0" name="mote1" id="0:28">
+      <Shape name="core"><Ellipse width="3.1" height="3.1" name="e"/><Fill name="f">
         <SolidColor colorValue="FFFFFFFF" name="c" id="0:29"/>
       </Fill></Shape>
-      <Shape name="disc"><Ellipse width="22" height="22" name="e"/><Fill blendModeValue="12" name="f">
-        <SolidColor colorValue="FFFFFFFF" name="c" id="0:30"/>
-        <Feather strength="6" name="fe"/>
-      </Fill></Shape>
     </Node>
-    <Node x="0" y="-102" rotation="0" scaleX="1" scaleY="1" opacity="0" name="mote0" id="0:31">
-      <Shape name="core"><Ellipse width="2.2" height="2.2" name="e"/><Fill name="f">
-        <SolidColor colorValue="FFFFFFFF" name="c" id="0:32"/>
-      </Fill></Shape>
-    </Node>
-    <Node x="0" y="-102" rotation="0" scaleX="1" scaleY="1" opacity="0" name="mote1" id="0:33">
-      <Shape name="core"><Ellipse width="3.1" height="3.1" name="e"/><Fill name="f">
-        <SolidColor colorValue="FFFFFFFF" name="c" id="0:34"/>
-      </Fill></Shape>
-    </Node>
-    <Node x="0" y="-102" rotation="0" scaleX="1" scaleY="1" opacity="0" name="mote2" id="0:35">
+    <Node x="0" y="-102" rotation="0" scaleX="1" scaleY="1" opacity="0" name="mote2" id="0:30">
       <Shape name="core"><Ellipse width="4" height="4" name="e"/><Fill name="f">
-        <SolidColor colorValue="FFFFFFFF" name="c" id="0:36"/>
+        <SolidColor colorValue="FFFFFFFF" name="c" id="0:31"/>
       </Fill></Shape>
     </Node>
-    <Node x="0" y="-102" rotation="0" scaleX="1" scaleY="1" opacity="0" name="mote3" id="0:37">
+    <Node x="0" y="-102" rotation="0" scaleX="1" scaleY="1" opacity="0" name="mote3" id="0:32">
       <Shape name="core"><Ellipse width="2.65" height="2.65" name="e"/><Fill name="f">
-        <SolidColor colorValue="FFFFFFFF" name="c" id="0:38"/>
+        <SolidColor colorValue="FFFFFFFF" name="c" id="0:33"/>
       </Fill></Shape>
     </Node>
-    <Node x="0" y="-102" rotation="0" scaleX="1" scaleY="1" opacity="0" name="mote4" id="0:39">
+    <Node x="0" y="-102" rotation="0" scaleX="1" scaleY="1" opacity="0" name="mote4" id="0:34">
       <Shape name="core"><Ellipse width="3.55" height="3.55" name="e"/><Fill name="f">
-        <SolidColor colorValue="FFFFFFFF" name="c" id="0:40"/>
+        <SolidColor colorValue="FFFFFFFF" name="c" id="0:35"/>
       </Fill></Shape>
     </Node>
-    <Node x="0" y="-102" rotation="0" scaleX="1" scaleY="1" opacity="0" name="mote5" id="0:41">
+    <Node x="0" y="-102" rotation="0" scaleX="1" scaleY="1" opacity="0" name="mote5" id="0:36">
       <Shape name="core"><Ellipse width="2.2" height="2.2" name="e"/><Fill name="f">
-        <SolidColor colorValue="FFFFFFFF" name="c" id="0:42"/>
+        <SolidColor colorValue="FFFFFFFF" name="c" id="0:37"/>
       </Fill></Shape>
     </Node>
-    <Node x="0" y="-102" rotation="0" scaleX="1" scaleY="1" opacity="0" name="mote6" id="0:43">
+    <Node x="0" y="-102" rotation="0" scaleX="1" scaleY="1" opacity="0" name="mote6" id="0:38">
       <Shape name="core"><Ellipse width="3.1" height="3.1" name="e"/><Fill name="f">
-        <SolidColor colorValue="FFFFFFFF" name="c" id="0:44"/>
+        <SolidColor colorValue="FFFFFFFF" name="c" id="0:39"/>
       </Fill></Shape>
     </Node>
-    <Node x="0" y="-102" rotation="0" scaleX="1" scaleY="1" opacity="0" name="mote7" id="0:45">
+    <Node x="0" y="-102" rotation="0" scaleX="1" scaleY="1" opacity="0" name="mote7" id="0:40">
       <Shape name="core"><Ellipse width="4" height="4" name="e"/><Fill name="f">
-        <SolidColor colorValue="FFFFFFFF" name="c" id="0:46"/>
+        <SolidColor colorValue="FFFFFFFF" name="c" id="0:41"/>
       </Fill></Shape>
     </Node>
-    <Node x="0" y="-102" rotation="0" scaleX="1" scaleY="1" opacity="0" name="mote8" id="0:47">
+    <Node x="0" y="-102" rotation="0" scaleX="1" scaleY="1" opacity="0" name="mote8" id="0:42">
       <Shape name="core"><Ellipse width="2.65" height="2.65" name="e"/><Fill name="f">
-        <SolidColor colorValue="FFFFFFFF" name="c" id="0:48"/>
+        <SolidColor colorValue="FFFFFFFF" name="c" id="0:43"/>
       </Fill></Shape>
     </Node>
-    <Node x="0" y="-102" rotation="0" scaleX="1" scaleY="1" opacity="0" name="mote9" id="0:49">
+    <Node x="0" y="-102" rotation="0" scaleX="1" scaleY="1" opacity="0" name="mote9" id="0:44">
       <Shape name="core"><Ellipse width="3.55" height="3.55" name="e"/><Fill name="f">
-        <SolidColor colorValue="FFFFFFFF" name="c" id="0:50"/>
+        <SolidColor colorValue="FFFFFFFF" name="c" id="0:45"/>
       </Fill></Shape>
     </Node>
-    <Node x="0" y="-102" rotation="0" scaleX="1" scaleY="1" opacity="0" name="mote10" id="0:51">
+    <Node x="0" y="-102" rotation="0" scaleX="1" scaleY="1" opacity="0" name="mote10" id="0:46">
       <Shape name="core"><Ellipse width="2.2" height="2.2" name="e"/><Fill name="f">
-        <SolidColor colorValue="FFFFFFFF" name="c" id="0:52"/>
+        <SolidColor colorValue="FFFFFFFF" name="c" id="0:47"/>
       </Fill></Shape>
     </Node>
-    <Node x="0" y="-102" rotation="0" scaleX="1" scaleY="1" opacity="0" name="mote11" id="0:53">
+    <Node x="0" y="-102" rotation="0" scaleX="1" scaleY="1" opacity="0" name="mote11" id="0:48">
       <Shape name="core"><Ellipse width="3.1" height="3.1" name="e"/><Fill name="f">
-        <SolidColor colorValue="FFFFFFFF" name="c" id="0:54"/>
+        <SolidColor colorValue="FFFFFFFF" name="c" id="0:49"/>
       </Fill></Shape>
     </Node>
-    <Node x="0" y="-102" rotation="0" scaleX="1" scaleY="1" opacity="0" name="mote12" id="0:55">
+    <Node x="0" y="-102" rotation="0" scaleX="1" scaleY="1" opacity="0" name="mote12" id="0:50">
       <Shape name="core"><Ellipse width="4" height="4" name="e"/><Fill name="f">
-        <SolidColor colorValue="FFFFFFFF" name="c" id="0:56"/>
+        <SolidColor colorValue="FFFFFFFF" name="c" id="0:51"/>
       </Fill></Shape>
     </Node>
-    <Node x="0" y="-102" rotation="0" scaleX="1" scaleY="1" opacity="0" name="mote13" id="0:57">
+    <Node x="0" y="-102" rotation="0" scaleX="1" scaleY="1" opacity="0" name="mote13" id="0:52">
       <Shape name="core"><Ellipse width="2.65" height="2.65" name="e"/><Fill name="f">
-        <SolidColor colorValue="FFFFFFFF" name="c" id="0:58"/>
+        <SolidColor colorValue="FFFFFFFF" name="c" id="0:53"/>
       </Fill></Shape>
     </Node>
-    <Node x="0" y="0" rotation="0" scaleX="1" scaleY="1" opacity="0" name="trace" id="0:59">
+    <Node x="0" y="0" rotation="0" scaleX="1" scaleY="1" opacity="0" name="trace" id="0:54">
       <Shape name="traceCore"><Ellipse width="204" height="204" name="e"/>
         <Stroke thickness="2.2" cap="round" name="s">
-          <SolidColor colorValue="FFFFFFFF" name="c" id="0:60"/>
-          <TrimPath start="0" end="0" modeValue="1" name="t" id="0:61"/>
+          <SolidColor colorValue="FFFFFFFF" name="c" id="0:55"/>
+          <TrimPath start="0" end="0" modeValue="1" name="t" id="0:56"/>
         </Stroke></Shape>
       <Shape name="traceGlow"><Ellipse width="204" height="204" name="e"/>
-        <Stroke thickness="7" cap="round" blendModeValue="12" name="s">
-          <SolidColor colorValue="FFFFFFFF" name="c" id="0:62"/>
-          <Feather strength="7" name="fe"/>
-          <TrimPath start="0" end="0" modeValue="1" name="t" id="0:63"/>
-        </Stroke></Shape>
+        <Stroke thickness="4.5" cap="round" blendModeValue="12" name="s0">
+          <SolidColor colorValue="FFFFFFFF" name="c" id="0:57"/>
+          <TrimPath start="0" end="0" modeValue="1" name="t" id="0:58"/>
+        </Stroke>
+        <Stroke thickness="7.5" cap="round" blendModeValue="12" name="s1">
+          <SolidColor colorValue="FFFFFFFF" name="c" id="0:59"/>
+          <TrimPath start="0" end="0" modeValue="1" name="t" id="0:60"/>
+        </Stroke>
+        <Stroke thickness="10.5" cap="round" blendModeValue="12" name="s2">
+          <SolidColor colorValue="FFFFFFFF" name="c" id="0:61"/>
+          <TrimPath start="0" end="0" modeValue="1" name="t" id="0:62"/>
+        </Stroke>
+        <Stroke thickness="14.5" cap="round" blendModeValue="12" name="s3">
+          <SolidColor colorValue="FFFFFFFF" name="c" id="0:63"/>
+          <TrimPath start="0" end="0" modeValue="1" name="t" id="0:64"/>
+        </Stroke>
+        <Stroke thickness="18.5" cap="round" blendModeValue="12" name="s4">
+          <SolidColor colorValue="FFFFFFFF" name="c" id="0:65"/>
+          <TrimPath start="0" end="0" modeValue="1" name="t" id="0:66"/>
+        </Stroke>
+        <Stroke thickness="20.5" cap="round" blendModeValue="12" name="s5">
+          <SolidColor colorValue="FFFFFFFF" name="c" id="0:67"/>
+          <TrimPath start="0" end="0" modeValue="1" name="t" id="0:68"/>
+        </Stroke>
+      </Shape>
     </Node>
-    <Node x="0" y="0" rotation="0" scaleX="1" scaleY="1" opacity="0" name="shock0" id="0:64">
+    <Node x="0" y="0" rotation="0" scaleX="1" scaleY="1" opacity="0" name="shock0" id="0:69">
       <Shape name="r"><Ellipse width="156" height="156" name="e"/><Stroke thickness="2.2" transformAffectsStroke="false" name="s">
-        <SolidColor colorValue="FFFFFFFF" name="c" id="0:65"/>
+        <SolidColor colorValue="FFFFFFFF" name="c" id="0:70"/>
       </Stroke></Shape>
     </Node>
-    <Node x="0" y="0" rotation="0" scaleX="1" scaleY="1" opacity="0" name="shock1" id="0:66">
+    <Node x="0" y="0" rotation="0" scaleX="1" scaleY="1" opacity="0" name="shock1" id="0:71">
       <Shape name="r"><Ellipse width="156" height="156" name="e"/><Stroke thickness="2.2" transformAffectsStroke="false" name="s">
-        <SolidColor colorValue="FFFFFFFF" name="c" id="0:67"/>
+        <SolidColor colorValue="FFFFFFFF" name="c" id="0:72"/>
       </Stroke></Shape>
     </Node>
-    <Node x="0" y="0" rotation="0" scaleX="1" scaleY="1" opacity="0" name="sweep" id="0:68">
-      <ClippingShape sourceId="0:69" name="clip"/>
-      <Shape name="sweepMask" id="0:69"><Ellipse width="148" height="148" name="e"/></Shape>
-      <Node x="-90" y="-90" rotation="0.7854" scaleX="1" scaleY="1" opacity="1" name="band" id="0:70">
-        <Shape name="bandS"><Rectangle width="54" height="240" name="r"/><Fill name="f">
-          <LinearGradient startX="-27" startY="0" endX="27" endY="0" name="g">
-            <GradientStop colorValue="FFFFFFFF" position="0" name="s0" id="0:71"/>
-            <GradientStop colorValue="FFFFFFFF" position="0.5" name="s1" id="0:72"/>
-            <GradientStop colorValue="FFFFFFFF" position="1" name="s2" id="0:73"/>
-          </LinearGradient>
-        </Fill></Shape>
+    <Node x="0" y="0" rotation="0" scaleX="1" scaleY="1" opacity="0" name="sweep" id="0:73">
+      <ClippingShape sourceId="0:74" name="clip"/>
+      <Shape name="sweepMask" id="0:74"><Ellipse width="148" height="148" name="e"/></Shape>
+      <Node x="-28" y="-28" rotation="0.7854" scaleX="1" scaleY="1" opacity="1" name="band" id="0:75">
+        <Node scaleX="0.42424" scaleY="1" name="lens">
+          <Shape name="bandS"><Ellipse width="132" height="132" name="e"/><Fill name="f">
+            <RadialGradient startX="0" startY="0" endX="66" endY="0" name="g">
+              <GradientStop colorValue="FFFFFFFF" position="0" name="s0" id="0:76"/>
+              <GradientStop colorValue="FFFFFFFF" position="0.3" name="s1" id="0:77"/>
+              <GradientStop colorValue="FFFFFFFF" position="0.6" name="s2" id="0:78"/>
+              <GradientStop colorValue="FFFFFFFF" position="0.85" name="s3" id="0:79"/>
+              <GradientStop colorValue="FFFFFFFF" position="1" name="s4" id="0:80"/>
+            </RadialGradient>
+          </Fill></Shape>
+        </Node>
       </Node>
     </Node>
   </Node>
 <StateMachine name="Show" id="0:12">
-  <StateMachineNumber name="tier" value="0" id="0:74"/>
-  <StateMachineTrigger name="play" id="0:75"/>
-  <StateMachineLayer name="Show" id="0:76">
-    <AnyState x="0" y="-200" id="0:77"/>
-    <ExitState x="1100" y="-200" id="0:78"/>
-    <EntryState x="0" y="0" id="0:79"><StateTransition stateToId="0:80"/></EntryState>
-    <AnimationState x="250" y="0" animationId="0:81" id="0:80">
-      <StateTransition stateToId="0:82"><TransitionTriggerCondition inputId="0:75"/><TransitionNumberCondition inputId="0:74" opValue="equal" value="0"/></StateTransition>
-      <StateTransition stateToId="0:83"><TransitionTriggerCondition inputId="0:75"/><TransitionNumberCondition inputId="0:74" opValue="equal" value="1"/></StateTransition>
+  <StateMachineNumber name="tier" value="0" id="0:81"/>
+  <StateMachineTrigger name="play" id="0:82"/>
+  <StateMachineLayer name="Show" id="0:83">
+    <AnyState x="0" y="-200" id="0:84"/>
+    <ExitState x="1100" y="-200" id="0:85"/>
+    <EntryState x="0" y="0" id="0:86"><StateTransition stateToId="0:87"/></EntryState>
+    <AnimationState x="250" y="0" animationId="0:88" id="0:87">
+      <StateTransition stateToId="0:89"><TransitionTriggerCondition inputId="0:82"/><TransitionNumberCondition inputId="0:81" opValue="equal" value="0"/></StateTransition>
+      <StateTransition stateToId="0:90"><TransitionTriggerCondition inputId="0:82"/><TransitionNumberCondition inputId="0:81" opValue="equal" value="1"/></StateTransition>
     </AnimationState>
-    <AnimationState x="550" y="-80" animationId="0:84" id="0:82">
-      <StateTransition stateToId="0:85" enableExitTime="true" exitTimeIsPercetange="true" exitTime="100"/>
+    <AnimationState x="550" y="-80" animationId="0:91" id="0:89">
+      <StateTransition stateToId="0:92" enableExitTime="true" exitTimeIsPercetange="true" exitTime="100"/>
     </AnimationState>
-    <AnimationState x="850" y="-80" animationId="0:86" id="0:85">
+    <AnimationState x="850" y="-80" animationId="0:93" id="0:92">
       <StateMachineFireEvent eventId="0:14" occursValue="0"/>
-      <StateTransition stateToId="0:82"><TransitionTriggerCondition inputId="0:75"/><TransitionNumberCondition inputId="0:74" opValue="equal" value="0"/></StateTransition>
-      <StateTransition stateToId="0:83"><TransitionTriggerCondition inputId="0:75"/><TransitionNumberCondition inputId="0:74" opValue="equal" value="1"/></StateTransition>
+      <StateTransition stateToId="0:89"><TransitionTriggerCondition inputId="0:82"/><TransitionNumberCondition inputId="0:81" opValue="equal" value="0"/></StateTransition>
+      <StateTransition stateToId="0:90"><TransitionTriggerCondition inputId="0:82"/><TransitionNumberCondition inputId="0:81" opValue="equal" value="1"/></StateTransition>
     </AnimationState>
-    <AnimationState x="550" y="80" animationId="0:87" id="0:83">
-      <StateTransition stateToId="0:88" enableExitTime="true" exitTimeIsPercetange="true" exitTime="100"/>
+    <AnimationState x="550" y="80" animationId="0:94" id="0:90">
+      <StateTransition stateToId="0:95" enableExitTime="true" exitTimeIsPercetange="true" exitTime="100"/>
     </AnimationState>
-    <AnimationState x="850" y="80" animationId="0:89" id="0:88">
+    <AnimationState x="850" y="80" animationId="0:96" id="0:95">
       <StateMachineFireEvent eventId="0:14" occursValue="0"/>
-      <StateTransition stateToId="0:82"><TransitionTriggerCondition inputId="0:75"/><TransitionNumberCondition inputId="0:74" opValue="equal" value="0"/></StateTransition>
-      <StateTransition stateToId="0:83"><TransitionTriggerCondition inputId="0:75"/><TransitionNumberCondition inputId="0:74" opValue="equal" value="1"/></StateTransition>
+      <StateTransition stateToId="0:89"><TransitionTriggerCondition inputId="0:82"/><TransitionNumberCondition inputId="0:81" opValue="equal" value="0"/></StateTransition>
+      <StateTransition stateToId="0:90"><TransitionTriggerCondition inputId="0:82"/><TransitionNumberCondition inputId="0:81" opValue="equal" value="1"/></StateTransition>
     </AnimationState>
   </StateMachineLayer>
 </StateMachine>
-<LinearAnimation loopValue="oneShot" fps="60" duration="1" name="idle" id="0:81">
+<LinearAnimation loopValue="oneShot" fps="60" duration="1" name="idle" id="0:88">
   <KeyedObject objectId="0:16">
     <KeyedProperty property="rotation">
       <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:70">
+  <KeyedObject objectId="0:75">
     <KeyedProperty property="x">
-      <KeyFrameDouble frame="0" value="-90" interpolationType="hold"/>
+      <KeyFrameDouble frame="0" value="-28" interpolationType="hold"/>
     </KeyedProperty>
     <KeyedProperty property="y">
-      <KeyFrameDouble frame="0" value="-90" interpolationType="hold"/>
+      <KeyFrameDouble frame="0" value="-28" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:71">
-    <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="00C4B5FD" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:72">
+  <KeyedObject objectId="0:76">
     <KeyedProperty property="colorValue">
       <KeyFrameColor frame="0" value="47C4B5FD" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:73">
+  <KeyedObject objectId="0:77">
+    <KeyedProperty property="colorValue">
+      <KeyFrameColor frame="0" value="43C4B5FD" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:78">
+    <KeyedProperty property="colorValue">
+      <KeyFrameColor frame="0" value="2AC4B5FD" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:79">
+    <KeyedProperty property="colorValue">
+      <KeyFrameColor frame="0" value="0AC4B5FD" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:80">
     <KeyedProperty property="colorValue">
       <KeyFrameColor frame="0" value="00C4B5FD" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:24">
-    <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="AA8B5CF6" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
   <KeyedObject objectId="0:21">
     <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="AA8B5CF6" interpolationType="hold"/>
+      <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:27">
+  <KeyedObject objectId="0:19">
     <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="AA8B5CF6" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:30">
-    <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="AA8B5CF6" interpolationType="hold"/>
+      <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
   <KeyedObject objectId="0:23">
@@ -238,19 +242,37 @@
       <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
+  <KeyedObject objectId="0:25">
+    <KeyedProperty property="colorValue">
+      <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
   <KeyedObject objectId="0:20">
-    <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="rotation">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="scaleX">
+      <KeyFrameDouble frame="0" value="0.2" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="scaleY">
+      <KeyFrameDouble frame="0" value="0.2" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:26">
-    <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
+  <KeyedObject objectId="0:18">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
     </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:29">
-    <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
+    <KeyedProperty property="rotation">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="scaleX">
+      <KeyFrameDouble frame="0" value="0.2" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="scaleY">
+      <KeyFrameDouble frame="0" value="0.2" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
   <KeyedObject objectId="0:22">
@@ -267,35 +289,7 @@
       <KeyFrameDouble frame="0" value="0.2" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:19">
-    <KeyedProperty property="opacity">
-      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    </KeyedProperty>
-    <KeyedProperty property="rotation">
-      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    </KeyedProperty>
-    <KeyedProperty property="scaleX">
-      <KeyFrameDouble frame="0" value="0.2" interpolationType="hold"/>
-    </KeyedProperty>
-    <KeyedProperty property="scaleY">
-      <KeyFrameDouble frame="0" value="0.2" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:25">
-    <KeyedProperty property="opacity">
-      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    </KeyedProperty>
-    <KeyedProperty property="rotation">
-      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    </KeyedProperty>
-    <KeyedProperty property="scaleX">
-      <KeyFrameDouble frame="0" value="0.2" interpolationType="hold"/>
-    </KeyedProperty>
-    <KeyedProperty property="scaleY">
-      <KeyFrameDouble frame="0" value="0.2" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:28">
+  <KeyedObject objectId="0:24">
     <KeyedProperty property="opacity">
       <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
     </KeyedProperty>
@@ -314,12 +308,7 @@
       <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:18">
-    <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="AA8B5CF6" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:31">
+  <KeyedObject objectId="0:26">
     <KeyedProperty property="opacity">
       <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
     </KeyedProperty>
@@ -330,172 +319,12 @@
       <KeyFrameDouble frame="0" value="-102" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:32">
+  <KeyedObject objectId="0:27">
     <KeyedProperty property="colorValue">
       <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:33">
-    <KeyedProperty property="opacity">
-      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    </KeyedProperty>
-    <KeyedProperty property="x">
-      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    </KeyedProperty>
-    <KeyedProperty property="y">
-      <KeyFrameDouble frame="0" value="-102" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:51">
-    <KeyedProperty property="opacity">
-      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    </KeyedProperty>
-    <KeyedProperty property="x">
-      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    </KeyedProperty>
-    <KeyedProperty property="y">
-      <KeyFrameDouble frame="0" value="-102" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:52">
-    <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:53">
-    <KeyedProperty property="opacity">
-      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    </KeyedProperty>
-    <KeyedProperty property="x">
-      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    </KeyedProperty>
-    <KeyedProperty property="y">
-      <KeyFrameDouble frame="0" value="-102" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:54">
-    <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:55">
-    <KeyedProperty property="opacity">
-      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    </KeyedProperty>
-    <KeyedProperty property="x">
-      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    </KeyedProperty>
-    <KeyedProperty property="y">
-      <KeyFrameDouble frame="0" value="-102" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:56">
-    <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:57">
-    <KeyedProperty property="opacity">
-      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    </KeyedProperty>
-    <KeyedProperty property="x">
-      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    </KeyedProperty>
-    <KeyedProperty property="y">
-      <KeyFrameDouble frame="0" value="-102" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:58">
-    <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:34">
-    <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:35">
-    <KeyedProperty property="opacity">
-      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    </KeyedProperty>
-    <KeyedProperty property="x">
-      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    </KeyedProperty>
-    <KeyedProperty property="y">
-      <KeyFrameDouble frame="0" value="-102" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:36">
-    <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:37">
-    <KeyedProperty property="opacity">
-      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    </KeyedProperty>
-    <KeyedProperty property="x">
-      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    </KeyedProperty>
-    <KeyedProperty property="y">
-      <KeyFrameDouble frame="0" value="-102" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:38">
-    <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:39">
-    <KeyedProperty property="opacity">
-      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    </KeyedProperty>
-    <KeyedProperty property="x">
-      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    </KeyedProperty>
-    <KeyedProperty property="y">
-      <KeyFrameDouble frame="0" value="-102" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:40">
-    <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:41">
-    <KeyedProperty property="opacity">
-      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    </KeyedProperty>
-    <KeyedProperty property="x">
-      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    </KeyedProperty>
-    <KeyedProperty property="y">
-      <KeyFrameDouble frame="0" value="-102" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:42">
-    <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:43">
-    <KeyedProperty property="opacity">
-      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    </KeyedProperty>
-    <KeyedProperty property="x">
-      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    </KeyedProperty>
-    <KeyedProperty property="y">
-      <KeyFrameDouble frame="0" value="-102" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:44">
-    <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:45">
+  <KeyedObject objectId="0:28">
     <KeyedProperty property="opacity">
       <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
     </KeyedProperty>
@@ -507,27 +336,22 @@
     </KeyedProperty>
   </KeyedObject>
   <KeyedObject objectId="0:46">
-    <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="x">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="y">
+      <KeyFrameDouble frame="0" value="-102" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
   <KeyedObject objectId="0:47">
-    <KeyedProperty property="opacity">
-      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    </KeyedProperty>
-    <KeyedProperty property="x">
-      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    </KeyedProperty>
-    <KeyedProperty property="y">
-      <KeyFrameDouble frame="0" value="-102" interpolationType="hold"/>
+    <KeyedProperty property="colorValue">
+      <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
   <KeyedObject objectId="0:48">
-    <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:49">
     <KeyedProperty property="opacity">
       <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
     </KeyedProperty>
@@ -538,140 +362,39 @@
       <KeyFrameDouble frame="0" value="-102" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
+  <KeyedObject objectId="0:49">
+    <KeyedProperty property="colorValue">
+      <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
   <KeyedObject objectId="0:50">
-    <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:64">
     <KeyedProperty property="opacity">
       <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
     </KeyedProperty>
-    <KeyedProperty property="scaleX">
-      <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
-    </KeyedProperty>
-    <KeyedProperty property="scaleY">
-      <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:66">
-    <KeyedProperty property="opacity">
-      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    </KeyedProperty>
-    <KeyedProperty property="scaleX">
-      <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
-    </KeyedProperty>
-    <KeyedProperty property="scaleY">
-      <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:65">
-    <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:67">
-    <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:68">
-    <KeyedProperty property="opacity">
-      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:59">
-    <KeyedProperty property="opacity">
-      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:60">
-    <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:62">
-    <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="FF8B5CF6" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:61">
-    <KeyedProperty property="end">
-      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:63">
-    <KeyedProperty property="end">
-      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-</LinearAnimation>
-<LinearAnimation loopValue="oneShot" fps="60" duration="72" name="play_0" id="0:84">
-  <KeyedObject objectId="0:16">
-    <KeyedProperty property="rotation">
-      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-      <KeyFrameDouble frame="2" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
-      <KeyFrameDouble frame="23" value="6.28319" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:70">
     <KeyedProperty property="x">
-      <KeyFrameDouble frame="0" value="-90" interpolationType="hold"/>
-      <KeyFrameDouble frame="26" value="-90" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
-      <KeyFrameDouble frame="52" value="90" interpolationType="hold"/>
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
     </KeyedProperty>
     <KeyedProperty property="y">
-      <KeyFrameDouble frame="0" value="-90" interpolationType="hold"/>
-      <KeyFrameDouble frame="26" value="-90" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
-      <KeyFrameDouble frame="52" value="90" interpolationType="hold"/>
+      <KeyFrameDouble frame="0" value="-102" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:71">
-    <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="00C4B5FD" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:72">
-    <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="47C4B5FD" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:73">
-    <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="00C4B5FD" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:24">
-    <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="AA8B5CF6" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:21">
-    <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="AA8B5CF6" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:27">
-    <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="AA8B5CF6" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:30">
-    <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="AA8B5CF6" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:23">
+  <KeyedObject objectId="0:51">
     <KeyedProperty property="colorValue">
       <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:20">
-    <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
+  <KeyedObject objectId="0:52">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="x">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="y">
+      <KeyFrameDouble frame="0" value="-102" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:26">
+  <KeyedObject objectId="0:53">
     <KeyedProperty property="colorValue">
       <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
     </KeyedProperty>
@@ -681,7 +404,313 @@
       <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:22">
+  <KeyedObject objectId="0:30">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="x">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="y">
+      <KeyFrameDouble frame="0" value="-102" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:31">
+    <KeyedProperty property="colorValue">
+      <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:32">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="x">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="y">
+      <KeyFrameDouble frame="0" value="-102" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:33">
+    <KeyedProperty property="colorValue">
+      <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:34">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="x">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="y">
+      <KeyFrameDouble frame="0" value="-102" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:35">
+    <KeyedProperty property="colorValue">
+      <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:36">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="x">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="y">
+      <KeyFrameDouble frame="0" value="-102" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:37">
+    <KeyedProperty property="colorValue">
+      <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:38">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="x">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="y">
+      <KeyFrameDouble frame="0" value="-102" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:39">
+    <KeyedProperty property="colorValue">
+      <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:40">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="x">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="y">
+      <KeyFrameDouble frame="0" value="-102" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:41">
+    <KeyedProperty property="colorValue">
+      <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:42">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="x">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="y">
+      <KeyFrameDouble frame="0" value="-102" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:43">
+    <KeyedProperty property="colorValue">
+      <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:44">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="x">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="y">
+      <KeyFrameDouble frame="0" value="-102" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:45">
+    <KeyedProperty property="colorValue">
+      <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:69">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="scaleX">
+      <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="scaleY">
+      <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:71">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="scaleX">
+      <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="scaleY">
+      <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:70">
+    <KeyedProperty property="colorValue">
+      <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:72">
+    <KeyedProperty property="colorValue">
+      <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:73">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:54">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:55">
+    <KeyedProperty property="colorValue">
+      <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:57">
+    <KeyedProperty property="colorValue">
+      <KeyFrameColor frame="0" value="228B5CF6" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:59">
+    <KeyedProperty property="colorValue">
+      <KeyFrameColor frame="0" value="258B5CF6" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:61">
+    <KeyedProperty property="colorValue">
+      <KeyFrameColor frame="0" value="2A8B5CF6" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:63">
+    <KeyedProperty property="colorValue">
+      <KeyFrameColor frame="0" value="218B5CF6" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:65">
+    <KeyedProperty property="colorValue">
+      <KeyFrameColor frame="0" value="0C8B5CF6" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:67">
+    <KeyedProperty property="colorValue">
+      <KeyFrameColor frame="0" value="098B5CF6" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:56">
+    <KeyedProperty property="end">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:58">
+    <KeyedProperty property="end">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:60">
+    <KeyedProperty property="end">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:62">
+    <KeyedProperty property="end">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:64">
+    <KeyedProperty property="end">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:66">
+    <KeyedProperty property="end">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:68">
+    <KeyedProperty property="end">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+</LinearAnimation>
+<LinearAnimation loopValue="oneShot" fps="60" duration="72" name="play_0" id="0:91">
+  <KeyedObject objectId="0:16">
+    <KeyedProperty property="rotation">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+      <KeyFrameDouble frame="2" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="23" value="6.28319" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:75">
+    <KeyedProperty property="x">
+      <KeyFrameDouble frame="0" value="-28" interpolationType="hold"/>
+      <KeyFrameDouble frame="26" value="-28" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="52" value="28" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="y">
+      <KeyFrameDouble frame="0" value="-28" interpolationType="hold"/>
+      <KeyFrameDouble frame="26" value="-28" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="52" value="28" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:76">
+    <KeyedProperty property="colorValue">
+      <KeyFrameColor frame="0" value="47C4B5FD" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:77">
+    <KeyedProperty property="colorValue">
+      <KeyFrameColor frame="0" value="43C4B5FD" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:78">
+    <KeyedProperty property="colorValue">
+      <KeyFrameColor frame="0" value="2AC4B5FD" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:79">
+    <KeyedProperty property="colorValue">
+      <KeyFrameColor frame="0" value="0AC4B5FD" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:80">
+    <KeyedProperty property="colorValue">
+      <KeyFrameColor frame="0" value="00C4B5FD" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:21">
+    <KeyedProperty property="colorValue">
+      <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:19">
+    <KeyedProperty property="colorValue">
+      <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:23">
+    <KeyedProperty property="colorValue">
+      <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:25">
+    <KeyedProperty property="colorValue">
+      <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:20">
     <KeyedProperty property="opacity">
       <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
       <KeyFrameDouble frame="9" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
@@ -706,7 +735,7 @@
       <KeyFrameDouble frame="32" value="0.3" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:19">
+  <KeyedObject objectId="0:18">
     <KeyedProperty property="opacity">
       <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
       <KeyFrameDouble frame="22" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
@@ -731,7 +760,7 @@
       <KeyFrameDouble frame="45" value="0.3" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:25">
+  <KeyedObject objectId="0:22">
     <KeyedProperty property="opacity">
       <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
       <KeyFrameDouble frame="12" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
@@ -756,7 +785,7 @@
       <KeyFrameDouble frame="35" value="0.3" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:28">
+  <KeyedObject objectId="0:24">
     <KeyedProperty property="opacity">
       <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
       <KeyFrameDouble frame="15" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
@@ -790,12 +819,7 @@
       <KeyFrameDouble frame="31" value="0" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:18">
-    <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="AA8B5CF6" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:31">
+  <KeyedObject objectId="0:26">
     <KeyedProperty property="opacity">
       <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
       <KeyFrameDouble frame="6" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
@@ -828,12 +852,12 @@
       <KeyFrameDouble frame="40" value="-86.58815" interpolationType="linear"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:32">
+  <KeyedObject objectId="0:27">
     <KeyedProperty property="colorValue">
       <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:33">
+  <KeyedObject objectId="0:28">
     <KeyedProperty property="opacity">
       <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
       <KeyFrameDouble frame="9" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
@@ -866,7 +890,7 @@
       <KeyFrameDouble frame="36" value="63.04457" interpolationType="linear"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:51">
+  <KeyedObject objectId="0:46">
     <KeyedProperty property="opacity">
       <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
     </KeyedProperty>
@@ -875,67 +899,67 @@
     </KeyedProperty>
     <KeyedProperty property="y">
       <KeyFrameDouble frame="0" value="-102" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:47">
+    <KeyedProperty property="colorValue">
+      <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:48">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="x">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="y">
+      <KeyFrameDouble frame="0" value="-102" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:49">
+    <KeyedProperty property="colorValue">
+      <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:50">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="x">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="y">
+      <KeyFrameDouble frame="0" value="-102" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:51">
+    <KeyedProperty property="colorValue">
+      <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
   <KeyedObject objectId="0:52">
-    <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="x">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="y">
+      <KeyFrameDouble frame="0" value="-102" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
   <KeyedObject objectId="0:53">
-    <KeyedProperty property="opacity">
-      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    </KeyedProperty>
-    <KeyedProperty property="x">
-      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    </KeyedProperty>
-    <KeyedProperty property="y">
-      <KeyFrameDouble frame="0" value="-102" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:54">
     <KeyedProperty property="colorValue">
       <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:55">
-    <KeyedProperty property="opacity">
-      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    </KeyedProperty>
-    <KeyedProperty property="x">
-      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    </KeyedProperty>
-    <KeyedProperty property="y">
-      <KeyFrameDouble frame="0" value="-102" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:56">
+  <KeyedObject objectId="0:29">
     <KeyedProperty property="colorValue">
       <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:57">
-    <KeyedProperty property="opacity">
-      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    </KeyedProperty>
-    <KeyedProperty property="x">
-      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    </KeyedProperty>
-    <KeyedProperty property="y">
-      <KeyFrameDouble frame="0" value="-102" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:58">
-    <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:34">
-    <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:35">
+  <KeyedObject objectId="0:30">
     <KeyedProperty property="opacity">
       <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
       <KeyFrameDouble frame="12" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
@@ -968,12 +992,12 @@
       <KeyFrameDouble frame="42" value="83.54726" interpolationType="linear"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:36">
+  <KeyedObject objectId="0:31">
     <KeyedProperty property="colorValue">
       <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:37">
+  <KeyedObject objectId="0:32">
     <KeyedProperty property="opacity">
       <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
       <KeyFrameDouble frame="15" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
@@ -1006,12 +1030,12 @@
       <KeyFrameDouble frame="48" value="-161.61901" interpolationType="linear"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:38">
+  <KeyedObject objectId="0:33">
     <KeyedProperty property="colorValue">
       <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:39">
+  <KeyedObject objectId="0:34">
     <KeyedProperty property="opacity">
       <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
       <KeyFrameDouble frame="18" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
@@ -1044,12 +1068,12 @@
       <KeyFrameDouble frame="44" value="-192.99348" interpolationType="linear"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:40">
+  <KeyedObject objectId="0:35">
     <KeyedProperty property="colorValue">
       <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:41">
+  <KeyedObject objectId="0:36">
     <KeyedProperty property="opacity">
       <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
       <KeyFrameDouble frame="21" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
@@ -1082,12 +1106,12 @@
       <KeyFrameDouble frame="50" value="-148.61475" interpolationType="linear"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:42">
+  <KeyedObject objectId="0:37">
     <KeyedProperty property="colorValue">
       <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:43">
+  <KeyedObject objectId="0:38">
     <KeyedProperty property="opacity">
       <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
       <KeyFrameDouble frame="24" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
@@ -1120,12 +1144,12 @@
       <KeyFrameDouble frame="56" value="-93.51475" interpolationType="linear"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:44">
+  <KeyedObject objectId="0:39">
     <KeyedProperty property="colorValue">
       <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:45">
+  <KeyedObject objectId="0:40">
     <KeyedProperty property="opacity">
       <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
       <KeyFrameDouble frame="27" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
@@ -1158,12 +1182,12 @@
       <KeyFrameDouble frame="52" value="-63.97631" interpolationType="linear"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:46">
+  <KeyedObject objectId="0:41">
     <KeyedProperty property="colorValue">
       <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:47">
+  <KeyedObject objectId="0:42">
     <KeyedProperty property="opacity">
       <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
       <KeyFrameDouble frame="30" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
@@ -1196,12 +1220,12 @@
       <KeyFrameDouble frame="58" value="-175.35226" interpolationType="linear"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:48">
+  <KeyedObject objectId="0:43">
     <KeyedProperty property="colorValue">
       <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:49">
+  <KeyedObject objectId="0:44">
     <KeyedProperty property="opacity">
       <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
       <KeyFrameDouble frame="33" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
@@ -1234,12 +1258,12 @@
       <KeyFrameDouble frame="64" value="-133.85411" interpolationType="linear"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:50">
+  <KeyedObject objectId="0:45">
     <KeyedProperty property="colorValue">
       <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:64">
+  <KeyedObject objectId="0:69">
     <KeyedProperty property="opacity">
       <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
       <KeyFrameDouble frame="23" value="0.85" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
@@ -1256,7 +1280,7 @@
       <KeyFrameDouble frame="49" value="2.30769" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:66">
+  <KeyedObject objectId="0:71">
     <KeyedProperty property="opacity">
       <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
     </KeyedProperty>
@@ -1267,24 +1291,26 @@
       <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:65">
+  <KeyedObject objectId="0:70">
     <KeyedProperty property="colorValue">
       <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:67">
+  <KeyedObject objectId="0:72">
     <KeyedProperty property="colorValue">
       <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:68">
+  <KeyedObject objectId="0:73">
     <KeyedProperty property="opacity">
       <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-      <KeyFrameDouble frame="26" value="1" interpolationType="hold"/>
+      <KeyFrameDouble frame="26" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="37" value="1" interpolationType="hold"/>
+      <KeyFrameDouble frame="41" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
       <KeyFrameDouble frame="52" value="0" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:59">
+  <KeyedObject objectId="0:54">
     <KeyedProperty property="opacity">
       <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
       <KeyFrameDouble frame="2" value="1" interpolationType="hold"/>
@@ -1292,24 +1318,84 @@
       <KeyFrameDouble frame="58" value="0" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:60">
+  <KeyedObject objectId="0:55">
     <KeyedProperty property="colorValue">
       <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:62">
+  <KeyedObject objectId="0:57">
     <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="FF8B5CF6" interpolationType="hold"/>
+      <KeyFrameColor frame="0" value="228B5CF6" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:59">
+    <KeyedProperty property="colorValue">
+      <KeyFrameColor frame="0" value="258B5CF6" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
   <KeyedObject objectId="0:61">
+    <KeyedProperty property="colorValue">
+      <KeyFrameColor frame="0" value="2A8B5CF6" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:63">
+    <KeyedProperty property="colorValue">
+      <KeyFrameColor frame="0" value="218B5CF6" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:65">
+    <KeyedProperty property="colorValue">
+      <KeyFrameColor frame="0" value="0C8B5CF6" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:67">
+    <KeyedProperty property="colorValue">
+      <KeyFrameColor frame="0" value="098B5CF6" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:56">
     <KeyedProperty property="end">
       <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
       <KeyFrameDouble frame="2" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
       <KeyFrameDouble frame="23" value="1" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:63">
+  <KeyedObject objectId="0:58">
+    <KeyedProperty property="end">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+      <KeyFrameDouble frame="2" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="23" value="1" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:60">
+    <KeyedProperty property="end">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+      <KeyFrameDouble frame="2" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="23" value="1" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:62">
+    <KeyedProperty property="end">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+      <KeyFrameDouble frame="2" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="23" value="1" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:64">
+    <KeyedProperty property="end">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+      <KeyFrameDouble frame="2" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="23" value="1" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:66">
+    <KeyedProperty property="end">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+      <KeyFrameDouble frame="2" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="23" value="1" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:68">
     <KeyedProperty property="end">
       <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
       <KeyFrameDouble frame="2" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
@@ -1317,53 +1403,53 @@
     </KeyedProperty>
   </KeyedObject>
 </LinearAnimation>
-<LinearAnimation loopValue="oneShot" fps="60" duration="1" name="rest_0" id="0:86">
+<LinearAnimation loopValue="oneShot" fps="60" duration="1" name="rest_0" id="0:93">
   <KeyedObject objectId="0:16">
     <KeyedProperty property="rotation">
       <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:70">
+  <KeyedObject objectId="0:75">
     <KeyedProperty property="x">
-      <KeyFrameDouble frame="0" value="-90" interpolationType="hold"/>
+      <KeyFrameDouble frame="0" value="-28" interpolationType="hold"/>
     </KeyedProperty>
     <KeyedProperty property="y">
-      <KeyFrameDouble frame="0" value="-90" interpolationType="hold"/>
+      <KeyFrameDouble frame="0" value="-28" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:71">
-    <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="00C4B5FD" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:72">
+  <KeyedObject objectId="0:76">
     <KeyedProperty property="colorValue">
       <KeyFrameColor frame="0" value="47C4B5FD" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:73">
+  <KeyedObject objectId="0:77">
+    <KeyedProperty property="colorValue">
+      <KeyFrameColor frame="0" value="43C4B5FD" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:78">
+    <KeyedProperty property="colorValue">
+      <KeyFrameColor frame="0" value="2AC4B5FD" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:79">
+    <KeyedProperty property="colorValue">
+      <KeyFrameColor frame="0" value="0AC4B5FD" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:80">
     <KeyedProperty property="colorValue">
       <KeyFrameColor frame="0" value="00C4B5FD" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:24">
-    <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="AA8B5CF6" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
   <KeyedObject objectId="0:21">
     <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="AA8B5CF6" interpolationType="hold"/>
+      <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:27">
+  <KeyedObject objectId="0:19">
     <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="AA8B5CF6" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:30">
-    <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="AA8B5CF6" interpolationType="hold"/>
+      <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
   <KeyedObject objectId="0:23">
@@ -1371,19 +1457,37 @@
       <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
+  <KeyedObject objectId="0:25">
+    <KeyedProperty property="colorValue">
+      <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
   <KeyedObject objectId="0:20">
-    <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="rotation">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="scaleX">
+      <KeyFrameDouble frame="0" value="0.2" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="scaleY">
+      <KeyFrameDouble frame="0" value="0.2" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:26">
-    <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
+  <KeyedObject objectId="0:18">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
     </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:29">
-    <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
+    <KeyedProperty property="rotation">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="scaleX">
+      <KeyFrameDouble frame="0" value="0.2" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="scaleY">
+      <KeyFrameDouble frame="0" value="0.2" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
   <KeyedObject objectId="0:22">
@@ -1400,35 +1504,7 @@
       <KeyFrameDouble frame="0" value="0.2" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:19">
-    <KeyedProperty property="opacity">
-      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    </KeyedProperty>
-    <KeyedProperty property="rotation">
-      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    </KeyedProperty>
-    <KeyedProperty property="scaleX">
-      <KeyFrameDouble frame="0" value="0.2" interpolationType="hold"/>
-    </KeyedProperty>
-    <KeyedProperty property="scaleY">
-      <KeyFrameDouble frame="0" value="0.2" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:25">
-    <KeyedProperty property="opacity">
-      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    </KeyedProperty>
-    <KeyedProperty property="rotation">
-      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    </KeyedProperty>
-    <KeyedProperty property="scaleX">
-      <KeyFrameDouble frame="0" value="0.2" interpolationType="hold"/>
-    </KeyedProperty>
-    <KeyedProperty property="scaleY">
-      <KeyFrameDouble frame="0" value="0.2" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:28">
+  <KeyedObject objectId="0:24">
     <KeyedProperty property="opacity">
       <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
     </KeyedProperty>
@@ -1447,12 +1523,7 @@
       <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:18">
-    <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="AA8B5CF6" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:31">
+  <KeyedObject objectId="0:26">
     <KeyedProperty property="opacity">
       <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
     </KeyedProperty>
@@ -1463,172 +1534,12 @@
       <KeyFrameDouble frame="0" value="-102" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:32">
+  <KeyedObject objectId="0:27">
     <KeyedProperty property="colorValue">
       <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:33">
-    <KeyedProperty property="opacity">
-      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    </KeyedProperty>
-    <KeyedProperty property="x">
-      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    </KeyedProperty>
-    <KeyedProperty property="y">
-      <KeyFrameDouble frame="0" value="-102" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:51">
-    <KeyedProperty property="opacity">
-      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    </KeyedProperty>
-    <KeyedProperty property="x">
-      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    </KeyedProperty>
-    <KeyedProperty property="y">
-      <KeyFrameDouble frame="0" value="-102" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:52">
-    <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:53">
-    <KeyedProperty property="opacity">
-      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    </KeyedProperty>
-    <KeyedProperty property="x">
-      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    </KeyedProperty>
-    <KeyedProperty property="y">
-      <KeyFrameDouble frame="0" value="-102" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:54">
-    <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:55">
-    <KeyedProperty property="opacity">
-      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    </KeyedProperty>
-    <KeyedProperty property="x">
-      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    </KeyedProperty>
-    <KeyedProperty property="y">
-      <KeyFrameDouble frame="0" value="-102" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:56">
-    <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:57">
-    <KeyedProperty property="opacity">
-      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    </KeyedProperty>
-    <KeyedProperty property="x">
-      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    </KeyedProperty>
-    <KeyedProperty property="y">
-      <KeyFrameDouble frame="0" value="-102" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:58">
-    <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:34">
-    <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:35">
-    <KeyedProperty property="opacity">
-      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    </KeyedProperty>
-    <KeyedProperty property="x">
-      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    </KeyedProperty>
-    <KeyedProperty property="y">
-      <KeyFrameDouble frame="0" value="-102" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:36">
-    <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:37">
-    <KeyedProperty property="opacity">
-      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    </KeyedProperty>
-    <KeyedProperty property="x">
-      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    </KeyedProperty>
-    <KeyedProperty property="y">
-      <KeyFrameDouble frame="0" value="-102" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:38">
-    <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:39">
-    <KeyedProperty property="opacity">
-      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    </KeyedProperty>
-    <KeyedProperty property="x">
-      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    </KeyedProperty>
-    <KeyedProperty property="y">
-      <KeyFrameDouble frame="0" value="-102" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:40">
-    <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:41">
-    <KeyedProperty property="opacity">
-      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    </KeyedProperty>
-    <KeyedProperty property="x">
-      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    </KeyedProperty>
-    <KeyedProperty property="y">
-      <KeyFrameDouble frame="0" value="-102" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:42">
-    <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:43">
-    <KeyedProperty property="opacity">
-      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    </KeyedProperty>
-    <KeyedProperty property="x">
-      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    </KeyedProperty>
-    <KeyedProperty property="y">
-      <KeyFrameDouble frame="0" value="-102" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:44">
-    <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:45">
+  <KeyedObject objectId="0:28">
     <KeyedProperty property="opacity">
       <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
     </KeyedProperty>
@@ -1640,27 +1551,22 @@
     </KeyedProperty>
   </KeyedObject>
   <KeyedObject objectId="0:46">
-    <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="x">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="y">
+      <KeyFrameDouble frame="0" value="-102" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
   <KeyedObject objectId="0:47">
-    <KeyedProperty property="opacity">
-      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    </KeyedProperty>
-    <KeyedProperty property="x">
-      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    </KeyedProperty>
-    <KeyedProperty property="y">
-      <KeyFrameDouble frame="0" value="-102" interpolationType="hold"/>
+    <KeyedProperty property="colorValue">
+      <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
   <KeyedObject objectId="0:48">
-    <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:49">
     <KeyedProperty property="opacity">
       <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
     </KeyedProperty>
@@ -1671,12 +1577,177 @@
       <KeyFrameDouble frame="0" value="-102" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:50">
+  <KeyedObject objectId="0:49">
     <KeyedProperty property="colorValue">
       <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:64">
+  <KeyedObject objectId="0:50">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="x">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="y">
+      <KeyFrameDouble frame="0" value="-102" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:51">
+    <KeyedProperty property="colorValue">
+      <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:52">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="x">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="y">
+      <KeyFrameDouble frame="0" value="-102" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:53">
+    <KeyedProperty property="colorValue">
+      <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:29">
+    <KeyedProperty property="colorValue">
+      <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:30">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="x">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="y">
+      <KeyFrameDouble frame="0" value="-102" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:31">
+    <KeyedProperty property="colorValue">
+      <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:32">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="x">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="y">
+      <KeyFrameDouble frame="0" value="-102" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:33">
+    <KeyedProperty property="colorValue">
+      <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:34">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="x">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="y">
+      <KeyFrameDouble frame="0" value="-102" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:35">
+    <KeyedProperty property="colorValue">
+      <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:36">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="x">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="y">
+      <KeyFrameDouble frame="0" value="-102" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:37">
+    <KeyedProperty property="colorValue">
+      <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:38">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="x">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="y">
+      <KeyFrameDouble frame="0" value="-102" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:39">
+    <KeyedProperty property="colorValue">
+      <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:40">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="x">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="y">
+      <KeyFrameDouble frame="0" value="-102" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:41">
+    <KeyedProperty property="colorValue">
+      <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:42">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="x">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="y">
+      <KeyFrameDouble frame="0" value="-102" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:43">
+    <KeyedProperty property="colorValue">
+      <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:44">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="x">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="y">
+      <KeyFrameDouble frame="0" value="-102" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:45">
+    <KeyedProperty property="colorValue">
+      <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:69">
     <KeyedProperty property="opacity">
       <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
     </KeyedProperty>
@@ -1687,7 +1758,7 @@
       <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:66">
+  <KeyedObject objectId="0:71">
     <KeyedProperty property="opacity">
       <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
     </KeyedProperty>
@@ -1696,50 +1767,100 @@
     </KeyedProperty>
     <KeyedProperty property="scaleY">
       <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:70">
+    <KeyedProperty property="colorValue">
+      <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:72">
+    <KeyedProperty property="colorValue">
+      <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:73">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:54">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:55">
+    <KeyedProperty property="colorValue">
+      <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:57">
+    <KeyedProperty property="colorValue">
+      <KeyFrameColor frame="0" value="228B5CF6" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:59">
+    <KeyedProperty property="colorValue">
+      <KeyFrameColor frame="0" value="258B5CF6" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:61">
+    <KeyedProperty property="colorValue">
+      <KeyFrameColor frame="0" value="2A8B5CF6" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:63">
+    <KeyedProperty property="colorValue">
+      <KeyFrameColor frame="0" value="218B5CF6" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
   <KeyedObject objectId="0:65">
     <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
+      <KeyFrameColor frame="0" value="0C8B5CF6" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
   <KeyedObject objectId="0:67">
     <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
+      <KeyFrameColor frame="0" value="098B5CF6" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:68">
-    <KeyedProperty property="opacity">
-      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:59">
-    <KeyedProperty property="opacity">
-      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:60">
-    <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="FFC4B5FD" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:62">
-    <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="FF8B5CF6" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:61">
+  <KeyedObject objectId="0:56">
     <KeyedProperty property="end">
       <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:63">
+  <KeyedObject objectId="0:58">
+    <KeyedProperty property="end">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:60">
+    <KeyedProperty property="end">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:62">
+    <KeyedProperty property="end">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:64">
+    <KeyedProperty property="end">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:66">
+    <KeyedProperty property="end">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:68">
     <KeyedProperty property="end">
       <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
 </LinearAnimation>
-<LinearAnimation loopValue="oneShot" fps="60" duration="72" name="play_1" id="0:87">
+<LinearAnimation loopValue="oneShot" fps="60" duration="72" name="play_1" id="0:94">
   <KeyedObject objectId="0:16">
     <KeyedProperty property="rotation">
       <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
@@ -1747,51 +1868,51 @@
       <KeyFrameDouble frame="23" value="6.28319" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:70">
+  <KeyedObject objectId="0:75">
     <KeyedProperty property="x">
-      <KeyFrameDouble frame="0" value="-90" interpolationType="hold"/>
-      <KeyFrameDouble frame="24" value="-90" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
-      <KeyFrameDouble frame="50" value="90" interpolationType="hold"/>
+      <KeyFrameDouble frame="0" value="-28" interpolationType="hold"/>
+      <KeyFrameDouble frame="24" value="-28" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="50" value="28" interpolationType="hold"/>
     </KeyedProperty>
     <KeyedProperty property="y">
-      <KeyFrameDouble frame="0" value="-90" interpolationType="hold"/>
-      <KeyFrameDouble frame="24" value="-90" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
-      <KeyFrameDouble frame="50" value="90" interpolationType="hold"/>
+      <KeyFrameDouble frame="0" value="-28" interpolationType="hold"/>
+      <KeyFrameDouble frame="24" value="-28" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="50" value="28" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:71">
-    <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="00FFF4D6" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:72">
+  <KeyedObject objectId="0:76">
     <KeyedProperty property="colorValue">
       <KeyFrameColor frame="0" value="51FFF4D6" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:73">
+  <KeyedObject objectId="0:77">
+    <KeyedProperty property="colorValue">
+      <KeyFrameColor frame="0" value="4DFFF4D6" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:78">
+    <KeyedProperty property="colorValue">
+      <KeyFrameColor frame="0" value="30FFF4D6" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:79">
+    <KeyedProperty property="colorValue">
+      <KeyFrameColor frame="0" value="0CFFF4D6" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:80">
     <KeyedProperty property="colorValue">
       <KeyFrameColor frame="0" value="00FFF4D6" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:24">
-    <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="AAF5B842" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
   <KeyedObject objectId="0:21">
     <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="AAF5B842" interpolationType="hold"/>
+      <KeyFrameColor frame="0" value="FFFFF4D6" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:27">
+  <KeyedObject objectId="0:19">
     <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="AAF5B842" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:30">
-    <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="AAF5B842" interpolationType="hold"/>
+      <KeyFrameColor frame="0" value="FFFFF4D6" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
   <KeyedObject objectId="0:23">
@@ -1799,22 +1920,12 @@
       <KeyFrameColor frame="0" value="FFFFF4D6" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
+  <KeyedObject objectId="0:25">
+    <KeyedProperty property="colorValue">
+      <KeyFrameColor frame="0" value="FFFFF4D6" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
   <KeyedObject objectId="0:20">
-    <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="FFFFF4D6" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:26">
-    <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="FFFFF4D6" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:29">
-    <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="FFFFF4D6" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:22">
     <KeyedProperty property="opacity">
       <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
       <KeyFrameDouble frame="9" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
@@ -1839,7 +1950,7 @@
       <KeyFrameDouble frame="32" value="0.3" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:19">
+  <KeyedObject objectId="0:18">
     <KeyedProperty property="opacity">
       <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
       <KeyFrameDouble frame="22" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
@@ -1864,7 +1975,7 @@
       <KeyFrameDouble frame="45" value="0.3" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:25">
+  <KeyedObject objectId="0:22">
     <KeyedProperty property="opacity">
       <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
       <KeyFrameDouble frame="12" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
@@ -1889,7 +2000,7 @@
       <KeyFrameDouble frame="35" value="0.3" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:28">
+  <KeyedObject objectId="0:24">
     <KeyedProperty property="opacity">
       <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
       <KeyFrameDouble frame="15" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
@@ -1923,12 +2034,7 @@
       <KeyFrameDouble frame="31" value="0" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:18">
-    <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="AAF5B842" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:31">
+  <KeyedObject objectId="0:26">
     <KeyedProperty property="opacity">
       <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
       <KeyFrameDouble frame="5" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
@@ -1961,12 +2067,12 @@
       <KeyFrameDouble frame="43" value="-94.5851" interpolationType="linear"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:32">
+  <KeyedObject objectId="0:27">
     <KeyedProperty property="colorValue">
       <KeyFrameColor frame="0" value="FFFFF4D6" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:33">
+  <KeyedObject objectId="0:28">
     <KeyedProperty property="opacity">
       <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
       <KeyFrameDouble frame="7" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
@@ -1999,7 +2105,7 @@
       <KeyFrameDouble frame="38" value="-16.12805" interpolationType="linear"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:51">
+  <KeyedObject objectId="0:46">
     <KeyedProperty property="opacity">
       <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
       <KeyFrameDouble frame="25" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
@@ -2032,12 +2138,12 @@
       <KeyFrameDouble frame="63" value="-78.83474" interpolationType="linear"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:52">
+  <KeyedObject objectId="0:47">
     <KeyedProperty property="colorValue">
       <KeyFrameColor frame="0" value="FFFFF4D6" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:53">
+  <KeyedObject objectId="0:48">
     <KeyedProperty property="opacity">
       <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
       <KeyFrameDouble frame="27" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
@@ -2070,12 +2176,12 @@
       <KeyFrameDouble frame="58" value="-35" interpolationType="linear"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:54">
+  <KeyedObject objectId="0:49">
     <KeyedProperty property="colorValue">
       <KeyFrameColor frame="0" value="FFFFF4D6" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:55">
+  <KeyedObject objectId="0:50">
     <KeyedProperty property="opacity">
       <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
       <KeyFrameDouble frame="29" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
@@ -2108,12 +2214,12 @@
       <KeyFrameDouble frame="63" value="-133.60527" interpolationType="linear"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:56">
+  <KeyedObject objectId="0:51">
     <KeyedProperty property="colorValue">
       <KeyFrameColor frame="0" value="FFFFF4D6" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:57">
+  <KeyedObject objectId="0:52">
     <KeyedProperty property="opacity">
       <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
       <KeyFrameDouble frame="31" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
@@ -2146,17 +2252,17 @@
       <KeyFrameDouble frame="68" value="-101.72843" interpolationType="linear"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:58">
+  <KeyedObject objectId="0:53">
     <KeyedProperty property="colorValue">
       <KeyFrameColor frame="0" value="FFFFF4D6" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:34">
+  <KeyedObject objectId="0:29">
     <KeyedProperty property="colorValue">
       <KeyFrameColor frame="0" value="FFFFF4D6" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:35">
+  <KeyedObject objectId="0:30">
     <KeyedProperty property="opacity">
       <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
       <KeyFrameDouble frame="9" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
@@ -2189,12 +2295,12 @@
       <KeyFrameDouble frame="43" value="117.66787" interpolationType="linear"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:36">
+  <KeyedObject objectId="0:31">
     <KeyedProperty property="colorValue">
       <KeyFrameColor frame="0" value="FFFFF4D6" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:37">
+  <KeyedObject objectId="0:32">
     <KeyedProperty property="opacity">
       <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
       <KeyFrameDouble frame="11" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
@@ -2227,12 +2333,12 @@
       <KeyFrameDouble frame="48" value="78.68329" interpolationType="linear"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:38">
+  <KeyedObject objectId="0:33">
     <KeyedProperty property="colorValue">
       <KeyFrameColor frame="0" value="FFFFF4D6" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:39">
+  <KeyedObject objectId="0:34">
     <KeyedProperty property="opacity">
       <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
       <KeyFrameDouble frame="13" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
@@ -2265,12 +2371,12 @@
       <KeyFrameDouble frame="43" value="35.3462" interpolationType="linear"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:40">
+  <KeyedObject objectId="0:35">
     <KeyedProperty property="colorValue">
       <KeyFrameColor frame="0" value="FFFFF4D6" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:41">
+  <KeyedObject objectId="0:36">
     <KeyedProperty property="opacity">
       <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
       <KeyFrameDouble frame="15" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
@@ -2303,12 +2409,12 @@
       <KeyFrameDouble frame="48" value="-164.38381" interpolationType="linear"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:42">
+  <KeyedObject objectId="0:37">
     <KeyedProperty property="colorValue">
       <KeyFrameColor frame="0" value="FFFFF4D6" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:43">
+  <KeyedObject objectId="0:38">
     <KeyedProperty property="opacity">
       <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
       <KeyFrameDouble frame="17" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
@@ -2341,12 +2447,12 @@
       <KeyFrameDouble frame="53" value="-179.56991" interpolationType="linear"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:44">
+  <KeyedObject objectId="0:39">
     <KeyedProperty property="colorValue">
       <KeyFrameColor frame="0" value="FFFFF4D6" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:45">
+  <KeyedObject objectId="0:40">
     <KeyedProperty property="opacity">
       <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
       <KeyFrameDouble frame="19" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
@@ -2379,12 +2485,12 @@
       <KeyFrameDouble frame="48" value="-95.81996" interpolationType="linear"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:46">
+  <KeyedObject objectId="0:41">
     <KeyedProperty property="colorValue">
       <KeyFrameColor frame="0" value="FFFFF4D6" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:47">
+  <KeyedObject objectId="0:42">
     <KeyedProperty property="opacity">
       <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
       <KeyFrameDouble frame="21" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
@@ -2417,12 +2523,12 @@
       <KeyFrameDouble frame="53" value="-177.47363" interpolationType="linear"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:48">
+  <KeyedObject objectId="0:43">
     <KeyedProperty property="colorValue">
       <KeyFrameColor frame="0" value="FFFFF4D6" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:49">
+  <KeyedObject objectId="0:44">
     <KeyedProperty property="opacity">
       <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
       <KeyFrameDouble frame="23" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
@@ -2455,12 +2561,12 @@
       <KeyFrameDouble frame="58" value="-115.73488" interpolationType="linear"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:50">
+  <KeyedObject objectId="0:45">
     <KeyedProperty property="colorValue">
       <KeyFrameColor frame="0" value="FFFFF4D6" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:64">
+  <KeyedObject objectId="0:69">
     <KeyedProperty property="opacity">
       <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
       <KeyFrameDouble frame="23" value="0.85" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
@@ -2477,7 +2583,7 @@
       <KeyFrameDouble frame="49" value="2.30769" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:66">
+  <KeyedObject objectId="0:71">
     <KeyedProperty property="opacity">
       <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
       <KeyFrameDouble frame="31" value="0.55" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
@@ -2494,24 +2600,26 @@
       <KeyFrameDouble frame="57" value="2.05128" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:65">
+  <KeyedObject objectId="0:70">
     <KeyedProperty property="colorValue">
       <KeyFrameColor frame="0" value="FFFFF4D6" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:67">
+  <KeyedObject objectId="0:72">
     <KeyedProperty property="colorValue">
       <KeyFrameColor frame="0" value="FFFFF4D6" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:68">
+  <KeyedObject objectId="0:73">
     <KeyedProperty property="opacity">
       <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-      <KeyFrameDouble frame="24" value="1" interpolationType="hold"/>
+      <KeyFrameDouble frame="24" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="35" value="1" interpolationType="hold"/>
+      <KeyFrameDouble frame="39" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
       <KeyFrameDouble frame="50" value="0" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:59">
+  <KeyedObject objectId="0:54">
     <KeyedProperty property="opacity">
       <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
       <KeyFrameDouble frame="2" value="1" interpolationType="hold"/>
@@ -2519,24 +2627,84 @@
       <KeyFrameDouble frame="62" value="0" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:60">
+  <KeyedObject objectId="0:55">
     <KeyedProperty property="colorValue">
       <KeyFrameColor frame="0" value="FFFFF4D6" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:62">
+  <KeyedObject objectId="0:57">
     <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="FFF5B842" interpolationType="hold"/>
+      <KeyFrameColor frame="0" value="22F5B842" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:59">
+    <KeyedProperty property="colorValue">
+      <KeyFrameColor frame="0" value="25F5B842" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
   <KeyedObject objectId="0:61">
+    <KeyedProperty property="colorValue">
+      <KeyFrameColor frame="0" value="2AF5B842" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:63">
+    <KeyedProperty property="colorValue">
+      <KeyFrameColor frame="0" value="21F5B842" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:65">
+    <KeyedProperty property="colorValue">
+      <KeyFrameColor frame="0" value="0CF5B842" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:67">
+    <KeyedProperty property="colorValue">
+      <KeyFrameColor frame="0" value="09F5B842" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:56">
     <KeyedProperty property="end">
       <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
       <KeyFrameDouble frame="2" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
       <KeyFrameDouble frame="23" value="1" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:63">
+  <KeyedObject objectId="0:58">
+    <KeyedProperty property="end">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+      <KeyFrameDouble frame="2" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="23" value="1" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:60">
+    <KeyedProperty property="end">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+      <KeyFrameDouble frame="2" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="23" value="1" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:62">
+    <KeyedProperty property="end">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+      <KeyFrameDouble frame="2" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="23" value="1" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:64">
+    <KeyedProperty property="end">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+      <KeyFrameDouble frame="2" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="23" value="1" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:66">
+    <KeyedProperty property="end">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+      <KeyFrameDouble frame="2" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="23" value="1" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:68">
     <KeyedProperty property="end">
       <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
       <KeyFrameDouble frame="2" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
@@ -2544,53 +2712,53 @@
     </KeyedProperty>
   </KeyedObject>
 </LinearAnimation>
-<LinearAnimation loopValue="oneShot" fps="60" duration="1" name="rest_1" id="0:89">
+<LinearAnimation loopValue="oneShot" fps="60" duration="1" name="rest_1" id="0:96">
   <KeyedObject objectId="0:16">
     <KeyedProperty property="rotation">
       <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:70">
+  <KeyedObject objectId="0:75">
     <KeyedProperty property="x">
-      <KeyFrameDouble frame="0" value="-90" interpolationType="hold"/>
+      <KeyFrameDouble frame="0" value="-28" interpolationType="hold"/>
     </KeyedProperty>
     <KeyedProperty property="y">
-      <KeyFrameDouble frame="0" value="-90" interpolationType="hold"/>
+      <KeyFrameDouble frame="0" value="-28" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:71">
-    <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="00FFF4D6" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:72">
+  <KeyedObject objectId="0:76">
     <KeyedProperty property="colorValue">
       <KeyFrameColor frame="0" value="51FFF4D6" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:73">
+  <KeyedObject objectId="0:77">
+    <KeyedProperty property="colorValue">
+      <KeyFrameColor frame="0" value="4DFFF4D6" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:78">
+    <KeyedProperty property="colorValue">
+      <KeyFrameColor frame="0" value="30FFF4D6" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:79">
+    <KeyedProperty property="colorValue">
+      <KeyFrameColor frame="0" value="0CFFF4D6" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:80">
     <KeyedProperty property="colorValue">
       <KeyFrameColor frame="0" value="00FFF4D6" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:24">
-    <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="AAF5B842" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
   <KeyedObject objectId="0:21">
     <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="AAF5B842" interpolationType="hold"/>
+      <KeyFrameColor frame="0" value="FFFFF4D6" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:27">
+  <KeyedObject objectId="0:19">
     <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="AAF5B842" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:30">
-    <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="AAF5B842" interpolationType="hold"/>
+      <KeyFrameColor frame="0" value="FFFFF4D6" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
   <KeyedObject objectId="0:23">
@@ -2598,19 +2766,37 @@
       <KeyFrameColor frame="0" value="FFFFF4D6" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
+  <KeyedObject objectId="0:25">
+    <KeyedProperty property="colorValue">
+      <KeyFrameColor frame="0" value="FFFFF4D6" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
   <KeyedObject objectId="0:20">
-    <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="FFFFF4D6" interpolationType="hold"/>
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="rotation">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="scaleX">
+      <KeyFrameDouble frame="0" value="0.2" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="scaleY">
+      <KeyFrameDouble frame="0" value="0.2" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:26">
-    <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="FFFFF4D6" interpolationType="hold"/>
+  <KeyedObject objectId="0:18">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
     </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:29">
-    <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="FFFFF4D6" interpolationType="hold"/>
+    <KeyedProperty property="rotation">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="scaleX">
+      <KeyFrameDouble frame="0" value="0.2" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="scaleY">
+      <KeyFrameDouble frame="0" value="0.2" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
   <KeyedObject objectId="0:22">
@@ -2627,35 +2813,7 @@
       <KeyFrameDouble frame="0" value="0.2" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:19">
-    <KeyedProperty property="opacity">
-      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    </KeyedProperty>
-    <KeyedProperty property="rotation">
-      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    </KeyedProperty>
-    <KeyedProperty property="scaleX">
-      <KeyFrameDouble frame="0" value="0.2" interpolationType="hold"/>
-    </KeyedProperty>
-    <KeyedProperty property="scaleY">
-      <KeyFrameDouble frame="0" value="0.2" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:25">
-    <KeyedProperty property="opacity">
-      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    </KeyedProperty>
-    <KeyedProperty property="rotation">
-      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    </KeyedProperty>
-    <KeyedProperty property="scaleX">
-      <KeyFrameDouble frame="0" value="0.2" interpolationType="hold"/>
-    </KeyedProperty>
-    <KeyedProperty property="scaleY">
-      <KeyFrameDouble frame="0" value="0.2" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:28">
+  <KeyedObject objectId="0:24">
     <KeyedProperty property="opacity">
       <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
     </KeyedProperty>
@@ -2674,12 +2832,7 @@
       <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:18">
-    <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="AAF5B842" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:31">
+  <KeyedObject objectId="0:26">
     <KeyedProperty property="opacity">
       <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
     </KeyedProperty>
@@ -2690,172 +2843,12 @@
       <KeyFrameDouble frame="0" value="-102" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:32">
+  <KeyedObject objectId="0:27">
     <KeyedProperty property="colorValue">
       <KeyFrameColor frame="0" value="FFFFF4D6" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:33">
-    <KeyedProperty property="opacity">
-      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    </KeyedProperty>
-    <KeyedProperty property="x">
-      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    </KeyedProperty>
-    <KeyedProperty property="y">
-      <KeyFrameDouble frame="0" value="-102" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:51">
-    <KeyedProperty property="opacity">
-      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    </KeyedProperty>
-    <KeyedProperty property="x">
-      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    </KeyedProperty>
-    <KeyedProperty property="y">
-      <KeyFrameDouble frame="0" value="-102" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:52">
-    <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="FFFFF4D6" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:53">
-    <KeyedProperty property="opacity">
-      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    </KeyedProperty>
-    <KeyedProperty property="x">
-      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    </KeyedProperty>
-    <KeyedProperty property="y">
-      <KeyFrameDouble frame="0" value="-102" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:54">
-    <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="FFFFF4D6" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:55">
-    <KeyedProperty property="opacity">
-      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    </KeyedProperty>
-    <KeyedProperty property="x">
-      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    </KeyedProperty>
-    <KeyedProperty property="y">
-      <KeyFrameDouble frame="0" value="-102" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:56">
-    <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="FFFFF4D6" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:57">
-    <KeyedProperty property="opacity">
-      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    </KeyedProperty>
-    <KeyedProperty property="x">
-      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    </KeyedProperty>
-    <KeyedProperty property="y">
-      <KeyFrameDouble frame="0" value="-102" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:58">
-    <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="FFFFF4D6" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:34">
-    <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="FFFFF4D6" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:35">
-    <KeyedProperty property="opacity">
-      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    </KeyedProperty>
-    <KeyedProperty property="x">
-      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    </KeyedProperty>
-    <KeyedProperty property="y">
-      <KeyFrameDouble frame="0" value="-102" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:36">
-    <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="FFFFF4D6" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:37">
-    <KeyedProperty property="opacity">
-      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    </KeyedProperty>
-    <KeyedProperty property="x">
-      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    </KeyedProperty>
-    <KeyedProperty property="y">
-      <KeyFrameDouble frame="0" value="-102" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:38">
-    <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="FFFFF4D6" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:39">
-    <KeyedProperty property="opacity">
-      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    </KeyedProperty>
-    <KeyedProperty property="x">
-      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    </KeyedProperty>
-    <KeyedProperty property="y">
-      <KeyFrameDouble frame="0" value="-102" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:40">
-    <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="FFFFF4D6" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:41">
-    <KeyedProperty property="opacity">
-      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    </KeyedProperty>
-    <KeyedProperty property="x">
-      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    </KeyedProperty>
-    <KeyedProperty property="y">
-      <KeyFrameDouble frame="0" value="-102" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:42">
-    <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="FFFFF4D6" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:43">
-    <KeyedProperty property="opacity">
-      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    </KeyedProperty>
-    <KeyedProperty property="x">
-      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    </KeyedProperty>
-    <KeyedProperty property="y">
-      <KeyFrameDouble frame="0" value="-102" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:44">
-    <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="FFFFF4D6" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:45">
+  <KeyedObject objectId="0:28">
     <KeyedProperty property="opacity">
       <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
     </KeyedProperty>
@@ -2867,27 +2860,22 @@
     </KeyedProperty>
   </KeyedObject>
   <KeyedObject objectId="0:46">
-    <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="FFFFF4D6" interpolationType="hold"/>
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="x">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="y">
+      <KeyFrameDouble frame="0" value="-102" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
   <KeyedObject objectId="0:47">
-    <KeyedProperty property="opacity">
-      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    </KeyedProperty>
-    <KeyedProperty property="x">
-      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    </KeyedProperty>
-    <KeyedProperty property="y">
-      <KeyFrameDouble frame="0" value="-102" interpolationType="hold"/>
+    <KeyedProperty property="colorValue">
+      <KeyFrameColor frame="0" value="FFFFF4D6" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
   <KeyedObject objectId="0:48">
-    <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="FFFFF4D6" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:49">
     <KeyedProperty property="opacity">
       <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
     </KeyedProperty>
@@ -2898,12 +2886,177 @@
       <KeyFrameDouble frame="0" value="-102" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:50">
+  <KeyedObject objectId="0:49">
     <KeyedProperty property="colorValue">
       <KeyFrameColor frame="0" value="FFFFF4D6" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:64">
+  <KeyedObject objectId="0:50">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="x">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="y">
+      <KeyFrameDouble frame="0" value="-102" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:51">
+    <KeyedProperty property="colorValue">
+      <KeyFrameColor frame="0" value="FFFFF4D6" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:52">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="x">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="y">
+      <KeyFrameDouble frame="0" value="-102" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:53">
+    <KeyedProperty property="colorValue">
+      <KeyFrameColor frame="0" value="FFFFF4D6" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:29">
+    <KeyedProperty property="colorValue">
+      <KeyFrameColor frame="0" value="FFFFF4D6" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:30">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="x">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="y">
+      <KeyFrameDouble frame="0" value="-102" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:31">
+    <KeyedProperty property="colorValue">
+      <KeyFrameColor frame="0" value="FFFFF4D6" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:32">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="x">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="y">
+      <KeyFrameDouble frame="0" value="-102" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:33">
+    <KeyedProperty property="colorValue">
+      <KeyFrameColor frame="0" value="FFFFF4D6" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:34">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="x">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="y">
+      <KeyFrameDouble frame="0" value="-102" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:35">
+    <KeyedProperty property="colorValue">
+      <KeyFrameColor frame="0" value="FFFFF4D6" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:36">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="x">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="y">
+      <KeyFrameDouble frame="0" value="-102" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:37">
+    <KeyedProperty property="colorValue">
+      <KeyFrameColor frame="0" value="FFFFF4D6" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:38">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="x">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="y">
+      <KeyFrameDouble frame="0" value="-102" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:39">
+    <KeyedProperty property="colorValue">
+      <KeyFrameColor frame="0" value="FFFFF4D6" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:40">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="x">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="y">
+      <KeyFrameDouble frame="0" value="-102" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:41">
+    <KeyedProperty property="colorValue">
+      <KeyFrameColor frame="0" value="FFFFF4D6" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:42">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="x">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="y">
+      <KeyFrameDouble frame="0" value="-102" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:43">
+    <KeyedProperty property="colorValue">
+      <KeyFrameColor frame="0" value="FFFFF4D6" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:44">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="x">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="y">
+      <KeyFrameDouble frame="0" value="-102" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:45">
+    <KeyedProperty property="colorValue">
+      <KeyFrameColor frame="0" value="FFFFF4D6" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:69">
     <KeyedProperty property="opacity">
       <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
     </KeyedProperty>
@@ -2914,7 +3067,7 @@
       <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:66">
+  <KeyedObject objectId="0:71">
     <KeyedProperty property="opacity">
       <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
     </KeyedProperty>
@@ -2923,44 +3076,94 @@
     </KeyedProperty>
     <KeyedProperty property="scaleY">
       <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:70">
+    <KeyedProperty property="colorValue">
+      <KeyFrameColor frame="0" value="FFFFF4D6" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:72">
+    <KeyedProperty property="colorValue">
+      <KeyFrameColor frame="0" value="FFFFF4D6" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:73">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:54">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:55">
+    <KeyedProperty property="colorValue">
+      <KeyFrameColor frame="0" value="FFFFF4D6" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:57">
+    <KeyedProperty property="colorValue">
+      <KeyFrameColor frame="0" value="22F5B842" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:59">
+    <KeyedProperty property="colorValue">
+      <KeyFrameColor frame="0" value="25F5B842" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:61">
+    <KeyedProperty property="colorValue">
+      <KeyFrameColor frame="0" value="2AF5B842" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:63">
+    <KeyedProperty property="colorValue">
+      <KeyFrameColor frame="0" value="21F5B842" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
   <KeyedObject objectId="0:65">
     <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="FFFFF4D6" interpolationType="hold"/>
+      <KeyFrameColor frame="0" value="0CF5B842" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
   <KeyedObject objectId="0:67">
     <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="FFFFF4D6" interpolationType="hold"/>
+      <KeyFrameColor frame="0" value="09F5B842" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:68">
-    <KeyedProperty property="opacity">
-      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:59">
-    <KeyedProperty property="opacity">
-      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:60">
-    <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="FFFFF4D6" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:62">
-    <KeyedProperty property="colorValue">
-      <KeyFrameColor frame="0" value="FFF5B842" interpolationType="hold"/>
-    </KeyedProperty>
-  </KeyedObject>
-  <KeyedObject objectId="0:61">
+  <KeyedObject objectId="0:56">
     <KeyedProperty property="end">
       <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
     </KeyedProperty>
   </KeyedObject>
-  <KeyedObject objectId="0:63">
+  <KeyedObject objectId="0:58">
+    <KeyedProperty property="end">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:60">
+    <KeyedProperty property="end">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:62">
+    <KeyedProperty property="end">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:64">
+    <KeyedProperty property="end">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:66">
+    <KeyedProperty property="end">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:68">
     <KeyedProperty property="end">
       <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
     </KeyedProperty>
