@@ -859,6 +859,30 @@ export async function handleCoopBossCreate(
 /** W925 — create ONE hunt (the guards, the atomic guarded insert, the participant rows,
  *  the summons pushes). The handler calls it once for a normal summons and once PER
  *  FRIEND for a fanned-out duo summons. `fillTarget` is the open-hunt size or null. */
+/** 2026-12-06 — the W1281 sleep check for hand summons (the automatic hunts already have it). A hunter "tracks sleep" when
+ *  their newest app-open of the last 7 days that reported it says Apple Health saw sleep on at least one of the last 7 nights
+ *  (app_opens.sleep_nights, as coop-auto sleepersSince reads it). RenDIESEL summoned Richie to the Myrmidon King on 12/02 with
+ *  no sleep on Richie's phone since 11/23: each hunter's part counts up to 60%, so the hunt could never fall. A failed read
+ *  lets the summons through (the check must never block co-op on a database hiccup). */
+export async function noSleepAmong(env: Env, uids: string[], nowMs: number = Date.now()): Promise<string[]> {
+  const out: string[] = [];
+  const since = Math.floor(nowMs / 1000) - 7 * 86_400;
+  const sinceDay = new Date(nowMs - 8 * 86_400_000).toISOString().slice(0, 10);
+  for (const uid of uids) {
+    try {
+      const r = await env.DB.prepare(
+        `SELECT sleep_nights FROM app_opens WHERE user_id = ? AND date_utc >= ? AND opened_at >= ? AND sleep_nights IS NOT NULL
+          ORDER BY opened_at DESC LIMIT 1`,
+      ).bind(uid, sinceDay, since).first<{ sleep_nights: number | null }>();
+      if (!(Number(r?.sleep_nights) >= 1)) out.push(uid);
+    } catch (err) {
+      console.error('[coop-boss] sleep check read failed', err);
+    }
+  }
+  return out;
+}
+const SLEEP_BOSS_NOTE = 'This boss counts sleep from Apple Health.';
+
 async function createCoopHunt(
   env: Env,
   session: SessionPayload,
@@ -884,6 +908,19 @@ async function createCoopHunt(
         try { who = (await getAliasMap(env, [ally])).get(ally) ?? ''; } catch { /* generic below */ }
         return { deny: jsonError(409, 'NEEDS_UPDATE', `${who || 'Your ally'} needs the latest update for this boss.`) };
       }
+    }
+  }
+
+  // 2026-12-06 — a steps-and-sleep boss (the Myrmidon King) only for hunters whose phones track sleep, as the automatic hunts.
+  if (cfg.metric === 'steps_sleep') {
+    const none = await noSleepAmong(env, [session.userId, ...allies]);
+    if (none.includes(session.userId)) {
+      return { deny: jsonError(409, 'NO_SLEEP', `Your phone has no sleep in Apple Health from the last 7 nights. ${SLEEP_BOSS_NOTE}`) };
+    }
+    if (none.length) {
+      let who = '';
+      try { who = (await getAliasMap(env, [none[0]])).get(none[0]) ?? ''; } catch { /* generic below */ }
+      return { deny: jsonError(409, 'ALLY_NO_SLEEP', `${who || 'Your ally'} has no sleep in Apple Health from the last 7 nights. ${SLEEP_BOSS_NOTE}`) };
     }
   }
 
@@ -1289,6 +1326,11 @@ export async function handleCoopBossJoin(
     if (!member) {
       return jsonError(403, 'MEMBERS_ONLY', 'The Grinning God answers only to members.');
     }
+  }
+
+  // 2026-12-06 — the sleep check again on the answer: a summons sent before it, or a phone that stopped tracking since.
+  if (joinCfg?.metric === 'steps_sleep' && (await noSleepAmong(env, [session.userId])).length) {
+    return jsonError(409, 'NO_SLEEP', `Your phone has no sleep in Apple Health from the last 7 nights. ${SLEEP_BOSS_NOTE}`);
   }
 
   // W1211 — one raid at a time: answering a raid summons while already in another raid is refused

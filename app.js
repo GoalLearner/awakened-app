@@ -73823,6 +73823,9 @@
       case 'IN_RAID': return 'You’re already in a raid. One raid at a time.';
       case 'NEEDS_UPDATE': return / needs the latest update for this boss\.$/.test(_coopSheet.errorDetail || '') ? _coopSheet.errorDetail : 'That hunter needs the latest update for this boss.';   // W1340
       case 'ALLY_IN_RAID': return 'One of those hunters is already in a raid.';
+      // 2026-12-06 — a steps-and-sleep boss needs every phone to track sleep (the server names who)
+      case 'NO_SLEEP': return / Apple Health /.test(_coopSheet.errorDetail || '') ? _coopSheet.errorDetail : 'Your phone has no sleep in Apple Health from the last 7 nights. This boss counts sleep.';
+      case 'ALLY_NO_SLEEP': return / Apple Health /.test(_coopSheet.errorDetail || '') ? _coopSheet.errorDetail : 'That hunter has no sleep in Apple Health from the last 7 nights. This boss counts sleep.';
       default: return 'Something went wrong. Try again.';
     }
   }

@@ -81,7 +81,7 @@ const TRIO_PENDING_ROW = {
 
 /** Substring-routed D1 mock. `sqlLog` captures every prepared statement so
  *  tests can assert on the cap query's semantics, not just its result. */
-function makeDb(opts: { running?: number; premiumExpiresAt?: number; instance?: Record<string, unknown> | null; rankTier?: string; emoteSentAt?: number; inRaid?: string[]; joinDup?: boolean; build?: string; progress?: Array<{ user_id: string; event_type: string; s: number }> }, sqlLog?: string[]) {
+function makeDb(opts: { running?: number; premiumExpiresAt?: number; instance?: Record<string, unknown> | null; rankTier?: string; emoteSentAt?: number; inRaid?: string[]; joinDup?: boolean; build?: string; sleepless?: string[]; progress?: Array<{ user_id: string; event_type: string; s: number }> }, sqlLog?: string[]) {
   // W692 — the instance the read-path (loadInstance / loadParticipants) resolves to.
   const inst = () => (opts.instance === undefined ? PENDING_ROW : opts.instance) as Record<string, unknown> | null;
   return {
@@ -125,6 +125,7 @@ function makeDb(opts: { running?: number; premiumExpiresAt?: number; instance?: 
           },
           first: async () => {
             if (sql.includes('W1267 join dup')) return opts.joinDup ? { dup: 1 } : null;
+            if (sql.includes('SELECT sleep_nights FROM app_opens')) return (opts.sleepless ?? []).includes(args[0] as string) ? null : { sleep_nights: 5 };   // 2026-12-06
             if (sql.includes('FROM app_opens')) return opts.build ? { build: opts.build } : null;   // W1339 — the ally's newest app
             if (sql.includes('FROM premium_subscriptions')) {
               return opts.premiumExpiresAt != null ? { expires_at_ms: opts.premiumExpiresAt } : null;
@@ -645,6 +646,35 @@ describe('W686 — steps+sleep dual metric (The Sleepless Crown)', () => {
     expect(res.status).toBe(200);
     const body = (await res.json()) as { instance: Record<string, unknown> };
     expect(body.instance.metric).toBe('steps_sleep');
+  });
+
+  // 2026-12-06 — RenDIESEL summoned Richie to the Myrmidon King with no sleep on Richie's phone: a hunt that could never fall.
+  const crownReq = () => new Request('http://test/v1/coop-boss', { method: 'POST', body: JSON.stringify({ partner_user_id: 'u2', boss_id: 'the_sleepless_crown' }) });
+  const crownPending = { ...SLEEP_ACTIVE_ROW, status: 'pending', starts_at: null, ends_at: null };
+  it('a summons to the sleep boss is refused when the ally tracks no sleep, named', async () => {
+    const res = await handleCoopBossCreate(crownReq(), makeEnv(makeDb({ instance: crownPending, sleepless: ['u2'] })), session('u1'));
+    expect(res.status).toBe(409);
+    const j = (await res.json()) as { error: string; detail: string };
+    expect(j.error).toBe('ALLY_NO_SLEEP');
+    expect(j.detail).toMatch(/has no sleep in Apple Health from the last 7 nights\. This boss counts sleep from Apple Health\.$/);
+  });
+  it('and when the summoner tracks none', async () => {
+    const res = await handleCoopBossCreate(crownReq(), makeEnv(makeDb({ instance: crownPending, sleepless: ['u1'] })), session('u1'));
+    expect(res.status).toBe(409);
+    expect(((await res.json()) as { error: string }).error).toBe('NO_SLEEP');
+  });
+  it('answering a sleep-boss summons without sleep is refused; with sleep it goes through', async () => {
+    const pend = { ...crownPending, partner_joined_at: null };
+    const no = await handleCoopBossJoin(new Request('http://test/x', { method: 'POST' }), makeEnv(makeDb({ instance: pend, sleepless: ['u2'] })), session('u2'), 'inst-1');
+    expect(no.status).toBe(409);
+    expect(((await no.json()) as { error: string }).error).toBe('NO_SLEEP');
+    const yes = await handleCoopBossJoin(new Request('http://test/x', { method: 'POST' }), makeEnv(makeDb({ instance: pend })), session('u2'), 'inst-1');
+    expect(yes.status).toBe(200);
+  });
+  it('a steps boss never asks for sleep', async () => {
+    const res = await handleCoopBossCreate(new Request('http://test/v1/coop-boss', { method: 'POST', body: JSON.stringify({ partner_user_id: 'u2', boss_id: 'the_twin_maw' }) }),
+      makeEnv(makeDb({ sleepless: ['u1', 'u2'] })), session('u1'));
+    expect(res.status).toBe(200);
   });
 });
 

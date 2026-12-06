@@ -281,7 +281,7 @@ test.describe('reward rigs', () => {
     const shadows = (o: Record<string, string>) => Object.keys((JSON.parse(o.hb_shadows_v1 || '{}').extracted) || {}).sort();
     expect(shadows(after)).toEqual(shadows(before));   // ARISE saved no shadow
     // these change in the same window with no preview at all (first-run defaults, a debug log, the cloud clock)
-    const BACKGROUND = ['hb_health_verify_debug_v1', 'hb_shadows_v1', 'hb_cloud_last_local_change_at', 'hb_hall_greet_date', 'hb_pilgrim_arc_v1', 'hb_earn_bg_seen_v1'];
+    const BACKGROUND = ['hb_health_verify_debug_v1', 'hb_shadows_v1', 'hb_cloud_last_local_change_at', 'hb_hall_greet_date', 'hb_pilgrim_arc_v1', 'hb_earn_bg_seen_v1', 'hb_stirs_v1'];   // hb_stirs_v1: the hidden quests log a dawn when the app is open before 7 AM
     const changed = Object.keys({ ...before, ...after }).filter((k) => before[k] !== after[k] && !BACKGROUND.includes(k));
     expect(changed).toEqual([]);
   });
