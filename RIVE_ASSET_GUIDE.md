@@ -219,3 +219,14 @@ hunter), and reduced motion starts none. Any failure leaves the screen exactly a
 | `shadow_wisp` | 200 x 200, the roster picture (80) at the centre | `Wisp`: triggers `march`, `rest`, `stir` → `settled` (0.9 / 0.8 / 0.9 s) | the Shadow Army roster: `stir` on up to 4 marching shadows as it opens, `march` / `rest` on the one toggled; at most 4 live |
 | `payout` | 400 x 240, the count's cell 200 across | `Payout`: trigger `play`, number `kind` (0 XP light, 1 souls) → `arrive` (0.55 s), `settled` (1.0 s) | the win screen's XP and souls cells as they count up (`_hrPayRive`); not on a skip or a loss |
 | `xpbar` | 400 x 40; the canvas must be exactly this box (the artboard does not clip) | `Bar`: number `pos` 0-100 (1D blend), triggers `gain`, `cross` → `settled` (0.8 / 1.0 s; cross wins) | the header's XP-today bar (`_hxTweenHead`); `pos` follows the fill's width every frame; `cross` when the day's 100 is reached; one live at a time, a second call fires `cross` on it |
+
+## Onboarding (2026-12-06, owner: "Build all four")
+
+Four effects-only rigs over the first run's own screens (lib/rewardRive.js `playOb*`, switches `BATTLE_FEEL.rive.moments.obMark / obWolf / obRelic / obGate`). Builders: tools/rive/build_ob_<rig>.py. A rig that cannot play leaves the screen exactly as it was.
+
+| Rig | Artboard | State machine | Inputs | Events | Where |
+|---|---|---|---|---|---|
+| ob_mark | 390 x 844, mark at the centre | Gate | trigger `open` | `split` f33, `settled` f100 | over the gate screen on the tap (dropped if not started in 260 ms) |
+| ob_wolf | 1000 x 1000 = the 1254 px wolf picture | Wolf | triggers `wake`, `strike`; number `power` 0/1/2 | `hit` f6, `settled` | over `.ob4-wolf-art` at the picture's cover rect (object-position 50% 18%); wake 0.7 s after the screen opens, a new instance for the strike |
+| ob_relic | 360 x 480, card = centred 120 wide (aspect .78) | Flip | trigger `flip`; number `rarity` 0-3 | `turn` f10, `settled` f48 / f78 | over the Twin Maw card that turns |
+| ob_gate | 390 x 844, the Gate's heart (195, 300) | Enter | trigger `enter` | `flash` f108, `settled` f126 | over `.ob4-hand` as it splits; the hand's CSS flash stands down while it plays (`.ob4-rr`) |

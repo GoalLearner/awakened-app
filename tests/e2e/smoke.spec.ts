@@ -2276,7 +2276,7 @@ test.describe('W · Sign-in gate (W930)', () => {
     });
     // Two controls on the whole screen: the mark, and Apple's button. (The Skip
     // in the list is the engine's own, shown from the board on; the gate has no board.)
-    expect(r.buttons).toEqual(['Skip', 'Hold the mark', 'Sign in with Apple']);
+    expect(r.buttons).toEqual(['Skip', 'Tap the mark', 'Sign in with Apple']);
     expect(r.screens).toEqual(['gate']);
     expect(r.text).not.toMatch(/try it first|guest|not now|maybe later/i);
 
@@ -2290,7 +2290,7 @@ test.describe('W · Sign-in gate (W930)', () => {
     await expect(skip).toHaveCSS('pointer-events', 'none');
     // What assistive tech is offered while the dark is shut: the mark, and only the mark.
     await expect(page.locator('#signin-gate').getByRole('button')).toHaveCount(1);
-    await expect(page.locator('#signin-gate').getByRole('button', { name: 'Hold the mark' })).toHaveCount(1);
+    await expect(page.locator('#signin-gate').getByRole('button', { name: 'Tap the mark' })).toHaveCount(1);
     await page.keyboard.press('Tab');
     expect(await page.evaluate(() => (document.activeElement as HTMLElement).className)).toBe('ob4-mark');
     await skip.evaluate((b) => (b as HTMLElement).click());   // and a click that reaches it anyway does nothing
@@ -4131,77 +4131,29 @@ test.describe('AF · Sign in v2 (W939)', () => {
     expect(r.buttonInk).toBe('rgb(0, 0, 0)');
   });
 
-  test('holding the mark splits the dark, then the Gate opens and Sign in with Apple rises', async ({ page }) => {
+  // 2026-12-06 (owner: "I don't want a hold the mark but just tap the mark"): one tap charges it, splits the dark, opens the Gate.
+  test('one tap on the mark splits the dark, then the Gate opens and Sign in with Apple rises', async ({ page }) => {
     await signedOutGate(page);
     const gate = page.locator(GATE);
     const apple = page.locator('#signin-apple-btn');
-    await expect(page.locator('#signin-gate .ob4-mark-prompt')).toHaveText('Hold the mark');
+    await expect(page.locator('#signin-gate .ob4-mark-prompt')).toHaveText('Tap the mark');
     await expect(apple).toBeHidden();   // in the DOM, behind the dark, until the Gate opens
     await watchCharge(page, GATE);
-
     const c = await markCentre(page);
-    await page.mouse.move(c.x, c.y);
-    const t0 = Date.now();
-    await page.mouse.down();
+    await page.mouse.click(c.x, c.y);
     await expect(gate).toHaveClass(/is-split/, { timeout: 5_000 });
-    expect(Date.now() - t0).toBeGreaterThanOrEqual(1300);   // 1.4 s: a hold, not a touch
-    await page.mouse.up();
     await expect(gate).toHaveClass(/is-open/);
     await expect(apple).toBeVisible();
-
     const seen = await chargeSeen(page);
     const split = (cls: string) => /is-split/.test(cls);
-    // While it is held the charge only climbs, through the middle, with the dark still shut...
+    // The charge climbs through the middle with the dark still shut, and the dark splits only at full charge.
     const dark = seen.filter(([, cls]) => !split(cls)).map(([v]) => v);
     expect(dark.some((v) => v > 0.2 && v < 0.8)).toBe(true);
     expect(dark.every((v, i) => i === 0 || v >= dark[i - 1])).toBe(true);
-    // ...the dark splits only at full charge, and the Gate opens after the split, not with it.
     expect((seen.find(([, cls]) => split(cls)) as [number, string])[0]).toBe(1);
-    const order = seen.map(([, cls]) => (split(cls) ? 'split' : 'dark') + (/is-open/.test(cls) ? '+open' : ''))
-      .filter((st, i, all) => i === 0 || all[i - 1] !== st);
-    expect(order.filter((st) => st !== 'dark')).toEqual(['split', 'split+open']);
-    // The crack is felt and heard (the haptic carries it when the phone is muted).
     const fx = await page.evaluate(() => (window as any).__ob.fxLog as string[]);
     expect(fx).toContain('hap:HEAVY');
     expect(fx).toContain('snd:crack');
-  });
-
-  test('letting go early cools the mark; a tap opens it only once the three-second fallback is offered', async ({ page }) => {
-    await signedOutGate(page);
-    const gate = page.locator(GATE);
-    const prompt = page.locator('#signin-gate .ob4-mark-prompt');
-    const fx = () => page.evaluate(() => (window as any).__ob.fxLog.join(' '));
-    const c = await markCentre(page);
-    await page.mouse.move(c.x, c.y);
-
-    // Let go early (a quarter of the hold it asks for): the charge rises, then
-    // drains back to nothing, and the dark stays shut.
-    await watchCharge(page, GATE);
-    await releaseAt(page, GATE, '#signin-gate .ob4-mark', 0.2);   // W1175 — let go at a fifth, measured by the page
-    await page.mouse.down();
-    await page.waitForTimeout(350);
-    await page.mouse.up();
-    await expect.poll(() => charge(page, GATE)).toBe(0);
-    const peak = Math.max(...(await chargeSeen(page)).map(([v]) => v));
-    expect(peak).toBeGreaterThan(0.1);
-    expect(peak).toBeLessThan(1);
-    await expect(gate).not.toHaveClass(/is-split/);
-
-    // A tap inside the first three seconds is just a very short hold. (go('gate')
-    // re-enters the screen, which restarts its clock, so this cannot race it.)
-    await page.evaluate(() => (window as any).__ob.go('gate'));
-    await page.mouse.down();
-    await page.mouse.up();
-    await expect(prompt).toHaveText('Hold the mark');
-    expect(await fx()).not.toContain('hap:MEDIUM');   // the tap-to-open path never started
-    await expect(prompt).toHaveText('Hold the mark · or tap', { timeout: 6_000 });
-    await expect(gate).not.toHaveClass(/is-split/);   // three seconds on, still shut
-
-    // Now a tap is enough: no hold is ever a wall.
-    await page.mouse.down();
-    await page.mouse.up();
-    await expect(gate).toHaveClass(/is-open/, { timeout: 5_000 });
-    await expect(page.locator('#signin-apple-btn')).toBeVisible();
   });
 
   test('a keyboard, a switch or VoiceOver opens the mark in one press', async ({ page }) => {
@@ -5199,42 +5151,11 @@ test.describe('AM · Onboarding v4, the touches (W947 → W1050)', () => {
     await relics.nth(0).click();   // a turned relic stays turned
     await expect(relics.nth(0)).toHaveClass(/is-up/);
 
-    const summon = page.locator('#cn-summon'), alone = page.locator('#cn-huntAlone'), maw = page.locator('#cn-mawimg');
-    const share = (ok: boolean) => page.evaluate((good) => {
-      (window as any).__shared = [];
-      Object.defineProperty(navigator, 'share', {
-        configurable: true,
-        value: async (data: unknown) => { (window as any).__shared.push(data); if (!good) throw new DOMException('Share canceled', 'AbortError'); },
-      });
-    }, ok);
-    // The sheet was opened and dismissed: nothing went out, so nothing changes.
-    await share(false);
-    await summon.click();
-    await expect.poll(() => page.evaluate(() => (window as any).__shared.length)).toBe(1);
-    await expect(summon).toHaveText('Summon a friend');
-    await expect(maw).toHaveAttribute('src', 'assets/bosses/the-twin-maw.webp');
-    await expect(alone).toBeVisible();
-    await expect(page.locator('#cn-party .ob4-chip')).toHaveCount(0);
-    expect(await page.evaluate(() => (window as any).__ob.U.summoned)).toBe(false);
-    let q = await page.evaluate(() => localStorage.getItem('hb_funnel_queue') || '');
-    expect(q).toContain('share_opened');
-    expect(q).not.toContain('onboarding_summon_sent');
-
-    // The invite goes out: the Maw answers, the chip says so, and the button moves on.
-    await share(true);
-    await summon.click();
-    await expect(summon).toHaveText('Onward');
-    await expect(summon).toHaveClass(/ob4-ghost/);
-    await expect(maw).toHaveAttribute('src', 'assets/bosses/the-twin-maw-summons.webp');
-    await expect(page.locator('#cn-party .ob4-chip')).toHaveText('Invite sent · the hunt opens when they answer');
-    await expect(alone).toBeHidden();
-    const sent = await page.evaluate(() => (window as any).__shared[0] as { title: string; text: string });
-    expect(sent.title).toBe('Awakened');
-    expect(sent.text).toContain('Hunt The Twin Maw with me on Awakened');
-    expect(sent.text).toContain('4,000 combined steps');
-    q = await page.evaluate(() => localStorage.getItem('hb_funnel_queue') || '');
-    expect(q).toContain('onboarding_summon_sent');
-    await summon.click();
+    // 2026-12-06 (owner: "Remove summon a friend"): one button, Onward.
+    await expect(page.locator('#cn-summon')).toHaveCount(0);
+    const onward = page.locator('#cn-huntAlone');
+    await expect(onward).toHaveText('Onward');
+    await onward.click();
     await obOn(page, 'ascent');
   });
 

@@ -17,7 +17,7 @@ import { test, expect, Page } from '@playwright/test';
 
 test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
 
-const FILES = /assets\/rive\/(relic_reveal|rank_up|strike|logo|showcase|shadow|flame|hunter_idle|levelup|shadow_wisp|payout|xpbar)\.riv/;
+const FILES = /assets\/rive\/(relic_reveal|rank_up|strike|logo|showcase|shadow|flame|hunter_idle|levelup|shadow_wisp|payout|xpbar|ob_mark|ob_wolf|ob_relic|ob_gate)\.riv/;
 
 async function seed(page: Page, extra: Record<string, string> = {}) {
   await page.addInitScript((extra) => {
@@ -51,6 +51,7 @@ async function standIn(page: Page, opts: { fail?: boolean } = {}) {
       Reveal: ['rarity', 'open', 'skip'], Rank: ['fromRank', 'toRank', 'division', 'marks', 'play'],
       Strike: ['strike', 'tier'], Flame: ['tier', 'risk', 'play', 'tierUp'], Arise: ['rise'], Show: ['play', 'tier'], Forge: ['play'], Idle: ['play'],
       Level: ['play', 'tier'], Wisp: ['march', 'rest', 'stir'], Payout: ['play', 'kind'], Bar: ['pos', 'gain', 'cross'],
+      Gate: ['open'], Wolf: ['wake', 'strike', 'power'], Flip: ['flip', 'rarity'], Enter: ['enter'],
     };
     w.rive = {
       RuntimeLoader: { setWasmUrl() {} },
@@ -67,7 +68,7 @@ async function standIn(page: Page, opts: { fail?: boolean } = {}) {
           if (n === 'strike') { emit('hit', 100); emit('settled', 400); }
           else if (n === 'rise') { emit('impact', 500); emit('settled', 900); }
           else if (n === 'play' || n === 'tierUp' || n === 'open') { if (n === 'open') emit('burst', 150); if (self.sm === 'Rank' || self.sm === 'Level') emit('impact', 150); if (self.sm === 'Payout') emit('arrive', 300); emit('settled', 500); }
-          else if (n === 'march' || n === 'rest' || n === 'stir' || n === 'gain' || n === 'cross') emit('settled', 500);
+          else if (n === 'march' || n === 'rest' || n === 'stir' || n === 'gain' || n === 'cross' || n === 'wake' || n === 'flip' || n === 'enter') emit('settled', 500);
           if (n === 'skip') emit('settled', 60);
         } });
         self.ins = (INS[o.stateMachines] || []).map(mk);
@@ -309,5 +310,53 @@ test.describe('Rive batch 3 moments', () => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await seed(page); await standIn(page); await boot(page);
     expect(await page.evaluate(() => ['levelup', 'wisp', 'payout', 'xpbar'].map((m) => (window as any).RewardRive.momentOn(m)))).toEqual([false, false, false, false]);
+  });
+});
+
+// 2026-12-06 — owner: "Build all four": the first run's four Rive moments, each over the screen's own picture.
+test.describe('Rive onboarding moments', () => {
+  test('the manifest lists the four onboarding rigs and each moment is on', async ({ page }) => {
+    await seed(page); await standIn(page); await boot(page);
+    const ids = await page.evaluate(async () => (await (await fetch('assets/rive/manifest.json', { cache: 'no-store' })).json()).rewards);
+    expect(ids).toEqual(expect.arrayContaining(['ob_mark', 'ob_wolf', 'ob_relic', 'ob_gate']));
+    expect(await page.evaluate(() => ['obMark', 'obWolf', 'obRelic', 'obGate'].map((m) => (window as any).RewardRive.momentOn(m)))).toEqual([true, true, true, true]);
+  });
+
+  test('one tap on the mark plays the Gate rig and the Gate still opens', async ({ page }) => {
+    await seed(page); await standIn(page); await boot(page);
+    await page.evaluate(() => (window as any).__obGatePreview(''));
+    await expect(page.locator('#signin-gate .ob4-s-gate')).toHaveClass(/is-on/, { timeout: 5000 });
+    await page.locator('#signin-gate .ob4-mark').click();
+    await expect.poll(() => rig(page, 'Gate').then((r) => r && r.fired), { timeout: 3000 }).toEqual(['open']);
+    await expect(page.locator('#signin-gate .ob4-s-gate')).toHaveClass(/is-open/, { timeout: 5000 });
+    await expect.poll(() => rig(page, 'Gate').then((r) => r && r.cleaned), { timeout: 3000 }).toBe(true);
+  });
+
+  test('the Wolf wakes as its screen opens, the strike lands with its power, a relic turns, and the license goes through the Gate', async ({ page }) => {
+    await seed(page); await standIn(page); await boot(page);
+    await page.evaluate(() => (window as any).__replayOnboarding());
+    await page.waitForFunction(() => !!(window as any).__ob);
+    await page.evaluate(() => { const ob = (window as any).__ob; ob.D.health = true; ob.D.today = 2500; ob.go('wolf'); });
+    await expect.poll(() => page.evaluate(() => (window as any).__rigs.filter((x: any) => x.sm === 'Wolf').map((r: any) => r.fired.join())), { timeout: 4000 }).toEqual(['wake']);
+    await page.locator('#cn-wolf').focus();
+    await page.keyboard.press('Enter');
+    await expect.poll(() => page.evaluate(() => (window as any).__rigs.filter((x: any) => x.sm === 'Wolf').map((r: any) => r.fired.join())), { timeout: 4000 }).toEqual(['wake', 'strike']);
+    expect((await rig(page, 'Wolf'))!.ins.power).toBe(2);   // 2,500 steps: beaten
+    await page.evaluate(() => (window as any).__ob.go('hunt'));
+    const first = page.locator('#cin-onboarding .ob4-relic').first();
+    await page.waitForTimeout(1000);
+    await first.click();
+    await expect.poll(() => rig(page, 'Flip').then((r) => r && r.fired), { timeout: 3000 }).toEqual(['flip']);
+    const want = await first.getAttribute('data-rarity');
+    expect((await rig(page, 'Flip'))!.ins.rarity).toBe(['common', 'rare', 'ultra_rare', 'mythic'].indexOf(want || 'common'));
+    await page.locator('#cin-onboarding .ob4-skip').click();
+    await page.locator('#cin-onboarding .ob4-src-skip').click();
+    await expect.poll(() => rig(page, 'Enter').then((r) => r && r.fired), { timeout: 3000 }).toEqual(['enter']);
+  });
+
+  test('reduced motion never starts an onboarding rig', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await seed(page); await standIn(page); await boot(page);
+    expect(await page.evaluate(() => ['obMark', 'obWolf', 'obRelic', 'obGate'].map((m) => (window as any).RewardRive.momentOn(m)))).toEqual([false, false, false, false]);
   });
 });

@@ -81369,7 +81369,15 @@
       ctx.setBeat(10);
       ctx.fx.hap('success');
       ctx.fx.snd('open');
-      requestAnimationFrame(() => requestAnimationFrame(() => hand.classList.add('is-split')));
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        hand.classList.add('is-split');
+        // 2026-12-06 — Rive: the pull into the Gate's heart and the flash (the hand's own CSS stays the picture of record)
+        // The rig brings its own flash at 1.8 s: the hand's CSS flash stands down while it plays (and comes back if it fails).
+        try {
+          const RR = window.RewardRive;
+          if (RR && !rm() && RR.momentOn('obGate') && RR.playObGate({ hand: hand, onFail: () => hand.classList.remove('ob4-rr') })) hand.classList.add('ob4-rr');
+        } catch (_) {}
+      }));
       setTimeout(() => {
         root.classList.add('is-leaving');
         try { if (opts.onDone) opts.onDone(); } catch (e) { try { console.warn('[ob] handoff failed', e); } catch (_) {} }
@@ -81412,8 +81420,8 @@
       '<img class="ob4-gate-art" src="assets/gates/gate-e-rank.png" alt="" decoding="async"><div class="ob4-gate-veil"></div>' +
       '<div class="ob4-dark ob4-dark-l"></div><div class="ob4-dark ob4-dark-r"></div><div class="ob4-seamglow"></div>' +
       '<svg class="ob4-cracks" viewBox="0 0 390 844" preserveAspectRatio="none" aria-hidden="true">' + cracks + '</svg>' +
-      '<button class="ob4-mark" type="button" aria-label="Hold the mark"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="' + ctx.MARK + '"></path><path class="ob4-mark-hot" d="' + ctx.MARK + '"></path></svg></button>' +
-      '<div class="ob4-mark-prompt">Hold the mark</div>' +
+      '<button class="ob4-mark" type="button" aria-label="Tap the mark"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="' + ctx.MARK + '"></path><path class="ob4-mark-hot" d="' + ctx.MARK + '"></path></svg></button>' +
+      '<div class="ob4-mark-prompt">Tap the mark</div>' +
       '<div class="ob4-gate-copy"><div class="ob4-wordmark"><img src="assets/awknd-logo.png" alt="">Awakened</div><div class="ob4-rule"></div>' +
       '<h1 class="ob4-title ob4-gate-t"></h1><p class="ob4-body ob4-gate-b"></p>' + action + '</div></section>');
     // W816 — a returning hunter (the device still holds their name) is told the truth.
@@ -81424,7 +81432,8 @@
 
     const mark = e.querySelector('.ob4-mark'), prompt = e.querySelector('.ob4-mark-prompt');
     const apple = e.querySelector('.ob4-apple'), err = e.querySelector('.ob4-err'), carry = e.querySelector('.ob4-gate-carry');
-    let c = 0, raf = 0, holding = false, done = false, t0 = 0, fallback = false, downAt = 0, autoing = false;
+    // 2026-12-06 (owner: "I don't want a hold the mark but just tap the mark"): one tap charges it (the 550 ms fill) and opens it.
+    let c = 0, raf = 0, holding = false, done = false, autoing = false;
     const setC = (v) => { c = v; e.style.setProperty('--ob4-c', v.toFixed(3)); e.classList.toggle('is-shiver', holding && v > 0.6 && !ctx.rm()); };
     // Full charge: the dark splits along the crack and the Gate stands behind it.
     function burst() {
@@ -81438,44 +81447,18 @@
       ctx.setBeat(1);
       ctx.after(650, () => e.classList.add('is-open'));
     }
-    function loop(t) {
-      if (!holding) return;
-      setC(clamp((t - t0) / 1400, 0, 1));
-      if (c >= 1) { burst(); return; }
-      raf = requestAnimationFrame(loop);
-    }
     function auto() {
       if (done || autoing) return;
       autoing = true;
       const from = c;
+      // 2026-12-06 — Rive: the charge, the cracks of light and the seam over the screen's own split
+      try { const RR = window.RewardRive; if (RR && !ctx.rm() && RR.momentOn('obMark')) RR.playObMark({ screen: e }); } catch (_) {}
       ctx.fx.hap('medium');
       ctx.tween(550, (p) => setC(from + (1 - from) * p), burst);
     }
-    mark.addEventListener('pointerdown', (ev) => {
-      if (done || autoing) return;
-      ev.preventDefault();
-      try { mark.setPointerCapture(ev.pointerId); } catch (_) {}
-      holding = true;
-      downAt = performance.now();
-      t0 = downAt - c * 1400;
-      ctx.fx.hap('light');
-      raf = requestAnimationFrame(loop);
-    });
-    const up = () => {
-      if (!holding || done) return;
-      holding = false;
-      cancelAnimationFrame(raf);
-      e.classList.remove('is-shiver');
-      if (fallback && performance.now() - downAt < 240) { auto(); return; }
-      const from = c;
-      ctx.tween(300, (p) => setC(from * (1 - p)));   // let go early and it cools
-    };
-    mark.addEventListener('pointerup', up);
-    mark.addEventListener('pointercancel', up);
-    mark.addEventListener('lostpointercapture', up);
-    // A keyboard, a switch or VoiceOver opens it in one press: no hold is ever a wall.
+    mark.addEventListener('pointerdown', (ev) => { if (done || autoing) return; ev.preventDefault(); auto(); });
     mark.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); auto(); } });
-    mark.addEventListener('click', (ev) => { if (ev.detail === 0) auto(); });
+    mark.addEventListener('click', () => auto());
     mark.addEventListener('contextmenu', (ev) => ev.preventDefault());
 
     if (apple) {
@@ -81502,12 +81485,12 @@
       enter: (o) => {
         e.classList.remove('is-split', 'is-open', 'is-shiver');
         if (apple) { apple.classList.remove('is-busy'); apple.disabled = false; }
-        done = false; holding = false; fallback = false; autoing = false;
+        done = false; holding = false; autoing = false;
         setC(0);
-        prompt.textContent = 'Hold the mark';
+        prompt.textContent = 'Tap the mark';
+        try { if (window.RewardRive) window.RewardRive.warmFiles(['ob_mark', 'ob_wolf', 'ob_relic', 'ob_gate']); } catch (_) {}
         ctx.setBeat(0);
-        if (o && o.open) { done = true; setC(1); e.classList.add('is-split', 'is-open'); ctx.setBeat(1); return; }
-        ctx.after(3000, () => { if (!done) { fallback = true; prompt.textContent = 'Hold the mark · or tap'; } });
+        if (o && o.open) { done = true; setC(1); e.classList.add('is-split', 'is-open'); ctx.setBeat(1); }
       },
       exit: () => { holding = false; cancelAnimationFrame(raf); },
     };
@@ -81980,6 +81963,13 @@
       const result = e.querySelector('#cn-pactBody'), carry = e.querySelector('#cn-wolfNext');
       let c = 0, raf = 0, holding = false, done = false, locked = false, t0 = 0, fallback = false, downAt = 0, autoing = false;
       const setC = (v) => { c = v; e.style.setProperty('--ob4-c', v.toFixed(3)); };
+      // 2026-12-06 — Rive over the Wolf's picture: its eyes wake as the screen opens; the strike lands with claws of light
+      const wolfArt = e.querySelector('.ob4-wolf-art'), wolfImg = wolfArt.querySelector('img');
+      let wakeRig = null;
+      const wolfRive = (mode, power) => {
+        try { const RR = window.RewardRive; if (RR && !ctx.rm() && RR.momentOn('obWolf')) return RR.playObWolf({ art: wolfArt, img: wolfImg, mode: mode, power: power }); } catch (_) {}
+        return null;
+      };
       const openCarry = () => { carry.classList.remove('is-off'); carry.disabled = false; };
 
       // What the strike actually did. A replay shows the shape of the gate,
@@ -82078,6 +82068,8 @@
         e.classList.remove('is-charging');
         setC(1);
         const today = D.today || 0, share = clamp(today / WOLF_NEED, 0, 1);
+        try { if (wakeRig) wakeRig.stop(0); } catch (_) {}
+        wolfRive('strike', today >= WOLF_NEED ? 2 : today > 0 ? 1 : 0);
         const r = strike(today);
         ctx.fx.hap('heavy'); ctx.fx.snd('hit');
         e.classList.add('is-hit');
@@ -82158,6 +82150,7 @@
             return;
           }
           ctx.after(2500, () => { if (!done && !autoing) { fallback = true; label.innerHTML = 'Hold to strike<small>or tap</small>'; } });
+          ctx.after(700, () => { if (!done) wakeRig = wolfRive('wake', 0); });
         },
         exit: () => { holding = false; cancelAnimationFrame(raf); },
       };
@@ -82274,7 +82267,7 @@
       const relicHTML = pool.slice(0, 3).map((c, i) => {
         const ultra = (c.rarity === 'ultra_rare' || c.rarity === 'mythic');
         const label = String(RARITY_LABELS[c.rarity] || c.rarity || '') + ((c.slot && !ultra) ? ' · ' + c.slot : '');
-        return '<button class="ob4-relic' + (ultra ? ' ob4-ur' : '') + '" type="button" aria-label="Turn relic ' + (i + 1) + '"><div class="ob4-relic-in">' +
+        return '<button class="ob4-relic' + (ultra ? ' ob4-ur' : '') + '" type="button" data-rarity="' + escH(c.rarity || 'common') + '" aria-label="Turn relic ' + (i + 1) + '"><div class="ob4-relic-in">' +
           '<div class="ob4-relic-back"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="' + ctx.MARK + '"></path></svg></div>' +
           '<div class="ob4-relic-front"><img src="' + escH(c.art_path || '') + '" alt=""><div>' + escH(c.name) + '<small>' + escH(label) + '</small></div></div></div></button>';
       }).join('');
@@ -82282,45 +82275,18 @@
         '<div class="ob4-hunt-copy"><div><div class="ob4-kicker">' + escH((cfg && cfg.rank) || 'E') + '-rank · Duo</div><h1 class="ob4-boss">The Twin Maw</h1></div>' +
         '<p class="ob4-body" id="cn-mawLine"><b>' + fmt(goal) + '</b> combined steps. The relic drops for both.</p>' +
         '<div class="ob4-relics" id="cn-drops">' + relicHTML + '</div><div class="ob4-turnp" id="cn-party">' + (relicHTML ? '<span class="ob4-prompt">Turn the relics</span>' : '') + '</div><div class="ob4-grow"></div>' +
-        '<div class="ob4-foot"><button class="ob4-btn" id="cn-summon" type="button">Summon a friend</button><button class="ob4-quiet" id="cn-huntAlone" type="button">Hunt alone</button></div></div></section>');
+        '<div class="ob4-foot"><button class="ob4-btn" id="cn-huntAlone" type="button">Onward</button></div></div></section>');   // 2026-12-06 owner: "Remove summon a friend"
       const relics = Array.from(e.querySelectorAll('.ob4-relic')), turnp = e.querySelector('#cn-party');
-      const summon = e.querySelector('#cn-summon'), alone = e.querySelector('#cn-huntAlone');
+      const alone = e.querySelector('#cn-huntAlone');
       relics.forEach((b) => b.addEventListener('click', () => {
         if (b.classList.contains('is-up')) return;
         b.classList.add('is-up');
         ctx.fx.hap('light'); ctx.fx.snd('flip');
-        if (!U.summoned && relics.every((r) => r.classList.contains('is-up'))) turnp.innerHTML = '';
+        // 2026-12-06 — Rive: the turn glints and the relic bursts in its rarity's colour
+        try { const RR = window.RewardRive; if (RR && !ctx.rm() && RR.momentOn('obRelic')) RR.playObRelic({ card: b, host: e.querySelector('.ob4-hunt-copy'), rarity: b.getAttribute('data-rarity') }); } catch (_) {}
+        if (relics.every((r) => r.classList.contains('is-up'))) turnp.innerHTML = '';
       }));
       alone.addEventListener('click', () => { ctx.fx.hap('light'); ctx.next(); });
-      // SUMMON opens the real iOS share sheet with the hunter's own invite
-      // link. Nothing on this screen changes until an invite actually goes
-      // out: a cancelled sheet leaves it as it was.
-      summon.addEventListener('click', async () => {
-        if (U.summoned) { ctx.next(); return; }
-        ctx.fx.hap('light');
-        const url    = (typeof _inviteShareUrl === 'function') ? _inviteShareUrl() : '';
-        const suffix = (typeof _inviteCodeSuffix === 'function') ? _inviteCodeSuffix() : '';
-        const text = 'Hunt The Twin Maw with me on Awakened — ' + fmt(goal) +
-                     ' combined steps and the relic drops for both of us.' + suffix;
-        emit('share_opened', 'onboarding_summon');
-        let sent = false;
-        if (navigator.share) {
-          try { await navigator.share({ title: 'Awakened', text: text, url: url || undefined }); sent = true; }
-          catch (_) { sent = false; }
-        } else {
-          try { await navigator.clipboard.writeText(text + (url ? '\n' + url : '')); sent = true; }
-          catch (_) { sent = false; }
-        }
-        if (!sent) return;
-        U.summoned = true;
-        emit('onboarding_summon_sent');
-        ctx.fx.hap('medium'); ctx.fx.snd('seal');
-        e.querySelector('#cn-mawimg').src = 'assets/bosses/the-twin-maw-summons.webp';
-        turnp.innerHTML = '<span class="ob4-chip"><i></i>Invite sent · the hunt opens when they answer</span>';
-        summon.textContent = 'Onward';
-        summon.classList.add('ob4-ghost');
-        alone.style.visibility = 'hidden';
-      });
       function bolt() {
         if (ctx.rm()) return;
         e.classList.add('is-bolt');

@@ -31,8 +31,12 @@ Batch 1: relic drop reveal + rank-up / division-up rigs. Batch 2 + Blender: plan
 | 23 | 2026-12-05 10:03 PM | rank_up | no Feather: soft impact ring, crack and mark glows |
 | 24 | 2026-12-05 10:11 PM | showcase | no Feather: layered ring glow; the sheen is a soft oval now (the bar's ends showed hard) |
 | 25 | 2026-12-05 10:11 PM | logo | no Feather: gradient edge glow; the ember halo is a blurred picture (glow.png); end frame still the PNG |
+| 26 | 2026-12-06 AM | ob_mark | onboarding: the tap on the mark (charge, cracks of light, seam beam, embers) |
+| 27 | 2026-12-06 AM | ob_gate | onboarding: the license pulled through the Gate (seam, vortex, inward streaks, flash) |
+| 28 | 2026-12-06 AM | ob_relic | onboarding: a Twin Maw relic turning, burst in its rarity's colour |
+| 29 | 2026-12-06 AM | ob_wolf | onboarding: the Steel Wolf's eyes wake; the strike's claws of light by power |
 
-Batch 2: 13 publishes, batch 3 and the glow fixes: 12 (Cadet allows 500 publishes a month, per rive.app/pricing; the Free plan 50). This month: 27 publishes in all
+Batch 2: 13 publishes, batch 3 and the glow fixes: 12 (Cadet allows 500 publishes a month, per rive.app/pricing; the Free plan 50). Onboarding (2026-12-06, owner: "Build all four"): 4. This month: 31 publishes in all
 (2 battle-rig publishes this morning plus these 25). The CLI does not show the count used (`rive whoami` gives the account only).
 The Free-plan exports are not kept in the repo; git history has them (battle-feel bd289f93 for the two battle rigs).
 `--verify`, `inspect`, `--screenshot` and `--commands` (frame captures) do not publish; the clips were made with them.

@@ -34845,6 +34845,7 @@ button.pc-shard { cursor: pointer; font: inherit; -webkit-appearance: none; appe
 @keyframes ob4-handcard-rm{0%{opacity:0}30%{opacity:1}100%{opacity:0}}
 .ob4-hand-flash{position:absolute;inset:0;z-index:6;background:#fff6d6;opacity:0;pointer-events:none}
 .ob4-hand.is-split .ob4-hand-flash{animation:ob4-handflash .6s 1.8s ease-out both}
+.ob4-hand.ob4-rr .ob4-hand-flash{display:none}   /* 2026-12-06: the ob_gate rig brings its own flash */
 @keyframes ob4-handflash{0%{opacity:0}30%{opacity:1}100%{opacity:0}}
 /* — the app's own additions (not in the handoff) — */
 #signin-gate.ob4-host{display:block;padding:0;overflow:hidden;background:#07071a}
