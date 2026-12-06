@@ -119,6 +119,7 @@ const BOSSES_SLAIN_MAX     = 999_999;
 const ULTRA_RARE_DROPS_MAX = 9_999;
 const POWER_MAX            = 1_000_000;   // display power cap (anti-garbage; well above any real build)
 const AVG_STEPS_MAX        = 1_000_000;   // W304 — lifetime avg steps/day cap (anti-garbage)
+const NET_WORTH_MAX        = 10_000_000_000;   // W1458 — the account's souls value (anti-garbage; far above any real account)
 const COMBATANT_STAT_MAX   = 200;         // W440 — per-stat cap (matches the DO's MAX_STAT)
 const COMBATANT_KEYS       = ['STR', 'VIT', 'INT', 'FOCUS', 'WILL', 'WLT'] as const;
 // Streak label allowlist: "<digits>-day <type> streak". Types are
@@ -173,6 +174,7 @@ interface PutBody {
   cardInk?: unknown;
   cardAura?: unknown;
   cardQuote?: unknown;      // W1362 — the id of one of the app's own quotes ('q12'); null = none. Never words.
+  netWorth?: unknown;       // W1458 — the account's souls value, shown on the card as NET WORTH (omitted = preserve)
   cardTitleInk?: unknown;   // W1315 — the Ascent title's colour: one of the name's inks (null = the title's own tier colour)
   cardPins?: unknown;    // W1155 — up to two {id, v} pins (null = none; omitted = preserve)
   power?: unknown;
@@ -213,6 +215,7 @@ interface Validated {
   cardAura: AchField<string>;
   cardTitleInk: AchField<string>;   // W1315
   cardQuote: AchField<string>;   // W1362
+  netWorth: AchField<number>;    // W1458
   cardPins: AchField<string>;    // W1155 — JSON array of {id, v}, at most two
   // Profile card (W-next) — same set/clear/preserve semantics.
   avatarId: AchField<string>;
@@ -526,6 +529,13 @@ function validate(body: PutBody):
       return { ok: false, code: 'INVALID_CARD_PINS', detail: 'cardPins must be an array of at most two pins, or null.' };
     }
   }
+  // W1458 — NET WORTH (owner 2026-12-06): the phone sums its souls, its gear at shop price, upgrade souls, Mega-Rares and
+  // Co-op supplies; client-computed like power, so the server only bounds it.
+  let netWorth: AchField<number> = { set: false, value: null };
+  if ('netWorth' in body && body.netWorth !== undefined) {
+    if (isSafeInt(body.netWorth, 0, NET_WORTH_MAX)) netWorth = { set: true, value: body.netWorth };
+    else return { ok: false, code: 'INVALID_NET_WORTH', detail: 'netWorth must be an integer in [0, ' + NET_WORTH_MAX + '].' };
+  }
   let power: AchField<number> = { set: false, value: null };
   if ('power' in body && body.power !== undefined) {
     if (isSafeInt(body.power, 0, POWER_MAX)) {
@@ -599,6 +609,7 @@ function validate(body: PutBody):
       cardAura: look.cardAura,
       cardTitleInk: look.cardTitleInk,   // W1315
       cardQuote,   // W1362
+      netWorth,    // W1458
       cardPins,                    // W1155
       power,
       avgStepsPerDay,
@@ -812,6 +823,10 @@ export async function handlePublicProfileSummaryPut(
   // W1362 — the card's quote, in its own statement: a set or a clear, only when the phone sent one
   if (v.cardQuote.set) {
     await env.DB.prepare('UPDATE public_profile_summary SET card_quote = ? WHERE user_id = ?').bind(v.cardQuote.value, session.userId).run();
+  }
+  // W1458 — the card's NET WORTH, in its own statement so the main upsert's binds stay put; omitted = preserved
+  if (v.netWorth.set) {
+    await env.DB.prepare('UPDATE public_profile_summary SET net_worth = ? WHERE user_id = ?').bind(v.netWorth.value, session.userId).run();
   }
 
   // W656/W698 — grant/refresh the Founder marker for a now-eligible account (>= 50

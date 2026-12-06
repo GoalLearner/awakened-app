@@ -36,6 +36,7 @@ interface ProfileRow {
   arena_title: string | null;
   bosses_slain_total: number | null;
   ultra_rare_drops_total: number | null;
+  net_worth?: number | null;   // W1458 — the account's souls value (null = never published)
   verified_streak_label: string | null;
   step_week: number | null;
   avg_steps_per_day: number | null;
@@ -93,6 +94,7 @@ export async function handlePublicProfileGet(
             pps.founder_seq AS founder_seq,
             pps.bosses_slain_total AS bosses_slain_total,
             pps.ultra_rare_drops_total AS ultra_rare_drops_total,
+            pps.net_worth AS net_worth,
             pps.verified_streak_label AS verified_streak_label,
             pps.avg_steps_per_day AS avg_steps_per_day,
             pps.combatant_json AS combatant_json,
@@ -163,7 +165,8 @@ export async function handlePublicProfileGet(
     boardRole: row.board_role === 'owner' || row.board_role === 'mod' ? row.board_role : null,
     arenaTitle: row.arena_title,
     bossesSlain: row.bosses_slain_total ?? 0,
-    ultraRareDrops: row.ultra_rare_drops_total ?? 0,
+    ultraRareDrops: row.ultra_rare_drops_total ?? 0,   // still read by builds before W1458
+    netWorth: row.net_worth ?? null,                    // W1458 — the card's NET WORTH (null = a dash)
     verifiedStreakLabel: row.verified_streak_label,
     avgStepsPerDay: row.avg_steps_per_day || Math.round(stepWeek / 7),
     bestFloor: row.best_floor ?? 0,

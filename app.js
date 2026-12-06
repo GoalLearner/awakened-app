@@ -33674,6 +33674,54 @@
     } catch (_) {}
     return out;
   }
+  // W1458 — NET WORTH on the hunter card, in place of ULTRA-RARE DROPS (owner 2026-12-06: "networth meaning how much souls
+  // your account has in total that means all weapons/armor, souls, upgrades to weapons/armor, mystic"). Souls + every relic
+  // copy at its SHOP price (owner's pick: what it would cost to buy) + the souls sunk into upgrades + Co-op supplies. Nothing
+  // without a souls price counts (owner: leave out shadows, ultimates, skins, backgrounds, titles, inks). A Mega-Rare is worth
+  // its 88,000 base at the shop markup, 110,000, the two no shop sells too (the Signet, the Gatewarden's Helm); its upgrades
+  // were refunded, so they add nothing. A common counts at what a drop past its cap pays. The upgrade level is one per relic,
+  // shared by every copy, so it counts once. The worn build only names relics already counted here.
+  const NW_MYTHIC = 110000;
+  const NW_BAG_OUT_MS = 6 * 60 * 60 * 1000;   // a Co-op bag still out in a fight counts for a while, never forever
+  function _netWorthSouls() {
+    let total = 0;
+    try { total += Math.max(0, Math.floor(Number(getSoulsBalance()) || 0)); } catch (_) {}
+    try {
+      const cards = getInventory().cards || {};
+      Object.keys(cards).forEach((id) => {
+        const c = CARDS[id], e = cards[id], n = Math.max(0, (e && e.count) | 0);
+        if (!c || !n) return;
+        if (c.rarity === 'mythic') { total += n * NW_MYTHIC; return; }
+        if (c.rarity === 'common') { total += n * (relicCapSellPrice(id) || 0); return; }
+        total += n * (relicBuyPrice(id) || 0);
+        const lv = Math.min(RELIC_UPGRADE_MAX, Math.max(0, e.upgrade_level | 0));
+        for (let k = 0; k < lv; k++) total += relicUpgradeCost(id, k) || 0;
+      });
+    } catch (_) {}
+    try {
+      const price = {}; CT_STORE.forEach(([id, p]) => { price[id] = p; });
+      const st = _ctStock(); Object.keys(st).forEach((id) => { total += (st[id] | 0) * (price[id] || 0); });
+      const m = _ctEntries(), now = Date.now();
+      Object.keys(m).forEach((code) => {
+        const e = m[code];
+        if (!e || e.settled || !(now - (e.at || 0) < NW_BAG_OUT_MS)) return;
+        (Array.isArray(e.bag) ? e.bag : []).forEach((id) => { total += price[id] || 0; });
+      });
+    } catch (_) {}
+    return Math.max(0, Math.floor(total));
+  }
+  // W1458 — the card's figure: 950 · 1K · 12.4K · 555K · 1.1M · 12.3M · 1.2B (never "1000K").
+  function _fmtCompact(n) {
+    n = Math.max(0, Math.floor(Number(n) || 0));
+    const one = (v, sfx) => { const f = v.toFixed(1); return (f.endsWith('.0') ? f.slice(0, -2) : f) + sfx; };
+    if (n < 1000) return String(n);
+    if (n < 99950) return one(n / 1e3, 'K');
+    if (n < 999500) return Math.round(n / 1e3) + 'K';
+    if (n < 99950000) return one(n / 1e6, 'M');
+    if (n < 999500000) return Math.round(n / 1e6) + 'M';
+    return one(n / 1e9, 'B');
+  }
+  try { window.__netWorth = { souls: _netWorthSouls, fmt: _fmtCompact }; } catch (_) {}   // tests
   function _paintSparesRow() {
     const row = document.getElementById('spares-open-btn'), sub = document.getElementById('archive-spares-sub');
     if (!row || !sub) return;
@@ -41443,6 +41491,9 @@
     // backend treats unchanged values as a no-op for the columns.
     const achievements = _publicAchievementsSummary();
     payload.achievements = achievements;
+    // W1458 — the account's souls value rides the heartbeat (the card shows NET WORTH; ultra-rare drops still go for older builds)
+    const netWorth = _netWorthSouls();
+    payload.netWorth = netWorth;
     // W257 — equipped Arena title rides the same heartbeat. Folding the id
     // into the submit signature means equipping/unequipping a title triggers
     // a fresh submit via the existing gate (same mechanism as achievements).
@@ -41509,7 +41560,8 @@
       // W706 — equip/clear → fresh heartbeat; the 'c:' marker keeps explicit-basic
       // distinct from never-set (else a clear from a fresh device would gate-skip).
       '|' + (_cardBgSet ? 'c:' + (cardBgId || '') : '') +
-      '|' + _lookSig;   // W1147 — a new frame / ink / aura → fresh heartbeat
+      '|' + _lookSig +   // W1147 — a new frame / ink / aura → fresh heartbeat
+      '|nw:' + _fmtCompact(netWorth);   // W1458 — only when the figure on the card would change, not every soul
     _prsLogBreadcrumb('public-achievements-summary-built', {
       bossesSlainTotal:        achievements.bossesSlainTotal,
       ultraRareDropsTotal:     achievements.ultraRareDropsTotal,
@@ -69230,6 +69282,13 @@
     const titleHtml = isOwn
       ? '<button type="button" class="pcc-title pcc-title--pick' + (titleName ? '' : ' pcc-title--none') + tInk.cls + '" data-pctitle="1" style="' + tInk.style + '">' + tGem + tSpan + (titleName ? esc(titleName) : 'Choose a title') + '</span>' + _PCC_CHEV_SM + '</button>'
       : (titleName ? '<div class="pcc-title' + tInk.cls + '" style="' + tInk.style + '">' + tGem + tSpan + esc(titleName) + '</span></div>' : '');
+    // W1458 — NET WORTH: the own card counts this phone's account now; another hunter's shows what they published, and a
+    // hunter on an older build (nothing published yet) shows a dash.
+    let netWorthTxt = '\u2014';
+    try {
+      const nwv = isOwn ? _netWorthSouls() : (data.netWorth != null && isFinite(Number(data.netWorth)) ? Number(data.netWorth) : null);
+      if (nwv != null) netWorthTxt = _fmtCompact(nwv);
+    } catch (_) {}
     const cell = function (k, v, cls) { return '<div class="pcc-cell"><span class="pcc-lbl">' + k + '</span><b class="pcc-v' + (cls ? ' ' + cls : '') + '">' + v + '</b></div>'; };
     // W440 — "Spar their Echo": only for an accepted friend who has published a loadout (canEcho). Unrated AI mirror; the
     // server re-verifies the friendship and runs it ranked:false. W1308 — the own card's row is Change look.
@@ -69259,7 +69318,7 @@
       _pcQuoteHtml(data, isOwn) +   // W1362
       '<div class="pcc-rec">' +
         cell('POWER', num(data.power), 'gold') + cell('BOSS KILLS', num(data.bossesSlain)) +
-        cell('AVG STEPS / DAY', num(data.avgStepsPerDay)) + cell('ULTRA-RARE DROPS', num(data.ultraRareDrops)) +
+        cell('AVG STEPS / DAY', num(data.avgStepsPerDay)) + cell('NET WORTH', netWorthTxt) +   // W1458 — was ULTRA-RARE DROPS
         '<div class="pcc-floor"><div class="pcc-fl"><span class="pcc-lbl">BEST FLOOR</span><span class="pcc-fv"><b>' + floor + '</b> / ' + ascentFloorTop(floor) + '</span></div>' +
         '<div class="pcc-bar"><i style="width:' + Math.round(Math.min(1, floor / ascentFloorTop(floor)) * 100) + '%"></i></div></div>' +   // W1344
       '</div>' +

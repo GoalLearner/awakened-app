@@ -1051,6 +1051,30 @@ describe('W1362 — card quote (cardQuote)', () => {
   });
 });
 
+// ── W1458 — NET WORTH: the account's souls value, in its own statement ──
+describe('W1458 — net worth (netWorth)', () => {
+  const callsOf = (db: unknown) => (db as { _calls: () => { sql: string; binds: unknown[] }[] })._calls();
+  const nwCalls = (db: unknown) => callsOf(db).filter((c) => /SET net_worth = \?/.test(c.sql));
+  it('a souls value is stored on its own, leaving it out writes nothing, and the main upsert keeps its 39 binds', async () => {
+    for (const [body, want] of [[{ netWorth: 1100000 }, [[1100000, session.userId]]], [{ netWorth: 0 }, [[0, session.userId]]], [{ netWorth: 10_000_000_000 }, [[10_000_000_000, session.userId]]], [{}, []]] as Array<[Record<string, unknown>, unknown[]]>) {
+      const db = makeDb();
+      const res = await handlePublicProfileSummaryPut(makeReq({ ...validPayload, ...body }), makeEnv(db), session);
+      expect(res.status).toBe(200);
+      expect(nwCalls(db).map((c) => c.binds)).toEqual(want);
+      expect(callsOf(db).find((c) => /INSERT INTO public_profile_summary/.test(c.sql))?.binds.length).toBe(39);
+    }
+  });
+  it('a negative, fractional, too large or non-number value is refused, and nothing is written', async () => {
+    for (const bad of [-1, 1.5, 10_000_000_001, '1100000', null, NaN, {}]) {
+      const db = makeDb();
+      const res = await handlePublicProfileSummaryPut(makeReq({ ...validPayload, netWorth: bad }), makeEnv(db), session);
+      expect(res.status, JSON.stringify(bad)).toBe(400);
+      expect(((await res.json()) as { error?: string }).error).toBe('INVALID_NET_WORTH');
+      expect(callsOf(db).filter((c) => /INSERT INTO public_profile_summary|SET net_worth/.test(c.sql)).length).toBe(0);
+    }
+  });
+});
+
 // ── W1155 — the card's pins: up to two {id, v}, JSON in card_pins, riding the W1146 look statement ──
 describe('W1155 — card pins (cardPins)', () => {
   const callsOf = (db: unknown) => (db as { _calls: () => { sql: string; binds: unknown[] }[] })._calls();
