@@ -22918,7 +22918,6 @@ button.guildhall-summary-tile:active {
   color: #a78bfa;
 }
 /* W1437 — XP outside the day's 100 reads "on top", quieter than the day's */
-.guildhall-boss-sub-xp--top { color: var(--text-secondary, #9a96b0); }
 .guildhall-boss-sub-souls {
   flex: none;
   font-family: "JetBrains Mono", ui-monospace, monospace;
@@ -38895,21 +38894,24 @@ html.v4 .pdx-seg-btn { padding: 6px 7px; letter-spacing: 0.2px; }
 
 /* 4.0 — the day's XP in the header, where 3.0 counts the vows (owner 2026-12-02); the briefing's sun at its end */
 html:not(.v4) #xp-strip{display:none}
-.xp-strip{cursor:default}
 .xp-strip{flex-wrap:wrap;row-gap:2px}.xp-strip .today-strip-right{margin-left:auto}   /* W1441 — a day too full for one line (100 / 100, +180 on top, a 123-day streak on a small phone) puts the streak on a second line, never over the XP */
 .xp-strip:hover{background:rgba(139,92,246,.06);border-color:rgba(139,92,246,.30)}
 .xp-strip:active{transform:none}
 .xp-strip .today-strip-left{align-items:baseline}
 .xp-strip-lab{margin-left:4px;font-size:14px;color:var(--text-secondary);white-space:nowrap}
-.xp-strip-top{margin-left:6px;font:600 13px/1 'JetBrains Mono',ui-monospace,monospace;font-style:normal;color:var(--text-secondary);white-space:nowrap}
-.xp-strip-top[hidden]{display:none}
+/* 2026-12-05 — all of today's XP in one number, gold past 100; one gold bar under it; a tap opens Today's XP (.xpt) */
+.xp-strip{position:relative;cursor:pointer}
+#xp-strip .today-strip-value.xp-strip-over{color:#f5b842}
+.xp-strip-chev{margin-left:4px;color:var(--text-secondary);font-size:16px;line-height:1}
+.xp-strip-bar{position:absolute;left:12px;right:12px;bottom:4px;height:3px;border-radius:2px;background:rgba(255,255,255,.07);overflow:hidden;pointer-events:none}
+.xp-strip-bar b{display:block;height:100%;background:#f5b842;border-radius:2px}
+header.header--compact .xp-strip-bar{bottom:2px;height:2px}
 .xp-strip .today-strip-right{display:flex;align-items:center;gap:12px;min-width:0}
 .xp-strip-stk{font-size:14px;color:var(--text-secondary);white-space:nowrap}
 .xp-strip-stk b{font:700 16px/1 'JetBrains Mono',ui-monospace,monospace;color:var(--text-primary);margin-right:3px}
 .xp-strip-brief{display:grid;place-items:center;width:32px;height:32px;padding:0;margin:0;border-radius:8px;border:1px solid rgba(245,184,66,.45);background:none;color:#f5b842;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .xp-strip-brief:active{background:rgba(245,184,66,.12)}
 /* W1441 — the collapsed header keeps "+N on top" (owner 2026-12-03: "Also show +N on top in the collapsed header"); the header opens collapsed, so hiding it here hid it everywhere */
-header.header--compact .today-strip-left:has(.xp-strip-top:not([hidden])) .xp-strip-lab{display:none}   /* W1441 — the words "XP today" step aside for it, as they already do under 360 */
 header.header--compact .xp-strip-brief{width:26px;height:26px}
 @media (max-width:359px){.xp-strip-lab{display:none}}
 .hx-next .hl-g{margin-left:8px;vertical-align:-2px}
@@ -39509,3 +39511,30 @@ html.v4 #hunt-row.hunt-row--idle .hunt-row-idle-text b{font-weight:700;color:#f5
   .rankup-screen.rank-splus .rankup-badge-hero { animation: rr-fade 300ms ease 120ms both !important; }
 }
 @keyframes rr-fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* Today's XP — the header's tap (owner 2026-12-05, mockup A) */
+.xpt{position:fixed;inset:0;z-index:9000;background:rgba(5,5,14,0);transition:background .22s ease}
+.xpt--on{background:rgba(5,5,14,.62)}
+.xpt-sheet{position:absolute;left:0;right:0;bottom:0;max-height:82vh;overflow-y:auto;background:#17173a;border-top:1px solid rgba(139,92,246,.30);border-radius:20px 20px 0 0;padding:10px 18px calc(22px + env(safe-area-inset-bottom));transform:translateY(100%);transition:transform .22s cubic-bezier(.2,.8,.2,1)}
+.xpt--on .xpt-sheet{transform:none}
+.xpt-grab{display:block;width:38px;height:4px;border-radius:2px;background:rgba(255,255,255,.18);margin:0 auto 14px}
+.xpt-title{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:4px}
+.xpt-title h3{margin:0;font:700 15px/1.2 'Cinzel',Georgia,serif;letter-spacing:.1em;text-transform:uppercase;color:#e8d7a8}
+.xpt-tot{font:700 24px/1 'JetBrains Mono',ui-monospace,monospace;color:#f5b842}
+.xpt-sub{margin:0 0 4px;font-size:13px;color:var(--text-secondary)}
+.xpt-grp{margin-top:14px}
+.xpt-grp-h{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-secondary);padding-bottom:6px;border-bottom:1px solid rgba(255,255,255,.08)}
+.xpt-grp-h span:last-child{font:600 13px/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:0;text-transform:none}
+.xpt-gd{color:#f5b842}.xpt-gx{color:#b49cff}
+.xpt-it{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.xpt-it:last-child{border-bottom:0}
+.xpt-dot{width:8px;height:8px;border-radius:50%;flex:none;background:#f5b842}
+.xpt-dot--x{background:#8b5cf6}
+.xpt-n{flex:1;min-width:0}
+.xpt-n b{display:block;font-weight:600;font-size:14px;color:var(--text-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xpt-n small{display:block;font-size:12px;color:var(--text-secondary)}
+.xpt-xp{font:700 14px/1 'JetBrains Mono',ui-monospace,monospace;color:#f5b842;white-space:nowrap}
+.xpt-xp--x{color:#b49cff}
+.xpt-xp--z{color:var(--text-secondary);font-weight:600}
+.xpt-note,.xpt-empty{margin:14px 0 0;font-size:12.5px;color:var(--text-secondary)}
+@media (prefers-reduced-motion:reduce){.xpt,.xpt-sheet{transition:none}}

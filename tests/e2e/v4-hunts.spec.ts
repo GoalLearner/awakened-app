@@ -99,7 +99,7 @@ test.describe('a win pays', () => {
     expect(await pts(page)).toBe(1000 + 100 + 90 + 30 + 50);
     expect((await ls(page, 'hb_win_days'))[key(0)]).toBe(42);
     await page.locator('#tab-habits').dispatchEvent('click');
-    await expect(page.locator('[data-hx-xp]')).toHaveText('100');
+    await expect(page.locator('[data-hx-xp]')).toHaveText('220');   // the header counts it all: the 100 and the 120 outside it (owner 2026-12-05)
   });
   test('the raid pays once a month, the best clear', async ({ page }) => {
     await boot(page, { ...NOBONUS, hb_points: '1000' });
@@ -505,11 +505,8 @@ test.describe('the Hunts tab', () => {
     const strip = page.locator('#xp-strip');
     await expect(strip).toBeVisible();
     await expect(strip.locator('.xp-strip-stk')).toHaveText('3 day streak');
-    await expect(strip.locator('[data-hx-xp]')).toHaveText('41');
+    await expect(strip.locator('[data-hx-xp]')).toHaveText('131');   // 41 of the 100 and 90 on top, in one number (owner 2026-12-05; header-on-top.spec)
     await expect(strip.locator('.today-strip-target')).toHaveText('100');
-    await expect(strip.locator('[data-hx-top]')).toBeVisible();   // W1441 — the collapsed header shows what is on top (owner 2026-12-03)
-    await expect(strip.locator('.xp-strip-lab')).toBeHidden();   // ...and "XP today" steps aside for it (header-on-top.spec: the words stay when nothing is on top)
-    await expect(strip.locator('[data-hx-top]')).toHaveText('+90 on top');
     await expect(page.locator('#today-strip')).toBeHidden();   // 3.0's vow count
     await expect(page.locator('#vows-header [data-hx-xp]')).toHaveCount(0);   // the tab's head is Hunts | Ledger
     await expect(page.locator('#vows-header [data-train]')).toHaveCount(0);   // Training is on Status
@@ -593,7 +590,9 @@ test.describe('the Hunts tab', () => {
     expect(x).toBeGreaterThan(0);
     expect((await ls(page, 'hb_win_ledger'))[key(0)]).toMatchObject({ raw: 0, top: x });
     await onTab(page);
-    await expect(page.locator('#xp-strip [data-hx-top]')).toHaveText('+' + x + ' on top');
+    await expect(page.locator('#xp-strip [data-hx-xp]')).toHaveText(String(x));   // in the header's count; its list puts it under Extra
+    await page.evaluate(() => (window as any).__xpToday());
+    await expect(page.locator('#xp-today-sheet .xpt-grp')).toHaveText([new RegExp('^Extra\\s*\\+' + x, 'i')]);
   });
 });
 

@@ -1,15 +1,17 @@
 /**
- * Awakened -- the collapsed header shows "+N on top" (W1441).
+ * Awakened -- the header counts all of today's XP; a tap lists where it came from.
  *
- * Owner 2026-12-03: "Also show +N on top in the collapsed header ... let me see a preview". The header opens collapsed on
- * every launch, and the collapsed header hid the label, so nobody saw it. Now it shows; the words "XP today" step aside for
- * it (as they already do under 360), and a day too full for one line puts the streak on a second line, never over the XP.
+ * W1441 (owner 2026-12-03) put "+N on top" beside the day's 100. Owner 2026-12-05, on build 737: "Idk if I am a fan of +25 on
+ * top... it looks unappealing", then "add it to the main count...but make it clickable so the user can see the explanation if
+ * wondering why it goes over 100", and of the mockups "A and one gold bar": one number (gold past 100), one gold bar, and a tap
+ * opens Today's XP, the daily hunts under their 100 and the extra below. A day too full for one line puts the streak on a
+ * second line, never over the XP.
  */
 import { test, expect, Page } from '@playwright/test';
 
-async function boot(page: Page, w: number, raw: number, top: number, streak: number) {
+async function boot(page: Page, w: number, raw: number, top: number, streak: number, log: unknown[] = []) {
   await page.setViewportSize({ width: w, height: 852 });
-  await page.addInitScript(([raw, top, streak]) => {
+  await page.addInitScript(([raw, top, streak, log]) => {
     const css = '#awakened-splash,#fri-challenge-overlay,#fri-challenge-modal,#upd-banner,#fa-coachmark-overlay,#coop-invite-banner{display:none!important}';
     const inject = () => { const r = document.head || document.documentElement; if (r && !document.getElementById('e2e-k')) { const s = document.createElement('style'); s.id = 'e2e-k'; s.textContent = css; r.appendChild(s); } };
     inject(); document.addEventListener('DOMContentLoaded', inject);
@@ -19,9 +21,10 @@ async function boot(page: Page, w: number, raw: number, top: number, streak: num
     localStorage.setItem('hb_habits', '[]'); localStorage.setItem('hb_whats_new_seen', '99.99.99');
     const d = new Date(), ymd = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
     localStorage.setItem('hb_win_ledger', JSON.stringify({ [ymd]: { raw, co: {}, top } }));
+    localStorage.setItem('hb_win_xp_log', JSON.stringify((log as any[]).map((r: any, i: number) => ({ ts: Date.now() - (10 - i) * 60000, d: ymd, ...r }))));
     localStorage.setItem('hb_day_streak_seed', JSON.stringify({ last: ymd, count: streak }));
     localStorage.setItem('hb_origin_beginning', JSON.stringify({ text: 'x', dateISO: '2026-01-01', dateDisplay: 'Jan 1' }));   // the briefing's sun shows, as on a real phone
-  }, [raw, top, streak] as [number, number, number]);
+  }, [raw, top, streak, log] as [number, number, number, unknown[]]);
   await page.goto('/');
   await page.waitForFunction(() => typeof (window as any).__xpStrip === 'function');
   await page.evaluate(() => (window as any).__xpStrip());
@@ -33,26 +36,71 @@ const layout = (page: Page) => page.evaluate(() => {
   return { oneLine: Math.abs(l.top - r.top) < l.height, clear: l.right <= r.left || r.top >= l.bottom - 1 };
 });
 
-for (const w of [430, 393, 375]) test(`a day with XP on top, ${w} wide: "+9 on top" beside the 28 / 100, the streak and the sun on the same line`, async ({ page }) => {
+for (const w of [430, 393, 375]) test(`${w} wide: 28 of the 100 and 9 extra read 37 / 100, the streak and the sun on the same line`, async ({ page }) => {
   await boot(page, w, 28, 9, 68);
   const st = page.locator('#xp-strip');
-  await expect(st.locator('[data-hx-top]')).toBeVisible();
-  await expect(st.locator('[data-hx-top]')).toHaveText('+9 on top');
-  await expect(st.locator('.xp-strip-lab')).toBeHidden();
+  await expect(st.locator('[data-hx-xp]')).toHaveText('37');
+  await expect(st.locator('[data-hx-xp]')).not.toHaveClass(/xp-strip-over/);
+  await expect(st.locator('.today-strip-target')).toHaveText('100');
+  await expect(st.locator('[data-hx-top]')).toHaveCount(0);   // no "+N on top"
   await expect(st.locator('.xp-strip-stk')).toHaveText('68 day streak');
   await expect(st.locator('[data-xp-brief]')).toBeVisible();
+  expect(await st.locator('[data-hx-bar]').evaluate((b) => (b as HTMLElement).style.width)).toBe('37%');
   expect(await layout(page)).toEqual({ oneLine: true, clear: true });
 });
 
-test('nothing on top: "XP today" stays', async ({ page }) => {
-  await boot(page, 393, 64, 0, 68);
-  await expect(page.locator('#xp-strip .xp-strip-lab')).toBeVisible();
-  await expect(page.locator('#xp-strip [data-hx-top]')).toBeHidden();
-  expect(await layout(page)).toEqual({ oneLine: true, clear: true });
+test('past 100: the number is all of it, in gold, and the bar is full', async ({ page }) => {
+  await boot(page, 393, 100, 65, 14);
+  const st = page.locator('#xp-strip');
+  await expect(st.locator('[data-hx-xp]')).toHaveText('165');
+  await expect(st.locator('[data-hx-xp]')).toHaveClass(/xp-strip-over/);
+  expect(await st.locator('[data-hx-bar]').evaluate((b) => (b as HTMLElement).style.width)).toBe('100%');
 });
 
 test('a day too full for one line on a small phone: the streak takes a second line, never over the XP', async ({ page }) => {
   await boot(page, 360, 100, 180, 123);
-  await expect(page.locator('#xp-strip [data-hx-top]')).toHaveText('+180 on top');
-  expect(await layout(page)).toEqual({ oneLine: false, clear: true });
+  await expect(page.locator('#xp-strip [data-hx-xp]')).toHaveText('280');
+  expect((await layout(page)).clear).toBe(true);
+});
+
+test('a tap lists where the XP came from: the daily hunts under their 100, the extra below, and it adds up', async ({ page }) => {
+  await boot(page, 393, 100, 65, 14, [
+    { id: 'streak', xp: 25, x: 1, n: 14 },
+    { id: 'the_sweat_imp', xp: 25, x: 0 }, { id: 'the_insomniac', xp: 25, x: 0 },
+    { id: 'the_gray_pilgrim', xp: 40, x: 1 },
+    { id: 'walk_on', xp: 25, x: 0 }, { id: 'walk_on', xp: 25, x: 0 }, { id: 'walk_on', xp: 0, x: 0 },
+  ]);
+  await page.locator('#xp-strip .today-strip-left').click();
+  const sh = page.locator('#xp-today-sheet');
+  await expect(sh).toBeVisible();
+  await expect(sh.locator('.xpt-tot')).toHaveText('165');
+  const groups = await sh.locator('.xpt-grp').evaluateAll((gs) => gs.map((g) => ({
+    h: (g.querySelector('.xpt-grp-h') as HTMLElement).innerText.replace(/\s+/g, ' '),
+    rows: Array.from(g.querySelectorAll('.xpt-it')).map((r) => [(r.querySelector('.xpt-n b') as HTMLElement).innerText, (r.querySelector('.xpt-xp') as HTMLElement).innerText]),
+  })));
+  expect(groups).toEqual([
+    { h: 'DAILY HUNTS 100 / 100', rows: [['The Sweat Imp', '+25'], ['The Insomniac', '+25'], ['Walk on', '+25'], ['Walk on', '+25'], ['Walk on', '+0']] },
+    { h: 'EXTRA +65', rows: [['14-day streak', '+25'], ['The Gray Pilgrim', '+40']] },
+  ]);
+  await expect(sh.locator('.xpt-it').filter({ hasText: '+0' })).toContainText('the day was full');
+  await expect(sh.locator('.xpt-it').filter({ hasText: 'The Gray Pilgrim' })).toContainText('Weekly boss');
+  await expect(sh.locator('.xpt-note')).toHaveCount(0);   // the 100 is spent: nothing "left"
+  await page.mouse.click(200, 60);   // outside the sheet
+  await expect(sh).toHaveCount(0);
+});
+
+test('early in the day: what is left of the 100 is said, and XP from before the record reads "Earlier today"', async ({ page }) => {
+  await boot(page, 393, 1, 25, 14, [{ id: 'the_sweat_imp', xp: 1, x: 0 }]);
+  await expect(page.locator('#xp-strip [data-hx-xp]')).toHaveText('26');
+  await page.locator('#xp-strip .today-strip-left').click();
+  const sh = page.locator('#xp-today-sheet');
+  await expect(sh.locator('.xpt-grp').nth(1)).toContainText('Earlier today');
+  await expect(sh.locator('.xpt-note')).toHaveText('99 XP left from daily hunts today.');
+});
+
+test('the sun still opens the briefing, not the list', async ({ page }) => {
+  await boot(page, 393, 28, 9, 68);
+  await page.locator('#xp-strip [data-xp-brief]').click();
+  await page.waitForTimeout(400);
+  await expect(page.locator('#xp-today-sheet')).toHaveCount(0);
 });

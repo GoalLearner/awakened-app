@@ -136,15 +136,15 @@ test('W1426 — each win shows its XP beside its souls, and the day its total', 
   const group = page.locator(DAY + ' .guildhall-boss-group');
   const subs = () => page.locator(DAY + ' .guildhall-boss-sub-row').evaluateAll((els) => els.map((el) => [
     el.querySelector('.guildhall-boss-sub-name')!.textContent!.replace(/CO-OP$/, '').replace(/^[A-Z]/, '').trim(),
-    (el.querySelector('.guildhall-boss-sub-xp') || { textContent: null }).textContent,
+    ((el.querySelector('.guildhall-boss-sub-xp') || { textContent: null }).textContent || null)?.replace(/\s+/g, ' ') ?? null,
     (el.querySelector('.guildhall-boss-sub-souls') || { textContent: null }).textContent,
   ]).sort());
 
   await feed([]);
   await expect(group).toContainText('3 bosses');
-  await expect(group).toContainText('+125 souls · +38 XP · +60 on top');   // W1437 — the week's boss is outside the day's 100
+  await expect(group).toContainText('+125 souls · +98 XP');   // one total, the week's boss in it (owner 2026-12-05)
   expect(await subs()).toEqual([
-    ['The Footsore Herald', '+60 on top', '+50'],
+    ['The Footsore Herald', '+60 XP', '+50'],
     ['The Steel Wolf', '+25 XP', '+50'],
     ['The Twin Maw', '+13 XP', '+25'],
   ]);
@@ -170,10 +170,10 @@ test('W1426 — a lone win reads its XP after its souls', async ({ page }) => {
   await expect(page.locator(DAY + ' .guildhall-activity-row').filter({ hasText: 'The Steel Wolf' })).toContainText('The Steel Wolf · +50 souls · +25 XP');
 });
 
-// W1437 — owner 2026-12-03, the Hunter tab read +26 XP while the header read 17 / 100: "I see that can be confusing to a
-// user ... Maybe just put it in the hunter tab". A win outside the day's 100 (a week's boss, a multi-day hunt, the raid)
-// reads "on top"; the day's line splits the two, so its XP adds up to the header.
-test('W1437 — XP outside the day\'s 100 reads "on top", apart from the day\'s', async ({ page }) => {
+// W1437 (owner 2026-12-03) split a day's XP into the 100's and "on top". Owner 2026-12-05, once the header counted it all and
+// listed it on a tap: "get rid of the xp on top in the hunter activity and just make it total xp so that it looks cleaner".
+// Every win reads "+N XP", and a day reads its total, the same number the header counts.
+test('a day reads its total XP, and no win reads "on top"', async ({ page }) => {
   await boot(page, [], []);
   const seed = (wins: [string, string, number, number, boolean][]) => page.evaluate((wins) => {
     const now = Date.now();
@@ -192,52 +192,45 @@ test('W1437 — XP outside the day\'s 100 reads "on top", apart from the day\'s'
   const group = page.locator(DAY + ' .guildhall-boss-group');
   const subXp = () => page.locator(DAY + ' .guildhall-boss-sub-row').evaluateAll((els) => els.map((el) => [
     el.querySelector('.guildhall-boss-sub-name')!.textContent!.replace(/CO-OP$/, '').replace(/^[A-Z]/, '').trim(),
-    el.querySelector('.guildhall-boss-sub-xp')!.textContent,
-    el.querySelector('.guildhall-boss-sub-xp')!.classList.contains('guildhall-boss-sub-xp--top'),
+    el.querySelector('.guildhall-boss-sub-xp')!.textContent!.replace(/\s+/g, ' '),
   ]).sort());
 
-  // the owner's day: two day bosses (17 of the 100) and the week's Milestone Hound (+9 on top)
+  // the owner's day: two day bosses (17 of the 100) and the week's Milestone Hound (9 outside it): 26
   await seed([
     ['the_steel_wolf', 'The Steel Wolf', 250, 8, false],
     ['the_carouser', 'The Carouser', 200, 9, false],
     ['the_milestone_hound', 'The Milestone Hound', 125, 9, false],
   ]);
-  await expect(group).toContainText('+575 souls · +17 XP · +9 on top');
+  await expect(group).toContainText('+575 souls · +26 XP');
+  await expect(group).not.toContainText('on top');
   expect(await subXp()).toEqual([
-    ['The Carouser', '+9 XP', false],
-    ['The Milestone Hound', '+9 on top', true],
-    ['The Steel Wolf', '+8 XP', false],
+    ['The Carouser', '+9 XP'],
+    ['The Milestone Hound', '+9 XP'],
+    ['The Steel Wolf', '+8 XP'],
   ]);
-  // the header's day record from the same wins: 17 of the 100, 9 on top; the two read alike
+  // the header's day record from the same wins counts the same 26
   await page.evaluate(() => {
     const d = new Date(), ymd = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
     localStorage.setItem('hb_win_ledger', JSON.stringify({ [ymd]: { raw: 17, co: {}, top: 9 } }));
     (window as any).__xpStrip();
   });
-  await expect(page.locator('#xp-strip .today-strip-value')).toHaveText('17');
-  await expect(page.locator('#xp-strip .xp-strip-top')).toHaveText('+9 on top');
-  if (SHOTS) { await group.click(); await page.screenshot({ path: SHOTS + '/hunter-activity-on-top.png' }); }
+  await expect(page.locator('#xp-strip .today-strip-value')).toHaveText('26');
+  if (SHOTS) { await group.click(); await page.screenshot({ path: SHOTS + '/hunter-activity-total.png' }); }
 
-  // co-op: a one-day hunt counts toward the 100; a two-day hunt is on top
+  // co-op: a one-day hunt and a two-day hunt, one total
   await seed([
     ['the_twin_maw', 'The Twin Maw', 25, 13, true],
     ['the_unresting_march', 'The Unresting March', 50, 20, true],
   ]);
-  await expect(group).toContainText('+75 souls · +13 XP · +20 on top');
+  await expect(group).toContainText('+75 souls · +33 XP');
   expect(await subXp()).toEqual([
-    ['The Twin Maw', '+13 XP', false],
-    ['The Unresting March', '+20 on top', true],
+    ['The Twin Maw', '+13 XP'],
+    ['The Unresting March', '+20 XP'],
   ]);
 
-  // a day of only on-top wins: no "+0 XP", the total reads on top
-  await seed([
-    ['the_milestone_hound', 'The Milestone Hound', 125, 9, false],
-    ['the_footsore_herald', 'The Footsore Herald', 50, 60, false],
-  ]);
-  await expect(group).toContainText('+175 souls · +69 XP on top');
-  await expect(group).not.toContainText('+0');
-
-  // a lone win from the week reads on top
+  // a lone win from the week reads its XP like any other
   await seed([['the_footsore_herald', 'The Footsore Herald', 50, 60, false]]);
-  await expect(page.locator(DAY + ' .guildhall-activity-row').filter({ hasText: 'The Footsore Herald' })).toContainText('The Footsore Herald · +50 souls · +60 XP on top');
+  const lone = page.locator(DAY + ' .guildhall-activity-row').filter({ hasText: 'The Footsore Herald' });
+  await expect(lone).toContainText('The Footsore Herald · +50 souls · +60 XP');
+  await expect(lone).not.toContainText('on top');
 });

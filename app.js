@@ -13661,7 +13661,9 @@
   // rows so a lone win looks unchanged.
   // W1437 — a win whose XP is outside the day's 100 (owner 2026-12-03, the header read 17 / 100 while the feed said +26: "that
   // can be confusing to a user ... Maybe just put it in the hunter tab"): a weekly boss, one that takes days (solo or co-op), the
-  // raid. Its XP reads "on top", the header's word for it, and the day's line splits the two so its XP matches the header.
+  // raid. Its XP read "on top", the header's word for it, and the day's line split the two so its XP matched the header.
+  // 2026-12-05 (owner: "With this in place [the header counts it all and lists it on a tap] ... get rid of the xp on top in the
+  // hunter activity and just make it total xp so that it looks cleaner"): every win reads "+N XP", and a day reads its total.
   function _hunterWinOnTop(v) {
     try {
       if (!v || !v.id) return false;
@@ -13674,14 +13676,14 @@
       return !!cfg && (cfg.cadence === 'weekly' || (Number(cfg.streakTarget) || 1) > 1 || !!cfg.consecutiveDays || !!cfg.consecutiveNights);
     } catch (_) { return false; }
   }
-  function _hunterXpLabel(xp, top) { return '+' + (xp | 0).toLocaleString('en-US') + ' XP' + (top ? ' on top' : ''); }
+  function _hunterXpLabel(xp) { return '+' + (xp | 0).toLocaleString('en-US') + ' XP'; }
   function _hunterBossVictoryRowHtml(v) {
     const time = _guildhallFormatRelativeTs(v.ts);
     const iconHtml = _guildhallActivityIconHtml('boss_kill');
     const verb = v.coop ? 'cleared' : 'defeated';
     const souls = ((v.souls | 0) > 0
       ? ' <span class="guildhall-activity-target-sub">· +' + (v.souls | 0).toLocaleString('en-US') + ' souls</span>' : '') +
-      (v.xp != null ? ' <span class="guildhall-activity-target-sub">· ' + _hunterXpLabel(v.xp, v.top) + '</span>' : '');   // W1426 · W1437
+      (v.xp != null ? ' <span class="guildhall-activity-target-sub">· ' + _hunterXpLabel(v.xp) + '</span>' : '');   // W1426
     return (
       '<div class="guildhall-activity-row">' + iconHtml +
         '<div class="guildhall-activity-text">' +
@@ -13711,7 +13713,7 @@
         ? '<span class="guildhall-boss-sub-rank" style="--rc:' + (typeof _lbRankColor === 'function' ? _lbRankColor(b.rk) : '#a78bfa') + '">' + esc(b.rk) + '</span>' : '';
       const coopTag = b.coop ? '<span class="guildhall-boss-sub-coop">CO-OP</span>' : '';
       const souls = (b.souls | 0) > 0 ? '<span class="guildhall-boss-sub-souls">+' + (b.souls | 0).toLocaleString('en-US') + '</span>' : '';
-      const xp = b.xp != null ? '<span class="guildhall-boss-sub-xp' + (b.top ? ' guildhall-boss-sub-xp--top' : '') + '">+' + (b.xp | 0).toLocaleString('en-US') + (b.top ? ' on top' : ' XP') + '</span>' : '';   // W1426 · W1437
+      const xp = b.xp != null ? '<span class="guildhall-boss-sub-xp">' + _hunterXpLabel(b.xp) + '</span>' : '';   // W1426 · 2026-12-05: "+N XP", always
       return '<div class="guildhall-boss-sub-row">' +
                '<span class="guildhall-boss-sub-name">' + rkChip + esc(b.name) + coopTag + '</span>' +
                '<span class="guildhall-boss-sub-pay">' + souls + xp + '</span>' +
@@ -13719,12 +13721,8 @@
     }).join('');
     // W1426 — the day's XP beside its souls, once every win in it has its XP (a day from before the record shows none)
     const allXp = g.bosses.every(function (b) { return b.xp != null; });
-    // W1437 — the day's XP (what the header's 100 counts) and what came on top of it, apart
-    const dayXp = allXp ? g.bosses.reduce(function (t, b) { return t + (b.top ? 0 : (b.xp | 0)); }, 0) : null;
-    const topXp = allXp ? g.bosses.reduce(function (t, b) { return t + (b.top ? (b.xp | 0) : 0); }, 0) : 0;
-    const xpStr = dayXp == null ? '' : (dayXp > 0 || topXp <= 0)
-      ? ' <span class="guildhall-activity-target-sub">· +' + dayXp.toLocaleString('en-US') + ' XP</span>' + (topXp > 0 ? ' <span class="guildhall-activity-target-sub">· +' + topXp.toLocaleString('en-US') + ' on top</span>' : '')
-      : ' <span class="guildhall-activity-target-sub">· ' + _hunterXpLabel(topXp, true) + '</span>';
+    const dayXp = allXp ? g.bosses.reduce(function (t, b) { return t + (b.xp | 0); }, 0) : null;   // all of it (2026-12-05)
+    const xpStr = dayXp == null ? '' : ' <span class="guildhall-activity-target-sub">· ' + _hunterXpLabel(dayXp) + '</span>';
     const totalStr = ((g.totalSouls | 0) > 0
       ? ' <span class="guildhall-activity-target-sub">· +' + (g.totalSouls | 0).toLocaleString('en-US') + ' souls</span>' : '') + xpStr;
     return (
@@ -13837,7 +13835,7 @@
           const d = Math.abs((Number(x.ts) || 0) - (v.ts || 0));
           if (d <= 60000 && d < bd) { bd = d; best = i; }
         });
-        if (best >= 0) { used.add(best); v.xp = Math.max(0, log[best].xp | 0); v.top = _hunterWinOnTop(v); }
+        if (best >= 0) { used.add(best); v.xp = Math.max(0, log[best].xp | 0); }
       });
     })();
 
@@ -42052,6 +42050,8 @@
     totalPoints += xp;
     _trainFromWin(xp, getTraining());
     _winTopAdd('', xp);   // today's, on top of the day's 100 (the Ledger shows it there)
+    let n = 0; try { n = dayStreak().count; } catch (_) {}
+    _winXpLogAdd('streak', xp, true, '', n);   // the header's list of today's XP names it
     try { prUpdate('total_xp_lifetime', getPR('total_xp_lifetime').value + xp); } catch (_) {}
     if (!(typeof needsOnboarding !== 'undefined' && needsOnboarding)) { save(); try { saveFlush(); } catch (_) {} }
     try { checkStatBonuses(); } catch (_) {}
@@ -42273,8 +42273,15 @@
   // track" (15 wins, 25 XP toward the day's 100). [{ id, xp, ts }], newest last; a win the day's limit left at 0 is kept as 0.
   const WIN_XP_LOG_KEY = 'hb_win_xp_log', WIN_XP_LOG_MAX = 300;
   function _winXpLog() { try { const a = JSON.parse(localStorage.getItem(WIN_XP_LOG_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (_) { return []; } }
-  function _winXpLogAdd(id, xp) {
-    try { const a = _winXpLog(); a.push({ id: String(id || ''), xp: Math.max(0, xp | 0), ts: Date.now() }); localStorage.setItem(WIN_XP_LOG_KEY, JSON.stringify(a.slice(-WIN_XP_LOG_MAX))); } catch (_) {}
+  // The header's list of today's XP (owner 2026-12-05) reads it too: x = 1 for XP outside the day's 100, d = the day it counts
+  // to (a win found late counts to its own day), n = the streak a streak bonus paid on. Records from before have neither.
+  function _winXpLogAdd(id, xp, extra, day, n) {
+    try {
+      const now = getDeviceLocalDate(), d = (_DAY_RE.test(String(day || '')) && day <= now) ? day : now;
+      const r = { id: String(id || ''), xp: Math.max(0, xp | 0), ts: Date.now(), x: extra ? 1 : 0, d: d };
+      if (n) r.n = n | 0;
+      const a = _winXpLog(); a.push(r); localStorage.setItem(WIN_XP_LOG_KEY, JSON.stringify(a.slice(-WIN_XP_LOG_MAX)));
+    } catch (_) {}
   }
   let _winPaid = null;   // the last win paid, for the results screen: { id, xp, style, at }
   function payWin(kind, id, rank, day, share) {   // share: a co-op win's, 0 to 1 (nothing else has one)
@@ -42284,7 +42291,7 @@
     if (!_progHold) _progHold = _progressBefore();
     const xp = (AwakenedEconomy.winXpCapped(kind) || kind === 'raid') ? _winCredit(kind, id, raw, day) : raw;
     if (!AwakenedEconomy.winXpCapped(kind)) _winTopAdd(day, xp);   // the Ledger's "on top"
-    _winXpLogAdd(id, xp);   // W1426 — the feed shows it beside the win's souls
+    _winXpLogAdd(id, xp, !AwakenedEconomy.winXpCapped(kind), day);   // W1426 — the feed shows it beside the win's souls
     const style = getTraining();
     totalPoints += xp;
     _trainFromWin(xp, style);
@@ -46031,22 +46038,22 @@
   // The day's XP and its bar run to where the ledger now stands (600 ms, ease-out); the number bumps once it lands.
   function _hxTweenHead() {
     const hdr = document.getElementById('xp-strip');
-    const num = hdr && hdr.querySelector('[data-hx-xp]'), bar = hdr && hdr.querySelector('[data-hx-bar]'), top = hdr && hdr.querySelector('[data-hx-top]');
+    const num = hdr && hdr.querySelector('[data-hx-xp]'), bar = hdr && hdr.querySelector('[data-hx-bar]');
     if (!num) return;
-    const d = _hxDay(), cap = AwakenedEconomy.WIN_XP_DAY_CAP;
-    const x0 = Number(num.getAttribute('data-hx-xp')) || 0, t0v = top ? Number(top.getAttribute('data-hx-top')) || 0 : 0;
-    num.setAttribute('data-hx-xp', d.xp); if (top) top.setAttribute('data-hx-top', d.top);
-    const paint = function (x, t) {
-      num.textContent = String(Math.round(x)); if (bar) bar.style.width = Math.min(100, x / cap * 100) + '%';
-      if (top) { if (t >= 1) { top.hidden = false; top.textContent = '+' + Math.round(t) + ' on top'; } else top.hidden = true; }
+    const d = _hxDay(), cap = AwakenedEconomy.WIN_XP_DAY_CAP, to = d.xp + d.top;
+    const x0 = Number(num.getAttribute('data-hx-xp')) || 0;
+    num.setAttribute('data-hx-xp', to);
+    const paint = function (x) {
+      num.textContent = String(Math.round(x)); num.classList.toggle('xp-strip-over', Math.round(x) > cap);
+      if (bar) bar.style.width = Math.min(100, x / cap * 100) + '%';
     };
     cancelAnimationFrame(_hx.tween);
-    if (_rhRM() || (x0 === d.xp && t0v === d.top)) { paint(d.xp, d.top); return; }
+    if (_rhRM() || x0 === to) { paint(to); return; }
     _h5Bump(num, 'bump');
     const s = performance.now();
     const step = function (now) {
       const k = Math.min(1, (now - s) / 600), e = 1 - Math.pow(1 - k, 3);
-      paint(x0 + (d.xp - x0) * e, t0v + (d.top - t0v) * e);
+      paint(x0 + (to - x0) * e);
       if (k < 1) _hx.tween = requestAnimationFrame(step);
     };
     _hx.tween = requestAnimationFrame(step);
@@ -46059,9 +46066,13 @@
   function _xpStripHtml() {
     const s = dayStreak(), d = _hxDay(), cap = AwakenedEconomy.WIN_XP_DAY_CAP;
     let brief = false; try { brief = _tbCanReopen(); } catch (_) {}
-    return '<div class="today-strip-left"><span class="today-strip-value" data-hx-xp="' + d.xp + '">' + d.xp + '</span>' +
+    // 2026-12-05 (owner, on 737: "+25 on top ... looks unappealing"; then "add it to the main count...but make it clickable so the
+    // user can see the explanation"): all of today's XP in one number, past 100 when it is; a tap lists where it came from.
+    const to = d.xp + d.top;
+    return '<div class="today-strip-left"><span class="today-strip-value' + (to > cap ? ' xp-strip-over' : '') + '" data-hx-xp="' + to + '">' + to + '</span>' +
         '<span class="today-strip-divider">/</span><span class="today-strip-target">' + cap + '</span><span class="xp-strip-lab">XP today</span>' +
-        '<em class="xp-strip-top" data-hx-top="' + d.top + '"' + (d.top >= 1 ? '' : ' hidden') + '>+' + d.top + ' on top</em></div>' +
+        '<span class="xp-strip-chev" aria-hidden="true">\u203A</span></div>' +
+      '<i class="xp-strip-bar" aria-hidden="true"><b data-hx-bar style="width:' + Math.min(100, to / cap * 100) + '%"></b></i>' +
       '<div class="today-strip-right">' + (s.count > 0 ? '<span class="xp-strip-stk"><b>' + _hxN(s.count) + '</b> day streak</span>' : '') +
         (brief ? '<button type="button" class="xp-strip-brief" data-xp-brief aria-label="Today’s briefing">' + XP_SUN + '</button>' : '') + '</div>';
   }
@@ -46072,14 +46083,99 @@
     if (el._h !== h) { el.innerHTML = h; el._h = h; }
     if (!el._wired) {
       el._wired = true;
+      el.setAttribute('role', 'button'); el.setAttribute('tabindex', '0'); el.setAttribute('aria-label', 'Today’s XP');
       el.addEventListener('click', function (e) {
-        const b = e.target && e.target.closest ? e.target.closest('[data-xp-brief]') : null; if (!b) return;
+        const b = e.target && e.target.closest ? e.target.closest('[data-xp-brief]') : null;
         try { _hapticTick('LIGHT'); } catch (_) {}
+        if (!b) { _xpTodayOpen(); return; }
         try { reopenTodaysBriefing(); } catch (err) { _logSwallow('xp:brief', err); }
       });
+      el.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target === el) { e.preventDefault(); _xpTodayOpen(); } });
     }
   }
   try { window.__xpStrip = _xpStripRender; } catch (_) {}   // QA
+
+  // ── Today's XP: the header's tap (owner 2026-12-05, mockup A: "A and one gold bar") ──
+  // Two groups: the daily hunts under their 100, and the extra (weekly and multi-day bosses, co-op hunts that run past a day,
+  // the raid, the Worldgate, streak bonuses). Each group's total is the ledger's, so the list always adds up to the header; XP
+  // the record can't name (paid before the record kept it) reads as one "Earlier today" row.
+  function _xpTodayName(r) {
+    const id = String(r.id || '');
+    if (id === 'streak') return (r.n ? r.n + '-day streak' : 'Streak bonus');
+    if (id === 'walk_on') return 'Walk on';
+    if (id === 'worldgate') return 'The Worldgate';
+    const f = /^coop_tower_f(\d+)$/.exec(id); if (f) return 'Co-op Tower, floor ' + f[1];
+    const c = BOSSES[id] || ((typeof COOP_BOSSES !== 'undefined' && COOP_BOSSES[id]) || null);
+    return (c && c.name) || 'A hunt';
+  }
+  function _xpTodayKind(r) {
+    const id = String(r.id || '');
+    if (id === 'streak') return (r.n && r.n % 30 === 0) ? 'Bonus every 30th day' : 'Bonus every 7th day';
+    if (id === 'worldgate') return 'Dungeon';
+    if (/^coop_tower_f/.test(id)) return 'Co-op';
+    if (typeof AwakenedEconomy !== 'undefined' && id === AwakenedEconomy.RAID_BOSS) return 'Raid';
+    const cfg = BOSSES[id];
+    if (cfg) return cfg.cadence === 'weekly' ? 'Weekly boss' : 'Multi-day boss';
+    return 'Co-op hunt';
+  }
+  function _xpTodayRows() {
+    const today = getDeviceLocalDate(), out = [];
+    _winXpLog().forEach(function (r) {
+      if (!r || !r.ts) return;
+      const day = r.d || ((typeof _localDateKey === 'function') ? _localDateKey(new Date(r.ts)) : '');
+      if (day !== today) return;
+      const coop = typeof COOP_BOSSES !== 'undefined' && !!COOP_BOSSES[r.id];
+      const extra = r.x != null ? !!r.x : (r.id === 'streak' || r.id === 'worldgate' || _hunterWinOnTop({ id: r.id, coop: coop }));
+      out.push({ r: r, extra: extra });
+    });
+    return out.sort(function (a, b) { return a.r.ts - b.r.ts; });
+  }
+  function _xpTodayHtml() {
+    const d = _hxDay(), cap = AwakenedEconomy.WIN_XP_DAY_CAP, rows = _xpTodayRows(), to = d.xp + d.top;
+    const tm = function (ts) { try { return new Date(ts).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }); } catch (_) { return ''; } };
+    const item = function (name, sub, xp, extra) {
+      return '<div class="xpt-it"><i class="xpt-dot' + (extra ? ' xpt-dot--x' : '') + '"></i><div class="xpt-n"><b>' + esc(name) + '</b>' +
+        (sub ? '<small>' + esc(sub) + '</small>' : '') + '</div><span class="xpt-xp' + (extra ? ' xpt-xp--x' : '') + (xp > 0 ? '' : ' xpt-xp--z') + '">+' + _hxN(xp) + '</span></div>';
+    };
+    const group = function (extra, title, total) {
+      const mine = rows.filter(function (o) { return o.extra === extra; });
+      let named = 0, h = '';
+      mine.forEach(function (o) {
+        named += o.r.xp | 0;
+        const sub = extra ? (o.r.id === 'streak' ? _xpTodayKind(o.r) : tm(o.r.ts) + ' · ' + _xpTodayKind(o.r)) : tm(o.r.ts) + (o.r.xp > 0 ? '' : ' · the day was full');
+        h += item(_xpTodayName(o.r), sub, o.r.xp | 0, extra);
+      });
+      if (total - named >= 1) h += item('Earlier today', '', Math.round(total - named), extra);
+      if (!h) return '';
+      return '<div class="xpt-grp"><div class="xpt-grp-h"><span>' + title + '</span><span class="' + (extra ? 'xpt-gx' : 'xpt-gd') + '">' +
+        (extra ? '+' + _hxN(total) : _hxN(total) + ' / ' + cap) + '</span></div>' + h + '</div>';
+    };
+    let body = group(false, 'Daily hunts', d.xp) + group(true, 'Extra', d.top);
+    if (!body) body = '<p class="xpt-empty">No XP yet today.</p>';
+    const left = cap - d.xp;
+    return '<div class="xpt-sheet" role="dialog" aria-modal="true" aria-labelledby="xpt-h"><i class="xpt-grab"></i>' +
+      '<div class="xpt-title"><h3 id="xpt-h">Today’s XP</h3><span class="xpt-tot">' + _hxN(to) + '</span></div>' +
+      '<p class="xpt-sub">Daily hunts stop at ' + cap + ' a day. Everything else always counts.</p>' + body +
+      (left > 0 && to > 0 ? '<p class="xpt-note">' + _hxN(left) + ' XP left from daily hunts today.</p>' : '') + '</div>';
+  }
+  function _xpTodayClose() {
+    const o = document.getElementById('xp-today-sheet'); if (!o) return;
+    if (o._key) document.removeEventListener('keydown', o._key);
+    o.classList.remove('xpt--on');
+    setTimeout(function () { try { o.remove(); } catch (_) {} }, _rhRM() ? 0 : 220);
+  }
+  function _xpTodayOpen() {
+    if (document.getElementById('xp-today-sheet')) return;
+    const o = document.createElement('div');
+    o.id = 'xp-today-sheet'; o.className = 'xpt';
+    o.innerHTML = _xpTodayHtml();
+    o.addEventListener('click', function (e) { if (!e.target.closest('.xpt-sheet')) _xpTodayClose(); });
+    o._key = function (e) { if (e.key === 'Escape') _xpTodayClose(); };
+    document.addEventListener('keydown', o._key);
+    document.body.appendChild(o);
+    requestAnimationFrame(function () { o.classList.add('xpt--on'); });
+  }
+  try { window.__xpToday = _xpTodayOpen; } catch (_) {}   // QA
 
   // ── Walk on ── 4.0.2 (owner 2026-12-04: "I want to make sure E-Rank Hunters with no friends and no sleep device have an
   // opportunity to level up quickly"; then "Also do the same mechanic for flights and sleep for 8+ hours ... they should get
