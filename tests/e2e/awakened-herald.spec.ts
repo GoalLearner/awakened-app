@@ -9,6 +9,7 @@
 import { test, expect, type Page } from '@playwright/test';
 
 const HOUR = 3600 * 1000;
+test.use({ deviceScaleFactor: 3 });
 
 async function boot(page: Page, hall: { top: unknown[] } | null, seen?: number[]) {
   await page.addInitScript(([hallJson, seenJson]) => {
@@ -90,4 +91,36 @@ test('two new finishes at once: only the newest shows, both count as seen', asyn
   await page.evaluate(() => (window as any).__herald.tick(true));
   await expect(page.locator('#awk-herald .awk-herald-title')).toHaveText('is the Fourth Awakened');
   expect((await page.evaluate(() => (window as any).__herald.seen())).sort()).toEqual([3, 4]);
+});
+
+// W1460 — owner 2026-12-06, of the post in Hunter Activity: "The symbol before can improve"
+test('in Hunter Activity the post wears the First Awakened\'s face, and the title reads in gold', async ({ page }) => {
+  const now = Date.now();
+  await page.addInitScript((evs) => {
+    try {
+      ['hb_onboarding_seen_v2', 'hb_welcomed', 'hb_hunter_name_claimed', 'hb_cloud_restore_dismissed'].forEach((k) => localStorage.setItem(k, '1'));
+      localStorage.setItem('hb_habits', '[]');
+      localStorage.setItem('hb_whats_new_seen', '99.99.99');
+      const d = new Date();
+      const ymd = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      localStorage.setItem('hb_fri_banner_' + ymd, '1'); localStorage.setItem('hb_fri_banner_' + new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles' }).format(new Date()), '1');
+      localStorage.setItem('hb_daily_insight_last_shown', ymd);
+      localStorage.setItem('hb_awakened_herald_seen', '[3]');
+      localStorage.setItem('hb_fa_seen_ts', String(Date.now()));
+      localStorage.setItem('hb_friends_activity_cache_v1', JSON.stringify({ ts: Date.now(), events: evs }));
+    } catch (_) { /* noop */ }
+  }, [{ id: 'aw3', alias: 'Galilea', rankLabel: 'S I', eventType: 'awakened_summit', eventKey: 'awakened:3', eventLabel: 'became the Third Awakened',
+        eventValue: 3, rarity: null, createdAt: new Date(now - 3 * 60000).toISOString(), likes: 0, liked: false, likers: [], likedAt: null }]);
+  await page.goto('/');
+  await expect(page.locator('#tab-profile')).toBeVisible({ timeout: 15_000 });
+  await page.evaluate(() => document.getElementById('tab-social')!.click());
+  await page.evaluate(() => (document.querySelector('[data-cm-pane="friends"]') as HTMLElement).click());
+  await page.locator('.fa-dh').first().click();
+  const gal = page.locator('.fa-hunter').filter({ hasText: /galilea/i });
+  await gal.locator('.fa-hh').click();
+  const act = gal.locator('.fa-act').first();
+  await expect(act.locator('.fa-ico--summit img')).toHaveAttribute('src', 'assets/coach/first-awakened-idle.png');
+  await expect(act.locator('.fa-act-txt')).toContainText('became the Third Awakened');
+  await expect(act.locator('.fa-c')).toHaveClass(/fa-c--my/);
+  await act.screenshot({ path: 'test-results/awakened-feed-row.png' });
 });

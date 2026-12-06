@@ -13467,6 +13467,12 @@
     if (parts && ev.eventType === 'rare_item_drop' && Number(ev.eventValue) > 0) parts.suffix = ' · sold for ' + Number(ev.eventValue).toLocaleString('en-US') + ' souls';
     return parts || { prefix: '', target: label, suffix: '', cls: 'social' };
   }
+  // W1460 (owner 2026-12-06, on "became the Third Awakened" in the feed: "The symbol before can improve"): a floor 100
+  // clear wears the face of the First Awakened, the boss it beat, in a gold ring; every other feat keeps its glyph.
+  function _faIcoHtml(ev, ic) {
+    if (ev && ev.eventType === 'awakened_summit') return '<span class="fa-ico fa-ico--summit" aria-hidden="true"><img src="assets/coach/first-awakened-idle.png" alt="" draggable="false"></span>';
+    return '<span class="fa-ico fa-ico--' + ic[1] + '" aria-hidden="true">' + ic[0] + '</span>';
+  }
   function _faChipCls(cls) {
     if (cls === 'combat') return 'bs';
     if (cls === 'step' || cls === 'flight' || cls === 'club') return 'st';
@@ -13506,7 +13512,7 @@
     const ic = _FA_ICON[ev.eventType] || ['·', 'social'];
     const ts = _faTs(ev);
     return '<div class="fa-act' + (ts > _faSeenTs ? ' fa-act--new' : '') + (ev.eventType === 'shadow_drop' ? ' fa-act--shadow' : '') + (ev.eventType === 'mythic_drop' ? ' fa-act--mythic' : '') + '" data-fa-ev="' + esc(ev.id || '') + '">' +
-      '<span class="fa-ico fa-ico--' + ic[1] + '" aria-hidden="true">' + ic[0] + '</span>' +
+      _faIcoHtml(ev, ic) +
       '<span class="fa-act-txt">' +
         // W1220 — in the folded shadows row each feat names its hunter (the name opens their card)
         // W1229 — the crown rides the name here too (W969: "next to our name … everywhere")
@@ -13808,7 +13814,7 @@
       const names = likers.slice(0, 3).join(', ') + (n > 3 ? ' +' + (n - 3) : '');
       const isNew = _faLikedAt(ev) > _faLikesSeenTs;
       return '<div class="fa-ol-row' + (isNew ? ' fa-ol-row--new' : '') + '" data-fa-ev="' + esc(ev.id || '') + '">' +
-        '<span class="fa-ico fa-ico--' + ic[1] + '" aria-hidden="true">' + ic[0] + '</span>' +
+        _faIcoHtml(ev, ic) +
         '<span class="fa-ol-main">' +
           '<span class="fa-act-txt">' + esc(p.prefix) + (ev.eventType === 'boss_kill' ? _bossRankChipHtml(_faBossRank(ev, p.target)) : '') + '<b class="fa-c fa-c--' + _faChipCls(p.cls) + (p.fire ? ' ttl-fire' : '') + '">' + esc(p.target) + (p.verified ? ' ✓' : '') + '</b>' + esc(p.suffix) + '</span>' +
           '<span class="fa-ol-who">' + esc(names) + '</span>' +
