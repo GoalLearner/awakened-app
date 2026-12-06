@@ -43,6 +43,7 @@ import { handleUserAccoladesGet } from './handlers/accolades';
 import { handleRevenueCatWebhook } from './handlers/iap-revenuecat-webhook';
 import { handleEntitlementsGet } from './handlers/iap-entitlements';
 import { handleSkinsEarn } from './handlers/skins-earn';   // W1098 — earned top-tier skins
+import { handleHolidayClaim, handleHolidayMe } from './handlers/holiday';   // the Holiday Gate (Christmas 2026)
 import { capRequestBody, bodyCapFor } from './lib/body-cap';
 import { handleEntitlementsReconcile } from './handlers/iap-reconcile';
 import { handlePublicProfileSummaryPut } from './handlers/public-profile-summary';
@@ -569,6 +570,11 @@ export default {
             response = _rl.success
               ? await handleEntitlementsGet(request, env, session)
               : jsonError(429, 'RATE_LIMITED', 'Slow down.');
+          } else if (path === '/v1/holiday/claim' && method === 'POST') {
+            // The Holiday Gate: a kill's exclusive drop (one item the hunter doesn't own yet), once per boss and day.
+            response = await handleHolidayClaim(request, env, session);
+          } else if (path === '/v1/holiday/me' && method === 'GET') {
+            response = await handleHolidayMe(request, env, session);
           } else if (path === '/v1/users/me/skins/earn' && method === 'POST') {
             // W1098 — the seven top-tier skins are earned, not sold: grants an earned skin row.
             response = await handleSkinsEarn(request, env, session);

@@ -39405,6 +39405,66 @@ html.v4 #hunt-row.hunt-row--idle .hunt-row-idle-text b{font-weight:700;color:#f5
 @media (prefers-reduced-motion: reduce) {
   .ct-foe.ct-hit .ct-spr, .ct-foe.ct-atk .ct-spr, .ct-stage.ct-shake, .ct-link.pop, .ct-pairrow .ct-av.wait, .ct-steps li.cur::before { animation: none !important; }
 }
+/* Owner 2026-12-06: both hunters on the stage, in front of the boss, so it is clear who strikes and who is hit. You on the
+   left, your ally on the right, each in their own look; the one who acts steps in, the one who is hit flinches red, a downed
+   hunter kneels, an out one greys. Transforms and filters only. */
+.ct-stands { position: absolute; z-index: 5; left: 0; right: 0; bottom: 0; height: 46%; max-height: 190px; pointer-events: none; }
+.ct-stand { position: absolute; bottom: 6px; width: 28%; max-width: 124px; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; }
+.ct-stand.l { left: 1.5%; }
+.ct-stand.r { right: 1.5%; }
+.ct-fig { position: relative; width: 100%; flex: 1 1 auto; min-height: 0; display: flex; align-items: flex-end; justify-content: center; transform-origin: 50% 100%;
+  transition: transform 0.35s cubic-bezier(0.2,0.8,0.2,1), filter 0.35s ease, opacity 0.35s ease; }
+.ct-fig::before { content: ''; position: absolute; left: 16%; right: 16%; bottom: -3px; height: 9px; border-radius: 50%; background: rgba(0,0,0,0.55); }
+.ct-fig img { position: relative; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; filter: drop-shadow(0 3px 4px rgba(0,0,0,0.55)); }
+.ct-stand.r .ct-fig img { transform: scaleX(-1); }   /* both face the boss */
+.ct-mono { position: relative; width: 54px; height: 54px; margin-bottom: 6px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: #1d1b33; border: 1px solid rgba(255,255,255,0.16);
+  font: 700 22px/1 "Cinzel", Georgia, serif; color: #f5f3fb; }
+.ct-hnm { position: relative; flex: none; max-width: 100%; margin-top: -10px; padding: 3px 7px; border-radius: 6px; background: rgba(8,8,18,0.78); border: 1px solid rgba(255,255,255,0.1);
+  font: 800 9px/1 "JetBrains Mono", ui-monospace, monospace; letter-spacing: 0.08em; color: #ffd574; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ct-stand.ally .ct-hnm { color: #5eead4; }
+.ct-stand.tgt .ct-hnm { border-color: rgba(239,68,68,0.65); }
+.ct-htags { position: absolute; z-index: 1; left: 0; right: 0; bottom: 26px; display: flex; justify-content: center; gap: 3px; }
+.ct-htag { height: 15px; display: inline-flex; align-items: center; padding: 0 5px; border-radius: 4px; font: 800 8px/1 "JetBrains Mono", ui-monospace, monospace; letter-spacing: 0.08em;
+  background: rgba(8,8,18,0.82); border: 1px solid rgba(255,255,255,0.16); color: #e9e6f5; white-space: nowrap; }
+.ct-htag.hold { color: #ffd574; border-color: rgba(245,184,66,0.55); }
+.ct-htag.guard { color: #5eead4; border-color: rgba(94,234,212,0.5); }
+.ct-htag.down { color: #ff9d9d; border-color: rgba(239,68,68,0.6); }
+.ct-htag.out { color: #9090a8; }
+/* acting: a step in toward the boss */
+.ct-stand.l.ct-lunge .ct-fig { animation: ctLungeL 0.5s cubic-bezier(0.3,0.7,0.3,1); }
+.ct-stand.r.ct-lunge .ct-fig { animation: ctLungeR 0.5s cubic-bezier(0.3,0.7,0.3,1); }
+@keyframes ctLungeL { 0% { transform: none; } 38% { transform: translate(34px, -16px) scale(1.07); } 100% { transform: none; } }
+@keyframes ctLungeR { 0% { transform: none; } 38% { transform: translate(-34px, -16px) scale(1.07); } 100% { transform: none; } }
+/* hit: knocked back and flushed red */
+.ct-stand.l.ct-flinch .ct-fig { animation: ctFlinchL 0.45s ease-out; }
+.ct-stand.r.ct-flinch .ct-fig { animation: ctFlinchR 0.45s ease-out; }
+@keyframes ctFlinchL { 0% { transform: none; filter: none; } 22% { transform: translateX(-9px) rotate(-3deg); filter: sepia(1) saturate(7) hue-rotate(-38deg) brightness(0.95); } 60% { transform: translateX(3px); } 100% { transform: none; filter: none; } }
+@keyframes ctFlinchR { 0% { transform: none; filter: none; } 22% { transform: translateX(9px) rotate(3deg); filter: sepia(1) saturate(7) hue-rotate(-38deg) brightness(0.95); } 60% { transform: translateX(-3px); } 100% { transform: none; filter: none; } }
+/* an item, a cover, a hold: a short brightening */
+.ct-stand.ct-use .ct-fig { animation: ctUse 0.6s ease-out; }
+@keyframes ctUse { 0% { filter: none; } 30% { filter: brightness(1.45); } 100% { filter: none; } }
+/* down: kneeling; out: grey */
+.ct-stand.down .ct-fig { transform: translateY(4%) scaleY(0.8) rotate(-5deg); filter: grayscale(0.55) brightness(0.62); }
+.ct-stand.r.down .ct-fig { transform: translateY(4%) scaleY(0.8) rotate(5deg); }
+.ct-stand.out .ct-fig { transform: translateY(4%) scaleY(0.8); filter: grayscale(1) brightness(0.42); opacity: 0.55; }
+.ct-stand.out .ct-hnm { color: #9090a8; }
+.ct-stand.away .ct-fig { opacity: 0.55; }
+/* the strike: a cut from the hunter to the monster */
+.ct-slash { position: absolute; height: 3px; border-radius: 2px; transform-origin: 0 50%; pointer-events: none; background: #fff3cf; animation: ctSlash 0.5s ease-out forwards; }
+.ct-slash.ally { background: #d2fbf2; }
+@keyframes ctSlash { 0% { clip-path: inset(0 100% 0 0); opacity: 1; } 45% { clip-path: inset(0 0 0 0); opacity: 1; } 100% { clip-path: inset(0 0 0 70%); opacity: 0; } }
+@media (max-width: 340px) {
+  .ct-stands { height: 42%; }
+  .ct-stand { width: 27%; }
+  .ct-hnm { font-size: 8px; padding: 3px 5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ct-stand.l.ct-lunge .ct-fig, .ct-stand.r.ct-lunge .ct-fig { animation: ctUse 0.5s ease-out; }
+  .ct-stand.l.ct-flinch .ct-fig, .ct-stand.r.ct-flinch .ct-fig { animation: ctFlinchRm 0.45s ease-out; }
+  .ct-fig { transition: filter 0.35s ease, opacity 0.35s ease; }
+  .ct-slash { animation: pkbFade 0.5s ease forwards; clip-path: none; }
+}
+@keyframes ctFlinchRm { 0% { filter: none; } 25% { filter: sepia(1) saturate(7) hue-rotate(-38deg) brightness(0.95); } 100% { filter: none; } }
 /* W1435 — Co-op Gates loot: the drop table under the boss, the drops on the result screen, the mythic gate shadow */
 .ct-dt { display: flex; flex-direction: column; gap: 6px; width: 100%; margin-top: 12px; padding: 12px 14px; background: var(--tw-card); border: 1px solid var(--tw-line); border-radius: 16px; opacity: 0; transform: translateY(14px); transition: opacity 0.6s ease 0.14s, transform 0.6s cubic-bezier(0.2,0.7,0.2,1) 0.14s; }
 .tw.ready .ct-dt { opacity: 1; transform: none; }
@@ -39557,3 +39617,40 @@ html.v4 #hunt-row.hunt-row--idle .hunt-row-idle-text b{font-weight:700;color:#f5
 .xpt-xp--z{color:var(--text-secondary);font-weight:600}
 .xpt-note,.xpt-empty{margin:14px 0 0;font-size:12.5px;color:var(--text-secondary)}
 @media (prefers-reduced-motion:reduce){.xpt,.xpt-sheet{transition:none}}
+
+/* The Holiday Gate (Christmas 2026) ─────────────────────────────────────────────────────────────────────────────
+   The Yuletide ink (owner: "Ink is flashing christmas colors"): the name steps through tree-light colours. */
+.wx-ink-x{-webkit-text-fill-color:currentColor;color:#e5484d;animation:wx-ink-yule 2.4s steps(1,end) infinite}
+@keyframes wx-ink-yule{
+  0%{color:#e5484d;text-shadow:0 0 14px rgba(229,72,77,.55),0 2px 10px rgba(0,0,0,.6)}
+  25%{color:#2fbf71;text-shadow:0 0 14px rgba(47,191,113,.55),0 2px 10px rgba(0,0,0,.6)}
+  50%{color:#f5b842;text-shadow:0 0 14px rgba(245,184,66,.55),0 2px 10px rgba(0,0,0,.6)}
+  75%{color:#f5f3fb;text-shadow:0 0 14px rgba(245,243,251,.45),0 2px 10px rgba(0,0,0,.6)}
+}
+#wd-sheet.wx.wx-rm .wx-ink-x{animation:none}
+@media (prefers-reduced-motion:reduce){.wx-ink-x{animation:none;color:#e5484d}}
+.bcard-mode--holiday{color:#ff8a8d;background:rgba(229,72,77,.10);border:1px solid rgba(229,72,77,.4)}
+/* the drops under the two bosses */
+.hol-drops{grid-column:1/-1;margin:6px 0 4px;padding:14px 14px 12px;border:1px solid rgba(229,72,77,.28);border-radius:14px;background:rgba(20,16,34,.72)}
+.hol-drops-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.hol-drops-h span{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#f5f3fb}
+.hol-drops-h b{font-size:11px;font-weight:700;letter-spacing:.06em;color:#ff8a8d}
+.hol-drops-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.hol-drop{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0}
+.hol-drop-pic{width:100%;aspect-ratio:1;border-radius:10px;overflow:hidden;background:#1e1b34;border:1px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center}
+.hol-drop-pic img{width:100%;height:100%;object-fit:cover;display:block}
+.hol-drop-pic img.hol-drop-wide{object-position:50% 50%}
+.hol-drop-ink{font:800 14px/1.1 var(--wx-sans,inherit);padding:0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.hol-drop-nm{margin-top:6px;font-size:11px;font-weight:700;color:#f5f3fb;line-height:1.25;max-width:100%;overflow-wrap:anywhere}
+.hol-drop-kd{margin-top:2px;font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text-secondary,#9a96b5)}
+.hol-drop.is-owned .hol-drop-pic{border-color:rgba(47,191,113,.55)}
+.hol-drop.is-owned .hol-drop-kd{color:#2fbf71}
+.hol-drops-foot{margin-top:10px;font-size:12px;color:var(--text-secondary,#9a96b5)}
+/* the ink's drop card */
+.hol-ink-drop{display:flex;justify-content:center;padding:14px 0 8px}
+.hol-ink-name{font:800 30px/1.1 var(--wx-sans,inherit)}
+.hol-ink-copy{text-align:center;font-size:13px;color:var(--text-secondary,#9a96b5);line-height:1.5}
+.hol-ink-copy b{color:#f5f3fb}
+.bcard-wk.bcard-wk--hol i{background:#e5484d}
+.ct-grid4 > :nth-child(3):last-child { grid-column: 1 / -1; }   /* 2026-12-06: no XP cell, so SOULS takes the row */
+.board-tag.board-tag--new { color: #fff; background: #ef4444; border-color: #ef4444; }   /* 2026-12-06: a topic you have not opened */

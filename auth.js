@@ -2166,6 +2166,38 @@
     return { ok: false, code: 'ERROR', detail: (data && data.detail) || ('HTTP ' + res.status) };
   }
 
+  // The Holiday Gate (Christmas 2026). POST /v1/holiday/claim: a holiday boss's kill asks for its drop (one item the
+  // hunter doesn't own yet, or souls once all four are owned); GET /v1/holiday/me: what is owned (a lost save restores).
+  async function holidayClaim(bossId, day) {
+    const u = readUser();
+    const gate = _stubGate(u);
+    if (gate) return gate;
+    let res;
+    try {
+      res = await fetch(BACKEND_URL + '/v1/holiday/claim', {
+        method: 'POST',
+        headers: { 'Authorization': 'Bearer ' + u.jwt, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ boss_id: String(bossId || ''), day: String(day || '') }),
+      });
+    } catch (e) { return { ok: false, code: 'NETWORK' }; }
+    let data; try { data = await res.json(); } catch (_) { data = null; }
+    if (res.status === 200 && data) return { ok: true, item: data.item || null, souls: Number(data.souls) || 0, owned: Array.isArray(data.owned) ? data.owned : [] };
+    if (res.status === 401) { _clearUserOn401(u.jwt); return { ok: false, code: 'EXPIRED' }; }
+    return { ok: false, code: (data && data.error) || ('HTTP_' + res.status) };
+  }
+  async function holidayMe() {
+    const u = readUser();
+    const gate = _stubGate(u);
+    if (gate) return gate;
+    let res;
+    try { res = await fetch(BACKEND_URL + '/v1/holiday/me', { headers: { 'Authorization': 'Bearer ' + u.jwt } }); }
+    catch (e) { return { ok: false, code: 'NETWORK' }; }
+    let data; try { data = await res.json(); } catch (_) { data = null; }
+    if (res.status === 200 && data) return { ok: true, live: !!data.live, owned: Array.isArray(data.owned) ? data.owned : [] };
+    if (res.status === 401) { _clearUserOn401(u.jwt); return { ok: false, code: 'EXPIRED' }; }
+    return { ok: false, code: (data && data.error) || ('HTTP_' + res.status) };
+  }
+
   // ── W651/W655 — "Awakened Premium" auto-renewable membership ─────────────
   // The membership, and since W655 the ONLY paid tier (the one-time Founder
   // pack was removed): no co-op entrance fees, unlimited concurrent hunts,
@@ -2562,6 +2594,8 @@
     fetchEntitlements,
     reconcileEntitlements,   // W637 — self-healing grant (recovers lost webhook / restored purchase)
     earnSkins,               // W1098 — earned top-tier skins
+    holidayClaim,            // the Holiday Gate (Christmas 2026)
+    holidayMe,
     // W651/W655 — Awakened Premium (auto-renewable membership; the only paid tier)
     purchasePremium,
     getPremiumPrices,

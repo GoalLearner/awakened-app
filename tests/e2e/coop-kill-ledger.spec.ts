@@ -114,7 +114,8 @@ test.describe('Co-op kills in the Bosses Slain ledger (W545/W546)', () => {
   test('W1202: every boss is on the log, unbeaten ones dimmed at 0; the Grinning God has its own Raid group first', async ({ page }) => {
     await freshAppWithCoopKills(page, { the_twin_maw: { count: 2, last: '2026-06-28T10:00:00.000Z' } });
     await openKillLog(page);
-    const all = await page.evaluate(() => Object.keys((window as any).Bosses.BOSSES).length);
+    // the Holiday Gate's two are on the log only while the gate is open (or once beaten)
+    const all = await page.evaluate(() => { const B = (window as any).Bosses.BOSSES; const live = (window as any).__holiday.live(); return Object.keys(B).filter((id) => !B[id].holiday || live).length; });
     expect(all).toBeGreaterThanOrEqual(40);
     await expect(page.locator('#guild-bosses-list .guild-bosses-row')).toHaveCount(all);
     await expect(page.locator('#guild-bosses-list .guild-bosses-row--unslain')).toHaveCount(all - 1);

@@ -28,6 +28,8 @@
  */
 import { test, expect, Page } from '@playwright/test';
 import { habitsOn } from './habits-on';
+// 2026-12-06 — written before the Holiday Gate (holiday-gate.spec.ts covers it): its two bosses would fall on these step counts too
+test.beforeEach(async ({ page }) => { await page.addInitScript(() => { (window as any).__holidayOff = true; }); });
 
 // ── Global full-screen-overlay neutralizer (CI click-interception fix) ───────
 // Two full-screen overlays were silently intercepting tab/card clicks on the CI
@@ -6864,22 +6866,63 @@ test.describe('BD · Updates on the board (W973)', () => {
 
   test('a new update keeps a dot on the Community tab until that update is opened', async ({ page }) => {
     await boardWith(page, null);
+    await page.evaluate(() => {
+      const W = window as any;
+      W.Auth.boardTopic = async (id: string) => {
+        const l = await W.Auth.boardTopics();
+        const t = l.topics.find((x: any) => x.id === id);
+        return { ok: true, following: false, next_cursor: null, me: l.me, topic: Object.assign({ body: t.preview }, t), replies: [] };
+      };
+    });
+    // Owner 2026-12-06: new posts keep a red count until each is opened. Both rows here are new.
     await page.click('#tab-habits');
     await page.evaluate(() => (window as any).__cm.unseen({ board: { topics: 0, replies: 0 }, likes: 0, update: { id: 'upd-1', created_at: Date.now() } }));
     const badge = page.locator('#tab-social-badge');
     await expect(badge).toBeVisible();
-    await expect(badge).toHaveClass(/tab-badge--dot/);
-    // Tapping the tab is not enough — the dot waits for the update itself.
+    await expect(badge).toHaveText('2');
+    // Tapping the tab is not enough: the count waits for the posts themselves.
     await page.click('#tab-social');
-    await expect(badge).toBeVisible();
+    await expect(badge).toHaveText('2');
+    await expect(page.locator('#board-body .board-topic .board-tag--new')).toHaveCount(2);
     await expect(page.locator('[data-board-filters] .board-f--update .board-f-new')).toHaveCount(1);
     await page.evaluate(() => (window as any).__board.open('upd-1'));
-    await expect(badge).toBeHidden();
+    await expect(badge).toHaveText('1');
     await expect(page.locator('[data-board-filters] .board-f--update .board-f-new')).toHaveCount(0);
     expect(await page.evaluate(() => localStorage.getItem('hb_board_update_seen'))).toBe('upd-1');
-    // Next week's update brings the dot back.
+    await page.evaluate(() => (window as any).__board.open('tlk-1'));
+    await expect(badge).toBeHidden();
+    // Next week's update, not in the list yet, brings the dot back.
     await page.evaluate(() => (window as any).__cm.unseen({ board: { topics: 0, replies: 0 }, likes: 0, update: { id: 'upd-2', created_at: Date.now() } }));
     await expect(badge).toBeVisible();
+    await expect(badge).toHaveClass(/tab-badge--dot/);
+  });
+
+  test('a reply by someone else on a read post brings the count back; your own post never counts', async ({ page }) => {
+    await boardWith(page, null);
+    await page.evaluate(() => {
+      const W = window as any;
+      W.Auth.boardTopic = async (id: string) => {
+        const l = await W.Auth.boardTopics();
+        const t = l.topics.find((x: any) => x.id === id);
+        return { ok: true, following: false, next_cursor: null, me: l.me, topic: Object.assign({ body: t.preview }, t), replies: [] };
+      };
+    });
+    await page.evaluate(async () => { await (window as any).__board.open('upd-1'); await (window as any).__board.open('tlk-1'); });
+    const badge = page.locator('#tab-social-badge');
+    await page.evaluate(() => (document.getElementById('tab-habits') as HTMLElement).click());   // the open topic sits over the tab bar
+    await expect(badge).toBeHidden();
+    await page.evaluate(async () => {
+      const now = Date.now();
+      const W = window as any;
+      W.Auth.getCurrentUser = () => ({ alias: 'Richie', user_id: 'u-me', jwt: 'test' });
+      W.Auth.communityUnseen = async () => ({ ok: true, board: { topics: 0, replies: 0 }, likes: 0 });
+      const base = await W.Auth.boardTopics();
+      base.topics[1] = Object.assign({}, base.topics[1], { last_activity_at: now, reply_count: 1, last_reply: { alias: 'Mara', at: now } });
+      base.topics.push({ id: 'tlk-2', tag: 'talk', title: 'Mine', preview: 'x', created_at: now, last_activity_at: now, reply_count: 0, up_count: 0, voted: false, pinned: false, locked: false, hidden: false, author: { author_id: 'u-me', user_id: 'u-me', alias: 'Richie', rank_label: 'S' } });
+      W.Auth.boardTopics = async () => base;
+      await W.__cm.sync(true);
+    });
+    await expect(badge).toHaveText('1');
   });
 });
 

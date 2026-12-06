@@ -1,6 +1,6 @@
 // ─────────────────────────────────────────────────────────────
 // INCREMENT THIS VERSION NUMBER WITH EVERY NETLIFY DEPLOYMENT
-const CACHE_VERSION = 'v7.071';
+const CACHE_VERSION = 'v7.072';
 // ─────────────────────────────────────────────────────────────
 
 const CACHE_NAME = 'awakened-cache-' + CACHE_VERSION;
@@ -102,6 +102,8 @@ const PRECACHE_ASSETS = [
   '/assets/busts/avatar-skin-triarch-bust.webp',
   '/assets/busts/avatar-skin-gatebreaker-bust.webp',
   '/assets/busts/avatar-skin-violetqueen-bust.webp',   // W1288
+  '/assets/busts/avatar-skin-yule-his-bust.webp',      // the Holiday Gate (Christmas 2026)
+  '/assets/busts/avatar-skin-yule-hers-bust.webp',
   '/assets/badges/boss-kills-1.webp',   // W1293 — the boss-kill ladder
   '/assets/badges/boss-kills-2.webp',
   '/assets/badges/boss-kills-3.webp',
@@ -228,6 +230,7 @@ const PRECACHE_ASSETS = [
   // W706 + W714 — the 19 member card backgrounds (offline rows/cards keep their
   // chosen art). Keep in sync with CARD_BG_CATALOG.
   '/assets/backgrounds/lb-bg-100k.webp',
+  '/assets/backgrounds/lb-bg-yuletide.webp',   // the Holiday Gate
   '/assets/backgrounds/lb-bg-floor100.webp',
   '/assets/backgrounds/lb-bg-srank.webp',
   '/assets/backgrounds/lb-bg-splus.webp',
@@ -367,6 +370,8 @@ const PRECACHE_ASSETS = [
   // portraits, used inside the new boss-card art window.
   '/assets/bosses/the-insomniac.webp',
   '/assets/bosses/the-carouser.webp',
+  '/assets/bosses/the-sleigh-wraith.webp',    // the Holiday Gate
+  '/assets/bosses/the-chimney-warden.webp',
   '/assets/bosses/the-steel-wolf.webp',
   // v3 Phase 1v — D-rank daily bosses
   '/assets/bosses/the-iron-warden.webp',

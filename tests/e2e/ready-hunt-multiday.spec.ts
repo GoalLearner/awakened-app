@@ -13,6 +13,8 @@
  * its exact total, the rank lock, and that only a missed night ends an engaged hunt early.
  */
 import { test, expect, Page } from '@playwright/test';
+// 2026-12-06 — written before the Holiday Gate: its two bosses would fall on these step counts too, so it stays shut here
+test.beforeEach(async ({ page }) => { await page.addInitScript(() => { (window as any).__holidayOff = true; }); });
 
 type Fix = { steps?: Record<string, number>; flights?: Record<string, number>; sleep?: Record<string, number>; workouts?: Record<string, number> };
 

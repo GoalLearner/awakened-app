@@ -1068,6 +1068,46 @@
       mvpDropTable: { mythic: 0.04 }, // W1201 — owner 2026-11-13: "Also the mvp gets 4% odds" (the kill's strict-top MVP, flat)
       pool:       { mythic: ['nightfall_blade', 'reverie_staff', 'vigil_bow'] },
     },
+    // The Holiday Gate (Christmas 2026; owner 2026-12-06: "Steps and flights climbed bosses that everyone is automatically
+    // assigned for xp and an exclusive holiday reward"). Every hunter gets both each day while the gate is open, on top of
+    // their others. They fall by themselves to today's Apple Health count (_holidayTick): no hunt, no fee. A win pays a
+    // day's boss of the hunter's own rank, inside the day's 100. The drop is rolled by the server (/v1/holiday/claim):
+    // one of four exclusive items the hunter doesn't own yet. rank 'H' is no rank at all: it keeps them out of the rank
+    // gates, the Ready Hunt, the Hunt board and the Roads; lateAdd keeps them out of the Hunger and the gate goals.
+    the_sleigh_wraith: {
+      id:               'the_sleigh_wraith',
+      name:             'The Sleigh Wraith',
+      rank:             'H',
+      holiday:          true,
+      lateAdd:          true,
+      archetype:        'sustainer',
+      flavorShort:      'Its bells ring on roads nobody walks anymore.',
+      flavorLong:       'It rides a broken sleigh through the storm, gathering up the roads people stopped walking. Walk five thousand steps today and the bells go quiet.',
+      killCondShort:    'Walk 5,000+ steps today',
+      killCondLong:     'Walk at least 5,000 steps today (Apple Health). It falls on its own: there is no hunt to start.',
+      failedCopy:       'The storm kept the road.',
+      streakTarget:     1,
+      stepThreshold:    5000,
+      cadence:          'daily',
+      statDomain:       'VIT',
+    },
+    the_chimney_warden: {
+      id:               'the_chimney_warden',
+      name:             'The Chimney Warden',
+      rank:             'H',
+      holiday:          true,
+      lateAdd:          true,
+      archetype:        'sustainer',
+      flavorShort:      'It guards every stair that leads up and out.',
+      flavorLong:       'It coils around the tallest chimney in town and keeps the stairs dark. Climb four flights today and its lantern goes out.',
+      killCondShort:    'Climb 4+ flights today',
+      killCondLong:     'Climb at least 4 flights of stairs today (Apple Health). It falls on its own: there is no hunt to start.',
+      failedCopy:       'The stairs stayed dark.',
+      streakTarget:     1,
+      flightThreshold:  4,
+      cadence:          'daily',
+      statDomain:       'WILL',
+    },
     the_carouser: {
       id:               'the_carouser',
       name:             'The Carouser',
@@ -2048,6 +2088,12 @@
         ? { ok: false, reason: 'Beaten this week. It stands again Sunday.', ctaText: 'BEATEN THIS WEEK', blurb: 'It stands again Sunday.' }
         : { ok: false, reason: 'No hunt to start. It falls when your week reaches ' + goal + '.', ctaText: 'NO HUNT NEEDED', blurb: 'It falls on its own when your week reaches ' + goal + '.' };
     }
+    if (_isHolidayBoss(cfg || BOSSES[bossId])) {   // the Holiday Gate: falls on its own to today's count
+      const hc = cfg || BOSSES[bossId], goal = typeof hc.flightThreshold === 'number' ? hc.flightThreshold + ' flights' : (hc.stepThreshold || 0).toLocaleString('en-US') + ' steps';
+      return _holBeatenToday(bossId)
+        ? { ok: false, reason: 'Beaten today. It stands again at midnight.', ctaText: 'BEATEN TODAY', blurb: 'It stands again at midnight.' }
+        : { ok: false, reason: 'No hunt to start. It falls when today reaches ' + goal + '.', ctaText: 'NO HUNT NEEDED', blurb: 'It falls on its own when today reaches ' + goal + '.' };
+    }
     if (cfg && cfg.cadence === 'daily') {
       const state = (typeof getBossState === 'function') ? getBossState(bossId) : null;
       if (wasDailyBossDefeatedToday(state, now) || _killRewardClaimed(bossId, _localDateKey(now || new Date()))) {   // W1363 — a day's reward is paid once: never offer, or charge for, a hunt that cannot pay
@@ -2068,6 +2114,165 @@
   // NO HUNT NEEDED, as the weekly bosses' does, and engageBoss refuses a manual engage. The automatic kill
   // (_rhAutoKill) engages through the ready path and keeps canEngageBossNow's answer; a hunt already running goes on.
   function _isAutoBoss(cfg) { return !!(cfg && cfg.autoKill); }
+
+  // ── The Holiday Gate (Christmas 2026) ─────────────────────────────────────────────────────────────────────────────
+  // Owner 2026-12-06: two bosses every hunter gets each day (The Sleigh Wraith, 5,000 steps; The Chimney Warden, 4 flights),
+  // open from the day the build ships through Jan 1 (Pacific). Each kill drops one of four exclusive items the hunter
+  // doesn't own yet (his skin, her skin, the Silent Night background, the Yuletide ink): the server rolls it
+  // (backend/src/handlers/holiday.ts) so a skin shows to other hunters. All four owned: the kill pays souls instead.
+  const HOLIDAY_FIRST_DAY = '2026-12-06', HOLIDAY_LAST_DAY = '2027-01-01';
+  const HOL_OWNED_KEY = 'hb_hol_owned_v1', HOL_CLAIMS_KEY = 'hb_hol_claims_v1', HOL_SEEN_KEY = 'hb_hol_seen_v1';
+  const HOL_ITEMS = [
+    { item: 'his',  n: 'The Yule Hunter',   kind: 'Skin',            art: 'assets/busts/avatar-skin-yule-his-bust.webp' },
+    { item: 'hers', n: 'The Yule Huntress', kind: 'Skin',            art: 'assets/busts/avatar-skin-yule-hers-bust.webp' },
+    { item: 'bg',   n: 'Silent Night',      kind: 'Background',      art: 'assets/backgrounds/lb-bg-yuletide.webp' },
+    { item: 'ink',  n: 'Yuletide',          kind: 'Name ink',        art: '' },
+  ];
+  function _isHolidayBoss(cfg) { return !!(cfg && cfg.holiday); }
+  function _holPacificDay(ms) {
+    try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(ms)); }
+    catch (_) { return _localDateKey(new Date(ms)); }
+  }
+  function _holidayLive(ms) {
+    if (window.__holidayOff === true) return false;   // QA: the suites written before the gate opened run without it
+    const d = _holPacificDay(ms == null ? Date.now() : ms); return d >= HOLIDAY_FIRST_DAY && d <= HOLIDAY_LAST_DAY;
+  }
+  function _holOwnedList() { try { const a = JSON.parse(localStorage.getItem(HOL_OWNED_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (_) { return []; } }
+  function _holOwned(item) { return _holOwnedList().indexOf(item) !== -1; }
+  function _holOwnedSet(list) {
+    const keep = (Array.isArray(list) ? list : []).filter(function (x) { return HOL_ITEMS.some(function (h) { return h.item === x; }); });
+    const merged = _holOwnedList().concat(keep).filter(function (x, i, a) { return a.indexOf(x) === i; });   // owned forever: never shrinks
+    try { localStorage.setItem(HOL_OWNED_KEY, JSON.stringify(merged)); } catch (_) {}
+    return merged;
+  }
+  function _holBeatenToday(id) {
+    try {
+      const st = getBossState(id) || {}, day = _localDateKey(new Date());
+      return wasDailyBossDefeatedToday(st, new Date()) || _killRewardClaimed(id, day);
+    } catch (_) { return false; }
+  }
+  // The card reads today's count only (a count stamped on another day is no count).
+  function _holCardState(id) {
+    const st = Object.assign({}, getBossState(id) || {});
+    if (st.hol_day !== _localDateKey(new Date())) { st.step_progress = 0; st.flight_progress = 0; }
+    if (_holBeatenToday(id)) { const c = BOSSES[id] || {}; if (typeof c.flightThreshold === 'number') st.flight_progress = c.flightThreshold; else st.step_progress = c.stepThreshold; }   // beaten: the goal, met
+    return st;
+  }
+  let _holBusy = false;
+  async function _holidayTick() {
+    if (_holBusy || !_holidayLive()) return 0;
+    if (typeof needsOnboarding !== 'undefined' && needsOnboarding === true) return 0;   // the onboarding's own Wolf first
+    try { if (typeof _stageVis === 'function' && _stageVis('cin-onboarding')) return 0; } catch (_) {}   // a replay on screen touches nothing
+    _holBusy = true;
+    let n = 0;
+    try {
+      const day = _localDateKey(new Date());
+      const ok = _rhHealthOk();
+      for (const id of Object.keys(BOSSES)) {
+        const cfg = BOSSES[id];
+        if (!_isHolidayBoss(cfg)) continue;
+        const st = getBossState(id) || {};
+        if (ok) {
+          const metric = typeof cfg.flightThreshold === 'number' ? 'flights' : 'steps';
+          const goal = metric === 'flights' ? cfg.flightThreshold : cfg.stepThreshold;
+          const v = await _rhRead(metric);
+          if (metric === 'flights') st.flight_progress = v; else st.step_progress = v;
+          st.hol_day = day;
+          setBossState(id, st);
+          if (v >= goal && !_holBeatenToday(id)) { _awardSingleShotKill(id, cfg, day, getBossState(id) || st); n++; }
+        }
+      }
+      if (!n) { try { if (currentTab === 'quests' && currentDungeonRank === 'H') renderBossesPanel('H'); } catch (_) {} }
+    } catch (_) {
+    } finally { _holBusy = false; }
+    try { _holClaimFlush(); } catch (_) {}
+    return n;
+  }
+  function _holClaimsRead() { try { const a = JSON.parse(localStorage.getItem(HOL_CLAIMS_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (_) { return []; } }
+  function _holClaimsWrite(a) { try { localStorage.setItem(HOL_CLAIMS_KEY, JSON.stringify(a)); } catch (_) {} }
+  // A kill's drop is owed until the server answers it (an offline kill claims on the next tick).
+  function _holQueueClaim(bossId, day) {
+    const a = _holClaimsRead();
+    if (!a.some(function (c) { return c.boss === bossId && c.day === day; })) a.push({ boss: bossId, day: day });
+    _holClaimsWrite(a);
+    setTimeout(function () { try { _holClaimFlush(); } catch (_) {} }, 1200);
+  }
+  let _holFlushing = false;
+  async function _holClaimFlush() {
+    if (_holFlushing) return;
+    const pending = _holClaimsRead();
+    if (!pending.length) return;
+    _holFlushing = true;
+    try {
+      for (const c of pending) {
+        let r = null;
+        try {
+          r = (typeof window.__holClaimMock === 'function') ? await window.__holClaimMock(c.boss, c.day)
+            : (window.Auth && typeof Auth.holidayClaim === 'function') ? await Auth.holidayClaim(c.boss, c.day) : null;
+        } catch (_) { r = null; }
+        if (!r) continue;
+        const done = r.ok || r.code === 'GATE_CLOSED' || r.code === 'NOT_MET' || r.code === 'UNKNOWN_BOSS';
+        if (!done) continue;   // offline, signed out, slowed down: it waits
+        _holClaimsWrite(_holClaimsRead().filter(function (x) { return !(x.boss === c.boss && x.day === c.day); }));
+        if (!r.ok) continue;
+        _holOwnedSet(r.owned);
+        if (r.item) _holReveal(r.item);
+        else if (r.souls > 0) {
+          const key = 'holiday_set_' + c.boss + '_' + c.day;
+          let paid = false; try { paid = localStorage.getItem('hb_hol_paid_' + c.boss + '_' + c.day) === '1'; } catch (_) {}
+          if (!paid) { try { localStorage.setItem('hb_hol_paid_' + c.boss + '_' + c.day, '1'); } catch (_) {} earnSouls(r.souls, key); }
+        }
+      }
+    } finally { _holFlushing = false; }
+    try { if (currentTab === 'quests' && currentDungeonRank === 'H') renderBossesPanel('H'); } catch (_) {}
+  }
+  // The item's moment, after the kill's own result screen. Skins and the background play the Wardrobe's EARNED
+  // celebration (the skin from its server entitlement, the background from the owned list); the ink has its own card.
+  function _holReveal(item) {
+    let seen = []; try { seen = JSON.parse(localStorage.getItem(HOL_SEEN_KEY) || '[]'); } catch (_) {}
+    if (!Array.isArray(seen)) seen = [];
+    if (seen.indexOf(item) !== -1) return;
+    try { localStorage.setItem(HOL_SEEN_KEY, JSON.stringify(seen.concat([item]))); } catch (_) {}
+    setTimeout(function () {
+      if (item === 'ink') {
+        let name = 'you'; try { name = _wxMe().name; } catch (_) {}
+        try {
+          showNoticeCard({ title: 'Holiday Drop', tone: 'holiday',
+            bodyHtml: '<div class="hol-ink-drop"><span class="hol-ink-name wx-ink-x">' + esc(name) + '</span></div>' +
+              '<div class="hol-ink-copy"><b>Yuletide</b> · Name ink<br>Yours to wear in the Wardrobe.</div>', cta: 'Tap to continue' });
+        } catch (_) {}
+      } else {
+        try { _earnTick(true); } catch (_) {}
+      }
+    }, 2500);
+  }
+  async function _holRefresh() {
+    try {
+      const r = (typeof window.__holMeMock === 'function') ? await window.__holMeMock()
+        : (window.Auth && typeof Auth.holidayMe === 'function') ? await Auth.holidayMe() : null;
+      if (r && r.ok && Array.isArray(r.owned)) _holOwnedSet(r.owned);
+    } catch (_) {}
+  }
+  // The drops under the two bosses, in the Holiday Gate.
+  function _holDropsHtml() {
+    const tiles = HOL_ITEMS.map(function (h) {
+      const own = _holOwned(h.item);
+      let pic;
+      if (h.item === 'ink') {
+        let name = 'Yuletide'; try { name = _wxMe().name || name; } catch (_) {}
+        pic = '<span class="hol-drop-ink wx-ink-x">' + esc(String(name).slice(0, 10)) + '</span>';
+      } else {
+        pic = '<img alt="" draggable="false" src="' + h.art + '"' + (h.item === 'bg' ? ' class="hol-drop-wide"' : '') + '>';
+      }
+      return '<div class="hol-drop' + (own ? ' is-owned' : '') + '" data-hol-item="' + h.item + '"><div class="hol-drop-pic">' + pic + '</div>' +
+        '<div class="hol-drop-nm">' + esc(h.n) + '</div><div class="hol-drop-kd">' + (own ? 'OWNED' : esc(h.kind)) + '</div></div>';
+    }).join('');
+    return '<div class="hol-drops" id="hol-drops"><div class="hol-drops-h"><span>Holiday drops</span><b>Ends Jan 1</b></div>' +
+      '<div class="hol-drops-row">' + tiles + '</div><div class="hol-drops-foot">Each kill drops one you don\u2019t have yet.</div></div>';
+  }
+  try {
+    window.__holiday = { tick: _holidayTick, live: _holidayLive, owned: _holOwnedList, claims: _holClaimsRead, flush: _holClaimFlush, refresh: _holRefresh, items: HOL_ITEMS };
+  } catch (_) {}
   const AUTO_BOSS_GATE = { ok: false, reason: 'No hunt to start. It falls on its own when Apple Health shows the run.', ctaText: 'NO HUNT NEEDED',
     blurb: 'It falls on its own when Apple Health shows the run. Its fee comes out of the win.' };
   function _manualEngageGate(bossId, cfg) {
@@ -2085,7 +2290,7 @@
   const READY_HUNT_FIELDS = { steps: 'stepThreshold', flights: 'flightThreshold', sleep: 'sleepHours' };
   // { metric, bar } when this boss is a one-day, one-metric solo hunt; null otherwise.
   function _readyHuntBar(cfg) {
-    if (!cfg || cfg.coopOnly || cfg.cadence !== 'daily' || cfg.streakTarget !== 1) return null;
+    if (!cfg || cfg.coopOnly || cfg.holiday || cfg.cadence !== 'daily' || cfg.streakTarget !== 1) return null;   // the Holiday Gate's two fall by themselves, never offered
     const set = Object.keys(READY_HUNT_FIELDS).filter(function (m) { return Number(cfg[READY_HUNT_FIELDS[m]]) > 0; });
     if (set.length !== 1) return null;
     return { metric: set[0], bar: Number(cfg[READY_HUNT_FIELDS[set[0]]]) };
@@ -2246,6 +2451,7 @@
     finally {
       _rhScanning = null;
       try { _rhAutoKill(); } catch (_) {}   // W1167 — automated bosses fall without the tap
+      try { _holidayTick(); } catch (_) {}   // the Holiday Gate's two bosses
       try { _renderHuntRow(); } catch (_) {}
       if (!HABITS_ON) { try { _renderHuntBoard(); } catch (_) {} }   // 4.0 — a boss became ready
       try { _rhMaybePop(); } catch (_) {}
@@ -3831,6 +4037,7 @@
     // (an app left open across midnight would otherwise wait for a tab tap).
     try { _wolfTrailTick(); } catch (_) {}
     try { _weekBossTick(); } catch (_) {}   // W1070 — a rank-up or a fresh step count, while the app is open
+    try { _holidayTick(); } catch (_) {}   // the Holiday Gate, on the same beat
     let engaged = false;
     try {
       const m = loadBosses();
@@ -9497,7 +9704,7 @@
   function _shPctText(p) { return String(Math.round(p * 100) / 100); }
   function _shSoloCount() {
     let n = 0;
-    try { for (const id in BOSSES) { if (BOSSES[id] && !BOSSES[id].coopOnly) n++; } } catch (_) {}
+    try { for (const id in BOSSES) { if (BOSSES[id] && !BOSSES[id].coopOnly && !BOSSES[id].holiday) n++; } } catch (_) {}   // the holiday two leave no shadow
     return n || 19;
   }
   function _shSlotsFor(rankId) { return (rankId === 'S' || rankId === 'S+') ? _shSoloCount() : (SHADOW_SLOTS[rankId] || 1); }
@@ -9977,7 +10184,7 @@
     window.__shadowLuck = function (fn) { window.__shadowDice = (typeof fn === 'function') ? fn : null; };   // null = the real dice
     window.__shadowKill = function (bossId) { _shadowOnBossKill(bossId); return _shLoad(); };
     window.__shadowRoll = _shadowRolls;
-    window.__shadowSoloIds = function () { return Object.keys(BOSSES).filter(function (id) { return !BOSSES[id].coopOnly; }); };   // W1117 QA
+    window.__shadowSoloIds = function () { return Object.keys(BOSSES).filter(function (id) { return !BOSSES[id].coopOnly && !BOSSES[id].holiday; }); };   // W1117 QA
     window.__shadowGateIds = function () { return Object.keys(SHADOW_GATE); };   // W1435 QA
     // W1048 QA — slots for a rank (or the hunter's own), and how many march right now.
     window.__shadowSlots = function (rankId) { return rankId ? _shSlotsFor(rankId) : _shSlots(); };
@@ -12120,7 +12327,7 @@
       if (!buckets[k]) buckets[k] = [];
       buckets[k].push(r);
     }
-    const order = ['RAID', 'S', 'A', 'B', 'C', 'D', 'E', '?'];
+    const order = ['RAID', 'S', 'A', 'B', 'C', 'D', 'E', 'H', '?'];
     const groups = [];
     for (const k of order) {
       const arr = buckets[k];
@@ -12140,7 +12347,7 @@
     const isRaid = rank === 'RAID';
     const rankClass = isRaid ? ' guild-bosses-group--raid' : (rank ? (' guild-bosses-group--rank-' + esc(rank.toLowerCase())) : '');
     const totalTxt = group.total.toLocaleString('en-US') + ' SLAIN';
-    const labelTxt = isRaid ? 'Raid' : rank + ' Rank';
+    const labelTxt = isRaid ? 'Raid' : (rank === 'H' ? 'Holiday' : rank + ' Rank');
     const rowsHtml = group.bosses.map(b => (b.kill_count || 0) <= 0
       // W1202 — a boss not beaten yet: on the list, dimmed, nothing to share
       ? ('<div class="guild-bosses-row guild-bosses-row--archive guild-bosses-row--unslain' + (b.coop ? ' guild-bosses-row--coop' : '') + '" data-boss-id="' + esc(b.id) + '">' +
@@ -12219,7 +12426,11 @@
     order.forEach(function (id) {
       if (coopCfg[id]) { byId[id].coop = true; byId[id].name = coopCfg[id].name || byId[id].name; if (coopCfg[id].special) byId[id].raid = true; }
     });
-    return order.map(function (id) { return byId[id]; });
+    // the Holiday Gate's two sit in their own group; once the gate shuts, only a beaten one stays on the log
+    return order.map(function (id) { return byId[id]; }).filter(function (r) {
+      const c = BOSSES[r.id];
+      return !(c && c.holiday && !(r.kill_count > 0) && !_holidayLive());
+    });
   }
 
   function renderBossesSlainSheet() {
@@ -15415,7 +15626,7 @@
     const slots = ASC_TEST_SLOTS.map((id) => (CARDS[id] ? id : null));
     const gear = _ascBuildGear(slots.filter(Boolean), 'max');
     const sline = { STR: 20 + _statRelic(20, gear.str), VIT: 20 + _statRelic(20, gear.vit), INT: 20 + _statRelic(20, gear.int), FOCUS: 20 + _statRelic(20, gear.focus), WILL: 20 + _statRelic(20, gear.will), WLT: 20 + gear.wlt };   // a level-20 hunter's relics, powered up
-    const army = Object.keys(BOSSES).filter((id) => BOSSES[id] && !BOSSES[id].coopOnly).sort((a, b) => _shPct(b) - _shPct(a));
+    const army = Object.keys(BOSSES).filter((id) => BOSSES[id] && !BOSSES[id].coopOnly && !BOSSES[id].holiday).sort((a, b) => _shPct(b) - _shPct(a));
     let pct = 0; army.forEach((id) => { pct += _shPct(id); });
     return { slots: slots, gear: gear, sline: sline, weapon: slots[3], army: army, armyPct: Math.round(pct * 100) / 100 };
   }
@@ -16615,7 +16826,7 @@
     try {
       const solo = loadBosses() || {}, coop = _loadCoopKills() || {};
       Object.keys(BOSSES).forEach((id) => {
-        const b = BOSSES[id]; if (!b || !b.rank || ranks[b.rank]) return;
+        const b = BOSSES[id]; if (!b || !b.rank || b.holiday || ranks[b.rank]) return;
         const n = ((solo[id] && solo[id].kill_count) || 0) + ((coop[id] && coop[id].count) || 0);
         if (n > 0) ranks[b.rank] = true;
       });
@@ -18267,7 +18478,7 @@
     // to attack, defense and edge exactly as arenaMatchup applies a marching army.
     let armyPct = 0;
     if (opts.shadows) {
-      Object.keys(BOSSES).filter((id) => BOSSES[id] && !BOSSES[id].coopOnly).sort((a, b) => _shPct(b) - _shPct(a))
+      Object.keys(BOSSES).filter((id) => BOSSES[id] && !BOSSES[id].coopOnly && !BOSSES[id].holiday).sort((a, b) => _shPct(b) - _shPct(a))
         .slice(0, opts.shadows | 0).forEach((id) => { armyPct += _shPct(id); });
     }
     const armyM = 1 + armyPct / 100;
@@ -23814,7 +24025,7 @@
       const sw = (id, cls, c, label) => '<button type="button" class="tm-ink' + cls + (tiId === id ? ' on' : '') + '" data-ar="tink" data-ink="' + id + '" style="--c:' + c + '" role="radio" aria-checked="' + (tiId === id) + '"' + (/ lock/.test(cls) ? ' aria-disabled="true"' : '') + ' aria-label="' + label + '"></button>';
       inkRow = '<div class="tm-inks"><span class="lbl">TITLE COLOR</span><div class="sw" role="radiogroup" aria-label="Title color">' +
         sw('', ' tm-ink--tier', _PC_TIER_COLORS[equipped.tier] || '#f5b842', 'The title&#39;s own color') +
-        WX_INKS.map((k) => { const open = _titleInkOpen(k); return sw(k.id, open ? '' : ' lock', k.grad ? 'linear-gradient(135deg,' + k.grad + ')' : k.css, k.n + (open ? '' : ', unlocks at floor ' + TITLE_INK_LIVING_FLOOR)); }).join('') +
+        WX_INKS.filter((k) => !k.hol || _holOwned(k.item)).map((k) => { const open = _titleInkOpen(k); return sw(k.id, open ? '' : ' lock', k.grad ? 'linear-gradient(135deg,' + k.grad + ')' : k.css, k.n + (open ? '' : ', unlocks at floor ' + TITLE_INK_LIVING_FLOOR)); }).join('') +
         (() => { const open = _titleFlamesOpen(); return sw('flames', ' tm-ink--fire' + (open ? '' : ' lock'), '#ff6a1f', 'Flames' + (open ? '' : ', unlocks at floor ' + ASCENT_DRAGON_FLOOR)); })() +   // W1348 — Dragon Slayer's reward, last
         '</div></div>';   // W1317 — the living three lock below floor 80
     }
@@ -25300,6 +25511,63 @@
     const num = plate.querySelector('.num'); if (num) num.textContent = h.toLocaleString('en-US') + ' / ' + m.toLocaleString('en-US');
     plate.classList.toggle('ko', h <= 0);
   }
+  // Owner 2026-12-06 (after a Gate run with Galilea): "we didn't know who was attacking so there needs to be both of our
+  // avatars on the screen moving to show the attacks". Both hunters stand in front of the boss in their own looks, you on
+  // the left; the one who acts steps in and the strike runs from their side, the one who is hit flinches, a downed hunter
+  // kneels. The look is the seat's avatar (coop-core passes each hunter's own; a peer value is checked like PvP's).
+  function _ctStandSrc(h, me) {
+    let a = '';
+    try { a = _pvpSafeAvatar(h && h.avatar); } catch (_) {}
+    if (!a && me) { try { a = _pvpSafeAvatar(getAvatarSrc()); } catch (_) {} }
+    return a;
+  }
+  function _ctStandHtml(h, seat, me) {
+    const src = _ctStandSrc(h, me);
+    const nm = me ? _ctMyName() : _ctAlias((h && (h.name || h.alias)) || (_ct.friend && _ct.friend.alias) || 'Ally');
+    return '<div class="ct-stand ' + (me ? 'me l' : 'ally r') + '" id="ct-stand-h' + seat + '" data-seat="' + seat + '">' +
+      '<div class="ct-htags"></div>' +
+      '<div class="ct-fig">' + (src ? '<img src="' + esc(src) + '" alt="" decoding="async">' : '<span class="ct-mono">' + esc(String(nm || '?').charAt(0).toUpperCase()) + '</span>') + '</div>' +
+      '<div class="ct-hnm">' + esc(nm) + '</div></div>';
+  }
+  function _ctStandEl(ref) { return ref && ref.charAt(0) === 'h' ? document.getElementById('ct-stand-' + ref) : null; }
+  function _ctStandFx(ref, cls) {
+    if (ref === 'both') { _ctStandFx('h0', cls); _ctStandFx('h1', cls); return; }
+    const el = _ctStandEl(ref); if (!el) return;
+    el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls);
+    _ctAfter(650, () => el.classList.remove(cls));
+  }
+  // the strike: a cut that runs from the hunter who swung to the monster it lands on
+  function _ctSlash(who, tg) {
+    const fx = document.getElementById('ct-sfx'), h = _ctStandEl(who), f = _ctRefEl(tg);
+    if (!fx || !h || !f) return;
+    const root = fx.getBoundingClientRect(), hr = h.getBoundingClientRect(), fr = f.getBoundingClientRect();
+    const x0 = hr.left - root.left + hr.width / 2, y0 = hr.top - root.top + hr.height * 0.38;
+    const fc = fr.left - root.left + fr.width / 2, x1 = fc + (x0 < fc ? -14 : 14), y1 = fr.top - root.top + fr.height * 0.42;
+    const len = Math.hypot(x1 - x0, y1 - y0); if (!(len > 8)) return;
+    const d = document.createElement('div');
+    d.className = 'ct-slash ' + (who === 'h' + _ctYou() ? 'me' : 'ally');
+    d.style.left = Math.round(x0) + 'px'; d.style.top = Math.round(y0) + 'px'; d.style.width = Math.round(len) + 'px';
+    d.style.transform = 'rotate(' + (Math.atan2(y1 - y0, x1 - x0) * 180 / Math.PI).toFixed(1) + 'deg)';
+    fx.appendChild(d);
+    _ctAfter(520, () => { try { d.remove(); } catch (_) {} });
+  }
+  function _ctStandPaint(h, s) {
+    const el = document.getElementById('ct-stand-h' + s); if (!el) return;
+    const me = s === _ctYou(), src = _ctStandSrc(h, me), img = el.querySelector('.ct-fig img');
+    if (src && (!img || img.getAttribute('src') !== src)) { const fig = el.querySelector('.ct-fig'); if (fig) fig.innerHTML = '<img src="' + esc(src) + '" alt="" decoding="async">'; }
+    const down = h.down > 0 && !h.out, out = !!h.out || (_ctDown(h) && !(h.down > 0));
+    el.classList.toggle('down', down);
+    el.classList.toggle('out', out);
+    el.classList.toggle('away', h.connected === false);
+    const st = h.status || {}, tags = [];
+    if (out) tags.push(['OUT', 'out']);
+    else if (down) tags.push(['DOWN ' + (h.down | 0), 'down']);
+    else {
+      if (h.hold > 0) tags.push(['HOLD', 'hold']);
+      if ((st.guard | 0) > 0) tags.push(['GUARD', 'guard']);
+    }
+    const t = el.querySelector('.ct-htags'); if (t) t.innerHTML = tags.map((x) => '<span class="ct-htag ' + x[1] + '">' + esc(x[0]) + '</span>').join('');
+  }
   function _ctHPlateHtml(h, seat, me) {
     const nm = me ? _ctMyName() : _ctAlias((h && (h.name || h.alias)) || (_ct.friend && _ct.friend.alias) || 'Ally');
     return '<div class="ct-hpl ' + (me ? 'me' : 'ally') + '" id="ct-hp-h' + seat + '">' +
@@ -25316,6 +25584,7 @@
         '<div class="pkb-bgwrap" aria-hidden="true"></div>' +
         '<div class="pkb-motes' + (fl.boss ? ' embers' : '') + '" aria-hidden="true">' + motes + '</div>' +
         '<div class="ct-foes" id="ct-foes"></div>' +
+        '<div class="ct-stands" id="ct-stands" aria-hidden="true">' + _ctStandHtml(hs[you], you, true) + _ctStandHtml(hs[1 - you], 1 - you, false) + '</div>' +
         '<div class="pkb2-scrim" aria-hidden="true"></div>' +
         '<div class="ct-fplates" id="ct-fplates"></div>' +
         '<div class="ct-intents" id="ct-intents"></div>' +
@@ -25391,6 +25660,7 @@
       pl.classList.toggle('out', !!h.out);
       pl.classList.toggle('away', h.connected === false);
       pl.classList.toggle('ko', _ctDown(h));
+      _ctStandPaint(h, s);
     });
   }
   function _ctLinkPaint(n, pop) {
@@ -25473,7 +25743,9 @@
     _ctPose(list);
     [0, 1].forEach((s) => {
       const p = document.getElementById('ct-hp-h' + s);
-      if (p) p.classList.toggle('tgt', list.some((it) => it && !it.stunned && (_ctTgtSeat(it.target) === s || _ctTgtSeat(it.target) === 'both')));
+      const on = list.some((it) => it && !it.stunned && (_ctTgtSeat(it.target) === s || _ctTgtSeat(it.target) === 'both'));
+      if (p) p.classList.toggle('tgt', on);
+      const hr = document.getElementById('ct-stand-h' + s); if (hr) hr.classList.toggle('tgt', on);
     });
   }
   // A boss with stances (CT_FLOORS poses: move id -> picture) shows the one for the move it is about to make, so its
@@ -25858,14 +26130,14 @@
     _ctAfter(_ctMs(hold || 800), () => { t.style.transition = 'opacity .25s ease'; t.style.opacity = '0'; _ctAfter(260, () => { try { t.remove(); } catch (_) {} }); });
   }
   function _ctFloat(ref, txt, side, cls) {
-    const fx = document.getElementById('ct-fx'), el = _ctRefEl(ref);
+    const fx = document.getElementById('ct-fx'), hero = _ctStandEl(ref), el = (hero && hero.offsetWidth) ? hero : _ctRefEl(ref);
     if (!fx || !el) return;
     const root = fx.parentElement, r = el.getBoundingClientRect(), rr = root.getBoundingClientRect();
     const d = document.createElement('div');
     d.className = 'pkb-float ' + side + (cls ? ' ' + cls : '');
     d.textContent = txt;
     d.style.left = Math.round(r.left - rr.left + r.width / 2) + 'px';
-    d.style.top = Math.round(r.top - rr.top + (ref.charAt(0) === 'h' ? -8 : r.height * 0.32)) + 'px';
+    d.style.top = Math.round(r.top - rr.top + (el === hero ? r.height * 0.18 : ref.charAt(0) === 'h' ? -8 : r.height * 0.32)) + 'px';
     fx.appendChild(d);
     _ctAfter(1100, () => { try { d.remove(); } catch (_) {} });
   }
@@ -25877,11 +26149,13 @@
     _ctSetHP(ref, hp, null, false);
     if (amt > 0) _ctFloat(ref, amt.toLocaleString('en-US'), ref.charAt(0) === 'h' ? 'foe' : 'you', cls);
     _ctFlash(_ctRefEl(ref), 'ct-hit');
+    if (ref.charAt(0) === 'h') _ctStandFx(ref, 'ct-flinch');
     try { _hapticTick(ref === 'h' + _ctYou() ? 'MEDIUM' : 'LIGHT'); } catch (_) {}
   }
   function _ctActor(ref) {
-    if (ref === 'both') { _ctFlash(document.getElementById('ct-hp-h0'), 'ct-act'); _ctFlash(document.getElementById('ct-hp-h1'), 'ct-act'); return; }
+    if (ref === 'both') { _ctFlash(document.getElementById('ct-hp-h0'), 'ct-act'); _ctFlash(document.getElementById('ct-hp-h1'), 'ct-act'); _ctStandFx('both', 'ct-lunge'); return; }
     _ctFlash(_ctRefEl(ref), ref.charAt(0) === 'h' ? 'ct-act' : 'ct-atk');
+    if (ref.charAt(0) === 'h') _ctStandFx(ref, 'ct-lunge');
   }
   // One beat per event (backend/src/coop/coop-core.js CoopEvent): it shows itself and returns how long it holds.
   function _ctIntentFoe(it) { return it ? String(it.foeId != null ? it.foeId : (it.t === 'intent' ? it.who : it.foe)) : ''; }
@@ -25900,6 +26174,7 @@
       }
       case 'hit':
         _ctActor(who);
+        if (who.charAt(0) === 'h' && tg.charAt(0) === 'f') _ctAfter(_ctMs(110), () => _ctSlash(who, tg));
         _ctAfter(_ctMs(200), () => _ctHurt(tg, amt, e.hp, e.crit ? 'crit' : ''));
         if (who.charAt(0) !== 'h' && (tg.charAt(0) === 'h' || tg === 'both')) _ctSay((mv || wn(who)) + ' hits ' + lc(tg) + (amt ? ' for ' + n(amt) : '') + (e.covered ? ', covered' : e.guarded || e.read ? ', braced' : ''));
         else _ctSay(wn(who) + (mv ? ' — ' + mv : '') + (amt ? ' for ' + n(amt) : '') + (e.armored ? ', armored' : ''));
@@ -25916,7 +26191,7 @@
         _ctSay(wn(who) + (me(who) ? ' are ' : ' is ') + (e.why === 'staggered' ? 'staggered.' : 'stunned.'));
         return 700;
       case 'cover':
-        _ctFlash(_ctRefEl(who), 'ct-cov'); _ctFlash(_ctRefEl(tg), 'ct-cov');
+        _ctFlash(_ctRefEl(who), 'ct-cov'); _ctFlash(_ctRefEl(tg), 'ct-cov'); _ctStandFx(who, 'ct-use');
         if (e.phase === 'raise') { _ctSay(wn(who) + (me(who) ? ' cover ' : ' covers ') + lc(tg) + '.'); return 600; }
         _ctToast('COVER', 'cau');
         _ctSay(wn(who) + (me(who) ? ' take' : ' takes') + ' the blow for ' + lc(tg) + '.');
@@ -25938,6 +26213,7 @@
       case 'linkStrike': {
         const st = document.getElementById('ct-stage');
         _ctActor('both');
+        if (tg.charAt(0) === 'f') _ctAfter(_ctMs(150), () => { _ctSlash('h0', tg); _ctSlash('h1', tg); });
         _ctToast('LINK STRIKE', 'crit', 1100);
         _ctAfter(_ctMs(350), () => { _ctHurt(tg, amt, e.hp, 'crit'); if (st) _ctFlash(st, 'ct-shake'); });
         if (e.link != null) _ctLinkPaint(e.link);
@@ -25953,13 +26229,14 @@
         _ctSay(wn(e.by) + (me(e.by) ? ' already guard ' : ' already guards ') + lc(who) + '. ' + wn(who) + (me(who) ? ' attack' : ' attacks') + ' instead.');
         return 900;
       case 'taunt':   // Hold: the boss turns on this hunter
-        _ctFlash(_ctRefEl(who), 'ct-cov');
+        _ctFlash(_ctRefEl(who), 'ct-cov'); _ctStandFx(who, 'ct-use');
         _ctToast('HOLD', 'cau');
         _ctSay((me(who) ? 'You draw' : wn(who) + ' draws') + ' the boss.');
         try { _audCue('status_buff'); } catch (_) {}
         return 800;
       case 'item': {
         const nm = e.name || (CT_ITEMS[e.item] || [])[0] || 'an item', on = tg && tg !== who ? tg : who;   // a heal may land on the ally
+        _ctStandFx(who, 'ct-use');
         if (amt > 0) {
           const cur = _ct.hp[on] || { hp: 0, max: 0 };
           _ctSetHP(on, cur.hp + amt, null, false);
@@ -25972,6 +26249,8 @@
       case 'revive': {   // the partner lifts a downed hunter
         _ctSetHP(tg, e.hp != null ? e.hp : amt, null, false);
         const el = _ctRefEl(tg); if (el) el.classList.remove('ko', 'down');
+        const he = _ctStandEl(tg); if (he) he.classList.remove('down', 'out');
+        _ctStandFx(who, 'ct-use');
         _ctToast('LIFTED', 'super');
         _ctSay((me(who) ? 'You lift ' : wn(who) + ' lifts ') + lc(tg) + '.');
         try { _audCue('heal'); _hapticTick('MEDIUM'); } catch (_) {}
@@ -26059,7 +26338,8 @@
       case 'ko': {
         const el = _ctRefEl(tg); if (el) el.classList.add('ko');
         if (tg.charAt(0) === 'f') { const fo = _ctFoes(_ct.view).find((f) => 'f:' + f.id === tg); if (fo) { fo.alive = false; fo.hp = 0; } _ctIntentPaint(_ct.intent); }
-        else if (e.downed) { _ctToast('DOWN', 'crit'); if (el) el.classList.add('down'); }
+        else if (e.downed) { _ctToast('DOWN', 'crit'); if (el) el.classList.add('down'); const he = _ctStandEl(tg); if (he) he.classList.add('down'); }
+        else { const he = _ctStandEl(tg); if (he) he.classList.add('out'); }
         _ctSay(wn(tg) + (me(tg) ? ' are down.' : ' is down.') + (e.downed && !me(tg) ? ' Lift them.' : ''));
         try { _audCue('ko'); _hapticTick('HEAVY'); } catch (_) {}
         return e.why === 'unbound' ? 500 : 1000;
@@ -26169,11 +26449,11 @@
   // room never pays.
   function _ctGrant(end, floor) {
     const rw = (end && end.rewards) || {};
-    const shown = { souls: Math.max(0, rw.souls | 0), xp: Math.max(0, rw.xp | 0), loot: _ctLootList(rw.loot), kills: Math.max(0, rw.kills | 0), title: null };
+    const shown = { souls: Math.max(0, rw.souls | 0), xp: 0, loot: _ctLootList(rw.loot), kills: Math.max(0, rw.kills | 0), title: null };
     const code = String(_ct.code || '');
     if (_ct.mock || !code || /^MOCK/.test(code) || !end.won) return shown;
     let map = {}; try { map = JSON.parse(localStorage.getItem(CT_GRANT_KEY) || '{}') || {}; } catch (_) {}
-    if (map[code]) return Object.assign(shown, { souls: map[code].souls | 0, xp: map[code].xp | 0, title: map[code].title ? ARENA_TITLES.find((x) => x.id === map[code].title) || null : null });
+    if (map[code]) return Object.assign(shown, { souls: map[code].souls | 0, xp: 0, title: map[code].title ? ARENA_TITLES.find((x) => x.id === map[code].title) || null : null });
     map[code] = { souls: shown.souls, xp: 0, at: Date.now() };   // the guard is written first: a second end for this room pays nothing
     const save = () => { try { const ks = Object.keys(map).sort((a, b) => (map[a].at || 0) - (map[b].at || 0)); ks.slice(0, Math.max(0, ks.length - 60)).forEach((k) => delete map[k]); localStorage.setItem(CT_GRANT_KEY, JSON.stringify(map)); } catch (_) {} };
     save();
@@ -26181,13 +26461,9 @@
     try { _ctGrantLoot(shown.loot); } catch (e) { _logSwallow('coopTower:loot', e); }
     try { shown.title = _ctKillsSeen(shown.kills); } catch (e) { _logSwallow('coopTower:kills', e); }
     map[code].title = shown.title ? shown.title.id : null;
-    let xp = 0;
-    if (shown.xp > 0 || rw.first) {
-      const rank = /^[AS]$/.test(String(rw.tier || '')) ? rw.tier : CT_TIER[floor - 1];
-      try { xp = payWin('multi', 'coop_tower_f' + floor, rank, getDeviceLocalDate(), null) || 0; } catch (e) { _logSwallow('coopTower:xp', e); }
-    }
-    map[code].xp = xp; save();
-    return Object.assign(shown, { xp: xp });
+    // Owner 2026-12-06: "Not a fan of co-op gates giving xp. Remove xp" — a gate pays souls, drops and bond, never XP.
+    map[code].xp = 0; save();
+    return Object.assign(shown, { xp: 0 });
   }
   // A drop on the result screen and in the drop table: its picture, name and kind.
   function _ctLootDesc(x) {
@@ -26257,7 +26533,6 @@
           cell('ROUNDS', rounds ? String(rounds) : '—') +
           cell('BOND', bond ? String(bond.level) : '—', '', bond && bond.gained > 0 ? '+' + bond.gained : '') +
           cell('SOULS', g.souls > 0 ? '+' + g.souls.toLocaleString('en-US') : '—', g.souls > 0 ? 'gold' : '') +
-          cell('XP', g.xp > 0 ? '+' + g.xp.toLocaleString('en-US') : '—', g.xp > 0 ? 'gold' : '') +
         '</div>' +
         (won ? _ctLootHtml(g) : '') +   // W1435
         (bagEnd && bagEnd.left.length ? '<p class="ct-bagline' + (bagEnd.won ? '' : ' lost') + '">' + (bagEnd.won ? 'Home with you: ' : 'Lost in the gate: ') + _ctBagWords(bagEnd.left) + '</p>' : '') +
@@ -26276,6 +26551,7 @@
     _ct.speed = opts.fast ? 0.15 : 1;
     const meName = (function () { try { return String(playerName || 'Hunter'); } catch (_) { return 'Hunter'; } })();
     const ally = String(opts.ally || 'Julius'), F = _ctFloor(1), BOSS = 'f0', MAXB = 1200, MAXH = [240, 260];
+    const myLook = (function () { try { return _pvpSafeAvatar(getAvatarSrc()); } catch (_) { return ''; } })(), allyLook = _pvpSafeAvatar(opts.allyAvatar || 'avatar-skin-huntmaster.png');
     const st = { link: 0, b: MAXB, h: Array.isArray(opts.hp) ? opts.hp.slice(0, 2) : MAXH.slice(), cd: {}, bag: ['potion', 'potion', 'food', 'revive', 'atk_tonic'] };
     const HEAL = { food: 0.15, potion: 0.35, full_restore: 1 };   // coop-core's COOP_ITEMS
     const kit = ['slash', 'lunge', 'guard', 'focus'];
@@ -26305,8 +26581,8 @@
       if (st.link >= 100) moves.push({ id: 'link', name: 'Link Strike', kind: 'link', cd: 0, targets: [BOSS] });
       return { code: 'MOCK', floor: 1, toll: 100, souls: 1500, boss: true, name: F.name, twist: 'Target calls', phase: 'active', round: rr, roundCap: 40, deadlineMs: last ? 0 : Date.now() + 40000, you: 0,
         link: st.link, linkMax: 100, linkReady: st.link >= 100, done: !!last, won: !!last, bond: 0,
-        hunters: [{ id: 'h0', name: meName, hp: st.h[0], max: MAXH[0], alive: true, cd: Object.assign({}, st.cd), status: blank(), doom: null, connected: true, bag: st.bag.slice(), down: 0, hold: 0 },
-          { id: 'h1', name: ally, hp: st.h[1], max: MAXH[1], alive: true, cd: {}, status: blank(), doom: null, connected: true, bag: ['potion', 'food', 'revive'], down: 0, hold: 0 }],
+        hunters: [{ id: 'h0', name: meName, avatar: myLook, hp: st.h[0], max: MAXH[0], alive: true, cd: Object.assign({}, st.cd), status: blank(), doom: null, connected: true, bag: st.bag.slice(), down: 0, hold: 0 },
+          { id: 'h1', name: ally, avatar: allyLook, hp: st.h[1], max: MAXH[1], alive: true, cd: {}, status: blank(), doom: null, connected: true, bag: ['potion', 'food', 'revive'], down: 0, hold: 0 }],
         foes: [{ id: BOSS, kind: 'main', name: F.name, art: 'assets/arena/' + F.art[0] + '.webp', hp: st.b, max: MAXB, alive: st.b > 0, status: blank(), form: st.b > MAXB / 2 ? 1 : 2, forms: 2 }],
         intent: last ? [] : [Object.assign({ foe: 0, foeId: BOSS }, s.intent)], moves: moves, partner: { round: rr, picked: false, locked: false, connected: true } };
     };
@@ -31315,7 +31591,9 @@
   function _hrXpCell(xp) { return '<div class="hr-rc hr-xp hr-rv"><span class="hr-lab">XP</span><b class="hr-big">+<span class="hr-cnt" data-to="' + (xp | 0) + '">0</span></b></div>'; }
   function _hrRewardHtml(d) {
     const souls = (d.souls != null && d.souls > 0) ? '<div class="hr-rc hr-souls hr-rv"><span class="hr-lab">Souls</span><b class="hr-big">+<span class="hr-cnt" data-to="' + (d.souls | 0) + '">0</span></b></div>' : '';
-    const relic = d.relic === false ? ''   // W981 — not known on this device: say nothing rather than guess
+    const _hd = (d.rank === 'H' && !d.relic) ? (function () { try { return _holOwnedList().length >= HOL_ITEMS.length; } catch (_) { return false; } })() : null;   // the Holiday Gate: its drop comes from the server, after this
+    const relic = _hd !== null ? '<div class="hr-rc hr-relic hr-rv"><span class="hr-lab">Holiday drop</span><span class="hr-rn">' + (_hd ? 'Set complete' : 'One you don’t have') + '</span><span class="hr-rr">' + (_hd ? '+250 souls' : 'Revealed next') + '</span></div>'
+      : d.relic === false ? ''   // W981 — not known on this device: say nothing rather than guess
       : d.relic ? '<div class="hr-rc hr-relic hr-rv"><span class="hr-lab">Relic</span><span class="hr-rn">' + esc(d.relic.n) + '</span><span class="hr-rr">' + esc(d.relic.r) + '</span>' + _hrSellBtnHtml(_hrSellable([d.relic]), false) + '</div>'   // W1427
       : '<div class="hr-rc hr-none hr-rv"><span class="hr-lab">Relic</span><span class="hr-rn">' + (HABITS_ON ? 'Souls only this time' : 'None this time') + '</span></div>';
     const xp = d.xp > 0 ? _hrXpCell(d.xp) : '';   // 4.0
@@ -31366,7 +31644,7 @@
         '<div class="hr-chips">' + (d.fed ? '<span class="hr-chip hr-g hr-rv">The hunger is fed · 2× souls</span>' : '') + (d.pact ? '<span class="hr-chip hr-vio hr-rv">Pact with ' + esc(_dn(d.pact.n)) + ' · ' + d.pact.d + ' days</span>' : '') + '</div>' +
         _hrFriendHtml(d.match ? [d.match] : []);   // W1165
     }
-    return '<div class="hr-eyebrow hr-rv">' + (d.solo ? 'Solo' : 'Co-op') + ' hunt · Rank ' + esc(d.rank) + '</div>' +
+    return '<div class="hr-eyebrow hr-rv">' + (d.rank === 'H' ? 'Holiday Gate' : (d.solo ? 'Solo' : 'Co-op') + ' hunt · Rank ' + esc(d.rank)) + '</div>' +   // H = the Holiday Gate
       '<div class="hr-hero">' + _hrPortHtml(d) + _hrBurstHtml() + _hrMarksHtml(d, cols) + '</div><h1 class="hr-boss hr-rv">' + esc(d.boss) + '</h1>' + body + '<div class="hr-hint">Tap to continue</div>';
   }
   // W1190 — "Day 2 came up short on sleep. The run ended early."
@@ -31404,7 +31682,7 @@
         _hrCoopGoalHtml(d, cols, total) + (d.fgoal > 0 ? _hrSideHtml(d, cols, 'f') : '') + (d.sgoal > 0 ? _hrSideHtml(d, cols, 'z') : '') + _hrRowsHtml(d, cols);
     }
     d._near = near;
-    return '<div class="hr-eyebrow hr-rv">' + (d.solo ? 'Solo' : 'Co-op') + ' hunt · Rank ' + esc(d.rank) + '</div>' +
+    return '<div class="hr-eyebrow hr-rv">' + (d.rank === 'H' ? 'Holiday Gate' : (d.solo ? 'Solo' : 'Co-op') + ' hunt · Rank ' + esc(d.rank)) + '</div>' +   // H = the Holiday Gate
       '<div class="hr-hero">' + _hrPortHtml(d) + _hrMarksHtml(d, cols) + '</div><h1 class="hr-boss hr-rv">' + esc(d.boss) + '</h1>' + body +
       ((d.auto || d.broke) ? '<p class="hr-mood hr-rv">' + (d.auto ? 'No hunt needed now: it falls on its own when you finish a run.' : 'Hunt again, and today counts.') + '</p>' : '') +   // W1331 — no mood flavor
       (d.auto ? '<div class="hr-acts hr-rv"><button type="button" class="hr-call" data-hr-later>Got it</button></div>'   // W1191
@@ -33184,7 +33462,7 @@
     const out = [];
     Object.keys(BOSSES).forEach(function (id) {
       const cfg = BOSSES[id];
-      if (!cfg || (jackpot && cfg.weekJackpot)) return;
+      if (!cfg || cfg.holiday || (jackpot && cfg.weekJackpot)) return;
       if (cfg.dropTable ? !(Number(cfg.dropTable[r]) > 0) : r === 'mythic') return;
       let pool = [];
       try { pool = _bossDropPools(id)[r] || []; } catch (_) { return; }
@@ -34619,11 +34897,12 @@
     state.last_defeated_at = new Date().toISOString();
     state.last_hunt_outcome = 'defeated';
     setBossState(id, state);
-    payWin(_winKind(cfg), id, cfg.rank, _isWeekBoss(cfg) ? '' : dayDate);   // 4.0 (a week boss's dayDate is its week: its win is today's)
-    const reward = killRewardSouls(cfg.rank);
+    const _hol = _isHolidayBoss(cfg);   // the Holiday Gate: a day's win of the hunter's own rank; its drop comes from the server
+    payWin(_winKind(cfg), id, _hol ? getRank(totalPoints).id : cfg.rank, _isWeekBoss(cfg) ? '' : dayDate);   // 4.0 (a week boss's dayDate is its week: its win is today's)
+    const reward = killRewardSouls(_hol ? 'E' : cfg.rank);
     if (reward > 0) earnSouls(reward, 'kill_' + id);
     // v3 Phase 1z.277D — WLT Merchant bonus (single-shot kill path).
-    const _wltBonus_4 = wltKillBonusSouls(cfg.rank);
+    const _wltBonus_4 = wltKillBonusSouls(_hol ? 'E' : cfg.rank);
     if (_wltBonus_4 > 0) earnSouls(_wltBonus_4, 'wlt_bonus_kill_' + id);
     // W845 — THE HUNGER (single-shot kill path).
     const _hungerBonus_4 = isBossHungered(id) ? reward : 0;
@@ -34631,9 +34910,9 @@
     // W869 — RED GATE double + mercy re-roll (single-shot kill path).
     const _rgBonus_4 = (state._was_red_gate === true) ? killRewardSouls(cfg.rank) : 0;
     if (_rgBonus_4 > 0) earnSouls(_rgBonus_4, 'red_gate_kill_' + id);
-    try { _shadowOnBossKill(id); } catch (_) {}   // W862 · W1047 — the roll for this boss's shadow
-    try { _ultOnBossKill(id); } catch (_) {}      // W1183 — and the roll for an ultimate
-    let dropped = rollBossDrop(id, isBossHungered(id) ? { luck: HUNGER_LUCK_MULT } : undefined);
+    if (!_hol) { try { _shadowOnBossKill(id); } catch (_) {} }   // W862 · W1047 — the roll for this boss's shadow
+    if (!_hol) { try { _ultOnBossKill(id); } catch (_) {} }      // W1183 — and the roll for an ultimate
+    let dropped = _hol ? null : rollBossDrop(id, isBossHungered(id) ? { luck: HUNGER_LUCK_MULT } : undefined);
     if (!dropped && state._was_red_gate === true) { try { dropped = rollBossDrop(id); } catch (_) {} }   // W869 — the seal's second roll
     // W762 — one history row per solo kill (the Kill Log History tab's solo feed;
     // counters above stay the Kill Log tab's source — this is the chronology).
@@ -34651,6 +34930,7 @@
       });
     } catch (_) {}
     announceKillAndDrop(cfg, reward, dropped);
+    if (_hol) { try { _holQueueClaim(id, dayDate); } catch (_) {} }   // the Holiday Gate's drop
     // W541 — solo boss win → mark first-boss + arm the review pre-prompt (fires on modal close).
     try { if (!_rvGet(_RV.firstBoss) && typeof window.__funnelEmit === 'function') window.__funnelEmit('first_boss_kill', id); } catch (_) {}   // W850 (V2c)
     try { _rmArmBoss(cfg); } catch (_) {}   // W1030 — first boss, or the moment owed from a day-one first boss
@@ -34674,7 +34954,7 @@
     // its own row. Boss names are canonical game fiction (no PHI).
     try {
       const bossName = (cfg && cfg.name) ? cfg.name : id;
-      const bossRank = (cfg && cfg.rank) ? cfg.rank : null;
+      const bossRank = _hol ? 'E' : (cfg && cfg.rank) ? cfg.rank : null;
       // Only submit if the boss has a recognised rank — the
       // backend regex requires one of {E,D,C,B,A,S,S+}. Defensive
       // guard against malformed boss config.
@@ -47018,7 +47298,7 @@
           (it.nameHtml ? '<span class="hunt-row-name hunt-row-name--ppl">' + it.nameHtml + '</span>'   // W1243
             : '<span class="hunt-row-name">' + esc(it.name || '') + '</span>') +
           (extraCount ? '<span class="hunt-row-more">+' + extraCount + '</span>' : '') +
-          '<span class="hunt-row-meta">' + esc((it.rank ? it.rank + '-RANK' : '') + (remain ? ' · ' + remain : '')) + ' ›</span>' +
+          '<span class="hunt-row-meta">' + esc((it.rank ? (it.rank === 'H' ? 'HOLIDAY' : it.rank + '-RANK') : '') + (remain ? ' · ' + remain : '')) + ' ›</span>' +
         '</span>' +
         '<span class="hunt-row-bar"><i style="width:' + Math.round(Math.max(2, Math.min(100, (it.pct || 0) * 100))) + '%"></i></span>' +
         '<span class="hunt-row-line">' + esc(it.line || '') + '</span>' +
@@ -48558,6 +48838,9 @@
     // The server grants it to one hunter (a skin_entitlements row); nobody else ever sees it in their Wardrobe.
     // gift = never put on by the launch-time auto-equip (W1032): its reveal puts it on.
     { id: 'avatar-skin-violetqueen.png',  name: 'The Violet Queen', file: 'avatar-skin-violetqueen.png', rarity: 'unique', owned: false, earnOnly: true, gift: true, blurb: 'Crowned in thorns, wreathed in violet fire.' },
+    // The Holiday Gate (Christmas 2026): his and hers, dropped by the two holiday bosses (the server writes the entitlement).
+    { id: 'avatar-skin-yule-his.png',  name: 'The Yule Hunter',   file: 'avatar-skin-yule-his.png',  rarity: 'unique', owned: false, earnOnly: true, gift: true, blurb: 'Red coat, warm scarf, and no plans to stop walking.' },
+    { id: 'avatar-skin-yule-hers.png', name: 'The Yule Huntress', file: 'avatar-skin-yule-hers.png', rarity: 'unique', owned: false, earnOnly: true, gift: true, blurb: 'The first snow, and a blade at her side.' },
   ];
   const AVATAR_SKIN_KEY = 'hb_avatar_skin';   // equipped skin file; '' / absent = class default
   function getEquippedSkin() { try { return localStorage.getItem(AVATAR_SKIN_KEY) || ''; } catch (_) { return ''; } }
@@ -63655,10 +63938,29 @@
   // ── W913 — v3 rows: rune + tag, PINNED, unread bar, hot ember, upvote, replier stack ──
   function _boardKey(tag, sort) { return (tag || '') + '|' + (sort || 'latest'); }
   function _boardCurrent() { return _boardLists[_boardKey(_boardTag, _boardSort)] || null; }
+  // Owner 2026-12-06: "there needs to be more attention to new posts on the community board ... a red notification until
+  // they've open new posts". Unread = a topic by someone else from the last 14 days you have never opened, or a topic you
+  // opened that someone else has added to since. It stays unread (and counted on the tab) until the topic is opened.
+  const BOARD_NEW_DAYS = 14;
+  function _boardMyAlias() { try { return String(((window.Auth && Auth.getCurrentUser && Auth.getCurrentUser()) || {}).alias || '').toLowerCase(); } catch (_) { return ''; } }
   function _boardIsUnread(t) {
+    if (!t || t.hidden) return false;
+    const me = _boardMyAlias();
     const seen = _boardSeen[t.id];
-    if (seen) return Number(seen) < Number(t.last_activity_at || 0);
-    return Number(t.created_at || 0) > _boardFirstVisit;
+    if (seen) {
+      if (!(Number(seen) < Number(t.last_activity_at || 0))) return false;
+      const lr = t.last_reply;   // your own reply is no news to you
+      return !(me && lr && String(lr.alias || '').toLowerCase() === me);
+    }
+    if (me && String((t.author && t.author.alias) || '').toLowerCase() === me) return false;   // your own topic
+    return Number(t.created_at || 0) > Date.now() - BOARD_NEW_DAYS * 86400000;
+  }
+  function _boardIsNew(t) { return !!(t && !_boardSeen[t.id] && _boardIsUnread(t)); }   // never opened: the red NEW
+  /** The unread topics on the latest page (null until a list is known): the Community tab's red count. */
+  function _boardUnreadCount() {
+    const l = _boardLists['|latest'];
+    if (!l || !Array.isArray(l.topics)) return null;
+    return l.topics.filter(function (t) { return _boardIsUnread(t) && !_boardHiddenAuthors.has((t.author && t.author.user_id) || ''); }).length;
   }
   function _boardMarkSeen(id, at, rc) {
     if (!id) return;
@@ -63668,6 +63970,7 @@
       if (keys.length > 400) keys.sort(function (a, b) { return _boardSeen[a] - _boardSeen[b]; }).slice(0, keys.length - 400).forEach(function (k) { delete _boardSeen[k]; });
       localStorage.setItem('hb_board_seen_v1', JSON.stringify(_boardSeen));
     } catch (_) {}
+    try { _cmPaintBadges(); } catch (_) {}   // the tab's count drops as each topic is opened
     // W929 — the reply count you last saw → the row's "2 NEW".
     if (rc != null) {
       _boardSeenRc[id] = Number(rc) || 0;
@@ -63722,6 +64025,7 @@
         '<div class="board-tags"><span class="board-rune board-rune--' + esc(tag) + '"></span>' +
           ((_boardIsMod() && t.views != null) ? '<span class="board-tag board-tag--seen" aria-label="Seen by ' + (Number(t.views) || 0) + ' hunters">' + (Number(t.views) || 0) + ' SEEN</span>' : '') +   // W994 — moderators only
           (t.resolved ? '<span class="board-tag board-tag--resolved">RESOLVED</span>' : '') +
+          (_boardIsNew(t) ? '<span class="board-tag board-tag--new">NEW</span>' : '') +
           (t.pinned ? '<span class="board-tag board-tag--pin">PINNED</span>' : '') +
           (t.locked ? '<span class="board-tag board-tag--lock">LOCKED</span>' : '') +
           (t.hidden ? '<span class="board-tag board-tag--hidden">HIDDEN</span>' : '') +
@@ -63827,6 +64131,7 @@
     _boardLists[key] = { topics: topics, next_cursor: res.next_cursor || null };
     if (res.counts) _boardCounts = res.counts;
     if (res.me) _boardMe = res.me;
+    if (key === '|latest') { try { _cmPaintBadges(); } catch (_) {} }   // the red count follows the newest list
   }
   async function renderBoardSection() {
     const body = document.getElementById('board-body'); if (!body) return;
@@ -64841,7 +65146,10 @@
   }
   function _cmPaintBadges() {
     const onTab = (typeof currentTab !== 'undefined' && currentTab === 'social');
-    const nb = (_cmUnseen.topics || 0) + (_cmUnseen.replies || 0);
+    // 2026-12-06 — the board's part is the unread topics on the board itself (it stays until each is opened); the
+    // server's since-you-last-looked count stands in only until a board list is known.
+    let ub = null; try { ub = _boardUnreadCount(); } catch (_) { ub = null; }
+    const nb = ub != null ? ub : (_cmUnseen.topics || 0) + (_cmUnseen.replies || 0);
     const total = nb + (_cmUnseen.likes || 0);
     const upd = _cmUpdateUnseen();
     const tb = document.getElementById('tab-social-badge');
@@ -64849,14 +65157,14 @@
       const dotOnly = !(total > 0) && upd;
       tb.textContent = dotOnly ? '' : (total > 99 ? '99+' : String(total));
       tb.classList.toggle('tab-badge--dot', dotOnly);
-      tb.classList.toggle('hidden', !((total > 0 && !onTab) || dotOnly));
+      tb.classList.toggle('hidden', !((total > 0 && (!onTab || nb > 0)) || dotOnly));   // unread posts keep it, even on the tab
     }
     const bb = document.getElementById('cm-board-badge');
     if (bb) {
       const dotOnly = !(nb > 0) && upd;
       bb.textContent = dotOnly ? '' : (nb > 99 ? '99+' : String(nb));
       bb.classList.toggle('cm-bdg--dot', dotOnly);
-      bb.classList.toggle('hidden', !((nb > 0 && _cmPane !== 'board') || (dotOnly && _cmPane !== 'board')));
+      bb.classList.toggle('hidden', !(nb > 0 || (dotOnly && _cmPane !== 'board')));   // unread posts keep the count until opened
     }
   }
   function _cmApplyUnseen(u) {
@@ -64878,8 +65186,15 @@
     if (_cmUnseenInflight || (!force && (now - _cmUnseenAt) < _CM_UNSEEN_GATE_MS)) return;
     _cmUnseenInflight = true; _cmUnseenAt = now;
     let res = null; try { res = await Auth.communityUnseen(_cmSeenTs); } catch (_) { res = null; }
-    _cmUnseenInflight = false;
     if (res && res.ok) _cmApplyUnseen(res);
+    // 2026-12-06 — and the board's latest page, so the red count knows which topics are unread before the tab is opened
+    try {
+      if (Auth.boardTopics) {
+        const bl = await Auth.boardTopics('', '', 'latest');
+        if (bl && bl.ok && Array.isArray(bl.topics)) { _boardStore('', 'latest', bl, false); _cmPaintBadges(); }
+      }
+    } catch (_) {}
+    _cmUnseenInflight = false;
   }
   function _cmMarkSeen() {
     _cmSeenTs = Date.now(); try { localStorage.setItem('hb_cm_seen_ts', String(_cmSeenTs)); } catch (_) {}
@@ -65759,7 +66074,8 @@
     { id: 'bg-streak30',  name: 'Thirty Days Sworn',  need: '30-Day Walk or Sleep Streak' },
     { id: 'bg-founder',   name: "Founder's Dawn",     need: 'Founder — only 20 exist' },
     // W1435 — The Gatewarden's card background: Co-op Gate 1, 1 in 50 a kill (W1439), once (the server rolls it).
-    { id: 'bg-gatewarden', name: "The Warden's Galaxy", need: 'A drop from The Gatewarden' },   // W1436 — a galaxy that sparkles (an animated webp)
+    { id: 'bg-gatewarden', name: "The Warden's Galaxy", need: 'A drop from The Gatewarden' },
+    { id: 'bg-yuletide',   name: 'Silent Night',        need: 'A Holiday Gate drop' },   // Christmas 2026 (the server rolls it)   // W1436 — a galaxy that sparkles (an animated webp)
   ];
   function _cardBgById(id) {
     return CARD_BG_CATALOG.find(function (b) { return b.id === id; }) || null;
@@ -65814,6 +66130,7 @@
         case 'bg-streak365': return (buildAchievementContext().maxStreak | 0) >= 365;
         case 'bg-god':       return ((_loadCoopKills()['the_grinning_god'] || {}).count | 0) > 0;
         case 'bg-gatewarden': { let o = []; try { o = JSON.parse(localStorage.getItem('hb_ct_owned_v1') || '[]'); } catch (_) {} return Array.isArray(o) && o.indexOf('bg') !== -1; }   // W1435 — the server's once-ever drop
+        case 'bg-yuletide':  return _holOwned('bg');   // the Holiday Gate
         case 'bg-founder':   return !!(window.Auth && typeof Auth.founderSeq === 'function' && Auth.founderSeq() > 0);
         // W714 — own ALL mega-rares (vs bg-mega = own ANY one). Rarity-driven so it
         // becomes "all N" automatically if a 4th mythic is ever added. Today: exactly 3
@@ -65918,6 +66235,7 @@
     'avatar-skin-stridewalker.png', 'avatar-skin-unbroken.png', 'avatar-skin-oathbound.png',
     'avatar-skin-thirdblade.png', 'avatar-skin-triarch.png', 'avatar-skin-gatebreaker.png',
     'avatar-skin-violetqueen.png',   // W1288
+    'avatar-skin-yule-his.png', 'avatar-skin-yule-hers.png',   // the Holiday Gate
   ]);
   function _bustSrc(file) {
     return (file && _BUST_AVATARS.has(file)) ? 'assets/busts/' + file.replace(/\.png$/i, '') + '-bust.webp' : '';
@@ -68875,7 +69193,7 @@
   const WX_RK = { E: '#8b5cf6', D: '#22d3ee', C: '#34d399', B: '#fbbf24', A: '#ef4444', S: '#e879f9', 'S+': '#e879f9' };   // W1351 — S+ is S pink
   const WX_RANKS = ['E', 'D', 'C', 'B', 'A', 'S', 'S+'];
   const WX_TIERS = ['bronze', 'silver', 'gold', 'platinum', 'diamond', 'master', 'awakened'];
-  const WX_RAR = { E: { n: 'Epic', c: '#60a5fa' }, L: { n: 'Legendary', c: '#a78bfa' }, M: { n: 'Mythic', c: '#f5b842' }, U: { n: 'One of One', c: '#c084fc' } };   // W1288 — U = made for one hunter   // W1105 — E = the Rising
+  const WX_RAR = { E: { n: 'Epic', c: '#60a5fa' }, L: { n: 'Legendary', c: '#a78bfa' }, M: { n: 'Mythic', c: '#f5b842' }, U: { n: 'One of One', c: '#c084fc' }, H: { n: 'Holiday', c: '#e5484d' } };   // H = a Holiday Gate drop   // W1288 — U = made for one hunter   // W1105 — E = the Rising
   // The seven, display order: legendary row (3) over mythic row (4). Names + flavour from PREMIUM_SKINS.
   // W1132 — the Elite Eight: the Shadowborn (mythic, S rank) leads, two rows of four.
   const EARN_SKINS = [
@@ -68900,10 +69218,13 @@
     { key: 'triarch',       id: 'avatar-skin-triarch.png',        r: 'E', srv: 1, cond: 'Win a trio hunt at every rank, D to A', k: 'pips', stat: 'trioRanks', goal: 4,    lab: 'Ranks won',                   line: 'A trio won at every rank' },
     { key: 'gatebreaker',   id: 'avatar-skin-gatebreaker.png',    r: 'E', srv: 1, cond: 'Finish top 3 on a Worldgate',           k: 'num',  stat: 'podium',   goal: 1,     lab: 'Podiums',                     line: 'A Worldgate podium' },
     // W1288 — one of one (U): shown only to the hunter who owns it, in its own row; never a locked tile or page.
-    { key: 'violetqueen',   id: 'avatar-skin-violetqueen.png',    r: 'U', srv: 1, only: 1, cond: 'Made for one hunter',           k: 'gift',                                                         line: 'Made for Galilea' }   // W1295 — back (owner: only she sees it),   // W1289 — owner: no "Made for Galilea" line
+    { key: 'violetqueen',   id: 'avatar-skin-violetqueen.png',    r: 'U', srv: 1, only: 1, cond: 'Made for one hunter',           k: 'gift',                                                         line: 'Made for Galilea' },   // W1295 — back (owner: only she sees it),   // W1289 — owner: no "Made for Galilea" line
+    // The Holiday Gate (Christmas 2026): shown once owned, in their own row; never a locked tile
+    { key: 'yulehis',     id: 'avatar-skin-yule-his.png',       r: 'H', srv: 1, only: 1, hol: 1, item: 'his',  cond: 'A Holiday Gate drop', k: 'hol', line: 'Holiday Gate · Christmas 2026' },
+    { key: 'yulehers',    id: 'avatar-skin-yule-hers.png',      r: 'H', srv: 1, only: 1, hol: 1, item: 'hers', cond: 'A Holiday Gate drop', k: 'hol', line: 'Holiday Gate · Christmas 2026' },
   ];
   // Backgrounds, grouped by where they are earned. id = CARD_BG_CATALOG id.
-  const WX_GROUPS = [['climb', 'The Climb'], ['hunt', 'The Hunt'], ['gates', 'The Gates'], ['road', 'The Road'], ['hoard', 'The Hoard'], ['founders', 'Founders']];
+  const WX_GROUPS = [['climb', 'The Climb'], ['hunt', 'The Hunt'], ['gates', 'The Gates'], ['road', 'The Road'], ['hoard', 'The Hoard'], ['founders', 'Founders'], ['holiday', 'Holiday 2026']];
   const WX_BGS = [
     { id: 'bg-floor100',  g: 'climb', w: 1, req: 'Clear Floor 100',            cond: 'Clear Floor 100 of the Ascent',          k: 'num',  stat: 'floor',  goal: 100,  lab: 'Highest floor', pos: '50% 45%', line: 'Floor 100 cleared' },
     { id: 'bg-srank',     g: 'climb',       req: 'Reach S rank',               cond: 'Reach S rank',                           k: 'rank', goal: 'S',                                    pos: '50% 50%', line: 'S rank reached' },
@@ -68925,6 +69246,7 @@
     { id: 'bg-mega',      g: 'hoard',       req: 'Own a mega-rare',            cond: 'Own a mega-rare',                        k: 'pips', stat: 'mega',   goal: 1,    lab: 'Mega-rares',    pos: '50% 50%', line: 'A mega-rare, owned' },
     { id: 'bg-allmega',   g: 'hoard',       req: 'Own all 3 mega-rares',       cond: 'Own all 3 mega-rares',                   k: 'pips', stat: 'mega',   goal: 3,    lab: 'Mega-rares',    pos: '50% 50%', line: 'All three mega-rares' },
     { id: 'bg-founder',   g: 'founders', w: 1, req: 'Founders only · 20 exist', cond: 'Founders only',                         k: 'founder',                                            pos: '62% 50%', line: 'One of the first twenty' },
+    { id: 'bg-yuletide',  g: 'holiday', hol: 1, item: 'bg', req: 'Holiday Gate drop', cond: 'A drop from the Holiday Gate',    k: 'hol',                                                pos: '50% 50%', line: 'Holiday Gate · Christmas 2026' },
   ];
   WX_BGS.forEach(function (b) {
     const cat = _cardBgById(b.id); b.n = cat ? cat.name : b.id;
@@ -68942,7 +69264,7 @@
   // like the backgrounds. The worn ids live in hb_card_frame / hb_card_ink / hb_card_aura ('' or absent = the default).
   // The own card and the Wardrobe heroes wear them now; other hunters see them once the heartbeat publishes the three
   // ids (a later W: public_profile_summary columns + the board rows). r: F common · R rare · L legendary · M mythic.
-  const WX_RAR4 = { F: { n: 'Common', c: '#8e8ea6' }, R: { n: 'Rare', c: '#5eead4' }, L: { n: 'Legendary', c: '#a78bfa' }, M: { n: 'Mythic', c: '#f5b842' } };
+  const WX_RAR4 = { F: { n: 'Common', c: '#8e8ea6' }, R: { n: 'Rare', c: '#5eead4' }, L: { n: 'Legendary', c: '#a78bfa' }, M: { n: 'Mythic', c: '#f5b842' }, H: { n: 'Holiday', c: '#e5484d' } };
   const WX_FRAMES = [
     { id: 'gilded',     n: 'Gilded',      r: 'F', def: 1, cond: 'Yours from the start' },
     { id: 'rankforged', n: 'Rank-forged', r: 'F', cond: 'Reach C rank',                 k: 'rank', goal: 'C',                                       line: 'C rank reached' },
@@ -68961,6 +69283,8 @@
     { id: 'dawn',     n: 'Dawn',     r: 'L', grad: '#fff4d6,#f5b842,#fff8e6,#e0a030,#fff4d6', glow: '#f5b842', cond: 'Reach S rank', k: 'rank', goal: 'S',                   line: 'S rank reached' },
     { id: 'void',     n: 'Void',     r: 'L', grad: '#a78bfa,#e879f9,#c4b5fd,#e879f9,#a78bfa', glow: '#c084fc', cond: 'Raise 10 shadows', k: 'pips', stat: 'shadows', goal: 10, lab: 'Shadows', line: 'Ten shadows raised' },
     { id: 'stardust', n: 'Stardust', r: 'M', grad: '#ffffff,#c4b5fd,#ffffff,#fde68a,#ffffff,#c4b5fd,#ffffff', glow: '#e9d5ff', cond: 'Walk 1,000,000 steps', k: 'num', stat: 'steps', goal: 1e6, lab: 'Lifetime steps', line: '1,000,000 steps walked' },
+    // The Holiday Gate (Christmas 2026; owner: "Ink is flashing christmas colors"): the name blinks through tree-light colours.
+    { id: 'yuletide', n: 'Yuletide', r: 'H', flash: 1, css: '#e5484d', hol: 1, item: 'ink', cond: 'A Holiday Gate drop', k: 'hol', line: 'Holiday Gate · Christmas 2026' },
   ];
   const WX_AURAS = [
     { id: 'none',     n: 'Still',      r: 'F', def: 1, cond: 'Yours from the start' },
@@ -69199,6 +69523,7 @@
   function _wxInk(id) {
     const it = _wxSlotItem('ink', id);
     if (!it || it.def) return { cls: '', style: '' };
+    if (it.flash) return { cls: ' wx-ink-x', style: '' };   // the Yuletide ink: the class steps through the colours
     if (it.grad) return { cls: ' wx-ink-g', style: 'background-image:linear-gradient(100deg,' + it.grad + ');filter:drop-shadow(0 0 10px ' + it.glow + '77)' };
     return { cls: ' wx-ink-s', style: 'color:' + it.css + ';text-shadow:0 0 18px ' + it.css + '66,0 2px 10px rgba(0,0,0,.6)' };
   }
@@ -69357,6 +69682,7 @@
       case 'bin': return { p: st[it.stat] ? 1 : 0, done: !!st[it.stat] };
       case 'gate': { const a = st.gates[it.rk] || [], v = a.filter(function (x) { return x.done; }).length; return { p: a.length ? v / a.length : 0, have: v, goal: a.length, done: a.length > 0 && v === a.length }; }
       case 'founder': return { p: 0, done: !!st.founder };
+      case 'hol': { const o = _holOwned(it.item); return { p: o ? 1 : 0, done: o }; }   // a Holiday Gate drop
       case 'gift': return { p: 0, done: false };   // W1288 — only the server grants it
       case 'any': { const rs = (it.of || []).map(function (o) { return _wxProg(o, st); }); return rs.find(function (r) { return r.done; }) || rs.reduce(function (a, b) { return (!a || b.p > a.p) ? b : a; }, null) || { p: 0, done: false }; }   // W1143 — the gold ink: the club, or a Founder
       default: return { p: 1, done: true };
@@ -69509,8 +69835,10 @@
       const seven = EARN_SKINS.filter(function (s) { return s.r !== 'E' && !s.only; }), rising = EARN_SKINS.filter(function (s) { return s.r === 'E'; });
       const owned = function (a) { return a.filter(function (s) { return isSkinOwned(s.id); }).length; };
       // W1288 — a one-of-one look leads, and only for the hunter it was made for
-      const mine = EARN_SKINS.filter(function (s) { return s.only && isSkinOwned(s.id); });
+      const mine = EARN_SKINS.filter(function (s) { return s.only && !s.hol && isSkinOwned(s.id); });
+      const hol = EARN_SKINS.filter(function (s) { return s.hol && isSkinOwned(s.id); });   // the Holiday Gate's, once owned
       $(pL, '.wx-lk-list').innerHTML = (mine.length ? '<div class="wx-sec-h"><span>Yours Alone</span><i></i></div><div class="wx-seven wx-only">' + mine.map(skTile).join('') + '</div>' : '') +
+        (hol.length ? '<div class="wx-sec-h"><span>Holiday 2026</span><i></i></div><div class="wx-seven wx-only">' + hol.map(skTile).join('') + '</div>' : '') +
         '<div class="wx-sec-h"><span>The Elite Eight</span><i></i><b><em>' + owned(seven) + '</em> / ' + seven.length + '</b></div><div class="wx-seven wx-eight">' + seven.map(skTile).join('') + '</div>' +
         '<div class="wx-sec-h"><span>The Rising</span><i></i><b><em>' + owned(rising) + '</em> / ' + rising.length + '</b></div><div class="wx-seven wx-rising">' + rising.map(skTile).join('') + '</div>' +
         '<div class="wx-sec-h"><span>Your Looks</span><i></i></div><div class="wx-looks">' + AVATAR_SKINS.map(lkTile).join('') + '</div>';
@@ -69546,7 +69874,8 @@
     function renderBgTiles() {
       let x = '<div class="wx-bgrid" style="margin-top:20px">' + btTile({ id: 'basic' }) + '</div>';
       WX_GROUPS.forEach(function (gr) {
-        const items = WX_BGS.filter(function (b) { return b.g === gr[0]; });
+        const items = WX_BGS.filter(function (b) { return b.g === gr[0] && (!b.hol || _cardBgUnlocked(b.id)); });   // a holiday background shows once owned
+        if (!items.length) return;
         const n = items.filter(function (b) { return _cardBgUnlocked(b.id); }).length;
         x += '<div class="wx-sec-h"><span>' + gr[1] + '</span><i></i><b><em>' + n + '</em> / ' + items.length + '</b></div>' +
           (gr[0] === 'gates' ? '<div class="wx-gates">' + items.map(gtTile).join('') + '</div>' : '<div class="wx-bgrid">' + items.map(btTile).join('') + '</div>');
@@ -69607,7 +69936,7 @@
     };
     const slLabel = { frame: 'The Smithy', ink: 'The Inkwell', aura: 'The Elements', pin: 'The Pins' };   // W1156
     function renderSlot(slot) {
-      const pane = PANE[SLOT_TAB[slot]], list = WX_SLOTS[slot].list, n = list.filter(function (it) { return _wxSlotEarned(slot, it, st); }).length;
+      const pane = PANE[SLOT_TAB[slot]], list = WX_SLOTS[slot].list.filter(function (it) { return !it.hol || _wxSlotEarned(slot, it, st); }), n = list.filter(function (it) { return _wxSlotEarned(slot, it, st); }).length;
       pane.innerHTML = slHero(slot) + '<div class="wx-sec-h"><span>' + slLabel[slot] + '</span><i></i><b><em>' + n + '</em> / ' + list.length + '</b></div><div class="wx-slgrid">' + list.map(function (it) { return slTile(slot, it); }).join('') + '</div>';
       const m = $(pane, '.wx-med'); if (m) tilt(m, 16);
       const c = $(pane, '.wx-card'); if (c) tilt(c, 12);
@@ -69921,7 +70250,7 @@
     function openDetail(kind, id, o) {
       o = o || {}; kindNow = kind;
       const slot = kind.indexOf('sl:') === 0 ? kind.slice(3) : null;   // W1143
-      pages = kind === 'ul' ? ULT_ORDER.map(function (id) { return { id: id }; }) : kind === 'sk' ? EARN_SKINS.filter(function (s) { return !s.only && skState(s) === 'locked'; }) : kind === 'bg' ? WX_BGS.filter(function (b) { return bgState(b.id) === 'locked'; }) : WX_SLOTS[slot].list.filter(function (it) { return slState(slot, it) === 'locked'; });
+      pages = kind === 'ul' ? ULT_ORDER.map(function (id) { return { id: id }; }) : kind === 'sk' ? EARN_SKINS.filter(function (s) { return !s.only && skState(s) === 'locked'; }) : kind === 'bg' ? WX_BGS.filter(function (b) { return !b.hol && bgState(b.id) === 'locked'; }) : WX_SLOTS[slot].list.filter(function (it) { return !it.hol && slState(slot, it) === 'locked'; });
       const idx = Math.max(0, pages.findIndex(function (x) { return (kind === 'sk' ? x.key : x.id) === id; }));
       pgt.innerHTML = pages.map(kind === 'ul' ? ulPage : kind === 'sk' ? skPage : kind === 'bg' ? bgPage : slPage(slot)).join(''); cur = -1;
       if (o.instant) dt.classList.add('noanim');
@@ -70115,7 +70444,7 @@
       function skinUnit(host, key, kick) {
         if (kick === undefined) kick = true;
         const s = WX_SKIN[key], M = s.r === 'M' || s.r === 'U', u = document.createElement('div'); u.className = 'ex-unit' + (M ? ' ex-mythic' : ''); _wxTint(u, 'rc', EX_COL[s.r]);   // W1288 — one of one gets the mythic reveal
-        u.innerHTML = (kick ? '<div class="ex-kick">' + (s.only ? 'MADE FOR YOU' : 'EARNED') + '</div>' : '') +
+        u.innerHTML = (kick ? '<div class="ex-kick">' + (s.hol ? 'HOLIDAY DROP' : s.only ? 'MADE FOR YOU' : 'EARNED') + '</div>' : '') +
           '<div class="ex-seal"><div class="ex-sl-glow"></div><div class="ex-sl-ghost" style="background-image:' + _exSkinUrl(key) + '"></div>' + EX_SEAL + '</div>' +
           '<div class="ex-medal"><div class="ex-m-glow"></div>' + (M ? '<div class="ex-m-rays"></div>' : '') + EX_RUNES +
           '<svg class="ex-m-ring" viewBox="0 0 228 228"><circle class="ex-trk" cx="114" cy="114" r="108"/><circle class="ex-arc" cx="114" cy="114" r="108" pathLength="100"/></svg>' +
@@ -70347,7 +70676,7 @@
   const EARN_PENDING_KEY = 'hb_earn_pending_v1';   // [{ t, id }] owed celebrations (survive an app close)
   const EARN_RISING_SEEN_KEY = 'hb_earn_rising_seen_v1';   // W1105 — Rising skins already announced on this hunter
   const EARN_BG_SEEN_KEY = 'hb_earn_bg_seen_v1';   // background ids already announced
-  const EARN_BG_PRIDE = ['bg-founder', 'bg-floor100', 'bg-splus', 'bg-srank', 'bg-arena', 'bg-god', 'bg-gatewarden', 'bg-collog', 'bg-allmega', 'bg-boss500', 'bg-streak365',
+  const EARN_BG_PRIDE = ['bg-founder', 'bg-floor100', 'bg-splus', 'bg-srank', 'bg-arena', 'bg-god', 'bg-gatewarden', 'bg-yuletide', 'bg-collog', 'bg-allmega', 'bg-boss500', 'bg-streak365',
     'bg-sgate', 'bg-mega', 'bg-agate', 'bg-bgate', 'bg-cgate', 'bg-100k', 'bg-streak30', 'bg-dgate', 'bg-egate'];
   let _earnAt = 0, _earnLocalAt = 0, _earnInFlight = false, _earnPlaying = false, _earnSnoozeUntil = 0;
   function _earnPendingRead() { try { const a = JSON.parse(localStorage.getItem(EARN_PENDING_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (_) { return []; } }
@@ -70947,7 +71276,7 @@
   // assets ship with hyphens.
   function buildBossCardHTML(id) {
     const cfg = BOSSES[id];
-    const state = getBossState(id);
+    const state = _isHolidayBoss(cfg) ? _holCardState(id) : getBossState(id);   // the Holiday Gate: today's count
     const imgPath = getBossArtPath(id);
     // v3 Phase 1z.63 — flight-threshold bosses render a single
     // threshold dot (filled = boss defeated this hunt). Progress
@@ -70978,6 +71307,12 @@
     const _stepSatisfied = _isStepBoss && state.kill_count > 0 &&
       typeof state.last_eval_date === 'string';
     const _wk = _isWeekBoss(cfg) ? _weekBossStatus(id) : null;   // W1070 — the week's steps
+    const _hv = _isHolidayBoss(cfg) ? (function () {   // the Holiday Gate: today's count against the day's goal
+      const fl = typeof cfg.flightThreshold === 'number', goal = fl ? cfg.flightThreshold : cfg.stepThreshold;
+      const cur = Math.max(0, Math.min(goal, Number(fl ? state.flight_progress : state.step_progress) || 0));
+      return { beaten: _holBeatenToday(id), pct: goal ? cur / goal * 100 : 0,
+        line: cur.toLocaleString('en-US') + ' / ' + goal.toLocaleString('en-US') + (fl ? ' flights' : ' steps') + ' today', cur: cur };
+    })() : null;
     const dots = _wk
       ? '<span class="bcard-dot' + (_wk.beaten ? ' bcard-dot--filled' : '') + '"></span>'
       : _isDualBoss
@@ -71012,7 +71347,7 @@
     // rank to engage" label instead of the ENGAGE button), so engaging
     // semantics don't apply. The card just shows the kit so the user
     // knows what's coming.
-    const isPreview = !isGateUnlocked(cfg.rank);
+    const isPreview = _isHolidayBoss(cfg) ? !_holidayLive() : !isGateUnlocked(cfg.rank);
     const stateClasses = [];
     if (isPreview) {
       stateClasses.push('bcard--preview');
@@ -71036,7 +71371,7 @@
     // pill one level up. Wrapped defensively — a bad gate never breaks the card.
     let _clearedNow = false;
     try {
-      _clearedNow = _wk ? (!isPreview && _wk.beaten) : (!isPreview && state.engaged !== true &&
+      _clearedNow = _isHolidayBoss(cfg) ? (!isPreview && _holBeatenToday(id)) : _wk ? (!isPreview && _wk.beaten) : (!isPreview && state.engaged !== true &&
         typeof canEngageBossNow === 'function' &&
         canEngageBossNow(id, cfg).ok === false);
     } catch (_) {}
@@ -71090,7 +71425,7 @@
         // Region a: Header strip — rank pill (absolute, left) +
         // boss name (centered in the full strip width).
         '<div class="bcard-header">' +
-          '<span class="bcard-rank-pill rank-badge" data-rank="' + esc(cfg.rank) + '">' + esc(cfg.rank) + '</span>' +
+          (_isHolidayBoss(cfg) ? '' : '<span class="bcard-rank-pill rank-badge" data-rank="' + esc(cfg.rank) + '">' + esc(cfg.rank) + '</span>') +
           '<span class="' + _bossNameClass(cfg.name) + '">' + esc(cfg.name) + '</span>' +
         '</div>' +
         // Region b: Art window — bleed-to-edge illustration.
@@ -71102,15 +71437,16 @@
         // the image even after the asset loaded fine.
         '<div class="bcard-art">' +
           '<img alt="" draggable="false" data-boss-art-id="' + esc(id) + '" style="display:none">' +
-          (_wk && !_wk.beaten ? '<div class="bcard-wk"><i style="width:' + _wk.pct.toFixed(1) + '%"></i></div>' : '') +   // W1070 — the week, along the art's foot
+          (_wk && !_wk.beaten ? '<div class="bcard-wk"><i style="width:' + _wk.pct.toFixed(1) + '%"></i></div>' : '') +
+          (_hv && !_hv.beaten && _hv.cur > 0 ? '<div class="bcard-wk bcard-wk--hol"><i style="width:' + _hv.pct.toFixed(1) + '%"></i></div>' : '') +   // W1070 — the week, along the art's foot
         '</div>' +
         // Region c → W776: MODE strip (owner: "the most important thing is to see
         // whether it is co-op or solo" — STAT and CADENCE were noise, and the
         // flavor line is gone so the kill condition reads big and clear).
-        '<div class="bcard-stats">' + (_wk ? '<span class="bcard-mode bcard-mode--weekly">WEEKLY</span>' : '<span class="bcard-mode bcard-mode--solo">SOLO</span>') + '</div>' +
+        '<div class="bcard-stats">' + (_isHolidayBoss(cfg) ? '<span class="bcard-mode bcard-mode--holiday">HOLIDAY</span>' : _wk ? '<span class="bcard-mode bcard-mode--weekly">WEEKLY</span>' : '<span class="bcard-mode bcard-mode--solo">SOLO</span>') + '</div>' +
         // Region e: Kill condition — now the card's loud line (.bcard-cond enlarged).
         // W1070 — a weekly boss's loud line is the week itself (the grid card clips everything below it).
-        '<div class="bcard-cond">' + esc(_wk ? (_wk.beaten ? 'Beaten this week' : _weekBossLine(_wk)) : cfg.killCondShort) + '</div>' +
+        '<div class="bcard-cond">' + esc(_hv ? (_hv.beaten ? 'Beaten today' : _hv.cur > 0 ? _hv.line : cfg.killCondShort) : _wk ? (_wk.beaten ? 'Beaten this week' : _weekBossLine(_wk)) : cfg.killCondShort) + '</div>' +
         // Region f: Progress — dots + streak label + kill count.
         // v3 Phase 1z.63 — flight-threshold bosses display cumulative
         // "N / threshold flights" instead of streak progress.
@@ -71204,6 +71540,7 @@
     // have the hunger banner displayed twice"); inside a gate the card's HUNGERS · 2× chip is the mark.
     // W915 — the Worldgate card moved to the top of the Habits tab (it used to lead every dungeon rank view).
     list.innerHTML = bossIds.map(buildBossCardHTML).join('');
+    if (effectiveRank === 'H') { try { list.insertAdjacentHTML('beforeend', _holDropsHtml()); } catch (_) {} }   // the Holiday Gate's four drops
     // W370 — co-op boss card(s) appended before the setBossImage loop so their
     // art wires too.
     try {
@@ -71258,6 +71595,7 @@
     if (rankPill) {
       rankPill.textContent = cfg.rank;
       rankPill.setAttribute('data-rank', cfg.rank); // per-rank color via CSS vars
+      rankPill.classList.toggle('hidden', _isHolidayBoss(cfg));   // a holiday boss has no rank
     }
 
     // Hero art
@@ -71278,7 +71616,7 @@
     const nameEl = document.getElementById('bfs-name');
     if (nameEl) nameEl.textContent = cfg.name;
     const rankLabel = document.getElementById('bfs-rank-label');
-    if (rankLabel) rankLabel.textContent = cfg.rank + '-RANK BOSS';
+    if (rankLabel) rankLabel.textContent = _isHolidayBoss(cfg) ? 'HOLIDAY GATE · ENDS JAN 1' : cfg.rank + '-RANK BOSS';
     // W869 — RED GATE state line (created on demand, above the shadow line).
     try {
       let rgl = document.getElementById('bfs-redgate-line');
@@ -71339,7 +71677,7 @@
           const hrsLeft = Math.max(1, Math.ceil((shState.windows[id].until - Date.now()) / 3600000));
           shl.textContent = '◈ EXTRACTION OPEN — ' + _shadowRiseCondText(cfg) + ' within ' + hrsLeft + 'h, and it rises.';
           shl.classList.remove('hidden');
-        } else if (!cfg.coopOnly) {
+        } else if (!cfg.coopOnly && !cfg.holiday) {   // (a holiday boss leaves no shadow)
           // W1047 — the one place a hunter with no shadows learns they exist: every solo boss says it.
           shl.textContent = '◈ Shadow 1 in ' + SHADOW_DROP_ONE_IN + ' · +' + _shPctText(_shPct(id)) + '% Ascent';   // W1057 · W1331
           shl.classList.remove('hidden');
@@ -71421,7 +71759,7 @@
       const el = document.getElementById(id);
       if (el) el.textContent = val;
     };
-    setStat('bfs-stat-rank',     cfg.rank);
+    setStat('bfs-stat-rank',     _isHolidayBoss(cfg) ? 'Holiday' : cfg.rank);
     setStat('bfs-stat-domain',   cfg.statDomain || '—');
     setStat('bfs-stat-cadence',  cadenceLabel);
     setStat('bfs-stat-defeated',
@@ -71543,7 +71881,7 @@
     const disengageBtn  = document.getElementById('bfs-disengage-btn');
     const engageSince   = document.getElementById('bfs-engage-since');
     const engagePreviewLabel = document.getElementById('bfs-engage-preview-label');
-    const isPreview = !isGateUnlocked(cfg.rank);
+    const isPreview = _isHolidayBoss(cfg) ? !_holidayLive() : !isGateUnlocked(cfg.rank);
 
     if (engageState && engageCta && engagePreview) {
       // Default-hide all three; one branch unhides exactly one.
@@ -71617,7 +71955,7 @@
         //   sufficient   — "Souls available · {balance}" in gold
         //   insufficient — "{balance} / {cost} needed" in red
         const balanceEl    = document.getElementById('bfs-souls-balance');
-        if (balanceEl) balanceEl.classList.toggle('hidden', _isWeekBoss(cfg) || _isAutoBoss(cfg));   // W1070 · W1191 — nothing to pay now
+        if (balanceEl) balanceEl.classList.toggle('hidden', _isWeekBoss(cfg) || _isAutoBoss(cfg) || _isHolidayBoss(cfg));   // W1070 · W1191 — nothing to pay now
         const balanceNumEl = document.getElementById('bfs-souls-balance-num');
         const balanceLabelEl = balanceEl ? balanceEl.querySelector('.bfs-souls-balance__label') : null;
         if (balanceEl && balanceNumEl) {
@@ -71681,7 +72019,8 @@
     //   Rare mercy        — Rare or Ultra resets this counter.
     //   Ultra mercy       — only Ultra resets this counter.
     const mercyEl = document.getElementById('bfs-mercy');
-    if (mercyEl) {
+    try { const ms = mercyEl && mercyEl.closest('.bfs-section--mercy'); if (ms) ms.classList.toggle('hidden', _isHolidayBoss(cfg)); } catch (_) {}   // no relics, so no relic mercy
+    if (mercyEl && !_isHolidayBoss(cfg)) {
       try {
         const m = getDropPityDisplay(id);
         // W827 (Train 2, L12) — the reset rules lived only in title attrs,
@@ -71790,7 +72129,7 @@
     const rankPill = document.getElementById('bfs-defeated-rank-pill');
     if (rankPill) {
       const rank = (cfg.rank || 'E').toUpperCase();
-      rankPill.textContent = rank + '-Rank · Defeated';
+      rankPill.textContent = rank === 'H' ? 'Holiday Gate · Beaten' : rank + '-Rank · Defeated';
       rankPill.setAttribute('data-rank', rank);
     }
 
@@ -71870,7 +72209,7 @@
     const ctaBtn     = document.getElementById('bfs-defeated-hunt-again');
     const ctaFoot    = document.getElementById('bfs-defeated-cta-foot');
     if (ctaSection) ctaSection.classList.remove('hidden');
-    if (ctaBtn) ctaBtn.classList.toggle('hidden', _isWeekBoss(cfg) || _isAutoBoss(cfg));   // W1070 · W1191 — never hunted again by hand
+    if (ctaBtn) ctaBtn.classList.toggle('hidden', _isWeekBoss(cfg) || _isAutoBoss(cfg) || _isHolidayBoss(cfg));   // W1070 · W1191 — never hunted again by hand
     if (ctaBtn) {
       ctaBtn.setAttribute('data-boss-id', id);
       const cost = (typeof engageCostSouls === 'function') ? engageCostSouls(cfg.rank) : 0;
@@ -71906,6 +72245,7 @@
         ctaFoot.textContent = canEngageBossNow(id, cfg).reason || '';
         return;
       }
+      if (_isHolidayBoss(cfg)) { ctaFoot.textContent = canEngageBossNow(id, cfg).reason || ''; return; }   // the Holiday Gate
       if (_isAutoBoss(cfg)) { ctaFoot.textContent = AUTO_BOSS_GATE.reason; return; }   // W1191
       const cadenceNote = cadence === 'weekly' ? "next weekend's hunt"
                         : cadence === 'triweekly' ? 'the next qualifying ' + unit
@@ -76075,6 +76415,7 @@
     B: { header: 'B-RANK DUNGEON', flavor: '' },
     A: { header: 'A-RANK DUNGEON', flavor: '' },
     S: { header: 'S-RANK DUNGEON', flavor: '' },
+    H: { header: 'HOLIDAY GATE', flavor: '' },   // Christmas 2026
   };
 
   // ═══════════════════════════════════════════════════════════
@@ -76184,7 +76525,7 @@
   // the Holiday gate opens only during seasonal events (owner adds bosses + dates
   // near each holiday); the Members gate opens The Grinning God raid (W693 flips
   // _GRINNING_GOD_LIVE true once the raid + N-hunter model land).
-  const _HOLIDAY_GATE_OPEN = false;
+  // (the Holiday Gate's open days: _holidayLive, with its bosses)
   const _GRINNING_GOD_LIVE = true;   // W696 — GO-LIVE: boss art in, backend deployed (migrations 0037-0039, worker 6227f43a)
   function _isMemberNow() {
     try { return !!(window.Auth && typeof Auth.isMember === 'function' && Auth.isMember()); } catch (_) { return false; }
@@ -76193,10 +76534,11 @@
     try {
       const holiday = gateView.querySelector('.gate-cell--holiday');
       if (holiday) {
-        holiday.classList.toggle('gate-cell--open', _HOLIDAY_GATE_OPEN);
+        const hOpen = _holidayLive();
+        holiday.classList.toggle('gate-cell--open', hOpen);
         const lbl = holiday.querySelector('.gate-cell-lock-label');
         if (lbl) lbl.textContent = 'Opens during holidays';
-        holiday.setAttribute('aria-label', 'Holiday gate — opens during seasonal events');
+        holiday.setAttribute('aria-label', hOpen ? 'Enter the Holiday Gate' : 'Holiday gate — opens during seasonal events');
       }
       const members = gateView.querySelector('.gate-cell--members');
       if (members) {
@@ -76377,14 +76719,21 @@
         if (kind === 'holiday') {
           // W701 — a bottom toast clipped off both screen edges here (owner couldn't read
           // it); use the centered tap-to-continue notice card so the message is fully visible.
-          if (!_HOLIDAY_GATE_OPEN) {
+          if (!_holidayLive()) {
             if (typeof showNoticeCard === 'function') {
               showNoticeCard({ title: 'Holiday Gate', body: 'This gate opens only during seasonal events — check back around the holidays.' });
             } else if (typeof showHabitToast === 'function') {
               showHabitToast('The Holiday Gate opens only during seasonal events — check back around the holidays.');
             }
           }
-          // (when a holiday is live, open its dungeon here — owner wires content later)
+          // Christmas 2026: the gate opens its two bosses (rank 'H'), through the rank dungeon's own view
+          else {
+            currentDungeonRank = 'H';
+            questsGateExpanded = true;
+            renderQuestsPanel();
+            try { _holidayTick(); } catch (_) {}
+            _holRefresh().then(function () { try { if (currentDungeonRank === 'H') renderBossesPanel('H'); } catch (_) {} });
+          }
           return;
         }
         if (kind === 'members') {

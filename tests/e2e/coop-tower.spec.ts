@@ -246,6 +246,8 @@ test.describe('W1434 — Co-op Gates', () => {
     await expect(res.locator('.ct-cell').nth(0)).toContainText('5');
     await expect(res.locator('.ct-cell').nth(1)).toContainText('+1');
     await expect(res.locator('.ct-cell').nth(2)).toContainText('+1,500');   // W1435: 1,500 souls every kill
+    await expect(res.locator('.ct-grid4 .ct-cell')).toHaveCount(3);   // owner 2026-12-06: "Remove xp" — no XP cell, a gate never pays XP
+    await expect(res.locator('.ct-grid4')).not.toContainText('XP');
     await expect(res.locator('.ct-kc')).toHaveText('KILL 1');
     await expect(res.locator('.ct-nodrop')).toHaveText('No drop this kill.');
     // the mock never pays
@@ -343,6 +345,92 @@ test.describe('W1434 — Co-op Gates', () => {
     await expect(page.locator('#ct-moves .ct-downnote span')).toHaveText('1 round to be lifted');
     await expect(page.locator('#ct-moves .ar-bmove')).toHaveCount(0);
     await expect(page.locator('#ct-line')).toHaveText('You are down. bartholomew can lift you.');
+  });
+
+  // Owner 2026-12-06: "we didn't know who was attacking so there needs to be both of our avatars on the screen moving to
+  // show the attacks". Both hunters stand on the stage in their own looks with their names; the one who acts steps in and
+  // the cut runs from their side, the one who is hit flinches, a downed one kneels with its count, an out one greys.
+  test('both hunters on the stage: their looks and names, the swing, the flinch, down and out', async ({ page }) => {
+    await boot(page);
+    await page.evaluate(() => localStorage.setItem('hb_avatar_skin', 'avatar-skin-tempest.png'));
+    await page.evaluate(() => (window as any).__coopTower.mockRoom({ fast: true }));
+    const me = page.locator('#ct-stand-h0'), ally = page.locator('#ct-stand-h1');
+    await expect(me).toBeVisible();
+    await expect(ally).toBeVisible();
+    await expect(me).toHaveClass(/\bl\b/);
+    await expect(ally).toHaveClass(/\br\b/);
+    await expect(ally.locator('img')).toHaveAttribute('src', 'avatar-skin-huntmaster.png');
+    await expect(ally.locator('.ct-hnm')).toHaveText('julius');
+    await expect(me.locator('.ct-hnm')).not.toHaveText('');
+    await expect(me).toHaveClass(/tgt/);   // the call names you: your figure is marked too
+    // a hunter's look comes from the room's seat; a bad value is never used as a path
+    expect(await page.evaluate(() => (document.querySelector('#ct-stand-h0 img') as HTMLImageElement).getAttribute('src'))).toMatch(/^avatar[a-z0-9_-]*\.png$/i);
+    // inside the stage, under the boss's plate and clear of the moves
+    const box = await page.evaluate(() => {
+      const r = (s: string) => document.querySelector(s)!.getBoundingClientRect();
+      return { st: r('#ct-stage'), a: r('#ct-stand-h0'), b: r('#ct-stand-h1'), plate: r('#ct-fplates'), moves: r('#ct-moves') };
+    });
+    for (const h of [box.a, box.b]) {
+      expect(h.bottom).toBeLessThanOrEqual(box.st.bottom + 1);
+      expect(h.top).toBeGreaterThan(box.plate.bottom);
+      expect(h.bottom).toBeLessThan(box.moves.top);
+      expect(h.left).toBeGreaterThanOrEqual(-1);
+      expect(h.right).toBeLessThanOrEqual(393 + 1);
+    }
+    // you swing: you step in and the cut runs from your side; the boss hits your ally: your ally flinches
+    await page.evaluate(() => {
+      const w = window as any; w.__seen = [];
+      const mo = new MutationObserver((ms) => ms.forEach((m) => {
+        const el = m.target as HTMLElement;
+        if (m.type === 'attributes' && el.classList) ['ct-lunge', 'ct-flinch'].forEach((c) => { if (el.classList.contains(c)) w.__seen.push(el.id + ':' + c); });
+        if (m.type === 'childList') m.addedNodes.forEach((n: any) => { if (n.classList && n.classList.contains('ct-slash')) w.__seen.push('slash:' + n.className); });
+      }));
+      mo.observe(document.getElementById('ct-stage')!, { subtree: true, attributes: true, attributeFilter: ['class'], childList: true });
+      w.__coopTower.play([{ t: 'hit', who: 'h0', target: 'f0', amt: 64, move: 'Slash' }, { t: 'hit', who: 'f0', target: 'h1', amt: 30, move: 'Cut' }]);
+    });
+    await expect.poll(() => page.evaluate(() => (window as any).__seen.join(' ')), { timeout: 6_000 }).toContain('ct-stand-h1:ct-flinch');
+    const seen = await page.evaluate(() => (window as any).__seen as string[]);
+    expect(seen).toContain('ct-stand-h0:ct-lunge');
+    expect(seen).toContain('slash:ct-slash me');
+    expect(seen).not.toContain('ct-stand-h1:ct-lunge');
+    expect(seen).not.toContain('ct-stand-h0:ct-flinch');
+    // down: the ally kneels with its count; you hold: HOLD over you; the lift stands them up; out: grey
+    const v = JSON.parse(JSON.stringify(DOWN));
+    v.hunters[0].avatar = 'avatar-skin-tempest.png'; v.hunters[0].hold = 2;
+    v.hunters[1].avatar = 'avatar-skin-huntmaster.png';
+    await page.evaluate((x) => (window as any).__coopTower.render(x), v);
+    await expect(page.locator('#ct-stand-h1')).toHaveClass(/\bdown\b/);
+    await expect(page.locator('#ct-stand-h1 .ct-htag')).toHaveText('DOWN 2');
+    await expect(page.locator('#ct-stand-h1 .ct-hnm')).toHaveText('bartholomew');
+    await expect(page.locator('#ct-stand-h0 .ct-htag')).toHaveText('HOLD');
+    await page.evaluate(() => (window as any).__coopTower.play([{ t: 'revive', who: 'h0', target: 'h1', item: 'revive', name: 'Revive', amt: 78, hp: 78 }]));
+    await expect(page.locator('#ct-stand-h1')).not.toHaveClass(/\bdown\b/);
+    await page.evaluate(() => (window as any).__coopTower.play([{ t: 'ko', target: 'h1' }]));
+    await expect(page.locator('#ct-stand-h1')).toHaveClass(/\bout\b/);
+    // no look on the seat: the ally's initial, never a broken picture
+    const bare = JSON.parse(JSON.stringify(DOWN)); bare.hunters[1].avatar = '../x.png';
+    await page.evaluate((x) => (window as any).__coopTower.render(x), bare);
+    await expect(page.locator('#ct-stand-h1 img')).toHaveCount(0);
+    await expect(page.locator('#ct-stand-h1 .ct-mono')).toHaveText('B');
+  });
+
+  test('the two hunters fit a 320 phone: inside the stage, clear of the moves', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
+    await boot(page);
+    await page.evaluate(() => (window as any).__coopTower.mockRoom({ fast: true }));
+    await expect(page.locator('#ct-stand-h1')).toBeVisible();
+    const box = await page.evaluate(() => {
+      const r = (s: string) => document.querySelector(s)!.getBoundingClientRect();
+      return { st: r('#ct-stage'), a: r('#ct-stand-h0'), b: r('#ct-stand-h1'), plate: r('#ct-fplates'), moves: r('#ct-moves') };
+    });
+    for (const h of [box.a, box.b]) {
+      expect(h.bottom).toBeLessThanOrEqual(box.st.bottom + 1);
+      expect(h.top).toBeGreaterThan(box.plate.bottom);
+      expect(h.left).toBeGreaterThanOrEqual(-1);
+      expect(h.right).toBeLessThanOrEqual(321);
+    }
+    expect(box.a.right).toBeLessThan(box.b.left);
+    expect(await offSide(page)).toEqual([]);
   });
 
   test('EXIT steps back: the battle to Co-op Gates, Co-op Gates to home', async ({ page }) => {

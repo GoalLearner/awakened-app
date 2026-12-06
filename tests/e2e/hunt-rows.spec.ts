@@ -7,6 +7,8 @@
  */
 import { test, expect, Page } from '@playwright/test';
 import { habitsOn } from './habits-on';
+// 2026-12-06 — written before the Holiday Gate: its two bosses would fall on these step counts too, so it stays shut here
+test.beforeEach(async ({ page }) => { await page.addInitScript(() => { (window as any).__holidayOff = true; }); });
 
 test.use({ viewport: { width: 393, height: 852 } });
 test.use(habitsOn);   // 4.0 — the hunt row is the habits screen's: the Hunts tab draws Ready, the longer hunts and the co-op itself

@@ -77,13 +77,15 @@ const CARD_BG_IDS = [
   'bg-allmega', 'bg-collog', 'bg-streak30',
   // W1435 — The Gatewarden's card background (Co-op Gate 1 drop, 1 in 50)
   'bg-gatewarden',
+  // The Holiday Gate (Christmas 2026): Silent Night, one of its four drops
+  'bg-yuletide',
 ] as const;
 
 // W1146 — the Wardrobe's card look (the W1143 client catalogs): the medallion frame, the ink the
 // name is written in, the aura around the medallion. Phone-claimed like the earned looks the phone
 // claims; the server allow-lists the ids so an unknown one never propagates. null = the default.
 const CARD_FRAME_IDS = ['gilded', 'rankforged', 'obsidian', 'runebound', 'eclipse'] as const;
-const CARD_INK_IDS = ['ivory', 'gold', 'violet', 'teal', 'ember', 'rose', 'frost', 'dawn', 'void', 'stardust'] as const;
+const CARD_INK_IDS = ['ivory', 'gold', 'violet', 'teal', 'ember', 'rose', 'frost', 'dawn', 'void', 'stardust', 'yuletide'] as const;   // yuletide — the Holiday Gate's flashing ink
 const CARD_AURA_IDS = ['none', 'motes', 'embers', 'storm', 'void', 'stardust'] as const;
 // W1348 — the title's colour adds Flames (the reward for beating floor 102, the King Black Dragon): a title-only effect,
 // not one of the name's inks.
