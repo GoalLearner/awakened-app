@@ -39451,8 +39451,7 @@ html.v4 #hunt-row.hunt-row--idle .hunt-row-idle-text b{font-weight:700;color:#f5
 .pkb-stage > canvas.bf-3d-canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
 .pkb-stage.bf-3d .pkb-spot .spr, .pkb-stage.bf-3d .pkb-spot .plat, .pkb-stage.bf-3d .pkb-spot .aura { opacity: 0 !important; }
 /* Phase 2: a fighter in Rive mode draws its rig on a canvas over its (hidden) picture; the rig owns its hit flash */
-.pkb-spot .spr > canvas.bf-rive { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; visibility: hidden; }
-.pkb-spot.rive-on .spr > canvas.bf-rive { visibility: visible; }   /* hidden until the rig has drawn (an empty canvas read as a black box) */
+.pkb-spot .spr > canvas.bf-rive { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }   /* see-through until the rig draws */
 .pkb-spot.rive-on .spr > img, .pkb-spot.rive-on .spr > .bf-flash { opacity: 0 !important; }
 .pkb-stage > .bf-stageflash { position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: #fff; opacity: 0; pointer-events: none; z-index: 9; }
 @media (prefers-reduced-motion: no-preference) {
@@ -39473,3 +39472,36 @@ html.v4 #hunt-row.hunt-row--idle .hunt-row-idle-text b{font-weight:700;color:#f5
   76% { opacity: 1; }
   100% { opacity: 0; transform: translate(-50%, var(--bf-num-rise, -34px)) scale(var(--bf-num-crit, 1.2)); }
 }
+
+/* RIVE REWARDS (branch rive-rewards, lib/rewardRive.js) — the relic reveal rig and the rank rig.
+   Reveal: while the rig plays, the screen's card (and its window and buttons) waits invisible under it, in place, so the
+   rig's settled card lands exactly on it; on .is-card-revealed it fades in as the rig fades out and is removed. No
+   looping pulse on the card in this mode (play, then rest: W714). */
+.reveal-overlay--rive .reveal-card,
+.reveal-overlay--rive .reveal-compare,
+.reveal-overlay--rive .reveal-actions {
+  opacity: 0 !important;
+  transform: none !important;
+  animation: none !important;
+  pointer-events: none;
+  transition: opacity 280ms ease;
+}
+.reveal-overlay--rive.is-card-revealed .reveal-card,
+.reveal-overlay--rive.is-card-revealed .reveal-compare,
+.reveal-overlay--rive.is-card-revealed .reveal-actions { opacity: 1 !important; pointer-events: auto; }
+.reveal-overlay--rive .reveal-card-art-img,
+.reveal-overlay--rive .reveal-slot-icon { animation: none; opacity: 1; }
+.reveal-overlay--rive .reveal-systemline,
+.reveal-overlay--rive .reveal-particles { display: none; }
+.reveal-overlay .rr-rive { z-index: 3; }
+/* Rank: the badge's own letter steps aside while the rig draws it (the badge frame stays). */
+.rankup-badge-hero.rr-letter-off { color: transparent !important; }
+.rankup-screen .rr-rive, .divup .rr-rive { z-index: 5; }
+/* Reduced motion: no rigs; the relic card and the rank badge fade in instead of scaling. */
+@media (prefers-reduced-motion: reduce) {
+  .reveal-overlay--showing .reveal-card { animation: rr-fade 300ms ease both !important; transform: none !important; }
+  .reveal-card-art-img, .reveal-slot-icon { animation: rr-fade 300ms ease both !important; }
+  .rankup-badge-hero,
+  .rankup-screen.rank-splus .rankup-badge-hero { animation: rr-fade 300ms ease 120ms both !important; }
+}
+@keyframes rr-fade { from { opacity: 0; } to { opacity: 1; } }

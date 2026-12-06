@@ -88,9 +88,13 @@ Copy `build/<id>.riv` to `assets/rive/<id>.riv` and list the id in `assets/rive/
 { "characters": ["eternal_juggernaut", "avatar-base"] }
 ```
 
-`--publish` needs a signed-in CLI (`rive login` prints a code to approve in a browser). On the free plan a publish
-counts toward the monthly publish allowance and Rive marks the file with its splash flag; the web runtime this game
-uses (2.57.1) was checked and draws no splash.
+`--publish` needs a signed-in CLI (`rive login` prints a code to approve in a browser). Publish only from a paid
+plan: a file exported on the Free plan carries Rive's splash card (artboards Watermark, NuRiveWordmark01,
+NuRiveBrandmark01), which the runtime draws as about 2.2 s of opaque black every time the file loads. The splash is
+baked into the file when it is exported; the runtime never checks the account, so a file exported on a paid plan stays
+clean after the plan ends. The game refuses a file that carries the splash (see "The splash guard" below), and
+`tests/e2e/reward-rive.spec.ts` fails if any file in `assets/rive/` carries it. All four rigs were exported on the
+Cadet plan on 2026-12-05.
 
 To tune one by hand in the editor instead: `rive push` (signed in) sends the project to your Rive account, where it
 opens as a normal editable file. Changes made there do not flow back into `build_rig.py`; export the `.riv` from the
@@ -112,24 +116,29 @@ Run the app locally (`node serve.mjs`), open floor 103 (or any fight with that c
 
 ### How a rig comes on, and when it gives up
 
-- The rig loads and draws its first frames in a holder off the edge of the screen. Only when its canvas really shows
-  the fighter (clear top corners, a painted middle) does it move into the fighter's box and the picture step aside.
-  A rig that has not drawn by `BATTLE_FEEL.rive.firstDrawMs` (6 s) gives up and the picture stays.
+- The rig's canvas goes straight into the fighter's box, see-through until the rig draws, with the picture under it.
+  When the canvas really shows the fighter (clear top corners, a painted middle) the picture steps aside. A rig that
+  has not drawn within `BATTLE_FEEL.rive.firstDrawMs` (3 s) of its file loading gives up and the picture stays.
+- The splash guard: the file's bytes are read alongside the load (from the browser's cache). A file that carries
+  Rive's Free-plan splash never takes over its fighter, and the console names it.
 - The skinned parts (arms, chains, cape) are drawn through one WebGL context the runtime makes for itself. If there is
   no WebGL, or the browser takes that context back (memory pressure on a phone), every rig hands back its picture for
   the rest of the session, so no fighter is ever left without arms.
 - `FighterRive.warm()` runs from the fight's intro screen: one throwaway draw off the screen, once per session, so
-  the GPU builds its shaders while a still screen is up.
+  the runtime, the file and the first draw are ready when the fight mounts. Measured at 390x844 with a 4x slower CPU,
+  in the game on floor 103: the rigs take over from the pictures at 708 / 840 ms after the mount with it, 865 / 1009
+  ms without.
 
-### Known rough edge: a black flash on Windows Chrome
+### Solved: the "black flash on Windows Chrome" was Rive's Free-plan splash
 
-On the Windows PC this was built on (desktop Chrome, two GPUs), the fighter area shows black boxes for about 1 to 2 s
-at the moment the rigs first appear in a fight; every trade after that is clean. It shows on the real screen and in
-Chrome's screen recording, but Chrome's screenshots miss it. Tried without success: hiding the canvas (visibility, opacity), a CPU canvas,
-no drop shadow, the low-power GPU, its own layer (`will-change`), `contain: paint`. The warm-up above cut it from
-about 2.5 s to about 1.2 s. Not checked yet on an iPhone, where the game really runs: look for it on the first
-TestFlight build that carries the rigs. If it shows there too, set `BATTLE_FEEL.rive.enabled = false` (every fighter
-goes back to its picture) until it is solved.
+Early builds showed black boxes in the fighter area for 1 to 2 s when the rigs first appeared in a fight. This was
+never Chrome, the GPU or shader compiling: the rigs had been exported on Rive's Free plan, and every Free-plan .riv
+carries Rive's splash card, which the runtime draws as an opaque black card for about 2.2 s each time a file loads.
+Everything tried against it at the time (hiding the canvas, a CPU canvas, the low-power GPU, a layer of its own,
+`contain: paint`, loading the rig off the screen and waiting) was aimed at the wrong cause, and is gone. On 2026-12-05
+all four rigs were re-exported on the Cadet plan: no splash artboards in the files, and in the game at 4x throttle the
+rig canvases never show more than 3 to 4% near-black pixels (the Juggernaut's dark armour) from the first frame on.
+Not yet checked on an iPhone: look at the first TestFlight build that carries these files.
 
 ## Performance notes
 
@@ -144,3 +153,34 @@ goes back to its picture) until it is solved.
 
 `scripts/prep-local-build.sh` already copies `lib/rive/`, `assets/rive/manifest.json` and any `assets/rive/*.riv`
 into the bundle. No native build change is needed: Rive here is a web runtime inside the existing WKWebView.
+
+## The reward rigs (relic reveal, rank-up): lib/rewardRive.js
+
+Two more rigs, built the same way (`tools/rive/build_reward_rigs.py relic_reveal|rank_up`, sources in
+`assets/rive-src/<rig>/rig/`, listed under `rewards` in `assets/rive/manifest.json`).
+
+- `relic_reveal` (600 x 800), state machine `Reveal`: number `rarity` (0 common, 1 rare, 2 ultra-rare, 3 mythic),
+  triggers `open`, `skip`; events `burst` (the haptic) and `settled`. A tear opens in the air, the card flips out and
+  lands. Higher tiers build longer, burst bigger and get a stronger haptic; common is under a second. The relic's
+  picture is a referenced image (`relic`) the app supplies at runtime, so there is one file for every relic.
+- `rank_up` (768 x 768), state machine `Rank`: numbers `fromRank`, `toRank` (0 E .. 6 S+), `division` (0 a new letter,
+  1 II, 2 I), bool `marks`, trigger `play`; events `impact` (the fanfare and heavy haptic) and `settled`. The old letter
+  cracks along four lines, breaks into seven shards and the new letter settles with a shock ring; a division-up is the
+  short version. The letters are pictures the app draws at runtime in the screen's own font and colour (`letterOld`,
+  `letterNew`), so the rig matches Cinzel without the font in the file.
+- Hooks: `openCardRevealModal` (every relic reveal: solo kills, co-op hunts, Worldgate, Co-op Gates, Ascent),
+  `showRankUpScreen`, `showDivisionScreen`. A tap during a reveal fires `skip`.
+- Play, then rest: on `settled` the rig is paused, the screen's own card or letter is shown, and the rig is torn down.
+  Measured: no draws and about 0.05% CPU after it rests.
+- Kill switches: `BATTLE_FEEL.rive.drops.enabled`, `BATTLE_FEEL.rive.rankUp.enabled`. `drops.tiers` lists the tiers
+  that get the rig; mythic keeps its own Eclipse Coronation unless added. Reduced motion never starts a rig (the
+  screens fade in instead).
+- Size: the canvas is only the on-screen part of the rig's box, and the relic rig draws at 1.5x (`drops.dprCap`).
+- **The splash guard:** before loading anything, the module checks the file for Rive's Free-plan splash. A file that
+  carries it is not used, the screen keeps its own animation, and the console names the file. The shipped files are
+  Cadet exports with no splash, so both rigs play.
+- To look at them on a phone: Settings > HELP & ABOUT > "Preview reward animations" (owner and mods). It plays three
+  relic reveals, a rank-up and both division screens, and saves nothing.
+- Clips without publishing: `rive <project> --commands=<file>` with `screenshot` and `advance` lines renders frames
+  headless (no publish); the builder's `--preview <state>` makes a copy that starts in a given state.
+

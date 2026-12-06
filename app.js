@@ -8252,7 +8252,7 @@
       entry.discovered = true; entry.count = (entry.count || 0) + 1;
       if (first) { entry.first_acquired_date = getDeviceLocalDate(); try { _stampRelicArchiveNew(card.id); } catch (_) {} }
       inv.cards[card.id] = entry;
-      if (first && !inv.reveal_queue.includes(card.id)) inv.reveal_queue.push(card.id);
+      if (first && !inv.reveal_queue.includes(card.id)) inv.reveal_queue.push(card.id); _rrWarm();
     }
     const sold = capped ? _sellCappedDrop(card) : 0;   // W1287 — a rare past its cap sells for souls
     persistInventory();
@@ -26047,7 +26047,7 @@
       if (_relicAlwaysMax(card.id)) { entry.upgrade_level = RELIC_UPGRADE_MAX; entry.mythic_max = 1; }   // nothing to refund
       if (first) { entry.first_acquired_date = getDeviceLocalDate(); try { _stampRelicArchiveNew(card.id); } catch (_) {} }
       inv.cards[card.id] = entry;
-      if (first && !inv.reveal_queue.includes(card.id)) inv.reveal_queue.push(card.id);
+      if (first && !inv.reveal_queue.includes(card.id)) inv.reveal_queue.push(card.id); _rrWarm();
     }
     const sold = capped ? _sellCappedDrop(card) : 0;
     persistInventory();
@@ -28883,7 +28883,7 @@
         inv.cards[id] = e;
         try { _stampRelicArchiveNew(id); } catch (_) {}
         if (!Array.isArray(inv.reveal_queue)) inv.reveal_queue = [];
-        if (!inv.reveal_queue.includes(id)) inv.reveal_queue.push(id);
+        if (!inv.reveal_queue.includes(id)) inv.reveal_queue.push(id); _rrWarm();
         n++;
       });
       if (n) {
@@ -29602,7 +29602,7 @@
 
     // Queue reveal modal for first-acquisition rare/ultra-rare drops.
     if (wasFirstAcquisition && !wasCapped && (dropped.rarity === 'rare' || dropped.rarity === 'ultra_rare' || dropped.rarity === 'mythic')) {
-      if (!inv.reveal_queue.includes(dropped.id)) inv.reveal_queue.push(dropped.id);
+      if (!inv.reveal_queue.includes(dropped.id)) inv.reveal_queue.push(dropped.id); _rrWarm();
     }
     // W1307 — a repeat copy reaches the feed too (the first copy posts from its reveal), a sold one with its souls.
     if (!(wasFirstAcquisition && !wasCapped)) { try { _postRepeatDrop(dropped, soldFor); } catch (_) {} }
@@ -32588,9 +32588,12 @@
   }
 
   let _revealCardId = null;   // W927 — the relic on screen, for EQUIP at the reveal
-  function openCardRevealModal(card) {
+  let _revealPv = null;   // the owner's Settings preview: called on close instead of the queue (see previewRewardAnimations)
+  function openCardRevealModal(card, opts) {
     const overlay = document.getElementById('reveal-overlay');
     if (!overlay) return;
+    const _pv = !!(opts && opts.preview);
+    _revealPv = _pv ? (opts.onClose || function () {}) : null;
     _revealActive = true;
     _stageBigMoment = true;   // W950
     document.body.classList.add('reveal-locked');
@@ -32602,7 +32605,7 @@
     // God's table is mythic-ONLY, so without this its (rarest-in-game) drops
     // would fall to the lesser card_drop row — the card_drop write below is
     // coordinated to skip mythic so there's exactly one row.
-    try {
+    if (!_pv) try {
       if (card && !card.earned && (card.rarity === 'ultra_rare' || card.rarity === 'mythic')) {   // W1358 — an earned relic is not a drop
         const _isMyth = card.rarity === 'mythic';
         recordGuildActivity('ultra_rare_drop', {
@@ -32628,7 +32631,7 @@
     // ultra-rare drops produce distinct nonces. The card.id is
     // used only as the LOCAL lookup key for the nonce map; the
     // nonce itself is random and reveals no card identity.
-    try {
+    if (!_pv) try {
       if (card && card.rarity === 'ultra_rare'
           && typeof _queuePublicAchievementEvent === 'function') {
         const nonce = _publicUltraRareNonce(card.id || null);
@@ -32649,7 +32652,7 @@
     // the three mythic weapons, each under its exact catalog name (MYTHIC_DROP_NAMES in
     // backend public-achievement-events.ts; tests/e2e/feed-drops.spec.ts keeps the two in step), so
     // nothing else is sent: one refused event would sink the whole batch beside it (W1117).
-    try {
+    if (!_pv) try {
       const _myCard = card && card.rarity === 'mythic' ? ((typeof CARDS !== 'undefined' && CARDS[card.id]) || card) : null;
       if (_myCard && ['nightfall_blade', 'reverie_staff', 'vigil_bow'].indexOf(_myCard.id) !== -1
           && typeof _queuePublicAchievementEvent === 'function') {
@@ -32673,7 +32676,7 @@
     // map. Gated to rarity === 'rare' so common drops never
     // surface publicly and the ultra-rare branch above stays
     // mutually exclusive (no double-submit).
-    try {
+    if (!_pv) try {
       if (card && card.rarity === 'rare'
           && typeof _queuePublicAchievementEvent === 'function') {
         const nonce = _publicRareNonce(card.id || null);
@@ -32702,9 +32705,10 @@
     const revealStats = document.getElementById('reveal-card-stats');
     if (revealStats) revealStats.innerHTML = cardStatBadgesHtml(card);
     // W927 — the comparison window + EQUIP / KEEP, right where the relic appears.
-    _revealCardId = card.id;
-    try { _markRelicSeen(card.id); } catch (_) {}   // W991 — the cinematic is a full-screen look
-    try {
+    _revealCardId = _pv ? null : card.id;
+    if (!_pv) { try { _markRelicSeen(card.id); } catch (_) {} }   // W991 — the cinematic is a full-screen look
+    if (_pv) { try { document.getElementById('reveal-compare').innerHTML = ''; document.getElementById('reveal-actions').classList.add('hidden'); } catch (_) {} }
+    else try {
       const cmp = relicCompare(card);
       const host = document.getElementById('reveal-compare');
       if (host) host.innerHTML = relicCompareHtml(cmp, 'strip');
@@ -32736,7 +32740,45 @@
     // acquisition cinematic reveals. The boss-defeated modal path
     // still uses celebrateRareDrop for duplicate rare/ultra drops
     // (they don't reach this modal).
+    try { if (_revealRive(card)) return; } catch (_) {}   // the relic reveal rig (lib/rewardRive.js); it hands back to the below on any failure
     try { if (card.rarity === 'mythic') { _runMegaReveal(card); } else { _runSigilBloom(card.rarity); } } catch (_) {}   // W296 — mythic = Eclipse Coronation
+  }
+
+  // RIVE REWARDS (branch rive-rewards) — the relic reveal rig: a tear opens in the air, the relic's card comes out of it,
+  // turns over and settles exactly where this screen's card sits; then the rig is removed (play, then rest: nothing keeps
+  // drawing) and the screen's own card, with its name, stats and EQUIP, fades in over it. A tap during it skips to the
+  // settled card. Rarity sets the build-up, the burst and the haptic. Off (BATTLE_FEEL.rive.drops.enabled = false), with
+  // reduced motion, without WebGL or on any failure: the reveal as it was (sigil bloom / Eclipse Coronation / plain).
+  /** A relic reveal or a rank moment is coming: warm the GPU for the reward rigs now, while a still screen is up. */
+  function _rrWarm() { try { if (window.RewardRive) setTimeout(function () { try { RewardRive.warm(); } catch (_) {} }, 400); } catch (_) {} }
+  let _revealRiveH = null;
+  const _RR_DROP_HAPTIC = ['LIGHT', 'MEDIUM', 'HEAVY', 'HEAVY'];
+  function _revealRive(card) {
+    if (!card || !window.RewardRive || !RewardRive.dropsOn(card.rarity)) return false;
+    const overlay = document.getElementById('reveal-overlay');
+    const cardEl = overlay && overlay.querySelector('.reveal-card');
+    if (!overlay || !cardEl) return false;
+    try { if (_revealRiveH) _revealRiveH.stop(); } catch (_) {}
+    overlay.classList.remove('is-card-revealed', 'is-bloom-ready', 'reveal-overlay--sigil');
+    overlay.classList.add('reveal-overlay--rive');
+    const h = RewardRive.playDrop({
+      host: overlay, card: cardEl, rarity: card.rarity, art: card.art_path,
+      onBurst: function (tier) {
+        try { _hapticTick(_RR_DROP_HAPTIC[tier] || 'MEDIUM'); } catch (_) {}
+        if (tier >= 3) setTimeout(function () { try { _hapticTick('SUCCESS'); } catch (_) {} }, 140);
+      },
+      onSettled: function () { if (_revealRiveH === h) _revealRiveH = null; overlay.classList.add('is-card-revealed'); },
+      onFail: function () {
+        if (_revealRiveH === h) _revealRiveH = null;
+        if (!overlay.classList.contains('reveal-overlay--rive') || overlay.classList.contains('is-card-revealed')) return;
+        overlay.classList.remove('reveal-overlay--rive');
+        if (!overlay.classList.contains('reveal-overlay--showing')) return;
+        try { if (card.rarity === 'mythic') _runMegaReveal(card); else _runSigilBloom(card.rarity); } catch (_) {}
+      },
+    });
+    _revealRiveH = h;
+    try { _playSigilBloomSfx(card.rarity); } catch (_) {}   // the reveal's own sound (rare and ultra-rare; silent for a common)
+    return true;
   }
 
   function closeCardRevealModal() {
@@ -32753,6 +32795,9 @@
       // reveal (if queued) starts clean.
       try { _teardownSigilBloom(); } catch (_) {}
       try { _teardownMegaReveal(); } catch (_) {}   // W296
+      try { if (_revealRiveH) _revealRiveH.stop(); } catch (_) {} _revealRiveH = null;
+      overlay.classList.remove('reveal-overlay--rive', 'is-card-revealed');
+      if (_revealPv) { const next = _revealPv; _revealPv = null; try { next(); } catch (_) {} return; }   // a preview: the queue is not its own
       // Pop the head of the queue and chain to the next one if any.
       const inv = getInventory();
       if (inv.reveal_queue && inv.reveal_queue.length > 0) {
@@ -32778,6 +32823,10 @@
     overlay.addEventListener('click', (e) => {
       if (e && e.target && e.target.closest && e.target.closest('.reveal-actions')) return;   // W927 — the buttons never fall through to dismiss
       if (!overlay.classList.contains('reveal-overlay--showing')) return;
+      if (overlay.classList.contains('reveal-overlay--rive') && !overlay.classList.contains('is-card-revealed')) {   // the rig: a tap skips to the settled card
+        if (_revealRiveH) { try { _revealRiveH.skip(); } catch (_) { overlay.classList.add('is-card-revealed'); } } else overlay.classList.add('is-card-revealed');
+        return;
+      }
       if (overlay.classList.contains('reveal-overlay--mythic')) { try { _megaPointerTap(); } catch (_) {} return; }   // W296
       const isSigil = overlay.classList.contains('reveal-overlay--sigil');
       const cardRevealed = overlay.classList.contains('is-card-revealed');
@@ -42108,7 +42157,7 @@
     const b = _progHold; _progHold = null;
     if (!b) return;
     const now = getRank(totalPoints), major = now.id !== b.rank.id;
-    if (major) levelUpQueue.push({ type: 'rank', rank: now, oldRankId: b.rank.id });
+    if (major) { levelUpQueue.push({ type: 'rank', rank: now, oldRankId: b.rank.id }); _rrWarm(); }
     try { const p = getPrestigeLevel(totalPoints); if (b.prestige != null && p > b.prestige) levelUpQueue.push({ type: 'prestige', level: p }); } catch (_) {}
     const ups = [];
     let statRose = false;
@@ -42128,6 +42177,7 @@
           const seen = d.majorRank + ':' + d.division;
           if (!_divSeen(seen)) {
             _divMarkSeen(seen);
+            _rrWarm();
             levelUpQueue.push({ type: 'subrank', label: d.fullLabel, tier: d.majorRank, n: d.divisionIndex, nextLetter: d.nextMajorRank || '',
               divisionXp: Math.max(0, Math.round((d.nextDivisionStartXp || 0) - (d.currentDivisionStartXp || 0))) });
             if (['C', 'B', 'A', 'S'].indexOf(d.majorRank) >= 0) { try { _reviewArm('rank', { rankLabel: d.fullLabel, points: totalPoints }); } catch (_) {} }
@@ -43115,6 +43165,30 @@
   //   ctx.oldRankId — the rank before this tap (from toggleHabit)
   //   ctx.gifted    — souls already granted on the first entry (carried
   //                   through the prelude re-entry so the grant runs once)
+  // RIVE REWARDS (branch rive-rewards) — the rank rig on the rank-up screen (lib/rewardRive.js): the old letter and its
+  // three lit marks crack and break apart, the new letter forms with its three marks empty (III). Until the rig has
+  // drawn, the badge shows the OLD letter (the picture the rig starts from); when it settles the badge's own new letter
+  // takes its place and the rig is removed (nothing keeps drawing). The fanfare and a heavy haptic land on the impact.
+  // Off (BATTLE_FEEL.rive.rankUp.enabled = false), reduced motion, no WebGL or any failure: the screen as it was.
+  let _rankRiveH = null;
+  function _rankBefore(id) { const i = RANKS.findIndex(function (r) { return r.id === id; }); return i > 0 ? RANKS[i - 1].id : id; }
+  function _rankHex(id) { return (RANK_EFFECTS[id] && RANK_EFFECTS[id].color) || _DIV_TIER_HEX[id] || '#8b5cf6'; }
+  function _rankRive(screen, badgeEl, rank, fromId, fx) {
+    try { if (_rankRiveH) _rankRiveH.stop(); } catch (_) {}
+    let landed = false;
+    const land = function () { if (landed) return; landed = true; try { playSfx('rank_fanfare'); } catch (_) {} try { _hapticTick('HEAVY'); } catch (_) {} };
+    const back = function () { badgeEl.textContent = rank.id; badgeEl.classList.remove('rr-letter-off'); };
+    badgeEl.textContent = fromId;
+    const h = RewardRive.playRank({
+      host: screen, letter: badgeEl, from: fromId, to: rank.id, division: 0, marks: true,
+      fromColor: _rankHex(fromId), toColor: fx.color, notBefore: 900,   // after the badge's own slam (0.35 s + 0.5 s)
+      onReady: function () { badgeEl.classList.add('rr-letter-off'); },
+      onImpact: land,
+      onSettled: function () { if (_rankRiveH === h) _rankRiveH = null; back(); },
+      onFail: function () { if (_rankRiveH === h) _rankRiveH = null; back(); land(); },
+    });
+    _rankRiveH = h;
+  }
   function showRankUpScreen(rank, prestigeLevel, ctx) {
     ctx = ctx || {};
     _stageBigMoment = true;   // W950
@@ -43139,7 +43213,8 @@
     // so even if a stat-up or achievement chime is queued from the
     // same tap, the priority gate suppresses them within the 800ms
     // window. Fires once per modal open. Respects soundEnabled.
-    try { playSfx('rank_fanfare'); } catch (_) {}
+    const _rrRank = !!(window.RewardRive && RewardRive.rankOn());   // the rank rig: the fanfare and a heavy haptic land on its impact instead
+    if (!_rrRank) { try { playSfx('rank_fanfare'); } catch (_) {} }
     const screen  = document.getElementById('rankup-screen');
     const fx      = isPrestige ? (RANK_EFFECTS['S+'] || RANK_EFFECTS['D']) : (RANK_EFFECTS[rank.id] || RANK_EFFECTS['D']);
     const daysActive = HABITS_ON ? Object.keys(completions).filter(d => completions[d].length > 0).length : _activeDayCount();
@@ -43152,6 +43227,8 @@
     // Badge
     const badgeEl = document.getElementById('rankup-badge');
     badgeEl.textContent = rank.id;
+    badgeEl.classList.remove('rr-letter-off');
+    if (_rrRank) { try { _rankRive(screen, badgeEl, rank, isPrestige ? 'S+' : (ctx.oldRankId || _rankBefore(rank.id)), fx); } catch (_) {} }
 
     // Top label
     const topLabel = document.getElementById('rankup-top-label');
@@ -43228,21 +43305,24 @@
     // W847 (V1d) — navigator.vibrate is a NO-OP in WKWebView; the app's biggest
     // ceremony fired dead haptics on every iOS device. _hapticTick routes to
     // real Capacitor Haptics (and keeps the vibrate fallback for web).
-    try { _hapticTick(isPrestige || rank.id === 'S+' ? 'SUCCESS' : rank.id === 'S' ? 'HEAVY' : 'MEDIUM'); } catch (_) {}
+    if (!_rrRank) { try { _hapticTick(isPrestige || rank.id === 'S+' ? 'SUCCESS' : rank.id === 'S' ? 'HEAVY' : 'MEDIUM'); } catch (_) {} }
 
     // W847 (V1c) — rank-up is the ladder's tier-2 peak. Arm here; the flush
     // fires when the WHOLE celebration chain (rank screen → achievement
     // toasts) has fully drained, via the queue-empty branches. E/D rank-ups
     // stay ask-free — too early.
-    if (isCPlus) {
+    if (isCPlus && !ctx.preview) {
       try { var _rmDiv = getRankDivisionInfo(totalPoints); _reviewArm('rank', { rankLabel: isPrestige ? 'S+' : ((_rmDiv && _rmDiv.fullLabel) || rank.id), points: totalPoints }); } catch (_) {}
     }
 
     const dismiss = () => {
+      try { if (_rankRiveH) _rankRiveH.stop(); } catch (_) {} _rankRiveH = null;
+      badgeEl.textContent = rank.id; badgeEl.classList.remove('rr-letter-off');
       screen.classList.add('ru-shake'); // clear any running shake
       screen.classList.add('hidden');
       document.querySelectorAll('.ru-particle,.ru-lightning,.ru-rain').forEach(el => el.remove());
       levelUpActive = false;
+      if (ctx.preview && typeof ctx.onClose === 'function') { try { ctx.onClose(); } catch (_) {} }
       drainLevelUpQueue();
     };
     document.getElementById('rankup-continue').onclick = dismiss;
@@ -43252,7 +43332,7 @@
     // this screen and Dismiss returns here — CONTINUE stays the one release.
     const _ruShare = document.getElementById('rankup-share');
     if (_ruShare) {
-      const _offer = !isPrestige && isCPlus;
+      const _offer = !isPrestige && isCPlus && !ctx.preview;
       _ruShare.classList.toggle('hidden', !_offer);
       if (_offer) { try { localStorage.setItem('hb_hr_offered_' + rank.id, '1'); } catch (_) {} }
       _ruShare.onclick = _offer ? function (e) {
@@ -49824,6 +49904,21 @@
     killFx();
 
     scr.classList.remove('hidden');
+    // RIVE REWARDS — the rank rig's short version over the letter (lib/rewardRive.js): the letter glows, a crack runs
+    // through it and heals as the mark lights (its impact lands with the mark, at 1.2 s). The ladder stays this screen's
+    // own (marks off in the rig). The letter shows until the rig has drawn and comes back when it settles.
+    let rrDiv = null;
+    if (!reduced && window.RewardRive && RewardRive.rankOn()) {
+      try {
+        rrDiv = RewardRive.playRank({
+          host: scr, letter: el.L, from: tier, to: tier, division: n, marks: false, fromColor: hex, toColor: hex, notBefore: 700,
+          onReady: function () { el.L.style.opacity = '0'; },
+          onImpact: function () { try { _hapticTick('HEAVY'); } catch (_) {} },
+          onSettled: function () { el.L.style.opacity = ''; },
+          onFail: function () { el.L.style.opacity = ''; rrDiv = null; },
+        });
+      } catch (_) { rrDiv = null; }
+    }
     anim(el.scrim, [{ opacity: 0 }, { opacity: 1 }], { duration: 320, easing: 'ease-out' });
     anim(el.stage, reduced ? [{ opacity: 0 }, { opacity: 1 }]
       : [{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }],
@@ -49864,7 +49959,7 @@
     });
     at(1080, () => { if (reduced) anim(el.N, [{ opacity: 1 }, { opacity: 0 }], { duration: 120 }); });
     at(1200, () => {
-      try { _hapticTick('MEDIUM'); } catch (_) {}
+      if (!rrDiv) { try { _hapticTick('MEDIUM'); } catch (_) {} }   // with the rig, its heavy haptic lands here instead
       try { el.N.getAnimations().forEach((a) => a.cancel()); } catch (_) {}
       strokes(3 - n);
       if (reduced) { anim(el.N, [{ opacity: 0 }, { opacity: 1 }], { duration: 200 }); }
@@ -49900,6 +49995,8 @@
     const close = function () {
       if (closed) return;
       closed = true;
+      try { if (rrDiv) rrDiv.stop(); } catch (_) {}
+      el.L.style.opacity = '';
       timers.forEach(clearTimeout);
       anims.forEach((a) => { try { a.cancel(); } catch (_) {} });
       scr.removeEventListener('click', close);
@@ -49942,9 +50039,37 @@
     };
     step(1);
   }
+  // RIVE REWARDS — owner only (Settings): the reward animations back to back, so a new build can be looked at without
+  // waiting for a drop or a rank: a common, a rare and an ultra-rare relic reveal, a rank-up to the next letter, then
+  // both division screens. Each goes on when the one before is dismissed. Grants nothing, posts nothing, saves nothing.
+  function previewRewardAnimations() {
+    const cards = (window.Drops && Drops.CARDS) ? Object.values(Drops.CARDS) : [];
+    const pick = function (rar) { return cards.find(function (c) { return c && c.rarity === rar && c.source_boss && c.art_path; }) || null; };
+    const relics = ['common', 'rare', 'ultra_rare'].map(pick).filter(Boolean);
+    let info = null;
+    try { info = getRankDivisionInfo(totalPoints); } catch (_) {}
+    const usable = !!(info && !info.isMax && info.majorRank && info.nextMajorRank);
+    const fromId = usable ? info.majorRank : 'D', toId = usable ? info.nextMajorRank : 'C';
+    const steps = relics.map(function (c) {
+      return function (next) { openCardRevealModal(c, { preview: true, onClose: function () { setTimeout(next, 280); } }); };
+    });
+    steps.push(function (next) {
+      const r = RANKS.find(function (x) { return x.id === toId; });
+      if (!r || levelUpActive) { next(); return; }
+      levelUpActive = true;
+      showRankUpScreen(r, null, { oldRankId: fromId, gifted: 0, preview: true, onClose: function () { setTimeout(next, 280); } });
+    });
+    steps.push(function () { previewRankCelebrations(); });
+    let i = 0;
+    const run = function () { const f = steps[i++]; if (f) f(run); };
+    run();
+  }
+  try { window.__previewRewardAnimations = previewRewardAnimations; } catch (_) {}
   function syncPreviewCelebrationsRow() {
     const row = document.getElementById('settings-preview-celebrations');
     if (row) row.classList.toggle('hidden', !_previewAllowed());
+    const rwRow = document.getElementById('settings-preview-rewards');   // Rive rewards — same owner gate
+    if (rwRow) rwRow.classList.toggle('hidden', !_previewAllowed());
     const rateRow = document.getElementById('settings-preview-rating');   // W974 — same owner gate
     if (rateRow) rateRow.classList.toggle('hidden', !_previewAllowed());
     const wgmRow = document.getElementById('settings-preview-wgmvp');   // W975 — same owner gate
@@ -51912,6 +52037,7 @@
             const seenKey = newDivInfo.majorRank + ':' + newDivInfo.division;
             if (!_divSeen(seenKey)) {
               _divMarkSeen(seenKey);
+              _rrWarm();
               levelUpQueue.push({
                 type: 'subrank',
                 label: newDivInfo.fullLabel,
@@ -88927,6 +89053,13 @@
         if (!_previewAllowed()) return;
         try { closeSettings(); } catch (_) {}
         setTimeout(function () { try { previewRankCelebrations(); } catch (_) {} }, 280);
+      });
+      // Rive rewards — owner-only: the relic reveals, a rank-up and the division screens; saves nothing.
+      const rwPreviewRow = document.getElementById('settings-preview-rewards');
+      if (rwPreviewRow) rwPreviewRow.addEventListener('click', function () {
+        if (!_previewAllowed()) return;
+        try { closeSettings(); } catch (_) {}
+        setTimeout(function () { try { previewRewardAnimations(); } catch (_) {} }, 280);
       });
       // W1083 — owner-only: the solo tally, then the co-op tally; saves nothing.
       const hrPreviewRow = document.getElementById('settings-preview-hunts');

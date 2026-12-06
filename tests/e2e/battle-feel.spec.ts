@@ -376,6 +376,32 @@ test.describe('battle feel (Phase 2, Rive) @390x844 touch', () => {
     await shot(page, 'p2-rive-mode-stand-in');
   });
 
+  test('a rig file with the Rive Free-plan splash never takes over its fighter, and the console says why', async ({ page }) => {
+    const errs: string[] = [];
+    page.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });
+    await page.addInitScript(() => {
+      const w = window as any; w.__rigs = [];
+      w.rive = { RuntimeLoader: { setWasmUrl() {} }, Rive: function (this: any, o: any) {
+        const self = this; self.src = o.src; self.stateMachineInputs = () => []; self.cleanup = () => {}; self.resizeDrawingSurfaceToCanvas = () => {};
+        const g = o.canvas.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(o.canvas.width / 4, o.canvas.height / 4, o.canvas.width / 2, o.canvas.height / 2);
+        w.__rigs.push(self); setTimeout(() => o.onLoad && o.onLoad(), 0);
+      } };
+    });
+    await page.route(/assets\/rive\/[^/]+\.riv/, (r) => r.fulfill({ contentType: 'application/octet-stream', body: Buffer.from('RIVE....Watermark....') }));
+    await boot(page, 37);
+    await page.evaluate(() => { (window as any).BATTLE_FEEL.rive.needsGL = false; });
+    await intoFight(page, 37);
+    const ids = await page.evaluate(() => [...document.querySelectorAll('#pkb-stage .pkb-spot')].map((s) => (window as any).FighterRive.idFor(s)));
+    await page.route('**/assets/rive/manifest.json', (r) => r.fulfill({ contentType: 'application/json', body: JSON.stringify({ characters: ids }) }));
+    await page.evaluate(() => { (window as any).FighterRive._resetManifest(); (window as any).BattleFeel.attach(document.getElementById('pkb-stage')); });
+    await page.waitForFunction(() => [...document.querySelectorAll('#pkb-stage .pkb-spot')].every((s) => (window as any).FighterRive.state(s) === 'static'));
+    await page.waitForTimeout(600);
+    expect(await page.evaluate(() => [...document.querySelectorAll('#pkb-stage .pkb-spot')].map((s) => (window as any).FighterRive.state(s)))).toEqual(['static', 'static']);
+    expect(await page.locator('#pkb-stage canvas.bf-rive').count()).toBe(0);
+    expect(await page.evaluate(() => [...document.querySelectorAll('#pkb-stage .pkb-spot .spr > img')].map((i) => getComputedStyle(i).opacity))).toEqual(['1', '1']);
+    expect(errs.some((e) => /carries the Rive Free-plan splash/.test(e))).toBe(true);
+  });
+
   test('the real runtime loads its wasm from the app (no CDN); a listed rig with no file falls back to the picture', async ({ page }) => {
     const reqs: string[] = [];
     page.on('request', (r) => reqs.push(r.url()));
