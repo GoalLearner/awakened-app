@@ -30,6 +30,7 @@ interface Fx {
 
 async function boot(page: Page, fx: Fx) {
   await page.addInitScript((f: Fx) => {
+    (window as any).__holidayOff = true;   // W1463 — written before the Holiday Gate: its Wardrobe group would lead the Looks
     const css = '#awakened-splash,#fri-challenge-overlay,#fri-challenge-modal,#upd-banner{display:none!important;visibility:hidden!important;pointer-events:none!important}';
     const inject = () => {
       const root = document.head || document.documentElement;

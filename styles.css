@@ -35522,6 +35522,10 @@ button.mx-sh { cursor: pointer; min-height: 40px; }
 /* W1288 — Yours Alone: a one-of-one look, centred on its own row */
 #wd-sheet.wx .wx-only { grid-template-columns: repeat(6, minmax(0,1fr)); }
 #wd-sheet.wx .wx-only .wx-sk:first-child { grid-column: 3 / span 2; }
+/* W1463 — Holiday 2026: the two Holiday Gate looks, a centred pair (one, centred, once the gate closes) */
+#wd-sheet.wx .wx-hol .wx-sk:first-child { grid-column: 3 / span 2; }
+#wd-sheet.wx .wx-hol .wx-sk:only-child { grid-column: 4 / span 2; }
+#wd-sheet.wx .wx-sec-hol span { color: #e5484d; }
 .wx-sk:active, .wx-lk:active { transform: scale(.94); }
 .wx-sk-port { position: relative; width: 80px; height: 80px; }
 .wx-ring { position: absolute; inset: 0; transform: rotate(-90deg); overflow: visible; }

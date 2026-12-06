@@ -69906,7 +69906,7 @@
     /* ---------- LOOKS ---------- */
     const skTile = function (s, i) {
       const pr = _wxProg(s, st), state = skState(s);
-      const tx = state === 'worn' ? 'WORN' : state === 'earned' ? 'EARNED' : s.k === 'rank' ? 'RANK ' + st.rank : s.k === 'num' ? _wxCmp(pr.have) + ' / ' + _wxCmp(s.goal) : pr.have + ' / ' + s.goal;
+      const tx = state === 'worn' ? 'WORN' : state === 'earned' ? 'EARNED' : s.k === 'hol' ? 'GATE DROP' : s.k === 'rank' ? 'RANK ' + st.rank : s.k === 'num' ? _wxCmp(pr.have) + ' / ' + _wxCmp(s.goal) : pr.have + ' / ' + s.goal;
       return '<button type="button" class="wx-sk is-' + state + '" data-r="' + s.r + '" data-sk="' + s.key + '" style="--sd:' + (i * 1.1).toFixed(1) + 's;' + _wxTintStyle('rc', WX_RAR[s.r].c) + '">' +
         '<span class="wx-sk-port">' + _wxRing(state === 'locked' ? +(pr.p * 100).toFixed(2) : 100, 3, 37, 80) + '<span class="wx-art" style="' + _wxLookArt(s.file) + '"></span>' +
         (state === 'locked' ? '<span class="wx-seal">' + WX_IC.lock + '</span>' : '') + WX_GEMS + (S.newId === s.id && state !== 'locked' ? '<span class="wx-chip-new">NEW</span>' : '') + '</span>' +
@@ -69935,9 +69935,12 @@
       const owned = function (a) { return a.filter(function (s) { return isSkinOwned(s.id); }).length; };
       // W1288 — a one-of-one look leads, and only for the hunter it was made for
       const mine = EARN_SKINS.filter(function (s) { return s.only && !s.hol && isSkinOwned(s.id); });
-      const hol = EARN_SKINS.filter(function (s) { return s.hol && isSkinOwned(s.id); });   // the Holiday Gate's, once owned
+      // W1463 (owner 2026-12-06: "The holiday drops should appear in the wardrobe as well ... its own category"): while the
+      // gate is open every Holiday Gate item shows in its own Holiday 2026 group, locked until dropped; after it closes only
+      // the ones a hunter owns stay (they are exclusive).
+      const hol = EARN_SKINS.filter(function (s) { return s.hol && (isSkinOwned(s.id) || _holidayLive()); });
       $(pL, '.wx-lk-list').innerHTML = (mine.length ? '<div class="wx-sec-h"><span>Yours Alone</span><i></i></div><div class="wx-seven wx-only">' + mine.map(skTile).join('') + '</div>' : '') +
-        (hol.length ? '<div class="wx-sec-h"><span>Holiday 2026</span><i></i></div><div class="wx-seven wx-only">' + hol.map(skTile).join('') + '</div>' : '') +
+        (hol.length ? '<div class="wx-sec-h wx-sec-hol"><span>Holiday 2026</span><i></i><b><em>' + owned(hol) + '</em> / ' + hol.length + '</b></div><div class="wx-seven wx-hol">' + hol.map(skTile).join('') + '</div>' : '') +
         '<div class="wx-sec-h"><span>The Elite Eight</span><i></i><b><em>' + owned(seven) + '</em> / ' + seven.length + '</b></div><div class="wx-seven wx-eight">' + seven.map(skTile).join('') + '</div>' +
         '<div class="wx-sec-h"><span>The Rising</span><i></i><b><em>' + owned(rising) + '</em> / ' + rising.length + '</b></div><div class="wx-seven wx-rising">' + rising.map(skTile).join('') + '</div>' +
         '<div class="wx-sec-h"><span>Your Looks</span><i></i></div><div class="wx-looks">' + AVATAR_SKINS.map(lkTile).join('') + '</div>';
@@ -69972,11 +69975,12 @@
     }
     function renderBgTiles() {
       let x = '<div class="wx-bgrid" style="margin-top:20px">' + btTile({ id: 'basic' }) + '</div>';
-      WX_GROUPS.forEach(function (gr) {
-        const items = WX_BGS.filter(function (b) { return b.g === gr[0] && (!b.hol || _cardBgUnlocked(b.id)); });   // a holiday background shows once owned
+      const live = _holidayLive();
+      (live ? WX_GROUPS.filter(function (gr) { return gr[0] === 'holiday'; }).concat(WX_GROUPS.filter(function (gr) { return gr[0] !== 'holiday'; })) : WX_GROUPS).forEach(function (gr) {
+        const items = WX_BGS.filter(function (b) { return b.g === gr[0] && (!b.hol || live || _cardBgUnlocked(b.id)); });   // W1463 — a holiday background shows while the gate is open, and once owned
         if (!items.length) return;
         const n = items.filter(function (b) { return _cardBgUnlocked(b.id); }).length;
-        x += '<div class="wx-sec-h"><span>' + gr[1] + '</span><i></i><b><em>' + n + '</em> / ' + items.length + '</b></div>' +
+        x += '<div class="wx-sec-h' + (gr[0] === 'holiday' ? ' wx-sec-hol' : '') + '"><span>' + gr[1] + '</span><i></i><b><em>' + n + '</em> / ' + items.length + '</b></div>' +
           (gr[0] === 'gates' ? '<div class="wx-gates">' + items.map(gtTile).join('') + '</div>' : '<div class="wx-bgrid">' + items.map(btTile).join('') + '</div>');
       });
       $(pB, '.wx-bg-list').innerHTML = x;
@@ -70035,8 +70039,11 @@
     };
     const slLabel = { frame: 'The Smithy', ink: 'The Inkwell', aura: 'The Elements', pin: 'The Pins' };   // W1156
     function renderSlot(slot) {
-      const pane = PANE[SLOT_TAB[slot]], list = WX_SLOTS[slot].list.filter(function (it) { return !it.hol || _wxSlotEarned(slot, it, st); }), n = list.filter(function (it) { return _wxSlotEarned(slot, it, st); }).length;
-      pane.innerHTML = slHero(slot) + '<div class="wx-sec-h"><span>' + slLabel[slot] + '</span><i></i><b><em>' + n + '</em> / ' + list.length + '</b></div><div class="wx-slgrid">' + list.map(function (it) { return slTile(slot, it); }).join('') + '</div>';
+      const earned = function (a) { return a.filter(function (it) { return _wxSlotEarned(slot, it, st); }).length; };
+      const pane = PANE[SLOT_TAB[slot]], list = WX_SLOTS[slot].list.filter(function (it) { return !it.hol; }), n = earned(list);
+      const hol = WX_SLOTS[slot].list.filter(function (it) { return it.hol && (_holidayLive() || _wxSlotEarned(slot, it, st)); });   // W1463
+      const grp = function (label, a, k, cls) { return '<div class="wx-sec-h' + (cls || '') + '"><span>' + label + '</span><i></i><b><em>' + k + '</em> / ' + a.length + '</b></div><div class="wx-slgrid">' + a.map(function (it) { return slTile(slot, it); }).join('') + '</div>'; };
+      pane.innerHTML = slHero(slot) + (hol.length ? grp('Holiday 2026', hol, earned(hol), ' wx-sec-hol') : '') + grp(slLabel[slot], list, n);
       const m = $(pane, '.wx-med'); if (m) tilt(m, 16);
       const c = $(pane, '.wx-card'); if (c) tilt(c, 12);
     }
@@ -70306,6 +70313,7 @@
           n = '<span>Bosses cleared</span><b>' + pr.have + ' <small>/ ' + pr.goal + '</small></b>'; break;
         }
         case 'founder': n = '<span>Founders</span><b>20 <small>exist</small></b>'; break;
+        case 'hol': n = '<span>Holiday Gate</span><b>Ends <small>Jan 1</small></b>'; break;   // W1463 — exclusive: gone from the Wardrobe after it closes unless dropped
         case 'bin': break;
         case 'any': return msHTML(Object.assign({}, (it.of || [])[0] || { k: 'bin' }, { cond: it.cond }), _wxProg((it.of || [])[0] || { k: 'bin', stat: '' }, st));   // W1143 — the first of several meters
       }
@@ -70349,7 +70357,7 @@
     function openDetail(kind, id, o) {
       o = o || {}; kindNow = kind;
       const slot = kind.indexOf('sl:') === 0 ? kind.slice(3) : null;   // W1143
-      pages = kind === 'ul' ? ULT_ORDER.map(function (id) { return { id: id }; }) : kind === 'sk' ? EARN_SKINS.filter(function (s) { return !s.only && skState(s) === 'locked'; }) : kind === 'bg' ? WX_BGS.filter(function (b) { return !b.hol && bgState(b.id) === 'locked'; }) : WX_SLOTS[slot].list.filter(function (it) { return !it.hol && slState(slot, it) === 'locked'; });
+      pages = kind === 'ul' ? ULT_ORDER.map(function (id) { return { id: id }; }) : kind === 'sk' ? EARN_SKINS.filter(function (s) { return (!s.only || (s.hol && _holidayLive())) && skState(s) === 'locked'; }) : kind === 'bg' ? WX_BGS.filter(function (b) { return (!b.hol || _holidayLive()) && bgState(b.id) === 'locked'; }) : WX_SLOTS[slot].list.filter(function (it) { return (!it.hol || _holidayLive()) && slState(slot, it) === 'locked'; });
       const idx = Math.max(0, pages.findIndex(function (x) { return (kind === 'sk' ? x.key : x.id) === id; }));
       pgt.innerHTML = pages.map(kind === 'ul' ? ulPage : kind === 'sk' ? skPage : kind === 'bg' ? bgPage : slPage(slot)).join(''); cur = -1;
       if (o.instant) dt.classList.add('noanim');
