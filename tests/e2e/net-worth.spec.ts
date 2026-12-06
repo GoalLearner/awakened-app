@@ -86,6 +86,23 @@ test.describe('W1458 — NET WORTH on the hunter card', () => {
     await expect(cellValue(page, 'NET WORTH')).toHaveText('—');
   });
 
+  // W1459 — owner 2026-12-06: "Purple represents Million+ / Green represents 100K-999K / Yellow represent 0-99K"
+  test('the figure wears the tier of money: purple a million and up, green 100K and up, yellow under', async ({ page }) => {
+    await boot(page);
+    const v = cellValue(page, 'NET WORTH');
+    const seen: Array<[string, string, string]> = [];
+    for (const n of [1100000, 999600, 555000, 99950, 99949, 20000, 0]) {
+      await render(page, false, { netWorth: n });
+      seen.push(await v.evaluate((e) => [e.textContent || '', (e.className.match(/nw-\w+/) || [''])[0], getComputedStyle(e).color] as [string, string, string]));
+      if (process.env.LB_SHOTS && [1100000, 555000, 20000].includes(n)) await page.screenshot({ path: process.env.LB_SHOTS + '/net-worth-tier-' + n + '.png' });
+    }
+    const P = 'rgb(185, 140, 255)', G = 'rgb(52, 211, 153)', Y = 'rgb(250, 204, 21)';
+    expect(seen).toEqual([['1.1M', 'nw-m', P], ['1M', 'nw-m', P], ['555K', 'nw-k', G], ['100K', 'nw-k', G], ['99.9K', 'nw-low', Y], ['20K', 'nw-low', Y], ['0', 'nw-low', Y]]);
+    await render(page, false, { netWorth: null });   // a dash wears no tier
+    await expect(v).toHaveText('—');
+    expect(await v.evaluate((e) => /nw-/.test(e.className))).toBe(false);
+  });
+
   test('the heartbeat carries the net worth', async ({ page }) => {
     await boot(page);
     await page.evaluate(() => {
