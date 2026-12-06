@@ -117,7 +117,7 @@ test.describe('Mythic drops in Hunter Activity (W1229 · W1230)', () => {
     await first.locator('.fa-hh').click();
     const act = first.locator('.fa-act--mythic');
     await expect(act).toHaveCount(1);
-    await expect(act.locator('.fa-ico--mythic')).toHaveText('✦');
+    await expect(act.locator('.fa-myth--ico img')).toHaveAttribute('src', /^assets\/items\/.+\.webp$/);   // W1461 — the weapon in the mythic ring (was ✦)
     await expect(act.locator('.fa-act-txt')).toHaveText('galilea found Nightfall, Blade of the Shadow Sovereign');
     await expect(act.locator('.fa-like')).toHaveCount(1);
     // Galilea's own row keeps her kill and never repeats the mythic

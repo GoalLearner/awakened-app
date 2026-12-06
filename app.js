@@ -13469,7 +13469,21 @@
   }
   // W1460 (owner 2026-12-06, on "became the Third Awakened" in the feed: "The symbol before can improve"): a floor 100
   // clear wears the face of the First Awakened, the boss it beat, in a gold ring; every other feat keeps its glyph.
+  // W1461 (owner 2026-12-06, of the Mythic drop row: "Can we make the symbol for this one more dramatic and rare"): the
+  // weapon itself, in a ring that a slow mythic light travels around (the reveal's gold, rose and cyan). Unknown → ✦.
+  function _faMythArt(ev) {
+    try { const c = (typeof CARDS !== 'undefined') && CARDS[String((ev && ev.eventKey) || '')]; return (c && c.rarity === 'mythic' && c.art_path) ? c.art_path : ''; } catch (_) { return ''; }
+  }
+  function _faMythAv(ev) {
+    const art = _faMythArt(ev);
+    if (!art) return '<span class="board-av fa-av--my" style="--bc:#ffd24a" aria-hidden="true">✦</span>';
+    return '<span class="fa-myth fa-myth--av" aria-hidden="true"><i class="fa-myth-ring"></i><span class="fa-myth-in"><img src="' + esc(art) + '" alt="" draggable="false"></span></span>';
+  }
   function _faIcoHtml(ev, ic) {
+    if (ev && ev.eventType === 'mythic_drop') {
+      const art = _faMythArt(ev);
+      if (art) return '<span class="fa-myth fa-myth--ico" aria-hidden="true"><i class="fa-myth-ring"></i><span class="fa-myth-in"><img src="' + esc(art) + '" alt="" draggable="false"></span></span>';
+    }
     if (ev && ev.eventType === 'awakened_summit') return '<span class="fa-ico fa-ico--summit" aria-hidden="true"><img src="assets/coach/first-awakened-idle.png" alt="" draggable="false"></span>';
     return '<span class="fa-ico fa-ico--' + ic[1] + '" aria-hidden="true">' + ic[0] + '</span>';
   }
@@ -13633,7 +13647,7 @@
     const weapon = String(_faParts(ev).target || '').split(',')[0];
     return '<div class="fa-hunter fa-hunter--mythic' + (hopen ? ' fa-hunter--open' : '') + '">' +
       '<div class="fa-hh" role="button" tabindex="0" data-fa-hunter="' + esc(hkey) + '" aria-expanded="' + (hopen ? 'true' : 'false') + '">' +
-        '<span class="board-av fa-av--my" style="--bc:#ffd24a" aria-hidden="true">✦</span>' +
+        _faMythAv(ev) +
         '<div class="fa-hmain"><span class="fa-hn fa-hn--group fa-hn--mythic">Mythic drop</span><div class="fa-hs">' +
           '<span class="fa-chip fa-chip--my">' + esc(weapon) + '</span>' +
           '<span class="fa-chip fa-chip--who" style="--bc:' + _faColor(ev.rankLabel) + '">' + esc(_dn(_displayAliasLower(String(ev.alias || 'a hunter')))) + _crownFor(ev.alias) + '</span>' +

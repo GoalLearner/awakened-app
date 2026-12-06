@@ -39673,3 +39673,13 @@ html.v4 #hunt-row.hunt-row--idle .hunt-row-idle-text b{font-weight:700;color:#f5
 /* W1460 — a floor 100 clear in the feed: the First Awakened's face in a gold ring */
 .fa-ico--summit { width: 24px; height: 24px; border-radius: 50%; overflow: hidden; padding: 0; border: 1.5px solid #f5b842; background: #1b1838; }
 .fa-ico--summit img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(2.7); transform-origin: 52% 16%; }
+/* W1461 — a mythic drop wears its weapon, in a ring a slow mythic light travels around */
+.fa-myth { position: relative; flex: none; display: inline-flex; border-radius: 50%; }
+.fa-myth--av { width: 40px; height: 40px; }
+.fa-myth--ico { width: 26px; height: 26px; }
+.fa-myth-ring { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 0deg, #ffd24a, #ff5db1 22%, #5eeaff 42%, #ffd24a 60%, #8a6a1c 80%, #ffd24a); animation: faMythSpin 4.5s linear infinite; }
+.fa-myth-in { position: absolute; inset: 2px; border-radius: 50%; overflow: hidden; background: #0c0a1c; }
+.fa-myth--av .fa-myth-in { inset: 2.5px; }
+.fa-myth-in img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.25); }
+@keyframes faMythSpin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .fa-myth-ring { animation: none; } }
