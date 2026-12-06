@@ -31150,11 +31150,14 @@
       // each hunter's flights ride under `steps`; a `flights` key exists only on a dual hunt.
       // Reading `flights` here showed a won hunt as 0 fl each and 0 / 20.
       const prim = Math.max(0, Number(_coopBattlePrimary(inst, p)) || 0);
-      return { n: alias, raw: p && p.alias, uid: p && p.user_id, you: !!you, s: (!both && unit === 'flights') ? prim : steps, f: flights };
+      return { n: alias, raw: p && p.alias, uid: p && p.user_id, you: !!you, s: (!both && unit === 'flights') ? prim : steps, f: flights, z: Math.max(0, Number(p && p.sleep_minutes) || 0) };
     });
     if (!party.some(function (p) { return p.you; }) && party.length) party[0].you = true;
     const goal = (!both && unit === 'flights') ? (Number(inst.goal_flights || inst.goal_steps || cfg.coopGoalFlights || cfg.coopGoalSteps) || 0) : (Number(inst.goal_steps || cfg.coopGoalSteps) || 0);
     const fgoal = both ? (Number(inst.goal_flights || cfg.coopGoalFlights) || 0) : 0;
+    // 2026-12-06 — a steps-and-sleep hunt (the Myrmidon King) shows its sleep bar too: a loss on sleep read as 99% of the steps
+    // goal with "-5,296 short", the steps goal met and the sleep goal (the one that missed) nowhere on the screen.
+    const sgoal = (function () { try { return _coopIsSleep(inst) ? (Number(inst.goal_sleep_minutes || inst.goal_flights || cfg.coopGoalSleepMinutes) || 0) : 0; } catch (_) { return 0; } })();
     // The hunt's MVP: a strict top by the battle's damage scores (same rule as the award).
     let mvp = null;
     try {
@@ -31190,12 +31193,13 @@
         if (_coopCapped(inst)) {
           const capS = Number(inst.part_cap) || 0;
           const capF = both ? _coopPartCap(inst.goal_flights || cfg.coopGoalFlights || 0, _coopCapRate(inst)) : 0;
-          party.forEach(function (p) { if (capS) p.s = Math.min(p.s, capS); if (capF) p.f = Math.min(p.f, capF); });
+          const capZ = sgoal ? _coopPartCap(sgoal, _coopCapRate(inst)) : 0;   // the server caps each stream against its own goal
+          party.forEach(function (p) { if (capS) p.s = Math.min(p.s, capS); if (capF) p.f = Math.min(p.f, capF); if (capZ) p.z = Math.min(p.z, capZ); });
         }
       } catch (_) {}
     }
     const shortBy = half ? party.filter(function (p) { return p.s < half; }).map(function (p) { return { n: p.n, you: p.you, by: half - p.s }; }) : [];
-    return { id: inst.id || null, party: party, goal: goal, fgoal: fgoal, unit: (!both && unit === 'flights') ? 'flights' : 'steps', mvp: mvp, pact: pact, fed: !!extra.fed, time: took ? _hrHM(took) : '', match: match, half: half, shortBy: shortBy };
+    return { id: inst.id || null, party: party, goal: goal, fgoal: fgoal, sgoal: sgoal, unit: (!both && unit === 'flights') ? 'flights' : 'steps', mvp: mvp, pact: pact, fed: !!extra.fed, time: took ? _hrHM(took) : '', match: match, half: half, shortBy: shortBy };
   }
 
   // W1165 — "Add as friend" after a matched win. Hidden when the partner is already a friend or
@@ -31318,24 +31322,30 @@
     return '<div class="hr-reward' + (xp ? ((souls && relic) ? ' hr-three' : '') : ((souls && relic) ? '' : ' hr-one')) + '">' + xp + souls + relic + '</div>';
   }
   function _hrRowsHtml(d, cols) {
-    const fl = d.fgoal > 0, unit = d.unit === 'flights' ? ' fl' : ' steps';
+    const fl = d.fgoal > 0 || d.sgoal > 0, unit = d.unit === 'flights' ? ' fl' : ' steps';
     return '<div class="hr-party">' + d.party.map(function (p, i) {
       return '<div class="hr-row hr-rv' + (fl ? ' hr-fl' : '') + '" style="--c:' + cols[i] + '"><i class="hr-dot"></i><span class="hr-nm">' + esc(_dn(p.n)) + (p.you ? '<em class="hr-you">You</em>' : '') + '</span>' +
-        '<span class="hr-v">' + _hrCnt(p.s) + unit + '</span>' + (fl ? '<span class="hr-v hr-f">' + _hrCnt(p.f) + ' fl</span>' : '') + '</div>';
+        '<span class="hr-v">' + _hrCnt(p.s) + unit + '</span>' + (fl ? '<span class="hr-v hr-f">' + (d.sgoal > 0 ? _hrCnt(p.z, 'hm') : _hrCnt(p.f) + ' fl') + '</span>' : '') + '</div>';
     }).join('') + '</div>';
   }
   function _hrCoopGoalHtml(d, cols, total) {
-    const v = d.kind === 'victory', goal = Math.max(1, d.goal), base = v ? Math.max(total, 1) : goal, pct = Math.round(total / goal * 100), near = pct >= 80;
+    const goal = Math.max(1, d.goal), v = d.kind === 'victory' || total >= goal, base = v ? Math.max(total, 1) : goal, pct = Math.round(total / goal * 100), near = pct >= 80;
     const segs = d.party.map(function (p, i) { return '<i class="hr-sg" style="--w:' + ((d.half ? Math.min(p.s, d.half) : p.s) / base * 100).toFixed(2) + '%;--c:' + cols[i] + '"></i>'; }).join('');   // W1340 — a half at most
     const unit = d.unit === 'flights' ? ' flights' : ' steps';
     const right = v ? '<span class="hr-ok"><b class="hr-cnt" data-to="' + pct + '">0</b>%</span>' : (near ? '<span class="hr-short hr-rv">' + _hrN(goal - total) + ' short</span>' : '');
     return '<div class="hr-goal hr-rv"><div class="hr-track"><div class="hr-fill">' + segs + '</div>' + (v ? '' : '<i class="hr-gap" style="--l:' + Math.min(100, total / goal * 100).toFixed(2) + '%"></i>') + '</div>' +
       '<div class="hr-gl"><span><b class="hr-cnt" data-to="' + total + '">0</b> / ' + _hrN(goal) + unit + '</span>' + right + '</div></div>';
   }
-  function _hrFlightsHtml(d, cols) {
-    const tot = d.party.reduce(function (a, p) { return a + p.f; }, 0);
-    return '<div class="hr-goal hr-gfl hr-rv"><div class="hr-track hr-thin"><div class="hr-fill">' + d.party.map(function (p, i) { return '<i class="hr-sg" style="--w:' + (tot ? (p.f / tot * 100).toFixed(2) : 0) + '%;--c:' + cols[i] + '"></i>'; }).join('') + '</div></div>' +
-      '<div class="hr-gl"><span class="hr-flt"><b class="hr-cnt" data-to="' + tot + '">0</b> / ' + _hrN(d.fgoal) + ' flights</span><span class="hr-ok"><b class="hr-cnt" data-to="' + Math.round(tot / Math.max(1, d.fgoal) * 100) + '">0</b>%</span></div></div>';
+  // The second goal of a two-goal hunt: flights (key 'f') or sleep minutes (key 'z'). Met: shares of what was done; missed: against the goal, with the gap.
+  function _hrSideTotal(d, key) { return d.party.reduce(function (a, p) { return a + (Number(p[key]) || 0); }, 0); }
+  function _hrSideHtml(d, cols, key) {
+    const sl = key === 'z', goal = Math.max(1, sl ? d.sgoal : d.fgoal), tot = _hrSideTotal(d, key), met = tot >= goal, base = met ? Math.max(tot, 1) : goal;
+    const segs = d.party.map(function (p, i) { return '<i class="hr-sg" style="--w:' + ((Number(p[key]) || 0) / base * 100).toFixed(2) + '%;--c:' + cols[i] + '"></i>'; }).join('');
+    const left = sl ? _hrCnt(tot, 'hm') + ' / ' + _hrAsk('hm', goal) + ' sleep' : '<b class="hr-cnt" data-to="' + tot + '">0</b> / ' + _hrN(goal) + ' flights';
+    const right = met ? '<span class="hr-ok"><b class="hr-cnt" data-to="' + Math.round(tot / goal * 100) + '">0</b>%</span>'
+      : '<span class="hr-short hr-rv">' + (sl ? _hrHM(goal - tot) : _hrN(goal - tot) + ' flights') + ' short</span>';
+    return '<div class="hr-goal hr-gfl hr-rv"><div class="hr-track hr-thin"><div class="hr-fill">' + segs + '</div>' + (met ? '' : '<i class="hr-gap" style="--l:' + Math.min(100, tot / goal * 100).toFixed(2) + '%"></i>') + '</div>' +
+      '<div class="hr-gl"><span class="hr-flt">' + left + '</span>' + right + '</div></div>';
   }
   function _hrVictoryHtml(d) {
     const cols = _hrPalette(d);
@@ -31350,7 +31360,7 @@
     } else {
       const total = d.party.reduce(function (a, p) { return a + (d.half ? Math.min(p.s, d.half) : p.s); }, 0);   // W1340 — capped halves
       body = '<div class="hr-stamp">Beaten together</div>' + (d.time ? '<div class="hr-sub hr-rv">Done in <b>' + esc(d.time) + '</b></div>' : '') +
-        _hrRowsHtml(d, cols) + _hrCoopGoalHtml(d, cols, total) + (d.fgoal > 0 ? _hrFlightsHtml(d, cols) : '') +
+        _hrRowsHtml(d, cols) + _hrCoopGoalHtml(d, cols, total) + (d.fgoal > 0 ? _hrSideHtml(d, cols, 'f') : '') + (d.sgoal > 0 ? _hrSideHtml(d, cols, 'z') : '') +
         (d.mvp ? '<div class="hr-mvp"><svg class="hr-sig" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 1l3.4 10.6L29 15l-10.6 3.4L15 29l-3.4-10.6L1 15l10.6-3.4z"></path></svg><div><div class="hr-me">Hunt MVP</div><div class="hr-mn">' + esc(_dn(d.mvp)) + ' carried the hunt</div><div class="hr-mb">+' + Math.max(1, d.party.length - 1) + '% souls and relic luck</div></div></div>' : '') +
         _hrRewardHtml(d) +
         '<div class="hr-chips">' + (d.fed ? '<span class="hr-chip hr-g hr-rv">The hunger is fed · 2× souls</span>' : '') + (d.pact ? '<span class="hr-chip hr-vio hr-rv">Pact with ' + esc(_dn(d.pact.n)) + ' · ' + d.pact.d + ' days</span>' : '') + '</div>' +
@@ -31377,11 +31387,21 @@
           '<div class="hr-gl"><span>' + _hrCnt(d.best, d.fmt) + ' / ' + esc(_hrAsk(d.fmt, d.ask)) + '</span>' + (near ? '<span class="hr-short hr-rv">' + esc(shortTxt) + '</span>' : '') + '</div></div>' : '') +
         '<div class="hr-rl hr-rv">Kill condition' + (has ? ' · <b>' + esc(d.bestLabel) + '</b>' : '') + '</div><div class="hr-row hr-rv" style="--c:#ef4444"><i class="hr-dot"></i><span class="hr-nm hr-cond">' + esc(d.cond) + '</span>' + (has ? '<span class="hr-v">' + _hrCnt(d.best, d.fmt) + _hrUnit(d.fmt) + '</span>' : '') + '</div>';
     } else {
-      const total = d.party.reduce(function (a, p) { return a + (d.half ? Math.min(p.s, d.half) : p.s); }, 0), pct = Math.round(total / Math.max(1, d.goal) * 100); near = pct >= 80;   // W1340 — capped halves
+      const total = d.party.reduce(function (a, p) { return a + (d.half ? Math.min(p.s, d.half) : p.s); }, 0);   // W1340 — capped halves
+      // 2026-12-06 — every goal of the hunt, and which of them missed: the big number is the share of the goal that missed most
+      const bars = [{ nm: d.unit === 'flights' ? 'Flights' : 'Steps', did: total, goal: Math.max(1, d.goal) }];
+      if (d.fgoal > 0) bars.push({ nm: 'Flights', did: _hrSideTotal(d, 'f'), goal: d.fgoal });
+      if (d.sgoal > 0) bars.push({ nm: 'Sleep', did: _hrSideTotal(d, 'z'), goal: d.sgoal });
+      const missed = bars.filter(function (b) { return b.did < b.goal; });
+      const worst = (missed.length ? missed : bars).reduce(function (a, b) { return b.did / b.goal < a.did / a.goal ? b : a; });
+      const pct = Math.round(worst.did / worst.goal * 100); near = pct >= 80;
+      const which = bars.length > 1 && missed.length && missed.length < bars.length;
       // W1340 — a half-each hunt names who came up short of their half: "anthony: 1,200 steps short"
-      const shortTxt = (d.half && d.shortBy && d.shortBy.length) ? d.shortBy.map(function (s) { return (s.you ? 'You' : _dn(s.n)) + ': ' + _hrN(s.by) + (d.unit === 'flights' ? ' flights' : ' steps') + ' short'; }).join(' · ') : 'Time ran out';
+      const shortTxt = (d.half && d.shortBy && d.shortBy.length) ? d.shortBy.map(function (s) { return (s.you ? 'You' : _dn(s.n)) + ': ' + _hrN(s.by) + (d.unit === 'flights' ? ' flights' : ' steps') + ' short'; }).join(' · ')
+        : which ? missed.map(function (b) { return b.nm; }).join(' and ') + ' came up short' : 'Time ran out';
       body = '<div class="hr-stamp">Survives</div><div class="hr-sub hr-rv">' + esc(shortTxt) + '</div>' +   // W1331 — 48-hour bosses exist
-        '<div class="hr-pctbig hr-rv"><b><span class="hr-cnt" data-to="' + Math.min(99, pct) + '">0</span><i>%</i></b><span class="hr-lab">of the goal</span></div>' + _hrCoopGoalHtml(d, cols, total) + _hrRowsHtml(d, cols);
+        '<div class="hr-pctbig hr-rv"><b><span class="hr-cnt" data-to="' + Math.min(99, pct) + '">0</span><i>%</i></b><span class="hr-lab">' + (which ? 'of the ' + worst.nm.toLowerCase() + ' goal' : 'of the goal') + '</span></div>' +
+        _hrCoopGoalHtml(d, cols, total) + (d.fgoal > 0 ? _hrSideHtml(d, cols, 'f') : '') + (d.sgoal > 0 ? _hrSideHtml(d, cols, 'z') : '') + _hrRowsHtml(d, cols);
     }
     d._near = near;
     return '<div class="hr-eyebrow hr-rv">' + (d.solo ? 'Solo' : 'Co-op') + ' hunt · Rank ' + esc(d.rank) + '</div>' +
@@ -31464,7 +31484,7 @@
       if (hasBar) {
         T.push([2700, function () { on('.hr-pctbig'); on('.hr-goal'); count(q('.hr-pctbig .hr-cnt'), 750); qa('.hr-gl .hr-cnt').forEach(function (c) { count(c, 750); }); }]);
         qa('.hr-fill .hr-sg').forEach(function (s, i, all) { T.push([2720 + Math.round(i * 700 / all.length), function () { s.classList.add('hr-on'); }]); });
-        T.push([3500, function () { const g = q('.hr-gap'); if (g) g.classList.add('hr-on'); on('.hr-short'); hap('medium'); snd(function () { _hrTone(_HR_N.E2, 0, 0.7, 0.12); }); }]);
+        T.push([3500, function () { on('.hr-gap'); on('.hr-short'); hap('medium'); snd(function () { _hrTone(_HR_N.E2, 0, 0.7, 0.12); }); }]);
         t = 3700;
       }
       qa('.hr-rl').forEach(function (r) { T.push([t, function () { r.classList.add('hr-on'); }]); });

@@ -199,6 +199,30 @@ test.describe('the 60% cap', () => {
       party: [{ user_id: 'me', alias: 'richie', steps: 3900 }, { user_id: 'u-a', alias: 'anthony', steps: 500 }] }, {}));
     expect(old.party.map((p: any) => p.s)).toEqual([3900, 500]);   // a hunt the server does not cap reads as it always did
   });
+  // 2026-12-06 — owner's screenshot: the Myrmidon King (steps AND sleep) lost on sleep but read "99% of the goal · 47,296 / 42,000 steps ·
+  // -5,296 short" with no sleep anywhere. Real rows (c5bf3153): RenDIESEL 30,117 steps + 19h 46m sleep, Richie 17,179 steps + no sleep.
+  test('a steps-and-sleep loss shows the sleep bar, names sleep as the miss, and never a negative short', async ({ page }) => {
+    await boot(page, []);
+    const mk = { id: 'c5bf3153', boss_id: 'the_sleepless_crown', metric: 'steps_sleep', status: 'expired', result: 'defeat', goal_steps: 42000, goal_flights: 2340, goal_sleep_minutes: 2340, part_cap: 25200,
+      party: [{ user_id: 'me', alias: 'RenDIESEL', steps: 30117, sleep_minutes: 1186 }, { user_id: 'u-r', alias: 'Richie', steps: 17179, sleep_minutes: 0 }],
+      starts_at: '2026-12-02T21:41:45.869Z', resolved_at: '2026-12-06 05:42:54' };
+    const out = await page.evaluate((i) => {
+      const w = window as any, ov = document.getElementById('boss-result-overlay')!;
+      const coop = w.__hr.coop(i, {});
+      w.__hr.show(ov, w.__hr.data({ outcome: 'failed', bossId: 'the_sleepless_crown', bossName: 'The Myrmidon King', rank: 'S', coop }), { onClose() {} });
+      ov.classList.remove('hidden');
+      const tx = (sel: string) => [...ov.querySelectorAll(sel)].map((e) => (e.textContent || '').trim());
+      return { sz: coop.party.map((p: any) => [p.s, p.z]), sub: tx('.hr-sub'), pct: Number(ov.querySelector('.hr-pctbig .hr-cnt')!.getAttribute('data-to')), lab: tx('.hr-pctbig .hr-lab'),
+        bars: ov.querySelectorAll('.hr-goal').length, short: tx('.hr-short'), gaps: ov.querySelectorAll('.hr-gap').length };
+    }, mk);
+    expect(out.sz).toEqual([[25200, 1186], [17179, 0]]);   // steps up to 60%; sleep up to 60% of 39h (1,404 min) as the server counts
+    expect(out.sub).toEqual(['Sleep came up short']);
+    expect(out.pct).toBe(51);                               // 1,186 of 2,340 minutes
+    expect(out.lab).toEqual(['of the sleep goal']);
+    expect(out.bars).toBe(2);                               // steps and sleep
+    expect(out.gaps).toBe(1);                               // only sleep has the gap
+    expect(out.short).toEqual(['19h 14m short']);           // the steps goal was met: no "-5,296 short"
+  });
   test('the shares count each hunter up to the cap', async ({ page }) => {
     await boot(page, []);
     const s = await page.evaluate((i) => (window as any).__coopMyShare(i), inst({ id: 'c2', boss: 'the_twin_maw', rank: 'E', goal: 4000, mine: 4000, theirs: 500 }));
