@@ -1,7 +1,7 @@
 /**
  * W1463 — the Holiday Gate's drops in the Wardrobe (owner 2026-12-06: "The holiday drops should appear in the wardrobe as
  * well...maybe it own category like holiday skins .. background as well... and ink"). While the gate is open every drop
- * shows in a Holiday 2026 group at the top of Looks, Backgrounds and Inks, locked until it drops; after the gate closes only
+ * shows in a Holiday group at the top of Looks, Backgrounds and Inks, locked until it drops; after the gate closes only
  * what a hunter owns stays (they are exclusive).
  */
 import { test, expect, Page } from '@playwright/test';
@@ -37,7 +37,7 @@ const sheet = (page: Page) => page.locator('#wd-sheet');
 const tab = (page: Page, t: string) => sheet(page).locator('.wx-tab[data-tab="' + t + '"]');
 const firstHead = (page: Page, pane: string) => sheet(page).locator(pane + ' .wx-sec-h').first();
 
-test('gate open, nothing dropped: each tab leads with a Holiday 2026 group, locked, and a tap names the gate', async ({ page }) => {
+test('gate open, nothing dropped: each tab leads with a Holiday group, locked, and a tap names the gate', async ({ page }) => {
   const errs: string[] = []; page.on('pageerror', (e) => errs.push(e.message));
   await boot(page, {});
   const sh = sheet(page);
@@ -53,18 +53,18 @@ test('gate open, nothing dropped: each tab leads with a Holiday 2026 group, lock
   await sh.locator('.wx-dt-x').click();
 
   await tab(page, 'bgs').click();
-  await expect(firstHead(page, '.wx-bg-list')).toContainText('Holiday 2026');
+  await expect(firstHead(page, '.wx-bg-list')).toContainText('Holiday');
   await expect(sh.locator('.wx-bg-list [data-bg="bg-yuletide"]')).toHaveClass(/is-locked/);
 
   await tab(page, 'inks').click();
-  const inkHead = sh.locator('.wx-sec-hol').filter({ hasText: 'Holiday 2026' });
+  const inkHead = sh.locator('.wx-sec-hol').filter({ hasText: 'Holiday' });
   await expect(inkHead.last()).toContainText('0 / 1');
   await expect(sh.locator('.wx-sl[data-sl="ink"][data-id="yuletide"]')).toHaveClass(/is-locked/);
   await expect(sh.locator('.wx-sl[data-sl="ink"][data-id="ivory"]')).toHaveCount(1);   // the Inkwell still renders under it
   expect(errs).toEqual([]);
 });
 
-test('gate closed: what was dropped stays in Holiday 2026, what was not is gone', async ({ page }) => {
+test('gate closed: what was dropped stays in Holiday, what was not is gone', async ({ page }) => {
   await boot(page, { hb_hol_owned_v1: JSON.stringify(['bg', 'ink']) }, true);
   const sh = sheet(page);
   await expect(sh).toBeVisible();

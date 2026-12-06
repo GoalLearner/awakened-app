@@ -69323,7 +69323,7 @@
     { key: 'yulehers',    id: 'avatar-skin-yule-hers.png',      r: 'H', srv: 1, only: 1, hol: 1, item: 'hers', cond: 'A Holiday Gate drop', k: 'hol', line: 'Holiday Gate · Christmas 2026' },
   ];
   // Backgrounds, grouped by where they are earned. id = CARD_BG_CATALOG id.
-  const WX_GROUPS = [['climb', 'The Climb'], ['hunt', 'The Hunt'], ['gates', 'The Gates'], ['road', 'The Road'], ['hoard', 'The Hoard'], ['founders', 'Founders'], ['holiday', 'Holiday 2026']];
+  const WX_GROUPS = [['climb', 'The Climb'], ['hunt', 'The Hunt'], ['gates', 'The Gates'], ['road', 'The Road'], ['hoard', 'The Hoard'], ['founders', 'Founders'], ['holiday', 'Holiday']];
   const WX_BGS = [
     { id: 'bg-floor100',  g: 'climb', w: 1, req: 'Clear Floor 100',            cond: 'Clear Floor 100 of the Ascent',          k: 'num',  stat: 'floor',  goal: 100,  lab: 'Highest floor', pos: '50% 45%', line: 'Floor 100 cleared' },
     { id: 'bg-srank',     g: 'climb',       req: 'Reach S rank',               cond: 'Reach S rank',                           k: 'rank', goal: 'S',                                    pos: '50% 50%', line: 'S rank reached' },
@@ -69936,11 +69936,11 @@
       // W1288 — a one-of-one look leads, and only for the hunter it was made for
       const mine = EARN_SKINS.filter(function (s) { return s.only && !s.hol && isSkinOwned(s.id); });
       // W1463 (owner 2026-12-06: "The holiday drops should appear in the wardrobe as well ... its own category"): while the
-      // gate is open every Holiday Gate item shows in its own Holiday 2026 group, locked until dropped; after it closes only
+      // gate is open every Holiday Gate item shows in its own Holiday group (no year: owner 2026-12-06, more holiday events will come), locked until dropped; after it closes only
       // the ones a hunter owns stay (they are exclusive).
       const hol = EARN_SKINS.filter(function (s) { return s.hol && (isSkinOwned(s.id) || _holidayLive()); });
       $(pL, '.wx-lk-list').innerHTML = (mine.length ? '<div class="wx-sec-h"><span>Yours Alone</span><i></i></div><div class="wx-seven wx-only">' + mine.map(skTile).join('') + '</div>' : '') +
-        (hol.length ? '<div class="wx-sec-h wx-sec-hol"><span>Holiday 2026</span><i></i><b><em>' + owned(hol) + '</em> / ' + hol.length + '</b></div><div class="wx-seven wx-hol">' + hol.map(skTile).join('') + '</div>' : '') +
+        (hol.length ? '<div class="wx-sec-h wx-sec-hol"><span>Holiday</span><i></i><b><em>' + owned(hol) + '</em> / ' + hol.length + '</b></div><div class="wx-seven wx-hol">' + hol.map(skTile).join('') + '</div>' : '') +
         '<div class="wx-sec-h"><span>The Elite Eight</span><i></i><b><em>' + owned(seven) + '</em> / ' + seven.length + '</b></div><div class="wx-seven wx-eight">' + seven.map(skTile).join('') + '</div>' +
         '<div class="wx-sec-h"><span>The Rising</span><i></i><b><em>' + owned(rising) + '</em> / ' + rising.length + '</b></div><div class="wx-seven wx-rising">' + rising.map(skTile).join('') + '</div>' +
         '<div class="wx-sec-h"><span>Your Looks</span><i></i></div><div class="wx-looks">' + AVATAR_SKINS.map(lkTile).join('') + '</div>';
@@ -70043,7 +70043,7 @@
       const pane = PANE[SLOT_TAB[slot]], list = WX_SLOTS[slot].list.filter(function (it) { return !it.hol; }), n = earned(list);
       const hol = WX_SLOTS[slot].list.filter(function (it) { return it.hol && (_holidayLive() || _wxSlotEarned(slot, it, st)); });   // W1463
       const grp = function (label, a, k, cls) { return '<div class="wx-sec-h' + (cls || '') + '"><span>' + label + '</span><i></i><b><em>' + k + '</em> / ' + a.length + '</b></div><div class="wx-slgrid">' + a.map(function (it) { return slTile(slot, it); }).join('') + '</div>'; };
-      pane.innerHTML = slHero(slot) + (hol.length ? grp('Holiday 2026', hol, earned(hol), ' wx-sec-hol') : '') + grp(slLabel[slot], list, n);
+      pane.innerHTML = slHero(slot) + (hol.length ? grp('Holiday', hol, earned(hol), ' wx-sec-hol') : '') + grp(slLabel[slot], list, n);
       const m = $(pane, '.wx-med'); if (m) tilt(m, 16);
       const c = $(pane, '.wx-card'); if (c) tilt(c, 12);
     }
