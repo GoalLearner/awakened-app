@@ -94,6 +94,15 @@ describe('GET /v1/users/:alias/profile', () => {
     }
   });
 
+  // W1458 — the card's NET WORTH: the published souls value, null when never published (the card shows a dash)
+  it('serves the published net worth, null when none was published', async () => {
+    for (const [v, want] of [[1100000, 1100000], [0, 0], [null, null], [undefined, null]] as Array<[number | null | undefined, number | null]>) {
+      const db = makeDb({ alias: 'ricin', rank_label: 'C', rank_tier: 'C', net_worth: v });
+      const b = await (await handlePublicProfileGet(req(), makeEnv(db), session, 'ricin')).json() as Record<string, unknown>;
+      expect(b.netWorth).toBe(want);
+    }
+  });
+
   it('404s an unknown alias', async () => {
     const res = await handlePublicProfileGet(req(), makeEnv(makeDb(null)), session, 'ghost');
     expect(res.status).toBe(404);

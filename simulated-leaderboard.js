@@ -568,6 +568,7 @@
       arenaTitle: bot.title || null,
       bossesSlain: Math.round(strength * 36 + rng() * 8),
       ultraRareDrops: Math.floor(strength * 4 + rng() * 1.5),
+      netWorth: Math.round((15000 + strength * 600000 + rng() * 90000) / 10) * 10,   // W1458 — the card's NET WORTH
       verifiedStreakLabel: null,
       avgStepsPerDay: bot.avgDailySteps || 0,
       bestFloor: botFloorBest(bot, weekKey),
