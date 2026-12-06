@@ -11,13 +11,15 @@
  *   - the launch logo forges in only on a launch after one that found the rig able to play, and hands the picture back;
  *   - the Status tab's hunter breathes once it is on the screen and hands the picture back, at most once in 20 s;
  *   - a rig whose file fails to load leaves every screen as it was (the SVG, the picture, the ARISE clock);
- *   - reduced motion never starts one.
+ *   - reduced motion never starts one;
+ *   - the profile card's aura loops round the hunter while the card is open (the picture and the CSS aura hidden under it)
+ *     and stops when the card closes or shows another hunter.
  */
 import { test, expect, Page } from '@playwright/test';
 
 test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
 
-const FILES = /assets\/rive\/(relic_reveal|rank_up|strike|logo|showcase|shadow|flame|hunter_idle|levelup|shadow_wisp|payout|xpbar|ob_mark|ob_wolf|ob_relic|ob_gate)\.riv/;
+const FILES = /assets\/rive\/(relic_reveal|rank_up|strike|logo|showcase|shadow|flame|hunter_idle|levelup|shadow_wisp|payout|xpbar|ob_mark|ob_wolf|ob_relic|ob_gate|aura_motes|aura_embers|aura_storm|aura_void|aura_stardust)\.riv/;
 
 async function seed(page: Page, extra: Record<string, string> = {}) {
   await page.addInitScript((extra) => {
@@ -51,7 +53,7 @@ async function standIn(page: Page, opts: { fail?: boolean } = {}) {
       Reveal: ['rarity', 'open', 'skip'], Rank: ['fromRank', 'toRank', 'division', 'marks', 'play'],
       Strike: ['strike', 'tier'], Flame: ['tier', 'risk', 'play', 'tierUp'], Arise: ['rise'], Show: ['play', 'tier'], Forge: ['play'], Idle: ['play'],
       Level: ['play', 'tier'], Wisp: ['march', 'rest', 'stir'], Payout: ['play', 'kind'], Bar: ['pos', 'gain', 'cross'],
-      Gate: ['open'], Wolf: ['wake', 'strike', 'power'], Flip: ['flip', 'rarity'], Enter: ['enter'],
+      Gate: ['open'], Wolf: ['wake', 'strike', 'power'], Flip: ['flip', 'rarity'], Enter: ['enter'], Aura: [],
     };
     w.rive = {
       RuntimeLoader: { setWasmUrl() {} },
@@ -358,5 +360,64 @@ test.describe('Rive onboarding moments', () => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await seed(page); await standIn(page); await boot(page);
     expect(await page.evaluate(() => ['obMark', 'obWolf', 'obRelic', 'obGate'].map((m) => (window as any).RewardRive.momentOn(m)))).toEqual([false, false, false, false]);
+  });
+});
+
+test.describe("The profile card's aura", () => {
+  const card = (page: Page, aura: string, alias = 'Hunter') => page.evaluate(({ aura, alias }) => (window as any).__pcRender({ alias, rankTier: 'S', rankLabel: 'S RANK',
+    avatarId: 'avatar-skin-shadowborn.png', power: 8652, bossesSlain: 604, avgStepsPerDay: 4450, ultraRareDrops: 32, bestFloor: 102, cardAura: aura }, false), { aura, alias });
+  const auras = (page: Page) => page.evaluate(() => (window as any).__rigs.filter((x: any) => x.sm === 'Aura').map((r: any) => ({ src: r.src, cleaned: r.cleaned, images: r.images })));
+  const look = (page: Page) => page.evaluate(() => ({
+    img: (document.querySelector('#pc-body .pcc-art') as HTMLElement).style.opacity,
+    css: ((document.querySelector('#pc-body .pcc-plate .wx-aura') as HTMLElement) || { style: { visibility: 'none' } }).style.visibility,
+    canvas: !!document.querySelector('#pc-body .pcc-plate canvas.rr-rive'),
+  }));
+
+  test('the manifest lists the five aura rigs and each can play', async ({ page }) => {
+    await seed(page); await standIn(page); await boot(page);
+    const ids = await page.evaluate(async () => (await (await fetch('assets/rive/manifest.json', { cache: 'no-store' })).json()).rewards);
+    expect(ids).toEqual(expect.arrayContaining(['aura_motes', 'aura_embers', 'aura_storm', 'aura_void', 'aura_stardust']));
+    expect(await page.evaluate(() => ['motes', 'embers', 'storm', 'void', 'stardust', 'none'].map((a) => (window as any).RewardRive.auraOn(a)))).toEqual([true, true, true, true, true, false]);
+  });
+
+  test("it loops on the card with the hunter's picture, hides the picture and the CSS aura, and stops when the card closes", async ({ page }) => {
+    await seed(page); await standIn(page); await boot(page);
+    await card(page, 'storm');
+    await expect.poll(() => look(page), { timeout: 5000 }).toEqual({ img: '0', css: 'hidden', canvas: true });
+    const a = await auras(page);
+    expect(a).toHaveLength(1);
+    expect(a[0].src).toContain('aura_storm.riv');
+    expect(a[0].images).toContain('hunter');
+    await page.waitForTimeout(4500);   // longer than any one-shot failsafe: a loop never settles
+    expect((await auras(page))[0].cleaned).toBe(false);
+    expect(await look(page)).toEqual({ img: '0', css: 'hidden', canvas: true });
+    await page.evaluate(() => document.getElementById('pc-overlay')!.click());
+    await expect.poll(() => auras(page).then((x) => x[0].cleaned), { timeout: 3000 }).toBe(true);
+    expect((await look(page)).img).toBe('');
+  });
+
+  test("another hunter's card stops the last aura; no aura plays nothing", async ({ page }) => {
+    await seed(page); await standIn(page); await boot(page);
+    await card(page, 'void');
+    await expect.poll(() => look(page).then((l) => l.canvas), { timeout: 5000 }).toBe(true);
+    await card(page, 'stardust', 'Other');
+    await expect.poll(() => auras(page).then((x) => x.map((r) => [r.src.replace(/.*\//, ''), r.cleaned])), { timeout: 5000 })
+      .toEqual([['aura_void.riv', true], ['aura_stardust.riv', false]]);
+    await card(page, 'none', 'Third');
+    await expect.poll(() => auras(page).then((x) => x.every((r) => r.cleaned)), { timeout: 3000 }).toBe(true);
+    await page.waitForTimeout(600);
+    expect(await auras(page)).toHaveLength(2);
+  });
+
+  test('a rig that fails to load keeps the picture and the CSS aura; reduced motion never starts one', async ({ page, browser }) => {
+    await seed(page); await standIn(page, { fail: true }); await boot(page);
+    await card(page, 'embers');
+    await page.waitForTimeout(1500);
+    expect(await look(page)).toEqual({ img: '', css: '', canvas: false });
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
+    const p2 = await ctx.newPage();
+    await seed(p2); await standIn(p2); await boot(p2);
+    expect(await p2.evaluate(() => (window as any).RewardRive.auraOn('embers'))).toBe(false);
+    await ctx.close();
   });
 });

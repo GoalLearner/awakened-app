@@ -69001,9 +69001,29 @@
       '<img src="assets/badges/boss-kills-' + n + '.webp" alt="" draggable="false" decoding="async"><b>' + tier + '</b></i>';
   }
 
+  // The worn aura as a Rive loop round the hunter (owner 2026-12-06, "Put it in the app and do the other four"):
+  // lib/rewardRive.js RR.playAura. It plays only while the card is open: every render and every close stops it, and the
+  // app's return from the background plays it again. Where it cannot play the card keeps its CSS aura.
+  var _pcAuraId = null;   // var, not let: a close that runs before this line is no TDZ error
+  function _pcAuraStop() { _pcAuraId = null; try { if (window.RewardRive && RewardRive.stopAura) RewardRive.stopAura(); } catch (_) {} }
+  function _pcAuraPlay(id) {
+    _pcAuraId = id || null;
+    try {
+      const plate = document.querySelector('#pc-body .pcc-plate'), img = plate && plate.querySelector('.pcc-art');
+      if (!id || id === 'none' || !img || !window.RewardRive || !RewardRive.playAura) return;
+      RewardRive.playAura({ plate: plate, img: img, aura: id });
+    } catch (_) {}
+  }
+  try {
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden || !_pcAuraId) return;
+      const sh = document.getElementById('pc-sheet'); if (sh && !sh.classList.contains('hidden')) _pcAuraPlay(_pcAuraId);
+    });
+  } catch (_) {}
   function _renderProfileCard(data, isOwn) {
     const body = document.getElementById('pc-body');
     if (!body) return;
+    _pcAuraStop();
     if (!data) { body.innerHTML = '<div class="pc-skeleton">Profile unavailable — try again.</div>'; return; }
     const rankLetter = data.rankTier || ((data.rankLabel || '').trim().split(' ')[0]) || 'E';
     const rankColor = _PC_RANK_COLORS[rankLetter] || '#a78bfa';
@@ -69118,6 +69138,7 @@
         '<div class="pcc-bar"><i style="width:' + Math.round(Math.min(1, floor / ascentFloorTop(floor)) * 100) + '%"></i></div></div>' +   // W1344
       '</div>' +
       '<div class="pcc-actions">' + act + '</div>';   // the owner's Make moderator joins this column (_boardDecorateProfileCard)
+    _pcAuraPlay(wAura);
   }
   // W1362 — THE QUOTE (owner 2026-11-30: "An ability to add a quote to your player card", then "Instead of putting your own
   // quotes...the users can only select from the list of quotes that are here"). One of the app's own quotes (QUOTES), under
@@ -69273,6 +69294,7 @@
     }
   }
   function _closeProfileCard() {
+    _pcAuraStop();
     const ov = document.getElementById('pc-overlay'), sh = document.getElementById('pc-sheet');
     if (ov) ov.classList.add('hidden');
     if (sh) sh.classList.add('hidden');

@@ -104,7 +104,7 @@ test.describe('reward rigs', () => {
     // the files on disk: none may carry the Free-plan splash's artboards (Watermark, NuRiveWordmark, NuRiveBrandmark)
     const dir = path.join(__dirname, '..', '..', 'assets', 'rive');
     const rivs = fs.readdirSync(dir).filter((f) => f.endsWith('.riv'));
-    expect(rivs.sort()).toEqual(['avatar-base.riv', 'eternal_juggernaut.riv', 'flame.riv', 'hunter_idle.riv', 'levelup.riv', 'logo.riv', 'ob_gate.riv', 'ob_mark.riv', 'ob_relic.riv', 'ob_wolf.riv', 'payout.riv', 'rank_up.riv', 'relic_reveal.riv', 'shadow.riv', 'shadow_wisp.riv', 'showcase.riv', 'strike.riv', 'xpbar.riv']);
+    expect(rivs.sort()).toEqual(['aura_embers.riv', 'aura_motes.riv', 'aura_stardust.riv', 'aura_storm.riv', 'aura_void.riv', 'avatar-base.riv', 'eternal_juggernaut.riv', 'flame.riv', 'hunter_idle.riv', 'levelup.riv', 'logo.riv', 'ob_gate.riv', 'ob_mark.riv', 'ob_relic.riv', 'ob_wolf.riv', 'payout.riv', 'rank_up.riv', 'relic_reveal.riv', 'shadow.riv', 'shadow_wisp.riv', 'showcase.riv', 'strike.riv', 'xpbar.riv']);
     for (const f of rivs) {
       const b = fs.readFileSync(path.join(dir, f));
       expect(b.subarray(0, 4).toString('latin1'), f).toBe('RIVE');
@@ -113,7 +113,7 @@ test.describe('reward rigs', () => {
     }
     await boot(page);
     const ids = await page.evaluate(async () => (await (await fetch('assets/rive/manifest.json', { cache: 'no-store' })).json()).rewards);
-    expect(ids).toEqual(['relic_reveal', 'rank_up', 'strike', 'logo', 'showcase', 'shadow', 'flame', 'hunter_idle', 'shadow_wisp', 'payout', 'levelup', 'xpbar', 'ob_mark', 'ob_wolf', 'ob_relic', 'ob_gate']);   // batches 2-3 + onboarding: tests/e2e/rive-moments.spec.ts
+    expect(ids).toEqual(['relic_reveal', 'rank_up', 'strike', 'logo', 'showcase', 'shadow', 'flame', 'hunter_idle', 'shadow_wisp', 'payout', 'levelup', 'xpbar', 'ob_mark', 'ob_wolf', 'ob_relic', 'ob_gate', 'aura_motes', 'aura_embers', 'aura_storm', 'aura_void', 'aura_stardust']);   // batches 2-3 + onboarding + card auras: tests/e2e/rive-moments.spec.ts
     // the guard reads them as clean, and the screens will use the rigs
     await page.evaluate(() => (window as any).RewardRive.warm());
     expect(await page.evaluate(() => (window as any).RewardRive._splash())).toMatchObject({ relic_reveal: false, rank_up: false });

@@ -35,8 +35,10 @@ Batch 1: relic drop reveal + rank-up / division-up rigs. Batch 2 + Blender: plan
 | 27 | 2026-12-06 AM | ob_gate | onboarding: the license pulled through the Gate (seam, vortex, inward streaks, flash) |
 | 28 | 2026-12-06 AM | ob_relic | onboarding: a Twin Maw relic turning, burst in its rarity's colour |
 | 29 | 2026-12-06 AM | ob_wolf | onboarding: the Steel Wolf's eyes wake; the strike's claws of light by power |
+| 30-34 | 2026-12-06 PM | aura_motes, aura_embers, aura_storm, aura_void, aura_stardust | the profile card's five auras (W1466) |
+| 35 | 2026-12-06 PM | aura_void | republished lighter (687 KB to 394 KB: fewer tendril keys) |
 
-Batch 2: 13 publishes, batch 3 and the glow fixes: 12 (Cadet allows 500 publishes a month, per rive.app/pricing; the Free plan 50). Onboarding (2026-12-06, owner: "Build all four"): 4. This month: 31 publishes in all
+Batch 2: 13 publishes, batch 3 and the glow fixes: 12 (Cadet allows 500 publishes a month, per rive.app/pricing; the Free plan 50). Onboarding (2026-12-06, owner: "Build all four"): 4. Card auras (2026-12-06 PM, W1466): 6. This month: 37 publishes in all
 (2 battle-rig publishes this morning plus these 25). The CLI does not show the count used (`rive whoami` gives the account only).
 The Free-plan exports are not kept in the repo; git history has them (battle-feel bd289f93 for the two battle rigs).
 `--verify`, `inspect`, `--screenshot` and `--commands` (frame captures) do not publish; the clips were made with them.
@@ -151,3 +153,21 @@ BATTLE_FEEL.rive.moments.<levelup|wisp|payout|xpbar>.enabled. Each falls back to
 - [x] the earlier rigs had the same fault (shadow, showcase, rank_up, relic_reveal hard; logo's glow missing; strike fine): all five rebuilt
   without Feather, re-published, checked in the web runtime. ARISE's canvas also fades out at its top, where the halo met the artboard's edge
 - [x] tests: rive-moments.spec.ts batch 3 (7; 17 with batch 2), reward-rive.spec.ts file list + manifest (10)
+
+
+## The profile card's auras (2026-12-06 PM, W1466)
+Owner: "Could Rive make these auras more dramatic and strong effect", then "Put it in the app and do the other four".
+tools/rive/build_aura_embers.py (Embers) and tools/rive/build_auras.py (all five) → assets/rive-src/aura_<id>/rig →
+assets/rive/aura_<id>.riv. Contract: artboard 480 x 640, the hunter's picture (referenced image `hunter`, 400 x 600,
+contain, bottom-centred) at x 40, y 30; state machine "Aura", entry → `burn`, an 8 s loop. Each rig draws back layers,
+the picture, then front layers, so the effect wraps the hunter.
+- [x] Gold Motes (203 KB): three tilted rings of gold motes orbiting through the hunter, motes rising, a halo behind the head
+- [x] Embers (247 KB): back-fire tongues, low flames at the feet, sparks; a surge once a loop
+- [x] Stormlight (103 KB): forked bolts strike in bursts round the silhouette; the cold body light flares with every strike
+- [x] Void Wisps (394 KB): violet tendrils curl up the legs and sides, dark smoke rises behind, a violet rim and a dark well
+- [x] Stardust (206 KB): two rings of four-point stars, stars that pop, dust, a nebula behind
+- [x] app: RR.playAura (lib/rewardRive.js) loops on the profile card only (own and others'), hides the card's picture and its
+  CSS aura once the rig has drawn, and hands both back when it stops; stopped on every render, close and background.
+  Kill switch BATTLE_FEEL.rive.moments.aura.enabled. Reduced motion, no WebGL or a failed load keep the CSS aura.
+  The Wardrobe and the Status hero keep their CSS auras.
+- [x] tests: rive-moments.spec.ts card auras (4), reward-rive.spec.ts file list + manifest
