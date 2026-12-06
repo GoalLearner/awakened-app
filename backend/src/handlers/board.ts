@@ -44,6 +44,12 @@ const WIRE_TAG_SQL = `CASE WHEN x.kind = 'update' THEN 'update' ELSE x.tag END`;
 // W1043 — ALL carries one update: the newest (the same one /v1/community/unseen names).
 // Older updates stay on the UPDATES rail. True for every topic that is not an older update.
 const ONE_UPDATE_SQL = `(COALESCE(x.kind, '') != 'update' OR x.id = (SELECT n.id FROM board_topics n WHERE n.kind = 'update' AND n.deleted_at IS NULL AND n.hidden_at IS NULL ORDER BY n.created_at DESC, n.id DESC LIMIT 1))`;
+// W1462 (owner 2026-12-06: "after a week they should be off the all board and just put into their category if someone
+// wants to look back at the posts"): the ALL rail lists a topic while it was posted or answered in the last week (and a
+// pinned one always); its own tag rail keeps it for good. A reply brings a topic back to ALL for another week.
+export const ALL_RAIL_DAYS = 7;
+// The cutoff goes in as a whole-number literal the server computes (never user input), so no bind shifts.
+const allFreshSql = (from: number): string => `(COALESCE(x.pinned_at, 0) > 0 OR x.last_activity_at >= ${Math.floor(from)})`;
 export const TITLE_MAX = 80;
 export const BODY_MAX = 1000;
 // W1086 — an update (the developers' post) is a changelog, not a comment: ten times the room.
@@ -471,13 +477,14 @@ export async function handleBoardTopicsGet(request: Request, env: Env, session: 
   }
   const me = await meState(env, session.userId);
   const modView = isModRole(me.role) ? 1 : 0;
+  const freshFrom = Date.now() - ALL_RAIL_DAYS * 86_400_000;
   const where = `x.deleted_at IS NULL
         AND ${SIM_FILTER}
         AND (? = 1 OR x.hidden_at IS NULL)
         AND (? = '' OR ${WIRE_TAG_SQL} = ?)
         AND ${BLOCK_FILTER}
         AND (x.resolved_at IS NOT NULL) = ?
-        AND (? = 0 OR ${ONE_UPDATE_SQL})`;
+        AND (? = 0 OR (${ONE_UPDATE_SQL} AND ${allFreshSql(freshFrom)}))`;
   // W1043 — the one-update rule is the ALL rail's alone: a tag rail and RESOLVED list everything.
   const oneUpdate = !tag && !wantResolved ? 1 : 0;
   const whereBinds = [modView, tag, tag, session.userId, session.userId, wantResolved, oneUpdate];
@@ -536,7 +543,7 @@ export async function handleBoardTopicsGet(request: Request, env: Env, session: 
   if (firstPage) {
     const c = await env.DB.prepare(
       `SELECT ${WIRE_TAG_SQL} AS tag, COUNT(*) AS n,
-              SUM(CASE WHEN ${ONE_UPDATE_SQL} THEN 1 ELSE 0 END) AS shown
+              SUM(CASE WHEN ${ONE_UPDATE_SQL} AND ${allFreshSql(freshFrom)} THEN 1 ELSE 0 END) AS shown
          FROM board_topics x${AUTHOR_JOIN}
         WHERE ${where}
         GROUP BY 1`,

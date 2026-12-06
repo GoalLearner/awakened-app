@@ -42,6 +42,7 @@ import {
   AUTO_HIDE_REPORTS,
   BODY_MAX,
   UPDATE_BODY_MAX,
+  ALL_RAIL_DAYS,
 } from './board';
 import type { Env } from '../env';
 import type { SessionPayload } from '../session-jwt';
@@ -385,7 +386,10 @@ function makeEnv(st: State, rlWriteOk = true): Env {
               const newest = Object.entries(st.topics)
                 .filter(([, t]) => t.kind === 'update' && t.deleted_at == null && t.hidden_at == null)
                 .sort((a, b) => ((b[1].created_at || 0) - (a[1].created_at || 0)) || (a[0] < b[0] ? 1 : -1))[0];
-              const shownInAll = ([id, t]: [string, { kind?: string | null }]) => t.kind !== 'update' || (!!newest && newest[0] === id);
+              // W1462 — the ALL rail keeps a topic for a week after its last activity, or while pinned.
+              const freshFrom = Number((/x\.last_activity_at >= (\d+)/.exec(sql) || [])[1] || 0);
+              const shownInAll = ([id, t]: [string, { kind?: string | null; pinned_at?: number | null; last_activity_at: number }]) =>
+                (t.kind !== 'update' || (!!newest && newest[0] === id)) && (t.pinned_at != null || t.last_activity_at >= freshFrom);
               let entries = Object.entries(st.topics)
                 .filter(([, t]) => t.deleted_at == null && (modView || t.hidden_at == null))
                 .filter(([, t]) => (t.resolved_at != null ? 1 : 0) === wantResolved)
@@ -661,8 +665,8 @@ describe('reads', () => {
   it('the list SQL carries the sim filter literal and excludes sim authors; hidden topics show only to moderators', async () => {
     const st = fresh();
     await postTopic(st, x);
-    st.topics['sim-topic'] = { author_id: 'u-sim', hidden_at: null, deleted_at: null, reply_count: 0, last_activity_at: 5 };
-    st.topics['hidden-topic'] = { author_id: 'u-y', hidden_at: 1, deleted_at: null, reply_count: 0, last_activity_at: 6 };
+    st.topics['sim-topic'] = { author_id: 'u-sim', hidden_at: null, deleted_at: null, reply_count: 0, last_activity_at: Date.now() - 5 };
+    st.topics['hidden-topic'] = { author_id: 'u-y', hidden_at: 1, deleted_at: null, reply_count: 0, last_activity_at: Date.now() - 6 };
     const plain = await json(await handleBoardTopicsGet(get('/v1/board/topics'), makeEnv(st), me));
     const listSql = st.calls.find((c) => /FROM board_topics x/.test(c.sql))!.sql;
     expect(listSql).toMatch(/u\.apple_sub\s+NOT LIKE\s+'sim_test_%'/);
@@ -786,9 +790,9 @@ describe('W913 — the v3 board: votes, pins, sorts and counts', () => {
   it('only moderators pin; pinned topics lead the first page and carry pinned:true', async () => {
     const st = fresh();
     const a = (await postTopic(st, me)).body as { id: string };
-    st.topics[a.id]!.last_activity_at = 10;
+    st.topics[a.id]!.last_activity_at = Date.now() - 20;
     const b = (await postTopic(st, ren)).body as { id: string };
-    st.topics[b.id]!.last_activity_at = 20;
+    st.topics[b.id]!.last_activity_at = Date.now() - 10;
     expect((await handleBoardPinPost(get('/x'), makeEnv(st), x, a.id)).status).toBe(403);
     st.mods['u-me'] = 'owner';
     const pin = await json(await handleBoardPinPost(get('/x'), makeEnv(st), me, a.id));
@@ -1361,5 +1365,50 @@ describe('W1075 · reports', () => {
     const b = await json(await report(me));
     expect(b.auto_hidden).toBe(true);
     expect(mockNotify.mock.calls.length).toBeGreaterThan(afterFirst);   // the hide is news
+  });
+});
+
+describe('W1462 · the ALL rail keeps a week', () => {
+  const DAY = 86_400_000;
+  it('a topic quiet for over a week leaves ALL but stays on its tag rail; pinned ones stay; the counts agree', async () => {
+    const st = fresh();
+    const old = (await postTopic(st, x, { tag: 'talk' })).body as { id: string };
+    st.topics[old.id]!.last_activity_at = Date.now() - (ALL_RAIL_DAYS * DAY + 60_000);
+    const pinnedOld = (await postTopic(st, ren, { tag: 'talk' })).body as { id: string };
+    st.topics[pinnedOld.id]!.last_activity_at = Date.now() - 30 * DAY;
+    st.topics[pinnedOld.id]!.pinned_at = Date.now() - 30 * DAY;
+    const recent = (await postTopic(st, me, { tag: 'talk' })).body as { id: string };
+    st.topics[recent.id]!.last_activity_at = Date.now() - (ALL_RAIL_DAYS * DAY - 60_000);
+
+    const all = await json(await handleBoardTopicsGet(get('/v1/board/topics'), makeEnv(st), y));
+    const allIds = (all.topics as Array<{ id: string }>).map((r) => r.id);
+    expect(allIds).toContain(recent.id);
+    expect(allIds).toContain(pinnedOld.id);
+    expect(allIds).not.toContain(old.id);
+    expect(all.counts).toMatchObject({ all: 2, talk: 3 });
+
+    const talk = await json(await handleBoardTopicsGet(get('/v1/board/topics?tag=talk'), makeEnv(st), y));
+    expect((talk.topics as Array<{ id: string }>).map((r) => r.id)).toEqual(expect.arrayContaining([old.id, recent.id, pinnedOld.id]));
+  });
+
+  it('a reply brings a quiet topic back to ALL', async () => {
+    const st = fresh();
+    const old = (await postTopic(st, x, { tag: 'talk' })).body as { id: string };
+    st.topics[old.id]!.last_activity_at = Date.now() - 20 * DAY;
+    const before = await json(await handleBoardTopicsGet(get('/v1/board/topics'), makeEnv(st), y));
+    expect((before.topics as Array<{ id: string }>).map((r) => r.id)).not.toContain(old.id);
+    st.topics[old.id]!.last_activity_at = Date.now();   // what a reply writes (UPDATE ... last_activity_at = now)
+    const after = await json(await handleBoardTopicsGet(get('/v1/board/topics'), makeEnv(st), y));
+    expect((after.topics as Array<{ id: string }>).map((r) => r.id)).toContain(old.id);
+  });
+
+  it('the cutoff rides in the SQL as a whole number, not a bind', async () => {
+    const st = fresh();
+    await postTopic(st, x);
+    await handleBoardTopicsGet(get('/v1/board/topics'), makeEnv(st), y);
+    const listSql = st.calls.find((c) => /FROM board_topics x/.test(c.sql))!.sql;
+    const m = /x\.last_activity_at >= (\d+)\)/.exec(listSql);
+    expect(m).not.toBeNull();
+    expect(Math.abs(Number(m![1]) - (Date.now() - ALL_RAIL_DAYS * DAY))).toBeLessThan(5_000);
   });
 });
