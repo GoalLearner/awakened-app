@@ -631,13 +631,15 @@ test.describe('the Ledger, in boxes', () => {
     await expect(firstDay).toHaveAttribute('data-hx-day', /-01$/);
   });
   test('the month: a 100 XP day is solid gold, a day with a win light gold, the rest empty', async ({ page }) => {
-    await boot(page, { ...NOBONUS, ...V4, ...UNLOCK, hb_win_ledger: JSON.stringify({ [key(0)]: { raw: 100, co: {} }, [key(1)]: { raw: 30, co: {} } }), hb_win_days: JSON.stringify({ [key(0)]: 4, [key(1)]: 2 }) });
+    await boot(page, { ...NOBONUS, ...V4, ...UNLOCK, hb_win_ledger: JSON.stringify({ [key(0)]: { raw: 100, co: {}, top: 142 }, [key(1)]: { raw: 30, co: {} } }), hb_win_days: JSON.stringify({ [key(0)]: 4, [key(1)]: 2 }) });
     await open(page, 1);
     await expect(page.locator('[data-hx-day="' + key(0) + '"]')).toHaveClass(/d100/);
     if (await page.locator('[data-hx-day="' + key(1) + '"]').count() === 0) await page.locator('[data-hx-nav="mo:-1"]').dispatchEvent('click');
     await expect(page.locator('[data-hx-day="' + key(1) + '"]')).toHaveClass(/dwin/);
     await page.locator('[data-hx-day="' + key(1) + '"]').dispatchEvent('click');
     await expect(page.locator('.hx-ro p')).toHaveText('2 won · 30 XP');
+    await page.locator('[data-hx-day="' + key(0) + '"]').dispatchEvent('click');
+    await expect(page.locator('.hx-ro p')).toHaveText('4 won · 242 XP');   // the 100 and what came on top, one total (owner 2026-12-05)
   });
   test('the year: a box a day filled by its XP; days before the first record are not drawn as zeros', async ({ page }) => {
     await boot(page, { ...NOBONUS, ...V4, ...UNLOCK, hb_win_ledger: JSON.stringify({ [key(0)]: { raw: 100, co: {} }, [key(1)]: { raw: 50, co: {} } }), hb_win_days: JSON.stringify({ [key(0)]: 4, [key(1)]: 2 }) });

@@ -43968,7 +43968,7 @@
         return '<button type="button" class="' + c + (k === sel ? ' sel' : '') + '" data-hx-day="' + k + '"' + (fut ? ' disabled' : '') + ' aria-label="' + MONTH_SHORT[m] + ' ' + (i + 1) + '"><span>' + (i + 1) + '</span></button>';
       }).join('') + '</div><div class="hx-lg"><span><i></i>' + cap + ' XP</span><span><i class="lt"></i>A win</span></div></div>';
     const e = D.xp[sel] || { cap: 0, top: 0 }, wd = _HX_WKL[new Date(sel + 'T12:00:00').getDay()];
-    h += '<div class="hx-ro"><h5>' + (sel === now ? 'Today' : wd + ', ' + _hxShort(sel)) + '</h5><p>' + _hxN(D.wins[sel] || 0) + ' won · <b>' + _hxN(e.cap) + ' XP</b>' + (e.top ? ' + <b>' + _hxN(e.top) + '</b> on top' : '') + '</p></div>';
+    h += '<div class="hx-ro"><h5>' + (sel === now ? 'Today' : wd + ', ' + _hxShort(sel)) + '</h5><p>' + _hxN(D.wins[sel] || 0) + ' won · <b>' + _hxN(e.cap + e.top) + ' XP</b></p></div>';   // one total, as the header (owner 2026-12-05)
     let xp = 0, wins = 0, full = 0;
     past.forEach(function (k) { xp += _hxXpOf(D, k); wins += Number(D.wins[k]) || 0; if (D.xp[k] && D.xp[k].cap >= cap) full++; });
     return h + _hxTotals([['XP', _hxN(xp), '', 1], ['Hunts won', _hxN(wins)], ['Days at ' + cap + ' XP', _hxN(full)]].concat(_hxReadings(past)));
