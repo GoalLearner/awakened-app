@@ -69284,10 +69284,12 @@
       : (titleName ? '<div class="pcc-title' + tInk.cls + '" style="' + tInk.style + '">' + tGem + tSpan + esc(titleName) + '</span></div>' : '');
     // W1458 — NET WORTH: the own card counts this phone's account now; another hunter's shows what they published, and a
     // hunter on an older build (nothing published yet) shows a dash.
-    let netWorthTxt = '\u2014';
+    // W1459 — its colour is the tier of money (owner 2026-12-06: "Purple represents Million+ / Green represents 100K-999K /
+    // Yellow represent 0-99K"), read off the figure shown, so a 999,600 that reads "1M" is purple. A dash stays plain.
+    let netWorthTxt = '\u2014', netWorthCls = '';
     try {
       const nwv = isOwn ? _netWorthSouls() : (data.netWorth != null && isFinite(Number(data.netWorth)) ? Number(data.netWorth) : null);
-      if (nwv != null) netWorthTxt = _fmtCompact(nwv);
+      if (nwv != null) { netWorthTxt = _fmtCompact(nwv); netWorthCls = nwv >= 999500 ? 'nw-m' : nwv >= 99950 ? 'nw-k' : 'nw-low'; }
     } catch (_) {}
     const cell = function (k, v, cls) { return '<div class="pcc-cell"><span class="pcc-lbl">' + k + '</span><b class="pcc-v' + (cls ? ' ' + cls : '') + '">' + v + '</b></div>'; };
     // W440 — "Spar their Echo": only for an accepted friend who has published a loadout (canEcho). Unrated AI mirror; the
@@ -69318,7 +69320,7 @@
       _pcQuoteHtml(data, isOwn) +   // W1362
       '<div class="pcc-rec">' +
         cell('POWER', num(data.power), 'gold') + cell('BOSS KILLS', num(data.bossesSlain)) +
-        cell('AVG STEPS / DAY', num(data.avgStepsPerDay)) + cell('NET WORTH', netWorthTxt) +   // W1458 — was ULTRA-RARE DROPS
+        cell('AVG STEPS / DAY', num(data.avgStepsPerDay)) + cell('NET WORTH', netWorthTxt, netWorthCls) +   // W1458 — was ULTRA-RARE DROPS
         '<div class="pcc-floor"><div class="pcc-fl"><span class="pcc-lbl">BEST FLOOR</span><span class="pcc-fv"><b>' + floor + '</b> / ' + ascentFloorTop(floor) + '</span></div>' +
         '<div class="pcc-bar"><i style="width:' + Math.round(Math.min(1, floor / ascentFloorTop(floor)) * 100) + '%"></i></div></div>' +   // W1344
       '</div>' +

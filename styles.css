@@ -38071,6 +38071,10 @@ button.pcc-quote { width: calc(100% - 40px); cursor: pointer; -webkit-appearance
 .pcc-lbl { font: 700 9px/1.2 "JetBrains Mono", ui-monospace, monospace; letter-spacing: 1.5px; text-transform: uppercase; color: #8e8ca6; }
 .pcc-v { font: 700 26px/1 "Cinzel", Georgia, serif; letter-spacing: .3px; color: #f3f1fa; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .pcc-v.gold { color: #f5b842; }
+/* W1459 — NET WORTH in the tier of money: a million and up, a hundred thousand and up, under that */
+.pcc-v.nw-m { color: #b98cff; }
+.pcc-v.nw-k { color: #34d399; }
+.pcc-v.nw-low { color: #facc15; }
 .pcc-floor { grid-column: 1 / -1; padding: 15px 16px 17px; }
 .pcc-fl { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
 .pcc-fv { font: 600 12px/1 "Cinzel", Georgia, serif; color: #8e8ca6; white-space: nowrap; }
