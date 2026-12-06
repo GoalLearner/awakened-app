@@ -9800,12 +9800,16 @@
     requestAnimationFrame(function () { ov.classList.add('on'); });
     const word = ov.querySelector('.arise-word');
     const nameEl = ov.querySelector('.arise-name');
-    setTimeout(function () {
+    let slammed = false, named = false;
+    const slam = function () {
+      if (slammed) return; slammed = true;
       try { _hapticTick('HEAVY'); } catch (_) {}
       if (word) { word.textContent = 'ARISE.'; word.classList.add('slam'); }
       try { playSfx('rank_fanfare'); } catch (_) {}
-    }, 1600);
-    setTimeout(function () {
+    };
+    let slamT = setTimeout(slam, 1600), nameT = null;
+    const nameIt = function () {
+      if (named) return; named = true;
       if (nameEl) { nameEl.textContent = s.extracted[bossId].name + ' has joined your army.'; nameEl.classList.add('show'); }
       // W1035 — and what that means. It marches only when a slot was free for it.
       const doesEl = ov.querySelector('.arise-does');
@@ -9818,11 +9822,31 @@
         doesEl.classList.add('show');
       }
       try { _hapticTick('SUCCESS'); } catch (_) {}
-    }, 2700);
+    };
+    nameT = setTimeout(nameIt, 2700);
+    // Rive batch 2: smoke pools, wisps rise with the shadow, and its burst is the moment the word lands. When the rig is ready
+    // soon enough, the word and the name follow its burst instead of the clock; otherwise the ceremony is as it was.
+    let rig = null;
+    if (window.RewardRive && RewardRive.momentOn('arise')) {
+      const t0 = Date.now(), ready = (BATTLE_FEEL.rive.moments.arise || {}).readyByMs || 450;
+      try {
+        rig = RewardRive.playArise({
+          stage: ov.querySelector('.arise-stage'), art: ov.querySelector('.arise-art'),
+          onReady: function () {
+            if (Date.now() - t0 > ready || slammed) { try { rig && rig.stop(); } catch (_) {} rig = null; return; }
+            clearTimeout(slamT); clearTimeout(nameT);
+            slamT = setTimeout(slam, 2600); nameT = setTimeout(nameIt, 3800);   // a backstop, should its burst never come
+          },
+          onImpact: function () { slam(); nameT = setTimeout(nameIt, 1100); },
+          onFail: function () { if (!slammed) { clearTimeout(slamT); slam(); } if (!named) { clearTimeout(nameT); nameT = setTimeout(nameIt, 1100); } },
+        });
+      } catch (e) { _logSwallow('arise:rive', e); rig = null; }
+    }
     let done = false;
     const seal = function () {
       if (done) return; done = true;
       ov.classList.remove('on');
+      try { rig && rig.stop(360); } catch (_) {}
       setTimeout(function () { try { ov.remove(); } catch (_) {} }, 400);
       try { renderShadowStrip(); } catch (_) {}
       setTimeout(_shadowPendingTick, 600);   // W1047 — another drop from the same strike, if there is one
@@ -11801,6 +11825,22 @@
     var sh = _pfEl.querySelector('[data-pf-sheet]'), sc = _pfEl.querySelector('.pf-scrim');
     if (sh) sh.classList.remove('open'); if (sc) sc.classList.remove('open');
   }
+  // Rive batch 2: the hero flame rises into its tier once the sheet has slid up (or gutters, at risk), then hands back to
+  // the SVG. A tier reached since the last look flares.
+  var _PF_TIERS = ['SPARK', 'KINDLING', 'FLAME', 'BLAZE', 'INFERNO'];
+  function _pfRiveFlame(root, d) {
+    if (!root || !d || !(window.RewardRive && RewardRive.momentOn('flame'))) return;
+    setTimeout(function () {
+      try {
+        var svg = root.querySelector('.pf-bigflame'); if (!svg || !svg.isConnected) return;
+        var ti = Math.max(0, _PF_TIERS.indexOf(_pfTierOf(d.streak | 0).name)), seen = {}, key = 'hb_pf_tier_seen';
+        try { seen = JSON.parse(localStorage.getItem(key) || '{}') || {}; } catch (_) {}
+        var up = seen[d.userId] != null && ti > (seen[d.userId] | 0);
+        seen[d.userId] = ti; try { localStorage.setItem(key, JSON.stringify(seen)); } catch (_) {}
+        RewardRive.playFlame({ svg: svg, tier: ti, risk: d.state !== 'safe', tierUp: up });
+      } catch (e) { _logSwallow('pf:rive', e); }
+    }, 420);
+  }
   function _pfOpenDetail(userId) {
     var d = _pfData.filter(function (x) { return String(x.userId) === String(userId); })[0];
     if (!d || !_pfEl) return;
@@ -11809,6 +11849,7 @@
     sh.innerHTML = _pfSheetHtml(d);
     if (sc) sc.classList.add('open');
     setTimeout(function () { if (sh) sh.classList.add('open'); }, 20);   // slide-up (setTimeout fires even backgrounded, unlike rAF)
+    _pfRiveFlame(sh, d);
     _pfTick();
     try { if (typeof Haptics !== 'undefined' && Haptics.tap) Haptics.tap(); } catch (_) {}
   }
@@ -11858,6 +11899,7 @@
       var sh = _pfDetailEl.querySelector('.pf-sheet'), sc = _pfDetailEl.querySelector('.pf-scrim');
       if (sc) sc.classList.add('open');
       setTimeout(function () { if (sh) sh.classList.add('open'); }, 20);   // slide up (setTimeout fires even backgrounded)
+      _pfRiveFlame(sh, d);
       _pfDetailEl.addEventListener('click', function (e) {
         var t = e.target;
         if (t.closest('[data-pf-sclose]')) { _pfCloseBondDetail(); return; }
@@ -46788,6 +46830,10 @@
         const q = p.querySelector('.b5-po'); if (q && !q.querySelector('.b5-x')) q.insertAdjacentHTML('beforeend', '<i class="b5-x"></i>');
       });
       if (po) { try { _h5Burst(po); _h5Float(po, text, !(pay > 0)); } catch (e) { _logSwallow('hx:fx', e); } }
+      // Rive batch 2: the slash across the plate and its crack; brighter on the strike that fills the day's 100
+      if (po && window.RewardRive && RewardRive.momentOn('strike')) {
+        try { const d = _hxDay(), cap = AwakenedEconomy.WIN_XP_DAY_CAP; RewardRive.playStrike({ plate: po, tier: (pay > 0 && d.xp >= cap && d.xp - pay < cap) ? 1 : 0 }); } catch (e) { _logSwallow('hx:rive', e); }
+      }
     }
     try { _hapticTick('MEDIUM'); } catch (_) {}
     try { _hrTone(_HR_N.A1, 0, 0.5, 0.14); } catch (_) {}
@@ -54824,6 +54870,7 @@
     });
   }
 
+  var _scHunterIO = null;    // Rive batch 2: waits for the Status tab's hunter to be on the screen
   function switchTab(tab) {
     // Close the boss full-screen modal on any tab change. The modal
     // overlays the Quests tab; leaving the tab (or re-entering it
@@ -54862,6 +54909,26 @@
     if (tab === 'habits' || tab === 'quests') { try { renderWorldgatePulse(); } catch (_) {} try { _worldgateSync(); } catch (_) {} }   // W933/W934 — the pulse rides the header on every tab; these two tabs also refresh it
 
     if (tab === 'profile')      renderProfile();
+    // Rive batch 2: the hunter takes two breaths when it is on the screen (as the tab opens, or once scrolled to), then is
+    // its picture again (at most once in 20 s, never a loop; not while the evening flicker plays on it)
+    if (tab === 'profile' && window.RewardRive && RewardRive.momentOn('hunter')) {
+      setTimeout(function () {
+        try {
+          const img = document.getElementById('sc-avatar-img');
+          if (!img || currentTab !== 'profile') return;
+          const go = function () {
+            if (currentTab === 'profile' && img.isConnected && !document.hidden && !img.closest('.sc-hunter--risk')) RewardRive.playHunter({ img: img });
+          };
+          if (!('IntersectionObserver' in window)) { go(); return; }
+          if (_scHunterIO) _scHunterIO.disconnect();
+          _scHunterIO = new IntersectionObserver(function (es) {
+            if (!es.some(function (e) { return e.isIntersecting; })) return;
+            _scHunterIO.disconnect(); _scHunterIO = null; go();
+          }, { threshold: 0.7 });
+          _scHunterIO.observe(img);
+        } catch (e) { _logSwallow('sc:rive', e); }
+      }, 450);
+    } else if (_scHunterIO) { _scHunterIO.disconnect(); _scHunterIO = null; }
     // Quests tab: always re-greet the user with the gate. Reset the
     // expansion flag on every tab activation so re-entering the
     // dungeon is an intentional act, not a stale-state continuation.
@@ -69437,10 +69504,17 @@
       else {
         nu.animate([{ opacity: 0, transform: 'scale(1.25)', filter: 'brightness(2.6) saturate(.2)' }, { opacity: 1, transform: 'scale(1)', filter: 'brightness(1) saturate(1)' }], { duration: 680, easing: 'cubic-bezier(.2,.8,.2,1)' }).onfinish = done;
         if (old) old.animate([{ opacity: 1, transform: 'scale(1)' }, { opacity: 0, transform: 'scale(.8)' }], { duration: 340, easing: 'ease-in', fill: 'forwards' });
-        const rg = $(med, '.wx-med-ring'), a0 = ringA; ringA += 90; rg.style.transform = 'rotate(' + ringA + 'deg)';
-        rg.animate([{ transform: 'rotate(' + a0 + 'deg)' }, { transform: 'rotate(' + ringA + 'deg)' }], { duration: 950, easing: 'cubic-bezier(.3,1.4,.4,1)' });
+        // Rive batch 2: a ring of light traces the medallion, its gems flare, a sweep crosses the new look. While it plays the
+        // ring holds still (the rig's flares sit on the gems) and the CSS burst stays off; without it, the CSS swap as before.
+        const cssSwap = function () {
+          const rg = $(med, '.wx-med-ring'), a0 = ringA; ringA += 90; rg.style.transform = 'rotate(' + ringA + 'deg)';
+          rg.animate([{ transform: 'rotate(' + a0 + 'deg)' }, { transform: 'rotate(' + ringA + 'deg)' }], { duration: 950, easing: 'cubic-bezier(.3,1.4,.4,1)' });
+          burst(med, lookR(S.look) === 'L' ? '#c4b5fd' : '#ffd574');
+        };
+        let rig = null;
+        if (window.RewardRive && RewardRive.momentOn('showcase')) { try { rig = RewardRive.playShowcase({ med: med, tier: lookR(S.look) === 'L' ? 0 : 1, onFail: cssSwap }); } catch (e) { _logSwallow('wx:rive', e); } }
+        if (!rig) cssSwap();
         $(med, '.wx-med-flash').animate([{ opacity: 1, transform: 'scale(.92)' }, { opacity: 0, transform: 'scale(1.6)' }], { duration: 800, easing: 'cubic-bezier(.2,.7,.2,1)' });
-        burst(med, lookR(S.look) === 'L' ? '#c4b5fd' : '#ffd574');
       }
       swapText($(hl, '.wx-hl-nm'), lookName(S.look), function () { $(hl, '.wx-hl-sub').innerHTML = subHTML(S.look); $(hl, '.wx-hl-how').textContent = howText(S.look); });
     }
@@ -87666,13 +87740,15 @@
     if (!el) return;
     const elapsed = _splashElapsed();
     const wait = Math.max(0, SPLASH_MIN_VISIBLE_MS - elapsed);
-    setTimeout(() => {
+    // Rive batch 2: a logo still forging in finishes first (at most 1.2 s more)
+    const logo = window.__rrLogoP ? Promise.race([window.__rrLogoP, new Promise((r) => setTimeout(r, wait + 1200))]) : Promise.resolve();
+    Promise.all([logo, new Promise((r) => setTimeout(r, wait))]).then(() => {
       el.classList.add('is-hidden');
       // Remove from the DOM after the CSS transition completes —
       // 600ms covers the 0.55s fade with a hair of slack. The node
       // is decorative; nothing reads it once hidden.
       setTimeout(() => { try { el.remove(); } catch (_) {} }, 600);
-    }, wait);
+    });
   }
   // Kick the "Preparing your system…" line if loading drags past
   // the threshold. Set up early so the first long-load on a slow

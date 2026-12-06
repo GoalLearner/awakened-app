@@ -94,7 +94,7 @@ test.describe('reward rigs', () => {
     // the files on disk: none may carry the Free-plan splash's artboards (Watermark, NuRiveWordmark, NuRiveBrandmark)
     const dir = path.join(__dirname, '..', '..', 'assets', 'rive');
     const rivs = fs.readdirSync(dir).filter((f) => f.endsWith('.riv'));
-    expect(rivs.sort()).toEqual(['avatar-base.riv', 'eternal_juggernaut.riv', 'rank_up.riv', 'relic_reveal.riv']);
+    expect(rivs.sort()).toEqual(['avatar-base.riv', 'eternal_juggernaut.riv', 'flame.riv', 'hunter_idle.riv', 'logo.riv', 'rank_up.riv', 'relic_reveal.riv', 'shadow.riv', 'showcase.riv', 'strike.riv']);
     for (const f of rivs) {
       const b = fs.readFileSync(path.join(dir, f));
       expect(b.subarray(0, 4).toString('latin1'), f).toBe('RIVE');
@@ -103,10 +103,10 @@ test.describe('reward rigs', () => {
     }
     await boot(page);
     const ids = await page.evaluate(async () => (await (await fetch('assets/rive/manifest.json', { cache: 'no-store' })).json()).rewards);
-    expect(ids).toEqual(['relic_reveal', 'rank_up']);
+    expect(ids).toEqual(['relic_reveal', 'rank_up', 'strike', 'logo', 'showcase', 'shadow', 'flame', 'hunter_idle']);   // batch 2: tests/e2e/rive-moments.spec.ts
     // the guard reads them as clean, and the screens will use the rigs
     await page.evaluate(() => (window as any).RewardRive.warm());
-    expect(await page.evaluate(() => (window as any).RewardRive._splash())).toEqual({ relic_reveal: false, rank_up: false });
+    expect(await page.evaluate(() => (window as any).RewardRive._splash())).toMatchObject({ relic_reveal: false, rank_up: false });
     expect(await page.evaluate(() => [(window as any).RewardRive.dropsOn('rare'), (window as any).RewardRive.rankOn()])).toEqual([true, true]);
     expect(await page.evaluate(() => Promise.all(['eternal_juggernaut', 'avatar-base'].map((id) => (window as any).FighterRive._splash(id))))).toEqual([false, false]);
   });
@@ -118,7 +118,7 @@ test.describe('reward rigs', () => {
     await page.route(/assets\/rive\/(relic_reveal|rank_up)\.riv/, (r) => r.fulfill({ contentType: 'application/octet-stream', body: Buffer.from('RIVE....Watermark....NuRiveWordmark01') }));
     await boot(page);
     await page.evaluate(() => (window as any).RewardRive.warm());
-    expect(await page.evaluate(() => (window as any).RewardRive._splash())).toEqual({ relic_reveal: true, rank_up: true });
+    expect(await page.evaluate(() => (window as any).RewardRive._splash())).toMatchObject({ relic_reveal: true, rank_up: true });
     expect(await page.evaluate(() => [(window as any).RewardRive.dropsOn('rare'), (window as any).RewardRive.rankOn()])).toEqual([false, false]);
     await dropRare(page);
     await expect(page.locator('#reveal-overlay')).toHaveClass(/reveal-overlay--sigil/);

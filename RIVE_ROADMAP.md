@@ -12,6 +12,15 @@ stay clean after the plan ends; a rig exported after that on the Free plan would
 (it renews 2027-01-05).
 
 ## Batch 2
+**Built 2026-12-05 (owner: "Do 1-6"), committed locally, not yet in a build.** The six that were built: the STRIKE (1), the
+streak flame (6), the Status-tab hunter breathing (2, on the Status tab rather than home), ARISE shadow smoke (in place of
+4: the pets have no rig yet), the Wardrobe medallion (3, a ring of light on the medallion rather than a moving skin) and
+the logo (5). Where they differ from the plan below:
+- STRIKE: inputs are trigger `strike` and number `tier` (1 = the strike that crosses the day's 100); the XP rise and the
+  day bar stay HTML; up to 3 play at once on a strike-all instead of one instance fired again.
+- Hunter: one rig for every skin. The player's own picture goes in as a referenced image (`hunter`), two breaths, then the
+  picture; at most once in 20 s, only once the picture is on the screen.
+- Contracts and hooks: RIVE_ASSET_GUIDE.md, "Batch 2"; progress and publishes: RIVE_PROGRESS.md.
 
 ### 1. The daily tap-reward: the STRIKE
 Vows are gone. What players do most each day is the STRIKE on the Hunts tab: a boss whose Apple Health number is met

@@ -3163,6 +3163,7 @@ footer {
 }
 .arise-overlay.on { opacity: 1; }
 .arise-stage { position: relative; width: min(86vw, 340px); text-align: center; }
+.arise-stage > :not(canvas) { position: relative; z-index: 1; }   /* the rig's smoke (Rive batch 2) plays behind the shadow */
 .arise-art {
   width: 78%; max-height: 46vh; object-fit: contain;
   filter: brightness(0.22) saturate(0.3) sepia(1) hue-rotate(215deg) drop-shadow(0 0 34px rgba(139, 92, 246, 0.65));
@@ -18970,6 +18971,8 @@ body.reveal-locked { overflow: hidden; }
   filter: drop-shadow(0 0 14px rgba(245, 158, 11, 0.30));
   animation: splash-emblem-glow 4s ease-in-out infinite;
 }
+html.rr-logo-wait .splash-logo-img { opacity: 0; }                       /* the logo rig has it (Rive batch 2) */
+html.rr-logo-show .splash-logo-img { transition: opacity .3s ease; }
 .splash-subtitle {
   margin-top: 18px;
   font-family: 'JetBrains Mono', ui-monospace, monospace;
@@ -32057,7 +32060,7 @@ button.pc-shard { cursor: pointer; font: inherit; -webkit-appearance: none; appe
 .pf-halo{position:absolute;top:2px;left:50%;transform:translateX(-50%);width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(255,122,60,.22),transparent 66%);pointer-events:none;}
 .pf-hero.pf-risk .pf-halo{background:radial-gradient(circle,rgba(226,83,28,.16),transparent 66%);}
 .pf-bigflame{position:relative;width:132px;height:auto;filter:drop-shadow(0 6px 22px rgba(255,122,60,.5));}
-.pf-hcount{position:absolute;top:52%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none;}
+.pf-hcount{position:absolute;top:52%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none;z-index:2;}   /* over the flame's rig (Rive batch 2) */
 .pf-hcount .n{font-family:var(--pf-mono);font-size:44px;font-weight:800;line-height:.9;letter-spacing:-1.5px;color:#fff;text-shadow:0 2px 12px rgba(120,40,0,.55);font-variant-numeric:tabular-nums;}
 .pf-hcount .d{font-family:var(--pf-mono);font-size:9px;font-weight:800;letter-spacing:2.5px;color:rgba(255,240,220,.9);text-transform:uppercase;margin-top:2px;}
 .pf-tier{margin-top:12px;font-family:var(--pf-serif);font-size:15px;font-weight:800;letter-spacing:3px;text-transform:uppercase;background:linear-gradient(180deg,var(--pf-gold-lt),var(--pf-ember));-webkit-background-clip:text;background-clip:text;color:transparent;text-align:center;}

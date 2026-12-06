@@ -13,9 +13,15 @@ Batch 1: relic drop reveal + rank-up / division-up rigs. Batch 2 + Blender: plan
 | 5 | 2026-12-05 4:15 PM | avatar-base | Cadet re-export, no splash |
 | 6 | 2026-12-05 4:15 PM | relic_reveal | Cadet re-export, no splash |
 | 7 | 2026-12-05 4:15 PM | rank_up | Cadet re-export, no splash |
+| 8 | 2026-12-05 7:25 PM | strike | batch 2: the STRIKE on a won hunt plate |
+| 9 | 2026-12-05 7:25 PM | logo | batch 2: the launch logo forging in |
+| 10 | 2026-12-05 7:28 PM | showcase | batch 2: the Wardrobe medallion |
+| 11 | 2026-12-05 7:29 PM | shadow | batch 2: ARISE shadow smoke |
+| 12 | 2026-12-05 7:30 PM | flame | batch 2: the pact streak flame |
+| 13 | 2026-12-05 7:33 PM | hunter_idle | batch 2: the Status tab's hunter breathing |
 
-This batch: **7 of the 15 allowed, 8 left**. This month: 9 publishes in all (2 battle-rig publishes this morning plus
-these 7). The Cadet plan's own monthly allowance is not shown by the CLI (`rive whoami` gives the account only).
+This batch: **13 of the 15 allowed, 2 left**. This month: 15 publishes in all (2 battle-rig publishes this morning plus
+these 13). The Cadet plan's own monthly allowance is not shown by the CLI (`rive whoami` gives the account only).
 The Free-plan exports are not kept in the repo; git history has them (battle-feel bd289f93 for the two battle rigs).
 `--verify`, `inspect`, `--screenshot` and `--commands` (frame captures) do not publish; the clips were made with them.
 
@@ -88,4 +94,18 @@ Commons and duplicates on the hunt results screen are a text line only (no revea
 - [x] Cadet republish (4), splash workarounds removed, re-measured
 - [x] battle + reward suites (36 pass, 1 skipped as before; reward now 10 with the Settings preview test)
 - [x] smoke 400 pass, 1 fail = W1428 (floor-103 balance sim, 0.06 vs <= 0.05), fails the same on untouched battle-feel bd289f93
-- [ ] roadmap (RIVE_ROADMAP.md), RIVE_ASSET_GUIDE.md section, local commit
+- [x] roadmap (RIVE_ROADMAP.md), RIVE_ASSET_GUIDE.md section, local commit
+
+## Batch 2: six small moments (2026-12-05 evening)
+Each rig is built as code (tools/rive/build_<id>.py → assets/rive-src/<id>/rig), verified 0 errors / 0 warnings, published
+once, checked for the splash (no Watermark) and listed in assets/rive/manifest.json `rewards`. Each plays once and rests;
+none loops. Hooks are in lib/rewardRive.js (RR.play*, R.moments) and app.js; every one falls back to the screen as it was.
+- [x] STRIKE (strike.riv, 18.8 KB): over the hunt plate when a win lands; tier 1 when it crosses the day's 100 XP
+- [x] streak flame (flame.riv, 94.9 KB): the pact sheet's hero flame rises into its tier, gutters at risk, flares on a new tier; rests on the SVG exactly
+- [x] ARISE (shadow.riv, 41.9 KB): smoke and tendrils behind the shadow; the word lands on the rig's impact (clock if the rig is late)
+- [x] Wardrobe (showcase.riv, 15.7 KB): a ring of light traces the medallion, violet or gold; the CSS ring spin and burst step aside while it plays
+- [x] launch logo (logo.riv, 109 KB): forges in on a launch after one that found it able to play; last frame = the PNG, cut over with no dip
+- [x] Status hunter (hunter_idle.riv, 17.3 KB, the player's own picture as a referenced image): two breaths once it is on the screen, at most once in 20 s; its CSS bob pauses meanwhile
+- [x] a rig torn down from inside its own `settled` event threw "deleted object" in the runtime: teardown now waits a tick
+- [x] tests: tests/e2e/rive-moments.spec.ts (10), reward-rive.spec.ts updated (file list, manifest)
+

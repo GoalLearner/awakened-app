@@ -184,3 +184,27 @@ Two more rigs, built the same way (`tools/rive/build_reward_rigs.py relic_reveal
 - Clips without publishing: `rive <project> --commands=<file>` with `screenshot` and `advance` lines renders frames
   headless (no publish); the builder's `--preview <state>` makes a copy that starts in a given state.
 
+
+## Batch 2: six small moments (lib/rewardRive.js, RR.play*)
+
+Six more rigs, each from its own builder (`tools/rive/build_<id>.py`, sources in `assets/rive-src/<id>/rig/`), listed
+under `rewards` in the manifest and run by the same `play()` as the reward rigs: the splash guard, play once, rest,
+tear down. Each has a switch, `BATTLE_FEEL.rive.moments.<name>.enabled` (names: strike, flame, arise, showcase, logo,
+hunter), and reduced motion starts none. Any failure leaves the screen exactly as it was before batch 2.
+
+| Rig | Artboard | State machine: inputs → events | Where it plays |
+|---|---|---|---|
+| `strike` | 400 x 400, the plate (120 across) at the centre | `Strike`: trigger `strike`, number `tier` → `hit` (frame 8), `settled` | over a hunt plate when a win lands (`_hxDrop`); tier 1 when it crosses the day's 100 XP |
+| `flame` | 256 x 352 (the SVG's 64 x 88 at 4x) | `Flame`: number `tier` 0-4, bool `risk`, triggers `play`, `tierUp` → `settled` | the pact sheet's hero flame (`_pfRiveFlame`); tierUp when the bond reached a tier since the last look (`hb_pf_tier_seen`) |
+| `shadow` | 600 x 800, figure box 360 x 420, feet at y 560 | `Arise`: trigger `rise` → `impact` (1.6 s), `settled` (3.0 s) | behind the shadow in `_ariseCeremony`; the word follows `impact` when the rig is ready by 450 ms; rests until the pact is sealed |
+| `showcase` | 400 x 400, the medallion (232) at the centre | `Show`: trigger `play`, number `tier` (0 violet, 1 gold) → `settled` (1.2 s) | the Wardrobe medallion on a look change; the CSS ring spin and burst step aside |
+| `logo` | 800 x 800 | `Forge`: trigger `play` → `settled` (1.2 s) | the launch splash; only when the last launch found it clean (`hb_rr_logo`), so the logo is never shown and then taken away |
+| `hunter_idle` | 400 x 600, referenced image `hunter` | `Idle`: trigger `play` → `settled` (5.2 s) | the Status tab's hunter once it is on the screen; the app draws the player's picture into 400 x 600 (contain, bottom-centred) |
+
+- Exact hand-backs: the flame, logo and hunter rigs end on a frame that matches the screen's own picture (measured within
+  2-4 of 255), so the swap back is invisible. strike, shadow and showcase draw effects only and end empty (shadow rests on
+  a faint halo until it is stopped).
+- Rendering limits met while building them (the CLI's renderer and the web runtime agree): a feathered edge draws nothing
+  on a gradient fill, and on a path only when the fill is clockwise and the points run clockwise.
+- The CLI cannot fire triggers, so each builder has `--preview <state>`: a copy that starts in that state, for frame
+  captures. CLI screenshots are opaque; the builders' sheets get alpha from a black and a white capture.
