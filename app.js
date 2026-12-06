@@ -2268,7 +2268,7 @@
         '<div class="hol-drop-nm">' + esc(h.n) + '</div><div class="hol-drop-kd">' + (own ? 'OWNED' : esc(h.kind)) + '</div></div>';
     }).join('');
     return '<div class="hol-drops" id="hol-drops"><div class="hol-drops-h"><span>Holiday drops</span><b>Ends Jan 1</b></div>' +
-      '<div class="hol-drops-row">' + tiles + '</div><div class="hol-drops-foot">Each kill drops one you don\u2019t have yet.</div></div>';
+      '<div class="hol-drops-row">' + tiles + '</div><div class="hol-drops-foot">Each kill drops one you don’t have yet. Exclusive to the Holiday Gate, and yours to keep after it closes.</div></div>';   // W1460 (owner 2026-12-06: "exclusive drops that all hunters can do and keep their rewards after the holiday gate ends")
   }
   try {
     window.__holiday = { tick: _holidayTick, live: _holidayLive, owned: _holOwnedList, claims: _holClaimsRead, flush: _holClaimFlush, refresh: _holRefresh, items: HOL_ITEMS };
@@ -13240,6 +13240,11 @@
     if (eventType === 'step_100k_club_unlocked' && label === 'joined the 100K Step Club') {
       return { prefix: 'joined the ', target: '100K Step Club', suffix: '', cls: 'club' };
     }
+    // W1459 — awakened_summit, posted by the server when a hunter clears floor 100 → mythic gold, every hunter's feed
+    if (eventType === 'awakened_summit') {
+      const m = /^became the (.+ Awakened)$/.exec(label);
+      if (m) return { prefix: 'became the ', target: m[1], suffix: '', cls: 'mythic' };
+    }
     // W1199 — hall_of_fame_entry, posted by the server once the week is official → signature gold
     if (eventType === 'hall_of_fame_entry') {
       const m = /^entered the Steps Hall of Fame at (#\d+)$/.exec(label);
@@ -13326,6 +13331,7 @@
     else if (ev.eventType === 'rare_item_drop')        { iconGlyph = '◆'; iconClsKey = 'rare';   }
     else if (ev.eventType === 'step_100k_club_unlocked') { iconGlyph = '⇈'; iconClsKey = 'club'; }
     else if (ev.eventType === 'hall_of_fame_entry')    { iconGlyph = '♛'; iconClsKey = 'club'; }   // W1199
+    else if (ev.eventType === 'awakened_summit')       { iconGlyph = '♛'; iconClsKey = 'ultra'; }   // W1459
     else if (ev.eventType === 'verified_streak')       { iconGlyph = '✦'; iconClsKey = 'verify'; }
     else if (ev.eventType === 'verified_workout')      { iconGlyph = '✦'; iconClsKey = 'verify'; }
     else if (ev.eventType === 'verified_sleep_7h')     { iconGlyph = '✦'; iconClsKey = 'verify'; }
@@ -13443,7 +13449,7 @@
   let _faWired = false;
   try { _faSeenTs = Number(localStorage.getItem('hb_fa_seen_ts') || 0) || 0; } catch (_) {}
   if (!_faSeenTs) { _faSeenTs = Date.now() - 86400000; try { localStorage.setItem('hb_fa_seen_ts', String(_faSeenTs)); } catch (_) {} }
-  const _FA_ICON = { shadow_drop: ['✧', 'shadow'], boss_kill: ['⚔', 'combat'], rank_up: ['◆', 'rank'], step_milestone_bucket: ['⇈', 'step'], ultra_rare_drop: ['✦', 'ultra'], mythic_drop: ['✦', 'mythic'], raid_won: ['♛', 'mythic'], rare_item_drop: ['◆', 'rare'], step_100k_club_unlocked: ['⇈', 'club'], verified_streak: ['✦', 'verify'], verified_workout: ['✦', 'verify'], verified_sleep_7h: ['☾', 'verify'], flights_milestone_bucket: ['▲', 'flight'], arena_title_earned: ['❖', 'arenatitle'], perfect_day: ['★', 'perfect'] , hall_of_fame_entry: ['♛', 'club']};
+  const _FA_ICON = { shadow_drop: ['✧', 'shadow'], boss_kill: ['⚔', 'combat'], rank_up: ['◆', 'rank'], step_milestone_bucket: ['⇈', 'step'], ultra_rare_drop: ['✦', 'ultra'], mythic_drop: ['✦', 'mythic'], raid_won: ['♛', 'mythic'], rare_item_drop: ['◆', 'rare'], step_100k_club_unlocked: ['⇈', 'club'], verified_streak: ['✦', 'verify'], verified_workout: ['✦', 'verify'], verified_sleep_7h: ['☾', 'verify'], flights_milestone_bucket: ['▲', 'flight'], arena_title_earned: ['❖', 'arenatitle'], perfect_day: ['★', 'perfect'] , hall_of_fame_entry: ['♛', 'club'], awakened_summit: ['♛', 'mythic']};
   function _faTs(ev) { const t = ev && ev.createdAt ? Date.parse(ev.createdAt) : 0; return Number.isFinite(t) ? t : 0; }
   function _faDayBucket(ts) {
     const dayStart = function (x) { return new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime(); };
@@ -13520,7 +13526,7 @@
   // other stuff that gets posted on here". Every kind has its group: Shadows, Milestones (rank ups, titles, the Hall of
   // Fame, the 100K Club, Perfect streaks), Bosses, Drops, Health (steps, flights, sleep, workouts, verified streaks).
   const _FA_RANK_ORDER = { 'S+': 0, S: 1, A: 2, B: 3, C: 4, D: 5, E: 6 };
-  const _FA_MILESTONE = { rank_up: 0, hall_of_fame_entry: 1, arena_title_earned: 2, step_100k_club_unlocked: 3, perfect_day: 4 };
+  const _FA_MILESTONE = { awakened_summit: -1, rank_up: 0, hall_of_fame_entry: 1, arena_title_earned: 2, step_100k_club_unlocked: 3, perfect_day: 4 };
   const _FA_HEALTH = { verified_workout: 0, verified_sleep_7h: 1, verified_streak: 2, step_milestone_bucket: 3, flights_milestone_bucket: 4 };
   const _FA_SECTIONS = [
     { k: 'sh', label: 'Shadows', has: function (ev) { return ev.eventType === 'shadow_drop'; } },
@@ -23807,6 +23813,76 @@
   function _hallDate(ms) {
     try { return new Date(ms).toLocaleDateString('en-US', { month: 'short', year: 'numeric' }).toUpperCase(); } catch (_) { return ''; }
   }
+  // ── W1459 · THE HERALD: the whole server hears a floor 100 finish ──────────
+  // Owner 2026-12-06: "The entire server needs to know when a user defeats floor 100. Galilea became the third
+  // awakened and the community server needs to know". The server posts it to every hunter's feed and pushes it
+  // (backend lib/awakened-herald.ts); this is the in-app half: the first time a hunter opens the app after
+  // someone clears floor 100 (within a week of it), one screen names them. Once per finish, never your own,
+  // only the newest when several are new. Reads the Hall roll (no new endpoint), at most every 30 minutes.
+  const _HERALD_SEEN_KEY = 'hb_awakened_herald_seen';
+  const _HERALD_WINDOW_MS = 7 * 24 * 3600 * 1000;
+  const _HERALD_WORDS = ['', 'First', 'Second', 'Third', 'Fourth', 'Fifth', 'Sixth', 'Seventh', 'Eighth', 'Ninth', 'Tenth',
+    'Eleventh', 'Twelfth', 'Thirteenth', 'Fourteenth', 'Fifteenth', 'Sixteenth', 'Seventeenth', 'Eighteenth', 'Nineteenth', 'Twentieth'];
+  let _heraldAt = 0, _heraldBusy = false;
+  function _heraldWord(n) { return (n >= 1 && n < _HERALD_WORDS.length) ? _HERALD_WORDS[n] : _hallOrdinal(n); }
+  function _heraldSeen() { try { const a = JSON.parse(localStorage.getItem(_HERALD_SEEN_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (_) { return []; } }
+  function _heraldMark(ords) {
+    const a = _heraldSeen(); ords.forEach(function (o) { if (a.indexOf(o) < 0) a.push(o); });
+    try { localStorage.setItem(_HERALD_SEEN_KEY, JSON.stringify(a.slice(-60))); } catch (_) {}
+  }
+  // The newest finish this hunter has not been shown: not theirs, inside the week, not seen.
+  function _heraldPick(top, now) {
+    const seen = _heraldSeen();
+    const fresh = (Array.isArray(top) ? top : []).filter(function (r) {
+      const at = Number(r && r.finishedAtMs) || 0;
+      return r && !r.you && r.ordinal > 0 && seen.indexOf(r.ordinal) < 0 && at > 0 && now - at < _HERALD_WINDOW_MS && at <= now + 60000;
+    }).sort(function (a, b) { return b.ordinal - a.ordinal; });
+    return { pick: fresh[0] || null, all: fresh.map(function (r) { return r.ordinal; }) };
+  }
+  async function _heraldTick(force) {
+    const now = Date.now();
+    if (_heraldBusy || (!force && now - _heraldAt < 30 * 60 * 1000)) return;
+    if (!(window.Auth && typeof Auth.fetchHall === 'function')) return;
+    try { if (_newHunterQuiet()) return; } catch (_) {}
+    _heraldAt = now; _heraldBusy = true;
+    try {
+      const res = await Auth.fetchHall(50);
+      if (!res || !res.ok) return;
+      const got = _heraldPick(res.top, now);
+      if (!got.pick) return;
+      let avatar = '';
+      try {
+        if (typeof Auth.fetchPublicProfile === 'function') {
+          const p = await Auth.fetchPublicProfile(got.pick.alias);
+          if (p && p.ok) avatar = _pvpSafeAvatar(p.avatarId || '');
+        }
+      } catch (_) {}
+      const show = function () { _heraldMark(got.all); _heraldShow({ alias: got.pick.alias, ordinal: got.pick.ordinal, avatar: avatar }); };
+      if (_stageDefer('herald', 60, show, ['herald'])) return;
+      show();
+    } catch (_) {} finally { _heraldBusy = false; }
+  }
+  function _heraldShow(h) {
+    if (document.getElementById('awk-herald')) return;
+    const n = Number(h.ordinal) || 0, word = _heraldWord(n);
+    const bust = h.avatar ? (_bustSrc(h.avatar) || h.avatar) : '';
+    const count = n === 1 ? 'No hunter had ever done it.' : 'Only ' + n + ' hunters ever have.';
+    const el = document.createElement('div');
+    el.id = 'awk-herald'; el.className = 'awk-herald'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'The ' + word + ' Awakened');
+    el.innerHTML =
+      '<div class="awk-herald-card">' +
+        '<div class="awk-herald-kick">The Hall of the Awakened</div>' +
+        (bust ? '<div class="awk-herald-med"><img src="' + esc(bust) + '" alt="" onerror="this.parentNode.style.display=\'none\'"></div>' : '') +
+        '<div class="awk-herald-name">' + esc(_dn(h.alias) || 'A hunter') + '</div>' +
+        '<div class="awk-herald-title">is the ' + esc(word) + ' Awakened</div>' +
+        '<div class="awk-herald-line">Cleared floor 100 of the Ascent. ' + esc(count) + '</div>' +
+        '<button type="button" class="awk-herald-btn">Continue</button>' +
+      '</div>';
+    const close = function () { try { el.remove(); } catch (_) {} };
+    el.querySelector('.awk-herald-btn').addEventListener('click', close);
+    document.body.appendChild(el);
+  }
+  try { window.__herald = { tick: _heraldTick, show: _heraldShow, pick: _heraldPick, seen: _heraldSeen }; } catch (_) {}   // QA
   // ── W553 · TIME TO SUMMIT (any% speedrun clock) ─────────────────────────
   // Anchor = the player's FIRST day in Awakened → the Floor-100 clear. Set the
   // start once (precise for new players at first boot; midnight of the earliest
@@ -46295,10 +46371,10 @@
   // What a boss would pay now: a day's boss what is left of the 100, a longer one all of it.
   function _hxPayOf(id, xpNow) {
     const cfg = BOSSES[id]; if (!cfg) return 0;
-    const kind = _winKind(cfg), raw = AwakenedEconomy.winXp(cfg.rank, _hxMyRank(), kind);
+    const kind = _winKind(cfg), raw = AwakenedEconomy.winXp(cfg.holiday ? _hxMyRank() : cfg.rank, _hxMyRank(), kind);   // W1460 — a holiday kill pays a day's win at your own rank
     return AwakenedEconomy.winXpCapped(kind) ? AwakenedEconomy.cappedWinXp(raw, xpNow) : raw;
   }
-  function _hxBaseXp(id) { const cfg = BOSSES[id]; return cfg ? AwakenedEconomy.winXp(cfg.rank, _hxMyRank(), _winKind(cfg)) : 0; }
+  function _hxBaseXp(id) { const cfg = BOSSES[id]; return cfg ? AwakenedEconomy.winXp(cfg.holiday ? _hxMyRank() : cfg.rank, _hxMyRank(), _winKind(cfg)) : 0; }
   function _hxGoal(id) {
     const cfg = BOSSES[id]; if (!cfg) return '';
     if (_isWeekBoss(cfg)) return _weekBossGoal(cfg) + ' this week';
@@ -46638,7 +46714,9 @@
     const roads = {};
     Object.keys(BOSSES).forEach(function (id) {
       const cfg = BOSSES[id], o = _hbOneDay(cfg);
-      if (!o || !isGateUnlocked(cfg.rank)) return;
+      // W1460 (owner 2026-12-06: "Holiday bosses need to appear on the xp line as well"): the Holiday Gate's two stand on
+      // the Steps and Flights roads while the event runs. Their rank is H (no gate), so the gate check skips them.
+      if (!o || !(cfg.holiday ? _holidayLive() : isGateUnlocked(cfg.rank))) return;
       const reached = !o.also && now[o.road] >= o.goal;   // the Furnace Knight's workout must be strength, which only its judge can tell
       (roads[o.road] = roads[o.road] || []).push({ id: id, cfg: cfg, goal: o.goal, at: o.goal, also: o.also || 0, st: _hxSt(_hbState(id, cfg, reached)) });
     });
@@ -46654,7 +46732,7 @@
       if (!list || !list.length) return;
       if (!_hbHasData(r.key) && !list.some(function (b) { return b.st === 'won' || b.st === 'ready' || b.st === ''; })) return;
       list.sort(function (a, b) { return a.goal - b.goal || a.also - b.also; });
-      for (let i = 1; i < list.length; i++) if (list[i].goal <= list[i - 1].goal) list[i].goal = list[i - 1].goal * 1.5;   // the two workout bosses
+      if (r.key === 'workout') for (let i = 1; i < list.length; i++) if (list[i].goal <= list[i - 1].goal) list[i].goal = list[i - 1].goal * 1.5;   // the two workout bosses (W1460: only them; a holiday boss on a number another boss holds stands beside it)
       list.forEach(function (b) { b.tag = r.key === 'sleep' ? _hbHours(b.at) : r.key === 'workout' ? (b.also ? 'Strength' : b.at + ' min') : r.fmt(b.at); });
       out.push({ key: r.key, label: r.label, value: now[r.key], list: list, floor: r.key === 'sleep' ? 5 : 0 });
     });
@@ -56778,6 +56856,7 @@
     ['review',   'dom',  function () { return _stageOn('#review-pp-overlay'); }],
     ['ascnudge', 'dom',  function () { return _stageOn('#asc-nudge'); }],   // W1238
     ['notice',   'dom',  function () { return _stageOn('#aw-notice'); }],
+    ['herald',   'dom',  function () { return _stageOn('#awk-herald'); }],   // W1459 — a floor 100 finish
     ['card',     'dom',  function () { return _stageOn('.notice-card-wrap'); }],
     ['ach',      'soft', function () { return _stageVis('ach-popup'); }],
     ['welcome',  'dom',  function () { return _stageVis('welcome-back-overlay'); }],
@@ -89983,8 +90062,8 @@
       // seen-key + What's-New suppression), so this is a no-op every other resume.
       setTimeout(function () { try { _maybeShowUpdateBanner(); } catch (_) {} }, 900);
     });
-    setInterval(() => { checkDayChange(); checkStreakDanger(); checkMorningRoutineNudge(); try { _coopBackgroundSync(); } catch (_) {} try { _bossResolveTick(); } catch (_) {} try { _sysCrunchTick(); } catch (_) {} try { _shadowTick(); } catch (_) {} try { _shadowLoyaltyTick(); } catch (_) {} try { _pilgrimTick(); } catch (_) {} try { _ddTick(); } catch (_) {} try { _stirsTick(); } catch (_) {} try { _cmUnseenSync(false); } catch (_) {} try { _earnTick(false); } catch (_) {} }, 60_000);
-    try { setTimeout(function () { try { _crownRosterSync(); } catch (_) {} try { _sysCrunchTick(); } catch (_) {} try { _bloodHotProbe(); } catch (_) {} try { _shadowTick(); } catch (_) {} try { _shadowLoyaltyTick(); } catch (_) {} try { renderShadowStrip(); } catch (_) {} try { _stoneTick(); } catch (_) {} try { _pilgrimTick(); } catch (_) {} try { _ddTick(); } catch (_) {} try { renderDoubleDungeonCard(); } catch (_) {} try { _w909CleanupBreak(); } catch (_) {} try { _towerSync(); } catch (_) {} try { _w915CleanupWrit(); } catch (_) {} try { _w918CleanupShields(); } catch (_) {} try { renderWorldgatePulse(); } catch (_) {} try { _worldgateSync(); } catch (_) {} try { _stirsTick(); } catch (_) {} try { _earnTick(false); } catch (_) {} }, 8000); } catch (_) {}   // W856 crunch + W857 blood-hot + W862 shadows + W864 stone + W865 letters + W866 double dungeon, first check shortly after boot
+    setInterval(() => { checkDayChange(); checkStreakDanger(); checkMorningRoutineNudge(); try { _coopBackgroundSync(); } catch (_) {} try { _bossResolveTick(); } catch (_) {} try { _sysCrunchTick(); } catch (_) {} try { _shadowTick(); } catch (_) {} try { _shadowLoyaltyTick(); } catch (_) {} try { _pilgrimTick(); } catch (_) {} try { _ddTick(); } catch (_) {} try { _stirsTick(); } catch (_) {} try { _cmUnseenSync(false); } catch (_) {} try { _earnTick(false); } catch (_) {} try { _heraldTick(false); } catch (_) {} }, 60_000);
+    try { setTimeout(function () { try { _crownRosterSync(); } catch (_) {} try { _sysCrunchTick(); } catch (_) {} try { _bloodHotProbe(); } catch (_) {} try { _shadowTick(); } catch (_) {} try { _shadowLoyaltyTick(); } catch (_) {} try { renderShadowStrip(); } catch (_) {} try { _stoneTick(); } catch (_) {} try { _pilgrimTick(); } catch (_) {} try { _ddTick(); } catch (_) {} try { renderDoubleDungeonCard(); } catch (_) {} try { _w909CleanupBreak(); } catch (_) {} try { _towerSync(); } catch (_) {} try { _w915CleanupWrit(); } catch (_) {} try { _w918CleanupShields(); } catch (_) {} try { renderWorldgatePulse(); } catch (_) {} try { _worldgateSync(); } catch (_) {} try { _stirsTick(); } catch (_) {} try { _earnTick(false); } catch (_) {} try { _heraldTick(true); } catch (_) {} }, 8000); } catch (_) {}   // W856 crunch + W857 blood-hot + W862 shadows + W864 stone + W865 letters + W866 double dungeon, first check shortly after boot
     registerSW();
 
     // Reschedule habit reminders on app open. Picks up pause-expirations,

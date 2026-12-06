@@ -39654,3 +39654,19 @@ html.v4 #hunt-row.hunt-row--idle .hunt-row-idle-text b{font-weight:700;color:#f5
 .bcard-wk.bcard-wk--hol i{background:#e5484d}
 .ct-grid4 > :nth-child(3):last-child { grid-column: 1 / -1; }   /* 2026-12-06: no XP cell, so SOULS takes the row */
 .board-tag.board-tag--new { color: #fff; background: #ef4444; border-color: #ef4444; }   /* 2026-12-06: a topic you have not opened */
+
+/* W1459 — the Herald: one screen when another hunter clears floor 100 */
+.awk-herald { position: fixed; inset: 0; z-index: 12300; display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box;
+  background: rgba(6,5,14,0.9); animation: awkHeraldIn 0.35s ease-out both; }
+.awk-herald-card { width: 100%; max-width: 340px; box-sizing: border-box; text-align: center; padding: 26px 22px 20px; border-radius: 8px;
+  background: #13112a; border: 1px solid rgba(245,184,66,0.45); }
+.awk-herald-kick { font-family: "JetBrains Mono", monospace; font-size: 10px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: #f5b842; }
+.awk-herald-med { width: 92px; height: 92px; margin: 18px auto 0; border-radius: 50%; overflow: hidden; background: #1b1838; border: 2px solid #f5b842; }
+.awk-herald-med img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.awk-herald-name { margin-top: 16px; font-family: "Cinzel", Georgia, serif; font-size: 30px; font-weight: 700; letter-spacing: 1px; color: #f5f3fb; overflow-wrap: anywhere; }
+.awk-herald-title { margin-top: 4px; font-family: "Cinzel", Georgia, serif; font-size: 17px; font-weight: 700; letter-spacing: 0.5px; color: #f5b842; }
+.awk-herald-line { margin-top: 12px; font-size: 14px; line-height: 1.45; color: #b4b2c8; }
+.awk-herald-btn { margin-top: 20px; width: 100%; min-height: 46px; border-radius: 8px; border: 1px solid rgba(245,184,66,0.6); background: #f5b842; color: #17120a;
+  font-family: "Cinzel", Georgia, serif; font-size: 15px; font-weight: 700; letter-spacing: 1px; cursor: pointer; }
+@keyframes awkHeraldIn { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .awk-herald { animation: none; } }

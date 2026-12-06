@@ -23,6 +23,7 @@
 import type { Env } from '../env';
 import type { SessionPayload } from '../session-jwt';
 import { jsonOk, jsonError } from '../lib/responses';
+import { announceAwakened } from '../lib/awakened-herald';
 
 const DEFAULT_TOP = 4;
 const MAX_TOP = 50;
@@ -77,7 +78,7 @@ export async function handleHallFinishPost(
   // Once-ever insert. WHERE NOT EXISTS makes a re-submit a zero-row no-op
   // (the caller keeps their original ordinal). MAX(ordinal)+1 is safe
   // under D1's serialised writes; UNIQUE(ordinal) is the hard guard.
-  await env.DB.prepare(
+  const ins = await env.DB.prepare(
     `INSERT INTO hall_of_awakened (user_id, ordinal, finished_at_ms, client_finished_at)
      SELECT ?1, COALESCE((SELECT MAX(ordinal) FROM hall_of_awakened), 0) + 1, ?2, ?3
      WHERE NOT EXISTS (SELECT 1 FROM hall_of_awakened WHERE user_id = ?1)`,
@@ -90,6 +91,11 @@ export async function handleHallFinishPost(
   )
     .bind(session.userId)
     .first<MeRow>();
+
+  // W1459 — a new finisher: the whole server hears it (feed post for every hunter + a push each).
+  if (mine && Number(ins?.meta?.changes ?? 0) > 0) {
+    await announceAwakened(env, session.userId, mine.ordinal, nowMs);
+  }
 
   if (!mine) {
     // Should be unreachable (we just inserted-or-found), but never 500 on

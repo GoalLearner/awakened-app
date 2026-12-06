@@ -16,12 +16,12 @@ interface OutboxRow {
   type: string | null;
 }
 
-/** Sends up to 20 unsent outbox rows. Returns how many were claimed and sent. */
+/** Sends up to 50 unsent outbox rows (W1459: was 20; a floor 100 finish queues one per hunter). Returns how many were claimed and sent. */
 export async function sweepPushOutbox(env: Env): Promise<number> {
   let sent = 0;
   try {
     const rows = await env.DB.prepare(
-      'SELECT id, user_id, title, body, type FROM push_outbox WHERE sent_at IS NULL ORDER BY id LIMIT 20',
+      'SELECT id, user_id, title, body, type FROM push_outbox WHERE sent_at IS NULL ORDER BY id LIMIT 50',
     ).all<OutboxRow>();
     for (const r of rows.results || []) {
       const claim = await env.DB.prepare(
