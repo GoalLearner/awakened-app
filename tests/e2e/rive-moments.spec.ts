@@ -1,5 +1,5 @@
 /**
- * Awakened — Rive batch 2: the six small moments (lib/rewardRive.js) on a phone-size touch screen (390x844).
+ * Awakened — Rive batches 2 and 3: the small moments (lib/rewardRive.js) on a phone-size touch screen (390x844).
  *
  * Presentation only. Pinned here, with a stand-in runtime that draws, has each rig's inputs and fires its events:
  *   - the manifest lists every batch 2 rig and each moment is on;
@@ -17,7 +17,7 @@ import { test, expect, Page } from '@playwright/test';
 
 test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
 
-const FILES = /assets\/rive\/(relic_reveal|rank_up|strike|logo|showcase|shadow|flame|hunter_idle)\.riv/;
+const FILES = /assets\/rive\/(relic_reveal|rank_up|strike|logo|showcase|shadow|flame|hunter_idle|levelup|shadow_wisp|payout|xpbar)\.riv/;
 
 async function seed(page: Page, extra: Record<string, string> = {}) {
   await page.addInitScript((extra) => {
@@ -50,6 +50,7 @@ async function standIn(page: Page, opts: { fail?: boolean } = {}) {
     const INS: Record<string, string[]> = {
       Reveal: ['rarity', 'open', 'skip'], Rank: ['fromRank', 'toRank', 'division', 'marks', 'play'],
       Strike: ['strike', 'tier'], Flame: ['tier', 'risk', 'play', 'tierUp'], Arise: ['rise'], Show: ['play', 'tier'], Forge: ['play'], Idle: ['play'],
+      Level: ['play', 'tier'], Wisp: ['march', 'rest', 'stir'], Payout: ['play', 'kind'], Bar: ['pos', 'gain', 'cross'],
     };
     w.rive = {
       RuntimeLoader: { setWasmUrl() {} },
@@ -65,7 +66,8 @@ async function standIn(page: Page, opts: { fail?: boolean } = {}) {
           self.fired.push(n);
           if (n === 'strike') { emit('hit', 100); emit('settled', 400); }
           else if (n === 'rise') { emit('impact', 500); emit('settled', 900); }
-          else if (n === 'play' || n === 'tierUp' || n === 'open') { if (n === 'open') emit('burst', 150); if (self.sm === 'Rank') emit('impact', 150); emit('settled', 500); }
+          else if (n === 'play' || n === 'tierUp' || n === 'open') { if (n === 'open') emit('burst', 150); if (self.sm === 'Rank' || self.sm === 'Level') emit('impact', 150); if (self.sm === 'Payout') emit('arrive', 300); emit('settled', 500); }
+          else if (n === 'march' || n === 'rest' || n === 'stir' || n === 'gain' || n === 'cross') emit('settled', 500);
           if (n === 'skip') emit('settled', 60);
         } });
         self.ins = (INS[o.stateMachines] || []).map(mk);
@@ -230,5 +232,82 @@ test.describe('Rive batch 2 moments', () => {
     await page.locator('[data-tab="profile"]').first().click();
     await page.waitForTimeout(900);
     expect(await page.evaluate(() => (window as any).__rigs.length)).toBe(0);
+  });
+});
+
+test.describe('Rive batch 3 moments', () => {
+  test('the manifest lists every batch 3 rig and each moment is on', async ({ page }) => {
+    await seed(page); await standIn(page); await boot(page);
+    const ids = await page.evaluate(async () => (await (await fetch('assets/rive/manifest.json', { cache: 'no-store' })).json()).rewards);
+    expect(ids).toEqual(expect.arrayContaining(['levelup', 'shadow_wisp', 'payout', 'xpbar']));
+    expect(await page.evaluate(() => ['levelup', 'wisp', 'payout', 'xpbar'].map((m) => (window as any).RewardRive.momentOn(m)))).toEqual([true, true, true, true]);
+  });
+
+  test('LEVEL UP: the rig plays behind the card with its tier, in place of the CSS burst', async ({ page }) => {
+    await seed(page); await standIn(page); await boot(page);
+    await page.evaluate(() => (window as any).__statUps({ type: 'statUp', ups: [{ stat: { id: 'STR', color: '#ef4444' }, from: 19, to: 20, bonusPts: 0 }] }));
+    await expect(page.locator('#statup-ov')).toHaveClass(/statup-ov--on/);
+    await expect.poll(() => rig(page, 'Level').then((r) => r && r.fired), { timeout: 4000 }).toEqual(['play']);
+    expect((await rig(page, 'Level'))!.ins.tier).toBe(2);   // level 20: mastered
+    expect(await page.locator('#statup-ov .statup-burst').evaluate((e) => (e as HTMLElement).style.display)).toBe('none');
+    const z = await page.evaluate(() => [getComputedStyle(document.querySelector('#statup-ov canvas.rr-rive')!).zIndex, getComputedStyle(document.querySelector('#statup-ov .statup-card')!).zIndex]);
+    expect(Number(z[1])).toBeGreaterThan(Number(z[0]));
+    await expect.poll(() => rig(page, 'Level').then((r) => r && r.cleaned), { timeout: 3000 }).toBe(true);
+  });
+
+  test('LEVEL UP: a rig that fails puts the CSS burst back', async ({ page }) => {
+    await seed(page); await standIn(page, { fail: true }); await boot(page);
+    await page.evaluate(() => (window as any).__statUps({ type: 'statUp', ups: [{ stat: { id: 'VIT', color: '#22c55e' }, from: 3, to: 4, bonusPts: 0 }] }));
+    await expect(page.locator('#statup-ov')).toHaveClass(/statup-ov--on/);
+    await expect.poll(() => page.locator('#statup-ov .statup-burst').evaluate((e) => (e as HTMLElement).style.display), { timeout: 3000 }).toBe('');
+  });
+
+  test('the Shadow Army roster: marching shadows stir as it opens; a toggle rises or sinks', async ({ page }) => {
+    await seed(page); await standIn(page); await boot(page);
+    await page.evaluate(() => (window as any).__arise('the_steel_wolf'));
+    await page.waitForTimeout(3200);
+    await page.locator('.arise-overlay').click();
+    await expect(page.locator('.arise-overlay')).toHaveCount(0);
+    const before = await page.evaluate(() => (window as any).__rigs.filter((x: any) => x.sm === 'Wisp').length);
+    await page.locator('[data-tab="profile"]').first().click();
+    await page.locator('#shadow-strip').scrollIntoViewIfNeeded();
+    await page.locator('#shadow-strip').click();
+    await expect.poll(() => page.evaluate(() => (window as any).__rigs.filter((x: any) => x.sm === 'Wisp').length), { timeout: 3000 }).toBe(before + 1);
+    expect((await rig(page, 'Wisp'))!.fired).toEqual(['stir']);
+    await page.waitForTimeout(700);
+    await page.locator('#shadow-roster [data-shadow-toggle]').first().click();   // marching -> rest
+    await expect.poll(() => rig(page, 'Wisp').then((r) => r && r.fired), { timeout: 3000 }).toEqual(['rest']);
+    await page.waitForTimeout(700);
+    await page.locator('#shadow-roster [data-shadow-toggle]').first().click();   // rest -> march
+    await expect.poll(() => rig(page, 'Wisp').then((r) => r && r.fired), { timeout: 3000 }).toEqual(['march']);
+  });
+
+  test('the win screen: light streams into the XP and souls into the souls as they count up', async ({ page }) => {
+    await seed(page); await standIn(page); await boot(page);
+    await page.evaluate(() => (window as any).__queueBossResult({ bossId: 'the_marathon_wraith', bossName: 'The Marathon Wraith', rank: 'C', kill_count: 9, conditionLabel: 'x', xp: 30, souls: 200, drop: null, mercy: null }));
+    await expect.poll(() => page.evaluate(() => (window as any).__rigs.filter((x: any) => x.sm === 'Payout').map((r: any) => r.ins.find((i: any) => i.name === 'kind').value)), { timeout: 12000 }).toEqual([0, 1]);
+    await expect.poll(() => page.evaluate(() => (window as any).__rigs.filter((x: any) => x.sm === 'Payout').every((r: any) => r.cleaned)), { timeout: 3000 }).toBe(true);
+    await expect.poll(() => page.evaluate(() => { const e = document.querySelector('#boss-result-overlay .hr-souls .hr-cnt'); return e && e.textContent; }), { timeout: 4000 }).toBe('200');
+  });
+
+  test('the header XP bar: the head follows the fill; crossing 100 adds the sweep', async ({ page }) => {
+    await seed(page); await standIn(page); await boot(page);
+    await page.evaluate(() => {
+      const hdr = document.getElementById('xp-strip')!; const num = hdr.querySelector('[data-hx-xp]') as HTMLElement; num.setAttribute('data-hx-xp', '80');
+      const bar = hdr.querySelector('[data-hx-bar]') as HTMLElement; bar.style.width = '80%';
+    });
+    const ok = await page.evaluate(() => !!document.querySelector('#xp-strip [data-hx-bar]'));
+    test.skip(!ok, 'no XP bar in this header');
+    await page.evaluate(() => (window as any).RewardRive.playXpBar({ bar: document.querySelector('#xp-strip [data-hx-bar]'), cross: true }));
+    await expect.poll(() => rig(page, 'Bar').then((r) => r && r.fired), { timeout: 3000 }).toEqual(['gain', 'cross']);
+    await page.evaluate(() => { (document.querySelector('#xp-strip [data-hx-bar]') as HTMLElement).style.width = '100%'; });
+    await expect.poll(() => rig(page, 'Bar').then((r) => r && r.ins.pos)).toBe(100);
+    await expect.poll(() => rig(page, 'Bar').then((r) => r && r.cleaned), { timeout: 3000 }).toBe(true);
+  });
+
+  test('reduced motion never starts one', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await seed(page); await standIn(page); await boot(page);
+    expect(await page.evaluate(() => ['levelup', 'wisp', 'payout', 'xpbar'].map((m) => (window as any).RewardRive.momentOn(m)))).toEqual([false, false, false, false]);
   });
 });

@@ -9868,7 +9868,7 @@
     return { ok: true, marching: i === -1 };
   }
   /** Roster sheet: march/rest toggles up to the rank slot cap. */
-  function openShadowRoster() {
+  function openShadowRoster(after) {   // after: { id, marching } when it re-renders after a toggle (Rive batch 3)
     try {
       const old = document.getElementById('shadow-roster'); if (old) old.remove();
       _shFillSlots();   // W1048
@@ -9885,7 +9885,7 @@
         const gate = _shIsGate(id);   // W1435 — a mythic gate shadow: its own slot, no toggle
         const marching = gate || s.active.indexOf(id) !== -1;
         return '<div class="shr-row' + (gate ? ' shr-row--mythic' : '') + '">' +
-          '<img class="shr-art' + (gate ? ' shr-art--gate' : '') + '" src="' + esc(_shArt(id)) + '" alt="" onerror="this.style.display=\'none\'">' +
+          '<img class="shr-art' + (gate ? ' shr-art--gate' : '') + '" data-sh-art="' + esc(id) + '"' + (marching ? ' data-sh-on="1"' : '') + ' src="' + esc(_shArt(id)) + '" alt="" onerror="this.style.display=\'none\'">' +
           '<div class="shr-main"><div class="shr-name">' + esc(s.extracted[id].name) + '</div>' +
           '<div class="shr-sub">' + (gate ? 'MYTHIC SHADOW' : esc(cfg.rank || '?') + '-RANK SHADOW') + ' · +' + _shPctText(_shPct(id)) + '%' + (gate ? ' · OWN SLOT' : '') + (s.dormant ? ' · KNEELING' : '') + '</div></div>' +
           (gate ? '<span class="shr-toggle on shr-fixed">MARCHING</span>'
@@ -9904,6 +9904,23 @@
         '</div>';
       document.body.appendChild(ov);
       requestAnimationFrame(function () { ov.classList.add('on'); });
+      // Rive batch 3: a shadow set to march rises in wisps, one set to rest sinks; as the roster opens, the marching ones
+      // stir in turn (up to four). Effects only: the rows are the same without them.
+      if (window.RewardRive && RewardRive.momentOn('wisp') && !s.dormant) {
+        setTimeout(function () {
+          try {
+            if (!ov.isConnected) return;
+            if (after && after.id) {
+              const a = ov.querySelector('[data-sh-art="' + CSS.escape(after.id) + '"]');
+              if (a) RewardRive.playWisp({ art: a, kind: after.marching ? 'march' : 'rest' });
+            } else {
+              Array.prototype.slice.call(ov.querySelectorAll('[data-sh-on]'), 0, 4).forEach(function (a, i) {
+                setTimeout(function () { if (ov.isConnected) RewardRive.playWisp({ art: a, kind: 'stir' }); }, i * 140);
+              });
+            }
+          } catch (e) { _logSwallow('shadowRoster:rive', e); }
+        }, after ? 60 : 320);
+      }
       const close = function () {
         ov.classList.remove('on'); setTimeout(function () { try { ov.remove(); } catch (_) {} }, 260);
         try { _mxRefresh(); } catch (_) {}   // W1062 — a matchup behind it re-reads the army
@@ -9913,8 +9930,8 @@
         const t = e.target.closest && e.target.closest('[data-shadow-toggle]');
         if (!t) return;
         const id = t.getAttribute('data-shadow-toggle');
-        if (!_shToggleMarch(id).ok) return;
-        openShadowRoster();   // re-render
+        const tg = _shToggleMarch(id); if (!tg.ok) return;
+        openShadowRoster({ id: id, marching: tg.marching });   // re-render
         try { renderShadowStrip(); } catch (_) {}
       });
       const btn = ov.querySelector('.sw-close'); if (btn) btn.addEventListener('click', close);
@@ -31266,6 +31283,15 @@
     for (let i = 0; i < 18; i++) { const a = i / 18 * Math.PI * 2 + (i % 2) * 0.17, r = 80 + (i * 37) % 70; s += '<i style="--dx:' + Math.round(Math.cos(a) * r) + 'px;--dy:' + Math.round(Math.sin(a) * r) + 'px;--dl:' + ((i % 3) * 40) + 'ms"></i>'; }
     return '<div class="hr-burst">' + s + '</div>';
   }
+  // Rive batch 3: light streams into the XP number and souls into the souls number as they count up (effects only).
+  function _hrPayRive(q, S) {
+    if (S.skipping || S.dead || !(window.RewardRive && RewardRive.momentOn('payout'))) return;
+    try {
+      const xc = q('.hr-rc.hr-xp'), sc = q('.hr-rc.hr-souls');
+      if (xc) RewardRive.playPayout({ cell: xc, kind: 0 });
+      if (sc) setTimeout(function () { if (!S.dead && sc.isConnected) RewardRive.playPayout({ cell: sc, kind: 1 }); }, 90);
+    } catch (e) { _logSwallow('hr:rive', e); }
+  }
   function _hrCnt(n, fmt) { return '<b class="hr-cnt" data-to="' + (Number(n) || 0) + '"' + (fmt === 'hm' ? ' data-fmt="hm"' : '') + '>' + (fmt === 'hm' ? '0h 00m' : '0') + '</b>'; }
   function _hrXpCell(xp) { return '<div class="hr-rc hr-xp hr-rv"><span class="hr-lab">XP</span><b class="hr-big">+<span class="hr-cnt" data-to="' + (xp | 0) + '">0</span></b></div>'; }
   function _hrRewardHtml(d) {
@@ -31407,7 +31433,7 @@
         if (d.mvp) T.push([END + 350, function () { const m = q('.hr-mvp'); if (m) { m.classList.add('hr-on'); if (fx()) m.classList.add('hr-shine'); } hap('medium'); snd(function () { _hrChord([_HR_N.B5, _HR_N.E6], 0.09, 1.4, 0.065); }); }]);
         R = END + (d.mvp ? 950 : 400);
       }
-      T.push([R, function () { on('.hr-rc'); qa('.hr-rc .hr-cnt').forEach(function (c) { count(c, 600); }); hap('success'); snd(function () { _hrChord([_HR_N.E5, _HR_N.G5, _HR_N.C6], 0.07, 1.6, 0.065); }); }]);
+      T.push([R, function () { on('.hr-rc'); qa('.hr-rc .hr-cnt').forEach(function (c) { count(c, 600); }); _hrPayRive(q, S); hap('success'); snd(function () { _hrChord([_HR_N.E5, _HR_N.G5, _HR_N.C6], 0.07, 1.6, 0.065); }); }]);
       qa('.hr-chip').forEach(function (c, i) { T.push([R + 350 + i * 120, function () { c.classList.add('hr-on'); }]); });
       qa('.hr-friend').forEach(function (b, i) { T.push([R + 600 + i * 120, function () { b.classList.add('hr-on'); }]); });   // W1165
       T.push([R + 1100, function () { const h = q('.hr-hint'); if (h) h.classList.add('hr-on'); S.done = true; }]);
@@ -46092,6 +46118,10 @@
     cancelAnimationFrame(_hx.tween);
     if (_rhRM() || x0 === to) { paint(to); return; }
     _h5Bump(num, 'bump');
+    // Rive batch 3: a head of light rides the bar's edge as it fills; past 100 for the day, a sweep runs its length
+    if (bar && to > x0 && x0 < cap && window.RewardRive && RewardRive.momentOn('xpbar') && !document.hidden) {
+      try { RewardRive.playXpBar({ bar: bar, cross: x0 < cap && to >= cap }); } catch (e) { _logSwallow('hx:xpbar', e); }
+    }
     const s = performance.now();
     const step = function (now) {
       const k = Math.min(1, (now - s) / 600), e = 1 - Math.pow(1 - k, 3);
@@ -76653,12 +76683,23 @@
         '<div class="statup-tap">TAP TO CONTINUE</div>' +
       '</div>';
     ov.classList.add('statup-ov--on');
+    // Rive batch 3: a column of light, a ring and sparks behind the number, in place of the CSS burst. If the rig cannot
+    // play, the burst is put back.
+    if (window.RewardRive && RewardRive.momentOn('levelup')) {
+      const bu = ov.querySelector('.statup-burst');
+      if (bu) bu.style.display = 'none';
+      let rig = null;
+      try { rig = RewardRive.playLevelUp({ ov: ov, tier: maxed ? 2 : bonus ? 1 : 0, onFail: function () { if (bu && bu.isConnected) { bu.style.display = ''; bu.replaceWith(bu.cloneNode(true)); } } }); } catch (e) { _logSwallow('statup:rive', e); }
+      if (!rig && bu) bu.style.display = '';
+    }
     let timer = 0, closed = false;
     const close = function () { if (closed) return; closed = true; clearTimeout(timer); ov.classList.remove('statup-ov--on'); ov.onclick = null; ov.innerHTML = ''; done(); };
     ov.onclick = null;
     setTimeout(function () { ov.onclick = close; }, 400);   // a stray tap from the seal must not close it at once
     timer = setTimeout(close, maxed ? 5000 : 3200);
   }
+
+  try { window.__statUps = showStatUps; } catch (_) {}   // QA (Rive batch 3)
 
   // ── W1020 · souls count up to the new total (the number used to jump) ──
   var _soulsShown = null, _soulsRaf = 0;   // var: refreshSoulsDisplay() runs before this line at boot

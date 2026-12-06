@@ -81,6 +81,9 @@ is struck, its XP rises off the row and fills the day's 100 XP bar.
 - Exports: 1. Effort: about 1 day. Heat: low; the friend list can show many flames, so only the first one on the screen
   is a rig and the rest stay the SVG.
 
+Status 2026-12-05: all six built and shipped in build 739 (RIVE_PROGRESS.md). Batch 3 then added the LEVEL UP card, the
+Shadow Army roster wisps, the win-screen payout and the header XP bar; the Ascent battle screen was left out on purpose.
+
 ### Batch 2 totals
 About 6.5 days of work and 5 exports (more with bespoke skins or shadows). Suggested order: STRIKE (the daily moment),
 streak flame, home hunter, shadows, wardrobe presentation rig, logo.

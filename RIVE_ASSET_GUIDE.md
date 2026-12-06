@@ -204,7 +204,18 @@ hunter), and reduced motion starts none. Any failure leaves the screen exactly a
 - Exact hand-backs: the flame, logo and hunter rigs end on a frame that matches the screen's own picture (measured within
   2-4 of 255), so the swap back is invisible. strike, shadow and showcase draw effects only and end empty (shadow rests on
   a faint halo until it is stopped).
-- Rendering limits met while building them (the CLI's renderer and the web runtime agree): a feathered edge draws nothing
-  on a gradient fill, and on a path only when the fill is clockwise and the points run clockwise.
+- Rendering limits met while building them: a feathered edge draws nothing on a gradient fill, and on a path only when
+  the fill is clockwise and the points run clockwise. Batch 3 found worse: the web runtime the app ships (lib/rive) does
+  not soften Feather at all, so a feathered shape that the CLI shows soft draws hard-edged in the app. Use no Feather: build
+  glows from radial gradients that fade to transparent (see `soft_oval` / `soft_ring` in tools/rive/build_levelup.py),
+  and check a rig in the web runtime before calling it done.
 - The CLI cannot fire triggers, so each builder has `--preview <state>`: a copy that starts in that state, for frame
   captures. CLI screenshots are opaque; the builders' sheets get alpha from a black and a white capture.
+
+## Batch 3: four more moments (lib/rewardRive.js: playLevelUp, playWisp, playPayout, playXpBar)
+| Rig | Artboard | State machine: inputs → events | Where it plays |
+|---|---|---|---|
+| `levelup` | 400 x 400 | `Level`: trigger `play`, number `tier` (0 plain, 1 bonus points, 2 stat maxed) → `impact` (0.25 s), `settled` (1.3 / 1.6 / 1.9 s) | behind the LEVEL UP card (`showStatUps`), canvas z 0 under the card's z 1; the CSS `.statup-burst` is hidden while it plays |
+| `shadow_wisp` | 200 x 200, the roster picture (80) at the centre | `Wisp`: triggers `march`, `rest`, `stir` → `settled` (0.9 / 0.8 / 0.9 s) | the Shadow Army roster: `stir` on up to 4 marching shadows as it opens, `march` / `rest` on the one toggled; at most 4 live |
+| `payout` | 400 x 240, the count's cell 200 across | `Payout`: trigger `play`, number `kind` (0 XP light, 1 souls) → `arrive` (0.55 s), `settled` (1.0 s) | the win screen's XP and souls cells as they count up (`_hrPayRive`); not on a skip or a loss |
+| `xpbar` | 400 x 40; the canvas must be exactly this box (the artboard does not clip) | `Bar`: number `pos` 0-100 (1D blend), triggers `gain`, `cross` → `settled` (0.8 / 1.0 s; cross wins) | the header's XP-today bar (`_hxTweenHead`); `pos` follows the fill's width every frame; `cross` when the day's 100 is reached; one live at a time, a second call fires `cross` on it |

@@ -19,9 +19,16 @@ Batch 1: relic drop reveal + rank-up / division-up rigs. Batch 2 + Blender: plan
 | 11 | 2026-12-05 7:29 PM | shadow | batch 2: ARISE shadow smoke |
 | 12 | 2026-12-05 7:30 PM | flame | batch 2: the pact streak flame |
 | 13 | 2026-12-05 7:33 PM | hunter_idle | batch 2: the Status tab's hunter breathing |
+| 14 | 2026-12-05 9:12 PM | shadow_wisp | batch 3: the Shadow Army roster wisps |
+| 15 | 2026-12-05 9:14 PM | payout | batch 3: the win screen's XP and souls payout |
+| 16 | 2026-12-05 9:15 PM | levelup | batch 3: the LEVEL UP card |
+| 17 | 2026-12-05 9:16 PM | hunter_idle | the breath made softer (owner: 739's comparison GIF looked too exaggerated) |
+| 18 | 2026-12-05 9:18 PM | xpbar | batch 3: the header's XP-today bar |
+| 19 | 2026-12-05 9:22 PM | levelup | feathers replaced by self-fading gradients (the web runtime drew them hard) |
+| 20 | 2026-12-05 9:28 PM | shadow_wisp | feathers replaced by layered soft ribbons (same reason) |
 
-This batch: **13 of the 15 allowed, 2 left**. This month: 15 publishes in all (2 battle-rig publishes this morning plus
-these 13). The Cadet plan's own monthly allowance is not shown by the CLI (`rive whoami` gives the account only).
+Batch 2: 13 publishes, batch 3: 7 (Cadet allows 500 publishes a month, per rive.app/pricing; the Free plan 50). This month: 22 publishes in all
+(2 battle-rig publishes this morning plus these 20). The CLI does not show the count used (`rive whoami` gives the account only).
 The Free-plan exports are not kept in the repo; git history has them (battle-feel bd289f93 for the two battle rigs).
 `--verify`, `inspect`, `--screenshot` and `--commands` (frame captures) do not publish; the clips were made with them.
 
@@ -109,3 +116,16 @@ none loops. Hooks are in lib/rewardRive.js (RR.play*, R.moments) and app.js; eve
 - [x] a rig torn down from inside its own `settled` event threw "deleted object" in the runtime: teardown now waits a tick
 - [x] tests: tests/e2e/rive-moments.spec.ts (10), reward-rive.spec.ts updated (file list, manifest)
 
+
+## Batch 3: four more moments, outside Ascent (2026-12-05 night)
+Same pipeline as batch 2 (builder → rig → verify → one publish → no Watermark → manifest `rewards`). Kill switches:
+BATTLE_FEEL.rive.moments.<levelup|wisp|payout|xpbar>.enabled. Each falls back to the screen as it was.
+- [x] LEVEL UP (levelup.riv, 29.5 KB): a column of light and a rune ring behind the stat card, tier 0 / 1 (bonus points) / 2 (stat maxed); the CSS burst steps aside, and comes back if the rig fails
+- [x] Shadow Army roster (shadow_wisp.riv, 17.5 KB): wisps stir on up to 4 marching shadows as the roster opens; a toggle rises (march) or sinks (rest) on that shadow
+- [x] win screen payout (payout.riv, 35.2 KB): light streams into the XP count and souls into the souls count as they count up; not on a skip or a loss
+- [x] header XP bar (xpbar.riv, 5.5 KB): a head of light rides the bar's edge as it fills (input `pos` follows the fill each frame); crossing the day's 100 adds a sweep and a flare at the end
+- [x] Status hunter: breath softened (v3), the CSS bob keeps running under the rig so the handoff never jumps
+- [x] the web runtime the app uses does not draw Feather: feathered shapes came out hard-edged (the CLI render softens them). levelup and shadow_wisp rebuilt without Feather and re-published; checked in the web runtime. xpbar's one feather is too faint to matter (left)
+- [ ] the same audit on the earlier rigs (web runtime vs CLI): shadow (ARISE), showcase, rank_up and relic_reveal draw their rings and glows
+  hard; logo loses its soft glow (mild); strike is fine. Not fixed in this batch: each needs a rebuild without Feather and one publish
+- [x] tests: rive-moments.spec.ts batch 3 (7; 17 with batch 2), reward-rive.spec.ts file list + manifest (10)

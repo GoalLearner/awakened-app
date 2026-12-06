@@ -63,17 +63,17 @@ YS = [-MARGIN, 0, 35, 65, 88, 104, 118, 132, 150, 172, 196, 220, 246, 274, 306, 
 # ------------------------------------------------------------------------------------------------------------------
 M = dict(
     in1=66, out1=156, in2=222,   # breath 1 peaks at f66 and is out by f156; breath 2 peaks at f222, out by FRAMES
-    spine_lift=0.015,     # the chest rises: the upper body stretches 1.5% from the hips (2.4 px at the chest line)
-    chest_lift=0.011,     # the shoulders lift a touch more, later (1.2 px more at the neck)
-    chest_widen=0.004,    # the ribcage widens (under a pixel at the shoulders)
+    spine_lift=0.027,     # the chest rises: the upper body stretches 2.7% from the hips (v1's 1.5% was invisible at phone size, 4.5% too much)
+    chest_lift=0.018,     # the shoulders lift a little more, later
+    chest_widen=0.007,    # the ribcage widens
     second=0.85,          # the second breath's depth, as a share of the first
     chest_delay=10,       # frames: the shoulders follow the chest
     head_delay=18,        # frames: the head's own move follows the shoulders
-    sway_deg=0.6,         # the second breath: the upper body leans this far over the hips (the weight shift)
+    sway_deg=1.1,         # the second breath: the upper body leans this far over the hips (the weight shift)
     sway_back=-0.15,      # ...and drifts a little past centre on the way back (share of sway_deg)
     chest_counter=-0.25,  # the shoulders counter the lean a little (share of sway_deg)
-    tilt_deg=1.45,        # the head tilts against the lean on the second breath (local; its world tilt peaks ~1 deg)
-    first_tilt_deg=0.35,  # a whisper of a tilt on the first breath
+    tilt_deg=2.2,         # the head tilts against the lean on the second breath (local; its world tilt peaks ~1.5 deg)
+    first_tilt_deg=0.7,   # a small tilt on the first breath
 )
 EASE_IO = (0.42, 0, 0.58, 1)
 
