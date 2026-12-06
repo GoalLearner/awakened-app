@@ -87973,8 +87973,14 @@
     if (!el) return;
     const elapsed = _splashElapsed();
     const wait = Math.max(0, SPLASH_MIN_VISIBLE_MS - elapsed);
-    // Rive batch 2: a logo still forging in finishes first (at most 1.2 s more)
-    const logo = window.__rrLogoP ? Promise.race([window.__rrLogoP, new Promise((r) => setTimeout(r, wait + 1200))]) : Promise.resolve();
+    // Rive batch 2: a logo still forging in finishes first (at most 1.2 s more). 2026-12-06 (owner: "I wish it had a half second
+    // or full second before moving onto the app"): the finished logo then holds for LOGO_HOLD_MS from the moment it settled.
+    const LOGO_HOLD_MS = 800;
+    const nowMs = () => ((typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now());
+    const logo = window.__rrLogoP ? Promise.race([
+      window.__rrLogoP.then((played) => new Promise((r) => setTimeout(r, played ? Math.max(0, LOGO_HOLD_MS - (nowMs() - (window.__rrLogoDoneAt || 0))) : 0))),
+      new Promise((r) => setTimeout(r, wait + 1200 + LOGO_HOLD_MS)),
+    ]) : Promise.resolve();
     Promise.all([logo, new Promise((r) => setTimeout(r, wait))]).then(() => {
       el.classList.add('is-hidden');
       // Remove from the DOM after the CSS transition completes —
