@@ -2269,7 +2269,7 @@
         '<div class="holw-art"><img alt="" draggable="false" src="assets/backgrounds/lb-bg-yuletide.webp"></div>' +
         '<div class="holw-in">' +
           '<div class="holw-eye">The Holiday Gate is open</div>' +
-          '<h2 class="holw-t" id="holw-t">Merry Christmas' + (name ? ', ' + esc(name) : '') + '</h2>' +
+          '<h2 class="holw-t" id="holw-t">Happy Holidays' + (name ? ', ' + esc(name) : '') + '</h2>' +
           '<p class="holw-p">Until January 1, two holiday bosses rise for every hunter, every day. Walk <b>5,000 steps</b> to fell the Sleigh Wraith. Climb <b>4 flights</b> to fell the Chimney Warden.</p>' +
           '<div class="holw-gifts">' +
             '<div class="holw-gift"><img alt="" draggable="false" src="assets/busts/avatar-skin-yule-his-bust.webp"><span>Yule Hunter</span></div>' +

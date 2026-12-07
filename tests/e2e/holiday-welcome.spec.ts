@@ -49,7 +49,7 @@ test.describe('The Holiday Gate welcome (W1480)', () => {
   test('December: shows once on opening, with the two bosses and the end date', async ({ page }) => {
     await boot(page, DEC20);
     await expect(card(page)).toBeVisible({ timeout: 10_000 });
-    await expect(card(page).locator('.holw-t')).toHaveText(/^Merry Christmas/);
+    await expect(card(page).locator('.holw-t')).toHaveText(/^Happy Holidays/);
     await expect(card(page).locator('.holw-eye')).toHaveText('The Holiday Gate is open');
     const txt = await card(page).locator('.holw-in').innerText();
     expect(txt).toContain('January 1');
