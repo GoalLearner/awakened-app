@@ -13,13 +13,16 @@
  *   - a rig whose file fails to load leaves every screen as it was (the SVG, the picture, the ARISE clock);
  *   - reduced motion never starts one;
  *   - the profile card's aura loops round the hunter while the card is open (the picture and the CSS aura hidden under it)
- *     and stops when the card closes or shows another hunter.
+ *     and stops when the card closes or shows another hunter;
+ *   - the Steps board: the leader's card and the 2nd and 3rd rings loop while it is open and stop when it closes (the top
+ *     three who wear an aura wear it there instead of the metal; a leader who does loses the gold comets); your row
+ *     climbs (once) when you went up since your last look this week; your 100K seal stamps on once a week.
  */
 import { test, expect, Page } from '@playwright/test';
 
 test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
 
-const FILES = /assets\/rive\/(relic_reveal|rank_up|strike|logo|showcase|shadow|flame|hunter_idle|levelup|shadow_wisp|payout|xpbar|ob_mark|ob_wolf|ob_relic|ob_gate|aura_motes|aura_embers|aura_storm|aura_void|aura_stardust)\.riv/;
+const FILES = /assets\/rive\/(relic_reveal|rank_up|strike|logo|showcase|shadow|flame|hunter_idle|levelup|shadow_wisp|payout|xpbar|ob_mark|ob_wolf|ob_relic|ob_gate|aura_motes|aura_embers|aura_storm|aura_void|aura_stardust|lb_leader|lb_leader_bare|lb_ring_silver|lb_ring_bronze|lb_climb|lb_stamp|lb_aura_motes|lb_aura_embers|lb_aura_storm|lb_aura_void|lb_aura_stardust)\.riv/;
 
 async function seed(page: Page, extra: Record<string, string> = {}) {
   await page.addInitScript((extra) => {
@@ -53,7 +56,7 @@ async function standIn(page: Page, opts: { fail?: boolean } = {}) {
       Reveal: ['rarity', 'open', 'skip'], Rank: ['fromRank', 'toRank', 'division', 'marks', 'play'],
       Strike: ['strike', 'tier'], Flame: ['tier', 'risk', 'play', 'tierUp'], Arise: ['rise'], Show: ['play', 'tier'], Forge: ['play'], Idle: ['play'],
       Level: ['play', 'tier'], Wisp: ['march', 'rest', 'stir'], Payout: ['play', 'kind'], Bar: ['pos', 'gain', 'cross'],
-      Gate: ['open'], Wolf: ['wake', 'strike', 'power'], Flip: ['flip', 'rarity'], Enter: ['enter'], Aura: [],
+      Gate: ['open'], Wolf: ['wake', 'strike', 'power'], Flip: ['flip', 'rarity'], Enter: ['enter'], Aura: [], Lead: [], Ring: [], Climb: ['play'], Stamp: ['play'],
     };
     w.rive = {
       RuntimeLoader: { setWasmUrl() {} },
@@ -69,7 +72,7 @@ async function standIn(page: Page, opts: { fail?: boolean } = {}) {
           self.fired.push(n);
           if (n === 'strike') { emit('hit', 100); emit('settled', 400); }
           else if (n === 'rise') { emit('impact', 500); emit('settled', 900); }
-          else if (n === 'play' || n === 'tierUp' || n === 'open') { if (n === 'open') emit('burst', 150); if (self.sm === 'Rank' || self.sm === 'Level') emit('impact', 150); if (self.sm === 'Payout') emit('arrive', 300); emit('settled', 500); }
+          else if (n === 'play' || n === 'tierUp' || n === 'open') { if (n === 'open') emit('burst', 150); if (self.sm === 'Rank' || self.sm === 'Level' || self.sm === 'Climb' || self.sm === 'Stamp') emit('impact', 150); if (self.sm === 'Payout') emit('arrive', 300); emit('settled', 500); }
           else if (n === 'march' || n === 'rest' || n === 'stir' || n === 'gain' || n === 'cross' || n === 'wake' || n === 'flip' || n === 'enter') emit('settled', 500);
           if (n === 'skip') emit('settled', 60);
         } });
@@ -419,5 +422,105 @@ test.describe("The profile card's aura", () => {
     await seed(p2); await standIn(p2); await boot(p2);
     expect(await p2.evaluate(() => (window as any).RewardRive.auraOn('embers'))).toBe(false);
     await ctx.close();
+  });
+});
+
+test.describe('The Steps board', () => {
+  const WEEK = `(() => { const d = new Date(), k = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles' }).format(d); let wd = -1;
+    new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', weekday: 'short' }).formatToParts(d).forEach((p) => { if (p.type === 'weekday') wd = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.value); });
+    const m = /^(\\d{4})-(\\d{2})-(\\d{2})$/.exec(k), u = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]) - wd * 86400000);
+    return u.getUTCFullYear() + '-' + String(u.getUTCMonth() + 1).padStart(2, '0') + '-' + String(u.getUTCDate()).padStart(2, '0'); })()`;
+  async function openBoard(page: Page, opts: { lastRank?: number; club?: boolean; leadAura?: string; cardAuras?: Record<string, string>; myAura?: string } = {}) {
+    await page.evaluate(({ opts, WEEK }) => {
+      const w = window as any, A = w.Auth, u = A.getCurrentUser && A.getCurrentUser(), me = (u && u.alias) || 'devuser';
+      const wk = (0, eval)(WEEK);
+      if (opts.lastRank) localStorage.setItem('hb_lb_seen_rank_v1', JSON.stringify({ week: wk, rank: opts.lastRank }));
+      if (opts.myAura) localStorage.setItem('hb_card_aura', opts.myAura);
+      w.__profileFetches = [];
+      A.fetchPublicProfile = async (alias: string) => { w.__profileFetches.push(alias); return { ok: true, alias, cardAura: (opts.cardAuras || {})[alias] || 'none' }; };
+      const top: any[] = [
+        Object.assign({ rank: 1, alias: 'ricin', current_value: 26105, avatar_id: 'avatar-skin-violetqueen.png' }, opts.leadAura ? { card_aura: opts.leadAura } : {}),
+        { rank: 2, alias: 'arnould', current_value: 10674, avatar_id: 'avatar-skin-huntmaster.png' },
+        { rank: 3, alias: me, current_value: 10626, avatar_id: 'avatar-skin-shadowborn.png', club_100k: !!opts.club },
+        { rank: 4, alias: 'rival', current_value: 9981 }, { rank: 5, alias: 'krag', current_value: 5383 },
+      ];
+      A.fetchLeaderboardTop = async () => ({ ok: true, final: false, week: null, top, me: { rank: 3, current_value: 10626 } });
+      A.fetchLastWeekSteps = async () => ({ ok: true, champion: null, me: null, records: [] });
+      A.fetchStep100kClub = async () => ({ ok: true, members: [] });
+      A.fetchLeaderboardArchive = async (week: string) => ({ ok: true, week, records: [], me: null, weeksAvailable: [week] });
+      w.openLeaderboardRanking('step_total');
+    }, { opts, WEEK });
+    await page.locator('#lb-rank-sheet .lb-rank-leader').waitFor();
+  }
+  const rigs = (page: Page, sm: string) => page.evaluate((sm) => (window as any).__rigs.filter((x: any) => x.sm === sm).map((r: any) => ({ src: String(r.src).replace(/.*\//, ''), fired: r.fired, cleaned: r.cleaned })), sm);
+  const seen = (page: Page) => page.evaluate(() => JSON.parse(localStorage.getItem('hb_lb_seen_rank_v1') || 'null'));
+
+  test('the leader\'s card and the 2nd and 3rd rings loop while the board is open, and stop when it closes', async ({ page }) => {
+    await seed(page); await standIn(page); await boot(page);
+    await openBoard(page);
+    await expect.poll(() => rigs(page, 'Ring').then((r) => r.map((x) => x.src).sort()), { timeout: 5000 }).toEqual(['lb_ring_bronze.riv', 'lb_ring_silver.riv']);
+    expect((await rigs(page, 'Lead')).map((x) => x.src)).toEqual(['lb_leader.riv']);
+    // the leader's rig draws under the card's content: its first child
+    await expect.poll(() => page.evaluate(() => { const c = document.querySelector('#lb-rank-list .lb-rank-leader')!; return c.firstElementChild && c.firstElementChild.matches('canvas.rr-rive'); })).toBe(true);
+    expect(await rigs(page, 'Climb')).toEqual([]);   // a first look this week: no climb, the rank is kept
+    expect((await seen(page)).rank).toBe(3);
+    await page.waitForTimeout(4500);   // loops: never settle
+    expect((await rigs(page, 'Lead')).every((r) => !r.cleaned)).toBe(true);
+    await page.locator('#lb-rank-close').click();
+    await expect.poll(() => page.evaluate(() => (window as any).__rigs.filter((x: any) => x.sm === 'Lead' || x.sm === 'Ring').every((r: any) => r.cleaned)), { timeout: 4000 }).toBe(true);
+  });
+
+  test('the top three wear their own aura: from the board row, from their card, and yours as you wear it', async ({ page }) => {
+    await seed(page); await standIn(page); await boot(page);
+    await openBoard(page, { leadAura: 'storm', cardAuras: { arnould: 'void' }, myAura: 'embers' });
+    const liveSrc = (sm: string) => rigs(page, sm).then((r) => r.filter((x) => !x.cleaned).map((x) => x.src).sort());
+    await expect.poll(() => liveSrc('Ring'), { timeout: 6000 }).toEqual(['lb_aura_embers.riv', 'lb_aura_storm.riv', 'lb_aura_void.riv']);
+    expect(await liveSrc('Lead')).toEqual(['lb_leader_bare.riv']);   // the leader keeps the card's light, without the gold comets
+    // the board row said the leader's; only arnould's card was asked, and once
+    expect(await page.evaluate(() => (window as any).__profileFetches)).toEqual(['arnould']);
+    await page.locator('#lb-rank-close').click();
+    await openBoard(page, { leadAura: 'storm', cardAuras: { arnould: 'void' }, myAura: 'embers' });
+    await expect.poll(() => liveSrc('Ring'), { timeout: 6000 }).toEqual(['lb_aura_embers.riv', 'lb_aura_storm.riv', 'lb_aura_void.riv']);
+    expect(await page.evaluate(() => (window as any).__profileFetches)).toEqual([]);   // kept: not asked again
+    await page.locator('#lb-rank-close').click();
+    await expect.poll(() => page.evaluate(() => (window as any).__rigs.filter((x: any) => x.sm === 'Lead' || x.sm === 'Ring').every((r: any) => r.cleaned)), { timeout: 4000 }).toBe(true);
+  });
+
+  test('you went up since your last look: your row climbs past the rows you passed, once', async ({ page }) => {
+    await seed(page); await standIn(page); await boot(page);
+    await openBoard(page, { lastRank: 5 });
+    await expect.poll(() => rigs(page, 'Climb').then((r) => r.map((x) => x.fired.join())), { timeout: 5000 }).toEqual(['play']);
+    const st = () => page.evaluate(() => {
+      const me = document.querySelector('#lb-rank-list .lb-rank-row--me')!;
+      return { me: me.classList.contains('lb-climbing'), num: me.querySelector('.lb-rank-pos')!.textContent,
+        passed: [...document.querySelectorAll('#lb-rank-list .lb-rank-row.lb-climbing:not(.lb-rank-row--me)')].map((r) => r.getAttribute('data-profile-alias')) };
+    });
+    await expect.poll(st, { timeout: 3000 }).toEqual({ me: true, num: '3', passed: ['rival', 'krag'] });   // the number turns on the impact
+    expect((await seen(page)).rank).toBe(3);
+    await page.locator('#lb-rank-close').click();
+    await openBoard(page);
+    await page.waitForTimeout(1200);
+    expect(await rigs(page, 'Climb')).toHaveLength(1);   // not again
+  });
+
+  test('your 100K seal stamps on the first time you see it this week, then rests', async ({ page }) => {
+    await seed(page); await standIn(page); await boot(page);
+    await openBoard(page, { club: true });
+    await expect.poll(() => rigs(page, 'Stamp').then((r) => r.map((x) => x.fired.join())), { timeout: 5000 }).toEqual(['play']);
+    await expect.poll(() => page.evaluate(() => { const s = document.querySelector('#lb-rank-list .lb-rank-row--me .lb-rank-club100k') as HTMLElement; return [s.style.opacity, s.classList.contains('lb-stamping')]; })).toEqual(['', true]);
+    await page.locator('#lb-rank-close').click();
+    await openBoard(page, { club: true });
+    await page.waitForTimeout(1200);
+    expect(await rigs(page, 'Stamp')).toHaveLength(1);
+    expect(await page.evaluate(() => (document.querySelector('#lb-rank-list .lb-rank-row--me .lb-rank-club100k') as HTMLElement).style.opacity)).toBe('');
+  });
+
+  test('reduced motion: no rig, no climb, the number is the rank', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await seed(page); await standIn(page); await boot(page);
+    await openBoard(page, { lastRank: 5, club: true });
+    await page.waitForTimeout(1200);
+    expect(await page.evaluate(() => (window as any).__rigs.length)).toBe(0);
+    expect(await page.evaluate(() => { const me = document.querySelector('#lb-rank-list .lb-rank-row--me')!; return [me.classList.contains('lb-climbing'), me.querySelector('.lb-rank-pos')!.textContent]; })).toEqual([false, '3']);
   });
 });

@@ -1,0 +1,3 @@
+name: lb_leader_bare
+output:
+  dir: build

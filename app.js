@@ -67439,6 +67439,132 @@
     } catch (_) {}
     try { _lbSetYouFooter(metric, pinData); } catch (_) {}
     try { _lbApplyLeaderLastWeek(); } catch (_) {}
+    try { _lbRiveDecorate(metric, selfRank, renderTop); } catch (_) {}
+  }
+  // The Steps board's Rive moments (owner 2026-12-06, "let's add the four on the list"; lib/rewardRive.js): the
+  // leader's card and the 2nd and 3rd places' rings loop while the board is open (each stops itself when its row leaves
+  // the page); your row rises with a burst when you went up since your last look this week; your 100K seal stamps on
+  // the first time you see it this week. Where a rig cannot play the board is as it was (the climb and the stamp keep
+  // their CSS motion; reduced motion has neither).
+  var _LB_SEEN_KEY = 'hb_lb_seen_rank_v1', _LB_STAMP_KEY = 'hb_lb_stamp_v1';   // var: no TDZ for an early render
+  function _lbRiveDecorate(metric, selfRank, rows) {
+    const RR = window.RewardRive, listEl = document.getElementById('lb-rank-list');
+    if (metric !== 'step_total' || !listEl || _lbCurrentTab !== 'this-week') return;
+    let still = false; try { still = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (_) {}
+    const wk = _ptWeekStartFor(Date.now());
+    const mine = document.querySelector('#lb-rank-list .lb-rank-leader--me, #lb-rank-list .lb-rank-row--me:not(.lb-rank-row--pending), #lb-you-footer .lb-rank-row--me:not(.lb-rank-row--pending)');
+    // the climb: last look's rank this week, against now
+    let from = 0;
+    try {
+      const seen = JSON.parse(localStorage.getItem(_LB_SEEN_KEY) || 'null');
+      if (seen && seen.week === wk && seen.rank > selfRank && selfRank > 0) from = seen.rank;
+      if (selfRank > 0) localStorage.setItem(_LB_SEEN_KEY, JSON.stringify({ week: wk, rank: selfRank }));
+    } catch (_) {}
+    const climb = !still && from > 0 && mine ? { row: mine, num: mine.querySelector('.lb-pennant, .lb-rank-pos'), from: from, to: selfRank } : null;
+    if (climb && climb.num) climb.num.textContent = String(from);
+    // the stamp: your seal, once a week (and again when it becomes 200K or 300K)
+    let stamp = null;
+    try {
+      const seal = mine && mine.querySelector('.lb-rank-club300k, .lb-rank-club200k, .lb-rank-club100k');
+      const tag = seal ? wk + '|' + seal.className : '';
+      if (seal && localStorage.getItem(_LB_STAMP_KEY) !== tag) {
+        localStorage.setItem(_LB_STAMP_KEY, tag);
+        if (!still) { stamp = seal; seal.style.opacity = '0'; }
+      }
+    } catch (_) {}
+    setTimeout(function () {
+      if (!listEl.isConnected) return;
+      if (RR) _lbTopThree(listEl, rows);
+      if (climb) _lbClimb(climb);
+      if (stamp) setTimeout(function () { _lbStamp(stamp); }, climb ? 1300 : 0);
+    }, 350);   // after the sheet's own entrance
+  }
+  // W1467 — the top three wear their own aura (owner 2026-12-06: "yeah top 3 get to show their personal auras"): the
+  // crest gets that aura's round twin (lb_aura_<id>) in place of the metal ring, and a leader who wears one keeps the
+  // card's light without the gold comets. Your own is what you wear now; another hunter's comes with the board row once
+  // the server sends card_aura, else from their card (fetched once, kept ten minutes); a board bot wears none. Nobody
+  // waits on it: the metal (or the gold) plays at once and the aura takes its place when it is known.
+  const _lbAuraSeen = new Map();   // alias (lower case) -> { id, at }
+  function _lbAuraValid(id) { try { return id && id !== 'none' && _wxSlotItem('aura', id) ? id : ''; } catch (_) { return ''; } }
+  function _lbAuraFor(el, rows) {
+    const alias = el.getAttribute('data-profile-alias') || '';
+    if (!alias) return '';
+    let myAlias = ''; try { myAlias = lbGetMyAlias() || ''; } catch (_) {}
+    if (myAlias && alias.toLowerCase() === myAlias.toLowerCase()) { try { return _lbAuraValid(_wxSlotWorn('aura')); } catch (_) { return ''; } }
+    if (el.getAttribute('data-profile-sim') === '1') return '';
+    const row = (rows || []).find(function (r) { return r && r.alias && r.alias.toLowerCase() === alias.toLowerCase(); });
+    if (row && row.card_aura !== undefined) return _lbAuraValid(row.card_aura);
+    const hit = _lbAuraSeen.get(alias.toLowerCase());
+    if (hit && Date.now() - hit.at < 600000) return hit.id;
+    return null;   // not known yet
+  }
+  function _lbAuraFetch(alias) {
+    const key = alias.toLowerCase();
+    if (!window.Auth || typeof Auth.fetchPublicProfile !== 'function') return Promise.resolve('');
+    _lbAuraSeen.set(key, { id: '', at: Date.now() });   // one fetch at a time per hunter (and none on a failure for ten minutes)
+    return Auth.fetchPublicProfile(alias).then(function (res) {
+      const id = res && res.ok ? _lbAuraValid(res.cardAura) : '';
+      _lbAuraSeen.set(key, { id: id, at: Date.now() });
+      return id;
+    }, function () { return ''; });
+  }
+  function _lbTopThree(listEl, rows) {
+    const RR = window.RewardRive;
+    const lead = listEl.querySelector('.lb-rank-leader');
+    const tops = [];
+    if (lead) tops.push({ el: lead, place: 1 });
+    listEl.querySelectorAll('.lb-rank-row--medal2, .lb-rank-row--medal3').forEach(function (row) { tops.push({ el: row, place: row.classList.contains('lb-rank-row--medal3') ? 3 : 2 }); });
+    const wear = function (t, id) {
+      if (!t.el.isConnected) return;
+      const on = !!(id && RR.lbAuraOn && RR.lbAuraOn(id));
+      try {
+        if (t.place === 1) {
+          if (RR.playLbLeader && t.bare !== on) { t.bare = on; RR.playLbLeader({ card: t.el, bare: on }); }
+          if (on && RR.playLbRing) RR.playLbRing({ row: t.el, aura: id });
+        } else if (RR.playLbRing) RR.playLbRing({ row: t.el, place: t.place, aura: on ? id : '' });
+      } catch (_) {}
+    };
+    tops.forEach(function (t) {
+      const id = _lbAuraFor(t.el, rows);
+      if (id !== null) { wear(t, id); return; }
+      wear(t, '');
+      const alias = t.el.getAttribute('data-profile-alias') || '';
+      _lbAuraFetch(alias).then(function (got) { if (got) wear(t, got); });
+    });
+  }
+  function _lbClimb(c) {
+    const RR = window.RewardRive, row = c.row, num = c.num;
+    let went = false, landed = false;
+    const rise = function () {
+      if (went) return; went = true;
+      // your row comes up from where it was (two places at most) and the rows you passed drop one place each into theirs
+      const n = Math.min(c.from - c.to, 2), r = row.getBoundingClientRect(), pitch = (r.height || 70) + 8;
+      const go = function (el, dy) { el.style.setProperty('--lbc-dy', dy + 'px'); el.classList.remove('lb-climbing'); void el.offsetWidth; el.classList.add('lb-climbing'); };
+      let nx = row.nextElementSibling;
+      for (let i = 0; i < n && nx; nx = nx.nextElementSibling) { if (nx.classList && nx.classList.contains('lb-rank-row')) { go(nx, -pitch); i++; } }
+      go(row, n * pitch);
+    };
+    const land = function () {
+      if (landed) return; landed = true;
+      if (num) { num.textContent = String(c.to); num.classList.remove('lb-num-pop'); void num.offsetWidth; num.classList.add('lb-num-pop'); }
+    };
+    const css = function () { rise(); setTimeout(land, 320); };
+    let h = null;
+    try { h = RR && RR.playLbClimb ? RR.playLbClimb({ row: row, num: num, onReady: rise, onImpact: land, onFail: css }) : null; } catch (_) { h = null; }
+    if (!h) { css(); return; }
+    setTimeout(function () { if (!went) css(); else if (!landed) setTimeout(land, 400); }, 900);   // a rig that is late: the row moves anyway
+  }
+  function _lbStamp(seal) {
+    const RR = window.RewardRive;
+    let shown = false;
+    const show = function () {
+      if (shown) return; shown = true;
+      seal.style.opacity = ''; seal.classList.remove('lb-stamping'); void seal.offsetWidth; seal.classList.add('lb-stamping');
+    };
+    let h = null;
+    try { h = RR && RR.playLbStamp ? RR.playLbStamp({ seal: seal, onStart: show, onFail: show }) : null; } catch (_) { h = null; }
+    if (!h) { show(); return; }
+    setTimeout(show, 1500);   // never left hidden
   }
 
   async function _lbRenderThisWeekTab(metric) {

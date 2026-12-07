@@ -39687,3 +39687,16 @@ html.v4 #hunt-row.hunt-row--idle .hunt-row-idle-text b{font-weight:700;color:#f5
 .fa-myth-in img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.25); }
 @keyframes faMythSpin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .fa-myth-ring { animation: none; } }
+
+/* The Steps board's Rive moments (owner 2026-12-06): your row rising after a climb, its rank number popping in, and your
+   100K seal stamping down. lib/rewardRive.js draws the light over them; without it these are the whole moment. */
+#lb-rank-sheet .lb-climbing { animation: lb-climb .62s cubic-bezier(.2,.8,.2,1) both; }
+#lb-rank-sheet .lb-rank-row--me.lb-climbing, #lb-rank-sheet .lb-rank-leader--me.lb-climbing { z-index: 2; }
+@keyframes lb-climb { from { transform: translateY(var(--lbc-dy, 70px)); } to { transform: none; } }
+#lb-rank-sheet .lb-rank-pos.lb-num-pop { animation: lb-num-pop .42s cubic-bezier(.2,1.6,.4,1) both; }
+@keyframes lb-num-pop { from { transform: scale(1.7); } to { transform: scale(1); } }
+#lb-rank-sheet .lb-pennant.lb-num-pop { animation: lb-pen-pop .42s cubic-bezier(.2,1.6,.4,1) both; }
+@keyframes lb-pen-pop { from { transform: translateY(-50%) scale(1.5); } to { transform: translateY(-50%) scale(1); } }
+#lb-rank-sheet .lb-stamping { animation: lb-stamp .2s cubic-bezier(.55,0,1,.45) both; }
+@keyframes lb-stamp { from { transform: scale(2.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { #lb-rank-sheet .lb-climbing, #lb-rank-sheet .lb-num-pop, #lb-rank-sheet .lb-stamping { animation: none; } }

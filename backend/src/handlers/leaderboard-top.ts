@@ -48,6 +48,7 @@ interface TopRow {
   // W706 — member card background
   card_bg: string | null;
   card_ink: string | null;   // W1146 — the ink the name is written in (null = ivory)
+  card_aura: string | null;   // W1467 — the worn aura (null = none)
   // W844 (Train 4, E3) — the W276 parked cross-link, built now that real
   // climbers hold the summit: the eternal Hall of the Awakened ordinal
   // (1 = first ever to clear floor 100). Null for everyone unsummited; the
@@ -76,6 +77,7 @@ async function readFinalStandings(env: Env, week: string, userId: string, limit:
             pps.avatar_id AS avatar_id,
             pps.card_bg AS card_bg,
             pps.card_ink AS card_ink,
+            pps.card_aura AS card_aura,
             hoa.ordinal AS hall_ordinal
        FROM merged m
        JOIN users u ON u.id = m.user_id
@@ -111,6 +113,7 @@ async function readFinalStandings(env: Env, week: string, userId: string, limit:
       avatar_id: row.avatar_id ?? null,
       card_bg: row.card_bg ?? null,
       card_ink: row.card_ink ?? null,   // W1146
+      card_aura: row.card_aura ?? null,   // W1467 — the top three wear their own aura on the board
       hall_ordinal: row.hall_ordinal ?? null,
     })),
     me: meRow && meRow.steps ? { rank: (meRow.above ?? 0) + 1, current_value: meRow.steps } : null,
@@ -182,6 +185,7 @@ export async function handleLeaderboardTop(
                 pps.avatar_id AS avatar_id,
                 pps.card_bg AS card_bg,
                 pps.card_ink AS card_ink,
+                pps.card_aura AS card_aura,
                 hoa.ordinal AS hall_ordinal
          FROM leaderboard_snapshots ls
          JOIN users u ON u.id = ls.user_id
@@ -202,6 +206,7 @@ export async function handleLeaderboardTop(
                 pps.avatar_id AS avatar_id,
                 pps.card_bg AS card_bg,
                 pps.card_ink AS card_ink,
+                pps.card_aura AS card_aura,
                 hoa.ordinal AS hall_ordinal
          FROM leaderboard_snapshots ls
          JOIN users u ON u.id = ls.user_id
@@ -232,6 +237,7 @@ export async function handleLeaderboardTop(
     avatar_id: row.avatar_id ?? null,
     card_bg: row.card_bg ?? null,   // W706 — member card background
     card_ink: row.card_ink ?? null,   // W1146 — the name's ink
+    card_aura: row.card_aura ?? null,   // W1467 — the top three wear their own aura on the board
     // W844 (E3) — eternal Hall ordinal; null for unsummited hunters, and
     // old clients simply ignore the extra field (forward compatible).
     hall_ordinal: row.hall_ordinal ?? null,

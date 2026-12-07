@@ -1,0 +1,3 @@
+name: lb_stamp
+output:
+  dir: build

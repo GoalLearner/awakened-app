@@ -1,0 +1,489 @@
+<Rive version="1" kind="fragment">
+<Artboard defaultStateMachineId="0:11" styleId="0:12" width="400" height="400" name="lb_ring_bronze" id="0:13">
+<LayoutComponentStyle name="Artboard Style" id="0:12"/>
+  <Node x="200" y="200" rotation="0" scaleX="1" scaleY="1" opacity="1" name="arcs" id="0:14">
+    <Node x="106" y="0" rotation="0" scaleX="1" scaleY="1" opacity="1" name="a0_0" id="0:15">
+      <Node x="0" y="0" rotation="0" scaleX="1" scaleY="1" opacity="0" name="a0_0d" id="0:16">
+        <Shape name="core"><Ellipse width="11" height="11" name="e"/><Fill blendModeValue="12" name="f"><RadialGradient startX="0" startY="0" endX="5.5" endY="0" name="g"><GradientStop colorValue="FFFFE4C7" position="0" name="s0"/><GradientStop colorValue="FFFFE4C7" position="0.45" name="s1"/><GradientStop colorValue="00E0894A" position="1" name="s2"/></RadialGradient></Fill></Shape>
+        <Shape name="glow"><Ellipse width="46" height="46" name="e"/><Fill blendModeValue="12" name="f"><RadialGradient startX="0" startY="0" endX="23" endY="0" name="g"><GradientStop colorValue="F2E0894A" position="0" name="s0"/><GradientStop colorValue="73E0894A" position="0.35" name="s1"/><GradientStop colorValue="00E0894A" position="1" name="s2"/></RadialGradient></Fill></Shape>
+      </Node>
+    </Node>
+    <Node x="105.67324" y="-8.31666" rotation="0" scaleX="0.94" scaleY="0.94" opacity="0.915" name="a0_1" id="0:17">
+      <Node x="0" y="0" rotation="0" scaleX="1" scaleY="1" opacity="0" name="a0_1d" id="0:18">
+        <Shape name="core"><Ellipse width="6" height="6" name="e"/><Fill blendModeValue="12" name="f"><RadialGradient startX="0" startY="0" endX="3" endY="0" name="g"><GradientStop colorValue="FFFFE4C7" position="0" name="s0"/><GradientStop colorValue="FFFFE4C7" position="0.45" name="s1"/><GradientStop colorValue="00E0894A" position="1" name="s2"/></RadialGradient></Fill></Shape>
+        <Shape name="glow"><Ellipse width="30" height="30" name="e"/><Fill blendModeValue="12" name="f"><RadialGradient startX="0" startY="0" endX="15" endY="0" name="g"><GradientStop colorValue="F2E0894A" position="0" name="s0"/><GradientStop colorValue="73E0894A" position="0.35" name="s1"/><GradientStop colorValue="00E0894A" position="1" name="s2"/></RadialGradient></Fill></Shape>
+      </Node>
+    </Node>
+    <Node x="104.69496" y="-16.58205" rotation="0" scaleX="0.88" scaleY="0.88" opacity="0.83" name="a0_2" id="0:19">
+      <Node x="0" y="0" rotation="0" scaleX="1" scaleY="1" opacity="0" name="a0_2d" id="0:20">
+        <Shape name="core"><Ellipse width="6" height="6" name="e"/><Fill blendModeValue="12" name="f"><RadialGradient startX="0" startY="0" endX="3" endY="0" name="g"><GradientStop colorValue="FFFFE4C7" position="0" name="s0"/><GradientStop colorValue="FFFFE4C7" position="0.45" name="s1"/><GradientStop colorValue="00E0894A" position="1" name="s2"/></RadialGradient></Fill></Shape>
+        <Shape name="glow"><Ellipse width="30" height="30" name="e"/><Fill blendModeValue="12" name="f"><RadialGradient startX="0" startY="0" endX="15" endY="0" name="g"><GradientStop colorValue="F2E0894A" position="0" name="s0"/><GradientStop colorValue="73E0894A" position="0.35" name="s1"/><GradientStop colorValue="00E0894A" position="1" name="s2"/></RadialGradient></Fill></Shape>
+      </Node>
+    </Node>
+    <Node x="103.07121" y="-24.74521" rotation="0" scaleX="0.82" scaleY="0.82" opacity="0.745" name="a0_3" id="0:21">
+      <Node x="0" y="0" rotation="0" scaleX="1" scaleY="1" opacity="0" name="a0_3d" id="0:22">
+        <Shape name="core"><Ellipse width="6" height="6" name="e"/><Fill blendModeValue="12" name="f"><RadialGradient startX="0" startY="0" endX="3" endY="0" name="g"><GradientStop colorValue="FFFFE4C7" position="0" name="s0"/><GradientStop colorValue="FFFFE4C7" position="0.45" name="s1"/><GradientStop colorValue="00E0894A" position="1" name="s2"/></RadialGradient></Fill></Shape>
+        <Shape name="glow"><Ellipse width="30" height="30" name="e"/><Fill blendModeValue="12" name="f"><RadialGradient startX="0" startY="0" endX="15" endY="0" name="g"><GradientStop colorValue="F2E0894A" position="0" name="s0"/><GradientStop colorValue="73E0894A" position="0.35" name="s1"/><GradientStop colorValue="00E0894A" position="1" name="s2"/></RadialGradient></Fill></Shape>
+      </Node>
+    </Node>
+    <Node x="100.81199" y="-32.7558" rotation="0" scaleX="0.76" scaleY="0.76" opacity="0.66" name="a0_4" id="0:23">
+      <Node x="0" y="0" rotation="0" scaleX="1" scaleY="1" opacity="0" name="a0_4d" id="0:24">
+        <Shape name="core"><Ellipse width="6" height="6" name="e"/><Fill blendModeValue="12" name="f"><RadialGradient startX="0" startY="0" endX="3" endY="0" name="g"><GradientStop colorValue="FFFFE4C7" position="0" name="s0"/><GradientStop colorValue="FFFFE4C7" position="0.45" name="s1"/><GradientStop colorValue="00E0894A" position="1" name="s2"/></RadialGradient></Fill></Shape>
+        <Shape name="glow"><Ellipse width="30" height="30" name="e"/><Fill blendModeValue="12" name="f"><RadialGradient startX="0" startY="0" endX="15" endY="0" name="g"><GradientStop colorValue="F2E0894A" position="0" name="s0"/><GradientStop colorValue="73E0894A" position="0.35" name="s1"/><GradientStop colorValue="00E0894A" position="1" name="s2"/></RadialGradient></Fill></Shape>
+      </Node>
+    </Node>
+    <Node x="97.93123" y="-40.56444" rotation="0" scaleX="0.7" scaleY="0.7" opacity="0.575" name="a0_5" id="0:25">
+      <Node x="0" y="0" rotation="0" scaleX="1" scaleY="1" opacity="0" name="a0_5d" id="0:26">
+        <Shape name="core"><Ellipse width="6" height="6" name="e"/><Fill blendModeValue="12" name="f"><RadialGradient startX="0" startY="0" endX="3" endY="0" name="g"><GradientStop colorValue="FFFFE4C7" position="0" name="s0"/><GradientStop colorValue="FFFFE4C7" position="0.45" name="s1"/><GradientStop colorValue="00E0894A" position="1" name="s2"/></RadialGradient></Fill></Shape>
+        <Shape name="glow"><Ellipse width="30" height="30" name="e"/><Fill blendModeValue="12" name="f"><RadialGradient startX="0" startY="0" endX="15" endY="0" name="g"><GradientStop colorValue="F2E0894A" position="0" name="s0"/><GradientStop colorValue="73E0894A" position="0.35" name="s1"/><GradientStop colorValue="00E0894A" position="1" name="s2"/></RadialGradient></Fill></Shape>
+      </Node>
+    </Node>
+    <Node x="94.44669" y="-48.12299" rotation="0" scaleX="0.64" scaleY="0.64" opacity="0.49" name="a0_6" id="0:27">
+      <Node x="0" y="0" rotation="0" scaleX="1" scaleY="1" opacity="0" name="a0_6d" id="0:28">
+        <Shape name="core"><Ellipse width="6" height="6" name="e"/><Fill blendModeValue="12" name="f"><RadialGradient startX="0" startY="0" endX="3" endY="0" name="g"><GradientStop colorValue="FFFFE4C7" position="0" name="s0"/><GradientStop colorValue="FFFFE4C7" position="0.45" name="s1"/><GradientStop colorValue="00E0894A" position="1" name="s2"/></RadialGradient></Fill></Shape>
+        <Shape name="glow"><Ellipse width="30" height="30" name="e"/><Fill blendModeValue="12" name="f"><RadialGradient startX="0" startY="0" endX="15" endY="0" name="g"><GradientStop colorValue="F2E0894A" position="0" name="s0"/><GradientStop colorValue="73E0894A" position="0.35" name="s1"/><GradientStop colorValue="00E0894A" position="1" name="s2"/></RadialGradient></Fill></Shape>
+      </Node>
+    </Node>
+    <Node x="90.37986" y="-55.38485" rotation="0" scaleX="0.58" scaleY="0.58" opacity="0.405" name="a0_7" id="0:29">
+      <Node x="0" y="0" rotation="0" scaleX="1" scaleY="1" opacity="0" name="a0_7d" id="0:30">
+        <Shape name="core"><Ellipse width="6" height="6" name="e"/><Fill blendModeValue="12" name="f"><RadialGradient startX="0" startY="0" endX="3" endY="0" name="g"><GradientStop colorValue="FFFFE4C7" position="0" name="s0"/><GradientStop colorValue="FFFFE4C7" position="0.45" name="s1"/><GradientStop colorValue="00E0894A" position="1" name="s2"/></RadialGradient></Fill></Shape>
+        <Shape name="glow"><Ellipse width="30" height="30" name="e"/><Fill blendModeValue="12" name="f"><RadialGradient startX="0" startY="0" endX="15" endY="0" name="g"><GradientStop colorValue="F2E0894A" position="0" name="s0"/><GradientStop colorValue="73E0894A" position="0.35" name="s1"/><GradientStop colorValue="00E0894A" position="1" name="s2"/></RadialGradient></Fill></Shape>
+      </Node>
+    </Node>
+    <Node x="85.7558" y="-62.30524" rotation="0" scaleX="0.52" scaleY="0.52" opacity="0.32" name="a0_8" id="0:31">
+      <Node x="0" y="0" rotation="0" scaleX="1" scaleY="1" opacity="0" name="a0_8d" id="0:32">
+        <Shape name="core"><Ellipse width="6" height="6" name="e"/><Fill blendModeValue="12" name="f"><RadialGradient startX="0" startY="0" endX="3" endY="0" name="g"><GradientStop colorValue="FFFFE4C7" position="0" name="s0"/><GradientStop colorValue="FFFFE4C7" position="0.45" name="s1"/><GradientStop colorValue="00E0894A" position="1" name="s2"/></RadialGradient></Fill></Shape>
+        <Shape name="glow"><Ellipse width="30" height="30" name="e"/><Fill blendModeValue="12" name="f"><RadialGradient startX="0" startY="0" endX="15" endY="0" name="g"><GradientStop colorValue="F2E0894A" position="0" name="s0"/><GradientStop colorValue="73E0894A" position="0.35" name="s1"/><GradientStop colorValue="00E0894A" position="1" name="s2"/></RadialGradient></Fill></Shape>
+      </Node>
+    </Node>
+    <Node x="80.60303" y="-68.84149" rotation="0" scaleX="0.46" scaleY="0.46" opacity="0.235" name="a0_9" id="0:33">
+      <Node x="0" y="0" rotation="0" scaleX="1" scaleY="1" opacity="0" name="a0_9d" id="0:34">
+        <Shape name="core"><Ellipse width="6" height="6" name="e"/><Fill blendModeValue="12" name="f"><RadialGradient startX="0" startY="0" endX="3" endY="0" name="g"><GradientStop colorValue="FFFFE4C7" position="0" name="s0"/><GradientStop colorValue="FFFFE4C7" position="0.45" name="s1"/><GradientStop colorValue="00E0894A" position="1" name="s2"/></RadialGradient></Fill></Shape>
+        <Shape name="glow"><Ellipse width="30" height="30" name="e"/><Fill blendModeValue="12" name="f"><RadialGradient startX="0" startY="0" endX="15" endY="0" name="g"><GradientStop colorValue="F2E0894A" position="0" name="s0"/><GradientStop colorValue="73E0894A" position="0.35" name="s1"/><GradientStop colorValue="00E0894A" position="1" name="s2"/></RadialGradient></Fill></Shape>
+      </Node>
+    </Node>
+    <Node x="74.95332" y="-74.95332" rotation="0" scaleX="0.4" scaleY="0.4" opacity="0.15" name="a0_10" id="0:35">
+      <Node x="0" y="0" rotation="0" scaleX="1" scaleY="1" opacity="0" name="a0_10d" id="0:36">
+        <Shape name="core"><Ellipse width="6" height="6" name="e"/><Fill blendModeValue="12" name="f"><RadialGradient startX="0" startY="0" endX="3" endY="0" name="g"><GradientStop colorValue="FFFFE4C7" position="0" name="s0"/><GradientStop colorValue="FFFFE4C7" position="0.45" name="s1"/><GradientStop colorValue="00E0894A" position="1" name="s2"/></RadialGradient></Fill></Shape>
+        <Shape name="glow"><Ellipse width="30" height="30" name="e"/><Fill blendModeValue="12" name="f"><RadialGradient startX="0" startY="0" endX="15" endY="0" name="g"><GradientStop colorValue="F2E0894A" position="0" name="s0"/><GradientStop colorValue="73E0894A" position="0.35" name="s1"/><GradientStop colorValue="00E0894A" position="1" name="s2"/></RadialGradient></Fill></Shape>
+      </Node>
+    </Node>
+    <Node x="68.84149" y="-80.60303" rotation="0" scaleX="0.34" scaleY="0.34" opacity="0.065" name="a0_11" id="0:37">
+      <Node x="0" y="0" rotation="0" scaleX="1" scaleY="1" opacity="0" name="a0_11d" id="0:38">
+        <Shape name="core"><Ellipse width="6" height="6" name="e"/><Fill blendModeValue="12" name="f"><RadialGradient startX="0" startY="0" endX="3" endY="0" name="g"><GradientStop colorValue="FFFFE4C7" position="0" name="s0"/><GradientStop colorValue="FFFFE4C7" position="0.45" name="s1"/><GradientStop colorValue="00E0894A" position="1" name="s2"/></RadialGradient></Fill></Shape>
+        <Shape name="glow"><Ellipse width="30" height="30" name="e"/><Fill blendModeValue="12" name="f"><RadialGradient startX="0" startY="0" endX="15" endY="0" name="g"><GradientStop colorValue="F2E0894A" position="0" name="s0"/><GradientStop colorValue="73E0894A" position="0.35" name="s1"/><GradientStop colorValue="00E0894A" position="1" name="s2"/></RadialGradient></Fill></Shape>
+      </Node>
+    </Node>
+    <Node x="-106" y="0" rotation="0" scaleX="1" scaleY="1" opacity="1" name="a1_0" id="0:39">
+      <Node x="0" y="0" rotation="0" scaleX="1" scaleY="1" opacity="0" name="a1_0d" id="0:40">
+        <Shape name="core"><Ellipse width="11" height="11" name="e"/><Fill blendModeValue="12" name="f"><RadialGradient startX="0" startY="0" endX="5.5" endY="0" name="g"><GradientStop colorValue="FFFFE4C7" position="0" name="s0"/><GradientStop colorValue="FFFFE4C7" position="0.45" name="s1"/><GradientStop colorValue="00E0894A" position="1" name="s2"/></RadialGradient></Fill></Shape>
+        <Shape name="glow"><Ellipse width="46" height="46" name="e"/><Fill blendModeValue="12" name="f"><RadialGradient startX="0" startY="0" endX="23" endY="0" name="g"><GradientStop colorValue="F2E0894A" position="0" name="s0"/><GradientStop colorValue="73E0894A" position="0.35" name="s1"/><GradientStop colorValue="00E0894A" position="1" name="s2"/></RadialGradient></Fill></Shape>
+      </Node>
+    </Node>
+    <Node x="-105.67324" y="8.31666" rotation="0" scaleX="0.94" scaleY="0.94" opacity="0.915" name="a1_1" id="0:41">
+      <Node x="0" y="0" rotation="0" scaleX="1" scaleY="1" opacity="0" name="a1_1d" id="0:42">
+        <Shape name="core"><Ellipse width="6" height="6" name="e"/><Fill blendModeValue="12" name="f"><RadialGradient startX="0" startY="0" endX="3" endY="0" name="g"><GradientStop colorValue="FFFFE4C7" position="0" name="s0"/><GradientStop colorValue="FFFFE4C7" position="0.45" name="s1"/><GradientStop colorValue="00E0894A" position="1" name="s2"/></RadialGradient></Fill></Shape>
+        <Shape name="glow"><Ellipse width="30" height="30" name="e"/><Fill blendModeValue="12" name="f"><RadialGradient startX="0" startY="0" endX="15" endY="0" name="g"><GradientStop colorValue="F2E0894A" position="0" name="s0"/><GradientStop colorValue="73E0894A" position="0.35" name="s1"/><GradientStop colorValue="00E0894A" position="1" name="s2"/></RadialGradient></Fill></Shape>
+      </Node>
+    </Node>
+    <Node x="-104.69496" y="16.58205" rotation="0" scaleX="0.88" scaleY="0.88" opacity="0.83" name="a1_2" id="0:43">
+      <Node x="0" y="0" rotation="0" scaleX="1" scaleY="1" opacity="0" name="a1_2d" id="0:44">
+        <Shape name="core"><Ellipse width="6" height="6" name="e"/><Fill blendModeValue="12" name="f"><RadialGradient startX="0" startY="0" endX="3" endY="0" name="g"><GradientStop colorValue="FFFFE4C7" position="0" name="s0"/><GradientStop colorValue="FFFFE4C7" position="0.45" name="s1"/><GradientStop colorValue="00E0894A" position="1" name="s2"/></RadialGradient></Fill></Shape>
+        <Shape name="glow"><Ellipse width="30" height="30" name="e"/><Fill blendModeValue="12" name="f"><RadialGradient startX="0" startY="0" endX="15" endY="0" name="g"><GradientStop colorValue="F2E0894A" position="0" name="s0"/><GradientStop colorValue="73E0894A" position="0.35" name="s1"/><GradientStop colorValue="00E0894A" position="1" name="s2"/></RadialGradient></Fill></Shape>
+      </Node>
+    </Node>
+    <Node x="-103.07121" y="24.74521" rotation="0" scaleX="0.82" scaleY="0.82" opacity="0.745" name="a1_3" id="0:45">
+      <Node x="0" y="0" rotation="0" scaleX="1" scaleY="1" opacity="0" name="a1_3d" id="0:46">
+        <Shape name="core"><Ellipse width="6" height="6" name="e"/><Fill blendModeValue="12" name="f"><RadialGradient startX="0" startY="0" endX="3" endY="0" name="g"><GradientStop colorValue="FFFFE4C7" position="0" name="s0"/><GradientStop colorValue="FFFFE4C7" position="0.45" name="s1"/><GradientStop colorValue="00E0894A" position="1" name="s2"/></RadialGradient></Fill></Shape>
+        <Shape name="glow"><Ellipse width="30" height="30" name="e"/><Fill blendModeValue="12" name="f"><RadialGradient startX="0" startY="0" endX="15" endY="0" name="g"><GradientStop colorValue="F2E0894A" position="0" name="s0"/><GradientStop colorValue="73E0894A" position="0.35" name="s1"/><GradientStop colorValue="00E0894A" position="1" name="s2"/></RadialGradient></Fill></Shape>
+      </Node>
+    </Node>
+    <Node x="-100.81199" y="32.7558" rotation="0" scaleX="0.76" scaleY="0.76" opacity="0.66" name="a1_4" id="0:47">
+      <Node x="0" y="0" rotation="0" scaleX="1" scaleY="1" opacity="0" name="a1_4d" id="0:48">
+        <Shape name="core"><Ellipse width="6" height="6" name="e"/><Fill blendModeValue="12" name="f"><RadialGradient startX="0" startY="0" endX="3" endY="0" name="g"><GradientStop colorValue="FFFFE4C7" position="0" name="s0"/><GradientStop colorValue="FFFFE4C7" position="0.45" name="s1"/><GradientStop colorValue="00E0894A" position="1" name="s2"/></RadialGradient></Fill></Shape>
+        <Shape name="glow"><Ellipse width="30" height="30" name="e"/><Fill blendModeValue="12" name="f"><RadialGradient startX="0" startY="0" endX="15" endY="0" name="g"><GradientStop colorValue="F2E0894A" position="0" name="s0"/><GradientStop colorValue="73E0894A" position="0.35" name="s1"/><GradientStop colorValue="00E0894A" position="1" name="s2"/></RadialGradient></Fill></Shape>
+      </Node>
+    </Node>
+    <Node x="-97.93123" y="40.56444" rotation="0" scaleX="0.7" scaleY="0.7" opacity="0.575" name="a1_5" id="0:49">
+      <Node x="0" y="0" rotation="0" scaleX="1" scaleY="1" opacity="0" name="a1_5d" id="0:50">
+        <Shape name="core"><Ellipse width="6" height="6" name="e"/><Fill blendModeValue="12" name="f"><RadialGradient startX="0" startY="0" endX="3" endY="0" name="g"><GradientStop colorValue="FFFFE4C7" position="0" name="s0"/><GradientStop colorValue="FFFFE4C7" position="0.45" name="s1"/><GradientStop colorValue="00E0894A" position="1" name="s2"/></RadialGradient></Fill></Shape>
+        <Shape name="glow"><Ellipse width="30" height="30" name="e"/><Fill blendModeValue="12" name="f"><RadialGradient startX="0" startY="0" endX="15" endY="0" name="g"><GradientStop colorValue="F2E0894A" position="0" name="s0"/><GradientStop colorValue="73E0894A" position="0.35" name="s1"/><GradientStop colorValue="00E0894A" position="1" name="s2"/></RadialGradient></Fill></Shape>
+      </Node>
+    </Node>
+    <Node x="-94.44669" y="48.12299" rotation="0" scaleX="0.64" scaleY="0.64" opacity="0.49" name="a1_6" id="0:51">
+      <Node x="0" y="0" rotation="0" scaleX="1" scaleY="1" opacity="0" name="a1_6d" id="0:52">
+        <Shape name="core"><Ellipse width="6" height="6" name="e"/><Fill blendModeValue="12" name="f"><RadialGradient startX="0" startY="0" endX="3" endY="0" name="g"><GradientStop colorValue="FFFFE4C7" position="0" name="s0"/><GradientStop colorValue="FFFFE4C7" position="0.45" name="s1"/><GradientStop colorValue="00E0894A" position="1" name="s2"/></RadialGradient></Fill></Shape>
+        <Shape name="glow"><Ellipse width="30" height="30" name="e"/><Fill blendModeValue="12" name="f"><RadialGradient startX="0" startY="0" endX="15" endY="0" name="g"><GradientStop colorValue="F2E0894A" position="0" name="s0"/><GradientStop colorValue="73E0894A" position="0.35" name="s1"/><GradientStop colorValue="00E0894A" position="1" name="s2"/></RadialGradient></Fill></Shape>
+      </Node>
+    </Node>
+    <Node x="-90.37986" y="55.38485" rotation="0" scaleX="0.58" scaleY="0.58" opacity="0.405" name="a1_7" id="0:53">
+      <Node x="0" y="0" rotation="0" scaleX="1" scaleY="1" opacity="0" name="a1_7d" id="0:54">
+        <Shape name="core"><Ellipse width="6" height="6" name="e"/><Fill blendModeValue="12" name="f"><RadialGradient startX="0" startY="0" endX="3" endY="0" name="g"><GradientStop colorValue="FFFFE4C7" position="0" name="s0"/><GradientStop colorValue="FFFFE4C7" position="0.45" name="s1"/><GradientStop colorValue="00E0894A" position="1" name="s2"/></RadialGradient></Fill></Shape>
+        <Shape name="glow"><Ellipse width="30" height="30" name="e"/><Fill blendModeValue="12" name="f"><RadialGradient startX="0" startY="0" endX="15" endY="0" name="g"><GradientStop colorValue="F2E0894A" position="0" name="s0"/><GradientStop colorValue="73E0894A" position="0.35" name="s1"/><GradientStop colorValue="00E0894A" position="1" name="s2"/></RadialGradient></Fill></Shape>
+      </Node>
+    </Node>
+    <Node x="-85.7558" y="62.30524" rotation="0" scaleX="0.52" scaleY="0.52" opacity="0.32" name="a1_8" id="0:55">
+      <Node x="0" y="0" rotation="0" scaleX="1" scaleY="1" opacity="0" name="a1_8d" id="0:56">
+        <Shape name="core"><Ellipse width="6" height="6" name="e"/><Fill blendModeValue="12" name="f"><RadialGradient startX="0" startY="0" endX="3" endY="0" name="g"><GradientStop colorValue="FFFFE4C7" position="0" name="s0"/><GradientStop colorValue="FFFFE4C7" position="0.45" name="s1"/><GradientStop colorValue="00E0894A" position="1" name="s2"/></RadialGradient></Fill></Shape>
+        <Shape name="glow"><Ellipse width="30" height="30" name="e"/><Fill blendModeValue="12" name="f"><RadialGradient startX="0" startY="0" endX="15" endY="0" name="g"><GradientStop colorValue="F2E0894A" position="0" name="s0"/><GradientStop colorValue="73E0894A" position="0.35" name="s1"/><GradientStop colorValue="00E0894A" position="1" name="s2"/></RadialGradient></Fill></Shape>
+      </Node>
+    </Node>
+    <Node x="-80.60303" y="68.84149" rotation="0" scaleX="0.46" scaleY="0.46" opacity="0.235" name="a1_9" id="0:57">
+      <Node x="0" y="0" rotation="0" scaleX="1" scaleY="1" opacity="0" name="a1_9d" id="0:58">
+        <Shape name="core"><Ellipse width="6" height="6" name="e"/><Fill blendModeValue="12" name="f"><RadialGradient startX="0" startY="0" endX="3" endY="0" name="g"><GradientStop colorValue="FFFFE4C7" position="0" name="s0"/><GradientStop colorValue="FFFFE4C7" position="0.45" name="s1"/><GradientStop colorValue="00E0894A" position="1" name="s2"/></RadialGradient></Fill></Shape>
+        <Shape name="glow"><Ellipse width="30" height="30" name="e"/><Fill blendModeValue="12" name="f"><RadialGradient startX="0" startY="0" endX="15" endY="0" name="g"><GradientStop colorValue="F2E0894A" position="0" name="s0"/><GradientStop colorValue="73E0894A" position="0.35" name="s1"/><GradientStop colorValue="00E0894A" position="1" name="s2"/></RadialGradient></Fill></Shape>
+      </Node>
+    </Node>
+    <Node x="-74.95332" y="74.95332" rotation="0" scaleX="0.4" scaleY="0.4" opacity="0.15" name="a1_10" id="0:59">
+      <Node x="0" y="0" rotation="0" scaleX="1" scaleY="1" opacity="0" name="a1_10d" id="0:60">
+        <Shape name="core"><Ellipse width="6" height="6" name="e"/><Fill blendModeValue="12" name="f"><RadialGradient startX="0" startY="0" endX="3" endY="0" name="g"><GradientStop colorValue="FFFFE4C7" position="0" name="s0"/><GradientStop colorValue="FFFFE4C7" position="0.45" name="s1"/><GradientStop colorValue="00E0894A" position="1" name="s2"/></RadialGradient></Fill></Shape>
+        <Shape name="glow"><Ellipse width="30" height="30" name="e"/><Fill blendModeValue="12" name="f"><RadialGradient startX="0" startY="0" endX="15" endY="0" name="g"><GradientStop colorValue="F2E0894A" position="0" name="s0"/><GradientStop colorValue="73E0894A" position="0.35" name="s1"/><GradientStop colorValue="00E0894A" position="1" name="s2"/></RadialGradient></Fill></Shape>
+      </Node>
+    </Node>
+    <Node x="-68.84149" y="80.60303" rotation="0" scaleX="0.34" scaleY="0.34" opacity="0.065" name="a1_11" id="0:61">
+      <Node x="0" y="0" rotation="0" scaleX="1" scaleY="1" opacity="0" name="a1_11d" id="0:62">
+        <Shape name="core"><Ellipse width="6" height="6" name="e"/><Fill blendModeValue="12" name="f"><RadialGradient startX="0" startY="0" endX="3" endY="0" name="g"><GradientStop colorValue="FFFFE4C7" position="0" name="s0"/><GradientStop colorValue="FFFFE4C7" position="0.45" name="s1"/><GradientStop colorValue="00E0894A" position="1" name="s2"/></RadialGradient></Fill></Shape>
+        <Shape name="glow"><Ellipse width="30" height="30" name="e"/><Fill blendModeValue="12" name="f"><RadialGradient startX="0" startY="0" endX="15" endY="0" name="g"><GradientStop colorValue="F2E0894A" position="0" name="s0"/><GradientStop colorValue="73E0894A" position="0.35" name="s1"/><GradientStop colorValue="00E0894A" position="1" name="s2"/></RadialGradient></Fill></Shape>
+      </Node>
+    </Node>
+  </Node>
+  <Node x="200" y="200" rotation="0" scaleX="1" scaleY="1" opacity="1" name="glints" id="0:63">
+    <Node x="91.78106" y="77.30612" rotation="0" scaleX="1" scaleY="1" opacity="0" name="g0" id="0:64">
+      <Shape name="body">
+        <PointsPath isClosed="true" name="p">
+          <StraightVertex x="0" y="-13"/>
+          <StraightVertex x="2.39002" y="-2.39002"/>
+          <StraightVertex x="13" y="0"/>
+          <StraightVertex x="2.39002" y="2.39002"/>
+          <StraightVertex x="0" y="13"/>
+          <StraightVertex x="-2.39002" y="2.39002"/>
+          <StraightVertex x="-13" y="0"/>
+          <StraightVertex x="-2.39002" y="-2.39002"/>
+        </PointsPath>
+        <Fill blendModeValue="12" name="f"><SolidColor colorValue="FFFFE4C7" name="c"/></Fill>
+      </Shape>
+      <Shape name="glow"><Ellipse width="40" height="40" name="e"/><Fill blendModeValue="12" name="f"><RadialGradient startX="0" startY="0" endX="20" endY="0" name="g"><GradientStop colorValue="CCE0894A" position="0" name="s0"/><GradientStop colorValue="00E0894A" position="1" name="s1"/></RadialGradient></Fill></Shape>
+    </Node>
+    <Node x="-77.30612" y="91.78106" rotation="0" scaleX="1" scaleY="1" opacity="0" name="g1" id="0:65">
+      <Shape name="body">
+        <PointsPath isClosed="true" name="p">
+          <StraightVertex x="0" y="-13"/>
+          <StraightVertex x="2.39002" y="-2.39002"/>
+          <StraightVertex x="13" y="0"/>
+          <StraightVertex x="2.39002" y="2.39002"/>
+          <StraightVertex x="0" y="13"/>
+          <StraightVertex x="-2.39002" y="2.39002"/>
+          <StraightVertex x="-13" y="0"/>
+          <StraightVertex x="-2.39002" y="-2.39002"/>
+        </PointsPath>
+        <Fill blendModeValue="12" name="f"><SolidColor colorValue="FFFFE4C7" name="c"/></Fill>
+      </Shape>
+      <Shape name="glow"><Ellipse width="40" height="40" name="e"/><Fill blendModeValue="12" name="f"><RadialGradient startX="0" startY="0" endX="20" endY="0" name="g"><GradientStop colorValue="CCE0894A" position="0" name="s0"/><GradientStop colorValue="00E0894A" position="1" name="s1"/></RadialGradient></Fill></Shape>
+    </Node>
+    <Node x="-91.78106" y="-77.30612" rotation="0" scaleX="1" scaleY="1" opacity="0" name="g2" id="0:66">
+      <Shape name="body">
+        <PointsPath isClosed="true" name="p">
+          <StraightVertex x="0" y="-13"/>
+          <StraightVertex x="2.39002" y="-2.39002"/>
+          <StraightVertex x="13" y="0"/>
+          <StraightVertex x="2.39002" y="2.39002"/>
+          <StraightVertex x="0" y="13"/>
+          <StraightVertex x="-2.39002" y="2.39002"/>
+          <StraightVertex x="-13" y="0"/>
+          <StraightVertex x="-2.39002" y="-2.39002"/>
+        </PointsPath>
+        <Fill blendModeValue="12" name="f"><SolidColor colorValue="FFFFE4C7" name="c"/></Fill>
+      </Shape>
+      <Shape name="glow"><Ellipse width="40" height="40" name="e"/><Fill blendModeValue="12" name="f"><RadialGradient startX="0" startY="0" endX="20" endY="0" name="g"><GradientStop colorValue="CCE0894A" position="0" name="s0"/><GradientStop colorValue="00E0894A" position="1" name="s1"/></RadialGradient></Fill></Shape>
+    </Node>
+    <Node x="77.30612" y="-91.78106" rotation="0" scaleX="1" scaleY="1" opacity="0" name="g3" id="0:67">
+      <Shape name="body">
+        <PointsPath isClosed="true" name="p">
+          <StraightVertex x="0" y="-13"/>
+          <StraightVertex x="2.39002" y="-2.39002"/>
+          <StraightVertex x="13" y="0"/>
+          <StraightVertex x="2.39002" y="2.39002"/>
+          <StraightVertex x="0" y="13"/>
+          <StraightVertex x="-2.39002" y="2.39002"/>
+          <StraightVertex x="-13" y="0"/>
+          <StraightVertex x="-2.39002" y="-2.39002"/>
+        </PointsPath>
+        <Fill blendModeValue="12" name="f"><SolidColor colorValue="FFFFE4C7" name="c"/></Fill>
+      </Shape>
+      <Shape name="glow"><Ellipse width="40" height="40" name="e"/><Fill blendModeValue="12" name="f"><RadialGradient startX="0" startY="0" endX="20" endY="0" name="g"><GradientStop colorValue="CCE0894A" position="0" name="s0"/><GradientStop colorValue="00E0894A" position="1" name="s1"/></RadialGradient></Fill></Shape>
+    </Node>
+  </Node>
+  <Node x="200" y="200" rotation="0" scaleX="1" scaleY="1" opacity="0.6" name="band" id="0:68">
+    <Node x="0" y="0" scaleX="1" scaleY="1" name="sq">
+      <Shape name="s"><Ellipse width="424" height="424" name="e"/><Fill blendModeValue="12" name="f"><RadialGradient startX="0" startY="0" endX="212" endY="0" name="g"><GradientStop colorValue="00CD7F32" position="0" name="s0"/><GradientStop colorValue="00CD7F32" position="0.42" name="s1"/><GradientStop colorValue="8CCD7F32" position="0.5" name="s2"/><GradientStop colorValue="00CD7F32" position="0.6" name="s3"/><GradientStop colorValue="00CD7F32" position="1" name="s4"/></RadialGradient></Fill></Shape>
+    </Node>
+  </Node>
+<StateMachine name="Ring" id="0:11">
+  <StateMachineLayer name="Ring" id="0:69">
+    <AnyState x="0" y="-200" id="0:70"/>
+    <ExitState x="900" y="-200" id="0:71"/>
+    <EntryState x="0" y="0" id="0:72"><StateTransition stateToId="0:73"/></EntryState>
+    <AnimationState x="300" y="0" animationId="0:74" id="0:73"/>
+  </StateMachineLayer>
+</StateMachine>
+<LinearAnimation loopValue="loop" fps="60" duration="360" name="turn" id="0:74">
+  <KeyedObject objectId="0:16">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:36">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:38">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:18">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:20">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:22">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:24">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:26">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:28">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:30">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:32">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:34">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:40">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:60">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:62">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:42">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:44">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:46">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:48">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:50">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:52">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:54">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:56">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:58">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:14">
+    <KeyedProperty property="rotation">
+      <KeyFrameDouble frame="0" value="0" interpolationType="linear"/>
+      <KeyFrameDouble frame="360" value="6.28319" interpolationType="linear"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:68">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="0.45" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="90" value="0.9" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="180" value="0.45" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="270" value="0.9" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="360" value="0.45" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:64">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="0.16673" interpolationType="linear"/>
+      <KeyFrameDouble frame="15" value="0.00021" interpolationType="linear"/>
+      <KeyFrameDouble frame="30" value="0.08983" interpolationType="linear"/>
+      <KeyFrameDouble frame="45" value="0.58199" interpolationType="linear"/>
+      <KeyFrameDouble frame="60" value="0.99475" interpolationType="linear"/>
+      <KeyFrameDouble frame="75" value="0.71477" interpolationType="linear"/>
+      <KeyFrameDouble frame="90" value="0.16673" interpolationType="linear"/>
+      <KeyFrameDouble frame="105" value="0.00021" interpolationType="linear"/>
+      <KeyFrameDouble frame="120" value="0.08983" interpolationType="linear"/>
+      <KeyFrameDouble frame="135" value="0.58199" interpolationType="linear"/>
+      <KeyFrameDouble frame="150" value="0.99475" interpolationType="linear"/>
+      <KeyFrameDouble frame="165" value="0.71477" interpolationType="linear"/>
+      <KeyFrameDouble frame="180" value="0.16673" interpolationType="linear"/>
+      <KeyFrameDouble frame="195" value="0.00021" interpolationType="linear"/>
+      <KeyFrameDouble frame="210" value="0.08983" interpolationType="linear"/>
+      <KeyFrameDouble frame="225" value="0.58199" interpolationType="linear"/>
+      <KeyFrameDouble frame="240" value="0.99475" interpolationType="linear"/>
+      <KeyFrameDouble frame="255" value="0.71477" interpolationType="linear"/>
+      <KeyFrameDouble frame="270" value="0.16673" interpolationType="linear"/>
+      <KeyFrameDouble frame="285" value="0.00021" interpolationType="linear"/>
+      <KeyFrameDouble frame="300" value="0.08983" interpolationType="linear"/>
+      <KeyFrameDouble frame="315" value="0.58199" interpolationType="linear"/>
+      <KeyFrameDouble frame="330" value="0.99475" interpolationType="linear"/>
+      <KeyFrameDouble frame="345" value="0.71477" interpolationType="linear"/>
+      <KeyFrameDouble frame="360" value="0.16673" interpolationType="linear"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:65">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="0.53028" interpolationType="linear"/>
+      <KeyFrameDouble frame="15" value="0.81431" interpolationType="linear"/>
+      <KeyFrameDouble frame="30" value="0.98386" interpolationType="linear"/>
+      <KeyFrameDouble frame="45" value="0.96321" interpolationType="linear"/>
+      <KeyFrameDouble frame="60" value="0.76173" interpolationType="linear"/>
+      <KeyFrameDouble frame="75" value="0.4686" interpolationType="linear"/>
+      <KeyFrameDouble frame="90" value="0.20251" interpolationType="linear"/>
+      <KeyFrameDouble frame="105" value="0.04578" interpolationType="linear"/>
+      <KeyFrameDouble frame="120" value="0.00112" interpolationType="linear"/>
+      <KeyFrameDouble frame="135" value="0.00388" interpolationType="linear"/>
+      <KeyFrameDouble frame="150" value="0.06759" interpolationType="linear"/>
+      <KeyFrameDouble frame="165" value="0.24986" interpolationType="linear"/>
+      <KeyFrameDouble frame="180" value="0.53028" interpolationType="linear"/>
+      <KeyFrameDouble frame="195" value="0.81431" interpolationType="linear"/>
+      <KeyFrameDouble frame="210" value="0.98386" interpolationType="linear"/>
+      <KeyFrameDouble frame="225" value="0.96321" interpolationType="linear"/>
+      <KeyFrameDouble frame="240" value="0.76173" interpolationType="linear"/>
+      <KeyFrameDouble frame="255" value="0.4686" interpolationType="linear"/>
+      <KeyFrameDouble frame="270" value="0.20251" interpolationType="linear"/>
+      <KeyFrameDouble frame="285" value="0.04578" interpolationType="linear"/>
+      <KeyFrameDouble frame="300" value="0.00112" interpolationType="linear"/>
+      <KeyFrameDouble frame="315" value="0.00388" interpolationType="linear"/>
+      <KeyFrameDouble frame="330" value="0.06759" interpolationType="linear"/>
+      <KeyFrameDouble frame="345" value="0.24986" interpolationType="linear"/>
+      <KeyFrameDouble frame="360" value="0.53028" interpolationType="linear"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:66">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="0.42058" interpolationType="linear"/>
+      <KeyFrameDouble frame="15" value="0.08446" interpolationType="linear"/>
+      <KeyFrameDouble frame="30" value="0.00023" interpolationType="linear"/>
+      <KeyFrameDouble frame="45" value="0.03438" interpolationType="linear"/>
+      <KeyFrameDouble frame="60" value="0.29052" interpolationType="linear"/>
+      <KeyFrameDouble frame="75" value="0.72563" interpolationType="linear"/>
+      <KeyFrameDouble frame="90" value="0.99434" interpolationType="linear"/>
+      <KeyFrameDouble frame="105" value="0.84566" interpolationType="linear"/>
+      <KeyFrameDouble frame="120" value="0.42058" interpolationType="linear"/>
+      <KeyFrameDouble frame="135" value="0.08446" interpolationType="linear"/>
+      <KeyFrameDouble frame="150" value="0.00023" interpolationType="linear"/>
+      <KeyFrameDouble frame="165" value="0.03438" interpolationType="linear"/>
+      <KeyFrameDouble frame="180" value="0.29052" interpolationType="linear"/>
+      <KeyFrameDouble frame="195" value="0.72563" interpolationType="linear"/>
+      <KeyFrameDouble frame="210" value="0.99434" interpolationType="linear"/>
+      <KeyFrameDouble frame="225" value="0.84566" interpolationType="linear"/>
+      <KeyFrameDouble frame="240" value="0.42058" interpolationType="linear"/>
+      <KeyFrameDouble frame="255" value="0.08446" interpolationType="linear"/>
+      <KeyFrameDouble frame="270" value="0.00023" interpolationType="linear"/>
+      <KeyFrameDouble frame="285" value="0.03438" interpolationType="linear"/>
+      <KeyFrameDouble frame="300" value="0.29052" interpolationType="linear"/>
+      <KeyFrameDouble frame="315" value="0.72563" interpolationType="linear"/>
+      <KeyFrameDouble frame="330" value="0.99434" interpolationType="linear"/>
+      <KeyFrameDouble frame="345" value="0.84566" interpolationType="linear"/>
+      <KeyFrameDouble frame="360" value="0.42058" interpolationType="linear"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:67">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="0.37577" interpolationType="linear"/>
+      <KeyFrameDouble frame="15" value="0.02167" interpolationType="linear"/>
+      <KeyFrameDouble frame="30" value="0.01361" interpolationType="linear"/>
+      <KeyFrameDouble frame="45" value="0.33179" interpolationType="linear"/>
+      <KeyFrameDouble frame="60" value="0.88571" interpolationType="linear"/>
+      <KeyFrameDouble frame="75" value="0.91574" interpolationType="linear"/>
+      <KeyFrameDouble frame="90" value="0.37577" interpolationType="linear"/>
+      <KeyFrameDouble frame="105" value="0.02167" interpolationType="linear"/>
+      <KeyFrameDouble frame="120" value="0.01361" interpolationType="linear"/>
+      <KeyFrameDouble frame="135" value="0.33179" interpolationType="linear"/>
+      <KeyFrameDouble frame="150" value="0.88571" interpolationType="linear"/>
+      <KeyFrameDouble frame="165" value="0.91574" interpolationType="linear"/>
+      <KeyFrameDouble frame="180" value="0.37577" interpolationType="linear"/>
+      <KeyFrameDouble frame="195" value="0.02167" interpolationType="linear"/>
+      <KeyFrameDouble frame="210" value="0.01361" interpolationType="linear"/>
+      <KeyFrameDouble frame="225" value="0.33179" interpolationType="linear"/>
+      <KeyFrameDouble frame="240" value="0.88571" interpolationType="linear"/>
+      <KeyFrameDouble frame="255" value="0.91574" interpolationType="linear"/>
+      <KeyFrameDouble frame="270" value="0.37577" interpolationType="linear"/>
+      <KeyFrameDouble frame="285" value="0.02167" interpolationType="linear"/>
+      <KeyFrameDouble frame="300" value="0.01361" interpolationType="linear"/>
+      <KeyFrameDouble frame="315" value="0.33179" interpolationType="linear"/>
+      <KeyFrameDouble frame="330" value="0.88571" interpolationType="linear"/>
+      <KeyFrameDouble frame="345" value="0.91574" interpolationType="linear"/>
+      <KeyFrameDouble frame="360" value="0.37577" interpolationType="linear"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:63">
+    <KeyedProperty property="rotation">
+      <KeyFrameDouble frame="0" value="0" interpolationType="linear"/>
+      <KeyFrameDouble frame="360" value="-6.28319" interpolationType="linear"/>
+    </KeyedProperty>
+  </KeyedObject>
+</LinearAnimation>
+</Artboard>
+</Rive>
