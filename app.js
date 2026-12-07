@@ -1218,6 +1218,8 @@
       cadence:          'daily',
       statDomain:       'VIT',
     },
+    // W1478 (owner 2026-12-06: "we'll make that S-Tier 8500 steps and then scale down to C"): B 5,500 · A 7,000 · S 8,500,
+    // even steps of 1,500 up from C's 4,000 (were 5,000 / 6,000 / 7,000).
     // 2026-12-02 (owner: "continue on and make a B - 5,000 ; A - 6,000 ; S - 7,000 step boss for the daily. No new drop tables,
     // just pick the ultra rare and rare drops that appear in these respective tiers that aren't occurring. Follow the same
     // drop pattern as their respective tiers exception of no commons.") — the steps road goes on past the Wraith, one day each.
@@ -1233,11 +1235,11 @@
       archetype:        'sustainer',   // step endurance, like the Wolf, the Strider and the Wraith
       flavorShort:      'It carries a letter it will never deliver.',
       flavorLong:       'A courier burned grey by a road with no end, still carrying a letter nobody will ever read. It has never once stopped walking. Walk farther than it does in one day and the letter is finally set down.',
-      killCondShort:    'Walk 5,000+ verified steps before the hunt expires',
-      killCondLong:     'Walk at least 5,000 Apple Health verified steps during the 24-hour hunt window. Any device-local day inside the window that reaches the threshold defeats the boss.',
+      killCondShort:    'Walk 5,500+ verified steps before the hunt expires',
+      killCondLong:     'Walk at least 5,500 Apple Health verified steps during the 24-hour hunt window. Any device-local day inside the window that reaches the threshold defeats the boss.',
       failedCopy:       'The courier walked on. The letter is still sealed.',
       streakTarget:     1,
-      stepThreshold:    5000,
+      stepThreshold:    5500,
       cadence:          'daily',
       statDomain:       'VIT',
       lateAdd:          true,   // kept out of the gate backgrounds, the wardrobe gate goals, the Hunger and the weekly pools
@@ -1252,11 +1254,11 @@
       archetype:        'sustainer',   // step endurance, like the Wolf, the Strider and the Wraith
       flavorShort:      'It rides ahead of every road and waits where you stop.',
       flavorLong:       'A rider with no face on a horse with no breath. It goes ahead of every traveller and waits at the place they quit, counting. Outwalk it for one day and it has nowhere left to wait.',
-      killCondShort:    'Walk 6,000+ verified steps before the hunt expires',
-      killCondLong:     'Walk at least 6,000 Apple Health verified steps during the 24-hour hunt window. Any device-local day inside the window that reaches the threshold defeats the boss.',
+      killCondShort:    'Walk 7,000+ verified steps before the hunt expires',
+      killCondLong:     'Walk at least 7,000 Apple Health verified steps during the 24-hour hunt window. Any device-local day inside the window that reaches the threshold defeats the boss.',
       failedCopy:       'The outrider waited at the place you stopped.',
       streakTarget:     1,
-      stepThreshold:    6000,
+      stepThreshold:    7000,
       cadence:          'daily',
       statDomain:       'VIT',
       lateAdd:          true,   // kept out of the gate backgrounds, the wardrobe gate goals, the Hunger and the weekly pools
@@ -1271,11 +1273,11 @@
       archetype:        'sustainer',   // step endurance, like the Wolf, the Strider and the Wraith
       flavorShort:      'It walks to the edge of the world and swallows it.',
       flavorLong:       'Something vast that walks toward the horizon and eats it, mile by mile, so no one else can ever reach it. Only a hunter who walks farther in one day than it can swallow takes the horizon back.',
-      killCondShort:    'Walk 7,000+ verified steps before the hunt expires',
-      killCondLong:     'Walk at least 7,000 Apple Health verified steps during the 24-hour hunt window. Any device-local day inside the window that reaches the threshold defeats the boss.',
+      killCondShort:    'Walk 8,500+ verified steps before the hunt expires',
+      killCondLong:     'Walk at least 8,500 Apple Health verified steps during the 24-hour hunt window. Any device-local day inside the window that reaches the threshold defeats the boss.',
       failedCopy:       'The horizon was eaten before you reached it.',
       streakTarget:     1,
-      stepThreshold:    7000,
+      stepThreshold:    8500,
       cadence:          'daily',
       statDomain:       'VIT',
       lateAdd:          true,   // kept out of the gate backgrounds, the wardrobe gate goals, the Hunger and the weekly pools

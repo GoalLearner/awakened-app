@@ -401,6 +401,8 @@ test.describe('the day streak', () => {
 });
 
 test.describe('the Hunts tab', () => {
+  // written before the Holiday Gate opened: its two bosses stand on the steps and flights roads while it runs
+  test.beforeEach(async ({ page }) => { await page.addInitScript(() => { (window as any).__holidayOff = true; }); });
   const LB = (steps: number) => JSON.stringify({ steps_daily: { [key(0)]: steps, [key(1)]: 5000 }, flights_daily: { [key(0)]: 5 }, energy_daily: { [key(0)]: 160 }, sleep_hours_daily: { [key(0)]: 7.2 }, workout_daily: {} });
   const onTab = (page: Page) => page.locator('#tab-habits').dispatchEvent('click');
   // Apple Health, as a phone that walked `steps` today (and climbed `fl`, burned `kcal`) would answer

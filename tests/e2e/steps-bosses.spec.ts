@@ -12,13 +12,16 @@ import { join } from 'path';
 
 const BACKEND = readFileSync(join(__dirname, '../../backend/src/handlers/public-achievement-events.ts'), 'utf8');
 
+// written before the Holiday Gate opened: its two bosses stand on the steps and flights roads while it runs
+test.beforeEach(async ({ page }) => { await page.addInitScript(() => { (window as any).__holidayOff = true; }); });
+
 const NEW = [
-  { id: 'the_ashen_courier', name: 'The Ashen Courier', rank: 'B', bar: 5000, pct: 1.5,
+  { id: 'the_ashen_courier', name: 'The Ashen Courier', rank: 'B', bar: 5500, pct: 1.5,
     pool: ['the_hollow_crown', 'the_choirmasters_vestment', 'gauntlets_of_ten_thousand_days', 'ember_ledger_of_the_patient_flame',
       'the_monarchs_writ', 'crownpiercer', 'the_discordant_crown', 'the_sundered_grips', 'the_antiphon_striders', 'hammerfall_warmaul', 'boots_of_the_long_road'] },
-  { id: 'the_pale_outrider', name: 'The Pale Outrider', rank: 'A', bar: 6000, pct: 1.75,
+  { id: 'the_pale_outrider', name: 'The Pale Outrider', rank: 'A', bar: 7000, pct: 1.75,
     pool: ['striders_of_the_tideless_road', 'mantle_of_the_long_vigil', 'wraithwind_bow', 'band_of_the_roadkeeper', 'restplate_of_the_wanderer'] },
-  { id: 'the_horizon_eater', name: 'The Horizon Eater', rank: 'S', bar: 7000, pct: 2,
+  { id: 'the_horizon_eater', name: 'The Horizon Eater', rank: 'S', bar: 8500, pct: 2,
     pool: ['watchkeepers_carapace', 'grips_of_the_third_night', 'striders_of_the_waking_march', 'circlet_of_lucid_sleep', 'shroud_of_the_dreaming_court', 'pendant_of_the_seventh_hour',
       'nightfall_blade', 'reverie_staff', 'vigil_bow'] },   // owner: "S can also drop a mythic as well"
 ];
@@ -108,9 +111,9 @@ test.describe('The steps road past the Wraith (2026-12-02)', () => {
     await page.locator('#tab-habits').dispatchEvent('click');
     const steps = page.locator('#hunt-board .r5[data-hl-road="steps"]');
     await expect(steps.locator('.b5[data-hl-id]')).toHaveCount(6, { timeout: 10_000 });
-    await expect(steps.locator('.b5-pl')).toHaveText(['2,000', '3,000', '4,000', '5,000', '6,000', '7,000'], { useInnerText: true });
+    await expect(steps.locator('.b5-pl')).toHaveText(['2,000', '3,000', '4,000', '5,500', '7,000', '8,500'], { useInnerText: true });   // W1478
     await expect(steps.locator('[data-hl-line] .hl-nm')).toHaveText('The Ashen Courier');
-    await expect(steps.locator('[data-hl-line]')).toContainText('800 to go');
+    await expect(steps.locator('[data-hl-line]')).toContainText('1,300 to go');
     const over = await steps.evaluate((r) => { const b = r.getBoundingClientRect(); return Array.from(r.querySelectorAll('.b5')).some((p) => p.getBoundingClientRect().right > b.right + 1); });
     expect(over).toBe(false);
   });
