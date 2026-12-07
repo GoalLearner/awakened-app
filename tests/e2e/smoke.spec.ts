@@ -11317,12 +11317,14 @@ test.describe('CC · The Shadow Army drops like a pet (W1035 · W1047)', () => {
       (window as any).Arena.simAscent(102, 'nightfall_blade', { n: 600, invest: 'max', shadows: k }).winRate));
     const dk = await page.evaluate(() => [0, 99].map((k) => [103, 102].map((f) =>
       (window as any).Arena.simAscent(f, 'duskforge_greatblade', { n: 600, invest: 'max', shadows: k }).winRate)));
+    // W1445 (owner 2026-12-04, "15% cut") eased it: Nightfall 0 / 6 / 70% (was 0 / 0.5 / 41); owner 2026-12-07, told that with
+    // every shadow it now beats floor 102 (70% vs 48%): "It's fine". So 103 stays harder alone and with ten, not with all.
     expect(r[0][0]).toBeLessThanOrEqual(0.02);
-    expect(r[1][0]).toBeLessThanOrEqual(0.05);
+    expect(r[1][0]).toBeLessThanOrEqual(0.10);
     expect(r[2][0]).toBeGreaterThan(r[1][0]);
-    expect(r[2][0]).toBeGreaterThanOrEqual(0.30);
-    expect(r[2][0]).toBeLessThanOrEqual(0.52);
-    r.forEach(([w, t], i) => { expect(w).toBeLessThan(r102[i]); expect(t).toBeGreaterThanOrEqual(18); });   // an endurance fight
+    expect(r[2][0]).toBeGreaterThanOrEqual(0.55);
+    expect(r[2][0]).toBeLessThanOrEqual(0.80);
+    r.forEach(([w, t], i) => { if (i < 2) expect(w).toBeLessThan(r102[i]); expect(t).toBeGreaterThanOrEqual(18); });   // an endurance fight
     dk.forEach(([f103, f102]) => expect(f103).toBeLessThan(f102));
   });
 
