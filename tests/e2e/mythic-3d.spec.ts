@@ -9,6 +9,8 @@
  *   - an owned mythic keeps its painted art; other rarities keep the "?";
  *   - reduced motion gets the still.
  */
+import * as fs from 'fs';
+import * as path from 'path';
 import { test, expect, Page } from '@playwright/test';
 
 const MYTHICS = ['nightfall_blade', 'reverie_staff', 'vigil_bow', 'signet_of_the_second_awakened', 'gatewarden_helm'];
@@ -107,4 +109,17 @@ test.describe('W1471 — the mythics in 3D', () => {
     const img = tile(page, 'vigil_bow').locator('.pdx-3d img');
     await expect.poll(() => img.evaluate((n) => (n as HTMLImageElement).currentSrc), { timeout: 10_000 }).toMatch(/vigil_bow-still\.webp$/);
   });
+});
+
+// W1475 — builds 751-752 shipped without assets/relics3d: the app builds those URLs itself, so only the build's copy list
+// carries them. Every asset folder the app names must be one the build copies.
+test('the build copies every asset folder the app names (relics3d included)', () => {
+  const root = path.join(__dirname, '..', '..');
+  const read = (f: string) => fs.readFileSync(path.join(root, f), 'utf8');
+  const libs = fs.readdirSync(path.join(root, 'lib')).filter((f) => f.endsWith('.js')).map((f) => 'lib/' + f);
+  const used = new Set<string>();
+  for (const f of ['app.js', 'styles.css', 'index.html', ...libs]) for (const m of read(f).matchAll(/assets\/([a-z0-9_-]+)\//g)) used.add(m[1]);
+  const copied = new Set([...read('scripts/prep-local-build.sh').matchAll(/www\/assets\/([a-z0-9_-]+)/g)].map((m) => m[1]));
+  expect([...used].filter((d) => !copied.has(d))).toEqual([]);
+  expect(copied.has('relics3d')).toBe(true);
 });

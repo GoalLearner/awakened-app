@@ -168,6 +168,10 @@ cp assets/rive/manifest.json www/assets/rive/
 if compgen -G "assets/rive/*.riv" > /dev/null; then
   cp assets/rive/*.riv www/assets/rive/
 fi
+# W1471/W1475 — the mythics' 3D turns (Items tab tiles + the preview). Built by URL in app.js (_relic3dHtml), so nothing
+# in index.html names them: they must be copied here or the tiles draw an empty picture (builds 751-752 shipped without).
+mkdir -p www/assets/relics3d
+cp assets/relics3d/*.webp www/assets/relics3d/
 # Battle feel (Phase 4): the DEBUG_3D_BATTLE prototype (three.js + two stand-in models, about 870 KB) stays out of the
 # bundle unless asked for: BF_SHIP_3D=1 bash scripts/prep-local-build.sh
 if [ "${BF_SHIP_3D:-0}" = "1" ]; then
