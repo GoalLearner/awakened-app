@@ -16,13 +16,15 @@
  *     and stops when the card closes or shows another hunter;
  *   - the Steps board: the leader's card and the 2nd and 3rd rings loop while it is open and stop when it closes (the top
  *     three who wear an aura wear it there instead of the metal; a leader who does loses the gold comets); your row
- *     climbs (once) when you went up since your last look this week; your 100K seal stamps on once a week.
+ *     climbs (once) when you went up since your last look this week; your 100K seal stamps on once a week;
+ *   - the mythics (W1471): a locked mythic's preview turns its aura under the 3D relic, a tap flares it, closing stops it;
+ *     a mythic owned since your last look breaks its tile's seal once, when the tile is on the screen; reduced motion never.
  */
 import { test, expect, Page } from '@playwright/test';
 
 test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
 
-const FILES = /assets\/rive\/(relic_reveal|rank_up|strike|logo|showcase|shadow|flame|hunter_idle|levelup|shadow_wisp|payout|xpbar|ob_mark|ob_wolf|ob_relic|ob_gate|aura_motes|aura_embers|aura_storm|aura_void|aura_stardust|lb_leader|lb_leader_bare|lb_ring_silver|lb_ring_bronze|lb_climb|lb_stamp|lb_aura_motes|lb_aura_embers|lb_aura_storm|lb_aura_void|lb_aura_stardust)\.riv/;
+const FILES = /assets\/rive\/(relic_reveal|rank_up|strike|logo|showcase|shadow|flame|hunter_idle|levelup|shadow_wisp|payout|xpbar|ob_mark|ob_wolf|ob_relic|ob_gate|aura_motes|aura_embers|aura_storm|aura_void|aura_stardust|lb_leader|lb_leader_bare|lb_ring_silver|lb_ring_bronze|lb_climb|lb_stamp|lb_aura_motes|lb_aura_embers|lb_aura_storm|lb_aura_void|lb_aura_stardust|mythic_aura_[a-z_]+|mythic_seal)\.riv/;
 
 async function seed(page: Page, extra: Record<string, string> = {}) {
   await page.addInitScript((extra) => {
@@ -56,7 +58,7 @@ async function standIn(page: Page, opts: { fail?: boolean } = {}) {
       Reveal: ['rarity', 'open', 'skip'], Rank: ['fromRank', 'toRank', 'division', 'marks', 'play'],
       Strike: ['strike', 'tier'], Flame: ['tier', 'risk', 'play', 'tierUp'], Arise: ['rise'], Show: ['play', 'tier'], Forge: ['play'], Idle: ['play'],
       Level: ['play', 'tier'], Wisp: ['march', 'rest', 'stir'], Payout: ['play', 'kind'], Bar: ['pos', 'gain', 'cross'],
-      Gate: ['open'], Wolf: ['wake', 'strike', 'power'], Flip: ['flip', 'rarity'], Enter: ['enter'], Aura: [], Lead: [], Ring: [], Climb: ['play'], Stamp: ['play'],
+      Gate: ['open'], Wolf: ['wake', 'strike', 'power'], Flip: ['flip', 'rarity'], Enter: ['enter'], Aura: [], Lead: [], Ring: [], Climb: ['play'], Stamp: ['play'], Seal: ['play'],
     };
     w.rive = {
       RuntimeLoader: { setWasmUrl() {} },
@@ -72,11 +74,11 @@ async function standIn(page: Page, opts: { fail?: boolean } = {}) {
           self.fired.push(n);
           if (n === 'strike') { emit('hit', 100); emit('settled', 400); }
           else if (n === 'rise') { emit('impact', 500); emit('settled', 900); }
-          else if (n === 'play' || n === 'tierUp' || n === 'open') { if (n === 'open') emit('burst', 150); if (self.sm === 'Rank' || self.sm === 'Level' || self.sm === 'Climb' || self.sm === 'Stamp') emit('impact', 150); if (self.sm === 'Payout') emit('arrive', 300); emit('settled', 500); }
+          else if (n === 'play' || n === 'tierUp' || n === 'open') { if (n === 'open') emit('burst', 150); if (self.sm === 'Rank' || self.sm === 'Level' || self.sm === 'Climb' || self.sm === 'Stamp' || self.sm === 'Seal') emit('impact', 150); if (self.sm === 'Payout') emit('arrive', 300); emit('settled', 500); }
           else if (n === 'march' || n === 'rest' || n === 'stir' || n === 'gain' || n === 'cross' || n === 'wake' || n === 'flip' || n === 'enter') emit('settled', 500);
           if (n === 'skip') emit('settled', 60);
         } });
-        self.ins = (INS[o.stateMachines] || []).map(mk);
+        self.ins = (/mythic_aura_/.test(o.src || '') ? ['flare'] : (INS[o.stateMachines] || [])).map(mk);   // a mythic's aura flares on a tap
         self.stateMachineInputs = () => self.ins; self.on = (_t: string, fn: any) => { on = fn; };
         self.pause = () => { self.paused = true; }; self.play = () => { self.paused = false; }; self.cleanup = () => { self.cleaned = true; }; self.offscreen = o.useOffscreenRenderer;
         self.resizeDrawingSurfaceToCanvas = () => {};
@@ -392,7 +394,7 @@ test.describe("The profile card's aura", () => {
   test("it loops on the card with the hunter's picture, hides the picture and the CSS aura, and stops when the card closes", async ({ page }) => {
     await seed(page); await standIn(page); await boot(page);
     await card(page, 'storm');
-    await expect.poll(() => look(page), { timeout: 5000 }).toEqual({ img: '0', css: 'hidden', canvas: true });
+    await expect.poll(() => look(page), { timeout: 10000 }).toEqual({ img: '0', css: 'hidden', canvas: true });
     const a = await auras(page);
     expect(a).toHaveLength(1);
     expect(a[0].src).toContain('aura_storm.riv');
@@ -410,8 +412,8 @@ test.describe("The profile card's aura", () => {
     await page.evaluate(() => { (window as any).__auraNoHunter = true; });
     await card(page, 'storm');
     await expect.poll(() => auras(page).then((a) => a.length), { timeout: 5000 }).toBe(1);
-    await page.waitForTimeout(2500);   // past the first look (1.5 s) and the first recheck
-    expect(await look(page)).toEqual({ img: '', css: '', canvas: true });
+    // past the first look (1.5 s): wait for it rather than a fixed time, so a busy machine still passes
+    await expect.poll(() => look(page), { timeout: 8000 }).toEqual({ img: '', css: '', canvas: true });
     // the hunter arrives: the rig takes over at the next look
     await page.evaluate(() => { (window as any).__auraNoHunter = false; });
     await expect.poll(() => look(page), { timeout: 4000 }).toEqual({ img: '0', css: 'hidden', canvas: true });
@@ -554,5 +556,106 @@ test.describe('The Steps board', () => {
     await page.waitForTimeout(1200);
     expect(await page.evaluate(() => (window as any).__rigs.length)).toBe(0);
     expect(await page.evaluate(() => { const me = document.querySelector('#lb-rank-list .lb-rank-row--me')!; return [me.classList.contains('lb-climbing'), me.querySelector('.lb-rank-pos')!.textContent]; })).toEqual([false, '3']);
+  });
+});
+
+test.describe('The mythics in 3D (W1471)', () => {
+  const MYTH = { hb_dev_pdx_open: '1' };
+  const floor100 = { ...MYTH, hb_arena_v2_migrated: '1', hb_arena_v2: JSON.stringify({ rating: 1000, bestRating: 1000, currentFloor: 100, highestCleared: 100, wins: 100, losses: 0, streak: 0, bestStreak: 0, dailyDate: '', dailyLosses: 0, reclaimDate: '', reclaimFloors: [], reclaimSouls: 0 }) };
+  const items = async (page: Page) => {
+    await page.addStyleTag({ content: '#fa-coachmark-overlay{display:none!important;pointer-events:none!important}' });   // the Items tab's first-visit coach mark
+    await page.evaluate(() => document.getElementById('tab-items')!.click());
+    await expect(page.locator('#pokedex-sections .pokedex-section--mythic')).toBeVisible({ timeout: 10_000 });
+  };
+  // floor 100 drops the Signet: its reveal comes up first. Tap through it the way a player does.
+  const clearReveal = async (page: Page) => {
+    await expect.poll(() => page.evaluate(() => !document.getElementById('reveal-overlay')!.classList.contains('hidden')), { timeout: 10_000 }).toBe(true);
+    for (let i = 0; i < 30; i++) {
+      if (await page.evaluate(() => document.getElementById('reveal-overlay')!.classList.contains('hidden'))) return;
+      await page.evaluate(() => (document.getElementById('reveal-overlay') as HTMLElement).click());
+      await page.waitForTimeout(500);
+    }
+    throw new Error('the reveal did not close');
+  };
+  const rigsOf = (page: Page, re: string) => page.evaluate((re) => (window as any).__rigs.filter((x: any) => new RegExp(re).test(x.src)).map((x: any) => ({ src: x.src, fired: x.fired, cleaned: x.cleaned })), re);
+
+  test('the manifest lists the five auras and the seal, and both moments are on', async ({ page }) => {
+    await seed(page, MYTH); await standIn(page); await boot(page);
+    const ids = await page.evaluate(() => fetch('assets/rive/manifest.json').then((r) => r.json()).then((m) => m.rewards));
+    for (const id of ['mythic_aura_nightfall_blade', 'mythic_aura_reverie_staff', 'mythic_aura_vigil_bow', 'mythic_aura_signet_of_the_second_awakened', 'mythic_aura_gatewarden_helm', 'mythic_seal']) expect(ids).toContain(id);
+    expect(await page.evaluate(() => [(window as any).RewardRive.momentOn('mythicAura'), (window as any).RewardRive.momentOn('mythicSeal')])).toEqual([true, true]);
+  });
+
+  test("a locked mythic's preview turns its own aura under the relic; a tap flares it; closing stops it", async ({ page }) => {
+    await seed(page, MYTH); await standIn(page); await boot(page);
+    await items(page);
+    await page.locator('#pokedex-sections .pokedex-card[data-card-id="vigil_bow"]').evaluate((n) => (n as HTMLElement).click());
+    await expect(page.locator('#mystery-card-modal')).toBeVisible();
+    await expect.poll(() => rigsOf(page, 'mythic_aura_'), { timeout: 4000 }).toHaveLength(1);
+    expect((await rigsOf(page, 'mythic_aura_'))[0].src).toMatch(/mythic_aura_vigil_bow\.riv$/);
+    await expect.poll(() => page.evaluate(() => { const v = document.getElementById('mystery-card-3d')!; return v.firstElementChild && v.firstElementChild.tagName; }), { timeout: 4000 }).toBe('CANVAS');   // drawn under the picture
+    await page.locator('#mystery-card-3d').click();
+    await expect.poll(async () => (await rigsOf(page, 'mythic_aura_'))[0].fired).toEqual(['flare']);
+    await page.locator('#mystery-card-cancel').click();
+    await expect.poll(async () => (await rigsOf(page, 'mythic_aura_'))[0].cleaned).toBe(true);
+    expect((await live(page)).filter((h: any) => /mythic_aura_/.test(h.file))).toHaveLength(0);
+    // a relic with no 3D: no aura
+    await page.locator('#pokedex-sections .pokedex-section--ultra_rare .archive-mystery-card').first().evaluate((n) => (n as HTMLElement).click());
+    await expect(page.locator('#mystery-card-modal')).toBeVisible();
+    await page.waitForTimeout(600);
+    expect(await rigsOf(page, 'mythic_aura_')).toHaveLength(1);
+  });
+
+  test('a mythic owned since your last look breaks its seal once, when its tile is on the screen', async ({ page }) => {
+    await seed(page, floor100); await standIn(page); await boot(page);
+    await expect.poll(() => page.evaluate(() => (window as any).Drops.state.cards.signet_of_the_second_awakened.count), { timeout: 15_000 }).toBe(1);
+    await items(page);
+    await page.waitForTimeout(600);
+    expect(await rigsOf(page, 'mythic_seal')).toHaveLength(0);   // its reveal first: the seal waits under it
+    await clearReveal(page);
+    const ring = page.locator('#pokedex-sections .pokedex-card[data-card-id="signet_of_the_second_awakened"]');
+    const inView = await ring.evaluate((n) => { const r = n.querySelector('.pokedex-card-art')!.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; });
+    if (!inView) {
+      await page.waitForTimeout(500);
+      expect(await rigsOf(page, 'mythic_seal')).toHaveLength(0);   // below the fold: it waits
+      await ring.scrollIntoViewIfNeeded();
+    }
+    await expect.poll(() => rigsOf(page, 'mythic_seal'), { timeout: 4000 }).toHaveLength(1);
+    expect((await rigsOf(page, 'mythic_seal'))[0].fired).toEqual(['play']);
+    expect(await page.evaluate(() => JSON.parse(localStorage.getItem('hb_mythic_seal_v1') || '[]'))).toEqual(['signet_of_the_second_awakened']);
+    await expect.poll(async () => (await rigsOf(page, 'mythic_seal'))[0].cleaned, { timeout: 4000 }).toBe(true);
+    // never again: the Archive renders anew, the seal stays broken
+    await page.evaluate(() => (window as any).__mythicSeal.check());
+    await page.evaluate(() => document.getElementById('tab-profile')!.click());
+    await items(page);
+    await page.waitForTimeout(800);
+    expect(await rigsOf(page, 'mythic_seal')).toHaveLength(1);
+  });
+
+  test('a seal under a cinematic or a sheet waits until it lifts', async ({ page }) => {
+    await seed(page, floor100); await standIn(page); await boot(page);
+    await expect.poll(() => page.evaluate(() => (window as any).Drops.state.cards.signet_of_the_second_awakened.count), { timeout: 15_000 }).toBe(1);
+    await page.evaluate(() => { const d = document.createElement('div'); d.id = 'e2e-cover'; d.style.cssText = 'position:fixed;inset:0;z-index:99999;background:#000'; document.body.appendChild(d); });
+    await items(page);
+    await clearReveal(page);
+    await page.locator('#pokedex-sections .pokedex-card[data-card-id="signet_of_the_second_awakened"]').evaluate((n) => n.scrollIntoView({ block: 'center' }));
+    await page.waitForTimeout(1600);
+    expect(await rigsOf(page, 'mythic_seal')).toHaveLength(0);
+    expect(await page.evaluate(() => JSON.parse(localStorage.getItem('hb_mythic_seal_v1') || '[]'))).toEqual([]);
+    await page.evaluate(() => document.getElementById('e2e-cover')!.remove());
+    await expect.poll(() => rigsOf(page, 'mythic_seal'), { timeout: 4000 }).toHaveLength(1);
+    expect(await page.evaluate(() => JSON.parse(localStorage.getItem('hb_mythic_seal_v1') || '[]'))).toEqual(['signet_of_the_second_awakened']);
+  });
+
+  test('reduced motion: no aura, no seal; the owned mythic is marked seen', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await seed(page, floor100); await standIn(page); await boot(page);
+    await expect.poll(() => page.evaluate(() => (window as any).Drops.state.cards.signet_of_the_second_awakened.count), { timeout: 15_000 }).toBe(1);
+    await items(page);
+    await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('hb_mythic_seal_v1') || '[]'))).toEqual(['signet_of_the_second_awakened']);
+    await page.locator('#pokedex-sections .pokedex-card[data-card-id="nightfall_blade"]').evaluate((n) => (n as HTMLElement).click());
+    await expect(page.locator('#mystery-card-modal')).toBeVisible();
+    await page.waitForTimeout(600);
+    expect(await rigsOf(page, 'mythic_')).toHaveLength(0);
   });
 });

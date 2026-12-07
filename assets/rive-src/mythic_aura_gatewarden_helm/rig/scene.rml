@@ -1,0 +1,2570 @@
+<Rive version="1" kind="fragment">
+<Artboard defaultStateMachineId="0:11" styleId="0:12" width="400" height="400" name="mythic_aura_gatewarden_helm" id="0:13">
+<LayoutComponentStyle name="Artboard Style" id="0:12"/>
+  <Node x="200" y="322" rotation="0" scaleX="1" scaleY="1" opacity="0.6" name="pool" id="0:14">
+    <Node x="0" y="0" scaleX="7.66667" scaleY="1" name="sq">
+      <Shape name="s"><Ellipse width="30" height="30" name="e"/><Fill blendModeValue="12" name="f"><RadialGradient startX="0" startY="0" endX="15" endY="0" name="g"><GradientStop colorValue="8CFF4A3D" position="0" name="s0"/><GradientStop colorValue="2EFF4A3D" position="0.5" name="s1"/><GradientStop colorValue="00FF4A3D" position="1" name="s2"/></RadialGradient></Fill></Shape>
+    </Node>
+  </Node>
+  <Node x="247.66226" y="322" rotation="0" scaleX="1" scaleY="1" opacity="0" name="m0" id="0:15">
+    <Node x="0" y="0" scaleX="1" scaleY="1" name="sq">
+      <Shape name="s"><Ellipse width="10.56" height="10.56" name="e"/><Fill blendModeValue="12" name="f"><RadialGradient startX="0" startY="0" endX="5.28" endY="0" name="g"><GradientStop colorValue="F2FF4A3D" position="0" name="s0"/><GradientStop colorValue="CCFF4A3D" position="0.3" name="s1"/><GradientStop colorValue="00FF4A3D" position="1" name="s2"/></RadialGradient></Fill></Shape>
+    </Node>
+  </Node>
+  <Node x="213.97372" y="322" rotation="0" scaleX="1" scaleY="1" opacity="0" name="m1" id="0:16">
+    <Node x="0" y="0" scaleX="1" scaleY="1" name="sq">
+      <Shape name="s"><Ellipse width="10.56" height="10.56" name="e"/><Fill blendModeValue="12" name="f"><RadialGradient startX="0" startY="0" endX="5.28" endY="0" name="g"><GradientStop colorValue="F2FF4A3D" position="0" name="s0"/><GradientStop colorValue="CCFF4A3D" position="0.3" name="s1"/><GradientStop colorValue="00FF4A3D" position="1" name="s2"/></RadialGradient></Fill></Shape>
+    </Node>
+  </Node>
+  <Node x="197.07172" y="322" rotation="0" scaleX="1" scaleY="1" opacity="0" name="m2" id="0:17">
+    <Node x="0" y="0" scaleX="1" scaleY="1" name="sq">
+      <Shape name="s"><Ellipse width="13.2" height="13.2" name="e"/><Fill blendModeValue="12" name="f"><RadialGradient startX="0" startY="0" endX="6.6" endY="0" name="g"><GradientStop colorValue="F2FF4A3D" position="0" name="s0"/><GradientStop colorValue="CCFF4A3D" position="0.3" name="s1"/><GradientStop colorValue="00FF4A3D" position="1" name="s2"/></RadialGradient></Fill></Shape>
+    </Node>
+  </Node>
+  <Node x="238.60001" y="322" rotation="0" scaleX="1" scaleY="1" opacity="0" name="m3" id="0:18">
+    <Node x="0" y="0" scaleX="1" scaleY="1" name="sq">
+      <Shape name="s"><Ellipse width="8.8" height="8.8" name="e"/><Fill blendModeValue="12" name="f"><RadialGradient startX="0" startY="0" endX="4.4" endY="0" name="g"><GradientStop colorValue="F2FFD9D2" position="0" name="s0"/><GradientStop colorValue="CCFFD9D2" position="0.3" name="s1"/><GradientStop colorValue="00FFD9D2" position="1" name="s2"/></RadialGradient></Fill></Shape>
+    </Node>
+  </Node>
+  <Node x="208.99129" y="322" rotation="0" scaleX="1" scaleY="1" opacity="0" name="m4" id="0:19">
+    <Node x="0" y="0" scaleX="1" scaleY="1" name="sq">
+      <Shape name="s"><Ellipse width="7.04" height="7.04" name="e"/><Fill blendModeValue="12" name="f"><RadialGradient startX="0" startY="0" endX="3.52" endY="0" name="g"><GradientStop colorValue="F2FF4A3D" position="0" name="s0"/><GradientStop colorValue="CCFF4A3D" position="0.3" name="s1"/><GradientStop colorValue="00FF4A3D" position="1" name="s2"/></RadialGradient></Fill></Shape>
+    </Node>
+  </Node>
+  <Node x="255.47383" y="322" rotation="0" scaleX="1" scaleY="1" opacity="0" name="m5" id="0:20">
+    <Node x="0" y="0" scaleX="1" scaleY="1" name="sq">
+      <Shape name="s"><Ellipse width="7.04" height="7.04" name="e"/><Fill blendModeValue="12" name="f"><RadialGradient startX="0" startY="0" endX="3.52" endY="0" name="g"><GradientStop colorValue="F2FFD9D2" position="0" name="s0"/><GradientStop colorValue="CCFFD9D2" position="0.3" name="s1"/><GradientStop colorValue="00FFD9D2" position="1" name="s2"/></RadialGradient></Fill></Shape>
+    </Node>
+  </Node>
+  <Node x="175.02259" y="322" rotation="0" scaleX="1" scaleY="1" opacity="0" name="m6" id="0:21">
+    <Node x="0" y="0" scaleX="1" scaleY="1" name="sq">
+      <Shape name="s"><Ellipse width="7.04" height="7.04" name="e"/><Fill blendModeValue="12" name="f"><RadialGradient startX="0" startY="0" endX="3.52" endY="0" name="g"><GradientStop colorValue="F2FFD9D2" position="0" name="s0"/><GradientStop colorValue="CCFFD9D2" position="0.3" name="s1"/><GradientStop colorValue="00FFD9D2" position="1" name="s2"/></RadialGradient></Fill></Shape>
+    </Node>
+  </Node>
+  <Node x="194.13655" y="322" rotation="0" scaleX="1" scaleY="1" opacity="0" name="m7" id="0:22">
+    <Node x="0" y="0" scaleX="1" scaleY="1" name="sq">
+      <Shape name="s"><Ellipse width="10.56" height="10.56" name="e"/><Fill blendModeValue="12" name="f"><RadialGradient startX="0" startY="0" endX="5.28" endY="0" name="g"><GradientStop colorValue="F2FF4A3D" position="0" name="s0"/><GradientStop colorValue="CCFF4A3D" position="0.3" name="s1"/><GradientStop colorValue="00FF4A3D" position="1" name="s2"/></RadialGradient></Fill></Shape>
+    </Node>
+  </Node>
+  <Node x="234.34173" y="322" rotation="0" scaleX="1" scaleY="1" opacity="0" name="m8" id="0:23">
+    <Node x="0" y="0" scaleX="1" scaleY="1" name="sq">
+      <Shape name="s"><Ellipse width="8.8" height="8.8" name="e"/><Fill blendModeValue="12" name="f"><RadialGradient startX="0" startY="0" endX="4.4" endY="0" name="g"><GradientStop colorValue="F2FF4A3D" position="0" name="s0"/><GradientStop colorValue="CCFF4A3D" position="0.3" name="s1"/><GradientStop colorValue="00FF4A3D" position="1" name="s2"/></RadialGradient></Fill></Shape>
+    </Node>
+  </Node>
+  <Node x="242.19798" y="322" rotation="0" scaleX="1" scaleY="1" opacity="0" name="m9" id="0:24">
+    <Node x="0" y="0" scaleX="1" scaleY="1" name="sq">
+      <Shape name="s"><Ellipse width="7.04" height="7.04" name="e"/><Fill blendModeValue="12" name="f"><RadialGradient startX="0" startY="0" endX="3.52" endY="0" name="g"><GradientStop colorValue="F2FFD9D2" position="0" name="s0"/><GradientStop colorValue="CCFFD9D2" position="0.3" name="s1"/><GradientStop colorValue="00FFD9D2" position="1" name="s2"/></RadialGradient></Fill></Shape>
+    </Node>
+  </Node>
+  <Node x="134.12227" y="322" rotation="0" scaleX="1" scaleY="1" opacity="0" name="m10" id="0:25">
+    <Node x="0" y="0" scaleX="1" scaleY="1" name="sq">
+      <Shape name="s"><Ellipse width="8.8" height="8.8" name="e"/><Fill blendModeValue="12" name="f"><RadialGradient startX="0" startY="0" endX="4.4" endY="0" name="g"><GradientStop colorValue="F2FFD9D2" position="0" name="s0"/><GradientStop colorValue="CCFFD9D2" position="0.3" name="s1"/><GradientStop colorValue="00FFD9D2" position="1" name="s2"/></RadialGradient></Fill></Shape>
+    </Node>
+  </Node>
+  <Node x="200" y="322" rotation="0" scaleX="1" scaleY="1" opacity="0" name="poolf" id="0:26">
+    <Node x="0" y="0" scaleX="7.69231" scaleY="1" name="sq">
+      <Shape name="s"><Ellipse width="26" height="26" name="e"/><Fill blendModeValue="12" name="f"><RadialGradient startX="0" startY="0" endX="13" endY="0" name="g"><GradientStop colorValue="B2FFD9D2" position="0" name="s0"/><GradientStop colorValue="4CFF4A3D" position="0.45" name="s1"/><GradientStop colorValue="00FF4A3D" position="1" name="s2"/></RadialGradient></Fill></Shape>
+    </Node>
+  </Node>
+  <Node x="263.44895" y="322" rotation="0" scaleX="1" scaleY="1" opacity="0" name="k0" id="0:27">
+    <Node x="0" y="0" scaleX="1" scaleY="1" name="sq">
+      <Shape name="s"><Ellipse width="14.08" height="14.08" name="e"/><Fill blendModeValue="12" name="f"><RadialGradient startX="0" startY="0" endX="7.04" endY="0" name="g"><GradientStop colorValue="F2FFD9D2" position="0" name="s0"/><GradientStop colorValue="CCFFD9D2" position="0.3" name="s1"/><GradientStop colorValue="00FFD9D2" position="1" name="s2"/></RadialGradient></Fill></Shape>
+    </Node>
+  </Node>
+  <Node x="258.47924" y="322" rotation="0" scaleX="1" scaleY="1" opacity="0" name="k1" id="0:28">
+    <Node x="0" y="0" scaleX="1" scaleY="1" name="sq">
+      <Shape name="s"><Ellipse width="8.8" height="8.8" name="e"/><Fill blendModeValue="12" name="f"><RadialGradient startX="0" startY="0" endX="4.4" endY="0" name="g"><GradientStop colorValue="F2FF4A3D" position="0" name="s0"/><GradientStop colorValue="CCFF4A3D" position="0.3" name="s1"/><GradientStop colorValue="00FF4A3D" position="1" name="s2"/></RadialGradient></Fill></Shape>
+    </Node>
+  </Node>
+  <Node x="228.85284" y="322" rotation="0" scaleX="1" scaleY="1" opacity="0" name="k2" id="0:29">
+    <Node x="0" y="0" scaleX="1" scaleY="1" name="sq">
+      <Shape name="s"><Ellipse width="8.8" height="8.8" name="e"/><Fill blendModeValue="12" name="f"><RadialGradient startX="0" startY="0" endX="4.4" endY="0" name="g"><GradientStop colorValue="F2FF4A3D" position="0" name="s0"/><GradientStop colorValue="CCFF4A3D" position="0.3" name="s1"/><GradientStop colorValue="00FF4A3D" position="1" name="s2"/></RadialGradient></Fill></Shape>
+    </Node>
+  </Node>
+  <Node x="208.63268" y="322" rotation="0" scaleX="1" scaleY="1" opacity="0" name="k3" id="0:30">
+    <Node x="0" y="0" scaleX="1" scaleY="1" name="sq">
+      <Shape name="s"><Ellipse width="8.8" height="8.8" name="e"/><Fill blendModeValue="12" name="f"><RadialGradient startX="0" startY="0" endX="4.4" endY="0" name="g"><GradientStop colorValue="F2FFD9D2" position="0" name="s0"/><GradientStop colorValue="CCFFD9D2" position="0.3" name="s1"/><GradientStop colorValue="00FFD9D2" position="1" name="s2"/></RadialGradient></Fill></Shape>
+    </Node>
+  </Node>
+  <Node x="244.75642" y="322" rotation="0" scaleX="1" scaleY="1" opacity="0" name="k4" id="0:31">
+    <Node x="0" y="0" scaleX="1" scaleY="1" name="sq">
+      <Shape name="s"><Ellipse width="11.44" height="11.44" name="e"/><Fill blendModeValue="12" name="f"><RadialGradient startX="0" startY="0" endX="5.72" endY="0" name="g"><GradientStop colorValue="F2FF4A3D" position="0" name="s0"/><GradientStop colorValue="CCFF4A3D" position="0.3" name="s1"/><GradientStop colorValue="00FF4A3D" position="1" name="s2"/></RadialGradient></Fill></Shape>
+    </Node>
+  </Node>
+  <Node x="253.60926" y="322" rotation="0" scaleX="1" scaleY="1" opacity="0" name="k5" id="0:32">
+    <Node x="0" y="0" scaleX="1" scaleY="1" name="sq">
+      <Shape name="s"><Ellipse width="14.08" height="14.08" name="e"/><Fill blendModeValue="12" name="f"><RadialGradient startX="0" startY="0" endX="7.04" endY="0" name="g"><GradientStop colorValue="F2FF4A3D" position="0" name="s0"/><GradientStop colorValue="CCFF4A3D" position="0.3" name="s1"/><GradientStop colorValue="00FF4A3D" position="1" name="s2"/></RadialGradient></Fill></Shape>
+    </Node>
+  </Node>
+  <Node x="130.80858" y="322" rotation="0" scaleX="1" scaleY="1" opacity="0" name="k6" id="0:33">
+    <Node x="0" y="0" scaleX="1" scaleY="1" name="sq">
+      <Shape name="s"><Ellipse width="14.08" height="14.08" name="e"/><Fill blendModeValue="12" name="f"><RadialGradient startX="0" startY="0" endX="7.04" endY="0" name="g"><GradientStop colorValue="F2FFD9D2" position="0" name="s0"/><GradientStop colorValue="CCFFD9D2" position="0.3" name="s1"/><GradientStop colorValue="00FFD9D2" position="1" name="s2"/></RadialGradient></Fill></Shape>
+    </Node>
+  </Node>
+  <Node x="214.06795" y="322" rotation="0" scaleX="1" scaleY="1" opacity="0" name="k7" id="0:34">
+    <Node x="0" y="0" scaleX="1" scaleY="1" name="sq">
+      <Shape name="s"><Ellipse width="11.44" height="11.44" name="e"/><Fill blendModeValue="12" name="f"><RadialGradient startX="0" startY="0" endX="5.72" endY="0" name="g"><GradientStop colorValue="F2FF4A3D" position="0" name="s0"/><GradientStop colorValue="CCFF4A3D" position="0.3" name="s1"/><GradientStop colorValue="00FF4A3D" position="1" name="s2"/></RadialGradient></Fill></Shape>
+    </Node>
+  </Node>
+  <Node x="222.47755" y="322" rotation="0" scaleX="1" scaleY="1" opacity="0" name="k8" id="0:35">
+    <Node x="0" y="0" scaleX="1" scaleY="1" name="sq">
+      <Shape name="s"><Ellipse width="8.8" height="8.8" name="e"/><Fill blendModeValue="12" name="f"><RadialGradient startX="0" startY="0" endX="4.4" endY="0" name="g"><GradientStop colorValue="F2FF4A3D" position="0" name="s0"/><GradientStop colorValue="CCFF4A3D" position="0.3" name="s1"/><GradientStop colorValue="00FF4A3D" position="1" name="s2"/></RadialGradient></Fill></Shape>
+    </Node>
+  </Node>
+<StateMachine name="Aura" id="0:11">
+  <StateMachineTrigger name="flare" id="0:36"/>
+  <StateMachineLayer name="Aura" id="0:37">
+    <AnyState x="0" y="-200" id="0:38"/><ExitState x="800" y="-200" id="0:39"/>
+    <EntryState x="0" y="0" id="0:40"><StateTransition stateToId="0:41"/></EntryState>
+    <AnimationState x="300" y="0" animationId="0:42" id="0:41"/>
+  </StateMachineLayer>
+  <StateMachineLayer name="Flare" id="0:43">
+    <AnyState x="0" y="-200" id="0:44"/><ExitState x="900" y="-200" id="0:45"/>
+    <EntryState x="0" y="0" id="0:46"><StateTransition stateToId="0:47"/></EntryState>
+    <AnimationState x="250" y="0" animationId="0:48" id="0:47">
+      <StateTransition stateToId="0:49"><TransitionTriggerCondition inputId="0:36"/></StateTransition>
+    </AnimationState>
+    <AnimationState x="550" y="-120" animationId="0:50" reset="true" id="0:49">
+      <StateTransition stateToId="0:51"><TransitionTriggerCondition inputId="0:36"/></StateTransition>
+      <StateTransition stateToId="0:47" enableExitTime="true" exitTimeIsPercetange="true" exitTime="100"/>
+    </AnimationState>
+    <AnimationState x="550" y="120" animationId="0:50" reset="true" id="0:51">
+      <StateTransition stateToId="0:49"><TransitionTriggerCondition inputId="0:36"/></StateTransition>
+      <StateTransition stateToId="0:47" enableExitTime="true" exitTimeIsPercetange="true" exitTime="100"/>
+    </AnimationState>
+  </StateMachineLayer>
+</StateMachine>
+<LinearAnimation loopValue="loop" fps="60" duration="240" name="turn" id="0:42">
+  <KeyedObject objectId="0:15">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="0.30854" interpolationType="linear"/>
+      <KeyFrameDouble frame="4" value="0.31944" interpolationType="linear"/>
+      <KeyFrameDouble frame="8" value="0.45283" interpolationType="linear"/>
+      <KeyFrameDouble frame="12" value="0.531" interpolationType="linear"/>
+      <KeyFrameDouble frame="16" value="0.45166" interpolationType="linear"/>
+      <KeyFrameDouble frame="20" value="0.30067" interpolationType="linear"/>
+      <KeyFrameDouble frame="24" value="0.24038" interpolationType="linear"/>
+      <KeyFrameDouble frame="28" value="0.31752" interpolationType="linear"/>
+      <KeyFrameDouble frame="32" value="0.41792" interpolationType="linear"/>
+      <KeyFrameDouble frame="36" value="0.40952" interpolationType="linear"/>
+      <KeyFrameDouble frame="40" value="0.29527" interpolationType="linear"/>
+      <KeyFrameDouble frame="44" value="0.1991" interpolationType="linear"/>
+      <KeyFrameDouble frame="48" value="0.21414" interpolationType="linear"/>
+      <KeyFrameDouble frame="52" value="0.2988" interpolationType="linear"/>
+      <KeyFrameDouble frame="56" value="0.33595" interpolationType="linear"/>
+      <KeyFrameDouble frame="60" value="0.27347" interpolationType="linear"/>
+      <KeyFrameDouble frame="64" value="0.17762" interpolationType="linear"/>
+      <KeyFrameDouble frame="68" value="0.14621" interpolationType="linear"/>
+      <KeyFrameDouble frame="72" value="0.19413" interpolationType="linear"/>
+      <KeyFrameDouble frame="76" value="0.24508" interpolationType="linear"/>
+      <KeyFrameDouble frame="80" value="0.22798" interpolationType="linear"/>
+      <KeyFrameDouble frame="84" value="0.15698" interpolationType="linear"/>
+      <KeyFrameDouble frame="88" value="0.10537" interpolationType="linear"/>
+      <KeyFrameDouble frame="92" value="0.11555" interpolationType="linear"/>
+      <KeyFrameDouble frame="96" value="0.15518" interpolationType="linear"/>
+      <KeyFrameDouble frame="100" value="0.16377" interpolationType="linear"/>
+      <KeyFrameDouble frame="104" value="0.12469" interpolationType="linear"/>
+      <KeyFrameDouble frame="108" value="0.07721" interpolationType="linear"/>
+      <KeyFrameDouble frame="112" value="0.0636" interpolationType="linear"/>
+      <KeyFrameDouble frame="116" value="0.08136" interpolationType="linear"/>
+      <KeyFrameDouble frame="120" value="0.09415" interpolationType="linear"/>
+      <KeyFrameDouble frame="124" value="0.07893" interpolationType="linear"/>
+      <KeyFrameDouble frame="128" value="0.04881" interpolationType="linear"/>
+      <KeyFrameDouble frame="132" value="0.03033" interpolationType="linear"/>
+      <KeyFrameDouble frame="136" value="0.0306" interpolationType="linear"/>
+      <KeyFrameDouble frame="140" value="0.03463" interpolationType="linear"/>
+      <KeyFrameDouble frame="144" value="0.02877" interpolationType="linear"/>
+      <KeyFrameDouble frame="148" value="0.01592" interpolationType="linear"/>
+      <KeyFrameDouble frame="152" value="0.00631" interpolationType="linear"/>
+      <KeyFrameDouble frame="156" value="0.00235" interpolationType="linear"/>
+      <KeyFrameDouble frame="160" value="0.01152" interpolationType="linear"/>
+      <KeyFrameDouble frame="164" value="0.21509" interpolationType="linear"/>
+      <KeyFrameDouble frame="168" value="0.37992" interpolationType="linear"/>
+      <KeyFrameDouble frame="172" value="0.39051" interpolationType="linear"/>
+      <KeyFrameDouble frame="176" value="0.38717" interpolationType="linear"/>
+      <KeyFrameDouble frame="180" value="0.57355" interpolationType="linear"/>
+      <KeyFrameDouble frame="184" value="0.79491" interpolationType="linear"/>
+      <KeyFrameDouble frame="188" value="0.84056" interpolationType="linear"/>
+      <KeyFrameDouble frame="192" value="0.64773" interpolationType="linear"/>
+      <KeyFrameDouble frame="196" value="0.43335" interpolationType="linear"/>
+      <KeyFrameDouble frame="200" value="0.42885" interpolationType="linear"/>
+      <KeyFrameDouble frame="204" value="0.61105" interpolationType="linear"/>
+      <KeyFrameDouble frame="208" value="0.74177" interpolationType="linear"/>
+      <KeyFrameDouble frame="212" value="0.65487" interpolationType="linear"/>
+      <KeyFrameDouble frame="216" value="0.44493" interpolationType="linear"/>
+      <KeyFrameDouble frame="220" value="0.34387" interpolationType="linear"/>
+      <KeyFrameDouble frame="224" value="0.4451" interpolationType="linear"/>
+      <KeyFrameDouble frame="228" value="0.60314" interpolationType="linear"/>
+      <KeyFrameDouble frame="232" value="0.61537" interpolationType="linear"/>
+      <KeyFrameDouble frame="236" value="0.45947" interpolationType="linear"/>
+      <KeyFrameDouble frame="240" value="0.30854" interpolationType="linear"/>
+    </KeyedProperty>
+    <KeyedProperty property="x">
+      <KeyFrameDouble frame="0" value="239.59709" interpolationType="linear"/>
+      <KeyFrameDouble frame="4" value="240.96176" interpolationType="linear"/>
+      <KeyFrameDouble frame="8" value="242.1512" interpolationType="linear"/>
+      <KeyFrameDouble frame="12" value="243.01488" interpolationType="linear"/>
+      <KeyFrameDouble frame="16" value="243.43465" interpolationType="linear"/>
+      <KeyFrameDouble frame="20" value="243.33639" interpolationType="linear"/>
+      <KeyFrameDouble frame="24" value="242.69723" interpolationType="linear"/>
+      <KeyFrameDouble frame="28" value="241.54779" interpolationType="linear"/>
+      <KeyFrameDouble frame="32" value="239.96923" interpolationType="linear"/>
+      <KeyFrameDouble frame="36" value="238.08525" interpolationType="linear"/>
+      <KeyFrameDouble frame="40" value="236.05007" interpolationType="linear"/>
+      <KeyFrameDouble frame="44" value="234.03326" interpolationType="linear"/>
+      <KeyFrameDouble frame="48" value="232.2032" interpolationType="linear"/>
+      <KeyFrameDouble frame="52" value="230.71059" interpolationType="linear"/>
+      <KeyFrameDouble frame="56" value="229.67371" interpolationType="linear"/>
+      <KeyFrameDouble frame="60" value="229.16684" interpolationType="linear"/>
+      <KeyFrameDouble frame="64" value="229.21303" interpolationType="linear"/>
+      <KeyFrameDouble frame="68" value="229.78181" interpolationType="linear"/>
+      <KeyFrameDouble frame="72" value="230.79222" interpolationType="linear"/>
+      <KeyFrameDouble frame="76" value="232.12074" interpolationType="linear"/>
+      <KeyFrameDouble frame="80" value="233.61336" interpolationType="linear"/>
+      <KeyFrameDouble frame="84" value="235.10073" interpolationType="linear"/>
+      <KeyFrameDouble frame="88" value="236.4147" interpolationType="linear"/>
+      <KeyFrameDouble frame="92" value="237.40481" interpolationType="linear"/>
+      <KeyFrameDouble frame="96" value="237.95304" interpolationType="linear"/>
+      <KeyFrameDouble frame="100" value="237.9854" interpolationType="linear"/>
+      <KeyFrameDouble frame="104" value="237.47915" interpolationType="linear"/>
+      <KeyFrameDouble frame="108" value="236.46508" interpolationType="linear"/>
+      <KeyFrameDouble frame="112" value="235.02451" interpolationType="linear"/>
+      <KeyFrameDouble frame="116" value="233.28138" interpolationType="linear"/>
+      <KeyFrameDouble frame="120" value="231.3901" interpolationType="linear"/>
+      <KeyFrameDouble frame="124" value="229.52055" interpolationType="linear"/>
+      <KeyFrameDouble frame="128" value="227.84142" interpolationType="linear"/>
+      <KeyFrameDouble frame="132" value="226.5038" interpolationType="linear"/>
+      <KeyFrameDouble frame="136" value="225.62645" interpolationType="linear"/>
+      <KeyFrameDouble frame="140" value="225.28427" interpolationType="linear"/>
+      <KeyFrameDouble frame="144" value="225.50107" interpolationType="linear"/>
+      <KeyFrameDouble frame="148" value="226.2475" interpolationType="linear"/>
+      <KeyFrameDouble frame="152" value="227.44422" interpolationType="linear"/>
+      <KeyFrameDouble frame="156" value="228.9705" interpolationType="linear"/>
+      <KeyFrameDouble frame="160" value="247.7556" interpolationType="linear"/>
+      <KeyFrameDouble frame="164" value="249.02129" interpolationType="linear"/>
+      <KeyFrameDouble frame="168" value="250.11092" interpolationType="linear"/>
+      <KeyFrameDouble frame="172" value="250.87393" interpolationType="linear"/>
+      <KeyFrameDouble frame="176" value="251.19216" interpolationType="linear"/>
+      <KeyFrameDouble frame="180" value="250.99145" interpolationType="linear"/>
+      <KeyFrameDouble frame="184" value="250.24889" interpolationType="linear"/>
+      <KeyFrameDouble frame="188" value="248.99509" interpolationType="linear"/>
+      <KeyFrameDouble frame="192" value="247.31116" interpolationType="linear"/>
+      <KeyFrameDouble frame="196" value="245.32078" interpolationType="linear"/>
+      <KeyFrameDouble frame="200" value="243.17812" interpolationType="linear"/>
+      <KeyFrameDouble frame="204" value="241.05272" interpolationType="linear"/>
+      <KeyFrameDouble frame="208" value="239.1129" interpolationType="linear"/>
+      <KeyFrameDouble frame="212" value="237.50933" interpolationType="linear"/>
+      <KeyFrameDouble frame="216" value="236.36024" interpolationType="linear"/>
+      <KeyFrameDouble frame="220" value="235.73986" interpolationType="linear"/>
+      <KeyFrameDouble frame="224" value="235.67117" interpolationType="linear"/>
+      <KeyFrameDouble frame="228" value="236.12365" interpolationType="linear"/>
+      <KeyFrameDouble frame="232" value="237.01628" interpolationType="linear"/>
+      <KeyFrameDouble frame="236" value="238.22545" interpolationType="linear"/>
+      <KeyFrameDouble frame="240" value="239.59709" interpolationType="linear"/>
+    </KeyedProperty>
+    <KeyedProperty property="y">
+      <KeyFrameDouble frame="0" value="226.59022" interpolationType="linear"/>
+      <KeyFrameDouble frame="4" value="222.71952" interpolationType="linear"/>
+      <KeyFrameDouble frame="8" value="218.90803" interpolationType="linear"/>
+      <KeyFrameDouble frame="12" value="215.15637" interpolationType="linear"/>
+      <KeyFrameDouble frame="16" value="211.46517" interpolationType="linear"/>
+      <KeyFrameDouble frame="20" value="207.83511" interpolationType="linear"/>
+      <KeyFrameDouble frame="24" value="204.26688" interpolationType="linear"/>
+      <KeyFrameDouble frame="28" value="200.76121" interpolationType="linear"/>
+      <KeyFrameDouble frame="32" value="197.31884" interpolationType="linear"/>
+      <KeyFrameDouble frame="36" value="193.94057" interpolationType="linear"/>
+      <KeyFrameDouble frame="40" value="190.62721" interpolationType="linear"/>
+      <KeyFrameDouble frame="44" value="187.37962" interpolationType="linear"/>
+      <KeyFrameDouble frame="48" value="184.1987" interpolationType="linear"/>
+      <KeyFrameDouble frame="52" value="181.08541" interpolationType="linear"/>
+      <KeyFrameDouble frame="56" value="178.04073" interpolationType="linear"/>
+      <KeyFrameDouble frame="60" value="175.06571" interpolationType="linear"/>
+      <KeyFrameDouble frame="64" value="172.16145" interpolationType="linear"/>
+      <KeyFrameDouble frame="68" value="169.32913" interpolationType="linear"/>
+      <KeyFrameDouble frame="72" value="166.56998" interpolationType="linear"/>
+      <KeyFrameDouble frame="76" value="163.88532" interpolationType="linear"/>
+      <KeyFrameDouble frame="80" value="161.27655" interpolationType="linear"/>
+      <KeyFrameDouble frame="84" value="158.74518" interpolationType="linear"/>
+      <KeyFrameDouble frame="88" value="156.29282" interpolationType="linear"/>
+      <KeyFrameDouble frame="92" value="153.92121" interpolationType="linear"/>
+      <KeyFrameDouble frame="96" value="151.63221" interpolationType="linear"/>
+      <KeyFrameDouble frame="100" value="149.42788" interpolationType="linear"/>
+      <KeyFrameDouble frame="104" value="147.31043" interpolationType="linear"/>
+      <KeyFrameDouble frame="108" value="145.28231" interpolationType="linear"/>
+      <KeyFrameDouble frame="112" value="143.34623" interpolationType="linear"/>
+      <KeyFrameDouble frame="116" value="141.5052" interpolationType="linear"/>
+      <KeyFrameDouble frame="120" value="139.76263" interpolationType="linear"/>
+      <KeyFrameDouble frame="124" value="138.12236" interpolationType="linear"/>
+      <KeyFrameDouble frame="128" value="136.58885" interpolationType="linear"/>
+      <KeyFrameDouble frame="132" value="135.16732" interpolationType="linear"/>
+      <KeyFrameDouble frame="136" value="133.864" interpolationType="linear"/>
+      <KeyFrameDouble frame="140" value="132.68653" interpolationType="linear"/>
+      <KeyFrameDouble frame="144" value="131.64465" interpolationType="linear"/>
+      <KeyFrameDouble frame="148" value="130.7514" interpolationType="linear"/>
+      <KeyFrameDouble frame="152" value="130.02575" interpolationType="linear"/>
+      <KeyFrameDouble frame="156" value="129.49975" interpolationType="linear"/>
+      <KeyFrameDouble frame="160" value="315.64214" interpolationType="linear"/>
+      <KeyFrameDouble frame="164" value="310.69104" interpolationType="linear"/>
+      <KeyFrameDouble frame="168" value="305.79009" interpolationType="linear"/>
+      <KeyFrameDouble frame="172" value="300.93964" interpolationType="linear"/>
+      <KeyFrameDouble frame="176" value="296.14005" interpolationType="linear"/>
+      <KeyFrameDouble frame="180" value="291.39167" interpolationType="linear"/>
+      <KeyFrameDouble frame="184" value="286.69488" interpolationType="linear"/>
+      <KeyFrameDouble frame="188" value="282.05006" interpolationType="linear"/>
+      <KeyFrameDouble frame="192" value="277.4576" interpolationType="linear"/>
+      <KeyFrameDouble frame="196" value="272.9179" interpolationType="linear"/>
+      <KeyFrameDouble frame="200" value="268.43138" interpolationType="linear"/>
+      <KeyFrameDouble frame="204" value="263.99844" interpolationType="linear"/>
+      <KeyFrameDouble frame="208" value="259.61954" interpolationType="linear"/>
+      <KeyFrameDouble frame="212" value="255.29512" interpolationType="linear"/>
+      <KeyFrameDouble frame="216" value="251.02564" interpolationType="linear"/>
+      <KeyFrameDouble frame="220" value="246.81158" interpolationType="linear"/>
+      <KeyFrameDouble frame="224" value="242.65342" interpolationType="linear"/>
+      <KeyFrameDouble frame="228" value="238.55168" interpolationType="linear"/>
+      <KeyFrameDouble frame="232" value="234.50687" interpolationType="linear"/>
+      <KeyFrameDouble frame="236" value="230.51953" interpolationType="linear"/>
+      <KeyFrameDouble frame="240" value="226.59022" interpolationType="linear"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:16">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="0.45631" interpolationType="linear"/>
+      <KeyFrameDouble frame="4" value="0.32601" interpolationType="linear"/>
+      <KeyFrameDouble frame="8" value="0.3874" interpolationType="linear"/>
+      <KeyFrameDouble frame="12" value="0.54144" interpolationType="linear"/>
+      <KeyFrameDouble frame="16" value="0.58827" interpolationType="linear"/>
+      <KeyFrameDouble frame="20" value="0.464" interpolationType="linear"/>
+      <KeyFrameDouble frame="24" value="0.30604" interpolationType="linear"/>
+      <KeyFrameDouble frame="28" value="0.28185" interpolationType="linear"/>
+      <KeyFrameDouble frame="32" value="0.39407" interpolationType="linear"/>
+      <KeyFrameDouble frame="36" value="0.48844" interpolationType="linear"/>
+      <KeyFrameDouble frame="40" value="0.44207" interpolationType="linear"/>
+      <KeyFrameDouble frame="44" value="0.30254" interpolationType="linear"/>
+      <KeyFrameDouble frame="48" value="0.22094" interpolationType="linear"/>
+      <KeyFrameDouble frame="52" value="0.2707" interpolationType="linear"/>
+      <KeyFrameDouble frame="56" value="0.36928" interpolationType="linear"/>
+      <KeyFrameDouble frame="60" value="0.38506" interpolationType="linear"/>
+      <KeyFrameDouble frame="64" value="0.29209" interpolationType="linear"/>
+      <KeyFrameDouble frame="68" value="0.19089" interpolationType="linear"/>
+      <KeyFrameDouble frame="72" value="0.18265" interpolationType="linear"/>
+      <KeyFrameDouble frame="76" value="0.25364" interpolationType="linear"/>
+      <KeyFrameDouble frame="80" value="0.30147" interpolationType="linear"/>
+      <KeyFrameDouble frame="84" value="0.26032" interpolationType="linear"/>
+      <KeyFrameDouble frame="88" value="0.17213" interpolationType="linear"/>
+      <KeyFrameDouble frame="92" value="0.12785" interpolationType="linear"/>
+      <KeyFrameDouble frame="96" value="0.15889" interpolationType="linear"/>
+      <KeyFrameDouble frame="100" value="0.20825" interpolationType="linear"/>
+      <KeyFrameDouble frame="104" value="0.2054" interpolationType="linear"/>
+      <KeyFrameDouble frame="108" value="0.14763" interpolationType="linear"/>
+      <KeyFrameDouble frame="112" value="0.09438" interpolationType="linear"/>
+      <KeyFrameDouble frame="116" value="0.09192" interpolationType="linear"/>
+      <KeyFrameDouble frame="120" value="0.12321" interpolationType="linear"/>
+      <KeyFrameDouble frame="124" value="0.13658" interpolationType="linear"/>
+      <KeyFrameDouble frame="128" value="0.10911" interpolationType="linear"/>
+      <KeyFrameDouble frame="132" value="0.06743" interpolationType="linear"/>
+      <KeyFrameDouble frame="136" value="0.04902" interpolationType="linear"/>
+      <KeyFrameDouble frame="140" value="0.05839" interpolationType="linear"/>
+      <KeyFrameDouble frame="144" value="0.06891" interpolationType="linear"/>
+      <KeyFrameDouble frame="148" value="0.05951" interpolationType="linear"/>
+      <KeyFrameDouble frame="152" value="0.03681" interpolationType="linear"/>
+      <KeyFrameDouble frame="156" value="0.0204" interpolationType="linear"/>
+      <KeyFrameDouble frame="160" value="0.01701" interpolationType="linear"/>
+      <KeyFrameDouble frame="164" value="0.01714" interpolationType="linear"/>
+      <KeyFrameDouble frame="168" value="0.01202" interpolationType="linear"/>
+      <KeyFrameDouble frame="172" value="0.00421" interpolationType="linear"/>
+      <KeyFrameDouble frame="176" value="0" interpolationType="linear"/>
+      <KeyFrameDouble frame="180" value="0.10373" interpolationType="linear"/>
+      <KeyFrameDouble frame="184" value="0.28434" interpolationType="linear"/>
+      <KeyFrameDouble frame="188" value="0.56179" interpolationType="linear"/>
+      <KeyFrameDouble frame="192" value="0.73" interpolationType="linear"/>
+      <KeyFrameDouble frame="196" value="0.63269" interpolationType="linear"/>
+      <KeyFrameDouble frame="200" value="0.44289" interpolationType="linear"/>
+      <KeyFrameDouble frame="204" value="0.50605" interpolationType="linear"/>
+      <KeyFrameDouble frame="208" value="0.71875" interpolationType="linear"/>
+      <KeyFrameDouble frame="212" value="0.80917" interpolationType="linear"/>
+      <KeyFrameDouble frame="216" value="0.66061" interpolationType="linear"/>
+      <KeyFrameDouble frame="220" value="0.43921" interpolationType="linear"/>
+      <KeyFrameDouble frame="224" value="0.3872" interpolationType="linear"/>
+      <KeyFrameDouble frame="228" value="0.53828" interpolationType="linear"/>
+      <KeyFrameDouble frame="232" value="0.68943" interpolationType="linear"/>
+      <KeyFrameDouble frame="236" value="0.64859" interpolationType="linear"/>
+      <KeyFrameDouble frame="240" value="0.45631" interpolationType="linear"/>
+    </KeyedProperty>
+    <KeyedProperty property="x">
+      <KeyFrameDouble frame="0" value="216.22138" interpolationType="linear"/>
+      <KeyFrameDouble frame="4" value="216.56944" interpolationType="linear"/>
+      <KeyFrameDouble frame="8" value="216.54293" interpolationType="linear"/>
+      <KeyFrameDouble frame="12" value="216.13809" interpolationType="linear"/>
+      <KeyFrameDouble frame="16" value="215.38827" interpolationType="linear"/>
+      <KeyFrameDouble frame="20" value="214.36069" interpolationType="linear"/>
+      <KeyFrameDouble frame="24" value="213.14985" interpolationType="linear"/>
+      <KeyFrameDouble frame="28" value="211.86828" interpolationType="linear"/>
+      <KeyFrameDouble frame="32" value="210.63553" interpolationType="linear"/>
+      <KeyFrameDouble frame="36" value="209.56646" interpolationType="linear"/>
+      <KeyFrameDouble frame="40" value="208.76003" interpolationType="linear"/>
+      <KeyFrameDouble frame="44" value="208.28955" interpolationType="linear"/>
+      <KeyFrameDouble frame="48" value="208.19556" interpolationType="linear"/>
+      <KeyFrameDouble frame="52" value="208.48187" interpolationType="linear"/>
+      <KeyFrameDouble frame="56" value="209.11513" interpolationType="linear"/>
+      <KeyFrameDouble frame="60" value="210.02814" interpolationType="linear"/>
+      <KeyFrameDouble frame="64" value="211.12644" interpolationType="linear"/>
+      <KeyFrameDouble frame="68" value="212.29752" interpolationType="linear"/>
+      <KeyFrameDouble frame="72" value="213.42184" interpolationType="linear"/>
+      <KeyFrameDouble frame="76" value="214.38458" interpolationType="linear"/>
+      <KeyFrameDouble frame="80" value="215.08683" interpolationType="linear"/>
+      <KeyFrameDouble frame="84" value="215.45527" interpolationType="linear"/>
+      <KeyFrameDouble frame="88" value="215.44941" interpolationType="linear"/>
+      <KeyFrameDouble frame="92" value="215.06549" interpolationType="linear"/>
+      <KeyFrameDouble frame="96" value="214.33687" interpolationType="linear"/>
+      <KeyFrameDouble frame="100" value="213.3308" interpolationType="linear"/>
+      <KeyFrameDouble frame="104" value="212.14178" interpolationType="linear"/>
+      <KeyFrameDouble frame="108" value="210.88237" interpolationType="linear"/>
+      <KeyFrameDouble frame="112" value="209.67213" interpolationType="linear"/>
+      <KeyFrameDouble frame="116" value="208.62595" interpolationType="linear"/>
+      <KeyFrameDouble frame="120" value="207.84281" interpolationType="linear"/>
+      <KeyFrameDouble frame="124" value="207.39604" interpolationType="linear"/>
+      <KeyFrameDouble frame="128" value="207.32624" interpolationType="linear"/>
+      <KeyFrameDouble frame="132" value="207.63722" interpolationType="linear"/>
+      <KeyFrameDouble frame="136" value="208.29568" interpolationType="linear"/>
+      <KeyFrameDouble frame="140" value="209.23449" interpolationType="linear"/>
+      <KeyFrameDouble frame="144" value="210.35922" interpolationType="linear"/>
+      <KeyFrameDouble frame="148" value="211.55743" interpolationType="linear"/>
+      <KeyFrameDouble frame="152" value="212.70969" interpolationType="linear"/>
+      <KeyFrameDouble frame="156" value="213.70126" interpolationType="linear"/>
+      <KeyFrameDouble frame="160" value="214.43335" interpolationType="linear"/>
+      <KeyFrameDouble frame="164" value="214.83287" interpolationType="linear"/>
+      <KeyFrameDouble frame="168" value="214.85958" interpolationType="linear"/>
+      <KeyFrameDouble frame="172" value="214.51018" interpolationType="linear"/>
+      <KeyFrameDouble frame="176" value="213.81929" interpolationType="linear"/>
+      <KeyFrameDouble frame="180" value="215.776" interpolationType="linear"/>
+      <KeyFrameDouble frame="184" value="214.54766" interpolationType="linear"/>
+      <KeyFrameDouble frame="188" value="213.24844" interpolationType="linear"/>
+      <KeyFrameDouble frame="192" value="211.99789" interpolationType="linear"/>
+      <KeyFrameDouble frame="196" value="210.91086" interpolationType="linear"/>
+      <KeyFrameDouble frame="200" value="210.08629" interpolationType="linear"/>
+      <KeyFrameDouble frame="204" value="209.59751" interpolationType="linear"/>
+      <KeyFrameDouble frame="208" value="209.48506" interpolationType="linear"/>
+      <KeyFrameDouble frame="212" value="209.75271" interpolationType="linear"/>
+      <KeyFrameDouble frame="216" value="210.36712" interpolationType="linear"/>
+      <KeyFrameDouble frame="220" value="211.2611" interpolationType="linear"/>
+      <KeyFrameDouble frame="224" value="212.34016" interpolationType="linear"/>
+      <KeyFrameDouble frame="228" value="213.49178" interpolationType="linear"/>
+      <KeyFrameDouble frame="232" value="214.59643" interpolationType="linear"/>
+      <KeyFrameDouble frame="236" value="215.53927" interpolationType="linear"/>
+      <KeyFrameDouble frame="240" value="216.22138" interpolationType="linear"/>
+    </KeyedProperty>
+    <KeyedProperty property="y">
+      <KeyFrameDouble frame="0" value="250.12281" interpolationType="linear"/>
+      <KeyFrameDouble frame="4" value="246.41999" interpolationType="linear"/>
+      <KeyFrameDouble frame="8" value="242.76847" interpolationType="linear"/>
+      <KeyFrameDouble frame="12" value="239.16876" interpolationType="linear"/>
+      <KeyFrameDouble frame="16" value="235.62134" interpolationType="linear"/>
+      <KeyFrameDouble frame="20" value="232.12674" interpolationType="linear"/>
+      <KeyFrameDouble frame="24" value="228.68549" interpolationType="linear"/>
+      <KeyFrameDouble frame="28" value="225.29816" interpolationType="linear"/>
+      <KeyFrameDouble frame="32" value="221.96531" interpolationType="linear"/>
+      <KeyFrameDouble frame="36" value="218.68756" interpolationType="linear"/>
+      <KeyFrameDouble frame="40" value="215.46552" interpolationType="linear"/>
+      <KeyFrameDouble frame="44" value="212.29985" interpolationType="linear"/>
+      <KeyFrameDouble frame="48" value="209.19122" interpolationType="linear"/>
+      <KeyFrameDouble frame="52" value="206.14035" interpolationType="linear"/>
+      <KeyFrameDouble frame="56" value="203.14795" interpolationType="linear"/>
+      <KeyFrameDouble frame="60" value="200.21482" interpolationType="linear"/>
+      <KeyFrameDouble frame="64" value="197.34176" interpolationType="linear"/>
+      <KeyFrameDouble frame="68" value="194.52962" interpolationType="linear"/>
+      <KeyFrameDouble frame="72" value="191.77928" interpolationType="linear"/>
+      <KeyFrameDouble frame="76" value="189.0917" interpolationType="linear"/>
+      <KeyFrameDouble frame="80" value="186.46787" interpolationType="linear"/>
+      <KeyFrameDouble frame="84" value="183.90883" interpolationType="linear"/>
+      <KeyFrameDouble frame="88" value="181.41569" interpolationType="linear"/>
+      <KeyFrameDouble frame="92" value="178.98965" interpolationType="linear"/>
+      <KeyFrameDouble frame="96" value="176.63196" interpolationType="linear"/>
+      <KeyFrameDouble frame="100" value="174.34396" interpolationType="linear"/>
+      <KeyFrameDouble frame="104" value="172.12711" interpolationType="linear"/>
+      <KeyFrameDouble frame="108" value="169.98296" interpolationType="linear"/>
+      <KeyFrameDouble frame="112" value="167.91319" interpolationType="linear"/>
+      <KeyFrameDouble frame="116" value="165.91964" interpolationType="linear"/>
+      <KeyFrameDouble frame="120" value="164.00429" interpolationType="linear"/>
+      <KeyFrameDouble frame="124" value="162.16933" interpolationType="linear"/>
+      <KeyFrameDouble frame="128" value="160.4172" interpolationType="linear"/>
+      <KeyFrameDouble frame="132" value="158.75058" interpolationType="linear"/>
+      <KeyFrameDouble frame="136" value="157.17251" interpolationType="linear"/>
+      <KeyFrameDouble frame="140" value="155.68644" interpolationType="linear"/>
+      <KeyFrameDouble frame="144" value="154.29634" interpolationType="linear"/>
+      <KeyFrameDouble frame="148" value="153.00686" interpolationType="linear"/>
+      <KeyFrameDouble frame="152" value="151.82353" interpolationType="linear"/>
+      <KeyFrameDouble frame="156" value="150.75316" interpolationType="linear"/>
+      <KeyFrameDouble frame="160" value="149.80434" interpolationType="linear"/>
+      <KeyFrameDouble frame="164" value="148.98858" interpolationType="linear"/>
+      <KeyFrameDouble frame="168" value="148.32246" interpolationType="linear"/>
+      <KeyFrameDouble frame="172" value="147.83356" interpolationType="linear"/>
+      <KeyFrameDouble frame="176" value="147.59275" interpolationType="linear"/>
+      <KeyFrameDouble frame="180" value="311.53394" interpolationType="linear"/>
+      <KeyFrameDouble frame="184" value="307.11077" interpolationType="linear"/>
+      <KeyFrameDouble frame="188" value="302.73312" interpolationType="linear"/>
+      <KeyFrameDouble frame="192" value="298.40132" interpolationType="linear"/>
+      <KeyFrameDouble frame="196" value="294.11568" interpolationType="linear"/>
+      <KeyFrameDouble frame="200" value="289.87654" interpolationType="linear"/>
+      <KeyFrameDouble frame="204" value="285.68425" interpolationType="linear"/>
+      <KeyFrameDouble frame="208" value="281.53914" interpolationType="linear"/>
+      <KeyFrameDouble frame="212" value="277.44159" interpolationType="linear"/>
+      <KeyFrameDouble frame="216" value="273.39197" interpolationType="linear"/>
+      <KeyFrameDouble frame="220" value="269.39066" interpolationType="linear"/>
+      <KeyFrameDouble frame="224" value="265.43804" interpolationType="linear"/>
+      <KeyFrameDouble frame="228" value="261.53452" interpolationType="linear"/>
+      <KeyFrameDouble frame="232" value="257.68053" interpolationType="linear"/>
+      <KeyFrameDouble frame="236" value="253.87648" interpolationType="linear"/>
+      <KeyFrameDouble frame="240" value="250.12281" interpolationType="linear"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:25">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="0.11031" interpolationType="linear"/>
+      <KeyFrameDouble frame="4" value="0.16099" interpolationType="linear"/>
+      <KeyFrameDouble frame="8" value="0.13285" interpolationType="linear"/>
+      <KeyFrameDouble frame="12" value="0.06719" interpolationType="linear"/>
+      <KeyFrameDouble frame="16" value="0.10091" interpolationType="linear"/>
+      <KeyFrameDouble frame="20" value="0.0542" interpolationType="linear"/>
+      <KeyFrameDouble frame="24" value="0.0341" interpolationType="linear"/>
+      <KeyFrameDouble frame="28" value="0.03445" interpolationType="linear"/>
+      <KeyFrameDouble frame="32" value="0.00897" interpolationType="linear"/>
+      <KeyFrameDouble frame="36" value="0.00153" interpolationType="linear"/>
+      <KeyFrameDouble frame="40" value="0.2795" interpolationType="linear"/>
+      <KeyFrameDouble frame="44" value="0.33693" interpolationType="linear"/>
+      <KeyFrameDouble frame="48" value="0.79962" interpolationType="linear"/>
+      <KeyFrameDouble frame="52" value="0.66494" interpolationType="linear"/>
+      <KeyFrameDouble frame="56" value="0.43116" interpolationType="linear"/>
+      <KeyFrameDouble frame="60" value="0.75166" interpolationType="linear"/>
+      <KeyFrameDouble frame="64" value="0.4582" interpolationType="linear"/>
+      <KeyFrameDouble frame="68" value="0.44675" interpolationType="linear"/>
+      <KeyFrameDouble frame="72" value="0.62864" interpolationType="linear"/>
+      <KeyFrameDouble frame="76" value="0.31686" interpolationType="linear"/>
+      <KeyFrameDouble frame="80" value="0.45674" interpolationType="linear"/>
+      <KeyFrameDouble frame="84" value="0.46529" interpolationType="linear"/>
+      <KeyFrameDouble frame="88" value="0.24495" interpolationType="linear"/>
+      <KeyFrameDouble frame="92" value="0.42515" interpolationType="linear"/>
+      <KeyFrameDouble frame="96" value="0.3066" interpolationType="linear"/>
+      <KeyFrameDouble frame="100" value="0.21737" interpolationType="linear"/>
+      <KeyFrameDouble frame="104" value="0.34559" interpolationType="linear"/>
+      <KeyFrameDouble frame="108" value="0.18548" interpolationType="linear"/>
+      <KeyFrameDouble frame="112" value="0.19821" interpolationType="linear"/>
+      <KeyFrameDouble frame="116" value="0.23791" interpolationType="linear"/>
+      <KeyFrameDouble frame="120" value="0.11031" interpolationType="linear"/>
+      <KeyFrameDouble frame="124" value="0.16099" interpolationType="linear"/>
+      <KeyFrameDouble frame="128" value="0.13285" interpolationType="linear"/>
+      <KeyFrameDouble frame="132" value="0.06719" interpolationType="linear"/>
+      <KeyFrameDouble frame="136" value="0.10091" interpolationType="linear"/>
+      <KeyFrameDouble frame="140" value="0.0542" interpolationType="linear"/>
+      <KeyFrameDouble frame="144" value="0.0341" interpolationType="linear"/>
+      <KeyFrameDouble frame="148" value="0.03445" interpolationType="linear"/>
+      <KeyFrameDouble frame="152" value="0.00897" interpolationType="linear"/>
+      <KeyFrameDouble frame="156" value="0.00153" interpolationType="linear"/>
+      <KeyFrameDouble frame="160" value="0.2795" interpolationType="linear"/>
+      <KeyFrameDouble frame="164" value="0.33693" interpolationType="linear"/>
+      <KeyFrameDouble frame="168" value="0.79962" interpolationType="linear"/>
+      <KeyFrameDouble frame="172" value="0.66494" interpolationType="linear"/>
+      <KeyFrameDouble frame="176" value="0.43116" interpolationType="linear"/>
+      <KeyFrameDouble frame="180" value="0.75166" interpolationType="linear"/>
+      <KeyFrameDouble frame="184" value="0.4582" interpolationType="linear"/>
+      <KeyFrameDouble frame="188" value="0.44675" interpolationType="linear"/>
+      <KeyFrameDouble frame="192" value="0.62864" interpolationType="linear"/>
+      <KeyFrameDouble frame="196" value="0.31686" interpolationType="linear"/>
+      <KeyFrameDouble frame="200" value="0.45674" interpolationType="linear"/>
+      <KeyFrameDouble frame="204" value="0.46529" interpolationType="linear"/>
+      <KeyFrameDouble frame="208" value="0.24495" interpolationType="linear"/>
+      <KeyFrameDouble frame="212" value="0.42515" interpolationType="linear"/>
+      <KeyFrameDouble frame="216" value="0.3066" interpolationType="linear"/>
+      <KeyFrameDouble frame="220" value="0.21737" interpolationType="linear"/>
+      <KeyFrameDouble frame="224" value="0.34559" interpolationType="linear"/>
+      <KeyFrameDouble frame="228" value="0.18548" interpolationType="linear"/>
+      <KeyFrameDouble frame="232" value="0.19821" interpolationType="linear"/>
+      <KeyFrameDouble frame="236" value="0.23791" interpolationType="linear"/>
+      <KeyFrameDouble frame="240" value="0.11031" interpolationType="linear"/>
+    </KeyedProperty>
+    <KeyedProperty property="x">
+      <KeyFrameDouble frame="0" value="153.80047" interpolationType="linear"/>
+      <KeyFrameDouble frame="4" value="155.96835" interpolationType="linear"/>
+      <KeyFrameDouble frame="8" value="159.46409" interpolationType="linear"/>
+      <KeyFrameDouble frame="12" value="163.21336" interpolationType="linear"/>
+      <KeyFrameDouble frame="16" value="166.0234" interpolationType="linear"/>
+      <KeyFrameDouble frame="20" value="167.03708" interpolationType="linear"/>
+      <KeyFrameDouble frame="24" value="166.05818" interpolationType="linear"/>
+      <KeyFrameDouble frame="28" value="163.6233" interpolationType="linear"/>
+      <KeyFrameDouble frame="32" value="160.79151" interpolationType="linear"/>
+      <KeyFrameDouble frame="36" value="158.72576" interpolationType="linear"/>
+      <KeyFrameDouble frame="40" value="130.23672" interpolationType="linear"/>
+      <KeyFrameDouble frame="44" value="133.17798" interpolationType="linear"/>
+      <KeyFrameDouble frame="48" value="137.4674" interpolationType="linear"/>
+      <KeyFrameDouble frame="52" value="142.03295" interpolationType="linear"/>
+      <KeyFrameDouble frame="56" value="145.68478" interpolationType="linear"/>
+      <KeyFrameDouble frame="60" value="147.56946" interpolationType="linear"/>
+      <KeyFrameDouble frame="64" value="147.49583" interpolationType="linear"/>
+      <KeyFrameDouble frame="68" value="146.00774" interpolationType="linear"/>
+      <KeyFrameDouble frame="72" value="144.17614" interpolationType="linear"/>
+      <KeyFrameDouble frame="76" value="143.18976" interpolationType="linear"/>
+      <KeyFrameDouble frame="80" value="143.9008" interpolationType="linear"/>
+      <KeyFrameDouble frame="84" value="146.49916" interpolationType="linear"/>
+      <KeyFrameDouble frame="88" value="150.43959" interpolationType="linear"/>
+      <KeyFrameDouble frame="92" value="154.64966" interpolationType="linear"/>
+      <KeyFrameDouble frame="96" value="157.93907" interpolationType="linear"/>
+      <KeyFrameDouble frame="100" value="159.45389" interpolationType="linear"/>
+      <KeyFrameDouble frame="104" value="159.00235" interpolationType="linear"/>
+      <KeyFrameDouble frame="108" value="157.12767" interpolationType="linear"/>
+      <KeyFrameDouble frame="112" value="154.90002" interpolationType="linear"/>
+      <KeyFrameDouble frame="116" value="153.50724" interpolationType="linear"/>
+      <KeyFrameDouble frame="120" value="153.80047" interpolationType="linear"/>
+      <KeyFrameDouble frame="124" value="155.96835" interpolationType="linear"/>
+      <KeyFrameDouble frame="128" value="159.46409" interpolationType="linear"/>
+      <KeyFrameDouble frame="132" value="163.21336" interpolationType="linear"/>
+      <KeyFrameDouble frame="136" value="166.0234" interpolationType="linear"/>
+      <KeyFrameDouble frame="140" value="167.03708" interpolationType="linear"/>
+      <KeyFrameDouble frame="144" value="166.05818" interpolationType="linear"/>
+      <KeyFrameDouble frame="148" value="163.6233" interpolationType="linear"/>
+      <KeyFrameDouble frame="152" value="160.79151" interpolationType="linear"/>
+      <KeyFrameDouble frame="156" value="158.72576" interpolationType="linear"/>
+      <KeyFrameDouble frame="160" value="130.23672" interpolationType="linear"/>
+      <KeyFrameDouble frame="164" value="133.17798" interpolationType="linear"/>
+      <KeyFrameDouble frame="168" value="137.4674" interpolationType="linear"/>
+      <KeyFrameDouble frame="172" value="142.03295" interpolationType="linear"/>
+      <KeyFrameDouble frame="176" value="145.68478" interpolationType="linear"/>
+      <KeyFrameDouble frame="180" value="147.56946" interpolationType="linear"/>
+      <KeyFrameDouble frame="184" value="147.49583" interpolationType="linear"/>
+      <KeyFrameDouble frame="188" value="146.00774" interpolationType="linear"/>
+      <KeyFrameDouble frame="192" value="144.17614" interpolationType="linear"/>
+      <KeyFrameDouble frame="196" value="143.18976" interpolationType="linear"/>
+      <KeyFrameDouble frame="200" value="143.9008" interpolationType="linear"/>
+      <KeyFrameDouble frame="204" value="146.49916" interpolationType="linear"/>
+      <KeyFrameDouble frame="208" value="150.43959" interpolationType="linear"/>
+      <KeyFrameDouble frame="212" value="154.64966" interpolationType="linear"/>
+      <KeyFrameDouble frame="216" value="157.93907" interpolationType="linear"/>
+      <KeyFrameDouble frame="220" value="159.45389" interpolationType="linear"/>
+      <KeyFrameDouble frame="224" value="159.00235" interpolationType="linear"/>
+      <KeyFrameDouble frame="228" value="157.12767" interpolationType="linear"/>
+      <KeyFrameDouble frame="232" value="154.90002" interpolationType="linear"/>
+      <KeyFrameDouble frame="236" value="153.50724" interpolationType="linear"/>
+      <KeyFrameDouble frame="240" value="153.80047" interpolationType="linear"/>
+    </KeyedProperty>
+    <KeyedProperty property="y">
+      <KeyFrameDouble frame="0" value="187.65166" interpolationType="linear"/>
+      <KeyFrameDouble frame="4" value="183.79591" interpolationType="linear"/>
+      <KeyFrameDouble frame="8" value="180.21098" interpolationType="linear"/>
+      <KeyFrameDouble frame="12" value="176.91128" interpolationType="linear"/>
+      <KeyFrameDouble frame="16" value="173.91435" interpolationType="linear"/>
+      <KeyFrameDouble frame="20" value="171.24219" interpolationType="linear"/>
+      <KeyFrameDouble frame="24" value="168.92377" interpolationType="linear"/>
+      <KeyFrameDouble frame="28" value="166.99986" interpolationType="linear"/>
+      <KeyFrameDouble frame="32" value="165.53527" interpolationType="linear"/>
+      <KeyFrameDouble frame="36" value="164.66719" interpolationType="linear"/>
+      <KeyFrameDouble frame="40" value="310.01401" interpolationType="linear"/>
+      <KeyFrameDouble frame="44" value="302.14222" interpolationType="linear"/>
+      <KeyFrameDouble frame="48" value="294.43586" interpolationType="linear"/>
+      <KeyFrameDouble frame="52" value="286.89734" interpolationType="linear"/>
+      <KeyFrameDouble frame="56" value="279.52918" interpolationType="linear"/>
+      <KeyFrameDouble frame="60" value="272.33405" interpolationType="linear"/>
+      <KeyFrameDouble frame="64" value="265.31477" interpolationType="linear"/>
+      <KeyFrameDouble frame="68" value="258.47433" interpolationType="linear"/>
+      <KeyFrameDouble frame="72" value="251.81591" interpolationType="linear"/>
+      <KeyFrameDouble frame="76" value="245.34288" interpolationType="linear"/>
+      <KeyFrameDouble frame="80" value="239.05886" interpolationType="linear"/>
+      <KeyFrameDouble frame="84" value="232.96771" interpolationType="linear"/>
+      <KeyFrameDouble frame="88" value="227.07359" interpolationType="linear"/>
+      <KeyFrameDouble frame="92" value="221.38101" interpolationType="linear"/>
+      <KeyFrameDouble frame="96" value="215.89483" interpolationType="linear"/>
+      <KeyFrameDouble frame="100" value="210.62037" interpolationType="linear"/>
+      <KeyFrameDouble frame="104" value="205.56346" interpolationType="linear"/>
+      <KeyFrameDouble frame="108" value="200.73052" interpolationType="linear"/>
+      <KeyFrameDouble frame="112" value="196.12872" interpolationType="linear"/>
+      <KeyFrameDouble frame="116" value="191.76607" interpolationType="linear"/>
+      <KeyFrameDouble frame="120" value="187.65166" interpolationType="linear"/>
+      <KeyFrameDouble frame="124" value="183.79591" interpolationType="linear"/>
+      <KeyFrameDouble frame="128" value="180.21098" interpolationType="linear"/>
+      <KeyFrameDouble frame="132" value="176.91128" interpolationType="linear"/>
+      <KeyFrameDouble frame="136" value="173.91435" interpolationType="linear"/>
+      <KeyFrameDouble frame="140" value="171.24219" interpolationType="linear"/>
+      <KeyFrameDouble frame="144" value="168.92377" interpolationType="linear"/>
+      <KeyFrameDouble frame="148" value="166.99986" interpolationType="linear"/>
+      <KeyFrameDouble frame="152" value="165.53527" interpolationType="linear"/>
+      <KeyFrameDouble frame="156" value="164.66719" interpolationType="linear"/>
+      <KeyFrameDouble frame="160" value="310.01401" interpolationType="linear"/>
+      <KeyFrameDouble frame="164" value="302.14222" interpolationType="linear"/>
+      <KeyFrameDouble frame="168" value="294.43586" interpolationType="linear"/>
+      <KeyFrameDouble frame="172" value="286.89734" interpolationType="linear"/>
+      <KeyFrameDouble frame="176" value="279.52918" interpolationType="linear"/>
+      <KeyFrameDouble frame="180" value="272.33405" interpolationType="linear"/>
+      <KeyFrameDouble frame="184" value="265.31477" interpolationType="linear"/>
+      <KeyFrameDouble frame="188" value="258.47433" interpolationType="linear"/>
+      <KeyFrameDouble frame="192" value="251.81591" interpolationType="linear"/>
+      <KeyFrameDouble frame="196" value="245.34288" interpolationType="linear"/>
+      <KeyFrameDouble frame="200" value="239.05886" interpolationType="linear"/>
+      <KeyFrameDouble frame="204" value="232.96771" interpolationType="linear"/>
+      <KeyFrameDouble frame="208" value="227.07359" interpolationType="linear"/>
+      <KeyFrameDouble frame="212" value="221.38101" interpolationType="linear"/>
+      <KeyFrameDouble frame="216" value="215.89483" interpolationType="linear"/>
+      <KeyFrameDouble frame="220" value="210.62037" interpolationType="linear"/>
+      <KeyFrameDouble frame="224" value="205.56346" interpolationType="linear"/>
+      <KeyFrameDouble frame="228" value="200.73052" interpolationType="linear"/>
+      <KeyFrameDouble frame="232" value="196.12872" interpolationType="linear"/>
+      <KeyFrameDouble frame="236" value="191.76607" interpolationType="linear"/>
+      <KeyFrameDouble frame="240" value="187.65166" interpolationType="linear"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:17">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="0.07273" interpolationType="linear"/>
+      <KeyFrameDouble frame="4" value="0.10428" interpolationType="linear"/>
+      <KeyFrameDouble frame="8" value="0.03608" interpolationType="linear"/>
+      <KeyFrameDouble frame="12" value="0.03247" interpolationType="linear"/>
+      <KeyFrameDouble frame="16" value="0.00569" interpolationType="linear"/>
+      <KeyFrameDouble frame="20" value="0.22397" interpolationType="linear"/>
+      <KeyFrameDouble frame="24" value="0.66505" interpolationType="linear"/>
+      <KeyFrameDouble frame="28" value="0.52969" interpolationType="linear"/>
+      <KeyFrameDouble frame="32" value="0.7279" interpolationType="linear"/>
+      <KeyFrameDouble frame="36" value="0.37665" interpolationType="linear"/>
+      <KeyFrameDouble frame="40" value="0.65864" interpolationType="linear"/>
+      <KeyFrameDouble frame="44" value="0.30348" interpolationType="linear"/>
+      <KeyFrameDouble frame="48" value="0.52726" interpolationType="linear"/>
+      <KeyFrameDouble frame="52" value="0.28305" interpolationType="linear"/>
+      <KeyFrameDouble frame="56" value="0.3715" interpolationType="linear"/>
+      <KeyFrameDouble frame="60" value="0.27433" interpolationType="linear"/>
+      <KeyFrameDouble frame="64" value="0.23186" interpolationType="linear"/>
+      <KeyFrameDouble frame="68" value="0.24451" interpolationType="linear"/>
+      <KeyFrameDouble frame="72" value="0.13228" interpolationType="linear"/>
+      <KeyFrameDouble frame="76" value="0.18345" interpolationType="linear"/>
+      <KeyFrameDouble frame="80" value="0.07273" interpolationType="linear"/>
+      <KeyFrameDouble frame="84" value="0.10428" interpolationType="linear"/>
+      <KeyFrameDouble frame="88" value="0.03608" interpolationType="linear"/>
+      <KeyFrameDouble frame="92" value="0.03247" interpolationType="linear"/>
+      <KeyFrameDouble frame="96" value="0.00569" interpolationType="linear"/>
+      <KeyFrameDouble frame="100" value="0.22397" interpolationType="linear"/>
+      <KeyFrameDouble frame="104" value="0.66505" interpolationType="linear"/>
+      <KeyFrameDouble frame="108" value="0.52969" interpolationType="linear"/>
+      <KeyFrameDouble frame="112" value="0.7279" interpolationType="linear"/>
+      <KeyFrameDouble frame="116" value="0.37665" interpolationType="linear"/>
+      <KeyFrameDouble frame="120" value="0.65864" interpolationType="linear"/>
+      <KeyFrameDouble frame="124" value="0.30348" interpolationType="linear"/>
+      <KeyFrameDouble frame="128" value="0.52726" interpolationType="linear"/>
+      <KeyFrameDouble frame="132" value="0.28305" interpolationType="linear"/>
+      <KeyFrameDouble frame="136" value="0.3715" interpolationType="linear"/>
+      <KeyFrameDouble frame="140" value="0.27433" interpolationType="linear"/>
+      <KeyFrameDouble frame="144" value="0.23186" interpolationType="linear"/>
+      <KeyFrameDouble frame="148" value="0.24451" interpolationType="linear"/>
+      <KeyFrameDouble frame="152" value="0.13228" interpolationType="linear"/>
+      <KeyFrameDouble frame="156" value="0.18345" interpolationType="linear"/>
+      <KeyFrameDouble frame="160" value="0.07273" interpolationType="linear"/>
+      <KeyFrameDouble frame="164" value="0.10428" interpolationType="linear"/>
+      <KeyFrameDouble frame="168" value="0.03608" interpolationType="linear"/>
+      <KeyFrameDouble frame="172" value="0.03247" interpolationType="linear"/>
+      <KeyFrameDouble frame="176" value="0.00569" interpolationType="linear"/>
+      <KeyFrameDouble frame="180" value="0.22397" interpolationType="linear"/>
+      <KeyFrameDouble frame="184" value="0.66505" interpolationType="linear"/>
+      <KeyFrameDouble frame="188" value="0.52969" interpolationType="linear"/>
+      <KeyFrameDouble frame="192" value="0.7279" interpolationType="linear"/>
+      <KeyFrameDouble frame="196" value="0.37665" interpolationType="linear"/>
+      <KeyFrameDouble frame="200" value="0.65864" interpolationType="linear"/>
+      <KeyFrameDouble frame="204" value="0.30348" interpolationType="linear"/>
+      <KeyFrameDouble frame="208" value="0.52726" interpolationType="linear"/>
+      <KeyFrameDouble frame="212" value="0.28305" interpolationType="linear"/>
+      <KeyFrameDouble frame="216" value="0.3715" interpolationType="linear"/>
+      <KeyFrameDouble frame="220" value="0.27433" interpolationType="linear"/>
+      <KeyFrameDouble frame="224" value="0.23186" interpolationType="linear"/>
+      <KeyFrameDouble frame="228" value="0.24451" interpolationType="linear"/>
+      <KeyFrameDouble frame="232" value="0.13228" interpolationType="linear"/>
+      <KeyFrameDouble frame="236" value="0.18345" interpolationType="linear"/>
+      <KeyFrameDouble frame="240" value="0.07273" interpolationType="linear"/>
+    </KeyedProperty>
+    <KeyedProperty property="x">
+      <KeyFrameDouble frame="0" value="195.91588" interpolationType="linear"/>
+      <KeyFrameDouble frame="4" value="200.86541" interpolationType="linear"/>
+      <KeyFrameDouble frame="8" value="198.99835" interpolationType="linear"/>
+      <KeyFrameDouble frame="12" value="191.75548" interpolationType="linear"/>
+      <KeyFrameDouble frame="16" value="185.03449" interpolationType="linear"/>
+      <KeyFrameDouble frame="20" value="188.96123" interpolationType="linear"/>
+      <KeyFrameDouble frame="24" value="194.44618" interpolationType="linear"/>
+      <KeyFrameDouble frame="28" value="201.65133" interpolationType="linear"/>
+      <KeyFrameDouble frame="32" value="204.33928" interpolationType="linear"/>
+      <KeyFrameDouble frame="36" value="200.00678" interpolationType="linear"/>
+      <KeyFrameDouble frame="40" value="191.94872" interpolationType="linear"/>
+      <KeyFrameDouble frame="44" value="186.54201" interpolationType="linear"/>
+      <KeyFrameDouble frame="48" value="187.98853" interpolationType="linear"/>
+      <KeyFrameDouble frame="52" value="194.85131" interpolationType="linear"/>
+      <KeyFrameDouble frame="56" value="201.23958" interpolationType="linear"/>
+      <KeyFrameDouble frame="60" value="201.66566" interpolationType="linear"/>
+      <KeyFrameDouble frame="64" value="195.56964" interpolationType="linear"/>
+      <KeyFrameDouble frame="68" value="187.78152" interpolationType="linear"/>
+      <KeyFrameDouble frame="72" value="184.53981" interpolationType="linear"/>
+      <KeyFrameDouble frame="76" value="188.34904" interpolationType="linear"/>
+      <KeyFrameDouble frame="80" value="195.91588" interpolationType="linear"/>
+      <KeyFrameDouble frame="84" value="200.86541" interpolationType="linear"/>
+      <KeyFrameDouble frame="88" value="198.99835" interpolationType="linear"/>
+      <KeyFrameDouble frame="92" value="191.75548" interpolationType="linear"/>
+      <KeyFrameDouble frame="96" value="185.03449" interpolationType="linear"/>
+      <KeyFrameDouble frame="100" value="188.96123" interpolationType="linear"/>
+      <KeyFrameDouble frame="104" value="194.44618" interpolationType="linear"/>
+      <KeyFrameDouble frame="108" value="201.65133" interpolationType="linear"/>
+      <KeyFrameDouble frame="112" value="204.33928" interpolationType="linear"/>
+      <KeyFrameDouble frame="116" value="200.00678" interpolationType="linear"/>
+      <KeyFrameDouble frame="120" value="191.94872" interpolationType="linear"/>
+      <KeyFrameDouble frame="124" value="186.54201" interpolationType="linear"/>
+      <KeyFrameDouble frame="128" value="187.98853" interpolationType="linear"/>
+      <KeyFrameDouble frame="132" value="194.85131" interpolationType="linear"/>
+      <KeyFrameDouble frame="136" value="201.23958" interpolationType="linear"/>
+      <KeyFrameDouble frame="140" value="201.66566" interpolationType="linear"/>
+      <KeyFrameDouble frame="144" value="195.56964" interpolationType="linear"/>
+      <KeyFrameDouble frame="148" value="187.78152" interpolationType="linear"/>
+      <KeyFrameDouble frame="152" value="184.53981" interpolationType="linear"/>
+      <KeyFrameDouble frame="156" value="188.34904" interpolationType="linear"/>
+      <KeyFrameDouble frame="160" value="195.91588" interpolationType="linear"/>
+      <KeyFrameDouble frame="164" value="200.86541" interpolationType="linear"/>
+      <KeyFrameDouble frame="168" value="198.99835" interpolationType="linear"/>
+      <KeyFrameDouble frame="172" value="191.75548" interpolationType="linear"/>
+      <KeyFrameDouble frame="176" value="185.03449" interpolationType="linear"/>
+      <KeyFrameDouble frame="180" value="188.96123" interpolationType="linear"/>
+      <KeyFrameDouble frame="184" value="194.44618" interpolationType="linear"/>
+      <KeyFrameDouble frame="188" value="201.65133" interpolationType="linear"/>
+      <KeyFrameDouble frame="192" value="204.33928" interpolationType="linear"/>
+      <KeyFrameDouble frame="196" value="200.00678" interpolationType="linear"/>
+      <KeyFrameDouble frame="200" value="191.94872" interpolationType="linear"/>
+      <KeyFrameDouble frame="204" value="186.54201" interpolationType="linear"/>
+      <KeyFrameDouble frame="208" value="187.98853" interpolationType="linear"/>
+      <KeyFrameDouble frame="212" value="194.85131" interpolationType="linear"/>
+      <KeyFrameDouble frame="216" value="201.23958" interpolationType="linear"/>
+      <KeyFrameDouble frame="220" value="201.66566" interpolationType="linear"/>
+      <KeyFrameDouble frame="224" value="195.56964" interpolationType="linear"/>
+      <KeyFrameDouble frame="228" value="187.78152" interpolationType="linear"/>
+      <KeyFrameDouble frame="232" value="184.53981" interpolationType="linear"/>
+      <KeyFrameDouble frame="236" value="188.34904" interpolationType="linear"/>
+      <KeyFrameDouble frame="240" value="195.91588" interpolationType="linear"/>
+    </KeyedProperty>
+    <KeyedProperty property="y">
+      <KeyFrameDouble frame="0" value="159.28163" interpolationType="linear"/>
+      <KeyFrameDouble frame="4" value="154.00243" interpolationType="linear"/>
+      <KeyFrameDouble frame="8" value="149.55647" interpolationType="linear"/>
+      <KeyFrameDouble frame="12" value="146.06628" interpolationType="linear"/>
+      <KeyFrameDouble frame="16" value="143.76301" interpolationType="linear"/>
+      <KeyFrameDouble frame="20" value="309.50097" interpolationType="linear"/>
+      <KeyFrameDouble frame="24" value="296.08907" interpolationType="linear"/>
+      <KeyFrameDouble frame="28" value="283.1047" interpolationType="linear"/>
+      <KeyFrameDouble frame="32" value="270.55749" interpolationType="linear"/>
+      <KeyFrameDouble frame="36" value="258.45783" interpolationType="linear"/>
+      <KeyFrameDouble frame="40" value="246.81705" interpolationType="linear"/>
+      <KeyFrameDouble frame="44" value="235.64754" interpolationType="linear"/>
+      <KeyFrameDouble frame="48" value="224.96296" interpolationType="linear"/>
+      <KeyFrameDouble frame="52" value="214.77846" interpolationType="linear"/>
+      <KeyFrameDouble frame="56" value="205.11099" interpolationType="linear"/>
+      <KeyFrameDouble frame="60" value="195.97971" interpolationType="linear"/>
+      <KeyFrameDouble frame="64" value="187.4065" interpolationType="linear"/>
+      <KeyFrameDouble frame="68" value="179.41676" interpolationType="linear"/>
+      <KeyFrameDouble frame="72" value="172.04044" interpolationType="linear"/>
+      <KeyFrameDouble frame="76" value="165.31373" interpolationType="linear"/>
+      <KeyFrameDouble frame="80" value="159.28163" interpolationType="linear"/>
+      <KeyFrameDouble frame="84" value="154.00243" interpolationType="linear"/>
+      <KeyFrameDouble frame="88" value="149.55647" interpolationType="linear"/>
+      <KeyFrameDouble frame="92" value="146.06628" interpolationType="linear"/>
+      <KeyFrameDouble frame="96" value="143.76301" interpolationType="linear"/>
+      <KeyFrameDouble frame="100" value="309.50097" interpolationType="linear"/>
+      <KeyFrameDouble frame="104" value="296.08907" interpolationType="linear"/>
+      <KeyFrameDouble frame="108" value="283.1047" interpolationType="linear"/>
+      <KeyFrameDouble frame="112" value="270.55749" interpolationType="linear"/>
+      <KeyFrameDouble frame="116" value="258.45783" interpolationType="linear"/>
+      <KeyFrameDouble frame="120" value="246.81705" interpolationType="linear"/>
+      <KeyFrameDouble frame="124" value="235.64754" interpolationType="linear"/>
+      <KeyFrameDouble frame="128" value="224.96296" interpolationType="linear"/>
+      <KeyFrameDouble frame="132" value="214.77846" interpolationType="linear"/>
+      <KeyFrameDouble frame="136" value="205.11099" interpolationType="linear"/>
+      <KeyFrameDouble frame="140" value="195.97971" interpolationType="linear"/>
+      <KeyFrameDouble frame="144" value="187.4065" interpolationType="linear"/>
+      <KeyFrameDouble frame="148" value="179.41676" interpolationType="linear"/>
+      <KeyFrameDouble frame="152" value="172.04044" interpolationType="linear"/>
+      <KeyFrameDouble frame="156" value="165.31373" interpolationType="linear"/>
+      <KeyFrameDouble frame="160" value="159.28163" interpolationType="linear"/>
+      <KeyFrameDouble frame="164" value="154.00243" interpolationType="linear"/>
+      <KeyFrameDouble frame="168" value="149.55647" interpolationType="linear"/>
+      <KeyFrameDouble frame="172" value="146.06628" interpolationType="linear"/>
+      <KeyFrameDouble frame="176" value="143.76301" interpolationType="linear"/>
+      <KeyFrameDouble frame="180" value="309.50097" interpolationType="linear"/>
+      <KeyFrameDouble frame="184" value="296.08907" interpolationType="linear"/>
+      <KeyFrameDouble frame="188" value="283.1047" interpolationType="linear"/>
+      <KeyFrameDouble frame="192" value="270.55749" interpolationType="linear"/>
+      <KeyFrameDouble frame="196" value="258.45783" interpolationType="linear"/>
+      <KeyFrameDouble frame="200" value="246.81705" interpolationType="linear"/>
+      <KeyFrameDouble frame="204" value="235.64754" interpolationType="linear"/>
+      <KeyFrameDouble frame="208" value="224.96296" interpolationType="linear"/>
+      <KeyFrameDouble frame="212" value="214.77846" interpolationType="linear"/>
+      <KeyFrameDouble frame="216" value="205.11099" interpolationType="linear"/>
+      <KeyFrameDouble frame="220" value="195.97971" interpolationType="linear"/>
+      <KeyFrameDouble frame="224" value="187.4065" interpolationType="linear"/>
+      <KeyFrameDouble frame="228" value="179.41676" interpolationType="linear"/>
+      <KeyFrameDouble frame="232" value="172.04044" interpolationType="linear"/>
+      <KeyFrameDouble frame="236" value="165.31373" interpolationType="linear"/>
+      <KeyFrameDouble frame="240" value="159.28163" interpolationType="linear"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:18">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="0.41237" interpolationType="linear"/>
+      <KeyFrameDouble frame="4" value="0.72121" interpolationType="linear"/>
+      <KeyFrameDouble frame="8" value="0.44397" interpolationType="linear"/>
+      <KeyFrameDouble frame="12" value="0.42382" interpolationType="linear"/>
+      <KeyFrameDouble frame="16" value="0.60234" interpolationType="linear"/>
+      <KeyFrameDouble frame="20" value="0.30406" interpolationType="linear"/>
+      <KeyFrameDouble frame="24" value="0.43097" interpolationType="linear"/>
+      <KeyFrameDouble frame="28" value="0.44424" interpolationType="linear"/>
+      <KeyFrameDouble frame="32" value="0.23123" interpolationType="linear"/>
+      <KeyFrameDouble frame="36" value="0.3988" interpolationType="linear"/>
+      <KeyFrameDouble frame="40" value="0.29047" interpolationType="linear"/>
+      <KeyFrameDouble frame="44" value="0.20143" interpolationType="linear"/>
+      <KeyFrameDouble frame="48" value="0.32108" interpolationType="linear"/>
+      <KeyFrameDouble frame="52" value="0.17291" interpolationType="linear"/>
+      <KeyFrameDouble frame="56" value="0.18005" interpolationType="linear"/>
+      <KeyFrameDouble frame="60" value="0.2171" interpolationType="linear"/>
+      <KeyFrameDouble frame="64" value="0.09959" interpolationType="linear"/>
+      <KeyFrameDouble frame="68" value="0.14185" interpolationType="linear"/>
+      <KeyFrameDouble frame="72" value="0.11673" interpolationType="linear"/>
+      <KeyFrameDouble frame="76" value="0.05699" interpolationType="linear"/>
+      <KeyFrameDouble frame="80" value="0.08293" interpolationType="linear"/>
+      <KeyFrameDouble frame="84" value="0.04293" interpolationType="linear"/>
+      <KeyFrameDouble frame="88" value="0.02435" interpolationType="linear"/>
+      <KeyFrameDouble frame="92" value="0.02082" interpolationType="linear"/>
+      <KeyFrameDouble frame="96" value="0.00294" interpolationType="linear"/>
+      <KeyFrameDouble frame="100" value="0.14516" interpolationType="linear"/>
+      <KeyFrameDouble frame="104" value="0.53567" interpolationType="linear"/>
+      <KeyFrameDouble frame="108" value="0.44797" interpolationType="linear"/>
+      <KeyFrameDouble frame="112" value="0.76748" interpolationType="linear"/>
+      <KeyFrameDouble frame="116" value="0.64665" interpolationType="linear"/>
+      <KeyFrameDouble frame="120" value="0.41237" interpolationType="linear"/>
+      <KeyFrameDouble frame="124" value="0.72121" interpolationType="linear"/>
+      <KeyFrameDouble frame="128" value="0.44397" interpolationType="linear"/>
+      <KeyFrameDouble frame="132" value="0.42382" interpolationType="linear"/>
+      <KeyFrameDouble frame="136" value="0.60234" interpolationType="linear"/>
+      <KeyFrameDouble frame="140" value="0.30406" interpolationType="linear"/>
+      <KeyFrameDouble frame="144" value="0.43097" interpolationType="linear"/>
+      <KeyFrameDouble frame="148" value="0.44424" interpolationType="linear"/>
+      <KeyFrameDouble frame="152" value="0.23123" interpolationType="linear"/>
+      <KeyFrameDouble frame="156" value="0.3988" interpolationType="linear"/>
+      <KeyFrameDouble frame="160" value="0.29047" interpolationType="linear"/>
+      <KeyFrameDouble frame="164" value="0.20143" interpolationType="linear"/>
+      <KeyFrameDouble frame="168" value="0.32108" interpolationType="linear"/>
+      <KeyFrameDouble frame="172" value="0.17291" interpolationType="linear"/>
+      <KeyFrameDouble frame="176" value="0.18005" interpolationType="linear"/>
+      <KeyFrameDouble frame="180" value="0.2171" interpolationType="linear"/>
+      <KeyFrameDouble frame="184" value="0.09959" interpolationType="linear"/>
+      <KeyFrameDouble frame="188" value="0.14185" interpolationType="linear"/>
+      <KeyFrameDouble frame="192" value="0.11673" interpolationType="linear"/>
+      <KeyFrameDouble frame="196" value="0.05699" interpolationType="linear"/>
+      <KeyFrameDouble frame="200" value="0.08293" interpolationType="linear"/>
+      <KeyFrameDouble frame="204" value="0.04293" interpolationType="linear"/>
+      <KeyFrameDouble frame="208" value="0.02435" interpolationType="linear"/>
+      <KeyFrameDouble frame="212" value="0.02082" interpolationType="linear"/>
+      <KeyFrameDouble frame="216" value="0.00294" interpolationType="linear"/>
+      <KeyFrameDouble frame="220" value="0.14516" interpolationType="linear"/>
+      <KeyFrameDouble frame="224" value="0.53567" interpolationType="linear"/>
+      <KeyFrameDouble frame="228" value="0.44797" interpolationType="linear"/>
+      <KeyFrameDouble frame="232" value="0.76748" interpolationType="linear"/>
+      <KeyFrameDouble frame="236" value="0.64665" interpolationType="linear"/>
+      <KeyFrameDouble frame="240" value="0.41237" interpolationType="linear"/>
+    </KeyedProperty>
+    <KeyedProperty property="x">
+      <KeyFrameDouble frame="0" value="227.30276" interpolationType="linear"/>
+      <KeyFrameDouble frame="4" value="225.26488" interpolationType="linear"/>
+      <KeyFrameDouble frame="8" value="225.29914" interpolationType="linear"/>
+      <KeyFrameDouble frame="12" value="226.96197" interpolationType="linear"/>
+      <KeyFrameDouble frame="16" value="229.19912" interpolationType="linear"/>
+      <KeyFrameDouble frame="20" value="230.74855" interpolationType="linear"/>
+      <KeyFrameDouble frame="24" value="230.62268" interpolationType="linear"/>
+      <KeyFrameDouble frame="28" value="228.48591" interpolationType="linear"/>
+      <KeyFrameDouble frame="32" value="224.78301" interpolationType="linear"/>
+      <KeyFrameDouble frame="36" value="220.56956" interpolationType="linear"/>
+      <KeyFrameDouble frame="40" value="217.10906" interpolationType="linear"/>
+      <KeyFrameDouble frame="44" value="215.39061" interpolationType="linear"/>
+      <KeyFrameDouble frame="48" value="215.75151" interpolationType="linear"/>
+      <KeyFrameDouble frame="52" value="217.74885" interpolationType="linear"/>
+      <KeyFrameDouble frame="56" value="220.3291" interpolationType="linear"/>
+      <KeyFrameDouble frame="60" value="222.23106" interpolationType="linear"/>
+      <KeyFrameDouble frame="64" value="222.46818" interpolationType="linear"/>
+      <KeyFrameDouble frame="68" value="220.70609" interpolationType="linear"/>
+      <KeyFrameDouble frame="72" value="217.39109" interpolationType="linear"/>
+      <KeyFrameDouble frame="76" value="213.5807" interpolationType="linear"/>
+      <KeyFrameDouble frame="80" value="210.54093" interpolationType="linear"/>
+      <KeyFrameDouble frame="84" value="209.26434" interpolationType="linear"/>
+      <KeyFrameDouble frame="88" value="210.09322" interpolationType="linear"/>
+      <KeyFrameDouble frame="92" value="212.59269" interpolationType="linear"/>
+      <KeyFrameDouble frame="96" value="215.72527" interpolationType="linear"/>
+      <KeyFrameDouble frame="100" value="242.44781" interpolationType="linear"/>
+      <KeyFrameDouble frame="104" value="242.03172" interpolationType="linear"/>
+      <KeyFrameDouble frame="108" value="239.59962" interpolationType="linear"/>
+      <KeyFrameDouble frame="112" value="235.59599" interpolationType="linear"/>
+      <KeyFrameDouble frame="116" value="231.07601" interpolationType="linear"/>
+      <KeyFrameDouble frame="120" value="227.30276" interpolationType="linear"/>
+      <KeyFrameDouble frame="124" value="225.26488" interpolationType="linear"/>
+      <KeyFrameDouble frame="128" value="225.29914" interpolationType="linear"/>
+      <KeyFrameDouble frame="132" value="226.96197" interpolationType="linear"/>
+      <KeyFrameDouble frame="136" value="229.19912" interpolationType="linear"/>
+      <KeyFrameDouble frame="140" value="230.74855" interpolationType="linear"/>
+      <KeyFrameDouble frame="144" value="230.62268" interpolationType="linear"/>
+      <KeyFrameDouble frame="148" value="228.48591" interpolationType="linear"/>
+      <KeyFrameDouble frame="152" value="224.78301" interpolationType="linear"/>
+      <KeyFrameDouble frame="156" value="220.56956" interpolationType="linear"/>
+      <KeyFrameDouble frame="160" value="217.10906" interpolationType="linear"/>
+      <KeyFrameDouble frame="164" value="215.39061" interpolationType="linear"/>
+      <KeyFrameDouble frame="168" value="215.75151" interpolationType="linear"/>
+      <KeyFrameDouble frame="172" value="217.74885" interpolationType="linear"/>
+      <KeyFrameDouble frame="176" value="220.3291" interpolationType="linear"/>
+      <KeyFrameDouble frame="180" value="222.23106" interpolationType="linear"/>
+      <KeyFrameDouble frame="184" value="222.46818" interpolationType="linear"/>
+      <KeyFrameDouble frame="188" value="220.70609" interpolationType="linear"/>
+      <KeyFrameDouble frame="192" value="217.39109" interpolationType="linear"/>
+      <KeyFrameDouble frame="196" value="213.5807" interpolationType="linear"/>
+      <KeyFrameDouble frame="200" value="210.54093" interpolationType="linear"/>
+      <KeyFrameDouble frame="204" value="209.26434" interpolationType="linear"/>
+      <KeyFrameDouble frame="208" value="210.09322" interpolationType="linear"/>
+      <KeyFrameDouble frame="212" value="212.59269" interpolationType="linear"/>
+      <KeyFrameDouble frame="216" value="215.72527" interpolationType="linear"/>
+      <KeyFrameDouble frame="220" value="242.44781" interpolationType="linear"/>
+      <KeyFrameDouble frame="224" value="242.03172" interpolationType="linear"/>
+      <KeyFrameDouble frame="228" value="239.59962" interpolationType="linear"/>
+      <KeyFrameDouble frame="232" value="235.59599" interpolationType="linear"/>
+      <KeyFrameDouble frame="236" value="231.07601" interpolationType="linear"/>
+      <KeyFrameDouble frame="240" value="227.30276" interpolationType="linear"/>
+    </KeyedProperty>
+    <KeyedProperty property="y">
+      <KeyFrameDouble frame="0" value="272.85152" interpolationType="linear"/>
+      <KeyFrameDouble frame="4" value="265.53816" interpolationType="linear"/>
+      <KeyFrameDouble frame="8" value="258.40897" interpolationType="linear"/>
+      <KeyFrameDouble frame="12" value="251.46719" interpolationType="linear"/>
+      <KeyFrameDouble frame="16" value="244.71626" interpolationType="linear"/>
+      <KeyFrameDouble frame="20" value="238.15983" interpolationType="linear"/>
+      <KeyFrameDouble frame="24" value="231.80184" interpolationType="linear"/>
+      <KeyFrameDouble frame="28" value="225.64651" interpolationType="linear"/>
+      <KeyFrameDouble frame="32" value="219.69838" interpolationType="linear"/>
+      <KeyFrameDouble frame="36" value="213.9624" interpolationType="linear"/>
+      <KeyFrameDouble frame="40" value="208.44391" interpolationType="linear"/>
+      <KeyFrameDouble frame="44" value="203.14881" interpolationType="linear"/>
+      <KeyFrameDouble frame="48" value="198.08356" interpolationType="linear"/>
+      <KeyFrameDouble frame="52" value="193.25534" interpolationType="linear"/>
+      <KeyFrameDouble frame="56" value="188.67219" interpolationType="linear"/>
+      <KeyFrameDouble frame="60" value="184.34318" interpolationType="linear"/>
+      <KeyFrameDouble frame="64" value="180.27868" interpolationType="linear"/>
+      <KeyFrameDouble frame="68" value="176.49072" interpolationType="linear"/>
+      <KeyFrameDouble frame="72" value="172.99352" interpolationType="linear"/>
+      <KeyFrameDouble frame="76" value="169.80419" interpolationType="linear"/>
+      <KeyFrameDouble frame="80" value="166.94407" interpolationType="linear"/>
+      <KeyFrameDouble frame="84" value="164.44077" interpolationType="linear"/>
+      <KeyFrameDouble frame="88" value="162.33234" interpolationType="linear"/>
+      <KeyFrameDouble frame="92" value="160.6768" interpolationType="linear"/>
+      <KeyFrameDouble frame="96" value="159.58351" interpolationType="linear"/>
+      <KeyFrameDouble frame="100" value="312.08013" interpolationType="linear"/>
+      <KeyFrameDouble frame="104" value="303.88835" interpolationType="linear"/>
+      <KeyFrameDouble frame="108" value="295.86708" interpolationType="linear"/>
+      <KeyFrameDouble frame="112" value="288.01878" interpolationType="linear"/>
+      <KeyFrameDouble frame="116" value="280.34602" interpolationType="linear"/>
+      <KeyFrameDouble frame="120" value="272.85152" interpolationType="linear"/>
+      <KeyFrameDouble frame="124" value="265.53816" interpolationType="linear"/>
+      <KeyFrameDouble frame="128" value="258.40897" interpolationType="linear"/>
+      <KeyFrameDouble frame="132" value="251.46719" interpolationType="linear"/>
+      <KeyFrameDouble frame="136" value="244.71626" interpolationType="linear"/>
+      <KeyFrameDouble frame="140" value="238.15983" interpolationType="linear"/>
+      <KeyFrameDouble frame="144" value="231.80184" interpolationType="linear"/>
+      <KeyFrameDouble frame="148" value="225.64651" interpolationType="linear"/>
+      <KeyFrameDouble frame="152" value="219.69838" interpolationType="linear"/>
+      <KeyFrameDouble frame="156" value="213.9624" interpolationType="linear"/>
+      <KeyFrameDouble frame="160" value="208.44391" interpolationType="linear"/>
+      <KeyFrameDouble frame="164" value="203.14881" interpolationType="linear"/>
+      <KeyFrameDouble frame="168" value="198.08356" interpolationType="linear"/>
+      <KeyFrameDouble frame="172" value="193.25534" interpolationType="linear"/>
+      <KeyFrameDouble frame="176" value="188.67219" interpolationType="linear"/>
+      <KeyFrameDouble frame="180" value="184.34318" interpolationType="linear"/>
+      <KeyFrameDouble frame="184" value="180.27868" interpolationType="linear"/>
+      <KeyFrameDouble frame="188" value="176.49072" interpolationType="linear"/>
+      <KeyFrameDouble frame="192" value="172.99352" interpolationType="linear"/>
+      <KeyFrameDouble frame="196" value="169.80419" interpolationType="linear"/>
+      <KeyFrameDouble frame="200" value="166.94407" interpolationType="linear"/>
+      <KeyFrameDouble frame="204" value="164.44077" interpolationType="linear"/>
+      <KeyFrameDouble frame="208" value="162.33234" interpolationType="linear"/>
+      <KeyFrameDouble frame="212" value="160.6768" interpolationType="linear"/>
+      <KeyFrameDouble frame="216" value="159.58351" interpolationType="linear"/>
+      <KeyFrameDouble frame="220" value="312.08013" interpolationType="linear"/>
+      <KeyFrameDouble frame="224" value="303.88835" interpolationType="linear"/>
+      <KeyFrameDouble frame="228" value="295.86708" interpolationType="linear"/>
+      <KeyFrameDouble frame="232" value="288.01878" interpolationType="linear"/>
+      <KeyFrameDouble frame="236" value="280.34602" interpolationType="linear"/>
+      <KeyFrameDouble frame="240" value="272.85152" interpolationType="linear"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:19">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="0.01181" interpolationType="linear"/>
+      <KeyFrameDouble frame="4" value="0.00908" interpolationType="linear"/>
+      <KeyFrameDouble frame="8" value="0.00305" interpolationType="linear"/>
+      <KeyFrameDouble frame="12" value="0.04626" interpolationType="linear"/>
+      <KeyFrameDouble frame="16" value="0.13777" interpolationType="linear"/>
+      <KeyFrameDouble frame="20" value="0.25352" interpolationType="linear"/>
+      <KeyFrameDouble frame="24" value="0.52175" interpolationType="linear"/>
+      <KeyFrameDouble frame="28" value="0.81024" interpolationType="linear"/>
+      <KeyFrameDouble frame="32" value="0.78321" interpolationType="linear"/>
+      <KeyFrameDouble frame="36" value="0.52889" interpolationType="linear"/>
+      <KeyFrameDouble frame="40" value="0.42556" interpolationType="linear"/>
+      <KeyFrameDouble frame="44" value="0.56764" interpolationType="linear"/>
+      <KeyFrameDouble frame="48" value="0.76051" interpolationType="linear"/>
+      <KeyFrameDouble frame="52" value="0.76032" interpolationType="linear"/>
+      <KeyFrameDouble frame="56" value="0.5592" interpolationType="linear"/>
+      <KeyFrameDouble frame="60" value="0.38251" interpolationType="linear"/>
+      <KeyFrameDouble frame="64" value="0.41575" interpolationType="linear"/>
+      <KeyFrameDouble frame="68" value="0.59177" interpolationType="linear"/>
+      <KeyFrameDouble frame="72" value="0.68202" interpolationType="linear"/>
+      <KeyFrameDouble frame="76" value="0.56984" interpolationType="linear"/>
+      <KeyFrameDouble frame="80" value="0.37916" interpolationType="linear"/>
+      <KeyFrameDouble frame="84" value="0.31752" interpolationType="linear"/>
+      <KeyFrameDouble frame="88" value="0.43143" interpolationType="linear"/>
+      <KeyFrameDouble frame="92" value="0.56222" interpolationType="linear"/>
+      <KeyFrameDouble frame="96" value="0.54168" interpolationType="linear"/>
+      <KeyFrameDouble frame="100" value="0.3867" interpolationType="linear"/>
+      <KeyFrameDouble frame="104" value="0.26798" interpolationType="linear"/>
+      <KeyFrameDouble frame="108" value="0.30326" interpolationType="linear"/>
+      <KeyFrameDouble frame="112" value="0.42538" interpolationType="linear"/>
+      <KeyFrameDouble frame="116" value="0.47226" interpolationType="linear"/>
+      <KeyFrameDouble frame="120" value="0.37997" interpolationType="linear"/>
+      <KeyFrameDouble frame="124" value="0.24906" interpolationType="linear"/>
+      <KeyFrameDouble frame="128" value="0.21679" interpolationType="linear"/>
+      <KeyFrameDouble frame="132" value="0.2969" interpolationType="linear"/>
+      <KeyFrameDouble frame="136" value="0.37366" interpolationType="linear"/>
+      <KeyFrameDouble frame="140" value="0.34499" interpolationType="linear"/>
+      <KeyFrameDouble frame="144" value="0.23805" interpolationType="linear"/>
+      <KeyFrameDouble frame="148" value="0.16696" interpolationType="linear"/>
+      <KeyFrameDouble frame="152" value="0.19464" interpolationType="linear"/>
+      <KeyFrameDouble frame="156" value="0.26588" interpolationType="linear"/>
+      <KeyFrameDouble frame="160" value="0.2817" interpolationType="linear"/>
+      <KeyFrameDouble frame="164" value="0.21632" interpolationType="linear"/>
+      <KeyFrameDouble frame="168" value="0.13881" interpolationType="linear"/>
+      <KeyFrameDouble frame="172" value="0.12438" interpolationType="linear"/>
+      <KeyFrameDouble frame="176" value="0.16849" interpolationType="linear"/>
+      <KeyFrameDouble frame="180" value="0.20148" interpolationType="linear"/>
+      <KeyFrameDouble frame="184" value="0.17535" interpolationType="linear"/>
+      <KeyFrameDouble frame="188" value="0.11505" interpolationType="linear"/>
+      <KeyFrameDouble frame="192" value="0.0804" interpolationType="linear"/>
+      <KeyFrameDouble frame="196" value="0.09383" interpolationType="linear"/>
+      <KeyFrameDouble frame="200" value="0.12097" interpolationType="linear"/>
+      <KeyFrameDouble frame="204" value="0.11836" interpolationType="linear"/>
+      <KeyFrameDouble frame="208" value="0.08358" interpolationType="linear"/>
+      <KeyFrameDouble frame="212" value="0.05043" interpolationType="linear"/>
+      <KeyFrameDouble frame="216" value="0.0441" interpolationType="linear"/>
+      <KeyFrameDouble frame="220" value="0.055" interpolationType="linear"/>
+      <KeyFrameDouble frame="224" value="0.05747" interpolationType="linear"/>
+      <KeyFrameDouble frame="228" value="0.04247" interpolationType="linear"/>
+      <KeyFrameDouble frame="232" value="0.02314" interpolationType="linear"/>
+      <KeyFrameDouble frame="236" value="0.01341" interpolationType="linear"/>
+      <KeyFrameDouble frame="240" value="0.01181" interpolationType="linear"/>
+    </KeyedProperty>
+    <KeyedProperty property="x">
+      <KeyFrameDouble frame="0" value="192.65934" interpolationType="linear"/>
+      <KeyFrameDouble frame="4" value="191.89246" interpolationType="linear"/>
+      <KeyFrameDouble frame="8" value="190.95122" interpolationType="linear"/>
+      <KeyFrameDouble frame="12" value="208.9494" interpolationType="linear"/>
+      <KeyFrameDouble frame="16" value="207.43064" interpolationType="linear"/>
+      <KeyFrameDouble frame="20" value="206.00547" interpolationType="linear"/>
+      <KeyFrameDouble frame="24" value="204.76432" interpolationType="linear"/>
+      <KeyFrameDouble frame="28" value="203.7801" interpolationType="linear"/>
+      <KeyFrameDouble frame="32" value="203.10107" interpolationType="linear"/>
+      <KeyFrameDouble frame="36" value="202.74617" interpolationType="linear"/>
+      <KeyFrameDouble frame="40" value="202.7031" interpolationType="linear"/>
+      <KeyFrameDouble frame="44" value="202.92956" interpolationType="linear"/>
+      <KeyFrameDouble frame="48" value="203.35742" interpolationType="linear"/>
+      <KeyFrameDouble frame="52" value="203.89934" interpolationType="linear"/>
+      <KeyFrameDouble frame="56" value="204.45737" interpolationType="linear"/>
+      <KeyFrameDouble frame="60" value="204.93252" interpolationType="linear"/>
+      <KeyFrameDouble frame="64" value="205.23444" interpolationType="linear"/>
+      <KeyFrameDouble frame="68" value="205.29032" interpolationType="linear"/>
+      <KeyFrameDouble frame="72" value="205.05195" interpolationType="linear"/>
+      <KeyFrameDouble frame="76" value="204.50052" interpolationType="linear"/>
+      <KeyFrameDouble frame="80" value="203.6484" interpolationType="linear"/>
+      <KeyFrameDouble frame="84" value="202.53799" interpolationType="linear"/>
+      <KeyFrameDouble frame="88" value="201.23751" interpolationType="linear"/>
+      <KeyFrameDouble frame="92" value="199.83441" interpolationType="linear"/>
+      <KeyFrameDouble frame="96" value="198.42674" interpolationType="linear"/>
+      <KeyFrameDouble frame="100" value="197.11359" interpolationType="linear"/>
+      <KeyFrameDouble frame="104" value="195.98543" interpolationType="linear"/>
+      <KeyFrameDouble frame="108" value="195.11519" interpolationType="linear"/>
+      <KeyFrameDouble frame="112" value="194.55117" interpolationType="linear"/>
+      <KeyFrameDouble frame="116" value="194.31233" interpolationType="linear"/>
+      <KeyFrameDouble frame="120" value="194.38641" interpolationType="linear"/>
+      <KeyFrameDouble frame="124" value="194.73117" interpolationType="linear"/>
+      <KeyFrameDouble frame="128" value="195.27849" interpolationType="linear"/>
+      <KeyFrameDouble frame="132" value="195.94109" interpolationType="linear"/>
+      <KeyFrameDouble frame="136" value="196.62106" interpolationType="linear"/>
+      <KeyFrameDouble frame="140" value="197.21945" interpolationType="linear"/>
+      <KeyFrameDouble frame="144" value="197.64599" interpolationType="linear"/>
+      <KeyFrameDouble frame="148" value="197.82788" interpolationType="linear"/>
+      <KeyFrameDouble frame="152" value="197.71702" interpolationType="linear"/>
+      <KeyFrameDouble frame="156" value="197.29463" interpolationType="linear"/>
+      <KeyFrameDouble frame="160" value="196.57316" interpolationType="linear"/>
+      <KeyFrameDouble frame="164" value="195.59507" interpolationType="linear"/>
+      <KeyFrameDouble frame="168" value="194.42869" interpolationType="linear"/>
+      <KeyFrameDouble frame="172" value="193.16154" interpolationType="linear"/>
+      <KeyFrameDouble frame="176" value="191.89176" interpolationType="linear"/>
+      <KeyFrameDouble frame="180" value="190.71858" interpolationType="linear"/>
+      <KeyFrameDouble frame="184" value="189.73255" interpolationType="linear"/>
+      <KeyFrameDouble frame="188" value="189.00674" interpolationType="linear"/>
+      <KeyFrameDouble frame="192" value="188.5896" interpolationType="linear"/>
+      <KeyFrameDouble frame="196" value="188.50026" interpolationType="linear"/>
+      <KeyFrameDouble frame="200" value="188.72662" interpolationType="linear"/>
+      <KeyFrameDouble frame="204" value="189.22666" interpolationType="linear"/>
+      <KeyFrameDouble frame="208" value="189.93249" interpolationType="linear"/>
+      <KeyFrameDouble frame="212" value="190.75711" interpolationType="linear"/>
+      <KeyFrameDouble frame="216" value="191.60292" interpolationType="linear"/>
+      <KeyFrameDouble frame="220" value="192.37136" interpolationType="linear"/>
+      <KeyFrameDouble frame="224" value="192.9726" interpolationType="linear"/>
+      <KeyFrameDouble frame="228" value="193.33444" interpolationType="linear"/>
+      <KeyFrameDouble frame="232" value="193.40945" interpolationType="linear"/>
+      <KeyFrameDouble frame="236" value="193.17983" interpolationType="linear"/>
+      <KeyFrameDouble frame="240" value="192.65934" interpolationType="linear"/>
+    </KeyedProperty>
+    <KeyedProperty property="y">
+      <KeyFrameDouble frame="0" value="127.53792" interpolationType="linear"/>
+      <KeyFrameDouble frame="4" value="126.84194" interpolationType="linear"/>
+      <KeyFrameDouble frame="8" value="126.35996" interpolationType="linear"/>
+      <KeyFrameDouble frame="12" value="314.513" interpolationType="linear"/>
+      <KeyFrameDouble frame="16" value="309.49211" interpolationType="linear"/>
+      <KeyFrameDouble frame="20" value="304.52228" interpolationType="linear"/>
+      <KeyFrameDouble frame="24" value="299.60386" interpolationType="linear"/>
+      <KeyFrameDouble frame="28" value="294.7372" interpolationType="linear"/>
+      <KeyFrameDouble frame="32" value="289.92268" interpolationType="linear"/>
+      <KeyFrameDouble frame="36" value="285.16068" interpolationType="linear"/>
+      <KeyFrameDouble frame="40" value="280.45159" interpolationType="linear"/>
+      <KeyFrameDouble frame="44" value="275.79581" interpolationType="linear"/>
+      <KeyFrameDouble frame="48" value="271.19374" interpolationType="linear"/>
+      <KeyFrameDouble frame="52" value="266.64581" interpolationType="linear"/>
+      <KeyFrameDouble frame="56" value="262.15245" interpolationType="linear"/>
+      <KeyFrameDouble frame="60" value="257.7141" interpolationType="linear"/>
+      <KeyFrameDouble frame="64" value="253.33123" interpolationType="linear"/>
+      <KeyFrameDouble frame="68" value="249.00431" interpolationType="linear"/>
+      <KeyFrameDouble frame="72" value="244.73382" interpolationType="linear"/>
+      <KeyFrameDouble frame="76" value="240.52027" interpolationType="linear"/>
+      <KeyFrameDouble frame="80" value="236.36416" interpolationType="linear"/>
+      <KeyFrameDouble frame="84" value="232.26605" interpolationType="linear"/>
+      <KeyFrameDouble frame="88" value="228.22648" interpolationType="linear"/>
+      <KeyFrameDouble frame="92" value="224.24601" interpolationType="linear"/>
+      <KeyFrameDouble frame="96" value="220.32525" interpolationType="linear"/>
+      <KeyFrameDouble frame="100" value="216.4648" interpolationType="linear"/>
+      <KeyFrameDouble frame="104" value="212.6653" interpolationType="linear"/>
+      <KeyFrameDouble frame="108" value="208.92741" interpolationType="linear"/>
+      <KeyFrameDouble frame="112" value="205.25181" interpolationType="linear"/>
+      <KeyFrameDouble frame="116" value="201.63921" interpolationType="linear"/>
+      <KeyFrameDouble frame="120" value="198.09036" interpolationType="linear"/>
+      <KeyFrameDouble frame="124" value="194.60603" interpolationType="linear"/>
+      <KeyFrameDouble frame="128" value="191.18702" interpolationType="linear"/>
+      <KeyFrameDouble frame="132" value="187.83419" interpolationType="linear"/>
+      <KeyFrameDouble frame="136" value="184.5484" interpolationType="linear"/>
+      <KeyFrameDouble frame="140" value="181.33058" interpolationType="linear"/>
+      <KeyFrameDouble frame="144" value="178.18172" interpolationType="linear"/>
+      <KeyFrameDouble frame="148" value="175.10282" interpolationType="linear"/>
+      <KeyFrameDouble frame="152" value="172.09497" interpolationType="linear"/>
+      <KeyFrameDouble frame="156" value="169.1593" interpolationType="linear"/>
+      <KeyFrameDouble frame="160" value="166.29701" interpolationType="linear"/>
+      <KeyFrameDouble frame="164" value="163.50939" interpolationType="linear"/>
+      <KeyFrameDouble frame="168" value="160.79779" interpolationType="linear"/>
+      <KeyFrameDouble frame="172" value="158.16365" interpolationType="linear"/>
+      <KeyFrameDouble frame="176" value="155.60854" interpolationType="linear"/>
+      <KeyFrameDouble frame="180" value="153.1341" interpolationType="linear"/>
+      <KeyFrameDouble frame="184" value="150.74215" interpolationType="linear"/>
+      <KeyFrameDouble frame="188" value="148.43461" interpolationType="linear"/>
+      <KeyFrameDouble frame="192" value="146.2136" interpolationType="linear"/>
+      <KeyFrameDouble frame="196" value="144.08144" interpolationType="linear"/>
+      <KeyFrameDouble frame="200" value="142.04066" interpolationType="linear"/>
+      <KeyFrameDouble frame="204" value="140.09407" interpolationType="linear"/>
+      <KeyFrameDouble frame="208" value="138.24483" interpolationType="linear"/>
+      <KeyFrameDouble frame="212" value="136.49648" interpolationType="linear"/>
+      <KeyFrameDouble frame="216" value="134.85306" interpolationType="linear"/>
+      <KeyFrameDouble frame="220" value="133.31925" interpolationType="linear"/>
+      <KeyFrameDouble frame="224" value="131.90056" interpolationType="linear"/>
+      <KeyFrameDouble frame="228" value="130.6036" interpolationType="linear"/>
+      <KeyFrameDouble frame="232" value="129.43654" interpolationType="linear"/>
+      <KeyFrameDouble frame="236" value="128.40988" interpolationType="linear"/>
+      <KeyFrameDouble frame="240" value="127.53792" interpolationType="linear"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:20">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="0.6832" interpolationType="linear"/>
+      <KeyFrameDouble frame="4" value="0.58473" interpolationType="linear"/>
+      <KeyFrameDouble frame="8" value="0.36361" interpolationType="linear"/>
+      <KeyFrameDouble frame="12" value="0.63636" interpolationType="linear"/>
+      <KeyFrameDouble frame="16" value="0.39592" interpolationType="linear"/>
+      <KeyFrameDouble frame="20" value="0.3657" interpolationType="linear"/>
+      <KeyFrameDouble frame="24" value="0.52464" interpolationType="linear"/>
+      <KeyFrameDouble frame="28" value="0.26438" interpolationType="linear"/>
+      <KeyFrameDouble frame="32" value="0.36404" interpolationType="linear"/>
+      <KeyFrameDouble frame="36" value="0.37921" interpolationType="linear"/>
+      <KeyFrameDouble frame="40" value="0.19322" interpolationType="linear"/>
+      <KeyFrameDouble frame="44" value="0.32759" interpolationType="linear"/>
+      <KeyFrameDouble frame="48" value="0.23986" interpolationType="linear"/>
+      <KeyFrameDouble frame="52" value="0.15977" interpolationType="linear"/>
+      <KeyFrameDouble frame="56" value="0.25235" interpolationType="linear"/>
+      <KeyFrameDouble frame="60" value="0.13464" interpolationType="linear"/>
+      <KeyFrameDouble frame="64" value="0.13284" interpolationType="linear"/>
+      <KeyFrameDouble frame="68" value="0.15755" interpolationType="linear"/>
+      <KeyFrameDouble frame="72" value="0.06921" interpolationType="linear"/>
+      <KeyFrameDouble frame="76" value="0.09155" interpolationType="linear"/>
+      <KeyFrameDouble frame="80" value="0.07098" interpolationType="linear"/>
+      <KeyFrameDouble frame="84" value="0.03033" interpolationType="linear"/>
+      <KeyFrameDouble frame="88" value="0.0365" interpolationType="linear"/>
+      <KeyFrameDouble frame="92" value="0.0133" interpolationType="linear"/>
+      <KeyFrameDouble frame="96" value="0.00231" interpolationType="linear"/>
+      <KeyFrameDouble frame="100" value="0.23627" interpolationType="linear"/>
+      <KeyFrameDouble frame="104" value="0.34874" interpolationType="linear"/>
+      <KeyFrameDouble frame="108" value="0.66273" interpolationType="linear"/>
+      <KeyFrameDouble frame="112" value="0.79601" interpolationType="linear"/>
+      <KeyFrameDouble frame="116" value="0.40465" interpolationType="linear"/>
+      <KeyFrameDouble frame="120" value="0.6832" interpolationType="linear"/>
+      <KeyFrameDouble frame="124" value="0.58473" interpolationType="linear"/>
+      <KeyFrameDouble frame="128" value="0.36361" interpolationType="linear"/>
+      <KeyFrameDouble frame="132" value="0.63636" interpolationType="linear"/>
+      <KeyFrameDouble frame="136" value="0.39592" interpolationType="linear"/>
+      <KeyFrameDouble frame="140" value="0.3657" interpolationType="linear"/>
+      <KeyFrameDouble frame="144" value="0.52464" interpolationType="linear"/>
+      <KeyFrameDouble frame="148" value="0.26438" interpolationType="linear"/>
+      <KeyFrameDouble frame="152" value="0.36404" interpolationType="linear"/>
+      <KeyFrameDouble frame="156" value="0.37921" interpolationType="linear"/>
+      <KeyFrameDouble frame="160" value="0.19322" interpolationType="linear"/>
+      <KeyFrameDouble frame="164" value="0.32759" interpolationType="linear"/>
+      <KeyFrameDouble frame="168" value="0.23986" interpolationType="linear"/>
+      <KeyFrameDouble frame="172" value="0.15977" interpolationType="linear"/>
+      <KeyFrameDouble frame="176" value="0.25235" interpolationType="linear"/>
+      <KeyFrameDouble frame="180" value="0.13464" interpolationType="linear"/>
+      <KeyFrameDouble frame="184" value="0.13284" interpolationType="linear"/>
+      <KeyFrameDouble frame="188" value="0.15755" interpolationType="linear"/>
+      <KeyFrameDouble frame="192" value="0.06921" interpolationType="linear"/>
+      <KeyFrameDouble frame="196" value="0.09155" interpolationType="linear"/>
+      <KeyFrameDouble frame="200" value="0.07098" interpolationType="linear"/>
+      <KeyFrameDouble frame="204" value="0.03033" interpolationType="linear"/>
+      <KeyFrameDouble frame="208" value="0.0365" interpolationType="linear"/>
+      <KeyFrameDouble frame="212" value="0.0133" interpolationType="linear"/>
+      <KeyFrameDouble frame="216" value="0.00231" interpolationType="linear"/>
+      <KeyFrameDouble frame="220" value="0.23627" interpolationType="linear"/>
+      <KeyFrameDouble frame="224" value="0.34874" interpolationType="linear"/>
+      <KeyFrameDouble frame="228" value="0.66273" interpolationType="linear"/>
+      <KeyFrameDouble frame="232" value="0.79601" interpolationType="linear"/>
+      <KeyFrameDouble frame="236" value="0.40465" interpolationType="linear"/>
+      <KeyFrameDouble frame="240" value="0.6832" interpolationType="linear"/>
+    </KeyedProperty>
+    <KeyedProperty property="x">
+      <KeyFrameDouble frame="0" value="253.6426" interpolationType="linear"/>
+      <KeyFrameDouble frame="4" value="249.96204" interpolationType="linear"/>
+      <KeyFrameDouble frame="8" value="246.3973" interpolationType="linear"/>
+      <KeyFrameDouble frame="12" value="244.0318" interpolationType="linear"/>
+      <KeyFrameDouble frame="16" value="243.49828" interpolationType="linear"/>
+      <KeyFrameDouble frame="20" value="244.73724" interpolationType="linear"/>
+      <KeyFrameDouble frame="24" value="247.01982" interpolationType="linear"/>
+      <KeyFrameDouble frame="28" value="249.22634" interpolationType="linear"/>
+      <KeyFrameDouble frame="32" value="250.27419" interpolationType="linear"/>
+      <KeyFrameDouble frame="36" value="249.53149" interpolationType="linear"/>
+      <KeyFrameDouble frame="40" value="247.05868" interpolationType="linear"/>
+      <KeyFrameDouble frame="44" value="243.58565" interpolationType="linear"/>
+      <KeyFrameDouble frame="48" value="240.23316" interpolationType="linear"/>
+      <KeyFrameDouble frame="52" value="238.08505" interpolationType="linear"/>
+      <KeyFrameDouble frame="56" value="237.77454" interpolationType="linear"/>
+      <KeyFrameDouble frame="60" value="239.2427" interpolationType="linear"/>
+      <KeyFrameDouble frame="64" value="241.76133" interpolationType="linear"/>
+      <KeyFrameDouble frame="68" value="244.21159" interpolationType="linear"/>
+      <KeyFrameDouble frame="72" value="245.51186" interpolationType="linear"/>
+      <KeyFrameDouble frame="76" value="245.03157" interpolationType="linear"/>
+      <KeyFrameDouble frame="80" value="242.83283" interpolationType="linear"/>
+      <KeyFrameDouble frame="84" value="239.64786" interpolationType="linear"/>
+      <KeyFrameDouble frame="88" value="236.60081" interpolationType="linear"/>
+      <KeyFrameDouble frame="92" value="234.78108" interpolationType="linear"/>
+      <KeyFrameDouble frame="96" value="234.8334" interpolationType="linear"/>
+      <KeyFrameDouble frame="100" value="252.29896" interpolationType="linear"/>
+      <KeyFrameDouble frame="104" value="254.39308" interpolationType="linear"/>
+      <KeyFrameDouble frame="108" value="256.40783" interpolationType="linear"/>
+      <KeyFrameDouble frame="112" value="257.26036" interpolationType="linear"/>
+      <KeyFrameDouble frame="116" value="256.31856" interpolationType="linear"/>
+      <KeyFrameDouble frame="120" value="253.6426" interpolationType="linear"/>
+      <KeyFrameDouble frame="124" value="249.96204" interpolationType="linear"/>
+      <KeyFrameDouble frame="128" value="246.3973" interpolationType="linear"/>
+      <KeyFrameDouble frame="132" value="244.0318" interpolationType="linear"/>
+      <KeyFrameDouble frame="136" value="243.49828" interpolationType="linear"/>
+      <KeyFrameDouble frame="140" value="244.73724" interpolationType="linear"/>
+      <KeyFrameDouble frame="144" value="247.01982" interpolationType="linear"/>
+      <KeyFrameDouble frame="148" value="249.22634" interpolationType="linear"/>
+      <KeyFrameDouble frame="152" value="250.27419" interpolationType="linear"/>
+      <KeyFrameDouble frame="156" value="249.53149" interpolationType="linear"/>
+      <KeyFrameDouble frame="160" value="247.05868" interpolationType="linear"/>
+      <KeyFrameDouble frame="164" value="243.58565" interpolationType="linear"/>
+      <KeyFrameDouble frame="168" value="240.23316" interpolationType="linear"/>
+      <KeyFrameDouble frame="172" value="238.08505" interpolationType="linear"/>
+      <KeyFrameDouble frame="176" value="237.77454" interpolationType="linear"/>
+      <KeyFrameDouble frame="180" value="239.2427" interpolationType="linear"/>
+      <KeyFrameDouble frame="184" value="241.76133" interpolationType="linear"/>
+      <KeyFrameDouble frame="188" value="244.21159" interpolationType="linear"/>
+      <KeyFrameDouble frame="192" value="245.51186" interpolationType="linear"/>
+      <KeyFrameDouble frame="196" value="245.03157" interpolationType="linear"/>
+      <KeyFrameDouble frame="200" value="242.83283" interpolationType="linear"/>
+      <KeyFrameDouble frame="204" value="239.64786" interpolationType="linear"/>
+      <KeyFrameDouble frame="208" value="236.60081" interpolationType="linear"/>
+      <KeyFrameDouble frame="212" value="234.78108" interpolationType="linear"/>
+      <KeyFrameDouble frame="216" value="234.8334" interpolationType="linear"/>
+      <KeyFrameDouble frame="220" value="252.29896" interpolationType="linear"/>
+      <KeyFrameDouble frame="224" value="254.39308" interpolationType="linear"/>
+      <KeyFrameDouble frame="228" value="256.40783" interpolationType="linear"/>
+      <KeyFrameDouble frame="232" value="257.26036" interpolationType="linear"/>
+      <KeyFrameDouble frame="236" value="256.31856" interpolationType="linear"/>
+      <KeyFrameDouble frame="240" value="253.6426" interpolationType="linear"/>
+    </KeyedProperty>
+    <KeyedProperty property="y">
+      <KeyFrameDouble frame="0" value="264.42855" interpolationType="linear"/>
+      <KeyFrameDouble frame="4" value="255.87423" interpolationType="linear"/>
+      <KeyFrameDouble frame="8" value="247.53636" interpolationType="linear"/>
+      <KeyFrameDouble frame="12" value="239.41873" interpolationType="linear"/>
+      <KeyFrameDouble frame="16" value="231.52541" interpolationType="linear"/>
+      <KeyFrameDouble frame="20" value="223.86073" interpolationType="linear"/>
+      <KeyFrameDouble frame="24" value="216.42934" interpolationType="linear"/>
+      <KeyFrameDouble frame="28" value="209.23622" interpolationType="linear"/>
+      <KeyFrameDouble frame="32" value="202.28676" interpolationType="linear"/>
+      <KeyFrameDouble frame="36" value="195.58679" interpolationType="linear"/>
+      <KeyFrameDouble frame="40" value="189.14268" interpolationType="linear"/>
+      <KeyFrameDouble frame="44" value="182.96138" interpolationType="linear"/>
+      <KeyFrameDouble frame="48" value="177.05057" interpolationType="linear"/>
+      <KeyFrameDouble frame="52" value="171.41877" interpolationType="linear"/>
+      <KeyFrameDouble frame="56" value="166.07553" interpolationType="linear"/>
+      <KeyFrameDouble frame="60" value="161.03165" interpolationType="linear"/>
+      <KeyFrameDouble frame="64" value="156.29949" interpolationType="linear"/>
+      <KeyFrameDouble frame="68" value="151.8934" interpolationType="linear"/>
+      <KeyFrameDouble frame="72" value="147.83037" interpolationType="linear"/>
+      <KeyFrameDouble frame="76" value="144.13097" interpolationType="linear"/>
+      <KeyFrameDouble frame="80" value="140.82086" interpolationType="linear"/>
+      <KeyFrameDouble frame="84" value="137.93349" interpolationType="linear"/>
+      <KeyFrameDouble frame="88" value="135.51536" interpolationType="linear"/>
+      <KeyFrameDouble frame="92" value="133.63845" interpolationType="linear"/>
+      <KeyFrameDouble frame="96" value="132.44411" interpolationType="linear"/>
+      <KeyFrameDouble frame="100" value="310.32759" interpolationType="linear"/>
+      <KeyFrameDouble frame="104" value="300.74123" interpolationType="linear"/>
+      <KeyFrameDouble frame="108" value="291.35517" interpolationType="linear"/>
+      <KeyFrameDouble frame="112" value="282.17231" interpolationType="linear"/>
+      <KeyFrameDouble frame="116" value="273.1957" interpolationType="linear"/>
+      <KeyFrameDouble frame="120" value="264.42855" interpolationType="linear"/>
+      <KeyFrameDouble frame="124" value="255.87423" interpolationType="linear"/>
+      <KeyFrameDouble frame="128" value="247.53636" interpolationType="linear"/>
+      <KeyFrameDouble frame="132" value="239.41873" interpolationType="linear"/>
+      <KeyFrameDouble frame="136" value="231.52541" interpolationType="linear"/>
+      <KeyFrameDouble frame="140" value="223.86073" interpolationType="linear"/>
+      <KeyFrameDouble frame="144" value="216.42934" interpolationType="linear"/>
+      <KeyFrameDouble frame="148" value="209.23622" interpolationType="linear"/>
+      <KeyFrameDouble frame="152" value="202.28676" interpolationType="linear"/>
+      <KeyFrameDouble frame="156" value="195.58679" interpolationType="linear"/>
+      <KeyFrameDouble frame="160" value="189.14268" interpolationType="linear"/>
+      <KeyFrameDouble frame="164" value="182.96138" interpolationType="linear"/>
+      <KeyFrameDouble frame="168" value="177.05057" interpolationType="linear"/>
+      <KeyFrameDouble frame="172" value="171.41877" interpolationType="linear"/>
+      <KeyFrameDouble frame="176" value="166.07553" interpolationType="linear"/>
+      <KeyFrameDouble frame="180" value="161.03165" interpolationType="linear"/>
+      <KeyFrameDouble frame="184" value="156.29949" interpolationType="linear"/>
+      <KeyFrameDouble frame="188" value="151.8934" interpolationType="linear"/>
+      <KeyFrameDouble frame="192" value="147.83037" interpolationType="linear"/>
+      <KeyFrameDouble frame="196" value="144.13097" interpolationType="linear"/>
+      <KeyFrameDouble frame="200" value="140.82086" interpolationType="linear"/>
+      <KeyFrameDouble frame="204" value="137.93349" interpolationType="linear"/>
+      <KeyFrameDouble frame="208" value="135.51536" interpolationType="linear"/>
+      <KeyFrameDouble frame="212" value="133.63845" interpolationType="linear"/>
+      <KeyFrameDouble frame="216" value="132.44411" interpolationType="linear"/>
+      <KeyFrameDouble frame="220" value="310.32759" interpolationType="linear"/>
+      <KeyFrameDouble frame="224" value="300.74123" interpolationType="linear"/>
+      <KeyFrameDouble frame="228" value="291.35517" interpolationType="linear"/>
+      <KeyFrameDouble frame="232" value="282.17231" interpolationType="linear"/>
+      <KeyFrameDouble frame="236" value="273.1957" interpolationType="linear"/>
+      <KeyFrameDouble frame="240" value="264.42855" interpolationType="linear"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:21">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="0.30162" interpolationType="linear"/>
+      <KeyFrameDouble frame="4" value="0.13397" interpolationType="linear"/>
+      <KeyFrameDouble frame="8" value="0.19266" interpolationType="linear"/>
+      <KeyFrameDouble frame="12" value="0.10421" interpolationType="linear"/>
+      <KeyFrameDouble frame="16" value="0.09656" interpolationType="linear"/>
+      <KeyFrameDouble frame="20" value="0.06619" interpolationType="linear"/>
+      <KeyFrameDouble frame="24" value="0.03136" interpolationType="linear"/>
+      <KeyFrameDouble frame="28" value="0.0182" interpolationType="linear"/>
+      <KeyFrameDouble frame="32" value="0.00887" interpolationType="linear"/>
+      <KeyFrameDouble frame="36" value="0.59746" interpolationType="linear"/>
+      <KeyFrameDouble frame="40" value="0.43779" interpolationType="linear"/>
+      <KeyFrameDouble frame="44" value="0.78597" interpolationType="linear"/>
+      <KeyFrameDouble frame="48" value="0.4278" interpolationType="linear"/>
+      <KeyFrameDouble frame="52" value="0.59286" interpolationType="linear"/>
+      <KeyFrameDouble frame="56" value="0.44583" interpolationType="linear"/>
+      <KeyFrameDouble frame="60" value="0.40513" interpolationType="linear"/>
+      <KeyFrameDouble frame="64" value="0.44306" interpolationType="linear"/>
+      <KeyFrameDouble frame="68" value="0.26276" interpolationType="linear"/>
+      <KeyFrameDouble frame="72" value="0.39362" interpolationType="linear"/>
+      <KeyFrameDouble frame="76" value="0.17748" interpolationType="linear"/>
+      <KeyFrameDouble frame="80" value="0.30162" interpolationType="linear"/>
+      <KeyFrameDouble frame="84" value="0.13397" interpolationType="linear"/>
+      <KeyFrameDouble frame="88" value="0.19266" interpolationType="linear"/>
+      <KeyFrameDouble frame="92" value="0.10421" interpolationType="linear"/>
+      <KeyFrameDouble frame="96" value="0.09656" interpolationType="linear"/>
+      <KeyFrameDouble frame="100" value="0.06619" interpolationType="linear"/>
+      <KeyFrameDouble frame="104" value="0.03136" interpolationType="linear"/>
+      <KeyFrameDouble frame="108" value="0.0182" interpolationType="linear"/>
+      <KeyFrameDouble frame="112" value="0.00887" interpolationType="linear"/>
+      <KeyFrameDouble frame="116" value="0.59746" interpolationType="linear"/>
+      <KeyFrameDouble frame="120" value="0.43779" interpolationType="linear"/>
+      <KeyFrameDouble frame="124" value="0.78597" interpolationType="linear"/>
+      <KeyFrameDouble frame="128" value="0.4278" interpolationType="linear"/>
+      <KeyFrameDouble frame="132" value="0.59286" interpolationType="linear"/>
+      <KeyFrameDouble frame="136" value="0.44583" interpolationType="linear"/>
+      <KeyFrameDouble frame="140" value="0.40513" interpolationType="linear"/>
+      <KeyFrameDouble frame="144" value="0.44306" interpolationType="linear"/>
+      <KeyFrameDouble frame="148" value="0.26276" interpolationType="linear"/>
+      <KeyFrameDouble frame="152" value="0.39362" interpolationType="linear"/>
+      <KeyFrameDouble frame="156" value="0.17748" interpolationType="linear"/>
+      <KeyFrameDouble frame="160" value="0.30162" interpolationType="linear"/>
+      <KeyFrameDouble frame="164" value="0.13397" interpolationType="linear"/>
+      <KeyFrameDouble frame="168" value="0.19266" interpolationType="linear"/>
+      <KeyFrameDouble frame="172" value="0.10421" interpolationType="linear"/>
+      <KeyFrameDouble frame="176" value="0.09656" interpolationType="linear"/>
+      <KeyFrameDouble frame="180" value="0.06619" interpolationType="linear"/>
+      <KeyFrameDouble frame="184" value="0.03136" interpolationType="linear"/>
+      <KeyFrameDouble frame="188" value="0.0182" interpolationType="linear"/>
+      <KeyFrameDouble frame="192" value="0.00887" interpolationType="linear"/>
+      <KeyFrameDouble frame="196" value="0.59746" interpolationType="linear"/>
+      <KeyFrameDouble frame="200" value="0.43779" interpolationType="linear"/>
+      <KeyFrameDouble frame="204" value="0.78597" interpolationType="linear"/>
+      <KeyFrameDouble frame="208" value="0.4278" interpolationType="linear"/>
+      <KeyFrameDouble frame="212" value="0.59286" interpolationType="linear"/>
+      <KeyFrameDouble frame="216" value="0.44583" interpolationType="linear"/>
+      <KeyFrameDouble frame="220" value="0.40513" interpolationType="linear"/>
+      <KeyFrameDouble frame="224" value="0.44306" interpolationType="linear"/>
+      <KeyFrameDouble frame="228" value="0.26276" interpolationType="linear"/>
+      <KeyFrameDouble frame="232" value="0.39362" interpolationType="linear"/>
+      <KeyFrameDouble frame="236" value="0.17748" interpolationType="linear"/>
+      <KeyFrameDouble frame="240" value="0.30162" interpolationType="linear"/>
+    </KeyedProperty>
+    <KeyedProperty property="x">
+      <KeyFrameDouble frame="0" value="155.73376" interpolationType="linear"/>
+      <KeyFrameDouble frame="4" value="157.20523" interpolationType="linear"/>
+      <KeyFrameDouble frame="8" value="156.17878" interpolationType="linear"/>
+      <KeyFrameDouble frame="12" value="152.64452" interpolationType="linear"/>
+      <KeyFrameDouble frame="16" value="148.74436" interpolationType="linear"/>
+      <KeyFrameDouble frame="20" value="147.01344" interpolationType="linear"/>
+      <KeyFrameDouble frame="24" value="148.30057" interpolationType="linear"/>
+      <KeyFrameDouble frame="28" value="151.08614" interpolationType="linear"/>
+      <KeyFrameDouble frame="32" value="178.45985" interpolationType="linear"/>
+      <KeyFrameDouble frame="36" value="175.45959" interpolationType="linear"/>
+      <KeyFrameDouble frame="40" value="170.44654" interpolationType="linear"/>
+      <KeyFrameDouble frame="44" value="165.93708" interpolationType="linear"/>
+      <KeyFrameDouble frame="48" value="164.08569" interpolationType="linear"/>
+      <KeyFrameDouble frame="52" value="164.90994" interpolationType="linear"/>
+      <KeyFrameDouble frame="56" value="166.27739" interpolationType="linear"/>
+      <KeyFrameDouble frame="60" value="165.66511" interpolationType="linear"/>
+      <KeyFrameDouble frame="64" value="162.24129" interpolationType="linear"/>
+      <KeyFrameDouble frame="68" value="157.55285" interpolationType="linear"/>
+      <KeyFrameDouble frame="72" value="154.2521" interpolationType="linear"/>
+      <KeyFrameDouble frame="76" value="153.91243" interpolationType="linear"/>
+      <KeyFrameDouble frame="80" value="155.73376" interpolationType="linear"/>
+      <KeyFrameDouble frame="84" value="157.20523" interpolationType="linear"/>
+      <KeyFrameDouble frame="88" value="156.17878" interpolationType="linear"/>
+      <KeyFrameDouble frame="92" value="152.64452" interpolationType="linear"/>
+      <KeyFrameDouble frame="96" value="148.74436" interpolationType="linear"/>
+      <KeyFrameDouble frame="100" value="147.01344" interpolationType="linear"/>
+      <KeyFrameDouble frame="104" value="148.30057" interpolationType="linear"/>
+      <KeyFrameDouble frame="108" value="151.08614" interpolationType="linear"/>
+      <KeyFrameDouble frame="112" value="178.45985" interpolationType="linear"/>
+      <KeyFrameDouble frame="116" value="175.45959" interpolationType="linear"/>
+      <KeyFrameDouble frame="120" value="170.44654" interpolationType="linear"/>
+      <KeyFrameDouble frame="124" value="165.93708" interpolationType="linear"/>
+      <KeyFrameDouble frame="128" value="164.08569" interpolationType="linear"/>
+      <KeyFrameDouble frame="132" value="164.90994" interpolationType="linear"/>
+      <KeyFrameDouble frame="136" value="166.27739" interpolationType="linear"/>
+      <KeyFrameDouble frame="140" value="165.66511" interpolationType="linear"/>
+      <KeyFrameDouble frame="144" value="162.24129" interpolationType="linear"/>
+      <KeyFrameDouble frame="148" value="157.55285" interpolationType="linear"/>
+      <KeyFrameDouble frame="152" value="154.2521" interpolationType="linear"/>
+      <KeyFrameDouble frame="156" value="153.91243" interpolationType="linear"/>
+      <KeyFrameDouble frame="160" value="155.73376" interpolationType="linear"/>
+      <KeyFrameDouble frame="164" value="157.20523" interpolationType="linear"/>
+      <KeyFrameDouble frame="168" value="156.17878" interpolationType="linear"/>
+      <KeyFrameDouble frame="172" value="152.64452" interpolationType="linear"/>
+      <KeyFrameDouble frame="176" value="148.74436" interpolationType="linear"/>
+      <KeyFrameDouble frame="180" value="147.01344" interpolationType="linear"/>
+      <KeyFrameDouble frame="184" value="148.30057" interpolationType="linear"/>
+      <KeyFrameDouble frame="188" value="151.08614" interpolationType="linear"/>
+      <KeyFrameDouble frame="192" value="178.45985" interpolationType="linear"/>
+      <KeyFrameDouble frame="196" value="175.45959" interpolationType="linear"/>
+      <KeyFrameDouble frame="200" value="170.44654" interpolationType="linear"/>
+      <KeyFrameDouble frame="204" value="165.93708" interpolationType="linear"/>
+      <KeyFrameDouble frame="208" value="164.08569" interpolationType="linear"/>
+      <KeyFrameDouble frame="212" value="164.90994" interpolationType="linear"/>
+      <KeyFrameDouble frame="216" value="166.27739" interpolationType="linear"/>
+      <KeyFrameDouble frame="220" value="165.66511" interpolationType="linear"/>
+      <KeyFrameDouble frame="224" value="162.24129" interpolationType="linear"/>
+      <KeyFrameDouble frame="228" value="157.55285" interpolationType="linear"/>
+      <KeyFrameDouble frame="232" value="154.2521" interpolationType="linear"/>
+      <KeyFrameDouble frame="236" value="153.91243" interpolationType="linear"/>
+      <KeyFrameDouble frame="240" value="155.73376" interpolationType="linear"/>
+    </KeyedProperty>
+    <KeyedProperty property="y">
+      <KeyFrameDouble frame="0" value="198.94649" interpolationType="linear"/>
+      <KeyFrameDouble frame="4" value="192.21432" interpolationType="linear"/>
+      <KeyFrameDouble frame="8" value="186.03848" interpolationType="linear"/>
+      <KeyFrameDouble frame="12" value="180.45472" interpolationType="linear"/>
+      <KeyFrameDouble frame="16" value="175.50844" interpolationType="linear"/>
+      <KeyFrameDouble frame="20" value="171.26029" interpolationType="linear"/>
+      <KeyFrameDouble frame="24" value="167.79804" interpolationType="linear"/>
+      <KeyFrameDouble frame="28" value="165.26863" interpolationType="linear"/>
+      <KeyFrameDouble frame="32" value="315.67262" interpolationType="linear"/>
+      <KeyFrameDouble frame="36" value="303.71119" interpolationType="linear"/>
+      <KeyFrameDouble frame="40" value="292.12223" interpolationType="linear"/>
+      <KeyFrameDouble frame="44" value="280.91389" interpolationType="linear"/>
+      <KeyFrameDouble frame="48" value="270.095" interpolationType="linear"/>
+      <KeyFrameDouble frame="52" value="259.67515" interpolationType="linear"/>
+      <KeyFrameDouble frame="56" value="249.6648" interpolationType="linear"/>
+      <KeyFrameDouble frame="60" value="240.07543" interpolationType="linear"/>
+      <KeyFrameDouble frame="64" value="230.91977" interpolationType="linear"/>
+      <KeyFrameDouble frame="68" value="222.21196" interpolationType="linear"/>
+      <KeyFrameDouble frame="72" value="213.96795" interpolationType="linear"/>
+      <KeyFrameDouble frame="76" value="206.20584" interpolationType="linear"/>
+      <KeyFrameDouble frame="80" value="198.94649" interpolationType="linear"/>
+      <KeyFrameDouble frame="84" value="192.21432" interpolationType="linear"/>
+      <KeyFrameDouble frame="88" value="186.03848" interpolationType="linear"/>
+      <KeyFrameDouble frame="92" value="180.45472" interpolationType="linear"/>
+      <KeyFrameDouble frame="96" value="175.50844" interpolationType="linear"/>
+      <KeyFrameDouble frame="100" value="171.26029" interpolationType="linear"/>
+      <KeyFrameDouble frame="104" value="167.79804" interpolationType="linear"/>
+      <KeyFrameDouble frame="108" value="165.26863" interpolationType="linear"/>
+      <KeyFrameDouble frame="112" value="315.67262" interpolationType="linear"/>
+      <KeyFrameDouble frame="116" value="303.71119" interpolationType="linear"/>
+      <KeyFrameDouble frame="120" value="292.12223" interpolationType="linear"/>
+      <KeyFrameDouble frame="124" value="280.91389" interpolationType="linear"/>
+      <KeyFrameDouble frame="128" value="270.095" interpolationType="linear"/>
+      <KeyFrameDouble frame="132" value="259.67515" interpolationType="linear"/>
+      <KeyFrameDouble frame="136" value="249.6648" interpolationType="linear"/>
+      <KeyFrameDouble frame="140" value="240.07543" interpolationType="linear"/>
+      <KeyFrameDouble frame="144" value="230.91977" interpolationType="linear"/>
+      <KeyFrameDouble frame="148" value="222.21196" interpolationType="linear"/>
+      <KeyFrameDouble frame="152" value="213.96795" interpolationType="linear"/>
+      <KeyFrameDouble frame="156" value="206.20584" interpolationType="linear"/>
+      <KeyFrameDouble frame="160" value="198.94649" interpolationType="linear"/>
+      <KeyFrameDouble frame="164" value="192.21432" interpolationType="linear"/>
+      <KeyFrameDouble frame="168" value="186.03848" interpolationType="linear"/>
+      <KeyFrameDouble frame="172" value="180.45472" interpolationType="linear"/>
+      <KeyFrameDouble frame="176" value="175.50844" interpolationType="linear"/>
+      <KeyFrameDouble frame="180" value="171.26029" interpolationType="linear"/>
+      <KeyFrameDouble frame="184" value="167.79804" interpolationType="linear"/>
+      <KeyFrameDouble frame="188" value="165.26863" interpolationType="linear"/>
+      <KeyFrameDouble frame="192" value="315.67262" interpolationType="linear"/>
+      <KeyFrameDouble frame="196" value="303.71119" interpolationType="linear"/>
+      <KeyFrameDouble frame="200" value="292.12223" interpolationType="linear"/>
+      <KeyFrameDouble frame="204" value="280.91389" interpolationType="linear"/>
+      <KeyFrameDouble frame="208" value="270.095" interpolationType="linear"/>
+      <KeyFrameDouble frame="212" value="259.67515" interpolationType="linear"/>
+      <KeyFrameDouble frame="216" value="249.6648" interpolationType="linear"/>
+      <KeyFrameDouble frame="220" value="240.07543" interpolationType="linear"/>
+      <KeyFrameDouble frame="224" value="230.91977" interpolationType="linear"/>
+      <KeyFrameDouble frame="228" value="222.21196" interpolationType="linear"/>
+      <KeyFrameDouble frame="232" value="213.96795" interpolationType="linear"/>
+      <KeyFrameDouble frame="236" value="206.20584" interpolationType="linear"/>
+      <KeyFrameDouble frame="240" value="198.94649" interpolationType="linear"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:22">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="0.1855" interpolationType="linear"/>
+      <KeyFrameDouble frame="4" value="0.14341" interpolationType="linear"/>
+      <KeyFrameDouble frame="8" value="0.08973" interpolationType="linear"/>
+      <KeyFrameDouble frame="12" value="0.07381" interpolationType="linear"/>
+      <KeyFrameDouble frame="16" value="0.09527" interpolationType="linear"/>
+      <KeyFrameDouble frame="20" value="0.11266" interpolationType="linear"/>
+      <KeyFrameDouble frame="24" value="0.09697" interpolationType="linear"/>
+      <KeyFrameDouble frame="28" value="0.06167" interpolationType="linear"/>
+      <KeyFrameDouble frame="32" value="0.03918" interpolationType="linear"/>
+      <KeyFrameDouble frame="36" value="0.04063" interpolationType="linear"/>
+      <KeyFrameDouble frame="40" value="0.04858" interpolationType="linear"/>
+      <KeyFrameDouble frame="44" value="0.04381" interpolationType="linear"/>
+      <KeyFrameDouble frame="48" value="0.02744" interpolationType="linear"/>
+      <KeyFrameDouble frame="52" value="0.01341" interpolationType="linear"/>
+      <KeyFrameDouble frame="56" value="0.00814" interpolationType="linear"/>
+      <KeyFrameDouble frame="60" value="0.0059" interpolationType="linear"/>
+      <KeyFrameDouble frame="64" value="0.00157" interpolationType="linear"/>
+      <KeyFrameDouble frame="68" value="0.10982" interpolationType="linear"/>
+      <KeyFrameDouble frame="72" value="0.2092" interpolationType="linear"/>
+      <KeyFrameDouble frame="76" value="0.25364" interpolationType="linear"/>
+      <KeyFrameDouble frame="80" value="0.43849" interpolationType="linear"/>
+      <KeyFrameDouble frame="84" value="0.78101" interpolationType="linear"/>
+      <KeyFrameDouble frame="88" value="0.87315" interpolationType="linear"/>
+      <KeyFrameDouble frame="92" value="0.67766" interpolationType="linear"/>
+      <KeyFrameDouble frame="96" value="0.45288" interpolationType="linear"/>
+      <KeyFrameDouble frame="100" value="0.44263" interpolationType="linear"/>
+      <KeyFrameDouble frame="104" value="0.6303" interpolationType="linear"/>
+      <KeyFrameDouble frame="108" value="0.77077" interpolationType="linear"/>
+      <KeyFrameDouble frame="112" value="0.68603" interpolationType="linear"/>
+      <KeyFrameDouble frame="116" value="0.46811" interpolationType="linear"/>
+      <KeyFrameDouble frame="120" value="0.35849" interpolationType="linear"/>
+      <KeyFrameDouble frame="124" value="0.46062" interpolationType="linear"/>
+      <KeyFrameDouble frame="128" value="0.62752" interpolationType="linear"/>
+      <KeyFrameDouble frame="132" value="0.64566" interpolationType="linear"/>
+      <KeyFrameDouble frame="136" value="0.48557" interpolationType="linear"/>
+      <KeyFrameDouble frame="140" value="0.32542" interpolationType="linear"/>
+      <KeyFrameDouble frame="144" value="0.33297" interpolationType="linear"/>
+      <KeyFrameDouble frame="148" value="0.47254" interpolationType="linear"/>
+      <KeyFrameDouble frame="152" value="0.55862" interpolationType="linear"/>
+      <KeyFrameDouble frame="156" value="0.47925" interpolationType="linear"/>
+      <KeyFrameDouble frame="160" value="0.32035" interpolationType="linear"/>
+      <KeyFrameDouble frame="164" value="0.25367" interpolationType="linear"/>
+      <KeyFrameDouble frame="168" value="0.33331" interpolationType="linear"/>
+      <KeyFrameDouble frame="172" value="0.44166" interpolationType="linear"/>
+      <KeyFrameDouble frame="176" value="0.43682" interpolationType="linear"/>
+      <KeyFrameDouble frame="180" value="0.31741" interpolationType="linear"/>
+      <KeyFrameDouble frame="184" value="0.21351" interpolationType="linear"/>
+      <KeyFrameDouble frame="188" value="0.2273" interpolationType="linear"/>
+      <KeyFrameDouble frame="192" value="0.31825" interpolationType="linear"/>
+      <KeyFrameDouble frame="196" value="0.36128" interpolationType="linear"/>
+      <KeyFrameDouble frame="200" value="0.29701" interpolationType="linear"/>
+      <KeyFrameDouble frame="204" value="0.19383" interpolationType="linear"/>
+      <KeyFrameDouble frame="208" value="0.15816" interpolationType="linear"/>
+      <KeyFrameDouble frame="212" value="0.2096" interpolationType="linear"/>
+      <KeyFrameDouble frame="216" value="0.26712" interpolationType="linear"/>
+      <KeyFrameDouble frame="220" value="0.25143" interpolationType="linear"/>
+      <KeyFrameDouble frame="224" value="0.17488" interpolationType="linear"/>
+      <KeyFrameDouble frame="228" value="0.1173" interpolationType="linear"/>
+      <KeyFrameDouble frame="232" value="0.12788" interpolationType="linear"/>
+      <KeyFrameDouble frame="236" value="0.17323" interpolationType="linear"/>
+      <KeyFrameDouble frame="240" value="0.1855" interpolationType="linear"/>
+    </KeyedProperty>
+    <KeyedProperty property="x">
+      <KeyFrameDouble frame="0" value="204.28003" interpolationType="linear"/>
+      <KeyFrameDouble frame="4" value="205.25182" interpolationType="linear"/>
+      <KeyFrameDouble frame="8" value="206.96305" interpolationType="linear"/>
+      <KeyFrameDouble frame="12" value="209.26993" interpolationType="linear"/>
+      <KeyFrameDouble frame="16" value="211.96937" interpolationType="linear"/>
+      <KeyFrameDouble frame="20" value="214.81881" interpolationType="linear"/>
+      <KeyFrameDouble frame="24" value="217.55992" interpolationType="linear"/>
+      <KeyFrameDouble frame="28" value="219.94388" interpolationType="linear"/>
+      <KeyFrameDouble frame="32" value="221.75563" interpolationType="linear"/>
+      <KeyFrameDouble frame="36" value="222.83489" interpolationType="linear"/>
+      <KeyFrameDouble frame="40" value="223.09179" interpolationType="linear"/>
+      <KeyFrameDouble frame="44" value="222.51551" interpolationType="linear"/>
+      <KeyFrameDouble frame="48" value="221.17528" interpolationType="linear"/>
+      <KeyFrameDouble frame="52" value="219.21334" interpolationType="linear"/>
+      <KeyFrameDouble frame="56" value="216.83074" interpolationType="linear"/>
+      <KeyFrameDouble frame="60" value="214.26697" interpolationType="linear"/>
+      <KeyFrameDouble frame="64" value="211.77465" interpolationType="linear"/>
+      <KeyFrameDouble frame="68" value="188.73659" interpolationType="linear"/>
+      <KeyFrameDouble frame="72" value="187.66347" interpolationType="linear"/>
+      <KeyFrameDouble frame="76" value="187.30474" interpolationType="linear"/>
+      <KeyFrameDouble frame="80" value="187.74959" interpolationType="linear"/>
+      <KeyFrameDouble frame="84" value="189.008" interpolationType="linear"/>
+      <KeyFrameDouble frame="88" value="191.00975" interpolationType="linear"/>
+      <KeyFrameDouble frame="92" value="193.61126" interpolationType="linear"/>
+      <KeyFrameDouble frame="96" value="196.6097" interpolationType="linear"/>
+      <KeyFrameDouble frame="100" value="199.76278" interpolationType="linear"/>
+      <KeyFrameDouble frame="104" value="202.81251" interpolationType="linear"/>
+      <KeyFrameDouble frame="108" value="205.5104" interpolationType="linear"/>
+      <KeyFrameDouble frame="112" value="207.64182" interpolationType="linear"/>
+      <KeyFrameDouble frame="116" value="209.047" interpolationType="linear"/>
+      <KeyFrameDouble frame="120" value="209.63665" interpolationType="linear"/>
+      <KeyFrameDouble frame="124" value="209.40069" interpolationType="linear"/>
+      <KeyFrameDouble frame="128" value="208.40926" interpolationType="linear"/>
+      <KeyFrameDouble frame="132" value="206.80581" interpolationType="linear"/>
+      <KeyFrameDouble frame="136" value="204.79309" interpolationType="linear"/>
+      <KeyFrameDouble frame="140" value="202.61328" interpolationType="linear"/>
+      <KeyFrameDouble frame="144" value="200.52428" interpolationType="linear"/>
+      <KeyFrameDouble frame="148" value="198.77444" interpolationType="linear"/>
+      <KeyFrameDouble frame="152" value="197.57828" interpolationType="linear"/>
+      <KeyFrameDouble frame="156" value="197.09546" interpolationType="linear"/>
+      <KeyFrameDouble frame="160" value="197.41515" interpolationType="linear"/>
+      <KeyFrameDouble frame="164" value="198.54729" interpolationType="linear"/>
+      <KeyFrameDouble frame="168" value="200.42162" interpolationType="linear"/>
+      <KeyFrameDouble frame="172" value="202.89455" interpolationType="linear"/>
+      <KeyFrameDouble frame="176" value="205.76317" interpolationType="linear"/>
+      <KeyFrameDouble frame="180" value="208.78518" interpolationType="linear"/>
+      <KeyFrameDouble frame="184" value="211.70252" interpolationType="linear"/>
+      <KeyFrameDouble frame="188" value="214.26666" interpolationType="linear"/>
+      <KeyFrameDouble frame="192" value="216.26294" interpolationType="linear"/>
+      <KeyFrameDouble frame="196" value="217.53151" interpolationType="linear"/>
+      <KeyFrameDouble frame="200" value="217.98303" interpolationType="linear"/>
+      <KeyFrameDouble frame="204" value="217.60735" interpolationType="linear"/>
+      <KeyFrameDouble frame="208" value="216.47456" interpolationType="linear"/>
+      <KeyFrameDouble frame="212" value="214.72802" interpolationType="linear"/>
+      <KeyFrameDouble frame="216" value="212.57042" interpolationType="linear"/>
+      <KeyFrameDouble frame="220" value="210.24384" interpolationType="linear"/>
+      <KeyFrameDouble frame="224" value="208.00608" interpolationType="linear"/>
+      <KeyFrameDouble frame="228" value="206.10542" interpolationType="linear"/>
+      <KeyFrameDouble frame="232" value="204.75625" interpolationType="linear"/>
+      <KeyFrameDouble frame="236" value="204.1181" interpolationType="linear"/>
+      <KeyFrameDouble frame="240" value="204.28003" interpolationType="linear"/>
+    </KeyedProperty>
+    <KeyedProperty property="y">
+      <KeyFrameDouble frame="0" value="176.97735" interpolationType="linear"/>
+      <KeyFrameDouble frame="4" value="175.06414" interpolationType="linear"/>
+      <KeyFrameDouble frame="8" value="173.22396" interpolationType="linear"/>
+      <KeyFrameDouble frame="12" value="171.4588" interpolationType="linear"/>
+      <KeyFrameDouble frame="16" value="169.77085" interpolationType="linear"/>
+      <KeyFrameDouble frame="20" value="168.16254" interpolationType="linear"/>
+      <KeyFrameDouble frame="24" value="166.6366" interpolationType="linear"/>
+      <KeyFrameDouble frame="28" value="165.1961" interpolationType="linear"/>
+      <KeyFrameDouble frame="32" value="163.84457" interpolationType="linear"/>
+      <KeyFrameDouble frame="36" value="162.58611" interpolationType="linear"/>
+      <KeyFrameDouble frame="40" value="161.42556" interpolationType="linear"/>
+      <KeyFrameDouble frame="44" value="160.36879" interpolationType="linear"/>
+      <KeyFrameDouble frame="48" value="159.42311" interpolationType="linear"/>
+      <KeyFrameDouble frame="52" value="158.59806" interpolationType="linear"/>
+      <KeyFrameDouble frame="56" value="157.90688" interpolationType="linear"/>
+      <KeyFrameDouble frame="60" value="157.37005" interpolationType="linear"/>
+      <KeyFrameDouble frame="64" value="157.02774" interpolationType="linear"/>
+      <KeyFrameDouble frame="68" value="313.56248" interpolationType="linear"/>
+      <KeyFrameDouble frame="72" value="309.36751" interpolationType="linear"/>
+      <KeyFrameDouble frame="76" value="305.21541" interpolationType="linear"/>
+      <KeyFrameDouble frame="80" value="301.10647" interpolationType="linear"/>
+      <KeyFrameDouble frame="84" value="297.04099" interpolationType="linear"/>
+      <KeyFrameDouble frame="88" value="293.01928" interpolationType="linear"/>
+      <KeyFrameDouble frame="92" value="289.04167" interpolationType="linear"/>
+      <KeyFrameDouble frame="96" value="285.10849" interpolationType="linear"/>
+      <KeyFrameDouble frame="100" value="281.22007" interpolationType="linear"/>
+      <KeyFrameDouble frame="104" value="277.37676" interpolationType="linear"/>
+      <KeyFrameDouble frame="108" value="273.5789" interpolationType="linear"/>
+      <KeyFrameDouble frame="112" value="269.82688" interpolationType="linear"/>
+      <KeyFrameDouble frame="116" value="266.12107" interpolationType="linear"/>
+      <KeyFrameDouble frame="120" value="262.46184" interpolationType="linear"/>
+      <KeyFrameDouble frame="124" value="258.84961" interpolationType="linear"/>
+      <KeyFrameDouble frame="128" value="255.28478" interpolationType="linear"/>
+      <KeyFrameDouble frame="132" value="251.76778" interpolationType="linear"/>
+      <KeyFrameDouble frame="136" value="248.29904" interpolationType="linear"/>
+      <KeyFrameDouble frame="140" value="244.87902" interpolationType="linear"/>
+      <KeyFrameDouble frame="144" value="241.50819" interpolationType="linear"/>
+      <KeyFrameDouble frame="148" value="238.18702" interpolationType="linear"/>
+      <KeyFrameDouble frame="152" value="234.91601" interpolationType="linear"/>
+      <KeyFrameDouble frame="156" value="231.6957" interpolationType="linear"/>
+      <KeyFrameDouble frame="160" value="228.5266" interpolationType="linear"/>
+      <KeyFrameDouble frame="164" value="225.40929" interpolationType="linear"/>
+      <KeyFrameDouble frame="168" value="222.34433" interpolationType="linear"/>
+      <KeyFrameDouble frame="172" value="219.33234" interpolationType="linear"/>
+      <KeyFrameDouble frame="176" value="216.37395" interpolationType="linear"/>
+      <KeyFrameDouble frame="180" value="213.4698" interpolationType="linear"/>
+      <KeyFrameDouble frame="184" value="210.62058" interpolationType="linear"/>
+      <KeyFrameDouble frame="188" value="207.82701" interpolationType="linear"/>
+      <KeyFrameDouble frame="192" value="205.08984" interpolationType="linear"/>
+      <KeyFrameDouble frame="196" value="202.40985" interpolationType="linear"/>
+      <KeyFrameDouble frame="200" value="199.78787" interpolationType="linear"/>
+      <KeyFrameDouble frame="204" value="197.22476" interpolationType="linear"/>
+      <KeyFrameDouble frame="208" value="194.72145" interpolationType="linear"/>
+      <KeyFrameDouble frame="212" value="192.27889" interpolationType="linear"/>
+      <KeyFrameDouble frame="216" value="189.89812" interpolationType="linear"/>
+      <KeyFrameDouble frame="220" value="187.58023" interpolationType="linear"/>
+      <KeyFrameDouble frame="224" value="185.32636" interpolationType="linear"/>
+      <KeyFrameDouble frame="228" value="183.13777" interpolationType="linear"/>
+      <KeyFrameDouble frame="232" value="181.01577" interpolationType="linear"/>
+      <KeyFrameDouble frame="236" value="178.96178" interpolationType="linear"/>
+      <KeyFrameDouble frame="240" value="176.97735" interpolationType="linear"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:23">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="0.43024" interpolationType="linear"/>
+      <KeyFrameDouble frame="4" value="0.43717" interpolationType="linear"/>
+      <KeyFrameDouble frame="8" value="0.66786" interpolationType="linear"/>
+      <KeyFrameDouble frame="12" value="0.76248" interpolationType="linear"/>
+      <KeyFrameDouble frame="16" value="0.39277" interpolationType="linear"/>
+      <KeyFrameDouble frame="20" value="0.67912" interpolationType="linear"/>
+      <KeyFrameDouble frame="24" value="0.55162" interpolationType="linear"/>
+      <KeyFrameDouble frame="28" value="0.36141" interpolationType="linear"/>
+      <KeyFrameDouble frame="32" value="0.62116" interpolationType="linear"/>
+      <KeyFrameDouble frame="36" value="0.37043" interpolationType="linear"/>
+      <KeyFrameDouble frame="40" value="0.36564" interpolationType="linear"/>
+      <KeyFrameDouble frame="44" value="0.50184" interpolationType="linear"/>
+      <KeyFrameDouble frame="48" value="0.249" interpolationType="linear"/>
+      <KeyFrameDouble frame="52" value="0.35983" interpolationType="linear"/>
+      <KeyFrameDouble frame="56" value="0.35508" interpolationType="linear"/>
+      <KeyFrameDouble frame="60" value="0.18564" interpolationType="linear"/>
+      <KeyFrameDouble frame="64" value="0.31687" interpolationType="linear"/>
+      <KeyFrameDouble frame="68" value="0.21997" interpolationType="linear"/>
+      <KeyFrameDouble frame="72" value="0.15511" interpolationType="linear"/>
+      <KeyFrameDouble frame="76" value="0.23698" interpolationType="linear"/>
+      <KeyFrameDouble frame="80" value="0.12136" interpolationType="linear"/>
+      <KeyFrameDouble frame="84" value="0.12676" interpolationType="linear"/>
+      <KeyFrameDouble frame="88" value="0.14185" interpolationType="linear"/>
+      <KeyFrameDouble frame="92" value="0.06138" interpolationType="linear"/>
+      <KeyFrameDouble frame="96" value="0.08267" interpolationType="linear"/>
+      <KeyFrameDouble frame="100" value="0.05902" interpolationType="linear"/>
+      <KeyFrameDouble frame="104" value="0.02502" interpolationType="linear"/>
+      <KeyFrameDouble frame="108" value="0.02722" interpolationType="linear"/>
+      <KeyFrameDouble frame="112" value="0.00724" interpolationType="linear"/>
+      <KeyFrameDouble frame="116" value="0.02257" interpolationType="linear"/>
+      <KeyFrameDouble frame="120" value="0.43024" interpolationType="linear"/>
+      <KeyFrameDouble frame="124" value="0.43717" interpolationType="linear"/>
+      <KeyFrameDouble frame="128" value="0.66786" interpolationType="linear"/>
+      <KeyFrameDouble frame="132" value="0.76248" interpolationType="linear"/>
+      <KeyFrameDouble frame="136" value="0.39277" interpolationType="linear"/>
+      <KeyFrameDouble frame="140" value="0.67912" interpolationType="linear"/>
+      <KeyFrameDouble frame="144" value="0.55162" interpolationType="linear"/>
+      <KeyFrameDouble frame="148" value="0.36141" interpolationType="linear"/>
+      <KeyFrameDouble frame="152" value="0.62116" interpolationType="linear"/>
+      <KeyFrameDouble frame="156" value="0.37043" interpolationType="linear"/>
+      <KeyFrameDouble frame="160" value="0.36564" interpolationType="linear"/>
+      <KeyFrameDouble frame="164" value="0.50184" interpolationType="linear"/>
+      <KeyFrameDouble frame="168" value="0.249" interpolationType="linear"/>
+      <KeyFrameDouble frame="172" value="0.35983" interpolationType="linear"/>
+      <KeyFrameDouble frame="176" value="0.35508" interpolationType="linear"/>
+      <KeyFrameDouble frame="180" value="0.18564" interpolationType="linear"/>
+      <KeyFrameDouble frame="184" value="0.31687" interpolationType="linear"/>
+      <KeyFrameDouble frame="188" value="0.21997" interpolationType="linear"/>
+      <KeyFrameDouble frame="192" value="0.15511" interpolationType="linear"/>
+      <KeyFrameDouble frame="196" value="0.23698" interpolationType="linear"/>
+      <KeyFrameDouble frame="200" value="0.12136" interpolationType="linear"/>
+      <KeyFrameDouble frame="204" value="0.12676" interpolationType="linear"/>
+      <KeyFrameDouble frame="208" value="0.14185" interpolationType="linear"/>
+      <KeyFrameDouble frame="212" value="0.06138" interpolationType="linear"/>
+      <KeyFrameDouble frame="216" value="0.08267" interpolationType="linear"/>
+      <KeyFrameDouble frame="220" value="0.05902" interpolationType="linear"/>
+      <KeyFrameDouble frame="224" value="0.02502" interpolationType="linear"/>
+      <KeyFrameDouble frame="228" value="0.02722" interpolationType="linear"/>
+      <KeyFrameDouble frame="232" value="0.00724" interpolationType="linear"/>
+      <KeyFrameDouble frame="236" value="0.02257" interpolationType="linear"/>
+      <KeyFrameDouble frame="240" value="0.43024" interpolationType="linear"/>
+    </KeyedProperty>
+    <KeyedProperty property="x">
+      <KeyFrameDouble frame="0" value="238.71197" interpolationType="linear"/>
+      <KeyFrameDouble frame="4" value="243.3147" interpolationType="linear"/>
+      <KeyFrameDouble frame="8" value="244.99635" interpolationType="linear"/>
+      <KeyFrameDouble frame="12" value="243.3554" interpolationType="linear"/>
+      <KeyFrameDouble frame="16" value="239.25414" interpolationType="linear"/>
+      <KeyFrameDouble frame="20" value="234.48919" interpolationType="linear"/>
+      <KeyFrameDouble frame="24" value="231.10518" interpolationType="linear"/>
+      <KeyFrameDouble frame="28" value="230.61371" interpolationType="linear"/>
+      <KeyFrameDouble frame="32" value="233.4158" interpolationType="linear"/>
+      <KeyFrameDouble frame="36" value="238.64869" interpolationType="linear"/>
+      <KeyFrameDouble frame="40" value="244.51522" interpolationType="linear"/>
+      <KeyFrameDouble frame="44" value="248.9702" interpolationType="linear"/>
+      <KeyFrameDouble frame="48" value="250.50143" interpolationType="linear"/>
+      <KeyFrameDouble frame="52" value="248.70722" interpolationType="linear"/>
+      <KeyFrameDouble frame="56" value="244.44965" interpolationType="linear"/>
+      <KeyFrameDouble frame="60" value="239.52512" interpolationType="linear"/>
+      <KeyFrameDouble frame="64" value="235.97801" interpolationType="linear"/>
+      <KeyFrameDouble frame="68" value="235.31959" interpolationType="linear"/>
+      <KeyFrameDouble frame="72" value="237.95057" interpolationType="linear"/>
+      <KeyFrameDouble frame="76" value="243.00776" interpolationType="linear"/>
+      <KeyFrameDouble frame="80" value="248.69354" interpolationType="linear"/>
+      <KeyFrameDouble frame="84" value="252.96213" interpolationType="linear"/>
+      <KeyFrameDouble frame="88" value="254.30062" interpolationType="linear"/>
+      <KeyFrameDouble frame="92" value="252.30645" interpolationType="linear"/>
+      <KeyFrameDouble frame="96" value="247.84054" interpolationType="linear"/>
+      <KeyFrameDouble frame="100" value="242.69777" interpolationType="linear"/>
+      <KeyFrameDouble frame="104" value="238.92034" interpolationType="linear"/>
+      <KeyFrameDouble frame="108" value="238.01623" interpolationType="linear"/>
+      <KeyFrameDouble frame="112" value="240.38017" interpolationType="linear"/>
+      <KeyFrameDouble frame="116" value="232.70019" interpolationType="linear"/>
+      <KeyFrameDouble frame="120" value="238.71197" interpolationType="linear"/>
+      <KeyFrameDouble frame="124" value="243.3147" interpolationType="linear"/>
+      <KeyFrameDouble frame="128" value="244.99635" interpolationType="linear"/>
+      <KeyFrameDouble frame="132" value="243.3554" interpolationType="linear"/>
+      <KeyFrameDouble frame="136" value="239.25414" interpolationType="linear"/>
+      <KeyFrameDouble frame="140" value="234.48919" interpolationType="linear"/>
+      <KeyFrameDouble frame="144" value="231.10518" interpolationType="linear"/>
+      <KeyFrameDouble frame="148" value="230.61371" interpolationType="linear"/>
+      <KeyFrameDouble frame="152" value="233.4158" interpolationType="linear"/>
+      <KeyFrameDouble frame="156" value="238.64869" interpolationType="linear"/>
+      <KeyFrameDouble frame="160" value="244.51522" interpolationType="linear"/>
+      <KeyFrameDouble frame="164" value="248.9702" interpolationType="linear"/>
+      <KeyFrameDouble frame="168" value="250.50143" interpolationType="linear"/>
+      <KeyFrameDouble frame="172" value="248.70722" interpolationType="linear"/>
+      <KeyFrameDouble frame="176" value="244.44965" interpolationType="linear"/>
+      <KeyFrameDouble frame="180" value="239.52512" interpolationType="linear"/>
+      <KeyFrameDouble frame="184" value="235.97801" interpolationType="linear"/>
+      <KeyFrameDouble frame="188" value="235.31959" interpolationType="linear"/>
+      <KeyFrameDouble frame="192" value="237.95057" interpolationType="linear"/>
+      <KeyFrameDouble frame="196" value="243.00776" interpolationType="linear"/>
+      <KeyFrameDouble frame="200" value="248.69354" interpolationType="linear"/>
+      <KeyFrameDouble frame="204" value="252.96213" interpolationType="linear"/>
+      <KeyFrameDouble frame="208" value="254.30062" interpolationType="linear"/>
+      <KeyFrameDouble frame="212" value="252.30645" interpolationType="linear"/>
+      <KeyFrameDouble frame="216" value="247.84054" interpolationType="linear"/>
+      <KeyFrameDouble frame="220" value="242.69777" interpolationType="linear"/>
+      <KeyFrameDouble frame="224" value="238.92034" interpolationType="linear"/>
+      <KeyFrameDouble frame="228" value="238.01623" interpolationType="linear"/>
+      <KeyFrameDouble frame="232" value="240.38017" interpolationType="linear"/>
+      <KeyFrameDouble frame="236" value="232.70019" interpolationType="linear"/>
+      <KeyFrameDouble frame="240" value="238.71197" interpolationType="linear"/>
+    </KeyedProperty>
+    <KeyedProperty property="y">
+      <KeyFrameDouble frame="0" value="304.25837" interpolationType="linear"/>
+      <KeyFrameDouble frame="4" value="293.69587" interpolationType="linear"/>
+      <KeyFrameDouble frame="8" value="283.35804" interpolationType="linear"/>
+      <KeyFrameDouble frame="12" value="273.24817" interpolationType="linear"/>
+      <KeyFrameDouble frame="16" value="263.36974" interpolationType="linear"/>
+      <KeyFrameDouble frame="20" value="253.72644" interpolationType="linear"/>
+      <KeyFrameDouble frame="24" value="244.32214" interpolationType="linear"/>
+      <KeyFrameDouble frame="28" value="235.16097" interpolationType="linear"/>
+      <KeyFrameDouble frame="32" value="226.24731" interpolationType="linear"/>
+      <KeyFrameDouble frame="36" value="217.58582" interpolationType="linear"/>
+      <KeyFrameDouble frame="40" value="209.18151" interpolationType="linear"/>
+      <KeyFrameDouble frame="44" value="201.03973" interpolationType="linear"/>
+      <KeyFrameDouble frame="48" value="193.16625" interpolationType="linear"/>
+      <KeyFrameDouble frame="52" value="185.56731" interpolationType="linear"/>
+      <KeyFrameDouble frame="56" value="178.2497" interpolationType="linear"/>
+      <KeyFrameDouble frame="60" value="171.22082" interpolationType="linear"/>
+      <KeyFrameDouble frame="64" value="164.48882" interpolationType="linear"/>
+      <KeyFrameDouble frame="68" value="158.06268" interpolationType="linear"/>
+      <KeyFrameDouble frame="72" value="151.95246" interpolationType="linear"/>
+      <KeyFrameDouble frame="76" value="146.16945" interpolationType="linear"/>
+      <KeyFrameDouble frame="80" value="140.7265" interpolationType="linear"/>
+      <KeyFrameDouble frame="84" value="135.63844" interpolationType="linear"/>
+      <KeyFrameDouble frame="88" value="130.92262" interpolationType="linear"/>
+      <KeyFrameDouble frame="92" value="126.5998" interpolationType="linear"/>
+      <KeyFrameDouble frame="96" value="122.6955" interpolationType="linear"/>
+      <KeyFrameDouble frame="100" value="119.24217" interpolationType="linear"/>
+      <KeyFrameDouble frame="104" value="116.28339" interpolationType="linear"/>
+      <KeyFrameDouble frame="108" value="113.88256" interpolationType="linear"/>
+      <KeyFrameDouble frame="112" value="112.14728" interpolationType="linear"/>
+      <KeyFrameDouble frame="116" value="315.04238" interpolationType="linear"/>
+      <KeyFrameDouble frame="120" value="304.25837" interpolationType="linear"/>
+      <KeyFrameDouble frame="124" value="293.69587" interpolationType="linear"/>
+      <KeyFrameDouble frame="128" value="283.35804" interpolationType="linear"/>
+      <KeyFrameDouble frame="132" value="273.24817" interpolationType="linear"/>
+      <KeyFrameDouble frame="136" value="263.36974" interpolationType="linear"/>
+      <KeyFrameDouble frame="140" value="253.72644" interpolationType="linear"/>
+      <KeyFrameDouble frame="144" value="244.32214" interpolationType="linear"/>
+      <KeyFrameDouble frame="148" value="235.16097" interpolationType="linear"/>
+      <KeyFrameDouble frame="152" value="226.24731" interpolationType="linear"/>
+      <KeyFrameDouble frame="156" value="217.58582" interpolationType="linear"/>
+      <KeyFrameDouble frame="160" value="209.18151" interpolationType="linear"/>
+      <KeyFrameDouble frame="164" value="201.03973" interpolationType="linear"/>
+      <KeyFrameDouble frame="168" value="193.16625" interpolationType="linear"/>
+      <KeyFrameDouble frame="172" value="185.56731" interpolationType="linear"/>
+      <KeyFrameDouble frame="176" value="178.2497" interpolationType="linear"/>
+      <KeyFrameDouble frame="180" value="171.22082" interpolationType="linear"/>
+      <KeyFrameDouble frame="184" value="164.48882" interpolationType="linear"/>
+      <KeyFrameDouble frame="188" value="158.06268" interpolationType="linear"/>
+      <KeyFrameDouble frame="192" value="151.95246" interpolationType="linear"/>
+      <KeyFrameDouble frame="196" value="146.16945" interpolationType="linear"/>
+      <KeyFrameDouble frame="200" value="140.7265" interpolationType="linear"/>
+      <KeyFrameDouble frame="204" value="135.63844" interpolationType="linear"/>
+      <KeyFrameDouble frame="208" value="130.92262" interpolationType="linear"/>
+      <KeyFrameDouble frame="212" value="126.5998" interpolationType="linear"/>
+      <KeyFrameDouble frame="216" value="122.6955" interpolationType="linear"/>
+      <KeyFrameDouble frame="220" value="119.24217" interpolationType="linear"/>
+      <KeyFrameDouble frame="224" value="116.28339" interpolationType="linear"/>
+      <KeyFrameDouble frame="228" value="113.88256" interpolationType="linear"/>
+      <KeyFrameDouble frame="232" value="112.14728" interpolationType="linear"/>
+      <KeyFrameDouble frame="236" value="315.04238" interpolationType="linear"/>
+      <KeyFrameDouble frame="240" value="304.25837" interpolationType="linear"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:24">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="0.31026" interpolationType="linear"/>
+      <KeyFrameDouble frame="4" value="0.16908" interpolationType="linear"/>
+      <KeyFrameDouble frame="8" value="0.28701" interpolationType="linear"/>
+      <KeyFrameDouble frame="12" value="0.18488" interpolationType="linear"/>
+      <KeyFrameDouble frame="16" value="0.14059" interpolationType="linear"/>
+      <KeyFrameDouble frame="20" value="0.20252" interpolationType="linear"/>
+      <KeyFrameDouble frame="24" value="0.09784" interpolationType="linear"/>
+      <KeyFrameDouble frame="28" value="0.10867" interpolationType="linear"/>
+      <KeyFrameDouble frame="32" value="0.11033" interpolationType="linear"/>
+      <KeyFrameDouble frame="36" value="0.04619" interpolationType="linear"/>
+      <KeyFrameDouble frame="40" value="0.06093" interpolationType="linear"/>
+      <KeyFrameDouble frame="44" value="0.03662" interpolationType="linear"/>
+      <KeyFrameDouble frame="48" value="0.01368" interpolationType="linear"/>
+      <KeyFrameDouble frame="52" value="0.00876" interpolationType="linear"/>
+      <KeyFrameDouble frame="56" value="0.05581" interpolationType="linear"/>
+      <KeyFrameDouble frame="60" value="0.30924" interpolationType="linear"/>
+      <KeyFrameDouble frame="64" value="0.823" interpolationType="linear"/>
+      <KeyFrameDouble frame="68" value="0.46073" interpolationType="linear"/>
+      <KeyFrameDouble frame="72" value="0.65857" interpolationType="linear"/>
+      <KeyFrameDouble frame="76" value="0.70028" interpolationType="linear"/>
+      <KeyFrameDouble frame="80" value="0.37086" interpolationType="linear"/>
+      <KeyFrameDouble frame="84" value="0.65448" interpolationType="linear"/>
+      <KeyFrameDouble frame="88" value="0.49526" interpolationType="linear"/>
+      <KeyFrameDouble frame="92" value="0.35012" interpolationType="linear"/>
+      <KeyFrameDouble frame="96" value="0.58151" interpolationType="linear"/>
+      <KeyFrameDouble frame="100" value="0.32848" interpolationType="linear"/>
+      <KeyFrameDouble frame="104" value="0.3537" interpolationType="linear"/>
+      <KeyFrameDouble frame="108" value="0.45464" interpolationType="linear"/>
+      <KeyFrameDouble frame="112" value="0.22247" interpolationType="linear"/>
+      <KeyFrameDouble frame="116" value="0.3395" interpolationType="linear"/>
+      <KeyFrameDouble frame="120" value="0.31026" interpolationType="linear"/>
+      <KeyFrameDouble frame="124" value="0.16908" interpolationType="linear"/>
+      <KeyFrameDouble frame="128" value="0.28701" interpolationType="linear"/>
+      <KeyFrameDouble frame="132" value="0.18488" interpolationType="linear"/>
+      <KeyFrameDouble frame="136" value="0.14059" interpolationType="linear"/>
+      <KeyFrameDouble frame="140" value="0.20252" interpolationType="linear"/>
+      <KeyFrameDouble frame="144" value="0.09784" interpolationType="linear"/>
+      <KeyFrameDouble frame="148" value="0.10867" interpolationType="linear"/>
+      <KeyFrameDouble frame="152" value="0.11033" interpolationType="linear"/>
+      <KeyFrameDouble frame="156" value="0.04619" interpolationType="linear"/>
+      <KeyFrameDouble frame="160" value="0.06093" interpolationType="linear"/>
+      <KeyFrameDouble frame="164" value="0.03662" interpolationType="linear"/>
+      <KeyFrameDouble frame="168" value="0.01368" interpolationType="linear"/>
+      <KeyFrameDouble frame="172" value="0.00876" interpolationType="linear"/>
+      <KeyFrameDouble frame="176" value="0.05581" interpolationType="linear"/>
+      <KeyFrameDouble frame="180" value="0.30924" interpolationType="linear"/>
+      <KeyFrameDouble frame="184" value="0.823" interpolationType="linear"/>
+      <KeyFrameDouble frame="188" value="0.46073" interpolationType="linear"/>
+      <KeyFrameDouble frame="192" value="0.65857" interpolationType="linear"/>
+      <KeyFrameDouble frame="196" value="0.70028" interpolationType="linear"/>
+      <KeyFrameDouble frame="200" value="0.37086" interpolationType="linear"/>
+      <KeyFrameDouble frame="204" value="0.65448" interpolationType="linear"/>
+      <KeyFrameDouble frame="208" value="0.49526" interpolationType="linear"/>
+      <KeyFrameDouble frame="212" value="0.35012" interpolationType="linear"/>
+      <KeyFrameDouble frame="216" value="0.58151" interpolationType="linear"/>
+      <KeyFrameDouble frame="220" value="0.32848" interpolationType="linear"/>
+      <KeyFrameDouble frame="224" value="0.3537" interpolationType="linear"/>
+      <KeyFrameDouble frame="228" value="0.45464" interpolationType="linear"/>
+      <KeyFrameDouble frame="232" value="0.22247" interpolationType="linear"/>
+      <KeyFrameDouble frame="236" value="0.3395" interpolationType="linear"/>
+      <KeyFrameDouble frame="240" value="0.31026" interpolationType="linear"/>
+    </KeyedProperty>
+    <KeyedProperty property="x">
+      <KeyFrameDouble frame="0" value="240.54961" interpolationType="linear"/>
+      <KeyFrameDouble frame="4" value="243.67649" interpolationType="linear"/>
+      <KeyFrameDouble frame="8" value="246.19581" interpolationType="linear"/>
+      <KeyFrameDouble frame="12" value="247.14349" interpolationType="linear"/>
+      <KeyFrameDouble frame="16" value="246.15583" interpolationType="linear"/>
+      <KeyFrameDouble frame="20" value="243.60848" interpolationType="linear"/>
+      <KeyFrameDouble frame="24" value="240.47292" interpolationType="linear"/>
+      <KeyFrameDouble frame="28" value="237.94542" interpolationType="linear"/>
+      <KeyFrameDouble frame="32" value="236.99009" interpolationType="linear"/>
+      <KeyFrameDouble frame="36" value="237.97064" interpolationType="linear"/>
+      <KeyFrameDouble frame="40" value="240.51149" interpolationType="linear"/>
+      <KeyFrameDouble frame="44" value="243.64117" interpolationType="linear"/>
+      <KeyFrameDouble frame="48" value="246.1635" interpolationType="linear"/>
+      <KeyFrameDouble frame="52" value="247.11445" interpolationType="linear"/>
+      <KeyFrameDouble frame="56" value="246.2803" interpolationType="linear"/>
+      <KeyFrameDouble frame="60" value="243.72899" interpolationType="linear"/>
+      <KeyFrameDouble frame="64" value="240.58936" interpolationType="linear"/>
+      <KeyFrameDouble frame="68" value="238.05769" interpolationType="linear"/>
+      <KeyFrameDouble frame="72" value="237.09806" interpolationType="linear"/>
+      <KeyFrameDouble frame="76" value="238.07418" interpolationType="linear"/>
+      <KeyFrameDouble frame="80" value="240.61042" interpolationType="linear"/>
+      <KeyFrameDouble frame="84" value="243.73531" interpolationType="linear"/>
+      <KeyFrameDouble frame="88" value="246.25261" interpolationType="linear"/>
+      <KeyFrameDouble frame="92" value="247.1982" interpolationType="linear"/>
+      <KeyFrameDouble frame="96" value="246.20841" interpolationType="linear"/>
+      <KeyFrameDouble frame="100" value="243.65886" interpolationType="linear"/>
+      <KeyFrameDouble frame="104" value="240.52103" interpolationType="linear"/>
+      <KeyFrameDouble frame="108" value="237.99118" interpolationType="linear"/>
+      <KeyFrameDouble frame="112" value="237.03342" interpolationType="linear"/>
+      <KeyFrameDouble frame="116" value="238.01143" interpolationType="linear"/>
+      <KeyFrameDouble frame="120" value="240.54961" interpolationType="linear"/>
+      <KeyFrameDouble frame="124" value="243.67649" interpolationType="linear"/>
+      <KeyFrameDouble frame="128" value="246.19581" interpolationType="linear"/>
+      <KeyFrameDouble frame="132" value="247.14349" interpolationType="linear"/>
+      <KeyFrameDouble frame="136" value="246.15583" interpolationType="linear"/>
+      <KeyFrameDouble frame="140" value="243.60848" interpolationType="linear"/>
+      <KeyFrameDouble frame="144" value="240.47292" interpolationType="linear"/>
+      <KeyFrameDouble frame="148" value="237.94542" interpolationType="linear"/>
+      <KeyFrameDouble frame="152" value="236.99009" interpolationType="linear"/>
+      <KeyFrameDouble frame="156" value="237.97064" interpolationType="linear"/>
+      <KeyFrameDouble frame="160" value="240.51149" interpolationType="linear"/>
+      <KeyFrameDouble frame="164" value="243.64117" interpolationType="linear"/>
+      <KeyFrameDouble frame="168" value="246.1635" interpolationType="linear"/>
+      <KeyFrameDouble frame="172" value="247.11445" interpolationType="linear"/>
+      <KeyFrameDouble frame="176" value="246.2803" interpolationType="linear"/>
+      <KeyFrameDouble frame="180" value="243.72899" interpolationType="linear"/>
+      <KeyFrameDouble frame="184" value="240.58936" interpolationType="linear"/>
+      <KeyFrameDouble frame="188" value="238.05769" interpolationType="linear"/>
+      <KeyFrameDouble frame="192" value="237.09806" interpolationType="linear"/>
+      <KeyFrameDouble frame="196" value="238.07418" interpolationType="linear"/>
+      <KeyFrameDouble frame="200" value="240.61042" interpolationType="linear"/>
+      <KeyFrameDouble frame="204" value="243.73531" interpolationType="linear"/>
+      <KeyFrameDouble frame="208" value="246.25261" interpolationType="linear"/>
+      <KeyFrameDouble frame="212" value="247.1982" interpolationType="linear"/>
+      <KeyFrameDouble frame="216" value="246.20841" interpolationType="linear"/>
+      <KeyFrameDouble frame="220" value="243.65886" interpolationType="linear"/>
+      <KeyFrameDouble frame="224" value="240.52103" interpolationType="linear"/>
+      <KeyFrameDouble frame="228" value="237.99118" interpolationType="linear"/>
+      <KeyFrameDouble frame="232" value="237.03342" interpolationType="linear"/>
+      <KeyFrameDouble frame="236" value="238.01143" interpolationType="linear"/>
+      <KeyFrameDouble frame="240" value="240.54961" interpolationType="linear"/>
+    </KeyedProperty>
+    <KeyedProperty property="y">
+      <KeyFrameDouble frame="0" value="196.90072" interpolationType="linear"/>
+      <KeyFrameDouble frame="4" value="191.424" interpolationType="linear"/>
+      <KeyFrameDouble frame="8" value="186.19841" interpolationType="linear"/>
+      <KeyFrameDouble frame="12" value="181.23228" interpolationType="linear"/>
+      <KeyFrameDouble frame="16" value="176.53498" interpolationType="linear"/>
+      <KeyFrameDouble frame="20" value="172.11721" interpolationType="linear"/>
+      <KeyFrameDouble frame="24" value="167.9913" interpolationType="linear"/>
+      <KeyFrameDouble frame="28" value="164.17175" interpolationType="linear"/>
+      <KeyFrameDouble frame="32" value="160.67595" interpolationType="linear"/>
+      <KeyFrameDouble frame="36" value="157.52532" interpolationType="linear"/>
+      <KeyFrameDouble frame="40" value="154.74729" interpolationType="linear"/>
+      <KeyFrameDouble frame="44" value="152.37895" interpolationType="linear"/>
+      <KeyFrameDouble frame="48" value="150.47502" interpolationType="linear"/>
+      <KeyFrameDouble frame="52" value="149.131" interpolationType="linear"/>
+      <KeyFrameDouble frame="56" value="314.14413" interpolationType="linear"/>
+      <KeyFrameDouble frame="60" value="305.34501" interpolationType="linear"/>
+      <KeyFrameDouble frame="64" value="296.72738" interpolationType="linear"/>
+      <KeyFrameDouble frame="68" value="288.29384" interpolationType="linear"/>
+      <KeyFrameDouble frame="72" value="280.0471" interpolationType="linear"/>
+      <KeyFrameDouble frame="76" value="271.99002" interpolationType="linear"/>
+      <KeyFrameDouble frame="80" value="264.12564" interpolationType="linear"/>
+      <KeyFrameDouble frame="84" value="256.45714" interpolationType="linear"/>
+      <KeyFrameDouble frame="88" value="248.98794" interpolationType="linear"/>
+      <KeyFrameDouble frame="92" value="241.72162" interpolationType="linear"/>
+      <KeyFrameDouble frame="96" value="234.66206" interpolationType="linear"/>
+      <KeyFrameDouble frame="100" value="227.81336" interpolationType="linear"/>
+      <KeyFrameDouble frame="104" value="221.17996" interpolationType="linear"/>
+      <KeyFrameDouble frame="108" value="214.7666" interpolationType="linear"/>
+      <KeyFrameDouble frame="112" value="208.57845" interpolationType="linear"/>
+      <KeyFrameDouble frame="116" value="202.62112" interpolationType="linear"/>
+      <KeyFrameDouble frame="120" value="196.90072" interpolationType="linear"/>
+      <KeyFrameDouble frame="124" value="191.424" interpolationType="linear"/>
+      <KeyFrameDouble frame="128" value="186.19841" interpolationType="linear"/>
+      <KeyFrameDouble frame="132" value="181.23228" interpolationType="linear"/>
+      <KeyFrameDouble frame="136" value="176.53498" interpolationType="linear"/>
+      <KeyFrameDouble frame="140" value="172.11721" interpolationType="linear"/>
+      <KeyFrameDouble frame="144" value="167.9913" interpolationType="linear"/>
+      <KeyFrameDouble frame="148" value="164.17175" interpolationType="linear"/>
+      <KeyFrameDouble frame="152" value="160.67595" interpolationType="linear"/>
+      <KeyFrameDouble frame="156" value="157.52532" interpolationType="linear"/>
+      <KeyFrameDouble frame="160" value="154.74729" interpolationType="linear"/>
+      <KeyFrameDouble frame="164" value="152.37895" interpolationType="linear"/>
+      <KeyFrameDouble frame="168" value="150.47502" interpolationType="linear"/>
+      <KeyFrameDouble frame="172" value="149.131" interpolationType="linear"/>
+      <KeyFrameDouble frame="176" value="314.14413" interpolationType="linear"/>
+      <KeyFrameDouble frame="180" value="305.34501" interpolationType="linear"/>
+      <KeyFrameDouble frame="184" value="296.72738" interpolationType="linear"/>
+      <KeyFrameDouble frame="188" value="288.29384" interpolationType="linear"/>
+      <KeyFrameDouble frame="192" value="280.0471" interpolationType="linear"/>
+      <KeyFrameDouble frame="196" value="271.99002" interpolationType="linear"/>
+      <KeyFrameDouble frame="200" value="264.12564" interpolationType="linear"/>
+      <KeyFrameDouble frame="204" value="256.45714" interpolationType="linear"/>
+      <KeyFrameDouble frame="208" value="248.98794" interpolationType="linear"/>
+      <KeyFrameDouble frame="212" value="241.72162" interpolationType="linear"/>
+      <KeyFrameDouble frame="216" value="234.66206" interpolationType="linear"/>
+      <KeyFrameDouble frame="220" value="227.81336" interpolationType="linear"/>
+      <KeyFrameDouble frame="224" value="221.17996" interpolationType="linear"/>
+      <KeyFrameDouble frame="228" value="214.7666" interpolationType="linear"/>
+      <KeyFrameDouble frame="232" value="208.57845" interpolationType="linear"/>
+      <KeyFrameDouble frame="236" value="202.62112" interpolationType="linear"/>
+      <KeyFrameDouble frame="240" value="196.90072" interpolationType="linear"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:14">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="0.54854" interpolationType="linear"/>
+      <KeyFrameDouble frame="10" value="0.57401" interpolationType="linear"/>
+      <KeyFrameDouble frame="20" value="0.59032" interpolationType="linear"/>
+      <KeyFrameDouble frame="30" value="0.59708" interpolationType="linear"/>
+      <KeyFrameDouble frame="40" value="0.59527" interpolationType="linear"/>
+      <KeyFrameDouble frame="50" value="0.58706" interpolationType="linear"/>
+      <KeyFrameDouble frame="60" value="0.59424" interpolationType="linear"/>
+      <KeyFrameDouble frame="70" value="0.62655" interpolationType="linear"/>
+      <KeyFrameDouble frame="80" value="0.65246" interpolationType="linear"/>
+      <KeyFrameDouble frame="90" value="0.66921" interpolationType="linear"/>
+      <KeyFrameDouble frame="100" value="0.67517" interpolationType="linear"/>
+      <KeyFrameDouble frame="110" value="0.67013" interpolationType="linear"/>
+      <KeyFrameDouble frame="120" value="0.65527" interpolationType="linear"/>
+      <KeyFrameDouble frame="130" value="0.63298" interpolationType="linear"/>
+      <KeyFrameDouble frame="140" value="0.6253" interpolationType="linear"/>
+      <KeyFrameDouble frame="150" value="0.64222" interpolationType="linear"/>
+      <KeyFrameDouble frame="160" value="0.65246" interpolationType="linear"/>
+      <KeyFrameDouble frame="170" value="0.65354" interpolationType="linear"/>
+      <KeyFrameDouble frame="180" value="0.64411" interpolationType="linear"/>
+      <KeyFrameDouble frame="190" value="0.62421" interpolationType="linear"/>
+      <KeyFrameDouble frame="200" value="0.59527" interpolationType="linear"/>
+      <KeyFrameDouble frame="210" value="0.55993" interpolationType="linear"/>
+      <KeyFrameDouble frame="220" value="0.54044" interpolationType="linear"/>
+      <KeyFrameDouble frame="230" value="0.54701" interpolationType="linear"/>
+      <KeyFrameDouble frame="240" value="0.54854" interpolationType="linear"/>
+    </KeyedProperty>
+  </KeyedObject>
+</LinearAnimation>
+<LinearAnimation loopValue="oneShot" fps="60" duration="1" name="calm" id="0:48">
+  <KeyedObject objectId="0:27">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="x">
+      <KeyFrameDouble frame="0" value="263.44895" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="y">
+      <KeyFrameDouble frame="0" value="322" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:28">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="x">
+      <KeyFrameDouble frame="0" value="258.47924" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="y">
+      <KeyFrameDouble frame="0" value="322" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:29">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="x">
+      <KeyFrameDouble frame="0" value="228.85284" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="y">
+      <KeyFrameDouble frame="0" value="322" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:30">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="x">
+      <KeyFrameDouble frame="0" value="208.63268" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="y">
+      <KeyFrameDouble frame="0" value="322" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:31">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="x">
+      <KeyFrameDouble frame="0" value="244.75642" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="y">
+      <KeyFrameDouble frame="0" value="322" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:32">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="x">
+      <KeyFrameDouble frame="0" value="253.60926" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="y">
+      <KeyFrameDouble frame="0" value="322" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:33">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="x">
+      <KeyFrameDouble frame="0" value="130.80858" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="y">
+      <KeyFrameDouble frame="0" value="322" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:34">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="x">
+      <KeyFrameDouble frame="0" value="214.06795" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="y">
+      <KeyFrameDouble frame="0" value="322" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:35">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="x">
+      <KeyFrameDouble frame="0" value="222.47755" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="y">
+      <KeyFrameDouble frame="0" value="322" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:14">
+    <KeyedProperty property="scaleX">
+      <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="scaleY">
+      <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:26">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+</LinearAnimation>
+<LinearAnimation loopValue="oneShot" fps="60" duration="54" name="flare" id="0:50">
+  <KeyedObject objectId="0:27">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+      <KeyFrameDouble frame="0" value="1" interpolationType="linear"/>
+      <KeyFrameDouble frame="22" value="0.8" interpolationType="cubic"><CubicEaseInterpolator x1="0.6" y1="0" x2="0.85" y2="0.35"/></KeyFrameDouble>
+      <KeyFrameDouble frame="44" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="x">
+      <KeyFrameDouble frame="0" value="263.44895" interpolationType="hold"/>
+      <KeyFrameDouble frame="0" value="263.44895" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="44" value="283.70417" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="y">
+      <KeyFrameDouble frame="0" value="322" interpolationType="hold"/>
+      <KeyFrameDouble frame="0" value="322" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="44" value="147.94164" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:28">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+      <KeyFrameDouble frame="1" value="1" interpolationType="linear"/>
+      <KeyFrameDouble frame="18" value="0.8" interpolationType="cubic"><CubicEaseInterpolator x1="0.6" y1="0" x2="0.85" y2="0.35"/></KeyFrameDouble>
+      <KeyFrameDouble frame="36" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="x">
+      <KeyFrameDouble frame="0" value="258.47924" interpolationType="hold"/>
+      <KeyFrameDouble frame="1" value="258.47924" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="36" value="288.47318" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="y">
+      <KeyFrameDouble frame="0" value="322" interpolationType="hold"/>
+      <KeyFrameDouble frame="1" value="322" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="36" value="196.2385" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:29">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+      <KeyFrameDouble frame="6" value="1" interpolationType="linear"/>
+      <KeyFrameDouble frame="27" value="0.8" interpolationType="cubic"><CubicEaseInterpolator x1="0.6" y1="0" x2="0.85" y2="0.35"/></KeyFrameDouble>
+      <KeyFrameDouble frame="49" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="x">
+      <KeyFrameDouble frame="0" value="228.85284" interpolationType="hold"/>
+      <KeyFrameDouble frame="6" value="228.85284" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="49" value="175.35422" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="y">
+      <KeyFrameDouble frame="0" value="322" interpolationType="hold"/>
+      <KeyFrameDouble frame="6" value="322" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="49" value="125.6481" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:30">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+      <KeyFrameDouble frame="1" value="1" interpolationType="linear"/>
+      <KeyFrameDouble frame="22" value="0.8" interpolationType="cubic"><CubicEaseInterpolator x1="0.6" y1="0" x2="0.85" y2="0.35"/></KeyFrameDouble>
+      <KeyFrameDouble frame="43" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="x">
+      <KeyFrameDouble frame="0" value="208.63268" interpolationType="hold"/>
+      <KeyFrameDouble frame="1" value="208.63268" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="43" value="265.50105" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="y">
+      <KeyFrameDouble frame="0" value="322" interpolationType="hold"/>
+      <KeyFrameDouble frame="1" value="322" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="43" value="199.40214" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:31">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+      <KeyFrameDouble frame="4" value="1" interpolationType="linear"/>
+      <KeyFrameDouble frame="22" value="0.8" interpolationType="cubic"><CubicEaseInterpolator x1="0.6" y1="0" x2="0.85" y2="0.35"/></KeyFrameDouble>
+      <KeyFrameDouble frame="41" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="x">
+      <KeyFrameDouble frame="0" value="244.75642" interpolationType="hold"/>
+      <KeyFrameDouble frame="4" value="244.75642" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="41" value="201.73011" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="y">
+      <KeyFrameDouble frame="0" value="322" interpolationType="hold"/>
+      <KeyFrameDouble frame="4" value="322" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="41" value="160.51301" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:32">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+      <KeyFrameDouble frame="6" value="1" interpolationType="linear"/>
+      <KeyFrameDouble frame="20" value="0.8" interpolationType="cubic"><CubicEaseInterpolator x1="0.6" y1="0" x2="0.85" y2="0.35"/></KeyFrameDouble>
+      <KeyFrameDouble frame="35" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="x">
+      <KeyFrameDouble frame="0" value="253.60926" interpolationType="hold"/>
+      <KeyFrameDouble frame="6" value="253.60926" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="35" value="296.11981" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="y">
+      <KeyFrameDouble frame="0" value="322" interpolationType="hold"/>
+      <KeyFrameDouble frame="6" value="322" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="35" value="162.88374" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:33">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+      <KeyFrameDouble frame="0" value="1" interpolationType="linear"/>
+      <KeyFrameDouble frame="18" value="0.8" interpolationType="cubic"><CubicEaseInterpolator x1="0.6" y1="0" x2="0.85" y2="0.35"/></KeyFrameDouble>
+      <KeyFrameDouble frame="36" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="x">
+      <KeyFrameDouble frame="0" value="130.80858" interpolationType="hold"/>
+      <KeyFrameDouble frame="0" value="130.80858" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="36" value="161.05624" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="y">
+      <KeyFrameDouble frame="0" value="322" interpolationType="hold"/>
+      <KeyFrameDouble frame="0" value="322" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="36" value="117.29115" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:34">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+      <KeyFrameDouble frame="4" value="1" interpolationType="linear"/>
+      <KeyFrameDouble frame="26" value="0.8" interpolationType="cubic"><CubicEaseInterpolator x1="0.6" y1="0" x2="0.85" y2="0.35"/></KeyFrameDouble>
+      <KeyFrameDouble frame="48" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="x">
+      <KeyFrameDouble frame="0" value="214.06795" interpolationType="hold"/>
+      <KeyFrameDouble frame="4" value="214.06795" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="48" value="162.51506" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="y">
+      <KeyFrameDouble frame="0" value="322" interpolationType="hold"/>
+      <KeyFrameDouble frame="4" value="322" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="48" value="205.37468" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:35">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+      <KeyFrameDouble frame="4" value="1" interpolationType="linear"/>
+      <KeyFrameDouble frame="24" value="0.8" interpolationType="cubic"><CubicEaseInterpolator x1="0.6" y1="0" x2="0.85" y2="0.35"/></KeyFrameDouble>
+      <KeyFrameDouble frame="44" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="x">
+      <KeyFrameDouble frame="0" value="222.47755" interpolationType="hold"/>
+      <KeyFrameDouble frame="4" value="222.47755" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="44" value="205.94158" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="y">
+      <KeyFrameDouble frame="0" value="322" interpolationType="hold"/>
+      <KeyFrameDouble frame="4" value="322" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="44" value="169.9149" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:14">
+    <KeyedProperty property="scaleX">
+      <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
+      <KeyFrameDouble frame="1" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="8" value="1.35" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="54" value="1" interpolationType="hold"/>
+    </KeyedProperty>
+    <KeyedProperty property="scaleY">
+      <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
+      <KeyFrameDouble frame="1" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="8" value="1.2" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.55" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="54" value="1" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+  <KeyedObject objectId="0:26">
+    <KeyedProperty property="opacity">
+      <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+      <KeyFrameDouble frame="1" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.15" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+      <KeyFrameDouble frame="6" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.6" y1="0" x2="0.85" y2="0.35"/></KeyFrameDouble>
+      <KeyFrameDouble frame="48" value="0" interpolationType="hold"/>
+    </KeyedProperty>
+  </KeyedObject>
+</LinearAnimation>
+</Artboard>
+</Rive>

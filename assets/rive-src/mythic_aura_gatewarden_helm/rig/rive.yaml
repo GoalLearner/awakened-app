@@ -1,0 +1,3 @@
+name: mythic_aura_gatewarden_helm
+output:
+  dir: build

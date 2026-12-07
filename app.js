@@ -34179,13 +34179,18 @@
         const mysteryHint = c.earned ? 'Beat ' + sourceLabel : sourceLabel   // W1358
           ? 'Drops from ' + sourceLabel
           : '';
+        // W1471 — a mythic not owned yet shows its 3D relic turning in place of the "?",
+        // with its name: you can see what you are chasing, never equip it before the drop.
+        const has3d = _relic3d(c.id);
         return '<div class="pokedex-cell pokedex-cell--mystery">' + (
-          '<button class="pokedex-card pokedex-card--undiscovered pokedex-card--' + c.rarity + ' archive-mystery-card" type="button" data-card-id="' + esc(c.id) + '">' +
+          '<button class="pokedex-card pokedex-card--undiscovered pokedex-card--' + c.rarity + ' archive-mystery-card' + (has3d ? ' pokedex-card--3d' : '') + '" type="button" data-card-id="' + esc(c.id) + '">' +
             '<div class="pokedex-card-art pokedex-card-art--undiscovered">' +
-              '<span class="pokedex-card-mystery archive-mystery-mark">?</span>' +
+              (has3d ? _relic3dHtml(c.id, 'sm', 'pdx-3d')
+                     : '<span class="pokedex-card-mystery archive-mystery-mark">?</span>') +
               slotBadge +
             '</div>' +
             '<div class="archive-mystery-rarity">' + esc(rarityTeaser) + '</div>' +
+            (has3d ? '<div class="pokedex-card-name archive-mystery-name">' + esc(c.name) + '</div>' : '') +
             '<div class="archive-mystery-hint">' + esc(mysteryHint) + '</div>' +
           '</button>'
         ) + _marketAffordanceHtml(c, entry) + '</div>';
@@ -34217,6 +34222,7 @@
     }).join('');
     // W450 — the archetype filter + PWR sort ride above the rarity sections (which are preserved).
     root.innerHTML = _pokedexFilterBarHtml() + _ultArchiveHtml(collapsed) + sectionsHtml;   // W1183 — the ultimates lead the Archive
+    try { _mythicSealCheck(root); } catch (_) {}   // W1471 — a mythic owned since your last look: its seal breaks
 
     // Attach error handlers to all card-art images so a 404 cleanly
     // falls back to the emoji + rarity gradient underneath. inline
@@ -34346,11 +34352,80 @@
     });
   }
 
+  // W1471 — the mythics' 3D relics (Blender turns of a model built from each painting).
+  // 'sm' = 300px loop for the Items tiles, '' = 600px loop for the preview; reduced
+  // motion gets the still. Owned mythics keep their painted art.
+  const RELIC_3D = { nightfall_blade: 1, reverie_staff: 1, vigil_bow: 1, signet_of_the_second_awakened: 1, gatewarden_helm: 1 };
+  function _relic3d(id) { return !!(id && RELIC_3D[id]); }
+  function _relic3dHtml(id, size, cls) {
+    const base = 'assets/relics3d/' + id;
+    return '<picture class="' + cls + '">' +
+      '<source srcset="' + base + '-still.webp" media="(prefers-reduced-motion: reduce)">' +
+      '<img src="' + base + (size ? '-' + size : '') + '.webp" alt="" decoding="async" draggable="false">' +
+    '</picture>';
+  }
+
+  // W1471 — the seal over a mythic's tile breaks the first time you see it owned (once per mythic, ever; one at a
+  // time, and only when the tile is on the screen). Reduced motion or no Rive: it is simply owned, marked seen.
+  const _MYTHIC_SEAL_KEY = 'hb_mythic_seal_v1';
+  let _mythicSealBusy = false, _mythicSealIO = null, _mythicSealWait = 0;
+  function _mythicSealSeen() { try { const a = JSON.parse(localStorage.getItem(_MYTHIC_SEAL_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (_) { return []; } }
+  function _mythicSealMark(id) { const a = _mythicSealSeen(); if (a.indexOf(id) === -1) { a.push(id); try { localStorage.setItem(_MYTHIC_SEAL_KEY, JSON.stringify(a)); } catch (_) {} } }
+  function _mythicSealCheck(root) {
+    if (_mythicSealBusy || !root) return;
+    const inv = (getInventory().cards) || {}, seen = _mythicSealSeen();
+    const id = Object.keys(RELIC_3D).find(function (k) { return inv[k] && (inv[k].count || 0) > 0 && seen.indexOf(k) === -1; });
+    if (!id) return;
+    const RR = window.RewardRive;
+    if (!RR || !RR.playMythicSeal || !RR.momentOn('mythicSeal')) { _mythicSealMark(id); _mythicSealCheck(root); return; }
+    const art = root.querySelector('.pokedex-section--mythic .pokedex-card[data-card-id="' + id + '"] .pokedex-card-art');
+    if (!art || !art.getBoundingClientRect().width) return;   // the Items tab is not open, or the row is folded: next time
+    // on the screen AND uncovered: a cinematic, a reveal or a sheet over the Items tab holds it back until it lifts
+    const clear = function () {
+      if (_revealActive) return false;   // its own reveal (or another) first
+      try { const q = getInventory().reveal_queue || []; if (q.indexOf(id) !== -1) return false; } catch (_) {}
+      const b = art.getBoundingClientRect(), vh = window.innerHeight || 800;
+      if (!b.width || b.top < 0 || b.bottom > vh) return false;
+      const hit = document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2), tile = art.closest('.pokedex-card');
+      return !!(hit && tile && tile.contains(hit));
+    };
+    const go = function () {
+      if (_mythicSealBusy || !art.isConnected) return;
+      if (!art.getBoundingClientRect().width) return;   // the tab was left: the next look tries again
+      if (document.hidden || !clear()) { clearTimeout(_mythicSealWait); _mythicSealWait = setTimeout(go, 700); return; }
+      _mythicSealBusy = true;
+      _mythicSealMark(id);   // once, whatever happens next
+      const next = function () { _mythicSealBusy = false; setTimeout(function () { const r = document.getElementById('pokedex-sections'); if (r) _mythicSealCheck(r); }, 350); };
+      const h = RR.playMythicSeal({ art: art, onDone: next, onFail: next });
+      if (!h) next();
+    };
+    const r = art.getBoundingClientRect(), vh = window.innerHeight || 800;
+    if (r.top >= 0 && r.bottom <= vh) { go(); return; }
+    if (typeof IntersectionObserver !== 'function') { go(); return; }
+    try { if (_mythicSealIO) _mythicSealIO.disconnect(); } catch (_) {}
+    _mythicSealIO = new IntersectionObserver(function (es) {
+      if (es.some(function (e) { return e.isIntersecting && e.intersectionRatio >= 0.85; })) { try { _mythicSealIO.disconnect(); } catch (_) {} _mythicSealIO = null; go(); }
+    }, { threshold: [0.85] });
+    _mythicSealIO.observe(art);
+  }
+  try { window.__mythicSeal = { check: function () { const r = document.getElementById('pokedex-sections'); if (r) _mythicSealCheck(r); }, seen: _mythicSealSeen }; } catch (_) {}
+  let _mcAura = null;   // W1471 — the preview's aura
+
   // ── v3 Phase 1g — Mystery (undiscovered) info modal ─────────
   function openMysteryCardModal(card) {
     const overlay = document.getElementById('mystery-card-overlay');
     const modal   = document.getElementById('mystery-card-modal');
     if (!overlay || !modal || !card) return;
+    // W1471 — a mythic with a 3D relic: show it turning, large, with its name.
+    const view3d = document.getElementById('mystery-card-3d');
+    const mark = modal.querySelector('.mystery-card-mark');
+    const titleEl = document.getElementById('mystery-card-title');
+    const has3d = _relic3d(card.id);
+    if (view3d) { view3d.innerHTML = has3d ? _relic3dHtml(card.id, '', 'mc3d-pic') : ''; view3d.classList.toggle('hidden', !has3d); }
+    if (mark) mark.classList.toggle('hidden', has3d);
+    if (titleEl) titleEl.textContent = has3d ? card.name : 'UNKNOWN RELIC';
+    modal.classList.toggle('mystery-card-modal--3d', has3d);
+    try { if (_mcAura) _mcAura.stop(0); } catch (_) {} _mcAura = null;
     const rarityEl = document.getElementById('mystery-card-rarity');
     const sourceEl = document.getElementById('mystery-card-source');
     const howEl    = document.getElementById('mystery-card-howto');
@@ -34364,12 +34439,18 @@
     if (huntBtn) { huntBtn.disabled = !sources.length; huntBtn.classList.toggle('hidden', !!card.earned); } // No boss known → can't navigate · W1358 — no boss drops it
     overlay.classList.remove('hidden');
     modal.classList.remove('hidden');
+    if (has3d && view3d && window.RewardRive && RewardRive.playMythicAura) {
+      requestAnimationFrame(function () { if (!modal.classList.contains('hidden') && view3d.firstChild) _mcAura = RewardRive.playMythicAura({ host: view3d, relic: card.id }); });
+    }
   }
   function closeMysteryCardModal() {
+    try { if (_mcAura) _mcAura.stop(0); } catch (_) {} _mcAura = null;
     const overlay = document.getElementById('mystery-card-overlay');
     const modal   = document.getElementById('mystery-card-modal');
     if (overlay) overlay.classList.add('hidden');
     if (modal)   modal.classList.add('hidden');
+    const view3d = document.getElementById('mystery-card-3d');   // W1471 — let the big loop go
+    if (view3d) view3d.innerHTML = '';
   }
   function setupMysteryCardModal() {
     const overlay = document.getElementById('mystery-card-overlay');
@@ -34378,6 +34459,8 @@
     const huntBtn = document.getElementById('mystery-card-hunt');
     if (overlay)   overlay.addEventListener('click', closeMysteryCardModal);
     if (closeBtn)  closeBtn.addEventListener('click', closeMysteryCardModal);
+    const view3d = document.getElementById('mystery-card-3d');   // W1471 — a tap on the relic flares its aura
+    if (view3d) view3d.addEventListener('click', function () { if (_mcAura && window.RewardRive && RewardRive.flareMythicAura(_mcAura)) { try { _audCue('ui_tap'); } catch (_) {} } });
     if (cancelBtn) cancelBtn.addEventListener('click', closeMysteryCardModal);
     if (huntBtn) {
       huntBtn.addEventListener('click', () => {

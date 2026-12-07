@@ -15850,6 +15850,26 @@ body.bfs-locked { overflow: hidden; }
   line-height: 1.35;
 }
 
+/* W1471 — a mythic not owned yet: its 3D relic turns where the "?" was. Black render
+   background drops out with screen blend, so it sits on the card's own dark art box. */
+.pdx-3d, .mc3d-pic { display: block; }
+.pdx-3d { position: absolute; inset: 0; }
+.pdx-3d img, .mc3d-pic img {
+  width: 100%; height: 100%; object-fit: contain;
+  mix-blend-mode: screen; pointer-events: none; user-select: none; -webkit-user-select: none;
+}
+.pokedex-card--3d .pokedex-card-art--undiscovered {
+  background: #07070c !important;   /* plain dark: the relic is the only light on the tile */
+}
+.pokedex-card-name.archive-mystery-name { padding-top: 4px; color: rgba(243, 241, 251, 0.78); }   /* not owned yet: a shade dimmer */
+.mystery-card-3d { width: min(70vw, 260px); aspect-ratio: 1; margin: -4px auto 6px; }
+.mystery-card-3d.hidden, .mystery-card-mark.hidden { display: none; }
+.mystery-card-modal--3d .mystery-card-title { text-transform: none; letter-spacing: 0.04em; }
+/* W1471 — the preview's aura (Rive) is drawn under the relic: the canvas goes in first, the picture sits above it. */
+.mystery-card-modal--3d { overflow-x: hidden; }
+#mystery-card-3d { position: relative; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+#mystery-card-3d .mc3d-pic { position: relative; z-index: 1; mix-blend-mode: screen; }   /* the blend on the picture itself: its z-index walls the img's own blend off from the aura below */
+
 /* Rarity header polish — ULTRA-RARE RELICS gets a faint glow */
 .archive-rarity-header--ultra .pokedex-section-label {
   text-shadow: 0 0 12px rgba(245, 158, 11, 0.20);
