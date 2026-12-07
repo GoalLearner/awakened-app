@@ -86,6 +86,26 @@ test.describe('W1458 — NET WORTH on the hunter card', () => {
     await expect(cellValue(page, 'NET WORTH')).toHaveText('—');
   });
 
+  // W1473 — owner 2026-12-06: "they just need to know that it's from upgrades, items, souls, co-op. Just an explanation"
+  test('a tap on NET WORTH says what it counts, on any card; a second tap closes it', async ({ page }) => {
+    await boot(page);
+    await page.addStyleTag({ content: '#fa-coachmark-overlay{display:none!important;pointer-events:none!important}' });   // a first-visit coach mark
+    for (const own of [true, false]) {
+      await render(page, own, { netWorth: 1100000 });
+      const btn = page.locator('#pc-body [data-pcnw]'), info = page.locator('#pc-body .pcc-nw-info');
+      await expect(info).toBeHidden();
+      await btn.click();
+      await expect(info).toBeVisible();
+      await expect(btn).toHaveAttribute('aria-expanded', 'true');
+      await expect(info.locator('dt')).toHaveText(['Souls', 'Items', 'Upgrades', 'Co-op']);
+      await expect(info).not.toContainText(/\d/);   // an explanation only: no one's figures
+      if (process.env.LB_SHOTS) await page.screenshot({ path: process.env.LB_SHOTS + '/net-worth-info-' + (own ? 'own' : 'visitor') + '.png' });
+      await btn.click();
+      await expect(info).toBeHidden();
+      await expect(btn).toHaveAttribute('aria-expanded', 'false');
+    }
+  });
+
   // W1459 — owner 2026-12-06: "Purple represents Million+ / Green represents 100K-999K / Yellow represent 0-99K"
   test('the figure wears the tier of money: purple a million and up, green 100K and up, yellow under', async ({ page }) => {
     await boot(page);

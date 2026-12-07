@@ -69379,6 +69379,19 @@
       if (nwv != null) { netWorthTxt = _fmtCompact(nwv); netWorthCls = nwv >= 999500 ? 'nw-m' : nwv >= 99950 ? 'nw-k' : 'nw-low'; }
     } catch (_) {}
     const cell = function (k, v, cls) { return '<div class="pcc-cell"><span class="pcc-lbl">' + k + '</span><b class="pcc-v' + (cls ? ' ' + cls : '') + '">' + v + '</b></div>'; };
+    // W1473 — NET WORTH opens what it is made of (owner 2026-12-06: "they just need to know that it's from upgrades, items,
+    // souls, co-op. Just an explanation"). The same four lines on every card; no one's figures are broken out.
+    const nwCell = '<button type="button" class="pcc-cell pcc-cell--tap" data-pcnw="1" aria-expanded="false" aria-controls="pcc-nw-info">' +
+      '<span class="pcc-lbl">NET WORTH<svg class="pcc-i" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="5.25" fill="none" stroke="currentColor" stroke-width="1"/><path d="M6 5.2v3.6M6 3.4v.1" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></span>' +
+      '<b class="pcc-v' + (netWorthCls ? ' ' + netWorthCls : '') + '">' + netWorthTxt + '</b></button>';
+    const nwInfo = '<div class="pcc-nw-info" id="pcc-nw-info" hidden>' +
+      '<p class="pcc-nw-head">Everything on the account, counted in souls</p>' +
+      '<dl>' +
+        '<div><dt>Souls</dt><dd>held right now</dd></div>' +
+        '<div><dt>Items</dt><dd>every relic, at its shop price</dd></div>' +
+        '<div><dt>Upgrades</dt><dd>souls put into upgrading them</dd></div>' +
+        '<div><dt>Co-op</dt><dd>supplies on hand</dd></div>' +
+      '</dl></div>';
     // W440 — "Spar their Echo": only for an accepted friend who has published a loadout (canEcho). Unrated AI mirror; the
     // server re-verifies the friendship and runs it ranked:false. W1308 — the own card's row is Change look.
     let act = '';
@@ -69407,7 +69420,7 @@
       _pcQuoteHtml(data, isOwn) +   // W1362
       '<div class="pcc-rec">' +
         cell('POWER', num(data.power), 'gold') + cell('BOSS KILLS', num(data.bossesSlain)) +
-        cell('AVG STEPS / DAY', num(data.avgStepsPerDay)) + cell('NET WORTH', netWorthTxt, netWorthCls) +   // W1458 — was ULTRA-RARE DROPS
+        cell('AVG STEPS / DAY', num(data.avgStepsPerDay)) + nwCell + nwInfo +   // W1458 — was ULTRA-RARE DROPS; W1473 — tap for what it counts
         '<div class="pcc-floor"><div class="pcc-fl"><span class="pcc-lbl">BEST FLOOR</span><span class="pcc-fv"><b>' + floor + '</b> / ' + ascentFloorTop(floor) + '</span></div>' +
         '<div class="pcc-bar"><i style="width:' + Math.round(Math.min(1, floor / ascentFloorTop(floor)) * 100) + '%"></i></div></div>' +   // W1344
       '</div>' +
@@ -71618,6 +71631,13 @@
       pcBodyEl.setAttribute('data-wd-wired', '1');
       pcBodyEl.addEventListener('click', (e) => {
         if (e.target && e.target.closest && e.target.closest('[data-wardrobe]')) { _closeProfileCard(); openWardrobe(); return; }
+        const nwb = e.target && e.target.closest && e.target.closest('[data-pcnw]');   // W1473 — what NET WORTH counts
+        if (nwb) {
+          const info = pcBodyEl.querySelector('.pcc-nw-info');
+          if (info) { const open = info.hasAttribute('hidden'); info.toggleAttribute('hidden', !open); nwb.setAttribute('aria-expanded', open ? 'true' : 'false'); nwb.classList.toggle('is-open', open); }
+          try { _audCue('ui_tap'); } catch (_) {}
+          return;
+        }
         const qb = e.target && e.target.closest && e.target.closest('[data-pcquote]');   // W1362
         if (qb) { try { _audCue('ui_tap'); } catch (_) {} _pcQuoteEdit(qb); return; }
         if (e.target && e.target.closest && e.target.closest('[data-pcpins]')) { try { _audCue('ui_tap'); } catch (_) {} _closeProfileCard(); openWardrobe('pins'); return; }   // W1156

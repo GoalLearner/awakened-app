@@ -38097,6 +38097,20 @@ button.pcc-quote { width: calc(100% - 40px); cursor: pointer; -webkit-appearance
 .pcc-v.nw-k { color: #34d399; }
 .pcc-v.nw-low { color: #facc15; }
 .pcc-floor { grid-column: 1 / -1; padding: 15px 16px 17px; }
+/* W1473 — NET WORTH is a button: tap for what it counts */
+.pcc-cell--tap { -webkit-appearance: none; appearance: none; margin: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer;
+  border-top: 0; border-left: 0; border-right: 0; border-radius: 0; -webkit-tap-highlight-color: transparent; }
+.pcc-cell--tap:active { background: rgba(255,255,255,.03); }
+.pcc-cell--tap .pcc-lbl { display: flex; align-items: center; height: 11px; }   /* the mark must not grow the line: the borders meet their neighbour's */
+.pcc-i { flex: none; width: 10px; height: 10px; margin-left: 6px; opacity: .8; }
+.pcc-cell--tap.is-open .pcc-lbl { color: #c9c6dc; }
+.pcc-nw-info { grid-column: 1 / -1; padding: 14px 16px 15px; border-bottom: 1px solid rgba(255,255,255,.07); background: rgba(255,255,255,.02); }
+.pcc-nw-info[hidden] { display: none; }
+.pcc-nw-head { margin: 0 0 10px; font: 500 12.5px/1.35 system-ui, -apple-system, sans-serif; color: #b9b6cc; }
+.pcc-nw-info dl { margin: 0; display: grid; gap: 7px; }
+.pcc-nw-info dl > div { display: grid; grid-template-columns: 78px minmax(0,1fr); align-items: baseline; gap: 10px; }
+.pcc-nw-info dt { font: 700 9px/1.2 "JetBrains Mono", ui-monospace, monospace; letter-spacing: 1.5px; text-transform: uppercase; color: #8e8ca6; }
+.pcc-nw-info dd { margin: 0; font: 500 13px/1.3 system-ui, -apple-system, sans-serif; color: #f3f1fa; }
 .pcc-fl { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
 .pcc-fv { font: 600 12px/1 "Cinzel", Georgia, serif; color: #8e8ca6; white-space: nowrap; }
 .pcc-fv b { font-size: 17px; color: #f3f1fa; }
