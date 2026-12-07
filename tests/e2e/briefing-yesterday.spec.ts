@@ -40,7 +40,7 @@ async function boot(page: Page, size = { width: 390, height: 844 }) {
   await page.goto('/');
   await page.waitForFunction(() => !!(window as any).__tb && !!(window as any).Health && !!document.getElementById('tab-habits'));
 }
-type Day = { steps?: number | null; flights?: number | null; kcal?: number | null; sleep?: number | null; status?: string };
+type Day = { steps?: number | null; flights?: number | null; kcal?: number | null; sleep?: number | null; status?: string; nights?: Record<string, { totalAsleepHours: number }> };
 // Apple Health stands in: the windows it is asked for are kept, so the test can pin "yesterday, midnight to midnight"
 const health = (page: Page, h: Day) => page.evaluate((h) => {
   const H = (window as any).Health, asked: Record<string, string[][]> = ((window as any).__asked = { steps: [], flights: [], kcal: [], sleep: [] });
@@ -51,6 +51,7 @@ const health = (page: Page, h: Day) => page.evaluate((h) => {
   H.getSleepBetween = async (a: string, b: string) => {
     asked.sleep.push([a, b]);
     const d = new Date(), k = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    if (h.nights) return { byDate: h.nights };
     return { byDate: h.sleep == null ? {} : { [k]: { totalAsleepHours: h.sleep } } };
   };
 }, h);
@@ -78,7 +79,7 @@ test('W1355 — yesterday in four numbers, where the Worldgate line was; the ran
   // the whole of yesterday, midnight to midnight on the phone's clock; sleep runs to now
   const asked = await page.evaluate(() => {
     const m = new Date(); m.setHours(0, 0, 0, 0); const y = new Date(m); y.setDate(y.getDate() - 1);
-    const all = (window as any).__asked as Record<string, string[][]>, a = y.toISOString(), b = m.toISOString(), noon = new Date(m.getTime() - 12 * 3600000).toISOString();
+    const all = (window as any).__asked as Record<string, string[][]>, a = y.toISOString(), b = m.toISOString(), noon = new Date(y.getTime() - 12 * 3600000).toISOString();   // W1484 — from noon the day before yesterday, so the night that ended yesterday morning is in it
     return { days: ['steps', 'flights', 'kcal'].map((k) => all[k].some((x) => x[0] === a && x[1] === b)), night: all.sleep.some((x) => x[0] === noon && Date.now() - Date.parse(x[1]) < 60000) };
   });   // other readers (the hunts) ask too, so any one of the calls is enough
   expect(asked).toEqual({ days: [true, true, true], night: true });
@@ -128,4 +129,25 @@ test('W1355 — fit: Monday\'s recap at 844, and small phones, keep the seal in 
     if (size.height >= 844) expect(await scroll(page)).toBeLessThanOrEqual(0);
     if (SHOTS && size.width === 375) await page.screenshot({ path: SHOTS + '/yd-4-se.png' });
   }
+});
+
+// W1484 — owner 2026-12-07 ("why is my sleep stats not appearing from the night before?"): opened just after midnight, the
+// night that ends this morning is still empty, so the night that ended yesterday morning shows instead
+test('W1484 — just after midnight: no sleep yet tonight, so the night that ended yesterday morning shows', async ({ page }) => {
+  await boot(page);
+  const keys = await page.evaluate(() => {
+    const k = (d: Date) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    const m = new Date(); m.setHours(0, 0, 0, 0); const y = new Date(m); y.setDate(y.getDate() - 1);
+    return { today: k(m), yday: k(y) };
+  });
+  await health(page, { steps: 5381, flights: 9, kcal: 172, nights: { [keys.yday]: { totalAsleepHours: 6.5 } } }); await show(page);
+  expect(await cells(page)).toEqual([['steps', '5,381'], ['flights climbed', '9'], ['active calories', '172'], ['sleep', '6h30m']]);
+  if (SHOTS) await page.screenshot({ path: SHOTS + '/yd-5-after-midnight.png' });
+  // a real night last night wins; a short nap-length start of tonight does not
+  await health(page, { ...FULL, nights: { [keys.yday]: { totalAsleepHours: 6.5 }, [keys.today]: { totalAsleepHours: 7.7 } } }); await show(page);
+  expect((await cells(page))[3]).toEqual(['sleep', '7h42m']);
+  await health(page, { ...FULL, nights: { [keys.yday]: { totalAsleepHours: 6.5 }, [keys.today]: { totalAsleepHours: 1.5 } } }); await show(page);
+  expect((await cells(page))[3]).toEqual(['sleep', '6h30m']);
+  await health(page, { ...FULL, nights: { [keys.today]: { totalAsleepHours: 2 } } }); await show(page);
+  expect((await cells(page))[3]).toEqual(['sleep', '2h00m']);
 });

@@ -364,3 +364,54 @@ test.describe('W1321 — an opened hunter, organized', () => {
     await expect(gal.locator('.fa-sec')).toHaveCount(0);
   });
 });
+
+// W1484 — owner 2026-12-07: "Explain why ricin's 25 flights show twice on his feed" -> "fix both". Steps and flights post
+// once per level a day, so two days' "25 flights" read as a double and a big day was four rows. Each hunter's day keeps
+// its top level only. The posts below are Ricin's real two days (his phone is a time zone ahead).
+test.describe('W1484 — one steps row and one flights row a day', () => {
+  test("Ricin's two days: the top level of each, nothing that reads as a double", async ({ page }) => {
+    const m = 60_000, midnight = new Date(); midnight.setHours(0, 0, 0, 0);
+    const now = Math.max(Date.now(), midnight.getTime() + 25 * m);
+    const r = (id: string, type: string, key: string, value: number, at: number) => ev(id, 'Ricin', type, at, false, {
+      eventKey: key, eventValue: value, rarity: null,
+      eventLabel: type === 'flights_milestone_bucket' ? 'climbed ' + value + ' flights today' : 'crossed ' + value.toLocaleString('en-US') + ' steps today' });
+    const d1 = now - 20 * m, d2 = now - 2 * m;
+    await boot(page, [
+      r('f7a', 'flights_milestone_bucket', 'flights_milestone_bucket:2026-12-07:10', 10, d2),
+      r('f7b', 'flights_milestone_bucket', 'flights_milestone_bucket:2026-12-07:25', 25, d2),
+      r('s7a', 'step_milestone_bucket', '10k', 10000, d2 - 1000),
+      r('f6a', 'flights_milestone_bucket', 'flights_milestone_bucket:2026-12-06:10', 10, d1),
+      r('f6b', 'flights_milestone_bucket', 'flights_milestone_bucket:2026-12-06:25', 25, d1),
+      r('f6c', 'flights_milestone_bucket', 'flights_milestone_bucket:2026-12-06:50', 50, d1),
+      r('f6d', 'flights_milestone_bucket', 'flights_milestone_bucket:2026-12-06:100', 100, d1),
+      r('s6a', 'step_milestone_bucket', '10k', 10000, d1 - 1000),
+      r('s6b', 'step_milestone_bucket', '20k', 20000, d1 - 1000),
+      ev('wk1', 'Ricin', 'verified_workout', d1 - 5 * m, false, { eventKey: 'w', eventLabel: 'completed a verified workout', eventValue: null, rarity: null }),
+    ]);
+    await openFeed(page);
+    const ric = page.locator('.fa-hunter').filter({ has: page.locator('.fa-hn[data-board-profile="Ricin"]') });
+    await ric.locator('.fa-hh').click();
+    const txt = await ric.locator('.fa-act .fa-act-txt').allTextContents();
+    expect(txt).toEqual(['Verified workout ✓', '10,000 steps', '20,000 steps', '25 flights', '100 flights']);
+    expect(txt.filter((t) => t === '25 flights')).toHaveLength(1);
+    await expect(ric.locator('.fa-num')).toContainText('5');
+    if (process.env.LB_SHOTS) { await ric.scrollIntoViewIfNeeded(); await ric.screenshot({ path: process.env.LB_SHOTS + '/feed-ricin-top-levels.png' }); }
+  });
+
+  test('the day rule: levels climb within a day; a level at or below the last starts the next day; other kinds untouched', async ({ page }) => {
+    await boot(page, []);
+    const ids = await page.evaluate(() => {
+      const t = (s: number) => new Date(1_800_000_000_000 + s * 1000).toISOString();
+      const s = (id: string, v: number, at: number, alias = 'A') => ({ id, alias, eventType: 'step_milestone_bucket', eventKey: v / 1000 + 'k', eventValue: v, createdAt: t(at) });
+      const out = (window as any).__faTopBuckets([
+        s('a1', 10000, 0), s('a2', 20000, 0), s('a3', 30000, 50),   // day one climbs to 30k
+        s('b1', 10000, 100), s('b2', 20000, 100),                    // day two: back to 10k, then 20k
+        s('c1', 20000, 200),                                         // day three starts at 20k (the 10k post never landed)
+        s('x1', 10000, 0, 'B'),                                      // another hunter keeps theirs
+        { id: 'k1', alias: 'A', eventType: 'boss_kill', eventKey: 'x', eventValue: 1, createdAt: t(0) },
+      ]);
+      return out.map((e: any) => e.id);
+    });
+    expect(ids).toEqual(['a3', 'b2', 'c1', 'x1', 'k1']);
+  });
+});

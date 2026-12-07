@@ -13730,7 +13730,31 @@
       '<div class="fa-acts"' + (hopen ? '' : ' hidden') + '>' + _faActHtml(ev, true) + '</div>' +
     '</div>';
   }
+  // W1484 — owner 2026-12-07 ("Explain why ricin's 25 flights show twice on his feed" -> "fix both"): steps and flights post
+  // once per level a day (10, 25, 50, 100 flights), so a big day was four rows, and two days' "25 flights" read as a double.
+  // Each hunter's day keeps only its top level. A day's levels only climb, so a level at or below the last one starts a
+  // new day; flights also carry their day in the key, which settles it when present (the steps key has no date).
+  const _FA_LADDERS = { step_milestone_bucket: 1, flights_milestone_bucket: 1 };
+  function _faLadderDay(ev) { const m = /:(\d{4}-\d{2}-\d{2}):/.exec(String(ev.eventKey || '')); return m ? m[1] : ''; }
+  function _faTopBuckets(events) {
+    const last = {}, drop = new Set();
+    events.filter(function (ev) { return ev && (ev.eventType in _FA_LADDERS); })
+      .sort(function (a, b) { return (_faTs(a) - _faTs(b)) || ((Number(a.eventValue) || 0) - (Number(b.eventValue) || 0)); })
+      .forEach(function (ev) {
+        const k = String(ev.alias || '').toLowerCase() + '|' + ev.eventType, prev = last[k];
+        if (prev) {
+          const d1 = _faLadderDay(prev), d2 = _faLadderDay(ev);
+          const sameDay = (d1 && d2) ? d1 === d2 : (Number(ev.eventValue) || 0) > (Number(prev.eventValue) || 0);
+          if (sameDay) drop.add((Number(ev.eventValue) || 0) >= (Number(prev.eventValue) || 0) ? prev : ev);
+          if (sameDay && drop.has(ev)) return;
+        }
+        last[k] = ev;
+      });
+    return drop.size ? events.filter(function (ev) { return !drop.has(ev); }) : events;
+  }
+  try { window.__faTopBuckets = _faTopBuckets; } catch (_) {}   // QA
   function _faGroupedHtml(events) {
+    events = _faTopBuckets(events);
     const days = {};
     const addTo = function (day, ev, ts) {
       const alias = String(ev.alias || 'a hunter'); const hk = alias.toLowerCase();
@@ -78687,11 +78711,17 @@
     const end = new Date(_startOfLocalDayMs(Date.now())), start = new Date(end); start.setDate(start.getDate() - 1);
     const s = start.toISOString(), e = end.toISOString();
     const ask = async function (fn) { try { return (typeof Health[fn] === 'function') ? await Health[fn](s, e) : null; } catch (_) { return null; } };
+    // W1484 — owner 2026-12-07 ("why is my sleep stats not appearing from the night before?", the briefing opened just
+    // after midnight): a night is keyed by the morning it ends, and before that morning tonight's night is empty, so the
+    // cell vanished. Last night when it holds a real sleep (3h+), else the night that ended yesterday morning, else
+    // whatever there is.
     const night = async function () {
       try {
-        const r = await Health.getSleepBetween(new Date(end.getTime() - 12 * 3600000).toISOString(), new Date().toISOString());
-        const n = r && r.byDate && r.byDate[_localDateKey(end)];
-        return n ? Number(n.totalAsleepHours) : null;
+        const r = await Health.getSleepBetween(new Date(start.getTime() - 12 * 3600000).toISOString(), new Date().toISOString());
+        const by = (r && r.byDate) || {};
+        const hrs = function (k) { const x = by[k]; return x ? Number(x.totalAsleepHours) || 0 : 0; };
+        const last = hrs(_localDateKey(end)), prev = hrs(_localDateKey(start));
+        return last >= 3 ? last : (prev > 0 ? prev : (last > 0 ? last : null));
       } catch (_) { return null; }
     };
     const got = await Promise.all([ask('getStepsBetween'), ask('getFlightsClimbedBetween'), ask('getActiveEnergyBetween'), night()]);
