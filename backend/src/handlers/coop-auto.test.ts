@@ -114,9 +114,9 @@ describe('pickAutoBoss — the best one-day duo both ranks allow whose printed g
     expect(AUTO_BOSSES).toEqual(['the_bound_kings', 'the_halved_seraph', 'the_yoked_wanderers', 'the_chained_ascendants',
       'the_sundered_choir', 'the_hollow_monarch', 'the_gaunt_wardens', 'the_coursing_dread', 'the_twin_maw']);
   });
-  it('a B pair that walks and climbs faces The Sundered Choir: 10,000 steps and 8 flights', () => {
-    expect(pickAutoBoss('B', 'A', 20000, 12)).toEqual({ bossId: 'the_sundered_choir', goalSteps: 10000, goalFlights: 8 });
-    expect(pickAutoBoss('B', 'B', 12500, 10)).toEqual({ bossId: 'the_sundered_choir', goalSteps: 10000, goalFlights: 8 });   // exactly 80% of both
+  it('a B pair that walks and climbs faces The Sundered Choir: 11,000 steps and 8 flights', () => {
+    expect(pickAutoBoss('B', 'A', 20000, 12)).toEqual({ bossId: 'the_sundered_choir', goalSteps: 11000, goalFlights: 8 });
+    expect(pickAutoBoss('B', 'B', 13750, 10)).toEqual({ bossId: 'the_sundered_choir', goalSteps: 11000, goalFlights: 8 });   // exactly 80% of both
   });
   it('a B pair that climbs more than it walks faces The Hollow Monarch: 12 flights', () => {
     expect(pickAutoBoss('B', 'B', 11000, 16)).toEqual({ bossId: 'the_hollow_monarch', goalSteps: 12 });
@@ -187,8 +187,8 @@ describe('pickAutoBoss — the best one-day duo both ranks allow whose printed g
   });
   // W1208 — owner: "Throw in some trio bosses in the automatic list as well"
   it('W1208: a trio gets the best steps trio every rank allows that fits 0.8 × the three\'s walking', () => {
-    expect(pickAutoTrioBoss(['A', 'S', 'A'], 23000)).toEqual({ bossId: 'the_trinity_colossus', goalSteps: 18000 });
-    expect(pickAutoTrioBoss(['S', 'S+', 'B'], 20000)).toEqual({ bossId: 'the_triune_sentinel', goalSteps: 15000 });   // the B hunter keeps the A out
+    expect(pickAutoTrioBoss(['A', 'S', 'A'], 26250)).toEqual({ bossId: 'the_trinity_colossus', goalSteps: 21000 });   // exactly 80%
+    expect(pickAutoTrioBoss(['S', 'S+', 'B'], 21000)).toEqual({ bossId: 'the_triune_sentinel', goalSteps: 16500 });   // the B hunter keeps the A out
     expect(pickAutoTrioBoss(['C', 'C', 'B'], 16000)).toEqual({ bossId: 'the_threefold_court', goalSteps: 12000 });
     expect(pickAutoTrioBoss(['D', 'S', 'S'], 40000)).toEqual({ bossId: 'the_crossroads_hound', goalSteps: 9000 });
   });
@@ -1826,13 +1826,13 @@ describe('W1280 — a target the ranks allow is always an attempt', () => {
     const fit = 0.8 * (4518 + 6520);                                   // AUTO_FIT × last week's daily walking, both
     const p = runDuo('the_cloven_titan', 4, fit, 0.8 * (6 + 6.4))!;
     expect(p.bossId).toBe('the_cloven_titan');
-    expect(p.goalSteps).toBe(18000);                                   // 75% of 24,000 (their walking × 2 days is 17,700)
+    expect(p.goalSteps).toBe(21000);                                   // 75% of 28,000 (their walking × 2 days is 17,700)
     expect(p.goalFlights).toBe(16);
     const king = runDuo('the_sleepless_crown', 6, 0.8 * (4518 + 5003), null)!;
-    expect(king.goalSteps).toBe(31500);                                // 75% of 42,000
+    expect(king.goalSteps).toBe(38300);                                // 75% of 51,000 (38,250), to the nearest 100
     expect(king.goalFlights).toBe(2340);                               // the sleep, as printed
     expect(runDuo('the_sleepless_crown', 4, 99999, null)).toBeNull();  // an A-rank pair: rank still rules
-    expect(runTrio('the_trinity_colossus', 4, 3000)!.goalSteps).toBe(13500);   // a trio too: 75% of 18,000
+    expect(runTrio('the_trinity_colossus', 4, 3000)!.goalSteps).toBe(15800);   // a trio too: 75% of 21,000 (15,750), to the nearest 100
   });
 });
 
@@ -1955,15 +1955,17 @@ describe('W1339 — halfFitOf: each hunter must do their own half', () => {
 // ── W1340 — Auto picks a half-each duo only when EACH hunter can do their half ──
 describe('W1340 — the half-each duos in Auto', () => {
   const ok = (fit: number, fl: number | null) => ({ half: { fit, fl, ok: true } });
-  it('a 12,000 + 3,000 pair is not given the Yoked Wanderers (the weaker hunter cannot do 6,000)', () => {
+  it('a 12,000 + 3,000 pair is not given the Yoked Wanderers (the weaker hunter cannot do 7,000)', () => {
     const h = halfFitOf(12000, 3000, new Map(), new Map([['a', 'x-w1340'], ['b', 'x-w1340']]), 'a', 'b');
     expect(pickAutoBoss('A', 'A', 15000, null, { half: h }).bossId).not.toBe('the_yoked_wanderers');
   });
-  it('a 7,500 + 7,500 A pair is (0.8 x 7,500 = 6,000 covers the half)', () => {
-    expect(pickAutoBoss('A', 'A', 15000, null, ok(6000, null))).toEqual({ bossId: 'the_yoked_wanderers', goalSteps: 12000 });
+  it('an 8,750 + 8,750 A pair is (0.8 x 8,750 = 7,000 covers the half)', () => {
+    expect(pickAutoBoss('A', 'A', 17500, null, ok(7000, null))).toEqual({ bossId: 'the_yoked_wanderers', goalSteps: 14000 });
+    expect(pickAutoBoss('A', 'A', 17400, null, ok(6960, null)).bossId).not.toBe('the_yoked_wanderers');
   });
-  it('an S pair that walks 8,750 each faces the Bound Kings; flights come from the weaker phone', () => {
-    expect(pickAutoBoss('S', 'S', 17500, null, ok(7000, null))).toEqual({ bossId: 'the_bound_kings', goalSteps: 14000 });
+  it('an S pair that walks 10,625 each faces the Bound Kings; flights come from the weaker phone', () => {
+    expect(pickAutoBoss('S', 'S', 21250, null, ok(8500, null))).toEqual({ bossId: 'the_bound_kings', goalSteps: 17000 });
+    expect(pickAutoBoss('S', 'S', 17500, null, ok(7000, null))).toEqual({ bossId: 'the_yoked_wanderers', goalSteps: 14000 });   // 7,000 each: the A duo
     expect(pickAutoBoss('S', 'S', 2000, 40, ok(1600, 10))).toEqual({ bossId: 'the_halved_seraph', goalSteps: 20 });
     expect(pickAutoBoss('S', 'S', 2000, 40, ok(1600, 9.9)).bossId).not.toBe('the_halved_seraph');
     expect(pickAutoBoss('A', 'A', 2000, 20, ok(1600, 7))).toEqual({ bossId: 'the_chained_ascendants', goalSteps: 14 });
@@ -1977,7 +1979,7 @@ describe('W1340 — the half-each duos in Auto', () => {
     expect(pickAutoBoss('S', 'S', 40000, null, {}).bossId).not.toBe('the_bound_kings');
   });
   it('a target is made as printed when both phones have the app that knows it', () => {
-    expect(runDuo('the_bound_kings', 5, 100, null, true)).toEqual({ bossId: 'the_bound_kings', goalSteps: 14000 });
+    expect(runDuo('the_bound_kings', 5, 100, null, true)).toEqual({ bossId: 'the_bound_kings', goalSteps: 17000 });
     expect(runDuo('the_bound_kings', 5, 100, null, false)).toBeNull();
     expect(runDuo('the_bound_kings', 4, 99999, null, true)).toBeNull();   // an A pair
   });

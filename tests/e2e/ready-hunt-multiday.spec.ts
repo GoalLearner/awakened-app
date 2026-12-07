@@ -87,7 +87,7 @@ const T0 = dayKey(0), T1 = dayKey(1), T2 = dayKey(2);
 // any days in a row (the daily bar × the days), all of it in one day counts that day, a fresh total starts right after
 // a kill, and each night of sleep still needs its hours. The Vow Keeper (sleep only) keeps two nights in a row.
 test.describe('The Ready Hunt and the multi-day bosses (W1039, totals W1196)', () => {
-  test('10,000+ steps and 8+ flights over two days → the Patient Flame and the Tideless Marcher; Erebus (12 flights in 3 days) not yet', async ({ page }) => {
+  test('11,000 / 14,000+ steps and 8+ flights over two days → the Patient Flame and the Tideless Marcher; Erebus (12 flights in 3 days) not yet', async ({ page }) => {
     await boot(page);
     const ids = await scan(page, { steps: { [T1]: 12000, [T0]: 10500 }, flights: { [T1]: 6, [T0]: 5 } });
     expect(ids).toContain('the_patient_flame');
@@ -97,43 +97,43 @@ test.describe('The Ready Hunt and the multi-day bosses (W1039, totals W1196)', (
 
   test('the Marcher adds up: 3 flights yesterday and 5 today make its 8; 3 and 4 do not (the Flame comes either way)', async ({ page }) => {
     await boot(page);
-    let ids = await scan(page, { steps: { [T1]: 4000, [T0]: 8000 }, flights: { [T1]: 3, [T0]: 5 } });
+    let ids = await scan(page, { steps: { [T1]: 5000, [T0]: 9000 }, flights: { [T1]: 3, [T0]: 5 } });
     expect(ids).toContain('the_patient_flame');
     expect(ids).toContain('the_tideless_marcher');
-    ids = await scan(page, { steps: { [T1]: 4000, [T0]: 8000 }, flights: { [T1]: 3, [T0]: 4 } });
+    ids = await scan(page, { steps: { [T1]: 5000, [T0]: 9000 }, flights: { [T1]: 3, [T0]: 4 } });
     expect(ids).toContain('the_patient_flame');
     expect(ids).not.toContain('the_tideless_marcher');
   });
 
-  test('a bad day is made up: 2,000 yesterday and 8,000 today is the Flame’s 10,000; 9,999 in all is not', async ({ page }) => {
+  test('a bad day is made up: 2,000 yesterday and 9,000 today is the Flame’s 11,000; 10,999 in all is not', async ({ page }) => {
     await boot(page);
-    expect(await scan(page, { steps: { [T1]: 2000, [T0]: 8000 } })).toContain('the_patient_flame');
-    expect(await scan(page, { steps: { [T1]: 2000, [T0]: 7999 } })).not.toContain('the_patient_flame');
+    expect(await scan(page, { steps: { [T1]: 2000, [T0]: 9000 } })).toContain('the_patient_flame');
+    expect(await scan(page, { steps: { [T1]: 2000, [T0]: 8999 } })).not.toContain('the_patient_flame');
   });
 
-  test('all of it in one day counts that day: 10,000 today alone → the Flame; 21,000 + 12 flights today alone → Erebus', async ({ page }) => {
+  test('all of it in one day counts that day: 11,000 today alone → the Flame; 25,500 + 12 flights today alone → Erebus', async ({ page }) => {
     await boot(page);
-    const ids = await scan(page, { steps: { [T0]: 21000 }, flights: { [T0]: 12 } });
+    const ids = await scan(page, { steps: { [T0]: 25500 }, flights: { [T0]: 12 } });
     expect(ids).toContain('the_patient_flame');
     expect(ids).toContain('the_tideless_marcher');
     expect(ids).toContain('erebus_the_shadow_sovereign');
     expect(ids).toContain('the_worldspine');
   });
 
-  test('a fresh total the next day: a Flame beaten yesterday comes back on 10,000 today alone; yesterday’s steps never count twice', async ({ page }) => {
+  test('a fresh total the next day: a Flame beaten yesterday comes back on 11,000 today alone; yesterday’s steps never count twice', async ({ page }) => {
     const y = new Date(); y.setDate(y.getDate() - 1); y.setHours(18, 0, 0, 0);
     await boot(page, { the_patient_flame: { streak: 0, kill_count: 1, engaged: false, last_defeated_at: y.toISOString(), last_hunt_outcome: 'defeated' } });
     let ids = await scan(page, { steps: { [T2]: 12000, [T1]: 12000, [T0]: 6000 } });
     expect(ids).not.toContain('the_patient_flame');   // 6,000 today: yesterday is spent
-    ids = await scan(page, { steps: { [T2]: 12000, [T1]: 12000, [T0]: 10000 } });
+    ids = await scan(page, { steps: { [T2]: 12000, [T1]: 12000, [T0]: 11000 } });
     expect(ids).toContain('the_patient_flame');
   });
 
-  test('Erebus adds up over three days: 21,000 steps + 12 flights → offered; 11 flights in all → not', async ({ page }) => {
+  test('Erebus adds up over three days: 25,500 steps + 12 flights → offered; 11 flights in all → not', async ({ page }) => {
     await boot(page);
-    let ids = await scan(page, { steps: { [T2]: 3000, [T1]: 9000, [T0]: 9000 }, flights: { [T2]: 1, [T1]: 5, [T0]: 6 } });
+    let ids = await scan(page, { steps: { [T2]: 3000, [T1]: 11000, [T0]: 11500 }, flights: { [T2]: 1, [T1]: 5, [T0]: 6 } });
     expect(ids).toContain('erebus_the_shadow_sovereign');
-    ids = await scan(page, { steps: { [T2]: 3000, [T1]: 9000, [T0]: 9000 }, flights: { [T2]: 0, [T1]: 5, [T0]: 6 } });
+    ids = await scan(page, { steps: { [T2]: 3000, [T1]: 11000, [T0]: 11500 }, flights: { [T2]: 0, [T1]: 5, [T0]: 6 } });
     expect(ids).not.toContain('erebus_the_shadow_sovereign');
   });
 
@@ -142,10 +142,10 @@ test.describe('The Ready Hunt and the multi-day bosses (W1039, totals W1196)', (
   test('across the Nov 1 clock change, no day is counted twice', async ({ page }) => {
     await boot(page);
     await page.clock.install({ time: new Date('2026-11-02T20:00:00Z') });   // Nov 2, 12:00 PM PST
-    const two = { steps: { '2026-10-31': 8000, '2026-11-01': 8000 }, flights: { '2026-10-31': 5, '2026-11-01': 5 } };
-    expect(await scan(page, two)).not.toContain('erebus_the_shadow_sovereign');   // 16,000 + 10: Nov 1 twice would pass it
-    const three = { steps: { ...two.steps, '2026-11-02': 8000 }, flights: { ...two.flights, '2026-11-02': 5 } };
-    expect(await scan(page, three)).toContain('erebus_the_shadow_sovereign');      // 24,000 + 15
+    const two = { steps: { '2026-10-31': 9000, '2026-11-01': 9000 }, flights: { '2026-10-31': 5, '2026-11-01': 5 } };
+    expect(await scan(page, two)).not.toContain('erebus_the_shadow_sovereign');   // 18,000 + 10: Nov 1 twice would pass it
+    const three = { steps: { ...two.steps, '2026-11-02': 9000 }, flights: { ...two.flights, '2026-11-02': 5 } };
+    expect(await scan(page, three)).toContain('erebus_the_shadow_sovereign');      // 27,000 + 15
     expect(await scan(page, { steps: { '2026-11-01': 6000 } })).not.toContain('the_patient_flame');   // read twice it would be 12,000
     expect(await scan(page, { steps: { '2026-10-31': 6000, '2026-11-01': 6000 } })).toContain('the_patient_flame');
   });
@@ -159,18 +159,18 @@ test.describe('The Ready Hunt and the multi-day bosses (W1039, totals W1196)', (
     await boot(page);
     await scan(page, { steps: { [T2]: 1000, [T1]: 4000, [T0]: 3000 }, flights: { [T1]: 3, [T0]: 1 } });
     const w = await watchOf(page);
-    expect(w).toContainEqual({ id: 'the_patient_flame', metric: 'steps', bar: 6000, day: T0, also: [] });   // 10,000 less yesterday's 4,000
-    expect(w).toContainEqual({ id: 'the_tideless_marcher', metric: 'steps', bar: 8000, day: T0, also: [{ metric: 'flights', bar: 5 }] });
-    expect(w).toContainEqual({ id: 'the_tideless_marcher', metric: 'flights', bar: 5, day: T0, also: [{ metric: 'steps', bar: 8000 }] });
-    expect(w).toContainEqual({ id: 'erebus_the_shadow_sovereign', metric: 'steps', bar: 16000, day: T0, also: [{ metric: 'flights', bar: 9 }] });
+    expect(w).toContainEqual({ id: 'the_patient_flame', metric: 'steps', bar: 7000, day: T0, also: [] });   // 11,000 less yesterday's 4,000
+    expect(w).toContainEqual({ id: 'the_tideless_marcher', metric: 'steps', bar: 10000, day: T0, also: [{ metric: 'flights', bar: 5 }] });
+    expect(w).toContainEqual({ id: 'the_tideless_marcher', metric: 'flights', bar: 5, day: T0, also: [{ metric: 'steps', bar: 10000 }] });
+    expect(w).toContainEqual({ id: 'erebus_the_shadow_sovereign', metric: 'steps', bar: 20500, day: T0, also: [{ metric: 'flights', bar: 9 }] });
     expect(w.filter((h: any) => h.day === tomorrow)).toHaveLength(0);
   });
 
-  test('the phone list: a Flame beaten yesterday asks today for the whole 10,000; one beaten today asks nothing', async ({ page }) => {
+  test('the phone list: a Flame beaten yesterday asks today for the whole 11,000; one beaten today asks nothing', async ({ page }) => {
     const y = new Date(); y.setDate(y.getDate() - 1); y.setHours(18, 0, 0, 0);
     await boot(page, { the_patient_flame: { streak: 0, kill_count: 1, engaged: false, last_defeated_at: y.toISOString(), last_hunt_outcome: 'defeated' } });
     await scan(page, { steps: { [T1]: 9000, [T0]: 2000 } });
-    expect((await watchOf(page)).filter((h: any) => h.id === 'the_patient_flame')).toEqual([{ id: 'the_patient_flame', metric: 'steps', bar: 10000, day: T0, also: [] }]);
+    expect((await watchOf(page)).filter((h: any) => h.id === 'the_patient_flame')).toEqual([{ id: 'the_patient_flame', metric: 'steps', bar: 11000, day: T0, also: [] }]);
     const t = new Date(); t.setHours(0, 30, 0, 0);
     await boot(page, { the_patient_flame: { streak: 0, kill_count: 1, engaged: false, last_defeated_at: t.toISOString(), last_hunt_outcome: 'defeated' } });
     await scan(page, { steps: { [T1]: 9000, [T0]: 2000 } });
@@ -198,9 +198,9 @@ test.describe('The Ready Hunt and the multi-day bosses (W1039, totals W1196)', (
   // W1167 — owner 2026-11-08: "I want to make sure that this boss is automated for all B hunters." The Flame falls on
   // its own: no sheet, no tap, its own result screen, and the 200-soul entrance fee out of the 400-soul win.
   const flame = (page: Page) => page.evaluate(() => (window as any).Bosses.getBossState('the_patient_flame'));
-  test('W1167: 10,000 steps over two days → the Patient Flame falls by itself, the fee comes out of the win', async ({ page }) => {
+  test('W1167: 11,000 steps over two days → the Patient Flame falls by itself, the fee comes out of the win', async ({ page }) => {
     await boot(page);
-    await scan(page, { steps: { [T1]: 3000, [T0]: 7000 } }, true);
+    await scan(page, { steps: { [T1]: 3000, [T0]: 8000 } }, true);
     await expect.poll(() => flame(page).then((s: any) => s.kill_count || 0), { timeout: 8000 }).toBe(1);
     const st = await flame(page);
     expect(st.engaged).toBe(false);
@@ -249,7 +249,7 @@ test.describe('The Ready Hunt and the multi-day bosses (W1039, totals W1196)', (
   test('W1176: a total reached days ago still pays when the app opens later — once, credited to the day it was reached', async ({ page }) => {
     await boot(page);
     const T3 = dayKey(3), T4 = dayKey(4);
-    const fix = { steps: { [T4]: 4000, [T3]: 6000 }, sleep: { [T4]: 7.2, [T3]: 7.9 } };   // nothing since: the app stayed shut
+    const fix = { steps: { [T4]: 4000, [T3]: 7000 }, sleep: { [T4]: 7.2, [T3]: 7.9 } };   // nothing since: the app stayed shut
     await scan(page, fix, true);
     await expect.poll(() => kills(page, ['the_patient_flame', 'the_vow_keeper']), { timeout: 15_000 }).toEqual([1, 1]);
     const claimed = await page.evaluate(() => Object.keys(localStorage).filter((k) => /^hb_kill_reward_(the_patient_flame|the_vow_keeper)_/.test(k)).sort());
@@ -288,12 +288,12 @@ test.describe('The Ready Hunt and the multi-day bosses (W1039, totals W1196)', (
       ls.steps_daily = { [t1]: 5400, [t0]: 1200 }; ls.flights_daily = { [t1]: 3, [t0]: 2 };
       localStorage.setItem('hb_leaderboard', JSON.stringify(ls));
     }, [T1, T0]);
-    expect((await page.evaluate(() => (window as any).__huntSoloProgress('the_patient_flame'))).line).toBe('6,600 / 10,000 steps');
-    expect((await page.evaluate(() => (window as any).__huntSoloProgress('the_tideless_marcher'))).line).toBe('6,600 / 12,000 steps · 5 / 8 flights');
+    expect((await page.evaluate(() => (window as any).__huntSoloProgress('the_patient_flame'))).line).toBe('6,600 / 11,000 steps');
+    expect((await page.evaluate(() => (window as any).__huntSoloProgress('the_tideless_marcher'))).line).toBe('6,600 / 14,000 steps · 5 / 8 flights');
     expect((await page.evaluate(() => (window as any).__huntSoloProgress('the_steel_wolf'))).line).toMatch(/^[\d,]+ \/ 2,000 steps$/);   // a one-day boss reads as before
-    expect(await page.evaluate(() => (window as any).Bosses.BOSSES.the_worldspine.killCondShort)).toBe('21,000 steps in 3 days');
+    expect(await page.evaluate(() => (window as any).Bosses.BOSSES.the_worldspine.killCondShort)).toBe('25,500 steps in 3 days');
     await page.evaluate(() => (window as any).openBossFullScreen('the_patient_flame'));
-    await expect(page.locator('#bfs-progress .bfs-progress-label').first()).toHaveText('6,600 / 10,000 steps', { timeout: 8000 });
+    await expect(page.locator('#bfs-progress .bfs-progress-label').first()).toHaveText('6,600 / 11,000 steps', { timeout: 8000 });
     await expect(page.locator('#bfs-progress .bfs-progress-label').last()).toHaveText('over 2 days in a row');
   });
 });
@@ -311,12 +311,12 @@ test.describe('The Ready Hunt and the multi-day bosses (W1039, totals W1196)', (
 type Bar = { steps?: number; flights?: number; sleep?: number; workouts?: number };
 type MD = { id: string; name: string; rank: string; n: number; bar: Bar };
 const MD_BOSSES: MD[] = [
-  { id: 'erebus_the_shadow_sovereign', name: 'Erebus, the Shadow Sovereign', rank: 'S', n: 3, bar: { steps: 7000, flights: 4 } },   // 21,000 + 12
-  { id: 'the_worldspine', name: 'The Worldspine', rank: 'S', n: 3, bar: { steps: 7000 } },                                          // 21,000
+  { id: 'erebus_the_shadow_sovereign', name: 'Erebus, the Shadow Sovereign', rank: 'S', n: 3, bar: { steps: 8500, flights: 4 } },   // 25,500 + 12 (W1479)
+  { id: 'the_worldspine', name: 'The Worldspine', rank: 'S', n: 3, bar: { steps: 8500 } },                                          // 25,500 (W1479)
   { id: 'the_starved_sentinel', name: 'The Starved Sentinel', rank: 'S', n: 3, bar: { steps: 2000, sleep: 6.5 } },                  // 6,000 + 6.5 h a night
-  { id: 'the_tideless_marcher', name: 'The Tideless Marcher', rank: 'A', n: 2, bar: { steps: 6000, flights: 4 } },                 // 12,000 + 8
+  { id: 'the_tideless_marcher', name: 'The Tideless Marcher', rank: 'A', n: 2, bar: { steps: 7000, flights: 4 } },                 // 14,000 + 8 (W1479)
   { id: 'the_sleepless_ascent', name: 'The Sleepless Ascent', rank: 'A', n: 2, bar: { workouts: 20, sleep: 7 } },                  // 40 min + 7 h a night
-  { id: 'the_patient_flame', name: 'The Patient Flame', rank: 'B', n: 2, bar: { steps: 5000 } },                                    // 10,000
+  { id: 'the_patient_flame', name: 'The Patient Flame', rank: 'B', n: 2, bar: { steps: 5500 } },                                    // 11,000 (W1479)
   { id: 'the_vow_keeper', name: 'The Vow Keeper', rank: 'B', n: 2, bar: { sleep: 7 } },                                             // two 7-hour nights (unchanged)
   { id: 'the_forge_of_ten_thousand_days', name: 'The Forge of Ten Thousand Days', rank: 'B', n: 2, bar: { workouts: 20 } },        // 40 min
 ];
@@ -399,13 +399,13 @@ test.describe('W1187 / W1196 — every multi-day boss falls by itself at its exa
     }
   }
 
-  test('a fresh total right after a kill: the Worldspine beaten yesterday falls again on 21,000 today', async ({ page }) => {
+  test('a fresh total right after a kill: the Worldspine beaten yesterday falls again on 25,500 today', async ({ page }) => {
     const y = new Date(); y.setDate(y.getDate() - 1); y.setHours(20, 0, 0, 0);
     await boot(page, { the_worldspine: { streak: 0, kill_count: 1, engaged: false, last_defeated_at: y.toISOString(), last_hunt_outcome: 'defeated' } });
-    await scan(page, { steps: { [T2]: 9000, [T1]: 9000, [T0]: 20999 } }, 'the_worldspine');   // the old days are spent
+    await scan(page, { steps: { [T2]: 9000, [T1]: 9000, [T0]: 25499 } }, 'the_worldspine');   // the old days are spent
     await page.waitForTimeout(1200);
     expect(await killOf(page, 'the_worldspine')).toBe(1);
-    await scan(page, { steps: { [T2]: 9000, [T1]: 9000, [T0]: 21000 } }, 'the_worldspine');
+    await scan(page, { steps: { [T2]: 9000, [T1]: 9000, [T0]: 25500 } }, 'the_worldspine');
     await expect.poll(() => killOf(page, 'the_worldspine'), { timeout: 15_000 }).toBe(2);
   });
 
@@ -419,7 +419,7 @@ test.describe('W1187 / W1196 — every multi-day boss falls by itself at its exa
   });
 
   // every day at the daily bars, three days long (the two-day bosses read the last two)
-  const ALL: Fix = { steps: days3(7000), flights: days3(4), sleep: days3(7), workouts: days3(20) };
+  const ALL: Fix = { steps: days3(8500), flights: days3(4), sleep: days3(7), workouts: days3(20) };
   function days3(v: number) { const o: Record<string, number> = {}; for (let i = 0; i < 3; i++) o[dayKey(i)] = v; return o; }
   const byRank = (r: string) => MD_BOSSES.filter((x) => x.rank === r).map((x) => x.id);
 
@@ -478,9 +478,9 @@ test.describe('W1190 — a multi-day hunt that can no longer be won ends early (
     expect(s.last_hunt_broke == null).toBe(true);
   });
 
-  test('a short first day made up: the Worldspine on 6,999 + 9,000 + 5,001 wins', async ({ page }) => {
+  test('a short first day made up: the Worldspine on 6,999 + 12,000 + 6,501 wins', async ({ page }) => {
     await engage(page, 'the_worldspine', 2, 8);
-    await resolve(page, { steps: { [dayKey(2)]: 6999, [dayKey(1)]: 9000, [dayKey(0)]: 5001 } });
+    await resolve(page, { steps: { [dayKey(2)]: 6999, [dayKey(1)]: 12000, [dayKey(0)]: 6501 } });
     expect((await st(page, 'the_worldspine')).kill_count).toBe(1);
   });
 
@@ -511,9 +511,9 @@ test.describe('W1190 — a multi-day hunt that can no longer be won ends early (
     expect(s.last_hunt_broke).toEqual({ day: 2, need: 2, miss: 'sleep' });
   });
 
-  test('a total already reached is never ended: 5,200 + 5,100 wins the Flame', async ({ page }) => {
+  test('a total already reached is never ended: 5,200 + 5,800 wins the Flame', async ({ page }) => {
     await engage(page, 'the_patient_flame', 1, 8);
-    await resolve(page, { steps: { [dayKey(1)]: 5200, [dayKey(0)]: 5100 } });
+    await resolve(page, { steps: { [dayKey(1)]: 5200, [dayKey(0)]: 5800 } });
     const s = await st(page, 'the_patient_flame');
     expect(s.kill_count).toBe(1);
     expect(s.last_hunt_broke == null).toBe(true);
@@ -559,7 +559,7 @@ test.describe('W1191 — the bosses that fall by themselves need no hunt', () =>
     expect(r).toEqual(AUTO_IDS.map((id) => [id, false, false]));
     expect(await purse(page)).toBe(before);
     expect(await page.evaluate(() => (window as any).Bosses.engageBoss('the_marathon_wraith'))).toBe(true);   // a one-day boss: as before
-    await scan(page, { steps: { [dayKey(1)]: 2000, [dayKey(0)]: 8000 } }, 'the_patient_flame');
+    await scan(page, { steps: { [dayKey(1)]: 2000, [dayKey(0)]: 9000 } }, 'the_patient_flame');
     await expect.poll(() => page.evaluate(() => (window as any).Bosses.getBossState('the_patient_flame').kill_count || 0), { timeout: 15_000 }).toBe(1);
   });
 

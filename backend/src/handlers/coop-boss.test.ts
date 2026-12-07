@@ -333,15 +333,15 @@ describe('W677 — trio create validation', () => {
 
 // ── W1104 — a steps trio at every rank D to A (owner 2026-10-27) ─────────────
 describe('W1104 — the steps trios', () => {
-  it('D 9,000 · C 12,000 · B 15,000 · A 18,000 in 24h (W1189 ladder), three hunters, a third of the solo kill each', () => {
+  it('D 9,000 · C 12,000 · B 16,500 · A 21,000 in 24h (W1479 ladder), three hunters, a third of the solo kill each', () => {
     const trios = Object.entries(COOP_BOSS_CFG)
       .filter(([, c]) => c.partySize === 3)
       .map(([id, c]) => [id, c.rank, c.goalSteps, c.rewardSouls, c.windowHours, c.metric]);
     expect(trios).toEqual([
       ['the_crossroads_hound', 'D', 9000, 33, 24, 'steps'],
       ['the_threefold_court', 'C', 12000, 66, 24, 'steps'],
-      ['the_triune_sentinel', 'B', 15000, 133, 24, 'steps'],
-      ['the_trinity_colossus', 'A', 18000, 266, 24, 'steps'],
+      ['the_triune_sentinel', 'B', 16500, 133, 24, 'steps'],
+      ['the_trinity_colossus', 'A', 21000, 266, 24, 'steps'],
     ]);
     for (const [id] of trios) expect(COOP_BOSS_NAMES[id as string]).toBeTruthy();
   });
@@ -1196,8 +1196,8 @@ describe('the 60% cap: a hunt falls only when the others bring the rest', () => 
   });
   it('the half-each bosses keep their own rule (50% each)', () => {
     const r = row('the_yoked_wanderers');
-    expect(isGoalMet(r)(prog('steps', 7200, 4800))).toBe(false);   // 60/40 is not enough for a half-each boss
-    expect(isGoalMet(r)(prog('steps', 6000, 6000))).toBe(true);
+    expect(isGoalMet(r)(prog('steps', 8400, 5600))).toBe(false);   // 60/40 is not enough for a half-each boss
+    expect(isGoalMet(r)(prog('steps', 7000, 7000))).toBe(true);
   });
 });
 
@@ -1215,9 +1215,9 @@ describe('W1339 — half-each duos: each hunter finishes their own half', () => 
   };
 
   it('the four bosses: one day, a duo, half each, souls half the solo kill', () => {
-    expect(COOP_BOSS_CFG.the_yoked_wanderers).toEqual({ rank: 'A', goalSteps: 12000, rewardSouls: 400, windowHours: 24, metric: 'steps', halfEach: true });
+    expect(COOP_BOSS_CFG.the_yoked_wanderers).toEqual({ rank: 'A', goalSteps: 14000, rewardSouls: 400, windowHours: 24, metric: 'steps', halfEach: true });
     expect(COOP_BOSS_CFG.the_chained_ascendants).toEqual({ rank: 'A', goalSteps: 14, rewardSouls: 400, windowHours: 24, metric: 'flights', halfEach: true });
-    expect(COOP_BOSS_CFG.the_bound_kings).toEqual({ rank: 'S', goalSteps: 14000, rewardSouls: 800, windowHours: 24, metric: 'steps', halfEach: true });
+    expect(COOP_BOSS_CFG.the_bound_kings).toEqual({ rank: 'S', goalSteps: 17000, rewardSouls: 800, windowHours: 24, metric: 'steps', halfEach: true });
     expect(COOP_BOSS_CFG.the_halved_seraph).toEqual({ rank: 'S', goalSteps: 20, rewardSouls: 800, windowHours: 24, metric: 'flights', halfEach: true });
     expect(COOP_BOSS_NAMES.the_yoked_wanderers).toBe('The Yoked Wanderers');
     expect(COOP_BOSS_NAMES.the_halved_seraph).toBe('The Halved Seraph');
@@ -1225,16 +1225,16 @@ describe('W1339 — half-each duos: each hunter finishes their own half', () => 
     expect(Object.keys(COOP_BOSS_CFG).filter(isHalfEach).sort()).toEqual(['the_bound_kings', 'the_chained_ascendants', 'the_halved_seraph', 'the_yoked_wanderers']);
   });
 
-  it('steps: 10,000 + 2,000 is not a kill (no carrying); 6,000 + 6,000 is; 6,000 + 5,999 is not', () => {
+  it('steps: 12,000 + 2,000 is not a kill (no carrying); 7,000 + 7,000 is; 7,000 + 6,999 is not', () => {
     const r = asRow(row('the_yoked_wanderers'));
-    expect(halfShare(r)).toBe(6000);
-    expect(isGoalMet(r)(prog('steps', 10000, 2000))).toBe(false);
-    expect(isGoalMet(r)(prog('steps', 6000, 6000))).toBe(true);
-    expect(isGoalMet(r)(prog('steps', 6000, 5999))).toBe(false);
+    expect(halfShare(r)).toBe(7000);
+    expect(isGoalMet(r)(prog('steps', 12000, 2000))).toBe(false);
+    expect(isGoalMet(r)(prog('steps', 7000, 7000))).toBe(true);
+    expect(isGoalMet(r)(prog('steps', 7000, 6999))).toBe(false);
     expect(isGoalMet(r)(prog('steps', 20000, 0))).toBe(false);
     // the bar: each hunter's part capped at their half
-    expect(halfEachDone(r, prog('steps', 10000, 2000))).toBe(8000);
-    expect(halfEachDone(r, prog('steps', 6000, 6000))).toBe(12000);
+    expect(halfEachDone(r, prog('steps', 12000, 2000))).toBe(9000);
+    expect(halfEachDone(r, prog('steps', 7000, 7000))).toBe(14000);
   });
 
   it('flights: 7 + 7 is a kill at 14; 13 + 6 is not; steps never count on a flights boss', () => {
@@ -1246,9 +1246,9 @@ describe('W1339 — half-each duos: each hunter finishes their own half', () => 
     expect(isGoalMet(r)(prog('steps', 99999, 99999))).toBe(false);
   });
 
-  it('the S pair: 7,000 each for the Bound Kings, 10 flights each for the Halved Seraph', () => {
-    expect(isGoalMet(asRow(row('the_bound_kings')))(prog('steps', 7000, 7000))).toBe(true);
-    expect(isGoalMet(asRow(row('the_bound_kings')))(prog('steps', 13999, 6999))).toBe(false);
+  it('the S pair: 8,500 each for the Bound Kings, 10 flights each for the Halved Seraph', () => {
+    expect(isGoalMet(asRow(row('the_bound_kings')))(prog('steps', 8500, 8500))).toBe(true);
+    expect(isGoalMet(asRow(row('the_bound_kings')))(prog('steps', 16999, 8499))).toBe(false);
     expect(isGoalMet(asRow(row('the_halved_seraph')))(prog('flights', 10, 10))).toBe(true);
     expect(isGoalMet(asRow(row('the_halved_seraph')))(prog('flights', 19, 9))).toBe(false);
   });
@@ -1261,26 +1261,26 @@ describe('W1339 — half-each duos: each hunter finishes their own half', () => 
 
   it('GET tells the phone it is half each and each hunter\'s share', async () => {
     const res = await handleCoopBossGet(createReq(), makeEnv(makeDb({ instance: row('the_yoked_wanderers'), progress: [
-      { user_id: 'u1', event_type: 'steps_total', s: 7000 }, { user_id: 'u2', event_type: 'steps_total', s: 3000 }] })), session('u1'), 'inst-h');
+      { user_id: 'u1', event_type: 'steps_total', s: 8000 }, { user_id: 'u2', event_type: 'steps_total', s: 3000 }] })), session('u1'), 'inst-h');
     const inst = ((await res.json()) as { instance: Record<string, unknown> }).instance;
     expect(res.status).toBe(200);
     expect(inst.half_each).toBe(true);
-    expect(inst.share_goal).toBe(6000);
-    expect(inst.goal_steps).toBe(12000);
+    expect(inst.share_goal).toBe(7000);
+    expect(inst.goal_steps).toBe(14000);
   });
 
   const resolveReq = () => new Request('http://test/v1/coop-boss/inst-h/resolve', { method: 'POST' });
   it('resolve: one half short stays active, nothing is paid', async () => {
     const log: string[] = [];
     await handleCoopBossResolve(resolveReq(), makeEnv(makeDb({ instance: row('the_yoked_wanderers'), progress: [
-      { user_id: 'u1', event_type: 'steps_total', s: 12000 }, { user_id: 'u2', event_type: 'steps_total', s: 5000 }] }, log)), session('u1'), 'inst-h');
+      { user_id: 'u1', event_type: 'steps_total', s: 14000 }, { user_id: 'u2', event_type: 'steps_total', s: 6000 }] }, log)), session('u1'), 'inst-h');
     expect(log.some((q) => /SET status = 'completed'/.test(q))).toBe(false);
     expect(log.some((q) => /INTO coop_boss_awards/.test(q))).toBe(false);
   });
   it('resolve: both halves done is the kill, and both hunters are owed it', async () => {
     const log: string[] = [];
     await handleCoopBossResolve(resolveReq(), makeEnv(makeDb({ instance: row('the_yoked_wanderers'), progress: [
-      { user_id: 'u1', event_type: 'steps_total', s: 6000 }, { user_id: 'u2', event_type: 'steps_total', s: 6100 }] }, log)), session('u1'), 'inst-h');
+      { user_id: 'u1', event_type: 'steps_total', s: 7000 }, { user_id: 'u2', event_type: 'steps_total', s: 7100 }] }, log)), session('u1'), 'inst-h');
     expect(log.some((q) => /SET status = 'completed'/.test(q))).toBe(true);
     expect(log.filter((q) => /INTO coop_boss_awards/.test(q)).length).toBeGreaterThan(0);
   });

@@ -160,10 +160,10 @@ test.describe('Half-each duo bosses (W1340)', () => {
     expect(tos).toEqual(['7', '5']);
   });
 
-  test('the recruit sheet asks for 6,000 steps each', async ({ page }) => {
+  test('the recruit sheet asks for 7,000 steps each', async ({ page }) => {
     await boot(page, []);
     await page.evaluate(() => (window as any).openCoopSheet('the_yoked_wanderers'));
-    await expect(page.locator('.coop-goal-big')).toHaveText('6,000', { timeout: 10_000 });
+    await expect(page.locator('.coop-goal-big')).toHaveText('7,000', { timeout: 10_000 });   // W1479 (was 6,000)
     await expect(page.locator('.coop-goal-sub')).toHaveText(/^steps each · 24h · two hunters$/);
   });
 

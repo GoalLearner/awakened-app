@@ -1548,10 +1548,10 @@
       archetype:        'caster',
       flavorShort:      'A quiet flame that waits for discipline measured in steps.',
       flavorLong:       'It does not burn loudly. It does not chase. It waits, and weighs the road you cover over two days. Reach its distance, however you split it, and it warms your hand.',
-      killCondShort:    '10,000 steps in 2 days',   // W1196 — a total (was 5,000 steps, 2 days back-to-back)   // W1189 (was 7,000)
-      killCondLong:     'Walk 10,000 verified steps in total over two days in a row, split any way you like. Do it all in one day and it falls that day.',   // W1196 · was W1167
+      killCondShort:    '11,000 steps in 2 days',   // W1196 — a total (was 5,000 steps, 2 days back-to-back)   // W1189 (was 7,000)
+      killCondLong:     'Walk 11,000 verified steps in total over two days in a row, split any way you like. Do it all in one day and it falls that day.',   // W1196 · was W1167
       failedCopy:       'The flame waited longer than you held.',
-      stepThreshold:    5000,   // W1189 — the B bar (was 7,000)
+      stepThreshold:    5500,   // W1479 — the new B bar (was 5,000) · W1189 (was 7,000)
       consecutiveDays:  2,
       streakTarget:     2,
       cadence:          'daily',
@@ -1577,11 +1577,11 @@
       archetype:        'sustainer',
       flavorShort:      'He has not stopped walking since the world was young.',
       flavorLong:       'A figure of endless motion, bound to the road itself. He does not tire and does not slow — to match him you must cover ground both flat and rising over two days. Lag one day, and you can still catch him the next.',
-      killCondShort:    '12,000 steps + 8 flights in 2 days',   // W1196 — totals (was 6,000 + 4, 2 days back-to-back)   // W1189 (was 7,500)
-      killCondLong:     'Reach BOTH 12,000 verified steps and 8 flights of stairs in total over two days in a row, split any way you like. Do both in one day and it falls that day.',   // W1196 · was W1176
+      killCondShort:    '14,000 steps + 8 flights in 2 days',   // W1196 — totals (was 6,000 + 4, 2 days back-to-back)   // W1189 (was 7,500)
+      killCondLong:     'Reach BOTH 14,000 verified steps and 8 flights of stairs in total over two days in a row, split any way you like. Do both in one day and it falls that day.',   // W1196 · was W1176
       failedCopy:       'You dropped behind. The march went on without you.',
       dailyAllOf:       true,
-      stepThreshold:    6000,   // W1189 — the A bar (was 7,500)
+      stepThreshold:    7000,   // W1479 — the new A bar (was 6,000) · W1189 (was 7,500)
       flightThreshold:  4,
       consecutiveDays:  2,
       streakTarget:     2,
@@ -1644,12 +1644,12 @@
       archetype:        'caster',
       flavorShort:      'The crowned dark that waits at the summit of the climb.',
       flavorLong:       'A sovereign wreathed in living shadow, throned above every lesser terror in the dungeon. He does not test one virtue but two at once — the road and the climb. Pay his toll of ground and stairs across three days, and the shadow yields what nothing else will: the regalia of the Sovereign himself.',
-      killCondShort:    '21,000 steps + 12 flights in 3 days',   // W1196 — totals (was 7k + 4, 3 days back-to-back)   // W1189 (was 8k)
-      killCondLong:     'Reach BOTH 21,000 verified steps and 12 flights of stairs in total over three days in a row, split any way you like. Do both in one day and it falls that day. The summit of the dungeon, and the only source of the Mythic blade Nightfall.',   // W1196 · was W1176
+      killCondShort:    '25,500 steps + 12 flights in 3 days',   // W1196 — totals (was 7k + 4, 3 days back-to-back)   // W1189 (was 8k)
+      killCondLong:     'Reach BOTH 25,500 verified steps and 12 flights of stairs in total over three days in a row, split any way you like. Do both in one day and it falls that day. The summit of the dungeon, and the only source of the Mythic blade Nightfall.',   // W1196 · was W1176
       failedCopy:       'One day came up short, and the whole climb with it. The shadow keeps its crown.',
       dailyAllOf:       true,
       dropTable:        { mythic: 0.01, ultra_rare: 0.30 },
-      stepThreshold:    7000,   // W1189 — the S bar (was 8,000)
+      stepThreshold:    8500,   // W1479 — the new S bar (was 7,000) · W1189 (was 8,000)
       flightThreshold:  4,
       consecutiveDays:  3,
       streakTarget:     3,
@@ -1698,11 +1698,11 @@
       archetype:        'aggressor',
       flavorShort:      'The mountain that walks. Cross it in three days, however you pace the climb.',   // W1196   // W1182
       flavorLong:       'The Sovereign’s second consort is not a creature but a burden — a mountain’s worth of ground laid end to end. Cover it in three days, however you pace the climb, and it yields.',
-      killCondShort:    '21,000 steps in 3 days',   // W1196 — a total (was 7,000 steps, 3 days back-to-back)   // W1189 (was 8,000)
-      killCondLong:     'Walk 21,000 verified steps in total over three days in a row, split any way you like. All iPhone-native — no wearable required. Do it all in one day and it falls that day.',   // W1196 · was W1182 (was 12,000 steps + 10 flights in one day)
+      killCondShort:    '25,500 steps in 3 days',   // W1196 — a total (was 7,000 steps, 3 days back-to-back)   // W1189 (was 8,000)
+      killCondLong:     'Walk 25,500 verified steps in total over three days in a row, split any way you like. All iPhone-native — no wearable required. Do it all in one day and it falls that day.',   // W1196 · was W1182 (was 12,000 steps + 10 flights in one day)
       failedCopy:       'A day went quiet, and the mountain waited for you to start again.',
       dailyAllOf:       true,
-      stepThreshold:    7000,   // W1189 — the S bar (was 8,000)
+      stepThreshold:    8500,   // W1479 — the new S bar (was 7,000) · W1189 (was 8,000)
       consecutiveDays:  3,
       streakTarget:     3,
       cadence:          'daily',
@@ -1724,6 +1724,7 @@
     // A 52,500 · S 56,000 (was C 49,000 · B 56,000 · A 60,000 · S 63,000).
     // W1189 (owner 2026-11-11: "E steps should be around 3,000 ... actually make E 2,000 ... S steps should be around 7,000")
     // — E 14,000 · D 21,000 · C 28,000 · B 35,000 · A 42,000 · S 49,000.
+    // W1479 (owner 2026-12-06: the new B 5,500 · A 7,000 · S 8,500 bars, "as long as it scales perfectly") — B 38,500 · A 49,000 · S 59,500.
     // Drops: "use the relevant items within their tier bracket ... more ultra rares and rares
     // for them because these are 7-day long tasks" — `poolOfRank` draws from the gate's own
     // relics (no mythic), each dropTable is about twice its rank's daily ultra and rare odds and
@@ -1791,10 +1792,10 @@
       archetype:        'aggressor',
       flavorShort:      'Every stride it takes covers a league. You have seven days to keep up.',
       flavorLong:       'It wears the boots of the old tale and never seems to hurry, yet it is always ahead. No burst closes the gap. Only a week of honest walking does.',
-      killCondShort:    '35,000 steps this week',   // W1189 (was 49,000)
-      killCondLong:     'Walk 35,000 verified steps between Sunday and Saturday (the week resets Sunday 12:00 AM Pacific). There is no hunt to start: it falls on its own the moment your week gets there, once a week.',
+      killCondShort:    '38,500 steps this week',   // W1189 (was 49,000)
+      killCondLong:     'Walk 38,500 verified steps between Sunday and Saturday (the week resets Sunday 12:00 AM Pacific). There is no hunt to start: it falls on its own the moment your week gets there, once a week.',
       failedCopy:       'The week ended first.',
-      weekSteps:        35000,   // W1189
+      weekSteps:        38500,   // W1479 — 5,500 x 7 (was 35,000)
       streakTarget:     1,
       cadence:          'weekly',
       dropTable:        { ultra_rare: 0.15, rare: 0.35, common: 0.50 },
@@ -1809,10 +1810,10 @@
       archetype:        'caster',
       flavorShort:      'Not a creature but the road itself, rising to test whoever walks it.',
       flavorLong:       'It begins at your door on Sunday and does not end until Saturday night. Walk it far enough and the road finally stops moving.',
-      killCondShort:    '42,000 steps this week',   // W1189 (was 52,500)
-      killCondLong:     'Walk 42,000 verified steps between Sunday and Saturday (the week resets Sunday 12:00 AM Pacific). There is no hunt to start: it falls on its own the moment your week gets there, once a week.',
+      killCondShort:    '49,000 steps this week',   // W1189 (was 52,500)
+      killCondLong:     'Walk 49,000 verified steps between Sunday and Saturday (the week resets Sunday 12:00 AM Pacific). There is no hunt to start: it falls on its own the moment your week gets there, once a week.',
       failedCopy:       'The week ended first.',
-      weekSteps:        42000,   // W1189
+      weekSteps:        49000,   // W1479 — 7,000 x 7 (was 42,000)
       streakTarget:     1,
       cadence:          'weekly',
       dropTable:        { ultra_rare: 0.25, rare: 0.75 },
@@ -1827,10 +1828,10 @@
       archetype:        'aggressor',
       flavorShort:      'A giant built from seven days of distance. It wakes every Sunday.',
       flavorLong:       'Seven suns rise and set across its shoulders. It cannot be beaten in a day or by luck, only by seven thousand steps a day held for a whole week. Bring the week and it kneels.',
-      killCondShort:    '49,000 steps this week',   // W1189 (was 56,000)
-      killCondLong:     'Walk 49,000 verified steps between Sunday and Saturday (the week resets Sunday 12:00 AM Pacific). There is no hunt to start: it falls on its own the moment your week gets there, once a week.',
+      killCondShort:    '59,500 steps this week',   // W1189 (was 56,000)
+      killCondLong:     'Walk 59,500 verified steps between Sunday and Saturday (the week resets Sunday 12:00 AM Pacific). There is no hunt to start: it falls on its own the moment your week gets there, once a week.',
       failedCopy:       'The week ended first.',
-      weekSteps:        49000,   // W1189
+      weekSteps:        59500,   // W1479 — 8,500 x 7 (was 49,000)
       streakTarget:     1,
       cadence:          'weekly',
       dropTable:        { ultra_rare: 0.30 },
@@ -73050,7 +73051,7 @@
       artId:           'the_sundered_choir',
       dropSourceBoss:  'the_sundered_choir',
       coopMetric:      'both',
-      coopGoalSteps:   10000,   // W1189 — the B bar, 5,000 a hunter (was 12,000)
+      coopGoalSteps:   11000,   // W1479 — the new B bar, 5,500 a hunter (was 10,000) · W1189 (was 12,000)
       coopGoalFlights: 8,
       coopUnit:        'steps',
       coopUnitFlights: 'flights',
@@ -73059,8 +73060,8 @@
       statDomain:      'INT',
       flavorShort:     'One voice walks, one voice climbs. Silence both to end the song.',
       flavorLong:      'It sings in two voices that never meet — one that paces the long flat dark, one that spirals the endless stair. Answer only one and the other sings louder. Walk down the first AND climb out the second, together, and the Sundered Choir finally falls quiet.',
-      killCondShort:   'Two hunters: 10,000 steps AND 8 flights in 24h',
-      killCondLong:    'Team up with a fellow hunter. Within 24 hours of your ally joining, cover 10,000 verified steps AND climb 8 verified flights of stairs between you. BOTH goals must be met. Both hunters are credited the kill.',
+      killCondShort:   'Two hunters: 11,000 steps AND 8 flights in 24h',
+      killCondLong:    'Team up with a fellow hunter. Within 24 hours of your ally joining, cover 11,000 verified steps AND climb 8 verified flights of stairs between you. BOTH goals must be met. Both hunters are credited the kill.',
       coopVictoryTitle:'THE CHOIR IS SILENCED',
       coopDefeatTitle: 'THE CHOIR HOLDS',
     },
@@ -73074,7 +73075,7 @@
       partySize:       3,
       artId:           'the_triune_sentinel',
       dropSourceBoss:  'the_triune_sentinel',
-      coopGoalSteps:   15000,   // W1189 — the B bar, 5,000 a hunter (was 21,000)
+      coopGoalSteps:   16500,   // W1479 — the new B bar, 5,500 a hunter (was 15,000) · W1189 (was 21,000)
       coopMetric:      'steps',
       coopUnit:        'steps',
       coopRewardSouls: 133,
@@ -73082,8 +73083,8 @@
       statDomain:      'WILL',
       flavorShort:     'Three gates, one watcher. It cannot hold them all at once.',
       flavorLong:      'It stands where three gates open onto the same dark, and no one has ever passed it, because it has only ever had to watch one gate at a time. Three hunters, three gates, all at once, and the Sentinel has to choose.',
-      killCondShort:   'Three hunters: 15,000 combined steps in 24h',
-      killCondLong:    'Summon TWO allies. Within 24 hours of your full party assembling, cover 15,000 verified steps between the three of you. All three hunters are credited the kill.',
+      killCondShort:   'Three hunters: 16,500 combined steps in 24h',
+      killCondLong:    'Summon TWO allies. Within 24 hours of your full party assembling, cover 16,500 verified steps between the three of you. All three hunters are credited the kill.',
       coopVictoryTitle:'THE SENTINEL IS BLINDED',
       coopDefeatTitle: 'THE SENTINEL KEEPS ITS WATCH',
     },
@@ -73097,7 +73098,7 @@
       artId:           'the_cloven_titan',
       dropSourceBoss:  'the_cloven_titan',
       coopMetric:      'both',
-      coopGoalSteps:   24000,   // W1189 — the A bar, 6,000 a hunter for 2 days (was 28,000)
+      coopGoalSteps:   28000,   // W1479 — the new A bar, 7,000 a hunter for 2 days (was 24,000) · W1189 (was 28,000)
       coopGoalFlights: 16,
       coopUnit:        'steps',
       coopUnitFlights: 'flights',
@@ -73106,8 +73107,8 @@
       statDomain:      'STR',
       flavorShort:     'One titan, cloven in two. Each half walks a different horizon.',
       flavorLong:      'Long before the gates opened, something split a titan clean down the middle — and both halves kept walking. They stride apart, one wearing down the roads, one wearing down the stairs, and the ground between them never heals. No hunter brings down half a titan. Bring a partner, take a horizon each, and close the wound in two days.',
-      killCondShort:   'Two hunters: 24,000 steps AND 16 flights in 48h',
-      killCondLong:    'Team up with a fellow hunter. Within 48 hours of your ally joining, cover 24,000 verified steps AND climb 16 verified flights of stairs between you. BOTH goals must be met. Both hunters are credited the kill.',
+      killCondShort:   'Two hunters: 28,000 steps AND 16 flights in 48h',
+      killCondLong:    'Team up with a fellow hunter. Within 48 hours of your ally joining, cover 28,000 verified steps AND climb 16 verified flights of stairs between you. BOTH goals must be met. Both hunters are credited the kill.',
       coopVictoryTitle:'THE WOUND IS CLOSED',
       coopDefeatTitle: 'THE HALVES STILL WALK',
     },
@@ -73121,7 +73122,7 @@
       partySize:       3,
       artId:           'the_trinity_colossus',
       dropSourceBoss:  'the_trinity_colossus',
-      coopGoalSteps:   18000,   // W1189 — the A bar, 6,000 a hunter (was 22,500)
+      coopGoalSteps:   21000,   // W1479 — the new A bar, 7,000 a hunter (was 18,000) · W1189 (was 22,500)
       coopMetric:      'steps',
       coopUnit:        'steps',
       coopRewardSouls: 266,
@@ -73129,8 +73130,8 @@
       statDomain:      'STR',
       flavorShort:     'Three giants, one body. Keep pace with all three.',
       flavorLong:      'Three giants were bound into one body to hold the last gate shut. Each still walks its own way inside it, and no lone hunter can keep pace with all three. Bring two allies, match it stride for stride, and it comes apart.',
-      killCondShort:   'Three hunters: 18,000 combined steps in 24h',
-      killCondLong:    'Summon TWO allies. Within 24 hours of your full party assembling, cover 18,000 verified steps between the three of you. All three hunters are credited the kill.',
+      killCondShort:   'Three hunters: 21,000 combined steps in 24h',
+      killCondLong:    'Summon TWO allies. Within 24 hours of your full party assembling, cover 21,000 verified steps between the three of you. All three hunters are credited the kill.',
       coopVictoryTitle:'THE COLOSSUS COMES APART',
       coopDefeatTitle: 'THE COLOSSUS STILL STANDS',
     },
@@ -73144,7 +73145,7 @@
       artId:           'the_yoked_wanderers',
       dropSourceBoss:  'the_yoked_wanderers',
       coopHalfEach:    true,
-      coopGoalSteps:   12000,
+      coopGoalSteps:   14000,   // W1479 — the new A bar, 7,000 each (was 12,000)
       coopMetric:      'steps',
       coopUnit:        'steps',
       coopRewardSouls: 400,
@@ -73152,8 +73153,8 @@
       statDomain:      'STR',
       flavorShort:     'Two giants under one yoke. Neither moves unless both walk.',
       flavorLong:      'Two giants share one iron yoke. Each walks its own road, and neither moves unless both do.',
-      killCondShort:   'Two hunters: 6,000 steps each in 24h',
-      killCondLong:    'Each of you walks 6,000 verified steps within 24 hours. One hunter\'s extra steps do not count for the other. Both hunters are credited the kill.',
+      killCondShort:   'Two hunters: 7,000 steps each in 24h',
+      killCondLong:    'Each of you walks 7,000 verified steps within 24 hours. One hunter\'s extra steps do not count for the other. Both hunters are credited the kill.',
       coopVictoryTitle:'THE YOKE BREAKS',
       coopDefeatTitle: 'THE YOKE HOLDS',
     },
@@ -73220,7 +73221,7 @@
       rank:            'S',
       artId:           'the_myrmidon_king',
       dropSourceBoss:  'the_sleepless_crown',
-      coopGoalSteps:   42000,   // W1189 — the S bar, 7,000 a hunter for 3 days (was 48,000)
+      coopGoalSteps:   51000,   // W1479 — the new S bar, 8,500 a hunter for 3 days (was 42,000) · W1189 (was 48,000)
       coopGoalSleepMinutes: 2340,
       coopMetric:      'steps_sleep',
       coopUnit:        'steps',
@@ -73230,8 +73231,8 @@
       statDomain:      'VIT',
       flavorShort:     'The colony has never slept. Its king has never fallen.',
       flavorLong:      'Deep beneath the gate the colony works without end — a million legs, no dawn, no rest, and on its throne a king in violet chitin who has never closed his eyes. His swarm cannot be outnumbered and his court cannot be outworked. Two hunters remain his only blind spot: out-march the colony by day, then do the one thing the King cannot — sleep, truly, and wake stronger than the swarm.',
-      killCondShort:   'Two hunters: 42,000 steps + 39h sleep in 72h',
-      killCondLong:    'Team up with a fellow hunter. Within 72 hours of your ally joining, walk 42,000 verified steps AND bank 39 hours of verified sleep between you — that is 7,000 steps and a 6.5-hour night from each of you, every day for three days. Both hunters are credited the kill.',
+      killCondShort:   'Two hunters: 51,000 steps + 39h sleep in 72h',
+      killCondLong:    'Team up with a fellow hunter. Within 72 hours of your ally joining, walk 51,000 verified steps AND bank 39 hours of verified sleep between you — that is 8,500 steps and a 6.5-hour night from each of you, every day for three days. Both hunters are credited the kill.',
       coopVictoryTitle:'THE COLONY KNEELS',
       coopDefeatTitle: 'THE KING NEVER SLEEPS',
     },
@@ -73245,7 +73246,7 @@
       artId:           'the_bound_kings',
       dropSourceBoss:  'the_bound_kings',
       coopHalfEach:    true,
-      coopGoalSteps:   14000,
+      coopGoalSteps:   17000,   // W1479 — the new S bar, 8,500 each (was 14,000)
       coopMetric:      'steps',
       coopUnit:        'steps',
       coopRewardSouls: 800,
@@ -73253,8 +73254,8 @@
       statDomain:      'STR',
       flavorShort:     'Two kings chained wrist to wrist. One cannot drag the other.',
       flavorLong:      'Two kings were chained wrist to wrist for a war neither would lose. One cannot drag the other down. Each of you brings down your own.',
-      killCondShort:   'Two hunters: 7,000 steps each in 24h',
-      killCondLong:    'Each of you walks 7,000 verified steps within 24 hours. One hunter\'s extra steps do not count for the other. Both hunters are credited the kill.',
+      killCondShort:   'Two hunters: 8,500 steps each in 24h',
+      killCondLong:    'Each of you walks 8,500 verified steps within 24 hours. One hunter\'s extra steps do not count for the other. Both hunters are credited the kill.',
       coopVictoryTitle:'BOTH CROWNS FALL',
       coopDefeatTitle: 'THE KINGS STILL STAND',
     },

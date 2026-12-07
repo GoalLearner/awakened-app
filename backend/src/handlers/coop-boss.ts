@@ -86,19 +86,19 @@ export const COOP_BOSS_CFG: Record<
   the_hollow_monarch:   { rank: 'B', goalSteps: 12,    rewardSouls: 200, windowHours: 24, metric: 'flights' },
   // W447 — dual-condition (steps AND flights) co-op duo bosses.
   the_gaunt_wardens:    { rank: 'C', goalSteps: 8000, goalFlights: 6,  rewardSouls: 100, windowHours: 24, metric: 'both' },
-  the_sundered_choir:   { rank: 'B', goalSteps: 10000, goalFlights: 8,  rewardSouls: 200, windowHours: 24, metric: 'both' },
+  the_sundered_choir:   { rank: 'B', goalSteps: 11000, goalFlights: 8,  rewardSouls: 200, windowHours: 24, metric: 'both' },   // W1479 — the new B bar, 5,500 a hunter (was 10,000)
   // W853 (v3 V3b) — the A-rank co-op gap (catalog jumped B→S). Duo, first
   // 48h dual-metric window; goals sit between the Choir (12k/10 in 24h) and
   // the raids. Reward = half the solo A kill (800 → 400), the W648 half-split.
-  the_cloven_titan:     { rank: 'A', goalSteps: 24000, goalFlights: 16, rewardSouls: 400, windowHours: 48, metric: 'both' },
+  the_cloven_titan:     { rank: 'A', goalSteps: 28000, goalFlights: 16, rewardSouls: 400, windowHours: 48, metric: 'both' },   // W1479 — the new A bar, 7,000 a hunter for 2 days (was 24,000)
   // W1339 — owner 2026-11-26: "one player can't carry the load so it has to be a 50/50 split ... the other player must
   // complete his portion for this to be rewarded." HALF-EACH duos: each hunter must finish their own half of the goal
   // in 24h; one hunter's extra never counts toward the other's half (isGoalMet). Goals follow the W1189 ladder a hunter a
   // day (A 6,000 · S 7,000 steps; A 7 flights like the Unbroken Anvil, S 10). goalSteps holds the flights on a flights
   // boss, as for the Hollow Monarch. Souls = half the solo kill; drops are rolled on the phone.
-  the_yoked_wanderers:    { rank: 'A', goalSteps: 12000, rewardSouls: 400, windowHours: 24, metric: 'steps', halfEach: true },
+  the_yoked_wanderers:    { rank: 'A', goalSteps: 14000, rewardSouls: 400, windowHours: 24, metric: 'steps', halfEach: true },   // W1479 — the new A bar, 7,000 each (was 12,000)
   the_chained_ascendants: { rank: 'A', goalSteps: 14,    rewardSouls: 400, windowHours: 24, metric: 'flights', halfEach: true },
-  the_bound_kings:        { rank: 'S', goalSteps: 14000, rewardSouls: 800, windowHours: 24, metric: 'steps', halfEach: true },
+  the_bound_kings:        { rank: 'S', goalSteps: 17000, rewardSouls: 800, windowHours: 24, metric: 'steps', halfEach: true },   // W1479 — the new S bar, 8,500 each (was 14,000)
   the_halved_seraph:      { rank: 'S', goalSteps: 20,    rewardSouls: 800, windowHours: 24, metric: 'flights', halfEach: true },
   // W677 — first TRIO hunt (partySize 3: summoner + 2 hand-picked friends).
   // Owner spec: C-rank, 27,000 COMBINED steps. rewardSouls = floor(solo C 200 / 3)
@@ -109,13 +109,13 @@ export const COOP_BOSS_CFG: Record<
   // for its rank (D 100 → 33, B 400 → 133, A 800 → 266). New names/art are placeholders too.
   the_crossroads_hound: { rank: 'D', goalSteps: 9000, rewardSouls: 33,  windowHours: 24, metric: 'steps', partySize: 3 },
   the_threefold_court:  { rank: 'C', goalSteps: 12000, rewardSouls: 66,  windowHours: 24, metric: 'steps', partySize: 3 },
-  the_triune_sentinel:  { rank: 'B', goalSteps: 15000, rewardSouls: 133, windowHours: 24, metric: 'steps', partySize: 3 },
-  the_trinity_colossus: { rank: 'A', goalSteps: 18000, rewardSouls: 266, windowHours: 24, metric: 'steps', partySize: 3 },
+  the_triune_sentinel:  { rank: 'B', goalSteps: 16500, rewardSouls: 133, windowHours: 24, metric: 'steps', partySize: 3 },   // W1479 — the new B bar, 5,500 a hunter (was 15,000)
+  the_trinity_colossus: { rank: 'A', goalSteps: 21000, rewardSouls: 266, windowHours: 24, metric: 'steps', partySize: 3 },   // W1479 — the new A bar, 7,000 a hunter (was 18,000)
   // W686 — the S-rank endgame raid: first 72-HOUR window + first steps+SLEEP dual.
   // Owner spec: duo, 60,000 combined steps AND 42h combined sleep across 3 days
   // (exactly 7h/night/hunter — the discipline the Crown refused). goalFlights
   // holds SLEEP MINUTES (2520 = 42h). Reward = half the solo S kill (1600 → 800).
-  the_sleepless_crown:  { rank: 'S', goalSteps: 42000, goalFlights: 2340,   // W1189 — 42k + 39h (W1186 48k; W1182 54k; was 60k + 42h)
+  the_sleepless_crown:  { rank: 'S', goalSteps: 51000, goalFlights: 2340,   // W1479 — the new S bar, 8,500 a hunter for 3 days (was 42,000).  W1189 — 42k + 39h (W1186 48k; W1182 54k; was 60k + 42h)
     rewardSouls: 800, windowHours: 72, metric: 'steps_sleep' },
   // W693 — THE GRINNING GOD: the members-only apex raid (homage to Solo Leveling's
   // Monarch/"state of god"). First N-hunter hunt (party 2–5; brutal below 5, but the
