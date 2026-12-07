@@ -16445,6 +16445,11 @@ body.reveal-locked { overflow: hidden; }
   line-height: 1;
   filter: drop-shadow(0 0 12px rgba(245, 158, 11, 0.50));
 }
+/* W1476 — an owned mythic's sheet: its 3D turn on plain dark, in place of the painting */
+.carddetail-art--3d { background: #07070c; }
+.carddetail-art--3d .carddetail-card-art-img, .carddetail-art--3d .carddetail-slot-icon { display: none !important; }
+.cd3d-pic { position: absolute; inset: 0; display: block; }
+.cd3d-pic img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; user-select: none; -webkit-user-select: none; }
 .carddetail-card-art-img {
   position: absolute;
   inset: 0;

@@ -34542,6 +34542,15 @@
     overlay.className = 'carddetail-overlay carddetail-overlay--' + card.rarity + (armory && !armory.classList.contains('hidden') ? ' carddetail-overlay--front' : '');
     document.getElementById('carddetail-slot-icon').textContent = slotIcon;
     setModalCardArt('carddetail-card-art-img', card.art_path);
+    // W1476 — an owned mythic turns in 3D here too, large (owner on build 753: "when clicking in the item just has the picture")
+    try {
+      const cdArt = overlay.querySelector('.carddetail-art'), has3d = _relic3d(card.id);
+      if (cdArt) {
+        const old3d = cdArt.querySelector('.cd3d-pic'); if (old3d) old3d.remove();
+        cdArt.classList.toggle('carddetail-art--3d', has3d);
+        if (has3d) cdArt.insertAdjacentHTML('beforeend', _relic3dHtml(card.id, '', 'cd3d-pic'));
+      }
+    } catch (_) {}
     document.getElementById('carddetail-name').textContent = card.name;
     document.getElementById('carddetail-source').textContent = card.earned ? _relicEarnedHow(card) + '. Can\u2019t be bought or sold.' :   // W1358
       'Dropped from ' + (relicSourcesText(card.id) || '—');   // W1109 — every boss that drops it

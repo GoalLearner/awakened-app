@@ -102,6 +102,21 @@ test.describe('W1471 — the mythics in 3D', () => {
     await expect(tile(page, 'nightfall_blade').locator('.pdx-3d img')).toHaveCount(1);
   });
 
+  // W1476 — owner on build 753: "when clicking in the item just has the picture"
+  test("an owned mythic's sheet turns it in 3D, large, in place of the painting", async ({ page }) => {
+    await boot(page, 100);
+    await expect.poll(() => page.evaluate(() => (window as any).Drops.state.cards.signet_of_the_second_awakened.count), { timeout: 15_000 }).toBe(1);
+    await items(page);
+    await tile(page, 'signet_of_the_second_awakened').evaluate((n) => (n as HTMLElement).click());
+    const art = page.locator('#carddetail-overlay .carddetail-art');
+    await expect(art).toBeVisible();
+    await expect(art).toHaveClass(/carddetail-art--3d/);
+    await expect(art.locator('.cd3d-pic img')).toHaveAttribute('src', 'assets/relics3d/signet_of_the_second_awakened.webp');
+    await expect(art.locator('.cd3d-pic img')).toBeVisible();
+    await expect(page.locator('#carddetail-card-art-img')).toBeHidden();
+    await expect(art.locator('.cd3d-pic')).toHaveCount(1);
+  });
+
   test('reduced motion gets the still', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await boot(page, 0);
