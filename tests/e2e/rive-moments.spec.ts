@@ -83,7 +83,13 @@ async function standIn(page: Page, opts: { fail?: boolean } = {}) {
         w.__rigs.push(self);
         if (fail) { setTimeout(() => o.onLoadError && o.onLoadError(), 0); return; }
         ['relic', 'letterOld', 'letterNew', 'hunter'].forEach((nm) => { try { o.assetLoader && o.assetLoader({ isImage: true, name: nm, setRenderImage() { self.images.push(nm); } }); } catch (_) {} });
-        const g = o.canvas.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(o.canvas.width / 3, o.canvas.height / 3, o.canvas.width / 3, o.canvas.height / 3);
+        const g = o.canvas.getContext('2d'); g.fillStyle = '#fff';
+        g.fillRect(o.canvas.width / 3, o.canvas.height / 3, o.canvas.width / 3, o.canvas.height / 3);
+        // an aura rig draws the hunter over its whole box every frame (unless a test says its picture never arrived)
+        if (o.stateMachines === 'Aura') {
+          const frame = () => { if (self.cleaned) return; if (!self.paused && !w.__auraNoHunter) { const c = o.canvas.getContext('2d'); c.fillStyle = '#fff'; c.fillRect(0, 0, o.canvas.width, o.canvas.height); } requestAnimationFrame(frame); };
+          requestAnimationFrame(frame);
+        }
         setTimeout(() => o.onLoad && o.onLoad(), 0);
       },
     };
@@ -399,6 +405,18 @@ test.describe("The profile card's aura", () => {
     expect((await look(page)).img).toBe('');
   });
 
+  test("a rig that does not draw the hunter keeps the card's own picture, with the aura round it", async ({ page }) => {
+    await seed(page); await standIn(page); await boot(page);
+    await page.evaluate(() => { (window as any).__auraNoHunter = true; });
+    await card(page, 'storm');
+    await expect.poll(() => auras(page).then((a) => a.length), { timeout: 5000 }).toBe(1);
+    await page.waitForTimeout(2500);   // past the first look (1.5 s) and the first recheck
+    expect(await look(page)).toEqual({ img: '', css: '', canvas: true });
+    // the hunter arrives: the rig takes over at the next look
+    await page.evaluate(() => { (window as any).__auraNoHunter = false; });
+    await expect.poll(() => look(page), { timeout: 4000 }).toEqual({ img: '0', css: 'hidden', canvas: true });
+  });
+
   test("another hunter's card stops the last aura; no aura plays nothing", async ({ page }) => {
     await seed(page); await standIn(page); await boot(page);
     await card(page, 'void');
@@ -486,7 +504,7 @@ test.describe('The Steps board', () => {
     await expect.poll(() => page.evaluate(() => (window as any).__rigs.filter((x: any) => x.sm === 'Lead' || x.sm === 'Ring').every((r: any) => r.cleaned)), { timeout: 4000 }).toBe(true);
   });
 
-  test("every rig shares one WebGL context, and the board holds still under a hunter's card until it closes", async ({ page }) => {
+  test("the board holds still under a hunter's card until it closes", async ({ page }) => {
     await seed(page); await standIn(page); await boot(page);
     await openBoard(page, { leadAura: 'storm', cardAuras: { arnould: 'void' } });
     await expect.poll(() => rigs(page, 'Ring').then((r) => r.filter((x) => !x.cleaned).length), { timeout: 6000 }).toBe(3);
