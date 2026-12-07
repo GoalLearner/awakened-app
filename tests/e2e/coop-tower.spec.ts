@@ -383,7 +383,7 @@ test.describe('W1434 — Co-op Gates', () => {
       const mo = new MutationObserver((ms) => ms.forEach((m) => {
         const el = m.target as HTMLElement;
         if (m.type === 'attributes' && el.classList) ['ct-lunge', 'ct-flinch'].forEach((c) => { if (el.classList.contains(c)) w.__seen.push(el.id + ':' + c); });
-        if (m.type === 'childList') m.addedNodes.forEach((n: any) => { if (n.classList && n.classList.contains('ct-slash')) w.__seen.push('slash:' + n.className); });
+        if (m.type === 'childList') m.addedNodes.forEach((n: any) => { if (n.classList && n.classList.contains('pkb-strike')) w.__seen.push('strike:' + n.className); });
       }));
       mo.observe(document.getElementById('ct-stage')!, { subtree: true, attributes: true, attributeFilter: ['class'], childList: true });
       w.__coopTower.play([{ t: 'hit', who: 'h0', target: 'f0', amt: 64, move: 'Slash' }, { t: 'hit', who: 'f0', target: 'h1', amt: 30, move: 'Cut' }]);
@@ -391,7 +391,7 @@ test.describe('W1434 — Co-op Gates', () => {
     await expect.poll(() => page.evaluate(() => (window as any).__seen.join(' ')), { timeout: 6_000 }).toContain('ct-stand-h1:ct-flinch');
     const seen = await page.evaluate(() => (window as any).__seen as string[]);
     expect(seen).toContain('ct-stand-h0:ct-lunge');
-    expect(seen).toContain('slash:ct-slash me');
+    expect(seen.some((s) => /^strike:.*fx-sword/.test(s) && !/down-fx/.test(s))).toBe(true);   // W1488 — the Ascent's sword strike lands on the boss
     expect(seen).not.toContain('ct-stand-h1:ct-lunge');
     expect(seen).not.toContain('ct-stand-h0:ct-flinch');
     // down: the ally kneels with its count; you hold: HOLD over you; the lift stands them up; out: grey
@@ -744,6 +744,114 @@ test.describe('Co-op Gates: the store and the bag', () => {
     await page.evaluate(() => (window as any).__coopTower.pack(1, { code: 'ROOM7', from: { alias: 'julius' }, floor: 1 }));
     await expect(page.locator('#arena-body [data-ct="enter"]')).toHaveClass(/locked/);
     await expect(page.locator('#arena-body .ct-pack .ct-err')).toContainText('You need 100 souls for the toll.');
+  });
+});
+
+// W1488 — owner 2026-12-07, after a Gate run: "a lot of things are missing in the co-op such as sound, music, the hit
+// animations are all the same slash, no ultimate cut scene going through ... I wish it replicated the ascent battles but
+// just in co-op mode". The Ascent's own pieces now play in the co-op stage.
+const BOTH_UP = Object.assign({}, DOWN, {
+  hunters: [Object.assign({}, DOWN.hunters[0], { alone: undefined, ult: 'Hellfire', ultId: 'hellfire', surge: 1 }),
+    Object.assign({}, DOWN.hunters[1], { hp: 200, alive: true, down: 0, ult: 'Reaper', ultId: 'reaper', avatar: 'avatar-skin-huntmaster.png' })] });
+const watchStage = (page: Page) => page.evaluate(() => {
+  const w = window as any; w.__seen = [];
+  const mo = new MutationObserver((ms) => ms.forEach((m) => {
+    const el = m.target as HTMLElement;
+    if (m.type === 'attributes' && el.id && el.id.indexOf('ct-stand-') === 0 && /ct-atk-/.test(el.className)) w.__seen.push(el.id + ':' + el.className);
+    if (m.type === 'childList') m.addedNodes.forEach((n: any) => {
+      if (n.classList && n.classList.contains('pkb-strike')) w.__seen.push('strike:' + n.className);
+      if (n.classList && n.classList.contains('ct-slash')) w.__seen.push('slash');
+    });
+  }));
+  mo.observe(document.getElementById('ct-stage')!, { subtree: true, attributes: true, attributeFilter: ['class'], childList: true });
+});
+const seenNow = (page: Page) => page.evaluate(() => (window as any).__seen as string[]);
+const cuesNow = (page: Page) => page.evaluate(() => (window as any).__audState().cues as string[]);
+test.describe('W1488 — co-op plays like the Ascent', () => {
+  test.use({ viewport: { width: 393, height: 852 } });
+
+  test("a strike per weapon, the hunter's motion by its family, the hit sound by its weapon; the boss's blow lands heavy", async ({ page }) => {
+    await boot(page);
+    await page.evaluate((v) => (window as any).__coopTower.render(v), BOTH_UP);
+    await expect(page.locator('#ct-stand-h1')).toBeVisible();
+    await page.waitForFunction(() => { const i = document.querySelector('#ct-foes .ct-spr img') as HTMLImageElement; return !!i && i.complete; });
+    await watchStage(page);
+    await page.evaluate(() => (window as any).__coopTower.play([
+      { t: 'hit', who: 'h0', target: 'f0', amt: 40, hp: 660, moveId: 'flurry', move: 'Flurry', crit: false },
+      { t: 'hit', who: 'h1', target: 'f0', amt: 50, hp: 610, moveId: 'arcanebolt', move: 'Arcane Bolt', crit: false },
+      { t: 'hit', who: 'h0', target: 'f0', amt: 30, hp: 580, moveId: 'snapshot', move: 'Snap Shot', crit: false },
+      { t: 'hit', who: 'f0', target: 'h1', amt: 60, hp: 140, moveId: 'oathstrike', move: 'The Gate Falls', crit: false },
+    ]));
+    await expect.poll(() => seenNow(page).then((s) => s.filter((x) => x.indexOf('strike:') === 0).length), { timeout: 12_000 }).toBeGreaterThanOrEqual(4);
+    const seen = await seenNow(page);
+    const strikes = seen.filter((x) => x.indexOf('strike:') === 0);
+    expect(strikes[0]).toMatch(/fx-dagger/);
+    expect(strikes[1]).toMatch(/fx-arcane/);
+    expect(strikes[2]).toMatch(/fx-arrow/);
+    expect(strikes[3]).toMatch(/fx-sword.*down-fx/);   // the boss strikes down onto the hunter
+    expect(strikes.slice(0, 3).every((x) => !/down-fx/.test(x))).toBe(true);
+    expect(seen).not.toContain('slash');   // the one generic cut is gone
+    expect(seen.some((x) => /^ct-stand-h0:.*ct-atk-fast/.test(x))).toBe(true);
+    expect(seen.some((x) => /^ct-stand-h1:.*ct-atk-magic/.test(x))).toBe(true);
+    expect(seen.some((x) => /^ct-stand-h0:.*ct-atk-ranged/.test(x))).toBe(true);
+    const cues = await cuesNow(page);
+    for (const c of ['hit_slice', 'hit_magic', 'hit_arrow', 'hit_heavy', 'lunge']) expect(cues).toContain(c);
+    expect(cues).not.toContain('hit_normal');
+    await expect(page.locator('[id^="ct-fp-"] .num').first()).toContainText('580');
+    // the effects sit on the bodies: the boss's anchor is over its picture, the hunter's over the stand (measured at the
+    // blow, while the figure recoils, so a little slack)
+    const box = await page.evaluate(() => {
+      const r = (el: Element | null) => el ? el.getBoundingClientRect() : null;
+      return { fs: r(document.getElementById('ct-fxs-f_f0')), fi: r(document.querySelector('#ct-foes .ct-spr')), hs: r(document.getElementById('ct-fxs-h1')), hi: r(document.querySelector('#ct-stand-h1 .ct-fig')) };
+    });
+    for (const [a, b] of [[box.fs, box.fi], [box.hs, box.hi]] as any[]) {
+      expect(a.width).toBeGreaterThan(20);
+      expect(a.left).toBeGreaterThanOrEqual(b.left - 16); expect(a.right).toBeLessThanOrEqual(b.right + 16);
+      expect(a.top).toBeGreaterThanOrEqual(b.top - 16); expect(a.bottom).toBeLessThanOrEqual(b.bottom + 16);
+    }
+  });
+
+  test("an ultimate: the cut-in with the hunter's portrait and its name, then the execute; the ally's names them", async ({ page }) => {
+    await boot(page);
+    await page.evaluate((v) => (window as any).__coopTower.render(v), BOTH_UP);
+    await expect(page.locator('#ct-stand-h1')).toBeVisible();
+    await watchStage(page);
+    await page.evaluate(() => (window as any).__coopTower.play([{ t: 'hit', who: 'h0', target: 'f0', amt: 300, hp: 400, moveId: 'ultimate', move: 'Hellfire', crit: false, ult: true }]));
+    const cut = page.locator('#arena-body .ct-bt .pkb2-cutin');
+    await expect(cut).toBeVisible();
+    await expect(cut.locator('.name .n')).toHaveText('Hellfire');
+    await expect(cut.locator('.name .k')).toHaveText('ULTIMATE · FIRE');
+    await expect(cut.locator('.por img')).toHaveCount(1);
+    await expect(cut).toHaveCount(0, { timeout: 5_000 });
+    await expect.poll(() => seenNow(page).then((s) => s.some((x) => /^strike:.*fx-execute/.test(x))), { timeout: 5_000 }).toBe(true);
+    expect((await seenNow(page)).some((x) => /^ct-stand-h0:.*ct-atk-exe/.test(x))).toBe(true);
+    await expect.poll(() => cuesNow(page)).toContain('hit_execute');
+    expect(await cuesNow(page)).toContain('finisher_stop');
+    await expect(page.locator('[id^="ct-fp-"] .num').first()).toContainText('400');
+    // your ally's: their name on it and their own look
+    await page.waitForTimeout(1400);
+    await page.evaluate(() => (window as any).__coopTower.play([{ t: 'hit', who: 'h1', target: 'f0', amt: 200, hp: 200, moveId: 'ultimate', move: 'Reaper', crit: false, ult: true }]));
+    await expect(cut).toBeVisible();
+    await expect(cut.locator('.name .k')).toContainText('BARTHOLOMEW · ULTIMATE');
+    await expect(cut.locator('.name .n')).toHaveText('Reaper');
+    await expect(cut.locator('.por img')).toHaveAttribute('src', 'avatar-skin-huntmaster.png');
+  });
+
+  test("the fight has the Gatewarden's own theme; a boss turning plays the Ascent's phase sound; the boss's victory sting", async ({ page }) => {
+    await boot(page);
+    await page.evaluate((v) => (window as any).__coopTower.render(v), BOTH_UP);
+    await expect(page.locator('#ct-stand-h1')).toBeVisible();
+    await expect.poll(() => page.evaluate(() => { const a = (window as any).__audState(); return a.playing ? a.slot : a.want; }), { timeout: 15_000 }).toBe('boss_loop_a');
+    await expect.poll(() => page.evaluate(() => { const a = (window as any).__audState(); return a.playing ? a.slot : null; }), { timeout: 20_000 }).toBe('boss_loop_a');
+    // a resync re-renders the fight: the song carries on, not from the top
+    const lp = await page.evaluate(() => (window as any).__audState().lastPlay);
+    await page.evaluate((v) => (window as any).__coopTower.message({ type: 'state', view: v }), BOTH_UP);
+    expect(await page.evaluate(() => (window as any).__audState().lastPlay)).toBe(lp);
+    await page.evaluate(() => (window as any).__coopTower.play([{ t: 'form', who: 'f0', form: 2, name: 'Unbarred' }]));
+    await expect.poll(() => cuesNow(page)).toContain('phase_shift');
+    await expect(page.locator('.pkb2-phase')).toHaveCount(0, { timeout: 5_000 });   // the beat is over (the QA play() never calls the finish itself)
+    await page.evaluate(() => (window as any).__coopTower.message({ type: 'end', won: true, floor: 1, rewards: {} }));
+    await expect.poll(() => page.evaluate(() => (window as any).__audState().lastPlay), { timeout: 6_000 }).toMatch(/victory_sting: started/);
   });
 });
 

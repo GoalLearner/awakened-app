@@ -39497,17 +39497,28 @@ html.v4 #hunt-row.hunt-row--idle .hunt-row-idle-text b{font-weight:700;color:#f5
 .ct-stand.out .ct-fig { transform: translateY(4%) scaleY(0.8); filter: grayscale(1) brightness(0.42); opacity: 0.55; }
 .ct-stand.out .ct-hnm { color: #9090a8; }
 .ct-stand.away .ct-fig { opacity: 0.55; }
-/* the strike: a cut from the hunter to the monster */
-.ct-slash { position: absolute; height: 3px; border-radius: 2px; transform-origin: 0 50%; pointer-events: none; background: #fff3cf; animation: ctSlash 0.5s ease-out forwards; }
-.ct-slash.ally { background: #d2fbf2; }
-@keyframes ctSlash { 0% { clip-path: inset(0 100% 0 0); opacity: 1; } 45% { clip-path: inset(0 0 0 0); opacity: 1; } 100% { clip-path: inset(0 0 0 70%); opacity: 0; } }
+/* W1488 — the Ascent's strikes in co-op: an empty box over the art the effects anchor to (the reaction particles mount
+   inside it), and the attacker's motion per weapon family (the Ascent's atk-* beats). --dir: 1 on the left, -1 on the right. */
+.ct-fxspot { position: absolute; z-index: 6; pointer-events: none; }
+.ct-stand.l { --dir: 1; }
+.ct-stand.r { --dir: -1; }
+.ct-stand.ct-lunge.ct-atk-fast .ct-fig { animation: ctAtkFast 0.36s cubic-bezier(0.2,0.8,0.3,1); }
+.ct-stand.ct-lunge.ct-atk-blunt .ct-fig { animation: ctAtkBlunt 0.55s cubic-bezier(0.3,0.7,0.3,1); }
+.ct-stand.ct-lunge.ct-atk-ranged .ct-fig { animation: ctAtkRanged 0.5s ease-out; }
+.ct-stand.ct-lunge.ct-atk-magic .ct-fig { animation: ctAtkMagic 0.6s ease-out; }
+.ct-stand.ct-lunge.ct-atk-exe .ct-fig { animation: ctAtkExe 0.75s cubic-bezier(0.3,0.7,0.2,1); }
+@keyframes ctAtkFast { 0% { transform: none; filter: none; } 35% { transform: translate(calc(var(--dir) * 48px), -10px) skewX(calc(var(--dir) * -8deg)); filter: brightness(1.25); } 100% { transform: none; filter: none; } }
+@keyframes ctAtkBlunt { 0% { transform: none; } 28% { transform: translate(calc(var(--dir) * -6px), 3px) scale(1.04, 0.93); } 55% { transform: translate(calc(var(--dir) * 40px), -8px) scale(1.06); } 100% { transform: none; } }
+@keyframes ctAtkRanged { 0% { transform: none; } 40% { transform: translateX(calc(var(--dir) * -10px)) rotate(calc(var(--dir) * -3deg)); } 55% { transform: translateX(calc(var(--dir) * 5px)); } 100% { transform: none; } }
+@keyframes ctAtkMagic { 0% { transform: none; filter: none; } 45% { transform: translateY(-18px); filter: brightness(1.3); } 70% { transform: translateY(-14px) scale(1.05); filter: brightness(1.45); } 100% { transform: none; filter: none; } }
+@keyframes ctAtkExe { 0% { transform: none; filter: none; } 38% { transform: translate(calc(var(--dir) * -5px), 6px) scale(1.03, 0.9); filter: brightness(0.85); } 62% { transform: translate(calc(var(--dir) * 54px), -22px) scale(1.12); filter: brightness(1.4); } 100% { transform: none; filter: none; } }
 @media (max-width: 340px) {
   .ct-stands { height: 42%; }
   .ct-stand { width: 27%; }
   .ct-hnm { font-size: 8px; padding: 3px 5px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ct-stand.l.ct-lunge .ct-fig, .ct-stand.r.ct-lunge .ct-fig { animation: ctUse 0.5s ease-out; }
+  .ct-stand.l.ct-lunge .ct-fig, .ct-stand.r.ct-lunge .ct-fig, .ct-stand.ct-lunge[class*="ct-atk-"] .ct-fig { animation: ctUse 0.5s ease-out; }
   .ct-stand.l.ct-flinch .ct-fig, .ct-stand.r.ct-flinch .ct-fig { animation: ctFlinchRm 0.45s ease-out; }
   .ct-fig { transition: filter 0.35s ease, opacity 0.35s ease; }
   .ct-slash { animation: pkbFade 0.5s ease forwards; clip-path: none; }

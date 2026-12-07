@@ -19887,7 +19887,9 @@
   }
   // first-gesture unlock — called from battle taps (never before a gesture)
   function _audUnlock() {
-    try { const c = _audCtx(); if (c && c.state === 'suspended') c.resume().catch(function () {}); } catch (_) {}
+    // W1488 — any state but running: iOS can leave the context 'interrupted' (not 'suspended') after another app took the
+    // audio, and only a resume from a tap brings it back (owner 2026-12-07: co-op went silent after a trip to Messages)
+    try { const c = _audCtx(); if (c && c.state !== 'running' && c.state !== 'closed') c.resume().catch(function () {}); } catch (_) {}
   }
   function _audApplyVols() {
     if (!_AUD.ctx) return;
@@ -19955,7 +19957,7 @@
     if (!soundEnabled) return;                                  // SFX on/off = the app's existing Sound toggle
     _AUD.cues.push(name); if (_AUD.cues.length > 24) _AUD.cues.shift();   // W1431 — the last cues asked for (__audState)
     const c = _audCtx(); if (!c) return;
-    if (c.state === 'suspended') { try { c.resume().catch(function () {}); } catch (_) {} if (c.state === 'suspended') return; }
+    if (c.state !== 'running') { try { if (c.state !== 'closed') c.resume().catch(function () {}); } catch (_) {} if (c.state !== 'running') return; }   // W1488 — 'interrupted' too
     const pri = name === 'ko' || name === 'hit_crit' || name === 'boss_intro' || name === 'phase_shift' || name === 'seal_break' || name === 'stamp';
     if (!_audVoiceOk(pri)) return;
     if (_AUD.log) { try { console.log('[aud] cue:', name); } catch (_) {} }
@@ -20469,7 +20471,10 @@
   function _pkbHold(ms, cb) { _arAfter(_pkbHoldMs(ms), cb); }
   // W1170 — while an ultimate PREVIEW plays (the Wardrobe), the director's ids resolve inside its own stage first.
   let _ultPv = null;
-  function _pkbEl(id) { if (_ultPv) { const e = _ultPv.root.querySelector('#' + id); if (e) return e; } return document.getElementById(id); }
+  // W1488 — co-op borrows the Ascent's strike, reaction and slash effects: for one beat the stage and the two spots are
+  // co-op's own elements ({ 'pkb-stage', 'pkb-spot-p', 'pkb-spot-b' }), set and cleared synchronously by _ctFxRun.
+  let _fxOv = null;
+  function _pkbEl(id) { if (_fxOv && _fxOv[id]) return _fxOv[id]; if (_ultPv) { const e = _ultPv.root.querySelector('#' + id); if (e) return e; } return document.getElementById(id); }
 
   // status chips with remaining-turn counts (truth = session state)
   function _arBattleStatus(S) {
@@ -24727,7 +24732,7 @@
   // forms, poses = its stance for each move, bg = the battle background. No combat numbers live here: the server owns
   // them, and sends the gate's recommended power with GET /v1/coop-tower/me.
   const CT_FLOORS = [
-    { f: 1, name: 'The Gatewarden', word: 'TARGET CALLS', twist: 'It calls its target. Past half, the heavy blows come faster.', art: ['boss_g1b'], phases: 2, bg: 'e',
+    { f: 1, name: 'The Gatewarden', word: 'TARGET CALLS', twist: 'It calls its target. Past half, the heavy blows come faster.', art: ['boss_g1b'], phases: 2, bg: 'e', music: 'boss_loop_a',
       poses: { slash: 'boss_g1a', cleave: 'boss_g1c', oathstrike: 'boss_g1b' } },
   ].map((g) => Object.assign({ boss: true }, g));
   const CT_TIER = ['A'];   // a gate's hidden XP tier for payWin's table (never shown; when end.rewards has none)
@@ -25132,7 +25137,7 @@
     _ctWire(ov);
     _arClearTimers();
     _arSess = null;
-    try { _audUnlock(); _audLoadMusic(); } catch (_) {}
+    try { _audUnlock(); _audLoadMusic(); _ctMusicWarm(); } catch (_) {}   // W1488 — the gate's theme
     if (!noRender) _ctRenderTower();
     ov.classList.remove('hidden');
     ov.setAttribute('aria-hidden', 'false');
@@ -25152,6 +25157,7 @@
     if (ov.getAttribute('data-ct-wired') === '1') return;
     ov.setAttribute('data-ct-wired', '1');
     ov.addEventListener('click', (e) => {
+      try { _audUnlock(); } catch (_) {}   // W1488 — a tap brings the sound back after the phone took it (another app, a call)
       const el = e.target && e.target.closest ? e.target.closest('[data-ct]') : null;
       if (!el || !ov.contains(el)) return;
       const a = el.getAttribute('data-ct');
@@ -25723,26 +25729,121 @@
       '<div class="ct-hnm">' + esc(nm) + '</div></div>';
   }
   function _ctStandEl(ref) { return ref && ref.charAt(0) === 'h' ? document.getElementById('ct-stand-' + ref) : null; }
-  function _ctStandFx(ref, cls) {
-    if (ref === 'both') { _ctStandFx('h0', cls); _ctStandFx('h1', cls); return; }
+  function _ctStandFx(ref, cls, ms) {
+    if (ref === 'both') { _ctStandFx('h0', cls, ms); _ctStandFx('h1', cls, ms); return; }
     const el = _ctStandEl(ref); if (!el) return;
-    el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls);
-    _ctAfter(650, () => el.classList.remove(cls));
+    const list = cls.split(' ');
+    el.classList.remove(...list); void el.offsetWidth; el.classList.add(...list);
+    _ctAfter(ms || 650, () => el.classList.remove(...list));
   }
-  // the strike: a cut that runs from the hunter who swung to the monster it lands on
-  function _ctSlash(who, tg) {
-    const fx = document.getElementById('ct-sfx'), h = _ctStandEl(who), f = _ctRefEl(tg);
-    if (!fx || !h || !f) return;
-    const root = fx.getBoundingClientRect(), hr = h.getBoundingClientRect(), fr = f.getBoundingClientRect();
-    const x0 = hr.left - root.left + hr.width / 2, y0 = hr.top - root.top + hr.height * 0.38;
-    const fc = fr.left - root.left + fr.width / 2, x1 = fc + (x0 < fc ? -14 : 14), y1 = fr.top - root.top + fr.height * 0.42;
-    const len = Math.hypot(x1 - x0, y1 - y0); if (!(len > 8)) return;
-    const d = document.createElement('div');
-    d.className = 'ct-slash ' + (who === 'h' + _ctYou() ? 'me' : 'ally');
-    d.style.left = Math.round(x0) + 'px'; d.style.top = Math.round(y0) + 'px'; d.style.width = Math.round(len) + 'px';
-    d.style.transform = 'rotate(' + (Math.atan2(y1 - y0, x1 - x0) * 180 / Math.PI).toFixed(1) + 'deg)';
-    fx.appendChild(d);
-    _ctAfter(520, () => { try { d.remove(); } catch (_) {} });
+  // ── W1488 — the Ascent's battle language in co-op (owner 2026-12-07, after a Gate run: "a lot of things are missing in
+  // the co-op such as sound, music, the hit animations are all the same slash, no ultimate cut scene ... I wish it
+  // replicated the ascent battles but just in co-op mode"). The Ascent's own pieces play here, not copies: its strike per
+  // weapon (_pkbStrikeFx), the defender's reaction (_pkbReactFx), the pack's slash sheets (_bfxHit), the flash, sparks and
+  // shake (BattleFeel.impact), its hit sound per weapon (_arHitCueFor), the attacker's motion per family (_PKB_ATK_FAM, as
+  // the stand's ct-atk-* class) and the ultimate's cut-in (_pkbCutin) with the ultimate's own element (_bfxPlayUlt).
+  // The move's weapon family: the server's moveId names a move of the shared library (coop-core uses ARENA_MOVE_LIB).
+  function _ctMoveGl(e) { const m = ARENA_MOVE_LIB[String((e && e.moveId) || '')]; return (m && m.gl) || 'sword'; }
+  function _ctAtkFam(e) { return e && (e.exe || e.ult) ? 'exe' : (_PKB_ATK_FAM[_ctMoveGl(e)] || 'heavy'); }
+  // a monster's blow sounds by its weight: a big move (or one the library does not know) lands heavy
+  function _ctFoeCue(e) {
+    if (e.crit) return 'hit_crit';
+    const m = ARENA_MOVE_LIB[String(e.moveId || '')];
+    return !m || (m.power || 1) >= 1.4 ? 'hit_heavy' : _arHitCueFor(m.gl);
+  }
+  // a box over what a fighter's picture shows (object-fit: contain, bottom-centred) in #ct-stage's coordinates: the
+  // effects land on the body, not in the middle of the tall empty frame around the art
+  function _ctFxSpot(ref) {
+    const st = document.getElementById('ct-stage'); if (!st || !ref || ref === 'both') return null;
+    const host = ref.charAt(0) === 'h' ? _ctStandEl(ref) : document.getElementById('ct-foe-' + _ctFKey(ref.slice(2)));
+    if (!host) return null;
+    const pic = host.querySelector('.ct-fig img, .ct-spr img') || host.querySelector('.ct-fig, .ct-spr') || host;
+    const sr = st.getBoundingClientRect(), r = pic.getBoundingClientRect();
+    if (!r.width || !r.height || !sr.width) return null;
+    let w = r.width, h = r.height;
+    const nw = pic.naturalWidth, nh = pic.naturalHeight;
+    if (nw > 0 && nh > 0) { const k = Math.min(r.width / nw, r.height / nh); w = nw * k; h = nh * k; }
+    const id = 'ct-fxs-' + ref.replace(/[^a-z0-9]/gi, '_');
+    let el = document.getElementById(id);
+    if (!el) { el = document.createElement('div'); el.id = id; el.setAttribute('aria-hidden', 'true'); st.appendChild(el); }
+    if (!el.classList.contains('ct-fxspot')) el.className = 'ct-fxspot ' + (ref.charAt(0) === 'h' ? 'you' : 'foe');
+    el.style.left = (r.left - sr.left + (r.width - w) / 2).toFixed(1) + 'px';
+    el.style.top = (r.top - sr.top + r.height - h).toFixed(1) + 'px';
+    el.style.width = w.toFixed(1) + 'px'; el.style.height = h.toFixed(1) + 'px';
+    return el;
+  }
+  // run Ascent effect code with its stage and its two spots pointed at co-op's: p = the hunter, b = the monster
+  function _ctFxRun(p, b, fn) {
+    const st = document.getElementById('ct-stage'); if (!st) return;
+    const prev = _fxOv;
+    _fxOv = { 'pkb-stage': st, 'pkb-spot-p': p || null, 'pkb-spot-b': b || null };
+    try { fn(); } catch (err) { try { console.warn('[coop] fx', err); } catch (_) {} } finally { _fxOv = prev; }
+  }
+  // one blow landing: the weapon's strike over the one struck, their reaction, the pack's slash sheet, flash + sparks + shake
+  function _ctStrikeFx(who, tg, e) {
+    if (tg === 'both') { _ctStrikeFx(who, 'h0', e); _ctStrikeFx(who, 'h1', e); return; }
+    const toH = tg.charAt(0) === 'h', def = _ctFxSpot(tg); if (!def) return;
+    const atk = who === 'both' ? null : _ctFxSpot(who), gl = _ctMoveGl(e), side = toH ? 'p' : 'b';
+    const lethal = e.hp != null && Number(e.hp) <= 0, big = !!(e.exe || e.ult);
+    _ctFxRun(toH ? def : atk, toH ? atk : def, () => {
+      _pkbStrikeFx(side, gl, !!e.crit, big);
+      _pkbReactFx(side, e.crit || big ? 'crit' : 'hit');
+      if (!e.ult) _bfxHit({ gl: gl, crit: !!e.crit, exe: !!e.exe, text: String(e.move || '') }, side, lethal);
+      if (window.BattleFeel) {
+        const hp = _ct.hp[tg] || {};
+        BattleFeel.impact({ stage: document.getElementById('ct-stage'), def: def, atk: atk, dmg: Math.max(0, Number(e.amt) || 0), max: hp.max || 0,
+          crit: !!e.crit, ult: !!e.ult, gl: gl, kill: lethal, stop: e.crit || big || lethal ? _ctMs(70) : 0 });
+      }
+    });
+  }
+  // the attacker's motion: the family's wind-up and step (a hunter), the monster's lunge; the impact waits for it
+  function _ctSwing(who, fam) {
+    if (who.charAt(0) !== 'h' && who !== 'both') { _ctActor(who); return 200; }
+    if (who === 'both') { _ctFlash(document.getElementById('ct-hp-h0'), 'ct-act'); _ctFlash(document.getElementById('ct-hp-h1'), 'ct-act'); }
+    else _ctFlash(_ctRefEl(who), 'ct-act');
+    _ctStandFx(who, 'ct-lunge ct-atk-' + fam, fam === 'exe' ? 800 : 650);
+    if (fam !== 'ranged' && fam !== 'magic') { try { _audCue('lunge'); } catch (_) {} }
+    return _PKB_ATK_MS[fam] || 300;
+  }
+  // a hunter's ultimate, as the Ascent shows it: the cut-in with their portrait and its name, then the execute's beat and
+  // the ultimate's own element over the monster
+  function _ctUltInfo(ref, e) {
+    const h = _ctHunters(_ct.view)[+ref.charAt(1)] || {}, id = String(h.ultId || '');
+    const u = ASCENT_ULTIMATES[id] || null;
+    return Object.assign({ ultId: id }, u || {}, { name: String(e.move || h.ult || (u && u.name) || 'Ultimate') });
+  }
+  function _ctUltBeat(who, tg, e, said) {
+    const s = +who.charAt(1), mine = who === 'h' + _ctYou(), h = _ctHunters(_ct.view)[s] || {}, u = _ctUltInfo(who, e);
+    let landed = false;
+    const land = () => {
+      if (landed || _arView !== 'ct-battle') return; landed = true;
+      const wait = _ctSwing(who, 'exe');
+      _ctAfter(_ctMs(wait), () => {
+        _ctStrikeFx(who, tg, e);
+        const list = BFX_ULT[u.ultId], p = _ctFxSpot(who), b = _ctFxSpot(tg);
+        if (list && p && b) _ctFxRun(p, b, () => _bfxPlayUlt(list, 'p'));
+        _ctHurt(tg, Math.max(0, Math.round(Number(e.amt) || 0)), e.hp, 'crit');
+        const st = document.getElementById('ct-stage'); if (st) _ctFlash(st, 'ct-shake');
+        try { _audCue('hit_execute'); _hapticTick('HEAVY'); } catch (_) {}
+        said();
+      });
+    };
+    _pkbCutin(u, land, mine ? {} : { avatar: _ctStandSrc(h, false), who: _ctHName(s) });
+    _ctAfter(_ctMs(1900), land);   // a safety net: the cut-in's own timer runs on the Ascent's clock
+    return 1900 + 380 + 1100;
+  }
+  // the fight's music: the gate's own theme, the boss theme while it loads or if it is missing (the Ascent's loops)
+  function _ctMusic(v) {
+    const fl = _ctFloor(v && v.floor), alt = fl.boss ? 'boss_loop' : 'battle_loop', slot = fl.music || alt;
+    if (_AUD.musicSrc && _AUD.musicSlot === slot) return;   // a resync re-renders the fight: the song carries on
+    _audRelease([slot]);
+    _audPlayLoop(slot, alt);
+  }
+  // the gates' themes start decoding when Co-op Gates opens, so the fight has its song from the first blow
+  function _ctMusicWarm() {
+    const sl = CT_FLOORS.map((g) => g.music).filter(Boolean);
+    if (!sl.length) return;
+    _audRelease(sl); _audEnsure(sl);
   }
   function _ctStandPaint(h, s) {
     const el = document.getElementById('ct-stand-h' + s); if (!el) return;
@@ -26197,7 +26298,8 @@
     _ctMountBg(v.floor);
     _ctApply(v, true);
     const fl = _ctFloor(v.floor);
-    try { if (fl.boss) _audCue('boss_intro'); _AUD.want = null; _audPlayMusic(fl.boss ? 'boss_loop' : 'battle_loop', true); } catch (_) {}
+    try { if (fl.boss) _audCue('boss_intro'); _ctMusic(v); } catch (_) {}
+    try { _bfxWarm(); if (window.BattleFeel) BattleFeel.attach(document.getElementById('ct-stage')); } catch (_) {}   // W1488
   }
   // the server's view, as it stands (after a round's events, on a resync, on the poll)
   function _ctApply(v, first) {
@@ -26365,14 +26467,22 @@
         _ctIntentPaint((_ct.intent || []).filter((x) => _ctIntentFoe(x) !== id).concat([e]));
         return 300;
       }
-      case 'hit':
-        _ctActor(who);
-        if (who.charAt(0) === 'h' && tg.charAt(0) === 'f') _ctAfter(_ctMs(110), () => _ctSlash(who, tg));
-        _ctAfter(_ctMs(200), () => _ctHurt(tg, amt, e.hp, e.crit ? 'crit' : ''));
-        if (who.charAt(0) !== 'h' && (tg.charAt(0) === 'h' || tg === 'both')) _ctSay((mv || wn(who)) + ' hits ' + lc(tg) + (amt ? ' for ' + n(amt) : '') + (e.covered ? ', covered' : e.guarded || e.read ? ', braced' : ''));
-        else _ctSay(wn(who) + (mv ? ' — ' + mv : '') + (amt ? ' for ' + n(amt) : '') + (e.armored ? ', armored' : ''));
-        try { _audCue(e.crit ? 'hit_crit' : who.charAt(0) === 'h' ? 'hit_normal' : 'hit_heavy'); } catch (_) {}
-        return 850;
+      case 'hit': {
+        const fromH = who.charAt(0) === 'h';
+        const say = () => {
+          if (!fromH && (tg.charAt(0) === 'h' || tg === 'both')) _ctSay((mv || wn(who)) + ' hits ' + lc(tg) + (amt ? ' for ' + n(amt) : '') + (e.covered ? ', covered' : e.guarded || e.read ? ', braced' : ''));
+          else _ctSay(wn(who) + (mv ? ' — ' + mv : '') + (amt ? ' for ' + n(amt) : '') + (e.armored ? ', armored' : ''));
+        };
+        if (e.ult && fromH) return _ctUltBeat(who, tg, e, say);   // W1488 — the ultimate's cut-in, then its blow
+        const wait = _ctSwing(who, _ctAtkFam(e));
+        _ctAfter(_ctMs(wait), () => {
+          _ctStrikeFx(who, tg, e);
+          _ctHurt(tg, amt, e.hp, e.crit ? 'crit' : '');
+          try { _audCue(fromH ? (e.exe ? 'hit_execute' : e.crit ? 'hit_crit' : _arHitCueFor(_ctMoveGl(e))) : _ctFoeCue(e)); } catch (_) {}
+        });
+        say();
+        return 650 + wait;
+      }
       case 'miss':
         _ctActor(who);
         _ctToast(e.dodged ? 'DODGED' : 'MISS', 'miss');
@@ -26405,10 +26515,12 @@
       }
       case 'linkStrike': {
         const st = document.getElementById('ct-stage');
-        _ctActor('both');
-        if (tg.charAt(0) === 'f') _ctAfter(_ctMs(150), () => { _ctSlash('h0', tg); _ctSlash('h1', tg); });
+        const wait = _ctSwing('both', 'exe');   // W1488 — both step in with the execute's beat; one cross-slash lands from each
         _ctToast('LINK STRIKE', 'crit', 1100);
-        _ctAfter(_ctMs(350), () => { _ctHurt(tg, amt, e.hp, 'crit'); if (st) _ctFlash(st, 'ct-shake'); });
+        _ctAfter(_ctMs(wait), () => {
+          if (tg.charAt(0) === 'f') { _ctStrikeFx('h0', tg, Object.assign({}, e, { exe: true, crit: true })); _ctAfter(_ctMs(140), () => _ctStrikeFx('h1', tg, Object.assign({}, e, { exe: true, crit: true }))); }
+          _ctHurt(tg, amt, e.hp, 'crit'); if (st) _ctFlash(st, 'ct-shake');
+        });
         if (e.link != null) _ctLinkPaint(e.link);
         _ctSay('Link Strike for ' + n(amt));
         try { _audCue('hit_execute'); _hapticTick('HEAVY'); } catch (_) {}
@@ -26490,7 +26602,7 @@
           _ctAfter(_ctMs(1500), () => { el.classList.add('bye'); _ctAfter(250, () => { try { el.remove(); } catch (_) {} }); });
         }
         document.querySelectorAll('#ct-fplates .ct-pips i').forEach((p, k) => p.classList.toggle('on', k < Math.max(1, f)));
-        try { _audCue('boss_intro'); _hapticTick('MEDIUM'); } catch (_) {}
+        try { _audCue('phase_shift'); _hapticTick('MEDIUM'); } catch (_) {}   // W1488 — the Ascent's boss turning
         return 1700;
       }
       case 'enrage':
@@ -26556,7 +26668,10 @@
     if (fx) { const s = document.createElement('div'); s.className = 'pkb2-stamp' + (won ? '' : ' lose'); s.textContent = won ? 'BOSS SLAIN' : 'DEFEAT'; fx.appendChild(s); }
     _ctSay(won ? fl.name + ' is slain.' : 'The gate holds.');
     const t = document.getElementById('ct-timer'); if (t) t.textContent = '';
-    try { _audStopMusic(0.5); setTimeout(() => { try { _audPlayMusic(won ? 'victory_sting' : 'defeat_sting', false); } catch (_) {} }, 350); } catch (_) {}
+    try {   // W1488 — a boss's stings, as the Ascent plays them; the gate's theme is let go
+      const sting = won ? (fl.boss && _AUD.buffers.boss_victory_sting ? 'boss_victory_sting' : 'victory_sting') : (fl.boss && _AUD.buffers.boss_defeat_sting ? 'boss_defeat_sting' : 'defeat_sting');
+      _audStopMusic(0.5); setTimeout(() => { try { _audRelease([]); _audPlayMusic(sting, false); } catch (_) {} }, 350);
+    } catch (_) {}
     _ctAfter(_ctMs(1700) + 300, () => _ctResult(end));
   }
   // ── W1435 — the loot. The server rolls it (seeded, written once with the win); the phone shows it and gives it, once.
