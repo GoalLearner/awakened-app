@@ -33,7 +33,7 @@ async function boot(page: Page) {
       const card = (count: number, lv = 0) => ({ discovered: true, count, first_acquired_date: '2026-11-01', upgrade_level: lv });
       localStorage.setItem('hb_inventory', JSON.stringify({ cards: {
         sleepwalkers_cloak: card(2),                      // rare E, +9 stats: base 690, shop 1,120 → 2,240
-        titan_oathblade: card(1, 2),                      // ultra D, +11 stats: base 1,210, shop 1,970; LV 2 = 400 + 800
+        titan_oathblade: card(1, 2),                      // ultra D, +11 stats: base 1,210, shop 1,970; LV 2 = 160 + 320 (W1488)
         gatewarden_helm: card(1),                         // Mega-Rare no shop sells → 110,000
         signet_of_the_second_awakened: card(1, 3),        // W1477: a quest item, counts nothing (not even its levels)
         dream_woven_hood: card(1),                        // common E → 10 (what a drop past its cap pays)
@@ -50,7 +50,7 @@ async function boot(page: Page) {
   await page.waitForFunction(() => !!(window as any).__pcRender && !!(window as any).__netWorth && !!document.querySelector('[data-tab="profile"]'));
 }
 
-const GEAR_AND_SUPPLIES = 2240 + (1970 + 400 + 800) + 110000 + 10 + 1100 + 350;   // 116,870
+const GEAR_AND_SUPPLIES = 2240 + (1970 + 160 + 320) + 110000 + 10 + 1100 + 350;   // 116,150 (W1488: D upgrades 160, 320)
 const balance = (page: Page) => page.evaluate(() => JSON.parse(localStorage.getItem('hb_souls') || '{}').balance as number);
 const DATA = { alias: 'Ricin', rankTier: 'C', rankLabel: 'C RANK', avatarId: 'avatar-skin-thirdblade.png', power: 4200, bossesSlain: 210, avgStepsPerDay: 8000, ultraRareDrops: 30, bestFloor: 60 };
 const render = (page: Page, own: boolean, extra?: Record<string, unknown>) => page.evaluate(([d, o]) => (window as any).__pcRender(d, o), [{ ...DATA, ...(extra || {}) }, own] as [Record<string, unknown>, boolean]);

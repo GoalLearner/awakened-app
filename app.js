@@ -29261,7 +29261,15 @@
   //     12800 = 22,400 souls — a genuine terminal sink for the soul-rich.
   const RELIC_UPGRADE_MAX = 3;
   const RELIC_UPGRADE_COST_MULT = 2;
-  const RELIC_UPGRADE_BASE_COST = { E: 300, D: 400, C: 900, B: 1600, A: 2400, S: 3200 };
+  // W1488 — owner 2026-12-07: "I want to make sure that upgrading E to S tier items makes sense and won't cost an arm and a
+  // leg to upgrade a lower tier item versus an s tier upgrade". At 300/400/900/1600 maxing an E to B ultra rare cost 83 to
+  // 137% of the item's own shop price (a D weapon 223%) and 28 to 42 wins of its tier, where A and S cost about 55% and
+  // 14 to 21 wins. E to B now cost about 55% of the item's price too (E 1,050 to max, D 1,120, C 3,850, B 7,350); A and S
+  // are unchanged. Levels already bought at the old prices pay the difference back once (_upgradeRepriceRefund).
+  const RELIC_UPGRADE_BASE_COST = { E: 150, D: 160, C: 550, B: 1050, A: 2400, S: 3200 };
+  const RELIC_UPGRADE_BASE_COST_OLD = { E: 300, D: 400, C: 900, B: 1600 };   // before W1488: only the refunds read it
+  // What a level bought before W1488 cost: the W1174 rare refund and the W1427 mythic refund pay back what was paid.
+  const RELIC_UPGRADE_BASE_COST_PAID = Object.assign({}, RELIC_UPGRADE_BASE_COST, RELIC_UPGRADE_BASE_COST_OLD);
   // W1110 — armor upgrades worth the souls (owner 2026-10-29: "it costs so much to get +3 in one
   // stat. It is only worth it for weapons ... make it worth upgrading"). A non-weapon relic's level
   // now adds 10% of EVERY stat it carries, rounded per stat and never less than the old +1 a level
@@ -29289,10 +29297,10 @@
   try { window.__relicUpgradeGain = function (id, lvl) { return relicUpgradeGain(CARDS[id], lvl); }; } catch (_) {}
   // Souls to go from `fromLevel` → `fromLevel+1`. null when already at max or
   // the relic has no priced tier (commons are never upgradeable).
-  function relicUpgradeCost(cardId, fromLevel) {
+  function relicUpgradeCost(cardId, fromLevel, baseTable) {   // baseTable: the W1488 refund's old prices
     const card = CARDS[cardId];
     if (!card) return null;
-    const base = RELIC_UPGRADE_BASE_COST[card.tier];
+    const base = (baseTable || RELIC_UPGRADE_BASE_COST)[card.tier];
     if (base == null) return null;
     const lvl = (typeof fromLevel === 'number') ? fromLevel : getRelicLevel(cardId);
     if (lvl >= RELIC_UPGRADE_MAX) return null;
@@ -29340,7 +29348,7 @@
       const e = inv.cards[id];
       if (!_relicAlwaysMax(id) || !e || !(e.count > 0) || e.mythic_max) return;
       const n = +e.upgrade_level, had = (isFinite(n) && n > 0) ? Math.min(RELIC_UPGRADE_MAX, Math.trunc(n)) : 0;
-      let souls = 0; for (let k = 0; k < had; k++) souls += relicUpgradeCost(id, k) || 0;
+      let souls = 0; for (let k = 0; k < had; k++) souls += relicUpgradeCost(id, k, RELIC_UPGRADE_BASE_COST_PAID) || 0;   // W1488 — what was paid
       e.upgrade_level = RELIC_UPGRADE_MAX; e.mythic_max = 1;
       paid.push({ id, souls });
     });
@@ -29366,7 +29374,7 @@
       const card = CARDS[id], e = inv.cards[id];
       if (!card || !e || RELIC_UPGRADE_RARITIES[card.rarity] || !RELIC_TRADEABLE_RARITIES[card.rarity]) return;
       const lvl = getRelicLevel(id); if (lvl <= 0) return;
-      let souls = 0; for (let k = 0; k < lvl; k++) souls += relicUpgradeCost(id, k) || 0;
+      let souls = 0; for (let k = 0; k < lvl; k++) souls += relicUpgradeCost(id, k, RELIC_UPGRADE_BASE_COST_PAID) || 0;   // W1488 — what was paid
       e.upgrade_level = 0;
       paid.push({ id, souls });
     });
@@ -29378,6 +29386,33 @@
     return total;
   }
   try { window.__rareUpgradeRefund = _rareUpgradeRefund; } catch (_) {}   // QA
+  // W1488 — the levels an E to B ultra rare bought at the old prices give back what they cost over the new ones, once.
+  // upg_cut on the entry = how many of its levels are settled at the new prices (refunded here, or bought since:
+  // upgradeRelic sets it). Only the levels above it pay: a level an older app bought on a synced save pays back on the
+  // next boot here, and a restored older snapshot (no upg_cut, its own balance) pays back once more, correctly. The
+  // marks are persisted before the souls land (the W1174 order). A corrupt inventory is left alone.
+  function _upgradeRepriceRefund() {
+    if (_inventoryCorrupt) return 0;
+    const inv = getInventory(); if (!inv || !inv.cards) return 0;
+    const paid = [];
+    Object.keys(inv.cards).forEach((id) => {
+      const card = CARDS[id], e = inv.cards[id];
+      if (!card || !e || card.rarity !== 'ultra_rare' || RELIC_UPGRADE_BASE_COST_OLD[card.tier] == null) return;
+      const lvl = getRelicLevel(id), from = Math.max(0, Math.min(RELIC_UPGRADE_MAX, (+e.upg_cut) | 0));
+      if (lvl <= from) return;
+      let souls = 0;
+      for (let k = from; k < lvl; k++) souls += Math.max(0, (relicUpgradeCost(id, k, RELIC_UPGRADE_BASE_COST_PAID) || 0) - (relicUpgradeCost(id, k) || 0));
+      e.upg_cut = lvl;
+      paid.push({ id, souls });
+    });
+    if (!paid.length) return 0;
+    persistInventory();   // the marks go first
+    let total = 0;
+    paid.forEach((p) => { if (p.souls > 0) { earnSouls(p.souls, 'relic_refund_' + p.id); total += p.souls; } });
+    if (total > 0) setTimeout(() => { try { showHabitToast('Upgrades on E to B relics cost less now. ' + total.toLocaleString('en-US') + ' souls refunded.'); } catch (_) {} }, 4500);
+    return total;
+  }
+  try { window.__upgradeRepriceRefund = _upgradeRepriceRefund; } catch (_) {}   // QA
   function setRelicLevel(cardId, n) {
     const inv = getInventory();
     if (!inv || !inv.cards) return;
@@ -29599,6 +29634,7 @@
     if (entry.count <= 0) {
       entry.discovered = false;
       entry.upgrade_level = 0; // W494 — selling the last copy drops its upgrades (re-buy starts fresh)
+      entry.upg_cut = 0;       // W1488 — and nothing of them is left to settle
     }
     inv.cards[cardId] = entry;
     persistInventory();
@@ -29636,7 +29672,9 @@
     const cost = chk.cost;
     if (!spendSouls(cost, 'relic_upgrade_' + cardId)) return { ok: false, reason: 'insufficient' };
     const newLevel = chk.level + 1;
-    setRelicLevel(cardId, newLevel);
+    try { _upgradeRepriceRefund(); } catch (_) {}   // W1488 — a level an older app bought is settled before this one is marked
+    try { const e = getInventory().cards[cardId]; if (e) e.upg_cut = newLevel; } catch (_) {}   // W1488 — bought at the new price
+    setRelicLevel(cardId, newLevel);   // (persists the mark with the level)
     return { ok: true, cost: cost, newLevel: newLevel, stat: chk.stat };
   }
   try {
@@ -90564,6 +90602,7 @@
       try { _ascentSelfHealFromStamps(); } catch (_) {}
       try { _rareUpgradeRefund(); } catch (_) {}   // W1174 — rares no longer upgrade: reset + refund
       try { _mythicWeaponMax(); } catch (_) {}   // W1427 — mythic weapons come fully upgraded; paid levels refunded
+      try { _upgradeRepriceRefund(); } catch (_) {}   // W1488 — E to B upgrades cost less; levels paid at the old prices refunded
       try { _grantEarnedRelics(); } catch (_) {}   // W1358 — a hunter already past floor 100 has the Signet
       // W819 — EMPTY-TOWER boot heal, throttle-proof. The W818 server-best heal
       // rides lbSubmitAllMetrics, which the 5-min debounce (and the SW's
