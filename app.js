@@ -33678,10 +33678,13 @@
   // your account has in total that means all weapons/armor, souls, upgrades to weapons/armor, mystic"). Souls + every relic
   // copy at its SHOP price (owner's pick: what it would cost to buy) + the souls sunk into upgrades + Co-op supplies. Nothing
   // without a souls price counts (owner: leave out shadows, ultimates, skins, backgrounds, titles, inks). A Mega-Rare is worth
-  // its 88,000 base at the shop markup, 110,000, the two no shop sells too (the Signet, the Gatewarden's Helm); its upgrades
+  // its 88,000 base at the shop markup, 110,000, the one no shop sells too (the Gatewarden's Helm; the Signet: W1477); its upgrades
   // were refunded, so they add nothing. A common counts at what a drop past its cap pays. The upgrade level is one per relic,
   // shared by every copy, so it counts once. The worn build only names relics already counted here.
   const NW_MYTHIC = 110000;
+  // W1477 — the Signet of the Second Awakened counts nothing (owner 2026-12-06: "Don't count the ring in the net worth, it's
+  // more of a quest item"). The Gatewarden's Helm still counts.
+  const NW_SKIP = { signet_of_the_second_awakened: 1 };
   const NW_BAG_OUT_MS = 6 * 60 * 60 * 1000;   // a Co-op bag still out in a fight counts for a while, never forever
   function _netWorthSouls() {
     let total = 0;
@@ -33690,7 +33693,7 @@
       const cards = getInventory().cards || {};
       Object.keys(cards).forEach((id) => {
         const c = CARDS[id], e = cards[id], n = Math.max(0, (e && e.count) | 0);
-        if (!c || !n) return;
+        if (!c || !n || NW_SKIP[id]) return;
         if (c.rarity === 'mythic') { total += n * NW_MYTHIC; return; }
         if (c.rarity === 'common') { total += n * (relicCapSellPrice(id) || 0); return; }
         total += n * (relicBuyPrice(id) || 0);

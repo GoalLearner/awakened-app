@@ -34,7 +34,8 @@ async function boot(page: Page) {
       localStorage.setItem('hb_inventory', JSON.stringify({ cards: {
         sleepwalkers_cloak: card(2),                      // rare E, +9 stats: base 690, shop 1,120 → 2,240
         titan_oathblade: card(1, 2),                      // ultra D, +11 stats: base 1,210, shop 1,970; LV 2 = 400 + 800
-        signet_of_the_second_awakened: card(1),           // Mega-Rare no shop sells → 110,000
+        gatewarden_helm: card(1),                         // Mega-Rare no shop sells → 110,000
+        signet_of_the_second_awakened: card(1, 3),        // W1477: a quest item, counts nothing (not even its levels)
         dream_woven_hood: card(1),                        // common E → 10 (what a drop past its cap pays)
       } }));
       localStorage.setItem('hb_ct_stock_v1', JSON.stringify({ potion: 2, revive: 1 }));   // 500 + 600
