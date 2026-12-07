@@ -110,6 +110,11 @@ RIGS = {
   ),
 }
 
+# floor 100: The First Awakened (the sage) and The First Awakened, Unbound, with their own animations (fa_rigs.py)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import fa_rigs   # noqa: E402
+RIGS.update(fa_rigs.RIGS)
+
 # ----------------------------------------------------------------------------------------------------------------
 # The animations, 60 fps. Tracks: (bone or 'body', prop) -> [(frame, value, ease)].
 #   r = rotation added to the bone's rest angle (radians; + turns clockwise on screen)
@@ -120,6 +125,8 @@ RIGS = {
 # Lengths follow battleFeel.js: the lunge is 180 ms, a hit-stop up to 240 ms, the death beat about 1 s.
 # ----------------------------------------------------------------------------------------------------------------
 def anims_for(cid):
+    if cid in fa_rigs.RIGS:
+        return fa_rigs.anims(cid)
     f = RIGS[cid]['facing']          # +1 faces right, -1 faces left: "toward the foe" is f * something
     J = cid == 'eternal_juggernaut'
     # the striking arm: the one nearer the foe (the Juggernaut's raised left fist; the hunter's right arm)
@@ -345,6 +352,9 @@ class Rig:
         self.W, self.H = self.layout['size']
         self.ids = {}
         self.n = 10
+        # the state machine's triggers: every fighter's eight, and one per move the rig animates on its own (mv_<id>)
+        self.triggers = TRIGGERS + ['mv_' + m for m in self.spec.get('moves', [])]
+        self.img_local = {}
         # world transforms of every bone at rest
         self.world = {}
         for name, (par, kind, s, e) in self.spec['bones'].items():
@@ -353,6 +363,24 @@ class Rig:
             if kind == 'bone':
                 ps, pe = self.spec['bones'][par][2], self.spec['bones'][par][3]
                 assert abs(pe[0] - s[0]) < 0.6 and abs(pe[1] - s[1]) < 0.6, '%s must start at the end of %s' % (name, par)
+
+    # crop: each layer is stored as only its own box (plus room for its mesh), not the whole canvas. A rig with many
+    # layers (the Unbound has 26) would otherwise hold a canvas-sized texture per layer in the phone's memory.
+    PAD = 40
+    def rect(self, layer):
+        if not self.spec.get('crop'):
+            return 0, 0, self.W, self.H
+        b = self.layout['layers'][layer]['box']
+        x0 = max(0, b['x0'] - self.PAD); y0 = max(0, b['y0'] - self.PAD)
+        x1 = min(self.W - 1, b['x1'] + self.PAD); y1 = min(self.H - 1, b['y1'] + self.PAD)
+        return x0, y0, x1 - x0 + 1, y1 - y0 + 1
+
+    def write_crops(self):
+        d = os.path.join(self.src, 'crop')
+        os.makedirs(d, exist_ok=True)
+        for layer in self.layout['order_back_to_front']:
+            x0, y0, w, h = self.rect(layer)
+            Image.open(os.path.join(self.src, layer + '.png')).convert('RGBA').crop((x0, y0, x0 + w, y0 + h)).save(os.path.join(d, layer + '.png'), optimize=True)
 
     def id(self, key):
         if key not in self.ids:
@@ -509,7 +537,8 @@ class Rig:
                 idx |= (tendons.index(b) + 1) << (8 * slot)
                 val |= qq << (8 * slot)
             return idx, val
-        cx, cy = self.W / 2, self.H / 2
+        rx, ry, rw, rh = self.rect(layer)
+        cx, cy = rx + rw / 2, ry + rh / 2
         out = []
         tb = bytearray()
         for t in tris:
@@ -524,7 +553,7 @@ class Rig:
             tag = 'ContourMeshVertex' if i < ncontour else 'MeshVertex'
             idx, val = wts(s)
             out.append('  <%s x="%s" y="%s" u="%s" v="%s"><Weight values="%d" indices="%d"/></%s>'
-                       % (tag, fmt(x - cx), fmt(y - cy), fmt(x / self.W), fmt(y / self.H), val, idx, tag))
+                       % (tag, fmt(x - cx), fmt(y - cy), fmt((x - rx) / rw), fmt((y - ry) / rh), val, idx, tag))
         out.append('  <Skin xx="1" xy="0" yx="0" yy="1" tx="%s" ty="%s" name="Skin">' % (fmt(cx), fmt(cy)))
         for b in tendons:
             Mw = self.world[b]
@@ -564,11 +593,15 @@ class Rig:
                 if it[0] == 'img':
                     layer = it[1]
                     Mw_parent = self.parent_world(path)
-                    loc = np.linalg.inv(Mw_parent) @ mat(1, 0, 0, 1, cx, cy)
+                    rx, ry, rw, rh = self.rect(layer)
+                    loc = np.linalg.inv(Mw_parent) @ mat(1, 0, 0, 1, rx + rw / 2, ry + rh / 2)
                     lx, ly = loc[0, 2], loc[1, 2]
                     lr = math.atan2(loc[1, 0], loc[0, 0])
-                    L.append('%s<Image x="%s" y="%s" rotation="%s" assetId="%s" name="%s" id="%s">'
-                             % (pad, fmt(lx), fmt(ly), fmt(lr), self.id('asset:' + layer), layer, self.id('img:' + layer)))
+                    self.img_local[layer] = (lx, ly, lr)
+                    op = self.spec.get('op', {}).get(layer, 1.0)
+                    L.append('%s<Image x="%s" y="%s" rotation="%s"%s assetId="%s" name="%s" id="%s">'
+                             % (pad, fmt(lx), fmt(ly), fmt(lr), '' if op == 1.0 else ' opacity="%s"' % fmt(op),
+                                self.id('asset:' + layer), layer, self.id('img:' + layer)))
                     if layer in meshes:
                         body, dbg = self.mesh(layer, meshes[layer], report)
                         debug_imgs[layer] = dbg
@@ -596,9 +629,10 @@ class Rig:
                 rest[(tgt, prop)] = self.rest_value(tgt, prop)
 
         # the state machine
-        names = ['idle'] + TRIGGERS
+        TR = self.triggers
+        names = ['idle'] + TR
         L.append('<StateMachine name="Battle" id="%s">' % sm)
-        for t in TRIGGERS:
+        for t in TR:
             L.append('  <StateMachineTrigger name="%s" id="%s"/>' % (t, self.id('in:' + t)))
         L.append('  <StateMachineNumber name="form" value="0" id="%s"/>' % self.id('in:form'))
         L.append('  <StateMachineLayer name="Body" id="%s">' % self.id('layer'))
@@ -611,7 +645,7 @@ class Rig:
             y = 0 if nm == 'idle' else -280 + 80 * i
             L.append('    <AnimationState x="%d" y="%d" animationId="%s" reset="true" id="%s">' % (x, y, self.id('anim:' + nm), self.id('st:' + nm)))
             if nm != 'death' and not preview:
-                for t in TRIGGERS:
+                for t in TR:
                     if t == nm: continue
                     L.append('      <StateTransition stateToId="%s" duration="60" enableEarlyExit="true"><TransitionTriggerCondition inputId="%s"/></StateTransition>'
                              % (self.id('st:' + t), self.id('in:' + t)))
@@ -621,6 +655,22 @@ class Rig:
             L.append('    </AnimationState>')
         L.append('  </StateMachineLayer>')
         L.append('</StateMachine>')
+        # a second state machine, "Intro", for a rig shown once outside the battle: it plays one animation, then idles.
+        # (A published .riv keeps the names of state machines and their inputs, not of animations, so a player cannot
+        # ask for an animation by name.) Floor 100's phase change cinematic plays the Unbound's transformation this way.
+        intro = self.spec.get('intro')
+        if intro and not preview:
+            L.append('<StateMachine name="Intro" id="%s">' % self.id('sm2'))
+            L.append('  <StateMachineLayer name="Body" id="%s">' % self.id('layer2'))
+            L.append('    <AnyState x="0" y="-160" id="%s"/>' % self.id('st2:any'))
+            L.append('    <ExitState x="900" y="-160" id="%s"/>' % self.id('st2:exit'))
+            L.append('    <EntryState x="0" y="0" id="%s"><StateTransition stateToId="%s"/></EntryState>' % (self.id('st2:entry'), self.id('st2:intro')))
+            L.append('    <AnimationState x="200" y="0" animationId="%s" reset="true" id="%s">' % (self.id('anim:' + intro), self.id('st2:intro')))
+            L.append('      <StateTransition stateToId="%s" duration="140" enableExitTime="true" exitTimeIsPercetange="true" exitTime="100"/>' % self.id('st2:idle'))
+            L.append('    </AnimationState>')
+            L.append('    <AnimationState x="450" y="0" animationId="%s" reset="true" id="%s"/>' % (self.id('anim:idle'), self.id('st2:idle')))
+            L.append('  </StateMachineLayer>')
+            L.append('</StateMachine>')
 
         # the animations
         for nm in names:
@@ -634,7 +684,7 @@ class Rig:
                 if keys is None: keys = [(0, None, 'hold')]
                 by_target.setdefault(tgt, []).append((prop, keys))
             for tgt in sorted(by_target):
-                oid = self.id('node:body') if tgt == 'body' else self.id('bone:' + tgt)
+                oid = self.id('node:body') if tgt == 'body' else self.id('img:' + tgt[4:]) if tgt.startswith('img:') else self.id('bone:' + tgt)
                 L.append('  <KeyedObject objectId="%s">' % oid)
                 for prop, keys in sorted(by_target[tgt]):
                     L.append('    <KeyedProperty propertyKey="%d">' % self.prop_key(tgt, prop))
@@ -654,12 +704,16 @@ class Rig:
         L.append('</Artboard>')
 
         for layer in self.layout['order_back_to_front']:
-            f = rel_assets(layer + '.png') if rel_assets else '../%s.png' % layer
+            fn = ('crop/' if self.spec.get('crop') else '') + layer + '.png'
+            f = rel_assets(fn) if rel_assets else '../' + fn
             L.append('<ImageAsset file="%s" name="%s" id="%s"/>' % (f.replace('\\', '/'), layer, self.id('asset:' + layer)))
         L.append('</Rive>')
         return '\n'.join(L) + '\n', report, debug_imgs
 
     def rest_value(self, tgt, prop):
+        if tgt.startswith('img:'):
+            lx, ly, lr = self.img_local[tgt[4:]]
+            return {'r': lr, 'x': lx, 'y': ly, 'sx': 1.0, 'sy': 1.0, 'op': self.spec.get('op', {}).get(tgt[4:], 1.0)}[prop]
         if tgt == 'body':
             return 1.0 if prop in ('sx', 'sy') else 0.0
         bl = self.bone_local(tgt)
@@ -672,7 +726,7 @@ class Rig:
 
     def prop_key(self, tgt, prop):
         if prop in ('x', 'y'):
-            if tgt == 'body': return 13 if prop == 'x' else 14
+            if tgt == 'body' or tgt.startswith('img:'): return 13 if prop == 'x' else 14
             assert self.spec['bones'][tgt][1] == 'root', '%s: only a RootBone has a position' % tgt
             return 90 if prop == 'x' else 91
         return PROPKEY[prop]
@@ -685,6 +739,8 @@ def main():
     ap.add_argument('--out', help='the project folder to write (default assets/rive-src/<id>/rig)')
     a = ap.parse_args()
     rig = Rig(a.character)
+    if rig.spec.get('crop'):
+        rig.write_crops()
     out = a.out or os.path.join(rig.src, 'rig')
     os.makedirs(out, exist_ok=True)
     rel = (lambda f: os.path.relpath(os.path.join(rig.src, f), out))

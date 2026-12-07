@@ -263,7 +263,7 @@ test.describe('battle feel (Phase 2, Rive) @390x844 touch', () => {
     expect(errs.filter((e) => /rive/i.test(e))).toEqual([]);
   });
 
-  test('the shipped manifest lists the Juggernaut and the default hunter, and both .riv files are there', async ({ page }) => {
+  test('the shipped manifest lists the Juggernaut, the default hunter and both floor 100 rigs, and every .riv file is there', async ({ page }) => {
     await page.goto('/');
     const got = await page.evaluate(async () => {
       const m = await (await fetch('assets/rive/manifest.json', { cache: 'no-store' })).json();
@@ -274,7 +274,7 @@ test.describe('battle feel (Phase 2, Rive) @390x844 touch', () => {
       }
       return { ids: m.characters, files };
     });
-    expect(got.ids).toEqual(['eternal_juggernaut', 'avatar-base']);
+    expect(got.ids).toEqual(['eternal_juggernaut', 'avatar-base', 'first_awakened', 'first_awakened_unbound']);   // W1491 — floor 100
     for (const id of got.ids) { expect(got.files[id].ok).toBe(true); expect(got.files[id].magic).toBe('RIVE'); expect(got.files[id].kb).toBeGreaterThan(50); }
   });
 

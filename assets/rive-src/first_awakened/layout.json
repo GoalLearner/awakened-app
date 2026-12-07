@@ -1,0 +1,102 @@
+{
+  "character": "first_awakened",
+  "source": "assets/coach/first-awakened-idle.png",
+  "size": [
+    600,
+    600
+  ],
+  "order_back_to_front": [
+    "robe",
+    "torso",
+    "head",
+    "beard",
+    "arm_r",
+    "arm_l"
+  ],
+  "layers": {
+    "arm_l": {
+      "file": "arm_l.png",
+      "box": {
+        "x0": 151,
+        "x1": 302,
+        "y0": 150,
+        "y1": 382
+      },
+      "pivot": [
+        190,
+        165
+      ],
+      "parent": "torso"
+    },
+    "arm_r": {
+      "file": "arm_r.png",
+      "box": {
+        "x0": 372,
+        "x1": 437,
+        "y0": 161,
+        "y1": 370
+      },
+      "pivot": [
+        395,
+        170
+      ],
+      "parent": "torso"
+    },
+    "beard": {
+      "file": "beard.png",
+      "box": {
+        "x0": 256,
+        "x1": 362,
+        "y0": 98,
+        "y1": 216
+      },
+      "pivot": [
+        300,
+        105
+      ],
+      "parent": "head"
+    },
+    "head": {
+      "file": "head.png",
+      "box": {
+        "x0": 237,
+        "x1": 340,
+        "y0": 34,
+        "y1": 111
+      },
+      "pivot": [
+        300,
+        115
+      ],
+      "parent": "torso"
+    },
+    "torso": {
+      "file": "torso.png",
+      "box": {
+        "x0": 161,
+        "x1": 389,
+        "y0": 102,
+        "y1": 345
+      },
+      "pivot": [
+        305,
+        335
+      ],
+      "parent": null
+    },
+    "robe": {
+      "file": "robe.png",
+      "box": {
+        "x0": 174,
+        "x1": 422,
+        "y0": 346,
+        "y1": 570
+      },
+      "pivot": [
+        305,
+        335
+      ],
+      "parent": null
+    }
+  }
+}

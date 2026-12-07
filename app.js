@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.5';   // 4.0.5 (W1490, owner 2026-12-07 "once all is done raise the version and build 761"): co-op plays like the Ascent (W1488), cheaper E-B relic upgrades (W1489), holiday bosses 2 XP (W1487); 4.0.4 was approved, its train closed. 4.0.4 (W1458, owner 2026-12-05 "yes do a test build"): the battle feel test build (4.0.3 was approved, its train closed). 4.0.3 (W1453, owner 2026-12-04 "add the star prompt"): Apple's star sheet in the iOS app. 4.0.2 (W1448, owner 2026-12-04 "Yes build" 727 as 4.0.2): floor 103 eased, the Collection Log counts all 75 relics. 4.0.1 (W1432): floor 103, Eternal Form, the Ascent's music on by default. 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.5-w1490';   // 4.0.5
+  const APP_BUILD_TAG = '4.0.5-w1491';   // 4.0.5
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -20423,7 +20423,7 @@
     if (!host) { try { onReveal && onReveal(); } catch (_) {} done(); return; }
     const ff = _pkbFF ? 0.5 : 1;
     const DUR = Math.round(6000 * ff);   // W540 — was 2.5s (too fast to read the lines/title); now 6s
-    // crimson crack paths + the 4-point spark sigil, from cinematic-reveal.jsx
+    // crimson crack paths, from cinematic-reveal.jsx (the fallback when the rig cannot play)
     const CRACKS = ['M195 300 L150 210 L140 150 L120 96','M195 300 L262 224 L300 150 L322 92','M195 300 L120 320 L60 352 L8 360','M195 300 L276 312 L338 350 L384 356','M195 300 L188 396 L176 470 L196 560','M195 300 L210 230 L196 150 L206 70','M195 300 L150 372 L168 470 L150 600'];
     const crackSvg = CRACKS.map((d) => '<path d="' + d + '"/>').join('');
     let shards = '';
@@ -20441,18 +20441,30 @@
       '<div class="fa-cine-lb t"></div><div class="fa-cine-lb b"></div>' +
       '<div class="fa-cine-figwrap">' +
         '<img class="fa-cine-fig" src="assets/coach/first-awakened-idle.png" alt="">' +
+        '<canvas class="fa-cine-rive" aria-hidden="true"></canvas>' +
         '<svg class="fa-cine-cracks" viewBox="0 0 390 844" preserveAspectRatio="xMidYMid meet">' + crackSvg + '</svg>' +
-        '<div class="fa-cine-flash"></div>' +
         '<div class="fa-cine-shards">' + shards + '</div>' +
       '</div>' +
-      '<svg class="fa-cine-sigil" viewBox="-60 -60 120 120"><g class="sg"><path d="M0 -52 L11 -11 L52 0 L11 11 L0 52 L-11 11 L-52 0 L-11 -11Z"/><circle r="6"/></g></svg>' +
-      '<div class="fa-cine-ring r1"></div><div class="fa-cine-ring r2"></div><div class="fa-cine-ring r3"></div>' +
       '<div class="fa-cine-narr"><span class="k">SYSTEM</span><span class="l l1">The First Awakened falls…</span><span class="l l2"><b>…no.</b> You met only the mask.</span></div>' +
       '<div class="fa-cine-title"><div class="kick">◆&nbsp;&nbsp;The Summit — Unsealed&nbsp;&nbsp;◆</div><div class="nm">The First Awakened,</div><div class="ub">Unbound</div><div class="rule"></div></div>' +
       '<div class="fa-cine-taunt"><span class="dv"></span><div class="tx">“Now climb against what<br>the system made of me.”</div></div>' +
       '<div class="fa-cine-bar"><span class="lbl">PHASE II · FLOOR 100 · UNSEALED</span><i class="fill"></i></div>';
     host.appendChild(el);
     requestAnimationFrame(() => { el.classList.add('playing'); });
+    // W1491 — the transformation is the Unbound rig's own animation (Rive): the sage trembles and goes dark, his dark
+    // shape becomes the Unbound's, the fire spreads out from his heart ring by ring, the shards burst and he roars,
+    // then he breathes until the hand-off. The picture and the CSS cracks stay underneath; they step aside once the
+    // rig has drawn, and stay as the whole scene when it cannot play (no WebGL, not ready within 0.9 s).
+    let rig = null;
+    try {
+      const cv = el.querySelector('.fa-cine-rive');
+      if (cv && window.FighterRive && FighterRive.play) {
+        const box = cv.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1);
+        cv.width = Math.max(1, Math.round(box.width * dpr)); cv.height = Math.max(1, Math.round(box.height * dpr));
+        rig = FighterRive.play(cv, 'first_awakened_unbound', 'Intro', 900);
+        rig.ready.then((ok) => { if (ok && el.isConnected) el.classList.add('rv'); else { try { rig.stop(); } catch (_) {} } });
+      }
+    } catch (_) {}
     // Beat 3 (Reveal): swap the figure to the Unbound portrait + hand off to the
     // caller (battle name/portrait/music) so the world behind the overlay is ready.
     setTimeout(() => {
@@ -20462,7 +20474,7 @@
     // Beat 5 (Hand-off): fade the overlay and resume the live phase-2 fight.
     setTimeout(() => {
       try { el.classList.add('bye'); } catch (_) {}
-      setTimeout(() => { try { el.remove(); } catch (_) {} done(); }, Math.round(DUR * 0.18));
+      setTimeout(() => { try { rig && rig.stop(); } catch (_) {} try { el.remove(); } catch (_) {} done(); }, Math.round(DUR * 0.18));
     }, DUR);
   }
   function _pkbMs(ms) { return Math.max(40, Math.round(ms * (_pkbFF ? 0.5 : 1))); }          // animations: 2× under FF
@@ -22944,6 +22956,7 @@
             const plate = _pkbEl('pkb-plate-b'); if (plate) { const nm = plate.querySelector('.nm'); if (nm) nm.textContent = e.name; }
             const top = document.querySelector('.pkb-top'); if (top) top.textContent = 'FLOOR ' + _arMatchup.floor + ' — ' + String(e.name).toUpperCase();
             const spot = _pkbEl('pkb-spot-b'); if (spot) { spot.classList.add('fa-unbound'); const sprImg = spot.querySelector('.spr img'); if (sprImg) sprImg.src = 'assets/coach/first-awakened-unbound.png'; }   // W538 — Unbound portrait
+            try { window.FighterRive && FighterRive.mount(_pkbEl('pkb-stage')); } catch (_) {}   // W1491 — the sage's rig hands over to the Unbound's
             const stage = _pkbEl('pkb-stage'); if (stage) stage.classList.add('fa-unbound-stage');
           } catch (_) {}
           try { _audCue('ko'); } catch (_) {}
@@ -22997,7 +23010,7 @@
         const atk = _pkbEl('pkb-spot-' + e.side);
         try { _audCue('lunge'); } catch (_) {}
         try {   // battleFeel event stream (the Rive rig / 3D view): the swing starts
-          if (window.BattleFeel) { const fam = _pkbAtkFam(e); BattleFeel.event(fam === 'magic' ? 'cast' : (e.ult || e.exe || /heavy|cleave|crush|slam|smash|quake|break/i.test(mvName || '')) ? 'heavyAttack' : 'attack', e.side, { spot: atk, ult: !!e.ult, exe: !!e.exe }); }
+          if (window.BattleFeel) { const fam = _pkbAtkFam(e); BattleFeel.event(fam === 'magic' ? 'cast' : (e.ult || e.exe || /heavy|cleave|crush|slam|smash|quake|break/i.test(mvName || '')) ? 'heavyAttack' : 'attack', e.side, { spot: atk, ult: !!e.ult, exe: !!e.exe, move: _pkbMvId(e) }); }   // W1491 — move: a rig with mv_<id> plays that move's own animation
         } catch (_) {}
         // W1141 — the move's own motion (the motion library): body + strike shape + camera, keyed by move id; the
         // impact waits for its hit frame. The W758 family lunge stays as the fallback when the stage can't be measured.
@@ -23172,6 +23185,7 @@
         const selfLine = !cau && tx.indexOf('readied') === -1 && (tx.indexOf('braces') !== -1 || tx.indexOf('guards') !== -1 || tx.indexOf('refuses') !== -1 || tx.indexOf('attack up') !== -1 || tx.indexOf('evasive') !== -1 || tx.indexOf('bulwark') !== -1);
         const mid = selfLine ? _pkbTurnMv[e.side] : null, r = mid && _PKB_MV[mid];
         if (r && r.stance) { const ctx = _pkbMvCtx(e.side); if (ctx) { _pkbMvPlay(_pkbCompose(r, ctx, {}), ctx, {}); mrow = r; } if (e.side === 'p' && _pkbTurnMv.once) _pkbTurnMv.p = null; }   // W1169 — an ultimate's ward plays its stance once
+        if (r && r.stance && window.BattleFeel) BattleFeel.event('stance', e.side, { spot: _pkbEl('pkb-spot-' + e.side), move: mid });   // W1491 — a rig with this stance's own animation plays it (floor 100's Tumble, Focus)
       } catch (_) {}
       if (!mrow) try {
         const spot = _pkbEl('pkb-spot-' + e.side);

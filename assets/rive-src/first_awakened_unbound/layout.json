@@ -1,0 +1,372 @@
+{
+  "character": "first_awakened_unbound",
+  "source": "assets/coach/first-awakened-unbound.png",
+  "size": [
+    600,
+    600
+  ],
+  "order_back_to_front": [
+    "robe",
+    "torso",
+    "head",
+    "beard",
+    "arm_r",
+    "arm_l",
+    "shards_a",
+    "shards_b",
+    "shards_c",
+    "ember_robe",
+    "ember_torso",
+    "ember_arm_l",
+    "ember_arm_r",
+    "ember_head",
+    "sage",
+    "sage_dark",
+    "veil_0",
+    "veil_1",
+    "veil_2",
+    "veil_3",
+    "veil_4",
+    "veil_5",
+    "veil_6",
+    "veil_7"
+  ],
+  "layers": {
+    "arm_l": {
+      "file": "arm_l.png",
+      "box": {
+        "x0": 76,
+        "x1": 242,
+        "y0": 138,
+        "y1": 394
+      },
+      "pivot": [
+        215,
+        190
+      ],
+      "parent": "torso"
+    },
+    "arm_r": {
+      "file": "arm_r.png",
+      "box": {
+        "x0": 398,
+        "x1": 529,
+        "y0": 226,
+        "y1": 363
+      },
+      "pivot": [
+        415,
+        245
+      ],
+      "parent": "torso"
+    },
+    "beard": {
+      "file": "beard.png",
+      "box": {
+        "x0": 265,
+        "x1": 460,
+        "y0": 104,
+        "y1": 207
+      },
+      "pivot": [
+        300,
+        125
+      ],
+      "parent": "head"
+    },
+    "head": {
+      "file": "head.png",
+      "box": {
+        "x0": 235,
+        "x1": 353,
+        "y0": 29,
+        "y1": 127
+      },
+      "pivot": [
+        305,
+        135
+      ],
+      "parent": "torso"
+    },
+    "torso": {
+      "file": "torso.png",
+      "box": {
+        "x0": 175,
+        "x1": 452,
+        "y0": 99,
+        "y1": 352
+      },
+      "pivot": [
+        310,
+        340
+      ],
+      "parent": null
+    },
+    "robe": {
+      "file": "robe.png",
+      "box": {
+        "x0": 161,
+        "x1": 431,
+        "y0": 353,
+        "y1": 575
+      },
+      "pivot": [
+        310,
+        340
+      ],
+      "parent": null
+    },
+    "shards_a": {
+      "file": "shards_a.png",
+      "box": {
+        "x0": 65,
+        "x1": 204,
+        "y0": 62,
+        "y1": 329
+      },
+      "pivot": [
+        310,
+        250
+      ],
+      "parent": null
+    },
+    "shards_b": {
+      "file": "shards_b.png",
+      "box": {
+        "x0": 399,
+        "x1": 516,
+        "y0": 72,
+        "y1": 333
+      },
+      "pivot": [
+        310,
+        250
+      ],
+      "parent": null
+    },
+    "shards_c": {
+      "file": "shards_c.png",
+      "box": {
+        "x0": 87,
+        "x1": 513,
+        "y0": 345,
+        "y1": 572
+      },
+      "pivot": [
+        310,
+        250
+      ],
+      "parent": null
+    },
+    "ember_robe": {
+      "file": "ember_robe.png",
+      "box": {
+        "x0": 161,
+        "x1": 424,
+        "y0": 352,
+        "y1": 544
+      },
+      "pivot": [
+        310,
+        340
+      ],
+      "parent": "robe"
+    },
+    "ember_torso": {
+      "file": "ember_torso.png",
+      "box": {
+        "x0": 176,
+        "x1": 453,
+        "y0": 118,
+        "y1": 367
+      },
+      "pivot": [
+        310,
+        340
+      ],
+      "parent": "torso"
+    },
+    "ember_arm_l": {
+      "file": "ember_arm_l.png",
+      "box": {
+        "x0": 79,
+        "x1": 237,
+        "y0": 137,
+        "y1": 395
+      },
+      "pivot": [
+        215,
+        190
+      ],
+      "parent": "arm_l"
+    },
+    "ember_arm_r": {
+      "file": "ember_arm_r.png",
+      "box": {
+        "x0": 398,
+        "x1": 530,
+        "y0": 230,
+        "y1": 364
+      },
+      "pivot": [
+        415,
+        245
+      ],
+      "parent": "arm_r"
+    },
+    "ember_head": {
+      "file": "ember_head.png",
+      "box": {
+        "x0": 274,
+        "x1": 341,
+        "y0": 35,
+        "y1": 101
+      },
+      "pivot": [
+        305,
+        135
+      ],
+      "parent": "head"
+    },
+    "sage": {
+      "file": "sage.png",
+      "box": {
+        "x0": 151,
+        "x1": 437,
+        "y0": 34,
+        "y1": 570
+      },
+      "pivot": [
+        305,
+        335
+      ],
+      "parent": null
+    },
+    "sage_dark": {
+      "file": "sage_dark.png",
+      "box": {
+        "x0": 151,
+        "x1": 437,
+        "y0": 34,
+        "y1": 570
+      },
+      "pivot": [
+        305,
+        335
+      ],
+      "parent": null
+    },
+    "veil_0": {
+      "file": "veil_0.png",
+      "box": {
+        "x0": 266,
+        "x1": 354,
+        "y0": 206,
+        "y1": 294
+      },
+      "pivot": [
+        310,
+        250
+      ],
+      "parent": null
+    },
+    "veil_1": {
+      "file": "veil_1.png",
+      "box": {
+        "x0": 225,
+        "x1": 395,
+        "y0": 165,
+        "y1": 335
+      },
+      "pivot": [
+        310,
+        250
+      ],
+      "parent": null
+    },
+    "veil_2": {
+      "file": "veil_2.png",
+      "box": {
+        "x0": 183,
+        "x1": 437,
+        "y0": 123,
+        "y1": 377
+      },
+      "pivot": [
+        310,
+        250
+      ],
+      "parent": null
+    },
+    "veil_3": {
+      "file": "veil_3.png",
+      "box": {
+        "x0": 142,
+        "x1": 478,
+        "y0": 82,
+        "y1": 418
+      },
+      "pivot": [
+        310,
+        250
+      ],
+      "parent": null
+    },
+    "veil_4": {
+      "file": "veil_4.png",
+      "box": {
+        "x0": 102,
+        "x1": 519,
+        "y0": 40,
+        "y1": 460
+      },
+      "pivot": [
+        310,
+        250
+      ],
+      "parent": null
+    },
+    "veil_5": {
+      "file": "veil_5.png",
+      "box": {
+        "x0": 76,
+        "x1": 529,
+        "y0": 29,
+        "y1": 501
+      },
+      "pivot": [
+        310,
+        250
+      ],
+      "parent": null
+    },
+    "veil_6": {
+      "file": "veil_6.png",
+      "box": {
+        "x0": 161,
+        "x1": 424,
+        "y0": 458,
+        "y1": 543
+      },
+      "pivot": [
+        310,
+        250
+      ],
+      "parent": null
+    },
+    "veil_7": {
+      "file": "veil_7.png",
+      "box": {
+        "x0": 171,
+        "x1": 421,
+        "y0": 503,
+        "y1": 575
+      },
+      "pivot": [
+        310,
+        250
+      ],
+      "parent": null
+    }
+  }
+}
