@@ -67562,6 +67562,7 @@
   }
   function _lbTopThree(listEl, rows) {
     const RR = window.RewardRive;
+    try { const sh = document.getElementById('pc-sheet'); if (RR.holdBoard) RR.holdBoard(!!(sh && !sh.classList.contains('hidden'))); } catch (_) {}
     const lead = listEl.querySelector('.lb-rank-leader');
     const tops = [];
     if (lead) tops.push({ el: lead, place: 1 });
@@ -69457,8 +69458,19 @@
     body.innerHTML = '<div class="pc-skeleton">Summoning…</div>';
     ov.classList.remove('hidden'); sh.classList.remove('hidden');
     _pcOpenAlias = alias;
+    try { window.RewardRive && RewardRive.holdBoard && RewardRive.holdBoard(true); } catch (_) {}   // W1469 — the board's loops hold still under a card
     let data = null;
+    const _t0 = Date.now();
     try { data = await _profileCardResolve(alias, simRow); } catch (_) {}
+    // W1469 — owner 2026-12-06: cards sometimes say Summoning for 5-10 s. The server answers in under 0.2 s, so a slow
+    // one is the network or a busy phone: a summon over 3 s reports how long it waited and what was playing.
+    try {
+      const ms = Date.now() - _t0;
+      if (ms > 3000 && typeof window.__reportClientError === 'function') {
+        let rigs = 0; try { rigs = window.RewardRive && RewardRive._live ? RewardRive._live().length : 0; } catch (_) {}
+        window.__reportClientError('[w1469-slow-card] ' + Math.round(ms / 1000) + 's ok=' + !!data + ' rigs=' + rigs + ' online=' + (navigator.onLine !== false), '');
+      }
+    } catch (_) {}
     if (sh.classList.contains('hidden')) return;   // closed before the fetch landed
     // W633 — render NOW off the profile fetch alone. The friends fetch below used to be a SERIAL
     // blocking await here purely to gate the optional "Spar their Echo" button — but GET /v1/friends
@@ -69482,6 +69494,7 @@
   }
   function _closeProfileCard() {
     _pcAuraStop();
+    try { window.RewardRive && RewardRive.holdBoard && RewardRive.holdBoard(false); } catch (_) {}
     const ov = document.getElementById('pc-overlay'), sh = document.getElementById('pc-sheet');
     if (ov) ov.classList.add('hidden');
     if (sh) sh.classList.add('hidden');

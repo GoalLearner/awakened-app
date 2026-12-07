@@ -78,7 +78,7 @@ async function standIn(page: Page, opts: { fail?: boolean } = {}) {
         } });
         self.ins = (INS[o.stateMachines] || []).map(mk);
         self.stateMachineInputs = () => self.ins; self.on = (_t: string, fn: any) => { on = fn; };
-        self.pause = () => { self.paused = true; }; self.cleanup = () => { self.cleaned = true; };
+        self.pause = () => { self.paused = true; }; self.play = () => { self.paused = false; }; self.cleanup = () => { self.cleaned = true; }; self.offscreen = o.useOffscreenRenderer;
         self.resizeDrawingSurfaceToCanvas = () => {};
         w.__rigs.push(self);
         if (fail) { setTimeout(() => o.onLoadError && o.onLoadError(), 0); return; }
@@ -484,6 +484,20 @@ test.describe('The Steps board', () => {
     expect(await page.evaluate(() => (window as any).__profileFetches)).toEqual([]);   // kept: not asked again
     await page.locator('#lb-rank-close').click();
     await expect.poll(() => page.evaluate(() => (window as any).__rigs.filter((x: any) => x.sm === 'Lead' || x.sm === 'Ring').every((r: any) => r.cleaned)), { timeout: 4000 }).toBe(true);
+  });
+
+  test("every rig shares one WebGL context, and the board holds still under a hunter's card until it closes", async ({ page }) => {
+    await seed(page); await standIn(page); await boot(page);
+    await openBoard(page, { leadAura: 'storm', cardAuras: { arnould: 'void' } });
+    await expect.poll(() => rigs(page, 'Ring').then((r) => r.filter((x) => !x.cleaned).length), { timeout: 6000 }).toBe(3);
+    const board = () => page.evaluate(() => (window as any).__rigs.filter((x: any) => (x.sm === 'Lead' || x.sm === 'Ring') && !x.cleaned).map((x: any) => x.paused));
+    expect(await board()).toEqual([false, false, false, false]);
+    await page.evaluate(() => (document.querySelector('#lb-rank-list [data-profile-alias="arnould"]') as HTMLElement).click());
+    await page.locator('#pc-body .pcc-plate').waitFor();
+    await expect.poll(board).toEqual([true, true, true, true]);
+    await page.evaluate(() => document.getElementById('pc-overlay')!.click());
+    await expect.poll(board).toEqual([false, false, false, false]);
+    expect(await page.evaluate(() => (window as any).__rigs.every((x: any) => x.offscreen === true))).toBe(true);
   });
 
   test('you went up since your last look: your row climbs past the rows you passed, once', async ({ page }) => {
