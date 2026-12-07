@@ -15861,6 +15861,7 @@ body.bfs-locked { overflow: hidden; }
 .pokedex-card--3d .pokedex-card-art--undiscovered {
   background: #07070c !important;   /* plain dark: the relic is the only light on the tile */
 }
+.pokedex-card--3d-owned .pokedex-card-art { background: #07070c !important; }   /* W1472 — owned and turning: the same plain dark */
 .pokedex-card-name.archive-mystery-name { padding-top: 4px; color: rgba(243, 241, 251, 0.78); }   /* not owned yet: a shade dimmer */
 .mystery-card-3d { width: min(70vw, 260px); aspect-ratio: 1; margin: -4px auto 6px; }
 .mystery-card-3d.hidden, .mystery-card-mark.hidden { display: none; }

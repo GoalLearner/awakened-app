@@ -34124,7 +34124,10 @@
           // attachCardArtFallback() removes the <img>, leaving the
           // emoji + rarity gradient visible underneath. Successful
           // loads cover the fallback with object-fit: cover.
-          const artImg = c.art_path
+          // W1472 — an owned mythic turns in 3D too (owner: "The ring and mythics that you own should spin as well")
+          const own3d = _relic3d(c.id);
+          const artImg = own3d ? _relic3dHtml(c.id, 'sm', 'pdx-3d')
+            : c.art_path
             ? '<img class="pokedex-card-art-img" src="' + esc(c.art_path) + '" alt="" data-card-art="1">'
             : '';
           // v3 Phase 1d — equipped badge reads Hunter Build state
@@ -34157,9 +34160,9 @@
           const lvChip = _relicLevelChipHtml(c.id);
           const artTop = (chip || lvChip) ? '<div class="pdx-art-top">' + chip + lvChip + '</div>' : '';
           return '<div class="' + cellCls + '">' + (
-            '<button class="pokedex-card pokedex-card--' + c.rarity + (isEq ? ' pokedex-card--equipped' : '') + newCls + '" type="button" data-card-id="' + esc(c.id) + '">' +
+            '<button class="pokedex-card pokedex-card--' + c.rarity + (isEq ? ' pokedex-card--equipped' : '') + (own3d ? ' pokedex-card--3d pokedex-card--3d-owned' : '') + newCls + '" type="button" data-card-id="' + esc(c.id) + '">' +
               '<div class="pokedex-card-art">' +
-                '<span class="pokedex-card-slot-icon">' + slotIcon + '</span>' +
+                (own3d ? '' : '<span class="pokedex-card-slot-icon">' + slotIcon + '</span>') +
                 artImg +
                 artTop +
                 '<span class="pdx-class" style="--cc:' + esc(prof.classColor) + '"><svg viewBox="0 0 14 14" aria-hidden="true">' + prof.classGlyph + '</svg>' + esc(prof.className) + '</span>' +

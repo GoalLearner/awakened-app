@@ -88,13 +88,15 @@ test.describe('W1471 — the mythics in 3D', () => {
     await expect(page.locator('#mystery-card-3d')).toBeHidden();
   });
 
-  test('an owned mythic keeps its painting; the rest still turn', async ({ page }) => {
+  test('an owned mythic turns in 3D as well, as owned (stats, no DROP ONLY); the rest still turn locked', async ({ page }) => {
     await boot(page, 100);   // floor 100 gives the Signet
     await expect.poll(() => page.evaluate(() => (window as any).Drops.state.cards.signet_of_the_second_awakened.count), { timeout: 15_000 }).toBe(1);
     await items(page);
     const ring = tile(page, 'signet_of_the_second_awakened');
     await expect(ring).not.toHaveClass(/pokedex-card--undiscovered/);
-    await expect(ring.locator('.pdx-3d')).toHaveCount(0);
+    await expect(ring.locator('.pdx-3d img')).toHaveAttribute('src', /assets\/relics3d\/signet_of_the_second_awakened-sm\.webp$/);
+    await expect(ring.locator('.pokedex-card-art-img')).toHaveCount(0);
+    await expect(ring.locator('.pdx-pwr')).toHaveCount(1);   // still the owned card: PWR, level, the build
     await expect(tile(page, 'nightfall_blade').locator('.pdx-3d img')).toHaveCount(1);
   });
 
