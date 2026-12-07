@@ -69733,8 +69733,8 @@
     // W1288 — one of one (U): shown only to the hunter who owns it, in its own row; never a locked tile or page.
     { key: 'violetqueen',   id: 'avatar-skin-violetqueen.png',    r: 'U', srv: 1, only: 1, cond: 'Made for one hunter',           k: 'gift',                                                         line: 'Made for Galilea' },   // W1295 — back (owner: only she sees it),   // W1289 — owner: no "Made for Galilea" line
     // The Holiday Gate (Christmas 2026): shown once owned, in their own row; never a locked tile
-    { key: 'yulehis',     id: 'avatar-skin-yule-his.png',       r: 'H', srv: 1, only: 1, hol: 1, item: 'his',  cond: 'A Holiday Gate drop', k: 'hol', line: 'Holiday Gate · Christmas 2026' },
-    { key: 'yulehers',    id: 'avatar-skin-yule-hers.png',      r: 'H', srv: 1, only: 1, hol: 1, item: 'hers', cond: 'A Holiday Gate drop', k: 'hol', line: 'Holiday Gate · Christmas 2026' },
+    { key: 'yulehis',     id: 'avatar-skin-yule-his.png',       r: 'H', srv: 1, only: 1, hol: 1, item: 'his',  cond: 'A Holiday Gate drop', k: 'hol', line: 'Holiday Gate' },
+    { key: 'yulehers',    id: 'avatar-skin-yule-hers.png',      r: 'H', srv: 1, only: 1, hol: 1, item: 'hers', cond: 'A Holiday Gate drop', k: 'hol', line: 'Holiday Gate' },
   ];
   // Backgrounds, grouped by where they are earned. id = CARD_BG_CATALOG id.
   const WX_GROUPS = [['climb', 'The Climb'], ['hunt', 'The Hunt'], ['gates', 'The Gates'], ['road', 'The Road'], ['hoard', 'The Hoard'], ['founders', 'Founders'], ['holiday', 'Holiday']];
@@ -69759,7 +69759,7 @@
     { id: 'bg-mega',      g: 'hoard',       req: 'Own a mega-rare',            cond: 'Own a mega-rare',                        k: 'pips', stat: 'mega',   goal: 1,    lab: 'Mega-rares',    pos: '50% 50%', line: 'A mega-rare, owned' },
     { id: 'bg-allmega',   g: 'hoard',       req: 'Own all 3 mega-rares',       cond: 'Own all 3 mega-rares',                   k: 'pips', stat: 'mega',   goal: 3,    lab: 'Mega-rares',    pos: '50% 50%', line: 'All three mega-rares' },
     { id: 'bg-founder',   g: 'founders', w: 1, req: 'Founders only · 20 exist', cond: 'Founders only',                         k: 'founder',                                            pos: '62% 50%', line: 'One of the first twenty' },
-    { id: 'bg-yuletide',  g: 'holiday', hol: 1, item: 'bg', req: 'Holiday Gate drop', cond: 'A drop from the Holiday Gate',    k: 'hol',                                                pos: '50% 50%', line: 'Holiday Gate · Christmas 2026' },
+    { id: 'bg-yuletide',  g: 'holiday', hol: 1, item: 'bg', req: 'Holiday Gate drop', cond: 'A drop from the Holiday Gate',    k: 'hol',                                                pos: '50% 50%', line: 'Holiday Gate' },
   ];
   WX_BGS.forEach(function (b) {
     const cat = _cardBgById(b.id); b.n = cat ? cat.name : b.id;
@@ -69797,7 +69797,7 @@
     { id: 'void',     n: 'Void',     r: 'L', grad: '#a78bfa,#e879f9,#c4b5fd,#e879f9,#a78bfa', glow: '#c084fc', cond: 'Raise 10 shadows', k: 'pips', stat: 'shadows', goal: 10, lab: 'Shadows', line: 'Ten shadows raised' },
     { id: 'stardust', n: 'Stardust', r: 'M', grad: '#ffffff,#c4b5fd,#ffffff,#fde68a,#ffffff,#c4b5fd,#ffffff', glow: '#e9d5ff', cond: 'Walk 1,000,000 steps', k: 'num', stat: 'steps', goal: 1e6, lab: 'Lifetime steps', line: '1,000,000 steps walked' },
     // The Holiday Gate (Christmas 2026; owner: "Ink is flashing christmas colors"): the name blinks through tree-light colours.
-    { id: 'yuletide', n: 'Yuletide', r: 'H', flash: 1, css: '#e5484d', hol: 1, item: 'ink', cond: 'A Holiday Gate drop', k: 'hol', line: 'Holiday Gate · Christmas 2026' },
+    { id: 'yuletide', n: 'Yuletide', r: 'H', flash: 1, css: '#e5484d', hol: 1, item: 'ink', cond: 'A Holiday Gate drop', k: 'hol', line: 'Holiday Gate' },
   ];
   const WX_AURAS = [
     { id: 'none',     n: 'Still',      r: 'F', def: 1, cond: 'Yours from the start' },
