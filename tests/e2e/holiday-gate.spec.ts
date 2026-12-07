@@ -4,10 +4,10 @@
  * Owner 2026-12-06: "2 bosses that are meant for the holiday gate ... christmas themed ... Steps and flights climbed
  * bosses that everyone is automatically assigned for xp and an exclusive holiday reward". 5,000 steps and 4 flights a
  * day; open from the day the build ships through Jan 1 (Pacific); each kill drops an item the hunter doesn't own yet
- * (the server rolls it: /v1/holiday/claim, mocked here through window.__holClaimMock); XP as a day's boss of the
- * hunter's own rank, inside the day's 100. Pinned here:
+ * (the server rolls it: /v1/holiday/claim, mocked here through window.__holClaimMock); 2 XP a kill at every rank, inside
+ * the day's 100 (W1471; it was a day's boss of the hunter's own rank). Pinned here:
  *   - the gate opens in the window, shows both bosses and the four drops;
- *   - 5,200 steps fells the Sleigh Wraith by itself: 25 XP, one claim, the item owned; the Chimney Warden stands;
+ *   - 5,200 steps fells the Sleigh Wraith by itself: 2 XP, one claim, the item owned; the Chimney Warden stands;
  *   - the two bosses never show in a rank gate, the shadow army or the drop sources;
  *   - on Jan 2 the gate is closed again and nothing falls.
  */
@@ -84,14 +84,14 @@ test.describe('The Holiday Gate (Christmas 2026)', () => {
     await expect(page.locator('#bosses-list .bcard-rank-pill')).toHaveCount(0);   // no rank on a holiday boss
   });
 
-  test('5,200 steps fells the Sleigh Wraith by itself: 25 XP, one claim, the drop owned', async ({ page }) => {
+  test('5,200 steps fells the Sleigh Wraith by itself: 2 XP, one claim, the drop owned', async ({ page }) => {
     await boot(page, DEC20, 5200, 2);
     await page.evaluate(() => (window as any).__holiday.tick());
     await expect.poll(() => killCount(page, 'the_sleigh_wraith')).toBe(1);
     expect(await killCount(page, 'the_chimney_warden')).toBe(0);   // 2 flights of 4
     const xp = await page.evaluate(() => JSON.parse(localStorage.getItem('hb_win_xp_log') || '[]').filter((r: any) => r.id === 'the_sleigh_wraith'));
     expect(xp.length).toBe(1);
-    expect(xp[0].xp).toBe(25);
+    expect(xp[0].xp).toBe(2);   // W1471 — a flat 2 (was a day's win of the hunter's rank, 25)
     expect(xp[0].x).toBe(0);   // inside the day's 100
     await expect.poll(() => page.evaluate(() => (window as any).__holClaims.length), { timeout: 6000 }).toBe(1);
     expect(await page.evaluate(() => (window as any).__holClaims[0])).toEqual({ boss: 'the_sleigh_wraith', day: '2026-12-20' });

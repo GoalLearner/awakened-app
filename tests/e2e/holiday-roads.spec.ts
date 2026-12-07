@@ -53,7 +53,7 @@ test('the Sleigh Wraith stands on the Steps road at 5,000 and the Chimney Warden
   const line = steps.locator('[data-hl-line]');
   await expect(line).toContainText('The Sleigh Wraith');
   await expect(line).toContainText('4,630');
-  await expect(line).toContainText(/\+\d+ XP/);
+  await expect(line).toContainText('+2 XP');   // W1471 — a flat 2 at every rank
   await page.screenshot({ path: 'test-results/holiday-roads.png' });
 });
 

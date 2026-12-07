@@ -1070,8 +1070,8 @@
     },
     // The Holiday Gate (Christmas 2026; owner 2026-12-06: "Steps and flights climbed bosses that everyone is automatically
     // assigned for xp and an exclusive holiday reward"). Every hunter gets both each day while the gate is open, on top of
-    // their others. They fall by themselves to today's Apple Health count (_holidayTick): no hunt, no fee. A win pays a
-    // day's boss of the hunter's own rank, inside the day's 100. The drop is rolled by the server (/v1/holiday/claim):
+    // their others. They fall by themselves to today's Apple Health count (_holidayTick): no hunt, no fee. A win pays
+    // 2 XP, inside the day's 100 (W1471; it was a day's boss of the hunter's own rank, 25). The drop is rolled by the server (/v1/holiday/claim):
     // one of four exclusive items the hunter doesn't own yet. rank 'H' is no rank at all: it keeps them out of the rank
     // gates, the Ready Hunt, the Hunt board and the Roads; lateAdd keeps them out of the Hunger and the gate goals.
     the_sleigh_wraith: {
@@ -35041,8 +35041,8 @@
     state.last_defeated_at = new Date().toISOString();
     state.last_hunt_outcome = 'defeated';
     setBossState(id, state);
-    const _hol = _isHolidayBoss(cfg);   // the Holiday Gate: a day's win of the hunter's own rank; its drop comes from the server
-    payWin(_winKind(cfg), id, _hol ? getRank(totalPoints).id : cfg.rank, _isWeekBoss(cfg) ? '' : dayDate);   // 4.0 (a week boss's dayDate is its week: its win is today's)
+    const _hol = _isHolidayBoss(cfg);   // the Holiday Gate: 2 XP (its rank 'H', W1471); its drop comes from the server
+    payWin(_winKind(cfg), id, cfg.rank, _isWeekBoss(cfg) ? '' : dayDate);   // 4.0 (a week boss's dayDate is its week: its win is today's)
     const reward = killRewardSouls(_hol ? 'E' : cfg.rank);
     if (reward > 0) earnSouls(reward, 'kill_' + id);
     // v3 Phase 1z.277D — WLT Merchant bonus (single-shot kill path).
@@ -46443,10 +46443,10 @@
   // What a boss would pay now: a day's boss what is left of the 100, a longer one all of it.
   function _hxPayOf(id, xpNow) {
     const cfg = BOSSES[id]; if (!cfg) return 0;
-    const kind = _winKind(cfg), raw = AwakenedEconomy.winXp(cfg.holiday ? _hxMyRank() : cfg.rank, _hxMyRank(), kind);   // W1460 — a holiday kill pays a day's win at your own rank
+    const kind = _winKind(cfg), raw = AwakenedEconomy.winXp(cfg.rank, _hxMyRank(), kind);   // a holiday kill (rank 'H') pays 2 (W1471)
     return AwakenedEconomy.winXpCapped(kind) ? AwakenedEconomy.cappedWinXp(raw, xpNow) : raw;
   }
-  function _hxBaseXp(id) { const cfg = BOSSES[id]; return cfg ? AwakenedEconomy.winXp(cfg.holiday ? _hxMyRank() : cfg.rank, _hxMyRank(), _winKind(cfg)) : 0; }
+  function _hxBaseXp(id) { const cfg = BOSSES[id]; return cfg ? AwakenedEconomy.winXp(cfg.rank, _hxMyRank(), _winKind(cfg)) : 0; }
   function _hxGoal(id) {
     const cfg = BOSSES[id]; if (!cfg) return '';
     if (_isWeekBoss(cfg)) return _weekBossGoal(cfg) + ' this week';
