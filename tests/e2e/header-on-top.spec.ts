@@ -104,3 +104,34 @@ test('the sun still opens the briefing, not the list', async ({ page }) => {
   await page.waitForTimeout(400);
   await expect(page.locator('#xp-today-sheet')).toHaveCount(0);
 });
+
+// W1481 — owner 2026-12-06 (a long day's list on build 757): "I can't slide this down and there's no exit button".
+const longDay = Array.from({ length: 18 }, (_, i) => ({ id: i % 2 ? 'the_sweat_imp' : 'the_insomniac', xp: i < 4 ? 25 : 0, x: 0 }));
+
+test('a long day: the close button stays on screen while the list scrolls, and closes it', async ({ page }) => {
+  await boot(page, 393, 100, 30, 14, longDay);
+  await page.locator('#xp-strip .today-strip-left').click();
+  const sh = page.locator('#xp-today-sheet');
+  await expect(sh.locator('.xpt-sheet')).toBeVisible();
+  await page.waitForTimeout(300);
+  await sh.locator('.xpt-sheet').evaluate((el) => { el.scrollTop = el.scrollHeight; });
+  await page.waitForTimeout(150);
+  const x = sh.locator('[data-xpt-close]');
+  await expect(x).toBeInViewport();
+  await x.click();
+  await expect(sh).toHaveCount(0);
+});
+
+test('a long day: dragging the top of the sheet down closes it', async ({ page }) => {
+  await boot(page, 393, 100, 30, 14, longDay);
+  await page.locator('#xp-strip .today-strip-left').click();
+  const sh = page.locator('#xp-today-sheet');
+  await expect(sh.locator('.xpt-sheet')).toBeVisible();
+  await page.waitForTimeout(300);
+  const b = (await sh.locator('.xpt-title h3').boundingBox())!;
+  await page.mouse.move(b.x + 20, b.y + 5);
+  await page.mouse.down();
+  for (let i = 1; i <= 10; i++) await page.mouse.move(b.x + 20, b.y + 5 + i * 45);
+  await page.mouse.up();
+  await expect(sh).toHaveCount(0, { timeout: 3000 });
+});

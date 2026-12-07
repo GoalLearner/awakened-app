@@ -46859,9 +46859,12 @@
     let body = group(false, 'Daily hunts', d.xp) + group(true, 'Extra', d.top);
     if (!body) body = '<p class="xpt-empty">No XP yet today.</p>';
     const left = cap - d.xp;
-    return '<div class="xpt-sheet" role="dialog" aria-modal="true" aria-labelledby="xpt-h"><i class="xpt-grab"></i>' +
+    // W1481 (owner 2026-12-06: "I can't slide this down and there's no exit button"): the top stays put while the list
+    // scrolls, with a close button in it, and the sheet slides down from there (or from anywhere once the list is at the top).
+    return '<div class="xpt-sheet" role="dialog" aria-modal="true" aria-labelledby="xpt-h"><div class="xpt-head"><i class="xpt-grab"></i>' +
+      '<button type="button" class="xpt-x" data-xpt-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' +
       '<div class="xpt-title"><h3 id="xpt-h">Today’s XP</h3><span class="xpt-tot">' + _hxN(to) + '</span></div>' +
-      '<p class="xpt-sub">Daily hunts stop at ' + cap + ' a day. Everything else always counts.</p>' + body +
+      '<p class="xpt-sub">Daily hunts stop at ' + cap + ' a day. Everything else always counts.</p></div>' + body +
       (left > 0 && to > 0 ? '<p class="xpt-note">' + _hxN(left) + ' XP left from daily hunts today.</p>' : '') + '</div>';
   }
   function _xpTodayClose() {
@@ -46875,10 +46878,14 @@
     const o = document.createElement('div');
     o.id = 'xp-today-sheet'; o.className = 'xpt';
     o.innerHTML = _xpTodayHtml();
-    o.addEventListener('click', function (e) { if (!e.target.closest('.xpt-sheet')) _xpTodayClose(); });
+    o.addEventListener('click', function (e) { if (!e.target.closest('.xpt-sheet') || e.target.closest('[data-xpt-close]')) _xpTodayClose(); });
     o._key = function (e) { if (e.key === 'Escape') _xpTodayClose(); };
     document.addEventListener('keydown', o._key);
     document.body.appendChild(o);
+    try {
+      attachSheetDismissGesture(o.querySelector('.xpt-sheet'), null, _xpTodayClose,
+        { baseTransform: ' ', handleSelector: '.xpt-head', openClass: 'xpt-sheet--open' });
+    } catch (_) {}
     requestAnimationFrame(function () { o.classList.add('xpt--on'); });
   }
   try { window.__xpToday = _xpTodayOpen; } catch (_) {}   // QA
