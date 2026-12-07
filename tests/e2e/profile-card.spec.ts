@@ -118,7 +118,10 @@ for (const vp of [{ width: 390, height: 844 }, { width: 375, height: 667 }]) {
       const aura = page.locator('#pc-body .pcc-plate > .wx-aura.storm');
       await expect(aura).toHaveCount(1);
       expect(await aura.locator('.wx-ap').count()).toBe(10);
-      expect(await page.evaluate(() => [getComputedStyle(document.querySelector('#pc-body .pcc-plate > .wx-aura') as HTMLElement).zIndex, getComputedStyle(document.querySelector('#pc-body .pcc-art') as HTMLElement).zIndex])).toEqual(['0', '1']);
+      // the CSS aura under the picture (W1486: the picture is 1, or 2 over a Rive aura that has not drawn the hunter yet)
+      const zs = await page.evaluate(() => [getComputedStyle(document.querySelector('#pc-body .pcc-plate > .wx-aura') as HTMLElement).zIndex, getComputedStyle(document.querySelector('#pc-body .pcc-art') as HTMLElement).zIndex]);
+      expect(zs[0]).toBe('0');
+      expect(['1', '2']).toContain(zs[1]);
       await expect(page.locator('#pc-body [class*="pc-fr-"]')).toHaveCount(0);
       await render(page, false, { cardFrame: 'runebound' });
       await expect(page.locator('#pc-body [class*="pc-fr-"], #pc-body .pc-med')).toHaveCount(0);

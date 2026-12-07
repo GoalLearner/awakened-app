@@ -89,7 +89,8 @@ async function standIn(page: Page, opts: { fail?: boolean } = {}) {
         g.fillRect(o.canvas.width / 3, o.canvas.height / 3, o.canvas.width / 3, o.canvas.height / 3);
         // an aura rig draws the hunter over its whole box every frame (unless a test says its picture never arrived)
         if (o.stateMachines === 'Aura') {
-          const frame = () => { if (self.cleaned) return; if (!self.paused && !w.__auraNoHunter) { const c = o.canvas.getContext('2d'); c.fillStyle = '#fff'; c.fillRect(0, 0, o.canvas.width, o.canvas.height); } requestAnimationFrame(frame); };
+          // W1486 — like the real rig it clears every frame, and without the hunter it still draws its light (faint)
+          const frame = () => { if (self.cleaned) return; if (!self.paused) { const c = o.canvas.getContext('2d'); c.clearRect(0, 0, o.canvas.width, o.canvas.height); c.fillStyle = w.__auraNoHunter ? 'rgba(160,90,255,0.3)' : '#fff'; c.fillRect(0, 0, o.canvas.width, o.canvas.height); } requestAnimationFrame(frame); };
           requestAnimationFrame(frame);
         }
         setTimeout(() => o.onLoad && o.onLoad(), 0);
@@ -380,6 +381,7 @@ test.describe("The profile card's aura", () => {
   const auras = (page: Page) => page.evaluate(() => (window as any).__rigs.filter((x: any) => x.sm === 'Aura').map((r: any) => ({ src: r.src, cleaned: r.cleaned, images: r.images })));
   const look = (page: Page) => page.evaluate(() => ({
     img: (document.querySelector('#pc-body .pcc-art') as HTMLElement).style.opacity,
+    top: (document.querySelector('#pc-body .pcc-art') as HTMLElement).style.zIndex === '2',   // W1486 — the card's picture over the rig's canvas
     css: ((document.querySelector('#pc-body .pcc-plate .wx-aura') as HTMLElement) || { style: { visibility: 'none' } }).style.visibility,
     canvas: !!document.querySelector('#pc-body .pcc-plate canvas.rr-rive'),
   }));
@@ -394,17 +396,17 @@ test.describe("The profile card's aura", () => {
   test("it loops on the card with the hunter's picture, hides the picture and the CSS aura, and stops when the card closes", async ({ page }) => {
     await seed(page); await standIn(page); await boot(page);
     await card(page, 'storm');
-    await expect.poll(() => look(page), { timeout: 10000 }).toEqual({ img: '0', css: 'hidden', canvas: true });
+    await expect.poll(() => look(page), { timeout: 15000 }).toEqual({ img: '0', top: false, css: 'hidden', canvas: true });
     const a = await auras(page);
     expect(a).toHaveLength(1);
     expect(a[0].src).toContain('aura_storm.riv');
     expect(a[0].images).toContain('hunter');
     await page.waitForTimeout(4500);   // longer than any one-shot failsafe: a loop never settles
     expect((await auras(page))[0].cleaned).toBe(false);
-    expect(await look(page)).toEqual({ img: '0', css: 'hidden', canvas: true });
+    expect(await look(page)).toEqual({ img: '0', top: false, css: 'hidden', canvas: true });
     await page.evaluate(() => document.getElementById('pc-overlay')!.click());
     await expect.poll(() => auras(page).then((x) => x[0].cleaned), { timeout: 3000 }).toBe(true);
-    expect((await look(page)).img).toBe('');
+    expect(await look(page).then((l) => [l.img, l.top])).toEqual(['', false]);
   });
 
   test("a rig that does not draw the hunter keeps the card's own picture, with the aura round it", async ({ page }) => {
@@ -413,10 +415,33 @@ test.describe("The profile card's aura", () => {
     await card(page, 'storm');
     await expect.poll(() => auras(page).then((a) => a.length), { timeout: 5000 }).toBe(1);
     // past the first look (1.5 s): wait for it rather than a fixed time, so a busy machine still passes
-    await expect.poll(() => look(page), { timeout: 8000 }).toEqual({ img: '', css: '', canvas: true });
+    await expect.poll(() => look(page), { timeout: 8000 }).toEqual({ img: '', top: true, css: '', canvas: true });
     // the hunter arrives: the rig takes over at the next look
     await page.evaluate(() => { (window as any).__auraNoHunter = false; });
-    await expect.poll(() => look(page), { timeout: 4000 }).toEqual({ img: '0', css: 'hidden', canvas: true });
+    await expect.poll(() => look(page), { timeout: 8000 }).toEqual({ img: '0', top: false, css: 'hidden', canvas: true });
+  });
+
+  // W1486 — owner 2026-12-07: "Investigate why the avatar is covered sometimes by the aura effects". The rig stopped
+  // drawing the hunter on the phone and the card's picture came back UNDER the canvas, under the rig's body glow.
+  test("a rig that loses the hunter: the card's picture comes back OVER the aura, and keeps it for that open", async ({ page }) => {
+    await seed(page); await standIn(page); await boot(page);
+    await card(page, 'void');
+    await expect.poll(() => look(page), { timeout: 15000 }).toEqual({ img: '0', top: false, css: 'hidden', canvas: true });
+    await page.evaluate(() => { (window as any).__auraNoHunter = true; });
+    await expect.poll(() => look(page), { timeout: 3000 }).toEqual({ img: '', top: true, css: '', canvas: true });   // two looks without it (about 1 s)
+    // the hunter comes back on the rig: no flicker, the card's picture stays on top for this open
+    await page.evaluate(() => { (window as any).__auraNoHunter = false; });
+    await page.waitForTimeout(1500);
+    expect(await look(page)).toEqual({ img: '', top: true, css: '', canvas: true });
+    // the picture really is over the canvas: it is what is hit at the hunter's middle
+    const over = await page.evaluate(() => {
+      const img = document.querySelector('#pc-body .pcc-art') as HTMLElement, cv = document.querySelector('#pc-body .pcc-plate canvas.rr-rive') as HTMLElement;
+      return Number(getComputedStyle(img).zIndex) > Number(getComputedStyle(cv).zIndex);
+    });
+    expect(over).toBe(true);
+    // the next open starts fresh
+    await card(page, 'void', 'Other');
+    await expect.poll(() => look(page), { timeout: 15000 }).toEqual({ img: '0', top: false, css: 'hidden', canvas: true });
   });
 
   test("another hunter's card stops the last aura; no aura plays nothing", async ({ page }) => {
@@ -436,7 +461,7 @@ test.describe("The profile card's aura", () => {
     await seed(page); await standIn(page, { fail: true }); await boot(page);
     await card(page, 'embers');
     await page.waitForTimeout(1500);
-    expect(await look(page)).toEqual({ img: '', css: '', canvas: false });
+    expect(await look(page)).toEqual({ img: '', top: false, css: '', canvas: false });
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
     const p2 = await ctx.newPage();
     await seed(p2); await standIn(p2); await boot(p2);
