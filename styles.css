@@ -39699,6 +39699,30 @@ html.v4 #hunt-row.hunt-row--idle .hunt-row-idle-text b{font-weight:700;color:#f5
 .hol-ink-name{font:800 30px/1.1 var(--wx-sans,inherit)}
 .hol-ink-copy{text-align:center;font-size:13px;color:var(--text-secondary,#9a96b5);line-height:1.5}
 .hol-ink-copy b{color:#f5f3fb}
+/* W1480 — the Holiday Gate's one-time welcome (owner 2026-12-06: "a festive message upon opening once updated").
+   The gate cards' gold edge and the drops' red; the Silent Night tree for the picture. */
+.holw{position:fixed;inset:0;z-index:12500;display:flex;align-items:center;justify-content:center;padding:22px;background:rgba(6,5,14,.72);opacity:0;transition:opacity .25s ease}
+.holw--on{opacity:1}
+.holw-card{width:100%;max-width:340px;max-height:calc(100% - 20px);overflow-y:auto;border-radius:16px;background:#13111f;border:1px solid #b8913f;transform:translateY(10px);transition:transform .25s ease}
+.holw--on .holw-card{transform:none}
+.holw-art{height:150px;overflow:hidden;border-bottom:1px solid rgba(184,145,63,.45)}
+.holw-art img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+.holw-in{padding:16px 18px 14px;text-align:center}
+.holw-eye{font-size:10.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#ff8a8d}
+.holw-t{margin:6px 0 0;font-family:'Cinzel',serif;font-size:22px;font-weight:700;line-height:1.2;color:#f5b842}
+.holw-p{margin:10px 0 0;font-size:13.5px;line-height:1.5;color:#c9c5dc}
+.holw-p b{color:#f5f3fb;font-weight:700}
+.holw-p--sm{font-size:12.5px;color:#9a96b5}
+.holw-gifts{display:flex;justify-content:center;gap:10px;margin-top:14px}
+.holw-gift{flex:0 0 84px;display:flex;flex-direction:column;align-items:center;gap:5px}
+.holw-gift img,.holw-gift i{width:64px;height:64px;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:#1c1a2b}
+.holw-gift img{object-fit:cover;object-position:50% 20%}
+.holw-gift i{display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800;font-size:14px;overflow:hidden}
+.holw-gift span{font-size:10.5px;font-weight:700;letter-spacing:.04em;color:#c9c5dc;white-space:nowrap}
+.holw-go{display:block;width:100%;margin-top:16px;padding:13px 10px;border:0;border-radius:11px;background:#b3262b;color:#fff;font-size:14.5px;font-weight:800;letter-spacing:.03em;cursor:pointer}
+.holw-go:active{background:#951f24}
+.holw-later{display:block;width:100%;margin-top:6px;padding:10px;border:0;background:none;color:#8a86a3;font-size:13px;font-weight:600;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.holw,.holw-card{transition:none}.holw-card{transform:none}}
 .bcard-wk.bcard-wk--hol i{background:#e5484d}
 .ct-grid4 > :nth-child(3):last-child { grid-column: 1 / -1; }   /* 2026-12-06: no XP cell, so SOULS takes the row */
 .board-tag.board-tag--new { color: #fff; background: #ef4444; border-color: #ef4444; }   /* 2026-12-06: a topic you have not opened */

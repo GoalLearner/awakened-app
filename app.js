@@ -2229,6 +2229,76 @@
     } finally { _holFlushing = false; }
     try { if (currentTab === 'quests' && currentDungeonRank === 'H') renderBossesPanel('H'); } catch (_) {}
   }
+  // W1480 (owner 2026-12-06: "let the hunters know of this holiday event going on until January 1 ... a festive message
+  // upon opening once updated"): once per hunter, the first launch while the gate is open. It waits its turn on the
+  // stage like any other sheet, and its button opens the gate on the Co-op tab.
+  const HOL_WELCOME_KEY = 'hb_hol_welcome_v1';
+  function _holWelcomeDue() {
+    if (!_holidayLive()) return false;
+    // under automation it stays off unless a spec asks for it (a real phone is never under automation), so the
+    // suites that run on today's date are not met by it
+    try { if (navigator.webdriver && window.__holWelcomeOn !== true) return false; } catch (_) {}
+    try { if (typeof _newHunterQuiet === 'function' && _newHunterQuiet()) return false; } catch (_) {}   // day one stays quiet; nothing marked
+    try { if (localStorage.getItem(HOL_WELCOME_KEY)) return false; } catch (_) { return false; }
+    return !document.getElementById('hol-welcome');
+  }
+  function _holOpenGate() {
+    try { switchTab('quests'); } catch (_) {}
+    setTimeout(function () {
+      try {
+        const cell = document.querySelector('.gate-cell[data-gate-special="holiday"]');
+        if (cell) cell.click();
+        const view = document.getElementById('quests-dungeon-view');
+        if (view) view.scrollIntoView({ block: 'start' }); else window.scrollTo(0, 0);
+      } catch (_) {}
+    }, 60);
+  }
+  function _maybeHolidayWelcome() {
+    if (!_holWelcomeDue()) return;
+    if (_stageDefer('holwelcome', 40, _maybeHolidayWelcome, ['holwelcome'])) return;
+    try { localStorage.setItem(HOL_WELCOME_KEY, _holPacificDay(Date.now())); } catch (_) {}
+    let name = ''; try { const u = window.Auth && Auth.getCurrentUser && Auth.getCurrentUser(); if (u && u.alias) name = String(_dn(u.alias) || '').trim(); } catch (_) {}   // no name on record: no name
+    const ov = document.createElement('div');
+    ov.id = 'hol-welcome';
+    ov.className = 'holw';
+    ov.setAttribute('role', 'dialog');
+    ov.setAttribute('aria-modal', 'true');
+    ov.setAttribute('aria-labelledby', 'holw-t');
+    ov.innerHTML =
+      '<div class="holw-card">' +
+        '<div class="holw-art"><img alt="" draggable="false" src="assets/backgrounds/lb-bg-yuletide.webp"></div>' +
+        '<div class="holw-in">' +
+          '<div class="holw-eye">The Holiday Gate is open</div>' +
+          '<h2 class="holw-t" id="holw-t">Merry Christmas' + (name ? ', ' + esc(name) : '') + '</h2>' +
+          '<p class="holw-p">Until January 1, two holiday bosses rise for every hunter, every day. Walk <b>5,000 steps</b> to fell the Sleigh Wraith. Climb <b>4 flights</b> to fell the Chimney Warden.</p>' +
+          '<div class="holw-gifts">' +
+            '<div class="holw-gift"><img alt="" draggable="false" src="assets/busts/avatar-skin-yule-his-bust.webp"><span>Yule Hunter</span></div>' +
+            '<div class="holw-gift"><img alt="" draggable="false" src="assets/busts/avatar-skin-yule-hers-bust.webp"><span>Yule Huntress</span></div>' +
+            '<div class="holw-gift holw-gift--ink"><i class="wx-ink-x">' + esc((name || 'Ink').slice(0, 8)) + '</i><span>Yuletide ink</span></div>' +
+          '</div>' +
+          '<p class="holw-p holw-p--sm">Each kill drops a gift you don’t have yet. They’re yours to keep after the gate closes.</p>' +
+          '<button type="button" class="holw-go" data-holw="go">Enter the Holiday Gate</button>' +
+          '<button type="button" class="holw-later" data-holw="later">Later</button>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(ov);
+    requestAnimationFrame(function () { requestAnimationFrame(function () { ov.classList.add('holw--on'); }); });
+    const shownAt = Date.now();
+    const close = function (go) {
+      if (ov.getAttribute('data-closing') === '1') return;
+      ov.setAttribute('data-closing', '1');
+      ov.classList.remove('holw--on');
+      setTimeout(function () { try { ov.remove(); } catch (_) {} }, 260);
+      if (go) _holOpenGate();
+    };
+    ov.addEventListener('click', function (e) {
+      if (Date.now() - shownAt < 350) return;   // the tap that opened the app never closes it
+      const b = e.target.closest('[data-holw]');
+      if (b) { close(b.getAttribute('data-holw') === 'go'); return; }
+      if (!e.target.closest('.holw-card')) close(false);
+    });
+  }
+  try { window.__holWelcome = { show: _maybeHolidayWelcome, due: _holWelcomeDue }; } catch (_) {}
   // The item's moment, after the kill's own result screen. Skins and the background play the Wardrobe's EARNED
   // celebration (the skin from its server entitlement, the background from the owned list); the ink has its own card.
   function _holReveal(item) {
@@ -57035,6 +57105,7 @@
     ['welcome',  'dom',  function () { return _stageVis('welcome-back-overlay'); }],
     ['briefing', 'dom',  function () { return _stageVis('daily-insight-overlay'); }],
     ['whatsnew', 'dom',  function () { return _stageVis('wn-overlay'); }],
+    ['holwelcome', 'dom', function () { return _stageOn('#hol-welcome'); }],   // W1480
     ['recap',    'dom',  function () { return _stageOn('#wr-overlay'); }],
     ['friday',   'dom',  function () { return _stageVis('fri-challenge-overlay'); }],
     ['notif',    'dom',  function () { return _stageVis('notif-explain-overlay'); }],
@@ -90560,6 +90631,7 @@
         render();
         setupFridayBanner();
         maybeAutoShowWhatsNew();
+        setTimeout(() => { try { _maybeHolidayWelcome(); } catch (_) {} }, 900);   // W1480 — the Holiday Gate, once
         // W679 — Monday update-reminder banner (existing users only; a brand-new
         // installer just got the newest build). Slim top strip; coexists with any
         // modal above it. Deferred so the render settles + What's New lands first.
