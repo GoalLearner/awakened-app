@@ -13,12 +13,18 @@
  * picture's name (assets/arena/boss_N.webp), and its kit is its boss archetype's (10 Strength, 20 Sentinel, 30 Juggernaut,
  * 40 Trickster, 50 Glass Cannon, 60 Strength, 70 Balanced, 80 Sentinel, 90 Trickster).
  *
+ * W1498 (owner 12/08 "make them more dramatic and interactive with their movements", then "Perfect now apply to the other
+ * bosses"): each boss rig also has an entrance (intro), braces when the hunter winds up a heavy blow (brace), taunts after
+ * it crits the hunter or parries (taunt), and turns enraged at a third of its health (the `hp` input, 0-100). Its artboard
+ * has room around the picture (the manifest's "pad"), so its canvas reaches past the fighter's box by that much.
+ *
  * FEEL_SHOTS=<dir> also writes screenshots.
  */
 import { test, expect, Page } from '@playwright/test';
 
 const SHOTS = process.env.FEEL_SHOTS || '';
 const CONTRACT = ['attack', 'heavyAttack', 'hit', 'crit', 'guard', 'cast', 'formChange', 'death', 'form'];
+const BOSS_EXTRA = ['intro', 'brace', 'taunt', 'hp'];   // W1498
 const FOES: { floor: number; id: string; moves: string[] }[] = [
   { floor: 6, id: 'foe_aggressor', moves: ['cleave', 'sunder', 'slash', 'focus'] },
   { floor: 4, id: 'foe_sentinel', moves: ['arcanebolt', 'manaward', 'dispel', 'siphon'] },
@@ -148,6 +154,69 @@ test.describe('the Ascent foes in Rive @390x844 touch', () => {
     });
   }
 
+  test('a boss rig enters, braces, taunts, turns enraged, and has room past its picture', async ({ page }) => {
+    await page.addInitScript(() => {
+      const w = window as any;
+      w.__rigs = [];
+      w.rive = {
+        RuntimeLoader: { setWasmUrl() {} },
+        Rive: function (this: any, o: any) {
+          const self = this; self.src = o.src; self.fired = [] as string[]; self.canvas = o.canvas;
+          const mk = (n: string) => ({ name: n, value: n === 'hp' ? 100 : 0, fire() { self.fired.push(n); } });
+          self.ins = ['attack', 'heavyAttack', 'hit', 'crit', 'guard', 'cast', 'formChange', 'death', 'form', 'intro', 'brace', 'taunt', 'hp'].map(mk);
+          self.resizeDrawingSurfaceToCanvas = () => {}; self.stateMachineInputs = () => self.ins; self.cleanup = () => {};
+          const g = o.canvas.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(o.canvas.width / 4, o.canvas.height / 4, o.canvas.width / 2, o.canvas.height / 2);
+          (o.canvas.classList.contains('bf-rive') ? w.__rigs : (w.__warm = w.__warm || [])).push(self); setTimeout(() => o.onLoad && o.onLoad(), 0);
+        },
+      };
+    });
+    await boot(page, 30);
+    await page.evaluate(() => { (window as any).BATTLE_FEEL.rive.needsGL = false; });
+    await intoFight(page, 30);
+    await page.waitForFunction((id) => (window as any).FighterRive.state(document.getElementById(id)) === 'rive', foeSpot, { timeout: 15_000 });
+    const rig = () => page.evaluate(() => { const r = (window as any).__rigs.filter((x: any) => /boss_30\.riv/.test(x.src)).pop();
+      return { fired: r.fired.slice(), hp: r.ins.find((i: any) => i.name === 'hp').value }; });
+    // the entrance plays once, as the rig takes over
+    expect((await rig()).fired).toContain('intro');
+    // its canvas reaches 15% past each side of the box and 10% above it; the bottom (its feet) stays on the box's
+    const geo = await page.evaluate(() => {
+      const spr = document.querySelector('#pkb-spot-b .spr') as HTMLElement, cv = spr.querySelector('canvas.bf-rive') as HTMLElement;
+      const a = spr.getBoundingClientRect(), b = cv.getBoundingClientRect();
+      return { l: (a.left - b.left) / a.width, r: (b.right - a.right) / a.width, t: (a.top - b.top) / a.height, bot: Math.abs(b.bottom - a.bottom) };
+    });
+    expect(geo.l).toBeCloseTo(0.15, 2); expect(geo.r).toBeCloseTo(0.15, 2); expect(geo.t).toBeCloseTo(0.1, 2); expect(geo.bot).toBeLessThan(1);
+    const clear = () => page.evaluate(() => { (window as any).__rigs.forEach((r: any) => { r.fired.length = 0; }); });
+    // the hunter winds up a heavy blow: the boss braces
+    await clear();
+    await page.evaluate(() => (window as any).BattleFeel.event('heavyAttack', 'p', { spot: document.getElementById('pkb-spot-p') }));
+    expect((await rig()).fired).toEqual(['brace']);
+    // a plain swing does not
+    await clear();
+    await page.evaluate(() => (window as any).BattleFeel.event('attack', 'p', { spot: document.getElementById('pkb-spot-p') }));
+    expect((await rig()).fired).toEqual([]);
+    // the boss crits the hunter: a beat later it taunts; a killing crit does not
+    await clear();
+    await page.evaluate(() => (window as any).BattleFeel.event('crit', 'p', { spot: document.getElementById('pkb-spot-p') }));
+    expect((await rig()).fired).toEqual([]);
+    await expect.poll(async () => (await rig()).fired).toEqual(['taunt']);
+    await clear();
+    await page.evaluate(() => (window as any).BattleFeel.event('crit', 'p', { spot: document.getElementById('pkb-spot-p'), kill: true }));
+    await page.waitForTimeout(800);
+    expect((await rig()).fired).toEqual([]);
+    // it parries: it taunts too
+    await page.evaluate(() => (window as any).BattleFeel.event('guard', 'b', { spot: document.getElementById('pkb-spot-b'), parry: true }));
+    await expect.poll(async () => (await rig()).fired).toEqual(['guard', 'taunt']);
+    // its health reaches the rig as 0-100
+    await page.evaluate(() => { const s = (window as any).Arena._live.sess(); s.bHP = Math.round(s.bMax * 0.3); (window as any).Arena._live.paint(); });
+    expect((await rig()).hp).toBe(30);
+    // once it is dead it taunts no more
+    await page.evaluate(() => (window as any).BattleFeel.event('death', 'b', { spot: document.getElementById('pkb-spot-b') }));
+    await clear();
+    await page.evaluate(() => (window as any).BattleFeel.event('crit', 'p', { spot: document.getElementById('pkb-spot-p') }));
+    await page.waitForTimeout(800);
+    expect((await rig()).fired).toEqual([]);
+  });
+
   for (const foe of FOES) {
     test(`floor ${foe.floor}: the real runtime loads ${foe.id} with its contract and kit`, async ({ page }) => {
       test.setTimeout(90_000);
@@ -159,7 +228,7 @@ test.describe('the Ascent foes in Rive @390x844 touch', () => {
       await intoFight(page, foe.floor);
       await page.waitForFunction((id) => (window as any).FighterRive.state(document.getElementById(id)) === 'rive', foeSpot, { timeout: 20_000 });
       expect((await page.evaluate((id) => (window as any).FighterRive._inputs(document.getElementById(id)), foeSpot)).sort())
-        .toEqual([...CONTRACT, ...foe.moves.map((m) => 'mv_' + m)].sort());
+        .toEqual([...CONTRACT, ...(/^boss_/.test(foe.id) ? BOSS_EXTRA : []), ...foe.moves.map((m) => 'mv_' + m)].sort());
       await shot(page, 'ascent-' + foe.id);
       await keepTrading(page);
       await tapMove(page);

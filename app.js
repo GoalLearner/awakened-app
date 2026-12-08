@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.6';   // 4.0.6 (W1497, Apple approved 4.0.5 on 2026-12-08 and closed its train). 4.0.5 (W1490, owner 2026-12-07 "once all is done raise the version and build 761"): co-op plays like the Ascent (W1488), cheaper E-B relic upgrades (W1489), holiday bosses 2 XP (W1487); 4.0.4 was approved, its train closed. 4.0.4 (W1458, owner 2026-12-05 "yes do a test build"): the battle feel test build (4.0.3 was approved, its train closed). 4.0.3 (W1453, owner 2026-12-04 "add the star prompt"): Apple's star sheet in the iOS app. 4.0.2 (W1448, owner 2026-12-04 "Yes build" 727 as 4.0.2): floor 103 eased, the Collection Log counts all 75 relics. 4.0.1 (W1432): floor 103, Eternal Form, the Ascent's music on by default. 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.6-w1497';   // 4.0.6
+  const APP_BUILD_TAG = '4.0.6-w1498';   // 4.0.6
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -20522,6 +20522,7 @@
     bar.style.transitionDuration = animate ? Math.max(_PKB_T.drainMin, _pkbMs(_PKB_T.drain)) + 'ms' : '0ms';
     bar.style.transform = 'scaleX(' + frac.toFixed(4) + ')';
     bar.className = frac > 0.5 ? 'ok' : frac >= 0.2 ? 'warn' : 'crit';
+    if (side === 'b' && window.FighterRive) { try { const fs = _pkbEl('pkb-spot-b'); if (fs) FighterRive.set(fs, 'hp', Math.round(frac * 100)); } catch (_) {} }   // W1498 — a boss rig turns enraged at a third of its health
     // W752 — fighting-game damage ghost: the pale trail holds at the PRE-hit level
     // for a beat, then eases down to meet the bar, so the chunk you just took stays
     // readable. Heals / snaps move it instantly (no trail on the way up).

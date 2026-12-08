@@ -597,10 +597,14 @@ class Rig:
         A = anims_for(self.cid)
         ab = self.id('artboard'); sm = self.id('sm')
         L.append('<Rive version="1" kind="fragment">')
+        # pad (left, top, right), fractions of the picture: room around the figure for big moves (W1497, the Ascent's
+        # bosses: a crit throws them back past the picture's edge). The game draws the rig's canvas that much larger
+        # (lib/fighterRive.js, the manifest's "pad"), so the figure stands where its picture did, at its size.
+        pl, pt, pr = [int(round(f * d)) for f, d in zip(self.spec.get('pad', (0, 0, 0)), (self.W, self.H, self.W))]
         L.append('<Artboard defaultStateMachineId="%s" styleId="%s" width="%d" height="%d" name="%s" id="%s">'
-                 % (sm, self.id('abstyle'), self.W, self.H, self.cid, ab))
+                 % (sm, self.id('abstyle'), self.W + pl + pr, self.H + pt, self.cid, ab))
         L.append('<LayoutComponentStyle name="Artboard Style" id="%s"/>' % self.id('abstyle'))
-        L.append('<Node name="body" id="%s">' % self.id('node:body'))
+        L.append('<Node x="%d" y="%d" name="body" id="%s">' % (pl, pt, self.id('node:body')))
         debug_imgs = {}
         meshes = self.spec['meshes']
         cx, cy = self.W / 2, self.H / 2
@@ -660,7 +664,7 @@ class Rig:
         # the state machine
         TR = self.triggers
         idle2 = 'idle2' in body_anims and not preview   # a second idle, for the fighter's later form (form >= idle2_form)
-        names = ['idle'] + (['idle2'] if idle2 else []) + TR
+        names = ['idle'] + (['idle2'] if idle2 or preview == 'idle2' else []) + TR
         sets = dict(self.spec.get('inputs', {}))
         sets.update(self.preview_inputs or {})
         L.append('<StateMachine name="Battle" id="%s">' % sm)
@@ -679,6 +683,10 @@ class Rig:
         first = preview or 'idle'
         L.append('    <EntryState x="0" y="0" id="%s"><StateTransition stateToId="%s"/></EntryState>' % (self.id('st:entry'), self.id('st:' + first)))
         f2 = self.spec.get('idle2_form', 2)
+        # which number moves the fighter between its two idles: the form by default; the Ascent's bosses use their health
+        # (W1497: under a third of it, the enraged idle), as idle2_on / idle2_off, each (input, op, value)
+        on2 = self.spec.get('idle2_on', ('form', 'greaterThanOrEqual', f2))
+        off2 = self.spec.get('idle2_off', ('form', 'lessThan', f2))
         for i, nm in enumerate(names):
             x = 200 if nm in ('idle', 'idle2') else 450
             y = (0 if nm == 'idle' else 120) if nm in ('idle', 'idle2') else -280 + 80 * i
@@ -689,9 +697,9 @@ class Rig:
                     L.append('      <StateTransition stateToId="%s" duration="60" enableEarlyExit="true"><TransitionTriggerCondition inputId="%s"/></StateTransition>'
                              % (self.id('st:' + t), self.id('in:' + t)))
                 if nm == 'idle' and idle2:
-                    L.append('      <StateTransition stateToId="%s" duration="300">%s</StateTransition>' % (self.id('st:idle2'), cond_xml([('form', 'greaterThanOrEqual', f2)])))
+                    L.append('      <StateTransition stateToId="%s" duration="300">%s</StateTransition>' % (self.id('st:idle2'), cond_xml([on2])))
                 elif nm == 'idle2':
-                    L.append('      <StateTransition stateToId="%s" duration="300">%s</StateTransition>' % (self.id('st:idle'), cond_xml([('form', 'lessThan', f2)])))
+                    L.append('      <StateTransition stateToId="%s" duration="300">%s</StateTransition>' % (self.id('st:idle'), cond_xml([off2])))
                 elif nm != 'idle':
                     L.append('      <StateTransition stateToId="%s" duration="140" enableExitTime="true" exitTimeIsPercetange="true" exitTime="100" enableEarlyExit="true"/>'
                              % self.id('st:idle'))
