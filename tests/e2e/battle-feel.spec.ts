@@ -274,7 +274,7 @@ test.describe('battle feel (Phase 2, Rive) @390x844 touch', () => {
       }
       return { ids: m.characters, files };
     });
-    expect(got.ids).toEqual(['eternal_juggernaut', 'avatar-base', 'first_awakened', 'first_awakened_unbound', 'gatewarden']);   // W1491 — floor 100; W1492 — Co-op Gate 1
+    expect(got.ids).toEqual(['eternal_juggernaut', 'avatar-base', 'first_awakened', 'first_awakened_unbound', 'gatewarden', 'foe_aggressor', 'foe_sentinel', 'foe_trickster']);   // W1491 — floor 100; W1492 — Co-op Gate 1; W1493 — the Ascent's regular foes
     for (const id of got.ids) { expect(got.files[id].ok).toBe(true); expect(got.files[id].magic).toBe('RIVE'); expect(got.files[id].kb).toBeGreaterThan(50); }
   });
 
@@ -405,6 +405,7 @@ test.describe('battle feel (Phase 2, Rive) @390x844 touch', () => {
   test('the real runtime loads its wasm from the app (no CDN); a listed rig with no file falls back to the picture', async ({ page }) => {
     const reqs: string[] = [];
     page.on('request', (r) => reqs.push(r.url()));
+    await page.route('**/assets/rive/*.riv', (r) => r.fulfill({ status: 404, body: '' }));   // W1493 — floor 37's foe has a rig now: no rig file is there
     await boot(page, 37);
     await page.evaluate(() => { (window as any).BATTLE_FEEL.rive.needsGL = false; });
     await intoFight(page, 37);

@@ -1,0 +1,117 @@
+{
+  "character": "foe_aggressor",
+  "source": "assets/arena/foe_aggressor.webp",
+  "size": [
+    562,
+    900
+  ],
+  "order_back_to_front": [
+    "body",
+    "cape",
+    "head",
+    "arm_f",
+    "sword_f",
+    "arm_n",
+    "sword_n"
+  ],
+  "layers": {
+    "body": {
+      "file": "body.png",
+      "box": {
+        "x0": 105,
+        "x1": 485,
+        "y0": 0,
+        "y1": 885
+      },
+      "pivot": [
+        262,
+        470
+      ],
+      "parent": null
+    },
+    "cape": {
+      "file": "cape.png",
+      "box": {
+        "x0": 358,
+        "x1": 561,
+        "y0": 264,
+        "y1": 744
+      },
+      "pivot": [
+        380,
+        258
+      ],
+      "parent": null
+    },
+    "head": {
+      "file": "head.png",
+      "box": {
+        "x0": 178,
+        "x1": 302,
+        "y0": 3,
+        "y1": 174
+      },
+      "pivot": [
+        242,
+        170
+      ],
+      "parent": null
+    },
+    "arm_f": {
+      "file": "arm_f.png",
+      "box": {
+        "x0": 340,
+        "x1": 448,
+        "y0": 188,
+        "y1": 450
+      },
+      "pivot": [
+        366,
+        205
+      ],
+      "parent": null
+    },
+    "sword_f": {
+      "file": "sword_f.png",
+      "box": {
+        "x0": 411,
+        "x1": 450,
+        "y0": 425,
+        "y1": 694
+      },
+      "pivot": [
+        424,
+        428
+      ],
+      "parent": null
+    },
+    "arm_n": {
+      "file": "arm_n.png",
+      "box": {
+        "x0": 146,
+        "x1": 224,
+        "y0": 168,
+        "y1": 428
+      },
+      "pivot": [
+        200,
+        185
+      ],
+      "parent": null
+    },
+    "sword_n": {
+      "file": "sword_n.png",
+      "box": {
+        "x0": 0,
+        "x1": 175,
+        "y0": 413,
+        "y1": 658
+      },
+      "pivot": [
+        165,
+        405
+      ],
+      "parent": null
+    }
+  }
+}

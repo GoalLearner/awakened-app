@@ -1,0 +1,72 @@
+{
+  "character": "foe_sentinel",
+  "source": "assets/arena/foe_sentinel.webp",
+  "size": [
+    556,
+    900
+  ],
+  "order_back_to_front": [
+    "body",
+    "head",
+    "shield",
+    "arm_f"
+  ],
+  "layers": {
+    "body": {
+      "file": "body.png",
+      "box": {
+        "x0": 0,
+        "x1": 452,
+        "y0": 76,
+        "y1": 895
+      },
+      "pivot": [
+        232,
+        430
+      ],
+      "parent": null
+    },
+    "head": {
+      "file": "head.png",
+      "box": {
+        "x0": 169,
+        "x1": 296,
+        "y0": 0,
+        "y1": 146
+      },
+      "pivot": [
+        230,
+        140
+      ],
+      "parent": null
+    },
+    "shield": {
+      "file": "shield.png",
+      "box": {
+        "x0": 192,
+        "x1": 499,
+        "y0": 312,
+        "y1": 731
+      },
+      "pivot": [
+        356,
+        522
+      ],
+      "parent": null
+    },
+    "arm_f": {
+      "file": "arm_f.png",
+      "box": {
+        "x0": 262,
+        "x1": 434,
+        "y0": 150,
+        "y1": 316
+      },
+      "pivot": [
+        380,
+        200
+      ],
+      "parent": null
+    }
+  }
+}

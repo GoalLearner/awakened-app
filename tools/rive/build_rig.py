@@ -117,6 +117,9 @@ RIGS.update(fa_rigs.RIGS)
 # co-op Gate 1: The Gatewarden, three stances in one rig (gw_rigs.py)
 import gw_rigs   # noqa: E402
 RIGS.update(gw_rigs.RIGS)
+# the Ascent's foes (foe_rigs.py, cut by split_foes.py)
+import foe_rigs   # noqa: E402
+RIGS.update(foe_rigs.RIGS)
 
 # ----------------------------------------------------------------------------------------------------------------
 # The animations, 60 fps. Tracks: (bone or 'body', prop) -> [(frame, value, ease)].
@@ -132,6 +135,8 @@ def anims_for(cid):
         return fa_rigs.anims(cid)
     if cid in gw_rigs.RIGS:
         return gw_rigs.anims(cid)
+    if cid in foe_rigs.RIGS:
+        return foe_rigs.anims(cid)
     f = RIGS[cid]['facing']          # +1 faces right, -1 faces left: "toward the foe" is f * something
     J = cid == 'eternal_juggernaut'
     # the striking arm: the one nearer the foe (the Juggernaut's raised left fist; the hunter's right arm)

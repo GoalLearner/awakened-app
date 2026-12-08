@@ -1,0 +1,159 @@
+/**
+ * The Ascent's regular floors in Rive (W1493, batch A). Owner 2026-12-07: "if we were to do rive on all floors on the
+ * ascent, how long or difficult would it be?" (the plan was approved: batch A first, the three foes of the floors
+ * between the bosses).
+ *
+ *   - the shipped manifest lists foe_aggressor, foe_sentinel and foe_trickster, and each file is clean (no splash)
+ *   - each regular floor's foe becomes its rig (floor 4 Sentinel, 5 Trickster, 6 Strength), with the battle contract
+ *     plus one trigger per move of its archetype's kit (app.js ARCH_MOVES)
+ *   - a swing that names one of its moves fires that move's own trigger, and a real trade fires one of them
+ *   - the real runtime loads each rig with exactly those inputs
+ *
+ * FEEL_SHOTS=<dir> also writes screenshots.
+ */
+import { test, expect, Page } from '@playwright/test';
+
+const SHOTS = process.env.FEEL_SHOTS || '';
+const CONTRACT = ['attack', 'heavyAttack', 'hit', 'crit', 'guard', 'cast', 'formChange', 'death', 'form'];
+const FOES: { floor: number; id: string; moves: string[] }[] = [
+  { floor: 6, id: 'foe_aggressor', moves: ['cleave', 'sunder', 'slash', 'focus'] },
+  { floor: 4, id: 'foe_sentinel', moves: ['arcanebolt', 'manaward', 'dispel', 'siphon'] },
+  { floor: 5, id: 'foe_trickster', moves: ['arrowvolley', 'snapshot', 'tumble', 'flamearrow'] },
+];
+
+async function boot(page: Page, floor: number, pts = 2400) {
+  await page.addInitScript(([floor, pts]) => {
+    const css = '#awakened-splash,#fri-challenge-overlay,#fri-challenge-modal,#upd-banner{display:none!important;visibility:hidden!important;pointer-events:none!important}';
+    const inject = () => {
+      const root = document.head || document.documentElement;
+      if (root && !document.getElementById('e2e-splash-kill')) { const s = document.createElement('style'); s.id = 'e2e-splash-kill'; s.textContent = css; root.appendChild(s); }
+    };
+    inject();
+    document.addEventListener('DOMContentLoaded', inject);
+    try {
+      if (sessionStorage.getItem('__ar')) return; sessionStorage.setItem('__ar', '1');
+      ['hb_onboarding_seen_v2', 'hb_welcomed', 'hb_hunter_name_claimed', 'hb_cloud_restore_dismissed', 'hb_tour_first_vow_v1', 'hb_tour_welcome_back_v1', 'hb_fg_guide_v1',
+        'hb_fm_pointer_seen', 'hb_notif_perm_requested', 'hb_healthkit_prompted', 'hb_first_completion_bonus_v1', 'hb_ascent_opening_seen_v1'].forEach((k) => localStorage.setItem(k, '1'));
+      localStorage.setItem('hb_habits', '[]');
+      localStorage.setItem('hb_whats_new_seen', '99.99.99');
+      localStorage.setItem('hb_dd_v1', JSON.stringify({ day: 3, sealed: [true, true, true], done: true, startedAt: 1 }));
+      localStorage.setItem('hb_onboarding_first_xp_date', '2026-01-01');
+      const st = { pts: pts as number };
+      localStorage.setItem('hb_stats', JSON.stringify({ STR: st, VIT: st, INT: st, FOCUS: st, WILL: st, WLT: st }));
+      localStorage.setItem('hb_arena_v2', JSON.stringify({ rating: 1000, bestRating: 1000, currentFloor: floor, highestCleared: (floor as number) - 1, wins: 0, losses: 0, streak: 0, bestStreak: 0,
+        dailyDate: '', dailyLosses: 0, reclaimDate: '', reclaimFloors: [], reclaimSouls: 0 }));
+    } catch (_) { /* noop */ }
+  }, [floor, pts]);
+  await page.goto('/');
+  await page.waitForFunction(() => !!(window as any).Arena && !!document.querySelector('[data-tab="profile"]'));
+}
+async function intoFight(page: Page, floor: number) {
+  await page.evaluate(async (f) => {
+    (document.querySelector('[data-tab="profile"]') as HTMLElement).click();
+    await new Promise((r) => setTimeout(r, 400));
+    (document.getElementById('sc-arena-btn') as HTMLElement).click();
+    await new Promise((r) => setTimeout(r, 400));
+    (document.querySelector('#arena-body [data-ar="fight"][data-floor="' + f + '"]') as HTMLElement).click();
+  }, floor);
+  await page.locator('#arena-body [data-ar="introgo"]').click();
+  await expect(page.locator('#arena-body .pkb2')).toBeVisible();
+  if (await page.locator('#arena-body .pkb2-intro').count()) await page.locator('#arena-body .pkb2-intro').click();
+  await ready(page);
+}
+const ready = (page: Page) => expect(page.locator('#arena-body .ar-bmoves:not(.lock) [data-ar="move"]').first()).toBeVisible({ timeout: 15_000 });
+const tapMove = (page: Page) => page.locator('#arena-body .pkb-moves .ar-bmoves:not(.lock) [data-ar="move"]').first().click();
+const shot = async (page: Page, name: string) => { if (SHOTS) await page.screenshot({ path: SHOTS + '/' + name + '.png' }); };
+const keepTrading = (page: Page) => page.evaluate(() => {
+  const s = (window as any).Arena._live.sess(); if (!s) return;
+  s.pHP = s.pMax * 1000; s.bHP = s.bMax * 1000;   // a low floor's foe dies to one blow of the test hunter
+  if (s.pS) { s.pS.guard = 0; s.pS.mods = []; } if (s.bS) { s.bS.guard = 0; s.bS.mods = []; }
+  (window as any).Arena._live.paint();
+});
+const foeSpot = 'pkb-spot-b';
+
+test.describe('the Ascent foes in Rive @390x844 touch', () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: 3 });
+
+  test('the shipped manifest lists the three foe rigs, and each file is clean', async ({ page }) => {
+    await page.goto('/');
+    const got = await page.evaluate(async (ids) => {
+      const m = await (await fetch('assets/rive/manifest.json', { cache: 'no-store' })).json();
+      const out: Record<string, { ok: boolean; magic: string; kb: number; splash: boolean }> = {};
+      for (const id of ids) {
+        const r = await fetch('assets/rive/' + id + '.riv', { cache: 'no-store' }); const b = new Uint8Array(await r.arrayBuffer());
+        out[id] = { ok: r.ok && m.characters.includes(id), magic: String.fromCharCode(...b.slice(0, 4)), kb: Math.round(b.length / 1024), splash: new TextDecoder('latin1').decode(b).includes('Watermark') };
+      }
+      return out;
+    }, FOES.map((f) => f.id));
+    for (const id of Object.keys(got)) { expect(got[id]).toEqual(expect.objectContaining({ ok: true, magic: 'RIVE', splash: false })); expect(got[id].kb).toBeGreaterThan(100); }
+  });
+
+  for (const foe of FOES) {
+    test(`floor ${foe.floor}: ${foe.id} fires its own move animations`, async ({ page }) => {
+      await page.addInitScript((own) => {
+        const w = window as any;
+        w.__rigs = [];
+        w.rive = {
+          RuntimeLoader: { setWasmUrl() {} },
+          Rive: function (this: any, o: any) {
+            const self = this; self.src = o.src; self.fired = [] as string[];
+            const mk = (n: string) => ({ name: n, value: 0, fire() { self.fired.push(n); } });
+            self.ins = ['attack', 'heavyAttack', 'hit', 'crit', 'guard', 'cast', 'formChange', 'death', 'form']
+              .concat(/foe_/.test(o.src) ? own.map((m: string) => 'mv_' + m) : []).map(mk);
+            self.resizeDrawingSurfaceToCanvas = () => {}; self.stateMachineInputs = () => self.ins; self.cleanup = () => {};
+            const g = o.canvas.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(o.canvas.width / 4, o.canvas.height / 4, o.canvas.width / 2, o.canvas.height / 2);
+            (o.canvas.classList.contains('bf-rive') ? w.__rigs : (w.__warm = w.__warm || [])).push(self); setTimeout(() => o.onLoad && o.onLoad(), 0);
+          },
+        };
+      }, foe.moves);
+      await boot(page, foe.floor);
+      await page.evaluate(() => { (window as any).BATTLE_FEEL.rive.needsGL = false; });
+      await intoFight(page, foe.floor);
+      expect(await page.evaluate((id) => (window as any).FighterRive.idFor(document.getElementById(id)), foeSpot)).toBe(foe.id);
+      await page.waitForFunction((id) => (window as any).FighterRive.state(document.getElementById(id)) === 'rive', foeSpot, { timeout: 15_000 });
+      const re = new RegExp(foe.id + '\\.riv');
+      for (const m of foe.moves) {
+        const fired = await page.evaluate(([mv, src]) => {
+          const r = (window as any).__rigs.filter((x: any) => new RegExp(src).test(x.src)).pop(); r.fired.length = 0;
+          (window as any).BattleFeel.event('attack', 'b', { spot: document.getElementById('pkb-spot-b'), move: mv });
+          return r.fired.slice();
+        }, [m, re.source]);
+        // a stance-type move (Mana Ward, Tumble, Focus) may come in as a stance in the game; as a swing it still fires its own
+        expect(fired).toEqual(['mv_' + m]);
+      }
+      // a real trade: the foe's turn fires one of its own moves' triggers
+      await page.evaluate(() => { (window as any).__rigs.forEach((r: any) => { r.fired.length = 0; }); });
+      let any = false;
+      for (let i = 0; i < 3 && !any; i++) {
+        await keepTrading(page);
+        await tapMove(page);
+        await ready(page);
+        const boss = await page.evaluate((src) => (window as any).__rigs.filter((r: any) => new RegExp(src).test(r.src)).pop().fired.slice(), re.source);
+        any = boss.some((t: string) => foe.moves.some((m) => t === 'mv_' + m));
+      }
+      expect(any).toBe(true);
+    });
+  }
+
+  for (const foe of FOES) {
+    test(`floor ${foe.floor}: the real runtime loads ${foe.id} with its contract and kit`, async ({ page }) => {
+      test.setTimeout(90_000);
+      const errs: string[] = [];
+      page.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });
+      page.on('pageerror', (e) => errs.push(String(e)));
+      await boot(page, foe.floor);
+      await page.evaluate(() => { (window as any).BATTLE_FEEL.rive.needsGL = false; });   // headless Chromium drops WebGL; the rigs still load
+      await intoFight(page, foe.floor);
+      await page.waitForFunction((id) => (window as any).FighterRive.state(document.getElementById(id)) === 'rive', foeSpot, { timeout: 20_000 });
+      expect((await page.evaluate((id) => (window as any).FighterRive._inputs(document.getElementById(id)), foeSpot)).sort())
+        .toEqual([...CONTRACT, ...foe.moves.map((m) => 'mv_' + m)].sort());
+      await shot(page, 'ascent-' + foe.id);
+      await keepTrading(page);
+      await tapMove(page);
+      await page.waitForTimeout(300);
+      await shot(page, 'ascent-' + foe.id + '-trade');
+      await ready(page);
+      expect(errs.filter((e) => /rive|wasm/i.test(e))).toEqual([]);
+    });
+  }
+});

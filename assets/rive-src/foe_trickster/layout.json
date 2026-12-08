@@ -1,0 +1,102 @@
+{
+  "character": "foe_trickster",
+  "source": "assets/arena/foe_trickster.webp",
+  "size": [
+    582,
+    900
+  ],
+  "order_back_to_front": [
+    "body",
+    "coat",
+    "leg_n",
+    "head",
+    "arm_f",
+    "arm_n"
+  ],
+  "layers": {
+    "body": {
+      "file": "body.png",
+      "box": {
+        "x0": 88,
+        "x1": 492,
+        "y0": 0,
+        "y1": 899
+      },
+      "pivot": [
+        330,
+        470
+      ],
+      "parent": null
+    },
+    "coat": {
+      "file": "coat.png",
+      "box": {
+        "x0": 402,
+        "x1": 581,
+        "y0": 380,
+        "y1": 725
+      },
+      "pivot": [
+        410,
+        400
+      ],
+      "parent": null
+    },
+    "leg_n": {
+      "file": "leg_n.png",
+      "box": {
+        "x0": 146,
+        "x1": 300,
+        "y0": 538,
+        "y1": 722
+      },
+      "pivot": [
+        210,
+        560
+      ],
+      "parent": null
+    },
+    "head": {
+      "file": "head.png",
+      "box": {
+        "x0": 265,
+        "x1": 368,
+        "y0": 3,
+        "y1": 152
+      },
+      "pivot": [
+        312,
+        150
+      ],
+      "parent": null
+    },
+    "arm_f": {
+      "file": "arm_f.png",
+      "box": {
+        "x0": 392,
+        "x1": 566,
+        "y0": 196,
+        "y1": 462
+      },
+      "pivot": [
+        400,
+        215
+      ],
+      "parent": null
+    },
+    "arm_n": {
+      "file": "arm_n.png",
+      "box": {
+        "x0": 0,
+        "x1": 254,
+        "y0": 151,
+        "y1": 278
+      },
+      "pivot": [
+        240,
+        215
+      ],
+      "parent": null
+    }
+  }
+}
