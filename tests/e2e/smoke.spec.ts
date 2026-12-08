@@ -11121,6 +11121,20 @@ test.describe('CC · The Shadow Army drops like a pet (W1035 · W1047)', () => {
     expect(await marchingIds(page)).toEqual(['the_carouser']);
   });
 
+  // W1495 — owner 2026-12-08, floor 100's panel: "Why is the shadow at rest..." The Gatewarden's shadow always marches
+  // in its own slot (W1435) and its +3% was always counted; the panel now says so and has no rest toggle for it.
+  test("W1495 — the matchup's panel shows the Gatewarden's shadow marching, in its own slot", async ({ page }) => {
+    await army(page, 14000, ['gate_gatewarden', 'the_carouser', 'the_worldspine'], ['the_carouser'], { slotsSeen: 38 });
+    await intoMatchup(page, 99);
+    const M = '#arena-body';
+    await expect(page.locator(M + ' .mx-marks')).toHaveText('+3.75%');
+    await tap(page, '.mx-marks');
+    await expect(page.locator(M + ' .mx-sh .st')).toHaveText(['MARCHING', 'AT REST', 'MARCHING']);   // strongest first: 3, 2, 0.75
+    await expect(page.locator(M + ' .mx-pl.army small')).toHaveText(/2 OF 39 MARCHING · \+3\.75%/);
+    await expect(page.locator(M + ' button.mx-sh')).toHaveCount(2);   // the gate's row is not a toggle
+    expect(await marchingIds(page)).toEqual(['the_carouser']);
+  });
+
   // W1064 — owner 2026-10-15: "making every boss kill a special one ... the 100th floor boss should
   // have the best celebration" (ClaudeDesign handoff 32).
   const fightToResult = (page: Page) => page.evaluate(async () => {

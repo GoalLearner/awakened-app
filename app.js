@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.5';   // 4.0.5 (W1490, owner 2026-12-07 "once all is done raise the version and build 761"): co-op plays like the Ascent (W1488), cheaper E-B relic upgrades (W1489), holiday bosses 2 XP (W1487); 4.0.4 was approved, its train closed. 4.0.4 (W1458, owner 2026-12-05 "yes do a test build"): the battle feel test build (4.0.3 was approved, its train closed). 4.0.3 (W1453, owner 2026-12-04 "add the star prompt"): Apple's star sheet in the iOS app. 4.0.2 (W1448, owner 2026-12-04 "Yes build" 727 as 4.0.2): floor 103 eased, the Collection Log counts all 75 relics. 4.0.1 (W1432): floor 103, Eternal Form, the Ascent's music on by default. 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.5-w1494';   // 4.0.5
+  const APP_BUILD_TAG = '4.0.5-w1495';   // 4.0.5
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -19408,8 +19408,11 @@
     try {
       const s = _shLoad();
       if (s.dormant) return [];
-      return s.active.filter(function (id) { return !!s.extracted[id]; })
-        .sort(function (a, b) { return _shPct(b) - _shPct(a); }).slice(0, _shSlots());
+      // W1495 — a gate shadow always marches, in its own slot (W1435), so it is listed as marching too
+      const gate = Object.keys(s.extracted).filter(_shIsGate);
+      return gate.concat(s.active.filter(function (id) { return !!s.extracted[id] && !_shIsGate(id); })
+        .sort(function (a, b) { return _shPct(b) - _shPct(a); }).slice(0, _shSlots()))
+        .sort(function (a, b) { return _shPct(b) - _shPct(a); });
     } catch (_) { return []; }
   }
   // W1062 — every shadow a hunter owns, strongest first, so a rested one can march from the panel.
@@ -19504,14 +19507,14 @@
           '<span class="rk" style="color:' + MX_RANK_COLOR[r] + '">' + r + '</span>' +
           '<span class="pc">+' + _shPctText(_shPct(id)) + '%</span>' +
           '<span class="st">' + (on ? 'MARCHING' : 'AT REST') + '</span>';
-        return canToggle
+        return canToggle && !_shIsGate(id)   // W1495 — a gate shadow cannot be rested
           ? '<button type="button" class="mx-sh' + (on ? ' on' : '') + '" data-ar="mxmarch" data-id="' + esc(id) + '">' + inner + '</button>'
           : '<div class="mx-sh on">' + inner + '</div>';
       }).join('') + '<button type="button" class="mx-roster" data-ar="mxroster">SHADOW ARMY ROSTER →</button></div>';
     };
     const armyLine = function (add, pct) {
       return '<div class="mx-pl army"><span class="k"><span class="gl">◈</span><span>Shadow Army<small>' +
-        marching.length + ' OF ' + slots + ' MARCHING · +' + _shPctText(pct) + '%</small></span></span>' +
+        marching.length + ' OF ' + (slots + marching.filter(_shIsGate).length) + ' MARCHING · +' + _shPctText(pct) + '%</small></span></span>' +
         '<span class="v">+' + add + '</span></div>' + list();
     };
     let body = c.steps.map(function (x) {
