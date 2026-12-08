@@ -1128,10 +1128,10 @@ describe('the 60% cap: a hunt falls only when the others bring the rest', () => 
     expect(isGoalMet(r)(prog('steps', 4000, 1600))).toBe(true);
     expect(isGoalMet(r)(prog('steps', 4000, 1599))).toBe(false);
   });
-  it('flights (the Hollow Monarch, 12): 8 + 4 kills it; 12 + 3 does not; steps never count', () => {
+  it('flights (the Hollow Monarch, 14): 9 + 5 kills it; 14 + 4 does not; steps never count', () => {   // W1497 (was 12)
     const r = row('the_hollow_monarch');
-    expect(isGoalMet(r)(prog('flights', 8, 4))).toBe(true);
-    expect(isGoalMet(r)(prog('flights', 12, 3))).toBe(false);
+    expect(isGoalMet(r)(prog('flights', 9, 5))).toBe(true);
+    expect(isGoalMet(r)(prog('flights', 14, 4))).toBe(false);
     expect(isGoalMet(r)(prog('steps', 99999, 99999))).toBe(false);
   });
   it('a hunt begun before the cap keeps the rule it began with: a carry still wins it', () => {
@@ -1216,7 +1216,7 @@ describe('W1339 — half-each duos: each hunter finishes their own half', () => 
 
   it('the four bosses: one day, a duo, half each, souls half the solo kill', () => {
     expect(COOP_BOSS_CFG.the_yoked_wanderers).toEqual({ rank: 'A', goalSteps: 14000, rewardSouls: 400, windowHours: 24, metric: 'steps', halfEach: true });
-    expect(COOP_BOSS_CFG.the_chained_ascendants).toEqual({ rank: 'A', goalSteps: 14, rewardSouls: 400, windowHours: 24, metric: 'flights', halfEach: true });
+    expect(COOP_BOSS_CFG.the_chained_ascendants).toEqual({ rank: 'A', goalSteps: 16, rewardSouls: 400, windowHours: 24, metric: 'flights', halfEach: true });
     expect(COOP_BOSS_CFG.the_bound_kings).toEqual({ rank: 'S', goalSteps: 17000, rewardSouls: 800, windowHours: 24, metric: 'steps', halfEach: true });
     expect(COOP_BOSS_CFG.the_halved_seraph).toEqual({ rank: 'S', goalSteps: 20, rewardSouls: 800, windowHours: 24, metric: 'flights', halfEach: true });
     expect(COOP_BOSS_NAMES.the_yoked_wanderers).toBe('The Yoked Wanderers');
@@ -1237,12 +1237,12 @@ describe('W1339 — half-each duos: each hunter finishes their own half', () => 
     expect(halfEachDone(r, prog('steps', 7000, 7000))).toBe(14000);
   });
 
-  it('flights: 7 + 7 is a kill at 14; 13 + 6 is not; steps never count on a flights boss', () => {
+  it('flights: 8 + 8 is a kill at 16; 15 + 7 is not; steps never count on a flights boss', () => {   // W1497 (was 7 each)
     const r = asRow(row('the_chained_ascendants'));
-    expect(halfShare(r)).toBe(7);
-    expect(isGoalMet(r)(prog('flights', 7, 7))).toBe(true);
-    expect(isGoalMet(r)(prog('flights', 13, 6))).toBe(false);
-    expect(halfEachDone(r, prog('flights', 13, 6))).toBe(13);
+    expect(halfShare(r)).toBe(8);
+    expect(isGoalMet(r)(prog('flights', 8, 8))).toBe(true);
+    expect(isGoalMet(r)(prog('flights', 15, 7))).toBe(false);
+    expect(halfEachDone(r, prog('flights', 15, 7))).toBe(15);
     expect(isGoalMet(r)(prog('steps', 99999, 99999))).toBe(false);
   });
 

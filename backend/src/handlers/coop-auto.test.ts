@@ -118,9 +118,9 @@ describe('pickAutoBoss — the best one-day duo both ranks allow whose printed g
     expect(pickAutoBoss('B', 'A', 20000, 12)).toEqual({ bossId: 'the_sundered_choir', goalSteps: 11000, goalFlights: 8 });
     expect(pickAutoBoss('B', 'B', 13750, 10)).toEqual({ bossId: 'the_sundered_choir', goalSteps: 11000, goalFlights: 8 });   // exactly 80% of both
   });
-  it('a B pair that climbs more than it walks faces The Hollow Monarch: 12 flights', () => {
-    expect(pickAutoBoss('B', 'B', 11000, 16)).toEqual({ bossId: 'the_hollow_monarch', goalSteps: 12 });
-    expect(pickAutoBoss('B', 'B', 11000, 14.9)).toEqual({ bossId: 'the_gaunt_wardens', goalSteps: 8000, goalFlights: 6 });   // 11.9 flights: under the Monarch's 12, so the Wardens
+  it('a B pair that climbs more than it walks faces The Hollow Monarch: 14 flights', () => {   // W1497 (was 12)
+    expect(pickAutoBoss('B', 'B', 11000, 17.5)).toEqual({ bossId: 'the_hollow_monarch', goalSteps: 14 });
+    expect(pickAutoBoss('B', 'B', 11000, 17.4)).toEqual({ bossId: 'the_gaunt_wardens', goalSteps: 8000, goalFlights: 6 });   // 13.9 flights: under the Monarch's 14, so the Wardens
   });
   it('a C pair with some stairs faces The Gaunt Wardens: 8,000 steps and 6 flights', () => {
     expect(pickAutoBoss('C', 'C', 11000, 8)).toEqual({ bossId: 'the_gaunt_wardens', goalSteps: 8000, goalFlights: 6 });
@@ -1678,7 +1678,7 @@ describe('W1268 — Auto Hunts: targets, first kills, the switches', () => {
     expect(runDuo('the_coursing_dread', 2, 5000, null)!.goalSteps).toBe(6000);   // W1280 — an attempt, never under 75%
     expect(runDuo('the_coursing_dread', 1, 9000, null)).toBeNull();               // D-rank pair, C boss
     expect(runDuo('the_twin_maw', 0, 1200, null)!.goalSteps).toBe(2000);           // sized, floor
-    expect(runDuo('the_hollow_monarch', 3, 9000, null)).toEqual({ bossId: 'the_hollow_monarch', goalSteps: 12 });   // W1280 — flights as printed
+    expect(runDuo('the_hollow_monarch', 3, 9000, null)).toEqual({ bossId: 'the_hollow_monarch', goalSteps: 14 });   // W1280 — flights as printed
     expect(runDuo('the_hollow_monarch', 3, 9000, 20)).not.toBeNull();
     expect(runDuo('the_threefold_court', 6, 99999, 99)).toBeNull();               // a trio boss is not a duo
   });
@@ -1767,7 +1767,7 @@ describe('W1278 — the multi-day duos are targets', () => {
     expect(runDuo('the_cloven_titan', 4, 12000, 8)).toEqual({ bossId: 'the_cloven_titan', goalSteps: 24000, goalFlights: 16 });
     expect(runDuo('the_cloven_titan', 4, 12000, null)).toEqual({ bossId: 'the_cloven_titan', goalSteps: 24000, goalFlights: 16 });   // W1280 — flights as printed
     // the Myrmidon King: S, 42,000 steps over 3 days + the printed sleep
-    expect(runDuo('the_sleepless_crown', 5, 14000, null)).toEqual({ bossId: 'the_sleepless_crown', goalSteps: 42000, goalFlights: 2340 });
+    expect(runDuo('the_sleepless_crown', 5, 14000, null)).toEqual({ bossId: 'the_sleepless_crown', goalSteps: 42000, goalFlights: 2610 });
     // Auto: a big S pair is never given a multi-day boss
     const p = pickAutoBoss('S', 'S', 99999, 99);
     expect(AUTO_MULTI_BOSSES).not.toContain(p.bossId);
@@ -1786,7 +1786,7 @@ describe('W1278 — the multi-day duos are targets', () => {
     await sweepCoopAutoHunts(makeEnv(sweepDb(fx, calls)), ctx);
     const ins = calls.find((c) => c.sql.includes('INSERT OR IGNORE INTO coop_boss_instances') && c.args[1] === 'the_sleepless_crown')!;
     expect(ins).toBeTruthy();
-    expect(ins.args[7]).toBe(2340);                                  // goal_flights = the sleep minutes
+    expect(ins.args[7]).toBe(2610);                                  // goal_flights = the sleep minutes
     const start = Date.parse(String(ins.args[9])), end = Date.parse(String(ins.args[10]));
     expect(Math.round((end - start) / 3_600_000)).toBe(72);          // three Pacific days
     expect(ins.args[14]).toBe('u1');
@@ -1830,7 +1830,7 @@ describe('W1280 — a target the ranks allow is always an attempt', () => {
     expect(p.goalFlights).toBe(16);
     const king = runDuo('the_sleepless_crown', 6, 0.8 * (4518 + 5003), null)!;
     expect(king.goalSteps).toBe(38300);                                // 75% of 51,000 (38,250), to the nearest 100
-    expect(king.goalFlights).toBe(2340);                               // the sleep, as printed
+    expect(king.goalFlights).toBe(2610);                               // the sleep, as printed
     expect(runDuo('the_sleepless_crown', 4, 99999, null)).toBeNull();  // an A-rank pair: rank still rules
     expect(runTrio('the_trinity_colossus', 4, 3000)!.goalSteps).toBe(15800);   // a trio too: 75% of 21,000 (15,750), to the nearest 100
   });
@@ -1968,7 +1968,8 @@ describe('W1340 — the half-each duos in Auto', () => {
     expect(pickAutoBoss('S', 'S', 17500, null, ok(7000, null))).toEqual({ bossId: 'the_yoked_wanderers', goalSteps: 14000 });   // 7,000 each: the A duo
     expect(pickAutoBoss('S', 'S', 2000, 40, ok(1600, 10))).toEqual({ bossId: 'the_halved_seraph', goalSteps: 20 });
     expect(pickAutoBoss('S', 'S', 2000, 40, ok(1600, 9.9)).bossId).not.toBe('the_halved_seraph');
-    expect(pickAutoBoss('A', 'A', 2000, 20, ok(1600, 7))).toEqual({ bossId: 'the_chained_ascendants', goalSteps: 14 });
+    expect(pickAutoBoss('A', 'A', 2000, 20, ok(1600, 8))).toEqual({ bossId: 'the_chained_ascendants', goalSteps: 16 });   // W1497 — 8 each (was 7)
+    expect(pickAutoBoss('A', 'A', 2000, 20, ok(1600, 7.9)).bossId).not.toBe('the_chained_ascendants');
   });
   it('ranks gate them: an A pair never gets an S duo; a B pair gets neither', () => {
     expect(pickAutoBoss('A', 'S', 40000, 40, ok(20000, 20)).bossId).toBe('the_yoked_wanderers');

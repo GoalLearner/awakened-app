@@ -39,8 +39,8 @@ test("Galilea's Colossus: a hunt that can't be won stays quiet; one that can tur
   await boot(page);
   const now = Date.now(), late = now - 23 * HOUR, early = now - 19 * HOUR;   // a 24-hour hunt: 1 hour left (its last 10%), or 5
   const cases: Array<[string, Record<string, unknown>, string | null]> = [
-    ['Colossus, 25 of 1,000 kcal, last hour', { the_calorie_colossus: hunt(late, 24, { energy_progress: 25 }) }, null],
-    ['Colossus, 600 of 1,000 kcal, last hour', { the_calorie_colossus: hunt(late, 24, { energy_progress: 600 }) }, 'the_calorie_colossus'],
+    ['Colossus, 25 of 1,200 kcal, last hour', { the_calorie_colossus: hunt(late, 24, { energy_progress: 25 }) }, null],
+    ['Colossus, 720 of 1,200 kcal, last hour', { the_calorie_colossus: hunt(late, 24, { energy_progress: 720 }) }, 'the_calorie_colossus'],
     ['Wolf, 400 of 2,000 steps, last hour', { the_steel_wolf: hunt(late, 24, { step_progress: 400 }) }, null],
     ['Wolf, 1,000 of 2,000 steps, last hour', { the_steel_wolf: hunt(late, 24, { step_progress: 1000 }) }, 'the_steel_wolf'],
     ['Wolf, 1,200 of 2,000 steps, 5 hours left', { the_steel_wolf: hunt(early, 24, { step_progress: 1200 }) }, null],
@@ -53,9 +53,9 @@ test("Galilea's Colossus: a hunt that can't be won stays quiet; one that can tur
     expect(got ? got.id : null, name).toBe(want);
     expect(await vignette(page), name).toBe(want !== null);
   }
-  // the colossus was still engaged and read as 2.5% (the quiet case above is the gate, not a missing hunt)
+  // the colossus was still engaged and read as 2.1% (25 of 1,200, W1497) (the quiet case above is the gate, not a missing hunt)
   await setBosses(page, { the_calorie_colossus: hunt(late, 24, { energy_progress: 25 }) });
-  expect(await page.evaluate(() => (window as any).__huntSoloProgress('the_calorie_colossus').pct)).toBeCloseTo(0.025, 3);
+  expect(await page.evaluate(() => (window as any).__huntSoloProgress('the_calorie_colossus').pct)).toBeCloseTo(25 / 1200, 3);
 });
 
 test('the heartbeat: three double-taps the first time a hunt turns red, never again for that hunt', async ({ page }) => {

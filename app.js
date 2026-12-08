@@ -157,10 +157,10 @@
   // Single source of truth for the app's marketing version. Bump this
   // when shipping a new TestFlight / App Store build (and add the
   // matching WHATS_NEW entry below).
-  const APP_VERSION = '4.0.5';   // 4.0.5 (W1490, owner 2026-12-07 "once all is done raise the version and build 761"): co-op plays like the Ascent (W1488), cheaper E-B relic upgrades (W1489), holiday bosses 2 XP (W1487); 4.0.4 was approved, its train closed. 4.0.4 (W1458, owner 2026-12-05 "yes do a test build"): the battle feel test build (4.0.3 was approved, its train closed). 4.0.3 (W1453, owner 2026-12-04 "add the star prompt"): Apple's star sheet in the iOS app. 4.0.2 (W1448, owner 2026-12-04 "Yes build" 727 as 4.0.2): floor 103 eased, the Collection Log counts all 75 relics. 4.0.1 (W1432): floor 103, Eternal Form, the Ascent's music on by default. 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
+  const APP_VERSION = '4.0.6';   // 4.0.6 (W1497, Apple approved 4.0.5 on 2026-12-08 and closed its train). 4.0.5 (W1490, owner 2026-12-07 "once all is done raise the version and build 761"): co-op plays like the Ascent (W1488), cheaper E-B relic upgrades (W1489), holiday bosses 2 XP (W1487); 4.0.4 was approved, its train closed. 4.0.4 (W1458, owner 2026-12-05 "yes do a test build"): the battle feel test build (4.0.3 was approved, its train closed). 4.0.3 (W1453, owner 2026-12-04 "add the star prompt"): Apple's star sheet in the iOS app. 4.0.2 (W1448, owner 2026-12-04 "Yes build" 727 as 4.0.2): floor 103 eased, the Collection Log counts all 75 relics. 4.0.1 (W1432): floor 103, Eternal Form, the Ascent's music on by default. 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.5-w1495';   // 4.0.5
+  const APP_BUILD_TAG = '4.0.6-w1497';   // 4.0.6
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -1173,11 +1173,11 @@
       rank:             'D',
       archetype:        'sustainer', // 1z.277C — sleep recovery → Sustainer
       flavorShort:      'He rules the hours you give him. Give him fewer and he rules less.',
-      flavorLong:       'A crowned figure who collects every night the user surrenders. The price of his retreat is the deep rest you owed yourself — at least seven hours of it.',
-      killCondShort:    '7+ hours of sleep last night',
-      killCondLong:     'Sleep at least 7 hours in a single night (Apple Health verified). Any night you cross the threshold defeats the boss for that night.',
+      flavorLong:       'A crowned figure who collects every night the user surrenders. The price of his retreat is the deep rest you owed yourself — at least seven hours and a quarter of it.',
+      killCondShort:    '7h 15m+ of sleep last night',   // W1497 — owner 2026-12-08: every 7-hour night is 7h 15m now (was 7)
+      killCondLong:     'Sleep at least 7 hours 15 minutes in a single night (Apple Health verified). Any night you cross the threshold defeats the boss for that night.',
       streakTarget:     1,
-      sleepHours:       7,
+      sleepHours:       7.25,
       cadence:          'daily',
       statDomain:       'VIT',
     },
@@ -1421,11 +1421,11 @@
       archetype:        'aggressor',
       flavorShort:      'A mountain made of every meal ever eaten.',
       flavorLong:       'A titan of molten rock with a sun burning in its chest, built from every calorie the world ever left unspent. It does not fall to a good day. It falls to a great one.',
-      killCondShort:    'Burn 1,000 active calories in a day',
-      killCondLong:     'Burn at least 1,000 active calories (Apple Health Active Energy) in the hunt. Any movement counts: a walk, a workout, a busy day. Calories typed into Apple Health by hand do not count.',
-      failedCopy:       'The colossus stood. A thousand was too far today.',
+      killCondShort:    'Burn 1,200 active calories in a day',   // W1497 (owner 2026-12-08: "This is the easiest S boss ever ... Investigate for more easy bosses that need to get fixed") — 1,200, 300 past the A (was 1,000)
+      killCondLong:     'Burn at least 1,200 active calories (Apple Health Active Energy) in the hunt. Any movement counts: a walk, a workout, a busy day. Calories typed into Apple Health by hand do not count.',
+      failedCopy:       'The colossus stood. Twelve hundred was too far today.',
       streakTarget:     1,
-      activeEnergyKcal: 1000,
+      activeEnergyKcal: 1200,   // W1497 (was 1,000)
       cadence:          'daily',
       statDomain:       'VIT',
       dropTable:        { mythic: 0.01, ultra_rare: 0.07 },   // W1228 — mythic 1%
@@ -1530,10 +1530,10 @@
       archetype:        'sustainer',
       flavorShort:      'He watches the hours you swore to give yourself.',
       flavorLong:       'A silent figure crowned in unburned candles. He weighs the nights you slept against the nights you did not. He yields only when the count tips in your favor.',
-      killCondShort:    '7+ hours of sleep, 2 nights back-to-back',
-      killCondLong:     'Sleep at least seven verified hours on two nights in a row. It falls on its own the morning the second night is in.',   // W1176
+      killCondShort:    '7h 15m+ of sleep, 2 nights back-to-back',   // W1497 — owner 2026-12-08: every 7-hour night is 7h 15m now (was 7)
+      killCondLong:     'Sleep at least 7 hours 15 minutes, verified, on two nights in a row. It falls on its own the morning the second night is in.',   // W1176
       failedCopy:       'The vow went unkept. The keeper turned away.',
-      sleepHours:       7,
+      sleepHours:       7.25,
       consecutiveNights: 2,
       streakTarget:     2,
       cadence:          'daily',
@@ -1598,12 +1598,12 @@
       archetype:        'caster',
       flavorShort:      'It demands you spend yourself by day and restore yourself by night.',
       flavorLong:       'An endless ascent that tests not just effort but recovery — for none reach the summit running on empty. Train across two days and sleep deep both nights, and the way opens. The one trial that asks for a tracked night of rest.',
-      killCondShort:    '40 workout min in 2 days + 7h sleep both nights',   // W1196 — minutes add up, each night keeps its hours
-      killCondLong:     'Over two days in a row, complete 40 workout minutes in total and sleep 7 hours each night. Any Apple Health workout type counts. The minutes can be split any way you like; each night still needs its 7 hours. Note: tracking a workout and sleep needs a wearable — this is the wearable-only elite of the dungeon.',   // W1196 · was W1176
+      killCondShort:    '60 workout min in 2 days + 7h 15m sleep both nights',   // W1497 (owner 2026-12-08, A-tier pass) — 30 a day, the A bar; at 40 it was the Forge and the Vow Keeper (both B) at once.  W1196 — minutes add up, each night keeps its hours
+      killCondLong:     'Over two days in a row, complete 60 workout minutes in total and sleep 7 hours 15 minutes each night. Any Apple Health workout type counts. The minutes can be split any way you like; each night still needs its 7 hours 15 minutes. Note: tracking a workout and sleep needs a wearable — this is the wearable-only elite of the dungeon.',   // W1196 · was W1176
       failedCopy:       'The stair went dark. Effort without rest, or rest without effort — the climb demands both.',
       dailyAllOf:       true,
-      workoutMinutes:   20,
-      sleepHours:       7,
+      workoutMinutes:   30,   // W1497 (was 20)
+      sleepHours:       7.25,   // W1497 (was 7)
       consecutiveDays:  2,
       streakTarget:     2,
       cadence:          'daily',
@@ -1618,11 +1618,11 @@
       rank:             'A',
       archetype:        'aggressor',
       flavorShort:      'It is moved only by those who climb to reach it.',
-      flavorLong:       'An anvil that has swallowed ten thousand strikes and never cracked. It sits at the top of a long ascent, and answers only to those who make the climb in earnest — seven flights of stairs in a single day, no fewer.',
-      killCondShort:    '7 flights of stairs in one day',
-      killCondLong:     'Climb at least 7 verified flights of stairs in a single day inside the hunt window. One honest day of climbing and the anvil yields.',
+      flavorLong:       'An anvil that has swallowed ten thousand strikes and never cracked. It sits at the top of a long ascent, and answers only to those who make the climb in earnest — eight flights of stairs in a single day, no fewer.',
+      killCondShort:    '8 flights of stairs in one day',   // W1497 — the A bar is 8 (was 7, one past the C's 6)
+      killCondLong:     'Climb at least 8 verified flights of stairs in a single day inside the hunt window. One honest day of climbing and the anvil yields.',
       failedCopy:       'The climb came up short. The anvil stayed sealed.',
-      flightThreshold:  7,
+      flightThreshold:  8,
       streakTarget:     1,
       cadence:          'daily',
       dropTable:        { ultra_rare: 0.08, rare: 0.25 },
@@ -1676,12 +1676,12 @@
       archetype:        'sustainer',
       flavorShort:      'It has kept the long watch for centuries, and hungers for those who cannot.',
       flavorLong:       'The Sovereign’s first consort keeps the watch he is too proud to keep — night after night, road after road. It respects the ones who restore themselves in the dark, every night of the watch. Sleep through its three nights and walk its road, and it will open its hands.',
-      killCondShort:    '6,000 steps in 3 days + 6.5h sleep each night',   // W1196 — steps add up, each night keeps its hours
-      killCondLong:     'Over three days in a row, walk 6,000 verified steps in total and sleep 6.5 verified hours each night. The steps can be split any way you like; each night still needs its hours. Sleep tracking needs a wearable — this trial belongs to the wearable elite.',   // W1196 · was W1176
+      killCondShort:    '25,500 steps in 3 days + 7h 15m sleep each night',   // W1497 (owner 2026-12-08: "This is the easiest S boss ever ... Investigate for more easy bosses that need to get fixed"): the S bar and a 7-hour night (was 6,000 + 6.5h, E work).  W1196 — steps add up, each night keeps its hours
+      killCondLong:     'Over three days in a row, walk 25,500 verified steps in total and sleep 7 hours 15 minutes, verified, each night. The steps can be split any way you like; each night still needs its hours. Sleep tracking needs a wearable — this trial belongs to the wearable elite.',   // W1196 · was W1176
       failedCopy:       'The watch broke, and the Sentinel kept its regalia.',
       dailyAllOf:       true,
-      sleepHours:       6.5,
-      stepThreshold:    2000,   // W1189 — the E bar, its easy second pillar (was 5,000)
+      sleepHours:       7.25,   // W1497 (was 6.5)
+      stepThreshold:    8500,   // W1497 — the S bar, like the Worldspine (was 2,000, the E bar · W1189 was 5,000)
       consecutiveDays:  3,
       streakTarget:     3,
       cadence:          'daily',
@@ -1855,10 +1855,10 @@
       archetype:        'caster',
       flavorShort:      'It hums the village to sleep, and keeps the ones who listen.',
       flavorLong:       'A drifting wraith that sings over the rooftops at dusk. It does not frighten the restless; it waits for them. Give it three true nights of rest in a week and its song turns to silence.',
-      killCondShort:    '7h sleep, 3 nights this week',
-      killCondLong:     'Sleep 7 verified hours on any 3 nights between Sunday and Saturday (a night counts for the morning you wake; the week resets Sunday 12:00 AM Pacific). There is no hunt to start: it falls on its own the moment your week gets there, once a week.',
+      killCondShort:    '7h 15m sleep, 3 nights this week',   // W1497 — owner 2026-12-08: "I think these should be at least 7.25 hours" (was 7)
+      killCondLong:     'Sleep 7 hours 15 minutes, verified, on any 3 nights between Sunday and Saturday (a night counts for the morning you wake; the week resets Sunday 12:00 AM Pacific). There is no hunt to start: it falls on its own the moment your week gets there, once a week.',
       failedCopy:       'The week ended first.',
-      weekSleep:        { hours: 7, nights: 3 },
+      weekSleep:        { hours: 7.25, nights: 3 },
       streakTarget:     1,
       cadence:          'weekly',
       dropTable:        { ultra_rare: 0.18, rare: 0.37, common: 0.45 },
@@ -1873,10 +1873,10 @@
       archetype:        'sustainer',
       flavorShort:      'It guards the well where the moon goes to rest.',
       flavorLong:       'Each night the moon lowers itself into the old well, and the Keeper turns the key. It opens the well only to those who rest as deeply as the moon does, four nights in a single week.',
-      killCondShort:    '7h sleep, 4 nights this week',
-      killCondLong:     'Sleep 7 verified hours on any 4 nights between Sunday and Saturday (a night counts for the morning you wake; the week resets Sunday 12:00 AM Pacific). There is no hunt to start: it falls on its own the moment your week gets there, once a week.',
+      killCondShort:    '7h 15m sleep, 4 nights this week',
+      killCondLong:     'Sleep 7 hours 15 minutes, verified, on any 4 nights between Sunday and Saturday (a night counts for the morning you wake; the week resets Sunday 12:00 AM Pacific). There is no hunt to start: it falls on its own the moment your week gets there, once a week.',
       failedCopy:       'The week ended first.',
-      weekSleep:        { hours: 7, nights: 4 },
+      weekSleep:        { hours: 7.25, nights: 4 },
       streakTarget:     1,
       cadence:          'weekly',
       dropTable:        { ultra_rare: 0.15, rare: 0.35, common: 0.50 },
@@ -1891,10 +1891,10 @@
       archetype:        'caster',
       flavorShort:      'It counts the hours you sleep, and reads your days in them.',
       flavorLong:       'Above a sea of night cloud the Oracle turns its glass. Every hour of true sleep is a grain it can read. Bring it five full nights in a week and it tells you what the waking world could not.',
-      killCondShort:    '7h sleep, 5 nights this week',
-      killCondLong:     'Sleep 7 verified hours on any 5 nights between Sunday and Saturday (a night counts for the morning you wake; the week resets Sunday 12:00 AM Pacific). There is no hunt to start: it falls on its own the moment your week gets there, once a week.',
+      killCondShort:    '7h 15m sleep, 5 nights this week',
+      killCondLong:     'Sleep 7 hours 15 minutes, verified, on any 5 nights between Sunday and Saturday (a night counts for the morning you wake; the week resets Sunday 12:00 AM Pacific). There is no hunt to start: it falls on its own the moment your week gets there, once a week.',
       failedCopy:       'The week ended first.',
-      weekSleep:        { hours: 7, nights: 5 },
+      weekSleep:        { hours: 7.25, nights: 5 },
       streakTarget:     1,
       cadence:          'weekly',
       dropTable:        { ultra_rare: 0.25, rare: 0.75 },
@@ -1908,11 +1908,11 @@
       rank:             'S',
       archetype:        'sustainer',
       flavorShort:      'A titan that wakes only for those who rested every night of the week.',
-      flavorLong:       'Seven moons cross its shoulders, one for each night. It sleeps until a hunter has slept seven hours on all seven of them. Then it opens its eyes, and kneels.',
-      killCondShort:    '7h sleep, 7 nights this week',
-      killCondLong:     'Sleep 7 verified hours on all 7 nights between Sunday and Saturday (a night counts for the morning you wake; the week resets Sunday 12:00 AM Pacific). There is no hunt to start: it falls on its own the moment your week gets there, once a week.',
+      flavorLong:       'Seven moons cross its shoulders, one for each night. It sleeps until a hunter has slept a full night on all seven of them. Then it opens its eyes, and kneels.',
+      killCondShort:    '7h 15m sleep, 7 nights this week',
+      killCondLong:     'Sleep 7 hours 15 minutes, verified, on all 7 nights between Sunday and Saturday (a night counts for the morning you wake; the week resets Sunday 12:00 AM Pacific). There is no hunt to start: it falls on its own the moment your week gets there, once a week.',
       failedCopy:       'The week ended first.',
-      weekSleep:        { hours: 7, nights: 7 },
+      weekSleep:        { hours: 7.25, nights: 7 },
       streakTarget:     1,
       cadence:          'weekly',
       dropTable:        { ultra_rare: 0.30 },
@@ -3191,8 +3191,10 @@
   function _isWeekBoss(cfg) { return !!cfg && (typeof cfg.weekSteps === 'number' || !!(cfg.weekSleep && cfg.weekSleep.nights)); }
   // W1227 — a calorie boss: active calories alone (the Furnace Knight also needs a strength workout).
   function _isCalorieBoss(cfg) { return !!cfg && typeof cfg.activeEnergyKcal === 'number' && typeof cfg.workoutMinutes !== 'number'; }
+  // W1497 — a night's hours as words: 7 → "7h", 7.25 → "7h 15m" (the weekly sleep bosses ask 7.25)
+  function _sleepHrsTxt(h) { h = Number(h) || 0; const w = Math.floor(h), m = Math.round((h - w) * 60); return m ? w + 'h ' + m + 'm' : w + 'h'; }
   function _weekBossGoal(cfg) {
-    if (cfg && cfg.weekSleep) return cfg.weekSleep.nights + ' nights of ' + cfg.weekSleep.hours + 'h sleep';
+    if (cfg && cfg.weekSleep) return cfg.weekSleep.nights + ' nights of ' + _sleepHrsTxt(cfg.weekSleep.hours) + ' sleep';
     return ((cfg && cfg.weekSteps) || 0).toLocaleString('en-US') + ' steps';
   }
   // Nights of `hours`+ in a week, dated by the morning you wake (as sleep_hours_daily is). This week:
@@ -3261,7 +3263,7 @@
   // The week's line on the card and the sheet; the short form for the progress label.
   function _weekBossLine(w) {
     return w.kind === 'sleep'
-      ? Math.min(w.nights, w.target) + ' / ' + w.target + ' nights of ' + w.hours + 'h this week'
+      ? Math.min(w.nights, w.target) + ' / ' + w.target + ' nights of ' + _sleepHrsTxt(w.hours) + ' this week'
       : w.steps.toLocaleString('en-US') + ' / ' + w.target.toLocaleString('en-US') + ' steps this week';
   }
   function _weekBossShort(w) {
@@ -31728,19 +31730,26 @@
   const _hrHM = function (n) { n = Math.max(0, Math.round(Number(n) || 0)); return Math.floor(n / 60) + 'h ' + String(n % 60).padStart(2, '0') + 'm'; };
   function _hrFmtVal(fmt, n) { return fmt === 'hm' ? _hrHM(n) : _hrN(n); }
   function _hrUnit(fmt) { return fmt === 'min' ? ' min' : fmt === 'fl' ? ' flights' : fmt === 'hm' ? '' : ' steps'; }
-  function _hrAsk(fmt, ask) { return fmt === 'hm' ? (Math.round(ask / 6) / 10 + 'h').replace('.0h', 'h') : _hrN(ask) + _hrUnit(fmt); }
+  function _hrAsk(fmt, ask) { return fmt === 'hm' ? _sleepHrsTxt(Math.round(ask) / 60) : _hrN(ask) + _hrUnit(fmt); }   // W1497 — 435 min reads 7h 15m
   function _hrOrd(n) { n = n | 0; if (n <= 1) return 'First'; const s = (n % 100 >= 11 && n % 100 <= 13) ? 'th' : (['th', 'st', 'nd', 'rd'][n % 10] || 'th'); return n + s; }
   function _hrShort(name) { const m = /^The\s+(.+)$/i.exec(String(name || '').trim()); if (!m) return String(name || 'The boss'); const w = m[1].split(/\s+/); return 'The ' + w[w.length - 1]; }
   function _hrMe() { try { const u = Auth.getCurrentUser && Auth.getCurrentUser(); if (u && u.alias) return String(u.alias); } catch (_) {} try { return String(localStorage.getItem('hb_name') || 'You'); } catch (_) { return 'You'; } }
 
   // Solo: which daily record answers this boss's kill condition.
+  // W1497 — a boss judged on totals (W1196: steps, flights or workout minutes over 2-3 days) is measured against the
+  // whole total, over its best run of that many days: the Starved Sentinel's win read "5,381 / 2,000 steps · 269%", one
+  // day against one day's bar, when it asked 6,000 over three.
   function _hrSoloMetric(cfg) {
     if (!cfg) return null;
-    if (cfg.stepThreshold) return { key: 'steps_daily', ask: Number(cfg.stepThreshold), fmt: 'steps', label: 'Best day' };
-    if (cfg.flightThreshold) return { key: 'flights_daily', ask: Number(cfg.flightThreshold), fmt: 'fl', label: 'Best day' };
-    if (cfg.sleepHours) return { key: 'sleep_hours_daily', ask: Math.round(Number(cfg.sleepHours) * 60), fmt: 'hm', label: 'Best night', scale: 60 };
-    if (cfg.workoutMinutes) return { key: 'workout_daily', ask: Number(cfg.workoutMinutes), fmt: 'min', label: 'Best session' };
-    return null;
+    let m = null;
+    if (cfg.stepThreshold) m = { key: 'steps_daily', ask: Number(cfg.stepThreshold), fmt: 'steps', label: 'Best day' };
+    else if (cfg.flightThreshold) m = { key: 'flights_daily', ask: Number(cfg.flightThreshold), fmt: 'fl', label: 'Best day' };
+    else if (cfg.sleepHours) return { key: 'sleep_hours_daily', ask: Math.round(Number(cfg.sleepHours) * 60), fmt: 'hm', label: 'Best night', scale: 60 };
+    else if (cfg.workoutMinutes) m = { key: 'workout_daily', ask: Number(cfg.workoutMinutes), fmt: 'min', label: 'Best session' };
+    if (!m) return null;
+    const plan = typeof _bossTotalPlan === 'function' ? _bossTotalPlan(cfg) : null;
+    if (plan && plan.n >= 2) { m.days = plan.n; m.ask = m.ask * plan.n; m.label = 'Best ' + plan.n + ' days'; }
+    return m;
   }
   function _hrBest(metric, fromMs, toMs) {
     try {
@@ -31748,6 +31757,17 @@
       const map = lb && lb[metric.key]; if (!map || typeof map !== 'object') return null;
       const day = function (ms) { return new Date(ms).toLocaleDateString('en-CA'); };
       const from = day(fromMs), to = day(toMs);
+      if (metric.days >= 2) {   // W1497 — the best run of `days` local days in a row inside the stretch
+        const ks = [], t0 = new Date(fromMs); t0.setHours(12, 0, 0, 0);
+        for (let t = t0.getTime(), g = 0; g < 400; t += 86400000, g++) { const k = day(t); if (k > to) break; if (ks[ks.length - 1] !== k) ks.push(k); }
+        let run = null;
+        for (let j = 0; j < ks.length; j++) {
+          let s = 0, any = false;
+          for (let i = Math.max(0, j - metric.days + 1); i <= j; i++) if (map[ks[i]] != null) { s += Number(map[ks[i]]) || 0; any = true; }
+          if (any && (run == null || s > run)) run = s;
+        }
+        return run == null ? null : Math.round(run * (metric.scale || 1));
+      }
       let best = null;
       Object.keys(map).forEach(function (k) { if (k >= from && k <= to) { const v = Number(map[k]) || 0; if (best == null || v > best) best = v; } });
       return best == null ? null : Math.round(best * (metric.scale || 1));
@@ -46785,7 +46805,7 @@
           if (!(Number((ls.sleep_hours_daily || {})[d]) > 0)) d = _dayBefore(d);   // last night has not arrived yet: the run up to it still stands
           const lastKill = (st.last_defeated_at && (st.kill_count || 0) > 0) ? _localDateKey(st.last_defeated_at) : '';
           for (let i = 0; i < cfg.consecutiveNights && d > lastKill; i++) { if ((Number((ls.sleep_hours_daily || {})[d]) || 0) >= cfg.sleepHours) n++; else break; d = _dayBefore(d); }
-          pct = n / cfg.consecutiveNights; line = n + ' / ' + cfg.consecutiveNights + ' nights of ' + cfg.sleepHours + 'h';
+          pct = n / cfg.consecutiveNights; line = n + ' / ' + cfg.consecutiveNights + ' nights of ' + _sleepHrsTxt(cfg.sleepHours);
         }
       } catch (_) {}
       const state = _hbState(id, cfg, pct >= 1);
@@ -47239,7 +47259,7 @@
     const by = function (a, b) { return a.goal - b.goal; }, out = [];
     const fix = function (list, v) { list.forEach(function (b) { if (b.st === 'far' && v >= b.goal) b.st = ''; }); };
     if (steps.length) { const v = _weekBossSteps(wk); fix(steps, v); out.push({ key: 'weeksteps', label: 'Steps this week', value: v, list: steps.sort(by), floor: 0 }); }
-    if (nights.length) { const h = nights[0].cfg.weekSleep.hours, v = _weekBossSleepNights(wk, h); fix(nights, v); out.push({ key: 'nights', label: 'Nights of ' + h + 'h this week', value: v, list: nights.sort(by), floor: 0 }); }
+    if (nights.length) { const h = nights[0].cfg.weekSleep.hours, v = _weekBossSleepNights(wk, h); fix(nights, v); out.push({ key: 'nights', label: 'Nights of ' + _sleepHrsTxt(h) + ' this week', value: v, list: nights.sort(by), floor: 0 }); }
     return out;
   }
   // Each boss's state on its road (see _hlP), how far it is, and how much of the stretch up to it is walked.
@@ -47316,7 +47336,7 @@
     const v = Number(r.value) || 0;
     if (r.key === 'sleep') { const m = Math.max(0, Math.round(v * 60)); return '<b>' + Math.floor(m / 60) + 'h ' + String(m % 60).padStart(2, '0') + 'm</b>asleep'; }
     if (r.key === 'workout') return '<b>' + _hxN(v) + '</b>workout min';
-    if (r.key === 'nights') { const h = ((r.list[0] && r.list[0].cfg.weekSleep) || {}).hours; return '<b>' + _hxN(v) + '</b>' + (Math.round(v) === 1 ? 'night' : 'nights') + (h ? ' of ' + h + 'h' : ''); }
+    if (r.key === 'nights') { const h = ((r.list[0] && r.list[0].cfg.weekSleep) || {}).hours; return '<b>' + _hxN(v) + '</b>' + (Math.round(v) === 1 ? 'night' : 'nights') + (h ? ' of ' + _sleepHrsTxt(h) : ''); }
     const u = r.key === 'flights' ? ['flight', 'flights'] : r.key === 'kcal' ? ['calorie', 'calories'] : ['step', 'steps'];
     return '<b>' + _hxN(v) + '</b>' + u[Math.round(v) === 1 ? 0 : 1];
   }
@@ -47506,14 +47526,14 @@
         if (plan) {
           const loc = _bossTotalsLocal(id, cfg, plan);
           Object.keys(plan.totals).forEach(function (key) { parts.push({ have: Math.min(Number(loc[key]) || 0, plan.totals[key]), need: plan.totals[key], u: key === 'workout' ? 'workout min' : key }); });
-          if (plan.nightHours) parts.push({ have: loc.nights, need: plan.n, u: 'nights of ' + plan.nightHours + 'h' });
+          if (plan.nightHours) parts.push({ have: loc.nights, need: plan.n, u: 'nights of ' + _sleepHrsTxt(plan.nightHours) });
           span = plan.n + '-day hunt';
         } else if (cfg.cadence === 'weekly' && Number(cfg.flightThreshold) > 0) {
           const w = _rhWindowFor(cfg, st, now), from = _localDateKey(new Date(w.start));
           let sum = 0; Object.keys(ls.flights_daily || {}).forEach(function (d) { if (d >= from) sum += Number(ls.flights_daily[d]) || 0; });
           parts.push({ have: Math.min(Math.round(sum), cfg.flightThreshold), need: cfg.flightThreshold, u: 'flights' }); span = '7-day hunt';
         } else if (Number(cfg.consecutiveNights) > 0) {
-          parts.push({ have: Math.round(L.pct * cfg.consecutiveNights), need: cfg.consecutiveNights, u: 'nights of ' + cfg.sleepHours + 'h' }); span = 'Nights in a row';
+          parts.push({ have: Math.round(L.pct * cfg.consecutiveNights), need: cfg.consecutiveNights, u: 'nights of ' + _sleepHrsTxt(cfg.sleepHours) }); span = 'Nights in a row';
         }
       } catch (_) {}
       const unitOf = function (p, v) { return p.u === 'steps' || p.u === 'flights' ? _hxQty(p.u, v) : _hxN(v) + ' ' + p.u; };
@@ -73323,7 +73343,7 @@
       rank:            'B',
       artId:           'the_hollow_monarch',
       dropSourceBoss:  'the_hollow_monarch',
-      coopGoalSteps:   12,                 // metric-generic goal column: 12 FLIGHTS (W1182, was 20)
+      coopGoalSteps:   14,                 // metric-generic goal column: 14 FLIGHTS, 7 a hunter (W1497, was 12 · W1182 was 20)
       coopMetric:      'flights',
       coopUnit:        'flights',
       coopRewardSouls: 200,
@@ -73331,8 +73351,8 @@
       statDomain:      'WILL',
       flavorShort:     'A crown waits at the top of the last stair. Climb to take it.',
       flavorLong:      'It does not descend. It has never once come down. The Hollow Monarch keeps its throne at the head of an endless stair and lets the climb cull everyone who would reach it. Ascend together — flight after flight — until you stand level with the crown, and pull it down.',
-      killCondShort:   'Two hunters: 12 combined flights of stairs in 24h',
-      killCondLong:    'Team up with a fellow hunter. Within 24 hours of your ally joining, climb 12 verified flights of stairs between you — each flight is roughly ten steps up. Ascend to the throne together; both hunters are credited the kill.',
+      killCondShort:   'Two hunters: 14 combined flights of stairs in 24h',
+      killCondLong:    'Team up with a fellow hunter. Within 24 hours of your ally joining, climb 14 verified flights of stairs between you — each flight is roughly ten steps up. Ascend to the throne together; both hunters are credited the kill.',
       coopVictoryTitle:'THE THRONE IS TAKEN',
       coopDefeatTitle: 'THE THRONE KEEPS ITS KING',
     },
@@ -73481,7 +73501,7 @@
       artId:           'the_chained_ascendants',
       dropSourceBoss:  'the_chained_ascendants',
       coopHalfEach:    true,
-      coopGoalSteps:   14,
+      coopGoalSteps:   16,   // W1497 — 8 each, the A bar (was 7 each)
       coopMetric:      'flights',
       coopUnit:        'flights',
       coopRewardSouls: 400,
@@ -73489,8 +73509,8 @@
       statDomain:      'WILL',
       flavorShort:     'Two climbers on one chain. Neither rises alone.',
       flavorLong:      'Two winged climbers share one chain. Each climbs its own stair, and neither rises unless both do.',
-      killCondShort:   'Two hunters: 7 flights each in 24h',
-      killCondLong:    'Each of you climbs 7 verified flights of stairs within 24 hours. One hunter\'s extra flights do not count for the other. Both hunters are credited the kill.',
+      killCondShort:   'Two hunters: 8 flights each in 24h',
+      killCondLong:    'Each of you climbs 8 verified flights of stairs within 24 hours. One hunter\'s extra flights do not count for the other. Both hunters are credited the kill.',
       coopVictoryTitle:'THE CHAIN SNAPS',
       coopDefeatTitle: 'THE CHAIN HOLDS',
     },
@@ -73538,7 +73558,7 @@
       artId:           'the_myrmidon_king',
       dropSourceBoss:  'the_sleepless_crown',
       coopGoalSteps:   51000,   // W1479 — the new S bar, 8,500 a hunter for 3 days (was 42,000) · W1189 (was 48,000)
-      coopGoalSleepMinutes: 2340,
+      coopGoalSleepMinutes: 2610,   // W1497 — 43.5h, 7h 15m a hunter a night (was 39h)
       coopMetric:      'steps_sleep',
       coopUnit:        'steps',
       coopUnitSleep:   'sleep',
@@ -73547,8 +73567,8 @@
       statDomain:      'VIT',
       flavorShort:     'The colony has never slept. Its king has never fallen.',
       flavorLong:      'Deep beneath the gate the colony works without end — a million legs, no dawn, no rest, and on its throne a king in violet chitin who has never closed his eyes. His swarm cannot be outnumbered and his court cannot be outworked. Two hunters remain his only blind spot: out-march the colony by day, then do the one thing the King cannot — sleep, truly, and wake stronger than the swarm.',
-      killCondShort:   'Two hunters: 51,000 steps + 39h sleep in 72h',
-      killCondLong:    'Team up with a fellow hunter. Within 72 hours of your ally joining, walk 51,000 verified steps AND bank 39 hours of verified sleep between you — that is 8,500 steps and a 6.5-hour night from each of you, every day for three days. Both hunters are credited the kill.',
+      killCondShort:   'Two hunters: 51,000 steps + 43.5h sleep in 72h',
+      killCondLong:    'Team up with a fellow hunter. Within 72 hours of your ally joining, walk 51,000 verified steps AND bank 43.5 hours of verified sleep between you — that is 8,500 steps and a 7h 15m night from each of you, every day for three days. Both hunters are credited the kill.',
       coopVictoryTitle:'THE COLONY KNEELS',
       coopDefeatTitle: 'THE KING NEVER SLEEPS',
     },

@@ -19,7 +19,7 @@ const CAL = [
   { id: 'the_burn_warden',      name: 'The Burn Warden',      rank: 'C', kcal: 500,  pct: 1.25 },
   { id: 'the_furnace_hydra',    name: 'The Furnace Hydra',    rank: 'B', kcal: 700,  pct: 1.5 },
   { id: 'the_inferno_devourer', name: 'The Inferno Devourer', rank: 'A', kcal: 900,  pct: 1.75 },
-  { id: 'the_calorie_colossus', name: 'The Calorie Colossus', rank: 'S', kcal: 1000, pct: 2 },
+  { id: 'the_calorie_colossus', name: 'The Calorie Colossus', rank: 'S', kcal: 1200, pct: 2 },   // W1497 (was 1,000)
 ];
 // The sleep boss of each rank whose relics a calorie boss drops (C: the whole C gate, the Lullaby Wraith's prize).
 const SLEEP_SOURCE: Record<string, string[] | 'C_GATE'> = {

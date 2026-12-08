@@ -180,10 +180,10 @@ test.describe('The Ready Hunt and the multi-day bosses (W1039, totals W1196)', (
   test('the phone list: last night qualified → the Vow Keeper on sleep today; only tonight qualified → tomorrow', async ({ page }) => {
     await boot(page);
     await scan(page, { sleep: { [T1]: 7.47, [T0]: 5 } });
-    expect(await watchOf(page)).toContainEqual({ id: 'the_vow_keeper', metric: 'sleep', bar: 7, day: T0, also: [] });
+    expect(await watchOf(page)).toContainEqual({ id: 'the_vow_keeper', metric: 'sleep', bar: 7.25, day: T0, also: [] });
     await scan(page, { sleep: { [T1]: 5, [T0]: 7.47 } });
     const w = await watchOf(page).then((l) => l.filter((h: any) => h.id === 'the_vow_keeper'));
-    expect(w).toEqual([{ id: 'the_vow_keeper', metric: 'sleep', bar: 7, day: tomorrow, also: [] }]);
+    expect(w).toEqual([{ id: 'the_vow_keeper', metric: 'sleep', bar: 7.25, day: tomorrow, also: [] }]);
   });
 
   test('two 7-hour nights → the Vow Keeper; one short night and it is not offered (sleep is never totalled)', async ({ page }) => {
@@ -249,7 +249,7 @@ test.describe('The Ready Hunt and the multi-day bosses (W1039, totals W1196)', (
   test('W1176: a total reached days ago still pays when the app opens later — once, credited to the day it was reached', async ({ page }) => {
     await boot(page);
     const T3 = dayKey(3), T4 = dayKey(4);
-    const fix = { steps: { [T4]: 4000, [T3]: 7000 }, sleep: { [T4]: 7.2, [T3]: 7.9 } };   // nothing since: the app stayed shut
+    const fix = { steps: { [T4]: 4000, [T3]: 7000 }, sleep: { [T4]: 7.3, [T3]: 7.9 } };   // nothing since: the app stayed shut
     await scan(page, fix, true);
     await expect.poll(() => kills(page, ['the_patient_flame', 'the_vow_keeper']), { timeout: 15_000 }).toEqual([1, 1]);
     const claimed = await page.evaluate(() => Object.keys(localStorage).filter((k) => /^hb_kill_reward_(the_patient_flame|the_vow_keeper)_/.test(k)).sort());
@@ -313,11 +313,11 @@ type MD = { id: string; name: string; rank: string; n: number; bar: Bar };
 const MD_BOSSES: MD[] = [
   { id: 'erebus_the_shadow_sovereign', name: 'Erebus, the Shadow Sovereign', rank: 'S', n: 3, bar: { steps: 8500, flights: 4 } },   // 25,500 + 12 (W1479)
   { id: 'the_worldspine', name: 'The Worldspine', rank: 'S', n: 3, bar: { steps: 8500 } },                                          // 25,500 (W1479)
-  { id: 'the_starved_sentinel', name: 'The Starved Sentinel', rank: 'S', n: 3, bar: { steps: 2000, sleep: 6.5 } },                  // 6,000 + 6.5 h a night
+  { id: 'the_starved_sentinel', name: 'The Starved Sentinel', rank: 'S', n: 3, bar: { steps: 8500, sleep: 7.25 } },                    // 25,500 + 7 h a night (W1497, was 6,000 + 6.5 h)
   { id: 'the_tideless_marcher', name: 'The Tideless Marcher', rank: 'A', n: 2, bar: { steps: 7000, flights: 4 } },                 // 14,000 + 8 (W1479)
-  { id: 'the_sleepless_ascent', name: 'The Sleepless Ascent', rank: 'A', n: 2, bar: { workouts: 20, sleep: 7 } },                  // 40 min + 7 h a night
+  { id: 'the_sleepless_ascent', name: 'The Sleepless Ascent', rank: 'A', n: 2, bar: { workouts: 30, sleep: 7.25 } },                  // 60 min + 7 h a night (W1497, was 40)
   { id: 'the_patient_flame', name: 'The Patient Flame', rank: 'B', n: 2, bar: { steps: 5500 } },                                    // 11,000 (W1479)
-  { id: 'the_vow_keeper', name: 'The Vow Keeper', rank: 'B', n: 2, bar: { sleep: 7 } },                                             // two 7-hour nights (unchanged)
+  { id: 'the_vow_keeper', name: 'The Vow Keeper', rank: 'B', n: 2, bar: { sleep: 7.25 } },                                          // two 7h 15m nights (W1497, was 7)
   { id: 'the_forge_of_ten_thousand_days', name: 'The Forge of Ten Thousand Days', rank: 'B', n: 2, bar: { workouts: 20 } },        // 40 min
 ];
 const UNDER: Required<Bar> = { steps: 1, flights: 1, sleep: 0.1, workouts: 1 };
@@ -409,17 +409,17 @@ test.describe('W1187 / W1196 — every multi-day boss falls by itself at its exa
     await expect.poll(() => killOf(page, 'the_worldspine'), { timeout: 15_000 }).toBe(2);
   });
 
-  test('the sleep bosses still need every night: 40 workout minutes in one day and a single 14-hour night is not the Sleepless Ascent', async ({ page }) => {
+  test('the sleep bosses still need every night: 60 workout minutes in one day and a single 14-hour night is not the Sleepless Ascent', async ({ page }) => {
     await boot(page);
-    await scan(page, { workouts: { [T0]: 40 }, sleep: { [T1]: 14, [T0]: 5 } }, 'the_sleepless_ascent');
+    await scan(page, { workouts: { [T0]: 60 }, sleep: { [T1]: 14, [T0]: 5 } }, 'the_sleepless_ascent');
     await page.waitForTimeout(1200);
     expect(await killOf(page, 'the_sleepless_ascent')).toBe(0);
-    await scan(page, { workouts: { [T0]: 40 }, sleep: { [T1]: 7, [T0]: 7 } }, 'the_sleepless_ascent');   // both nights, all the minutes today
+    await scan(page, { workouts: { [T0]: 60 }, sleep: { [T1]: 7.25, [T0]: 7.25 } }, 'the_sleepless_ascent');   // both nights, all the minutes today
     await expect.poll(() => killOf(page, 'the_sleepless_ascent'), { timeout: 15_000 }).toBe(1);
   });
 
   // every day at the daily bars, three days long (the two-day bosses read the last two)
-  const ALL: Fix = { steps: days3(8500), flights: days3(4), sleep: days3(7), workouts: days3(20) };
+  const ALL: Fix = { steps: days3(8500), flights: days3(4), sleep: days3(7.25), workouts: days3(30) };   // W1497 — 7h 15m nights, the Sleepless Ascent's 30 a day
   function days3(v: number) { const o: Record<string, number> = {}; for (let i = 0; i < 3; i++) o[dayKey(i)] = v; return o; }
   const byRank = (r: string) => MD_BOSSES.filter((x) => x.rank === r).map((x) => x.id);
 
@@ -492,7 +492,7 @@ test.describe('W1190 — a multi-day hunt that can no longer be won ends early (
 
   test('a missed night still ends it: the Starved Sentinel, the middle night short → it ends, naming sleep', async ({ page }) => {
     await engage(page, 'the_starved_sentinel', 2, 8);
-    await resolve(page, { steps: { [dayKey(2)]: 3000, [dayKey(1)]: 3000, [dayKey(0)]: 3000 }, sleep: { [dayKey(2)]: 7, [dayKey(1)]: 5, [dayKey(0)]: 7 } });
+    await resolve(page, { steps: { [dayKey(2)]: 9000, [dayKey(1)]: 9000, [dayKey(0)]: 9000 }, sleep: { [dayKey(2)]: 7, [dayKey(1)]: 5, [dayKey(0)]: 7 } });
     const s = await st(page, 'the_starved_sentinel');
     expect(s.engaged).toBe(false);
     expect(s.last_hunt_broke).toEqual({ day: 2, need: 3, miss: 'sleep' });

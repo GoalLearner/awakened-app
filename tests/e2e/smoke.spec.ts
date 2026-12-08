@@ -10035,8 +10035,8 @@ test.describe('CA · The ready hunt, groundwork (W1033)', () => {
     const l = await page.evaluate(() => { const r = (window as any).__readyHunt; return ['steps', 'flights', 'sleep'].map((m) => r.ladder(m).map((x: any) => x.bossId + ':' + x.rank + ':' + x.bar)); });
     expect(l[0]).toEqual(['the_steel_wolf:E:2000', 'the_glass_strider:D:3000', 'the_marathon_wraith:C:4000',   // W1189 ladder (E 2,000 · D 3,000 · C 4,000)
       'the_ashen_courier:B:5500', 'the_pale_outrider:A:7000', 'the_horizon_eater:S:8500']);                       // W1478 — B 5,500 · A 7,000 · S 8,500 (were 5,000 · 6,000 · 7,000)
-    expect(l[1]).toEqual(['the_carouser:E:4', 'the_ascendant_colossus:C:6', 'the_unbroken_anvil:A:7']);
-    expect(l[2]).toEqual(['the_insomniac:E:6.5', 'the_dream_tyrant:D:7']);
+    expect(l[1]).toEqual(['the_carouser:E:4', 'the_ascendant_colossus:C:6', 'the_unbroken_anvil:A:8']);   // W1497 (was 7)
+    expect(l[2]).toEqual(['the_insomniac:E:6.5', 'the_dream_tyrant:D:7.25']);
   });
 
   test('a new hunter is offered only what their rank can start; nothing below the bar', async ({ page }) => {
@@ -10611,7 +10611,7 @@ test.describe('CB · The ready hunt (W1034 · W1039)', () => {
     expect(by.the_marathon_wraith).toEqual({ id: 'the_marathon_wraith', name: 'The Marathon Wraith', metric: 'steps', bar: 4000, beaten: '', until: 0 });   // W1189 ladder (C 4,000)
     expect(by.the_ascendant_colossus).toMatchObject({ metric: 'flights', bar: 6 });
     expect(by.the_insomniac).toMatchObject({ metric: 'sleep', bar: 6.5 });
-    expect(by.the_dream_tyrant).toMatchObject({ metric: 'sleep', bar: 7 });
+    expect(by.the_dream_tyrant).toMatchObject({ metric: 'sleep', bar: 7.25 });
     expect(by.the_steel_wolf.beaten).toBe(day);                       // beaten today: the watcher leaves it alone
     expect(by.the_carouser.until).toBeGreaterThan(Date.now() + 19 * 3600_000);   // running: it resolves on its own
   });
@@ -11698,11 +11698,11 @@ test.describe('CF · Weekly step bosses (W1070)', () => {
     localStorage.setItem('hb_leaderboard', JSON.stringify(s));
   }, nights);
 
-  test('W1071/W1182 — a C-rank week of three 7h nights brings the Lullaby Wraith down by itself; a 6.9h night does not count; B, A and S stand', async ({ page }) => {
-    await week(page, { points: 600, sleep: { '2026-10-18': 7, '2026-10-19': 7.2, '2026-10-20': 6.9 } });
-    expect(await page.evaluate(() => (window as any).__weekBoss.nights(null, 7))).toBe(2);
+  test('W1071/W1182/W1497 — a C-rank week of three 7h 15m nights brings the Lullaby Wraith down by itself; a 7.2h night does not count; B, A and S stand', async ({ page }) => {
+    await week(page, { points: 600, sleep: { '2026-10-18': 7.25, '2026-10-19': 7.4, '2026-10-20': 7.2 } });
+    expect(await page.evaluate(() => (window as any).__weekBoss.nights(null, 7.25))).toBe(2);
     expect(await sleepKills(page)).toEqual([0, 0, 0, 0]);
-    await setSleep(page, { '2026-10-20': 7 });
+    await setSleep(page, { '2026-10-20': 7.25 });
     expect(await tick(page)).toBe(1);
     expect(await sleepKills(page)).toEqual([1, 0, 0, 0]);
     expect(await kills(page)).toEqual([0, 0, 0, 0, 0, 0]);   // no steps: the step bosses stand
@@ -11756,7 +11756,7 @@ test.describe('CF · Weekly step bosses (W1070)', () => {
       return c ? { mode: (c.querySelector('.bcard-mode') || {} as any).textContent, cond: (c.querySelector('.bcard-cond') || {} as any).textContent,
         label: (c.querySelector('.bcard-progress-label') || {} as any).textContent, bar: !!c.querySelector('.bcard-wk') } : null;
     });
-    expect(await card()).toEqual({ mode: 'WEEKLY', cond: '2 / 3 nights of 7h this week', label: '2 / 3 nights', bar: true });
+    expect(await card()).toEqual({ mode: 'WEEKLY', cond: '2 / 3 nights of 7h 15m this week', label: '2 / 3 nights', bar: true });
     const note = await page.evaluate(async () => {
       (document.querySelector('#bosses-list .bcard[data-boss="the_lullaby_wraith"]') as HTMLElement).click();
       await new Promise((r) => setTimeout(r, 400));
