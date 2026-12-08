@@ -1,0 +1,87 @@
+{
+  "character": "boss_20",
+  "source": "assets/arena/boss_20.webp",
+  "size": [
+    582,
+    900
+  ],
+  "order_back_to_front": [
+    "body",
+    "cloak",
+    "head",
+    "shield",
+    "hand"
+  ],
+  "layers": {
+    "body": {
+      "file": "body.png",
+      "box": {
+        "x0": 100,
+        "x1": 581,
+        "y0": 0,
+        "y1": 875
+      },
+      "pivot": [
+        300,
+        480
+      ],
+      "parent": null
+    },
+    "cloak": {
+      "file": "cloak.png",
+      "box": {
+        "x0": 390,
+        "x1": 571,
+        "y0": 470,
+        "y1": 810
+      },
+      "pivot": [
+        400,
+        480
+      ],
+      "parent": null
+    },
+    "head": {
+      "file": "head.png",
+      "box": {
+        "x0": 255,
+        "x1": 351,
+        "y0": 14,
+        "y1": 122
+      },
+      "pivot": [
+        300,
+        120
+      ],
+      "parent": null
+    },
+    "shield": {
+      "file": "shield.png",
+      "box": {
+        "x0": 92,
+        "x1": 292,
+        "y0": 88,
+        "y1": 700
+      },
+      "pivot": [
+        200,
+        400
+      ],
+      "parent": null
+    },
+    "hand": {
+      "file": "hand.png",
+      "box": {
+        "x0": 262,
+        "x1": 345,
+        "y0": 255,
+        "y1": 330
+      },
+      "pivot": [
+        320,
+        290
+      ],
+      "parent": null
+    }
+  }
+}

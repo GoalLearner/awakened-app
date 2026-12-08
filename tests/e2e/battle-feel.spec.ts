@@ -274,7 +274,7 @@ test.describe('battle feel (Phase 2, Rive) @390x844 touch', () => {
       }
       return { ids: m.characters, files };
     });
-    expect(got.ids).toEqual(['eternal_juggernaut', 'avatar-base', 'first_awakened', 'first_awakened_unbound', 'gatewarden', 'foe_aggressor', 'foe_sentinel', 'foe_trickster']);   // W1491 — floor 100; W1492 — Co-op Gate 1; W1493 — the Ascent's regular foes
+    expect(got.ids).toEqual(['eternal_juggernaut', 'avatar-base', 'first_awakened', 'first_awakened_unbound', 'gatewarden', 'foe_aggressor', 'foe_sentinel', 'foe_trickster', 'boss_10', 'boss_20', 'boss_30', 'boss_40', 'boss_50', 'boss_60', 'boss_70', 'boss_80', 'boss_90']);   // W1491 — floor 100; W1492 — Co-op Gate 1; W1493 — the Ascent's regular foes; W1494 — its bosses 10-90
     for (const id of got.ids) { expect(got.files[id].ok).toBe(true); expect(got.files[id].magic).toBe('RIVE'); expect(got.files[id].kb).toBeGreaterThan(50); }
   });
 

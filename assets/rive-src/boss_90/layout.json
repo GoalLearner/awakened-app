@@ -1,0 +1,72 @@
+{
+  "character": "boss_90",
+  "source": "assets/arena/boss_90.webp",
+  "size": [
+    535,
+    900
+  ],
+  "order_back_to_front": [
+    "body",
+    "head",
+    "crook",
+    "lantern"
+  ],
+  "layers": {
+    "body": {
+      "file": "body.png",
+      "box": {
+        "x0": 5,
+        "x1": 509,
+        "y0": 3,
+        "y1": 891
+      },
+      "pivot": [
+        250,
+        500
+      ],
+      "parent": null
+    },
+    "head": {
+      "file": "head.png",
+      "box": {
+        "x0": 151,
+        "x1": 321,
+        "y0": 3,
+        "y1": 215
+      },
+      "pivot": [
+        240,
+        230
+      ],
+      "parent": null
+    },
+    "crook": {
+      "file": "crook.png",
+      "box": {
+        "x0": 346,
+        "x1": 462,
+        "y0": 1,
+        "y1": 229
+      },
+      "pivot": [
+        378,
+        215
+      ],
+      "parent": null
+    },
+    "lantern": {
+      "file": "lantern.png",
+      "box": {
+        "x0": 2,
+        "x1": 96,
+        "y0": 135,
+        "y1": 398
+      },
+      "pivot": [
+        44,
+        140
+      ],
+      "parent": null
+    }
+  }
+}

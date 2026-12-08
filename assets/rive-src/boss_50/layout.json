@@ -1,0 +1,72 @@
+{
+  "character": "boss_50",
+  "source": "assets/arena/boss_50.webp",
+  "size": [
+    476,
+    900
+  ],
+  "order_back_to_front": [
+    "body",
+    "head",
+    "arm_f",
+    "sword"
+  ],
+  "layers": {
+    "body": {
+      "file": "body.png",
+      "box": {
+        "x0": 98,
+        "x1": 450,
+        "y0": 133,
+        "y1": 899
+      },
+      "pivot": [
+        290,
+        480
+      ],
+      "parent": null
+    },
+    "head": {
+      "file": "head.png",
+      "box": {
+        "x0": 208,
+        "x1": 398,
+        "y0": 0,
+        "y1": 204
+      },
+      "pivot": [
+        260,
+        190
+      ],
+      "parent": null
+    },
+    "arm_f": {
+      "file": "arm_f.png",
+      "box": {
+        "x0": 345,
+        "x1": 400,
+        "y0": 200,
+        "y1": 484
+      },
+      "pivot": [
+        370,
+        210
+      ],
+      "parent": null
+    },
+    "sword": {
+      "file": "sword.png",
+      "box": {
+        "x0": 2,
+        "x1": 475,
+        "y0": 381,
+        "y1": 807
+      },
+      "pivot": [
+        365,
+        490
+      ],
+      "parent": null
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "character": "boss_60",
+  "source": "assets/arena/boss_60.webp",
+  "size": [
+    550,
+    900
+  ],
+  "order_back_to_front": [
+    "body",
+    "head",
+    "arm_n"
+  ],
+  "layers": {
+    "body": {
+      "file": "body.png",
+      "box": {
+        "x0": 15,
+        "x1": 549,
+        "y0": 0,
+        "y1": 899
+      },
+      "pivot": [
+        300,
+        500
+      ],
+      "parent": null
+    },
+    "head": {
+      "file": "head.png",
+      "box": {
+        "x0": 214,
+        "x1": 345,
+        "y0": 6,
+        "y1": 176
+      },
+      "pivot": [
+        290,
+        165
+      ],
+      "parent": null
+    },
+    "arm_n": {
+      "file": "arm_n.png",
+      "box": {
+        "x0": 0,
+        "x1": 246,
+        "y0": 237,
+        "y1": 329
+      },
+      "pivot": [
+        225,
+        255
+      ],
+      "parent": null
+    }
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "character": "boss_70",
+  "source": "assets/arena/boss_70.webp",
+  "size": [
+    592,
+    900
+  ],
+  "order_back_to_front": [
+    "body",
+    "cape",
+    "head",
+    "guard",
+    "sword",
+    "hand"
+  ],
+  "layers": {
+    "body": {
+      "file": "body.png",
+      "box": {
+        "x0": 88,
+        "x1": 501,
+        "y0": 0,
+        "y1": 892
+      },
+      "pivot": [
+        300,
+        500
+      ],
+      "parent": null
+    },
+    "cape": {
+      "file": "cape.png",
+      "box": {
+        "x0": 400,
+        "x1": 591,
+        "y0": 560,
+        "y1": 884
+      },
+      "pivot": [
+        405,
+        560
+      ],
+      "parent": null
+    },
+    "head": {
+      "file": "head.png",
+      "box": {
+        "x0": 243,
+        "x1": 355,
+        "y0": 20,
+        "y1": 215
+      },
+      "pivot": [
+        300,
+        210
+      ],
+      "parent": null
+    },
+    "guard": {
+      "file": "guard.png",
+      "box": {
+        "x0": 105,
+        "x1": 235,
+        "y0": 430,
+        "y1": 494
+      },
+      "pivot": [
+        185,
+        425
+      ],
+      "parent": null
+    },
+    "sword": {
+      "file": "sword.png",
+      "box": {
+        "x0": 38,
+        "x1": 225,
+        "y0": 294,
+        "y1": 885
+      },
+      "pivot": [
+        185,
+        425
+      ],
+      "parent": null
+    },
+    "hand": {
+      "file": "hand.png",
+      "box": {
+        "x0": 160,
+        "x1": 206,
+        "y0": 400,
+        "y1": 448
+      },
+      "pivot": [
+        185,
+        425
+      ],
+      "parent": null
+    }
+  }
+}

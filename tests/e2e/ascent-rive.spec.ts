@@ -9,6 +9,10 @@
  *   - a swing that names one of its moves fires that move's own trigger, and a real trade fires one of them
  *   - the real runtime loads each rig with exactly those inputs
  *
+ * W1494 (batches B and C, owner 12/08 "do 1-99"): the bosses of floors 10 to 90 the same way. Each boss's rig id is its
+ * picture's name (assets/arena/boss_N.webp), and its kit is its boss archetype's (10 Strength, 20 Sentinel, 30 Juggernaut,
+ * 40 Trickster, 50 Glass Cannon, 60 Strength, 70 Balanced, 80 Sentinel, 90 Trickster).
+ *
  * FEEL_SHOTS=<dir> also writes screenshots.
  */
 import { test, expect, Page } from '@playwright/test';
@@ -19,6 +23,15 @@ const FOES: { floor: number; id: string; moves: string[] }[] = [
   { floor: 6, id: 'foe_aggressor', moves: ['cleave', 'sunder', 'slash', 'focus'] },
   { floor: 4, id: 'foe_sentinel', moves: ['arcanebolt', 'manaward', 'dispel', 'siphon'] },
   { floor: 5, id: 'foe_trickster', moves: ['arrowvolley', 'snapshot', 'tumble', 'flamearrow'] },
+  { floor: 10, id: 'boss_10', moves: ['cleave', 'sunder', 'slash', 'focus'] },
+  { floor: 20, id: 'boss_20', moves: ['arcanebolt', 'manaward', 'dispel', 'siphon'] },
+  { floor: 30, id: 'boss_30', moves: ['forcewave', 'manaward', 'dispel', 'shatterhex'] },
+  { floor: 40, id: 'boss_40', moves: ['arrowvolley', 'snapshot', 'tumble', 'flamearrow'] },
+  { floor: 50, id: 'boss_50', moves: ['oathstrike', 'cleave', 'slash', 'temper'] },
+  { floor: 60, id: 'boss_60', moves: ['cleave', 'sunder', 'slash', 'focus'] },
+  { floor: 70, id: 'boss_70', moves: ['slash', 'guard', 'focus', 'lunge'] },
+  { floor: 80, id: 'boss_80', moves: ['arcanebolt', 'manaward', 'dispel', 'siphon'] },
+  { floor: 90, id: 'boss_90', moves: ['arrowvolley', 'snapshot', 'tumble', 'flamearrow'] },
 ];
 
 async function boot(page: Page, floor: number, pts = 2400) {
@@ -74,7 +87,7 @@ const foeSpot = 'pkb-spot-b';
 test.describe('the Ascent foes in Rive @390x844 touch', () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: 3 });
 
-  test('the shipped manifest lists the three foe rigs, and each file is clean', async ({ page }) => {
+  test('the shipped manifest lists the foe and boss rigs, and each file is clean', async ({ page }) => {
     await page.goto('/');
     const got = await page.evaluate(async (ids) => {
       const m = await (await fetch('assets/rive/manifest.json', { cache: 'no-store' })).json();
@@ -99,7 +112,7 @@ test.describe('the Ascent foes in Rive @390x844 touch', () => {
             const self = this; self.src = o.src; self.fired = [] as string[];
             const mk = (n: string) => ({ name: n, value: 0, fire() { self.fired.push(n); } });
             self.ins = ['attack', 'heavyAttack', 'hit', 'crit', 'guard', 'cast', 'formChange', 'death', 'form']
-              .concat(/foe_/.test(o.src) ? own.map((m: string) => 'mv_' + m) : []).map(mk);
+              .concat(/(foe_|boss_)\w+\.riv/.test(o.src) ? own.map((m: string) => 'mv_' + m) : []).map(mk);
             self.resizeDrawingSurfaceToCanvas = () => {}; self.stateMachineInputs = () => self.ins; self.cleanup = () => {};
             const g = o.canvas.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(o.canvas.width / 4, o.canvas.height / 4, o.canvas.width / 2, o.canvas.height / 2);
             (o.canvas.classList.contains('bf-rive') ? w.__rigs : (w.__warm = w.__warm || [])).push(self); setTimeout(() => o.onLoad && o.onLoad(), 0);

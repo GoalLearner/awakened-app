@@ -17,6 +17,7 @@ import json
 import os
 import sys
 
+import cv2
 import numpy as np
 from PIL import Image
 
@@ -95,6 +96,144 @@ FOES = {
 }
 
 
+# Batches B and C: the bosses of floors 10 to 90 (assets/arena/boss_N.webp; the rig id is the picture's name)
+BOSSES = {
+    # a knight with a red war banner on its pole in his near hand, a sword low in his far hand
+    'boss_10': dict(
+        parts={
+            'sword_f': stroke([(398, 462), (430, 525), (470, 600), (505, 665), (542, 716)], 18),
+            'arm_f': [(385, 250), (420, 258), (434, 300), (430, 340), (432, 400), (437, 440), (434, 476), (400, 484), (380, 462), (378, 420), (383, 380), (378, 330), (370, 290)],
+            'head': [(236, 72), (258, 36), (298, 24), (340, 38), (364, 88), (358, 122), (334, 142), (320, 162), (282, 168), (254, 152), (236, 112)],
+            'banner': [(76, 0), (104, 0), (110, 86), (150, 92), (205, 116), (208, 250), (190, 330), (162, 362), (136, 352), (128, 420), (112, 470), (102, 560),
+                       (98, 618), (80, 606), (64, 520), (52, 420), (46, 300), (48, 180), (42, 98), (72, 88)],
+            'pole': stroke([(124, 340), (150, 500), (176, 700), (198, 866)], 14),
+        },
+        priority=['sword_f', 'arm_f', 'head', 'banner', 'pole'],
+        fill=['arm_f', 'head', 'banner'],
+        erase=['sword_f', 'pole'],
+        pivot={'sword_f': (405, 455), 'arm_f': (395, 255), 'head': (300, 160), 'banner': (118, 318), 'pole': (118, 318), 'body': (300, 500)},
+    ),
+    # a pale knight behind a great see-through shield, one hand lit blue, a cloak streaming behind
+    'boss_20': dict(
+        parts={
+            'hand': [(262, 262), (300, 255), (335, 268), (345, 290), (330, 320), (300, 330), (278, 318), (262, 295)],
+            'shield': [(95, 120), (150, 88), (200, 100), (250, 140), (292, 180), (290, 260), (275, 330), (258, 420), (240, 520), (215, 610), (180, 670),
+                       (140, 700), (115, 690), (100, 600), (92, 480), (90, 330), (92, 200)],
+            'head': [(255, 40), (275, 18), (310, 12), (340, 25), (352, 60), (348, 100), (330, 118), (290, 122), (262, 105), (252, 75)],
+            'cloak': [(400, 470), (450, 500), (500, 560), (530, 620), (560, 700), (578, 800), (540, 810), (490, 790), (450, 760), (420, 700), (400, 600), (390, 520)],
+        },
+        priority=['hand', 'shield', 'head', 'cloak'],
+        fill=['hand', 'shield', 'head'],
+        pivot={'hand': (320, 290), 'shield': (200, 400), 'head': (300, 120), 'cloak': (400, 480), 'body': (300, 480)},
+    ),
+    # a hulking iron golem, a huge fist hanging on the near side, a bare skeletal far arm
+    'boss_30': dict(
+        parts={
+            'arm_n': [(10, 205), (60, 175), (115, 195), (150, 250), (162, 330), (160, 420), (152, 500), (156, 560), (132, 588), (60, 584), (18, 552), (4, 480), (0, 380), (0, 280)],
+            'arm_f': [(372, 250), (420, 234), (446, 290), (476, 350), (502, 410), (534, 488), (538, 562), (500, 578), (462, 562), (456, 500), (438, 452), (408, 392), (380, 334), (364, 292)],
+            'head': [(318, 12), (360, 0), (402, 18), (422, 70), (416, 120), (380, 138), (340, 128), (318, 82)],
+        },
+        priority=['arm_n', 'arm_f', 'head'],
+        fill=['arm_n', 'arm_f', 'head'],
+        pivot={'arm_n': (80, 200), 'arm_f': (405, 255), 'head': (370, 130), 'body': (260, 480)},
+    ),
+    # a hooded wraith in violet mist, a long blade held low toward the hunter
+    'boss_40': dict(
+        parts={
+            'sword': stroke([(305, 392), (270, 428), (230, 470), (180, 520), (130, 568), (80, 610)], 18),
+            'hand': [(252, 392), (300, 380), (312, 420), (290, 445), (258, 440)],
+            'head': [(262, 30), (290, 5), (330, 0), (370, 30), (382, 90), (378, 130), (340, 150), (290, 150), (262, 110)],
+            'arm_f': [(398, 300), (420, 330), (432, 400), (436, 470), (410, 475), (400, 420), (392, 360)],
+        },
+        priority=['sword', 'hand', 'head', 'arm_f'],
+        fill=['hand', 'head', 'arm_f'],
+        erase=['sword'],
+        pivot={'sword': (280, 415), 'hand': (280, 415), 'head': (320, 150), 'arm_f': (405, 305), 'body': (300, 500)},
+    ),
+    # a warrior of cracked ember-lit stone, a head of fire, a greatsword held low across him
+    'boss_50': dict(
+        parts={
+            'sword': stroke([(470, 384), (424, 438), (370, 488), (306, 540), (210, 622), (116, 706), (3, 806)], 36),
+            'arm_f': [(350, 200), (385, 215), (400, 300), (398, 380), (395, 460), (392, 510), (345, 512), (345, 450), (352, 380), (350, 300)],
+            'head': [(198, 120), (204, 60), (240, 36), (292, 34), (318, 0), (404, 0), (404, 42), (330, 92), (310, 140), (292, 194), (250, 204), (212, 175)],
+        },
+        priority=['sword', 'arm_f', 'head'],
+        fill=['arm_f', 'head'],
+        erase=['sword'],
+        pivot={'sword': (365, 490), 'arm_f': (370, 210), 'head': (260, 190), 'body': (290, 480)},
+    ),
+    # a gaunt figure bound in burning script, a ring of light at his head, one arm pointing at the hunter
+    'boss_60': dict(
+        parts={
+            'arm_n': [(0, 272), (40, 268), (90, 262), (150, 250), (210, 235), (245, 250), (248, 290), (200, 305), (150, 315), (100, 320), (60, 330), (30, 330), (0, 320)],
+            'head': [(214, 90), (225, 45), (258, 14), (290, 6), (320, 15), (338, 50), (345, 95), (335, 135), (318, 165), (290, 176), (258, 168), (232, 145)],
+        },
+        priority=['arm_n', 'head'],
+        fill=['arm_n', 'head'],
+        pivot={'arm_n': (225, 255), 'head': (290, 165), 'body': (300, 500)},
+    ),
+    # a crowned knight in gold filigree, a sun disc behind him, a greatsword point-down in his near hand, a long train
+    'boss_70': dict(
+        parts={
+            'sword': stroke([(215, 298), (200, 350), (185, 400), (175, 440), (160, 480), (130, 580), (100, 680), (70, 780), (40, 885)], 22),
+            'guard': [(105, 430), (150, 440), (200, 460), (235, 480), (230, 495), (190, 490), (150, 475), (110, 445)],
+            'hand': [(160, 400), (200, 400), (210, 440), (190, 450), (160, 440)],
+            'head': [(245, 60), (255, 20), (280, 40), (300, 60), (325, 40), (345, 80), (355, 120), (345, 170), (330, 200), (300, 215), (275, 200), (250, 160), (240, 110)],
+            'cape': [(400, 560), (430, 600), (470, 680), (520, 760), (580, 830), (592, 880), (520, 890), (470, 880), (430, 850), (410, 760), (400, 650)],
+        },
+        priority=['hand', 'sword', 'guard', 'head', 'cape'],
+        fill=['hand', 'guard', 'head'],
+        erase=['sword'],
+        pivot={'sword': (185, 425), 'guard': (185, 425), 'hand': (185, 425), 'head': (300, 210), 'cape': (405, 560), 'body': (300, 500)},
+    ),
+    # an armoured warden, a pointed helm before a great ring of light, a heavy gauntlet at his side
+    'boss_80': dict(
+        parts={
+            'arm_n': [(175, 365), (215, 355), (255, 380), (265, 440), (262, 500), (258, 560), (250, 605), (210, 610), (180, 580), (172, 520), (168, 450)],
+            'head': [(250, 20), (268, 8), (290, 60), (320, 100), (358, 120), (372, 170), (360, 220), (320, 250), (280, 245), (255, 200), (245, 140), (250, 80)],
+        },
+        priority=['arm_n', 'head'],
+        fill=['arm_n', 'head'],
+        pivot={'arm_n': (215, 365), 'head': (300, 245), 'body': (290, 500)},
+    ),
+    # a hooded harbinger in violet rags, a lit lantern hanging from his near hand, a crooked staff
+    'boss_90': dict(
+        parts={
+            'lantern': [(25, 135), (62, 135), (70, 190), (95, 212), (98, 392), (5, 402), (0, 232), (18, 200)],
+            'crook': [(345, 30), (372, 5), (422, 0), (452, 20), (464, 60), (452, 110), (432, 142), (402, 172), (388, 226), (366, 232), (360, 200), (380, 150),
+                      (396, 120), (382, 62), (350, 46)],
+            'head': [(150, 40), (185, 10), (240, 0), (290, 10), (320, 40), (322, 100), (300, 150), (260, 200), (210, 215), (180, 190), (165, 130)],
+        },
+        priority=['lantern', 'crook', 'head'],
+        fill=['head'],
+        erase=['crook'],
+        pivot={'lantern': (44, 140), 'crook': (378, 215), 'head': (240, 230), 'body': (250, 500)},
+    ),
+}
+FOES.update(BOSSES)
+
+
+def close_holes_solid(path, reach, front, src_alpha, thr=128):
+    """close_holes for a picture with a soft glow around it (the bosses of 60 to 90): only paint counts as body, the
+    faint haze around it is air. A part cut from over air leaves air (no painted smear where a loose outline went
+    round a head), and a gap is closed only between solid paint."""
+    lay = np.array(Image.open(path).convert('RGBA'))
+    lay[front & (src_alpha < thr), 3] = 0
+    solid = (lay[..., 3] >= thr).astype(np.uint8)
+    k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (reach, reach))
+    closed = cv2.morphologyEx(solid, cv2.MORPH_CLOSE, k)
+    flood = np.pad(1 - solid, 1, constant_values=1).astype(np.uint8)
+    mask = np.zeros((flood.shape[0] + 2, flood.shape[1] + 2), np.uint8)
+    cv2.floodFill(flood, mask, (0, 0), 2)
+    enclosed = (flood[1:-1, 1:-1] != 2) & (solid == 0)
+    hole = (((closed > 0) & (solid == 0)) | enclosed) & front
+    if hole.any():
+        filled = cv2.inpaint(np.ascontiguousarray(lay[..., :3]), hole.astype(np.uint8) * 255, 15, cv2.INPAINT_TELEA)
+        lay[hole, :3] = (filled[hole].astype(np.float32) * 0.8).astype(np.uint8)
+        lay[hole, 3] = 255
+    Image.fromarray(lay).save(path, optimize=True)
+
+
 def cut(cid):
     cfg = FOES[cid]
     D = os.path.join(SL.OUT, cid)
@@ -113,7 +252,16 @@ def cut(cid):
     for n in lay['order_back_to_front']:
         arr = np.array(Image.open(os.path.join(sd, n + '.png')).convert('RGBA'))
         Image.fromarray(arr).save(os.path.join(D, n + '.png'), optimize=True)
-        if n == 'body':
+        if n == 'body' and cid.startswith('boss_'):
+            src_a = np.array(Image.open(os.path.join(ROOT, src_rel)).convert('RGBA'))[..., 3]
+            front = np.zeros(src_a.shape, bool)
+            for f in cfg['priority']:
+                front |= np.array(Image.open(os.path.join(sd, f + '.png')).convert('RGBA'))[..., 3] > 0
+            for e in cfg.get('erase', ()):   # a weapon over air: taken out of the body, patched only where body lies behind
+                arr[np.array(Image.open(os.path.join(sd, e + '.png')).convert('RGBA'))[..., 3] > 0, 3] = 0
+            Image.fromarray(arr).save(os.path.join(D, n + '.png'), optimize=True)
+            close_holes_solid(os.path.join(D, n + '.png'), 61, front, src_a)
+        elif n == 'body':
             close_holes(os.path.join(D, n + '.png'), 31)
         layout['layers'][n] = dict(lay['layers'][n], file=n + '.png')
         layout['order_back_to_front'].append(n)
