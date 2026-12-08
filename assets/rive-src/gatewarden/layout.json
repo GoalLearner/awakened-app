@@ -1,0 +1,462 @@
+{
+  "character": "gatewarden",
+  "source": "assets/arena/boss_g1a/b/c.webp",
+  "size": [
+    840,
+    1000
+  ],
+  "order_back_to_front": [
+    "a_body",
+    "a_cape",
+    "a_head",
+    "a_arm",
+    "a_sword",
+    "b_body",
+    "b_caper",
+    "b_capel",
+    "b_head",
+    "b_grip",
+    "c_body",
+    "c_capel",
+    "c_cape",
+    "c_head",
+    "c_sword",
+    "c_hands",
+    "dk_a_body",
+    "dk_a_head",
+    "eyes_a",
+    "dk_a_arm",
+    "dk_b_body",
+    "dk_b_head",
+    "eyes_b",
+    "dk_b_grip",
+    "dk_c_body",
+    "dk_c_head",
+    "eyes_c",
+    "dk_c_hands",
+    "dust_a",
+    "dust_b"
+  ],
+  "layers": {
+    "a_body": {
+      "file": "a_body.png",
+      "box": {
+        "x0": 191,
+        "x1": 652,
+        "y0": 201,
+        "y1": 999
+      },
+      "pivot": [
+        425,
+        520
+      ],
+      "parent": null
+    },
+    "a_cape": {
+      "file": "a_cape.png",
+      "box": {
+        "x0": 553,
+        "x1": 682,
+        "y0": 587,
+        "y1": 842
+      },
+      "pivot": [
+        585,
+        585
+      ],
+      "parent": null
+    },
+    "a_head": {
+      "file": "a_head.png",
+      "box": {
+        "x0": 403,
+        "x1": 509,
+        "y0": 112,
+        "y1": 296
+      },
+      "pivot": [
+        455,
+        285
+      ],
+      "parent": null
+    },
+    "a_arm": {
+      "file": "a_arm.png",
+      "box": {
+        "x0": 179,
+        "x1": 305,
+        "y0": 351,
+        "y1": 550
+      },
+      "pivot": [
+        295,
+        352
+      ],
+      "parent": null
+    },
+    "a_sword": {
+      "file": "a_sword.png",
+      "box": {
+        "x0": 9,
+        "x1": 222,
+        "y0": 541,
+        "y1": 903
+      },
+      "pivot": [
+        190,
+        562
+      ],
+      "parent": null
+    },
+    "b_body": {
+      "file": "b_body.png",
+      "box": {
+        "x0": 252,
+        "x1": 590,
+        "y0": 224,
+        "y1": 985
+      },
+      "pivot": [
+        420,
+        620
+      ],
+      "parent": null
+    },
+    "b_caper": {
+      "file": "b_caper.png",
+      "box": {
+        "x0": 515,
+        "x1": 585,
+        "y0": 487,
+        "y1": 906
+      },
+      "pivot": [
+        560,
+        500
+      ],
+      "parent": null
+    },
+    "b_capel": {
+      "file": "b_capel.png",
+      "box": {
+        "x0": 215,
+        "x1": 323,
+        "y0": 498,
+        "y1": 904
+      },
+      "pivot": [
+        260,
+        500
+      ],
+      "parent": null
+    },
+    "b_head": {
+      "file": "b_head.png",
+      "box": {
+        "x0": 362,
+        "x1": 478,
+        "y0": 110,
+        "y1": 294
+      },
+      "pivot": [
+        420,
+        286
+      ],
+      "parent": null
+    },
+    "b_grip": {
+      "file": "b_grip.png",
+      "box": {
+        "x0": 353,
+        "x1": 493,
+        "y0": 422,
+        "y1": 999
+      },
+      "pivot": [
+        420,
+        480
+      ],
+      "parent": null
+    },
+    "c_body": {
+      "file": "c_body.png",
+      "box": {
+        "x0": 272,
+        "x1": 629,
+        "y0": 221,
+        "y1": 999
+      },
+      "pivot": [
+        420,
+        530
+      ],
+      "parent": null
+    },
+    "c_capel": {
+      "file": "c_capel.png",
+      "box": {
+        "x0": 215,
+        "x1": 317,
+        "y0": 313,
+        "y1": 838
+      },
+      "pivot": [
+        250,
+        310
+      ],
+      "parent": null
+    },
+    "c_cape": {
+      "file": "c_cape.png",
+      "box": {
+        "x0": 604,
+        "x1": 837,
+        "y0": 400,
+        "y1": 788
+      },
+      "pivot": [
+        615,
+        340
+      ],
+      "parent": null
+    },
+    "c_head": {
+      "file": "c_head.png",
+      "box": {
+        "x0": 370,
+        "x1": 472,
+        "y0": 115,
+        "y1": 294
+      },
+      "pivot": [
+        420,
+        286
+      ],
+      "parent": null
+    },
+    "c_sword": {
+      "file": "c_sword.png",
+      "box": {
+        "x0": 288,
+        "x1": 673,
+        "y0": 156,
+        "y1": 501
+      },
+      "pivot": [
+        375,
+        418
+      ],
+      "parent": null
+    },
+    "c_hands": {
+      "file": "c_hands.png",
+      "box": {
+        "x0": 325,
+        "x1": 421,
+        "y0": 378,
+        "y1": 452
+      },
+      "pivot": [
+        375,
+        418
+      ],
+      "parent": null
+    },
+    "dk_a_body": {
+      "file": "dk_a_body.png",
+      "box": {
+        "x0": 191,
+        "x1": 652,
+        "y0": 201,
+        "y1": 999
+      },
+      "pivot": [
+        425.0,
+        520.0
+      ],
+      "parent": null
+    },
+    "dk_a_head": {
+      "file": "dk_a_head.png",
+      "box": {
+        "x0": 403,
+        "x1": 509,
+        "y0": 112,
+        "y1": 296
+      },
+      "pivot": [
+        455.0,
+        285.0
+      ],
+      "parent": null
+    },
+    "eyes_a": {
+      "file": "eyes_a.png",
+      "box": {
+        "x0": 439,
+        "x1": 475,
+        "y0": 205,
+        "y1": 213
+      },
+      "pivot": [
+        455.0,
+        285.0
+      ],
+      "parent": null
+    },
+    "dk_a_arm": {
+      "file": "dk_a_arm.png",
+      "box": {
+        "x0": 179,
+        "x1": 305,
+        "y0": 351,
+        "y1": 550
+      },
+      "pivot": [
+        295.0,
+        352.0
+      ],
+      "parent": null
+    },
+    "dk_b_body": {
+      "file": "dk_b_body.png",
+      "box": {
+        "x0": 253,
+        "x1": 589,
+        "y0": 227,
+        "y1": 998
+      },
+      "pivot": [
+        420.0,
+        620.0
+      ],
+      "parent": null
+    },
+    "dk_b_head": {
+      "file": "dk_b_head.png",
+      "box": {
+        "x0": 362,
+        "x1": 477,
+        "y0": 110,
+        "y1": 294
+      },
+      "pivot": [
+        420.0,
+        286.0
+      ],
+      "parent": null
+    },
+    "eyes_b": {
+      "file": "eyes_b.png",
+      "box": {
+        "x0": 400,
+        "x1": 438,
+        "y0": 200,
+        "y1": 204
+      },
+      "pivot": [
+        420.0,
+        286.0
+      ],
+      "parent": null
+    },
+    "dk_b_grip": {
+      "file": "dk_b_grip.png",
+      "box": {
+        "x0": 353,
+        "x1": 493,
+        "y0": 422,
+        "y1": 989
+      },
+      "pivot": [
+        420.0,
+        480.0
+      ],
+      "parent": null
+    },
+    "dk_c_body": {
+      "file": "dk_c_body.png",
+      "box": {
+        "x0": 272,
+        "x1": 629,
+        "y0": 221,
+        "y1": 999
+      },
+      "pivot": [
+        420.0,
+        530.0
+      ],
+      "parent": null
+    },
+    "dk_c_head": {
+      "file": "dk_c_head.png",
+      "box": {
+        "x0": 370,
+        "x1": 472,
+        "y0": 115,
+        "y1": 294
+      },
+      "pivot": [
+        420.0,
+        286.0
+      ],
+      "parent": null
+    },
+    "eyes_c": {
+      "file": "eyes_c.png",
+      "box": {
+        "x0": 383,
+        "x1": 440,
+        "y0": 144,
+        "y1": 233
+      },
+      "pivot": [
+        420.0,
+        286.0
+      ],
+      "parent": null
+    },
+    "dk_c_hands": {
+      "file": "dk_c_hands.png",
+      "box": {
+        "x0": 325,
+        "x1": 421,
+        "y0": 378,
+        "y1": 452
+      },
+      "pivot": [
+        375.0,
+        418.0
+      ],
+      "parent": null
+    },
+    "dust_a": {
+      "file": "dust_a.png",
+      "box": {
+        "x0": 0,
+        "x1": 219,
+        "y0": 1,
+        "y1": 218
+      },
+      "pivot": [
+        110.0,
+        110.0
+      ],
+      "parent": null
+    },
+    "dust_b": {
+      "file": "dust_b.png",
+      "box": {
+        "x0": 0,
+        "x1": 219,
+        "y0": 2,
+        "y1": 218
+      },
+      "pivot": [
+        110.0,
+        110.0
+      ],
+      "parent": null
+    }
+  }
+}

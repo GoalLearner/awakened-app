@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.5';   // 4.0.5 (W1490, owner 2026-12-07 "once all is done raise the version and build 761"): co-op plays like the Ascent (W1488), cheaper E-B relic upgrades (W1489), holiday bosses 2 XP (W1487); 4.0.4 was approved, its train closed. 4.0.4 (W1458, owner 2026-12-05 "yes do a test build"): the battle feel test build (4.0.3 was approved, its train closed). 4.0.3 (W1453, owner 2026-12-04 "add the star prompt"): Apple's star sheet in the iOS app. 4.0.2 (W1448, owner 2026-12-04 "Yes build" 727 as 4.0.2): floor 103 eased, the Collection Log counts all 75 relics. 4.0.1 (W1432): floor 103, Eternal Form, the Ascent's music on by default. 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.5-w1491';   // 4.0.5
+  const APP_BUILD_TAG = '4.0.5-w1492';   // 4.0.5
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -25931,6 +25931,7 @@
         fb.className = 'ct-foes n' + mains.length + (sps.length ? ' has-sp' : '');
         fb.innerHTML = sps.map((fo) => '<div class="ct-foe sp" id="ct-foe-' + _ctFKey(fo.id) + '"><div class="ct-spr">' + _ctImg(_ctFoeArt(fo, 0, v)) + '</div></div>').join('') +
           mains.map((fo, i) => '<div class="ct-foe" id="ct-foe-' + _ctFKey(fo.id) + '"><div class="ct-spr">' + _ctImg(_ctFoeArt(fo, i, v)) + '</div></div>').join('');
+        _ctRigMount(fb, mains);
       }
       if (fp) fp.innerHTML = mains.concat(sps).map((fo) => '<div class="ct-fpl' + (fo.kind === 'spawn' ? ' sp' : '') + '" id="ct-fp-' + _ctFKey(fo.id) + '">' +
         '<div class="ct-fpn"><span class="nm">' + esc(_ctFoeName(fo)) + '</span>' + (fo.kind !== 'spawn' && (fo.forms | 0) > 1 ? '<span class="ct-pips" aria-label="Phase">' + '<i></i>'.repeat(fo.forms | 0) + '</span>' : '') + '</div>' +
@@ -26056,6 +26057,37 @@
       const hr = document.getElementById('ct-stand-h' + s); if (hr) hr.classList.toggle('tgt', on);
     });
   }
+  // W1492 — a boss with a Rive rig (lib/fighterRive.js; Gate 1's Gatewarden, assets/rive/gatewarden.riv). Its stance
+  // and the hunter it faces are number inputs, its moves and reactions triggers. With no rig (not in the manifest, no
+  // WebGL, still loading) every call here does nothing and the pictures play as before.
+  const CT_RIG_STANCE = { oathstrike: 0, slash: 1, cleave: 2 };   // 0 = the planted sword (its own picture), 1 = the thrust, 2 = raised
+  const CT_RIG_IMPACT = { slash: 340, cleave: 420, oathstrike: 560 };   // ms from a move's start to its blow (the rig's frames 20 / 25 / 33)
+  function _ctFoeSpot(ref) { return ref && ref.slice(0, 2) === 'f:' ? document.querySelector('#ct-foe-' + _ctFKey(ref.slice(2)) + ':not(.sp)') : null; }
+  function _ctRigFire(ref, name) { const sp = _ctFoeSpot(ref); return !!(sp && window.FighterRive && FighterRive.fire(sp, name)); }
+  // his stance and the way he faces: a move's own stance; the hunter he means (you stand on the left, your ally on the right)
+  function _ctRigAim(sp, moveId, target) {
+    const FR = window.FighterRive; if (!FR || !sp) return;
+    if (CT_RIG_STANCE[moveId] != null) FR.set(sp, 'stance', CT_RIG_STANCE[moveId]);
+    const seat = _ctTgtSeat(target);
+    if (seat === 0 || seat === 1) FR.set(sp, 'aim', seat === _ctYou() ? 0 : 1);
+    else if (seat === 'both') FR.set(sp, 'aim', 0);
+  }
+  function _ctRigMount(row, mains) {
+    const FR = window.FighterRive; if (!FR || !row) return;
+    try {
+      FR.mount(row);
+      mains.forEach((fo) => { const sp = _ctFoeSpot('f:' + fo.id); if (sp) FR.set(sp, 'form', Math.max(1, fo.form | 0)); });   // a rejoin mid-fight meets its form
+    } catch (_) {}
+  }
+  // a boss's move: its own animation, and the ms until its blow lands (0 = no rig: the plain lunge)
+  function _ctRigMove(ref, e) {
+    const id = String((e && e.moveId) || ''), sp = _ctFoeSpot(ref);
+    if (!id || !sp || !window.FighterRive || !FighterRive.has(sp, 'mv_' + id)) return 0;
+    try { _ctRigAim(sp, id, e.target); } catch (_) {}   // the intent set both already; a resync between may not have
+    if (!_ctRigFire(ref, 'mv_' + id)) return 0;
+    _ctActor(ref);
+    return CT_RIG_IMPACT[id] || 400;
+  }
   // A boss with stances (CT_FLOORS poses: move id -> picture) shows the one for the move it is about to make, so its
   // pose is the tell; staggered or between moves it shows its own picture
   function _ctPose(list) {
@@ -26065,6 +26097,13 @@
       if (_ctDown(fo)) return;
       const it = (list || []).find((x) => x && String(x.foeId != null ? x.foeId : (x.t === 'intent' ? x.who : fo.id)) === String(fo.id));
       const want = 'assets/arena/' + ((it && !it.stunned && poses[it.moveId]) || _ctFoeArt(fo, i, v)) + '.webp';
+      const sp = _ctFoeSpot('f:' + fo.id);
+      if (sp && window.FighterRive) {
+        try {
+          if (it && !it.stunned) _ctRigAim(sp, it.moveId, it.target);
+          if (!it || it.stunned || CT_RIG_STANCE[it.moveId] == null) FighterRive.set(sp, 'stance', 0);   // staggered or between moves: planted
+        } catch (_) {}
+      }
       const img = document.querySelector('#ct-foe-' + _ctFKey(fo.id) + ' .ct-spr img');
       if (!img || img.getAttribute('src') === want) return;
       img.setAttribute('src', want);
@@ -26459,6 +26498,7 @@
     if (amt > 0) _ctFloat(ref, amt.toLocaleString('en-US'), ref.charAt(0) === 'h' ? 'foe' : 'you', cls);
     _ctFlash(_ctRefEl(ref), 'ct-hit');
     if (ref.charAt(0) === 'h') _ctStandFx(ref, 'ct-flinch');
+    else if (amt > 0) _ctRigFire(ref, cls === 'crit' ? 'crit' : 'hit');
     try { _hapticTick(ref === 'h' + _ctYou() ? 'MEDIUM' : 'LIGHT'); } catch (_) {}
   }
   function _ctActor(ref) {
@@ -26488,7 +26528,7 @@
           else _ctSay(wn(who) + (mv ? ' — ' + mv : '') + (amt ? ' for ' + n(amt) : '') + (e.armored ? ', armored' : ''));
         };
         if (e.ult && fromH) return _ctUltBeat(who, tg, e, say);   // W1488 — the ultimate's cut-in, then its blow
-        const wait = _ctSwing(who, _ctAtkFam(e));
+        const wait = (!fromH && _ctRigMove(who, e)) || _ctSwing(who, _ctAtkFam(e));
         _ctAfter(_ctMs(wait), () => {
           _ctStrikeFx(who, tg, e);
           _ctHurt(tg, amt, e.hp, e.crit ? 'crit' : '');
@@ -26498,7 +26538,7 @@
         return 650 + wait;
       }
       case 'miss':
-        _ctActor(who);
+        if (!_ctRigMove(who, e)) _ctActor(who);
         _ctToast(e.dodged ? 'DODGED' : 'MISS', 'miss');
         _ctSay(wn(who) + (mv ? ' — ' + mv : '') + ' misses');
         try { _audCue('miss_dodge'); } catch (_) {}
@@ -26580,6 +26620,7 @@
         _ctSay(me(tg) ? 'You are out.' : wn(tg) + ' is out.');
         return 900;
       case 'stagger':
+        _ctRigFire(tg, 'stagger');
         _ctToast('STAGGERED', 'cau');
         _ctSay(wn(tg) + ' is staggered.');
         return 800;
@@ -26608,6 +26649,8 @@
         return 900;
       case 'form': {
         const root = document.querySelector('#arena-body .ct-bt'), f = e.form | 0;
+        const rig = _ctFoeSpot(who.charAt(0) === 'f' ? who : 'f:' + ((_ctFoes(_ct.view).find((x) => x.kind !== 'spawn') || {}).id));
+        if (rig && window.FighterRive) { try { FighterRive.set(rig, 'form', Math.max(1, f)); FighterRive.fire(rig, 'formChange'); } catch (_) {} }
         if (root) {
           const el = document.createElement('div');
           el.className = 'pkb2-ovl pkb2-phase';
@@ -26656,7 +26699,8 @@
         return 0;   // a status taking hold: the plates show it when the round settles
       case 'ko': {
         const el = _ctRefEl(tg); if (el) el.classList.add('ko');
-        if (tg.charAt(0) === 'f') { const fo = _ctFoes(_ct.view).find((f) => 'f:' + f.id === tg); if (fo) { fo.alive = false; fo.hp = 0; } _ctIntentPaint(_ct.intent); }
+        if (tg.charAt(0) === 'f') { _ctRigFire(tg, 'death');   // the rig falls before the boss fades (styles.css holds the fade)
+          const fo = _ctFoes(_ct.view).find((f) => 'f:' + f.id === tg); if (fo) { fo.alive = false; fo.hp = 0; } _ctIntentPaint(_ct.intent); }
         else if (e.downed) { _ctToast('DOWN', 'crit'); if (el) el.classList.add('down'); const he = _ctStandEl(tg); if (he) he.classList.add('down'); }
         else { const he = _ctStandEl(tg); if (he) he.classList.add('out'); }
         _ctSay(wn(tg) + (me(tg) ? ' are down.' : ' is down.') + (e.downed && !me(tg) ? ' Lift them.' : ''));

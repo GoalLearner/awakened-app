@@ -1,5 +1,5 @@
 {
   "_readme": "Characters listed here have a Rive rig at assets/rive/<id>.riv. Add an id only after its .riv file is in this folder. RIVE_ASSET_GUIDE.md explains the rig contract.",
-  "characters": ["eternal_juggernaut", "avatar-base", "first_awakened", "first_awakened_unbound"],
+  "characters": ["eternal_juggernaut", "avatar-base", "first_awakened", "first_awakened_unbound", "gatewarden"],
   "rewards": ["relic_reveal", "rank_up", "strike", "logo", "showcase", "shadow", "flame", "hunter_idle", "shadow_wisp", "payout", "levelup", "xpbar", "ob_mark", "ob_wolf", "ob_relic", "ob_gate", "aura_motes", "aura_embers", "aura_storm", "aura_void", "aura_stardust", "lb_leader", "lb_leader_bare", "lb_ring_silver", "lb_ring_bronze", "lb_climb", "lb_stamp", "lb_aura_motes", "lb_aura_embers", "lb_aura_storm", "lb_aura_void", "lb_aura_stardust", "mythic_aura_nightfall_blade", "mythic_aura_reverie_staff", "mythic_aura_vigil_bow", "mythic_aura_signet_of_the_second_awakened", "mythic_aura_gatewarden_helm", "mythic_seal"]
 }

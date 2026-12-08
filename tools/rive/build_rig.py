@@ -114,6 +114,9 @@ RIGS = {
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import fa_rigs   # noqa: E402
 RIGS.update(fa_rigs.RIGS)
+# co-op Gate 1: The Gatewarden, three stances in one rig (gw_rigs.py)
+import gw_rigs   # noqa: E402
+RIGS.update(gw_rigs.RIGS)
 
 # ----------------------------------------------------------------------------------------------------------------
 # The animations, 60 fps. Tracks: (bone or 'body', prop) -> [(frame, value, ease)].
@@ -127,6 +130,8 @@ RIGS.update(fa_rigs.RIGS)
 def anims_for(cid):
     if cid in fa_rigs.RIGS:
         return fa_rigs.anims(cid)
+    if cid in gw_rigs.RIGS:
+        return gw_rigs.anims(cid)
     f = RIGS[cid]['facing']          # +1 faces right, -1 faces left: "toward the foe" is f * something
     J = cid == 'eternal_juggernaut'
     # the striking arm: the one nearer the foe (the Juggernaut's raised left fist; the hunter's right arm)
@@ -353,8 +358,11 @@ class Rig:
         self.ids = {}
         self.n = 10
         # the state machine's triggers: every fighter's eight, and one per move the rig animates on its own (mv_<id>)
-        self.triggers = TRIGGERS + ['mv_' + m for m in self.spec.get('moves', [])]
+        self.triggers = TRIGGERS + ['mv_' + m for m in self.spec.get('moves', [])] + list(self.spec.get('extra_triggers', []))
         self.img_local = {}
+        self.node_local = {}
+        self.preview_inputs = {}   # number inputs' starting values for a preview capture (--set)
+        self.preview_states = {}
         # world transforms of every bone at rest
         self.world = {}
         for name, (par, kind, s, e) in self.spec['bones'].items():
@@ -590,6 +598,15 @@ class Rig:
         def emit(items, path, depth):
             pad = '  ' * depth
             for it in items:
+                if it[0] == 'node':
+                    nm, kids = it[1], it[2]
+                    ox, oy = it[3] if len(it) > 3 else (0, 0)
+                    op = self.spec.get('op', {}).get('node:' + nm, 1.0)
+                    self.node_local[nm] = (ox, oy)
+                    L.append('%s<Node x="%s" y="%s"%s name="%s" id="%s">' % (pad, fmt(ox), fmt(oy), '' if op == 1.0 else ' opacity="%s"' % fmt(op), nm, self.id('tnode:' + nm)))
+                    emit(kids, path, depth + 1)
+                    L.append('%s</Node>' % pad)
+                    continue
                 if it[0] == 'img':
                     layer = it[1]
                     Mw_parent = self.parent_world(path)
@@ -622,38 +639,72 @@ class Rig:
         emit(self.spec['tree'], [], 1)
         L.append('</Node>')
 
-        # every property any animation keys, with its rest value, so each animation can key all of them
+        # every property any animation keys, with its rest value, so each animation can key all of them (the body's
+        # animations; an animation with a 'layer' belongs to one of the spec's extra state machine layers)
+        body_anims = {k: v for k, v in A.items() if not v.get('layer')}
         rest = {}
-        for an in A.values():
+        for an in body_anims.values():
             for (tgt, prop) in an['tracks']:
                 rest[(tgt, prop)] = self.rest_value(tgt, prop)
 
         # the state machine
         TR = self.triggers
-        names = ['idle'] + TR
+        idle2 = 'idle2' in body_anims and not preview   # a second idle, for the fighter's later form (form >= idle2_form)
+        names = ['idle'] + (['idle2'] if idle2 else []) + TR
+        sets = dict(self.spec.get('inputs', {}))
+        sets.update(self.preview_inputs or {})
         L.append('<StateMachine name="Battle" id="%s">' % sm)
         for t in TR:
             L.append('  <StateMachineTrigger name="%s" id="%s"/>' % (t, self.id('in:' + t)))
-        L.append('  <StateMachineNumber name="form" value="0" id="%s"/>' % self.id('in:form'))
+        L.append('  <StateMachineNumber name="form" value="%s" id="%s"/>' % (fmt(sets.get('form', 0)), self.id('in:form')))
+        for nm in self.spec.get('inputs', {}):
+            if nm == 'form': continue
+            L.append('  <StateMachineNumber name="%s" value="%s" id="%s"/>' % (nm, fmt(sets.get(nm, 0)), self.id('in:' + nm)))
+
+        def cond_xml(conds):
+            return ''.join('<TransitionNumberCondition inputId="%s" opValue="%s" value="%s"/>' % (self.id('in:' + i), op, fmt(v)) for i, op, v in conds)
         L.append('  <StateMachineLayer name="Body" id="%s">' % self.id('layer'))
         L.append('    <AnyState x="0" y="-160" id="%s"/>' % self.id('st:any'))
         L.append('    <ExitState x="900" y="-160" id="%s"/>' % self.id('st:exit'))
         first = preview or 'idle'
         L.append('    <EntryState x="0" y="0" id="%s"><StateTransition stateToId="%s"/></EntryState>' % (self.id('st:entry'), self.id('st:' + first)))
+        f2 = self.spec.get('idle2_form', 2)
         for i, nm in enumerate(names):
-            x = 200 if nm == 'idle' else 450
-            y = 0 if nm == 'idle' else -280 + 80 * i
+            x = 200 if nm in ('idle', 'idle2') else 450
+            y = (0 if nm == 'idle' else 120) if nm in ('idle', 'idle2') else -280 + 80 * i
             L.append('    <AnimationState x="%d" y="%d" animationId="%s" reset="true" id="%s">' % (x, y, self.id('anim:' + nm), self.id('st:' + nm)))
             if nm != 'death' and not preview:
                 for t in TR:
                     if t == nm: continue
                     L.append('      <StateTransition stateToId="%s" duration="60" enableEarlyExit="true"><TransitionTriggerCondition inputId="%s"/></StateTransition>'
                              % (self.id('st:' + t), self.id('in:' + t)))
-                if nm != 'idle':
+                if nm == 'idle' and idle2:
+                    L.append('      <StateTransition stateToId="%s" duration="300">%s</StateTransition>' % (self.id('st:idle2'), cond_xml([('form', 'greaterThanOrEqual', f2)])))
+                elif nm == 'idle2':
+                    L.append('      <StateTransition stateToId="%s" duration="300">%s</StateTransition>' % (self.id('st:idle'), cond_xml([('form', 'lessThan', f2)])))
+                elif nm != 'idle':
                     L.append('      <StateTransition stateToId="%s" duration="140" enableExitTime="true" exitTimeIsPercetange="true" exitTime="100" enableEarlyExit="true"/>'
                              % self.id('st:idle'))
             L.append('    </AnimationState>')
         L.append('  </StateMachineLayer>')
+        # the spec's extra layers: each a set of states, one animation each, moved between by number inputs (the
+        # Gatewarden's stance, aim and look). A later layer wins over an earlier one where both key a property.
+        for ly in self.spec.get('sm_layers', []):
+            ln = ly['name']
+            L.append('  <StateMachineLayer name="%s" id="%s">' % (ln, self.id('layer:' + ln)))
+            L.append('    <AnyState x="0" y="-160" id="%s"/>' % self.id('st:%s:any' % ln))
+            L.append('    <ExitState x="900" y="-160" id="%s"/>' % self.id('st:%s:exit' % ln))
+            entry = [(self.preview_states[ln], [])] if preview and ln in self.preview_states else ly['entry']
+            ent = ''.join('<StateTransition stateToId="%s">%s</StateTransition>' % (self.id('st:%s:%s' % (ln, to)), cond_xml(c)) for to, c in entry)
+            L.append('    <EntryState x="0" y="0" id="%s">%s</EntryState>' % (self.id('st:%s:entry' % ln), ent))
+            for i, (st, anim) in enumerate(ly['states'].items()):
+                L.append('    <AnimationState x="%d" y="%d" animationId="%s" reset="true" id="%s">' % (250 + 250 * i, 0, self.id('anim:' + anim), self.id('st:%s:%s' % (ln, st))))
+                for fr_, to, c, dur, ex in ly['trans']:
+                    if fr_ != st: continue
+                    extra = ' enableExitTime="true" exitTimeIsPercetange="true" exitTime="100"' if ex else ''
+                    L.append('      <StateTransition stateToId="%s" duration="%d"%s>%s</StateTransition>' % (self.id('st:%s:%s' % (ln, to)), dur, extra, cond_xml(c)))
+                L.append('    </AnimationState>')
+            L.append('  </StateMachineLayer>')
         L.append('</StateMachine>')
         # a second state machine, "Intro", for a rig shown once outside the battle: it plays one animation, then idles.
         # (A published .riv keeps the names of state machines and their inputs, not of animations, so a player cannot
@@ -673,22 +724,32 @@ class Rig:
             L.append('</StateMachine>')
 
         # the animations
-        for nm in names:
+        groups = [(names, rest)]
+        for ly in self.spec.get('sm_layers', []):
+            mine = [k for k, v in A.items() if v.get('layer') == ly['name']]
+            lrest = {}
+            if ly.get('union', True):
+                for k in mine:
+                    for (tgt, prop) in A[k]['tracks']:
+                        lrest[(tgt, prop)] = self.rest_value(tgt, prop)
+            groups.append((mine, lrest))
+        for gnames, grest in groups:
+          for nm in gnames:
             an = A[nm]
             fr = an['frames']
             loop = 'loop' if an.get('loop') else 'oneShot'
             L.append('<LinearAnimation loopValue="%s" fps="60" duration="%d" name="%s" id="%s">' % (loop, fr, nm, self.id('anim:' + nm)))
             by_target = {}
-            for (tgt, prop), rv in rest.items():
+            for (tgt, prop), rv in (grest if grest else {k: self.rest_value(*k) for k in an['tracks']}).items():
                 keys = an['tracks'].get((tgt, prop))
                 if keys is None: keys = [(0, None, 'hold')]
                 by_target.setdefault(tgt, []).append((prop, keys))
             for tgt in sorted(by_target):
-                oid = self.id('node:body') if tgt == 'body' else self.id('img:' + tgt[4:]) if tgt.startswith('img:') else self.id('bone:' + tgt)
+                oid = self.id('node:body') if tgt == 'body' else self.id('img:' + tgt[4:]) if tgt.startswith('img:') else self.id('tnode:' + tgt[5:]) if tgt.startswith('node:') else self.id('bone:' + tgt)
                 L.append('  <KeyedObject objectId="%s">' % oid)
                 for prop, keys in sorted(by_target[tgt]):
                     L.append('    <KeyedProperty propertyKey="%d">' % self.prop_key(tgt, prop))
-                    rv = rest[(tgt, prop)]
+                    rv = self.rest_value(tgt, prop)
                     for (frm, val, ease) in keys:
                         v = rv if val is None else self.value(tgt, prop, val)
                         assert frm <= fr, (nm, tgt, prop, frm)
@@ -716,6 +777,9 @@ class Rig:
             return {'r': lr, 'x': lx, 'y': ly, 'sx': 1.0, 'sy': 1.0, 'op': self.spec.get('op', {}).get(tgt[4:], 1.0)}[prop]
         if tgt == 'body':
             return 1.0 if prop in ('sx', 'sy') else 0.0
+        if tgt.startswith('node:'):
+            ox, oy = self.node_local[tgt[5:]]
+            return {'r': 0.0, 'x': ox, 'y': oy, 'sx': 1.0, 'sy': 1.0, 'op': self.spec.get('op', {}).get(tgt, 1.0)}[prop]
         bl = self.bone_local(tgt)
         return {'r': bl['rot'], 'x': bl['x'], 'y': bl['y'], 'sx': 1.0, 'sy': 1.0, 'op': 1.0}[prop]
 
@@ -726,7 +790,7 @@ class Rig:
 
     def prop_key(self, tgt, prop):
         if prop in ('x', 'y'):
-            if tgt == 'body' or tgt.startswith('img:'): return 13 if prop == 'x' else 14
+            if tgt == 'body' or tgt.startswith('img:') or tgt.startswith('node:'): return 13 if prop == 'x' else 14
             assert self.spec['bones'][tgt][1] == 'root', '%s: only a RootBone has a position' % tgt
             return 90 if prop == 'x' else 91
         return PROPKEY[prop]
@@ -737,8 +801,12 @@ def main():
     ap.add_argument('character')
     ap.add_argument('--preview', help='an animation to play on load (a copy for CLI captures)')
     ap.add_argument('--out', help='the project folder to write (default assets/rive-src/<id>/rig)')
+    ap.add_argument('--set', default='', help='number inputs to start a preview with, e.g. stance=1,aim=0,form=2')
     a = ap.parse_args()
     rig = Rig(a.character)
+    kvs = [kv.split('=') for kv in a.set.split(',') if kv]
+    rig.preview_inputs = {k: float(v) for k, v in kvs if not k.startswith('@')}
+    rig.preview_states = {k[1:]: v for k, v in kvs if k.startswith('@')}   # @Look=ub: a layer starts in that state
     if rig.spec.get('crop'):
         rig.write_crops()
     out = a.out or os.path.join(rig.src, 'rig')

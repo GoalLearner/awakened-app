@@ -39300,6 +39300,14 @@ html.v4 #hunt-row.hunt-row--idle .hunt-row-idle-text b{font-weight:700;color:#f5
 .ct-foe.ko { opacity: 0; filter: grayscale(1) brightness(0.5); transform: translateY(18px); }
 .ct-foe.ct-hit .ct-spr { animation: ctHit 0.38s ease-out; }
 .ct-foe.ct-atk .ct-spr { animation: ctAtk 0.5s cubic-bezier(0.2,0.7,0.2,1); }
+/* W1492 — a boss's Rive rig (Gate 1, lib/fighterRive.js). Its canvas stands on the stage floor and is scaled by height:
+   the rig is 1000 units tall and the picture its lower 900, so the picture's full-height box is 90% of the canvas. Twice
+   the box wide, so a lunge or a turn to the far hunter is never cut off. */
+.ct-spr { position: relative; }
+.ct-spr > canvas.bf-rive { position: absolute; bottom: 0; left: -50%; width: 200%; height: 111.12%; pointer-events: none; }
+.ct-foe.rive-on .ct-spr > img { opacity: 0 !important; }
+.ct-foe.rive-on.ct-atk .ct-spr { animation: none; }   /* the rig makes its own move */
+.ct-foe.rive-on.ko { transition-delay: 1.5s; }        /* its fall plays out before it fades */
 @keyframes ctHit { 0% { transform: none; filter: brightness(1); } 20% { transform: translateX(7px); filter: brightness(1.8); } 45% { transform: translateX(-5px); } 70% { transform: translateX(3px); } 100% { transform: none; filter: brightness(1); } }
 @keyframes ctAtk { 0% { transform: none; } 40% { transform: translateY(-6px) scale(1.03); } 62% { transform: translateY(14px) scale(1.06); } 100% { transform: none; } }
 .ct-stage.ct-shake { animation: ctShake 0.42s ease-out; }
