@@ -513,7 +513,7 @@ describe('rewards: written once', () => {
     expect(me).toMatchObject({ ok: true, bestFloor: 1, clears: 2, cleared: [1], active: null, loot: GATE_LOOT[1] });
     expect(me.owned).toEqual(await coopGateOwned(E, 'ric'));   // what the app gives back if a lost save dropped it
     expect(me.bonds).toEqual([{ alias: 'Julius', level: 2, bestFloor: 1, bestRounds: expect.any(Number) }]);
-    expect(me.floors[0]).toMatchObject({ floor: 1, recPower: 6500, recPowerRaw: 650 });   // Gate 1 is fixed (W1446: half size, a mid hunter's power)
+    expect(me.floors[0]).toMatchObject({ floor: 1, recPower: 9750, recPowerRaw: 975 });   // Gate 1 is fixed (W1446: half size; W1496: x1.5, a strong pair's power)
     const board = await J(await handleCoopTowerBoard(get('/x'), E, other));
     expect(board.pairs).toEqual([{ rank: 1, aliases: ['Julius', 'Richie'], bestFloor: 1, rounds: expect.any(Number), me: false }]);
     expect(JSON.stringify(board)).not.toMatch(/"ric"|"jul"/);   // aliases only

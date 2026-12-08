@@ -43,8 +43,9 @@
 // attack), the same boss for everyone: a gear check, and a weak hunter can be one-tapped (combat-core lifts its per-hit
 // cap at 3× power). W1446 (owner 2026-12-04: "let's do the boss size at 50%", "no one is getting gear like me and
 // rendiesel anytime soon"): Gate 1's line is HALF its first tuning (that one matched two maxed hunters with the standard
-// bag to one maxed hunter on floor 103). Now two mid hunters (power ~600, 13 shadows) win ~40% with the standard bag
-// and ~83% with the premium one; maxed pairs win nearly every time (coop-sim.mjs, fixed-gate table).
+// bag to one maxed hunter on floor 103). W1496 (owner 2026-12-08: "1.5x", a mythic's boss): 75% of that first tuning.
+// Its target is now a strong pair (two S Duskforge hunters of the live top, ~14 shadows): ~30% with the standard bag,
+// ~78% with the premium one; two mid hunters (power ~600) no longer win (coop-sim.mjs, fixed-gate table).
 // ─────────────────────────────────────────────────────────────────────────
 import {
   ARENA_MOVE_LIB, WEAPON_MOVES, SHADOW_PCT_MAX, SHADOWS_MAX, SURGE_DEALT_K, SURGE_TAKEN_K,
@@ -200,8 +201,9 @@ const FLOOR_DEFS = [
   { floor: 1, toll: 100, souls: 1500, name: 'The Gatewarden', art: ART('boss_g1b'), twist: 'Target calls', tagline: 'It calls its target. Past half, the heavy blows come faster.',
     // FIXED (see FIXED GATES above). recPower = the power a hunter needs for a real chance (raw; the app shows x10):
     // W1446 — half size (was recPower 1300, line 843 / 1389 / 449). A mid hunter is about 600, a maxed one with every
-    // shadow about 1,350.
-    recPower: 650, line: { attack: 421.5, defense: 694.5, edge: 224.5 }, boss: true, formAt: HALF,
+    // shadow about 1,350. W1496 (owner 2026-12-08, "since this boss drops a mythic ... he needs to be buffed", then
+    // "1.5x"): the strong pairs were killing it in 5 to 7 rounds; x1.5 (was recPower 650, line 421.5 / 694.5 / 224.5).
+    recPower: 975, line: { attack: 632.25, defense: 1041.75, edge: 336.75 }, boss: true, formAt: HALF,
     badgeNames: { slash: "Warden's Thrust", cleave: 'Gate Slam', oathstrike: 'The Gate Falls' },
     foes: [{ name: 'The Gatewarden' }],
     forms: [

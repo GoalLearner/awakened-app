@@ -235,7 +235,7 @@ async function playFloorOne() {
     ok('kill rows 4; every once-ever row is unique per hunter', d1("SELECT COUNT(*) AS n FROM coop_gate_kills WHERE user_id IN ('ct-a','ct-b')")[0].n === 4 && new Set(once.map((o) => o.user_id + o.item)).size === once.length, once);
   }
   const me = await api(T.a, 'GET', '/v1/coop-tower/me');
-  ok('/me -> bestFloor 1, one gate in floors[] (recPower in display units), active null', me.ok && me.bestFloor === 1 && me.floors.length === 1 && me.floors[0].recPower === 6500 && me.active === null, { bestFloor: me.bestFloor, f0: me.floors && me.floors[0], active: me.active });
+  ok('/me -> bestFloor 1, one gate in floors[] (recPower in display units), active null', me.ok && me.bestFloor === 1 && me.floors.length === 1 && me.floors[0].recPower === 9750 && me.active === null, { bestFloor: me.bestFloor, f0: me.floors && me.floors[0], active: me.active });
   const ownA = d1("SELECT item FROM coop_gate_once WHERE user_id = 'ct-a' ORDER BY item").map((o) => o.item);
   ok('/me -> owned (the once-ever drops) and the loot table (1,500 souls, helm 1 in 20)', JSON.stringify(me.owned) === JSON.stringify(ownA) && me.loot && me.loot.souls === 1500 && me.loot.helm.oneIn === 20, { owned: me.owned, ownA, loot: me.loot });
   const board = await api(T.x, 'GET', '/v1/coop-tower/board');
