@@ -104,7 +104,8 @@ test.describe('The steps road past the Wraith (2026-12-02)', () => {
     await page.locator('#tab-habits').dispatchEvent('click');
     const steps = page.locator('#hunt-board .r5[data-hl-road="steps"]');
     await expect(steps.locator('.b5[data-hl-id="the_marathon_wraith"]')).toHaveCount(1, { timeout: 10_000 });
-    for (const n of NEW) await expect(steps.locator('.b5[data-hl-id="' + n.id + '"]')).toHaveCount(0);
+    for (const n of NEW) await expect(steps.locator('.b5[data-hl-id="' + n.id + '"]')).toHaveCount(0);   // W1499: not opened, not shown
+    await expect(steps.locator('.b5[data-hl-id="the_marathon_wraith"] .b5-rk')).toHaveText('C');   // its rank letter
   });
   test('an S hunter sees the six on the steps road, the next one named', async ({ page }) => {
     await boot(page, { hb_points: '13000', hb_leaderboard: LB(4200) });   // S

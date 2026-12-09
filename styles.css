@@ -39045,6 +39045,12 @@ html.v4 #hunt-row.hunt-row--idle .hunt-row-idle-text b{font-weight:700;color:#f5
 .h5 .b5.s-ready .b5-pl{background:var(--gold);box-shadow:none;color:#1d1606}
 .h5 .b5.s-won .b5-pl{color:var(--gold)}
 .h5 .b5-pl svg{width:8px;height:8px;flex:none}
+/* W1499: each boss's rank letter; where more bosses wait, above the hunter's rank */
+.h5 .b5-rk{position:absolute;right:-5px;top:-5px;z-index:6;display:flex;align-items:center;justify-content:center;min-width:15px;height:15px;padding:0 3px;border-radius:8px;background:#1e1d3a;box-shadow:0 0 0 1px rgba(255,255,255,.16);font:800 9.5px/1 var(--fc);font-style:normal;color:var(--quiet)}
+.hl-lock{display:inline-flex;align-items:center;gap:5px;font:500 13px/1.2 var(--fc);color:#f2a3a3}
+.hl-lock b{font-weight:700;color:#f7c2c2}
+.hl-lock svg{width:11px;height:11px;flex:none}
+.hl-more{padding:12px 14px 10px;box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
 /* longer hunts */
 .h5 .hl-lgw{padding-top:16px}
 .h5 .hl-lr{grid-template-columns:40px minmax(0,1fr);padding:10px 14px!important}

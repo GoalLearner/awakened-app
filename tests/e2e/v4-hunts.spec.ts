@@ -431,7 +431,14 @@ test.describe('the Hunts tab', () => {
     await expect(b.locator('.b5[data-hl-id="the_insomniac"]')).toHaveClass(/\bs-won\b/);
     await expect(b.locator('.b5[data-hl-id="the_insomniac"] .b5-cut')).toHaveCount(1);   // beaten: cut through
     await expect(b.locator('.b5[data-hl-id="the_insomniac"] .b5-pl svg')).toHaveCount(1);   // and its number checked
-    await expect(b.locator('[data-b="the_marathon_wraith"]')).toHaveCount(0);   // C: not opened yet
+    await expect(b.locator('[data-b="the_marathon_wraith"]')).toHaveCount(0);   // C: not opened yet, not shown
+    await expect(steps.locator('.b5[data-hl-id="the_steel_wolf"] .b5-rk')).toHaveText('E');   // W1499: each boss wears its rank letter
+    // W1499: a road whose bosses are all beaten says where more wait (the sleep road's next is D)
+    await expect(b.locator('.r5[data-hl-road="sleep"] [data-hl-line]')).toContainText('All beaten today');
+    await expect(b.locator('.r5[data-hl-road="sleep"] [data-hl-line] .hl-lock')).toHaveText('more open at D rank');
+    // and the longer hunts, one line for all the ones above the hunter's rank
+    await expect(b.locator('.hl-more')).toHaveCount(1);
+    await expect(b.locator('.hl-more')).toContainText(/More longer hunts open at [DCBAS] rank · [\d,]+ XP to go/);
     expect(await b.locator('.r5[data-hl-road="weeksteps"] .b5[data-hl-id="the_footsore_herald"]').count()).toBeGreaterThan(0);   // on the week's road
     expect(await b.evaluate((el) => new Set(Array.from(el.querySelectorAll('.b5[data-b]')).map((p) => p.getAttribute('data-b'))).size)).toBe(5);
   });

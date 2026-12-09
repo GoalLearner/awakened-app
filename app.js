@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.6';   // 4.0.6 (W1497, Apple approved 4.0.5 on 2026-12-08 and closed its train). 4.0.5 (W1490, owner 2026-12-07 "once all is done raise the version and build 761"): co-op plays like the Ascent (W1488), cheaper E-B relic upgrades (W1489), holiday bosses 2 XP (W1487); 4.0.4 was approved, its train closed. 4.0.4 (W1458, owner 2026-12-05 "yes do a test build"): the battle feel test build (4.0.3 was approved, its train closed). 4.0.3 (W1453, owner 2026-12-04 "add the star prompt"): Apple's star sheet in the iOS app. 4.0.2 (W1448, owner 2026-12-04 "Yes build" 727 as 4.0.2): floor 103 eased, the Collection Log counts all 75 relics. 4.0.1 (W1432): floor 103, Eternal Form, the Ascent's music on by default. 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.6-w1498';   // 4.0.6
+  const APP_BUILD_TAG = '4.0.6-w1499';   // 4.0.6
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -46789,7 +46789,8 @@
     const out = [], now = Date.now(), ls = loadLeaderboardState() || {};
     Object.keys(BOSSES).forEach(function (id) {
       const cfg = BOSSES[id];
-      if (!cfg || cfg.coopOnly || _isWeekBoss(cfg) || _hbOneDay(cfg) || !isGateUnlocked(cfg.rank)) return;
+      if (!cfg || cfg.coopOnly || _isWeekBoss(cfg) || _hbOneDay(cfg)) return;
+      if (_hxLocked(cfg)) { out.push({ id: id, cfg: cfg, pct: 0, line: String(cfg.killCondShort || ''), state: 'lock', lock: true }); return; }   // W1499
       const st = getBossState(id) || {};
       let pct = 0, line = String(cfg.killCondShort || '');
       try {
@@ -46813,7 +46814,7 @@
       if (_hbCanSee(cfg, state)) out.push({ id: id, cfg: cfg, pct: Math.max(0, Math.min(1, pct)), line: line, state: state });
     });
     const R = 'EDCBAS';
-    return out.sort(function (a, b) { return (a.state === 'beaten') - (b.state === 'beaten') || b.pct - a.pct || R.indexOf(a.cfg.rank) - R.indexOf(b.cfg.rank); });
+    return out.sort(function (a, b) { return (!!a.lock - !!b.lock) || (a.state === 'beaten') - (b.state === 'beaten') || b.pct - a.pct || R.indexOf(a.cfg.rank) - R.indexOf(b.cfg.rank); });
   }
   // Off: never allowed, or allowed and silent. Apple Health does not say when reading was refused, so three days with no
   // step at all (not counting the day a hunter joins) is taken as refused.
@@ -46870,6 +46871,24 @@
     return { xp: Math.min(AwakenedEconomy.WIN_XP_DAY_CAP, Math.max(0, Number(e.raw) || 0)), top: Math.max(0, Number(e.top) || 0) };
   }
   function _hxMyRank() { try { return getRank(totalPoints).id; } catch (_) { return 'E'; } }
+  // W1499 (owner 2026-12-08: "I want these bosses to show what tier you need to be to do them ... User must clearly know why
+  // if they aren't high enough level"; a hunter walked past a boss his rank had not opened and never knew why it paid
+  // nothing; then "Any way to only show bosses that are available to you?"): every boss on the board wears its rank
+  // letter; the board shows only the bosses the hunter's rank has opened, and says where more wait: a road whose bosses
+  // are all beaten "more open at B rank", the longer hunts one line "More longer hunts open at B rank · 1,985 XP to go".
+  function _hxLocked(cfg) { return !!(cfg && !cfg.holiday && cfg.rank && cfg.rank !== 'H' && !isGateUnlocked(cfg.rank)); }
+  function _hxRankToGo(rank) {
+    const r = RANKS.filter(function (x) { return x.id === rank; })[0];
+    return r ? Math.max(0, Math.ceil(r.min - (Number(totalPoints) || 0))) : 0;
+  }
+  // the lowest rank among these locked bosses ('' if none)
+  function _hxNextRank(list) {
+    const R = 'EDCBAS';
+    let best = '';
+    (list || []).forEach(function (b) { const r = b.cfg && b.cfg.rank; if (r && R.indexOf(r) >= 0 && (!best || R.indexOf(r) < R.indexOf(best))) best = r; });
+    return best;
+  }
+  const HX_LOCK = '<svg viewBox="0 0 12 12" aria-hidden="true"><rect x="2.3" y="5.3" width="7.4" height="5.4" rx="1.2" fill="currentColor"/><path d="M3.9 5.4V4a2.1 2.1 0 0 1 4.2 0v1.4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>';
   // What a boss would pay now: a day's boss what is left of the 100, a longer one all of it.
   function _hxPayOf(id, xpNow) {
     const cfg = BOSSES[id]; if (!cfg) return 0;
@@ -47225,9 +47244,10 @@
       const cfg = BOSSES[id], o = _hbOneDay(cfg);
       // W1460 (owner 2026-12-06: "Holiday bosses need to appear on the xp line as well"): the Holiday Gate's two stand on
       // the Steps and Flights roads while the event runs. Their rank is H (no gate), so the gate check skips them.
-      if (!o || !(cfg.holiday ? _holidayLive() : isGateUnlocked(cfg.rank))) return;
+      if (!o || (cfg.holiday && !_holidayLive())) return;
+      const lock = _hxLocked(cfg);   // W1499: above the hunter's rank, it stands on the road locked
       const reached = !o.also && now[o.road] >= o.goal;   // the Furnace Knight's workout must be strength, which only its judge can tell
-      (roads[o.road] = roads[o.road] || []).push({ id: id, cfg: cfg, goal: o.goal, at: o.goal, also: o.also || 0, st: _hxSt(_hbState(id, cfg, reached)) });
+      (roads[o.road] = roads[o.road] || []).push({ id: id, cfg: cfg, goal: o.goal, at: o.goal, also: o.also || 0, st: lock ? 'lock' : _hxSt(_hbState(id, cfg, reached)), lock: lock });
     });
     Object.keys(WO_ROADS).forEach(function (road) {   // Walk on: the marks past a road's top boss, once it is beaten today
       try {
@@ -47237,42 +47257,43 @@
     });
     const out = [];
     HB_ROADS.forEach(function (r) {
-      const list = roads[r.key];
-      if (!list || !list.length) return;
+      const all = roads[r.key] || [], list = all.filter(function (b) { return !b.lock; }), locked = all.filter(function (b) { return b.lock; });   // W1499
+      if (!list.length) return;
       if (!_hbHasData(r.key) && !list.some(function (b) { return b.st === 'won' || b.st === 'ready' || b.st === ''; })) return;
       list.sort(function (a, b) { return a.goal - b.goal || a.also - b.also; });
       if (r.key === 'workout') for (let i = 1; i < list.length; i++) if (list[i].goal <= list[i - 1].goal) list[i].goal = list[i - 1].goal * 1.5;   // the two workout bosses (W1460: only them; a holiday boss on a number another boss holds stands beside it)
       list.forEach(function (b) { b.tag = r.key === 'sleep' ? _hbHours(b.at) : r.key === 'workout' ? (b.also ? 'Strength' : b.at + ' min') : r.fmt(b.at); });
-      out.push({ key: r.key, label: r.label, value: now[r.key], list: list, floor: r.key === 'sleep' ? 5 : 0 });
+      out.push({ key: r.key, label: r.label, value: now[r.key], list: list, locked: locked, floor: r.key === 'sleep' ? 5 : 0 });
     });
     return out;
   }
   function _hxRoadsWeek() {
     const wk = _weekBossKey(), steps = [], nights = [];
     _weekBossIds().forEach(function (id) {
-      const cfg = BOSSES[id]; if (!isGateUnlocked(cfg.rank)) return;
-      const state = _hbState(id, cfg, false);
+      const cfg = BOSSES[id], lock = _hxLocked(cfg);
+      const state = lock ? 'open' : _hbState(id, cfg, false);
       if (!_hbCanSee(cfg, state)) return;
-      const b = { id: id, cfg: cfg, st: _hxSt(state) };
+      const b = { id: id, cfg: cfg, st: lock ? 'lock' : _hxSt(state), lock: lock };
       if (cfg.weekSleep) { b.goal = b.at = cfg.weekSleep.nights; b.tag = String(b.at); nights.push(b); }
       else { b.goal = b.at = cfg.weekSteps; b.tag = (cfg.weekSteps / 1000) + 'k'; steps.push(b); }
     });
     const by = function (a, b) { return a.goal - b.goal; }, out = [];
     const fix = function (list, v) { list.forEach(function (b) { if (b.st === 'far' && v >= b.goal) b.st = ''; }); };
-    if (steps.length) { const v = _weekBossSteps(wk); fix(steps, v); out.push({ key: 'weeksteps', label: 'Steps this week', value: v, list: steps.sort(by), floor: 0 }); }
-    if (nights.length) { const h = nights[0].cfg.weekSleep.hours, v = _weekBossSleepNights(wk, h); fix(nights, v); out.push({ key: 'nights', label: 'Nights of ' + _sleepHrsTxt(h) + ' this week', value: v, list: nights.sort(by), floor: 0 }); }
+    const op = function (b) { return !b.lock; }, lk = function (b) { return b.lock; };   // W1499: the locked ones are only counted
+    if (steps.some(op)) { const v = _weekBossSteps(wk); fix(steps, v); out.push({ key: 'weeksteps', label: 'Steps this week', value: v, list: steps.filter(op).sort(by), locked: steps.filter(lk), floor: 0 }); }
+    if (nights.some(op)) { const h = nights[0].cfg.weekSleep.hours, v = _weekBossSleepNights(wk, h); fix(nights, v); out.push({ key: 'nights', label: 'Nights of ' + _sleepHrsTxt(h) + ' this week', value: v, list: nights.filter(op).sort(by), locked: nights.filter(lk), floor: 0 }); }
     return out;
   }
   // Each boss's state on its road (see _hlP), how far it is, and how much of the stretch up to it is walked.
   function _hlRoadModel(r) {
     const near = HL_NEAR[r.key] || 0, v = Number(r.value) || 0;
     let first = -1;
-    r.list.forEach(function (b, i) { if (first < 0 && b.st !== 'won' && b.st !== 'ready' && v < b.at) first = i; });
+    r.list.forEach(function (b, i) { if (first < 0 && !b.lock && b.st !== 'won' && b.st !== 'ready' && v < b.at) first = i; });
     r.list.forEach(function (b, i) {
       const prev = i ? r.list[i - 1].at : (r.floor || 0);
       b.frac = Math.max(0, Math.min(1, (v - prev) / Math.max(1e-6, b.at - prev)));
       b.left = Math.max(0, b.at - v);
-      b.hl = _hx.kept[b.id] || b.st === 'won' ? 'won' : b.st === 'ready' ? 'ready' : v >= b.at ? 'close' : i === first ? (b.left <= near && !b.also ? 'close' : 'target') : 'far';   // reached, Apple Health still to confirm: lit
+      b.hl = b.lock ? 'lock' : _hx.kept[b.id] || b.st === 'won' ? 'won' : b.st === 'ready' ? 'ready' : v >= b.at ? 'close' : i === first ? (b.left <= near && !b.also ? 'close' : 'target') : 'far';   // reached, Apple Health still to confirm: lit
     });
   }
   // 2026-12-02 (owner, of Claude Design handoff 18, "Hunts Tab v5": "This is the final version that we are going for....so much
@@ -47311,7 +47332,7 @@
     return W;
   }
   // far · target (the next to reach, or reached with Apple Health still to confirm it) · ready · won
-  function _h5St(b) { return _hx.kept[b.id] || b.st === 'won' ? 'won' : b.st === 'ready' ? 'ready' : b.hl === 'close' || b.hl === 'target' ? 'target' : 'far'; }
+  function _h5St(b) { return b.lock ? 'lock' : _hx.kept[b.id] || b.st === 'won' ? 'won' : b.st === 'ready' ? 'ready' : b.hl === 'close' || b.hl === 'target' ? 'target' : 'far'; }
   const H5_C = 2 * Math.PI * 48;
   // The plate. o: { x, s, st, frac, sel, pop, wake, lab, still, attrs }
   function _h5P(id, o) {
@@ -47323,6 +47344,7 @@
       (tg ? '<svg class="b5-arc" viewBox="0 0 100 100" aria-hidden="true"><circle class="tr" cx="50" cy="50" r="48"></circle><circle class="fl" cx="50" cy="50" r="48" style="stroke-dasharray:' +
         Math.max(0.01, f * H5_C).toFixed(1) + ' ' + H5_C.toFixed(1) + '"></circle></svg>' : '') +
       (st === 'ready' ? '<i class="b5-rp"></i>' : '') +
+      (o.rk ? '<i class="b5-rk">' + esc(o.rk) + '</i>' : '') +   // W1499: its rank letter
       (o.lab != null ? '<em class="b5-pl">' + (st === 'won' ? HL_CK : '') + esc(o.lab) + '</em>' : '') + '</' + tag + '>';
   }
   // A boss that comes into reach while the tab is open wakes: it pops, a ring leaves it, the phone ticks (_renderHuntBoard).
@@ -47391,7 +47413,10 @@
     }
     const t = r.list.filter(function (b) { return b.h5 === 'target' && b.left > 0; })[0] || r.list.filter(function (b) { return b.h5 === 'target'; })[0];   // the next to reach, before one reached that Apple Health has still to confirm
     if (t) { const wp = t.wo ? _woPay(_hx.m.day.xp) : 0; return { k: 't:' + t.id, h: _hlNm(t.cfg.name) + '<span>' + _h5ToGo(r, t) + (wp > 0 ? ' · +' + wp + ' XP' : '') + '</span>' }; }
-    if (r.list.every(function (b) { return b.h5 === 'won'; })) return { k: 'c', h: '<span>All beaten ' + (r.key === 'weeksteps' || r.key === 'nights' ? 'this week' : 'today') + '</span>' };
+    if (r.list.every(function (b) { return b.h5 === 'won'; })) {
+      const nx = _hxNextRank(r.locked);   // W1499: more on this road, above the hunter's rank
+      return { k: 'c', h: '<span>All beaten ' + (r.key === 'weeksteps' || r.key === 'nights' ? 'this week' : 'today') + '</span>' + (nx ? '<span class="hl-lock">more open at <b>' + esc(nx) + ' rank</b></span>' : '') };
+    }
     const f = r.list.filter(function (b) { return b.h5 === 'far'; })[0];
     return f ? { k: 't:' + f.id, h: _hlNm(f.cfg.name) + '<span>' + _h5ToGo(r, f) + '</span>' } : { k: 'c', h: '' };
   }
@@ -47420,7 +47445,7 @@
           const attrs = ' data-hl-id="' + esc(b.id) + '"' + (can && b.wo ? ' data-hx-walk="' + esc(b.id) + '" aria-label="' + nm + ', ' + esc(r.key === 'sleep' ? _hbHours(b.at) + ' of sleep' : _hxQty(r.key, b.at)) + '"'
             : can ? ' data-hx-strike="' + esc(b.id) + '" data-hl-on="' + esc(r.key) + '"' + (_hlShort(b.id) ? ' disabled' : '') + ' aria-label="Strike ' + nm + '"'
             : ' data-hl-focus="' + esc(r.key) + '" aria-label="' + nm + '" aria-pressed="' + sel + '"');
-          return _h5P(b.id, { x: xs[i], s: s, st: st, frac: b.frac, sel: sel, wake: _h5Wake(b.id, st), lab: b.tag, attrs: attrs, art: b.art });
+          return _h5P(b.id, { x: xs[i], s: s, st: st, frac: b.frac, sel: sel, wake: _h5Wake(b.id, st), lab: b.tag, attrs: attrs, art: b.art, rk: b.wo || b.cfg.holiday ? '' : b.cfg.rank });
         }).join('') + '</div></div>';
   }
   // A redraw moves what is on the board to where it now stands (so the road runs on as the numbers come in, and what was
@@ -47522,6 +47547,7 @@
     _hbLong().forEach(function (L) {
       const id = L.id, cfg = L.cfg, st = getBossState(id) || {}, parts = [];
       let span = '';
+      if (L.lock) { out.push({ id: id, cfg: cfg, st: 'lock', lock: true, parts: [], span: '', line: esc(L.line || ''), xp: _hxBaseXp(id), pct: 0 }); return; }   // W1499
       try {
         const plan = _bossTotalPlan(cfg);
         if (plan) {
@@ -47549,6 +47575,12 @@
     return out;
   }
   // A row: tap a glowing one to strike it, any other to open it.
+  // W1499: under the longer hunts, where more wait (the hunter's rank has not opened them)
+  function _hlMoreLong(locked) {
+    const nx = _hxNextRank(locked); if (!nx) return '';
+    const n = _hxRankToGo(nx);
+    return '<div class="hl-more"><span class="hl-lock">' + HX_LOCK + 'More longer hunts open at <b>' + esc(nx) + ' rank</b>' + (n > 0 ? ' · ' + _hxN(n) + ' XP to go' : '') + '</span></div>';
+  }
   function _hlLongRow(l, ready) {
     const k = _hx.kept[l.id], busy = _hx.queue.indexOf(l.id) !== -1, open = !!(_hx.open && _hx.open.k === 'long' && _hx.open.id === l.id);
     const st = k || l.st === 'won' ? 'won' : ready ? 'ready' : 'prog', on = st === 'ready', main = l.parts[0], short = on && !k ? _hlShort(l.id) : 0;
@@ -47558,7 +47590,7 @@
         (main ? '<span class="hl-ct"><b>' + _hxN(main.have) + '</b> / ' + esc(l.unitOf(main, main.need)) + '</span>' : '<span class="hl-ct">' + l.line + '</span>') + '</span>';
     const also = l.parts.slice(1).map(function (p) { return '<span' + (p.have >= p.need ? ' class="ok"' : '') + '>' + _hxN(p.have) + ' / ' + esc(l.unitOf(p, p.need)) + (p.have >= p.need ? HL_CK : '') + '</span>'; }).join('');
     return '<div class="hl-li" data-hl-row="' + esc(l.id) + '"><button type="button" class="hl-lr"' + tap + '>' +
-        '<span class="hl-lp">' + _h5P(l.id, { still: true, x: 20, s: 40, st: st === 'prog' ? 'target' : st, frac: st === 'won' ? 1 : l.pct, sel: open, pop: !!k }) + '</span>' +
+        '<span class="hl-lp">' + _h5P(l.id, { still: true, x: 20, s: 40, st: st === 'prog' ? 'target' : st, frac: st === 'won' ? 1 : l.pct, sel: open, pop: !!k, rk: l.cfg.rank }) + '</span>' +
         '<span class="hl-lx"><span class="hl-l1">' + _hlNm(l.cfg.name, on) + '<span class="hl-xp' + (on ? ' on' : '') + '">+' + (k ? k.pay : l.xp) + ' XP</span></span>' + line2 + '</span></button>' +
       _hlFold(open, '<div class="hl-ld"><span>' + esc(l.span || 'Longer hunt') + '</span><span>' + _hxN(killRewardSouls(l.cfg.rank)) + ' souls</span>' + also + (st === 'won' ? '' : _hlClock(l.remain)) + '</div>', 'long:' + l.id) + '</div>';
   }
@@ -47579,7 +47611,8 @@
     live.forEach(function (o) { ready[o.bossId] = 1; });
     let plan = null; try { plan = _rhPlan(live.filter(function (o) { return !_hx.kept[o.bossId]; }), false); } catch (_) {}
     _hx.m = { b: {}, day: day, plan: plan };
-    const roads = _hxRoadsToday(now).concat(_hxRoadsWeek()), longs = _hxLongs(), shown = {};
+    const roads = _hxRoadsToday(now).concat(_hxRoadsWeek()), lall = _hxLongs(), shown = {};
+    const longs = lall.filter(function (l) { return !l.lock; }), lockedLongs = lall.filter(function (l) { return l.lock; });   // W1499
     roads.forEach(function (r) { r.list.forEach(function (b) { shown[b.id] = 1; }); });
     longs.forEach(function (l) { shown[l.id] = 1; });
     const open = live.filter(function (o) { return !_hx.kept[o.bossId] && BOSSES[o.bossId] && _hx.queue.indexOf(o.bossId) === -1; });
@@ -47594,7 +47627,7 @@
     if (lead) h += head('Ready');
     const loose = Object.keys(ready).filter(function (id) { return !shown[id] && BOSSES[id]; }).concat(Object.keys(_hx.kept).filter(function (id) { return !shown[id] && !ready[id] && BOSSES[id]; }));
     if (loose.length) h += '<div class="hl-loose">' + _hlPanel('Ready', 'hl-lg', loose.map(_hlLooseRow).join('')) + '</div>';
-    const longH = longs.length ? '<div class="hl-lgw' + (full ? ' full' : '') + '">' + _hlPanel(full ? 'Still pays XP today' : 'Longer hunts', 'hl-lg', longs.map(function (l) { return _hlLongRow(l, !!ready[l.id]); }).join('')) + '</div>' : '';
+    const longH = longs.length || lockedLongs.length ? '<div class="hl-lgw' + (full ? ' full' : '') + '">' + _hlPanel(full ? 'Still pays XP today' : 'Longer hunts', 'hl-lg', longs.map(function (l) { return _hlLongRow(l, !!ready[l.id]); }).join('') + _hlMoreLong(lockedLongs)) + '</div>' : '';
     return h + (full ? longH + roadsH : roadsH + longH);
   }
   let _hbLastHtml = '';
