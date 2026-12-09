@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.6';   // 4.0.6 (W1497, Apple approved 4.0.5 on 2026-12-08 and closed its train). 4.0.5 (W1490, owner 2026-12-07 "once all is done raise the version and build 761"): co-op plays like the Ascent (W1488), cheaper E-B relic upgrades (W1489), holiday bosses 2 XP (W1487); 4.0.4 was approved, its train closed. 4.0.4 (W1458, owner 2026-12-05 "yes do a test build"): the battle feel test build (4.0.3 was approved, its train closed). 4.0.3 (W1453, owner 2026-12-04 "add the star prompt"): Apple's star sheet in the iOS app. 4.0.2 (W1448, owner 2026-12-04 "Yes build" 727 as 4.0.2): floor 103 eased, the Collection Log counts all 75 relics. 4.0.1 (W1432): floor 103, Eternal Form, the Ascent's music on by default. 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.6-w1499';   // 4.0.6
+  const APP_BUILD_TAG = '4.0.6-w1500';   // 4.0.6
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -47207,15 +47207,17 @@
   }
   // What a mark pays now: a day's win of the hunter's rank, less what the day's 100 has already paid.
   function _woPay(xpNow) { const r = _woRank(); return AwakenedEconomy.cappedWinXp(AwakenedEconomy.winXp(r, r, 'daily'), xpNow); }
-  // A road's marks today, or none: { boss, marks: [{ id, i, at, st: won | ready | far }] }. A mark reached with the day's 100
-  // full stays unlit.
+  // A road's marks today, or none: { boss, marks: [{ id, i, at, st: won | ready | far, full }] }. A mark reached with the day's
+  // 100 full pays nothing, and is crossed off (W1500, owner 2026-12-08 of a hunter at 239 / 100 whose 14 flights showed Climb On
+  // "reached" and unlit: "It needs to be clear by crossing off"); its line says the day's 100 is full.
   function _woToday(road, value) {
     const b = _woBoss(road);
     if (!b || !isGateUnlocked(b.cfg.rank) || _hbState(b.id, b.cfg, false) !== 'beaten') return null;
     const paid = _woPaid(b.id), pay = _woPay(_hxDay().xp) > 0, v = Number(value) || 0;
     const marks = AwakenedEconomy.walkOnMarks(b.goal, road).map(function (at, k) {
       const i = k + 1, id = 'walk_on_' + i + '_' + b.id, won = paid.indexOf(i) !== -1 || !!_hx.kept[id];
-      return { id: id, i: i, at: at, st: won ? 'won' : v >= at && pay ? 'ready' : 'far', reached: won || v >= at };
+      const full = !won && v >= at && !pay;
+      return { id: id, i: i, at: at, st: won || full ? 'won' : v >= at ? 'ready' : 'far', reached: won || v >= at, full: full };
     }).filter(function (m) { return road !== 'sleep' || m.reached; });
     return marks.length ? { boss: b, marks: marks } : null;
   }
@@ -47252,7 +47254,7 @@
     Object.keys(WO_ROADS).forEach(function (road) {   // Walk on: the marks past a road's top boss, once it is beaten today
       try {
         const w = roads[road] && _woToday(road, now[road]);
-        if (w) w.marks.forEach(function (m) { roads[road].push({ id: m.id, art: w.boss.id, wo: m.i, cfg: { name: WO_ROADS[road], rank: _woRank() }, goal: m.at, at: m.at, also: 0, st: m.st }); });
+        if (w) w.marks.forEach(function (m) { roads[road].push({ id: m.id, art: w.boss.id, wo: m.i, cfg: { name: WO_ROADS[road], rank: _woRank() }, goal: m.at, at: m.at, also: 0, st: m.st, full: m.full }); });
       } catch (e) { _logSwallow('walkOn:road', e); }
     });
     const out = [];
@@ -47389,7 +47391,7 @@
     if (pb) return { k: 'p:' + pb.id, h: _h5PaidHtml(pb.id, _hx.kept[pb.id]) };
     const sel = find(_hx.focus[r.key]);
     if (sel && sel.h5 !== 'ready') {
-      if (sel.h5 === 'won' && sel.wo) return { k: 's:' + sel.id, h: _hlNm(sel.cfg.name) + '<span>paid today</span>' };
+      if (sel.h5 === 'won' && sel.wo) return { k: 's:' + sel.id, h: _hlNm(sel.cfg.name) + '<span>' + (sel.full ? 'reached · today’s 100 XP is full' : 'paid today') + '</span>' };
       if (sel.h5 === 'won') { const t = _hxWonAt(sel.id); return { k: 's:' + sel.id, h: _hlNm(sel.cfg.name) + '<span>beaten' + (t ? ' ' + esc(t) : '') + '</span>' }; }
       const pay = sel.wo ? _woPay(_hx.m.day.xp) : _hxPayOf(sel.id, _hx.m.day.xp);
       return { k: 's:' + sel.id, h: _hlNm(sel.cfg.name) + '<span>' + _h5ToGo(r, sel) + (pay > 0 ? ' · +' + pay + ' XP' : '') + '</span>' };
@@ -47415,7 +47417,8 @@
     if (t) { const wp = t.wo ? _woPay(_hx.m.day.xp) : 0; return { k: 't:' + t.id, h: _hlNm(t.cfg.name) + '<span>' + _h5ToGo(r, t) + (wp > 0 ? ' · +' + wp + ' XP' : '') + '</span>' }; }
     if (r.list.every(function (b) { return b.h5 === 'won'; })) {
       const nx = _hxNextRank(r.locked);   // W1499: more on this road, above the hunter's rank
-      return { k: 'c', h: '<span>All beaten ' + (r.key === 'weeksteps' || r.key === 'nights' ? 'this week' : 'today') + '</span>' + (nx ? '<span class="hl-lock">more open at <b>' + esc(nx) + ' rank</b></span>' : '') };
+      const fl = r.list.some(function (b) { return b.full; });   // W1500: a mark crossed off with the day's 100 full
+      return { k: 'c', h: '<span>All beaten ' + (r.key === 'weeksteps' || r.key === 'nights' ? 'this week' : 'today') + (fl ? ' · today’s 100 XP is full' : '') + '</span>' + (nx ? '<span class="hl-lock">more open at <b>' + esc(nx) + ' rank</b></span>' : '') };
     }
     const f = r.list.filter(function (b) { return b.h5 === 'far'; })[0];
     return f ? { k: 't:' + f.id, h: _hlNm(f.cfg.name) + '<span>' + _h5ToGo(r, f) + '</span>' } : { k: 'c', h: '' };

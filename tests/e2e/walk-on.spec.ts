@@ -98,12 +98,18 @@ test('short of a mark: it waits on the road and the line counts down to it', asy
   await expect(steps.locator('[data-hl-line]')).toContainText('1,000 to go · +25 XP');
 });
 
-test('the day\'s 100 already paid: a mark reached stays unlit and pays nothing', async ({ page }) => {
+test('the day\'s 100 already paid: a mark reached pays nothing, and is crossed off (W1500)', async ({ page }) => {
   await boot(page, C(8500, true, { hb_win_ledger: JSON.stringify({ [key(0)]: { raw: 100, co: {} } }) }));
   const steps = page.locator('#hunt-board .r5[data-hl-road="steps"]');
   await expect(steps.locator('.b5[data-hl-id^="walk_on_"]')).toHaveCount(2);
   await expect(steps.locator('[data-hx-walk]')).toHaveCount(0);
   await expect(steps.locator('.b5[data-hl-id^="walk_on_"].s-ready')).toHaveCount(0);
+  const reached = await page.evaluate(() => { const E = (window as any).AwakenedEconomy; return E.walkOnMarks(4000, 'steps').filter((a: number) => a <= 8500).length; });
+  await expect(steps.locator('.b5[data-hl-id^="walk_on_"].s-won')).toHaveCount(reached);
+  await expect(steps.locator('.b5[data-hl-id^="walk_on_"].s-won .b5-cut')).toHaveCount(reached);   // crossed off
+  await steps.locator('.b5[data-hl-id^="walk_on_"].s-won').first().click();
+  await expect(steps.locator('[data-hl-line]')).toContainText('today’s 100 XP is full');
+  expect(await pts(page)).toBe(1000);   // and paid nothing
 });
 
 test('an E hunter: The Steel Wolf beaten, 4,000 steps fills both marks', async ({ page }) => {
