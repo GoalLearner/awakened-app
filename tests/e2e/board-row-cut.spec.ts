@@ -1,0 +1,83 @@
+/**
+ * W1508 — Silent Night's board-row cut (owner 2026-12-10: the Christmas tree backgrounds "look nice ... any way to make the
+ * christmas stand out more on these player cards", as on the bigger cards). A row shows only a thin middle band of a card's
+ * art, which on Silent Night was the tree's trunk behind the badges. Rows wearing it paint assets/backgrounds/lb-row-yuletide.webp
+ * (the whole tree, star to snow, in the space between the badges and the number); every other background keeps its card art.
+ */
+import { test, expect, Page } from '@playwright/test';
+
+const SHOTS = process.env.LB_SHOTS || '';
+test.use({ deviceScaleFactor: SHOTS ? 3 : 1 });   // pictures at iPhone sharpness
+const row = (rank: number, alias: string, steps: number, avatar: string, tier: string, bg: string | null, extra: object = {}) =>
+  Object.assign({ rank, alias, current_value: steps, avatar_id: 'avatar-skin-' + avatar + '.png', rankTier: tier, card_bg: bg, founderSeq: 0, prestige: 0 }, extra);
+
+const BOARD = {
+  ok: true, final: false, week: null, me: null,
+  top: [
+    row(1, 'Vesper', 123527, 'tempest', 'E', 'bg-god'),
+    row(2, 'Orin', 120095, 'thirdblade', 'C', 'bg-arena', { founderSeq: 12 }),
+    row(3, 'Lyra', 80792, 'violetqueen', 'S', 'bg-sgate', { founderSeq: 40 }),
+    row(4, 'Doran', 73390, 'stardust', 'S+', 'bg-yuletide', { founderSeq: 7, prestige: 2 }),
+    row(5, 'Mira', 67677, 'shadowborn', 'S', 'bg-yuletide', { founderSeq: 88 }),
+    row(6, 'Tal', 61204, 'ascendant', 'C', null, { founderSeq: 140 }),
+    row(7, 'Sable', 52011, 'frostweaver', 'D', 'bg-dgate'),
+  ],
+};
+
+async function boot(page: Page) {
+  await page.addInitScript(() => {
+    const css = '#awakened-splash,#fri-challenge-overlay,#fri-challenge-modal,#upd-banner,.habit-toast{display:none!important;visibility:hidden!important;pointer-events:none!important}';
+    const inject = () => {
+      const root = document.head || document.documentElement;
+      if (root && !document.getElementById('e2e-splash-kill')) { const s = document.createElement('style'); s.id = 'e2e-splash-kill'; s.textContent = css; root.appendChild(s); }
+    };
+    inject();
+    document.addEventListener('DOMContentLoaded', inject);
+    ['hb_onboarding_seen_v2', 'hb_welcomed', 'hb_hunter_name_claimed', 'hb_cloud_restore_dismissed',
+      'hb_tour_quests_v1', 'hb_tour_items_v1', 'hb_tour_stats_v1', 'hb_tour_first_vow_v1', 'hb_tour_welcome_back_v1',
+    ].forEach((k) => localStorage.setItem(k, '1'));
+    localStorage.setItem('hb_habits', '[]');
+    localStorage.setItem('hb_whats_new_seen', '99.99.99');
+  });
+  await page.goto('/');
+  await expect(page.locator('#tab-profile')).toBeVisible({ timeout: 15_000 });
+}
+
+async function openBoard(page: Page, result: unknown) {
+  await page.evaluate((res) => {
+    const A = (window as any).Auth;
+    A.fetchLeaderboardTop = async () => res;
+    A.fetchLastWeekSteps = async () => ({ ok: true, champion: null, me: null, records: [] });
+    A.fetchStep100kClub = async () => ({ ok: true, members: [] });
+    A.fetchLeaderboardArchive = async (week: string) => ({ ok: true, week, records: [], me: null, weeksAvailable: [week] });
+    (window as any).openLeaderboardRanking('step_total');
+  }, result);
+  await expect(page.locator('#lb-rank-sheet')).toBeVisible();
+}
+
+
+test('a Silent Night row paints its row cut; other rows keep their art', async ({ page }) => {
+  await boot(page);
+  await openBoard(page, BOARD);
+  const sheet = page.locator('#lb-rank-sheet');
+  const doran = sheet.locator('.lb-rank-row').filter({ hasText: /doran/i });
+  await expect(doran).toHaveCount(1);
+  const bg = await doran.evaluate((el) => getComputedStyle(el).backgroundImage);
+  expect(bg).toContain('lb-row-yuletide.webp');
+  expect(bg).not.toContain('lb-bg-yuletide.webp');
+  const orin = await sheet.locator('.lb-rank-row').filter({ hasText: /orin/i }).evaluate((el) => getComputedStyle(el).backgroundImage);
+  expect(orin).toContain('lb-bg-arena.webp');
+  expect(await page.evaluate(() => fetch('assets/backgrounds/lb-row-yuletide.webp').then((r) => r.status))).toBe(200);
+  if (SHOTS) {
+    await page.evaluate(() => Promise.all([...document.querySelectorAll('#lb-rank-sheet .lb-crest-por, #lb-rank-sheet .lb-rank-row')].map((el) => new Promise<void>((res) => {
+      const u = getComputedStyle(el).backgroundImage.match(/url\("(.+?)"\)/g); if (!u) return res();
+      Promise.all(u.map((x) => new Promise<void>((r2) => { const i = new Image(); i.onload = i.onerror = () => r2(); i.src = x.slice(5, -2); }))).then(() => res());
+    }))));
+    await page.waitForTimeout(800);
+    await sheet.locator('.lb-rank-row').filter({ hasText: /lyra/i }).scrollIntoViewIfNeeded();
+    await page.screenshot({ path: SHOTS + '/board-row-cut-after.png' });
+    await page.evaluate(() => document.querySelectorAll('#lb-rank-sheet .lb-rank-row').forEach((el) => (el as HTMLElement).style.removeProperty('--lb-row-cut')));
+    await page.waitForTimeout(400);
+    await page.screenshot({ path: SHOTS + '/board-row-cut-before.png' });
+  }
+});

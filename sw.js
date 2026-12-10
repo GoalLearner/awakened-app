@@ -1,6 +1,6 @@
 // ─────────────────────────────────────────────────────────────
 // INCREMENT THIS VERSION NUMBER WITH EVERY NETLIFY DEPLOYMENT
-const CACHE_VERSION = 'v7.114';
+const CACHE_VERSION = 'v7.115';
 // ─────────────────────────────────────────────────────────────
 
 const CACHE_NAME = 'awakened-cache-' + CACHE_VERSION;
@@ -231,6 +231,7 @@ const PRECACHE_ASSETS = [
   // chosen art). Keep in sync with CARD_BG_CATALOG.
   '/assets/backgrounds/lb-bg-100k.webp',
   '/assets/backgrounds/lb-bg-yuletide.webp',   // the Holiday Gate
+  '/assets/backgrounds/lb-row-yuletide.webp',  // W1508 — its board-row cut
   '/assets/backgrounds/lb-bg-floor100.webp',
   '/assets/backgrounds/lb-bg-srank.webp',
   '/assets/backgrounds/lb-bg-splus.webp',

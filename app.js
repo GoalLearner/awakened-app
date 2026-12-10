@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.6';   // 4.0.6 (W1497, Apple approved 4.0.5 on 2026-12-08 and closed its train). 4.0.5 (W1490, owner 2026-12-07 "once all is done raise the version and build 761"): co-op plays like the Ascent (W1488), cheaper E-B relic upgrades (W1489), holiday bosses 2 XP (W1487); 4.0.4 was approved, its train closed. 4.0.4 (W1458, owner 2026-12-05 "yes do a test build"): the battle feel test build (4.0.3 was approved, its train closed). 4.0.3 (W1453, owner 2026-12-04 "add the star prompt"): Apple's star sheet in the iOS app. 4.0.2 (W1448, owner 2026-12-04 "Yes build" 727 as 4.0.2): floor 103 eased, the Collection Log counts all 75 relics. 4.0.1 (W1432): floor 103, Eternal Form, the Ascent's music on by default. 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.6-w1507';   // 4.0.6
+  const APP_BUILD_TAG = '4.0.6-w1508';   // 4.0.6
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -67049,9 +67049,15 @@
   // Inline paint fragment for a board row/card wearing `cardBg` (cross-user rows
   // pass the backend's row.card_bg; own surfaces pass _cardBgEquipped()). Unknown
   // ids render nothing — the row keeps the basic texture.
+  // W1508 (owner 2026-12-10: Silent Night's tree "can be more prominent" on the board rows): a background whose subject is
+  // lost in a row's thin middle band has a row cut of its own (assets/backgrounds/lb-row-<id>.webp, tools/make_row_strip.py),
+  // the whole subject set in the space between the badges and the number. Cards keep the full art.
+  const CARD_BG_ROW_CUT = { 'bg-yuletide': 1 };
   function _cardBgPaintStyle(cardBg) {
     const art = cardBg ? _cardBgArt(cardBg) : '';
-    return art ? "--lb-row-art:url('" + art + "');" : '';
+    if (!art) return '';
+    const cut = CARD_BG_ROW_CUT[cardBg] ? "--lb-row-cut:url('assets/backgrounds/lb-row-" + cardBg.replace(/^bg-/, '') + ".webp');" : '';
+    return "--lb-row-art:url('" + art + "');" + cut;
   }
   // Has the CURRENT user EARNED the design's achievement? Client-checked (same
   // trust model as rank — cosmetic, no revenue exposure; membership itself is the

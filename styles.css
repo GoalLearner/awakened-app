@@ -29382,7 +29382,7 @@ button.pc-shard { cursor: pointer; font: inherit; -webkit-appearance: none; appe
   background:
     /* W1449 — a lighter scrim (was 0.90 / 0.58 / 0.18 / 0.02): more of the hunter's card art shows */
     linear-gradient(90deg, rgba(5,5,13,0.82) 0%, rgba(5,5,13,0.46) 34%, rgba(5,5,13,0.12) 64%, rgba(5,5,13,0) 100%),
-    var(--lb-row-art) center / cover no-repeat,
+    var(--lb-row-cut, var(--lb-row-art)) center / cover no-repeat,   /* W1508 — a row cut when the art has one */
     rgba(255,255,255,0.03) !important;
 }
 /* W708 — legibility over the now-visible art: value/name/class carry their own
