@@ -58,8 +58,8 @@ const _WEAPON_ATTUNE = {
   aetherspire_staff: ['sentinel', 'juggernaut'],
   wraithwind_bow: ['trickster'],
   // W686 — mythic caster weapons (verbatim mirror of app.js).
-  reverie_staff: ['sentinel', 'juggernaut', 'balanced'],
-  vigil_bow: ['trickster', 'glasscannon', 'balanced'],
+  reverie_staff: ['aggressor', 'glasscannon', 'juggernaut', 'sentinel', 'trickster', 'balanced'],   // W1509 — every style, as Nightfall
+  vigil_bow: ['aggressor', 'glasscannon', 'juggernaut', 'sentinel', 'trickster', 'balanced'],
 };
 
 // ── Move templates (verbatim ~6816) ──
@@ -72,6 +72,8 @@ const ARENA_MOVE_LIB = {
   crush:      { name: 'Crush',        gl: 'sword',  power: 1.55, acc: 0.78, cd: 2, desc: 'Bone-breaking blow.' },
   oathstrike: { name: 'Oathstrike',   gl: 'sword',  power: 1.95, acc: 0.88, cd: 3, desc: 'A vow made steel.' },
   eclipse:    { name: 'Eclipse',      gl: 'sword',  power: 1.1,  acc: 0.9,  hits: 2, cd: 2, desc: 'Strikes twice — once in light, once in shadow.' },
+  dreamfall:  { name: 'Dreamfall',    gl: 'magic',  power: 0.85, acc: 0.9,  hits: 2, cd: 2, desc: 'Falls twice — once waking, once dreaming.' },   // W1509 — Reverie's Eclipse; 0.85 a hit, not 1.1: the class kit (Siphon) already carries it, and the sim put Reverie 13 pts over Nightfall at F100 at 1.1 (54 vs 49 at 0.85)
+  twinshot:   { name: 'Twin Shot',    gl: 'ranged', power: 0.85, acc: 0.9,  hits: 2, cd: 2, desc: 'Two arrows, one breath apart.' },              // W1509 — Vigil's Eclipse; 0.85 a hit (Tumble carries the rest; F100 77 at 1.1, 54 at 0.85 vs Nightfall 49)
   flurry:     { name: 'Flurry',       gl: 'dagger', power: 0.5,  acc: 0.95, hits: 3, cd: 1, desc: 'Three fast cuts.' },
   quickstep:  { name: 'Quickstep',    gl: 'dagger', power: 0.7,  acc: 0.99, prio: 1, cd: 1, desc: 'Always strikes first.' },
   thousand:   { name: 'Thousand Cuts',gl: 'dagger', power: 0.45, acc: 0.95, hits: 4, cd: 3, desc: 'A storm of blades.' },
@@ -127,8 +129,8 @@ const WEAPON_MOVES = {
   aetherspire_staff:     ['arcanebolt', 'cataclysm', 'immolate', 'siphon'],
   wraithwind_bow:        ['heartseeker', 'arrowvolley', 'flamearrow', 'quickshot'],
   // W686 — mythic caster weapons (verbatim mirror of app.js).
-  reverie_staff:         ['arcanebolt', 'cataclysm', 'immolate', 'siphon'],        // W757 — execute at MAX relic level
-  vigil_bow:             ['heartseeker', 'arrowvolley', 'flamearrow', 'tumble'],  // W757 — execute at MAX relic level
+  reverie_staff:         ['dreamfall', 'cataclysm', 'immolate', 'siphon'],        // W757 — execute at MAX relic level · W1509 twin strike first, as Nightfall
+  vigil_bow:             ['twinshot', 'heartseeker', 'flamearrow', 'tumble'],     // W757 — execute at MAX relic level · W1509 twin strike first, as Nightfall
   twin_fang_cleaver:     ['slash', 'cleave', 'rend', 'lunge'],               // W753 crush → rend (bleed identity)
   twofold_gaze:          ['arcanebolt', 'immolate', 'cataclysm', 'siphon'],
   bothsight_longbow:     ['arrowvolley', 'snapshot', 'flamearrow', 'tumble'],

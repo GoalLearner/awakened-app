@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.6';   // 4.0.6 (W1497, Apple approved 4.0.5 on 2026-12-08 and closed its train). 4.0.5 (W1490, owner 2026-12-07 "once all is done raise the version and build 761"): co-op plays like the Ascent (W1488), cheaper E-B relic upgrades (W1489), holiday bosses 2 XP (W1487); 4.0.4 was approved, its train closed. 4.0.4 (W1458, owner 2026-12-05 "yes do a test build"): the battle feel test build (4.0.3 was approved, its train closed). 4.0.3 (W1453, owner 2026-12-04 "add the star prompt"): Apple's star sheet in the iOS app. 4.0.2 (W1448, owner 2026-12-04 "Yes build" 727 as 4.0.2): floor 103 eased, the Collection Log counts all 75 relics. 4.0.1 (W1432): floor 103, Eternal Form, the Ascent's music on by default. 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.6-w1508';   // 4.0.6
+  const APP_BUILD_TAG = '4.0.6-w1509';   // 4.0.6
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -5930,9 +5930,10 @@
       tier: 'S',
       flavor: 'Cut from the bedpost of the throne the Crown never used. It casts with the weight of every dream he refused — and they are legion. The first Mythic focus in existence.',
       art_path: 'assets/items/reverie_staff.webp',
-      bonuses:       { str: 4, vit: 13, int: 15, focus: 6, will: 6, wlt: 0 },
-      bonus_ranges:  { str: [2,6], vit: [10,14], int: [12,16], focus: [4,8], will: [4,8], wlt: [0,0] },
-      set_id: null, required_level: null, special_effect: "An archmage's ruin — Arcane Bolt / Cataclysm / Immolate / Siphon kit.",
+      // W1509 (owner 2026-12-10: Reverie and Vigil "have to be on [Nightfall's] level" — the twin strike, and "mythics are fully upgraded upon drop ... make sure they are all the same power level"): Nightfall's PWR at max level (71: STR 17×2.3 + 28×1.15) — STR 4 + 51 other stats (+3 INT at max) = 71
+      bonuses:       { str: 4, vit: 16, int: 19, focus: 8, will: 8, wlt: 0 },
+      bonus_ranges:  { str: [2,6], vit: [13,19], int: [16,22], focus: [6,10], will: [6,10], wlt: [0,0] },
+      set_id: null, required_level: null, special_effect: 'Dreamfall: your signature spell lands twice.',
       on_equip: null, cooldown_seconds: null,
     },
     vigil_bow: {
@@ -5944,9 +5945,10 @@
       tier: 'S',
       flavor: 'Strung with the last thread of the watch that never ended. It does not tire, it does not blink, and at the hour you finally rest — it keeps watch. The first Mythic bow in existence.',
       art_path: 'assets/items/vigil_bow.webp',
-      bonuses:       { str: 4, vit: 6, int: 2, focus: 17, will: 15, wlt: 0 },
-      bonus_ranges:  { str: [2,6], vit: [4,8], int: [0,4], focus: [14,18], will: [12,16], wlt: [0,0] },
-      set_id: null, required_level: null, special_effect: "A sharpshooter's patience — Heartseeker / Arrow Volley / Flame Arrow / Tumble kit.",
+      // W1509 — Nightfall's PWR at max level (71), as Reverie: STR 4 + 51 other stats (+3 FOCUS at max)
+      bonuses:       { str: 4, vit: 8, int: 4, focus: 21, will: 18, wlt: 0 },
+      bonus_ranges:  { str: [2,6], vit: [6,10], int: [2,6], focus: [18,24], will: [15,21], wlt: [0,0] },
+      set_id: null, required_level: null, special_effect: 'Twin Shot: your signature arrow lands twice.',
       on_equip: null, cooldown_seconds: null,
     },
     watchkeepers_carapace: {
@@ -15915,8 +15917,8 @@
     // build derives arch 'balanced'; without it a mythic would swing unattuned,
     // the exact deficit that costs Duskforge at max invest). MUST mirror
     // backend/src/pvp/combat-core.js verbatim.
-    reverie_staff: ['sentinel', 'juggernaut', 'balanced'],
-    vigil_bow: ['trickster', 'glasscannon', 'balanced'],
+    reverie_staff: ['aggressor', 'glasscannon', 'juggernaut', 'sentinel', 'trickster', 'balanced'],   // W1509 — every style, as Nightfall
+    vigil_bow: ['aggressor', 'glasscannon', 'juggernaut', 'sentinel', 'trickster', 'balanced'],
   };
   let _arSeedCtr = 0;
   function _arMulberry32(a) {
@@ -15940,6 +15942,8 @@
     crush:      { name: 'Crush',        gl: 'sword',  power: 1.55, acc: 0.78, cd: 2, desc: 'Bone-breaking blow.' },
     oathstrike: { name: 'Oathstrike',   gl: 'sword',  power: 1.95, acc: 0.88, cd: 3, desc: 'A vow made steel.' },
     eclipse:    { name: 'Eclipse',      gl: 'sword',  power: 1.1,  acc: 0.9,  hits: 2, cd: 2, desc: 'Strikes twice — once in light, once in shadow.' },
+    dreamfall:  { name: 'Dreamfall',    gl: 'magic',  power: 0.85, acc: 0.9,  hits: 2, cd: 2, desc: 'Falls twice — once waking, once dreaming.' },   // W1509 — Reverie's Eclipse; 0.85 a hit, not 1.1: the class kit (Siphon) already carries it, and the sim put Reverie 13 pts over Nightfall at F100 at 1.1 (54 vs 49 at 0.85)
+    twinshot:   { name: 'Twin Shot',    gl: 'ranged', power: 0.85, acc: 0.9,  hits: 2, cd: 2, desc: 'Two arrows, one breath apart.' },              // W1509 — Vigil's Eclipse; 0.85 a hit (Tumble carries the rest; F100 77 at 1.1, 54 at 0.85 vs Nightfall 49)
     flurry:     { name: 'Flurry',       gl: 'dagger', power: 0.5,  acc: 0.95, hits: 3, cd: 1, desc: 'Three fast cuts.' },
     quickstep:  { name: 'Quickstep',    gl: 'dagger', power: 0.7,  acc: 0.99, prio: 1, cd: 1, desc: 'Always strikes first.' },
     thousand:   { name: 'Thousand Cuts',gl: 'dagger', power: 0.45, acc: 0.95, hits: 4, cd: 3, desc: 'A storm of blades.' },
@@ -16037,8 +16041,8 @@
     // W686 — mythic caster weapons (The Sleepless Crown raid). Canonical class
     // kits — the mythic edge is the Σ42 budget + full attune coverage, mirroring
     // how the A-ultras already carry these kits. MUST mirror combat-core.js.
-    reverie_staff:         ['arcanebolt', 'cataclysm', 'immolate', 'siphon'],        // W757 — execute at MAX relic level
-    vigil_bow:             ['heartseeker', 'arrowvolley', 'flamearrow', 'tumble'],  // W757 — execute at MAX relic level
+    reverie_staff:         ['dreamfall', 'cataclysm', 'immolate', 'siphon'],        // W757 — execute at MAX relic level · W1509 twin strike first, as Nightfall
+    vigil_bow:             ['twinshot', 'heartseeker', 'flamearrow', 'tumble'],     // W757 — execute at MAX relic level · W1509 twin strike first, as Nightfall
     // W401 — co-op DROP weapons get their real kits. Without a WEAPON_MOVES entry
     // an equipped weapon silently falls back to the 'unarmed' kit (see _arenaPlayerKit),
     // so these high-stat co-op drops were stat-stick TRAPS in the Ascent. Kits match
@@ -21522,6 +21526,8 @@
     jab:         { body: 'jab', shape: 'fist', tint: 'white', t: [150, 90, 140, 160], hap: 'light' },
     oathstrike:  { body: 'raise-drop', shape: 'overhead', tint: 'gold', t: [400, 180, 300, 300], hap: 'heavy', heavy: true },
     eclipse:     { body: 'step-arc', shape: 'cross', tint: 'gold', tint2: 'black', t: [200, 140, 220, 240], hap: 'medium', sub: [0, 130] },
+    dreamfall:   { body: 'cast-raise', shape: 'bolt', tint: 'arcane', tint2: 'violet', t: [240, 180, 220, 240], hap: 'medium', sub: [0, 130] },   // W1509
+    twinshot:    { body: 'draw', shape: 'bolt', tint: 'gold', tint2: 'white', t: [220, 120, 220, 240], hap: 'medium', sub: [0, 130] },
     rend:        { body: 'step-arc', shape: 'arc-slash', tint: 'red', t: [180, 140, 200, 240], hap: 'medium' },
     reckoning:   { body: 'execute-dash', shape: 'cross', tint: 'red', t: [300, 200, 300, 360], hap: 'heavy', exe: true },
     flurry:      { body: 'blur-dash', shape: 'arc-slash', tint: 'white', t: [150, 120, 240, 220], hap: 'light', sub: [0, 80, 160] },
@@ -21963,7 +21969,7 @@
       if (m.id === 'stagger') S.push([t.T + t.F + 40, { vfxAdd: [_MV.orbit(f.head.x, f.head.y - 10, { c: 'gold2', life: 900 })] }]);
       if (m.id === 'willbreak') S.push([t.T + t.F + 40, { vfxAdd: [_MV.sag(f.x, f.y - 50, { c: 'violet' })] }]);
       return S; },
-    'bolt': (c, m, t, o) => { const f = c.def, a = c.atk, d = c.d, S = [], orb = m.id === 'arcanebolt' || m.id === 'immolate', hx = a.hand.x, hy = a.hand.y - 12, tx = f.x - 16 * d, ty = f.y - (orb ? 8 : 26);
+    'bolt': (c, m, t, o) => { const f = c.def, a = c.atk, d = c.d, S = [], orb = m.id === 'arcanebolt' || m.id === 'immolate' || m.id === 'dreamfall', hx = a.hand.x, hy = a.hand.y - 12, tx = f.x - 16 * d, ty = f.y - (orb ? 8 : 26);
       if (m.body === 'cast-raise') S.push([0, { vfxAdd: [_MV.charge(hx, hy, { s: m.id === 'immolate' ? 60 : 46, dur: t.W, c: m.tint })] }]);
       S.push([t.W, { vfxAdd: [_MV.proj(hx, hy, o.land ? tx : f.x + 90 * d, o.land ? ty : ty - 50, { kind: orb ? 'orb' : 'arrow', dur: t.TR, c: m.tint, fire: m.tint === 'fire' && !orb })] }]);
       if (!o.land) return S;
@@ -21972,7 +21978,13 @@
       if (m.id === 'immolate') items.push(_MV.pillar(f.feet.x, f.feet.y, { c: 'fire' }), _MV.dots(f.feet.x, f.feet.y - 40, { c: 'fire', n: 8, du: 1000, spread: 70 }));
       if (m.id === 'flamearrow') items.push(_MV.pillar(f.feet.x, f.feet.y, { c: 'fire', h: 90, w: 50 }), _MV.dots(f.x, f.y, { c: 'fire', n: 5, du: 800, spread: 40 }));
       if (m.id === 'pinshot') items.push(_MV.pin(tx, ty, { f: d, life: 900 }));
-      S.push([t.T, { vfxAdd: items }]); return S; },
+      S.push([t.T, { vfxAdd: items }]);
+      if (m.sub && m.sub[1]) {   // W1509 — a twin strike (Dreamfall, Twin Shot): the second one, a beat behind, in its second colour
+        const c2 = m.tint2 || m.tint, s2 = m.sub[1];
+        S.push([t.W + s2, { vfxAdd: [_MV.proj(hx, hy + 10, tx - 8 * d, ty + 14, { kind: orb ? 'orb' : 'arrow', dur: t.TR, c: c2 })] }],
+          [t.T + s2, { vfxAdd: [_MV.star(tx - 2 * d, ty + 14, { s: 28, c: c2 })].concat(orb ? [_MV.burst(f.x, f.y + 4, { s: 110, c: c2 })] : []) }]);
+      }
+      return S; },
     'volley': (c, m, t, o) => { const f = c.def, a = c.atk, d = c.d, xs = [-30, 6, 36], land = (i) => [f.x + xs[i] * d, f.y - 10 + (i % 2) * 48];
       const S = [[t.W, { vfxAdd: [_MV.proj(a.hand.x, a.hand.y - 20, a.hand.x + 60 * d, -60, { kind: 'arrow', dur: 170 }), _MV.proj(a.hand.x, a.hand.y - 20, a.hand.x + 100 * d, -60, { kind: 'arrow', dur: 170, d: 50 })] }]];
       S.push([Math.max(t.W, t.T - 150), { vfxAdd: xs.map((_, i) => { const lx = land(i)[0], ly = land(i)[1]; return _MV.proj(lx + 30 * d, -50, o.land ? lx : lx - 60 * d, o.land ? ly : f.feet.y, { kind: 'arrow', dur: 150, d: i * 60 }); }) }]);
@@ -31366,7 +31378,11 @@
           '<div class="rc-flex">' + (earned ? 'EARNED, NOT BOUGHT</div>' : 'DROP RATE <span class="odo" id="megaOdo">1%</span>\u00a0 \u2014 \u00a0' + (card && card.id === 'nightfall_blade' ? 'A MYTHIC BLADE, EARNED NOT BOUGHT' : card && card.id === 'reverie_staff' ? 'A MYTHIC FOCUS, EARNED NOT BOUGHT' : card && card.id === 'vigil_bow' ? 'A MYTHIC BOW, EARNED NOT BOUGHT' : 'A MYTHIC OF THE REALM') + '</div>') +   // W693 \u2014 mythics are uncapped now; no "1 of 1"/"only in existence" claims
           '<div class="rc-onlypill">\u25c6 MYTHIC \u00b7 ' + (earned ? 'UNTRADEABLE' : 'TROPHY OF THE HUNT') + '</div>' +
           '<div class="rc-source">' + (earned && !gateN ? 'CLEARED: ' : 'DEFEATED: ') + esc(bossUpper) + '</div>' +
-          '<div class="rc-stats">' + _megaStatBadges(card) + ((typeof WEAPON_MOVES !== 'undefined' && card && WEAPON_MOVES[card.id] && WEAPON_MOVES[card.id].indexOf('eclipse') !== -1) ? '<span class="eclipse-badge"><span class="glyph"></span>ECLIPSE \u00b7 STRIKE LANDS TWICE (\u00d72)</span>' : '') + '</div>' +
+          '<div class="rc-stats">' + _megaStatBadges(card) + (function () {   // W1509 — each mythic's twin strike: Eclipse, Dreamfall, Twin Shot
+            const kit = (typeof WEAPON_MOVES !== 'undefined' && card && WEAPON_MOVES[card.id]) || [];
+            const tw = kit.indexOf('eclipse') !== -1 ? 'ECLIPSE' : kit.indexOf('dreamfall') !== -1 ? 'DREAMFALL' : kit.indexOf('twinshot') !== -1 ? 'TWIN SHOT' : '';
+            return tw ? '<span class="eclipse-badge"><span class="glyph"></span>' + tw + ' \u00b7 STRIKE LANDS TWICE (\u00d72)</span>' : '';
+          })() + '</div>' +
           '<div class="rc-flavor">' + esc(flavor) + '</div>' +
         '</div>' +
         '<div class="forever-mark">' +
