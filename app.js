@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.6';   // 4.0.6 (W1497, Apple approved 4.0.5 on 2026-12-08 and closed its train). 4.0.5 (W1490, owner 2026-12-07 "once all is done raise the version and build 761"): co-op plays like the Ascent (W1488), cheaper E-B relic upgrades (W1489), holiday bosses 2 XP (W1487); 4.0.4 was approved, its train closed. 4.0.4 (W1458, owner 2026-12-05 "yes do a test build"): the battle feel test build (4.0.3 was approved, its train closed). 4.0.3 (W1453, owner 2026-12-04 "add the star prompt"): Apple's star sheet in the iOS app. 4.0.2 (W1448, owner 2026-12-04 "Yes build" 727 as 4.0.2): floor 103 eased, the Collection Log counts all 75 relics. 4.0.1 (W1432): floor 103, Eternal Form, the Ascent's music on by default. 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.6-w1504';   // 4.0.6
+  const APP_BUILD_TAG = '4.0.6-w1505';   // 4.0.6
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -59154,6 +59154,15 @@
       '<button type="button" class="sk-later">Not now</button>';
     d.querySelector('img').src = base.toDataURL('image/jpeg', 0.9);
     document.body.appendChild(d);
+    // W1505 — as big as the screen allows (owner 2026-12-10 on build 767: 'Kind of small'): the full width less 16 pt a side,
+    // or the height left after the safe areas and the buttons (Share 52, gaps, Not now), whichever is smaller
+    try {
+      const cs = getComputedStyle(d), padT = parseFloat(cs.paddingTop) || 0, padB = parseFloat(cs.paddingBottom) || 0;
+      const vw = window.innerWidth || 390, vh = window.innerHeight || 844;
+      const h = Math.max(320, Math.min((vw - 32) * 16 / 9, vh - padT - padB - 128)), w = Math.round(h * 9 / 16);
+      const cardEl = d.querySelector('.sk-card'); cardEl.style.width = w + 'px'; cardEl.style.height = Math.round(w * 16 / 9) + 'px';
+      d.querySelector('.sk-row').style.width = w + 'px';
+    } catch (_) {}
     const card = d.querySelector('.sk-card'), cv = d.querySelector('.sk-fx'), c = cv.getContext('2d');
     // the effects canvas overhangs the card by PAD on every side, so embers can leave it
     const PAD = 60, DPR = Math.min(2, window.devicePixelRatio || 1);
