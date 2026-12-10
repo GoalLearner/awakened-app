@@ -150,6 +150,37 @@ test.describe('W1427 — relic awareness', () => {
     expect((await inv(page)).pendant_of_the_wakeful.count).toBe(1);
   });
 
+  // W1512 — owner 2026-12-10, on a tally of four (Worldspine, Forge, Patient Flame, Sevenfold Colossus) that read +4,000 while a
+  // common past its cap sold for 80 at the claim: the screen shows every soul the wins paid.
+  test('2) a drop sold past its cap counts in the souls: its row, the total, the relic line; one win the same', async ({ page }) => {
+    await boot(page, { cards: {}, souls: 0 });
+    await page.evaluate(() => {
+      const w = window as any, ov = document.getElementById('boss-result-overlay')!;
+      const mk = (bossId: string, name: string, rank: string, souls: number, xp: number, drop: unknown) =>
+        w.__hr.data({ outcome: 'victory', bossId, bossName: name, rank, kill_count: 9, souls, xp, drop });
+      w.__hr.tally(ov, [
+        mk('the_worldspine', 'The Worldspine', 'S', 1600, 75, null),
+        mk('the_forge_of_ten_thousand_days', 'The Forge of Ten Thousand Days', 'B', 400, 12, { cardId: 'coalstep_band', name: 'Coalstep Band', rarity: 'common', wasFirst: false, soldFor: 80 }),
+        mk('the_patient_flame', 'The Patient Flame', 'B', 400, 12, null),
+        mk('the_sevenfold_colossus', 'The Sevenfold Colossus', 'S', 1600, 225, null),
+      ], { onClose() {} });
+      ov.classList.remove('hidden');
+    });
+    await page.locator('.hr-frame').click();   // finishes the screen
+    await expect(page.locator('.hr-tr .hr-tv .hr-cnt')).toHaveText(['1,600', '480', '400', '1,600']);
+    await expect(page.locator('.hr-souls .hr-cnt')).toHaveText('4,080');
+    await expect(page.locator('.hr-xp .hr-cnt')).toHaveText('324');
+    await expect(page.locator('.hr-relic .hr-rn')).toHaveText('1 relic', { ignoreCase: true });
+    await expect(page.locator('.hr-relic .hr-rr')).toHaveText('Sold for 80 souls', { ignoreCase: true });
+    await page.evaluate(() => {
+      const w = window as any, ov = document.getElementById('boss-result-overlay')!;
+      w.__hr.show(ov, w.__hr.data({ outcome: 'victory', bossId: 'the_patient_flame', bossName: 'The Patient Flame', rank: 'B', kill_count: 22, souls: 400, xp: 12,
+        drop: { cardId: 'coalstep_band', name: 'Coalstep Band', rarity: 'common', wasFirst: false, soldFor: 80 } }), { onClose() {} });
+    });
+    await page.locator('.hr-frame').click();
+    await expect(page.locator('.hr-souls .hr-cnt')).toHaveText('480');
+  });
+
   test('3) Spares: one row, one confirm; one of every relic stays, mythics and earned relics are never sold', async ({ page }) => {
     await boot(page, { cards: { pendant_of_the_wakeful: own(3), sleepwalkers_cloak: own(2), nightfall_blade: own(2), signet_of_the_second_awakened: own(2), crown_of_eternal_night: own(1) }, souls: 1000, slots: ['crown_of_eternal_night', 'pendant_of_the_wakeful', null, null, null, null, null, null] });
     const exp = await page.evaluate(() => { const w = window as any; return 2 * w.canSellRelic('pendant_of_the_wakeful').price + w.canSellRelic('sleepwalkers_cloak').price; });
