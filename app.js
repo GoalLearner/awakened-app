@@ -43224,7 +43224,8 @@
   // ── The payout ── kind: 'daily' (a solo boss), 'weekly', 'coop', 'raid', 'worldgate'. `day` = the local day it was won.
   // ── The day's limit ── solo and co-op wins pay 100 XP a day between them, and a co-op boss pays once a day: the best kill
   // of it (a better share later pays the difference). The day is the one the win happened on, so a hunter who opens the app
-  // every few days is not held to one day's limit. The Grinning God pays once a month, the best clear, the same way.
+  // every few days is not held to one day's limit. W1515 — the Grinning God pays 100 for every won raid (was once a month, the
+  // best clear; a raid's claim is once per hunt, on the server and on the phone).
   // hb_win_ledger = { 'YYYY-MM-DD': { raw: XP paid, co: { bossId: best } }, raid: { 'YYYY-MM': best } }.
   const WIN_LEDGER_KEY = 'hb_win_ledger';
   function _winLedger() { try { const m = JSON.parse(localStorage.getItem(WIN_LEDGER_KEY) || '{}'); return (m && typeof m === 'object' && !Array.isArray(m)) ? m : {}; } catch (_) { return {}; } }
@@ -43282,7 +43283,7 @@
     const raw = _wo ? AwakenedEconomy.WALK_ON_XP : AwakenedEconomy.shareXp(AwakenedEconomy.winXp(rank, getRank(totalPoints).id, kind), share);
     if (!(raw > 0)) return 0;   // carried, with nothing done: no XP, and no day won
     if (!_progHold) _progHold = _progressBefore();
-    const xp = (AwakenedEconomy.winXpCapped(kind) || kind === 'raid') ? _winCredit(kind, id, raw, day) : raw;
+    const xp = AwakenedEconomy.winXpCapped(kind) ? _winCredit(kind, id, raw, day) : raw;   // W1515 — the raid: every win (was once a month)
     if (!AwakenedEconomy.winXpCapped(kind)) _winTopAdd(day, xp);   // the Ledger's "on top"
     _winXpLogAdd(id, xp, !AwakenedEconomy.winXpCapped(kind), day);   // W1426 — the feed shows it beside the win's souls
     const style = getTraining();
@@ -43387,7 +43388,7 @@
       rows.forEach(function (r) {
         const raw = AwakenedEconomy.shareXp(AwakenedEconomy.winXp(r.rank, getRank(totalPoints).id, r.kind), r.share);
         let xp = raw;
-        if (AwakenedEconomy.winXpCapped(r.kind) || r.kind === 'raid') xp = _winCreditIn(L, r.kind, r.id, raw, r.day);
+        if (AwakenedEconomy.winXpCapped(r.kind)) xp = _winCreditIn(L, r.kind, r.id, raw, r.day);   // W1515 — a raid pays each win
         xp = Math.min(xp, V4_CATCHUP_MAX - rec.xp);
         totalPoints += xp; _trainFromWin(xp, 'balanced'); if (r.winDay) _winDayAdd(r.winDay);
         rec.wins++; rec.xp += xp;
@@ -56608,7 +56609,7 @@
       body: 'Every boss asks for something real: steps, flights, calories, a workout, a night of sleep. Reach its number and it is beaten. Some take a day, some two or three, some a whole week.',
       tip:  'Your Hunts tab shows how far you are from each one.' },
     { id: 'rank', glyph: 'rank', title: 'RANK · XP',
-      body: 'A day’s boss pays by how hard it is for you: 25 for a boss of your own rank, so four of them fill your day at any rank. Each rank above you pays 10 more; a boss below pays less: 13 one rank down, 7 two down, 3 after that. Bosses that take two or three days pay by their own rank instead: 20 at E, 25 at D, 30 at C, 45 at B, 60 at A, 75 at S (less for a boss below you). Weekly bosses pay 25 at E, 35 at D, 45 at C, 60 at B, 80 at A, 100 at S (less for a boss below you). No boss pays more than 100. A co-op hunt’s XP is split evenly between the hunters who did something, and no hunter’s part counts past 60% of its goal (40% in a hunt for three). The Grinning God pays by what each hunter did, up to 100: a sixth of the raid or more pays all 100. Solo and co-op wins pay up to 100 a day, and a co-op boss pays once a day, for your best kill of it. Weekly bosses, bosses that take two or three days (solo or co-op), the Worldgate and the Grinning God pay on top of that; the Grinning God once a month. Each rank is cut into three divisions, and opens the next gate.',
+      body: 'A day’s boss pays by how hard it is for you: 25 for a boss of your own rank, so four of them fill your day at any rank. Each rank above you pays 10 more; a boss below pays less: 13 one rank down, 7 two down, 3 after that. Bosses that take two or three days pay by their own rank instead: 20 at E, 25 at D, 30 at C, 45 at B, 60 at A, 75 at S (less for a boss below you). Weekly bosses pay 25 at E, 35 at D, 45 at C, 60 at B, 80 at A, 100 at S (less for a boss below you). No boss pays more than 100. A co-op hunt’s XP is split evenly between the hunters who did something, and no hunter’s part counts past 60% of its goal (40% in a hunt for three). Every won raid of the Grinning God pays 100 to each hunter who helped. Solo and co-op wins pay up to 100 a day, and a co-op boss pays once a day, for your best kill of it. Weekly bosses, bosses that take two or three days (solo or co-op), the Worldgate and the Grinning God pay on top of that. Each rank is cut into three divisions, and opens the next gate.',
       tip:  'Hunt at your own rank.' },
     { id: 'compound', glyph: 'stats', title: 'TRAINING',
       body: 'You choose what a win trains: Strength, Defense, Speed, or all three evenly. Half of its XP goes there. At level 5 a stat awakens your class, and level 20 is the top.',
@@ -74778,7 +74779,7 @@
         }
       }
     }
-    try { payWin(cfg.id === AwakenedEconomy.RAID_BOSS ? 'raid' : _coopMultiDay(inst) ? 'multi' : 'coop', cfg.id, cfg.rank, _coopWonDay(inst), cfg.id === AwakenedEconomy.RAID_BOSS ? _coopMyShare(inst) : _coopXpShare(inst)); } catch (e) { _logSwallow('coopAward:xp', e); }   // 4.0 · 2026-12-02: a co-op hunt's XP split evenly (_coopXpShare); the raid keeps paying by what each did (owner)
+    try { payWin(cfg.id === AwakenedEconomy.RAID_BOSS ? 'raid' : _coopMultiDay(inst) ? 'multi' : 'coop', cfg.id, cfg.rank, _coopWonDay(inst), cfg.id === AwakenedEconomy.RAID_BOSS ? _coopRaidXpShare(inst) : _coopXpShare(inst)); } catch (e) { _logSwallow('coopAward:xp', e); }   // 4.0 · 2026-12-02: a co-op hunt's XP split evenly (_coopXpShare); the raid keeps paying by what each did (owner)
     try { earnSouls(reward, 'coop_' + cfg.id); } catch (e) { _logSwallow('coopAward:earnSouls', e); }
     try { _annotateCoopHistorySouls(inst.id, reward); } catch (_) {}   // W809 — history shows what was ACTUALLY earned (MVP + hunger mults included)
     let dropInfo = null;
@@ -75912,9 +75913,21 @@
     } catch (e) { _logSwallow('coopXpShare', e); return 0.5; }
   }
   try { window.__coopXpShare = _coopXpShare; } catch (_) {}   // QA
+  // W1515 — owner 2026-12-10: "raid's should always pay 100 xp instead of once per month". The raid's XP is not split: 1 for a
+  // hunter who did something (nobody's numbers known: 1), 0 for nothing done. Who did how much still shows on the sheet and crowns the MVP.
+  function _coopRaidXpShare(inst) {
+    try {
+      const roster = _coopBattleRoster(inst), sc = _coopDamageScores(inst, roster);
+      const i = roster.findIndex(function (h) { return h.me; });
+      if (i < 0) return 0;
+      if (!sc.some(function (v) { return v > 0; })) return 1;
+      return sc[i] > 0 ? 1 : 0;
+    } catch (e) { _logSwallow('coopRaidXpShare', e); return 1; }
+  }
+  try { window.__coopRaidXpShare = _coopRaidXpShare; } catch (_) {}   // QA
   // 2026-12-02 (owner: "multi-day co-op bosses are in this category as well that excludes the 100 xp cap"): a co-op boss whose
   // hunt runs longer than a day (the Unresting March, the Cloven Titan: 48 hours; the Sleepless Crown: 72) pays on top of the
-  // day's 100, like a solo boss that takes days. The Grinning God is the raid (once a month, on top).
+  // day's 100, like a solo boss that takes days. The Grinning God is the raid (100 a won raid, on top; W1515, was once a month).
   function _coopMultiDay(inst) {
     const cfg = (inst && typeof COOP_BOSSES === 'object' && COOP_BOSSES[inst.boss_id]) || {};
     return (Number(cfg.coopWindowHours) || 24) > 24;
