@@ -1,6 +1,6 @@
 // ─────────────────────────────────────────────────────────────
 // INCREMENT THIS VERSION NUMBER WITH EVERY NETLIFY DEPLOYMENT
-const CACHE_VERSION = 'v7.116';
+const CACHE_VERSION = 'v7.117';
 // ─────────────────────────────────────────────────────────────
 
 const CACHE_NAME = 'awakened-cache-' + CACHE_VERSION;
@@ -232,6 +232,26 @@ const PRECACHE_ASSETS = [
   '/assets/backgrounds/lb-bg-100k.webp',
   '/assets/backgrounds/lb-bg-yuletide.webp',   // the Holiday Gate
   '/assets/backgrounds/lb-row-yuletide.webp',  // W1508 — its board-row cut
+  '/assets/backgrounds/lb-row-100k.webp',  // W1510 — every background's board-row cut
+  '/assets/backgrounds/lb-row-agate.webp',
+  '/assets/backgrounds/lb-row-allmega.webp',
+  '/assets/backgrounds/lb-row-arena.webp',
+  '/assets/backgrounds/lb-row-bgate.webp',
+  '/assets/backgrounds/lb-row-boss500.webp',
+  '/assets/backgrounds/lb-row-cgate.webp',
+  '/assets/backgrounds/lb-row-collog.webp',
+  '/assets/backgrounds/lb-row-dgate.webp',
+  '/assets/backgrounds/lb-row-egate.webp',
+  '/assets/backgrounds/lb-row-floor100.webp',
+  '/assets/backgrounds/lb-row-founder.webp',
+  '/assets/backgrounds/lb-row-gatewarden.webp',
+  '/assets/backgrounds/lb-row-god.webp',
+  '/assets/backgrounds/lb-row-mega.webp',
+  '/assets/backgrounds/lb-row-sgate.webp',
+  '/assets/backgrounds/lb-row-splus.webp',
+  '/assets/backgrounds/lb-row-srank.webp',
+  '/assets/backgrounds/lb-row-streak30.webp',
+  '/assets/backgrounds/lb-row-streak365.webp',
   '/assets/backgrounds/lb-bg-floor100.webp',
   '/assets/backgrounds/lb-bg-srank.webp',
   '/assets/backgrounds/lb-bg-splus.webp',

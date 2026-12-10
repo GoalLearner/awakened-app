@@ -2,7 +2,9 @@
  * W1508 — Silent Night's board-row cut (owner 2026-12-10: the Christmas tree backgrounds "look nice ... any way to make the
  * christmas stand out more on these player cards", as on the bigger cards). A row shows only a thin middle band of a card's
  * art, which on Silent Night was the tree's trunk behind the badges. Rows wearing it paint assets/backgrounds/lb-row-yuletide.webp
- * (the whole tree, star to snow, in the space between the badges and the number); every other background keeps its card art.
+ * (the whole tree, star to snow, in the space between the badges and the number).
+ * W1510 (owner: "do that background fix on all the backgrounds"): every background has a row cut now (tools/make_row_cuts.py);
+ * the big cards keep the full art.
  */
 import { test, expect, Page } from '@playwright/test';
 
@@ -56,7 +58,7 @@ async function openBoard(page: Page, result: unknown) {
 }
 
 
-test('a Silent Night row paints its row cut; other rows keep their art', async ({ page }) => {
+test('a Silent Night row paints its row cut, and so does every other background', async ({ page }) => {
   await boot(page);
   await openBoard(page, BOARD);
   const sheet = page.locator('#lb-rank-sheet');
@@ -66,8 +68,18 @@ test('a Silent Night row paints its row cut; other rows keep their art', async (
   expect(bg).toContain('lb-row-yuletide.webp');
   expect(bg).not.toContain('lb-bg-yuletide.webp');
   const orin = await sheet.locator('.lb-rank-row').filter({ hasText: /orin/i }).evaluate((el) => getComputedStyle(el).backgroundImage);
-  expect(orin).toContain('lb-bg-arena.webp');
-  expect(await page.evaluate(() => fetch('assets/backgrounds/lb-row-yuletide.webp').then((r) => r.status))).toBe(200);
+  expect(orin).toContain('lb-row-arena.webp');
+  const ids = ['yuletide', '100k', 'agate', 'allmega', 'arena', 'bgate', 'boss500', 'cgate', 'collog', 'dgate', 'egate',
+    'floor100', 'founder', 'gatewarden', 'god', 'mega', 'sgate', 'splus', 'srank', 'streak30', 'streak365'];
+  const bad = await page.evaluate((ids) => Promise.all(ids.map(async (id) => {
+    const r = await fetch('assets/backgrounds/lb-row-' + id + '.webp');
+    const sw = await fetch('sw.js').then((x) => x.text());
+    return (r.status === 200 && sw.indexOf('lb-row-' + id + '.webp') > 0) ? '' : id;   // ships, and the app keeps it offline
+  })).then((a) => a.filter(Boolean)), ids);
+  expect(bad).toEqual([]);
+  // a row with no background keeps the basic texture
+  const tal = await sheet.locator('.lb-rank-row').filter({ hasText: /tal/i }).first().evaluate((el) => getComputedStyle(el).backgroundImage);
+  expect(tal).not.toContain('lb-row-arena');
   if (SHOTS) {
     await page.evaluate(() => Promise.all([...document.querySelectorAll('#lb-rank-sheet .lb-crest-por, #lb-rank-sheet .lb-rank-row')].map((el) => new Promise<void>((res) => {
       const u = getComputedStyle(el).backgroundImage.match(/url\("(.+?)"\)/g); if (!u) return res();
