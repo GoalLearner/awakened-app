@@ -2,7 +2,7 @@
  * W1450 — Walk on (owner 2026-12-04: "I want to make sure E-Rank Hunters with no friends and no sleep device have an opportunity
  * to level up quickly"; "yes build it...how does it get celebrated?"). Once the step boss of the hunter's own rank is beaten today,
  * the Steps road goes on to 1.5 and 2 times its goal; each mark reached glows gold and, tapped, pays a day's win (25 XP, inside the
- * day's 100) with a strike's drop.
+ * day's 100) with a strike's drop. W1507 (owner 2026-12-10, "too much"): a flat 10 XP each, any rank.
  */
 import { test, expect, Page } from '@playwright/test';
 
@@ -56,7 +56,7 @@ test('no marks until the step boss of the hunter\'s rank is beaten today', async
   await expect(steps.locator('.b5[data-hl-id^="walk_on_"]')).toHaveCount(0);
 });
 
-test('beaten and walked past both: two marks glow; each tap pays 25 once, with the drop', async ({ page }) => {
+test('beaten and walked past both: two marks glow; each tap pays 10 once, with the drop', async ({ page }) => {
   await boot(page, C(8500, true));
   const steps = page.locator('#hunt-board .r5[data-hl-road="steps"]');
   const m1 = steps.locator('.b5[data-hl-id="walk_on_1_the_marathon_wraith"]'), m2 = steps.locator('.b5[data-hl-id="walk_on_2_the_marathon_wraith"]');
@@ -66,17 +66,17 @@ test('beaten and walked past both: two marks glow; each tap pays 25 once, with t
   await expect(m1.locator('img').first()).toHaveAttribute('src', /marathon/i);   // the Wraith's own face
   await expect(steps.locator('[data-hl-line]')).toContainText('Walk on');
   await expect(steps.locator('[data-hl-line]')).toContainText('2 ready');
-  await expect(steps.locator('[data-hl-line]')).toContainText('+50 XP');
+  await expect(steps.locator('[data-hl-line]')).toContainText('+20 XP');
   const p0 = await pts(page);
   await m1.dispatchEvent('click');
-  await expect(steps.locator('[data-hl-line]')).toContainText('+25 XP');   // the line says what it paid
+  await expect(steps.locator('[data-hl-line]')).toContainText('+10 XP');   // the line says what it paid
   await expect(m1).toHaveClass(/\bs-won\b/, { timeout: 3000 });
-  await expect(page.locator('#xp-strip [data-hx-xp]')).toHaveText('25', { timeout: 3000 });   // flown into the day's XP
-  expect(await pts(page)).toBe(p0 + 25);
+  await expect(page.locator('#xp-strip [data-hx-xp]')).toHaveText('10', { timeout: 3000 });   // flown into the day's XP
+  expect(await pts(page)).toBe(p0 + 10);
   await page.waitForTimeout(2200);   // the drop lets go
   await m2.dispatchEvent('click');
   await expect(m2).toHaveClass(/\bs-won\b/, { timeout: 3000 });
-  expect(await pts(page)).toBe(p0 + 50);
+  expect(await pts(page)).toBe(p0 + 20);
   expect(await page.evaluate((k) => JSON.parse(localStorage.getItem('hb_walk_on')!)[k], key(0))).toEqual({ the_marathon_wraith: [1, 2] });
   expect(await page.evaluate((k) => JSON.parse(localStorage.getItem('hb_win_days') || '{}')[k] || 0, key(0))).toBe(0);   // a mark wins no hunt (Five in a Day)
   await page.waitForTimeout(2200);
@@ -85,7 +85,7 @@ test('beaten and walked past both: two marks glow; each tap pays 25 once, with t
   await page.locator('#tab-habits').dispatchEvent('click');
   await expect(m1).toHaveClass(/\bs-won\b/); await expect(m2).toHaveClass(/\bs-won\b/);
   await expect(page.locator('#hunt-board [data-hx-walk]')).toHaveCount(0);
-  expect(await pts(page)).toBe(p0 + 50);
+  expect(await pts(page)).toBe(p0 + 20);
 });
 
 test('short of a mark: it waits on the road and the line counts down to it', async ({ page }) => {
@@ -95,7 +95,7 @@ test('short of a mark: it waits on the road and the line counts down to it', asy
   await expect(m1).toHaveClass(/\bs-target\b/);
   await expect(steps.locator('[data-hx-walk]')).toHaveCount(0);
   await expect(steps.locator('[data-hl-line]')).toContainText('Walk on');
-  await expect(steps.locator('[data-hl-line]')).toContainText('1,000 to go · +25 XP');
+  await expect(steps.locator('[data-hl-line]')).toContainText('1,000 to go · +10 XP');
 });
 
 test('the day\'s 100 already paid: a mark reached pays nothing, and is crossed off (W1500)', async ({ page }) => {
@@ -141,12 +141,12 @@ test('Climb on: a C hunter past The Ascendant Colossus (6 flights) gets marks at
   const p0 = await pts(page);
   await m1.dispatchEvent('click');
   await expect(fl.locator('[data-hl-line]')).toContainText('Climb on');
-  await expect(fl.locator('[data-hl-line]')).toContainText('+25 XP');
+  await expect(fl.locator('[data-hl-line]')).toContainText('+10 XP');
   await expect(m1).toHaveClass(/\bs-won\b/, { timeout: 3000 });
-  expect(await pts(page)).toBe(p0 + 25);
+  expect(await pts(page)).toBe(p0 + 10);
 });
 
-test('Climb on at D: The Carouser (E) is the top Flights boss there; its marks pay a D win each', async ({ page }) => {
+test('Climb on at D: The Carouser (E) is the top Flights boss there; its marks pay 10 each', async ({ page }) => {
   await boot(page, { ...NOBONUS, hb_points: '300', hb_leaderboard: LB2({ flights: 8 }), ...won('the_carouser') });
   const fl = page.locator('#hunt-board .r5[data-hl-road="flights"]');
   await expect(fl.locator('.b5[data-hl-id="walk_on_1_the_carouser"] .b5-pl')).toHaveText('6');
@@ -154,21 +154,21 @@ test('Climb on at D: The Carouser (E) is the top Flights boss there; its marks p
   const p0 = await pts(page);
   await fl.locator('[data-hx-walk]').first().dispatchEvent('click');
   await expect(fl.locator('.b5[data-hl-id="walk_on_1_the_carouser"]')).toHaveClass(/\bs-won\b/, { timeout: 3000 });
-  expect(await pts(page)).toBe(p0 + 25);
+  expect(await pts(page)).toBe(p0 + 10);
 });
 
-test('Well rested: 8 hours after The Dream Tyrant pays 25; a night short of 8 shows no mark', async ({ page }) => {
+test('Well rested: 8 hours after The Dream Tyrant pays 10; a night short of 8 shows no mark', async ({ page }) => {
   await boot(page, { ...NOBONUS, hb_points: '300', hb_leaderboard: LB2({ sleep: 8.2 }), ...won('the_dream_tyrant') });
   const sl = page.locator('#hunt-board .r5[data-hl-road="sleep"]');
   const m = sl.locator('.b5[data-hl-id="walk_on_1_the_dream_tyrant"]');
   await expect(m.locator('.b5-pl')).toHaveText('8h');
   await expect(m).toHaveClass(/\bs-ready\b/);
   await expect(sl.locator('[data-hl-line]')).toContainText('Well rested');
-  await expect(sl.locator('[data-hl-line]')).toContainText('+25 XP');
+  await expect(sl.locator('[data-hl-line]')).toContainText('+10 XP');
   const p0 = await pts(page);
   await m.dispatchEvent('click');
   await expect(m).toHaveClass(/\bs-won\b/, { timeout: 3000 });
-  expect(await pts(page)).toBe(p0 + 25);
+  expect(await pts(page)).toBe(p0 + 10);
 });
 
 test('Well rested: 7.5 hours beats The Dream Tyrant but shows no 8-hour mark', async ({ page }) => {

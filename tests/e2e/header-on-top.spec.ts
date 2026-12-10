@@ -68,7 +68,7 @@ test('a tap lists where the XP came from: the daily hunts under their 100, the e
     { id: 'streak', xp: 25, x: 1, n: 14 },
     { id: 'the_sweat_imp', xp: 25, x: 0 }, { id: 'the_insomniac', xp: 25, x: 0 },
     { id: 'the_gray_pilgrim', xp: 40, x: 1 },
-    { id: 'walk_on', xp: 25, x: 0 }, { id: 'walk_on', xp: 25, x: 0 }, { id: 'walk_on', xp: 0, x: 0 },
+    { id: 'walk_on_steps', xp: 25, x: 0 }, { id: 'walk_on_sleep', xp: 25, x: 0 }, { id: 'walk_on', xp: 0, x: 0 },   // W1507: each road's own name; an old plain mark
   ]);
   await page.locator('#xp-strip .today-strip-left').click();
   const sh = page.locator('#xp-today-sheet');
@@ -79,7 +79,7 @@ test('a tap lists where the XP came from: the daily hunts under their 100, the e
     rows: Array.from(g.querySelectorAll('.xpt-it')).map((r) => [(r.querySelector('.xpt-n b') as HTMLElement).innerText, (r.querySelector('.xpt-xp') as HTMLElement).innerText]),
   })));
   expect(groups).toEqual([
-    { h: 'DAILY HUNTS 100 / 100', rows: [['The Sweat Imp', '+25'], ['The Insomniac', '+25'], ['Walk on', '+25'], ['Walk on', '+25'], ['Walk on', '+0']] },
+    { h: 'DAILY HUNTS 100 / 100', rows: [['The Sweat Imp', '+25'], ['The Insomniac', '+25'], ['Walk on', '+25'], ['Well rested', '+25'], ['Past the goal', '+0']] },
     { h: 'EXTRA +65', rows: [['14-day streak', '+25'], ['The Gray Pilgrim', '+40']] },
   ]);
   await expect(sh.locator('.xpt-it').filter({ hasText: '+0' })).toContainText('the day was full');

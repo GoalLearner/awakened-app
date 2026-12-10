@@ -83,3 +83,18 @@ test('gate closed, nothing dropped: no holiday item anywhere', async ({ page }) 
   await expect(sh.locator('.wx-hol, .wx-sec-hol')).toHaveCount(0);
   await expect(sh.locator('[data-bg="bg-yuletide"], .wx-sl[data-id="yuletide"]')).toHaveCount(0);
 });
+
+// W1507 (owner 2026-12-10: Silent Night was his on the server, still locked in the Wardrobe): opening the Wardrobe asks the
+// server what the gate has given (once a minute), and a gain unlocks it on screen with no tap into the gate.
+test('the Wardrobe asks the server: a drop granted there unlocks on open', async ({ page }) => {
+  await boot(page, {});
+  const sh = sheet(page);
+  await tab(page, 'bgs').click();
+  await expect(sh.locator('.wx-bg-list [data-bg="bg-yuletide"]')).toHaveClass(/is-locked/);
+  await page.evaluate(() => { (window as any).__holMeMock = async () => ({ ok: true, live: true, owned: ['bg', 'hers'] }); });
+  await page.clock.fastForward(61_000);
+  await page.evaluate(() => (window as any).__openWardrobe());
+  await tab(page, 'bgs').click();
+  await expect(sh.locator('.wx-bg-list [data-bg="bg-yuletide"]')).not.toHaveClass(/is-locked/, { timeout: 3000 });
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('hb_hol_owned_v1') || '[]'))).toEqual(expect.arrayContaining(['bg', 'hers']));
+});

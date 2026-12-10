@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.6';   // 4.0.6 (W1497, Apple approved 4.0.5 on 2026-12-08 and closed its train). 4.0.5 (W1490, owner 2026-12-07 "once all is done raise the version and build 761"): co-op plays like the Ascent (W1488), cheaper E-B relic upgrades (W1489), holiday bosses 2 XP (W1487); 4.0.4 was approved, its train closed. 4.0.4 (W1458, owner 2026-12-05 "yes do a test build"): the battle feel test build (4.0.3 was approved, its train closed). 4.0.3 (W1453, owner 2026-12-04 "add the star prompt"): Apple's star sheet in the iOS app. 4.0.2 (W1448, owner 2026-12-04 "Yes build" 727 as 4.0.2): floor 103 eased, the Collection Log counts all 75 relics. 4.0.1 (W1432): floor 103, Eternal Form, the Ascent's music on by default. 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.6-w1505';   // 4.0.6
+  const APP_BUILD_TAG = '4.0.6-w1507';   // 4.0.6
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -2189,6 +2189,7 @@
     } catch (_) {
     } finally { _holBusy = false; }
     try { _holClaimFlush(); } catch (_) {}
+    try { _holRefresh(10 * 60 * 1000); } catch (_) {}   // W1507 — what the server holds (a drop granted by hand, another phone)
     return n;
   }
   function _holClaimsRead() { try { const a = JSON.parse(localStorage.getItem(HOL_CLAIMS_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (_) { return []; } }
@@ -2319,12 +2320,24 @@
       }
     }, 2500);
   }
-  async function _holRefresh() {
+  // W1507 (owner 2026-12-10: the server held his Silent Night and Yule Huntress, the Wardrobe and the drops strip still showed
+  // them locked): the owned list came down only on a tap into the gate. It now also comes down at launch and on each resume
+  // (_holidayTick, once in 10 minutes) and when the Wardrobe opens (once a minute); a gain redraws what is on screen.
+  let _holRefreshAt = 0;
+  async function _holRefresh(minGapMs) {
+    if (minGapMs && Date.now() - _holRefreshAt < minGapMs) return false;
+    _holRefreshAt = Date.now();
+    let gained = false;
     try {
       const r = (typeof window.__holMeMock === 'function') ? await window.__holMeMock()
         : (window.Auth && typeof Auth.holidayMe === 'function') ? await Auth.holidayMe() : null;
-      if (r && r.ok && Array.isArray(r.owned)) _holOwnedSet(r.owned);
+      if (r && r.ok && Array.isArray(r.owned)) { const n0 = _holOwnedList().length; gained = _holOwnedSet(r.owned).length > n0; }
     } catch (_) {}
+    if (gained) {
+      try { if (_wx) _renderWardrobe(); } catch (_) {}
+      try { if (currentTab === 'quests' && currentDungeonRank === 'H') renderBossesPanel('H'); } catch (_) {}
+    }
+    return gained;
   }
   // The drops under the two bosses, in the Holiday Gate.
   function _holDropsHtml() {
@@ -43249,7 +43262,8 @@
   let _winPaid = null;   // the last win paid, for the results screen: { id, xp, style, at }
   function payWin(kind, id, rank, day, share) {   // share: a co-op win's, 0 to 1 (nothing else has one)
     if (HABITS_ON) return 0;
-    const raw = AwakenedEconomy.shareXp(AwakenedEconomy.winXp(rank, getRank(totalPoints).id, kind), share);
+    const _wo = /^walk_on(_|$)/.test(String(id || ''));   // W1507 — a Walk on mark pays a flat WALK_ON_XP, not a day's win
+    const raw = _wo ? AwakenedEconomy.WALK_ON_XP : AwakenedEconomy.shareXp(AwakenedEconomy.winXp(rank, getRank(totalPoints).id, kind), share);
     if (!(raw > 0)) return 0;   // carried, with nothing done: no XP, and no day won
     if (!_progHold) _progHold = _progressBefore();
     const xp = (AwakenedEconomy.winXpCapped(kind) || kind === 'raid') ? _winCredit(kind, id, raw, day) : raw;
@@ -43258,7 +43272,7 @@
     const style = getTraining();
     totalPoints += xp;
     _trainFromWin(xp, style);
-    if (id !== 'walk_on') _winDayAdd(day);   // 4.0.2 — a Walk on mark wins no hunt (Five in a Day, the Ledger's wins); its boss already made the day
+    if (!_wo) _winDayAdd(day);   // 4.0.2 — a Walk on mark wins no hunt (Five in a Day, the Ledger's wins); its boss already made the day
     _winPaid = { id: id, xp: xp, style: style, at: Date.now() };
     try { prUpdate('total_xp_lifetime', getPR('total_xp_lifetime').value + xp); } catch (_) {}
     try { lastActiveDate = today; } catch (_) {}
@@ -47088,7 +47102,10 @@
   function _xpTodayName(r) {
     const id = String(r.id || '');
     if (id === 'streak') return (r.n ? r.n + '-day streak' : 'Streak bonus');
-    if (id === 'walk_on') return 'Walk on';
+    // W1507 (owner 2026-12-10: the 8-hour sleep mark read "Walk on", "a weird name for getting the extra sleep"): the road's own name;
+    // a mark paid before the road was kept (plain 'walk_on') reads as what it was, a goal passed
+    const wo = /^walk_on_(steps|flights|sleep)$/.exec(id); if (wo) return WO_ROADS[wo[1]];
+    if (id === 'walk_on') return 'Past the goal';
     if (id === 'worldgate') return 'The Worldgate';
     const f = /^coop_tower_f(\d+)$/.exec(id); if (f) return 'Co-op Tower, floor ' + f[1];
     const c = BOSSES[id] || ((typeof COOP_BOSSES !== 'undefined' && COOP_BOSSES[id]) || null);
@@ -47207,8 +47224,8 @@
     const out = {}; out[day] = d;
     try { localStorage.setItem(WO_KEY, JSON.stringify(out)); return true; } catch (e) { _logSwallow('walkOn:keep', e); return false; }
   }
-  // What a mark pays now: a day's win of the hunter's rank, less what the day's 100 has already paid.
-  function _woPay(xpNow) { const r = _woRank(); return AwakenedEconomy.cappedWinXp(AwakenedEconomy.winXp(r, r, 'daily'), xpNow); }
+  // What a mark pays now: WALK_ON_XP (W1507, was a day's win of the hunter's rank), less what the day's 100 has already paid.
+  function _woPay(xpNow) { return AwakenedEconomy.cappedWinXp(AwakenedEconomy.WALK_ON_XP, xpNow); }   // W1507: a flat 10
   // A road's marks today, or none: { boss, marks: [{ id, i, at, st: won | ready | far, full }] }. A mark reached with the day's
   // 100 full pays nothing, and is crossed off (W1500, owner 2026-12-08 of a hunter at 239 / 100 whose 14 flights showed Climb On
   // "reached" and unlit: "It needs to be clear by crossing off"); its line says the day's 100 is full.
@@ -47230,7 +47247,7 @@
     _hx.run = true; _rhBusy = true; _rhHold = true; _hx.dirty = true;   // as a strike: the board, the header and what was earned wait for the drop
     delete _hx.focus[road];
     let xp = 0;
-    try { xp = payWin('daily', 'walk_on', _woRank(), getDeviceLocalDate()) || 0; } catch (e) { _logSwallow('walkOn:pay', e); }
+    try { xp = payWin('daily', 'walk_on_' + road, _woRank(), getDeviceLocalDate()) || 0; } catch (e) { _logSwallow('walkOn:pay', e); }
     _hx.kept[id] = { pay: xp, souls: 0, gain: _hxGain(xp, (_winPaid && _winPaid.style) || getTraining()), ord: Object.keys(_hx.kept).length };
     _hxDrop(id, xp, 0);
     setTimeout(function () {
@@ -71453,6 +71470,7 @@
     if (tab) { try { _wx.setTab(tab, over ? { instant: true } : undefined); } catch (_) {} }   // W1156 — open on a given tab (the card's pins row → Pins); W1173 — from the Ascent it opens ON the tab, no slide
     try { refreshSkinEntitlements(); } catch (_) {}   // revalidate ownership (earned + bought) from the backend
     try { _earnTick(true); } catch (_) {}             // W1098 — fresh progress + any skin earned since the last check
+    try { if (_holidayLive()) _holRefresh(60 * 1000); } catch (_) {}   // W1507 — the Holiday Gate's drops, from the server
   }
   function closeWardrobe() {
     const ov = document.getElementById('wd-overlay'), sh = document.getElementById('wd-sheet');
