@@ -107,3 +107,24 @@ test('the 7.5-hour card shows the nightly average in hours and minutes', async (
   await expect(pop(page)).toHaveAttribute('data-tier', '7.5');
   expect(await page.evaluate(() => (window as any).__streakFind('sleep'))).toMatchObject({ t: 7.5, days: 14, avg: 7.75 });
 });
+
+test('the owner preview plays all seven cards in order and saves nothing (W1504)', async ({ page }) => {
+  await boot(page, [1000]);
+  await page.evaluate(() => (window as any).__previewStreakCards());
+  const want = [['walk', '6000', '7'], ['walk', '7000', '14'], ['walk', '8000', '21'], ['walk', '9000', '30'], ['walk', '10000', '30'], ['sleep', '7.5', '14'], ['sleep', '8', '30']];
+  for (const [kind, tier, n] of want) {
+    await expect(pop(page)).toHaveAttribute('data-tier', tier, { timeout: 6000 });
+    await expect(pop(page)).toHaveAttribute('data-kind', kind);
+    await expect(pop(page)).toHaveAttribute('data-days', n);
+    await expect(pop(page)).toHaveClass(/sk-btns/, { timeout: 5000 });
+    await page.locator('#sk-pop .sk-later').click();
+  }
+  await page.waitForTimeout(800);
+  await expect(pop(page)).toHaveCount(0);
+  expect(await page.evaluate(() => localStorage.getItem('hb_streak_cards'))).toBeNull();
+});
+
+test('the Settings row is owner-only', async ({ page }) => {
+  await boot(page, [1000]);
+  await expect(page.locator('#settings-preview-streaks')).toHaveClass(/hidden/);
+});

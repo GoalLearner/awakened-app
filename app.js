@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.6';   // 4.0.6 (W1497, Apple approved 4.0.5 on 2026-12-08 and closed its train). 4.0.5 (W1490, owner 2026-12-07 "once all is done raise the version and build 761"): co-op plays like the Ascent (W1488), cheaper E-B relic upgrades (W1489), holiday bosses 2 XP (W1487); 4.0.4 was approved, its train closed. 4.0.4 (W1458, owner 2026-12-05 "yes do a test build"): the battle feel test build (4.0.3 was approved, its train closed). 4.0.3 (W1453, owner 2026-12-04 "add the star prompt"): Apple's star sheet in the iOS app. 4.0.2 (W1448, owner 2026-12-04 "Yes build" 727 as 4.0.2): floor 103 eased, the Collection Log counts all 75 relics. 4.0.1 (W1432): floor 103, Eternal Form, the Ascent's music on by default. 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.6-w1503';   // 4.0.6
+  const APP_BUILD_TAG = '4.0.6-w1504';   // 4.0.6
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -51354,6 +51354,8 @@
     if (rhRow) rhRow.classList.toggle('hidden', !_previewAllowed());
     const rhnRow = document.getElementById('settings-preview-readyhunt-note');   // W1046 — same owner gate
     if (rhnRow) rhnRow.classList.toggle('hidden', !_previewAllowed());
+    const skRow = document.getElementById('settings-preview-streaks');   // W1504 — same owner gate
+    if (skRow) skRow.classList.toggle('hidden', !_previewAllowed());
   }
   try { window.__previewRankCelebrations = previewRankCelebrations; } catch (_) {}
 
@@ -59135,13 +59137,14 @@
 
   // ── the pop-up ──
   let _skOn = false;
-  async function _skShow(m) {
+  // pv: { onClose } — the owner's Settings preview: records nothing, and calls onClose instead of the next queued card
+  async function _skShow(m, pv) {
     if (_skOn || document.getElementById('sk-pop')) return;
     _skOn = true;
     let base;
-    try { base = await _skRender(m); } catch (e) { _skOn = false; try { _logSwallow('streakcard:render', e); } catch (_) {} _skNext(); return; }
+    try { base = await _skRender(m); } catch (e) { _skOn = false; try { _logSwallow('streakcard:render', e); } catch (_) {} if (pv) { if (pv.onClose) pv.onClose(); } else _skNext(); return; }
     // shown: it counts as seen now, so a crash or a closed app never repeats it
-    const o = _skLoad(); o.seen.push(m.kind + ':' + m.t + ':' + m.days + ':' + m.end); o.last[m.kind] = { d: m.end, t: m.t }; _skSave(o);
+    if (!pv) { const o = _skLoad(); o.seen.push(m.kind + ':' + m.t + ':' + m.days + ':' + m.end); o.last[m.kind] = { d: m.end, t: m.t }; _skSave(o); }
     const calm = (() => { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (_) { return false; } })();
     const d = document.createElement('div'); d.id = 'sk-pop'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true');
     d.setAttribute('aria-label', m.days + ' ' + _skText(m).unit + ' in a row');
@@ -59216,7 +59219,7 @@
       if (!alive) return; alive = false;
       try { _audStopSting(0.6); } catch (_) {}
       d.classList.add('sk-out');
-      setTimeout(() => { try { d.remove(); } catch (_) {} _skOn = false; setTimeout(_skNext, 500); }, 380);
+      setTimeout(() => { try { d.remove(); } catch (_) {} _skOn = false; if (pv) { if (pv.onClose) setTimeout(pv.onClose, 350); } else setTimeout(_skNext, 500); }, 380);
     }
     d.querySelector('.sk-later').addEventListener('click', close);
     d.querySelector('.sk-share').addEventListener('click', async (ev) => {
@@ -59225,6 +59228,21 @@
     });
     requestAnimationFrame(() => requestAnimationFrame(() => { d.classList.add('sk-in'); requestAnimationFrame(frame); }));
   }
+  // W1504 — owner-only Settings row (owner 2026-12-10 "yes add it"): every streak card, one after another, each tier at one
+  // of its milestones, with the hunter's own name and today's date. Not now moves to the next. Records nothing.
+  const SK_PREVIEW = [['walk', 6000, 7, 6840], ['walk', 7000, 14, 7910], ['walk', 8000, 21, 9120], ['walk', 9000, 30, 10050],
+    ['walk', 10000, 30, 12480], ['sleep', 7.5, 14, 7.85], ['sleep', 8, 30, 8.32]];
+  function previewStreakCards() {
+    if (_skOn || document.getElementById('sk-pop')) return;
+    let i = 0;
+    const next = () => {
+      const p = SK_PREVIEW[i++]; if (!p) return;
+      const tier = SK_TIERS[p[0]].find((x) => x.t === p[1]);
+      _skShow({ kind: p[0], t: p[1], bg: tier.bg, days: p[2], avg: p[3], end: getDeviceLocalDate() }, { onClose: next });
+    };
+    next();
+  }
+  try { window.__previewStreakCards = previewStreakCards; } catch (_) {}
   // QA hook: __streakCard('walk', 10000, 30) shows a card now; __streakCard() re-checks today's real streaks
   try {
     window.__streakCard = function (kind, t, days, avg) {
@@ -90919,6 +90937,13 @@
         if (!_previewAllowed()) return;
         try { closeSettings(); } catch (_) {}
         try { previewReadyHuntNote(); } catch (_) {}
+      });
+      // W1504 — owner-only: every streak card, one after another; saves nothing.
+      const skPreviewRow = document.getElementById('settings-preview-streaks');
+      if (skPreviewRow) skPreviewRow.addEventListener('click', function () {
+        if (!_previewAllowed()) return;
+        try { closeSettings(); } catch (_) {}
+        setTimeout(function () { try { previewStreakCards(); } catch (_) {} }, 280);
       });
       // W978 — owner-only: today's briefing, as it would open tomorrow; saves nothing.
       const tbPreviewRow = document.getElementById('settings-preview-briefing');
