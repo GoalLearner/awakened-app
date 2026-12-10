@@ -48713,12 +48713,17 @@
 
   // ── parts ──
   function _ahArt(b, cls) { return '<span class="ah-art ' + (cls || '') + '" style="background-image:url(\'' + esc(getBossArtPath(b)) + '\')"></span>'; }
+  // W1502 — owner 2026-12-09 on the Add a target list, "need the boss condition": a row says the goal as printed, not only the
+  // metric. A steps goal can still be lowered toward a pair's walking when the hunt is made (runDuo, W1280); flights and sleep are not.
   function _ahAsk(b) {
-    if (_ahIsTrio(b)) return 'Three hunters';
-    const m = _ahBoss(b).coopMetric || 'steps', days = Math.round((Number(_ahBoss(b).coopWindowHours) || 24) / 24);
-    const ask = m === 'both' ? '<span class="st">Steps</span> + <span class="fl">Flights</span>' : m === 'flights' ? '<span class="fl">Flights</span>'
-      : m === 'steps_sleep' ? '<span class="st">Steps</span> + <span class="sl">Sleep</span>' : '<span class="st">Steps</span>';
-    return ask + (days > 1 ? ' · ' + days + ' days' : '');   // W1278 — a multi-day duo says how long it runs
+    const c = _ahBoss(b), m = c.coopMetric || 'steps', days = Math.round((Number(c.coopWindowHours) || 24) / 24);
+    const n = function (v) { return (Number(v) || 0).toLocaleString('en-US'); };
+    const g = Number(c.coopGoalSteps) || 0, each = !!c.coopHalfEach, own = each ? Math.ceil(g / 2) : g;   // W1340 — a half-each duo: each hunter's own half
+    const sm = Number(c.coopGoalSleepMinutes) || 0, sleep = Math.floor(sm / 60) + 'h' + (sm % 60 ? ' ' + (sm % 60) + 'm' : '');
+    const ask = m === 'both' ? '<span class="st">' + n(g) + ' Steps</span> + <span class="fl">' + n(c.coopGoalFlights) + ' Flights</span>'
+      : m === 'flights' ? '<span class="fl">' + n(own) + ' Flights</span>'
+      : m === 'steps_sleep' ? '<span class="st">' + n(g) + ' Steps</span> + <span class="sl">' + sleep + ' Sleep</span>' : '<span class="st">' + n(own) + ' Steps</span>';
+    return ask + (each ? ' each' : ' combined') + (days > 1 ? ' · ' + days + ' days' : '');   // W1278 — a multi-day duo says how long it runs
   }
   function _ahToggle(act, on, label) {
     return '<button type="button" class="ah-tg" role="switch" aria-checked="' + !!on + '" aria-label="' + esc(label) + '" data-ah-act="' + act + '"><i></i></button>';
