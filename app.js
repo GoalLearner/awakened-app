@@ -31817,8 +31817,11 @@
     const sold = Number(drop.soldFor) || 0;   // W1287 — past the cap: sold for souls
     return sealed ? { n: 'A sealed relic', r: r + ' · revealed next' }
       : { n: drop.name || 'A relic', r: r + (sold > 0 ? ' · sold for ' + sold.toLocaleString('en-US') + ' souls' : drop.wasFirst === false ? ' · duplicate' : ''),
-          id: drop.cardId || null, rl: r, dup: !(sold > 0) && drop.wasFirst === false };   // W1427 — a duplicate can be sold from here
+          id: drop.cardId || null, rl: r, dup: !(sold > 0) && drop.wasFirst === false, sold: sold };   // W1427 — a duplicate can be sold from here
   }
+  // W1512 — owner 2026-12-10, on a tally of four that read +4,000 with a common sold for 80: the souls a screen shows are all the
+  // win paid, the kill's and a drop sold past its cap (_sellCappedDrop pays both at the claim).
+  function _hrSoulsOf(d) { return Math.max(0, (d && d.souls) | 0) + ((d && d.relic && d.relic.sold) | 0); }
   // W1427 — the duplicates on a result screen that can still be sold: one copy per duplicate drop, never the last copy
   // (the hunter may have sold or worn it since), never a mythic. [{ id, price }] in order.
   function _hrSellable(relics) {
@@ -32047,7 +32050,8 @@
   function _hrCnt(n, fmt) { return '<b class="hr-cnt" data-to="' + (Number(n) || 0) + '"' + (fmt === 'hm' ? ' data-fmt="hm"' : '') + '>' + (fmt === 'hm' ? '0h 00m' : '0') + '</b>'; }
   function _hrXpCell(xp) { return '<div class="hr-rc hr-xp hr-rv"><span class="hr-lab">XP</span><b class="hr-big">+<span class="hr-cnt" data-to="' + (xp | 0) + '">0</span></b></div>'; }
   function _hrRewardHtml(d) {
-    const souls = (d.souls != null && d.souls > 0) ? '<div class="hr-rc hr-souls hr-rv"><span class="hr-lab">Souls</span><b class="hr-big">+<span class="hr-cnt" data-to="' + (d.souls | 0) + '">0</span></b></div>' : '';
+    const _sv = _hrSoulsOf(d);   // W1512 — with a drop sold past its cap
+    const souls = _sv > 0 ? '<div class="hr-rc hr-souls hr-rv"><span class="hr-lab">Souls</span><b class="hr-big">+<span class="hr-cnt" data-to="' + _sv + '">0</span></b></div>' : '';
     const _hd = (d.rank === 'H' && !d.relic) ? (function () { try { return _holOwnedList().length >= HOL_ITEMS.length; } catch (_) { return false; } })() : null;   // the Holiday Gate: its drop comes from the server, after this
     const relic = _hd !== null ? '<div class="hr-rc hr-relic hr-rv"><span class="hr-lab">Holiday drop</span><span class="hr-rn">' + (_hd ? 'Set complete' : 'One you don’t have') + '</span><span class="hr-rr">' + (_hd ? '+250 souls' : 'Revealed next') + '</span></div>'
       : d.relic === false ? ''   // W981 — not known on this device: say nothing rather than guess
@@ -32293,16 +32297,19 @@
       : (allies ? 'With ' + allies : 'Together') + (relic ? ' · ' + relic : '');
     return '<div class="hr-row hr-tr hr-rv" style="--c:#f5b842;--i:' + i + '"><img class="hr-th" src="' + esc(d.art) + '" alt="" onerror="this.style.visibility=\'hidden\'">' +
       '<span class="hr-tc"><span class="hr-nm">' + esc(d.boss) + '<em class="hr-rk">' + esc(d.rank) + '</em></span><span class="hr-td' + (sealed ? ' hr-sealed' : '') + '">' + esc(detail) + '</span></span>' +
-      '<span class="hr-tv">' + ((d.souls | 0) > 0 ? '+<b class="hr-cnt" data-to="' + (d.souls | 0) + '">0</b>' : '') + '</span></div>';
+      '<span class="hr-tv">' + (_hrSoulsOf(d) > 0 ? '+<b class="hr-cnt" data-to="' + _hrSoulsOf(d) + '">0</b>' : '') + '</span></div>';
   }
   function _hrTallyHtml(rows) {
     const lead = rows[0], n = rows.length, solo = !!lead.solo;
-    const souls = rows.reduce(function (a, d) { return a + ((d.souls | 0) > 0 ? (d.souls | 0) : 0); }, 0);
+    const souls = rows.reduce(function (a, d) { return a + _hrSoulsOf(d); }, 0);   // W1512 — drops sold past the cap count in
     const xp = rows.reduce(function (a, d) { return a + (Number(d.xp) || 0); }, 0);
     const relics = rows.filter(function (d) { return !!d.relic; }).length;
     const sealed = rows.filter(function (d) { return d.relic && /sealed/i.test(d.relic.n); }).length;
     const relicLine = relics === 0 ? (HABITS_ON ? 'Souls only this time' : 'None this time') : relics === 1 ? '1 relic' : relics + ' relics';
-    const relicSub = sealed ? (sealed === 1 ? '1 sealed · revealed next' : sealed + ' sealed · revealed next') : '';
+    const sold = rows.filter(function (d) { return d.relic && d.relic.sold > 0; }), soldSum = sold.reduce(function (a, d) { return a + (d.relic.sold | 0); }, 0);
+    const relicSub = [sealed ? (sealed === 1 ? '1 sealed · revealed next' : sealed + ' sealed · revealed next') : '',
+      sold.length ? (sold.length === relics ? (sold.length === 1 ? 'Sold' : 'All sold') : sold.length + ' sold') + ' for ' + soldSum.toLocaleString('en-US') + ' souls' : ''   // W1512
+    ].filter(Boolean).join(' · ');
     return '<div class="hr-eyebrow hr-rv">' + (solo ? 'Solo hunts' : 'Co-op hunts') + ' · ' + n + ' down</div>' +
       '<div class="hr-hero">' + _hrPortHtml(lead) + _hrBurstHtml() + '</div>' +
       '<h1 class="hr-boss hr-rv">' + esc(_hrNumWord(n)) + ' bosses down</h1>' +
