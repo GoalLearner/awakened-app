@@ -1103,11 +1103,15 @@ describe('sweepCoopAutoHunts — matched partners (W1164)', () => {
     expect(res.matched).toBe(1);
     expect(matchedInserts(calls).map((c) => c.args[12])).toEqual(['u5|u7']);   // u6 (most kill days, never opened) left out
     const q = calls.find((c) => c.sql.includes('AS seen_by'))!;
-    // W1218 — a counted open or a cloud save; never a bare app_opens ping (a Health background sync)
-    expect(q.sql).toContain('FROM app_open_counts WHERE day_pt >= ?1 AND opens > 0');
-    expect(q.sql).toContain('FROM user_state_snapshots WHERE server_updated_at >= ?2');
+    // W1218 — a cloud save; never a bare app_opens ping (a Health background sync).
+    // W1509 — owner 2026-12-10, on Nicole: a counted open alone is not playing; a save, a kill or a drop is.
+    expect(q.sql).toContain('FROM user_state_snapshots WHERE server_updated_at >= ?1');
+    expect(q.sql).toContain('FROM public_achievement_events');
+    expect(q.sql).toContain("event_type IN ('boss_kill', 'rare_item_drop', 'ultra_rare_drop', 'mythic_drop', 'shadow_drop')");
+    expect(q.sql).not.toContain('app_open_counts');
     expect(q.sql).not.toContain('FROM app_opens');
-    expect(q.args).toEqual([prevDay(today), Date.parse(ptMidnightIso(prevDay(today)!)!)]);
+    expect(q.sql).not.toContain('raid_won');
+    expect(q.args).toEqual([Date.parse(ptMidnightIso(prevDay(today)!)!)]);
     // nobody opened → nobody matched
     const calls2: Call[] = [];
     const res2 = await sweepCoopAutoHunts(makeEnv(sweepDb({ ...f, opened: [] }, calls2)), ctx);
