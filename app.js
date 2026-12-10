@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.6';   // 4.0.6 (W1497, Apple approved 4.0.5 on 2026-12-08 and closed its train). 4.0.5 (W1490, owner 2026-12-07 "once all is done raise the version and build 761"): co-op plays like the Ascent (W1488), cheaper E-B relic upgrades (W1489), holiday bosses 2 XP (W1487); 4.0.4 was approved, its train closed. 4.0.4 (W1458, owner 2026-12-05 "yes do a test build"): the battle feel test build (4.0.3 was approved, its train closed). 4.0.3 (W1453, owner 2026-12-04 "add the star prompt"): Apple's star sheet in the iOS app. 4.0.2 (W1448, owner 2026-12-04 "Yes build" 727 as 4.0.2): floor 103 eased, the Collection Log counts all 75 relics. 4.0.1 (W1432): floor 103, Eternal Form, the Ascent's music on by default. 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.6-w1501';   // 4.0.6
+  const APP_BUILD_TAG = '4.0.6-w1503';   // 4.0.6
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -35944,6 +35944,7 @@
       state.best_7day_step_window_end = today;
     }
     saveLeaderboardState(state);
+    _skCheck('walk', today);   // W1503 — a streak card at 7, 14, 21 or 30 days
 
     // v3 Phase 1z.254 — Re-push to backend when HealthKit step data
     // lands. Before this fix, the only triggers for lbSubmitAllMetrics
@@ -36421,6 +36422,7 @@
     }
 
     if (mutated) saveLeaderboardState(state);
+    if (typeof sleepHours === 'number') _skCheck('sleep', nightDate);   // W1503 — a streak card at 7, 14, 21 or 30 nights
   }
 
   // v3 Phase 1z.118 — derive workout streak from the habit completion
@@ -57402,6 +57404,7 @@
     ['ascnudge', 'dom',  function () { return _stageOn('#asc-nudge'); }],   // W1238
     ['notice',   'dom',  function () { return _stageOn('#aw-notice'); }],
     ['herald',   'dom',  function () { return _stageOn('#awk-herald'); }],   // W1459 — a floor 100 finish
+    ['streak',   'dom',  function () { return _stageOn('#sk-pop'); }],   // W1503 — a streak card
     ['card',     'dom',  function () { return _stageOn('.notice-card-wrap'); }],
     ['ach',      'soft', function () { return _stageVis('ach-popup'); }],
     ['welcome',  'dom',  function () { return _stageVis('welcome-back-overlay'); }],
@@ -58958,6 +58961,274 @@
       try { await _bksShareText(d || { source: 'ascent' }); } catch (_) {}
     }
   }
+
+  // ═══ W1503 — STREAK CARDS (owner 2026-12-09) ═════════════════════════════════════════════════════════════════════
+  // "the goal is to pop up these to users that they are consistently hitting these numbers/streaks so they can see the
+  // recognition and given the option to share ... pop them up at 7-days, 14-days, 21-days, and 30-day streaks". Walking
+  // at 6,000 / 7,000 / 8,000 / 9,000 / 10,000+ steps, sleep at 7.5 / 8+ hours (owner: no 7-hour card). Style B: the
+  // game's art, AWAKENED and FITNESS WALKING RPG at the top, the streak in gold Cinzel, the average under it, name and
+  // date at the foot. Share only (the iPhone share sheet has Save Image). The pop-up counts the number up, lands it with
+  // a ring, embers and the boss-win fanfare (owner: "we'll accept it").
+  // Each tier's streak is counted from the daily maps (a year of days is kept), so no new counters. One pop-up per kind
+  // per day, the highest tier that reached a milestone that day; a higher tier that lands later the same day still shows.
+  const SK_MILESTONES = [7, 14, 21, 30];
+  const SK_TIERS = {
+    walk: [{ t: 10000, bg: 's' }, { t: 9000, bg: 'b' }, { t: 8000, bg: 'c' }, { t: 7000, bg: 'd' }, { t: 6000, bg: 'e' }],
+    sleep: [{ t: 8, bg: 's' }, { t: 7.5, bg: 'a' }],
+  };
+  const SK_KEY = 'hb_streak_cards';
+  function _skLoad() {
+    try { const o = JSON.parse(localStorage.getItem(SK_KEY) || '{}'); return { last: o.last || {}, seen: Array.isArray(o.seen) ? o.seen : [] }; }
+    catch (_) { return { last: {}, seen: [] }; }
+  }
+  function _skSave(o) { try { localStorage.setItem(SK_KEY, JSON.stringify({ last: o.last, seen: o.seen.slice(-60) })); } catch (_) {} }
+  // consecutive days ending on `end` whose value is at least t (end itself must qualify)
+  function _skRun(map, end, t) {
+    const vals = []; let d = end;
+    for (let i = 0; i < 400 && d; i++) {
+      const v = map[d];
+      if (typeof v !== 'number' || !(v >= t)) break;
+      vals.push(v); const p = lbPrevDate(d); if (p === d) break; d = p;
+    }
+    return vals;
+  }
+  // The milestone this day earns for `kind`, or null: the highest tier whose streak is exactly 7, 14, 21 or 30.
+  function _skFind(kind, state, end) {
+    const map = kind === 'walk' ? state.steps_daily : state.sleep_hours_daily;
+    for (const tier of SK_TIERS[kind]) {
+      const vals = _skRun(map || {}, end, tier.t);
+      if (SK_MILESTONES.indexOf(vals.length) >= 0) {
+        const avg = vals.reduce((a, b) => a + b, 0) / vals.length;
+        return { kind: kind, t: tier.t, bg: tier.bg, days: vals.length, avg: avg, end: end };
+      }
+    }
+    return null;
+  }
+  function _skDue(m) {
+    if (!m) return false;
+    const o = _skLoad(), last = o.last[m.kind];
+    if (o.seen.indexOf(m.kind + ':' + m.t + ':' + m.days + ':' + m.end) >= 0) return false;
+    if (last && last.d === m.end && last.t >= m.t) return false;   // one per kind per day, unless a higher tier lands later
+    return true;
+  }
+  // Called after steps or a night are recorded. Never throws.
+  function _skCheck(kind, end) {
+    try {
+      const day = end || getDeviceLocalDate();
+      if (day !== getDeviceLocalDate()) return;   // only today's news
+      const m = _skFind(kind, loadLeaderboardState(), day);
+      if (_skDue(m)) _skQueue(m);
+    } catch (e) { try { _logSwallow('streakcard:check', e); } catch (_) {} }
+  }
+  // walking and sleep can both be due: one card at a time, the next after the first closes
+  let _skPending = [];
+  function _skQueue(m) {
+    _skPending = _skPending.filter((x) => x.kind !== m.kind);
+    _skPending.push(m);
+    _skNext();
+  }
+  function _skNext() {
+    if (_skOn || !_skPending.length) return;
+    const run = function () {
+      if (_skOn) return;
+      const m = _skPending.shift(); if (!m) return;
+      if (_skDue(m)) _skShow(m); else _skNext();
+    };
+    if (_stageDefer('streak', 35, run, ['streak'])) return;
+    run();
+  }
+
+  // ── the card (1080 × 1920) ──
+  const SK_W = 1080, SK_H = 1920;
+  const SK_INK = '#f4f1ea', SK_DIM = 'rgba(244,241,234,0.62)', SK_FAINT = 'rgba(244,241,234,0.30)', SK_GOLD = '#e9b44c';
+  function _skSpaced(ctx, s, x, y, sp, align) {
+    let w = 0; for (const c of s) w += ctx.measureText(c).width + sp; w -= sp;
+    let cx = align === 'center' ? x - w / 2 : align === 'right' ? x - w : x;
+    const a = ctx.textAlign; ctx.textAlign = 'left';
+    for (const c of s) { ctx.fillText(c, cx, y); cx += ctx.measureText(c).width + sp; }
+    ctx.textAlign = a; return w;
+  }
+  // a number in Cinzel with its small unit letters in Sofia Sans: "8h 19m"
+  function _skNum(ctx, s, x, y, size, color) {
+    const parts = String(s).match(/[0-9,.]+|[a-z]+|\s+/g) || [];
+    const f = (t) => /[a-z]/.test(t) ? '500 ' + Math.round(size * 0.40) + 'px "Sofia Sans"' : '500 ' + size + 'px "Cinzel"';
+    const gap = (t) => /\s/.test(t) ? size * 0.16 : /[a-z]/.test(t) ? size * 0.04 : 0;
+    let w = 0; parts.forEach((t) => { ctx.font = f(t); w += gap(t) + (/\s/.test(t) ? 0 : ctx.measureText(t).width); });
+    let cx = x - w / 2;
+    ctx.textAlign = 'left'; ctx.fillStyle = color || SK_INK;
+    parts.forEach((t) => { ctx.font = f(t); cx += gap(t); if (/\s/.test(t)) return; ctx.fillText(t, cx, y); cx += ctx.measureText(t).width; });
+  }
+  function _skLabel(ctx, s, y) { ctx.font = '600 24px "Sofia Sans"'; ctx.fillStyle = SK_DIM; _skSpaced(ctx, s, SK_W / 2, y, 6, 'center'); }
+  function _skHours(h) { let hh = Math.floor(h), mm = Math.round((h - hh) * 60); if (mm === 60) { hh++; mm = 0; } return hh + 'h ' + mm + 'm'; }
+  function _skText(m) {
+    const walk = m.kind === 'walk';
+    return {
+      kind: walk ? 'WALKING STREAK' : 'SLEEP STREAK',
+      unit: walk ? 'days' : 'nights',
+      rule: walk ? m.t.toLocaleString('en-US') + '+ steps every day' : m.t + '+ hours every night',
+      avgLabel: walk ? 'DAILY AVERAGE' : 'NIGHTLY AVERAGE',
+      avg: walk ? Math.round(m.avg).toLocaleString('en-US') : _skHours(m.avg),
+    };
+  }
+  function _skName() {
+    let n = ''; try { n = (lbGetMyAlias() || localStorage.getItem('hb_name') || '').trim(); } catch (_) {}
+    return n;
+  }
+  function _skDate(ymd) {
+    try { const d = new Date(ymd + 'T12:00:00'); return d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }).toUpperCase(); }
+    catch (_) { return ymd; }
+  }
+  // the card without its number (the pop-up counts it up on top); _skWithNum adds it for sharing
+  async function _skRender(m) {
+    if (document.fonts && document.fonts.load) {
+      try { await Promise.all(['500 300px "Cinzel"', '600 44px "Cinzel"', '600 24px "Sofia Sans"', '500 30px "Sofia Sans"', 'italic 500 58px "Cormorant Garamond"'].map((s) => document.fonts.load(s).catch(() => {}))); } catch (_) {}
+    }
+    const cv = document.createElement('canvas'); cv.width = SK_W; cv.height = SK_H;
+    const ctx = cv.getContext('2d'), tx = _skText(m);
+    ctx.fillStyle = '#08080e'; ctx.fillRect(0, 0, SK_W, SK_H);
+    try {
+      const img = new Image(); img.src = 'assets/backgrounds/bg_' + m.bg + '.webp'; await img.decode();
+      const s = Math.max(SK_W / img.width, SK_H / img.height);
+      ctx.drawImage(img, (SK_W - img.width * s) / 2, (SK_H - img.height * s) / 2, img.width * s, img.height * s);
+    } catch (_) {}
+    const g = ctx.createLinearGradient(0, 0, 0, SK_H);
+    [[0, 0.72], [0.3, 0.62], [0.72, 0.66], [1, 0.92]].forEach(([at, a]) => g.addColorStop(at, 'rgba(6,6,12,' + a + ')'));
+    ctx.fillStyle = g; ctx.fillRect(0, 0, SK_W, SK_H);
+    ctx.font = '600 44px "Cinzel"'; ctx.fillStyle = 'rgba(244,241,234,0.88)'; _skSpaced(ctx, 'AWAKENED', SK_W / 2, 170, 10, 'center');
+    ctx.font = '600 22px "Sofia Sans"'; ctx.fillStyle = SK_DIM; _skSpaced(ctx, 'FITNESS WALKING RPG', SK_W / 2, 220, 7, 'center');
+    _skLabel(ctx, tx.kind, 700);
+    ctx.font = 'italic 500 58px "Cormorant Garamond"'; ctx.fillStyle = SK_INK; ctx.textAlign = 'center';
+    ctx.fillText(tx.unit + ' in a row', SK_W / 2, 1100);
+    ctx.font = '500 30px "Sofia Sans"'; ctx.fillStyle = SK_DIM; ctx.fillText(tx.rule, SK_W / 2, 1160);
+    ctx.fillStyle = SK_FAINT; ctx.fillRect(SK_W / 2 - 40, 1260, 80, 1.5);
+    _skLabel(ctx, tx.avgLabel, 1350); _skNum(ctx, tx.avg, SK_W / 2, 1450, 84);
+    const nm = _skName();
+    _skLabel(ctx, (nm ? nm.toUpperCase() + '  ·  ' : '') + _skDate(m.end), SK_H - 110);
+    return cv;
+  }
+  function _skWithNum(base, m) {
+    const cv = document.createElement('canvas'); cv.width = SK_W; cv.height = SK_H;
+    const ctx = cv.getContext('2d'); ctx.drawImage(base, 0, 0);
+    _skNum(ctx, String(m.days), SK_W / 2, 1000, 300, SK_GOLD);
+    return cv;
+  }
+  async function _skShare(base, m) {
+    const tx = _skText(m);
+    const TEXT = m.days + ' ' + tx.unit + ' in a row, ' + tx.rule + '. ' + SHARE_LINE + _inviteCodeSuffix();
+    const APP_URL = _inviteShareUrl();
+    try {
+      const file = await _bksCanvasToFile(_skWithNum(base, m), 'awakened-streak.png');
+      if (navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
+        try { await navigator.share({ files: [file], text: TEXT, url: APP_URL }); return 'file'; } catch (_) { return 'cancel'; }
+      }
+    } catch (_) {}
+    if (navigator.share) { try { await navigator.share({ text: TEXT, url: APP_URL }); return 'text'; } catch (_) { return 'cancel'; } }
+    try { await navigator.clipboard.writeText(TEXT + '\n' + APP_URL); showHabitToast('Copied. Paste it to share'); return 'clipboard'; } catch (_) {}
+    try { showHabitToast('Sharing is not supported on this device'); } catch (_) {}
+    return 'none';
+  }
+
+  // ── the pop-up ──
+  let _skOn = false;
+  async function _skShow(m) {
+    if (_skOn || document.getElementById('sk-pop')) return;
+    _skOn = true;
+    let base;
+    try { base = await _skRender(m); } catch (e) { _skOn = false; try { _logSwallow('streakcard:render', e); } catch (_) {} _skNext(); return; }
+    // shown: it counts as seen now, so a crash or a closed app never repeats it
+    const o = _skLoad(); o.seen.push(m.kind + ':' + m.t + ':' + m.days + ':' + m.end); o.last[m.kind] = { d: m.end, t: m.t }; _skSave(o);
+    const calm = (() => { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (_) { return false; } })();
+    const d = document.createElement('div'); d.id = 'sk-pop'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true');
+    d.setAttribute('aria-label', m.days + ' ' + _skText(m).unit + ' in a row');
+    d.dataset.kind = m.kind; d.dataset.tier = String(m.t); d.dataset.days = String(m.days);
+    d.innerHTML = '<div class="sk-dim"></div><div class="sk-card"><img alt=""><canvas class="sk-fx"></canvas></div>' +
+      '<div class="sk-row"><button type="button" class="sk-share">Share</button></div>' +
+      '<button type="button" class="sk-later">Not now</button>';
+    d.querySelector('img').src = base.toDataURL('image/jpeg', 0.9);
+    document.body.appendChild(d);
+    const card = d.querySelector('.sk-card'), cv = d.querySelector('.sk-fx'), c = cv.getContext('2d');
+    // the effects canvas overhangs the card by PAD on every side, so embers can leave it
+    const PAD = 60, DPR = Math.min(2, window.devicePixelRatio || 1);
+    const cw = card.offsetWidth || 316, ch = card.offsetHeight || 562, k = cw / SK_W;
+    cv.width = (cw + PAD * 2) * DPR; cv.height = (ch + PAD * 2) * DPR;
+    cv.style.width = (cw + PAD * 2) + 'px'; cv.style.height = (ch + PAD * 2) + 'px'; cv.style.left = cv.style.top = -PAD + 'px';
+    c.scale(DPR, DPR);
+    const NX = PAD + cw / 2, NY = PAD + 1000 * k, SIZE = 300 * k, MID = NY - SIZE * 0.36;
+    const T_COUNT = calm ? 0 : 650, T_LAND = calm ? 0 : 1550;
+    const embers = []; let t0 = 0, last = 0, landed = false, ring = -1, alive = true;
+    // sound: the boss-win fanfare under the card, the stamp and the achievement chime as the number lands
+    try { _audUnlock(); _audLoadMusic(); } catch (_) {}
+    const tryCue = (fn, tries) => { try { if (fn()) return; } catch (_) {} if (tries > 0 && alive) setTimeout(() => tryCue(fn, tries - 1), 150); };
+    tryCue(() => _audSting('boss_victory_sting', 0.5), 4);
+    function burst() {
+      for (let i = 0; i < 70; i++) {
+        const a = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.7, v = 1.2 + Math.random() * 3.6;
+        embers.push({ x: NX + (Math.random() - 0.5) * 60 * k * 3.4, y: MID + (Math.random() - 0.5) * 30, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 0.6, life: 0, max: 900 + Math.random() * 900, r: 0.8 + Math.random() * 1.8 });
+      }
+    }
+    function drift() {
+      if (Math.random() < 0.25) embers.push({ x: PAD + 30 + Math.random() * (cw - 60), y: PAD + ch * 0.93, vx: (Math.random() - 0.5) * 0.3, vy: -0.4 - Math.random() * 0.6, life: 0, max: 2200 + Math.random() * 1400, r: 0.7 + Math.random() * 1.3 });
+    }
+    function land() {
+      landed = true; ring = 0;
+      if (!calm) { burst(); d.classList.remove('sk-shake'); void d.offsetWidth; d.classList.add('sk-shake'); }
+      try { _hapticTick('SUCCESS'); } catch (_) {}
+      try { _audFileCue('sfx_stamp', 0.8); } catch (_) {}
+      try { if (!_audFileCue('sfx_achievement', 0.6)) playSfx('achievement'); } catch (_) {}
+      setTimeout(() => { if (alive) d.classList.add('sk-btns'); }, calm ? 0 : 450);
+    }
+    function frame(now) {
+      if (!alive || !d.isConnected) return;
+      if (!t0) { t0 = now; last = now; }
+      const t = now - t0, dt = Math.min(50, now - last); last = now;
+      c.clearRect(0, 0, cw + PAD * 2, ch + PAD * 2);
+      if (t >= T_COUNT) {
+        const u = T_LAND > T_COUNT ? Math.min(1, (t - T_COUNT) / (T_LAND - T_COUNT)) : 1;
+        const n = Math.max(1, Math.round(m.days * (1 - Math.pow(1 - u, 3))));
+        let sc = 1; const alpha = calm ? 1 : Math.min(1, (t - T_COUNT) / 150);
+        if (t >= T_LAND) {
+          if (!landed) land();
+          const v = Math.min(1, (t - T_LAND) / 380); if (!calm) sc = 1 + 0.22 * Math.pow(1 - v, 2) * Math.cos(v * 3.2);
+        }
+        c.save(); c.translate(NX, MID); c.scale(sc, sc); c.translate(-NX, -MID);
+        c.font = '500 ' + SIZE + 'px "Cinzel"'; c.textAlign = 'center'; c.fillStyle = 'rgba(233,180,76,' + alpha + ')';
+        c.fillText(String(landed ? m.days : n), NX, NY); c.restore();
+      }
+      if (ring >= 0 && !calm) {
+        ring += dt; const v = ring / 700;
+        if (v < 1) { c.beginPath(); c.arc(NX, MID, 40 + v * 150, 0, Math.PI * 2); c.strokeStyle = 'rgba(233,180,76,' + (0.7 * (1 - v)) + ')'; c.lineWidth = 2 * (1 - v) + 0.5; c.stroke(); }
+      }
+      if (landed && !calm) drift();
+      for (let i = embers.length - 1; i >= 0; i--) {
+        const e = embers[i]; e.life += dt; if (e.life > e.max) { embers.splice(i, 1); continue; }
+        e.vy -= 0.00096 * dt; e.vx *= 0.985; e.vy *= 0.985; e.x += e.vx * dt / 16; e.y += e.vy * dt / 16;
+        c.fillStyle = 'rgba(245,196,98,' + ((1 - e.life / e.max) * 0.95) + ')';
+        c.beginPath(); c.arc(e.x, e.y, e.r, 0, Math.PI * 2); c.fill();
+      }
+      requestAnimationFrame(frame);
+    }
+    function close() {
+      if (!alive) return; alive = false;
+      try { _audStopSting(0.6); } catch (_) {}
+      d.classList.add('sk-out');
+      setTimeout(() => { try { d.remove(); } catch (_) {} _skOn = false; setTimeout(_skNext, 500); }, 380);
+    }
+    d.querySelector('.sk-later').addEventListener('click', close);
+    d.querySelector('.sk-share').addEventListener('click', async (ev) => {
+      const b = ev.currentTarget; if (b.disabled) return; b.disabled = true;
+      try { await _skShare(base, m); } finally { b.disabled = false; }
+    });
+    requestAnimationFrame(() => requestAnimationFrame(() => { d.classList.add('sk-in'); requestAnimationFrame(frame); }));
+  }
+  // QA hook: __streakCard('walk', 10000, 30) shows a card now; __streakCard() re-checks today's real streaks
+  try {
+    window.__streakCard = function (kind, t, days, avg) {
+      if (!kind) { _skCheck('walk'); _skCheck('sleep'); return; }
+      const tier = (SK_TIERS[kind] || []).find((x) => x.t === t) || SK_TIERS[kind][0];
+      return _skShow({ kind: kind, t: tier.t, bg: tier.bg, days: days || 7, avg: avg || (kind === 'walk' ? tier.t * 1.1 : tier.t + 0.3), end: getDeviceLocalDate() });
+    };
+    window.__streakFind = function (kind) { return _skFind(kind, loadLeaderboardState(), getDeviceLocalDate()); };
+  } catch (_) {}
 
   // W411 (S2) — share a ranked PvP win. Reuses the boss-kill card pipeline; the numbers
   // (tier, ELO + delta, opponent) come from the server-broadcast result state.
