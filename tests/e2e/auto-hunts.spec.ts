@@ -214,11 +214,28 @@ test.describe('W1278 — the multi-day duos in the picker', () => {
     const titan = cur.locator('.ah-pk', { hasText: 'The Cloven Titan' });
     await expect(titan.locator('.mt')).toContainText(/2 days/i);
     await expect(titan).toContainText(/Eligible with: oriel, thane/i);
-    await expect(cur.locator('.ah-pk', { hasText: 'The Myrmidon King' }).locator('.mt')).toContainText(/Sleep · 3 days/i);
+    await expect(cur.locator('.ah-pk', { hasText: 'The Myrmidon King' }).locator('.mt')).toContainText(/51,000 Steps \+ 43h 30m Sleep combined · 3 days/i);
     await expect(cur.locator('.ah-pk.lock', { hasText: 'The Myrmidon King' })).toContainText('No current partner can run this yet');
     await titan.locator('.hd').click();
     await titan.locator('.ah-any').click();
     await expect.poll(() => page.evaluate(() => ((window as any).__ahPuts.slice(-1)[0] || { targets: [] }).targets.map((t: { b: string }) => t.b).join(','))).toContain('the_cloven_titan');
+  });
+});
+
+// W1502 — owner 2026-12-09 on the Add a target list: "need the boss condition". Each row says the goal, not only the metric.
+test.describe('W1502 — the picker shows each boss\'s goal', () => {
+  test('combined, each, two metrics, sleep and a trio', async ({ page }) => {
+    await boot(page, PREFS);
+    await page.evaluate(async () => { const ah = (window as any).__autoHunts; await ah.load(); ah.open([{ name: 'manager' }, { name: 'picker' }]); });
+    const cur = page.locator('#ah-overlay .ah-scr:not(.out)');
+    const mt = (name: string) => cur.locator('.ah-pk', { hasText: name }).locator('.mt');
+    await expect(mt('The Twin Maw')).toContainText(/E-Rank · 4,000 Steps combined/i);
+    await expect(mt('The Hollow Monarch')).toContainText(/14 Flights combined/i);
+    await expect(mt('The Gaunt Wardens')).toContainText(/8,000 Steps \+ 6 Flights combined/i);
+    await expect(mt('The Bound Kings')).toContainText(/8,500 Steps each/i);
+    await expect(mt('The Halved Seraph')).toContainText(/10 Flights each/i);
+    await expect(mt('The Cloven Titan')).toContainText(/28,000 Steps \+ 16 Flights combined · 2 days/i);
+    await expect(mt('The Triune Sentinel')).toContainText(/16,500 Steps combined/i);
   });
 });
 
