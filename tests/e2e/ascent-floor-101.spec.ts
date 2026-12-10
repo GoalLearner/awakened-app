@@ -99,7 +99,9 @@ test('W1344 — floor 101: two monsters, tap to target, the survivor is ENRAGED,
     await Promise.race([
       page.locator(B + ' .pkb2-result').waitFor({ timeout: 30_000 }),
       page.locator(B + ' .ar-bmoves:not(.lock) [data-ar="move"]').first().waitFor({ timeout: 30_000 }),
+      page.locator(B + ' [data-ar="next"]').waitFor({ timeout: 30_000 }),
     ]).catch(() => {});
+    if (await page.locator(B + ' [data-ar="next"]').count()) await page.locator(B + ' [data-ar="next"]').click();   // W1501 — the KO waits for CONTINUE
   }
   await expect(page.locator(B + ' .pkb2-result')).toBeVisible({ timeout: 30_000 });
   await expect(page.locator(B + ' .pkb2-result')).toContainText('FLOOR CLEARED');

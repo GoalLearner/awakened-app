@@ -74,6 +74,8 @@ const tapMove = (page: Page) => page.locator('#arena-body .pkb-moves .ar-bmoves:
 async function playOut(page: Page, loser: 'p' | 'b') {
   for (let i = 0; i < 60; i++) {
     if (await page.locator('#arena-body .pkb2-result').count()) return;
+    const next = page.locator('#arena-body [data-ar="next"]');   // W1501 — the KO waits for CONTINUE
+    if (await next.count()) { await next.click(); await page.waitForTimeout(300); continue; }
     const live = page.locator('#arena-body .pkb-moves .ar-bmoves:not(.lock) [data-ar="move"]').first();
     const done = await page.evaluate((side) => {
       const s = (window as any).Arena._live.sess(); if (!s || s.done) return true;

@@ -128,7 +128,9 @@ test('W1428 — floor 103: it rests while Dormant, breaks three seals in turn, a
     await Promise.race([
       page.locator(B + ' .pkb2-result').waitFor({ timeout: 30_000 }),
       page.locator(B + ' .ar-bmoves:not(.lock) [data-ar="move"]').first().waitFor({ timeout: 30_000 }),
+      page.locator(B + ' [data-ar="next"]').waitFor({ timeout: 30_000 }),
     ]).catch(() => {});
+    if (await page.locator(B + ' [data-ar="next"]').count()) await page.locator(B + ' [data-ar="next"]').click();   // W1501 — the KO waits for CONTINUE
     if (!(await page.locator(B + ' .pkb2-result').count())) await calm(page);
   }
   await expect(page.locator(B + ' .pkb2-result')).toBeVisible({ timeout: 30_000 });
