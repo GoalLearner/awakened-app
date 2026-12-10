@@ -245,7 +245,12 @@ export const MATCH_NEW_MIN_KILL_DAYS = 1;
  *  won't be automated for the next day unless they get on the app then it can restart the automation
  *  .. the worse thing is pairing up with an inactive user". MATCH_OPEN_DAYS = 2 is exactly that: the
  *  midnight run only takes hunters who were in the app yesterday, and a later pass picks them up the
- *  moment they open it. Never widen this window. */
+ *  moment they open it. Never widen this window.
+ *  W1514 (owner 2026-12-10, on Nicole: "the app should recognize this when a hunter hasn't been active for 2+ days to not
+ *  assign hunts with the person") — "in the app" = PLAYED: a cloud save, or a boss kill or a drop, since that midnight. A
+ *  counted open alone no longer counts: Nicole's last real session was 12/05 (kills, a save), and one open with no save and
+ *  no kill at 2:22 PM PST on 12/09 gave her friends' hunts on 12/09 and 12/10. Since 11/26 a real day in the app always
+ *  had a save or a kill (Walt 12/06 and Avion 12/09 had kills but no save; Nicole 12/09 had neither). */
 export const MATCH_OPEN_DAYS = 2;
 const MATCH_WINDOW_MS = 7 * 86_400_000;
 /** W1179 — how far back a hunter's latest matched partner is kept (was: this PT week only). */
@@ -996,18 +1001,22 @@ async function latestBuildByUser(env: Env, nowMs: number): Promise<Map<string, s
 }
 
 /** W1217 + W1218 — hunters who were in the app since Pacific midnight MATCH_OPEN_DAYS - 1 days ago:
- *  a counted open on one of those Pacific days (idx_app_open_counts_day) or a cloud save since that
- *  moment (one row per hunter with a save: 125 rows read, ~4 ms on 2026-11-16). */
+ *  a cloud save since that moment (one row per hunter with a save: 125 rows read, ~4 ms on 2026-11-16) or
+ *  (W1514) a boss kill or a drop the hunter's app posted since then (idx_pae_time). W1514 — a counted open
+ *  alone no longer counts (see MATCH_OPEN_DAYS). Server-written posts (raid_won, the Herald, the Hall) never count. */
+/** W1514 — the posts only a hunter's own app makes while they play (a kill, a drop): never a background sync's. */
+export const PLAYED_EVENTS: readonly string[] = ['boss_kill', 'rare_item_drop', 'ultra_rare_drop', 'mythic_drop', 'shadow_drop'];
 async function openedRecently(env: Env, today: string): Promise<Set<string>> {
   let since = today;
   for (let i = 1; i < MATCH_OPEN_DAYS; i++) since = prevDay(since) || since;
   const sinceMs = Date.parse(ptMidnightIso(since) || '');
   if (!Number.isFinite(sinceMs)) return new Set();
   const rows = await env.DB.prepare(
-    `SELECT user_id, 'open' AS seen_by FROM app_open_counts WHERE day_pt >= ?1 AND opens > 0
+    `SELECT user_id, 'save' AS seen_by FROM user_state_snapshots WHERE server_updated_at >= ?1
      UNION
-     SELECT user_id, 'save' AS seen_by FROM user_state_snapshots WHERE server_updated_at >= ?2`,
-  ).bind(since, sinceMs).all<{ user_id: string }>();
+     SELECT user_id, 'play' AS seen_by FROM public_achievement_events
+      WHERE server_created_at >= ?1 AND event_type IN (${PLAYED_EVENTS.map((t) => "'" + t + "'").join(', ')})`,
+  ).bind(sinceMs).all<{ user_id: string }>();
   return new Set((rows.results ?? []).map((r) => r.user_id).filter(Boolean));
 }
 
