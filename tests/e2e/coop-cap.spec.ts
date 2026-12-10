@@ -238,4 +238,13 @@ test.describe('the XP, split evenly', () => {
     expect(await x({ id: 'x2', boss: 'the_twin_maw', rank: 'E', goal: 4000, mine: 400, theirs: 3600 })).toBe(0.5);
     expect(await x({ id: 'x3', boss: 'the_twin_maw', rank: 'E', goal: 4000, mine: 0, theirs: 4000 })).toBe(0);
   });
+  // W1515 — owner 2026-12-10: "raid's should always pay 100 xp instead of once per month". The raid is not split: all of it
+  // to a hunter who did something, however little; nothing done, nothing paid.
+  test('the raid pays its whole to each hunter who helped', async ({ page }) => {
+    await boot(page, []);
+    const r = (o: any) => page.evaluate((i) => (window as any).__coopRaidXpShare(i), inst(o));
+    expect(await r({ id: 'r1', boss: 'the_grinning_god', rank: 'S', goal: 200000, mine: 3000, theirs: 197000 })).toBe(1);
+    expect(await r({ id: 'r2', boss: 'the_grinning_god', rank: 'S', goal: 200000, mine: 150000, theirs: 50000 })).toBe(1);
+    expect(await r({ id: 'r3', boss: 'the_grinning_god', rank: 'S', goal: 200000, mine: 0, theirs: 200000 })).toBe(0);
+  });
 });
