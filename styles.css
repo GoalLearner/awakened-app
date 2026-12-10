@@ -39803,3 +39803,22 @@ html.v4 #hunt-row.hunt-row--idle .hunt-row-idle-text b{font-weight:700;color:#f5
 #sk-pop.sk-shake .sk-card{animation:sk-shake .32s ease-out}
 @keyframes sk-shake{0%{transform:none}20%{transform:translateY(5px)}45%{transform:translateY(-3px)}70%{transform:translateY(1px)}100%{transform:none}}
 @media (prefers-reduced-motion:reduce){#sk-pop .sk-card{transform:none;transition:opacity .3s ease}}
+
+/* W1511 — the board's one-time tap tip: floats over the list's bottom, nothing on the board moves. */
+#lb-rank-sheet .lb-tap-tip {
+  position: absolute; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%);
+  z-index: 30; display: flex; align-items: center; gap: 12px; white-space: nowrap;
+  padding: 10px 10px 10px 16px; border-radius: 14px;
+  background: rgba(16,14,24,0.95); border: 1px solid rgba(245,184,66,0.45);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.7);
+  color: #f5e2b8; font: 600 14px/1.2 -apple-system, system-ui, sans-serif;
+  animation: lbTapTipIn 360ms ease-out both;
+}
+/* your own row pinned at the bottom (outside the top 20): the tip sits above it */
+#lb-rank-sheet.lb-has-youfoot .lb-tap-tip { bottom: calc(104px + env(safe-area-inset-bottom, 0px)); }
+#lb-rank-sheet .lb-tap-tip__ok {
+  padding: 7px 12px; border: 0; border-radius: 9px; background: rgba(245,184,66,0.16);
+  color: #f5d98a; font: 700 13px/1 -apple-system, system-ui, sans-serif; cursor: pointer;
+}
+@keyframes lbTapTipIn { from { opacity: 0; transform: translate(-50%, 8px); } to { opacity: 1; transform: translate(-50%, 0); } }
+@media (prefers-reduced-motion: reduce) { #lb-rank-sheet .lb-tap-tip { animation: none; } }

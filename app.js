@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.6';   // 4.0.6 (W1497, Apple approved 4.0.5 on 2026-12-08 and closed its train). 4.0.5 (W1490, owner 2026-12-07 "once all is done raise the version and build 761"): co-op plays like the Ascent (W1488), cheaper E-B relic upgrades (W1489), holiday bosses 2 XP (W1487); 4.0.4 was approved, its train closed. 4.0.4 (W1458, owner 2026-12-05 "yes do a test build"): the battle feel test build (4.0.3 was approved, its train closed). 4.0.3 (W1453, owner 2026-12-04 "add the star prompt"): Apple's star sheet in the iOS app. 4.0.2 (W1448, owner 2026-12-04 "Yes build" 727 as 4.0.2): floor 103 eased, the Collection Log counts all 75 relics. 4.0.1 (W1432): floor 103, Eternal Form, the Ascent's music on by default. 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.6-w1510';   // 4.0.6
+  const APP_BUILD_TAG = '4.0.6-w1511';   // 4.0.6
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -69642,6 +69642,24 @@
     listEl.innerHTML = html;
   }
 
+  // W1511 (owner 2026-12-10: players "didn't know that the player cards were clickable to see the full player card") —
+  // the first time the board opens, a tip floats at its bottom: "Tap any hunter to see their card". It goes for good on
+  // "Got it" or on the first tap of a hunter (owner: "make sure that this doesn't appear again once they've tapped got it");
+  // the flag is in SNAPSHOT_KEYS, so a reinstall or a new phone doesn't bring it back. Nothing on the board moves.
+  const LB_TAP_TIP_KEY = 'hb_lb_tap_tip_v1';
+  function _lbTapTipSeen() { try { return localStorage.getItem(LB_TAP_TIP_KEY) === '1'; } catch (_) { return true; } }
+  function _lbTapTipDone() {
+    try { localStorage.setItem(LB_TAP_TIP_KEY, '1'); } catch (_) {}
+    const t = document.getElementById('lb-tap-tip'); if (t) t.remove();
+  }
+  function _lbTapTipShow(sheet) {
+    if (!sheet || _lbTapTipSeen() || document.getElementById('lb-tap-tip')) return;
+    const t = document.createElement('div');
+    t.id = 'lb-tap-tip'; t.className = 'lb-tap-tip'; t.setAttribute('role', 'status');
+    t.innerHTML = '<span>Tap any hunter to see their card</span><button type="button" class="lb-tap-tip__ok">Got it</button>';
+    t.querySelector('button').addEventListener('click', (e) => { e.stopPropagation(); _lbTapTipDone(); });
+    sheet.appendChild(t);
+  }
   async function openLeaderboardRanking(metric, opts) {
     const meta = LB_METRIC_META[metric];
     // W822 (L1) — a retired metric no longer strands the user in silence: any
@@ -69717,6 +69735,7 @@
 
     overlay.classList.remove('hidden');
     sheet.classList.remove('hidden');
+    _lbTapTipShow(sheet);   // W1511
 
     // v3 Phase 1z.126 / 1z.127 — opening the Flights Climbed sheet
     // forces a fresh full-week HealthKit backfill so the user-row
@@ -69930,6 +69949,7 @@
     if (meBestEl) meBestEl.classList.add('hidden');
     const sheet   = document.getElementById('lb-rank-sheet');
     const overlay = document.getElementById('lb-rank-overlay');
+    { const _tt = document.getElementById('lb-tap-tip'); if (_tt) _tt.remove(); }   // W1511 — back next open until dismissed
     if (sheet)   sheet.classList.add('hidden');
     if (overlay) overlay.classList.add('hidden');
 
@@ -72337,6 +72357,7 @@
         if (!row) return;
         const alias = row.getAttribute('data-profile-alias');
         if (!alias) return;
+        _lbTapTipDone();   // W1511 — they found it; the tip is done for good
         _openProfileCard(alias, row.getAttribute('data-profile-sim') === '1' ? { _sim: true } : null);
       });
     });
@@ -89541,6 +89562,8 @@
     // CRITICAL: do NOT include hb_user / hb_pending_apple_token /
     // anything carrying JWTs or Apple identity tokens.
     const SNAPSHOT_KEYS = [
+      // W1511 — the board's one-time tap tip: once dismissed it never shows again, on a reinstall or a new phone too.
+      'hb_lb_tap_tip_v1',
       // W541 — App Store review pre-prompt: durable so the ONE auto-prompt + its
       // gating flags survive reinstall (re-sign restores them; we never re-prompt).
       'hb_review_prompt_v1_seen',
