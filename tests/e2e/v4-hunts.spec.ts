@@ -36,7 +36,7 @@ async function boot(page: Page, extra: Record<string, string> = {}, opts: { lett
 }
 const ls = (page: Page, k: string) => page.evaluate((x) => { try { return JSON.parse(localStorage.getItem(x)!); } catch (_) { return localStorage.getItem(x); } }, k);
 const pts = (page: Page) => page.evaluate(() => { (window as any).__v4.settle(); return Number(localStorage.getItem('hb_points')); });
-const win = (page: Page, kind: string, id: string, rank: string, day = '', share: number | null = kind === 'raid' ? 1 / 6 : null) => page.evaluate((a) => (window as any).__v4.payWin(...a), [kind, id, rank, day, share] as any);   // a raid: an equal sixth of 600 (W1513, was 1,800)
+const win = (page: Page, kind: string, id: string, rank: string, day = '', share: number | null = kind === 'raid' ? 1 : null) => page.evaluate((a) => (window as any).__v4.payWin(...a), [kind, id, rank, day, share] as any);   // a raid: 1 = did something (W1515)
 const statPts = async (page: Page) => { const s = await ls(page, 'hb_stats'); return Object.fromEntries(['STR', 'VIT', 'INT', 'FOCUS', 'WILL', 'WLT'].map((k) => [k, (s[k] && s[k].pts) || 0])); };
 // the marks a new stat level and a first class add are not what is tested here
 const V4 = { hb_v4: '{"at":1,"fresh":1}' };   // the switch has run: what a test seeds is what the hunter has
@@ -51,7 +51,7 @@ test.describe('a win pays', () => {
     expect(await win(page, 'daily', 'the_horizon_eater', 'S')).toBe(25);
     expect(await win(page, 'daily', 'x', 'S')).toBe(0);                               // the day's 100 is paid
     expect(await win(page, 'weekly', 'the_seventh_night', 'S')).toBe(100);           // weekly: its own table, 100 at S, and no day's cap (W1513, was 225)
-    expect(await win(page, 'raid', 'the_grinning_god', 'S')).toBe(100);             // W1513 — an equal sixth: the most any boss pays (was 300)
+    expect(await win(page, 'raid', 'the_grinning_god', 'S')).toBe(100);             // W1515 — every won raid: 100 (was 300, once a month)
     expect(await win(page, 'worldgate', 'worldgate', '')).toBe(50);
     expect(await pts(page)).toBe(40000 + 100 + 100 + 100 + 50);
   });
@@ -101,13 +101,13 @@ test.describe('a win pays', () => {
     await page.locator('#tab-habits').dispatchEvent('click');
     await expect(page.locator('[data-hx-xp]')).toHaveText('175');   // the header counts it all: the 100 and the 75 outside it (owner 2026-12-05; W1513, a C week's boss 45)
   });
-  test('the raid pays once a month, the best clear', async ({ page }) => {
+  test('every won raid pays 100, a hunter who did nothing gets nothing', async ({ page }) => {
     await boot(page, { ...NOBONUS, hb_points: '1000' });
     const raid = (share: number, day = '') => win(page, 'raid', 'the_grinning_god', 'S', day, share);
-    // W1513 — the raid's whole is 600, held to 100: 15% is 90, then a 62% clear tops it up to the 100
-    expect([await raid(0.15), await raid(0.62), await raid(0.62), await raid(0.1)]).toEqual([90, 10, 0, 0]);
-    expect(await raid(0.15, key(40))).toBe(90);   // another month
-    expect(await pts(page)).toBe(1000 + 100 + 90);
+    // W1515 — owner 2026-12-10: "raid's should always pay 100 xp instead of once per month". Every won raid pays 100; nothing done, nothing paid
+    expect([await raid(1), await raid(1), await raid(1), await raid(0)]).toEqual([100, 100, 100, 0]);
+    expect(await raid(1, key(40))).toBe(100);
+    expect(await pts(page)).toBe(1000 + 400);
   });
   test('the fortnight before the update pays 300 at most', async ({ page }) => {
     const past: Record<string, string> = {};
