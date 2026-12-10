@@ -118,7 +118,7 @@ test('W1426 — each win shows its XP beside its souls, and the day its total', 
     const p = (window as any).__v4.payWin;
     return [p('daily', 'the_steel_wolf', 'E'), p('coop', 'the_twin_maw', 'E', '', 0.5), p('weekly', 'the_footsore_herald', 'E')];
   });
-  expect(paid).toEqual([25, 13, 60]);   // an E hunter: own rank 25; half a co-op 13; a week's E boss 20 x 3, outside the 100
+  expect(paid).toEqual([25, 13, 25]);   // an E hunter: own rank 25; half a co-op 13; a week's E boss 25 (W1513, was 20 x 3), outside the 100
   const feed = async (extra: unknown[]) => page.evaluate((extra) => {
     const now = Date.now();
     localStorage.setItem('hb_guild_activity', JSON.stringify([
@@ -142,9 +142,9 @@ test('W1426 — each win shows its XP beside its souls, and the day its total', 
 
   await feed([]);
   await expect(group).toContainText('3 bosses');
-  await expect(group).toContainText('+125 souls · +98 XP');   // one total, the week's boss in it (owner 2026-12-05)
+  await expect(group).toContainText('+125 souls · +63 XP');   // one total, the week's boss in it (owner 2026-12-05)
   expect(await subs()).toEqual([
-    ['The Footsore Herald', '+60 XP', '+50'],
+    ['The Footsore Herald', '+25 XP', '+50'],
     ['The Steel Wolf', '+25 XP', '+50'],
     ['The Twin Maw', '+13 XP', '+25'],
   ]);
