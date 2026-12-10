@@ -13,7 +13,7 @@
  *
  * A claim is once per hunter, boss and day: a replay answers what the first one gave. The steps boss is checked against
  * the hunter's synced Apple Health days (hb_leaderboard.steps_daily, the source the boss audits read) when that day is
- * there; flights are trusted like every solo kill.
+ * there (under the goal: NOT_SYNCED, which the app retries); flights are trusted like every solo kill.
  */
 import type { Env } from '../env';
 import type { SessionPayload } from '../session-jwt';
@@ -116,7 +116,11 @@ export async function handleHolidayClaim(request: Request, env: Env, session: Se
 
   if (boss.metric === 'steps') {
     const steps = await syncedSteps(env, uid, day);
-    if (steps != null && steps < boss.goal) return jsonError(409, 'NOT_MET', 'Your synced steps for that day are under ' + boss.goal.toLocaleString('en-US') + '.');
+    // W1506 — the phone claims the moment its live count crosses the goal, usually before its save (the steps read here)
+    // has synced that count. NOT_MET is final to every shipped app (the claim is dropped for good), so an under-goal
+    // reading answers NOT_SYNCED instead: the app keeps the claim and asks again on its next tick, and it passes once
+    // the save catches up. A claim that never catches up ends with GATE_CLOSED when the day leaves the window.
+    if (steps != null && steps < boss.goal) return jsonError(409, 'NOT_SYNCED', 'Your synced steps for that day are under ' + boss.goal.toLocaleString('en-US') + ' so far.');
   }
 
   // Two kills can land at once (both bosses on the same sync): the kill row is written only while its item is still

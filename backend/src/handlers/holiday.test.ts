@@ -79,7 +79,8 @@ describe('POST /v1/holiday/claim', () => {
     syncSteps('ric', { '2026-12-20': 4200 });
     const r = await claim('the_sleigh_wraith', '2026-12-20');
     expect(r.status).toBe(409);
-    expect(r.body.error).toBe('NOT_MET');
+    expect(r.body.error).toBe('NOT_SYNCED');   // W1506: retryable (shipped apps drop NOT_MET for good)
+    expect(r.body.error).not.toBe('NOT_MET');
     expect((await claim('the_sleigh_wraith', '2026-12-19')).status).toBe(200);   // no synced reading for the 19th
     syncSteps('ric', { '2026-12-20': 5200 });
     expect((await claim('the_sleigh_wraith', '2026-12-20')).status).toBe(200);
