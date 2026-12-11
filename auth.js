@@ -1070,9 +1070,8 @@
     const u = readUser();
     const gate = _stubGate(u);
     if (gate) return gate;
-    // Backend caps at 100; client default at 50 matches the handler.
-    const lim = (Number.isInteger(limit) && limit > 0 && limit <= 100) ? limit : 50;
-    const url = BACKEND_URL + '/v1/leaderboard/step-100k-club?limit=' + lim;
+    // W1522 — every member unless a smaller number is asked for (the club has no cap).
+    const url = BACKEND_URL + '/v1/leaderboard/step-100k-club' + ((Number.isInteger(limit) && limit > 0) ? '?limit=' + limit : '');
 
     let res;
     try {

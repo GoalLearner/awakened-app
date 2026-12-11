@@ -66,8 +66,9 @@ const clubOk = (ua: string) => `(${ua}.unlock_week_start < '${FAME_DAYS_FROM}' O
 
 const ACCOLADE_TYPE = 'step_100k_club';
 const SIM_APPLE_SUB_PREFIX = 'sim_test_';
-const DEFAULT_LIMIT = 50;
-const MAX_LIMIT = 100;
+// W1522 (owner 2026-12-10: "100K club should be limitless"): every member, no cap. SQLite reads LIMIT -1 as no limit;
+// a caller may still ask for fewer with ?limit=N.
+const NO_LIMIT = -1;
 
 interface MemberRow {
   alias: string;
@@ -128,12 +129,10 @@ export async function handleStep100kClub(
 
   const url = new URL(request.url);
   const limitParam = url.searchParams.get('limit');
-  let limit = DEFAULT_LIMIT;
+  let limit = NO_LIMIT;
   if (limitParam !== null) {
     const parsed = parseInt(limitParam, 10);
-    if (Number.isFinite(parsed) && parsed > 0) {
-      limit = Math.min(parsed, MAX_LIMIT);
-    }
+    if (Number.isFinite(parsed) && parsed > 0) limit = parsed;
   }
 
   // Top-N members. JOIN users for live alias. Filter sims defensively

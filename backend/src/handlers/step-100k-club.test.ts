@@ -178,16 +178,16 @@ describe('GET /v1/leaderboard/step-100k-club', () => {
     expect(rankQ!.binds).toEqual(['step_100k_club', 100500]);
   });
 
-  it('defaults limit to 50 and caps at 100', async () => {
+  it('W1522 — every member by default (no cap); a caller may still ask for fewer', async () => {
     const db1 = makeDb();
     await handleStep100kClub(makeReq(''), makeEnv(db1), session);
     const top1 = (db1 as unknown as { _calls(): CapturedCall[] })._calls().find(c => c.sql.includes('LIMIT ?'))!;
-    expect(top1.binds[1]).toBe(50);
+    expect(top1.binds[1]).toBe(-1);   // SQLite: no limit
 
     const db2 = makeDb();
     await handleStep100kClub(makeReq('?limit=999'), makeEnv(db2), session);
     const top2 = (db2 as unknown as { _calls(): CapturedCall[] })._calls().find(c => c.sql.includes('LIMIT ?'))!;
-    expect(top2.binds[1]).toBe(100);
+    expect(top2.binds[1]).toBe(999);
 
     const db3 = makeDb();
     await handleStep100kClub(makeReq('?limit=20'), makeEnv(db3), session);
