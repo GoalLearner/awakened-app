@@ -65973,37 +65973,6 @@
     renderBoardBlocksSettings();
   }
 
-  // ── owner: grant / remove moderator from a hunter's profile card ───────
-  async function _boardDecorateProfileCard(alias) {
-    if (!(_boardMe && _boardMe.role === 'owner')) return;
-    if (!alias || (typeof _pcIsOwnAlias === 'function' && _pcIsOwnAlias(alias))) return;
-    const body = document.getElementById('pc-body'); if (!body) return;
-    let mods = null;
-    try { const r = await Auth.boardModerators(); if (r && r.ok) mods = r.moderators || []; } catch (_) {}
-    if (!mods) return;
-    const isMod = mods.some(function (m) { return String(m.alias || '').toLowerCase() === String(alias).toLowerCase() && m.role === 'mod'; });
-    const old = body.querySelector('.board-grant'); if (old) old.remove();
-    const btn = document.createElement('button');
-    btn.type = 'button'; btn.className = 'board-grant';
-    btn.setAttribute('data-board-grant', alias);
-    btn.setAttribute('data-board-grant-remove', isMod ? '1' : '0');
-    // W1308 — in the card's actions column, the same width as the rows above it; the crown is CSS (the arm swaps the text)
-    btn.textContent = isMod ? 'Remove moderator' : 'Make moderator';
-    (body.querySelector('.pcc-actions') || body).appendChild(btn);
-  }
-  async function _boardGrant(btn) {
-    const alias = btn.getAttribute('data-board-grant');
-    const remove = btn.getAttribute('data-board-grant-remove') === '1';
-    if (!_boardArm(btn, remove ? 'TAP AGAIN TO REMOVE' : 'TAP AGAIN TO GRANT')) return;
-    btn.disabled = true;
-    let res; try { res = await Auth.boardGrantModerator(alias, remove); } catch (_) { res = null; }
-    btn.disabled = false;
-    if (!res || !res.ok) { _boardToast(_boardErrMsg(res)); return; }
-    _boardToast(remove ? alias + ' is no longer a moderator.' : alias + ' is now a moderator.');
-    try { _crownRosterSync(true); } catch (_) {}   // W969 — the crown follows the grant at once, not in 6h
-    _boardDecorateProfileCard(alias);
-  }
-
   // ── wiring (delegated, once) ────────────────────────────────────────────
   function _boardWire() {
     if (_boardWired) return; _boardWired = true;
@@ -66091,7 +66060,6 @@
         return;
       }
       if ((el = t.closest('[data-board-unblock]'))) { e.preventDefault(); _boardUnblock(el.getAttribute('data-board-unblock'), el); return; }
-      if ((el = t.closest('[data-board-grant]'))) { e.preventDefault(); _boardGrant(el); return; }
       if ((el = t.closest('[data-board-rules-open]'))) { e.preventDefault(); openBoardRules(null); return; }
       if ((el = t.closest('[data-board-open]'))) { e.preventDefault(); openBoardTopic(el.getAttribute('data-board-open')); return; }
     });
@@ -70228,7 +70196,7 @@
         '<div class="pcc-floor"><div class="pcc-fl"><span class="pcc-lbl">BEST FLOOR</span><span class="pcc-fv"><b>' + floor + '</b> / ' + ascentFloorTop(floor) + '</span></div>' +
         '<div class="pcc-bar"><i style="width:' + Math.round(Math.min(1, floor / ascentFloorTop(floor)) * 100) + '%"></i></div></div>' +   // W1344
       '</div>' +
-      '<div class="pcc-actions">' + act + '</div>';   // the owner's Make moderator joins this column (_boardDecorateProfileCard)
+      '<div class="pcc-actions">' + act + '</div>';
     _pcAuraPlay(wAura);
   }
   // W1362 — THE QUOTE (owner 2026-11-30: "An ability to add a quote to your player card", then "Instead of putting your own
@@ -70267,8 +70235,8 @@
   const _PCC_CHEV = '<svg class="pcc-chev" width="7" height="12" viewBox="0 0 7 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1.5 5.5 6l-4 4.5"/></svg>';
   const _PCC_CHEV_SM = '<svg width="5" height="9" viewBox="0 0 7 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1.5 5.5 6l-4 4.5"/></svg>';
   const _PCC_ECHO = '<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="9" r="2" fill="currentColor" stroke="none"/><path d="M9.5 5.5a5 5 0 0 1 0 7"/><path d="M12.5 3a8.5 8.5 0 0 1 0 12"/></svg>';
-  const _PCC_ADD = '<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="6" r="2.8"/><path d="M2 15.2v-.6a4.2 4.2 0 0 1 4.2-4.2h1.6a4.2 4.2 0 0 1 4.2 4.2v.6"/><path d="M14.5 5.5v5M12 8h5"/></svg>';   // W1520
-  const _PCC_OK = '<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.4l3.3 3.3L14 6"/></svg>';   // W1520
+  const _PCC_ADD = '<svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="6" r="2.8"/><path d="M2 15.2v-.6a4.2 4.2 0 0 1 4.2-4.2h1.6a4.2 4.2 0 0 1 4.2 4.2v.6"/><path d="M14.5 5.5v5M12 8h5"/></svg>';   // W1520
+  const _PCC_OK = '<svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.4l3.3 3.3L14 6"/></svg>';   // W1520
   const _PCC_HANGER = '<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.2 5.2A1.8 1.8 0 1 1 9 7v1.4"/><path d="M9 8.4 2.2 13.1c-.5.3-.3 1.1.3 1.1h13c.6 0 .8-.8.3-1.1L9 8.4Z"/></svg>';
   const _PCC_HOOD = '<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8c-4.2 0-6.6 3.6-6.6 8v7.4c0 .6.4 1 1 1h11.2c.6 0 1-.4 1-1V9.8c0-4.4-2.4-8-6.6-8Z" fill="rgba(167,139,250,.22)" stroke="#a78bfa" stroke-width="1.2"/><ellipse cx="10" cy="10.6" rx="3.9" ry="4.3" fill="#0a0a17"/><circle cx="8.4" cy="10.4" r=".95" fill="#c4b5fd"/><circle cx="11.6" cy="10.4" r=".95" fill="#c4b5fd"/></svg>';
   // the step pins wear the handoff's long hex with their number in it (CSS content, so a seal's text is just its line)
@@ -70338,12 +70306,10 @@
     try { if (Auth.isGuest && Auth.isGuest()) return ''; } catch (_) {}   // a guest has no friends list
     const st = _pcFriendState(data.alias);
     if (!st || st === 'friend') return '';
-    if (st === 'sent') {
-      return '<button type="button" class="pcc-act pcc-act--teal pcc-act--done" data-pcfriend="sent" disabled>' +
-        '<span class="pcc-aic">' + _PCC_OK + '</span><span class="pcc-atx"><b>Request sent</b></span><i></i></button>';
-    }
-    return '<button type="button" class="pcc-act pcc-act--teal" data-pcfriend="' + st + '" data-pcfriend-alias="' + esc(data.alias) + '">' +
-      '<span class="pcc-aic">' + _PCC_ADD + '</span><span class="pcc-atx"><b>' + (st === 'asked' ? 'Accept friend request' : 'Add friend') + '</b></span>' + _PCC_CHEV + '</button>';
+    // W1521 — the slim row the owner's Make moderator was (owner 2026-12-10: "completely replace it with that same size for add friend")
+    if (st === 'sent') return '<button type="button" class="pcc-friend pcc-friend--done" data-pcfriend="sent" disabled>' + _PCC_OK + '<span class="pcc-frt">Request sent</span></button>';
+    return '<button type="button" class="pcc-friend" data-pcfriend="' + st + '" data-pcfriend-alias="' + esc(data.alias) + '">' +
+      _PCC_ADD + '<span class="pcc-frt">' + (st === 'asked' ? 'Accept friend request' : 'Add friend') + '</span></button>';
   }
   // The friends list came in after the card was drawn: put the row in place without drawing the card again.
   function _pcFriendRowRefresh(data) {
@@ -70358,22 +70324,21 @@
   function _pcSendFriend(btn) {
     if (!btn || btn.disabled) return;
     const alias = btn.getAttribute('data-pcfriend-alias') || '';
-    const lab = btn.querySelector('.pcc-atx b');
+    const lab = btn.querySelector('.pcc-frt');
     if (!alias || !lab) return;
     const was = lab.textContent;
     const fail = function (msg) {
-      btn.disabled = false; btn.classList.remove('pcc-act--busy'); lab.textContent = was;
+      btn.disabled = false; btn.classList.remove('pcc-friend--busy'); lab.textContent = was;
       try { showHabitToast(msg || 'Could not send the request.'); } catch (_) {}
     };
     if (!(window.Auth && Auth.sendFriendRequest)) { fail('Sign in to add friends.'); return; }
-    btn.disabled = true; btn.classList.add('pcc-act--busy');
+    btn.disabled = true; btn.classList.add('pcc-friend--busy');
     try { _hapticTick('LIGHT'); } catch (_) {}
     Promise.resolve().then(function () { return Auth.sendFriendRequest(alias); }).then(function (res) {
       if (!res || !res.ok) { fail(res && res.detail); return; }
-      btn.classList.remove('pcc-act--busy'); btn.classList.add('pcc-act--done');
+      btn.classList.remove('pcc-friend--busy'); btn.classList.add('pcc-friend--done');
       lab.textContent = (res.autoAccepted || res.alreadyFriends) ? 'Friends now' : 'Request sent';
-      const ic = btn.querySelector('.pcc-aic'); if (ic) ic.innerHTML = _PCC_OK;
-      const ch = btn.querySelector('.pcc-chev'); if (ch) ch.outerHTML = '<i></i>';
+      const ic = btn.querySelector('svg'); if (ic) ic.outerHTML = _PCC_OK;
       try { _hapticTick('SUCCESS'); } catch (_) {}
       try { const p = renderFriendsSection(); if (p && p.catch) p.catch(function () {}); } catch (_) {}   // refreshes the friends list (and the Guild tab)
     }).catch(function () { fail('Network error'); });
@@ -70443,7 +70408,7 @@
     // friends in the background, repaint ONCE only if this hunter is an accepted friend AND the card
     // is still theirs (a fast close+reopen of another card must not repaint stale data).
     _renderProfileCard(data, _pcIsOwnAlias(alias));
-    try { _boardDecorateProfileCard(alias); } catch (_) {}   // W907 — owner-only Make/Remove moderator
+    // W1521 — the owner's Make moderator is gone from the card (owner 2026-12-10: "Just remove the make moderator for me")
     if (!_friendsCache && !_pcIsOwnAlias(alias) && !(data && data._sim) && window.Auth && Auth.fetchFriends) {
       Promise.resolve(Auth.fetchFriends()).then(function (fr) {
         if (!fr || !fr.ok) return;

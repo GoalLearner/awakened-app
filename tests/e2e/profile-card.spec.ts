@@ -7,7 +7,7 @@
  *     clean"): one grid, 20px margins and two equal columns shared by the hero and the record. The hunter stands in a
  *     framed plate with the rank crest in its corner; the name, the title and the seals (pins + boss kills) sit on the
  *     plate's baseline, starting where the record's right column starts; the record is one panel; the actions share
- *     one row pattern (the own card's Change look, a friend's Spar their Echo, the owner's Make moderator);
+ *     one row pattern (the own card's Change look, a friend's Spar their Echo; W1521: Add friend, slim, where the owner's Make moderator was);
  *   - no Arena Rating row, even when the profile data carries an arena standing.
  */
 import { test, expect, Page } from '@playwright/test';
@@ -287,7 +287,7 @@ for (const vp of [{ width: 390, height: 844 }, { width: 375, height: 667 }]) {
       await expect(page.locator('#arena-overlay [data-ar="pcback"]')).toHaveCount(0);
     });
 
-    test("a visitor's card: the hunter in the plate, the published title, no Change look; the owner's Make moderator keeps the grid", async ({ page }) => {
+    test("a visitor's card: the hunter in the plate, the published title, no Change look; Add friend keeps the grid", async ({ page }) => {
       await boot(page);
       await render(page, false, { alias: 'RenDIESEL', arenaTitle: 'rt_blade', founderSeq: 2 });
       await expect(page.locator('#pc-body .pcc-art')).toHaveAttribute('src', 'avatar-skin-shadowborn.png');
@@ -295,10 +295,12 @@ for (const vp of [{ width: 390, height: 844 }, { width: 375, height: 667 }]) {
       await expect(page.locator('#pc-body div.pcc-title')).toHaveText(/Blade/i);
       await expect(page.locator('#pc-body button.pcc-title--pick, #pc-body .pcc-act--gold')).toHaveCount(0);
       await expect(page.locator('#pc-body .pcc-actions')).toBeHidden();   // a stranger: no rows at all
-      // the owner's Make moderator joins the actions column (as _boardDecorateProfileCard places it), the record's width
-      await page.evaluate(() => { const b = document.createElement('button'); b.className = 'board-grant'; b.textContent = 'Make moderator'; document.querySelector('#pc-body .pcc-actions')!.appendChild(b); });
+      // W1521 — Add friend takes the place (and the size) of the owner's Make moderator: the record's width, 46 high
+      await page.evaluate(() => { const A = (window as any).Auth; A.getCurrentUser = () => ({ alias: 'me' }); A.isGuest = () => false; (window as any).__pcSetFriends({ ok: true, friends: [], incoming: [], outgoing: [] }); });
+      await render(page, false, { alias: 'RenDIESEL', arenaTitle: 'rt_blade', founderSeq: 2 });
       await settle(page);
-      const rec = await box(page, '#pc-body .pcc-rec'), mod = await box(page, '#pc-body .pcc-actions .board-grant');
+      await expect(page.locator('#pc-body .board-grant')).toHaveCount(0);
+      const rec = await box(page, '#pc-body .pcc-rec'), mod = await box(page, '#pc-body .pcc-actions .pcc-friend');
       expect(Math.abs(mod.l - rec.l)).toBeLessThanOrEqual(1);
       expect(Math.abs(mod.r - rec.r)).toBeLessThanOrEqual(1);
       expect(Math.round(mod.h)).toBe(46);
