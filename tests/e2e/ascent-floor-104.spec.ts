@@ -432,6 +432,7 @@ test.describe('W1527 — floor 104 scenes', () => {
     });
     await blowTo(page, 0, 'a');
     expect(await page.evaluate(() => Array.from((window as any).__crumbled).sort())).toEqual(['1', '2']);   // both Brutes, with him
+    expect(LOG).toContain('The Alchemist falls. His Brutes collapse with him.');   // W1528 — a tap box now, not a passing line
     expect(LOG[LOG.length - 1]).toBe('Not yet. I saved three for myself.');
     await expect(page.locator(CINE + ' .ac-lb')).toHaveCount(2);                                  // the letterbox
     await expect(page.locator(CINE + ' .ac-art.a1')).toHaveAttribute('src', /boss_104\.webp/);   // his Act I art, then...

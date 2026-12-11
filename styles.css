@@ -40079,3 +40079,6 @@ html.v4 #hunt-row.hunt-row--idle .hunt-row-idle-text b{font-weight:700;color:#f5
 }
 @keyframes lbTapTipIn { from { opacity: 0; transform: translate(-50%, 8px); } to { opacity: 1; transform: translate(-50%, 0); } }
 @media (prefers-reduced-motion: reduce) { #lb-rank-sheet .lb-tap-tip { animation: none; } }
+/* W1528 — a narrator box: no portrait, no name. */
+.dlg.narr .dlg-face,
+.dlg.narr .dlg-name { display: none; }
