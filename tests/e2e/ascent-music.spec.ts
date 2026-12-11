@@ -57,13 +57,16 @@ test('W1430 — every floor picks its theme, and every theme ships', async ({ pa
     const reg = [1, 20, 21, 40, 41, 80, 81, 99].map((f) => [f, m.forFloor(f, false)]);
     const boss = [10, 20, 30, 40, 50, 60, 70, 80, 90].map((f) => [f, m.forFloor(f, true)]);
     const top = [[100, m.forFloor(100, true)], [101, m.forFloor(101, true)], [102, m.forFloor(102, true)], [103, m.forFloor(103, true, 1)], [1033, m.forFloor(103, true, 3)]];
-    return { reg, boss, top, set103: m.set(103, true), set100: m.set(100, true) };
+    const f104 = [1, 2, 3].map((a) => m.forFloor(104, true, a));   // W1525 — floor 104's acts borrow the later Juggernaut themes until f104_loop_1..3 land
+    return { reg, boss, top, f104, set104: m.set(104, true), set103: m.set(103, true), set100: m.set(100, true) };
   });
   expect(pick.reg).toEqual([[1, 'battle_loop'], [20, 'battle_loop'], [21, 'battle_loop_d'], [40, 'battle_loop_d'], [41, 'battle_loop_b'], [80, 'battle_loop_b'], [81, 'battle_loop_s'], [99, 'battle_loop_s']]);
   expect(pick.boss).toEqual([[10, 'boss_loop'], [20, 'boss_loop'], [30, 'boss_loop_d'], [40, 'boss_loop_d'], [50, 'boss_loop_c'], [60, 'boss_loop_c'],
     [70, 'boss_loop_b'], [80, 'boss_loop_b'], [90, 'boss_loop_a']]);
   expect(pick.top).toEqual([[100, 'first_awakened_loop'], [101, 'f101_loop'], [102, 'f102_loop'], [103, 'f103_loop_1'], [1033, 'f103_loop_3']]);
   expect(pick.set103).toEqual(['f103_loop_1', 'f103_loop_2']);
+  expect(pick.f104).toEqual(['f103_loop_2', 'f103_loop_3', 'f103_loop_4']);
+  expect(pick.set104).toEqual(['f103_loop_2', 'f103_loop_3']);
   expect(pick.set100).toEqual(['first_awakened_loop', 'first_awakened_phase2']);
   const dir = join(__dirname, '..', '..', 'assets', 'audio');
   const names = (await lazy(page)).filter((n) => !/^first_awakened_(loop|win)$/.test(n)).concat(['boss_victory_sting', 'boss_defeat_sting']);

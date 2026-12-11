@@ -11342,6 +11342,32 @@ test.describe('CC · The Shadow Army drops like a pet (W1035 · W1047)', () => {
     dk.forEach(([f103, f102]) => expect(f103).toBeLessThan(f102));
   });
 
+  // W1525 — floor 104, the Alchemist: three acts (the Maker and his two Brutes; the Venom and Many-Armed forms; the Last
+  // Vial on a fresh bar) and three vials picked blind. Owner's brief: the max build next to nothing alone (at most 1%),
+  // under floor 103 with ten shadows, about half with every shadow and still under 103; the turn cap (55) rarely decides a
+  // win. Today (seed 1, n 1000): Nightfall 0 / 1.8 / 46.4%, Duskforge 0.1 / 1.7 / 52.7% (103: 0 / 5.8 / 70.0, 0.1 / 7.0 / 70.9).
+  test('W1525 — floor 104: harder than floor 103 at every army size, shadows still help, the cap rarely decides it', async ({ page }) => {
+    test.setTimeout(300_000);
+    await freshApp(page);
+    const r = await page.evaluate(() => [0, 10, 99].map((k) => {
+      const x = (window as any).Arena.simAscent(104, 'nightfall_blade', { n: 600, invest: 'max', shadows: k }); return [x.winRate, x.medianTurns, x.alch.outlasted]; }));
+    const r103 = await page.evaluate(() => [0, 10, 99].map((k) =>
+      (window as any).Arena.simAscent(103, 'nightfall_blade', { n: 600, invest: 'max', shadows: k }).winRate));
+    const dk = await page.evaluate(() => [0, 10, 99].map((k) => [104, 103].map((f) =>
+      (window as any).Arena.simAscent(f, 'duskforge_greatblade', { n: 600, invest: 'max', shadows: k }).winRate)));
+    expect(r[0][0]).toBeLessThanOrEqual(0.01);
+    expect(dk[0][0]).toBeLessThanOrEqual(0.01);
+    expect(r[1][0]).toBeLessThan(r103[1]);
+    expect(dk[1][0]).toBeLessThan(dk[1][1]);
+    expect(r[2][0]).toBeGreaterThan(r[1][0]);
+    expect(r[2][0]).toBeGreaterThanOrEqual(0.40);
+    expect(r[2][0]).toBeLessThanOrEqual(0.65);
+    expect(r[2][0]).toBeLessThan(r103[2]);
+    expect(dk[2][0]).toBeGreaterThanOrEqual(0.45);
+    expect(dk[2][0]).toBeLessThan(dk[2][1]);
+    r.forEach(([, t, out]) => { expect(t).toBeGreaterThanOrEqual(15); expect(out).toBeLessThanOrEqual(6); });   // 1% of 600: the cap rarely decides it
+  });
+
   test('W1048 — the slots by rank: 1, 2, 4, 7, 12, and at S one for every solo boss', async ({ page }) => {
     await freshApp(page);
     const r = await page.evaluate(() => { const f = (window as any).__shadowSlots; return ['E', 'D', 'C', 'B', 'A', 'S', 'S+', 'nonsense'].map((k) => f(k)); });

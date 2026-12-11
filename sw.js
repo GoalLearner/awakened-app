@@ -1,6 +1,6 @@
 // ─────────────────────────────────────────────────────────────
 // INCREMENT THIS VERSION NUMBER WITH EVERY NETLIFY DEPLOYMENT
-const CACHE_VERSION = 'v7.127';
+const CACHE_VERSION = 'v7.128';
 // ─────────────────────────────────────────────────────────────
 
 const CACHE_NAME = 'awakened-cache-' + CACHE_VERSION;
@@ -374,6 +374,12 @@ const PRECACHE_ASSETS = [
   '/assets/arena/boss_103_2.webp',   // its Awakened, Berserker and Ultimate forms
   '/assets/arena/boss_103_3.webp',
   '/assets/arena/boss_103_4.webp',
+  '/assets/arena/boss_104.webp',   // W1525 — floor 104, the Alchemist (Act I) and his two Brutes
+  '/assets/arena/boss_104_hitter.webp',
+  '/assets/arena/boss_104_shield.webp',
+  '/assets/arena/boss_104_2.webp',   // his Venom, Many-Armed and Last Vial forms
+  '/assets/arena/boss_104_3.webp',
+  '/assets/arena/boss_104_4.webp',
   // PWA app-icons (rendered from app-icon-source.png by scripts/generate-app-icons.ps1)
   '/icon-192.png',
   '/icon-512.png',

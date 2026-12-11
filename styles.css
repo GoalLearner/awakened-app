@@ -36218,6 +36218,29 @@ button.mx-sh { cursor: pointer; min-height: 40px; }
 .pkb2-phase.jugg .flash { background: #f5b842; }
 .pkb2-phase.jugg .line .k { color: #f5c96a; }
 .pkb2-phase.jugg .line .q { text-shadow: 0 2px 0 rgba(0,0,0,0.8); background: rgba(12,9,4,0.78); border-top-color: rgba(245,184,66,0.55); border-bottom-color: rgba(245,184,66,0.55); }
+/* W1525 — floor 104: the act cards (green, his colour), the intro's lines, and the three sealed vials. */
+.pkb2-phase.alch .flash { background: #7ad26f; }
+.pkb2-phase.alch .line .k { color: #a6e39a; }
+.pkb2-phase.alch .line .q { border-top-color: rgba(122,210,111,0.55); border-bottom-color: rgba(122,210,111,0.55); }
+.pkb2-phase.alch .line .q.tip { font-family: inherit; font-style: normal; font-weight: 600; font-size: 13px; }
+.pkb2-intro .quote.alch { line-height: 1.35; }
+.pkb2-intro .sub.alch-act { margin-top: 10px; color: #a6e39a; letter-spacing: 2px; }
+.pkb2-intro .sub.alch-tip { margin-top: 4px; font-size: 12px; opacity: 0.85; }
+.pkb2-result .sub.alch-card { margin-top: 2px; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: #a6e39a; }
+.pkb2-vials { z-index: 45; align-items: center; justify-content: flex-end; padding-bottom: 34%; background: rgba(6,8,6,0.55); }
+.pkb2-vials .vc { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-weight: 600; font-size: 20px; margin-bottom: 14px; text-shadow: 0 2px 0 rgba(0,0,0,0.8); }
+.pkb2-vials .vrow { display: flex; gap: 18px; }
+.pkb2-vial { width: 64px; height: 92px; border-radius: 10px; border: 1px solid rgba(166,227,154,0.5); background: rgba(14,20,14,0.85); color: #e8f5e4; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; cursor: pointer; }
+.pkb2-vial .glass { width: 18px; height: 34px; border: 2px solid #a6e39a; border-radius: 4px 4px 9px 9px; background: linear-gradient(to top, rgba(122,210,111,0.7) 55%, transparent 55%); }
+.pkb2-vial .n { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 11px; font-weight: 800; letter-spacing: 2px; }
+.pkb2-vial.on { border-color: #fff; transform: scale(1.06); }
+/* Act I: the Alchemist in front, the Hitter behind him on the left, the Shield on the right */
+.pkb.pkb2.pkb2--duo.pkb2--alch .pkb-stage .pkb-spot.foe.duo.d0 { right: 15%; width: 36%; bottom: 2%; top: calc(env(safe-area-inset-top, 0px) + 120px); z-index: 3; }
+.pkb.pkb2.pkb2--duo.pkb2--alch .pkb-stage .pkb-spot.foe.duo.d1 { right: 37%; width: 33%; bottom: 15%; top: calc(env(safe-area-inset-top, 0px) + 74px); z-index: 2; }
+.pkb.pkb2.pkb2--duo.pkb2--alch .pkb-stage .pkb-spot.foe.duo.d2 { right: -3%; width: 34%; bottom: 12%; top: calc(env(safe-area-inset-top, 0px) + 70px); z-index: 2; }
+.pkb2--duo.pkb2--alch .pkb2-intent.d0 { left: 62%; top: calc(env(safe-area-inset-top, 0px) + 122px); }
+.pkb2--duo.pkb2--alch .pkb2-intent.d1 { left: 46%; top: calc(env(safe-area-inset-top, 0px) + 66px); }
+.pkb2--duo.pkb2--alch .pkb2-intent.d2 { left: 84%; top: calc(env(safe-area-inset-top, 0px) + 60px); }
 /* W1429 — Eternal Form: three gold seals close on the hunter and break, the chains snap, the form takes. Gold and white
    lines, a dark scrim and a stamp; no glow. --k is 0.5 under fast-forward. */
 .pkb2-eternal { z-index: 45; pointer-events: none; --k: 1; }
