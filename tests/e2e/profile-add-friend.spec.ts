@@ -47,6 +47,10 @@ test.describe('W1520 -- Add friend on the player card', () => {
     await expect(row(page)).toHaveCount(1);
     await expect(row(page)).toHaveText('Add friend');
     await expect(page.locator('#pc-body .pcc-actions > *').first()).toHaveAttribute('data-pcfriend', 'none');   // first in the column
+    // W1521 — the slim row the owner's Make moderator was: 46 high, the record's width
+    const r = await row(page).boundingBox(), rec = await page.locator('#pc-body .pcc-rec').boundingBox();
+    expect(Math.round(r!.height)).toBe(46);
+    expect(Math.abs(r!.width - rec!.width)).toBeLessThanOrEqual(1);
     await row(page).click();
     await expect(row(page)).toHaveText('Request sent');
     await expect(row(page)).toBeDisabled();
