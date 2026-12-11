@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.6';   // 4.0.6 (W1497, Apple approved 4.0.5 on 2026-12-08 and closed its train). 4.0.5 (W1490, owner 2026-12-07 "once all is done raise the version and build 761"): co-op plays like the Ascent (W1488), cheaper E-B relic upgrades (W1489), holiday bosses 2 XP (W1487); 4.0.4 was approved, its train closed. 4.0.4 (W1458, owner 2026-12-05 "yes do a test build"): the battle feel test build (4.0.3 was approved, its train closed). 4.0.3 (W1453, owner 2026-12-04 "add the star prompt"): Apple's star sheet in the iOS app. 4.0.2 (W1448, owner 2026-12-04 "Yes build" 727 as 4.0.2): floor 103 eased, the Collection Log counts all 75 relics. 4.0.1 (W1432): floor 103, Eternal Form, the Ascent's music on by default. 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.6-w1515';   // 4.0.6
+  const APP_BUILD_TAG = '4.0.6-w1516';   // 4.0.6
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -52769,7 +52769,7 @@
     } else if (isMax) {
       etaEl.textContent = 'You are the best of the best.';
     } else {
-      etaEl.textContent = 'Keep going — every habit counts.';
+      etaEl.textContent = 'Beat a boss to set your pace.';
     }
 
     // Show popup
@@ -52796,15 +52796,16 @@
     }, { once: true });
   }
 
+  // W1516 (owner 2026-12-10, 67 XP today and the rank sheet said "Last 7 days: 0 XP"): the week's XP is read from the win
+  // ledger, the same days and the same numbers as the header's "XP today" (the day's XP plus what came on top of it); it
+  // used to count ticked checklist items, which 4.0 no longer has.
   function calcSevenDayXP() {
+    const L = _winLedger();
     let total = 0;
-    let d = today;
+    let d = getDeviceLocalDate();
     for (let i = 0; i < 7; i++) {
-      const ids = completions[d] || [];
-      ids.forEach(id => {
-        const h = habits.find(x => x.id === id);
-        if (h) total += DIFFICULTY[h.difficulty]?.pts || 0;
-      });
+      const e = L[d];
+      if (e && typeof e === 'object') total += Math.min(AwakenedEconomy.WIN_XP_DAY_CAP, Math.max(0, Number(e.raw) || 0)) + Math.max(0, Number(e.top) || 0);
       d = prevDay(d);
     }
     return total;
