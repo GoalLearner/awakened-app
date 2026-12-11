@@ -1138,6 +1138,29 @@ async function createCoopHunt(
 }
 
 // ── GET /v1/coop-boss — list caller's instances ─────────────────────
+// W1517 (owner 2026-12-10: "Make sure that this kill log is up to date"; his log showed 363 co-op kills, the server holds 383
+// won hunts) — every co-op win, counted per boss, from the whole history. The Kill Log counted wins as they landed on the
+// phone, and the hunt list it backfilled from stops at the newest hunts, so a win the phone never saw was never counted.
+// A seat counts when the hunter joined it (an invite never answered is not a kill).
+export async function handleCoopBossKills(
+  _request: Request,
+  env: Env,
+  session: SessionPayload,
+): Promise<Response> {
+  const rl = await env.RL_FRIENDS_READ.limit({ key: session.userId });
+  if (!rl.success) return jsonError(429, 'RATE_LIMITED', 'Slow down.');
+  const rows = await env.DB.prepare(
+    `SELECT boss_id, COUNT(*) AS n FROM coop_boss_instances
+      WHERE status = 'completed' AND result = 'success'
+        AND (challenger_user_id = ?1
+             OR id IN (SELECT instance_id FROM coop_boss_participants WHERE user_id = ?1 AND joined_at IS NOT NULL))
+      GROUP BY boss_id`,
+  ).bind(session.userId).all<{ boss_id: string; n: number }>();
+  const kills: Record<string, number> = {};
+  for (const r of rows.results ?? []) if (r && r.boss_id) kills[r.boss_id] = Number(r.n) || 0;
+  return jsonOk({ ok: true, kills });
+}
+
 export async function handleCoopBossList(
   _request: Request,
   env: Env,

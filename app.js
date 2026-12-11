@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.6';   // 4.0.6 (W1497, Apple approved 4.0.5 on 2026-12-08 and closed its train). 4.0.5 (W1490, owner 2026-12-07 "once all is done raise the version and build 761"): co-op plays like the Ascent (W1488), cheaper E-B relic upgrades (W1489), holiday bosses 2 XP (W1487); 4.0.4 was approved, its train closed. 4.0.4 (W1458, owner 2026-12-05 "yes do a test build"): the battle feel test build (4.0.3 was approved, its train closed). 4.0.3 (W1453, owner 2026-12-04 "add the star prompt"): Apple's star sheet in the iOS app. 4.0.2 (W1448, owner 2026-12-04 "Yes build" 727 as 4.0.2): floor 103 eased, the Collection Log counts all 75 relics. 4.0.1 (W1432): floor 103, Eternal Form, the Ascent's music on by default. 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.6-w1516';   // 4.0.6
+  const APP_BUILD_TAG = '4.0.6-w1517';   // 4.0.6
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -11384,7 +11384,39 @@
   // instance-dedup set (hb_coop_awarded), with no per-boss count. Maintain a
   // durable per-co-op-boss count (hb_coop_kills, in SNAPSHOT_KEYS) and fold it
   // into the same ranked log, tagged CO-OP.
-  function _loadCoopKills() { try { return JSON.parse(localStorage.getItem('hb_coop_kills') || '{}') || {}; } catch (_) { return {}; } }
+  // W1517 (owner 2026-12-10: "Make sure that this kill log is up to date"; 363 co-op kills on the log, 383 won on the server):
+  // the phone counts a win as it lands (hb_coop_kills), and the server's whole history comes back per boss
+  // (hb_coop_kills_srv, from /v1/coop-boss/kills). Every reader sees the larger of the two for each boss, so a win the
+  // phone never saw is counted and a fresh win the server copy has not caught yet still shows. Writers keep to the
+  // phone's own count (_loadCoopKillsOwn), so a win is never added on top of a server count that already holds it.
+  function _loadCoopKillsOwn() { try { return JSON.parse(localStorage.getItem('hb_coop_kills') || '{}') || {}; } catch (_) { return {}; } }
+  function _loadCoopKillsSrv() { try { const m = JSON.parse(localStorage.getItem('hb_coop_kills_srv') || '{}'); return (m && typeof m === 'object' && !Array.isArray(m)) ? m : {}; } catch (_) { return {}; } }
+  function _loadCoopKills() {
+    const own = _loadCoopKillsOwn(), srv = _loadCoopKillsSrv(), out = {};
+    Object.keys(own).forEach(function (id) { if (own[id] && typeof own[id] === 'object') out[id] = Object.assign({}, own[id]); });
+    Object.keys(srv).forEach(function (id) {
+      const n = Math.max(0, Math.floor(Number(srv[id]) || 0));
+      if (n > ((out[id] && out[id].count) || 0)) out[id] = { count: n, last: (out[id] && out[id].last) || null };
+    });
+    return out;
+  }
+  let _coopKillsSrvAt = 0;
+  function _coopKillsSrvRefresh() {
+    try {
+      if (!(window.Auth && typeof Auth.coopBossKills === 'function')) return;
+      if (Date.now() - _coopKillsSrvAt < 30000) return;
+      _coopKillsSrvAt = Date.now();
+      Auth.coopBossKills().then(function (res) {
+        if (!res || res.ok === false || !res.kills || typeof res.kills !== 'object') { _coopKillsSrvAt = 0; return; }
+        const before = JSON.stringify(_loadCoopKills());
+        try { localStorage.setItem('hb_coop_kills_srv', JSON.stringify(res.kills)); } catch (e) { _logSwallow('coop_kills_srv:persist', e); }
+        if (JSON.stringify(_loadCoopKills()) === before) return;
+        try { renderBossesSlainSheet(); } catch (_) {}
+        try { updateHeaderMetrics(); } catch (_) {}
+        try { renderGuildhallSummary(); } catch (_) {}
+      }).catch(function () { _coopKillsSrvAt = 0; });
+    } catch (_) {}
+  }
   function _saveCoopKills(m) { try { localStorage.setItem('hb_coop_kills', JSON.stringify(m || {})); } catch (e) { _logSwallow('coop_kills:persist', e); } }
   // W546 — total co-op dungeon kills (sum of per-boss counts). Used by every
   // user-facing "bosses slain" tally so they all match the Kill Log ledger.
@@ -11398,7 +11430,7 @@
   }
   function _coopBumpKill(bossId) {
     if (!bossId) return;
-    var m = _loadCoopKills(); var e = m[bossId] || { count: 0, last: null };
+    var m = _loadCoopKillsOwn(); var e = m[bossId] || { count: 0, last: null };
     e.count = (e.count || 0) + 1; e.last = new Date().toISOString();
     m[bossId] = e; _saveCoopKills(m);
   }
@@ -11546,6 +11578,7 @@
   // leaving the home tile stuck at the solo-only count).
   var _coopBackfillBusy = false, _coopBackfillDone = false;
   function _coopBackfillKills(force) {
+    _coopKillsSrvRefresh();   // W1517 — the whole history, per boss (throttled; every Kill Log open and the home tally)
     try {
       if (_coopBackfillBusy || (_coopBackfillDone && !force)) return;
       if (!(window.Auth && Auth.coopBossList)) return;
@@ -11565,7 +11598,7 @@
         var awarded = {}; try { awarded = _loadCoopAwarded() || {}; } catch (_) {}
         var counts = {};
         list.forEach(function (it) { if (it && it.status === 'completed' && it.result === 'success' && it.boss_id && awarded[it.id]) counts[it.boss_id] = (counts[it.boss_id] || 0) + 1; });
-        var m = _loadCoopKills(); var changed = false;
+        var m = _loadCoopKillsOwn(); var changed = false;
         for (var bid in counts) {
           var cur = (m[bid] && m[bid].count) || 0;
           if (counts[bid] > cur) { m[bid] = { count: counts[bid], last: (m[bid] && m[bid].last) || null }; changed = true; }
@@ -89603,6 +89636,7 @@
       'hb_wgmvp_seen_v1',        // W975 — the Worldgate kill week whose MVP card was shown
       'hb_wgmvp_claim_v1',       // W975 — this hunter's bounty/bonus for that kill
       'hb_coop_kills',            // W545 — per-co-op-boss kill counts for the Kill Log
+      'hb_coop_kills_srv',        // W1517 — the server's co-op wins per boss (the Kill Log reads the larger)
       'hb_coop_pacts',            // W663 — per-friend co-op Pact streak (Snapchat-style)
       'hb_journey_start',         // W553 — any% "time to summit" clock start (first day in Awakened)
       'hb_onboarding_goal',       // W574 — Vertical Jump Program goal flag ('jump_program'|'default'); server mirrors it to the queryable users.onboarding_goal column

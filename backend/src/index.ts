@@ -96,6 +96,7 @@ import {
   sweepCrunchTimeReminders,
   // W747 — battle emotes (Rally / Push on / Finish it → APNs push to the party).
   handleCoopBossEmote,
+  handleCoopBossKills,   // W1517
 } from './handlers/coop-boss';
 import { handleCoopPacts } from './handlers/coop-pacts';
 import { handleStepsRank, refreshStepRankCache } from './handlers/steps-rank';
@@ -668,6 +669,9 @@ export default {
             // Challenger invites an accepted friend to a shared boss hunt.
             // W603 — ctx passed for the APNs invite push.
             response = await handleCoopBossCreate(request, env, session, ctx);
+          } else if (path === '/v1/coop-boss/kills' && method === 'GET') {
+            // W1517 — the caller's co-op wins per boss, from the whole history (the Kill Log).
+            response = await handleCoopBossKills(request, env, session);
           } else if (path === '/v1/coop-boss' && method === 'GET') {
             // List the caller's co-op hunts (both challenger + partner roles).
             response = await handleCoopBossList(request, env, session);

@@ -1878,6 +1878,7 @@
   // + goal/reward are server-authoritative; these only drive the
   // create/join/decline/cancel/resolve lifecycle + list/detail reads.
   function coopBossList()      { return _authedFetch('GET',  '/v1/coop-boss'); }
+  function coopBossKills()     { return _authedFetch('GET',  '/v1/coop-boss/kills'); }   // W1517 — co-op wins per boss, whole history
   // W1255 — The Muster's Raids tab: every live raid team (W1254).
   function coopRaidsLive()     { return _authedFetch('GET',  '/v1/coop-boss/raids/live'); }
   function coopBossGet(id)     { return _authedFetch('GET',  '/v1/coop-boss/' + encodeURIComponent(id)); }
@@ -2643,6 +2644,7 @@
     submitVerifiedEvents,
     // Co-op Dungeon Bosses v1 (W370)
     coopBossList,
+    coopBossKills,   // W1517
     coopRaidsLive,   // W1255
     coopBossGet,
     coopBossCreate,
