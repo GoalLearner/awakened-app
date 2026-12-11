@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.6';   // 4.0.6 (W1497, Apple approved 4.0.5 on 2026-12-08 and closed its train). 4.0.5 (W1490, owner 2026-12-07 "once all is done raise the version and build 761"): co-op plays like the Ascent (W1488), cheaper E-B relic upgrades (W1489), holiday bosses 2 XP (W1487); 4.0.4 was approved, its train closed. 4.0.4 (W1458, owner 2026-12-05 "yes do a test build"): the battle feel test build (4.0.3 was approved, its train closed). 4.0.3 (W1453, owner 2026-12-04 "add the star prompt"): Apple's star sheet in the iOS app. 4.0.2 (W1448, owner 2026-12-04 "Yes build" 727 as 4.0.2): floor 103 eased, the Collection Log counts all 75 relics. 4.0.1 (W1432): floor 103, Eternal Form, the Ascent's music on by default. 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.6-w1517';   // 4.0.6
+  const APP_BUILD_TAG = '4.0.6-w1518';   // 4.0.6
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -30710,6 +30710,7 @@
           rank:           cfg.rank,
           kill_count:     _killCount,
           conditionLabel: cfg.killCondShort || cfg.killCondLong || '',
+          day:            (opts && typeof opts.day === 'string') ? opts.day : null,   // W1518
           xp:             _winXpFor(cfg.id),                              // 4.0
           souls:          soulsReward,                                   // W980 — the results screen counts it in
           coop:           (opts && opts.coopData) || null,               // W980 — party, goal, MVP, hunger, pact
@@ -32044,7 +32045,15 @@
     d.kill = Math.max(1, evt.kill_count | 0);
     d.souls = evt.souls;
     d.relic = _hrRelic(evt.drop);
-    if (m) { const did = _hrBest(m, Date.now() - 3 * 86400000, Date.now()); if (did != null && did >= m.ask) { d.did = did; d.ask = m.ask; d.fmt = m.fmt; } }
+    // W1518 (owner 2026-12-10: the Carouser's card said "7 flights" on a day of 4; the 7 was Tuesday's): a one-day boss shows
+    // the count of the day it fell, not the best day of the last three. A boss beaten over a run of days keeps its best run;
+    // a kill path that does not say its day (the night bosses, co-op) reads as before.
+    let from = Date.now() - 3 * 86400000, to = Date.now();
+    if (m && !(m.days >= 2)) {
+      const kd = (typeof evt.day === 'string' && _DAY_RE.test(evt.day)) ? evt.day : null;
+      if (kd) { const t = new Date(kd + 'T12:00:00').getTime(); if (t > 0) { from = t; to = t; } }
+    }
+    if (m) { const did = _hrBest(m, from, to); if (did != null && did >= m.ask) { d.did = did; d.ask = m.ask; d.fmt = m.fmt; } }
     return d;
   }
 
@@ -35572,7 +35581,7 @@
         ts: Date.now(),
       });
     } catch (_) {}
-    announceKillAndDrop(cfg, reward, dropped);
+    announceKillAndDrop(cfg, reward, dropped, { day: dayDate });   // W1518 — the day it fell, for the result card's count
     if (_hol) { try { _holQueueClaim(id, dayDate); } catch (_) {} }   // the Holiday Gate's drop
     // W541 — solo boss win → mark first-boss + arm the review pre-prompt (fires on modal close).
     try { if (!_rvGet(_RV.firstBoss) && typeof window.__funnelEmit === 'function') window.__funnelEmit('first_boss_kill', id); } catch (_) {}   // W850 (V2c)
