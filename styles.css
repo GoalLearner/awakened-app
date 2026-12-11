@@ -36218,22 +36218,101 @@ button.mx-sh { cursor: pointer; min-height: 40px; }
 .pkb2-phase.jugg .flash { background: #f5b842; }
 .pkb2-phase.jugg .line .k { color: #f5c96a; }
 .pkb2-phase.jugg .line .q { text-shadow: 0 2px 0 rgba(0,0,0,0.8); background: rgba(12,9,4,0.78); border-top-color: rgba(245,184,66,0.55); border-bottom-color: rgba(245,184,66,0.55); }
-/* W1525 — floor 104: the act cards (green, his colour), the intro's lines, and the three sealed vials. */
-.pkb2-phase.alch .flash { background: #7ad26f; }
-.pkb2-phase.alch .line .k { color: #a6e39a; }
-.pkb2-phase.alch .line .q { border-top-color: rgba(122,210,111,0.55); border-bottom-color: rgba(122,210,111,0.55); }
-.pkb2-phase.alch .line .q.tip { font-family: inherit; font-style: normal; font-weight: 600; font-size: 13px; }
-.pkb2-intro .quote.alch { line-height: 1.35; }
-.pkb2-intro .sub.alch-act { margin-top: 10px; color: #a6e39a; letter-spacing: 2px; }
-.pkb2-intro .sub.alch-tip { margin-top: 4px; font-size: 12px; opacity: 0.85; }
-.pkb2-result .sub.alch-card { margin-top: 2px; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: #a6e39a; }
-.pkb2-vials { z-index: 45; align-items: center; justify-content: flex-end; padding-bottom: 34%; background: rgba(6,8,6,0.55); }
-.pkb2-vials .vc { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-weight: 600; font-size: 20px; margin-bottom: 14px; text-shadow: 0 2px 0 rgba(0,0,0,0.8); }
-.pkb2-vials .vrow { display: flex; gap: 18px; }
-.pkb2-vial { width: 64px; height: 92px; border-radius: 10px; border: 1px solid rgba(166,227,154,0.5); background: rgba(14,20,14,0.85); color: #e8f5e4; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; cursor: pointer; }
-.pkb2-vial .glass { width: 18px; height: 34px; border: 2px solid #a6e39a; border-radius: 4px 4px 9px 9px; background: linear-gradient(to top, rgba(122,210,111,0.7) 55%, transparent 55%); }
-.pkb2-vial .n { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 11px; font-weight: 800; letter-spacing: 2px; }
-.pkb2-vial.on { border-color: #fff; transform: scale(1.06); }
+/* W1525 — floor 104: the result card in his colour (molten orange) and the flash of an act change. */
+.pkb2-phase.alch .flash { background: #f08a3c; animation-duration: 0.5s; }
+.pkb2-result .sub.alch-card { margin-top: 2px; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: #f08a3c; }
+/* W1526 — THE DIALOGUE BOX (any boss; floor 104 first). One line to a box over a solid panel that hides the moves; the
+   whole layer takes the taps. Solid surfaces, a 1px border in the speaker's colour, the boss-quote serif for the line. */
+.dlg { position: absolute; inset: 0; z-index: 80; --dlg-c: #f5b842; --dlg-line: rgba(245,184,66,0.3); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.dlg.alch, .alch-vials { --dlg-c: #f08a3c; --dlg-line: rgba(240,138,60,0.3); }
+.dlg-dim { position: absolute; inset: 0; background: rgba(5,5,12,0.62); opacity: 0; transition: opacity 0.25s ease; pointer-events: none; }
+.dlg.is-card .dlg-dim { opacity: 1; }
+.dlg-cover { position: absolute; left: 0; right: 0; top: var(--dlg-top, 70%); bottom: 0; background: #0a0a1f; }
+.dlg-box { position: absolute; left: 12px; right: 12px; bottom: calc(env(safe-area-inset-bottom, 0px) + 12px); min-height: 172px; max-height: calc(100% - var(--dlg-top, 70%) - 20px);
+  display: flex; align-items: flex-start; gap: 13px; padding: 16px 16px 30px 14px; border-radius: 14px; background: #121019; border: 1px solid var(--dlg-line); color: #f5f3fb; }
+.dlg .dlg-box { animation: dlgUp 0.2s ease-out both; }
+.dlg.is-card .dlg-box { display: none; }
+.dlg-face { flex: none; width: 56px; height: 56px; border-radius: 50%; background-color: #1b1824; background-repeat: no-repeat; border: 1px solid var(--dlg-line); }
+.dlg-main { flex: 1; min-width: 0; }
+.dlg-name { font-family: "Cinzel", Georgia, serif; font-size: 12px; font-weight: 700; line-height: 1; letter-spacing: 1.6px; text-transform: uppercase; color: var(--dlg-c); }
+.dlg-line { margin-top: 9px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+  font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-weight: 600; font-size: 20px; line-height: 1.25; color: #f7f5fc; text-wrap: balance; }
+.dlg-line .off { visibility: hidden; }
+.dlg-note { display: none; margin-top: 10px; padding-top: 9px; border-top: 1px solid rgba(255,255,255,0.08); font-size: 13.5px; font-weight: 600; line-height: 1.35; color: #d6d4e4; text-wrap: balance; }
+.dlg.ready.has-note .dlg-note { display: block; }
+.dlg-more { position: absolute; right: 14px; bottom: 11px; font-size: 11.5px; font-weight: 600; line-height: 1; letter-spacing: 0.2px; color: #9a98ae; visibility: hidden; }
+.dlg-more i { font-style: normal; margin-left: 3px; color: var(--dlg-c); }
+.dlg.ready .dlg-more { visibility: visible; animation: dlgPulse 1.8s ease-in-out infinite; }
+.dlg-cardwrap { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; padding: 0 24px; }
+.dlg.is-card .dlg-cardwrap { display: flex; }
+.dlg-card { position: relative; width: min(330px, 100%); padding: 28px 22px 40px; border-radius: 14px; background: #121019; border: 1px solid var(--dlg-line); text-align: center; animation: dlgCard 0.28s ease-out both; }
+.dlg-card .dlg-more { right: 0; left: 0; bottom: 14px; text-align: center; }
+.dlg-num { font-family: "Cinzel", Georgia, serif; font-size: 14px; font-weight: 700; line-height: 1; letter-spacing: 4px; text-transform: uppercase; color: var(--dlg-c); }
+.dlg-num:empty { display: none; }
+.dlg-title { margin-top: 12px; font-family: "Cinzel", Georgia, serif; font-size: 28px; font-weight: 700; line-height: 1.1; letter-spacing: 2px; text-transform: uppercase; color: #fff; text-wrap: balance; }
+.dlg-num:empty + .dlg-title { margin-top: 0; }
+.dlg-tip { margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.08); font-size: 15px; font-weight: 500; line-height: 1.4; color: #d6d4e4; text-wrap: pretty; }
+.dlg-tip:empty { display: none; }
+.dlg.bye { opacity: 0; transition: opacity 0.14s ease; }
+@keyframes dlgUp { 0% { opacity: 0; transform: translateY(8px); } 100% { opacity: 1; transform: none; } }
+@keyframes dlgCard { 0% { opacity: 0; transform: translateY(6px) scale(0.98); } 100% { opacity: 1; transform: none; } }
+@keyframes dlgPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+.dlg.rm .dlg-box, .dlg.rm .dlg-card { animation: none; }
+.dlg.rm .dlg-more { animation: none; }
+@media (prefers-reduced-motion: reduce) { .dlg .dlg-box, .dlg-card, .dlg.ready .dlg-more { animation: none; } .dlg-dim { transition: none; } }
+/* W1526 — the vials: three sealed flasks in the battle area, his offer still in the box under them. */
+.alch-vials { z-index: 78; }
+.alch-vials .av-dim { position: absolute; inset: 0; background: rgba(5,5,12,0.7); }
+.alch-vials .av-stage { position: absolute; left: 0; right: 0; top: calc(env(safe-area-inset-top, 0px) + 44px); height: calc(var(--av-bottom, 45%) - env(safe-area-inset-top, 0px) - 44px);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; }
+.alch-vials .av-h { font-family: "Cinzel", Georgia, serif; font-size: 22px; font-weight: 700; line-height: 1.15; letter-spacing: 1.5px; text-transform: uppercase; color: #fff; text-align: center; }
+.alch-vials .av-row { display: flex; justify-content: center; gap: 10px; }
+.pkb2.alch-picking .pkb2-intent, .pkb2.alch-picking .pkb2-read { visibility: hidden; }
+.alch-vial { position: relative; width: 100px; padding: 10px 0 0; border: 0; background: none; color: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; -webkit-tap-highlight-color: transparent; }
+.alch-vial:disabled { cursor: default; }
+.alch-vial .av-sway { position: relative; display: block; width: 92px; height: 136px; transform-origin: 50% 92%; animation: avSway 3.3s ease-in-out infinite; animation-delay: var(--d, 0s); }
+.alch-vials.picked .alch-vial .av-sway { animation: none; }
+.alch-vial .av-svg { display: block; width: 92px; height: 136px; overflow: visible; }
+.av-glass { fill: #17151f; stroke: #57546a; stroke-width: 1.4; transition: fill-opacity 0.5s ease, opacity 0.2s ease; }
+.av-liq { fill: #0c0b12; transition: fill 0.5s ease, opacity 0.2s ease; }
+.av-shine { fill: none; stroke: rgba(255,255,255,0.34); stroke-width: 1.4; stroke-linecap: round; transition: opacity 0.2s ease; }
+.av-lip { fill: #24222e; stroke: #57546a; stroke-width: 1.2; }
+.av-cork { fill: #7b5d40; stroke: #2b2016; stroke-width: 1; }
+.av-wax { fill: #8a3a1b; }
+.av-seal { fill: #6c2b11; stroke: #b9582c; stroke-width: 0.8; }
+.av-rem { fill: var(--liq, #888); stroke: #8a8799; stroke-width: 1.2; stroke-linejoin: round; opacity: 0; }
+.av-shard { fill: #2a2834; stroke: #8a8799; stroke-width: 0.8; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.alch-vial .av-lbl { min-height: 14px; margin-top: 8px; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 11px; font-weight: 800; line-height: 1; letter-spacing: 2px; color: var(--liq, #fff); opacity: 0; transition: opacity 0.3s ease; }
+.alch-vial .av-splash { position: absolute; left: 50%; bottom: -3px; width: 96px; height: 16px; margin-left: -48px; opacity: 0; }
+.alch-vial .av-splash::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--liq, #888); }
+.alch-vial .av-splash i { position: absolute; width: 7px; height: 7px; border-radius: 50%; background: var(--liq, #888); left: 50%; top: 2px; opacity: 0; }
+/* picked: a shake, then it breaks: the glass goes, the shards fall, the colour splashes out */
+.alch-vial.shake .av-sway { animation: avShake 0.34s linear both; }
+.alch-vial.broke .av-glass, .alch-vial.broke .av-liq, .alch-vial.broke .av-shine, .alch-vial.broke .av-lip, .alch-vial.broke .av-cork,
+.alch-vial.broke .av-wax, .alch-vial.broke .av-seal { opacity: 0; transition: opacity 0.08s linear; }
+.alch-vial.broke .av-rem { opacity: 1; transition: opacity 0.12s linear 0.05s; }
+.alch-vial.broke .av-shard { animation: avShard 0.6s cubic-bezier(0.3,0.5,0.6,1) both; }
+.alch-vial.broke .av-splash { opacity: 1; animation: avSplash 0.35s ease-out both; }
+.alch-vial.broke .av-splash i { animation: avDrop 0.5s ease-out both; }
+.alch-vial.broke .av-splash i:nth-child(1) { --x: -26px; --y: -30px; }
+.alch-vial.broke .av-splash i:nth-child(2) { --x: 4px; --y: -42px; animation-delay: 0.04s; }
+.alch-vial.broke .av-splash i:nth-child(3) { --x: 28px; --y: -26px; animation-delay: 0.08s; }
+.alch-vial.broke .av-lbl { opacity: 1; }
+/* then the other two clear: you see what they held */
+.alch-vials.seen .alch-vial:not(.is-picked) .av-glass { fill-opacity: 0.32; }
+.alch-vials.seen .alch-vial:not(.is-picked) .av-liq { fill: var(--liq, #888); }
+.alch-vials.seen .alch-vial .av-lbl { opacity: 1; }
+@keyframes avSway { 0%, 100% { transform: rotate(-2.5deg); } 50% { transform: rotate(2.5deg); } }
+@keyframes avShake { 0%, 100% { transform: none; } 20% { transform: translateX(-4px) rotate(-4deg); } 40% { transform: translateX(4px) rotate(4deg); } 60% { transform: translateX(-3px) rotate(-3deg); } 80% { transform: translateX(3px) rotate(2deg); } }
+@keyframes avShard { 0% { opacity: 1; transform: none; } 70% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(var(--r)); } }
+@keyframes avSplash { 0% { transform: scale(0.2, 0.4); } 100% { transform: none; } }
+@keyframes avDrop { 0% { opacity: 1; transform: translate(-50%, 0); } 100% { opacity: 0; transform: translate(calc(-50% + var(--x)), var(--y)); } }
+.alch-vials.rm .alch-vial .av-sway, .alch-vials.rm .alch-vial.shake .av-sway { animation: none; }
+.alch-vials.rm .alch-vial.broke .av-shard, .alch-vials.rm .alch-vial.broke .av-splash i { animation: none; opacity: 0; }
+.alch-vials.rm .alch-vial.broke .av-splash { animation: none; }
+.alch-vials.rm .alch-vial.broke .av-glass, .alch-vials.rm .alch-vial.broke .av-liq, .alch-vials.rm .alch-vial.broke .av-shine, .alch-vials.rm .alch-vial.broke .av-lip,
+.alch-vials.rm .alch-vial.broke .av-cork, .alch-vials.rm .alch-vial.broke .av-wax, .alch-vials.rm .alch-vial.broke .av-seal { transition: opacity 0.3s ease; }
+@media (prefers-reduced-motion: reduce) { .alch-vial .av-sway, .alch-vial.shake .av-sway { animation: none; } }
 /* Act I: the Alchemist in front, the Hitter behind him on the left, the Shield on the right */
 .pkb.pkb2.pkb2--duo.pkb2--alch .pkb-stage .pkb-spot.foe.duo.d0 { right: 15%; width: 36%; bottom: 2%; top: calc(env(safe-area-inset-top, 0px) + 120px); z-index: 3; }
 .pkb.pkb2.pkb2--duo.pkb2--alch .pkb-stage .pkb-spot.foe.duo.d1 { right: 37%; width: 33%; bottom: 15%; top: calc(env(safe-area-inset-top, 0px) + 74px); z-index: 2; }

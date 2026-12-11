@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.7';   // 4.0.7 (W1525, Apple approved 4.0.6 on 2026-12-11 and closed its train). 4.0.6 (W1497, Apple approved 4.0.5 on 2026-12-08 and closed its train). 4.0.5 (W1490, owner 2026-12-07 "once all is done raise the version and build 761"): co-op plays like the Ascent (W1488), cheaper E-B relic upgrades (W1489), holiday bosses 2 XP (W1487); 4.0.4 was approved, its train closed. 4.0.4 (W1458, owner 2026-12-05 "yes do a test build"): the battle feel test build (4.0.3 was approved, its train closed). 4.0.3 (W1453, owner 2026-12-04 "add the star prompt"): Apple's star sheet in the iOS app. 4.0.2 (W1448, owner 2026-12-04 "Yes build" 727 as 4.0.2): floor 103 eased, the Collection Log counts all 75 relics. 4.0.1 (W1432): floor 103, Eternal Form, the Ascent's music on by default. 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.7-w1525';   // 4.0.7
+  const APP_BUILD_TAG = '4.0.7-w1526';   // 4.0.7
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -15220,7 +15220,7 @@
     { key: 'last',  name: 'Last Vial Form', art: 'assets/arena/boss_104_4.webp', atk: 0.63, def: 6.8, edge: 1.3, kit: ['venomclaw', 'handflurry', 'spit', 'lastvial'], ult: 'lastvial', line: 'Act III · The Last Vial' },
   ];
   // Every line he says (final, owner 2026-12-11). The engine pushes { t: 'alch_line', key, i, text } at each moment; the
-  // screen shows them (a tap-to-continue box comes later).
+  // screen shows them, each in its own tap-to-continue box (W1526, _dlgPlay).
   const ALCH_LINES = {
     taunt: 'Every beast on these floors came out of my vials.',
     intro: ['So you are the one breaking my work.', 'The Architect built this tower. I filled it.', 'Meet my finest. They were men, once.'],
@@ -20436,6 +20436,11 @@
       // W1431 — file-preferred one-shots; until a file decodes, the voice the moment had before
       case 'phase_shift': _audCue('boss_intro'); break;
       case 'seal_break':  _audCue('hit_crit'); break;
+      case 'vial_break':  _audSpend(0.4);   // W1526 — a sealed vial breaks: a short bright crack, then the glass rings
+        _audNoise({ dur: 0.08, peak: 0.16, filter: { type: 'highpass', f0: 3800, f1: 2200, q: 0.8 } });
+        _audOsc({ type: 'sine', f0: 3150, f1: 3050, dur: 0.22, peak: 0.035 });
+        _audOsc({ type: 'sine', t: 0.04, f0: 4180, f1: 4100, dur: 0.18, peak: 0.028 });
+        _audOsc({ type: 'sine', t: 0.09, f0: 2470, f1: 2440, dur: 0.26, peak: 0.03 }); break;
       case 'surge_full':  _audCue('hit_magic'); _audCue('status_buff'); break;
       case 'stamp':       _audCue('hit_heavy'); break;
       case 'smoke':       _audSpend(0.5);   // W1431 — the smoke blind hisses (it played the buff chime)
@@ -21318,13 +21323,6 @@
     _pkbSplashSkip = finish;   // a tap skips it (the overlay's pointerup handler)
     _pkbAfter(1500, finish);
   }
-  // W1525 — floor 104's intro: his three opening lines (a rematch: one), then the Act I card and its tip.
-  function _pkbAlchIntroHtml() {
-    let again = false; try { again = (getAscentState().beyondCleared | 0) >= ASCENT_ALCH_FLOOR; } catch (_) {}
-    const lines = again ? [ALCH_LINES.rematch] : ALCH_LINES.intro;
-    return '<div class="quote alch">' + lines.map((l) => '“' + esc(l) + '”').join('<br>') + '</div>' +
-      '<div class="sub alch-act">' + esc(ALCH_LINES.acts[0]) + '</div><div class="sub alch-tip">' + esc(ALCH_LINES.tips[0]) + '</div>';
-  }
   // The boss intro card (floors 10-100): it replaces the small name splash on boss floors.
   function _pkbBossIntro(cb) {
     const root = _pkb2Root(), m = _arMatchup;
@@ -21339,7 +21337,7 @@
       '<div class="dark"></div>' +
       '<div class="body"><div class="kick">FLOOR ' + m.floor + (m.bot.isAlch ? ' · THREE VIALS' : m.bot.isDragon ? ' · THREE HEADS' : m.bot.isJugg ? ' · FOUR FORMS' : m.bot._duo ? ' · TWO AT ONCE' : ' · BOSS') + '</div><div class="ttl">' + esc(m.bot.name) + '</div>' +
         (band ? '<div class="sub">' + esc(band) + '</div>' : '') + '<div class="rule"><i></i></div>' +
-        (m.bot.isAlch ? _pkbAlchIntroHtml() :   // W1525 — his opening lines (or the rematch line) and the act's tip
+        (m.bot.isAlch ? '' :   // W1526 — floor 104: his lines come after the card, one box each (_pkbAlchOpening)
         bz.taunt && bz.taunt !== '…' ? '<div class="quote">“' + esc(bz.taunt) + '”</div>' : '<div class="quote">…</div>') +
         (rail ? '<div class="rhythm"><span class="k">ITS RHYTHM</span><span class="steps">' + _pkbRailHtml(Object.assign({}, rail, { on: -1 })) + '</span><span class="t">' + esc(rail.line || '') + '</span></div>' : '') + '</div>' +
       '<div class="tap">TAP</div>';
@@ -21351,7 +21349,7 @@
       _pkbAfter(300, () => { try { el.remove(); } catch (_) {} cb(); });
     };
     _pkbSplashSkip = finish;
-    _pkbAfter(3600, finish);
+    if (!m.bot.isAlch) _pkbAfter(3600, finish);   // W1526 — floor 104's card waits for the tap
   }
   // Floors 10-90: the boss breaks at half — a line of dialogue, a crimson tint. No stat change (owner-approved).
   const ASCENT_BOSS_PHASE_LINES = {
@@ -21524,11 +21522,186 @@
     try { if (window.BattleFeel) BattleFeel.formChange(_pkbEl('pkb-stage'), { side: 'b', form: Math.max(0, (e.stage | 0) - 1) }); else _hapticTick('HEAVY'); } catch (_) {}   // battleFeel — the form-change beat
     _pkbHold(1700, () => { el.classList.add('bye'); _pkbAfter(250, () => { try { el.remove(); } catch (_) {} cb(); }); });
   }
+  // ── W1526 — THE DIALOGUE BOX (owner 2026-12-11: "the script is for the user to tap continue before moving on"). One line
+  // to a box and nothing moves on until a tap; any boss can use it. _dlgPlay(steps, opts) resolves once the last step is
+  // tapped through. A step is a line (a string, or { text, name, art, note }) or a title card ({ card: true, title, tip }).
+  // opts: name (the speaker), art (his painting, cropped round), cls, root (default the battle screen). While it is up a
+  // layer over the screen takes every tap (only the box moves on: the caller holds the fight and the moves stay locked),
+  // and a solid panel covers the move area. The line types in at _DLG_TYPE_MS a letter: the first tap shows it whole, the
+  // next one goes on; a tap within _DLG_GUARD_MS of a box opening is ignored. Reduced motion: whole lines, no movement.
+  const _DLG_TYPE_MS = 25, _DLG_GUARD_MS = 150, _DLG_FACE_PX = 56;
+  // Where the face sits in each painting (x, y: shares of the image; w, h: its size; z: the painting's width in portraits).
+  const _DLG_FACE = {
+    'assets/arena/boss_104.webp':   { x: 0.468, y: 0.165, w: 890, h: 900, z: 5.4 },
+    'assets/arena/boss_104_2.webp': { x: 0.47,  y: 0.175, w: 864, h: 900, z: 5.2 },
+    'assets/arena/boss_104_3.webp': { x: 0.468, y: 0.16,  w: 900, h: 900, z: 4.8 },
+    'assets/arena/boss_104_4.webp': { x: 0.506, y: 0.2,   w: 730, h: 900, z: 4.0 },
+  };
+  function _dlgFaceStyle(art) {
+    if (!art) return '';
+    const d = _DLG_FACE_PX, f = _DLG_FACE[art] || { x: 0.5, y: 0.22, w: 1, h: 1, z: 2.6 };
+    const W = d * f.z, H = W * f.h / f.w;
+    return 'background-image:url(' + esc(art) + ');background-size:' + W.toFixed(1) + 'px ' + H.toFixed(1) + 'px;' +
+      'background-position:' + (d / 2 - f.x * W).toFixed(1) + 'px ' + (d / 2 - f.y * H).toFixed(1) + 'px';
+  }
+  // The move area's top (the narration line's), measured on the screen: the cover starts there.
+  function _dlgCoverTop(root) {
+    try {
+      const t = root.querySelector('.pkb-text') || root.querySelector('.pkb-moves');
+      if (t) return Math.max(0, Math.round(t.getBoundingClientRect().top - root.getBoundingClientRect().top));
+    } catch (_) {}
+    return Math.round((root.clientHeight || 640) * 0.7);
+  }
+  // The battle area's bottom (the plates' band top): the vials stand above it.
+  function _dlgStageBottom(root) {
+    try { const b = root.querySelector('.pkb2-band'); if (b) return Math.max(0, Math.round(b.getBoundingClientRect().top - root.getBoundingClientRect().top)); } catch (_) {}
+    return Math.round((root.clientHeight || 640) * 0.45);
+  }
+  // One box (also the picker's still box under the vials).
+  function _dlgBoxHtml(name, art, text) {
+    return '<div class="dlg-box"><span class="dlg-face" style="' + _dlgFaceStyle(art) + '"></span>' +
+      '<div class="dlg-main"><div class="dlg-name">' + esc(name || '') + '</div>' +
+      '<div class="dlg-line"><span class="on">' + esc(text || '') + '</span><span class="off"></span></div><div class="dlg-note"></div></div>' +
+      '<div class="dlg-more" aria-hidden="true">Tap to continue <i>▸</i></div></div>';
+  }
+  function _dlgPlay(steps, opts) {
+    opts = opts || {};
+    const root = opts.root || _pkb2Root();
+    const list = (steps || []).map((x) => (typeof x === 'string' ? { text: x } : x)).filter((x) => x && (x.card ? x.title : x.text));
+    if (!root || !list.length) return Promise.resolve();
+    return new Promise((resolve) => {
+      const RM = _arReduceMotion(), top = _dlgCoverTop(root);
+      const layer = document.createElement('div');
+      layer.className = 'dlg' + (opts.cls ? ' ' + opts.cls : '') + (RM ? ' rm' : '');
+      layer.style.setProperty('--dlg-top', top + 'px');
+      layer.innerHTML = '<div class="dlg-cover"></div><div class="dlg-dim"></div>' + _dlgBoxHtml(opts.name, opts.art, '') +
+        '<div class="dlg-cardwrap"><div class="dlg-card"><div class="dlg-num"></div><div class="dlg-title"></div><div class="dlg-tip"></div>' +
+        '<div class="dlg-more" aria-hidden="true">Tap to continue <i>▸</i></div></div></div>';
+      layer.setAttribute('role', 'dialog');
+      root.appendChild(layer);
+      const q = (c) => layer.querySelector(c);
+      const on = q('.dlg-line .on'), off = q('.dlg-line .off'), note = q('.dlg-note'), face = q('.dlg-face'), nm = q('.dlg-name');
+      let k = -1, t0 = 0, typing = false, timer = 0, text = '', n = 0, closing = false, art = opts.art || '';
+      const ready = () => { typing = false; clearTimeout(timer); on.textContent = text; off.textContent = ''; layer.classList.add('ready'); };
+      const type = () => {
+        if (!layer.isConnected || !typing) return;
+        n += 1; on.textContent = text.slice(0, n); off.textContent = text.slice(n);
+        if (n % 4 === 1 && !_pkbFF) { try { _audCue('text_blip'); } catch (_) {} }
+        if (n >= text.length) { ready(); return; }
+        timer = setTimeout(type, _DLG_TYPE_MS);
+      };
+      const finish = () => {
+        closing = true; layer.classList.add('bye');
+        setTimeout(() => { try { layer.remove(); } catch (_) {} resolve(); }, RM ? 0 : 140);
+      };
+      const show = () => {
+        k += 1;
+        if (k >= list.length) { finish(); return; }
+        const st = list[k];
+        t0 = Date.now(); layer.classList.remove('ready');
+        if (st.card) {
+          const parts = String(st.title).split(' · ');
+          q('.dlg-num').textContent = parts.length > 1 ? parts[0] : '';
+          q('.dlg-title').textContent = parts.length > 1 ? parts.slice(1).join(' · ') : parts[0];
+          q('.dlg-tip').textContent = st.tip || '';
+          layer.classList.toggle('has-tip', !!st.tip);
+          layer.classList.add('is-card');
+          try { _hapticTick('MEDIUM'); } catch (_) {}
+          ready();
+          return;
+        }
+        layer.classList.remove('is-card');
+        if (st.art && st.art !== art) { art = st.art; face.setAttribute('style', _dlgFaceStyle(art)); }
+        if (st.name) nm.textContent = st.name;
+        note.textContent = st.note || '';
+        layer.classList.toggle('has-note', !!st.note);
+        text = String(st.text); n = 0;
+        if (RM) { ready(); return; }
+        typing = true; on.textContent = ''; off.textContent = text;
+        timer = setTimeout(type, _DLG_TYPE_MS);
+      };
+      const tap = () => {
+        if (closing || Date.now() - t0 < _DLG_GUARD_MS) return;
+        if (typing) { ready(); return; }
+        show();
+      };
+      layer.addEventListener('pointerdown', (ev) => { ev.stopPropagation(); });
+      layer.addEventListener('click', (ev) => { ev.stopPropagation(); ev.preventDefault(); tap(); });
+      show();
+    });
+  }
+  // ── W1526 — floor 104's script on the screen. His lines wait in _pkbDlgQ while a round plays and are said, one box each,
+  // when control would come back to the hunter (_pkbDrained). An act change is a stop on the way: the lines before it are
+  // said there, the screen changes, its card, then the act's own lines (_pkbAlchMoment).
+  const ALCH_ATTEMPTS_KEY = 'hb_alch_attempts_v1';   // every floor-104 fight started (counted at the start, so leaving early counts)
+  let _pkbDlgQ = [], _pkbAlchArt = '', _pkbAlchSaid = {}, _pkbVialOffer = '';
+  function _pkbAlchSay(steps) {
+    return _dlgPlay((steps || []).map((x) => (typeof x === 'string' ? { text: x } : x)), { name: 'The Alchemist', art: _pkbAlchArt, cls: 'alch' });
+  }
+  // A line from the engine: held for the end of the round (The Last Vial's line only the first time in a fight).
+  function _pkbAlchQueue(e) {
+    if (e.key === 'lastVialMove') { if (_pkbAlchSaid.lastVial) return; _pkbAlchSaid.lastVial = true; }
+    if (e.key === 'vialOffer') _pkbVialOffer = e.text || '';
+    if (e.text) _pkbDlgQ.push({ text: e.text });
+  }
+  // The opening, after the intro card: his three lines (any later attempt: one), then the Act I card and its tip.
+  function _pkbAlchOpening(s) {
+    const lines = s._alchFirst ? ALCH_LINES.intro.slice() : [ALCH_LINES.rematch];
+    return _pkbAlchSay(lines.concat([{ card: true, title: ALCH_LINES.acts[0], tip: ALCH_LINES.tips[0] }]));
+  }
+  // Count this attempt once, when its battle screen is built; the first one ever (and none after a clear) gets the long intro.
+  function _pkbAlchAttempt(s) {
+    if (!s || !s._alch || s._alchFirst != null) return;
+    let n = 0, cleared = false;
+    try { n = parseInt(localStorage.getItem(ALCH_ATTEMPTS_KEY) || '0', 10) || 0; } catch (_) {}
+    try { cleared = (getAscentState().beyondCleared | 0) >= ASCENT_ALCH_FLOOR; } catch (_) {}
+    s._alchFirst = !n && !cleared;
+    try { localStorage.setItem(ALCH_ATTEMPTS_KEY, String(n + 1)); } catch (_) {}
+  }
+  // The act's own lines ride on its event (set in _pkbPlay): Act II says its second line after its card, the second vial
+  // one line before its card and one after, Act III both lines before its card.
+  function _pkbAlchScript(q) {
+    for (let k = 0; k < q.length; k++) {
+      const e = q[k];
+      const key = e.t === 'act' ? (e.act === 2 ? 'act1End' : 'act3') : e.t === 'evolve' ? 'secondVial' : '';
+      if (!key) continue;
+      const mine = [];
+      for (let j = k + 1; j < q.length; j++) if (q[j].t === 'alch_line' && q[j].key === key) { mine.push(q[j].text); q.splice(j, 1); j--; }
+      if (e.t === 'act' && e.act === 2) { e._before = []; e._after = mine; }   // its first line came before the act (the Alchemist's fall)
+      else if (e.t === 'evolve') { e._before = mine.slice(0, 1); e._after = mine.slice(1); }
+      else { e._before = mine; e._after = []; }
+    }
+  }
+  function _pkbAlchMoment(e, next) {
+    const s = _arSess, live = () => _arSess === s && _arView === 'battle';
+    const before = _pkbDlgQ.splice(0).concat((e._before || []).map((t) => ({ text: t })));
+    _pkbAlchSay(before).then(() => {
+      if (!live()) return;
+      if (e.t === 'act') _pkbAlchAct(e); else _pkbAlchEvolve(e);
+      _pkbHold(750, () => {
+        if (!live()) return;
+        const card = { card: true, title: e.t === 'act' ? e.title : e.line, tip: e.tip || '' };
+        _pkbAlchSay([card].concat((e._after || []).map((t) => ({ text: t })))).then(() => { if (live()) next(); });
+      });
+    });
+  }
+  // The flash and the shake of a change (his colour).
+  function _pkbAlchFlash(form) {
+    const root = _pkb2Root(); if (!root) return;
+    try { _pkbMvLayers(null); _pkbMvApply({ cam: 'c-shake2', wash: 'rgba(240,138,60,.8)' }, null, null); } catch (_) {}
+    const el = document.createElement('div');
+    el.className = 'pkb2-ovl pkb2-phase alch';
+    el.innerHTML = '<div class="flash"></div>';
+    root.appendChild(el);
+    _pkbAfter(700, () => { try { el.remove(); } catch (_) {} });
+    try { _audCue('seal_break'); } catch (_) {}
+    try { if (window.BattleFeel) BattleFeel.formChange(_pkbEl('pkb-stage'), { side: 'b', form: form }); else _hapticTick('HEAVY'); } catch (_) {}
+  }
   // W1525 — floor 104's acts. Act II: the three slots give way to one foe (the screen is rebuilt as a 1v1, as if the
-  // fight began there); Act III: the same spot, a new portrait and a fresh bar. Then the act's card and line.
-  function _pkbAlchAct(e, cb) {
+  // fight began there); Act III: the same spot, a new portrait and a fresh bar. (W1526: the card and lines are the box's.)
+  function _pkbAlchAct(e) {
     const s = _arSess, m = _arMatchup;
-    if (!s || !m) { cb(); return; }
+    if (!s || !m) return;
     if (e.act === 2) {
       _pkbAlchDuo = false; _pkbBound = 0; _pkbOthers = {};
       const pHP = _pkbHPm.p;
@@ -21550,39 +21723,102 @@
       if (plate) { const tg = plate.querySelector('.pkb2-tag'); if (tg) tg.textContent = String(e.tag || e.form || '').toUpperCase(); }
       _pkbHPm.b = e.bHP; _pkbSetHP('b', e.bHP, true); _pkbChips('b');
     }
+    if (e.art) _pkbAlchArt = e.art;
     try { _ascAlchMusic(e.act); } catch (_) {}
-    const root = _pkb2Root();
-    if (!root) { cb(); return; }
-    try { _pkbMvLayers(null); _pkbMvApply({ cam: 'c-shake2', wash: 'rgba(120,220,120,.8)' }, null, null); } catch (_) {}
-    const el = document.createElement('div');
-    el.className = 'pkb2-ovl pkb2-phase jugg alch';
-    el.innerHTML = '<div class="flash"></div><div class="line"><span class="k">' + esc(String(e.title || '').toUpperCase()) + '</span><span class="q">' + esc(e.form || '') + '</span>' +
-      (e.tip ? '<span class="q tip">' + esc(e.tip) + '</span>' : '') + '</div>';
-    root.appendChild(el);
-    try { _audCue('seal_break'); } catch (_) {}
-    try { if (window.BattleFeel) BattleFeel.formChange(_pkbEl('pkb-stage'), { side: 'b', form: e.act === 3 ? 2 : 1 }); else _hapticTick('HEAVY'); } catch (_) {}
-    _pkbHold(e.tip ? 2300 : 1700, () => { el.classList.add('bye'); _pkbAfter(250, () => { try { el.remove(); } catch (_) {} cb(); }); });
+    _pkbAlchFlash(e.act === 3 ? 2 : 1);
   }
-  // W1525 — the vial choice: three sealed vials (nothing tells them apart), "One cures. Two curse." A tap drinks one; it
-  // lands at once (no turn is spent) and the turn prompt returns.
+  // The second vial (Act II's seal at half): the Many-Armed Form's portrait and tag; the card and lines are the box's.
+  function _pkbAlchEvolve(e) {
+    const spot = _pkbEl('pkb-spot-b'), plate = _pkbEl('pkb-plate-b');
+    if (spot && e.art) { const im = spot.querySelector('.spr img'); if (im) im.src = e.art; }
+    if (plate) { const tg = plate.querySelector('.pkb2-tag'); if (tg) tg.textContent = String(e.tag || e.form || '').toUpperCase(); }
+    if (e.bHP != null) { _pkbHPm.b = e.bHP; _pkbSetHP('b', e.bHP, true); }
+    _pkbChips('b', true);
+    if (e.art) _pkbAlchArt = e.art;
+    _pkbAlchFlash(Math.max(0, (e.stage | 0) - 1));
+  }
+  // Control comes back: the Surge call or the turn prompt, then the moves unlock.
+  function _pkbYourTurn(s) {
+    if (!s || _arSess !== s || _arView !== 'battle') return;
+    const ready = (s._surge || 0) >= 1 && !(s.pS && s.pS.stun > 0);   // W1138 — a full Surge is called out
+    _pkbSay(ready ? 'Your Surge is full. Unleash it!' : 'What will you do?', 0, () => { _pkbLock(false); _pkbRefreshMoves(); _pkbSurgePaint(); });
+  }
+  // W1525 · W1526 — THE VIALS. His offer has been said (the round's lines); its box stays under the picker, still. Three
+  // sealed vials, all the same: a tap breaks the one picked (its colour splashes out), then the other two clear so the
+  // hunter sees it was fair, then his answer and what it did, in the box. It lands at once: no turn is spent.
+  const ALCH_VIAL_C = { elixir: '#e2b85a', venom: '#f08a3c', rot: '#86769a' };
+  function _alchVialNote(kind) {
+    if (kind === 'elixir') return 'Healed ' + Math.round(VIAL_HEAL * 100) + '% · Your hits land ' + Math.round(VIAL_ATK * 100) + '% harder for ' + VIAL_DUR + ' turns';
+    if (kind === 'venom') return 'Venom for ' + VIAL_DUR + ' turns · It can\'t be cleansed';
+    return 'Your hits land ' + Math.round(VIAL_ROT * 100) + '% weaker for ' + VIAL_DUR + ' turns';
+  }
+  // A stoppered round-bottom flask: smoked glass, the liquid dark until it is seen, a cork under a wax seal, a highlight.
+  function _alchVialSvg() {
+    const sh = [['16,60 33,55 25,79', -26, 24, -50], ['47,55 64,62 55,79', 24, 20, 45], ['11,85 28,81 21,103', -30, 46, -70], ['52,83 69,88 60,105', 30, 48, 80], ['32,95 49,93 42,112', 4, 54, 30]];
+    return '<svg class="av-svg" viewBox="0 0 80 118" aria-hidden="true">' +
+      '<path class="av-glass" d="M31 21 L31 51.3 A32 32 0 1 0 49 51.3 L49 21 Z"/>' +
+      '<path class="av-liq" d="M12.8 74 A29 29 0 1 0 67.2 74 Z"/>' +
+      '<path class="av-rem" d="M9.6 92 L16 86 L22 93 L29 85 L36 92 L44 84 L50 92 L57 86 L63 93 L70.4 92 A32 32 0 0 1 9.6 92 Z"/>' +   // what is left once it breaks
+      '<path class="av-shine" d="M18.5 72 Q14.5 85 21 98"/><path class="av-shine" d="M35 26 V46"/>' +
+      '<rect class="av-lip" x="28" y="17" width="24" height="5" rx="2"/>' +
+      '<rect class="av-cork" x="33" y="6" width="14" height="12" rx="2"/>' +
+      '<path class="av-wax" d="M31 6.5 Q40 1.5 49 6.5 L49 12 Q47.5 16 46 12.5 Q44.5 18.5 42 13 Q39.5 16.5 37 13 Q34.5 17 33 12.5 Q31.5 15 31 11.5 Z"/>' +
+      '<circle class="av-seal" cx="40" cy="8.6" r="3"/>' +
+      sh.map((p) => '<polygon class="av-shard" points="' + p[0] + '" style="--dx:' + p[1] + 'px;--dy:' + p[2] + 'px;--r:' + p[3] + 'deg"/>').join('') +
+      '</svg>';
+  }
   function _pkbVials() {
     const s = _arSess, root = _pkb2Root();
-    if (!s || !root || !arenaVialPending(s)) { _pkbLock(false); _pkbRefreshMoves(); return; }
-    root.querySelectorAll('.pkb2-vials').forEach((x) => { try { x.remove(); } catch (_) {} });
+    if (!s || !root || !arenaVialPending(s)) { _pkbYourTurn(s); return; }
+    root.querySelectorAll('.alch-vials').forEach((x) => { try { x.remove(); } catch (_) {} });
+    const RM = _arReduceMotion(), top = _dlgCoverTop(root), live = () => _arSess === s && _arView === 'battle';
     const el = document.createElement('div');
-    el.className = 'pkb2-ovl pkb2-vials';
-    el.innerHTML = '<div class="vc">' + esc(ALCH_LINES.vialCard) + '</div><div class="vrow">' +
-      s._vials.order.map((k, i) => '<button type="button" class="pkb2-vial" data-vi="' + i + '" aria-label="Vial ' + (i + 1) + '"><span class="glass"></span><span class="n">' + ['I', 'II', 'III'][i] + '</span></button>').join('') + '</div>';
+    el.className = 'pkb2-ovl alch-vials' + (RM ? ' rm' : '');
+    el.style.setProperty('--dlg-top', top + 'px');
+    el.style.setProperty('--av-bottom', _dlgStageBottom(root) + 'px');
+    el.innerHTML = '<div class="dlg-cover"></div><div class="av-dim"></div><div class="av-stage"><div class="av-h">' + esc(ALCH_LINES.vialCard) + '</div><div class="av-row">' +
+      s._vials.order.map((k, i) => '<button type="button" class="alch-vial" data-vi="' + i + '" aria-label="Vial ' + (i + 1) + '" style="--d:' + (-i * 1.1).toFixed(1) + 's">' +
+        '<span class="av-sway">' + _alchVialSvg() + '<span class="av-splash"><i></i><i></i><i></i></span></span><span class="av-lbl"></span></button>').join('') + '</div></div>' +
+      _dlgBoxHtml('The Alchemist', _pkbAlchArt, _pkbVialOffer || ALCH_LINES.vialOffer);
     root.appendChild(el);
+    root.classList.add('alch-picking');   // the foe's badges step aside while the vials are up
+    el.addEventListener('pointerdown', (ev) => { ev.stopPropagation(); });
+    el.addEventListener('click', (ev) => { ev.stopPropagation(); });
+    const t0 = Date.now();
     let picked = false;
-    el.querySelectorAll('.pkb2-vial').forEach((b) => b.addEventListener('click', (ev) => {
+    el.querySelectorAll('.alch-vial').forEach((b) => b.addEventListener('click', (ev) => {
       ev.stopPropagation();
-      if (picked || _arSess !== s || _arView !== 'battle') return;
+      if (picked || !live() || Date.now() - t0 < _DLG_GUARD_MS) return;
       picked = true;
-      try { _audUnlock(); _audCue('ui_tap'); } catch (_) {}
+      try { _audUnlock(); } catch (_) {}
       const r = arenaPickVial(s, +b.getAttribute('data-vi'));
-      b.classList.add('on'); el.classList.add('picked');
-      _pkbAfter(350, () => { try { el.remove(); } catch (_) {} if (r) _pkbPlay(r.events); else { _pkbLock(false); _pkbRefreshMoves(); } });
+      if (!r) { try { el.remove(); } catch (_) {} root.classList.remove('alch-picking'); _pkbYourTurn(s); return; }
+      const order = s._vials.order.slice(), btns = Array.from(el.querySelectorAll('.alch-vial'));
+      btns.forEach((x, i) => { x.disabled = true; x.style.setProperty('--liq', ALCH_VIAL_C[order[i]]); x.querySelector('.av-lbl').textContent = String(order[i]).toUpperCase(); });
+      el.classList.add('picked'); b.classList.add('is-picked', 'shake');
+      try { _hapticTick('LIGHT'); } catch (_) {}
+      _arAfter(RM ? 0 : 340, () => {
+        if (!live()) return;
+        b.classList.add('broke');
+        try { _audCue('vial_break'); } catch (_) {}
+        try { _hapticTick('MEDIUM'); } catch (_) {}
+        _arAfter(RM ? 300 : 800, () => {
+          if (!live()) return;
+          el.classList.add('seen');
+          _arAfter(RM ? 300 : 900, () => {
+            if (!live()) return;
+            const line = (r.events.find((x) => x.t === 'alch_line') || {}).text || '';
+            _pkbAlchSay([{ text: line, note: _alchVialNote(r.kind) }]).then(() => {
+              if (!live()) return;
+              try { el.remove(); } catch (_) {}
+              root.classList.remove('alch-picking');
+              _pkbHPm.p = s.pHP; _pkbSetHP('p', s.pHP, true); _pkbChips('p', true);
+              if (r.kind === 'elixir') { try { _audCue('heal'); } catch (_) {} }
+              _pkbYourTurn(s);
+            });
+          });
+        });
+      });
     }));
   }
   // ── W1429 · ETERNAL FORM (owner 2026-12-03: "Can we make this ultimate more unique and dramatic"). The one ultimate with
@@ -23398,9 +23634,9 @@
   function _pkbBeat(e, next) {
     const s = _arSess; if (!s) return;
     if ((s._duo || _pkbAlchDuo) && e.fi != null) _pkbBindFoe(e.fi);   // W1344 — the director's ids follow this event's monster
-    if (e.t === 'act') { _pkbAlchAct(e, next); return; }   // W1525 — floor 104: Act II (one foe now) or Act III (a fresh bar)
+    if (e.t === 'act' || (e.t === 'evolve' && s._alch)) { _pkbAlchMoment(e, next); return; }   // W1525 · W1526 — floor 104: an act changes (the lines so far, the change, its card, its lines)
     if (e.t === 'vial_offer') { next(); return; }   // W1525 — the picker carries the card
-    if (e.t === 'alch_line') { _pkbSay('“' + (e.text || '') + '”', _PKB_T.statusHold, next); return; }   // W1525 — his lines
+    if (e.t === 'alch_line') { _pkbAlchQueue(e); next(); return; }   // W1526 — his lines wait for the end of the round, one box each
     if (e.t === 'fall') {   // W1344 — its last words over it, then it crumbles to ash (the last one: the KO finale crumbles it)
       const spot = _pkbEl('pkb-spot-b'), plate = _pkbEl('pkb-plate-b');
       _pkbHPm.b = 0; _pkbSetHP('b', 0, true);
@@ -23730,6 +23966,7 @@
     _pkbLock(true);
     if (_arSess._alch) (events || []).forEach((e) => { if (e.t === 'act' && e.act === 2) _pkbAlchDuo = true; if (e.t === 'act' && e.act === 3) _pkbBMaxOv = e.prevMax || 0; });   // W1525
     const q = (events || []).slice();
+    if (_arSess._alch) _pkbAlchScript(q);   // W1526 — an act's own lines ride on its event
     let lastActor = null;
     const step = () => {
       if (!_arSess || _arView !== 'battle') return;          // exited mid-queue
@@ -23752,6 +23989,10 @@
   }
   function _pkbDrained() {
     const s = _arSess; if (!s) return;
+    if (s._alch && _pkbDlgQ.length) {   // W1526 — floor 104: the round is over; his lines first, one box each (his last words before the KO)
+      _pkbAlchSay(_pkbDlgQ.splice(0)).then(() => { if (_arSess === s && _arView === 'battle') _pkbDrained(); });
+      return;
+    }
     _pkbAlchDuo = false; _pkbBMaxOv = 0;   // W1525 — the screen has caught up
     if (s._duo) {   // W1344 — reconcile each monster, then bind the target again
       (s._alch ? s.foes.map((x, k) => k).filter((k) => k !== s.target).concat([s.target]) : [1 - s.target, s.target]).forEach((i) => { _pkbBindFoe(i); _pkbHPm.b = s.bHP; _pkbSetHP('b', s.bHP, true); _pkbChips('b'); });
@@ -23832,8 +24073,7 @@
       _pkbHold(_PKB_T.turnGap, () => {
         _pkbHudPaint();
         if (arenaVialPending(s)) { _pkbVials(); return; }   // W1525 — floor 104: three sealed vials first
-        const ready = (s._surge || 0) >= 1 && !(s.pS && s.pS.stun > 0);   // W1138 — a full Surge is called out
-        _pkbSay(ready ? 'Your Surge is full. Unleash it!' : 'What will you do?', 0, () => { _pkbLock(false); _pkbRefreshMoves(); _pkbSurgePaint(); });
+        _pkbYourTurn(s);   // W1138 — a full Surge is called out
       });
     }
   }
@@ -23875,6 +24115,8 @@
     if (s._jugg) JUGG_FORMS.forEach((F) => { if (F.art) { try { const im = new Image(); im.src = F.art; } catch (_) {} } });   // W1428 — every form's portrait, loaded before its seal breaks
     if (s._alch) ALCH_FORMS.forEach((F) => { if (F.art) { try { const im = new Image(); im.src = F.art; } catch (_) {} } });   // W1525 — and floor 104's
     _pkbAlchDuo = false; _pkbBMaxOv = 0;
+    _pkbDlgQ = []; _pkbAlchSaid = {}; _pkbVialOffer = ''; _pkbAlchArt = s._alch ? ASCENT_ALCH[0].art : '';   // W1526 — floor 104's script
+    _pkbAlchAttempt(s);   // W1526 — counted now, so an attempt left early still counts
     _arSet(_pkb2Html(_pkbStageOpts(s, m, avatar, effChip)));
     _pkbSetHP('p', s.pHP, false); _pkbSetHP('b', s.bHP, false);
     _pkbChips('p'); _pkbChips('b');
@@ -23892,8 +24134,12 @@
     if (isBoss) { try { _audCue('boss_intro'); } catch (_) {} }
     _pkbTurnPaint(); _pkbSurgePaint();   // W1135 — turn 1 and an empty Surge; the foe's first intent pops in after the intro
     (isBoss ? _pkbBossIntro : _pkbSplash)(() => {   // W1135 — boss floors open on the intro card
-      _pkbIntentPaint();   // the badge pops in as the first line types
-      _pkbSay(flavor, 0, () => { _pkbBusy = false; _pkbLock(false); _pkbRefreshMoves(); _pkbHudPaint(); });
+      const go = () => {
+        _pkbIntentPaint();   // the badge pops in as the first line types
+        _pkbSay(flavor, 0, () => { _pkbBusy = false; _pkbLock(false); _pkbRefreshMoves(); _pkbHudPaint(); });
+      };
+      if (s._alch) _pkbAlchOpening(s).then(() => { if (_arSess === s && _arView === 'battle') go(); });   // W1526 — his opening lines, then Act I's card
+      else go();
     });
     // W243 — music: boss floors get boss_loop; regular floors battle_loop.
     // Decode is async — retry ladder for the cold first fight. Absent = silent.
