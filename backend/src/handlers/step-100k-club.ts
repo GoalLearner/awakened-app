@@ -59,10 +59,21 @@ import { FAME_DAYS_FROM, fameWeekOk } from '../lib/fame-days';
 // W1197 — a member shows once one of their 100,000-step weeks had two days in the app (or they joined
 // before the open counter began). Owner 2026-11-13: "They must sign in two-days out of the week".
 const CLUB_STEPS = 100000;
-const clubOk = (ua: string) => `(${ua}.unlock_week_start < '${FAME_DAYS_FROM}' OR EXISTS (
-       SELECT 1 FROM weekly_step_records cw
-        WHERE cw.user_id = ${ua}.user_id AND cw.steps >= ${CLUB_STEPS}
-          AND ${fameWeekOk('cw.user_id', 'cw.week_start')}))`;
+
+// W1523 (owner 2026-12-10: "They must have 2 days in that specific single week to put their record in"): the record a member
+// shows is their best week that itself had two days in the app (or predates the open counter), with that week's dates, and
+// ×N counts only such weeks. The accolade row kept the best week of ANY kind: Angelo showed 133,979 from a week with 0 days
+// in the app (his record is 129,973, a week with 5), and the label was the first 100K week, not the week of the number
+// (RenDIESEL: 125,563 from the week of Jul 5 under "May 17-23"). QA = each hunter's qualifying 100K weeks, from
+// weekly_step_records; best_week = the week of the best (printf packs steps ahead of the date so MAX picks it).
+const QA = `(SELECT cw.user_id AS user_id, MAX(cw.steps) AS best, COUNT(*) AS n, MAX(cw.week_start) AS last_week,
+        substr(MAX(printf('%09d|', cw.steps) || cw.week_start), 11) AS best_week
+   FROM weekly_step_records cw
+  WHERE cw.steps >= ${CLUB_STEPS} AND ${fameWeekOk('cw.user_id', 'cw.week_start')}
+  GROUP BY cw.user_id)`;
+// A member: a qualifying week, or an accolade from before the open counter (then the accolade's own numbers stand).
+const memberOk = `(qa.user_id IS NOT NULL OR ua.unlock_week_start < '${FAME_DAYS_FROM}')`;
+const BEST = 'COALESCE(qa.best, ua.best_value)';
 
 const ACCOLADE_TYPE = 'step_100k_club';
 const SIM_APPLE_SUB_PREFIX = 'sim_test_';
@@ -142,10 +153,10 @@ export async function handleStep100kClub(
   // read path is correct in isolation).
   const topResult = await env.DB.prepare(
     `SELECT u.alias                       AS alias,
-            ua.best_value                 AS best_value,
-            ua.unlock_week_start          AS unlock_week_start,
-            ua.repeat_count               AS repeat_count,
-            ua.last_qualified_week_start  AS last_qualified_week_start,
+            ${BEST}                       AS best_value,
+            COALESCE(qa.best_week, ua.unlock_week_start)  AS unlock_week_start,   -- W1523: the record's own week
+            COALESCE(qa.n, ua.repeat_count)               AS repeat_count,
+            COALESCE(qa.last_week, ua.last_qualified_week_start) AS last_qualified_week_start,
             ua.unlocked_at                AS unlocked_at,
             pps.avatar_id                 AS avatar_id,
             pps.card_bg                   AS card_bg,
@@ -155,12 +166,13 @@ export async function handleStep100kClub(
             pps.founder_seq               AS founder_seq
      FROM user_accolades ua
      JOIN users u ON u.id = ua.user_id
+     LEFT JOIN ${QA} qa ON qa.user_id = ua.user_id
      LEFT JOIN public_profile_summary pps ON pps.user_id = ua.user_id
      WHERE ua.accolade_type = ?
        AND u.apple_sub NOT LIKE 'sim_test_%'
-       AND ${clubOk('ua')}
-     ORDER BY ua.best_value DESC,
-              ua.repeat_count DESC,
+       AND ${memberOk}
+     ORDER BY best_value DESC,
+              repeat_count DESC,
               ua.unlocked_at ASC
      LIMIT ?`,
   )
@@ -190,15 +202,16 @@ export async function handleStep100kClub(
   // users -- the caller is the authenticated user, so this is a
   // belt-and-suspenders check.
   const myRow = await env.DB.prepare(
-    `SELECT ua.best_value         AS best_value,
-            ua.unlock_week_start  AS unlock_week_start,
-            ua.repeat_count       AS repeat_count
+    `SELECT ${BEST}                                   AS best_value,
+            COALESCE(qa.best_week, ua.unlock_week_start)  AS unlock_week_start,
+            COALESCE(qa.n, ua.repeat_count)               AS repeat_count
      FROM user_accolades ua
      JOIN users u ON u.id = ua.user_id
+     LEFT JOIN ${QA} qa ON qa.user_id = ua.user_id
      WHERE ua.user_id = ?
        AND ua.accolade_type = ?
        AND u.apple_sub NOT LIKE 'sim_test_%'
-       AND ${clubOk('ua')}`,
+       AND ${memberOk}`,
   )
     .bind(session.userId, ACCOLADE_TYPE)
     .first<MyRow>();
@@ -217,10 +230,11 @@ export async function handleStep100kClub(
       `SELECT COUNT(*) + 1 AS rank
        FROM user_accolades ua
        JOIN users u ON u.id = ua.user_id
+       LEFT JOIN ${QA} qa ON qa.user_id = ua.user_id
        WHERE ua.accolade_type = ?
          AND u.apple_sub NOT LIKE 'sim_test_%'
-         AND ua.best_value > ?
-         AND ${clubOk('ua')}`,
+         AND ${BEST} > ?
+         AND ${memberOk}`,
     )
       .bind(ACCOLADE_TYPE, myRow.best_value)
       .first<RankRow>();

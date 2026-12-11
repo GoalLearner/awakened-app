@@ -173,7 +173,7 @@ describe('GET /v1/leaderboard/step-100k-club', () => {
     const calls = (db as unknown as { _calls(): CapturedCall[] })._calls();
     const rankQ = calls.find(c => c.sql.includes('COUNT(*) + 1'));
     expect(rankQ).toBeDefined();
-    expect(rankQ!.sql).toMatch(/WHERE[\s\S]+ua\.best_value\s*>\s*\?/i);
+    expect(rankQ!.sql).toMatch(/WHERE[\s\S]+COALESCE\(qa\.best, ua\.best_value\)\s*>\s*\?/i);   // W1523 — the qualifying best
     // accolade_type + best_value binds (the apple_sub filter is a literal)
     expect(rankQ!.binds).toEqual(['step_100k_club', 100500]);
   });
@@ -198,6 +198,19 @@ describe('GET /v1/leaderboard/step-100k-club', () => {
   it('returns 429 when the rate limiter blocks', async () => {
     const res = await handleStep100kClub(makeReq(), makeEnv(makeDb(), blockRl), session);
     expect(res.status).toBe(429);
+  });
+
+  it('W1523 — a member\'s record is their best week with two days in the app, that week\'s dates, ×N of such weeks', async () => {
+    const db = makeDb({ topRows: [], myRow: null });
+    await handleStep100kClub(makeReq(), makeEnv(db), session);
+    const calls = (db as unknown as { _calls(): CapturedCall[] })._calls();
+    const topQ = calls.find(c => c.sql.includes('FROM user_accolades') && c.sql.includes('ORDER BY'))!;
+    expect(topQ.sql).toContain('FROM weekly_step_records cw');
+    expect(topQ.sql).toContain('cw.steps >= 100000');
+    expect(topQ.sql).toMatch(/app_open_counts[\s\S]+>= 2/);                       // two days of that very week
+    expect(topQ.sql).toMatch(/COALESCE\(qa\.best_week, ua\.unlock_week_start\)\s+AS unlock_week_start/);   // the record's own week
+    expect(topQ.sql).toMatch(/COALESCE\(qa\.n, ua\.repeat_count\)\s+AS repeat_count/);
+    expect(topQ.sql).toMatch(/qa\.user_id IS NOT NULL OR ua\.unlock_week_start < '2026-11-08'/);
   });
 
   it('JOINs users for live alias (no denormalized alias column)', async () => {
