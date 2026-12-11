@@ -70207,6 +70207,7 @@
         '<span class="pcc-aic">' + _PCC_ECHO + '</span>' +
         '<span class="pcc-atx"><b>Spar their Echo</b><small>Unrated</small></span>' + _PCC_CHEV + '</button>';
     }
+    act = _pcFriendRowHtml(data, isOwn) + act;   // W1520 — Add friend, above the rest
     // W444 — the Arena Rating row stays hidden (W1142: ranked PvP is sealed); _pcArenaRowHtml waits for the day it opens.
     body.innerHTML =
       '<div class="pcc-hero">' +
@@ -70267,6 +70268,8 @@
   const _PCC_CHEV = '<svg class="pcc-chev" width="7" height="12" viewBox="0 0 7 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1.5 5.5 6l-4 4.5"/></svg>';
   const _PCC_CHEV_SM = '<svg width="5" height="9" viewBox="0 0 7 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1.5 5.5 6l-4 4.5"/></svg>';
   const _PCC_ECHO = '<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="9" r="2" fill="currentColor" stroke="none"/><path d="M9.5 5.5a5 5 0 0 1 0 7"/><path d="M12.5 3a8.5 8.5 0 0 1 0 12"/></svg>';
+  const _PCC_ADD = '<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="6" r="2.8"/><path d="M2 15.2v-.6a4.2 4.2 0 0 1 4.2-4.2h1.6a4.2 4.2 0 0 1 4.2 4.2v.6"/><path d="M14.5 5.5v5M12 8h5"/></svg>';   // W1520
+  const _PCC_OK = '<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.4l3.3 3.3L14 6"/></svg>';   // W1520
   const _PCC_HANGER = '<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.2 5.2A1.8 1.8 0 1 1 9 7v1.4"/><path d="M9 8.4 2.2 13.1c-.5.3-.3 1.1.3 1.1h13c.6 0 .8-.8.3-1.1L9 8.4Z"/></svg>';
   const _PCC_HOOD = '<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8c-4.2 0-6.6 3.6-6.6 8v7.4c0 .6.4 1 1 1h11.2c.6 0 1-.4 1-1V9.8c0-4.4-2.4-8-6.6-8Z" fill="rgba(167,139,250,.22)" stroke="#a78bfa" stroke-width="1.2"/><ellipse cx="10" cy="10.6" rx="3.9" ry="4.3" fill="#0a0a17"/><circle cx="8.4" cy="10.4" r=".95" fill="#c4b5fd"/><circle cx="11.6" cy="10.4" r=".95" fill="#c4b5fd"/></svg>';
   // the step pins wear the handoff's long hex with their number in it (CSS content, so a seal's text is just its line)
@@ -70318,6 +70321,65 @@
       return list.some(function (f) { return f && typeof f.alias === 'string' && f.alias.trim().toLowerCase() === a; });
     } catch (_) { return false; }
   }
+  // W1520 — ADD FRIEND on another hunter's card (owner 2026-12-10, passing on a hunter's note: "Think the ability to add as a
+  // friend needs to be on the profile. Player card"). Where this hunter stands with you, from the friends list: 'friend',
+  // 'sent' (your request waits), 'asked' (theirs waits: one tap accepts it), 'none', or '' while the list is not in yet.
+  function _pcFriendState(alias) {
+    const a = String(alias || '').trim().toLowerCase();
+    const c = _friendsCache;
+    if (!a || !c) return '';
+    const has = function (k) { return Array.isArray(c[k]) && c[k].some(function (f) { return f && typeof f.alias === 'string' && f.alias.trim().toLowerCase() === a; }); };
+    return has('friends') ? 'friend' : has('outgoing') ? 'sent' : has('incoming') ? 'asked' : 'none';
+  }
+  // Signed in, someone else's real card, not a friend yet. A friend gets nothing new here (Spar their Echo, as before).
+  function _pcFriendRowHtml(data, isOwn) {
+    if (isOwn || !data || data._sim || !data.alias) return '';
+    let me = null; try { me = window.Auth && Auth.getCurrentUser && Auth.getCurrentUser(); } catch (_) {}
+    if (!me || !me.alias) return '';
+    try { if (Auth.isGuest && Auth.isGuest()) return ''; } catch (_) {}   // a guest has no friends list
+    const st = _pcFriendState(data.alias);
+    if (!st || st === 'friend') return '';
+    if (st === 'sent') {
+      return '<button type="button" class="pcc-act pcc-act--teal pcc-act--done" data-pcfriend="sent" disabled>' +
+        '<span class="pcc-aic">' + _PCC_OK + '</span><span class="pcc-atx"><b>Request sent</b></span><i></i></button>';
+    }
+    return '<button type="button" class="pcc-act pcc-act--teal" data-pcfriend="' + st + '" data-pcfriend-alias="' + esc(data.alias) + '">' +
+      '<span class="pcc-aic">' + _PCC_ADD + '</span><span class="pcc-atx"><b>' + (st === 'asked' ? 'Accept friend request' : 'Add friend') + '</b></span>' + _PCC_CHEV + '</button>';
+  }
+  // The friends list came in after the card was drawn: put the row in place without drawing the card again.
+  function _pcFriendRowRefresh(data) {
+    const box = document.querySelector('#pc-sheet .pcc-actions');
+    if (!box) return;
+    const old = box.querySelector('[data-pcfriend]');
+    if (old) old.remove();
+    const h = _pcFriendRowHtml(data, false);
+    if (h) box.insertAdjacentHTML('afterbegin', h);
+  }
+  // One tap sends the request (or accepts theirs); the row answers in place.
+  function _pcSendFriend(btn) {
+    if (!btn || btn.disabled) return;
+    const alias = btn.getAttribute('data-pcfriend-alias') || '';
+    const lab = btn.querySelector('.pcc-atx b');
+    if (!alias || !lab) return;
+    const was = lab.textContent;
+    const fail = function (msg) {
+      btn.disabled = false; btn.classList.remove('pcc-act--busy'); lab.textContent = was;
+      try { showHabitToast(msg || 'Could not send the request.'); } catch (_) {}
+    };
+    if (!(window.Auth && Auth.sendFriendRequest)) { fail('Sign in to add friends.'); return; }
+    btn.disabled = true; btn.classList.add('pcc-act--busy');
+    try { _hapticTick('LIGHT'); } catch (_) {}
+    Promise.resolve().then(function () { return Auth.sendFriendRequest(alias); }).then(function (res) {
+      if (!res || !res.ok) { fail(res && res.detail); return; }
+      btn.classList.remove('pcc-act--busy'); btn.classList.add('pcc-act--done');
+      lab.textContent = (res.autoAccepted || res.alreadyFriends) ? 'Friends now' : 'Request sent';
+      const ic = btn.querySelector('.pcc-aic'); if (ic) ic.innerHTML = _PCC_OK;
+      const ch = btn.querySelector('.pcc-chev'); if (ch) ch.outerHTML = '<i></i>';
+      try { _hapticTick('SUCCESS'); } catch (_) {}
+      try { const p = renderFriendsSection(); if (p && p.catch) p.catch(function () {}); } catch (_) {}   // refreshes the friends list (and the Guild tab)
+    }).catch(function () { fail('Network error'); });
+  }
+  try { window.__pcFriendState = _pcFriendState; window.__pcSetFriends = function (c) { _friendsCache = c; }; } catch (_) {}   // QA
   // W444 — the Arena Rating row for the Hunter Profile card. The backend serves only { elo, global }
   // (server-authoritative from pvp_ratings); everything else — tier name, division, progress, points
   // to the next tier — is derived here from ELO via the same tables the Arena hub uses, so the row
@@ -70390,6 +70452,8 @@
         try {
           if (_pcOpenAlias === alias && !sh.classList.contains('hidden') && _pcIsAcceptedFriend(alias)) {
             _renderProfileCard(data, _pcIsOwnAlias(alias));   // reveal the Spar-Echo button a beat later
+          } else if (_pcOpenAlias === alias && !sh.classList.contains('hidden')) {
+            _pcFriendRowRefresh(data);   // W1520 — Add friend, a beat later
           }
         } catch (_) {}
       }, function () {});
@@ -72455,6 +72519,8 @@
           try { openArena(true); _arTitlesFromCard = _back; _arRenderTitles(); } catch (_) {}
           return;
         }
+        const addf = e.target && e.target.closest && e.target.closest('[data-pcfriend-alias]');   // W1520
+        if (addf) { try { _audCue('ui_tap'); } catch (_) {} _pcSendFriend(addf); return; }
         const echo = e.target && e.target.closest && e.target.closest('[data-pcecho]');
         if (echo) {
           const al = echo.getAttribute('data-pcecho-alias') || '';

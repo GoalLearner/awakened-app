@@ -38116,6 +38116,11 @@ button.pcc-quote { width: calc(100% - 40px); cursor: pointer; -webkit-appearance
 .pcc-act:active { transform: scale(.985); }
 .pcc-act--teal { --ac: #5eead4; --ac-line: rgba(94,234,212,.3); --ac-bg: rgba(94,234,212,.05); }
 .pcc-act--gold { --ac: #f5b842; --ac-line: rgba(245,184,66,.32); --ac-bg: rgba(245,184,66,.05); }
+/* W1520 — Add friend: busy while it sends; once sent (or friends) it stays, quieter, and no longer taps */
+.pcc-act--busy { opacity: .6; }
+.pcc-act--done { cursor: default; --ac-bg: transparent; }
+.pcc-act--done:active { transform: none; }
+.pcc-act--done .pcc-atx b { color: #c3c1d4; }
 .pcc-aic { width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: inset 0 0 0 1px var(--ac-line); }
 .pcc-atx { min-width: 0; display: flex; flex-direction: column; gap: 5px; }
 .pcc-atx b { font: 700 15px/1.1 "Cinzel", Georgia, serif; letter-spacing: .3px; color: #f3f1fa; }
