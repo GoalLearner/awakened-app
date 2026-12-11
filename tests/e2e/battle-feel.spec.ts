@@ -263,7 +263,7 @@ test.describe('battle feel (Phase 2, Rive) @390x844 touch', () => {
     expect(errs.filter((e) => /rive/i.test(e))).toEqual([]);
   });
 
-  test('the shipped manifest lists the Juggernaut, the default hunter, both floor 100 rigs and the Gatewarden, and every .riv file is there', async ({ page }) => {
+  test('the shipped manifest lists the default hunter, both floor 100 rigs, the Gatewarden, the Ascent and the floors past 100, and every .riv file is there', async ({ page }) => {
     await page.goto('/');
     const got = await page.evaluate(async () => {
       const m = await (await fetch('assets/rive/manifest.json', { cache: 'no-store' })).json();
@@ -274,11 +274,12 @@ test.describe('battle feel (Phase 2, Rive) @390x844 touch', () => {
       }
       return { ids: m.characters, files };
     });
-    expect(got.ids).toEqual(['eternal_juggernaut', 'avatar-base', 'first_awakened', 'first_awakened_unbound', 'gatewarden', 'foe_aggressor', 'foe_sentinel', 'foe_trickster', 'boss_10', 'boss_20', 'boss_30', 'boss_40', 'boss_50', 'boss_60', 'boss_70', 'boss_80', 'boss_90']);   // W1491 — floor 100; W1492 — Co-op Gate 1; W1493 — the Ascent's regular foes; W1494 — its bosses 10-90
+    expect(got.ids).toEqual(['avatar-base', 'first_awakened', 'first_awakened_unbound', 'gatewarden', 'foe_aggressor', 'foe_sentinel', 'foe_trickster', 'boss_10', 'boss_20', 'boss_30', 'boss_40', 'boss_50', 'boss_60', 'boss_70', 'boss_80', 'boss_90',
+      'boss_101a', 'boss_101b', 'boss_102_fire', 'boss_102_fang', 'boss_102_smoke', 'boss_103', 'boss_103_2', 'boss_103_3', 'boss_103_4']);   // W1491 — floor 100; W1492 — Co-op Gate 1; W1493 — the Ascent's regular foes; W1494 — its bosses 10-90; W1527 — floors 101-103 (the one Juggernaut rig, cut from form 1 only, is gone)
     for (const id of got.ids) { expect(got.files[id].ok).toBe(true); expect(got.files[id].magic).toBe('RIVE'); expect(got.files[id].kb).toBeGreaterThan(50); }
   });
 
-  test('floor 103: the real rigs load with the whole contract, fire on a trade, and the Juggernaut hands back to its picture after its form change', async ({ page }) => {
+  test('floor 103: the real rigs load with the whole contract, fire on a trade, and at its form change the Juggernaut\'s next form\'s rig takes over', async ({ page }) => {
     test.setTimeout(90_000);
     const errs: string[] = [];
     page.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });
@@ -286,10 +287,11 @@ test.describe('battle feel (Phase 2, Rive) @390x844 touch', () => {
     await boot(page, 37);
     await into103(page, async () => { await page.evaluate(() => { (window as any).BATTLE_FEEL.rive.needsGL = false; }); });   // headless Chromium drops WebGL; the rigs still load
     const ids = await page.evaluate(() => ['pkb-spot-p', 'pkb-spot-b'].map((i) => (window as any).FighterRive.idFor(document.getElementById(i))));
-    expect(ids[1]).toBe('eternal_juggernaut');
+    expect(ids[1]).toBe('boss_103');
     await page.waitForFunction(() => (window as any).FighterRive.state(document.getElementById('pkb-spot-b')) === 'rive', null, { timeout: 20_000 });
     const contract = ['attack', 'heavyAttack', 'hit', 'crit', 'guard', 'cast', 'formChange', 'death', 'form'];
-    expect((await page.evaluate(() => (window as any).FighterRive._inputs(document.getElementById('pkb-spot-b')))).sort()).toEqual([...contract].sort());
+    const boss = ['intro', 'brace', 'taunt', 'hp', 'mv_shacklebash', 'mv_harden'];   // W1527 — a boss rig of its own, with its form 1 kit
+    expect((await page.evaluate(() => (window as any).FighterRive._inputs(document.getElementById('pkb-spot-b')))).sort()).toEqual([...contract, ...boss].sort());
     if (ids[0] === 'avatar-base') {
       await page.waitForFunction(() => (window as any).FighterRive.state(document.getElementById('pkb-spot-p')) === 'rive', null, { timeout: 20_000 });
       expect((await page.evaluate(() => (window as any).FighterRive._inputs(document.getElementById('pkb-spot-p')))).sort()).toEqual([...contract].sort());
@@ -299,11 +301,16 @@ test.describe('battle feel (Phase 2, Rive) @390x844 touch', () => {
     await tapMove(page);
     await ready(page);
     await shot(page, 'p2-real-rigs-103');
-    // the first form change: the rig plays it, then the form 2 picture takes over
-    await page.evaluate(() => (window as any).BattleFeel.formChange(document.getElementById('pkb-stage'), { side: 'b', form: 1 }));
+    // the first form change (the game swaps the picture, then reports it): the old rig plays it, then the form 2 rig takes over
+    await page.evaluate(() => {
+      document.querySelector('#pkb-spot-b .spr img')!.setAttribute('src', 'assets/arena/boss_103_2.webp');
+      (window as any).BattleFeel.formChange(document.getElementById('pkb-stage'), { side: 'b', form: 1 });
+    });
     expect(await page.evaluate(() => (window as any).FighterRive.state(document.getElementById('pkb-spot-b')))).toBe('rive');
-    await page.waitForFunction(() => (window as any).FighterRive.state(document.getElementById('pkb-spot-b')) === 'static', null, { timeout: 3_000 });
-    expect(await page.evaluate(() => getComputedStyle(document.querySelector('#pkb-spot-b .spr > img')!).opacity)).toBe('1');
+    await page.waitForFunction(() => (window as any).FighterRive.idFor(document.getElementById('pkb-spot-b')) === 'boss_103_2'
+      && (window as any).FighterRive._inputs(document.getElementById('pkb-spot-b')).includes('mv_earthbreaker')
+      && (window as any).FighterRive.state(document.getElementById('pkb-spot-b')) === 'rive', null, { timeout: 20_000 });
+    expect(await page.evaluate(() => getComputedStyle(document.querySelector('#pkb-spot-b .spr > img')!).opacity)).toBe('0');
     expect(errs.filter((e) => /rive|wasm/i.test(e))).toEqual([]);
   });
 

@@ -1,0 +1,88 @@
+{
+  "character": "boss_101b",
+  "source": "assets/arena/boss_101b.webp",
+  "box": null,
+  "size": [
+    664,
+    900
+  ],
+  "order_back_to_front": [
+    "body",
+    "cloak_r",
+    "cloak_l",
+    "head",
+    "arrow"
+  ],
+  "layers": {
+    "body": {
+      "file": "body.png",
+      "box": {
+        "x0": 1,
+        "x1": 652,
+        "y0": 24,
+        "y1": 899
+      },
+      "pivot": [
+        330,
+        500
+      ],
+      "parent": null
+    },
+    "cloak_r": {
+      "file": "cloak_r.png",
+      "box": {
+        "x0": 380,
+        "x1": 580,
+        "y0": 98,
+        "y1": 767
+      },
+      "pivot": [
+        394,
+        110
+      ],
+      "parent": null
+    },
+    "cloak_l": {
+      "file": "cloak_l.png",
+      "box": {
+        "x0": 47,
+        "x1": 262,
+        "y0": 174,
+        "y1": 737
+      },
+      "pivot": [
+        252,
+        160
+      ],
+      "parent": null
+    },
+    "head": {
+      "file": "head.png",
+      "box": {
+        "x0": 278,
+        "x1": 403,
+        "y0": 0,
+        "y1": 136
+      },
+      "pivot": [
+        345,
+        134
+      ],
+      "parent": null
+    },
+    "arrow": {
+      "file": "arrow.png",
+      "box": {
+        "x0": 168,
+        "x1": 302,
+        "y0": 283,
+        "y1": 660
+      },
+      "pivot": [
+        280,
+        316
+      ],
+      "parent": null
+    }
+  }
+}

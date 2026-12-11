@@ -1,0 +1,48 @@
+{
+  "character": "boss_102_fang",
+  "source": "assets/arena/boss_102.webp",
+  "box": [
+    324,
+    0,
+    558,
+    900
+  ],
+  "size": [
+    234,
+    900
+  ],
+  "order_back_to_front": [
+    "body",
+    "head"
+  ],
+  "layers": {
+    "body": {
+      "file": "body.png",
+      "box": {
+        "x0": 0,
+        "x1": 233,
+        "y0": 26,
+        "y1": 867
+      },
+      "pivot": [
+        121,
+        600
+      ],
+      "parent": null
+    },
+    "head": {
+      "file": "head.png",
+      "box": {
+        "x0": 5,
+        "x1": 233,
+        "y0": 67,
+        "y1": 432
+      },
+      "pivot": [
+        121,
+        430
+      ],
+      "parent": null
+    }
+  }
+}

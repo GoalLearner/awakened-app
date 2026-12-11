@@ -1,0 +1,103 @@
+{
+  "character": "boss_103_2",
+  "source": "assets/arena/boss_103_2.webp",
+  "box": null,
+  "size": [
+    900,
+    889
+  ],
+  "order_back_to_front": [
+    "body",
+    "chain_f",
+    "arm_f",
+    "head",
+    "arm_n",
+    "chain_n"
+  ],
+  "layers": {
+    "body": {
+      "file": "body.png",
+      "box": {
+        "x0": 126,
+        "x1": 760,
+        "y0": 167,
+        "y1": 887
+      },
+      "pivot": [
+        470,
+        540
+      ],
+      "parent": null
+    },
+    "chain_f": {
+      "file": "chain_f.png",
+      "box": {
+        "x0": 763,
+        "x1": 899,
+        "y0": 627,
+        "y1": 840
+      },
+      "pivot": [
+        781,
+        628
+      ],
+      "parent": null
+    },
+    "arm_f": {
+      "file": "arm_f.png",
+      "box": {
+        "x0": 637,
+        "x1": 802,
+        "y0": 375,
+        "y1": 727
+      },
+      "pivot": [
+        690,
+        410
+      ],
+      "parent": null
+    },
+    "head": {
+      "file": "head.png",
+      "box": {
+        "x0": 370,
+        "x1": 691,
+        "y0": 22,
+        "y1": 318
+      },
+      "pivot": [
+        510,
+        300
+      ],
+      "parent": null
+    },
+    "arm_n": {
+      "file": "arm_n.png",
+      "box": {
+        "x0": 127,
+        "x1": 375,
+        "y0": 37,
+        "y1": 378
+      },
+      "pivot": [
+        335,
+        255
+      ],
+      "parent": null
+    },
+    "chain_n": {
+      "file": "chain_n.png",
+      "box": {
+        "x0": 71,
+        "x1": 190,
+        "y0": 118,
+        "y1": 413
+      },
+      "pivot": [
+        168,
+        146
+      ],
+      "parent": null
+    }
+  }
+}

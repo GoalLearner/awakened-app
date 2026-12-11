@@ -38295,6 +38295,11 @@ button.pcc-quote { width: calc(100% - 40px); cursor: pointer; -webkit-appearance
 .pkb.pkb2.pkb2--dragon .pkb-spot.foe.duo.head.atk-heavy .spr, .pkb.pkb2.pkb2--dragon .pkb-spot.foe.duo.head.atk-fast .spr, .pkb.pkb2.pkb2--dragon .pkb-spot.foe.duo.head.atk-blunt .spr,
 .pkb.pkb2.pkb2--dragon .pkb-spot.foe.duo.head.atk-ranged .spr, .pkb.pkb2.pkb2--dragon .pkb-spot.foe.duo.head.atk-magic .spr { animation-name: pkb2HeadReach; }
 @keyframes pkb2HeadReach { 0% { transform: none; } 45% { transform: translate(-9px, 4px) scale(1.03); } 100% { transform: none; } }
+/* a head with its rig (lib/fighterRive.js) strikes with its own neck; its window stays put, so the dragon stays whole. The
+   whole-dragon picture under the heads steps aside too: where a rig's head has moved off its spot, the air must show,
+   not the picture's head */
+.pkb.pkb2.pkb2--dragon .pkb-spot.foe.duo.head.rive-on .spr { animation-name: none; }
+.pkb.pkb2.pkb2--dragon .pkb-stage:has(.pkb-spot.head.rive-on) > .pkb2-dragonbase { opacity: 0; }
 .pkb.pkb2.pkb2--dragon .pkb-spot.duo.head::after { width: 70%; }
 .pkb.pkb2.pkb2--dragon .pkb-spot.duo.head.dying .spr { transform: none; }
 .pkb.pkb2.pkb2--dragon .pkb-spot.duo.head.crumble .spr { animation: pkb2HeadAsh 1.15s cubic-bezier(0.4,0,0.6,1) both; }
@@ -39596,7 +39601,7 @@ html.v4 #hunt-row.hunt-row--idle .hunt-row-idle-text b{font-weight:700;color:#f5
 .pkb-stage.bf-3d .pkb-spot .spr, .pkb-stage.bf-3d .pkb-spot .plat, .pkb-stage.bf-3d .pkb-spot .aura { opacity: 0 !important; }
 /* Phase 2: a fighter in Rive mode draws its rig on a canvas over its (hidden) picture; the rig owns its hit flash */
 .pkb-spot .spr > canvas.bf-rive { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }   /* see-through until the rig draws */
-.pkb-spot.rive-on .spr > img, .pkb-spot.rive-on .spr > .bf-flash { opacity: 0 !important; }
+.pkb-spot.rive-on .spr > img, .pkb-spot.rive-on .spr > .ar-head, .pkb-spot.rive-on .spr > .bf-flash { opacity: 0 !important; }
 .pkb-stage > .bf-stageflash { position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: #fff; opacity: 0; pointer-events: none; z-index: 9; }
 @media (prefers-reduced-motion: no-preference) {
   .pkb.pkb2 .pkb-float { animation: bfNum var(--bf-num-ms, 760ms) linear forwards; will-change: transform, opacity; }

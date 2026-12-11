@@ -239,3 +239,183 @@ test.describe('the Ascent foes in Rive @390x844 touch', () => {
     });
   }
 });
+
+/**
+ * W1527 — Beyond the Summit in Rive (owner 2026-12-11: "RIVE needs to animate the boss floors 101-103"). The bosses past
+ * floor 100 the same way as 10-90 (intro, brace, taunt, the `hp` input, one trigger per move of the kit):
+ *   - floor 101: each claimant is its own rig, named by its picture (boss_101a The Usurper, boss_101b The Pretender);
+ *     a move fires only on the claimant that makes it
+ *   - floor 102: each of the dragon's three heads is its own rig, cut from its window of the one picture (boss_102_fire,
+ *     _fang, _smoke, by the spot's third). With a rig on, the head's window keeps still (no CSS reach) and the whole
+ *     dragon under the heads steps aside
+ *   - floor 103: each of the Juggernaut's four forms is a rig of its own picture (boss_103 ... boss_103_4). At a form
+ *     change the old rig plays it out, then the new picture's rig takes over and makes its entrance
+ */
+const BEYOND: { floor: number; id: string; moves: string[] }[] = [
+  { floor: 101, id: 'boss_101a', moves: ['cleave', 'rend', 'slash', 'focus'] },
+  { floor: 101, id: 'boss_101b', moves: ['flamearrow', 'arrowvolley', 'snapshot', 'tumble'] },
+  { floor: 102, id: 'boss_102_fire', moves: ['firebreath', 'inferno', 'scorch', 'kindle'] },
+  { floor: 102, id: 'boss_102_fang', moves: ['maul', 'gnash', 'snap', 'bellow'] },
+  { floor: 102, id: 'boss_102_smoke', moves: ['smokecloud', 'ashgust', 'cinder', 'shroud'] },
+  { floor: 103, id: 'boss_103', moves: ['shacklebash', 'harden'] },
+  { floor: 103, id: 'boss_103_2', moves: ['shacklebash', 'chainlash', 'harden', 'earthbreaker'] },
+  { floor: 103, id: 'boss_103_3', moves: ['shacklebash', 'chainlash', 'earthbreaker', 'chainstorm', 'chainflail'] },
+  { floor: 103, id: 'boss_103_4', moves: ['shacklebash', 'chainlash', 'chainstorm', 'worldbreaker', 'chainflail'] },
+];
+async function intoBeyond(page: Page, floor: number) {
+  await page.evaluate((f) => { const s = JSON.parse(localStorage.getItem('hb_arena_v2') || '{}'); Object.assign(s, { currentFloor: 100, highestCleared: 100, beyondCleared: f - 1, wins: 100 }); localStorage.setItem('hb_arena_v2', JSON.stringify(s)); }, floor);
+  await page.reload();
+  await page.waitForFunction(() => !!(window as any).Arena && !!document.querySelector('[data-tab="profile"]'));
+  await page.evaluate(() => { (window as any).BATTLE_FEEL.rive.needsGL = false; });   // headless Chromium drops WebGL; the rigs still load
+  await page.evaluate(async () => {
+    (document.querySelector('[data-tab="profile"]') as HTMLElement).click();
+    await new Promise((r) => setTimeout(r, 400));
+    (document.getElementById('sc-arena-btn') as HTMLElement).click();
+  });
+  await page.locator(floor === 101 ? '#arena-body #tw-hero [data-ar="fight"][data-floor="101"]' : '#arena-body .tw-band--beyond [data-floor="' + floor + '"]').click();
+  await page.locator('#arena-body [data-ar="introgo"]').click();
+  await expect(page.locator('#arena-body .pkb2')).toBeVisible();
+  if (await page.locator('#arena-body .pkb2-intro').count()) await page.locator('#arena-body .pkb2-intro').click();
+  await ready(page);
+}
+const stubRive = (page: Page) => page.addInitScript((kits) => {
+  const w = window as any;
+  w.__rigs = [];
+  w.rive = {
+    RuntimeLoader: { setWasmUrl() {} },
+    Rive: function (this: any, o: any) {
+      const self = this; self.src = o.src; self.fired = [] as string[];
+      const id = (/(boss_\w+)\.riv/.exec(o.src) || [])[1];
+      const mk = (n: string) => ({ name: n, value: n === 'hp' ? 100 : 0, fire() { self.fired.push(n); } });
+      self.ins = ['attack', 'heavyAttack', 'hit', 'crit', 'guard', 'cast', 'formChange', 'death', 'form', 'intro', 'brace', 'taunt', 'hp']
+        .concat((kits[id] || []).map((m: string) => 'mv_' + m)).map(mk);
+      self.resizeDrawingSurfaceToCanvas = () => {}; self.stateMachineInputs = () => self.ins; self.cleanup = () => { self.gone = true; };
+      const g = o.canvas.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(o.canvas.width / 4, o.canvas.height / 4, o.canvas.width / 2, o.canvas.height / 2);
+      (o.canvas.classList.contains('bf-rive') ? w.__rigs : (w.__warm = w.__warm || [])).push(self); setTimeout(() => o.onLoad && o.onLoad(), 0);
+    },
+  };
+}, Object.fromEntries(BEYOND.map((b) => [b.id, b.moves])));
+const spotsOf = (page: Page) => page.evaluate(() => [...document.querySelectorAll('#pkb-stage .pkb-spot.foe')].map((s) => ({ id: s.id, rig: (window as any).FighterRive.idFor(s), state: (window as any).FighterRive.state(s) })));
+// a move made by the monster in that spot: only its own rig plays it
+const fireOn = (page: Page, spotId: string, mv: string) => page.evaluate(([sid, m]) => {
+  const w = window as any; w.__rigs.forEach((r: any) => { r.fired.length = 0; });
+  w.BattleFeel.event('attack', 'b', { spot: document.getElementById(sid), move: m });
+  return w.__rigs.filter((r: any) => !r.gone && r.fired.length).map((r: any) => (/(boss_\w+)\.riv/.exec(r.src) || [])[1] + ':' + r.fired.join(','));
+}, [spotId, mv]);
+
+test.describe('Beyond the Summit in Rive @390x844 touch', () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: 3 });
+
+  test('the shipped manifest lists the nine rigs of floors 101-103 with their room, each file clean; the one Juggernaut rig is gone', async ({ page }) => {
+    await page.goto('/');
+    const got = await page.evaluate(async (ids) => {
+      const m = await (await fetch('assets/rive/manifest.json', { cache: 'no-store' })).json();
+      const out: Record<string, { ok: boolean; magic: string; kb: number; splash: boolean; pad: number[] }> = {};
+      for (const id of ids) {
+        const r = await fetch('assets/rive/' + id + '.riv', { cache: 'no-store' }); const b = new Uint8Array(await r.arrayBuffer());
+        out[id] = { ok: r.ok && m.characters.includes(id), magic: String.fromCharCode(...b.slice(0, 4)), kb: Math.round(b.length / 1024), splash: new TextDecoder('latin1').decode(b).includes('Watermark'), pad: m.pad[id] };
+      }
+      return { out, jugg: m.characters.includes('eternal_juggernaut') };
+    }, BEYOND.map((f) => f.id));
+    for (const id of Object.keys(got.out)) {
+      expect(got.out[id]).toEqual(expect.objectContaining({ ok: true, magic: 'RIVE', splash: false }));
+      expect(got.out[id].kb).toBeGreaterThan(100);
+      expect(got.out[id].pad).toEqual(/^boss_102_/.test(id) ? [0.12, 0.04, 0.12] : [0.15, 0.1, 0.15]);
+    }
+    expect(got.jugg).toBe(false);
+  });
+
+  test('floor 101: each claimant is its own rig, and a move plays only on the claimant that makes it', async ({ page }) => {
+    await stubRive(page);
+    await boot(page, 100);
+    await intoBeyond(page, 101);
+    await page.waitForFunction(() => [...document.querySelectorAll('#pkb-stage .pkb-spot.foe')].every((s) => (window as any).FighterRive.state(s) === 'rive'), null, { timeout: 15_000 });
+    const sp = await spotsOf(page);
+    expect(sp.map((s) => s.rig).sort()).toEqual(['boss_101a', 'boss_101b']);
+    const usurper = sp.find((s) => s.rig === 'boss_101a')!.id, pretender = sp.find((s) => s.rig === 'boss_101b')!.id;
+    // both make their entrance; the pictures step aside
+    expect(await page.evaluate(() => (window as any).__rigs.filter((r: any) => !r.gone && /boss_/.test(r.src) && r.fired.includes('intro')).length)).toBe(2);
+    expect(await fireOn(page, usurper, 'cleave')).toEqual(['boss_101a:mv_cleave']);
+    expect(await fireOn(page, pretender, 'flamearrow')).toEqual(['boss_101b:mv_flamearrow']);
+    expect(await page.evaluate(() => [...document.querySelectorAll('#pkb-stage .pkb-spot.foe .spr > img')].map((i) => getComputedStyle(i).opacity))).toEqual(['0', '0']);
+    await shot(page, 'beyond-101-stub');
+  });
+
+  test('floor 102: each head is its own window rig; with the rigs on, the windows keep still and the whole-dragon picture steps aside', async ({ page }) => {
+    await stubRive(page);
+    await boot(page, 100);
+    await intoBeyond(page, 102);
+    await page.waitForFunction(() => [...document.querySelectorAll('#pkb-stage .pkb-spot.foe')].every((s) => (window as any).FighterRive.state(s) === 'rive'), null, { timeout: 15_000 });
+    const sp = await spotsOf(page);
+    const byThird = await page.evaluate(() => [...document.querySelectorAll('#pkb-stage .pkb-spot.foe.head')].map((s) => [(/(?:^|\s)t(\d)/.exec(s.className) || [])[1], (window as any).FighterRive.idFor(s)]).sort());
+    expect(byThird).toEqual([['0', 'boss_102_fire'], ['1', 'boss_102_fang'], ['2', 'boss_102_smoke']]);
+    for (const [rig, mv] of [['boss_102_fire', 'firebreath'], ['boss_102_fang', 'maul'], ['boss_102_smoke', 'smokecloud']]) {
+      expect(await fireOn(page, sp.find((s) => s.rig === rig)!.id, mv)).toEqual([rig + ':mv_' + mv]);
+    }
+    const css = await page.evaluate(() => ({
+      heads: [...document.querySelectorAll('#pkb-stage .pkb-spot.head .spr > .ar-head')].map((h) => getComputedStyle(h).opacity),
+      base: getComputedStyle(document.querySelector('#pkb-stage .pkb2-dragonbase')!).opacity,
+      reach: (() => { const s = document.querySelector('#pkb-stage .pkb-spot.head') as HTMLElement; s.classList.add('atk-magic'); const a = getComputedStyle(s.querySelector('.spr')!).animationName; s.classList.remove('atk-magic'); return a; })(),
+    }));
+    expect(css).toEqual({ heads: ['0', '0', '0'], base: '0', reach: 'none' });
+    await shot(page, 'beyond-102-stub');
+  });
+
+  test('floor 103: the Dormant form is its own rig; at the first seal its rig plays the change, then the Awakened rig takes over and enters', async ({ page }) => {
+    await stubRive(page);
+    await boot(page, 100);
+    await intoBeyond(page, 103);
+    await page.waitForFunction((id) => (window as any).FighterRive.state(document.getElementById(id)) === 'rive', foeSpot, { timeout: 15_000 });
+    expect(await page.evaluate((id) => (window as any).FighterRive.idFor(document.getElementById(id)), foeSpot)).toBe('boss_103');
+    expect(await fireOn(page, foeSpot, 'shacklebash')).toEqual(['boss_103:mv_shacklebash']);
+    // the game swaps the picture, then reports the form change (app.js _pkbJuggEvolve)
+    const fired = await page.evaluate(() => {
+      const w = window as any, sp = document.getElementById('pkb-spot-b')!;
+      w.__rigs.forEach((r: any) => { r.fired.length = 0; });
+      sp.querySelector('.spr img')!.setAttribute('src', 'assets/arena/boss_103_2.webp');
+      w.BattleFeel.formChange(document.getElementById('pkb-stage'), { side: 'b', form: 1 });
+      return w.__rigs.filter((r: any) => !r.gone && /boss_/.test(r.src)).map((r: any) => (/(boss_\w+)\.riv/.exec(r.src) || [])[1] + ':' + r.fired.join(','));
+    });
+    expect(fired).toEqual(['boss_103:formChange']);
+    await page.waitForFunction(() => (window as any).__rigs.some((r: any) => /boss_103_2\.riv/.test(r.src)) && (window as any).FighterRive.state(document.getElementById('pkb-spot-b')) === 'rive', null, { timeout: 5_000 });
+    expect(await page.evaluate(() => (window as any).__rigs.filter((r: any) => !r.gone && /boss_/.test(r.src)).map((r: any) => (/(boss_\w+)\.riv/.exec(r.src) || [])[1] + ':' + r.fired.join(',')))).toEqual(['boss_103_2:intro']);
+    expect(await fireOn(page, foeSpot, 'earthbreaker')).toEqual(['boss_103_2:mv_earthbreaker']);
+  });
+
+  for (const fl of [101, 102, 103]) {
+    test(`floor ${fl}: the real runtime loads every rig with its contract and kit`, async ({ page }) => {
+      test.setTimeout(90_000);
+      const errs: string[] = [];
+      page.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });
+      page.on('pageerror', (e) => errs.push(String(e)));
+      await boot(page, 100);
+      await intoBeyond(page, fl);
+      await page.waitForFunction(() => [...document.querySelectorAll('#pkb-stage .pkb-spot.foe')].every((s) => (window as any).FighterRive.state(s) === 'rive'), null, { timeout: 20_000 });
+      const live = await page.evaluate(() => [...document.querySelectorAll('#pkb-stage .pkb-spot.foe')].map((s) => ({ id: (window as any).FighterRive.idFor(s), ins: (window as any).FighterRive._inputs(s).sort() })));
+      for (const f of live) {
+        const want = BEYOND.find((b) => b.id === f.id)!;
+        expect(f.ins).toEqual([...CONTRACT, ...BOSS_EXTRA, ...want.moves.map((m) => 'mv_' + m)].sort());
+      }
+      expect(live.map((f) => f.id).sort()).toEqual(BEYOND.filter((b) => b.floor === fl && (fl !== 103 || b.id === 'boss_103')).map((b) => b.id).sort());
+      await shot(page, 'beyond-' + fl);
+      if (fl === 103) {   // each later form's file loads with its own kit too (the picture swapped, the change reported)
+        for (const [form, id] of [[1, 'boss_103_2'], [2, 'boss_103_3'], [3, 'boss_103_4']] as [number, string][]) {
+          await page.evaluate(([n, pic]) => {
+            document.querySelector('#pkb-spot-b .spr img')!.setAttribute('src', 'assets/arena/' + pic + '.webp');
+            (window as any).BattleFeel.formChange(document.getElementById('pkb-stage'), { side: 'b', form: n });
+          }, [form, id] as [number, string]);
+          const want = [...CONTRACT, ...BOSS_EXTRA, ...BEYOND.find((b) => b.id === id)!.moves.map((m) => 'mv_' + m)].sort();
+          await page.waitForFunction((w) => { const s = document.getElementById('pkb-spot-b'); return (window as any).FighterRive.state(s) === 'rive' && JSON.stringify((window as any).FighterRive._inputs(s).sort()) === JSON.stringify(w); },
+            want, { timeout: 20_000 }).catch(() => {});
+          expect((await page.evaluate(() => (window as any).FighterRive._inputs(document.getElementById('pkb-spot-b')))).sort())
+            .toEqual([...CONTRACT, ...BOSS_EXTRA, ...BEYOND.find((b) => b.id === id)!.moves.map((m) => 'mv_' + m)].sort());
+          await shot(page, 'beyond-103-form' + (form + 1));
+        }
+      }
+      await keepTrading(page);
+      await tapMove(page);
+      await ready(page);
+      expect(errs.filter((e) => /rive|wasm/i.test(e))).toEqual([]);
+    });
+  }
+});
