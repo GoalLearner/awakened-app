@@ -1,0 +1,47 @@
+=== en-US, en-GB, en-AU, en-CA ===
+Streak cards, bosses that come alive, and mythics made equal.
+
+• Streak cards: hit 7, 14, 21 and 30 days in a row and a card pops up to mark it.
+• The Ascent's floors and bosses 10 to 90 now fight animated, with bigger intros and reactions.
+• Reverie and Vigil now match Nightfall: the same power, and each has its own strike that lands twice.
+• Every boss shows its rank, and the board tells you where more are waiting.
+• Going past your goal pays 10 XP per road: Walk on, Climb on, Well rested.
+• Bosses pay up to 100 XP, weekly bosses scale from E to S, and every won raid of the Grinning God pays 100 to each hunter who helped.
+• Every card background shows its art on the boards. Tap any hunter to see their card.
+• The Gatewarden hits harder. Holiday drops arrive right away. 7-hour nights now ask for 7h 15m.
+
+=== es-MX ===
+Tarjetas de racha, jefes que cobran vida y míticas al mismo nivel.
+
+• Tarjetas de racha: cumple 7, 14, 21 y 30 días seguidos y aparece una tarjeta para celebrarlo.
+• Los pisos del Ascent y los jefes del 10 al 90 ahora pelean animados, con entradas y reacciones más grandes.
+• Reverie y Vigil ahora igualan a Nightfall: el mismo poder, y cada una tiene su propio golpe que impacta dos veces.
+• Cada jefe muestra su rango, y la tabla te dice dónde esperan más.
+• Pasar tu meta da 10 XP por camino: Walk on, Climb on, Well rested.
+• Los jefes dan hasta 100 XP, los jefes semanales escalan de E a S, y cada incursión ganada contra el Grinning God da 100 a cada cazador que ayudó.
+• Cada fondo de tarjeta muestra su arte en las tablas. Toca a cualquier cazador para ver su tarjeta.
+• The Gatewarden golpea más fuerte. Los botines navideños llegan al momento. Las noches de 7 horas ahora piden 7 h 15 min.
+
+=== no ===
+Rekkekort, bosser som våkner til liv, og mytiske våpen på likt nivå.
+
+• Rekkekort: klarer du 7, 14, 21 og 30 dager på rad, dukker det opp et kort som markerer det.
+• Etasjene i Ascent og bossene fra 10 til 90 kjemper nå animert, med større intro og reaksjoner.
+• Reverie og Vigil er nå like sterke som Nightfall: samme kraft, og hver har sitt eget slag som treffer to ganger.
+• Hver boss viser rangen sin, og tavlen viser hvor flere venter.
+• Å gå forbi målet gir 10 XP per vei: Walk on, Climb on, Well rested.
+• Bosser gir opptil 100 XP, ukesbossene stiger fra E til S, og hvert vunnet raid mot Grinning God gir 100 til hver jeger som hjalp.
+• Hver kortbakgrunn viser bildet sitt på tavlene. Trykk på en jeger for å se kortet.
+• The Gatewarden slår hardere. Juledropp kommer med en gang. Netter på 7 timer krever nå 7 t 15 min.
+
+=== ja ===
+ストリークカード、動き出すボス、そして肩を並べた神話級武器。
+
+・ストリークカード：7日、14日、21日、30日連続を達成すると、記念のカードが表示されます。
+・Ascentの各フロアと10〜90階のボスがアニメーションで戦うように。登場シーンやリアクションも迫力アップ。
+・ReverieとVigilがNightfallと同等に：同じパワーで、それぞれ2回当たる専用の一撃を持ちます。
+・すべてのボスにランクを表示。まだ挑めるボスがどこにいるかもボードでわかります。
+・目標を超えると各ロードで10XP：Walk on、Climb on、Well rested。
+・ボスのXPは最大100。ウィークリーボスはEからSまで段階的に増え、Grinning Godのレイドに勝つたびに、協力したハンター全員に100。
+・すべてのカード背景がボードでもしっかり見えるように。ハンターをタップするとカードが開きます。
+・The Gatewardenの攻撃が強化。ホリデーのドロップはすぐに届きます。7時間の睡眠目標は7時間15分に。
