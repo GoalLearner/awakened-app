@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.6';   // 4.0.6 (W1497, Apple approved 4.0.5 on 2026-12-08 and closed its train). 4.0.5 (W1490, owner 2026-12-07 "once all is done raise the version and build 761"): co-op plays like the Ascent (W1488), cheaper E-B relic upgrades (W1489), holiday bosses 2 XP (W1487); 4.0.4 was approved, its train closed. 4.0.4 (W1458, owner 2026-12-05 "yes do a test build"): the battle feel test build (4.0.3 was approved, its train closed). 4.0.3 (W1453, owner 2026-12-04 "add the star prompt"): Apple's star sheet in the iOS app. 4.0.2 (W1448, owner 2026-12-04 "Yes build" 727 as 4.0.2): floor 103 eased, the Collection Log counts all 75 relics. 4.0.1 (W1432): floor 103, Eternal Form, the Ascent's music on by default. 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.6-w1518';   // 4.0.6
+  const APP_BUILD_TAG = '4.0.6-w1519';   // 4.0.6
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -31793,7 +31793,7 @@
   const _hrN = function (n) { try { return Math.round(Number(n) || 0).toLocaleString('en-US'); } catch (_) { return String(n); } };
   const _hrHM = function (n) { n = Math.max(0, Math.round(Number(n) || 0)); return Math.floor(n / 60) + 'h ' + String(n % 60).padStart(2, '0') + 'm'; };
   function _hrFmtVal(fmt, n) { return fmt === 'hm' ? _hrHM(n) : _hrN(n); }
-  function _hrUnit(fmt) { return fmt === 'min' ? ' min' : fmt === 'fl' ? ' flights' : fmt === 'hm' ? '' : ' steps'; }
+  function _hrUnit(fmt) { return fmt === 'min' ? ' min' : fmt === 'fl' ? ' flights' : fmt === 'kcal' ? ' calories' : fmt === 'hm' ? '' : ' steps'; }
   function _hrAsk(fmt, ask) { return fmt === 'hm' ? _sleepHrsTxt(Math.round(ask) / 60) : _hrN(ask) + _hrUnit(fmt); }   // W1497 — 435 min reads 7h 15m
   function _hrOrd(n) { n = n | 0; if (n <= 1) return 'First'; const s = (n % 100 >= 11 && n % 100 <= 13) ? 'th' : (['th', 'st', 'nd', 'rd'][n % 10] || 'th'); return n + s; }
   function _hrShort(name) { const m = /^The\s+(.+)$/i.exec(String(name || '').trim()); if (!m) return String(name || 'The boss'); const w = m[1].split(/\s+/); return 'The ' + w[w.length - 1]; }
@@ -31810,6 +31810,7 @@
     else if (cfg.flightThreshold) m = { key: 'flights_daily', ask: Number(cfg.flightThreshold), fmt: 'fl', label: 'Best day' };
     else if (cfg.sleepHours) return { key: 'sleep_hours_daily', ask: Math.round(Number(cfg.sleepHours) * 60), fmt: 'hm', label: 'Best night', scale: 60 };
     else if (cfg.workoutMinutes) m = { key: 'workout_daily', ask: Number(cfg.workoutMinutes), fmt: 'min', label: 'Best session' };
+    else if (cfg.activeEnergyKcal) m = { key: 'energy_daily', ask: Number(cfg.activeEnergyKcal), fmt: 'kcal', label: 'Best day' };   // W1519 — the calorie bosses show their count too
     if (!m) return null;
     const plan = typeof _bossTotalPlan === 'function' ? _bossTotalPlan(cfg) : null;
     if (plan && plan.n >= 2) { m.days = plan.n; m.ask = m.ask * plan.n; m.label = 'Best ' + plan.n + ' days'; }
@@ -35279,7 +35280,7 @@
         // standard rate, less during first-common protection).
         let dropped = _firstKill ? rollBossDrop(id, isBossHungered(id) ? { luck: HUNGER_LUCK_MULT } : undefined) : null;
         if (_firstKill && !dropped && state._was_red_gate === true) { try { dropped = rollBossDrop(id); } catch (_) {} }   // W869 — the seal's second roll
-        if (_firstKill) announceKillAndDrop(cfg, reward, dropped);
+        if (_firstKill) announceKillAndDrop(cfg, reward, dropped, { day: nightDate });   // W1519 — the night it fell (dated by the morning)
         // W847 (V1a) — this verified-kill path (sleep bosses: the most common
         // FIRST kill in the fleet) never armed the review or set firstBoss;
         // only the single-shot path did. Mirror it exactly — the boss-result
@@ -35406,7 +35407,7 @@
         if (_firstKill) { try { _ultOnBossKill(id); } catch (_) {} }      // W1183 — and the roll for an ultimate
         let dropped = _firstKill ? rollBossDrop(id, isBossHungered(id) ? { luck: HUNGER_LUCK_MULT } : undefined) : null;
         if (_firstKill && !dropped && state._was_red_gate === true) { try { dropped = rollBossDrop(id); } catch (_) {} }   // W869
-        if (_firstKill) announceKillAndDrop(cfg, reward, dropped);
+        if (_firstKill) announceKillAndDrop(cfg, reward, dropped, { day: dayDate });   // W1519 — the day it fell
         // W847 (V1a) — same firstBoss + review arm as the sleep path above:
         // the step-boss (Steel Wolf) is the fleet's other most-common first kill.
         if (_firstKill) {
