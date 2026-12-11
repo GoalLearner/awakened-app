@@ -15,6 +15,11 @@
  *     later one (counted at the start, so leaving early counts) one line; the act cards; an act change says its lines in
  *     order around its card; the vial offer box comes before the picker; after a pick all three contents show, then his
  *     answer and what it did; his last words before the result.
+ *   - W1527: the scenes between the lines: the Brutes crumble with him; A (the first vial: Venom Form), B (the second:
+ *     Many-Armed), C (the last: the dark, his two lines over it, his bar refilled, yours not) and the cracking at the
+ *     end; each ends in its act's state, a tap past its first 300 ms jumps there, reduced motion plays the crossfades,
+ *     and nothing of a scene (nodes or timers) is left after the fight or after EXIT in the middle of one; the Act I
+ *     layout (the Alchemist in front and largest, the Brutes behind him, clear of you, their badges apart).
  */
 import { test, expect, Page } from '@playwright/test';
 
@@ -332,4 +337,226 @@ test('W1526 — floor 104: his line when he wins, then the result', async ({ pag
   expect(LOG).toContain('A fine specimen. I will keep what is left.');
   await page.locator(B + ' [data-ar="next"]').click();
   await expect(page.locator(B + ' .pkb2-result .alch-card')).toHaveText('The Alchemist Endures', { timeout: 30_000 });
+});
+
+// ─── W1527 — the scenes ─────────────────────────────────────────────────────────────────────────────────────────────
+const CINE = B + ' .alch-cine';
+const cine = (page: Page) => sess(page, 'JSON.stringify(Arena._live.cine())').then((x) => JSON.parse(x as string));
+// tap through boxes and vials until the scene of this kind is up (true), or control comes back (false)
+const toScene = async (page: Page, kind: string) => {
+  for (let i = 0; i < 40; i++) {
+    await Promise.race([waitAny(page), page.locator(CINE + '.k-' + kind).waitFor({ timeout: 30_000 }).catch(() => {})]);
+    if (await page.locator(CINE + '.k-' + kind).count()) return true;
+    if (await page.locator(DLG).count()) { LOG.push((await page.locator(DLG + '.is-card').count()) ? await cardText(page) : ((await boxLine(page).textContent()) || '')); await nextBox(page); await page.waitForTimeout(150); continue; }
+    if (await page.locator(B + ' .alch-vials:not(.picked) .alch-vial').count()) { await page.waitForTimeout(200); await page.locator(B + ' .alch-vials .alch-vial').first().click(); continue; }
+    if (await page.locator(CINE).count()) { await page.waitForTimeout(150); continue; }   // another scene still playing
+    return false;
+  }
+  return false;
+};
+const toAct1 = async (page: Page) => {
+  await boot(page, 103);
+  await openTower(page);
+  await startFight(page);
+  await page.locator(B + ' .pkb2-intro').click();
+  await settle(page);
+  await calm(page);
+};
+// a blow, again until the scene of this kind is up
+const blowTo = async (page: Page, frac: number, kind: string, hp = 1) => {
+  for (let i = 0; i < 6; i++) {
+    await calm(page, hp);
+    await blow(page, frac);
+    await page.locator(MOVES).first().waitFor({ state: 'detached', timeout: 3_000 }).catch(() => {});   // the round has begun
+    if (await toScene(page, kind)) return;
+  }
+  throw new Error('no scene ' + kind);
+};
+const tag = (page: Page) => page.locator(B + ' #pkb-plate-b .pkb2-tag');
+const art = (page: Page) => page.locator(B + ' #pkb-spot-b .spr img');
+
+test.describe('W1527 — floor 104 scenes', () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+
+  test('Act I: the Alchemist in front and largest, the Brutes behind him and clear of you, the badges apart; the matchup shows all three', async ({ page }) => {
+    test.setTimeout(120_000);
+    await boot(page, 103);
+    await openTower(page);
+    await page.locator(B + ' #tw-hero [data-ar="fight"][data-floor="104"]').click();
+    await expect(page.locator(B + ' .mx-portrait.foe.alch .mx-alch img')).toHaveCount(3);
+    await expect(page.locator(B + ' .mx-portrait.foe.alch .mx-alch img.m')).toHaveAttribute('src', /boss_104\.webp/);
+    await page.locator(B + ' [data-ar="introgo"]').click();
+    await page.locator(B + ' .pkb2-intro').click();
+    await settle(page);
+    await page.waitForTimeout(700);
+    const g = JSON.parse(await page.evaluate(() => {
+      const drawn = (spot: Element | null) => { const im = spot && spot.querySelector('.spr img') as HTMLImageElement; if (!im || !im.naturalWidth) return null; const b = im.getBoundingClientRect(); const a = im.naturalWidth / im.naturalHeight; let w = b.width, h = b.height; if (w / h > a) w = h * a; else h = w / a; return { x: b.left + (b.width - w) / 2, y: b.bottom - h, w, h }; };
+      const R = (el: Element) => { const r = el.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height }; };
+      return JSON.stringify({
+        you: drawn(document.querySelector('#arena-body .pkb-spot.you')),
+        foes: [0, 1, 2].map((i) => drawn(document.querySelector('#arena-body .pkb-spot.duo[data-fi="' + i + '"]'))),
+        badges: Array.from(document.querySelectorAll('#arena-body .pkb2-intent:not(.hidden)')).map(R),
+        exit: R(document.getElementById('arena-close') as Element), vw: innerWidth, vh: innerHeight,
+      });
+    }) as string);
+    type Box = { x: number; y: number; w: number; h: number };
+    const hit = (a: Box, b: Box) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+    const [al, h1, h2] = g.foes as Box[];
+    expect(al && h1 && h2).toBeTruthy();
+    for (const f of [al, h1, h2]) expect(f.x + f.w).toBeGreaterThan(0);                        // all three on the screen
+    expect(al.w * al.h).toBeGreaterThan(h1.w * h1.h);                                          // he is the largest
+    expect(al.w * al.h).toBeGreaterThan(h2.w * h2.h);
+    expect(h1.y).toBeLessThan(al.y); expect(h2.y).toBeLessThan(al.y);                          // the Brutes stand behind (higher)
+    for (const f of [al, h1, h2]) expect(hit(f, g.you)).toBe(false);                           // none over you
+    expect(g.badges.length).toBe(3);
+    for (const b of g.badges as Box[]) {
+      expect(b.x).toBeGreaterThanOrEqual(0); expect(b.y).toBeGreaterThanOrEqual(0);
+      expect(b.x + b.w).toBeLessThanOrEqual(g.vw); expect(b.y + b.h).toBeLessThanOrEqual(g.vh);
+      expect(hit(b, g.exit)).toBe(false);
+    }
+    const bs = g.badges as Box[];
+    for (let i = 0; i < bs.length; i++) for (let j = i + 1; j < bs.length; j++) expect(hit(bs[i], bs[j])).toBe(false);
+  });
+
+  test('the scenes play at their moments and end in their act: Venom, Many-Armed, the Last Vial on a full bar (yours kept), then the cracking', async ({ page }) => {
+    test.setTimeout(300_000);
+    LOG.length = 0;
+    const errs: string[] = [];
+    page.on('pageerror', (e) => errs.push(String(e)));
+    await toAct1(page);
+    // the Alchemist goes down; the Brutes crumble with him; his line; then scene A
+    await page.evaluate(() => {   // count the Brutes that crumble (their spots go with the act change)
+      const w = window as any; w.__crumbled = new Set();
+      const mo = new MutationObserver(() => document.querySelectorAll('#arena-body .pkb-spot.duo.crumble').forEach((x) => w.__crumbled.add(x.getAttribute('data-fi'))));
+      mo.observe(document.getElementById('arena-body') as HTMLElement, { attributes: true, attributeFilter: ['class'], subtree: true });
+    });
+    await blowTo(page, 0, 'a');
+    expect(await page.evaluate(() => Array.from((window as any).__crumbled).sort())).toEqual(['1', '2']);   // both Brutes, with him
+    expect(LOG[LOG.length - 1]).toBe('Not yet. I saved three for myself.');
+    await expect(page.locator(CINE + ' .ac-lb')).toHaveCount(2);                                  // the letterbox
+    await expect(page.locator(CINE + ' .ac-art.a1')).toHaveAttribute('src', /boss_104\.webp/);   // his Act I art, then...
+    const pA = (await A(page)).pHP;
+    await expect(page.locator(CINE + '.broke')).toHaveCount(1, { timeout: 4_000 });             // the glass breaks in his hand
+    await expect(page.locator(CINE + '.swapped')).toHaveCount(1, { timeout: 4_000 });           // ...the Venom Form
+    await expect(page.locator(CINE)).toHaveCount(0, { timeout: 4_000 });
+    await expect(page.locator(DLG + '.is-card .dlg-num')).toHaveText('Act II');                  // then the card
+    await expect(tag(page)).toHaveText('VENOM FORM');
+    await expect(art(page)).toHaveAttribute('src', /boss_104_2\.webp/);
+    expect((await A(page)).pHP).toBe(pA);
+    expect((await cine(page)).timers).toBe(0);
+    await settle(page);
+
+    // scene B at the seal: the Many-Armed Form
+    await blowTo(page, 0.5, 'b');
+    expect(LOG[LOG.length - 1]).toBe('More. I need more.');
+    await expect(page.locator(CINE + '.swapped')).toHaveCount(1, { timeout: 5_000 });
+    await expect(page.locator(CINE)).toHaveCount(0, { timeout: 4_000 });
+    await expect(page.locator(DLG + '.is-card .dlg-title')).toHaveText('The Second Vial');
+    await expect(tag(page)).toHaveText('MANY-ARMED FORM');
+    await expect(art(page)).toHaveAttribute('src', /boss_104_3\.webp/);
+    await settle(page);
+
+    // scene C at 0: the dark, one flask, his two lines over it; then he rises on a full bar; yours is kept
+    await blowTo(page, 0, 'c', 0.5);
+    const pC = (await A(page)).pHP;
+    await expect(page.locator(CINE + '.k-c .ac-vial')).toHaveCount(1);
+    await expect(boxLine(page)).toHaveText('You thought I would leave one unused?', { timeout: 6_000 });
+    await expect(page.locator(CINE + '.k-c')).toHaveCount(1);                                    // the dark stays under the box
+    await nextBox(page);
+    await expect(boxLine(page)).toHaveText('This one, I made for you.');
+    await nextBox(page);
+    await expect(page.locator(CINE + '.k-c.core')).toHaveCount(1, { timeout: 4_000 });          // the flask in his chest
+    await expect(page.locator(B + ' #pkb-plate-b.alch-refill')).toHaveCount(1, { timeout: 6_000 });   // his bar fills before your eyes
+    await expect(page.locator(DLG + '.is-card .dlg-num')).toHaveText('Act III', { timeout: 6_000 });
+    await expect(page.locator(DLG + '.is-card .dlg-tip')).toHaveText('His health is full again. Yours is not.');
+    const a3 = await A(page);
+    expect([a3.act, a3.bHP, a3.pHP]).toEqual([3, a3.bMax, pC]);
+    await expect(page.locator(B + ' #pkb-num-b')).toContainText(String(Math.round(a3.bMax)));
+    await expect(tag(page)).toHaveText('LAST VIAL FORM');
+    await expect(art(page)).toHaveAttribute('src', /boss_104_4\.webp/);
+    await expect(page.locator(CINE)).toHaveCount(0);
+    await settle(page);
+
+    // the killing blow: his core cracks, he sinks, his last words, the result; nothing of the scenes is left
+    await blowTo(page, 0, 'v');
+    await expect(page.locator(B + ' .alch-vic')).toHaveCount(1, { timeout: 2_000 });
+    await expect(boxLine(page)).toHaveText('The Architect... will not be so kind.', { timeout: 6_000 });
+    for (let i = 0; i < 8 && !(await page.locator(B + ' .pkb2-result').count()); i++) {
+      if (await page.locator(B + ' [data-ar="next"]').count()) { await page.locator(B + ' [data-ar="next"]').click(); continue; }
+      await settle(page);
+    }
+    await expect(page.locator(B + ' .pkb2-result')).toContainText('FLOOR CLEARED', { timeout: 30_000 });
+    expect(await cine(page)).toEqual({ on: false, kind: '', timers: 0, nodes: 0 });
+    await expect(page.locator(B + ' .alch-vic, ' + CINE)).toHaveCount(0);
+    expect(errs).toEqual([]);
+  });
+
+  test('a tap past the first 300 ms jumps to the end; reduced motion plays the crossfades', async ({ page }) => {
+    test.setTimeout(300_000);
+    const errs: string[] = [];
+    page.on('pageerror', (e) => errs.push(String(e)));
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await toAct1(page);
+    // A: reduced motion; a tap the moment it shows does nothing, a tap after 300 ms ends it in the Venom Form
+    await page.evaluate(() => {
+      const mo = new MutationObserver(() => { const c = document.querySelector('#arena-body .alch-cine') as HTMLElement; if (!c) return; mo.disconnect(); c.click(); (window as any).__early = !!document.querySelector('#arena-body .alch-cine'); });
+      mo.observe(document.getElementById('arena-body') as HTMLElement, { childList: true, subtree: true });
+    });
+    await blowTo(page, 0, 'a');
+    expect(await page.evaluate(() => (window as any).__early)).toBe(true);
+    await expect(page.locator(CINE + '.rm')).toHaveCount(1);
+    await page.waitForTimeout(320);
+    await page.locator(CINE).click({ position: { x: 20, y: 300 } });
+    await expect(page.locator(CINE)).toHaveCount(0, { timeout: 500 });
+    await expect(page.locator(DLG + '.is-card .dlg-num')).toHaveText('Act II');
+    await expect(tag(page)).toHaveText('VENOM FORM');
+    await expect(art(page)).toHaveAttribute('src', /boss_104_2\.webp/);
+    expect((await cine(page)).timers).toBe(0);
+    await settle(page);
+    // B: reduced motion, left to play: a crossfade, no flash, done in under 3 s
+    await blowTo(page, 0.5, 'b');
+    await expect(page.locator(CINE + '.rm')).toHaveCount(1);
+    expect(await page.evaluate(() => getComputedStyle(document.querySelector('#arena-body .alch-cine .ac-flash') as Element).animationName)).toBe('none');
+    const t0 = Date.now();
+    await expect(page.locator(CINE)).toHaveCount(0, { timeout: 4_000 });
+    expect(Date.now() - t0).toBeLessThan(3_200);
+    await expect(tag(page)).toHaveText('MANY-ARMED FORM');
+    await settle(page);
+    // C: a tap in the dark goes to his lines; a tap after them ends it: his bar full, yours kept
+    await blowTo(page, 0, 'c', 0.5);
+    const pC = (await A(page)).pHP;
+    await page.waitForTimeout(350);
+    await page.locator(CINE).click({ position: { x: 20, y: 300 } });
+    await expect(boxLine(page)).toHaveText('You thought I would leave one unused?', { timeout: 2_000 });
+    await nextBox(page);
+    await expect(boxLine(page)).toHaveText('This one, I made for you.');
+    await nextBox(page);
+    await page.waitForTimeout(350);
+    await page.locator(CINE).click({ position: { x: 20, y: 300 } });
+    await expect(page.locator(DLG + '.is-card .dlg-num')).toHaveText('Act III', { timeout: 2_000 });
+    await expect(page.locator(CINE)).toHaveCount(0);
+    const a3 = await A(page);
+    expect([a3.act, a3.bHP, a3.pHP]).toEqual([3, a3.bMax, pC]);
+    await expect(tag(page)).toHaveText('LAST VIAL FORM');
+    expect((await cine(page)).timers).toBe(0);
+    expect(errs).toEqual([]);
+  });
+
+  test('EXIT in the middle of a scene leaves nothing behind', async ({ page }) => {
+    test.setTimeout(180_000);
+    const errs: string[] = [];
+    page.on('pageerror', (e) => errs.push(String(e)));
+    page.on('dialog', (d) => d.accept());
+    await toAct1(page);
+    await blowTo(page, 0, 'a');
+    await page.waitForTimeout(900);
+    expect((await cine(page)).timers).toBeGreaterThan(0);
+    await page.evaluate(() => (document.getElementById('arena-close') as HTMLElement).click());
+    await expect(page.locator(B + ' #tw-hero')).toBeVisible({ timeout: 10_000 });
+    expect(await cine(page)).toEqual({ on: false, kind: '', timers: 0, nodes: 0 });
+    await page.waitForTimeout(4_500);                                                            // past where the scene would have ended
+    await expect(page.locator(CINE + ', ' + B + ' .alch-vic, ' + B + ' .dlg')).toHaveCount(0);
+    await expect(page.locator(B + ' #tw-hero')).toBeVisible();
+    expect(errs).toEqual([]);
+  });
 });

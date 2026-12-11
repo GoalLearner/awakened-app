@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.7';   // 4.0.7 (W1525, Apple approved 4.0.6 on 2026-12-11 and closed its train). 4.0.6 (W1497, Apple approved 4.0.5 on 2026-12-08 and closed its train). 4.0.5 (W1490, owner 2026-12-07 "once all is done raise the version and build 761"): co-op plays like the Ascent (W1488), cheaper E-B relic upgrades (W1489), holiday bosses 2 XP (W1487); 4.0.4 was approved, its train closed. 4.0.4 (W1458, owner 2026-12-05 "yes do a test build"): the battle feel test build (4.0.3 was approved, its train closed). 4.0.3 (W1453, owner 2026-12-04 "add the star prompt"): Apple's star sheet in the iOS app. 4.0.2 (W1448, owner 2026-12-04 "Yes build" 727 as 4.0.2): floor 103 eased, the Collection Log counts all 75 relics. 4.0.1 (W1432): floor 103, Eternal Form, the Ascent's music on by default. 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.7-w1526';   // 4.0.7
+  const APP_BUILD_TAG = '4.0.7-w1527';   // 4.0.7
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -19155,7 +19155,8 @@
                            if (o.STAT_RETUNE_TOP != null) STAT_RETUNE_TOP = o.STAT_RETUNE_TOP; if (o.STAT_RETUNE_EXP != null) STAT_RETUNE_EXP = o.STAT_RETUNE_EXP;   // stats that matter
                            if (o.DRAGON_KITS) o.DRAGON_KITS.forEach((k, i) => { if (k && ASCENT_DRAGON[i]) ASCENT_DRAGON[i].kit = k.slice(); }); if (o.DRAGON_ARCHS) o.DRAGON_ARCHS.forEach((a, i) => { if (a && ASCENT_DRAGON[i]) ASCENT_DRAGON[i].arch = a; }); },   // dev-only: the balance sim's dials (W1344: the duo's · W1348: the dragon's)
                          lib: (id) => (ARENA_MOVE_LIB[id] ? Object.assign({ id }, ARENA_MOVE_LIB[id]) : null) },
-      _live:           { sess: () => _arSess, paint: () => { try { const s = _arSess; if (s && s._duo) { s.foes.map((x, k) => k).filter((k) => k !== s.target).concat([s.target]).forEach((i) => { _pkbBindFoe(i); _pkbHPm.b = s.bHP; _pkbSetHP('b', s.bHP, false); _pkbChips('b'); const sp = _pkbEl('pkb-spot-b'), pl = _pkbEl('pkb-plate-b'); [sp, pl].forEach((el) => { if (el) { el.classList.toggle('ko', !!s.foes[i].dead); el.classList.toggle('enraged', !!s.foes[i].enraged); } }); }); _pkbHPm.p = s.pHP; _pkbSetHP('p', s.pHP, false); _pkbTargetPaint(); _pkbIntentPaint(); } else if (s) { _pkbHPm = { p: s.pHP, b: s.bHP }; _pkbSetHP('p', s.pHP, false); _pkbSetHP('b', s.bHP, false); } _pkbHudPaint(); _pkbRefreshMoves(); } catch (_) {} } },   // W1344 — both monsters   // W1135 debug: the open fight (paint = resync the screen to the session)
+      _live:           { cine: () => ({ on: !!_alchCine, kind: _alchCine ? _alchCine.kind : '', timers: _alchCine ? _alchCine.ids.size : 0, nodes: document.querySelectorAll('.alch-cine, .alch-vic').length }),   // W1527 — floor 104's scene (QA)
+                         sess: () => _arSess, paint: () => { try { const s = _arSess; if (s && s._duo) { s.foes.map((x, k) => k).filter((k) => k !== s.target).concat([s.target]).forEach((i) => { _pkbBindFoe(i); _pkbHPm.b = s.bHP; _pkbSetHP('b', s.bHP, false); _pkbChips('b'); const sp = _pkbEl('pkb-spot-b'), pl = _pkbEl('pkb-plate-b'); [sp, pl].forEach((el) => { if (el) { el.classList.toggle('ko', !!s.foes[i].dead); el.classList.toggle('enraged', !!s.foes[i].enraged); } }); }); _pkbHPm.p = s.pHP; _pkbSetHP('p', s.pHP, false); _pkbTargetPaint(); _pkbIntentPaint(); } else if (s) { _pkbHPm = { p: s.pHP, b: s.bHP }; _pkbSetHP('p', s.pHP, false); _pkbSetHP('b', s.bHP, false); } _pkbHudPaint(); _pkbRefreshMoves(); } catch (_) {} } },   // W1344 — both monsters   // W1135 debug: the open fight (paint = resync the screen to the session)
     };
   } catch (_) {}
 
@@ -19178,7 +19179,7 @@
   let _arFlawless  = false;   // W216 — true when this fight is a ≥2× clean-sweep stomp (one-hit KO reveal)
   let _arSess      = null;    // W229 — interactive fight session (pick-a-move per round)
 
-  function _arClearTimers() { _arTimers.forEach(t => { try { clearTimeout(t); } catch (_) {} }); _arTimers = []; }
+  function _arClearTimers() { _arTimers.forEach(t => { try { clearTimeout(t); } catch (_) {} }); _arTimers = []; try { _alchCineKill(); } catch (_) {} }   // W1527 — and floor 104's scene with them
   function _arAfter(ms, fn) { const id = setTimeout(fn, ms); _arTimers.push(id); return id; }
   function _arReduceMotion() {
     try { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (_) { return false; }
@@ -20036,6 +20037,12 @@
     // a paused frame loop (a hidden page) must never leave the base number showing
     setTimeout(function () { if (_mxRaf && el.isConnected) { try { cancelAnimationFrame(_mxRaf); } catch (_) {} done(); } }, 1500);
   }
+  // W1527 — floor 104's matchup portrait: the Alchemist (Act I) as the main picture, the Hitter and the Shield small and
+  // darker behind him at either side.
+  function _mxAlchArt(F) {
+    const m = (F && F._duo) || ASCENT_ALCH, art = (k) => esc(((m[k] || ASCENT_ALCH[k]) || {}).art || '');
+    return '<span class="mx-alch"><img class="b b1" src="' + art(1) + '" alt=""><img class="b b2" src="' + art(2) + '" alt=""><img class="m" src="' + art(0) + '" alt=""></span>';
+  }
   function _mxRender(boss, opts) {
     opts = opts || {};   // W1062 — { panel: open the boosts panel, still: no count-up, no sting }
     _arView = boss ? 'bossintro' : 'vs';
@@ -20063,7 +20070,7 @@
           '<div class="mx-fighter you"><div class="mx-portrait you">' + (avatar ? '<img src="' + esc(avatar) + '" alt="">' : '') + '</div>' +
             '<div class="mx-name">' + esc(P.name) + '</div>' + (_ARENA_TYPES_ON ? '<span class="mx-tag">' + esc(paLabel.toUpperCase()) + '</span>' : '') + '</div>' +
           '<div class="mx-vs">VS</div>' +
-          '<div class="mx-fighter foe"><div class="mx-portrait foe">' + _arFoeArt(F, boss) + '</div>' +
+          '<div class="mx-fighter foe"><div class="mx-portrait foe' + (F.isAlch ? ' alch' : '') + '">' + (F.isAlch ? _mxAlchArt(F) : _arFoeArt(F, boss)) + '</div>' +   // W1527 — floor 104: him, his Brutes small behind
             '<div class="mx-name">' + esc(F.name) + '</div>' + (boss || _ARENA_TYPES_ON ? '<span class="mx-tag">' + (boss ? 'BOSS' : '') + (_ARENA_TYPES_ON ? (boss ? ' · ' : '') + esc(String(F.archetype || '').toUpperCase()) : '') + '</span>' : '') + '</div>' +
         '</div>' +
         (eff.label ? '<div class="mx-read' + (eff.key === 'super' ? ' super' : eff.key === 'weak' ? ' weak' : '') + '">' + esc(eff.label) + '</div>' : '') +   // no types, no read
@@ -21433,6 +21440,7 @@
       void el.offsetWidth; el.classList.add('pop');
     });
     if (s._dragon) _pkbHeadBadgesPlace();
+    else if (s._alch) _pkbAlchBadgesPlace();   // W1527 — Act I: each over its own foe
   }
   // W1348 — each head's badge over that head: its window's spot, the picture's width behind it, the head's point in it.
   function _pkbHeadBadgesPlace() {
@@ -21661,6 +21669,7 @@
   // The act's own lines ride on its event (set in _pkbPlay): Act II says its second line after its card, the second vial
   // one line before its card and one after, Act III both lines before its card.
   function _pkbAlchScript(q) {
+    let lc = null; q.forEach((x) => { if (x.t === 'fall' && x.collapse) lc = x; }); if (lc) lc._lastCollapse = true;   // W1527 — the line after the last Brute
     for (let k = 0; k < q.length; k++) {
       const e = q[k];
       const key = e.t === 'act' ? (e.act === 2 ? 'act1End' : 'act3') : e.t === 'evolve' ? 'secondVial' : '';
@@ -21674,15 +21683,17 @@
   }
   function _pkbAlchMoment(e, next) {
     const s = _arSess, live = () => _arSess === s && _arView === 'battle';
-    const before = _pkbDlgQ.splice(0).concat((e._before || []).map((t) => ({ text: t })));
+    const last = e.t === 'act' && e.act === 3;   // W1527 — Act III's two lines are said inside its scene, over the dark
+    const before = _pkbDlgQ.splice(0).concat(last ? [] : (e._before || []).map((t) => ({ text: t })));
+    const card = () => {
+      if (!live()) return;
+      const c = { card: true, title: e.t === 'act' ? e.title : e.line, tip: e.tip || '' };
+      _pkbAlchSay([c].concat((e._after || []).map((t) => ({ text: t })))).then(() => { if (live()) next(); });
+    };
     _pkbAlchSay(before).then(() => {
       if (!live()) return;
-      if (e.t === 'act') _pkbAlchAct(e); else _pkbAlchEvolve(e);
-      _pkbHold(750, () => {
-        if (!live()) return;
-        const card = { card: true, title: e.t === 'act' ? e.title : e.line, tip: e.tip || '' };
-        _pkbAlchSay([card].concat((e._after || []).map((t) => ({ text: t })))).then(() => { if (live()) next(); });
-      });
+      // W1527 — the scene between his line and the act's card: the first vial (A), the second (B), the last (C)
+      (last ? _alchSceneLast(e) : _alchSceneVial(e, e.t === 'act' ? 'a' : 'b')).then(() => _pkbHold(250, card));
     });
   }
   // The flash and the shake of a change (his colour).
@@ -21699,13 +21710,17 @@
   }
   // W1525 — floor 104's acts. Act II: the three slots give way to one foe (the screen is rebuilt as a 1v1, as if the
   // fight began there); Act III: the same spot, a new portrait and a fresh bar. (W1526: the card and lines are the box's.)
-  function _pkbAlchAct(e) {
+  // W1527 — quiet: a scene plays the change (its own flash and sound; Act III's bar refills when the scene leaves).
+  function _pkbAlchAct(e, quiet) {
     const s = _arSess, m = _arMatchup;
     if (!s || !m) return;
     if (e.act === 2) {
       _pkbAlchDuo = false; _pkbBound = 0; _pkbOthers = {};
       const pHP = _pkbHPm.p;
+      const keep = Array.from(document.querySelectorAll('#arena-body .alch-cine'));   // W1527 — the scene rides over the rebuild
+      keep.forEach((k) => { try { k.remove(); } catch (_) {} });
       _arSet(_pkb2Html(_pkbStageOpts(s, m)));
+      { const nr = _pkb2Root(); if (nr) keep.forEach((k) => nr.appendChild(k)); }
       _pkbHPm = { p: pHP, b: e.bHP };
       _pkbGhostFrac.p = 1; _pkbGhostFrac.b = 1; _pkbLastStand.b = false; _pkbEffShown.b = false;
       _pkbSetHP('p', pHP, false); _pkbSetHP('b', e.bHP, false);
@@ -21721,21 +21736,374 @@
       const spot = _pkbEl('pkb-spot-b'), plate = _pkbEl('pkb-plate-b');
       if (spot && e.art) { const im = spot.querySelector('.spr img'); if (im) im.src = e.art; }
       if (plate) { const tg = plate.querySelector('.pkb2-tag'); if (tg) tg.textContent = String(e.tag || e.form || '').toUpperCase(); }
-      _pkbHPm.b = e.bHP; _pkbSetHP('b', e.bHP, true); _pkbChips('b');
+      if (!quiet) { _pkbHPm.b = e.bHP; _pkbSetHP('b', e.bHP, true); }
+      _pkbChips('b');
     }
     if (e.art) _pkbAlchArt = e.art;
     try { _ascAlchMusic(e.act); } catch (_) {}
-    _pkbAlchFlash(e.act === 3 ? 2 : 1);
+    if (!quiet) _pkbAlchFlash(e.act === 3 ? 2 : 1);
   }
   // The second vial (Act II's seal at half): the Many-Armed Form's portrait and tag; the card and lines are the box's.
-  function _pkbAlchEvolve(e) {
+  function _pkbAlchEvolve(e, quiet) {
     const spot = _pkbEl('pkb-spot-b'), plate = _pkbEl('pkb-plate-b');
     if (spot && e.art) { const im = spot.querySelector('.spr img'); if (im) im.src = e.art; }
     if (plate) { const tg = plate.querySelector('.pkb2-tag'); if (tg) tg.textContent = String(e.tag || e.form || '').toUpperCase(); }
-    if (e.bHP != null) { _pkbHPm.b = e.bHP; _pkbSetHP('b', e.bHP, true); }
+    if (e.bHP != null) { _pkbHPm.b = e.bHP; _pkbSetHP('b', e.bHP, !quiet); }
     _pkbChips('b', true);
     if (e.art) _pkbAlchArt = e.art;
-    _pkbAlchFlash(Math.max(0, (e.stage | 0) - 1));
+    if (!quiet) _pkbAlchFlash(Math.max(0, (e.stage | 0) - 1));
+  }
+  // ── W1527 — FLOOR 104'S SCENES (owner 2026-12-11: "cinematic and easy to follow"). Between his line and the act's card:
+  // A the first vial (Act I → the Venom Form), B the second (→ the Many-Armed Form), C the last (Act II's 0 → the Last
+  // Vial Form, in the dark, his two lines in the box over it); and a small beat on the killing blow (his core cracks, he
+  // sinks). One layer over the battle screen (.alch-cine, under the dialogue box): his painting is copied into it, carried
+  // from where he stands to the middle and back. Transform and opacity only; every timer goes through _alchAt, so a kill
+  // (_alchCineKill, also run by _arClearTimers: EXIT, a new screen) clears them with the layer. A tap after the first
+  // 300 ms jumps a scene to its end state. Reduced motion: fades only (no travel, shake, flash or cracks).
+  const ALCH_CINE_GUARD_MS = 300;
+  const _ALCH_ART = {   // each painting's shape (width / height) and its points (shares of the picture)
+    'assets/arena/boss_104.webp':   { ar: 890 / 900, hand: [0.86, 0.72], mouth: [0.452, 0.182], head: 0.47 },
+    'assets/arena/boss_104_2.webp': { ar: 864 / 900, hand: [0.89, 0.7], mouth: [0.478, 0.19] },
+    'assets/arena/boss_104_3.webp': { ar: 897 / 900, mouth: [0.466, 0.165], chest: [0.5, 0.33] },
+    'assets/arena/boss_104_4.webp': { ar: 729 / 900, chest: [0.473, 0.415] },
+    'assets/arena/boss_104_hitter.webp': { ar: 865 / 900, head: 0.42 },
+    'assets/arena/boss_104_shield.webp': { ar: 794 / 900, head: 0.5 },
+  };
+  // The cracks that spread over him (0-100 both ways over his painting, the chest at 50,36), clipped to his shape.
+  const _ALCH_CRACKS = ['M50 36 L47.5 32 L48.5 29 L45 25 L46 21 L42.5 17 L43 13', 'M50 36 L53 33 L55.5 33.5 L58 29 L61.5 28 L63 24 L67 21',
+    'M50 36 L46 37.5 L43 36.5 L39.5 39.5 L35 39 L31 42.5 L27 42', 'M50 36 L54 38 L57.5 37.5 L60 41 L64.5 42 L67 46 L72 47.5',
+    'M50 36 L49 40 L51 43.5 L49.5 48 L52 52 L50.5 57 L52.5 62', 'M50 36 L52.5 42 L56 46 L56.5 51 L60 55 L60.5 60 L64 65',
+    'M50 36 L47 42 L44.5 46 L45 51 L41.5 55 L41 60 L37.5 65', 'M45 25 L41 23 L39.5 19', 'M61.5 28 L64.5 30.5 L67 29', 'M39.5 39.5 L37 35.5',
+    'M64.5 42 L67.5 39', 'M51 43.5 L47 46 L45.5 45', 'M56.5 51 L59.5 49', 'M45 51 L41 50 L39 52'];
+  let _alchCine = null;   // the scene playing: { el, kind, ids, hid, root, ... }
+  function _alchCineKill() {
+    const c = _alchCine; if (!c) return;
+    _alchCine = null;
+    c.ids.forEach((id) => { try { clearTimeout(id); } catch (_) {} }); c.ids.clear();
+    try { c.el.remove(); } catch (_) {}
+    c.hid.forEach((sp) => { try { sp.style.visibility = ''; } catch (_) {} });
+    if (c.slow) { try { c.slow(); } catch (_) {} }
+  }
+  // The layer leaves the screen but the scene goes on (its last timers: Act III's refill).
+  function _alchCineDrop(c) {
+    try { c.el.remove(); } catch (_) {}
+    c.hid.forEach((sp) => { try { sp.style.visibility = ''; } catch (_) {} }); c.hid.length = 0;
+  }
+  function _alchAt(c, ms, fn) {
+    const id = _arAfter(ms, () => { c.ids.delete(id); if (_alchCine !== c) return; try { fn(); } catch (_) {} });
+    c.ids.add(id);
+    return id;
+  }
+  function _alchHide(c, sp) { if (sp && c.hid.indexOf(sp) === -1) { sp.style.visibility = 'hidden'; c.hid.push(sp); } }
+  // Where a painting is drawn inside its box (contain, bottom-centred).
+  function _alchFit(b, ar) {
+    let w = b.width, h = b.height;
+    if (w / h > ar) w = h * ar; else h = w / ar;
+    return { left: b.left + (b.width - w) / 2, top: b.top + b.height - h, width: w, height: h };
+  }
+  // A spot's painting on the screen, relative to `to` (a rect); ar: the painting's shape when it has not loaded yet.
+  function _alchDrawn(spot, to, ar) {
+    const im = spot && spot.querySelector('.spr img'); if (!im) return null;
+    const b = im.getBoundingClientRect(); if (!b.width || !b.height) return null;
+    const a = (im.naturalWidth && im.naturalHeight) ? im.naturalWidth / im.naturalHeight : (ar || 1);
+    const r = _alchFit({ left: b.left - (to ? to.left : 0), top: b.top - (to ? to.top : 0), width: b.width, height: b.height }, a);
+    return r;
+  }
+  function _alchPt(r, p) { return [r.left + r.width * p[0], r.top + r.height * p[1]]; }
+  // The transform that puts the figure (its box `fig`, its painting drawn at `d`) where the painting stands at `r`.
+  function _alchFlip(fig, d, r) {
+    const k = r.height / d.height;
+    return 'translate(' + (r.left - fig.left - k * (d.left - fig.left)).toFixed(1) + 'px,' + (r.top - fig.top - k * (d.top - fig.top)).toFixed(1) + 'px) scale(' + k.toFixed(4) + ')';
+  }
+  // The scene's flask: the picker's, with a lighter core in the liquid (its glow is its own colour, inside the glass).
+  function _alchCineVialSvg() { return _alchVialSvg().replace('<path class="av-shine"', '<ellipse class="av-glow" cx="40" cy="92" rx="17" ry="10.5"/><path class="av-shine"'); }
+  // The Alchemist on the field: Act I's front spot, else the one foe.
+  function _alchFoeSpot() { return document.querySelector('#arena-body .pkb-spot.duo[data-fi="0"]') || _pkbEl('pkb-spot-b'); }
+  // The layer. from/to: his paintings (none: a bare tap layer). o.bars: the letterbox.
+  function _alchCineMount(kind, from, to, o) {
+    _alchCineKill();
+    const root = _pkb2Root(); if (!root) return null;
+    o = o || {};
+    const RM = _arReduceMotion(), W = root.clientWidth || 390, H = root.clientHeight || 760;
+    const side = Math.min(W * 0.94, H * 0.47);
+    const fig = { left: (W - side) / 2, top: (H - side) / 2 - H * 0.035, width: side, height: side };
+    const A = _ALCH_ART[from] || { ar: 1 }, B = _ALCH_ART[to] || { ar: 1 };
+    const da = _alchFit(fig, A.ar), rel = (r) => ({ left: r.left - fig.left, top: r.top - fig.top, width: r.width, height: r.height });
+    const px = (r) => 'left:' + r.left.toFixed(1) + 'px;top:' + r.top.toFixed(1) + 'px;width:' + r.width.toFixed(1) + 'px;height:' + r.height.toFixed(1) + 'px';
+    const el = document.createElement('div');
+    el.className = 'alch-cine k-' + kind + (RM ? ' rm' : '');
+    el.setAttribute('aria-hidden', 'true');
+    const vial = '<div class="ac-vial"><div class="ac-vmove">' + _alchCineVialSvg() + '<span class="ac-drops"><i></i><i></i><i></i></span></div></div>';
+    el.innerHTML = !from ? '' : '<div class="ac-dim"></div>' +
+      '<div class="ac-fig" style="' + px(fig) + '"><div class="ac-lean"><div class="ac-shake">' +
+        '<img class="ac-art a1" src="' + esc(from) + '" alt="">' + (to ? '<img class="ac-art a2" src="' + esc(to) + '" alt="">' : '') +
+        '<svg class="ac-cracks" viewBox="0 0 100 100" preserveAspectRatio="none" style="' + px(rel(da)) + ';-webkit-mask-image:url(' + esc(from) + ');mask-image:url(' + esc(from) + ')">' +
+          _ALCH_CRACKS.map((d, i) => '<path class="o" pathLength="1" d="' + d + '" style="--i:' + i + '"/><path class="i" pathLength="1" d="' + d + '" style="--i:' + i + '"/>').join('') + '</svg>' +
+      '</div>' + (o.vialIn ? vial : '') + '</div></div>' +   // A, B: the flask in his hands leans back with him
+      '<span class="ac-core"></span>' + (o.vialIn ? '' : vial) +
+      '<div class="ac-flash"></div>' + (o.bars ? '<div class="ac-lb t"></div><div class="ac-lb b"></div>' : '');
+    root.appendChild(el);
+    const c = { el, kind, RM, root, W, H, fig, da, A, B, ids: new Set(), hid: [], t0: Date.now(), skip: null, slow: null, vo: o.vialIn ? [fig.left, fig.top] : [0, 0] };
+    c.figEl = el.querySelector('.ac-fig'); c.vial = el.querySelector('.ac-vial');
+    _alchCine = c;
+    el.addEventListener('pointerdown', (ev) => { ev.stopPropagation(); });   // never the fast-forward hold under it
+    el.addEventListener('click', (ev) => { ev.stopPropagation(); ev.preventDefault(); if (Date.now() - c.t0 < ALCH_CINE_GUARD_MS || !c.skip) return; const f = c.skip; c.skip = null; f(); });
+    return c;
+  }
+  // The flask stands centred on p (the layer's pixels; inside his figure when it is in his hands).
+  function _alchVialAt(c, p) { if (c.vial) { c.vial.style.left = (p[0] - c.vo[0]).toFixed(1) + 'px'; c.vial.style.top = (p[1] - c.vo[1]).toFixed(1) + 'px'; } }
+  // Its moves, from where it stands: --mx/--my to just beside his mouth (the neck at his lips, tipped), --fx/--fy his chest.
+  function _alchVialMoves(c, from, mouth, chest) {
+    const v = c.vial; if (!v) return;
+    const reach = (c.vial.offsetHeight || 80) * 0.36;   // the centre to the lip of the neck
+    v.style.setProperty('--mx', (mouth[0] + reach * 0.985 - from[0]).toFixed(1) + 'px');
+    v.style.setProperty('--my', (mouth[1] - reach * 0.17 - from[1]).toFixed(1) + 'px');
+    if (chest) { v.style.setProperty('--fx', (chest[0] - from[0]).toFixed(1) + 'px'); v.style.setProperty('--fy', (chest[1] - from[1]).toFixed(1) + 'px'); }
+  }
+  function _alchRootRect(c) { try { return (_pkb2Root() || c.root).getBoundingClientRect(); } catch (_) { return { left: 0, top: 0 }; } }
+  // The long haptic of a change (BattleFeel's form-change buzz; else a heavy tap).
+  function _alchLongHaptic() { try { if (!(window.BattleFeel && BattleFeel.haptic('formChange'))) _hapticTick('HEAVY'); } catch (_) {} }
+  // A and B: the first vial (Act I's Alchemist becomes the Venom Form) and the second (the Venom Form becomes the
+  // Many-Armed). Letterbox in, the rest of the fight dims, he comes to the middle a little larger; the flask rises from
+  // his hand to his mouth (he leans back), comes down and breaks in his hand. A: he shakes harder and harder while thin
+  // cracks spread over him, one flash, the Venom Form settles in his place (the battle screen behind is the 1v1 now, Act
+  // II's music starts on the flash). B: a burst of cracks, two jolts, the arms burst out (the Many-Armed Form grows in
+  // from 0.9, a hard shake on each jolt), the flash. Then the letterbox leaves and he goes back to his place.
+  function _alchSceneVial(e, kind) {
+    const from = _pkbAlchArt || ASCENT_ALCH[0].art, to = e.art || '';
+    const swap = () => { if (kind === 'a') _pkbAlchAct(e, true); else _pkbAlchEvolve(e, true); };
+    return new Promise((resolve) => {
+      const c = _alchCineMount(kind, from, to, { bars: true, vialIn: true });
+      if (!c) { swap(); resolve(); return; }
+      const el = c.el, RM = c.RM, at = (ms, fn) => _alchAt(c, ms, fn);
+      let swapped = false, ended = false;
+      const doSwap = () => {
+        if (swapped) return; swapped = true;
+        el.classList.remove('shake', 'j1'); el.classList.add('v-gone', 'swapped');
+        swap();
+        c.root = _pkb2Root() || c.root;
+        _alchHide(c, _pkbEl('pkb-spot-b'));
+      };
+      const end = () => { if (ended) return; ended = true; doSwap(); _alchCineKill(); resolve(); };
+      // where he stands → the middle
+      const R = _alchRootRect(c), sp = _alchFoeSpot(), r0 = _alchDrawn(sp, R, c.A.ar);
+      if (!RM && r0 && c.figEl) c.figEl.style.transform = _alchFlip(c.fig, c.da, r0);
+      _alchHide(c, sp);
+      const hand = _alchPt(c.da, c.A.hand || [0.85, 0.7]), mouth = _alchPt(c.da, c.A.mouth || [0.47, 0.17]);
+      _alchVialAt(c, hand); _alchVialMoves(c, hand, mouth);
+      void el.offsetWidth;
+      el.classList.add('in'); if (c.figEl) c.figEl.style.transform = '';
+      c.skip = end;
+      const out = () => {
+        const r1 = _alchDrawn(_pkbEl('pkb-spot-b'), _alchRootRect(c), c.B.ar), db = _alchFit(c.fig, c.B.ar);
+        if (!RM && r1 && c.figEl) c.figEl.style.transform = _alchFlip(c.fig, db, r1);
+        el.classList.add('out');
+      };
+      if (RM) {   // reduced motion: fades only
+        at(350, () => el.classList.add('v-on'));
+        at(1000, () => { el.classList.add('v-gone'); _audCue('vial_break'); _hapticTick('MEDIUM'); });
+        at(1400, () => { doSwap(); _alchLongHaptic(); });
+        at(2250, out);
+        at(2600, end);
+        return;
+      }
+      at(420, () => el.classList.add('v-on'));
+      at(640, () => el.classList.add('v-up'));
+      at(1150, () => el.classList.add('v-drain'));
+      at(1600, () => el.classList.remove('v-up'));
+      at(1880, () => { el.classList.add('broke'); _audCue('vial_break'); _hapticTick('MEDIUM'); });
+      if (kind === 'a') {
+        at(2250, () => { el.classList.add('shake', 'cracking'); _hapticTick('LIGHT'); });
+        at(2700, () => _hapticTick('MEDIUM'));
+        at(3150, () => { doSwap(); el.classList.add('flash'); _audCue('seal_break'); _alchLongHaptic(); });
+        at(3800, out);
+        at(4250, end);
+      } else {
+        at(2200, () => el.classList.add('cracking'));
+        at(2420, () => { el.classList.add('j1'); _audCue('hit_heavy'); _hapticTick('HEAVY'); });
+        at(2880, () => { doSwap(); el.classList.add('j2', 'flash'); _audCue('seal_break'); _alchLongHaptic(); });
+        at(3550, out);
+        at(4000, end);
+      }
+    });
+  }
+  // C: the last vial. The fight goes almost black and the music stops; one heartbeat, then a single flask glowing in the
+  // dark. His two lines over the dark (the box). Then the Many-Armed Form comes out of the dark behind it, drinks; a
+  // second heartbeat, the flask sinks into his chest and becomes a core that pulses twice; he rises as the Last Vial Form
+  // (from 12% lower, 0.9 → 1.05 → 1), one big shake, the flash, Act III's music. The dark lifts, he goes back to his
+  // place, and his bar refills from 0 while yours stays. A tap in the first part jumps to the flask in the dark (then the
+  // lines); a tap after the lines jumps to the end.
+  function _alchSceneLast(e) {
+    const from = _pkbAlchArt || ALCH_FORMS[1].art, to = e.art || ALCH_FORMS[2].art;
+    const lines = (e._before || []).map((t) => ({ text: t }));
+    return new Promise((resolve) => {
+      const c = _alchCineMount('c', from, to, {});
+      if (!c) { _pkbAlchAct(e); _pkbAlchSay(lines).then(resolve); return; }
+      const el = c.el, RM = c.RM, at = (ms, fn) => _alchAt(c, ms, fn);
+      const beat = !!_pkbHeart; _pkbHeartStop();   // one heartbeat here, not the clutch's
+      try { _audStopMusic(0.6); } catch (_) {}
+      const centre = [c.W / 2, c.H * 0.4];
+      _alchVialAt(c, centre);
+      let swapped = false, filled = false, said = false, ended = false;
+      const doSwap = () => { if (swapped) return; swapped = true; el.classList.add('swapped'); _pkbAlchAct(e, true); };
+      // his bar: 0 → full over 800 ms (the number counts up with it); yours is not touched
+      const refill = (anim) => {
+        if (filled) return; filled = true;
+        const s = _arSess; if (!s) return;
+        const full = e.bHP != null ? e.bHP : s.bHP;
+        _pkbBMaxOv = 0; _pkbHPm.b = full;
+        _pkbSetHP('b', full, false);
+        const bar = _pkbEl('pkb-bar-b'), num = _pkbEl('pkb-num-b'), plate = _pkbEl('pkb-plate-b');
+        if (!anim || !bar) return;
+        bar.style.transitionDuration = '0ms'; bar.style.transform = 'scaleX(0)'; void bar.offsetWidth;
+        bar.style.transitionDuration = '800ms'; bar.style.transform = 'scaleX(1)';
+        if (plate) plate.classList.add('alch-refill');
+        try { _audCue('heal'); } catch (_) {}
+        const max = s.bMax;
+        for (let k = 0; k <= 10; k++) _arAfter(k * 80, () => { if (num && num.isConnected) num.innerHTML = Math.round(full * k / 10) + '<span class="mx"> / ' + max + '</span>'; });
+        _arAfter(900, () => { try { plate && plate.classList.remove('alch-refill'); } catch (_) {} });
+      };
+      const end = () => {
+        if (ended) return; ended = true;
+        doSwap(); _alchCineKill(); refill(false);
+        if (beat && _pkbClutch && !_pkbHeart) { _pkbClutch = false; _pkbClutchEngage(); }
+        resolve();
+      };
+      // part 1: the dark, one heartbeat, the flask
+      const toLines = () => {
+        if (said) return; said = true;
+        c.ids.forEach((id) => { try { clearTimeout(id); } catch (_) {} }); c.ids.clear();
+        el.classList.add('in', 'v-on'); c.skip = null;
+        _alchHide(c, _pkbEl('pkb-spot-b'));
+        _dlgPlay(lines, { name: 'The Alchemist', art: _pkbAlchArt, cls: 'alch in-dark' }).then(() => { if (_alchCine === c) part2(); });   // the dark stays under the box
+      };
+      const part2 = () => {
+        c.t0 = Date.now(); c.skip = end;
+        const mouth = _alchPt(c.da, c.A.mouth || [0.47, 0.16]), chest = _alchPt(c.da, c.A.chest || [0.5, 0.33]);
+        _alchVialMoves(c, centre, mouth, chest);
+        const core = el.querySelector('.ac-core'); if (core) { core.style.left = chest[0].toFixed(1) + 'px'; core.style.top = chest[1].toFixed(1) + 'px'; }
+        const out = () => {
+          const r1 = _alchDrawn(_pkbEl('pkb-spot-b'), _alchRootRect(c), c.B.ar), db = _alchFit(c.fig, c.B.ar);
+          if (!RM && r1 && c.figEl) c.figEl.style.transform = _alchFlip(c.fig, db, r1);
+          el.classList.add('out');
+        };
+        el.classList.add('f-on');
+        if (RM) {
+          at(700, () => { el.classList.add('v-gone', 'core'); _audCue('heartbeat'); _hapticTick('MEDIUM'); });
+          at(1500, () => { doSwap(); _alchLongHaptic(); });
+          at(2300, out);
+          at(2650, () => { _alchCineDrop(c); refill(true); });
+          at(3500, end);
+          return;
+        }
+        at(550, () => el.classList.add('v-up'));
+        at(1050, () => el.classList.add('v-drain'));
+        at(1380, () => { el.classList.remove('v-up'); el.classList.add('v-fuse'); _audCue('heartbeat'); _hapticTick('MEDIUM'); });
+        at(1700, () => el.classList.add('core'));
+        at(1820, () => { el.classList.add('pulse'); _hapticTick('LIGHT'); });
+        at(2270, () => _hapticTick('LIGHT'));
+        at(2750, () => el.classList.add('rise'));
+        at(3190, () => { doSwap(); el.classList.add('quake', 'flash'); _audCue('seal_break'); _alchLongHaptic(); });
+        at(3900, out);
+        at(4400, () => { _alchCineDrop(c); refill(true); });
+        at(5250, end);
+      };
+      c.skip = toLines;
+      el.classList.add('in');
+      at(RM ? 500 : 700, () => { _audCue('heartbeat'); _hapticTick('MEDIUM'); _alchHide(c, _pkbEl('pkb-spot-b')); });
+      at(RM ? 700 : 950, () => el.classList.add('v-on'));
+      at(RM ? 1200 : 1650, toLines);
+    });
+  }
+  // The killing blow in Act III: slow motion (the finisher's), the core in his chest cracks (short orange lines, the glass
+  // cue), he sinks 6% and fades to 40%. Then his last words (the caller). A tap jumps to the end.
+  function _alchVictory() {
+    return new Promise((resolve) => {
+      const spot = _pkbEl('pkb-spot-b'), stage = _pkbEl('pkb-stage');
+      const c = spot ? _alchCineMount('v', null, null, {}) : null;
+      if (!c) { resolve(); return; }
+      const RM = c.RM, at = (ms, fn) => _alchAt(c, ms, fn);
+      // the crack, on his painting's core (the spot's own pixels, so the camera's scale does not matter)
+      const sr = spot.getBoundingClientRect(), d = _alchDrawn(spot, sr, (_ALCH_ART[ALCH_FORMS[2].art] || {}).ar);
+      const k = sr.width ? (spot.offsetWidth || sr.width) / sr.width : 1;
+      const p = d ? _alchPt(d, (_ALCH_ART[ALCH_FORMS[2].art] || {}).chest || [0.47, 0.41]) : [sr.width / 2, sr.height * 0.4];
+      const vic = document.createElement('div');
+      vic.className = 'alch-vic' + (RM ? ' rm' : '');
+      vic.style.left = (p[0] * k).toFixed(1) + 'px'; vic.style.top = (p[1] * k).toFixed(1) + 'px';
+      vic.innerHTML = '<svg viewBox="-30 -30 60 60" aria-hidden="true">' +
+        ['M0 0 L-6 -9 L-8 -17', 'M0 0 L7 -8 L12 -13', 'M0 0 L-10 3 L-17 2', 'M0 0 L9 4 L16 9', 'M0 0 L-3 10 L-6 18', 'M0 0 L4 11 L3 19']
+          .map((dd) => '<path class="o" pathLength="1" d="' + dd + '"/><path class="i" pathLength="1" d="' + dd + '"/>').join('') + '<circle r="2.6"/></svg>';
+      spot.appendChild(vic);
+      let anim = null, ended = false;
+      const slowed = [];
+      c.slow = () => { slowed.forEach((a) => { try { a.playbackRate = 1; } catch (_) {} }); slowed.length = 0; try { stage && stage.classList.remove('finisher'); } catch (_) {} };
+      const sink = () => {
+        if (anim) return;
+        try {
+          anim = spot.animate(RM ? [{ opacity: 1 }, { opacity: 0.4 }] : [{ transform: 'none', opacity: 1 }, { transform: 'translateY(6%)', opacity: 0.4 }],
+            { duration: RM ? 600 : 1100, easing: 'cubic-bezier(0.45,0,0.7,1)', fill: 'forwards' });
+        } catch (_) { spot.style.opacity = '0.4'; }
+      };
+      const end = () => { if (ended) return; ended = true; vic.classList.add('on'); sink(); try { anim && anim.finish(); } catch (_) {} _alchCineKill(); resolve(); };
+      c.skip = end;
+      if (!RM && stage) {   // slow motion: the finisher's look, the stage's own motion at a third of its speed
+        stage.classList.add('finisher');
+        try { stage.getAnimations({ subtree: true }).forEach((a) => { if (a.id === 'bf-breathe') return; try { a.playbackRate = 0.35; slowed.push(a); } catch (_) {} }); } catch (_) {}
+      }
+      void vic.offsetWidth;
+      at(RM ? 0 : 120, () => { vic.classList.add('on'); _audCue('vial_break'); _hapticTick('HEAVY'); });
+      at(RM ? 200 : 520, sink);
+      at(RM ? 900 : 1700, end);
+    });
+  }
+  // Act I ends: the Alchemist goes down (he is not done), his Brutes crumble to ash one after the other.
+  function _pkbAlchFall(e, next) {
+    const spot = _pkbEl('pkb-spot-b'), plate = _pkbEl('pkb-plate-b');
+    _pkbHPm.b = 0; _pkbSetHP('b', 0, true);
+    try { _pkbIntentPaint(); } catch (_) {}
+    try { const b = _pkbEl('pkb-intent'); if (b) b.classList.add('hidden'); } catch (_) {}   // its badge goes with it
+    if (e.key) {
+      document.querySelectorAll('#arena-body .pkb2-intent').forEach((b) => b.classList.add('hidden'));   // the act is over: no one moves next
+      if (spot) spot.classList.add('alch-down');
+      try { _audCue('hit_heavy'); } catch (_) {}
+      try { _hapticTick('MEDIUM'); } catch (_) {}
+      _pkbHold(450, next);
+      return;
+    }
+    _pkbCrumble(spot, plate);
+    try { _pkbTargetPaint(); } catch (_) {}
+    if (!e._lastCollapse) { _pkbAfter(80, next); return; }
+    _pkbAfter(1150, () => _pkbSay('The Alchemist falls. His Brutes collapse with him.', _PKB_T.statusHold, next));
+  }
+  // Act I's three badges: each over its own foe's head (measured off its painting), under the EXIT row, and never on
+  // another one. The Alchemist's is placed first, just over his head; a Brute's that would cover one already placed steps
+  // up over it (it stands further back), or under it when there is no room above.
+  function _pkbAlchBadgesPlace() {
+    try {
+      const stage = _pkbEl('pkb-stage'); if (!stage) return;
+      const sr = stage.getBoundingClientRect(), placed = [];
+      let minY = 52;
+      try { const x = document.getElementById('arena-close'); if (x) { const xr = x.getBoundingClientRect(); if (xr.height) minY = Math.round(xr.bottom - sr.top + 6); } } catch (_) {}
+      const els = Array.from(document.querySelectorAll('#arena-body .pkb2-intent[data-fi]')).filter((el) => !el.classList.contains('hidden'));
+      els.sort((a, b) => (+a.getAttribute('data-fi') !== 0) - (+b.getAttribute('data-fi') !== 0));
+      els.forEach((el) => {
+        const fi = el.getAttribute('data-fi');
+        const spot = document.querySelector('#arena-body .pkb-spot.duo[data-fi="' + fi + '"]');
+        const im = spot && spot.querySelector('.spr img');
+        const art = im ? (im.getAttribute('src') || '') : '';
+        const r = _alchDrawn(spot, sr, (_ALCH_ART[art] || {}).ar); if (!r) return;
+        const bw = el.offsetWidth || 80, bh = el.offsetHeight || 28;
+        let x = r.left + r.width * ((_ALCH_ART[art] || {}).head || 0.5), y = r.top - bh - 4;
+        x = Math.max(bw / 2 + 6, Math.min(sr.width - bw / 2 - 6, x)); y = Math.max(minY, y);
+        for (let n = 0; n < 4; n++) {
+          const hit = placed.find((q) => Math.abs(q.x - x) < (q.w + bw) / 2 + 4 && Math.abs(q.y - y) < bh + 4);
+          if (!hit) break;
+          y = (hit.y - bh - 6 >= minY) ? hit.y - bh - 6 : hit.y + bh + 6;
+        }
+        placed.push({ x, y, w: bw });
+        el.style.left = Math.round(x) + 'px'; el.style.top = Math.round(y) + 'px';
+      });
+    } catch (_) {}
   }
   // Control comes back: the Surge call or the turn prompt, then the moves unlock.
   function _pkbYourTurn(s) {
@@ -23637,6 +24005,7 @@
     if (e.t === 'act' || (e.t === 'evolve' && s._alch)) { _pkbAlchMoment(e, next); return; }   // W1525 · W1526 — floor 104: an act changes (the lines so far, the change, its card, its lines)
     if (e.t === 'vial_offer') { next(); return; }   // W1525 — the picker carries the card
     if (e.t === 'alch_line') { _pkbAlchQueue(e); next(); return; }   // W1526 — his lines wait for the end of the round, one box each
+    if (e.t === 'fall' && s._alch && (e.key || e.collapse)) { _pkbAlchFall(e, next); return; }   // W1527 — floor 104: he goes down, the Brutes crumble
     if (e.t === 'fall') {   // W1344 — its last words over it, then it crumbles to ash (the last one: the KO finale crumbles it)
       const spot = _pkbEl('pkb-spot-b'), plate = _pkbEl('pkb-plate-b');
       _pkbHPm.b = 0; _pkbSetHP('b', 0, true);
@@ -23989,6 +24358,17 @@
   }
   function _pkbDrained() {
     const s = _arSess; if (!s) return;
+    if (s._alch && s.done && s.won && !s._alchVic && _pkb2Root()) {   // W1527 — the killing blow: the round's other lines, his core cracks and he sinks, then his last words
+      const pre = _pkbDlgQ.filter((x) => x.text !== ALCH_LINES.victory);
+      _pkbDlgQ = _pkbDlgQ.filter((x) => x.text === ALCH_LINES.victory);
+      _pkbAlchSay(pre).then(() => {
+        if (_arSess !== s || _arView !== 'battle') return;
+        s._alchVic = true;
+        try { document.querySelectorAll('#arena-body .pkb2-intent').forEach((b) => b.classList.add('hidden')); } catch (_) {}
+        _alchVictory().then(() => { if (_arSess === s && _arView === 'battle') _pkbDrained(); });
+      });
+      return;
+    }
     if (s._alch && _pkbDlgQ.length) {   // W1526 — floor 104: the round is over; his lines first, one box each (his last words before the KO)
       _pkbAlchSay(_pkbDlgQ.splice(0)).then(() => { if (_arSess === s && _arView === 'battle') _pkbDrained(); });
       return;
@@ -24005,6 +24385,7 @@
     }
     if (s.done) {
       _pkbHeartStop();   // W260 — the KO beat owns the soundscape from here
+      document.querySelectorAll('#arena-body .alch-vic').forEach((x) => { try { x.remove(); } catch (_) {} });   // W1527 — the crack goes with him
       // W409 — a PvP mutual-KO is a DRAW: both fighters fall, and the cue/haptics must
       // NOT be the defeat sting (s.won is false in a draw). Compute it BEFORE the cues.
       const drawn = !!(s._pvp && (_pvpResultOutcome === 'draw' || s._pvpDraw));
@@ -24114,7 +24495,7 @@
     if (s._duo) s.foes.forEach((sl, k) => { if (k) _pkbOthers[k] = { hp: sl.bHP, ghost: 1, last: false, eff: false }; });
     if (s._jugg) JUGG_FORMS.forEach((F) => { if (F.art) { try { const im = new Image(); im.src = F.art; } catch (_) {} } });   // W1428 — every form's portrait, loaded before its seal breaks
     if (s._alch) ALCH_FORMS.forEach((F) => { if (F.art) { try { const im = new Image(); im.src = F.art; } catch (_) {} } });   // W1525 — and floor 104's
-    _pkbAlchDuo = false; _pkbBMaxOv = 0;
+    _pkbAlchDuo = false; _pkbBMaxOv = 0; _alchCineKill();   // W1527
     _pkbDlgQ = []; _pkbAlchSaid = {}; _pkbVialOffer = ''; _pkbAlchArt = s._alch ? ASCENT_ALCH[0].art : '';   // W1526 — floor 104's script
     _pkbAlchAttempt(s);   // W1526 — counted now, so an attempt left early still counts
     _arSet(_pkb2Html(_pkbStageOpts(s, m, avatar, effChip)));

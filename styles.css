@@ -36225,6 +36225,7 @@ button.mx-sh { cursor: pointer; min-height: 40px; }
    whole layer takes the taps. Solid surfaces, a 1px border in the speaker's colour, the boss-quote serif for the line. */
 .dlg { position: absolute; inset: 0; z-index: 80; --dlg-c: #f5b842; --dlg-line: rgba(245,184,66,0.3); cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .dlg.alch, .alch-vials { --dlg-c: #f08a3c; --dlg-line: rgba(240,138,60,0.3); }
+.dlg.in-dark .dlg-cover { background: transparent; }   /* W1527 — Act III's lines: the dark of the scene stays under the box */
 .dlg-dim { position: absolute; inset: 0; background: rgba(5,5,12,0.62); opacity: 0; transition: opacity 0.25s ease; pointer-events: none; }
 .dlg.is-card .dlg-dim { opacity: 1; }
 .dlg-cover { position: absolute; left: 0; right: 0; top: var(--dlg-top, 70%); bottom: 0; background: #0a0a1f; }
@@ -36313,13 +36314,161 @@ button.mx-sh { cursor: pointer; min-height: 40px; }
 .alch-vials.rm .alch-vial.broke .av-glass, .alch-vials.rm .alch-vial.broke .av-liq, .alch-vials.rm .alch-vial.broke .av-shine, .alch-vials.rm .alch-vial.broke .av-lip,
 .alch-vials.rm .alch-vial.broke .av-cork, .alch-vials.rm .alch-vial.broke .av-wax, .alch-vials.rm .alch-vial.broke .av-seal { transition: opacity 0.3s ease; }
 @media (prefers-reduced-motion: reduce) { .alch-vial .av-sway, .alch-vial.shake .av-sway { animation: none; } }
-/* Act I: the Alchemist in front, the Hitter behind him on the left, the Shield on the right */
-.pkb.pkb2.pkb2--duo.pkb2--alch .pkb-stage .pkb-spot.foe.duo.d0 { right: 15%; width: 36%; bottom: 2%; top: calc(env(safe-area-inset-top, 0px) + 120px); z-index: 3; }
-.pkb.pkb2.pkb2--duo.pkb2--alch .pkb-stage .pkb-spot.foe.duo.d1 { right: 37%; width: 33%; bottom: 15%; top: calc(env(safe-area-inset-top, 0px) + 74px); z-index: 2; }
-.pkb.pkb2.pkb2--duo.pkb2--alch .pkb-stage .pkb-spot.foe.duo.d2 { right: -3%; width: 34%; bottom: 12%; top: calc(env(safe-area-inset-top, 0px) + 70px); z-index: 2; }
-.pkb2--duo.pkb2--alch .pkb2-intent.d0 { left: 62%; top: calc(env(safe-area-inset-top, 0px) + 122px); }
+/* W1527 — Act I: the Alchemist is the one to read: front, right of centre and the largest. The Hitter stands behind him
+   on the left and the Shield behind him on the right, smaller, higher and a little darker (a Brute you target steps into
+   the light). You stand a step further left, so none of them stands on you. The badges are placed over each head by
+   _pkbAlchBadgesPlace (measured off the paintings); the rules below are their fallbacks. */
+.pkb.pkb2.pkb2--duo.pkb2--alch .pkb-stage .pkb-spot.you { left: -12%; width: 44%; }
+.pkb.pkb2.pkb2--duo.pkb2--alch .pkb-stage .pkb-spot.foe.duo.d0 { right: 4%; width: 52%; bottom: 1%; top: calc(env(safe-area-inset-top, 0px) + 120px); z-index: 3; }
+.pkb.pkb2.pkb2--duo.pkb2--alch .pkb-stage .pkb-spot.foe.duo.d1 { right: 36%; width: 29%; bottom: 33%; top: calc(env(safe-area-inset-top, 0px) + 80px); z-index: 2; }
+.pkb.pkb2.pkb2--duo.pkb2--alch .pkb-stage .pkb-spot.foe.duo.d2 { right: 0%; width: 29%; bottom: 33%; top: calc(env(safe-area-inset-top, 0px) + 80px); z-index: 2; }
+.pkb.pkb2.pkb2--duo.pkb2--alch .pkb-spot.duo.d1 .spr, .pkb.pkb2.pkb2--duo.pkb2--alch .pkb-spot.duo.d2 .spr { filter: brightness(0.6) saturate(0.85) drop-shadow(0 8px 10px rgba(0,0,0,0.55)); transition: filter 0.25s ease; }
+.pkb.pkb2.pkb2--duo.pkb2--alch .pkb-spot.duo.d1.tgt .spr, .pkb.pkb2.pkb2--duo.pkb2--alch .pkb-spot.duo.d2.tgt .spr { filter: drop-shadow(0 8px 10px rgba(0,0,0,0.55)); }
+.pkb2--duo.pkb2--alch .pkb2-intent.d0 { left: 66%; top: calc(env(safe-area-inset-top, 0px) + 118px); }
 .pkb2--duo.pkb2--alch .pkb2-intent.d1 { left: 46%; top: calc(env(safe-area-inset-top, 0px) + 66px); }
-.pkb2--duo.pkb2--alch .pkb2-intent.d2 { left: 84%; top: calc(env(safe-area-inset-top, 0px) + 60px); }
+.pkb2--duo.pkb2--alch .pkb2-intent.d2 { left: 84%; top: calc(env(safe-area-inset-top, 0px) + 66px); }
+/* his fall at the end of Act I: he goes down, not out (no ash: he has three vials left) */
+.pkb.pkb2 .pkb-spot.alch-down .spr { transform: translateY(10px) rotate(-2.5deg); filter: brightness(0.7) drop-shadow(0 10px 14px rgba(0,0,0,0.6)); transition: transform 0.45s cubic-bezier(0.5,0,0.7,1), filter 0.45s ease; }
+.pkb.pkb2 .pkb-plate.alch-refill .hp > i:not(.ghost) { transition-timing-function: cubic-bezier(0.3,0.6,0.3,1); }
+/* W1527 — the matchup: the Alchemist as the portrait, his two Brutes small and darker behind him at either side */
+.mx-portrait.alch .mx-alch { position: relative; display: block; width: 100%; height: 100%; }
+.mx-portrait.alch .mx-alch img { position: absolute; bottom: 0; height: 100%; object-fit: contain; object-position: 50% 100%; }
+.mx-portrait.alch .mx-alch .m { left: 11%; width: 78%; height: 96%; }
+.mx-portrait.alch .mx-alch .b { width: 46%; height: 56%; bottom: 8%; filter: brightness(0.62) saturate(0.85); }
+.mx-portrait.alch .mx-alch .b1 { left: -9%; }
+.mx-portrait.alch .mx-alch .b2 { right: -9%; }
+
+/* ─── W1527 — floor 104's scenes. One layer over the battle screen, under the dialogue box (z 80) and over the vials (78).
+   Everything moves by transform and opacity; the art is his painting, the flask is the picker's, the cracks thin SVG lines
+   clipped to his shape (no glow, no blur). .rm: reduced motion (fades only). */
+.alch-cine { position: absolute; inset: 0; z-index: 79; overflow: hidden; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.alch-cine .ac-dim { position: absolute; inset: 0; background: rgb(5,5,12); opacity: 0; transition: opacity 0.45s ease; }
+.alch-cine.in .ac-dim { opacity: 0.8; }
+.alch-cine.k-c .ac-dim { background: #030206; transition-duration: 0.6s; }
+.alch-cine.k-c.in .ac-dim { opacity: 0.95; }
+.alch-cine.out .ac-dim { opacity: 0; transition-duration: 0.45s; }
+.alch-cine .ac-lb { position: absolute; left: 0; right: 0; height: 9%; background: #000; transition: transform 0.4s cubic-bezier(0.3,0.7,0.3,1); }
+.alch-cine .ac-lb.t { top: 0; transform: translateY(-100%); }
+.alch-cine .ac-lb.b { bottom: 0; transform: translateY(100%); }
+.alch-cine.in .ac-lb { transform: none; }
+.alch-cine.out .ac-lb.t { transform: translateY(-100%); }
+.alch-cine.out .ac-lb.b { transform: translateY(100%); }
+/* the figure: carried from his spot to the middle (the inline transform is the start; .in clears it) and back (.out) */
+.alch-cine .ac-fig { position: absolute; transform-origin: 0 0; }
+.alch-cine.in .ac-fig { transition: transform 0.55s cubic-bezier(0.3,0.7,0.25,1); }
+.alch-cine.out .ac-fig { transition: transform 0.45s cubic-bezier(0.5,0,0.5,1), opacity 0.45s ease; }
+.alch-cine .ac-lean, .alch-cine .ac-shake { position: absolute; inset: 0; transform-origin: 50% 100%; }
+.alch-cine .ac-lean { transition: transform 0.5s ease-in-out; }
+.alch-cine .ac-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; transform-origin: 50% 100%; }
+.alch-cine .ac-art.a2 { opacity: 0; }
+/* the flask: centred on its point (left/top inline), moved from there by .ac-vmove */
+.alch-cine .ac-vial { position: absolute; width: 54px; height: 80px; margin: -40px 0 0 -27px; opacity: 0; transform: scale(0.7); transition: opacity 0.25s ease, transform 0.25s ease; pointer-events: none; }
+.alch-cine.k-c .ac-vial { width: 62px; height: 92px; margin: -46px 0 0 -31px; }
+.alch-cine.v-on .ac-vial { opacity: 1; transform: none; }
+.alch-cine.v-gone .ac-vial { opacity: 0; transition: opacity 0.2s ease; }
+.alch-cine .ac-vmove { position: absolute; inset: 0; transform-origin: 50% 50%; transition: transform 0.28s ease-in, opacity 0.2s ease; }
+.alch-cine .av-svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.alch-cine .av-glass { fill: #2a2633; fill-opacity: 0.55; stroke: #e6e0f0; stroke-width: 2; stroke-opacity: 0.85; }
+.alch-cine .av-lip { stroke: #e6e0f0; stroke-opacity: 0.85; }
+.alch-cine .av-shine { stroke: rgba(255,255,255,0.7); stroke-width: 1.8; }
+.alch-cine .av-shard { fill: rgba(225,220,238,0.22); stroke: rgba(240,236,250,0.85); stroke-width: 0.9; }
+.alch-cine .av-liq { fill: #f08a3c; transition: opacity 0.4s ease-in; }
+.alch-cine .av-glow { fill: #ffd2a0; opacity: 0.7; transition: opacity 0.4s ease-in; }
+.alch-cine.k-c .av-glow { animation: acGlow 1.5s ease-in-out infinite alternate; }
+.alch-cine .av-cork, .alch-cine .av-wax, .alch-cine .av-seal { transform-box: fill-box; transition: transform 0.2s ease-out, opacity 0.2s ease-out; }
+/* the drink: up to his mouth and tipped (he leans back), the liquid goes, the cork is off; then back to his hand */
+.alch-cine.v-up .ac-vmove { transform: translate(var(--mx, 0px), var(--my, 0px)) rotate(-100deg); transition: transform 0.5s cubic-bezier(0.45,0,0.3,1); }
+.alch-cine.v-up .ac-lean { transform: rotate(-2deg) translateY(-1%); }
+.alch-cine.v-up .av-cork, .alch-cine.v-up .av-wax, .alch-cine.v-up .av-seal { transform: translateY(-5px); opacity: 0; }
+.alch-cine.v-drain .av-liq, .alch-cine.v-drain .av-glow { opacity: 0.18; }
+.alch-cine.v-drain .av-cork, .alch-cine.v-drain .av-wax, .alch-cine.v-drain .av-seal { opacity: 0; }
+/* it breaks in his hand: the glass goes, the shards fly, the last drops fall */
+.alch-cine.broke .av-glass, .alch-cine.broke .av-liq, .alch-cine.broke .av-glow, .alch-cine.broke .av-shine, .alch-cine.broke .av-lip { opacity: 0; transition: opacity 0.08s linear; }
+.alch-cine.broke .av-shard { animation: avShard 0.6s cubic-bezier(0.3,0.5,0.6,1) both; }
+.alch-cine .ac-drops i { position: absolute; left: 50%; top: 66%; width: 5px; height: 6px; margin-left: -2.5px; border-radius: 50%; background: #f08a3c; opacity: 0; }
+.alch-cine.broke .ac-drops i { animation: acDrip 0.6s ease-in both; }
+.alch-cine.broke .ac-drops i:nth-child(1) { --x: -9px; }
+.alch-cine.broke .ac-drops i:nth-child(2) { --x: 3px; animation-delay: 0.08s; }
+.alch-cine.broke .ac-drops i:nth-child(3) { --x: 11px; animation-delay: 0.15s; }
+/* the change: the cracks draw out from his chest (A slowly with the growing shake, B in one burst) */
+.alch-cine .ac-cracks { position: absolute; overflow: visible; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; transition: opacity 0.25s ease; }
+.alch-cine .ac-cracks path { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 1; stroke-dashoffset: 1; }
+.alch-cine .ac-cracks .o { stroke: #f08a3c; stroke-width: 0.55; }
+.alch-cine .ac-cracks .i { stroke: #ffd9a8; stroke-width: 0.18; }
+.alch-cine.cracking .ac-cracks path { stroke-dashoffset: 0; transition: stroke-dashoffset 0.75s cubic-bezier(0.5,0,0.75,0.6); transition-delay: calc(var(--i) * 0.04s); }
+.alch-cine.k-b.cracking .ac-cracks path { transition-duration: 0.26s; transition-delay: calc(var(--i) * 0.012s); }
+.alch-cine.swapped .ac-cracks { opacity: 0; }
+.alch-cine.shake .ac-shake { animation: acQuakeGrow 0.9s linear both; }
+.alch-cine.flash .ac-flash { animation: acFlash 0.5s ease-out both; }
+.alch-cine .ac-flash { position: absolute; inset: 0; background: #fff3e2; opacity: 0; pointer-events: none; }
+.alch-cine.flash .ac-lean { animation: acPunch 0.64s ease-out both; }
+/* A: the Venom Form stands in his place, a little larger, and settles */
+.alch-cine.swapped .ac-art.a1 { opacity: 0; transition: opacity 0.1s linear; }
+.alch-cine.k-a.swapped .ac-art.a2 { opacity: 1; animation: acSettle 0.65s cubic-bezier(0.2,0.7,0.3,1) both; }
+/* B: two jolts, the arms burst out (the Many-Armed Form grows in from 0.9, a hard shake each time) */
+.alch-cine.k-b .ac-art.a2 { transform: scale(0.9); transition: opacity 0.16s ease-out, transform 0.22s cubic-bezier(0.2,0.8,0.3,1.2); }
+.alch-cine.k-b.j1 .ac-art.a2 { opacity: 0.55; transform: scale(0.95); }
+.alch-cine.k-b.j1 .ac-art.a1 { opacity: 0.6; transition: opacity 0.16s ease-out; }
+.alch-cine.k-b.j1 .ac-shake { animation: acJolt 0.3s linear both; }
+.alch-cine.k-b.j2 .ac-shake { animation: acJolt2 0.36s linear both; }
+.alch-cine.k-b.swapped .ac-art.a2 { opacity: 1; transform: none; }
+/* C: he comes out of the dark behind the flask; the flask sinks into his chest and is a core; he rises as the Last Vial */
+.alch-cine.k-c .ac-fig { opacity: 0; }
+.alch-cine.k-c.f-on .ac-fig { opacity: 1; transition: opacity 0.5s ease; }
+.alch-cine.k-c.out .ac-fig { transition: transform 0.45s cubic-bezier(0.5,0,0.5,1); }
+.alch-cine.v-fuse .ac-vmove { transform: translate(var(--fx, 0px), var(--fy, 0px)) scale(0.12); opacity: 0; transition: transform 0.4s cubic-bezier(0.5,0,0.8,0.6), opacity 0.4s ease-in; }
+.alch-cine .ac-core { position: absolute; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: #fff0da; box-shadow: 0 0 0 2.5px #f08a3c, 0 0 0 5px rgba(240,138,60,0.35);
+  opacity: 0; transform: scale(0); transition: opacity 0.15s ease, transform 0.18s ease-out; pointer-events: none; }
+.alch-cine.core .ac-core { opacity: 1; transform: none; }
+.alch-cine.pulse .ac-core { animation: acPulse 0.45s ease-in-out 2; }
+.alch-cine.rise .ac-core { opacity: 0; transition: opacity 0.35s ease; }
+.alch-cine.k-c.rise .ac-art.a1 { opacity: 0; transition: opacity 0.25s ease; }
+.alch-cine.k-c.rise .ac-art.a2 { animation: acRise 0.8s cubic-bezier(0.25,0.7,0.3,1) both; }
+.alch-cine.k-c.swapped .ac-art.a2 { opacity: 1; }
+.alch-cine.quake .ac-shake { animation: acQuakeBig 0.42s linear both; }
+@keyframes acGlow { 0% { opacity: 0.45; } 100% { opacity: 0.95; } }
+@keyframes acDrip { 0% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translate(var(--x), 44px) scale(0.7); } }
+@keyframes acFlash { 0% { opacity: 0; } 16% { opacity: 0.88; } 100% { opacity: 0; } }
+@keyframes acPunch { 0% { transform: none; } 28% { transform: scale(1.06); } 100% { transform: none; } }
+@keyframes acSettle { 0% { opacity: 1; transform: scale(1.09); } 100% { opacity: 1; transform: none; } }
+@keyframes acPulse { 0%, 100% { transform: none; } 45% { transform: scale(1.75); } }
+@keyframes acRise { 0% { opacity: 0; transform: translateY(12%) scale(0.9); } 55% { opacity: 1; transform: translateY(0) scale(1.05); } 100% { opacity: 1; transform: none; } }
+@keyframes acQuakeGrow {
+  0% { transform: none; } 6% { transform: translate(-1px, 0); } 12% { transform: translate(1px, 0); } 18% { transform: translate(-1.5px, 0.5px); } 24% { transform: translate(1.5px, -0.5px); }
+  30% { transform: translate(-2px, 0.5px); } 36% { transform: translate(2.5px, -0.5px); } 42% { transform: translate(-3px, 1px); } 48% { transform: translate(3px, -1px) rotate(0.3deg); }
+  54% { transform: translate(-4px, 1px) rotate(-0.3deg); } 60% { transform: translate(4px, -1px) rotate(0.4deg); } 66% { transform: translate(-5px, 1px) rotate(-0.4deg); } 72% { transform: translate(5.5px, -1.5px) rotate(0.5deg); }
+  78% { transform: translate(-6px, 1.5px) rotate(-0.5deg); } 84% { transform: translate(6.5px, -1.5px) rotate(0.6deg); } 90% { transform: translate(-7px, 2px) rotate(-0.6deg); } 95% { transform: translate(7px, -2px) rotate(0.6deg); } 100% { transform: translate(-7px, 1px); } }
+@keyframes acJolt { 0% { transform: none; } 12% { transform: translate(-9px, 3px) scale(1.03); } 28% { transform: translate(8px, -3px) scale(1.02); } 46% { transform: translate(-6px, 2px); } 64% { transform: translate(4px, -1px); } 82% { transform: translate(-2px, 0); } 100% { transform: none; } }
+@keyframes acJolt2 { 0% { transform: none; } 10% { transform: translate(11px, -4px) scale(1.04); } 24% { transform: translate(-10px, 3px) scale(1.03); } 40% { transform: translate(8px, -2px); } 58% { transform: translate(-5px, 2px); } 78% { transform: translate(3px, -1px); } 100% { transform: none; } }
+@keyframes acQuakeBig { 0% { transform: none; } 8% { transform: translate(-12px, 4px); } 18% { transform: translate(11px, -4px); } 30% { transform: translate(-9px, 3px); } 44% { transform: translate(7px, -2px); } 60% { transform: translate(-5px, 2px); } 78% { transform: translate(3px, -1px); } 100% { transform: none; } }
+/* reduced motion: the layer, the figure, the flask and the change are fades; no travel, shake, flash or cracks */
+.alch-cine.rm .ac-lb { transform: none; opacity: 0; transition: opacity 0.3s ease; }
+.alch-cine.rm.in .ac-lb { opacity: 1; }
+.alch-cine.rm.out .ac-lb { opacity: 0; }
+.alch-cine.rm .ac-fig { opacity: 0; transition: opacity 0.3s ease; }
+.alch-cine.rm.in .ac-fig { opacity: 1; }
+.alch-cine.rm.out .ac-fig { opacity: 0; }
+.alch-cine.rm.k-c .ac-fig { opacity: 0; }
+.alch-cine.rm.k-c.f-on .ac-fig { opacity: 1; }
+.alch-cine.rm.k-c.out .ac-fig { opacity: 0; }
+.alch-cine.rm .ac-vial { transform: none; transition: opacity 0.3s ease; }
+.alch-cine.rm .ac-vmove, .alch-cine.rm .ac-lean, .alch-cine.rm .ac-shake, .alch-cine.rm .ac-art.a2 { transform: none !important; animation: none !important; }
+.alch-cine.rm .ac-flash, .alch-cine.rm .ac-cracks, .alch-cine.rm .ac-drops, .alch-cine.rm .av-shard { display: none; }
+.alch-cine.rm .av-glow { animation: none; }
+.alch-cine.rm.swapped .ac-art.a1 { opacity: 0; transition: opacity 0.5s ease; }
+.alch-cine.rm.swapped .ac-art.a2 { opacity: 1; transition: opacity 0.5s ease; }
+.alch-cine.rm .ac-core { transform: none; transition: opacity 0.3s ease; }
+.alch-cine.rm.swapped .ac-core { opacity: 0; }
+/* the killing blow in Act III: short orange cracks over the core in his chest (in his spot, so they sink with him) */
+.alch-vic { position: absolute; z-index: 4; width: 92px; height: 92px; margin: -46px 0 0 -46px; pointer-events: none; }
+.alch-vic svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.alch-vic path { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 1; stroke-dashoffset: 1; }
+.alch-vic .o { stroke: #241009; stroke-width: 3; }
+.alch-vic .i { stroke: #f08a3c; stroke-width: 1.3; }
+.alch-vic circle { fill: #fff0da; stroke: #f08a3c; stroke-width: 1.4; opacity: 0; transition: opacity 0.12s ease; }
+.alch-vic.on path { stroke-dashoffset: 0; transition: stroke-dashoffset 0.3s cubic-bezier(0.2,0.6,0.3,1); }
+.alch-vic.on circle { opacity: 1; }
+.alch-vic.rm path { transition: none; }
 /* W1429 — Eternal Form: three gold seals close on the hunter and break, the chains snap, the form takes. Gold and white
    lines, a dark scrim and a stamp; no glow. --k is 0.5 under fast-forward. */
 .pkb2-eternal { z-index: 45; pointer-events: none; --k: 1; }
