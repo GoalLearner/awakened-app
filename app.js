@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.6';   // 4.0.6 (W1497, Apple approved 4.0.5 on 2026-12-08 and closed its train). 4.0.5 (W1490, owner 2026-12-07 "once all is done raise the version and build 761"): co-op plays like the Ascent (W1488), cheaper E-B relic upgrades (W1489), holiday bosses 2 XP (W1487); 4.0.4 was approved, its train closed. 4.0.4 (W1458, owner 2026-12-05 "yes do a test build"): the battle feel test build (4.0.3 was approved, its train closed). 4.0.3 (W1453, owner 2026-12-04 "add the star prompt"): Apple's star sheet in the iOS app. 4.0.2 (W1448, owner 2026-12-04 "Yes build" 727 as 4.0.2): floor 103 eased, the Collection Log counts all 75 relics. 4.0.1 (W1432): floor 103, Eternal Form, the Ascent's music on by default. 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.6-w1522';   // 4.0.6
+  const APP_BUILD_TAG = '4.0.6-w1524';   // 4.0.6
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -67462,6 +67462,11 @@
         // W1293 — a ladder of ten painted emblems, a better one every 100 kills up to the crowned crest at 1000 (owner
         // 2026-11-23, after a shooter's prestige emblems). Past 1000 the crest stays and the count keeps climbing.
         _bossBadgeHtml(_bossKills);   // W1303 — shared with the hunter card
+      // W1524 — owner 2026-12-11: "Dragon slayer has to fit on the display". A long title beside the 100K stamp and the
+      // boss emblem was cut to "DRAGON SLAY…" (95 px of words in a 157 px line). The stamps ride in one box that the
+      // board puts on its own line under the title (CSS), so every title shows whole and every row reads the same:
+      // name, title, stamps.
+      const _stampsBox = _stamps ? '<span class="lb-rank-stamps">' + _stamps + '</span>' : '';
       if (titleId && typeof ARENA_TITLES !== 'undefined') {
         const tdef = ARENA_TITLES.find((t) => t.id === titleId);
         if (tdef) {
@@ -67470,13 +67475,13 @@
           const _burn = _titleBurns(tdef.id, _titleInkFor(row, isMe));   // W1348
           classLabel = '<span class="lb-rank-class lb-rank-class--' + _lbTier + _ti.cls + '"' + _ti.attr + '>' +
             '<i class="lb-rank-gem' + (_burn ? ' ttl-flame' : '') + '" aria-hidden="true"></i>' +
-            '<span class="lb-rank-class-name' + (_burn ? ' ttl-fire' : '') + '">' + esc(tdef.name) + '</span>' + _stamps +
+            '<span class="lb-rank-class-name' + (_burn ? ' ttl-fire' : '') + '">' + esc(tdef.name) + '</span>' + _stampsBox +
           '</span>';
         }
       }
       // W1124 — the stamps were only drawn inside the title label, so a hunter with no Arena title
       // never wore them: Galilea at 102 kills showed nothing. Untitled, they stand alone.
-      if (!classLabel && _stamps) classLabel = '<span class="lb-rank-class lb-rank-class--iron">' + _stamps + '</span>';
+      if (!classLabel && _stamps) classLabel = '<span class="lb-rank-class lb-rank-class--iron">' + _stampsBox + '</span>';
       // W274 — finishers (Floor 100, in the Hall of the Awakened) wear a gold
       // crown on the floor board, cross-linking the race to the finish line.
       // W622 — a COMPLETED Collection Log wears the same crown (finish-line

@@ -29074,6 +29074,12 @@ button.pc-shard { cursor: pointer; font: inherit; -webkit-appearance: none; appe
 /* W388 — let the title text shrink/ellipsize so the flex:none prestige stamps
    (100K, boss-100) stay pinned + fully visible instead of being clipped. */
 .lb-rank-class-name { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* W1524 — the stamps (100K/200K/300K + boss emblem) travel together; on the Steps board they take their own line under
+   the title so a long title (DRAGON SLAYER) shows whole. Elsewhere the box sits inline, as before. */
+.lb-rank-stamps { display: inline-flex; align-items: center; gap: 6px; flex: none; }
+#lb-rank-sheet .lb-rank-class { flex-wrap: wrap; row-gap: 4px; }
+#lb-rank-sheet .lb-rank-class > .lb-rank-stamps { flex-basis: 100%; }
+#lb-rank-sheet .lb-rank-class > .lb-rank-class-name { max-width: calc(100% - 16px); }
 .lb-rank-gem {
   width: 7px; height: 7px; flex: none;
   transform: rotate(45deg); border-radius: 1.5px;
@@ -29148,7 +29154,7 @@ button.pc-shard { cursor: pointer; font: inherit; -webkit-appearance: none; appe
   filter: drop-shadow(0 0 2.5px rgba(255,213,106,.95)); animation: lbClub300kShine 2.4s linear infinite;
 }
 @media (prefers-reduced-motion: reduce) { .lb-bk-t10 b { animation: none; } }
-.lb-rank-class:has(> .lb-rank-boss100) { padding-top: 4px; padding-bottom: 4px; margin-top: -4px; margin-bottom: -4px; }
+.lb-rank-class:has(> .lb-rank-boss100), .lb-rank-class:has(> .lb-rank-stamps > .lb-rank-boss100) {   /* W1524: the stamps box too */ padding-top: 4px; padding-bottom: 4px; margin-top: -4px; margin-bottom: -4px; }
 
 /* #1 leader — enthroned hero card. W705: painted citadel backdrop (Higgsfield
    art, assets/backgrounds/lb-hero.webp) under a left-heavy scrim — the identity
