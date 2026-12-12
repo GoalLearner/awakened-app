@@ -36337,6 +36337,16 @@ button.mx-sh { cursor: pointer; min-height: 40px; }
 /* his fall at the end of Act I: he goes down, not out (no ash: he has three vials left) */
 .pkb.pkb2 .pkb-spot.alch-down .spr { transform: translateY(10px) rotate(-2.5deg); filter: brightness(0.7) drop-shadow(0 10px 14px rgba(0,0,0,0.6)); transition: transform 0.45s cubic-bezier(0.5,0,0.7,1), filter 0.45s ease; }
 .pkb.pkb2 .pkb-plate.alch-refill .hp > i:not(.ghost) { transition-timing-function: cubic-bezier(0.3,0.6,0.3,1); }
+/* W1537 — the wall (owner 2026-12-11: "the brutes must be killed first before the alchemist"): while a Brute stands he
+   cannot be picked. He stands dimmed like an unpicked Brute, his plate fades and names it GUARDED (the battle's own chip,
+   plain), and a tap on him shakes once (_pkbWalledTap) instead of picking him. */
+.pkb.pkb2.pkb2--duo.pkb2--alch .pkb-spot.duo.walled .spr { filter: brightness(0.6) saturate(0.85) drop-shadow(0 8px 10px rgba(0,0,0,0.55)); transition: filter 0.25s ease; }
+.pkb.pkb2.pkb2--duo.pkb2--alch .pkb-spot.duo.walled { cursor: default; }
+.pkb.pkb2.pkb2--duo .pkb-plate.duo.walled { opacity: 0.55; cursor: default; }
+.pkb.pkb2.pkb2--duo .pkb-plate.duo.walled .pkb2-bname::after { content: "GUARDED"; flex: none; align-self: center; font-family: "JetBrains Mono", monospace; font-size: 7.5px; font-weight: 800;
+  letter-spacing: 0.06em; line-height: 1; padding: 2px 4px; border-radius: 4px; color: #c8c6d8; border: 1px solid rgba(200,198,216,0.4); }
+.pkb.pkb2.pkb2--duo .pkb-spot.duo.nope .spr, .pkb.pkb2.pkb2--duo .pkb-plate.duo.nope { animation: ar-shake 0.34s linear both; }
+@media (prefers-reduced-motion: reduce) { .pkb.pkb2.pkb2--duo .pkb-spot.duo.nope .spr, .pkb.pkb2.pkb2--duo .pkb-plate.duo.nope { animation: none; } }
 /* W1527 — the matchup: the Alchemist as the portrait, his two Brutes small and darker behind him at either side */
 .mx-portrait.alch .mx-alch { position: relative; display: block; width: 100%; height: 100%; }
 .mx-portrait.alch .mx-alch img { position: absolute; bottom: 0; height: 100%; object-fit: contain; object-position: 50% 100%; }

@@ -97,7 +97,7 @@ const toScene = async (page: Page, kind: string) => {
   return false;
 };
 const blowTo = async (page: Page, frac: number, kind: string, hp = 1) => {
-  for (let i = 0; i < 6; i++) {
+  for (let i = 0; i < 10; i++) {   // W1537 — Act I is three kills now (the Brutes first), and a blow can miss
     await calm(page, hp);
     await blow(page, frac);
     await page.locator(MOVES).first().waitFor({ state: 'detached', timeout: 3_000 }).catch(() => {});

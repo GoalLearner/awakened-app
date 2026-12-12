@@ -3,13 +3,15 @@
  *
  *   boss_104 (Act I's Alchemist), boss_104_hitter and boss_104_shield (his Brutes), boss_104_2 (the Venom Form),
  *   boss_104_3 (the Many-Armed Form), boss_104_4 (the Last Vial Form). Each has the battle contract and the bosses'
- *   brace, taunt and hp; the Shield also `cover` (it takes a share of a blow on the Alchemist, app.js _arAlchGuard).
+ *   brace, taunt and hp; the Shield also `cover` (W1537: it steps across him when he is tapped behind his Brutes,
+ *   app.js _pkbWalledTap; W1529's share of a blow on him is gone with the wall).
  *
  * Pinned here:
  *   - the manifest lists the six with their room ("pad"), and each file is clean (no Rive splash);
  *   - Act I: the three rigs stand in their W1527 boxes (the Alchemist in front and largest, the Brutes behind), each
- *     canvas over its own picture, the pictures stepped aside; a blow on the Alchemist while the Shield stands makes the
- *     Shield cover him; Act I's end: he goes down (death: his rig holds the down pose) and the Brutes with him;
+ *     canvas over its own picture, the pictures stepped aside; a tap on the Alchemist while the Shield stands makes the
+ *     Shield cover him (W1537); each Brute's own fall folds its rig (death); then he goes down (death: his rig holds the
+ *     down pose);
  *   - each form change hands over to the new form's rig: one rig in the foe's spot after scenes A, B and C, never the
  *     old one; the spot is hidden while the scene swaps it; the Last Vial Form's heart starts at full health;
  *   - the killing blow: the crack shows over him and his rig dies with it (the core goes dark);
@@ -71,7 +73,9 @@ const tapMove = (page: Page) => page.locator(MOVES).first().click();
 const nextBox = async (page: Page) => {
   await page.waitForTimeout(180);
   if (!(await page.locator(DLG + '.ready').count())) await page.locator(DLG).click();
-  if (await page.locator(DLG).count()) await page.locator(DLG).click({ timeout: 4_000 }).catch(() => {});   // a card can go on the first tap (a slow frame)
+  // a card can go on the first tap (a slow frame). W1537 — not one already leaving (.bye): that tap would land on the scene
+  // behind it and skip it (as ascent-floor-104.spec.ts and fight-memory.spec.ts do)
+  if (await page.locator(DLG + ':not(.bye)').count()) await page.locator(DLG + ':not(.bye)').click({ timeout: 4_000 }).catch(() => {});
 };
 const waitAny = (page: Page) => Promise.race([
   page.locator(MOVES).first().waitFor({ timeout: 30_000 }),
@@ -108,7 +112,7 @@ const toScene = async (page: Page, kind: string) => {
   return false;
 };
 const blowTo = async (page: Page, frac: number, kind: string, hp = 1) => {
-  for (let i = 0; i < 6; i++) {
+  for (let i = 0; i < 10; i++) {   // W1537 — Act I is three kills now (the Brutes first), and a blow can miss
     await calm(page, hp);
     await blow(page, frac);
     await page.locator(MOVES).first().waitFor({ state: 'detached', timeout: 3_000 }).catch(() => {});
@@ -166,7 +170,7 @@ test.describe('W1529 — floor 104 in Rive @390x844 touch', () => {
     }
   });
 
-  test('Act I in its boxes, the Shield covers him, he goes down; each form hands over to its own rig; the killing blow kills the rig', async ({ page }) => {
+  test('Act I in its boxes, the Shield covers him, the Brutes fall, he goes down; each form hands over to its own rig; the killing blow kills the rig', async ({ page }) => {
     test.setTimeout(300_000);
     const errs: string[] = [];
     page.on('pageerror', (e) => errs.push(String(e)));
@@ -193,18 +197,12 @@ test.describe('W1529 — floor 104 in Rive @390x844 touch', () => {
     expect(g[0].area).toBeGreaterThan(g[1].area); expect(g[0].area).toBeGreaterThan(g[2].area);   // he is the largest
     expect(g[1].top).toBeLessThan(g[0].top); expect(g[2].top).toBeLessThan(g[0].top);              // the Brutes behind him
     await expect(page.locator(B + ' .pkb2-intent:not(.hidden)')).toHaveCount(3);                     // the badges stay
-    // a blow on the Alchemist while the Shield stands: the Shield covers him
-    let covered = false;
-    for (let i = 0; i < 4 && !covered; i++) {
-      await calm(page);
-      await sess(page, '(() => { const s = Arena._live.sess(); s.bS.dodge = 0; s.bS.guard = 0; s.bHP = s.bMax; Arena._live.paint(); })()');
-      await tapMove(page);
-      await settle(page);
-      covered = ((await stub(page, 'boss_104_shield'))!.fired as string[]).includes('cover');
-    }
-    expect(covered).toBe(true);
+    // W1537 — a tap on the Alchemist while the Shield stands: not picked, and the Shield covers him
+    await page.locator(B + ' .pkb-plate.duo[data-fi="0"]').click();
+    await expect.poll(async () => (await stub(page, 'boss_104_shield'))!.fired).toContain('cover');
     expect((await stub(page, 'boss_104_hitter'))!.fired).not.toContain('cover');
-    // ── Act I ends: he goes down, the Brutes with him; scene A hands over to the Venom Form
+    expect(await sess(page, 'Arena._live.sess().target')).toBe(1);
+    // ── the Brutes fall first (each rig folds at its own fall), then he goes down; scene A hands over to the Venom Form
     await blowTo(page, 0, 'a');
     for (const id of ['boss_104', 'boss_104_hitter', 'boss_104_shield']) expect((await stub(page, id))!.fired).toContain('death');
     await expect(page.locator(CINE + '.swapped')).toHaveCount(1, { timeout: 5_000 });

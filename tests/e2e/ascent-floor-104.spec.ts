@@ -3,8 +3,11 @@
  *
  * Pinned here:
  *   - floor 104 opens once floor 103 is beaten: the tower then leads with it; the matchup says THREE VIALS and CHALLENGE;
- *   - Act I: three plates (the Alchemist and his two Brutes); the Alchemist is the key: when he falls the Brutes collapse
- *     and Act II is one foe (the Venom Form) on a fresh bar;
+ *   - Act I: three plates (the Alchemist and his two Brutes); the Alchemist is the key: when he falls Act II is one foe
+ *     (the Venom Form) on a fresh bar;
+ *   - W1537 (owner 2026-12-11: "the brutes must be killed first before the alchemist"): while a Brute stands he cannot be
+ *     picked (his spot and plate read GUARDED; a tap shakes him and says why) or hurt; the fight opens on a Brute; one Brute
+ *     down moves you to the other; both down, he is the target, and his fall says "The Alchemist falls." and opens Act II;
  *   - a vial waits at the start of an act's second turn: three sealed vials, one tap, it lands at once;
  *   - Act II: the seal at 50% stops the blow and becomes the Many-Armed Form (plate and portrait change);
  *   - Act III: at 0 he rises as the Last Vial Form on a FRESH bar; your health is not refilled;
@@ -15,7 +18,7 @@
  *     later one (counted at the start, so leaving early counts) one line; the act cards; an act change says its lines in
  *     order around its card; the vial offer box comes before the picker; after a pick all three contents show, then his
  *     answer and what it did; his last words before the result.
- *   - W1527: the scenes between the lines: the Brutes crumble with him; A (the first vial: Venom Form), B (the second:
+ *   - W1527: the scenes between the lines: the Brutes crumble (W1537: each at its own fall, before him); A (the first vial: Venom Form), B (the second:
  *     Many-Armed), C (the last: the dark, his two lines over it, his bar refilled, yours not) and the cracking at the
  *     end; each ends in its act's state, a tap past its first 300 ms jumps there, reduced motion plays the crossfades,
  *     and nothing of a scene (nodes or timers) is left after the fight or after EXIT in the middle of one; the Act I
@@ -178,16 +181,19 @@ test('W1525 · W1526 — floor 104: three acts, his script one box at a time, th
   // the Act I card and its tip, then the fight
   await expect(page.locator(DLG + '.is-card .dlg-num')).toHaveText('Act I');
   await expect(page.locator(DLG + '.is-card .dlg-title')).toHaveText('The Maker');
-  await expect(page.locator(DLG + '.is-card .dlg-tip')).toHaveText('Bring down the Alchemist to end the act. His Brutes will guard him.');
+  await expect(page.locator(DLG + '.is-card .dlg-tip')).toHaveText('Bring down his Brutes first. While they stand, he can\'t be touched.');   // W1537
   await expect(page.locator(MOVES)).toHaveCount(0);
   await nextBox(page);
   await page.locator(MOVES).first().waitFor({ timeout: 15_000 });
   await calm(page);
 
-  // Act I: three plates, the Alchemist first
+  // Act I: three plates, the Alchemist first; W1537 — the fight opens on a Brute (the Hitter), he is GUARDED
   await expect(page.locator(B + ' .pkb2-duoplates .pkb-plate')).toHaveCount(3);
   await expect(page.locator(B + ' .pkb2-duoplates .pkb-plate .nm').first()).toHaveText('The Alchemist');
   expect((await A(page)).act).toBe(1);
+  expect(await sess(page, 'Arena._live.sess().target')).toBe(1);
+  await expect(page.locator(B + ' .pkb-plate.duo[data-fi="1"]')).toHaveClass(/\btgt\b/);
+  await expect(page.locator(B + ' .pkb-plate.duo[data-fi="0"]')).toHaveClass(/\bwalled\b/);
 
   // turn 1; the round's lines, then his offer (its own box, before any vial shows); the fight waits on each box
   await tapMove(page);
@@ -242,8 +248,8 @@ test('W1525 · W1526 — floor 104: three acts, his script one box at a time, th
   await expect(page.locator(B + ' #pkb-chips-p')).toContainText(ANS[picked][2]);
   await calm(page);
 
-  // the key member: the Alchemist falls, the Brutes collapse, Act II is one foe on a fresh bar
-  for (let i = 0; i < 6 && (await A(page)).act === 1; i++) { await blow(page, 0); await settle(page); await calm(page); }
+  // W1537 — the Brutes first (each blow takes the target down), then the key member: Act II is one foe on a fresh bar
+  for (let i = 0; i < 8 && (await A(page)).act === 1; i++) { await blow(page, 0); await settle(page); await calm(page); }
   const a2 = await A(page);
   expect([a2.act, a2.duo, a2.stage]).toEqual([2, false, 1]);
   await expect(page.locator(B + ' .pkb2-duoplates')).toHaveCount(0);
@@ -293,6 +299,8 @@ test('W1525 · W1526 — floor 104: three acts, his script one box at a time, th
   expect(inOrder(log, ['You thought I would leave one unused?', 'This one, I made for you.', 'CARD Act III|The Last Vial|His health is full again. Yours is not.'])).toBe(true);
   expect(inOrder(log, ['The Architect... will not be so kind.', 'NEXT'])).toBe(true);
   expect(log.filter((x) => x === 'You would strike the maker? Bold.').length).toBe(1);
+  expect(log.indexOf('The Alchemist falls.')).toBeGreaterThan(-1);   // W1537 — the narrator, then his line (a first hit's line can come between)
+  expect(log.indexOf('The Alchemist falls.')).toBeLessThan(log.indexOf('Not yet. I saved three for myself.'));
   expect(log.filter((x) => x === 'Drink it in.').length).toBeLessThanOrEqual(1);   // The Last Vial's line: the first time only
   expect(log.filter((x) => /^Again\. Let us run an experiment\. Pick one\.$/.test(x)).length).toBe(1);   // Act II's vial
   expect(log.indexOf('VIALS')).toBeGreaterThan(log.indexOf('Again. Let us run an experiment. Pick one.'));   // the offer before the picker
@@ -350,6 +358,74 @@ test('W1526 — floor 104: his line when he wins, then the result', async ({ pag
   await expect(page.locator(B + ' .pkb2-result .alch-card')).toHaveText('The Alchemist Endures', { timeout: 30_000 });
 });
 
+// ─── W1537 — the wall: his Brutes first ───────────────────────────────────────────────────────────────────────────
+test('W1537 — floor 104: his Brutes first; while one stands the Alchemist cannot be picked or hurt; both down he can, and his fall opens Act II', async ({ page }) => {
+  test.setTimeout(240_000);
+  LOG.length = 0;
+  const errs: string[] = [];
+  page.on('pageerror', (e) => errs.push(String(e)));
+  await boot(page, 103);
+  await openTower(page);
+  await startFight(page);
+  await page.locator(B + ' .pkb2-intro').click();
+  await settle(page);
+  expect(LOG).toContain('CARD Act I|The Maker|Bring down his Brutes first. While they stand, he can\'t be touched.');   // the new tip
+  await calm(page);
+  const T = () => sess(page, 'JSON.stringify((({ target, _fi, foes, bHP }) => ({ target, hp: foes.map((x, i) => (i === _fi ? bHP : x.bHP)), dead: foes.map((x) => !!x.dead) }))(Arena._live.sess()))').then((x) => JSON.parse(x as string));
+  const AL = B + ' .pkb-spot.duo[data-fi="0"]', ALP = B + ' .pkb-plate.duo[data-fi="0"]';
+  // the default target is a Brute (the Hitter); he reads as guarded, on the stage and on his plate
+  let t = await T();
+  expect(t.target).toBe(1);
+  const hp0 = t.hp[0];
+  await expect(page.locator(B + ' .pkb-plate.duo[data-fi="1"]')).toHaveClass(/\btgt\b/);
+  await expect(page.locator(AL)).toHaveClass(/\bwalled\b/);
+  await expect(page.locator(ALP)).toHaveClass(/\bwalled\b/);
+  expect(await page.evaluate(() => getComputedStyle(document.querySelector('#arena-body .pkb-plate.duo[data-fi="0"] .pkb2-bname') as Element, '::after').content)).toBe('"GUARDED"');
+  // a tap on his plate, then on him: not picked; he shakes and the line says why
+  await page.locator(ALP).click();
+  await expect(page.locator(ALP)).toHaveClass(/\bnope\b/);
+  await expect(page.locator(B + ' #pkb-text-line')).toHaveText('His Brutes guard him. Bring them down first.');
+  await page.locator(AL).dispatchEvent('click');
+  t = await T();
+  expect(t.target).toBe(1);
+  await expect(page.locator(ALP)).not.toHaveClass(/\btgt\b/);
+  await expect(page.locator(AL)).not.toHaveClass(/\btgt\b/);
+  expect(await sess(page, 'Arena._battle.target(Arena._live.sess(), 0)')).toBe(false);   // the engine refuses him too
+  // a round with him asked for as the target: the blow goes to the Brute, he is untouched
+  await sess(page, '(() => { const s = Arena._live.sess(); s.__atk = s.m.player.attack; s.m.player.attack *= 3; })()');
+  await sess(page, 'Arena._battle.target(Arena._live.sess(), 0)');
+  await tapMove(page);
+  await sess(page, '(() => { const s = Arena._live.sess(); if (s.__atk) { s.m.player.attack = s.__atk; delete s.__atk; } })()');
+  await settle(page);
+  await calm(page);
+  expect((await T()).hp[0]).toBe(hp0);
+  // the Hitter down: you move to the Shield, never to him; he is still guarded and whole
+  for (let i = 0; i < 6 && !(await T()).dead[1]; i++) { await blow(page, 0); await settle(page); await calm(page); }
+  t = await T();
+  expect([t.dead, t.target, t.hp[0]]).toEqual([[false, true, false], 2, hp0]);
+  await expect(page.locator(AL)).toHaveClass(/\bwalled\b/);
+  expect(LOG).toContain('Wasteful. I will make another.');
+  // the Shield down: the wall is gone and he is the target
+  for (let i = 0; i < 6 && !(await T()).dead[2]; i++) { await blow(page, 0); await settle(page); await calm(page); }
+  t = await T();
+  expect([t.dead, t.target]).toEqual([[false, true, true], 0]);
+  expect(LOG).toContain('Fine. I will do it myself.');
+  expect((await A(page)).act).toBe(1);                                                        // a Brute's fall never ends the act
+  await expect(page.locator(AL)).not.toHaveClass(/\bwalled\b/);
+  await expect(page.locator(ALP)).not.toHaveClass(/\bwalled\b/);
+  await expect(page.locator(ALP)).toHaveClass(/\btgt\b/);
+  expect(await sess(page, 'Arena._battle.target(Arena._live.sess(), 0)')).toBe(true);
+  // his fall: the narrator says it plainly, then his line, and Act II is one foe on a fresh bar
+  for (let i = 0; i < 6 && (await A(page)).act === 1; i++) { await blow(page, 0); await settle(page); await calm(page); }
+  const a2 = await A(page);
+  expect([a2.act, a2.duo, a2.bHP]).toEqual([2, false, a2.bMax]);
+  expect(LOG.indexOf('The Alchemist falls.')).toBeGreaterThan(-1);   // the narrator, then his line (his first-hit line can come between)
+  expect(LOG.indexOf('The Alchemist falls.')).toBeLessThan(LOG.indexOf('Not yet. I saved three for myself.'));
+  expect(LOG).not.toContain('The Alchemist falls. His Brutes collapse with him.');
+  expect(LOG.filter((x) => x === 'You would strike the maker? Bold.').length).toBe(1);
+  expect(errs).toEqual([]);
+});
+
 // ─── W1527 — the scenes ─────────────────────────────────────────────────────────────────────────────────────────────
 const CINE = B + ' .alch-cine';
 const cine = (page: Page) => sess(page, 'JSON.stringify(Arena._live.cine())').then((x) => JSON.parse(x as string));
@@ -375,7 +451,7 @@ const toAct1 = async (page: Page) => {
 };
 // a blow, again until the scene of this kind is up
 const blowTo = async (page: Page, frac: number, kind: string, hp = 1) => {
-  for (let i = 0; i < 6; i++) {
+  for (let i = 0; i < 10; i++) {   // W1537 — Act I is three kills now (the Brutes first), and a blow can miss
     await calm(page, hp);
     await blow(page, frac);
     await page.locator(MOVES).first().waitFor({ state: 'detached', timeout: 3_000 }).catch(() => {});   // the round has begun
@@ -435,15 +511,16 @@ test.describe('W1527 — floor 104 scenes', () => {
     const errs: string[] = [];
     page.on('pageerror', (e) => errs.push(String(e)));
     await toAct1(page);
-    // the Alchemist goes down; the Brutes crumble with him; his line; then scene A
-    await page.evaluate(() => {   // count the Brutes that crumble (their spots go with the act change)
+    // W1537 — the Brutes crumble first, each at its own fall; then the Alchemist goes down; his line; then scene A
+    await page.evaluate(() => {   // count the Brutes that crumble
       const w = window as any; w.__crumbled = new Set();
       const mo = new MutationObserver(() => document.querySelectorAll('#arena-body .pkb-spot.duo.crumble').forEach((x) => w.__crumbled.add(x.getAttribute('data-fi'))));
       mo.observe(document.getElementById('arena-body') as HTMLElement, { attributes: true, attributeFilter: ['class'], subtree: true });
     });
     await blowTo(page, 0, 'a');
-    expect(await page.evaluate(() => Array.from((window as any).__crumbled).sort())).toEqual(['1', '2']);   // both Brutes, with him
-    expect(LOG).toContain('The Alchemist falls. His Brutes collapse with him.');   // W1528 — a tap box now, not a passing line
+    expect(await page.evaluate(() => Array.from((window as any).__crumbled).sort())).toEqual(['1', '2']);   // both Brutes, before him
+    expect(LOG).toContain('The Alchemist falls.');   // W1528 — a tap box now, not a passing line · W1537 — nobody left to collapse with him
+    expect(LOG).not.toContain('The Alchemist falls. His Brutes collapse with him.');
     expect(LOG[LOG.length - 1]).toBe('Not yet. I saved three for myself.');
     await expect(page.locator(CINE + ' .ac-lb')).toHaveCount(2);                                  // the letterbox
     await expect(page.locator(CINE + ' .ac-art.a1')).toHaveAttribute('src', /boss_104\.webp/);   // his Act I art, then...

@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.7';   // 4.0.7 (W1525, Apple approved 4.0.6 on 2026-12-11 and closed its train). 4.0.6 (W1497, Apple approved 4.0.5 on 2026-12-08 and closed its train). 4.0.5 (W1490, owner 2026-12-07 "once all is done raise the version and build 761"): co-op plays like the Ascent (W1488), cheaper E-B relic upgrades (W1489), holiday bosses 2 XP (W1487); 4.0.4 was approved, its train closed. 4.0.4 (W1458, owner 2026-12-05 "yes do a test build"): the battle feel test build (4.0.3 was approved, its train closed). 4.0.3 (W1453, owner 2026-12-04 "add the star prompt"): Apple's star sheet in the iOS app. 4.0.2 (W1448, owner 2026-12-04 "Yes build" 727 as 4.0.2): floor 103 eased, the Collection Log counts all 75 relics. 4.0.1 (W1432): floor 103, Eternal Form, the Ascent's music on by default. 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.7-w1536';   // 4.0.7
+  const APP_BUILD_TAG = '4.0.7-w1537';   // 4.0.7
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -15207,8 +15207,10 @@
   // himself"). One battle in three acts; every hook keys off sess._alch, which only the Ascent's duo start builds for this
   // floor (a PvP match never reaches _arDuoStart):
   //  • ACT I, THE MAKER: three targets on the duo engine: the Alchemist (frail, the KEY member) and two Brutes, the Hitter
-  //    (aggressor kit) and the Shield (sentinel kit). While the Shield stands the Alchemist takes ALCH_SHIELD_GUARD of every
-  //    blow. A Brute's fall enrages the rest. The Alchemist's fall ends the act at once: the Brutes collapse with him and the
+  //    (aggressor kit) and the Shield (sentinel kit). W1537 (owner 2026-12-11: "the brutes must be killed first before the
+  //    alchemist but they're much easier to kill... low HP/low defense"): while either Brute stands the Alchemist cannot be
+  //    targeted or harmed at all (_arAlchWalled); the Brutes are frail (ALCH_BRUTE_DEF), he carries the act. A Brute's fall
+  //    enrages the rest. The Alchemist's fall ends the act at once (any Brute still standing would collapse with him) and the
   //    session becomes one foe on the 1v1 path (the hunter keeps health, afflictions, cooldowns and Surge).
   //  • ACT II, THE FIRST AND SECOND VIAL: the form engine (W1428's, its forms read from sess._jugg.forms): the Venom Form
   //    lights molten VENOM on every swing (the dragonfire rule: no cleanse, no cauterize, no intake cap, lit through a guard,
@@ -15220,9 +15222,10 @@
   //    order, one cures, two curse; the hunter picks one blind (arenaPickVial). No round runs while a pick is pending.
   //  • He outlasts you at the turn cap (ALCH_TURN_CAP, three acts' worth): a loss.
   let ALCH_POWER = 0.75;              // Act I: each member's base = floor 100's power × ALCH_POWER × its share
-  let ALCH_SHARES = [0.7, 1, 1];      // the Alchemist (frail), the Hitter, the Shield
+  let ALCH_SHARES = [0.47, 0.7, 0.7];  // the Alchemist, the Hitter, the Shield (W1537: was 0.7, 1, 1; the Brutes are the frail ones now: low defense below)
   let ALCH_ENRAGE_ATK = 1.2, ALCH_ENRAGE_EDGE = 1.2;
-  let ALCH_SHIELD_GUARD = 0.7;        // while the Shield stands, the Alchemist takes this share of a blow
+  let ALCH_BRUTE_DEF = 0.2;           // W1537 — the Brutes' defense (and the health it buys) × this: low HP, low defense
+  let ALCH_BRUTE_CLIFF = [0, 0.9, 0];          // W1537 — per member [Alch, Hitter, Shield] or one number: a Brute's own one-hit cliff, × a full member's power (0: off, the three together)
   let ALCH_FORM_POWER = 1.1;          // Acts II-III: a third of floor 100's power × this, split by each form's shares
   let ALCH_DOT = 1.0;                 // a burn or a bleed on his forms ticks at this share (1: in full)
   let ALCH_FLAIL_PCT = 0.02;          // the Many-Armed flail: this share of your health, whatever your armor
@@ -15263,7 +15266,7 @@
     defeat: 'A fine specimen. I will keep what is left.',
     rematch: 'Back for another dose?',
     acts: ['Act I · The Maker', 'Act II · The First Vial', 'The Second Vial', 'Act III · The Last Vial'],   // the title cards
-    tips: ['Bring down the Alchemist to end the act. His Brutes will guard him.', 'His health is full again. Yours is not.'],
+    tips: ['Bring down his Brutes first. While they stand, he can\'t be touched.', 'His health is full again. Yours is not.'],   // W1537 — tips[0]: the wall
     ribbon: 'FLOOR 104 · THREE VIALS',
     defeatCard: 'The Alchemist Endures',
     victoryCard: 'Floor 104 Conquered',
@@ -15273,17 +15276,24 @@
   // W1525 — the number on the tower and the matchup. Act I alone summed to 38% for the owner's hunter (power 10,404)
   // while his real chance over all three acts is ~7%; owner 2026-12-09 set the shown number at ~12%. So the whole
   // fight's power is shown: Act I x ALCH_SHOW (display only: combat reads each member, the one-hit cliff reads outPow).
-  let ALCH_SHOW = 1.43;
+  // W1537 — the wall moved Act I's weight off the Brutes (ALCH_SHARES, ALCH_BRUTE_DEF): ALCH_SHOW keeps the shown power where it
+  // was (his hunter: 13% shown, the same 1,703 power on the matchup; it was 1.43).
+  let ALCH_SHOW = 2.645;   // W1537 option B (the W1525 band: a full army still wins about half)
   function _ascentAlch() {
     const base0 = _ascentFloorPower(ASCENT_FLOORS) * ALCH_POWER;
     const members = ASCENT_ALCH.map((d, i) => {
       const a = ASCENT_ARCHETYPES[d.arch] || ASCENT_ARCHETYPES.balanced;
       const base = base0 * (ALCH_SHARES[i] || 1), per = base / 3;
+      const dm = i ? ALCH_BRUTE_DEF : 1, attack = per * a.atk, defense = per * a.def * dm, edge = per * a.edge;   // W1537 — the Brutes: low HP, low defense
       return { name: d.name, rankLabel: 'S', archetype: a.label, archKey: d.arch, kit: d.kit.slice(), art: d.art, rage: d.rage, fall: d.fall, duoKey: d.key, duoIdx: i,
-        attack: per * a.atk, defense: per * a.def, edge: per * a.edge, power: base, floor: ASCENT_ALCH_FLOOR, isBoss: true, isBot: true, alchKey: i === 0 };
+        attack, defense, edge, power: attack + defense + edge, floor: ASCENT_ALCH_FLOOR, isBoss: true, isBot: true, alchKey: i === 0 };
     });
     const sum = (k) => members.reduce((t, m) => t + m[k], 0);
-    members.forEach((m) => { m.outPow = sum('power'); });   // the one-hit cliff reads the three together (as the dragon's heads)
+    // W1537 — "the brutes must be killed first before the alchemist but they're much easier to kill": a knob, OFF (0). Set, a
+    // Brute's one-hit cliff is its own, at ALCH_BRUTE_CLIFF x a full member (base0): a hunter three times that drops it with
+    // one landed hit (e.g. [0, 0.9, 0]: the Hitter at power ~1,190, between the owner's hunter ~1,040 and a 99-shadow army
+    // ~1,330). The Alchemist's always reads the three together.
+    members.forEach((m, i) => { const c = Array.isArray(ALCH_BRUTE_CLIFF) ? ALCH_BRUTE_CLIFF[i] : ALCH_BRUTE_CLIFF; m.outPow = (m.alchKey || !c) ? sum('power') : base0 * c; });
     const b = ASCENT_BOSSES[ASCENT_ALCH_FLOOR];
     return { name: b.name, taunt: b.taunt, rankLabel: 'S', archetype: 'Maker + Brutes', archKey: 'balanced',
       attack: sum('attack'), defense: sum('defense'), edge: sum('edge'), power: sum('power') * ALCH_SHOW, actOnePower: sum('power'), art: ASCENT_ALCH[0].art,
@@ -16495,11 +16505,17 @@
     const list = text != null ? [text] : Array.isArray(L) ? (i != null ? [L[i]] : L) : [L];
     list.forEach((tx, k) => { if (tx) events.push({ side: 'b', t: 'alch_line', key, i: i != null ? i : k, text: tx }); });
   }
-  // While the Shield stands, the Alchemist takes ALCH_SHIELD_GUARD of a blow (Act I).
-  function _arAlchGuard(sess, side) {
-    if (side !== 'p' || !sess._duo || !sess.m.bot.alchKey) return 1;
-    return sess.foes.some((s, k) => k !== sess._fi && !s.dead && ((k === sess._fi ? sess.m.bot : s.bot) || {}).duoKey === 'shield') ? ALCH_SHIELD_GUARD : 1;
+  // W1537 — Act I's wall (owner 2026-12-11: "the brutes must be killed first before the alchemist"; it replaces W1525's
+  // Shield guard, a 0.7 share that never made the Brutes worth a blow). Is slot i the Alchemist while a Brute still stands?
+  // Then he cannot be targeted (arenaSetTarget, the default target, the sim) or harmed (a riposte, a reflected curse).
+  function _arAlchWalled(sess, i) {
+    if (!sess || !sess._alch || sess._alch.act !== 1 || !sess._duo || !sess.foes || !sess.foes[i]) return false;
+    const b = i === sess._fi ? sess.m.bot : sess.foes[i].bot;
+    return !!(b && b.alchKey) && sess.foes.some((s, k) => k !== i && !s.dead);
   }
+  // A monster the hunter may hit: standing, and not behind the wall (every floor but 104: standing).
+  function _arDuoCanTarget(sess, i) { return !!(sess.foes[i] && !sess.foes[i].dead && !_arAlchWalled(sess, i)); }
+  function _arDuoFirstOpen(sess) { for (let k = 0; k < sess.foes.length; k++) if (_arDuoCanTarget(sess, k)) return k; return _arDuoFirstLive(sess); }
   // MOLTEN VENOM: the dragonfire rule on the 1v1 path and in Act I. A mod on you (k 'dfire', kind 'venom', mag = its share
   // of your health a turn) that no cleanse strips and no cauterize stops; the end of turn counts it down like any mod.
   function _arVenomOn(sess, dur, events, text) {
@@ -16521,7 +16537,8 @@
   }
   // The Many-Armed Form's flail, after every move (as the Juggernaut's Chain Flail).
   function _arAlchFlail() { return { id: 'alchflail', name: 'Flail of Arms', gl: 'sword', power: 0.55, pct: ALCH_FLAIL_PCT, acc: 0.95, cd: 0, desc: 'A free swing after every move.' }; }
-  // Act I: the Alchemist fell. The Brutes collapse with him and Act II waits for the end of this turn (_arAlchAct2).
+  // Act I: the Alchemist fell. Act II waits for the end of this turn (_arAlchAct2). W1537 — the wall means his Brutes are
+  // already down; a Brute still standing (none can, today) would collapse with him.
   function _arAlchKeyFell(sess, i, events) {
     const A = sess._alch;
     if (events) events.push({ side: 'b', t: 'fall', fi: i, name: sess.m.bot.name, line: '', last: false, key: true, text: esc(sess.m.bot.name) + ' falls.' });
@@ -16539,6 +16556,7 @@
   function _arAlchAct2(sess, events, needEnd) {
     const A = sess._alch;
     A.toAct2 = false; A.act = 2; A.actStart = sess.turn;   // the turn counter has moved on: this is Act II's first turn
+    A.act1Turns = sess.turn - 1;   // W1537 — Act I's length (the sim reports it)
     _arDuoStore(sess);
     const bot = _ascentAlchForm(1), F = ALCH_FORMS[0];
     sess._duo = false; sess._duoEnded = true;   // the slots stay (the screen reads them); the engine is 1v1 from here
@@ -16980,6 +16998,7 @@
     const atkS = side === 'p' ? sess.pS : sess.bS, defS = side === 'p' ? sess.bS : sess.pS;
     const atkName = side === 'p' ? 'You' : esc(sess.m.bot.name);
     const defName = side === 'p' ? esc(sess.m.bot.name) : 'You';
+    if (side === 'p' && sess._alch && _arAlchWalled(sess, sess._fi)) return;   // W1537 — behind his Brutes he takes nothing (a riposte included)
     if (atkS.stun > 0) { atkS.stun -= 1; events.push({ side, t: 'stun', text: atkName + ' — stunned, can\'t move.' }); return; }   // W233 flinch: decrement when the skipped action occurs
     // W1139 — the read: a parried / sidestepped / warded foe move finds nothing (no damage, no fx). A parried HEAVY
     // is answered with a riposte, which runs through this same pipeline (caps bind) and then the foe's move is over.
@@ -17039,7 +17058,6 @@
       const outclass = side === 'p' ? _arPow(sess.m.player) >= _OUTCLASS * (sess.m.bot.outPow || _arPow(sess.m.bot))   // W1348 — a head is measured as the whole dragon
                                     : _arPow(sess.m.bot) >= _OUTCLASS * _arPow(sess.m.player);
       if (anyLanded && !outclass) total = Math.min(total, (anyCrit ? _MAX_HIT_FRAC_CRIT : _MAX_HIT_FRAC) * maxHPd);
-      if (anyLanded && sess._alch) total *= _arAlchGuard(sess, side);   // W1525 — the Shield guards the Alchemist
       if (anyLanded) {
         const stop = (side === 'p' && sess._jugg) ? _arJuggFloor(sess) : 0;   // W1428 — the Juggernaut's health stops at its next form
         const effective = Math.min(total, Math.max(0, remBefore - stop));   // overkill past 0 not credited to the tally
@@ -17074,7 +17092,9 @@
     const rc = sess._counter;
     if (rc && side === 'b' && rc.kind === 'reflect' && !rc.done && _CURSE_FX.test(fx.t) && (rc.fi == null || rc.fi === sess._fi)) {   // W1344
       rc.done = true; rc.read = true; sess._counterDone = 'reflect';
-      events.push({ side: 'p', t: 'counter', kind: 'reflect', read: true, text: 'Reflected — the ' + (fx.t === 'defDown' ? 'shred' : fx.t === 'atkDown' ? 'curse' : fx.t === 'blind' ? 'smoke' : fx.t) + ' turns back.' });
+      const walled = !!(sess._alch && _arAlchWalled(sess, sess._fi));   // W1537 — behind his Brutes it misses you and finds nothing on him
+      events.push({ side: 'p', t: 'counter', kind: 'reflect', read: true, text: 'Reflected — the ' + (fx.t === 'defDown' ? 'shred' : fx.t === 'atkDown' ? 'curse' : fx.t === 'blind' ? 'smoke' : fx.t) + (walled ? ' finds nothing.' : ' turns back.') });
+      if (walled) return;
       _arApplyFx(sess, 'p', fx.mag != null ? Object.assign({}, fx, { mag: fx.mag * REFLECT_MAG }) : fx, events, defName, atkName);
       return;
     }
@@ -17897,11 +17917,13 @@
     sess.foes = [{ dead: false, enraged: false }].concat(members.slice(1).map((b) => _arFoeSlot(sess, b)));
     sess._fi = 0;
     _arDuoStore(sess);
-    sess.target = 0;
+    sess.target = _arDuoFirstOpen(sess);   // W1537 — floor 104: a Brute (the Alchemist is behind them); elsewhere 0
+    _arDuoLoad(sess, sess.target);
     return sess;
   }
   function arenaSetTarget(sess, i) {
     if (!sess || !sess._duo || sess.done || i == null || !sess.foes[i] || sess.foes[i].dead) return false;
+    if (_arAlchWalled(sess, i)) return false;   // W1537 — "the brutes must be killed first before the alchemist"
     sess.target = i;
     _arDuoLoad(sess, i);
     return true;
@@ -17949,7 +17971,7 @@
       if (sess._alch && sess._alch.act === 1 && sess.m.bot.alchKey) return _arAlchKeyFell(sess, i, events);   // W1525 — the key member: Act I ends
       const live = sess.foes.map((s, k) => k).filter((k) => k !== i && !sess.foes[k].dead), last = !live.length;   // W1348 — N monsters
       if (events) events.push({ side: 'b', t: 'fall', fi: i, name: sess.m.bot.name, line: sess.m.bot.fall || '', last, text: esc(sess.m.bot.name) + ' falls.' });   // line: its last words
-      if (!last) { live.forEach((j, n) => _arDuoEnrage(sess, j, events, n > 0)); if (sess.target === i) sess.target = live[0]; }   // one ENRAGED beat (the rest are quiet)
+      if (!last) { live.forEach((j, n) => _arDuoEnrage(sess, j, events, n > 0)); if (sess.target === i) sess.target = live.find((j) => !_arAlchWalled(sess, j)); }   // one ENRAGED beat (the rest are quiet) · W1537 — never onto the walled Alchemist
       if (sess._alch && !last) _arAlchLines(sess, events, live.length === 1 ? 'bothBrutes' : 'bruteFalls');   // W1525 — a Brute fell
     }
     return sess.foes.some((s) => !s.dead);
@@ -18035,7 +18057,7 @@
           if (swings && !dfLit) { dfLit = true; _arDragonfireLight(sess, events); }
         });
       } else {
-        if (sess.foes[sess.target].dead) sess.target = _arDuoFirstLive(sess);
+        if (!_arDuoCanTarget(sess, sess.target)) sess.target = _arDuoFirstOpen(sess);   // W1537 — standing and not walled (elsewhere: standing)
         if (sess.target < 0 || sess.foes[sess.target].dead) continue;
         run(sess.target, () => _arExecMove(sess, 'p', pMove, events));
       }
@@ -18099,7 +18121,7 @@
     }
     const toAct2 = !!(sess._alch && sess._alch.toAct2 && !sess.done);   // W1525 — every slot is down; the slot loaded is the Alchemist's
     if (!sess.done && !toAct2) {
-      if (sess.foes[sess.target].dead) sess.target = _arDuoFirstLive(sess);
+      if (!_arDuoCanTarget(sess, sess.target)) sess.target = _arDuoFirstOpen(sess);   // W1537
       _arDuoPrime(sess);
     }
     if (!toAct2) _arDuoLoad(sess, sess.target);
@@ -18905,20 +18927,22 @@
           o95._duo.map((b) => b.duoKey).join() === 'alchemist,hitter,shield' && !!o95._duo[0].alchKey && ASCENT_TOP === 104 && _ascentIsBeyond(104) &&
           _ascentBeyondOpen(104, { highestCleared: 100, beyondCleared: 103 }) && !_ascentBeyondOpen(104, { highestCleared: 100, beyondCleared: 102 }) &&
           !AL(502, true)._alch && _ascentClampFloor(104) === 104);
-        const a96 = AL(503), ev96 = []; _arDuoLoad(a96, 0); a96.bHP = 1; _arExecMove(a96, 'p', big95, ev96);   // one blow is capped: set him at 1
+        // W1537 — the Brutes first: fell both (each set at 1, one capped blow), then the Alchemist can be hit
+        const DOWN = (x) => { [1, 2].forEach((k) => { _arDuoLoad(x, k); x.bHP = 1; _arExecMove(x, 'p', big95, []); }); return x; };
+        const a96 = DOWN(AL(503)), ev96 = []; _arDuoLoad(a96, 0); a96.bHP = 1; _arExecMove(a96, 'p', big95, ev96);   // one blow is capped: set him at 1
         const fell96 = a96.foes.every((s) => s.dead) && a96._alch.toAct2 && !a96.done;
-        const b96 = AL(504); b96.pMoves = [Object.assign(lib('slash'), { acc: 9 })]; _arDuoLoad(b96, 0); b96.bHP = 1; const pHP96 = b96.pHP - 7; b96.pHP = pHP96; b96.pcd = { slash: 0 };
+        const b96 = DOWN(AL(504)); b96.pMoves = [Object.assign(lib('slash'), { acc: 9 })]; _arDuoLoad(b96, 0); b96.bHP = 1; const pHP96 = b96.pHP - 7; b96.pHP = pHP96; b96.pcd = { slash: 0 };
         const t96 = arenaTakeTurn(b96, 'slash', { target: 0 }) || [];
-        ok('T96 key member: the Alchemist falls, the Brutes collapse, Act II is one foe on a fresh bar; your health and cooldowns stay',
+        ok('T96 key member, his Brutes down: the Alchemist falls, nobody is left to collapse, Act II is one foe on a fresh bar; your health and cooldowns stay',
           fell96 && b96._alch.act === 2 && !b96._duo && !!b96._jugg && b96._jugg.stage === 1 && b96.m.bot.formKey === 'venom' && b96.bHP === b96.bMax &&
-          b96.pHP <= pHP96 && !b96.done && t96.some((e) => e.t === 'act' && e.act === 2) && t96.filter((e) => e.collapse).length === 2 &&
-          t96.some((e) => e.t === 'alch_line' && e.key === 'act1End'));
+          b96.pHP <= pHP96 && !b96.done && t96.some((e) => e.t === 'act' && e.act === 2) && t96.filter((e) => e.collapse).length === 0 &&
+          t96.some((e) => e.t === 'fall' && e.key) && t96.some((e) => e.t === 'alch_line' && e.key === 'act1End'));
         const BR = (sd) => { const x = AL(sd); _arDuoLoad(x, 1); return x; };
         const c96 = BR(505), evc96 = []; c96.bHP = 1; _arExecMove(c96, 'p', big95, evc96); _arDuoLoad(c96, 2); c96.bHP = 1; _arExecMove(c96, 'p', big95, evc96);
         ok('T97 both Brutes first: no act change, the Alchemist enrages and stands alone; their lines',
           c96._alch.act === 1 && !c96._alch.toAct2 && !c96.done && !c96.foes[0].dead && c96.foes[1].dead && c96.foes[2].dead && c96.foes[0].enraged &&
           evc96.some((e) => e.key === 'bruteFalls') && evc96.some((e) => e.key === 'bothBrutes'));
-        const A2 = (sd) => { const x = AL(sd); x.pMoves = [Object.assign(lib('slash'), { acc: 9 })]; _arDuoLoad(x, 0); x.bHP = 1; arenaTakeTurn(x, 'slash', { target: 0 }); if (arenaVialPending(x)) arenaPickVial(x, 0); return x; };
+        const A2 = (sd) => { const x = DOWN(AL(sd)); x.pMoves = [Object.assign(lib('slash'), { acc: 9 })]; _arDuoLoad(x, 0); x.bHP = 1; arenaTakeTurn(x, 'slash', { target: 0 }); if (arenaVialPending(x)) arenaPickVial(x, 0); return x; };
         const d98 = A2(506), ev98 = [];
         d98.bS.mods.push({ k: 'dot', kind: 'burn', mag: 0.1, dur: 3, src: 'p' });
         _arExecMove(d98, 'p', big95, ev98); const st98 = d98._jugg.stage, hp98 = d98.bHP, clean98 = !d98.bS.mods.length;
@@ -18950,6 +18974,21 @@
         const ev102 = arenaTakeTurn(x102, 'slash') || [];
         ok('T102 the turn cap is ' + ALCH_TURN_CAP + ' on floor 104 (and ' + _BATTLE_TURN_CAP + ' elsewhere); at the cap he outlasts you, whatever the health',
           x102.done && !x102.won && ev102.some((e) => e.t === 'outlast') && _arTurnCap(x102) === ALCH_TURN_CAP && _arTurnCap(DY()) === _BATTLE_TURN_CAP);
+        // W1537 — the wall (owner 2026-12-11: "the brutes must be killed first before the alchemist")
+        const w103 = AL(550), max103 = w103.foes[0].bMax;
+        const set103 = arenaSetTarget(w103, 0), tgt103 = w103.target;
+        w103.pMoves = [Object.assign(lib('slash'), { acc: 9 })];
+        const tk103 = arenaTakeTurn(w103, 'slash', { target: 0 }) || [];
+        const hpA103 = _arDuoSlot(w103, 0).bHP, hit103 = tk103.some((e) => e.side === 'p' && e.t === 'hit' && e.fi === 0);
+        _arDuoLoad(w103, 0); const ev103 = []; const hp103 = w103.bHP; _arExecMove(w103, 'p', big95, ev103);   // a riposte's path
+        w103._counter = { kind: 'reflect', word: 'CURSE', fi: 0 }; _arApplyFx(w103, 'b', { t: 'burn', mag: 0.08, dur: 3 }, ev103, 'It', 'You');   // a reflected burn
+        const safe103 = w103.bHP === hp103 && !ev103.some((e) => e.t === 'hit') && !w103.bS.mods.some((x) => x.k === 'dot') && ev103.some((e) => /finds nothing/.test(e.text || ''));
+        w103._counter = null; _arDuoLoad(w103, w103.target);
+        const y103 = AL(551); _arDuoLoad(y103, 1); y103.bHP = 1; _arExecMove(y103, 'p', big95, []);   // the Hitter falls while targeted
+        const next103 = y103.target, still103 = !arenaSetTarget(y103, 0); DOWN(y103);
+        ok('T103 the wall: the default target is a Brute; while one stands the Alchemist cannot be targeted, hit, ripostes or reflected; a Brute down moves you to the other; both down opens him; the Shield guard is gone',
+          y103 && max103 === w103.foes[0].bMax && !set103 && tgt103 === 1 && w103.target !== 0 && hpA103 === max103 && !hit103 && safe103 &&
+          next103 === 2 && still103 && y103.target === 0 && arenaSetTarget(y103, 0) && !_arAlchWalled(y103, 0) && typeof _arAlchGuard === 'undefined');
       }
     } catch (e) {
       checks.push({ name: 'EXCEPTION: ' + (e && e.message), pass: false });
@@ -19038,6 +19077,7 @@
     const turnsArr = [], marginArr = [], ultTurnArr = [], firstFallArr = [];
     let enr = 0, enrWon = 0;   // W1344 — the duo's enrage
     const alchAct = [0, 0, 0], alchVials = {}; let alchOut = 0;   // W1525 — floor 104: the act each fight ended in, the vials drawn, the fights he outlasted
+    const alchAct1 = [], alchBrutes = [];   // W1537 — floor 104: Act I's length (fights that got past it), the turn the second Brute fell
     for (let i = 0; i < n; i++) {
       const opp = _ascentOpponent(floor);
       (opp._duo || [opp]).forEach((o) => {   // W1344 — on floor 101 the knobs apply to each monster
@@ -19062,10 +19102,10 @@
         if (arenaVialPending(sess)) arenaPickVial(sess, Math.floor(sess.rng() * sess._vials.order.length));   // W1525 — floor 104: a vial, picked blind (never smart)
         if (sess._duo) {   // W1344 — pick a target first ('smart' default: the monster you can finish soonest)
           _arPrimeIntent(sess);
-          const live = sess.foes.map((s, k) => k).filter((i) => !sess.foes[i].dead);   // W1348 — N monsters
+          const live = sess.foes.map((s, k) => k).filter((i) => _arDuoCanTarget(sess, i));   // W1348 — N monsters · W1537 — never the walled Alchemist
           const how = opts.duoTarget || (sess._alch ? 'key' : 'threat');   // the default player hits the harder hitter first (W1525: on floor 104, the Alchemist)
           let pick = sess.target;
-          if (how === 'key') pick = live.indexOf(0) !== -1 ? 0 : live[0];   // W1525 — the key member first
+          if (how === 'key') pick = live.indexOf(0) !== -1 ? 0 : live[0];   // W1525 — the key member first · W1537 — once his Brutes are down (the Hitter, then the Shield)
           else if (Array.isArray(how)) pick = how.find((i) => live.indexOf(i) !== -1);   // W1348 — a fixed order (the dragon's heads)
           else if (how === 'back') pick = live.indexOf(1) !== -1 ? 1 : live[0];   // the back monster first
           else if (how !== 'first' && live.length > 1) {
@@ -19119,6 +19159,7 @@
         if (!_evs) break;
         if (opts.trace && i === 0) opts.trace.push({ turn: sess.turn - 1, form: sess._jugg ? sess._jugg.stage : 0, pHP: Math.round(sess.pHP), pMax: sess.pMax, bHP: Math.round(sess.bHP), bMax: sess.bMax, ev: _evs.map((e) => e.text).join(' | ') });   // W1428 — dev: the first fight, turn by turn
         if (sess._duo && !sess._firstFall && sess.foes.some((s) => s.dead)) sess._firstFall = sess.turn - 1;   // W1344
+        if (sess._alch && !sess._brutesAt && sess.foes && sess.foes[1].dead && sess.foes[2].dead) sess._brutesAt = sess.turn - 1;   // W1537 — both Brutes down
         if (sess._lastRead) { sess._readN = (sess._readN || 0) + 1; if (sess._lastRead === 'parry' || sess._lastRead === 'sidestep') sess._parryN = (sess._parryN || 0) + 1; }
       }
       readTurns += sess._readN || 0; parryTurns += sess._parryN || 0; sgTurns += sess._sgN || 0;
@@ -19126,6 +19167,8 @@
       const bhp = sess._duo ? _arDuoHP(sess) : { bHP: sess.bHP, bMax: sess.bMax };   // W1344 — both monsters, summed
       if (sess.won) { wins++; if (bhp.bHP <= 0) koWins++; else toWins++; }
       if (sess._duo) { if (sess.foes.some((s) => s.enraged)) { enr++; if (sess.won) enrWon++; } if (sess._firstFall) firstFallArr.push(sess._firstFall); }
+      if (sess._alch && sess._alch.act1Turns) alchAct1.push(sess._alch.act1Turns);   // W1537
+      if (sess._alch && sess._brutesAt) alchBrutes.push(sess._brutesAt);
       if (sess._alch) { alchAct[sess._alch.act - 1]++; if (!sess.won && sess.turn > _arTurnCap(sess)) alchOut++; (sess._vialLog || []).forEach((v) => { alchVials[v.kind] = (alchVials[v.kind] | 0) + 1; }); }   // W1525
       turnsArr.push(sess.turn);
       marginArr.push(sess.pHP / sess.pMax - bhp.bHP / Math.max(1, bhp.bMax));
@@ -19144,7 +19187,7 @@
       readsPerFight: +(readTurns / n).toFixed(2), parriesPerFight: +(parryTurns / n).toFixed(2), surgeGuardsPerFight: +(sgTurns / n).toFixed(2),   // W1139
       policy: opts.policy || 'reader',
       ult: ultMode, ultFire: ultFire,   // W1168
-      ...(_ascentClampFloor(floor) === ASCENT_ALCH_FLOOR ? { alch: { endedInAct: alchAct, outlasted: alchOut, vials: alchVials } } : {}),   // W1525
+      ...(_ascentClampFloor(floor) === ASCENT_ALCH_FLOOR ? { alch: { endedInAct: alchAct, outlasted: alchOut, vials: alchVials, act1TurnsMedian: med(alchAct1), brutesDownTurnMedian: med(alchBrutes) } } : {}),   // W1525
       ...(opp0Duo(floor) ? { duo: true, duoTarget: opts.duoTarget || 'smart', enragedShare: +(enr / n).toFixed(3), wonAfterEnrage: enr ? +(enrWon / enr).toFixed(3) : 0, firstFallTurnMedian: med(firstFallArr) } : {}),   // W1344
       effStats: sline,
     };
@@ -19175,7 +19218,7 @@
                          dragon: () => ({ DRAGON_POWER, DRAGON_ENRAGE_ATK, DRAGON_ENRAGE_EDGE, DRAGON_RISE, DRAGON_SHARES: DRAGON_SHARES.slice(), DF_PCT, DF_FIRE, DF_DUR, DF_GROW }),   // W1348
                          dragonfireHeat: _arDragonfireHeat,
                          jugg: () => ({ JUGG_POWER, JUGG_DOT, JUGG_FLAIL_PCT, JUGG_FORMS: JUGG_FORMS.map((F) => Object.assign({}, F, { kit: F.kit.slice() })) }),   // W1428
-                         alch: () => ({ ALCH_POWER, ALCH_SHARES: ALCH_SHARES.slice(), ALCH_ENRAGE_ATK, ALCH_ENRAGE_EDGE, ALCH_SHIELD_GUARD, ALCH_FORM_POWER, ALCH_DOT, ALCH_FLAIL_PCT, ALCH_TURN_CAP,
+                         alch: () => ({ ALCH_POWER, ALCH_SHARES: ALCH_SHARES.slice(), ALCH_ENRAGE_ATK, ALCH_ENRAGE_EDGE, ALCH_BRUTE_DEF, ALCH_BRUTE_CLIFF, ALCH_SHOW, ALCH_FORM_POWER, ALCH_DOT, ALCH_FLAIL_PCT, ALCH_TURN_CAP,
                            VENOM_PCT, VENOM_DUR, VIAL_HEAL, VIAL_ATK, VIAL_ROT, VIAL_DUR, ALCH_FORMS: ALCH_FORMS.map((F) => Object.assign({}, F, { kit: F.kit.slice() })) }),   // W1525
                          alchLines: () => ALCH_LINES, vialPending: arenaVialPending, pickVial: arenaPickVial,   // W1525
                          music: { forFloor: _ascMusicFor, set: _ascMusicSet, jugg: _ascJuggMusic, alch: _ascAlchMusic, lazy: () => [..._AUD_LAZY], decoded: () => Object.keys(_AUD.buffers),   // W1430
@@ -19191,7 +19234,7 @@
                            if (o.DRAGON_SHARES) DRAGON_SHARES = o.DRAGON_SHARES.slice(); if (o.DF_PCT != null) DF_PCT = o.DF_PCT; if (o.DF_FIRE != null) DF_FIRE = o.DF_FIRE; if (o.DF_DUR != null) DF_DUR = o.DF_DUR; if (o.DF_GROW != null) DF_GROW = o.DF_GROW;
                            if (o.DRAGON_LOOK) ASCENT_DRAGON_LOOK = o.DRAGON_LOOK;
                            if (o.ALCH_POWER != null) ALCH_POWER = o.ALCH_POWER; if (o.ALCH_SHARES) ALCH_SHARES = o.ALCH_SHARES.slice(); if (o.ALCH_ENRAGE_ATK != null) ALCH_ENRAGE_ATK = o.ALCH_ENRAGE_ATK; if (o.ALCH_ENRAGE_EDGE != null) ALCH_ENRAGE_EDGE = o.ALCH_ENRAGE_EDGE;   // W1525
-                           if (o.ALCH_SHIELD_GUARD != null) ALCH_SHIELD_GUARD = o.ALCH_SHIELD_GUARD; if (o.ALCH_FORM_POWER != null) ALCH_FORM_POWER = o.ALCH_FORM_POWER; if (o.ALCH_DOT != null) ALCH_DOT = o.ALCH_DOT; if (o.ALCH_FLAIL_PCT != null) ALCH_FLAIL_PCT = o.ALCH_FLAIL_PCT;
+                           if (o.ALCH_BRUTE_DEF != null) ALCH_BRUTE_DEF = o.ALCH_BRUTE_DEF; if (o.ALCH_BRUTE_CLIFF != null) ALCH_BRUTE_CLIFF = o.ALCH_BRUTE_CLIFF; if (o.ALCH_SHOW != null) ALCH_SHOW = o.ALCH_SHOW; if (o.ALCH_FORM_POWER != null) ALCH_FORM_POWER = o.ALCH_FORM_POWER; if (o.ALCH_DOT != null) ALCH_DOT = o.ALCH_DOT; if (o.ALCH_FLAIL_PCT != null) ALCH_FLAIL_PCT = o.ALCH_FLAIL_PCT;
                            if (o.ALCH_TURN_CAP != null) ALCH_TURN_CAP = o.ALCH_TURN_CAP; if (o.VENOM_PCT != null) VENOM_PCT = o.VENOM_PCT; if (o.VENOM_DUR != null) VENOM_DUR = o.VENOM_DUR;
                            if (o.VIAL_HEAL != null) VIAL_HEAL = o.VIAL_HEAL; if (o.VIAL_ATK != null) VIAL_ATK = o.VIAL_ATK; if (o.VIAL_ROT != null) VIAL_ROT = o.VIAL_ROT; if (o.VIAL_DUR != null) VIAL_DUR = o.VIAL_DUR;
                            if (o.ALCH_FORMS) ALCH_FORMS = o.ALCH_FORMS.map((F) => Object.assign({}, F, { kit: F.kit.slice() }));
@@ -21382,7 +21425,7 @@
     el.className = 'pkb2-read ' + w.toLowerCase();
     el.innerHTML = '<div class="rd-h">' + _pkb2Svg(w, 13) + '<span>' + w + '</span></div>' +
       '<p class="rd-what">' + esc(_PKB_READ_WHAT[w] || '') + '</p>' +
-      '<p class="rd-ans">' + esc((s._duo && w === 'CHARGE' && fi != null && fi !== s.target) ? 'Only the monster you hit can be interrupted. Tap it to make it your target.' : _pkbReadAnswer(w, s)) + '</p>';   // W1344
+      '<p class="rd-ans">' + esc((s._duo && w === 'CHARGE' && fi != null && fi !== s.target) ? (_arAlchWalled(s, fi) ? 'Only the monster you hit can be interrupted. His Brutes guard him: bring them down first.' : 'Only the monster you hit can be interrupted. Tap it to make it your target.') : _pkbReadAnswer(w, s)) + '</p>';   // W1344 · W1537 — not while he is walled
     try { const br = b.getBoundingClientRect(), er = el.getBoundingClientRect(); el.style.setProperty('--ax', Math.round(br.left + br.width / 2 - er.left) + 'px'); } catch (_) {}   // the arrow under the badge
     b.classList.add('open');
     try { _audCue('ui_tap'); } catch (_) {}
@@ -21590,14 +21633,36 @@
     document.querySelectorAll('#arena-body .pkb2 [data-fi].duo').forEach((el) => {
       const fi = +el.getAttribute('data-fi');
       el.classList.toggle('tgt', !s.done && fi === s.target && !s.foes[fi].dead);
+      el.classList.toggle('walled', !s.done && _arAlchWalled(s, fi));   // W1537 — floor 104: the Alchemist behind his Brutes
     });
   }
   function _pkbTarget(fi) {
     const s = _arSess; if (!s || !s._duo || s.done || _pkbBusy) return;
+    if (_arAlchWalled(s, fi)) { _pkbWalledTap(s, fi); return; }   // W1537
     if (!arenaSetTarget(s, fi)) return;
     _pkbBindFoe(fi);
     _pkbTargetPaint(); _pkbRefreshMoves(); _pkbSurgePaint();
     try { _audCue('ui_tap'); } catch (_) {}
+  }
+  // W1537 — a tap on the Alchemist while a Brute stands (owner 2026-12-11: "the brutes must be killed first before the
+  // alchemist"): he is not picked. He and his plate shake once, the line under the stage says why, and the Shield's rig
+  // steps across to cover him (W1529's `cover`; with the Shield down the Hitter braces: guard).
+  function _pkbWalledTap(s, fi) {
+    document.querySelectorAll('#arena-body .pkb2 .duo[data-fi="' + fi + '"]').forEach((el) => {
+      el.classList.remove('nope'); void el.offsetWidth; el.classList.add('nope');
+      _pkbAfter(400, () => { try { el.classList.remove('nope'); } catch (_) {} });
+    });
+    const ln = _pkbEl('pkb-text-line'); if (ln) ln.textContent = 'His Brutes guard him. Bring them down first.';
+    try { _hapticTick('LIGHT'); } catch (_) {}
+    try {
+      if (!window.FighterRive) return;
+      const up = s.foes.map((x, k) => k).filter((k) => k !== fi && !s.foes[k].dead);
+      const keyOf = (k) => ((k === s._fi ? s.m.bot : s.foes[k].bot) || {}).duoKey;
+      const k = up.find((j) => keyOf(j) === 'shield'), h = up.find((j) => keyOf(j) === 'hitter');
+      const sp = (j) => document.querySelector('#arena-body .pkb-spot.duo[data-fi="' + j + '"]');
+      if (k != null) { const el = sp(k); if (el && !FighterRive.fire(el, 'cover')) FighterRive.fire(el, 'guard'); }
+      else if (h != null) { const el = sp(h); if (el) FighterRive.fire(el, 'guard'); }
+    } catch (_) {}
   }
   function _pkbDuoIntentPaint() {
     const s = _arSess; if (!s) return;
@@ -21845,6 +21910,7 @@
   // one line before its card and one after, Act III both lines before its card.
   function _pkbAlchScript(q) {
     let lc = null; q.forEach((x) => { if (x.t === 'fall' && x.collapse) lc = x; }); if (lc) lc._lastCollapse = true;   // W1527 — the line after the last Brute
+    else { const kf = q.find((x) => x.t === 'fall' && x.key); if (kf) kf._narr = true; }   // W1537 — his Brutes went first: the line rides on his own fall
     for (let k = 0; k < q.length; k++) {
       const e = q[k];
       const key = e.t === 'act' ? (e.act === 2 ? 'act1End' : 'act3') : e.t === 'evolve' ? 'secondVial' : '';
@@ -22239,7 +22305,8 @@
       at(RM ? 900 : 1700, end);
     });
   }
-  // Act I ends: the Alchemist goes down (he is not done), his Brutes crumble to ash one after the other.
+  // Act I ends: the Alchemist goes down (he is not done), his Brutes crumble to ash one after the other. W1537 — they fall
+  // first now (each its own fall, _pkbBeat), so his fall carries the narrator's line alone (e._narr, _pkbAlchScript).
   function _pkbAlchFall(e, next) {
     const spot = _pkbEl('pkb-spot-b'), plate = _pkbEl('pkb-plate-b');
     _pkbHPm.b = 0; _pkbSetHP('b', 0, true);
@@ -22251,6 +22318,7 @@
       try { window.FighterRive && spot && FighterRive.fire(spot, 'death'); } catch (_) {}   // W1529 — his rig sags onto the cane and holds there
       try { _audCue('hit_heavy'); } catch (_) {}
       try { _hapticTick('MEDIUM'); } catch (_) {}
+      if (e._narr) { _pkbHold(900, () => _dlgPlay(['The Alchemist falls.'], { cls: 'narr' }).then(next)); return; }   // W1537 — no Brute left to collapse with him
       _pkbHold(450, next);
       return;
     }
@@ -23880,17 +23948,8 @@
           moveShakes: !!(stB && /\bmc-shake/.test(stB.className)) });
       }
     } catch (_) {}
-    // W1529 — floor 104, Act I: a blow on the Alchemist while the Shield stands is one the Shield takes a share of
-    // (_arAlchGuard): the Shield's rig steps across and covers him (a rig without `cover` braces: guard).
-    try {
-      const sA = _arSess, dSp = _pkbEl('pkb-spot-' + defSide);
-      const dIm = dSp && dSp.querySelector('.spr img');
-      if (sA && sA._alch && sA._duo && defSide === 'b' && window.FighterRive && dIm && /\/boss_104\.webp/.test(dIm.getAttribute('src') || '')) {
-        const shIm = document.querySelector('#arena-body .pkb-spot.duo .spr img[src*="boss_104_shield"]');
-        const sh = shIm && shIm.closest('.pkb-spot');
-        if (sh && !sh.classList.contains('ko') && !sh.classList.contains('crumble') && !FighterRive.fire(sh, 'cover')) FighterRive.fire(sh, 'guard');
-      }
-    } catch (_) {}
+    // W1529's Shield `cover` on a blow at the Alchemist is gone with the Shield guard (W1537: no blow reaches him while a
+    // Brute stands); the Shield now covers him when he is tapped behind his Brutes (_pkbWalledTap).
   }
   // W752 — finisher beat: the hit that ENDS a fighter gets a longer freeze, a
   // saturate flash + speedlines on the stage, and a HEAVY haptic — the engine's
@@ -24211,6 +24270,7 @@
       try { _pkbIntentPaint(); } catch (_) {}
       _pkbLastWord(spot, e.line, () => {
         if (e.last) { next(); return; }
+        if (s._alch) { try { window.FighterRive && spot && FighterRive.fire(spot, 'death'); } catch (_) {} }   // W1537 — a Brute's own fall: its rig folds as it crumbles (W1529's beat)
         _pkbCrumble(spot, plate);
         try { _pkbTargetPaint(); } catch (_) {}
         _pkbSay(esc(e.name) + ' falls!', _PKB_T.statusHold, next);
@@ -24683,6 +24743,7 @@
     _arBodyMode(true);   // W1135 — full-bleed: the stage runs under the status bar, the chrome floats on it
     _pkbBusy = false; _pkbFF = _pkbFFSticky;
     const s = _arSess, m = _arMatchup;
+    if (s._duo) _arDuoLoad(s, 0);   // W1537 — the screen is built from monster 0 (bound first); floor 104 opens targeting a Brute
     _pkbHPm = { p: s.pHP, b: s.bHP };
     _pkbEffShown = { p: false, b: false };
     _pkbClutch = false; _pkbLastStand = { p: false, b: false }; _pkbHeartStop();   // W260 — fresh wire state
@@ -24704,7 +24765,7 @@
     _arSet(_pkb2Html(_pkbStageOpts(s, m, avatar, effChip)));
     _pkbSetHP('p', s.pHP, false); _pkbSetHP('b', s.bHP, false);
     _pkbChips('p'); _pkbChips('b');
-    if (s._duo) { for (let k = 1; k < s.foes.length; k++) { _pkbBindFoe(k); _pkbSetHP('b', s.bHP, false); _pkbChips('b'); } _pkbBindFoe(0); _pkbTargetPaint(); }   // W1344 — the other plates (W1348: N)
+    if (s._duo) { for (let k = 1; k < s.foes.length; k++) { _pkbBindFoe(k); _pkbSetHP('b', s.bHP, false); _pkbChips('b'); } _pkbBindFoe(s.target); _pkbTargetPaint(); }   // W1344 — the other plates (W1348: N) · W1537 — then the target (floor 104: a Brute)
     _pkbBusy = true;                 // W249 — input locked through the splash beat
     _pkbRefreshMoves();
     // W249 Patch 2a — freeze the move-grid slot height so SEE RESULT swaps in
@@ -38800,6 +38861,7 @@
       subtitle: 'Floor 104, and every boss its own music.',
       items: [
         { emoji: '', title: 'Floor 104', description: "The Alchemist waits past the Eternal Juggernaut, with his two Brutes. Three acts, and three times he offers you a vial: one cures, two curse. Beat him for the title HIM. or HER., your pick." },   // W1525-W1528, W1532
+        { emoji: '', title: 'His Brutes first', description: "On floor 104 the Alchemist can't be touched while his Brutes stand. They fall fast: bring them down, then him." },   // W1537
         { emoji: '', title: 'Music for every boss', description: "Every boss now has its own fight music, an entrance, and a theme for when you win or lose." },   // W1530
         { emoji: '', title: 'Bosses that move', description: "The bosses on floors 101 to 104 now breathe, strike and change form in front of you." },   // W1527 (101-103), W1529
         { emoji: '', title: 'New title names', description: "Floor 101's title is now DEITY, and floor 103's is The King, with a crown." },   // W1532, W1535
