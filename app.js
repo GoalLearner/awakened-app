@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.7';   // 4.0.7 (W1525, Apple approved 4.0.6 on 2026-12-11 and closed its train). 4.0.6 (W1497, Apple approved 4.0.5 on 2026-12-08 and closed its train). 4.0.5 (W1490, owner 2026-12-07 "once all is done raise the version and build 761"): co-op plays like the Ascent (W1488), cheaper E-B relic upgrades (W1489), holiday bosses 2 XP (W1487); 4.0.4 was approved, its train closed. 4.0.4 (W1458, owner 2026-12-05 "yes do a test build"): the battle feel test build (4.0.3 was approved, its train closed). 4.0.3 (W1453, owner 2026-12-04 "add the star prompt"): Apple's star sheet in the iOS app. 4.0.2 (W1448, owner 2026-12-04 "Yes build" 727 as 4.0.2): floor 103 eased, the Collection Log counts all 75 relics. 4.0.1 (W1432): floor 103, Eternal Form, the Ascent's music on by default. 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.7-w1532';   // 4.0.7
+  const APP_BUILD_TAG = '4.0.7-w1534';   // 4.0.7
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -282,6 +282,26 @@
           report((r && (r.message || String(r))) || 'unhandledrejection', r && r.stack);
         } catch (_) {}
       });
+    } catch (_) {}
+  })();
+
+  // W1534 — a fight's breadcrumb left behind by the last run (see _fightCrumb): the page died in the middle of an Ascent
+  // fight. Read and cleared at once (a new fight writes its own), reported a few seconds later so the session is up (a
+  // signed-out launch is buffered by the reporter and sent at the next sign-in). One line, under the 500-character cap;
+  // the whole note rides as the stack.
+  (function _w1534FightDied() {
+    try {
+      var raw = localStorage.getItem('hb_fight_live_v1');
+      if (!raw) return;
+      localStorage.removeItem('hb_fight_live_v1');
+      var c = null; try { c = JSON.parse(raw); } catch (_) {}
+      if (!c || typeof c !== 'object') return;
+      if (c.bg) return;   // it was in the background (the hunter left the app): iOS may close a suspended app; not a death
+      var up = (c.t && c.t0) ? Math.round((c.t - c.t0) / 1000) : -1, ago = c.t ? Math.round((Date.now() - c.t) / 60000) : -1;
+      var msg = '[w1534-fight-died] f' + (c.f | 0) + ' ' + (c.st || '?') + ' sc=' + (c.sc || '-') + ' rigs=' + (c.rigs | 0) + ' gl=' + (c.gl || '?') +
+        ' aud=' + (c.aud | 0) + '/' + (c.audMB | 0) + 'MB [' + String(c.mus || '') + '] heap=' + (c.heap == null ? '-' : c.heap) + ' hid=' + (c.hid | 0) + ' ovh=' + (c.ovh | 0) +
+        ' up=' + up + 's n=' + (c.n | 0) + ' ago=' + ago + 'm bld=' + String(c.b || '?');
+      setTimeout(function () { try { if (typeof window.__reportClientError === 'function') window.__reportClientError(msg, String(raw).slice(0, 2000)); } catch (_) {} }, 3500);
     } catch (_) {}
   })();
 
@@ -18172,6 +18192,7 @@
     // pending-attempt marker is discharged. Clearing at the single commit point means only a
     // true mid-fight OS kill leaves it behind for _ascentReconcilePending to burn.
     try { localStorage.removeItem(ARENA_PENDING_KEY); } catch (_) {}
+    try { _fightCrumbEnd(); } catch (_) {}   // W1534 — and the breadcrumb: the fight ended cleanly
     if (reclaimedSouls > 0) { try { earnSouls(reclaimedSouls, 'ascent_reclaim_' + m.floor); } catch (_) {} }   // after persist; the per-floor guard makes it double-pay-safe
     // W352 (G4/G9) — the title step is the throwable tail AFTER wins/losses are
     // persisted (above). If it threw, callers left _finalized unset and
@@ -19154,6 +19175,7 @@
                            VENOM_PCT, VENOM_DUR, VIAL_HEAL, VIAL_ATK, VIAL_ROT, VIAL_DUR, ALCH_FORMS: ALCH_FORMS.map((F) => Object.assign({}, F, { kit: F.kit.slice() })) }),   // W1525
                          alchLines: () => ALCH_LINES, vialPending: arenaVialPending, pickVial: arenaPickVial,   // W1525
                          music: { forFloor: _ascMusicFor, set: _ascMusicSet, jugg: _ascJuggMusic, alch: _ascAlchMusic, lazy: () => [..._AUD_LAZY], decoded: () => Object.keys(_AUD.buffers),   // W1430
+                                  bytes: () => Object.keys(_AUD.buffers).map((k) => { const b = _AUD.buffers[k]; return [k, b ? b.length * b.numberOfChannels * 4 : 0]; }),   // W1534 — decoded PCM per slot (float32)
                                   outcome: _ascOutcomeFor, intro: _ascIntroFor, loopAt: () => Object.assign({}, _AUD_LOOP_AT), once: () => [..._AUD_ONCE],   // W1530
                                   now: () => ({ slot: _AUD.musicSlot, on: !!_AUD.musicSrc, loop: !!(_AUD.musicSrc && _AUD.musicSrc.loop), loopStart: _AUD.musicSrc ? _AUD.musicSrc.loopStart : null, want: _AUD.want }) },
                          consts: () => ({ READ_SURGE, SURGE_GUARD_COST, RIPOSTE_POWER, PARRY_RESETS_CD, REFLECT_MAG }),
@@ -19241,7 +19263,7 @@
     } catch (_) {}
   };
   function _arBody() { return document.getElementById('arena-body'); }
-  function _arSet(html) { const b = _arBody(); if (b) { b.classList.remove('ar-body--mx'); b.innerHTML = html; } }   // W1058 — the Matchup re-adds its own padding
+  function _arSet(html) { const b = _arBody(); if (b) { b.classList.remove('ar-body--mx'); b.innerHTML = html; } try { window.FighterRive && FighterRive.sweep && FighterRive.sweep(); } catch (_) {} }   // W1058 — the Matchup re-adds its own padding. W1534 — the rigs of the screen it replaced go now
   function _arBodyMode(tower) { const b = _arBody(); if (b) { b.classList.toggle('ar-body--bleed', !!tower); b.classList.remove('ar-body--clip'); } }   // W1348 — --clip: the Titles view's own
   function _arD(n) { return Math.round((Number(n) || 0) * _ASC_DISP); }
   function _arFoeSil() {
@@ -19694,6 +19716,7 @@
   }
   function _arRenderTower() {
     _arView = 'tower';
+    _fightCrumbEnd();   // W1534
     _arClearTimers();
     _arRevealing = false;
     _arSess = null;
@@ -20067,7 +20090,7 @@
     _arBodyMode(false);
     const m = _arMatchup, P = m.player, F = m.bot, apex = boss && m.floor === ASCENT_FLOORS, duo = !!F._duo;   // W1344
     try { if (_AUD.musicSrc && _AUD_LOOP_AT[_AUD.musicSlot]) _audStopMusic(0.6); } catch (_) {}   // W1530 — the last fight's win or loss theme ends at the next matchup (NEXT FLOOR / TRY AGAIN)
-    try { if (!m._pvp) { _audRelease(_ascMusicSet(m.floor, !!F.isBoss)); _audEnsure(_ascMusicSet(m.floor, !!F.isBoss)); } } catch (_) {}   // W1430 — decoded by the time they tap CHALLENGE
+    try { if (!m._pvp) { _audRelease(_ascMusicSet(m.floor, !!F.isBoss)); _audShed(_ascMusicSet(m.floor, !!F.isBoss)); _audEnsure(_ascMusicSet(m.floor, !!F.isBoss)); } } catch (_) {}   // W1430 — decoded by the time they tap CHALLENGE (W1534: the old loops go first; the tower's theme plays on)
     const c = _mxCalc(m), marching = _mxMarching(), owned = _mxOwned();
     _mxLast = c;
     const playerArch = _arenaArchOf(P), foeArch = F.archKey || _arenaArchOf(F);
@@ -20116,12 +20139,53 @@
   // Regular floor / milestone boss: one screen (W1058).
   function _arRenderVs() { _mxRender(false); }
   function _arRenderBossIntro() { _mxRender(true); }
+  // ── W1534 — THE FIGHT'S BREADCRUMB. The owner's iPhone lost a floor-104 fight on build 779 with no client error at all:
+  // the page itself died (iOS takes the web view's process back when it holds too much memory) and nothing in it ran to
+  // report. So a live Ascent fight keeps a small note in localStorage, rewritten at its start, every turn, every act, scene
+  // and vial: the floor, the act / form, the scene on screen, the rigs alive, the music decoded, the WebGL state, and how
+  // often it went to the background or had its screen hidden. A clean end (the KO's commit, EXIT, the tower, closing the
+  // Arena) removes it. A launch that finds it still there (and not left in the background: pagehide / visibilitychange
+  // mark that) reports it once as [w1534-fight-died] through the client_errors pipeline, then forgets it.
+  const FIGHT_CRUMB_KEY = 'hb_fight_live_v1';
+  let _fcrumb = null;
+  function _fightCrumb(patch) {
+    try {
+      const s = _arSess;
+      if (!s || s._pvp || s.done) return;
+      const m = _arMatchup || {};
+      const c = _fcrumb || (_fcrumb = { f: m.floor | 0, b: APP_BUILD_TAG, t0: Date.now(), n: 0, bg: 0, hid: 0, ovh: 0, sc: '' });
+      c.st = (s._alch ? 'a' + (s._alch.act | 0) : '') + (s._jugg ? 'f' + (s._jugg.stage | 0) : '') + 't' + (s.turn | 0);
+      let n = 0, mb = 0; const sl = [];
+      Object.keys(_AUD.buffers).forEach((k) => { const b = _AUD.buffers[k]; if (!b) return; const x = b.length * b.numberOfChannels * 4; mb += x; if (x > 4e6) sl.push(k); n++; });
+      c.aud = n; c.audMB = Math.round(mb / 1048576); c.mus = sl.join(',');
+      try { const FR = window.FighterRive; c.rigs = FR && FR.count ? FR.count() : 0; c.gl = FR && FR._glLost && FR._glLost() ? 'lost' : 'ok'; } catch (_) {}
+      try { if (performance && performance.memory) c.heap = Math.round(performance.memory.usedJSHeapSize / 1048576); } catch (_) {}
+      if (patch) Object.keys(patch).forEach((k) => { c[k] = patch[k]; });
+      c.t = Date.now(); c.n++;
+      localStorage.setItem(FIGHT_CRUMB_KEY, JSON.stringify(c));
+    } catch (_) {}
+  }
+  function _fightCrumbEnd() { _fcrumb = null; try { localStorage.removeItem(FIGHT_CRUMB_KEY); } catch (_) {} }
+  // the app going to the background (or the page being left) is not a death: the note says so until it comes back
+  function _fightCrumbVis(away) {
+    const c = _fcrumb; if (!c) return;
+    if (away && !c.bg) c.hid = (c.hid | 0) + 1;
+    c.bg = away ? 1 : 0;
+    try { localStorage.setItem(FIGHT_CRUMB_KEY, JSON.stringify(c)); } catch (_) {}
+  }
+  try {
+    document.addEventListener('visibilitychange', () => { _fightCrumbVis(document.visibilityState === 'hidden'); });
+    window.addEventListener('pagehide', () => { _fightCrumbVis(true); });
+    window.addEventListener('pageshow', () => { if (document.visibilityState !== 'hidden') _fightCrumbVis(false); });
+  } catch (_) {}
+
   // Open the VS / boss preview for a floor. The matchup is NOT resolved or
   // committed here — that happens only when the player taps FIGHT (introgo),
   // so backing out of the preview never silently spends a fight. The preview
   // shows deterministic info (archetypes, effectiveness, power); the dice roll
   // waits for the commit tap.
   function _arStartFight(floor) {
+    _fightCrumbEnd();   // W1534
     _arClearTimers();
     _arRevealing = false;
     _arSess = null;
@@ -20157,6 +20221,7 @@
     try { _arMatchup.ultId = _ultForFight(); } catch (_) {}   // W1168 — the chosen ultimate (Signature while the roster is dark)
     _arSess = arenaStartBattle(_arMatchup);   // W231 — weapon-driven HP battle
     try { _arPrimeIntent(_arSess); } catch (_) {}   // W1135 — the foe's first move shows before you choose
+    _fcrumb = null; _fightCrumb();   // W1534 — the fight's breadcrumb starts
     // W618 — the life is now committed: from this point a force-close counts as a loss.
     // Stamp a pending marker (rated attempts only — exhibitions spend no life). Cleared
     // on any resolution in arenaFinalizeBattle; reconciled as a loss on next launch if it
@@ -20280,6 +20345,13 @@
     'boss_loop_10', 'boss_loop_20', 'boss_loop_40', 'boss_loop_60', 'boss_loop_80', 'f104_loop_1', 'f104_loop_2', 'f104_loop_3', 'gate1_loop',   // W1530
     'boss_win', 'boss_lose', 'f100_lose', 'f101_win', 'f101_lose', 'f102_win', 'f102_lose', 'f103_win', 'f103_lose',
     'f104_win', 'f104_lose', 'gate1_win', 'gate1_lose', 'f101_intro', 'f102_intro', 'f103_intro', 'f104_intro', 'gate1_intro']);
+  // W1534 — the iPhone's page died mid-fight on floor 104 (build 779): measured at 390x844, the fight held ~160 MB of decoded
+  // music (float PCM, ~23 MB a loop) beside its rigs. Two more groups now leave memory when they are not needed:
+  //   SHED: the menu theme and the two old loops are decoded when the Arena opens (as before), let go once an Ascent fight's
+  //   own theme takes over (_audShed), and decoded again only when something asks for them (the tower's theme, a fallback);
+  //   PVP: the tier-ceremony stings load with the duel lobby, not with every Arena visit.
+  const _AUD_SHED = new Set(['arena_menu', 'battle_loop', 'boss_loop']);
+  const _AUD_PVP = new Set(['ascent_promote', 'ascent_apex', 'ascent_demote']);
   // W1530 — a win or loss theme opens on its hit, then loops [from, to] (seconds into the file) under the result for as long
   // as the hunter stays (C:/dev/awk-music/cut2.py "outcome"). Its last second is crossfaded into the bars before `from`, so
   // the jump is seamless; `to` is the music's own end (the codec pads a few ms of silence after it).
@@ -20405,7 +20477,7 @@
           _audSpend(Math.min(1.2, fbuf.duration));
           const src = _AUD.ctx.createBufferSource(); src.buffer = fbuf;
           const g = _AUD.ctx.createGain(); g.gain.value = _AUD_FILE_CUES[name];
-          src.connect(g); g.connect(_AUD.sfx); src.start();
+          src.connect(g); g.connect(_AUD.sfx); src.start(); _audFreeOnEnd(src, g);   // W1534
         } catch (_) {}
         return;
       }
@@ -20537,14 +20609,14 @@
           _AUD.loading[slot] = false;
           _AUD.missing[slot] = true;
           _AUD.status[slot] = 'absent (m4a: ' + e1 + ' · mp3: ' + e2 + ')';
-          if (_AUD.want === slot) { const alt = _AUD.wantAlt; _AUD.want = null; _AUD.wantAlt = null; if (alt) _audPlayMusic(alt, true); }   // W1430
+          if (_AUD.want === slot) { const alt = _AUD.wantAlt; _AUD.want = null; _AUD.wantAlt = null; if (alt) _audPlayAlt(alt); }   // W1430 (W1534: decoded again if it was let go)
           try { console.log('[aud] ' + slot + ': ' + _AUD.status[slot]); } catch (_) {}
         }));
   }
   function _audLoadMusic() {
     if (_AUD.loaded || !_audCtx()) return;
     _AUD.loaded = true;
-    _AUD.slots.forEach((slot) => { if (!_AUD_LAZY.has(slot) && !_AUD.buffers[slot] && !_AUD.missing[slot] && !_AUD.loading[slot]) _audLoadSlot(slot); });   // W1430 — lazy music waits for its screen
+    _AUD.slots.forEach((slot) => { if (!_AUD_LAZY.has(slot) && !_AUD_PVP.has(slot) && !_AUD.buffers[slot] && !_AUD.missing[slot] && !_AUD.loading[slot]) _audLoadSlot(slot); });   // W1430 — lazy music waits for its screen (W1534: the duel stings wait for the lobby)
   }
   function _audStopMusic(fade) {
     const c = _AUD.ctx; if (!c || !_AUD.musicSrc) return;
@@ -20555,6 +20627,11 @@
       setTimeout(() => { try { src.stop(); } catch (_) {} }, fade ? Math.ceil(fade * 1000) : 0);
       if (!fade) src.stop();
     } catch (_) {}
+  }
+  // W1534 — a source that has ended lets go of its buffer and its gain (it stayed connected to the bus before), so a theme
+  // _audRelease drops is not kept alive by a stopped source on any engine: once released, it can really go.
+  function _audFreeOnEnd(src, g) {
+    try { src.addEventListener('ended', () => { try { src.disconnect(); } catch (_) {} try { if (g) g.disconnect(); } catch (_) {} try { src.buffer = null; } catch (_) {} }); } catch (_) {}
   }
   function _audPlayMusic(slot, loop) {
     const c = _audCtx();
@@ -20574,7 +20651,7 @@
       g.gain.setValueAtTime(0.0001, c.currentTime);
       g.gain.linearRampToValueAtTime(1, c.currentTime + (hit ? 0.01 : 0.6));   // 600ms fade-in
       src.connect(g); g.connect(_AUD.music);
-      src.start();
+      src.start(); _audFreeOnEnd(src, g);   // W1534
       _AUD.musicSrc = src; _AUD.musicGain = g; _AUD.musicLoop = !!loop; _AUD.musicSlot = slot;
     } catch (_) {}
     if (_AUD.keep) _audRelease(_AUD.keep);   // W1430 — the theme it replaced was still playing at the last release
@@ -20584,7 +20661,7 @@
     if (_AUD.musicSrc && _AUD.musicSlot === slot) return;        // already playing it
     if (_AUD_LAZY.has(slot)) { _audPlayLoop(slot, alt); return; }   // W1430
     if (_AUD.buffers[slot]) { _AUD.want = null; _audPlayMusic(slot, true); }
-    else if (!_AUD.missing[slot]) _AUD.want = slot;
+    else if (!_AUD.missing[slot]) { _AUD.want = slot; if (_AUD.loaded) _audEnsure([slot]); }   // W1534 — let go during a fight: decode it again
   }
   // W1430 — start loading these music slots (no-op when decoded, in flight or absent). Music off: nothing loads.
   function _audEnsure(slots) {
@@ -20596,10 +20673,22 @@
     const k = new Set(keep || []); _AUD.keep = [...k];
     Object.keys(_AUD.buffers).forEach((sl) => { if (_AUD_LAZY.has(sl) && !k.has(sl) && !(sl === _AUD.musicSlot && _AUD.musicSrc)) delete _AUD.buffers[sl]; });
   }
+  // W1534 — an Ascent fight's own theme owns the bus: the menu theme and the old loops (_AUD_SHED) go, unless `keep` names
+  // them (floors 1-20 fight to battle_loop) or one is playing.
+  function _audShed(keep) {
+    const k = new Set(keep || []);
+    _AUD_SHED.forEach((sl) => { if (_AUD.buffers[sl] && !k.has(sl) && !(sl === _AUD.musicSlot && _AUD.musicSrc)) delete _AUD.buffers[sl]; });
+  }
+  // W1534 — a fallback theme: now if decoded, else decoded and then played (it may have been shed)
+  function _audPlayAlt(alt) {
+    if (_AUD.buffers[alt]) { _audPlayMusic(alt, true); return; }
+    if (_AUD.missing[alt] || !_audMusicOn()) return;
+    _AUD.want = alt; _AUD.wantAlt = null; _audEnsure([alt]);
+  }
   // W1430 — loop `slot`: now if decoded, else the moment it decodes; `alt` plays instead when the file is absent.
   function _audPlayLoop(slot, alt) {
     if (_AUD.buffers[slot]) { _AUD.want = null; _AUD.wantAlt = null; _audPlayMusic(slot, true); return; }
-    if (_AUD.missing[slot] || !_audMusicOn()) { _AUD.want = null; _AUD.wantAlt = null; if (alt && alt !== slot) _audPlayMusic(alt, true); return; }
+    if (_AUD.missing[slot] || !_audMusicOn()) { _AUD.want = null; _AUD.wantAlt = null; if (alt && alt !== slot && _audMusicOn()) _audPlayAlt(alt); return; }   // W1534 — the alt may have been shed
     _AUD.want = slot; _AUD.wantAlt = alt || null;
     _audEnsure([slot]);
   }
@@ -20652,7 +20741,11 @@
     const src = _AUD.musicSrc;
     if (!src || _AUD.musicSlot !== intro) { _audPlayLoop(slot, alt); return false; }
     _audEnsure([slot]);
-    src.onended = () => { if (_AUD.musicSrc === src && (!here || here())) _audPlayLoop(slot, alt); };
+    src.onended = () => {
+      if (_AUD.keep) _AUD.keep = _AUD.keep.filter((k) => k !== intro);   // W1534 — the entrance played once: let it go with the next release
+      if (_AUD.musicSrc === src && (!here || here())) _audPlayLoop(slot, alt);
+      else if (_AUD.keep) _audRelease(_AUD.keep);   // W1534 — cut short (the theme already took over): let it go now
+    };
     return true;
   }
   // W1530 — a KO: the win or loss theme opens on its hit and loops under the result. Decoded at the KO (one of the two,
@@ -20673,7 +20766,7 @@
   // W1525 — an act turns on floor 104: its theme plays; the next one starts loading.
   function _ascAlchMusic(act) {
     const k = Math.max(1, Math.min(3, act | 0)), slot = ALCH_MUSIC[k];
-    const keep = [slot]; if (k < 3) keep.push(ALCH_MUSIC[k + 1]);
+    const keep = [slot]; if (k < 2) keep.push(ALCH_MUSIC[k + 1]);   // W1534 — Act III's theme loads when scene C starts (_alchSceneLast), not all through Act II
     if (!_AUD.missing[slot] && _AUD.musicSlot !== slot) _audPlayLoop(slot, 'boss_loop');
     _audRelease(keep); _audEnsure(keep);
   }
@@ -20691,7 +20784,7 @@
       _audSpend(Math.min(1.2, buf.duration));
       const src = c.createBufferSource(); src.buffer = buf;
       const g = c.createGain(); g.gain.value = gain || 0.7;
-      src.connect(g); g.connect(_AUD.sfx); src.start();
+      src.connect(g); g.connect(_AUD.sfx); src.start(); _audFreeOnEnd(src, g);   // W1534
       if (_AUD.log) { try { console.log('[aud] file-cue: ' + slot); } catch (_) {} }
       return true;
     } catch (_) { return false; }
@@ -20710,7 +20803,7 @@
     try {
       const src = c.createBufferSource(); src.buffer = buf;
       const g = c.createGain(); g.gain.value = gain || 0.85;
-      src.connect(g); g.connect(_AUD.sfx); src.start();
+      src.connect(g); g.connect(_AUD.sfx); src.start(); _audFreeOnEnd(src, g);   // W1534
       _AUD.stingSrc = src; _AUD.stingGain = g;
       src.onended = function () { if (_AUD.stingSrc === src) { _AUD.stingSrc = null; _AUD.stingGain = null; } };
       return true;
@@ -21589,6 +21682,7 @@
   }
   // W1428 — the Juggernaut breaks a seal: its spot, art and plate tag change, then the new form's name and line.
   function _pkbJuggEvolve(e, cb) {
+    _fightCrumb();   // W1534
     const spot = _pkbEl('pkb-spot-b'), plate = _pkbEl('pkb-plate-b');
     try { if (!(_arSess && _arSess._alch)) _ascJuggMusic(e.stage | 0); } catch (_) {}   // W1430 — the new form's theme (W1525: floor 104 changes theme by act)
     if (spot) { spot.classList.remove('jf1', 'jf2', 'jf3', 'jf4'); spot.classList.add('jf' + (e.stage | 0)); }
@@ -21821,6 +21915,7 @@
     }
     if (e.art) _pkbAlchArt = e.art;
     try { _ascAlchMusic(e.act); } catch (_) {}
+    _fightCrumb();   // W1534 — the act
     if (!quiet) _pkbAlchFlash(e.act === 3 ? 2 : 1);
   }
   // The second vial (Act II's seal at half): the Many-Armed Form's portrait and tag; the card and lines are the box's.
@@ -21831,6 +21926,7 @@
     if (e.bHP != null) { _pkbHPm.b = e.bHP; _pkbSetHP('b', e.bHP, !quiet); }
     _pkbChips('b', true);
     try { if (window.FighterRive && spot && e.art) FighterRive.mount(_pkbEl('pkb-stage')); } catch (_) {}   // W1529 — the Many-Armed Form's rig takes the spot
+    _fightCrumb();   // W1534
     if (e.art) _pkbAlchArt = e.art;
     if (!quiet) _pkbAlchFlash(Math.max(0, (e.stage | 0) - 1));
   }
@@ -21864,6 +21960,7 @@
     try { c.el.remove(); } catch (_) {}
     c.hid.forEach((sp) => { try { sp.style.visibility = ''; } catch (_) {} });
     if (c.slow) { try { c.slow(); } catch (_) {} }
+    _fightCrumb({ sc: '' });   // W1534
   }
   // The layer leaves the screen but the scene goes on (its last timers: Act III's refill).
   function _alchCineDrop(c) {
@@ -21925,6 +22022,7 @@
       '<div class="ac-flash"></div>' + (o.bars ? '<div class="ac-lb t"></div><div class="ac-lb b"></div>' : '');
     root.appendChild(el);
     const c = { el, kind, RM, root, W, H, fig, da, A, B, ids: new Set(), hid: [], t0: Date.now(), skip: null, slow: null, vo: o.vialIn ? [fig.left, fig.top] : [0, 0] };
+    _fightCrumb({ sc: kind });   // W1534 — the scene on screen
     c.figEl = el.querySelector('.ac-fig'); c.vial = el.querySelector('.ac-vial');
     _alchCine = c;
     el.addEventListener('pointerdown', (ev) => { ev.stopPropagation(); });   // never the fast-forward hold under it
@@ -22022,7 +22120,7 @@
       if (!c) { _pkbAlchAct(e); _pkbAlchSay(lines).then(resolve); return; }
       const el = c.el, RM = c.RM, at = (ms, fn) => _alchAt(c, ms, fn);
       const beat = !!_pkbHeart; _pkbHeartStop();   // one heartbeat here, not the clutch's
-      try { _audStopMusic(0.6); } catch (_) {}
+      try { _audStopMusic(0.6); _audRelease([ALCH_MUSIC[3]]); _audEnsure([ALCH_MUSIC[3]]); } catch (_) {}   // W1534 — the dark: Act II's theme goes, Act III's decodes for the flash
       const centre = [c.W / 2, c.H * 0.4];
       _alchVialAt(c, centre);
       let swapped = false, filled = false, said = false, ended = false;
@@ -22222,6 +22320,7 @@
   function _pkbVials() {
     const s = _arSess, root = _pkb2Root();
     if (!s || !root || !arenaVialPending(s)) { _pkbYourTurn(s); return; }
+    _fightCrumb({ sc: 'vials' });   // W1534
     root.querySelectorAll('.alch-vials').forEach((x) => { try { x.remove(); } catch (_) {} });
     const RM = _arReduceMotion(), top = _dlgCoverTop(root), live = () => _arSess === s && _arView === 'battle';
     const el = document.createElement('div');
@@ -22264,6 +22363,7 @@
               if (!live()) return;
               try { el.remove(); } catch (_) {}
               root.classList.remove('alch-picking');
+              _fightCrumb({ sc: '' });   // W1534 — the picker is gone
               _pkbHPm.p = s.pHP; _pkbSetHP('p', s.pHP, true); _pkbChips('p', true);
               if (r.kind === 'elixir') { try { _audCue('heal'); } catch (_) {} }
               _pkbYourTurn(s);
@@ -24427,6 +24527,7 @@
   }
   function _pkbPlay(events) {
     if (!_arSess) return;
+    _fightCrumb({ sc: '' });   // W1534 — every turn
     _pkbLock(true);
     if (_arSess._alch) (events || []).forEach((e) => { if (e.t === 'act' && e.act === 2) _pkbAlchDuo = true; if (e.t === 'act' && e.act === 3) _pkbBMaxOv = e.prevMax || 0; });   // W1525
     const q = (events || []).slice();
@@ -24504,7 +24605,7 @@
         const _loseSlot = (_bossFl && _AUD.buffers['boss_defeat_sting']) ? 'boss_defeat_sting' : 'defeat_sting';
         // W1530 — a boss's own win or loss theme (the old stings stay as the fallback)
         const _out = (_bossFl && !drawn) ? _ascOutcomeFor(_arMatchup.floor, s.won) : null;
-        if (_out) _audEnsure([_out]);
+        if (_out) { _audRelease([_out]); _audEnsure([_out]); }   // W1534 — the fight's themes go (the loop is fading out) before the outcome decodes
         setTimeout(() => { if (_out) _audPlayOutcome(_out, s.won ? _winSlot : _loseSlot); else _audPlayMusic(drawn ? 'ar_engage' : s.won ? _winSlot : _loseSlot, false); }, 350); } catch (_) {}
       // W404 — PvP KO: this is a duel, NOT the Ascent. Skip arenaFinalizeBattle
       // (no floor climb / titles / daily lives); present the duel result instead.
@@ -24630,6 +24731,7 @@
       const fl = (_arMatchup && _arMatchup.floor) | 0;
       const slot = _ascMusicFor(fl, isBoss, s._jugg ? s._jugg.stage : 1), alt = isBoss ? 'boss_loop' : 'battle_loop';
       _audRelease(_ascMusicSet(fl, isBoss)); _audEnsure(_ascMusicSet(fl, isBoss));
+      _audShed(_ascMusicSet(fl, isBoss).concat([slot]));   // W1534 — the menu theme and the old loops are not needed now
       _AUD.want = null;   // W248 — cancel any pending menu-music start; battle owns the bus now
       if (_intro) _audIntroThen(_introSl, slot, alt, () => _arSess === s && _arView === 'battle');   // W1530 — the entrance, then the theme
       else _audPlayLoop(slot, alt);
@@ -25555,12 +25657,15 @@
   function closeArena() {
     const ov = document.getElementById('arena-overlay');
     if (!ov) return;
+    _fightCrumbEnd();   // W1534 — before the overlay hides (a hide with a live note is counted as unexpected)
     _arClearTimers();
     try { _pvpTeardown(); } catch (_) {}   // W404 — a live duel never outlives the Arena overlay
     try { _ctTeardown(); } catch (_) {}    // W1434 — nor does a co-op room
     _arSess = null;
     _ascTestBuild = null;   // W1061 — leaving the Arena ends a test build
     try { _AUD.want = null; _audStopMusic(0.25); setTimeout(() => { try { _audRelease([]); } catch (_) {} }, 400); } catch (_) {}   // W243/W248 — music never outlives the Arena (W1430: nor do its decoded themes)
+    try { window.FighterRive && FighterRive.releaseAll && FighterRive.releaseAll(); } catch (_) {}   // W1534 — nor do its rigs
+    try { _audShed([]); _AUD_PVP.forEach((sl) => { if (!(sl === _AUD.musicSlot && _AUD.musicSrc)) delete _AUD.buffers[sl]; }); } catch (_) {}   // W1534 — nor the menu theme, the old loops and the duel stings (~75 MB); they decode again when asked for
     ov.classList.add('hidden');
     ov.setAttribute('aria-hidden', 'true');
     _arTitlesFromCard = null;   // W1318
@@ -25611,6 +25716,8 @@
     const ov = document.getElementById('arena-overlay');
     if (!ov || ov.getAttribute('data-ar-wired') === '1') return;
     ov.setAttribute('data-ar-wired', '1');
+    // W1534 — the overlay hidden (or styled away) while a fight's note is live: nothing in the app should do that, so it is counted
+    try { new MutationObserver(() => { if (_fcrumb && (ov.classList.contains('hidden') || ov.style.display === 'none' || ov.style.visibility === 'hidden')) _fightCrumb({ ovh: (_fcrumb.ovh | 0) + 1 }); }).observe(ov, { attributes: true, attributeFilter: ['class', 'style'] }); } catch (_) {}
     // W618 — runs once per launch (fresh DOM resets data-ar-wired), before the user can
     // start a fight: converts a mid-fight-kill marker into the rated loss it should have been.
     try { _ascentReconcilePending(); } catch (_) {}
@@ -28420,6 +28527,7 @@
   // ── lobby ──
   function _pvpOpenLobby() {
     _pvpTeardown();
+    try { if (_audCtx()) _AUD_PVP.forEach((sl) => { if (!_AUD.buffers[sl] && !_AUD.missing[sl] && !_AUD.loading[sl]) _audLoadSlot(sl); }); } catch (_) {}   // W1534 — the tier stings load with the lobby
     _arClearTimers();
     _arSess = null;
     _arBodyMode(false);
@@ -29233,7 +29341,7 @@
     try { _pkbSurgePaint(); } catch (_) {}   // W1233
     try { _pkbMountBg(20); } catch (_) {}
     try { window.BattleFeel && BattleFeel.attach(_pkbEl('pkb-stage')); } catch (_) {}
-    try { _AUD.want = null; _audPlayMusic('battle_loop', true); } catch (_) {}
+    try { _AUD.want = null; _audPlayLoop('battle_loop', null); } catch (_) {}   // W1534 — decoded again if a fight let it go
     _pkbSay('The duel begins. Choose your move.', 0, function () {});
     _pvpSyncTurnUI(view);
   }
@@ -38692,6 +38800,8 @@
         { emoji: '', title: 'Bosses that move', description: "The bosses on floors 101 to 104 now breathe, strike and change form in front of you." },   // W1527 (101-103), W1529
         { emoji: '', title: 'DEITY', description: "Floor 103's title has a new name." },   // W1532
         { emoji: '', title: 'Long titles', description: "Long titles show in full on the Steps board." },   // W1524
+        { emoji: '', title: 'Lost signal', description: "If your phone loses its connection after a fight, your card and your posts to friends now catch up when it returns." },   // W1533 (fork 7e19cf12)
+        { emoji: '', title: 'Steadier fights', description: "Floor 104 and the other big boss fights use far less of your phone's memory, so they no longer close in the middle." },   // W1534
       ],
     },
     '4.0.2': {

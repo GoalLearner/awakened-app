@@ -27147,6 +27147,12 @@ button.guildhall-summary-tile:active {
    was heating the device. One style recalc on open/close; no layout/scroll change. */
 body.combat-active #app,
 body.combat-active #app * { animation-play-state: paused !important; }
+/* W1534 — and the home screen is not drawn at all under it. #app kept painting its tiles behind the overlay, holding the
+   decoded art of every thumbnail on it (the owner's Status/Hunts screens: ~200 MB of full-size boss art at 14-40 px)
+   while a fight ran; on an iPhone that is memory the fight needs. Hidden, its layers have nothing to draw and the art can
+   be let go under pressure. And when the phone drops the battle's layer for a frame (memory pressure), the dark shows
+   through, never the Status tab (the owner saw Status flash behind floor 103's fight). Layout and scroll are untouched. */
+body.combat-active #app { visibility: hidden; }
 .ar-sheet { position: relative; width: 100%; max-width: 480px; background: linear-gradient(180deg, #0b0b20 0%, #04040d 62%, #020207 100%); display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 0 80px rgba(0,0,0,0.6); }
 /* EXIT pill — INSIDE the safe area. The old corner X used top:14px which
    tucked it behind the iOS status bar / Dynamic Island = untappable.
