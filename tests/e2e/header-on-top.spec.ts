@@ -89,6 +89,31 @@ test('a tap lists where the XP came from: the daily hunts under their 100, the e
   await expect(sh).toHaveCount(0);
 });
 
+// W1536 — owner 2026-12-11: a second Threefold Court read "+0 · the day was full" at 22 / 100. A co-op boss pays once a day (its
+// best kill), so that 0 says "already paid today"; and "put duplicates next to each other": a boss's later kills sit under its first.
+test('a co-op boss killed twice: the second sits under the first and says it was already paid today, not that the day was full', async ({ page }) => {
+  await boot(page, 393, 8, 0, 14, [
+    { id: 'the_insomniac', xp: 3, x: 0 },
+    { id: 'the_threefold_court', xp: 1, x: 0 },
+    { id: 'the_twin_maw', xp: 2, x: 0 },
+    { id: 'the_threefold_court', xp: 0, x: 0 },
+    { id: 'the_steel_wolf', xp: 2, x: 0 },
+    { id: 'the_sweat_imp', xp: 0, x: 0 },   // a solo boss at 0: only the day's limit does that
+  ]);
+  await page.locator('#xp-strip .today-strip-left').click();
+  const sh = page.locator('#xp-today-sheet');
+  await expect(sh).toBeVisible();
+  const rows = await sh.locator('.xpt-grp').first().locator('.xpt-it').evaluateAll((rs) => rs.map((r) => [(r.querySelector('.xpt-n b') as HTMLElement).innerText, (r.querySelector('.xpt-xp') as HTMLElement).innerText, ((r.querySelector('.xpt-n small') as HTMLElement | null)?.innerText || '').replace(/^.*?(· |$)/, '')]));
+  expect(rows).toEqual([
+    ['The Insomniac', '+3', ''],
+    ['The Threefold Court', '+1', ''],
+    ['The Threefold Court', '+0', 'already paid today'],
+    ['The Twin Maw', '+2', ''],
+    ['The Steel Wolf', '+2', ''],
+    ['The Sweat Imp', '+0', 'the day was full'],
+  ]);
+});
+
 test('early in the day: what is left of the 100 is said, and XP from before the record reads "Earlier today"', async ({ page }) => {
   await boot(page, 393, 1, 25, 14, [{ id: 'the_sweat_imp', xp: 1, x: 0 }]);
   await expect(page.locator('#xp-strip [data-hx-xp]')).toHaveText('26');

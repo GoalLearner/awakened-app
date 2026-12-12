@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.7';   // 4.0.7 (W1525, Apple approved 4.0.6 on 2026-12-11 and closed its train). 4.0.6 (W1497, Apple approved 4.0.5 on 2026-12-08 and closed its train). 4.0.5 (W1490, owner 2026-12-07 "once all is done raise the version and build 761"): co-op plays like the Ascent (W1488), cheaper E-B relic upgrades (W1489), holiday bosses 2 XP (W1487); 4.0.4 was approved, its train closed. 4.0.4 (W1458, owner 2026-12-05 "yes do a test build"): the battle feel test build (4.0.3 was approved, its train closed). 4.0.3 (W1453, owner 2026-12-04 "add the star prompt"): Apple's star sheet in the iOS app. 4.0.2 (W1448, owner 2026-12-04 "Yes build" 727 as 4.0.2): floor 103 eased, the Collection Log counts all 75 relics. 4.0.1 (W1432): floor 103, Eternal Form, the Ascent's music on by default. 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.7-w1535';   // 4.0.7
+  const APP_BUILD_TAG = '4.0.7-w1536';   // 4.0.7
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -38806,6 +38806,7 @@
         { emoji: '', title: 'Long titles', description: "Long titles show in full on the Steps board." },   // W1524
         { emoji: '', title: 'Lost signal', description: "If your phone loses its connection after a fight, your card and your posts to friends now catch up when it returns." },   // W1533 (fork 7e19cf12)
         { emoji: '', title: 'Steadier fights', description: "Floor 104 and the other big boss fights use far less of your phone's memory, so they no longer close in the middle." },   // W1534
+        { emoji: '', title: "Today's XP", description: "A boss you beat twice now shows both wins together, and a co-op boss's second win says it was already paid today." },   // W1536
       ],
     },
     '4.0.2': {
@@ -48595,11 +48596,27 @@
         (sub ? '<small>' + esc(sub) + '</small>' : '') + '</div><span class="xpt-xp' + (extra ? ' xpt-xp--x' : '') + (xp > 0 ? '' : ' xpt-xp--z') + '">+' + _hxN(xp) + '</span></div>';
     };
     const group = function (extra, title, total) {
-      const mine = rows.filter(function (o) { return o.extra === extra; });
+      const byTime = rows.filter(function (o) { return o.extra === extra; });
+      // W1536 — owner 2026-12-11 (a second Threefold Court read "+0 · the day was full" at 22 / 100): why a daily hunt paid 0,
+      // from what was paid before it: the day's 100 was used up, or it was a co-op boss already paid today (a co-op boss pays
+      // once a day, its best kill: _winCreditIn). And "put duplicates next to each other": a boss's later kills sit under its first.
+      let run = 0;
+      byTime.forEach(function (o) {
+        if (!extra && !(o.r.xp > 0)) {
+          const coop = typeof COOP_BOSSES !== 'undefined' && !!COOP_BOSSES[o.r.id];
+          o.why = (run >= cap || !coop) ? 'the day was full' : 'already paid today';
+        }
+        run += o.r.xp | 0;
+      });
+      const mine = [], at = {};
+      byTime.forEach(function (o) {
+        const k = String(o.r.id || '');
+        if (k === 'streak' || !(k in at)) { at[k] = mine.length; mine.push([o]); } else mine[at[k]].push(o);
+      });
       let named = 0, h = '';
-      mine.forEach(function (o) {
+      [].concat.apply([], mine).forEach(function (o) {
         named += o.r.xp | 0;
-        const sub = extra ? (o.r.id === 'streak' ? _xpTodayKind(o.r) : tm(o.r.ts) + ' · ' + _xpTodayKind(o.r)) : tm(o.r.ts) + (o.r.xp > 0 ? '' : ' · the day was full');
+        const sub = extra ? (o.r.id === 'streak' ? _xpTodayKind(o.r) : tm(o.r.ts) + ' · ' + _xpTodayKind(o.r)) : tm(o.r.ts) + (o.r.xp > 0 ? '' : ' · ' + (o.why || 'the day was full'));
         h += item(_xpTodayName(o.r), sub, o.r.xp | 0, extra);
       });
       if (total - named >= 1) h += item('Earlier today', '', Math.round(total - named), extra);
