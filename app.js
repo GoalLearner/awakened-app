@@ -19137,7 +19137,9 @@
                          alch: () => ({ ALCH_POWER, ALCH_SHARES: ALCH_SHARES.slice(), ALCH_ENRAGE_ATK, ALCH_ENRAGE_EDGE, ALCH_SHIELD_GUARD, ALCH_FORM_POWER, ALCH_DOT, ALCH_FLAIL_PCT, ALCH_TURN_CAP,
                            VENOM_PCT, VENOM_DUR, VIAL_HEAL, VIAL_ATK, VIAL_ROT, VIAL_DUR, ALCH_FORMS: ALCH_FORMS.map((F) => Object.assign({}, F, { kit: F.kit.slice() })) }),   // W1525
                          alchLines: () => ALCH_LINES, vialPending: arenaVialPending, pickVial: arenaPickVial,   // W1525
-                         music: { forFloor: _ascMusicFor, set: _ascMusicSet, jugg: _ascJuggMusic, alch: _ascAlchMusic, lazy: () => [..._AUD_LAZY], decoded: () => Object.keys(_AUD.buffers) },   // W1430
+                         music: { forFloor: _ascMusicFor, set: _ascMusicSet, jugg: _ascJuggMusic, alch: _ascAlchMusic, lazy: () => [..._AUD_LAZY], decoded: () => Object.keys(_AUD.buffers),   // W1430
+                                  outcome: _ascOutcomeFor, intro: _ascIntroFor, loopAt: () => Object.assign({}, _AUD_LOOP_AT), once: () => [..._AUD_ONCE],   // W1530
+                                  now: () => ({ slot: _AUD.musicSlot, on: !!_AUD.musicSrc, loop: !!(_AUD.musicSrc && _AUD.musicSrc.loop), loopStart: _AUD.musicSrc ? _AUD.musicSrc.loopStart : null, want: _AUD.want }) },
                          consts: () => ({ READ_SURGE, SURGE_GUARD_COST, RIPOSTE_POWER, PARRY_RESETS_CD, REFLECT_MAG }),
                          tune: (o) => { o = o || {}; if (o.READ_SURGE != null) READ_SURGE = o.READ_SURGE; if (o.SURGE_GUARD_COST != null) SURGE_GUARD_COST = o.SURGE_GUARD_COST; if (o.RIPOSTE_POWER != null) RIPOSTE_POWER = o.RIPOSTE_POWER; if (o.PARRY_RESETS_CD != null) PARRY_RESETS_CD = o.PARRY_RESETS_CD; if (o.REFLECT_MAG != null) REFLECT_MAG = o.REFLECT_MAG;
                            if (o.DUO_POWER != null) DUO_POWER = o.DUO_POWER; if (o.DUO_ENRAGE_ATK != null) DUO_ENRAGE_ATK = o.DUO_ENRAGE_ATK; if (o.DUO_ENRAGE_EDGE != null) DUO_ENRAGE_EDGE = o.DUO_ENRAGE_EDGE;
@@ -20048,6 +20050,7 @@
     _arView = boss ? 'bossintro' : 'vs';
     _arBodyMode(false);
     const m = _arMatchup, P = m.player, F = m.bot, apex = boss && m.floor === ASCENT_FLOORS, duo = !!F._duo;   // W1344
+    try { if (_AUD.musicSrc && _AUD_LOOP_AT[_AUD.musicSlot]) _audStopMusic(0.6); } catch (_) {}   // W1530 — the last fight's win or loss theme ends at the next matchup (NEXT FLOOR / TRY AGAIN)
     try { if (!m._pvp) { _audRelease(_ascMusicSet(m.floor, !!F.isBoss)); _audEnsure(_ascMusicSet(m.floor, !!F.isBoss)); } } catch (_) {}   // W1430 — decoded by the time they tap CHALLENGE
     const c = _mxCalc(m), marching = _mxMarching(), owned = _mxOwned();
     _mxLast = c;
@@ -20225,6 +20228,15 @@
             'battle_loop_d', 'battle_loop_b', 'battle_loop_s', 'boss_loop_d', 'boss_loop_c', 'boss_loop_b', 'boss_loop_a',
             'f101_loop', 'f102_loop', 'f103_loop_1', 'f103_loop_2', 'f103_loop_3', 'f103_loop_4', 'beyond_loop', 'hall_loop',
             'boss_victory_sting', 'boss_defeat_sting',
+            // W1530 — every boss its own music (owner 2026-12-11: "I want every boss to have their own unique boss music";
+            // Suno, his new account): a fight theme for 10, 20, 40, 60, 80, floor 104's three acts and the Gatewarden; a win
+            // and a loss theme that hit on the KO and loop under the result (10-90 share a pair; 100 has its own loss;
+            // 101-104 and the Gatewarden their own pair); an entrance under the intro card for 101-104 and the Gatewarden.
+            'boss_loop_10', 'boss_loop_20', 'boss_loop_40', 'boss_loop_60', 'boss_loop_80',
+            'f104_loop_1', 'f104_loop_2', 'f104_loop_3', 'gate1_loop',
+            'boss_win', 'boss_lose', 'f100_lose', 'f101_win', 'f101_lose', 'f102_win', 'f102_lose', 'f103_win', 'f103_lose',
+            'f104_win', 'f104_lose', 'gate1_win', 'gate1_lose',
+            'f101_intro', 'f102_intro', 'f103_intro', 'f104_intro', 'gate1_intro',
             // W423 — PvP tier-ceremony stings (Suno). Played on the SFX bus, not music.
             'ascent_promote', 'ascent_apex', 'ascent_demote',
             'sfx_lunge', 'sfx_hit_normal', 'sfx_hit_crit', 'sfx_miss_dodge', 'sfx_hp_drain', 'sfx_ko', 'sfx_boss_intro',
@@ -20247,7 +20259,17 @@
   // released when it ends. The First Awakened's three tracks were eager before; they are the biggest of all.
   const _AUD_LAZY = new Set(['first_awakened_loop', 'first_awakened_phase2', 'first_awakened_win',
     'battle_loop_d', 'battle_loop_b', 'battle_loop_s', 'boss_loop_d', 'boss_loop_c', 'boss_loop_b', 'boss_loop_a',
-    'f101_loop', 'f102_loop', 'f103_loop_1', 'f103_loop_2', 'f103_loop_3', 'f103_loop_4', 'beyond_loop', 'hall_loop']);
+    'f101_loop', 'f102_loop', 'f103_loop_1', 'f103_loop_2', 'f103_loop_3', 'f103_loop_4', 'beyond_loop', 'hall_loop',
+    'boss_loop_10', 'boss_loop_20', 'boss_loop_40', 'boss_loop_60', 'boss_loop_80', 'f104_loop_1', 'f104_loop_2', 'f104_loop_3', 'gate1_loop',   // W1530
+    'boss_win', 'boss_lose', 'f100_lose', 'f101_win', 'f101_lose', 'f102_win', 'f102_lose', 'f103_win', 'f103_lose',
+    'f104_win', 'f104_lose', 'gate1_win', 'gate1_lose', 'f101_intro', 'f102_intro', 'f103_intro', 'f104_intro', 'gate1_intro']);
+  // W1530 — a win or loss theme opens on its hit, then loops [from, to] (seconds into the file) under the result for as long
+  // as the hunter stays (C:/dev/awk-music/cut2.py "outcome"). Its last second is crossfaded into the bars before `from`, so
+  // the jump is seamless; `to` is the music's own end (the codec pads a few ms of silence after it).
+  const _AUD_LOOP_AT = { boss_win: [33.500, 73.500], boss_lose: [23.000, 63.000], f100_lose: [19.000, 59.000], f101_win: [6.500, 46.500], f101_lose: [34.000, 74.000], f102_win: [33.000, 73.000], f102_lose: [31.500, 71.500], f103_win: [17.000, 57.000], f103_lose: [32.500, 72.500], f104_win: [34.000, 74.000], f104_lose: [16.500, 56.500], gate1_win: [33.500, 73.500], gate1_lose: [34.000, 74.000] };
+  // played once, never looped: the stings and the entrances
+  const _AUD_ONCE = new Set(['victory_sting', 'defeat_sting', 'boss_victory_sting', 'boss_defeat_sting', 'ar_engage',
+    'f101_intro', 'f102_intro', 'f103_intro', 'f104_intro', 'gate1_intro']);
   // W248 — file-preferred cues: when a generated sample exists for a cue, play
   // it (per-cue gain trim) instead of the synth; absent files fall back to the
   // procedural sound. Same drop-in pattern as the foe art and music slots.
@@ -20525,13 +20547,15 @@
     if (!buf) { _AUD.lastPlay = slot + ': no-buffer (' + (_AUD.status[slot] || 'still loading') + ')'; return; }
     _AUD.lastPlay = slot + ': started';
     _audStopMusic(0.15);
+    if (_AUD_ONCE.has(slot)) loop = false;   // W1530 — a sting or an entrance never loops (even as a fallback)
+    const lp = _AUD_LOOP_AT[slot], hit = !!lp || _AUD_ONCE.has(slot);   // W1530 — these open on a hit: no fade-in
     try {
       const src = c.createBufferSource();
       src.buffer = buf; src.loop = !!loop;
-      if (loop) { src.loopStart = 0; src.loopEnd = buf.duration; }   // gapless: buffer loop points, never <audio>
+      if (loop) { src.loopStart = lp && lp[0] < buf.duration - 1 ? lp[0] : 0; src.loopEnd = lp && lp[1] <= buf.duration ? lp[1] : buf.duration; }   // gapless: buffer loop points, never <audio>
       const g = c.createGain();
       g.gain.setValueAtTime(0.0001, c.currentTime);
-      g.gain.linearRampToValueAtTime(1, c.currentTime + 0.6);        // 600ms fade-in
+      g.gain.linearRampToValueAtTime(1, c.currentTime + (hit ? 0.01 : 0.6));   // 600ms fade-in
       src.connect(g); g.connect(_AUD.music);
       src.start();
       _AUD.musicSrc = src; _AUD.musicGain = g; _AUD.musicLoop = !!loop; _AUD.musicSlot = slot;
@@ -20565,9 +20589,12 @@
   // W1430 — the Ascent's music by floor (owner 2026-12-03: "the more music the merrier ... give it life"). Floors 1-20
   // keep the first battle loop, then one per rank band; milestone bosses get one per pair (10 and 20 keep the first boss
   // loop); 100-103 have their own, and the Juggernaut changes theme with each form.
-  // W1525 — floor 104's three acts. Its own themes (f104_loop_1..3) are not made yet: until they land each act borrows a
-  // later Juggernaut theme. When they do, add the three slots to _AUD.slots and _AUD_LAZY and point these at them.
-  const ALCH_MUSIC = { 1: 'f103_loop_2', 2: 'f103_loop_3', 3: 'f103_loop_4' };
+  // W1525 — floor 104's three acts. W1530: their own themes (Suno 2026-12-11), one per act.
+  const ALCH_MUSIC = { 1: 'f104_loop_1', 2: 'f104_loop_2', 3: 'f104_loop_3' };
+  // W1530 — every milestone boss its own fight theme: 30, 50, 70 and 90 keep the ones written for them (W1430), the others
+  // stopped sharing (10 and 20 had the first boss loop, 40/60/80 the theme of the boss below).
+  const BOSS_MUSIC = { 10: 'boss_loop_10', 20: 'boss_loop_20', 30: 'boss_loop_d', 40: 'boss_loop_40', 50: 'boss_loop_c',
+    60: 'boss_loop_60', 70: 'boss_loop_b', 80: 'boss_loop_80', 90: 'boss_loop_a' };
   function _ascMusicFor(floor, isBoss, stage) {
     const f = floor | 0;
     if (f === ASCENT_ALCH_FLOOR) return ALCH_MUSIC[Math.max(1, Math.min(3, (stage | 0) || 1))];
@@ -20575,16 +20602,49 @@
     if (f === ASCENT_DRAGON_FLOOR) return 'f102_loop';
     if (f === ASCENT_DUO_FLOOR) return 'f101_loop';
     if (f === ASCENT_FLOORS) return 'first_awakened_loop';
-    if (isBoss) return f >= 90 ? 'boss_loop_a' : f >= 70 ? 'boss_loop_b' : f >= 50 ? 'boss_loop_c' : f >= 30 ? 'boss_loop_d' : 'boss_loop';
+    if (isBoss) return BOSS_MUSIC[f] || (f >= 90 ? 'boss_loop_a' : f >= 70 ? 'boss_loop_b' : f >= 50 ? 'boss_loop_c' : f >= 30 ? 'boss_loop_d' : 'boss_loop');
     return f >= 81 ? 'battle_loop_s' : f >= 41 ? 'battle_loop_b' : f >= 21 ? 'battle_loop_d' : 'battle_loop';
+  }
+  // W1530 — the entrance under the intro card (101-104), or null
+  function _ascIntroFor(floor) {
+    const f = floor | 0;
+    return f === ASCENT_DUO_FLOOR ? 'f101_intro' : f === ASCENT_DRAGON_FLOOR ? 'f102_intro' : f === ASCENT_JUGG_FLOOR ? 'f103_intro'
+      : f === ASCENT_ALCH_FLOOR ? 'f104_intro' : null;
+  }
+  // W1530 — the theme a boss fight ends on, or null (floor 100's win keeps its own finale, first_awakened_win)
+  function _ascOutcomeFor(floor, won) {
+    const f = floor | 0;
+    if (f === ASCENT_FLOORS) return won ? null : 'f100_lose';
+    const top = { [ASCENT_DUO_FLOOR]: 'f101', [ASCENT_DRAGON_FLOOR]: 'f102', [ASCENT_JUGG_FLOOR]: 'f103', [ASCENT_ALCH_FLOOR]: 'f104' }[f];
+    return (top || 'boss') + (won ? '_win' : '_lose');
   }
   // every lazy slot a fight on this floor starts with (loaded at the matchup, kept through the fight)
   function _ascMusicSet(floor, isBoss) {
-    const f = floor | 0;
-    if (f === ASCENT_JUGG_FLOOR) return ['f103_loop_1', 'f103_loop_2'];   // the later forms load as the seals break
-    if (f === ASCENT_ALCH_FLOOR) return [ALCH_MUSIC[1], ALCH_MUSIC[2]];   // W1525 — Act III's loads at Act II
+    const f = floor | 0, intro = _ascIntroFor(f), set = (a) => intro ? [intro].concat(a) : a;   // W1530 — and its entrance
+    if (f === ASCENT_JUGG_FLOOR) return set(['f103_loop_1', 'f103_loop_2']);   // the later forms load as the seals break
+    if (f === ASCENT_ALCH_FLOOR) return set([ALCH_MUSIC[1], ALCH_MUSIC[2]]);   // W1525 — Act III's loads at Act II
     if (f === ASCENT_FLOORS) return ['first_awakened_loop', 'first_awakened_phase2'];   // the finale loads at the unbind
-    return [_ascMusicFor(f, isBoss)];
+    return set([_ascMusicFor(f, isBoss)]);
+  }
+  // W1530 — the entrance, then the fight's theme the moment it ends (or the theme at once when the entrance is not decoded).
+  // `here` says the fight is still on screen when the entrance finishes.
+  function _audIntroThen(intro, slot, alt, here) {
+    if (!intro || !_AUD.buffers[intro] || !_audMusicOn()) { _audPlayLoop(slot, alt); return false; }
+    _AUD.want = null; _AUD.wantAlt = null;
+    _audPlayMusic(intro, false);
+    const src = _AUD.musicSrc;
+    if (!src || _AUD.musicSlot !== intro) { _audPlayLoop(slot, alt); return false; }
+    _audEnsure([slot]);
+    src.onended = () => { if (_AUD.musicSrc === src && (!here || here())) _audPlayLoop(slot, alt); };
+    return true;
+  }
+  // W1530 — a KO: the win or loss theme opens on its hit and loops under the result. Decoded at the KO (one of the two,
+  // so a fight never holds both); `alt`, the old sting, plays once instead when the file is absent.
+  function _audPlayOutcome(slot, alt) {
+    if (slot && _AUD.buffers[slot]) { _AUD.want = null; _AUD.wantAlt = null; _audPlayMusic(slot, true); return; }
+    if (!slot || _AUD.missing[slot] || !_audMusicOn()) { _AUD.want = null; _AUD.wantAlt = null; if (alt) _audPlayMusic(alt, false); return; }
+    _AUD.want = slot; _AUD.wantAlt = alt || null;
+    _audEnsure([slot]);
   }
   // W1430 — a seal breaks: the Juggernaut's new form brings its own theme; the next one starts loading.
   function _ascJuggMusic(stage) {
@@ -24408,7 +24468,10 @@
         const _winSlot = (s.won && _arMatchup && _arMatchup.floor === ASCENT_FLOORS && _AUD.buffers['first_awakened_win']) ? 'first_awakened_win'   // W535 — summit finale
           : (_bossFl && _AUD.buffers['boss_victory_sting']) ? 'boss_victory_sting' : 'victory_sting';
         const _loseSlot = (_bossFl && _AUD.buffers['boss_defeat_sting']) ? 'boss_defeat_sting' : 'defeat_sting';
-        setTimeout(() => _audPlayMusic(drawn ? 'ar_engage' : s.won ? _winSlot : _loseSlot, false), 350); } catch (_) {}
+        // W1530 — a boss's own win or loss theme (the old stings stay as the fallback)
+        const _out = (_bossFl && !drawn) ? _ascOutcomeFor(_arMatchup.floor, s.won) : null;
+        if (_out) _audEnsure([_out]);
+        setTimeout(() => { if (_out) _audPlayOutcome(_out, s.won ? _winSlot : _loseSlot); else _audPlayMusic(drawn ? 'ar_engage' : s.won ? _winSlot : _loseSlot, false); }, 350); } catch (_) {}
       // W404 — PvP KO: this is a duel, NOT the Ascent. Skip arenaFinalizeBattle
       // (no floor climb / titles / daily lives); present the duel result instead.
       if (s._pvp) {
@@ -24513,7 +24576,9 @@
     // W249 Patch 3 — foe intro splash BEFORE the first text line; on boss
     // floors the boss_intro boom fires UNDER the splash (moved off the taunt
     // so the two beats never double-hit), then the taunt types in.
-    if (isBoss) { try { _audCue('boss_intro'); } catch (_) {} }
+    // W1530 — 101-104 bring their own entrance (its hit lands under the card), so the shared boom stays out of its way.
+    const _introSl = isBoss && !m._pvp ? _ascIntroFor(m.floor) : null, _intro = !!(_introSl && _AUD.buffers[_introSl] && _audMusicOn());
+    if (isBoss && !_intro) { try { _audCue('boss_intro'); } catch (_) {} }
     _pkbTurnPaint(); _pkbSurgePaint();   // W1135 — turn 1 and an empty Surge; the foe's first intent pops in after the intro
     (isBoss ? _pkbBossIntro : _pkbSplash)(() => {   // W1135 — boss floors open on the intro card
       const go = () => {
@@ -24532,7 +24597,8 @@
       const slot = _ascMusicFor(fl, isBoss, s._jugg ? s._jugg.stage : 1), alt = isBoss ? 'boss_loop' : 'battle_loop';
       _audRelease(_ascMusicSet(fl, isBoss)); _audEnsure(_ascMusicSet(fl, isBoss));
       _AUD.want = null;   // W248 — cancel any pending menu-music start; battle owns the bus now
-      _audPlayLoop(slot, alt);
+      if (_intro) _audIntroThen(_introSl, slot, alt, () => _arSess === s && _arView === 'battle');   // W1530 — the entrance, then the theme
+      else _audPlayLoop(slot, alt);
       // cold first decode on-device can outlast a single retry — ladder it
       [1200, 2600, 4500].forEach((ms) => _arAfter(ms, () => { if (!_AUD.musicSrc && !_AUD.want && _arView === 'battle') _audPlayLoop(slot, alt); }));
     } catch (_) {}
@@ -25263,7 +25329,7 @@
     }
     _arView = 'result';
     _arBodyMode(true);   // W1135 — the victory / defeat sheet is full-bleed (Claude Design handoff 5)
-    try { if (_AUD.musicLoop) _audStopMusic(0.4); } catch (_) {}   // forfeit path: loop never outlives the fight
+    try { if (_AUD.musicLoop && !_AUD_LOOP_AT[_AUD.musicSlot]) _audStopMusic(0.4); } catch (_) {}   // forfeit path: loop never outlives the fight (W1530: a boss's win or loss theme plays on under the sheet)
     const f = _arFight, won = f.won, m = _arMatchup, floor = m.floor;
     const foe = m.bot || {}, foeName = esc(foe.name || 'The floor');
     const flawless = !!(won && _arFlawless);
@@ -25873,7 +25939,7 @@
   // forms, poses = its stance for each move, bg = the battle background. No combat numbers live here: the server owns
   // them, and sends the gate's recommended power with GET /v1/coop-tower/me.
   const CT_FLOORS = [
-    { f: 1, name: 'The Gatewarden', word: 'TARGET CALLS', twist: 'It calls its target. Past half, the heavy blows come faster.', art: ['boss_g1b'], phases: 2, bg: 'e', music: 'boss_loop_a',
+    { f: 1, name: 'The Gatewarden', word: 'TARGET CALLS', twist: 'It calls its target. Past half, the heavy blows come faster.', art: ['boss_g1b'], phases: 2, bg: 'e', music: 'gate1_loop', musicWin: 'gate1_win', musicLose: 'gate1_lose', musicIntro: 'gate1_intro',   // W1530 — its own music
       poses: { slash: 'boss_g1a', cleave: 'boss_g1c', oathstrike: 'boss_g1b' } },
   ].map((g) => Object.assign({ boss: true }, g));
   const CT_TIER = ['A'];   // a gate's hidden XP tier for payWin's table (never shown; when end.rewards has none)
@@ -26977,12 +27043,24 @@
   function _ctMusic(v) {
     const fl = _ctFloor(v && v.floor), alt = fl.boss ? 'boss_loop' : 'battle_loop', slot = fl.music || alt;
     if (_AUD.musicSrc && _AUD.musicSlot === slot) return;   // a resync re-renders the fight: the song carries on
-    _audRelease([slot]);
+    if (_AUD.musicSrc && fl.musicIntro && _AUD.musicSlot === fl.musicIntro) return;   // W1530 — the entrance hands over to it
+    _audRelease([slot, fl.musicIntro]);
+    // W1530 — a fight's first render opens on the gate's entrance (once per fight; a resync mid-fight goes straight to the theme)
+    if (_ctIntroOk(v)) {
+      _ctIntroFor = String(v.code || _ct.code);
+      if (_audIntroThen(fl.musicIntro, slot, alt, () => _arView === 'ct-battle')) return;
+    }
     _audPlayLoop(slot, alt);
+  }
+  // W1530 — this render may open on the gate's entrance: round 1, decoded, and not yet played for this fight
+  let _ctIntroFor = '';
+  function _ctIntroOk(v) {
+    const fl = _ctFloor(v && v.floor), code = String((v && v.code) || _ct.code || '');
+    return !!(fl.musicIntro && _AUD.buffers[fl.musicIntro] && code && _ctIntroFor !== code && ((v && v.round) | 0) <= 1 && _audMusicOn());
   }
   // the gates' themes start decoding when Co-op Gates opens, so the fight has its song from the first blow
   function _ctMusicWarm() {
-    const sl = CT_FLOORS.map((g) => g.music).filter(Boolean);
+    const sl = CT_FLOORS.map((g) => g.music).concat(CT_FLOORS.map((g) => g.musicIntro)).filter(Boolean);   // W1530 — and their entrances
     if (!sl.length) return;
     _audRelease(sl); _audEnsure(sl);
   }
@@ -27478,7 +27556,7 @@
     _ctMountBg(v.floor);
     _ctApply(v, true);
     const fl = _ctFloor(v.floor);
-    try { if (fl.boss) _audCue('boss_intro'); _ctMusic(v); } catch (_) {}
+    try { if (fl.boss && !_ctIntroOk(v)) _audCue('boss_intro'); _ctMusic(v); } catch (_) {}   // W1530 — an entrance has its own hit
     try { _bfxWarm(); if (window.BattleFeel) BattleFeel.attach(document.getElementById('ct-stage')); } catch (_) {}   // W1488
   }
   // the server's view, as it stands (after a round's events, on a resync, on the poll)
@@ -27855,7 +27933,9 @@
     const t = document.getElementById('ct-timer'); if (t) t.textContent = '';
     try {   // W1488 — a boss's stings, as the Ascent plays them; the gate's theme is let go
       const sting = won ? (fl.boss && _AUD.buffers.boss_victory_sting ? 'boss_victory_sting' : 'victory_sting') : (fl.boss && _AUD.buffers.boss_defeat_sting ? 'boss_defeat_sting' : 'defeat_sting');
-      _audStopMusic(0.5); setTimeout(() => { try { _audRelease([]); _audPlayMusic(sting, false); } catch (_) {} }, 350);
+      const out = won ? fl.musicWin : fl.musicLose;   // W1530 — the gate's own win or loss theme, looping under the result
+      if (out) _audEnsure([out]);
+      _audStopMusic(0.5); setTimeout(() => { try { _audRelease(out ? [out] : []); if (out) _audPlayOutcome(out, sting); else _audPlayMusic(sting, false); } catch (_) {} }, 350);
     } catch (_) {}
     _ctAfter(_ctMs(1700) + 300, () => _ctResult(end));
   }

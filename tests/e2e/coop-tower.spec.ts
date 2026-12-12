@@ -837,12 +837,12 @@ test.describe('W1488 — co-op plays like the Ascent', () => {
     await expect(cut.locator('.por img')).toHaveAttribute('src', 'avatar-skin-huntmaster.png');
   });
 
-  test("the fight has the Gatewarden's own theme; a boss turning plays the Ascent's phase sound; the boss's victory sting", async ({ page }) => {
+  test("the fight has the Gatewarden's own theme; a boss turning plays the Ascent's phase sound; its own win theme (W1530)", async ({ page }) => {
     await boot(page);
     await page.evaluate((v) => (window as any).__coopTower.render(v), BOTH_UP);
     await expect(page.locator('#ct-stand-h1')).toBeVisible();
-    await expect.poll(() => page.evaluate(() => { const a = (window as any).__audState(); return a.playing ? a.slot : a.want; }), { timeout: 15_000 }).toBe('boss_loop_a');
-    await expect.poll(() => page.evaluate(() => { const a = (window as any).__audState(); return a.playing ? a.slot : null; }), { timeout: 20_000 }).toBe('boss_loop_a');
+    await expect.poll(() => page.evaluate(() => { const a = (window as any).__audState(); return a.playing ? a.slot : a.want; }), { timeout: 15_000 }).toBe('gate1_loop');   // W1530 — its own (was the floor 90 theme)
+    await expect.poll(() => page.evaluate(() => { const a = (window as any).__audState(); return a.playing ? a.slot : null; }), { timeout: 20_000 }).toBe('gate1_loop');
     // a resync re-renders the fight: the song carries on, not from the top
     const lp = await page.evaluate(() => (window as any).__audState().lastPlay);
     await page.evaluate((v) => (window as any).__coopTower.message({ type: 'state', view: v }), BOTH_UP);
@@ -851,7 +851,23 @@ test.describe('W1488 — co-op plays like the Ascent', () => {
     await expect.poll(() => cuesNow(page)).toContain('phase_shift');
     await expect(page.locator('.pkb2-phase')).toHaveCount(0, { timeout: 5_000 });   // the beat is over (the QA play() never calls the finish itself)
     await page.evaluate(() => (window as any).__coopTower.message({ type: 'end', won: true, floor: 1, rewards: {} }));
-    await expect.poll(() => page.evaluate(() => (window as any).__audState().lastPlay), { timeout: 6_000 }).toMatch(/victory_sting: started/);
+    await expect.poll(() => page.evaluate(() => (window as any).__audState().lastPlay), { timeout: 10_000 }).toMatch(/gate1_win: started/);   // W1530
+    expect(await page.evaluate(() => (window as any).Arena._battle.music.now())).toMatchObject({ slot: 'gate1_win', loop: true });
+  });
+
+  test('W1530 — a gate fight opens on its entrance (once, no shared boom), then its theme; a loss plays its loss theme', async ({ page }) => {
+    await boot(page);
+    await page.evaluate(() => (window as any).__coopTower.open());
+    await expect.poll(() => page.evaluate(() => (window as any).Arena._battle.music.decoded().includes('gate1_intro')), { timeout: 20_000 }).toBe(true);
+    const v1 = Object.assign({}, BOTH_UP, { round: 1, code: 'QA1' });
+    await page.evaluate((v) => (window as any).__coopTower.render(v), v1);
+    await expect.poll(() => page.evaluate(() => (window as any).Arena._battle.music.now().slot), { timeout: 5_000 }).toBe('gate1_intro');
+    expect(await cuesNow(page)).not.toContain('boss_intro');
+    await page.evaluate((v) => (window as any).__coopTower.message({ type: 'state', view: v }), v1);   // a resync mid-entrance: it carries on
+    expect(await page.evaluate(() => (window as any).Arena._battle.music.now().slot)).toBe('gate1_intro');
+    await expect.poll(() => page.evaluate(() => { const n = (window as any).Arena._battle.music.now(); return n.on ? n.slot : n.want; }), { timeout: 30_000 }).toBe('gate1_loop');
+    await page.evaluate(() => (window as any).__coopTower.message({ type: 'end', won: false, floor: 1, rewards: {} }));
+    await expect.poll(() => page.evaluate(() => (window as any).__audState().lastPlay), { timeout: 10_000 }).toMatch(/gate1_lose: started/);
   });
 });
 
