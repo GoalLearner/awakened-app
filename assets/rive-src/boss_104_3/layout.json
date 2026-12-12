@@ -1,0 +1,253 @@
+{
+  "character": "boss_104_3",
+  "source": "assets/arena/boss_104_3.webp",
+  "size": [
+    897,
+    900
+  ],
+  "ext": 60,
+  "order_back_to_front": [
+    "body",
+    "gl_body",
+    "head",
+    "gl_head",
+    "r4",
+    "gl_r4",
+    "l4",
+    "gl_l4",
+    "r2",
+    "gl_r2",
+    "l2",
+    "gl_l2",
+    "r1",
+    "gl_r1",
+    "l1",
+    "gl_l1"
+  ],
+  "layers": {
+    "body": {
+      "file": "body.png",
+      "box": {
+        "x0": 133,
+        "x1": 846,
+        "y0": 80,
+        "y1": 959
+      },
+      "pivot": [
+        450,
+        560
+      ],
+      "parent": null
+    },
+    "gl_body": {
+      "file": "gl_body.png",
+      "box": {
+        "x0": 172,
+        "x1": 680,
+        "y0": 158,
+        "y1": 852
+      },
+      "pivot": [
+        450,
+        560
+      ],
+      "parent": null
+    },
+    "head": {
+      "file": "head.png",
+      "box": {
+        "x0": 350,
+        "x1": 506,
+        "y0": 31,
+        "y1": 242
+      },
+      "pivot": [
+        430,
+        236
+      ],
+      "parent": null
+    },
+    "gl_head": {
+      "file": "gl_head.png",
+      "box": {
+        "x0": 372,
+        "x1": 469,
+        "y0": 88,
+        "y1": 227
+      },
+      "pivot": [
+        430,
+        236
+      ],
+      "parent": null
+    },
+    "r4": {
+      "file": "r4.png",
+      "box": {
+        "x0": 620,
+        "x1": 848,
+        "y0": 380,
+        "y1": 802
+      },
+      "pivot": [
+        652,
+        422
+      ],
+      "parent": null
+    },
+    "gl_r4": {
+      "file": "gl_r4.png",
+      "box": {
+        "x0": 620,
+        "x1": 799,
+        "y0": 382,
+        "y1": 671
+      },
+      "pivot": [
+        652,
+        422
+      ],
+      "parent": null
+    },
+    "l4": {
+      "file": "l4.png",
+      "box": {
+        "x0": 59,
+        "x1": 334,
+        "y0": 358,
+        "y1": 792
+      },
+      "pivot": [
+        312,
+        400
+      ],
+      "parent": null
+    },
+    "gl_l4": {
+      "file": "gl_l4.png",
+      "box": {
+        "x0": 108,
+        "x1": 328,
+        "y0": 388,
+        "y1": 660
+      },
+      "pivot": [
+        312,
+        400
+      ],
+      "parent": null
+    },
+    "r2": {
+      "file": "r2.png",
+      "box": {
+        "x0": 642,
+        "x1": 895,
+        "y0": 257,
+        "y1": 561
+      },
+      "pivot": [
+        652,
+        320
+      ],
+      "parent": null
+    },
+    "gl_r2": {
+      "file": "gl_r2.png",
+      "box": {
+        "x0": 662,
+        "x1": 881,
+        "y0": 285,
+        "y1": 512
+      },
+      "pivot": [
+        652,
+        320
+      ],
+      "parent": null
+    },
+    "l2": {
+      "file": "l2.png",
+      "box": {
+        "x0": 0,
+        "x1": 332,
+        "y0": 185,
+        "y1": 520
+      },
+      "pivot": [
+        322,
+        268
+      ],
+      "parent": null
+    },
+    "gl_l2": {
+      "file": "gl_l2.png",
+      "box": {
+        "x0": 47,
+        "x1": 332,
+        "y0": 216,
+        "y1": 375
+      },
+      "pivot": [
+        322,
+        268
+      ],
+      "parent": null
+    },
+    "r1": {
+      "file": "r1.png",
+      "box": {
+        "x0": 562,
+        "x1": 880,
+        "y0": 0,
+        "y1": 238
+      },
+      "pivot": [
+        598,
+        200
+      ],
+      "parent": null
+    },
+    "gl_r1": {
+      "file": "gl_r1.png",
+      "box": {
+        "x0": 584,
+        "x1": 787,
+        "y0": 30,
+        "y1": 183
+      },
+      "pivot": [
+        598,
+        200
+      ],
+      "parent": null
+    },
+    "l1": {
+      "file": "l1.png",
+      "box": {
+        "x0": 26,
+        "x1": 343,
+        "y0": 23,
+        "y1": 196
+      },
+      "pivot": [
+        322,
+        160
+      ],
+      "parent": null
+    },
+    "gl_l1": {
+      "file": "gl_l1.png",
+      "box": {
+        "x0": 129,
+        "x1": 318,
+        "y0": 58,
+        "y1": 162
+      },
+      "pivot": [
+        322,
+        160
+      ],
+      "parent": null
+    }
+  }
+}

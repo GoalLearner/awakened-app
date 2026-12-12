@@ -1,0 +1,313 @@
+{
+  "character": "boss_104_4",
+  "source": "assets/arena/boss_104_4.webp",
+  "size": [
+    729,
+    900
+  ],
+  "ext": 60,
+  "order_back_to_front": [
+    "body",
+    "dk_body",
+    "gl_body",
+    "core",
+    "gl_core",
+    "head",
+    "dk_head",
+    "gl_head",
+    "ro",
+    "dk_ro",
+    "gl_ro",
+    "ri",
+    "dk_ri",
+    "gl_ri",
+    "li",
+    "dk_li",
+    "gl_li",
+    "lo",
+    "dk_lo",
+    "gl_lo"
+  ],
+  "layers": {
+    "body": {
+      "file": "body.png",
+      "box": {
+        "x0": 31,
+        "x1": 711,
+        "y0": 149,
+        "y1": 959
+      },
+      "pivot": [
+        365,
+        560
+      ],
+      "parent": null
+    },
+    "dk_body": {
+      "file": "dk_body.png",
+      "box": {
+        "x0": 128,
+        "x1": 613,
+        "y0": 181,
+        "y1": 959
+      },
+      "pivot": [
+        365,
+        560
+      ],
+      "parent": null
+    },
+    "gl_body": {
+      "file": "gl_body.png",
+      "box": {
+        "x0": 131,
+        "x1": 612,
+        "y0": 184,
+        "y1": 959
+      },
+      "pivot": [
+        365,
+        560
+      ],
+      "parent": null
+    },
+    "core": {
+      "file": "core.png",
+      "box": {
+        "x0": 304,
+        "x1": 458,
+        "y0": 284,
+        "y1": 452
+      },
+      "pivot": [
+        365,
+        560
+      ],
+      "parent": null
+    },
+    "gl_core": {
+      "file": "gl_core.png",
+      "box": {
+        "x0": 305,
+        "x1": 455,
+        "y0": 284,
+        "y1": 452
+      },
+      "pivot": [
+        365,
+        560
+      ],
+      "parent": null
+    },
+    "head": {
+      "file": "head.png",
+      "box": {
+        "x0": 216,
+        "x1": 513,
+        "y0": 8,
+        "y1": 244
+      },
+      "pivot": [
+        366,
+        244
+      ],
+      "parent": null
+    },
+    "dk_head": {
+      "file": "dk_head.png",
+      "box": {
+        "x0": 240,
+        "x1": 491,
+        "y0": 48,
+        "y1": 244
+      },
+      "pivot": [
+        366,
+        244
+      ],
+      "parent": null
+    },
+    "gl_head": {
+      "file": "gl_head.png",
+      "box": {
+        "x0": 243,
+        "x1": 487,
+        "y0": 51,
+        "y1": 244
+      },
+      "pivot": [
+        366,
+        244
+      ],
+      "parent": null
+    },
+    "ro": {
+      "file": "ro.png",
+      "box": {
+        "x0": 598,
+        "x1": 727,
+        "y0": 398,
+        "y1": 846
+      },
+      "pivot": [
+        640,
+        420
+      ],
+      "parent": null
+    },
+    "dk_ro": {
+      "file": "dk_ro.png",
+      "box": {
+        "x0": 598,
+        "x1": 713,
+        "y0": 417,
+        "y1": 786
+      },
+      "pivot": [
+        640,
+        420
+      ],
+      "parent": null
+    },
+    "gl_ro": {
+      "file": "gl_ro.png",
+      "box": {
+        "x0": 598,
+        "x1": 710,
+        "y0": 419,
+        "y1": 783
+      },
+      "pivot": [
+        640,
+        420
+      ],
+      "parent": null
+    },
+    "ri": {
+      "file": "ri.png",
+      "box": {
+        "x0": 522,
+        "x1": 615,
+        "y0": 428,
+        "y1": 823
+      },
+      "pivot": [
+        548,
+        452
+      ],
+      "parent": null
+    },
+    "dk_ri": {
+      "file": "dk_ri.png",
+      "box": {
+        "x0": 522,
+        "x1": 609,
+        "y0": 466,
+        "y1": 728
+      },
+      "pivot": [
+        548,
+        452
+      ],
+      "parent": null
+    },
+    "gl_ri": {
+      "file": "gl_ri.png",
+      "box": {
+        "x0": 525,
+        "x1": 606,
+        "y0": 468,
+        "y1": 721
+      },
+      "pivot": [
+        548,
+        452
+      ],
+      "parent": null
+    },
+    "li": {
+      "file": "li.png",
+      "box": {
+        "x0": 113,
+        "x1": 206,
+        "y0": 466,
+        "y1": 823
+      },
+      "pivot": [
+        190,
+        476
+      ],
+      "parent": null
+    },
+    "dk_li": {
+      "file": "dk_li.png",
+      "box": {
+        "x0": 120,
+        "x1": 205,
+        "y0": 468,
+        "y1": 747
+      },
+      "pivot": [
+        190,
+        476
+      ],
+      "parent": null
+    },
+    "gl_li": {
+      "file": "gl_li.png",
+      "box": {
+        "x0": 123,
+        "x1": 202,
+        "y0": 469,
+        "y1": 744
+      },
+      "pivot": [
+        190,
+        476
+      ],
+      "parent": null
+    },
+    "lo": {
+      "file": "lo.png",
+      "box": {
+        "x0": 0,
+        "x1": 152,
+        "y0": 418,
+        "y1": 846
+      },
+      "pivot": [
+        112,
+        440
+      ],
+      "parent": null
+    },
+    "dk_lo": {
+      "file": "dk_lo.png",
+      "box": {
+        "x0": 14,
+        "x1": 145,
+        "y0": 420,
+        "y1": 732
+      },
+      "pivot": [
+        112,
+        440
+      ],
+      "parent": null
+    },
+    "gl_lo": {
+      "file": "gl_lo.png",
+      "box": {
+        "x0": 17,
+        "x1": 141,
+        "y0": 420,
+        "y1": 719
+      },
+      "pivot": [
+        112,
+        440
+      ],
+      "parent": null
+    }
+  }
+}

@@ -275,7 +275,8 @@ test.describe('battle feel (Phase 2, Rive) @390x844 touch', () => {
       return { ids: m.characters, files };
     });
     expect(got.ids).toEqual(['avatar-base', 'first_awakened', 'first_awakened_unbound', 'gatewarden', 'foe_aggressor', 'foe_sentinel', 'foe_trickster', 'boss_10', 'boss_20', 'boss_30', 'boss_40', 'boss_50', 'boss_60', 'boss_70', 'boss_80', 'boss_90',
-      'boss_101a', 'boss_101b', 'boss_102_fire', 'boss_102_fang', 'boss_102_smoke', 'boss_103', 'boss_103_2', 'boss_103_3', 'boss_103_4']);   // W1491 — floor 100; W1492 — Co-op Gate 1; W1493 — the Ascent's regular foes; W1494 — its bosses 10-90; W1527 — floors 101-103 (the one Juggernaut rig, cut from form 1 only, is gone)
+      'boss_101a', 'boss_101b', 'boss_102_fire', 'boss_102_fang', 'boss_102_smoke', 'boss_103', 'boss_103_2', 'boss_103_3', 'boss_103_4',
+      'boss_104', 'boss_104_hitter', 'boss_104_shield', 'boss_104_2', 'boss_104_3', 'boss_104_4']);   // W1491 — floor 100; W1492 — Co-op Gate 1; W1493 — the Ascent's regular foes; W1494 — its bosses 10-90; W1527 — floors 101-103 (the one Juggernaut rig, cut from form 1 only, is gone); W1529 — floor 104's six
     for (const id of got.ids) { expect(got.files[id].ok).toBe(true); expect(got.files[id].magic).toBe('RIVE'); expect(got.files[id].kb).toBeGreaterThan(50); }
   });
 

@@ -1,0 +1,193 @@
+{
+  "character": "boss_104",
+  "source": "assets/arena/boss_104.webp",
+  "size": [
+    890,
+    900
+  ],
+  "ext": 60,
+  "order_back_to_front": [
+    "body",
+    "gl_body",
+    "coat",
+    "tendrils",
+    "gl_tendrils",
+    "head",
+    "gl_head",
+    "arm_n",
+    "arm_f",
+    "gl_arm_f",
+    "drips",
+    "gl_drips"
+  ],
+  "layers": {
+    "body": {
+      "file": "body.png",
+      "box": {
+        "x0": 134,
+        "x1": 759,
+        "y0": 12,
+        "y1": 959
+      },
+      "pivot": [
+        430,
+        560
+      ],
+      "parent": null
+    },
+    "gl_body": {
+      "file": "gl_body.png",
+      "box": {
+        "x0": 146,
+        "x1": 737,
+        "y0": 65,
+        "y1": 823
+      },
+      "pivot": [
+        430,
+        560
+      ],
+      "parent": null
+    },
+    "coat": {
+      "file": "coat.png",
+      "box": {
+        "x0": 150,
+        "x1": 352,
+        "y0": 598,
+        "y1": 959
+      },
+      "pivot": [
+        260,
+        606
+      ],
+      "parent": null
+    },
+    "tendrils": {
+      "file": "tendrils.png",
+      "box": {
+        "x0": 556,
+        "x1": 862,
+        "y0": 0,
+        "y1": 435
+      },
+      "pivot": [
+        640,
+        205
+      ],
+      "parent": null
+    },
+    "gl_tendrils": {
+      "file": "gl_tendrils.png",
+      "box": {
+        "x0": 560,
+        "x1": 850,
+        "y0": 6,
+        "y1": 339
+      },
+      "pivot": [
+        640,
+        205
+      ],
+      "parent": null
+    },
+    "head": {
+      "file": "head.png",
+      "box": {
+        "x0": 345,
+        "x1": 512,
+        "y0": 14,
+        "y1": 242
+      },
+      "pivot": [
+        432,
+        236
+      ],
+      "parent": null
+    },
+    "gl_head": {
+      "file": "gl_head.png",
+      "box": {
+        "x0": 345,
+        "x1": 506,
+        "y0": 23,
+        "y1": 237
+      },
+      "pivot": [
+        432,
+        236
+      ],
+      "parent": null
+    },
+    "arm_n": {
+      "file": "arm_n.png",
+      "box": {
+        "x0": 0,
+        "x1": 272,
+        "y0": 216,
+        "y1": 959
+      },
+      "pivot": [
+        205,
+        240
+      ],
+      "parent": null
+    },
+    "arm_f": {
+      "file": "arm_f.png",
+      "box": {
+        "x0": 630,
+        "x1": 889,
+        "y0": 330,
+        "y1": 695
+      },
+      "pivot": [
+        655,
+        360
+      ],
+      "parent": null
+    },
+    "gl_arm_f": {
+      "file": "gl_arm_f.png",
+      "box": {
+        "x0": 632,
+        "x1": 863,
+        "y0": 346,
+        "y1": 689
+      },
+      "pivot": [
+        655,
+        360
+      ],
+      "parent": null
+    },
+    "drips": {
+      "file": "drips.png",
+      "box": {
+        "x0": 668,
+        "x1": 845,
+        "y0": 690,
+        "y1": 870
+      },
+      "pivot": [
+        760,
+        690
+      ],
+      "parent": null
+    },
+    "gl_drips": {
+      "file": "gl_drips.png",
+      "box": {
+        "x0": 675,
+        "x1": 843,
+        "y0": 690,
+        "y1": 850
+      },
+      "pivot": [
+        760,
+        690
+      ],
+      "parent": null
+    }
+  }
+}

@@ -41,9 +41,12 @@ Batch 1: relic drop reveal + rank-up / division-up rigs. Batch 2 + Blender: plan
 | 41-46 | 2026-12-06 PM | lb_leader_bare, lb_aura_motes, lb_aura_embers, lb_aura_storm, lb_aura_void, lb_aura_stardust | the top three wear their own aura on their crest (owner: "yeah top 3 get to show their personal auras") |
 | 47 | 2026-12-06 PM | lb_aura_storm | republished with finer bolts (the first read as a thick white squiggle at leader size) |
 | W1527 (11) | 2026-12-11 12:40-1:50 PM | boss_101a, boss_101b, boss_103, boss_103_2, boss_103_3, boss_103_4, boss_102_fire, boss_102_fang, boss_102_smoke (101a and 101b twice) | floors 101-103 (owner 12/11: "RIVE needs to animate the boss floors 101-103"): the two claimants, a rig per Juggernaut form (eternal_juggernaut retired), the dragon's three head windows |
+| 61-66 (W1529) | 2026-12-11 3:35 PM PST | boss_104, boss_104_hitter, boss_104_shield, boss_104_2, boss_104_3, boss_104_4 | floor 104, the Alchemist: Act I's three and the three forms |
+| 67-72 (W1529) | 2026-12-11 3:41 PM PST | the same six | lighter files (palette glow layers, nothing stored under clear pixels: 1.6-2.1 MB to 1.0-1.2 MB), the glow keeps the painting's detail, the Last Vial Form's burnt-out cracks fully dark |
 
 Batch 2: 13 publishes, batch 3 and the glow fixes: 12 (Cadet allows 500 publishes a month, per rive.app/pricing; the Free plan 50). Onboarding (2026-12-06, owner: "Build all four"): 4. Card auras (2026-12-06 PM, W1466): 6. The Steps board (2026-12-06 PM): 12. This month: 49 publishes in all
 (2 battle-rig publishes this morning plus these 25). The CLI does not show the count used (`rive whoami` gives the account only).
+Floors 101-103 (W1527, 2026-12-11): 11 (rows 50-60). Floor 104 (W1529, 2026-12-11): 12 (rows 61-72). This month: 72 publishes in all.
 The Free-plan exports are not kept in the repo; git history has them (battle-feel bd289f93 for the two battle rigs).
 `--verify`, `inspect`, `--screenshot` and `--commands` (frame captures) do not publish; the clips were made with them.
 
@@ -175,3 +178,27 @@ the picture, then front layers, so the effect wraps the hunter.
   Kill switch BATTLE_FEEL.rive.moments.aura.enabled. Reduced motion, no WebGL or a failed load keep the CSS aura.
   The Wardrobe and the Status hero keep their CSS auras.
 - [x] tests: rive-moments.spec.ts card auras (4), reward-rive.spec.ts file list + manifest
+
+## Floor 104, the Alchemist (2026-12-11, W1529)
+Six rigs, cut by tools/rive/split_alch.py (parts, the painting's own glow as gl_<part> layers, the Last Vial Form's
+burnt-out cracks as dk_<part>, his core) and built by tools/rive/alch_rigs.py through build_rig.py (`quant`: palette
+glow layers; a layout's `ext`: the four Alchemist paintings are cut flat at the foot, so their bottom row runs 60 px
+on below the canvas and a lift never shows the cut). Battle contract + brace, taunt, hp; the Shield adds `cover`. No
+intro (his lines open the fight). Glow on its own state machine layer "Glow": the veins, vial and drips warm and cool
+on a slow cycle; the Last Vial Form's core beats lub-dub (hp <= 34 faster, hp 0 still) and the cracks light after it.
+- [x] boss_104 (Act I): breathing, vial hand swaying, drips lengthening, coat and tendrils; death = down on his cane (held)
+- [x] boss_104_hitter / boss_104_shield: heavy breathing through the shoulders, cracks with the breath; cover (Shield)
+- [x] boss_104_2 Venom (tail wave down six bones), boss_104_3 Many-Armed (six arms, each its own period and phase),
+  boss_104_4 Last Vial (heartbeat; death burns the cracks out and he slumps in place, the game's crack stays on his chest)
+- [x] app: R.next chain 104 -> 104_2 -> 104_3 -> 104_4 (read ahead); FighterRive.mount after the src swap in
+  _pkbAlchAct (act 3, hp 100 first) and _pkbAlchEvolve; death on Act I's fall (him and each Brute) and at the victory
+  crack; the Shield's cover after an impact on the Alchemist while it stands (presentation only, engine untouched)
+- [x] hand-offs after the W1527 merge: the scenes swap the picture quietly (no formChange event), so app.js mounts the
+  stage right after the swap: FR.mount sees the spot's new id, does what swapTo does (old rig to static, its canvas
+  gone; the new rig starts, the next form's file read ahead). Without a scene (`_pkbAlchFlash`), the formChange event
+  comes after that mount, and its delayed swapTo finds the id already current and does nothing: one rig, never two
+- [x] tests: ascent-floor-104-rive.spec.ts (4)
+- Steady state in game (390x844, DPR 3, 4x CPU throttle; fps / worst frame): GPU (RTX 2060, D3D11): Act I three rigs +
+  hunter 58.4 / 66.6 ms, Venom 59.9 / 16.8, Many-Armed 58.2 / 33.4, Last Vial 59.3 / 33.4. SwiftShader: Act I 9.6 /
+  183 ms, Venom 8.1 / 183 (paintings only: 59.9 / 59.7). The software number is far under floor 103's (28.8): each form
+  draws its glow layers over the body every frame. To check on the iPhone.

@@ -126,6 +126,9 @@ RIGS.update(boss_rigs.RIGS)
 # Beyond the Summit, floors 101-103 (beyond_rigs.py, cut by split_beyond.py)
 import beyond_rigs   # noqa: E402
 RIGS.update(beyond_rigs.RIGS)
+# W1529 floor 104, the Alchemist: Act I's three and the three forms (alch_rigs.py, cut by split_alch.py)
+import alch_rigs   # noqa: E402
+RIGS.update(alch_rigs.RIGS)
 
 # ----------------------------------------------------------------------------------------------------------------
 # The animations, 60 fps. Tracks: (bone or 'body', prop) -> [(frame, value, ease)].
@@ -147,6 +150,8 @@ def anims_for(cid):
         return boss_rigs.anims(cid)
     if cid in beyond_rigs.RIGS:
         return beyond_rigs.anims(cid)
+    if cid in alch_rigs.RIGS:
+        return alch_rigs.anims(cid)
     f = RIGS[cid]['facing']          # +1 faces right, -1 faces left: "toward the foe" is f * something
     J = cid == 'eternal_juggernaut'
     # the striking arm: the one nearer the foe (the Juggernaut's raised left fist; the hunter's right arm)
@@ -395,7 +400,9 @@ class Rig:
             return 0, 0, self.W, self.H
         b = self.layout['layers'][layer]['box']
         x0 = max(0, b['x0'] - self.PAD); y0 = max(0, b['y0'] - self.PAD)
-        x1 = min(self.W - 1, b['x1'] + self.PAD); y1 = min(self.H - 1, b['y1'] + self.PAD)
+        # W1529: a layout's 'ext' carries a picture cut flat at its foot below the canvas (split_alch.py), so a part
+        # that lifts never shows the cut; the layer's crop may run that far down
+        x1 = min(self.W - 1, b['x1'] + self.PAD); y1 = min(self.H + self.layout.get('ext', 0) - 1, b['y1'] + self.PAD)
         return x0, y0, x1 - x0 + 1, y1 - y0 + 1
 
     def write_crops(self):
@@ -403,7 +410,13 @@ class Rig:
         os.makedirs(d, exist_ok=True)
         for layer in self.layout['order_back_to_front']:
             x0, y0, w, h = self.rect(layer)
-            Image.open(os.path.join(self.src, layer + '.png')).convert('RGBA').crop((x0, y0, x0 + w, y0 + h)).save(os.path.join(d, layer + '.png'), optimize=True)
+            im = Image.open(os.path.join(self.src, layer + '.png')).convert('RGBA').crop((x0, y0, x0 + w, y0 + h))
+            # W1529: a spec's 'quant' {layer prefix: colours} stores those layers as palette PNGs (a glow layer is a few
+            # flat colours over clear: a quarter of the bytes)
+            nq = next((n for pre, n in self.spec.get('quant', {}).items() if layer.startswith(pre)), 0)
+            if nq:
+                im = im.quantize(nq, method=Image.Quantize.FASTOCTREE)
+            im.save(os.path.join(d, layer + '.png'), optimize=True)
 
     def id(self, key):
         if key not in self.ids:
@@ -517,7 +530,7 @@ class Rig:
         verts = [verts[v] for v in order]
         ncontour = len(ring)
         # coverage: opaque pixels outside every triangle
-        cov = Image.new('L', (self.W, self.H), 0)
+        cov = Image.new('L', (im.shape[1], im.shape[0]), 0)   # W1529: the layer's own size (a layout's 'ext')
         dr = ImageDraw.Draw(cov)
         for t in tris:
             dr.polygon([(verts[v][0], verts[v][1]) for v in t], fill=255)

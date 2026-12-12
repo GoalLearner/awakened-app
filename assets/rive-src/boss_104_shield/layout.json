@@ -1,0 +1,133 @@
+{
+  "character": "boss_104_shield",
+  "source": "assets/arena/boss_104_shield.webp",
+  "size": [
+    794,
+    900
+  ],
+  "ext": 0,
+  "order_back_to_front": [
+    "body",
+    "gl_body",
+    "head",
+    "gl_head",
+    "arm_f",
+    "gl_arm_f",
+    "arm_n",
+    "gl_arm_n"
+  ],
+  "layers": {
+    "body": {
+      "file": "body.png",
+      "box": {
+        "x0": 114,
+        "x1": 708,
+        "y0": 0,
+        "y1": 899
+      },
+      "pivot": [
+        397,
+        520
+      ],
+      "parent": null
+    },
+    "gl_body": {
+      "file": "gl_body.png",
+      "box": {
+        "x0": 149,
+        "x1": 677,
+        "y0": 73,
+        "y1": 854
+      },
+      "pivot": [
+        397,
+        520
+      ],
+      "parent": null
+    },
+    "head": {
+      "file": "head.png",
+      "box": {
+        "x0": 240,
+        "x1": 497,
+        "y0": 16,
+        "y1": 228
+      },
+      "pivot": [
+        372,
+        226
+      ],
+      "parent": null
+    },
+    "gl_head": {
+      "file": "gl_head.png",
+      "box": {
+        "x0": 253,
+        "x1": 456,
+        "y0": 53,
+        "y1": 221
+      },
+      "pivot": [
+        372,
+        226
+      ],
+      "parent": null
+    },
+    "arm_f": {
+      "file": "arm_f.png",
+      "box": {
+        "x0": 576,
+        "x1": 793,
+        "y0": 287,
+        "y1": 837
+      },
+      "pivot": [
+        640,
+        330
+      ],
+      "parent": null
+    },
+    "gl_arm_f": {
+      "file": "gl_arm_f.png",
+      "box": {
+        "x0": 604,
+        "x1": 760,
+        "y0": 314,
+        "y1": 795
+      },
+      "pivot": [
+        640,
+        330
+      ],
+      "parent": null
+    },
+    "arm_n": {
+      "file": "arm_n.png",
+      "box": {
+        "x0": 0,
+        "x1": 215,
+        "y0": 337,
+        "y1": 841
+      },
+      "pivot": [
+        120,
+        360
+      ],
+      "parent": null
+    },
+    "gl_arm_n": {
+      "file": "gl_arm_n.png",
+      "box": {
+        "x0": 50,
+        "x1": 196,
+        "y0": 375,
+        "y1": 773
+      },
+      "pivot": [
+        120,
+        360
+      ],
+      "parent": null
+    }
+  }
+}
