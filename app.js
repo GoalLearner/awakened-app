@@ -44432,7 +44432,9 @@
     // A style whose every part is at level 20 takes nothing; its share goes to the styles still growing (trainSplit).
     const capPts = AwakenedEconomy.xpForLevel(20);
     const isFull = function (ids) { return ids.every(function (id) { return ((stats[id] && stats[id].pts) || 0) >= capPts; }); };
-    const add = AwakenedEconomy.trainSplit(xp, style, { strength: isFull(['STR']), defense: isFull(['INT', 'VIT']), speed: isFull(['FOCUS', 'WILL']) });
+    // W1537 — and a part at 20 passes its share to the other part of its style while that one is still growing (trainSplit).
+    const capped = {}; ['STR', 'VIT', 'INT', 'FOCUS', 'WILL'].forEach(function (id) { capped[id] = isFull([id]); });
+    const add = AwakenedEconomy.trainSplit(xp, style, { strength: isFull(['STR']), defense: isFull(['INT', 'VIT']), speed: isFull(['FOCUS', 'WILL']) }, capped);
     let carry = {};
     try { carry = JSON.parse(localStorage.getItem(TRAIN_CARRY_KEY) || '{}') || {}; } catch (_) {}
     Object.keys(add).forEach(function (id) {
