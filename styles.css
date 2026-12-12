@@ -40106,3 +40106,10 @@ html.v4 #hunt-row.hunt-row--idle .hunt-row-idle-text b{font-weight:700;color:#f5
 /* W1528 — a narrator box: no portrait, no name. */
 .dlg.narr .dlg-face,
 .dlg.narr .dlg-name { display: none; }
+
+/* W1539 — UPGRADE in the Armory's build-detail sheet (the card-detail row's look), and the ready marks pulse when the
+   Armory is opened from "N upgrades ready" until tapped */
+.build-detail-upgrade { margin: 0 0 10px; }
+@keyframes gear-lv-beckon { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.22); background: rgba(70,48,6,.94); } }
+.gear-card__lv.is-beckon { transform-origin: 100% 100%; animation: gear-lv-beckon 1.3s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .gear-card__lv.is-beckon { animation: none; background: rgba(70,48,6,.94); } }

@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.7';   // 4.0.7 (W1525, Apple approved 4.0.6 on 2026-12-11 and closed its train). 4.0.6 (W1497, Apple approved 4.0.5 on 2026-12-08 and closed its train). 4.0.5 (W1490, owner 2026-12-07 "once all is done raise the version and build 761"): co-op plays like the Ascent (W1488), cheaper E-B relic upgrades (W1489), holiday bosses 2 XP (W1487); 4.0.4 was approved, its train closed. 4.0.4 (W1458, owner 2026-12-05 "yes do a test build"): the battle feel test build (4.0.3 was approved, its train closed). 4.0.3 (W1453, owner 2026-12-04 "add the star prompt"): Apple's star sheet in the iOS app. 4.0.2 (W1448, owner 2026-12-04 "Yes build" 727 as 4.0.2): floor 103 eased, the Collection Log counts all 75 relics. 4.0.1 (W1432): floor 103, Eternal Form, the Ascent's music on by default. 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.7-w1538';   // 4.0.7
+  const APP_BUILD_TAG = '4.0.7-w1539';   // 4.0.7
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -35396,6 +35396,8 @@
   // The Items tab's dot stays until the Armory has been opened with that upgrade in view; another relic or the next
   // level brings it back. Seeing it is enough: the hunter is never nagged about an upgrade they chose to skip.
   const _UPG_SEEN_KEY = 'hb_upg_seen_v1';
+  // W1539 — opened from the "N upgrades ready" row, the ready level marks pulse until tapped (cleared on close).
+  const _gearBeckon = new Set();
   function _upgSeen() { try { const a = JSON.parse(localStorage.getItem(_UPG_SEEN_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (_) { return []; } }
   function _paintItemsUpgradeDot() {
     const b = document.getElementById('tab-items-badge'); if (!b) return;
@@ -35418,7 +35420,7 @@
     if (chk.reason === 'maxed') return '<span class="gear-card__lv is-max">MAX</span>';
     if (!chk.ok && chk.reason !== 'insufficient') return '';   // rares, commons: no levels
     const lv = 'LV ' + getRelicLevel(cardId);
-    return chk.ok ? '<span class="gear-card__lv is-up" data-gear-up="' + esc(cardId) + '">' + _GEAR_UP_SVG + lv + '</span>'
+    return chk.ok ? '<span class="gear-card__lv is-up' + (_gearBeckon.has(cardId) ? ' is-beckon' : '') + '" data-gear-up="' + esc(cardId) + '">' + _GEAR_UP_SVG + lv + '</span>'
       : '<span class="gear-card__lv">' + lv + '</span>';
   }
 
@@ -36253,7 +36255,11 @@
   // button (priced, +1 dominant stat) — or a MAX state. Re-run on every open so
   // it reflects the latest level + souls balance after an upgrade re-opens it.
   function _fillCardDetailUpgrade(card, entry) {
-    const box = document.getElementById('carddetail-upgrade');
+    _fillRelicUpgradeRow(document.getElementById('carddetail-upgrade'), 'carddetail-upgrade-btn', card, entry);
+  }
+  // W1539 — the same row in the Armory's build-detail sheet (owner 2026-12-12: "There has got to be a way to upgrade
+  // on this screen"). One builder for both sheets: same markup, same states, its own button id.
+  function _fillRelicUpgradeRow(box, btnId, card, entry) {
     if (!box) return;
     const owned = !!(entry && (entry.count || 0) > 0);
     const dom = _relicDominantStatKey(card);
@@ -36268,12 +36274,12 @@
     }
     let btnHtml;
     if (atMax) {
-      btnHtml = '<button id="carddetail-upgrade-btn" class="cdu-btn cdu-btn--max" type="button" disabled>MAX LEVEL</button>';
+      btnHtml = '<button id="' + btnId + '" class="cdu-btn cdu-btn--max" type="button" disabled>MAX LEVEL</button>';
     } else {
       const cost = relicUpgradeCost(card.id, level);
       const bal = (typeof getSoulsBalance === 'function') ? getSoulsBalance() : 0;
       const afford = bal >= cost;
-      btnHtml = '<button id="carddetail-upgrade-btn" class="cdu-btn' + (afford ? '' : ' cdu-btn--short') + '" type="button"' + (afford ? '' : ' disabled') + '>' +
+      btnHtml = '<button id="' + btnId + '" class="cdu-btn' + (afford ? '' : ' cdu-btn--short') + '" type="button"' + (afford ? '' : ' disabled') + '>' +
           '<span class="cdu-btn-main">UPGRADE</span>' +
           '<span class="cdu-btn-cost">−' + cost + _marketSoulsSvg('cdu-souls') + '</span>' +
         '</button>' +
@@ -36459,21 +36465,32 @@
         if (!cardId) return;
         const card = CARDS[cardId];
         if (!card) return;
-        const res = (typeof upgradeRelic === 'function') ? upgradeRelic(cardId) : null;
+        const res = _relicUpgradeTap(cardId);
         if (res && res.ok) {
-          try { showHabitToast(card.name + ' upgraded — LV ' + res.newLevel + ', ' + relicUpgradeGainText(card, res.newLevel - 1, res.newLevel)); } catch (_) {}   // W1110
-          try { refreshSoulsDisplay(); } catch (_) {}
           const inv = getInventory();
           openCardDetailModal(card, inv.cards[cardId] || { discovered: true, count: 1, first_acquired_date: null, upgrade_level: res.newLevel });
-          try { if (currentTab === 'items') renderPokedex(); } catch (_) {}
-          try { refreshEquipmentModalIfOpen(); } catch (_) {}
-        } else if (res && res.reason === 'insufficient') {
-          try { showHabitToast('Not enough souls to upgrade this relic.'); } catch (_) {}
-        } else if (res && res.reason === 'maxed') {
-          try { showHabitToast(card.name + ' is already at max level.'); } catch (_) {}
         }
       });
     }
+  }
+  // W1539 — one upgrade from either sheet (card detail or the Armory's build detail): charge, say so, and refresh
+  // everything that shows a level or the ready count (Armory cards, Gear Power, bonuses, the Items row and dot).
+  function _relicUpgradeTap(cardId) {
+    const card = CARDS[cardId];
+    if (!card) return null;
+    const res = (typeof upgradeRelic === 'function') ? upgradeRelic(cardId) : null;
+    if (res && res.ok) {
+      try { showHabitToast(card.name + ' upgraded — LV ' + res.newLevel + ', ' + relicUpgradeGainText(card, res.newLevel - 1, res.newLevel)); } catch (_) {}   // W1110
+      try { refreshSoulsDisplay(); } catch (_) {}
+      try { if (currentTab === 'items') renderPokedex(); } catch (_) {}
+      try { refreshEquipmentModalIfOpen(); } catch (_) {}
+      try { refreshArmoryCTAStatus(); } catch (_) {}
+    } else if (res && res.reason === 'insufficient') {
+      try { showHabitToast('Not enough souls to upgrade this relic.'); } catch (_) {}
+    } else if (res && res.reason === 'maxed') {
+      try { showHabitToast(card.name + ' is already at max level.'); } catch (_) {}
+    }
+    return res;
   }
 
   // Re-renders the armory modal's hunter build + summary when the
@@ -38861,6 +38878,7 @@
       subtitle: 'Floor 104, and every boss its own music.',
       items: [
         { emoji: '', title: 'Floor 104', description: "The Alchemist waits past the Eternal Juggernaut, with his two Brutes. Three acts, and three times he offers you a vial: one cures, two curse. Beat him for the title HIM. or HER., your pick." },   // W1525-W1528, W1532
+        { emoji: '', title: 'Upgrade from the Armory', description: "A relic you wear can now be upgraded straight from its Armory sheet." },   // W1539
         { emoji: '', title: 'Steady training', description: "Speed and Defense no longer slow down once one of their halves hits level 20." },   // W1538
         { emoji: '', title: 'His Brutes first', description: "On floor 104 the Alchemist can't be touched while his Brutes stand. They fall fast: bring them down, then him." },   // W1537
         { emoji: '', title: 'Music for every boss', description: "Every boss now has its own fight music, an entrance, and a theme for when you win or lose." },   // W1530
@@ -55459,6 +55477,7 @@
     try { _markUpgradesSeen(); } catch (_) {}   // W1427 — the Items dot has done its job
   }
   function closeEquipmentPanel() {
+    _gearBeckon.clear();   // W1539
     const overlay = document.getElementById('equipment-overlay');
     const modal   = document.getElementById('equipment-modal');
     if (overlay) overlay.classList.add('hidden');
@@ -55981,6 +56000,7 @@
     if (flavorEl) flavorEl.textContent = card.flavor || '';
     const statsEl = document.getElementById('build-detail-stats');
     if (statsEl)  statsEl.innerHTML = (typeof cardStatBadgesHtml === 'function') ? cardStatBadgesHtml(card) : '';
+    try { _fillRelicUpgradeRow(document.getElementById('build-detail-upgrade'), 'build-detail-upgrade-btn', card, getInventory().cards[cardId]); } catch (_) {}   // W1539
     const artImg = document.getElementById('build-detail-art-img');
     if (artImg) {
       artImg.src = card.art_path || '';
@@ -56003,7 +56023,15 @@
   function setupEquipmentPanel() {
     // Items-tab button
     const armoryBtn = document.getElementById('armory-open-btn');
-    if (armoryBtn) armoryBtn.addEventListener('click', openEquipmentPanel);
+    if (armoryBtn) armoryBtn.addEventListener('click', () => {
+      // W1539 — the row said "N upgrades ready": those marks pulse until tapped; a lone one is brought into view.
+      _gearBeckon.clear();
+      try { _upgradesReady().forEach((k) => _gearBeckon.add(k.slice(0, k.lastIndexOf(':')))); } catch (_) {}
+      openEquipmentPanel();
+      if (_gearBeckon.size === 1) {
+        try { const m = document.querySelector('#hunter-build-grid .gear-card__lv.is-beckon'); if (m) m.scrollIntoView({ block: 'nearest' }); } catch (_) {}
+      }
+    });
     const sparesBtn = document.getElementById('spares-open-btn');   // W1427
     if (sparesBtn) sparesBtn.addEventListener('click', () => { try { openSparesSheet(); } catch (_) {} });
 
@@ -56033,6 +56061,11 @@
         // W1427 — the gold level mark opens that relic's sheet, where UPGRADE is.
         const up = e.target.closest && e.target.closest('[data-gear-up]');
         const upCard = up && CARDS[up.getAttribute('data-gear-up')];
+        try {   // W1539 — a tap on a pulsing card is enough
+          const tapped = e.target.closest && e.target.closest('[data-slot-index]');
+          const bk = tapped && tapped.querySelector('.gear-card__lv.is-beckon');
+          if (bk) { bk.classList.remove('is-beckon'); _gearBeckon.delete(bk.getAttribute('data-gear-up')); }
+        } catch (_) {}
         if (upCard) { const ent = getInventory().cards[upCard.id]; if (ent && ent.discovered) { openCardDetailModal(upCard, ent); return; } }
         const btn = e.target.closest && e.target.closest('[data-slot-index]');
         if (!btn) return;
@@ -56117,6 +56150,16 @@
     if (detailSheet && typeof attachSheetDismissGesture === 'function') {
       attachSheetDismissGesture(detailSheet, detailOverlay, closeBuildItemDetail, {});
     }
+    const detailUpg = document.getElementById('build-detail-upgrade');   // W1539 — UPGRADE right here, then the sheet redraws
+    if (detailUpg) detailUpg.addEventListener('click', (e) => {
+      const btn = e.target.closest && e.target.closest('#build-detail-upgrade-btn');
+      if (!btn || btn.disabled) return;
+      const i = _buildDetailSlotIndex; if (i < 0) return;
+      const id = getHunterBuild().slots[i]; if (!id) return;
+      _gearBeckon.delete(id);
+      const res = _relicUpgradeTap(id);
+      if (res && res.ok) openBuildItemDetail(i);
+    });
     const swapBtn = document.getElementById('build-detail-swap');
     if (swapBtn) swapBtn.addEventListener('click', () => {   // W928
       const i = _buildDetailSlotIndex; if (i < 0) return;
