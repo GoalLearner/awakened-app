@@ -1,0 +1,63 @@
+{
+  "character": "boss_102_smoke",
+  "source": "assets/arena/boss_102.webp",
+  "box": [
+    558,
+    0,
+    900,
+    900
+  ],
+  "size": [
+    342,
+    900
+  ],
+  "order_back_to_front": [
+    "body",
+    "wing",
+    "head"
+  ],
+  "layers": {
+    "body": {
+      "file": "body.png",
+      "box": {
+        "x0": 0,
+        "x1": 255,
+        "y0": 461,
+        "y1": 869
+      },
+      "pivot": [
+        100,
+        600
+      ],
+      "parent": null
+    },
+    "wing": {
+      "file": "wing.png",
+      "box": {
+        "x0": 0,
+        "x1": 341,
+        "y0": 25,
+        "y1": 790
+      },
+      "pivot": [
+        60,
+        60
+      ],
+      "parent": null
+    },
+    "head": {
+      "file": "head.png",
+      "box": {
+        "x0": 0,
+        "x1": 257,
+        "y0": 332,
+        "y1": 670
+      },
+      "pivot": [
+        17,
+        400
+      ],
+      "parent": null
+    }
+  }
+}

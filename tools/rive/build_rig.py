@@ -123,6 +123,9 @@ RIGS.update(foe_rigs.RIGS)
 # the Ascent's bosses of floors 10 to 90 (boss_rigs.py, cut by split_foes.py)
 import boss_rigs   # noqa: E402
 RIGS.update(boss_rigs.RIGS)
+# Beyond the Summit, floors 101-103 (beyond_rigs.py, cut by split_beyond.py)
+import beyond_rigs   # noqa: E402
+RIGS.update(beyond_rigs.RIGS)
 
 # ----------------------------------------------------------------------------------------------------------------
 # The animations, 60 fps. Tracks: (bone or 'body', prop) -> [(frame, value, ease)].
@@ -142,6 +145,8 @@ def anims_for(cid):
         return foe_rigs.anims(cid)
     if cid in boss_rigs.RIGS:
         return boss_rigs.anims(cid)
+    if cid in beyond_rigs.RIGS:
+        return beyond_rigs.anims(cid)
     f = RIGS[cid]['facing']          # +1 faces right, -1 faces left: "toward the foe" is f * something
     J = cid == 'eternal_juggernaut'
     # the striking arm: the one nearer the foe (the Juggernaut's raised left fist; the hunter's right arm)

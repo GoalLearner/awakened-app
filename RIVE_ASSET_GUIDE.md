@@ -23,8 +23,10 @@ they stack in place on import with no offsets. Where a limb covered the body, th
 ## The contract the game expects
 
 - File: `assets/rive/<characterId>.riv`
-  - `eternal_juggernaut` for the Juggernaut (all four forms share one rig)
-  - any other fighter: its picture's file name without the extension (`avatar-base`, `boss_37`, ...)
+  - any fighter: its picture's file name without the extension (`avatar-base`, `boss_37`, ...). The Juggernaut's four
+    forms are four pictures, so four rigs (`boss_103` ... `boss_103_4`)
+  - floor 102's dragon: one picture, three heads, each a window of it; each head's rig is named in `R.heads`
+    (`boss_102_fire`, `boss_102_fang`, `boss_102_smoke`, by the head spot's third t0 / t1 / t2)
 - Artboard: the default artboard. Bottom-centre aligned, contain fit: put the feet at the bottom centre.
 - State machine named exactly `Battle`, with these inputs (names are case-sensitive):
 
@@ -102,11 +104,18 @@ editor (File > Export > For runtime) and drop it in `assets/rive/` the same way.
 
 ### The Juggernaut's later forms
 
-The rig is cut from the form 1 picture only; forms 2 to 4 are separate paintings (form 4 is a different pose). So the
-game plays the rig through form 1, plays `formChange` when the boss changes form, then hands back to the picture
-(`BATTLE_FEEL.rive.rigForms` and `formHandoffMs` in `lib/fighterRive.js`). A fight resumed in a later form starts on
-the picture. A rig per form would lift this: cut each form's picture with `split_layers.py`, then either one rig per
-form or one rig whose images swap on the `form` number.
+W1527: each form is its own rig, cut from its own picture (`tools/rive/split_beyond.py`, rigs in
+`tools/rive/beyond_rigs.py`). When the game swaps the picture and reports the form change, the old rig plays
+`formChange`, then after `formHandoffMs` the new picture's rig takes over and makes its entrance (`swapTo` in
+`lib/fighterRive.js`; `R.next` reads the next form's file ahead). A fight resumed in a later form starts on that form's
+rig. The old single rig (`eternal_juggernaut`, form 1 only) is retired; its source stays in `assets/rive-src/`.
+
+### Floor 102's dragon
+
+One picture (`assets/arena/boss_102.webp`) shows the whole dragon; the game draws each head as a window of it over the
+whole picture (`.pkb2-dragonbase`). Each window is cut and rigged on its own (neck and head bones, the wing behind), so
+the three rigs side by side make the whole dragon again. With the rigs on, the whole picture under them steps aside
+and the heads' CSS reach is off (each neck strikes in its own rig).
 
 ### Checking it in the game
 

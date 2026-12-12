@@ -1,0 +1,63 @@
+{
+  "character": "boss_102_fire",
+  "source": "assets/arena/boss_102.webp",
+  "box": [
+    0,
+    0,
+    324,
+    900
+  ],
+  "size": [
+    324,
+    900
+  ],
+  "order_back_to_front": [
+    "body",
+    "wing",
+    "head"
+  ],
+  "layers": {
+    "body": {
+      "file": "body.png",
+      "box": {
+        "x0": 86,
+        "x1": 323,
+        "y0": 278,
+        "y1": 885
+      },
+      "pivot": [
+        300,
+        600
+      ],
+      "parent": null
+    },
+    "wing": {
+      "file": "wing.png",
+      "box": {
+        "x0": 0,
+        "x1": 323,
+        "y0": 32,
+        "y1": 815
+      },
+      "pivot": [
+        260,
+        300
+      ],
+      "parent": null
+    },
+    "head": {
+      "file": "head.png",
+      "box": {
+        "x0": 95,
+        "x1": 323,
+        "y0": 278,
+        "y1": 618
+      },
+      "pivot": [
+        324,
+        400
+      ],
+      "parent": null
+    }
+  }
+}

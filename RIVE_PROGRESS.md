@@ -40,6 +40,7 @@ Batch 1: relic drop reveal + rank-up / division-up rigs. Batch 2 + Blender: plan
 | 36-40 | 2026-12-06 PM | lb_leader, lb_ring_silver, lb_ring_bronze, lb_climb, lb_stamp | the Steps board: the leader's card, places 2 and 3, the climb, the 100K stamp |
 | 41-46 | 2026-12-06 PM | lb_leader_bare, lb_aura_motes, lb_aura_embers, lb_aura_storm, lb_aura_void, lb_aura_stardust | the top three wear their own aura on their crest (owner: "yeah top 3 get to show their personal auras") |
 | 47 | 2026-12-06 PM | lb_aura_storm | republished with finer bolts (the first read as a thick white squiggle at leader size) |
+| W1527 (11) | 2026-12-11 12:40-1:50 PM | boss_101a, boss_101b, boss_103, boss_103_2, boss_103_3, boss_103_4, boss_102_fire, boss_102_fang, boss_102_smoke (101a and 101b twice) | floors 101-103 (owner 12/11: "RIVE needs to animate the boss floors 101-103"): the two claimants, a rig per Juggernaut form (eternal_juggernaut retired), the dragon's three head windows |
 
 Batch 2: 13 publishes, batch 3 and the glow fixes: 12 (Cadet allows 500 publishes a month, per rive.app/pricing; the Free plan 50). Onboarding (2026-12-06, owner: "Build all four"): 4. Card auras (2026-12-06 PM, W1466): 6. The Steps board (2026-12-06 PM): 12. This month: 49 publishes in all
 (2 battle-rig publishes this morning plus these 25). The CLI does not show the count used (`rive whoami` gives the account only).
