@@ -43102,6 +43102,20 @@
   const _PRS_DEBOUNCE_MS    = 8000;
   let _prsPendingTimer = null;
   let _prsInflight     = false;
+  // W1532 — '1' while a card change is not yet on the server. Set when a submit is scheduled, cleared when the server
+  // has it (or the gate says nothing changed). It outlives the page, so a change made with no signal, or just before the
+  // app closed, still goes out on the next return to the app or reconnect (Emma 2026-12-11: her card sat at sign-up
+  // for a night because the one attempt after her kills failed, and nothing tried again).
+  const _PRS_DIRTY_KEY = 'hb_prs_dirty_v1';
+  const _PRS_STUB_JWTS = { LOCALHOST_DEV_STUB: 1, GUEST_STUB: 1, PHASE_A_STUB: 1 };   // stand-in sessions (dev, guest): nothing is ever sent for them
+  let _prsRetryTimer = null;
+  // a refusal worth retrying: no answer, signed out mid-flight, slowed down, or the server's own trouble
+  function _pubRetryable(res) {
+    if (!res) return true;
+    if (res.code === 'NETWORK') return true;
+    const st = Number(res.status) || 0;
+    return st === 401 || st === 429 || st >= 500;
+  }
 
   // INTENTIONAL twin of _paeLog (2026-06-12 live session, Richie verdict:
   // keep both) — subsystem-local wrapper; do not flag as duplicate.
@@ -43177,7 +43191,7 @@
   }
 
   async function _doSubmitPublicRankSummary(reason) {
-    if (_prsInflight) return;
+    if (_prsInflight) { _maybeSubmitPublicRankSummary(reason); return; }   // W1532 — wait for it, then send this one
     if (!window.Auth || typeof Auth.submitPublicProfileSummary !== 'function') return;
     if (typeof Auth.getCurrentUser !== 'function') return;
     const user = Auth.getCurrentUser();
@@ -43270,6 +43284,7 @@
     });
     const gate = _prsShouldSubmit(payload.rankLabel, achSig);
     if (!gate.submit) {
+      try { localStorage.removeItem(_PRS_DIRTY_KEY); } catch (_) {}   // W1532 — the server already has this card
       _prsLogBreadcrumb('public-rank-summary-submit-skip', {
         reason: reason || 'unknown',
         why: gate.why,
@@ -43293,6 +43308,7 @@
     catch (_) { res = { ok: false, code: 'NETWORK' }; }
     _prsInflight = false;
     if (res && res.ok) {
+      try { localStorage.removeItem(_PRS_DIRTY_KEY); } catch (_) {}   // W1532
       try { localStorage.setItem(_PRS_LAST_LABEL_KEY,   payload.rankLabel); }     catch (_) {}
       try { localStorage.setItem(_PRS_LAST_AT_KEY,      payload.clientUpdatedAt); } catch (_) {}
       try { localStorage.setItem(_PRS_LAST_ACH_SIG_KEY, achSig); }                catch (_) {}
@@ -43312,6 +43328,13 @@
       rankLabel: payload.rankLabel,
       why: gate.why,
     });
+    // W1532 — not sent. The change stays owed and goes out on the next return to the app or reconnect; while the app
+    // stays open, once more a minute later. A refusal (the server read it and said no) is not retried.
+    if (_pubRetryable(res)) {
+      if (!_prsRetryTimer) _prsRetryTimer = setTimeout(function () { _prsRetryTimer = null; _maybeSubmitPublicRankSummary('retry'); }, 60000);
+    } else {
+      try { localStorage.removeItem(_PRS_DIRTY_KEY); } catch (_) {}
+    }
   }
 
   // Debounced public entry point. Multiple back-to-back XP changes
@@ -43319,6 +43342,8 @@
   // never throws, never blocks UI, fully gated on auth.
   function _maybeSubmitPublicRankSummary(reason) {
     const r = (typeof reason === 'string' && reason) ? reason : 'unknown';
+    // W1532 — owed until the server has it (a real session only: signed out or a stand-in, nothing could send it, and sign-in sends the card anyway)
+    try { const u = window.Auth && typeof Auth.getCurrentUser === 'function' ? Auth.getCurrentUser() : null; if (u && u.jwt && !_PRS_STUB_JWTS[u.jwt] && localStorage.getItem(_PRS_DIRTY_KEY) !== '1') localStorage.setItem(_PRS_DIRTY_KEY, '1'); } catch (_) {}
     if (_prsPendingTimer) {
       try { clearTimeout(_prsPendingTimer); } catch (_) {}
     }
@@ -43363,9 +43388,30 @@
     90000:  'crossed 90,000 steps today',
     100000: 'crossed 100,000 steps today',
   };
-  let _paeQueue           = [];
+  // W1532 — the queue outlives the page: an unsent post waits in localStorage and goes out on the next launch, return
+  // to the app, or reconnect. It used to live in memory and a failed batch was dropped, so a kill made with no signal,
+  // or just before the app closed, never reached the friends feed (Emma 2026-12-11: none of her first night's kills
+  // posted). The server dedupes on clientEventId, so sending one twice is harmless.
+  const _PAE_PENDING_KEY  = 'hb_pae_pending_v1';
+  const _PAE_PENDING_MAX  = 50;
+  const _PAE_STALE_MS     = 156 * 3600 * 1000;   // 6.5 days: the server refuses a post 7 days old, and its whole batch with it
+  function _paeLoad() {
+    try {
+      const a = JSON.parse(localStorage.getItem(_PAE_PENDING_KEY) || '[]');
+      return Array.isArray(a) ? a.filter(function (e) { return e && e.eventType && e.clientEventId && e.clientCreatedAt; }) : [];
+    } catch (_) { return []; }
+  }
+  function _paeSave() {
+    try {
+      if (_paeQueue.length > _PAE_PENDING_MAX) _paeQueue = _paeQueue.slice(-_PAE_PENDING_MAX);
+      if (_paeQueue.length) localStorage.setItem(_PAE_PENDING_KEY, JSON.stringify(_paeQueue));
+      else localStorage.removeItem(_PAE_PENDING_KEY);
+    } catch (_) {}
+  }
+  let _paeQueue           = _paeLoad();
   let _paeFlushTimer      = null;
   let _paeInflight        = false;
+  let _paeRetryTimer      = null;
 
   // W473 — diagnostic logger for the handful of CRITICAL-PATH catch(_) blocks
   // (local-state persistence + souls/economy writes) that previously swallowed
@@ -43532,6 +43578,7 @@
     // batch tight.
     if (_paeQueue.some(q => q.clientEventId === ev.clientEventId)) return;
     _paeQueue.push(ev);
+    _paeSave();   // W1532
     _paeLog('public-event-queued', {
       eventType: ev.eventType,
       eventKey:  ev.eventKey,
@@ -43556,8 +43603,15 @@
     if (!window.Auth || typeof Auth.submitPublicAchievementEvents !== 'function') return;
     if (typeof Auth.getCurrentUser !== 'function') return;
     const user = Auth.getCurrentUser();
-    if (!user || !user.jwt) return; // not authed → silent no-op
-    const batch = _paeQueue.splice(0, _PAE_MAX_BATCH);
+    if (!user || !user.jwt) return; // not authed → silent no-op (the queue waits)
+    // W1532 — the batch stays in the queue until the server answers; a post too old for the server goes first
+    const cutoff = Date.now() - _PAE_STALE_MS;
+    _paeQueue = _paeQueue.filter(function (e) { const t = Date.parse(e.clientCreatedAt); return !(t < cutoff); });
+    _paeSave();
+    if (_paeQueue.length === 0) return;
+    const batch = _paeQueue.slice(0, _PAE_MAX_BATCH);
+    const sentIds = {}; batch.forEach(function (e) { sentIds[e.clientEventId] = 1; });
+    const drop = function () { _paeQueue = _paeQueue.filter(function (e) { return !sentIds[e.clientEventId]; }); _paeSave(); };
     _paeInflight = true;
     _paeLog('public-event-submit-start', {
       reason: reason || 'unknown',
@@ -43567,7 +43621,9 @@
     try { res = await Auth.submitPublicAchievementEvents(batch); }
     catch (_) { res = { ok: false, code: 'NETWORK' }; }
     _paeInflight = false;
+    let retryLater = false, more = !!(res && res.ok);
     if (res && res.ok) {
+      drop();   // W1532 — the server has them
       _paeLog('public-event-submit-ok', {
         batchCount:     batch.length,
         insertedCount:  Number.isFinite(Number(res.insertedCount))  ? Number(res.insertedCount)  : 0,
@@ -43578,9 +43634,18 @@
         code: (res && res.code) || 'UNKNOWN',
         batchCount: batch.length,
       });
+      // W1532 — no answer, signed out, slowed down, the server's trouble: they wait (next launch, return, reconnect,
+      // or a minute from now while the app stays open). A refusal (the server read them and said no) is dropped, or
+      // it would block every post behind it. No session on this phone (guest, dev): they wait, untried.
+      if (_pubRetryable(res)) retryLater = true;
+      else if (res && Number(res.status) >= 400) { drop(); more = true; }
+    }
+    if (retryLater) {
+      if (!_paeRetryTimer) _paeRetryTimer = setTimeout(function () { _paeRetryTimer = null; _paeResume('retry', 0); }, 60000);
+      return;
     }
     // If more events queued during the flush, schedule another.
-    if (_paeQueue.length > 0 && !_paeFlushTimer) {
+    if (more && _paeQueue.length > 0 && !_paeFlushTimer) {
       _paeFlushTimer = setTimeout(function () {
         _paeFlushTimer = null;
         _flushPublicAchievementQueue('continuation');
@@ -43588,6 +43653,24 @@
     }
   }
   try { window.__queuePublicAchievementEvent = _queuePublicAchievementEvent; } catch (_) {}
+  // W1532 — send what is still waiting (a launch, a return to the app, the signal back)
+  function _paeResume(reason, delayMs) {
+    if (!_paeQueue.length || _paeFlushTimer || _paeInflight) return;
+    _paeFlushTimer = setTimeout(function () {
+      _paeFlushTimer = null;
+      _flushPublicAchievementQueue(reason || 'resume');
+    }, delayMs == null ? 1500 : delayMs);
+  }
+  // W1532 — back in the app, or the signal back: the card change and the kill posts still owed go out
+  function _publicResume(reason) {
+    try { if (localStorage.getItem(_PRS_DIRTY_KEY) === '1') _maybeSubmitPublicRankSummary(reason); } catch (_) {}
+    try { _paeResume(reason); } catch (_) {}
+  }
+  try {
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') _publicResume('resume'); });
+    window.addEventListener('online', function () { _publicResume('online'); });
+  } catch (_) {}
+  try { window.__publicResume = _publicResume; } catch (_) {}
   try { window.__paeQueuePeek = function () { return _paeQueue.map(function (q) { return q.eventType + ':' + q.clientEventId; }); }; } catch (_) {}   // W970 — QA, read-only
 
   // v3 Phase 1z.223C — privacy-safe per-card-id nonce for the
@@ -92079,6 +92162,7 @@
       if (typeof _maybeSubmitPublicRankSummary === 'function') {
         _maybeSubmitPublicRankSummary('boot');
       }
+      if (typeof _paeResume === 'function') _paeResume('boot', 8000);   // W1532 — kill posts left from last time
     } catch (_) {}
     // v2.0.1 DROPS Phase 1 — inventory + reveal + Pokédex wiring.
     try { loadInventory(); } catch (_) {}

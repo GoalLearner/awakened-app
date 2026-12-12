@@ -1667,7 +1667,7 @@
     return _authedFetch('POST', '/v1/auth/sign-out');
   }
 
-  async function _authedFetch(method, path, jsonBody) {
+  async function _authedFetch(method, path, jsonBody, opts) {
     const u = readUser();
     const gate = _stubGate(u);
     if (gate) return gate;
@@ -1679,37 +1679,48 @@
       init.headers['Content-Type'] = 'application/json';
       init.body = JSON.stringify(jsonBody);
     }
+    // W1532 — an optional time limit (opts.timeoutMs). A request the phone never hears back from (the signal gone
+    // mid-flight, the app suspended) ends as NETWORK instead of hanging, so its caller's in-flight flag clears and the
+    // retry can run.
+    let timer = null;
+    const ms = opts && opts.timeoutMs;
+    if (ms > 0 && typeof AbortController === 'function') {
+      try { const ac = new AbortController(); init.signal = ac.signal; timer = setTimeout(function () { try { ac.abort(); } catch (_) {} }, ms); } catch (_) {}
+    }
     let res;
     try {
       res = await fetch(BACKEND_URL + path, init);
     } catch (e) {
+      if (timer) clearTimeout(timer);
       return { ok: false, code: 'NETWORK', detail: 'Could not reach server.' };
     }
     let data;
     try { data = await res.json(); } catch (_) { data = null; }
+    if (timer) clearTimeout(timer);
     if (res.status >= 200 && res.status < 300) {
       // Trust the server payload; merge `ok: true` defensively.
       return Object.assign({ ok: true }, data || {});
     }
     if (res.status === 401) {
       _clearUserOn401(u.jwt);   // W817 — no-op if a fresher session was written mid-flight
-      return { ok: false, code: 'EXPIRED', detail: (data && data.detail) || 'Session expired.' };
+      return { ok: false, code: 'EXPIRED', status: 401, detail: (data && data.detail) || 'Session expired.' };
     }
     if (res.status === 429) {
       // W750 — preserve the server's own 429 code + retry payload (EMOTE_COOLDOWN
       // carries retry_after_ms); every plain rate limit still reads RATE_LIMITED
       // because that IS the server's error string for RL 429s.
       return Object.assign(
-        { ok: false, code: (data && data.error) || 'RATE_LIMITED', detail: (data && data.detail) || 'Slow down.' },
+        { ok: false, code: (data && data.error) || 'RATE_LIMITED', status: 429, detail: (data && data.detail) || 'Slow down.' },
         (data && typeof data.retry_after_ms === 'number') ? { retry_after_ms: data.retry_after_ms } : {}
       );
     }
     if (res.status === 404) {
-      return { ok: false, code: (data && data.error) || 'NOT_FOUND', detail: (data && data.detail) || 'Not found.' };
+      return { ok: false, code: (data && data.error) || 'NOT_FOUND', status: 404, detail: (data && data.detail) || 'Not found.' };
     }
     return {
       ok:     false,
       code:   (data && data.error)  || 'ERROR',
+      status: res.status,
       detail: (data && data.detail) || ('Server responded ' + res.status),
     };
   }
@@ -1721,7 +1732,7 @@
   // via app.js' _publicRankSummary(totalPoints) so the formula
   // for rankSortValue stays in one place.
   function submitPublicProfileSummary(payload) {
-    return _authedFetch('PUT', '/v1/users/me/public-profile-summary', payload);
+    return _authedFetch('PUT', '/v1/users/me/public-profile-summary', payload, { timeoutMs: 20000 });   // W1532
   }
 
   // v3 Phase 1z.204 — Public friend activity events MVP-B client
@@ -1734,7 +1745,7 @@
   // place. Step milestones use BUCKETED values only (10000,
   // 20000, ..., 100000); raw step counts are NEVER submitted.
   function submitPublicAchievementEvents(events) {
-    return _authedFetch('POST', '/v1/users/me/public-achievement-events', { events: events });
+    return _authedFetch('POST', '/v1/users/me/public-achievement-events', { events: events }, { timeoutMs: 20000 });   // W1532
   }
 
   // v3 Phase 1z.204 — Friend-scoped public event feed. Returns
