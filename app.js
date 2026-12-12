@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.7';   // 4.0.7 (W1525, Apple approved 4.0.6 on 2026-12-11 and closed its train). 4.0.6 (W1497, Apple approved 4.0.5 on 2026-12-08 and closed its train). 4.0.5 (W1490, owner 2026-12-07 "once all is done raise the version and build 761"): co-op plays like the Ascent (W1488), cheaper E-B relic upgrades (W1489), holiday bosses 2 XP (W1487); 4.0.4 was approved, its train closed. 4.0.4 (W1458, owner 2026-12-05 "yes do a test build"): the battle feel test build (4.0.3 was approved, its train closed). 4.0.3 (W1453, owner 2026-12-04 "add the star prompt"): Apple's star sheet in the iOS app. 4.0.2 (W1448, owner 2026-12-04 "Yes build" 727 as 4.0.2): floor 103 eased, the Collection Log counts all 75 relics. 4.0.1 (W1432): floor 103, Eternal Form, the Ascent's music on by default. 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.7-w1537';   // 4.0.7
+  const APP_BUILD_TAG = '4.0.7-w1538';   // 4.0.7
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -38861,6 +38861,7 @@
       subtitle: 'Floor 104, and every boss its own music.',
       items: [
         { emoji: '', title: 'Floor 104', description: "The Alchemist waits past the Eternal Juggernaut, with his two Brutes. Three acts, and three times he offers you a vial: one cures, two curse. Beat him for the title HIM. or HER., your pick." },   // W1525-W1528, W1532
+        { emoji: '', title: 'Steady training', description: "Speed and Defense no longer slow down once one of their halves hits level 20." },   // W1538
         { emoji: '', title: 'His Brutes first', description: "On floor 104 the Alchemist can't be touched while his Brutes stand. They fall fast: bring them down, then him." },   // W1537
         { emoji: '', title: 'Music for every boss', description: "Every boss now has its own fight music, an entrance, and a theme for when you win or lose." },   // W1530
         { emoji: '', title: 'Bosses that move', description: "The bosses on floors 101 to 104 now breathe, strike and change form in front of you." },   // W1527 (101-103), W1529
@@ -44494,7 +44495,9 @@
     // A style whose every part is at level 20 takes nothing; its share goes to the styles still growing (trainSplit).
     const capPts = AwakenedEconomy.xpForLevel(20);
     const isFull = function (ids) { return ids.every(function (id) { return ((stats[id] && stats[id].pts) || 0) >= capPts; }); };
-    const add = AwakenedEconomy.trainSplit(xp, style, { strength: isFull(['STR']), defense: isFull(['INT', 'VIT']), speed: isFull(['FOCUS', 'WILL']) });
+    // W1538 — and a part at 20 passes its share to the other part of its style while that one is still growing (trainSplit).
+    const capped = {}; ['STR', 'VIT', 'INT', 'FOCUS', 'WILL'].forEach(function (id) { capped[id] = isFull([id]); });
+    const add = AwakenedEconomy.trainSplit(xp, style, { strength: isFull(['STR']), defense: isFull(['INT', 'VIT']), speed: isFull(['FOCUS', 'WILL']) }, capped);
     let carry = {};
     try { carry = JSON.parse(localStorage.getItem(TRAIN_CARRY_KEY) || '{}') || {}; } catch (_) {}
     Object.keys(add).forEach(function (id) {

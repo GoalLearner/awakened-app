@@ -142,6 +142,17 @@ test.describe('a win pays', () => {
     expect(await statPts(page)).toEqual({ STR: 41, VIT: 66, INT: 66, FOCUS: 41, WILL: 41, WLT: 0 });
     expect(await page.evaluate(() => (window as any).__v4.train('nonsense'))).toBe(false);
   });
+  test('W1538: a part at 20 passes its share to the other part, so Speed climbs at full speed', async ({ page }) => {
+    // The owner's stats on 2026-12-12: WILL at 20 (with XP past it), FOCUS still growing, Speed 19.
+    const st = { STR: { pts: 3956 }, VIT: { pts: 4488 }, INT: { pts: 3353 }, FOCUS: { pts: 5156 }, WILL: { pts: 6650, over: 494 }, WLT: { pts: 2376 } };
+    await boot(page, { ...NOBONUS, hb_points: '40000', hb_stats: JSON.stringify(st) });
+    await page.evaluate(() => (window as any).__v4.train('balanced'));
+    await win(page, 'raid', 'the_grinning_god', 'S');   // 100: 50 to train, 16.67 to each style; Speed's two shares both go to FOCUS
+    const s = await ls(page, 'hb_stats');
+    expect(s.FOCUS.pts).toBe(5156 + 33);
+    expect(s.WILL).toEqual({ pts: 6650, over: 494 });   // nothing more lands where Speed's level cannot see it
+    expect([s.STR.pts, s.INT.pts, s.VIT.pts]).toEqual([3956 + 16, 3353 + 16, 4488 + 16]);
+  });
   test('a real hunt pays once: the Wolf, from the steps to the strike', async ({ page }) => {
     await boot(page, { ...NOBONUS, hb_stats: JSON.stringify({ STR: { pts: 0 }, VIT: { pts: 0 }, INT: { pts: 0 }, FOCUS: { pts: 0 }, WILL: { pts: 0 }, WLT: { pts: 6650 } }) });   // Wealth 20, from before 4.0
     await page.evaluate(() => { const H = (window as any).Health; H.isAvailable = () => true; H.permissionStatus = () => 'granted'; const t0 = new Date(); t0.setHours(0, 0, 0, 0);
