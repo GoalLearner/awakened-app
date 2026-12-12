@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.7';   // 4.0.7 (W1525, Apple approved 4.0.6 on 2026-12-11 and closed its train). 4.0.6 (W1497, Apple approved 4.0.5 on 2026-12-08 and closed its train). 4.0.5 (W1490, owner 2026-12-07 "once all is done raise the version and build 761"): co-op plays like the Ascent (W1488), cheaper E-B relic upgrades (W1489), holiday bosses 2 XP (W1487); 4.0.4 was approved, its train closed. 4.0.4 (W1458, owner 2026-12-05 "yes do a test build"): the battle feel test build (4.0.3 was approved, its train closed). 4.0.3 (W1453, owner 2026-12-04 "add the star prompt"): Apple's star sheet in the iOS app. 4.0.2 (W1448, owner 2026-12-04 "Yes build" 727 as 4.0.2): floor 103 eased, the Collection Log counts all 75 relics. 4.0.1 (W1432): floor 103, Eternal Form, the Ascent's music on by default. 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.7-w1534';   // 4.0.7
+  const APP_BUILD_TAG = '4.0.7-w1535';   // 4.0.7
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -13338,7 +13338,7 @@
   //
   // Hunter renderer (_guildhallRowHtml) hardcodes --gold/--violet
   // directly and is unaffected by this remap.
-  function _friendActivityLabelParts(eventType, label) {
+  function _friendActivityLabelParts(eventType, label, key) {
     if (typeof label !== 'string' || !label) return null;
     // boss_kill — "defeated <Boss Name>" → crimson (Tier 2)
     if (eventType === 'boss_kill' && label.startsWith('defeated ')) {
@@ -13358,8 +13358,10 @@
       const m = /^earned the title ("(?:.+)")$/.exec(label);
       if (m) {
         // W1344 — a title from past the summit says the floor: "beat Floor 101 and earned the title "The King""
-        let bt = null; try { bt = ARENA_TITLES.find((t) => t.kind === 'beyond' && ('"' + t.name + '"') === m[1]); } catch (_) {}
-        return { prefix: bt ? 'beat Floor ' + bt.floor + ' and earned the title ' : 'earned the title ', target: m[1], suffix: '', cls: 'arenatitle', fire: !!(bt && _titleBurns(bt.id, '')) };   // W1348
+        // W1535 — by the post's id first: names were swapped (an old floor-101 post says "The King", now floor 103's name), so a
+        // post shows its own floor and the title's name today
+        let bt = null; try { bt = (key && ARENA_TITLES.find((t) => t.kind === 'beyond' && t.id === key)) || ARENA_TITLES.find((t) => t.kind === 'beyond' && ('"' + t.name + '"') === m[1]); } catch (_) {}
+        return { prefix: bt ? 'beat Floor ' + bt.floor + ' and earned the title ' : 'earned the title ', target: bt ? '"' + bt.name + '"' : m[1], suffix: '', cls: 'arenatitle', fire: !!(bt && _titleBurns(bt.id, '')) };   // W1348
       }
     }
     // ultra_rare_drop — fixed → iridescent gold (Tier 1 crown)
@@ -13449,7 +13451,7 @@
     // v3 Phase 1z.262 — verified events (streak/workout/sleep) get
     // a small ✓ glyph appended after the target phrase to reinforce
     // the "system-confirmed" feel from the ClaudeDesign brief.
-    const parts = _friendActivityLabelParts(ev.eventType, label);
+    const parts = _friendActivityLabelParts(ev.eventType, label, ev.eventKey);
     const targetCheck = (parts && parts.verified)
       ? '<span class="guildhall-activity-target-check" aria-hidden="true">✓</span>'
       : '';
@@ -13604,7 +13606,7 @@
   }
   function _faParts(ev) {
     const label = (typeof ev.eventLabel === 'string' && ev.eventLabel) ? ev.eventLabel : 'achieved a feat';
-    const parts = (typeof _friendActivityLabelParts === 'function') ? _friendActivityLabelParts(ev.eventType, label) : null;
+    const parts = (typeof _friendActivityLabelParts === 'function') ? _friendActivityLabelParts(ev.eventType, label, ev.eventKey) : null;
     if (parts && ev.eventType === 'boss_kill') parts.prefix = '';   // W1115 — the swords + rank chip say it; the row stays on one line
     // W1307 — a rare past its cap was sold on the spot: its post carries the souls
     if (parts && ev.eventType === 'rare_item_drop' && Number(ev.eventValue) > 0) parts.suffix = ' · sold for ' + Number(ev.eventValue).toLocaleString('en-US') + ' souls';
@@ -15387,14 +15389,16 @@
    .concat([{ id: 'summit_second_awakened', name: 'Grandmaster', kind: 'summit', tier: 'summit',
      blurb: 'Climbed all 100 floors and bested the First Awakened.' }])   // W269 — the one title earned a single way, off the rating ladder
    // W1344 — owner 2026-11-16: "Let's start with The King" (floor 101's title); every floor past the summit earns its own.
-   .concat([{ id: 'beyond_the_king', name: 'The King', kind: 'beyond', floor: 101, tier: 'beyond',
+   // W1535 — owner 2026-12-11: "Floor 101 - Deity / Floor 103 - The King with the crown symbol". The ids stay (devices and
+  // the server store them); only the names swapped. The King's gem is a crown (_titleCrown).
+  .concat([{ id: 'beyond_the_king', name: 'DEITY', kind: 'beyond', floor: 101, tier: 'beyond',
      blurb: 'Beat the Two Claimants on floor 101.' }])
    // W1348 — owner 2026-11-28: "The title earned is dragon slayer" (floor 102).
    .concat([{ id: 'beyond_dragon_slayer', name: 'Dragon Slayer', kind: 'beyond', floor: 102, tier: 'beyond',
      blurb: 'Beat the King Black Dragon on floor 102.' }])
    // W1429 — owner 2026-12-03: floor 103's title, "The Forbidden One" (his pick).
    // W1532 — owner 2026-12-11: "Change the forbidden one to DEITY". The id stays (devices and the server store it).
-   .concat([{ id: 'beyond_forbidden_one', name: 'DEITY', kind: 'beyond', floor: 103, tier: 'beyond',
+   .concat([{ id: 'beyond_forbidden_one', name: 'The King', kind: 'beyond', floor: 103, tier: 'beyond',
      blurb: 'Beat the Eternal Juggernaut on floor 103.' }])
    // W1532 — owner 2026-12-11: floor 104's title is a pair, "HIM." and "HER.", and the hunter picks one. Both unlock on the
    // clear; pair: 104 marks them (the result row offers both, the feed hears only the one first worn).
@@ -25605,7 +25609,7 @@
       const tap = unlocked ? ' data-ar="equip" data-tid="' + esc(t.id) + '"' : '';
       return '<div class="' + cls + '"' + tap + '>' +
         '<span class="at">' + (t.kind === 'summit' ? 'F' + ASCENT_FLOORS : t.kind === 'gate' ? 'G' + t.gate : 'F' + t.floor) + '</span>' +
-        '<span class="tm-gem' + (unlocked ? '' : ' locked') + (burn ? ' ttl-flame' : '') + '"' + (isEq ? wornGem : '') + '></span>' +
+        '<span class="tm-gem' + (unlocked ? '' : ' locked') + (burn ? ' ttl-flame' : unlocked && _titleCrown(t.id) ? ' ttl-crown' : '') + '"' + (isEq ? wornGem : '') + '></span>' +
         '<span class="nm' + (isEq ? wornNm.cls : '') + (burn ? ' ttl-fire' : '') + '"' + (isEq ? wornNm.attr : '') + '>' + esc(t.name) + '</span>' + right + '</div>';
     }).join('');
     _arSet(
@@ -38798,7 +38802,7 @@
         { emoji: '', title: 'Floor 104', description: "The Alchemist waits past the Eternal Juggernaut, with his two Brutes. Three acts, and three times he offers you a vial: one cures, two curse. Beat him for the title HIM. or HER., your pick." },   // W1525-W1528, W1532
         { emoji: '', title: 'Music for every boss', description: "Every boss now has its own fight music, an entrance, and a theme for when you win or lose." },   // W1530
         { emoji: '', title: 'Bosses that move', description: "The bosses on floors 101 to 104 now breathe, strike and change form in front of you." },   // W1527 (101-103), W1529
-        { emoji: '', title: 'DEITY', description: "Floor 103's title has a new name." },   // W1532
+        { emoji: '', title: 'New title names', description: "Floor 101's title is now DEITY, and floor 103's is The King, with a crown." },   // W1532, W1535
         { emoji: '', title: 'Long titles', description: "Long titles show in full on the Steps board." },   // W1524
         { emoji: '', title: 'Lost signal', description: "If your phone loses its connection after a fight, your card and your posts to friends now catch up when it returns." },   // W1533 (fork 7e19cf12)
         { emoji: '', title: 'Steadier fights', description: "Floor 104 and the other big boss fights use far less of your phone's memory, so they no longer close in the middle." },   // W1534
@@ -68857,7 +68861,7 @@
           const _ti = _titleInkRow(_titleInkFor(row, isMe));   // W1316 — the title's colour
           const _burn = _titleBurns(tdef.id, _titleInkFor(row, isMe));   // W1348
           classLabel = '<span class="lb-rank-class lb-rank-class--' + _lbTier + _ti.cls + '"' + _ti.attr + '>' +
-            '<i class="lb-rank-gem' + (_burn ? ' ttl-flame' : '') + '" aria-hidden="true"></i>' +
+            '<i class="lb-rank-gem' + (_burn ? ' ttl-flame' : _titleCrown(tdef.id) ? ' ttl-crown' : '') + '" aria-hidden="true"></i>' +
             '<span class="lb-rank-class-name' + (_burn ? ' ttl-fire' : '') + '">' + esc(tdef.name) + '</span>' + _stampsBox +
           '</span>';
         }
@@ -69544,7 +69548,7 @@
           const _ti = _titleInkRow(_titleInkFor(null, true));   // W1316 — the title's colour
           const _burn = _titleBurns(tdef.id, _titleInkFor(null, true));   // W1348
           classLabel = '<span class="lb-rank-class lb-rank-class--' + tier + _ti.cls + '"' + _ti.attr + '>' +
-            '<i class="lb-rank-gem' + (_burn ? ' ttl-flame' : '') + '" aria-hidden="true"></i><span class="lb-rank-class-name' + (_burn ? ' ttl-fire' : '') + '">' + esc(tdef.name) + '</span></span>';
+            '<i class="lb-rank-gem' + (_burn ? ' ttl-flame' : _titleCrown(tdef.id) ? ' ttl-crown' : '') + '" aria-hidden="true"></i><span class="lb-rank-class-name' + (_burn ? ' ttl-fire' : '') + '">' + esc(tdef.name) + '</span></span>';
         }
       }
     } catch (_) {}
@@ -71525,7 +71529,7 @@
     // W1315 — the title in its chosen ink: the own card reads this phone's choice, a visitor's card the published one
     const tInk = titleName ? _titleInkAttrs(isOwn ? _titleInkLocal().id : (data.cardTitleInk || ''), tierColor) : { cls: '', style: '--tc:#8e8ca6' };
     const tBurn = !!titleName && _titleBurns(titleId, isOwn ? _titleInkLocal().id : (data.cardTitleInk || ''));   // W1348 — Dragon Slayer burns
-    const tGem = tBurn ? '<i class="ttl-flame"></i>' : '<i></i>', tSpan = tBurn ? '<span class="ttl-fire">' : '<span>';
+    const tGem = tBurn ? '<i class="ttl-flame"></i>' : (titleName && _titleCrown(titleId)) ? '<i class="ttl-crown"></i>' : '<i></i>', tSpan = tBurn ? '<span class="ttl-fire">' : '<span>';
     const titleHtml = isOwn
       ? '<button type="button" class="pcc-title pcc-title--pick' + (titleName ? '' : ' pcc-title--none') + tInk.cls + '" data-pctitle="1" style="' + tInk.style + '">' + tGem + tSpan + (titleName ? esc(titleName) : 'Choose a title') + '</span>' + _PCC_CHEV_SM + '</button>'
       : (titleName ? '<div class="pcc-title' + tInk.cls + '" style="' + tInk.style + '">' + tGem + tSpan + esc(titleName) + '</span></div>' : '');
@@ -72200,6 +72204,8 @@
   // W1348 — owner 2026-11-28: "It would be cool to have the dragon slayer title burn in flames". Its letters are fire and
   // its gem a small flame, wherever it shows with no colour picked for it (a picked ink still wins: it was chosen).
   // W1348 — then "It unlocks the burning flames effect": the Flames colour burns any title.
+  // W1535 — The King (floor 103) wears a crown for its gem, wherever the gem shows (a burning title keeps its flame)
+  function _titleCrown(titleId) { return titleId === 'beyond_forbidden_one'; }
   function _titleBurns(titleId, inkId) { if (inkId === 'flames') return !!titleId; return titleId === 'beyond_dragon_slayer' && !(inkId && _wxSlotItem('ink', inkId)); }
   function _titleInkAttrs(id, tierColor) {
     const it = id ? _wxSlotItem('ink', id) : null;

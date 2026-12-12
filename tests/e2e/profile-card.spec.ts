@@ -165,10 +165,31 @@ for (const vp of [{ width: 390, height: 844 }, { width: 375, height: 667 }]) {
       await expect(pick).toHaveText(/^Grandmaster$/i);
       await pick.click();
       const rows = page.locator('#arena-overlay .tm-row');
-      expect(await rows.evaluateAll((els) => els.slice(-8).map((e) => [e.querySelector('.at')!.textContent, e.querySelector('.nm')!.textContent]))).toEqual([['F90', 'Master'], ['F100', 'Grandmaster'], ['F101', 'The King'], ['F102', 'Dragon Slayer'], ['F103', 'DEITY'], ['F104', 'HIM.'], ['F104', 'HER.'], ['G1', 'GOAT']]);   // W1532   // W1344 — floor 101's title · W1348 — 102's · W1429 — 103's · W1435 — Co-op Gate 1's 50 kills
+      expect(await rows.evaluateAll((els) => els.slice(-8).map((e) => [e.querySelector('.at')!.textContent, e.querySelector('.nm')!.textContent]))).toEqual([['F90', 'Master'], ['F100', 'Grandmaster'], ['F101', 'DEITY'], ['F102', 'Dragon Slayer'], ['F103', 'The King'], ['F104', 'HIM.'], ['F104', 'HER.'], ['G1', 'GOAT']]);   // W1532   // W1344 — floor 101's title · W1348 — 102's · W1429 — 103's · W1435 — Co-op Gate 1's 50 kills
       await expect(page.locator('#arena-overlay .tm-row--worn .nm')).toHaveText('Grandmaster');
       await expect(page.locator('#arena-overlay')).not.toContainText('Second Awakened');
       if (process.env.LB_SHOTS) { await page.locator('#arena-overlay .tm-row--worn').scrollIntoViewIfNeeded(); await page.screenshot({ path: process.env.LB_SHOTS + '/titles-' + vp.width + '.png' }); }
+    });
+
+    // W1535 — owner 2026-12-11: "Floor 101 - Deity / Floor 103 - The King with the crown symbol". Same ids, names swapped.
+    test('F101 is DEITY, F103 is The King with a crown: on the card and in the Titles view', async ({ page }) => {
+      await boot(page);
+      await page.evaluate(() => { localStorage.setItem('hb_arena_title', 'beyond_forbidden_one'); localStorage.setItem('hb_arena_v2', JSON.stringify({ rating: 1000, bestRating: 1000, currentFloor: 100, highestCleared: 100, beyondCleared: 103, wins: 100, losses: 0, streak: 0, bestStreak: 0, dailyDate: '', dailyLosses: 0, reclaimDate: '', reclaimFloors: [], reclaimSouls: 0 })); });
+      await page.reload();
+      await page.waitForFunction(() => !!(window as any).__pcRender && !!document.querySelector('[data-tab="profile"]'));
+      await render(page, true);
+      const pick = page.locator('#pc-body button.pcc-title--pick');
+      await expect(pick).toHaveText(/^The King$/i);
+      await expect(pick.locator('i.ttl-crown')).toHaveCount(1);
+      await pick.click();
+      const row = (at: string) => page.locator('#arena-overlay .tm-row').filter({ has: page.locator('.at', { hasText: new RegExp('^' + at + '$') }) });
+      await expect(row('F103').locator('.nm')).toHaveText('The King');
+      await expect(row('F103').locator('.tm-gem.ttl-crown')).toHaveCount(1);
+      await expect(row('F101').locator('.nm')).toHaveText('DEITY');
+      await expect(row('F101').locator('.tm-gem.ttl-crown')).toHaveCount(0);
+      const box = await row('F103').locator('.tm-gem').boundingBox();
+      expect(box && box.width >= 10 && box.height >= 8).toBe(true);   // drawn as a crown, not the 9px diamond
+      if (process.env.LB_SHOTS) { await row('F103').scrollIntoViewIfNeeded(); await page.screenshot({ path: process.env.LB_SHOTS + '/titles-crown-' + vp.width + '.png' }); }
     });
 
     // W1315 — owner 2026-11-25: "allow users to select a color for their ascent title so it matches their aesthetic".

@@ -61,7 +61,7 @@ test('W1344 — floor 101: two monsters, tap to target, the survivor is ENRAGED,
   await expect(page.locator(B + ' [data-ar="hall"]')).toHaveText(/ENTER THE HALL/);
   await page.locator(B + ' #tw-hero [data-ar="fight"][data-floor="101"]').click();
   await expect(page.locator(B + ' .mx-fight')).toContainText('CHALLENGE BOTH');
-  await expect(page.locator(B + ' .mx')).toContainText('Win: the title The King');
+  await expect(page.locator(B + ' .mx')).toContainText('Win: the title DEITY')   // W1535 renamed;
   await page.locator(B + ' [data-ar="introgo"]').click();
   await expect(page.locator(B + ' .pkb2-intro .kick')).toHaveText(/FLOOR 101 · TWO AT ONCE/);
   await page.locator(B + ' .pkb2-intro').click();
@@ -106,7 +106,7 @@ test('W1344 — floor 101: two monsters, tap to target, the survivor is ENRAGED,
   await expect(page.locator(B + ' .pkb2-result')).toBeVisible({ timeout: 30_000 });
   await expect(page.locator(B + ' .pkb2-result')).toContainText('FLOOR CLEARED');
   await expect(page.locator(B + ' .pkb2-result')).toContainText('The Two Claimants fall');
-  await expect(page.locator(B + ' .pkb2-result')).toContainText('The King');
+  await expect(page.locator(B + ' .pkb2-result')).toContainText('DEITY');   // W1535
   await expect(page.locator(B + ' .pkb2-result')).not.toContainText('EXHIBITION');
   await expect(page.locator('.bc-bgfx')).toHaveCount(0);   // the floor-100 ending never plays here
   const st = JSON.parse(await page.evaluate(() => localStorage.getItem('hb_arena_v2') || '{}'));

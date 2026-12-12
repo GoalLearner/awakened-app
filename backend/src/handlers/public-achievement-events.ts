@@ -237,9 +237,9 @@ const ARENA_TITLE_LABELS: Record<string, string> = {
   rt_monarch:         'Monarch',
   rt_grandmaster:     'Master',        // W1314 — renamed from Grandmaster (owner 2026-11-25)
   summit_second_awakened: 'Grandmaster', // W1314 — the floor-100 title (was 'The Second Awakened', never listed here)
-  beyond_the_king:    'The King',      // W1344 — floor 101, the two claimants (past the summit; never rated)
+  beyond_the_king:    'DEITY',         // W1344 — floor 101, the two claimants (past the summit; never rated); W1535 renamed from The King (owner 2026-12-11)
   beyond_dragon_slayer: 'Dragon Slayer', // W1348 — floor 102, the King Black Dragon (past the summit; never rated)
-  beyond_forbidden_one: 'DEITY',     // W1429 — floor 103, the Eternal Juggernaut; W1532 renamed from The Forbidden One (owner 2026-12-11)
+  beyond_forbidden_one: 'The King',  // W1429 — floor 103, the Eternal Juggernaut; W1532 renamed from The Forbidden One to DEITY, W1535 to The King (owner 2026-12-11: the names of 101 and 103 swapped)
   beyond_him:         'HIM.',        // W1532 — floor 104, the Alchemist: a pair, the hunter picks one
   beyond_her:         'HER.',        // W1532 — the other half
   gate_blood_red:     'GOAT',          // W1435 — 50 kills of The Gatewarden, Co-op Gate 1 (no floor: never suppressed); W1440 renamed from The Blood-Red
@@ -265,10 +265,11 @@ const ARENA_TITLE_LABELS: Record<string, string> = {
 // W1532 — titles earned as a pair (floor 104's HIM. / HER.): the pair's floor, which is also its shared client event id.
 const ARENA_TITLE_PAIRS: Record<string, number> = { beyond_him: 104, beyond_her: 104 };
 
-const ARENA_TITLE_OLD_NAMES: Record<string, string> = {
-  rt_grandmaster:         'Grandmaster',
-  summit_second_awakened: 'The Second Awakened',
-  beyond_forbidden_one:   'The Forbidden One',   // W1532 — apps up to 4.0.6
+const ARENA_TITLE_OLD_NAMES: Record<string, string[]> = {
+  rt_grandmaster:         ['Grandmaster'],
+  summit_second_awakened: ['The Second Awakened'],
+  beyond_the_king:        ['The King'],                   // W1535 — apps up to 4.0.7 build 780
+  beyond_forbidden_one:   ['The Forbidden One', 'DEITY'],  // W1532 — apps up to 4.0.6; W1535 — builds 779-780 sent DEITY
 };
 
 // W389 — required Ascent floor for each CURRENT (rt_*) arena title. These unlock
@@ -927,8 +928,8 @@ function validateEvent(
       };
     }
     const expectedLabel = 'earned the title "' + titleName + '"';
-    const oldName = ARENA_TITLE_OLD_NAMES[eventKey];
-    if (oldName && eventLabel === 'earned the title "' + oldName + '"') eventLabel = expectedLabel;
+    const oldNames = ARENA_TITLE_OLD_NAMES[eventKey] || [];
+    if (oldNames.some((n) => eventLabel === 'earned the title "' + n + '"')) eventLabel = expectedLabel;
     if (eventLabel !== expectedLabel) {
       return {
         ok: false,

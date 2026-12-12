@@ -76,7 +76,7 @@ test('W1428 — floor 103: it rests while Dormant, breaks three seals in turn, a
   await expect(page.locator(B + ' #tw-hero .tw-hl')).toContainText('BEYOND THE SUMMIT · FLOOR 103');
   await expect(page.locator(B + ' #tw-hero .tw-fname')).toHaveText('The Eternal Juggernaut');
   await page.locator(B + ' #tw-hero [data-ar="fight"][data-floor="103"]').click();
-  await expect(page.locator(B + ' .mx')).toContainText('Win: the title DEITY');   // W1429 · W1532 renamed
+  await expect(page.locator(B + ' .mx')).toContainText('Win: the title The King');   // W1429 · W1532 · W1535 renamed
   await expect(page.locator(B + ' .mx-ribbon')).toContainText('FOUR FORMS');
   await page.locator(B + ' [data-ar="introgo"]').click();
   await expect(page.locator(B + ' .pkb2-intro .kick')).toHaveText(/FLOOR 103 · FOUR FORMS/);
@@ -142,7 +142,7 @@ test('W1428 — floor 103: it rests while Dormant, breaks three seals in turn, a
   expect([st.highestCleared, st.beyondCleared, st.wins]).toEqual([100, 103, 100]);
   // W1429 — the rewards: the title, and Eternal Form (its row opens its page, sealed no more)
   await expect(page.locator(B + ' .pkb2-result')).toContainText('NEW TITLE');
-  await expect(page.locator(B + ' .pkb2-result')).toContainText('DEITY');   // W1532
+  await expect(page.locator(B + ' .pkb2-result')).toContainText('The King');   // W1532 · W1535
   await expect(page.locator(B + ' .pkb2-result [data-ult="eternal"]')).toContainText('NEW ULTIMATE');
   await expect(page.locator(B + ' .pkb2-result [data-ult="eternal"]')).toContainText('Eternal Form');
   expect(await page.evaluate(() => (window as any).Arena._battle.ultUnlocked('eternal'))).toBe(true);

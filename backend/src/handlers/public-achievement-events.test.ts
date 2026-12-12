@@ -1675,7 +1675,7 @@ describe('arena_title_earned (W258)', () => {
       }] }), makeEnv(db), session,
     );
     expect(res.status).toBe(200);
-    expect(db._calls().filter((c) => !/^SELECT COUNT/.test(c.sql))[0]?.binds[4]).toBe('earned the title "The King"');
+    expect(db._calls().filter((c) => !/^SELECT COUNT/.test(c.sql))[0]?.binds[4]).toBe('earned the title "DEITY"');   // W1535 — the old name, stored as the new one
   });
 
   it('W1348 — the floor-102 title (Dragon Slayer) is accepted with its exact label', async () => {
@@ -1703,10 +1703,10 @@ describe('arena_title_earned (W258)', () => {
       }] }), makeEnv(db), session,
     );
     expect(res.status).toBe(200);
-    expect(db._calls().filter((c) => !/^SELECT COUNT/.test(c.sql))[0]?.binds[4]).toBe('earned the title "DEITY"');   // W1532 - an app up to 4.0.6 still sends the old name; stored as the new one
+    expect(db._calls().filter((c) => !/^SELECT COUNT/.test(c.sql))[0]?.binds[4]).toBe('earned the title "The King"');   // W1532 - an app up to 4.0.6 still sends the old name; stored as the new one (W1535: The King)
   });
 
-  it('W1532 - floor 103 is DEITY now', async () => {
+  it('W1535 - floor 103 sent as DEITY (builds 779-780) is stored as The King', async () => {
     const db = makeDb({ perInsertChanges: [1] });
     const res = await handlePublicAchievementEventsPost(
       makeReq({ events: [{
@@ -1717,7 +1717,37 @@ describe('arena_title_earned (W258)', () => {
       }] }), makeEnv(db), session,
     );
     expect(res.status).toBe(200);
-    expect(db._calls().filter((c) => !/^SELECT COUNT/.test(c.sql))[0]?.binds[4]).toBe('earned the title "DEITY"');
+    expect(db._calls().filter((c) => !/^SELECT COUNT/.test(c.sql))[0]?.binds[4]).toBe('earned the title "The King"');
+  });
+
+  it('W1535 - floor 101 is DEITY now; its old name The King is still accepted and stored as DEITY', async () => {
+    for (const label of ['DEITY', 'The King']) {
+      const db = makeDb({ perInsertChanges: [1] });
+      const res = await handlePublicAchievementEventsPost(
+        makeReq({ events: [{
+          ...VALID_ARENA_TITLE,
+          eventKey: 'beyond_the_king',
+          eventLabel: 'earned the title "' + label + '"',
+          clientEventId: 'arena_title:beyond_the_king',
+        }] }), makeEnv(db), session,
+      );
+      expect(res.status).toBe(200);
+      expect(db._calls().filter((c) => !/^SELECT COUNT/.test(c.sql))[0]?.binds[4]).toBe('earned the title "DEITY"');
+    }
+  });
+
+  it('W1535 - floor 103 as The King', async () => {
+    const db = makeDb({ perInsertChanges: [1] });
+    const res = await handlePublicAchievementEventsPost(
+      makeReq({ events: [{
+        ...VALID_ARENA_TITLE,
+        eventKey: 'beyond_forbidden_one',
+        eventLabel: 'earned the title "The King"',
+        clientEventId: 'arena_title:beyond_forbidden_one',
+      }] }), makeEnv(db), session,
+    );
+    expect(res.status).toBe(200);
+    expect(db._calls().filter((c) => !/^SELECT COUNT/.test(c.sql))[0]?.binds[4]).toBe('earned the title "The King"');
   });
 
   it('W1532 - HIM. posts on the pair id', async () => {

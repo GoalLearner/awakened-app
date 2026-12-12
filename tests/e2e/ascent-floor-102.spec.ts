@@ -78,11 +78,11 @@ test('W1348 — Flames: floor 102 beaten, Dragon Slayer burns, and Flames burns 
   expect(gap).toBeGreaterThanOrEqual(0);
   // wear The King in Flames
   await page.locator(B + ' .tm-row[data-tid="beyond_the_king"]').click();
-  await expect(page.locator(B + ' .tm-row--worn .nm')).toHaveText('The King');
+  await expect(page.locator(B + ' .tm-row--worn .nm')).toHaveText('DEITY');   // W1535
   await expect(page.locator(B + ' .tm-row--worn .nm.ttl-fire')).toHaveCount(0);
   await page.locator(B + ' .tm-ink--fire').click();
   expect(await page.evaluate(() => localStorage.getItem('hb_title_ink'))).toBe('flames');
-  await expect(page.locator(B + ' .tm-row--worn .nm.ttl-fire')).toHaveText('The King');
+  await expect(page.locator(B + ' .tm-row--worn .nm.ttl-fire')).toHaveText('DEITY');   // W1535
   // a picked ink still wins over Dragon Slayer's own fire
   await page.locator(B + ' .tm-row[data-tid="beyond_dragon_slayer"]').click();
   await page.locator(B + ' .tm-ink[data-ink="frost"]').click();
