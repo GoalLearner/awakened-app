@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.7';   // 4.0.7 (W1525, Apple approved 4.0.6 on 2026-12-11 and closed its train). 4.0.6 (W1497, Apple approved 4.0.5 on 2026-12-08 and closed its train). 4.0.5 (W1490, owner 2026-12-07 "once all is done raise the version and build 761"): co-op plays like the Ascent (W1488), cheaper E-B relic upgrades (W1489), holiday bosses 2 XP (W1487); 4.0.4 was approved, its train closed. 4.0.4 (W1458, owner 2026-12-05 "yes do a test build"): the battle feel test build (4.0.3 was approved, its train closed). 4.0.3 (W1453, owner 2026-12-04 "add the star prompt"): Apple's star sheet in the iOS app. 4.0.2 (W1448, owner 2026-12-04 "Yes build" 727 as 4.0.2): floor 103 eased, the Collection Log counts all 75 relics. 4.0.1 (W1432): floor 103, Eternal Form, the Ascent's music on by default. 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.7-w1539';   // 4.0.7
+  const APP_BUILD_TAG = '4.0.7-w1542';   // 4.0.7
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -17502,7 +17502,7 @@
     const earnCell = function (id) {
       const u = ASCENT_ULTIMATES[id], has = earnedIn.indexOf(id) !== -1;
       return '<div class="pokedex-cell"><button class="ua-card' + (has ? '' : ' ua-card--sealed') + (eq === id ? ' ua-card--worn' : '') + '" type="button" data-ua="' + id + '" style="--ut:' + (u.tint || '#f5b842') + '" aria-label="' + esc(u.name) + (has ? '' : ', ' + esc(ultCondText(id))) + '">' +
-        '<div class="ua-em">' + ultEmblem(id, 76, !has) + '</div><div class="ua-nm">' + esc(u.name) + '</div><div class="ua-kd">' + (eq === id ? 'Equipped' : has ? esc(u.kind) : 'Floor ' + u.earn) + '</div></button></div>';
+        '<div class="ua-em">' + ultEmblem(id, 76, !has) + '</div><div class="ua-nm">' + esc(u.name) + '</div><div class="ua-kd">' + (eq === id ? 'Equipped' : has ? 'Floor ' + u.earn + ' reward' : 'Floor ' + u.earn) + '</div></button></div>';   // W1542 — names its floor
     };
     const earnFound = earnedIn.map(earnCell).join(''), earnSealed = ULT_EARNED.filter(function (id) { return earnedIn.indexOf(id) === -1; }).map(earnCell).join('');
     const n = owned.length + earnedIn.length + 1, all = ULT_DROPS.length + ULT_EARNED.length + 1, pct = Math.round(n / all * 100);
@@ -17514,7 +17514,7 @@
         '<span class="pdx-sec-right"><span class="pokedex-section-count"><b>' + n + '</b> / ' + all + '</span><span class="pdx-sec-minibar"><i style="width:' + pct + '%"></i></span></span>' +
         '<span class="pokedex-section-chevron" aria-hidden="true"><svg viewBox="0 0 9 14" width="9" height="14" fill="none"><path d="M1.5 1.5l6 5.5-6 5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>' +
       '</button>' +
-      '<div class="pokedex-section-body"><div class="pokedex-grid">' + sigCell + earnFound + cells + earnSealed + '</div></div></div>';
+      '<div class="pokedex-section-body"><div class="pokedex-grid">' + sigCell + cells + earnFound + earnSealed + '</div></div></div>';   // W1542 — the floor reward always closes the grid
   }
   /** A card on Items opens that ultimate's sheet right there (W1185 — no longer the Wardrobe). */
   function _ultOpenFromItems(id) { openUltSheet(id); }
@@ -17531,8 +17531,8 @@
   /** The section's order: the Signature, the found ones, then the rest. */
   function _ultSheetOrder() {
     const owned = ultOwnedList(), earned = ULT_EARNED.filter(function (id) { return ultUnlocked(id); });   // W1429 — as the grid: an earned one with the found, sealed last
-    return ['signature'].concat(earned, ULT_DROPS.filter(function (id) { return owned.indexOf(id) !== -1; }), ULT_DROPS.filter(function (id) { return owned.indexOf(id) === -1; }),
-      ULT_EARNED.filter(function (id) { return earned.indexOf(id) === -1; }));
+    return ['signature'].concat(ULT_DROPS.filter(function (id) { return owned.indexOf(id) !== -1; }), ULT_DROPS.filter(function (id) { return owned.indexOf(id) === -1; }),
+      earned, ULT_EARNED.filter(function (id) { return earned.indexOf(id) === -1; }));   // W1542 — as the grid: the floor reward last
   }
   function _ultInfo(id) {
     const u = ASCENT_ULTIMATES[id === 'signature' ? ultSignatureId() : id] || ASCENT_ULTIMATES.verdict;
@@ -17549,7 +17549,8 @@
       '<div class="us-em">' + ultEmblem(id, 132, state === 'locked') + '</div>' +
       '<div class="us-kind">' + esc(I.kind) + '</div>' +
       '<h3 class="us-nm">' + esc(I.n) + '</h3>' +
-      '<div class="us-box"><div class="us-eff">' + esc(I.eff) + '</div><div class="us-how">' + esc(I.how) + '</div>' + foot + '</div>' +
+      '<div class="us-box"><div class="us-eff">' + esc(I.eff) + '</div><div class="us-how">' + esc(I.how) + '</div>' +
+        ((state !== 'locked' && (ASCENT_ULTIMATES[id] || {}).earn) ? '<div class="us-earn">Floor ' + ASCENT_ULTIMATES[id].earn + ' reward</div>' : '') + foot + '</div>' +   // W1542
       '<button type="button" class="us-pv" data-us="pv"><svg width="10" height="11" viewBox="0 0 10 11" aria-hidden="true"><path d="M1 1l8 4.5L1 10z" fill="currentColor"/></svg>PREVIEW</button>' +
     '</div>';
   }
@@ -38879,6 +38880,7 @@
       items: [
         { emoji: '', title: 'Floor 104', description: "The Alchemist waits past the Eternal Juggernaut, with his two Brutes. Three acts, and three times he offers you a vial: one cures, two curse. Beat him for the title HIM. or HER., your pick." },   // W1525-W1528, W1532
         { emoji: '', title: 'Upgrade from the Armory', description: "A relic you wear can now be upgraded straight from its Armory sheet." },   // W1539
+        { emoji: '', title: 'Floor 103 reward', description: "Eternal Form now sits last among the ultimates and says it is the floor 103 reward." },   // W1542
         { emoji: '', title: 'Steady training', description: "Speed and Defense no longer slow down once one of their halves hits level 20." },   // W1538
         { emoji: '', title: 'His Brutes first', description: "On floor 104 the Alchemist can't be touched while his Brutes stand. They fall fast: bring them down, then him." },   // W1537
         { emoji: '', title: 'Music for every boss', description: "Every boss now has its own fight music, an entrance, and a theme for when you win or lose." },   // W1530

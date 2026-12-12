@@ -288,6 +288,26 @@ test.describe('W1168/W1169 — earned ultimates', () => {
     expect(await page.evaluate(() => [(window as any).__ultDrops.owned().length, (window as any).__ultDrops.pity(), (window as any).__ultDrops.pending().length])).toEqual([8, 0, 0]);
   });
 
+  test('W1542: Eternal Form, once earned, closes the grid and its page names floor 103', async ({ page }) => {
+    await boot(page, 50, { hb_dev_ults: '1', hb_ult_owned: JSON.stringify(['feast', 'quicksilver', 'hellfire', 'storm', 'worldbreaker', 'reaper', 'arise', 'dawnbreaker']), hb_ult_choice: 'arise', hb_tour_items_v1: '1',
+      hb_arena_v2: JSON.stringify({ highestCleared: 100, beyondCleared: 103, wins: 100 }) });
+    await page.evaluate(() => (document.querySelector('[data-tab="items"]') as HTMLElement).click());
+    const sec = page.locator('#pokedex-sections .pokedex-section--ultimates');
+    await expect(sec).toBeVisible({ timeout: 6000 });
+    await sec.locator('[data-section-toggle="ultimates"]').click();
+    await expect(sec.locator('.pokedex-section-count')).toHaveText('10 / 10');
+    await expect(sec.locator('.ua-card').last()).toHaveAttribute('data-ua', 'eternal');
+    await expect(sec.locator('.ua-card').nth(1)).toHaveAttribute('data-ua', 'feast');
+    await expect(sec.locator('.ua-card[data-ua="eternal"] .ua-kd')).toHaveText('Floor 103 reward');
+    await sec.locator('.ua-card[data-ua="eternal"]').click();
+    await expect(page.locator('#ult-sheet .us-pg .us-nm')).toHaveText('Eternal Form');
+    await expect(page.locator('#ult-sheet .us-n')).toHaveText('10 / 10');
+    await expect(page.locator('#ult-sheet .us-pg .us-earn')).toHaveText('Floor 103 reward');
+    await page.locator('#ult-sheet [data-us="prev"]').click();
+    await expect(page.locator('#ult-sheet .us-pg .us-earn')).toHaveCount(0);   // a drop names no floor
+    await page.locator('#ult-sheet .us-x').click();
+  });
+
   test('W1183: Items › Archive leads with the ultimates — found ones by name, the rest "?"; a card opens its page', async ({ page }) => {
     await boot(page, 50, { hb_dev_ults: '1', hb_ult_owned: JSON.stringify(['feast', 'arise']), hb_ult_choice: 'arise', hb_tour_items_v1: '1' });   // the Items coachmark already seen
     await page.evaluate(() => (document.querySelector('[data-tab="items"]') as HTMLElement).click());
