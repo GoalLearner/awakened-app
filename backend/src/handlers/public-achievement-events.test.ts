@@ -1692,7 +1692,7 @@ describe('arena_title_earned (W258)', () => {
     expect(db._calls().filter((c) => !/^SELECT COUNT/.test(c.sql))[0]?.binds[4]).toBe('earned the title "Dragon Slayer"');
   });
 
-  it('W1429 — the floor-103 title (The Forbidden One) is accepted with its exact label', async () => {
+  it('W1429 — the floor-103 title under its old name (The Forbidden One) is still accepted', async () => {
     const db = makeDb({ perInsertChanges: [1] });
     const res = await handlePublicAchievementEventsPost(
       makeReq({ events: [{
@@ -1703,7 +1703,75 @@ describe('arena_title_earned (W258)', () => {
       }] }), makeEnv(db), session,
     );
     expect(res.status).toBe(200);
-    expect(db._calls().filter((c) => !/^SELECT COUNT/.test(c.sql))[0]?.binds[4]).toBe('earned the title "The Forbidden One"');
+    expect(db._calls().filter((c) => !/^SELECT COUNT/.test(c.sql))[0]?.binds[4]).toBe('earned the title "DEITY"');   // W1532 - an app up to 4.0.6 still sends the old name; stored as the new one
+  });
+
+  it('W1532 - floor 103 is DEITY now', async () => {
+    const db = makeDb({ perInsertChanges: [1] });
+    const res = await handlePublicAchievementEventsPost(
+      makeReq({ events: [{
+        ...VALID_ARENA_TITLE,
+        eventKey: 'beyond_forbidden_one',
+        eventLabel: 'earned the title "DEITY"',
+        clientEventId: 'arena_title:beyond_forbidden_one',
+      }] }), makeEnv(db), session,
+    );
+    expect(res.status).toBe(200);
+    expect(db._calls().filter((c) => !/^SELECT COUNT/.test(c.sql))[0]?.binds[4]).toBe('earned the title "DEITY"');
+  });
+
+  it('W1532 - HIM. posts on the pair id', async () => {
+    const db = makeDb({ perInsertChanges: [1] });
+    const res = await handlePublicAchievementEventsPost(
+      makeReq({ events: [{
+        ...VALID_ARENA_TITLE,
+        eventKey: 'beyond_him',
+        eventLabel: 'earned the title "HIM."',
+        clientEventId: 'arena_title:pair_104',
+      }] }), makeEnv(db), session,
+    );
+    expect(res.status).toBe(200);
+    expect(db._calls().filter((c) => !/^SELECT COUNT/.test(c.sql))[0]?.binds[4]).toBe('earned the title "HIM."');
+  });
+
+  it('W1532 - HER. posts on the pair id', async () => {
+    const db = makeDb({ perInsertChanges: [1] });
+    const res = await handlePublicAchievementEventsPost(
+      makeReq({ events: [{
+        ...VALID_ARENA_TITLE,
+        eventKey: 'beyond_her',
+        eventLabel: 'earned the title "HER."',
+        clientEventId: 'arena_title:pair_104',
+      }] }), makeEnv(db), session,
+    );
+    expect(res.status).toBe(200);
+    expect(db._calls().filter((c) => !/^SELECT COUNT/.test(c.sql))[0]?.binds[4]).toBe('earned the title "HER."');
+  });
+
+  it('W1532 - HIM. on its own id is refused (the pair posts once)', async () => {
+    const db = makeDb({ perInsertChanges: [1] });
+    const res = await handlePublicAchievementEventsPost(
+      makeReq({ events: [{
+        ...VALID_ARENA_TITLE,
+        eventKey: 'beyond_him',
+        eventLabel: 'earned the title "HIM."',
+        clientEventId: 'arena_title:beyond_him',
+      }] }), makeEnv(db), session,
+    );
+    expect(res.status).toBe(400);
+  });
+
+  it('W1532 - HER. sent with the label HIM. is refused', async () => {
+    const db = makeDb({ perInsertChanges: [1] });
+    const res = await handlePublicAchievementEventsPost(
+      makeReq({ events: [{
+        ...VALID_ARENA_TITLE,
+        eventKey: 'beyond_her',
+        eventLabel: 'earned the title "HIM."',
+        clientEventId: 'arena_title:pair_104',
+      }] }), makeEnv(db), session,
+    );
+    expect(res.status).toBe(400);
   });
 
   it('W1344 — The King on another id is refused', async () => {

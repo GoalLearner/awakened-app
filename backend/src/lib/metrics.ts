@@ -81,7 +81,7 @@ export const METRIC_CAPS: Readonly<Record<Metric, number>> = {
    * W1344 — 101: the first floor past the summit (the two claimants, app 3.0.34+).
    * W1348 — 102: the King Black Dragon (app 3.0.34+).
    * W1429 — 103: the Eternal Juggernaut (app 4.0.0+). */
-  floor_best: 103,
+  floor_best: 104,   // W1532 — 104: the Alchemist (app 4.0.7+)
   /** Unique relics in the Collection Log. The log holds ~59 eligible
    * relics today (95-card catalog, commons + orphans excluded) and the
    * catalog only grows a few per release — 200 leaves generous headroom

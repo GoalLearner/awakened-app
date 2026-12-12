@@ -239,7 +239,9 @@ const ARENA_TITLE_LABELS: Record<string, string> = {
   summit_second_awakened: 'Grandmaster', // W1314 — the floor-100 title (was 'The Second Awakened', never listed here)
   beyond_the_king:    'The King',      // W1344 — floor 101, the two claimants (past the summit; never rated)
   beyond_dragon_slayer: 'Dragon Slayer', // W1348 — floor 102, the King Black Dragon (past the summit; never rated)
-  beyond_forbidden_one: 'The Forbidden One', // W1429 — floor 103, the Eternal Juggernaut (past the summit; never rated)
+  beyond_forbidden_one: 'DEITY',     // W1429 — floor 103, the Eternal Juggernaut; W1532 renamed from The Forbidden One (owner 2026-12-11)
+  beyond_him:         'HIM.',        // W1532 — floor 104, the Alchemist: a pair, the hunter picks one
+  beyond_her:         'HER.',        // W1532 — the other half
   gate_blood_red:     'GOAT',          // W1435 — 50 kills of The Gatewarden, Co-op Gate 1 (no floor: never suppressed); W1440 renamed from The Blood-Red
   // legacy W257-era ids — events from pre-W266 clients still validate
   asc_brawler:        'Brawler',
@@ -260,9 +262,13 @@ const ARENA_TITLE_LABELS: Record<string, string> = {
 
 // W1314 — the names clients up to 3.0.31 still send for the two renamed titles. Accepted, then stored under the
 // current name, so an older app's batch is not refused (one bad event refuses the whole batch) and the feed reads right.
+// W1532 — titles earned as a pair (floor 104's HIM. / HER.): the pair's floor, which is also its shared client event id.
+const ARENA_TITLE_PAIRS: Record<string, number> = { beyond_him: 104, beyond_her: 104 };
+
 const ARENA_TITLE_OLD_NAMES: Record<string, string> = {
   rt_grandmaster:         'Grandmaster',
   summit_second_awakened: 'The Second Awakened',
+  beyond_forbidden_one:   'The Forbidden One',   // W1532 — apps up to 4.0.6
 };
 
 // W389 — required Ascent floor for each CURRENT (rt_*) arena title. These unlock
@@ -279,6 +285,7 @@ const ARENA_TITLE_FLOORS: Record<string, number> = {
   beyond_the_king: 100,   // W1344 — floor 101 is never rated, so floor_best stops at 100: the summit is what the server can see
   beyond_dragon_slayer: 100,   // W1348 — the same for floor 102 (the title's post can land before the board hears 102)
   beyond_forbidden_one: 100,   // W1429 — the same for floor 103
+  beyond_him: 100, beyond_her: 100,   // W1532 — and floor 104
 };
 
 // v3 Phase 1z.226A — verified streak milestone bands. Allowlist
@@ -929,7 +936,9 @@ function validateEvent(
         detail: 'arena_title_earned label must exactly match the title id.',
       };
     }
-    if (clientEventId !== 'arena_title:' + eventKey) {
+    // W1532 — the two halves of a pair (HIM. / HER.) share one id, so the feed hears the pair once, as the one first worn
+    const pairOf = ARENA_TITLE_PAIRS[eventKey];
+    if (clientEventId !== 'arena_title:' + (pairOf ? 'pair_' + pairOf : eventKey)) {
       return {
         ok: false,
         code: 'INVALID_CLIENT_EVENT_ID',

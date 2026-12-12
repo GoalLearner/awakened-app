@@ -483,5 +483,5 @@ export async function handleLeaderboardSubmit(
   });
 }
 
-/** W1344 — the summit (floor 100). floor_best may read 101, 102 (W1348) or 103 (W1429) past it; older apps never send above this. */
+/** W1344 — the summit (floor 100). floor_best may read 101, 102 (W1348) 103 (W1429) or 104 (W1532) past it; older apps never send above this. */
 const FLOOR_SUMMIT = 100;

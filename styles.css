@@ -28044,7 +28044,8 @@ body.combat-active #app * { animation-play-state: paused !important; }
 .fn-hall-foot { flex: 1; }
 .fn-hall .ar-cta { margin: 0 20px; }
 
-.tm-row--summit { border-color: rgba(245,184,66,0.45) !important; background: linear-gradient(180deg, rgba(245,184,66,0.07), rgba(245,184,66,0.02)) !important; }
+/* W1532 — owner 2026-12-11: Grandmaster looked worn when it was not. Its row no longer wears a gold frame of its own;
+   only the worn title is framed (.tm-row--worn). */
 .tm-prog--summit .n { color: #f5b842 !important; }
 .tm-prog--summit .bar > span { background: linear-gradient(90deg, #c08418, #ffe9b0) !important; }
 

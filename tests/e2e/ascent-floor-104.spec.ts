@@ -69,7 +69,9 @@ const cardText = async (page: Page) => 'CARD ' + [await page.locator(DLG + ' .dl
 const nextBox = async (page: Page) => {
   await page.waitForTimeout(180);
   if (!(await page.locator(DLG + '.ready').count())) await page.locator(DLG).click();
-  await page.locator(DLG).click();
+  // W1529 — the line can finish between the check and that tap (floor 104's rigs make a headless page slower), and
+  // then that tap already went on: the box is leaving, and a second tap has nothing to land on
+  if (await page.locator(DLG + ':not(.bye)').count()) await page.locator(DLG + ':not(.bye)').click({ timeout: 4_000 }).catch(() => {});
 };
 // whatever comes next: control, a box, the vials, CONTINUE (W1501) or the result
 const waitAny = (page: Page) => Promise.race([
@@ -143,7 +145,7 @@ test('W1525 · W1526 — floor 104: three acts, his script one box at a time, th
   await page.locator(B + ' #tw-hero [data-ar="fight"][data-floor="104"]').click();
   await expect(page.locator(B + ' .mx-ribbon')).toHaveText('FLOOR 104 · THREE VIALS');
   await expect(page.locator(B + ' [data-ar="introgo"]')).toContainText('CHALLENGE');
-  await expect(page.locator(B + ' .mx')).toContainText('Win: the top of the tower');   // no title in this stage
+  await expect(page.locator(B + ' .mx')).toContainText('Win: the title HIM. or HER.');   // W1532 — the pair
   await page.locator(B + ' [data-ar="introgo"]').click();
 
   // the intro card: his name and the floor, no lines on it; it waits for the tap; this attempt is counted already
@@ -266,7 +268,7 @@ test('W1525 · W1526 — floor 104: three acts, his script one box at a time, th
   await expect(page.locator(B + ' #pkb-spot-b .spr img')).toHaveAttribute('src', /boss_104_4\.webp/);
   await calm(page);
 
-  // he falls: the top of the tower, kept in beyondCleared; no title, no ultimate; the board never hears more than 103
+  // he falls: the top of the tower, kept in beyondCleared; the title pair HIM. / HER. (W1532), no ultimate; the board hears 104
   await page.evaluate(() => { const w = window as any; w.__lbSent = []; w.Auth.submitLeaderboardSnapshot = async (m: string, v: number) => { w.__lbSent.push([m, v]); return { ok: true, metric: m, current_value: Math.min(v, 100), best_value: Math.min(v, 100), best_beyond: v > 100 ? v : 0 }; }; });
   for (let i = 0; i < 8 && !(await page.locator(B + ' .pkb2-result').count()); i++) {
     if (await page.locator(B + ' [data-ar="next"]').count()) { LOG.push('NEXT'); await page.locator(B + ' [data-ar="next"]').click(); continue; }   // W1501 — the KO waits for CONTINUE
@@ -278,7 +280,8 @@ test('W1525 · W1526 — floor 104: three acts, his script one box at a time, th
   await expect(page.locator(B + ' .pkb2-result')).toContainText('FLOOR CLEARED');
   await expect(page.locator(B + ' .pkb2-result')).toContainText('The Alchemist falls');
   await expect(page.locator(B + ' .pkb2-result .alch-card')).toHaveText('Floor 104 Conquered');
-  await expect(page.locator(B + ' .pkb2-result')).not.toContainText('NEW TITLE');
+  await expect(page.locator(B + ' .pkb2-result')).toContainText('NEW TITLE');   // W1532 — one row for the pair
+  await expect(page.locator(B + ' .pkb2-result')).toContainText('HIM. or HER.');
   await expect(page.locator(B + ' .pkb2-result')).not.toContainText('NEW ULTIMATE');
   const st = JSON.parse(await page.evaluate(() => localStorage.getItem('hb_arena_v2') || '{}'));
   expect([st.highestCleared, st.beyondCleared, st.wins]).toEqual([100, 104, 100]);
@@ -294,7 +297,15 @@ test('W1525 · W1526 — floor 104: three acts, his script one box at a time, th
   expect(log.filter((x) => /^Again\. Let us run an experiment\. Pick one\.$/.test(x)).length).toBe(1);   // Act II's vial
   expect(log.indexOf('VIALS')).toBeGreaterThan(log.indexOf('Again. Let us run an experiment. Pick one.'));   // the offer before the picker
   await page.waitForTimeout(3000);
-  expect(await page.evaluate(() => ((window as any).__lbSent || []).some((x: [string, number]) => x[0] === 'floor_best' && x[1] > 103))).toBe(false);
+  expect(await page.evaluate(() => ((window as any).__lbSent || []).some((x: [string, number]) => x[0] === 'floor_best' && x[1] === 104))).toBe(true);   // W1532
+  // W1532 — the row opens the titles: both halves are there to wear, and the hunter wears one
+  await page.locator(B + ' .pkb2-result [data-ar="titles"]').click();
+  const r104 = page.locator('#arena-overlay .tm-row').filter({ has: page.locator('.at', { hasText: /^F104$/ }) });
+  await expect(r104).toHaveCount(2);
+  expect(await r104.locator('.nm').allTextContents()).toEqual(['HIM.', 'HER.']);
+  await r104.nth(1).click();
+  await expect(page.locator('#arena-overlay .tm-row--worn .nm')).toHaveText('HER.');
+  expect(await page.evaluate(() => localStorage.getItem('hb_arena_title'))).toBe('beyond_her');
   expect(errs).toEqual([]);
 });
 
@@ -527,7 +538,8 @@ test.describe('W1527 — floor 104 scenes', () => {
     await blowTo(page, 0, 'c', 0.5);
     const pC = (await A(page)).pHP;
     await page.waitForTimeout(350);
-    await page.locator(CINE).click({ position: { x: 20, y: 300 } });
+    // W1529 — on a loaded test machine the dark can be over by now (his first line already up, over the scene): no tap then
+    if (!(await boxLine(page).count())) await page.locator(CINE).click({ position: { x: 20, y: 300 }, timeout: 2_000 }).catch(() => {});
     await expect(boxLine(page)).toHaveText('You thought I would leave one unused?', { timeout: 2_000 });
     await nextBox(page);
     await expect(boxLine(page)).toHaveText('This one, I made for you.');

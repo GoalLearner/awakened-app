@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.7';   // 4.0.7 (W1525, Apple approved 4.0.6 on 2026-12-11 and closed its train). 4.0.6 (W1497, Apple approved 4.0.5 on 2026-12-08 and closed its train). 4.0.5 (W1490, owner 2026-12-07 "once all is done raise the version and build 761"): co-op plays like the Ascent (W1488), cheaper E-B relic upgrades (W1489), holiday bosses 2 XP (W1487); 4.0.4 was approved, its train closed. 4.0.4 (W1458, owner 2026-12-05 "yes do a test build"): the battle feel test build (4.0.3 was approved, its train closed). 4.0.3 (W1453, owner 2026-12-04 "add the star prompt"): Apple's star sheet in the iOS app. 4.0.2 (W1448, owner 2026-12-04 "Yes build" 727 as 4.0.2): floor 103 eased, the Collection Log counts all 75 relics. 4.0.1 (W1432): floor 103, Eternal Form, the Ascent's music on by default. 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.7-w1530';   // 4.0.7
+  const APP_BUILD_TAG = '4.0.7-w1532';   // 4.0.7
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -15373,8 +15373,15 @@
    .concat([{ id: 'beyond_dragon_slayer', name: 'Dragon Slayer', kind: 'beyond', floor: 102, tier: 'beyond',
      blurb: 'Beat the King Black Dragon on floor 102.' }])
    // W1429 — owner 2026-12-03: floor 103's title, "The Forbidden One" (his pick).
-   .concat([{ id: 'beyond_forbidden_one', name: 'The Forbidden One', kind: 'beyond', floor: 103, tier: 'beyond',
+   // W1532 — owner 2026-12-11: "Change the forbidden one to DEITY". The id stays (devices and the server store it).
+   .concat([{ id: 'beyond_forbidden_one', name: 'DEITY', kind: 'beyond', floor: 103, tier: 'beyond',
      blurb: 'Beat the Eternal Juggernaut on floor 103.' }])
+   // W1532 — owner 2026-12-11: floor 104's title is a pair, "HIM." and "HER.", and the hunter picks one. Both unlock on the
+   // clear; pair: 104 marks them (the result row offers both, the feed hears only the one first worn).
+   .concat([{ id: 'beyond_him', name: 'HIM.', kind: 'beyond', floor: 104, tier: 'beyond', pair: 104,
+     blurb: 'Beat the Alchemist on floor 104.' }])
+   .concat([{ id: 'beyond_her', name: 'HER.', kind: 'beyond', floor: 104, tier: 'beyond', pair: 104,
+     blurb: 'Beat the Alchemist on floor 104.' }])
    // W1435 — owner 2026-12-03: "50 kills is enough for title: The Blood-Red" (Co-op Gate 1, The Gatewarden).
    // W1440 — renamed (owner, same night: "Change the title to GOAT actually"); the id stays, so grants and the server's list hold.
    .concat([{ id: 'gate_blood_red', name: 'GOAT', kind: 'gate', gate: 1, kills: 50, tier: 'beyond',
@@ -15606,6 +15613,15 @@
       const t = ARENA_TITLES.find(x => x.id === id);
       if (!t || !_arenaTitleUnlocked(t, getAscentState())) return false;
       localStorage.setItem(ARENA_TITLE_KEY, id);
+      // W1532 — the feed hears a pair once, as the one the hunter chose (one client event id for both halves)
+      if (t.pair) {
+        try {
+          if (typeof _queuePublicAchievementEvent === 'function') _queuePublicAchievementEvent({
+            eventType: 'arena_title_earned', eventKey: t.id, eventLabel: 'earned the title "' + t.name + '"', eventValue: null, rarity: null,
+            clientEventId: 'arena_title:pair_' + t.pair, clientCreatedAt: new Date().toISOString(),
+          });
+        } catch (_) {}
+      }
       return true;
     } catch (_) { return false; }
   }
@@ -19854,7 +19870,7 @@
     const st = getAscentState();
     if (_ascentIsBeyond(m.floor)) {   // W1344 — never rated: the first clear earns the title · W1428 — 103 too
       if (!_ascentBeyondOpen(m.floor, st)) return 'Clear Floor ' + (m.floor === ASCENT_DUO_FLOOR ? ASCENT_FLOORS : m.floor - 1) + ' first';   // W1348
-      const t = ARENA_TITLES.find((x) => x.kind === 'beyond' && x.floor === m.floor);
+      const t = (() => { const ts = ARENA_TITLES.filter((x) => x.kind === 'beyond' && x.floor === m.floor); return ts.length ? { name: ts.map((x) => x.name).join(' or ') } : null; })();   // W1532 — 104: "HIM. or HER."
       return (st.beyondCleared | 0) >= m.floor ? 'No stakes' : t ? 'Win: the title ' + t.name : 'Win: the top of the tower';   // W1428 — 103 has no title yet
     }
     if (m.advances) {
@@ -20169,6 +20185,7 @@
       if (typeof _queuePublicAchievementEvent !== 'function') return;
       fin.newTitles.forEach((t) => {
         if (!t || !t.id || !t.name) return;
+        if (t.pair) return;   // W1532 — a pair (HIM. / HER.) is announced when one is first worn (setEquippedArenaTitle)
         _queuePublicAchievementEvent({
           eventType: 'arena_title_earned',
           eventKey: t.id,
@@ -21798,6 +21815,9 @@
       if (plate) { const tg = plate.querySelector('.pkb2-tag'); if (tg) tg.textContent = String(e.tag || e.form || '').toUpperCase(); }
       if (!quiet) { _pkbHPm.b = e.bHP; _pkbSetHP('b', e.bHP, true); }
       _pkbChips('b');
+      // W1529 — the new form's rig takes the spot (the old one goes with its picture; the scene hides the spot meanwhile).
+      // Its bar refills from here: the Last Vial Form's heart beats from the start, not stopped at the last form's 0.
+      try { if (window.FighterRive && spot && e.art) { FighterRive.set(spot, 'hp', 100); FighterRive.mount(_pkbEl('pkb-stage')); } } catch (_) {}
     }
     if (e.art) _pkbAlchArt = e.art;
     try { _ascAlchMusic(e.act); } catch (_) {}
@@ -21810,6 +21830,7 @@
     if (plate) { const tg = plate.querySelector('.pkb2-tag'); if (tg) tg.textContent = String(e.tag || e.form || '').toUpperCase(); }
     if (e.bHP != null) { _pkbHPm.b = e.bHP; _pkbSetHP('b', e.bHP, !quiet); }
     _pkbChips('b', true);
+    try { if (window.FighterRive && spot && e.art) FighterRive.mount(_pkbEl('pkb-stage')); } catch (_) {}   // W1529 — the Many-Armed Form's rig takes the spot
     if (e.art) _pkbAlchArt = e.art;
     if (!quiet) _pkbAlchFlash(Math.max(0, (e.stage | 0) - 1));
   }
@@ -22111,7 +22132,7 @@
         try { stage.getAnimations({ subtree: true }).forEach((a) => { if (a.id === 'bf-breathe') return; try { a.playbackRate = 0.35; slowed.push(a); } catch (_) {} }); } catch (_) {}
       }
       void vic.offsetWidth;
-      at(RM ? 0 : 120, () => { vic.classList.add('on'); _audCue('vial_break'); _hapticTick('HEAVY'); });
+      at(RM ? 0 : 120, () => { vic.classList.add('on'); _audCue('vial_break'); _hapticTick('HEAVY'); try { window.FighterRive && FighterRive.fire(spot, 'death'); } catch (_) {} });   // W1529 — his rig: the core goes dark, he slumps where he stands
       at(RM ? 200 : 520, sink);
       at(RM ? 900 : 1700, end);
     });
@@ -22125,11 +22146,13 @@
     if (e.key) {
       document.querySelectorAll('#arena-body .pkb2-intent').forEach((b) => b.classList.add('hidden'));   // the act is over: no one moves next
       if (spot) spot.classList.add('alch-down');
+      try { window.FighterRive && spot && FighterRive.fire(spot, 'death'); } catch (_) {}   // W1529 — his rig sags onto the cane and holds there
       try { _audCue('hit_heavy'); } catch (_) {}
       try { _hapticTick('MEDIUM'); } catch (_) {}
       _pkbHold(450, next);
       return;
     }
+    try { window.FighterRive && spot && FighterRive.fire(spot, 'death'); } catch (_) {}   // W1529 — a Brute's rig folds as it crumbles
     _pkbCrumble(spot, plate);
     try { _pkbTargetPaint(); } catch (_) {}
     if (!e._lastCollapse) { _pkbAfter(80, next); return; }
@@ -23753,6 +23776,17 @@
           moveShakes: !!(stB && /\bmc-shake/.test(stB.className)) });
       }
     } catch (_) {}
+    // W1529 — floor 104, Act I: a blow on the Alchemist while the Shield stands is one the Shield takes a share of
+    // (_arAlchGuard): the Shield's rig steps across and covers him (a rig without `cover` braces: guard).
+    try {
+      const sA = _arSess, dSp = _pkbEl('pkb-spot-' + defSide);
+      const dIm = dSp && dSp.querySelector('.spr img');
+      if (sA && sA._alch && sA._duo && defSide === 'b' && window.FighterRive && dIm && /\/boss_104\.webp/.test(dIm.getAttribute('src') || '')) {
+        const shIm = document.querySelector('#arena-body .pkb-spot.duo .spr img[src*="boss_104_shield"]');
+        const sh = shIm && shIm.closest('.pkb-spot');
+        if (sh && !sh.classList.contains('ko') && !sh.classList.contains('crumble') && !FighterRive.fire(sh, 'cover')) FighterRive.fire(sh, 'guard');
+      }
+    } catch (_) {}
   }
   // W752 — finisher beat: the hit that ENDS a fighter gets a longer freeze, a
   // saturate flash + speedlines on the stage, and a HEAVY haptic — the engine's
@@ -25349,7 +25383,8 @@
     }
     if (won && f.beyondFirst && f.bossCleared) rows.push(row(_ascStar(), 'BOSS SLAIN', esc(f.bossCleared.name) + (f.floorCleared === ASCENT_DUO_FLOOR ? ' fall' : ' falls')));   // W1428 — the two fall; the dragon, the Juggernaut falls   // W1344 — floor 101 · W1348 — 102
     if (won && f.newTitles && f.newTitles.length) {
-      const nt = f.newTitles[0], ntBurn = _titleBurns(nt.id, '');   // W1348 — Dragon Slayer burns the moment it is earned
+      const nt0 = f.newTitles[0], ntPair = nt0.pair ? f.newTitles.filter((x) => x.pair === nt0.pair) : [nt0];   // W1532 — a pair shows as one row
+      const nt = ntPair.length > 1 ? { id: nt0.id, name: ntPair.map((x) => x.name).join(' or ') } : nt0, ntBurn = _titleBurns(nt.id, '');   // W1348 — Dragon Slayer burns the moment it is earned
       rows.push(row(_pkb2Svg('relic', 16), 'NEW TITLE', ntBurn ? '<span class="ttl-fire">' + esc(nt.name) + '</span>' : esc(nt.name), '<span class="tag new">NEW</span>', ' data-ar="titles"'));
     }
     // W1429 — beating floor 103 earns Eternal Form: its row opens its page (EQUIP is there)
@@ -37936,7 +37971,7 @@
     // — every floor_best submit was zeroed before sending, so the Highest-Floor
     // board showed every OTHER real player at Floor 0 (your own row was correct
     // only because it reads highestCleared directly, bypassing the sanitizer).
-    floor_best:     103,   // W1344 — floor 101, past the summit · W1348 — 102 · W1429 — 103 (backend METRIC_CAPS.floor_best 103, deployed c1216d32)
+    floor_best:     104,   // W1532 — 104 (backend METRIC_CAPS.floor_best 104) · W1344 — floor 101, past the summit · W1348 — 102 · W1429 — 103 (backend METRIC_CAPS.floor_best 103, deployed c1216d32)
     // W622 — unique relics in the Collection Log (~59 eligible today; catalog
     // grows). Matches backend METRIC_CAPS.relics_collected.
     relics_collected: 200,
@@ -38647,6 +38682,18 @@
     // skipping 4.0.0 still meets the 4.0 letter (_v4LetterDue), which marks this sheet seen, so 4.0's news is not repeated.
     // W1448 — 4.0.2. 4.0.1's sheet left out Co-op Gates, the 20K Day pin and the quotes (its store notes had them), so they
     // ride here, as W1237 did for 3.0.26. Co-op Gates leads.
+    // W1532 — 4.0.7: floor 104 leads (owner 2026-12-11), then every boss's own music, the living bosses past 100, floor
+    // 103's new title name, and the Steps board's titles. Floor 104's only reward is the title pair (owner: no drop, no background).
+    '4.0.7': {
+      subtitle: 'Floor 104, and every boss its own music.',
+      items: [
+        { emoji: '', title: 'Floor 104', description: "The Alchemist waits past the Eternal Juggernaut, with his two Brutes. Three acts, and three times he offers you a vial: one cures, two curse. Beat him for the title HIM. or HER., your pick." },   // W1525-W1528, W1532
+        { emoji: '', title: 'Music for every boss', description: "Every boss now has its own fight music, an entrance, and a theme for when you win or lose." },   // W1530
+        { emoji: '', title: 'Bosses that move', description: "The bosses on floors 101 to 104 now breathe, strike and change form in front of you." },   // W1527 (101-103), W1529
+        { emoji: '', title: 'DEITY', description: "Floor 103's title has a new name." },   // W1532
+        { emoji: '', title: 'Long titles', description: "Long titles show in full on the Steps board." },   // W1524
+      ],
+    },
     '4.0.2': {
       subtitle: 'Co-op Gates, and XP for going above and beyond.',
       items: [
