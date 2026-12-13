@@ -43,10 +43,11 @@ Batch 1: relic drop reveal + rank-up / division-up rigs. Batch 2 + Blender: plan
 | W1527 (11) | 2026-12-11 12:40-1:50 PM | boss_101a, boss_101b, boss_103, boss_103_2, boss_103_3, boss_103_4, boss_102_fire, boss_102_fang, boss_102_smoke (101a and 101b twice) | floors 101-103 (owner 12/11: "RIVE needs to animate the boss floors 101-103"): the two claimants, a rig per Juggernaut form (eternal_juggernaut retired), the dragon's three head windows |
 | 61-66 (W1529) | 2026-12-11 3:35 PM PST | boss_104, boss_104_hitter, boss_104_shield, boss_104_2, boss_104_3, boss_104_4 | floor 104, the Alchemist: Act I's three and the three forms |
 | 67-72 (W1529) | 2026-12-11 3:41 PM PST | the same six | lighter files (palette glow layers, nothing stored under clear pixels: 1.6-2.1 MB to 1.0-1.2 MB), the glow keeps the painting's detail, the Last Vial Form's burnt-out cracks fully dark |
+| 73-81 (W1545) | 2026-12-13 4:37 AM PST | boss_105, boss_105_burning, boss_105_foundry, boss_105_construct, boss_105_frame, boss_105_siege, boss_105_vault, boss_105_oracle, boss_105_reliquary | floor 105, the Architect: Act I's three, the Frame, the four Crowns, him burning (0.9-1.3 MB each). One more attempt before them (boss_105) ended in a CLI "Timeout was reached" with no file: it may or may not have counted |
 
 Batch 2: 13 publishes, batch 3 and the glow fixes: 12 (Cadet allows 500 publishes a month, per rive.app/pricing; the Free plan 50). Onboarding (2026-12-06, owner: "Build all four"): 4. Card auras (2026-12-06 PM, W1466): 6. The Steps board (2026-12-06 PM): 12. This month: 49 publishes in all
 (2 battle-rig publishes this morning plus these 25). The CLI does not show the count used (`rive whoami` gives the account only).
-Floors 101-103 (W1527, 2026-12-11): 11 (rows 50-60). Floor 104 (W1529, 2026-12-11): 12 (rows 61-72). This month: 72 publishes in all.
+Floors 101-103 (W1527, 2026-12-11): 11 (rows 50-60). Floor 104 (W1529, 2026-12-11): 12 (rows 61-72). Floor 105 (W1545, 2026-12-13): 9 (rows 73-81, maybe 10). This month: 81 publishes in all (82 if the timed-out one counted).
 The Free-plan exports are not kept in the repo; git history has them (battle-feel bd289f93 for the two battle rigs).
 `--verify`, `inspect`, `--screenshot` and `--commands` (frame captures) do not publish; the clips were made with them.
 
@@ -202,3 +203,48 @@ on a slow cycle; the Last Vial Form's core beats lub-dub (hp <= 34 faster, hp 0 
   hunter 58.4 / 66.6 ms, Venom 59.9 / 16.8, Many-Armed 58.2 / 33.4, Last Vial 59.3 / 33.4. SwiftShader: Act I 9.6 /
   183 ms, Venom 8.1 / 183 (paintings only: 59.9 / 59.7). The software number is far under floor 103's (28.8): each form
   draws its glow layers over the body every frame. To check on the iPhone.
+
+## Floor 105, the Architect (2026-12-13, W1545)
+Nine rigs on the new paintings, cut by tools/rive/split_arch.py (parts, the painting's own glow as gl_<part> layers by
+colour kind: thin blueprint lines and bright gold, molten, fire, the Siege's red, the Oracle's violet, the Reliquary's
+green-violet swirl; dk_<part> for the burnt-out death) and built by tools/rive/arch_rigs.py through build_rig.py. Same
+contract as 104 (Battle state machine, brace, taunt, hp, the "Glow" layer that goes still at hp 0); the Construct and
+the Frame add `revive`, the one way out of death (build_rig.py's spec key `revive`): they die and come back in the same
+spot with the same picture, so the same rig must get up. Five paintings fade out at the knees (him, the Frame, the Vault,
+the Reliquary, Burning): no `ext`; every rig keeps its foot line still instead (arch_rigs.flatten turns a pose's sink or
+lift into a squash about the feet), so a faded edge never lifts and no foot is clipped. Idle loops are slow (4-5 s) and
+small. split_arch.py also gained `clear` (nothing painted in behind a part that hung over air: the ring's tools, the
+tower), `refill` (colour and cover painted in from the cloth right round a part, premultiplied, so air stays air) and
+`give` (the tower's halo between his fingers goes with the tower: a halo cut in two opened a dark seam when it floated).
+- [x] boss_105 (Act I): breathing, the compass hand swaying, the tower floating over his raised hand, the ring's tools
+  bobbing out of step and the plumb bob swinging; the blueprint lines, tower, compass point and eyes warm and cool;
+  attack = the compass jabbed (kept small: a big swing bares the cape behind it), heavy = the tower driven at the hunter,
+  cast = the tower lifted and grown; death = he sags forward, the tools and tower drop out of the air (held)
+- [x] boss_105_foundry: never strikes. The bellows heave of its chest, the crucible rocking, the hook swinging, the
+  furnace flickering, the pour shimmering; attack = a pour (the crucible tips, the stream flares), heavy = a great pour,
+  cast = the stoke (one big heave); death = furnace and crucible burn dark, the pour stops
+- [x] boss_105_construct: heavy breathing, molten seams pulsing; the cleaver chop; death folds it, `revive` stands it up
+- [x] boss_105_frame: a slow creaking sway, the long arms swinging a beat apart (meshes, elbow bones), the collar flame
+  flickering and stretching, the ribcage core beating lub-dub; a claw rake (small: the claw is at the frame's edge),
+  both arms down for the heavy; death buckles it, `revive` gets it up
+- [x] the Crowns: boss_105_siege (smoke curling off the cannon, the claw flexing, the cannon's heat; the cannon as a club,
+  the heavy a shot with a recoil and a smoke burst), boss_105_vault (the dial ticking round, the shield steady; a shield
+  bash, the shield across him to guard, the dial spins for Unmake), boss_105_oracle (he floats, both circles drift, five
+  shards bob each on its own rhythm; violet circles and eyes pulse; the circle thrust, both for the heavy; death drops him
+  and the shards), boss_105_reliquary (the chest held out rising and settling, the charms and vials swinging; the swirl
+  breathes green and violet; a flick of the open hand, the chest thrust for the heavy)
+- [x] boss_105_burning: agitated breathing, the ring bobbing higher, the fire flickering (faster at hp <= 34); death burns
+  the cracks out (dk_ layers) as he sags
+- [x] app: one line in _pkbArchiBeat's 'spawn' (after its FighterRive.mount): FighterRive.fire(spot, 'revive').
+  lib/fighterRive.js: FR.fire plays `revive` only on a rig that is down (FR.fire 'death' and the battle's death event mark
+  it; a new picture's rig starts on its feet), and R.next reads ahead 105 -> 105_frame -> 105_burning (the Crown is
+  random, so not read ahead)
+- [x] tests: ascent-floor-105-rive.spec.ts (4, all pass, 5.4 min): the nine files listed, padded and clean; a stub-runtime run
+  of the whole fight (Act I's rigs, the Construct dies and gets up as one rig, the Crown turning hands over, the Frame
+  dies and gets up, Burning alone in Act III, the end scene kills it; `revive` refused on a rig that is not down); the
+  real runtime loads Act I, the Crown met, the Frame and Burning in game and the other three Crowns on a canvas, each
+  with exactly its inputs; EXIT leaves no rig; Rive off shows the paintings
+- Publishes: 9 (rows 73-81). Checked by eye on CLI captures (idle, attack at the blow, heavy, cast, hit, death, revive)
+  on a dark ground: no tearing; what is left is soft paint-in where a part moves off the body (behind the compass, the
+  cannon, the Vault's shield when it drops), kept small by keeping those moves small.
+- Not measured yet: the steady-state fps of these rigs in game (as 104's), and the iPhone.

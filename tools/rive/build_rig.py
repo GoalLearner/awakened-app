@@ -129,6 +129,9 @@ RIGS.update(beyond_rigs.RIGS)
 # W1529 floor 104, the Alchemist: Act I's three and the three forms (alch_rigs.py, cut by split_alch.py)
 import alch_rigs   # noqa: E402
 RIGS.update(alch_rigs.RIGS)
+# floor 105, the Architect: him, his three works, the four Crowns, and him burning (arch_rigs.py, cut by split_arch.py)
+import arch_rigs   # noqa: E402
+RIGS.update(arch_rigs.RIGS)
 
 # ----------------------------------------------------------------------------------------------------------------
 # The animations, 60 fps. Tracks: (bone or 'body', prop) -> [(frame, value, ease)].
@@ -152,6 +155,8 @@ def anims_for(cid):
         return beyond_rigs.anims(cid)
     if cid in alch_rigs.RIGS:
         return alch_rigs.anims(cid)
+    if cid in arch_rigs.RIGS:
+        return arch_rigs.anims(cid)
     f = RIGS[cid]['facing']          # +1 faces right, -1 faces left: "toward the foe" is f * something
     J = cid == 'eternal_juggernaut'
     # the striking arm: the one nearer the foe (the Juggernaut's raised left fist; the hunter's right arm)
@@ -721,6 +726,12 @@ class Rig:
                 elif nm != 'idle':
                     L.append('      <StateTransition stateToId="%s" duration="140" enableExitTime="true" exitTimeIsPercetange="true" exitTime="100" enableEarlyExit="true"/>'
                              % self.id('st:idle'))
+            # W1545 — a fighter that dies and comes back in the same spot (floor 105's Frame gets up; a new Construct is
+            # cast where the last one crumbled): the spec's `revive` trigger is the one way out of death
+            rv = self.spec.get('revive')
+            if nm == 'death' and not preview and rv and rv in TR:
+                L.append('      <StateTransition stateToId="%s" duration="60"><TransitionTriggerCondition inputId="%s"/></StateTransition>'
+                         % (self.id('st:' + rv), self.id('in:' + rv)))
             L.append('    </AnimationState>')
         L.append('  </StateMachineLayer>')
         # the spec's extra layers: each a set of states, one animation each, moved between by number inputs (the

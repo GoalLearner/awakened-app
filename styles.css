@@ -40117,3 +40117,84 @@ html.v4 #hunt-row.hunt-row--idle .hunt-row-idle-text b{font-weight:700;color:#f5
 @keyframes gear-lv-beckon { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.22); background: rgba(70,48,6,.94); } }
 .gear-card__lv.is-beckon { transform-origin: 100% 100%; animation: gear-lv-beckon 1.3s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .gear-card__lv.is-beckon { animation: none; background: rgba(70,48,6,.94); } }
+/* ── W1545 — floor 105, the Architect (the final floor). Floor 104's layout and scene layer carry it; these are its own. */
+.pkb2--archi .archi-empty { visibility: hidden; pointer-events: none; }
+.pkb2--archi .pkb-spot.duo.archi-cast .spr { animation: axCast 0.75s cubic-bezier(0.2,0.75,0.3,1) both; }
+@keyframes axCast { 0% { transform: translateY(18%) scale(0.92); opacity: 0; filter: brightness(2.2) sepia(0.6); } 55% { opacity: 1; } 100% { transform: none; opacity: 1; filter: none; } }
+.pkb2--archi .pkb-spot.archi-turn .spr { animation: axTurn 0.6s ease-out both; }
+@keyframes axTurn { 0% { filter: brightness(2.4) saturate(0.2); transform: scale(1.04); } 100% { filter: none; transform: none; } }
+.pkb2--archi .pkb-spot.archi-hot .spr { animation: axHot 0.7s ease-out both; }
+@keyframes axHot { 0% { filter: brightness(1.6) saturate(1.6) hue-rotate(-12deg); } 100% { filter: none; } }
+.archi-kind { display: inline-block; margin-right: 6px; padding: 1px 6px; border-radius: 4px; font: 700 9px/14px system-ui, -apple-system, sans-serif; letter-spacing: 0.08em; color: #15121c; background: #c9b48a; vertical-align: 1px; }
+.archi-kind[data-k="siege"] { background: #e0663a; }
+.archi-kind[data-k="vault"] { background: #7aa7d9; }
+.archi-kind[data-k="oracle"] { background: #b48cf0; }
+.archi-kind[data-k="reliquary"] { background: #e2b84a; }
+.pkb-plate.duo.archi-locked .pkb2-bname::after { content: 'LOCKED'; margin-left: 6px; padding: 1px 5px; border-radius: 4px; border: 1px solid rgba(240,236,250,0.7); font: 700 9px/12px system-ui, -apple-system, sans-serif; letter-spacing: 0.08em; color: #f0ecfa; vertical-align: 1px; }
+.pkb-spot.duo.archi-locked .spr { filter: saturate(0.5) brightness(0.85); transition: filter 0.3s ease; }
+/* the Crown turns: its colour washes the stage, the form's name across it */
+.archi-reveal { position: absolute; inset: 0; z-index: 70; display: flex; align-items: center; justify-content: center; pointer-events: none; --tint: #f5c46a; }
+.archi-reveal[data-k="siege"] { --tint: #e0663a; } .archi-reveal[data-k="vault"] { --tint: #7aa7d9; } .archi-reveal[data-k="oracle"] { --tint: #b48cf0; } .archi-reveal[data-k="reliquary"] { --tint: #e2b84a; }
+.archi-reveal .flash { position: absolute; inset: 0; background: var(--tint); opacity: 0; animation: axRvFlash 0.6s ease-out both; }
+@keyframes axRvFlash { 0% { opacity: 0.55; } 100% { opacity: 0; } }
+.archi-reveal .rv { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 14px 22px; background: rgba(8,7,12,0.78); border-top: 1px solid var(--tint); border-bottom: 1px solid var(--tint); width: 100%; animation: axRvIn 0.35s cubic-bezier(0.2,0.8,0.3,1) both; }
+@keyframes axRvIn { 0% { transform: scaleY(0.2); opacity: 0; } 100% { transform: none; opacity: 1; } }
+.archi-reveal .k { font: 700 10px/1 system-ui, -apple-system, sans-serif; letter-spacing: 0.22em; color: rgba(240,236,250,0.7); }
+.archi-reveal .f { text-transform: uppercase; font: 700 26px/1.1 "Cinzel", Georgia, serif; letter-spacing: 0.04em; color: #f6f1ff; }
+.archi-reveal .kd { font: 700 11px/1 system-ui, -apple-system, sans-serif; letter-spacing: 0.2em; color: var(--tint); }
+.archi-reveal.bye { opacity: 0; transition: opacity 0.25s ease; }
+/* scene x1: the floor gives way */
+.alch-cine.k-x1 .ac-cracks .o { stroke: #f5c46a; }
+.alch-cine.k-x1 .ac-cracks .i { stroke: #fff4d6; }
+.alch-cine.k-x1 .ac-lean { transition: transform 0.75s cubic-bezier(0.55,0,0.85,0.4), opacity 0.6s ease-in; }
+.alch-cine.k-x1.drop .ac-lean { transform: translateY(70%) scale(0.92); opacity: 0; }
+.alch-cine.k-x1.drop .ac-dim { opacity: 1; background: #020104; transition: opacity 0.5s ease; }
+.alch-cine.k-x1.drop.rise .ac-lean { transform: none; opacity: 1; transition: transform 0.85s cubic-bezier(0.2,0.75,0.3,1), opacity 0.3s ease; }
+.alch-cine.k-x1.swapped .ac-art.a1 { opacity: 0; }
+.alch-cine.k-x1.swapped .ac-art.a2 { opacity: 1; }
+.alch-cine.k-x1.out .ac-dim { opacity: 0; }
+.alch-cine .ax-dust { position: absolute; left: -10%; right: -10%; bottom: -20%; height: 60%; opacity: 0; pointer-events: none;
+  background: radial-gradient(40% 50% at 25% 60%, rgba(150,132,110,0.55), transparent 70%), radial-gradient(45% 55% at 70% 65%, rgba(120,104,90,0.5), transparent 70%); }
+.alch-cine.k-x1.drop .ax-dust { animation: axDust 1.6s ease-out both; }
+@keyframes axDust { 0% { opacity: 0; transform: translateY(30%); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(-25%) scale(1.15); } }
+/* scene x2: burning */
+.alch-cine.k-x2 .ac-dim { background: #030105; transition-duration: 0.6s; }
+.alch-cine.k-x2.in .ac-dim { opacity: 0.95; }
+.alch-cine.k-x2 .ac-fig { opacity: 0; }
+.alch-cine.k-x2.f-on .ac-fig { opacity: 1; transition: opacity 0.5s ease; }
+.alch-cine.k-x2.out .ac-fig { transition: transform 0.45s cubic-bezier(0.5,0,0.5,1); }
+.alch-cine.k-x2 .ac-cracks .o, .alch-cine.k-x3 .ac-cracks .o { stroke: #ff5a2a; stroke-width: 0.7; }
+.alch-cine.k-x2 .ac-cracks .i, .alch-cine.k-x3 .ac-cracks .i { stroke: #ffe2b8; }
+.alch-cine.k-x2.hot .ac-art.a1, .alch-cine.k-x3.hot .ac-art.a1 { filter: brightness(1.25) saturate(1.5) sepia(0.25); transition: filter 0.6s ease-in; }
+.alch-cine.k-x2.rise .ac-art.a1 { opacity: 0; transition: opacity 0.25s ease; }
+.alch-cine.k-x2.rise .ac-art.a2 { animation: acRise 0.8s cubic-bezier(0.25,0.7,0.3,1) both; }
+.alch-cine.k-x2.swapped .ac-art.a2 { opacity: 1; }
+.alch-cine .ax-embers { position: absolute; inset: 0; pointer-events: none; opacity: 0; }
+.alch-cine.hot .ax-embers { opacity: 1; transition: opacity 0.4s ease; }
+.alch-cine .ax-embers i { position: absolute; left: var(--x); bottom: 10%; width: 4px; height: 4px; border-radius: 50%; background: #ffb070; opacity: 0; }
+.alch-cine.hot .ax-embers i { animation: axEmber 1.8s ease-out infinite; animation-delay: calc(var(--i) * 0.11s); }
+@keyframes axEmber { 0% { opacity: 0; transform: translateY(0); } 20% { opacity: 0.95; } 100% { opacity: 0; transform: translateY(-55vh) translateX(12px); } }
+/* scene x3: the end of him */
+.alch-cine.k-x3 .ac-dim { background: #050307; }
+.alch-cine.k-x3.in .ac-dim { opacity: 0.7; }
+.alch-cine.k-x3 .ac-flash { background: #fffaf0; }
+.alch-cine.k-x3.whiteout .ac-flash { animation: axWhite 1.6s ease-in-out both; }
+@keyframes axWhite { 0% { opacity: 0; } 30% { opacity: 1; } 70% { opacity: 1; } 100% { opacity: 0; } }
+.alch-cine.k-x3.gone .ac-lean { opacity: 0; transform: scale(1.06); filter: blur(4px); transition: opacity 0.9s ease, transform 0.9s ease, filter 0.9s ease; }
+.alch-cine.k-x3.gone .ac-dim { opacity: 0.9; }
+.alch-cine.rm .ax-embers, .alch-cine.rm .ax-dust { display: none; }
+/* the tower's last card */
+.archi-end { position: absolute; inset: 0; z-index: 90; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; background: #050307; color: #f4efe6; opacity: 0; transition: opacity 0.8s ease; cursor: pointer; text-align: center; padding: 0 24px; }
+.archi-end.on { opacity: 1; }
+.archi-end.bye { opacity: 0; transition-duration: 0.4s; }
+.archi-end .ae-k { font: 700 10px/1 system-ui, -apple-system, sans-serif; letter-spacing: 0.24em; color: #c9b48a; opacity: 0; transform: translateY(6px); transition: opacity 0.6s ease 0.5s, transform 0.6s ease 0.5s; }
+.archi-end .ae-t { text-transform: uppercase; font: 700 30px/1.1 "Cinzel", Georgia, serif; letter-spacing: 0.02em; opacity: 0; transform: translateY(8px); transition: opacity 0.8s ease 0.9s, transform 0.8s ease 0.9s; }
+.archi-end .ae-rule { width: 120px; height: 1px; background: rgba(201,180,138,0.35); overflow: hidden; }
+.archi-end .ae-rule i { display: block; height: 100%; background: #c9b48a; transform: scaleX(0); transition: transform 0.9s ease 1.4s; }
+.archi-end .ae-s { font: 500 14px/1.4 system-ui, -apple-system, sans-serif; color: rgba(244,239,230,0.75); opacity: 0; transition: opacity 0.8s ease 1.8s; }
+.archi-end .ae-tap { position: absolute; bottom: calc(env(safe-area-inset-bottom, 0px) + 28px); font: 700 10px/1 system-ui, -apple-system, sans-serif; letter-spacing: 0.24em; color: rgba(244,239,230,0.45); opacity: 0; transition: opacity 0.6s ease 2.6s; }
+.archi-end.on .ae-k, .archi-end.on .ae-t { opacity: 1; transform: none; }
+.archi-end.on .ae-rule i { transform: none; }
+.archi-end.on .ae-s, .archi-end.on .ae-tap { opacity: 1; }
+.archi-end.rm, .archi-end.rm * { transition-duration: 0.3s !important; transition-delay: 0s !important; }
+.pkb.pkb2 .pkb-plate.duo .pkb2-bmeta .archi-kind { line-height: 12px; padding: 0 5px; }   /* W1545 — on the duo plate's number row */

@@ -1,0 +1,3 @@
+name: boss_105_construct
+output:
+  dir: build

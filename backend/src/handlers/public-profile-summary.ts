@@ -150,6 +150,8 @@ const ARENA_TITLE_IDS = [
   'beyond_forbidden_one',
   // W1532 — "HIM." / "HER.": beat the Alchemist on floor 104 (a pair; the hunter wears one)
   'beyond_him', 'beyond_her',
+  // W1545 — beat the Architect on floor 105, the top of the tower (the name is a placeholder; the id stays)
+  'beyond_architect',
   // W1435 — "GOAT" (W1440; was "The Blood-Red"): 50 kills of The Gatewarden (Co-op Gate 1)
   'gate_blood_red',
   // legacy W257-era ids — accepted from pre-W266 clients still in the wild;

@@ -776,7 +776,7 @@ describe('POST /v1/leaderboard/submit -- weekly scoping (1z.33)', () => {
 // floor_best now reads 101 for a hunter who beat the two claimants. An older app (100 at most) cannot pull it back down,
 // and it is told 100 at most, so its W818 self-heal never fires; a 3.0.34+ app reads the true best from best_beyond.
 describe('POST /v1/leaderboard/submit -- floor 101 (W1344)', () => {
-  it('accepts floor_best 101, 102 (W1348, the King Black Dragon) and 103 (W1429, the Eternal Juggernaut), 104 (W1532, the Alchemist) and refuses 105', async () => {
+  it('accepts floor_best 101, 102 (W1348, the King Black Dragon) and 103 (W1429, the Eternal Juggernaut), 104 (W1532, the Alchemist), 105 (W1545, the Architect) and refuses 106', async () => {
     const ok = await handleLeaderboardSubmit(makeReq({ metric: 'floor_best', current_value: 101 }), makeEnv(makeDb({ current_value: 101, best_value: 101 })), session);
     expect(ok.status).toBe(200);
     const ok2 = await handleLeaderboardSubmit(makeReq({ metric: 'floor_best', current_value: 102 }), makeEnv(makeDb({ current_value: 102, best_value: 102 })), session);
@@ -791,7 +791,11 @@ describe('POST /v1/leaderboard/submit -- floor 101 (W1344)', () => {
     expect(ok4.status).toBe(200);
     const j4 = await ok4.json() as { current_value: number; best_value: number; best_beyond: number };
     expect([j4.current_value, j4.best_value, j4.best_beyond]).toEqual([100, 100, 104]);
-    const bad = await handleLeaderboardSubmit(makeReq({ metric: 'floor_best', current_value: 105 }), makeEnv(makeDb()), session);
+    const ok5 = await handleLeaderboardSubmit(makeReq({ metric: 'floor_best', current_value: 105 }), makeEnv(makeDb({ current_value: 105, best_value: 105 })), session);   // W1545
+    expect(ok5.status).toBe(200);
+    const j5 = await ok5.json() as { current_value: number; best_value: number; best_beyond: number };
+    expect([j5.current_value, j5.best_value, j5.best_beyond]).toEqual([100, 100, 105]);
+    const bad = await handleLeaderboardSubmit(makeReq({ metric: 'floor_best', current_value: 106 }), makeEnv(makeDb()), session);
     expect(bad.status).toBe(400);
   });
 

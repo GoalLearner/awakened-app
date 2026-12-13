@@ -242,6 +242,7 @@ const ARENA_TITLE_LABELS: Record<string, string> = {
   beyond_forbidden_one: 'The King',  // W1429 — floor 103, the Eternal Juggernaut; W1532 renamed from The Forbidden One to DEITY, W1535 to The King (owner 2026-12-11: the names of 101 and 103 swapped)
   beyond_him:         'HIM.',        // W1532 — floor 104, the Alchemist: a pair, the hunter picks one
   beyond_her:         'HER.',        // W1532 — the other half
+  beyond_architect:   'TOWERBREAKER', // W1545 — floor 105, the Architect, the top of the tower (a placeholder name: the owner picks; the id stays)
   gate_blood_red:     'GOAT',          // W1435 — 50 kills of The Gatewarden, Co-op Gate 1 (no floor: never suppressed); W1440 renamed from The Blood-Red
   // legacy W257-era ids — events from pre-W266 clients still validate
   asc_brawler:        'Brawler',
@@ -287,6 +288,7 @@ const ARENA_TITLE_FLOORS: Record<string, number> = {
   beyond_dragon_slayer: 100,   // W1348 — the same for floor 102 (the title's post can land before the board hears 102)
   beyond_forbidden_one: 100,   // W1429 — the same for floor 103
   beyond_him: 100, beyond_her: 100,   // W1532 — and floor 104
+  beyond_architect: 100,   // W1545 — and floor 105
 };
 
 // v3 Phase 1z.226A — verified streak milestone bands. Allowlist

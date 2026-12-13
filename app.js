@@ -15078,7 +15078,7 @@
   const ASCENT_DUO_FLOOR = 101;
   const ASCENT_DRAGON_FLOOR = 102;   // W1348 — floor 102, the King Black Dragon
   const ASCENT_JUGG_FLOOR = 103;   // W1428 — floor 103, the Eternal Juggernaut
-  const ASCENT_ALCH_FLOOR = 104, ASCENT_TOP = 104;   // W1525 — floor 104, the Alchemist; ASCENT_TOP = the tower's last floor
+  const ASCENT_ALCH_FLOOR = 104, ASCENT_TOP = 105;   // W1525 — floor 104, the Alchemist; ASCENT_TOP = the tower's last floor (W1545: 105, the Architect)
   function _ascentClampFloor(floor) { const f = floor | 0; return (f > ASCENT_FLOORS && f <= ASCENT_TOP) ? f : Math.min(ASCENT_FLOORS, Math.max(1, f)); }
   // A floor past the summit: more than one foe at once (the duo engine, N slots). 101 = two claimants, 102 = three heads.
   function _ascentIsDuo(floor) { const f = floor | 0; return f === ASCENT_DUO_FLOOR || f === ASCENT_DRAGON_FLOOR; }
@@ -15313,6 +15313,120 @@
       isAlchForm: true, formStage: st, form: F.name, formTag: F.tag || F.name, formKey: F.key, art: F.art || '' };
   }
 
+  // ── W1545 — FLOOR 105, THE ARCHITECT, the tower's final boss (owner 2026-12-13: "the battle mechanics is inspired by the
+  // boss smithy in Super Mario RPG ... make it as cinematic as possible"; his answers: all three acts, and Eternal Form is
+  // never stripped). The ideas are borrowed, never the names or the look: he drew every floor; the Alchemist filled them.
+  // One battle in three acts on floor 104's act machine (sess._alch with .archi set; every 105-only rule keys off .archi):
+  //  • ACT I, THE FOUNDRY: three spots on the duo engine: the Architect (the KEY member, open to blows from the start), his
+  //    Foundry (it never swings; it hardens) and a Construct's spot, empty at first. Every ARCHI_SPAWN_EVERY turns, while
+  //    the Foundry stands and the spot is empty, it casts a Construct there (a hard-hitting, frail soldier). Break the
+  //    Foundry and no more come; or ignore it and bring him down. His fall ends the act (the rest collapse).
+  //  • ACT II, THE TRUE FORM: the floor gives way. Two spots again: the Crown (the KEY) and the Frame. The Crown's one bar
+  //    never refills; every ARCHI_FORM_EVERY turns it takes another of four forms (a kind of foe each, so the ultimate a
+  //    hunter brings is the right answer to one of them): Siege (Strength, Ruin Shot, a HEAVY), Vault (Defense: it mends,
+  //    puts out burns, and unmakes your wards and boosts; Eternal Form is never touched), Oracle (Speed: hits hardest of
+  //    all, thin), Reliquary (a box opens on you: mostly curses). Knock the Frame down and the Crown is LOCKED in its form
+  //    until the Frame stands again (ARCHI_FRAME_DOWN turns later, burning: enraged). The Crown at ARCHI_BURN_AT ends the act.
+  //  • ACT III, BURNING: one foe on the 1v1 path, a fresh bar, ARCHI_GROW stronger every turn, Ruin Shot whenever it can.
+  //    Its fall wins the tower. He outlasts you at the turn cap (ARCHI_TURN_CAP): a loss.
+  const ASCENT_ARCHI_FLOOR = 105;
+  let ARCHI_POWER = 0.75;                  // Act I: each member's base = floor 100's power x ARCHI_POWER x its share
+  let ARCHI_SHARES = [0.55, 0.6, 0.5];     // the Architect, the Foundry, a Construct
+  let ARCHI_DEFM = [4.5, 1.2, 0.35];       // each member's defense (its bar) x this: the Architect stands long, a Construct is frail
+  let ARCHI_ATKM = [1.8, 0, 2.2];          // and its attack: the Foundry never swings
+  let ARCHI_SPAWN_EVERY = 3;               // a Construct every 3 turns while the Foundry stands (the first on turn 3)
+  let ARCHI_FORM_POWER = 1.17;             // Acts II-III (W1545 sim, the owner's hunter: 9.5% with Eternal Form, n 1,000): a third of floor 100's power x this, split by each form's shares
+  let ARCHI_CROWN_DEF = 6.0;               // the Crown's one bar is set by this share (whatever form it opens in)
+  let ARCHI_FORM_EVERY = 3;                // the Crown changes form every 3 turns (not while it is locked)
+  let ARCHI_FRAME_DOWN = 2, ARCHI_FRAME_RISE = 0.6;   // the Frame stays down 2 turns, then rises on 60% of its bar, burning
+  let ARCHI_BURN_AT = 0.25;                // the Crown at 25%: Act III
+  let ARCHI_GROW = 0.08;                   // Act III: +8% attack and edge a turn
+  let ARCHI_MEND = 0.04;                   // the Vault mends 4% of the Crown's bar a turn
+  let ARCHI_DOT = 1.0;
+  let ARCHI_TURN_CAP = 70;
+  let ARCHI_SHOW = 2.6;                    // the shown power (display only), as ALCH_SHOW
+  const ASCENT_ARCHI = [
+    { key: 'architect', name: 'The Architect', arch: 'sentinel',   kit: ['arcanebolt', 'siphon', 'manaward'], art: 'assets/arena/boss_105.webp', rage: '', fall: '' },
+    { key: 'foundry',   name: 'The Foundry',   arch: 'juggernaut', kit: ['stoke', 'harden'],                 art: 'assets/arena/boss_105_foundry.webp', rage: '', fall: '' },
+    { key: 'construct', name: 'Construct',     arch: 'aggressor',  kit: ['cleave', 'slash'],                  art: 'assets/arena/boss_105_construct.webp', rage: '', fall: '' },
+  ];
+  // The Crown's four forms (Act II). arch = the kind of foe it is (its label: Strength, Defense, Speed, Balanced).
+  let ARCHI_CROWNS = [
+    { key: 'siege',     name: 'Siege Crown',     arch: 'aggressor', art: 'assets/arena/boss_105_siege.webp',     atk: 0.80, def: 5.0, edge: 0.80, kit: ['cleave', 'sunder', 'ruinshot'] },
+    { key: 'vault',     name: 'Vault Crown',     arch: 'sentinel',  art: 'assets/arena/boss_105_vault.webp',     atk: 0.45, def: 8.0, edge: 0.60, kit: ['forcewave', 'manaward', 'unmake'], mend: true },
+    { key: 'oracle',    name: 'Oracle Crown',    arch: 'trickster', art: 'assets/arena/boss_105_oracle.webp',    atk: 0.95, def: 3.6, edge: 1.70, kit: ['arcanebolt', 'oathstrike', 'tumble'] },
+    { key: 'reliquary', name: 'Reliquary Crown', arch: 'balanced',  art: 'assets/arena/boss_105_reliquary.webp', atk: 0.60, def: 5.0, edge: 1.10, kit: ['flamearrow', 'snapshot', 'slash'], box: true },
+  ];
+  let ARCHI_FRAME = { key: 'frame', name: 'The Frame', arch: 'juggernaut', art: 'assets/arena/boss_105_frame.webp', atk: 0.45, def: 2.6, edge: 0.55, kit: ['forcewave', 'shatterhex', 'slash'] };
+  let ARCHI_BURN = { key: 'burning', name: 'Burning', tag: 'Burning', art: 'assets/arena/boss_105_burning.webp', atk: 0.62, def: 5.6, edge: 1.2, kit: ['cleave', 'sunder', 'slash', 'ruinshot'], ult: 'ruinshot' };
+  // The tuner's setter (Arena._battle.tune: the sim's knobs; never read by a real fight).
+  function _archiSet(k, v) {
+    switch (k) {
+      case 'ARCHI_POWER': ARCHI_POWER = v; break; case 'ARCHI_DEFM': ARCHI_DEFM = v.slice(); break; case 'ARCHI_ATKM': ARCHI_ATKM = v.slice(); break;
+      case 'ARCHI_SPAWN_EVERY': ARCHI_SPAWN_EVERY = v; break; case 'ARCHI_FORM_POWER': ARCHI_FORM_POWER = v; break; case 'ARCHI_CROWN_DEF': ARCHI_CROWN_DEF = v; break;
+      case 'ARCHI_FORM_EVERY': ARCHI_FORM_EVERY = v; break; case 'ARCHI_FRAME_DOWN': ARCHI_FRAME_DOWN = v; break; case 'ARCHI_FRAME_RISE': ARCHI_FRAME_RISE = v; break;
+      case 'ARCHI_BURN_AT': ARCHI_BURN_AT = v; break; case 'ARCHI_GROW': ARCHI_GROW = v; break; case 'ARCHI_MEND': ARCHI_MEND = v; break;
+      case 'ARCHI_DOT': ARCHI_DOT = v; break; case 'ARCHI_TURN_CAP': ARCHI_TURN_CAP = v; break; case 'ARCHI_SHOW': ARCHI_SHOW = v; break;
+    }
+  }
+  // The Reliquary's box: three curses and a gift (one in four).
+  const ARCHI_BOX = ['venom', 'rot', 'hex', 'elixir'];
+  // Every line he says. Same contract as ALCH_LINES ({ t: 'alch_line', key, i, text }, one tap-to-continue box each).
+  const ARCHI_LINES = {
+    name: 'The Architect',
+    taunt: 'I drew every floor of this tower. You are the last line I will erase.',
+    intro: ['So. The one who climbed my tower.', 'I drew every stair you bled on. Every beast you killed, I gave a room.', 'The Alchemist filled it. I built it. And what I build, I can unmake.', 'Come. Let me show you how a tower is made.'],
+    rematch: 'Back again. I have redrawn the plans.',
+    firstHit: 'You scratch the stone. The stone does not notice.',
+    spawn: ['From the mold. Cast, cooled, sent.', 'Another.', 'The Foundry never tires.'],
+    constructFalls: 'Rubble. I have more.',
+    foundryFalls: 'You broke my Foundry? Then I build with my own hands.',
+    act1End: ['Enough.', 'You want to see what holds this tower up? Look down.'],
+    act2: 'This is what I am. Every stone of it remembers you.',
+    crown: { siege: 'Siege. Hold your ground, if you can.', vault: 'Vault. Nothing you do will matter.', oracle: 'Oracle. I see your next move before you do.', reliquary: 'Reliquary. Open it. I dare you.' },
+    frameFalls: 'My frame... no matter. The crown holds.',
+    frameRise: 'The frame stands again. Burning.',
+    ruinShot: 'Ruin.',
+    box: { venom: 'Poison. How fitting.', rot: 'Your strength? I will take that back.', hex: 'Your armor was always mine.', elixir: 'A gift. Even I draw a wrong line.' },
+    act3: ['You broke every form I drew.', 'Then I will burn the plans. And you with them.'],
+    victory: ['The tower... is yours.', 'Build something better.'],
+    defeat: 'Erased. As every line must be.',
+    acts: ['Act I · The Foundry', 'Act II · The True Form', 'Act III · Burning'],
+    tips: ['Break the Foundry and the Constructs stop. Or ignore it and strike him down.', 'The Crown changes form every 3 turns. Knock down the Frame to lock it.', 'He grows stronger every turn. Finish it.'],
+    ribbon: 'FLOOR 105 · THE FINAL FLOOR',
+    defeatCard: 'The Architect Endures',
+    victoryCard: 'The Tower Is Yours',
+  };
+  // Act I: the Architect, his Foundry and a Construct's spot. Its power (the matchup's) is the three summed, shown x ARCHI_SHOW.
+  function _ascentArchi() {
+    const base0 = _ascentFloorPower(ASCENT_FLOORS) * ARCHI_POWER;
+    const members = ASCENT_ARCHI.map((d, i) => {
+      const a = ASCENT_ARCHETYPES[d.arch] || ASCENT_ARCHETYPES.balanced;
+      const base = base0 * (ARCHI_SHARES[i] || 1), per = base / 3;
+      const attack = per * a.atk * ARCHI_ATKM[i], defense = per * a.def * ARCHI_DEFM[i], edge = per * a.edge;
+      return { name: d.name, rankLabel: 'S', archetype: a.label, archKey: d.arch, kit: d.kit.slice(), art: d.art, rage: d.rage, fall: d.fall, duoKey: d.key, duoIdx: i,
+        attack, defense, edge, power: attack + defense + edge, floor: ASCENT_ARCHI_FLOOR, isBoss: true, isBot: true, alchKey: i === 0, archiKey: d.key };
+    });
+    const sum = (k) => members.reduce((t, m) => t + m[k], 0);
+    members.forEach((m) => { m.outPow = sum('power'); });   // the one-hit cliff reads the three together
+    const b = ASCENT_BOSSES[ASCENT_ARCHI_FLOOR];
+    return { name: b.name, taunt: b.taunt, rankLabel: 'S', archetype: 'Architect + Foundry', archKey: 'balanced',
+      attack: sum('attack'), defense: sum('defense'), edge: sum('edge'), power: sum('power') * ARCHI_SHOW, actOnePower: sum('power'), art: ASCENT_ARCHI[0].art,
+      floor: ASCENT_ARCHI_FLOOR, isBoss: true, isBot: true, isAlch: true, isArchi: true, _duo: members };
+  }
+  // A piece of him in Acts II-III: a Crown form, the Frame, or Burning. Each form's stats are its shares of a third of floor
+  // 100's power x ARCHI_FORM_POWER (grow: Act III's turns so far).
+  function _ascentArchiPart(F, extra) {
+    const per = _ascentFloorPower(ASCENT_FLOORS) * ARCHI_FORM_POWER / 3, g = 1 + ARCHI_GROW * Math.max(0, (extra && extra.grow) | 0);
+    const b = ASCENT_BOSSES[ASCENT_ARCHI_FLOOR], a = ASCENT_ARCHETYPES[F.arch] || ASCENT_ARCHETYPES.balanced;
+    const attack = per * F.atk * g, defense = per * F.def, edge = per * F.edge * g;
+    return { name: F.key === 'frame' ? F.name : b.name, taunt: b.taunt, rankLabel: 'S', archetype: F.arch ? a.label : F.name, archKey: F.arch || 'aggressor', kit: F.kit.slice(),
+      attack, defense, edge, power: attack + defense + edge, floor: ASCENT_ARCHI_FLOOR, isBoss: true, isBot: true,
+      isAlchForm: true, form: F.name, formTag: F.tag || F.name, formKey: F.key, art: F.art || '', archiKey: F.key, kind: F.arch ? a.label : '' };
+  }
+  // Act III's builder for the form engine (sess._jugg.build): Burning, grown by the act's turns.
+  function _ascentArchiBurn() { return _ascentArchiPart(ARCHI_BURN, { grow: 0 }); }
+
   // 10 bands of 10 floors, rank-tiered + themed.
   const ASCENT_BANDS = [
     { from: 1,  to: 10,  name: 'The Threshold',     tier: 'E' },
@@ -15365,6 +15479,7 @@
     102: { name: 'King Black Dragon',   arch: 'balanced',    taunt: 'Three heads. One fire. It has never gone out.' },   // W1348 — the three heads (ASCENT_DRAGON); no rhythm pattern
     103: { name: 'The Eternal Juggernaut', arch: 'juggernaut', taunt: 'Three seals hold me. Break them, and see what you have freed.' },   // W1428 — four forms (JUGG_FORMS); no rhythm pattern
     104: { name: 'The Alchemist', arch: 'balanced', taunt: 'Every beast on these floors came out of my vials.' },   // W1525 — three acts (ASCENT_ALCH, ALCH_FORMS); the taunt is ALCH_LINES.taunt
+    105: { name: 'The Architect', arch: 'balanced', taunt: 'I drew every floor of this tower. You are the last line I will erase.' },   // W1545 — the final floor (ASCENT_ARCHI, ARCHI_CROWNS)
   };
 
   // Procedural name pool for the 90 regular floors (stable per floor via
@@ -15419,6 +15534,9 @@
      blurb: 'Beat the Alchemist on floor 104.' }])
    .concat([{ id: 'beyond_her', name: 'HER.', kind: 'beyond', floor: 104, tier: 'beyond', pair: 104,
      blurb: 'Beat the Alchemist on floor 104.' }])
+   // W1545 — floor 105's title: the top of the tower. TOWERBREAKER is a placeholder (the owner names it); the id stays.
+   .concat([{ id: 'beyond_architect', name: 'TOWERBREAKER', kind: 'beyond', floor: 105, tier: 'beyond',
+     blurb: 'Beat the Architect on floor 105, the top of the tower.' }])
    // W1435 — owner 2026-12-03: "50 kills is enough for title: The Blood-Red" (Co-op Gate 1, The Gatewarden).
    // W1440 — renamed (owner, same night: "Change the title to GOAT actually"); the id stays, so grants and the server's list hold.
    .concat([{ id: 'gate_blood_red', name: 'GOAT', kind: 'gate', gate: 1, kills: 50, tier: 'beyond',
@@ -15724,6 +15842,7 @@
     if (_ascentIsDuo(f)) return _ascentMulti(f);
     if (f === ASCENT_JUGG_FLOOR) return _ascentJugg(1);   // W1428 — the Juggernaut, Dormant
     if (f === ASCENT_ALCH_FLOOR) return _ascentAlch();    // W1525 — the Alchemist and his Brutes (Act I)
+    if (f === ASCENT_ARCHI_FLOOR) return _ascentArchi();   // W1545 — the Architect, his Foundry (Act I)
     const band  = _ascentBandFor(f);
     const power = _ascentFloorPower(f);
     let name, archKey;
@@ -16213,6 +16332,10 @@
     alchharden:  { name: 'Harden',          gl: 'shield', power: 0,    acc: 1,    cd: 2, fx: { t: 'defUp', kind: 'harden', mag: -0.40, dur: 2 }, desc: 'His skin sets hard: he takes 40% less (2t).' },
     handflurry:  { name: 'Flurry',          gl: 'sword',  power: 0.35, acc: 0.92, hits: 4, cd: 2, desc: 'Four hands at once.' },
     lastvial:    { name: 'The Last Vial',   gl: 'magic',  power: 2.4,  acc: 0.92, cd: 4, desc: 'Everything he made, in one blow.' },
+    // W1545 — floor 105. Ruin Shot = a HEAVY (a guard, a dodge or a Surge parry answers it); Unmake = the Vault's curse.
+    ruinshot:    { name: 'Ruin Shot',       gl: 'burst',  power: 3.6,  acc: 0.92, cd: 4, desc: 'Everything he built, fired at you.' },
+    stoke:       { name: 'Stoke',           gl: 'shield', power: 0,    acc: 1,    cd: 0, still: true, stillText: 'stokes its fire.', desc: 'The Foundry stokes its fire.' },
+    unmake:      { name: 'Unmake',          gl: 'magic',  power: 0.8,  acc: 0.95, cd: 2, fx: { t: 'defDown', kind: 'unmake', mag: 0.2, dur: 2 }, desc: 'Your armor comes apart (2t).' },
   };
   // W1428 — the Juggernaut's two moves outside its kit: the Dormant form's still turn and the Chain Flail that follows
   // every move of its last two forms.
@@ -16415,7 +16538,7 @@
   // Called at every foe-death check: if this is the masked First Awakened, unbind
   // it instead of ending the fight. Returns true if it advanced (don't win yet).
   function _arMaybeAdvancePhase(sess, events) {
-    if (sess._alch) return _arAlchRise(sess, events);           // W1525 — floor 104: Act II's end is Act III's fresh bar
+    if (sess._alch) return sess._alch.archi ? false : _arAlchRise(sess, events);   // W1525 — floor 104: Act II's end is Act III's fresh bar (W1545: 105's Act III falling wins)
     if (sess._faPhase >= 2) return false;                       // already unbound
     if (!sess.m.bot || !sess.m.bot._phase2) return false;       // not the two-phase boss
     _arEnterPhase2(sess);
@@ -16500,11 +16623,11 @@
   }
 
   // ── W1525 — floor 104's hooks (every one keys off sess._alch) ──
-  function _arTurnCap(sess) { return (sess && sess._alch) ? ALCH_TURN_CAP : _BATTLE_TURN_CAP; }
+  function _arTurnCap(sess) { return (sess && sess._alch) ? (sess._alch.archi ? ARCHI_TURN_CAP : ALCH_TURN_CAP) : _BATTLE_TURN_CAP; }   // W1545
   // His lines: one event per line ({ t: 'alch_line', key, i, text }); i picks one line of a list.
   function _arAlchLines(sess, events, key, i, text) {
     if (!events) return;
-    const L = ALCH_LINES[key];
+    const L = _alchL(sess)[key];
     const list = text != null ? [text] : Array.isArray(L) ? (i != null ? [L[i]] : L) : [L];
     list.forEach((tx, k) => { if (tx) events.push({ side: 'b', t: 'alch_line', key, i: i != null ? i : k, text: tx }); });
   }
@@ -16512,7 +16635,7 @@
   // Shield guard, a 0.7 share that never made the Brutes worth a blow). Is slot i the Alchemist while a Brute still stands?
   // Then he cannot be targeted (arenaSetTarget, the default target, the sim) or harmed (a riposte, a reflected curse).
   function _arAlchWalled(sess, i) {
-    if (!sess || !sess._alch || sess._alch.act !== 1 || !sess._duo || !sess.foes || !sess.foes[i]) return false;
+    if (!sess || !sess._alch || sess._alch.act !== 1 || sess._alch.archi || !sess._duo || !sess.foes || !sess.foes[i]) return false;   // W1545 — no wall on 105
     const b = i === sess._fi ? sess.m.bot : sess.foes[i].bot;
     return !!(b && b.alchKey) && sess.foes.some((s, k) => k !== i && !s.dead);
   }
@@ -16557,6 +16680,7 @@
   // Act I → Act II at the end of the Alchemist's last turn: one foe on the 1v1 path (the Venom Form, a full bar); the
   // hunter keeps health, afflictions, cooldowns and Surge. needEnd: the duo turn ran no end of turn (every slot was down).
   function _arAlchAct2(sess, events, needEnd) {
+    if (_arArchi(sess)) { _arArchiNext(sess, events, needEnd); return; }   // W1545 — floor 105: II (the true form) or III (Burning)
     const A = sess._alch;
     A.toAct2 = false; A.act = 2; A.actStart = sess.turn;   // the turn counter has moved on: this is Act II's first turn
     A.act1Turns = sess.turn - 1;   // W1537 — Act I's length (the sim reports it)
@@ -16598,6 +16722,7 @@
   // The end of every floor-104 turn: his first-hit line, the vial at the start of an act's second turn, his last words.
   function _arAlchAfterTurn(sess, events) {
     const A = sess._alch; if (!A) return;
+    if (A.archi) { _arArchiAfterTurn(sess, events); return; }   // W1545 — floor 105
     if (!A.hit) {
       const k = events.findIndex((e) => e.side === 'p' && e.t === 'hit' && (A.act > 1 || e.fi === 0 || (e.fi == null && sess._fi === 0)));
       if (k !== -1) { A.hit = true; const tmp = []; _arAlchLines(sess, tmp, 'firstHit'); events.splice(k + 1, 0, ...tmp); }
@@ -16611,6 +16736,207 @@
     const pre = ALCH_LINES.vialOfferPrefix[A.offers - 1] || '';
     _arAlchLines(sess, events, 'vialOffer', A.offers - 1, (pre ? pre + ' ' : '') + ALCH_LINES.vialOffer);
     events.push({ side: 'b', t: 'vial_offer', act: A.act, n: A.offers, card: ALCH_LINES.vialCard, text: ALCH_LINES.vialCard });
+  }
+  // ── W1545 — floor 105's hooks (every one keys off sess._alch.archi; floor 104's act machine carries the rest) ──
+  function _arArchi(sess) { return !!(sess && sess._alch && sess._alch.archi); }
+  function _alchL(sess) { return _arArchi(sess) ? ARCHI_LINES : ALCH_LINES; }
+  // Run fn with slot i loaded (its fields are the session's), then put the loaded slot back.
+  function _arArchiOn(sess, i, fn) { const back = sess._fi; _arDuoLoad(sess, i); try { fn(); } finally { _arDuoLoad(sess, back); } }
+  function _arArchiSlotInfo(b) { return { name: b.name, art: b.art || '', duoKey: b.duoKey, tag: String(b.formTag || b.form || b.name || ''), kind: b.kind || '' }; }
+  // Act I and Act II: a piece that is not the key fell (a Construct, the Foundry, the Frame). No enrage: he does not care.
+  function _arArchiPartFell(sess, i, events) {
+    const A = sess._alch, X = A.archi, b = sess.m.bot, k = b.duoKey;
+    const down = A.act === 2 && k === 'frame';
+    if (events) events.push({ side: 'b', t: 'fall', fi: i, name: b.name, line: '', last: false, down, text: esc(b.name) + (down ? ' is knocked down.' : ' falls.') });
+    if (k === 'foundry') _arAlchLines(sess, events, 'foundryFalls');
+    else if (k === 'construct' && !X.saidConstruct) { X.saidConstruct = true; _arAlchLines(sess, events, 'constructFalls'); }
+    else if (down) {
+      X.frameUpAt = sess.turn + 1 + ARCHI_FRAME_DOWN; X.downs = (X.downs | 0) + 1;   // down through the next ARCHI_FRAME_DOWN whole turns
+      if (!X.saidFrame) { X.saidFrame = true; _arAlchLines(sess, events, 'frameFalls'); }
+      if (events) events.push({ side: 'b', t: 'crown_lock', fi: 0, turns: ARCHI_FRAME_DOWN, text: 'The Crown is locked in its form.' });
+    }
+    if (sess.target === i) sess.target = _arDuoFirstOpen(sess);
+    return true;
+  }
+  // The key fell: the Architect (Act I) or the Crown (Act II). The rest collapse with him; the next act waits for the end
+  // of this turn (_arArchiNext).
+  function _arArchiKeyFell(sess, i, events) {
+    const A = sess._alch;
+    if (events) events.push({ side: 'b', t: 'fall', fi: i, name: sess.m.bot.name, line: '', last: false, key: true, act: A.act, text: esc(sess.m.bot.name) + (A.act === 1 ? ' falls.' : ' breaks.') });
+    sess.foes.forEach((s, k) => {
+      if (k === i || s.dead) return;
+      s.dead = true; s._bNext = null;
+      if (events) events.push({ side: 'b', t: 'fall', fi: k, name: s.bot.name, line: '', last: false, collapse: true, act: A.act, text: esc(s.bot.name) + ' collapses.' });
+    });
+    if (A.act === 1) _arAlchLines(sess, events, 'act1End', 0);
+    A.toAct2 = true;
+    return true;
+  }
+  // Act II's end without a kill: the Crown at ARCHI_BURN_AT. Its blow stops there (nothing it carried below is kept).
+  function _arArchiBurnCheck(sess, events) {
+    const A = sess._alch; if (!A || A.act !== 2 || A.toAct2 || sess.done) return;
+    const c = _arDuoSlot(sess, 0);
+    if (c.dead || c.bHP > c.bMax * ARCHI_BURN_AT + 1e-9) return;
+    sess.foes.forEach((s, k) => { s.dead = true; s._bNext = null; });
+    A.toAct2 = true; A.burnAt = sess.turn;
+  }
+  // Into the next act at the end of the turn that ended this one: Act I → II (the true form: the Crown and the Frame, two
+  // spots on the duo engine), Act II → III (Burning: one foe on the 1v1 path, a fresh bar). The hunter keeps health,
+  // afflictions, cooldowns and Surge. needEnd: the duo turn ran no end of turn (every slot was down).
+  function _arArchiNext(sess, events, needEnd) {
+    const A = sess._alch, X = A.archi;
+    A.toAct2 = false;
+    _arDuoStore(sess);
+    if (A.act === 1) {
+      A.act = 2; A.actStart = sess.turn; A.act1Turns = sess.turn - 1;
+      const F = ARCHI_CROWNS[Math.floor(sess.rng() * ARCHI_CROWNS.length)];
+      const crown = Object.assign(_ascentArchiPart(F), { alchKey: true, duoKey: 'crown', duoIdx: 0 });
+      const frame = Object.assign(_ascentArchiPart(ARCHI_FRAME), { duoKey: 'frame', duoIdx: 1, rage: '', fall: '' });
+      crown.outPow = frame.outPow = crown.power + frame.power;
+      sess._duo = true;
+      sess.m.bot = crown;
+      sess.foeArch = crown.archKey;
+      sess.eff = _arenaEffectiveness(sess.playerArch, crown.archKey); sess.pEff = sess.eff.mult;
+      sess.bEff = _arenaEffectiveness(crown.archKey, sess.playerArch).mult;
+      sess.bCrit = _arenaSideOdds(crown).crit; sess.bAccB = _arAccBonusOf(crown);
+      sess.bMax = _arenaMaxHP({ defense: _ascentFloorPower(ASCENT_FLOORS) * ARCHI_FORM_POWER / 3 * ARCHI_CROWN_DEF }); sess.bHP = sess.bMax;
+      sess.bS = _arBlankStatus(); sess.bcd = {}; sess._bNext = null;
+      sess.bMoves = _arDuoKit(crown);
+      sess.foes = [{ dead: false, enraged: false }, _arFoeSlot(sess, frame)];
+      sess._fi = 0; _arDuoStore(sess);
+      sess.target = 0;
+      X.form = F.key; X.formAt = sess.turn + ARCHI_FORM_EVERY; X.formSince = sess.turn; X.seen = {}; X.forms = [F.key]; X.frameUpAt = 0;
+      if (events) events.push({ side: 'b', t: 'act', act: 2, title: ARCHI_LINES.acts[1], tip: ARCHI_LINES.tips[1], stage: 1, form: F.name, formKey: F.key, tag: F.name, kind: crown.kind, art: F.art, name: crown.name,
+        bHP: sess.bHP, bMax: sess.bMax, pHP: sess.pHP, pMax: sess.pMax, archi: true, duo: [_arArchiSlotInfo(crown), _arArchiSlotInfo(frame)], frameHP: sess.foes[1].bHP, frameMax: sess.foes[1].bMax,
+        text: ARCHI_LINES.acts[1] + '. The floor gives way.' });
+      _arAlchLines(sess, events, 'act1End', 1);
+      _arAlchLines(sess, events, 'act2');
+      if (needEnd) _arEndTurn(sess, events);
+      if (!sess.done) { _arArchiArrive(sess, F, events); _arDuoPrime(sess); _arDuoLoad(sess, sess.target); }
+      return;
+    }
+    // Act II → III
+    const prevMax = sess.bMax;
+    A.act = 3; A.actStart = sess.turn; A.act2Turns = sess.turn - (A.act1Turns | 0) - 1;
+    sess._duo = false; sess._duoEnded = true;   // the slots stay (the screen reads them); the engine is 1v1 from here
+    const bot = _ascentArchiBurn();
+    sess.m.bot = bot;
+    sess.foeArch = bot.archKey;
+    sess.eff = _arenaEffectiveness(sess.playerArch, bot.archKey); sess.pEff = sess.eff.mult;
+    sess.bEff = _arenaEffectiveness(bot.archKey, sess.playerArch).mult;
+    sess.bCrit = _arenaSideOdds(bot).crit; sess.bAccB = _arAccBonusOf(bot);
+    sess.bMax = _arenaMaxHP(bot); sess.bHP = sess.bMax;
+    sess.bS = _arBlankStatus(); sess.bcd = {}; sess._bNext = null;
+    sess._jugg = { stage: 1, forms: [ARCHI_BURN], steps: [], build: _ascentArchiBurn, dot: ARCHI_DOT };
+    sess.bMoves = ARCHI_BURN.kit.map((id) => Object.assign({ id }, ARENA_MOVE_LIB[id]));
+    if (events) events.push({ side: 'b', t: 'act', act: 3, prevMax, title: ARCHI_LINES.acts[2], tip: ARCHI_LINES.tips[2], stage: 1, form: ARCHI_BURN.name, formKey: 'burning', tag: ARCHI_BURN.tag, art: ARCHI_BURN.art, name: bot.name,
+      bHP: sess.bHP, bMax: sess.bMax, pHP: sess.pHP, pMax: sess.pMax, archi: true, text: ARCHI_LINES.acts[2] + '. ' + esc(bot.name) + ' burns.' });
+    _arAlchLines(sess, events, 'act3');
+    if (needEnd) _arEndTurn(sess, events);
+    if (!sess.done) _arPrimeIntent(sess);
+  }
+  // A Crown form arrives (Act II's first, or a change): the Vault unmakes your wards and boosts (never Eternal Form, a
+  // flag and not a mod); the Reliquary opens its box on you (one of four: three curses, a gift).
+  function _arArchiArrive(sess, F, events) {
+    const X = sess._alch.archi;
+    if (!X.seen[F.key]) { X.seen[F.key] = true; _arAlchLines(sess, events, 'crown', null, ARCHI_LINES.crown[F.key]); }
+    if (F.mend) _arArchiUnmake(sess, events);
+    if (F.box) {
+      const kind = ARCHI_BOX[Math.floor(sess.rng() * ARCHI_BOX.length)];
+      let text = '';
+      if (kind === 'elixir') {
+        const amt = Math.max(0, Math.min(sess.pMax - sess.pHP, Math.round(sess.pMax * VIAL_HEAL)));
+        sess.pHP += amt; _arPushMod(sess.pS, 'atk', 'elixir', VIAL_ATK, VIAL_DUR);
+        text = 'The box holds an elixir: you heal ' + amt + ' and hit harder.';
+      } else if (kind === 'venom') { _arVenomOn(sess, VIAL_DUR, null); text = 'The box spills venom on you. Nothing washes it out.'; }
+      else if (kind === 'rot') { _arPushMod(sess.pS, 'atk', 'rot', -VIAL_ROT, VIAL_DUR); text = 'Rot: your strength drains away.'; }
+      else { _arPushMod(sess.pS, 'def', 'hex', VIAL_ROT, VIAL_DUR); text = 'A hex: you take more from every blow.'; }
+      X.boxes = (X.boxes || []).concat([kind]);
+      if (events) { events.push({ side: 'b', t: 'box', fi: 0, kind, pHP: sess.pHP, text }); _arAlchLines(sess, events, 'box', null, ARCHI_LINES.box[kind]); }
+    }
+  }
+  // The Vault's unmaking: your attack boosts, guards, wards and dodges go (Eternal Form stays: it is not a mod).
+  function _arArchiUnmake(sess, events) {
+    const n0 = sess.pS.mods.length;
+    sess.pS.mods = sess.pS.mods.filter((x) => !((x.k === 'atk' && x.mag > 0) || (x.k === 'def' && x.mag < 0) || x.k === 'dodge'));
+    const had = n0 !== sess.pS.mods.length || sess.pS.guard > 0;
+    sess.pS.guard = 0;
+    if (events) events.push({ side: 'b', t: 'unmake', fi: 0, had, text: had ? 'The Vault unmakes your wards.' : 'The Vault seals itself.' });
+  }
+  // The end of every floor-105 turn: his first-hit line; Act I casts Constructs; Act II rights the Frame, changes the
+  // Crown and mends the Vault; Act III burns hotter; his last words.
+  function _arArchiAfterTurn(sess, events) {
+    const A = sess._alch, X = A.archi;
+    if (!A.hit) {
+      const k = events.findIndex((e) => e.side === 'p' && e.t === 'hit' && (A.act > 1 || e.fi === 0 || (e.fi == null && sess._fi === 0)));
+      if (k !== -1) { A.hit = true; const tmp = []; _arAlchLines(sess, tmp, 'firstHit'); events.splice(k + 1, 0, ...tmp); }
+    }
+    if (sess.done) { _arAlchLines(sess, events, sess.won ? 'victory' : 'defeat'); return; }
+    if (A.toAct2) return;
+    const t = sess.turn - 1;   // the turn that just ended
+    if (A.act === 1 && sess._duo) {
+      const fd = sess.foes[1], cs = sess.foes[2];
+      if (fd && cs && !fd.dead && cs.dead && t >= ARCHI_SPAWN_EVERY && (t % ARCHI_SPAWN_EVERY) === 0) {
+        _arArchiOn(sess, 2, () => { sess.bHP = sess.bMax; sess.bS = _arBlankStatus(); sess.bcd = {}; sess._bNext = null; });
+        cs.dead = false; cs.enraged = false; cs.unborn = false;
+        _arArchiOn(sess, 2, () => { sess._bNext = _arenaFoePick(sess); });
+        X.spawns = (X.spawns | 0) + 1;
+        events.push({ side: 'b', t: 'spawn', fi: 2, name: cs.bot.name, bHP: cs.bHP, bMax: cs.bMax, art: cs.bot.art, n: X.spawns, text: 'The Foundry casts a Construct.' });
+        if (X.spawns <= ARCHI_LINES.spawn.length) _arAlchLines(sess, events, 'spawn', X.spawns - 1);
+        if (!_arDuoCanTarget(sess, sess.target)) { sess.target = _arDuoFirstOpen(sess); _arDuoLoad(sess, sess.target); }
+      }
+      return;
+    }
+    if (A.act === 2 && sess._duo) {
+      const fr = sess.foes[1];
+      if (fr && fr.dead && X.frameUpAt && sess.turn >= X.frameUpAt) {   // the Frame stands again, burning
+        X.frameUpAt = 0;
+        _arArchiOn(sess, 1, () => { sess.bHP = Math.round(sess.bMax * ARCHI_FRAME_RISE); sess.bS = _arBlankStatus(); sess.bcd = {}; sess._bNext = null; });
+        fr.dead = false;
+        if (sess._fi === 1) _arDuoLoad(sess, 0);
+        _arDuoEnrage(sess, 1, null, true);
+        _arArchiOn(sess, 1, () => { sess._bNext = _arenaFoePick(sess); });
+        events.push({ side: 'b', t: 'spawn', fi: 1, rise: true, name: fr.bot.name, bHP: fr.bHP, bMax: fr.bMax, art: fr.bot.art, text: 'The Frame stands again, burning.' });
+        if (!X.saidRise) { X.saidRise = true; _arAlchLines(sess, events, 'frameRise'); }
+        events.push({ side: 'b', t: 'crown_lock', fi: 0, turns: 0, open: true, text: 'The Crown is free to change.' });
+      }
+      const F0 = ARCHI_CROWNS.find((F) => F.key === X.form) || ARCHI_CROWNS[0];
+      if (F0.mend) {   // the Vault mends and puts out what burns on it
+        _arArchiOn(sess, 0, () => {
+          const amt = Math.max(0, Math.min(sess.bMax - sess.bHP, Math.round(sess.bMax * ARCHI_MEND)));
+          sess.bHP += amt; sess.bS.mods = sess.bS.mods.filter((x) => x.k !== 'dot');
+          if (amt > 0) events.push({ side: 'b', t: 'mend', fi: 0, amt, bHP: sess.bHP, bMax: sess.bMax, text: 'The Vault mends ' + amt + '.' });
+        });
+        if (((sess.turn - X.formSince) | 0) % 2 === 0) _arArchiUnmake(sess, events);
+      }
+      if (sess.turn >= X.formAt) {
+        if (fr && fr.dead) X.formAt = sess.turn + 1;   // locked while the Frame is down
+        else {
+          const pool = ARCHI_CROWNS.filter((F) => F.key !== X.form), F = pool[Math.floor(sess.rng() * pool.length)];
+          _arArchiOn(sess, 0, () => {
+            const keep = { bHP: sess.bHP, bMax: sess.bMax };
+            const nb = Object.assign(_ascentArchiPart(F), { alchKey: true, duoKey: 'crown', duoIdx: 0, outPow: sess.m.bot.outPow });
+            sess.m.bot = nb; sess.foeArch = nb.archKey;
+            sess.eff = _arenaEffectiveness(sess.playerArch, nb.archKey); sess.pEff = sess.eff.mult;
+            sess.bEff = _arenaEffectiveness(nb.archKey, sess.playerArch).mult;
+            sess.bCrit = _arenaSideOdds(nb).crit; sess.bAccB = _arAccBonusOf(nb);
+            sess.bMoves = _arDuoKit(nb); sess.bcd = {}; sess.bHP = keep.bHP; sess.bMax = keep.bMax;
+            sess.bS.mods = sess.bS.mods.filter((x) => x.k === 'dot' || x.mag > 0 && x.k !== 'atk'); sess.bS.guard = 0;   // its stance goes with the old form; what you lit on it stays
+            sess._bNext = _arenaFoePick(sess);
+            events.push({ side: 'b', t: 'crown', fi: 0, form: F.name, formKey: F.key, tag: F.name, kind: nb.kind, art: F.art, name: nb.name, bHP: sess.bHP, bMax: sess.bMax, text: 'The Crown turns: ' + F.name + '.' });
+          });
+          X.form = F.key; X.formAt = sess.turn + ARCHI_FORM_EVERY; X.formSince = sess.turn; X.forms.push(F.key);
+          _arArchiArrive(sess, F, events);
+        }
+      }
+      return;
+    }
+    if (A.act === 3 && !sess._duo) {   // Burning: hotter every turn
+      const g = Math.max(0, sess.turn - A.actStart), nb = _ascentArchiPart(ARCHI_BURN, { grow: g });
+      sess.m.bot = Object.assign({}, sess.m.bot, { attack: nb.attack, edge: nb.edge, power: nb.power });
+      sess.bCrit = _arenaSideOdds(sess.m.bot).crit;
+      if (g > 0 && g % 3 === 0) events.push({ side: 'b', t: 'grow', g, text: esc(sess.m.bot.name) + ' burns hotter.' });
+    }
   }
   // THE VIALS (exported): is a pick waiting, and pick one (0-2). The effect lands at once; no turn is spent.
   function arenaVialPending(sess) { return !!(sess && sess._vials && sess._vials.pending && !sess.done); }
@@ -17002,6 +17328,7 @@
     const atkName = side === 'p' ? 'You' : esc(sess.m.bot.name);
     const defName = side === 'p' ? esc(sess.m.bot.name) : 'You';
     if (side === 'p' && sess._alch && _arAlchWalled(sess, sess._fi)) return;   // W1537 — behind his Brutes he takes nothing (a riposte included)
+    if (side === 'b' && move && move.id === 'ruinshot' && _arArchi(sess) && !(atkS.stun > 0) && !sess._alch.archi.ruinSaid) { sess._alch.archi.ruinSaid = true; _arAlchLines(sess, events, 'ruinShot'); }   // W1545
     if (atkS.stun > 0) { atkS.stun -= 1; events.push({ side, t: 'stun', text: atkName + ' — stunned, can\'t move.' }); return; }   // W233 flinch: decrement when the skipped action occurs
     // W1139 — the read: a parried / sidestepped / warded foe move finds nothing (no damage, no fx). A parried HEAVY
     // is answered with a riposte, which runs through this same pipeline (caps bind) and then the foe's move is over.
@@ -17013,7 +17340,7 @@
       if (ctr.kind !== 'ward' && ctr.word === 'HEAVY') _arExecMove(sess, 'p', _arRiposteMove(sess), events);
       return;
     }
-    if (move.still) { events.push({ side, t: 'still', text: atkName + ' does not stir.' }); return; }   // W1428 — the Dormant Juggernaut rests
+    if (move.still) { events.push({ side, t: 'still', text: atkName + ' ' + (move.stillText || 'does not stir.') }); return; }   // W1428 — the Dormant Juggernaut rests
     const noStance = !!(ctr && side === 'p' && (ctr.kind === 'parry' || ctr.kind === 'sidestep' || ctr.kind === 'ward'));
     const power = move.power || 0;
     const pierce = !!move.pierce;   // W1168 — Storm of Blades: no brace / ward, no guard block, no dodge
@@ -17929,9 +18256,11 @@
     sess._pattern = null;
     sess._dragon = !!m.bot.isDragon;   // W1348 — floor 102: three heads and the dragonfire
     if (m.bot.isAlch) sess._alch = { act: 1, actStart: 1, offered: {}, offers: 0, hit: false, toAct2: false };   // W1525 — floor 104, Act I
+    if (m.bot.isArchi) sess._alch.archi = { spawns: 0, seen: {}, forms: [], formSince: 0 };   // W1545 — floor 105, Act I
     sess.foes = [{ dead: false, enraged: false }].concat(members.slice(1).map((b) => _arFoeSlot(sess, b)));
     sess._fi = 0;
     _arDuoStore(sess);
+    if (sess._alch && sess._alch.archi && sess.foes[2]) { const c = sess.foes[2]; c.dead = true; c.bHP = 0; c.unborn = true; }   // W1545 — the Construct's spot starts empty
     sess.target = _arDuoFirstOpen(sess);   // W1537 — floor 104: a Brute (the Alchemist is behind them); elsewhere 0
     _arDuoLoad(sess, sess.target);
     return sess;
@@ -17983,7 +18312,8 @@
     const i = sess._fi, sl = sess.foes[i];
     if (!sl.dead) {
       sl.dead = true; sess.bHP = 0; sess._bNext = null;
-      if (sess._alch && sess._alch.act === 1 && sess.m.bot.alchKey) return _arAlchKeyFell(sess, i, events);   // W1525 — the key member: Act I ends
+      if (sess._alch && sess._alch.act === 1 && sess.m.bot.alchKey && !sess._alch.archi) return _arAlchKeyFell(sess, i, events);   // W1525 — the key member: Act I ends
+      if (_arArchi(sess)) return sess.m.bot.alchKey ? _arArchiKeyFell(sess, i, events) : _arArchiPartFell(sess, i, events);   // W1545 — floor 105
       const live = sess.foes.map((s, k) => k).filter((k) => k !== i && !sess.foes[k].dead), last = !live.length;   // W1348 — N monsters
       if (events) events.push({ side: 'b', t: 'fall', fi: i, name: sess.m.bot.name, line: sess.m.bot.fall || '', last, text: esc(sess.m.bot.name) + ' falls.' });   // line: its last words
       if (!last) { live.forEach((j, n) => _arDuoEnrage(sess, j, events, n > 0)); if (sess.target === i) sess.target = live.find((j) => !_arAlchWalled(sess, j)); }   // one ENRAGED beat (the rest are quiet) · W1537 — never onto the walled Alchemist
@@ -18139,6 +18469,7 @@
       if (sess._alch) events.push({ side: 'b', t: 'outlast', text: esc(sess.m.bot.name) + ' outlasts you.' });
       sess.done = true;
     }
+    if (_arArchi(sess) && !sess.done) _arArchiBurnCheck(sess, events);   // W1545 — the Crown at a quarter: Act III
     const toAct2 = !!(sess._alch && sess._alch.toAct2 && !sess.done);   // W1525 — every slot is down; the slot loaded is the Alchemist's
     if (!sess.done && !toAct2) {
       if (!_arDuoCanTarget(sess, sess.target)) sess.target = _arDuoFirstOpen(sess);   // W1537
@@ -18259,7 +18590,7 @@
   function ascentFloorInfo(floor) {
     const st = getAscentState();
     const f  = _ascentClampFloor(floor);   // W1344 — 101 by its number
-    if (_ascentIsBeyond(f)) return { floor: f, band: _ascentBandFor(f), isBoss: true, isBeyond: true, isDuo: _ascentIsDuo(f), isDragon: f === ASCENT_DRAGON_FLOOR, isJugg: f === ASCENT_JUGG_FLOOR, isAlch: f === ASCENT_ALCH_FLOOR, opponent: _ascentOpponent(f),   // W1428 — isBeyond · W1525 — isAlch
+    if (_ascentIsBeyond(f)) return { floor: f, band: _ascentBandFor(f), isBoss: true, isBeyond: true, isDuo: _ascentIsDuo(f), isDragon: f === ASCENT_DRAGON_FLOOR, isJugg: f === ASCENT_JUGG_FLOOR, isAlch: f === ASCENT_ALCH_FLOOR || f === ASCENT_ARCHI_FLOOR, isArchi: f === ASCENT_ARCHI_FLOOR, opponent: _ascentOpponent(f),   // W1428 — isBeyond · W1525 — isAlch
       cleared: (st.beyondCleared | 0) >= f, current: false, locked: !_ascentBeyondOpen(f, st) };   // W1348 — 102 opens once 101 is beaten
     return {
       floor: f, band: _ascentBandFor(f), isBoss: _ascentIsBoss(f),
@@ -19110,6 +19441,7 @@
     let enr = 0, enrWon = 0;   // W1344 — the duo's enrage
     const alchAct = [0, 0, 0], alchVials = {}; let alchOut = 0;   // W1525 — floor 104: the act each fight ended in, the vials drawn, the fights he outlasted
     const alchAct1 = [], alchBrutes = [];   // W1537 — floor 104: Act I's length (fights that got past it), the turn the second Brute fell
+    const archSpawns = [], archAct2 = [], archForms = [], archDowns = [], archBox = {}, archWinTurns = [];   // W1545 — floor 105
     for (let i = 0; i < n; i++) {
       const opp = _ascentOpponent(floor);
       (opp._duo || [opp]).forEach((o) => {   // W1344 — on floor 101 the knobs apply to each monster
@@ -19191,7 +19523,7 @@
         if (!_evs) break;
         if (opts.trace && i === 0) opts.trace.push({ turn: sess.turn - 1, form: sess._jugg ? sess._jugg.stage : 0, pHP: Math.round(sess.pHP), pMax: sess.pMax, bHP: Math.round(sess.bHP), bMax: sess.bMax, ev: _evs.map((e) => e.text).join(' | ') });   // W1428 — dev: the first fight, turn by turn
         if (sess._duo && !sess._firstFall && sess.foes.some((s) => s.dead)) sess._firstFall = sess.turn - 1;   // W1344
-        if (sess._alch && !sess._brutesAt && sess.foes && sess.foes[1].dead && sess.foes[2].dead) sess._brutesAt = sess.turn - 1;   // W1537 — both Brutes down
+        if (sess._alch && !sess._alch.archi && !sess._brutesAt && sess.foes && sess.foes[1].dead && sess.foes[2].dead) sess._brutesAt = sess.turn - 1;   // W1537 — both Brutes down
         if (sess._lastRead) { sess._readN = (sess._readN || 0) + 1; if (sess._lastRead === 'parry' || sess._lastRead === 'sidestep') sess._parryN = (sess._parryN || 0) + 1; }
       }
       readTurns += sess._readN || 0; parryTurns += sess._parryN || 0; sgTurns += sess._sgN || 0;
@@ -19200,6 +19532,7 @@
       if (sess.won) { wins++; if (bhp.bHP <= 0) koWins++; else toWins++; }
       if (sess._duo) { if (sess.foes.some((s) => s.enraged)) { enr++; if (sess.won) enrWon++; } if (sess._firstFall) firstFallArr.push(sess._firstFall); }
       if (sess._alch && sess._alch.act1Turns) alchAct1.push(sess._alch.act1Turns);   // W1537
+      if (sess._alch && sess._alch.archi) { const X = sess._alch.archi; archSpawns.push(X.spawns | 0); if (sess._alch.act2Turns) archAct2.push(sess._alch.act2Turns); archForms.push((X.forms || []).length); archDowns.push(X.downs | 0); (X.boxes || []).forEach((k) => { archBox[k] = (archBox[k] | 0) + 1; }); if (sess.won) archWinTurns.push(sess.turn - 1); }   // W1545
       if (sess._alch && sess._brutesAt) alchBrutes.push(sess._brutesAt);
       if (sess._alch) { alchAct[sess._alch.act - 1]++; if (!sess.won && sess.turn > _arTurnCap(sess)) alchOut++; (sess._vialLog || []).forEach((v) => { alchVials[v.kind] = (alchVials[v.kind] | 0) + 1; }); }   // W1525
       turnsArr.push(sess.turn);
@@ -19219,6 +19552,7 @@
       readsPerFight: +(readTurns / n).toFixed(2), parriesPerFight: +(parryTurns / n).toFixed(2), surgeGuardsPerFight: +(sgTurns / n).toFixed(2),   // W1139
       policy: opts.policy || 'reader',
       ult: ultMode, ultFire: ultFire,   // W1168
+      ...(_ascentClampFloor(floor) === ASCENT_ARCHI_FLOOR ? { archi: { endedInAct: alchAct, outlasted: alchOut, act1TurnsMedian: med(alchAct1), act2TurnsMedian: med(archAct2), constructsMedian: med(archSpawns), formsMedian: med(archForms), frameDownsMedian: med(archDowns), boxes: archBox, winTurnsMedian: med(archWinTurns) } } : {}),   // W1545
       ...(_ascentClampFloor(floor) === ASCENT_ALCH_FLOOR ? { alch: { endedInAct: alchAct, outlasted: alchOut, vials: alchVials, act1TurnsMedian: med(alchAct1), brutesDownTurnMedian: med(alchBrutes) } } : {}),   // W1525
       ...(opp0Duo(floor) ? { duo: true, duoTarget: opts.duoTarget || 'smart', enragedShare: +(enr / n).toFixed(3), wonAfterEnrage: enr ? +(enrWon / enr).toFixed(3) : 0, firstFallTurnMedian: med(firstFallArr) } : {}),   // W1344
       effStats: sline,
@@ -19241,6 +19575,9 @@
       selfTest:        _arenaSelfTest,         // W232 dev hook
       simAscent:       _arenaSimAscent,        // W291 balance-verification sim (max build vs floor N)
       vialPending:     arenaVialPending,       // W1525 — floor 104: a vial waits to be picked
+      setTarget:       arenaSetTarget,         // W1545 — dev/QA: pick a monster (the screen's tap)
+      archiCrowns:     () => ARCHI_CROWNS.map((F) => Object.assign({}, F, { kitMoves: F.kit.map((id) => Object.assign({ id }, ARENA_MOVE_LIB[id])) })),   // W1545 — floor 105's forms (QA)
+      archiArrive:     (sess, key) => { const ev = []; const F = ARCHI_CROWNS.find((x) => x.key === key); if (sess && sess._alch && sess._alch.archi && F) _arArchiArrive(sess, F, ev); return ev; },   // W1545 — QA: a form's arrival on its own
       pickVial:        arenaPickVial,          // W1525 — pick one (0-2): { kind, act, index, events }
       _battle:         { start: arenaStartBattle, turn: arenaTakeTurn, finalize: arenaFinalizeBattle,
                          intent: _arPrimeIntent, intentWord: _arIntentWord, moveWord: _arMoveWord, ultimate: _arUltimateFor,   // W1135
@@ -19267,6 +19604,9 @@
                            if (o.DRAGON_LOOK) ASCENT_DRAGON_LOOK = o.DRAGON_LOOK;
                            if (o.ALCH_POWER != null) ALCH_POWER = o.ALCH_POWER; if (o.ALCH_SHARES) ALCH_SHARES = o.ALCH_SHARES.slice(); if (o.ALCH_ENRAGE_ATK != null) ALCH_ENRAGE_ATK = o.ALCH_ENRAGE_ATK; if (o.ALCH_ENRAGE_EDGE != null) ALCH_ENRAGE_EDGE = o.ALCH_ENRAGE_EDGE;   // W1525
                            if (o.ALCH_BRUTE_DEF != null) ALCH_BRUTE_DEF = o.ALCH_BRUTE_DEF; if (o.ALCH_BRUTE_CLIFF != null) ALCH_BRUTE_CLIFF = o.ALCH_BRUTE_CLIFF; if (o.ALCH_SHOW != null) ALCH_SHOW = o.ALCH_SHOW; if (o.ALCH_FORM_POWER != null) ALCH_FORM_POWER = o.ALCH_FORM_POWER; if (o.ALCH_DOT != null) ALCH_DOT = o.ALCH_DOT; if (o.ALCH_FLAIL_PCT != null) ALCH_FLAIL_PCT = o.ALCH_FLAIL_PCT;
+                           ['ARCHI_POWER', 'ARCHI_SPAWN_EVERY', 'ARCHI_FORM_POWER', 'ARCHI_CROWN_DEF', 'ARCHI_FORM_EVERY', 'ARCHI_FRAME_DOWN', 'ARCHI_FRAME_RISE', 'ARCHI_BURN_AT', 'ARCHI_GROW', 'ARCHI_MEND', 'ARCHI_DOT', 'ARCHI_TURN_CAP', 'ARCHI_SHOW'].forEach((k) => { if (o[k] != null) _archiSet(k, o[k]); });   // W1545
+                           if (o.ARCHI_SHARES) ARCHI_SHARES = o.ARCHI_SHARES.slice(); if (o.ARCHI_DEFM) ARCHI_DEFM = o.ARCHI_DEFM.slice(); if (o.ARCHI_ATKM) ARCHI_ATKM = o.ARCHI_ATKM.slice(); if (o.ARCHI_CROWNS) ARCHI_CROWNS = o.ARCHI_CROWNS.map((F) => Object.assign({}, F, { kit: F.kit.slice() })); if (o.ARCHI_FRAME) ARCHI_FRAME = Object.assign({}, o.ARCHI_FRAME); if (o.ARCHI_BURN) ARCHI_BURN = Object.assign({}, o.ARCHI_BURN);
+                           if (o.ARCHI_KITS) o.ARCHI_KITS.forEach((k, i) => { if (k && ASCENT_ARCHI[i]) ASCENT_ARCHI[i].kit = k.slice(); });
                            if (o.ALCH_TURN_CAP != null) ALCH_TURN_CAP = o.ALCH_TURN_CAP; if (o.VENOM_PCT != null) VENOM_PCT = o.VENOM_PCT; if (o.VENOM_DUR != null) VENOM_DUR = o.VENOM_DUR;
                            if (o.VIAL_HEAL != null) VIAL_HEAL = o.VIAL_HEAL; if (o.VIAL_ATK != null) VIAL_ATK = o.VIAL_ATK; if (o.VIAL_ROT != null) VIAL_ROT = o.VIAL_ROT; if (o.VIAL_DUR != null) VIAL_DUR = o.VIAL_DUR;
                            if (o.ALCH_FORMS) ALCH_FORMS = o.ALCH_FORMS.map((F) => Object.assign({}, F, { kit: F.kit.slice() }));
@@ -19583,7 +19923,7 @@
   function _ascFavoredMove(info) {
     let best = null;
     try {
-      (info.opponent.isAlch ? [].concat.apply([], ALCH_FORMS.map((F) => _arDuoKit(F))) : info.opponent._duo ? [].concat.apply([], info.opponent._duo.map((m) => _arDuoKit(m))) : info.opponent.isJugg ? _arJuggAllMoves() : _arenaFoeKit(info.opponent.archKey, info.floor)).forEach((mv) => {   // W1344 · W1428
+      (info.opponent.isArchi ? [].concat.apply([], ARCHI_CROWNS.concat([ARCHI_FRAME, ARCHI_BURN]).map((F) => _arDuoKit(F))) : info.opponent.isAlch ? [].concat.apply([], ALCH_FORMS.map((F) => _arDuoKit(F))) : info.opponent._duo ? [].concat.apply([], info.opponent._duo.map((m) => _arDuoKit(m))) : info.opponent.isJugg ? _arJuggAllMoves() : _arenaFoeKit(info.opponent.archKey, info.floor)).forEach((mv) => {   // W1344 · W1428
         if ((mv.power || 0) > 0 && (!best || mv.power > best.power)) best = mv;
       });
     } catch (_) {}
@@ -19726,7 +20066,7 @@
         : '<div class="tw-floor locked" aria-disabled="true"><span class="fn ms">' + f + '</span><span class="name">' + name + '</span><span class="tw-flock">' + TW_I.lock + '</span></div>';
     }
     const nextF = Math.min(ASCENT_TOP, Math.max(ASCENT_DUO_FLOOR, bc + 1));
-    const art = nextF === ASCENT_ALCH_FLOOR ? 'assets/arena/boss_104.webp' : nextF === ASCENT_JUGG_FLOOR ? 'assets/arena/boss_103.webp' : nextF === ASCENT_DRAGON_FLOOR ? ASCENT_DRAGON_LOOK.art : 'assets/arena/boss_101a.webp';   // W1428 — 103
+    const art = nextF === ASCENT_ARCHI_FLOOR ? 'assets/arena/boss_105.webp' : nextF === ASCENT_ALCH_FLOOR ? 'assets/arena/boss_104.webp' : nextF === ASCENT_JUGG_FLOOR ? 'assets/arena/boss_103.webp' : nextF === ASCENT_DRAGON_FLOOR ? ASCENT_DRAGON_LOOK.art : 'assets/arena/boss_101a.webp';   // W1428 — 103
     return '<div class="tw-band tw-band--beyond open" data-b="beyond" style="' + _twVars('#e5484d') + '">' +
       '<button class="tw-bhead" data-ar="twband" type="button">' +
         '<span class="tw-bossart' + (won >= total ? '' : ' dim') + '"><img src="' + art + '" alt="" onerror="this.remove()"></span>' +
@@ -20182,7 +20522,7 @@
     const taunt = boss ? ((ASCENT_BOSSES[m.floor] || {}).taunt || 'You should not have climbed this high.') : '';
     const marks = _mxMarksHtml(c, marching, owned);
     const top = boss
-      ? '<span class="mx-ribbon">FLOOR ' + m.floor + ' · ' + (F.isAlch ? 'THREE VIALS' : F.isDragon ? 'THREE HEADS' : F.isJugg ? 'FOUR FORMS' : duo ? 'TWO AT ONCE' : apex ? 'SUMMIT' : 'MILESTONE') + '</span>'   // fits beside EXIT at 375
+      ? '<span class="mx-ribbon">FLOOR ' + m.floor + ' · ' + (F.isArchi ? 'THE FINAL FLOOR' : F.isAlch ? 'THREE VIALS' : F.isDragon ? 'THREE HEADS' : F.isJugg ? 'FOUR FORMS' : duo ? 'TWO AT ONCE' : apex ? 'SUMMIT' : 'MILESTONE') + '</span>'   // fits beside EXIT at 375
       : '<span class="mx-floor">FLOOR ' + m.floor + '</span>';
     _arSet(
       '<div class="mx' + (boss ? ' mx--boss' : '') + (apex ? ' mx--apex' : '') + (duo ? ' mx--duo' : '') + '">' +
@@ -20203,7 +20543,7 @@
         '</div>' + marks + '</div>' +
         '<div class="mx-odds"><span class="mx-band' + (d.cls === 'tough' ? ' out' : '') + '"><i></i>' + d.key + '</span><span>≈ <b>' + o + '%</b> WIN</span></div>' +
         '<button class="mx-fight" data-ar="introgo" type="button"><b>' + ((F.isDragon || F.isJugg || F.isAlch) ? 'CHALLENGE' : duo ? 'CHALLENGE BOTH' : apex ? 'CHALLENGE' : boss ? 'CHALLENGE BOSS' : 'FIGHT') + '</b>' +
-          '<span>FLOOR ' + m.floor + (duo ? '' : apex ? ' · THE SUMMIT' : boss ? ' · MILESTONE' : '') + '</span></button>' +
+          '<span>FLOOR ' + m.floor + (F.isArchi ? ' · THE TOP' : duo ? '' : apex ? ' · THE SUMMIT' : boss ? ' · MILESTONE' : '') + '</span></button>' +
         '<div class="mx-stakes">' + _mxStakesHtml(m) + '</div>' + echo +
         _mxTapeHtml(m, c, boss) + _mxLoadoutHtml() +
         (marks ? _mxSheetHtml(m, c, marching, owned) : '') +
@@ -20398,6 +20738,8 @@
             'boss_win', 'boss_lose', 'f100_lose', 'f101_win', 'f101_lose', 'f102_win', 'f102_lose', 'f103_win', 'f103_lose',
             'f104_win', 'f104_lose', 'gate1_win', 'gate1_lose',
             'f101_intro', 'f102_intro', 'f103_intro', 'f104_intro', 'gate1_intro',
+            // W1545 — floor 105's six (f105_intro, f105_loop_1-3, f105_win, f105_lose) join here, in _AUD_LAZY and (the intro) in
+            // _AUD_ONCE when their files ship and ARCHI_MUSIC_OWN turns on: every slot listed must ship (ascent-music.spec)
             // W423 — PvP tier-ceremony stings (Suno). Played on the SFX bus, not music.
             'ascent_promote', 'ascent_apex', 'ascent_demote',
             'sfx_lunge', 'sfx_hit_normal', 'sfx_hit_crit', 'sfx_miss_dodge', 'sfx_hp_drain', 'sfx_ko', 'sfx_boss_intro',
@@ -20423,7 +20765,7 @@
     'f101_loop', 'f102_loop', 'f103_loop_1', 'f103_loop_2', 'f103_loop_3', 'f103_loop_4', 'beyond_loop', 'hall_loop',
     'boss_loop_10', 'boss_loop_20', 'boss_loop_40', 'boss_loop_60', 'boss_loop_80', 'f104_loop_1', 'f104_loop_2', 'f104_loop_3', 'gate1_loop',   // W1530
     'boss_win', 'boss_lose', 'f100_lose', 'f101_win', 'f101_lose', 'f102_win', 'f102_lose', 'f103_win', 'f103_lose',
-    'f104_win', 'f104_lose', 'gate1_win', 'gate1_lose', 'f101_intro', 'f102_intro', 'f103_intro', 'f104_intro', 'gate1_intro']);
+    'f104_win', 'f104_lose', 'gate1_win', 'gate1_lose', 'f101_intro', 'f102_intro', 'f103_intro', 'f104_intro', 'gate1_intro']);   // W1545 — floor 105's six join when they ship (see the slot list)
   // W1534 — the iPhone's page died mid-fight on floor 104 (build 779): measured at 390x844, the fight held ~160 MB of decoded
   // music (float PCM, ~23 MB a loop) beside its rigs. Two more groups now leave memory when they are not needed:
   //   SHED: the menu theme and the two old loops are decoded when the Arena opens (as before), let go once an Ascent fight's
@@ -20776,12 +21118,20 @@
   // loop); 100-103 have their own, and the Juggernaut changes theme with each form.
   // W1525 — floor 104's three acts. W1530: their own themes (Suno 2026-12-11), one per act.
   const ALCH_MUSIC = { 1: 'f104_loop_1', 2: 'f104_loop_2', 3: 'f104_loop_3' };
+  // W1545 — floor 105's six: an entrance, one theme per act, a win and a loss (the owner makes them in Suno; the prompts are
+  // in C:/dev/awk-music/PROMPTS-2026-12-11-new-account.md). Until the files are in assets/audio (f105_intro, f105_loop_1-3,
+  // f105_win, f105_lose), listed in the slot list, _AUD_LAZY and (the intro) _AUD_ONCE, and ARCHI_MUSIC_OWN is true, the final floor plays floor 104's six in the same places. Turning it on: the win and loss
+  // themes need their loop points in _AUD_LOOP_AT (C:/dev/awk-music/cut2.py "outcome").
+  const ARCHI_MUSIC_OWN = false;
+  const ARCHI_MUSIC = ARCHI_MUSIC_OWN ? { 1: 'f105_loop_1', 2: 'f105_loop_2', 3: 'f105_loop_3', intro: 'f105_intro', win: 'f105_win', lose: 'f105_lose' }
+    : { 1: 'f104_loop_1', 2: 'f104_loop_2', 3: 'f104_loop_3', intro: 'f104_intro', win: 'f104_win', lose: 'f104_lose' };
   // W1530 — every milestone boss its own fight theme: 30, 50, 70 and 90 keep the ones written for them (W1430), the others
   // stopped sharing (10 and 20 had the first boss loop, 40/60/80 the theme of the boss below).
   const BOSS_MUSIC = { 10: 'boss_loop_10', 20: 'boss_loop_20', 30: 'boss_loop_d', 40: 'boss_loop_40', 50: 'boss_loop_c',
     60: 'boss_loop_60', 70: 'boss_loop_b', 80: 'boss_loop_80', 90: 'boss_loop_a' };
   function _ascMusicFor(floor, isBoss, stage) {
     const f = floor | 0;
+    if (f === ASCENT_ARCHI_FLOOR) return ARCHI_MUSIC[Math.max(1, Math.min(3, (stage | 0) || 1))];   // W1545
     if (f === ASCENT_ALCH_FLOOR) return ALCH_MUSIC[Math.max(1, Math.min(3, (stage | 0) || 1))];
     if (f === ASCENT_JUGG_FLOOR) return 'f103_loop_' + Math.max(1, Math.min(4, (stage | 0) || 1));
     if (f === ASCENT_DRAGON_FLOOR) return 'f102_loop';
@@ -20794,12 +21144,13 @@
   function _ascIntroFor(floor) {
     const f = floor | 0;
     return f === ASCENT_DUO_FLOOR ? 'f101_intro' : f === ASCENT_DRAGON_FLOOR ? 'f102_intro' : f === ASCENT_JUGG_FLOOR ? 'f103_intro'
-      : f === ASCENT_ALCH_FLOOR ? 'f104_intro' : null;
+      : f === ASCENT_ALCH_FLOOR ? 'f104_intro' : f === ASCENT_ARCHI_FLOOR ? ARCHI_MUSIC.intro : null;
   }
   // W1530 — the theme a boss fight ends on, or null (floor 100's win keeps its own finale, first_awakened_win)
   function _ascOutcomeFor(floor, won) {
     const f = floor | 0;
     if (f === ASCENT_FLOORS) return won ? null : 'f100_lose';
+    if (f === ASCENT_ARCHI_FLOOR) return won ? ARCHI_MUSIC.win : ARCHI_MUSIC.lose;   // W1545
     const top = { [ASCENT_DUO_FLOOR]: 'f101', [ASCENT_DRAGON_FLOOR]: 'f102', [ASCENT_JUGG_FLOOR]: 'f103', [ASCENT_ALCH_FLOOR]: 'f104' }[f];
     return (top || 'boss') + (won ? '_win' : '_lose');
   }
@@ -20808,6 +21159,7 @@
     const f = floor | 0, intro = _ascIntroFor(f), set = (a) => intro ? [intro].concat(a) : a;   // W1530 — and its entrance
     if (f === ASCENT_JUGG_FLOOR) return set(['f103_loop_1', 'f103_loop_2']);   // the later forms load as the seals break
     if (f === ASCENT_ALCH_FLOOR) return set([ALCH_MUSIC[1], ALCH_MUSIC[2]]);   // W1525 — Act III's loads at Act II
+    if (f === ASCENT_ARCHI_FLOOR) return set([ARCHI_MUSIC[1], ARCHI_MUSIC[2]]);   // W1545 — and floor 105's
     if (f === ASCENT_FLOORS) return ['first_awakened_loop', 'first_awakened_phase2'];   // the finale loads at the unbind
     return set([_ascMusicFor(f, isBoss)]);
   }
@@ -20846,6 +21198,13 @@
   function _ascAlchMusic(act) {
     const k = Math.max(1, Math.min(3, act | 0)), slot = ALCH_MUSIC[k];
     const keep = [slot]; if (k < 2) keep.push(ALCH_MUSIC[k + 1]);   // W1534 — Act III's theme loads when scene C starts (_alchSceneLast), not all through Act II
+    if (!_AUD.missing[slot] && _AUD.musicSlot !== slot) _audPlayLoop(slot, 'boss_loop');
+    _audRelease(keep); _audEnsure(keep);
+  }
+  // W1545 — floor 105's acts: the same, with its themes (Act III's loads when the burning starts).
+  function _ascArchiMusic(act) {
+    const k = Math.max(1, Math.min(3, act | 0)), slot = ARCHI_MUSIC[k];
+    const keep = [slot]; if (k < 2) keep.push(ARCHI_MUSIC[k + 1]);
     if (!_AUD.missing[slot] && _AUD.musicSlot !== slot) _audPlayLoop(slot, 'boss_loop');
     _audRelease(keep); _audEnsure(keep);
   }
@@ -21591,7 +21950,7 @@
     el.innerHTML = '<div class="bgart"><img class="bg" src="assets/backgrounds/bg_' + _arBgTier(m.floor) + '.webp" alt="" onerror="this.remove()">' +
         '<div class="boss">' + _arFoeArt(m.bot, true) + '</div></div>' +
       '<div class="dark"></div>' +
-      '<div class="body"><div class="kick">FLOOR ' + m.floor + (m.bot.isAlch ? ' · THREE VIALS' : m.bot.isDragon ? ' · THREE HEADS' : m.bot.isJugg ? ' · FOUR FORMS' : m.bot._duo ? ' · TWO AT ONCE' : ' · BOSS') + '</div><div class="ttl">' + esc(m.bot.name) + '</div>' +
+      '<div class="body"><div class="kick">FLOOR ' + m.floor + (m.bot.isArchi ? ' · THE FINAL FLOOR' : m.bot.isAlch ? ' · THREE VIALS' : m.bot.isDragon ? ' · THREE HEADS' : m.bot.isJugg ? ' · FOUR FORMS' : m.bot._duo ? ' · TWO AT ONCE' : ' · BOSS') + '</div><div class="ttl">' + esc(m.bot.name) + '</div>' +
         (band ? '<div class="sub">' + esc(band) + '</div>' : '') + '<div class="rule"><i></i></div>' +
         (m.bot.isAlch ? '' :   // W1526 — floor 104: his lines come after the card, one box each (_pkbAlchOpening)
         bz.taunt && bz.taunt !== '…' ? '<div class="quote">“' + esc(bz.taunt) + '”</div>' : '<div class="quote">…</div>') +
@@ -21913,10 +22272,12 @@
   // ── W1526 — floor 104's script on the screen. His lines wait in _pkbDlgQ while a round plays and are said, one box each,
   // when control would come back to the hunter (_pkbDrained). An act change is a stop on the way: the lines before it are
   // said there, the screen changes, its card, then the act's own lines (_pkbAlchMoment).
+  const ARCHI_ATTEMPTS_KEY = 'hb_archi_attempts_v1';   // W1545 — floor 105's
   const ALCH_ATTEMPTS_KEY = 'hb_alch_attempts_v1';   // every floor-104 fight started (counted at the start, so leaving early counts)
   let _pkbDlgQ = [], _pkbAlchArt = '', _pkbAlchSaid = {}, _pkbVialOffer = '';
   function _pkbAlchSay(steps) {
-    return _dlgPlay((steps || []).map((x) => (typeof x === 'string' ? { text: x } : x)), { name: 'The Alchemist', art: _pkbAlchArt, cls: 'alch' });
+    const ar = _pkbArchiOn();   // W1545 — floor 105: the Architect speaks
+    return _dlgPlay((steps || []).map((x) => (typeof x === 'string' ? { text: x } : x)), { name: ar ? 'The Architect' : 'The Alchemist', art: _pkbAlchArt, cls: ar ? 'alch archi' : 'alch' });
   }
   // A line from the engine: held for the end of the round (The Last Vial's line only the first time in a fight).
   function _pkbAlchQueue(e) {
@@ -21926,17 +22287,19 @@
   }
   // The opening, after the intro card: his three lines (any later attempt: one), then the Act I card and its tip.
   function _pkbAlchOpening(s) {
-    const lines = s._alchFirst ? ALCH_LINES.intro.slice() : [ALCH_LINES.rematch];
-    return _pkbAlchSay(lines.concat([{ card: true, title: ALCH_LINES.acts[0], tip: ALCH_LINES.tips[0] }]));
+    const L = _alchL(s);   // W1545 — floor 105's script
+    const lines = s._alchFirst ? L.intro.slice() : [L.rematch];
+    return _pkbAlchSay(lines.concat([{ card: true, title: L.acts[0], tip: L.tips[0] }]));
   }
   // Count this attempt once, when its battle screen is built; the first one ever (and none after a clear) gets the long intro.
   function _pkbAlchAttempt(s) {
     if (!s || !s._alch || s._alchFirst != null) return;
     let n = 0, cleared = false;
-    try { n = parseInt(localStorage.getItem(ALCH_ATTEMPTS_KEY) || '0', 10) || 0; } catch (_) {}
-    try { cleared = (getAscentState().beyondCleared | 0) >= ASCENT_ALCH_FLOOR; } catch (_) {}
+    const key = _arArchi(s) ? ARCHI_ATTEMPTS_KEY : ALCH_ATTEMPTS_KEY, fl = _arArchi(s) ? ASCENT_ARCHI_FLOOR : ASCENT_ALCH_FLOOR;   // W1545
+    try { n = parseInt(localStorage.getItem(key) || '0', 10) || 0; } catch (_) {}
+    try { cleared = (getAscentState().beyondCleared | 0) >= fl; } catch (_) {}
     s._alchFirst = !n && !cleared;
-    try { localStorage.setItem(ALCH_ATTEMPTS_KEY, String(n + 1)); } catch (_) {}
+    try { localStorage.setItem(key, String(n + 1)); } catch (_) {}
   }
   // The act's own lines ride on its event (set in _pkbPlay): Act II says its second line after its card, the second vial
   // one line before its card and one after, Act III both lines before its card.
@@ -21949,7 +22312,11 @@
       if (!key) continue;
       const mine = [];
       for (let j = k + 1; j < q.length; j++) if (q[j].t === 'alch_line' && q[j].key === key) { mine.push(q[j].text); q.splice(j, 1); j--; }
-      if (e.t === 'act' && e.act === 2) { e._before = []; e._after = mine; }   // its first line came before the act (the Alchemist's fall)
+      if (e.archi && e.act === 2) {   // W1545 — floor 105: "look down" before the floor gives way, his true form's line after its card
+        const aft = [];
+        for (let j = k + 1; j < q.length; j++) if (q[j].t === 'alch_line' && q[j].key === 'act2') { aft.push(q[j].text); q.splice(j, 1); j--; }
+        e._before = mine; e._after = aft;
+      } else if (e.t === 'act' && e.act === 2) { e._before = []; e._after = mine; }   // its first line came before the act (the Alchemist's fall)
       else if (e.t === 'evolve') { e._before = mine.slice(0, 1); e._after = mine.slice(1); }
       else { e._before = mine; e._after = []; }
     }
@@ -21966,7 +22333,7 @@
     _pkbAlchSay(before).then(() => {
       if (!live()) return;
       // W1527 — the scene between his line and the act's card: the first vial (A), the second (B), the last (C)
-      (last ? _alchSceneLast(e) : _alchSceneVial(e, e.t === 'act' ? 'a' : 'b')).then(() => _pkbHold(250, card));
+      (e.archi ? (last ? _archiSceneBurn(e) : _archiSceneFall(e)) : last ? _alchSceneLast(e) : _alchSceneVial(e, e.t === 'act' ? 'a' : 'b')).then(() => _pkbHold(250, card));   // W1545 — floor 105's two
     });
   }
   // The flash and the shake of a change (his colour).
@@ -21987,8 +22354,9 @@
   function _pkbAlchAct(e, quiet) {
     const s = _arSess, m = _arMatchup;
     if (!s || !m) return;
-    if (e.act === 2) {
+    if (e.act === 2 || (e.archi && e.act === 3)) {   // W1545 — floor 105: Act II is a new pair of spots, Act III the 1v1
       _pkbAlchDuo = false; _pkbBound = 0; _pkbOthers = {};
+      if (s._duo) { _arDuoLoad(s, 0); s.foes.forEach((sl, k) => { if (k) _pkbOthers[k] = { hp: sl.bHP, ghost: 1, last: false, eff: false }; }); }
       const pHP = _pkbHPm.p;
       const keep = Array.from(document.querySelectorAll('#arena-body .alch-cine'));   // W1527 — the scene rides over the rebuild
       keep.forEach((k) => { try { k.remove(); } catch (_) {} });
@@ -22003,6 +22371,12 @@
       _pkbMountBg(m.floor);
       try { window.BattleFeel && BattleFeel.attach(_pkbEl('pkb-stage')); } catch (_) {}
       _pkbTurnPaint(); _pkbSurgePaint();
+      if (e.archi && s._duo) {   // W1545 — the Frame's plate, then the Crown bound; its form and kind on its plate
+        for (let k = 1; k < s.foes.length; k++) { _pkbBindFoe(k); _pkbHPm.b = s.bHP; _pkbSetHP('b', s.bHP, false); _pkbChips('b'); }
+        _pkbBindFoe(0); _pkbHPm.b = s.bHP; _pkbTargetPaint();
+        const pl = _pkbEl('pkb-plate-b'); if (pl) { const nm = pl.querySelector('.nm'); if (nm) nm.textContent = e.tag || ''; } _pkbArchiKind(pl, e.kind, e.formKey);
+        try { window.FighterRive && FighterRive.mount(_pkbEl('pkb-stage')); } catch (_) {}
+      }
       _pkbLock(true);
     } else {
       _pkbBMaxOv = 0;
@@ -22016,7 +22390,7 @@
       try { if (window.FighterRive && spot && e.art) { FighterRive.set(spot, 'hp', 100); FighterRive.mount(_pkbEl('pkb-stage')); } } catch (_) {}
     }
     if (e.art) _pkbAlchArt = e.art;
-    try { _ascAlchMusic(e.act); } catch (_) {}
+    try { if (e.archi) _ascArchiMusic(e.act); else _ascAlchMusic(e.act); } catch (_) {}   // W1545
     _fightCrumb();   // W1534 — the act
     if (!quiet) _pkbAlchFlash(e.act === 3 ? 2 : 1);
   }
@@ -22337,6 +22711,298 @@
       at(RM ? 900 : 1700, end);
     });
   }
+  // ── W1545 — FLOOR 105 ON THE SCREEN (the Architect). Floor 104's machinery carries the script box, the cards, the music
+  // and the act stops; these are the beats only 105 has (a Construct cast, the Crown turning, the Frame's lock, the box)
+  // and its three scenes: the floor giving way (Act I → II), the burning (II → III) and the end (the killing blow, then
+  // the tower's last card). Every timer goes through _alchAt / _pkbAfter, so EXIT clears them.
+  const ARCHI_WASH = { siege: 'rgba(224,102,58,.75)', vault: 'rgba(122,167,217,.7)', oracle: 'rgba(180,140,240,.72)', reliquary: 'rgba(226,184,74,.72)', burning: 'rgba(255,90,42,.8)' };
+  function _pkbArchiOn() { const s = _arSess; return !!(s && s._alch && s._alch.archi); }
+  // A spot with nothing in it (the Construct's, before the first is cast): the spot, its plate and its badge are hidden.
+  function _pkbArchiEmpty(fi, on) {
+    document.querySelectorAll('#arena-body [data-fi="' + fi + '"].duo, #arena-body .pkb2-intent[data-fi="' + fi + '"]').forEach((el) => el.classList.toggle('archi-empty', !!on));
+  }
+  function _pkbArchiPaintEmpty() { const s = _arSess; if (!s || !s._duo || !_pkbArchiOn()) return; s.foes.forEach((sl, k) => _pkbArchiEmpty(k, !!sl.unborn)); }
+  // The kind of foe under a plate's name (the Crown: what it is right now, so the hunter can read it).
+  function _pkbArchiKind(plate, kind, key) {
+    const bn = plate && plate.querySelector('.pkb2-bmeta'); if (!bn) return;   // on the number row: beside the name it cut a phone's name short
+    let k = bn.querySelector('.archi-kind');
+    if (!kind) { if (k) k.remove(); return; }
+    if (!k) { k = document.createElement('span'); k.className = 'archi-kind'; bn.insertBefore(k, bn.firstChild); }
+    k.textContent = String(kind).toUpperCase(); k.setAttribute('data-k', key || '');
+  }
+  // The beats only floor 105 has. Returns true when it took the event.
+  function _pkbArchiBeat(e, next) {
+    const spot = _pkbEl('pkb-spot-b'), plate = _pkbEl('pkb-plate-b');   // bound to e.fi already (_pkbBeat)
+    const wash = (w, cam) => { try { _pkbMvLayers(null); _pkbMvApply({ cam: cam || 'c-shake', wash: w }, null, null); } catch (_) {} };
+    if (e.t === 'spawn') {   // a Construct cast into its spot, or the Frame back on its feet (burning)
+      _pkbArchiEmpty(e.fi, false);
+      if (spot) {
+        spot.classList.remove('crumble', 'ko', 'dying', 'alch-down', 'archi-cast'); spot.style.opacity = '';
+        const im = spot.querySelector('.spr img'); if (im && e.art) im.src = e.art;
+        void spot.offsetWidth; spot.classList.add('archi-cast');
+        const rfx = spot.querySelector('.pkb-rfx'); if (rfx) rfx.innerHTML = _pkbReactSpread(18, 'ash', 90);
+      }
+      if (plate) plate.classList.remove('ko');
+      if (e.rise) { if (spot) spot.classList.add('enraged'); if (plate) plate.classList.add('enraged'); }
+      _pkbGhostFrac.b = 1; _pkbLastStand.b = false;
+      _pkbHPm.b = e.bHP; _pkbSetHP('b', e.bHP, false); _pkbChips('b');
+      try { _pkbTargetPaint(); _pkbIntentPaint(); } catch (_) {}
+      try { window.FighterRive && FighterRive.mount(_pkbEl('pkb-stage')); } catch (_) {}
+      try { window.FighterRive && spot && FighterRive.fire(spot, 'revive'); } catch (_) {}   // W1545 — the same picture back: its rig gets up (a no-op unless it is down)
+      wash(e.rise ? ARCHI_WASH.burning : 'rgba(245,196,106,.5)', e.rise ? 'c-shake2' : 'c-shake');
+      try { _audCue(e.rise ? 'phase_shift' : 'seal_break'); } catch (_) {}
+      try { _hapticTick('MEDIUM'); } catch (_) {}
+      _pkbSay(e.text, _PKB_T.statusHold, next);
+      return true;
+    }
+    if (e.t === 'fall' && e.down) {   // the Frame knocked down: it crumbles where it stands (it gets up again)
+      _pkbHPm.b = 0; _pkbSetHP('b', 0, true);
+      try { _pkbIntentPaint(); } catch (_) {}
+      try { window.FighterRive && spot && FighterRive.fire(spot, 'death'); } catch (_) {}
+      _pkbCrumble(spot, plate);
+      try { _pkbTargetPaint(); } catch (_) {}
+      _pkbSay(e.text, _PKB_T.statusHold, next);
+      return true;
+    }
+    if (e.t === 'crown') { _pkbArchiReveal(e, next); return true; }
+    if (e.t === 'crown_lock') {   // the Crown can't turn while its Frame is down
+      document.querySelectorAll('#arena-body .pkb-plate.duo[data-fi="0"], #arena-body .pkb-spot.duo[data-fi="0"]').forEach((el) => el.classList.toggle('archi-locked', !e.open));
+      try { _audCue(e.open ? 'ui_tap' : 'status_stun'); } catch (_) {}
+      _pkbSay(e.text, _PKB_T.statusHold, next);
+      return true;
+    }
+    if (e.t === 'box') {   // the Reliquary opens: a gift (green) or a curse (violet)
+      const good = e.kind === 'elixir';
+      if (e.pHP != null) { _pkbHPm.p = e.pHP; _pkbSetHP('p', e.pHP, true); }
+      wash(good ? 'rgba(120,220,150,.55)' : 'rgba(150,90,220,.6)', 'c-shake');
+      try { _pkbReactFx('p', good ? 'mend' : 'sap'); } catch (_) {}
+      try { _audCue(good ? 'heal' : 'status_stun'); } catch (_) {}
+      try { _hapticTick(good ? 'LIGHT' : 'MEDIUM'); } catch (_) {}
+      _pkbSay(e.text, _PKB_T.statusHold, () => { _pkbChips('p', true); next(); });
+      return true;
+    }
+    if (e.t === 'unmake') {
+      if (e.had) { wash(ARCHI_WASH.vault); try { _audCue('status_stun'); } catch (_) {} }
+      _pkbSay(e.text, _PKB_T.statusHold, () => { _pkbChips('p', true); next(); });
+      return true;
+    }
+    if (e.t === 'mend') {
+      _pkbHPm.b = e.bHP; _pkbSetHP('b', e.bHP, true);
+      try { _pkbReactFx('b', 'mend'); } catch (_) {}
+      try { _audCue('heal'); } catch (_) {}
+      _pkbSay(e.text, _PKB_T.statusHold, () => { _pkbChips('b', true); next(); });
+      return true;
+    }
+    if (e.t === 'grow') {
+      if (spot) { spot.classList.remove('archi-hot'); void spot.offsetWidth; spot.classList.add('archi-hot'); }
+      wash(ARCHI_WASH.burning, 'c-shake');
+      try { _audCue('phase_shift'); } catch (_) {}
+      _pkbSay(e.text, _PKB_T.statusHold, next);
+      return true;
+    }
+    return false;
+  }
+  // The Crown turns: a flash in its colour, the new form's name and kind across the stage, its painting and plate change.
+  function _pkbArchiReveal(e, next) {
+    const spot = _pkbEl('pkb-spot-b'), plate = _pkbEl('pkb-plate-b'), root = _pkb2Root();
+    const swap = () => {
+      if (spot && e.art) { const im = spot.querySelector('.spr img'); if (im) im.src = e.art; spot.classList.remove('archi-turn'); void spot.offsetWidth; spot.classList.add('archi-turn'); }
+      if (plate) { const nm = plate.querySelector('.nm'); if (nm) nm.textContent = e.tag || ''; }
+      _pkbArchiKind(plate, e.kind, e.formKey);
+      if (e.art) _pkbAlchArt = e.art;
+      _pkbChips('b', true);
+      try { window.FighterRive && FighterRive.mount(_pkbEl('pkb-stage')); } catch (_) {}
+      _fightCrumb();
+    };
+    if (!root) { swap(); next(); return; }
+    const el = document.createElement('div');
+    el.className = 'pkb2-ovl archi-reveal';
+    el.setAttribute('data-k', e.formKey || '');
+    el.innerHTML = '<div class="flash"></div><div class="rv"><span class="k">THE CROWN TURNS</span><span class="f">' + esc(e.tag || '') + '</span>' +
+      (e.kind ? '<span class="kd">' + esc(String(e.kind).toUpperCase()) + '</span>' : '') + '</div>';
+    root.appendChild(el);
+    try { _pkbMvLayers(null); _pkbMvApply({ cam: 'c-shake2', wash: ARCHI_WASH[e.formKey] || 'rgba(245,196,106,.7)' }, null, null); } catch (_) {}
+    try { _audCue('seal_break'); } catch (_) {}
+    try { if (window.BattleFeel) BattleFeel.formChange(_pkbEl('pkb-stage'), { side: 'b', form: 1 }); else _hapticTick('HEAVY'); } catch (_) {}
+    _pkbAfter(200, swap);
+    _pkbHold(1500, () => { el.classList.add('bye'); _pkbAfter(260, () => { try { el.remove(); } catch (_) {} next(); }); });
+  }
+  // Act I → II: the floor gives way. Letterbox in; the fallen Architect comes to the middle; the ground cracks gold under
+  // him and shakes harder; the whole stage drops away into the dark (dust, a long rumble); in the dark the screen behind
+  // becomes Act II's; a flash, and the Crown rises out of the foundations on its Frame; it goes to its place.
+  function _archiSceneFall(e) {
+    const from = ASCENT_ARCHI[0].art, to = e.art || '';
+    return new Promise((resolve) => {
+      const c = _alchCineMount('x1', from, to, { bars: true });
+      if (!c) { _pkbAlchAct(e, true); resolve(); return; }
+      const el = c.el, RM = c.RM, at = (ms, fn) => _alchAt(c, ms, fn);
+      el.insertAdjacentHTML('beforeend', '<div class="ax-dust"></div><div class="ax-quake"></div>');
+      let swapped = false, ended = false;
+      const doSwap = () => { if (swapped) return; swapped = true; el.classList.add('swapped'); _pkbAlchAct(e, true); c.root = _pkb2Root() || c.root; _alchHide(c, _alchFoeSpot()); };
+      const end = () => { if (ended) return; ended = true; doSwap(); _alchCineKill(); resolve(); };
+      const R = _alchRootRect(c), sp = _alchFoeSpot(), r0 = _alchDrawn(sp, R, c.A.ar);
+      if (!RM && r0 && c.figEl) c.figEl.style.transform = _alchFlip(c.fig, c.da, r0);
+      _alchHide(c, sp);
+      void el.offsetWidth;
+      el.classList.add('in'); if (c.figEl) c.figEl.style.transform = '';
+      c.skip = end;
+      const out = () => {
+        const r1 = _alchDrawn(_alchFoeSpot(), _alchRootRect(c), c.B.ar), db = _alchFit(c.fig, c.B.ar);
+        if (!RM && r1 && c.figEl) c.figEl.style.transform = _alchFlip(c.fig, db, r1);
+        el.classList.add('out');
+      };
+      if (RM) {
+        at(500, () => { el.classList.add('cracking'); _hapticTick('MEDIUM'); });
+        at(1300, () => { el.classList.add('drop'); _audCue('hit_heavy'); });
+        at(2000, () => { doSwap(); el.classList.add('rise'); _alchLongHaptic(); });
+        at(2900, out);
+        at(3300, end);
+        return;
+      }
+      at(500, () => { el.classList.add('shake', 'cracking'); _audCue('hit_heavy'); _hapticTick('MEDIUM'); });
+      at(1150, () => _hapticTick('MEDIUM'));
+      at(1500, () => { el.classList.add('drop'); _audCue('ko'); _alchLongHaptic(); });   // the ground gives way
+      at(2300, () => { doSwap(); });
+      at(2650, () => { el.classList.add('rise', 'flash'); _audCue('seal_break'); _alchLongHaptic(); });
+      at(3100, () => el.classList.add('quake'));
+      at(3900, out);
+      at(4400, end);
+    });
+  }
+  // Act II → III: burning. The fight goes almost black and the music stops; the Crown in the dark, his two lines over it
+  // (the box); then the cracks on it run red, it shakes harder and harder, embers rise; a white-hot flash and Burning
+  // stands in its place; the dark lifts and its bar fills from 0 (yours stays). A tap jumps ahead, as floor 104's.
+  function _archiSceneBurn(e) {
+    const from = _pkbAlchArt || ARCHI_CROWNS[0].art, to = e.art || ARCHI_BURN.art;
+    const lines = (e._before || []).map((t) => ({ text: t }));
+    return new Promise((resolve) => {
+      const c = _alchCineMount('x2', from, to, {});
+      if (!c) { _pkbAlchAct(e); _pkbAlchSay(lines).then(resolve); return; }
+      const el = c.el, RM = c.RM, at = (ms, fn) => _alchAt(c, ms, fn);
+      el.insertAdjacentHTML('beforeend', '<div class="ax-embers">' + Array.from({ length: 14 }, (_, i) => '<i style="--i:' + i + ';--x:' + ((i * 37) % 100) + '%"></i>').join('') + '</div>');
+      const beat = !!_pkbHeart; _pkbHeartStop();
+      try { _audStopMusic(0.6); _audRelease([ARCHI_MUSIC[3]]); _audEnsure([ARCHI_MUSIC[3]]); } catch (_) {}
+      let swapped = false, filled = false, said = false, ended = false;
+      const doSwap = () => { if (swapped) return; swapped = true; el.classList.add('swapped'); _pkbAlchAct(e, true); };
+      const refill = (anim) => {
+        if (filled) return; filled = true;
+        const s = _arSess; if (!s) return;
+        const full = e.bHP != null ? e.bHP : s.bHP;
+        _pkbBMaxOv = 0; _pkbHPm.b = full; _pkbSetHP('b', full, false);
+        const bar = _pkbEl('pkb-bar-b'), num = _pkbEl('pkb-num-b'), plate = _pkbEl('pkb-plate-b');
+        if (!anim || !bar) return;
+        bar.style.transitionDuration = '0ms'; bar.style.transform = 'scaleX(0)'; void bar.offsetWidth;
+        bar.style.transitionDuration = '800ms'; bar.style.transform = 'scaleX(1)';
+        if (plate) plate.classList.add('alch-refill');
+        try { _audCue('heal'); } catch (_) {}
+        const max = s.bMax;
+        for (let k = 0; k <= 10; k++) _arAfter(k * 80, () => { if (num && num.isConnected) num.innerHTML = Math.round(full * k / 10) + '<span class="mx"> / ' + max + '</span>'; });
+        _arAfter(900, () => { try { plate && plate.classList.remove('alch-refill'); } catch (_) {} });
+      };
+      const end = () => {
+        if (ended) return; ended = true;
+        doSwap(); _alchCineKill(); refill(false);
+        if (beat && _pkbClutch && !_pkbHeart) { _pkbClutch = false; _pkbClutchEngage(); }
+        resolve();
+      };
+      const part2 = () => {
+        c.t0 = Date.now(); c.skip = end;
+        const out = () => {
+          const r1 = _alchDrawn(_pkbEl('pkb-spot-b'), _alchRootRect(c), c.B.ar), db = _alchFit(c.fig, c.B.ar);
+          if (!RM && r1 && c.figEl) c.figEl.style.transform = _alchFlip(c.fig, db, r1);
+          el.classList.add('out');
+        };
+        el.classList.add('f-on');
+        if (RM) {
+          at(600, () => { el.classList.add('cracking', 'hot'); _audCue('heartbeat'); _hapticTick('MEDIUM'); });
+          at(1500, () => { doSwap(); _alchLongHaptic(); });
+          at(2300, out);
+          at(2650, () => { _alchCineDrop(c); refill(true); });
+          at(3500, end);
+          return;
+        }
+        at(450, () => { el.classList.add('cracking'); _audCue('heartbeat'); _hapticTick('MEDIUM'); });
+        at(1100, () => { el.classList.add('shake', 'hot'); _audCue('status_burn'); _hapticTick('LIGHT'); });
+        at(1700, () => _hapticTick('MEDIUM'));
+        at(2150, () => { el.classList.add('rise'); _hapticTick('HEAVY'); });
+        at(2500, () => { doSwap(); el.classList.add('quake', 'flash'); _audCue('seal_break'); _alchLongHaptic(); });
+        at(3300, out);
+        at(3800, () => { _alchCineDrop(c); refill(true); });
+        at(4650, end);
+      };
+      const toLines = () => {
+        if (said) return; said = true;
+        c.ids.forEach((id) => { try { clearTimeout(id); } catch (_) {} }); c.ids.clear();
+        el.classList.add('in', 'f-on'); c.skip = null;
+        _alchHide(c, _pkbEl('pkb-spot-b'));
+        _dlgPlay(lines, { name: 'The Architect', art: from, cls: 'alch archi in-dark' }).then(() => { if (_alchCine === c) part2(); });
+      };
+      c.skip = toLines;
+      el.classList.add('in');
+      at(RM ? 500 : 700, () => { _audCue('heartbeat'); _hapticTick('MEDIUM'); _alchHide(c, _pkbEl('pkb-spot-b')); });
+      at(RM ? 700 : 1000, () => el.classList.add('f-on'));
+      at(RM ? 1200 : 1800, toLines);
+    });
+  }
+  // The killing blow: slow motion; the cracks run all over Burning, it shakes, a white-out, it comes apart in embers.
+  // His last words are the caller's; then the tower's last card (_archiEndCard).
+  function _archiVictory() {
+    return new Promise((resolve) => {
+      const spot = _pkbEl('pkb-spot-b'), stage = _pkbEl('pkb-stage');
+      const from = ARCHI_BURN.art;
+      const c = spot ? _alchCineMount('x3', from, null, {}) : null;
+      if (!c) { resolve(); return; }
+      const el = c.el, RM = c.RM, at = (ms, fn) => _alchAt(c, ms, fn);
+      el.insertAdjacentHTML('beforeend', '<div class="ax-embers">' + Array.from({ length: 22 }, (_, i) => '<i style="--i:' + i + ';--x:' + ((i * 41) % 100) + '%"></i>').join('') + '</div>');
+      const slowed = [];
+      c.slow = () => { slowed.forEach((a) => { try { a.playbackRate = 1; } catch (_) {} }); slowed.length = 0; try { stage && stage.classList.remove('finisher'); } catch (_) {} };
+      let ended = false;
+      const end = () => { if (ended) return; ended = true; try { spot.style.opacity = '0'; } catch (_) {} _alchCineKill(); resolve(); };
+      c.skip = end;
+      if (!RM && stage) {
+        stage.classList.add('finisher');
+        try { stage.getAnimations({ subtree: true }).forEach((a) => { if (a.id === 'bf-breathe') return; try { a.playbackRate = 0.35; slowed.push(a); } catch (_) {} }); } catch (_) {}
+      }
+      const R = _alchRootRect(c), r0 = _alchDrawn(spot, R, c.A.ar);
+      if (!RM && r0 && c.figEl) c.figEl.style.transform = _alchFlip(c.fig, c.da, r0);
+      _alchHide(c, spot);
+      void el.offsetWidth;
+      try { window.FighterRive && FighterRive.fire(spot, 'death'); } catch (_) {}
+      if (RM) {
+        at(200, () => { el.classList.add('in', 'cracking'); _audCue('vial_break'); _hapticTick('HEAVY'); });
+        at(1200, () => { el.classList.add('whiteout'); });
+        at(2200, () => el.classList.add('gone'));
+        at(3000, end);
+        return;
+      }
+      at(150, () => { el.classList.add('in'); if (c.figEl) c.figEl.style.transform = ''; _audCue('hit_heavy'); _hapticTick('HEAVY'); });
+      at(800, () => { el.classList.add('cracking', 'shake', 'hot'); _audCue('vial_break'); });
+      at(1500, () => _hapticTick('MEDIUM'));
+      at(1900, () => _hapticTick('HEAVY'));
+      at(2300, () => { el.classList.add('whiteout'); _audCue('seal_break'); _alchLongHaptic(); });
+      at(2700, () => el.classList.add('gone'));
+      at(3900, end);
+    });
+  }
+  // The tower's last card, after his last words: the whole screen, held until a tap. Shown once per win.
+  function _archiEndCard() {
+    return new Promise((resolve) => {
+      const root = _pkb2Root(); if (!root) { resolve(); return; }
+      const el = document.createElement('div');
+      el.className = 'archi-end' + (_arReduceMotion() ? ' rm' : '');
+      el.innerHTML = '<div class="ae-k">FLOOR 105 · THE TOP OF THE TOWER</div><div class="ae-t">' + esc(ARCHI_LINES.victoryCard) + '</div>' +
+        '<div class="ae-rule"><i></i></div><div class="ae-s">Every floor of it, climbed.</div><div class="ae-tap">TAP</div>';
+      root.appendChild(el);
+      const t0 = Date.now();
+      try { _audCue('boss_intro'); } catch (_) {}
+      try { _hapticTick('SUCCESS'); } catch (_) {}
+      void el.offsetWidth; el.classList.add('on');
+      const done = () => { if (Date.now() - t0 < 900) return; el.removeEventListener('click', done); el.classList.add('bye'); _arAfter(400, () => { try { el.remove(); } catch (_) {} resolve(); }); };
+      el.addEventListener('pointerdown', (ev) => ev.stopPropagation());
+      el.addEventListener('click', (ev) => { ev.stopPropagation(); ev.preventDefault(); done(); });
+      _arAfter(9000, () => { if (el.isConnected) { el.classList.add('bye'); _arAfter(400, () => { try { el.remove(); } catch (_) {} resolve(); }); } });
+    });
+  }
   // Act I ends: the Alchemist goes down (he is not done), his Brutes crumble to ash one after the other. W1537 — they fall
   // first now (each its own fall, _pkbBeat), so his fall carries the narrator's line alone (e._narr, _pkbAlchScript).
   function _pkbAlchFall(e, next) {
@@ -22350,7 +23016,7 @@
       try { window.FighterRive && spot && FighterRive.fire(spot, 'death'); } catch (_) {}   // W1529 — his rig sags onto the cane and holds there
       try { _audCue('hit_heavy'); } catch (_) {}
       try { _hapticTick('MEDIUM'); } catch (_) {}
-      if (e._narr) { _pkbHold(900, () => _dlgPlay(['The Alchemist falls.'], { cls: 'narr' }).then(next)); return; }   // W1537 — no Brute left to collapse with him
+      if (e._narr) { _pkbHold(900, () => _dlgPlay([_pkbArchiOn() ? (e.act === 2 ? 'The Crown breaks.' : 'The Architect falls.') : 'The Alchemist falls.'], { cls: 'narr' }).then(next)); return; }   // W1545   // W1537 — no Brute left to collapse with him
       _pkbHold(450, next);
       return;
     }
@@ -22359,7 +23025,7 @@
     try { _pkbTargetPaint(); } catch (_) {}
     if (!e._lastCollapse) { _pkbAfter(80, next); return; }
     // W1528 — the story line waits for a tap like his lines do (owner 12/11: time to read), in a plain narrator box.
-    _pkbAfter(1150, () => _dlgPlay(['The Alchemist falls. His Brutes collapse with him.'], { cls: 'narr' }).then(next));
+    _pkbAfter(1150, () => _dlgPlay([_pkbArchiOn() ? (e.act === 2 ? 'The Crown breaks. The Frame falls with it.' : 'The Architect falls. His Foundry goes dark.') : 'The Alchemist falls. His Brutes collapse with him.'], { cls: 'narr' }).then(next));   // W1545
   }
   // Act I's three badges: each over its own foe's head (measured off its painting), under the EXIT row, and never on
   // another one. The Alchemist's is placed first, just over his head; a Brute's that would cover one already placed steps
@@ -22542,7 +23208,7 @@
     const duoPlate = (d, i) => { const x = i ? 'x' + i : ''; return '<div class="pkb-plate foe duo d' + i + (i === 0 ? ' tgt' : '') + '" id="pkb-plate-b' + x + '" data-fi="' + i + '" data-ar="target">' +   // W1348 — N plates
       '<div class="pkb2-bname"><span class="nm">' + esc(d.name) + '</span></div>' +
       '<div class="hp"><i class="ghost" id="pkb-ghost-b' + x + '"></i><i id="pkb-bar-b' + x + '" class="ok"></i><span class="ticks"></span></div>' +
-      '<div class="pkb2-bmeta"><span class="chips" id="pkb-chips-b' + x + '"></span><span class="num" id="pkb-num-b' + x + '"></span></div></div>'; };
+      '<div class="pkb2-bmeta">' + (d.kind ? '<span class="archi-kind" data-k="' + esc(d.kindKey || '') + '">' + esc(String(d.kind).toUpperCase()) + '</span>' : '') + '<span class="chips" id="pkb-chips-b' + x + '"></span><span class="num" id="pkb-num-b' + x + '"></span></div></div>'; };
     const plate = (side) => '<div class="pkb-plate ' + (side === 'p' ? 'you' : 'foe') + '" id="pkb-plate-' + side + '">' +
       '<div class="pkb2-bname">' + (side === 'p' ? '<span class="who">YOU</span><span class="nm">' + esc(o.youName || '') + '</span>' : '<span class="nm">' + esc(o.foeName || '') + '</span>') + '</div>' +
       '<div class="hp"><i class="ghost" id="pkb-ghost-' + side + '"></i><i id="pkb-bar-' + side + '" class="ok"></i><span class="ticks"></span></div>' +
@@ -22562,7 +23228,7 @@
         '<span class="ult"><span class="ulx"><span class="k">SURGE READY</span><span class="n">' + esc(o.ultName || '') + '</span></span>' +
           '<span class="go"><svg width="11" height="13" viewBox="0 0 11 13" aria-hidden="true"><path d="M6.6 0.6 1.2 7.4h3.6L3.9 12.4l5.9-7.3H6.1Z" fill="currentColor"/></svg>UNLEASH</span></span>' +
         '<span class="shine" aria-hidden="true"></span></button>';
-    return '<div class="pkb pkb2' + (o.pvp ? ' pkb--pvp pkb2--pvp' : '') + (o.hasExe ? ' has-exe' : '') + (o.duo ? ' pkb2--duo' : '') + (o.dragon ? ' pkb2--dragon' : '') + (o.alch ? ' pkb2--alch' : '') + '">' +
+    return '<div class="pkb pkb2' + (o.pvp ? ' pkb--pvp pkb2--pvp' : '') + (o.hasExe ? ' has-exe' : '') + (o.duo ? ' pkb2--duo' : '') + (o.dragon ? ' pkb2--dragon' : '') + (o.alch ? ' pkb2--alch' : '') + (o.archi ? ' pkb2--archi a' + o.archi : '') + '">' +
       '<div class="bf-cam"><div class="bf-rig">' +   // battle feel, Phase 3: the camera's clip box (never moves) and rig (what it moves)
       '<div class="pkb-stage settle" id="pkb-stage">' +
         '<div class="pkb-bgwrap" aria-hidden="true"></div>' +
@@ -24292,6 +24958,7 @@
   function _pkbBeat(e, next) {
     const s = _arSess; if (!s) return;
     if ((s._duo || _pkbAlchDuo) && e.fi != null) _pkbBindFoe(e.fi);   // W1344 — the director's ids follow this event's monster
+    if (s._alch && s._alch.archi && _pkbArchiBeat(e, next)) return;   // W1545 — floor 105's own beats
     if (e.t === 'act' || (e.t === 'evolve' && s._alch)) { _pkbAlchMoment(e, next); return; }   // W1525 · W1526 — floor 104: an act changes (the lines so far, the change, its card, its lines)
     if (e.t === 'vial_offer') { next(); return; }   // W1525 — the picker carries the card
     if (e.t === 'alch_line') { _pkbAlchQueue(e); next(); return; }   // W1526 — his lines wait for the end of the round, one box each
@@ -24651,18 +25318,24 @@
   function _pkbDrained() {
     const s = _arSess; if (!s) return;
     if (s._alch && s.done && s.won && !s._alchVic && _pkb2Root()) {   // W1527 — the killing blow: the round's other lines, his core cracks and he sinks, then his last words
-      const pre = _pkbDlgQ.filter((x) => x.text !== ALCH_LINES.victory);
-      _pkbDlgQ = _pkbDlgQ.filter((x) => x.text === ALCH_LINES.victory);
+      const vt = [].concat(_alchL(s).victory);   // W1545 — floor 105's last words are two
+      const pre = _pkbDlgQ.filter((x) => vt.indexOf(x.text) === -1);
+      _pkbDlgQ = _pkbDlgQ.filter((x) => vt.indexOf(x.text) !== -1);
       _pkbAlchSay(pre).then(() => {
         if (_arSess !== s || _arView !== 'battle') return;
         s._alchVic = true;
         try { document.querySelectorAll('#arena-body .pkb2-intent').forEach((b) => b.classList.add('hidden')); } catch (_) {}
-        _alchVictory().then(() => { if (_arSess === s && _arView === 'battle') _pkbDrained(); });
+        (s._alch.archi ? _archiVictory() : _alchVictory()).then(() => { if (_arSess === s && _arView === 'battle') _pkbDrained(); });   // W1545
       });
       return;
     }
     if (s._alch && _pkbDlgQ.length) {   // W1526 — floor 104: the round is over; his lines first, one box each (his last words before the KO)
       _pkbAlchSay(_pkbDlgQ.splice(0)).then(() => { if (_arSess === s && _arView === 'battle') _pkbDrained(); });
+      return;
+    }
+    if (s._alch && s._alch.archi && s.done && s.won && s._alchVic && !s._archiEnd && _pkb2Root()) {   // W1545 — the tower's last card, then the KO and the result
+      s._archiEnd = true;
+      _archiEndCard().then(() => { if (_arSess === s && _arView === 'battle') _pkbDrained(); });
       return;
     }
     _pkbAlchDuo = false; _pkbBMaxOv = 0;   // W1525 — the screen has caught up
@@ -24759,8 +25432,8 @@
     const isBoss = !!m.bot.isBoss, bot = s._alch ? s.m.bot : m.bot;   // W1525 — floor 104's acts: the session's own foe
     return {
       pvp: false, isBoss, hasExe: (s.pMoves || []).some((mv) => mv && mv.exe),
-      duo: s._duo ? s.foes.map((sl) => ({ name: sl.bot.name, art: _arFoeArt(sl.bot, true), head: !!sl.bot.isHead, third: sl.bot.third | 0, win: sl.bot.win, hx: sl.bot.hx, hy: sl.bot.hy })) : null,   // W1344 — floor 101's two · W1348 — 102's three heads
-      dragon: !!s._dragon, dragonArt: s._dragon ? (s._duoBot.art || '') : '', alch: !!(s._alch && s._duo),   // W1525 — Act I's three
+      duo: s._duo ? s.foes.map((sl) => ({ name: sl.bot.duoKey === 'crown' ? (sl.bot.formTag || sl.bot.name) : sl.bot.name, kind: sl.bot.duoKey === 'crown' ? (sl.bot.kind || '') : '', kindKey: sl.bot.formKey || '', art: _arFoeArt(sl.bot, true), head: !!sl.bot.isHead, third: sl.bot.third | 0, win: sl.bot.win, hx: sl.bot.hx, hy: sl.bot.hy })) : null,   // W1344 — floor 101's two · W1348 — 102's three heads
+      dragon: !!s._dragon, dragonArt: s._dragon ? (s._duoBot.art || '') : '', alch: !!(s._alch && s._duo), archi: _arArchi(s) ? (s._alch.act | 0) : 0,   // W1525 — Act I's three
       top: 'FLOOR ' + m.floor + ' — ' + String(m.bot.name || '').toUpperCase(),
       foeName: bot.name, foeArt: _arFoeArt(bot, isBoss), foeTag: s._jugg ? String(bot.formTag || bot.form || '').toUpperCase() : 'FLOOR ' + m.floor, effChip: effChip || '', fa: isBoss && m.floor === ASCENT_FLOORS,
       jugg: (s._jugg && !s._alch) ? s._jugg.stage : 0,   // W1428 — the Juggernaut's form, on its spot and its plate tag
@@ -24792,12 +25465,12 @@
     if (s._jugg) JUGG_FORMS.forEach((F) => { if (F.art) { try { const im = new Image(); im.src = F.art; } catch (_) {} } });   // W1428 — every form's portrait, loaded before its seal breaks
     if (s._alch) ALCH_FORMS.forEach((F) => { if (F.art) { try { const im = new Image(); im.src = F.art; } catch (_) {} } });   // W1525 — and floor 104's
     _pkbAlchDuo = false; _pkbBMaxOv = 0; _alchCineKill();   // W1527
-    _pkbDlgQ = []; _pkbAlchSaid = {}; _pkbVialOffer = ''; _pkbAlchArt = s._alch ? ASCENT_ALCH[0].art : '';   // W1526 — floor 104's script
+    _pkbDlgQ = []; _pkbAlchSaid = {}; _pkbVialOffer = ''; _pkbAlchArt = s._alch ? (s._alch.archi ? ASCENT_ARCHI[0].art : ASCENT_ALCH[0].art) : '';   // W1526 — floor 104's script
     _pkbAlchAttempt(s);   // W1526 — counted now, so an attempt left early still counts
     _arSet(_pkb2Html(_pkbStageOpts(s, m, avatar, effChip)));
     _pkbSetHP('p', s.pHP, false); _pkbSetHP('b', s.bHP, false);
     _pkbChips('p'); _pkbChips('b');
-    if (s._duo) { for (let k = 1; k < s.foes.length; k++) { _pkbBindFoe(k); _pkbSetHP('b', s.bHP, false); _pkbChips('b'); } _pkbBindFoe(s.target); _pkbTargetPaint(); }   // W1344 — the other plates (W1348: N) · W1537 — then the target (floor 104: a Brute)
+    if (s._duo) { for (let k = 1; k < s.foes.length; k++) { _pkbBindFoe(k); _pkbSetHP('b', s.bHP, false); _pkbChips('b'); } _pkbBindFoe(s.target); _pkbTargetPaint(); _pkbArchiPaintEmpty(); }   // W1545 — floor 105: the Construct's spot starts empty   // W1344 — the other plates (W1348: N) · W1537 — then the target (floor 104: a Brute)
     _pkbBusy = true;                 // W249 — input locked through the splash beat
     _pkbRefreshMoves();
     // W249 Patch 2a — freeze the move-grid slot height so SEE RESULT swaps in
@@ -25627,7 +26300,7 @@
       '<div class="body">' +
         '<div class="kick">FLOOR ' + floor + (won ? ' · ' + ((f.advanced || f.beyondFirst) ? 'CLEARED' : 'WON') : '') + '</div>' +
         '<div class="ar-result-word ttl ' + (won ? 'win' : 'loss') + '">' + word + '</div>' +
-        (foe.isAlch && !m._pvp ? '<div class="sub alch-card">' + esc(won ? ALCH_LINES.victoryCard : ALCH_LINES.defeatCard) + '</div>' : '') +   // W1525 — floor 104's card
+        (foe.isAlch && !m._pvp ? '<div class="sub alch-card">' + esc(won ? (foe.isArchi ? ARCHI_LINES : ALCH_LINES).victoryCard : (foe.isArchi ? ARCHI_LINES : ALCH_LINES).defeatCard) + '</div>' : '') +   // W1525 — floor 104's card
         (rows.length ? '<div class="loot">' + rows.join('') + '</div>' : '') + cause +
         (lives ? '<div class="lives">' + lives + '</div>' : '') +
         cta + share +
@@ -38193,7 +38866,7 @@
     // — every floor_best submit was zeroed before sending, so the Highest-Floor
     // board showed every OTHER real player at Floor 0 (your own row was correct
     // only because it reads highestCleared directly, bypassing the sanitizer).
-    floor_best:     104,   // W1532 — 104 (backend METRIC_CAPS.floor_best 104) · W1344 — floor 101, past the summit · W1348 — 102 · W1429 — 103 (backend METRIC_CAPS.floor_best 103, deployed c1216d32)
+    floor_best:     105,   // W1545 — 105, the top (backend METRIC_CAPS.floor_best 105) · W1532 — 104 (backend METRIC_CAPS.floor_best 104) · W1344 — floor 101, past the summit · W1348 — 102 · W1429 — 103 (backend METRIC_CAPS.floor_best 103, deployed c1216d32)
     // W622 — unique relics in the Collection Log (~59 eligible today; catalog
     // grows). Matches backend METRIC_CAPS.relics_collected.
     relics_collected: 200,
