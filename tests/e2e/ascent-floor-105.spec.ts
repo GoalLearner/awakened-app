@@ -116,7 +116,7 @@ test('W1545 — floor 105 waits for floor 104; the matchup is the final floor an
   await page.locator(B + ' #tw-hero [data-ar="fight"][data-floor="105"]').click();
   await expect(page.locator(B + ' .mx-ribbon')).toHaveText('FLOOR 105 · THE FINAL FLOOR');
   await expect(page.locator(B + ' [data-ar="introgo"]')).toContainText('CHALLENGE');
-  await expect(page.locator(B + ' .mx')).toContainText('Win: the title TOWERBREAKER');
+  await expect(page.locator(B + ' .mx')).toContainText('Win: the title Final Boss');
   await expect(page.locator(B + ' .mx-portrait.foe.alch img')).toHaveCount(3);   // him, the Foundry and a Construct
 });
 

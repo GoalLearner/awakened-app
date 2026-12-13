@@ -55,6 +55,7 @@ test('W1530 — every boss its own theme, win, loss and entrance; every file shi
     return {
       boss: [10, 20, 30, 40, 50, 60, 70, 80, 90].map((f) => M.forFloor(f, true)),
       f104: [1, 2, 3].map((a) => M.forFloor(104, true, a)),
+      f105: [1, 2, 3].map((a) => M.forFloor(105, true, a)), set105: M.set(105, true), out105: [M.outcome(105, true), M.outcome(105, false)], intro105: M.intro(105),
       sets: [101, 102, 103, 104, 50].map((f) => M.set(f, true)),
       out: [[10, true], [90, false], [100, true], [100, false], [101, true], [101, false], [102, true], [102, false], [103, true], [103, false], [104, true], [104, false]]
         .map(([f, w]) => M.outcome(f, w)),
@@ -65,13 +66,15 @@ test('W1530 — every boss its own theme, win, loss and entrance; every file shi
   expect(m.boss).toEqual(['boss_loop_10', 'boss_loop_20', 'boss_loop_d', 'boss_loop_40', 'boss_loop_c', 'boss_loop_60', 'boss_loop_b', 'boss_loop_80', 'boss_loop_a']);
   expect(new Set(m.boss).size).toBe(9);   // no two bosses share
   expect(m.f104).toEqual(['f104_loop_1', 'f104_loop_2', 'f104_loop_3']);
+  // W1546 — floor 105, the Architect: its own six (Suno 2026-12-13)
+  expect([m.f105, m.set105, m.out105, m.intro105]).toEqual([['f105_loop_1', 'f105_loop_2', 'f105_loop_3'], ['f105_intro', 'f105_loop_1', 'f105_loop_2'], ['f105_win', 'f105_lose'], 'f105_intro']);
   expect(m.sets).toEqual([['f101_intro', 'f101_loop'], ['f102_intro', 'f102_loop'], ['f103_intro', 'f103_loop_1', 'f103_loop_2'],
     ['f104_intro', 'f104_loop_1', 'f104_loop_2'], ['boss_loop_c']]);
   expect(m.out).toEqual(['boss_win', 'boss_lose', null, 'f100_lose', 'f101_win', 'f101_lose', 'f102_win', 'f102_lose', 'f103_win', 'f103_lose', 'f104_win', 'f104_lose']);
   expect(m.intro).toEqual([null, null, 'f101_intro', 'f102_intro', 'f103_intro', 'f104_intro']);
-  const outs = ['boss_win', 'boss_lose', 'f100_lose', 'f101_win', 'f101_lose', 'f102_win', 'f102_lose', 'f103_win', 'f103_lose', 'f104_win', 'f104_lose', 'gate1_win', 'gate1_lose'];
+  const outs = ['boss_win', 'boss_lose', 'f100_lose', 'f101_win', 'f101_lose', 'f102_win', 'f102_lose', 'f103_win', 'f103_lose', 'f104_win', 'f104_lose', 'gate1_win', 'gate1_lose', 'f105_win', 'f105_lose'];
   for (const o of outs) { expect(m.loopAt[o][0], o + ' loops from after its hit').toBeGreaterThan(1); expect(m.loopAt[o][1], o + ' loops at least 20 s').toBeGreaterThan(m.loopAt[o][0] + 20); }
-  for (const o of ['f101_intro', 'f102_intro', 'f103_intro', 'f104_intro', 'gate1_intro', 'boss_victory_sting']) expect(m.once).toContain(o);
+  for (const o of ['f101_intro', 'f102_intro', 'f103_intro', 'f104_intro', 'gate1_intro', 'f105_intro', 'boss_victory_sting']) expect(m.once).toContain(o);
   const dir = join(__dirname, '..', '..', 'assets', 'audio');
   for (const n of m.lazy.filter((n: string) => !/^first_awakened_(loop|win)$/.test(n))) {
     expect(existsSync(join(dir, n + '.m4a')), n + '.m4a').toBe(true);

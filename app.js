@@ -15534,8 +15534,8 @@
      blurb: 'Beat the Alchemist on floor 104.' }])
    .concat([{ id: 'beyond_her', name: 'HER.', kind: 'beyond', floor: 104, tier: 'beyond', pair: 104,
      blurb: 'Beat the Alchemist on floor 104.' }])
-   // W1545 — floor 105's title: the top of the tower. TOWERBREAKER is a placeholder (the owner names it); the id stays.
-   .concat([{ id: 'beyond_architect', name: 'TOWERBREAKER', kind: 'beyond', floor: 105, tier: 'beyond',
+   // W1545 — floor 105's title: the top of the tower. Owner 2026-12-13: "Final Boss". The id stays.
+   .concat([{ id: 'beyond_architect', name: 'Final Boss', kind: 'beyond', floor: 105, tier: 'beyond',
      blurb: 'Beat the Architect on floor 105, the top of the tower.' }])
    // W1435 — owner 2026-12-03: "50 kills is enough for title: The Blood-Red" (Co-op Gate 1, The Gatewarden).
    // W1440 — renamed (owner, same night: "Change the title to GOAT actually"); the id stays, so grants and the server's list hold.
@@ -20738,8 +20738,8 @@
             'boss_win', 'boss_lose', 'f100_lose', 'f101_win', 'f101_lose', 'f102_win', 'f102_lose', 'f103_win', 'f103_lose',
             'f104_win', 'f104_lose', 'gate1_win', 'gate1_lose',
             'f101_intro', 'f102_intro', 'f103_intro', 'f104_intro', 'gate1_intro',
-            // W1545 — floor 105's six (f105_intro, f105_loop_1-3, f105_win, f105_lose) join here, in _AUD_LAZY and (the intro) in
-            // _AUD_ONCE when their files ship and ARCHI_MUSIC_OWN turns on: every slot listed must ship (ascent-music.spec)
+            // W1546 — floor 105's six (Suno 2026-12-13): an entrance, a theme per act, a win and a loss
+            'f105_loop_1', 'f105_loop_2', 'f105_loop_3', 'f105_win', 'f105_lose', 'f105_intro',
             // W423 — PvP tier-ceremony stings (Suno). Played on the SFX bus, not music.
             'ascent_promote', 'ascent_apex', 'ascent_demote',
             'sfx_lunge', 'sfx_hit_normal', 'sfx_hit_crit', 'sfx_miss_dodge', 'sfx_hp_drain', 'sfx_ko', 'sfx_boss_intro',
@@ -20765,7 +20765,8 @@
     'f101_loop', 'f102_loop', 'f103_loop_1', 'f103_loop_2', 'f103_loop_3', 'f103_loop_4', 'beyond_loop', 'hall_loop',
     'boss_loop_10', 'boss_loop_20', 'boss_loop_40', 'boss_loop_60', 'boss_loop_80', 'f104_loop_1', 'f104_loop_2', 'f104_loop_3', 'gate1_loop',   // W1530
     'boss_win', 'boss_lose', 'f100_lose', 'f101_win', 'f101_lose', 'f102_win', 'f102_lose', 'f103_win', 'f103_lose',
-    'f104_win', 'f104_lose', 'gate1_win', 'gate1_lose', 'f101_intro', 'f102_intro', 'f103_intro', 'f104_intro', 'gate1_intro']);   // W1545 — floor 105's six join when they ship (see the slot list)
+    'f104_win', 'f104_lose', 'gate1_win', 'gate1_lose', 'f101_intro', 'f102_intro', 'f103_intro', 'f104_intro', 'gate1_intro',
+    'f105_loop_1', 'f105_loop_2', 'f105_loop_3', 'f105_win', 'f105_lose', 'f105_intro']);   // W1546 — floor 105's six
   // W1534 — the iPhone's page died mid-fight on floor 104 (build 779): measured at 390x844, the fight held ~160 MB of decoded
   // music (float PCM, ~23 MB a loop) beside its rigs. Two more groups now leave memory when they are not needed:
   //   SHED: the menu theme and the two old loops are decoded when the Arena opens (as before), let go once an Ascent fight's
@@ -20776,10 +20777,10 @@
   // W1530 — a win or loss theme opens on its hit, then loops [from, to] (seconds into the file) under the result for as long
   // as the hunter stays (C:/dev/awk-music/cut2.py "outcome"). Its last second is crossfaded into the bars before `from`, so
   // the jump is seamless; `to` is the music's own end (the codec pads a few ms of silence after it).
-  const _AUD_LOOP_AT = { boss_win: [33.500, 73.500], boss_lose: [23.000, 63.000], f100_lose: [19.000, 59.000], f101_win: [6.500, 46.500], f101_lose: [34.000, 74.000], f102_win: [33.000, 73.000], f102_lose: [31.500, 71.500], f103_win: [17.000, 57.000], f103_lose: [32.500, 72.500], f104_win: [34.000, 74.000], f104_lose: [16.500, 56.500], gate1_win: [33.500, 73.500], gate1_lose: [34.000, 74.000] };
+  const _AUD_LOOP_AT = { boss_win: [33.500, 73.500], boss_lose: [23.000, 63.000], f100_lose: [19.000, 59.000], f101_win: [6.500, 46.500], f101_lose: [34.000, 74.000], f102_win: [33.000, 73.000], f102_lose: [31.500, 71.500], f103_win: [17.000, 57.000], f103_lose: [32.500, 72.500], f104_win: [34.000, 74.000], f104_lose: [16.500, 56.500], gate1_win: [33.500, 73.500], gate1_lose: [34.000, 74.000], f105_win: [33.500, 73.500], f105_lose: [34.000, 74.000] };
   // played once, never looped: the stings and the entrances
   const _AUD_ONCE = new Set(['victory_sting', 'defeat_sting', 'boss_victory_sting', 'boss_defeat_sting', 'ar_engage',
-    'f101_intro', 'f102_intro', 'f103_intro', 'f104_intro', 'gate1_intro']);
+    'f101_intro', 'f102_intro', 'f103_intro', 'f104_intro', 'gate1_intro', 'f105_intro']);
   // W248 — file-preferred cues: when a generated sample exists for a cue, play
   // it (per-cue gain trim) instead of the synth; absent files fall back to the
   // procedural sound. Same drop-in pattern as the foe art and music slots.
@@ -21118,11 +21119,9 @@
   // loop); 100-103 have their own, and the Juggernaut changes theme with each form.
   // W1525 — floor 104's three acts. W1530: their own themes (Suno 2026-12-11), one per act.
   const ALCH_MUSIC = { 1: 'f104_loop_1', 2: 'f104_loop_2', 3: 'f104_loop_3' };
-  // W1545 — floor 105's six: an entrance, one theme per act, a win and a loss (the owner makes them in Suno; the prompts are
-  // in C:/dev/awk-music/PROMPTS-2026-12-11-new-account.md). Until the files are in assets/audio (f105_intro, f105_loop_1-3,
-  // f105_win, f105_lose), listed in the slot list, _AUD_LAZY and (the intro) _AUD_ONCE, and ARCHI_MUSIC_OWN is true, the final floor plays floor 104's six in the same places. Turning it on: the win and loss
-  // themes need their loop points in _AUD_LOOP_AT (C:/dev/awk-music/cut2.py "outcome").
-  const ARCHI_MUSIC_OWN = false;
+  // W1545 — floor 105's six: an entrance, one theme per act, a win and a loss. W1546 (2026-12-13): their own (Suno; prompts in
+  // C:/dev/awk-music/PROMPTS-2026-12-11-new-account.md, picks in PICKS.txt, cut by cut_1213.py). Off, it plays floor 104's six.
+  const ARCHI_MUSIC_OWN = true;
   const ARCHI_MUSIC = ARCHI_MUSIC_OWN ? { 1: 'f105_loop_1', 2: 'f105_loop_2', 3: 'f105_loop_3', intro: 'f105_intro', win: 'f105_win', lose: 'f105_lose' }
     : { 1: 'f104_loop_1', 2: 'f104_loop_2', 3: 'f104_loop_3', intro: 'f104_intro', win: 'f104_win', lose: 'f104_lose' };
   // W1530 — every milestone boss its own fight theme: 30, 50, 70 and 90 keep the ones written for them (W1430), the others
