@@ -137,7 +137,7 @@ test.describe('W1168/W1169 — earned ultimates', () => {
     await expect(sheet(page)).toBeHidden();   // never the Wardrobe
     await expect(usPg(page).locator('.us-nm')).toHaveText('Crimson Feast');
     await expect(usPg(page).locator('.us-kind')).toHaveText(/drain/i);
-    await expect(usPg(page).locator('.us-eff')).toContainText('heals 10% of your health');
+    await expect(usPg(page).locator('.us-eff')).toContainText('heals 13% of your health');
     await expect(usPg(page).locator('.us-how')).not.toHaveText('');
     await expect(us(page).locator('.us-n')).toHaveText('2 / 10');   // the Signature first, then the found ones (W1429 — ten: Eternal Form, sealed, is last)
     await page.waitForTimeout(500);
@@ -303,8 +303,10 @@ test.describe('W1168/W1169 — earned ultimates', () => {
     await expect(page.locator('#ult-sheet .us-pg .us-nm')).toHaveText('Eternal Form');
     await expect(page.locator('#ult-sheet .us-n')).toHaveText('10 / 10');
     await expect(page.locator('#ult-sheet .us-pg .us-earn')).toHaveText('Floor 103 reward');
+    await expect(page.locator('#ult-sheet .us-pg .us-best')).toContainText('Every fight');   // W1543
     await page.locator('#ult-sheet [data-us="prev"]').click();
     await expect(page.locator('#ult-sheet .us-pg .us-earn')).toHaveCount(0);   // a drop names no floor
+    await expect(page.locator('#ult-sheet .us-pg .us-best .v')).toHaveText('More than one foe');   // W1543 — every page says where it is the pick
     await page.locator('#ult-sheet .us-x').click();
   });
 

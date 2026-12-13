@@ -37463,6 +37463,9 @@ button.mx-sh { cursor: pointer; min-height: 40px; }
 .us-eff{font:600 15px/1.35 -apple-system,BlinkMacSystemFont,'Inter',system-ui,sans-serif;color:#fff;text-wrap:pretty;}
 .us-how{margin-top:8px;font:italic 500 15px/1.35 'Cormorant Garamond',Georgia,serif;color:color-mix(in srgb,var(--ut) 50%,#fff);text-wrap:pretty;}
 .us-earn{margin-top:12px;font:700 11px/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--ut);opacity:.85;}   /* W1542 — an earned ultimate names its floor */
+.us-best{display:flex;flex-direction:column;gap:6px;margin:0 0 14px;padding-bottom:14px;border-bottom:1px solid color-mix(in srgb,var(--ut) 25%,transparent);}   /* W1543 — where it is the pick */
+.us-best .k{font:700 11px/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.2em;text-transform:uppercase;color:color-mix(in srgb,var(--ut) 55%,#fff);opacity:.8;}
+.us-best .v{font:700 19px/1.2 -apple-system,BlinkMacSystemFont,'Inter',system-ui,sans-serif;color:var(--ut);}
 .us-cond,.us-worn{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:16px;font:800 11px/1.35 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.08em;color:#b9b2cf;text-align:center;}
 .us-worn{letter-spacing:.14em;color:var(--ut);}
 .us-cond svg,.us-worn svg{flex:none;}

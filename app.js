@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.7';   // 4.0.7 (W1525, Apple approved 4.0.6 on 2026-12-11 and closed its train). 4.0.6 (W1497, Apple approved 4.0.5 on 2026-12-08 and closed its train). 4.0.5 (W1490, owner 2026-12-07 "once all is done raise the version and build 761"): co-op plays like the Ascent (W1488), cheaper E-B relic upgrades (W1489), holiday bosses 2 XP (W1487); 4.0.4 was approved, its train closed. 4.0.4 (W1458, owner 2026-12-05 "yes do a test build"): the battle feel test build (4.0.3 was approved, its train closed). 4.0.3 (W1453, owner 2026-12-04 "add the star prompt"): Apple's star sheet in the iOS app. 4.0.2 (W1448, owner 2026-12-04 "Yes build" 727 as 4.0.2): floor 103 eased, the Collection Log counts all 75 relics. 4.0.1 (W1432): floor 103, Eternal Form, the Ascent's music on by default. 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.7-w1542';   // 4.0.7
+  const APP_BUILD_TAG = '4.0.7-w1543';   // 4.0.7
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -17233,6 +17233,11 @@
   //  • scale      — Arise: + per × marching shadows (capped).
   // The move id stays 'ultimate' (the turn API is unchanged); the move carries ultId. Battle start never reads the
   // user's choice: the real fight's call site fills m.ultId (only while ultsLive()), the sim fills it from opts.ult.
+  // W1543 — owner 2026-12-12: "every ultimate has a situational usecase ... a reason for use". No longer equal sidegrades:
+  // each drop is the best pick in one situation (scratchpad ultrev bench, wall hunters + the owner's hunter on 101-104):
+  // Quicksilver vs Strength foes, Worldbreaker vs Defense, Storm vs Speed, Hellfire vs the milestone bosses, Arise with a big
+  // army, Dawnbreaker when outnumbered (101, 102: it strikes every foe), Reaper vs a foe that rises again (103: a life ended
+  // refills the Surge), Feast in the long fights at the top (100, 104). The Signature is the all-round starter.
   const ULTS_EARNED_LIVE = true;    // W1171 — live with the Claude Design sequences (handoff 9); was false through W1168-W1170
   const ASCENT_ULTIMATES = {
     verdict:  { name: 'Sundering Verdict', kind: 'MELEE', tint: '#f5b842',  style: 'melee',  gl: 'sword',  power: 2.6, acc: 0.99, cd: 0, desc: 'Everything the climb taught you, in one blow.' },
@@ -17242,34 +17247,34 @@
     // 10%, the Dawn ward is 2 turns, and Worldbreaker staggers instead of stunning (a stun measured +50% over the
     // Signature even at 0.4 power). Only Feast and Reaper are worth holding; the rest fire the moment the bar fills.
     feast:    { name: 'Crimson Feast', kind: 'DRAIN', tint: '#ef4444', gl: 'magic', power: 1.2, acc: 0.99, cd: 0,
-                fxs: [{ t: 'heal', mag: 0.10, onHit: true }],
+                fxs: [{ t: 'heal', mag: 0.13, onHit: true }],   // W1543 — 0.10
                 use: (s) => s.pHP / Math.max(1, s.pMax) <= 0.6, patience: 3, unlock: { k: 'krank', r: 'E' },
-                eff: 'Strikes, and if it lands, heals 10% of your health.', how: 'Hold it for when you are losing.' },
+                eff: 'Strikes, and if it lands, heals 13% of your health.', how: 'Hold it for when you are losing.', best: ['Best in', 'The long fights at the top'] },
     quicksilver: { name: 'Quicksilver', kind: 'SWIFT', tint: '#e2e8f0', gl: 'dagger', power: 1.6, acc: 0.99, cd: 0, prio: 2,
-                fxs: [{ t: 'dodge', kind: 'quicksilver', mag: 0.25, dur: 2 }],
+                fxs: [{ t: 'dodge', kind: 'quicksilver', mag: 0.30, dur: 2 }],   // W1543 — 0.25
                 use: null, patience: 0, unlock: { k: 'krank', r: 'D' },
-                eff: 'Always strikes first, then you are evasive for 2 turns.', how: 'Nothing swings before it.' },
+                eff: 'Always strikes first, then you are evasive for 2 turns.', how: 'Nothing swings before it, and their big blows miss.', best: ['Best against', 'Strength foes'] },
     hellfire: { name: 'Hellfire', kind: 'FIRE', tint: '#f0904a', gl: 'burst', power: 1.3, acc: 0.99, cd: 0,
-                fxs: [{ t: 'hellfire', mag: 0.11, dur: 4, onHit: true }],
+                fxs: [{ t: 'hellfire', mag: 0.14, dur: 4, onHit: true }],   // W1543 — 0.11
                 use: null, patience: 0, unlock: { k: 'krank', r: 'C' },
-                eff: 'Strikes and sets a fire of its own: 11% a turn for 4 turns.', how: 'Best early. A foe that cleanses puts it out.' },
-    storm:    { name: 'Storm of Blades', kind: 'BLADES', tint: '#93c5fd', gl: 'dagger', power: 2.0, acc: 0.99, cd: 0, pierce: true,
+                eff: 'Strikes and sets a fire of its own: 14% of its health a turn for 4 turns.', how: 'The more health a foe has, the more it burns. A foe that cleanses puts it out.', best: ['Best against', 'Milestone bosses'] },
+    storm:    { name: 'Storm of Blades', kind: 'BLADES', tint: '#93c5fd', gl: 'dagger', power: 2.1,   /* W1543 — 2.0 */ acc: 0.99, cd: 0, pierce: true,
                 use: null, patience: 0, unlock: { k: 'krank', r: 'B' },
-                eff: 'A storm of cuts that ignores guards, braces, wards and dodges.', how: 'Nothing the foe raises stops it.' },
+                eff: 'A storm of cuts that ignores guards, braces, wards and dodges.', how: 'Nothing dodges it.', best: ['Best against', 'Speed foes'] },
     worldbreaker: { name: 'Worldbreaker', kind: 'QUAKE', tint: '#d6a25a', gl: 'shield', power: 1.4, acc: 0.99, cd: 0,
-                fxs: [{ t: 'defDown', kind: 'worldbreak', mag: 0.2, dur: 3, onHit: true }, { t: 'atkDown', kind: 'worldbreak', mag: 0.3, dur: 2, onHit: true }],
+                fxs: [{ t: 'defDown', kind: 'worldbreak', mag: 0.4, dur: 3, onHit: true }],   // W1543 — was 0.2 armor + 30% softer blows for 2
                 use: null, patience: 0, unlock: { k: 'krank', r: 'A' },
-                eff: "Strikes; the foe's armor breaks 20% for 3 turns and its blows land 30% softer for 2.", how: 'It takes the sting out of the turns that follow.' },
-    reaper:   { name: "Reaper's Due", kind: 'EXECUTE', tint: '#f1ecdf', gl: 'sword', power: 1.4, acc: 0.99, cd: 0, exe: { thr: 0.35, mult: 2.8 },
+                eff: "Strikes, and the foe's armor breaks 40% for 3 turns.", how: 'Their wards and armor stop mattering.', best: ['Best against', 'Defense foes'] },
+    reaper:   { name: "Reaper's Due", kind: 'EXECUTE', tint: '#f1ecdf', gl: 'sword', power: 1.4, acc: 0.99, cd: 0, exe: { thr: 0.35, mult: 2.8 }, refund: 1,   // W1543 — refund: a life ended refills the Surge
                 use: (s) => s.bHP / Math.max(1, s.bMax) <= 0.35, patience: 4, unlock: { k: 'krank', r: 'S' },
-                eff: 'A light strike that lands nearly three times as hard when the foe is under 35%.', how: 'Hold it for the finish.' },
-    arise:    { name: 'Arise', kind: 'SHADOWS', tint: '#a78bfa', gl: 'magic', power: 2.2, acc: 0.99, cd: 0, scale: { per: 0.15, cap: 8 },
+                eff: "A light strike that lands nearly three times as hard when the foe is under 35%. If it ends one of the foe's lives, your Surge refills.", how: 'Like the Juggernaut on floor 103. Hold it for the finish.', best: ['Best against', 'Foes that rise again'] },
+    arise:    { name: 'Arise', kind: 'SHADOWS', tint: '#a78bfa', gl: 'magic', power: 1.4, acc: 0.99, cd: 0, scale: { per: 0.2, cap: 12 },   // W1543 — was 2.2 + 0.15 a shadow to 8
                 use: null, patience: 0, unlock: { k: 'shadow' },
-                eff: 'Your shadows strike with you: harder for every marching shadow, up to 8.', how: 'The bigger your army, the harder it hits.' },
-    dawnbreaker: { name: 'Dawnbreaker', kind: 'WARD', tint: '#fde68a', gl: 'shield', power: 1.6, acc: 0.99, cd: 0,
+                eff: 'Your shadows strike with you: harder for every marching shadow, up to 12.', how: 'Weak with a few shadows, the strongest of them with many.', best: ['Best with', 'A big shadow army'] },
+    dawnbreaker: { name: 'Dawnbreaker', kind: 'WARD', tint: '#fde68a', gl: 'shield', power: 1.2, acc: 0.99, cd: 0, aoe: true,   // W1543 — strikes every foe (was 1.6, one)
                 fxs: [{ t: 'defUp', kind: 'dawn', mag: -0.3, dur: 2 }, { t: 'atkUp', kind: 'dawn', mag: 0.25, dur: 2 }],
                 use: null, patience: 0, unlock: { k: 'summit' },
-                eff: 'Strikes, then a dawn ward for 2 turns: 30% less damage taken, 25% harder hits.', how: 'Open a long fight with it.' },
+                eff: 'Strikes every foe at once, then a dawn ward for 2 turns: 30% less damage taken, 25% harder hits.', how: 'Every foe takes the blow.', best: ['Best against', 'More than one foe'] },
     // W1429 — owner 2026-12-03, the reward for beating floor 103: "a new ultimate that not only fully heals you but gives you
     // a 25% speed/10% attack buff leading to more crits and dodges ... more unique and dramatic". Earned, never dropped
     // (earn = the floor), and never in a duel. No blow: the turn is the change, and nothing moves before it (prio 3). The
@@ -17278,7 +17283,7 @@
                 fxs: [{ t: 'eternal' }],
                 use: (s) => s.pHP / Math.max(1, s.pMax) <= 0.35, patience: 8,
                 eff: 'Restores all your health. For the rest of the fight you are 25% faster and 10% stronger, with more crits and more dodges.',
-                how: 'Once a fight. Hold it until you are nearly beaten.' },
+                how: 'Once a fight. Hold it until you are nearly beaten.', best: ['Best in', 'Every fight'] },
   };
   // W1429 — Eternal Form, for the rest of the fight: speed (turn order) x1.25, attack +10%, crit chance x1.25 (to a ceiling),
   // and +10% to dodge every blow. Flags on the session, not mods, so nothing a foe strips or a read spends can end it.
@@ -17293,6 +17298,11 @@
   function _arUltId(sess) {
     const id = sess && sess._ultId, u = id && ASCENT_ULTIMATES[id];
     return (u && !u.style && !(u.eternal && sess._eternal)) ? id : _ULT_SIGNATURE[_arUltStyle(sess)];   // W1429 — Eternal Form once a fight, then the Signature
+  }
+  // W1543 — an ultimate with refund (Reaper's Due) gives back that much Surge when the turn it fired ended one of the foe's
+  // lives: a phase, a Juggernaut form, an act, or one foe of a pair or the dragon's heads. Else the bar empties as always.
+  function _arUltRefund(mv, events) {
+    return (mv && mv.refund && (events || []).some((e) => e.t === 'phase' || e.t === 'evolve' || e.t === 'fall')) ? mv.refund : 0;
   }
   function _arUltimateFor(sess) {
     const uid = _arUltId(sess), u = ASCENT_ULTIMATES[uid];
@@ -17536,8 +17546,8 @@
   }
   function _ultInfo(id) {
     const u = ASCENT_ULTIMATES[id === 'signature' ? ultSignatureId() : id] || ASCENT_ULTIMATES.verdict;
-    return id === 'signature' ? { n: u.name, kind: u.kind, tint: u.tint || '#f5b842', eff: 'One huge blow.', how: 'Changes with your weapon.' }
-      : { n: u.name, kind: u.kind, tint: u.tint || '#f5b842', eff: u.eff, how: u.how };
+    return id === 'signature' ? { n: u.name, kind: u.kind, tint: u.tint || '#f5b842', eff: 'One huge blow.', how: 'Changes with your weapon.', best: ['Good in', 'Any fight'] }
+      : { n: u.name, kind: u.kind, tint: u.tint || '#f5b842', eff: u.eff, how: u.how, best: u.best };   // W1543 — best: where it is the pick
   }
   function _ultSheetPage(id) {
     const I = _ultInfo(id), eq = getEquippedUltimate();
@@ -17549,7 +17559,8 @@
       '<div class="us-em">' + ultEmblem(id, 132, state === 'locked') + '</div>' +
       '<div class="us-kind">' + esc(I.kind) + '</div>' +
       '<h3 class="us-nm">' + esc(I.n) + '</h3>' +
-      '<div class="us-box"><div class="us-eff">' + esc(I.eff) + '</div><div class="us-how">' + esc(I.how) + '</div>' +
+      '<div class="us-box">' + (I.best ? '<div class="us-best"><span class="k">' + esc(I.best[0]) + '</span><span class="v">' + esc(I.best[1]) + '</span></div>' : '') +   // W1543 — where it is the pick, locked or not
+        '<div class="us-eff">' + esc(I.eff) + '</div><div class="us-how">' + esc(I.how) + '</div>' +
         ((state !== 'locked' && (ASCENT_ULTIMATES[id] || {}).earn) ? '<div class="us-earn">Floor ' + ASCENT_ULTIMATES[id].earn + ' reward</div>' : '') + foot + '</div>' +   // W1542
       '<button type="button" class="us-pv" data-us="pv"><svg width="10" height="11" viewBox="0 0 10 11" aria-hidden="true"><path d="M1 1l8 4.5L1 10z" fill="currentColor"/></svg>PREVIEW</button>' +
     '</div>';
@@ -17855,7 +17866,7 @@
       // (unless a stun swallowed the turn).
       const gain = SURGE_DEALT_K * (sess.dmgDealt.p - d0p) / Math.max(1, sess.bMax) + SURGE_TAKEN_K * (sess.dmgDealt.b - d0b) / Math.max(1, sess.pMax);
       let surge = sess._surge || 0;
-      if (ultUsed && !stunnedAtStart) surge = 0;
+      if (ultUsed && !stunnedAtStart) surge = _arUltRefund(pMove, events);   // W1543 — Reaper's Due: a life ended hands some back
       else { if (surgeGuard) surge -= SURGE_GUARD_COST; surge = Math.max(0, Math.min(1, surge + gain)); }   // W1139 — the Surge parry is paid whatever the foe did
       if (counter && counter.read) surge = Math.min(1, surge + READ_SURGE);                                 // W1139 — a perfect read
       sess._surge = surge;
@@ -18060,7 +18071,12 @@
       } else {
         if (!_arDuoCanTarget(sess, sess.target)) sess.target = _arDuoFirstOpen(sess);   // W1537 — standing and not walled (elsewhere: standing)
         if (sess.target < 0 || sess.foes[sess.target].dead) continue;
-        run(sess.target, () => _arExecMove(sess, 'p', pMove, events));
+        if (pMove.aoe) {   // W1543 — Dawnbreaker: the target first, then every other foe it can reach (its own ward once)
+          const rest = Object.assign({}, pMove, { fxs: (pMove.fxs || []).filter((f) => f.onHit) });
+          [sess.target].concat(sess.foes.map((s, k) => k).filter((k) => k !== sess.target)).forEach((k, n) => {
+            if (!sess.done && !sess.foes[k].dead && (n === 0 || _arDuoCanTarget(sess, k))) run(k, () => _arExecMove(sess, 'p', n ? rest : pMove, events));
+          });
+        } else run(sess.target, () => _arExecMove(sess, 'p', pMove, events));
       }
     }
     if (counter && counter.kind === 'interrupt') {
@@ -18105,7 +18121,7 @@
       sess.foes.forEach((s, i) => { const sl = _arDuoSlot(sess, i); dealt += Math.max(0, hp0[i] - sl.bHP) / Math.max(1, sl.bMax); });
       const gain = SURGE_DEALT_K * dealt + SURGE_TAKEN_K * DUO_SURGE_TAKEN * (sess.dmgDealt.b - d0b) / Math.max(1, sess.pMax);
       let surge = sess._surge || 0;
-      if (ultUsed && !stunnedAtStart) surge = 0;
+      if (ultUsed && !stunnedAtStart) surge = _arUltRefund(pMove, events);   // W1543 — Reaper's Due: a life ended hands some back
       else { if (surgeGuard) surge -= SURGE_GUARD_COST; surge = Math.max(0, Math.min(1, surge + gain)); }
       if (counter && counter.read) surge = Math.min(1, surge + READ_SURGE);
       sess._surge = surge;
@@ -18717,14 +18733,14 @@
         // T56 Crimson Feast heals only when it lands.
         const uf = ultT('feast', 'guard', 150, (x) => { x.pHP = Math.round(x.pMax * 0.5); });
         const hp56 = uf.pHP, ev56 = arenaTakeTurn(uf, 'ultimate');
-        const healed = !!hitBy(ev56, 'p') && (ev56 || []).some((e) => e.side === 'p' && e.t === 'heal') && uf.pHP === Math.min(uf.pMax, hp56 + Math.round(uf.pMax * 0.10));
+        const healed = !!hitBy(ev56, 'p') && (ev56 || []).some((e) => e.side === 'p' && e.t === 'heal') && uf.pHP === Math.min(uf.pMax, hp56 + Math.round(uf.pMax * ASCENT_ULTIMATES.feast.fxs[0].mag));   // W1543 — reads the table
         let dodgedNoHeal = null;
         for (let sd = 151; sd < 220 && dodgedNoHeal === null; sd++) {
           const t = ultT('feast', 'guard', sd, (x) => { x.pHP = Math.round(x.pMax * 0.5); x.bS.mods.push({ k: 'dodge', kind: 'evade', mag: 0.5, dur: 3 }); });
           const ev = arenaTakeTurn(t, 'ultimate');
           if ((ev || []).some((e) => e.side === 'p' && (e.t === 'dodge' || e.t === 'miss'))) dodgedNoHeal = !(ev || []).some((e) => e.t === 'heal');
         }
-        ok('T56 Crimson Feast heals 10% on a hit, nothing on a dodge', healed && dodgedNoHeal === true);
+        ok('T56 Crimson Feast heals 13% on a hit, nothing on a dodge', healed && dodgedNoHeal === true);
         // T57 Storm of Blades: a brace, a guard block and an evade change nothing (same seed, same number; the guard is not spent).
         const sA = ultT('storm', 'slash', 160, (x) => { x.bS.mods.push({ k: 'def', kind: 'brace', mag: -0.35, dur: 2 }, { k: 'dodge', kind: 'evade', mag: 0.5, dur: 2 }); x.bS.guard = 1; });
         const sB = ultT('storm', 'slash', 160);
@@ -18734,14 +18750,14 @@
         const uw = ultT('worldbreaker', 'slash', 170, (x) => { x.bS.mods.push({ k: 'shred', kind: 'sunder', mag: 0.25, dur: 3 }); });
         arenaTakeTurn(uw, 'ultimate');
         const wbOK = uw.bS.mods.some((m) => m.k === 'shred' && m.kind === 'sunder') && uw.bS.mods.some((m) => m.k === 'shred' && m.kind === 'worldbreak') &&
-          uw.bS.mods.some((m) => m.k === 'atk' && m.kind === 'worldbreak' && m.mag < 0) && uw.bS.stun === 0;
+          !uw.bS.mods.some((m) => m.k === 'atk' && m.kind === 'worldbreak') && uw.bS.stun === 0;   // W1543 — armor only now
         let wbDodge = null;
         for (let sd = 171; sd < 240 && wbDodge === null; sd++) {
           const t = ultT('worldbreaker', 'slash', sd, (x) => { x.bS.mods.push({ k: 'dodge', kind: 'evade', mag: 0.5, dur: 3 }); });
           const ev = arenaTakeTurn(t, 'ultimate');
           if ((ev || []).some((e) => e.side === 'p' && (e.t === 'dodge' || e.t === 'miss'))) wbDodge = !t.bS.mods.some((m) => m.kind === 'worldbreak');
         }
-        ok('T58 Worldbreaker breaks armor (stacking) and staggers on a hit, not on a dodge; no stun', wbOK && wbDodge === true);
+        ok('T58 Worldbreaker breaks armor (stacking, no stagger since W1543) on a hit, not on a dodge; no stun', wbOK && wbDodge === true);
         // T59 Reaper's Due: the execute only under 35%.
         const rLow = ultT('reaper', 'slash', 180, (x) => { x.bHP = Math.round(x.bMax * 0.3); }), rHigh = ultT('reaper', 'slash', 180, (x) => { x.bHP = Math.round(x.bMax * 0.9); });
         const eLow = hitBy(arenaTakeTurn(rLow, 'ultimate'), 'p'), eHigh = hitBy(arenaTakeTurn(rHigh, 'ultimate'), 'p');
@@ -18752,9 +18768,9 @@
         const evq = arenaTakeTurn(uq, 'ultimate') || [];
         const iP = evq.findIndex((e) => e.side === 'p' && (e.t === 'hit' || e.t === 'miss' || e.t === 'dodge')), iB = evq.findIndex((e) => e.side === 'b' && (e.t === 'hit' || e.t === 'miss' || e.t === 'dodge'));
         ok('T60 Quicksilver strikes first and keeps its evasion', iP !== -1 && (iB === -1 || iP < iB) && uq.pS.mods.some((m) => m.k === 'dodge' && m.kind === 'quicksilver'));
-        // T61 Arise grows with the marching army and stops at 8.
+        // T61 Arise grows with the marching army and stops at 12 (W1543 — 1.4 + 0.2 a shadow; was 2.2 + 0.15 to 8).
         const pw = (n) => _arUltimateFor({ _ultId: 'arise', _ultShadows: n, pMoves: [lib('slash')] }).power;
-        ok('T61 Arise scales with marching shadows, capped at 8', Math.abs(pw(0) - 2.2) < 1e-9 && Math.abs(pw(4) - 2.8) < 1e-9 && Math.abs(pw(8) - 3.4) < 1e-9 && pw(20) === pw(8));
+        ok('T61 Arise scales with marching shadows, capped at 12', Math.abs(pw(0) - 1.4) < 1e-9 && Math.abs(pw(4) - 2.2) < 1e-9 && Math.abs(pw(12) - 3.8) < 1e-9 && pw(20) === pw(12));
         // T62 Hellfire is its own fire: it sits beside a burn and the two tick under the intake cap.
         const th = ultT('hellfire', 'guard', 200, (x) => { x.bS.mods.push({ k: 'dot', kind: 'burn', mag: 0.10, dur: 3, src: 'p' }); });
         const hp62 = th.bHP, ev62 = arenaTakeTurn(th, 'ultimate'), hit62 = hitBy(ev62, 'p');
@@ -18809,6 +18825,18 @@
           s70.bot.attack >= DUO_RISE * d70.m.player.attack - 1e-6 && s70.bot.defense >= DUO_RISE * d70.m.player.defense - 1e-6);
         arenaSetTarget(d70, 1); d70.bHP = 0;
         ok('T71 duo: both down is the win', _arDuoFoeFell(d70, ev70) === false && _arDuoFoeFell(d70, ev70) === false);
+        // W1543 — T71b Dawnbreaker strikes both monsters (its ward once); a plain ultimate still hits only the target.
+        const ud71 = DM(305); ud71.pMoves = [lib('slash')]; ud71._surge = 1; ud71._ultId = 'dawnbreaker'; arenaSetTarget(ud71, 0);
+        const uev71 = arenaTakeTurn(ud71, 'ultimate') || [];
+        const uhitFi71 = (fi) => uev71.some((e) => e.side === 'p' && (e.t === 'hit' || e.t === 'miss' || e.t === 'dodge') && e.fi === fi);
+        const uwards71 = ud71.pS.mods.filter((m) => m.k === 'def' && m.kind === 'dawn').length;
+        ok('T71b duo: Dawnbreaker strikes every monster, its ward once', uhitFi71(0) && uhitFi71(1) && uwards71 === 1);
+        // W1543 — T71c Reaper's Due: a blow that fells one monster refills the Surge; one that fells nothing empties it.
+        const ud72 = DM(306); ud72.pMoves = [lib('slash')]; arenaSetTarget(ud72, 0); _arDuoLoad(ud72, 0); ud72.bHP = 1; ud72._surge = 1; ud72._ultId = 'reaper';
+        const uev72 = arenaTakeTurn(ud72, 'ultimate') || [];
+        const ud73 = DM(306); ud73.pMoves = [lib('slash')]; arenaSetTarget(ud73, 0); ud73._surge = 1; ud73._ultId = 'reaper';
+        arenaTakeTurn(ud73, 'ultimate');
+        ok("T71c Reaper's Due: a fall refills the Surge, no fall empties it", uev72.some((e) => e.t === 'fall') && (ud72._surge || 0) === 1 && (ud73.foes.some((f) => f.dead) || (ud73._surge || 0) < 1));
         const d72 = DM(305); d72.pMoves = [lib('guard'), lib('slash')];
         _arDuoLoad(d72, 0); d72._bNext = lib('slash'); _arDuoLoad(d72, 1); d72._bNext = lib('cleave'); _arDuoLoad(d72, 0);
         const ev72 = arenaTakeTurn(d72, 'guard') || [];
@@ -38880,6 +38908,7 @@
       items: [
         { emoji: '', title: 'Floor 104', description: "The Alchemist waits past the Eternal Juggernaut, with his two Brutes. Three acts, and three times he offers you a vial: one cures, two curse. Beat him for the title HIM. or HER., your pick." },   // W1525-W1528, W1532
         { emoji: '', title: 'Upgrade from the Armory', description: "A relic you wear can now be upgraded straight from its Armory sheet." },   // W1539
+        { emoji: '', title: 'Every ultimate has its fight', description: "Each ultimate is now the best pick against something. Its page says what." },   // W1543
         { emoji: '', title: 'Floor 103 reward', description: "Eternal Form now sits last among the ultimates and says it is the floor 103 reward." },   // W1542
         { emoji: '', title: 'Steady training', description: "Speed and Defense no longer slow down once one of their halves hits level 20." },   // W1538
         { emoji: '', title: 'His Brutes first', description: "On floor 104 the Alchemist can't be touched while his Brutes stand. They fall fast: bring them down, then him." },   // W1537

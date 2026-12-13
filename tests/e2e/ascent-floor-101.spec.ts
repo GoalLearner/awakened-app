@@ -114,3 +114,37 @@ test('W1344 — floor 101: two monsters, tap to target, the survivor is ENRAGED,
   await expect.poll(() => page.evaluate(() => JSON.stringify(((window as any).__lbSent || []).filter((x: [string, number]) => x[0] === 'floor_best'))), { timeout: 15_000 }).toContain('["floor_best",101]');
   expect(errs).toEqual([]);
 });
+
+// W1543 — owner 2026-12-12: "every ultimate has a situational usecase". Dawnbreaker's is facing more than one foe: it strikes
+// both monsters at once (its ward once), on the real screen, with no page error.
+test('W1543 — floor 101: Dawnbreaker strikes both monsters at once', async ({ page }) => {
+  test.setTimeout(120_000);
+  const errs: string[] = [];
+  page.on('pageerror', (e) => errs.push(String(e)));
+  await page.addInitScript(() => {
+    try { localStorage.setItem('hb_ult_owned', JSON.stringify(['dawnbreaker'])); localStorage.setItem('hb_ult_choice', 'dawnbreaker'); localStorage.setItem('hb_ult_seeded_v1', '1'); } catch (_) { /* noop */ }
+  });
+  await boot(page);
+  await page.evaluate(async () => {
+    (document.querySelector('[data-tab="profile"]') as HTMLElement).click();
+    await new Promise((r) => setTimeout(r, 400));
+    (document.getElementById('sc-arena-btn') as HTMLElement).click();
+  });
+  await page.locator(B + ' #tw-hero [data-ar="fight"][data-floor="101"]').click();
+  await page.locator(B + ' [data-ar="introgo"]').click();
+  await page.locator(B + ' .pkb2-intro').click();
+  await ready(page);
+  expect(await sess(page, 'Arena._live.sess()._ultId')).toBe('dawnbreaker');
+  const hp = () => sess(page, `JSON.stringify((() => { const s = Arena._live.sess(); return s.foes.map((f, i) => (i === s._fi ? s.bHP : f.bHP)); })())`).then((x) => JSON.parse(x as string) as number[]);
+  await page.evaluate(() => { const s = (window as any).Arena._live.sess(); (s.foes || []).forEach((f: any) => { f.bot.attack = 1; f.dodge = 0; }); s.m.bot.attack = 1; s.pHP = s.pMax; s._surge = 1; s.rng = () => 0.5; (window as any).Arena._live.paint(); });
+  const before = await hp();
+  await page.locator('#pkb-surge').click();
+  await page.waitForFunction(() => { const s = (window as any).Arena._live.sess(); return !s || s.done || (s._surge || 0) < 1; }, null, { timeout: 30_000 });
+  await ready(page);
+  const after = await hp();
+  expect(after[0]).toBeLessThan(before[0]);
+  expect(after[1]).toBeLessThan(before[1]);
+  expect(await sess(page, `Arena._live.sess().pS.mods.filter((m) => m.k === 'def' && m.kind === 'dawn').length`)).toBe(1);
+  await page.screenshot({ path: 'test-results/w1543-dawnbreaker-both.png' });
+  expect(errs).toEqual([]);
+});
