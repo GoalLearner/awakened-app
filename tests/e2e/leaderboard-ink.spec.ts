@@ -82,6 +82,6 @@ test.describe('W1147 — the name in its ink on the Steps board', () => {
     const gal = m.find((x) => /galilea/i.test(x.t));
     expect(gal).toBeTruthy();
     for (const x of m) { expect(x.lh / x.fs).toBeGreaterThanOrEqual(1.2); expect(x.h).toBeGreaterThanOrEqual(x.fs * 1.2 - 0.5); }
-    await expect(page.locator('#lb-rank-sheet .lb-rank-row').filter({ hasText: 'galilea' }).locator('.lb-rank-boss100')).toHaveCount(1);
+    await expect(page.locator('#lb-rank-sheet .lb-rank-row').filter({ hasText: 'galilea' }).locator('.lb-rank-boss100')).toHaveCount(0);   // W1547: off the board
   });
 });

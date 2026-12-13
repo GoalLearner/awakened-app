@@ -54,9 +54,9 @@ test.describe('W1291 — badges on the Friends tab', () => {
     await expect(sheet.locator('[data-lb-tab="friends"]')).toHaveClass(/is-active/);
     const ren = sheet.locator('[data-profile-alias="rendiesel"]');
     await expect(ren.locator('.lb-rank-club100k')).toHaveText('100K', { timeout: 8_000 });
-    await expect(ren.locator('.lb-rank-boss100')).toHaveText('900');
+    // W1547 — the boss-kill emblems left the board rows (owner 2026-12-13); the step seals stay
+    await expect(sheet.locator('.lb-rank-boss100')).toHaveCount(0);
     const gal = sheet.locator('[data-profile-alias="galilea"]');
-    await expect(gal.locator('.lb-rank-boss100')).toHaveText('200');
     await expect(gal.locator('.lb-rank-club100k')).toHaveCount(0);
     await expect(sheet.locator('[data-profile-alias="justin"] .lb-rank-boss100, [data-profile-alias="justin"] .lb-rank-club100k')).toHaveCount(0);
     if (SHOTS) await page.screenshot({ path: SHOTS + '/lb-friends-badges.png' });

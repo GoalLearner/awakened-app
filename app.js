@@ -157,10 +157,10 @@
   // Single source of truth for the app's marketing version. Bump this
   // when shipping a new TestFlight / App Store build (and add the
   // matching WHATS_NEW entry below).
-  const APP_VERSION = '4.0.7';   // 4.0.7 (W1525, Apple approved 4.0.6 on 2026-12-11 and closed its train). 4.0.6 (W1497, Apple approved 4.0.5 on 2026-12-08 and closed its train). 4.0.5 (W1490, owner 2026-12-07 "once all is done raise the version and build 761"): co-op plays like the Ascent (W1488), cheaper E-B relic upgrades (W1489), holiday bosses 2 XP (W1487); 4.0.4 was approved, its train closed. 4.0.4 (W1458, owner 2026-12-05 "yes do a test build"): the battle feel test build (4.0.3 was approved, its train closed). 4.0.3 (W1453, owner 2026-12-04 "add the star prompt"): Apple's star sheet in the iOS app. 4.0.2 (W1448, owner 2026-12-04 "Yes build" 727 as 4.0.2): floor 103 eased, the Collection Log counts all 75 relics. 4.0.1 (W1432): floor 103, Eternal Form, the Ascent's music on by default. 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
+  const APP_VERSION = '4.0.8';   // 4.0.8 (W1546, owner 2026-12-13 "Build it and push to TestFlight"; Apple approved 4.0.7 on 2026-12-13 and closed its train): floor 105, the Architect. 4.0.7 (W1525, Apple approved 4.0.6 on 2026-12-11 and closed its train). 4.0.6 (W1497, Apple approved 4.0.5 on 2026-12-08 and closed its train). 4.0.5 (W1490, owner 2026-12-07 "once all is done raise the version and build 761"): co-op plays like the Ascent (W1488), cheaper E-B relic upgrades (W1489), holiday bosses 2 XP (W1487); 4.0.4 was approved, its train closed. 4.0.4 (W1458, owner 2026-12-05 "yes do a test build"): the battle feel test build (4.0.3 was approved, its train closed). 4.0.3 (W1453, owner 2026-12-04 "add the star prompt"): Apple's star sheet in the iOS app. 4.0.2 (W1448, owner 2026-12-04 "Yes build" 727 as 4.0.2): floor 103 eased, the Collection Log counts all 75 relics. 4.0.1 (W1432): floor 103, Eternal Form, the Ascent's music on by default. 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.7-w1543';   // 4.0.7
+  const APP_BUILD_TAG = '4.0.8-w1547';   // 4.0.8
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -39578,6 +39578,16 @@
     // ride here, as W1237 did for 3.0.26. Co-op Gates leads.
     // W1532 — 4.0.7: floor 104 leads (owner 2026-12-11), then every boss's own music, the living bosses past 100, floor
     // 103's new title name, and the Steps board's titles. Floor 104's only reward is the title pair (owner: no drop, no background).
+    // W1546 — 4.0.8: floor 105, the tower's last floor, leads; then the sleep hunt fix (W1544).
+    '4.0.8': {
+      subtitle: 'Floor 105: the top of the tower.',
+      items: [
+        { emoji: '', title: 'Floor 105', description: "The Architect built the tower, and he waits at the top. Three acts: his Foundry, a Crown that changes form, and his last stand. Beat him for the title Final Boss." },   // W1545, W1546
+        { emoji: '', title: 'Music for the last floor', description: "The Architect has his own entrance, a theme for each act, and his own win and loss music." },   // W1546
+        { emoji: '', title: 'A cleaner Steps board', description: "Your 100K, 200K or 300K seal sits beside your title again. Boss kill badges now live on your hunter card." },   // W1547
+        { emoji: '', title: 'Sleep hunts', description: "On a sleep hunt of several nights, a night that is not in yet now waits instead of counting as missed." },   // W1544
+      ],
+    },
     '4.0.7': {
       subtitle: 'Floor 104, and every boss its own music.',
       items: [
@@ -69657,15 +69667,9 @@
       // W705 — the tier drives BOTH the gem class label and the row's sigil
       // watermark; untitled hunters default to iron (the plain shield).
       let _lbTier = 'iron';
-      // W388 — crimson stamp for the 100-boss-kills club, beside the gold
-      // 100K stamp. Real backend data only (bosses_slain from pps); sims
-      // are excluded so it's never faked. Dark until the backend ships
-      // the field (older payloads omit it → no stamp).
-      // W583 — the stamp UPGRADES every 100 kills: the label is the
-      // highest century crossed (100, 200, 300…), so a 279-kill hunter
-      // wears 200 and ticks to 300 at kill #300. Same chip, same rules —
-      // only the number climbs (CSS width flexes for 3-4 digit tiers).
-      const _bossKills = row._sim ? 0 : (Number(row.bosses_slain) || 0);
+      // W1547 — owner 2026-12-13 (Steps board screenshot): "maybe we can remove the boss kills pins and just have the 100k,
+      // 200k, 300k club presented on these rows next to the title". The boss-kill emblem (W388/W583/W1293) left the board
+      // rows; it stays on the hunter card (pcc-seal--bk). The one step-club seal sits beside the title again.
       const _stamps =
         // W1257 — a 200,000-step week wears the 200K seal IN PLACE of the gold 100K stamp (no 200K club).
         // W1264 — a 300,000-step week wears the 300K "Nebula" seal IN PLACE of the 200K seal (owner 2026-11-21: "B is good"); W1265 no wings ("the wings are just ugly").
@@ -69676,14 +69680,9 @@
           : row.club_200k
           ? '<i class="lb-rank-club200k" title="200,000 steps in one week" aria-label="200K: 200,000 steps in one week"><b><span>' +
               '<svg viewBox="0 0 10 10" width="7" height="7" aria-hidden="true"><path d="M5 0 6.1 3.9 10 5 6.1 6.1 5 10 3.9 6.1 0 5 3.9 3.9Z"/></svg>200K</span></b></i>'
-          : (row.club_100k ? '<i class="lb-rank-club100k" title="100K Step Club" aria-label="100K Step Club member"><b><span>100K</span></b></i>' : '')) +   // W1258 — rim + bronze core
-        // W1293 — a ladder of ten painted emblems, a better one every 100 kills up to the crowned crest at 1000 (owner
-        // 2026-11-23, after a shooter's prestige emblems). Past 1000 the crest stays and the count keeps climbing.
-        _bossBadgeHtml(_bossKills);   // W1303 — shared with the hunter card
-      // W1524 — owner 2026-12-11: "Dragon slayer has to fit on the display". A long title beside the 100K stamp and the
-      // boss emblem was cut to "DRAGON SLAY…" (95 px of words in a 157 px line). The stamps ride in one box that the
-      // board puts on its own line under the title (CSS), so every title shows whole and every row reads the same:
-      // name, title, stamps.
+          : (row.club_100k ? '<i class="lb-rank-club100k" title="100K Step Club" aria-label="100K Step Club member"><b><span>100K</span></b></i>' : ''));   // W1258 — rim + bronze core
+      // W1524 put the stamps on a line of their own under the title (DRAGON SLAYER beside 100K + the boss emblem was cut);
+      // W1547: with the emblem gone the one seal fits beside the title again.
       const _stampsBox = _stamps ? '<span class="lb-rank-stamps">' + _stamps + '</span>' : '';
       if (titleId && typeof ARENA_TITLES !== 'undefined') {
         const tdef = ARENA_TITLES.find((t) => t.id === titleId);
@@ -72250,16 +72249,6 @@
     return { name: 'Default skin', color: '' };
   }
   try { window.__pcLookTag = _pcLookTag; } catch (_) {}
-  // W1293 — the boss-kill ladder emblem: the highest century crossed (100, 200 ... ; nothing below 100), ten painted
-  // emblems up to the crowned crest at 1000, the count beside it in the emblem's colour. W1303 — shared by the leaderboard
-  // line and the hunter card (owner 2026-11-23: "I want to add bosses slain on the profile card"); `extra` sizes it.
-  function _bossBadgeHtml(kills, extra) {
-    const tier = Math.floor((Number(kills) || 0) / 100) * 100;
-    if (tier < 100) return '';
-    const n = Math.min(10, tier / 100);
-    return '<i class="lb-rank-boss100 lb-bk-t' + n + (extra ? ' ' + extra : '') + '" title="' + tier + '+ boss kills" aria-label="' + tier + '+ boss kills">' +
-      '<img src="assets/badges/boss-kills-' + n + '.webp" alt="" draggable="false" decoding="async"><b>' + tier + '</b></i>';
-  }
 
   // The worn aura as a Rive loop round the hunter (owner 2026-12-06, "Put it in the app and do the other four"):
   // lib/rewardRive.js RR.playAura. It plays only while the card is open: every render and every close stops it, and the

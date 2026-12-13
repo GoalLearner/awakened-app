@@ -2,12 +2,14 @@
  * W1524 — owner 2026-12-11: "Dragon slayer has to fit on the display". On the Steps board a long title beside the
  * 100K stamp and the boss emblem was cut to "DRAGON SLAY…". The stamps now take their own line under the title, so the
  * whole title shows and every emblem stays inside its line.
+ * W1547 — owner 2026-12-13: the boss emblem left the board rows (it lives on the hunter card) and the one step-club seal
+ * sits beside the title again; DRAGON SLAYER still shows whole beside it.
  */
 import { test, expect } from '@playwright/test';
 
 const SHOT = process.env.TITLE_FIT_SHOT || '';
 
-test('a long title shows whole, with the stamps on the line below it', async ({ page }) => {
+test('a long title shows whole, with its step seal beside it and no boss emblem', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.addInitScript(() => {
     const css = '#awakened-splash,#fri-challenge-overlay,#fri-challenge-modal,#upd-banner,.habit-toast{display:none!important}';
@@ -37,12 +39,13 @@ test('a long title shows whole, with the stamps on the line below it', async ({ 
   await expect(row.locator('.lb-rank-stamps .lb-rank-club100k')).toHaveCount(1);
   const m = await row.evaluate((r) => {
     const n = r.querySelector('.lb-rank-class-name') as HTMLElement, st = r.querySelector('.lb-rank-stamps') as HTMLElement;
-    const line = r.querySelector('.lb-rank-class') as HTMLElement, img = r.querySelector('.lb-rank-boss100 img') as HTMLElement;
-    const a = img.getBoundingClientRect(), b = line.getBoundingClientRect(), row = r.getBoundingClientRect();
-    return { cut: n.scrollWidth > n.clientWidth + 0.5, below: st.getBoundingClientRect().top >= n.getBoundingClientRect().bottom - 0.5,
-      emblemIn: a.top >= b.top - 0.5 && a.bottom <= b.bottom + 0.5, inRow: b.bottom <= row.bottom };
+    const line = r.querySelector('.lb-rank-class') as HTMLElement;
+    const a = st.getBoundingClientRect(), nb = n.getBoundingClientRect(), b = line.getBoundingClientRect(), row = r.getBoundingClientRect();
+    return { cut: n.scrollWidth > n.clientWidth + 0.5, beside: a.left >= nb.right - 0.5 && a.top < nb.bottom && a.bottom > nb.top,
+      sealIn: a.right <= row.right, inRow: b.bottom <= row.bottom, boss: r.querySelectorAll('.lb-rank-boss100').length };
   });
-  expect(m).toEqual({ cut: false, below: true, emblemIn: true, inRow: true });
+  expect(m).toEqual({ cut: false, beside: true, sealIn: true, inRow: true, boss: 0 });
+  await expect(page.locator('#lb-rank-list .lb-rank-boss100')).toHaveCount(0);
   // a hunter with no title and no stamps keeps a clean single line (no empty stamps box)
   await expect(page.locator('#lb-rank-list [data-profile-alias="emma"] .lb-rank-stamps')).toHaveCount(0);
   if (SHOT) { await page.waitForTimeout(800); await page.screenshot({ path: SHOT }); }

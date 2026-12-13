@@ -49,24 +49,10 @@ test.describe('W1293 — the boss-kill badge ladder', () => {
       (window as any).openLeaderboardRanking('step_total');
     });
     const sheet = page.locator('#lb-rank-sheet');
-    const badge = (alias: string) => sheet.locator('[data-profile-alias="' + alias + '"] .lb-rank-boss100');
-    await expect(badge('bronze')).toHaveText('200', { timeout: 8_000 });
-    await expect(badge('bronze')).toHaveClass(/lb-bk-t2\b/);
-    await expect(badge('iron')).toHaveText('100');
-    await expect(badge('iron').locator('img')).toHaveAttribute('src', 'assets/badges/boss-kills-1.webp');
-    await expect(badge('gilded')).toHaveText('900');
-    await expect(badge('gilded').locator('img')).toHaveAttribute('src', 'assets/badges/boss-kills-9.webp');
-    await expect(badge('crest')).toHaveText('1200');   // past 1000: the crest stays, the count climbs
-    await expect(badge('crest').locator('img')).toHaveAttribute('src', 'assets/badges/boss-kills-10.webp');
-    await expect(badge('rookie')).toHaveCount(0);
-    // every emblem loads, and none is cut off by the title line (it clips for the ellipsis)
-    const shown = await sheet.locator('.lb-rank-boss100 img').evaluateAll((imgs) => imgs.map((el) => {
-      const img = el as HTMLImageElement, line = img.closest('.lb-rank-class') as HTMLElement;
-      const a = img.getBoundingClientRect(), b = line.getBoundingClientRect();
-      return { ok: img.complete && img.naturalWidth > 0, inside: a.top >= b.top - 0.5 && a.bottom <= b.bottom + 0.5 };
-    }));
-    expect(shown).toHaveLength(4);
-    for (const s of shown) expect(s).toEqual({ ok: true, inside: true });
+    // W1547 — owner 2026-12-13: the emblems left the board rows (the hunter card keeps them: profile-card.spec); the
+    // step-club seal stays.
+    await expect(sheet.locator('[data-profile-alias="gilded"] .lb-rank-club100k')).toHaveCount(1, { timeout: 8_000 });
+    await expect(sheet.locator('.lb-rank-boss100')).toHaveCount(0);
     if (SHOTS) { await page.waitForTimeout(600); await page.screenshot({ path: SHOTS + '/lb-boss-ladder.png' }); }
   });
 });
