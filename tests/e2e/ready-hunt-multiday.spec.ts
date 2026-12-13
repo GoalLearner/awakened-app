@@ -591,3 +591,49 @@ test.describe('W1191 — the bosses that fall by themselves need no hunt', () =>
     await expect(ov.locator('.hr-acts .hr-call')).toHaveText('Got it');
   });
 });
+
+// W1544 — owner 2026-12-13: Galilea's Starved Sentinel row read "0 / 3 nights" at 12:55 AM. Until last night's sleep
+// arrives, today's empty night is waiting, not missed: the readout counts the good nights before it (as the Vow Keeper's
+// row already did). A night that arrived short still breaks the run, and the judge is untouched.
+test.describe('W1544 — the hunt row after midnight: a night not in yet is waiting, not missed', () => {
+  const read = async (page: Page, id: string, lb: { steps?: Record<string, number>; sleep?: Record<string, number>; workout?: Record<string, number> }) =>
+    page.evaluate(([i, l]) => {
+      localStorage.setItem('hb_leaderboard', JSON.stringify({ steps_daily: l.steps || {}, sleep_hours_daily: l.sleep || {}, workout_daily: l.workout || {}, flights_daily: {}, energy_daily: {} }));
+      return (window as any).__bossTotals(i);
+    }, [id, lb] as [string, typeof lb]);
+  const T3 = dayKey(3);
+
+  test('the Starved Sentinel: Galilea\'s week — 7h 39m, 7h 2m, 8h 26m, tonight not in → 1 / 3 nights (was 0 / 3)', async ({ page }) => {
+    await boot(page);
+    const r = await read(page, 'the_starved_sentinel', { steps: { [T3]: 13024, [T2]: 16059, [T1]: 10498, [T0]: 0 }, sleep: { [T3]: 7.65, [T2]: 7.03, [T1]: 8.43, [T0]: 0 } });
+    expect(r.local.nights).toBe(1);
+    expect(r.line).toBe('25,500 / 25,500 steps · 1 / 3 nights');
+  });
+
+  test('two good nights and tonight not in → 2 / 3; the steps still count today', async ({ page }) => {
+    await boot(page);
+    let r = await read(page, 'the_starved_sentinel', { steps: { [T2]: 9000, [T1]: 9000, [T0]: 300 }, sleep: { [T2]: 7.5, [T1]: 8 } });   // no entry at all for today
+    expect(r.local.nights).toBe(2);
+    expect(r.local.steps).toBe(18300);
+    r = await read(page, 'the_starved_sentinel', { steps: { [T2]: 9000, [T1]: 9000 }, sleep: { [T2]: 7.5, [T1]: 8, [T0]: 0 } });   // a 0 written at midnight
+    expect(r.local.nights).toBe(2);
+  });
+
+  test('once last night arrives it counts: good → 3 / 3; short → the run is broken, 0 / 3', async ({ page }) => {
+    await boot(page);
+    expect((await read(page, 'the_starved_sentinel', { sleep: { [T2]: 7.5, [T1]: 8, [T0]: 7.3 } })).local.nights).toBe(3);
+    expect((await read(page, 'the_starved_sentinel', { sleep: { [T2]: 7.5, [T1]: 8, [T0]: 6.9 } })).local.nights).toBe(0);
+  });
+
+  test('the Sleepless Ascent reads the same way: last night good, tonight not in → 1 / 2', async ({ page }) => {
+    await boot(page);
+    const r = await read(page, 'the_sleepless_ascent', { workout: { [T1]: 40 }, sleep: { [T1]: 7.5, [T0]: 0 } });
+    expect(r.local.nights).toBe(1);
+    expect(r.line).toContain('1 / 2 nights');
+  });
+
+  test('a night on or before the last kill never counts, waiting or not', async ({ page }) => {
+    await boot(page, { the_starved_sentinel: { kill_count: 1, streak: 0, engaged: false, last_defeated_at: new Date(Date.now() - 86400000).toISOString() } });
+    expect((await read(page, 'the_starved_sentinel', { sleep: { [T2]: 8, [T1]: 8, [T0]: 0 } })).local.nights).toBe(0);
+  });
+});

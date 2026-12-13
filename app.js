@@ -3534,12 +3534,15 @@
       const st = getBossState(id) || {};
       const kill = (st.last_defeated_at && (st.kill_count || 0) > 0) ? _localDateKey(new Date(st.last_defeated_at)) : '';
       let d = getDeviceLocalDate(), nightRun = true;
+      // W1544 (owner 2026-12-13, Galilea's Starved Sentinel read "0 / 3 nights" at 12:55 AM): until last night's sleep
+      // arrives, today's empty night is waiting, not missed. It neither counts nor breaks the run (the Vow Keeper's rule).
+      const today = d, nightWaiting = !(Number((ls.sleep_hours_daily || {})[today]) > 0);
       for (let i = 0; i < plan.n && d; i++) {
         if (kill && d <= kill) break;
         out.steps += Number((ls.steps_daily || {})[d]) || 0;
         out.flights += Number((ls.flights_daily || {})[d]) || 0;
         out.workout += Number((ls.workout_daily || {})[d]) || 0;
-        if (plan.nightHours && nightRun) { if ((Number((ls.sleep_hours_daily || {})[d]) || 0) >= plan.nightHours) out.nights++; else nightRun = false; }
+        if (plan.nightHours && nightRun && !(d === today && nightWaiting)) { if ((Number((ls.sleep_hours_daily || {})[d]) || 0) >= plan.nightHours) out.nights++; else nightRun = false; }
         out.days++;
         const p = lbPrevDate(d); if (!p || p === d) break; d = p;
       }
