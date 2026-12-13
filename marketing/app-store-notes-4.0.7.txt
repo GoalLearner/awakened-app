@@ -1,0 +1,51 @@
+=== en-US, en-GB, en-AU, en-CA ===
+Floor 104, music for every boss, and an ultimate for every fight.
+
+• Floor 104: the Alchemist and his two Brutes. Three acts, and three times he offers you a vial: one cures, two curse. Beat him for the title HIM. or HER.
+• Every boss has its own fight music, an entrance, and a theme for when you win or lose.
+• The bosses on floors 101 to 104 now breathe, strike and change form in front of you.
+• Every ultimate is now the best pick against something, and its page says what. Eternal Form is marked as the floor 103 reward.
+• Upgrade a relic you wear straight from the Armory.
+• Speed and Defense training no longer slows once one half reaches level 20.
+• New title names: floor 101 is DEITY, floor 103 is The King, with a crown.
+• Add a friend from any hunter's player card.
+• Steadier big fights, cards and posts that catch up after a lost signal, and long titles shown in full.
+
+=== es-MX ===
+El piso 104, música para cada jefe y un definitivo para cada pelea.
+
+• Piso 104: el Alquimista y sus dos Brutos. Tres actos, y tres veces te ofrece un frasco: uno cura, dos maldicen. Derrótalo para ganar el título HIM. o HER.
+• Cada jefe tiene su propia música de pelea, una entrada y un tema para cuando ganas o pierdes.
+• Los jefes de los pisos 101 al 104 ahora respiran, atacan y cambian de forma frente a ti.
+• Cada definitivo es ahora la mejor opción contra algo, y su página dice contra qué. Eternal Form aparece como la recompensa del piso 103.
+• Mejora una reliquia que llevas puesta directamente desde la Armería.
+• El entrenamiento de Velocidad y Defensa ya no se frena cuando una de sus mitades llega al nivel 20.
+• Nuevos nombres de títulos: el del piso 101 es DEITY y el del piso 103 es The King, con corona.
+• Agrega a un amigo desde la tarjeta de jugador de cualquier cazador.
+• Peleas grandes más estables, tarjetas y publicaciones que se ponen al día al volver la señal, y títulos largos completos.
+
+=== no ===
+Etasje 104, musikk til hver boss, og et ultimate til hver kamp.
+
+• Etasje 104: Alkymisten og hans to Bruter. Tre akter, og tre ganger tilbyr han deg en flaske: én helbreder, to forbanner. Slå ham for tittelen HIM. eller HER.
+• Hver boss har sin egen kampmusikk, en inngang og et tema for når du vinner eller taper.
+• Bossene i etasje 101 til 104 puster, slår og skifter form foran deg.
+• Hvert ultimate er nå det beste valget mot noe, og siden sier mot hva. Eternal Form er merket som belønningen for etasje 103.
+• Oppgrader en relikvie du har på deg rett fra Armory.
+• Trening av Speed og Defense går ikke lenger saktere når den ene halvdelen når nivå 20.
+• Nye titler: etasje 101 gir DEITY, etasje 103 gir The King, med krone.
+• Legg til en venn fra spillerkortet til en hvilken som helst jeger.
+• Stødigere store kamper, kort og innlegg som tar igjen etter tapt dekning, og lange titler vist i sin helhet.
+
+=== ja ===
+104階、すべてのボスに専用BGM、そしてどの戦いにも合うアルティメット。
+
+・104階：錬金術師と2体のブルート。3幕構成で、彼は3回小瓶を差し出します。1つは回復、2つは呪い。倒すと称号「HIM.」または「HER.」を獲得。
+・すべてのボスに専用の戦闘BGM、登場演出、勝利・敗北のテーマが追加。
+・101〜104階のボスが、目の前で息づき、攻撃し、姿を変えるように。
+・すべてのアルティメットに、最も効果的な相手ができました。各ページにその相手が表示されます。Eternal Formは103階の報酬として表示。
+・装備中のレリックをアーマリーから直接強化できるように。
+・SpeedとDefenseのトレーニングは、片方がレベル20に達しても遅くならなくなりました。
+・新しい称号名：101階は「DEITY」、103階は王冠付きの「The King」。
+・どのハンターのプレイヤーカードからでもフレンド追加ができるように。
+・大きな戦闘がより安定。通信が切れてもカードと投稿が復帰後に追いつき、長い称号も全文表示に。
