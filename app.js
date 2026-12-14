@@ -19590,7 +19590,7 @@
                          alch: () => ({ ALCH_POWER, ALCH_SHARES: ALCH_SHARES.slice(), ALCH_ENRAGE_ATK, ALCH_ENRAGE_EDGE, ALCH_BRUTE_DEF, ALCH_BRUTE_CLIFF, ALCH_SHOW, ALCH_FORM_POWER, ALCH_DOT, ALCH_FLAIL_PCT, ALCH_TURN_CAP,
                            VENOM_PCT, VENOM_DUR, VIAL_HEAL, VIAL_ATK, VIAL_ROT, VIAL_DUR, ALCH_FORMS: ALCH_FORMS.map((F) => Object.assign({}, F, { kit: F.kit.slice() })) }),   // W1525
                          alchLines: () => ALCH_LINES, vialPending: arenaVialPending, pickVial: arenaPickVial,   // W1525
-                         music: { forFloor: _ascMusicFor, set: _ascMusicSet, jugg: _ascJuggMusic, alch: _ascAlchMusic, lazy: () => [..._AUD_LAZY], decoded: () => Object.keys(_AUD.buffers),   // W1430
+                         music: { ctx: () => _AUD.ctx, forFloor: _ascMusicFor, set: _ascMusicSet, jugg: _ascJuggMusic, alch: _ascAlchMusic, lazy: () => [..._AUD_LAZY], decoded: () => Object.keys(_AUD.buffers),   // W1430
                                   bytes: () => Object.keys(_AUD.buffers).map((k) => { const b = _AUD.buffers[k]; return [k, b ? b.length * b.numberOfChannels * 4 : 0]; }),   // W1534 — decoded PCM per slot (float32)
                                   outcome: _ascOutcomeFor, intro: _ascIntroFor, loopAt: () => Object.assign({}, _AUD_LOOP_AT), once: () => [..._AUD_ONCE],   // W1530
                                   now: () => ({ slot: _AUD.musicSlot, on: !!_AUD.musicSrc, loop: !!(_AUD.musicSrc && _AUD.musicSrc.loop), loopStart: _AUD.musicSrc ? _AUD.musicSrc.loopStart : null, want: _AUD.want }) },
@@ -20997,7 +20997,7 @@
   // Status lands in Copy Debug Info → payload.audio.
   function _audLoadSlot(slot) {
     if (!_AUD.ctx) return;
-    _AUD.loading[slot] = true;   // W1430
+    _AUD.loading[slot] = Date.now();   // W1430 · W1549 — when it started: _audEnsure retries one stuck 20s
     const attempt = (ext) => fetch('assets/audio/' + slot + '.' + ext)
       .then((r) => {
         // W247 — Capacitor's custom scheme (capacitor://localhost) serves
@@ -21088,7 +21088,7 @@
   // W1430 — start loading these music slots (no-op when decoded, in flight or absent). Music off: nothing loads.
   function _audEnsure(slots) {
     if (!_audMusicOn() || !_audCtx()) return;
-    (slots || []).forEach((sl) => { if (sl && !_AUD.buffers[sl] && !_AUD.missing[sl] && !_AUD.loading[sl]) _audLoadSlot(sl); });
+    (slots || []).forEach((sl) => { if (sl && !_AUD.buffers[sl] && !_AUD.missing[sl] && !(_AUD.loading[sl] && Date.now() - _AUD.loading[sl] < 20000)) _audLoadSlot(sl); });
   }
   // W1430 — drop decoded lazy music that is not in `keep` and not playing, so a long session never piles up buffers.
   function _audRelease(keep) {
@@ -21109,6 +21109,7 @@
   }
   // W1430 — loop `slot`: now if decoded, else the moment it decodes; `alt` plays instead when the file is absent.
   function _audPlayLoop(slot, alt) {
+    _AUD.theme = [slot, alt || null, 0];   // W1549 — what the music button brings back
     if (_AUD.buffers[slot]) { _AUD.want = null; _AUD.wantAlt = null; _audPlayMusic(slot, true); return; }
     if (_AUD.missing[slot] || !_audMusicOn()) { _AUD.want = null; _AUD.wantAlt = null; if (alt && alt !== slot && _audMusicOn()) _audPlayAlt(alt); return; }   // W1534 — the alt may have been shed
     _AUD.want = slot; _AUD.wantAlt = alt || null;
@@ -21167,6 +21168,7 @@
   function _audIntroThen(intro, slot, alt, here) {
     if (!intro || !_AUD.buffers[intro] || !_audMusicOn()) { _audPlayLoop(slot, alt); return false; }
     _AUD.want = null; _AUD.wantAlt = null;
+    _AUD.theme = [slot, alt || null, 0];   // W1549 — the button skips the entrance
     _audPlayMusic(intro, false);
     const src = _AUD.musicSrc;
     if (!src || _AUD.musicSlot !== intro) { _audPlayLoop(slot, alt); return false; }
@@ -21181,10 +21183,54 @@
   // W1530 — a KO: the win or loss theme opens on its hit and loops under the result. Decoded at the KO (one of the two,
   // so a fight never holds both); `alt`, the old sting, plays once instead when the file is absent.
   function _audPlayOutcome(slot, alt) {
+    _AUD.theme = [slot, alt || null, 1];   // W1549
     if (slot && _AUD.buffers[slot]) { _AUD.want = null; _AUD.wantAlt = null; _audPlayMusic(slot, true); return; }
     if (!slot || _AUD.missing[slot] || !_audMusicOn()) { _AUD.want = null; _AUD.wantAlt = null; if (alt) _audPlayMusic(alt, false); return; }
     _AUD.want = slot; _AUD.wantAlt = alt || null;
     _audEnsure([slot]);
+  }
+  // W1549 — owner 2026-12-14: "Sometimes the music doesn't play in the ascent .. there needs to be a button or something that
+  // gets the music playing ... gotta close out the entire app and go back in sometimes". After another app or a call takes
+  // the sound, iOS can leave the context stuck: resume() from a tap (W1488) never brings it back, and only a relaunch made a
+  // new one. The music button does what the relaunch did, inside the tap: a new context (the decoded themes carry over),
+  // a silent blip to wake it, any stuck load let go, and the screen's theme again from the top.
+  function _audRevive() {
+    if (!_audMusicOn()) return false;
+    const old = _AUD.ctx;
+    _AUD.ctx = null; _AUD.musicSrc = null; _AUD.musicGain = null; _AUD.musicSlot = null; _AUD.want = null; _AUD.wantAlt = null;
+    if (old) { try { old.close().catch(function () {}); } catch (_) {} }
+    const c = _audCtx(); if (!c) return false;
+    try { if (c.state !== 'running') c.resume().catch(function () {}); } catch (_) {}
+    try { const b = c.createBuffer(1, 1, 22050), z = c.createBufferSource(); z.buffer = b; z.connect(c.destination); z.start(0); } catch (_) {}
+    Object.keys(_AUD.loading).forEach((k) => { if (_AUD.loading[k] && !_AUD.buffers[k]) _AUD.loading[k] = false; });
+    _AUD.stallT = -1;
+    const t = _AUD.theme; if (!t || !t[0]) return true;
+    if (t[2]) _audPlayOutcome(t[0], t[1]); else _audPlayLoop(t[0], t[1]);
+    _AUD.lastPlay = (_AUD.lastPlay || '') + ' (revived)';
+    return true;
+  }
+  // W1549 — is the fight's music really going? Music on, a context that runs, a theme source, and the clock moving.
+  function _audSilent() {
+    if (!_audMusicOn()) return false;
+    const c = _AUD.ctx, t = _AUD.theme;
+    if (t && t[2] && _AUD.missing[t[0]]) return false;   // a missing win/loss theme plays its sting once: quiet after is right
+    if (!c || c.state !== 'running' || !_AUD.musicSrc) return true;
+    const now = c.currentTime, was = _AUD.stallT; _AUD.stallT = now;
+    return was >= 0 && now <= was;   // the clock stopped: a dead context that still says running
+  }
+  // W1549 — the battle's music button turns gold when the fight has been silent for two checks in a row (after 6s, so a
+  // theme still decoding is not called silent). Stops itself when the fight screen goes.
+  let _audWatchT = null;
+  function _audWatch(viewOk) {
+    if (_audWatchT) clearInterval(_audWatchT);
+    const t0 = Date.now(); let bad = 0; _AUD.stallT = -1;
+    _audWatchT = setInterval(() => {
+      const btn = document.querySelector('.pkb2-mus');
+      if (!btn || !viewOk()) { clearInterval(_audWatchT); _audWatchT = null; return; }
+      if (Date.now() - t0 < 6000) return;
+      bad = _audSilent() ? bad + 1 : 0;
+      btn.classList.toggle('need', bad >= 2);
+    }, 1500);
   }
   // W1430 — a seal breaks: the Juggernaut's new form brings its own theme; the next one starts loading.
   function _ascJuggMusic(stage) {
@@ -23246,7 +23292,8 @@
       '</div>' +
       '</div></div>' +   // .bf-rig, .bf-cam
       '<div class="pkb2-chrome">' + (o.pvp ? '<div class="pvp-status" id="pvp-status"></div>'
-        : '<button type="button" class="pkb2-ff' + (_pkbFFSticky ? ' on' : '') + '" data-ar="ff" aria-label="Fast-forward">' + (_pkbFFSticky ? '2×' : '1×') + '</button>') + '</div>' +
+        : '<button type="button" class="pkb2-ff' + (_pkbFFSticky ? ' on' : '') + '" data-ar="ff" aria-label="Fast-forward">' + (_pkbFFSticky ? '2×' : '1×') + '</button>' +
+          (_audMusicOn() ? '<button type="button" class="pkb2-mus" data-ar="music" aria-label="Start the music"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 12.2V3.4l7-1.6v8.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="4.2" cy="12.3" r="2" fill="currentColor"/><circle cx="11.2" cy="10.6" r="2" fill="currentColor"/></svg></button>' : '')) + '</div>' +   // W1549
       '<div class="pkb2-band">' +
         '<div class="pkb2-brow">' + plate('p') + '<div class="pkb2-bmid"><span class="dia"><span id="pkb-turn">1</span></span><span class="tl">TURN</span></div>' +
           (o.duo ? '<div class="pkb2-duoplates">' + o.duo.map(duoPlate).join('') + '</div>' : plate('b')) + '</div>' +   // W1344
@@ -25506,6 +25553,7 @@
       else _audPlayLoop(slot, alt);
       // cold first decode on-device can outlast a single retry — ladder it
       [1200, 2600, 4500].forEach((ms) => _arAfter(ms, () => { if (!_AUD.musicSrc && !_AUD.want && _arView === 'battle') _audPlayLoop(slot, alt); }));
+      _audWatch(() => _arSess === s && _arView === 'battle');   // W1549 — the music button turns gold when the fight goes quiet
     } catch (_) {}
   }
 
@@ -26559,6 +26607,7 @@
         act.classList.toggle('on', _pkbFFSticky); act.textContent = _pkbFFSticky ? '2×' : '1×';
         try { _audCue('ui_tap'); } catch (_) {}
       }
+      else if (a === 'music')   { try { _audRevive(); } catch (_) {} act.classList.remove('need'); }   // W1549 — the music again, whatever iOS did to it
       else if (a === 'pkbtext') { if (_pkbTypeDone) _pkbTypeDone(); }      // tap the text box → finish the typewriter line
       else if (a === 'next')    {                                          // SEE RESULT after the final blow
         if (!_arSess || !_arSess.done || _pkbBusy) return;
