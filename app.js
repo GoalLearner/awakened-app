@@ -32404,8 +32404,11 @@
     //     rolls pass NO pity (their tables are untouched).
     // W1073 — a weekly boss's S jackpot, rolled first; a hit IS this kill's drop (one drop a kill,
     // as always). window.__weekJackpotDice stands in for the dice in the test suite.
+    // W1548 — owner 2026-12-14: "no mythic can be dropped from a mercy". A mercy roll (the Red Gate's second roll)
+    // passes noMythic: no jackpot and no mythic band, so it can only give ultra, rare or common.
+    const _noMythic = !!(dropOpts && dropOpts.noMythic);
     let jackpot = null;
-    if (cfg.weekJackpot && !(dropOpts && dropOpts.source === 'coop')) {
+    if (cfg.weekJackpot && !_noMythic && !(dropOpts && dropOpts.source === 'coop')) {
       try {
         const dice = (typeof window.__weekJackpotDice === 'function') ? window.__weekJackpotDice : Math.random;
         if (dice() < cfg.weekJackpot) {
@@ -32421,7 +32424,7 @@
       state: pityState,
       hasFirstCommon: hasPulledFirstCommonForBoss(bossId),
       luck: _luck,
-      avail: { mythic: pools.mythic.length, ultra_rare: pools.ultra_rare.length, rare: pools.rare.length, common: pools.common.length },
+      avail: { mythic: _noMythic ? 0 : pools.mythic.length, ultra_rare: pools.ultra_rare.length, rare: pools.rare.length, common: pools.common.length },
       rng: Math.random,
     });
     let dropped = jackpot || (out.rarity ? pickFromPool(pools[out.rarity]) : null);
@@ -37351,7 +37354,7 @@
         // v2.0.1 DROPS: roll for a card drop. May return null (~70%
         // standard rate, less during first-common protection).
         let dropped = _firstKill ? rollBossDrop(id, isBossHungered(id) ? { luck: HUNGER_LUCK_MULT } : undefined) : null;
-        if (_firstKill && !dropped && state._was_red_gate === true) { try { dropped = rollBossDrop(id); } catch (_) {} }   // W869 — the seal's second roll
+        if (_firstKill && !dropped && state._was_red_gate === true) { try { dropped = rollBossDrop(id, { noMythic: true }); } catch (_) {} }   // W869 — the seal's second roll
         if (_firstKill) announceKillAndDrop(cfg, reward, dropped, { day: nightDate });   // W1519 — the night it fell (dated by the morning)
         // W847 (V1a) — this verified-kill path (sleep bosses: the most common
         // FIRST kill in the fleet) never armed the review or set firstBoss;
@@ -37478,7 +37481,7 @@
         if (_firstKill) { try { _shadowOnBossKill(id); } catch (_) {} }   // W862 · W1047 — the roll for this boss's shadow
         if (_firstKill) { try { _ultOnBossKill(id); } catch (_) {} }      // W1183 — and the roll for an ultimate
         let dropped = _firstKill ? rollBossDrop(id, isBossHungered(id) ? { luck: HUNGER_LUCK_MULT } : undefined) : null;
-        if (_firstKill && !dropped && state._was_red_gate === true) { try { dropped = rollBossDrop(id); } catch (_) {} }   // W869
+        if (_firstKill && !dropped && state._was_red_gate === true) { try { dropped = rollBossDrop(id, { noMythic: true }); } catch (_) {} }   // W869
         if (_firstKill) announceKillAndDrop(cfg, reward, dropped, { day: dayDate });   // W1519 — the day it fell
         // W847 (V1a) — same firstBoss + review arm as the sleep path above:
         // the step-boss (Steel Wolf) is the fleet's other most-common first kill.
@@ -37638,7 +37641,7 @@
     if (!_hol) { try { _shadowOnBossKill(id); } catch (_) {} }   // W862 · W1047 — the roll for this boss's shadow
     if (!_hol) { try { _ultOnBossKill(id); } catch (_) {} }      // W1183 — and the roll for an ultimate
     let dropped = _hol ? null : rollBossDrop(id, isBossHungered(id) ? { luck: HUNGER_LUCK_MULT } : undefined);
-    if (!dropped && state._was_red_gate === true) { try { dropped = rollBossDrop(id); } catch (_) {} }   // W869 — the seal's second roll
+    if (!dropped && state._was_red_gate === true) { try { dropped = rollBossDrop(id, { noMythic: true }); } catch (_) {} }   // W869 — the seal's second roll
     // W762 — one history row per solo kill (the Kill Log History tab's solo feed;
     // counters above stay the Kill Log tab's source — this is the chronology).
     try {
