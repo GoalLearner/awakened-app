@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.8';   // 4.0.8 (W1546, owner 2026-12-13 "Build it and push to TestFlight"; Apple approved 4.0.7 on 2026-12-13 and closed its train): floor 105, the Architect. 4.0.7 (W1525, Apple approved 4.0.6 on 2026-12-11 and closed its train). 4.0.6 (W1497, Apple approved 4.0.5 on 2026-12-08 and closed its train). 4.0.5 (W1490, owner 2026-12-07 "once all is done raise the version and build 761"): co-op plays like the Ascent (W1488), cheaper E-B relic upgrades (W1489), holiday bosses 2 XP (W1487); 4.0.4 was approved, its train closed. 4.0.4 (W1458, owner 2026-12-05 "yes do a test build"): the battle feel test build (4.0.3 was approved, its train closed). 4.0.3 (W1453, owner 2026-12-04 "add the star prompt"): Apple's star sheet in the iOS app. 4.0.2 (W1448, owner 2026-12-04 "Yes build" 727 as 4.0.2): floor 103 eased, the Collection Log counts all 75 relics. 4.0.1 (W1432): floor 103, Eternal Form, the Ascent's music on by default. 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.8-w1547';   // 4.0.8
+  const APP_BUILD_TAG = '4.0.8-w1549';   // 4.0.8
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -39638,6 +39638,7 @@
         { emoji: '', title: 'Music for the last floor', description: "The Architect has his own entrance, a theme for each act, and his own win and loss music." },   // W1546
         { emoji: '', title: 'A cleaner Steps board', description: "Your 100K, 200K or 300K seal sits beside your title again. Boss kill badges now live on your hunter card." },   // W1547
         { emoji: '', title: 'Sleep hunts', description: "On a sleep hunt of several nights, a night that is not in yet now waits instead of counting as missed." },   // W1544
+        { emoji: '', title: 'Music button', description: "No music in a fight? Tap the note next to 1x and it starts again. It turns gold when the fight has gone quiet." },   // W1549
       ],
     },
     '4.0.7': {
