@@ -72768,7 +72768,7 @@
   // The seven, display order: legendary row (3) over mythic row (4). Names + flavour from PREMIUM_SKINS.
   // W1132 — the Elite Eight: the Shadowborn (mythic, S rank) leads, two rows of four.
   const EARN_SKINS = [
-    { key: 'shadowborn',    id: 'avatar-skin-shadowborn.png',     r: 'M', cond: 'Reach S rank',                                  k: 'rank', goal: 'S',                                              line: 'S rank reached' },
+    { key: 'shadowborn',    id: 'avatar-skin-shadowborn.png',     r: 'M', cond: 'Reach S+ rank',                                 k: 'rank', goal: 'S+',                                             line: 'S+ rank reached' },   // W1551 — owner 2026-12-15: S+ (was S, with Dawnbringer); hunters who earned it at S keep it
     { key: 'emberforged',   id: 'avatar-skin-emberforged.png',    r: 'L', cond: 'Keep a pact flame with one friend for 30 days', k: 'pips', stat: 'flame',   goal: 30,  lab: 'Best flame',    unit: 'days', line: 'Thirty days · one pact flame', did: 'A pact flame kept 30 days' },
     { key: 'voidtouched',   id: 'avatar-skin-voidtouched.png',    r: 'L', cond: 'Raise 10 shadows',                              k: 'pips', stat: 'shadows', goal: 10,  lab: 'Shadows',                     line: 'Ten shadows raised' },
     { key: 'verdant',       id: 'avatar-skin-verdant.png',        r: 'L', srv: 1, cond: 'Open the app 30 days in a row',         k: 'pips', stat: 'opened',  goal: 30,  lab: 'In a row',      unit: 'days', line: 'Thirty days in a row' },

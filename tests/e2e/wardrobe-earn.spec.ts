@@ -26,6 +26,7 @@ interface Fx {
   firstDay?: boolean;
   bgSeen?: string[] | null;
   owner?: boolean;
+  points?: number;   // W1551 — hb_points, for the rank looks
 }
 
 async function boot(page: Page, fx: Fx) {
@@ -49,6 +50,7 @@ async function boot(page: Page, fx: Fx) {
       localStorage.setItem('hb_skins_owned_cache', JSON.stringify({ skins: f.owned || [], at: Date.now() }));
       if (f.bgSeen !== null) localStorage.setItem('hb_earn_bg_seen_v1', JSON.stringify(f.bgSeen || []));
       if (f.owner) localStorage.setItem('hb_board_cache_v1', JSON.stringify({ me: { role: 'owner' } }));
+      if (f.points) localStorage.setItem('hb_points', String(f.points));
     } catch (_) { /* noop */ }
     const calls = { earn: [] as string[][] };
     (window as any).__earnCalls = calls;
@@ -143,6 +145,20 @@ test.describe('Earned skins (W1098)', () => {
       return w.__earn.claims();
     });
     expect(claims).toEqual([VOID]);
+  });
+
+  // W1551 — owner 2026-12-15: "I want the shadowborn skin condition to be unlocked at S+". Dawnbringer stays at S.
+  test('S rank claims Dawnbringer only; the Shadowborn waits for S+', async ({ page }) => {
+    await boot(page, { owned: [], points: 12000 });
+    const claims = await page.evaluate(() => (window as any).__earn.claims());
+    expect(claims).toContain(DAWN);
+    expect(claims).not.toContain('avatar-skin-shadowborn.png');
+  });
+  test('S+ rank claims the Shadowborn', async ({ page }) => {
+    await boot(page, { owned: [], points: 36000 });
+    const claims = await page.evaluate(() => (window as any).__earn.claims());
+    expect(claims).toContain('avatar-skin-shadowborn.png');
+    expect(claims).toContain(DAWN);
   });
 
   test('a server grant plays once; EQUIP wears it; W1032 never puts it on by itself', async ({ page }) => {
