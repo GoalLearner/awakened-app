@@ -31088,10 +31088,15 @@
     magic:  { label: 'Defense',  color: '#3b82f6', glyph: '<path d="M7 1.5l1.3 3.9 3.9.1-3.1 2.4 1.1 3.8L7 9.9 3.8 11.7l1.1-3.8L1.8 5.5l3.9-.1z" stroke="currentColor" stroke-width="1.1" fill="none" stroke-linejoin="round"/>' },
   };
   const _RELIC_ARCH_LABEL = { melee: 'Strength', magic: 'Defense', ranged: 'Speed' };   // filter-segment labels
+  // W1550 — the PWR number alone (same triangle as _relicProfile). A plain function so the upgrade cap can use it at any time.
+  function _relicPowerOf(b) {
+    b = b || {};
+    return Math.round((b.str | 0) * 2.3 + ((b.focus | 0) + (b.will | 0)) * 1.15 + ((b.int | 0) + (b.vit | 0)) * 1.15);
+  }
   function _relicProfile(card) {
     const b = (card && card.bonuses) || {};
     const STR = b.str | 0, VIT = b.vit | 0, INT = b.int | 0, FOCUS = b.focus | 0, WILL = b.will | 0;
-    const melee = STR * 2.3, ranged = (FOCUS + WILL) * 1.15, magic = (INT + VIT) * 1.15;   // the combat triangle
+    const melee = STR * 2.3, ranged = (FOCUS + WILL) * 1.15, magic = (INT + VIT) * 1.15;   // the combat triangle (_relicPowerOf)
     let arch = 'melee', top = melee;
     if (ranged > top) { arch = 'ranged'; top = ranged; }
     if (magic > top) { arch = 'magic'; top = magic; }
@@ -31618,10 +31623,9 @@
   // level on their main stat; their max level is the special attack (W757). Floor 100 rose 10% with
   // it, so the max relic set alone still wins about half (W1069).
   const RELIC_ARMOR_UPGRADE_PCT = 0.10;
-  function relicUpgradeGain(card, level) {
+  // The plain W1110 gain: weapons +1 a level on the main stat; armor 10% of every stat a level, never under that +1.
+  function _relicRawUpgradeGain(card, lvl) {
     const g = { str: 0, vit: 0, int: 0, focus: 0, will: 0 };
-    const lvl = Math.max(0, Math.min(RELIC_UPGRADE_MAX, level | 0));
-    if (!card || !lvl) return g;
     if (card.slot !== 'weapon') {
       const b = card.bonuses || {};
       Object.keys(g).forEach(function (k) { g[k] = Math.round((+b[k] || 0) * RELIC_ARMOR_UPGRADE_PCT * lvl); });
@@ -31629,6 +31633,55 @@
     const dom = _relicDominantStatKey(card);
     if (dom && g[dom] < lvl) g[dom] = lvl;
     return g;
+  }
+  function relicUpgradeGain(card, level) {
+    const lvl = Math.max(0, Math.min(RELIC_UPGRADE_MAX, level | 0));
+    if (!card || !lvl) return { str: 0, vit: 0, int: 0, focus: 0, will: 0 };
+    const g = _relicRawUpgradeGain(card, lvl);
+    // W1550 — owner 2026-12-15: "Make sure all these items scaled correctly". W1112: a level can lift a relic past the
+    // next rank's, never two. At max, 4 C ultras reached 36 to 38 (the A rares are 36 to 38) and the E Trail-Worn Boots
+    // 22 (the C rares start at 22). A relic like that now tops out one under the weakest drop two ranks up, and each
+    // level gets an even share of that climb, so every level still adds PWR. Trimmed finer stats first, biggest gain
+    // first; the main stat keeps its +1 a level. Every other relic is untouched.
+    const ceil = _relicTwoUpFloor(card.tier);
+    const b = card.bonuses || {};
+    const pw = function (x) { const o = {}; Object.keys(x).forEach(function (k) { o[k] = (+b[k] || 0) + x[k]; }); return _relicPowerOf(o); };
+    if (ceil == null || pw(_relicRawUpgradeGain(card, RELIC_UPGRADE_MAX)) < ceil) return g;
+    const base = _relicPowerOf(b);
+    const limit = base + Math.round((ceil - 1 - base) * lvl / RELIC_UPGRADE_MAX);
+    const dom = _relicDominantStatKey(card);
+    const wt = function (k) { return k === 'str' ? 2 : 1; };   // STR counts double in PWR
+    let guard = 64;
+    while (guard-- > 0 && pw(g) > limit) {
+      let pick = null;
+      Object.keys(g).forEach(function (k) {
+        const room = (k === dom) ? g[k] - lvl : g[k];
+        if (room <= 0) return;
+        if (!pick || wt(k) < wt(pick) || (wt(k) === wt(pick) && g[k] > g[pick])) pick = k;
+      });
+      if (!pick) break;
+      g[pick] -= 1;
+    }
+    return g;
+  }
+  // W1550 — the weakest base PWR among the drops (rare and up) two ranks above `tier`; null when there is none.
+  let _relicTwoUpCache = null;
+  function _relicTwoUpFloor(tier) {
+    const ORD = ['E', 'D', 'C', 'B', 'A', 'S'];
+    if (!_relicTwoUpCache) {
+      const lo = {};
+      Object.keys(CARDS).forEach(function (id) {
+        const c = CARDS[id];
+        if (!c || c.rarity === 'common' || !c.bonuses) return;
+        const p = _relicPowerOf(c.bonuses);
+        if (lo[c.tier] == null || p < lo[c.tier]) lo[c.tier] = p;
+      });
+      _relicTwoUpCache = lo;
+    }
+    const i = ORD.indexOf(String(tier || ''));
+    if (i < 0 || i + 2 >= ORD.length) return null;
+    const v = _relicTwoUpCache[ORD[i + 2]];
+    return (v == null) ? null : v;
   }
   // "+1 STR +2 VIT" — what going from level `from` to level `to` adds.
   function relicUpgradeGainText(card, from, to) {

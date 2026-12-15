@@ -128,4 +128,48 @@ test.describe('Relic power follows boss rank (W1112)', () => {
     // Kilnforged (C rare) now above Bothsight (E ultra), even maxed.
     expect(order.indexOf('kilnforged_warblade')).toBeLessThan(order.indexOf('bothsight_longbow'));
   });
+
+  // W1550 — owner 2026-12-15: "Make sure all these items scaled correctly". At max, 4 C ultras read 36 to 38 (the A
+  // rares' own 36 to 38) and the E Trail-Worn Boots 22 (the C rares start at 22). A level lifts a relic past the next
+  // rank's, never two, and every level adds PWR.
+  test('a maxed ultra stays under every drop two ranks up, and each level adds PWR', async ({ page }) => {
+    await boot(page, {});
+    const ids: string[] = await page.evaluate(() => Object.keys((window as any).Drops.CARDS));
+    const rows: { id: string; tier: string; rarity: string; pwr: number[] }[] = [];
+    for (const L of [0, 1, 2, 3]) {
+      const inv: Record<string, unknown> = {};
+      ids.forEach((id) => { inv[id] = owned(L); });
+      await page.evaluate((v) => { localStorage.setItem('hb_inventory', JSON.stringify({ cards: v })); }, inv);
+      await page.reload();
+      await expect(page.locator('#tab-profile')).toBeVisible({ timeout: 15_000 });
+      await page.evaluate(() => document.getElementById('tab-items')!.click());
+      await expect(page.locator('.pokedex-card[data-card-id="nightfall_blade"] .pdx-pwr .pn')).toBeVisible({ timeout: 10_000 });
+      const got = await page.evaluate(() => {
+        const C = (window as any).Drops.CARDS;
+        return Array.from(document.querySelectorAll('.pokedex-card[data-card-id]')).map((el) => {
+          const id = el.getAttribute('data-card-id')!;
+          return { id, tier: C[id].tier, rarity: C[id].rarity, pwr: +(el.querySelector('.pdx-pwr .pn')!.textContent || 0) };
+        });
+      });
+      got.forEach((g) => {
+        let r = rows.find((x) => x.id === g.id);
+        if (!r) { r = { id: g.id, tier: g.tier, rarity: g.rarity, pwr: [] }; rows.push(r); }
+        r.pwr[L] = g.pwr;
+      });
+    }
+    const T: Record<string, number> = { E: 0, D: 1, C: 2, B: 3, A: 4, S: 5 };
+    const drops = rows.filter((r) => r.rarity !== 'common');
+    const bad: string[] = [];
+    drops.forEach((a) => drops.forEach((b) => {
+      if (T[b.tier] - T[a.tier] >= 2 && a.pwr[3] >= b.pwr[0]) bad.push(a.id + ' max ' + a.pwr[3] + ' >= ' + b.id + ' ' + b.pwr[0]);
+    }));
+    drops.filter((r) => r.rarity === 'ultra_rare').forEach((r) => {
+      if (!(r.pwr[0] < r.pwr[1] && r.pwr[1] < r.pwr[2] && r.pwr[2] < r.pwr[3])) bad.push(r.id + ' levels ' + r.pwr.join('/'));
+    });
+    expect(bad).toEqual([]);
+    const pw = (id: string) => rows.find((r) => r.id === id)!.pwr.join('/');
+    expect(pw('greaves_of_the_endless_road')).toBe('28/30/33/35');
+    expect(pw('ashen_monarchs_cape')).toBe('26/29/32/34');
+    expect(pw('trail_worn_boots')).toBe('15/16/17/21');
+  });
 });
