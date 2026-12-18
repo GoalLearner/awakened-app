@@ -620,6 +620,15 @@ describe('PUT /v1/users/me/public-profile-summary — arena title (W257)', () =>
     expect(calls[0].binds[12]).toBe('beyond_forbidden_one');
   });
 
+  it('W1552 - accepts the floor-103 title Queen (beyond_queen)', async () => {
+    const db = makeDb();
+    const res = await handlePublicProfileSummaryPut(
+      makeReq({ ...validPayload, arenaTitle: 'beyond_queen' }), makeEnv(db), session);
+    expect(res.status).toBe(200);
+    const calls = (db as unknown as { _calls: () => { sql: string; binds: unknown[] }[] })._calls();
+    expect(calls[0].binds[12]).toBe('beyond_queen');
+  });
+
   it('W1532 - accepts the floor-104 title (beyond_her)', async () => {
     const db = makeDb();
     const res = await handlePublicProfileSummaryPut(

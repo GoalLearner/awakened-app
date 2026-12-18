@@ -142,7 +142,7 @@ test('W1428 — floor 103: it rests while Dormant, breaks three seals in turn, a
   expect([st.highestCleared, st.beyondCleared, st.wins]).toEqual([100, 103, 100]);
   // W1429 — the rewards: the title, and Eternal Form (its row opens its page, sealed no more)
   await expect(page.locator(B + ' .pkb2-result')).toContainText('NEW TITLE');
-  await expect(page.locator(B + ' .pkb2-result')).toContainText('The King');   // W1532 · W1535
+  await expect(page.locator(B + ' .pkb2-result')).toContainText('The King or Queen');   // W1532 · W1535 · W1552 — a pair now
   await expect(page.locator(B + ' .pkb2-result [data-ult="eternal"]')).toContainText('NEW ULTIMATE');
   await expect(page.locator(B + ' .pkb2-result [data-ult="eternal"]')).toContainText('Eternal Form');
   expect(await page.evaluate(() => (window as any).Arena._battle.ultUnlocked('eternal'))).toBe(true);

@@ -15526,7 +15526,12 @@
      blurb: 'Beat the King Black Dragon on floor 102.' }])
    // W1429 — owner 2026-12-03: floor 103's title, "The Forbidden One" (his pick).
    // W1532 — owner 2026-12-11: "Change the forbidden one to DEITY". The id stays (devices and the server store it).
-   .concat([{ id: 'beyond_forbidden_one', name: 'The King', kind: 'beyond', floor: 103, tier: 'beyond',
+   // W1552 — owner 2026-12-18: a hunter asked for a "Queen" title; "just use Queen not the queen". Floor 103 is now a pair
+   // like 104: The King or Queen, both unlock on the clear, the hunter wears one. The pair's feed post keeps The King's own
+   // id (pairEvent), so a hunter who already announced The King is not announced again.
+   .concat([{ id: 'beyond_forbidden_one', name: 'The King', kind: 'beyond', floor: 103, tier: 'beyond', pair: 103, pairEvent: 'beyond_forbidden_one',
+     blurb: 'Beat the Eternal Juggernaut on floor 103.' }])
+   .concat([{ id: 'beyond_queen', name: 'Queen', kind: 'beyond', floor: 103, tier: 'beyond', pair: 103, pairEvent: 'beyond_forbidden_one',
      blurb: 'Beat the Eternal Juggernaut on floor 103.' }])
    // W1532 — owner 2026-12-11: floor 104's title is a pair, "HIM." and "HER.", and the hunter picks one. Both unlock on the
    // clear; pair: 104 marks them (the result row offers both, the feed hears only the one first worn).
@@ -15773,7 +15778,7 @@
         try {
           if (typeof _queuePublicAchievementEvent === 'function') _queuePublicAchievementEvent({
             eventType: 'arena_title_earned', eventKey: t.id, eventLabel: 'earned the title "' + t.name + '"', eventValue: null, rarity: null,
-            clientEventId: 'arena_title:pair_' + t.pair, clientCreatedAt: new Date().toISOString(),
+            clientEventId: 'arena_title:' + (t.pairEvent || ('pair_' + t.pair)), clientCreatedAt: new Date().toISOString(),   // W1552 — 103 keeps The King's id
           });
         } catch (_) {}
       }
@@ -73131,7 +73136,7 @@
   // its gem a small flame, wherever it shows with no colour picked for it (a picked ink still wins: it was chosen).
   // W1348 — then "It unlocks the burning flames effect": the Flames colour burns any title.
   // W1535 — The King (floor 103) wears a crown for its gem, wherever the gem shows (a burning title keeps its flame)
-  function _titleCrown(titleId) { return titleId === 'beyond_forbidden_one'; }
+  function _titleCrown(titleId) { return titleId === 'beyond_forbidden_one' || titleId === 'beyond_queen'; }   // W1552 — Queen wears the crown too
   function _titleBurns(titleId, inkId) { if (inkId === 'flames') return !!titleId; return titleId === 'beyond_dragon_slayer' && !(inkId && _wxSlotItem('ink', inkId)); }
   function _titleInkAttrs(id, tierColor) {
     const it = id ? _wxSlotItem('ink', id) : null;

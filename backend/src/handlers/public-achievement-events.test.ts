@@ -1750,6 +1750,33 @@ describe('arena_title_earned (W258)', () => {
     expect(db._calls().filter((c) => !/^SELECT COUNT/.test(c.sql))[0]?.binds[4]).toBe('earned the title "The King"');
   });
 
+  it('W1552 - Queen posts on The King\'s id (floor 103 is a pair now)', async () => {
+    const db = makeDb({ perInsertChanges: [1] });
+    const res = await handlePublicAchievementEventsPost(
+      makeReq({ events: [{
+        ...VALID_ARENA_TITLE,
+        eventKey: 'beyond_queen',
+        eventLabel: 'earned the title "Queen"',
+        clientEventId: 'arena_title:beyond_forbidden_one',
+      }] }), makeEnv(db), session,
+    );
+    expect(res.status).toBe(200);
+    expect(db._calls().filter((c) => !/^SELECT COUNT/.test(c.sql))[0]?.binds[4]).toBe('earned the title "Queen"');
+  });
+
+  it('W1552 - Queen on its own id is refused (the pair posts once)', async () => {
+    const db = makeDb({ perInsertChanges: [1] });
+    const res = await handlePublicAchievementEventsPost(
+      makeReq({ events: [{
+        ...VALID_ARENA_TITLE,
+        eventKey: 'beyond_queen',
+        eventLabel: 'earned the title "Queen"',
+        clientEventId: 'arena_title:beyond_queen',
+      }] }), makeEnv(db), session,
+    );
+    expect(res.status).toBe(400);
+  });
+
   it('W1532 - HIM. posts on the pair id', async () => {
     const db = makeDb({ perInsertChanges: [1] });
     const res = await handlePublicAchievementEventsPost(

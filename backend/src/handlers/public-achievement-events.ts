@@ -240,6 +240,7 @@ const ARENA_TITLE_LABELS: Record<string, string> = {
   beyond_the_king:    'DEITY',         // W1344 — floor 101, the two claimants (past the summit; never rated); W1535 renamed from The King (owner 2026-12-11)
   beyond_dragon_slayer: 'Dragon Slayer', // W1348 — floor 102, the King Black Dragon (past the summit; never rated)
   beyond_forbidden_one: 'The King',  // W1429 — floor 103, the Eternal Juggernaut; W1532 renamed from The Forbidden One to DEITY, W1535 to The King (owner 2026-12-11: the names of 101 and 103 swapped)
+  beyond_queen:       'Queen',       // W1552 — floor 103's other half (owner 2026-12-18): The King or Queen, the hunter picks one
   beyond_him:         'HIM.',        // W1532 — floor 104, the Alchemist: a pair, the hunter picks one
   beyond_her:         'HER.',        // W1532 — the other half
   beyond_architect:   'Final Boss',   // W1545 — floor 105, the Architect, the top of the tower (owner 2026-12-13 named it)
@@ -263,8 +264,12 @@ const ARENA_TITLE_LABELS: Record<string, string> = {
 
 // W1314 — the names clients up to 3.0.31 still send for the two renamed titles. Accepted, then stored under the
 // current name, so an older app's batch is not refused (one bad event refuses the whole batch) and the feed reads right.
-// W1532 — titles earned as a pair (floor 104's HIM. / HER.): the pair's floor, which is also its shared client event id.
-const ARENA_TITLE_PAIRS: Record<string, number> = { beyond_him: 104, beyond_her: 104 };
+// W1532 — titles earned as a pair (floor 104's HIM. / HER.): the shared client event id, "arena_title:<this>".
+// W1552 — floor 103's The King / Queen share The King's own id, so a hunter who announced The King is not announced again.
+const ARENA_TITLE_PAIRS: Record<string, string> = {
+  beyond_him: 'pair_104', beyond_her: 'pair_104',
+  beyond_forbidden_one: 'beyond_forbidden_one', beyond_queen: 'beyond_forbidden_one',
+};
 
 const ARENA_TITLE_OLD_NAMES: Record<string, string[]> = {
   rt_grandmaster:         ['Grandmaster'],
@@ -287,6 +292,7 @@ const ARENA_TITLE_FLOORS: Record<string, number> = {
   beyond_the_king: 100,   // W1344 — floor 101 is never rated, so floor_best stops at 100: the summit is what the server can see
   beyond_dragon_slayer: 100,   // W1348 — the same for floor 102 (the title's post can land before the board hears 102)
   beyond_forbidden_one: 100,   // W1429 — the same for floor 103
+  beyond_queen: 100,           // W1552 — and its other half
   beyond_him: 100, beyond_her: 100,   // W1532 — and floor 104
   beyond_architect: 100,   // W1545 — and floor 105
 };
@@ -941,7 +947,7 @@ function validateEvent(
     }
     // W1532 — the two halves of a pair (HIM. / HER.) share one id, so the feed hears the pair once, as the one first worn
     const pairOf = ARENA_TITLE_PAIRS[eventKey];
-    if (clientEventId !== 'arena_title:' + (pairOf ? 'pair_' + pairOf : eventKey)) {
+    if (clientEventId !== 'arena_title:' + (pairOf || eventKey)) {
       return {
         ok: false,
         code: 'INVALID_CLIENT_EVENT_ID',

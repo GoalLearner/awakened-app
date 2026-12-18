@@ -165,7 +165,7 @@ for (const vp of [{ width: 390, height: 844 }, { width: 375, height: 667 }]) {
       await expect(pick).toHaveText(/^Grandmaster$/i);
       await pick.click();
       const rows = page.locator('#arena-overlay .tm-row');
-      expect(await rows.evaluateAll((els) => els.slice(-9).map((e) => [e.querySelector('.at')!.textContent, e.querySelector('.nm')!.textContent]))).toEqual([['F90', 'Master'], ['F100', 'Grandmaster'], ['F101', 'DEITY'], ['F102', 'Dragon Slayer'], ['F103', 'The King'], ['F104', 'HIM.'], ['F104', 'HER.'], ['F105', 'Final Boss'], ['G1', 'GOAT']]);   // W1532 · W1545 — floor 105's (name a placeholder)   // W1344 — floor 101's title · W1348 — 102's · W1429 — 103's · W1435 — Co-op Gate 1's 50 kills
+      expect(await rows.evaluateAll((els) => els.slice(-10).map((e) => [e.querySelector('.at')!.textContent, e.querySelector('.nm')!.textContent]))).toEqual([['F90', 'Master'], ['F100', 'Grandmaster'], ['F101', 'DEITY'], ['F102', 'Dragon Slayer'], ['F103', 'The King'], ['F103', 'Queen'], ['F104', 'HIM.'], ['F104', 'HER.'], ['F105', 'Final Boss'], ['G1', 'GOAT']]);   // W1532 · W1545 — floor 105's (name a placeholder)   // W1344 — floor 101's title · W1348 — 102's · W1429 — 103's · W1435 — Co-op Gate 1's 50 kills
       await expect(page.locator('#arena-overlay .tm-row--worn .nm')).toHaveText('Grandmaster');
       await expect(page.locator('#arena-overlay')).not.toContainText('Second Awakened');
       if (process.env.LB_SHOTS) { await page.locator('#arena-overlay .tm-row--worn').scrollIntoViewIfNeeded(); await page.screenshot({ path: process.env.LB_SHOTS + '/titles-' + vp.width + '.png' }); }
@@ -183,13 +183,34 @@ for (const vp of [{ width: 390, height: 844 }, { width: 375, height: 667 }]) {
       await expect(pick.locator('i.ttl-crown')).toHaveCount(1);
       await pick.click();
       const row = (at: string) => page.locator('#arena-overlay .tm-row').filter({ has: page.locator('.at', { hasText: new RegExp('^' + at + '$') }) });
-      await expect(row('F103').locator('.nm')).toHaveText('The King');
-      await expect(row('F103').locator('.tm-gem.ttl-crown')).toHaveCount(1);
+      await expect(row('F103').locator('.nm')).toHaveText(['The King', 'Queen']);   // W1552 — a pair now
+      await expect(row('F103').locator('.tm-gem.ttl-crown')).toHaveCount(2);
       await expect(row('F101').locator('.nm')).toHaveText('DEITY');
       await expect(row('F101').locator('.tm-gem.ttl-crown')).toHaveCount(0);
-      const box = await row('F103').locator('.tm-gem').boundingBox();
+      const box = await row('F103').first().locator('.tm-gem').boundingBox();
       expect(box && box.width >= 10 && box.height >= 8).toBe(true);   // drawn as a crown, not the 9px diamond
       if (process.env.LB_SHOTS) { await row('F103').scrollIntoViewIfNeeded(); await page.screenshot({ path: process.env.LB_SHOTS + '/titles-crown-' + vp.width + '.png' }); }
+    });
+
+    // W1552 — owner 2026-12-18: a hunter asked for a "Queen" title ("just use Queen not the queen"). Floor 103 is a pair:
+    // The King or Queen. Queen wears the crown, and its feed post keeps The King's id, so it is never announced twice.
+    test('F103 offers Queen beside The King: worn with a crown, announced on The King\'s id', async ({ page }) => {
+      await boot(page);
+      await page.evaluate(() => { localStorage.setItem('hb_arena_title', 'beyond_forbidden_one'); localStorage.setItem('hb_arena_v2', JSON.stringify({ rating: 1000, bestRating: 1000, currentFloor: 100, highestCleared: 100, beyondCleared: 103, wins: 100, losses: 0, streak: 0, bestStreak: 0, dailyDate: '', dailyLosses: 0, reclaimDate: '', reclaimFloors: [], reclaimSouls: 0 })); });
+      await page.reload();
+      await page.waitForFunction(() => !!(window as any).__pcRender && !!document.querySelector('[data-tab="profile"]'));
+      await render(page, true);
+      await page.locator('#pc-body button.pcc-title--pick').click();
+      const r103 = page.locator('#arena-overlay .tm-row').filter({ has: page.locator('.at', { hasText: /^F103$/ }) });
+      await r103.nth(1).click();
+      await expect(page.locator('#arena-overlay .tm-row--worn .nm')).toHaveText('Queen');
+      expect(await page.evaluate(() => localStorage.getItem('hb_arena_title'))).toBe('beyond_queen');
+      expect(await page.evaluate(() => (window as any).__paeQueuePeek())).toContain('arena_title_earned:arena_title:beyond_forbidden_one');
+      await page.keyboard.press('Escape');
+      await render(page, true);
+      const pick = page.locator('#pc-body button.pcc-title--pick');
+      await expect(pick).toHaveText(/^Queen$/i);
+      await expect(pick.locator('i.ttl-crown')).toHaveCount(1);
     });
 
     // W1315 — owner 2026-11-25: "allow users to select a color for their ascent title so it matches their aesthetic".

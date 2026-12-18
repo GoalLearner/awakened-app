@@ -148,6 +148,8 @@ const ARENA_TITLE_IDS = [
   'beyond_dragon_slayer',
   // W1429 — "The Forbidden One": beat the Eternal Juggernaut on floor 103
   'beyond_forbidden_one',
+  // W1552 — "Queen": floor 103's other half (The King or Queen; the hunter wears one)
+  'beyond_queen',
   // W1532 — "HIM." / "HER.": beat the Alchemist on floor 104 (a pair; the hunter wears one)
   'beyond_him', 'beyond_her',
   // W1545 — beat the Architect on floor 105, the top of the tower (the name is a placeholder; the id stays)
