@@ -30675,6 +30675,7 @@ button.pc-shard { cursor: pointer; font: inherit; -webkit-appearance: none; appe
 .pvp-status--disconnected .pvp-status-txt { color: #ff8a8a; }
 .pvp-timer { font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 800; color: #cdd1e8; min-width: 26px; text-align: right; }
 .pvp-timer.low { color: #ff8a8a; }
+.pvp-timer:empty { display: none; }   /* W1555 — an Echo fight has no clock */
 
 /* friendly (invite-by-code) duel — no rating change; shown in place of the MMR row */
 .pvp-friendly-note { text-align: center; font-family: "JetBrains Mono", monospace; font-size: 10px; letter-spacing: 0.08em; color: #6b6b86; margin: 6px auto 2px; padding: 7px 14px; max-width: 280px; border-radius: 10px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); }

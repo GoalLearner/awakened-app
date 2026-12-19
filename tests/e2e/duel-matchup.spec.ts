@@ -76,6 +76,38 @@ test.describe('The duel matchup (W1554)', () => {
     await expect(page.locator('.ed')).toHaveCount(0);
   });
 
+  // W1555 — owner 2026-12-19: "we don't need a timer because this a NPC fight"
+  test('an Echo has no clock: the matchup waits, and the fight shows none even if a server sends one', async ({ page }) => {
+    await page.clock.install();
+    await boot(page);
+    await vs(page);
+    await page.clock.runFor(60000);
+    await expect(page.locator('.ed-fight')).toBeVisible();
+    await page.locator('.ed-fight').click();
+    await page.clock.runFor(6000);
+    await expect(page.locator('.pvp-status-txt')).toHaveText('Your move');
+    await expect(page.locator('.pvp-timer')).toBeHidden();
+  });
+
+  test('a person still has the 45-second turn: the matchup moves on by itself and the clock shows', async ({ page }) => {
+    await page.clock.install();
+    await boot(page);
+    await vs(page, { human: true });
+    await page.clock.runFor(31000);
+    await expect(page.locator('.ed')).toHaveCount(0);
+    await page.clock.runFor(6000);
+    await expect(page.locator('.pvp-timer')).toHaveText(/^\d+s$/);
+  });
+
+  test('the matchup and the fight ask for their own music, not the menu or the tower', async ({ page }) => {
+    await boot(page);
+    await vs(page);
+    const theme = () => page.evaluate(() => (window as any).__duelTheme());
+    expect(await theme()).toBe('duel_vs_loop');
+    await page.locator('.ed-fight').click();
+    await expect.poll(theme).toBe('duel_loop');
+  });
+
   for (const [w, h] of [[375, 667], [402, 874], [440, 956]]) {
     test('everything fits at ' + w + 'x' + h + ', FIGHT included', async ({ page }) => {
       await page.setViewportSize({ width: w, height: h });

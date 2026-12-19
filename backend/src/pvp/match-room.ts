@@ -28,6 +28,7 @@ import { eloTier, kFactor } from './elo';
 import { currentSeason, softResetElo } from './seasons';
 
 const TURN_DEADLINE_MS = 45_000;      // a player has 45s to submit each turn
+const ECHO_IDLE_MS = 30 * 60_000;      // W1555 — an Echo has no turn clock; a hunter gone this long has left the fight
 const DISCONNECT_GRACE_MS = 120_000;  // sustained disconnect past this -> forfeit
 // W1075 SECURITY — the build is client-reported and ranked play is only ever vs a server bot,
 // so a modded client could claim six stats of 200 (the strongest bot has 76) and climb the
@@ -414,7 +415,7 @@ export class MatchRoom {
   }
 
   // ── turn resolution ──
-  async resolveIfReady(m: MatchState, sess: any): Promise<void> {
+  async resolveIfReady(m: MatchState, sess: any, retried = false): Promise<void> {
     // vs-bot: the moment the human has submitted, the server picks the bot's move via
     // the shipped Ascent AI (recorded in moveHistory like a human move -> uniform replay).
     if (this.isBot(m.p2) && m.pending.p && !m.pending.b && sess && !sess.done) {
@@ -427,6 +428,11 @@ export class MatchRoom {
       // the offending side's pending and let the timeout backstop it.
       if (r.code === 'BAD_MOVE_P') delete m.pending.p;
       else if (r.code === 'BAD_MOVE_B') delete m.pending.b;
+      // W1555 — an Echo has no timeout to backstop it: a pick the engine refuses becomes a plain move now
+      if (r.code === 'BAD_MOVE_B' && this.isBot(m.p2) && !retried) {
+        m.pending.b = defaultMoveForTimeout(sess.bMoves, sess.bcd);
+        await this.resolveIfReady(m, sess, true);
+      }
       return;
     }
     m.moveHistory.push({ p: m.pending.p, b: m.pending.b });
@@ -448,12 +454,19 @@ export class MatchRoom {
   }
 
   armDeadline(m: MatchState): void {
+    // W1555 — no turn clock against an Echo (owner 2026-12-19: "fight timers aren't necessary against NPCs"). The alarm only
+    // closes a fight the hunter walked away from.
+    if (this.isBot(m.p2)) { m.deadlineMs = null; this.armEchoIdle(m); return; }
     // PVP_TURN_DEADLINE_MS (a wrangler var) overrides the default — lets the
     // integration test exercise the turn-timeout path in seconds, not 45s.
     const dl = Number((this.env as any).PVP_TURN_DEADLINE_MS) || TURN_DEADLINE_MS;
     m.deadlineMs = Date.now() + dl;
     this.state.storage.setAlarm(m.deadlineMs);
   }
+  // W1555 — PVP_ECHO_IDLE_MS (a wrangler var) lets the integration test reach this in seconds.
+  echoIdleMs(): number { return Number((this.env as any).PVP_ECHO_IDLE_MS) || ECHO_IDLE_MS; }
+  echoSeenMs(m: MatchState): number { return m.connected.p ? Date.now() : Math.max(m.lastSeen.p || 0, m.startedAtMs || 0); }
+  armEchoIdle(m: MatchState): void { this.state.storage.setAlarm(Math.max(Date.now() + 1000, this.echoSeenMs(m) + this.echoIdleMs())); }
   // Disconnect-grace window; PVP_DISCONNECT_GRACE_MS (a wrangler var) overrides the 120s default
   // so the integration test can exercise the grace/rematch-presence path in seconds.
   graceMs(): number { return Number((this.env as any).PVP_DISCONNECT_GRACE_MS) || DISCONNECT_GRACE_MS; }
@@ -472,6 +485,12 @@ export class MatchRoom {
     }
     if (m.phase !== 'active') return;
     const now = Date.now();
+    // W1555 — against an Echo the alarm never plays a move; it only ends a fight its hunter left long ago.
+    if (this.isBot(m.p2)) {
+      if (now - this.echoSeenMs(m) >= this.echoIdleMs()) await this.endMatch(m, 'b', 'disconnect');
+      else this.armEchoIdle(m);
+      return;
+    }
     // disconnect forfeit: if a player has been gone past the grace window, the
     // present player wins.
     for (const slot of ['p', 'b'] as Slot[]) {
@@ -588,7 +607,8 @@ export class MatchRoom {
       // it LATER than the live turn deadline (that would silently disable the turn
       // timer until grace). The periodic turn alarm re-checks lastSeen, so the grace
       // is still enforced via alarm()'s disconnect branch.
-      if (m.phase === 'active') {
+      if (m.phase === 'active' && this.isBot(m.p2)) this.armEchoIdle(m);   // W1555
+      else if (m.phase === 'active') {
         const grace = Date.now() + this.graceMs() + 1000;
         this.state.storage.setAlarm(m.deadlineMs ? Math.min(m.deadlineMs, grace) : grace);
       }
@@ -659,7 +679,7 @@ export class MatchRoom {
     });
     return {
       code: m.code, phase: m.phase, ranked: m.ranked, turn: m.turn, you, seed: m.seed,
-      deadlineMs: m.deadlineMs,
+      deadlineMs: this.isBot(m.p2) ? null : m.deadlineMs,   // W1555
       youSubmitted: !!m.pending[meSlot], oppSubmitted: !!m.pending[oppSlot],
       oppConnected: m.connected[oppSlot],
       me: meP ? { alias: meP.alias, name: meP.combatant.name, avatar: meP.combatant.avatar || '', hp: hp(meSlot), maxHP: maxhp(meSlot), eff: eff(meSlot), status: status(meSlot), kit: myKit, cd: myCd, elo: meP.elo != null ? meP.elo : null, tier: meP.elo != null ? eloTier(meP.elo) : null, weaponName: meP.combatant.weaponName, ...armyView(meSlot, meP) } : null,

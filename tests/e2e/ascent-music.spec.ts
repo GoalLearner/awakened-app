@@ -141,3 +141,13 @@ test('W1430 — the Juggernaut: the first form\'s theme, then each broken seal m
   await expect.poll(async () => (await decoded(page)).filter((n) => n.startsWith('f103_')).sort(), { timeout: 30_000 }).toEqual(['f103_loop_3', 'f103_loop_4']);
   expect(errs).toEqual([]);
 });
+
+// W1555 — owner 2026-12-19: "I want the music in here to be unique from both screens"
+test('W1555 — an Echo duel plays its own two songs: the matchup, then the fight', async ({ page }) => {
+  await boot(page, 25);
+  await page.mouse.click(5, 5);   // the first tap unlocks audio
+  await page.evaluate(() => (window as any).__pvpVs());
+  await expect.poll(() => playing(page), { timeout: 30_000 }).toBe('duel_vs_loop');
+  await page.locator('.ed-fight').click();
+  await expect.poll(() => playing(page), { timeout: 30_000 }).toBe('duel_loop');
+});

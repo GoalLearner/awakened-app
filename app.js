@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.8';   // 4.0.8 (W1546, owner 2026-12-13 "Build it and push to TestFlight"; Apple approved 4.0.7 on 2026-12-13 and closed its train): floor 105, the Architect. 4.0.7 (W1525, Apple approved 4.0.6 on 2026-12-11 and closed its train). 4.0.6 (W1497, Apple approved 4.0.5 on 2026-12-08 and closed its train). 4.0.5 (W1490, owner 2026-12-07 "once all is done raise the version and build 761"): co-op plays like the Ascent (W1488), cheaper E-B relic upgrades (W1489), holiday bosses 2 XP (W1487); 4.0.4 was approved, its train closed. 4.0.4 (W1458, owner 2026-12-05 "yes do a test build"): the battle feel test build (4.0.3 was approved, its train closed). 4.0.3 (W1453, owner 2026-12-04 "add the star prompt"): Apple's star sheet in the iOS app. 4.0.2 (W1448, owner 2026-12-04 "Yes build" 727 as 4.0.2): floor 103 eased, the Collection Log counts all 75 relics. 4.0.1 (W1432): floor 103, Eternal Form, the Ascent's music on by default. 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.8-w1554';   // 4.0.8
+  const APP_BUILD_TAG = '4.0.8-w1555';   // 4.0.8
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -20743,6 +20743,8 @@
             'f101_intro', 'f102_intro', 'f103_intro', 'f104_intro', 'gate1_intro',
             // W1546 — floor 105's six (Suno 2026-12-13): an entrance, a theme per act, a win and a loss
             'f105_loop_1', 'f105_loop_2', 'f105_loop_3', 'f105_win', 'f105_lose', 'f105_intro',
+            // W1555 — the duels' own two (owner 2026-12-19): the matchup and the fight
+            'duel_vs_loop', 'duel_loop',
             // W423 — PvP tier-ceremony stings (Suno). Played on the SFX bus, not music.
             'ascent_promote', 'ascent_apex', 'ascent_demote',
             'sfx_lunge', 'sfx_hit_normal', 'sfx_hit_crit', 'sfx_miss_dodge', 'sfx_hp_drain', 'sfx_ko', 'sfx_boss_intro',
@@ -20769,7 +20771,8 @@
     'boss_loop_10', 'boss_loop_20', 'boss_loop_40', 'boss_loop_60', 'boss_loop_80', 'f104_loop_1', 'f104_loop_2', 'f104_loop_3', 'gate1_loop',   // W1530
     'boss_win', 'boss_lose', 'f100_lose', 'f101_win', 'f101_lose', 'f102_win', 'f102_lose', 'f103_win', 'f103_lose',
     'f104_win', 'f104_lose', 'gate1_win', 'gate1_lose', 'f101_intro', 'f102_intro', 'f103_intro', 'f104_intro', 'gate1_intro',
-    'f105_loop_1', 'f105_loop_2', 'f105_loop_3', 'f105_win', 'f105_lose', 'f105_intro']);   // W1546 — floor 105's six
+    'f105_loop_1', 'f105_loop_2', 'f105_loop_3', 'f105_win', 'f105_lose', 'f105_intro',   // W1546 — floor 105's six
+    'duel_vs_loop', 'duel_loop']);   // W1555
   // W1534 — the iPhone's page died mid-fight on floor 104 (build 779): measured at 390x844, the fight held ~160 MB of decoded
   // music (float PCM, ~23 MB a loop) beside its rigs. Two more groups now leave memory when they are not needed:
   //   SHED: the menu theme and the two old loops are decoded when the Arena opens (as before), let go once an Ascent fight's
@@ -30104,7 +30107,11 @@
     try { _audUnlock(); playSfx('ar_engage'); } catch (_) {}
     try { _hapticTick('LIGHT'); } catch (_) {}   // W848 — was raw vibrate (iOS no-op)
     if (_pvpVsTimer) clearTimeout(_pvpVsTimer);
-    _pvpVsTimer = setTimeout(function () { _pvpVsToBattle(); }, _PVP_VS_AUTOSTART_MS);   // safety fallback only — the primary start is the tap
+    _pvpVsTimer = null;
+    // safety fallback only — the primary start is the tap. W1555 — against an Echo there is no clock to beat: it waits.
+    if (!_pvpWasBot) _pvpVsTimer = setTimeout(function () { _pvpVsToBattle(); }, _PVP_VS_AUTOSTART_MS);
+    // W1555 — the matchup's own music; the fight's decodes behind it
+    try { _audRelease(['duel_vs_loop', 'duel_loop']); _audPlayLoop('duel_vs_loop', 'arena_menu'); _audEnsure(['duel_loop']); } catch (_) {}
   }
   function _pvpVsToBattle() {
     if (_pvpVsTimer) { clearTimeout(_pvpVsTimer); _pvpVsTimer = null; } _pvpVsCountStop();
@@ -30179,7 +30186,12 @@
     try { _pkbSurgePaint(); } catch (_) {}   // W1233
     try { _pkbMountBg(20); } catch (_) {}
     try { window.BattleFeel && BattleFeel.attach(_pkbEl('pkb-stage')); } catch (_) {}
-    try { _AUD.want = null; _audPlayLoop('battle_loop', null); } catch (_) {}   // W1534 — decoded again if a fight let it go
+    // W1555 — the duel's own theme (it borrowed floors 1-20's), looped until the result
+    try {
+      _audRelease(['duel_loop']); _audShed([]); _AUD.want = null;
+      _audPlayLoop('duel_loop', 'battle_loop');
+      [1200, 2600, 4500].forEach((ms) => _arAfter(ms, () => { if (!_AUD.musicSrc && !_AUD.want && _arView === 'battle') _audPlayLoop('duel_loop', 'battle_loop'); }));
+    } catch (_) {}
     _pkbSay('The duel begins. Choose your move.', 0, function () {});
     _pvpSyncTurnUI(view);
   }
@@ -30289,7 +30301,7 @@
     if (view.oppConnected === false && !(view.opp && view.opp.isBot)) { _pvpSetStatus('disconnected', esc(_pvpOppShort()) + ' disconnected &mdash; waiting&hellip;'); return; }
     if (view.youSubmitted) _pvpSetStatus('waiting', 'Locked in &mdash; waiting for ' + esc(_pvpOppShort()) + '&hellip;');
     else _pvpSetStatus('your-turn', 'Your move');
-    if (view.deadlineMs) _pvpStartTimer(view.deadlineMs);
+    if (view.deadlineMs && !(view.opp && view.opp.isBot)) _pvpStartTimer(view.deadlineMs);   // W1555 — no clock against an Echo
   }
   function _pvpSetOppConnected(connected) {
     if (_arView !== 'battle') return;
@@ -30866,6 +30878,7 @@
       _pvpStartVs(view);
       return 'VS demo (auto-advances to the battle)';
     };
+    window.__duelTheme = function () { return (_AUD.theme || [])[0] || null; };   // W1555 — QA: the theme a duel screen asked for
     window.__pvpHistory = function () {
       try { if (typeof openArena === 'function') openArena(); } catch (_) {}
       _pvpRenderHistory([
@@ -39722,6 +39735,7 @@
         { emoji: '', title: 'Sleep hunts', description: "On a sleep hunt of several nights, a night that is not in yet now waits instead of counting as missed." },   // W1544
         { emoji: '', title: 'Music button', description: "No music in a fight? Tap the note next to 1x and it starts again. It turns gold when the fight has gone quiet." },   // W1549
         { emoji: '', title: 'Know your opponent', description: "Before an Echo battle, compare power, shadows, strength, defense, speed and gear side by side." },   // W1554
+        { emoji: '', title: 'No clock in Echo battles', description: "Take all the time you need each turn. Echo battles also have two new songs of their own." },   // W1555
         { emoji: '', title: 'Fairer Echo battles', description: "Echo battles now use your full stats and relic upgrades, and every ultimate at its current strength. Eternal Form works there too." },   // W1553
         { emoji: '', title: 'Queen', description: "Beat floor 103 and choose your title: The King or Queen." },   // W1552
         { emoji: '', title: 'Shadowborn', description: "The Shadowborn skin now unlocks at S+ rank. If you already have it, you keep it." },   // W1551

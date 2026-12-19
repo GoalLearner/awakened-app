@@ -1,6 +1,6 @@
 // match-room.itest.mjs — local integration test for the PvP MatchRoom Durable
 // Object. Requires `wrangler dev` running on :8787 with backend/.dev.vars
-// (JWT_SIGNING_KEY + PVP_TURN_DEADLINE_MS=3000).
+// (JWT_SIGNING_KEY + PVP_TURN_DEADLINE_MS=3000 + PVP_ECHO_IDLE_MS=8000).
 //   node backend/src/pvp/match-room.itest.mjs
 //
 // Drives full matches over BOTH transports (HTTP poll + WebSocket) and exercises
@@ -469,6 +469,12 @@ async function echoFriendTest() {
   // mirror of the friend's loadout: the bot fights with the friend's weapon
   ok('Echo bot carries the friend\'s weapon', !!(echo.state && echo.state.opp && echo.state.opp.weaponName === 'Nightfall'), echo.state && echo.state.opp);
 
+  // W1555 — no turn clock: past the 3s turn deadline and the disconnect grace nothing has moved, and no deadline is sent
+  ok('Echo sends no turn deadline (W1555)', !!(echo.state && echo.state.deadlineMs === null), echo.state && echo.state.deadlineMs);
+  await sleep(5000);
+  const idle = (await api(t, 'GET', '/v1/pvp/state?code=' + echo.code)).state;
+  ok('Echo waits for the hunter: still turn 1 after 5s', !!(idle && idle.phase === 'active' && idle.turn === 1 && !idle.youSubmitted), idle && { turn: idle.turn, phase: idle.phase });
+
   const code = echo.code;
   let guard = 0, result = null;
   while (guard++ < 90) {
@@ -479,6 +485,11 @@ async function echoFriendTest() {
     await sleep(20);
   }
   ok('Echo duel ends with a result', !!(result && (result.winnerSide === 'p' || result.winnerSide === 'b' || result.winnerSide === 'draw')), result);
+  // W1555 — a fight its hunter left is closed by the idle alarm (PVP_ECHO_IDLE_MS=8000 in .dev.vars)
+  const left = await api(t, 'POST', '/v1/pvp/echo-friend', { friendAlias: FRIEND_ALIAS, combatant: COMB_A });
+  await sleep(11000);
+  const gone = (await api(t, 'GET', '/v1/pvp/state?code=' + left.code)).state;
+  ok('an abandoned Echo fight ends (W1555)', !!(gone && gone.phase === 'ended' && gone.result && gone.result.reason === 'disconnect'), gone && { phase: gone.phase, result: gone.result });
   await sleep(150);
   const after = await api(t, 'GET', '/v1/pvp/rating');
   const afterN = (after.wins || 0) + (after.losses || 0) + (after.draws || 0);
