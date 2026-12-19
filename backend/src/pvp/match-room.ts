@@ -22,7 +22,7 @@ import {
   buildCombatant, pvpStartBattle, pvpResolveTurn, pvpResult, pvpBotMove,
   defaultMoveForTimeout, WEAPON_MOVES,
   ultIdValid, ultIdFor, surgeOf, SHADOW_PCT_MAX, SHADOWS_MAX,   // W1233
-  MAX_STAT, MAX_STAT_TOTAL,                                     // W1553
+  MAX_STAT, MAX_STAT_TOTAL, duelSheet,                          // W1553, W1554
 } from './combat-core.js';
 import { eloTier, kFactor } from './elo';
 import { currentSeason, softResetElo } from './seasons';
@@ -655,6 +655,7 @@ export class MatchRoom {
       ultId: sess ? ultIdFor(sess, slot) : null,
       shadows: sess && !sess.ultsOff ? Number(P.combatant.shadows) || 0 : 0,
       eternal: !!(sess && (slot === 'p' ? sess.pEternal : sess.bEternal)),   // W1553 — the form holds to the end of the fight
+      sheet: sess ? (slot === 'p' ? duelSheet(sess.m.player, sess.pMoves) : duelSheet(sess.m.bot, sess.bMoves)) : null,   // W1554 — the matchup screen's numbers
     });
     return {
       code: m.code, phase: m.phase, ranked: m.ranked, turn: m.turn, you, seed: m.seed,

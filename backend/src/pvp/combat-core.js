@@ -626,6 +626,18 @@ function buildCombatant(input) {
   };
 }
 
+// W1554 — what the matchup screen shows of one side, read from the built combatant and kit, so it is always the fight's
+// own number: total power, the power before the shadows, the three roles, the army's percent, the earned special attack.
+function duelSheet(c, kit) {
+  const r = (n) => Math.round((Number(n) || 0) * 1000) / 1000;
+  const exe = (kit || []).find((m) => m && m.exe);
+  return {
+    power: r(c.power), base: r(c.power / (1 + (Number(c.shadowPct) || 0) / 100)),
+    str: r(c.attack), def: r(c.defense), spd: r(c.edge),
+    shadowPct: r(c.shadowPct), special: exe ? String(exe.name) : '',
+  };
+}
+
 // Start a PvP battle session from two pre-computed combatants + an explicit seed.
 // Mirrors arenaStartBattle's 19-field session shape, minus the impure setup.
 function pvpStartBattle(pa, pb, seed) {
@@ -733,7 +745,7 @@ export {
   // constants + tables (for validation + the client cross-check)
   ARENA_MOVE_LIB, WEAPON_MOVES, _WEAPON_ATTUNE, _BATTLE_TURN_CAP, _ATTUNED_MULT,
   // W1233 — the duel's ultimates
-  MAX_STAT, MAX_STAT_TOTAL,
+  MAX_STAT, MAX_STAT_TOTAL, duelSheet,
   ULTS, ETERNAL, ULT_SIGNATURE, SHADOW_PCT_MAX, SHADOWS_MAX, SURGE_DEALT_K, SURGE_TAKEN_K, ultIdValid, ultIdFor, ultMoveFor, surgeOf,
   // pure engine (cross-check + Ascent parity)
   _arMulberry32, _arenaCombatProfile, _arenaArchOf, _arenaEffectiveness, _arenaSideOdds,

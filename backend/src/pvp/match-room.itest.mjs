@@ -464,6 +464,7 @@ async function echoFriendTest() {
   ok('friend Echo starts (vsBot + friendEcho + code)', !!(echo.ok && echo.code && echo.vsBot === true && echo.friendEcho === true), echo);
   ok('Echo opponent is the friend', !!(echo.opponent && echo.opponent.alias === FRIEND_ALIAS), echo.opponent);
   ok('Echo match is UNRANKED (state.ranked === false)', !!(echo.state && echo.state.ranked === false), echo.state && { ranked: echo.state.ranked });
+  ok('both sides carry their matchup numbers (W1554)', !!(echo.state && echo.state.me.sheet && echo.state.me.sheet.power > 0 && echo.state.opp.sheet && echo.state.opp.sheet.power > 0 && echo.state.opp.sheet.base > 0), echo.state && echo.state.opp && echo.state.opp.sheet);
   ok('Echo opponent is a bot, reported connected (no d/c wedge)', !!(echo.state && echo.state.opp && echo.state.opp.isBot === true && echo.state.oppConnected === true), echo.state && echo.state.opp);
   // mirror of the friend's loadout: the bot fights with the friend's weapon
   ok('Echo bot carries the friend\'s weapon', !!(echo.state && echo.state.opp && echo.state.opp.weaponName === 'Nightfall'), echo.state && echo.state.opp);

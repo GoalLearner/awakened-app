@@ -30016,34 +30016,56 @@
   // a slam-in, honest pre-match stakes, and a 3-2-1 countdown into the duel. Avatars stay the
   // heroes (W418) with a tier-emblem badge; ranked is always-vs-bot, so both ELOs are known
   // and the stakes are exact (same K-factor as the server's updateElo).
-  function _pvpVsHunter(side, o) {
-    const sideLbl = side === 'you' ? 'You' : (o.friend ? 'Challenger' : 'Your Rival');
-    const eloLine = '<div class="pvp-vs2-tier" style="color:' + o.tier.color + '">' + esc(o.tier.name) +
-      (o.elo != null ? ' &middot; ' + _pvpNum(o.elo).toLocaleString() + ' ELO' : '') + '</div>';
-    return '<div class="pvp-vs2-hunter pvp-vs2-hunter--' + side + (o.friend && side === 'foe' ? ' friend' : '') + '">' +
-      '<div class="pvp-vs2-crestwrap">' + o.sprite + '<span class="pvp-vs2-badge">' + _pvpTierEmblem(o.tier.name, 30) + '</span></div>' +
-      '<div class="pvp-vs2-side">' + sideLbl + '</div>' +
-      '<div class="pvp-vs2-alias">' + esc(_dn(o.alias)) + _crownFor(o.alias) + '</div>' +
-      eloLine +
-      (o.weapon ? '<div class="pvp-vs2-wpn">' + esc(o.weapon) + '</div>' : '') +
-      '</div>';
+  // W1554 — the matchup (owner 2026-12-19: no platinum or ELO, "more relevant information for battle such as shadows,
+  // total power"; his pick, design A): both hunters side by side, every number across from the other's. The numbers are
+  // the server's own (me.sheet, opp.sheet): the ones the fight uses, shadows counted. A server without them shows the
+  // hunters, weapons and ultimates only.
+  function _edNum(n) { return Number(n || 0).toLocaleString('en-US'); }
+  function _edSide(p, weapon) {
+    const sh = p.sheet && Number(p.sheet.power) > 0 ? p.sheet : null;
+    const o = { weapon: String(weapon || '').split(',')[0].trim(), special: sh ? String(sh.special || '') : '', ult: (ASCENT_ULTIMATES[p.ultId] || {}).name || '', sheet: !!sh };
+    if (sh) {
+      o.power = _arD(sh.power); o.base = _arD(sh.base); o.army = o.power - o.base;
+      o.roles = _mxSplit([sh.str, sh.def, sh.spd].map(function (v) { return (Number(v) || 0) * _ASC_DISP; }), o.power);
+      o.speed = Number(sh.spd) || 0; o.pct = Number(sh.shadowPct) || 0; o.shadows = p.shadows | 0;
+    }
+    return o;
   }
-  function _pvpVsStakesHtml(ranked, myElo, oppElo) {
-    if (!ranked) return '<div class="pvp-vs2-stakes friend">Friendly Duel &middot; <b>No Rank Change</b></div>';
-    if (myElo == null || oppElo == null) return '<div class="pvp-vs2-stakes friend">Ranked Duel &middot; <b>Rating at stake</b></div>';
-    const exp = 1 / (1 + Math.pow(10, (oppElo - myElo) / 400));
-    const k = myElo < 1700 ? 32 : myElo < 2200 ? 24 : myElo < 2600 ? 16 : 12;
-    const win = Math.round(k * (1 - exp)), loss = Math.round(k * exp);
-    return '<div class="pvp-vs2-stakes"><span class="lab">At Stake</span>' +
-      '<span class="chip win">&#9650; Win +' + win + '</span>' +
-      '<span class="chip loss">&#9660; Loss &minus;' + loss + '</span></div>';
+  function _edRow(label, a, b, av, bv, an, bn) {
+    const max = Math.max(av, bv, 1), w = function (v) { return (v / max * 100).toFixed(1) + '%'; };
+    const note = function (t) { return t ? '<small' + (t.charAt(0) === '+' ? ' class="army"' : '') + '>' + t + '</small>' : ''; };
+    return '<div class="ed-row"><div class="y' + (av >= bv ? ' lead' : '') + '"><b>' + a + '</b>' + note(an) + '</div>' +
+      '<div class="k">' + label + '</div>' +
+      '<div class="f' + (bv >= av ? ' lead' : '') + '">' + note(bn) + '<b>' + b + '</b></div>' +
+      '<div class="bars"><i class="y' + (av >= bv ? ' lead' : '') + '"><b style="width:' + w(av) + '"></b></i><i class="f' + (bv >= av ? ' lead' : '') + '"><b style="width:' + w(bv) + '"></b></i></div></div>';
+  }
+  function _edGear(label, a, b) {
+    return a || b ? '<div class="ed-gear"><div>' + esc(a || '–') + '</div><div class="k">' + label + '</div><div class="f">' + esc(b || '–') + '</div></div>' : '';
+  }
+  function _edNumbersHtml(y, f) {
+    if (!y.sheet || !f.sheet) return '';
+    const army = y.pct > 0 || f.pct > 0;
+    const pw = function (o, side) {
+      return '<div class="' + side + '"><div class="n">' + _edNum(o.power) + '</div>' +
+        (army ? '<div class="s">' + _edNum(o.base) + (o.army > 0 ? ' <span>+' + _edNum(o.army) + ' shadows</span>' : '') + '</div>' : '') + '</div>';
+    };
+    // the faster hunter moves first; within the engine's tie band it is a coin flip, so nobody is named
+    const gap = Math.abs(y.speed - f.speed) / Math.max(y.speed, f.speed, 1) > _EDGE_TIE_BAND;
+    const pct = function (o) { return o.pct > 0 ? '+' + _shPctText(o.pct) + '%' : ''; };
+    return '<div class="ed-power">' + pw(y, 'y') + '<div class="k">POWER</div>' + pw(f, 'f') + '</div>' +
+      '<div class="ed-rows">' +
+        (army ? _edRow('SHADOWS', y.shadows, f.shadows, y.pct, f.pct, pct(y), pct(f)) : '') +
+        _edRow('STRENGTH', _edNum(y.roles[0]), _edNum(f.roles[0]), y.roles[0], f.roles[0]) +
+        _edRow('DEFENSE', _edNum(y.roles[1]), _edNum(f.roles[1]), y.roles[1], f.roles[1]) +
+        _edRow('SPEED', _edNum(y.roles[2]), _edNum(f.roles[2]), y.roles[2], f.roles[2], gap && y.speed > f.speed ? 'Hits first' : '', gap && f.speed > y.speed ? 'Hits first' : '') +
+      '</div>';
   }
   // W443 — the pre-duel VS screen is TAP-TO-BEGIN: it waits for the player to tap "The Duel Begins"
   // (no 3-2-1 auto-run into the battle). A long SAFETY fallback still auto-advances, purely so a
   // player who never taps can't run out the server's 45s turn-1 deadline (match-room arms it at
-  // match creation) and forfeit the first turn to a default move. In normal use you tap in ~1-2s,
-  // so the fallback is invisible.
-  const _PVP_VS_AUTOSTART_MS = 18000;
+  // match creation) and forfeit the first turn to a default move. In normal use you tap in a few
+  // seconds, so the fallback is invisible. W1554 — 18s became 30s: there are numbers to read now.
+  const _PVP_VS_AUTOSTART_MS = 30000;
   function _pvpVsCountStop() { if (_pvpVsCountTimer) { clearInterval(_pvpVsCountTimer); _pvpVsCountTimer = null; } }
   function _pvpStartVs(view) {
     _arView = 'pvp-vs'; _pvpView = view;
@@ -30057,39 +30079,28 @@
     _pvpCeremonyDone = false; _pvpStreakApplied = false;   // a fresh match can fire the ceremony again
     _arBodyMode(false); _arClearTimers();
     const me = view.me || {}, opp = view.opp || {}, oppMeta = _pvpOpponentMeta || {};
-    const myElo = me.elo != null ? me.elo : (_pvpRating && _pvpRating.elo != null ? _pvpRating.elo : null);
-    const oppElo = opp.elo != null ? opp.elo : (oppMeta.elo != null ? oppMeta.elo : null);
-    const myTier = _pvpTier(myElo != null ? myElo : 1500), oppTier = _pvpTier(oppElo != null ? oppElo : 1500);
     let avatar = ''; try { avatar = getAvatarSrc(); } catch (_) {}
     const oppName = opp.alias || opp.name || oppMeta.alias || 'Challenger';
     const mono = esc(((oppName[0] || '?')).toUpperCase());
     let myWeapon = me.weaponName || ''; try { if (!myWeapon) myWeapon = _arenaWeaponName(); } catch (_) {}
     const oppWeapon = opp.weaponName || oppMeta.weaponName || '';
-    const ranked = view.ranked !== false, friend = !ranked;
+    let myName = me.alias || me.name || ''; try { if (!myName && typeof playerName === 'string') myName = playerName; } catch (_) {}
+    const y = _edSide(me, myWeapon), f = _edSide(opp, oppWeapon);
     const youSprite = avatar ? '<img src="' + esc(avatar) + '" alt="">' : '<div class="pvp-mono">YOU</div>';
     const foeSprite = _pvpSprite(opp.avatar || oppMeta.avatar, mono);
+    const nm = function (alias) { return String(_dn(alias || 'You')); };
+    const crown = function (alias) { try { return _crownFor(alias); } catch (_) { return ''; } };
     _arSet(
-      '<div class="pvp-vs2' + (friend ? ' pvp-vs2--friend' : '') + '">' +
-        '<div class="pvp-vs2-stage">' +
-          '<div class="pvp-vs2-tint you"></div>' +
-          '<div class="pvp-vs2-tint foe' + (friend ? ' friend' : '') + '"></div>' +
-          '<div class="pvp-vs2-seam' + (friend ? ' friend' : '') + '"></div>' +
-          '<div class="pvp-vs2-medal">VS</div>' +
-        '</div>' +
-        '<div class="pvp-vs2-content">' +
-          '<div class="pvp-vs2-eyebrow">' + (friend ? (_pvpFriendEcho ? 'Friendly Echo' : 'Friendly Duel') : 'Match Found') +
-            '<span class="season">' + (friend ? (_pvpFriendEcho ? (esc(oppName) + ' &middot; Unrated') : 'Invite Code &middot; Casual') : 'Season 1 &middot; Ranked Ladder') + '</span></div>' +
-          _pvpVsHunter('you', { sprite: youSprite, alias: 'You', tier: myTier, elo: myElo, weapon: myWeapon, friend: friend }) +
-          _pvpVsHunter('foe', { sprite: foeSprite, alias: oppName, tier: oppTier, elo: oppElo, weapon: oppWeapon, friend: friend }) +
-          '<div class="pvp-vs2-foot">' +
-            _pvpVsStakesHtml(ranked, myElo, oppElo) +
-            '<button type="button" class="pvp-vs2-count" data-ar="pvpfight"><span class="lab">The Duel Begins</span><span class="num" id="pvp-vs-count">✦</span></button>' +
-            '<div class="pvp-vs2-hint">tap to begin</div>' +
-          '</div>' +
-        '</div>' +
+      '<div class="ed">' +
+        '<div class="ed-top">' + (opp.isBot ? 'ECHO BATTLE' : 'DUEL') + '</div>' +
+        '<div class="ed-hero"><div class="p y">' + youSprite + '</div><div class="vs">VS</div><div class="p f">' + foeSprite + '</div></div>' +
+        '<div class="ed-names"><div' + (nm(myName).length > 11 ? ' class="long"' : '') + '>' + esc(nm(myName)) + crown(myName) + '</div><div class="f' + (nm(oppName).length > 11 ? ' long' : '') + '">' + esc(nm(oppName)) + crown(oppName) + '</div></div>' +
+        _edNumbersHtml(y, f) +
+        '<div class="ed-gears">' + _edGear('Weapon', y.weapon, f.weapon) + (y.sheet && f.sheet ? _edGear('Special', y.special, f.special) : '') + _edGear('Ultimate', y.ult, f.ult) + '</div>' +
+        '<button type="button" class="ed-fight" data-ar="pvpfight">FIGHT</button>' +
       '</div>'
     );
-    try { const el = document.querySelector('.pvp-vs2'); if (el) { void el.offsetWidth; el.classList.add('play'); } } catch (_) {}
+    const edBody = _arBody(); if (edBody) { edBody.classList.add('ar-body--mx'); edBody.scrollTop = 0; }
     try { _audUnlock(); playSfx('ar_engage'); } catch (_) {}
     try { _hapticTick('LIGHT'); } catch (_) {}   // W848 — was raw vibrate (iOS no-op)
     if (_pvpVsTimer) clearTimeout(_pvpVsTimer);
@@ -30840,13 +30851,16 @@
       opts = opts || {};
       _pvpYou = 'p'; _pvpCode = 'DEMOXY'; _pvpStarted = false;
       _pvpRating = { elo: 1631, tier: 'Silver', placed: true };
-      _pvpOpponentMeta = { alias: opts.opp || 'Stormcaller', elo: 1730, tier: 'Gold', weaponName: 'Aetherspire Staff', avatar: 'avatar-sage.png' };
+      _pvpOpponentMeta = null;
       let kit; try { kit = _arenaPlayerKit(); } catch (_) { kit = []; }
+      const ys = { power: 1055.7, base: 867.1, str: 322.0, def: 379.5, spd: 354.2, shadowPct: 21.75, special: 'Reckoning' };
+      const fs = { power: 1030.9, base: 785.5, str: 292.8, def: 315.5, spd: 422.6, shadowPct: 31.25, special: 'Piercing Shot' };
+      const side = function (o, sheet) { return Object.assign({ hp: 60, maxHP: 60, eff: 1, status: _arBlankStatus() }, o, { sheet: opts.noSheet ? undefined : Object.assign(sheet, o.sheet) }); };
       const view = {
-        ranked: true, phase: 'active', turn: 1, you: 'p', deadlineMs: Date.now() + 45000,
+        ranked: opts.ranked === true, phase: 'active', turn: 1, you: 'p', deadlineMs: Date.now() + 45000,
         youSubmitted: false, oppSubmitted: false, oppConnected: true,
-        me: { alias: 'You', name: 'You', elo: 1631, weaponName: 'Nightfall', hp: 60, maxHP: 60, eff: 1, status: _arBlankStatus(), kit: kit, cd: {} },
-        opp: { alias: opts.opp || 'Stormcaller', name: opts.opp || 'Stormcaller', elo: 1730, weaponName: 'Aetherspire Staff', avatar: 'avatar-sage.png', hp: 60, maxHP: 60, eff: 1, status: _arBlankStatus(), isBot: true },
+        me: side(Object.assign({ alias: 'Richie', weaponName: 'Duskforge, Verdict of the Anvil', kit: kit, cd: {}, ultId: 'eternal', shadows: 17 }, opts.me), ys),
+        opp: side(Object.assign({ alias: opts.opp || 'Galilea', weaponName: 'Vigil, Bow of the Sleepless Watch', avatar: 'avatar-skin-violetqueen.png', isBot: opts.human !== true, ultId: 'rain', shadows: 23 }, opts.foe), fs),
       };
       try { if (typeof openArena === 'function') openArena(); } catch (_) {}
       _pvpStartVs(view);

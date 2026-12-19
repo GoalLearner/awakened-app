@@ -87,3 +87,4 @@ export const _arApplyFx: (...args: any[]) => void;
 export const _arEndTurn: (sess: BattleSession, events: any[]) => void;
 export const _arResolveTurn: (sess: BattleSession, pMove: any, bMove: any) => any[];
 export const _arenaPickMove: (ctx: any) => any;
+export function duelSheet(c: any, kit?: any[]): { power: number; base: number; str: number; def: number; spd: number; shadowPct: number; special: string };
