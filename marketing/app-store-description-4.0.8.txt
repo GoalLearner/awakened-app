@@ -1,0 +1,69 @@
+Live English description (en-US, en-GB, en-AU, en-CA) for 4.0.8. 3216 of 4,000 characters.
+Changes from 4.0.7: floor 105 (the Architect), the friend's Echo line. es-MX, no and ja gained one sentence at the end of the tower paragraph:
+es-MX: Más allá del piso 100 te esperan cinco peleas de jefes más, y en la cima, en el piso 105, el Arquitecto que construyó la torre.
+no: Over etasje 100 venter fem bosskamper til, og på toppen, i etasje 105, står Arkitekten som bygde tårnet.
+ja: 100階の先にはさらに5体のボス戦が待ち、頂上の105階では塔を築いた建築家と戦います。
+Name, subtitle, keywords, promo and screenshots unchanged.
+
+----
+
+AWAKENED: A WALKING RPG WHERE YOUR STEPS BEAT THE BOSSES
+
+Awakened is a walking RPG and step counter game for iPhone. Your real steps, stairs, workouts and sleep from Apple Health beat the bosses, and every boss you beat raises your rank from E to S.
+
+Walk 2,000 steps and your first boss is beaten tonight.
+
+WHO IT'S FOR
+• Anyone who walks, trains or takes the stairs and wants it to count for something
+• People who quit plain pedometers because a number alone felt like nothing
+• Friends who want to keep each other moving
+• RPG and anime fans who like ranks, loot and boss fights
+
+HOW IT WORKS
+1. Allow Apple Health. Steps, flights, active calories, sleep and workouts count by themselves.
+2. Reach a boss's number and it is beaten, with XP, souls and relics to claim.
+3. Choose what your wins train: Strength, Defense, Speed, or all three.
+4. Climb from E rank to S+.
+
+Bosses, hunts and leaderboards count only what Apple Health recorded. Numbers typed in by hand are left out.
+
+BOSSES THAT ASK FOR REAL DAYS
+Every boss asks for something real: 2,000 steps a day at E up to 7,000 at S, a full night's sleep, a workout, a few flights of stairs. Two- and three-day bosses count totals, so one slow day can be made up. Weekly bosses ask for your whole week.
+
+THE ASCENT
+A tower of turn-based fights. Read what the foe is about to do, answer it, fill your Surge and unleash an ultimate, each one strongest against a different kind of foe. What you have trained and the relics you wear decide how strong you are. Clear floor 100 and five more wait above it: two bosses at once, a three-headed dragon, the Eternal Juggernaut, the Alchemist and, at the very top, the Architect. Every boss fights to its own music.
+
+HUNT TOGETHER
+• A daily duo hunt with a friend, or a partner matched to you
+• Co-op Gates: fight The Gatewarden live with a friend
+• Duo and trio bosses where every hunter has to bring their share
+• Pact Flames that grow every day you both show up
+• The Worldgate: one giant boss the whole world fights each week with steps, flights and sleep
+• Raids for teams of four to six
+
+COMPETE
+• A weekly Steps leaderboard that resets every Sunday
+• The 100K Step Club and the raid Hall of Fame
+• The Highest Floor board for the Ascent
+• Spar a friend's Echo: their real stats, relics and ultimate, any time
+
+YOUR DAYS
+• Every boss your day can beat, on one screen
+• A day streak that allows one day off a week, with a card to share at 7, 14, 21 and 30 days
+• A ledger of every week, month and year
+• A morning briefing with yesterday's steps, flights, calories and sleep
+
+QUESTIONS
+Is it a step counter?
+Yes, and a game. Awakened reads the steps your iPhone or watch already records in Apple Health and turns each day into boss fights.
+
+Do I need an Apple Watch?
+No. An iPhone counts steps and flights by itself, and there are bosses for them at every rank. Sleep comes from whatever records it in Apple Health, such as a watch, a ring or a sleep app.
+
+Will my watch, ring or band count?
+Most do, if their app writes to Apple Health. The device with the most steps that day counts. Devices are never added together.
+
+Can I play alone?
+Yes. Solo bosses, the Ascent and the boards need no one else.
+
+Free to play.

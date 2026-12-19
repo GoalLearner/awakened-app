@@ -1,0 +1,47 @@
+=== en-US, en-GB, en-AU, en-CA ===
+Floor 105: the top of the tower.
+
+• Floor 105: the Architect built the tower, and he waits at the top. Three acts: his Foundry, a Crown that changes form, and his last stand. Beat him for the title Final Boss.
+• The Architect has his own entrance, a theme for each act, and his own win and loss music.
+• Fairer Echo battles: they now use your full stats and relic upgrades, and every ultimate at its current strength. Eternal Form works there too.
+• Beat floor 103 and choose your title: The King or Queen.
+• No music in a fight? Tap the note next to 1x and it starts again.
+• A cleaner Steps board: your 100K, 200K or 300K seal sits beside your title. Boss kill badges now live on your hunter card.
+• On a sleep hunt of several nights, a night that is not in yet now waits instead of counting as missed.
+• The Shadowborn skin now unlocks at S+ rank. If you already have it, you keep it.
+
+=== es-MX ===
+Piso 105: la cima de la torre.
+
+• Piso 105: el Arquitecto construyó la torre y espera en la cima. Tres actos: su Fundición, una Corona que cambia de forma y su última resistencia. Derrótalo para ganar el título Final Boss.
+• El Arquitecto tiene su propia entrada, un tema para cada acto y su propia música de victoria y derrota.
+• Batallas de Eco más justas: ahora usan todas tus estadísticas y mejoras de reliquias, y cada definitivo con su fuerza actual. Eternal Form también funciona ahí.
+• Supera el piso 103 y elige tu título: The King o Queen.
+• ¿Una pelea sin música? Toca la nota junto a 1x y vuelve a sonar.
+• Una tabla de Pasos más limpia: tu sello de 100K, 200K o 300K aparece junto a tu título. Las insignias de jefes derrotados ahora están en tu tarjeta de cazador.
+• En una cacería de sueño de varias noches, una noche que aún no llega ahora espera en vez de contar como perdida.
+• La apariencia Shadowborn ahora se desbloquea en el rango S+. Si ya la tienes, la conservas.
+
+=== no ===
+Etasje 105: toppen av tårnet.
+
+• Etasje 105: Arkitekten bygde tårnet, og han venter på toppen. Tre akter: Støperiet hans, en Krone som skifter form, og hans siste kamp. Slå ham for tittelen Final Boss.
+• Arkitekten har sin egen inngang, et tema for hver akt og egen musikk for seier og tap.
+• Mer rettferdige Echo-kamper: de bruker nå alle statsene dine og relikvieoppgraderingene, og hvert ultimate med dagens styrke. Eternal Form virker også der.
+• Slå etasje 103 og velg tittelen din: The King eller Queen.
+• Ingen musikk i en kamp? Trykk på noten ved siden av 1x, så starter den igjen.
+• En ryddigere skrittliste: seglet ditt for 100K, 200K eller 300K står ved siden av tittelen. Merkene for beseirede bosser er nå på jegerkortet ditt.
+• På en søvnjakt over flere netter venter nå en natt som ikke er kommet inn ennå, i stedet for å telle som tapt.
+• Utseendet Shadowborn låses nå opp på rang S+. Har du det allerede, beholder du det.
+
+=== ja ===
+105階、塔の頂上。
+
+・105階：塔を築いた建築家が頂上で待っています。3幕構成：彼の鋳造所、姿を変える王冠、そして最後の戦い。倒すと称号「Final Boss」を獲得。
+・建築家に専用の登場演出、各幕のテーマ、勝利・敗北の音楽を追加。
+・Echoバトルがより公平に：あなたの全ステータスとレリック強化、そして現在の強さのアルティメットが反映されます。Eternal Formも使えます。
+・103階を突破すると、称号を「The King」か「Queen」から選べます。
+・戦闘中に音楽が鳴らないときは、1xの横の音符をタップすると再開します。
+・歩数ボードがすっきり：100K・200K・300Kの印が称号の横に表示されます。ボス討伐バッジはハンターカードに移りました。
+・数晩にわたる睡眠ハントで、まだ届いていない夜は失敗扱いにならず、待つようになりました。
+・スキン「Shadowborn」の解放がS+ランクになりました。すでに持っている方はそのまま使えます。
