@@ -22,6 +22,7 @@ import {
   buildCombatant, pvpStartBattle, pvpResolveTurn, pvpResult, pvpBotMove,
   defaultMoveForTimeout, WEAPON_MOVES,
   ultIdValid, ultIdFor, surgeOf, SHADOW_PCT_MAX, SHADOWS_MAX,   // W1233
+  MAX_STAT, MAX_STAT_TOTAL,                                     // W1553
 } from './combat-core.js';
 import { eloTier, kFactor } from './elo';
 import { currentSeason, softResetElo } from './seasons';
@@ -30,11 +31,9 @@ const TURN_DEADLINE_MS = 45_000;      // a player has 45s to submit each turn
 const DISCONNECT_GRACE_MS = 120_000;  // sustained disconnect past this -> forfeit
 // W1075 SECURITY — the build is client-reported and ranked play is only ever vs a server bot,
 // so a modded client could claim six stats of 200 (the strongest bot has 76) and climb the
-// ladder two hits a fight. The ceilings sit above every real hunter on record (2026-10-21:
-// the top build is 88 on one stat, 380 in total, at rank S with 5,186 power) and a build
-// over the total is scaled down to it, so an honest hunter is never touched.
-const MAX_STAT = 120;                 // per stat
-const MAX_STAT_TOTAL = 480;           // across the six
+// ladder two hits a fight. The ceilings (combat-core.js MAX_STAT, MAX_STAT_TOTAL) sit above the
+// best build the game can make, and a build over the total is scaled down to it, so an honest
+// hunter is never touched.
 const REMATCH_OFFER_MS = 25_000;      // a rematch offer expires if unanswered in 25s
 
 type Slot = 'p' | 'b';
@@ -42,6 +41,7 @@ interface RawCombatant {
   name: string; weaponId: string; weaponName: string; stats: Record<string, number>; avatar: string; exeMax?: boolean;
   ultId?: string; shadows?: number; shadowPct?: number;   // W1233 — the chosen ultimate and the marching army
   duelUlt?: boolean;                                        // W1233 — this app shows the Surge + UNLEASH in duels
+  duelEternal?: boolean;                                    // W1553 — and can draw Eternal Form on either side
 }
 interface PlayerSlot { userId: string; alias: string; combatant: RawCombatant; elo?: number; }
 interface MatchState {
@@ -110,6 +110,7 @@ export function sanitizeCombatant(raw: any): RawCombatant {
     ...(raw && raw.exeMax === true ? { exeMax: true } : {}),
     ...sanitizeArmyAndUlt(raw),
     ...(raw && raw.duelUlt === true ? { duelUlt: true } : {}),
+    ...(raw && raw.duelEternal === true ? { duelEternal: true } : {}),
   };
 }
 // W1233 — owner 2026-11-17: "make sure that your personal ultimate and special attack and shadows are there as well".
@@ -170,6 +171,8 @@ export class MatchRoom {
     const b = buildCombatant(plain(m.p2.combatant));
     const sess = pvpStartBattle(a, b, m.seed);
     if (!armed) sess.ultsOff = true;
+    // W1553 — Eternal Form only when every human here runs an app that can draw it; otherwise it is the Signature, as before
+    if (!m.p1.combatant.duelEternal || !(vsBot || m.p2.combatant.duelEternal)) sess.noEternal = true;
     for (const h of m.moveHistory) {
       if (sess.done) break;
       // vs-bot: RE-PICK the bot move on replay so the rebuilt session consumes the SAME
@@ -651,6 +654,7 @@ export class MatchRoom {
       surge: sess && !sess.ultsOff ? surgeOf(sess, slot) : 0,
       ultId: sess ? ultIdFor(sess, slot) : null,
       shadows: sess && !sess.ultsOff ? Number(P.combatant.shadows) || 0 : 0,
+      eternal: !!(sess && (slot === 'p' ? sess.pEternal : sess.bEternal)),   // W1553 — the form holds to the end of the fight
     });
     return {
       code: m.code, phase: m.phase, ranked: m.ranked, turn: m.turn, you, seed: m.seed,

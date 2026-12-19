@@ -106,4 +106,36 @@ test.describe('Duels armed (W1232 · W1233)', () => {
     await page.evaluate(() => (window as any).__pvpDemo({ foeSurge: 0.5 }));
     await expect(page.locator('#pkb-spot-b')).not.toHaveClass(/surged/);
   });
+
+  // W1553 — owner 2026-12-18: "our current ultimates weren't being used". Eternal Form (floor 103) was swapped for the
+  // Signature in every duel; now it is sent, and either side can take it.
+  test('a duel sends Eternal Form once floor 103 is beaten', async ({ page }) => {
+    await boot(page, { hb_ult_choice: 'eternal' });
+    expect((await page.evaluate(() => (window as any).__pvpCombatant())).ultId).toBe('signature');   // not earned yet
+    await page.evaluate(() => { const s = JSON.parse(localStorage.getItem('hb_arena_v2') || '{}'); s.highestCleared = 100; s.beyondCleared = 103; localStorage.setItem('hb_arena_v2', JSON.stringify(s)); });
+    await page.reload();
+    await page.waitForFunction(() => !!(window as any).__pvpCombatant);
+    const c = await page.evaluate(() => (window as any).__pvpCombatant());
+    expect(c.ultId).toBe('eternal');
+    expect(c.duelEternal).toBe(true);
+  });
+
+  for (const foe of [false, true]) {
+    test('Eternal Form in a duel, ' + (foe ? "the opponent's" : 'yours') + ': the seals break on that side, the bar refills, the chip stays', async ({ page }) => {
+      await boot(page);
+      await page.evaluate((f) => (window as any).__pvpDemo({ opp: 'Galilea', surge: 1, hp: 12, foeHp: 12, ult: f ? 'verdict' : 'eternal', foeUlt: f ? 'eternal' : 'storm' }), foe);
+      await page.waitForTimeout(900);
+      const on = foe ? 'b' : 'p', off = foe ? 'p' : 'b';
+      await expect(page.locator('#pkb-num-' + on)).toContainText('12');
+      await page.evaluate((f) => (window as any).__pvpDemoTurn(f ? 'foeult' : 'ult'), foe);
+      await expect(page.locator('.pkb2-cutin')).toHaveCount(1);
+      await expect(page.locator('.pkb2-eternal.burst')).toHaveCount(1, { timeout: 9000 });
+      await expect(page.locator('#pkb-num-' + on)).toContainText('60', { timeout: 4000 });
+      await expect(page.locator('#pkb-text-line')).toHaveText(foe ? 'Galilea takes the Eternal Form. Every wound closes.' : 'You take your Eternal Form. Every wound closes.', { timeout: 9000 });
+      await expect(page.locator('#pkb-chips-' + on + ' .ar-st.et')).toHaveText('ETERNAL');
+      await expect(page.locator('#pkb-spot-' + on)).toHaveClass(/\beternal\b/);
+      await expect(page.locator('#pkb-spot-' + off)).not.toHaveClass(/\beternal\b/);
+      await expect(page.locator('#pkb-chips-' + off + ' .ar-st.et')).toHaveCount(0);
+    });
+  }
 });

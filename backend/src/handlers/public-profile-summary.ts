@@ -58,7 +58,7 @@ import { jsonOk, jsonError } from '../lib/responses';
 import { maybeGrantFounderMark } from '../lib/founder-mark';
 import { readEntitlements } from './iap-entitlements';
 import { skinNeedsEntitlement } from '../lib/skin-products';
-import { WEAPON_MOVES } from '../pvp/combat-core.js';   // W1075 — the weapon allowlist
+import { WEAPON_MOVES, MAX_STAT } from '../pvp/combat-core.js';   // W1075 — the weapon allowlist
 import { sanitizeArmyAndUlt } from '../pvp/match-room';   // W1233
 import { resolveOathsOnFirstKill } from './oaths';   // W867 — Oathbound fulfillment
 
@@ -120,7 +120,7 @@ const ULTRA_RARE_DROPS_MAX = 9_999;
 const POWER_MAX            = 1_000_000;   // display power cap (anti-garbage; well above any real build)
 const AVG_STEPS_MAX        = 1_000_000;   // W304 — lifetime avg steps/day cap (anti-garbage)
 const NET_WORTH_MAX        = 10_000_000_000;   // W1458 — the account's souls value (anti-garbage; far above any real account)
-const COMBATANT_STAT_MAX   = 200;         // W440 — per-stat cap (matches the DO's MAX_STAT)
+const COMBATANT_STAT_MAX   = MAX_STAT;    // W440 — per-stat cap · W1553 — the duel's own, so the two can't drift (it was 200)
 const COMBATANT_KEYS       = ['STR', 'VIT', 'INT', 'FOCUS', 'WILL', 'WLT'] as const;
 // Streak label allowlist: "<digits>-day <type> streak". Types are
 // the four streak kinds the client tracks (Morning Routine, Locked-

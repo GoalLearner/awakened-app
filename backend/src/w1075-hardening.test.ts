@@ -168,10 +168,10 @@ describe('W1075 · request bodies, aliases, builds', () => {
   });
 
   it('a PvP build is capped per stat and in total; an honest S-rank build is untouched; a prototype weapon key is unarmed', () => {
-    const forged = sanitizeCombatant({ stats: { STR: 200, VIT: 200, INT: 200, FOCUS: 200, WILL: 200, WLT: 200 }, weaponId: 'titan_oathblade' });
+    const forged = sanitizeCombatant({ stats: { STR: 900, VIT: 900, INT: 900, FOCUS: 900, WILL: 900, WLT: 900 }, weaponId: 'titan_oathblade' });
     const total = Object.values(forged.stats).reduce((a, b) => a + b, 0);
-    expect(total).toBeLessThanOrEqual(480);
-    expect(Math.max(...Object.values(forged.stats))).toBeLessThanOrEqual(120);
+    expect(total).toBeLessThanOrEqual(1000);
+    expect(Math.max(...Object.values(forged.stats))).toBeLessThanOrEqual(300);   // W1553 — were 480 and 120, which real hunters had outgrown
     const honest = { STR: 83, VIT: 88, INT: 49, FOCUS: 78, WILL: 70, WLT: 12 };
     expect(sanitizeCombatant({ stats: honest, weaponId: 'unarmed' }).stats).toEqual(honest);
     expect(sanitizeCombatant({ stats: honest, weaponId: 'constructor' }).weaponId).toBe('unarmed');

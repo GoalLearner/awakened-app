@@ -54,7 +54,10 @@ export const _BATTLE_TURN_CAP: number;
 export const _ATTUNED_MULT: number;
 // W1233 — the duel's Surge + ultimates
 export const ULTS: Record<string, Record<string, any>>;
+export const ETERNAL: Record<string, number>;   // W1553
 export const ULT_SIGNATURE: Record<string, string>;
+export const MAX_STAT: number;
+export const MAX_STAT_TOTAL: number;
 export const SHADOW_PCT_MAX: number;
 export const SHADOWS_MAX: number;
 export const SURGE_DEALT_K: number;

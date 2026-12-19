@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.8';   // 4.0.8 (W1546, owner 2026-12-13 "Build it and push to TestFlight"; Apple approved 4.0.7 on 2026-12-13 and closed its train): floor 105, the Architect. 4.0.7 (W1525, Apple approved 4.0.6 on 2026-12-11 and closed its train). 4.0.6 (W1497, Apple approved 4.0.5 on 2026-12-08 and closed its train). 4.0.5 (W1490, owner 2026-12-07 "once all is done raise the version and build 761"): co-op plays like the Ascent (W1488), cheaper E-B relic upgrades (W1489), holiday bosses 2 XP (W1487); 4.0.4 was approved, its train closed. 4.0.4 (W1458, owner 2026-12-05 "yes do a test build"): the battle feel test build (4.0.3 was approved, its train closed). 4.0.3 (W1453, owner 2026-12-04 "add the star prompt"): Apple's star sheet in the iOS app. 4.0.2 (W1448, owner 2026-12-04 "Yes build" 727 as 4.0.2): floor 103 eased, the Collection Log counts all 75 relics. 4.0.1 (W1432): floor 103, Eternal Form, the Ascent's music on by default. 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.8-w1549';   // 4.0.8
+  const APP_BUILD_TAG = '4.0.8-w1553';   // 4.0.8
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -17677,8 +17677,6 @@
     try { st = st || getAscentState(); } catch (_) { return false; }
     return ((st && st.beyondCleared) | 0) >= u.earn;
   }
-  // W1429 — a duel fights on the server's engine, which has no Eternal Form: there it is the Signature.
-  function _ultDuelId(id) { return (ASCENT_ULTIMATES[id] || {}).earn ? 'signature' : id; }
   function getEquippedUltimate(ctx) {
     let id = ''; try { id = localStorage.getItem(ULT_CHOICE_KEY) || ''; } catch (_) {}
     if (!id || id === 'signature' || !ASCENT_ULTIMATES[id] || ASCENT_ULTIMATES[id].style) return 'signature';
@@ -19279,8 +19277,8 @@
         const e92 = ET(434); arenaTakeTurn(e92, 'ultimate'); e92._surge = 1;
         const u92 = _arUltimateFor(e92), ev92 = arenaTakeTurn(e92, 'ultimate') || [];
         ok("T92 once a fight: then the ultimate is the weapon's Signature", u92.ultId === 'verdict' && !!pAct9(ev92) && pAct9(ev92).ultId === 'verdict' && !ev92.some((e) => e.t === 'eternal'));
-        ok('T93 earned on floor 103, never a drop; refused in a duel, the Signature in a duel profile', ULT_DROPS.indexOf('eternal') === -1 && ULT_EARNED.indexOf('eternal') !== -1 &&
-          _ultEarned('eternal', { beyondCleared: 103 }) && !_ultEarned('eternal', { beyondCleared: 102 }) && _ultDuelId('eternal') === 'signature' && _ultDuelId('feast') === 'feast' &&
+        ok('T93 earned on floor 103, never a drop; a duel turn is the server\'s, never this engine\'s', ULT_DROPS.indexOf('eternal') === -1 && ULT_EARNED.indexOf('eternal') !== -1 &&
+          _ultEarned('eternal', { beyondCleared: 103 }) && !_ultEarned('eternal', { beyondCleared: 102 }) &&
           arenaTakeTurn(Object.assign(ET(435), { _pvp: true }), 'ultimate') === null);
         const e94 = ET(436, (x) => { x.bMoves = [lib('cleave')]; x._bNext = x.bMoves[0]; }), ev94 = arenaTakeTurn(e94, 'ultimate') || [];
         const s94 = ET(437, (x) => { x.pS.stun = 1; }), ev94b = arenaTakeTurn(s94, 'ultimate') || [];
@@ -21630,9 +21628,9 @@
     const el = _pkbEl('pkb-chips-' + side);
     if (!el) return;
     const S = side === 'p' ? s.pS : s.bS;
-    const et = side === 'p' && !!(s._eternal && s._etShown);   // W1429 — the form holds to the end (shown once its beat has played)
+    const et = side === 'p' ? !!(s._eternal && s._etShown) : !!(s._bEternal && s._bEtShown);   // W1429 — the form holds to the end (shown once its beat has played) · W1553 — a duel opponent's too
     el.innerHTML = (et ? '<span class="ar-st et">ETERNAL</span>' : '') + _arBattleStatus(S);
-    if (side === 'p') { const sp = _pkbEl('pkb-spot-p'); if (sp) sp.classList.toggle('eternal', et); }
+    if (side === 'p' || s._pvp) { const sp = _pkbEl('pkb-spot-' + side); if (sp) sp.classList.toggle('eternal', et); }
     try { _pkbLoopsPaint(side, S); } catch (_) {}   // W1141 — the body carries the state the chip names
     if (pulse) { el.classList.remove('pulse'); void el.offsetWidth; el.classList.add('pulse'); }
     // W759 — held STANCES while a defensive state is live (chips re-render on
@@ -23199,7 +23197,8 @@
   // wound closes (the bar refills in gold) and the form takes (a gold edge, a gold ring, an ETERNAL chip for the rest of
   // the fight). Then its name, its line and what it gives. pv = the Items preview (no fight behind it).
   function _pkbEternal(e, cb, pv) {
-    const root = _pkb2Root(), spot = _pkbEl('pkb-spot-p');
+    const side = e && e.side === 'b' ? 'b' : 'p';   // W1553 — in a duel the opponent takes the form too
+    const root = _pkb2Root(), spot = _pkbEl('pkb-spot-' + side);
     if (!root || !spot) { cb(); return; }
     root.querySelectorAll('.pkb2-eternal').forEach((x) => { try { x.remove(); } catch (_) {} });
     spot.classList.remove('eternal');
@@ -23239,13 +23238,13 @@
       spot.classList.add('eternal');
       const s = _arSess;
       if (!pv && s) {
-        s._etShown = true;
-        const hp = e.pHP != null ? e.pHP : s.pMax;
-        _pkbHPm.p = hp; _pkbSetHP('p', hp, true);
-        const plate = _pkbEl('pkb-plate-p');
+        if (side === 'b') s._bEtShown = true; else s._etShown = true;
+        const hp = side === 'b' ? (e.hp != null ? e.hp : s.bMax) : e.pHP != null ? e.pHP : e.hp != null ? e.hp : s.pMax;   // W1553 — hp: the duel engine's
+        _pkbHPm[side] = hp; _pkbSetHP(side, hp, true);
+        const plate = _pkbEl('pkb-plate-' + side);
         if (plate) { plate.classList.add('healed', 'et-fill'); _pkbAfter(1100, () => { try { plate.classList.remove('healed', 'et-fill'); } catch (_) {} }); }
-        if (e.healed > 0) { try { _pkbFloat('b', '+' + e.healed, false, 'heal'); } catch (_) {} }
-        _pkbChips('p', true);
+        if (e.healed > 0) { try { _pkbFloat(side === 'b' ? 'p' : 'b', '+' + e.healed, false, 'heal'); } catch (_) {} }   // the float lands on the other side of the one named
+        _pkbChips(side, true);
       }
       try { _audCue('heal'); _audCue('boss_intro'); } catch (_) {}
     });
@@ -25028,7 +25027,9 @@
       return;
     }
     if (e.t === 'eternal') {   // W1429 — Eternal Form takes
-      _pkbEternal(e, () => { _pkbSay(e.text || '', _PKB_T.statusHold, next); });
+      // W1553 — a duel's text is written from the first hunter's side: say it from this one's
+      const say = !(s && s._pvp) ? (e.text || '') : e.side === 'b' ? esc((_arMatchup && _arMatchup.bot && _arMatchup.bot.name) || 'Challenger') + ' takes the Eternal Form. Every wound closes.' : 'You take your Eternal Form. Every wound closes.';
+      _pkbEternal(e, () => { _pkbSay(say, _PKB_T.statusHold, next); });
       return;
     }
     if (e.t === 'evolve') {   // W1428
@@ -29333,9 +29334,9 @@
     // W1233 — owner 2026-11-17: "make sure that your personal ultimate and special attack and shadows are there as
     // well". The server bounds all three and fights with them (the Echo you face carries its own).
     let ultId = 'signature', shadows = 0, shadowPct = 0;
-    try { ultId = _ultDuelId(_ultForFight()); } catch (_) {}   // W1429 — Eternal Form is the Ascent's alone
+    try { ultId = _ultForFight(); } catch (_) {}   // W1553 — Eternal Form too (it was the Signature in every duel: "our current ultimates weren't being used")
     try { shadowPct = _shadowPowerPct(); if (shadowPct > 0) shadows = _shadowActiveCount(); } catch (_) {}
-    return { name: name, weaponId: weaponId, weaponName: weaponName, stats: stats, avatar: avatar, exeMax: exeMax, ultId: ultId, shadows: shadows, shadowPct: shadowPct, duelUlt: true };
+    return { name: name, weaponId: weaponId, weaponName: weaponName, stats: stats, avatar: avatar, exeMax: exeMax, ultId: ultId, shadows: shadows, shadowPct: shadowPct, duelUlt: true, duelEternal: true };   // duelEternal (W1553): this app can draw the form on either side
   }
   // PvP avatars are bare preset filenames (avatar-*.png / avatar-skin-*.png). An
   // OPPONENT's avatar is peer-supplied, so validate the exact shape before using it as
@@ -30115,6 +30116,7 @@
       turn: (view && view.turn) || 1, done: false, won: false, untouched: true,
       _surge: _pvpNum(me.surge, 0), _ultId: me.ultId || 'signature', _ultShadows: me.shadows | 0,          // W1233
       _bSurge: _pvpNum(opp.surge, 0), _bUltId: opp.ultId || null, _bUltShadows: opp.shadows | 0,
+      _eternal: !!me.eternal, _etShown: !!me.eternal, _bEternal: !!opp.eternal, _bEtShown: !!opp.eternal,   // W1553 — a duel rejoined mid-form
     };
   }
   // W1233 — the server's truth for each side's Surge, ultimate and army (my perspective).
@@ -30126,6 +30128,8 @@
     if (opp && opp.surge != null) s._bSurge = _pvpNum(opp.surge, s._bSurge || 0);
     if (opp && opp.ultId) s._bUltId = opp.ultId;
     if (opp && opp.shadows != null) s._bUltShadows = opp.shadows | 0;
+    if (me && me.eternal != null) s._eternal = !!me.eternal;       // W1553 — its beat sets _etShown
+    if (opp && opp.eternal != null) s._bEternal = !!opp.eternal;
   }
   function _pvpStartBattle(view) {
     _pvpStarted = true; _pvpView = view;
@@ -30212,7 +30216,7 @@
   // as the Ascent's UNLEASH does; a ward / evasion ultimate wears that buff's visual on its side.
   function _pvpPlayWithCutins(evs) {
     const s = _arSess, seen = {}, ults = [];
-    (evs || []).forEach((e) => { if (e && e.ultId && (e.t === 'hit' || e.t === 'miss' || e.t === 'dodge') && !seen[e.side]) { seen[e.side] = 1; ults.push(e); } });
+    (evs || []).forEach((e) => { if (e && e.ultId && (e.t === 'hit' || e.t === 'miss' || e.t === 'dodge' || e.t === 'eternal') && !seen[e.side]) { seen[e.side] = 1; ults.push(e); } });   // W1553 — eternal
     if (!ults.length) { _pkbPlay(evs); return; }
     _pkbTurnMv = { p: null, b: null };
     ults.forEach((e) => { const ub = _PKB_ULT_BUFF[e.ultId]; _pkbTurnMv[e.side] = ub || 'ultimate'; if (ub && e.side === 'p') _pkbTurnMv.once = true; });
@@ -30301,6 +30305,7 @@
     s.turn = view.turn;
     s.pHP = _pvpNum(me.hp, s.pHP); s.bHP = _pvpNum(opp.hp, s.bHP);
     _pvpArmySync(s, me, opp);   // W1233
+    s._etShown = !!s._eternal; s._bEtShown = !!s._bEternal;   // W1553 — a polled turn plays no beats
     try { _pkbSetHP('p', s.pHP, true); _pkbSetHP('b', s.bHP, true); } catch (_) {}
     try { _pkbChips('p'); _pkbChips('b'); } catch (_) {}
     _pkbLock(false); _pkbRefreshMoves();
@@ -30717,11 +30722,16 @@
            { t: 'hit', side: 'p', dmg: 9, crit: false, gl: 'sword', text: 'You — Slash for 9.' }]
         : [{ t: 'hit', side: 'p', dmg: 18, crit: false, gl: myU.gl, ult: true, ultId: myU.ultId, text: 'You — ' + myU.name + ' for 18.' },
            { t: 'hit', side: 'b', dmg: 8, crit: false, gl: 'sword', text: 'Rival — Slash for 8.' }];
-      const pHP = Math.max(1, s.pHP - (foe ? 16 : 8)), bHP = Math.max(1, s.bHP - (foe ? 9 : 18));
+      let pHP = Math.max(1, s.pHP - (foe ? 16 : 8)), bHP = Math.max(1, s.bHP - (foe ? 9 : 18));
+      const form = (foe ? foeU : myU).eternal;   // W1553 — Eternal Form strikes no blow: it closes every wound, then the other side acts
+      if (form) {
+        evs[0] = { t: 'eternal', side: foe ? 'b' : 'p', ultId: 'eternal', healed: foe ? s.bMax - s.bHP : s.pMax - s.pHP, hp: foe ? s.bMax : s.pMax, text: '' };
+        pHP = foe ? s.pHP : s.pMax - 8; bHP = foe ? s.bMax - 9 : s.bHP;
+      }
       _pvpAnimateTurn({
         type: 'turn_result', turn: (s.turn || 1) + 1, events: evs, done: false,
-        me:  { alias: 'You', name: 'You', hp: pHP, maxHP: s.pMax, eff: 1, status: s.pS, kit: kit, cd: {}, surge: foe ? 0.4 : 0, ultId: s._ultId, shadows: s._ultShadows },
-        opp: { alias: 'Rival', name: 'Rival', hp: bHP, maxHP: s.bMax, eff: 1, status: s.bS, surge: foe ? 0 : 0.5, ultId: foeId, shadows: 0 },
+        me:  { alias: 'You', name: 'You', hp: pHP, maxHP: s.pMax, eff: 1, status: s.pS, kit: kit, cd: {}, surge: foe ? 0.4 : 0, ultId: form && !foe ? 'verdict' : s._ultId, shadows: s._ultShadows, eternal: !!s._eternal || !!(form && !foe) },
+        opp: { alias: 'Rival', name: 'Rival', hp: bHP, maxHP: s.bMax, eff: 1, status: s.bS, surge: foe ? 0 : 0.5, ultId: form && foe ? 'verdict' : foeId, shadows: 0, eternal: !!s._bEternal || !!(form && foe) },
         you: _pvpYou, phase: 'active', deadlineMs: Date.now() + 45000, youSubmitted: false, oppSubmitted: false, oppConnected: true, ranked: true,
       });
       return foe ? 'opponent ultimate played: ' + foeU.name : 'your ultimate played: ' + myU.name;
@@ -30739,8 +30749,8 @@
       const view = {
         type: 'match_start', phase: 'active', turn: 1, you: _pvpYou, ranked: opts.ranked !== false, deadlineMs: Date.now() + 45000,
         youSubmitted: false, oppSubmitted: false, oppConnected: true,
-        me:  { alias: 'You', name: 'You', hp: 60, maxHP: 60, eff: 1, status: _arBlankStatus(), kit: kit, cd: {}, surge: opts.surge != null ? opts.surge : 0, ultId: opts.ult || 'verdict', shadows: opts.shadows | 0 },   // W1233
-        opp: { alias: opts.opp || 'Rival', name: opts.opp || 'Rival', avatar: opts.oppAvatar || 'avatar-warrior.png', hp: 60, maxHP: 60, eff: 1, status: _arBlankStatus(), surge: opts.foeSurge || 0, ultId: opts.foeUlt || 'starfall', shadows: 0 },
+        me:  { alias: 'You', name: 'You', hp: opts.hp || 60, maxHP: 60, eff: 1, status: _arBlankStatus(), kit: kit, cd: {}, surge: opts.surge != null ? opts.surge : 0, ultId: opts.ult || 'verdict', shadows: opts.shadows | 0 },   // W1233
+        opp: { alias: opts.opp || 'Rival', name: opts.opp || 'Rival', avatar: opts.oppAvatar || 'avatar-warrior.png', hp: opts.foeHp || 60, maxHP: 60, eff: 1, status: _arBlankStatus(), surge: opts.foeSurge || 0, ultId: opts.foeUlt || 'starfall', shadows: 0 },
       };
       try { if (typeof openArena === 'function') openArena(); } catch (_) {}
       _pvpStarted = false; _pvpStartBattle(view);
@@ -39697,6 +39707,9 @@
         { emoji: '', title: 'A cleaner Steps board', description: "Your 100K, 200K or 300K seal sits beside your title again. Boss kill badges now live on your hunter card." },   // W1547
         { emoji: '', title: 'Sleep hunts', description: "On a sleep hunt of several nights, a night that is not in yet now waits instead of counting as missed." },   // W1544
         { emoji: '', title: 'Music button', description: "No music in a fight? Tap the note next to 1x and it starts again. It turns gold when the fight has gone quiet." },   // W1549
+        { emoji: '', title: 'Fairer Echo battles', description: "Echo battles now use your full stats and relic upgrades, and every ultimate at its current strength. Eternal Form works there too." },   // W1553
+        { emoji: '', title: 'Queen', description: "Beat floor 103 and choose your title: The King or Queen." },   // W1552
+        { emoji: '', title: 'Shadowborn', description: "The Shadowborn skin now unlocks at S+ rank. If you already have it, you keep it." },   // W1551
       ],
     },
     '4.0.7': {
@@ -44287,7 +44300,9 @@
       combatant = _pvpBuildMyCombatant();
       const st = combatant.stats || {};
       const statSum = (st.STR | 0) + (st.VIT | 0) + (st.INT | 0) + (st.FOCUS | 0) + (st.WILL | 0) + (st.WLT | 0);
-      combatantSig = (combatant.weaponId || '') + ':' + statSum;
+      // W1553 — the whole fighter, not the stat sum: a new ultimate, shadow, maxed weapon or an even swap of relics left
+      // friends sparring the old Echo until something else changed.
+      combatantSig = [combatant.weaponId || '', statSum, st.STR | 0, st.VIT | 0, st.INT | 0, st.FOCUS | 0, st.WILL | 0, combatant.exeMax ? 1 : 0, combatant.ultId || '', combatant.shadows | 0, combatant.shadowPct || 0].join(':');
     } catch (_) {}
     if (combatant) payload.combatant = combatant;
     const achSig = _publicAchievementsSignature(achievements) + '|' + (arenaTitleId || '') +

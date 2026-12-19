@@ -792,7 +792,7 @@ describe('PUT /v1/users/me/public-profile-summary — combatant / Echo (W440)', 
     expect(res.status).toBe(200);
     const calls = (db as unknown as { _calls: () => { binds: unknown[] }[] })._calls();
     const stored = JSON.parse(String(calls[0].binds[16]));
-    expect(stored.stats.STR).toBe(200);    // clamped to MAX
+    expect(stored.stats.STR).toBe(300);    // clamped to MAX (W1553 — the duel's own ceiling; it was 200)
     expect(stored.stats.VIT).toBe(0);      // negative floored
     expect(stored.stats.FOCUS).toBe(0);    // non-numeric → 0
     expect(stored.avatar).toBe('');        // path-traversal avatar rejected

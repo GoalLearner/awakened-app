@@ -67,7 +67,7 @@ describe('W1233 — the Surge and ultimates in the duel engine', () => {
   it('the numbers mirror the client table (app.js ASCENT_ULTIMATES)', () => {
     const U = C.ULTS;
     expect([U.verdict.power, U.feast.power, U.quicksilver.prio, U.hellfire.fxs[0].mag, U.storm.pierce, U.reaper.exe, U.arise.scale, U.dawnbreaker.fxs[0].mag])
-      .toEqual([2.6, 1.2, 2, 0.11, true, { thr: 0.35, mult: 2.8 }, { per: 0.15, cap: 8 }, -0.3]);
+      .toEqual([2.6, 1.2, 2, 0.14, true, { thr: 0.35, mult: 2.8 }, { per: 0.2, cap: 12 }, -0.3]);
     expect([C.SURGE_DEALT_K, C.SURGE_TAKEN_K]).toEqual([0.9, 1.1]);
   });
 
@@ -83,11 +83,11 @@ describe('W1233 — the Surge and ultimates in the duel engine', () => {
     expect(storm.guard).toBe(1);   // the guard was not spent: the storm never touched it
   });
 
-  it('Arise grows with the marching army, capped at 8', () => {
+  it('Arise grows with the marching army, capped at 12', () => {
     const p = (n: number) => C.ultMoveFor(battle(fighter({ ultId: 'arise', shadows: n }), fighter()), 'p').power;
-    expect(p(0)).toBeCloseTo(2.2);
-    expect(p(4)).toBeCloseTo(2.8);
-    expect(p(30)).toBeCloseTo(2.2 + 0.15 * 8);
+    expect(p(0)).toBeCloseTo(1.4);
+    expect(p(4)).toBeCloseTo(2.2);
+    expect(p(30)).toBeCloseTo(1.4 + 0.2 * 12);
   });
 
   it('the army lifts attack, defense, edge and the health bar, as in the Ascent; bounded at 80%', () => {

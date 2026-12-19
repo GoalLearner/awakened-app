@@ -188,28 +188,41 @@ function _arStruggleMove() { return { id: 'struggle', name: 'Struggle', gl: 'swo
 //    takes, and spends it on the move id 'ultimate'. A combatant carries ultId (an earned one, else its weapon's
 //    Signature), shadows (the marching count, for Arise) and shadowPct (the army's power, as in the Ascent). ──
 const SURGE_DEALT_K = 0.9, SURGE_TAKEN_K = 1.1;
+// W1553 — owner 2026-12-18, after Echo spars with Galilea: "our current ultimates weren't being used". Two reasons: these
+// numbers were still W1233's (app.js retuned them in W1543), and Eternal Form (W1429) was swapped for the Signature in
+// every duel. Both are the app's now, for either side. w1553-echo-parity.test.ts reads app.js and fails if they drift.
+// Two parts of W1543 have no meaning one on one: Dawnbreaker striking every foe, Reaper's refund for a life ended.
+const ETERNAL = { speed: 1.25, atk: 0.10, crit: 1.25, critCap: 0.40, dodge: 0.10 };
 const ULTS = {
   verdict:  { name: 'Sundering Verdict', kind: 'MELEE', style: 'melee', gl: 'sword', power: 2.6, acc: 0.99, cd: 0 },
   starfall: { name: 'Starfall', kind: 'MAGIC', style: 'magic', gl: 'magic', power: 2.6, acc: 0.99, cd: 0 },
   rain:     { name: 'Heartpiercer Rain', kind: 'RANGED', style: 'ranged', gl: 'ranged', power: 2.6, acc: 0.99, cd: 0 },
   feast:    { name: 'Crimson Feast', kind: 'DRAIN', gl: 'magic', power: 1.2, acc: 0.99, cd: 0,
-              fxs: [{ t: 'heal', mag: 0.10, onHit: true }], use: 'selfLow', patience: 3 },
+              fxs: [{ t: 'heal', mag: 0.13, onHit: true }], use: 'selfLow', patience: 3 },
   quicksilver: { name: 'Quicksilver', kind: 'SWIFT', gl: 'dagger', power: 1.6, acc: 0.99, cd: 0, prio: 2,
-              fxs: [{ t: 'dodge', kind: 'quicksilver', mag: 0.25, dur: 2 }] },
+              fxs: [{ t: 'dodge', kind: 'quicksilver', mag: 0.30, dur: 2 }] },
   hellfire: { name: 'Hellfire', kind: 'FIRE', gl: 'burst', power: 1.3, acc: 0.99, cd: 0,
-              fxs: [{ t: 'hellfire', mag: 0.11, dur: 4, onHit: true }] },
-  storm:    { name: 'Storm of Blades', kind: 'BLADES', gl: 'dagger', power: 2.0, acc: 0.99, cd: 0, pierce: true },
+              fxs: [{ t: 'hellfire', mag: 0.14, dur: 4, onHit: true }] },
+  storm:    { name: 'Storm of Blades', kind: 'BLADES', gl: 'dagger', power: 2.1, acc: 0.99, cd: 0, pierce: true },
   worldbreaker: { name: 'Worldbreaker', kind: 'QUAKE', gl: 'shield', power: 1.4, acc: 0.99, cd: 0,
-              fxs: [{ t: 'defDown', kind: 'worldbreak', mag: 0.2, dur: 3, onHit: true }, { t: 'atkDown', kind: 'worldbreak', mag: 0.3, dur: 2, onHit: true }] },
+              fxs: [{ t: 'defDown', kind: 'worldbreak', mag: 0.4, dur: 3, onHit: true }] },
   reaper:   { name: "Reaper's Due", kind: 'EXECUTE', gl: 'sword', power: 1.4, acc: 0.99, cd: 0, exe: { thr: 0.35, mult: 2.8 }, use: 'foeLow', patience: 4 },
-  arise:    { name: 'Arise', kind: 'SHADOWS', gl: 'magic', power: 2.2, acc: 0.99, cd: 0, scale: { per: 0.15, cap: 8 } },
-  dawnbreaker: { name: 'Dawnbreaker', kind: 'WARD', gl: 'shield', power: 1.6, acc: 0.99, cd: 0,
+  arise:    { name: 'Arise', kind: 'SHADOWS', gl: 'magic', power: 1.4, acc: 0.99, cd: 0, scale: { per: 0.2, cap: 12 } },
+  dawnbreaker: { name: 'Dawnbreaker', kind: 'WARD', gl: 'shield', power: 1.2, acc: 0.99, cd: 0,
               fxs: [{ t: 'defUp', kind: 'dawn', mag: -0.3, dur: 2 }, { t: 'atkUp', kind: 'dawn', mag: 0.25, dur: 2 }] },
+  eternal:  { name: 'Eternal Form', kind: 'REBIRTH', gl: 'magic', power: 0, acc: 1, cd: 0, prio: 3, eternal: true,
+              fxs: [{ t: 'eternal' }], use: 'selfDire', patience: 8 },
 };
 const ULT_SIGNATURE = { melee: 'verdict', magic: 'starfall', ranged: 'rain' };
 // Bounds on what a client may claim (the stats are client-trusted the same way): every solo shadow at S rank is
 // ~70%, and a full army is well under 40.
 const SHADOW_PCT_MAX = 80, SHADOWS_MAX = 40;
+// W1553 — the stat ceilings (W1075: a modded client could claim six stats of 200), shared by the published Echo and the
+// duel. They were 120 a stat and 480 in all, set when the top build was 88 and 380. 4.0's "stats multiply relics" and the
+// relic upgrades passed them: on 2026-12-18 Richie was 176 and 646, Galilea 155 and 590, and the scale-down took 26% of
+// Richie and 19% of Galilea, so the stronger hunter entered the ring the weaker one. The best build the game can make is
+// about 225 on one stat and 720 in all (best relic in all 8 slots, maxed, every set, stats at 20).
+const MAX_STAT = 300, MAX_STAT_TOTAL = 1000;
 // An EARNED (non-Signature) ultimate id; anything else fights with its weapon's Signature.
 function ultIdValid(id) { return typeof id === 'string' && Object.prototype.hasOwnProperty.call(ULTS, id) && !ULTS[id].style; }
 function _ultStyle(moves) {
@@ -218,7 +231,9 @@ function _ultStyle(moves) {
 }
 function ultIdFor(sess, side) {
   const id = side === 'p' ? sess.pUltId : sess.bUltId;
-  return ultIdValid(id) ? id : ULT_SIGNATURE[_ultStyle(side === 'p' ? sess.pMoves : sess.bMoves)];
+  // W1553 — Eternal Form once a fight, then the weapon's Signature (app.js _arUltId); never where an app can't draw it
+  const spent = ultIdValid(id) && ULTS[id].eternal && (sess.noEternal || (side === 'p' ? sess.pEternal : sess.bEternal));
+  return (ultIdValid(id) && !spent) ? id : ULT_SIGNATURE[_ultStyle(side === 'p' ? sess.pMoves : sess.bMoves)];
 }
 // The move a side's ultimate is this turn (mirrors app.js _arUltimateFor; Arise grows with that side's army).
 function ultMoveFor(sess, side) {
@@ -233,6 +248,7 @@ function _ultUseNow(sess, side, u) {
   const foe = side === 'p' ? sess.bHP / Math.max(1, sess.bMax) : sess.pHP / Math.max(1, sess.pMax);
   if (u.use === 'selfLow') return self <= 0.6;
   if (u.use === 'foeLow') return foe <= 0.35;
+  if (u.use === 'selfDire') return self <= 0.35;   // W1553 — Eternal Form: nearly beaten
   return true;
 }
 function surgeOf(sess, side) { return (side === 'p' ? sess.pSurge : sess.bSurge) || 0; }
@@ -373,7 +389,7 @@ function _arenaFoePick(sess) {
     typeEff: sess.bEff, rng: sess.rng,
   });
 }
-function _arEdge(sess, side) { return side === 'p' ? (sess.m.player.edge || 0) : (sess.m.bot.edge || 0); }
+function _arEdge(sess, side) { return side === 'p' ? (sess.m.player.edge || 0) * (sess.pEternal ? ETERNAL.speed : 1) : (sess.m.bot.edge || 0) * (sess.bEternal ? ETERNAL.speed : 1); }   // W1553 — Eternal Form is faster
 
 // ── Move execution (verbatim ~7318, with the bAttuned generalization) ──
 function _arExecMove(sess, side, move, events) {
@@ -390,12 +406,13 @@ function _arExecMove(sess, side, move, events) {
     // gets its own attune. Ascent never sets sess.bAttuned, so this stays 1.
     const attuned  = side === 'p' ? sess.pAttuned : (sess.bAttuned != null ? sess.bAttuned : 1);
     const typeEff  = side === 'p' ? sess.pEff : sess.bEff;
-    const baseAtk  = atkBase * _arStatAtkMult(atkS) * attuned;
+    const baseAtk  = atkBase * _arStatAtkMult(atkS) * attuned * ((side === 'p' ? sess.pEternal : sess.bEternal) ? 1 + ETERNAL.atk : 1);   // W1553
     const critCh   = side === 'p' ? sess.pCrit : sess.bCrit;
     const defBase  = (side === 'p' ? sess.m.bot.defense : sess.m.player.defense) || 0;
     const shred    = _arStatArmorShred(defS);
     const takenM   = pierce ? Math.max(1, _arStatTakenMult(defS)) : _arStatTakenMult(defS);
-    const dodge    = pierce ? 0 : Math.min(_DODGE_CAP, _arStatDodge(defS) + _arRangerEvade(side === 'p' ? sess.m.bot : sess.m.player, side === 'p' ? sess.bHP / Math.max(1, sess.bMax) : sess.pHP / Math.max(1, sess.pMax), move.power || 0));   // W529 — ranger passive evasion
+    const dodge    = pierce ? 0 : Math.min(_DODGE_CAP, _arStatDodge(defS) + _arRangerEvade(side === 'p' ? sess.m.bot : sess.m.player, side === 'p' ? sess.bHP / Math.max(1, sess.bMax) : sess.pHP / Math.max(1, sess.pMax), move.power || 0)
+      + ((side === 'p' ? sess.bEternal : sess.pEternal) ? ETERNAL.dodge : 0));   // W529 — ranger passive evasion · W1553 — Eternal Form slips more blows
     const accBonus = side === 'p' ? sess.pAccB : sess.bAccB;
     const maxHPd   = side === 'p' ? sess.bMax : sess.pMax;
     const remBefore = side === 'p' ? sess.bHP : sess.pHP;
@@ -483,6 +500,14 @@ function _arApplyFx(sess, side, fx, events, atkName, defName) {
       _arPushMod(selfS, 'atk', 'focus', _bw, _bd);
       _arPushMod(selfS, 'dotImmune', 'cauterize', 1, 2);
       events.push({ side, t: 'fx', text: atkName + ' raises a bulwark — warded, focused, afflictions cauterized.' }); break;
+    }
+    case 'eternal': {   // W1553 (app.js W1429) — every wound closes, and the form holds to the end of the fight
+      if (side === 'p' ? sess.pEternal : sess.bEternal) break;
+      const max = side === 'p' ? sess.pMax : sess.bMax, cur = side === 'p' ? sess.pHP : sess.bHP;
+      const crit = (c) => Math.min(ETERNAL.critCap, Math.max(c, c * ETERNAL.crit));
+      if (side === 'p') { sess.pHP = max; sess.pEternal = true; sess.pCrit = crit(sess.pCrit); }
+      else { sess.bHP = max; sess.bEternal = true; sess.bCrit = crit(sess.bCrit); }
+      events.push({ side, t: 'eternal', ultId: 'eternal', healed: Math.max(0, Math.round(max - cur)), hp: max, text: atkName + (side === 'p' ? ' take your' : ' takes the') + ' Eternal Form. Every wound closes.' }); break;
     }
     case 'heal': {
       const max = side === 'p' ? sess.pMax : sess.bMax;
@@ -708,7 +733,8 @@ export {
   // constants + tables (for validation + the client cross-check)
   ARENA_MOVE_LIB, WEAPON_MOVES, _WEAPON_ATTUNE, _BATTLE_TURN_CAP, _ATTUNED_MULT,
   // W1233 — the duel's ultimates
-  ULTS, ULT_SIGNATURE, SHADOW_PCT_MAX, SHADOWS_MAX, SURGE_DEALT_K, SURGE_TAKEN_K, ultIdValid, ultIdFor, ultMoveFor, surgeOf,
+  MAX_STAT, MAX_STAT_TOTAL,
+  ULTS, ETERNAL, ULT_SIGNATURE, SHADOW_PCT_MAX, SHADOWS_MAX, SURGE_DEALT_K, SURGE_TAKEN_K, ultIdValid, ultIdFor, ultMoveFor, surgeOf,
   // pure engine (cross-check + Ascent parity)
   _arMulberry32, _arenaCombatProfile, _arenaArchOf, _arenaEffectiveness, _arenaSideOdds,
   _arExecMove, _arApplyFx, _arEndTurn, _arResolveTurn, _arenaPickMove, arenaTakeTurn,
