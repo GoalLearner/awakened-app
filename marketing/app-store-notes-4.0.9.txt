@@ -1,6 +1,10 @@
 === en-US, en-GB, en-AU, en-CA ===
-New drops from S-tier bosses.
+Seven new looks and twelve new backgrounds.
 
+• The Outsiders: seven new looks in your Wardrobe. Four are earned by walking, working out, sleeping and climbing. Three drop from bosses.
+• Bosses drop looks now: D, C and B-rank bosses can drop new looks and backgrounds, and so can Erebus. The odds are on each boss's page.
+• A background for every floor from 101 to 105, and new art for The Summit. Floors you have already beaten count.
+• More to earn: the Ember Dragon for floor 75, the Star Palace for 50 nights of good sleep, and the Frozen Gate for reaching the Kill Wall.
 • GOAT can drop: every S-tier boss, solo or co-op, now has a 1% chance to drop the title GOAT.
 • The Gatewarden's Helm: the Sevenfold Colossus now has a 5% chance to drop it. The Gatewarden still drops it too.
 • Co-op Gates: the Gatewarden is 15% weaker, and Eternal Form now works there.
@@ -10,8 +14,12 @@ New drops from S-tier bosses.
 • Past floor 100 the climb gets steeper: floors 101, 102, 104 and 105 are harder now.
 
 === es-MX ===
-Nuevas recompensas de los jefes de rango S.
+Siete nuevos aspectos y doce nuevos fondos.
 
+• The Outsiders: siete nuevos aspectos en tu guardarropa. Cuatro se ganan caminando, entrenando, durmiendo y subiendo la torre. Tres los dan los jefes.
+• Los jefes ahora dan aspectos: los jefes de rango D, C y B pueden dar nuevos aspectos y fondos, y Erebus también. Las probabilidades están en la página de cada jefe.
+• Un fondo para cada piso del 101 al 105, y nuevo arte para The Summit. Los pisos que ya superaste cuentan.
+• Más por ganar: el Ember Dragon por el piso 75, el Star Palace por 50 noches de buen sueño y el Frozen Gate por llegar al Kill Wall.
 • GOAT puede caer: cada jefe de rango S, en solitario o cooperativo, ahora tiene un 1% de probabilidad de dar el título GOAT.
 • El yelmo del Gatewarden: el Sevenfold Colossus ahora tiene un 5% de probabilidad de darlo. El Gatewarden también lo sigue dando.
 • Portales cooperativos: el Gatewarden es un 15% más débil, y Eternal Form ahora funciona ahí.
@@ -21,8 +29,12 @@ Nuevas recompensas de los jefes de rango S.
 • Después del piso 100 la subida es más dura: los pisos 101, 102, 104 y 105 ahora son más difíciles.
 
 === no ===
-Nye belønninger fra S-bossene.
+Sju nye utseender og tolv nye bakgrunner.
 
+• The Outsiders: sju nye utseender i garderoben. Fire får du ved å gå, trene, sove og klatre. Tre kan droppe fra bosser.
+• Bosser dropper utseender nå: bosser i rang D, C og B kan gi nye utseender og bakgrunner, og det kan Erebus også. Sjansene står på siden til hver boss.
+• En bakgrunn for hver etasje fra 101 til 105, og ny kunst for The Summit. Etasjer du allerede har slått, teller.
+• Mer å oppnå: Ember Dragon for etasje 75, Star Palace for 50 netter med god søvn, og Frozen Gate for å nå Kill Wall.
 • GOAT kan droppe: hver S-boss, alene eller i co-op, har nå 1 % sjanse for å gi tittelen GOAT.
 • Hjelmen til Gatewarden: Sevenfold Colossus har nå 5 % sjanse for å gi den. Gatewarden gir den fortsatt også.
 • Co-op Gates: Gatewarden er 15 % svakere, og Eternal Form virker nå der.
@@ -32,8 +44,12 @@ Nye belønninger fra S-bossene.
 • Etter etasje 100 blir klatringen brattere: etasje 101, 102, 104 og 105 er vanskeligere nå.
 
 === ja ===
-Sランクのボスに新しいドロップ。
+新しいスキン7種と背景12種が登場。
 
+・The Outsiders：ワードローブに新しいスキンが7種。4種はウォーキング、ワークアウト、睡眠、アセントで獲得でき、3種はボスがドロップします。
+・ボスがスキンをドロップ：D・C・Bランクのボスとエレバスが、新しいスキンや背景を落とすようになりました。確率は各ボスのページで確認できます。
+・101階から105階まで、各階に専用の背景が付きました。The Summitの絵も新しくなりました。すでにクリアした階も対象です。
+・獲得できるものが増えました：75階でEmber Dragon、よく眠れた夜50回でStar Palace、Kill Wall到達でFrozen Gate。
 ・GOATがドロップ：ソロでも協力でも、すべてのSランクボスが1%の確率で称号「GOAT」を落とすようになりました。
 ・Gatewardenの兜：Sevenfold Colossusも5%の確率で落とすようになりました。Gatewardenからも引き続き手に入ります。
 ・協力ゲート：Gatewardenが15%弱くなり、Eternal Formが使えるようになりました。

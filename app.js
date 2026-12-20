@@ -157,10 +157,10 @@
   // Single source of truth for the app's marketing version. Bump this
   // when shipping a new TestFlight / App Store build (and add the
   // matching WHATS_NEW entry below).
-  const APP_VERSION = '4.0.10';   // 4.0.10 (W1565, owner 2026-12-20 "Build it this way"): the Outsiders, the floor backgrounds, the boss look drops. 4.0.9 (owner 2026-12-19 "Build when all of this is completed"): S-tier drops, Echo without the Arena, the first day. 4.0.8 (W1546, owner 2026-12-13 "Build it and push to TestFlight"; Apple approved 4.0.7 on 2026-12-13 and closed its train): floor 105, the Architect. 4.0.7 (W1525, Apple approved 4.0.6 on 2026-12-11 and closed its train). 4.0.6 (W1497, Apple approved 4.0.5 on 2026-12-08 and closed its train). 4.0.5 (W1490, owner 2026-12-07 "once all is done raise the version and build 761"): co-op plays like the Ascent (W1488), cheaper E-B relic upgrades (W1489), holiday bosses 2 XP (W1487); 4.0.4 was approved, its train closed. 4.0.4 (W1458, owner 2026-12-05 "yes do a test build"): the battle feel test build (4.0.3 was approved, its train closed). 4.0.3 (W1453, owner 2026-12-04 "add the star prompt"): Apple's star sheet in the iOS app. 4.0.2 (W1448, owner 2026-12-04 "Yes build" 727 as 4.0.2): floor 103 eased, the Collection Log counts all 75 relics. 4.0.1 (W1432): floor 103, Eternal Form, the Ascent's music on by default. 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
+  const APP_VERSION = '4.0.9';   // 4.0.9 (W1565, owner 2026-12-20 "Build it this way"): the Outsiders, the floor backgrounds, the boss look drops. 4.0.9 (owner 2026-12-19 "Build when all of this is completed"): S-tier drops, Echo without the Arena, the first day. 4.0.8 (W1546, owner 2026-12-13 "Build it and push to TestFlight"; Apple approved 4.0.7 on 2026-12-13 and closed its train): floor 105, the Architect. 4.0.7 (W1525, Apple approved 4.0.6 on 2026-12-11 and closed its train). 4.0.6 (W1497, Apple approved 4.0.5 on 2026-12-08 and closed its train). 4.0.5 (W1490, owner 2026-12-07 "once all is done raise the version and build 761"): co-op plays like the Ascent (W1488), cheaper E-B relic upgrades (W1489), holiday bosses 2 XP (W1487); 4.0.4 was approved, its train closed. 4.0.4 (W1458, owner 2026-12-05 "yes do a test build"): the battle feel test build (4.0.3 was approved, its train closed). 4.0.3 (W1453, owner 2026-12-04 "add the star prompt"): Apple's star sheet in the iOS app. 4.0.2 (W1448, owner 2026-12-04 "Yes build" 727 as 4.0.2): floor 103 eased, the Collection Log counts all 75 relics. 4.0.1 (W1432): floor 103, Eternal Form, the Ascent's music on by default. 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.10-w1565';   // 4.0.10
+  const APP_BUILD_TAG = '4.0.9-w1565';   // 4.0.9
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -39965,19 +39965,14 @@
     // W1532 — 4.0.7: floor 104 leads (owner 2026-12-11), then every boss's own music, the living bosses past 100, floor
     // 103's new title name, and the Steps board's titles. Floor 104's only reward is the title pair (owner: no drop, no background).
     // W1560 — 4.0.9: the S-tier drops lead (owner 2026-12-19), then Echo battles on their own, the burning tower, the music button.
-    // W1565 — 4.0.10: the owner's own art. The looks lead, then the drops, then the floors.
-    '4.0.10': {
+    // W1565 — still 4.0.9 (owner 2026-12-20 "no keep it 4.0.9"): the owner's own art. The looks lead, then the drops, then the floors.
+    '4.0.9': {
       subtitle: 'Seven new looks. Twelve new backgrounds.',
       items: [
         { emoji: '', title: 'The Outsiders', description: "Seven new looks in your Wardrobe. Four are earned by walking, training, sleeping and climbing. Three drop from bosses." },
         { emoji: '', title: 'Bosses drop looks now', description: "C, B and D-rank bosses can drop new looks and backgrounds, and so can Erebus. The odds are on each boss's page." },
         { emoji: '', title: 'A background for every floor past 100', description: "Floors 101 to 105 each have their own, and The Summit has new art. Floors you have already beaten count." },
         { emoji: '', title: 'More to earn', description: "The Ember Dragon for floor 75, the Star Palace for 50 nights of good sleep, and the Frozen Gate for a place on the Kill Wall." },
-      ],
-    },
-    '4.0.9': {
-      subtitle: 'New drops from S-tier bosses.',
-      items: [
         { emoji: '', title: 'GOAT can drop', description: "Every S-tier boss, solo or co-op, now has a 1% chance to drop the title GOAT. It has a goat beside it too." },   // W1559
         { emoji: '', title: "The Gatewarden’s Helm", description: "The Sevenfold Colossus now has a 5% chance to drop it. The Gatewarden still drops it too." },   // W1559
         { emoji: '', title: 'A steeper climb past 100', description: "Floors 101, 102 and 104 are harder now, and so is the Architect on 105. Floors you have already beaten stay beaten." },   // W1562, W1564
