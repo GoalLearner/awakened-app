@@ -79,7 +79,7 @@ async function intoFight(page: Page, floor: number) {
   if (await page.locator('#arena-body .pkb2-intro').count()) await page.locator('#arena-body .pkb2-intro').click();
   await ready(page);
 }
-const ready = (page: Page) => expect(page.locator('#arena-body .ar-bmoves:not(.lock) [data-ar="move"]').first()).toBeVisible({ timeout: 15_000 });
+const ready = (page: Page, timeout = 15_000) => expect(page.locator('#arena-body .ar-bmoves:not(.lock) [data-ar="move"]').first()).toBeVisible({ timeout });
 const tapMove = (page: Page) => page.locator('#arena-body .pkb-moves .ar-bmoves:not(.lock) [data-ar="move"]').first().click();
 const shot = async (page: Page, name: string) => { if (SHOTS) await page.screenshot({ path: SHOTS + '/' + name + '.png' }); };
 const keepTrading = (page: Page) => page.evaluate(() => {
@@ -414,7 +414,7 @@ test.describe('Beyond the Summit in Rive @390x844 touch', () => {
       }
       await keepTrading(page);
       await tapMove(page);
-      await ready(page);
+      await ready(page, 30_000);   // floor 102's three heads answer in turn: 13 to 15 s at 1x (measured 2026-12-20)
       expect(errs.filter((e) => /rive|wasm/i.test(e))).toEqual([]);
     });
   }

@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.9';   // 4.0.9 (owner 2026-12-19 "Build when all of this is completed"): S-tier drops, Echo without the Arena, the first day. 4.0.8 (W1546, owner 2026-12-13 "Build it and push to TestFlight"; Apple approved 4.0.7 on 2026-12-13 and closed its train): floor 105, the Architect. 4.0.7 (W1525, Apple approved 4.0.6 on 2026-12-11 and closed its train). 4.0.6 (W1497, Apple approved 4.0.5 on 2026-12-08 and closed its train). 4.0.5 (W1490, owner 2026-12-07 "once all is done raise the version and build 761"): co-op plays like the Ascent (W1488), cheaper E-B relic upgrades (W1489), holiday bosses 2 XP (W1487); 4.0.4 was approved, its train closed. 4.0.4 (W1458, owner 2026-12-05 "yes do a test build"): the battle feel test build (4.0.3 was approved, its train closed). 4.0.3 (W1453, owner 2026-12-04 "add the star prompt"): Apple's star sheet in the iOS app. 4.0.2 (W1448, owner 2026-12-04 "Yes build" 727 as 4.0.2): floor 103 eased, the Collection Log counts all 75 relics. 4.0.1 (W1432): floor 103, Eternal Form, the Ascent's music on by default. 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.9-w1561';   // 4.0.9
+  const APP_BUILD_TAG = '4.0.9-w1562';   // 4.0.9
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -15349,6 +15349,7 @@
   let ARCHI_SPAWN_EVERY = 3;               // a Construct every 3 turns while the Foundry stands (the first on turn 3)
   let ARCHI_FORM_POWER = 1.17;             // Acts II-III (W1545 sim, the owner's hunter: 9.5% with Eternal Form, n 1,000): a third of floor 100's power x this, split by each form's shares
   let ARCHI_CROWN_DEF = 6.0;               // the Crown's one bar is set by this share (whatever form it opens in)
+  let ARCHI_HP = 1.05;                     // W1562 — owner 2026-12-19, after beating him: "slightly stronger 5% tankier": his own bar in every act (the Architect, the Crown, Burning) x this; never the Foundry, a Construct or the Frame, and the shown power does not move
   let ARCHI_FORM_EVERY = 3;                // the Crown changes form every 3 turns (not while it is locked)
   let ARCHI_FRAME_DOWN = 2, ARCHI_FRAME_RISE = 0.6;   // the Frame stays down 2 turns, then rises on 60% of its bar, burning
   let ARCHI_BURN_AT = 0.25;                // the Crown at 25%: Act III
@@ -15375,7 +15376,7 @@
   function _archiSet(k, v) {
     switch (k) {
       case 'ARCHI_POWER': ARCHI_POWER = v; break; case 'ARCHI_DEFM': ARCHI_DEFM = v.slice(); break; case 'ARCHI_ATKM': ARCHI_ATKM = v.slice(); break;
-      case 'ARCHI_SPAWN_EVERY': ARCHI_SPAWN_EVERY = v; break; case 'ARCHI_FORM_POWER': ARCHI_FORM_POWER = v; break; case 'ARCHI_CROWN_DEF': ARCHI_CROWN_DEF = v; break;
+      case 'ARCHI_SPAWN_EVERY': ARCHI_SPAWN_EVERY = v; break; case 'ARCHI_FORM_POWER': ARCHI_FORM_POWER = v; break; case 'ARCHI_CROWN_DEF': ARCHI_CROWN_DEF = v; break; case 'ARCHI_HP': ARCHI_HP = v; break;
       case 'ARCHI_FORM_EVERY': ARCHI_FORM_EVERY = v; break; case 'ARCHI_FRAME_DOWN': ARCHI_FRAME_DOWN = v; break; case 'ARCHI_FRAME_RISE': ARCHI_FRAME_RISE = v; break;
       case 'ARCHI_BURN_AT': ARCHI_BURN_AT = v; break; case 'ARCHI_GROW': ARCHI_GROW = v; break; case 'ARCHI_MEND': ARCHI_MEND = v; break;
       case 'ARCHI_DOT': ARCHI_DOT = v; break; case 'ARCHI_TURN_CAP': ARCHI_TURN_CAP = v; break; case 'ARCHI_SHOW': ARCHI_SHOW = v; break;
@@ -15417,7 +15418,7 @@
       const base = base0 * (ARCHI_SHARES[i] || 1), per = base / 3;
       const attack = per * a.atk * ARCHI_ATKM[i], defense = per * a.def * ARCHI_DEFM[i], edge = per * a.edge;
       return { name: d.name, rankLabel: 'S', archetype: a.label, archKey: d.arch, kit: d.kit.slice(), art: d.art, rage: d.rage, fall: d.fall, duoKey: d.key, duoIdx: i,
-        attack, defense, edge, power: attack + defense + edge, floor: ASCENT_ARCHI_FLOOR, isBoss: true, isBot: true, alchKey: i === 0, archiKey: d.key };
+        attack, defense, edge, power: attack + defense + edge, floor: ASCENT_ARCHI_FLOOR, isBoss: true, isBot: true, alchKey: i === 0, archiKey: d.key, hpMul: i === 0 ? ARCHI_HP : 1 };
     });
     const sum = (k) => members.reduce((t, m) => t + m[k], 0);
     members.forEach((m) => { m.outPow = sum('power'); });   // the one-hit cliff reads the three together
@@ -15434,7 +15435,7 @@
     const attack = per * F.atk * g, defense = per * F.def, edge = per * F.edge * g;
     return { name: F.key === 'frame' ? F.name : b.name, taunt: b.taunt, rankLabel: 'S', archetype: F.arch ? a.label : F.name, archKey: F.arch || 'aggressor', kit: F.kit.slice(),
       attack, defense, edge, power: attack + defense + edge, floor: ASCENT_ARCHI_FLOOR, isBoss: true, isBot: true,
-      isAlchForm: true, form: F.name, formTag: F.tag || F.name, formKey: F.key, art: F.art || '', archiKey: F.key, kind: F.arch ? a.label : '' };
+      isAlchForm: true, form: F.name, formTag: F.tag || F.name, formKey: F.key, art: F.art || '', archiKey: F.key, kind: F.arch ? a.label : '', hpMul: F.key === 'frame' ? 1 : ARCHI_HP };
   }
   // Act III's builder for the form engine (sess._jugg.build): Burning, grown by the act's turns.
   function _ascentArchiBurn() { return _ascentArchiPart(ARCHI_BURN, { grow: 0 }); }
@@ -16416,7 +16417,7 @@
     trickster:   ['arrowvolley', 'snapshot', 'tumble', 'flamearrow'],
     balanced:    ['slash', 'guard', 'focus', 'lunge'],
   };
-  function _arenaMaxHP(c) { return Math.max(20, Math.round(_HP_BASE + (c.defense || 0) * _HP_PER_DEF)); }
+  function _arenaMaxHP(c) { return Math.max(20, Math.round((_HP_BASE + (c.defense || 0) * _HP_PER_DEF) * (c.hpMul || 1))); }   // W1562 — hpMul: only the Architect carries one
   function _arBlankStatus() { return { mods: [], stun: 0, guard: 0 }; }
   function _arClamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
   // W233 unified stacking: SAME kind → refresh (dur=max, strongest mag — never
@@ -16820,7 +16821,7 @@
       sess.eff = _arenaEffectiveness(sess.playerArch, crown.archKey); sess.pEff = sess.eff.mult;
       sess.bEff = _arenaEffectiveness(crown.archKey, sess.playerArch).mult;
       sess.bCrit = _arenaSideOdds(crown).crit; sess.bAccB = _arAccBonusOf(crown);
-      sess.bMax = _arenaMaxHP({ defense: _ascentFloorPower(ASCENT_FLOORS) * ARCHI_FORM_POWER / 3 * ARCHI_CROWN_DEF }); sess.bHP = sess.bMax;
+      sess.bMax = _arenaMaxHP({ defense: _ascentFloorPower(ASCENT_FLOORS) * ARCHI_FORM_POWER / 3 * ARCHI_CROWN_DEF, hpMul: ARCHI_HP }); sess.bHP = sess.bMax;
       sess.bS = _arBlankStatus(); sess.bcd = {}; sess._bNext = null;
       sess.bMoves = _arDuoKit(crown);
       sess.foes = [{ dead: false, enraged: false }, _arFoeSlot(sess, frame)];
@@ -17377,7 +17378,7 @@
       const takenM   = pierce ? Math.max(1, _arStatTakenMult(defS)) : _arStatTakenMult(defS);
       const dodge    = pierce ? 0 : _arDodgeOf(sess, side, move);   // W529 — ranger passive evasion · W1429 — Eternal Form slips more blows
       const accBonus = side === 'p' ? sess.pAccB : sess.bAccB;   // W233 — normalized edgeShare, scale-invariant
-      const maxHPd   = side === 'p' ? sess.bMax : sess.pMax;
+      const maxHPd   = side === 'p' ? sess.bMax / (sess.m.bot.hpMul || 1) : sess.pMax;   // W1562 — a hit is a share of the bar, so a longer bar alone changes nothing: against hpMul the hits stay the size they were
       const remBefore = side === 'p' ? sess.bHP : sess.pHP;
       const hits = move.hits || 1;
       // W753 — EXECUTE moves: bonus damage while the DEFENDER is already deep in
@@ -17386,7 +17387,7 @@
       // still bounded by the anti-one-shot cap below, so it can never delete a
       // healthy bar — it's a FINISHING tool, pairing with the W752 "It Breaks"
       // phase + finisher presentation.
-      const exeM = (move.exe && remBefore / Math.max(1, maxHPd) <= move.exe.thr) ? move.exe.mult : 1;
+      const exeM = (move.exe && remBefore / Math.max(1, side === 'p' ? sess.bMax : sess.pMax) <= move.exe.thr) ? move.exe.mult : 1;
       let total = 0, anyLanded = false, anyCrit = false, missed = 0, dodged = 0, guardUsed = false;
       for (let h = 0; h < hits; h++) {
         const acc = Math.min(0.99, (move.acc != null ? move.acc : 1) + accBonus + _arStatAcc(atkS));   // W1348 — blind
@@ -17526,7 +17527,7 @@
   function _arEndTurn(sess, events, only) {   // W1344 — only 'b': the duo's second monster ticks alone
     (only === 'b' ? ['b'] : ['p', 'b']).forEach((side) => {
       const S = side === 'p' ? sess.pS : sess.bS;
-      const max = side === 'p' ? sess.pMax : sess.bMax;
+      const max = side === 'p' ? sess.pMax : sess.bMax / (sess.m.bot.hpMul || 1);   // W1562 — burns too
       // W233 — global DoT intake cap: if this fighter's scheduled ticks exceed
       // _DOT_INTAKE_CAP × maxHP, scale every tick proportionally (appliers are
       // credited their scaled share, so the timeout tally matches HP lost).
@@ -19701,7 +19702,7 @@
                            if (o.DRAGON_LOOK) ASCENT_DRAGON_LOOK = o.DRAGON_LOOK;
                            if (o.ALCH_POWER != null) ALCH_POWER = o.ALCH_POWER; if (o.ALCH_SHARES) ALCH_SHARES = o.ALCH_SHARES.slice(); if (o.ALCH_ENRAGE_ATK != null) ALCH_ENRAGE_ATK = o.ALCH_ENRAGE_ATK; if (o.ALCH_ENRAGE_EDGE != null) ALCH_ENRAGE_EDGE = o.ALCH_ENRAGE_EDGE;   // W1525
                            if (o.ALCH_BRUTE_DEF != null) ALCH_BRUTE_DEF = o.ALCH_BRUTE_DEF; if (o.ALCH_BRUTE_CLIFF != null) ALCH_BRUTE_CLIFF = o.ALCH_BRUTE_CLIFF; if (o.ALCH_SHOW != null) ALCH_SHOW = o.ALCH_SHOW; if (o.ALCH_FORM_POWER != null) ALCH_FORM_POWER = o.ALCH_FORM_POWER; if (o.ALCH_DOT != null) ALCH_DOT = o.ALCH_DOT; if (o.ALCH_FLAIL_PCT != null) ALCH_FLAIL_PCT = o.ALCH_FLAIL_PCT;
-                           ['ARCHI_POWER', 'ARCHI_SPAWN_EVERY', 'ARCHI_FORM_POWER', 'ARCHI_CROWN_DEF', 'ARCHI_FORM_EVERY', 'ARCHI_FRAME_DOWN', 'ARCHI_FRAME_RISE', 'ARCHI_BURN_AT', 'ARCHI_GROW', 'ARCHI_MEND', 'ARCHI_DOT', 'ARCHI_TURN_CAP', 'ARCHI_SHOW'].forEach((k) => { if (o[k] != null) _archiSet(k, o[k]); });   // W1545
+                           ['ARCHI_POWER', 'ARCHI_SPAWN_EVERY', 'ARCHI_FORM_POWER', 'ARCHI_CROWN_DEF', 'ARCHI_FORM_EVERY', 'ARCHI_FRAME_DOWN', 'ARCHI_FRAME_RISE', 'ARCHI_BURN_AT', 'ARCHI_GROW', 'ARCHI_MEND', 'ARCHI_DOT', 'ARCHI_TURN_CAP', 'ARCHI_SHOW', 'ARCHI_HP'].forEach((k) => { if (o[k] != null) _archiSet(k, o[k]); });   // W1545
                            if (o.ARCHI_SHARES) ARCHI_SHARES = o.ARCHI_SHARES.slice(); if (o.ARCHI_DEFM) ARCHI_DEFM = o.ARCHI_DEFM.slice(); if (o.ARCHI_ATKM) ARCHI_ATKM = o.ARCHI_ATKM.slice(); if (o.ARCHI_CROWNS) ARCHI_CROWNS = o.ARCHI_CROWNS.map((F) => Object.assign({}, F, { kit: F.kit.slice() })); if (o.ARCHI_FRAME) ARCHI_FRAME = Object.assign({}, o.ARCHI_FRAME); if (o.ARCHI_BURN) ARCHI_BURN = Object.assign({}, o.ARCHI_BURN);
                            if (o.ARCHI_KITS) o.ARCHI_KITS.forEach((k, i) => { if (k && ASCENT_ARCHI[i]) ASCENT_ARCHI[i].kit = k.slice(); });
                            if (o.ALCH_TURN_CAP != null) ALCH_TURN_CAP = o.ALCH_TURN_CAP; if (o.VENOM_PCT != null) VENOM_PCT = o.VENOM_PCT; if (o.VENOM_DUR != null) VENOM_DUR = o.VENOM_DUR;

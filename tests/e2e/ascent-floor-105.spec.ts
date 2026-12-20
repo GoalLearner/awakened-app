@@ -347,3 +347,40 @@ test('W1545 — floor 105 on the screen: his lines, the Construct cast, the floo
   expect(await sess(page, 'Arena._live.cine().nodes')).toBe(0);
   expect(errs).toEqual([]);
 });
+
+test('W1562 — the Architect is 5% tankier: his own bar in all three acts, and nothing else', async ({ page }) => {
+  await boot(page, 104);
+  const r = await page.evaluate(() => {
+    const AR = (window as any).Arena;
+    const run = (hp: number | null) => {
+      if (hp != null) AR._battle.tune({ ARCHI_HP: hp });
+      const m = AR.matchup(105), s = AR._battle.start(m, 21), out: Record<string, number> = { shown: m.bot.power };
+      const mv = () => s.pMoves.find((x: any) => (x.power || 0) > 0).id;
+      // one blow at 1e7 attack on the loaded slot, foes calm and the hunter whole, until the act turns
+      const until = (act: number, ready: () => void) => {
+        for (let k = 0; k < 30 && s._alch.act < act; k++) {
+          (s.foes || []).forEach((sl: any) => { if (sl.bot) sl.bot.attack = 1; }); s.m.bot.attack = 1; s.pHP = s.pMax; s.pS.stun = 0;
+          AR.setTarget(s, 0); ready(); s.bS.guard = 0; s.bS.mods = [];
+          const a = s.m.player.attack; s.m.player.attack = 1e7; AR._battle.turn(s, mv()); s.m.player.attack = a;
+        }
+      };
+      const h0 = s.bHP, burn = () => { s.bS.mods = [{ k: 'dot', kind: 'burn', mag: 0.05, dur: 1, src: 'p' }]; };
+      s.foes.forEach((sl: any) => { if (sl.bot) sl.bot.attack = 1; }); s.m.bot.attack = 1; burn();
+      const ev = AR._battle.turn(s, mv());   // the same seed, so the same blow: it costs him the same health either way
+      out.blow = (ev.find((e: any) => e.side === 'p' && e.t === 'hit') || {}).dmg || 0; out.burn = (ev.find((e: any) => e.side === 'p' && e.t === 'dot') || {}).dmg || 0; out.lost = h0 - s.foes[0].bHP;
+      out.architect = s.foes[0].bMax; out.foundry = s.foes[1].bMax; out.construct = s.foes[2].bMax;
+      until(2, () => { s.bHP = 1; });
+      out.crown = s.foes[0].bMax; out.frame = s.foes[1].bMax;
+      until(3, () => { s.bHP = Math.round(s.bMax * 0.25) + 1; });
+      out.burning = s.bMax; out.act = s._alch.act;
+      return out;
+    };
+    const now = run(null), before = run(1);
+    AR._battle.tune({ ARCHI_HP: 1.05 });
+    return { now, before };
+  });
+  expect([r.now.act, r.before.act]).toEqual([3, 3]);
+  for (const k of ['architect', 'crown', 'burning']) expect(r.now[k] / r.before[k], k).toBeCloseTo(1.05, 2);
+  expect(r.now.blow).toBeGreaterThan(0); expect(r.now.burn).toBeGreaterThan(0);
+  for (const k of ['foundry', 'construct', 'frame', 'shown', 'blow', 'burn']) expect(r.now[k], k).toBe(r.before[k]);
+});
