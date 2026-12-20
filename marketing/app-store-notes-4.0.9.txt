@@ -1,0 +1,43 @@
+=== en-US, en-GB, en-AU, en-CA ===
+New drops from S-tier bosses.
+
+• GOAT can drop: every S-tier boss, solo or co-op, now has a 1% chance to drop the title GOAT.
+• The Gatewarden's Helm: the Sevenfold Colossus now has a 5% chance to drop it. The Gatewarden still drops it too.
+• Co-op Gates: the Gatewarden is 15% weaker, and Eternal Form now works there.
+• Echo battles open from a friend's card, and the results show how the fight went.
+• Tap the note in an Ascent fight to turn the music off or on.
+• The title Final Boss now wears the Architect's own tower, on fire.
+• The Architect on floor 105 is a little tougher.
+
+=== es-MX ===
+Nuevas recompensas de los jefes de rango S.
+
+• GOAT puede caer: cada jefe de rango S, en solitario o cooperativo, ahora tiene un 1% de probabilidad de dar el título GOAT.
+• El yelmo del Gatewarden: el Sevenfold Colossus ahora tiene un 5% de probabilidad de darlo. El Gatewarden también lo sigue dando.
+• Portales cooperativos: el Gatewarden es un 15% más débil, y Eternal Form ahora funciona ahí.
+• Las batallas de Eco se abren desde la tarjeta de un amigo, y los resultados muestran cómo fue la pelea.
+• Toca la nota en una pelea del Ascenso para apagar o encender la música.
+• El título Final Boss ahora lleva la torre del Arquitecto en llamas.
+• El Arquitecto del piso 105 es un poco más resistente.
+
+=== no ===
+Nye belønninger fra S-bossene.
+
+• GOAT kan droppe: hver S-boss, alene eller i co-op, har nå 1 % sjanse for å gi tittelen GOAT.
+• Hjelmen til Gatewarden: Sevenfold Colossus har nå 5 % sjanse for å gi den. Gatewarden gir den fortsatt også.
+• Co-op Gates: Gatewarden er 15 % svakere, og Eternal Form virker nå der.
+• Echo-kamper åpnes fra kortet til en venn, og resultatet viser hvordan kampen gikk.
+• Trykk på noten i en Ascent-kamp for å slå musikken av eller på.
+• Tittelen Final Boss bærer nå Arkitektens eget tårn i flammer.
+• Arkitekten i etasje 105 tåler litt mer.
+
+=== ja ===
+Sランクのボスに新しいドロップ。
+
+・GOATがドロップ：ソロでも協力でも、すべてのSランクボスが1%の確率で称号「GOAT」を落とすようになりました。
+・Gatewardenの兜：Sevenfold Colossusも5%の確率で落とすようになりました。Gatewardenからも引き続き手に入ります。
+・協力ゲート：Gatewardenが15%弱くなり、Eternal Formが使えるようになりました。
+・Echoバトルはフレンドのカードから始められ、結果画面で戦いの内容を確認できます。
+・アセントの戦闘中に音符をタップすると、音楽のオン・オフを切り替えられます。
+・称号「Final Boss」に、燃え上がる建築家の塔が付きました。
+・105階の建築家が少し手ごわくなりました。
