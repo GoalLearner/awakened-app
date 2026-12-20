@@ -243,6 +243,7 @@ test.describe('the Outsiders and the look drops (W1565)', () => {
     }
     if (SHOTS) {
       await page.waitForTimeout(2500); await page.screenshot({ path: SHOTS + '/board-1.png' });
+      await sheet.locator('.lb-rank-row').filter({ hasText: /tal/i }).evaluate((e) => e.scrollIntoView({ block: 'center' })); await page.waitForTimeout(700); await page.screenshot({ path: SHOTS + '/board-mid.png' });
       await sheet.locator('.lb-rank-row').filter({ hasText: /juno/i }).scrollIntoViewIfNeeded(); await page.waitForTimeout(700); await page.screenshot({ path: SHOTS + '/board-2.png' });
     }
   });

@@ -103,7 +103,7 @@ test.describe('The Wardrobe, two tabs (W1098)', () => {
     // locked → the condition, not a shop
     await sh.locator('[data-sk="stardust"]').click();
     await expect(sh.locator('.wx-dt.open .wx-ms-c').nth(6)).toHaveText('Walk 1,000,000 steps');   // W1132 — the Shadowborn's page comes first
-    expect(await page.evaluate(() => (window as any).__wx.state())).toMatchObject({ detail: 'sk', pages: 16 });   // 7 of the eight + the Rising's 9
+    expect(await page.evaluate(() => (window as any).__wx.state())).toMatchObject({ detail: 'sk', pages: 23 });   // 7 of the eight + the Rising's 9 + the Outsiders' 7 (W1565)
     await sh.locator('.wx-dt-x').click();
     await expect(sh.locator('.wx-dt.open')).toHaveCount(0);
     // owned → worn
@@ -129,7 +129,7 @@ test.describe('The Wardrobe, two tabs (W1098)', () => {
     expect(await page.evaluate(() => (window as any).__wx.state().bg)).toBe('bg-founder');
     // a locked one explains itself instead
     await sh.locator('[data-bg="bg-floor100"]').click();
-    await expect(sh.locator('.wx-dt.open .wx-ms-c').first()).toHaveText('Clear Floor 100 of the Ascent');
+    await expect(sh.locator('.wx-dt.open .wx-ms-c', { hasText: 'Clear Floor 100 of the Ascent' })).toBeInViewport();   // W1565 — the Floor 75 page sits before it
   });
 });
 
