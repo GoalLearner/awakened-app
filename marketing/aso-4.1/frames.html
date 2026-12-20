@@ -31,6 +31,11 @@
   .sub { margin-top: 44px; font: 800 38px/1 'JetBrains Mono', monospace; letter-spacing: .26em; text-transform: uppercase; color: rgba(255,255,255,.92);
     text-shadow: 0 2px 4px rgba(0,0,0,.95), 0 0 24px rgba(0,0,0,.9), 0 0 48px rgba(0,0,0,.8); }
   .sub b { color: #f5b842; font-weight: 800; }
+  /* 2026-12-19 — owner: say "free" up front. A chip, big enough to read in a search result; the words stay "Free to play"
+     (skins are sold), never "no subscription" while the Premium products are still listed on the store page. */
+  .free { display: table; margin: 40px auto 0; padding: 22px 46px 20px; border-radius: 22px; background: #f5b842; color: #14101f;
+    font: 800 62px/1 'JetBrains Mono', monospace; letter-spacing: .1em; text-transform: uppercase; box-shadow: 0 14px 34px rgba(0,0,0,.6); }
+  .free + .sub { margin-top: 40px; }
   .sub i { font-style: normal; color: rgba(255,255,255,.4); padding: 0 .5em; }
 
   .phone { position: absolute; padding: 22px; z-index: 3; background: #15141b;
@@ -60,7 +65,7 @@
   // `k` with its top-left at frame (lx, ly). Headline words stay the tested ones (walking RPG / step counter / boss).
   const FRAMES = [
     { shot: 'hunts', art: 'the-steel-wolf', pos: 'center 30%',
-      h: 'Your steps<br>slay <em>bosses</em>.', sub: '<b>Free</b><i>·</i>No watch needed',
+      h: 'Your steps<br>slay <em>bosses</em>.', free: 'Free to play', sub: 'No watch needed',
       lift: { x: 62, y: 1080, w: 1196, h: 270, k: 1.04 } },
     { shot: 'battle', art: 'the-crossroads-hound', pos: 'center 40%',
       h: 'Walk more.<br>Hit <em>harder</em>.', sub: 'Turn-based <b>boss battles</b>',
@@ -75,7 +80,7 @@
       h: 'Hunt with<br><em>friends</em>.', sub: 'Walk <b>with friends</b>',
       lift: { x: 50, y: 1870, w: 1220, h: 300, k: 1.0 } },
     { shot: 'tower', art: 'the-ascendant-colossus', pos: 'center 30%',
-      h: 'Climb the<br><em>Tower</em>.', sub: 'The Ascent<i>·</i><b>100</b> floors',
+      h: 'Climb the<br><em>Tower</em>.', sub: 'The Ascent<i>·</i><b>105</b> floors',
       lift: { x: 54, y: 328, w: 1136, h: 1312, k: 0.82 } },
     { shot: 'ledger', art: 'the-unending-road', pos: 'center 40%',
       h: 'Every step<br><em>counts</em>.', sub: 'Steps<i>·</i>Sleep<i>·</i>Stairs',
@@ -122,7 +127,7 @@
     pre(ART + f.art + '.png');
     card.appendChild(el('div', 'art', `background-image:url(${ART}${f.art}.png);background-position:${f.pos}`));
     card.appendChild(el('div', 'shade'));
-    card.appendChild(el('div', 'copy', '', `<h1>${f.h}</h1><div class="sub">${f.sub}</div>`));
+    card.appendChild(el('div', 'copy', '', `<h1>${f.h}</h1>${f.free ? `<div class="free">${f.free}</div>` : ''}<div class="sub">${f.sub}</div>`));
     phone(card, f.shot, PH.x, PH.y, PH.w);   // bigger than its words need, running off the bottom edge
     if (f.lift) { pre(RAW + f.shot + '.png'); lift(card, f.shot, f.lift); }
     strip.appendChild(card);

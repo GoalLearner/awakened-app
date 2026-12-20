@@ -3115,7 +3115,7 @@ test.describe('AC · Onboarding v4 (W936 → W1050)', () => {
     await expect(strikeOne).not.toHaveClass(/is-off/, { timeout: 8_000 });
     await expect(page.locator('#cn-steps7')).toHaveText('13,204');
     await expect(line).toHaveText('That is six Steel Wolves.');
-    await expect(heads).toHaveCount(7);
+    await expect(heads).toHaveCount(5);
     await expect(part).toHaveCount(1);
     expect(await part.evaluate((e) => (e as HTMLElement).style.getPropertyValue('--ob4-f'))).toBe('60%');   // 1,204 of 2,000
     await expect(strikeOne).toHaveText('Strike one');
@@ -3142,10 +3142,10 @@ test.describe('AC · Onboarding v4 (W936 → W1050)', () => {
     await expect(heads).toHaveCount(1);
     await expect(part).toHaveCount(0);
 
-    // More than seven do not fit: seven heads and the count.
+    // More than seven do not fit: five heads and the count (W1558: seven and the count ran off the edge).
     await show(20500, 9000);
     await expect(line).toHaveText('That is ten Steel Wolves.');
-    await expect(heads).toHaveCount(7);
+    await expect(heads).toHaveCount(5);
     await expect(page.locator(OB + ' .ob4-wolves .ob4-num')).toHaveText('×10');
   });
 

@@ -18,7 +18,7 @@ const ROOT = join(HERE, '..', '..');
 const IPAD = process.argv.includes('--ipad');   // node marketing/aso-4.1/frames.mjs --ipad -> out/frames/ipad-13/<nn>.png 2064×2752
 const OUT = IPAD ? join(HERE, 'out', 'frames', 'ipad-13') : join(HERE, 'out', 'frames');
 const FW = IPAD ? 2064 : 1320, FH = IPAD ? 2752 : 2868;
-const PORT = 8093;
+const PORT = Number(process.env.PORT || 8093);
 const SIZES = IPAD ? [] : [['6.5-inch', 1284, 2778], ['6.3-inch', 1206, 2622]];
 const sharp = createRequire(import.meta.url)(join(ROOT, 'node_modules', 'sharp'));
 

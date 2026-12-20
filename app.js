@@ -2764,6 +2764,10 @@
       // W1038 — on a hunter's first day the sheet rises for a FIRST kill only; so does the phone.
       if (_newHunterQuiet() && _rhKillsEver() > 0) out.hold = today;
       out.seen = _rhSeen();
+      // W1558 — a hunter's FIRST hunt is the one setup starts for them ("Walk 1,360 more today and it is beaten tonight"), and
+      // a running hunt is one the watcher never mentions. They walked it and the phone said nothing. Until the first kill,
+      // a running hunt is handed over as ready to announce; opening the app resolves it.
+      const firstHunt = _rhKillsEver() === 0;
       let bal = 0, credit = false;
       try {
         bal = getSoulsBalance();
@@ -2772,12 +2776,12 @@
       for (const id of Object.keys(BOSSES)) {
         const cfg = BOSSES[id], b = _rhWatchBar(cfg);
         if (!b || !isGateUnlocked(cfg.rank)) continue;                 // the rank lock stays
-        if (!credit && engageCostSouls(cfg.rank) > bal) continue;     // the sheet could not strike it
-        const st = getBossState(id) || {};
+        const st = getBossState(id) || {}, running = st.engaged === true;
+        if (!(firstHunt && running) && !credit && engageCostSouls(cfg.rank) > bal) continue;     // the sheet could not strike it
         out.hunts.push({
           id: id, name: cfg.name, metric: b.metric, bar: b.bar,
           beaten: (st.last_defeated_at && (st.kill_count || 0) > 0) ? _localDateKey(st.last_defeated_at) : '',
-          until: st.engaged === true ? (Number(_bossHuntExpiresMs(st, cfg)) || (now + 86400000)) : 0,
+          until: (running && !firstHunt) ? (Number(_bossHuntExpiresMs(st, cfg)) || (now + 86400000)) : 0,
         });
       }
       if (_rhMulti.day === today) out.hunts = out.hunts.concat(_rhMulti.hunts);   // W1149 — the multi-day bosses, judged by the last scan
@@ -4087,6 +4091,13 @@
           start = _startOfLocalDayMs(new Date(huntStart));
         } else {
           start = Math.min(huntStart, _startOfLocalDayMs(nowDt));
+          // W1558 — a one-day steps boss counts its first day from midnight, as it does when the app is opened that same day.
+          // Opened the next day it counted only the steps after the hunt began, so a new hunter told "Walk 1,360 more today and
+          // it is beaten" walked them, came back in the morning and had nothing. A day already paid stays out of it.
+          if (typeof cfg.stepThreshold === 'number' && !(cfg.flightThreshold || cfg.workoutMinutes || cfg.activeEnergyKcal || cfg.sleepHours) &&
+              localStorage.getItem('hb_kill_reward_' + id + '_' + _localDateKey(new Date(huntStart))) !== '1') {
+            start = Math.min(start, _startOfLocalDayMs(new Date(huntStart)));
+          }
           evalEnd = Math.min(_endOfLocalDayMs(nowDt), now);
         }
       }
@@ -48644,8 +48655,13 @@
         if (_rhFromNotif.id !== bossId) return;            // the sheet rose and took it
         if (!_rhLiveOffers().length) {
           _rhFromNotif = { id: '', at: 0 };
-          try { openBossFullScreen(bossId); } catch (_) {}
-          return;
+          // W1558 — "The Steel Wolf is yours" can be a hunt already running: the tap is its win. The boss page opened here
+          // covered the result screen with "Hunt complete" and gave the relic away.
+          return Promise.resolve(resolveBossHuntsAcrossWindow()).catch(function () {}).then(function () {
+            const at = Date.parse((getBossState(bossId) || {}).last_defeated_at || '');
+            if (at > 0 && Date.now() - at < 60000) return;
+            try { openBossFullScreen(bossId); } catch (_) {}
+          });
         }
         // The scan asked for the sheet. A tap can land while the app is still starting (the
         // Habits tab not up yet, the stage busy): ask again until it has risen.
@@ -58949,7 +58965,7 @@
   // W768 (Co-op / Friends).
   const FA_QUESTS_BEATS = [
     { pose: 'idle', lines: [
-      'This is the Co-op tab. Boss hunts live here.',
+      'This is the Co-op tab. Your daily hunts are on the Hunts tab.',
       'Gates are solo bosses, ranked E to S. Pacts at the bottom are hunts with friends.',
     ]},
     { pose: 'scroll', lines: [
@@ -75769,6 +75785,10 @@
   // Returns "2h ago" / "yesterday" / "May 14" — never empty.
   function _formatTimeAgo(iso) {
     if (!iso) return 'recently';
+    if (/^\d{4}-\d{2}-\d{2}$/.test(iso)) {   // W1558 — a day with no time (a relic's): read as UTC midnight, today's drop said "yesterday" from 4 PM PST on
+      const day = new Date(iso + 'T00:00:00'), back = Math.round((_startOfLocalDayMs() - day.getTime()) / 86400000);
+      return back <= 0 ? 'today' : back === 1 ? 'yesterday' : back < 7 ? back + ' days ago' : day.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+    }
     const then = Date.parse(iso);
     if (!isFinite(then)) return 'recently';
     const ms = Date.now() - then;
@@ -82779,6 +82799,9 @@
     const titleEl = ov.querySelector('.custom-title');
     const subEl   = ov.querySelector('.custom-sub');
     const enableBtn = document.getElementById('notif-explain-enable');
+    const v4El = ov.querySelector('.notif-explain-body.v4-only');   // W1558 — 4.0's one sentence
+    const _origV4 = v4El ? v4El.innerHTML : '';
+    if (opts.v4Body && v4El) v4El.innerHTML = opts.v4Body;
     const _origTitle  = titleEl ? titleEl.innerHTML  : '';
     const _origSub    = subEl   ? subEl.innerHTML    : '';
     if (opts.title && titleEl) titleEl.innerHTML = opts.title;
@@ -82801,6 +82824,7 @@
       // Restore originals so the next caller (e.g., in-edit) gets default copy.
       if (titleEl) titleEl.innerHTML = _origTitle;
       if (subEl)   subEl.innerHTML   = _origSub;
+      if (v4El)    v4El.innerHTML    = _origV4;
       // v3 Phase 1z.238 — pass the chosen Morning Briefing time back to
       // the caller so they can persist it. Falls back to 09:00 if the
       // input isn't present (legacy callers / cached HTML).
@@ -82867,6 +82891,8 @@
     }, {
       title: 'Stay on Track',
       body:  'Just the Morning Briefing.<br>The rest is on you.',
+      // W1558 — the Wolf they just struck is still standing: say what the phone will tell them, and how far it is
+      v4Body: _obWolfLeft > 0 ? '<b>' + _obWolfLeft.toLocaleString('en-US') + ' more ' + (_obWolfLeft === 1 ? 'step' : 'steps') + '</b> and the Steel Wolf is yours. We will tell you then, when a friend hunts with you, and when your streak ends tonight.' : '',
     });
   }
 
@@ -85573,8 +85599,10 @@
   // writes. No alias claim, no permission flags, no funnel events, no board
   // submit, no engage, no kill, no habits, no XP; ENTER just closes it, and a
   // ribbon says so the whole time.
+  let _obWolfLeft = 0;   // W1558 — steps still between a new hunter and the Steel Wolf when setup ends (the notification ask names it)
   function showCinematicOnboarding(opts) {
     const preview = !!(opts && opts.preview);
+    _obWolfLeft = 0;
     const host = document.getElementById('cin-onboarding');
     if (!host) {
       if (preview) {
@@ -85614,6 +85642,18 @@
       if (preview) return;
       try { if (typeof window.__funnelEmit === 'function') window.__funnelEmit(name, detail); } catch (_) {}
     };
+
+    // W1558 — a hunter who leaves in the middle of setup says which screen they were on (once a screen). Nothing else does.
+    const leftOn = {};
+    const onLeave = () => {
+      if (window.__ob !== ctx) { document.removeEventListener('visibilitychange', onLeave); return; }
+      const scr = ctx.cur && ctx.cur.name;
+      if (document.visibilityState !== 'hidden' || !scr || leftOn[scr]) return;
+      leftOn[scr] = 1;
+      emit('ob_left', scr);
+      try { if (window.Auth && Auth.reportAppOpen) Auth.reportAppOpen({ force: true }); } catch (_) {}
+    };
+    if (!preview) document.addEventListener('visibilitychange', onLeave);
 
     // One Apple Health read for the whole flow: the rolling seven-day total
     // (the reveal) and today (the Steel Wolf's kill condition).
@@ -85963,7 +86003,7 @@
       function convert() {
         const n = Math.floor(total / WOLF_NEED), frac = (total % WOLF_NEED) / WOLF_NEED;
         wolves.innerHTML = '';
-        const show = Math.min(n, 7);
+        const show = n > 7 ? 5 : n;   // W1558 — five heads leave room for the ×9 (seven pushed it off the edge of an iPhone)
         for (let i = 0; i < show; i++) head('', i * 0.12);
         if (n > 7) {
           const m = document.createElement('span');
@@ -86083,6 +86123,7 @@
         ctx.after(1300, () => b.remove());
       }
       function outcome(r, today) {
+        if (!preview) _obWolfLeft = (r.kind === 'bleeds' || r.kind === 'unmoved') ? Math.max(0, WOLF_NEED - today) : 0;   // W1558
         e.classList.add('is-done');
         e.dataset.outcome = r.kind;
         stamp.classList.remove('ob4-ember');
@@ -87524,7 +87565,10 @@
     // noPrompt: runOnboardingNotifPrompt has already resolved the single iOS
     // permission by now — silent register when granted, clean no-op when not.
     try { if (window.Push && typeof Push.init === 'function') Push.init({ noPrompt: true }); } catch (_) {}
-    try { if (window.Auth && Auth.reportAppOpen) Auth.reportAppOpen(); } catch (_) {}
+    // W1558 — forced: the Apple Health answer pinged a minute ago, so the 5-minute throttle held this one back and "finished
+    // setup" and "first boss" were never reported for a hunter who did not come back.
+    try { if (window.Auth && Auth.reportAppOpen) Auth.reportAppOpen({ force: true }); } catch (_) {}
+    try { _rhWatchSync(); } catch (_) {}   // W1558 — the phone has the Wolf before they put it down
   }
 
   // ── The Beginning reveal — full-screen typewriter ────────
