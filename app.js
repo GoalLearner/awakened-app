@@ -21215,6 +21215,25 @@
     _AUD.lastPlay = (_AUD.lastPlay || '') + ' (revived)';
     return true;
   }
+  // W1557 — music on or off: the Settings switch and the fight's music button are one switch. On comes back through the
+  // revive, so a theme that moved on while it was off (a new act) is the one that plays.
+  function _audMusicSet(on) {
+    try { localStorage.setItem('hb_music', on ? 'on' : 'off'); } catch (_) {}
+    try { const mt = document.getElementById('music-toggle'); if (mt) mt.setAttribute('aria-checked', on ? 'true' : 'false'); } catch (_) {}
+    _audApplyVols();
+    if (!on) { _AUD.want = null; _AUD.wantAlt = null; try { _audStopMusic(0.2); } catch (_) {} }
+  }
+  // Owner 2026-12-19: "if we tap the music button in the ascent...they can mute or turn the music on". Gold (the sound
+  // died under the fight) still means bring it back; otherwise a tap turns the music off, and the next one on.
+  function _audMusicTap(btn) {
+    if (btn.classList.contains('need')) _audRevive();
+    else if (_audMusicOn()) _audMusicSet(false);
+    else { _audMusicSet(true); _audRevive(); }
+    _audQuietFrom = Date.now();
+    const on = _audMusicOn();
+    btn.classList.remove('need'); btn.classList.toggle('off', !on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
   // W1549 — is the fight's music really going? Music on, a context that runs, a theme source, and the clock moving.
   function _audSilent() {
     if (!_audMusicOn()) return false;
@@ -21226,14 +21245,14 @@
   }
   // W1549 — the battle's music button turns gold when the fight has been silent for two checks in a row (after 6s, so a
   // theme still decoding is not called silent). Stops itself when the fight screen goes.
-  let _audWatchT = null;
+  let _audWatchT = null, _audQuietFrom = 0;   // W1557 — the 6s start again when the button is tapped
   function _audWatch(viewOk) {
     if (_audWatchT) clearInterval(_audWatchT);
-    const t0 = Date.now(); let bad = 0; _AUD.stallT = -1;
+    _audQuietFrom = Date.now(); let bad = 0; _AUD.stallT = -1;
     _audWatchT = setInterval(() => {
       const btn = document.querySelector('.pkb2-mus');
       if (!btn || !viewOk()) { clearInterval(_audWatchT); _audWatchT = null; return; }
-      if (Date.now() - t0 < 6000) return;
+      if (Date.now() - _audQuietFrom < 6000) { bad = 0; return; }
       bad = _audSilent() ? bad + 1 : 0;
       btn.classList.toggle('need', bad >= 2);
     }, 1500);
@@ -22316,7 +22335,12 @@
         show();
       };
       layer.addEventListener('pointerdown', (ev) => { ev.stopPropagation(); });
-      layer.addEventListener('click', (ev) => { ev.stopPropagation(); ev.preventDefault(); tap(); });
+      layer.addEventListener('click', (ev) => {
+        ev.stopPropagation(); ev.preventDefault();
+        const mus = root.querySelector('.pkb2-mus'), r = mus && mus.getBoundingClientRect();   // W1557 — his lines cover the screen, but the music button still shows: it still works
+        if (r && ev.clientX >= r.left && ev.clientX <= r.right && ev.clientY >= r.top && ev.clientY <= r.bottom) { _audMusicTap(mus); return; }
+        tap();
+      });
       show();
     });
   }
@@ -23300,7 +23324,7 @@
       '</div></div>' +   // .bf-rig, .bf-cam
       '<div class="pkb2-chrome">' + (o.pvp ? '<div class="pvp-status" id="pvp-status"></div>'
         : '<button type="button" class="pkb2-ff' + (_pkbFFSticky ? ' on' : '') + '" data-ar="ff" aria-label="Fast-forward">' + (_pkbFFSticky ? '2×' : '1×') + '</button>' +
-          (_audMusicOn() ? '<button type="button" class="pkb2-mus" data-ar="music" aria-label="Start the music"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 12.2V3.4l7-1.6v8.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="4.2" cy="12.3" r="2" fill="currentColor"/><circle cx="11.2" cy="10.6" r="2" fill="currentColor"/></svg></button>' : '')) + '</div>' +   // W1549
+          '<button type="button" class="pkb2-mus' + (_audMusicOn() ? '' : ' off') + '" data-ar="music" aria-label="Music" aria-pressed="' + _audMusicOn() + '"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 12.2V3.4l7-1.6v8.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="4.2" cy="12.3" r="2" fill="currentColor"/><circle cx="11.2" cy="10.6" r="2" fill="currentColor"/><path class="slash" d="M1.6 1.6l12.8 12.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>') + '</div>' +   // W1549 · W1557 — always there: slashed while the music is off
       '<div class="pkb2-band">' +
         '<div class="pkb2-brow">' + plate('p') + '<div class="pkb2-bmid"><span class="dia"><span id="pkb-turn">1</span></span><span class="tl">TURN</span></div>' +
           (o.duo ? '<div class="pkb2-duoplates">' + o.duo.map(duoPlate).join('') + '</div>' : plate('b')) + '</div>' +   // W1344
@@ -26617,7 +26641,7 @@
         act.classList.toggle('on', _pkbFFSticky); act.textContent = _pkbFFSticky ? '2×' : '1×';
         try { _audCue('ui_tap'); } catch (_) {}
       }
-      else if (a === 'music')   { try { _audRevive(); } catch (_) {} act.classList.remove('need'); }   // W1549 — the music again, whatever iOS did to it
+      else if (a === 'music')   { try { _audMusicTap(act); } catch (_) {} }   // W1557 — off, on, or (gold) the music again, whatever iOS did to it
       else if (a === 'pkbtext') { if (_pkbTypeDone) _pkbTypeDone(); }      // tap the text box → finish the typewriter line
       else if (a === 'next')    {                                          // SEE RESULT after the final blow
         if (!_arSess || !_arSess.done || _pkbBusy) return;
@@ -84155,11 +84179,7 @@
       if (mt) {
         mt.setAttribute('aria-checked', _audMusicOn() ? 'true' : 'false');
         mt.addEventListener('click', () => {
-          const on = !_audMusicOn();
-          try { localStorage.setItem('hb_music', on ? 'on' : 'off'); } catch (_) {}
-          mt.setAttribute('aria-checked', on ? 'true' : 'false');
-          _audApplyVols();
-          if (!on) { try { _audStopMusic(0.2); } catch (_) {} }
+          _audMusicSet(!_audMusicOn());   // W1557
         });
       }
       if (mv) {

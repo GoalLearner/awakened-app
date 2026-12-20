@@ -5,14 +5,18 @@
  * music playing ... gotta close out the entire app and go back in sometimes to just get the music to start".
  *
  * Pinned here:
- *   - a fight carries a music button beside the 1x/2x pill (not when music is off in Settings);
+ *   - a fight carries a music button beside the 1x/2x pill;
  *   - when the sound dies under the fight (iOS leaves the context stuck after another app or a call), the button turns gold;
  *   - one tap makes a new context and the floor's theme plays again, no relaunch.
+ *
+ * Owner 2026-12-19 (W1557): "Can we make it where if we tap the music button in the ascent...they can mute or turn the music on".
+ *   - a tap turns the music off (slashed), the next one on; the Settings switch is the same switch, and the choice is kept;
+ *   - it works while a boss is talking, and does not move his lines along.
  */
 import { test, expect, Page } from '@playwright/test';
 
-async function boot(page: Page, music = '') {
-  await page.addInitScript((music) => {
+async function boot(page: Page, music = '', beyond = 0) {
+  await page.addInitScript(([music, beyond]) => {
     const css = '#awakened-splash,#fri-challenge-overlay,#fri-challenge-modal,#upd-banner{display:none!important;visibility:hidden!important;pointer-events:none!important}';
     const inject = () => { const root = document.head || document.documentElement; if (root && !document.getElementById('e2e-k')) { const s = document.createElement('style'); s.id = 'e2e-k'; s.textContent = css; root.appendChild(s); } };
     inject(); document.addEventListener('DOMContentLoaded', inject);
@@ -27,10 +31,10 @@ async function boot(page: Page, music = '') {
       localStorage.setItem('hb_onboarding_first_xp_date', '2026-01-01');
       const st = { pts: 2400 };
       localStorage.setItem('hb_stats', JSON.stringify({ STR: st, VIT: st, INT: st, FOCUS: st, WILL: st, WLT: st }));
-      localStorage.setItem('hb_arena_v2', JSON.stringify({ rating: 1000, bestRating: 1000, currentFloor: 25, highestCleared: 24, beyondCleared: 0, wins: 100, losses: 0, streak: 0, bestStreak: 0,
+      localStorage.setItem('hb_arena_v2', JSON.stringify({ rating: 1000, bestRating: 1000, currentFloor: beyond ? 100 : 25, highestCleared: beyond ? 100 : 24, beyondCleared: beyond, wins: 100, losses: 0, streak: 0, bestStreak: 0,
         dailyDate: '', dailyLosses: 0, reclaimDate: '', reclaimFloors: [], reclaimSouls: 0 }));
     } catch (_) { /* noop */ }
-  }, music);
+  }, [music, beyond] as [string, number]);
   await page.goto('/');
   await page.waitForFunction(() => !!(window as any).Arena && !!document.querySelector('[data-tab="profile"]'));
 }
@@ -69,10 +73,67 @@ test('the sound dies under a fight: the music button turns gold, and one tap bri
   expect(errs).toEqual([]);
 });
 
-test('music off in Settings: no music button', async ({ page }) => {
+const sw = (page: Page) => page.evaluate(() => [document.getElementById('music-toggle')!.getAttribute('aria-checked'), localStorage.getItem('hb_music')]);
+
+test('W1557 - a tap turns the music off, the next one on, and Settings agrees', async ({ page }) => {
+  test.setTimeout(120_000);
+  const errs: string[] = [];
+  page.on('pageerror', (e) => errs.push(String(e)));
+  await boot(page);
+  await fight(page);
+  const btn = page.locator(B + ' .pkb2-mus'), slash = btn.locator('.slash');
+  await expect.poll(() => playing(page), { timeout: 30_000 }).toBe('battle_loop_d');
+  await expect(slash).toBeHidden();
+  await btn.click();
+  await expect.poll(() => playing(page)).toBe(null);
+  await expect(slash).toBeVisible();
+  await expect(btn).toHaveAttribute('aria-pressed', 'false');
+  expect(await sw(page)).toEqual(['false', 'off']);
+  await page.waitForTimeout(10_000);                         // off on purpose: nothing restarts it, and it never turns gold
+  expect(await playing(page)).toBe(null);
+  await expect(btn).not.toHaveClass(/need/);
+  await btn.click();
+  await expect.poll(() => playing(page), { timeout: 15_000 }).toBe('battle_loop_d');
+  await expect(slash).toBeHidden();
+  await expect(btn).toHaveAttribute('aria-pressed', 'true');
+  expect(await sw(page)).toEqual(['true', 'on']);
+  expect(errs).toEqual([]);
+});
+
+test('W1557 - music off in Settings: the button shows it, and a tap starts the theme of this fight', async ({ page }) => {
   test.setTimeout(90_000);
   await boot(page, 'off');
   await fight(page);
-  await expect(page.locator(B + ' .pkb2-ff')).toBeVisible({ timeout: 30_000 });
-  await expect(page.locator(B + ' .pkb2-mus')).toHaveCount(0);
+  const btn = page.locator(B + ' .pkb2-mus');
+  await expect(btn.locator('.slash')).toBeVisible({ timeout: 30_000 });
+  expect(await playing(page)).toBe(null);
+  await btn.click();
+  await expect.poll(() => playing(page), { timeout: 30_000 }).toBe('battle_loop_d');
+  expect(await sw(page)).toEqual(['true', 'on']);
+});
+
+test('W1557 - floor 105: the button works while the Architect talks, and his line stays', async ({ page }) => {
+  test.setTimeout(120_000);
+  await boot(page, '', 104);
+  await page.evaluate(async () => {
+    (document.querySelector('[data-tab="profile"]') as HTMLElement).click();
+    await new Promise((r) => setTimeout(r, 400));
+    (document.getElementById('sc-arena-btn') as HTMLElement).click();
+  });
+  await page.locator(B + ' #tw-hero [data-ar="fight"][data-floor="105"]').click();
+  await page.locator(B + ' [data-ar="introgo"]').click();
+  await page.locator(B + ' .pkb2-intro').click();
+  const line = page.locator(B + ' .dlg .dlg-line'), btn = page.locator(B + ' .pkb2-mus');
+  await expect(page.locator(B + ' .dlg.ready')).toHaveCount(1, { timeout: 20_000 });
+  const said = await line.textContent();
+  await expect.poll(() => playing(page), { timeout: 30_000 }).toMatch(/^f105_/);
+  const tap = async () => { const r = (await btn.boundingBox())!; await page.mouse.click(r.x + r.width / 2, r.y + r.height / 2); };
+  await tap();
+  await expect.poll(() => playing(page)).toBe(null);
+  if (process.env.SHOTS) await page.screenshot({ path: process.env.SHOTS + '/mus-off.png' });
+  await tap();
+  await expect.poll(() => playing(page), { timeout: 15_000 }).toBe('f105_loop_1');
+  expect(await line.textContent()).toBe(said);
+  await page.mouse.click(200, 700);                          // anywhere else still moves him along
+  await expect(line).not.toHaveText(said!);
 });
