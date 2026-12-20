@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.9';   // 4.0.9 (W1565, owner 2026-12-20 "Build it this way"): the Outsiders, the floor backgrounds, the boss look drops. 4.0.9 (owner 2026-12-19 "Build when all of this is completed"): S-tier drops, Echo without the Arena, the first day. 4.0.8 (W1546, owner 2026-12-13 "Build it and push to TestFlight"; Apple approved 4.0.7 on 2026-12-13 and closed its train): floor 105, the Architect. 4.0.7 (W1525, Apple approved 4.0.6 on 2026-12-11 and closed its train). 4.0.6 (W1497, Apple approved 4.0.5 on 2026-12-08 and closed its train). 4.0.5 (W1490, owner 2026-12-07 "once all is done raise the version and build 761"): co-op plays like the Ascent (W1488), cheaper E-B relic upgrades (W1489), holiday bosses 2 XP (W1487); 4.0.4 was approved, its train closed. 4.0.4 (W1458, owner 2026-12-05 "yes do a test build"): the battle feel test build (4.0.3 was approved, its train closed). 4.0.3 (W1453, owner 2026-12-04 "add the star prompt"): Apple's star sheet in the iOS app. 4.0.2 (W1448, owner 2026-12-04 "Yes build" 727 as 4.0.2): floor 103 eased, the Collection Log counts all 75 relics. 4.0.1 (W1432): floor 103, Eternal Form, the Ascent's music on by default. 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.9-w1565';   // 4.0.9
+  const APP_BUILD_TAG = '4.0.9-w1568';   // 4.0.9
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -17807,15 +17807,16 @@
     { id: 'avatar-skin-raven.png',      rank: 'C', one: 200 },
     { id: 'bg-sunken',                  rank: 'B', one: 50 },
     { id: 'avatar-skin-drowned.png',    rank: 'B', one: 100 },
-    { id: 'bg-army',                    boss: 'erebus_the_shadow_sovereign', one: 10 },
     { id: 'avatar-skin-empress.png',    boss: 'erebus_the_shadow_sovereign', one: 25 },
+    // W1568 — owner 2026-12-20: four premium backgrounds, from any boss at all, 1 in 200 each
+    { id: 'bg-army', any: 1, one: 200 }, { id: 'bg-frostgate', any: 1, one: 200 }, { id: 'bg-dragon', any: 1, one: 200 }, { id: 'bg-palace', any: 1, one: 200 },
   ];
   const LOOK_DROPS_KEY = 'hb_look_drops_v1';   // ids found (in the cloud save)
   function _looksFound() { try { const a = JSON.parse(localStorage.getItem(LOOK_DROPS_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (_) { return []; } }
   function _lookHas(id) { return _looksFound().indexOf(id) !== -1 || (/^avatar-/.test(id) && isSkinOwned(id)); }
   function _lookDropsFor(bossId, rank) {
     const rk = rank || (BOSSES[bossId] || {}).rank;
-    return LOOK_DROPS.filter(function (d) { return d.boss ? d.boss === bossId : d.rank === rk; });
+    return LOOK_DROPS.filter(function (d) { return d.any || (d.boss ? d.boss === bossId : d.rank === rk); });
   }
   function _lookDropOnBossKill(bossId, rank) {
     try {
@@ -29293,7 +29294,7 @@
     _ct.speed = opts.fast ? 0.15 : 1;
     const meName = (function () { try { return String(playerName || 'Hunter'); } catch (_) { return 'Hunter'; } })();
     const ally = String(opts.ally || 'Julius'), F = _ctFloor(1), BOSS = 'f0', MAXB = 1200, MAXH = [240, 260];
-    const myLook = (function () { try { return _pvpSafeAvatar(getAvatarSrc()); } catch (_) { return ''; } })(), allyLook = _pvpSafeAvatar(opts.allyAvatar || 'avatar-skin-huntmaster.png');
+    const myLook = (function () { try { return _pvpSafeAvatar(getAvatarSrc()); } catch (_) { return ''; } })(), allyLook = _pvpSafeAvatar(opts.allyAvatar || 'avatar-skin-vanguard.png');
     const st = { link: 0, b: MAXB, h: Array.isArray(opts.hp) ? opts.hp.slice(0, 2) : MAXH.slice(), cd: {}, bag: ['potion', 'potion', 'food', 'revive', 'atk_tonic'] };
     const HEAL = { food: 0.15, potion: 0.35, full_restore: 1 };   // coop-core's COOP_ITEMS
     const kit = ['slash', 'lunge', 'guard', 'focus'];
@@ -29547,7 +29548,9 @@
   // OPPONENT's avatar is peer-supplied, so validate the exact shape before using it as
   // an <img src> — this is the XSS / path-traversal gate (the server sanitizes too;
   // defense in depth). Anything else -> '' -> the monogram fallback.
-  function _pvpSafeAvatar(a) { return (typeof a === 'string' && /^avatar[a-z0-9_-]*\.png$/i.test(a)) ? a : ''; }
+  // W1566 — the four Rising looks taken out of the game (owner 2026-12-20): never drawn, for anyone
+  const RETIRED_LOOKS = { 'avatar-skin-huntmaster.png': 1, 'avatar-skin-unbroken.png': 1, 'avatar-skin-oathbound.png': 1, 'avatar-skin-triarch.png': 1 };
+  function _pvpSafeAvatar(a) { return (typeof a === 'string' && /^avatar[a-z0-9_-]*\.png$/i.test(a) && !RETIRED_LOOKS[a]) ? a : ''; }
   function _pvpSprite(avatarFile, monoText) {
     const a = _pvpSafeAvatar(avatarFile);
     return a ? '<img src="' + esc(a) + '" alt="">' : '<div class="pvp-mono">' + esc(monoText) + '</div>';
@@ -39969,10 +39972,10 @@
     '4.0.9': {
       subtitle: 'Seven new looks. Twelve new backgrounds.',
       items: [
-        { emoji: '', title: 'The Outsiders', description: "Seven new looks in your Wardrobe. Four are earned by walking, training, sleeping and climbing. Three drop from bosses." },
+        { emoji: '', title: 'New looks', description: "Seven new looks in your Wardrobe. Four take over in The Rising, earned by climbing, hunting, walking, training and sleeping. Three drop from bosses." },
         { emoji: '', title: 'Bosses drop looks now', description: "C, B and D-rank bosses can drop new looks and backgrounds, and so can Erebus. The odds are on each boss's page." },
         { emoji: '', title: 'A background for every floor past 100', description: "Floors 101 to 105 each have their own, and The Summit has new art. Floors you have already beaten count." },
-        { emoji: '', title: 'More to earn', description: "The Ember Dragon for floor 75, the Star Palace for 50 nights of good sleep, and the Frozen Gate for a place on the Kill Wall." },
+        { emoji: '', title: 'Four rare backgrounds', description: "The Ember Dragon, Shadow Army, the Frozen Gate and the Star Palace can drop from any boss, 1 in 200 each." },
         { emoji: '', title: 'GOAT can drop', description: "Every S-tier boss, solo or co-op, now has a 1% chance to drop the title GOAT. It has a goat beside it too." },   // W1559
         { emoji: '', title: "The Gatewarden’s Helm", description: "The Sevenfold Colossus now has a 5% chance to drop it. The Gatewarden still drops it too." },   // W1559
         { emoji: '', title: 'A steeper climb past 100', description: "Floors 101, 102 and 104 are harder now, and so is the Architect on 105. Floors you have already beaten stay beaten." },   // W1562, W1564
@@ -52159,20 +52162,16 @@
     { id: 'avatar-skin-shadowborn.png',     name: 'The Shadowborn',     file: 'avatar-skin-shadowborn.png',      rarity: 'mythic',    owned: false, earnOnly: true, blurb: 'His army is every boss he ever beat.' },
     // W1105 — the Rising (owner 2026-10-27): nine looks for milestones on the way up. Earned only,
     // never sold (earnOnly keeps them out of the store price lookup). Names are placeholders.
-    { id: 'avatar-skin-huntmaster.png',   name: 'Huntmaster',      file: 'avatar-skin-huntmaster.png',   rarity: 'epic', owned: false, earnOnly: true, blurb: 'Every fang on the cord was a boss.' },
     { id: 'avatar-skin-vanguard.png',     name: 'The Vanguard',    file: 'avatar-skin-vanguard.png',     rarity: 'epic', owned: false, earnOnly: true, blurb: 'First through the gate, last to leave it.' },
     { id: 'avatar-skin-ascendant.png',    name: 'The Ascendant',   file: 'avatar-skin-ascendant.png',    rarity: 'epic', owned: false, earnOnly: true, blurb: 'Halfway up, and the steps still rise to meet her.' },
     { id: 'avatar-skin-stridewalker.png', name: 'Stridewalker',    file: 'avatar-skin-stridewalker.png', rarity: 'epic', owned: false, earnOnly: true, blurb: 'The road ends before he does.' },
-    { id: 'avatar-skin-unbroken.png',     name: 'The Unbroken',    file: 'avatar-skin-unbroken.png',     rarity: 'epic', owned: false, earnOnly: true, blurb: 'Thirty days, not one missed.' },
-    { id: 'avatar-skin-oathbound.png',    name: 'The Oathbound',   file: 'avatar-skin-oathbound.png',    rarity: 'epic', owned: false, earnOnly: true, blurb: 'Bound to every hunter who walked beside him.' },
     { id: 'avatar-skin-thirdblade.png',   name: 'The Third Blade', file: 'avatar-skin-thirdblade.png',   rarity: 'epic', owned: false, earnOnly: true, blurb: 'Two friends at her side, a third blade always circling.' },   // W1128 — the v2 art: three swords orbit her
-    { id: 'avatar-skin-triarch.png',      name: 'The Triarch',     file: 'avatar-skin-triarch.png',      rarity: 'epic', owned: false, earnOnly: true, blurb: 'Three crowns, taken at every gate.' },
     { id: 'avatar-skin-gatebreaker.png',  name: 'Gatebreaker',     file: 'avatar-skin-gatebreaker.png',  rarity: 'epic', owned: false, earnOnly: true, blurb: 'The Worldgate remembers who hit it hardest.' },
     // W1565 — the Outsiders (owner 2026-12-20): his own art. Four milestones, three boss drops.
     { id: 'avatar-skin-empress.png',     name: 'Shadow Empress',  file: 'avatar-skin-empress.png',     rarity: 'mythic',    owned: false, earnOnly: true, blurb: 'Erebus kept her name out of every song.' },
     { id: 'avatar-skin-drowned.png',     name: 'Drowned Captain', file: 'avatar-skin-drowned.png',     rarity: 'legendary', owned: false, earnOnly: true, blurb: 'He went down with the ship, then walked home.' },
     { id: 'avatar-skin-raven.png',       name: 'Raven Witch',     file: 'avatar-skin-raven.png',       rarity: 'legendary', owned: false, earnOnly: true, blurb: 'The birds tell her who falls next.' },
-    { id: 'avatar-skin-dragonblood.png', name: 'Dragonblood',     file: 'avatar-skin-dragonblood.png', rarity: 'legendary', owned: false, earnOnly: true, blurb: 'The scales grew in somewhere past floor 70.' },
+    { id: 'avatar-skin-dragonblood.png', name: 'Dragonblood',     file: 'avatar-skin-dragonblood.png', rarity: 'epic'     , owned: false, earnOnly: true, blurb: 'The scales grew in somewhere past floor 70.' },
     { id: 'avatar-skin-ronin.png',       name: 'Lantern Ronin',   file: 'avatar-skin-ronin.png',       rarity: 'epic',      owned: false, earnOnly: true, blurb: 'Half a million steps, and the lantern never went out.' },
     { id: 'avatar-skin-phoenixmonk.png', name: 'Phoenix Monk',    file: 'avatar-skin-phoenixmonk.png', rarity: 'epic',      owned: false, earnOnly: true, blurb: 'Burned down fifty times. Stood up fifty-one.' },
     { id: 'avatar-skin-starjudge.png',   name: 'Star Judge',      file: 'avatar-skin-starjudge.png',   rarity: 'epic',      owned: false, earnOnly: true, blurb: 'She weighs the day while you sleep.' },
@@ -69694,13 +69693,13 @@
     { id: 'bg-floor103',  name: 'The Eclipse Throne', need: 'Clear Floor 103', fx: 41 },
     { id: 'bg-floor104',  name: "The Alchemist's Vial", need: 'Clear Floor 104' },
     { id: 'bg-floor105',  name: 'The Last Tower',     need: 'Clear Floor 105' },
-    { id: 'bg-dragon',    name: 'The Ember Dragon',   need: 'Clear Floor 75', fx: 69 },
+    { id: 'bg-dragon',    name: 'The Ember Dragon',   need: 'A drop from any boss', fx: 69 },
     { id: 'bg-cherry',    name: 'Cherry Blossom',     need: 'A drop from D-rank bosses', fx: 39 },
     { id: 'bg-bloodmoon', name: 'Blood Moon',         need: 'A drop from C-rank bosses', fx: 64 },
     { id: 'bg-sunken',    name: 'Sunken Temple',      need: 'A drop from B-rank bosses', fx: 64 },
-    { id: 'bg-army',      name: 'Shadow Army',        need: 'A drop from Erebus', fx: 41 },
-    { id: 'bg-frostgate', name: 'The Frozen Gate',    need: 'Reach the Kill Wall', fx: 61 },
-    { id: 'bg-palace',    name: 'Star Palace',        need: 'Sleep 7 hours on 50 nights' },
+    { id: 'bg-army',      name: 'Shadow Army',        need: 'A drop from any boss', fx: 41 },
+    { id: 'bg-frostgate', name: 'The Frozen Gate',    need: 'A drop from any boss', fx: 61 },
+    { id: 'bg-palace',    name: 'Star Palace',        need: 'A drop from any boss' },
     { id: 'bg-srank',     name: 'Stormbreaker',       need: 'Reach S Rank' },
     { id: 'bg-splus',     name: 'Beyond the Peak',    need: 'S+ Prestige' },
     { id: 'bg-boss500',   name: 'The Boneyard',       need: '500 Boss Kills' },
@@ -69777,10 +69776,8 @@
         // W1565
         case 'bg-floor101': case 'bg-floor102': case 'bg-floor103': case 'bg-floor104': case 'bg-floor105':
           return ascentBoardFloor() >= (parseInt(id.slice(8), 10) || Infinity);
-        case 'bg-dragon':    return ascentBoardFloor() >= 75;
-        case 'bg-cherry': case 'bg-bloodmoon': case 'bg-sunken': case 'bg-army': return _looksFound().indexOf(id) !== -1;
-        case 'bg-frostgate': return (_earnProg().wall | 0) > 0;
-        case 'bg-palace':    return _restIron().nights >= 50;
+        case 'bg-cherry': case 'bg-bloodmoon': case 'bg-sunken': case 'bg-army':
+        case 'bg-dragon': case 'bg-frostgate': case 'bg-palace': return _looksFound().indexOf(id) !== -1;   // W1568 — all boss drops now
         case 'bg-srank': {
           const r = (typeof getRank === 'function') ? getRank(totalPoints).id : '';
           return r === 'S' || r === 'S+';
@@ -69895,9 +69892,9 @@
     'avatar-skin-frostweaver.png', 'avatar-skin-tempest.png', 'avatar-skin-verdant.png',
     'avatar-skin-bloodmoon.png',
     // W1105 — the Rising
-    'avatar-skin-huntmaster.png', 'avatar-skin-vanguard.png', 'avatar-skin-ascendant.png',
-    'avatar-skin-stridewalker.png', 'avatar-skin-unbroken.png', 'avatar-skin-oathbound.png',
-    'avatar-skin-thirdblade.png', 'avatar-skin-triarch.png', 'avatar-skin-gatebreaker.png',
+    'avatar-skin-vanguard.png', 'avatar-skin-ascendant.png',
+    'avatar-skin-stridewalker.png',
+    'avatar-skin-thirdblade.png', 'avatar-skin-gatebreaker.png',
     'avatar-skin-violetqueen.png',   // W1288
     'avatar-skin-empress.png', 'avatar-skin-drowned.png', 'avatar-skin-raven.png', 'avatar-skin-dragonblood.png', 'avatar-skin-ronin.png', 'avatar-skin-phoenixmonk.png', 'avatar-skin-starjudge.png',   // W1565 — the Outsiders
     'avatar-skin-yule-his.png', 'avatar-skin-yule-hers.png',   // the Holiday Gate
@@ -69916,7 +69913,7 @@
         file = (p && p.avatarId) || '';
       }
     } catch (_) { file = ''; }
-    const safe = (typeof file === 'string' && /^avatar[a-z0-9_-]*\.png$/i.test(file)) ? file : 'avatar-base.png';
+    const safe = (typeof file === 'string' && /^avatar[a-z0-9_-]*\.png$/i.test(file) && !RETIRED_LOOKS[file]) ? file : 'avatar-base.png';   // W1566
     // W705 — the crest now sits inside a rotated DIAMOND frame (the Rendell-mock
     // look); the img counter-rotates inside so the portrait stays upright. The
     // extraClass modifier ('lb-crest--leader' / 'lb-crest--foot') maps onto the
@@ -73123,23 +73120,25 @@
     // W1105 — the Rising (owner 2026-10-27): nine milestones on the way up, three rows of three.
     // srv = only the server can grant it (its own co-op wins and Worldgate podiums; the
     // Verdant Oracle's app opens); the phone never claims those.
-    { key: 'huntmaster',    id: 'avatar-skin-huntmaster.png',     r: 'E', cond: 'Slay 50 bosses',                                k: 'num',  stat: 'kills',    goal: 50,    lab: 'Bosses slain',                line: 'Fifty bosses slain' },
+    { key: 'phoenixmonk', id: 'avatar-skin-phoenixmonk.png', r: 'E', cond: 'Slay 50 bosses and work out on 10 days', k: 'all', line: 'Fifty bosses, ten workouts', of: [   // W1566 — owner 2026-12-20: takes Huntmaster's place, both goals
+      { k: 'num', stat: 'kills', goal: 50, lab: 'Bosses slain', cond: 'Slay 50 bosses' },
+      { k: 'num', stat: 'workouts', goal: 10, lab: 'Workout days', cond: 'Work out for 30 minutes on 10 days' }] },
     { key: 'vanguard',      id: 'avatar-skin-vanguard.png',       r: 'E', cond: 'Reach A rank',                                  k: 'rank', goal: 'A',                                               line: 'A rank reached' },
     { key: 'ascendant',     id: 'avatar-skin-ascendant.png',      r: 'E', cond: 'Clear Floor 50 of the Ascent',                  k: 'num',  stat: 'floor',    goal: 50,    lab: 'Highest floor',               line: 'Floor 50 cleared' },
     { key: 'stridewalker',  id: 'avatar-skin-stridewalker.png',   r: 'E', cond: 'Walk 15,000 steps in one day',                  k: 'num',  stat: 'day',      goal: 15000, lab: 'Best day',     unit: 'steps', line: '15,000 steps in one day' },
-    { key: 'unbroken',      id: 'avatar-skin-unbroken.png',       r: 'E', cond: (HABITS_ON ? 'Seal every vow 30 days in a row' : 'Reach a 30 day streak'),               k: 'pips', stat: 'perfect',  goal: 30,    lab: HABITS_ON ? 'Perfect days' : 'Day streak', unit: 'days',  line: 'A perfect month' },
-    { key: 'oathbound',     id: 'avatar-skin-oathbound.png',      r: 'E', srv: 1, cond: 'Win 10 hunts with friends',             k: 'num',  stat: 'coopWins', goal: 10,    lab: 'Hunts won',                   line: 'Ten hunts won together' },
+    { key: 'dragonblood', id: 'avatar-skin-dragonblood.png', r: 'E', cond: 'Clear Floor 75 of the Ascent',                k: 'num',  stat: 'floor',    goal: 75,    lab: 'Highest floor',               line: 'Floor 75 cleared' },   // W1566 — takes The Unbroken's place (owner: its streak goal dropped)
+    { key: 'ronin',       id: 'avatar-skin-ronin.png',       r: 'E', cond: 'Win 10 hunts with friends and walk 500,000 steps', k: 'all', line: 'Ten hunts won, 500,000 steps', of: [   // W1566 — takes The Oathbound's place; the server checks the hunts
+      { k: 'num', stat: 'coopWins', goal: 10, lab: 'Hunts won', cond: 'Win 10 hunts with friends' },
+      { k: 'num', stat: 'steps', goal: 5e5, lab: 'Lifetime steps', cond: 'Walk 500,000 steps' }] },
     { key: 'thirdblade',    id: 'avatar-skin-thirdblade.png',     r: 'E', srv: 1, cond: 'Win 25 trio hunts',                     k: 'num',  stat: 'trioWins', goal: 25,    lab: 'Trios won',                   line: 'Twenty-five trios won' },
-    { key: 'triarch',       id: 'avatar-skin-triarch.png',        r: 'E', srv: 1, cond: 'Win a trio hunt at every rank, D to A', k: 'pips', stat: 'trioRanks', goal: 4,    lab: 'Ranks won',                   line: 'A trio won at every rank' },
+    { key: 'starjudge',   id: 'avatar-skin-starjudge.png',   r: 'E', srv: 1, cond: 'Win a trio at every rank and sleep 7 hours on 30 nights', k: 'all', line: 'Every trio rank, thirty good nights', of: [   // W1566 — takes The Triarch's place
+      { k: 'pips', stat: 'trioRanks', goal: 4, lab: 'Ranks won', cond: 'Win a trio hunt at every rank, D to A' },
+      { k: 'pips', stat: 'nights', goal: 30, lab: 'Good nights', unit: 'nights', cond: 'Sleep 7 hours or more on 30 nights' }] },
     { key: 'gatebreaker',   id: 'avatar-skin-gatebreaker.png',    r: 'E', srv: 1, cond: 'Finish top 3 on a Worldgate',           k: 'num',  stat: 'podium',   goal: 1,     lab: 'Podiums',                     line: 'A Worldgate podium' },
-    // W1565 — the Outsiders (out = their own row of seven, whatever the rarity): three boss drops over four milestones.
+    // W1565 — the Outsiders (out = their own row, whatever the rarity): three boss drops (W1566 — the four milestones joined the Rising).
     { key: 'empress',     id: 'avatar-skin-empress.png',     r: 'M', out: 1, cond: 'A drop from Erebus, 1 in 25',              k: 'drop', one: 25,                                                       line: 'Taken from Erebus' },
     { key: 'drowned',     id: 'avatar-skin-drowned.png',     r: 'L', out: 1, cond: 'A drop from any B-rank boss, 1 in 100',    k: 'drop', one: 100,                                                      line: 'A B-rank boss drop' },
     { key: 'raven',       id: 'avatar-skin-raven.png',       r: 'L', out: 1, cond: 'A drop from any C-rank boss, 1 in 200',    k: 'drop', one: 200,                                                      line: 'A C-rank boss drop' },
-    { key: 'dragonblood', id: 'avatar-skin-dragonblood.png', r: 'L', out: 1, cond: 'Clear Floor 75 of the Ascent',             k: 'num',  stat: 'floor',    goal: 75,  lab: 'Highest floor',              line: 'Floor 75 cleared' },
-    { key: 'ronin',       id: 'avatar-skin-ronin.png',       r: 'E', out: 1, cond: 'Walk 500,000 steps',                       k: 'num',  stat: 'steps',    goal: 5e5, lab: 'Lifetime steps',             line: '500,000 steps walked' },
-    { key: 'phoenixmonk', id: 'avatar-skin-phoenixmonk.png', r: 'E', out: 1, cond: 'Work out for 30 minutes on 50 days',       k: 'num',  stat: 'workouts', goal: 50,  lab: 'Workout days',               line: 'Fifty workouts' },
-    { key: 'starjudge',   id: 'avatar-skin-starjudge.png',   r: 'E', out: 1, cond: 'Sleep 7 hours or more on 30 nights',       k: 'pips', stat: 'nights',   goal: 30,  lab: 'Good nights', unit: 'nights', line: 'Thirty good nights' },
     // W1288 — one of one (U): shown only to the hunter who owns it, in its own row; never a locked tile or page.
     { key: 'violetqueen',   id: 'avatar-skin-violetqueen.png',    r: 'U', srv: 1, only: 1, cond: 'Made for one hunter',           k: 'gift',                                                         line: 'Made for Galilea' },   // W1295 — back (owner: only she sees it),   // W1289 — owner: no "Made for Galilea" line
     // The Holiday Gate (Christmas 2026): shown once owned, in their own row; never a locked tile
@@ -73149,7 +73148,6 @@
   // Backgrounds, grouped by where they are earned. id = CARD_BG_CATALOG id.
   const WX_GROUPS = [['climb', 'The Climb'], ['hunt', 'The Hunt'], ['gates', 'The Gates'], ['road', 'The Road'], ['hoard', 'The Hoard'], ['founders', 'Founders'], ['holiday', 'Holiday']];
   const WX_BGS = [
-    { id: 'bg-dragon',    g: 'climb', w: 1, req: 'Clear Floor 75',             cond: 'Clear Floor 75 of the Ascent',           k: 'num',  stat: 'floor',  goal: 75,   lab: 'Highest floor', pos: '50% 30%', line: 'Floor 75 cleared' },   // W1565
     { id: 'bg-floor100',  g: 'climb', w: 1, req: 'Clear Floor 100',            cond: 'Clear Floor 100 of the Ascent',          k: 'num',  stat: 'floor',  goal: 100,  lab: 'Highest floor', pos: '50% 45%', line: 'Floor 100 cleared' },
     // W1565 — one a floor past the summit
     { id: 'bg-floor101',  g: 'climb',       req: 'Clear Floor 101',            cond: 'Clear Floor 101 of the Ascent',          k: 'num',  stat: 'top',    goal: 101,  lab: 'Highest floor', pos: '78% 40%', line: 'Floor 101 cleared' },
@@ -73167,8 +73165,11 @@
     { id: 'bg-cherry',    g: 'hunt',        req: 'D-rank bosses, 1 in 100',    cond: 'A drop from any D-rank boss, 1 in 100',  k: 'drop', one: 100,                                     pos: '48% 40%', line: 'A D-rank boss drop' },
     { id: 'bg-bloodmoon', g: 'hunt',        req: 'C-rank bosses, 1 in 100',    cond: 'A drop from any C-rank boss, 1 in 100',  k: 'drop', one: 100,                                     pos: '74% 45%', line: 'A C-rank boss drop' },
     { id: 'bg-sunken',    g: 'hunt',        req: 'B-rank bosses, 1 in 50',     cond: 'A drop from any B-rank boss, 1 in 50',   k: 'drop', one: 50,                                      pos: '72% 70%', line: 'A B-rank boss drop' },
-    { id: 'bg-army',      g: 'hunt',        req: 'Erebus, 1 in 10',            cond: 'A drop from Erebus, 1 in 10',            k: 'drop', one: 10,                                      pos: '52% 45%', line: 'Taken from Erebus' },
-    { id: 'bg-frostgate', g: 'hunt',        req: 'Reach the Kill Wall',        cond: 'Do 2% of the damage to a Worldgate boss', k: 'num', stat: 'wall',   goal: 1,    lab: 'Kill Walls',    pos: '70% 45%', line: 'A name on the Kill Wall' },
+    // W1568 — owner 2026-12-20: these four are premium, a drop from any boss, 1 in 200 each
+    { id: 'bg-army',       g: 'hunt',        req: 'Any boss, 1 in 200',         cond: 'A drop from any boss, 1 in 200',         k: 'drop', one: 200,                                     pos: '52% 45%', line: 'A boss drop' },   // W1568
+    { id: 'bg-frostgate',  g: 'hunt',        req: 'Any boss, 1 in 200',         cond: 'A drop from any boss, 1 in 200',         k: 'drop', one: 200,                                     pos: '70% 45%', line: 'A boss drop' },   // W1568
+    { id: 'bg-dragon',     g: 'hunt',        req: 'Any boss, 1 in 200',         cond: 'A drop from any boss, 1 in 200',         k: 'drop', one: 200,                                     pos: '50% 30%', line: 'A boss drop' },   // W1568
+    { id: 'bg-palace',     g: 'hunt',        req: 'Any boss, 1 in 200',         cond: 'A drop from any boss, 1 in 200',         k: 'drop', one: 200,                                     pos: '62% 40%', line: 'A boss drop' },   // W1568
     { id: 'bg-egate', g: 'gates', rk: 'E', k: 'gate', pos: '78% 50%' },
     { id: 'bg-dgate', g: 'gates', rk: 'D', k: 'gate', pos: '62% 55%' },
     { id: 'bg-cgate', g: 'gates', rk: 'C', k: 'gate', pos: '56% 50%' },
@@ -73178,7 +73179,6 @@
     { id: 'bg-100k',      g: 'road',  w: 1, req: '100K Step Club',             cond: 'Walk 100,000 steps in one week',         k: 'num',  stat: 'week',   goal: 1e5,  lab: 'Best week',     pos: '50% 60%', line: '100,000 steps in one week' },
     { id: 'bg-streak30',  g: 'road',        req: '30-day walk or sleep streak', cond: 'Keep a walk or sleep streak for 30 days', k: 'pips', stat: 'sworn', goal: 30,   lab: 'Best streak', unit: 'days', pos: '35% 55%', line: 'Thirty days, sworn and kept' },
     { id: 'bg-streak365', g: 'road',        req: '365-day streak',             cond: 'Keep a streak for 365 days',             k: 'num',  stat: 'streak', goal: 365,  lab: 'Best streak', unit: 'days', pos: '60% 50%', line: 'A 365-day streak' },
-    { id: 'bg-palace',    g: 'road',  w: 1, req: '50 nights of 7 hours',       cond: 'Sleep 7 hours or more on 50 nights',     k: 'num',  stat: 'nights', goal: 50,   lab: 'Good nights', unit: 'nights', pos: '62% 40%', line: 'Fifty good nights' },   // W1565
     { id: 'bg-collog',    g: 'hoard', w: 1, req: 'Complete the Collection Log', cond: 'Complete the Collection Log',           k: 'num',  stat: 'log',    goal: 'logTotal', lab: 'Relics logged', pos: '50% 50%', line: 'The Collection Log, complete' },
     { id: 'bg-mega',      g: 'hoard',       req: 'Own a mega-rare',            cond: 'Own a mega-rare',                        k: 'pips', stat: 'mega',   goal: 1,    lab: 'Mega-rares',    pos: '50% 50%', line: 'A mega-rare, owned' },
     { id: 'bg-allmega',   g: 'hoard',       req: 'Own all 3 mega-rares',       cond: 'Own all 3 mega-rares',                   k: 'pips', stat: 'mega',   goal: 3,    lab: 'Mega-rares',    pos: '50% 50%', line: 'All three mega-rares' },
@@ -73647,6 +73647,11 @@
       case 'hol': { const o = _holOwned(it.item); return { p: o ? 1 : 0, done: o }; }   // a Holiday Gate drop
       case 'drop': { const o = _looksFound().indexOf(it.id) !== -1; return { p: o ? 1 : 0, done: o }; }   // W1565 — a boss drop
       case 'gift': return { p: 0, done: false };   // W1288 — only the server grants it
+      case 'all': {   // W1566 — every goal must be met; the tile shows the first one still open
+        const rs = (it.of || []).map(function (o) { return _wxProg(o, st); }), open = rs.filter(function (r) { return !r.done; });
+        const f = open[0] || rs[rs.length - 1] || {};
+        return { p: rs.length ? rs.reduce(function (a, r) { return a + r.p; }, 0) / rs.length : 0, have: f.have, goal: f.goal, part: (it.of || [])[rs.indexOf(f)], done: rs.length > 0 && !open.length };
+      }
       case 'any': { const rs = (it.of || []).map(function (o) { return _wxProg(o, st); }); return rs.find(function (r) { return r.done; }) || rs.reduce(function (a, b) { return (!a || b.p > a.p) ? b : a; }, null) || { p: 0, done: false }; }   // W1143 — the gold ink: the club, or a Founder
       default: return { p: 1, done: true };
     }
@@ -73770,7 +73775,8 @@
     /* ---------- LOOKS ---------- */
     const skTile = function (s, i) {
       const pr = _wxProg(s, st), state = skState(s);
-      const tx = state === 'worn' ? 'WORN' : state === 'earned' ? 'EARNED' : s.k === 'hol' ? 'GATE DROP' : s.k === 'drop' ? '1 IN ' + s.one : s.k === 'rank' ? 'RANK ' + st.rank : s.k === 'num' ? _wxCmp(pr.have) + ' / ' + _wxCmp(s.goal) : pr.have + ' / ' + s.goal;
+      const sk = s.k === 'all' ? (pr.part || {}) : s;   // W1566 — two goals: the one still open
+      const tx = state === 'worn' ? 'WORN' : state === 'earned' ? 'EARNED' : s.k === 'hol' ? 'GATE DROP' : s.k === 'drop' ? '1 IN ' + s.one : s.k === 'rank' ? 'RANK ' + st.rank : sk.k === 'num' ? _wxCmp(pr.have | 0) + ' / ' + _wxCmp(sk.goal) : (pr.have | 0) + ' / ' + sk.goal;
       return '<button type="button" class="wx-sk is-' + state + '" data-r="' + s.r + '" data-sk="' + s.key + '" style="--sd:' + (i * 1.1).toFixed(1) + 's;' + _wxTintStyle('rc', WX_RAR[s.r].c) + '">' +
         '<span class="wx-sk-port">' + _wxRing(state === 'locked' ? +(pr.p * 100).toFixed(2) : 100, 3, 37, 80) + '<span class="wx-art" style="' + _wxLookArt(s.file) + '"></span>' +
         (state === 'locked' ? '<span class="wx-seal">' + WX_IC.lock + '</span>' : '') + WX_GEMS + (S.newId === s.id && state !== 'locked' ? '<span class="wx-chip-new">NEW</span>' : '') + '</span>' +
@@ -73834,9 +73840,11 @@
         (state === 'locked' ? '<span class="wx-seal">' + WX_IC.lock + '</span>' : state === 'worn' ? '<span class="wx-seal ok">' + WX_IC.check + '</span>' : '') +
         '<span class="wx-gt-l">' + b.rk + '</span><span class="wx-gt-st">' + (state === 'worn' ? 'WORN' : state === 'earned' ? 'EARNED' : pr.have + ' / ' + pr.goal) + '</span></button>';
     };
+    // W1567 — owner 2026-12-20: "know how you earned each background", under its name like the looks
+    function bgHow(id) { const b = id && id !== 'basic' ? WX_BG[id] : null; return b && b.line ? 'Earned · ' + b.line : ''; }
     function renderBgs() {
       pB.innerHTML = '<div class="wx-hb"><div class="wx-card">' + bgArt(S.bg) + '<div class="wx-card-scrim"></div>' + cardIn() + '<div class="wx-card-sheen"></div><div class="wx-card-sweep"></div></div>' +
-        '<div class="wx-hb-nm">' + esc(S.bg === 'basic' ? 'Basic' : (WX_BG[S.bg] || {}).n || 'Basic') + '</div></div><div class="wx-bg-list"></div>';
+        '<div class="wx-hb-nm">' + esc(S.bg === 'basic' ? 'Basic' : (WX_BG[S.bg] || {}).n || 'Basic') + '</div><div class="wx-hl-how">' + esc(bgHow(S.bg)) + '</div></div><div class="wx-bg-list"></div>';
       renderBgTiles(); tilt($(pB, '.wx-card'), 12);
     }
     function renderBgTiles() {
@@ -74045,7 +74053,7 @@
         nu.animate([{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)' }], { duration: 700, easing: ez }).onfinish = done;
         $(card, '.wx-card-sweep').animate([{ transform: 'translateX(-70px)', opacity: 1 }, { transform: 'translateX(' + W + 'px)', opacity: 1 }], { duration: 700, easing: ez });
       }
-      swapText($(pB, '.wx-hb-nm'), S.bg === 'basic' ? 'Basic' : WX_BG[S.bg].n);
+      swapText($(pB, '.wx-hb-nm'), S.bg === 'basic' ? 'Basic' : WX_BG[S.bg].n, function () { const h = $(pB, '.wx-hl-how'); if (h) h.textContent = bgHow(S.bg); });
     }
 
     /* ---------- wear ---------- */
@@ -74183,6 +74191,7 @@
         case 'drop': break;   // W1565 — the condition names the boss and the odds
         case 'bin': break;
         case 'any': return msHTML(Object.assign({}, (it.of || [])[0] || { k: 'bin' }, { cond: it.cond }), _wxProg((it.of || [])[0] || { k: 'bin', stat: '' }, st));   // W1143 — the first of several meters
+        case 'all': return (it.of || []).map(function (o) { return msHTML(o, _wxProg(o, st)); }).join('');   // W1566 — one meter a goal
       }
       return '<div class="wx-ms"><div class="wx-ms-c">' + esc(it.cond) + '</div>' + (m ? '<div class="wx-ms-m">' + m + '</div>' : '') + (n ? '<div class="wx-ms-n">' + n + '</div>' : '') + '</div>';
     }

@@ -16,7 +16,11 @@ import { test, expect, Page } from '@playwright/test';
 const SHOTS = process.env.OUT_SHOTS || '';
 test.use({ viewport: { width: 393, height: 852 }, deviceScaleFactor: SHOTS ? 2 : 1, timezoneId: 'America/Los_Angeles' });
 
-const LOOKS = ['empress', 'drowned', 'raven', 'dragonblood', 'ronin', 'phoenixmonk', 'starjudge'];
+const LOOKS = ['empress', 'drowned', 'raven'];   // W1566 — the four milestones moved into the Rising
+// W1568 — four premium backgrounds drop from any boss, 1 in 200 each (table order)
+const ANY4 = ['bg-army', 'bg-frostgate', 'bg-dragon', 'bg-palace'];
+const ANY4_LINES = ['◆ Shadow Army background · 1 in 200', '◆ The Frozen Gate background · 1 in 200', '◆ The Ember Dragon background · 1 in 200', '◆ Star Palace background · 1 in 200'];
+const NEW7 = ['empress', 'drowned', 'raven', 'dragonblood', 'ronin', 'phoenixmonk', 'starjudge'];
 const BGS = ['floor101', 'floor102', 'floor103', 'floor104', 'floor105', 'cherry', 'bloodmoon', 'sunken', 'army', 'palace', 'dragon', 'frostgate'];
 const skin = (k: string) => 'avatar-skin-' + k + '.png';
 
@@ -70,27 +74,40 @@ const bgState = (page: Page) => page.evaluate(() => Object.fromEntries([...docum
 async function wardrobe(page: Page, tab?: 'Backgrounds') {
   await page.addStyleTag({ content: '#earn-ce{display:none!important}' });   // a celebration owed stands over the sheet; its own test shows it
   await page.evaluate(() => (window as any).__openWardrobe());
-  await expect(page.locator('#wd-sheet .wx-outs .wx-sk')).toHaveCount(7);
+  await expect(page.locator('#wd-sheet .wx-outs .wx-sk')).toHaveCount(3);
   if (tab) { await page.locator('#wd-sheet').getByText(tab).first().click(); await expect(page.locator('#wd-sheet [data-bg="bg-floor105"]')).toBeAttached(); }
 }
 
 test.describe('the Outsiders and the look drops (W1565)', () => {
-  test('a row of seven, three over four; the Eight stay eight and the Rising nine', async ({ page }) => {
+  test('a row of three drops; the Eight stay eight and the Rising nine, four of them new (W1566)', async ({ page }) => {
     await boot(page, { owned: [skin('ronin')], seed: { hb_leaderboard: JSON.stringify({ steps_daily: {}, lifetime_steps_total: 120000 }) } });
     await wardrobe(page);
     const sh = page.locator('#wd-sheet');
     expect(await sh.locator('.wx-outs .wx-sk').evaluateAll((a) => a.map((e) => e.getAttribute('data-sk')))).toEqual(LOOKS);
     const tops = await sh.locator('.wx-outs .wx-sk').evaluateAll((a) => a.map((e) => Math.round(e.getBoundingClientRect().top)));
-    expect(new Set(tops.slice(0, 3)).size).toBe(1);
-    expect(new Set(tops.slice(3)).size).toBe(1);
-    expect(tops[3]).toBeGreaterThan(tops[0]);
+    expect(new Set(tops).size).toBe(1);
     await expect(sh.locator('.wx-eight .wx-sk')).toHaveCount(8);
-    await expect(sh.locator('.wx-rising .wx-sk')).toHaveCount(9);
+    expect(await sh.locator('.wx-rising .wx-sk').evaluateAll((a) => a.map((e) => e.getAttribute('data-sk')))).toEqual(
+      ['phoenixmonk', 'vanguard', 'ascendant', 'stridewalker', 'dragonblood', 'ronin', 'thirdblade', 'starjudge', 'gatebreaker']);
+    for (const gone of ['huntmaster', 'unbroken', 'oathbound', 'triarch']) await expect(sh.locator('[data-sk="' + gone + '"]')).toHaveCount(0);
     await expect(sh.locator('[data-sk="ronin"] .wx-sk-st')).toHaveText('EARNED');
     await expect(sh.locator('[data-sk="raven"] .wx-sk-st')).toHaveText('1 IN 200');
     await expect(sh.locator('[data-sk="phoenixmonk"] .wx-sk-st')).toHaveText('0 / 50');
     await sh.locator('[data-sk="empress"]').click();
     await expect(sh.locator('.wx-pg .wx-ms-c', { hasText: 'A drop from Erebus, 1 in 25' })).toBeVisible();
+  });
+
+  test('W1566: a two-goal look shows both meters and is claimed only when both are met', async ({ page }) => {
+    await boot(page, { seed: { hb_leaderboard: JSON.stringify({ steps_daily: {}, lifetime_steps_total: 600000 }), }, progress: { coop: { wins: 4 } } });
+    await wardrobe(page);
+    const sh = page.locator('#wd-sheet');
+    await expect(sh.locator('[data-sk="ronin"] .wx-sk-st')).toHaveText('4 / 10');   // the steps are met: the tile shows the hunts
+    await sh.locator('[data-sk="ronin"]').click();
+    const pg = sh.locator('.wx-pg:has(.wx-ms-c:text("Win 10 hunts with friends"))');
+    await expect(pg.locator('.wx-ms-c')).toHaveText(['Win 10 hunts with friends', 'Walk 500,000 steps']);
+    expect(await page.evaluate(() => (window as any).__earn.claims())).not.toContain(skin('ronin'));
+    await page.evaluate(() => localStorage.setItem('hb_earn_progress_v1', JSON.stringify({ coopWins: 10 })));
+    expect(await page.evaluate(() => (window as any).__earn.claims())).toContain(skin('ronin'));
   });
 
   test('every drop falls from its own bosses alone, at its own odds, once', async ({ page }) => {
@@ -102,7 +119,7 @@ test.describe('the Outsiders and the look drops (W1565)', () => {
         localStorage.removeItem('hb_look_drops_v1');
         w.__sDropDice = (k: string) => (k === 'look:' + d.id ? 1 / d.one - 1e-9 : 1);
         D.roll(b.id);
-        const got = D.looks().includes(d.id), due = d.boss ? b.id === d.boss : b.rank === d.rank;
+        const got = D.looks().includes(d.id), due = d.any ? true : d.boss ? b.id === d.boss : b.rank === d.rank;
         if (got !== due) bad.push(d.id + ' @ ' + b.id);
         if (got) from[d.id] = (from[d.id] || 0) + 1;
         localStorage.removeItem('hb_look_drops_v1');
@@ -120,15 +137,15 @@ test.describe('the Outsiders and the look drops (W1565)', () => {
       return { bad, from, twice, coop: D.looks(), odds: D.table.map((d: any) => [d.id, d.one]) };
     });
     expect(r.bad).toEqual([]);
-    expect(r.from['bg-army']).toBe(1);
+    expect(r.from['bg-army']).toBeGreaterThan(50);   // every boss
     expect(r.from['avatar-skin-empress.png']).toBe(1);
     expect(r.from['bg-cherry']).toBeGreaterThan(1);
-    expect(r.twice).toEqual(['bg-cherry']);
-    expect(r.coop).toEqual(['bg-sunken', 'avatar-skin-drowned.png']);
-    expect(Object.fromEntries(r.odds)).toEqual({ 'bg-cherry': 100, 'bg-bloodmoon': 100, 'avatar-skin-raven.png': 200, 'bg-sunken': 50, 'avatar-skin-drowned.png': 100, 'bg-army': 10, 'avatar-skin-empress.png': 25 });
+    expect(r.twice).toEqual(['bg-cherry', ...ANY4]);
+    expect(r.coop).toEqual(['bg-sunken', 'avatar-skin-drowned.png', ...ANY4]);
+    expect(Object.fromEntries(r.odds)).toEqual({ 'bg-cherry': 100, 'bg-bloodmoon': 100, 'avatar-skin-raven.png': 200, 'bg-sunken': 50, 'avatar-skin-drowned.png': 100, 'avatar-skin-empress.png': 25, 'bg-army': 200, 'bg-frostgate': 200, 'bg-dragon': 200, 'bg-palace': 200 });
   });
 
-  test('nothing drops by chance in a spec, and nothing at all from E, A or the other S bosses', async ({ page }) => {
+  test('nothing drops by chance in a spec; E, A and the other S bosses drop only the any-boss four', async ({ page }) => {
     await boot(page);
     const left = await page.evaluate(() => {
       const w = window as any, all = Object.values(w.Bosses.BOSSES) as any[];
@@ -138,7 +155,7 @@ test.describe('the Outsiders and the look drops (W1565)', () => {
       all.filter((b) => ['E', 'A'].includes(b.rank) || (b.rank === 'S' && b.id !== 'erebus_the_shadow_sovereign')).forEach((b) => w.__sDrops.roll(b.id));
       return [quiet, w.__sDrops.looks()];
     });
-    expect(left).toEqual([[], []]);
+    expect(left).toEqual([[], ANY4]);
   });
 
   test('a found look is claimed, celebrated and kept through a reload; its background too', async ({ page }) => {
@@ -150,7 +167,7 @@ test.describe('the Outsiders and the look drops (W1565)', () => {
     if (SHOTS) { await page.waitForTimeout(3500); await page.screenshot({ path: SHOTS + '/celebrate.png' }); }
     await page.reload();
     await page.waitForFunction(() => !!(window as any).__openWardrobe);
-    expect(await page.evaluate(() => (window as any).__sDrops.looks().sort())).toEqual([skin('empress'), 'bg-army']);
+    expect(await page.evaluate(() => (window as any).__sDrops.looks().sort())).toEqual([skin('empress'), ...ANY4].sort());
     await wardrobe(page, 'Backgrounds');
     const s = await bgState(page);
     expect([s.army, s.cherry]).toEqual([true, false]);
@@ -159,14 +176,14 @@ test.describe('the Outsiders and the look drops (W1565)', () => {
   test('the boss pages name the looks and their odds, then owned', async ({ page }) => {
     await boot(page);
     const lines = (id: string, rank?: string) => page.evaluate(([b, r]) => (window as any).__sDrops.lines(b, r), [id, rank] as const);
-    expect(await lines('the_glass_strider')).toEqual(['◆ Cherry Blossom background · 1 in 100']);
-    expect(await lines('x', 'C')).toEqual(['◆ Blood Moon background · 1 in 100', '◆ Raven Witch look · 1 in 200']);
-    expect(await lines('x', 'B')).toEqual(['◆ Sunken Temple background · 1 in 50', '◆ Drowned Captain look · 1 in 100']);
-    expect(await lines('erebus_the_shadow_sovereign')).toEqual(['◆ Shadow Army background · 1 in 10', '◆ Shadow Empress look · 1 in 25', '🐐 Title: GOAT · 1%']);
-    expect(await lines('x', 'A')).toEqual([]);
-    expect(await lines('x', 'E')).toEqual([]);
-    await page.evaluate(() => localStorage.setItem('hb_look_drops_v1', '["bg-cherry"]'));
-    expect(await lines('the_glass_strider')).toEqual(['◆ Cherry Blossom background · owned']);
+    expect(await lines('the_glass_strider')).toEqual(['◆ Cherry Blossom background · 1 in 100', ...ANY4_LINES]);
+    expect(await lines('x', 'C')).toEqual(['◆ Blood Moon background · 1 in 100', '◆ Raven Witch look · 1 in 200', ...ANY4_LINES]);
+    expect(await lines('x', 'B')).toEqual(['◆ Sunken Temple background · 1 in 50', '◆ Drowned Captain look · 1 in 100', ...ANY4_LINES]);
+    expect(await lines('erebus_the_shadow_sovereign')).toEqual(['◆ Shadow Empress look · 1 in 25', ...ANY4_LINES, '🐐 Title: GOAT · 1%']);
+    expect(await lines('x', 'A')).toEqual(ANY4_LINES);
+    expect(await lines('x', 'E')).toEqual(ANY4_LINES);
+    await page.evaluate(() => localStorage.setItem('hb_look_drops_v1', '["bg-cherry", "bg-dragon"]'));
+    expect(await lines('the_glass_strider')).toEqual(['◆ Cherry Blossom background · owned', ANY4_LINES[0], ANY4_LINES[1], '◆ The Ember Dragon background · owned', ANY4_LINES[3]]);
     if (SHOTS) {
       await page.evaluate(() => (window as any).openBossFullScreen ? (window as any).openBossFullScreen('erebus_the_shadow_sovereign') : (window as any).__readyHunt.open('erebus_the_shadow_sovereign'));
       await page.locator('#boss-fs-overlay .bfs-sdrop-line').first().scrollIntoViewIfNeeded(); await page.waitForTimeout(900);
@@ -176,10 +193,10 @@ test.describe('the Outsiders and the look drops (W1565)', () => {
 
   for (const [name, seed, open] of [
     ['floor 74', tower(74), []],
-    ['floor 75', tower(75), ['dragon']],
-    ['floor 100', tower(100), ['dragon', 'floor100']],
-    ['floor 103', tower(100, 103), ['dragon', 'floor100', 'floor101', 'floor102', 'floor103']],
-    ['floor 105', tower(100, 105), ['dragon', 'floor100', 'floor101', 'floor102', 'floor103', 'floor104', 'floor105']],
+    ['floor 75', tower(75), []],   // W1568 — the Ember Dragon is a boss drop now
+    ['floor 100', tower(100), ['floor100']],
+    ['floor 103', tower(100, 103), ['floor100', 'floor101', 'floor102', 'floor103']],
+    ['floor 105', tower(100, 105), ['floor100', 'floor101', 'floor102', 'floor103', 'floor104', 'floor105']],
   ] as const) {
     test('a hunter who has already beaten ' + name + ' has its backgrounds', async ({ page }) => {
       await boot(page, { seed: seed as Record<string, string> });
@@ -189,21 +206,21 @@ test.describe('the Outsiders and the look drops (W1565)', () => {
     });
   }
 
-  test('workouts and good nights: the dates outlive the daily maps, and the server count stands when it is larger', async ({ page }) => {
+  test('workouts and good nights: the dates outlive the daily maps; Phoenix Monk needs 50 bosses too, Star Judge is the server\'s', async ({ page }) => {
     const past = (n: number, from: string) => Array.from({ length: n }, (_, i) => new Date(Date.parse(from + 'T12:00:00Z') + i * 86_400_000).toISOString().slice(0, 10));
     const today = new Date(Date.now() - 2 * 86_400_000).toISOString().slice(0, 10);
     await boot(page, {
-      seed: { hb_rest_iron_v1: JSON.stringify({ w: past(49, '2026-01-01'), n: past(20, '2026-01-01') }), hb_leaderboard: JSON.stringify({ steps_daily: {}, workout_daily: { [today]: 30, '2026-01-01': 45 }, sleep_hours_daily: { [today]: 6.9 } }) },
+      seed: { hb_bosses: JSON.stringify({ the_hollow_crow: { kill_count: 50 } }), hb_rest_iron_v1: JSON.stringify({ w: past(9, '2026-01-01'), n: past(20, '2026-01-01') }), hb_leaderboard: JSON.stringify({ steps_daily: {}, workout_daily: { [today]: 30, '2026-01-01': 45 }, sleep_hours_daily: { [today]: 6.9 } }) },
       progress: { habit: { workouts: 12, nights: 50 }, coop: { wall: 1 } },
     });
     await page.evaluate(() => (window as any).__earn.tick(true));
-    await expect.poll(() => page.evaluate(() => (window as any).__claims.flat()), { timeout: 10_000 }).toContain(skin('phoenixmonk'));   // 49 kept + 1 new (the repeat day counts once)
+    await expect.poll(() => page.evaluate(() => (window as any).__claims.flat()), { timeout: 10_000 }).toContain(skin('phoenixmonk'));   // 9 kept + 1 new (the repeat day counts once), and 50 bosses
     await page.evaluate(() => (window as any).__earn.tick(true));
-    await expect.poll(() => page.evaluate(() => (window as any).__claims.flat()), { timeout: 10_000 }).toContain(skin('starjudge'));   // 20 on the phone, 50 on the server
-    expect(await page.evaluate(() => { const o = JSON.parse(localStorage.getItem('hb_rest_iron_v1')!); return [o.w.length, o.n.length]; })).toEqual([50, 20]);   // a 6.9-hour night is not one
+    expect(await page.evaluate(() => (window as any).__claims.flat())).not.toContain(skin('starjudge'));   // the server's to grant
+    expect(await page.evaluate(() => { const o = JSON.parse(localStorage.getItem('hb_rest_iron_v1')!); return [o.w.length, o.n.length]; })).toEqual([10, 20]);   // a 6.9-hour night is not one
     await wardrobe(page, 'Backgrounds');
     const s = await bgState(page);
-    expect([s.palace, s.frostgate]).toEqual([true, true]);   // fifty nights; a name on the Kill Wall
+    expect([s.palace, s.frostgate]).toEqual([false, false]);   // W1568 — boss drops now: fifty nights and the Kill Wall open neither
   });
 
   test('every file ships and is kept offline; the card frames each background on its subject', async ({ page }) => {
@@ -227,7 +244,7 @@ test.describe('the Outsiders and the look drops (W1565)', () => {
   test('the board: every new look has its headshot and every new background its row cut', async ({ page }) => {
     await boot(page);
     const bgs = ['floor100', ...BGS], names = ['Vesper', 'Orin', 'Lyra', 'Doran', 'Mira', 'Tal', 'Sable', 'Wren', 'Kato', 'Isolde', 'Bram', 'Nyx', 'Juno'];
-    const top = bgs.map((b, i) => ({ rank: i + 1, alias: names[i], current_value: 129066 - i * 6200, avatar_id: skin(LOOKS[i % 7]), rankTier: ['S', 'A', 'B', 'C', 'D'][i % 5], card_bg: 'bg-' + b, founderSeq: 0, prestige: 0 }));
+    const top = bgs.map((b, i) => ({ rank: i + 1, alias: names[i], current_value: 129066 - i * 6200, avatar_id: skin(NEW7[i % 7]), rankTier: ['S', 'A', 'B', 'C', 'D'][i % 5], card_bg: 'bg-' + b, founderSeq: 0, prestige: 0 }));
     await page.evaluate((res) => {
       const A = (window as any).Auth;
       A.fetchLeaderboardTop = async () => res; A.fetchLastWeekSteps = async () => ({ ok: true, champion: null, me: null, records: [] }); A.fetchStep100kClub = async () => ({ ok: true, members: [] });
@@ -239,7 +256,7 @@ test.describe('the Outsiders and the look drops (W1565)', () => {
     for (let i = 1; i < bgs.length; i++) {
       const row = sheet.locator('.lb-rank-row').filter({ hasText: new RegExp(names[i], 'i') });
       expect(await row.evaluate((el) => getComputedStyle(el).backgroundImage), bgs[i]).toContain('lb-row-' + bgs[i] + '.webp');
-      expect(await row.innerHTML(), names[i]).toContain('avatar-skin-' + LOOKS[i % 7] + '-bust.webp');
+      expect(await row.innerHTML(), names[i]).toContain('avatar-skin-' + NEW7[i % 7] + '-bust.webp');
     }
     if (SHOTS) {
       await page.waitForTimeout(2500); await page.screenshot({ path: SHOTS + '/board-1.png' });

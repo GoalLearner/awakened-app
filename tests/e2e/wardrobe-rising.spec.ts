@@ -61,8 +61,9 @@ async function boot(page: Page, fx: Fx) {
   await expect(page.locator('#tab-profile')).toBeVisible({ timeout: 15_000 });
 }
 
-const OATH = 'avatar-skin-oathbound.png', HUNT = 'avatar-skin-huntmaster.png';
-const STRIDE = 'avatar-skin-stridewalker.png', UNBROKEN = 'avatar-skin-unbroken.png';
+// W1566 — Lantern Ronin and Phoenix Monk took the Oathbound's and Huntmaster's places
+const OATH = 'avatar-skin-ronin.png', HUNT = 'avatar-skin-phoenixmonk.png';
+const STRIDE = 'avatar-skin-stridewalker.png';
 
 test.describe('The Rising (W1105)', () => {
   test('nine looks under the seven, three rows of three, with progress', async ({ page }) => {
@@ -72,30 +73,31 @@ test.describe('The Rising (W1105)', () => {
     const rising = sh.locator('.wx-rising .wx-sk');
     await expect(rising).toHaveCount(9);
     await expect(sh.locator('.wx-sec-h span', { hasText: 'The Rising' })).toBeVisible();
-    await expect(sh.locator('[data-sk="huntmaster"] .wx-sk-st')).toHaveText('EARNED');
+    await expect(sh.locator('[data-sk="phoenixmonk"] .wx-sk-st')).toHaveText('EARNED');
     await expect(sh.locator('[data-sk="stridewalker"] .wx-sk-st')).toHaveText('12K / 15K');
-    await expect(sh.locator('[data-sk="oathbound"]')).toHaveClass(/is-locked/);
+    await expect(sh.locator('[data-sk="ronin"]')).toHaveClass(/is-locked/);
     // three per row: the 4th tile starts a new row, level with the 1st
     const boxes = await rising.evaluateAll((els) => els.map((e) => e.getBoundingClientRect()).map((r) => [Math.round(r.left), Math.round(r.top)]));
     expect(boxes[3][0]).toBe(boxes[0][0]);
     expect(boxes[3][1]).toBeGreaterThan(boxes[0][1]);
     expect(boxes[1][1]).toBe(boxes[0][1]);
     // a locked one explains itself
-    await sh.locator('[data-sk="triarch"]').click();
+    await sh.locator('[data-sk="starjudge"]').click();
     await expect(sh.locator('.wx-dt.open')).toContainText('Win a trio hunt at every rank, D to A');
+    await expect(sh.locator('.wx-dt.open')).toContainText('Sleep 7 hours or more on 30 nights');
   });
 
-  test('the phone claims the solo ones its numbers meet, never the co-op four', async ({ page }) => {
+  test('the phone claims the solo ones its numbers meet, never the server\'s', async ({ page }) => {
     await boot(page, {
       owned: [],
       seed: {
-        hb_leaderboard: JSON.stringify({ steps_daily: { '2026-10-20': 16000 } }),
-        hb_achievements: JSON.stringify(['perfect_month']),
+        hb_leaderboard: JSON.stringify({ steps_daily: { '2026-10-20': 16000 }, lifetime_steps_total: 600000 }),
+        hb_achievements: JSON.stringify(['perfect_month']),   // W1566 — a streak earns nothing now
         hb_earn_progress_v1: JSON.stringify({ opened: 3, flame: 0, coopWins: 30, trioWins: 30, trioRanks: 4, podium: 2 }),
       },
     });
     const claims = await page.evaluate(() => (window as any).__earn.claims());
-    expect(claims.sort()).toEqual([STRIDE, UNBROKEN].sort());
+    expect(claims.sort()).toEqual([STRIDE, OATH].sort());   // Lantern Ronin: the steps here, the 30 hunts from the server
   });
 
   test('the best day of steps outlives the 30-day map', async ({ page }) => {
@@ -121,7 +123,7 @@ test.describe('The Rising (W1105)', () => {
     await page.evaluate(() => (window as any).__earn.tick(true));
     await page.evaluate(() => (window as any).__openWardrobe());
     const how = page.locator('#wd-sheet .wx-hl-how');
-    await expect(how).toHaveText('Earned · Fifty bosses slain · Oct 27');
+    await expect(how).toHaveText('Earned · Fifty bosses, ten workouts · Oct 27');
     await page.locator('#wd-sheet [data-sk="stardust"]').click();
     await expect(how).toHaveText('Bought · Oct 3');
     await page.locator('#wd-sheet [data-lk="avatar-warrior.png"]').click();
@@ -132,7 +134,7 @@ test.describe('The Rising (W1105)', () => {
     await boot(page, { owned: [OATH] });   // the server already holds it; this call grants nothing new
     await page.evaluate(() => (window as any).__earn.tick(true));
     await expect(page.locator('#earn-ce')).toBeVisible({ timeout: 5000 });
-    await expect(page.locator('#earn-ce')).toContainText('The Oathbound');
+    await expect(page.locator('#earn-ce')).toContainText('Lantern Ronin');
     await expect(page.locator('#earn-ce')).toContainText('Epic');
     expect(await page.evaluate(() => JSON.parse(localStorage.getItem('hb_earn_rising_seen_v1') || '[]'))).toEqual([OATH]);
     // the next answer owes nothing

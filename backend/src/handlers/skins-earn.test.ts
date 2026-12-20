@@ -10,9 +10,8 @@ import {
   EARNABLE_SKINS,
   EARN_EMBER,
   EARN_VERDANT,
-  EARN_OATHBOUND,
+  EARN_RONIN,
   EARN_THIRDBLADE,
-  EARN_TRIARCH,
   EARN_GATEBREAKER,
   EARN_PHOENIX,
   EARN_JUDGE,
@@ -185,25 +184,42 @@ describe('POST /v1/users/me/skins/earn', () => {
   });
 
   it('every earnable id is a real skin file name', () => {
-    expect(EARNABLE_SKINS.length).toBe(24);   // the Elite Eight (W1132) + the Rising's nine (W1105) + the Outsiders' seven (W1565)
+    expect(EARNABLE_SKINS.length).toBe(20);   // the Elite Eight (W1132) + the Rising's nine (W1105, four swapped W1566) + three drops (W1565)
+    for (const gone of ['huntmaster', 'unbroken', 'oathbound', 'triarch']) expect(EARNABLE_SKINS).not.toContain('avatar-skin-' + gone + '.png');
     for (const id of EARNABLE_SKINS) expect(id).toMatch(/^avatar-skin-[a-z0-9-]+\.png$/);
     expect(new Set(EARNABLE_SKINS).size).toBe(EARNABLE_SKINS.length);
   });
 
-  it('W1565: 50 workout days grant the Phoenix Monk and 30 good nights the Star Judge, with no claim; one short grants neither', async () => {
-    const go = async (fx: Fx) => {
+  const trioAll = [
+    { boss_id: 'the_crossroads_hound', n: 1 }, { boss_id: 'the_threefold_court', n: 1 },
+    { boss_id: 'the_triune_sentinel', n: 1 }, { boss_id: 'the_trinity_colossus', n: 1 },
+  ];
+  it('W1566: Star Judge needs a trio at every rank AND 30 good nights; either alone grants nothing', async () => {
+    const go = async (fx: Fx, claims: string[] = []) => {
       const w: string[][] = [];
-      return await (await handleSkinsEarn(req({}), makeEnv(fx, w), session)).json() as { granted: string[]; progress: { habit: { workouts: number; nights: number }; coop: { wall: number } } };
+      return await (await handleSkinsEarn(req({ claims }), makeEnv(fx, w), session)).json() as { granted: string[]; progress: { habit: { workouts: number; nights: number }; coop: { wall: number } } };
     };
-    const met = await go({ workouts: 50, nights: 30, wall: 2 });
-    expect(met.granted.sort()).toEqual([EARN_PHOENIX, EARN_JUDGE].sort());
-    expect(met.progress.habit).toEqual({ workouts: 50, nights: 30 });
+    const met = await go({ wins: trioAll, workouts: 10, nights: 30, wall: 2 });
+    expect(met.granted).toEqual([EARN_JUDGE]);
+    expect(met.progress.habit).toEqual({ workouts: 10, nights: 30 });
     expect(met.progress.coop.wall).toBe(2);
-    expect((await go({ workouts: 49, nights: 29 })).granted).toEqual([]);
+    expect((await go({ nights: 30 })).granted).toEqual([]);
+    expect((await go({ wins: trioAll, nights: 29 })).granted).toEqual([]);
+    expect((await go({ nights: 30 }, [EARN_JUDGE])).granted).toEqual([]);   // never the phone's to claim
+  });
+
+  it('W1566: Lantern Ronin is granted on a claim only with 10 won hunts; Phoenix Monk on the phone\'s claim (bosses + 10 workouts)', async () => {
+    const ten = [{ boss_id: 'the_twin_maw', n: 10 }];
+    const r = await (await handleSkinsEarn(req({ claims: [EARN_RONIN, EARN_PHOENIX] }), makeEnv({ wins: ten }, []), session)).json() as { granted: string[] };
+    expect(r.granted.sort()).toEqual([EARN_RONIN, EARN_PHOENIX].sort());
+    const r2 = await (await handleSkinsEarn(req({ claims: [EARN_RONIN] }), makeEnv({ wins: [{ boss_id: 'the_twin_maw', n: 9 }] }, []), session)).json() as { granted: string[] };
+    expect(r2.granted).toEqual([]);
+    const r3 = await (await handleSkinsEarn(req({}), makeEnv({ wins: ten, workouts: 50 }, []), session)).json() as { granted: string[] };
+    expect(r3.granted).toEqual([]);   // no claim: the server cannot see the steps or the bosses
   });
 
   it('W1565: the phone claims the drops and the milestones it counts itself', async () => {
-    const ids = ['ronin', 'dragonblood', 'raven', 'drowned', 'empress'].map((k) => 'avatar-skin-' + k + '.png');
+    const ids = ['dragonblood', 'raven', 'drowned', 'empress'].map((k) => 'avatar-skin-' + k + '.png');
     const r = await (await handleSkinsEarn(req({ claims: ids }), makeEnv({}, []), session)).json() as { granted: string[] };
     expect(r.granted.sort()).toEqual([...ids].sort());
   });
@@ -250,15 +266,17 @@ describe('POST /v1/users/me/skins/earn — the Rising (W1105)', () => {
     { boss_id: 'the_crossroads_hound', n }, { boss_id: 'the_threefold_court', n },
     { boss_id: 'the_triune_sentinel', n }, { boss_id: 'the_trinity_colossus', n: 25 - 3 * n },
   ];
-  it('the five solo ones are claimed by the phone', async () => {
+  it('the solo ones are claimed by the phone; the four retired looks never are (W1566)', async () => {
     const w: string[][] = [];
-    const solo = ['avatar-skin-huntmaster.png', 'avatar-skin-vanguard.png', 'avatar-skin-ascendant.png', 'avatar-skin-stridewalker.png', 'avatar-skin-unbroken.png'];
+    const solo = ['avatar-skin-vanguard.png', 'avatar-skin-ascendant.png', 'avatar-skin-stridewalker.png', 'avatar-skin-dragonblood.png'];
+    const r0 = await (await handleSkinsEarn(req({ claims: ['avatar-skin-huntmaster.png', 'avatar-skin-unbroken.png', 'avatar-skin-oathbound.png', 'avatar-skin-triarch.png'] }), makeEnv({}, []), session)).json() as { granted: string[] };
+    expect(r0.granted).toEqual([]);
     const r = await (await handleSkinsEarn(req({ claims: solo }), makeEnv({}, w), session)).json() as { granted: string[] };
     expect(r.granted.sort()).toEqual(solo.slice().sort());
   });
-  it('the four co-op ones cannot be claimed', async () => {
+  it('the server-only co-op ones cannot be claimed', async () => {
     const w: string[][] = [];
-    const r = await (await handleSkinsEarn(req({ claims: [EARN_OATHBOUND, EARN_THIRDBLADE, EARN_TRIARCH, EARN_GATEBREAKER] }), makeEnv({}, w), session)).json() as { granted: string[] };
+    const r = await (await handleSkinsEarn(req({ claims: [EARN_THIRDBLADE, EARN_JUDGE, EARN_GATEBREAKER] }), makeEnv({}, w), session)).json() as { granted: string[] };
     expect(r.granted).toEqual([]);
     expect(w).toEqual([]);
   });
@@ -282,14 +300,14 @@ describe('POST /v1/users/me/skins/earn — the Rising (W1105)', () => {
       granted: string[]; progress: { coop: { wins: number; trioWins: number; trioRanks: string[]; podium: number } };
     };
     expect(r.progress.coop).toEqual({ wins: 25, trioWins: 25, trioRanks: ['D', 'C', 'B', 'A'], podium: 1, wall: 0 });
-    expect(r.granted.sort()).toEqual([EARN_GATEBREAKER, EARN_OATHBOUND, EARN_THIRDBLADE, EARN_TRIARCH].sort());
+    expect(r.granted.sort()).toEqual([EARN_GATEBREAKER, EARN_THIRDBLADE].sort());   // W1566 — Star Judge also needs 30 nights
   });
-  it('just short of each: 9 wins, 24 trio wins, three ranks, no podium → nothing', async () => {
+  it('just short of each: 24 trio wins, three ranks, no podium → nothing', async () => {
     const w: string[][] = [];
     const r = await (await handleSkinsEarn(req({}), makeEnv({ wins: [{ boss_id: 'the_twin_maw', n: 1 }, { boss_id: 'the_threefold_court', n: 8 }] }, w), session)).json() as { granted: string[] };
     expect(r.granted).toEqual([]);
     const w2: string[][] = [];
     const r2 = await (await handleSkinsEarn(req({}), makeEnv({ wins: [{ boss_id: 'the_crossroads_hound', n: 8 }, { boss_id: 'the_threefold_court', n: 8 }, { boss_id: 'the_triune_sentinel', n: 8 }] }, w2), session)).json() as { granted: string[] };
-    expect(r2.granted).toEqual([EARN_OATHBOUND]);
+    expect(r2.granted).toEqual([]);   // W1566 — 24 wins alone earn nothing now (Lantern Ronin needs the steps claim)
   });
 });

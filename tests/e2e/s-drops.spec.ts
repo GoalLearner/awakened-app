@@ -61,6 +61,8 @@ async function boot(page: Page, extra: Record<string, string> = {}, instances: u
   await page.waitForFunction(() => !!(window as any).__sDrops && !!(window as any).Arena && !!document.querySelector('[data-tab="profile"]'));
 }
 /** One kill with the dice set: returns what it left behind. */
+// W1568 — four backgrounds drop from every boss, so every boss page names them first
+const ANY4 = ['◆ Shadow Army background · 1 in 200', '◆ The Frozen Gate background · 1 in 200', '◆ The Ember Dragon background · 1 in 200', '◆ Star Palace background · 1 in 200'];
 const roll = (page: Page, boss: string, dice: { helm: number; title: number }, rank?: string) => page.evaluate(([b, d, r]: any) => {
   (window as any).__sDropDice = (k: string) => d[k];
   (window as any).__sDrops.roll(b, r);
@@ -124,7 +126,7 @@ test.describe('S-tier drops (W1559)', () => {
     expect(await page.evaluate(() => [localStorage.getItem('hb_arena_title'), (window as any).__sDrops.found()])).toEqual(['gate_blood_red', ['gate_blood_red']]);
     // owned: no more rolls, and the boss pages say so
     expect((await roll(page, 'the_worldspine', { helm: 1, title: 0 })).title).toEqual(['gate_blood_red']);
-    expect(await page.evaluate(() => (window as any).__sDrops.lines('the_worldspine'))).toEqual(['🐐 Title: GOAT · owned']);
+    expect(await page.evaluate(() => (window as any).__sDrops.lines('the_worldspine'))).toEqual([...ANY4, '🐐 Title: GOAT · owned']);
   });
 
   test('a real Colossus week: the kill pays its own drop, the helm and the title beside it', async ({ page }) => {
@@ -165,14 +167,14 @@ test.describe('S-tier drops (W1559)', () => {
     const lines = page.locator('#boss-fs-overlay .bfs-sdrop-line');
     const open = async (id: string) => { await page.evaluate((b) => (window as any).openBossFullScreen ? (window as any).openBossFullScreen(b) : (window as any).__readyHunt.open(b), id); await expect(page.locator('#boss-fs-overlay')).toBeVisible({ timeout: 8000 }); };
     await open('the_sevenfold_colossus');
-    await expect(lines).toHaveText(['◆ The Gatewarden’s Helm · 5%', '🐐 Title: GOAT · 1%']);
+    await expect(lines).toHaveText([...ANY4, '◆ The Gatewarden’s Helm · 5%', '🐐 Title: GOAT · 1%']);
     await shot(page, 'boss-colossus');
     await open('the_worldspine');
-    await expect(lines).toHaveText(['🐐 Title: GOAT · 1%']);
+    await expect(lines).toHaveText([...ANY4, '🐐 Title: GOAT · 1%']);
     await open('the_glass_strider');
-    await expect(lines).toHaveText(['◆ Cherry Blossom background · 1 in 100']);   // W1565 — a D boss: no title, its look drop alone
+    await expect(lines).toHaveText(['◆ Cherry Blossom background · 1 in 100', ...ANY4]);   // W1565 — a D boss: no title, its look drop alone
     // the co-op pages, opened from their cards: an S hunt names the title, an A one does not
-    for (const [id, want] of [['the_bound_kings', ['🐐 Title: GOAT · 1%']], ['the_yoked_wanderers', []]] as const) {
+    for (const [id, want] of [['the_bound_kings', [...ANY4, '🐐 Title: GOAT · 1%']], ['the_yoked_wanderers', ANY4]] as const) {
       await page.reload();
       await page.waitForFunction(() => !!(window as any).__sDrops);
       await page.evaluate((b) => {   // a card in the bosses list, through its own tap handler
@@ -182,7 +184,7 @@ test.describe('S-tier drops (W1559)', () => {
       }, id);
       await expect(page.locator('.coop-foot').first()).toBeAttached({ timeout: 8000 });
       await expect(page.locator('.coop-foot--sdrop')).toHaveText([...want]);
-      if (want.length) { await page.locator('.coop-foot--sdrop').scrollIntoViewIfNeeded(); await shot(page, 'boss-coop'); }
+      if (want.length) { await page.locator('.coop-foot--sdrop').last().scrollIntoViewIfNeeded(); await shot(page, 'boss-coop'); }
     }
   });
 

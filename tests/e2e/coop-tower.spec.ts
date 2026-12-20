@@ -359,7 +359,7 @@ test.describe('W1434 — Co-op Gates', () => {
     await expect(ally).toBeVisible();
     await expect(me).toHaveClass(/\bl\b/);
     await expect(ally).toHaveClass(/\br\b/);
-    await expect(ally.locator('img')).toHaveAttribute('src', 'avatar-skin-huntmaster.png');
+    await expect(ally.locator('img')).toHaveAttribute('src', 'avatar-skin-vanguard.png');
     await expect(ally.locator('.ct-hnm')).toHaveText('julius');
     await expect(me.locator('.ct-hnm')).not.toHaveText('');
     await expect(me).toHaveClass(/tgt/);   // the call names you: your figure is marked too
@@ -397,7 +397,7 @@ test.describe('W1434 — Co-op Gates', () => {
     // down: the ally kneels with its count; you hold: HOLD over you; the lift stands them up; out: grey
     const v = JSON.parse(JSON.stringify(DOWN));
     v.hunters[0].avatar = 'avatar-skin-tempest.png'; v.hunters[0].hold = 2;
-    v.hunters[1].avatar = 'avatar-skin-huntmaster.png';
+    v.hunters[1].avatar = 'avatar-skin-vanguard.png';
     await page.evaluate((x) => (window as any).__coopTower.render(x), v);
     await expect(page.locator('#ct-stand-h1')).toHaveClass(/\bdown\b/);
     await expect(page.locator('#ct-stand-h1 .ct-htag')).toHaveText('DOWN 2');
@@ -752,7 +752,7 @@ test.describe('Co-op Gates: the store and the bag', () => {
 // just in co-op mode". The Ascent's own pieces now play in the co-op stage.
 const BOTH_UP = Object.assign({}, DOWN, {
   hunters: [Object.assign({}, DOWN.hunters[0], { alone: undefined, ult: 'Hellfire', ultId: 'hellfire', surge: 1 }),
-    Object.assign({}, DOWN.hunters[1], { hp: 200, alive: true, down: 0, ult: 'Reaper', ultId: 'reaper', avatar: 'avatar-skin-huntmaster.png' })] });
+    Object.assign({}, DOWN.hunters[1], { hp: 200, alive: true, down: 0, ult: 'Reaper', ultId: 'reaper', avatar: 'avatar-skin-vanguard.png' })] });
 const watchStage = (page: Page) => page.evaluate(() => {
   const w = window as any; w.__seen = [];
   const mo = new MutationObserver((ms) => ms.forEach((m) => {
@@ -834,7 +834,7 @@ test.describe('W1488 — co-op plays like the Ascent', () => {
     await expect(cut).toBeVisible();
     await expect(cut.locator('.name .k')).toContainText('BARTHOLOMEW · ULTIMATE');
     await expect(cut.locator('.name .n')).toHaveText('Reaper');
-    await expect(cut.locator('.por img')).toHaveAttribute('src', 'avatar-skin-huntmaster.png');
+    await expect(cut.locator('.por img')).toHaveAttribute('src', 'avatar-skin-vanguard.png');
   });
 
   test("the fight has the Gatewarden's own theme; a boss turning plays the Ascent's phase sound; its own win theme (W1530)", async ({ page }) => {

@@ -103,7 +103,7 @@ test.describe('The Wardrobe, two tabs (W1098)', () => {
     // locked → the condition, not a shop
     await sh.locator('[data-sk="stardust"]').click();
     await expect(sh.locator('.wx-dt.open .wx-ms-c').nth(6)).toHaveText('Walk 1,000,000 steps');   // W1132 — the Shadowborn's page comes first
-    expect(await page.evaluate(() => (window as any).__wx.state())).toMatchObject({ detail: 'sk', pages: 23 });   // 7 of the eight + the Rising's 9 + the Outsiders' 7 (W1565)
+    expect(await page.evaluate(() => (window as any).__wx.state())).toMatchObject({ detail: 'sk', pages: 19 });   // 7 of the eight + the Rising's 9 + the Outsiders' 3 (W1566)
     await sh.locator('.wx-dt-x').click();
     await expect(sh.locator('.wx-dt.open')).toHaveCount(0);
     // owned → worn

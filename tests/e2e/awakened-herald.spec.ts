@@ -27,7 +27,7 @@ async function boot(page: Page, hall: { top: unknown[] } | null, seen?: number[]
   await page.evaluate(() => {
     const w = window as any;
     w.Auth.fetchHall = async () => { w.__heraldCalls.hall++; return w.__heraldHall ? Object.assign({ ok: true }, w.__heraldHall) : { ok: false }; };
-    w.Auth.fetchPublicProfile = async (alias: string) => { w.__heraldCalls.profile.push(alias); return { ok: true, avatarId: 'avatar-skin-oathbound.png' }; };
+    w.Auth.fetchPublicProfile = async (alias: string) => { w.__heraldCalls.profile.push(alias); return { ok: true, avatarId: 'avatar-skin-thirdblade.png' }; };
   });
 }
 
@@ -59,7 +59,7 @@ test('a new finish this week: one screen names the hunter, once; your own and ol
   await expect(sheet.locator('.awk-herald-name')).toHaveText(/galilea/i);
   await expect(sheet.locator('.awk-herald-title')).toHaveText('is the Third Awakened');
   await expect(sheet.locator('.awk-herald-line')).toHaveText('Cleared floor 100 of the Ascent. Only 3 hunters ever have.');
-  await expect(sheet.locator('.awk-herald-med img')).toHaveAttribute('src', 'assets/busts/avatar-skin-oathbound-bust.webp');
+  await expect(sheet.locator('.awk-herald-med img')).toHaveAttribute('src', 'assets/busts/avatar-skin-thirdblade-bust.webp');
   expect(await page.evaluate(() => (window as any).__heraldCalls.profile)).toEqual(['Galilea']);
   await page.screenshot({ path: 'test-results/awakened-herald.png' });
   await sheet.locator('.awk-herald-btn').click();

@@ -44,6 +44,14 @@
  *   Drowned Captain     a drop, 1 in 100, any B-rank boss                 claim
  *   Shadow Empress      a drop, 1 in 25, Erebus                           claim
  * Workout days and nights come from the hunter's own verified events, which are never pruned.
+ * W1566 (owner 2026-12-20) — four of the Outsiders take over from four Rising looks, which leave the game
+ * (their old rows stay in skin_entitlements, unused): Phoenix Monk for Huntmaster, Dragonblood for The Unbroken,
+ * Lantern Ronin for The Oathbound, Star Judge for The Triarch. Each needs both goals (owner: "combine the two goals"),
+ * except Dragonblood, whose Unbroken streak was dropped; workout days went from 50 to 10:
+ *   Phoenix Monk        slay 50 bosses AND work out on 10 days            claim (boss kills live on the phone)
+ *   Dragonblood         clear Floor 75 of the Ascent                      claim
+ *   Lantern Ronin       win 10 hunts with friends AND walk 500,000 steps  claim, granted only with the server's 10 wins
+ *   Star Judge          a trio at every rank AND 7+ hours on 30 nights    SERVER ONLY
  * The Kill Wall count (2% or more of a Worldgate's damage) opens the Frozen Gate background.
  *
  * Body: { claims?: string[] } (skin ids such as 'avatar-skin-stardust.png').
@@ -66,9 +74,8 @@ import { getAccoladeWeekStart } from '../lib/accolade-week';
 
 export const EARN_VERDANT = 'avatar-skin-verdant.png';
 export const EARN_EMBER = 'avatar-skin-emberforged.png';
-export const EARN_OATHBOUND = 'avatar-skin-oathbound.png';
+export const EARN_RONIN = 'avatar-skin-ronin.png';
 export const EARN_THIRDBLADE = 'avatar-skin-thirdblade.png';
-export const EARN_TRIARCH = 'avatar-skin-triarch.png';
 export const EARN_GATEBREAKER = 'avatar-skin-gatebreaker.png';
 export const EARN_PHOENIX = 'avatar-skin-phoenixmonk.png';
 export const EARN_JUDGE = 'avatar-skin-starjudge.png';
@@ -83,34 +90,30 @@ export const EARNABLE_SKINS: readonly string[] = [
   'avatar-skin-stardust.png',
   'avatar-skin-shadowborn.png',   // W1132 — S rank, with Dawnbringer
   // W1105 — the Rising
-  'avatar-skin-huntmaster.png',
+  EARN_PHOENIX,   // W1566 — in Huntmaster's place
   'avatar-skin-vanguard.png',
   'avatar-skin-ascendant.png',
   'avatar-skin-stridewalker.png',
-  'avatar-skin-unbroken.png',
-  EARN_OATHBOUND,
+  'avatar-skin-dragonblood.png',   // W1566 — in The Unbroken's place
+  EARN_RONIN,   // W1566 — in The Oathbound's place
   EARN_THIRDBLADE,
-  EARN_TRIARCH,
+  EARN_JUDGE,   // W1566 — in The Triarch's place
   EARN_GATEBREAKER,
-  // W1565 — the Outsiders
-  'avatar-skin-ronin.png',
-  EARN_PHOENIX,
-  EARN_JUDGE,
-  'avatar-skin-dragonblood.png',
+  // W1565 — the Outsiders: the three boss drops
   'avatar-skin-raven.png',
   'avatar-skin-drowned.png',
   'avatar-skin-empress.png',
 ];
 /** The ones the phone may not claim: the server alone keeps app opens, co-op wins and podiums. */
-const SERVER_ONLY = new Set([EARN_VERDANT, EARN_OATHBOUND, EARN_THIRDBLADE, EARN_TRIARCH, EARN_GATEBREAKER]);
+const SERVER_ONLY = new Set([EARN_VERDANT, EARN_THIRDBLADE, EARN_JUDGE, EARN_GATEBREAKER]);
 export const OPEN_RUN_GOAL = 30;
 export const FLAME_GOAL = 30;
 export const COOP_WIN_GOAL = 10;
 export const TRIO_WIN_GOAL = 25;
 export const PODIUM_GOAL = 1;
-export const WORKOUT_DAYS_GOAL = 50;
+export const WORKOUT_DAYS_GOAL = 10;   // W1566 — was 50
 export const GOOD_NIGHTS_GOAL = 30;
-/** The trio ranks the Triarch asks for, one won trio each. */
+/** The trio ranks Star Judge asks for (the Triarch's goal, one won trio each. */
 export const TRIARCH_RANKS: readonly string[] = ['D', 'C', 'B', 'A'];
 
 /** The iOS 27 crash (3.0.15, released 2026-10-23): the first day a locked-out hunter lost. */
@@ -311,12 +314,11 @@ export async function handleSkinsEarn(request: Request, env: Env, session: Sessi
   ]);
   if (opened.best >= OPEN_RUN_GOAL) claims.add(EARN_VERDANT);
   if (flame.best >= FLAME_GOAL) claims.add(EARN_EMBER);
-  if (coop.wins >= COOP_WIN_GOAL) claims.add(EARN_OATHBOUND);
   if (coop.trioWins >= TRIO_WIN_GOAL) claims.add(EARN_THIRDBLADE);
-  if (coop.trioRanks.length === TRIARCH_RANKS.length) claims.add(EARN_TRIARCH);
   if (coop.podium >= PODIUM_GOAL) claims.add(EARN_GATEBREAKER);
-  if (habit.workouts >= WORKOUT_DAYS_GOAL) claims.add(EARN_PHOENIX);
-  if (habit.nights >= GOOD_NIGHTS_GOAL) claims.add(EARN_JUDGE);
+  // W1566 — two goals each: the phone claims its half, the server holds its own half
+  if (coop.trioRanks.length === TRIARCH_RANKS.length && habit.nights >= GOOD_NIGHTS_GOAL) claims.add(EARN_JUDGE);
+  if (coop.wins < COOP_WIN_GOAL) claims.delete(EARN_RONIN);
 
   const owned = new Set(ent.skins);
   const want = Array.from(claims).filter((id) => !owned.has(id));
