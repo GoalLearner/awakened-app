@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.9';   // 4.0.9 (owner 2026-12-19 "Build when all of this is completed"): S-tier drops, Echo without the Arena, the first day. 4.0.8 (W1546, owner 2026-12-13 "Build it and push to TestFlight"; Apple approved 4.0.7 on 2026-12-13 and closed its train): floor 105, the Architect. 4.0.7 (W1525, Apple approved 4.0.6 on 2026-12-11 and closed its train). 4.0.6 (W1497, Apple approved 4.0.5 on 2026-12-08 and closed its train). 4.0.5 (W1490, owner 2026-12-07 "once all is done raise the version and build 761"): co-op plays like the Ascent (W1488), cheaper E-B relic upgrades (W1489), holiday bosses 2 XP (W1487); 4.0.4 was approved, its train closed. 4.0.4 (W1458, owner 2026-12-05 "yes do a test build"): the battle feel test build (4.0.3 was approved, its train closed). 4.0.3 (W1453, owner 2026-12-04 "add the star prompt"): Apple's star sheet in the iOS app. 4.0.2 (W1448, owner 2026-12-04 "Yes build" 727 as 4.0.2): floor 103 eased, the Collection Log counts all 75 relics. 4.0.1 (W1432): floor 103, Eternal Form, the Ascent's music on by default. 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.9-w1562';   // 4.0.9
+  const APP_BUILD_TAG = '4.0.9-w1564';   // 4.0.9
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -15114,7 +15114,7 @@
   // which lifts their health too (it comes from defense): 0.85 → 0.95 = 262/254 → 288/279. His pick, "A bit stronger".
   // Sim at 0.95 (n=1000, max build, Usurper first, 0/5/10/12/19/all shadows): Nightfall 16/30/42/62/68/70, Duskforge
   // 51/57/66/68/79/84, Vigil 33/46/55/59/77/81; floor 100 is unchanged. The numbers above are the 0.85 tuning.
-  let DUO_POWER = 0.95, DUO_ENRAGE_ATK = 1.25, DUO_ENRAGE_EDGE = 1.25, DUO_ENRAGE_HEAL = 0, DUO_SURGE_TAKEN = 1.0;   // let: the sim tunes them (Arena._battle.tune)
+  let DUO_POWER = 1.05, DUO_ENRAGE_ATK = 1.25, DUO_ENRAGE_EDGE = 1.25, DUO_ENRAGE_HEAL = 0, DUO_SURGE_TAKEN = 1.0;   // let: the sim tunes them (Arena._battle.tune) · W1564 — DUO_POWER was 0.95: owner 2026-12-20, "it becomes more difficult each floor" (the table sits above ALCH_FORM_POWER)
   let DUO_SHARES = [1, 1];   // each monster's power share (× DUO_POWER)
   let DUO_RISE = 0.75;       // the enraged survivor rises to at least this share of YOUR attack, defense and edge
   const ASCENT_DUO = [
@@ -15150,7 +15150,7 @@
   // Sim-tuned (node tools/sim-ascent.js --dragon; max relic set, best target order). Each head is measured as the whole
   // dragon at the one-hit cliff (outPow), or every shadow would one-shot the heads. Every weapon is harder than floor 101 at
   // every army size (TUNING below); Duskforge, which reads the badges best, gains the most from reading them here.
-  let DRAGON_POWER = 0.7, DRAGON_ENRAGE_ATK = 1.2, DRAGON_ENRAGE_EDGE = 1.2, DRAGON_RISE = 0;   // let: the sim tunes them
+  let DRAGON_POWER = 0.8, DRAGON_ENRAGE_ATK = 1.2, DRAGON_ENRAGE_EDGE = 1.2, DRAGON_RISE = 0;   // let: the sim tunes them · W1564 — DRAGON_POWER was 0.7
   let DRAGON_SHARES = [1, 1, 1];
   let DF_PCT = 0.0175, DF_FIRE = 1.5, DF_DUR = 2, DF_GROW = 0;   // DF_GROW: the fire grows hotter every turn (× 1 + DF_GROW × (turn − 1))
   const ASCENT_DRAGON = [
@@ -15241,7 +15241,11 @@
   let ALCH_ENRAGE_ATK = 1.2, ALCH_ENRAGE_EDGE = 1.2;
   let ALCH_BRUTE_DEF = 0.2;           // W1537 — the Brutes' defense (and the health it buys) × this: low HP, low defense
   let ALCH_BRUTE_CLIFF = [0, 0.9, 0];          // W1537 — per member [Alch, Hitter, Shield] or one number: a Brute's own one-hit cliff, × a full member's power (0: off, the three together)
-  let ALCH_FORM_POWER = 1.1;          // Acts II-III: a third of floor 100's power × this, split by each form's shares
+  // W1564 — owner 2026-12-20, after a hunter beat 100, 101 and 102 in fifteen minutes: "100-105 are all scaled effectively and
+  // correctly so that it becomes more difficult each floor". The power a hunter needs to win half the time (sim, n 400, four
+  // weapons, three ultimates, the median; Eternal Form left out), floors 100 to 105: 844 / 956 / 1001 / 1264 / 1210 / 1585 before,
+  // 844 / 1046 / 1143 / 1264 / 1304 / 1585 now. DUO_POWER 0.95 -> 1.05, DRAGON_POWER 0.7 -> 0.8, ALCH_FORM_POWER 1.1 -> 1.2.
+  let ALCH_FORM_POWER = 1.2;          // Acts II-III: a third of floor 100's power × this, split by each form's shares
   let ALCH_DOT = 1.0;                 // a burn or a bleed on his forms ticks at this share (1: in full)
   let ALCH_FLAIL_PCT = 0.02;          // the Many-Armed flail: this share of your health, whatever your armor
   let ALCH_TURN_CAP = 55;             // three acts: the cap (40 elsewhere) for this floor only
@@ -39929,6 +39933,7 @@
       items: [
         { emoji: '', title: 'GOAT can drop', description: "Every S-tier boss, solo or co-op, now has a 1% chance to drop the title GOAT. It has a goat beside it too." },   // W1559
         { emoji: '', title: "The Gatewarden’s Helm", description: "The Sevenfold Colossus now has a 5% chance to drop it. The Gatewarden still drops it too." },   // W1559
+        { emoji: '', title: 'A steeper climb past 100', description: "Floors 101, 102 and 104 are harder now, and so is the Architect on 105. Floors you have already beaten stay beaten." },   // W1562, W1564
         { emoji: '', title: 'Echo battles', description: "They open from a friend's card, and the results show how the fight went. The victory screen no longer plays again and again." },   // W1556
         { emoji: '', title: 'Final Boss', description: "The title now wears the Architect's own tower, on fire." },   // W1560
         { emoji: '', title: 'Music button', description: "Tap the note in an Ascent fight to turn the music off or on." },   // W1557

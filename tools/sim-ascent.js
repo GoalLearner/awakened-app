@@ -126,6 +126,7 @@ if (process.argv.indexOf('--ults') !== -1) {
 // ── W1344: FLOOR 101, two at once (opt-in: `node tools/sim-ascent.js --duo [n]`). The owner's target for a max build
 // (Nightfall, all relics and sets) is about 35% with no shadows rising to about 75% with every one, harder than floor 100.
 // W1347: after an easy win he picked "A bit stronger" (DUO_POWER 0.95): about 16% alone, about 70% with every shadow.
+// W1564: DUO_POWER 1.05, about 12% alone, about 68% with every shadow (why: the note above ALCH_FORM_POWER in app.js).
 // Rows: the Usurper first (the strong play, 'threat': hit the bigger hitter), and the Pretender first ('back') for contrast.
 if (process.argv.indexOf('--duo') !== -1) {
   const n = +(process.argv[process.argv.indexOf('--duo') + 1]) || 1000;
@@ -143,7 +144,7 @@ if (process.argv.indexOf('--duo') !== -1) {
 // its floor-101 rate at every army size; the best order is the Fang head first (Fire first is close for Nightfall), and
 // the Smoke head first is the trap. Tuned at DRAGON_POWER 0.7, DF_PCT 0.0175 (n=1000, seed0 3, best order, 0/5/10/12/19/all):
 // Nightfall 6/11/17/19/27/42 (F101 16/30/42/62/68/70), Duskforge 26/46/57/59/71/79 (F101 51/57/66/68/79/84),
-// Vigil 3/9/16/20/29/43 (F101 33/46/55/59/77/81).
+// Vigil 3/9/16/20/29/43 (F101 33/46/55/59/77/81). W1564: DRAGON_POWER 0.8, so every number above is lower now.
 if (process.argv.indexOf('--dragon') !== -1) {
   const n = +(process.argv[process.argv.indexOf('--dragon') + 1]) || 1000;
   const SH = [0, 5, 10, 12, 19, 99];

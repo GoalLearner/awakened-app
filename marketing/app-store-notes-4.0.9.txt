@@ -7,7 +7,7 @@ New drops from S-tier bosses.
 • Echo battles open from a friend's card, and the results show how the fight went.
 • Tap the note in an Ascent fight to turn the music off or on.
 • The title Final Boss now wears the Architect's own tower, on fire.
-• The Architect on floor 105 is a little tougher.
+• Past floor 100 the climb gets steeper: floors 101, 102, 104 and 105 are harder now.
 
 === es-MX ===
 Nuevas recompensas de los jefes de rango S.
@@ -18,7 +18,7 @@ Nuevas recompensas de los jefes de rango S.
 • Las batallas de Eco se abren desde la tarjeta de un amigo, y los resultados muestran cómo fue la pelea.
 • Toca la nota en una pelea del Ascenso para apagar o encender la música.
 • El título Final Boss ahora lleva la torre del Arquitecto en llamas.
-• El Arquitecto del piso 105 es un poco más resistente.
+• Después del piso 100 la subida es más dura: los pisos 101, 102, 104 y 105 ahora son más difíciles.
 
 === no ===
 Nye belønninger fra S-bossene.
@@ -29,7 +29,7 @@ Nye belønninger fra S-bossene.
 • Echo-kamper åpnes fra kortet til en venn, og resultatet viser hvordan kampen gikk.
 • Trykk på noten i en Ascent-kamp for å slå musikken av eller på.
 • Tittelen Final Boss bærer nå Arkitektens eget tårn i flammer.
-• Arkitekten i etasje 105 tåler litt mer.
+• Etter etasje 100 blir klatringen brattere: etasje 101, 102, 104 og 105 er vanskeligere nå.
 
 === ja ===
 Sランクのボスに新しいドロップ。
@@ -40,4 +40,4 @@ Sランクのボスに新しいドロップ。
 ・Echoバトルはフレンドのカードから始められ、結果画面で戦いの内容を確認できます。
 ・アセントの戦闘中に音符をタップすると、音楽のオン・オフを切り替えられます。
 ・称号「Final Boss」に、燃え上がる建築家の塔が付きました。
-・105階の建築家が少し手ごわくなりました。
+・100階から先がさらに手ごわくなりました。101階、102階、104階、105階の難易度が上がっています。

@@ -11280,25 +11280,26 @@ test.describe('CC · The Shadow Army drops like a pet (W1035 · W1047)', () => {
   // W1344 — owner 2026-11-27: floor 101 is two monsters at once, harder than floor 100 (his pick: about 35% for a max build
   // alone, about 75% with every shadow). Hitting the Usurper first (the sim's default 'threat' target) is the strong play.
   // W1347 — then "A bit stronger" (DUO_POWER 0.95): about one in six alone (17.7%), about seven in ten with every shadow (71%).
-  test('W1344 — floor 101: the max build wins about one in six alone, about seven in ten with every shadow, under floor 100', async ({ page }) => {
+  // W1564 — owner 2026-12-20, "it becomes more difficult each floor" (DUO_POWER 1.05): 11.8 / 17.0 / 68.2%.
+  test('W1344 — floor 101: the max build wins about one in eight alone, about two in three with every shadow, under floor 100', async ({ page }) => {
     test.setTimeout(120_000);
     await freshApp(page);
     const r = await page.evaluate(() => [0, 5, 99].map((k) =>
       (window as any).Arena.simAscent(101, 'nightfall_blade', { n: 600, invest: 'max', shadows: k }).winRate));
     const f100 = await page.evaluate(() => (window as any).Arena.simAscent(100, 'nightfall_blade', { n: 600, invest: 'max', shadows: 0 }).winRate);
-    expect(r[0]).toBeGreaterThanOrEqual(0.09);
-    expect(r[0]).toBeLessThanOrEqual(0.29);
+    expect(r[0]).toBeGreaterThanOrEqual(0.05);
+    expect(r[0]).toBeLessThanOrEqual(0.17);   // W1564 — under the 17.7% it was
     expect(r[1]).toBeGreaterThan(r[0]);
     expect(r[2]).toBeGreaterThan(r[1]);
-    expect(r[2]).toBeGreaterThanOrEqual(0.63);
-    expect(r[2]).toBeLessThanOrEqual(0.83);
+    expect(r[2]).toBeGreaterThanOrEqual(0.58);
+    expect(r[2]).toBeLessThanOrEqual(0.78);
     expect(r[0]).toBeLessThan(f100);
   });
 
   // W1348 — owner 2026-11-28: floor 102 is the King Black Dragon, "stronger than floor 101 obviously". Three heads and a
   // dragonfire nothing stops. The max build with Nightfall (Fang head first, the sim's default): about 1 in 20 alone, about
   // 9 in 20 with every shadow (4.5% / 9% / 44.7%); Duskforge, the best reader, about 1 in 4 alone (25%). Every number sits
-  // under floor 101's at the same army size.
+  // under floor 101's at the same army size. W1564 (DRAGON_POWER 0.7 -> 0.8): Nightfall 0.7 / 2.8 / 31.5%, Duskforge 9.2 / 75.7%.
   test('W1348 — floor 102: harder than floor 101 at every army size, and shadows still help', async ({ page }) => {
     test.setTimeout(180_000);
     await freshApp(page);
@@ -11308,12 +11309,12 @@ test.describe('CC · The Shadow Army drops like a pet (W1035 · W1047)', () => {
       (window as any).Arena.simAscent(101, 'nightfall_blade', { n: 600, invest: 'max', shadows: k }).winRate));
     const dk = await page.evaluate(() => [0, 99].map((k) => [102, 101].map((f) =>
       (window as any).Arena.simAscent(f, 'duskforge_greatblade', { n: 600, invest: 'max', shadows: k }).winRate)));
-    expect(r[0]).toBeGreaterThanOrEqual(0.01);
-    expect(r[0]).toBeLessThanOrEqual(0.12);
+    expect(r[0]).toBeGreaterThan(0);
+    expect(r[0]).toBeLessThanOrEqual(0.04);   // W1564 — under the 4.5% it was
     expect(r[1]).toBeGreaterThan(r[0]);
     expect(r[2]).toBeGreaterThan(r[1]);
-    expect(r[2]).toBeGreaterThanOrEqual(0.32);
-    expect(r[2]).toBeLessThanOrEqual(0.56);
+    expect(r[2]).toBeGreaterThanOrEqual(0.22);
+    expect(r[2]).toBeLessThanOrEqual(0.42);
     r.forEach((x, i) => expect(x).toBeLessThan(r101[i]));
     dk.forEach(([f102, f101]) => expect(f102).toBeLessThan(f101));
   });
@@ -11345,7 +11346,8 @@ test.describe('CC · The Shadow Army drops like a pet (W1035 · W1047)', () => {
   // W1525 — floor 104, the Alchemist: three acts (the Maker and his two Brutes; the Venom and Many-Armed forms; the Last
   // Vial on a fresh bar) and three vials picked blind. Owner's brief: the max build next to nothing alone (at most 1%),
   // under floor 103 with ten shadows, about half with every shadow and still under 103; the turn cap (55) rarely decides a
-  // win. Today (seed 1, n 1000): Nightfall 0 / 1.8 / 46.4%, Duskforge 0.1 / 1.7 / 52.7% (103: 0 / 5.8 / 70.0, 0.1 / 7.0 / 70.9).
+  // win. Then (seed 1, n 1000): Nightfall 0 / 1.8 / 46.4%, Duskforge 0.1 / 1.7 / 52.7% (103: 0 / 5.8 / 70.0, 0.1 / 7.0 / 70.9).
+  // W1564 (ALCH_FORM_POWER 1.1 -> 1.2, so 104 is harder than 103 in the median again): Nightfall 0 / 0 / 26.3%, Duskforge 0 / 0.3 / 40.5%.
   test('W1525 — floor 104: harder than floor 103 at every army size, shadows still help, the cap rarely decides it', async ({ page }) => {
     test.setTimeout(300_000);
     await freshApp(page);
@@ -11360,10 +11362,10 @@ test.describe('CC · The Shadow Army drops like a pet (W1035 · W1047)', () => {
     expect(r[1][0]).toBeLessThan(r103[1]);
     expect(dk[1][0]).toBeLessThan(dk[1][1]);
     expect(r[2][0]).toBeGreaterThan(r[1][0]);
-    expect(r[2][0]).toBeGreaterThanOrEqual(0.40);
-    expect(r[2][0]).toBeLessThanOrEqual(0.65);
+    expect(r[2][0]).toBeGreaterThanOrEqual(0.17);
+    expect(r[2][0]).toBeLessThanOrEqual(0.37);
     expect(r[2][0]).toBeLessThan(r103[2]);
-    expect(dk[2][0]).toBeGreaterThanOrEqual(0.45);
+    expect(dk[2][0]).toBeGreaterThanOrEqual(0.30);
     expect(dk[2][0]).toBeLessThan(dk[2][1]);
     r.forEach(([, t, out]) => { expect(t).toBeGreaterThanOrEqual(15); expect(out).toBeLessThanOrEqual(6); });   // 1% of 600: the cap rarely decides it
   });
