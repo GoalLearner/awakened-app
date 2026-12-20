@@ -156,6 +156,7 @@ fi
 # in index.html's <script> graph above and must be copied by name)
 mkdir -p www/assets/fx/lottie www/lib
 cp assets/fx/*.png www/assets/fx/
+cp assets/fx/*.webp www/assets/fx/   # W1560 — the burning tower (Final Boss's title)
 cp assets/fx/lottie/*.json www/assets/fx/lottie/
 mkdir -p www/assets/fx/ss   # W1237 — the sword pack's sheets + Kenney smoke
 cp assets/fx/ss/*.webp www/assets/fx/ss/
