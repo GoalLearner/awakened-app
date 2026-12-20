@@ -20181,7 +20181,7 @@
     requestAnimationFrame(settle);
     setTimeout(settle, 60);
     // W424 — populate the Arena Entry banner's standing on first tower view (cached after).
-    try { if (PVP_ENABLED && !_pvpRating && window.PvP && PvP.rating) _pvpFetchRating(); } catch (_) {}
+    try { if (PVP_ENABLED && PVP_ARENA_ON && !_pvpRating && window.PvP && PvP.rating) _pvpFetchRating(); } catch (_) {}
   }
   // A band on the rail: open its tile and bring it up; a band above you goes back to the fight.
   function _twGoBand(bi) {
@@ -26446,7 +26446,7 @@
   }
 
   // ── open / close + wiring ─────────────────────────────────────────  // ── open / close + wiring ─────────────────────────────────────────
-  function openArena(skipOpening, testBuild) {
+  function openArena(skipOpening, testBuild, bare) {   // W1556 — bare: the overlay only, without the tower and its music (an Echo battle fills it)
     const ov = document.getElementById('arena-overlay');
     if (!ov) return;
     _ascTestBuild = testBuild ? _ascMakeTestBuild() : null;   // W1061 — only the owner's test door passes it
@@ -26456,7 +26456,8 @@
     // W248 — opening the Arena is a user gesture: unlock the context, start the
     // buffer decodes, and cue the menu music (starts the moment its decode lands).
     try { _audUnlock(); _audLoadMusic(); } catch (_) {}
-    _arRenderTower();
+    if (bare) { _AUD.want = null; _fightCrumbEnd(); _arRevealing = false; _arSess = null; _arBodyMode(false); _arSet(''); }
+    else _arRenderTower();
     ov.classList.remove('hidden');
     ov.setAttribute('aria-hidden', 'false');
     // W714 — pause the home screen's infinite glow/aura animations while the
@@ -26475,7 +26476,7 @@
   // its first-entry challenge). openArena() runs first (un-hides #arena-overlay + wires the
   // [data-ar] handler via setupArena); then _pvpOpenLobby() swaps the tower body for the PvP hub.
   function openArenaPvP() {
-    if (!PVP_ENABLED) return;
+    if (!PVP_ENABLED || !PVP_ARENA_ON) return;
     if (PVP_RANKED_LOCKED) { _pvpLockedNudge(); return; }   // W795 — sealed queue: explain + point at the Ascent
     try { openArena(true); } catch (_) { return; }   // true = skip the Ascent opening over the hub
     try { _pvpOpenLobby(); } catch (_) {}
@@ -26661,6 +26662,8 @@
       else if (a === 'ults')    { try { openUltSheet(act.getAttribute('data-ult') || getEquippedUltimate()); } catch (_) {} }   // W1429 — or the one the row names   // W1173 — the ultimates, from the Ascent (W1185: the ultimate's own sheet, above it)
       else if (a === 'tips')    { try { _arOpenCombatTriangle(); } catch (_) {} }   // W294 combat-styles primer
       else if (a === 'powerinfo') { try { _arOpenPowerBreakdown(); } catch (_) {} }   // W518 — habit→power thread keystone
+      else if (a === 'echodone')  { try { _pvpEchoLeave(); } catch (_) {} }   // W1556 — back to the friend's card
+      else if (!PVP_ARENA_ON && (a === 'duel' || (/^pvp/.test(a) && a !== 'pvpfight' && a !== 'pvprematch'))) { /* W1556 — the Arena is closed */ }
       else if (a === 'duel')      { if (PVP_ENABLED) { if (PVP_RANKED_LOCKED) { _pvpLockedNudge(); } else { try { _pvpOpenLobby(); } catch (_) {} } } }   // W404 — enter the PvP duel lobby (gated); W795 — sealed while the queue lock is on
       else if (a === 'pvpcreate') { try { _pvpCreate(); } catch (_) {} }
       else if (a === 'pvpjoin')   { try { const el = document.getElementById('pvp-code-input'); _pvpJoin(el ? el.value : ''); } catch (_) {} }
@@ -26732,6 +26735,10 @@
   // stays deployed + untouched; flip to false to re-open the queue, no rebuild
   // of anything else needed.
   const PVP_RANKED_LOCKED = true;
+  // W1556 — owner 2026-12-19: "there is no arena anymore and there is no rated duel anymore so I want this screen to be
+  // removed". Off: the hub, rated Echoes, Find Match, the ladder, the match history and live duels by code have no way in.
+  // A friend's Echo, from their card, is the one duel. The code stays, switched off.
+  const PVP_ARENA_ON = false;
   // W1434 — the Co-op Tower (prototype, branch coop-tower): on, the home tile opens it; off, the tile stays SEALED.
   const COOP_TOWER_ON = true;
   function _pvpLockedNudge() {
@@ -26745,6 +26752,7 @@
     let ws = null, code = null, you = null;
     let pollTimer = null, pingTimer = null, reconnectTimer = null;
     let onMsg = null, closed = true, wsReady = false, lastPhase = null;
+    let pollSeq = 0, polling = false, callSeq = 0;   // W1556
 
     function base() {
       // localhost override is for GENUINE browser dev ONLY. The Capacitor iOS
@@ -26812,12 +26820,17 @@
     // HTTP fallback: poll state; emit synthetic 'state'/'match_end' (no per-turn
     // events over poll — the stage snaps HP from the view instead of animating).
     function startPoll() {
-      if (closed || pollTimer) return;
+      // W1556 — one loop at a time, and a stopped one stays stopped: a tick waiting on the server used to be missed by both
+      // checks, so a second loop could start beside it and the old one outlived the socket coming back
+      if (closed || polling) return;
+      polling = true;
+      const my = ++pollSeq, off = function () { return closed || my !== pollSeq; };
       const tick = async function () {
-        if (closed) return;
+        if (off()) return;
         let good = false;
         try {
           const r = await http('GET', '/v1/pvp/state?code=' + encodeURIComponent(code));
+          if (off()) return;
           if (r && r.ok && r.state) {
             good = true;
             const s = r.state;
@@ -26827,11 +26840,11 @@
           }
         } catch (_) {}
         pollDelay = good ? 1500 : Math.min(15000, pollDelay * 2);   // W1078
-        if (!closed) pollTimer = setTimeout(tick, pollDelay);
+        if (!off()) pollTimer = setTimeout(tick, pollDelay);
       };
       tick();
     }
-    function stopPoll() { if (pollTimer) { clearTimeout(pollTimer); pollTimer = null; } }
+    function stopPoll() { pollSeq++; polling = false; if (pollTimer) { clearTimeout(pollTimer); pollTimer = null; } }
 
     return {
       async create(combatant, rankedFlag) {
@@ -26860,7 +26873,12 @@
       // accepted friendship + runs it UNRANKED (you pick the opponent → no ELO move).
       async echoFriend(friendAlias, combatant) {
         this.close(); closed = false; lastPhase = null;
+        const my = callSeq;
         const r = await http('POST', '/v1/pvp/echo-friend', { friendAlias: friendAlias, combatant: combatant });
+        if (my !== callSeq) {   // W1556 — cancelled while it was on its way: end that fight, and leave a newer one alone
+          if (r && r.ok && r.code) http('POST', '/v1/pvp/forfeit', { code: r.code }).catch(function () {});
+          return null;
+        }
         if (r && r.ok && r.code) { code = r.code; you = (r.state && r.state.you) || 'p'; connect(); }
         else closed = true;
         return r;
@@ -26881,7 +26899,7 @@
       async history(limit) { try { return await http('GET', '/v1/pvp/history?limit=' + (limit || 12)); } catch (_) { return null; } },
       onMessage(fn) { onMsg = fn; },
       close() {
-        closed = true; stopPoll(); stopPing();
+        closed = true; callSeq++; stopPoll(); stopPing();
         if (reconnectTimer) { clearTimeout(reconnectTimer); reconnectTimer = null; }
         try { if (ws) { ws.onclose = null; ws.close(); } } catch (_) {}
         ws = null; wsReady = false;
@@ -29253,6 +29271,8 @@
   let _pvpEchoName = '';           // the friend whose Echo we're sparring (for the "Spar again" rematch)
   let _pvpEchoAvatar = '';         // that friend's avatar (for the summon screen + rematch)
   let _pvpEchoFriends = null;      // W441 — cached accepted-friends list for the Arena "Spar a Friend's Echo" picker
+  let _pvpEchoSeq = 0;             // W1556 — the summon in hand; leaving moves it on, so a late answer is dropped
+  let _pvpResultShown = false;     // W1556 — this match's result is up: it plays once
   let _pvpEchoBusy = false;        // W445 — a friend-Echo summon is in flight; ignore re-taps (they'd trip the rate limiter)
   let _pvpVsTimer = null;          // pre-match VS auto-advance
   let _pvpVsCountTimer = null;     // pre-match VS 3-2-1 countdown ticker
@@ -29353,6 +29373,7 @@
 
   // ── lobby ──
   function _pvpOpenLobby() {
+    if (!PVP_ARENA_ON) { _pvpEchoLeave(); return; }   // W1556
     _pvpTeardown();
     try { if (_audCtx()) _AUD_PVP.forEach((sl) => { if (!_AUD.buffers[sl] && !_AUD.missing[sl] && !_AUD.loading[sl]) _audLoadSlot(sl); }); } catch (_) {}   // W1534 — the tier stings load with the lobby
     _arClearTimers();
@@ -29573,18 +29594,15 @@
     if (!mode || mode === 'home') { _arSet(_pvpHubHtml()); return; }
     let body, headK = 'RANKED PvP', headT = 'The Arena', headS = 'Real-time, server-judged.';
     if (mode === 'searching' && x.friend) {
-      // W440 — summoning a FRIEND's Echo: an AI mirror of their real loadout, UNRANKED (you pick
-      // the opponent, so it never moves rank). Same teal scan-ring screen, friend-flavoured copy.
-      headK = 'FRIENDLY ECHO'; headT = 'The Arena'; headS = '';
-      const fav = _pvpSafeAvatar(x.friendAvatar || ''), fname = esc(x.friend);
-      body = '<div class="pvp-vs2-search pvp-echo-summon pvp-echo-summon--friend">' +
-        '<div class="pvp-vs2-scan"><span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span>' +
-          (fav ? '<img class="spr" src="' + esc(fav) + '" alt="">' : '<span class="emb">' + _pvpTierEmblem('bronze', 88) + '</span>') + '</div>' +
-        '<div class="pvp-vs2-search-eb">Friendly Echo &middot; Unrated</div>' +
-        '<div class="pvp-vs2-search-h">Summoning ' + fname + '’s Echo</div>' +
-        '<div class="pvp-vs2-search-w">Mirroring ' + fname + '’s loadout &mdash; the duel begins automatically.</div>' +
-        '<div class="pvp-echo-tag pvp-echo-tag--load"><span class="dots"><i></i><i></i><i></i></span> Loading &middot; no need to tap</div>' +
-        '</div>';
+      // W440 — summoning a friend's Echo · W1556 — the friend, and nothing about an Arena or a rating
+      const fav = _pvpSafeAvatar(x.friendAvatar || '');
+      _arSet('<div class="ed es"><div class="ed-top">ECHO BATTLE</div>' +
+        '<div class="es-art">' + (fav ? '<img src="' + esc(fav) + '" alt="">' : '<div class="pvp-mono">' + esc((x.friend[0] || '?').toUpperCase()) + '</div>') + '</div>' +
+        '<div class="es-t">Summoning ' + esc(_dn(x.friend)) + '&rsquo;s Echo</div><div class="es-d" aria-hidden="true"><i></i><i></i><i></i></div>' +
+        '<button type="button" class="ed-quiet" data-ar="echodone">Cancel</button></div>');
+      const sb = _arBody(); if (sb) { sb.classList.add('ar-body--mx'); sb.scrollTop = 0; }
+      _pvpExitPill(false);
+      return;
     } else if (mode === 'searching') {
       // W433 "Echo Mode" (ClaudeDesign) — summoning a RATED AI hunter (Echo) mirrored at your
       // ELO band. Openly an AI; the duel still moves your rank. (Same teal scan-ring screen.)
@@ -29813,54 +29831,52 @@
   // W440 — "Duel a Friend's Echo": spar an AI mirror of an accepted friend's published loadout.
   // Always UNRANKED (the server runs it ranked:false), and fully async — the friend needn't be
   // online; the Echo plays with the shipped Ascent AI. Reached from the friend's profile card.
+  // W1556 — card -> summon (silent) -> matchup -> fight -> result -> card. Nothing here opens the tower.
   async function _pvpEchoFriend(friendAlias, friendAvatar) {
     const alias = String(friendAlias || '').trim();
     if (!alias || !PVP_ENABLED) return;
-    // W445 — Rendell hit this: tapping the friend row repeatedly (it felt unresponsive while the
-    // match span up) stacked summon calls that tripped the duel rate-limiter ("slow down a moment").
-    // Guard re-entry so ONE tap → loading → auto-enter; further taps are no-ops until this resolves.
+    // W445 — Rendell hit this: repeated taps stacked summon calls that tripped the rate limiter. One tap, one summon.
     if (_pvpEchoBusy) return;
+    let u = null; try { u = window.Auth && Auth.getCurrentUser && Auth.getCurrentUser(); } catch (_) {}
+    if (!u) { showSystemNotice('Sign in first', 'Sign in to spar a friend&rsquo;s Echo.'); return; }
+    const my = ++_pvpEchoSeq;
     _pvpEchoBusy = true;
     try {
       try { _closeProfileCard(); } catch (_) {}
-      // only (re)open the Arena overlay if it's hidden — from the friend picker we're already inside
-      // it, and a fresh openArena() would flash the tower behind the summon (read as "nothing happened").
-      try { const ov = document.getElementById('arena-overlay'); if (!ov || ov.classList.contains('hidden')) openArena(); } catch (_) {}
-      if (!_pvpRequireAuth()) return;
-      _pvpTeardown(); _arClearTimers(); _arSess = null; _arBodyMode(false);
+      _pvpTeardown(); _arClearTimers();
+      openArena(true, false, true);
+      try { _AUD.want = null; _audStopMusic(0.3); } catch (_) {}   // owner 2026-12-19: no music while it is summoning
       _pvpFriendEcho = true; _pvpEchoName = alias; _pvpEchoAvatar = _pvpSafeAvatar(friendAvatar || '');
       _pvpOpponentMeta = null;
       _pvpRenderLobby('searching', { friend: alias, friendAvatar: _pvpEchoAvatar });
       PvP.onMessage(_pvpOnMessage);
       let r; try { r = await PvP.echoFriend(alias, _pvpBuildMyCombatant()); } catch (_) { r = null; }
-      if (_arView !== 'pvp-lobby') {   // user left mid-summon — don't orphan the match
-        if (r && r.ok && r.code) { try { PvP.forfeit(); } catch (_) {} }
-        try { _pvpTeardown(); } catch (_) {}
-        return;
-      }
-      if (!(r && r.ok && r.code)) {
-        // land on the friend-Echo picker with an inline reason (a NO_ECHO friend just hasn't updated
-        // yet) — '_pvpRenderLobby("home")' would swallow the message. Picker = a natural "pick another".
-        _pvpFriendEcho = false;
-        const fl = _pvpEchoFriends || (_friendsCache && Array.isArray(_friendsCache.friends) ? _friendsCache.friends : []);
-        _pvpRenderFriendEchoPicker(fl, { err: alias + ' — ' + _pvpEchoErr(r) });
-        return;
-      }
-      _pvpYou = PvP.you || 'p'; _pvpCode = r.code; _pvpView = r.state || null;
+      if (my !== _pvpEchoSeq) return;   // cancelled: the transport ends the fight it was sent
+      if (!(r && r.ok && r.code && r.state)) { _pvpEchoLeave(_pvpEchoErr(r)); return; }
+      _pvpYou = PvP.you || 'p'; _pvpCode = r.code; _pvpView = r.state;
       _pvpOpponentMeta = r.opponent || null;
-      if (r.state) _pvpStartVs(r.state);   // → the VS pre-roll auto-advances into the battle
+      _pvpStartVs(r.state);
     } finally {
-      _pvpEchoBusy = false;
+      if (my === _pvpEchoSeq) _pvpEchoBusy = false;
     }
   }
+  // W1556 — out of an Echo battle, from any of its screens: the friend's card again, with a reason when there is one.
+  function _pvpEchoLeave(why) {
+    const who = _pvpFriendEcho ? _pvpEchoName : '';
+    _pvpEchoSeq++; _pvpEchoBusy = false; _pvpFriendEcho = false;
+    closeArena();
+    if (why) showSystemNotice('No Echo right now', esc(why));   // before the card: the stage holds a notice back behind an open sheet
+    if (who) { try { _openProfileCard(who); } catch (_) {} }
+  }
+  function _pvpExitPill(on) { try { const x = document.getElementById('arena-close'); if (x) x.style.visibility = on ? '' : 'hidden'; } catch (_) {} }
   // Friendly, specific copy for the Echo-summon failure modes (the generic _pvpErr is rank-flavoured).
   function _pvpEchoErr(r) {
     const c = (r && (r.code || r.error)) || '';
-    if (c === 'NOT_FRIENDS') return 'you can only spar an accepted friend’s Echo.';
-    if (c === 'NO_ECHO')     return 'they haven’t published a loadout to spar yet (needs the latest app version).';
-    if (c === 'NOT_FOUND')   return 'that hunter could not be found.';
-    if (c === 'RATE_LIMITED') return 'slow down a moment, then try again.';
-    return _pvpErr(r);
+    if (c === 'NOT_FRIENDS') return 'You can only spar an accepted friend’s Echo.';
+    if (c === 'NO_ECHO')     return 'This hunter needs to open the latest version of the app first.';
+    if (c === 'NOT_FOUND')   return 'That hunter could not be found.';
+    if (c === 'RATE_LIMITED') return 'Slow down a moment, then try again.';
+    return 'Could not reach the Echo. Check your connection and try again.';
   }
   // W441 — the Arena "Spar a Friend's Echo" picker: list accepted friends; tap one to summon an
   // unranked AI mirror of their published loadout. (Friends who haven't updated yet surface a clear
@@ -30045,6 +30061,17 @@
   function _edGear(label, a, b) {
     return a || b ? '<div class="ed-gear"><div>' + esc(a || '–') + '</div><div class="k">' + label + '</div><div class="f">' + esc(b || '–') + '</div></div>' : '';
   }
+  // both hunters and their names; lost: 'y' | 'f' greys that one (the result, W1556)
+  function _edHeroHtml(me, opp, oppName, lost) {
+    let avatar = ''; try { avatar = getAvatarSrc(); } catch (_) {}
+    let myName = me.alias || me.name || ''; try { if (!myName && typeof playerName === 'string') myName = playerName; } catch (_) {}
+    const nm = function (alias) { return String(_dn(alias || 'You')); };
+    const crown = function (alias) { try { return _crownFor(alias); } catch (_) { return ''; } };
+    const you = avatar ? '<img src="' + esc(avatar) + '" alt="">' : '<div class="pvp-mono">YOU</div>';
+    const foe = _pvpSprite(opp.avatar || (_pvpOpponentMeta || {}).avatar, (oppName[0] || '?').toUpperCase());
+    return '<div class="ed-hero"><div class="p y' + (lost === 'y' ? ' lost' : '') + '">' + you + '</div><div class="vs">VS</div><div class="p f' + (lost === 'f' ? ' lost' : '') + '">' + foe + '</div></div>' +
+      '<div class="ed-names"><div' + (nm(myName).length > 11 ? ' class="long"' : '') + '>' + esc(nm(myName)) + crown(myName) + '</div><div class="f' + (nm(oppName).length > 11 ? ' long' : '') + '">' + esc(nm(oppName)) + crown(oppName) + '</div></div>';
+  }
   function _edNumbersHtml(y, f) {
     if (!y.sheet || !f.sheet) return '';
     const army = y.pct > 0 || f.pct > 0;
@@ -30079,25 +30106,18 @@
     // tier ceremonies + the rank-change badge are for PLACED hunters only — during placement the
     // hub still reads "Unranked", so a "RANK UP" fanfare would contradict it. Capture pre-match.
     _pvpPrePlaced = _pvpRating ? _pvpPlacement(_pvpRating).placed : false;
-    _pvpCeremonyDone = false; _pvpStreakApplied = false;   // a fresh match can fire the ceremony again
+    _pvpCeremonyDone = false; _pvpStreakApplied = false; _pvpResultShown = false;   // a fresh match can fire the ceremony again
     _arBodyMode(false); _arClearTimers();
     const me = view.me || {}, opp = view.opp || {}, oppMeta = _pvpOpponentMeta || {};
-    let avatar = ''; try { avatar = getAvatarSrc(); } catch (_) {}
     const oppName = opp.alias || opp.name || oppMeta.alias || 'Challenger';
-    const mono = esc(((oppName[0] || '?')).toUpperCase());
     let myWeapon = me.weaponName || ''; try { if (!myWeapon) myWeapon = _arenaWeaponName(); } catch (_) {}
     const oppWeapon = opp.weaponName || oppMeta.weaponName || '';
-    let myName = me.alias || me.name || ''; try { if (!myName && typeof playerName === 'string') myName = playerName; } catch (_) {}
     const y = _edSide(me, myWeapon), f = _edSide(opp, oppWeapon);
-    const youSprite = avatar ? '<img src="' + esc(avatar) + '" alt="">' : '<div class="pvp-mono">YOU</div>';
-    const foeSprite = _pvpSprite(opp.avatar || oppMeta.avatar, mono);
-    const nm = function (alias) { return String(_dn(alias || 'You')); };
-    const crown = function (alias) { try { return _crownFor(alias); } catch (_) { return ''; } };
+    _pvpExitPill(true);
     _arSet(
       '<div class="ed">' +
         '<div class="ed-top">' + (opp.isBot ? 'ECHO BATTLE' : 'DUEL') + '</div>' +
-        '<div class="ed-hero"><div class="p y">' + youSprite + '</div><div class="vs">VS</div><div class="p f">' + foeSprite + '</div></div>' +
-        '<div class="ed-names"><div' + (nm(myName).length > 11 ? ' class="long"' : '') + '>' + esc(nm(myName)) + crown(myName) + '</div><div class="f' + (nm(oppName).length > 11 ? ' long' : '') + '">' + esc(nm(oppName)) + crown(oppName) + '</div></div>' +
+        _edHeroHtml(me, opp, oppName) +
         _edNumbersHtml(y, f) +
         '<div class="ed-gears">' + _edGear('Weapon', y.weapon, f.weapon) + (y.sheet && f.sheet ? _edGear('Special', y.special, f.special) : '') + _edGear('Ultimate', y.ult, f.ult) + '</div>' +
         '<button type="button" class="ed-fight" data-ar="pvpfight">FIGHT</button>' +
@@ -30152,7 +30172,7 @@
   function _pvpStartBattle(view) {
     _pvpStarted = true; _pvpView = view;
     _pvpSeenTurn = -1; _pvpSubmitPending = false;
-    _pvpEndRating = null; _pvpResultOutcome = null;
+    _pvpEndRating = null; _pvpResultOutcome = null; _pvpResultShown = false;
     const opp = (view && view.opp) || {};
     _arMatchup = { floor: 0, advances: false, _pvp: true, bot: { name: opp.alias || opp.name || 'Challenger', isBoss: false } };
     _arSess = _pvpSynthSession(view);
@@ -30483,7 +30503,37 @@
       ? '<div class="pvp-rz-m streak"><div class="mv">&#9650; ' + streak + '</div><div class="mk">Win Streak</div></div>' : '';
     return '<div class="pvp-rz-meta"><div class="pvp-rz-m"><div class="mv">' + rec + '</div><div class="mk">Record &middot; Season</div></div>' + streakTile + '</div>';
   }
+  // W1556 — an Echo battle's result: who stood, and how the fight went (the server's own count: every turn replayed, so a
+  // dropped line loses nothing). Owner's picks 2026-12-19: no record, no reward, Done goes back to the friend's card.
+  function _pvpRenderEchoResult(outcome) {
+    const s = _arSess || {}, v = _pvpView || {}, me = v.me || {}, opp = v.opp || {};
+    const won = outcome === 'win', draw = outcome === 'draw', reason = (v.result && v.result.reason) || 'ko';
+    const n = v.turns | 0, turns = n ? n + (n === 1 ? ' turn' : ' turns') : '';
+    const sub = reason === 'disconnect' ? 'You were away too long' : reason === 'forfeit' ? 'You left the fight'
+      : !turns ? '' : reason === 'turn_cap' ? (won ? 'Ahead' : 'Behind') + ' after ' + turns : (draw ? 'Even after ' : won ? 'Won in ' : 'Lost in ') + turns;
+    const hp = function (x, alt) { return Math.max(0, Math.ceil(_pvpNum(x, _pvpNum(alt)) - 0.001)); };
+    const row = function (label, a, b) { return _edRow(label, _edNum(a), _edNum(b), a, b); };
+    const ty = me.tally, tf = opp.tally, oppName = opp.alias || opp.name || _pvpEchoName || 'Echo';
+    _arSet(
+      '<div class="ed er ' + (draw ? 'draw' : won ? 'win' : 'loss') + '">' +
+        '<div class="ed-top">ECHO BATTLE</div>' + _edHeroHtml(me, opp, oppName, draw ? '' : won ? 'f' : 'y') +
+        '<div class="er-word">' + (draw ? 'DRAW' : won ? 'VICTORY' : 'DEFEAT') + '</div>' + (sub ? '<div class="er-sub">' + sub + '</div>' : '') +
+        '<div class="ed-rows">' + (ty && tf ? row('DAMAGE DEALT', ty.dealt | 0, tf.dealt | 0) + row('BIGGEST HIT', ty.best | 0, tf.best | 0) : '') +
+          row('HEALTH LEFT', hp(me.hp, s.pHP), hp(opp.hp, s.bHP)) + '</div>' +
+        '<button type="button" class="ed-fight" data-ar="pvprematch">SPAR AGAIN</button>' +
+        '<button type="button" class="ed-quiet" data-ar="echodone">Done</button>' +
+      '</div>'
+    );
+    const b = _arBody(); if (b) { b.classList.add('ar-body--mx'); b.scrollTop = 0; }
+    _pvpExitPill(false);
+    try { PvP.close(); } catch (_) {}   // an Echo has nothing left to say
+    try { playSfx(won ? 'ar_win' : draw ? 'ar_engage' : 'ar_lose'); } catch (_) {}
+    try { if (won) _hapticTick('LIGHT'); } catch (_) {}
+  }
   function _pvpRenderResult() {
+    const first = !_pvpResultShown, isEcho = !!(_pvpView && _pvpView.opp && _pvpView.opp.isBot && _pvpView.ranked === false);
+    if (!first && isEcho && _arView === 'pvp-result') return;   // W1556 — every later "it is over" used to play it again
+    _pvpResultShown = true;
     // a re-render (late rating fetch / late match_end) must not wipe an in-flight rematch
     // offer/wait — capture it and restore the rematch UI after the rebuild (cl-result-share#1).
     const priorRematch = _pvpRematchState;
@@ -30503,6 +30553,7 @@
     }
     const reason = (view.result && view.result.reason) || view.reason || 'ko';
     const oppName = (view.opp && (view.opp.alias || view.opp.name)) || (_arMatchup && _arMatchup.bot && _arMatchup.bot.name) || 'your challenger';
+    if (isEcho) { _pvpRenderEchoResult(outcome); return; }
     const word = draw ? 'STALEMATE' : won ? 'VICTORY' : 'DEFEAT';
     const wcls = draw ? 'draw' : won ? 'win' : 'loss';
     const narr = draw
@@ -30556,9 +30607,9 @@
       _pvpRematchState = priorRematch;
       try { _pvpSetResultRematchUI(priorRematch === 'offered' ? 'offer' : 'waiting'); } catch (_) {}
     }
-    try { playSfx(won ? 'ar_win' : draw ? 'ar_engage' : 'ar_lose'); } catch (_) {}
-    try { if (won) _hapticTick('LIGHT'); } catch (_) {}   // W848 — was raw vibrate (iOS no-op)
-    try { const c = document.querySelector('.pvp-rz-card'); if (c) { void c.offsetWidth; c.classList.add('play'); } } catch (_) {}
+    if (first) { try { playSfx(won ? 'ar_win' : draw ? 'ar_engage' : 'ar_lose'); } catch (_) {} }
+    try { if (won && first) _hapticTick('LIGHT'); } catch (_) {}   // W848 — was raw vibrate (iOS no-op)
+    try { const c = first && document.querySelector('.pvp-rz-card'); if (c) { void c.offsetWidth; c.classList.add('play'); } } catch (_) {}
     if (ranked && _pvpEndRating) _arAfter(420, _pvpAnimElo);
     // NOTE: the WS stays OPEN on the result so a rematch offer can arrive; closed on leave.
     _pvpClearTimer();
@@ -30675,15 +30726,17 @@
   }
   function _pvpExit() {
     // a live match = an active battle OR the VS screen of one already created server-side.
-    const live = (_arView === 'pvp-vs' && _pvpCode) || (_arSess && _arSess._pvp && !_arSess.done);
+    const echo = _pvpFriendEcho, fighting = !!(_arSess && _arSess._pvp && !_arSess.done);
+    const live = (_arView === 'pvp-vs' && _pvpCode) || fighting;
     if (live) {
-      let ok = true; try { ok = window.confirm('Leave the match? It counts as a forfeit.'); } catch (_) {}
+      let ok = true; try { if (!echo || fighting) ok = window.confirm(echo ? 'Leave this fight?' : 'Leave the match? It counts as a forfeit.'); } catch (_) {}   // W1556 — nothing rides on an Echo
       if (!ok) return;
       try { PvP.forfeit(); } catch (_) {}
     }
     if (_pvpVsTimer) { clearTimeout(_pvpVsTimer); _pvpVsTimer = null; } _pvpVsCountStop();
     _pvpTeardown();
     _arClearTimers(); _arSess = null; _arRevealing = false;
+    if (echo) { _pvpEchoLeave(); return; }   // W1556
     // W513 — PvP is entered ONLY from the Status card (the in-tower banner was removed), so the
     // global EXIT pill from ANY PvP view returns to the STATUS page (close the overlay), NOT the
     // Ascent tower. Sub-views (ladder/history) keep their own in-content "Back to the Arena" → lobby.
@@ -72540,7 +72593,7 @@
     } else if (!data._sim && !!data.canEcho && _pcIsAcceptedFriend(data.alias)) {
       act = '<button type="button" class="pcc-act pcc-act--teal" data-pcecho="1" data-pcecho-alias="' + esc(data.alias || '') + '" data-pcecho-avatar="' + esc(data.avatarId || '') + '">' +
         '<span class="pcc-aic">' + _PCC_ECHO + '</span>' +
-        '<span class="pcc-atx"><b>Spar their Echo</b><small>Unrated</small></span>' + _PCC_CHEV + '</button>';
+        '<span class="pcc-atx"><b>Spar their Echo</b></span>' + _PCC_CHEV + '</button>';
     }
     act = _pcFriendRowHtml(data, isOwn) + act;   // W1520 — Add friend, above the rest
     // W444 — the Arena Rating row stays hidden (W1142: ranked PvP is sealed); _pcArenaRowHtml waits for the day it opens.

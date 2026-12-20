@@ -484,6 +484,9 @@ async function echoFriendTest() {
     await api(t, 'POST', '/v1/pvp/submit', { code, turn: s.turn, moveId: firstMove(s.me) });
     await sleep(20);
   }
+  const fin = (await api(t, 'GET', '/v1/pvp/state?code=' + code)).state, ty = fin && fin.me && fin.me.tally, tf = fin && fin.opp && fin.opp.tally;
+  ok('the result carries the fight: turns, damage, biggest hit (W1556)', !!(ty && tf && fin.turns > 0 && ty.dealt + tf.dealt > 0 && ty.best <= ty.dealt + 1 && tf.best <= tf.dealt + 1
+    && (fin.opp.hp > 0 || ty.dealt >= Math.floor(fin.opp.maxHP)) && (fin.me.hp > 0 || tf.dealt >= Math.floor(fin.me.maxHP))), { turns: fin && fin.turns, ty, tf });
   ok('Echo duel ends with a result', !!(result && (result.winnerSide === 'p' || result.winnerSide === 'b' || result.winnerSide === 'draw')), result);
   // W1555 — a fight its hunter left is closed by the idle alarm (PVP_ECHO_IDLE_MS=8000 in .dev.vars)
   const left = await api(t, 'POST', '/v1/pvp/echo-friend', { friendAlias: FRIEND_ALIAS, combatant: COMB_A });

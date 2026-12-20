@@ -174,6 +174,7 @@ export class MatchRoom {
     if (!armed) sess.ultsOff = true;
     // W1553 — Eternal Form only when every human here runs an app that can draw it; otherwise it is the Signature, as before
     if (!m.p1.combatant.duelEternal || !(vsBot || m.p2.combatant.duelEternal)) sess.noEternal = true;
+    sess.best = { p: 0, b: 0 };   // W1556 — each side's biggest blow, for the results screen
     for (const h of m.moveHistory) {
       if (sess.done) break;
       // vs-bot: RE-PICK the bot move on replay so the rebuilt session consumes the SAME
@@ -182,7 +183,8 @@ export class MatchRoom {
       // live broadcast after turn 1 (HP would diverge between turn_result and /state).
       // The re-pick is deterministic, so it reproduces the recorded move exactly.
       const bMove = vsBot ? pvpBotMove(sess) : h.b;
-      pvpResolveTurn(sess, h.p, bMove);
+      const r = pvpResolveTurn(sess, h.p, bMove);
+      for (const e of (r.events || []) as any[]) if (e && e.t === 'hit' && (e.side === 'p' || e.side === 'b')) sess.best[e.side] = Math.max(sess.best[e.side], Number(e.dmg) || 0);
     }
     return sess;
   }
@@ -676,9 +678,10 @@ export class MatchRoom {
       shadows: sess && !sess.ultsOff ? Number(P.combatant.shadows) || 0 : 0,
       eternal: !!(sess && (slot === 'p' ? sess.pEternal : sess.bEternal)),   // W1553 — the form holds to the end of the fight
       sheet: sess ? (slot === 'p' ? duelSheet(sess.m.player, sess.pMoves) : duelSheet(sess.m.bot, sess.bMoves)) : null,   // W1554 — the matchup screen's numbers
+      tally: sess ? { dealt: Math.round(sess.dmgDealt[slot]), best: sess.best[slot] } : null,   // W1556 — how the fight went so far
     });
     return {
-      code: m.code, phase: m.phase, ranked: m.ranked, turn: m.turn, you, seed: m.seed,
+      code: m.code, phase: m.phase, ranked: m.ranked, turn: m.turn, turns: m.moveHistory.length, you, seed: m.seed,   // W1556 — turns: fought so far
       deadlineMs: this.isBot(m.p2) ? null : m.deadlineMs,   // W1555
       youSubmitted: !!m.pending[meSlot], oppSubmitted: !!m.pending[oppSlot],
       oppConnected: m.connected[oppSlot],
