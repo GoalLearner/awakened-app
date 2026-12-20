@@ -1,6 +1,6 @@
 // ─────────────────────────────────────────────────────────────
 // INCREMENT THIS VERSION NUMBER WITH EVERY NETLIFY DEPLOYMENT
-const CACHE_VERSION = 'v7.152';
+const CACHE_VERSION = 'v7.153';
 // ─────────────────────────────────────────────────────────────
 
 const CACHE_NAME = 'awakened-cache-' + CACHE_VERSION;
@@ -102,6 +102,13 @@ const PRECACHE_ASSETS = [
   '/assets/busts/avatar-skin-triarch-bust.webp',
   '/assets/busts/avatar-skin-gatebreaker-bust.webp',
   '/assets/busts/avatar-skin-violetqueen-bust.webp',   // W1288
+  '/assets/busts/avatar-skin-empress-bust.webp',   // W1565 — the Outsiders
+  '/assets/busts/avatar-skin-drowned-bust.webp',
+  '/assets/busts/avatar-skin-raven-bust.webp',
+  '/assets/busts/avatar-skin-dragonblood-bust.webp',
+  '/assets/busts/avatar-skin-ronin-bust.webp',
+  '/assets/busts/avatar-skin-phoenixmonk-bust.webp',
+  '/assets/busts/avatar-skin-starjudge-bust.webp',
   '/assets/busts/avatar-skin-yule-his-bust.webp',      // the Holiday Gate (Christmas 2026)
   '/assets/busts/avatar-skin-yule-hers-bust.webp',
   '/assets/badges/boss-kills-1.webp',   // W1293 — the boss-kill ladder
@@ -271,6 +278,19 @@ const PRECACHE_ASSETS = [
   '/assets/backgrounds/lb-bg-allmega.webp',
   '/assets/backgrounds/lb-bg-collog.webp',
   '/assets/backgrounds/lb-bg-streak30.webp',
+  // W1565 — floors 101-105, the drops and the earned ones, each with its row cut
+  '/assets/backgrounds/lb-bg-floor101.webp', '/assets/backgrounds/lb-row-floor101.webp',
+  '/assets/backgrounds/lb-bg-floor102.webp', '/assets/backgrounds/lb-row-floor102.webp',
+  '/assets/backgrounds/lb-bg-floor103.webp', '/assets/backgrounds/lb-row-floor103.webp',
+  '/assets/backgrounds/lb-bg-floor104.webp', '/assets/backgrounds/lb-row-floor104.webp',
+  '/assets/backgrounds/lb-bg-floor105.webp', '/assets/backgrounds/lb-row-floor105.webp',
+  '/assets/backgrounds/lb-bg-cherry.webp', '/assets/backgrounds/lb-row-cherry.webp',
+  '/assets/backgrounds/lb-bg-bloodmoon.webp', '/assets/backgrounds/lb-row-bloodmoon.webp',
+  '/assets/backgrounds/lb-bg-sunken.webp', '/assets/backgrounds/lb-row-sunken.webp',
+  '/assets/backgrounds/lb-bg-army.webp', '/assets/backgrounds/lb-row-army.webp',
+  '/assets/backgrounds/lb-bg-palace.webp', '/assets/backgrounds/lb-row-palace.webp',
+  '/assets/backgrounds/lb-bg-dragon.webp', '/assets/backgrounds/lb-row-dragon.webp',
+  '/assets/backgrounds/lb-bg-frostgate.webp', '/assets/backgrounds/lb-row-frostgate.webp',
   '/assets/audio/battle_loop.m4a',
   '/assets/audio/boss_loop.m4a',
   '/assets/audio/arena_menu.m4a',

@@ -14,6 +14,8 @@ import {
   EARN_THIRDBLADE,
   EARN_TRIARCH,
   EARN_GATEBREAKER,
+  EARN_PHOENIX,
+  EARN_JUDGE,
   buildVersion,
   coopFromWins,
   crashGraceDays,
@@ -85,6 +87,7 @@ interface Fx {
   owned?: string[]; opens?: { date_utc: string; build: string | null }[]; pactRows?: Record<string, unknown>[];
   wins?: { boss_id: string; n: number }[]; podium?: number;   // W1105
   bought?: string[];   // W1106 — owned skins that came from a purchase
+  wall?: number; workouts?: number; nights?: number;   // W1565
   weekly?: number;   // W1313 — weeks finished #1 on the Steps board
   sqls?: string[];   // W1313 — every query, for its shape
 }
@@ -96,6 +99,7 @@ function makeEnv(fx: Fx, writes: string[][]) {
     }
     if (sql.includes('FROM skin_entitlements')) return (fx.owned ?? []).map((skin_id) => ({ skin_id }));
     if (sql.includes('FROM app_opens')) return fx.opens ?? [];
+    if (sql.includes('FROM public_achievement_events')) return [{ event_type: 'verified_workout', n: fx.workouts ?? 0 }, { event_type: 'verified_sleep_7h', n: fx.nights ?? 0 }];   // W1565
     if (sql.includes('COUNT(*) AS n FROM coop_boss_instances')) return fx.wins ?? [];
     if (sql.includes('FROM coop_boss_instances')) return fx.pactRows ?? [];
     if (sql.includes('SELECT instance_id, user_id FROM coop_boss_participants')) {
@@ -107,7 +111,7 @@ function makeEnv(fx: Fx, writes: string[][]) {
     prepare: (sql: string) => ({
       bind: (...args: unknown[]) => (fx.sqls?.push(sql), {
         all: async () => ({ results: all(sql), success: true, meta: {} }),
-        first: async () => (sql.includes('FROM world_gates') ? { n: fx.podium ?? 0 } : sql.includes('FROM weekly_step_records') ? { n: fx.weekly ?? 0 } : null),
+        first: async () => (sql.includes("'$.standings'") ? { n: fx.wall ?? 0 } : sql.includes('FROM world_gates') ? { n: fx.podium ?? 0 } : sql.includes('FROM weekly_step_records') ? { n: fx.weekly ?? 0 } : null),
         run: async () => ({ success: true, meta: { changes: 1 } }),
         _sql: sql, _args: args,
       }),
@@ -181,9 +185,27 @@ describe('POST /v1/users/me/skins/earn', () => {
   });
 
   it('every earnable id is a real skin file name', () => {
-    expect(EARNABLE_SKINS.length).toBe(17);   // the Elite Eight (W1132) + the Rising's nine (W1105)
+    expect(EARNABLE_SKINS.length).toBe(24);   // the Elite Eight (W1132) + the Rising's nine (W1105) + the Outsiders' seven (W1565)
     for (const id of EARNABLE_SKINS) expect(id).toMatch(/^avatar-skin-[a-z0-9-]+\.png$/);
     expect(new Set(EARNABLE_SKINS).size).toBe(EARNABLE_SKINS.length);
+  });
+
+  it('W1565: 50 workout days grant the Phoenix Monk and 30 good nights the Star Judge, with no claim; one short grants neither', async () => {
+    const go = async (fx: Fx) => {
+      const w: string[][] = [];
+      return await (await handleSkinsEarn(req({}), makeEnv(fx, w), session)).json() as { granted: string[]; progress: { habit: { workouts: number; nights: number }; coop: { wall: number } } };
+    };
+    const met = await go({ workouts: 50, nights: 30, wall: 2 });
+    expect(met.granted.sort()).toEqual([EARN_PHOENIX, EARN_JUDGE].sort());
+    expect(met.progress.habit).toEqual({ workouts: 50, nights: 30 });
+    expect(met.progress.coop.wall).toBe(2);
+    expect((await go({ workouts: 49, nights: 29 })).granted).toEqual([]);
+  });
+
+  it('W1565: the phone claims the drops and the milestones it counts itself', async () => {
+    const ids = ['ronin', 'dragonblood', 'raven', 'drowned', 'empress'].map((k) => 'avatar-skin-' + k + '.png');
+    const r = await (await handleSkinsEarn(req({ claims: ids }), makeEnv({}, []), session)).json() as { granted: string[] };
+    expect(r.granted.sort()).toEqual([...ids].sort());
   });
 
   it('W1132: the Shadowborn is the phone\'s to claim (S rank), and is granted on a claim', async () => {
@@ -218,8 +240,8 @@ describe('coopFromWins — the co-op numbers behind the Rising', () => {
       { boss_id: 'the_trinity_colossus', n: 2 },
       { boss_id: 'the_crossroads_hound', n: 1 },
       { boss_id: 'the_threefold_court', n: 0 },
-    ], 2)).toEqual({ wins: 10, trioWins: 3, trioRanks: ['D', 'A'], podium: 2 });
-    expect(coopFromWins([], 0)).toEqual({ wins: 0, trioWins: 0, trioRanks: [], podium: 0 });
+    ], 2)).toEqual({ wins: 10, trioWins: 3, trioRanks: ['D', 'A'], podium: 2, wall: 0 });
+    expect(coopFromWins([], 0)).toEqual({ wins: 0, trioWins: 0, trioRanks: [], podium: 0, wall: 0 });
   });
 });
 
@@ -259,7 +281,7 @@ describe('POST /v1/users/me/skins/earn — the Rising (W1105)', () => {
     const r = await (await handleSkinsEarn(req({}), makeEnv({ wins: trio(1), podium: 1 }, w), session)).json() as {
       granted: string[]; progress: { coop: { wins: number; trioWins: number; trioRanks: string[]; podium: number } };
     };
-    expect(r.progress.coop).toEqual({ wins: 25, trioWins: 25, trioRanks: ['D', 'C', 'B', 'A'], podium: 1 });
+    expect(r.progress.coop).toEqual({ wins: 25, trioWins: 25, trioRanks: ['D', 'C', 'B', 'A'], podium: 1, wall: 0 });
     expect(r.granted.sort()).toEqual([EARN_GATEBREAKER, EARN_OATHBOUND, EARN_THIRDBLADE, EARN_TRIARCH].sort());
   });
   it('just short of each: 9 wins, 24 trio wins, three ranks, no podium → nothing', async () => {

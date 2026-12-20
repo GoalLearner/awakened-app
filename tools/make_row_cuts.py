@@ -16,6 +16,8 @@ BG = os.path.join(HERE, '..', 'assets', 'backgrounds')
 # band: y = top of the strip (source px, art is 1400x594); x0/x1 = the strip's width (zoom), flip = mirror
 # fit:  box = (x0, y0, x1, y1) around the subject; cx = where its centre lands (0..1); back = strip top for the backdrop
 # zoom/cy: the fit subject at zoom x the row height, cropped at cy (0 top .. 1 bottom); dim: backdrop brightness
+# empty = (x0, x1, y): the backdrop is built from this empty stretch of the art instead (mirrored at the subject), for a
+#         big lone shape (a moon, a dragon) that would otherwise ghost behind itself
 # tone: (brightness, contrast, saturation) on the finished cut
 SPECS = {
   '100k':       dict(mode='fit',  box=(120, 20, 1060, 470), cx=0.62, back=120, tone=(1.25, 1.05, 1.1)),
@@ -28,7 +30,7 @@ SPECS = {
   'collog':     dict(mode='band', y=110, tone=(1.15, 1.05, 1.0)),
   'dgate': dict(mode='fit',  box=(520, 40, 1280, 594), cx=0.63, back=200, zoom=1.5, cy=0.45, tone=(1.15, 1.05, 1.05)),
   'egate': dict(mode='fit',  box=(680, 40, 1340, 560), cx=0.63, back=200, zoom=1.15, cy=0.4, tone=(1.2, 1.05, 1.05)),
-  'floor100':   dict(mode='fit',  box=(430, 0, 1270, 594), cx=0.63, back=180, tone=(1.15, 1.05, 1.05)),
+  'floor100':   dict(mode='fit',  box=(500, 60, 980, 590), cx=0.63, back=120, zoom=1.35, cy=0.2, tone=(1.15, 1.05, 1.05)),   # W1565 — the owner's new Summit
   'founder':    dict(mode='band', y=25, tone=(1.15, 1.05, 1.05)),
   'gatewarden': dict(mode='band', y=125, tone=(1.05, 1.0, 1.05)),
   'god':        dict(mode='band', y=40, tone=(1.25, 1.05, 1.1)),
@@ -38,6 +40,19 @@ SPECS = {
   'srank':      dict(mode='band', y=120, tone=(1.2, 1.1, 1.05)),
   'streak30':   dict(mode='fit',  box=(0, 60, 1400, 594), cx=0.58, back=200, tone=(1.1, 1.05, 1.05)),
   'streak365': dict(mode='fit',  box=(640, 15, 1400, 594), cx=0.63, back=200, zoom=1.35, cy=0.2, tone=(1.2, 1.05, 1.05)),
+  # W1565 — the owner's Midjourney set: floors 101-105, the drops and the earned ones
+  'floor101':   dict(mode='fit',  box=(680, 60, 1240, 540), cx=0.63, back=60,  zoom=1.3,  cy=0.25, tone=(1.15, 1.05, 1.05)),
+  'floor102':   dict(mode='fit', empty=(0, 270, 60), blur=9,  box=(280, 50, 1000, 480), cx=0.60, back=170, zoom=1.15, cy=0.2,  tone=(1.1, 1.05, 1.0)),
+  'floor103':   dict(mode='fit', empty=(0, 560, 170), blur=5,  box=(540, 60, 1060, 400), cx=0.63, back=110, tone=(1.15, 1.05, 1.0)),
+  'floor104':   dict(mode='fit',  box=(560, 10, 1120, 560), cx=0.63, back=170, zoom=1.4,  cy=0.3,  tone=(1.1, 1.05, 1.0)),
+  'floor105':   dict(mode='fit',  box=(380, 30, 1330, 480), cx=0.60, back=60,  tone=(1.1, 1.05, 1.05)),
+  'cherry':     dict(mode='fit', empty=(0, 240, 40), blur=9,  box=(230, 40, 1110, 420), cx=0.62, back=120, tone=(1.1, 1.05, 1.05)),
+  'bloodmoon':  dict(mode='fit', empty=(0, 600, 200), blur=5,  box=(620, 70, 1200, 520), cx=0.63, back=150, zoom=1.2,  cy=0.4,  tone=(1.1, 1.05, 1.0)),
+  'sunken':     dict(mode='fit',  box=(620, 170, 1180, 560), cx=0.63, back=200, zoom=1.15, cy=0.55, tone=(1.3, 1.05, 1.05)),
+  'army':       dict(mode='fit',  box=(380, 60, 1000, 500), cx=0.62, back=120, zoom=1.15, cy=0.3,  tone=(1.2, 1.05, 1.05)),
+  'palace':     dict(mode='fit',  box=(580, 10, 1080, 440), cx=0.63, back=100, zoom=1.2,  cy=0.45, tone=(1.1, 1.05, 1.0)),
+  'dragon':     dict(mode='fit', empty=(1160, 1400, 60), blur=9,  box=(180, 50, 1140, 440), cx=0.60, back=110, tone=(1.15, 1.05, 1.05)),
+  'frostgate':  dict(mode='fit',  box=(600, 20, 1200, 440), cx=0.63, back=100, zoom=1.2,  cy=0.6,  tone=(1.1, 1.05, 1.05)),
 }
 
 def band(im, y, x0=0, x1=None):
@@ -66,7 +81,11 @@ def cut(id):
     slid.paste(back, (shift, 0))
     if shift > 0: slid.paste(ImageOps.mirror(back.crop((0, 0, shift, H))), (0, 0))
     elif shift < 0: slid.paste(ImageOps.mirror(back.crop((W + shift, 0, W, H))), (W + shift, 0))
-    back = ImageEnhance.Brightness(slid.filter(ImageFilter.GaussianBlur(6))).enhance(s.get('dim', 0.68))
+    if 'empty' in s:
+      ex0, ex1, ey = s['empty']; lw = round(s['cx'] * W); ew = ex1 - ex0
+      left = im.crop((ex0, ey, ex1, ey + round(ew * H / lw))).resize((lw, H), Image.LANCZOS)
+      slid.paste(left, (0, 0)); slid.paste(ImageOps.mirror(left).crop((0, 0, W - lw, H)), (lw, 0))
+    back = ImageEnhance.Brightness(slid.filter(ImageFilter.GaussianBlur(s.get('blur', 6)))).enhance(s.get('dim', 0.68))
     # the subject fades in from both sides, so no edge shows
     ramp = max(1, round(sw * 0.24))
     m = Image.new('L', (sw, H), 255)

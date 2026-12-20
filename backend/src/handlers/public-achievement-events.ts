@@ -1117,7 +1117,8 @@ export async function handlePublicAchievementEventsPost(
   // W1076 — the age prune, on a sample of submits.
   if (insertedCount > 0 && _sample.roll() * EVENTS_PRUNE_ONE_IN < 1) {
     try {
-      await env.DB.prepare('DELETE FROM public_achievement_events WHERE server_created_at < ?')
+      // W1565 — workout days and 7-hour nights stay: the Phoenix Monk, the Star Judge and the Star Palace count them all
+      await env.DB.prepare("DELETE FROM public_achievement_events WHERE server_created_at < ? AND event_type NOT IN ('verified_workout', 'verified_sleep_7h')")
         .bind(now - EVENTS_RETENTION_MS).run();
     } catch (err) {
       console.error('public-achievement-events prune failed:', err);

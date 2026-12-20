@@ -170,7 +170,7 @@ test.describe('S-tier drops (W1559)', () => {
     await open('the_worldspine');
     await expect(lines).toHaveText(['🐐 Title: GOAT · 1%']);
     await open('the_glass_strider');
-    await expect(lines).toHaveCount(0);
+    await expect(lines).toHaveText(['◆ Cherry Blossom background · 1 in 100']);   // W1565 — a D boss: no title, its look drop alone
     // the co-op pages, opened from their cards: an S hunt names the title, an A one does not
     for (const [id, want] of [['the_bound_kings', ['🐐 Title: GOAT · 1%']], ['the_yoked_wanderers', []]] as const) {
       await page.reload();

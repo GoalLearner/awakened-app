@@ -79,6 +79,9 @@ const CARD_BG_IDS = [
   'bg-gatewarden',
   // The Holiday Gate (Christmas 2026): Silent Night, one of its four drops
   'bg-yuletide',
+  // W1565 — floors 101-105, the boss drops, and the earned five
+  'bg-floor101', 'bg-floor102', 'bg-floor103', 'bg-floor104', 'bg-floor105',
+  'bg-cherry', 'bg-bloodmoon', 'bg-sunken', 'bg-army', 'bg-palace', 'bg-dragon', 'bg-frostgate',
 ] as const;
 
 // W1146 — the Wardrobe's card look (the W1143 client catalogs): the medallion frame, the ink the

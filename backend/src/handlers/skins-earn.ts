@@ -35,10 +35,22 @@
  * W1132 (owner 2026-11-06) — an eighth top look, the Elite Eight:
  *   The Shadowborn      reach S rank (alongside Dawnbringer)              claim
  *
+ * W1565 (owner 2026-12-20) — the Outsiders, seven more:
+ *   Lantern Ronin       walk 500,000 steps                                claim
+ *   Phoenix Monk        a verified workout on 50 days                     claim, or the server's count
+ *   Star Judge          7+ hours of sleep on 30 nights                    claim, or the server's count
+ *   Dragonblood         clear Floor 75 of the Ascent                      claim
+ *   Raven Witch         a drop, 1 in 200, any C-rank boss                 claim (the phone rolls its own kills)
+ *   Drowned Captain     a drop, 1 in 100, any B-rank boss                 claim
+ *   Shadow Empress      a drop, 1 in 25, Erebus                           claim
+ * Workout days and nights come from the hunter's own verified events, which are never pruned.
+ * The Kill Wall count (2% or more of a Worldgate's damage) opens the Frozen Gate background.
+ *
  * Body: { claims?: string[] } (skin ids such as 'avatar-skin-stardust.png').
  * Returns { ok, skins: owned ids, granted: ids newly written by THIS call,
  *           progress: { opened: { best, current }, flame: { best },
- *                       coop: { wins, trioWins, trioRanks: rank letters won, podium } },
+ *                       coop: { wins, trioWins, trioRanks: rank letters won, podium, wall },
+ *                       habit: { workouts, nights } },
  *           acquired: { [skin id]: { at: 'YYYY-MM-DD', how: 'earned' | 'bought' } } } (W1106).
  */
 import type { Env } from '../env';
@@ -48,6 +60,7 @@ import { readEntitlements } from './iap-entitlements';
 import { computePacts } from '../lib/pact-streak';
 import { loadStartedPactRows } from './coop-pacts';
 import { COOP_BOSS_CFG } from './coop-boss';
+import { WG3_WALL_PCT } from './worldgate';
 import { fameWeekOk } from '../lib/fame-days';   // W1313 — the Weekly Champion pin
 import { getAccoladeWeekStart } from '../lib/accolade-week';
 
@@ -57,6 +70,8 @@ export const EARN_OATHBOUND = 'avatar-skin-oathbound.png';
 export const EARN_THIRDBLADE = 'avatar-skin-thirdblade.png';
 export const EARN_TRIARCH = 'avatar-skin-triarch.png';
 export const EARN_GATEBREAKER = 'avatar-skin-gatebreaker.png';
+export const EARN_PHOENIX = 'avatar-skin-phoenixmonk.png';
+export const EARN_JUDGE = 'avatar-skin-starjudge.png';
 /** Every earnable skin id. Ids are the catalog file names skin_entitlements already uses. */
 export const EARNABLE_SKINS: readonly string[] = [
   EARN_EMBER,
@@ -77,6 +92,14 @@ export const EARNABLE_SKINS: readonly string[] = [
   EARN_THIRDBLADE,
   EARN_TRIARCH,
   EARN_GATEBREAKER,
+  // W1565 — the Outsiders
+  'avatar-skin-ronin.png',
+  EARN_PHOENIX,
+  EARN_JUDGE,
+  'avatar-skin-dragonblood.png',
+  'avatar-skin-raven.png',
+  'avatar-skin-drowned.png',
+  'avatar-skin-empress.png',
 ];
 /** The ones the phone may not claim: the server alone keeps app opens, co-op wins and podiums. */
 const SERVER_ONLY = new Set([EARN_VERDANT, EARN_OATHBOUND, EARN_THIRDBLADE, EARN_TRIARCH, EARN_GATEBREAKER]);
@@ -85,6 +108,8 @@ export const FLAME_GOAL = 30;
 export const COOP_WIN_GOAL = 10;
 export const TRIO_WIN_GOAL = 25;
 export const PODIUM_GOAL = 1;
+export const WORKOUT_DAYS_GOAL = 50;
+export const GOOD_NIGHTS_GOAL = 30;
 /** The trio ranks the Triarch asks for, one won trio each. */
 export const TRIARCH_RANKS: readonly string[] = ['D', 'C', 'B', 'A'];
 
@@ -167,10 +192,10 @@ async function flameProgress(env: Env, userId: string): Promise<{ best: number }
   }
 }
 
-export interface CoopProgress { wins: number; trioWins: number; trioRanks: string[]; podium: number }
+export interface CoopProgress { wins: number; trioWins: number; trioRanks: string[]; podium: number; wall: number }
 
 /** Won co-op hunts by boss (rows of { boss_id, n }) → the Rising's co-op numbers. Pure. */
-export function coopFromWins(rows: { boss_id: string; n: number }[], podium: number): CoopProgress {
+export function coopFromWins(rows: { boss_id: string; n: number }[], podium: number, wall = 0): CoopProgress {
   let wins = 0;
   let trioWins = 0;
   const ranks = new Set<string>();
@@ -183,7 +208,7 @@ export function coopFromWins(rows: { boss_id: string; n: number }[], podium: num
       ranks.add(cfg.rank);
     }
   }
-  return { wins, trioWins, trioRanks: TRIARCH_RANKS.filter((k) => ranks.has(k)), podium: Number(podium) | 0 };
+  return { wins, trioWins, trioRanks: TRIARCH_RANKS.filter((k) => ranks.has(k)), podium: Number(podium) | 0, wall: Number(wall) | 0 };
 }
 
 /** W1313 — the Weekly Champion pin: finished weeks this hunter ended #1 on the Steps board (weekly_step_records, the Hall of
@@ -205,7 +230,7 @@ async function weeklyProgress(env: Env, userId: string, nowMs: number): Promise<
 /** A hunt counts for the challenger and for every ally who joined it, once it was won. */
 async function coopProgress(env: Env, userId: string): Promise<CoopProgress> {
   try {
-    const [wins, gates] = await Promise.all([
+    const [wins, gates, walls] = await Promise.all([
       env.DB.prepare(
         `SELECT i.boss_id AS boss_id, COUNT(*) AS n FROM coop_boss_instances i
           WHERE i.status = 'completed' AND i.result = 'success'
@@ -218,11 +243,34 @@ async function coopProgress(env: Env, userId: string): Promise<CoopProgress> {
         `SELECT COUNT(*) AS n FROM world_gates g, json_each(g.kill_json, '$.mvps') m
           WHERE g.kill_json IS NOT NULL AND json_extract(m.value, '$.user_id') = ?`,
       ).bind(userId).first<{ n: number }>(),
+      // W1565 — the Kill Wall: a fallen gate this hunter did WG3_WALL_PCT of the damage to
+      env.DB.prepare(
+        `SELECT COUNT(*) AS n FROM world_gates g, json_each(g.kill_json, '$.standings') s
+          WHERE g.kill_json IS NOT NULL AND json_extract(s.value, '$.user_id') = ?1
+            AND CAST(json_extract(s.value, '$.pct') AS REAL) >= ?2`,
+      ).bind(userId, WG3_WALL_PCT).first<{ n: number }>(),
     ]);
-    return coopFromWins(wins.results ?? [], gates ? gates.n : 0);
+    return coopFromWins(wins.results ?? [], gates ? gates.n : 0, walls ? walls.n : 0);
   } catch {
-    return { wins: 0, trioWins: 0, trioRanks: [], podium: 0 };
+    return { wins: 0, trioWins: 0, trioRanks: [], podium: 0, wall: 0 };
   }
+}
+
+/** W1565 — days with a verified workout and nights of 7+ hours: one event each a day (public_achievement_events keeps both
+ *  kinds forever). Distinct days, so two devices never count one twice. */
+async function habitProgress(env: Env, userId: string): Promise<{ workouts: number; nights: number }> {
+  const out = { workouts: 0, nights: 0 };
+  try {
+    const rows = (await env.DB.prepare(
+      `SELECT event_type, COUNT(DISTINCT event_key) AS n FROM public_achievement_events
+        WHERE user_id = ? AND event_type IN ('verified_workout', 'verified_sleep_7h') GROUP BY event_type`,
+    ).bind(userId).all<{ event_type: string; n: number }>()).results ?? [];
+    for (const r of rows) {
+      if (r.event_type === 'verified_workout') out.workouts = Number(r.n) | 0;
+      else if (r.event_type === 'verified_sleep_7h') out.nights = Number(r.n) | 0;
+    }
+  } catch { /* the phone keeps its own tally too */ }
+  return out;
 }
 
 /**
@@ -253,12 +301,13 @@ export async function handleSkinsEarn(request: Request, env: Env, session: Sessi
     raw.filter((c): c is string => typeof c === 'string' && EARNABLE_SKINS.includes(c) && !SERVER_ONLY.has(c)),
   );
 
-  const [ent, opened, flame, coop, weekly] = await Promise.all([
+  const [ent, opened, flame, coop, weekly, habit] = await Promise.all([
     readEntitlements(env, session.userId),
     openProgress(env, session.userId),
     flameProgress(env, session.userId),
     coopProgress(env, session.userId),
     weeklyProgress(env, session.userId, Date.now()),   // W1313
+    habitProgress(env, session.userId),   // W1565
   ]);
   if (opened.best >= OPEN_RUN_GOAL) claims.add(EARN_VERDANT);
   if (flame.best >= FLAME_GOAL) claims.add(EARN_EMBER);
@@ -266,6 +315,8 @@ export async function handleSkinsEarn(request: Request, env: Env, session: Sessi
   if (coop.trioWins >= TRIO_WIN_GOAL) claims.add(EARN_THIRDBLADE);
   if (coop.trioRanks.length === TRIARCH_RANKS.length) claims.add(EARN_TRIARCH);
   if (coop.podium >= PODIUM_GOAL) claims.add(EARN_GATEBREAKER);
+  if (habit.workouts >= WORKOUT_DAYS_GOAL) claims.add(EARN_PHOENIX);
+  if (habit.nights >= GOOD_NIGHTS_GOAL) claims.add(EARN_JUDGE);
 
   const owned = new Set(ent.skins);
   const want = Array.from(claims).filter((id) => !owned.has(id));
@@ -286,5 +337,5 @@ export async function handleSkinsEarn(request: Request, env: Env, session: Sessi
       }
     });
   }
-  return jsonOk({ ok: true, skins: Array.from(owned), granted, progress: { opened, flame, coop, weekly }, acquired: await acquiredMap(env, session.userId) });
+  return jsonOk({ ok: true, skins: Array.from(owned), granted, progress: { opened, flame, coop, weekly, habit }, acquired: await acquiredMap(env, session.userId) });
 }

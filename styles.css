@@ -35551,6 +35551,8 @@ button.mx-sh { cursor: pointer; min-height: 40px; }
 .wx-seven { display: grid; grid-template-columns: repeat(8, minmax(0,1fr)); row-gap: 12px; }
 #wd-sheet.wx .wx-sk { grid-column: span 2; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 2px 0 4px; border-radius: 14px; transition: transform .15s; }
 #wd-sheet.wx .wx-sk:first-child { grid-column: 2 / span 2; }
+/* W1565 — the Outsiders: seven, three over four (the first-child offset above centres the three) */
+.wx-outs { display: grid; grid-template-columns: repeat(8, minmax(0,1fr)); row-gap: 12px; }
 /* W1132 — the Elite Eight: two even rows of four, no offset */
 #wd-sheet.wx .wx-eight .wx-sk:first-child { grid-column: span 2; }
 /* W1105 — the Rising: three rows of three under the seven */
@@ -38320,7 +38322,7 @@ button.mx-sh { cursor: pointer; min-height: 40px; }
 #pc-sheet.pc--painted .pcc-scene {
   background: radial-gradient(64% 44% at 78% 54%, rgba(10,10,23,.62), rgba(10,10,23,0) 75%),
     linear-gradient(180deg, rgba(10,10,23,.42) 0%, rgba(10,10,23,.05) 20%, rgba(10,10,23,.16) 42%, rgba(10,10,23,.66) 62%, rgba(10,10,23,.92) 76%, #0a0a17 90%),
-    var(--lb-row-art) 50% 40% / cover no-repeat, #0a0a17; }
+    var(--lb-row-art) var(--pc-bg-x, 50%) 40% / cover no-repeat, #0a0a17; }
 /* the plate: the look standing in a framed window onto the same scene, the rank crest in its corner, the aura behind */
 /* W1309 — the frame is invisible (owner 2026-11-24: "sometimes the avatars are getting cut and I don't want them to get cut,
    maybe make the frames invisble?"): no box, border, shadow or clip; the whole look shows (contain, standing on the
