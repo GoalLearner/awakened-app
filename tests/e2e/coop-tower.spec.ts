@@ -1017,6 +1017,8 @@ test.describe('W1435 — Gate 1 loot', () => {
     await expect(dt.locator('.ct-dt-row.bg .od')).toHaveText('1 in 50');
     await expect(dt.locator('.ct-dt-row.title')).toContainText('GOAT');
     await expect(dt.locator('.ct-dt-row.title .od')).toHaveText('0 / 50 KILLS');
+    await expect(dt.locator('.ct-dt-row.title .gem')).toHaveClass(/ttl-goat/);   // W1559 — a goat, not the red diamond
+    expect(await dt.locator('.ct-dt-row.title .gem').evaluate((el) => getComputedStyle(el, '::before').content)).toContain('\u{1F410}');
     expect(await page.evaluate(() => (window as any).__coopTower.rates())).toMatchObject({ souls: 1500, helm: 20, shadow: 4, relic: 4, bg: 50, title: 50 });
     // you have the helm and the background: they read OWNED
     await page.evaluate(() => (window as any).__coopTower.restore(['helm', 'bg']));

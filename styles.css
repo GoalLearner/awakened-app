@@ -38639,6 +38639,19 @@ button.pcc-quote { width: calc(100% - 40px); cursor: pointer; -webkit-appearance
   66% { background-position: 50% 78%; } 83% { background-position: 50% 58%; } 100% { background-position: 50% 100%; } }
 /* W1535 — The King's crown (floor 103): its gem, in the list, on the boards and the card. Drawn by a mask, filled gold. */
 .ttl-crown, .tm-gem.ttl-crown, .lb-rank-gem.ttl-crown, .lb-rank-class--g .lb-rank-gem.ttl-crown, .pcc-title i.ttl-crown { display: inline-block; flex: none; width: 12px; height: 10px; transform: none; border: 0; border-radius: 0; box-shadow: none; opacity: 1; background: #f2c14e; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 20'%3E%3Cpath d='M2 5.5l5.2 5L12 2l4.8 8.5L22 5.5 20 16H4z'/%3E%3Crect x='4' y='17' width='16' height='2.4' rx='.6'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 20'%3E%3Cpath d='M2 5.5l5.2 5L12 2l4.8 8.5L22 5.5 20 16H4z'/%3E%3Crect x='4' y='17' width='16' height='2.4' rx='.6'/%3E%3C/svg%3E") center / contain no-repeat; }
+/* W1559 — GOAT's gem is a goat, wherever a title's gem shows */
+.ttl-goat, .tm-gem.ttl-goat, .lb-rank-gem.ttl-goat, .lb-rank-class--g .lb-rank-gem.ttl-goat, .pcc-title i.ttl-goat, .ct-dt-row .gem.ttl-goat, .ct-drop .gem.ttl-goat { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 15px; height: 14px; transform: none; border: 0; border-radius: 0; box-shadow: none !important; background: none !important; animation: none; }
+.ttl-goat::before { content: "\1F410"; font: normal 13px/1 "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; letter-spacing: 0; color: #fff; -webkit-text-fill-color: currentColor; }
+.tm-gem.locked.ttl-goat { opacity: .45; }
+.ct-dt-row .gem.ttl-goat { width: 26px; height: 26px; }
+.ct-dt-row .gem.ttl-goat::before { font-size: 24px; }
+.ct-drop .gem.ttl-goat { width: 36px; height: 36px; }
+.ct-drop .gem.ttl-goat::before { font-size: 34px; }
+.ud-em--goat { margin-bottom: 20px; font: normal 76px/1 "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
+/* W1560 — Final Boss's gem: the tower the Architect holds in his hand (cut from his painting), burning. 20 frames in one strip. */
+.ttl-tower, .tm-gem.ttl-tower, .lb-rank-gem.ttl-tower, .lb-rank-class--g .lb-rank-gem.ttl-tower, .pcc-title i.ttl-tower { display: inline-block; flex: none; width: 18px; height: 24px; margin: -8px 0 -6px; transform: none; border: 0; border-radius: 0; box-shadow: none; opacity: 1; background: url("assets/fx/ttl-tower.webp") 0 0 / 360px 24px no-repeat; animation: ttlTower 1.25s steps(20) infinite; }
+@keyframes ttlTower { to { background-position: -360px 0; } }
+@media (prefers-reduced-motion: reduce) { .ttl-tower, .tm-gem.ttl-tower, .lb-rank-gem.ttl-tower, .pcc-title i.ttl-tower { animation: none !important; } }
 .ttl-flame, .tm-gem.ttl-flame, .lb-rank-gem.ttl-flame, .pcc-title i.ttl-flame { position: relative; flex: none; display: inline-block; width: 8px; height: 11px; transform: none; border: 0; border-radius: 0; background: none; box-shadow: none; opacity: 1; }
 .ttl-flame::before { content: ""; position: absolute; left: 50%; bottom: 0; width: 7px; height: 7px; margin-left: -3.5px; border-radius: 50% 0 50% 50%; transform: rotate(-45deg);
   background: radial-gradient(circle at 62% 38%, #fff1c2 0%, #ffbe45 30%, #ff6a1f 62%, #b8220b 100%); animation: ttlFlame 0.85s ease-in-out infinite alternate; }
