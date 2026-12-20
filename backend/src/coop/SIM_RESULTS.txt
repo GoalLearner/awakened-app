@@ -3,28 +3,28 @@ win% for a coordinating AI pair with no bag / the standard bag / the premium bag
 (rounds, round-cap losses and the per-fight averages are for the standard bag)
 
  G  Boss              none    std   prem   mash   lone   med rds  cap%  downs revives items  holds  LinkStrk Covers Reads
- 1* The Gatewarden    11.5   32.4   75.3    0.0    0.0       17   0.0   2.12    1.34  8.55   0.66      0.96   2.55  3.90
+ 1* The Gatewarden    42.5   79.3   96.3    2.3    0.2       15   0.0   1.09    0.78  6.96   0.66      0.95   2.27  3.57
 * a fixed gate: played by a strong pair (two S Duskforge hunters, ~14 shadows), its target since W1496 (see the fixed-gate table)
 
-  PASS  no bag is at least 8 points harder than the standard bag on every gate: min gap 20.9
-  PASS  an attack-only pair wins <= 5% on every gate: max 0.0
-  PASS  one hunter alone is obliterated (<= 2% on every gate): max 0.0
+  PASS  no bag is at least 8 points harder than the standard bag on every gate: min gap 36.8
+  PASS  an attack-only pair wins <= 5% on every gate: max 2.3
+  PASS  one hunter alone is obliterated (<= 2% on every gate): max 0.2
   PASS  median fight 12-25 rounds on every gate
   PASS  round-cap losses rare (<= 5% on every gate)
 Fixed gates: two MAXED hunters by shadows marching, its target pair and the mid pair (400 seeds a cell),
 win% with no bag / standard / premium; "F103 solo" = ONE maxed hunter alone on floor 103 with the same shadows (for reference).
 
  G  pair    shadows   none    std   prem   F103 solo
- 1  NF+NF         0    0.0    0.8   31.0        0.0
- 1  NF+NF        10   18.3   49.0   89.5        0.3
- 1  NF+NF        19   45.0   79.0   96.0        6.5
- 1  NF+NF       all   79.5   94.8   99.5       41.7
- 1  NF+DF         0    1.8    5.0   49.0        0.0
- 1  NF+DF        10   35.5   68.5   94.8        2.0
- 1  NF+DF        19   61.3   88.0   97.5       16.0
- 1  NF+DF       all   86.5   97.8   99.8       57.8
- 1  TOP+UP       14   13.3   30.5   76.8          -
- 1  MID+MID      13    0.0    0.0    0.0          -
+ 1  NF+NF         0   15.0   47.3   85.0        0.0
+ 1  NF+NF        10   57.3   80.8   98.0        0.3
+ 1  NF+NF        19   83.5   95.8  100.0        6.5
+ 1  NF+NF       all   96.5   99.3  100.0       41.7
+ 1  NF+DF         0   30.3   64.0   92.5        0.0
+ 1  NF+DF        10   72.3   93.0   99.0        2.0
+ 1  NF+DF        19   89.0   98.0  100.0       16.0
+ 1  NF+DF       all   98.0   99.8  100.0       57.8
+ 1  TOP+UP       14   45.3   80.0   97.0          -
+ 1  MID+MID      13    0.0    0.0    9.3          -
 
-  PASS  the strong pair wins 20-40% with the standard bag: 30.5
-  PASS  and 70-90% with the premium bag: 76.8
+  PASS  the strong pair wins 70-90% with the standard bag: 80.0
+  PASS  and 20-50% when it reads only half its turns: 30.8

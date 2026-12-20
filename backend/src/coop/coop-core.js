@@ -44,11 +44,11 @@
 // cap at 3× power). W1446 (owner 2026-12-04: "let's do the boss size at 50%", "no one is getting gear like me and
 // rendiesel anytime soon"): Gate 1's line is HALF its first tuning (that one matched two maxed hunters with the standard
 // bag to one maxed hunter on floor 103). W1496 (owner 2026-12-08: "1.5x", a mythic's boss): 75% of that first tuning.
-// Its target is now a strong pair (two S Duskforge hunters of the live top, ~14 shadows): ~30% with the standard bag,
-// ~78% with the premium one; two mid hunters (power ~600) no longer win (coop-sim.mjs, fixed-gate table).
+// Its target is now a strong pair (two S Duskforge hunters of the live top, ~14 shadows); two mid hunters (power ~600)
+// no longer win. W1563: 15% weaker, that pair now ~80% played perfectly and ~30% reading half its turns (coop-sim.mjs).
 // ─────────────────────────────────────────────────────────────────────────
 import {
-  ARENA_MOVE_LIB, WEAPON_MOVES, SHADOW_PCT_MAX, SHADOWS_MAX, SURGE_DEALT_K, SURGE_TAKEN_K,
+  ETERNAL, ARENA_MOVE_LIB, WEAPON_MOVES, SHADOW_PCT_MAX, SHADOWS_MAX, SURGE_DEALT_K, SURGE_TAKEN_K,
   _arMulberry32, _arExecMove, _arEndTurn, _arenaArchOf, _arenaSideOdds,
   buildCombatant, ultMoveFor, ultIdFor, ultIdValid,
 } from '../pvp/combat-core.js';
@@ -203,7 +203,10 @@ const FLOOR_DEFS = [
     // W1446 — half size (was recPower 1300, line 843 / 1389 / 449). A mid hunter is about 600, a maxed one with every
     // shadow about 1,350. W1496 (owner 2026-12-08, "since this boss drops a mythic ... he needs to be buffed", then
     // "1.5x"): the strong pairs were killing it in 5 to 7 rounds; x1.5 (was recPower 650, line 421.5 / 694.5 / 224.5).
-    recPower: 975, line: { attack: 632.25, defense: 1041.75, edge: 336.75 }, boss: true, formAt: HALF,
+    // W1563 (owner 2026-12-19, "needs to be weaker because me and galilea got destroyed by it"): 15% weaker. Their two
+    // losses were on 12/13, at recPower 975, line 632.25 / 1041.75 / 336.75. The AI pair read every heavy and won most
+    // of those fights, so this was picked on a pair that reads only half its turns (68% -> 91%, standard bag).
+    recPower: 830, line: { attack: 537.5, defense: 885.5, edge: 286.25 }, boss: true, formAt: HALF,
     badgeNames: { slash: "Warden's Thrust", cleave: 'Gate Slam', oathstrike: 'The Gate Falls' },
     foes: [{ name: 'The Gatewarden' }],
     forms: [
@@ -259,6 +262,7 @@ function _mkHunter(raw, i) {
     crit: _arenaSideOdds(c).crit, accB: _arAccBonusOf(c), attuned: c.attuned != null ? c.attuned : 1,
     kit: c.kit, ultId: c.ultId, shadows: c.shadows | 0, surge: 0, lastMove: null, threat: 0,
     bag: (clean.bag || []).slice(), used: [], downUntil: 0, out: false, holdUntil: 0,
+    eternal: false,   // W1563 — in Eternal Form (once a fight, to its end)
   };
 }
 function _pairLine(H, recPower) {
@@ -332,7 +336,7 @@ function _duel(sess, h, f, side, atkScale) {
     pS: h.S, bS: f.S, pHP: h.hp, pMax: h.max, bHP: f.hp, bMax: f.max,
     pAttuned: h.attuned, bAttuned: 1, pEff: 1, bEff: 1, pCrit: h.crit, bCrit: f.crit, pAccB: h.accB, bAccB: f.accB,
     pMoves: h.kit, bMoves: f.kit, cd: h.cd, bcd: f.cd,
-    pUltId: h.ultId, bUltId: 'signature', pShadows: h.shadows, bShadows: 0, pSurge: h.surge, bSurge: 0,
+    pUltId: h.ultId, pEternal: h.eternal, bUltId: 'signature', pShadows: h.shadows, bShadows: 0, pSurge: h.surge, bSurge: 0,
     rng: sess.rng, dmgDealt: { p: 0, b: 0 }, done: false, won: false, untouched: true, turn: sess.round, log: [],
   };
 }
@@ -342,6 +346,9 @@ function _exec(sess, side, h, f, mv, atkScale) {
   const ev = [];
   _arExecMove(E, side, mv, ev);
   h.hp = E.pHP; f.hp = E.bHP;
+  // W1563 — the duel is rebuilt for every blow, so the form has to be carried back: until now it was forgotten, and Eternal
+  // Form closed every wound each time the bar filled and gave none of its speed, attack, crit or dodge
+  if (E.pEternal && !h.eternal) { h.eternal = true; h.crit = E.pCrit; }
   return ev;
 }
 // Engine events -> co-op events. amt = the HP the defender actually lost (truthful under the boss gate).
@@ -354,6 +361,7 @@ function _xlate(engEv, mv, name, who, tgt, lost, healed, extra, out) {
     if (e.t === 'stun') out.push({ t: 'skip', who, why: 'stunned' });
     else if (e.t === 'hit') out.push(Object.assign({ t: 'hit', who, target: tgt, amt: Math.max(0, Math.round(lost)), moveId: mv.id, move: name, crit: !!e.crit, exe: !!e.exe || undefined, ult: !!mv.ult || undefined }, extra));
     else if (e.t === 'dodge' || e.t === 'miss') out.push(Object.assign({ t: 'miss', who, target: tgt, moveId: mv.id, move: name, dodged: e.t === 'dodge' || undefined }, extra));
+    else if (e.t === 'eternal') { k++; out.push({ t: 'heal', who, target: who, amt: Math.max(0, Math.round(e.healed || 0)) }); }   // W1563 — drawn as the heal it is
     else if (e.t === 'heal') { k++; out.push({ t: 'heal', who, target: who, amt: Math.max(0, Math.round(healed)) }); }
     else if (e.t === 'fx') {
       const fx = applied[k++] || {};
@@ -493,7 +501,7 @@ export function coopIntent(sess) {
   }));
 }
 
-function _ultMove(h) { return ultMoveFor({ pUltId: h.ultId, pMoves: h.kit, pShadows: h.shadows }, 'p'); }
+function _ultMove(h) { return ultMoveFor({ pUltId: h.ultId, pEternal: h.eternal, pMoves: h.kit, pShadows: h.shadows }, 'p'); }
 function _legalEntry(mv, kind, targets) {
   const e = { id: mv.id, name: mv.name, kind, cd: mv.cd || 0 };
   if (targets) e.targets = targets;
@@ -603,6 +611,7 @@ export function coopResolveRound(sess, picks) {
   return { ok: true, events: pre.concat(_resolve(sess, norm)) };
 }
 
+function _hEdge(h) { return (h.c.edge || 0) * (h.eternal ? ETERNAL.speed : 1); }   // W1563 — Eternal Form is faster
 function _resolve(sess, P) {
   const ev = [], R = sess.round, H = sess.hunters, mechAll = _sessMech(sess);
   const st = { dealt: [0, 0], share: [0, 0], taken: [0, 0], landed: [new Set(), new Set()], acted: new Set(), staggered: new Set() };
@@ -689,8 +698,8 @@ function _resolve(sess, P) {
   for (let i = 0; i < 2; i++) {
     const p = P[i];
     if (!p || !H[i].alive || p.moveId === 'link' || p.moveId === 'cover' || p.moveId === 'hold') continue;
-    if (p.fam === 'item') { actors.push({ k: 'i', i, prio: R_.stancePrio, edge: H[i].c.edge || 0 }); continue; }
-    actors.push({ k: 'h', i, prio: (p.move.power || 0) > 0 ? (p.move.prio || 0) : R_.stancePrio, edge: H[i].c.edge || 0 });
+    if (p.fam === 'item') { actors.push({ k: 'i', i, prio: R_.stancePrio, edge: _hEdge(H[i]) }); continue; }
+    actors.push({ k: 'h', i, prio: (p.move.power || 0) > 0 ? (p.move.prio || 0) : R_.stancePrio, edge: _hEdge(H[i]) });
   }
   plans.forEach((pl) => actors.push({ k: 'f', pl, prio: pl.it.move.prio || 0, edge: pl.f.c.edge || 0 }));
   actors.forEach((a) => { a.roll = sess.rng(); });
@@ -1050,6 +1059,8 @@ function _smart(sess, i, opts, depth) {
   if (has('hold') && onP.length && !onMe.length && !pWillRead && h.hp / h.max >= 0.6 && p.hp / p.max < h.hp / h.max - 0.2) return { moveId: 'hold' };
   // 7. Mend when low: a kit heal, else the bag (a Full Restore only near the end).
   const fr = h.hp / h.max;
+  const ult = has('ultimate'), form = !!ult && !!_ultMove(h).eternal;   // W1563 — Eternal Form is held for a dire moment (its use() in the Ascent), and comes before the bag
+  if (form && fr <= 0.35) return { moveId: 'ultimate' };
   if (fr < 0.4) { const hm = legal.find((m) => m.kind === 'heal'); if (hm) return { moveId: hm.id }; }
   if (fr < 0.25) { const b = item('potion', 'full_restore', 'food'); if (b) return b; }
   if (fr < 0.4) { const b = item('potion', 'food'); if (b) return b; }
@@ -1062,8 +1073,7 @@ function _smart(sess, i, opts, depth) {
   if (h.holdUntil >= sess.round && !h.S.mods.some((x) => x.kind === 'tonic' && x.k === 'def')) { const b = item('guard_tonic'); if (b) return b; }
   if (!onMe.length && !h.S.mods.some((x) => x.kind === 'tonic' && x.k === 'atk')) { const b = item('atk_tonic'); if (b) return b; }
   // 8. Unleash.
-  const ult = has('ultimate');
-  if (ult) return _aim(ult, focus);
+  if (ult && !form) return _aim(ult, focus);
   // 9. Armor up and the partner busy this round: a stance or a setup beats a 30% blow.
   const ff = focus ? _foe(sess, focus) : null;
   if (ff && depth === 0 && p.alive && _armored(sess, ff)) {
@@ -1094,7 +1104,7 @@ export function coopView(sess) {
     hunters: sess.hunters.map((h) => ({
       id: h.id, name: h.name, avatar: h.avatar, weaponName: h.weaponName,
       hp: h.alive ? Math.max(1, Math.ceil(h.hp)) : 0, max: h.max, alive: h.alive,
-      surge: Math.round(h.surge * 1000) / 1000, ult: _ultMove(h).name, ultId: ultIdFor({ pUltId: h.ultId, pMoves: h.kit }, 'p'),
+      surge: Math.round(h.surge * 1000) / 1000, ult: _ultMove(h).name, ultId: ultIdFor({ pUltId: h.ultId, pEternal: h.eternal, pMoves: h.kit }, 'p'),
       cd: Object.assign({}, h.cd), status: _statusView(h.S), lastMove: h.lastMove,
       bag: h.bag.slice(), down: _revivable(h, sess.round) ? Math.max(1, h.downUntil - sess.round + 1) : 0, out: h.out || undefined,
       hold: h.alive && h.holdUntil >= sess.round ? h.holdUntil - sess.round + 1 : 0,

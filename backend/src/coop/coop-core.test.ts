@@ -925,3 +925,34 @@ describe('Co-op Gates — bosses, Hold, downed, Alone, the bag', () => {
     expect(holds).toBeGreaterThan(0);
   });
 });
+
+describe('W1563 — Eternal Form at the gate', () => {
+  const E: Raw = { ...UNARMED, name: 'Form', weaponId: 'duskforge_greatblade', ultId: 'eternal' } as Raw;
+  const ult = (s: any) => { s.hunters[0].surge = 1; s.hunters[0].hp = 100; refill({ hunters: [s.hunters[1]] }); return res(s, [pk('ultimate'), C.coopAutoMove(s, 1)]); };
+  it('closes every wound once, holds to the end of the fight, then the ultimate is the weapon Signature', () => {
+    const s = start(1, [E, UNARMED2], 5), h = s.hunters[0], crit0 = h.crit;
+    expect(C.coopView(s).hunters[0].ultId).toBe('eternal');
+    const ev = ult(s);
+    expect(h.eternal).toBe(true);
+    expect(h.crit).toBeGreaterThan(crit0);
+    expect(ev.find((e: any) => e.t === 'heal' && e.who === 'h0').amt).toBe(h.max - 100);
+    expect(C.coopView(s).hunters[0].ultId).toBe('verdict');
+    const crit1 = h.crit, ev2 = ult(s);
+    expect(ev2.some((e: any) => e.t === 'heal' && e.who === 'h0')).toBe(false);
+    expect([h.eternal, h.crit]).toEqual([true, crit1]);
+  });
+  it('a replay rebuilds the form, and the AI holds it until a hunter is nearly beaten', () => {
+    const W = { ...E, shadows: 14, shadowPct: 18 } as Raw, pair = [W, { ...W, name: 'Form 2' }];   // a pair the Gatewarden brings low
+    const s = start(1, pair, 1);
+    let held = true, n = 0;
+    while (!s.done && n++ < 60) {
+      const picks = smartPicks(s);
+      picks.forEach((x: any, i: number) => { const h = s.hunters[i]; if (x && x.moveId === 'ultimate' && !h.eternal && h.hp / h.max > 0.35) held = false; });
+      res(s, picks);
+    }
+    expect(held).toBe(true);
+    expect(s.hunters.some((h: any) => h.eternal)).toBe(true);
+    const r = replay(1, pair, 1, s.history);
+    expect(r.hunters.map((h: any) => [h.hp, h.eternal, h.crit])).toEqual(s.hunters.map((h: any) => [h.hp, h.eternal, h.crit]));
+  });
+});

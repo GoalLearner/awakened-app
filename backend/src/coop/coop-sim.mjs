@@ -9,6 +9,8 @@
 //   prem  = coopAutoMove, the premium bag (Full Revival, Full Restore, 2 Healing Potions, Attack Tonic)
 //   mash  = each hunter fires its strongest available attack at the main monster; never Cover / Hold / Link / a read / an item
 //   lone  = coopAutoMove with the standard bag, but the partner is out from round 1 (one hunter alone is obliterated)
+//   half  = the standard bag, but each hunter reads only half its turns and mashes the rest (W1563: how people play; the
+//           pair that lost to the 975 gate on 2026-12-13 won ~80% of it in 'std'). The target pair's row only.
 // A FIXED gate (a `line` in COOP_FLOORS) is the same boss for everyone, so its main-table row is played by the pair it
 // is tuned for (W1446: two mid hunters, MAXED.MID; W1496: a strong pair, MAXED.TOP + MAXED.UP), and a second table walks
 // maxed pairs by shadow count (floor 103 solo beside them for reference) and repeats the target and the mid pair.
@@ -103,12 +105,13 @@ export function mashPick(M, sess, i) {
 
 // One fight. M = the engine module (coop-core.js, or a patched copy from the tuner).
 export function play(M, floor, pair, seed, mode) {
-  const bag = BAGS[mode === 'mash' ? 'none' : mode === 'lone' ? 'std' : mode];
+  const bag = BAGS[mode === 'mash' ? 'none' : (mode === 'lone' || mode === 'half') ? 'std' : mode];
+  const coin = mode === 'half' ? _arMulberry32(seed ^ 0x5bd1e995) : null;
   const sess = M.coopStart(floor, pair.map((h) => Object.assign({}, h, { bag })), seed);
   if (mode === 'lone') { const o = sess.hunters[1]; o.alive = false; o.out = true; o.hp = 0; }
   let guard = 0;
   while (!sess.done && guard++ < 60) {
-    const picks = [0, 1].map((i) => (sess.hunters[i].alive ? (mode === 'mash' ? mashPick(M, sess, i) : M.coopAutoMove(sess, i)) : null));
+    const picks = [0, 1].map((i) => (sess.hunters[i].alive ? (mode === 'mash' || (coin && coin() < 0.5) ? mashPick(M, sess, i) : M.coopAutoMove(sess, i)) : null));
     const r = M.coopResolveRound(sess, picks);
     if (!r.ok) throw new Error('illegal pick on gate ' + floor + ' seed ' + seed + ' (' + mode + '): ' + r.code + ' ' + JSON.stringify(picks));
   }
@@ -162,7 +165,7 @@ export function runFixed(M, floor, seeds) {
   }
   for (const [label, a, b, army] of [['TOP+UP', 'TOP', 'UP', TOP_ARMY], ['MID+MID', 'MID', 'MID', MID_ARMY]]) {   // W1496 — the target pair, then the mid pair
     const row = { floor, pair: label, army: army.label, solo: null };
-    for (const bag of ['none', 'std', 'prem']) {
+    for (const bag of ['none', 'std', 'prem', 'half']) {
       let w = 0;
       for (let s = 1; s <= seeds; s++) if (play(M, floor, maxedPair(a, b, army), (s * 7919 + floor * 104729) >>> 0, bag).won) w++;
       row[bag] = pct(w, seeds);
@@ -210,10 +213,11 @@ export function formatFixed(rows, seeds) {
   // W1446 (owner 2026-12-04: "let's do the boss size at 50%"): the old targets (two maxed hunters no better than one on
   // floor 103; 25-45% with every shadow) are retired. Maxed pairs now win nearly every time, by his choice.
   // W1496 (owner 2026-12-08: "1.5x"): the target is the strong pair; the mid pair is shown, no longer a target.
+  // W1563 (owner 2026-12-19, "needs to be weaker"): 15% weaker. Judged on the pair reading half its turns, not the AI.
   const top = rows.find((r) => r.pair === 'TOP+UP');
   if (top) {
-    chk('the strong pair wins 20-40% with the standard bag: ' + top.std.toFixed(1), top.std >= 20 && top.std <= 40);
-    chk('and 70-90% with the premium bag: ' + top.prem.toFixed(1), top.prem >= 70 && top.prem <= 90);
+    chk('the strong pair wins 70-90% with the standard bag: ' + top.std.toFixed(1), top.std >= 70 && top.std <= 90);
+    chk('and 20-50% when it reads only half its turns: ' + top.half.toFixed(1), top.half >= 20 && top.half <= 50);
   }
   return out.join('\n');
 }
