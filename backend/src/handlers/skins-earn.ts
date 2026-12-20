@@ -49,7 +49,7 @@
  * Lantern Ronin for The Oathbound, Star Judge for The Triarch. Each needs both goals (owner: "combine the two goals"),
  * except Dragonblood, whose Unbroken streak was dropped; workout days went from 50 to 10:
  *   Phoenix Monk        slay 50 bosses AND work out on 10 days            claim (boss kills live on the phone)
- *   Dragonblood         clear Floor 75 of the Ascent                      claim
+ *   Dragonblood         clear Floor 100 of the Ascent (W1569, was 75)     claim
  *   Lantern Ronin       win 10 hunts with friends AND walk 500,000 steps  claim, granted only with the server's 10 wins
  *   Star Judge          a trio at every rank AND 7+ hours on 30 nights    SERVER ONLY
  * The Kill Wall count (2% or more of a Worldgate's damage) opens the Frozen Gate background.
