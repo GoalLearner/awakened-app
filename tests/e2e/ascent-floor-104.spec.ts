@@ -248,8 +248,8 @@ test('W1525 · W1526 — floor 104: three acts, his script one box at a time, th
   await expect(page.locator(B + ' #pkb-chips-p')).toContainText(ANS[picked][2]);
   await calm(page);
 
-  // W1537 — the Brutes first (each blow takes the target down), then the key member: Act II is one foe on a fresh bar
-  for (let i = 0; i < 8 && (await A(page)).act === 1; i++) { await blow(page, 0); await settle(page); await calm(page); }
+  // W1537 — the Brutes first (each blow takes the target down), then the key member: Act II is one foe on a fresh bar (20 tries: he dodges, mends and blinds, and a run of misses used up 8)
+  for (let i = 0; i < 20 && (await A(page)).act === 1; i++) { await blow(page, 0); await settle(page); await calm(page); }
   const a2 = await A(page);
   expect([a2.act, a2.duo, a2.stage]).toEqual([2, false, 1]);
   await expect(page.locator(B + ' .pkb2-duoplates')).toHaveCount(0);
