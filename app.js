@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.9';   // 4.0.9 (owner 2026-12-19 "Build when all of this is completed"): S-tier drops, Echo without the Arena, the first day. 4.0.8 (W1546, owner 2026-12-13 "Build it and push to TestFlight"; Apple approved 4.0.7 on 2026-12-13 and closed its train): floor 105, the Architect. 4.0.7 (W1525, Apple approved 4.0.6 on 2026-12-11 and closed its train). 4.0.6 (W1497, Apple approved 4.0.5 on 2026-12-08 and closed its train). 4.0.5 (W1490, owner 2026-12-07 "once all is done raise the version and build 761"): co-op plays like the Ascent (W1488), cheaper E-B relic upgrades (W1489), holiday bosses 2 XP (W1487); 4.0.4 was approved, its train closed. 4.0.4 (W1458, owner 2026-12-05 "yes do a test build"): the battle feel test build (4.0.3 was approved, its train closed). 4.0.3 (W1453, owner 2026-12-04 "add the star prompt"): Apple's star sheet in the iOS app. 4.0.2 (W1448, owner 2026-12-04 "Yes build" 727 as 4.0.2): floor 103 eased, the Collection Log counts all 75 relics. 4.0.1 (W1432): floor 103, Eternal Form, the Ascent's music on by default. 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.9-w1560';   // 4.0.9
+  const APP_BUILD_TAG = '4.0.9-w1561';   // 4.0.9
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -21135,6 +21135,20 @@
           try { console.log('[aud] ' + slot + ': ' + _AUD.status[slot]); } catch (_) {}
         }));
   }
+  // W1561 — owner 2026-12-19: "Investigate why the music and sound isn't playing despite my volume on full blast and the music
+  // on". An app that only plays through Web Audio gets iOS's 'ambient' category, which Silent Mode mutes at any volume
+  // (the context still says running, so the music button never turned gold). While a song plays the app asks for 'playback',
+  // which Silent does not mute and which pauses other apps' music. It holds 20s past the song, so a scene's quiet gap keeps
+  // its effects; Music off or leaving the fight gives it back at once. No audioSession (iOS before 16.4): as before.
+  let _audSessT = null;
+  function _audSession(now) {
+    const s = navigator.audioSession; if (!s) return;
+    const set = (t) => { try { if (s.type !== t) s.type = t; } catch (_) {} };
+    if (_audSessT) { clearTimeout(_audSessT); _audSessT = null; }
+    if (_AUD.live && _audMusicOn()) { set('playback'); return; }
+    if (s.type !== 'playback') return;
+    _audSessT = setTimeout(() => { _audSessT = null; if (!(_AUD.live && _audMusicOn())) set('ambient'); }, now ? 600 : 20000);
+  }
   function _audLoadMusic() {
     if (_AUD.loaded || !_audCtx()) return;
     _AUD.loaded = true;
@@ -21144,6 +21158,7 @@
     const c = _AUD.ctx; if (!c || !_AUD.musicSrc) return;
     const src = _AUD.musicSrc, g = _AUD.musicGain;
     _AUD.musicSrc = null; _AUD.musicGain = null;
+    _AUD.live = null; _audSession();   // W1561
     try {
       if (g && fade) { g.gain.setValueAtTime(g.gain.value, c.currentTime); g.gain.linearRampToValueAtTime(0.0001, c.currentTime + fade); }
       setTimeout(() => { try { src.stop(); } catch (_) {} }, fade ? Math.ceil(fade * 1000) : 0);
@@ -21173,6 +21188,8 @@
       g.gain.setValueAtTime(0.0001, c.currentTime);
       g.gain.linearRampToValueAtTime(1, c.currentTime + (hit ? 0.01 : 0.6));   // 600ms fade-in
       src.connect(g); g.connect(_AUD.music);
+      _AUD.live = src; _audSession();   // W1561 — before the first note
+      src.addEventListener('ended', () => { if (_AUD.live === src) { _AUD.live = null; _audSession(); } });
       src.start(); _audFreeOnEnd(src, g);   // W1534
       _AUD.musicSrc = src; _AUD.musicGain = g; _AUD.musicLoop = !!loop; _AUD.musicSlot = slot;
     } catch (_) {}
@@ -21297,6 +21314,7 @@
   function _audRevive() {
     if (!_audMusicOn()) return false;
     const old = _AUD.ctx;
+    _AUD.live = null;   // W1561 — the old song died with its context
     _AUD.ctx = null; _AUD.musicSrc = null; _AUD.musicGain = null; _AUD.musicSlot = null; _AUD.want = null; _AUD.wantAlt = null;
     if (old) { try { old.close().catch(function () {}); } catch (_) {} }
     const c = _audCtx(); if (!c) return false;
@@ -21315,7 +21333,7 @@
     try { localStorage.setItem('hb_music', on ? 'on' : 'off'); } catch (_) {}
     try { const mt = document.getElementById('music-toggle'); if (mt) mt.setAttribute('aria-checked', on ? 'true' : 'false'); } catch (_) {}
     _audApplyVols();
-    if (!on) { _AUD.want = null; _AUD.wantAlt = null; try { _audStopMusic(0.2); } catch (_) {} }
+    if (!on) { _AUD.want = null; _AUD.wantAlt = null; try { _audStopMusic(0.2); } catch (_) {} _audSession(true); }   // W1561
   }
   // Owner 2026-12-19: "if we tap the music button in the ascent...they can mute or turn the music on". Gold (the sound
   // died under the fight) still means bring it back; otherwise a tap turns the music off, and the next one on.
@@ -21454,6 +21472,7 @@
   try {
     window.__audState = function () {
       return { ctx: _AUD.ctx ? _AUD.ctx.state : 'none', slot: _AUD.musicSlot, playing: !!_AUD.musicSrc,
+               session: navigator.audioSession ? navigator.audioSession.type : 'none',   // W1561
                want: _AUD.want, lastPlay: _AUD.lastPlay, voices: _AUD.voices, status: Object.assign({}, _AUD.status), cues: _AUD.cues.slice() };
     };
   } catch (_) {}
@@ -26608,7 +26627,7 @@
     try { _ctTeardown(); } catch (_) {}    // W1434 — nor does a co-op room
     _arSess = null;
     _ascTestBuild = null;   // W1061 — leaving the Arena ends a test build
-    try { _AUD.want = null; _audStopMusic(0.25); setTimeout(() => { try { _audRelease([]); } catch (_) {} }, 400); } catch (_) {}   // W243/W248 — music never outlives the Arena (W1430: nor do its decoded themes)
+    try { _AUD.want = null; _audStopMusic(0.25); _audSession(true); setTimeout(() => { try { _audRelease([]); } catch (_) {} }, 400); } catch (_) {}   // W243/W248 — music never outlives the Arena (W1430: nor do its decoded themes)
     try { window.FighterRive && FighterRive.releaseAll && FighterRive.releaseAll(); } catch (_) {}   // W1534 — nor do its rigs
     try { _audShed([]); _AUD_PVP.forEach((sl) => { if (!(sl === _AUD.musicSlot && _AUD.musicSrc)) delete _AUD.buffers[sl]; }); } catch (_) {}   // W1534 — nor the menu theme, the old loops and the duel stings (~75 MB); they decode again when asked for
     ov.classList.add('hidden');
@@ -39912,6 +39931,7 @@
         { emoji: '', title: 'Echo battles', description: "They open from a friend's card, and the results show how the fight went. The victory screen no longer plays again and again." },   // W1556
         { emoji: '', title: 'Final Boss', description: "The title now wears the Architect's own tower, on fire." },   // W1560
         { emoji: '', title: 'Music button', description: "Tap the note in an Ascent fight to turn the music off or on." },   // W1557
+        { emoji: '', title: 'Sound on Silent', description: "With Music on, the game plays even when your iPhone is on Silent. It pauses other apps' music while its own plays." },   // W1561
       ],
     },
     // W1546 — 4.0.8: floor 105, the tower's last floor, leads; then the sleep hunt fix (W1544).

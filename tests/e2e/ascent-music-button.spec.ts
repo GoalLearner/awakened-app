@@ -137,3 +137,50 @@ test('W1557 - floor 105: the button works while the Architect talks, and his lin
   await page.mouse.click(200, 700);                          // anywhere else still moves him along
   await expect(line).not.toHaveText(said!);
 });
+
+// W1561 — owner 2026-12-19: "Investigate why the music and sound isn't playing despite my volume on full blast and the music on".
+// Silent Mode mutes 'ambient' sound, which is what iOS gives an app that asks for nothing. Chromium has no audioSession: a
+// stand-in records what the app asks for.
+const fakeSession = (page: Page) => page.addInitScript(() => {
+  const log: string[] = (window as any).__sess = []; let t = 'auto';
+  Object.defineProperty(navigator, 'audioSession', { configurable: true, value: { get type() { return t; }, set type(v: string) { t = v; log.push(v); } } });
+});
+const sess = (page: Page) => page.evaluate(() => (navigator as any).audioSession.type as string);
+
+test('W1561 - a song playing asks for playback (heard on Silent); Music off gives it back, on takes it again', async ({ page }) => {
+  test.setTimeout(120_000);
+  const errs: string[] = [];
+  page.on('pageerror', (e) => errs.push(String(e)));
+  await fakeSession(page);
+  await boot(page);
+  expect(await sess(page)).toBe('auto');                     // nothing playing: other apps' music is left alone
+  await fight(page);
+  const btn = page.locator(B + ' .pkb2-mus');
+  await expect.poll(() => playing(page), { timeout: 30_000 }).toBe('battle_loop_d');
+  expect(await sess(page)).toBe('playback');
+  await btn.click();
+  await expect.poll(() => sess(page)).toBe('ambient');
+  await btn.click();
+  await expect.poll(() => playing(page), { timeout: 15_000 }).toBe('battle_loop_d');
+  expect(await sess(page)).toBe('playback');
+  expect(await page.evaluate(() => (window as any).__sess.filter((v: string, i: number, a: string[]) => v === a[i - 1]).length)).toBe(0);
+  // leaving the Ascent gives it back too
+  page.on('dialog', (d) => d.accept());                      // EXIT asks to forfeit
+  for (let i = 0; i < 4 && await page.locator('#arena-overlay').isVisible(); i++) {
+    await page.evaluate(() => (document.getElementById('arena-close') as HTMLElement).click());
+    await page.waitForTimeout(700);
+  }
+  await expect(page.locator('#arena-overlay')).toBeHidden();
+  await expect.poll(() => sess(page)).toBe('ambient');
+  expect(errs).toEqual([]);
+});
+
+test('W1561 - Music off from the start: the app never asks for playback', async ({ page }) => {
+  test.setTimeout(90_000);
+  await fakeSession(page);
+  await boot(page, 'off');
+  await fight(page);
+  await expect(page.locator(B + ' .pkb2-mus .slash')).toBeVisible({ timeout: 30_000 });
+  await page.waitForTimeout(5000);
+  expect(await page.evaluate(() => (window as any).__sess)).toEqual([]);
+});
