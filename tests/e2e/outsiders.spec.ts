@@ -206,6 +206,15 @@ test.describe('the Outsiders and the look drops (W1565)', () => {
     });
   }
 
+  // W1574 — the card says "Reach S+ prestige"; it used to wait for the first star past it (48,000 XP)
+  for (const [xp, open] of [[35999, false], [36000, true], [47999, true], [48000, true]] as const) {
+    test('Beyond the Peak at ' + xp + ' XP is ' + (open ? 'open' : 'locked'), async ({ page }) => {
+      await boot(page, { seed: { hb_points: String(xp) } });
+      await wardrobe(page, 'Backgrounds');
+      expect((await bgState(page)).splus).toBe(open);
+    });
+  }
+
   test('workouts and good nights: the dates outlive the daily maps; Phoenix Monk needs 50 bosses too, Star Judge is the server\'s', async ({ page }) => {
     const past = (n: number, from: string) => Array.from({ length: n }, (_, i) => new Date(Date.parse(from + 'T12:00:00Z') + i * 86_400_000).toISOString().slice(0, 10));
     const today = new Date(Date.now() - 2 * 86_400_000).toISOString().slice(0, 10);
