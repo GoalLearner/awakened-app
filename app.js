@@ -69840,7 +69840,7 @@
           const r = (typeof getRank === 'function') ? getRank(totalPoints).id : '';
           return r === 'S' || r === 'S+';
         }
-        case 'bg-splus':     return getPrestigeLevel(totalPoints) >= 1;
+        case 'bg-splus':     return (typeof getRank === 'function') && getRank(totalPoints).id === 'S+';   // W1574: S+ itself, not the first prestige star past it
         case 'bg-boss500':   return (_publicAchievementsSummary().bossesSlainTotal | 0) >= 500;
         case 'bg-arena':     return !!_pvpRating && (_pvpTier(_pvpRating.peakElo || _pvpRating.elo).name === 'Awakened' || _pvpRating.rank === 1);
         case 'bg-mega':      return typeof getInventory === 'function' && Object.keys(CARDS).some(function (cid) {
