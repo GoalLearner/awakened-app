@@ -21354,8 +21354,48 @@
   // the sound, iOS can leave the context stuck: resume() from a tap (W1488) never brings it back, and only a relaunch made a
   // new one. The music button does what the relaunch did, inside the tap: a new context (the decoded themes carry over),
   // a silent blip to wake it, any stuck load let go, and the screen's theme again from the top.
+  // W1571 — owner 2026-12-20: tapping the note off and on did nothing; only closing the app brought the sound back, and
+  // with no music on the Ascent screen the fights were silent too. A new context alone is not enough: once iOS takes the
+  // app's sound (another app, a call, the trip to the background), WebKit can keep every Web Audio context mute until the
+  // app asks for its sound again. Inside a tap: the audio session asked for again, and a short silent clip played through
+  // an <audio> element, which wakes the app's sound the way a relaunch did. Music off: nothing (it would pause other apps).
+  let _audKickEl = null, _audKickUrl = null, _audKicks = 0;
+  function _audKick() {
+    if (!_audMusicOn()) return;
+    _audKicks += 1;
+    try { const s = navigator.audioSession; if (s) { try { s.type = 'auto'; } catch (_) {} try { s.type = 'playback'; } catch (_) {} } } catch (_) {}
+    try {
+      if (!_audKickUrl) {
+        const n = 4410, b = new ArrayBuffer(44 + n * 2), v = new DataView(b);
+        const w = (o, t) => { for (let i = 0; i < t.length; i++) v.setUint8(o + i, t.charCodeAt(i)); };
+        w(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); w(8, 'WAVE'); w(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true);
+        v.setUint16(22, 1, true); v.setUint32(24, 22050, true); v.setUint32(28, 44100, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true);
+        w(36, 'data'); v.setUint32(40, n * 2, true);
+        _audKickUrl = URL.createObjectURL(new Blob([b], { type: 'audio/wav' }));
+      }
+      if (!_audKickEl) { _audKickEl = new Audio(); _audKickEl.setAttribute('playsinline', ''); _audKickEl.preload = 'auto'; }
+      _audKickEl.src = _audKickUrl;
+      const pr = _audKickEl.play(); if (pr && pr.catch) pr.catch(function () {});
+    } catch (_) {}
+  }
+  // W1571 — back from the background, the first tap anywhere checks the sound: a context that is not running or whose
+  // clock stood still is revived; either way the sound is asked for again (_audKick).
+  let _audWokeAt = 0, _audWokeClock = 0;
+  try {
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') { _audWokeAt = Date.now(); _audWokeClock = _AUD.ctx ? _AUD.ctx.currentTime : 0; }
+    });
+    document.addEventListener('pointerdown', () => {
+      if (!_audWokeAt) return;
+      const c = _AUD.ctx, ms = Date.now() - _audWokeAt; _audWokeAt = 0;
+      if (!c || !_audMusicOn()) return;
+      const stuck = c.state !== 'running' || (!!_AUD.musicSrc && ms > 800 && c.currentTime - _audWokeClock < ms / 4000);
+      if (stuck) _audRevive(); else _audKick();
+    }, true);
+  } catch (_) {}
   function _audRevive() {
     if (!_audMusicOn()) return false;
+    _audKick();   // W1571
     const old = _AUD.ctx;
     _AUD.live = null;   // W1561 — the old song died with its context
     _AUD.ctx = null; _AUD.musicSrc = null; _AUD.musicGain = null; _AUD.musicSlot = null; _AUD.want = null; _AUD.wantAlt = null;
@@ -64503,6 +64543,7 @@
         soundEnabled: !!soundEnabled,
         musicOn: _audMusicOn(), musicVol: _audMusicVol(), sfxVol: _audSfxVol(),
         slots: _AUD.status, lastPlay: _AUD.lastPlay, playingNow: !!_AUD.musicSrc,
+        session: navigator.audioSession ? navigator.audioSession.type : 'none', slotNow: _AUD.musicSlot, theme: _AUD.theme, kicks: _audKicks,   // W1571
       };
     } catch (err) { payload.audioErr = String(err && err.message || err); }
 

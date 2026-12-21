@@ -40164,7 +40164,8 @@ html.v4 #hunt-row.hunt-row--idle .hunt-row-idle-text b{font-weight:700;color:#f5
 /* W1546 — owner 2026-12-13: the Foundry and the Construct (and, in Act II, the Frame) were too small and far back. They stand
    larger, lower and less dimmed, still behind him (z 2) on his left and right. */
 .pkb.pkb2.pkb2--duo.pkb2--alch.pkb2--archi .pkb-stage .pkb-spot.foe.duo.d1 { right: 40%; width: 42%; bottom: 20%; top: calc(env(safe-area-inset-top, 0px) + 60px); }
-.pkb.pkb2.pkb2--duo.pkb2--alch.pkb2--archi .pkb-stage .pkb-spot.foe.duo.d2 { right: -6%; width: 40%; bottom: 20%; top: calc(env(safe-area-inset-top, 0px) + 60px); }
+.pkb.pkb2.pkb2--duo.pkb2--alch.pkb2--archi .pkb-stage .pkb-spot.foe.duo.d2 { right: -6%; width: 40%; bottom: 20%; top: calc(env(safe-area-inset-top, 0px) + 118px); }   /* W1571 — lower: the Construct's head was under its badge (d2: +66px) */
+.pkb.pkb2.pkb2--archi.a3 .pkb2-intent { left: 50%; }   /* W1571 — Act III: his head is raised to the top at 73%; the badge goes between the two */
 .pkb.pkb2.pkb2--duo.pkb2--alch.pkb2--archi .pkb-spot.duo.d1 .spr, .pkb.pkb2.pkb2--duo.pkb2--alch.pkb2--archi .pkb-spot.duo.d2 .spr { filter: brightness(0.78) saturate(0.92) drop-shadow(0 8px 10px rgba(0,0,0,0.55)); }
 .pkb.pkb2.pkb2--duo.pkb2--alch.pkb2--archi .pkb-spot.duo.d1.tgt .spr, .pkb.pkb2.pkb2--duo.pkb2--alch.pkb2--archi .pkb-spot.duo.d2.tgt .spr { filter: drop-shadow(0 8px 10px rgba(0,0,0,0.55)); }
 .pkb2--archi .pkb-spot.duo.archi-cast .spr { animation: axCast 0.75s cubic-bezier(0.2,0.75,0.3,1) both; }
