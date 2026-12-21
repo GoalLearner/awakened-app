@@ -10448,6 +10448,16 @@ footer {
 .lb-title-shard--violet { --shard-c: #a78bfa; --shard-hi: #ddd2ff; --shard-lo: #6d51c4; --shard-glow: rgba(167,139,250,0.33); --shard-rim: rgba(167,139,250,0.27); }
 .lb-title-shard--teal   { --shard-c: #5eead4; --shard-hi: #c8fff2; --shard-lo: #2e9c89; --shard-glow: rgba(94,234,212,0.33); --shard-rim: rgba(94,234,212,0.27); }
 .lb-title-shard--iron   { --shard-c: #c8c6d8; --shard-hi: #f0effa; --shard-lo: #807e96; --shard-glow: rgba(200,198,216,0.30); --shard-rim: rgba(200,198,216,0.22); }
+/* W1572 — owner 2026-12-20: a lasting sign that a hunter's row opens their card: a small gold chevron after the value
+   (the leader's card: at its right edge). Not on your own row. */
+.lb-rank-row[data-profile-alias]:not(.lb-rank-row--me):not(.lb-rank-row--skeleton) .lb-rank-value::after,
+.lb-rank-leader[data-profile-alias]:not(.lb-rank-leader--me) .lb-rank-leader-stat::after {
+  content: ''; display: inline-block; width: 7px; height: 7px; margin-left: 9px;
+  border-top: 2px solid rgba(240, 204, 120, 0.95); border-right: 2px solid rgba(240, 204, 120, 0.95);
+  transform: translateY(-1px) rotate(45deg); vertical-align: middle;
+}
+.lb-rank-leader[data-profile-alias]:not(.lb-rank-leader--me) .lb-rank-leader-stat { position: relative; }
+.lb-rank-leader[data-profile-alias]:not(.lb-rank-leader--me) .lb-rank-leader-stat::after { position: absolute; right: -13px; top: 50%; margin: -4px 0 0; }
 .lb-rank-value {
   font-weight: 800;
   color: var(--text-primary);
