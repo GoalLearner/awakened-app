@@ -157,10 +157,10 @@
   // Single source of truth for the app's marketing version. Bump this
   // when shipping a new TestFlight / App Store build (and add the
   // matching WHATS_NEW entry below).
-  const APP_VERSION = '4.0.9';   // 4.0.9 (W1565, owner 2026-12-20 "Build it this way"): the Outsiders, the floor backgrounds, the boss look drops. 4.0.9 (owner 2026-12-19 "Build when all of this is completed"): S-tier drops, Echo without the Arena, the first day. 4.0.8 (W1546, owner 2026-12-13 "Build it and push to TestFlight"; Apple approved 4.0.7 on 2026-12-13 and closed its train): floor 105, the Architect. 4.0.7 (W1525, Apple approved 4.0.6 on 2026-12-11 and closed its train). 4.0.6 (W1497, Apple approved 4.0.5 on 2026-12-08 and closed its train). 4.0.5 (W1490, owner 2026-12-07 "once all is done raise the version and build 761"): co-op plays like the Ascent (W1488), cheaper E-B relic upgrades (W1489), holiday bosses 2 XP (W1487); 4.0.4 was approved, its train closed. 4.0.4 (W1458, owner 2026-12-05 "yes do a test build"): the battle feel test build (4.0.3 was approved, its train closed). 4.0.3 (W1453, owner 2026-12-04 "add the star prompt"): Apple's star sheet in the iOS app. 4.0.2 (W1448, owner 2026-12-04 "Yes build" 727 as 4.0.2): floor 103 eased, the Collection Log counts all 75 relics. 4.0.1 (W1432): floor 103, Eternal Form, the Ascent's music on by default. 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
+  const APP_VERSION = '4.0.10';   // 4.0.10 (W1574, owner 2026-12-21 "Build it for now"; Apple approved 4.0.9 on 2026-12-21 and closed its train). 4.0.9 (W1565, owner 2026-12-20 "Build it this way"): the Outsiders, the floor backgrounds, the boss look drops. 4.0.9 (owner 2026-12-19 "Build when all of this is completed"): S-tier drops, Echo without the Arena, the first day. 4.0.8 (W1546, owner 2026-12-13 "Build it and push to TestFlight"; Apple approved 4.0.7 on 2026-12-13 and closed its train): floor 105, the Architect. 4.0.7 (W1525, Apple approved 4.0.6 on 2026-12-11 and closed its train). 4.0.6 (W1497, Apple approved 4.0.5 on 2026-12-08 and closed its train). 4.0.5 (W1490, owner 2026-12-07 "once all is done raise the version and build 761"): co-op plays like the Ascent (W1488), cheaper E-B relic upgrades (W1489), holiday bosses 2 XP (W1487); 4.0.4 was approved, its train closed. 4.0.4 (W1458, owner 2026-12-05 "yes do a test build"): the battle feel test build (4.0.3 was approved, its train closed). 4.0.3 (W1453, owner 2026-12-04 "add the star prompt"): Apple's star sheet in the iOS app. 4.0.2 (W1448, owner 2026-12-04 "Yes build" 727 as 4.0.2): floor 103 eased, the Collection Log counts all 75 relics. 4.0.1 (W1432): floor 103, Eternal Form, the Ascent's music on by default. 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.9-w1569';   // 4.0.9
+  const APP_BUILD_TAG = '4.0.10-w1574';   // 4.0.10
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -40007,6 +40007,15 @@
     // ride here, as W1237 did for 3.0.26. Co-op Gates leads.
     // W1532 — 4.0.7: floor 104 leads (owner 2026-12-11), then every boss's own music, the living bosses past 100, floor
     // 103's new title name, and the Steps board's titles. Floor 104's only reward is the title pair (owner: no drop, no background).
+    // W1574 — 4.0.10. The board arrow (W1572) and The Last Tower (W1573) went out in 4.0.9 without a line, so they ride here.
+    '4.0.10': {
+      subtitle: 'Beyond the Peak, fixed.',
+      items: [
+        { emoji: '', title: 'Beyond the Peak', description: "This background now unlocks as soon as you reach S+. Already there? It is waiting in your Wardrobe." },   // W1574
+        { emoji: '', title: 'The Last Tower', description: "Floor 105's background has new art, and your hunter card shows the whole painting." },   // W1573
+        { emoji: '', title: 'Meet the hunters', description: "Tap any hunter with a gold arrow on a board to open their card." },   // W1572
+      ],
+    },
     // W1560 — 4.0.9: the S-tier drops lead (owner 2026-12-19), then Echo battles on their own, the burning tower, the music button.
     // W1565 — still 4.0.9 (owner 2026-12-20 "no keep it 4.0.9"): the owner's own art. The looks lead, then the drops, then the floors.
     '4.0.9': {
