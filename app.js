@@ -69733,7 +69733,7 @@
     { id: 'bg-floor102',  name: "The Dragon's Lair",  need: 'Clear Floor 102', fx: 54 },
     { id: 'bg-floor103',  name: 'The Eclipse Throne', need: 'Clear Floor 103', fx: 41 },
     { id: 'bg-floor104',  name: "The Alchemist's Vial", need: 'Clear Floor 104' },
-    { id: 'bg-floor105',  name: 'The Last Tower',     need: 'Clear Floor 105' },
+    { id: 'bg-floor105',  name: 'The Last Tower',     need: 'Clear Floor 105', fx: 10 },   // W1573 — owner: the tower centred on the card
     { id: 'bg-dragon',    name: 'The Ember Dragon',   need: 'A drop from any boss', fx: 69 },
     { id: 'bg-cherry',    name: 'Cherry Blossom',     need: 'A drop from D-rank bosses', fx: 39 },
     { id: 'bg-bloodmoon', name: 'Blood Moon',         need: 'A drop from C-rank bosses', fx: 64 },
@@ -69799,6 +69799,23 @@
   const CARD_BG_ROW_CUT = { 'bg-yuletide': 1, 'bg-100k': 1, 'bg-agate': 1, 'bg-allmega': 1, 'bg-arena': 1, 'bg-bgate': 1, 'bg-boss500': 1, 'bg-cgate': 1, 'bg-collog': 1, 'bg-dgate': 1, 'bg-egate': 1,
     'bg-floor100': 1, 'bg-founder': 1, 'bg-gatewarden': 1, 'bg-god': 1, 'bg-mega': 1, 'bg-sgate': 1, 'bg-splus': 1, 'bg-srank': 1, 'bg-streak30': 1, 'bg-streak365': 1,
     'bg-floor101': 1, 'bg-floor102': 1, 'bg-floor103': 1, 'bg-floor104': 1, 'bg-floor105': 1, 'bg-cherry': 1, 'bg-bloodmoon': 1, 'bg-sunken': 1, 'bg-army': 1, 'bg-palace': 1, 'bg-dragon': 1, 'bg-frostgate': 1 };   // W1565
+  // W1573 — owner 2026-12-20: The Last Tower is premium (his Midjourney remake): a gold ring, the tower's tip breathing
+  // light, a few of the painting's own stars twinkling, a gold sweep. The marks sit in a box shaped like the art (or its
+  // row cut) and placed the way the host's background is, so they land on the tower wherever it shows.
+  const BGFX = { 'bg-floor105': { art: [29.6, 36.4], cut: [60.2, 34.0],
+    artSt: [[96.1, 3], [74.6, 4.5], [49.9, 6.7], [62.4, 4.7], [62.2, 26.9], [53.7, 30.6], [73.4, 32.7], [81.1, 20.5], [12, 9]],
+    cutSt: [[54, 16], [57, 62], [66, 22], [64, 72], [52, 42], [71, 50]], full: 1 } };   // full: the card shows the WHOLE painting (owner 2026-12-21)
+  function _bgFxHtml(id, where) {
+    const f = id && BGFX[id]; if (!f) return '';
+    const cut = where === 'row'; const c = cut ? f.cut : f.art; const st = cut ? f.cutSt : f.artSt;
+    const full = where === 'pc' && f.full, art = full ? esc(_cardBgArt(id)) : '';
+    if (full) where = 'pc bgfx--full';
+    return '<span class="bgfx bgfx--' + where + '" aria-hidden="true">' + (full ? '<span class="bgfx-blur" style="background-image:url(\'' + art + '\')"></span>' : '') + '<span class="bgfx-geo">' +
+      (full ? '<span class="bgfx-art" style="background-image:url(\'' + art + '\')"></span>' : '') +
+      '<i class="bgfx-core" style="left:' + c[0] + '%;top:' + c[1] + '%"></i>' +
+      st.map(function (q, i) { return '<i class="bgfx-st" style="left:' + q[0] + '%;top:' + q[1] + '%;animation-delay:' + ((i * 0.73) % 4).toFixed(2) + 's;animation-duration:' + (3 + (i % 4) * 0.9).toFixed(1) + 's"></i>'; }).join('') +
+      '</span>' + (full ? '<span class="bgfx-shade"></span>' : '') + '<i class="bgfx-sheen"></i></span>';
+  }
   function _cardBgPaintStyle(cardBg) {
     const art = cardBg ? _cardBgArt(cardBg) : '';
     if (!art) return '';
@@ -70252,7 +70269,7 @@
         return '<div class="lb-rank-leader' + (isMe ? ' lb-rank-leader--me' : '') + '"' +
           (_paint ? ' style="' + _paint + '"' : '') +   // W706 — leader's own chosen bg overrides the default citadel
           ' data-profile-alias="' + esc(row.alias || '') + '"' + (row._sim ? ' data-profile-sim="1"' : '') + '>' +
-          '<span class="lb-rank-leader-glow" aria-hidden="true"></span>' +
+          '<span class="lb-rank-leader-glow" aria-hidden="true"></span>' + (_paint ? _bgFxHtml(_bg, 'leader') : '') +   // W1573
           '<span class="lb-rank-leader-row">' +
             // W704 \u2014 left group wraps crest + info so the leader card's
             // space-between keeps the stat pinned right.
@@ -70283,7 +70300,7 @@
       return '<div class="' + rankClass + _medal + (crown ? ' lb-rank-row--awakened' : '') + _paintCls + '"' +
         ' style="--lb-fill:' + _pct + '%;' + _paint + '"' +
         ' data-profile-alias="' + esc(row.alias || '') + '"' + (row._sim ? ' data-profile-sim="1"' : '') + '>' +
-        '<span class="lb-rank-fill" aria-hidden="true"></span>' +
+        '<span class="lb-rank-fill" aria-hidden="true"></span>' + (_paint ? _bgFxHtml(_bg, 'row') : '') +   // W1573
         _lbSigilHtml(_lbTier) +   // W705 — faint tier sigil watermark, right side
         // W706 — hexagon rank badge, rank-color tinted (handoff-21 .rankno atom);
         // the ✦ prestige + Founder mark moved ONTO the crest (crest opts above).
@@ -70346,7 +70363,7 @@
       if (isMe) { const _cb = _cardBgLocal(); if (_cb.set) _bg = _cb.id; }
       const _paint = _cardBgPaintStyle(_bg);
       const rowClass = 'lb-rank-row lb-rank-row--hof' + (isMe ? ' lb-rank-row--me' : '') + (_paint ? ' lb-rank-row--painted' : '');
-      return '<div class="' + rowClass + '"' + (_paint ? ' style="' + _paint + '"' : '') + '>' +
+      return '<div class="' + rowClass + '"' + (_paint ? ' style="' + _paint + '"' : '') + '>' + (_paint ? _bgFxHtml(_bg, 'row') : '') +   // W1573
         '<span class="lb-rank-pos lb-rankno" style="--rc:' + _ring + '">' + (rec.rank || '?') + '</span>' +
         _lbCrestHtml(rec, isMe, '', _crestOpts) +   // W704 crest + W713 tier/founder opts
         '<span class="lb-rank-name">' +
@@ -70412,7 +70429,7 @@
       if (isMe) { const _cb = _cardBgLocal(); if (_cb.set) _bg = _cb.id; }
       const _paint = _cardBgPaintStyle(_bg);
       const rowClass = 'lb-rank-row lb-rank-row--club-100k' + (isMe ? ' lb-rank-row--me' : '') + (_paint ? ' lb-rank-row--painted' : '');
-      return '<div class="' + rowClass + '"' + (_paint ? ' style="' + _paint + '"' : '') + '>' +
+      return '<div class="' + rowClass + '"' + (_paint ? ' style="' + _paint + '"' : '') + '>' + (_paint ? _bgFxHtml(_bg, 'row') : '') +   // W1573
         '<span class="lb-rank-pos lb-rankno" style="--rc:' + _ring + '">' + (m.rank || '?') + '</span>' +
         _lbCrestHtml(m, isMe, '', _crestOpts) +   // W704 crest + W713 tier/founder opts
         '<span class="lb-rank-name">' +
@@ -70872,10 +70889,10 @@
     const valTxt  = me ? meta.formatValue(me.current_value) : '—';
     // W706 — a below-top-10 member still sees their equipped background on THIS
     // pinned row (local equip = instant, no server round-trip needed).
-    let _fPaint = ''; try { const _fcb = _cardBgLocal(); if (_fcb.id) _fPaint = _cardBgPaintStyle(_fcb.id); } catch (_) {}
+    let _fPaint = '', _fId = ''; try { const _fcb = _cardBgLocal(); if (_fcb.id) { _fPaint = _cardBgPaintStyle(_fcb.id); _fId = _fcb.id; } } catch (_) {}
     return '<div class="lb-you-foot-row' + (_fPaint ? ' lb-rank-row--painted' : '') + '"' +
         (_fPaint ? ' style="' + _fPaint + '"' : '') +
-        ' data-profile-alias="' + esc(myAlias || '') + '">' +
+        ' data-profile-alias="' + esc(myAlias || '') + '">' + (_fPaint ? _bgFxHtml(_fId, 'row') : '') +   // W1573
         '<span class="lb-rank-pos">' + rankTxt + '</span>' +
         _lbCrestHtml({}, true, 'lb-crest--foot') +   // W704 — own crest, local getAvatarSrc()
         '<span class="lb-rank-id">' +
@@ -72879,7 +72896,7 @@
     // W444 — the Arena Rating row stays hidden (W1142: ranked PvP is sealed); _pcArenaRowHtml waits for the day it opens.
     body.innerHTML =
       '<div class="pcc-hero">' +
-        '<div class="pcc-scene" aria-hidden="true"></div>' +
+        '<div class="pcc-scene" aria-hidden="true" style="--fxp:' + (((_cardBgById(_pcBg) || {}).fx || 50) / 100).toFixed(2) + '">' + (_pcArt ? _bgFxHtml(_pcBg, 'pc') : '') + '</div>' +   // W1573
         '<div class="pcc-plate" style="--pc-rank:' + rankColor + '">' + _wxAuraHtml(wAura, 1) +
           '<img class="pcc-art" src="' + esc(fullArt) + '" alt="" onerror="this.style.display=\'none\'">' +
           '<span class="pcc-crest">' + esc(rankLetter) + '</span></div>' +
@@ -73195,7 +73212,7 @@
     { id: 'bg-floor102',  g: 'climb',       req: 'Clear Floor 102',            cond: 'Clear Floor 102 of the Ascent',          k: 'num',  stat: 'top',    goal: 102,  lab: 'Highest floor', pos: '45% 35%', line: 'Floor 102 cleared' },
     { id: 'bg-floor103',  g: 'climb',       req: 'Clear Floor 103',            cond: 'Clear Floor 103 of the Ascent',          k: 'num',  stat: 'top',    goal: 103,  lab: 'Highest floor', pos: '54% 30%', line: 'Floor 103 cleared' },
     { id: 'bg-floor104',  g: 'climb',       req: 'Clear Floor 104',            cond: 'Clear Floor 104 of the Ascent',          k: 'num',  stat: 'top',    goal: 104,  lab: 'Highest floor', pos: '62% 40%', line: 'Floor 104 cleared' },
-    { id: 'bg-floor105',  g: 'climb', w: 1, req: 'Clear Floor 105',            cond: 'Clear Floor 105, the top of the tower',  k: 'num',  stat: 'top',    goal: 105,  lab: 'Highest floor', pos: '58% 30%', line: 'Floor 105 cleared' },
+    { id: 'bg-floor105',  g: 'climb', w: 1, req: 'Clear Floor 105',            cond: 'Clear Floor 105, the top of the tower',  k: 'num',  stat: 'top',    goal: 105,  lab: 'Highest floor', pos: '50% 35%', line: 'Floor 105 cleared' },
     { id: 'bg-srank',     g: 'climb',       req: 'Reach S rank',               cond: 'Reach S rank',                           k: 'rank', goal: 'S',                                    pos: '50% 50%', line: 'S rank reached' },
     { id: 'bg-splus',     g: 'climb',       req: 'S+ prestige',                cond: 'Reach S+ prestige',                      k: 'rank', goal: 'S+',                                   pos: '50% 50%', line: 'S+ prestige' },
     { id: 'bg-arena',     g: 'climb', w: 1, req: 'Awakened Arena tier',        cond: 'Reach the Awakened tier of the Arena',   k: 'tier',                                               pos: '50% 72%', line: 'Awakened arena tier' },
@@ -73872,7 +73889,7 @@
       const seal = state === 'locked' ? '<span class="wx-seal">' + WX_IC.lock + '</span>' : state === 'worn' ? '<span class="wx-seal ok">' + WX_IC.check + '</span>' : '';
       const bar = state === 'locked' && pr.p > 0 ? '<span class="wx-bt-prog"><i style="width:' + (pr.p * 100).toFixed(1) + '%"></i></span>' : '';
       return '<button type="button" class="wx-bt' + (b.w ? ' full' : '') + (basic ? ' basic' : '') + (b.id === 'bg-founder' ? ' founders' : '') + ' is-' + state + '" data-bg="' + b.id + '">' +
-        (basic ? '' : '<span class="wx-art" style="' + _wxBgArt(b.id) + '"></span><span class="wx-bt-scrim"></span>') +
+        (basic ? '' : '<span class="wx-art" style="' + _wxBgArt(b.id) + '"></span><span class="wx-bt-scrim"></span>' + _bgFxHtml(b.id, 'tile')) +
         '<span class="wx-bt-tx"><span class="wx-bt-nm">' + esc(basic ? 'Basic' : b.n) + '</span><span class="wx-bt-st">' + esc(tx) + '</span></span>' + seal + bar + '</button>';
     };
     const gtTile = function (b) {
@@ -73884,7 +73901,7 @@
     // W1567 — owner 2026-12-20: "know how you earned each background", under its name like the looks
     function bgHow(id) { const b = id && id !== 'basic' ? WX_BG[id] : null; return b && b.line ? 'Earned · ' + b.line : ''; }
     function renderBgs() {
-      pB.innerHTML = '<div class="wx-hb"><div class="wx-card">' + bgArt(S.bg) + '<div class="wx-card-scrim"></div>' + cardIn() + '<div class="wx-card-sheen"></div><div class="wx-card-sweep"></div></div>' +
+      pB.innerHTML = '<div class="wx-hb"><div class="wx-card">' + bgArt(S.bg) + '<div class="wx-card-scrim"></div>' + _bgFxHtml(S.bg, 'tile') + cardIn() + '<div class="wx-card-sheen"></div><div class="wx-card-sweep"></div></div>' +
         '<div class="wx-hb-nm">' + esc(S.bg === 'basic' ? 'Basic' : (WX_BG[S.bg] || {}).n || 'Basic') + '</div><div class="wx-hl-how">' + esc(bgHow(S.bg)) + '</div></div><div class="wx-bg-list"></div>';
       renderBgTiles(); tilt($(pB, '.wx-card'), 12);
     }
@@ -73947,7 +73964,7 @@
       const how = it.def ? 'Default' : 'Earned · ' + (it.line || it.cond);
       const sub = it.def ? '' : '<span class="wx-rar" style="' + _wxTintStyle('c', R.c) + '">' + R.n + '</span>';
       if (slot === 'ink') {
-        return '<div class="wx-hb"><div class="wx-card">' + bgArt(S.bg) + '<div class="wx-card-scrim"></div>' + cardIn() + '<div class="wx-card-sheen"></div><div class="wx-card-sweep"></div></div>' +
+        return '<div class="wx-hb"><div class="wx-card">' + bgArt(S.bg) + '<div class="wx-card-scrim"></div>' + _bgFxHtml(S.bg, 'tile') + cardIn() + '<div class="wx-card-sheen"></div><div class="wx-card-sweep"></div></div>' +
           '<div class="wx-hb-nm">' + esc(it.n) + '</div><div class="wx-hl-sub">' + sub + '</div><div class="wx-hl-how">' + esc(how) + '</div></div>';
       }
       return '<div class="wx-hl" style="' + _wxTintStyle('mc', R.c) + '">' + medHTML() + '<div class="wx-hl-nm">' + esc(it.n) + '</div><div class="wx-hl-sub">' + sub + '</div><div class="wx-hl-how">' + esc(how) + '</div></div>';

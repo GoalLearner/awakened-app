@@ -233,7 +233,7 @@ test.describe('the Outsiders and the look drops (W1565)', () => {
     }, files);
     expect(bad).toEqual([]);
     for (const k of LOOKS) expect(await page.evaluate((f) => new Promise((res) => { const i = new Image(); i.onload = () => res([i.naturalWidth, i.naturalHeight]); i.onerror = () => res(null); i.src = f; }), skin(k)), k).toEqual([400, 600]);
-    for (const [bg, x] of [['dragon', '69%'], ['floor105', '50%'], ['cherry', '39%']] as const) {
+    for (const [bg, x] of [['dragon', '69%'], ['floor105', '10%'], ['cherry', '39%']] as const) {
       await page.evaluate((b) => (window as any).__pcRender({ found: true, alias: 'Vesper', rankTier: 'S', avatarId: 'avatar-skin-ronin.png', cardBg: 'bg-' + b }, false), bg);
       const css = await page.locator('#pc-sheet .pcc-scene').evaluate((el) => { const c = getComputedStyle(el); return [c.backgroundImage, c.backgroundPosition]; });
       expect(css[0]).toContain('lb-bg-' + bg + '.webp');

@@ -45,7 +45,7 @@ SPECS = {
   'floor102':   dict(mode='fit', empty=(0, 270, 60), blur=9,  box=(280, 50, 1000, 480), cx=0.60, back=170, zoom=1.15, cy=0.2,  tone=(1.1, 1.05, 1.0)),
   'floor103':   dict(mode='fit', empty=(0, 560, 170), blur=5,  box=(540, 60, 1060, 400), cx=0.63, back=110, tone=(1.15, 1.05, 1.0)),
   'floor104':   dict(mode='fit',  box=(560, 10, 1120, 560), cx=0.63, back=170, zoom=1.4,  cy=0.3,  tone=(1.1, 1.05, 1.0)),
-  'floor105':   dict(mode='fit',  box=(380, 30, 1330, 480), cx=0.60, back=60,  tone=(1.1, 1.05, 1.05)),
+  'floor105':   dict(mode='fit',  box=(160, 60, 760, 520), cx=0.62, back=120, empty=(820, 1400, 60), tone=(1.1, 1.05, 1.05)),   # W1573 owner's MJ remake; the card art is kept at its full 1680 wide, so cut from a 1400 copy
   'cherry':     dict(mode='fit', empty=(0, 240, 40), blur=9,  box=(230, 40, 1110, 420), cx=0.62, back=120, tone=(1.1, 1.05, 1.05)),
   'bloodmoon':  dict(mode='fit', empty=(0, 600, 200), blur=5,  box=(620, 70, 1200, 520), cx=0.63, back=150, zoom=1.2,  cy=0.4,  tone=(1.1, 1.05, 1.0)),
   'sunken':     dict(mode='fit',  box=(620, 170, 1180, 560), cx=0.63, back=200, zoom=1.15, cy=0.55, tone=(1.3, 1.05, 1.05)),

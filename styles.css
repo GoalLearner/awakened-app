@@ -40257,3 +40257,34 @@ html.v4 #hunt-row.hunt-row--idle .hunt-row-idle-text b{font-weight:700;color:#f5
 .archi-end.on .ae-s, .archi-end.on .ae-tap { opacity: 1; }
 .archi-end.rm, .archi-end.rm * { transition-duration: 0.3s !important; transition-delay: 0s !important; }
 .pkb.pkb2 .pkb-plate.duo .pkb2-bmeta .archi-kind { line-height: 12px; padding: 0 5px; }   /* W1545 — on the duo plate's number row */
+
+/* W1573 — owner 2026-12-20: The Last Tower is premium. .bgfx-geo is a box shaped like the art, placed the way its host lays
+   the background out, so the glow and stars sit on the painting's own tower and stars.
+   tile/card/leader: cover, width-bound (box as wide as the host; --py = the host's background y; margin-top % reads width).
+   row: the row cut (1400x256), height-bound and centred. pc: the 400px scene, height-bound, x at the card's fx. */
+.bgfx { position: absolute; inset: 0; pointer-events: none; overflow: hidden; border-radius: inherit; box-shadow: inset 0 0 0 1.5px rgba(232, 186, 74, 0.85), inset 0 0 14px rgba(232, 186, 74, 0.18); }
+.bgfx-geo { position: absolute; left: 0; width: 100%; aspect-ratio: 1400 / 594; top: calc(var(--py, .35) * 100%); margin-top: calc(var(--py, .35) * -42.43%); }
+.bgfx--leader { --py: .28; }
+.bgfx--row .bgfx-geo { top: 0; margin: 0; height: 100%; width: auto; aspect-ratio: 1400 / 256; left: 50%; transform: translateX(-50%); }
+.bgfx--pc { box-shadow: none; }
+.bgfx--pc .bgfx-geo { top: 0; margin: 0; height: 100%; width: auto; left: calc(var(--fxp, .5) * (100% - 943px)); }
+.bgfx--row, .bgfx--leader { z-index: -1; }
+.lb-rank-row:has(> .bgfx), .lb-rank-leader:has(> .bgfx), .lb-you-foot-row:has(> .bgfx) { isolation: isolate; }
+.bgfx-core { position: absolute; width: 17%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; mix-blend-mode: screen;
+  background: radial-gradient(circle, rgba(255, 240, 200, .9) 0, rgba(255, 200, 120, .42) 20%, rgba(255, 160, 60, 0) 64%); animation: bgfxPulse 4.5s ease-in-out infinite; }
+.bgfx--row .bgfx-core { width: 9%; }
+.bgfx-st { position: absolute; width: 2.5px; height: 2.5px; margin: -1.25px; border-radius: 50%; background: #fff; box-shadow: 0 0 5px 1.5px rgba(210, 225, 255, .8); opacity: 0; animation: bgfxTw 3.5s ease-in-out infinite; }
+.bgfx-sheen { position: absolute; inset: 0; background: linear-gradient(115deg, transparent 38%, rgba(255, 226, 150, .24) 50%, transparent 62%) -200% 0 / 250% 100% no-repeat; animation: bgfxSheen 7s ease-in-out infinite; }
+@keyframes bgfxPulse { 0%, 100% { opacity: .5; transform: translate(-50%, -50%) scale(.85); } 50% { opacity: 1; transform: translate(-50%, -50%) scale(1.15); } }
+@keyframes bgfxTw { 0%, 100% { opacity: 0; transform: scale(.4); } 45% { opacity: 1; transform: scale(1.3); } }
+@keyframes bgfxSheen { 0%, 70% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+.wx-bt.is-locked .bgfx { display: none; }
+@media (prefers-reduced-motion: reduce) { .bgfx-core, .bgfx-st, .bgfx-sheen { animation: none; } .bgfx-st, .bgfx-sheen { display: none; } }
+/* W1573 — owner 2026-12-21: on the card the WHOLE painting shows (nothing cut away): it spans the card's width, melting
+   into a soft, dark, blurred copy of itself above and below; a shade at the foot keeps the name and stats readable. */
+.bgfx--full .bgfx-blur { position: absolute; inset: -30px; background: center / cover no-repeat; filter: blur(16px) brightness(.5) saturate(1.15); }
+.bgfx--full .bgfx-geo { left: 0; width: 100%; height: auto; aspect-ratio: 1680 / 713; top: 36%; margin: 0; transform: translateY(-50%) scaleX(-1); }   /* mirrored: the hunter stands at the left, so the tower stands to the right of them */
+.bgfx--full .bgfx-blur { transform: scaleX(-1); }
+.bgfx--full .bgfx-art { position: absolute; inset: 0; background: center / 100% 100% no-repeat;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 12%, #000 88%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 12%, #000 88%, transparent 100%); }
+.bgfx--full .bgfx-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,10,23,.3) 0%, rgba(10,10,23,0) 14%, rgba(10,10,23,0) 56%, rgba(10,10,23,.72) 76%, #0a0a17 92%); }
