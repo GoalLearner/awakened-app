@@ -2,11 +2,11 @@
   "character": "boss_105_vault",
   "source": "assets/arena/boss_105_vault.webp",
   "size": [
-    839,
+    543,
     900
   ],
   "ext": 0,
-  "fade": true,
+  "fade": false,
   "order_back_to_front": [
     "body",
     "gl_body",
@@ -22,12 +22,12 @@
       "file": "body.png",
       "box": {
         "x0": 0,
-        "x1": 838,
-        "y0": 66,
-        "y1": 893
+        "x1": 437,
+        "y0": 79,
+        "y1": 899
       },
       "pivot": [
-        300,
+        240,
         520
       ],
       "parent": null
@@ -35,13 +35,13 @@
     "gl_body": {
       "file": "gl_body.png",
       "box": {
-        "x0": 97,
-        "x1": 648,
-        "y0": 79,
-        "y1": 893
+        "x0": 0,
+        "x1": 411,
+        "y0": 81,
+        "y1": 881
       },
       "pivot": [
-        300,
+        240,
         520
       ],
       "parent": null
@@ -49,84 +49,84 @@
     "head": {
       "file": "head.png",
       "box": {
-        "x0": 226,
-        "x1": 442,
-        "y0": 0,
-        "y1": 226
+        "x0": 210,
+        "x1": 274,
+        "y0": 54,
+        "y1": 196
       },
       "pivot": [
-        340,
-        226
+        240,
+        194
       ],
       "parent": null
     },
     "gl_head": {
       "file": "gl_head.png",
       "box": {
-        "x0": 238,
-        "x1": 440,
-        "y0": 3,
-        "y1": 226
+        "x0": 210,
+        "x1": 274,
+        "y0": 55,
+        "y1": 196
       },
       "pivot": [
-        340,
-        226
+        240,
+        194
       ],
       "parent": null
     },
     "arm_n": {
       "file": "arm_n.png",
       "box": {
-        "x0": 10,
-        "x1": 196,
-        "y0": 288,
-        "y1": 809
+        "x0": 6,
+        "x1": 142,
+        "y0": 312,
+        "y1": 548
       },
       "pivot": [
-        130,
-        310
+        60,
+        318
       ],
       "parent": null
     },
     "shield": {
       "file": "shield.png",
       "box": {
-        "x0": 484,
-        "x1": 815,
-        "y0": 147,
-        "y1": 893
+        "x0": 330,
+        "x1": 542,
+        "y0": 1,
+        "y1": 862
       },
       "pivot": [
-        560,
-        520
+        440,
+        500
       ],
       "parent": null
     },
     "gl_shield": {
       "file": "gl_shield.png",
       "box": {
-        "x0": 485,
-        "x1": 812,
-        "y0": 148,
-        "y1": 893
+        "x0": 330,
+        "x1": 542,
+        "y0": 1,
+        "y1": 839
       },
       "pivot": [
-        560,
-        520
+        440,
+        500
       ],
       "parent": null
     },
     "dial": {
       "file": "dial.png",
       "box": {
-        "x0": 218,
-        "x1": 362,
-        "y0": 338,
-        "y1": 482
+        "x0": 168,
+        "x1": 228,
+        "y0": 392,
+        "y1": 452
       },
       "pivot": [
-        290,
-        410
+        198,
+        422
       ],
       "parent": null
     }

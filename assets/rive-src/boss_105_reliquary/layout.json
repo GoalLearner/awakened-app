@@ -2,38 +2,31 @@
   "character": "boss_105_reliquary",
   "source": "assets/arena/boss_105_reliquary.webp",
   "size": [
-    900,
-    864
+    449,
+    900
   ],
   "ext": 0,
-  "fade": true,
+  "fade": false,
   "order_back_to_front": [
     "body",
     "gl_body",
     "head",
     "gl_head",
-    "arm_n",
-    "v_l",
-    "gl_v_l",
+    "arm_f",
     "chest",
-    "gl_chest",
-    "v_m",
-    "v_r3",
-    "gl_v_r3",
-    "v_r2",
-    "v_r1"
+    "gl_chest"
   ],
   "layers": {
     "body": {
       "file": "body.png",
       "box": {
         "x0": 0,
-        "x1": 848,
-        "y0": 71,
-        "y1": 857
+        "x1": 448,
+        "y0": 56,
+        "y1": 880
       },
       "pivot": [
-        450,
+        225,
         560
       ],
       "parent": null
@@ -41,13 +34,13 @@
     "gl_body": {
       "file": "gl_body.png",
       "box": {
-        "x0": 123,
-        "x1": 847,
-        "y0": 81,
-        "y1": 857
+        "x0": 16,
+        "x1": 443,
+        "y0": 96,
+        "y1": 880
       },
       "pivot": [
-        450,
+        225,
         560
       ],
       "parent": null
@@ -55,168 +48,70 @@
     "head": {
       "file": "head.png",
       "box": {
-        "x0": 406,
-        "x1": 535,
-        "y0": 0,
-        "y1": 206
+        "x0": 175,
+        "x1": 242,
+        "y0": 10,
+        "y1": 140
       },
       "pivot": [
-        470,
-        206
+        212,
+        138
       ],
       "parent": null
     },
     "gl_head": {
       "file": "gl_head.png",
       "box": {
-        "x0": 406,
-        "x1": 534,
-        "y0": 4,
-        "y1": 206
+        "x0": 177,
+        "x1": 241,
+        "y0": 10,
+        "y1": 134
       },
       "pivot": [
-        470,
-        206
+        212,
+        138
       ],
       "parent": null
     },
-    "arm_n": {
-      "file": "arm_n.png",
+    "arm_f": {
+      "file": "arm_f.png",
       "box": {
-        "x0": 100,
-        "x1": 302,
-        "y0": 352,
-        "y1": 490
+        "x0": 340,
+        "x1": 409,
+        "y0": 228,
+        "y1": 292
       },
       "pivot": [
-        292,
-        425
-      ],
-      "parent": null
-    },
-    "v_l": {
-      "file": "v_l.png",
-      "box": {
-        "x0": 322,
-        "x1": 406,
-        "y0": 460,
-        "y1": 613
-      },
-      "pivot": [
-        399,
-        462
-      ],
-      "parent": null
-    },
-    "gl_v_l": {
-      "file": "gl_v_l.png",
-      "box": {
-        "x0": 353,
-        "x1": 380,
-        "y0": 578,
-        "y1": 598
-      },
-      "pivot": [
-        399,
-        462
+        345,
+        270
       ],
       "parent": null
     },
     "chest": {
       "file": "chest.png",
       "box": {
-        "x0": 428,
-        "x1": 765,
-        "y0": 177,
-        "y1": 502
+        "x0": 5,
+        "x1": 222,
+        "y0": 205,
+        "y1": 415
       },
       "pivot": [
-        590,
-        470
+        110,
+        400
       ],
       "parent": null
     },
     "gl_chest": {
       "file": "gl_chest.png",
       "box": {
-        "x0": 486,
-        "x1": 729,
-        "y0": 254,
-        "y1": 389
+        "x0": 32,
+        "x1": 199,
+        "y0": 250,
+        "y1": 333
       },
       "pivot": [
-        590,
-        470
-      ],
-      "parent": null
-    },
-    "v_m": {
-      "file": "v_m.png",
-      "box": {
-        "x0": 478,
-        "x1": 502,
-        "y0": 448,
-        "y1": 584
-      },
-      "pivot": [
-        487,
-        450
-      ],
-      "parent": null
-    },
-    "v_r3": {
-      "file": "v_r3.png",
-      "box": {
-        "x0": 702,
-        "x1": 724,
-        "y0": 466,
-        "y1": 588
-      },
-      "pivot": [
-        711,
-        468
-      ],
-      "parent": null
-    },
-    "gl_v_r3": {
-      "file": "gl_v_r3.png",
-      "box": {
-        "x0": 708,
-        "x1": 713,
-        "y0": 560,
-        "y1": 576
-      },
-      "pivot": [
-        711,
-        468
-      ],
-      "parent": null
-    },
-    "v_r2": {
-      "file": "v_r2.png",
-      "box": {
-        "x0": 652,
-        "x1": 688,
-        "y0": 485,
-        "y1": 596
-      },
-      "pivot": [
-        666,
-        487
-      ],
-      "parent": null
-    },
-    "v_r1": {
-      "file": "v_r1.png",
-      "box": {
-        "x0": 624,
-        "x1": 655,
-        "y0": 485,
-        "y1": 565
-      },
-      "pivot": [
-        639,
-        487
+        110,
+        400
       ],
       "parent": null
     }

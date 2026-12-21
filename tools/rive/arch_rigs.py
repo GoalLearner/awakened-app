@@ -78,6 +78,63 @@ def _ops(names, dark=()):
 
 
 # ------------------------------------------------------------------------------------------------- the skeletons
+def _architect_v3():
+    """W1570: the owner's painting (2026-12-20): full body on the canvas (no fade), the compass held up toward the hunter
+    in his near hand, the far hand open; the head on its own. No tower, no ring of tools."""
+    G = ['body', 'arm_n', 'head']
+    mb = _body_mesh((290, 900), (290, 600), (290, 250))
+    return dict(BOSS,
+        bones={
+            'legs':  (None, 'root', (290, 900), (290, 600)),
+            'spine': ('legs', 'bone', (290, 600), (290, 250)),
+            'neck':  ('spine', 'root', (288, 118), (288, 10)),
+            'arm_n': ('spine', 'root', (158, 146), (40, 60)),
+            'arm_f': ('spine', 'root', (450, 228), (540, 165)),
+        },
+        tree=_posed((290, 900), [('bone', 'legs', [
+            ('bone', 'spine', [
+                ('bone', 'arm_n', _g('arm_n')),
+                ('bone', 'arm_f', [('img', 'arm_f')]),
+                ('bone', 'neck', _g('head')),
+                *_g('body'),
+            ]),
+        ])]),
+        meshes={'body': mb, 'gl_body': mb},
+        op=_ops(G),
+        sm_layers=GLOW,
+    )
+
+
+def _burning_v3():
+    """W1570: the owner's painting (2026-12-20): Act III, him burning. Both fire claws raised, the head thrown back in a
+    scream; the robe burns at the hem. Charred layers (dk_) come in as he dies"""
+    G = ['body', 'arm_n', 'arm_f', 'head']
+    mb = _body_mesh((297, 900), (297, 560), (297, 250))
+
+    def part(n):
+        return ([('img', 'dk_' + n)] if n in ('body', 'head') else []) + _g(n)
+    return dict(BOSS,
+        bones={
+            'legs':  (None, 'root', (297, 900), (297, 560)),
+            'spine': ('legs', 'bone', (297, 560), (297, 250)),
+            'neck':  ('spine', 'root', (292, 110), (292, 0)),
+            'arm_n': ('spine', 'root', (150, 190), (20, 85)),
+            'arm_f': ('spine', 'root', (470, 185), (570, 80)),
+        },
+        tree=_posed((297, 900), [('bone', 'legs', [
+            ('bone', 'spine', [
+                ('bone', 'arm_n', part('arm_n')),
+                ('bone', 'arm_f', part('arm_f')),
+                ('bone', 'neck', part('head')),
+                *part('body'),
+            ]),
+        ])]),
+        meshes={'body': mb, 'gl_body': mb, 'dk_body': mb},
+        op=_ops(G, ('body', 'head')),
+        sm_layers=GLOW_BURN,
+    )
+
+
 def _architect(burning=False):
     G = ['body', 'arm_n', 'arm_f', 'tools_l', 'tools_r', 'pend', 'head'] + ([] if burning else ['tower'])
     mb = _body_mesh((450, 874), (450, 560), (455, 300))
@@ -116,183 +173,164 @@ def _architect(burning=False):
 
 
 RIGS = {
-    'boss_105': _architect(False),
-    'boss_105_burning': _architect(True),
+    'boss_105': _architect_v3(),
+    'boss_105_burning': _burning_v3(),
+    # W1570: the owner's painting: the crucible hangs from the crane over the chimney, the pour falls into it
     'boss_105_foundry': dict(BOSS,
         bones={
-            'legs':   (None, 'root', (455, 835), (455, 560)),
-            'spine':  ('legs', 'bone', (455, 560), (455, 300)),
-            'neck':   ('spine', 'root', (395, 346), (395, 170)),
-            'bucket': ('spine', 'root', (212, 462), (60, 470)),
-            'pour_a': ('bucket', 'root', (176, 522), (176, 612)),
-            'pour_b': ('legs', 'root', (176, 612), (176, 702)),
-            'arm_f':  ('spine', 'root', (752, 400), (740, 660)),
-            'hook_r': ('spine', 'root', (801, 38), (805, 320)),
+            'legs':   (None, 'root', (300, 900), (300, 600)),
+            'spine':  ('legs', 'bone', (300, 600), (300, 250)),
+            'bucket': ('spine', 'root', (286, 58), (286, 145)),
+            'pour_a': ('bucket', 'root', (308, 120), (308, 139)),
+            'pour_b': ('spine', 'root', (308, 139), (308, 160)),
+            'arm_n':  ('spine', 'root', (165, 575), (100, 720)),
+            'arm_f':  ('spine', 'root', (485, 580), (540, 740)),
         },
-        tree=_posed((455, 835), [('bone', 'legs', [
+        tree=_posed((300, 900), [('bone', 'legs', [
             ('bone', 'spine', [
                 ('img', 'gl_pour'), ('img', 'pour'),
                 ('bone', 'bucket', [('img', 'dk_bucket'), *_g('bucket'), ('bone', 'pour_a', [])]),
-                ('bone', 'neck', _g('head')),
+                ('bone', 'pour_b', []),
+                ('bone', 'arm_n', _g('arm_n')),
                 ('bone', 'arm_f', _g('arm_f')),
-                ('bone', 'hook_r', [('img', 'hook_r')]),
                 ('img', 'dk_body'), *_g('body'),
             ]),
-            ('bone', 'pour_b', []),
         ])]),
-        meshes={**{k: dict(_body_mesh((455, 835), (455, 560), (455, 300)), margin=10) for k in ('body', 'gl_body', 'dk_body')},
-                **{k: _mesh([(176, 522), (176, 612), (176, 702)], ['pour_a', 'pour_b'], 5, 16, 44, 10) for k in ('pour', 'gl_pour')}},
-        op=_ops(('body', 'head', 'arm_f', 'bucket', 'pour'), ('body', 'bucket')),
+        meshes={**{k: dict(_body_mesh((300, 900), (300, 600), (300, 250)), margin=10) for k in ('body', 'gl_body', 'dk_body')},
+                **{k: _mesh([(308, 118), (308, 139), (308, 160)], ['pour_a', 'pour_b'], 5, 8, 14, 8) for k in ('pour', 'gl_pour')}},
+        op=_ops(('body', 'arm_n', 'arm_f', 'bucket', 'pour'), ('body', 'bucket')),
         sm_layers=GLOW,
     ),
+    # W1570: the owner's painting: the cleaver hangs from the near fist (its arm bone runs from the elbow down the blade)
     'boss_105_construct': dict(BOSS, **REVIVE,
         bones={
-            'legs':  (None, 'root', (450, 830), (450, 520)),
-            'spine': ('legs', 'bone', (450, 520), (470, 240)),
-            'neck':  ('spine', 'root', (565, 182), (565, 10)),
-            'arm_n': ('spine', 'root', (228, 200), (130, 430)),
-            'arm_f': ('spine', 'root', (708, 170), (800, 480)),
+            'legs':  (None, 'root', (300, 900), (300, 520)),
+            'spine': ('legs', 'bone', (300, 520), (310, 150)),
+            'neck':  ('spine', 'root', (326, 100), (326, 0)),
+            'arm_n': ('spine', 'root', (172, 300), (100, 880)),
+            'arm_f': ('spine', 'root', (528, 335), (500, 470)),
         },
-        tree=_posed((450, 830), [('bone', 'legs', [('bone', 'spine', [
+        tree=_posed((300, 900), [('bone', 'legs', [('bone', 'spine', [
             ('bone', 'arm_n', _g('arm_n')),
             ('bone', 'neck', _g('head')),
             ('bone', 'arm_f', _g('arm_f')),
             *_g('body'),
         ])])]),
-        meshes={'body': _body_mesh((450, 830), (450, 520), (470, 240), blend=80), 'gl_body': _body_mesh((450, 830), (450, 520), (470, 240), blend=80)},
+        meshes={'body': _body_mesh((300, 900), (300, 520), (310, 150), blend=80), 'gl_body': _body_mesh((300, 900), (300, 520), (310, 150), blend=80)},
         op=_ops(('body', 'head', 'arm_n', 'arm_f')),
         sm_layers=GLOW,
     ),
+    # W1570: the owner's painting: no head, a halo floating over the collar (on the neck bone), arms held out
     'boss_105_frame': dict(BOSS, **REVIVE,
-        fade=True,
         bones={
-            'legs':    (None, 'root', (430, 900), (430, 520)),
-            'spine':   ('legs', 'bone', (430, 520), (440, 260)),
-            'neck':    ('spine', 'root', (486, 114), (486, 0)),   # no head: the flame in its empty collar
-            'pd_n':    ('spine', 'root', (252, 172), (252, 90)),
-            'pd_f':    ('spine', 'root', (604, 222), (604, 140)),
-            'upper_n': ('spine', 'root', (256, 236), (50, 370)),
-            'fore_n':  ('upper_n', 'bone', (50, 370), (70, 650)),
-            'upper_f': ('spine', 'root', (592, 298), (600, 470)),
-            'fore_f':  ('upper_f', 'bone', (600, 470), (730, 640)),
+            'legs':    (None, 'root', (322, 900), (322, 330)),
+            'spine':   ('legs', 'bone', (322, 330), (322, 100)),
+            'neck':    ('spine', 'root', (328, 32), (328, 0)),   # no head: the halo over its empty collar
+            'upper_n': ('spine', 'root', (245, 125), (185, 210)),
+            'fore_n':  ('upper_n', 'bone', (185, 210), (90, 255)),
+            'upper_f': ('spine', 'root', (395, 140), (455, 245)),
+            'fore_f':  ('upper_f', 'bone', (455, 245), (545, 320)),
         },
-        tree=_posed((430, 900), [('bone', 'legs', [('bone', 'spine', [
-            ('bone', 'neck', _g('flame')),
-            ('bone', 'pd_n', [('img', 'pd_n')]),
-            ('bone', 'pd_f', [('img', 'pd_f')]),
+        tree=_posed((322, 900), [('bone', 'legs', [('bone', 'spine', [
+            ('bone', 'neck', _g('halo')),
             *_g('arm_n'), *_g('arm_f'),
             ('bone', 'upper_n', [('bone', 'fore_n', [])]),
             ('bone', 'upper_f', [('bone', 'fore_f', [])]),
             *_g('body'),
         ])])]),
-        meshes={'body': _body_mesh((430, 900), (430, 520), (440, 260)), 'gl_body': _body_mesh((430, 900), (430, 520), (440, 260)),
-                'arm_n': _mesh([(256, 236), (50, 370), (70, 650), (95, 870)], ['upper_n', 'fore_n', 'fore_n'], 4, 24, 50),
-                'gl_arm_n': _mesh([(256, 236), (50, 370), (70, 650), (95, 870)], ['upper_n', 'fore_n', 'fore_n'], 4, 24, 50),
-                'arm_f': _mesh([(592, 298), (600, 470), (730, 640), (760, 850)], ['upper_f', 'fore_f', 'fore_f'], 4, 24, 50),
-                'gl_arm_f': _mesh([(592, 298), (600, 470), (730, 640), (760, 850)], ['upper_f', 'fore_f', 'fore_f'], 4, 24, 50)},
-        op=_ops(('body', 'flame', 'arm_n', 'arm_f')),
+        meshes={'body': _body_mesh((322, 900), (322, 330), (322, 100)), 'gl_body': _body_mesh((322, 900), (322, 330), (322, 100)),
+                'arm_n': _mesh([(245, 125), (185, 210), (90, 255), (0, 262)], ['upper_n', 'fore_n', 'fore_n'], 4, 20, 40),
+                'gl_arm_n': _mesh([(245, 125), (185, 210), (90, 255), (0, 262)], ['upper_n', 'fore_n', 'fore_n'], 4, 20, 40),
+                'arm_f': _mesh([(395, 140), (455, 245), (545, 320), (642, 352)], ['upper_f', 'fore_f', 'fore_f'], 4, 20, 40),
+                'gl_arm_f': _mesh([(395, 140), (455, 245), (545, 320), (642, 352)], ['upper_f', 'fore_f', 'fore_f'], 4, 20, 40)},
+        op=_ops(('body', 'halo', 'arm_n', 'arm_f')),
         sm_layers=GLOW,
     ),
+    # W1570: the owner's painting: the cannon is the far arm, raised, its mouth toward us; the near fist hangs
     'boss_105_siege': dict(BOSS,
         bones={
-            'legs':   (None, 'root', (480, 835), (480, 500)),
-            'spine':  ('legs', 'bone', (480, 500), (480, 250)),
-            'neck':   ('spine', 'root', (490, 165), (490, 10)),
-            'cannon': ('spine', 'root', (300, 275), (470, 470)),
-            'smoke':  ('cannon', 'root', (130, 212), (130, 40)),
-            'arm_f':  ('spine', 'root', (622, 282), (790, 170)),
+            'legs':   (None, 'root', (300, 900), (300, 500)),
+            'spine':  ('legs', 'bone', (300, 500), (300, 250)),
+            'neck':   ('spine', 'root', (250, 158), (250, 20)),
+            'cannon': ('spine', 'root', (345, 190), (530, 60)),
+            'arm_n':  ('spine', 'root', (100, 318), (50, 520)),
         },
-        tree=_posed((480, 835), [('bone', 'legs', [('bone', 'spine', [
-            ('bone', 'cannon', [('bone', 'smoke', [('img', 'smoke')]), *_g('cannon')]),
+        tree=_posed((300, 900), [('bone', 'legs', [('bone', 'spine', [
+            ('bone', 'cannon', _g('cannon')),
+            ('bone', 'arm_n', [('img', 'arm_n')]),
             ('bone', 'neck', _g('head')),
-            ('bone', 'arm_f', [('img', 'arm_f')]),
             *_g('body'),
         ])])]),
-        meshes={'body': _body_mesh((480, 835), (480, 500), (480, 250), blend=80), 'gl_body': _body_mesh((480, 835), (480, 500), (480, 250), blend=80)},
+        meshes={'body': _body_mesh((300, 900), (300, 500), (300, 250), blend=80), 'gl_body': _body_mesh((300, 900), (300, 500), (300, 250), blend=80)},
         op=_ops(('body', 'head', 'cannon')),
         sm_layers=GLOW,
     ),
+    # W1570: the owner's painting: full body (no fade); the tower shield in his far fist, the gear on his belly is the dial
     'boss_105_vault': dict(BOSS,
-        fade=True,
         bones={
-            'legs':   (None, 'root', (400, 900), (400, 520)),
-            'spine':  ('legs', 'bone', (400, 520), (380, 250)),
-            'neck':   ('spine', 'root', (340, 226), (340, 20)),
-            'arm_n':  ('spine', 'root', (130, 310), (70, 760)),
-            'shield': ('spine', 'root', (560, 520), (560, 200)),
-            'dial':   ('spine', 'root', (290, 410), (290, 330)),
+            'legs':   (None, 'root', (240, 900), (240, 520)),
+            'spine':  ('legs', 'bone', (240, 520), (240, 250)),
+            'neck':   ('spine', 'root', (240, 194), (240, 30)),
+            'arm_n':  ('spine', 'root', (60, 318), (70, 540)),
+            'shield': ('spine', 'root', (440, 500), (440, 150)),
+            'dial':   ('spine', 'root', (198, 422), (198, 380)),
         },
-        tree=_posed((400, 900), [('bone', 'legs', [('bone', 'spine', [
+        tree=_posed((240, 900), [('bone', 'legs', [('bone', 'spine', [
             ('bone', 'shield', _g('shield')),
-            ('bone', 'neck', _g('head')),
             ('bone', 'arm_n', [('img', 'arm_n')]),
+            ('bone', 'neck', _g('head')),
             ('bone', 'dial', [('img', 'dial')]),
             *_g('body'),
         ])])]),
-        meshes={'body': _body_mesh((400, 900), (400, 520), (380, 250)), 'gl_body': _body_mesh((400, 900), (400, 520), (380, 250))},
+        meshes={'body': _body_mesh((240, 900), (240, 520), (240, 250)), 'gl_body': _body_mesh((240, 900), (240, 520), (240, 250))},
         op=_ops(('body', 'head', 'shield')),
         sm_layers=GLOW,
     ),
+    # W1570: the owner's painting: he stands (robes to the floor, no float); a violet circle floats over each open palm
     'boss_105_oracle': dict(BOSS,
         bones={
-            'legs':   (None, 'root', (345, 880), (345, 520)),
-            'spine':  ('legs', 'bone', (345, 520), (350, 250)),
-            'neck':   ('spine', 'root', (350, 160), (350, 10)),
-            'hand_l': ('spine', 'root', (190, 250), (110, 170)),
-            'hand_r': ('spine', 'root', (552, 262), (575, 110)),
-            'sh_a':   (None, 'root', (212, 60), (212, 20)),
-            'sh_b':   (None, 'root', (52, 320), (52, 280)),
-            'sh_c':   (None, 'root', (60, 650), (60, 610)),
-            'sh_d':   (None, 'root', (642, 225), (642, 185)),
-            'sh_e':   (None, 'root', (543, 740), (543, 700)),
+            'legs':   (None, 'root', (290, 900), (290, 520)),
+            'spine':  ('legs', 'bone', (290, 520), (290, 250)),
+            'neck':   ('spine', 'root', (288, 100), (288, 0)),
+            'hand_l': ('spine', 'root', (70, 340), (10, 340)),
+            'hand_r': ('spine', 'root', (516, 342), (580, 342)),
+            'ring_l': ('spine', 'root', (28, 278), (28, 250)),
+            'ring_r': ('spine', 'root', (546, 285), (546, 257)),
         },
-        tree=_posed((345, 880), [
-            *[('bone', s, [('img', s)]) for s in ('sh_a', 'sh_b', 'sh_c', 'sh_d', 'sh_e')],
-            ('bone', 'legs', [('bone', 'spine', [
-                ('bone', 'hand_l', _g('hand_l')),
-                ('bone', 'hand_r', _g('hand_r')),
-                ('bone', 'neck', _g('head')),
-                *_g('body'),
-            ])]),
-        ]),
-        meshes={'body': _body_mesh((345, 880), (345, 520), (350, 250)), 'gl_body': _body_mesh((345, 880), (345, 520), (350, 250))},
-        op=_ops(('body', 'head', 'hand_l', 'hand_r')),
-        sm_layers=GLOW,
-    ),
-    'boss_105_reliquary': dict(BOSS,
-        fade=True,
-        bones={
-            'legs':  (None, 'root', (450, 864), (450, 560)),
-            'spine': ('legs', 'bone', (450, 560), (455, 300)),
-            'neck':  ('spine', 'root', (470, 206), (470, 20)),
-            'arm_n': ('spine', 'root', (292, 425), (120, 420)),
-            'chest': ('spine', 'root', (590, 470), (590, 230)),
-            'v_l':   ('spine', 'root', (399, 462), (370, 610)),
-            'v_m':   ('chest', 'root', (487, 450), (487, 580)),
-            'v_r1':  ('chest', 'root', (639, 487), (640, 565)),
-            'v_r2':  ('chest', 'root', (666, 487), (670, 595)),
-            'v_r3':  ('chest', 'root', (711, 468), (712, 588)),
-        },
-        tree=_posed((450, 864), [('bone', 'legs', [('bone', 'spine', [
-            ('bone', 'chest', [
-                ('bone', 'v_m', [('img', 'v_m')]),
-                ('bone', 'v_r1', [('img', 'v_r1')]),
-                ('bone', 'v_r2', [('img', 'v_r2')]),
-                ('bone', 'v_r3', _g('v_r3')),
-                *_g('chest'),
-            ]),
-            ('bone', 'v_l', _g('v_l')),
-            ('bone', 'arm_n', [('img', 'arm_n')]),
+        tree=_posed((290, 900), [('bone', 'legs', [('bone', 'spine', [
+            ('bone', 'ring_l', _g('ring_l')),
+            ('bone', 'ring_r', _g('ring_r')),
+            ('bone', 'hand_l', [('img', 'hand_l')]),
+            ('bone', 'hand_r', [('img', 'hand_r')]),
             ('bone', 'neck', _g('head')),
             *_g('body'),
         ])])]),
-        meshes={'body': _body_mesh((450, 864), (450, 560), (455, 300)), 'gl_body': _body_mesh((450, 864), (450, 560), (455, 300))},
-        op=_ops(('body', 'head', 'chest', 'v_l', 'v_r3')),
+        meshes={'body': _body_mesh((290, 900), (290, 520), (290, 250)), 'gl_body': _body_mesh((290, 900), (290, 520), (290, 250))},
+        op=_ops(('body', 'head', 'ring_l', 'ring_r')),
+        sm_layers=GLOW,
+    ),
+    # W1570: the owner's painting: the open chest on his near hand, the far hand open
+    'boss_105_reliquary': dict(BOSS,
+        bones={
+            'legs':  (None, 'root', (225, 900), (225, 520)),
+            'spine': ('legs', 'bone', (225, 520), (225, 250)),
+            'neck':  ('spine', 'root', (212, 138), (212, 10)),
+            'arm_f': ('spine', 'root', (345, 270), (405, 240)),
+            'chest': ('spine', 'root', (110, 400), (110, 210)),
+        },
+        tree=_posed((225, 900), [('bone', 'legs', [('bone', 'spine', [
+            ('bone', 'chest', _g('chest')),
+            ('bone', 'arm_f', [('img', 'arm_f')]),
+            ('bone', 'neck', _g('head')),
+            *_g('body'),
+        ])])]),
+        meshes={'body': _body_mesh((225, 900), (225, 520), (225, 250)), 'gl_body': _body_mesh((225, 900), (225, 520), (225, 250))},
+        op=_ops(('body', 'head', 'chest')),
         sm_layers=GLOW,
     ),
 }
-FIG_H = {'boss_105': 874, 'boss_105_burning': 867, 'boss_105_foundry': 835, 'boss_105_construct': 830, 'boss_105_frame': 900,
-         'boss_105_siege': 835, 'boss_105_vault': 900, 'boss_105_oracle': 880, 'boss_105_reliquary': 864}
+FIG_H = {'boss_105': 900, 'boss_105_burning': 900, 'boss_105_foundry': 900, 'boss_105_construct': 900, 'boss_105_frame': 900,
+         'boss_105_siege': 900, 'boss_105_vault': 900, 'boss_105_oracle': 900, 'boss_105_reliquary': 900}
 
 
 # ------------------------------------------------------------------------------------------------- shared pieces
@@ -425,6 +463,133 @@ def instruments(F, k=1.0, n=1):
     }
 
 
+def architect_v3():
+    """W1570: the new painting. The compass is held up at the hunter; the open far hand beckons"""
+    A = {}
+    F = 300
+    T = dict(breath(F, 2, 0.014, 0.01))
+    T.update({
+        (P, 'y'): wave(F, 2, 1.4, -0.25, 1.4, 10),
+        ('neck', 'r'): K((0, 0), (90, -0.012), (170, 0.004), (F - 60, -0.008), (F, 0)),
+        ('arm_n', 'r'): wave(F, 1, 0.014, 0.15, 0, 10),       # the compass held up, swaying
+        ('arm_f', 'r'): wave(F, 2, -0.02, 0.4, 0, 10),        # the open hand, a slow beckon
+    })
+    A['idle'] = dict(frames=F, loop=True, tracks=T)
+    # attack: the compass drawn up, then jabbed down at the hunter. The blow at 22
+    A['attack'] = dict(frames=54, tracks={
+        (P, 'x'): K((0, 0), (14, 5, 'in'), (22, -14, 'out'), (34, -9), (54, 0)),
+        ('spine', 'r'): K((0, 0), (14, 0.03, 'in'), (22, -0.05, 'out'), (36, -0.03), (54, 0)),
+        ('neck', 'r'): K((0, 0), (14, 0.02), (22, -0.04, 'out'), (54, 0)),
+        ('arm_n', 'r'): K((0, 0), (14, 0.08, 'in'), (22, -0.16, 'out'), (34, -0.12), (54, 0)),
+        ('arm_f', 'r'): K((0, 0), (22, 0.05, 'out'), (54, 0)),
+    })
+    # heavy: the open hand sweeps over toward the hunter, the compass with it. Blow at 40
+    A['heavyAttack'] = dict(frames=78, tracks={
+        (P, 'x'): K((0, 0), (26, 8, 'out'), (37, 8, 'in'), (40, -18, 'out'), (54, -12), (78, 0)),
+        (P, 'y'): K((0, 0), (37, 0, 'in'), (40, 6, 'out'), (54, 3), (78, 0)),
+        (P, 'sy'): K((0, 1), (26, 1.012, 'out'), (37, 1.014, 'in'), (40, 0.98, 'out'), (56, 0.992), (78, 1)),
+        ('spine', 'r'): K((0, 0), (26, 0.06, 'out'), (37, 0.065, 'in'), (40, -0.08, 'out'), (56, -0.045), (78, 0)),
+        ('neck', 'r'): K((0, 0), (26, 0.04), (40, -0.06, 'out'), (78, 0)),
+        ('arm_f', 'r'): K((0, 0), (26, 0.1, 'out'), (37, 0.11, 'in'), (40, -0.26, 'out'), (54, -0.18), (78, 0)),
+        ('arm_n', 'r'): K((0, 0), (26, 0.06), (40, -0.14, 'out'), (56, -0.1), (78, 0)),
+    })
+    # cast: both hands lift, his chin rises
+    A['cast'] = dict(frames=66, tracks={
+        (P, 'x'): K((0, 0), (22, 3), (34, -6, 'out'), (66, 0)),
+        (P, 'sy'): K((0, 1), (22, 1.014, 'out'), (42, 1.01), (66, 1)),
+        ('spine', 'r'): K((0, 0), (22, 0.03, 'out'), (34, -0.03, 'out'), (66, 0)),
+        ('neck', 'r'): K((0, 0), (22, 0.05, 'out'), (34, -0.03, 'out'), (66, 0)),
+        ('arm_n', 'r'): K((0, 0), (22, 0.12, 'out'), (44, 0.1), (66, 0)),
+        ('arm_f', 'r'): K((0, 0), (22, -0.14, 'out'), (44, -0.11), (66, 0)),
+    })
+    common_moves(A, {'arm_n': -0.25, 'arm_f': -0.2}, heavy=1.0, flat=True)
+    # death (Act I: he goes down, not out): he sags and folds forward, both arms drop. It holds
+    A['death'] = dict(frames=96, loop=False, tracks={
+        (P, 'x'): K((0, 0, 'out'), (8, 10), (46, 4), (96, 4)),
+        (P, 'y'): K((0, 0), (10, 2, 'in'), (46, 34, 'out'), (58, 30), (96, 31)),
+        (P, 'sy'): K((0, 1), (10, 1, 'in'), (46, 0.95, 'out'), (58, 0.955), (96, 0.952)),
+        ('spine', 'r'): K((0, 0), (10, 0.04, 'in'), (46, -0.12, 'out'), (60, -0.1), (96, -0.105)),
+        ('neck', 'r'): K((0, 0), (12, 0.06, 'in'), (46, -0.22, 'out'), (96, -0.2)),
+        ('arm_n', 'r'): K((0, 0), (12, 0.05), (46, -0.34, 'out'), (96, -0.32)),
+        ('arm_f', 'r'): K((0, 0), (12, -0.04), (46, 0.3, 'out'), (96, 0.28)),
+    })
+    G = 288
+    t = {}
+    t.update(gl('body', heat(G, [(70, 0.42), (150, 0.14), (214, 0.5)], 0.08)))     # the blueprint lines
+    t.update(gl('arm_n', heat(G, [(60, 0.6), (140, 0.22), (200, 0.65)], 0.12)))    # the compass
+    t.update(gl('head', heat(G, [(100, 0.45), (236, 0.5)], 0.1)))
+    A['glow'] = dict(frames=G, loop=True, layer='Glow', tracks=t)
+    A['glow_still'] = still_of(A, 'glow')
+    return A
+
+
+def burning_v3():
+    """W1570: the new painting. He burns: the breath is quick, both claws flex over his head and rake down at the
+    hunter; the fire on the claws and the robe flickers, faster under a third of his health"""
+    A = {}
+    F = 240
+    T = dict(breath(F, 3, 0.016, 0.01))
+    T.update({
+        (P, 'y'): wave(F, 3, 1.4, -0.25, 1.4, 10),
+        ('neck', 'r'): K((0, 0), (70, -0.015), (140, 0.008), (190, -0.01), (F, 0)),
+        ('arm_n', 'r'): wave(F, 2, 0.03, 0.15, 0, 10),        # the claws flex
+        ('arm_f', 'r'): wave(F, 2, -0.03, 0.55, 0, 10),
+    })
+    A['idle'] = dict(frames=F, loop=True, tracks=T)
+    # attack: the near claw rakes down at the hunter. The blow at 20
+    A['attack'] = dict(frames=52, tracks={
+        (P, 'x'): K((0, 0), (12, 5, 'in'), (20, -14, 'out'), (32, -9), (52, 0)),
+        ('spine', 'r'): K((0, 0), (12, 0.03, 'in'), (20, -0.05, 'out'), (34, -0.03), (52, 0)),
+        ('neck', 'r'): K((0, 0), (12, 0.03), (20, -0.04, 'out'), (52, 0)),
+        ('arm_n', 'r'): K((0, 0), (12, 0.1, 'in'), (20, -0.3, 'out'), (32, -0.22), (52, 0)),
+        ('arm_f', 'r'): K((0, 0), (20, 0.05, 'out'), (52, 0)),
+    })
+    # heavy: both claws drawn back over his head, then brought down together. The blow at 38
+    A['heavyAttack'] = dict(frames=78, tracks={
+        (P, 'x'): K((0, 0), (26, 8, 'out'), (35, 8, 'in'), (38, -18, 'out'), (54, -12), (78, 0)),
+        (P, 'y'): K((0, 0), (35, 0, 'in'), (38, 6, 'out'), (54, 3), (78, 0)),
+        (P, 'sy'): K((0, 1), (26, 1.015, 'out'), (35, 1.016, 'in'), (38, 0.98, 'out'), (56, 0.992), (78, 1)),
+        ('spine', 'r'): K((0, 0), (26, 0.06, 'out'), (35, 0.065, 'in'), (38, -0.08, 'out'), (56, -0.045), (78, 0)),
+        ('neck', 'r'): K((0, 0), (26, 0.06), (38, -0.06, 'out'), (78, 0)),
+        ('arm_n', 'r'): K((0, 0), (26, 0.14, 'out'), (35, 0.15, 'in'), (38, -0.34, 'out'), (54, -0.24), (78, 0)),
+        ('arm_f', 'r'): K((0, 0), (26, -0.14, 'out'), (35, -0.15, 'in'), (38, 0.3, 'out'), (54, 0.2), (78, 0)),
+    })
+    # cast: the claws spread wide, the head thrown back (the scream)
+    A['cast'] = dict(frames=66, tracks={
+        (P, 'sy'): K((0, 1), (22, 1.016, 'out'), (44, 1.012), (66, 1)),
+        ('spine', 'r'): K((0, 0), (22, 0.02, 'out'), (44, 0.015), (66, 0)),
+        ('neck', 'r'): K((0, 0), (22, 0.08, 'out'), (44, 0.06), (66, 0)),
+        ('arm_n', 'r'): K((0, 0), (22, -0.12, 'out'), (44, -0.1), (66, 0)),
+        ('arm_f', 'r'): K((0, 0), (22, 0.12, 'out'), (44, 0.1), (66, 0)),
+    })
+    common_moves(A, {'arm_n': -0.2, 'arm_f': 0.2}, heavy=1.0, flat=True)
+    # death (the end): he sags and folds, the claws drop, the char spreads over him. It holds
+    d = {
+        (P, 'x'): K((0, 0, 'out'), (8, 10), (46, 4), (96, 4)),
+        (P, 'y'): K((0, 0), (10, 2, 'in'), (46, 34, 'out'), (58, 30), (96, 31)),
+        (P, 'sy'): K((0, 1), (10, 1, 'in'), (46, 0.95, 'out'), (58, 0.955), (96, 0.952)),
+        ('spine', 'r'): K((0, 0), (10, 0.04, 'in'), (46, -0.12, 'out'), (60, -0.1), (96, -0.105)),
+        ('neck', 'r'): K((0, 0), (12, 0.06, 'in'), (46, -0.22, 'out'), (96, -0.2)),
+        ('arm_n', 'r'): K((0, 0), (12, 0.05), (46, -0.4, 'out'), (96, -0.38)),
+        ('arm_f', 'r'): K((0, 0), (12, -0.05), (46, 0.4, 'out'), (96, 0.38)),
+        **{('img:dk_' + p, 'op'): K((0, 0), (10, 0, 'in'), (60, 1.0, 'out'), (96, 1.0)) for p in ('body', 'head')},
+    }
+    A['death'] = dict(frames=96, loop=False, tracks=d)
+    for nm in [k for k in A if k != 'death']:
+        for p in ('body', 'head'):
+            A[nm]['tracks'].setdefault(('img:dk_' + p, 'op'), K((0, 0), (A[nm]['frames'], 0)))
+
+    def burn(G, k):
+        t = {}
+        for i, p in enumerate(('body', 'head', 'arm_n', 'arm_f')):
+            t.update(gl(p, flicker(G, 4 if G > 100 else 3, 0.12, 0.62 * k, 3.1 + i * 1.7)))
+        return t
+    A['burn'] = dict(frames=144, loop=True, layer='Glow', tracks=burn(144, 1.0))
+    A['burn_fast'] = dict(frames=84, loop=True, layer='Glow', tracks=burn(84, 1.15))
+    A['glow_still'] = still_of(A, 'burn')
+    return A
+
+
 def architect(burning=False):
     A = {}
     F = 240 if burning else 300
@@ -540,60 +705,59 @@ def architect(burning=False):
 
 # ------------------------------------------------------------------------------------------------- the Foundry
 def foundry():
+    """W1570: the new painting. It never strikes: the bellows heave, the crucible rocks on its hook and pours, the arms
+    hang heavy. Arm swings stay small (the body behind the near arm is painted in, not drawn)"""
     A = {}
     F = 300
     T = dict(breath(F, 2, 0.02, 0.012))                                      # the bellows: the chest heaves
     T.update({
         (P, 'y'): wave(F, 2, 1.4, -0.25, 1.4, 10),
-        ('neck', 'r'): K((0, 0), (100, -0.012), (200, 0.006), (300, 0)),
-        ('bucket', 'r'): wave(F, 1, 0.012, 0.2, 0, 10),                       # the crucible rocks a little
-        ('arm_f', 'r'): wave(F, 1, 0.01, 0.55, 0, 10),
-        ('hook_r', 'r'): wave(F, 2, 0.03, 0.1, 0, 6),                         # the free hook swings
+        ('bucket', 'r'): wave(F, 1, 0.04, 0.2, 0, 10),                        # the crucible sways on its hook
+        ('arm_n', 'r'): wave(F, 1, 0.01, 0.1, 0, 10),
+        ('arm_f', 'r'): wave(F, 1, -0.01, 0.55, 0, 10),
         ('img:gl_pour', 'op'): [(f, 0.32 + 0.18 * math.sin(2 * math.pi * f / 30.0) * math.sin(2 * math.pi * f / 75.0), 'lin') for f in range(0, F, 6)] + [(F, 0.32, 'lin')],
     })
     A['idle'] = dict(frames=F, loop=True, tracks=T)
-    # attack (it stokes, it never strikes): a pour, the crucible tipping into the molds, the stream flaring
+    # attack (it stokes, it never strikes): a pour, the crucible tipping, the stream flaring
     A['attack'] = dict(frames=66, tracks={
         ('spine', 'r'): K((0, 0), (14, 0.015, 'in'), (26, -0.02, 'out'), (46, -0.015), (66, 0)),
-        ('neck', 'r'): K((0, 0), (14, 0.01), (26, -0.03, 'out'), (66, 0)),
-        ('bucket', 'r'): K((0, 0), (14, -0.03, 'in'), (26, 0.12, 'out'), (46, 0.1), (66, 0)),
+        ('bucket', 'r'): K((0, 0), (14, -0.05, 'in'), (26, 0.14, 'out'), (46, 0.11), (66, 0)),
         ('img:gl_pour', 'op'): K((0, 0.32), (26, 0.85, 'out'), (46, 0.75), (66, 0.32)),
-        ('hook_r', 'r'): K((0, 0), (26, 0.04), (46, -0.03), (66, 0)),
+        ('arm_n', 'r'): K((0, 0), (26, 0.03, 'out'), (66, 0)),
     })
-    # heavy: a great pour, the whole machine leaning into it, the fist coming down
+    # heavy: a great pour, the whole machine leaning in, the near fist swinging at the hunter
     A['heavyAttack'] = dict(frames=80, tracks={
         (P, 'x'): K((0, 0), (28, 4, 'out'), (40, -10, 'out'), (56, -6), (80, 0)),
         (P, 'sy'): K((0, 1), (28, 1.012, 'out'), (40, 0.985, 'out'), (58, 0.995), (80, 1)),
         ('spine', 'r'): K((0, 0), (28, 0.03, 'out'), (40, -0.05, 'out'), (58, -0.03), (80, 0)),
-        ('neck', 'r'): K((0, 0), (28, 0.03), (40, -0.05, 'out'), (80, 0)),
-        ('bucket', 'r'): K((0, 0), (28, -0.05, 'out'), (40, 0.18, 'out'), (60, 0.15), (80, 0)),
+        ('bucket', 'r'): K((0, 0), (28, -0.08, 'out'), (40, 0.2, 'out'), (60, 0.15), (80, 0)),
         ('img:gl_pour', 'op'): K((0, 0.32), (40, 1.0, 'out'), (60, 0.85), (80, 0.32)),
-        ('arm_f', 'r'): K((0, 0), (28, -0.06, 'out'), (40, 0.1, 'out'), (56, 0.06), (80, 0)),
-        ('hook_r', 'r'): K((0, 0), (40, 0.06, 'out'), (58, -0.04), (80, 0)),
+        ('arm_n', 'r'): K((0, 0), (28, -0.04, 'out'), (40, 0.07, 'out'), (56, 0.04), (80, 0)),
+        ('arm_f', 'r'): K((0, 0), (28, -0.03, 'out'), (40, 0.05, 'out'), (80, 0)),
     })
     # cast (the stoke): one great heave of the bellows; it draws itself up, then lets it out
     A['cast'] = dict(frames=72, tracks={
         (P, 'sy'): K((0, 1), (26, 1.016, 'out'), (44, 1.014), (60, 0.994, 'out'), (72, 1)),
         ('spine', 'sx'): K((0, 1), (26, 1.045, 'out'), (44, 1.04), (60, 0.99, 'out'), (72, 1)),
         ('spine', 'sy'): K((0, 1), (26, 1.025, 'out'), (44, 1.022), (60, 0.995, 'out'), (72, 1)),
-        ('neck', 'r'): K((0, 0), (26, 0.03, 'out'), (44, 0.025), (60, -0.02), (72, 0)),
-        ('bucket', 'r'): K((0, 0), (26, -0.03), (60, 0.04, 'out'), (72, 0)),
-        ('arm_f', 'r'): K((0, 0), (26, -0.04, 'out'), (60, 0.03), (72, 0)),
+        ('bucket', 'r'): K((0, 0), (26, -0.06), (60, 0.06, 'out'), (72, 0)),
+        ('arm_n', 'r'): K((0, 0), (26, -0.03, 'out'), (60, 0.02), (72, 0)),
+        ('arm_f', 'r'): K((0, 0), (26, 0.03, 'out'), (60, -0.02), (72, 0)),
         ('img:gl_pour', 'op'): K((0, 0.32), (60, 0.7, 'out'), (72, 0.32)),
     })
-    common_moves(A, {'arm_f': 0.4, 'bucket': -0.15}, heavy=0.7, flat=True)
+    common_moves(A, {'arm_n': 0.05, 'arm_f': 0.05}, heavy=0.7, flat=True, head=0)
+    for an in A.values():   # no neck on this one: it has no head of its own
+        an['tracks'] = {k: v for k, v in an['tracks'].items() if k[0] != 'neck'}
     for nm in ('hit', 'crit', 'guard', 'brace', 'taunt', 'formChange'):
-        add(A, nm, jolt(1.0, {'hook_r': 0.05}, A[nm]['frames']))
-    # death (Act I's end: his Foundry goes dark): the furnace and crucible burn out, the crucible tips back (the pour
-    # stops and goes), the machine settles forward. It holds
+        add(A, nm, jolt(1.0, {'bucket': 0.08}, A[nm]['frames']))
+    # death (Act I's end: his Foundry goes dark): the furnace and crucible burn out, the pour stops, it settles. Holds
     A['death'] = dict(frames=100, loop=False, tracks={
         (P, 'y'): K((0, 0), (12, 0, 'in'), (60, 18, 'out'), (100, 19)),
         (P, 'sy'): K((0, 1), (60, 0.975, 'out'), (100, 0.974)),
-        ('spine', 'r'): K((0, 0), (12, 0.01, 'in'), (60, -0.05, 'out'), (100, -0.048)),
-        ('neck', 'r'): K((0, 0), (60, -0.12, 'out'), (100, -0.11)),
-        ('bucket', 'r'): K((0, 0), (20, 0.02), (60, -0.1, 'out'), (100, -0.095)),
-        ('arm_f', 'r'): K((0, 0), (60, 0.06, 'out'), (100, 0.055)),
-        ('hook_r', 'r'): K((0, 0), (30, 0.05), (60, -0.03), (100, 0)),
+        ('spine', 'r'): K((0, 0), (12, 0.01, 'in'), (60, -0.04, 'out'), (100, -0.038)),
+        ('bucket', 'r'): K((0, 0), (20, 0.03), (60, -0.12, 'out'), (80, 0.04), (100, 0)),
+        ('arm_n', 'r'): K((0, 0), (60, -0.04, 'out'), (100, -0.035)),
+        ('arm_f', 'r'): K((0, 0), (60, 0.04, 'out'), (100, 0.035)),
         ('img:pour', 'op'): K((0, 1), (20, 1, 'in'), (46, 0, 'out'), (100, 0)),
         ('img:gl_pour', 'op'): K((0, 0.32), (20, 0.2, 'in'), (40, 0, 'out'), (100, 0)),
         **{('img:dk_' + p, 'op'): K((0, 0), (14, 0, 'in'), (70, 1.0, 'out'), (100, 1.0)) for p in ('body', 'bucket')},
@@ -607,8 +771,8 @@ def foundry():
     t = {}
     t.update(gl('body', flicker(G, 5, 0.12, 0.6, 1.3)))                       # the furnace
     t.update(gl('bucket', heat(G, [(50, 0.55), (120, 0.25), (180, 0.6)], 0.15)))
-    t.update(gl('arm_f', heat(G, [(80, 0.3), (200, 0.32)], 0.04)))
-    t.update(gl('head', heat(G, [(100, 0.35), (220, 0.3)], 0.05)))
+    t.update(gl('arm_n', heat(G, [(80, 0.3), (200, 0.32)], 0.04)))
+    t.update(gl('arm_f', heat(G, [(110, 0.3), (220, 0.3)], 0.04)))
     A['glow'] = dict(frames=G, loop=True, layer='Glow', tracks=t)
     A['glow_still'] = still_of(A, 'glow')
     return A
@@ -622,7 +786,7 @@ def construct():
     T.update({
         (P, 'y'): wave(F, 2, 1.8, -0.25, 1.8, 10),
         ('neck', 'r'): wave(F, 2, 0.014, 0.1, 0, 10),
-        ('arm_n', 'r'): wave(F, 2, 0.01, 0.0, 0, 10),                         # the shoulders heave (the cleaver's weight)
+        ('arm_n', 'r'): wave(F, 2, 0.006, 0.0, 0, 10),                        # the cleaver's weight (a long lever: small)
         ('arm_f', 'r'): wave(F, 2, -0.014, 0.0, 0, 10),
     })
     A['idle'] = dict(frames=F, loop=True, tracks=T)
@@ -631,8 +795,8 @@ def construct():
         (P, 'x'): K((0, 0), (14, 7, 'in'), (22, -20, 'out'), (34, -13), (54, 0)),
         ('spine', 'r'): K((0, 0), (14, 0.05, 'in'), (22, -0.07, 'out'), (36, -0.04), (54, 0)),
         ('neck', 'r'): K((0, 0), (14, 0.03), (22, -0.05, 'out'), (54, 0)),
-        ('arm_n', 'r'): K((0, 0), (14, 0.2, 'in'), (22, -0.1, 'out'), (34, -0.06), (54, 0)),
-        ('arm_f', 'r'): K((0, 0), (14, -0.04), (22, 0.05, 'out'), (54, 0)),
+        ('arm_n', 'r'): K((0, 0), (14, -0.06, 'in'), (22, 0.14, 'out'), (34, 0.09), (54, 0)),   # back, then out at the hunter
+        ('arm_f', 'r'): K((0, 0), (14, -0.04), (22, 0.06, 'out'), (54, 0)),
     })
     # heavy: the cleaver high over the shoulder, a held breath, then down with the whole weight. The blow at frame 36
     A['heavyAttack'] = dict(frames=78, tracks={
@@ -641,17 +805,17 @@ def construct():
         (P, 'sy'): K((0, 1), (24, 1.018, 'out'), (33, 1.02, 'in'), (36, 0.96, 'out'), (52, 0.985), (78, 1)),
         ('spine', 'r'): K((0, 0), (24, 0.06, 'out'), (36, -0.09, 'out'), (52, -0.05), (78, 0)),
         ('neck', 'r'): K((0, 0), (24, 0.05), (36, -0.06, 'out'), (78, 0)),
-        ('arm_n', 'r'): K((0, 0), (24, 0.3, 'out'), (33, 0.31, 'in'), (36, -0.12, 'out'), (50, -0.07), (78, 0)),
-        ('arm_f', 'r'): K((0, 0), (24, -0.08, 'out'), (36, 0.06, 'out'), (78, 0)),
+        ('arm_n', 'r'): K((0, 0), (24, -0.1, 'out'), (33, -0.105, 'in'), (36, 0.2, 'out'), (50, 0.12), (78, 0)),
+        ('arm_f', 'r'): K((0, 0), (24, -0.08, 'out'), (36, 0.1, 'out'), (78, 0)),
     })
     A['cast'] = dict(frames=60, tracks={   # it draws itself up, the seams flaring
         (P, 'sy'): K((0, 1), (18, 1.02, 'out'), (44, 1.018), (60, 1)),
         ('spine', 'sx'): K((0, 1), (18, 1.03, 'out'), (44, 1.02), (60, 1)),
         ('neck', 'r'): K((0, 0), (18, 0.05, 'out'), (44, 0.04), (60, 0)),
-        ('arm_n', 'r'): K((0, 0), (18, 0.06, 'out'), (44, 0.05), (60, 0)),
+        ('arm_n', 'r'): K((0, 0), (18, -0.03, 'out'), (44, -0.025), (60, 0)),
         ('arm_f', 'r'): K((0, 0), (18, -0.06, 'out'), (44, -0.05), (60, 0)),
     })
-    common_moves(A, {'arm_n': 0.7, 'arm_f': -0.6}, heavy=1.0, flat=True)
+    common_moves(A, {'arm_n': 0.15, 'arm_f': 0.3}, heavy=1.0, flat=True)
     # death: it folds and crumbles (the game turns it to ash); `revive`: the next one stands up in its place
     A['death'] = dict(frames=90, loop=False, tracks={
         (P, 'x'): K((0, 0, 'out'), (8, 10), (44, 4), (90, 4)),
@@ -659,8 +823,8 @@ def construct():
         (P, 'sy'): K((0, 1), (8, 1.01, 'in'), (44, 0.93, 'out'), (90, 0.935)),
         ('spine', 'r'): K((0, 0), (8, 0.04, 'in'), (44, -0.15, 'out'), (90, -0.14)),
         ('neck', 'r'): K((0, 0), (44, -0.22, 'out'), (90, -0.2)),
-        ('arm_n', 'r'): K((0, 0), (44, -0.1, 'out'), (90, -0.09)),
-        ('arm_f', 'r'): K((0, 0), (44, -0.1, 'out'), (90, -0.09)),
+        ('arm_n', 'r'): K((0, 0), (44, -0.07, 'out'), (90, -0.065)),
+        ('arm_f', 'r'): K((0, 0), (44, 0.12, 'out'), (90, 0.11)),
     })
     A['revive'] = revive_from(A['death'])
     G = 240
@@ -687,6 +851,7 @@ def frame():
         ('upper_f', 'r'): wave(F, 1, 0.012, 0.45, 0, 10),
         ('fore_f', 'r'): wave(F, 1, 0.016, 0.37, 0, 10),
     })
+    T[('neck', UP)] = bob(F, 2, 4, 0.1)                                     # the halo floats
     A['idle'] = dict(frames=F, loop=True, tracks=T)
     # attack (a rake): the near claw swings back, then out and across at the hunter. The blow at frame 22
     A['attack'] = dict(frames=56, tracks={
@@ -736,11 +901,9 @@ def frame():
     G = 240
     t = {}
     t.update(gl('body', heat(G, [(30, 0.6), (50, 0.3), (66, 0.5), (150, 0.6), (170, 0.3), (186, 0.5)], 0.15)))   # the core beats
-    t.update(gl('flame', flicker(G, 6, 0.25, 0.8, 2.2)))
+    t.update(gl('halo', heat(G, [(50, 0.7), (130, 0.3), (190, 0.75)], 0.2)))
     t.update(gl('arm_n', heat(G, [(90, 0.3), (210, 0.3)], 0.04)))
     t.update(gl('arm_f', heat(G, [(110, 0.3), (230, 0.3)], 0.04)))
-    t[('neck', 'sx')] = [(f, 1 + 0.08 * math.sin(2 * math.pi * f / 40.0) * math.sin(2 * math.pi * f / 96.0 + 0.7), 'lin') for f in range(0, G, 4)] + [(G, 1.0, 'lin')]
-    t[('neck', 'sy')] = [(f, 1 + 0.035 * math.sin(2 * math.pi * f / 48.0 + 1.3), 'lin') for f in range(0, G, 4)] + [(G, 1 + 0.035 * math.sin(1.3), 'lin')]
     A['glow'] = dict(frames=G, loop=True, layer='Glow', tracks=t)
     A['glow_still'] = still_of(A, 'glow')
     return A
@@ -748,63 +911,59 @@ def frame():
 
 # ------------------------------------------------------------------------------------------------- the Crowns
 def siege():
+    """W1570: the new painting. The cannon (far arm) is held up beside his head; up is -r on its bone, down is +r. The near
+    fist hangs (+r swings it toward the hunter). No smoke in this painting: the mouth's heat is the glow"""
     A = {}
     F = 240
     T = dict(breath(F, 2, 0.022, 0.014))
     T.update({
         (P, 'y'): wave(F, 2, 1.6, -0.25, 1.6, 10),
         ('neck', 'r'): wave(F, 2, 0.012, 0.15, 0, 10),
-        ('cannon', 'r'): wave(F, 2, 0.008, 0.0, 0, 10),                      # the cannon's weight with each breath
-        ('arm_f', 'r'): wave(F, 1, 0.022, 0.3, 0, 10),                        # the claw flexes
-        ('smoke', 'r'): wave(F, 1, 0.07, 0.2, 0, 8),                          # the smoke curls and stretches
-        ('smoke', 'sx'): wave(F, 2, 0.06, 0.6, 1.0, 8),
+        ('cannon', 'r'): wave(F, 2, 0.012, 0.0, 0, 10),                      # the cannon's weight with each breath
+        ('arm_n', 'r'): wave(F, 1, 0.02, 0.3, 0, 10),                         # the fist swings a little
     })
     A['idle'] = dict(frames=F, loop=True, tracks=T)
-    # attack (cleave, sunder): the cannon swung as a club. The blow at frame 22
+    # attack: the near fist driven at the hunter, the cannon rocking back. The blow at frame 22
     A['attack'] = dict(frames=54, tracks={
         (P, 'x'): K((0, 0), (14, 7, 'in'), (22, -18, 'out'), (34, -11), (54, 0)),
         ('spine', 'r'): K((0, 0), (14, 0.05, 'in'), (22, -0.07, 'out'), (36, -0.035), (54, 0)),
         ('neck', 'r'): K((0, 0), (14, 0.03), (22, -0.05, 'out'), (54, 0)),
-        ('cannon', 'r'): K((0, 0), (14, -0.14, 'in'), (22, 0.14, 'out'), (34, 0.09), (54, 0)),
-        ('arm_f', 'r'): K((0, 0), (14, 0.06), (22, -0.05, 'out'), (54, 0)),
-        ('smoke', 'r'): K((0, 0), (22, 0.14, 'out'), (40, -0.05), (54, 0)),
+        ('arm_n', 'r'): K((0, 0), (14, -0.1, 'in'), (22, 0.32, 'out'), (34, 0.22), (54, 0)),
+        ('cannon', 'r'): K((0, 0), (14, -0.04), (22, 0.06, 'out'), (54, 0)),
     })
-    # heavy (the shot): he sets his feet and aims, a shake as it builds, then the shot: the recoil throws the cannon up
-    # and him back, the smoke bursts. The blow (the shot) at frame 40
+    # heavy (the shot): he sets his feet and levels the cannon, a shake as it builds, then the shot: the recoil throws
+    # the cannon up and him back. The shot at frame 40
     A['heavyAttack'] = dict(frames=82, tracks={
         (P, 'x'): K((0, 0), (24, -4, 'out'), (38, -4), (40, 14, 'out'), (56, 8), (82, 0)),
         (P, 'sy'): K((0, 1), (24, 0.99, 'out'), (38, 0.99), (40, 1.006, 'out'), (60, 1), (82, 1)),
         ('spine', 'r'): K((0, 0), (24, -0.02, 'out'), (38, -0.02), (40, 0.05, 'out'), (58, 0.02), (82, 0)),
         ('neck', 'r'): K((0, 0), (24, -0.02), (40, 0.05, 'out'), (82, 0)),
-        ('cannon', 'r'): [(0, 0, 'io'), (24, -0.03, 'lin')] + [(24 + 2 * k, -0.03 + (0.006 if k % 2 else -0.006), 'lin') for k in range(1, 7)] + K((38, -0.03, 'in'), (40, -0.16, 'out'), (56, -0.08), (82, 0)),
-        ('smoke', 'sx'): K((0, 1), (40, 1, 'in'), (46, 1.5, 'out'), (70, 1.15), (82, 1)),
-        ('smoke', 'r'): K((0, 0), (40, 0, 'in'), (46, -0.2, 'out'), (70, 0.05), (82, 0)),
-        ('arm_f', 'r'): K((0, 0), (24, -0.04), (40, 0.06, 'out'), (82, 0)),
+        ('cannon', 'r'): [(0, 0, 'io'), (24, 0.06, 'lin')] + [(24 + 2 * k, 0.06 + (0.008 if k % 2 else -0.008), 'lin') for k in range(1, 7)] + K((38, 0.06, 'in'), (40, -0.12, 'out'), (56, -0.05), (82, 0)),
+        ('arm_n', 'r'): K((0, 0), (24, -0.04), (40, 0.08, 'out'), (82, 0)),
     })
-    A['cast'] = dict(frames=60, tracks={   # he braces and the cannon's mouth swells with heat (the glow)
+    A['cast'] = dict(frames=60, tracks={   # he braces, the cannon lifts and its mouth swells with heat (the glow)
         (P, 'sy'): K((0, 1), (18, 0.99, 'out'), (44, 0.99), (60, 1)),
         ('spine', 'sx'): K((0, 1), (18, 1.025, 'out'), (44, 1.02), (60, 1)),
         ('neck', 'r'): K((0, 0), (18, 0.05, 'out'), (44, 0.04), (60, 0)),
-        ('cannon', 'r'): K((0, 0), (18, -0.05, 'out'), (44, -0.045), (60, 0)),
-        ('arm_f', 'r'): K((0, 0), (18, -0.08, 'out'), (44, -0.07), (60, 0)),
+        ('cannon', 'r'): K((0, 0), (18, -0.06, 'out'), (44, -0.05), (60, 0)),
+        ('arm_n', 'r'): K((0, 0), (18, -0.06, 'out'), (44, -0.05), (60, 0)),
     })
-    common_moves(A, {'cannon': 0.4, 'arm_f': -0.3}, heavy=1.0, flat=True)
-    # death (the Crown breaks): he staggers back, the cannon's weight drags him down, the head drops. It holds
+    common_moves(A, {'arm_n': 0.3, 'cannon': 0.1}, heavy=1.0, flat=True)
+    # death (the Crown breaks): he staggers back, the cannon's weight drags it down, the head drops. It holds
     A['death'] = dict(frames=96, loop=False, tracks={
         (P, 'x'): K((0, 0, 'out'), (10, 12), (46, 6), (96, 6)),
         (P, 'y'): K((0, 0), (10, 0, 'in'), (46, 26, 'out'), (96, 25)),
         (P, 'sy'): K((0, 1), (46, 0.95, 'out'), (96, 0.952)),
         ('spine', 'r'): K((0, 0), (10, 0.05, 'in'), (46, -0.1, 'out'), (96, -0.095)),
         ('neck', 'r'): K((0, 0), (46, -0.2, 'out'), (96, -0.19)),
-        ('cannon', 'r'): K((0, 0), (14, -0.04), (46, 0.18, 'out'), (96, 0.17)),
-        ('arm_f', 'r'): K((0, 0), (46, 0.2, 'out'), (96, 0.19)),
-        ('smoke', 'sx'): K((0, 1), (60, 0.8), (96, 0.8)),
+        ('cannon', 'r'): K((0, 0), (14, -0.03), (46, 0.16, 'out'), (96, 0.15)),
+        ('arm_n', 'r'): K((0, 0), (46, -0.08, 'out'), (96, -0.075)),
     })
     G = 200
     t = {}
     t.update(gl('cannon', heat(G, [(40, 0.75), (90, 0.35), (140, 0.85)], 0.25)))   # the mouth's heat
     t.update(gl('body', heat(G, [(70, 0.3), (170, 0.3)], 0.04)))
-    t.update(gl('head', heat(G, [(60, 0.45), (160, 0.45)], 0.08)))                  # the eyes
+    t.update(gl('head', heat(G, [(60, 0.45), (160, 0.45)], 0.08)))
     A['glow'] = dict(frames=G, loop=True, layer='Glow', tracks=t)
     A['glow_still'] = still_of(A, 'glow')
     return A
@@ -853,7 +1012,7 @@ def vault():
         ('shield', UP): K((0, 0), (20, 10, 'out'), (48, 9), (66, 0)),
         ('dial', 'r'): K((0, 0), (24, 0.5, 'out'), (50, 0.5), (66, 0)),
     })
-    common_moves(A, {'arm_n': 0.5}, heavy=0.8, flat=True)
+    common_moves(A, {'arm_n': 0.25}, heavy=0.8, flat=True)
     # guard: the shield across his front, and he sinks behind it
     A['guard'] = dict(frames=40, tracks={
         (P, 'y'): K((0, 0, 'out'), (8, 6), (28, 6), (40, 0)),
@@ -887,172 +1046,164 @@ def vault():
     return A
 
 
-SHARDS = (('sh_a', 0.0, 6, 0.06), ('sh_b', 0.31, 5, -0.05), ('sh_c', 0.62, 6, 0.05), ('sh_d', 0.17, 7, -0.06), ('sh_e', 0.83, 5, 0.05))
-
-
 def oracle():
+    """W1570: the new painting. He stands; the circles float over his palms (each drifts, bobs and turns on its own
+    rhythm) and carry his spells: the near one thrust at the hunter, both for the heavy"""
     A = {}
     F = 300
     T = dict(breath(F, 2, 0.01, 0.008))
     T.update({
-        (P, 'y'): bob(F, 1, 6, 0.0),                                           # he floats
-        ('spine', 'r'): wave(F, 1, 0.01, 0.3, 0, 10),
+        (P, 'y'): wave(F, 2, 1.2, -0.25, 1.2, 10),
+        ('spine', 'r'): wave(F, 1, 0.006, 0.3, 0, 10),
         ('neck', 'r'): K((0, 0), (90, -0.012), (190, 0.006), (300, 0)),
-        ('hand_l', 'r'): wave(F, 1, 0.03, 0.1, 0, 10),                         # the circles drift at his hands
-        ('hand_l', UP): bob(F, 2, 3, 0.4),
+        ('hand_l', 'r'): wave(F, 1, 0.03, 0.1, 0, 10),
         ('hand_r', 'r'): wave(F, 1, -0.03, 0.55, 0, 10),
-        ('hand_r', UP): bob(F, 2, 3, 0.85),
+        ('ring_l', UP): bob(F, 2, 6, 0.0),
+        ('ring_l', 'r'): wave(F, 1, 0.12, 0.2, 0, 10),
+        ('ring_r', UP): bob(F, 2, 6, 0.45),
+        ('ring_r', 'r'): wave(F, 1, -0.12, 0.7, 0, 10),
     })
-    for s, ph, amp, rr in SHARDS:                                              # each shard on its own rhythm
-        T[(s, 'y')] = bob(F, 1 if s in ('sh_a', 'sh_d') else 2, amp, ph)
-        T[(s, 'r')] = wave(F, 1, rr, ph + 0.2, 0, 10)
     A['idle'] = dict(frames=F, loop=True, tracks=T)
-    # attack (arcanebolt): the near circle thrust at the hunter. The blow at frame 20
+    # attack (arcanebolt): the near circle flung at the hunter and called back. The blow at frame 20
     A['attack'] = dict(frames=54, tracks={
         (P, 'x'): K((0, 0), (12, 5, 'in'), (20, -10, 'out'), (32, -6), (54, 0)),
         ('spine', 'r'): K((0, 0), (12, 0.03, 'in'), (20, -0.04, 'out'), (34, -0.02), (54, 0)),
         ('neck', 'r'): K((0, 0), (12, 0.02), (20, -0.03, 'out'), (54, 0)),
-        ('hand_l', RIGHT): K((0, 0), (12, 10, 'in'), (20, -28, 'out'), (32, -20), (54, 0)),
-        ('hand_l', 'r'): K((0, 0), (12, 0.06, 'in'), (20, -0.1, 'out'), (54, 0)),
+        ('ring_l', RIGHT): K((0, 0), (12, 8, 'in'), (20, -40, 'out'), (32, -30), (54, 0)),
+        ('ring_l', 'r'): K((0, 0), (20, -1.2, 'out'), (54, 0)),
+        ('hand_l', 'r'): K((0, 0), (12, -0.05, 'in'), (20, 0.1, 'out'), (54, 0)),
         ('hand_r', 'r'): K((0, 0), (20, 0.04, 'out'), (54, 0)),
     })
     # heavy (oathstrike): both circles drawn up, then driven at the hunter together. The blow at frame 38
     A['heavyAttack'] = dict(frames=78, tracks={
         (P, 'x'): K((0, 0), (26, 6, 'out'), (38, -14, 'out'), (54, -9), (78, 0)),
-        (P, 'y'): K((0, 0), (26, -10, 'out'), (38, 2, 'out'), (54, 0), (78, 0)),
+        (P, 'sy'): K((0, 1), (26, 1.014, 'out'), (38, 0.985, 'out'), (56, 0.995), (78, 1)),
         ('spine', 'r'): K((0, 0), (26, 0.04, 'out'), (38, -0.06, 'out'), (56, -0.03), (78, 0)),
         ('neck', 'r'): K((0, 0), (26, 0.04), (38, -0.05, 'out'), (78, 0)),
-        ('hand_l', UP): K((0, 0), (26, 14, 'out'), (38, -4, 'out'), (78, 0)),
-        ('hand_l', RIGHT): K((0, 0), (26, 6, 'out'), (38, -26, 'out'), (54, -18), (78, 0)),
-        ('hand_r', UP): K((0, 0), (26, 14, 'out'), (38, -4, 'out'), (78, 0)),
-        ('hand_r', RIGHT): K((0, 0), (26, 6, 'out'), (38, -20, 'out'), (54, -14), (78, 0)),
-        ('hand_r', 'r'): K((0, 0), (26, 0.06, 'out'), (38, -0.08, 'out'), (78, 0)),
+        ('ring_l', UP): K((0, 0), (26, 24, 'out'), (38, -4, 'out'), (78, 0)),
+        ('ring_l', RIGHT): K((0, 0), (26, 6, 'out'), (38, -44, 'out'), (54, -30), (78, 0)),
+        ('ring_r', UP): K((0, 0), (26, 24, 'out'), (38, -4, 'out'), (78, 0)),
+        ('ring_r', RIGHT): K((0, 0), (26, 6, 'out'), (38, -60, 'out'), (54, -40), (78, 0)),
+        ('ring_r', 'r'): K((0, 0), (38, 1.4, 'out'), (78, 0)),
+        ('hand_l', 'r'): K((0, 0), (26, -0.08, 'out'), (38, 0.1, 'out'), (78, 0)),
+        ('hand_r', 'r'): K((0, 0), (26, 0.08, 'out'), (38, -0.1, 'out'), (78, 0)),
     })
-    # cast: he rises, the circles lift and open out, the head goes back (the third eye)
+    # cast: the circles lift and open out, the head goes back (the third eye)
     A['cast'] = dict(frames=66, tracks={
-        (P, 'y'): K((0, 0), (22, -12, 'out'), (46, -10), (66, 0)),
+        (P, 'sy'): K((0, 1), (22, 1.016, 'out'), (46, 1.012), (66, 1)),
         ('spine', 'r'): K((0, 0), (22, 0.02, 'out'), (46, 0.02), (66, 0)),
         ('neck', 'r'): K((0, 0), (22, 0.06, 'out'), (46, 0.05), (66, 0)),
-        ('hand_l', UP): K((0, 0), (22, 10, 'out'), (46, 8), (66, 0)),
+        ('ring_l', UP): K((0, 0), (22, 30, 'out'), (46, 26), (66, 0)),
+        ('ring_l', 'r'): K((0, 0), (46, 2.0, 'out'), (66, 0)),
+        ('ring_r', UP): K((0, 0), (22, 30, 'out'), (46, 26), (66, 0)),
+        ('ring_r', 'r'): K((0, 0), (46, -2.0, 'out'), (66, 0)),
         ('hand_l', 'r'): K((0, 0), (22, 0.08, 'out'), (46, 0.06), (66, 0)),
-        ('hand_r', UP): K((0, 0), (22, 10, 'out'), (46, 8), (66, 0)),
         ('hand_r', 'r'): K((0, 0), (22, -0.08, 'out'), (46, -0.06), (66, 0)),
     })
-    common_moves(A, {'hand_l': 0.4, 'hand_r': -0.3}, heavy=1.0, flat=False)
+    common_moves(A, {'hand_l': 0.1, 'hand_r': -0.1}, heavy=1.0, flat=True)
     for nm, k in (('hit', 1.0), ('crit', 1.6), ('taunt', 0.6)):
-        for i, (s, ph, amp, rr) in enumerate(SHARDS):
-            add(A, nm, {(s, 'x'): K((0, 0, 'out'), (5 + i, 8 * k), (18 + i, -2 * k), (A[nm]['frames'], 0))})
-    # death (the Crown breaks): he drops out of the air, tipping, and settles; the shards fall. It holds
-    d = {
+        for i, rg in enumerate(('ring_l', 'ring_r')):
+            add(A, nm, {(rg, RIGHT): K((0, 0, 'out'), (5 + i, 10 * k), (18 + i, -3 * k), (A[nm]['frames'], 0))})
+    # death (the Crown breaks): he sags and folds; the circles fall and go out. It holds
+    A['death'] = dict(frames=96, loop=False, tracks={
         (P, 'x'): K((0, 0, 'out'), (8, 8), (40, 5), (96, 5)),
-        (P, 'y'): K((0, 0), (10, -6, 'in'), (44, 18, 'out'), (56, 14), (96, 15)),
-        (P, 'sy'): K((0, 1), (44, 0.95, 'out'), (56, 0.965), (96, 0.96)),
+        (P, 'y'): K((0, 0), (10, -2, 'in'), (44, 26, 'out'), (56, 22), (96, 23)),
+        (P, 'sy'): K((0, 1), (44, 0.95, 'out'), (56, 0.96), (96, 0.958)),
         ('spine', 'r'): K((0, 0), (10, 0.03, 'in'), (44, -0.1, 'out'), (96, -0.09)),
         ('neck', 'r'): K((0, 0), (44, -0.2, 'out'), (96, -0.19)),
         ('hand_l', 'r'): K((0, 0), (44, -0.2, 'out'), (96, -0.19)),
-        ('hand_l', UP): K((0, 0), (44, -24, 'out'), (96, -22)),
         ('hand_r', 'r'): K((0, 0), (44, 0.2, 'out'), (96, 0.19)),
-        ('hand_r', UP): K((0, 0), (44, -24, 'out'), (96, -22)),
-    }
-    for i, (s, ph, amp, rr) in enumerate(SHARDS):
-        d[(s, 'y')] = K((0, 0), (8 + 3 * i, -4), (50 + 4 * i, 60 + 10 * i, 'in'), (96, 60 + 10 * i))
-        d[(s, 'r')] = K((0, 0), (50 + 4 * i, rr * 6, 'in'), (96, rr * 6))
-    A['death'] = dict(frames=96, loop=False, tracks=d)
+        ('ring_l', UP): K((0, 0), (8, 4), (50, -70, 'in'), (96, -70)),
+        ('ring_l', 'r'): K((0, 0), (50, 0.6, 'in'), (96, 0.6)),
+        ('ring_r', UP): K((0, 0), (11, 4), (54, -70, 'in'), (96, -70)),
+        ('ring_r', 'r'): K((0, 0), (54, -0.6, 'in'), (96, -0.6)),
+        **{('img:' + n, 'op'): K((0, 1), (40, 1, 'in'), (60, 0, 'out'), (96, 0)) for n in ('ring_l', 'ring_r')},
+    })
+    for nm in [k for k in A if k != 'death']:
+        for n in ('ring_l', 'ring_r'):
+            A[nm]['tracks'].setdefault(('img:' + n, 'op'), K((0, 1), (A[nm]['frames'], 1)))
     G = 240
     t = {}
-    t.update(gl('hand_l', heat(G, [(50, 0.7), (110, 0.3), (170, 0.75)], 0.2)))
-    t.update(gl('hand_r', heat(G, [(80, 0.7), (140, 0.3), (200, 0.7)], 0.2)))
-    t.update(gl('body', heat(G, [(60, 0.5), (130, 0.15), (190, 0.55)], 0.1)))     # the eyes in his robe
+    t.update(gl('ring_l', heat(G, [(50, 0.7), (110, 0.3), (170, 0.75)], 0.2)))
+    t.update(gl('ring_r', heat(G, [(80, 0.7), (140, 0.3), (200, 0.7)], 0.2)))
+    t.update(gl('body', heat(G, [(60, 0.5), (130, 0.15), (190, 0.55)], 0.1)))     # the orbs on his robe
     t.update(gl('head', heat(G, [(100, 0.55), (220, 0.5)], 0.1)))                 # the third eye
     A['glow'] = dict(frames=G, loop=True, layer='Glow', tracks=t)
     A['glow_still'] = still_of(A, 'glow')
     return A
 
 
-CHARMS = (('v_l', 0.03, 0.0), ('v_m', 0.035, 0.3), ('v_r1', 0.04, 0.55), ('v_r2', 0.035, 0.75), ('v_r3', 0.03, 0.15))
-
-
 def reliquary():
+    """W1570: the new painting. The chest held out on his near hand rises and settles, the swirl inside breathes; the
+    far hand beckons. No charms in this painting"""
     A = {}
     F = 300
     T = dict(breath(F, 2, 0.014, 0.01))
     T.update({
         (P, 'y'): wave(F, 2, 1.4, -0.25, 1.4, 10),
         ('neck', 'r'): K((0, 0), (90, -0.012), (170, 0.004), (240, -0.008), (300, 0)),
-        ('arm_n', 'r'): wave(F, 1, 0.016, 0.2, 0, 10),                         # the open hand, beckoning
+        ('arm_f', 'r'): wave(F, 1, -0.03, 0.2, 0, 10),                         # the open hand, beckoning
         ('chest', UP): bob(F, 2, 3, 0.1),                                        # the chest held out, rising and settling
-        ('chest', 'r'): wave(F, 1, 0.008, 0.5, 0, 10),
+        ('chest', 'r'): wave(F, 1, 0.01, 0.5, 0, 10),
     })
-    for c, a, ph in CHARMS:
-        T[(c, 'r')] = wave(F, 2, a, ph, 0, 6)
     A['idle'] = dict(frames=F, loop=True, tracks=T)
-    sw = lambda nm, k: {(c, 'r'): K((0, 0), (min(8 + 2 * i, A[nm]['frames'] - 8), a * 3 * k, 'out'), (min(22 + 2 * i, A[nm]['frames'] - 3), -a * 1.5 * k), (A[nm]['frames'], 0))
-                        for i, (c, a, ph) in enumerate(CHARMS)}
-    # attack (flamearrow, snapshot, slash): a flick of the open hand at the hunter. The blow at frame 20
+    # attack: a flick of the open far hand at the hunter. The blow at frame 20
     A['attack'] = dict(frames=52, tracks={
         (P, 'x'): K((0, 0), (12, 5, 'in'), (20, -10, 'out'), (32, -6), (52, 0)),
         ('spine', 'r'): K((0, 0), (12, 0.03, 'in'), (20, -0.045, 'out'), (34, -0.02), (52, 0)),
         ('neck', 'r'): K((0, 0), (12, 0.02), (20, -0.03, 'out'), (52, 0)),
-        ('arm_n', 'r'): K((0, 0), (12, 0.14, 'in'), (20, -0.1, 'out'), (32, -0.06), (52, 0)),
-        ('chest', 'r'): K((0, 0), (20, 0.02, 'out'), (52, 0)),
+        ('arm_f', 'r'): K((0, 0), (12, 0.12, 'in'), (20, -0.2, 'out'), (32, -0.12), (52, 0)),
+        ('chest', 'r'): K((0, 0), (20, 0.03, 'out'), (52, 0)),
     })
-    A['attack']['tracks'].update(sw('attack', 0.6))
     # heavy: the open chest thrust at the hunter (what is inside comes out). The blow at frame 38
     A['heavyAttack'] = dict(frames=78, tracks={
         (P, 'x'): K((0, 0), (26, 6, 'out'), (38, -14, 'out'), (54, -9), (78, 0)),
         (P, 'sy'): K((0, 1), (26, 1.01, 'out'), (38, 0.985, 'out'), (56, 0.995), (78, 1)),
         ('spine', 'r'): K((0, 0), (26, 0.04, 'out'), (38, -0.06, 'out'), (56, -0.03), (78, 0)),
         ('neck', 'r'): K((0, 0), (26, 0.03), (38, -0.04, 'out'), (78, 0)),
-        ('chest', RIGHT): K((0, 0), (26, 10, 'out'), (38, -24, 'out'), (54, -16), (78, 0)),
+        ('chest', RIGHT): K((0, 0), (26, 6, 'out'), (38, -22, 'out'), (54, -14), (78, 0)),
         ('chest', UP): K((0, 0), (26, 8, 'out'), (38, -2, 'out'), (78, 0)),
-        ('chest', 'r'): K((0, 0), (26, 0.03, 'out'), (38, -0.06, 'out'), (56, -0.03), (78, 0)),
-        ('arm_n', 'r'): K((0, 0), (26, -0.05), (38, 0.06, 'out'), (78, 0)),
+        ('chest', 'r'): K((0, 0), (26, 0.04, 'out'), (38, -0.08, 'out'), (56, -0.04), (78, 0)),
+        ('arm_f', 'r'): K((0, 0), (26, 0.06), (38, -0.08, 'out'), (78, 0)),
     })
-    A['heavyAttack']['tracks'].update(sw('heavyAttack', 1.0))
-    # cast: the chest raised before him, tipped toward the hunter, the charms swinging
+    # cast: the chest raised before him, tipped toward the hunter
     A['cast'] = dict(frames=66, tracks={
         (P, 'sy'): K((0, 1), (22, 1.01, 'out'), (46, 1.008), (66, 1)),
         ('spine', 'r'): K((0, 0), (22, 0.02, 'out'), (46, 0.015), (66, 0)),
         ('neck', 'r'): K((0, 0), (22, 0.04, 'out'), (46, 0.03), (66, 0)),
         ('chest', UP): K((0, 0), (22, 16, 'out'), (46, 14), (66, 0)),
-        ('chest', 'r'): K((0, 0), (22, -0.05, 'out'), (46, -0.04), (66, 0)),
-        ('arm_n', 'r'): K((0, 0), (22, 0.08, 'out'), (46, 0.06), (66, 0)),
+        ('chest', 'r'): K((0, 0), (22, -0.06, 'out'), (46, -0.05), (66, 0)),
+        ('arm_f', 'r'): K((0, 0), (22, -0.1, 'out'), (46, -0.08), (66, 0)),
     })
-    A['cast']['tracks'].update(sw('cast', 0.8))
-    common_moves(A, {'arm_n': 0.5}, heavy=1.0, flat=True)
+    common_moves(A, {'arm_f': -0.25}, heavy=1.0, flat=True)
     for nm, k in (('hit', 1.0), ('crit', 1.6), ('guard', 0.4), ('brace', 0.4), ('taunt', 0.4)):
-        add(A, nm, sw(nm, k))
-        add(A, nm, {('chest', 'r'): K((0, 0, 'out'), (5, 0.02 * k), (16, -0.008 * k), (A[nm]['frames'], 0))})
-    A['death'] = dict(frames=96, loop=False, tracks={   # the Crown breaks: he sags, the chest sinks in his arms
+        add(A, nm, {('chest', 'r'): K((0, 0, 'out'), (5, 0.025 * k), (16, -0.01 * k), (A[nm]['frames'], 0))})
+    A['death'] = dict(frames=96, loop=False, tracks={   # the Crown breaks: he sags, the chest sinks in his hand
         (P, 'x'): K((0, 0, 'out'), (8, 10), (46, 4), (96, 4)),
         (P, 'y'): K((0, 0), (10, 2, 'in'), (46, 30, 'out'), (96, 29)),
         (P, 'sy'): K((0, 1), (46, 0.955, 'out'), (96, 0.956)),
         ('spine', 'r'): K((0, 0), (10, 0.04, 'in'), (46, -0.1, 'out'), (96, -0.095)),
-        ('neck', 'r'): K((0, 0), (12, 0.05, 'in'), (46, -0.2, 'out'), (96, -0.19)),
-        ('arm_n', 'r'): K((0, 0), (46, -0.12, 'out'), (96, -0.11)),
-        ('chest', UP): K((0, 0), (46, -24, 'out'), (96, -23)),
-        ('chest', 'r'): K((0, 0), (46, 0.06, 'out'), (96, 0.055)),
-        **{(c, 'r'): K((0, 0), (20 + 3 * i, a * 3, 'out'), (46 + 3 * i, -a * 1.5), (80, a * 0.4), (96, 0)) for i, (c, a, ph) in enumerate(CHARMS)},
+        ('neck', 'r'): K((0, 0), (12, 0.03, 'in'), (46, -0.1, 'out'), (96, -0.095)),
+        ('arm_f', 'r'): K((0, 0), (46, 0.25, 'out'), (96, 0.24)),
+        ('chest', UP): K((0, 0), (46, -10, 'out'), (96, -9)),   # small: the robe behind it is painted in
+        ('chest', 'r'): K((0, 0), (46, 0.015, 'out'), (96, 0.012)),
     })
     G = 240
     t = {}
     t.update(gl('chest', heat(G, [(40, 0.75), (100, 0.35), (160, 0.8), (210, 0.4)], 0.25)))   # the swirl breathes
-    t.update(gl('v_l', heat(G, [(70, 0.5), (190, 0.5)], 0.1)))
-    t.update(gl('v_r3', heat(G, [(110, 0.5), (220, 0.45)], 0.1)))
-    t.update(gl('body', heat(G, [(80, 0.4), (150, 0.12), (204, 0.45)], 0.06)))                 # the blueprint lines
+    t.update(gl('body', heat(G, [(80, 0.4), (150, 0.12), (204, 0.45)], 0.06)))
     t.update(gl('head', heat(G, [(100, 0.45), (226, 0.45)], 0.08)))
     A['glow'] = dict(frames=G, loop=True, layer='Glow', tracks=t)
     A['glow_still'] = still_of(A, 'glow')
     return A
 
 
-ANIMS = {'boss_105': lambda: architect(False), 'boss_105_burning': lambda: architect(True), 'boss_105_foundry': foundry,
+ANIMS = {'boss_105': architect_v3, 'boss_105_burning': burning_v3, 'boss_105_foundry': foundry,
          'boss_105_construct': construct, 'boss_105_frame': frame, 'boss_105_siege': siege, 'boss_105_vault': vault,
          'boss_105_oracle': oracle, 'boss_105_reliquary': reliquary}
 
 
 def anims(cid):
     A = ANIMS[cid]()
-    if cid != 'boss_105_oracle':   # the Oracle floats: its bob is its own; every other foot line stays put
-        flatten(A, FIG_H[cid])
+    flatten(A, FIG_H[cid])   # W1570: the new Oracle stands too: no foot line moves
     return A

@@ -53,197 +53,186 @@ def circle(c, r, n=48):
 
 
 RIGS = {
+    # W1570: the owner's Midjourney painting (2026-12-20), full body, feet on the canvas: no fade. The compass raised in
+    # his near hand toward the hunter, the far hand open; the drafting tools hang at his belt (they stay on the body)
     'boss_105': dict(
-        fade=True,
-        islands=False,   # the ring's thin arcs between the tools stay on the body, whole
         parts={
-            # the near arm: the forearm out of the sleeve, the hand, the compass (its two legs, not the cloth between)
-            'arm_n': [(300, 392), (316, 425), (286, 455), (242, 478), (224, 500), (210, 540), (198, 584), (220, 584), (220, 614), (204, 616),
-                      (254, 800), (242, 816), (222, 814), (180, 652), (168, 618), (150, 618), (140, 652), (122, 814), (98, 814), (104, 760),
-                      (126, 614), (104, 614), (104, 584), (130, 582), (140, 540), (115, 530), (80, 541), (84, 500), (126, 465), (192, 442),
-                      (252, 410), (282, 385)],
-            # the far arm: the forearm out of the sleeve, the raised hand
-            'arm_f': [(664, 336), (682, 300), (698, 252), (704, 214), (712, 180), (734, 160), (760, 142), (800, 138), (818, 150), (802, 190),
-                      (782, 216), (754, 242), (732, 282), (720, 322), (706, 346)],
-            # the tower with its whole halo, down between the fingers (the fingers go to arm_f first): a halo cut in two
-            # opens a dark seam when the tower floats
-            'tower': [(667, 0), (832, 0), (832, 205), (667, 205)],
-            'tools_l': [(203, 112), (290, 58), (348, 53), (352, 100), (302, 146), (288, 224), (258, 228), (210, 200), (200, 150)],
-            'tools_r': [(566, 84), (664, 96), (664, 142), (642, 144), (620, 142), (566, 124)],
-            'pend': [(612, 137), (644, 137), (650, 238), (602, 238)],
-            'head': [(408, 60), (425, 20), (455, 4), (500, 4), (525, 24), (535, 70), (532, 130), (522, 170), (505, 198), (475, 212), (445, 200),
-                     (425, 175), (410, 130)],
-        },
-        priority=['arm_n', 'arm_f', 'tower', 'tools_l', 'pend', 'tools_r', 'head'],
-        fill=['arm_n', 'arm_f', 'head', 'tools_l', 'tools_r', 'pend', 'tower'],
-        clear={'tools_l': None, 'tools_r': None, 'pend': None, 'tower': None, 'arm_f': [(640, 0), (900, 0), (900, 300), (640, 300)]},
-        refill=['arm_n', 'head'],
-        give=[('arm_f', 'tower', 236, [(690, 100), (840, 100), (840, 205), (690, 205)])],
-        pivot={'arm_n': (290, 410), 'arm_f': (695, 325), 'tower': (740, 150), 'tools_l': (280, 140), 'tools_r': (615, 112),
-               'pend': (628, 138), 'head': (470, 212), 'body': (450, 560)},
-        glow=['body', 'arm_n', 'arm_f', 'tower', 'tools_l', 'tools_r', 'pend', 'head'],
-        kinds={'body': ['lines'], 'tools_l': ['metal'], 'tools_r': ['metal'], 'pend': ['metal'], 'tower': ['lines'], 'arm_n': ['lines', 'metal']},
-    ),
-    'boss_105_burning': dict(
-        fade=True,
-        islands=False,
-        parts={
-            'arm_n': [(300, 392), (316, 425), (286, 452), (240, 470), (226, 496), (214, 540), (200, 584), (222, 584), (222, 614), (206, 616),
-                      (256, 800), (244, 816), (224, 814), (182, 652), (170, 618), (152, 618), (142, 652), (124, 814), (100, 814), (106, 760),
-                      (128, 614), (106, 614), (106, 584), (132, 582), (142, 540), (118, 528), (104, 500), (122, 452), (160, 430), (210, 425),
-                      (255, 405), (284, 390)],
-            'arm_f': [(640, 360), (660, 320), (690, 280), (705, 240), (712, 190), (730, 150), (760, 135), (800, 138), (815, 155), (800, 200),
-                      (782, 225), (758, 252), (740, 290), (720, 330), (700, 360), (672, 372)],
-            'tools_l': [(198, 112), (290, 48), (344, 44), (350, 100), (302, 146), (290, 226), (258, 230), (206, 204), (195, 150)],
-            'tools_r': [(564, 80), (666, 92), (666, 140), (644, 142), (620, 140), (564, 124)],
-            'pend': [(610, 134), (646, 134), (652, 236), (600, 236)],
-            'head': [(402, 60), (420, 18), (455, 0), (505, 0), (535, 22), (545, 70), (538, 130), (526, 172), (508, 200), (475, 214), (445, 202),
-                     (424, 176), (406, 130)],
-        },
-        priority=['arm_n', 'arm_f', 'tools_l', 'pend', 'tools_r', 'head'],
-        fill=['arm_n', 'arm_f', 'head', 'tools_l', 'tools_r', 'pend'],
-        clear={'tools_l': None, 'tools_r': None, 'pend': None, 'arm_f': [(640, 0), (900, 0), (900, 300), (640, 300)],
-               'head': [(396, 0), (570, 0), (570, 104), (396, 104)]},
-        refill=['arm_n', 'head'],
-        pivot={'arm_n': (290, 405), 'arm_f': (680, 350), 'tools_l': (280, 140), 'tools_r': (615, 110), 'pend': (628, 136),
-               'head': (472, 214), 'body': (450, 560)},
-        glow=['body', 'arm_n', 'arm_f', 'tools_l', 'tools_r', 'pend', 'head'],
-        dark=['body', 'head'],
-        kinds=['fire'],
-    ),
-    'boss_105_foundry': dict(
-        parts={
-            # the molten stream from the crucible's lip into the first mold (its foot stays in the mold)
-            'pour': [(148, 522), (206, 522), (202, 600), (200, 702), (148, 702), (152, 600)],
-            # the crucible, its handle and hook, the gauntlet gripping it
-            'bucket': [(0, 395), (30, 372), (42, 335), (100, 322), (135, 322), (165, 340), (172, 372), (200, 388), (220, 420), (222, 520),
-                       (200, 562), (150, 602), (70, 602), (20, 566), (0, 525)],
-            'arm_f': [(688, 392), (758, 368), (812, 380), (852, 430), (862, 500), (872, 724), (826, 724), (828, 646), (792, 692), (720, 704),
-                      (668, 692), (656, 620), (686, 560), (688, 480), (678, 432)],
-            'hook_r': [(788, 36), (814, 36), (820, 236), (836, 282), (838, 330), (786, 332), (782, 282), (794, 236)],
-            'head': [(338, 178), (370, 168), (420, 168), (450, 182), (452, 260), (440, 318), (420, 346), (370, 346), (350, 318), (338, 260)],
-        },
-        priority=['pour', 'bucket', 'arm_f', 'hook_r', 'head'],
-        fill=['pour', 'bucket', 'arm_f', 'hook_r', 'head'],
-        refill=['pour', 'bucket'],
-        pivot={'pour': (176, 522), 'bucket': (212, 462), 'arm_f': (752, 400), 'hook_r': (801, 38), 'head': (395, 346), 'body': (455, 600)},
-        glow=['body', 'pour', 'bucket', 'arm_f', 'head'],
-        kinds={'body': ['fire', 'molten', 'lines'], 'pour': ['fire', 'molten'], 'bucket': ['fire', 'molten'], 'arm_f': ['lines'], 'head': ['lines']},
-        # its death: the furnace and the crucible go dark (the pour itself just stops: arch_rigs.py fades it)
-        dark=['body', 'bucket'], dark_kinds=['fire', 'molten'], dark_inner=False,
-    ),
-    'boss_105_construct': dict(
-        parts={
-            'arm_n': [(200, 172), (252, 192), (262, 250), (242, 330), (222, 400), (218, 450), (262, 480), (342, 520), (432, 558), (484, 600),
-                      (474, 700), (484, 802), (462, 808), (400, 762), (300, 702), (200, 622), (158, 562), (162, 482), (140, 472), (108, 452),
-                      (78, 412), (46, 388), (40, 358), (70, 350), (110, 378), (120, 330), (148, 262), (158, 200)],
-            'arm_f': [(678, 148), (730, 138), (762, 180), (792, 260), (832, 330), (838, 390), (852, 430), (848, 472), (826, 508), (788, 508),
-                      (758, 472), (738, 432), (742, 390), (718, 330), (698, 272), (682, 220)],
-            'head': [(518, 30), (544, 4), (592, 4), (618, 30), (618, 100), (606, 150), (586, 176), (550, 182), (528, 152), (518, 100)],
+            # the near arm: the sleeve from the cape's shoulder, the gloved hand and the whole compass it holds up
+            'arm_n': [(0, 0), (172, 0), (172, 70), (112, 72), (84, 80), (110, 100), (148, 118), (156, 124), (156, 168), (120, 165),
+                      (90, 145), (62, 120), (58, 100), (30, 86), (10, 76), (0, 60)],
+            # the far arm: the sleeve from the cape's edge, the open hand
+            'arm_f': [(448, 205), (470, 195), (492, 150), (500, 128), (578, 128), (578, 182), (540, 197), (505, 211), (482, 226),
+                      (455, 248), (448, 252)],
+            'head': [(250, 40), (258, 12), (282, 2), (310, 6), (325, 25), (324, 60), (318, 90), (305, 112), (290, 118), (270, 112),
+                     (262, 98), (258, 70)],
         },
         priority=['arm_n', 'arm_f', 'head'],
         fill=['arm_n', 'arm_f', 'head'],
-        refill=['arm_n', 'arm_f'],
-        pivot={'arm_n': (228, 200), 'arm_f': (708, 170), 'head': (565, 182), 'body': (450, 520)},
-        glow=['body', 'arm_n', 'arm_f', 'head'],
-        kinds=['molten'],
+        clear={'arm_n': [(0, 0), (150, 0), (150, 120), (0, 120)], 'arm_f': [(470, 120), (578, 120), (578, 240), (470, 240)]},
+        refill=['head'],
+        pivot={'arm_n': (158, 146), 'arm_f': (450, 228), 'head': (288, 118), 'body': (290, 600)},
+        glow=['body', 'arm_n', 'head'],
+        kinds={'body': ['lines'], 'arm_n': ['metal'], 'head': ['lines']},
     ),
-    'boss_105_frame': dict(
-        fade=True,
+    # W1570: the owner's painting (2026-12-20): him burning, screaming, both burning claws raised, the robe aflame at
+    # the hem and the sleeves, the gold cracked with fire
+    'boss_105_burning': dict(
         parts={
-            'flame': [(436, 0), (534, 0), (534, 112), (436, 112)],
-            'pd_n': [(170, 150), (198, 104), (260, 86), (302, 94), (332, 140), (332, 210), (312, 250), (270, 256), (220, 236), (174, 206)],
-            'pd_f': [(538, 150), (600, 138), (652, 174), (668, 230), (658, 292), (612, 302), (570, 292), (544, 252)],
-            'arm_n': [(238, 214), (278, 240), (252, 282), (182, 332), (134, 382), (138, 420), (132, 560), (132, 640), (168, 664), (188, 760),
-                      (172, 832), (152, 874), (100, 884), (40, 874), (0, 844), (0, 600), (4, 410), (14, 350), (50, 315), (100, 262), (150, 212),
-                      (190, 190), (220, 200)],
-            'arm_f': [(562, 288), (612, 282), (644, 330), (654, 440), (702, 518), (748, 598), (774, 628), (794, 680), (824, 760), (818, 854),
-                      (760, 864), (700, 834), (668, 760), (672, 690), (688, 652), (648, 602), (598, 542), (568, 492), (558, 420)],
+            'arm_n': [(0, 80), (55, 75), (80, 95), (100, 130), (150, 165), (160, 190), (145, 215), (110, 212), (70, 195), (40, 175), (15, 150),
+                      (0, 125)],
+            'arm_f': [(470, 165), (500, 140), (530, 115), (540, 78), (595, 72), (595, 140), (580, 160), (555, 185), (520, 205), (485, 210),
+                      (468, 195)],
+            'head': [(256, 20), (268, 0), (300, 0), (330, 4), (345, 0), (370, 0), (370, 30), (348, 42), (346, 72), (330, 96), (315, 106), (295, 112),
+                     (275, 105), (262, 80), (254, 50)],
         },
-        priority=['flame', 'pd_n', 'pd_f', 'arm_n', 'arm_f'],
-        fill=['flame', 'arm_n', 'arm_f'],
-        refill=['arm_n', 'arm_f'],
-        pivot={'flame': (486, 114), 'pd_n': (252, 172), 'pd_f': (604, 222), 'arm_n': (256, 236), 'arm_f': (592, 298), 'body': (430, 520)},
-        glow=['body', 'flame', 'arm_n', 'arm_f'],
-        kinds={'body': ['molten', 'lines'], 'flame': ['molten', 'fire'], 'arm_n': ['lines'], 'arm_f': ['lines']},
+        priority=['arm_n', 'arm_f', 'head'],
+        fill=['arm_n', 'arm_f', 'head'],
+        clear={'arm_n': [(0, 60), (110, 60), (110, 200), (0, 200)], 'arm_f': [(500, 60), (595, 60), (595, 200), (500, 200)],
+               'head': [(240, 0), (380, 0), (380, 72), (240, 72)]},
+        refill=['head'],
+        pivot={'arm_n': (150, 190), 'arm_f': (470, 185), 'head': (292, 110), 'body': (297, 560)},
+        glow=['body', 'arm_n', 'arm_f', 'head'],
+        dark=['body', 'head'],
+        kinds=['fire'],
     ),
+    # W1570: the owner's painting (2026-12-20): a furnace on four feet, a crane on its back holding the crucible over its
+    # chimney, the pour falling into it, a gold mask, two heavy mechanical arms
+    'boss_105_foundry': dict(
+        parts={
+            # the molten stream from the crucible's lip down into the chimney
+            'pour': [(298, 120), (318, 120), (318, 158), (302, 158)],
+            # the crucible and the hook it hangs from
+            'bucket': [(256, 62), (275, 60), (290, 56), (310, 72), (325, 92), (330, 112), (318, 135), (300, 140), (280, 145), (268, 140),
+                       (258, 124), (248, 108), (255, 96), (262, 80)],
+            'arm_n': [(0, 500), (60, 495), (120, 520), (170, 560), (215, 600), (225, 660), (200, 710), (150, 730), (90, 720), (50, 690),
+                      (10, 640), (0, 590)],
+            'arm_f': [(482, 530), (520, 535), (560, 560), (593, 600), (593, 660), (570, 700), (548, 752), (515, 748), (492, 712), (482, 660)],
+        },
+        priority=['pour', 'bucket', 'arm_n', 'arm_f'],
+        fill=['pour', 'bucket', 'arm_n', 'arm_f'],
+        clear={'bucket': None, 'pour': None},
+        fill_hull=True,   # the near arm hides a deep stretch of the body that opens onto air
+        pivot={'pour': (308, 120), 'bucket': (286, 58), 'arm_n': (165, 575), 'arm_f': (485, 580), 'body': (300, 600)},
+        glow=['body', 'pour', 'bucket', 'arm_n', 'arm_f'],
+        kinds={'body': ['fire', 'molten', 'lines'], 'pour': ['fire', 'molten'], 'bucket': ['fire', 'molten'], 'arm_n': ['lines'], 'arm_f': ['lines']},
+        dark=['body', 'bucket'], dark_kinds=['fire', 'molten'], dark_inner=False,
+    ),
+    # W1570: the owner's painting (2026-12-20): an iron giant, molten gold cracks, a gold slit mask, the great cleaver
+    # held upright in its near fist, its blade down by the near leg
+    'boss_105_construct': dict(
+        parts={
+            # the near forearm from the elbow, the fist and the whole cleaver
+            'arm_n': [(0, 178), (48, 176), (55, 262), (100, 262), (160, 262), (175, 275), (178, 330), (165, 345), (110, 352), (110, 372),
+                      (150, 400), (160, 470), (170, 560), (230, 590), (232, 640), (200, 700), (186, 790), (214, 866), (160, 894), (90, 890),
+                      (60, 740), (20, 600), (0, 450)],
+            # the far forearm from the elbow and the fist
+            'arm_f': [(455, 340), (520, 325), (560, 330), (585, 360), (570, 410), (545, 425), (540, 470), (500, 478), (455, 465), (440, 420),
+                      (445, 380)],
+            'head': [(300, 30), (308, 8), (325, 0), (345, 6), (353, 28), (352, 70), (345, 95), (325, 102), (305, 95), (300, 70)],
+        },
+        priority=['arm_n', 'arm_f', 'head'],
+        fill=['arm_n', 'arm_f', 'head'],
+        clear={'arm_n': [(0, 150), (165, 150), (165, 900), (0, 900)]},   # left of the leg the cleaver hung over air
+        pivot={'arm_n': (172, 300), 'arm_f': (528, 335), 'head': (326, 100), 'body': (300, 520)},
+        glow=['body', 'arm_n', 'arm_f', 'head'],
+        kinds=['molten', 'lines'],   # the cracks are thin pale gold: 'lines' finds them
+    ),
+    # W1570: the owner's painting (2026-12-20): a headless girder skeleton on stilt legs, a gold halo floating over its
+    # empty collar, both long arms held out, gold claws
+    'boss_105_frame': dict(
+        islands=False,   # the girders are thin: a strut that only touches an arm at one end stays on the body
+        parts={
+            'halo': [(284, 0), (372, 0), (372, 62), (284, 62)],
+            'arm_n': [(232, 104), (262, 134), (240, 152), (192, 228), (100, 272), (62, 316), (0, 318), (0, 204), (32, 202), (94, 238),
+                      (150, 208), (178, 192)],
+            'arm_f': [(386, 124), (410, 132), (452, 226), (542, 298), (600, 298), (642, 322), (642, 402), (590, 398), (540, 344), (448, 272),
+                      (408, 204), (378, 160)],
+        },
+        priority=['halo', 'arm_n', 'arm_f'],
+        fill=['arm_n', 'arm_f'],
+        clear={'halo': None, 'arm_n': None, 'arm_f': None},   # open girders: air behind the arms, nothing painted in
+        pivot={'halo': (328, 32), 'arm_n': (245, 125), 'arm_f': (395, 140), 'body': (322, 520)},
+        glow=['body', 'halo', 'arm_n', 'arm_f'],
+        kinds={'body': ['metal', 'lines'], 'halo': ['metal', 'lines'], 'arm_n': ['metal', 'fire'], 'arm_f': ['metal', 'fire']},
+    ),
+    # W1570: the owner's painting (2026-12-20): him crowned in black-and-gold siege armour, the far arm a huge cannon
+    # raised beside his head (its mouth red-hot, toward us), the near fist hanging
     'boss_105_siege': dict(
         parts={
-            'smoke': [(56, 26), (206, 26), (206, 196), (160, 206), (120, 214), (56, 214)],
-            'cannon': [(52, 250), (98, 200), (160, 212), (240, 242), (300, 278), (380, 318), (440, 368), (500, 398), (530, 430), (548, 470), (532, 542),
-                       (490, 562), (400, 562), (330, 532), (250, 502), (178, 482), (158, 442), (128, 412), (98, 332), (58, 322)],
-            'arm_f': [(598, 248), (650, 198), (700, 228), (738, 168), (790, 156), (834, 172), (848, 220), (822, 302), (782, 352), (742, 402),
-                      (700, 412), (650, 392), (618, 340)],
-            'head': [(414, 40), (450, 4), (512, 0), (556, 30), (562, 90), (542, 142), (512, 162), (470, 162), (440, 142), (420, 100)],
+            'cannon': [(380, 40), (420, 20), (480, 0), (611, 0), (611, 300), (580, 370), (520, 400), (450, 405), (400, 380), (375, 330),
+                       (370, 260), (355, 220), (380, 180), (370, 120)],
+            'arm_n': [(40, 315), (90, 305), (140, 320), (150, 370), (130, 430), (100, 450), (95, 520), (70, 545), (25, 540), (5, 500),
+                      (10, 430), (20, 380)],
+            'head': [(222, 30), (272, 30), (275, 70), (300, 95), (298, 130), (285, 150), (250, 160), (215, 148), (205, 120), (205, 90),
+                     (222, 70)],
         },
-        priority=['smoke', 'cannon', 'arm_f', 'head'],
-        fill=['cannon', 'arm_f', 'head'],
-        refill=['cannon', 'arm_f'],
-        pivot={'smoke': (130, 210), 'cannon': (300, 275), 'arm_f': (622, 282), 'head': (490, 165), 'body': (480, 500)},
+        priority=['cannon', 'arm_n', 'head'],
+        fill=['cannon', 'arm_n', 'head'],
+        clear={'cannon': [(420, 0), (611, 0), (611, 420), (420, 420)], 'arm_n': [(0, 300), (60, 300), (60, 560), (0, 560)],
+               'head': [(200, 0), (300, 0), (300, 80), (200, 80)]},
+        refill=['head'],
+        thin_off=[[(0, 290), (160, 290), (160, 570), (0, 570)], [(395, 220), (480, 220), (480, 420), (395, 420)]],
+        pivot={'cannon': (345, 190), 'arm_n': (100, 318), 'head': (250, 158), 'body': (300, 500)},
         glow=['body', 'cannon', 'head'],
         kinds={'body': ['lines'], 'cannon': ['red', 'fire'], 'head': ['lines']},
     ),
+    # W1570: the owner's painting (2026-12-20): him in pale steel, crowned helm, a gear on his belly, a huge gauntlet
+    # for the near arm, the far fist gripping a tall tower shield (the blueprint of a cathedral on it)
     'boss_105_vault': dict(
-        fade=True,
         parts={
-            'dial': circle((290, 410), 72),
-            'shield': [(486, 238), (560, 208), (640, 176), (700, 146), (762, 206), (808, 250), (812, 330), (802, 500), (810, 720),
-                       (802, 800), (792, 900), (488, 900), (484, 700), (500, 500), (488, 300)],
-            'arm_n': [(78, 300), (150, 288), (192, 330), (196, 420), (182, 520), (162, 600), (122, 700), (112, 782), (60, 792), (14, 762),
-                      (8, 680), (28, 600), (38, 500), (54, 400)],
-            'head': [(244, 40), (290, 4), (370, 0), (420, 30), (446, 100), (440, 160), (410, 200), (370, 226), (310, 226), (270, 200), (250, 140)],
+            'dial': circle((198, 422), 30),
+            # the shield, with the far fist and forearm that grip it
+            'shield': [(345, 60), (400, 0), (450, 0), (500, 70), (543, 120), (543, 640), (520, 720), (470, 830), (420, 862), (378, 832),
+                       (364, 700), (362, 400), (332, 360), (330, 290), (350, 270)],
+            'arm_n': [(10, 318), (90, 312), (112, 340), (142, 470), (136, 522), (100, 548), (60, 548), (28, 522), (4, 450)],
+            'head': [(215, 95), (230, 75), (245, 45), (258, 75), (272, 100), (274, 150), (262, 186), (240, 196), (220, 186), (210, 150)],
         },
         priority=['dial', 'shield', 'arm_n', 'head'],
         fill=['dial', 'shield', 'arm_n', 'head'],
-        refill=['shield', 'arm_n'],
-        pivot={'dial': (290, 410), 'shield': (560, 520), 'arm_n': (130, 310), 'head': (340, 226), 'body': (300, 520)},
+        clear={'shield': [(400, 0), (543, 0), (543, 900), (400, 900)], 'arm_n': [(0, 300), (40, 300), (40, 560), (0, 560)]},
+        refill=['head'],
+        thin_off=[[(320, 250), (400, 250), (400, 880), (320, 880)]],
+        pivot={'dial': (198, 422), 'shield': (440, 500), 'arm_n': (60, 318), 'head': (240, 194), 'body': (240, 520)},
         glow=['body', 'shield', 'head'],
         kinds=['lines'],
     ),
+    # W1570: the owner's painting (2026-12-20): him standing tall in violet-black robes to the floor, a third eye, both
+    # palms open, a violet circle floating over each
     'boss_105_oracle': dict(
-        islands=False,
         parts={
-            'hand_l': [(8, 150), (25, 105), (60, 70), (95, 50), (120, 50), (150, 70), (180, 100), (196, 130), (200, 170), (196, 215), (212, 238),
-                       (206, 262), (186, 266), (162, 258), (140, 240), (120, 280), (105, 294), (90, 270), (55, 255), (25, 225), (10, 190)],
-            'hand_r': [(430, 0), (515, 0), (560, 12), (640, 40), (668, 110), (660, 170), (610, 200), (600, 240), (585, 268), (548, 272), (528, 250),
-                       (520, 215), (505, 180), (490, 130), (484, 80), (430, 72)],
-            'head': [(298, 40), (318, 8), (372, 4), (402, 30), (408, 80), (398, 122), (372, 152), (340, 158), (314, 132), (300, 90)],
-            'sh_a': [(172, 22), (252, 22), (252, 98), (172, 98)],
-            'sh_b': [(16, 248), (88, 248), (92, 398), (42, 398), (16, 332)],
-            'sh_d': [(612, 148), (674, 148), (674, 302), (612, 302)],
-            'sh_c': [(22, 548), (52, 548), (52, 690), (98, 690), (98, 752), (48, 752), (48, 628), (22, 628)],
-            'sh_e': [(492, 712), (552, 712), (600, 698), (600, 792), (492, 792)],
+            'ring_l': [(0, 252), (58, 252), (58, 302), (0, 302)],
+            'ring_r': [(515, 260), (578, 260), (578, 310), (515, 310)],
+            'hand_l': [(0, 308), (30, 310), (60, 318), (80, 330), (74, 356), (50, 370), (15, 372), (0, 364)],
+            'hand_r': [(510, 330), (524, 316), (560, 312), (588, 316), (588, 370), (555, 374), (518, 362)],
+            'head': [(250, 40), (262, 10), (285, 0), (305, 5), (318, 30), (318, 70), (310, 92), (292, 102), (272, 96), (258, 75)],
         },
-        priority=['hand_l', 'hand_r', 'head', 'sh_a', 'sh_b', 'sh_c', 'sh_d', 'sh_e'],
+        priority=['ring_l', 'ring_r', 'hand_l', 'hand_r', 'head'],
         fill=['hand_l', 'hand_r', 'head'],
-        refill=['hand_l', 'hand_r'],
-        pivot={'hand_l': (190, 250), 'hand_r': (552, 262), 'head': (350, 160), 'sh_a': (212, 60), 'sh_b': (52, 320), 'sh_c': (60, 650), 'sh_d': (642, 225),
-               'sh_e': (543, 740), 'body': (345, 520)},
-        glow=['body', 'hand_l', 'hand_r', 'head'],
-        kinds={'body': ['violet'], 'hand_l': ['violet'], 'hand_r': ['violet', 'lines'], 'head': ['violet', 'lines']},   # the far circle is pale gold
+        clear={'ring_l': None, 'ring_r': None, 'hand_l': [(0, 300), (55, 300), (55, 380), (0, 380)],
+               'hand_r': [(530, 300), (588, 300), (588, 380), (530, 380)]},
+        refill=['head'],
+        pivot={'ring_l': (28, 278), 'ring_r': (546, 285), 'hand_l': (70, 340), 'hand_r': (516, 342), 'head': (288, 100), 'body': (290, 520)},
+        glow=['body', 'ring_l', 'ring_r', 'head'],
+        kinds=['violet'],
     ),
+    # W1570: the owner's painting (2026-12-20): him crowned, in gold-and-black robes to the floor, an open gold chest held
+    # out on his near hand (a green-and-violet swirl inside), the far hand open
     'boss_105_reliquary': dict(
-        fade=True,
         parts={
-            'v_r1': [(634, 485), (644, 485), (646, 520), (655, 535), (652, 565), (628, 565), (624, 535), (632, 520)],
-            'v_r2': [(660, 485), (672, 485), (674, 540), (688, 560), (686, 594), (656, 596), (652, 565), (662, 540)],
-            'v_r3': [(704, 466), (718, 466), (720, 520), (724, 530), (722, 588), (702, 588), (702, 530), (706, 520)],
-            'v_m': [(482, 448), (492, 448), (496, 505), (502, 520), (500, 582), (478, 584), (478, 520), (484, 505)],
-            'chest': [(428, 250), (448, 212), (600, 204), (660, 208), (700, 202), (738, 224), (732, 300), (762, 380), (762, 442), (742, 492),
-                      (560, 502), (470, 482), (440, 422), (440, 340)],
-            'v_l': [(372, 500), (392, 460), (406, 460), (400, 520), (390, 545), (400, 560), (398, 600), (380, 613), (352, 613), (336, 597), (322, 586), (325, 555), (338, 520), (355, 505)],
-            'arm_n': [(98, 394), (128, 356), (170, 378), (230, 398), (292, 398), (302, 440), (262, 472), (210, 472), (160, 462), (118, 442)],
-            'head': [(404, 60), (420, 24), (450, 4), (500, 4), (525, 24), (536, 70), (530, 130), (520, 170), (495, 200), (465, 206), (440, 190),
-                     (420, 160), (410, 120)],
+            # the chest and the hand under it
+            'chest': [(25, 210), (60, 205), (180, 205), (200, 215), (215, 250), (220, 320), (222, 380), (210, 400), (160, 415), (60, 410),
+                      (10, 400), (5, 380), (15, 320), (25, 280)],
+            'arm_f': [(340, 250), (360, 235), (395, 225), (412, 232), (405, 270), (385, 290), (355, 292), (340, 280)],
+            'head': [(185, 10), (225, 10), (238, 40), (242, 90), (235, 125), (215, 140), (195, 138), (180, 115), (175, 70)],
         },
-        priority=['v_r1', 'v_r2', 'v_r3', 'v_m', 'chest', 'v_l', 'arm_n', 'head'],
-        fill=['v_r1', 'v_r2', 'v_r3', 'v_m', 'chest', 'v_l', 'arm_n', 'head'],
-        refill=['chest', 'v_l', 'v_m', 'v_r1', 'v_r2', 'v_r3', 'arm_n', 'head'],
-        pivot={'v_r1': (639, 487), 'v_r2': (666, 487), 'v_r3': (711, 468), 'v_m': (487, 450), 'chest': (590, 470), 'v_l': (399, 462),
-               'arm_n': (292, 425), 'head': (470, 206), 'body': (450, 560)},
-        glow=['body', 'chest', 'v_l', 'v_r2', 'v_r3', 'head'],
-        kinds={'body': ['lines'], 'chest': ['green', 'violet'], 'v_l': ['violet', 'green'], 'v_r2': ['violet', 'green'], 'v_r3': ['violet', 'green'],
-               'head': ['lines']},
+        priority=['chest', 'arm_f', 'head'],
+        fill=['chest', 'arm_f', 'head'],
+        fill_hull=True,   # the chest hides a deep stretch of the robe
+        clear={'chest': [(0, 190), (100, 190), (100, 420), (0, 420)], 'arm_f': [(370, 210), (449, 210), (449, 300), (370, 300)]},
+        refill=['head'],
+        pivot={'chest': (110, 400), 'arm_f': (345, 270), 'head': (212, 138), 'body': (225, 560)},
+        glow=['body', 'chest', 'head'],
+        kinds={'body': ['lines'], 'chest': ['green', 'violet'], 'head': ['lines']},
     ),
 }
 
@@ -438,6 +427,14 @@ def cut(cid):
                     cv2.fillPoly(lim, [np.array(poly, np.int32)], 1)
                     pm &= lim > 0
                 arr[pm, 3] = 0
+            # W1570: `thin_off` [polygons] — inside them, the thin outline scraps a cut part left on the body (they would float
+            # when the part moves): whatever a 7 px opening wipes out goes, the body's own thick edge stays
+            for poly in cfg.get('thin_off') or ():
+                lim = SL.poly_mask((H, W), poly)
+                solid = (arr[..., 3] > 8).astype(np.uint8)
+                kept = cv2.dilate(cv2.morphologyEx(solid, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (7, 7))),
+                                  cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (3, 3)))
+                arr[lim & (solid > 0) & (kept == 0), 3] = 0
             # `refill` — parts over painted cloth (the compass over the cape): the paint behind them painted in again
             # from the cloth right round them only (a small reach: the thin legs leave thin strips, not a smear)
             for rp in cfg.get('refill') or ():

@@ -2,7 +2,7 @@
   "character": "boss_105_oracle",
   "source": "assets/arena/boss_105_oracle.webp",
   "size": [
-    689,
+    588,
     900
   ],
   "ext": 0,
@@ -10,29 +10,26 @@
   "order_back_to_front": [
     "body",
     "gl_body",
-    "sh_e",
-    "sh_d",
-    "sh_c",
-    "sh_b",
-    "sh_a",
     "head",
     "gl_head",
     "hand_r",
-    "gl_hand_r",
     "hand_l",
-    "gl_hand_l"
+    "ring_r",
+    "gl_ring_r",
+    "ring_l",
+    "gl_ring_l"
   ],
   "layers": {
     "body": {
       "file": "body.png",
       "box": {
-        "x0": 0,
-        "x1": 687,
-        "y0": 18,
+        "x0": 49,
+        "x1": 539,
+        "y0": 52,
         "y1": 899
       },
       "pivot": [
-        345,
+        290,
         520
       ],
       "parent": null
@@ -40,168 +37,126 @@
     "gl_body": {
       "file": "gl_body.png",
       "box": {
-        "x0": 50,
-        "x1": 643,
-        "y0": 141,
-        "y1": 857
+        "x0": 54,
+        "x1": 519,
+        "y0": 90,
+        "y1": 873
       },
       "pivot": [
-        345,
+        290,
         520
-      ],
-      "parent": null
-    },
-    "sh_e": {
-      "file": "sh_e.png",
-      "box": {
-        "x0": 470,
-        "x1": 590,
-        "y0": 702,
-        "y1": 784
-      },
-      "pivot": [
-        543,
-        740
-      ],
-      "parent": null
-    },
-    "sh_d": {
-      "file": "sh_d.png",
-      "box": {
-        "x0": 603,
-        "x1": 688,
-        "y0": 137,
-        "y1": 311
-      },
-      "pivot": [
-        642,
-        225
-      ],
-      "parent": null
-    },
-    "sh_c": {
-      "file": "sh_c.png",
-      "box": {
-        "x0": 25,
-        "x1": 98,
-        "y0": 538,
-        "y1": 744
-      },
-      "pivot": [
-        60,
-        650
-      ],
-      "parent": null
-    },
-    "sh_b": {
-      "file": "sh_b.png",
-      "box": {
-        "x0": 22,
-        "x1": 98,
-        "y0": 242,
-        "y1": 386
-      },
-      "pivot": [
-        52,
-        320
-      ],
-      "parent": null
-    },
-    "sh_a": {
-      "file": "sh_a.png",
-      "box": {
-        "x0": 176,
-        "x1": 266,
-        "y0": 25,
-        "y1": 112
-      },
-      "pivot": [
-        212,
-        60
       ],
       "parent": null
     },
     "head": {
       "file": "head.png",
       "box": {
-        "x0": 301,
-        "x1": 408,
-        "y0": 11,
-        "y1": 158
+        "x0": 255,
+        "x1": 318,
+        "y0": 2,
+        "y1": 102
       },
       "pivot": [
-        350,
-        160
+        288,
+        100
       ],
       "parent": null
     },
     "gl_head": {
       "file": "gl_head.png",
       "box": {
-        "x0": 302,
-        "x1": 408,
-        "y0": 13,
-        "y1": 151
+        "x0": 267,
+        "x1": 315,
+        "y0": 32,
+        "y1": 86
       },
       "pivot": [
-        350,
-        160
+        288,
+        100
       ],
       "parent": null
     },
     "hand_r": {
       "file": "hand_r.png",
       "box": {
-        "x0": 415,
-        "x1": 678,
-        "y0": 0,
-        "y1": 272
+        "x0": 510,
+        "x1": 577,
+        "y0": 313,
+        "y1": 368
       },
       "pivot": [
-        552,
-        262
-      ],
-      "parent": null
-    },
-    "gl_hand_r": {
-      "file": "gl_hand_r.png",
-      "box": {
-        "x0": 440,
-        "x1": 670,
-        "y0": 0,
-        "y1": 272
-      },
-      "pivot": [
-        552,
-        262
+        516,
+        342
       ],
       "parent": null
     },
     "hand_l": {
       "file": "hand_l.png",
       "box": {
-        "x0": 10,
-        "x1": 217,
-        "y0": 58,
-        "y1": 297
+        "x0": 0,
+        "x1": 80,
+        "y0": 312,
+        "y1": 370
       },
       "pivot": [
-        190,
-        250
+        70,
+        340
       ],
       "parent": null
     },
-    "gl_hand_l": {
-      "file": "gl_hand_l.png",
+    "ring_r": {
+      "file": "ring_r.png",
       "box": {
-        "x0": 10,
-        "x1": 212,
-        "y0": 58,
-        "y1": 283
+        "x0": 519,
+        "x1": 572,
+        "y0": 264,
+        "y1": 307
       },
       "pivot": [
-        190,
-        250
+        546,
+        285
+      ],
+      "parent": null
+    },
+    "gl_ring_r": {
+      "file": "gl_ring_r.png",
+      "box": {
+        "x0": 519,
+        "x1": 572,
+        "y0": 264,
+        "y1": 307
+      },
+      "pivot": [
+        546,
+        285
+      ],
+      "parent": null
+    },
+    "ring_l": {
+      "file": "ring_l.png",
+      "box": {
+        "x0": 4,
+        "x1": 55,
+        "y0": 256,
+        "y1": 300
+      },
+      "pivot": [
+        28,
+        278
+      ],
+      "parent": null
+    },
+    "gl_ring_l": {
+      "file": "gl_ring_l.png",
+      "box": {
+        "x0": 4,
+        "x1": 55,
+        "y0": 256,
+        "y1": 300
+      },
+      "pivot": [
+        28,
+        278
       ],
       "parent": null
     }

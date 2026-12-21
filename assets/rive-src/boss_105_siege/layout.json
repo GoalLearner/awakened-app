@@ -2,8 +2,8 @@
   "character": "boss_105_siege",
   "source": "assets/arena/boss_105_siege.webp",
   "size": [
-    900,
-    851
+    611,
+    900
   ],
   "ext": 0,
   "fade": false,
@@ -12,22 +12,21 @@
     "gl_body",
     "head",
     "gl_head",
-    "arm_f",
+    "arm_n",
     "cannon",
-    "gl_cannon",
-    "smoke"
+    "gl_cannon"
   ],
   "layers": {
     "body": {
       "file": "body.png",
       "box": {
-        "x0": 0,
-        "x1": 899,
-        "y0": 38,
-        "y1": 850
+        "x0": 15,
+        "x1": 569,
+        "y0": 75,
+        "y1": 899
       },
       "pivot": [
-        480,
+        300,
         500
       ],
       "parent": null
@@ -35,13 +34,13 @@
     "gl_body": {
       "file": "gl_body.png",
       "box": {
-        "x0": 232,
-        "x1": 842,
-        "y0": 38,
-        "y1": 838
+        "x0": 39,
+        "x1": 568,
+        "y0": 90,
+        "y1": 841
       },
       "pivot": [
-        480,
+        300,
         500
       ],
       "parent": null
@@ -49,84 +48,70 @@
     "head": {
       "file": "head.png",
       "box": {
-        "x0": 392,
-        "x1": 578,
-        "y0": 0,
-        "y1": 162
+        "x0": 205,
+        "x1": 299,
+        "y0": 34,
+        "y1": 160
       },
       "pivot": [
-        490,
-        165
+        250,
+        158
       ],
       "parent": null
     },
     "gl_head": {
       "file": "gl_head.png",
       "box": {
-        "x0": 406,
-        "x1": 558,
-        "y0": 1,
-        "y1": 162
+        "x0": 209,
+        "x1": 299,
+        "y0": 35,
+        "y1": 159
       },
       "pivot": [
-        490,
-        165
+        250,
+        158
       ],
       "parent": null
     },
-    "arm_f": {
-      "file": "arm_f.png",
+    "arm_n": {
+      "file": "arm_n.png",
       "box": {
-        "x0": 598,
-        "x1": 846,
-        "y0": 162,
-        "y1": 412
+        "x0": 0,
+        "x1": 150,
+        "y0": 310,
+        "y1": 547
       },
       "pivot": [
-        622,
-        282
+        100,
+        318
       ],
       "parent": null
     },
     "cannon": {
       "file": "cannon.png",
       "box": {
-        "x0": 50,
-        "x1": 548,
-        "y0": 210,
-        "y1": 586
+        "x0": 355,
+        "x1": 610,
+        "y0": 0,
+        "y1": 404
       },
       "pivot": [
-        300,
-        275
+        345,
+        190
       ],
       "parent": null
     },
     "gl_cannon": {
       "file": "gl_cannon.png",
       "box": {
-        "x0": 53,
-        "x1": 539,
-        "y0": 210,
-        "y1": 556
+        "x0": 362,
+        "x1": 610,
+        "y0": 0,
+        "y1": 403
       },
       "pivot": [
-        300,
-        275
-      ],
-      "parent": null
-    },
-    "smoke": {
-      "file": "smoke.png",
-      "box": {
-        "x0": 51,
-        "x1": 202,
-        "y0": 29,
-        "y1": 273
-      },
-      "pivot": [
-        130,
-        210
+        345,
+        190
       ],
       "parent": null
     }

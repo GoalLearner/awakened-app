@@ -2,11 +2,11 @@
   "character": "boss_105_burning",
   "source": "assets/arena/boss_105_burning.webp",
   "size": [
-    900,
-    867
+    595,
+    900
   ],
   "ext": 0,
-  "fade": true,
+  "fade": false,
   "order_back_to_front": [
     "body",
     "dk_body",
@@ -14,12 +14,6 @@
     "head",
     "dk_head",
     "gl_head",
-    "tools_r",
-    "gl_tools_r",
-    "pend",
-    "gl_pend",
-    "tools_l",
-    "gl_tools_l",
     "arm_f",
     "gl_arm_f",
     "arm_n",
@@ -29,13 +23,13 @@
     "body": {
       "file": "body.png",
       "box": {
-        "x0": 0,
-        "x1": 861,
-        "y0": 29,
-        "y1": 860
+        "x0": 57,
+        "x1": 585,
+        "y0": 59,
+        "y1": 899
       },
       "pivot": [
-        450,
+        297,
         560
       ],
       "parent": null
@@ -43,13 +37,13 @@
     "dk_body": {
       "file": "dk_body.png",
       "box": {
-        "x0": 102,
-        "x1": 844,
-        "y0": 86,
-        "y1": 834
+        "x0": 66,
+        "x1": 581,
+        "y0": 83,
+        "y1": 899
       },
       "pivot": [
-        450,
+        297,
         560
       ],
       "parent": null
@@ -57,13 +51,13 @@
     "gl_body": {
       "file": "gl_body.png",
       "box": {
-        "x0": 0,
-        "x1": 847,
-        "y0": 30,
-        "y1": 860
+        "x0": 66,
+        "x1": 581,
+        "y0": 66,
+        "y1": 899
       },
       "pivot": [
-        450,
+        297,
         560
       ],
       "parent": null
@@ -71,182 +65,98 @@
     "head": {
       "file": "head.png",
       "box": {
-        "x0": 394,
-        "x1": 556,
+        "x0": 258,
+        "x1": 367,
         "y0": 0,
-        "y1": 214
+        "y1": 112
       },
       "pivot": [
-        472,
-        214
+        292,
+        110
       ],
       "parent": null
     },
     "dk_head": {
       "file": "dk_head.png",
       "box": {
-        "x0": 404,
-        "x1": 531,
-        "y0": 5,
-        "y1": 204
+        "x0": 267,
+        "x1": 329,
+        "y0": 11,
+        "y1": 110
       },
       "pivot": [
-        472,
-        214
+        292,
+        110
       ],
       "parent": null
     },
     "gl_head": {
       "file": "gl_head.png",
       "box": {
-        "x0": 403,
-        "x1": 550,
-        "y0": 3,
-        "y1": 211
+        "x0": 269,
+        "x1": 362,
+        "y0": 5,
+        "y1": 111
       },
       "pivot": [
-        472,
-        214
-      ],
-      "parent": null
-    },
-    "tools_r": {
-      "file": "tools_r.png",
-      "box": {
-        "x0": 564,
-        "x1": 666,
-        "y0": 81,
-        "y1": 142
-      },
-      "pivot": [
-        615,
+        292,
         110
-      ],
-      "parent": null
-    },
-    "gl_tools_r": {
-      "file": "gl_tools_r.png",
-      "box": {
-        "x0": 564,
-        "x1": 666,
-        "y0": 81,
-        "y1": 142
-      },
-      "pivot": [
-        615,
-        110
-      ],
-      "parent": null
-    },
-    "pend": {
-      "file": "pend.png",
-      "box": {
-        "x0": 588,
-        "x1": 677,
-        "y0": 107,
-        "y1": 229
-      },
-      "pivot": [
-        628,
-        136
-      ],
-      "parent": null
-    },
-    "gl_pend": {
-      "file": "gl_pend.png",
-      "box": {
-        "x0": 604,
-        "x1": 676,
-        "y0": 107,
-        "y1": 228
-      },
-      "pivot": [
-        628,
-        136
-      ],
-      "parent": null
-    },
-    "tools_l": {
-      "file": "tools_l.png",
-      "box": {
-        "x0": 197,
-        "x1": 354,
-        "y0": 50,
-        "y1": 219
-      },
-      "pivot": [
-        280,
-        140
-      ],
-      "parent": null
-    },
-    "gl_tools_l": {
-      "file": "gl_tools_l.png",
-      "box": {
-        "x0": 197,
-        "x1": 350,
-        "y0": 51,
-        "y1": 218
-      },
-      "pivot": [
-        280,
-        140
       ],
       "parent": null
     },
     "arm_f": {
       "file": "arm_f.png",
       "box": {
-        "x0": 640,
-        "x1": 813,
-        "y0": 131,
-        "y1": 372
+        "x0": 468,
+        "x1": 594,
+        "y0": 58,
+        "y1": 221
       },
       "pivot": [
-        680,
-        350
+        470,
+        185
       ],
       "parent": null
     },
     "gl_arm_f": {
       "file": "gl_arm_f.png",
       "box": {
-        "x0": 645,
-        "x1": 809,
-        "y0": 136,
-        "y1": 368
+        "x0": 468,
+        "x1": 593,
+        "y0": 58,
+        "y1": 208
       },
       "pivot": [
-        680,
-        350
+        470,
+        185
       ],
       "parent": null
     },
     "arm_n": {
       "file": "arm_n.png",
       "box": {
-        "x0": 100,
-        "x1": 316,
-        "y0": 390,
-        "y1": 816
+        "x0": 0,
+        "x1": 160,
+        "y0": 76,
+        "y1": 215
       },
       "pivot": [
-        290,
-        405
+        150,
+        190
       ],
       "parent": null
     },
     "gl_arm_n": {
       "file": "gl_arm_n.png",
       "box": {
-        "x0": 105,
-        "x1": 300,
-        "y0": 390,
-        "y1": 815
+        "x0": 0,
+        "x1": 152,
+        "y0": 76,
+        "y1": 215
       },
       "pivot": [
-        290,
-        405
+        150,
+        190
       ],
       "parent": null
     }

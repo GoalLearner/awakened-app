@@ -248,3 +248,13 @@ tower), `refill` (colour and cover painted in from the cloth right round a part,
   on a dark ground: no tearing; what is left is soft paint-in where a part moves off the body (behind the compass, the
   cannon, the Vault's shield when it drops), kept small by keeping those moves small.
 - Not measured yet: the steady-state fps of these rigs in game (as 104's), and the iPhone.
+
+## Floor 105, the owner's new art (2026-12-20, W1570)
+All nine floor 105 rigs re-cut and re-rigged from the owner's Midjourney paintings (originals in art-originals/f105-mj,
+gitignored): the Architect, the Foundry, the Construct, the Frame, the Siege, Vault, Oracle and Reliquary Crowns, and
+Burning. Each 900 tall; the paintings in assets/arena replaced to match. New in split_arch.py: `thin_off` (drops thin
+outline scraps). The Oracle now stands (no float, flattened like the rest); his rings replace the shards. The
+Reliquary's charms are gone (not in the painting). Burning keeps GLOW_BURN and its dk_ char layers.
+Published 9 (Cadet plan, 500 a month); each verified 0 errors / 0 warnings, 0 splash markers.
+Checks: ascent-floor-105-rive.spec.ts 4/4, ascent-floor-105.spec.ts 4/4, phone-size run through all three acts
+with real WebGL, no errors.
