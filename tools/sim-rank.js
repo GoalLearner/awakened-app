@@ -33,6 +33,8 @@ const CURVES = {
   // existing user can drop a rank. Only A/S/S+ lowered; the already-fast
   // early game (D/C/B) is left exactly as-is.
   NEW: { E: 0, D: 100, C: 600, B: 3000, A: 7000, S: 12000, 'S+': 36000 },
+  // W1575 (2026-12-21) — live in app.js RANKS now; every hunter's XP moved with it.
+  W1575: { E: 0, D: 100, C: 1200, B: 4500, A: 9000, S: 16000, 'S+': 48000 },
 };
 const RANK_ORDER = ['E', 'D', 'C', 'B', 'A', 'S', 'S+'];
 

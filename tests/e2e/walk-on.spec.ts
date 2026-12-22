@@ -109,7 +109,7 @@ test('the day\'s 100 already paid: a mark reached pays nothing, and is crossed o
   await expect(steps.locator('.b5[data-hl-id^="walk_on_"].s-won .b5-cut')).toHaveCount(reached);   // crossed off
   await steps.locator('.b5[data-hl-id^="walk_on_"].s-won').first().click();
   await expect(steps.locator('[data-hl-line]')).toContainText('today’s 100 XP is full');
-  expect(await pts(page)).toBe(1000);   // and paid nothing
+  expect(await pts(page)).toBe(1750);   // and paid nothing (1,000 at boot is 1,750 on the new tiers, W1575)
 });
 
 test('an E hunter: The Steel Wolf beaten, 4,000 steps fills both marks', async ({ page }) => {

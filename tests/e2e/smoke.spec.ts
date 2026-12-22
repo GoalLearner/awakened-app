@@ -4463,7 +4463,7 @@ test.describe('AH · One rank-up screen (W941)', () => {
   });
 
   test('D→C adds the class line, the share button and premium; the report opens on tap only', async ({ page }) => {
-    await rankHunter(page, 599);
+    await rankHunter(page, 1199);
     await page.evaluate(tapVow);
     await page.waitForTimeout(1200);
     const r = await page.evaluate(readRank);
@@ -6308,8 +6308,8 @@ test.describe('AW · The rank bar moves on the seal (W963)', () => {
 // ─────────────────────────────────────────────────────────────────────────
 test.describe('AY · Division up (W965)', () => {
   test.use(habitsOn);   // 4.0 — the habit code, switched on
-  // D spans 100-599, so its three divisions are III 100-266, II 267-433,
-  // I 434-599. Seeding 266 puts a custom vow's +1 (or +2 at the weekend)
+  // D spans 100-1,199 (W1575), so its three divisions are III 100-466, II 467-833,
+  // I 834-1,199. Seeding 466 puts a custom vow's +1 (or +2 at the weekend)
   // across the II boundary either way.
   async function hunterAt(page: Page, points: number, seen?: string[]) {
     await freshApp(page);
@@ -6349,7 +6349,7 @@ test.describe('AY · Division up (W965)', () => {
   });
 
   test('crossing into II lights one mark — and the screen WAITS to be tapped', async ({ page }) => {
-    await hunterAt(page, 266);
+    await hunterAt(page, 466);
     await page.locator('#habit-list .habit-item').first().click();
     await expect.poll(() => shown(page), { timeout: 8_000 }).toBe(true);
     // The mark lights at t=1200 — until then the screen correctly still reads
@@ -6372,7 +6372,7 @@ test.describe('AY · Division up (W965)', () => {
   test('the same boundary never fires twice', async ({ page }) => {
     // A W479 compound clawback can drop points back under a boundary that is
     // then re-crossed. The toast could repeat harmlessly; a held screen cannot.
-    await hunterAt(page, 266, ['D:II']);
+    await hunterAt(page, 466, ['D:II']);
     await page.locator('#habit-list .habit-item').first().click();
     await page.waitForTimeout(2_500);
     expect(await shown(page)).toBe(false);
@@ -6380,7 +6380,7 @@ test.describe('AY · Division up (W965)', () => {
 
   test('a whole letter shows the rank screen, never the division screen', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });   // skips the ACK prelude
-    await hunterAt(page, 599);                              // W970: custom +1 clears 600 = C
+    await hunterAt(page, 1199);                             // W970: custom +1 clears 1,200 = C
     await page.locator('#habit-list .habit-item').first().click();
     await expect.poll(
       () => page.evaluate(() => !document.getElementById('rankup-screen')!.classList.contains('hidden')),
@@ -6391,7 +6391,7 @@ test.describe('AY · Division up (W965)', () => {
 
   test('with Reduce Motion the screen still lands, and nothing covers it', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await hunterAt(page, 266);
+    await hunterAt(page, 466);
     await page.locator('#habit-list .habit-item').first().click();
     await expect.poll(() => shown(page), { timeout: 8_000 }).toBe(true);
     // Settle: the fact line is the last thing to arrive (t=1650 + 280ms).
@@ -6430,7 +6430,7 @@ test.describe('AZ · Preview rank celebrations (W966)', () => {
       try {
         if (sessionStorage.getItem('__w966_seeded')) return;
         sessionStorage.setItem('__w966_seeded', '1');
-        localStorage.setItem('hb_points', '3400');                       // B rank
+        localStorage.setItem('hb_points', '5000');                       // B rank
         localStorage.setItem('hb_board_cache_v1', JSON.stringify({ me: { role: r } }));
       } catch (_) {}
     }, [role]);
@@ -6470,7 +6470,7 @@ test.describe('AZ · Preview rank celebrations (W966)', () => {
     await asRole(page, 'owner');
     await page.evaluate(() => (window as any).__previewRankCelebrations());
     await expect.poll(() => div(page).then((x) => x.N), { timeout: 20_000 }).toBe('II');
-    expect((await div(page)).L).toBe('B');          // 3,400 XP is B rank
+    expect((await div(page)).L).toBe('B');          // 5,000 XP is B rank
     expect((await div(page)).lit).toBe(1);
     await page.locator('#divup-screen').click();    // chains straight into the next
     await expect.poll(() => div(page).then((x) => x.N), { timeout: 20_000 }).toBe('I');
@@ -11406,12 +11406,12 @@ test.describe('CC · The Shadow Army drops like a pet (W1035 · W1047)', () => {
   });
 
   test('W1048 — a D-rank hunter with three: two march; the third waits for C rank, then marches without being asked', async ({ page }) => {
-    await army(page, 300, SOLO.slice(0, 3), [SOLO[0]], { slotsSeen: 1 });   // D rank is 100 to 599
+    await army(page, 300, SOLO.slice(0, 3), [SOLO[0]], { slotsSeen: 1 });   // D rank
     await freshApp(page);
     const m = await marchingNow(page);
     expect([m.n, m.slots, m.active]).toEqual([2, 2, SOLO.slice(0, 2)]);
     // C rank: four slots
-    await page.evaluate(() => { localStorage.setItem('hb_points', '700'); });   // C rank starts at 600
+    await page.evaluate(() => { localStorage.setItem('hb_points', '1300'); });   // C rank starts at 1,200
     await page.reload();
     await expect(page.locator('#tab-profile')).toBeVisible({ timeout: 15_000 });
     const c = await marchingNow(page);
@@ -11571,7 +11571,7 @@ test.describe('CF · Weekly step bosses (W1070)', () => {
   const balance = (page: Page) => page.evaluate(() => JSON.parse(localStorage.getItem('hb_souls') || '{}').balance as number);
 
   test('W1070 — a C-rank week of 50,000 brings down E, D and C by itself, once, the lowest first; B, A and S stand', async ({ page }) => {
-    await week(page, { points: 600, daily: { '2026-10-18': 9000, '2026-10-19': 12000, '2026-10-20': 15000, '2026-10-21': 14000 } });
+    await week(page, { points: 1200, daily: { '2026-10-18': 9000, '2026-10-19': 12000, '2026-10-20': 15000, '2026-10-21': 14000 } });
     expect(await page.evaluate(() => (window as any).__weekBoss.steps())).toBe(50000);
     expect(await kills(page)).toEqual([1, 1, 1, 0, 0, 0]);
     const b = await beaten(page);
@@ -11640,7 +11640,7 @@ test.describe('CF · Weekly step bosses (W1070)', () => {
   });
 
   test('W1070 — a week that ended between opens is settled once on the next: last week\'s 70,000 brings all six down for last week', async ({ page }) => {
-    await week(page, { points: 12000, daily: { '2026-10-21': 3000 } });
+    await week(page, { points: 16000, daily: { '2026-10-21': 3000 } });
     expect(await kills(page)).toEqual([0, 0, 0, 0, 0, 0]);
     expect(await page.evaluate(() => localStorage.getItem('hb_week_boss_settled_v1'))).toBe(PREV);   // nothing to settle: stamped
     await page.evaluate(() => {
@@ -11677,7 +11677,7 @@ test.describe('CF · Weekly step bosses (W1070)', () => {
   });
 
   test('W1070 — kept apart: the Ready Hunt never offers a weekly boss, and their relics come from their own gate', async ({ page }) => {
-    await week(page, { points: 600, daily: { '2026-10-21': 1000 } });
+    await week(page, { points: 1200, daily: { '2026-10-21': 1000 } });
     const r = await page.evaluate(async (ids) => {
       const w = window as any, H = w.Health;
       H.isAvailable = () => true;
@@ -11696,7 +11696,7 @@ test.describe('CF · Weekly step bosses (W1070)', () => {
   });
 
   test('W1070 — the card: the week\'s steps instead of a hunt, then Beaten this week', async ({ page }) => {
-    await week(page, { points: 600, daily: { '2026-10-19': 10240, '2026-10-21': 10000 } });   // W1189 — the C week is 28,000
+    await week(page, { points: 1200, daily: { '2026-10-19': 10240, '2026-10-21': 10000 } });   // W1189 — the C week is 28,000
     const card = async () => page.evaluate(() => {
       const w = window as any;
       w.__test_setDungeonRank('C');
@@ -11727,7 +11727,7 @@ test.describe('CF · Weekly step bosses (W1070)', () => {
   }, nights);
 
   test('W1071/W1182/W1497 — a C-rank week of three 7h 15m nights brings the Lullaby Wraith down by itself; a 7.2h night does not count; B, A and S stand', async ({ page }) => {
-    await week(page, { points: 600, sleep: { '2026-10-18': 7.25, '2026-10-19': 7.4, '2026-10-20': 7.2 } });
+    await week(page, { points: 1200, sleep: { '2026-10-18': 7.25, '2026-10-19': 7.4, '2026-10-20': 7.2 } });
     expect(await page.evaluate(() => (window as any).__weekBoss.nights(null, 7.25))).toBe(2);
     expect(await sleepKills(page)).toEqual([0, 0, 0, 0]);
     await setSleep(page, { '2026-10-20': 7.25 });
@@ -11737,7 +11737,7 @@ test.describe('CF · Weekly step bosses (W1070)', () => {
   });
 
   test('W1071 — any nights: last week\'s six 8h nights (with a gap) bring down C, B and A for last week; Saturday night\'s sleep opens the new week', async ({ page }) => {
-    await week(page, { points: 12000 });
+    await week(page, { points: 16000 });
     expect(await page.evaluate(() => localStorage.getItem('hb_week_boss_settled_v1'))).toBe(PREV);
     await setSleep(page, { '2026-10-11': 8, '2026-10-12': 8.5, '2026-10-13': 8, '2026-10-15': 8.1, '2026-10-16': 8, '2026-10-17': 9, '2026-10-18': 8.3 });   // the 14th missed; the 18th is this week
     await page.evaluate(() => localStorage.removeItem('hb_week_boss_settled_v1'));
@@ -11759,7 +11759,7 @@ test.describe('CF · Weekly step bosses (W1070)', () => {
   });
 
   test('W1071 — a morning without the app: the sleep re-read finds Monday\'s night in Apple Health and the Wraith falls', async ({ page }) => {
-    await week(page, { points: 600, sleep: { '2026-10-18': 8.5, '2026-10-20': 6.5, '2026-10-21': 8.3 } });   // W1182 — two 7 h nights; Monday's is the third
+    await week(page, { points: 1200, sleep: { '2026-10-18': 8.5, '2026-10-20': 6.5, '2026-10-21': 8.3 } });   // W1182 — two 7 h nights; Monday's is the third
     expect(await sleepKills(page)).toEqual([0, 0, 0, 0]);
     await page.evaluate(async () => {
       const w = window as any, H = w.Health;
@@ -11775,7 +11775,7 @@ test.describe('CF · Weekly step bosses (W1070)', () => {
   });
 
   test('W1071 — the card counts nights, then Beaten this week; the sheet asks for a wearable', async ({ page }) => {
-    await week(page, { points: 600, sleep: { '2026-10-18': 8, '2026-10-19': 8 } });
+    await week(page, { points: 1200, sleep: { '2026-10-18': 8, '2026-10-19': 8 } });
     const card = async () => page.evaluate(() => {
       const w = window as any;
       w.__test_setDungeonRank('C');
@@ -11798,7 +11798,7 @@ test.describe('CF · Weekly step bosses (W1070)', () => {
   });
   // W1073 — owner 2026-10-17: "make these drop tables solid more drops the better ... include the most covetted s-drops".
   test('W1073 — every weekly boss drops its whole rank, and its S jackpot pays a regalia piece or, one time in ten, a mythic', async ({ page }) => {
-    await week(page, { points: 600 });
+    await week(page, { points: 1200 });
     const r = await page.evaluate(() => {
       const w = window as any;
       const same = w.__weekBoss.pool('the_wayfarer_knight').slice().sort().join() === w.__weekBoss.pool('the_lullaby_wraith').slice().sort().join();

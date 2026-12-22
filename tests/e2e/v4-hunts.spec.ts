@@ -53,7 +53,7 @@ test.describe('a win pays', () => {
     expect(await win(page, 'weekly', 'the_seventh_night', 'S')).toBe(100);           // weekly: its own table, 100 at S, and no day's cap (W1513, was 225)
     expect(await win(page, 'raid', 'the_grinning_god', 'S')).toBe(100);             // W1515 — every won raid: 100 (was 300, once a month)
     expect(await win(page, 'worldgate', 'worldgate', '')).toBe(50);
-    expect(await pts(page)).toBe(40000 + 100 + 100 + 100 + 50);
+    expect(await pts(page)).toBe(52000 + 100 + 100 + 100 + 50);
   });
   test('a boss that takes days pays on top of the 100, solo or co-op; a one-day co-op boss counts toward it', async ({ page }) => {
     await boot(page, { ...NOBONUS, hb_points: '40000' });   // S
@@ -69,9 +69,9 @@ test.describe('a win pays', () => {
     const pay = (share: number, id = 'the_threefold_court') => page.evaluate((a) => (window as any).__v4.payWin('coop', a[1], 'C', '', a[0]), [share, id] as [number, string]);
     expect(await pay(0)).toBe(0);
     expect(await ls(page, 'hb_win_days')).toBe(null);
-    expect(await pts(page)).toBe(1000);
+    expect(await pts(page)).toBe(1750);   // the 1,000 at boot, on the new tiers (W1575)
     expect([await pay(9091 / 13545), await pay(4238 / 13545, 'b'), await pay(216 / 13545, 'c')]).toEqual([17, 8, 1]);   // of 25: a C boss for a C hunter
-    expect(await pts(page)).toBe(1026);
+    expect(await pts(page)).toBe(1776);
     expect((await ls(page, 'hb_win_days'))[key(0)]).toBe(3);
     const share = (me: object, party: object[], extra: object = {}) => page.evaluate((a) => (window as any).__coopMyShare(a), { id: 'i', boss_id: 'the_threefold_court', role: 'partner2', challenger: party[0], partner: party[1], partner2: me, goal_steps: 12000, ...extra });
     expect(await share({ steps: 216 }, [{ steps: 4238, alias: 'a' }, { steps: 9091, alias: 'b' }])).toBeCloseTo(216 / 13545, 5);
@@ -96,7 +96,7 @@ test.describe('a win pays', () => {
     expect(await win(page, 'multi', 'the_patient_flame', 'C')).toBe(30);      // a boss of two days: outside it too
     expect(await win(page, 'daily', 'late', 'C', key(2))).toBe(25);           // won two days ago, claimed now
     expect(await co('the_coursing_dread', 1, key(1))).toBe(25);
-    expect(await pts(page)).toBe(1000 + 100 + 45 + 30 + 50);
+    expect(await pts(page)).toBe(1750 + 100 + 45 + 30 + 50);
     expect((await ls(page, 'hb_win_days'))[key(0)]).toBe(42);
     await page.locator('#tab-habits').dispatchEvent('click');
     await expect(page.locator('[data-hx-xp]')).toHaveText('175');   // the header counts it all: the 100 and the 75 outside it (owner 2026-12-05; W1513, a C week's boss 45)
@@ -107,7 +107,7 @@ test.describe('a win pays', () => {
     // W1515 — owner 2026-12-10: "raid's should always pay 100 xp instead of once per month". Every won raid pays 100; nothing done, nothing paid
     expect([await raid(1), await raid(1), await raid(1), await raid(0)]).toEqual([100, 100, 100, 0]);
     expect(await raid(1, key(40))).toBe(100);
-    expect(await pts(page)).toBe(1000 + 400);
+    expect(await pts(page)).toBe(1750 + 400);
   });
   test('the fortnight before the update pays 300 at most', async ({ page }) => {
     const past: Record<string, string> = {};
@@ -131,15 +131,15 @@ test.describe('a win pays', () => {
     const zero = { STR: 0, VIT: 0, INT: 0, FOCUS: 0, WILL: 0, WLT: 0 };
     expect(await statPts(page)).toEqual(zero);
     await page.evaluate(() => (window as any).__v4.train('defense'));
-    await win(page, 'raid', 'the_grinning_god', 'S');   // 100 (W1513, was 300): 50 to train: 25 to Defense, and 8.33 to each of the three
-    expect(await statPts(page)).toEqual({ ...zero, STR: 8, INT: 33, VIT: 33, FOCUS: 8, WILL: 8 });
+    await win(page, 'raid', 'the_grinning_god', 'S');   // 100 (W1513, was 300): all of it trains (W1575): 50 to Defense, and 16.67 to each of the three
+    expect(await statPts(page)).toEqual({ ...zero, STR: 16, INT: 66, VIT: 66, FOCUS: 16, WILL: 16 });
     await page.evaluate(() => (window as any).__v4.train('balanced'));
-    await win(page, 'raid', 'the_grinning_god', 'S', key(40));   // another month's, Balanced: 16.67 to each (W1513); the parts of a point wait
-    expect(await statPts(page)).toEqual({ STR: 24, VIT: 49, INT: 49, FOCUS: 24, WILL: 24, WLT: 0 });
-    await win(page, 'worldgate', 'worldgate', '');        // 50: 8.33 to each; the parts of a point wait
-    expect(await statPts(page)).toEqual({ STR: 33, VIT: 58, INT: 58, FOCUS: 33, WILL: 33, WLT: 0 });
+    await win(page, 'raid', 'the_grinning_god', 'S', key(40));   // another month's, Balanced: 33.33 to each; the parts of a point wait
+    expect(await statPts(page)).toEqual({ STR: 50, VIT: 100, INT: 100, FOCUS: 50, WILL: 50, WLT: 0 });
+    await win(page, 'worldgate', 'worldgate', '');        // 50: 16.67 to each; the parts of a point wait
+    expect(await statPts(page)).toEqual({ STR: 66, VIT: 116, INT: 116, FOCUS: 66, WILL: 66, WLT: 0 });
     await win(page, 'worldgate', 'worldgate', '');
-    expect(await statPts(page)).toEqual({ STR: 41, VIT: 66, INT: 66, FOCUS: 41, WILL: 41, WLT: 0 });
+    expect(await statPts(page)).toEqual({ STR: 83, VIT: 133, INT: 133, FOCUS: 83, WILL: 83, WLT: 0 });
     expect(await page.evaluate(() => (window as any).__v4.train('nonsense'))).toBe(false);
   });
   test('W1538: a part at 20 passes its share to the other part, so Speed climbs at full speed', async ({ page }) => {
@@ -147,11 +147,11 @@ test.describe('a win pays', () => {
     const st = { STR: { pts: 3956 }, VIT: { pts: 4488 }, INT: { pts: 3353 }, FOCUS: { pts: 5156 }, WILL: { pts: 6650, over: 494 }, WLT: { pts: 2376 } };
     await boot(page, { ...NOBONUS, hb_points: '40000', hb_stats: JSON.stringify(st) });
     await page.evaluate(() => (window as any).__v4.train('balanced'));
-    await win(page, 'raid', 'the_grinning_god', 'S');   // 100: 50 to train, 16.67 to each style; Speed's two shares both go to FOCUS
+    await win(page, 'raid', 'the_grinning_god', 'S');   // 100: 33.33 to each style; Speed's two shares both go to FOCUS
     const s = await ls(page, 'hb_stats');
-    expect(s.FOCUS.pts).toBe(5156 + 33);
+    expect(s.FOCUS.pts).toBe(5156 + 66);
     expect(s.WILL).toEqual({ pts: 6650, over: 494 });   // nothing more lands where Speed's level cannot see it
-    expect([s.STR.pts, s.INT.pts, s.VIT.pts]).toEqual([3956 + 16, 3353 + 16, 4488 + 16]);
+    expect([s.STR.pts, s.INT.pts, s.VIT.pts]).toEqual([3956 + 33, 3353 + 33, 4488 + 33]);
   });
   test('a real hunt pays once: the Wolf, from the steps to the strike', async ({ page }) => {
     await boot(page, { ...NOBONUS, hb_stats: JSON.stringify({ STR: { pts: 0 }, VIT: { pts: 0 }, INT: { pts: 0 }, FOCUS: { pts: 0 }, WILL: { pts: 0 }, WLT: { pts: 6650 } }) });   // Wealth 20, from before 4.0
@@ -238,10 +238,10 @@ test.describe('the switch, once, for a hunter who was here before 4.0', () => {
     expect(await page.evaluate(() => (window as any).__v4.sw())).toBe(false);
   });
   const KEPT = JSON.stringify({ STR: { pts: 980 }, VIT: { pts: 450 }, INT: { pts: 6650, over: 1200 }, FOCUS: { pts: 210 }, WILL: { pts: 840 }, WLT: { pts: 300 } });
-  for (const [had, rank] of [[99, 'E'], [100, 'D'], [600, 'C'], [2999, 'C'], [3000, 'B'], [7000, 'A'], [12000, 'S'], [36000, 'S+']] as [number, string][]) test('a hunter keeps their rank, XP, levels and class: ' + had + ' XP, ' + rank, async ({ page }) => {
+  for (const [had, rank, now] of [[99, 'E', 99], [100, 'D', 100], [600, 'C', 1200], [2999, 'C', 4499], [3000, 'B', 4500], [7000, 'A', 9000], [12000, 'S', 16000], [36000, 'S+', 48000]] as [number, string, number][]) test('a hunter keeps their rank, levels and class, and their place on the new tiers (W1575): ' + had + ' XP, ' + rank, async ({ page }) => {
     await boot(page, { ...NOBONUS, hb_points: String(had), hb_stats: KEPT, hb_class: 'WILL' });
     const read = () => page.evaluate(() => ({ pts: Number(localStorage.getItem('hb_points')), rank: (window as any).__v4Rank(), stats: JSON.parse(localStorage.getItem('hb_stats')!), cls: localStorage.getItem('hb_class') }));
-    const want = { pts: had, rank, cls: expect.stringContaining('WILL'), stats: JSON.parse(KEPT) };
+    const want = { pts: now, rank, cls: expect.stringContaining('WILL'), stats: JSON.parse(KEPT) };
     expect(await read()).toMatchObject(want);
     await page.reload(); await page.waitForFunction(() => !!(window as any).__v4); await page.waitForTimeout(900);
     expect(await read()).toMatchObject(want);
@@ -262,7 +262,7 @@ test.describe('the switch, once, for a hunter who was here before 4.0', () => {
   test('rank, XP, stats, souls and habits are what they were', async ({ page }) => {
     const st = JSON.stringify({ STR: { pts: 3777 }, VIT: { pts: 4309 }, INT: { pts: 3174 }, FOCUS: { pts: 4977 }, WILL: { pts: 6650, over: 315 }, WLT: { pts: 2296 } });
     await boot(page, { ...NOBONUS, hb_points: '34796', hb_stats: st, hb_class: 'WILL' });
-    expect(await pts(page)).toBe(34796);
+    expect(await pts(page)).toBe(46395);   // 34,796 is 95% through S, and so is 46,395 on the new tiers (W1575)
     expect(await ls(page, 'hb_stats')).toEqual(JSON.parse(st));
     expect((await ls(page, 'hb_souls')).balance).toBeGreaterThanOrEqual(500);
     expect((await ls(page, 'hb_habits')).length).toBe(2);
@@ -568,12 +568,12 @@ test.describe('the Hunts tab', () => {
     await expect(page.locator('#xp-strip [data-hx-xp]')).toHaveText('25', { timeout: 3000 });   // and lands in the day's count
     await expect(card.locator('[data-hl-line] .hl-nm')).toHaveText('The Marathon Wraith');   // the line says what it paid
     await expect(card.locator('[data-hl-line]')).toContainText('+25 XP');
-    await expect(card.locator('[data-hl-line] .hl-g [aria-label="+8 Strength"]')).toHaveCount(1);   // every win trains all three, the pick the most
+    await expect(card.locator('[data-hl-line] .hl-g [aria-label="+17 Strength"]')).toHaveCount(1);   // every win trains all three, the pick the most
     await expect(card.locator('[data-hl-line] .hl-g > span')).toHaveCount(3);
     await expect(card.locator('.b5[data-hl-id="the_marathon_wraith"]')).toHaveClass(/\bs-won\b/);
     await expect(card.locator('.b5[data-hl-id="the_marathon_wraith"] .b5-cut')).toHaveCount(1);
     await expect(card.locator('[data-hl-line]')).toContainText('2 ready', { timeout: 7000 });   // four seconds on, it names what is left
-    expect(await pts(page)).toBe(1025);
+    expect(await pts(page)).toBe(1775);
     await expect(page.locator('#rh-sheet.rh-sheet--on')).toHaveCount(0);   // the sheet does not rise over the tab
   });
   test('STRIKE ALL takes every one, and each keeps its own', async ({ page }) => {
@@ -583,7 +583,7 @@ test.describe('the Hunts tab', () => {
     await scan(page);
     await expect(page.locator('.s5-all')).toHaveText('Strike all · 3');   // the Wolf, the Strider, the Wraith
     await page.locator('[data-hx-all]').dispatchEvent('click');
-    await expect.poll(() => pts(page), { timeout: 15_000 }).toBe(1000 + 25 + 13 + 7);   // a C hunter: the Wraith C, the Strider D, the Wolf E
+    await expect.poll(() => pts(page), { timeout: 15_000 }).toBe(1750 + 25 + 13 + 7);   // a C hunter: the Wraith C, the Strider D, the Wolf E
     for (const id of ['the_steel_wolf', 'the_glass_strider', 'the_marathon_wraith']) await expect(page.locator('.b5[data-hl-id="' + id + '"]'), id).toHaveClass(/\bs-won\b/, { timeout: 8000 });
     await expect(page.locator('[data-hx-strike]')).toHaveCount(0, { timeout: 8000 });
     await expect(page.locator('.s5-all')).toHaveCount(0);

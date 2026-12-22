@@ -40860,14 +40860,20 @@
   // No XP earning changed (diffPts / totalPoints unchanged).
   // No dungeon gate code, sub-rank logic, or popup logic touched.
   // Rank-named achievements (awakened/shadow_monarch/the_one) re-synced below.
+  //
+  // W1575 — owner 2026-12-21 ("What if we increase the xp to get to certain tiers instead of xp earned"): boss wins pay a regular
+  // hunter about twice what habits did, so the tiers ask for more and the pay stays. Replayed on 16 regulars' real December days: C in
+  // about a week, B in a month, A in two, S in four (habits: 9, 53, 60 and 128 days). Every hunter keeps their tier and their place
+  // in it: migrateXPToNewThresholds() moves their XP once. Was D 100, C 600, B 3000, A 7000, S 12000, S+ 36000.
+  //   E 0   D 100   C 1200   B 4500   A 9000   S 16000   S+ 48000
   const RANKS = [
     { id: 'E',  label: 'E Rank',  desc: 'Just getting started',                                      min: 0,      max: 99,       next: 100    },
-    { id: 'D',  label: 'D Rank',  desc: 'Building awareness',                                        min: 100,    max: 599,      next: 600    },
-    { id: 'C',  label: 'C Rank',  desc: 'Consistency is forming',                                    min: 600,    max: 2999,     next: 3000   },
-    { id: 'B',  label: 'B Rank',  desc: 'Above average discipline. Most people never get here.',     min: 3000,   max: 6999,     next: 7000   },
-    { id: 'A',  label: 'A Rank',  desc: 'True excellence. This is rare.',                            min: 7000,   max: 11999,    next: 12000  },
-    { id: 'S',  label: 'S Rank',  desc: 'Elite. You have become the habit.',                         min: 12000,  max: 35999,    next: 36000  },
-    { id: 'S+', label: 'S+ Rank', desc: 'Legendary. Less than 1% of humans operate at this level.', min: 36000,  max: Infinity, next: null   },
+    { id: 'D',  label: 'D Rank',  desc: 'Building awareness',                                        min: 100,    max: 1199,     next: 1200   },
+    { id: 'C',  label: 'C Rank',  desc: 'Consistency is forming',                                    min: 1200,   max: 4499,     next: 4500   },
+    { id: 'B',  label: 'B Rank',  desc: 'Above average discipline. Most people never get here.',     min: 4500,   max: 8999,     next: 9000   },
+    { id: 'A',  label: 'A Rank',  desc: 'True excellence. This is rare.',                            min: 9000,   max: 15999,    next: 16000  },
+    { id: 'S',  label: 'S Rank',  desc: 'Elite. You have become the habit.',                         min: 16000,  max: 47999,    next: 48000  },
+    { id: 'S+', label: 'S+ Rank', desc: 'Legendary. Less than 1% of humans operate at this level.', min: 48000,  max: Infinity, next: null   },
   ];
 
   // ── PERSONAL RECORDS (PRs) ───────────────────────────────
@@ -40947,7 +40953,7 @@
       getProgress: c => ({ current: Math.min(c.totalCompletions, 1), target: 1 }) },
     { id: 'centurion',     category: 'rank', icon: '🛡️', name: 'Centurion',
       desc: 'Earn 500 total points', target: 500,
-      getProgress: c => ({ current: Math.min(c.totalPoints, 500), target: 500 }) },
+      getProgress: c => ({ current: Math.min(c.totalPoints - _tierXpAdded(), 500), target: 500 }) },   // W1575 — XP earned, not what the new tiers added
     // v3 Phase 1z.275B-Fix — Rank-named achievement thresholds updated
     // to match the 1z.275B (w153) RANKS curve. Pre-w153 values were
     // C 2500 / A 25000 / S 70000 / S+ 150000 and would have been
@@ -40955,20 +40961,20 @@
     // and Golden Hour (7500) intentionally stay as lifetime XP
     // milestones — neither names a rank.
     { id: 'the_grind',     category: 'rank', icon: '⚡', name: 'The Grind',
-      desc: 'Reach C Rank (600 pts)', target: 600,
-      getProgress: c => ({ current: Math.min(c.totalPoints, 600), target: 600 }) },
+      desc: 'Reach C Rank (1,200 pts)', target: 1200,
+      getProgress: c => ({ current: Math.min(c.totalPoints, 1200), target: 1200 }) },
     { id: 'awakened',      category: 'rank', icon: '💎', name: 'Awakened',
-      desc: 'Reach A Rank (7,000 pts)', target: 7000,
-      getProgress: c => ({ current: Math.min(c.totalPoints, 7000), target: 7000 }) },
+      desc: 'Reach A Rank (9,000 pts)', target: 9000,
+      getProgress: c => ({ current: Math.min(c.totalPoints, 9000), target: 9000 }) },
     { id: 'shadow_monarch',category: 'rank', icon: '🌑', name: 'Shadow Monarch',
-      desc: 'Reach S Rank (12,000 pts)', target: 12000,
-      getProgress: c => ({ current: Math.min(c.totalPoints, 12000), target: 12000 }) },
+      desc: 'Reach S Rank (16,000 pts)', target: 16000,
+      getProgress: c => ({ current: Math.min(c.totalPoints, 16000), target: 16000 }) },
     { id: 'the_one',       category: 'rank', icon: '⭐', name: 'The One',
-      desc: 'Reach S+ Rank (36,000 pts)', target: 36000,
-      getProgress: c => ({ current: Math.min(c.totalPoints, 36000), target: 36000 }) },
+      desc: 'Reach S+ Rank (48,000 pts)', target: 48000,
+      getProgress: c => ({ current: Math.min(c.totalPoints, 48000), target: 48000 }) },
     { id: 'golden_hour',   category: 'rank', icon: '🏆', name: 'Golden Hour',
       desc: 'Earn 7,500 lifetime XP', target: 7500,
-      getProgress: c => ({ current: Math.min(c.totalPoints, 7500), target: 7500 }) },
+      getProgress: c => ({ current: Math.min(c.totalPoints - _tierXpAdded(), 7500), target: 7500 }) },
 
     // ── 🧍 CLASS & AWAKENING ───────────────────────────────
     { id: 'first_awakening', category: 'class', icon: '✨', name: 'First Awakening',
@@ -41059,12 +41065,12 @@
       streak_365:    ['365 day streak', function (c) { return [c.dayBest, 365]; }],
       streak_730:    ['730 day streak', function (c) { return [c.dayBest, 730]; }],
       first_step:    ['Win your first hunt', function (c) { return [c.kills, 1]; }],
-      centurion:     ['Earn 500 XP',    function (c) { return [c.totalPoints, 500]; }],
-      the_grind:     ['Reach C rank',   function (c) { return [c.totalPoints, 600]; }],
-      awakened:      ['Reach A rank',   function (c) { return [c.totalPoints, 7000]; }],
-      shadow_monarch:['Reach S rank',   function (c) { return [c.totalPoints, 12000]; }],
-      the_one:       ['Reach S+ rank',  function (c) { return [c.totalPoints, 36000]; }],
-      golden_hour:   ['Earn 7,500 XP',  function (c) { return [c.totalPoints, 7500]; }],
+      centurion:     ['Earn 500 XP',    function (c) { return [c.totalPoints - _tierXpAdded(), 500]; }],
+      the_grind:     ['Reach C rank',   function (c) { return [c.totalPoints, 1200]; }],
+      awakened:      ['Reach A rank',   function (c) { return [c.totalPoints, 9000]; }],
+      shadow_monarch:['Reach S rank',   function (c) { return [c.totalPoints, 16000]; }],
+      the_one:       ['Reach S+ rank',  function (c) { return [c.totalPoints, 48000]; }],
+      golden_hour:   ['Earn 7,500 XP',  function (c) { return [c.totalPoints - _tierXpAdded(), 7500]; }],
       first_awakening: ['Awaken a class', function (c) { return [c.hasClass ? 1 : 0, 1]; }],
       specialist:    ['Level 10 in a stat', function (c) { return [c.maxStyleLv, 10]; }],
       master:        ['Level 20 in a stat', function (c) { return [c.maxStyleLv, 20]; }],
@@ -44287,7 +44293,7 @@
   // so it has zero dependency on the (deliberately un-shipped) soft cap.
   // Tunable: STEP ≈ one S-tier worth of grind (~1 month for a committed
   // pack-runner, ~3 months at a median ~130 XP/day) so stars keep arriving.
-  const PRESTIGE_BASE = 36000;   // = RANKS S+ min — keep in lockstep
+  const PRESTIGE_BASE = 48000;   // = RANKS S+ min — keep in lockstep
   const PRESTIGE_STEP = 12000;   // XP per Prestige star beyond S+
   function getPrestigeLevel(pts) {
     const p = (Number.isFinite(pts) && pts > 0) ? pts : 0;
@@ -45346,7 +45352,34 @@
   // historical record; they're no longer read by any code path.
   function migrateXPToNewThresholds() {
     try { localStorage.setItem(XP_MIGRATION_FLAG, '1'); } catch (_) {}
+    _tierXpMove();
   }
+  // W1575 — the tiers ask for more XP now (RANKS). Once per hunter, their XP moves to the same place in the same tier: 36% through B
+  // stays 36% through B, and S+ keeps its stars. hb_tier_xp_v3 says it happened and how much it added: the achievements that count XP
+  // earned leave that part out. It rides the backup with hb_points; restoreState drops it when the backup is from before the move.
+  // Stats, the day's XP and the records are not touched.
+  const TIER_XP_KEY = 'hb_tier_xp_v3', TIER_MINS_BEFORE = [0, 100, 600, 3000, 7000, 12000, 36000];
+  function _tierXpAfter(xp) {
+    const x = Math.max(0, Math.floor(Number(xp) || 0)), was = TIER_MINS_BEFORE;
+    let i = was.length - 1;
+    while (i > 0 && x < was[i]) i--;
+    if (i === was.length - 1) return RANKS[i].min + (x - was[i]);
+    const from = was[i], span = was[i + 1] - from, to = RANKS[i].min, wide = RANKS[i + 1].min - to;
+    const third = Math.min(2, Math.floor((x - from) / span * 3));   // rounded up, but never over the line into the next division
+    return Math.min(Math.ceil(to + wide * (third + 1) / 3 - 1e-9) - 1, to + Math.ceil((x - from) * wide / span - 1e-9));
+  }
+  function _tierXpAdded() { try { return Math.max(0, parseInt(localStorage.getItem(TIER_XP_KEY), 10) || 0); } catch (_) { return 0; } }
+  function _tierXpMove() {
+    try {
+      if (localStorage.getItem(TIER_XP_KEY) !== null) return;
+      const before = totalPoints, after = _tierXpAfter(before);
+      if (before !== (parseInt(localStorage.getItem('hb_points') || '0', 10) || 0)) return;   // the save did not load: leave it for the next boot
+      localStorage.setItem(TIER_XP_KEY, String(after - before));
+      try { localStorage.setItem('hb_points', String(after)); } catch (e) { localStorage.removeItem(TIER_XP_KEY); throw e; }   // both or neither
+      totalPoints = after;
+    } catch (e) { _logSwallow('tierXp:move', e); }
+  }
+  try { window.__tierXpAfter = _tierXpAfter; } catch (_) {}   // QA
 
   // ── PERSONAL RECORDS — helpers ────────────────────────────
   function getPRDef(prId) { return PR_DEFS.find(p => p.id === prId); }
@@ -45428,7 +45461,7 @@
       prUpdate('total_active_days',     activeDays);
       prUpdate('most_habits_day',       bestDayCount);
       // total_xp_lifetime: best estimate is current points (no historic XP log)
-      prUpdate('total_xp_lifetime',     totalPoints);
+      prUpdate('total_xp_lifetime',     totalPoints - _tierXpAdded());
       // pack streaks: current = lifetime best at upgrade time
       prUpdate('longest_mr_streak',     ((compoundStreaks['morning']   || {}).streak) || 0);
       prUpdate('longest_li_streak',     ((compoundStreaks['locked-in'] || {}).streak) || 0);
@@ -45687,7 +45720,7 @@
     try { localStorage.setItem(TRAINING_KEY, id); } catch (e) { _logSwallow('training:persist', e); }
     return true;
   }
-  // Half of a win's XP goes to the style being trained. Levels are whole points, so the part of a
+  // All of a win's XP trains (W1575, was half): the style picked takes the most. Levels are whole points, so the part of a
   // point left over waits in hb_train_carry for the next win.
   function _trainFromWin(xp, style) {
     // A style whose every part is at level 20 takes nothing; its share goes to the styles still growing (trainSplit).
@@ -55996,9 +56029,9 @@
       // into a new star. Independent of major rank-up (you're already S+), so
       // it queues AFTER the rank screen on the (impossible-in-practice but
       // defensive) tick where both happen.
-      // NOTE: reaching S+ itself (36000–47999 XP = prestige level 0) is NOT a
+      // NOTE: reaching S+ itself (48000–59999 XP = prestige level 0) is NOT a
       // ✦ star — that moment is the normal S→S+ rank-up fanfare. The first ✦
-      // intentionally celebrates at 48000 (level 1). This is by design; don't
+      // intentionally celebrates at 60000 (level 1). This is by design; don't
       // "fix" the gap by firing a star at level 0.
       if (oldPrestige != null) {
         const newPrestige = getPrestigeLevel(totalPoints);
@@ -59364,7 +59397,7 @@
       body: 'A day’s boss pays by how hard it is for you: 25 for a boss of your own rank, so four of them fill your day at any rank. Each rank above you pays 10 more; a boss below pays less: 13 one rank down, 7 two down, 3 after that. Bosses that take two or three days pay by their own rank instead: 20 at E, 25 at D, 30 at C, 45 at B, 60 at A, 75 at S (less for a boss below you). Weekly bosses pay 25 at E, 35 at D, 45 at C, 60 at B, 80 at A, 100 at S (less for a boss below you). No boss pays more than 100. A co-op hunt’s XP is split evenly between the hunters who did something, and no hunter’s part counts past 60% of its goal (40% in a hunt for three). Every won raid of the Grinning God pays 100 to each hunter who helped. Solo and co-op wins pay up to 100 a day, and a co-op boss pays once a day, for your best kill of it. Weekly bosses, bosses that take two or three days (solo or co-op), the Worldgate and the Grinning God pay on top of that. Each rank is cut into three divisions, and opens the next gate.',
       tip:  'Hunt at your own rank.' },
     { id: 'compound', glyph: 'stats', title: 'TRAINING',
-      body: 'You choose what a win trains: Strength, Defense, Speed, or all three evenly. Half of its XP goes there. At level 5 a stat awakens your class, and level 20 is the top.',
+      body: 'You choose what a win trains: Strength, Defense, Speed, or all three evenly. All of a win’s XP goes into your stats too, most of it into your pick. At level 5 a stat awakens your class, and level 20 is the top.',
       tip:  'Change it on Status whenever you like.' },
     { id: 'stats', glyph: 'vows', title: 'THE STREAK',
       body: 'A day counts when you win a hunt. One day off a week does not break it. At 30, 90 and 365 days it pays souls.',
@@ -92528,7 +92561,7 @@
       'hb_day_streak_seed', 'hb_day_streak_best', 'hb_day_streak_paid', 'hb_day_streak_xp',   // 4.0
       'hb_v4', 'hb_v4_letter',                  // 4.0 — the switch happened (its catch-up must never pay twice), the letter was read
       'hb_streaks',
-      'hb_points',
+      'hb_points', 'hb_tier_xp_v3',             // W1575 — and that it has moved to the new tiers
       'hb_achievements',
       'hb_ach_dates',
       'hb_stats',
@@ -92752,6 +92785,8 @@
             }
           }
         });
+        // W1575 — a backup from before the new tiers brings back XP that has not moved yet: the next boot moves it.
+        if (Object.prototype.hasOwnProperty.call(snapshot.keys, 'hb_points') && !Object.prototype.hasOwnProperty.call(snapshot.keys, 'hb_tier_xp_v3')) { try { localStorage.removeItem('hb_tier_xp_v3'); } catch (_) {} }
         // 4.0 — a backup made before the switch has none of these: what this phone wrote (a new hunter's onboarding) must not
         // stand in for them, or the switch never runs for the hunter who came back.
         if (!Object.prototype.hasOwnProperty.call(snapshot.keys, 'hb_v4')) ['hb_v4', 'hb_v4_letter', 'hb_win_days', 'hb_win_ledger', 'hb_training', 'hb_train_carry', 'hb_day_streak_seed', 'hb_day_streak_best', 'hb_day_streak_paid', 'hb_day_streak_xp'].forEach(k => { try { localStorage.removeItem(k); } catch (_) {} });
