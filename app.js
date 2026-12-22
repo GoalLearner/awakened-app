@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.10';   // 4.0.10 (W1574, owner 2026-12-21 "Build it for now"; Apple approved 4.0.9 on 2026-12-21 and closed its train). 4.0.9 (W1565, owner 2026-12-20 "Build it this way"): the Outsiders, the floor backgrounds, the boss look drops. 4.0.9 (owner 2026-12-19 "Build when all of this is completed"): S-tier drops, Echo without the Arena, the first day. 4.0.8 (W1546, owner 2026-12-13 "Build it and push to TestFlight"; Apple approved 4.0.7 on 2026-12-13 and closed its train): floor 105, the Architect. 4.0.7 (W1525, Apple approved 4.0.6 on 2026-12-11 and closed its train). 4.0.6 (W1497, Apple approved 4.0.5 on 2026-12-08 and closed its train). 4.0.5 (W1490, owner 2026-12-07 "once all is done raise the version and build 761"): co-op plays like the Ascent (W1488), cheaper E-B relic upgrades (W1489), holiday bosses 2 XP (W1487); 4.0.4 was approved, its train closed. 4.0.4 (W1458, owner 2026-12-05 "yes do a test build"): the battle feel test build (4.0.3 was approved, its train closed). 4.0.3 (W1453, owner 2026-12-04 "add the star prompt"): Apple's star sheet in the iOS app. 4.0.2 (W1448, owner 2026-12-04 "Yes build" 727 as 4.0.2): floor 103 eased, the Collection Log counts all 75 relics. 4.0.1 (W1432): floor 103, Eternal Form, the Ascent's music on by default. 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.10-w1575';   // 4.0.10
+  const APP_BUILD_TAG = '4.0.10-w1576';   // 4.0.10
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -70253,20 +70253,11 @@
       const _relicsDone = metric === 'relics_collected' && (function () {
         try { const t = _lbRelicsLogStats().total; return t > 0 && (row.current_value || 0) >= t; } catch (_) { return false; }
       })();
-      // W844 (Train 4, E3) — the W276 cross-link: the backend now joins the
-      // eternal Hall of the Awakened ordinal onto every top row, so the
-      // floor-board crown carries "2ND" beside it and its tooltip names the
-      // hunter's place in the Hall. Absent/old payloads render the plain crown.
-      const _hallOrd = (metric === 'floor_best') ? (Number(row.hall_ordinal) || 0) : 0;
-      const _crownTitle = _relicsDone
-        ? 'Collection complete — every relic logged'
-        : (_hallOrd > 0
-            ? 'The ' + _hallOrdinal(_hallOrd) + ' to awaken — cleared all 100 floors'
-            : 'Awakened — cleared all 100 floors');
-      const crown = ((metric === 'floor_best' && (row.current_value || 0) >= 100) || _relicsDone)
-        ? '<span class="lb-rank-crown" title="' + _crownTitle + '" aria-label="' + (_relicsDone ? 'Collection complete' : esc(_crownTitle)) + '">' +
+      // W1576 — the floor board wears neither the Floor-100 crown nor the 1ST / 2ND / 3RD beside it (W844's place in the Hall of
+      // the Awakened; owner 2026-12-21, "remove the crown too"). The Hall itself still numbers them.
+      const crown = _relicsDone
+        ? '<span class="lb-rank-crown" title="Collection complete — every relic logged" aria-label="Collection complete">' +
             '<svg viewBox="0 0 16 12" width="13" height="10" aria-hidden="true"><path d="M1 11h14l-1.2-7L10 7.5 8 1 6 7.5 2.2 4z" fill="#f5b842" stroke="#c08418" stroke-width="0.7" stroke-linejoin="round"/></svg>' +
-            (_hallOrd > 0 ? '<b class="lb-rank-hallord">' + _hallOrdinal(_hallOrd).toUpperCase() + '</b>' : '') +
           '</span>'
         : '';
       // W453 — Prestige ✦ on the board: the long-term S+ player base visibly

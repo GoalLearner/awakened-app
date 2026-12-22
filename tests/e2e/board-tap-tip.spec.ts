@@ -102,3 +102,17 @@ test('tapping a hunter retires the tip too', async ({ page }) => {
   await expect(tip(page)).toHaveCount(0);
   expect(await page.evaluate(() => localStorage.getItem('hb_lb_tap_tip_v1'))).toBe('1');
 });
+
+test('W1576: the floor board has no crown beside a name, nor a 1ST / 2ND / 3RD', async ({ page }) => {
+  await boot(page);
+  const top = [105, 103, 102, 100, 99].map((f, i) => row(i + 1, ['Vesper', 'Orin', 'Lyra', 'Doran', 'Mira'][i], f, 'tempest', 'S', 'bg-sgate', { hall_ordinal: f >= 100 ? [2, 3, 1, 4][i] : null }));
+  await page.evaluate((res) => {
+    (window as any).Auth.fetchLeaderboardTop = async () => res;
+    (window as any).openLeaderboardRanking('floor_best');
+  }, { ok: true, final: false, week: null, me: null, top });
+  const sheet = page.locator('#lb-rank-sheet');
+  await expect(sheet.locator('.lb-rank-name').filter({ hasText: /mira/i })).toBeVisible();
+  await expect(sheet.locator('.lb-rank-crown')).toHaveCount(0);
+  await expect(sheet.getByText(/^(1ST|2ND|3RD|4TH)$/)).toHaveCount(0);
+  if (SHOTS) { await page.waitForTimeout(900); await page.screenshot({ path: SHOTS + '/floor-crowns.png' }); }
+});
