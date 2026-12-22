@@ -1,0 +1,39 @@
+=== en-US, en-GB, en-AU, en-CA ===
+New tiers and faster stats.
+
+• New tiers: every tier now asks for more XP. Yours moved with them, so you keep your rank and your place in it.
+• Faster stats: wins now train your stats twice as fast.
+• Beyond the Peak: this background now unlocks as soon as you reach S+. Already there? It is waiting in your Wardrobe.
+• The Last Tower: floor 105's background has new art, and your hunter card shows the whole painting.
+• Meet the hunters: tap any hunter with a gold arrow on a board to open their card.
+• Shadow Army: the Gatewarden's shadow can now rest and march like the others.
+
+=== es-MX ===
+Nuevos rangos y estadísticas más rápidas.
+
+• Nuevos rangos: cada rango ahora pide más XP. El tuyo se ajustó también, así que conservas tu rango y tu lugar en él.
+• Estadísticas más rápidas: las victorias ahora entrenan tus estadísticas el doble de rápido.
+• Beyond the Peak: este fondo ahora se desbloquea en cuanto llegas a S+. ¿Ya estás ahí? Te espera en tu guardarropa.
+• The Last Tower: el fondo del piso 105 tiene nuevo arte, y tu tarjeta de cazador muestra la pintura completa.
+• Conoce a los cazadores: toca a cualquier cazador con una flecha dorada en una tabla para abrir su tarjeta.
+• Shadow Army: la sombra del Gatewarden ahora puede descansar y marchar como las demás.
+
+=== no ===
+Nye rangnivåer og raskere stats.
+
+• Nye rangnivåer: hver rang krever nå mer XP. Din ble flyttet med, så du beholder rangen og plassen din i den.
+• Raskere stats: seire trener nå statsene dine dobbelt så raskt.
+• Beyond the Peak: denne bakgrunnen låses nå opp så snart du når S+. Er du der allerede? Den venter i garderoben din.
+• The Last Tower: bakgrunnen for etasje 105 har ny kunst, og jegerkortet ditt viser hele maleriet.
+• Møt jegerne: trykk på en jeger med gullpil på en tavle for å åpne kortet deres.
+• Shadow Army: skyggen til Gatewarden kan nå hvile og marsjere som de andre.
+
+=== ja ===
+新しいランク基準と、より速いステータス成長。
+
+・新しいランク基準：各ランクに必要なXPが増えました。あなたのXPも合わせて調整されるため、ランクとその中での位置はそのままです。
+・ステータス成長が2倍：勝利で得られるステータスの成長が2倍の速さになりました。
+・Beyond the Peak：この背景はS+に到達した時点で解放されるようになりました。すでに到達している方は、ワードローブで確認できます。
+・The Last Tower：105階の背景の絵が新しくなり、ハンターカードに絵全体が表示されます。
+・ハンターを見てみよう：ランキングで金色の矢印が付いたハンターをタップすると、カードが開きます。
+・Shadow Army：Gatewardenの影も、ほかの影と同じように休ませたり進軍させたりできるようになりました。
