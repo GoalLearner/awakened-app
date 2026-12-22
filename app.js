@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.10';   // 4.0.10 (W1574, owner 2026-12-21 "Build it for now"; Apple approved 4.0.9 on 2026-12-21 and closed its train). 4.0.9 (W1565, owner 2026-12-20 "Build it this way"): the Outsiders, the floor backgrounds, the boss look drops. 4.0.9 (owner 2026-12-19 "Build when all of this is completed"): S-tier drops, Echo without the Arena, the first day. 4.0.8 (W1546, owner 2026-12-13 "Build it and push to TestFlight"; Apple approved 4.0.7 on 2026-12-13 and closed its train): floor 105, the Architect. 4.0.7 (W1525, Apple approved 4.0.6 on 2026-12-11 and closed its train). 4.0.6 (W1497, Apple approved 4.0.5 on 2026-12-08 and closed its train). 4.0.5 (W1490, owner 2026-12-07 "once all is done raise the version and build 761"): co-op plays like the Ascent (W1488), cheaper E-B relic upgrades (W1489), holiday bosses 2 XP (W1487); 4.0.4 was approved, its train closed. 4.0.4 (W1458, owner 2026-12-05 "yes do a test build"): the battle feel test build (4.0.3 was approved, its train closed). 4.0.3 (W1453, owner 2026-12-04 "add the star prompt"): Apple's star sheet in the iOS app. 4.0.2 (W1448, owner 2026-12-04 "Yes build" 727 as 4.0.2): floor 103 eased, the Collection Log counts all 75 relics. 4.0.1 (W1432): floor 103, Eternal Form, the Ascent's music on by default. 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.10-w1576';   // 4.0.10
+  const APP_BUILD_TAG = '4.0.10-w1577';   // 4.0.10
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -9819,7 +9819,10 @@
   const SHADOW_GATE = { gate_gatewarden: { name: 'The Gatewarden', pct: 3, art: 'assets/arena/boss_g1b.webp', gate: 1 } };
   function _shIsGate(id) { return Object.prototype.hasOwnProperty.call(SHADOW_GATE, id); }
   function _shArt(id) { return _shIsGate(id) ? SHADOW_GATE[id].art : getBossArtPath(id); }
-  function _shGatePct(s) { let p = 0; Object.keys(s.extracted || {}).forEach(function (id) { if (_shIsGate(id)) p += SHADOW_GATE[id].pct; }); return p; }
+  // W1577 — owner 2026-12-21 ("so it is just consistent with other shadows"): it rests and marches like the rest of the army, still
+  // in its own slot. It marches unless its id is in s.rested, so every one owned before this keeps marching.
+  function _shGateOn(s) { return Object.keys(s.extracted || {}).filter(function (id) { return _shIsGate(id) && s.rested.indexOf(id) === -1; }); }
+  function _shGatePct(s) { return _shGateOn(s).reduce(function (p, id) { return p + SHADOW_GATE[id].pct; }, 0); }
   function _shPct(bossId) {
     if (_shIsGate(bossId)) return SHADOW_GATE[bossId].pct;
     const r = (BOSSES[bossId] || {}).rank;
@@ -9849,13 +9852,14 @@
       const s = JSON.parse(localStorage.getItem(SHADOWS_KEY) || 'null') || {};
       s.extracted = s.extracted || {};   // bossId → { at, name }
       s.active    = Array.isArray(s.active) ? s.active : [];
+      s.rested    = Array.isArray(s.rested) ? s.rested : [];   // W1577 — gate shadows told to rest
       s.windows   = s.windows || {};     // bossId → { killAt, until, lastCheck } — legacy since W1047
       s.pending   = s.pending || {};     // W1047 — bossId → at: a drop won, its ceremony not played yet
       s.zeroDays  = s.zeroDays | 0;
       s.dormant   = !!s.dormant;
       s.loyaltyDay = s.loyaltyDay || null;
       return s;
-    } catch (_) { return { extracted: {}, active: [], windows: {}, pending: {}, zeroDays: 0, dormant: false, loyaltyDay: null }; }
+    } catch (_) { return { extracted: {}, active: [], rested: [], windows: {}, pending: {}, zeroDays: 0, dormant: false, loyaltyDay: null }; }
   }
   function _shSave(s) { try { localStorage.setItem(SHADOWS_KEY, JSON.stringify(s)); } catch (_) {} _w2Sync('shadows'); }
   function _shSlots() {
@@ -9884,7 +9888,7 @@
       _shFillSlots();
       const s = _shLoad();
       if (s.dormant) return 0;
-      const gate = Object.keys(s.extracted).filter(_shIsGate).length;   // W1435 — in its own slot
+      const gate = _shGateOn(s).length;   // W1435 — in its own slot
       return Math.min(s.active.filter(function (id) { return !_shIsGate(id); }).length, _shSlots()) + gate;
     } catch (_) { return 0; }
   }
@@ -9897,7 +9901,7 @@
       if (s.dormant) return 0;
       const ids = s.active.filter(function (id) { return !!s.extracted[id] && !_shIsGate(id); })
         .sort(function (a, b) { return _shPct(b) - _shPct(a); }).slice(0, _shSlots());
-      let p = _shGatePct(s);   // W1435 — a gate shadow always marches, in its own slot
+      let p = _shGatePct(s);   // W1435 — a gate shadow marches in its own slot
       ids.forEach(function (id) { p += _shPct(id); });
       return Math.round(p * 100) / 100;
     } catch (_) { return 0; }
@@ -10205,7 +10209,13 @@
   // A rest by hand is kept: _shFillSlots only fills slots that are new.
   function _shToggleMarch(id) {
     const cur = _shLoad();
-    if (!cur.extracted[id] || _shIsGate(id)) return { ok: false };   // W1435 — a gate shadow always marches
+    if (!cur.extracted[id]) return { ok: false };
+    if (_shIsGate(id)) {   // W1577 — its own slot is always there for it
+      const on = cur.rested.indexOf(id) !== -1;
+      cur.rested = on ? cur.rested.filter(function (x) { return x !== id; }) : cur.rested.concat(id);
+      _shSave(cur);
+      return { ok: true, marching: on };
+    }
     cur.active = cur.active.filter(function (x) { return !!cur.extracted[x]; });
     const i = cur.active.indexOf(id);
     if (i !== -1) cur.active.splice(i, 1);
@@ -10229,22 +10239,22 @@
       const ids = Object.keys(s.extracted).sort(function (a, b) { return (_shOrd(a) - _shOrd(b)) || _shNm(a).localeCompare(_shNm(b)); });
       const rows = ids.length ? ids.map(function (id) {
         const cfg = BOSSES[id] || {};
-        const gate = _shIsGate(id);   // W1435 — a mythic gate shadow: its own slot, no toggle
-        const marching = gate || s.active.indexOf(id) !== -1;
-        return '<div class="shr-row' + (gate ? ' shr-row--mythic' : '') + '">' +
+        const gate = _shIsGate(id);   // W1435 — a mythic gate shadow
+        const marching = gate ? s.rested.indexOf(id) === -1 : s.active.indexOf(id) !== -1;
+        return '<div class="shr-row">' +
           '<img class="shr-art' + (gate ? ' shr-art--gate' : '') + '" data-sh-art="' + esc(id) + '"' + (marching ? ' data-sh-on="1"' : '') + ' src="' + esc(_shArt(id)) + '" alt="" onerror="this.style.display=\'none\'">' +
           '<div class="shr-main"><div class="shr-name">' + esc(s.extracted[id].name) + '</div>' +
-          '<div class="shr-sub">' + (gate ? 'MYTHIC SHADOW' : esc(cfg.rank || '?') + '-RANK SHADOW') + ' · +' + _shPctText(_shPct(id)) + '%' + (gate ? ' · OWN SLOT' : '') + (s.dormant ? ' · KNEELING' : '') + '</div></div>' +
-          (gate ? '<span class="shr-toggle on shr-fixed">MARCHING</span>'
-            : '<button type="button" class="shr-toggle' + (marching ? ' on' : '') + '" data-shadow-toggle="' + esc(id) + '">' + (marching ? 'MARCHING' : 'REST') + '</button>') +
+          '<div class="shr-sub">' + (gate ? 'MYTHIC SHADOW' : esc(cfg.rank || '?') + '-RANK SHADOW') + ' · +' + _shPctText(_shPct(id)) + '%' + (s.dormant ? ' · KNEELING' : '') + '</div></div>' +
+          '<button type="button" class="shr-toggle' + (marching ? ' on' : '') + '" data-shadow-toggle="' + esc(id) + '">' + (marching ? 'MARCHING' : 'REST') + '</button>' +
         '</div>';
       }).join('') : '<div class="shr-empty">No shadows yet. ' + SHADOW_HOW + '</div>';
+      const all = slots + ids.filter(_shIsGate).length;   // W1577 — a gate shadow brings its slot, and is counted with the rest
       const ov = document.createElement('div');
       ov.id = 'shadow-roster'; ov.className = 'sw-overlay';
       ov.innerHTML =
         '<div class="sw-window" role="dialog" aria-modal="true" aria-label="Shadow Army">' +
           '<div class="sw-titlebar">SHADOW ARMY</div>' +
-          '<div class="shr-slots">' + Math.min(s.active.filter(function (id) { return !_shIsGate(id); }).length, slots) + ' MARCHING · ' + slots + ' SLOT' + (slots === 1 ? '' : 'S') + ' AT YOUR RANK' + (s.dormant ? ' · THE ARMY KNEELS (unfed ' + s.zeroDays + ' days)' : '') + '</div>' +
+          '<div class="shr-slots">' + (Math.min(s.active.filter(function (id) { return !_shIsGate(id); }).length, slots) + _shGateOn(s).length) + ' MARCHING · ' + all + ' SLOT' + (all === 1 ? '' : 'S') + ' AT YOUR RANK' + (s.dormant ? ' · THE ARMY KNEELS (unfed ' + s.zeroDays + ' days)' : '') + '</div>' +
           rows +
           (ids.length ? '<div class="shr-how">' + SHADOW_HOW + '</div>' : '') +
           '<button type="button" class="sw-close" aria-label="Close">CLOSE</button>' +
@@ -20396,8 +20406,7 @@
     try {
       const s = _shLoad();
       if (s.dormant) return [];
-      // W1495 — a gate shadow always marches, in its own slot (W1435), so it is listed as marching too
-      const gate = Object.keys(s.extracted).filter(_shIsGate);
+      const gate = _shGateOn(s);   // W1495 — a gate shadow marches in its own slot (W1435), so it is listed too
       return gate.concat(s.active.filter(function (id) { return !!s.extracted[id] && !_shIsGate(id); })
         .sort(function (a, b) { return _shPct(b) - _shPct(a); }).slice(0, _shSlots()))
         .sort(function (a, b) { return _shPct(b) - _shPct(a); });
@@ -20495,14 +20504,14 @@
           '<span class="rk" style="color:' + MX_RANK_COLOR[r] + '">' + r + '</span>' +
           '<span class="pc">+' + _shPctText(_shPct(id)) + '%</span>' +
           '<span class="st">' + (on ? 'MARCHING' : 'AT REST') + '</span>';
-        return canToggle && !_shIsGate(id)   // W1495 — a gate shadow cannot be rested
+        return canToggle
           ? '<button type="button" class="mx-sh' + (on ? ' on' : '') + '" data-ar="mxmarch" data-id="' + esc(id) + '">' + inner + '</button>'
           : '<div class="mx-sh on">' + inner + '</div>';
       }).join('') + '<button type="button" class="mx-roster" data-ar="mxroster">SHADOW ARMY ROSTER →</button></div>';
     };
     const armyLine = function (add, pct) {
       return '<div class="mx-pl army"><span class="k"><span class="gl">◈</span><span>Shadow Army<small>' +
-        marching.length + ' OF ' + (slots + marching.filter(_shIsGate).length) + ' MARCHING · +' + _shPctText(pct) + '%</small></span></span>' +
+        marching.length + ' OF ' + (slots + (_ascTestBuild ? 0 : owned.filter(_shIsGate).length)) + ' MARCHING · +' + _shPctText(pct) + '%</small></span></span>' +
         '<span class="v">+' + add + '</span></div>' + list();
     };
     let body = c.steps.map(function (x) {

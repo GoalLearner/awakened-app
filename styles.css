@@ -39896,9 +39896,7 @@ html.v4 #hunt-row.hunt-row--idle .hunt-row-idle-text b{font-weight:700;color:#f5
 .ct-nodrop { margin: 0; font: 600 12.5px/1.35 -apple-system, system-ui, sans-serif; color: var(--tw-ink2); }
 @keyframes ct-drop-in { from { opacity: 0; transform: translateY(8px) scale(0.98); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .ct-drop { animation: none; } }
-.shr-row--mythic { border-color: rgba(245,184,66,0.45) !important; }
 .shr-art--gate, .arise-art--gate { filter: brightness(0.2) saturate(0) drop-shadow(0 0 6px rgba(139,92,246,0.95)); object-fit: contain; }
-.shr-toggle.shr-fixed { pointer-events: none; }
 
 /* ── battleFeel.js (Phase 1 game feel): the particle canvas, the hit flash, the stage flash, the damage-number pop.
    Every number lives in lib/battleFeel.js; these rules only place the pieces. Only transform and opacity animate. ── */

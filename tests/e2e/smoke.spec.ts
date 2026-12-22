@@ -11121,8 +11121,8 @@ test.describe('CC · The Shadow Army drops like a pet (W1035 · W1047)', () => {
     expect(await marchingIds(page)).toEqual(['the_carouser']);
   });
 
-  // W1495 — owner 2026-12-08, floor 100's panel: "Why is the shadow at rest..." The Gatewarden's shadow always marches
-  // in its own slot (W1435) and its +3% was always counted; the panel now says so and has no rest toggle for it.
+  // W1495 — owner 2026-12-08, floor 100's panel: "Why is the shadow at rest..." The Gatewarden's shadow marches in its own
+  // slot (W1435) and the panel says so. W1577 — owner 2026-12-21: it rests like any other, here and in the roster.
   test("W1495 — the matchup's panel shows the Gatewarden's shadow marching, in its own slot", async ({ page }) => {
     await army(page, 14000, ['gate_gatewarden', 'the_carouser', 'the_worldspine'], ['the_carouser'], { slotsSeen: 38 });
     await intoMatchup(page, 99);
@@ -11131,8 +11131,22 @@ test.describe('CC · The Shadow Army drops like a pet (W1035 · W1047)', () => {
     await tap(page, '.mx-marks');
     await expect(page.locator(M + ' .mx-sh .st')).toHaveText(['MARCHING', 'AT REST', 'MARCHING']);   // strongest first: 3, 2, 0.75
     await expect(page.locator(M + ' .mx-pl.army small')).toHaveText(/2 OF 39 MARCHING · \+3\.75%/);
-    await expect(page.locator(M + ' button.mx-sh')).toHaveCount(2);   // the gate's row is not a toggle
-    expect(await marchingIds(page)).toEqual(['the_carouser']);
+    await expect(page.locator(M + ' button.mx-sh')).toHaveCount(3);
+    await tap(page, '.mx-sh[data-id="gate_gatewarden"]');
+    await expect(page.locator(M + ' .mx-pl.army small')).toHaveText(/1 OF 39 MARCHING · \+0\.75%/);
+    await expect(page.locator(M + ' .mx-marks')).toHaveText('+0.75%');
+    // the roster agrees, counts it, and marches it again
+    await page.evaluate(() => (window as any).openShadowRoster ? (window as any).openShadowRoster() : (() => { const b = document.createElement('button'); b.setAttribute('data-open-shadows', ''); document.body.appendChild(b); b.click(); b.remove(); })());
+    const G = page.locator('#shadow-roster [data-shadow-toggle="gate_gatewarden"]');
+    await expect(G).toHaveText('REST');
+    await expect(page.locator('#shadow-roster .shr-slots')).toHaveText(/^1 MARCHING · 39 SLOTS AT YOUR RANK/);
+    await G.click();
+    await expect(page.locator('#shadow-roster [data-shadow-toggle="gate_gatewarden"]')).toHaveText('MARCHING');
+    await expect(page.locator('#shadow-roster .shr-slots')).toHaveText(/^2 MARCHING · 39 SLOTS AT YOUR RANK/);
+    const lines = await page.locator('#shadow-roster .shr-row').evaluateAll((r) => r.map((e) => getComputedStyle(e).borderBottomColor));
+    expect(new Set(lines).size).toBe(1);   // the same line under every row
+    if (process.env.SHR_SHOT) { await page.waitForTimeout(1500); await page.locator('#shadow-roster .sw-window').screenshot({ path: process.env.SHR_SHOT }); }
+    expect(await marchingIds(page)).toEqual(['the_carouser']);   // it takes no slot of the rank's
   });
 
   // W1064 — owner 2026-10-15: "making every boss kill a special one ... the 100th floor boss should
