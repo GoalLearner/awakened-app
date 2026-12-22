@@ -206,10 +206,10 @@ test.describe('the Outsiders and the look drops (W1565)', () => {
     });
   }
 
-  // W1574 — the card says "Reach S+ prestige"; it used to wait for the first star past it (48,000 XP)
-  for (const [xp, open] of [[35999, false], [36000, true], [47999, true], [48000, true]] as const) {
+  // W1574 — the card says "Reach S+ prestige"; it used to wait for the first star past it. W1575 — S+ starts at 48,000 XP now
+  for (const [xp, open] of [[47999, false], [48000, true], [59999, true], [60000, true]] as const) {
     test('Beyond the Peak at ' + xp + ' XP is ' + (open ? 'open' : 'locked'), async ({ page }) => {
-      await boot(page, { seed: { hb_points: String(xp) } });
+      await boot(page, { seed: { hb_points: String(xp), hb_tier_xp_v3: '0' } });
       await wardrobe(page, 'Backgrounds');
       expect((await bgState(page)).splus).toBe(open);
     });
