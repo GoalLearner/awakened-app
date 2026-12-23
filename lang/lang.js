@@ -42,11 +42,17 @@
     byWord.forEach(function (a) { a.sort(function (x, y) { return y.lit - x.lit; }); });
   }
   function shout(s) { return /[A-Z]{2}/.test(s) && s === s.toUpperCase(); }
-  function like(from, to) { return shout(from) && !shout(to) ? to.toUpperCase() : to; }
+  function like(from, to) {
+    if (shout(from)) return to.toUpperCase();
+    if (!shout(to) || to.length < 5) return to;   // "CURSE" is a label; "the curse" is not
+    var l = to.toLowerCase(); return /^[A-Z]/.test(from) ? l.charAt(0).toUpperCase() + l.slice(1) : l;
+  }
   var DAY = { Sun: 'dom', Mon: 'lun', Tue: 'mar', Wed: 'mié', Thu: 'jue', Fri: 'vie', Sat: 'sáb' };
   var names = new Set();   // hunters' names, as the app shows them (_dn)
   // a very short phrase ("The {0}") only when the rest of it is known too: never "El Frozen Gate"
   function knows(r) { for (var i = 1; i < r.length; i++) if (/[A-Za-z]{2}/.test(r[i]) && !names.has(r[i]) && tr(r[i], 2) === r[i]) return false; return true; }
+  // whole or not at all: a phrase never swallows a run of English it cannot say
+  function prose(r) { for (var i = 1; i < r.length; i++) if ((r[i].match(/[A-Za-z']+/g) || []).length > 3 && !names.has(r[i]) && tr(r[i], 2) === r[i]) return true; return false; }
   function look(s, depth) {
     if (names.has(s) && (depth > 0 || !exact.has(s))) return s;
     var v = exact.get(s); if (v !== undefined) return v;
@@ -69,7 +75,7 @@
       var a = byWord.get(w); if (!a) continue;
       for (var j = 0; j < a.length; j++) {
         if (best && a[j].lit <= best.lit) break;
-        var r = a[j].re.exec(s); if (r && (a[j].lit > 4 || knows(r))) { best = a[j]; bm = r; break; }
+        var r = a[j].re.exec(s); if (r && (a[j].lit > 4 ? !prose(r) : knows(r))) { best = a[j]; bm = r; break; }
       }
     }
     if (best) {
@@ -79,8 +85,8 @@
     // a line of parts: "C-RANK SHADOW · +1.25%"
     var sep = [' · ', ' — ', ', '];
     for (var q = 0; q < sep.length && depth < 3; q++) if (s.indexOf(sep[q]) > 0) {
-      var hit = false, o = s.split(sep[q]).map(function (x) { var y = tr(x, depth + 1); if (y !== x) hit = true; return y; }).join(sep[q]);
-      if (hit) return o;
+      var hit = false, all = true, o = s.split(sep[q]).map(function (x) { var y = tr(x, depth + 1); if (y !== x) hit = true; else if (/[A-Za-z]{2}/.test(x) && !names.has(x)) all = false; return y; }).join(sep[q]);
+      if (hit && (all || q === 0)) return o;
     }
     var qt = /^([“"‘(])([\s\S]+)([”"’)])$/.exec(s);
     if (qt && depth < 3) { var qq = tr(qt[2], depth + 1); if (qq !== qt[2]) return qt[1] + qq + qt[3]; }
