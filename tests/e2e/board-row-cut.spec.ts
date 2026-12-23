@@ -93,3 +93,22 @@ test('a Silent Night row paints its row cut, and so does every other background'
     await page.screenshot({ path: SHOTS + '/board-row-cut-before.png' });
   }
 });
+
+// W1585 — owner 2026-12-23: "Why is my profile card background off when it's big on the highest floor versus the normal background"
+for (const width of [320, 440]) {
+  test('the #1 card wears the row cut too: the tower stands between the name and the number (' + width + ')', async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await boot(page);
+    await openBoard(page, { ...BOARD, top: [row(1, 'Vesper', 105, 'tempest', 'S+', 'bg-floor105'), ...BOARD.top.slice(1)] });
+    const lead = page.locator('#lb-rank-sheet .lb-rank-leader');
+    const bg = await lead.evaluate((el) => getComputedStyle(el).backgroundImage);
+    expect(bg).toContain('lb-row-floor105.webp');
+    expect(bg).not.toContain('lb-bg-floor105.webp');
+    const at = await lead.evaluate((el) => {
+      const mid = (q: string) => { const r = el.querySelector(q)!.getBoundingClientRect(); return r.left + r.width / 2; };
+      return { light: mid('.bgfx-core'), crest: el.querySelector('.lb-rank-leader-info')!.getBoundingClientRect().left, num: mid('.lb-rank-leader-value') };
+    });
+    expect(at.light).toBeGreaterThan(at.crest);
+    expect(at.light).toBeLessThan(at.num);
+  });
+}

@@ -29177,6 +29177,15 @@ button.pc-shard { cursor: pointer; font: inherit; -webkit-appearance: none; appe
   box-shadow: 0 0 0 1px rgba(245,184,66,0.10), 0 14px 30px rgba(0,0,0,0.45);
   cursor: pointer; -webkit-tap-highlight-color: transparent;
 }
+/* W1585 — owner 2026-12-23: the #1 card cropped the full painting, which put the tower behind the name. It wears the row cut
+   now, as the rows do: the subject stands between the name and the number. */
+.lb-rank-leader[style*="--lb-row-cut"] {
+  background:
+    linear-gradient(96deg, rgba(9,8,22,0.92) 0%, rgba(9,8,22,0.70) 34%, rgba(9,8,22,0.10) 60%, rgba(9,8,22,0.10) 72%, rgba(9,8,22,0.46) 100%),
+    var(--lb-row-cut) center / cover no-repeat;
+}
+.lb-rank-leader[style*="--lb-row-cut"] .lb-rank-leader-value { text-shadow: 0 1px 2px rgba(0,0,0,0.95), 0 0 12px rgba(0,0,0,0.9); }
+.lb-rank-leader[style*="--lb-row-cut"] .lb-rank-leader-unit { text-shadow: 0 1px 2px rgba(0,0,0,0.95), 0 0 8px rgba(0,0,0,0.9); }
 .lb-rank-leader-glow {
   position: absolute; top: -50px; right: -34px; width: 170px; height: 170px;
   border-radius: 50%;
@@ -40259,15 +40268,14 @@ html.v4 #hunt-row.hunt-row--idle .hunt-row-idle-text b{font-weight:700;color:#f5
    row: the row cut (1400x256), height-bound and centred. pc: the 400px scene, height-bound, x at the card's fx. */
 .bgfx { position: absolute; inset: 0; pointer-events: none; overflow: hidden; border-radius: inherit; box-shadow: inset 0 0 0 1.5px rgba(232, 186, 74, 0.85), inset 0 0 14px rgba(232, 186, 74, 0.18); }
 .bgfx-geo { position: absolute; left: 0; width: 100%; aspect-ratio: 1400 / 594; top: calc(var(--py, .35) * 100%); margin-top: calc(var(--py, .35) * -42.43%); }
-.bgfx--leader { --py: .28; }
-.bgfx--row .bgfx-geo { top: 0; margin: 0; height: 100%; width: auto; aspect-ratio: 1400 / 256; left: 50%; transform: translateX(-50%); }
+.bgfx--row .bgfx-geo, .bgfx--leader .bgfx-geo { top: 0; margin: 0; height: 100%; width: auto; aspect-ratio: 1400 / 256; left: 50%; transform: translateX(-50%); }
 .bgfx--pc { box-shadow: none; }
 .bgfx--pc .bgfx-geo { top: 0; margin: 0; height: 100%; width: auto; left: calc(var(--fxp, .5) * (100% - 943px)); }
 .bgfx--row, .bgfx--leader { z-index: -1; }
 .lb-rank-row:has(> .bgfx), .lb-rank-leader:has(> .bgfx), .lb-you-foot-row:has(> .bgfx) { isolation: isolate; }
 .bgfx-core { position: absolute; width: 17%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; mix-blend-mode: screen;
   background: radial-gradient(circle, rgba(255, 240, 200, .9) 0, rgba(255, 200, 120, .42) 20%, rgba(255, 160, 60, 0) 64%); animation: bgfxPulse 4.5s ease-in-out infinite; }
-.bgfx--row .bgfx-core { width: 9%; }
+.bgfx--row .bgfx-core, .bgfx--leader .bgfx-core { width: 9%; }
 .bgfx-st { position: absolute; width: 2.5px; height: 2.5px; margin: -1.25px; border-radius: 50%; background: #fff; box-shadow: 0 0 5px 1.5px rgba(210, 225, 255, .8); opacity: 0; animation: bgfxTw 3.5s ease-in-out infinite; }
 .bgfx-sheen { position: absolute; inset: 0; background: linear-gradient(115deg, transparent 38%, rgba(255, 226, 150, .24) 50%, transparent 62%) -200% 0 / 250% 100% no-repeat; animation: bgfxSheen 7s ease-in-out infinite; }
 @keyframes bgfxPulse { 0%, 100% { opacity: .5; transform: translate(-50%, -50%) scale(.85); } 50% { opacity: 1; transform: translate(-50%, -50%) scale(1.15); } }

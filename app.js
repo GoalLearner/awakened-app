@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.11';   // 4.0.11 (W1582, owner 2026-12-22 "push it and build 804 when the tests pass"; 4.0.10 is live, its train closed). 4.0.10 (W1574, owner 2026-12-21 "Build it for now"; Apple approved 4.0.9 on 2026-12-21 and closed its train). 4.0.9 (W1565, owner 2026-12-20 "Build it this way"): the Outsiders, the floor backgrounds, the boss look drops. 4.0.9 (owner 2026-12-19 "Build when all of this is completed"): S-tier drops, Echo without the Arena, the first day. 4.0.8 (W1546, owner 2026-12-13 "Build it and push to TestFlight"; Apple approved 4.0.7 on 2026-12-13 and closed its train): floor 105, the Architect. 4.0.7 (W1525, Apple approved 4.0.6 on 2026-12-11 and closed its train). 4.0.6 (W1497, Apple approved 4.0.5 on 2026-12-08 and closed its train). 4.0.5 (W1490, owner 2026-12-07 "once all is done raise the version and build 761"): co-op plays like the Ascent (W1488), cheaper E-B relic upgrades (W1489), holiday bosses 2 XP (W1487); 4.0.4 was approved, its train closed. 4.0.4 (W1458, owner 2026-12-05 "yes do a test build"): the battle feel test build (4.0.3 was approved, its train closed). 4.0.3 (W1453, owner 2026-12-04 "add the star prompt"): Apple's star sheet in the iOS app. 4.0.2 (W1448, owner 2026-12-04 "Yes build" 727 as 4.0.2): floor 103 eased, the Collection Log counts all 75 relics. 4.0.1 (W1432): floor 103, Eternal Form, the Ascent's music on by default. 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.11-w1584';   // 4.0.11
+  const APP_BUILD_TAG = '4.0.11-w1585';   // 4.0.11
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -69921,7 +69921,7 @@
     cutSt: [[54, 16], [57, 62], [66, 22], [64, 72], [52, 42], [71, 50]], full: 1 } };   // full: the card shows the WHOLE painting (owner 2026-12-21)
   function _bgFxHtml(id, where) {
     const f = id && BGFX[id]; if (!f) return '';
-    const cut = where === 'row'; const c = cut ? f.cut : f.art; const st = cut ? f.cutSt : f.artSt;
+    const cut = where === 'row' || where === 'leader'; const c = cut ? f.cut : f.art; const st = cut ? f.cutSt : f.artSt;
     const full = where === 'pc' && f.full, art = full ? esc(_cardBgArt(id)) : '';
     if (full) where = 'pc bgfx--full';
     return '<span class="bgfx bgfx--' + where + '" aria-hidden="true">' + (full ? '<span class="bgfx-blur" style="background-image:url(\'' + art + '\')"></span>' : '') + '<span class="bgfx-geo">' +
