@@ -76,7 +76,7 @@
       var a = byWord.get(w); if (!a) continue;
       for (var j = 0; j < a.length; j++) {
         if (best && a[j].lit <= best.lit) break;
-        if (a[j].loud && !shout(s)) continue;   // a label in capitals is not a sentence
+        if (a[j].loud && !shout(s) && !/^[A-Z][A-Z :·]{6,}/.test(s)) continue;   // a label in capitals is not a sentence
         var r = a[j].re.exec(s); if (r && (a[j].lit > 4 ? !prose(r) : knows(r))) { best = a[j]; bm = r; break; }
       }
     }

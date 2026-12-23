@@ -158,3 +158,17 @@
 ~{0}: {1} flights short|{0}: le faltaron {1} tramos
 ~Jab or Hook|Directo o Gancho
 ~{0} or {1}|{0} o {1}
+~1 in {0}|1 en {0}
+~{0} of {1} this week|{0} de {1} esta semana
+~{0} of {1} this week · needed today|{0} de {1} esta semana · hace falta hoy
+~{0} steps in {1} days|{0} pasos en {1} días
+~{0} steps + {1} flights in {2} days|{0} pasos + {1} tramos en {2} días
+~{0} workout minutes in {1} days|{0} minutos de entrenamiento en {1} días
+~CLASS UNLOCKED: {0}|CLASE DESBLOQUEADA: {0}
+~Even after {0} turns|Empate tras {0} turnos
+~Won in {0} turns|Ganado en {0} turnos
+~Lost in {0} turns|Perdido en {0} turnos
+~Won in {0} turn|Ganado en {0} turno
+~Lost in {0} turn|Perdido en {0} turno
+~HUNT ENDS IN {0}|LA CACERÍA TERMINA EN {0}
+~are hunting with you|cazan contigo
