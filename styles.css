@@ -40296,6 +40296,7 @@ html.v4 #hunt-row.hunt-row--idle .hunt-row-idle-text b{font-weight:700;color:#f5
 .settings-v2 .settings-lang-row { padding: 14px 16px; }
 .settings-v2 #settings-lang .settings-v2-seg-item.is-on { color: #f5f3fb; background: rgba(255,255,255,.12); }
 html[lang=es] .pkb.pkb2.pkb2--duo .pkb-plate.duo.walled .pkb2-bname::after { content: "PROTEGIDO"; }
+html[lang=es] .pokedex-section-label { padding-top: .25em; margin-top: -.25em; }   /* the accent of MÍTICO */
 html[lang=es] .bcard-cond { font-size: 13px; line-height: 1.25; }
 html[lang=es] .pdx-seg-btn, html[lang=es] .pdx-rewardsbtn, html[lang=es] .pdx-sortbtn { padding-left: 6px; padding-right: 6px; letter-spacing: 0; white-space: nowrap; }
 @media (max-width: 350px) { html[lang=es] .bcard-cond { font-size: 11.5px; line-height: 1.2; padding: 4px 5px; } }
