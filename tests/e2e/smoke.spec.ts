@@ -2276,9 +2276,9 @@ test.describe('W · Sign-in gate (W930)', () => {
         screens: (window as any).__ob.order,
       };
     });
-    // Two controls on the whole screen: the mark, and Apple's button. (The Skip
+    // Three controls on the whole screen: the mark, Apple's button, and the language with its list (W1589). (The Skip
     // in the list is the engine's own, shown from the board on; the gate has no board.)
-    expect(r.buttons).toEqual(['Skip', 'Tap the mark', 'Sign in with Apple']);
+    expect(r.buttons).toEqual(['Skip', 'Tap the mark', 'Sign in with Apple', 'Language: English', 'English', 'Español']);
     expect(r.screens).toEqual(['gate']);
     expect(r.text).not.toMatch(/try it first|guest|not now|maybe later/i);
 
@@ -2290,9 +2290,9 @@ test.describe('W · Sign-in gate (W930)', () => {
     await expect(skip).toBeHidden();
     await expect(skip).toBeDisabled();
     await expect(skip).toHaveCSS('pointer-events', 'none');
-    // What assistive tech is offered while the dark is shut: the mark, and only the mark.
-    await expect(page.locator('#signin-gate').getByRole('button')).toHaveCount(1);
-    await expect(page.locator('#signin-gate').getByRole('button', { name: 'Tap the mark' })).toHaveCount(1);
+    // What assistive tech is offered while the dark is shut: the mark first, then the language, and nothing else.
+    await expect(page.locator('#signin-gate').getByRole('button')).toHaveCount(2);
+    await expect(page.locator('#signin-gate').getByRole('button').nth(0)).toHaveAccessibleName('Tap the mark'); await expect(page.locator('#signin-gate').getByRole('button').nth(1)).toHaveAccessibleName('Language: English');
     await page.keyboard.press('Tab');
     expect(await page.evaluate(() => (document.activeElement as HTMLElement).className)).toBe('ob4-mark');
     await skip.evaluate((b) => (b as HTMLElement).click());   // and a click that reaches it anyway does nothing
