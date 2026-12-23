@@ -71,3 +71,23 @@ test.describe('The Shadow Army strip sits on the Status card (W1119)', () => {
     await expect(page.locator('.sc-awakening-msg')).toHaveText('Reach level 5 in a stat to awaken your class.');
   });
 });
+
+// W1586 — owner 2026-12-23: "Why aren't these shadow pictures showing?" The roster drew every row from a full painting.
+test('the whole army shows its pictures, each from a small copy (W1586)', async ({ page }) => {
+  await openStatus(page, { cls: 'WILL', shadows: ['the_carouser'] });
+  const all: string[] = await page.evaluate(() => {
+    const w = window as any, ids = w.__shadowSoloIds().concat(w.__shadowGateIds());
+    const st = JSON.parse(localStorage.getItem('hb_shadows_v1')!);
+    ids.forEach((id: string) => { st.extracted[id] = { at: Date.now(), name: 'Shadow of ' + id }; });
+    localStorage.setItem('hb_shadows_v1', JSON.stringify(st));
+    return ids;
+  });
+  await page.evaluate(() => (document.getElementById('shadow-strip') as HTMLElement).click());
+  const arts = page.locator('#shadow-roster .shr-art');
+  await expect(arts).toHaveCount(all.length);
+  await expect.poll(() => arts.evaluateAll((els) => els.filter((e) => {
+    const i = e as HTMLImageElement;
+    return !(i.complete && i.naturalWidth > 0 && i.naturalWidth <= 132 && i.src.includes('/sh-') && i.offsetWidth === 40);
+  }).map((e) => (e as HTMLImageElement).src))).toEqual([]);
+  if (process.env.SH_SHOT) { await page.locator('#shadow-roster .sw-close').scrollIntoViewIfNeeded(); await page.waitForTimeout(600); await page.screenshot({ path: process.env.SH_SHOT }); }
+});
