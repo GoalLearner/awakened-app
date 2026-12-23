@@ -22508,7 +22508,7 @@
   function _dlgBoxHtml(name, art, text) {
     return '<div class="dlg-box"><span class="dlg-face" style="' + _dlgFaceStyle(art) + '"></span>' +
       '<div class="dlg-main"><div class="dlg-name">' + esc(name || '') + '</div>' +
-      '<div class="dlg-line"><span class="on">' + esc(text || '') + '</span><span class="off"></span></div><div class="dlg-note"></div></div>' +
+      '<div class="dlg-line" data-own><span class="on">' + esc(_txt(text || '')) + '</span><span class="off"></span></div><div class="dlg-note"></div></div>' +
       '<div class="dlg-more" aria-hidden="true">Tap to continue <i>▸</i></div></div>';
   }
   function _dlgPlay(steps, opts) {
@@ -22562,7 +22562,7 @@
         if (st.name) nm.textContent = st.name;
         note.textContent = st.note || '';
         layer.classList.toggle('has-note', !!st.note);
-        text = String(st.text); n = 0;
+        text = _txt(String(st.text)); n = 0;
         if (RM) { ready(); return; }
         typing = true; on.textContent = ''; off.textContent = text;
         timer = setTimeout(type, _DLG_TYPE_MS);
@@ -23577,13 +23577,14 @@
   function _pkbSay(text, hold, cb) {
     const el = _pkbEl('pkb-text-line');
     if (!el) { cb && cb(); return; }
-    const plain = String(text).replace(/<[^>]*>/g, '');
+    const plain = _txt(String(text).replace(/<[^>]*>/g, ''));   // W1588 — typed out in the hunter's language
+    el.setAttribute('data-own', '');
     const dwell = (typeof hold === 'number') ? hold : _PKB_T.announceHold;
     let i = 0, finished = false;
     const finish = () => {
       if (finished) return;
       finished = true; _pkbTypeDone = null;
-      el.textContent = plain;
+      el.textContent = plain; el.removeAttribute('data-own');
       _pkbHold(dwell, () => { if (cb) cb(); });
     };
     _pkbTypeDone = finish;
@@ -67234,6 +67235,7 @@
   // override kept (richie → Richie). Empty in, empty out, so callers keep their own fallbacks.
   function _wkLetters(a) { return window.AWLang && window.AWLang.lang === 'es' ? a.map(function (l, i) { return (a[0] === 'S' ? 'DLMMJVS' : 'LMMJVSD')[i]; }) : a; }   // W1588 — Monday or Sunday first
   function _ownName(n) { try { return window.AWLang ? window.AWLang.own(n) : n; } catch (_) { return n; } }   // W1588 — a hunter's name is never translated
+  function _txt(s) { try { return window.AWLang ? window.AWLang.t(s) : s; } catch (_) { return s; } }
   function _ntx(o) { try { return window.AWLang ? window.AWLang.notif(o) : o; } catch (_) { return o; } }      // W1588 — notifications in the hunter's language
   function _dn(a) {
     if (a === undefined || a === null) return '';

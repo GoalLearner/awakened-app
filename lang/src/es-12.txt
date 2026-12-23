@@ -1,0 +1,318 @@
+~The Grim Warden|El Guardián Sombrío
+~The Grim Stalker|El Acechador Sombrío
+~The Grim Revenant|El Resucitado Sombrío
+~The Grim Husk|El Cascarón Sombrío
+~The Grim Sentinel|El Centinela Sombrío
+~The Grim Reaver|El Saqueador Sombrío
+~The Grim Pilgrim|El Peregrino Sombrío
+~The Grim Outcast|El Paria Sombrío
+~The Grim Shade|El Espectro Sombrío
+~The Grim Marauder|El Merodeador Sombrío
+~The Grim Acolyte|El Acólito Sombrío
+~The Grim Vagrant|El Vagabundo Sombrío
+~The Grim Herald|El Heraldo Sombrío
+~The Grim Drifter|El Errante Sombrío
+~The Grim Penitent|El Penitente Sombrío
+~The Grim Forsworn|El Perjuro Sombrío
+~The Pale Warden|El Guardián Pálido
+~The Pale Stalker|El Acechador Pálido
+~The Pale Revenant|El Resucitado Pálido
+~The Pale Husk|El Cascarón Pálido
+~The Pale Sentinel|El Centinela Pálido
+~The Pale Reaver|El Saqueador Pálido
+~The Pale Pilgrim|El Peregrino Pálido
+~The Pale Outcast|El Paria Pálido
+~The Pale Shade|El Espectro Pálido
+~The Pale Marauder|El Merodeador Pálido
+~The Pale Acolyte|El Acólito Pálido
+~The Pale Vagrant|El Vagabundo Pálido
+~The Pale Herald|El Heraldo Pálido
+~The Pale Drifter|El Errante Pálido
+~The Pale Penitent|El Penitente Pálido
+~The Pale Forsworn|El Perjuro Pálido
+~The Ashen Warden|El Guardián Cenizo
+~The Ashen Stalker|El Acechador Cenizo
+~The Ashen Revenant|El Resucitado Cenizo
+~The Ashen Husk|El Cascarón Cenizo
+~The Ashen Sentinel|El Centinela Cenizo
+~The Ashen Reaver|El Saqueador Cenizo
+~The Ashen Pilgrim|El Peregrino Cenizo
+~The Ashen Outcast|El Paria Cenizo
+~The Ashen Shade|El Espectro Cenizo
+~The Ashen Marauder|El Merodeador Cenizo
+~The Ashen Acolyte|El Acólito Cenizo
+~The Ashen Vagrant|El Vagabundo Cenizo
+~The Ashen Herald|El Heraldo Cenizo
+~The Ashen Drifter|El Errante Cenizo
+~The Ashen Penitent|El Penitente Cenizo
+~The Ashen Forsworn|El Perjuro Cenizo
+~The Hollow Warden|El Guardián Hueco
+~The Hollow Stalker|El Acechador Hueco
+~The Hollow Revenant|El Resucitado Hueco
+~The Hollow Husk|El Cascarón Hueco
+~The Hollow Sentinel|El Centinela Hueco
+~The Hollow Reaver|El Saqueador Hueco
+~The Hollow Pilgrim|El Peregrino Hueco
+~The Hollow Outcast|El Paria Hueco
+~The Hollow Shade|El Espectro Hueco
+~The Hollow Marauder|El Merodeador Hueco
+~The Hollow Acolyte|El Acólito Hueco
+~The Hollow Vagrant|El Vagabundo Hueco
+~The Hollow Herald|El Heraldo Hueco
+~The Hollow Drifter|El Errante Hueco
+~The Hollow Penitent|El Penitente Hueco
+~The Hollow Forsworn|El Perjuro Hueco
+~The Iron Warden|El Guardián de Hierro
+~The Iron Stalker|El Acechador de Hierro
+~The Iron Revenant|El Resucitado de Hierro
+~The Iron Husk|El Cascarón de Hierro
+~The Iron Sentinel|El Centinela de Hierro
+~The Iron Reaver|El Saqueador de Hierro
+~The Iron Pilgrim|El Peregrino de Hierro
+~The Iron Outcast|El Paria de Hierro
+~The Iron Shade|El Espectro de Hierro
+~The Iron Marauder|El Merodeador de Hierro
+~The Iron Acolyte|El Acólito de Hierro
+~The Iron Vagrant|El Vagabundo de Hierro
+~The Iron Herald|El Heraldo de Hierro
+~The Iron Drifter|El Errante de Hierro
+~The Iron Penitent|El Penitente de Hierro
+~The Iron Forsworn|El Perjuro de Hierro
+~The Dread Warden|El Guardián Temible
+~The Dread Stalker|El Acechador Temible
+~The Dread Revenant|El Resucitado Temible
+~The Dread Husk|El Cascarón Temible
+~The Dread Sentinel|El Centinela Temible
+~The Dread Reaver|El Saqueador Temible
+~The Dread Pilgrim|El Peregrino Temible
+~The Dread Outcast|El Paria Temible
+~The Dread Shade|El Espectro Temible
+~The Dread Marauder|El Merodeador Temible
+~The Dread Acolyte|El Acólito Temible
+~The Dread Vagrant|El Vagabundo Temible
+~The Dread Herald|El Heraldo Temible
+~The Dread Drifter|El Errante Temible
+~The Dread Penitent|El Penitente Temible
+~The Dread Forsworn|El Perjuro Temible
+~The Sable Warden|El Guardián Azabache
+~The Sable Stalker|El Acechador Azabache
+~The Sable Revenant|El Resucitado Azabache
+~The Sable Husk|El Cascarón Azabache
+~The Sable Sentinel|El Centinela Azabache
+~The Sable Reaver|El Saqueador Azabache
+~The Sable Pilgrim|El Peregrino Azabache
+~The Sable Outcast|El Paria Azabache
+~The Sable Shade|El Espectro Azabache
+~The Sable Marauder|El Merodeador Azabache
+~The Sable Acolyte|El Acólito Azabache
+~The Sable Vagrant|El Vagabundo Azabache
+~The Sable Herald|El Heraldo Azabache
+~The Sable Drifter|El Errante Azabache
+~The Sable Penitent|El Penitente Azabache
+~The Sable Forsworn|El Perjuro Azabache
+~The Gaunt Warden|El Guardián Demacrado
+~The Gaunt Stalker|El Acechador Demacrado
+~The Gaunt Revenant|El Resucitado Demacrado
+~The Gaunt Husk|El Cascarón Demacrado
+~The Gaunt Sentinel|El Centinela Demacrado
+~The Gaunt Reaver|El Saqueador Demacrado
+~The Gaunt Pilgrim|El Peregrino Demacrado
+~The Gaunt Outcast|El Paria Demacrado
+~The Gaunt Shade|El Espectro Demacrado
+~The Gaunt Marauder|El Merodeador Demacrado
+~The Gaunt Acolyte|El Acólito Demacrado
+~The Gaunt Vagrant|El Vagabundo Demacrado
+~The Gaunt Herald|El Heraldo Demacrado
+~The Gaunt Drifter|El Errante Demacrado
+~The Gaunt Penitent|El Penitente Demacrado
+~The Gaunt Forsworn|El Perjuro Demacrado
+~The Riven Warden|El Guardián Desgarrado
+~The Riven Stalker|El Acechador Desgarrado
+~The Riven Revenant|El Resucitado Desgarrado
+~The Riven Husk|El Cascarón Desgarrado
+~The Riven Sentinel|El Centinela Desgarrado
+~The Riven Reaver|El Saqueador Desgarrado
+~The Riven Pilgrim|El Peregrino Desgarrado
+~The Riven Outcast|El Paria Desgarrado
+~The Riven Shade|El Espectro Desgarrado
+~The Riven Marauder|El Merodeador Desgarrado
+~The Riven Acolyte|El Acólito Desgarrado
+~The Riven Vagrant|El Vagabundo Desgarrado
+~The Riven Herald|El Heraldo Desgarrado
+~The Riven Drifter|El Errante Desgarrado
+~The Riven Penitent|El Penitente Desgarrado
+~The Riven Forsworn|El Perjuro Desgarrado
+~The Wraith Warden|El Guardián Espectral
+~The Wraith Stalker|El Acechador Espectral
+~The Wraith Revenant|El Resucitado Espectral
+~The Wraith Husk|El Cascarón Espectral
+~The Wraith Sentinel|El Centinela Espectral
+~The Wraith Reaver|El Saqueador Espectral
+~The Wraith Pilgrim|El Peregrino Espectral
+~The Wraith Outcast|El Paria Espectral
+~The Wraith Shade|El Espectro Espectral
+~The Wraith Marauder|El Merodeador Espectral
+~The Wraith Acolyte|El Acólito Espectral
+~The Wraith Vagrant|El Vagabundo Espectral
+~The Wraith Herald|El Heraldo Espectral
+~The Wraith Drifter|El Errante Espectral
+~The Wraith Penitent|El Penitente Espectral
+~The Wraith Forsworn|El Perjuro Espectral
+~The Cinder Warden|El Guardián de Brasas
+~The Cinder Stalker|El Acechador de Brasas
+~The Cinder Revenant|El Resucitado de Brasas
+~The Cinder Husk|El Cascarón de Brasas
+~The Cinder Sentinel|El Centinela de Brasas
+~The Cinder Reaver|El Saqueador de Brasas
+~The Cinder Pilgrim|El Peregrino de Brasas
+~The Cinder Outcast|El Paria de Brasas
+~The Cinder Shade|El Espectro de Brasas
+~The Cinder Marauder|El Merodeador de Brasas
+~The Cinder Acolyte|El Acólito de Brasas
+~The Cinder Vagrant|El Vagabundo de Brasas
+~The Cinder Herald|El Heraldo de Brasas
+~The Cinder Drifter|El Errante de Brasas
+~The Cinder Penitent|El Penitente de Brasas
+~The Cinder Forsworn|El Perjuro de Brasas
+~The Mourn Warden|El Guardián Doliente
+~The Mourn Stalker|El Acechador Doliente
+~The Mourn Revenant|El Resucitado Doliente
+~The Mourn Husk|El Cascarón Doliente
+~The Mourn Sentinel|El Centinela Doliente
+~The Mourn Reaver|El Saqueador Doliente
+~The Mourn Pilgrim|El Peregrino Doliente
+~The Mourn Outcast|El Paria Doliente
+~The Mourn Shade|El Espectro Doliente
+~The Mourn Marauder|El Merodeador Doliente
+~The Mourn Acolyte|El Acólito Doliente
+~The Mourn Vagrant|El Vagabundo Doliente
+~The Mourn Herald|El Heraldo Doliente
+~The Mourn Drifter|El Errante Doliente
+~The Mourn Penitent|El Penitente Doliente
+~The Mourn Forsworn|El Perjuro Doliente
+~The Bleak Warden|El Guardián Lúgubre
+~The Bleak Stalker|El Acechador Lúgubre
+~The Bleak Revenant|El Resucitado Lúgubre
+~The Bleak Husk|El Cascarón Lúgubre
+~The Bleak Sentinel|El Centinela Lúgubre
+~The Bleak Reaver|El Saqueador Lúgubre
+~The Bleak Pilgrim|El Peregrino Lúgubre
+~The Bleak Outcast|El Paria Lúgubre
+~The Bleak Shade|El Espectro Lúgubre
+~The Bleak Marauder|El Merodeador Lúgubre
+~The Bleak Acolyte|El Acólito Lúgubre
+~The Bleak Vagrant|El Vagabundo Lúgubre
+~The Bleak Herald|El Heraldo Lúgubre
+~The Bleak Drifter|El Errante Lúgubre
+~The Bleak Penitent|El Penitente Lúgubre
+~The Bleak Forsworn|El Perjuro Lúgubre
+~The Vile Warden|El Guardián Vil
+~The Vile Stalker|El Acechador Vil
+~The Vile Revenant|El Resucitado Vil
+~The Vile Husk|El Cascarón Vil
+~The Vile Sentinel|El Centinela Vil
+~The Vile Reaver|El Saqueador Vil
+~The Vile Pilgrim|El Peregrino Vil
+~The Vile Outcast|El Paria Vil
+~The Vile Shade|El Espectro Vil
+~The Vile Marauder|El Merodeador Vil
+~The Vile Acolyte|El Acólito Vil
+~The Vile Vagrant|El Vagabundo Vil
+~The Vile Herald|El Heraldo Vil
+~The Vile Drifter|El Errante Vil
+~The Vile Penitent|El Penitente Vil
+~The Vile Forsworn|El Perjuro Vil
+~The Stark Warden|El Guardián Severo
+~The Stark Stalker|El Acechador Severo
+~The Stark Revenant|El Resucitado Severo
+~The Stark Husk|El Cascarón Severo
+~The Stark Sentinel|El Centinela Severo
+~The Stark Reaver|El Saqueador Severo
+~The Stark Pilgrim|El Peregrino Severo
+~The Stark Outcast|El Paria Severo
+~The Stark Shade|El Espectro Severo
+~The Stark Marauder|El Merodeador Severo
+~The Stark Acolyte|El Acólito Severo
+~The Stark Vagrant|El Vagabundo Severo
+~The Stark Herald|El Heraldo Severo
+~The Stark Drifter|El Errante Severo
+~The Stark Penitent|El Penitente Severo
+~The Stark Forsworn|El Perjuro Severo
+~The Umbral Warden|El Guardián Umbrío
+~The Umbral Stalker|El Acechador Umbrío
+~The Umbral Revenant|El Resucitado Umbrío
+~The Umbral Husk|El Cascarón Umbrío
+~The Umbral Sentinel|El Centinela Umbrío
+~The Umbral Reaver|El Saqueador Umbrío
+~The Umbral Pilgrim|El Peregrino Umbrío
+~The Umbral Outcast|El Paria Umbrío
+~The Umbral Shade|El Espectro Umbrío
+~The Umbral Marauder|El Merodeador Umbrío
+~The Umbral Acolyte|El Acólito Umbrío
+~The Umbral Vagrant|El Vagabundo Umbrío
+~The Umbral Herald|El Heraldo Umbrío
+~The Umbral Drifter|El Errante Umbrío
+~The Umbral Penitent|El Penitente Umbrío
+~The Umbral Forsworn|El Perjuro Umbrío
+~Drops from {0} +{1}|Cae de {0} +{1}
+~Defeated {0} ago|Derrotado hace {0}
+~Next day counts|Cuenta el día siguiente
+~SWAP {0}|CAMBIAR {0}
+~HELM|YELMO
+~ARMOR|ARMADURA
+~CAPE|CAPA
+~RING|ANILLO
+~AMULET|AMULETO
+~BOOTS|BOTAS
+~GLOVES|GUANTES
+~WEAPON|ARMA
+~{0} days left|quedan {0} días
+~{0} day left|queda {0} día
+~{0} of {1} teams|{0} de {1} equipos
+~{0} opens in {1} days gets you drawn.|Con {0} aperturas en {1} días entras al sorteo.
+~The Throne|El Trono
+~{0} clears|{0} victorias
+~{0} clear|{0} victoria
+~{0}'s team|equipo de {0}
+~{0}% of the damage by Sunday.|{0}% del daño antes del domingo.
+~{0} hours of sleep|{0} horas de sueño
+~+{0} step|+{0} paso
+~+{0} flight|+{0} tramo
+~{0} min of sleep|{0} min de sueño
+~{0} of {1} · {2} steps, {3} flights, {4} sleep waiting|{0} de {1} · {2} pasos, {3} tramos y {4} de sueño en espera
+~— A MYTHIC BOW, EARNED NOT BOUGHT|— UN ARCO MÍTICO, GANADO, NO COMPRADO
+~FIRST WIELDER: {0}|PRIMER PORTADOR: {0}
+~{0}-CLASS|CLASE {0}
+~STRATEGIST|ESTRATEGA
+~TACTICIAN|TÁCTICO
+~INSTINCT|INSTINTO
+~APEX|CÚSPIDE
+~IN A DAY|EN UN DÍA
+~{0} spare copies ·|{0} copias de repuesto ·
+~{0} spare copy ·|{0} copia de repuesto ·
+~{0} kill · {1} · {2} · duplicate|{0} victoria · {1} · {2} · repetida
+~{0} kill · {1} · {2}|{0} victoria · {1} · {2}
+~Your last 14 days are already counted: {0} wins, {1} XP.|Tus últimos 14 días ya cuentan: {0} victorias, {1} XP.
+~nights of {0}|noches de {0}
+~/ {0} nights of {1}|/ {0} noches de {1}
+~{0} nights|{0} noches
+~{0} night|{0} noche
+~/ {0} nights|/ {0} noches
+~a night|por noche
+~{0} so far|{0} hasta hoy
+~{0} · Weekly boss|{0} · Jefe semanal
+~{0} Each level also adds 2% to the {1} from your relics.|{0} Cada nivel también suma 2% a: {1} de tus reliquias.
+~Set · wear {0} for the full bonus|Conjunto · lleva {0} para el bono completo
+~SLOT|ESPACIO
+~Next: {0} · need {1} more|Siguiente: {0} · faltan {1}
+~First found {0}|Encontrada por primera vez: {0}
+~TALK|CHARLA
+~{0} · BUILD {1}|{0} · VERSIÓN {1}
+~{0} steps walked|{0} pasos caminados
+~{0} steps in one week|{0} pasos en una semana
+~Summoning {0}'s Echo|Invocando el Eco de {0}
+~{0} is down. You are alone.|{0} cayó. Quedas tú.
+~TURN|TURNO
+~reached|alcanzado
+~{0} · yours|{0} · tuya
+~{0} more|{0} más
