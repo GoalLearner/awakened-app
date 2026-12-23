@@ -74,3 +74,9 @@ test('nothing saved is in Spanish', async ({ page }) => {
   const bad = await page.evaluate(() => Object.keys(localStorage).filter((k) => /Cacer|Ejército|Piso |Rango |Portal del|Lobo de Acero|botín/i.test(localStorage.getItem(k) || '')));
   expect(bad).toEqual([]);
 });
+
+test('a sentence is put into Spanish whole, or left as it is', async ({ page }) => {
+  await boot(page, 'es');
+  const t = await page.evaluate(() => ['The Bleak Shade used CLEAVE!', 'You take 22 from venom.', 'Drops from The Insomniac +2', 'Dec 20 – 26', 'A line nobody has put into Spanish, and the day is long'].map((s) => (window as any).AWLang.t(s)));
+  expect(t).toEqual(['¡El Espectro Lúgubre usó HENDIDURA!', 'Recibes 22 por veneno.', 'Cae del Insomne +2', '20 – 26 dic', 'A line nobody has put into Spanish, and the day is long']);
+});

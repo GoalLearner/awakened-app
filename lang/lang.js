@@ -36,7 +36,7 @@
       var words = k.replace(/\{\d+\}/g, ' ').match(WORD) || []; if (!words.length) return;
       var w = words.reduce(function (a, b) { return b.length > a.length ? b : a; }).toLowerCase();
       var order = [], re = k.replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace(/\{(\d+)\}/g, function (_, n) { order.push(+n); return '(.*?)'; });
-      var p = { re: new RegExp('^' + re + '$', 'i'), order: order, v: v, lit: k.replace(/\{\d+\}/g, '').length };
+      var bare = k.replace(/\{\d+\}/g, ''), p = { loud: shout(bare), re: new RegExp('^' + re + '$', 'i'), order: order, v: v, lit: k.replace(/\{\d+\}/g, '').length };
       if (!byWord.has(w)) byWord.set(w, []); byWord.get(w).push(p);
     });
     byWord.forEach(function (a) { a.sort(function (x, y) { return y.lit - x.lit; }); });
@@ -50,9 +50,10 @@
   var DAY = { Sun: 'dom', Mon: 'lun', Tue: 'mar', Wed: 'mié', Thu: 'jue', Fri: 'vie', Sat: 'sáb' };
   var names = new Set();   // hunters' names, as the app shows them (_dn)
   // a very short phrase ("The {0}") only when the rest of it is known too: never "El Frozen Gate"
-  function knows(r) { for (var i = 1; i < r.length; i++) if (/[A-Za-z]{2}/.test(r[i]) && !names.has(r[i]) && tr(r[i], 2) === r[i]) return false; return true; }
+  function knows(r) { for (var i = 1; i < r.length; i++) if (/[A-Za-z]{2}/.test(r[i]) && !names.has(r[i]) && !exact.has(r[i]) && !lower.has(r[i].toLowerCase())) return false; return true; }
   // whole or not at all: a phrase never swallows a run of English it cannot say
   function prose(r) { for (var i = 1; i < r.length; i++) if ((r[i].match(/[A-Za-z']+/g) || []).length > 3 && !names.has(r[i]) && tr(r[i], 2) === r[i]) return true; return false; }
+  var HALF = /\b(the|and|is|are|you|your|with|from|sold|joined|have)\b/i;
   function look(s, depth) {
     if (names.has(s) && (depth > 0 || !exact.has(s))) return s;
     var v = exact.get(s); if (v !== undefined) return v;
@@ -75,17 +76,20 @@
       var a = byWord.get(w); if (!a) continue;
       for (var j = 0; j < a.length; j++) {
         if (best && a[j].lit <= best.lit) break;
+        if (a[j].loud && !shout(s)) continue;   // a label in capitals is not a sentence
         var r = a[j].re.exec(s); if (r && (a[j].lit > 4 ? !prose(r) : knows(r))) { best = a[j]; bm = r; break; }
       }
     }
     if (best) {
       var parts = {}; best.order.forEach(function (n, k) { parts[n] = bm[k + 1]; });
-      return like(s, best.v.replace(/\{(\d+)\}/g, function (_, n) { var q = parts[n]; return q === undefined ? '' : (depth < 3 ? tr(q, depth + 1) : q); }));
+      var made = like(s, best.v.replace(/\{(\d+)\}/g, function (_, n) { var q = parts[n]; return q === undefined ? '' : (depth < 3 ? tr(q, depth + 1) : q); }));
+      made = made.replace(/\b(de|a) El (?=\S)/g, function (_, w) { return w === 'a' ? 'al ' : 'del '; }).replace(/\b(DE|A) EL (?=\S)/g, function (_, w) { return w === 'A' ? 'AL ' : 'DEL '; });
+      if (shout(s) || !HALF.test(made)) return made;
     }
     // a line of parts: "C-RANK SHADOW · +1.25%"
     var sep = [' · ', ' — ', ', '];
     for (var q = 0; q < sep.length && depth < 3; q++) if (s.indexOf(sep[q]) > 0) {
-      var hit = false, all = true, o = s.split(sep[q]).map(function (x) { var y = tr(x, depth + 1); if (y !== x) hit = true; else if (/[A-Za-z]{2}/.test(x) && !names.has(x)) all = false; return y; }).join(sep[q]);
+      var hit = false, all = true, o = s.split(sep[q]).map(function (x) { var y = tr(x, depth + 1); if (y !== x) hit = true; else if (/[A-Za-z]{2}/.test(x) && !names.has(x) && !exact.has(x)) all = false; return y; }).join(sep[q]);
       if (hit && (all || q === 0)) return o;
     }
     var qt = /^([“"‘(])([\s\S]+)([”"’)])$/.exec(s);

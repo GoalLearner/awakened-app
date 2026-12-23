@@ -1,0 +1,160 @@
+~{0} falls|{0} cae
+~{0} fall|{0} caen
+~MISS|FALLO
+~Act I|Acto I
+~Act II|Acto II
+~Act III|Acto III
+~The Maker|El Creador
+~You take {0} from burn.|Recibes {0} por quemadura.
+~You take {0} from bleed.|Recibes {0} por sangrado.
+~ELIXIR|ELIXIR
+~ROT|PUTREFACCIÓN
+~The King or Queen|Rey o Reina
+~Again. {0} Pick one.|Otra vez. {0} Elige uno.
+~Last chance. Choose well. {0} Pick one.|Última oportunidad. Elige bien. {0} Elige uno.
+~Let us run an experiment.|Hagamos un experimento.
+~The First Vial|El Primer Frasco
+~SIGNET|SELLO
+~of the Second Awakened|del Segundo Despertado
+~CLEARED: FLOOR {0}|SUPERADO: PISO {0}
+~HIM. or HER.|ÉL. o ELLA.
+~The True Form|La Forma Verdadera
+~EVEN|PAREJO
+~Win: the title {0}|Ganas: el título {0}
+~Auto|Auto
+~{0} on your targets|{0} en tus objetivos
+~{0} / {1} flights together|{0} / {1} tramos juntos
+~combined|en total
+~each|cada uno
+~New bosses first, then missing drops. Your {0} targets are kept.|Primero jefes nuevos, luego botines que te faltan. Se conservan tus {0} objetivos.
+~New bosses first, then missing drops. Your target is kept.|Primero jefes nuevos, luego botines que te faltan. Se conserva tu objetivo.
+~It's first on today's list.|Es lo primero de hoy.
+~{0} left|quedan {0}
+~is hunting with you|caza contigo
+~of the sleep goal|de la meta de sueño
+~For {0}|Para {0}
+~The Gatewarden is slain.|El Guardián del Portal ha caído.
+~{0} is slain.|{0} ha caído.
+~{0} needs the latest update first.|{0} necesita primero la última actualización.
+~DUEL|DUELO
+~Storm of|Tormenta de
+~Form|Forma
+~just now|ahora mismo
+~The Retired Beast|La Bestia Retirada
+~IDEAS|IDEAS
+~IDEA|IDEA
+~BUG|ERROR
+~BUGS|ERRORES
+~POST|PUBLICAR
+~Staff of the Dreaming Court|Báculo de la Corte Soñadora
+~with {0}|con {0}
+~{0} rare items|{0} objetos raros
+~{0} rare item|{0} objeto raro
+~Rare item|Objeto raro
+~Ultra-rare item|Objeto ultrarraro
+~{0} ultra-rare items|{0} objetos ultrarraros
+~Verified workout ✓|Entrenamiento verificado ✓
+~over {0} hours ✓|más de {0} horas ✓
+~found|encontró
+~looted|obtuvo
+~claimed the|reclamó
+~{0} / {1} flights today|{0} / {1} tramos hoy
+~/ {0} flights today|/ {0} tramos hoy
+~{0} flights today|{0} tramos hoy
+~{0} flights today ·|{0} tramos hoy ·
+~Edit|Editar
+~{0} activities|{0} actividades
+~{0} activity|{0} actividad
+~· {0} gains|· {0} logros
+~You have too many pending requests.|Tienes demasiadas solicitudes pendientes.
+~Auras|Auras
+~{0} steps in {1} days + {2} sleep each night|{0} pasos en {1} días + {2} de sueño cada noche
+~night of {0}|noche de {0}
+~{0} workout min in {1} days + {2} sleep both nights|{0} min de entrenamiento en {1} días + {2} de sueño ambas noches
+~{0} of sleep, {1} nights back-to-back|{0} de sueño, {1} noches seguidas
+~Day {0} came up short on sleep. The run ended early.|Al día {0} le faltó sueño. La serie terminó antes.
+~Dropped from {0} and every weekly boss|Cae de {0} y de todos los jefes semanales
+~Drops from {0} and every weekly boss|Cae de {0} y de todos los jefes semanales
+~From {0}|De {0}
+~the Shadow Sovereign|el Soberano de las Sombras
+~{0} +{1}|{0} +{1}
+~{0} upgrade ready|{0} mejora lista
+~{0} upgrades ready|{0} mejoras listas
+~{0} active set|{0} conjunto activo
+~{0} active sets|{0} conjuntos activos
+~sold for {0} souls|vendida por {0} almas
+~{0} · sold for {1} souls|{0} · vendida por {1} almas
+~{0} kill · {1} · {2} · sold for {3} souls|{0} victoria · {1} · {2} · vendida por {3} almas
+~ULTRA|ULTRA
+~Awakened didn't start|Awakened no pudo abrir
+~Try again. If it keeps happening, tell us and we'll fix it.|Inténtalo de nuevo. Si sigue pasando, cuéntanos y lo arreglamos.
+~Tell us what happened|Cuéntanos qué pasó
+~Shadow of {0} has joined your army.|La Sombra de {0} se unió a tu ejército.
+~Shadow of {0}|Sombra de {0}
+~relics collected|reliquias reunidas
+~Train any stat to Lv5 to awaken your path.|Lleva cualquier atributo a Nv5 para despertar tu camino.
+~Not yours, not anyone else's. No phone numbers, addresses, or real names people did not share themselves.|Ni tuyos ni de nadie. Sin teléfonos, direcciones ni nombres reales que la gente no haya compartido.
+~Opening a topic takes {0} rank; replying takes {1} rank. Everyone can read. Hunt first, then speak.|Abrir un tema requiere rango {0}; responder, rango {1}. Todos pueden leer. Primero caza, luego habla.
+~TOP|TOP
+~{0} steps to pass {1}.|{0} pasos para pasar a {1}.
+~{0} to {1} letters, numbers, spaces, _ or -.|De {0} a {1} letras, números, espacios, _ o -.
+~checking|revisando
+~After the kill.|Después de la victoria.
+~Automatic news|Novedades automáticas
+~Still here.|Sigues aquí.
+~Hold on.|Espera.
+~You tapped|Tocaste
+~ONE MARK TO {0}|UNA MARCA PARA {0}
+~TWO MARKS TO {0}|DOS MARCAS PARA {0}
+~Tell the next hunter how you brought it down; nobody believes a walk can kill a boss until they read it from someone who did.|Cuéntale al próximo cazador cómo lo venciste; nadie cree que una caminata pueda vencer a un jefe hasta que lo lee de quien lo hizo.
+~Last week was quiet. This week starts fresh today.|La semana pasada fue tranquila. Esta empieza de cero hoy.
+~A single notification at the time you choose. Fires only on scheduled days.|Un solo aviso a la hora que elijas. Solo en los días programados.
+~LEFT TODAY|QUEDAN HOY
+~Left open|Quedó pendiente
+~Added for {0}|Agregado para {0}
+~{0} and {1}|{0} y {1}
+~Paid before|Ya cobrado
+~SELECT WEAPON|ELEGIR ARMA
+~SELECT {0}|ELEGIR {0}
+~MEGA|MEGA
+~Sleep {0}+ hours|Duerme más de {0} horas
+~Every hunter earns {0} souls and a relic when it falls.|Cada cazador gana {0} almas y una reliquia cuando cae.
+~Use emoji instead|Usar un emoji
+~Fees {0} souls · you have {1}. Each win pays for the next.|Entradas: {0} almas · tienes {1}. Cada victoria paga la siguiente.
+~{0} verified flights across the {1}-day hunt|{0} tramos verificados durante la cacería de {1} días
+~{0} · {1} MIN LEFT|{0} · QUEDAN {1} MIN
+~Floors {0}–{1} · next: {2}|Pisos {0}–{1} · siguiente: {2}
+~The Ashen Climb|La Subida de Ceniza
+~The Gilded Tier|El Nivel Dorado
+~The Sovereign Steps|Los Peldaños Soberanos
+~{0} souls a hunt|{0} almas por cacería
+~FIRE|FUEGO
+~Crimson|Festín
+~Feast|Carmesí
+~{0} is your ultimate now.|{0} es ahora tu definitiva.
+~8,000 steps a day: half the death risk of 4,000.|8,000 pasos al día: la mitad del riesgo de muerte que con 4,000.
+~A drifting wraith that sings over the rooftops at dusk. It does not frighten the restless; it waits for them. Give it three true nights of rest in a week and its song turns to silence.|Un espectro errante que canta sobre los tejados al anochecer. No asusta a los inquietos; los espera. Dale tres noches de verdadero descanso en una semana y su canto se vuelve silencio.
+~First kill · {1} · {2}|Primera victoria · {1} · {2}
+~{0}st kill · {1} · {2}|Victoria {0} · {1} · {2}
+~{0}nd kill · {1} · {2}|Victoria {0} · {1} · {2}
+~{0}rd kill · {1} · {2}|Victoria {0} · {1} · {2}
+~{0}th kill · {1} · {2}|Victoria {0} · {1} · {2}
+~First kill · {1} · {2} · duplicate|Primera victoria · {1} · {2} · repetida
+~{0}st kill · {1} · {2} · duplicate|Victoria {0} · {1} · {2} · repetida
+~{0}nd kill · {1} · {2} · duplicate|Victoria {0} · {1} · {2} · repetida
+~{0}rd kill · {1} · {2} · duplicate|Victoria {0} · {1} · {2} · repetida
+~{0}th kill · {1} · {2} · duplicate|Victoria {0} · {1} · {2} · repetida
+~First kill · {1} · {2} · revealed next|Primera victoria · {1} · {2} · se revela después
+~{0}st kill · {1} · {2} · revealed next|Victoria {0} · {1} · {2} · se revela después
+~{0}nd kill · {1} · {2} · revealed next|Victoria {0} · {1} · {2} · se revela después
+~{0}rd kill · {1} · {2} · revealed next|Victoria {0} · {1} · {2} · se revela después
+~{0}th kill · {1} · {2} · revealed next|Victoria {0} · {1} · {2} · se revela después
+~First kill · {1} · {2} · sold for {3} souls|Primera victoria · {1} · {2} · vendida por {3} almas
+~{0}st kill · {1} · {2} · sold for {3} souls|Victoria {0} · {1} · {2} · vendida por {3} almas
+~{0}nd kill · {1} · {2} · sold for {3} souls|Victoria {0} · {1} · {2} · vendida por {3} almas
+~{0}rd kill · {1} · {2} · sold for {3} souls|Victoria {0} · {1} · {2} · vendida por {3} almas
+~{0}th kill · {1} · {2} · sold for {3} souls|Victoria {0} · {1} · {2} · vendida por {3} almas
+~{0}: {1} steps short|{0}: le faltaron {1} pasos
+~{0}: {1} flights short|{0}: le faltaron {1} tramos
+~Jab or Hook|Directo o Gancho
+~{0} or {1}|{0} o {1}
