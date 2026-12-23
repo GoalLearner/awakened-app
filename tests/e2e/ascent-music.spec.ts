@@ -77,15 +77,16 @@ test('W1430 — every floor picks its theme, and every theme ships', async ({ pa
   }
 });
 
-test('W1430 — opening the Arena decodes no theme; a fight decodes and plays its own', async ({ page }) => {
+test('W1430 — opening the Arena decodes no fight theme; a fight decodes and plays its own', async ({ page }) => {
   test.setTimeout(90_000);
   const errs: string[] = [];
   page.on('pageerror', (e) => errs.push(String(e)));
   await boot(page, 25);
   await openArena(page);
   await page.waitForFunction(() => { const s = (window as any).__audState().status || {}; return !!s.battle_loop && !!s.boss_loop && !!s.arena_menu; }, null, { timeout: 30_000 });
-  const lz = await lazy(page);
-  expect((await decoded(page)).filter((n) => lz.includes(n))).toEqual([]);
+  await expect.poll(() => playing(page), { timeout: 30_000 }).toMatch(/^tower_loop_/);   // W1583 — the tower's own song, one of three
+  const lz = await lazy(page), song = await playing(page);
+  expect((await decoded(page)).filter((n) => lz.includes(n))).toEqual([song]);
   await page.locator(B + ' #tw-hero [data-ar="fight"]').first().click();
   await page.locator(B + ' [data-ar="introgo"]').click();
   await expect.poll(() => playing(page), { timeout: 30_000 }).toBe('battle_loop_d');
@@ -119,7 +120,7 @@ test('W1430 — the matchup loads the floor theme ahead; leaving the Arena frees
   const lz = await lazy(page);
   await page.locator(B + ' #tw-hero [data-ar="fight"]').first().click();
   await expect(page.locator(B + ' [data-ar="introgo"]')).toBeVisible();
-  await expect.poll(async () => (await decoded(page)).filter((n) => lz.includes(n)), { timeout: 30_000 }).toEqual(['battle_loop_d']);
+  await expect.poll(async () => (await decoded(page)).filter((n) => lz.includes(n) && !n.startsWith('tower_')), { timeout: 30_000 }).toEqual(['battle_loop_d']);   // W1583 — the tower's song plays on
   await page.locator('#arena-close').click();   // back to the tower
   await page.locator('#arena-close').click();   // out of the Arena
   await expect(page.locator('#arena-overlay')).toHaveClass(/hidden/);
@@ -150,4 +151,45 @@ test('W1555 — an Echo duel plays its own two songs: the matchup, then the figh
   await expect.poll(() => playing(page), { timeout: 30_000 }).toBe('duel_vs_loop');
   await page.locator('.ed-fight').click();
   await expect.poll(() => playing(page), { timeout: 30_000 }).toBe('duel_loop');
+});
+
+// W1583 — owner 2026-12-22: "better default music for the ascent tower... and randomly rotate between 3 songs"
+for (const [who, floor, beyond] of [['a climbing hunter', 25, 0], ['past floor 105', 101, 105]] as [string, number, number][]) {
+  test('W1583 — the tower plays its three songs at random, never one twice in a row (' + who + ')', async ({ page }) => {
+    test.setTimeout(120_000);
+    const errs: string[] = [];
+    page.on('pageerror', (e) => errs.push(String(e)));
+    await boot(page, floor, beyond);
+    await page.mouse.click(5, 5);   // the first tap unlocks audio
+    await page.evaluate(() => (window as any).Arena._battle.music.towerSecs(3));   // 3 s a song in place of 128
+    await openArena(page);
+    const heard: string[] = [];
+    await expect.poll(async () => {
+      const n = await playing(page);
+      if (n && heard[heard.length - 1] !== n) heard.push(n);
+      return new Set(heard).size;
+    }, { timeout: 80_000, intervals: [250] }).toBe(3);
+    for (const n of heard) expect(n).toMatch(/^tower_loop_[123]$/);
+    const held = (await decoded(page)).filter((n) => n.startsWith('tower_'));
+    expect(held.length).toBeLessThanOrEqual(2);   // the one playing and the next, never all three
+    expect(errs).toEqual([]);
+  });
+}
+
+test('W1583 — opening the tower again starts another song', async ({ page }) => {
+  test.setTimeout(90_000);
+  await boot(page, 25);
+  await page.mouse.click(5, 5);
+  let last = '';
+  const firsts = new Set<string>();
+  for (let i = 0; i < 5; i++) {
+    await openArena(page);
+    await expect.poll(() => playing(page), { timeout: 30_000 }).toMatch(/^tower_loop_/);
+    const n = String(await playing(page));
+    expect(n).not.toBe(last); last = n; firsts.add(n);
+    await page.locator('#arena-close').click();
+    await expect(page.locator('#arena-overlay')).toHaveClass(/hidden/);
+    await expect.poll(() => playing(page)).toBe(null);
+  }
+  expect(firsts.size).toBeGreaterThanOrEqual(2);
 });

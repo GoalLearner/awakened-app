@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.11';   // 4.0.11 (W1582, owner 2026-12-22 "push it and build 804 when the tests pass"; 4.0.10 is live, its train closed). 4.0.10 (W1574, owner 2026-12-21 "Build it for now"; Apple approved 4.0.9 on 2026-12-21 and closed its train). 4.0.9 (W1565, owner 2026-12-20 "Build it this way"): the Outsiders, the floor backgrounds, the boss look drops. 4.0.9 (owner 2026-12-19 "Build when all of this is completed"): S-tier drops, Echo without the Arena, the first day. 4.0.8 (W1546, owner 2026-12-13 "Build it and push to TestFlight"; Apple approved 4.0.7 on 2026-12-13 and closed its train): floor 105, the Architect. 4.0.7 (W1525, Apple approved 4.0.6 on 2026-12-11 and closed its train). 4.0.6 (W1497, Apple approved 4.0.5 on 2026-12-08 and closed its train). 4.0.5 (W1490, owner 2026-12-07 "once all is done raise the version and build 761"): co-op plays like the Ascent (W1488), cheaper E-B relic upgrades (W1489), holiday bosses 2 XP (W1487); 4.0.4 was approved, its train closed. 4.0.4 (W1458, owner 2026-12-05 "yes do a test build"): the battle feel test build (4.0.3 was approved, its train closed). 4.0.3 (W1453, owner 2026-12-04 "add the star prompt"): Apple's star sheet in the iOS app. 4.0.2 (W1448, owner 2026-12-04 "Yes build" 727 as 4.0.2): floor 103 eased, the Collection Log counts all 75 relics. 4.0.1 (W1432): floor 103, Eternal Form, the Ascent's music on by default. 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.11-w1582';   // 4.0.11
+  const APP_BUILD_TAG = '4.0.11-w1583';   // 4.0.11
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -19740,7 +19740,7 @@
                          alch: () => ({ ALCH_POWER, ALCH_SHARES: ALCH_SHARES.slice(), ALCH_ENRAGE_ATK, ALCH_ENRAGE_EDGE, ALCH_BRUTE_DEF, ALCH_BRUTE_CLIFF, ALCH_SHOW, ALCH_FORM_POWER, ALCH_DOT, ALCH_FLAIL_PCT, ALCH_TURN_CAP,
                            VENOM_PCT, VENOM_DUR, VIAL_HEAL, VIAL_ATK, VIAL_ROT, VIAL_DUR, ALCH_FORMS: ALCH_FORMS.map((F) => Object.assign({}, F, { kit: F.kit.slice() })) }),   // W1525
                          alchLines: () => ALCH_LINES, vialPending: arenaVialPending, pickVial: arenaPickVial,   // W1525
-                         music: { ctx: () => _AUD.ctx, forFloor: _ascMusicFor, set: _ascMusicSet, jugg: _ascJuggMusic, alch: _ascAlchMusic, lazy: () => [..._AUD_LAZY], decoded: () => Object.keys(_AUD.buffers),   // W1430
+                         music: { towerSecs: (n) => { TOWER_SONG_S = n; }, ctx: () => _AUD.ctx, forFloor: _ascMusicFor, set: _ascMusicSet, jugg: _ascJuggMusic, alch: _ascAlchMusic, lazy: () => [..._AUD_LAZY], decoded: () => Object.keys(_AUD.buffers),   // W1430
                                   bytes: () => Object.keys(_AUD.buffers).map((k) => { const b = _AUD.buffers[k]; return [k, b ? b.length * b.numberOfChannels * 4 : 0]; }),   // W1534 — decoded PCM per slot (float32)
                                   outcome: _ascOutcomeFor, intro: _ascIntroFor, loopAt: () => Object.assign({}, _AUD_LOOP_AT), once: () => [..._AUD_ONCE],   // W1530
                                   now: () => ({ slot: _AUD.musicSlot, on: !!_AUD.musicSrc, loop: !!(_AUD.musicSrc && _AUD.musicSrc.loop), loopStart: _AUD.musicSrc ? _AUD.musicSrc.loopStart : null, want: _AUD.want }) },
@@ -20289,11 +20289,7 @@
     _arClearTimers();
     _arRevealing = false;
     _arSess = null;
-    try {   // W248 — lofi menu loop (no-op if already playing); W1430 — past the summit, the Beyond tower has its own theme
-      const _bt = (getAscentState().highestCleared | 0) >= ASCENT_FLOORS;
-      _audRelease(_bt ? ['beyond_loop'] : []);
-      _audWantMusic(_bt ? 'beyond_loop' : 'arena_menu', 'arena_menu');
-    } catch (_) {}
+    try { _towerMusic(); } catch (_) {}   // W1583 — one of its three songs, at random
     _arBodyMode(true);
     const st = getAscentState();
     const left = _ascTestBuild ? Infinity : ascentLivesLeft();   // W620 — Infinity for members, so FIGHT never locks (W1061: and in a test build)
@@ -20891,6 +20887,8 @@
             'f105_loop_1', 'f105_loop_2', 'f105_loop_3', 'f105_win', 'f105_lose', 'f105_intro',
             // W1555 — the duels' own two (owner 2026-12-19): the matchup and the fight
             'duel_vs_loop', 'duel_loop',
+            // W1583 — the tower screen's three (owner 2026-12-22), played at random (_towerMusic)
+            'tower_loop_1', 'tower_loop_2', 'tower_loop_3',
             // W423 — PvP tier-ceremony stings (Suno). Played on the SFX bus, not music.
             'ascent_promote', 'ascent_apex', 'ascent_demote',
             'sfx_lunge', 'sfx_hit_normal', 'sfx_hit_crit', 'sfx_miss_dodge', 'sfx_hp_drain', 'sfx_ko', 'sfx_boss_intro',
@@ -20918,7 +20916,8 @@
     'boss_win', 'boss_lose', 'f100_lose', 'f101_win', 'f101_lose', 'f102_win', 'f102_lose', 'f103_win', 'f103_lose',
     'f104_win', 'f104_lose', 'gate1_win', 'gate1_lose', 'f101_intro', 'f102_intro', 'f103_intro', 'f104_intro', 'gate1_intro',
     'f105_loop_1', 'f105_loop_2', 'f105_loop_3', 'f105_win', 'f105_lose', 'f105_intro',   // W1546 — floor 105's six
-    'duel_vs_loop', 'duel_loop']);   // W1555
+    'duel_vs_loop', 'duel_loop',   // W1555
+    'tower_loop_1', 'tower_loop_2', 'tower_loop_3']);   // W1583
   // W1534 — the iPhone's page died mid-fight on floor 104 (build 779): measured at 390x844, the fight held ~160 MB of decoded
   // music (float PCM, ~23 MB a loop) beside its rigs. Two more groups now leave memory when they are not needed:
   //   SHED: the menu theme and the two old loops are decoded when the Arena opens (as before), let go once an Ascent fight's
@@ -21243,7 +21242,7 @@
       _AUD.live = src; _audSession();   // W1561 — before the first note
       src.addEventListener('ended', () => { if (_AUD.live === src) { _AUD.live = null; _audSession(); } });
       src.start(); _audFreeOnEnd(src, g);   // W1534
-      _AUD.musicSrc = src; _AUD.musicGain = g; _AUD.musicLoop = !!loop; _AUD.musicSlot = slot;
+      _AUD.musicSrc = src; _AUD.musicGain = g; _AUD.musicLoop = !!loop; _AUD.musicSlot = slot; _AUD.musicAt = c.currentTime;
     } catch (_) {}
     if (_AUD.keep) _audRelease(_AUD.keep);   // W1430 — the theme it replaced was still playing at the last release
   }
@@ -21280,9 +21279,39 @@
   function _audPlayLoop(slot, alt) {
     _AUD.theme = [slot, alt || null, 0];   // W1549 — what the music button brings back
     if (_AUD.buffers[slot]) { _AUD.want = null; _AUD.wantAlt = null; _audPlayMusic(slot, true); return; }
-    if (_AUD.missing[slot] || !_audMusicOn()) { _AUD.want = null; _AUD.wantAlt = null; if (alt && alt !== slot && _audMusicOn()) _audPlayAlt(alt); return; }   // W1534 — the alt may have been shed
+    if (_AUD.missing[slot] || !_audMusicOn()) { _AUD.want = null; _AUD.wantAlt = null; if (!_audMusicOn()) _AUD.lastPlay = slot + ': music-off'; if (alt && alt !== slot && _audMusicOn()) _audPlayAlt(alt); return; }   // W1534 — the alt may have been shed
     _AUD.want = slot; _AUD.wantAlt = alt || null;
     _audEnsure([slot]);
+  }
+  // W1583 — the tower screen's music (owner 2026-12-22: "better default music for the ascent tower... and randomly rotate
+  // between 3 songs"): a random one of three on arriving, never the one heard last (kept across launches), and another after
+  // two times through (64 s each). One song is decoded at a time; the next loads 15 s before the change.
+  const TOWER_SONGS = ['tower_loop_1', 'tower_loop_2', 'tower_loop_3'];
+  let TOWER_SONG_S = 128, _towerT = null, _towerNext = null;
+  function _towerPick() {
+    let last = null; try { last = localStorage.getItem('hb_tower_song'); } catch (_) {}
+    const have = TOWER_SONGS.filter((s) => !_AUD.missing[s]), fresh = have.filter((s) => s !== last), from = fresh.length ? fresh : have;
+    return from[Math.floor(Math.random() * from.length)] || TOWER_SONGS[0];
+  }
+  function _towerPlay(slot) {
+    _towerNext = null;
+    try { localStorage.setItem('hb_tower_song', slot); } catch (_) {}
+    _audRelease([slot]); _audPlayLoop(slot, 'arena_menu');
+  }
+  function _towerMusic() {
+    const on = _AUD.musicSrc && TOWER_SONGS.includes(_AUD.musicSlot), due = TOWER_SONGS.includes(_AUD.want);
+    if (!on && !due) _towerPlay(_towerPick());   // the screen drawn again, or back from a matchup: the song goes on
+    if (!_towerT) _towerT = setInterval(_towerTick, 1000);
+  }
+  function _towerTick() {
+    if (_arView !== 'tower') { clearInterval(_towerT); _towerT = null; _towerNext = null; return; }
+    const c = _AUD.ctx;
+    if (!c || !_AUD.musicSrc || !TOWER_SONGS.includes(_AUD.musicSlot)) return;
+    const t = c.currentTime - (_AUD.musicAt || 0);   // the audio clock: it stands still while the app is away
+    if (t < TOWER_SONG_S - 15) return;
+    if (!_towerNext) { _towerNext = _towerPick(); _AUD.keep = [_AUD.musicSlot, _towerNext]; _audEnsure([_towerNext]); }
+    if (_AUD.missing[_towerNext]) { _towerNext = null; return; }
+    if (t >= TOWER_SONG_S && _AUD.buffers[_towerNext]) { const n = _towerNext; _audStopMusic(1.5); _towerPlay(n); }
   }
   // W1430 — the Ascent's music by floor (owner 2026-12-03: "the more music the merrier ... give it life"). Floors 1-20
   // keep the first battle loop, then one per rank band; milestone bosses get one per pair (10 and 20 keep the first boss

@@ -158,7 +158,7 @@ test('no music while it is summoning, even when the tower was playing', async ({
   await boot(page, { summon: 'slow' });
   await page.mouse.click(5, 5);   // the first tap unlocks audio
   await tower(page);
-  await expect.poll(() => music(page), { timeout: 30_000 }).toBe('arena_menu');
+  await expect.poll(() => music(page), { timeout: 30_000 }).toMatch(/^tower_loop_/);   // W1583
   await spar(page);
   await expect(page.locator('.es')).toBeVisible();
   await expect.poll(() => music(page)).toBe(null);
