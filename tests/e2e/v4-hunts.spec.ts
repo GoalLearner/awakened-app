@@ -204,20 +204,18 @@ test.describe('what a win raises', () => {
 });
 
 test.describe('new hunters', () => {
-  test('the last choice is what to train; what it picks is kept, and nothing is owed', async ({ page }) => {
+  test('W1578: no path to choose; the Ascent leads to the last question, the hunter trains Balanced, and nothing is owed', async ({ page }) => {
     await page.goto('/');
     await page.waitForFunction(() => !!(window as any).__ob);
-    await page.evaluate(() => (window as any).__ob.go('vow'));
-    await expect(page.locator('[data-cn-train]')).toHaveCount(3);
-    await expect(page.locator('#cn-enter')).toBeDisabled();
-    await page.locator('[data-cn-train="defense"]').dispatchEvent('click');
-    await page.locator('#cn-enter').dispatchEvent('click');
+    expect(await page.evaluate(() => (window as any).__ob.order)).not.toContain('vow');
+    await page.evaluate(() => (window as any).__ob.go('ascent'));
+    await page.locator('#cn-ascentNext').dispatchEvent('click');
     await expect(page.locator('.ob4-src-skip')).toBeVisible({ timeout: 8000 });
     await page.locator('.ob4-src-skip').dispatchEvent('click');
     await page.waitForTimeout(6000);
     await page.evaluate(() => { const b = document.getElementById('notif-explain-enable'); if (b) b.click(); });
     await expect.poll(() => page.evaluate(() => localStorage.getItem('hb_v4')), { timeout: 12_000 }).toContain('"fresh":1');
-    expect(await page.evaluate(() => [localStorage.getItem('hb_training'), localStorage.getItem('hb_habits')])).toEqual(['defense', '[]']);
+    expect(await page.evaluate(() => [(window as any).__v4.training(), localStorage.getItem('hb_habits')])).toEqual(['balanced', '[]']);
     await expect(page.locator('#v4-letter')).toHaveCount(0);
   });
 });
@@ -452,7 +450,26 @@ test.describe('the Hunts tab', () => {
     await expect(b.locator('.hl-more')).toHaveCount(1);
     await expect(b.locator('.hl-more')).toContainText(/More longer hunts open at [DCBAS] rank · [\d,]+ XP to go/);
     expect(await b.locator('.r5[data-hl-road="weeksteps"] .b5[data-hl-id="the_footsore_herald"]').count()).toBeGreaterThan(0);   // on the week's road
-    expect(await b.evaluate((el) => new Set(Array.from(el.querySelectorAll('.b5[data-b]')).map((p) => p.getAttribute('data-b'))).size)).toBe(5);
+    expect(await b.evaluate((el) => new Set(Array.from(el.querySelectorAll('.b5[data-b]')).filter((p) => !p.classList.contains('s-lock')).map((p) => p.getAttribute('data-b'))).size)).toBe(5);
+  });
+  test('W1578: the next rank stands on every road under a lock, and only the next; it is never the one to reach, and a tap says when it opens', async ({ page }) => {
+    await boot(page, { ...NOBONUS, ...V4, hb_points: '5', hb_leaderboard: LB(3400) });
+    await onTab(page);
+    const locks = () => page.evaluate(() => Array.from(document.querySelectorAll('#hunt-board .b5.s-lock')).map((e) => e.getAttribute('data-b')));
+    expect(await locks()).toEqual(expect.arrayContaining(['the_glass_strider', 'the_dream_tyrant', 'the_ember_glutton', 'the_milestone_hound']));
+    expect(await page.evaluate(() => Array.from(document.querySelectorAll('#hunt-board .b5.s-lock .b5-rk')).every((e) => e.textContent === 'D' && !!e.querySelector('svg')))).toBe(true);
+    const steps = page.locator('#hunt-board .r5[data-hl-road="steps"]'), st = steps.locator('.b5[data-hl-id="the_glass_strider"]');
+    await expect(st).toHaveClass(/\bs-lock\b/);   // 3,400 steps are past its 3,000: still locked, nothing to strike
+    expect(await st.getAttribute('data-hx-strike')).toBeNull();
+    await st.dispatchEvent('click');
+    await expect(steps.locator('[data-hl-line]')).toContainText('The Glass Strider');
+    await expect(steps.locator('[data-hl-line] .hl-lock')).toHaveText('opens at D rank · 95 XP to go');
+    // up a rank: that one opens, and the lock moves to the next
+    await page.evaluate(() => { sessionStorage.setItem('__v4', '1'); localStorage.setItem('hb_points', '300'); });
+    await page.reload(); await page.waitForFunction(() => !!(window as any).__v4); await onTab(page);
+    await expect(page.locator('#hunt-board .b5[data-hl-id="the_glass_strider"]')).not.toHaveClass(/\bs-lock\b/);
+    const l = await locks();
+    expect(l).toContain('the_marathon_wraith'); expect(l).not.toContain('the_ashen_courier');
   });
   test('an S hunter with a watch sees all thirty-eight', async ({ page }) => {
     await boot(page, { ...NOBONUS, ...V4, hb_points: '13000', hb_leaderboard: LB(1200).replace('"workout_daily":{}', '"workout_daily":{"' + key(1) + '":20}') });
@@ -617,6 +634,22 @@ test.describe('the Hunts tab', () => {
   });
 });
 
+test('W1580: the hunt a new hunter was paired for shows on the board without opening Co-op', async ({ page }) => {
+  await boot(page, { ...V4 });
+  await page.evaluate(async () => {
+    const w = window as any, now = Date.now();
+    localStorage.removeItem('hb_coop_ever');
+    w.Auth.coopBossList = async () => ({ ok: true, instances: [{ id: 'g1', boss_id: 'the_twin_maw', boss_rank: 'E', status: 'active', auto: 1, matched: 1,
+      goal_steps: 2000, part_cap: 1200, combined_steps: 900, challenger_user_id: 'me', partner_user_id: 'lyn', challenger_alias: 'Me', partner_alias: 'Lynne',
+      viewer_role: 'challenger', starts_at: new Date(now - 3600e3).toISOString(), ends_at: new Date(now + 6 * 3600e3).toISOString() }] });
+    await w.__coopFirstLook();
+  });
+  expect(await page.evaluate(() => localStorage.getItem('hb_coop_ever'))).toBe('1');
+  await page.locator('#tab-habits').dispatchEvent('click');
+  await expect(page.getByText(/900 \/ 2,000 steps together/).first()).toBeVisible();
+  await page.screenshot({ path: 'test-results/w1580-pair.png' });
+});
+
 test.describe('the Ledger, in boxes', () => {
   const at = (n: number, h: number) => new Date(key(n) + 'T' + String(h).padStart(2, '0') + ':00:00').getTime();
   const row = (id: string, n: number, h = 9) => ({ mode: 'solo', boss_id: id, bossName: id, rank: 'E', result: 'win', souls: 50, drop: null, ts: at(n, h) });
@@ -639,6 +672,13 @@ test.describe('the Ledger, in boxes', () => {
     await expect(wolf.locator('i.on')).toHaveCount(sunday ? 1 : 2);
     await expect(lg.locator('.hx-wgx b.gold')).toHaveText('130');
     await expect(lg.locator('.hx-wb', { hasText: 'The Coursing Dread' }).locator('i.on')).toHaveCount(1);
+  });
+  test('W1579: the Ledger opens on the first day, with nothing won yet', async ({ page }) => {
+    await boot(page, { ...NOBONUS, ...V4, hb_completions: '{}' });
+    await open(page);
+    await expect(page.locator('#ledger-view')).toBeVisible();
+    await expect(page.locator('#ledger-view .hx-rt button').first()).toBeVisible();
+    await page.screenshot({ path: 'test-results/w1579-ledger.png' });
   });
   test('the week and the month start on Sunday', async ({ page }) => {
     await boot(page, { ...NOBONUS, ...V4, ...UNLOCK });

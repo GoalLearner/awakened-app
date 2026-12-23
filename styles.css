@@ -34772,6 +34772,16 @@ button.pc-shard { cursor: pointer; font: inherit; -webkit-appearance: none; appe
 .ob4-s-hunt.is-bolt .ob4-maw img{filter:brightness(1.7) contrast(1.1)}
 .ob4-maw::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,17,26,.4),rgba(6,17,26,0) 25%,rgba(6,17,26,0) 55%,#06111a 100%)}
 .ob4-hunt-copy{position:absolute;left:24px;right:24px;top:44%;bottom:calc(var(--ob4-sb) + 4px);display:flex;flex-direction:column;gap:12px}
+.ob4-match{display:flex;align-items:center;gap:12px;flex:none;animation:ob4-rise .6s var(--ob4-settle) both}
+.ob4-match[hidden]{display:none}
+.ob4-rm .ob4-match{animation:none}
+.ob4-match-p{display:flex;flex:none}
+.ob4-match-f{width:52px;height:52px;border-radius:50%;overflow:hidden;background:#101b2d;box-shadow:0 0 0 1.5px var(--ob4-gold),0 0 0 4px #06111a;display:flex;align-items:center;justify-content:center;font:700 1.25rem/1 var(--ob4-hud);color:var(--ob4-gold)}
+.ob4-match-f + .ob4-match-f{margin-left:-10px}
+.ob4-match-f img{width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block}
+.ob4-match-t{display:flex;flex-direction:column;gap:4px;min-width:0}
+.ob4-match-t b{font-family:var(--ob4-display);font-weight:var(--ob4-dw2);font-size:1.375rem;line-height:1.1;color:var(--ob4-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ob4-match-t i{margin-left:8px;font:600 .75rem/1 var(--ob4-hud);font-style:normal;color:var(--ob4-ink2);letter-spacing:.03em}
 .ob4-relics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;perspective:900px;flex:none}
 .ob4-relic{position:relative;aspect-ratio:.78;border:0;padding:0;background:none;cursor:pointer}
 .ob4-relic-in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .55s var(--ob4-settle)}
@@ -34970,6 +34980,9 @@ button.pc-shard { cursor: pointer; font: inherit; -webkit-appearance: none; appe
 .ob4-ascent-copy{left:20px;right:20px;bottom:calc(var(--ob4-sb) + 78px);gap:6px}
 .ob4-s-ascent .ob4-foot{left:20px;right:20px;bottom:calc(var(--ob4-sb) + 4px)}
 }
+
+/* W1581 — the matched partner needs the room on the smallest phones */
+@media (max-height:620px){.ob4-s-hunt.is-matched .ob4-hunt-copy{top:25%}}
 
 /* ── W1058 · THE MATCHUP (ClaudeDesign handoff 31, "The Matchup — Boosts") ─────────
    One screen for regular floors and milestone bosses. YOUR POWER is the fight power;
@@ -38736,16 +38749,6 @@ button.pcc-quote { width: calc(100% - 40px); cursor: pointer; -webkit-appearance
 .stat-detail-train { width: calc(100% - 40px); margin: 6px 20px 4px; padding: 14px; border: 1px solid var(--sd-color); border-radius: 12px; background: none; color: #f5f3fb; font: inherit; font-size: 15px; font-weight: 700; }
 .stat-detail-train.is-on { border-color: rgba(255,255,255,0.12); color: #a5a1b8; }
 .stat-detail-train.hidden { display: none; }
-/* Onboarding: what you train */
-.ob4-s-train .ob4-banners { flex: 1 1 auto; min-height: 0; margin-bottom: 18px; }
-.ob4-s-train .ob4-banner { aspect-ratio: auto; height: 100%; max-height: 560px; align-self: center; clip-path: polygon(0 0,100% 0,100% 95%,50% 100%,0 95%); }
-.ob4-banner--fig .ob4-banner-bg { opacity: .55; }
-.ob4-banner--fig::before { background: linear-gradient(180deg, rgba(7,7,26,0) 45%, rgba(7,7,26,.92) 86%); z-index: 1; }
-.ob4-banner .ob4-banner-fig { position: absolute; left: 50%; right: auto; top: auto; bottom: 9%; width: auto; max-width: none; height: 82%; transform: translateX(-50%); object-fit: contain; opacity: 1; filter: drop-shadow(0 10px 18px rgba(0,0,0,.6)); }
-.ob4-banner.is-on .ob4-banner-fig { transform: translateX(-50%) scale(1.04); }
-.ob4-banner--fig .ob4-banner-t { z-index: 2; bottom: 9%; }
-.ob4-banner--fig .ob4-banner-n { font-size: 1.375rem; }
-.ob4-banner--fig .ob4-sworn { z-index: 3; }
 /* The Ledger */
 .lg-nav { display: flex; align-items: center; justify-content: space-between; margin: 14px 2px 6px; }
 .lg-nav-t { font-size: 16px; font-weight: 700; color: #f5f3fb; }
@@ -39348,6 +39351,10 @@ html.v4 #hunt-row.hunt-row--idle .hunt-row-idle-text b{font-weight:700;color:#f5
 .h5 .b5-po{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:#24233f;isolation:isolate;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 2px 6px rgba(0,0,0,.45)}
 .h5 .b5-po>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:filter .5s}
 .h5 .b5.s-far .b5-po>img{filter:grayscale(1) brightness(.58) contrast(1.15)}
+.h5 .b5.s-lock .b5-po>img{filter:grayscale(.75) brightness(.62)}
+.h5 .b5.s-lock .b5-pl{opacity:.7}
+.h5 .b5.s-lock .b5-rk{gap:2px;padding:0 5px}
+.h5 .b5.s-lock .b5-rk svg{width:8px;height:8px}
 .h5 .b5.s-target .b5-po>img:not(.rv){filter:grayscale(1) brightness(.6) contrast(1.1)}
 .h5 .b5-po>img.rv{-webkit-clip-path:inset(var(--cut) 0 0 0);clip-path:inset(var(--cut) 0 0 0);filter:saturate(1.15);transition:clip-path .9s cubic-bezier(.2,.8,.2,1),-webkit-clip-path .9s cubic-bezier(.2,.8,.2,1)}
 .h5 .b5-wl{position:absolute;left:0;right:0;top:var(--cut);z-index:2;height:1.5px;margin-top:-.75px;background:linear-gradient(90deg,rgba(217,207,255,0),#ddd4ff 50%,rgba(217,207,255,0));box-shadow:0 0 6px 1px rgba(135,105,248,.8);transition:top .9s cubic-bezier(.2,.8,.2,1)}

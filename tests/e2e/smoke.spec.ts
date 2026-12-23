@@ -2693,7 +2693,7 @@ async function obRevealToWolf(page: Page) {
   await page.locator('#cn-strikeOne').click();
   await obOn(page, 'wolf');
 }
-/** Strike in one press (the keyboard path of hold-to-strike) and wait for the verdict. */
+/** Strike in one press and wait for the verdict. */
 async function obStrike(page: Page) {
   await page.locator('#cn-wolf').focus();
   await page.keyboard.press('Enter');
@@ -5007,41 +5007,17 @@ test.describe('AM · Onboarding v4, the touches (W947 → W1050)', () => {
     await expect(me.locator('.ob4-v')).toHaveText('18,860');
   });
 
-  test('holding the Wolf strikes it: letting go early cools and engages nothing, the full hold lands the real engage', async ({ page }) => {
+  test('W1578: one tap strikes the Wolf and lands the real engage', async ({ page }) => {
     await boot(page);
     await toWolf(page, 1544);
     const hold = page.locator('#cn-wolf'), next = page.locator('#cn-wolfNext');
     await expect(page.locator('#cn-wolfSub')).toHaveText('2,000 steps in a day');
     await expect(page.locator(OB + ' .ob4-today')).toHaveText('1,544');
-    await expect(page.locator(OB + ' .ob4-hold-l')).toHaveText('Hold to strike');
+    await expect(page.locator(OB + ' .ob4-hold-l')).toHaveText('Tap to strike');
     await expect(next).toBeDisabled();
-
-    const box = await hold.boundingBox();
-    await page.mouse.move(box!.x + box!.width / 2, box!.y + box!.height / 2);
-    // A short hold (a quarter of a second of the nine tenths) charges the ring and nothing else.
-    await watchCharge(page, WOLF);
-    await releaseAt(page, WOLF, '#cn-wolf', 0.2);   // W1175 — let go at a fifth, measured by the page
-    await page.mouse.down();
-    await page.waitForTimeout(250);
-    await page.mouse.up();
-    await expect.poll(() => charge(page, WOLF)).toBe(0);
-    const short = await chargeSeen(page);
-    const peak = Math.max(...short.map(([v]) => v));
-    expect(peak).toBeGreaterThan(0.1);
-    expect(peak).toBeLessThan(1);
-    expect(short.some(([, cls]) => /is-charging/.test(cls))).toBe(true);
-    await expect(page.locator(WOLF)).not.toHaveClass(/is-charging|is-hit|is-done/);
-    expect(await page.locator(WOLF).getAttribute('data-outcome')).toBeNull();
     expect(await engaged(page)).toBe(false);
-    await expect(next).toBeDisabled();
-    expect((await page.evaluate(() => (document.querySelector('#cn-hpi') as HTMLElement).style.width))).toBe('');   // the bar has not moved
 
-    // The full nine tenths of a second.
-    const t0 = Date.now();
-    await page.mouse.down();
-    await expect(page.locator(WOLF)).toHaveClass(/is-hit/, { timeout: 5_000 });
-    expect(Date.now() - t0).toBeGreaterThanOrEqual(800);
-    await page.mouse.up();
+    await hold.click();
     await expect(page.locator(WOLF)).toHaveAttribute('data-outcome', 'bleeds', { timeout: 5_000 });
     await expect(page.locator('#cn-wolfStamp')).toHaveText('It bleeds');
     await expect(page.locator('#cn-wolfSub')).toHaveText('456 steps left today');   // W1189 — 1,544 of 2,000
@@ -5061,23 +5037,10 @@ test.describe('AM · Onboarding v4, the touches (W947 → W1050)', () => {
     expect(fx).toContain('snd:hit');
   });
 
-  test('a tap strikes only once the fallback is offered; nothing walked leaves the Wolf unmoved', async ({ page }) => {
+  test('nothing walked leaves the Wolf unmoved, and the hunt is on all the same', async ({ page }) => {
     await boot(page, 0, 9000);
     await toWolf(page, 0, 9000);
-    const hold = page.locator('#cn-wolf');
-    const box = await hold.boundingBox();
-    await page.mouse.move(box!.x + box!.width / 2, box!.y + box!.height / 2);
-    // Inside the first two and a half seconds a tap is only a very short hold.
-    await page.mouse.down();
-    await page.mouse.up();
-    await expect(page.locator(OB + ' .ob4-hold-l')).toHaveText('Hold to strike');
-    expect(await fxLog(page)).not.toContain('hap:MEDIUM');
-    await expect(page.locator(OB + ' .ob4-hold-l small')).toHaveText('or tap', { timeout: 6_000 });
-    expect(await page.locator(WOLF).getAttribute('data-outcome')).toBeNull();   // two and a half seconds on, unstruck
-    expect(await engaged(page)).toBe(false);
-
-    await page.mouse.down();
-    await page.mouse.up();
+    await page.locator('#cn-wolf').click();
     await expect(page.locator(WOLF)).toHaveAttribute('data-outcome', 'unmoved', { timeout: 5_000 });
     await expect(page.locator('#cn-wolfStamp')).toHaveText('Unmoved');
     await expect(page.locator('#cn-pactBody')).toHaveText('Nothing landed. Walk, then come back.');
@@ -8449,7 +8412,7 @@ test.describe('BX · The pop-up leads to the marks (W1029)', () => {
     await expect(page.locator('#history-content .hx-mk').first()).toBeVisible();
   });
 
-  test('left alone it only goes away; an ad-hoc pop-up and a locked Ledger only dismiss', async ({ page }) => {
+  test('left alone it only goes away; an ad-hoc pop-up only dismisses', async ({ page }) => {
     await hunter(page, true);
     // an ad-hoc pop-up (a stat bonus, weekend warrior) is not in the list: it only dismisses
     await show(page, { name: 'Weekend Warrior', desc: 'Double XP today', label: 'BONUS' });
@@ -8464,10 +8427,10 @@ test.describe('BX · The pop-up leads to the marks (W1029)', () => {
     await expect(pop).toBeVisible();
     await expect(pop).toBeHidden({ timeout: 6_000 });
     await expect(page.locator('#status-content')).toBeVisible();
-    // the Ledger not open yet: there is nowhere to lead, so the hint does not promise it
+    // W1579: the Ledger is open from the first day, so a new hunter's pop-up leads there too
     await page.evaluate(() => { localStorage.removeItem('hb_history_unlocked_v1'); });
-    const locked = await page.evaluate(() => { (window as any).__ach.show({ id: 'week_warrior', name: 'Week Warrior', desc: 'x' }); return ((document.querySelector('#ach-popup .ach-popup-hint') as HTMLElement).textContent); });
-    expect(locked).toBe('Tap to dismiss');
+    const fresh = await page.evaluate(() => { (window as any).__ach.show({ id: 'week_warrior', name: 'Week Warrior', desc: 'x' }); return ((document.querySelector('#ach-popup .ach-popup-hint') as HTMLElement).textContent); });
+    expect(fresh).toBe('Tap to see your marks');
   });
 });
 

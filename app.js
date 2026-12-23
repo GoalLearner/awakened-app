@@ -157,10 +157,10 @@
   // Single source of truth for the app's marketing version. Bump this
   // when shipping a new TestFlight / App Store build (and add the
   // matching WHATS_NEW entry below).
-  const APP_VERSION = '4.0.10';   // 4.0.10 (W1574, owner 2026-12-21 "Build it for now"; Apple approved 4.0.9 on 2026-12-21 and closed its train). 4.0.9 (W1565, owner 2026-12-20 "Build it this way"): the Outsiders, the floor backgrounds, the boss look drops. 4.0.9 (owner 2026-12-19 "Build when all of this is completed"): S-tier drops, Echo without the Arena, the first day. 4.0.8 (W1546, owner 2026-12-13 "Build it and push to TestFlight"; Apple approved 4.0.7 on 2026-12-13 and closed its train): floor 105, the Architect. 4.0.7 (W1525, Apple approved 4.0.6 on 2026-12-11 and closed its train). 4.0.6 (W1497, Apple approved 4.0.5 on 2026-12-08 and closed its train). 4.0.5 (W1490, owner 2026-12-07 "once all is done raise the version and build 761"): co-op plays like the Ascent (W1488), cheaper E-B relic upgrades (W1489), holiday bosses 2 XP (W1487); 4.0.4 was approved, its train closed. 4.0.4 (W1458, owner 2026-12-05 "yes do a test build"): the battle feel test build (4.0.3 was approved, its train closed). 4.0.3 (W1453, owner 2026-12-04 "add the star prompt"): Apple's star sheet in the iOS app. 4.0.2 (W1448, owner 2026-12-04 "Yes build" 727 as 4.0.2): floor 103 eased, the Collection Log counts all 75 relics. 4.0.1 (W1432): floor 103, Eternal Form, the Ascent's music on by default. 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
+  const APP_VERSION = '4.0.11';   // 4.0.11 (W1582, owner 2026-12-22 "push it and build 804 when the tests pass"; 4.0.10 is live, its train closed). 4.0.10 (W1574, owner 2026-12-21 "Build it for now"; Apple approved 4.0.9 on 2026-12-21 and closed its train). 4.0.9 (W1565, owner 2026-12-20 "Build it this way"): the Outsiders, the floor backgrounds, the boss look drops. 4.0.9 (owner 2026-12-19 "Build when all of this is completed"): S-tier drops, Echo without the Arena, the first day. 4.0.8 (W1546, owner 2026-12-13 "Build it and push to TestFlight"; Apple approved 4.0.7 on 2026-12-13 and closed its train): floor 105, the Architect. 4.0.7 (W1525, Apple approved 4.0.6 on 2026-12-11 and closed its train). 4.0.6 (W1497, Apple approved 4.0.5 on 2026-12-08 and closed its train). 4.0.5 (W1490, owner 2026-12-07 "once all is done raise the version and build 761"): co-op plays like the Ascent (W1488), cheaper E-B relic upgrades (W1489), holiday bosses 2 XP (W1487); 4.0.4 was approved, its train closed. 4.0.4 (W1458, owner 2026-12-05 "yes do a test build"): the battle feel test build (4.0.3 was approved, its train closed). 4.0.3 (W1453, owner 2026-12-04 "add the star prompt"): Apple's star sheet in the iOS app. 4.0.2 (W1448, owner 2026-12-04 "Yes build" 727 as 4.0.2): floor 103 eased, the Collection Log counts all 75 relics. 4.0.1 (W1432): floor 103, Eternal Form, the Ascent's music on by default. 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.10-w1577';   // 4.0.10
+  const APP_BUILD_TAG = '4.0.11-w1582';   // 4.0.11
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -40016,6 +40016,15 @@
     // ride here, as W1237 did for 3.0.26. Co-op Gates leads.
     // W1532 — 4.0.7: floor 104 leads (owner 2026-12-11), then every boss's own music, the living bosses past 100, floor
     // 103's new title name, and the Steps board's titles. Floor 104's only reward is the title pair (owner: no drop, no background).
+    // W1582 — 4.0.11: the guides lead (W1579), then the locked next rank and the open Ledger (W1578/W1579).
+    '4.0.11': {
+      subtitle: 'New hunters start with a partner.',
+      items: [
+        { emoji: '', title: 'Hunt beside a new hunter', description: "New hunters now start with an active partner and a co-op boss. Play most days and that partner could be you. You can turn it off in Auto Hunts." },
+        { emoji: '', title: 'See what comes next', description: "Your Hunts board now shows the next rank's bosses under a lock. Tap one to see how much XP opens it." },
+        { emoji: '', title: 'The Ledger is open', description: "Your record of wins, XP and steps is there from the first day." },
+      ],
+    },
     // W1574 — 4.0.10. The board arrow (W1572) and The Last Tower (W1573) went out in 4.0.9 without a line, so they ride here.
     '4.0.10': {
       subtitle: 'New tiers, faster stats.',
@@ -49656,7 +49665,7 @@
   // W1499 (owner 2026-12-08: "I want these bosses to show what tier you need to be to do them ... User must clearly know why
   // if they aren't high enough level"; a hunter walked past a boss his rank had not opened and never knew why it paid
   // nothing; then "Any way to only show bosses that are available to you?"): every boss on the board wears its rank
-  // letter; the board shows only the bosses the hunter's rank has opened, and says where more wait: a road whose bosses
+  // letter; the board shows only the bosses the hunter's rank has opened (since W1578 the next rank's too, locked), and says where more wait: a road whose bosses
   // are all beaten "more open at B rank", the longer hunts one line "More longer hunts open at B rank · 1,985 XP to go".
   function _hxLocked(cfg) { return !!(cfg && !cfg.holiday && cfg.rank && cfg.rank !== 'H' && !isGateUnlocked(cfg.rank)); }
   function _hxRankToGo(rank) {
@@ -49669,6 +49678,13 @@
     let best = '';
     (list || []).forEach(function (b) { const r = b.cfg && b.cfg.rank; if (r && R.indexOf(r) >= 0 && (!best || R.indexOf(r) < R.indexOf(best))) best = r; });
     return best;
+  }
+  // W1578 (owner 2026-12-22, a new hunter's board "is quite empty with bosses"; "through the journey of tiers show only the
+  // next ranked tiers but as locked"): a road also shows the bosses of the hunter's next rank, dimmed under a lock. They are
+  // never the next to reach, never ready, and a tap says when they open. The ranks past that one stay off the board.
+  function _hxNextTier(cfg) {
+    const R = 'EDCBAS', i = R.indexOf(_hxMyRank());
+    return i >= 0 && i < R.length - 1 && !!cfg && cfg.rank === R[i + 1];
   }
   const HX_LOCK = '<svg viewBox="0 0 12 12" aria-hidden="true"><rect x="2.3" y="5.3" width="7.4" height="5.4" rx="1.2" fill="currentColor"/><path d="M3.9 5.4V4a2.1 2.1 0 0 1 4.2 0v1.4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>';
   // What a boss would pay now: a day's boss what is left of the 100, a longer one all of it.
@@ -50060,9 +50076,10 @@
     });
     const out = [];
     HB_ROADS.forEach(function (r) {
-      const all = roads[r.key] || [], list = all.filter(function (b) { return !b.lock; }), locked = all.filter(function (b) { return b.lock; });   // W1499
-      if (!list.length) return;
-      if (!_hbHasData(r.key) && !list.some(function (b) { return b.st === 'won' || b.st === 'ready' || b.st === ''; })) return;
+      const all = roads[r.key] || [], own = all.filter(function (b) { return !b.lock; }), locked = all.filter(function (b) { return b.lock; });   // W1499
+      if (!own.length) return;
+      if (!_hbHasData(r.key) && !own.some(function (b) { return b.st === 'won' || b.st === 'ready' || b.st === ''; })) return;
+      const list = own.concat(locked.filter(function (b) { return _hxNextTier(b.cfg); }));   // W1578
       list.sort(function (a, b) { return a.goal - b.goal || a.also - b.also; });
       if (r.key === 'workout') for (let i = 1; i < list.length; i++) if (list[i].goal <= list[i - 1].goal) list[i].goal = list[i - 1].goal * 1.5;   // the two workout bosses (W1460: only them; a holiday boss on a number another boss holds stands beside it)
       list.forEach(function (b) { b.tag = r.key === 'sleep' ? _hbHours(b.at) : r.key === 'workout' ? (b.also ? 'Strength' : b.at + ' min') : r.fmt(b.at); });
@@ -50082,9 +50099,10 @@
     });
     const by = function (a, b) { return a.goal - b.goal; }, out = [];
     const fix = function (list, v) { list.forEach(function (b) { if (b.st === 'far' && v >= b.goal) b.st = ''; }); };
-    const op = function (b) { return !b.lock; }, lk = function (b) { return b.lock; };   // W1499: the locked ones are only counted
-    if (steps.some(op)) { const v = _weekBossSteps(wk); fix(steps, v); out.push({ key: 'weeksteps', label: 'Steps this week', value: v, list: steps.filter(op).sort(by), locked: steps.filter(lk), floor: 0 }); }
-    if (nights.some(op)) { const h = nights[0].cfg.weekSleep.hours, v = _weekBossSleepNights(wk, h); fix(nights, v); out.push({ key: 'nights', label: 'Nights of ' + _sleepHrsTxt(h) + ' this week', value: v, list: nights.filter(op).sort(by), locked: nights.filter(lk), floor: 0 }); }
+    const op = function (b) { return !b.lock; }, lk = function (b) { return b.lock; };   // W1499: the locked ones are counted
+    const on = function (b) { return !b.lock || _hxNextTier(b.cfg); };   // W1578: and the next rank's stand on the road
+    if (steps.some(op)) { const v = _weekBossSteps(wk); fix(steps, v); out.push({ key: 'weeksteps', label: 'Steps this week', value: v, list: steps.filter(on).sort(by), locked: steps.filter(lk), floor: 0 }); }
+    if (nights.some(op)) { const h = nights[0].cfg.weekSleep.hours, v = _weekBossSleepNights(wk, h); fix(nights, v); out.push({ key: 'nights', label: 'Nights of ' + _sleepHrsTxt(h) + ' this week', value: v, list: nights.filter(on).sort(by), locked: nights.filter(lk), floor: 0 }); }
     return out;
   }
   // Each boss's state on its road (see _hlP), how far it is, and how much of the stretch up to it is walked.
@@ -50093,7 +50111,8 @@
     let first = -1;
     r.list.forEach(function (b, i) { if (first < 0 && !b.lock && b.st !== 'won' && b.st !== 'ready' && v < b.at) first = i; });
     r.list.forEach(function (b, i) {
-      const prev = i ? r.list[i - 1].at : (r.floor || 0);
+      let prev = r.floor || 0;
+      for (let j = i - 1; j >= 0; j--) if (!r.list[j].lock) { prev = r.list[j].at; break; }   // the stretch runs from the last boss that can be beaten
       b.frac = Math.max(0, Math.min(1, (v - prev) / Math.max(1e-6, b.at - prev)));
       b.left = Math.max(0, b.at - v);
       b.hl = b.lock ? 'lock' : _hx.kept[b.id] || b.st === 'won' ? 'won' : b.st === 'ready' ? 'ready' : v >= b.at ? 'close' : i === first ? (b.left <= near && !b.also ? 'close' : 'target') : 'far';   // reached, Apple Health still to confirm: lit
@@ -50147,7 +50166,7 @@
       (tg ? '<svg class="b5-arc" viewBox="0 0 100 100" aria-hidden="true"><circle class="tr" cx="50" cy="50" r="48"></circle><circle class="fl" cx="50" cy="50" r="48" style="stroke-dasharray:' +
         Math.max(0.01, f * H5_C).toFixed(1) + ' ' + H5_C.toFixed(1) + '"></circle></svg>' : '') +
       (st === 'ready' ? '<i class="b5-rp"></i>' : '') +
-      (o.rk ? '<i class="b5-rk">' + esc(o.rk) + '</i>' : '') +   // W1499: its rank letter
+      (o.rk ? '<i class="b5-rk">' + (st === 'lock' ? HX_LOCK : '') + esc(o.rk) + '</i>' : '') +   // W1499: its rank letter
       (o.lab != null ? '<em class="b5-pl">' + (st === 'won' ? HL_CK : '') + esc(o.lab) + '</em>' : '') + '</' + tag + '>';
   }
   // A boss that comes into reach while the tab is open wakes: it pops, a ring leaves it, the phone ticks (_renderHuntBoard).
@@ -50192,6 +50211,7 @@
     if (pb) return { k: 'p:' + pb.id, h: _h5PaidHtml(pb.id, _hx.kept[pb.id]) };
     const sel = find(_hx.focus[r.key]);
     if (sel && sel.h5 !== 'ready') {
+      if (sel.lock) { const n = _hxRankToGo(sel.cfg.rank); return { k: 's:' + sel.id, h: _hlNm(sel.cfg.name) + '<span class="hl-lock">opens at <b>' + esc(sel.cfg.rank) + ' rank</b>' + (n > 0 ? ' · ' + _hxN(n) + ' XP to go' : '') + '</span>' }; }   // W1578
       if (sel.h5 === 'won' && sel.wo) return { k: 's:' + sel.id, h: _hlNm(sel.cfg.name) + '<span>' + (sel.full ? 'reached · today’s 100 XP is full' : 'paid today') + '</span>' };
       if (sel.h5 === 'won') { const t = _hxWonAt(sel.id); return { k: 's:' + sel.id, h: _hlNm(sel.cfg.name) + '<span>beaten' + (t ? ' ' + esc(t) : '') + '</span>' }; }
       const pay = sel.wo ? _woPay(_hx.m.day.xp) : _hxPayOf(sel.id, _hx.m.day.xp);
@@ -50216,7 +50236,7 @@
     }
     const t = r.list.filter(function (b) { return b.h5 === 'target' && b.left > 0; })[0] || r.list.filter(function (b) { return b.h5 === 'target'; })[0];   // the next to reach, before one reached that Apple Health has still to confirm
     if (t) { const wp = t.wo ? _woPay(_hx.m.day.xp) : 0; return { k: 't:' + t.id, h: _hlNm(t.cfg.name) + '<span>' + _h5ToGo(r, t) + (wp > 0 ? ' · +' + wp + ' XP' : '') + '</span>' }; }
-    if (r.list.every(function (b) { return b.h5 === 'won'; })) {
+    if (r.list.every(function (b) { return b.lock || b.h5 === 'won'; })) {
       const nx = _hxNextRank(r.locked);   // W1499: more on this road, above the hunter's rank
       const fl = r.list.some(function (b) { return b.full; });   // W1500: a mark crossed off with the day's 100 full
       return { k: 'c', h: '<span>All beaten ' + (r.key === 'weeksteps' || r.key === 'nights' ? 'this week' : 'today') + (fl ? ' · today’s 100 XP is full' : '') + '</span>' + (nx ? '<span class="hl-lock">more open at <b>' + esc(nx) + ' rank</b></span>' : '') };
@@ -50235,7 +50255,7 @@
     const rdy = r.list.filter(function (b) { return b.h5 === 'ready'; });
     let ti = -1;
     r.list.forEach(function (b, i) { if (ti < 0 && b.h5 === 'target' && b.left > 0) ti = i; });
-    const feat = rdy[0] || r.list[ti] || r.list.filter(function (b) { return b.h5 === 'target'; })[0] || r.list[n - 1];
+    const feat = rdy[0] || r.list[ti] || r.list.filter(function (b) { return b.h5 === 'target'; })[0] || r.list.filter(function (b) { return !b.lock; }).pop() || r.list[n - 1];
     const say = _h5Say(r, rdy);
     return '<div class="r5' + (rdy.length ? ' hot' : '') + '" data-hl-road="' + esc(r.key) + '" style="--s:' + s + 'px">' +
       '<span class="r5-bg" data-h5-k="' + esc(feat.id) + '" aria-hidden="true"><img src="' + esc(getBossArtPath(feat.art || feat.id) || '') + '" alt="" draggable="false"></span>' +
@@ -50248,7 +50268,7 @@
           const st = b.h5, can = st === 'ready', nm = esc(b.cfg.name), sel = !can && _hx.focus[r.key] === b.id;
           const attrs = ' data-hl-id="' + esc(b.id) + '"' + (can && b.wo ? ' data-hx-walk="' + esc(b.id) + '" aria-label="' + nm + ', ' + esc(r.key === 'sleep' ? _hbHours(b.at) + ' of sleep' : _hxQty(r.key, b.at)) + '"'
             : can ? ' data-hx-strike="' + esc(b.id) + '" data-hl-on="' + esc(r.key) + '"' + (_hlShort(b.id) ? ' disabled' : '') + ' aria-label="Strike ' + nm + '"'
-            : ' data-hl-focus="' + esc(r.key) + '" aria-label="' + nm + '" aria-pressed="' + sel + '"');
+            : ' data-hl-focus="' + esc(r.key) + '" aria-label="' + nm + (b.lock ? ', opens at ' + esc(b.cfg.rank) + ' rank' : '') + '" aria-pressed="' + sel + '"');
           return _h5P(b.id, { x: xs[i], s: s, st: st, frac: b.frac, sel: sel, wake: _h5Wake(b.id, st), lab: b.tag, attrs: attrs, art: b.art, rk: b.wo || b.cfg.holiday ? '' : b.cfg.rank });
         }).join('') + '</div></div>';
   }
@@ -50417,7 +50437,7 @@
     _hx.m = { b: {}, day: day, plan: plan };
     const roads = _hxRoadsToday(now).concat(_hxRoadsWeek()), lall = _hxLongs(), shown = {};
     const longs = lall.filter(function (l) { return !l.lock; }), lockedLongs = lall.filter(function (l) { return l.lock; });   // W1499
-    roads.forEach(function (r) { r.list.forEach(function (b) { shown[b.id] = 1; }); });
+    roads.forEach(function (r) { r.list.forEach(function (b) { if (!b.lock) shown[b.id] = 1; }); });
     longs.forEach(function (l) { shown[l.id] = 1; });
     const open = live.filter(function (o) { return !_hx.kept[o.bossId] && BOSSES[o.bossId] && _hx.queue.indexOf(o.bossId) === -1; });
     let h = '';
@@ -50646,6 +50666,17 @@
     _armHabitsSideEffectsCoalesce();
   }
   try { window.__huntBoard = { html: _huntBoardHtml, render: _renderHuntBoard }; } catch (_) {}   // QA
+
+  // W1579 (owner 2026-12-22: "I want them to be immediately paired upon entering the app") — the server pairs a new hunter
+  // the moment the account is made; the board asks for that hunt as onboarding ends, and once more in case it was a beat late.
+  async function _coopFirstLook(again) {
+    try {
+      await _coopRefreshBadge(true);
+      if (localStorage.getItem('hb_coop_ever') === '1') { _huntCoop.at = 0; _huntRowSyncCoop(); }
+      else if (!again) setTimeout(function () { _coopFirstLook(true); }, 8000);
+    } catch (e) { _logSwallow('coop:firstLook', e); }
+  }
+  try { window.__coopFirstLook = _coopFirstLook; } catch (_) {}   // QA
 
   function _huntRowSyncCoop() {
     try {
@@ -57506,6 +57537,7 @@
     catch (_) { return 0; }   // unreadable state -> treat as new, tab stays hidden
   }
   function _historyUnlocked() {
+    if (!HABITS_ON) return true;   // W1579 (owner 2026-12-22: "ledger should be able to open") — open from the first day
     try { if (localStorage.getItem(_HIST_UNLOCK_KEY) === '1') return true; } catch (_) {}
     // W826 (Train 2, L10) — achievement popups fire from the very first
     // completion (first_step), but the only browsable achievements surface
@@ -57533,7 +57565,7 @@
       // Nudge only when it unlocks DURING play (opts.live), never on the silent
       // boot-time stamp an existing hunter gets.
       // W940 — the ledger still unlocks; on a hunter's first day it isn't announced.
-      if (firstTime && opts && opts.live && !_newHunterQuiet()) {
+      if (HABITS_ON && firstTime && opts && opts.live && !_newHunterQuiet()) {
         // W826 (L10) — an unlock via a first achievement lands the first visit on
         // the Milestones view (the thing they just earned), not the sparse grid.
         const viaAchievement = _historyActiveDays() < HISTORY_UNLOCK_DAYS;
@@ -86237,6 +86269,7 @@
         confirm.disabled = true;
         stamp.classList.add('is-on');
         ctx.fx.hap('medium'); ctx.fx.snd('stamp');
+        if (!preview) setTimeout(seekMatch, 3500);   // W1580 — the server is pairing them now; the hunt screen names the partner
         ctx.after(ctx.rm() ? 300 : 620, () => ctx.go('witness'));
       }
       confirm.addEventListener('click', confirmName);
@@ -86436,7 +86469,7 @@
       };
     })());
 
-    // ── 5 · THE FIRST GATE — hold to strike the Steel Wolf ──────
+    // ── 5 · THE FIRST GATE — tap to strike the Steel Wolf (W1578, was a hold) ──
     // The strike landing is where the hunt becomes real: the Wolf is ENGAGED
     // (a hunter's first engage is free, W771) and, when Apple Health already
     // shows the day's 6,000, KILLED through evaluateSteelWolfForDay: real
@@ -86448,13 +86481,13 @@
         '<div class="ob4-wolf-top"><div class="ob4-kicker">' + escH(WOLF_RANK) + '-rank</div><h1 class="ob4-boss">The Steel Wolf</h1>' +
         '<div class="ob4-hp"><div class="ob4-hp-bar"><i id="cn-hpi"></i></div><div class="ob4-hp-txt" id="cn-wolfSub"></div></div></div>' +
         '<div class="ob4-wolf-bottom"><div class="ob4-ammo"><span class="ob4-num ob4-num-l ob4-today">0</span><span>steps today</span></div>' +
-        '<button class="ob4-hold" id="cn-wolf" type="button" aria-label="Hold to strike the Steel Wolf"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="ob4-ring-t" cx="50" cy="50" r="47"></circle><circle class="ob4-ring-f" cx="50" cy="50" r="47" pathLength="1"></circle></svg><span class="ob4-hold-l">Hold to strike</span></button>' +
+        '<button class="ob4-hold" id="cn-wolf" type="button" aria-label="Strike the Steel Wolf"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="ob4-ring-t" cx="50" cy="50" r="47"></circle><circle class="ob4-ring-f" cx="50" cy="50" r="47" pathLength="1"></circle></svg><span class="ob4-hold-l">Tap to strike</span></button>' +
         '<div class="ob4-stamp-big" id="cn-wolfStamp"></div><div class="ob4-result" id="cn-pactBody"></div>' +
         '<div class="ob4-foot"><button class="ob4-btn ob4-carry is-off" id="cn-wolfNext" type="button" disabled>Carry on</button></div></div></section>');
-      const hold = e.querySelector('.ob4-hold'), label = e.querySelector('.ob4-hold-l'), bar = e.querySelector('#cn-hpi'), hptxt = e.querySelector('#cn-wolfSub');
+      const hold = e.querySelector('.ob4-hold'), bar = e.querySelector('#cn-hpi'), hptxt = e.querySelector('#cn-wolfSub');
       const ammo = e.querySelector('.ob4-ammo'), todayEl = e.querySelector('.ob4-today'), stamp = e.querySelector('#cn-wolfStamp');
       const result = e.querySelector('#cn-pactBody'), carry = e.querySelector('#cn-wolfNext');
-      let c = 0, raf = 0, holding = false, done = false, locked = false, t0 = 0, fallback = false, downAt = 0, autoing = false;
+      let c = 0, done = false, locked = false, autoing = false;
       const setC = (v) => { c = v; e.style.setProperty('--ob4-c', v.toFixed(3)); };
       // 2026-12-06 — Rive over the Wolf's picture: its eyes wake as the screen opens; the strike lands with claws of light
       const wolfArt = e.querySelector('.ob4-wolf-art'), wolfImg = wolfArt.querySelector('img');
@@ -86557,8 +86590,7 @@
       }
       function hit() {
         if (done) return;
-        done = true; holding = false;
-        cancelAnimationFrame(raf);
+        done = true;
         e.classList.remove('is-charging');
         setC(1);
         const today = D.today || 0, share = clamp(today / WOLF_NEED, 0, 1);
@@ -86580,46 +86612,15 @@
           : '<span class="ob4-num">' + fmt(WOLF_NEED - today) + '</span> steps left today';
         ctx.after(ctx.rm() ? 400 : 750, () => outcome(r, today));
       }
-      function loop(t) {
-        if (!holding) return;
-        setC(clamp((t - t0) / 900, 0, 1));
-        if (c >= 1) { hit(); return; }
-        raf = requestAnimationFrame(loop);
-      }
       function auto() {
         if (done || locked || autoing) return;
         autoing = true;
         ctx.fx.hap('medium');
         e.classList.add('is-charging');
         const from = c;
-        ctx.tween(450, (p) => setC(from + (1 - from) * p), hit);
+        ctx.tween(220, (p) => setC(from + (1 - from) * p), hit);
       }
-      hold.addEventListener('pointerdown', (ev) => {
-        if (done || locked || autoing) return;
-        ev.preventDefault();
-        try { hold.setPointerCapture(ev.pointerId); } catch (_) {}
-        holding = true;
-        downAt = performance.now();
-        t0 = downAt - c * 900;
-        e.classList.add('is-charging');
-        ctx.fx.hap('light');
-        raf = requestAnimationFrame(loop);
-      });
-      const up = () => {
-        if (!holding || done) return;
-        holding = false;
-        cancelAnimationFrame(raf);
-        e.classList.remove('is-charging');
-        if (fallback && performance.now() - downAt < 240) { auto(); return; }
-        const from = c;
-        ctx.tween(250, (p) => setC(from * (1 - p)));
-      };
-      hold.addEventListener('pointerup', up);
-      hold.addEventListener('pointercancel', up);
-      hold.addEventListener('lostpointercapture', up);
-      // Keyboard, switch and VoiceOver users strike in one press.
-      hold.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); auto(); } });
-      hold.addEventListener('click', (ev) => { if (ev.detail === 0) auto(); });
+      hold.addEventListener('click', auto);   // Enter, Space and VoiceOver click it too
       hold.addEventListener('contextmenu', (ev) => ev.preventDefault());
       carry.addEventListener('click', () => { if (carry.disabled) return; ctx.fx.hap('light'); ctx.next(); });
 
@@ -86643,10 +86644,8 @@
             openCarry();
             return;
           }
-          ctx.after(2500, () => { if (!done && !autoing) { fallback = true; label.innerHTML = 'Hold to strike<small>or tap</small>'; } });
           ctx.after(700, () => { if (!done) wakeRig = wolfRive('wake', 0); });
         },
-        exit: () => { holding = false; cancelAnimationFrame(raf); },
       };
     })());
 
@@ -86750,6 +86749,30 @@
       return inst;
     })());
 
+    // W1580 (owner 2026-12-22: "I also want the new users to see that they've matched up with their first co-op boss") — the
+    // partner the server gave this hunter when the account was made. Nothing found (offline, no free guide): the screen
+    // stays the plain Twin Maw it always was.
+    let _match = null, _matchBusy = false, _matchPaint = null;
+    async function seekMatch() {
+      if (_match || _matchBusy || preview || !window.Auth || typeof Auth.coopBossList !== 'function') return;
+      _matchBusy = true;
+      try {
+        const res = await Auth.coopBossList();
+        const inst = ((res && res.ok && res.instances) || []).filter((x) => x && x.status === 'active' && x.boss_id === 'the_twin_maw' && Number(x.matched))[0];
+        const them = inst && (_coopView(inst).others || [])[0];
+        if (them && them.alias) {
+          const m = { name: String(them.alias), goal: Number(inst.goal_steps) || 0, rank: '', face: '' };
+          try {
+            const p = await Auth.fetchPublicProfile(them.alias);
+            if (p && p.ok) { m.rank = String(p.rankTier || ''); const a = _pvpSafeAvatar(p.avatarId || ''); m.face = a ? (_bustSrc(a) || a) : ''; }
+          } catch (_) {}
+          _match = m;
+          if (_matchPaint) _matchPaint();
+        }
+      } catch (e) { _logSwallow('onboarding:match', e); }
+      _matchBusy = false;
+    }
+
     // ── 7 · THE HUNT — The Twin Maw, its real goal and its real drop pool ──
     ctx.add('hunt', (() => {
       const cfg  = (typeof COOP_BOSSES !== 'undefined') ? COOP_BOSSES.the_twin_maw : null;
@@ -86766,7 +86789,7 @@
           '<div class="ob4-relic-front"><img src="' + escH(c.art_path || '') + '" alt=""><div>' + escH(c.name) + '<small>' + escH(label) + '</small></div></div></div></button>';
       }).join('');
       const e = el('<section class="ob4-s ob4-full ob4-s-hunt"><div class="ob4-maw"><img id="cn-mawimg" src="assets/bosses/the-twin-maw.webp" alt="The Twin Maw"><div class="ob4-maw-flash"></div></div>' +
-        '<div class="ob4-hunt-copy"><div><div class="ob4-kicker">' + escH((cfg && cfg.rank) || 'E') + '-rank · Duo</div><h1 class="ob4-boss">The Twin Maw</h1></div>' +
+        '<div class="ob4-hunt-copy"><div class="ob4-match" id="cn-match" hidden></div><div><div class="ob4-kicker">' + escH((cfg && cfg.rank) || 'E') + '-rank · Duo</div><h1 class="ob4-boss">The Twin Maw</h1></div>' +
         '<p class="ob4-body" id="cn-mawLine"><b>' + fmt(goal) + '</b> combined steps. The relic drops for both.</p>' +
         '<div class="ob4-relics" id="cn-drops">' + relicHTML + '</div><div class="ob4-turnp" id="cn-party">' + (relicHTML ? '<span class="ob4-prompt">Turn the relics</span>' : '') + '</div><div class="ob4-grow"></div>' +
         '<div class="ob4-foot"><button class="ob4-btn" id="cn-huntAlone" type="button">Onward</button></div></div></section>');   // 2026-12-06 owner: "Remove summon a friend"
@@ -86787,11 +86810,23 @@
         ctx.after(90, () => e.classList.remove('is-bolt'));
         ctx.after(1800 + Math.random() * 3200, bolt);
       }
+      const face = (src, name) => '<span class="ob4-match-f">' + (src ? '<img src="' + escH(src) + '" alt="">' : escH(String(name || '?').charAt(0).toUpperCase())) + '</span>';
+      _matchPaint = () => {
+        if (!_match) return;
+        const box = e.querySelector('#cn-match');
+        let mine = ''; try { const a = getAvatarSrc(); mine = _bustSrc(a) || a; } catch (_) {}
+        box.innerHTML = '<span class="ob4-match-p">' + face(mine, U.name) + face(_match.face, _match.name) + '</span><span class="ob4-match-t"><span class="ob4-kicker">You’re matched with</span>' +
+          '<b>' + escH(_match.name) + (_match.rank ? '<i>' + escH(_match.rank) + '-rank</i>' : '') + '</b></span>';
+        box.hidden = false; e.classList.add('is-matched');
+        e.querySelector('.ob4-boss').previousElementSibling.textContent = 'Your first co-op boss';
+        if (_match.goal) e.querySelector('#cn-mawLine').innerHTML = '<b>' + fmt(_match.goal) + '</b> steps together today. The relic drops for both.';
+      };
       let arrived = false;
       return {
         el: e,
         enter: () => {
           e.classList.remove('is-bolt');
+          if (_match) _matchPaint(); else seekMatch();
           if (arrived) { bolt(); return; }
           arrived = true;
           e.classList.add('is-arrive');
@@ -86877,43 +86912,9 @@
     const _twDays = new Map();   // idx → Set of day names
     try { window.__obTraining = _CIN_TRAINING_HABIT_NAMES; } catch (_) {}   // QA: name a vow here and its path asks for days
 
-    // 4.0 — habits are off: the last choice is what to train. Same beat, same banners; a tap picks, the button swears it.
-    // Nothing is chosen for a hunter who skips (Balanced), and Status changes it any day.
-    if (!HABITS_ON) ctx.add('vow', (() => {
-      const PICK = [
-        { id: 'strength', name: 'Strength', bg: 'assets/backgrounds/lb-bg-arena.webp', pos: '50% 60%', fig: 'avatar-warrior.png' },
-        { id: 'defense',  name: 'Defense',  bg: 'assets/backgrounds/lb-hero.webp',     pos: '62% 30%', fig: 'avatar-paladin.png' },
-        { id: 'speed',    name: 'Speed',    bg: 'assets/backgrounds/bg_e.webp',        pos: '50% 70%', fig: 'avatar-assassin.png' },
-      ];
-      const e = el('<section class="ob4-s ob4-s-vow ob4-s-train"><h1 class="ob4-title ob4-vow-t">Choose a path.</h1>' +
-        '<div class="ob4-banners" id="cn-paths">' + PICK.map((p) =>
-          '<button class="ob4-banner ob4-banner--fig" type="button" data-cn-train="' + p.id + '"><img class="ob4-banner-bg" src="' + p.bg + '" alt="" style="object-position:' + p.pos + '">' +
-          '<img class="ob4-banner-fig" src="' + p.fig + '" alt=""><span class="ob4-sworn">Sworn</span><span class="ob4-banner-t"><span class="ob4-banner-n">' + p.name + '</span></span></button>').join('') + '</div>' +
-        '<div class="ob4-foot"><button class="ob4-btn is-off" id="cn-enter" type="button" disabled>Swear it</button></div></section>');
-      const banners = Array.from(e.querySelectorAll('.ob4-banner')), bwrap = e.querySelector('.ob4-banners'), swear = e.querySelector('#cn-enter');
-      let picked = '', done = false;
-      const pick = (id) => {
-        picked = id;
-        banners.forEach((b) => { const on = b.dataset.cnTrain === id; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
-        bwrap.classList.add('has-pick');
-        swear.classList.remove('is-off'); swear.disabled = false;
-        ctx.fx.hap('medium'); ctx.fx.snd('seal');
-      };
-      banners.forEach((b) => b.addEventListener('click', () => { if (!done) pick(b.dataset.cnTrain); }));
-      swear.addEventListener('click', () => {
-        if (swear.disabled || done || !picked) return;
-        done = true;
-        U.train = picked;
-        const b = banners.filter((x) => x.dataset.cnTrain === picked)[0];
-        if (b) b.classList.add('is-sworn');
-        ctx.fx.hap('medium'); ctx.fx.snd('stamp');
-        swear.classList.add('is-off'); swear.disabled = true;
-        ctx.after(ctx.rm() ? 500 : 1100, () => { ctx.fx.hap('heavy'); ctx.handoff(); });
-      });
-      let first = preview;
-      return { el: e, enter: () => { if (!first) return; first = false; try { const t = getTraining(); if (t !== 'balanced') pick(t); } catch (_) {} } };
-    })());
-    else ctx.add('vow', (() => {
+    // W1578 (owner 2026-12-22: "Just an extra step that delays getting to the game"): with habits off there is no path to
+    // choose. A new hunter trains Balanced (getTraining's default) and changes it on Status any day.
+    if (HABITS_ON) ctx.add('vow', (() => {
       const ART = {
         morning:      ['assets/backgrounds/lb-hero.webp', '62% 30%'],
         custom:       ['assets/backgrounds/bg_e.webp', '50% 70%'],
@@ -87222,7 +87223,6 @@
         localStorage.setItem('hb_hunter_name_claimed', '1');
 
         selectedPackId = U.pack || 'custom';
-        if (!HABITS_ON && !preview && U.train) { try { setTraining(U.train); } catch (_) {} }   // 4.0
         localStorage.setItem('hb_path', selectedPackId);
         try { localStorage.setItem('hb_mr_version', 'v2'); } catch (_) {}   // W971 — new hunters get the v2 morning
         // W574 — the goal flag is server-authoritative (user-state UPSERT ->
@@ -87261,6 +87261,7 @@
       } catch (e) { console.warn('[cin] commit failed', e); }
 
       setTimeout(close, 500);
+      _coopFirstLook();   // W1579
       try {
         // The canonical end-of-onboarding pipeline: notification prompt →
         // habit creation → first-awakening XP → reveal of #app.

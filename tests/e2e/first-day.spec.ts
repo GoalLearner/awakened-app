@@ -85,9 +85,8 @@ async function strike(page: Page) {
   await expect(page.locator('#cn-wolfNext')).toBeEnabled({ timeout: 9_000 });
 }
 async function toAsk(page: Page) {
-  await page.evaluate(() => (window as any).__ob.go('vow'));
-  await page.locator('[data-cn-train="strength"]').dispatchEvent('click');
-  await page.locator('#cn-enter').dispatchEvent('click');
+  await page.evaluate(() => (window as any).__ob.go('ascent'));
+  await page.locator('#cn-ascentNext').dispatchEvent('click');
   await onScreen(page, 'source');
   await page.locator('.ob4-src-skip').dispatchEvent('click');
   await expect(page.locator('#notif-explain-enable')).toBeVisible({ timeout: 12_000 });
@@ -188,3 +187,36 @@ test('the Co-op guide sends a new hunter to the right tab for daily hunts', asyn
   await page.locator('#tab-quests').click();
   await expect(page.locator('body')).toContainText('Your daily hunts are on the Hunts tab.', { timeout: 8_000 });
 });
+
+// W1581 — owner 2026-12-22: "I also want the new users to see that they've matched up with their first co-op boss"
+for (const [w, h] of [[393, 852], [375, 667], [320, 568]] as const) {
+  test(`W1581 — the co-op screen of setup names the partner the server gave them (${w}x${h})`, async ({ page }) => {
+    await page.setViewportSize({ width: w, height: h });
+    await setup(page, 1200, 9000);
+    await page.evaluate(() => {
+      const w = window as any, now = Date.now();
+      w.Auth.coopBossList = async () => ({ ok: true, instances: [{ id: 'g1', boss_id: 'the_twin_maw', boss_rank: 'E', status: 'active', auto: 1, matched: 1, goal_steps: 2000,
+        part_cap: 1200, viewer_role: 'partner', challenger: { user_id: 'l', alias: 'Lynne', steps: 900 }, partner: { user_id: 'me', alias: 'Richie', steps: 0 },
+        starts_at: new Date(now - 36e5).toISOString(), ends_at: new Date(now + 216e5).toISOString() }] });
+      w.Auth.fetchPublicProfile = async () => ({ ok: true, alias: 'Lynne', rankTier: 'A', avatarId: 'avatar-skin-raven.png' });
+      w.__ob.go('hunt');
+    });
+    const box = page.locator('#cn-match');
+    await expect(box).toBeVisible();
+    await expect(box).toContainText('Lynne');
+    await expect(box).toContainText('A-rank');
+    await expect(box.locator('img')).toHaveCount(2);
+    await expect(page.locator('#cn-mawLine')).toHaveText('2,000 steps together today. The relic drops for both.');
+    await page.waitForTimeout(1100);
+    await page.screenshot({ path: `test-results/w1581-${w}.png` });
+    // everything still fits: the relics end above the button, and the button is on the screen
+    const fit = await page.evaluate(() => {
+      const b = (q: string) => document.querySelector(q)!.getBoundingClientRect();
+      return { relics: b('#cn-drops').bottom, btn: b('#cn-huntAlone').top, end: b('#cn-huntAlone').bottom, h: innerHeight };
+    });
+    expect(fit.relics).toBeLessThanOrEqual(fit.btn);
+    expect(fit.end).toBeLessThanOrEqual(fit.h);
+    await page.locator('#cn-huntAlone').click();
+    await onScreen(page, 'ascent');
+  });
+}
