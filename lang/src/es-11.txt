@@ -1,0 +1,94 @@
+~INVITE A FRIEND|INVITAR A UN AMIGO
+~SHOP SUPPLIES|COMPRAR SUMINISTROS
+~THE TOP|LA CIMA
+~THE SUMMIT|LA CUMBRE
+~MILESTONE|HITO
+~Defense level|Nivel de defensa
+~Strength level|Nivel de fuerza
+~Speed level|Nivel de velocidad
+~BOSS|JEFE
+~FLOOR 105 · THE LAST FLOOR|PISO 105 · EL FINAL
+~{0} steps together|{0} pasos juntos
+~of the goal|de la meta
+~hottest|la más viva
+~You answered the call together — a co-op boss awaits, and the flame burns on.|Respondieron juntos al llamado: los espera un jefe cooperativo, y la llama sigue viva.
+~· chosen at midnight|· elegido a medianoche
+~Title: {0}|Título: {0}
+~, far under the {0} this boss is built for. Pairs that far under almost never win.|, muy por debajo de los {0} para los que se hizo este jefe. Las parejas tan por debajo casi nunca ganan.
+~, under the {0} this boss is built for.|, por debajo de los {0} para los que se hizo este jefe.
+~ENTER THE GATE|ENTRAR AL PORTAL
+~{0} supplies|{0} suministros
+~{0} supply|{0} suministro
+~+{0}% attack, {1} rounds|+{0}% de ataque, {1} rondas
+~You read it.|Lo leíste.
+~{0} reads it.|{0} lo lee.
+~{0} — {1} for {2}|{0} — {1}: {2}
+~{0} hits you for {1}|{0} te golpea: {1}
+~{0} hits you for {1}, covered|{0} te golpea: {1}, cubierto
+~{0} hits you for {1}, braced|{0} te golpea: {1}, en guardia
+~{0} hits {2} for {1}|{0} golpea a {2}: {1}
+~{0} hits {2} for {1}, covered|{0} golpea a {2}: {1}, cubierto
+~{0} hits {2} for {1}, braced|{0} golpea a {2}: {1}, en guardia
+~→ BOTH|→ AMBOS
+~{0} TURN|{0} TURNO
+~{0} TURNS|{0} TURNOS
+~You cover {0}.|Cubres a {0}.
+~{0} covers you.|{0} te cubre.
+~FULL|LLENO
+~The Gatewarden is staggered.|El Guardián del Portal se tambalea.
+~The Gatewarden is broken|El Guardián del Portal está quebrado
+~{0} is staggered.|{0} se tambalea.
+~BOND|VÍNCULO
+~You use {0} on {1}.|Usas {0} en {1}.
+~{1} uses {0} on you.|{1} usa {0} en ti.
+~You use {0}.|Usas {0}.
+~{1} uses {0}.|{1} usa {0}.
+~Locked: {0} on you|Fijado: {0} en ti
+~Locked: {0} on {1}|Fijado: {0} en {1}
+~You take the blow for {0}.|Recibes el golpe por {0}.
+~{0} takes the blow for you.|{0} recibe el golpe por ti.
+~{0} is down. Lift them from your bag.|{0} cayó. Usa tu bolsa para que se levante.
+~You are down.|Caíste.
+~You lift {0}.|Levantas a {0}.
+~{0} lifts you.|{0} te levanta.
+~You draw the boss.|Atraes al jefe.
+~{0} draws the boss.|{0} atrae al jefe.
+~{0} is out.|{0} queda fuera.
+~{0} round to be lifted|{0} ronda para que se levante
+~{0} rounds to be lifted|{0} rondas para que se levante
+~{0} gets a notification.|{0} recibe una notificación.
+~SENT|ENVIADA
+~SEEN|VISTA
+~+{0} souls (daily bonus)|+{0} almas (bono diario)
+~climbed|subidos
+~at {0} tonight|a las {0} esta noche
+~THE FINAL FLOOR|PISO FINAL
+~· THE FINAL FLOOR|· PISO FINAL
+~FLOOR 105 · THE FINAL FLOOR|PISO 105 · FINAL
+~CO-OP GATES|PORTALES CO-OP
+~FLOOR {0} · THE FINAL FLOOR|PISO {0} · FINAL
+~◆ {0} background · {1}|◆ Fondo: {0} · {1}
+~◆ {0} look · {1}|◆ Aspecto: {0} · {1}
+~CO-OP|CO-OP
+~Tap any hunter to see their card|Toca a un cazador para ver su tarjeta
+~{0}% less damage, {1} rounds|{0}% menos daño, {1} rondas
+~DEFEATED: {0}|DERROTADO: {0}
+~{0} — DEFEATED|{0} — DERROTADO
+~WORN BY {0}|LO LLEVA {0}
+~{0}'s app has your invite|La app de {0} tiene tu invitación
+~{0} is packing supplies|{0} prepara sus suministros
+~{0} is looking at your invite|{0} está viendo tu invitación
+~PWR|POD
+~{0} holds|{0} resiste
+~{0} covers you|{0} te cubre
+~{0} is already guarding you.|{0} ya te está cubriendo.
+~ULTIMATE · {0}|DEFINITIVA · {0}
+~{0} · ULTIMATE · {1}|{0} · DEFINITIVA · {1}
+~Unbarred|Sin barreras
+~EXECUTE|EJECUCIÓN
+~HOT|POPULARES
+~Hot|Populares
+~Community Board|Foro
+~COMMUNITY BOARD|FORO
+~{0} NEW|NUEVO: {0}
+~Rewards|Premios

@@ -116,6 +116,7 @@
   function text(n) {
     var v = n.nodeValue; if (!v || done.get(n) === v || !/[A-Za-z]{2}/.test(v)) return;
     var p = n.parentElement; if (p && (p.closest(OWNSEL) || (p.matches(NAMESEL) && v.trim() !== 'You'))) return;
+    if (p && lang === 'es' && v.trim() === 'BOARD' && p.matches('.cm-sn')) v = 'Community Board'.toUpperCase();   // the Community's board, not a leaderboard
     var o = tr(v, 0); done.set(n, o); if (o !== v) n.nodeValue = o;
   }
   function attrs(e) {
