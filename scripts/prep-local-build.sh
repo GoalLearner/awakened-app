@@ -102,17 +102,17 @@ for icon in \
   icon-class-ranger icon-class-mage icon-class-assassin icon-class-paladin \
   icon-class-merchant icon-class-sage \
   icon-maxjump icon-depthjump icon-broadjump icon-bandjump icon-weightedjump; do
-  src="assets/habit-icons/$icon.png"
+  src="assets/habit-icons/$icon.webp"   # W1587 — WebP; the PNG masters stay out of the app
   if [ -f "$src" ]; then
-    cp "$src" "www/assets/habit-icons/$icon.png"
+    cp "$src" "www/assets/habit-icons/$icon.webp"
   else
     echo "  WARN: $src missing (skipping)"
   fi
 done
 mkdir -p www/assets/gates
 for gate in gate-e-rank gate-d-rank gate-c-rank gate-b-rank gate-a-rank gate-s-rank; do
-  src="assets/gates/$gate.png"
-  if [ -f "$src" ]; then cp "$src" "www/assets/gates/$gate.png"; fi
+  src="assets/gates/$gate.webp"
+  if [ -f "$src" ]; then cp "$src" "www/assets/gates/$gate.webp"; fi
 done
 mkdir -p www/assets/bosses
 if compgen -G "assets/bosses/*.webp" > /dev/null; then   # W1192 — WebP since 3.0.24

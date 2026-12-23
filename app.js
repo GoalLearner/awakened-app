@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.11';   // 4.0.11 (W1582, owner 2026-12-22 "push it and build 804 when the tests pass"; 4.0.10 is live, its train closed). 4.0.10 (W1574, owner 2026-12-21 "Build it for now"; Apple approved 4.0.9 on 2026-12-21 and closed its train). 4.0.9 (W1565, owner 2026-12-20 "Build it this way"): the Outsiders, the floor backgrounds, the boss look drops. 4.0.9 (owner 2026-12-19 "Build when all of this is completed"): S-tier drops, Echo without the Arena, the first day. 4.0.8 (W1546, owner 2026-12-13 "Build it and push to TestFlight"; Apple approved 4.0.7 on 2026-12-13 and closed its train): floor 105, the Architect. 4.0.7 (W1525, Apple approved 4.0.6 on 2026-12-11 and closed its train). 4.0.6 (W1497, Apple approved 4.0.5 on 2026-12-08 and closed its train). 4.0.5 (W1490, owner 2026-12-07 "once all is done raise the version and build 761"): co-op plays like the Ascent (W1488), cheaper E-B relic upgrades (W1489), holiday bosses 2 XP (W1487); 4.0.4 was approved, its train closed. 4.0.4 (W1458, owner 2026-12-05 "yes do a test build"): the battle feel test build (4.0.3 was approved, its train closed). 4.0.3 (W1453, owner 2026-12-04 "add the star prompt"): Apple's star sheet in the iOS app. 4.0.2 (W1448, owner 2026-12-04 "Yes build" 727 as 4.0.2): floor 103 eased, the Collection Log counts all 75 relics. 4.0.1 (W1432): floor 103, Eternal Form, the Ascent's music on by default. 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.11-w1586';   // 4.0.11
+  const APP_BUILD_TAG = '4.0.11-w1587';   // 4.0.11
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -2026,7 +2026,7 @@
     // declared further down the file.)
     try { const c = COOP_BOSSES[bossId]; if (c && c.artId) bossId = c.artId; } catch (_) {}
     // W1070 — a boss whose portrait has not landed yet wears its gate's art.
-    try { const b = BOSSES[bossId]; if (b && b.artPending) return 'assets/gates/gate-' + String(b.rank || 'E').toLowerCase() + '-rank.png'; } catch (_) {}
+    try { const b = BOSSES[bossId]; if (b && b.artPending) return 'assets/gates/gate-' + String(b.rank || 'E').toLowerCase() + '-rank.webp'; } catch (_) {}
     return 'assets/bosses/' + String(bossId || '').replace(/_/g, '-') + '.webp';   // W1192
   }
   try { window.__bossArt = { path: getBossArtPath, coopIds: function () { return Object.keys(COOP_BOSSES); } }; } catch (_) {}   // QA
@@ -41340,14 +41340,14 @@
     // STR=warrior, VIT=ranger, INT=mage, FOCUS=assassin, WILL=paladin,
     // WLT=merchant, SAGE=sage, CIVILIAN=civilian.
     const CLASS_ICON_FILES = {
-      STR:      'icon-class-warrior.png',
-      VIT:      'icon-class-ranger.png',
-      INT:      'icon-class-mage.png',
-      FOCUS:    'icon-class-assassin.png',
-      WILL:     'icon-class-paladin.png',
-      WLT:      'icon-class-merchant.png',
-      SAGE:     'icon-class-sage.png',
-      CIVILIAN: 'icon-class-civilian.png',
+      STR:      'icon-class-warrior.webp',
+      VIT:      'icon-class-ranger.webp',
+      INT:      'icon-class-mage.webp',
+      FOCUS:    'icon-class-assassin.webp',
+      WILL:     'icon-class-paladin.webp',
+      WLT:      'icon-class-merchant.webp',
+      SAGE:     'icon-class-sage.webp',
+      CIVILIAN: 'icon-class-civilian.webp',
     };
     const iconFile = (displayClassId && CLASS_ICON_FILES[displayClassId]) || CLASS_ICON_FILES.CIVILIAN;
     const iconSrc  = 'assets/habit-icons/' + iconFile;
@@ -42460,110 +42460,110 @@
   // `setHabitIcon` near `statIconHtml` for render helpers.
   const HABIT_ICONS = {
     // ── Physical Performance ──
-    'Hydrate':                              'assets/habit-icons/icon-water.png',
-    'Sleep':                                'assets/habit-icons/icon-sleep.png',
-    'Sleep before midnight':                'assets/habit-icons/icon-sleep.png',
-    'Cardio workout':                       'assets/habit-icons/icon-cardio.png',
-    'Workout':                              'assets/habit-icons/icon-strength.png',
-    'Sprint session':                       'assets/habit-icons/icon-sprint.png',
-    'Daily walk':                           'assets/habit-icons/icon-walk.png',
-    'Ice bath or cold plunge':              'assets/habit-icons/icon-cold.png',
-    'Cold shower':                          'assets/habit-icons/icon-cold.png',
-    'Mobility & Stretching':                'assets/habit-icons/icon-mobility.png',
-    'Protein goal':                         'assets/habit-icons/icon-protein.png',
+    'Hydrate':                              'assets/habit-icons/icon-water.webp',
+    'Sleep':                                'assets/habit-icons/icon-sleep.webp',
+    'Sleep before midnight':                'assets/habit-icons/icon-sleep.webp',
+    'Cardio workout':                       'assets/habit-icons/icon-cardio.webp',
+    'Workout':                              'assets/habit-icons/icon-strength.webp',
+    'Sprint session':                       'assets/habit-icons/icon-sprint.webp',
+    'Daily walk':                           'assets/habit-icons/icon-walk.webp',
+    'Ice bath or cold plunge':              'assets/habit-icons/icon-cold.webp',
+    'Cold shower':                          'assets/habit-icons/icon-cold.webp',
+    'Mobility & Stretching':                'assets/habit-icons/icon-mobility.webp',
+    'Protein goal':                         'assets/habit-icons/icon-protein.webp',
 
     // ── Mental & Focus ──
-    'Read':                                 'assets/habit-icons/icon-read.png',
-    'Meditate & Breathwork':                'assets/habit-icons/icon-meditate.png',
-    'Journal':                              'assets/habit-icons/icon-journal.png',
-    'No phone or social media after waking':'assets/habit-icons/icon-nophone.png',
-    'Review daily goals/intentions':        'assets/habit-icons/icon-target.png',
-    'Get morning sunlight':                 'assets/habit-icons/icon-sunlight.png',
-    'No social media before noon':          'assets/habit-icons/icon-nosocial.png',
-    'No screens 1 hour before bed':         'assets/habit-icons/icon-noscreen-bed.png',
+    'Read':                                 'assets/habit-icons/icon-read.webp',
+    'Meditate & Breathwork':                'assets/habit-icons/icon-meditate.webp',
+    'Journal':                              'assets/habit-icons/icon-journal.webp',
+    'No phone or social media after waking':'assets/habit-icons/icon-nophone.webp',
+    'Review daily goals/intentions':        'assets/habit-icons/icon-target.webp',
+    'Get morning sunlight':                 'assets/habit-icons/icon-sunlight.webp',
+    'No social media before noon':          'assets/habit-icons/icon-nosocial.webp',
+    'No screens 1 hour before bed':         'assets/habit-icons/icon-noscreen-bed.webp',
 
     // ── Nutrition ──
-    'Whole foods diet':                     'assets/habit-icons/icon-nutrition.png',
-    'No sugar/junk food':                   'assets/habit-icons/icon-nosugar.png',
-    'No alcohol':                           'assets/habit-icons/icon-noalcohol.png',
-    'No caffeine':                          'assets/habit-icons/icon-nocaffeine.png',
+    'Whole foods diet':                     'assets/habit-icons/icon-nutrition.webp',
+    'No sugar/junk food':                   'assets/habit-icons/icon-nosugar.webp',
+    'No alcohol':                           'assets/habit-icons/icon-noalcohol.webp',
+    'No caffeine':                          'assets/habit-icons/icon-nocaffeine.webp',
 
     // ── Discipline & Productivity ──
-    'Wake up at consistent time':           'assets/habit-icons/icon-wake.png',
-    'Complete your #1 priority task':       'assets/habit-icons/icon-priority.png',
-    'Plan tomorrow the night before':       'assets/habit-icons/icon-plan-tomorrow.png',
-    'Tidy/clean space':                     'assets/habit-icons/icon-tidy.png',
-    'Under 1 hour screen time':             'assets/habit-icons/icon-screen-cap.png',
-    'Digital declutter':                    'assets/habit-icons/icon-tidy.png',
-    'No doomscrolling until after 5PM':     'assets/habit-icons/icon-nodoomscroll.png',
-    'Review your long term goals':          'assets/habit-icons/icon-target.png',
+    'Wake up at consistent time':           'assets/habit-icons/icon-wake.webp',
+    'Complete your #1 priority task':       'assets/habit-icons/icon-priority.webp',
+    'Plan tomorrow the night before':       'assets/habit-icons/icon-plan-tomorrow.webp',
+    'Tidy/clean space':                     'assets/habit-icons/icon-tidy.webp',
+    'Under 1 hour screen time':             'assets/habit-icons/icon-screen-cap.webp',
+    'Digital declutter':                    'assets/habit-icons/icon-tidy.webp',
+    'No doomscrolling until after 5PM':     'assets/habit-icons/icon-nodoomscroll.webp',
+    'Review your long term goals':          'assets/habit-icons/icon-target.webp',
 
     // ── Financial & Growth ──
-    'Track finances & net worth':           'assets/habit-icons/icon-finance.png',
-    'Work on a side project or business':   'assets/habit-icons/icon-business.png',
-    'Review investments or trading journal':'assets/habit-icons/icon-finance.png',
-    'Generate one new business or content idea': 'assets/habit-icons/icon-business.png',
+    'Track finances & net worth':           'assets/habit-icons/icon-finance.webp',
+    'Work on a side project or business':   'assets/habit-icons/icon-business.webp',
+    'Review investments or trading journal':'assets/habit-icons/icon-finance.webp',
+    'Generate one new business or content idea': 'assets/habit-icons/icon-business.webp',
 
     // ── Learning & Skills ──
-    'Educational podcast':                  'assets/habit-icons/icon-podcast.png',
-    'Practice a skill':                     'assets/habit-icons/icon-learning.png',
-    'Flashcard review':                     'assets/habit-icons/icon-learning.png',
-    'Write down lessons learned':           'assets/habit-icons/icon-journal.png',
-    'Learn something new':                  'assets/habit-icons/icon-learning.png',
-    'Language learning':                    'assets/habit-icons/icon-learning.png',
+    'Educational podcast':                  'assets/habit-icons/icon-podcast.webp',
+    'Practice a skill':                     'assets/habit-icons/icon-learning.webp',
+    'Flashcard review':                     'assets/habit-icons/icon-learning.webp',
+    'Write down lessons learned':           'assets/habit-icons/icon-journal.webp',
+    'Learn something new':                  'assets/habit-icons/icon-learning.webp',
+    'Language learning':                    'assets/habit-icons/icon-learning.webp',
 
     // ── Wellbeing & Relationships ──
-    'Morning gratitude practice':           'assets/habit-icons/icon-gratitude.png',
-    'Pray or set intentions':               'assets/habit-icons/icon-pray.png',
-    'Call or text a family member':         'assets/habit-icons/icon-connection.png',
-    'Do something kind for someone':        'assets/habit-icons/icon-connection.png',
-    'Barefoot grounding outside':           'assets/habit-icons/icon-grounding.png',
-    'Vitamins and minerals':                'assets/habit-icons/icon-vitamins.png',
-    'Visualization practice':               'assets/habit-icons/icon-visualize.png',
-    'Sleep early before 11PM':              'assets/habit-icons/icon-sleep.png',
+    'Morning gratitude practice':           'assets/habit-icons/icon-gratitude.webp',
+    'Pray or set intentions':               'assets/habit-icons/icon-pray.webp',
+    'Call or text a family member':         'assets/habit-icons/icon-connection.webp',
+    'Do something kind for someone':        'assets/habit-icons/icon-connection.webp',
+    'Barefoot grounding outside':           'assets/habit-icons/icon-grounding.webp',
+    'Vitamins and minerals':                'assets/habit-icons/icon-vitamins.webp',
+    'Visualization practice':               'assets/habit-icons/icon-visualize.webp',
+    'Sleep early before 11PM':              'assets/habit-icons/icon-sleep.webp',
 
     // ── Vertical Jump Program (W578) ──
     // 5 new MJ jump-movement icons (tools/icons/process-jump-icons.js pipeline)
     // + reuses from the existing set. Names match DEFAULT_HABITS exactly
     // (sets×reps suffix included).
-    'Creatine':                                 'assets/habit-icons/icon-vitamins.png',
-    'Sunlight':                                 'assets/habit-icons/icon-sunlight.png',
-    'Daily Protein Goal':                       'assets/habit-icons/icon-protein.png',
-    'Proper Sprint & CNS Warmup':               'assets/habit-icons/icon-sprint.png',
-    'Max Effort Sprints (4x30-50yd)':           'assets/habit-icons/icon-sprint.png',
-    'Depth Jumps (4x5)':                        'assets/habit-icons/icon-depthjump.png',
-    'Weighted Explosions (3x5)':                'assets/habit-icons/icon-weightedjump.png',
-    'Max Effort Jumps (4x3)':                   'assets/habit-icons/icon-maxjump.png',
-    'Proper CNS Warmup':                        'assets/habit-icons/icon-mobility.png',
-    'Heavy Barbell Box Squats (3x3)':           'assets/habit-icons/icon-strength.png',
-    'Sitting Calf Raises (4x12-15)':            'assets/habit-icons/icon-strength.png',
-    'Heavy Barbell Back Squats (5x5)':          'assets/habit-icons/icon-strength.png',
-    'Power Cleans (3x3)':                       'assets/habit-icons/icon-strength.png',
-    'Walking Lunges (3x8)':                     'assets/habit-icons/icon-walk.png',
-    'Romanian Deadlifts (3x10)':                'assets/habit-icons/icon-strength.png',
-    'Explosion Standing Calf Raises (4x12-15)': 'assets/habit-icons/icon-strength.png',
-    'Max Effort Broad Jumps (3x5)':             'assets/habit-icons/icon-broadjump.png',
-    'Band Assisted Jumps (3x8-10)':             'assets/habit-icons/icon-bandjump.png',
+    'Creatine':                                 'assets/habit-icons/icon-vitamins.webp',
+    'Sunlight':                                 'assets/habit-icons/icon-sunlight.webp',
+    'Daily Protein Goal':                       'assets/habit-icons/icon-protein.webp',
+    'Proper Sprint & CNS Warmup':               'assets/habit-icons/icon-sprint.webp',
+    'Max Effort Sprints (4x30-50yd)':           'assets/habit-icons/icon-sprint.webp',
+    'Depth Jumps (4x5)':                        'assets/habit-icons/icon-depthjump.webp',
+    'Weighted Explosions (3x5)':                'assets/habit-icons/icon-weightedjump.webp',
+    'Max Effort Jumps (4x3)':                   'assets/habit-icons/icon-maxjump.webp',
+    'Proper CNS Warmup':                        'assets/habit-icons/icon-mobility.webp',
+    'Heavy Barbell Box Squats (3x3)':           'assets/habit-icons/icon-strength.webp',
+    'Sitting Calf Raises (4x12-15)':            'assets/habit-icons/icon-strength.webp',
+    'Heavy Barbell Back Squats (5x5)':          'assets/habit-icons/icon-strength.webp',
+    'Power Cleans (3x3)':                       'assets/habit-icons/icon-strength.webp',
+    'Walking Lunges (3x8)':                     'assets/habit-icons/icon-walk.webp',
+    'Romanian Deadlifts (3x10)':                'assets/habit-icons/icon-strength.webp',
+    'Explosion Standing Calf Raises (4x12-15)': 'assets/habit-icons/icon-strength.webp',
+    'Max Effort Broad Jumps (3x5)':             'assets/habit-icons/icon-broadjump.webp',
+    'Band Assisted Jumps (3x8-10)':             'assets/habit-icons/icon-bandjump.webp',
     // W1021 — the Jump Manual's Days 1, 4, 8, 11 (no new art: the W578 set + the strength icon)
-    'Depth Jumps (4x8)':                        'assets/habit-icons/icon-depthjump.png',
-    'Side to Side Box Jumps (4x8)':             'assets/habit-icons/icon-broadjump.png',
-    'Weighted Explosions (3x8)':                'assets/habit-icons/icon-weightedjump.png',
-    'Medicine Ball Approach (4x6-8)':           'assets/habit-icons/icon-maxjump.png',
-    'Zig Zags (3x10 + 2 back and forth)':       'assets/habit-icons/icon-sprint.png',
-    'Medicine Throws (3x8)':                    'assets/habit-icons/icon-strength.png',
-    'Rim Jumps (4 sets)':                       'assets/habit-icons/icon-maxjump.png',
-    'Speed Rope (3x30 sec)':                    'assets/habit-icons/icon-bandjump.png',
-    'Sprints (4x25-50yd)':                      'assets/habit-icons/icon-sprint.png',
-    'Lunge Jumps (4x6-10)':                     'assets/habit-icons/icon-broadjump.png',
-    '1 Leg Chair Rockets (4 sets)':             'assets/habit-icons/icon-maxjump.png',
-    'Finishing Sprints (4x25-50yd)':            'assets/habit-icons/icon-sprint.png',
-    'Explosion Squats (5 sets)':                'assets/habit-icons/icon-strength.png',
-    'Explosion Calf Raises (5 sets)':           'assets/habit-icons/icon-strength.png',
-    'Dead Lifts (5 sets)':                      'assets/habit-icons/icon-strength.png',
-    'Ham Curls (5 sets)':                       'assets/habit-icons/icon-strength.png',
-    'In Place Lunges (3x6)':                    'assets/habit-icons/icon-walk.png',
-    'Hang Cleans (3x6)':                        'assets/habit-icons/icon-strength.png',
-    'Knee Drives (5 sets)':                     'assets/habit-icons/icon-sprint.png',
+    'Depth Jumps (4x8)':                        'assets/habit-icons/icon-depthjump.webp',
+    'Side to Side Box Jumps (4x8)':             'assets/habit-icons/icon-broadjump.webp',
+    'Weighted Explosions (3x8)':                'assets/habit-icons/icon-weightedjump.webp',
+    'Medicine Ball Approach (4x6-8)':           'assets/habit-icons/icon-maxjump.webp',
+    'Zig Zags (3x10 + 2 back and forth)':       'assets/habit-icons/icon-sprint.webp',
+    'Medicine Throws (3x8)':                    'assets/habit-icons/icon-strength.webp',
+    'Rim Jumps (4 sets)':                       'assets/habit-icons/icon-maxjump.webp',
+    'Speed Rope (3x30 sec)':                    'assets/habit-icons/icon-bandjump.webp',
+    'Sprints (4x25-50yd)':                      'assets/habit-icons/icon-sprint.webp',
+    'Lunge Jumps (4x6-10)':                     'assets/habit-icons/icon-broadjump.webp',
+    '1 Leg Chair Rockets (4 sets)':             'assets/habit-icons/icon-maxjump.webp',
+    'Finishing Sprints (4x25-50yd)':            'assets/habit-icons/icon-sprint.webp',
+    'Explosion Squats (5 sets)':                'assets/habit-icons/icon-strength.webp',
+    'Explosion Calf Raises (5 sets)':           'assets/habit-icons/icon-strength.webp',
+    'Dead Lifts (5 sets)':                      'assets/habit-icons/icon-strength.webp',
+    'Ham Curls (5 sets)':                       'assets/habit-icons/icon-strength.webp',
+    'In Place Lunges (3x6)':                    'assets/habit-icons/icon-walk.webp',
+    'Hang Cleans (3x6)':                        'assets/habit-icons/icon-strength.webp',
+    'Knee Drives (5 sets)':                     'assets/habit-icons/icon-sprint.webp',
   };
 
   // v3 Phase 1z.270 — Custom-habit icon picker catalog.
@@ -42579,60 +42579,60 @@
   // grid. No other code needs to change. No backend, no migration.
   const HABIT_ICON_OPTIONS = [
     // ── Physical ──
-    { key: 'water',      cat: 'Physical', label: 'Hydrate',    path: 'assets/habit-icons/icon-water.png' },
-    { key: 'sleep',      cat: 'Physical', label: 'Sleep',      path: 'assets/habit-icons/icon-sleep.png' },
-    { key: 'strength',   cat: 'Physical', label: 'Strength',   path: 'assets/habit-icons/icon-strength.png' },
-    { key: 'cardio',     cat: 'Physical', label: 'Cardio',     path: 'assets/habit-icons/icon-cardio.png' },
-    { key: 'sprint',     cat: 'Physical', label: 'Sprint',     path: 'assets/habit-icons/icon-sprint.png' },
-    { key: 'walk',       cat: 'Physical', label: 'Walk',       path: 'assets/habit-icons/icon-walk.png' },
-    { key: 'cold',       cat: 'Physical', label: 'Cold',       path: 'assets/habit-icons/icon-cold.png' },
-    { key: 'mobility',   cat: 'Physical', label: 'Mobility',   path: 'assets/habit-icons/icon-mobility.png' },
-    { key: 'protein',    cat: 'Physical', label: 'Protein',    path: 'assets/habit-icons/icon-protein.png' },
-    { key: 'vitamins',   cat: 'Physical', label: 'Vitamins',   path: 'assets/habit-icons/icon-vitamins.png' },
+    { key: 'water',      cat: 'Physical', label: 'Hydrate',    path: 'assets/habit-icons/icon-water.webp' },
+    { key: 'sleep',      cat: 'Physical', label: 'Sleep',      path: 'assets/habit-icons/icon-sleep.webp' },
+    { key: 'strength',   cat: 'Physical', label: 'Strength',   path: 'assets/habit-icons/icon-strength.webp' },
+    { key: 'cardio',     cat: 'Physical', label: 'Cardio',     path: 'assets/habit-icons/icon-cardio.webp' },
+    { key: 'sprint',     cat: 'Physical', label: 'Sprint',     path: 'assets/habit-icons/icon-sprint.webp' },
+    { key: 'walk',       cat: 'Physical', label: 'Walk',       path: 'assets/habit-icons/icon-walk.webp' },
+    { key: 'cold',       cat: 'Physical', label: 'Cold',       path: 'assets/habit-icons/icon-cold.webp' },
+    { key: 'mobility',   cat: 'Physical', label: 'Mobility',   path: 'assets/habit-icons/icon-mobility.webp' },
+    { key: 'protein',    cat: 'Physical', label: 'Protein',    path: 'assets/habit-icons/icon-protein.webp' },
+    { key: 'vitamins',   cat: 'Physical', label: 'Vitamins',   path: 'assets/habit-icons/icon-vitamins.webp' },
     // W578 — jump-movement icons (Vertical Jump Program art, usable by anyone)
-    { key: 'maxjump',    cat: 'Physical', label: 'Jump',       path: 'assets/habit-icons/icon-maxjump.png' },
-    { key: 'depthjump',  cat: 'Physical', label: 'Depth Jump', path: 'assets/habit-icons/icon-depthjump.png' },
-    { key: 'broadjump',  cat: 'Physical', label: 'Broad Jump', path: 'assets/habit-icons/icon-broadjump.png' },
-    { key: 'bandjump',   cat: 'Physical', label: 'Band Jump',  path: 'assets/habit-icons/icon-bandjump.png' },
-    { key: 'weightedjump', cat: 'Physical', label: 'Explode',  path: 'assets/habit-icons/icon-weightedjump.png' },
+    { key: 'maxjump',    cat: 'Physical', label: 'Jump',       path: 'assets/habit-icons/icon-maxjump.webp' },
+    { key: 'depthjump',  cat: 'Physical', label: 'Depth Jump', path: 'assets/habit-icons/icon-depthjump.webp' },
+    { key: 'broadjump',  cat: 'Physical', label: 'Broad Jump', path: 'assets/habit-icons/icon-broadjump.webp' },
+    { key: 'bandjump',   cat: 'Physical', label: 'Band Jump',  path: 'assets/habit-icons/icon-bandjump.webp' },
+    { key: 'weightedjump', cat: 'Physical', label: 'Explode',  path: 'assets/habit-icons/icon-weightedjump.webp' },
 
     // ── Mind ──
-    { key: 'meditate',   cat: 'Mind',     label: 'Meditate',   path: 'assets/habit-icons/icon-meditate.png' },
-    { key: 'read',       cat: 'Mind',     label: 'Read',       path: 'assets/habit-icons/icon-read.png' },
-    { key: 'journal',    cat: 'Mind',     label: 'Journal',    path: 'assets/habit-icons/icon-journal.png' },
-    { key: 'sunlight',   cat: 'Mind',     label: 'Sunlight',   path: 'assets/habit-icons/icon-sunlight.png' },
-    { key: 'gratitude',  cat: 'Mind',     label: 'Gratitude',  path: 'assets/habit-icons/icon-gratitude.png' },
-    { key: 'pray',       cat: 'Mind',     label: 'Pray',       path: 'assets/habit-icons/icon-pray.png' },
-    { key: 'visualize',  cat: 'Mind',     label: 'Visualize',  path: 'assets/habit-icons/icon-visualize.png' },
-    { key: 'grounding',  cat: 'Mind',     label: 'Grounding',  path: 'assets/habit-icons/icon-grounding.png' },
+    { key: 'meditate',   cat: 'Mind',     label: 'Meditate',   path: 'assets/habit-icons/icon-meditate.webp' },
+    { key: 'read',       cat: 'Mind',     label: 'Read',       path: 'assets/habit-icons/icon-read.webp' },
+    { key: 'journal',    cat: 'Mind',     label: 'Journal',    path: 'assets/habit-icons/icon-journal.webp' },
+    { key: 'sunlight',   cat: 'Mind',     label: 'Sunlight',   path: 'assets/habit-icons/icon-sunlight.webp' },
+    { key: 'gratitude',  cat: 'Mind',     label: 'Gratitude',  path: 'assets/habit-icons/icon-gratitude.webp' },
+    { key: 'pray',       cat: 'Mind',     label: 'Pray',       path: 'assets/habit-icons/icon-pray.webp' },
+    { key: 'visualize',  cat: 'Mind',     label: 'Visualize',  path: 'assets/habit-icons/icon-visualize.webp' },
+    { key: 'grounding',  cat: 'Mind',     label: 'Grounding',  path: 'assets/habit-icons/icon-grounding.webp' },
 
     // ── Discipline ──
-    { key: 'priority',   cat: 'Discipline', label: 'Priority',     path: 'assets/habit-icons/icon-priority.png' },
-    { key: 'target',     cat: 'Discipline', label: 'Targets',      path: 'assets/habit-icons/icon-target.png' },
-    { key: 'plan',       cat: 'Discipline', label: 'Plan',         path: 'assets/habit-icons/icon-plan-tomorrow.png' },
-    { key: 'wake',       cat: 'Discipline', label: 'Wake',         path: 'assets/habit-icons/icon-wake.png' },
-    { key: 'tidy',       cat: 'Discipline', label: 'Tidy',         path: 'assets/habit-icons/icon-tidy.png' },
-    { key: 'nophone',    cat: 'Discipline', label: 'No phone',     path: 'assets/habit-icons/icon-nophone.png' },
-    { key: 'nosocial',   cat: 'Discipline', label: 'No social',    path: 'assets/habit-icons/icon-nosocial.png' },
-    { key: 'noscreen',   cat: 'Discipline', label: 'No screens',   path: 'assets/habit-icons/icon-noscreen-bed.png' },
-    { key: 'screencap',  cat: 'Discipline', label: 'Screen cap',   path: 'assets/habit-icons/icon-screen-cap.png' },
-    { key: 'nodoom',     cat: 'Discipline', label: 'No doomscroll',path: 'assets/habit-icons/icon-nodoomscroll.png' },
+    { key: 'priority',   cat: 'Discipline', label: 'Priority',     path: 'assets/habit-icons/icon-priority.webp' },
+    { key: 'target',     cat: 'Discipline', label: 'Targets',      path: 'assets/habit-icons/icon-target.webp' },
+    { key: 'plan',       cat: 'Discipline', label: 'Plan',         path: 'assets/habit-icons/icon-plan-tomorrow.webp' },
+    { key: 'wake',       cat: 'Discipline', label: 'Wake',         path: 'assets/habit-icons/icon-wake.webp' },
+    { key: 'tidy',       cat: 'Discipline', label: 'Tidy',         path: 'assets/habit-icons/icon-tidy.webp' },
+    { key: 'nophone',    cat: 'Discipline', label: 'No phone',     path: 'assets/habit-icons/icon-nophone.webp' },
+    { key: 'nosocial',   cat: 'Discipline', label: 'No social',    path: 'assets/habit-icons/icon-nosocial.webp' },
+    { key: 'noscreen',   cat: 'Discipline', label: 'No screens',   path: 'assets/habit-icons/icon-noscreen-bed.webp' },
+    { key: 'screencap',  cat: 'Discipline', label: 'Screen cap',   path: 'assets/habit-icons/icon-screen-cap.webp' },
+    { key: 'nodoom',     cat: 'Discipline', label: 'No doomscroll',path: 'assets/habit-icons/icon-nodoomscroll.webp' },
 
     // ── Nutrition ──
-    { key: 'nutrition',  cat: 'Nutrition', label: 'Whole foods', path: 'assets/habit-icons/icon-nutrition.png' },
-    { key: 'nosugar',    cat: 'Nutrition', label: 'No sugar',    path: 'assets/habit-icons/icon-nosugar.png' },
-    { key: 'noalcohol',  cat: 'Nutrition', label: 'No alcohol',  path: 'assets/habit-icons/icon-noalcohol.png' },
-    { key: 'nocaffeine', cat: 'Nutrition', label: 'No caffeine', path: 'assets/habit-icons/icon-nocaffeine.png' },
+    { key: 'nutrition',  cat: 'Nutrition', label: 'Whole foods', path: 'assets/habit-icons/icon-nutrition.webp' },
+    { key: 'nosugar',    cat: 'Nutrition', label: 'No sugar',    path: 'assets/habit-icons/icon-nosugar.webp' },
+    { key: 'noalcohol',  cat: 'Nutrition', label: 'No alcohol',  path: 'assets/habit-icons/icon-noalcohol.webp' },
+    { key: 'nocaffeine', cat: 'Nutrition', label: 'No caffeine', path: 'assets/habit-icons/icon-nocaffeine.webp' },
 
     // ── Wealth & Learning ──
-    { key: 'finance',    cat: 'Wealth',    label: 'Finance',     path: 'assets/habit-icons/icon-finance.png' },
-    { key: 'business',   cat: 'Wealth',    label: 'Business',    path: 'assets/habit-icons/icon-business.png' },
-    { key: 'learning',   cat: 'Learning',  label: 'Learning',    path: 'assets/habit-icons/icon-learning.png' },
-    { key: 'podcast',    cat: 'Learning',  label: 'Podcast',     path: 'assets/habit-icons/icon-podcast.png' },
+    { key: 'finance',    cat: 'Wealth',    label: 'Finance',     path: 'assets/habit-icons/icon-finance.webp' },
+    { key: 'business',   cat: 'Wealth',    label: 'Business',    path: 'assets/habit-icons/icon-business.webp' },
+    { key: 'learning',   cat: 'Learning',  label: 'Learning',    path: 'assets/habit-icons/icon-learning.webp' },
+    { key: 'podcast',    cat: 'Learning',  label: 'Podcast',     path: 'assets/habit-icons/icon-podcast.webp' },
 
     // ── Wellbeing ──
-    { key: 'connection', cat: 'Wellbeing', label: 'Connection',  path: 'assets/habit-icons/icon-connection.png' },
-    { key: 'streak',     cat: 'Wellbeing', label: 'Streak',      path: 'assets/habit-icons/icon-streak.png' },
+    { key: 'connection', cat: 'Wellbeing', label: 'Connection',  path: 'assets/habit-icons/icon-connection.webp' },
+    { key: 'streak',     cat: 'Wellbeing', label: 'Streak',      path: 'assets/habit-icons/icon-streak.webp' },
   ];
   const HABIT_ICON_BY_KEY = Object.create(null);
   for (let _i = 0; _i < HABIT_ICON_OPTIONS.length; _i++) {
@@ -42649,14 +42649,14 @@
   // screen, and origin Chapter-2 badge. Falls back to nothing if the
   // class id isn't mapped (no broken image).
   const CLASS_ICONS = {
-    'CIVILIAN': 'assets/habit-icons/icon-class-civilian.png',
-    'STR':      'assets/habit-icons/icon-class-warrior.png',
-    'VIT':      'assets/habit-icons/icon-class-ranger.png',
-    'INT':      'assets/habit-icons/icon-class-mage.png',
-    'FOCUS':    'assets/habit-icons/icon-class-assassin.png',
-    'WILL':     'assets/habit-icons/icon-class-paladin.png',
-    'WLT':      'assets/habit-icons/icon-class-merchant.png',
-    'SAGE':     'assets/habit-icons/icon-class-sage.png',
+    'CIVILIAN': 'assets/habit-icons/icon-class-civilian.webp',
+    'STR':      'assets/habit-icons/icon-class-warrior.webp',
+    'VIT':      'assets/habit-icons/icon-class-ranger.webp',
+    'INT':      'assets/habit-icons/icon-class-mage.webp',
+    'FOCUS':    'assets/habit-icons/icon-class-assassin.webp',
+    'WILL':     'assets/habit-icons/icon-class-paladin.webp',
+    'WLT':      'assets/habit-icons/icon-class-merchant.webp',
+    'SAGE':     'assets/habit-icons/icon-class-sage.webp',
   };
   function classIconHtml(classKey, opts) {
     opts = opts || {};
@@ -43257,9 +43257,9 @@
   // the Add Habits library. Keys match the rendering call sites in
   // renderLibrary(). Mirrors the HABIT_ICONS / PACK_ICONS pattern.
   const PACK_ICONS = {
-    'morning':  'assets/habit-icons/icon-pack-morning.png',
-    'lockedin': 'assets/habit-icons/icon-pack-lockedin.png',
-    'custom':   'assets/habit-icons/icon-pack-custom.png',
+    'morning':  'assets/habit-icons/icon-pack-morning.webp',
+    'lockedin': 'assets/habit-icons/icon-pack-lockedin.webp',
+    'custom':   'assets/habit-icons/icon-pack-custom.webp',
   };
   function packIconHtml(packKey, opts) {
     opts = opts || {};
@@ -43280,8 +43280,8 @@
   // and it returns HTML with 🔥 / ⚡ swapped for the matching img tag,
   // escaping everything else. streakify() remains as a thin alias for
   // backward compat with earlier call sites.
-  const STREAK_ICON_PATH = 'assets/habit-icons/icon-streak.png';
-  const XP_ICON_PATH     = 'assets/habit-icons/icon-xp.png';
+  const STREAK_ICON_PATH = 'assets/habit-icons/icon-streak.webp';
+  const XP_ICON_PATH     = 'assets/habit-icons/icon-xp.webp';
 
   function streakIconHtml(opts) {
     opts = opts || {};
@@ -67133,13 +67133,13 @@
       '</button>';
     }
 
-    const walkIcon    = '<img src="assets/habit-icons/icon-walk.png" alt="" draggable="false" loading="lazy" decoding="async">';
-    const sleepIcon   = '<img src="assets/habit-icons/icon-sleep.png" alt="" draggable="false" loading="lazy" decoding="async">';
+    const walkIcon    = '<img src="assets/habit-icons/icon-walk.webp" alt="" draggable="false" loading="lazy" decoding="async">';
+    const sleepIcon   = '<img src="assets/habit-icons/icon-sleep.webp" alt="" draggable="false" loading="lazy" decoding="async">';
     // v3 Phase 1z.118 — workout streak card uses the same icon as
     // the Workout habit (icon-strength.png, kept after the 1z.105
     // rename). Replaces the moonIcon previously used by the
     // before-midnight bedtime streak card.
-    const workoutIcon = '<img src="assets/habit-icons/icon-strength.png" alt="" draggable="false" loading="lazy" decoding="async">';
+    const workoutIcon = '<img src="assets/habit-icons/icon-strength.webp" alt="" draggable="false" loading="lazy" decoding="async">';
 
     // Card 1 — Steps this calendar week (Sunday 00:00 → Saturday
     // 23:59:59 device-local, resets every Sunday). The
@@ -72708,7 +72708,7 @@
     // meta is restored above, its render path + backend never died, and it is
     // the "people like me, beatable" cohort the retention docs called the
     // strongest surface. Every row here opens a live board — keep it that way.
-    const walkIcon    = '<img src="assets/habit-icons/icon-walk.png" alt="" draggable="false" loading="lazy" decoding="async">';
+    const walkIcon    = '<img src="assets/habit-icons/icon-walk.webp" alt="" draggable="false" loading="lazy" decoding="async">';
 
     const stepsVal    = _lbHubFmt(snap.steps_last_7_days);
     const stepsSub    = (snap.best_7day_step_total > 0)
@@ -85873,7 +85873,7 @@
     };
 
     // The handoff: ENTER opens the Gate a second time and the license goes through.
-    const hand = el('<div class="ob4-hand" aria-hidden="true"><img class="ob4-gate-art" src="assets/gates/gate-e-rank.png" alt="">' +
+    const hand = el('<div class="ob4-hand" aria-hidden="true"><img class="ob4-gate-art" src="assets/gates/gate-e-rank.webp" alt="">' +
       '<div class="ob4-dark ob4-dark-l"></div><div class="ob4-dark ob4-dark-r"></div><div class="ob4-seamglow"></div>' +
       '<div class="ob4-hand-card"></div><div class="ob4-hand-flash"></div></div>');
     stage.appendChild(hand);
@@ -85962,7 +85962,7 @@
         '<p class="ob4-fine ob4-gate-fine">We send your hunter name and verified totals to power the boards, and keep a private backup so your progress follows you.</p>'
       : '<button class="ob4-btn ob4-gate-carry" type="button">Carry on</button>';
     const e = el('<section class="ob4-s ob4-full ob4-s-gate">' +
-      '<img class="ob4-gate-art" src="assets/gates/gate-e-rank.png" alt="" decoding="async"><div class="ob4-gate-veil"></div>' +
+      '<img class="ob4-gate-art" src="assets/gates/gate-e-rank.webp" alt="" decoding="async"><div class="ob4-gate-veil"></div>' +
       '<div class="ob4-dark ob4-dark-l"></div><div class="ob4-dark ob4-dark-r"></div><div class="ob4-seamglow"></div>' +
       '<svg class="ob4-cracks" viewBox="0 0 390 844" preserveAspectRatio="none" aria-hidden="true">' + cracks + '</svg>' +
       '<button class="ob4-mark" type="button" aria-label="Tap the mark"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="' + ctx.MARK + '"></path><path class="ob4-mark-hot" d="' + ctx.MARK + '"></path></svg></button>' +

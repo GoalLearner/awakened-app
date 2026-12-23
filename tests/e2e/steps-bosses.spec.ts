@@ -57,7 +57,7 @@ test.describe('The steps road past the Wraith (2026-12-02)', () => {
     for (let i = 0; i < NEW.length; i++) {
       const n = NEW[i], g = got[i];
       expect([g.name, g.rank, g.bar, g.streak, g.cadence, g.auto, g.coop]).toEqual([n.name, n.rank, n.bar, 1, 'daily', false, false]);
-      expect(g.art).toBe('assets/gates/gate-' + n.rank.toLowerCase() + '-rank.png');
+      expect(g.art).toBe('assets/gates/gate-' + n.rank.toLowerCase() + '-rank.webp');
       expect((await page.request.get('/' + g.art)).status(), g.art).toBe(200);
     }
   });

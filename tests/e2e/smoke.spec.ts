@@ -4118,7 +4118,7 @@ test.describe('AF · Sign in v2 (W939)', () => {
       };
     });
     expect(r.host).toBe(true);
-    expect(r.art).toBe('assets/gates/gate-e-rank.png');
+    expect(r.art).toBe('assets/gates/gate-e-rank.webp');
     expect(r.logo).toBe('assets/awknd-logo.png');
     expect(r.title).toBe('The Gate is open.');
     expect(r.blurb).toBe('Only the named may cross.');
