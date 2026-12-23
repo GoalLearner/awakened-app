@@ -40294,7 +40294,17 @@ html.v4 #hunt-row.hunt-row--idle .hunt-row-idle-text b{font-weight:700;color:#f5
 
 /* W1588 — the language row in Settings, and the words that live in the stylesheet */
 .settings-v2 .settings-lang-row { padding: 14px 16px; }
-.settings-v2 #settings-lang .settings-v2-seg-item.is-on { color: #f5f3fb; background: rgba(255,255,255,.12); }
+/* W1589 — the language button and its list */
+.aw-lang { position: relative; display: inline-block; font-family: -apple-system, system-ui, sans-serif; }
+.aw-lang button { appearance: none; border: 0; margin: 0; background: none; color: #f5f3fb; font: 600 15px/1 -apple-system, system-ui, sans-serif; min-height: 44px; cursor: pointer; }
+.aw-lang .aw-lang-btn { display: inline-flex; align-items: center; gap: 8px; padding: 0 12px 0 14px; border: 1px solid rgba(255,255,255,.16); border-radius: 10px; background: rgba(8,7,18,.55); }
+.aw-lang-btn svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; opacity: .7; }
+.aw-lang-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
+.aw-lang-menu { position: absolute; z-index: 60; top: calc(100% + 6px); right: 0; min-width: 168px; max-height: 50vh; overflow-y: auto; padding: 4px; border: 1px solid rgba(255,255,255,.16); border-radius: 12px; background: #14121f; box-shadow: 0 12px 32px rgba(0,0,0,.5); }
+.aw-lang-menu[hidden] { display: none; }
+.aw-lang-menu button { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 0 12px; border-radius: 8px; text-align: left; }
+.aw-lang-menu button[aria-checked="true"]::after { content: ""; width: 6px; height: 11px; margin: -3px 4px 0 0; border: solid #f0b93a; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.ob4-lang { position: absolute; z-index: 40; top: calc(env(safe-area-inset-top, 0px) + 56px); right: 24px; }
 html[lang=es] .pkb.pkb2.pkb2--duo .pkb-plate.duo.walled .pkb2-bname::after { content: "PROTEGIDO"; }
 html[lang=es] .pokedex-section-label { padding-top: .25em; margin-top: -.25em; }   /* the accent of MÍTICO */
 html[lang=es] .bcard-cond { font-size: 13px; line-height: 1.25; }

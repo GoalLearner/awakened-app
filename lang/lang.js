@@ -9,14 +9,32 @@
   var KEY = 'hb_lang', LANGS = { en: 'English', es: 'Español' };
   function pick() {
     var v = null; try { v = localStorage.getItem(KEY); } catch (_) {}
-    if (v && LANGS[v]) return v;
-    var l = (navigator.languages && navigator.languages[0]) || navigator.language || 'en';
-    return /^es\b/i.test(l) ? 'es' : 'en';
+    return v && LANGS[v] ? v : phone();
+  }
+  // the phone's own language; one the app does not speak yet opens in English (owner 2026-12-23: "like japanese then the default will be english")
+  function phone() {
+    var c = String((navigator.languages && navigator.languages[0]) || navigator.language || 'en').toLowerCase().split('-')[0];
+    return LANGS[c] ? c : 'en';
   }
   var lang = pick();
   var L = window.AWLang = {
     lang: lang, langs: LANGS, t: function (s) { return s; }, misses: null,
-    set: function (v) { if (!LANGS[v] || v === lang) return; try { localStorage.setItem(KEY, v); } catch (_) {} location.reload(); }
+    // picking the phone's own language goes back to following the phone
+    set: function (v) { if (!LANGS[v] || v === lang) return; try { if (v === phone()) localStorage.removeItem(KEY); else localStorage.setItem(KEY, v); } catch (_) {} location.reload(); },
+    // W1589 — one button with the language on it; a tap lists every language in its own words. A new language is a line in LANGS.
+    button: function (host, before) {
+      if (!host || host.firstChild) return;
+      host.classList.add('aw-lang'); host.setAttribute('data-own', '');
+      var CH = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>', items = '';
+      Object.keys(LANGS).forEach(function (k) { items += '<button type="button" role="menuitemradio" aria-checked="' + (k === lang) + '" data-lang="' + k + '" lang="' + k + '">' + LANGS[k] + '</button>'; });
+      host.innerHTML = '<button type="button" class="aw-lang-btn" aria-haspopup="true" aria-expanded="false" aria-label="' + (lang === 'es' ? 'Idioma' : 'Language') + ': ' + LANGS[lang] + '">' + LANGS[lang] + CH + '</button><div class="aw-lang-menu" role="menu" hidden>' + items + '</div>';
+      var b = host.firstChild, m = host.lastChild;
+      function show(on) { m.hidden = !on; b.setAttribute('aria-expanded', String(on)); }
+      b.addEventListener('click', function () { show(m.hidden); });
+      m.addEventListener('click', function (e) { var k = e.target.closest('[data-lang]'); if (!k) return; show(false); if (k.dataset.lang !== lang && before) { try { before(); } catch (_) {} } L.set(k.dataset.lang); });
+      document.addEventListener('pointerdown', function (e) { if (!m.hidden && !host.contains(e.target)) show(false); }, true);
+      host.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !m.hidden) { show(false); b.focus(); } });
+    }
   };
   try { document.documentElement.lang = lang; } catch (_) {}
   L.own = function (n) { return n; }; L.notif = function (o) { return o; };

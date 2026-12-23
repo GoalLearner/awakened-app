@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.11';   // 4.0.11 (W1582, owner 2026-12-22 "push it and build 804 when the tests pass"; 4.0.10 is live, its train closed). 4.0.10 (W1574, owner 2026-12-21 "Build it for now"; Apple approved 4.0.9 on 2026-12-21 and closed its train). 4.0.9 (W1565, owner 2026-12-20 "Build it this way"): the Outsiders, the floor backgrounds, the boss look drops. 4.0.9 (owner 2026-12-19 "Build when all of this is completed"): S-tier drops, Echo without the Arena, the first day. 4.0.8 (W1546, owner 2026-12-13 "Build it and push to TestFlight"; Apple approved 4.0.7 on 2026-12-13 and closed its train): floor 105, the Architect. 4.0.7 (W1525, Apple approved 4.0.6 on 2026-12-11 and closed its train). 4.0.6 (W1497, Apple approved 4.0.5 on 2026-12-08 and closed its train). 4.0.5 (W1490, owner 2026-12-07 "once all is done raise the version and build 761"): co-op plays like the Ascent (W1488), cheaper E-B relic upgrades (W1489), holiday bosses 2 XP (W1487); 4.0.4 was approved, its train closed. 4.0.4 (W1458, owner 2026-12-05 "yes do a test build"): the battle feel test build (4.0.3 was approved, its train closed). 4.0.3 (W1453, owner 2026-12-04 "add the star prompt"): Apple's star sheet in the iOS app. 4.0.2 (W1448, owner 2026-12-04 "Yes build" 727 as 4.0.2): floor 103 eased, the Collection Log counts all 75 relics. 4.0.1 (W1432): floor 103, Eternal Form, the Ascent's music on by default. 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.11-w1588';   // 4.0.11
+  const APP_BUILD_TAG = '4.0.11-w1589';   // 4.0.11
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -85344,11 +85344,7 @@
     const quietStart = document.getElementById('settings-rem-quiet-start');
     const quietEnd   = document.getElementById('settings-rem-quiet-end');
     // W1588 — the language. A tap saves it and opens the app again in it; the account and the world are the same.
-    document.querySelectorAll('#settings-lang [data-lang]').forEach(function (b) {
-      const on = !!window.AWLang && b.dataset.lang === window.AWLang.lang;
-      b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
-      if (!b.dataset.wired) { b.dataset.wired = '1'; b.addEventListener('click', function () { try { _saveNow(); } catch (_) {} if (window.AWLang) window.AWLang.set(b.dataset.lang); }); }
-    });
+    if (window.AWLang) window.AWLang.button(document.getElementById('settings-lang'), function () { _saveNow(); });
     const pause24    = document.getElementById('settings-rem-pause-24');
     const pause7d    = document.getElementById('settings-rem-pause-7d');
     const pauseCancel= document.getElementById('settings-rem-pause-cancel');
@@ -85986,6 +85982,8 @@
       ? 'Your session expired while you were away. Sign in to reconnect. Nothing was lost.'
       : 'Only the named may cross.';
 
+    // W1589 — the language, before anything has to be read. It starts on the phone's own.
+    if (window.AWLang && window.AWLang.button) { const lg = document.createElement('div'); e.appendChild(lg); window.AWLang.button(lg); lg.classList.add('ob4-lang'); }
     const mark = e.querySelector('.ob4-mark'), prompt = e.querySelector('.ob4-mark-prompt');
     const apple = e.querySelector('.ob4-apple'), err = e.querySelector('.ob4-err'), carry = e.querySelector('.ob4-gate-carry');
     // 2026-12-06 (owner: "I don't want a hold the mark but just tap the mark"): one tap charges it (the 550 ms fill) and opens it.
