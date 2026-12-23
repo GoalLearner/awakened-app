@@ -267,7 +267,7 @@ export default {
 
       // ── Public routes ──
       if (path === '/v1/auth/verify' && method === 'POST') {
-        response = await handleAuthVerify(request, env);
+        response = await handleAuthVerify(request, env, ctx);
       }
       // ── W815 — session refresh (self-authenticating: graced JWT verify inside).
       // Lives BEFORE the strict Bearer gate, which would reject the expired-in-

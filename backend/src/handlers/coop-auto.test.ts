@@ -29,6 +29,11 @@ import {
   pairKey,
   pickAutoBoss,
   pickMatchedPairs,
+  pairNewHunters,
+  pickGuidePairs,
+  guidedPattern,
+  GUIDE_NEW_DAYS,
+  GUIDE_MIN_KILL_DAYS,
   sweepCoopAutoHunts,
   sweepCoopResolve,
   AUTO_FIT,
@@ -345,6 +350,7 @@ interface SweepFixture {
   raidLive?: string[];   // W1211 — hunters already in a live raid
   weekOpens?: Record<string, number>;   // W1239 — each hunter's app opens since Sunday (the raid's "active" bar)
   savedWins?: { user_id: string; created_at: number }[];   // W1216 — new hunters' wins from the save / funnel
+  joined?: { user_id: string; created_at: number }[];   // W1579 — accounts made in the last two weeks
   opened?: string[];   // W1217-W1219 — in the app today or yesterday (default: every hunter in kills / savedWins / friends)
   lastSeen?: Record<string, number>;   // W1248 — each hunter's last app ping / save, ms (default: every weekOpens hunter, now)
   raidRows?: Record<string, unknown>[];   // W1248 — the live automatic raids the stand-in pass reads
@@ -413,6 +419,7 @@ function sweepDb(f: SweepFixture, calls: Call[]) {
     if (sql.includes("WHERE status = 'active' ORDER BY ends_at")) return f.active ?? [];
     if (sql.includes('FROM coop_boss_participants')) return f.participants ?? [];
     if (sql.includes('FROM verified_events')) return f.progress ?? [];
+    if (sql.includes('SELECT id AS user_id, created_at FROM users')) return f.joined ?? [];   // W1579
     if (sql.includes('FROM users WHERE id IN')) return [{ id: 'u1', alias: 'richie' }, { id: 'u2', alias: 'anthony' }, { id: 'u3', alias: 'ren' }, { id: 'u4', alias: 'gali' }];
     return [];
   };
@@ -1041,7 +1048,7 @@ describe('sweepCoopAutoHunts — matched partners (W1164)', () => {
       stepsThisWeek: { ...friendsBase.stepsThisWeek, u9: 5000, u10: 5000, u11: 5000 },
       optouts: [{ user_id: 'u10', friend_user_id: '*' }],
       kills: [
-        kill('u1', 6, 12),                 // has a friend (u2)
+        kill('u1', 5, 12),                 // has a friend (u2), and plays too little to guide (W1579)
         kill('u5', 5, 10),                 // the only eligible hunter
         kill('u6', 1, 3),                  // one kill day
         kill('u7', 3, 6, Date.now() - 60_000),   // joined today
@@ -1116,6 +1123,53 @@ describe('sweepCoopAutoHunts — matched partners (W1164)', () => {
     const calls2: Call[] = [];
     const res2 = await sweepCoopAutoHunts(makeEnv(sweepDb({ ...f, opened: [] }, calls2)), ctx);
     expect(res2.matched).toBe(0);
+  });
+  // W1579 — owner 2026-12-22: "I want new players to be paired with a very active hunter such as ricin, lynne"
+  it('W1579 — a new hunter hunts with a very active one, friends or not, on a goal their own walking can finish', async () => {
+    expect([GUIDE_NEW_DAYS, GUIDE_MIN_KILL_DAYS]).toEqual([14, 6]);
+    const twoDaysAgo = Date.now() - 2 * 86_400_000;
+    const f: SweepFixture = {
+      ...friendsBase,
+      joined: [{ user_id: 'u5', created_at: twoDaysAgo }],
+      kills: [kill('u1', 7, 100), kill('u2', 5, 90), kill('u5', 1, 2, twoDaysAgo), kill('u6', 6, 8)],   // u1 has a friend and guides; u2 plays too little
+    };
+    const calls: Call[] = [];
+    const res = await sweepCoopAutoHunts(makeEnv(sweepDb(f, calls)), ctx);
+    expect(res.matched).toBe(1);
+    const m = matchedInserts(calls);
+    expect(m.map((c) => c.args[12])).toEqual(['u1|u5']);
+    // u5 walks about 5,900 a day: 40% of the goal must be within reach of that
+    expect(Number(m[0].args[6]) * 0.4).toBeLessThanOrEqual(5900);
+    // already paired today: nothing more
+    const res2 = await sweepCoopAutoHunts(makeEnv(sweepDb({ ...f, matchedWeek: [{ a: 'u1', b: 'u5', d: today }] }, [])), ctx);
+    expect(res2.matched).toBe(0);
+    // a guide with "Match me with new hunters" off is passed over for the next one
+    const calls3: Call[] = [];
+    await sweepCoopAutoHunts(makeEnv(sweepDb({ ...f, optouts: [{ user_id: 'u1', friend_user_id: '#match' }] }, calls3)), ctx);
+    expect(matchedInserts(calls3).map((c) => c.args[12])).toEqual(['u5|u6']);
+    // the moment they join (owner: "immediately paired upon entering the app"): no boss, no steps, no app ping yet
+    const calls4: Call[] = [];
+    const day1 = { ...f, joined: [{ user_id: 'u50', created_at: Date.now() - 1000 }], kills: [kill('u1', 7, 100)], opened: ['u1'] };
+    expect(await pairNewHunters(makeEnv(sweepDb(day1, calls4)))).toBe(1);
+    expect(matchedInserts(calls4).map((c) => [c.args[12], c.args[6]])).toEqual([['u1|u50', 2000]]);
+    expect(calls4.find((c) => c.sql.includes('SELECT id AS user_id, created_at FROM users'))!.sql).toContain("NOT LIKE 'sim_test_%'");
+    // the next day they have to have played, and a guide not in the app since yesterday is never given
+    const calls6: Call[] = [];
+    await sweepCoopAutoHunts(makeEnv(sweepDb({ ...day1, joined: [{ user_id: 'u50', created_at: twoDaysAgo }] }, calls6)), ctx);
+    expect(matchedInserts(calls6).length).toBe(0);
+    const calls5: Call[] = [];
+    await sweepCoopAutoHunts(makeEnv(sweepDb({ ...f, opened: ['u5'] }, calls5)), ctx);
+    expect(matchedInserts(calls5).length).toBe(0);
+  });
+  it('W1579 — one new hunter per guide, the same guide kept, friends passed over', () => {
+    const never = () => false;
+    expect(pickGuidePairs(['n1', 'n2', 'n3'], ['g1', 'g2'], new Map(), new Set(), never)).toEqual([['n1', 'g1'], ['n2', 'g2']]);
+    expect(pickGuidePairs(['n1', 'n2'], ['g1', 'g2'], new Map([['n2', 'g1']]), new Set(), never)).toEqual([['n2', 'g1'], ['n1', 'g2']]);
+    expect(pickGuidePairs(['n1'], ['g1', 'g2'], new Map(), new Set(), (a, b) => b === 'g1')).toEqual([['n1', 'g2']]);
+    expect(pickGuidePairs(['n1'], ['g1', 'g2'], new Map(), new Set(['g1']), never)).toEqual([['n1', 'g2']]);
+    // the most active guide in the game does not make a slow walker's goal bigger than they can help finish
+    expect(guidedPattern(2000, 20000)).toBe(5000);
+    expect(guidedPattern(8000, 6000)).toBe(14000);
   });
   it('W1216 — the saved-win read failing leaves the old rule in place', async () => {
     const calls: Call[] = [];

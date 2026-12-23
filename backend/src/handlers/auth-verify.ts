@@ -22,6 +22,7 @@ import { issueSessionJwt } from '../session-jwt';
 import { isProfane, isReservedAlias } from '../profanity';
 import { generateAliasSuggestions } from '../alias-suggestions';
 import { jsonOk, jsonError } from '../lib/responses';
+import { pairNewHunters } from './coop-auto';
 
 interface AuthVerifyBody {
   identityToken?: unknown;
@@ -71,7 +72,7 @@ function validateAliasShape(
   return { ok: true, value: trimmed };
 }
 
-export async function handleAuthVerify(request: Request, env: Env): Promise<Response> {
+export async function handleAuthVerify(request: Request, env: Env, ctx?: ExecutionContext): Promise<Response> {
   // Rate limit per IP. CF-Connecting-IP is Cloudflare's authoritative
   // client-IP header (X-Forwarded-For can be spoofed; CF-Connecting-IP
   // cannot, behind the Cloudflare edge).
@@ -223,6 +224,7 @@ export async function handleAuthVerify(request: Request, env: Env): Promise<Resp
     throw err;
   }
 
+  ctx?.waitUntil(pairNewHunters(env));   // W1579 — a very active hunter beside them from the first minute
   const jwt = await issueSessionJwt(userId, alias, env);
   return jsonOk({ jwt, alias, isNewUser: true });
 }

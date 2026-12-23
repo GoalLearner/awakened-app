@@ -124,6 +124,7 @@ import { readEntitlements } from './iap-entitlements';
 import {
   COOP_BOSS_CFG,
   COOP_BOSS_NAMES,
+  COOP_PART_CAP,
   HALF_EACH_MIN_W,
   emptyProgress,
   huntersInLiveRaid,
@@ -255,6 +256,12 @@ export const MATCH_OPEN_DAYS = 2;
 const MATCH_WINDOW_MS = 7 * 86_400_000;
 /** W1179 — how far back a hunter's latest matched partner is kept (was: this PT week only). */
 export const MATCH_KEEP_DAYS = 14;
+/** W1579 (owner 2026-12-22: "I want new players to be paired with a very active hunter such as ricin, lynne, those type of
+ *  players") — a hunter in their first GUIDE_NEW_DAYS gets a daily duo with a GUIDE: a hunter past those days with a boss
+ *  kill on GUIDE_MIN_KILL_DAYS of the last 7. Friends do not matter on either side (W1164's no-friends rule is for the
+ *  ordinary matching, which still takes whoever is left). One new hunter per guide a day; the same guide is kept. */
+export const GUIDE_NEW_DAYS = 14;
+export const GUIDE_MIN_KILL_DAYS = 6;
 const RANK_ORDER: Record<string, number> = { E: 0, D: 1, C: 2, B: 3, A: 4, S: 5, 'S+': 6 };
 
 /** "3.0.16-w1094" → 1094; anything else → 0. */
@@ -760,6 +767,36 @@ export function pickMatchedPairs(
   return out;
 }
 
+/** W1579 — who guides whom: [new hunter, guide]. A kept guide first, then the most active free guide; `newcomers` and
+ *  `guides` come in the order they should be served. A guide takes one a day, and none left means no pair. Pure. */
+export function pickGuidePairs(
+  newcomers: readonly string[],
+  guides: readonly string[],
+  lastPartner: Map<string, string>,
+  busyToday: Set<string>,
+  isBlocked: (a: string, b: string) => boolean,
+): Array<[string, string]> {
+  const free = new Set(guides.filter((g) => !busyToday.has(g)));
+  const out: Array<[string, string]> = [];
+  const waiting: string[] = [];
+  for (const n of newcomers) {
+    if (busyToday.has(n)) continue;
+    const g = lastPartner.get(n);
+    if (g && free.has(g) && !isBlocked(n, g)) { out.push([n, g]); free.delete(g); } else waiting.push(n);
+  }
+  for (const n of waiting) {
+    const g = guides.find((x) => x !== n && free.has(x) && !isBlocked(n, x));
+    if (g) { out.push([n, g]); free.delete(g); }
+  }
+  return out;
+}
+
+/** W1579 — what a guided pair can do in a day. One hunter counts for at most COOP_PART_CAP of a goal, so the new hunter
+ *  must bring the rest: the pair is worth no more than the walking that makes the rest theirs. */
+export function guidedPattern(newcomer: number, guide: number): number {
+  return Math.min(newcomer + guide, newcomer / (1 - COOP_PART_CAP));
+}
+
 // ── data the sweep reads (each a small table at this fleet's size) ──────────
 
 async function stepsByUser(env: Env, weekKey: string): Promise<Map<string, number>> {
@@ -1199,9 +1236,18 @@ export async function sweepCoopAutoHunts(env: Env, _ctx?: ExecutionContext): Pro
       }
     }
 
+    let killsP: Promise<KillRow[]> | null = null;
+    const taken = new Set<string>();   // W1579 — who the guided sweep just paired
+    const kills = () => (killsP ??= recentKillers(env, nowMs));
+    // ── W1579 — new hunters with a guide, before the ordinary matching takes who is left ──
+    try {
+      out.matched = await sweepGuidedPairs(env, nowMs, today, elapsed, pairs, taken, kills, shared, picks, inApp);
+    } catch (err) {
+      console.error('[coop-auto] guided sweep failed', err);
+    }
     // ── W1164 — matched partners: active hunters with no friends, paired with each other ──
     try {
-      out.matched = await sweepMatchedPairs(env, nowMs, today, thisWeek, elapsed, hasFriend, shared, picks, inApp);
+      out.matched += await sweepMatchedPairs(env, nowMs, today, thisWeek, elapsed, hasFriend, taken, kills, shared, picks, inApp);
     } catch (err) {
       console.error('[coop-auto] matched sweep failed', err);
     }
@@ -1249,20 +1295,9 @@ export async function sweepCoopAutoHunts(env: Env, _ctx?: ExecutionContext): Pro
   return out;
 }
 
-/** W1164 — today's hunt for each matched pair (see the header). Returns how many rows it made. */
-async function sweepMatchedPairs(
-  env: Env,
-  nowMs: number,
-  today: string,
-  thisWeek: string,
-  elapsed: number,
-  hasFriend: Set<string>,
-  shared: () => Promise<Shared>,
-  picks: PickContext,
-  inApp: () => Promise<Set<string>>,
-): Promise<number> {
-  const dayStartMs = Date.parse(ptMidnightIso(today) || '');
-  if (!Number.isFinite(dayStartMs)) return 0;
+interface KillRow { user_id: string; kill_days: number; kills: number; created_at: number | null }
+/** W1164 — everyone with a boss kill in the last 7 days; read once a pass (W1579: the guides read it too). */
+async function recentKillers(env: Env, nowMs: number): Promise<KillRow[]> {
   // The pool's activity: distinct Pacific days with a boss kill in the last 7 days. The '-8 hours'
   // day split is an hour off during daylight time; for counting days that is fine.
   const killRows = (await env.DB.prepare(
@@ -1274,16 +1309,134 @@ async function sweepMatchedPairs(
       GROUP BY k.user_id`,
   )
     .bind(nowMs - MATCH_WINDOW_MS)
-    .all<{ user_id: string; kill_days: number; kills: number; created_at: number | null }>()).results ?? [];
+    .all<KillRow>()).results ?? [];
   // W1216 — a new hunter's win the public kill list never got still counts as their one day.
   const listed = new Set(killRows.map((r) => r.user_id));
   for (const w of await newHunterSavedWins(env, nowMs)) {
     if (!listed.has(w.user_id)) killRows.push({ user_id: w.user_id, kill_days: 1, kills: 1, created_at: w.created_at });
   }
+  return killRows;
+}
+
+/** W1579 — today's hunt for each new hunter and their guide. Returns how many rows it made. */
+async function sweepGuidedPairs(
+  env: Env,
+  nowMs: number,
+  today: string,
+  elapsed: number,
+  friendPairs: Map<string, [string, string]>,
+  taken: Set<string>,
+  kills: () => Promise<KillRow[]>,
+  shared: () => Promise<Shared>,
+  picks: PickContext,
+  inApp: () => Promise<Set<string>>,
+): Promise<number> {
+  const newSince = nowMs - GUIDE_NEW_DAYS * 86_400_000;
+  const rows = (await kills()).filter((r) => !!r.user_id);
+  const joined = (r: { created_at: number | null }) => Number(r.created_at) || 0;
+  let vets = rows.filter((r) => joined(r) > 0 && joined(r) < newSince && (Number(r.kill_days) || 0) >= GUIDE_MIN_KILL_DAYS);
+  if (!vets.length) return 0;
+  // From the moment they join (owner 2026-12-22: "I want them to be immediately paired upon entering the app"): no boss, no
+  // steps and no app ping asked of them. The hunt's day began at Pacific midnight, so what they walked before counts.
+  let fresh = (await env.DB.prepare(
+    `SELECT id AS user_id, created_at FROM users
+      WHERE created_at >= ? AND COALESCE(apple_sub, '') NOT LIKE 'sim_test_%' ORDER BY created_at DESC`,
+  ).bind(newSince).all<{ user_id: string; created_at: number }>()).results ?? [];
+  if (!fresh.length) return 0;
+
+  let since = today;
+  for (let i = 0; i < MATCH_KEEP_DAYS; i++) since = prevDay(since) || since;
+  const past = (await env.DB.prepare(
+    `SELECT challenger_user_id AS a, partner_user_id AS b, hunt_day AS d FROM coop_boss_instances
+      WHERE matched = 1 AND hunt_day >= ? ORDER BY hunt_day DESC`,
+  ).bind(since).all<{ a: string; b: string; d: string }>()).results ?? [];
+  const busy = new Set<string>(), last = new Map<string, string>();
+  for (const r of past) {
+    if (!r.a || !r.b) continue;
+    if (r.d === today) { busy.add(r.a); busy.add(r.b); }
+    if (!last.has(r.a)) last.set(r.a, r.b);
+    if (!last.has(r.b)) last.set(r.b, r.a);
+  }
+  fresh = fresh.filter((r) => !busy.has(r.user_id));
+  vets = vets.filter((r) => !busy.has(r.user_id));
+  if (!fresh.length || !vets.length) return 0;
+
+  const [optouts, blocks, builds, ranks, stepsNow, stepsLast, flights] = await shared();
+  const opened = await inApp();
+  const pattern = (uid: string) => dailyPattern(stepsLast.get(uid) ?? 0, stepsNow.get(uid) ?? 0, elapsed);
+  const dayStartMs = Date.parse(ptMidnightIso(today) || '');
+  const willing = (uid: string) => !optouts.has(uid + '>*') && !optouts.has(uid + '>#match');
+  const id = (r: { user_id: string }) => r.user_id;
+  // Joining today is being in the app; after that they must have played today or yesterday, like anyone. A phone that has not
+  // reported its build yet is a fresh download, so it has the automatic client.
+  const newcomers = fresh.filter((r) => willing(id(r)) && (r.created_at >= dayStartMs || opened.has(id(r))) &&
+    (!builds.get(id(r)) || buildW(builds.get(id(r))) >= AUTO_HUNT_MIN_W)).map(id);   // the newest first
+  const guides = vets.filter((r) => willing(id(r)) && opened.has(id(r)) && pattern(id(r)) !== null && buildW(builds.get(id(r))) >= AUTO_HUNT_MIN_W)
+    .sort((x, y) => (y.kill_days - x.kill_days) || (y.kills - x.kills) || (id(x) < id(y) ? -1 : 1)).map(id);
+  const isBlocked = (a: string, b: string) => friendPairs.has(pairKey(a, b)) ||   // friends already hunt together
+    blocks.has(pairKey(a, b)) || optouts.has(a + '>' + b) || optouts.has(b + '>' + a);
+  let made = 0;
+  for (const [n, g] of pickGuidePairs(newcomers, guides, last, busy, isBlocked)) {
+    if (made >= MAX_CREATE_PER_RUN) break;
+    const pn = pattern(n) ?? 0, pg = pattern(g) ?? 0;
+    const fn = flights.get(n), fg = flights.get(g);
+    const prefs = await picks.prefsFor([n, g]);
+    // Auto's own pick, not either hunter's targets: a target is made even out of reach, and this one is for the new hunter
+    const pick = pickAutoBoss(ranks.get(n) ?? 'E', ranks.get(g) ?? 'E', guidedPattern(pn, pg),
+      fn === undefined || fg === undefined ? null : guidedPattern(fn, fg),
+      { ...prefs, wants: undefined, half: halfFitOf(pn, pg, flights, builds, n, g) });
+    if (prefs.live?.(pick.bossId)) continue;
+    if (await createAutoHunt(env, n, g, today, pick, true)) { made++; taken.add(n); taken.add(g); picks.add([n, g], pick.bossId); }
+  }
+  return made;
+}
+
+/** W1579 — run the moment an account is made, so the hunt is there when the new hunter reaches the board; the two-minute
+ *  sweep covers anyone this misses. Never throws: a sign-up must not fail over it. */
+export async function pairNewHunters(env: Env): Promise<number> {
+  try {
+    const nowMs = Date.now();
+    const today = ptDayKey(nowMs);
+    if (!today) return 0;
+    const friends = (await env.DB.prepare(
+      "SELECT requester_user_id AS a, recipient_user_id AS b FROM friends WHERE status = 'accepted'",
+    ).all<{ a: string; b: string }>()).results ?? [];
+    const pairs = new Map<string, [string, string]>();
+    for (const r of friends) if (r.a && r.b && r.a !== r.b) pairs.set(pairKey(r.a, r.b), [r.a, r.b]);
+    const thisWeek = getAccoladeWeekStart(nowMs);
+    const shared = () => Promise.all([
+      optOutSet(env), blockSet(env), latestBuildByUser(env, nowMs), rankByUser(env),
+      stepsByUser(env, thisWeek), stepsByUser(env, priorWeekStart(thisWeek)), flightsAvgByUser(env, nowMs),
+    ]) as Promise<Shared>;
+    return await sweepGuidedPairs(env, nowMs, today, elapsedDaysPt(thisWeek, today), pairs, new Set(),
+      () => recentKillers(env, nowMs), shared, makePickContext(env, today), () => openedRecently(env, today));
+  } catch (err) {
+    console.error('[coop-auto] pairing a new hunter failed', err);
+    return 0;
+  }
+}
+
+/** W1164 — today's hunt for each matched pair (see the header). Returns how many rows it made. */
+async function sweepMatchedPairs(
+  env: Env,
+  nowMs: number,
+  today: string,
+  thisWeek: string,
+  elapsed: number,
+  hasFriend: Set<string>,
+  taken: Set<string>,
+  kills: () => Promise<KillRow[]>,
+  shared: () => Promise<Shared>,
+  picks: PickContext,
+  inApp: () => Promise<Set<string>>,
+): Promise<number> {
+  const dayStartMs = Date.parse(ptMidnightIso(today) || '');
+  if (!Number.isFinite(dayStartMs)) return 0;
+  const killRows = await kills();
   const first = killRows.filter((r) => {
     const joined = Number(r.created_at) || 0;
     const need = joined >= nowMs - MATCH_NEW_DAYS * 86_400_000 ? MATCH_NEW_MIN_KILL_DAYS : MATCH_MIN_KILL_DAYS;   // W1214
-    return !!r.user_id && !hasFriend.has(r.user_id) &&
+    return !!r.user_id && !hasFriend.has(r.user_id) && !taken.has(r.user_id) &&
       (Number(r.kill_days) || 0) >= need &&
       joined < dayStartMs;   // the quiet first day stays quiet
   });
