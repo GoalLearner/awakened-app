@@ -54,6 +54,13 @@
     if (!/[A-Za-z]{2}/.test(s)) return s;
     var m = /^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)[a-z]*\.? (\d{1,2})(?:, (\d{4}))?$/i.exec(s);
     if (m) { var mo = MON[m[1].charAt(0).toUpperCase() + m[1].slice(1).toLowerCase()]; return like(s, m[2] + ' ' + mo + (m[3] ? ' ' + m[3] : '')); }
+    m = /^(\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)$/i.exec(s);
+    if (m) return like(s, m[1] + ' ' + MON[m[2].charAt(0).toUpperCase() + m[2].slice(1).toLowerCase()]);
+    m = /^([A-Za-z]{3,9} \d{1,2})( ?[–-] ?)(?:([A-Za-z]{3,9} \d{1,2})|(\d{1,2}))$/.exec(s);   // "Dec 20 – 26", "Sep 28 – Oct 4"
+    if (m && depth < 3) {
+      var d1 = tr(m[1], depth + 1);
+      if (d1 !== m[1]) return m[3] ? d1 + m[2] + tr(m[3], depth + 1) : m[1].split(' ')[1] + m[2] + m[4] + ' ' + d1.split(' ')[1];
+    }
     m = /^(Sun|Mon|Tue|Wed|Thu|Fri|Sat)[a-z]*,? (.+)$/i.exec(s);
     if (m && depth < 3) { var dd = tr(m[2], depth + 1); if (dd !== m[2]) return like(s, DAY[m[1].charAt(0).toUpperCase() + m[1].slice(1).toLowerCase()] + ' ' + dd); }
     var words = s.match(WORD) || [], best = null, bm = null, seen = {};

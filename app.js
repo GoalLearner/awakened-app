@@ -9242,7 +9242,7 @@
   }
   function _muDraw(dr) {
     const need = (dr && dr.need) || 5, opens = Math.min(need, (dr && dr.opens) || 0), days = (dr && Array.isArray(dr.days)) ? dr.days : [];
-    const now = new Date(), lab = days.map(function (_, i) { const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - (days.length - 1 - i)); return 'SMTWTFS'.charAt(d.getDay()); });
+    const now = new Date(), lab = days.map(function (_, i) { const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - (days.length - 1 - i)); return _wkLetters('SMTWTFS'.split(''))[d.getDay()]; });
     return '<section class="mu-draw mu-e" style="--d:200ms"><p class="mu-dk">The next draw</p><div class="mu-dr"><p class="mu-dn"><b>' + opens + '</b><small>of ' + need + ' opens</small></p>' +
       '<div class="mu-days">' + days.map(function (on, i) { return '<i class="' + (on ? 'on' : '') + (i === days.length - 1 ? ' today' : '') + '"></i>'; }).join('') + lab.map(function (c) { return '<s>' + c + '</s>'; }).join('') + '</div></div>' +
       '<p class="mu-dc">' + (opens >= need ? 'You\'re in the next draw.' : need + ' opens in 7 days gets you drawn.') + '</p></section>';
@@ -41450,7 +41450,7 @@
     subtitle: 'The journey never ends. Neither do you.' };
 
   const ALL_DAYS   = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
-  const DAY_LABELS = ['M','T','W','T','F','S','S'];
+  const DAY_LABELS = _wkLetters(['M','T','W','T','F','S','S']);
 
   // W559 — color/glow canonicalized to the [data-rank]/_PC_RANK_COLORS palette
   // (E purple, D cyan, C emerald, B amber, A red, S fuchsia, S+ fuchsia too — W1351); effect
@@ -47717,7 +47717,7 @@
     const earliest = D.first ? D.first : now;
     let xpSum = 0;
     let h = _hxPeriod(lab, _hxL.wk ? '' : 'This week', 'wk', days[0] > earliest, _hxL.wk < 0) + '<div class="hx-card hx-wg">' +
-      '<div class="hx-wgr hx-wgh"><span></span>' + days.map(function (d) { return '<span' + (d === now ? ' class="now"' : '') + '>' + _HX_WKL[new Date(d + 'T12:00:00').getDay()][0] + '<small>' + (+d.slice(8)) + '</small></span>'; }).join('') + '</div>' +
+      '<div class="hx-wgr hx-wgh"><span></span>' + days.map(function (d) { return '<span' + (d === now ? ' class="now"' : '') + '>' + _wkLetters(['S', 'M', 'T', 'W', 'T', 'F', 'S'])[new Date(d + 'T12:00:00').getDay()] + '<small>' + (+d.slice(8)) + '</small></span>'; }).join('') + '</div>' +
       '<div class="hx-wgr hx-wgx"><span class="hx-lab">XP</span>' + days.map(function (d) {
         if (d > now) return '<b class="fut">–</b>';
         const v = _hxXpOf(D, d); xpSum += v;
@@ -47742,7 +47742,7 @@
     let sel = _hxL.moSel && keys.indexOf(_hxL.moSel) !== -1 && _hxL.moSel <= now ? _hxL.moSel : (past.indexOf(now) !== -1 ? now : past[past.length - 1] || keys[0]);
     const cap = AwakenedEconomy.WIN_XP_DAY_CAP, earliest = D.first || now;
     let h = _hxPeriod(MONTH_NAMES[m] + ' ' + y, _hxL.mo ? '' : 'So far', 'mo', keys[0] > earliest, _hxL.mo < 0) +
-      '<div class="hx-card"><div class="hx-cal">' + ['S', 'M', 'T', 'W', 'T', 'F', 'S'].map(function (w) { return '<span class="hx-wd">' + w + '</span>'; }).join('') +
+      '<div class="hx-card"><div class="hx-cal">' + _wkLetters(['S', 'M', 'T', 'W', 'T', 'F', 'S']).map(function (w) { return '<span class="hx-wd">' + w + '</span>'; }).join('') +
       new Array(lead + 1).join('<span></span>') +
       keys.map(function (k, i) {
         const fut = k > now, e = D.xp[k], c = fut ? 'dfut' : e && e.cap >= cap ? 'd100' : (Number(D.wins[k]) || 0) > 0 ? 'dwin' : 'dnone';
@@ -47927,7 +47927,7 @@
   // The cell's color = the habit's primary stat (STR/VIT/INT/FOCUS/WILL/WLT)
   // so the user reads the week as "what did I train, not just how much."
   function hgBuildWeekly(el) {
-    const DAY_ABBR  = ['M','T','W','T','F','S','S'];
+    const DAY_ABBR  = _wkLetters(['M','T','W','T','F','S','S']);
     const DAY_FULL  = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
     const dates     = getWeekDates(histWeekOffset);
     const isCurr    = histWeekOffset === 0;
@@ -48270,7 +48270,7 @@
       // DOW headers
       const hdrRow = document.createElement('div');
       hdrRow.className = 'hg-habit-cal-hdr';
-      ['M','T','W','T','F','S','S'].forEach(d => {
+      _wkLetters(['M','T','W','T','F','S','S']).forEach(d => {
         const c = document.createElement('div');
         c.className = 'hg-habit-cal-hdr-cell';
         c.textContent = d;
@@ -67232,6 +67232,7 @@
   // W1092 — owner 2026-10-23: "There's capitalized usernames all through the app, I want this changed."
   // Every hunter name shown to anyone goes through here: strict lowercase, no spaces, the owner's
   // override kept (richie → Richie). Empty in, empty out, so callers keep their own fallbacks.
+  function _wkLetters(a) { return window.AWLang && window.AWLang.lang === 'es' ? a.map(function (l, i) { return (a[0] === 'S' ? 'DLMMJVS' : 'LMMJVSD')[i]; }) : a; }   // W1588 — Monday or Sunday first
   function _ownName(n) { try { return window.AWLang ? window.AWLang.own(n) : n; } catch (_) { return n; } }   // W1588 — a hunter's name is never translated
   function _ntx(o) { try { return window.AWLang ? window.AWLang.notif(o) : o; } catch (_) { return o; } }      // W1588 — notifications in the hunter's language
   function _dn(a) {
@@ -81981,7 +81982,7 @@
       (burst ? '<div class="tb-wkb" aria-hidden="true">' + burst + '</div>' : '') +
       '<div class="tb-wkh tb-mono"><span>Last week</span><span>' + esc(r.range) + '</span></div>' +
       '<div class="tb-wkm"><div class="tb-wkn"><b data-tb-wkn>0</b><span class="tb-mono">of ' + r.S + ' vows</span></div>' +
-        '<div class="tb-wkd" aria-hidden="true">' + ['M', 'T', 'W', 'T', 'F', 'S', 'S'].map(function (l, i) { return '<span class="tb-wkdd' + (r.dots[i] ? ' tb-wkdd--' + r.dots[i] : '') + '" style="--i:' + i + '"><i></i><em>' + l + '</em></span>'; }).join('') + '</div></div>' +
+        '<div class="tb-wkd" aria-hidden="true">' + _wkLetters(['M', 'T', 'W', 'T', 'F', 'S', 'S']).map(function (l, i) { return '<span class="tb-wkdd' + (r.dots[i] ? ' tb-wkdd--' + r.dots[i] : '') + '" style="--i:' + i + '"><i></i><em>' + l + '</em></span>'; }).join('') + '</div></div>' +
       (r.pending ? '<div class="tb-wkt tb-wkt--wait" data-tb-wkt aria-busy="true"><i></i><i></i></div>'
                  : '<div class="tb-wkt" data-tb-wkt>' + r.lines.map(function (l) { return '<p>' + esc(l) + '</p>'; }).join('') + '</div>') +
       '</div>';
