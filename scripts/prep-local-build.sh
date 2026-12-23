@@ -144,9 +144,12 @@ mkdir -p www/assets/audio
 if compgen -G "assets/audio/*.m4a" > /dev/null; then
   cp assets/audio/*.m4a www/assets/audio/
 fi
-if compgen -G "assets/audio/*.mp3" > /dev/null; then
-  cp assets/audio/*.mp3 www/assets/audio/   # W246 — iOS decode-fallback twins
-fi
+# W1590 — an .mp3 ships only when it has no .m4a of the same name. The W246 twins are left out (24 MB): the owner's iPhone
+# read all 44 sounds it loaded as "m4a ok" (build 807, 2026-12-23), and every .m4a here is plain AAC-LC. They stay in the repo.
+for f in assets/audio/*.mp3; do
+  [ -f "$f" ] || continue
+  if [ ! -f "${f%.mp3}.m4a" ]; then cp "$f" www/assets/audio/; fi
+done
 # W249 — battle tier backgrounds (webp, processed from Midjourney plates by
 # the resolver ladder in app.js; missing tier falls back gracefully but the
 # bundle should always carry all six).
