@@ -8,9 +8,11 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Awakened">
   <meta name="theme-color" content="#0a0a0a">
+  <!-- W1588 — the hunter's language. First, so the page is never seen in the wrong one. -->
+  <script src="lang/lang.js?v=1"></script>
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="icon-192.png">
-  <title>Awakened</title>
+  <title data-own>Awakened</title>
   <!-- Cinzel — used for the "Awakened" wordmark in the app header. Loaded
        with display=swap so the system font shows during fetch and gets
        replaced once Cinzel is ready (no layout-shift flash).
@@ -19,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=JetBrains+Mono:wght@400;500;700;800&family=Grenze+Gotisch:wght@400..900&family=Chakra+Petch:wght@500;600;700&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Sofia+Sans:wght@400;500;600;700;800&family=Sofia+Sans+Condensed:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=987">
+  <link rel="stylesheet" href="styles.css?v=988">
   <!-- Preload tab-bar icons so they render instantly on first paint
        instead of pop-in. Above the fold, always visible — eager load. -->
   <link rel="preload" as="image" href="assets/tab-icons/tab-status.png">
@@ -121,7 +123,7 @@
   <div id="guest-claim-overlay" class="signin-gate hidden">
     <div class="signin-gate-inner">
       <div class="signin-step">
-        <div class="signin-brand">AWAKENED</div>
+        <div class="signin-brand" data-own>AWAKENED</div>
         <h1 class="signin-title">Save your progress</h1>
         <p class="signin-blurb">Sign in to keep your hunter forever, climb the leaderboards, and back up across devices. Everything you have built so far comes with you.</p>
         <input id="guest-claim-name" type="text" class="signin-alias-input" maxlength="20" placeholder="HunterShadow" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false">
@@ -144,7 +146,7 @@
     <div class="wc-content">
       <div id="wc-opener"  class="wc-opener">A new hunter awakens...</div>
       <div class="wc-title-wrap">
-        <div id="wc-title" class="wc-title">AWAKENED</div>
+        <div id="wc-title" class="wc-title" data-own>AWAKENED</div>
         <div id="wc-shockwave" class="wc-shockwave"></div>
       </div>
       <div id="wc-tagline" class="wc-tagline">Your steps beat the bosses.</div>
@@ -209,7 +211,7 @@
   <div id="app">
     <header>
       <div class="header-top">
-        <h1 class="awakened-wordmark">Awakened</h1>
+        <h1 class="awakened-wordmark" data-own>Awakened</h1>
         <div class="header-right">
           <!-- W810 (ClaudeDesign Home Header · Vitals Row, Option B) — souls pill
                promoted to the top bar; the date label is retired per the mock but
@@ -2623,7 +2625,7 @@
   <div id="awakening-screen" class="awakening-screen hidden">
     <div class="awk-bg"></div>
     <div class="awk-content">
-      <div class="awk-eyebrow">AWAKENED</div>
+      <div class="awk-eyebrow" data-own>AWAKENED</div>
       <img id="awk-avatar" class="awk-avatar" alt="" />
       <div id="awk-name" class="awk-name"></div>
       <div id="awk-desc" class="awk-desc"></div>
@@ -2895,7 +2897,7 @@
   <script src="lib/rewardRive.js?v=12"></script>
   <script src="lib/battleCamera.js?v=1"></script>
   <script src="lib/battle3d.js?v=1"></script>
-  <script src="app.js?v=1966"></script>
+  <script src="app.js?v=1967"></script>
 
   <!-- Schedule picker sheet -->
   <div id="sched-overlay" class="sched-overlay hidden"></div>
@@ -3364,6 +3366,15 @@
       </div>
 
       <!-- W335 — SOUND group (was loose Sound/Music/Volume rows) -->
+      <div class="settings-v2-frow settings-lang-row">
+        <span class="settings-v2-fname">Language</span>
+        <span class="settings-v2-fright">
+          <span class="settings-v2-seg" id="settings-lang" data-own>
+            <button class="settings-v2-seg-item" type="button" data-lang="en">English</button>
+            <button class="settings-v2-seg-item" type="button" data-lang="es" lang="es">Español</button>
+          </span>
+        </span>
+      </div>
       <div class="settings-collapsible">
         <button id="settings-sound-toggle" class="settings-collapsible-toggle" type="button" aria-expanded="false" data-collapsible="sound">
           <span class="settings-collapsible-lbl">SOUND</span>

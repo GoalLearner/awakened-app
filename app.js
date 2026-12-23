@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.11';   // 4.0.11 (W1582, owner 2026-12-22 "push it and build 804 when the tests pass"; 4.0.10 is live, its train closed). 4.0.10 (W1574, owner 2026-12-21 "Build it for now"; Apple approved 4.0.9 on 2026-12-21 and closed its train). 4.0.9 (W1565, owner 2026-12-20 "Build it this way"): the Outsiders, the floor backgrounds, the boss look drops. 4.0.9 (owner 2026-12-19 "Build when all of this is completed"): S-tier drops, Echo without the Arena, the first day. 4.0.8 (W1546, owner 2026-12-13 "Build it and push to TestFlight"; Apple approved 4.0.7 on 2026-12-13 and closed its train): floor 105, the Architect. 4.0.7 (W1525, Apple approved 4.0.6 on 2026-12-11 and closed its train). 4.0.6 (W1497, Apple approved 4.0.5 on 2026-12-08 and closed its train). 4.0.5 (W1490, owner 2026-12-07 "once all is done raise the version and build 761"): co-op plays like the Ascent (W1488), cheaper E-B relic upgrades (W1489), holiday bosses 2 XP (W1487); 4.0.4 was approved, its train closed. 4.0.4 (W1458, owner 2026-12-05 "yes do a test build"): the battle feel test build (4.0.3 was approved, its train closed). 4.0.3 (W1453, owner 2026-12-04 "add the star prompt"): Apple's star sheet in the iOS app. 4.0.2 (W1448, owner 2026-12-04 "Yes build" 727 as 4.0.2): floor 103 eased, the Collection Log counts all 75 relics. 4.0.1 (W1432): floor 103, Eternal Form, the Ascent's music on by default. 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.11-w1587';   // 4.0.11
+  const APP_BUILD_TAG = '4.0.11-w1588';   // 4.0.11
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -2851,7 +2851,7 @@
         ? _rhNoteText(lead.metric, lead.value, group.length, BOSSES[lead.bossId].name)
         : _rhNoteText('steps', 6412, 1, BOSSES.the_steel_wolf.name);
       const note = { id: RH_PHONE_NOTE_ID, title: text.title, body: text.body, schedule: { at: new Date(Date.now() + 8000) }, extra: { kind: 'hunt', bossId: lead ? lead.bossId : 'the_steel_wolf' } };
-      Promise.resolve(ln.schedule({ notifications: [note] })).catch(function () {});
+      Promise.resolve(ln.schedule(_ntx({ notifications: [note] }))).catch(function () {});
       try { showHabitToast('It arrives in 8 seconds. Leave the app to see it.'); } catch (_) {}
       return note;
     } catch (_) { return null; }
@@ -7965,13 +7965,13 @@
       const P = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.LocalNotifications;
       if (!P || !window.Capacitor.isNativePlatform || !window.Capacitor.isNativePlatform()) return;
       const delayMs = (2 + Math.random() * 4) * 3600 * 1000;   // 2-6h — the letter takes time to arrive
-      P.schedule({ notifications: [{
+      P.schedule(_ntx({ notifications: [{
         id: PL_NOTIF_ID,
         title: 'A letter was slipped beneath your door.',
         body: '— G.P.',
         schedule: { at: new Date(Date.now() + delayMs), allowWhileIdle: true },
         extra: { kind: 'pilgrim_letter' },
-      }] }).catch(function () {});
+      }] })).catch(function () {});
     } catch (_) {}
   }
   function _pilgrimTick() {
@@ -67232,11 +67232,13 @@
   // W1092 — owner 2026-10-23: "There's capitalized usernames all through the app, I want this changed."
   // Every hunter name shown to anyone goes through here: strict lowercase, no spaces, the owner's
   // override kept (richie → Richie). Empty in, empty out, so callers keep their own fallbacks.
+  function _ownName(n) { try { return window.AWLang ? window.AWLang.own(n) : n; } catch (_) { return n; } }   // W1588 — a hunter's name is never translated
+  function _ntx(o) { try { return window.AWLang ? window.AWLang.notif(o) : o; } catch (_) { return o; } }      // W1588 — notifications in the hunter's language
   function _dn(a) {
     if (a === undefined || a === null) return '';
     if (String(a).trim() === '') return '';
     const v = _displayAliasLower(a);
-    return v === '—' ? '' : v;
+    return v === '—' ? '' : _ownName(v);
   }
   try { window.__dn = _dn; } catch (_) {}   // QA
   function _displayAliasLower(raw) {
@@ -68650,7 +68652,7 @@
   async function _boardShare() {
     const t = _boardTopicData && _boardTopicData.topic; if (!t) return;
     const text = (t.title || 'A topic') + '\n' + String(t.body || '').slice(0, 240) + '\n\nOn the Community board in Awakened.';
-    try { if (navigator.share) { await navigator.share({ title: t.title || 'Awakened', text: text }); return; } } catch (err) { if (err && err.name === 'AbortError') return; }
+    try { if (navigator.share) { await navigator.share({ title: t.title || 'Awakened', text: text, own: 1 }); return; } } catch (err) { if (err && err.name === 'AbortError') return; }
     _boardCopyText(text, 'Topic copied.');
   }
   function _boardCopy(postEl) {
@@ -77881,11 +77883,11 @@
       const cap = window.Capacitor;
       const ln = cap && cap.Plugins && cap.Plugins.LocalNotifications;
       if (!ln || !(cap.isNativePlatform && cap.isNativePlatform())) return;
-      ln.schedule({ notifications: [{
+      ln.schedule(_ntx({ notifications: [{
         id: (Math.abs(Date.now() % 2000000000) | 0) || 1,
         title: title, body: body,
         schedule: { at: new Date(Date.now() + 500) },
-      }] });
+      }] }));
     } catch (_) {}
   }
 
@@ -78344,7 +78346,7 @@
       default: return 'Something went wrong. Try again.';
     }
   }
-  function _coopAlias(a) { try { return (typeof _displayAliasLower === 'function') ? _displayAliasLower(a || '') : (a || ''); } catch (_) { return a || ''; } }
+  function _coopAlias(a) { try { return _ownName(_displayAliasLower(a || '')); } catch (_) { return a || ''; } }
 
   // W376 — toggle the cinematic "war summons" treatment (recipient's
   // pending-invite view only) and bind its hero title + threat rank.
@@ -85338,6 +85340,12 @@
     const quietTog   = document.getElementById('settings-rem-quiet-toggle');
     const quietStart = document.getElementById('settings-rem-quiet-start');
     const quietEnd   = document.getElementById('settings-rem-quiet-end');
+    // W1588 — the language. A tap saves it and opens the app again in it; the account and the world are the same.
+    document.querySelectorAll('#settings-lang [data-lang]').forEach(function (b) {
+      const on = !!window.AWLang && b.dataset.lang === window.AWLang.lang;
+      b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if (!b.dataset.wired) { b.dataset.wired = '1'; b.addEventListener('click', function () { try { _saveNow(); } catch (_) {} if (window.AWLang) window.AWLang.set(b.dataset.lang); }); }
+    });
     const pause24    = document.getElementById('settings-rem-pause-24');
     const pause7d    = document.getElementById('settings-rem-pause-7d');
     const pauseCancel= document.getElementById('settings-rem-pause-cancel');
@@ -85967,7 +85975,7 @@
       '<svg class="ob4-cracks" viewBox="0 0 390 844" preserveAspectRatio="none" aria-hidden="true">' + cracks + '</svg>' +
       '<button class="ob4-mark" type="button" aria-label="Tap the mark"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="' + ctx.MARK + '"></path><path class="ob4-mark-hot" d="' + ctx.MARK + '"></path></svg></button>' +
       '<div class="ob4-mark-prompt">Tap the mark</div>' +
-      '<div class="ob4-gate-copy"><div class="ob4-wordmark"><img src="assets/awknd-logo.png" alt="">Awakened</div><div class="ob4-rule"></div>' +
+      '<div class="ob4-gate-copy"><div class="ob4-wordmark" data-own><img src="assets/awknd-logo.png" alt="">Awakened</div><div class="ob4-rule"></div>' +
       '<h1 class="ob4-title ob4-gate-t"></h1><p class="ob4-body ob4-gate-b"></p>' + action + '</div></section>');
     // W816 — a returning hunter (the device still holds their name) is told the truth.
     e.querySelector('.ob4-gate-t').textContent = g.welcomeName ? ('Welcome back, ' + g.welcomeName) : 'The Gate is open.';
@@ -88478,7 +88486,7 @@
       const c  = copyFor(habit);
       try {
         await p.cancel({ notifications: [{ id }] });
-        await p.schedule({
+        await p.schedule(_ntx({
           notifications: [{
             id,
             title: c.title,
@@ -88486,7 +88494,7 @@
             schedule: { on: { hour: hm.h, minute: hm.m }, allowWhileIdle: true },
             extra: { habitId: habit.id },
           }],
-        });
+        }));
         return true;
       } catch (e) {
         console.warn('schedule failed', e);
@@ -88601,7 +88609,7 @@
         if (at.getTime() <= now) continue;
         try {
           await p.cancel({ notifications: [{ id: todoNotifId(t.id) }] });
-          await p.schedule({ notifications: [{ id: todoNotifId(t.id), title: 'Awakened', body: String(t.t), schedule: { at: at, allowWhileIdle: true }, extra: { kind: 'todo', todoId: t.id } }] });
+          await p.schedule(_ntx({ notifications: [{ id: todoNotifId(t.id), title: 'Awakened', body: String(t.t), schedule: { at: at, allowWhileIdle: true }, extra: { kind: 'todo', todoId: t.id } }] }));
         } catch (e) { console.warn('todo schedule failed', e); }
       }
     }
@@ -88805,7 +88813,7 @@
           });
         }
         if (!_notifs.length) return false;
-        await p.schedule({ notifications: _notifs });
+        await p.schedule(_ntx({ notifications: _notifs }));
         return true;
       } catch (e) {
         console.warn('digest schedule failed', e);
@@ -88853,7 +88861,7 @@
       const lc = pickLastCallCopy();
       if (!lc || !lc.body) return false;
       try {
-        await p.schedule({
+        await p.schedule(_ntx({
           notifications: [{
             id:       LASTCALL_NOTIF_ID,
             title:    lc.title,
@@ -88861,7 +88869,7 @@
             schedule: { at: fireAt, allowWhileIdle: true },
             extra:    { kind: 'lastcall' },
           }],
-        });
+        }));
         return true;
       } catch (e) {
         console.warn('lastcall schedule failed', e);
@@ -88903,7 +88911,7 @@
 
       try {
         const fireAt = cc.at || computeNextCheckinDate();
-        await p.schedule({
+        await p.schedule(_ntx({
           notifications: [{
             id:       CHECKIN_NOTIF_ID,
             title:    cc.title,
@@ -88911,7 +88919,7 @@
             schedule: { at: fireAt, allowWhileIdle: true },
             extra:    { kind: 'checkin' },
           }],
-        });
+        }));
         return true;
       } catch (e) {
         console.warn('checkin schedule failed', e);
@@ -88956,7 +88964,7 @@
 
       try {
         const fireAt = computeNextMidDayDate();
-        await p.schedule({
+        await p.schedule(_ntx({
           notifications: [{
             id:       MIDDAY_NOTIF_ID,
             title:    mm.title,
@@ -88964,7 +88972,7 @@
             schedule: { at: fireAt, allowWhileIdle: true },
             extra:    { kind: 'midday' },
           }],
-        });
+        }));
         return true;
       } catch (e) {
         console.warn('midday schedule failed', e);
@@ -89012,7 +89020,7 @@
       try {
         const fireAt = computeNextWeeklyResetDate();
         if (!fireAt) return false;
-        await p.schedule({
+        await p.schedule(_ntx({
           notifications: [{
             id:       WEEKLY_RESET_NOTIF_ID,
             title:    wk.title,
@@ -89020,7 +89028,7 @@
             schedule: { at: fireAt, allowWhileIdle: true },
             extra:    { kind: 'weekly' },
           }],
-        });
+        }));
         return true;
       } catch (e) {
         console.warn('weekly-reset schedule failed', e);
@@ -89073,7 +89081,7 @@
         });
       }
       if (!notifs.length) return false;
-      try { await p.schedule({ notifications: notifs }); return true; }
+      try { await p.schedule(_ntx({ notifications: notifs })); return true; }
       catch (e) { console.warn('comeback schedule failed', e); return false; }
     }
 

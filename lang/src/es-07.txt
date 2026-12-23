@@ -1,0 +1,712 @@
+4500|Aún no hay récords
+4501|Aún no hay récord
+4502|Tu mejor
+4503|#{0} · {1} pasos{2}
+4504|Aún no hay cazadores en el Club de los 100K.
+4505|Lo logró {0} semanas distintas
+4506|Aún no entras · 100,000 pasos en una semana
+4507|#{0} · {1} pasos{2}{3}
+4508|Inicia sesión para ver las tablas.
+4509|No se pudieron cargar las tablas.
+4510|ÚLTIMO DÍA
+4511|QUEDAN {0} D
+4512|Ver semanas pasadas
+4513|Semana anterior
+4514|FINAL
+4515|También ganó la semana pasada ·
+4516|Posiciones finales · Tabla nueva a las 12:00 PM del Pacífico
+4517|Se reinicia el domingo a las 12 AM PST
+4518|Última actualización {0}
+4519|VENCIDO
+4520|Grupo de rango {0}
+4521|Aún no hay amigos en la tabla.
+4522|ENTRAR A LA NUEVA SEMANA
+4523|No estuviste en la tabla la semana pasada. Hoy todos empiezan en cero — una caminata te devuelve a ella.
+4524|EMPEZAR LA SEMANA
+4525|— tu mejor semana hasta ahora.
+4526|— tu segunda mejor semana.
+4527|— tu tercera mejor semana.
+4528|Mejor día: {0} — {1}{2}
+4529|· tu día más grande del mes
+4530|Ganaste la semana.{0} Defiéndela.
+4531|Corona de Pasos ×{0}.
+4532|Terminaste {0} pasos detrás del #{1} ({2}).
+4533|Pasaste a {0}{1}
+4534|— te llevaba {0} la semana pasada.
+4535|▲ SUBES {0}{1}
+4536|PUESTOS
+4537|▼ BAJAS {0}{1}
+4538|IGUAL
+4539|NUEVO EN LA TABLA
+4540|CAMPEÓN · SEMANA COMPLETA
+4541|SEMANA COMPLETA
+4542|Resumen de la semana
+4543|Semana posterior
+4544|No hay tabla final de esta semana.
+4545|Toca a cualquier cazador para ver su tarjeta
+4546|Esa tabla ya no existe.
+4547|Clasificación
+4548|Entrar a la clasificación
+4549|Mejor semana: —
+4550|Más allá de la cima:
+4551|Cima alcanzada —
+4552|Piso 100
+4553|Tu subida:
+4554|Registro:
+4555|Tu rango:
+4556|Tu grupo
+4557|Entra a las tablas
+4558|Inicia sesión para competir en las tablas globales.
+4559|Aspecto básico
+4560|Perfil no disponible — inténtalo de nuevo.
+4561|Elige un título
+4562|PATRIMONIO
+4563|Todo lo que hay en la cuenta, contado en almas
+4564|en su poder ahora
+4565|Objetos
+4566|cada reliquia, a su precio de tienda
+4567|Mejoras
+4568|almas invertidas en mejorarlas
+4569|suministros guardados
+4570|Cambiar apariencia
+4571|Entrenar con su Eco
+4572|MEJOR PISO
+4573|JEFES CAÍDOS
+4574|PASOS / DÍA
+4575|Agregar una frase
+4576|Cambiar tu frase
+4577|Aceptar solicitud de amistad
+4578|Agregar amigo
+4579|No se pudo enviar la solicitud.
+4580|GLOBAL
+4581|{0} PARA {1}
+4582|NIVEL MÁXIMO
+4583|PUNTUACIÓN DE ARENA · TEMPORADA 1
+4584|Nivel {0}
+4585|Invocando…
+4586|Épico
+4587|Único en su Tipo
+4588|Rango S+ alcanzado
+4589|Mantén una llama de pacto con un amigo durante 30 días
+4590|Mejor llama
+4591|Treinta días · una llama de pacto
+4592|Una llama de pacto de 30 días
+4593|Alza 10 sombras
+4594|Diez sombras alzadas
+4595|Abre la app 30 días seguidos
+4596|Seguidos
+4597|Treinta días seguidos
+4598|Completa el Piso 90 del Ascenso
+4599|Piso 90 completado
+4600|Derrota 200 jefes
+4601|Jefes derrotados
+4602|Doscientos jefes derrotados
+4603|Rango S alcanzado
+4604|Pasos de por vida
+4605|Derrota 50 jefes y entrena 10 días
+4606|Cincuenta jefes, diez entrenamientos
+4607|Derrota 50 jefes
+4608|Días de entrenamiento
+4609|Entrena 30 minutos en 10 días
+4610|Rango A alcanzado
+4611|Completa el Piso 50 del Ascenso
+4612|Piso 50 completado
+4613|Camina 15,000 pasos en un día
+4614|Completa el Piso 100 del Ascenso
+4615|Piso 100 completado
+4616|Gana 10 cacerías con amigos y camina 500,000 pasos
+4617|Diez cacerías ganadas, 500,000 pasos
+4618|Gana 10 cacerías con amigos
+4619|Camina 500,000 pasos
+4620|Gana 25 cacerías en trío
+4621|Tríos ganados
+4622|Veinticinco tríos ganados
+4623|Gana un trío en cada rango y duerme 7 horas en 30 noches
+4624|Todos los rangos en trío, treinta buenas noches
+4625|Rangos ganados
+4626|Gana una cacería en trío en cada rango, de D a A
+4627|Buenas noches
+4628|Duerme 7 horas o más en 30 noches
+4629|Termina entre los 3 primeros de un Portal del Mundo
+4630|Podios
+4631|Un podio del Portal del Mundo
+4632|Un botín de Erebus, 1 en 25
+4633|Arrebatado a Erebus
+4634|Un botín de cualquier jefe de rango B, 1 en 100
+4635|Botín de un jefe de rango B
+4636|Un botín de cualquier jefe de rango C, 1 en 200
+4637|Botín de un jefe de rango C
+4638|Hecho para un cazador
+4639|Hecho para Galilea
+4640|La Subida
+4641|La Cacería
+4642|Los Portales
+4643|El Camino
+4644|El Tesoro
+4645|Fundadores
+4646|Completa el Piso 101 del Ascenso
+4647|Piso 101 completado
+4648|Completa el Piso 102 del Ascenso
+4649|Piso 102 completado
+4650|Completa el Piso 103 del Ascenso
+4651|Piso 103 completado
+4652|Completa el Piso 104 del Ascenso
+4653|Piso 104 completado
+4654|Completa el Piso 105, lo más alto de la torre
+4655|Piso 105 completado
+4656|Prestigio S+
+4657|Llega al prestigio S+
+4658|Nivel Despertado de la Arena
+4659|Llega al nivel Despertado de la Arena
+4660|Nivel Despertado de la arena
+4661|Derrota 500 jefes
+4662|Quinientos jefes derrotados
+4663|Derrota al Dios Sonriente
+4664|El Dios Sonriente, derrotado
+4665|El Guardián del Portal, 1 en 50
+4666|Un botín del Guardián del Portal en el Portal Cooperativo 1
+4667|El botín del Guardián del Portal
+4668|Jefes de rango D, 1 en 100
+4669|Un botín de cualquier jefe de rango D, 1 en 100
+4670|Botín de un jefe de rango D
+4671|Jefes de rango C, 1 en 100
+4672|Un botín de cualquier jefe de rango C, 1 en 100
+4673|Jefes de rango B, 1 en 50
+4674|Un botín de cualquier jefe de rango B, 1 en 50
+4675|Cualquier jefe, 1 en 200
+4676|Un botín de cualquier jefe, 1 en 200
+4677|Botín de un jefe
+4678|Camina 100,000 pasos en una semana
+4679|Mejor semana
+4680|Mantén una racha de caminata o sueño durante 30 días
+4681|Mejor racha
+4682|Treinta días, jurados y cumplidos
+4683|Mantén una racha durante 365 días
+4684|Una racha de 365 días
+4685|Reliquias registradas
+4686|El Registro de Colección, completo
+4687|Ten una megarrara
+4688|Megarraras
+4689|Una megarrara, tuya
+4690|Ten las 3 megarraras
+4691|Las tres megarraras
+4692|Solo Fundadores · existen 20
+4693|Solo Fundadores
+4694|Uno de los primeros veinte
+4695|Botín del Portal Navideño
+4696|Un botín del Portal Navideño
+4697|Vence a todos los jefes de rango {0}
+4698|Todos los jefes de rango {0} vencidos
+4699|Dorado
+4700|Forjado por rango
+4701|Rango C alcanzado
+4702|Obsidiana
+4703|Derrota 100 jefes
+4704|Cien jefes derrotados
+4705|Atado con Runas
+4706|Marfil
+4707|Únete al Club de los 100K pasos, o sé Fundador
+4708|El Club de los 100K pasos, o un Fundador
+4709|Violeta
+4710|Turquesa
+4711|Mantén una racha durante 30 días
+4712|Una racha de 30 días
+4713|Rosa
+4714|Escarcha
+4715|Completa el Piso 40 del Ascenso
+4716|Piso 40 completado
+4717|Alba
+4718|Vacío
+4719|Polvo Estelar
+4720|Motas de Oro
+4721|Completa el Piso 25 del Ascenso
+4722|Piso 25 completado
+4723|Brasas
+4724|Luz de Tormenta
+4725|Completa el Piso 75 del Ascenso
+4726|Piso 75 completado
+4727|Volutas del Vacío
+4731|Míticas
+4732|Armas míticas
+4733|Encuentra un arma mítica
+4734|Un arma mítica encontrada
+4735|LAS 3 MÍTICAS
+4736|{0} MÍTICAS
+4737|Matadioses
+4738|Dios Sonriente derrotado
+4739|Gana una incursión contra el Dios Sonriente
+4740|El Dios Sonriente derrotado
+4741|MATADIOSES ×{0}
+4742|MATADIOSES
+4743|Campeón Semanal
+4744|Semanas en el #1
+4745|Termina una semana en el #1 de la tabla de Pasos
+4746|Una semana en el #1
+4747|#1 SEMANAL ×{0}
+4748|#1 SEMANAL
+4749|Cazador de Anomalías
+4750|Misiones ocultas encontradas
+4751|Encuentra 5 misiones ocultas
+4752|Cinco misiones ocultas encontradas
+4753|{0} ANOMALÍAS
+4754|Everest
+4755|Tramos subidos
+4756|Sube 2,903 tramos, la altura del Everest
+4757|Everest escalado
+4758|EVEREST ×{0}
+4759|EVEREST ESCALADO
+4760|Millón de Pasos
+4761|Un millón de pasos caminados
+4762|1,000,000 DE PASOS
+4763|Semanas de 100K
+4764|Una semana de 100,000 pasos
+4765|CLUB 100K{0}
+4766|Semana de 200K
+4767|Camina 200,000 pasos en una semana
+4768|Una semana de 200,000 pasos
+4769|SEMANA DE 200K
+4770|Semana de 300K
+4771|Camina 300,000 pasos en una semana
+4772|Una semana de 300,000 pasos
+4773|SEMANA DE 300K
+4774|Prestigio
+4775|Sube más allá del rango S+
+4776|Prestigio más allá de S+
+4777|PRESTIGIO {0}
+4778|Alza una sombra
+4779|Una sombra alzada
+4780|SOMBRAS: {0}
+4781|MVP del Portal del Mundo
+4782|Podios del Portal del Mundo
+4783|Haz el mayor daño en un Portal del Mundo
+4784|{0}MVP DEL PORTAL DEL MUNDO
+4785|Un día de 15,000 pasos
+4786|{0} EN UN DÍA
+4787|Día de 20K
+4788|Camina 20,000 pasos en un día
+4789|Un día de 20,000 pasos
+4790|DÍA DE 20K
+4791|EL VESTUARIO
+4792|{0}Aspectos
+4793|{0}Fondos
+4794|{0}Tintas
+4795|{0}Auras
+4796|{0}Insignias
+4797|{0}Marcos
+4798|{0}Definitivas
+4799|Comprado{0}
+4800|Ganado · {0}{1}
+4801|BOTÍN DE PORTAL
+4802|1 EN {0}
+4803|Los Ocho de Élite
+4804|Los que Ascienden
+4805|Los Forasteros
+4806|Tus Aspectos
+4807|Solo Tuyo
+4808|Rango {0} · {1}
+4809|BÁSICO
+4810|Básico
+4811|Ganado · {0}
+4812|RANGO {0} / {1}
+4813|Quitar {0}
+4814|Insignias · {0} de {1}
+4815|SIN INSIGNIAS
+4816|Básico
+4817|La Herrería
+4818|El Tintero
+4819|Los Elementos
+4820|Las Insignias
+4821|Las Definitivas
+4822|Tu rango
+4823|Tu nivel
+4824|/ Despertado
+4825|Jefes completados
+4826|existen
+4827|Termina
+4828|1 ene
+4829|{0}{1} de {2}
+4830|Anterior
+4831|Siguiente
+4832|RANGO {0} · {1}
+4833|BOTÍN NAVIDEÑO
+4834|HECHO PARA TI
+4835|PONER EN MI TARJETA
+4836|EQUIPAR AMBOS
+4837|Ese aspecto aún no es tuyo.
+4838|Awakened Premium
+4839|Eres miembro. Gracias.
+4840|✓ Membresía activa
+4841|Administra o cancela cuando quieras en Ajustes → Apple ID → Suscripciones.
+4842|La membresía completa. Cancela cuando quieras.
+4843|Mensual — {0}/mes
+4844|Anual — {0}/año · AHORRA 33%
+4845|Restaurar compras
+4846|Términos de uso
+4847|Política de privacidad
+4848|Cacerías cooperativas gratis
+4849|Invoca y responde sin pagar la entrada.
+4850|Estatus de miembro
+4851|Todos los beneficios futuros de la membresía, en cuanto salgan.
+4852|Premium se abre pronto — gracias por el apoyo.
+4853|✦ Bienvenido a Awakened Premium.
+4854|Compra recibida — tu membresía aparecerá en breve.
+4855|Primero inicia sesión con Apple — una sesión de invitado no puede tener membresía
+4856|Podrás restaurar cuando las compras estén activas.
+4857|Compras restauradas.
+4858|Nada que restaurar.
+4859|Prueba uno de estos:
+4860|3–20 caracteres · solo letras, números, espacios, _ y -.
+4861|Ese nombre está tomado — elige otro.
+4862|La sesión venció. Toca Iniciar sesión con Apple otra vez.
+4863|No se pudo iniciar sesión. Inténtalo de nuevo.
+4864|Falló el inicio de sesión — inténtalo de nuevo.
+4865|CAZANDO
+4866|HAMBRE · 2×
+4867|Derrotado ×{0}
+4868|Ver detalles de {0}
+4869|Vencido hoy
+4870|Vencido esta semana
+4871|{0} de fuerza · {1} / {2} kcal
+4872|{0} / {1} {2} · seguidos
+4873|Aún no hay jefes esperando. Vuelve cuando se llenen más mazmorras.
+4874|PORTAL NAVIDEÑO · TERMINA EL 1 ENE
+4875|JEFE DE RANGO {0}
+4876|🐾 EL RASTRO DEL LOBO — gratis cada día hasta que las Botas Gastadas del Sendero sean tuyas.{0}
+4877|◈ SOMBRA VINCULADA — {0} marcha contigo.
+4878|◈ EXTRACCIÓN ABIERTA — {0} en menos de {1} h, y se levanta.
+4879|◈ Sombra 1 en {0} · +{1}% Ascenso
+4880|◆ PREMIO S · {0}% por victoria: una reliquia del Soberano, o una mítica.
+4881|✉ LA CORRESPONDENCIA · {0} cartas{2} ›
+4882|{0}Entrenamiento de fuerza{1}
+4883|{0} / {1} kcal activas
+4884|en {0} días seguidos{1}
+4885|· {0} hasta ahora
+4886|{0} / {1} {2} — seguidos
+4887|{0} / {1} pasos
+4888|Llega al rango {0} para enfrentarlo
+4889|Llega al rango {0} para enfrentarlo
+4890|CAZANDO DESDE {0}
+4891|CACERÍA VENCIDA
+4892|LA CACERÍA TERMINA EN {0}
+4893|CAZAR OTRA VEZ
+4894|ENFRENTAR JEFE
+4895|{0} — {1} ALMAS
+4896|Faltan almas — cómo ganarlas ›
+4897|Esta cacería ya está pagada
+4898|Almas disponibles
+4899|Este jefe solo cuenta tu progreso mientras lo cazas. Puedes cazar hasta 3 jefes a la vez.
+4900|NO DISPONIBLE
+4901|Reliquia garantizada
+4902|Piedad rara
+4903|Rara o Ultra la reinicia
+4904|Piedad ultra
+4905|solo Ultra la reinicia
+4906|Portal Navideño · Vencido
+4907|Rango {0} · Derrotado
+4908|CAZAR OTRA VEZ — {0} ALMAS
+4909|{0}Comparte esta victoria
+4910|¿Dejar de cazar a {0}? Tu avance actual se reiniciará.
+4911|Una bestia de dos cabezas, y ningún punto ciego.
+4912|Se enrosca en el viejo camino fronterizo, una cabeza mirando hacia adelante y la otra hacia atrás. Ningún viajero solo pasa ante las dos. Cázala con un aliado, y dividan su mirada.
+4913|Dos cazadores: 4,000 pasos entre los dos en 24 h
+4914|Haz equipo con otro cazador. En las 24 horas desde que se una tu aliado, caminen 4,000 pasos verificados entre los dos, un camino por cabeza. La victoria cuenta para ambos.
+4915|CAEN LAS DOS CABEZAS
+4916|LAS FAUCES SIGUEN HAMBRIENTAS
+4917|No se detiene a dormir. Tú tampoco.
+4918|Una columna de sombras con armadura que recorre el camino fronterizo desde que acabó la vieja guerra — sin descansar, sin llegar. No se le alcanza en un solo día. Trae un aliado, y cánsenla en dos.
+4919|Dos cazadores: 12,000 pasos entre los dos en 48 h
+4920|Haz equipo con otro cazador. En las 48 horas desde que se una tu aliado, caminen 12,000 pasos verificados entre los dos — duren más que la columna que nunca descansa. La victoria cuenta para ambos.
+4921|LA MARCHA SE DETIENE
+4922|LA COLUMNA SIGUE MARCHANDO
+4923|Tres caminos se cruzan donde espera. Tomen uno cada quien.
+4924|Duerme donde se cruzan tres caminos y despierta en cuanto alguien pisa uno. Tomes el que tomes, corre por los otros dos. Ven con dos aliados, tomen un camino cada quien, y no le dejen a dónde huir.
+4925|Tres cazadores: 9,000 pasos entre todos en 24 h
+4926|Invoca a DOS aliados. En las 24 horas desde que se complete el grupo, caminen 9,000 pasos verificados entre los tres. La victoria cuenta para los tres.
+4927|LA ENCRUCIJADA QUEDA LIBRE
+4928|EL SABUESO SIGUE CAZANDO
+4929|Persigue todo lo que corre. Así que deja de correr — y déjenlo atrás juntos.
+4930|Algo largo y bajo que vive para la persecución: nunca se apura, nunca se cansa, solo sigue viniendo hasta que la presa cae. A un cazador solo lo desgasta. Dos, turnándose al frente sin romper el paso, lo agotan a él.
+4931|Dos cazadores: 8,000 pasos entre los dos en 24 h
+4932|Haz equipo con otro cazador. En las 24 horas desde que se una tu aliado, caminen 8,000 pasos verificados entre los dos — sigan en movimiento y agoten al Terror. La victoria cuenta para ambos.
+4933|EL TERROR QUEDÓ AGOTADO
+4934|EL TERROR SIGUE CORRIENDO
+4935|Una corona espera al final de la última escalera. Suban por ella.
+4936|No desciende. Nunca ha bajado ni una vez. El Monarca Hueco guarda su trono al final de una escalera sin fin y deja que la subida elimine a quien intente alcanzarlo. Asciendan juntos — tramo tras tramo — hasta quedar a la altura de la corona, y derríbenla.
+4937|Dos cazadores: 14 tramos de escaleras entre los dos en 24 h
+4938|EL TRONO FUE TOMADO
+4939|EL TRONO CONSERVA A SU REY
+4940|Dos guardianes, dos caminos. Caminen Y suban más que ellos — juntos.
+4941|Los pusieron a vigilar el camino bajo y la escalera alta, y murieron de hambre en sus puestos hasta que solo quedó la vigilancia. Un solo camino nunca basta: hay que recorrer el terreno Y subir las escaleras. Dos cazadores que se reparten la distancia y la subida no les dejan nada que guardar.
+4942|Dos cazadores: 8,000 pasos Y 6 tramos en 24 h
+4943|Haz equipo con otro cazador. En las 24 horas desde que se una tu aliado, caminen 8,000 pasos verificados Y suban 6 tramos de escaleras verificados entre los dos. Hay que cumplir AMBAS metas para vencer a los Guardianes — repártanlas como quieran. La victoria cuenta para ambos.
+4944|LOS GUARDIANES CAEN
+4945|LOS GUARDIANES SIGUEN EN PIE
+4946|Una voz camina, una voz sube. Callen las dos para acabar la canción.
+4947|Canta con dos voces que nunca se encuentran — una recorre la larga oscuridad llana, otra gira por la escalera sin fin. Respondan solo a una y la otra canta más fuerte. Caminen más que la primera Y suban más que la segunda, juntos, y el Coro Quebrado por fin callará.
+4948|Dos cazadores: 11,000 pasos Y 8 tramos en 24 h
+4949|Haz equipo con otro cazador. En las 24 horas desde que se una tu aliado, caminen 11,000 pasos verificados Y suban 8 tramos de escaleras verificados entre los dos. Hay que cumplir AMBAS metas. La victoria cuenta para ambos.
+4950|EL CORO CALLÓ
+4951|EL CORO RESISTE
+4952|Tres portales, un vigilante. No puede cuidarlos todos a la vez.
+4953|Está donde tres portales se abren a la misma oscuridad, y nadie lo ha pasado, porque solo ha tenido que vigilar un portal a la vez. Tres cazadores, tres portales, todos a la vez, y el Centinela tendrá que elegir.
+4954|Tres cazadores: 16,500 pasos entre todos en 24 h
+4955|Invoca a DOS aliados. En las 24 horas desde que se complete el grupo, caminen 16,500 pasos verificados entre los tres. La victoria cuenta para los tres.
+4956|EL CENTINELA QUEDÓ CIEGO
+4957|EL CENTINELA SIGUE VIGILANDO
+4958|Un titán partido en dos. Cada mitad camina hacia un horizonte distinto.
+4959|Mucho antes de que se abrieran los portales, algo partió a un titán por la mitad — y las dos mitades siguieron caminando. Una desgasta los caminos, otra las escaleras, y la tierra entre ellas nunca sana. Ningún cazador derriba medio titán. Trae un compañero, tomen un horizonte cada quien, y cierren la herida en dos días.
+4960|Dos cazadores: 28,000 pasos Y 16 tramos en 48 h
+4961|Haz equipo con otro cazador. En las 48 horas desde que se una tu aliado, caminen 28,000 pasos verificados Y suban 16 tramos de escaleras verificados entre los dos. Hay que cumplir AMBAS metas. La victoria cuenta para ambos.
+4962|LA HERIDA SE CERRÓ
+4963|LAS MITADES SIGUEN CAMINANDO
+4964|Tres gigantes, un cuerpo. Sigan el paso de los tres.
+4965|Ataron a tres gigantes en un solo cuerpo para mantener cerrado el último portal. Cada uno sigue caminando a su manera ahí dentro, y ningún cazador solo puede seguir a los tres. Trae dos aliados, igualen cada zancada, y se deshará.
+4966|Tres cazadores: 21,000 pasos entre todos en 24 h
+4967|Invoca a DOS aliados. En las 24 horas desde que se complete el grupo, caminen 21,000 pasos verificados entre los tres. La victoria cuenta para los tres.
+4968|EL COLOSO SE DESHACE
+4969|EL COLOSO SIGUE EN PIE
+4970|Dos gigantes bajo un yugo. Ninguno avanza si no caminan los dos.
+4971|Dos gigantes comparten un yugo de hierro. Cada uno recorre su camino, y ninguno avanza si no lo hacen los dos.
+4972|Dos cazadores: 7,000 pasos cada uno en 24 h
+4973|Cada uno camina 7,000 pasos verificados en 24 horas. Los pasos de más de uno no cuentan para el otro. La victoria cuenta para ambos.
+4974|EL YUGO SE ROMPE
+4975|EL YUGO RESISTE
+4976|Dos escaladores en una cadena. Ninguno sube solo.
+4977|Dos escaladores alados comparten una cadena. Cada uno sube su propia escalera, y ninguno se eleva si no suben los dos.
+4978|Dos cazadores: 8 tramos cada uno en 24 h
+4979|Cada uno sube 8 tramos de escaleras verificados en 24 horas. Los tramos de más de uno no cuentan para el otro. La victoria cuenta para ambos.
+4980|LA CADENA SE ROMPE
+4981|LA CADENA RESISTE
+4982|Tres tronos, un hambre. Hacen falta tres cazadores para vencerla.
+4983|Tres sombras coronadas reinan en lo profundo, y su hambre es triple: tome el camino que tome un cazador, dos tronos vigilan los demás. Ninguna pareja los ha derrocado. Trae a un tercero — dividan en tres la mirada de la corte — y quítenle el reino bajo los pies.
+4984|Tres cazadores: 12,000 pasos entre todos en 24 h
+4985|Invoca a DOS aliados. En las 24 horas desde que se complete el grupo, caminen 12,000 pasos verificados entre los tres. La victoria cuenta para los tres.
+4986|LA CORTE FUE DERROCADA
+4987|LA CORTE SIGUE REINANDO
+4988|La colonia nunca ha dormido. Su rey nunca ha caído.
+4989|Muy por debajo del portal la colonia trabaja sin fin — un millón de patas, sin alba, sin descanso, y en su trono un rey de quitina violeta que nunca ha cerrado los ojos. No se puede superar en número a su enjambre ni en trabajo a su corte. Su único punto ciego son dos cazadores: marchen más que la colonia de día, y luego hagan lo único que el Rey no puede — dormir de verdad, y despertar más fuertes que el enjambre.
+4990|Dos cazadores: 51,000 pasos + 43.5 h de sueño en 72 h
+4991|Haz equipo con otro cazador. En las 72 horas desde que se una tu aliado, caminen 51,000 pasos verificados Y sumen 43.5 horas de sueño verificado entre los dos — son 8,500 pasos y una noche de 7 h 15 min para cada uno, cada día durante tres días. La victoria cuenta para ambos.
+4992|LA COLONIA SE ARRODILLA
+4993|EL REY NUNCA DUERME
+4994|Dos reyes encadenados por la muñeca. Uno no puede arrastrar al otro.
+4995|A dos reyes los encadenaron por la muñeca para una guerra que ninguno perdería. Uno no puede arrastrar al otro. Cada uno de ustedes derriba al suyo.
+4996|Dos cazadores: 8,500 pasos cada uno en 24 h
+4997|Cada uno camina 8,500 pasos verificados en 24 horas. Los pasos de más de uno no cuentan para el otro. La victoria cuenta para ambos.
+4998|CAEN LAS DOS CORONAS
+4999|LOS REYES SIGUEN EN PIE
+5000|Partido por la mitad. Cada mitad se eleva con sus propias alas.
+5001|Algo lo partió por la mitad, y cada mitad aún se eleva con sus propias alas. Cada uno de ustedes sube a derribar una.
+5002|Dos cazadores: 10 tramos cada uno en 24 h
+5003|Cada uno sube 10 tramos de escaleras verificados en 24 horas. Los tramos de más de uno no cuentan para el otro. La victoria cuenta para ambos.
+5004|CAEN LAS DOS MITADES
+5005|AÚN SE ELEVA
+5006|Un dios que sonríe porque ya te contó.
+5007|Reúne un grupo de cuatro a seis cazadores. En las 80 horas desde que se forme, caminen 200,000 pasos verificados Y suban 200 tramos verificados entre todos — la meta nunca baja, así que en un grupo pequeño cada uno carga más. La victoria cuenta para todos los que sigan en pie, y el Dios puede soltar una de sus tres armas míticas.
+5008|LA SONRISA CAE
+5009|SIEMPRE ESTUVO SONRIENDO
+5010|La cacería nunca empezó — se devolvieron {0} almas.
+5011|INCURSIÓN · {0}–{1} CAZADORES
+5012|TRÍO · 3 CAZADORES
+5013|COOPERATIVO · 2 CAZADORES
+5014|Grupo encontrado — empieza la cacería.
+5015|Ya hay suficientes cazadores en cola — tu grupo se forma en cualquier momento.
+5016|Eres el primero en la cola. En cuanto entre otro cazador, quedan emparejados.
+5017|{0} cazadores en cola · hacen falta {1}.
+5018|EN LA COLA DE INCURSIÓN
+5019|en la cola
+5020|Puedes cerrar la app — te avisaremos en cuanto se forme tu grupo.
+5021|SALIR DE LA COLA
+5022|¡{0} ha caído!
+5023|Ganaron la cacería cooperativa{0}
+5024|— +{0} almas{1}
+5025|Derrota ante {0}
+5026|Su cacería cooperativa se quedó corta. Reúne a tu aliado y vuelve a convocar.
+5027|Llamado enviado a {0} cazadores{2}.
+5028|· no se pudo convocar a {0}
+5029|Máximo {0}{1} — toca uno para cambiarlo.
+5030|¿Empezar con {0} de {1} cazadores? La meta nunca baja — en un grupo pequeño cada uno carga más.
+5031|Tú: {0}
+5032|¿Salir de esta cacería? Termina para {0} y se pierde el avance.
+5033|Dejaste el grupo. La cacería sigue sin ti.
+5034|Cooperativo, {0}{1} esperan tu respuesta
+5035|Se acabó el tiempo
+5036|Solo puedes cooperar con un amigo aceptado.
+5037|Ya tienes una cacería en curso con ese cazador.
+5038|Elige a un amigo, no a ti.
+5039|Ese cazador no tiene rango suficiente para esta cacería{0}
+5040|Necesitas {0} para convocar esta cacería.
+5041|No se pudo conectar con el servidor. Revisa tu conexión.
+5042|Tu sesión venció. Inicia sesión de nuevo.
+5043|Demasiado rápido, inténtalo en un momento.
+5044|No hay almas suficientes — la entrada de esta cacería es {0}.
+5045|El Dios Sonriente solo responde a miembros.
+5046|Todos los cazadores de esta incursión deben ser miembros — elige a un aliado miembro.
+5047|Ya estás en una incursión. Una a la vez.
+5048|Ese cazador necesita la última actualización para este jefe.
+5049|Uno de esos cazadores ya está en una incursión.
+5050|Tu teléfono no tiene sueño en Apple Health de las últimas 7 noches. Este jefe cuenta el sueño.
+5051|Ese cazador no tiene sueño en Apple Health de las últimas 7 noches. Este jefe cuenta el sueño.
+5052|Algo salió mal. Inténtalo de nuevo.
+5053|EN VIVO
+5054|EN ESPERA
+5055|Tus cacerías de este jefe
+5056|La última vez no alcanzó — se acabó el tiempo sin cumplir la meta. Convoca de nuevo.
+5057|Esa cacería terminó antes de empezar. Envía un nuevo llamado.
+5058|Esa cacería se canceló. Envía un nuevo llamado para ir otra vez.
+5059|Con menos de {0}, El Dios Sonriente no tiene piedad — recluta a los {1} aliados si puedes. La meta nunca baja.
+5060|Entrada: {0} almas cada uno · cada cazador gana {1} almas {2}.
+5061|Cada cazador gana {0} almas {1}.
+5062|LLEGA AL RANGO {0} PARA CONVOCAR
+5063|Esta cacería pide rango {0} para convocar. Sigue subiendo.
+5064|FALTAN {0} ALMAS
+5065|RECLUTA A TU GRUPO
+5066|RECLUTA DOS CAZADORES
+5067|RECLUTA UN CAZADOR
+5068|BUSCAR GRUPO
+5069|¿No tienes grupo completo? Entra a la cola y te emparejamos con otros cazadores.
+5070|{0} cada uno · {1} h · {2}
+5071|pasos + {0} tramos · entre todos · {1} h · {2}
+5072|pasos + {0} de sueño · entre todos · {1} h · {2}
+5073|{0} entre todos · {1} h · {2}
+5074|{0} está en el grupo
+5075|Esperando a que {0} acepte
+5076|Estás en el grupo
+5077|Buscando {0} cazadores más…
+5078|CANCELAR LLAMADO
+5079|EMPEZAR CON {0}
+5080|DEJAR EL GRUPO
+5081|Esperando la respuesta de tus invitados — el buscador empieza a llenar cuando todos contesten.
+5082|El buscador está llenando tu grupo. La cacería empieza con {0}{1}
+5083|— o cuando tú la inicies.
+5084|El grupo está lleno — la cacería empieza en cuanto todos respondan.
+5085|GRUPO {0}/{1}
+5086|{0} respondió
+5087|Respondiste al llamado
+5088|La cacería de {0} horas empieza en cuanto se una todo el grupo.
+5089|La cacería de {0} horas empieza en cuanto se una {1}.
+5090|Llamado a cacería cooperativa de {0}: {1}, rango {2}.
+5091|{0} te convoca
+5092|Aliado de gremio
+5093|Lucha a mi lado contra
+5094|El Pacto
+5095|h cuando responda todo el grupo
+5096|h desde que te unas
+5097|Necesitas {0} almas más para responder — la entrada es {1}.
+5098|La cacería de {0} horas empieza cuando responda todo el grupo.
+5099|La cacería de {0} horas empieza en el instante en que aceptes.
+5100|Entrada: {0} almas.
+5101|Unirme a la cacería
+5102|Conmigo
+5103|Sigue así
+5104|Acábalo
+5105|Actualiza tu app
+5106|Bien jugado
+5107|Buena suerte
+5108|{0} cazando contigo
+5109|Tu grupo
+5110|golpeó por
+5111|INCURSIÓN · RANGO {0}
+5112|CACERÍA COOPERATIVA · PORTAL DE RANGO {0}
+5113|Aún no hay nada acumulado
+5114|Se quiebra — acábenlo
+5115|Flaquea
+5116|Cazando
+5117|/ {0} tramos entre todos{1}
+5118|✓ COMPLETO
+5119|/ {0} de sueño entre todos{1}
+5120|Racha de pacto
+5121|Cazando ahora
+5122|{0}% · máx
+5123|durmió {0}
+5124|Cada cazador cuenta hasta
+5125|{0} acumulados
+5126|Sus {0} se sincronizan solos mientras esto esté abierto. Toca GOLPEAR para descargar tú los {1} que acumulaste.
+5127|✦ Animar
+5128|Actualizar app
+5129|SALIR DE LA CACERÍA
+5130|El pacto de {0} te espera. Respóndelo en Los Pactos.
+5131|Esperando a que {0} acepte.
+5132|Ya tienes esta cacería con {0}.
+5133|Aún no hay cazadores. Agrega primero un amigo desde la pestaña Amigos.
+5134|Miembro
+5135|Solo miembros
+5136|Necesita {0}
+5137|Cada cazador que elijas recibe su propio llamado. Con cada uno que responda empieza una cacería contigo.
+5138|Elige al menos {0} para convocar.
+5139|Un grupo completo de {0}{1} es mucho más seguro — quedan {2} lugares.
+5140|CONVOCAR A {0} CAZADORES
+5141|CONVOCAR LA CACERÍA
+5142|CONVOCAR AL GRUPO
+5143|CONVOCAR Y LLENAR EL RESTO
+5144|Tus {0}{1} inician el grupo — el buscador llena los otros {2} lugares.
+5145|Incursión solo para miembros — solo los miembros de Awakened pueden responder. Los cazadores atenuados aún no lo son y deben suscribirse para unirse.
+5146|ATRÁS
+5147|Esperando a {0}
+5148|la próxima termina {0}
+5149|Sin pactos activos
+5150|Uniéndote…
+5151|Uniéndote a {0}{1}/{2}…
+5152|Cacería aceptada — la manada es tuya.
+5153|Aceptaste {0} cacerías — las manadas son tuyas.
+5154|Aceptaste {0} — no hay almas para el resto.
+5155|Aceptaste {0} de {1}{2}{3}
+5156|— demasiado rápido para el resto, inténtalo en un momento.
+5157|No pudiste unirte a esas cacerías. Inténtalo de nuevo.
+5158|Tu aliado
+5159|{0} te llama a una cacería cooperativa contra {1}. Toca para responder.
+5160|Cerrar
+5161|Llamado cooperativo
+5162|te llama a la cacería
+5163|Aceptar las {0}
+5164|Responder
+5165|Aceptando…
+5166|Aceptando {0}{1}/{2}…
+5167|Aceptaste {0} de {1}{2} — no se pudo con el resto.
+5168|No se pudo aceptar ahora. Inténtalo desde la pestaña Amigos.
+5169|{0} quiere unirse a tu gremio. Toca para ver la solicitud.
+5170|Solicitud de gremio
+5171|Acepta para cazar juntos
+5172|+ {0} más
+5173|quieren unirse
+5174|Terminó
+5175|INCURSIÓN AUTO
+5176|AUTO · {0} DÍAS
+5177|{0} y {1} más
+5178|Jefe cooperativo
+5179|Tramos entre todos
+5180|Sueño entre todos
+5181|{0}, cacería cooperativa activa contra {1}. Toca para abrir.
+5182|{0}{1}{2} · reloj de {3} h
+5183|Aceptar pacto
+5184|Esperando a que
+5185|acepte
+5186|Pacto enviado
+5187|Pacto enviado, esperando a que {0} acepte.
+5188|Activas
+5189|{0} activas
+5190|{0} pendientes
+5191|Respondiendo…
+5192|Respondiendo {0}{1}/{2}…
+5193|Demasiado rápido. Inténtalo en un momento.
+5194|No hay almas suficientes. La entrada de esta cacería es {0}.
+5195|Ya tienes esta cacería con uno de estos cazadores.
+5196|Ya estás en una incursión. Una a la vez.
+5197|Ya aceptaste. Falta el resto del grupo.
+5198|Ese pacto terminó.
+5199|Sin conexión. Inténtalo de nuevo.
+5200|No pudiste unirte a esa cacería. Inténtalo de nuevo.
+5201|Aún no hay cacerías
+5202|ganadas
+5203|{0} perdidas
+5204|El MVP es quien
+5205|más aporta
+5206|Gana como MVP y cada cazador que cargaste vale
+5207|+1% de almas
+5208|+1% de suerte de reliquia
+5209|— carga a los cuatro en una incursión de 5 y recibe
+5210|No se pudo cargar
+5211|No se pudo llegar a la tabla de cacerías. Revisa tu conexión — reintentando…
+5212|Reintentar ahora
+5213|{0}–{1} cazadores
+5214|{0} · plazo de {1}

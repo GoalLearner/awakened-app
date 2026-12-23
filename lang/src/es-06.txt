@@ -1,0 +1,557 @@
+3650|Cargando tus compañeros…
+3651|Emparejarme con cazadores nuevos
+3652|Entrar al sorteo de incursión
+3653|El Dios Sonriente · equipos de seis
+3654|Tres objetivos puestos
+3655|Elige uno para cambiarlo por
+3656|Conservar mis objetivos
+3657|Cambiar
+3658|Detener
+3659|Desde medianoche PST
+3660|{0} de {1} objetivos puestos.
+3661|{0}Cambiar un objetivo por: {1}
+3662|{0}Buscar: {1}
+3663|Ya la tienes.
+3664|Cae de
+3665|en cooperativo
+3666|{0}Tu objetivo
+3667|{0} necesita este botín
+3668|Tu compañero
+3669|{0}{1} XP para ✦{2}{3}
+3670|✦ Prestigio {0} ·
+3671|Cazador Aprendiz
+3672|Cazador de Élite
+3673|El Despertado
+3674|Tu Clase
+3675|Errante
+3676|Luna de Sangre
+3677|Tempestad
+3678|Tejedor de Escarcha
+3679|Soberano de Polvo Estelar
+3680|Lleva el cielo nocturno como capa.
+3681|Portador del Alba
+3682|La primera luz, hecha cuerpo.
+3683|Protocolo Nulo
+3684|Un cazador que el sistema no pudo dibujar.
+3685|Protocolo Nulo II
+3686|Una falla que el sistema no pudo contener.
+3687|Forjado en Brasas
+3688|Forjado en el corazón de la montaña, nunca se enfrió.
+3689|Tocado por el Vacío
+3690|Algo extendió la mano de vuelta.
+3691|El Oráculo Verde
+3692|El bosque la lleva como corona.
+3693|El Nacido de las Sombras
+3694|Su ejército es cada jefe que ha vencido.
+3695|La Vanguardia
+3696|Primero en cruzar el portal, último en dejarlo.
+3697|La Ascendente
+3698|A mitad de camino, y los escalones siguen alzándose hacia ella.
+3699|Caminante de Zancadas
+3700|El camino se acaba antes que él.
+3701|La Tercera Hoja
+3702|Dos amigos a su lado, y una tercera hoja siempre girando.
+3703|Rompeportales
+3704|El Portal del Mundo recuerda quién le pegó más fuerte.
+3705|Emperatriz de las Sombras
+3706|Erebus borró su nombre de todas las canciones.
+3707|Capitán Ahogado
+3708|Se hundió con el barco, y luego volvió a casa caminando.
+3709|Bruja Cuervo
+3710|Los pájaros le dicen quién cae después.
+3711|Sangre de Dragón
+3712|Las escamas crecieron en algún punto después del piso 90.
+3713|Ronin del Farol
+3714|Medio millón de pasos, y el farol nunca se apagó.
+3715|Monje Fénix
+3716|Ardió cincuenta veces. Se levantó cincuenta y una.
+3717|Jueza de las Estrellas
+3718|Pesa tu día mientras duermes.
+3719|La Reina Violeta
+3720|Coronada de espinas, envuelta en fuego violeta.
+3721|Abrigo rojo, bufanda tibia y ningún plan de dejar de caminar.
+3722|La primera nieve, y una hoja a su lado.
+3723|{0} está puesto. Cámbialo cuando quieras en tu vestuario.
+3724|Conectando con la App Store…
+3725|Desbloqueando tu aspecto…
+3726|Compra recibida. Si tu aspecto no aparece, toca Restaurar compras en Ajustes.
+3727|La App Store está tardando demasiado. Revisa tu conexión e inténtalo de nuevo.
+3728|La compra falló. Inténtalo de nuevo.
+3729|Bienvenido al Club de los 100K pasos.
+3730|Semana del {1} de {0} de {2}
+3731|Entrenando
+3732|Entrenando {0}
+3733|Entrenar {0}
+3734|Detalles de la clase
+3735|Abrir tu Ejército de Sombras
+3736|RANGO {0}{1}
+3737|{0}COMPARTIR TARJETA
+3738|Miembro de rango {0} del Club de los 100K pasos. Toca para ver detalles.
+3739|CLUB
+3740|Editar nombre
+3741|Cambiando de clase
+3742|Avatar de {0} — toca para cambiar tu apariencia
+3743|Racha de días
+3744|Días activos
+3745|Mejor racha: {0} días — toca para ver todas
+3746|Mejor racha ›
+3747|Ese nombre de cazador ya está tomado.
+3748|Gráfico de atributos
+3751|+{0} XP{1}
+3756|Apple Health
+3759|Semana {0}
+3763|LLAMA DE PACTO
+3764|VESTUARIO
+3766|CAZADOR DE ESTADO
+3767|BARRA DE XP
+3768|TOCA PARA CONTINUAR
+3769|Atributo subió de nivel
+3770|{0} llegó a
+3771|✦ SISTEMA
+3774|RACHA DE {0} DÍAS
+3775|PALABRAS PARA VIVIR
+3776|Elige una frase
+3777|{0} frases
+3778|Sin frase
+3779|Ver todas las frases
+3782|{0} XP en total
+3783|Llegaste al RANGO MÁXIMO 👑
+3784|{0} XP para el rango {1}
+3785|{0} XP para {1}
+3786|Últimos 7 días:
+3787|· ~{0}/día
+3788|A este ritmo: {0}
+3789|¡subes de rango mañana!
+3790|Eres lo mejor de lo mejor.
+3791|Vence a un jefe para marcar tu ritmo.
+3792|ENCENDIDO
+3793|TEMPLADO
+3794|ASCENDENTE
+3795|SELLO DE MAESTRÍA · ETERNO
+3796|SELLO DE MAESTRÍA
+3801|⚡+{0} XP{1}
+3802|PUESTO MUNDIAL
+3803|PASOS
+3804|Conectar Salud
+3805|Solo iPhone
+3806|Abrir la tabla de Pasos
+3807|Expandir encabezado
+3808|Contraer encabezado
+3809|ESPACIO {0}{1}
+3810|{0} — {1}, {2} de poder
+3811|{0} — vacío, toca para equipar
+3812|/ {0} equipadas
+3813|La corona no responde ante nadie.
+3814|Dormir es disciplina, no rendición.
+3815|Dos voces, una disciplina.
+3816|Sostienen el muro que nunca cae.
+3817|De {0}
+3818|Sin encontrar
+3819|Aún no llevas piezas de un conjunto.
+3820|Cualquiera
+3821|Puesta
+3822|Mostrar menos
+3823|Mostrar {0} reliquias más
+3824|Equipa algo para revelar tus bonos.
+3825|Sin conjuntos activos
+3826|ELEGIR
+3827|Llevas {0} · {1} POD. Toca otra reliquia para cambiarla.
+3828|Elige {0} de tu colección.
+3829|Aún no has descubierto reliquias de {0}. Derrota jefes para encontrar una.
+3830|Elige qué entrenar
+3831|Entra al Portal de Rango E
+3832|Gana un combate del Ascenso
+3833|Agrega un amigo
+3834|Empieza una cacería cooperativa
+3835|Hito desbloqueado. Está en tu Libro.
+3836|Tu Libro está abierto.
+3837|Hoy, Pendientes o el Libro
+3838|CACERÍAS
+3839|PENDIENTES
+3840|LIBRO {0}
+3841|Planea la semana
+3842|Tu libro se abre después de {0} días activos.
+3843|· {0} DE {1}
+3844|· CUALQUIER DÍA
+3845|Semana perfecta · {0}, {1} de {2}.
+3846|DOMINGO
+3847|LUNES
+3848|MARTES
+3849|MIÉRCOLES
+3850|JUEVES
+3851|VIERNES
+3852|SÁBADO
+3853|SIN DÍA
+3854|SEMANAL
+3855|CADA {0}
+3856|MENSUAL
+3857|Agregar un pendiente
+3858|Hora del recordatorio
+3859|Repetir
+3860|Prioridad
+3861|Nota
+3862|Leche, huevos, pan…
+3863|Otra hora
+3864|Elige una hora
+3865|Menos días
+3866|Más días
+3867|AGREGAR
+3868|RECORDAR
+3869|REPETIR
+3870|PRIORIDAD
+3871|NOTA
+3872|NO
+3873|AL TERMINAR
+3874|3 DÍAS DESPUÉS
+3875|MAÑANA
+3876|PRÓXIMA SEMANA {0}
+3877|{0} ESTA SEMANA
+3878|DÍA DESPUÉS
+3879|DÍAS DESPUÉS
+3880|{0} DÍAS
+3881|ATRASADO
+3882|Eliminar
+3883|Arrastra a otro día
+3884|Editar {0}
+3885|{0}ELIMINAR
+3886|Mover a {0}
+3887|Deshacer
+3888|Completar
+3889|· LIBRE
+3890|· QUEDAN {0}
+3891|Nada pendiente.
+3892|PRÓXIMA SEMANA
+3893|DESPUÉS
+3894|SIN FECHA
+3895|SEMANA {0} · {1}
+3896|Agregado para {0}
+3897|Planeado para {0}
+3898|AGREGAR UNA NOTA
+3899|Agregado · aún sin día
+3900|Se repite · próximo {0}
+3901|Eliminado
+3902|Movido a {0}
+3903|Editar pendiente
+3904|Tarea
+3905|¿Algo que recordar?
+3906|Notas
+3907|GUARDAR
+3908|TAREA
+3909|AÚN SIN DÍA
+3910|3 DÍAS DESPUÉS DE TERMINAR
+3911|NOTAS
+3912|ELIMINAR PENDIENTE
+3913|SEM {0}
+3914|DÍA DESPUÉS DE TERMINAR
+3915|DÍAS DESPUÉS DE TERMINAR
+3916|Primera cacería gratis
+3917|HECHO
+3918|RECLAMAR +{0}
+3919|Mostrar Primeros Pasos
+3920|PRIMEROS PASOS
+3921|Cerrar Primeros Pasos
+3922|+{0} almas — {1}
+3930|Esta es la pestaña Cooperativo. Tus cacerías diarias están en la pestaña Cacerías.
+3931|Los Portales son jefes en solitario, de rango E a S. Los Pactos, abajo, son cacerías con amigos.
+3932|Un jefe es una meta real — pasos, entrenamientos, sueño — dentro de un plazo. Cúmplela y el jefe cae.
+3933|Toca cualquier portal para leer exactamente qué pide.
+3934|Empezar una cacería cuesta Almas. Si ganas, vuelven con una reliquia. Si se acaba el tiempo, solo pierdes la entrada.
+3935|Elige un portal de tu rango y empieza.
+3936|Esta es la pestaña Objetos. Las reliquias que ganas a los jefes llegan aquí.
+3937|Abre el Archivo para verlas. Equipa una reliquia y sus atributos te fortalecen en combate.
+3938|El Mercado vende, por Almas, reliquias que aún no has ganado.
+3939|Equipa lo que ganas. Una reliquia guardada no hace nada.
+3943|Ahora ve.
+3953|Bienvenido de vuelta, cazador. No se perdió nada.
+3954|Te iré mostrando lo nuevo en el camino.
+3955|Cruzaste el primer umbral. Estas almas abren el portal D — ve a cazar.
+3956|El cazador casual quedó atrás. Enfrenta al jefe de tu rango.
+3957|Pocos de los que empezaron contigo siguen en pie. La cacería se hace más honda.
+3958|Pocos llegan aquí. Menos aún siguen. La próxima cacería espera.
+3959|Estás donde la mayoría nunca estará. Enfrenta al jefe.
+3960|Estás donde una vez estuve solo. Ahora cazamos como iguales.
+3961|Cada jefe pide algo real: pasos, tramos, calorías, un entrenamiento, una noche de sueño. Llega a su número y queda vencido. Algunos toman un día, otros dos o tres, y otros toda una semana.
+3962|Tu pestaña Cacerías muestra cuánto te falta para cada uno.
+3963|RANGO · XP
+3964|Caza en tu propio rango.
+3965|ENTRENAMIENTO
+3966|Tú eliges qué entrena una victoria: Fuerza, Defensa, Velocidad, o las tres por igual. Toda la XP de una victoria también va a tus atributos, la mayor parte al que elegiste. En el nivel 5 un atributo despierta tu clase, y el nivel 20 es lo máximo.
+3967|Cámbialo en Estado cuando quieras.
+3968|LA RACHA
+3969|Un día cuenta cuando ganas una cacería. Un día libre a la semana no la rompe. A los 30, 90 y 365 días paga almas.
+3976|ATRIBUTOS · CLASE
+3979|JEFES · ALMAS
+3980|Un jefe es un reto hecho real: algo que haces en el mundo y luego demuestras al sistema. Las almas son la moneda que pide para enfrentarlo. Gana dentro del plazo y vuelven, con la reliquia que el jefe guardaba. Si fallas, solo pierdes la entrada.
+3981|Lee la condición antes de enfrentarlo. El sistema no lee excusas.
+3982|RELIQUIAS · ARMERÍA
+3983|Lo que un jefe guarda, lo entrega al caer. Las reliquias se reúnen en tu armería, cada una marcada por su rareza — y te arman: equipa tus ocho, y su poder y sus conjuntos te acompañan en cada combate. Algunas se compran con almas en el Mercado. Las más raras, nunca.
+3984|Las reliquias más raras nunca se venden. La búsqueda es el punto.
+3985|Cien pisos hay entre tú y la cima, {0} Pierde, y vuelve a subir al instante: la torre guarda lo que completaste, y la subida sigue donde el valor falló.
+3986|La torre no prueba la suerte. Prueba lo que tus días han construido.
+3987|COOPERATIVO · LOS PACTOS
+3988|Hay bestias demasiado grandes para un solo cazador. Invoca aliados, junten sus pasos, tramos y sueño verificados, y derriben a la bestia dentro de su plazo. Entra a una cacería con el mismo aliado cada día — ganen o pierdan — y una Llama de Pacto arderá entre ustedes.
+3989|La llama premia estar ahí. El Vínculo cuenta las victorias.
+3990|Que te vean. Compararse nunca fue el trabajo.
+3991|EL FIN DEL DÍA
+3992|Tu día cambia en tu propia medianoche. La semana, para todos los cazadores del mundo, cambia el domingo a medianoche PST.
+3993|La semana de la tabla termina el domingo a medianoche, hora del Pacífico. Aprovecha bien el último día.
+3994|LA REGLA DEL SISTEMA
+3995|Haz lo que hay que hacer. El sistema no cree en nada más.
+3996|EL PRIMER DESPERTADO
+3997|El Primer Despertado — pose {0}
+3998|CONTINUAR
+3999|ESTOY LISTO
+4013|Tres días, y sigues cazando.
+4014|Sigue así.
+4015|Siete días. El sistema ahora te cuenta de otra manera.
+4016|Esto no es la llegada. Es el portal.
+4017|La racha se rompió. La disciplina no.
+4019|Tu primera cacería de jefe es gratis.
+4020|Tus pasos y tu sueño ya cuentan. Te llevaré al portal.
+4021|LLÉVAME AL PORTAL
+4022|VOLVER
+4023|DESPERTANDO
+4024|PROBADO
+4025|ÉLITE
+4026|MONARCA
+4027|AWAKENED · INFORME DE CAZADOR
+4028|RANGO {0}
+4029|DIV {0}
+4030|{0}× CAMPEÓN
+4031|CONVIERTE TUS PASOS EN UN RPG
+4033|Piso {0} del Ascenso
+4034|Soy {1} de rango {0} en Awakened{2}. {3}{4}{5}
+4035|Agrégame: {0}.
+4036|Enlace copiado
+4037|Este dispositivo no permite compartir
+4038|EL ASCENSO · LA CIMA
+4039|MÁS ALLÁ DE LA CIMA · PISO {0}
+4040|EL ASCENSO · PISO {0}
+4041|Piso {0} — el Primer Despertado, vencido
+4042|Piso 102 — el Rey Dragón Negro, las tres cabezas
+4043|Piso {0} — dos jefes a la vez, los dos vencidos
+4044|Piso {0} completado, la subida sigue
+4045|El Jefe
+4046|RANGO {0} · {1}
+4047|CACERÍA COOPERATIVA
+4048|CACERÍA DE MAZMORRA
+4049|VICTORIA #{0}
+4050|AWAKENED · CONVIERTE TUS PASOS EN UN RPG
+4051|Acabo de vencer a {0} en el Piso {1} de Awakened.
+4052|Acabo de vencer el Piso {0} de Awakened, dos jefes a la vez.
+4053|Todo el juego funciona con pasos, escaleras y sueño reales.
+4054|Llegué al Piso {0} de Awakened y vencí al Primer Despertado. {1}
+4055|Completé el Piso {0} del Ascenso en Awakened — con movimiento del mundo real. {1}
+4056|Acabo de vencer a {0} en Awakened — aquí solo derrotas jefes cumpliendo metas reales de pasos y ejercicio.{1}
+4058|Copiado — pégalo para compartir
+4059|RACHA DE CAMINATA
+4060|RACHA DE SUEÑO
+4061|PROMEDIO DIARIO
+4062|PROMEDIO POR NOCHE
+4063|RPG PARA CAMINAR
+4064|Copiado. Pégalo para compartirlo
+4065|Compartir
+4066|Venció a {0}{1}{2}
+4067|· +{0} ELO
+4068|DUELO CLASIFICATORIO · {0}
+4090|Volver al índice del manual
+4091|Cerrar el Manual de Campo
+4092|ÍNDICE
+4093|EL MANUAL DE CAMPO
+4094|El sistema, dicho sin rodeos.
+4095|“Aquí no guardo secretos.
+4096|El sistema tiene reglas.
+4097|Yo solo las he leído más tiempo que tú.”
+4098|Un registro del primero que terminó.
+4099|ABRIR EL MANUAL
+4100|Leer la sección {0}{1}: {2}
+4101|El Manual
+4102|Siete sistemas. Léelos en cualquier orden.
+4103|Sección anterior
+4104|Sección siguiente
+4105|ANT
+4140|Los recordatorios están apagados. Actívalos en Ajustes de iOS → Awakened.
+4141|Información de diagnóstico — mantén presionado para seleccionar todo y copia
+4143|Seleccionar todo
+4144|No se pudo crear la información de diagnóstico.
+4145|Información de diagnóstico copiada — pégala en el chat.
+4146|Diagnóstico desbloqueado.
+4147|Copiar información de diagnóstico
+4148|Diagnóstico solo local. Pégalo en el chat para ayudar a encontrar el problema.
+4161|Guardar
+4183|+{0} almas · Recompensa de hito
+4184|Día {0} seguido 🔥
+4185|Portales cooperativos
+4186|Diez jefes, para luchar con un amigo. Sellados por ahora.
+4192|Llega al rango {0} para romper esto.
+4193|Rango máximo alcanzado — no queda nada por vencer.
+4194|Supera: {0}
+4195|· puesta {0}
+4196|Puesta {0}
+4197|Aún sin marca
+4198|Anterior: {0}
+4199|Tu primer récord. Pon la vara.
+4202|RANGO {0}
+4203|Solo iOS
+4204|Estos datos vienen de Apple Health en la app de iOS. Las tarjetas de abajo muestran tus valores actuales (cero en la web).
+4205|Apple Health no está conectado
+4206|Da permiso a Apple Health para registrar estos datos. Abre la pestaña Cacerías, o actívalo en Ajustes de iOS → Privacidad → Salud → Awakened.
+4207|pasos esta semana
+4208|Mejor semana:
+4209|Mejor semana: — (empieza a caminar para subir en la tabla)
+4210|racha de sueño · más de 7 h
+4211|racha de entrenamiento · más de 30 min
+4212|Más tablas · Tramos subidos ›
+4213|Enviar solicitud
+4214|Invitar a un cazador
+4215|Cargando amigos…
+4216|Qué pasó: - Cazador: {0} App: {1} iOS: {2}
+4218|Awakened: un problema
+4221|NOVEDAD
+4222|RECIENTES
+4223|SIN RESPUESTA
+4224|Acoso
+4225|Spam
+4226|Ofensivo
+4227|Otra cosa
+4229|Primero inicia sesión con Apple.
+4231|Más despacio.
+4232|Solo moderadores.
+4233|Solo el dueño puede hacer eso.
+4234|No se puede silenciar a los moderadores.
+4235|Tu rango es muy bajo para eso.
+4236|No se pudo llegar al Salón.
+4237|Eso no se pudo completar.
+4246|Desarrollador
+4247|Moderador
+4248|Fundador
+4249|Aún no hay respuestas
+4250|respondió · {0}
+4251|Votar
+4252|Visto por {0} cazadores
+4253|{0} VISTAS
+4254|RESUELTO
+4255|FIJADO
+4256|OCULTO
+4257|NOVEDADES
+4258|IDEAS
+4259|Nueva novedad
+4260|Ordenar temas
+4261|Aún no hay nada aquí.
+4262|Aún no hay temas.
+4263|VER TODO ›
+4264|En silencio hasta {0}.
+4265|{0}Temas desde rango {1}
+4266|Respuestas desde rango {0} ·
+4267|Inicia sesión con Apple para leer el foro.
+4268|No se pudo cargar el foro: {0}
+4269|CARGAR TEMAS ANTERIORES
+4270|Foro de la Comunidad
+4271|+ NUEVO
+4272|No se pudo cargar más.
+4273|Los cazadores simulados no pueden votar.
+4274|Reglas de la comunidad
+4275|Acéptalas antes de tu primera publicación.
+4276|Trata bien a los demás.
+4277|Nada de acoso, odio, amenazas ni insultos, contra nadie.
+4278|Nada de información personal.
+4279|Nada inaceptable.
+4280|Cero tolerancia al contenido abusivo, sexual o ilegal. Las publicaciones se filtran, y los moderadores quitan lo que se cuele.
+4281|Gánate la voz.
+4282|Nada de spam.
+4283|Unos pocos temas al día, una pausa entre publicaciones, sin enlaces ni repeticiones. Las publicaciones rechazadas cuentan como faltas, y las faltas llevan a un silencio.
+4284|Reporta lo que veas.
+4285|Cada publicación tiene Reportar y Bloquear. Los reportes llegan de inmediato a los moderadores y se revisan en menos de 24 horas.
+4286|Los moderadores deciden.
+4287|Pueden quitar publicaciones y silenciar cazadores. Quien reincide pierde el foro.
+4288|Preguntas, o un reporte que la app no pueda expresar:
+4289|ACEPTO
+4290|Algo que Awakened debería hacer
+4291|Algo se rompió
+4292|Lo que quieras para el Salón
+4293|Esta semana en Awakened
+4294|Editando tu respuesta en
+4295|Editando tema
+4296|Respondiendo a
+4297|Etiqueta del tema
+4298|Título
+4299|Cuenta más…
+4300|Súmate a la conversación…
+4301|RESPONDER
+4302|Cuenta un poco más — al menos {0} caracteres.
+4303|No se permiten correos en el foro.
+4304|No se permiten enlaces en el foro.
+4305|No se permiten números de teléfono en el foro.
+4306|Próximo tema en {0}.
+4307|Podrás responder otra vez en {0}.
+4308|El límite es {0} temas al día. El próximo en {1}.
+4309|El límite es {0} respuestas al día. Más en {1}.
+4310|{0} respuestas por hora en un tema — deja hablar a los demás. Otra vez en {1}.
+4311|Más despacio.
+4312|EN ESPERA
+4313|Ya publicaste esto.
+4314|Estás en silencio hasta {0}.
+4315|{0} rango {1}. Tú eres {2} — sigue cazando.
+4316|Abrir un tema pide
+4317|Responder pide
+4318|Tema nuevo
+4319|Editar respuesta
+4320|Editar tema
+4321|Responder
+4322|Ponle título al tema.
+4323|Escribe algo primero.
+4324|Ahora estás en silencio. Aún puedes leer el foro.
+4325|Eso contiene lenguaje que el foro no permite.
+4326|El foro no permite eso.
+4327|Este tema está cerrado.
+4328|Más despacio — unas pocas publicaciones por minuto bastan.
+4329|Esa respuesta ya no está. Publica la tuya en el tema.
+4330|No puedes cambiar una publicación ajena.
+4331|Respuesta actualizada · marcada EDITADA.
+4332|Tema actualizado · marcado EDITADO.
+4333|Publicado.
+4334|AUTOR
+4335|Opciones de la publicación
+4336|· EDITADO
+4337|✎ Editar
+4338|🗑 Eliminar
+4339|⧉ Copiar texto
+4340|◌ Bloquear a {0}
+4341|⚑ Reportar
+4342|Mostrar
+4343|Ocultar
+4344|Desfijar
+4345|Fijar
+4346|Abrir
+4347|Cerrar
+4348|Reabrir
+4349|Resolver
+4350|Quitar 24 h
+4351|Silenciar 1 d
+4352|Silenciar 7 d
+4353|Silenciar 30 d
+4354|MOD
+4355|{0}RESPONDER
+4356|COMPARTIR
+4357|OCULTO · solo moderadores
+4358|RESPUESTAS
+4359|Votar respuesta
+4360|· VISTO POR {0}
+4361|AÚN SIN RESPUESTAS
+4362|Ordenar respuestas
+4363|NUEVAS
+4364|ANTIGUAS
+4365|CARGAR MÁS RESPUESTAS
+4366|RESPONDER PIDE RANGO {0} · TÚ ERES {1}
+4367|Tema
+4368|Seguir este tema
+4369|Este tema ya no está.
+4370|Siguiendo · te avisaremos de respuestas nuevas.
+4371|Ya no lo sigues.
+4372|Copiado.
+4373|No se pudo copiar.
+4374|{0} {1} En el foro de la Comunidad de Awakened.
+4375|Un tema
+4376|Tema copiado.
+4377|Reportado. Oculto hasta su revisión.
+4378|Ya reportaste esto.

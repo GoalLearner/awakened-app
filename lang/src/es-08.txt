@@ -1,0 +1,820 @@
+4379|Reportado. Los moderadores lo revisarán.
+4380|Bloqueaste a {0}. Ya no se verán en el foro.
+4381|Quitado.
+4382|Tema oculto para los cazadores.
+4383|El tema vuelve a verse.
+4384|Tema cerrado. No más respuestas.
+4385|Tema abierto.
+4386|Marcado como resuelto. Ahora está en RESUELTO.
+4387|Reabierto.
+4388|Se quitaron {0} temas y {1} respuestas de {2}.
+4389|Fijado en lo alto del Salón.
+4390|Ya no está fijado.
+4391|{0} en silencio hasta {1}.
+4392|Inicia sesión para administrar a los cazadores bloqueados.
+4393|No hay cazadores bloqueados.
+4394|Bloqueado en el foro de la Comunidad
+4395|Desbloquear
+4396|Desbloqueado.
+4397|Dispositivo · versión de la app Qué pasó Pasos para repetirlo
+4398|Qué cambió esta semana, en palabras sencillas…
+4399|Semana del {0}
+4400|Toca otra vez para eliminar
+4401|Toca otra vez para bloquear
+4402|Toca otra vez
+4403|No se pudo conectar con el servidor.
+4404|Inicia sesión con Apple para agregar amigos.
+4405|No se pudieron cargar los amigos: {0}
+4406|Solicitudes recibidas
+4407|Aceptar
+4408|Enviadas
+4409|Pendiente
+4410|Aún no has agregado cazadores.
+4411|Agrega a un cazador por su nombre — o invita a alguien.
+4412|Ven a cazar conmigo en Awakened, cazador. Agrégame por mi nombre: {0}. {1}
+4413|Tus pasos, escaleras, entrenamientos y sueño vencen a los jefes.
+4414|Ven a cazar conmigo en Awakened. Tus pasos, escaleras, entrenamientos y sueño vencen a los jefes.
+4415|Invitación copiada — pégala para enviarla
+4416|¿Quitar a este amigo?
+4417|No se pudo completar.
+4418|Amigo agregado.
+4419|Solicitud rechazada.
+4420|Amigo eliminado.
+4421|Pasos · esta semana
+4422|Piso más alto
+4423|Registro de Colección
+4424|Cazadores de tu rango
+4425|Semana del {1} de {0} al {2} de {3}
+4426|La Ciudad de los Cien Mil
+4427|Completa el Piso 100
+4428|La Isla de la Tormenta
+4429|Completa el Piso 101
+4430|La Guarida del Dragón
+4431|Completa el Piso 102
+4432|El Trono del Eclipse
+4433|Completa el Piso 103
+4434|El Frasco del Alquimista
+4435|Completa el Piso 104
+4436|La Última Torre
+4437|Completa el Piso 105
+4438|El Dragón de Brasas
+4439|Botín de cualquier jefe
+4440|Flor de Cerezo
+4441|Botín de jefes de rango D
+4442|Luna de Sangre
+4443|Botín de jefes de rango C
+4444|Templo Hundido
+4445|Botín de jefes de rango B
+4446|El Portal Helado
+4447|Palacio Estelar
+4448|Rompetormentas
+4449|Llega al rango S
+4450|Más Allá del Pico
+4451|Prestigio S+
+4452|El Cementerio de Huesos
+4453|500 jefes derrotados
+4454|Anillo del Campeón
+4455|Nivel Despertado de la Arena
+4456|La Bóveda
+4457|Ten una megarrara
+4458|La Llama Eterna
+4459|Racha de 365 días
+4460|La Oscuridad Sonriente
+4461|Derrota al Dios Sonriente
+4462|El Portal E
+4463|Vence a todos los jefes de rango E
+4464|El Portal D
+4465|Vence a todos los jefes de rango D
+4466|El Portal C
+4467|Vence a todos los jefes de rango C
+4468|El Portal B
+4469|Vence a todos los jefes de rango B
+4470|El Portal A
+4471|Vence a todos los jefes de rango A
+4472|El Portal S
+4473|Vence a todos los jefes de rango S
+4474|La Bóveda Llena
+4475|Ten las 3 megarraras
+4476|El Registro Completo
+4477|Completa el Registro de Colección
+4478|Treinta Días Jurados
+4479|Racha de caminata o sueño de 30 días
+4480|Alba del Fundador
+4481|Fundador — solo existen 20
+4482|La Galaxia del Guardián
+4483|Botín del Guardián del Portal
+4484|Botín del Portal Navideño
+4485|Fundador #{0}
+4486|Aún no hay cazadores.
+4487|· enviando…
+4488|· FINAL
+4489|· ESTA SEMANA
+4490|· AMIGOS
+4491|· HISTÓRICO
+4492|300K: 300,000 pasos en una semana
+4493|200K: 200,000 pasos en una semana
+4494|Miembro del Club de los 100K pasos
+4495|Colección completa — todas las reliquias registradas
+4496|Colección completa
+4497|Fundador número {0}
+4498|★ LÍDER · TÚ
+4499|★ LÍDER
+5215|{0} — abrir la incursión
+5216|La corte está vacía. Se preparan nuevas incursiones.
+5217|MAZMORRA DE RANGO E
+5218|MAZMORRA DE RANGO D
+5219|MAZMORRA DE RANGO C
+5220|MAZMORRA DE RANGO B
+5221|MAZMORRA DE RANGO A
+5222|MAZMORRA DE RANGO S
+5223|PORTAL NAVIDEÑO
+5224|Se abre en las fiestas
+5225|Portal navideño — se abre en eventos de temporada
+5226|Entrar a la incursión — El Dios Sonriente
+5227|Muy pronto
+5228|Incursión del Dios Sonriente — muy pronto
+5229|Incursión solo para miembros — toca para hacerte Premium
+5230|Entrar a la mazmorra de rango {0} — todos los jefes vencidos por hoy
+5231|Entrar a la mazmorra de rango {0}
+5232|Mazmorra de rango {0}, cerrada. Llega al rango {1} para abrirla.
+5233|Ir a {0} en el portal de rango {1}
+5234|Portal de Rango {0} — Cerrado
+5235|Llega al rango {0} para abrirlo.
+5236|Llega al rango {0} para desbloquear
+5237|Este portal solo se abre en eventos de temporada — vuelve en las fiestas.
+5238|El Portal Navideño solo se abre en eventos de temporada — vuelve en las fiestas.
+5239|Se agita detrás del sello — esta incursión llega pronto.
+5240|El Dios Sonriente se agita detrás del sello — esta incursión llega pronto.
+5243|“{0}” se selló por sí solo — verificado por Apple Health.
+5244|Sin tocar nada. Lo hiciste en el mundo real, y el sistema respondió.
+5245|Hazte Premium — conserva Awakened para siempre
+5251|Día {0} {1}
+5252|ganados hoy
+5266|Atributo subió de nivel
+5267|BONO +{0} XP
+5268|Ver el récord de {0}
+5270|{0} · +{1} XP
+5271|Versión {0}
+5274|Semana pasada
+5276|El primero de la mañana
+5277|El primero del día
+5278|Emparejado
+5279|Llamas de pacto
+5280|encendidas
+5281|Tu compañero de cacería emparejado.
+5282|En pareja con {0}.
+5283|Caminen los dos hoy y su llama se enciende.
+5284|Agrega a un amigo.
+5285|O sigue cazando jefes. Los cazadores activos reciben un compañero.
+5286|Camina hoy. Cualquier amigo que también camine la vuelve a encender.
+5287|Tu llama está fría.
+5288|Las {0} llamas están frías.
+5289|Tus otras {0} llamas están frías.
+5290|+{0} más
+5291|Sedentario
+5292|Saludable
+5293|Mundo {0}
+5294|Pasos frente al mundo
+5295|Conecta Apple Health para ver dónde estás.
+5296|{0} de 3 días
+5297|Tu promedio aparece tras 3 días de pasos.
+5298|al día
+5299|alcanza el promedio mundial.
+5300|el promedio mundial
+5301|La mayor parte de la hormona del crecimiento se libera en el sueño profundo.
+5302|El sueño profundo llega temprano en la noche. Si la acortas, acortas el principal momento de reparación del cuerpo.
+5304|Nutrientes
+5305|El omega-3 recetado redujo 25% los eventos cardíacos en personas en riesgo.
+5306|En 8,179 personas de alto riesgo que tomaban estatinas, 4 g al día de EPA purificado redujeron 25% los eventos cardíacos graves.
+5308|Caminar
+5309|Cada 1,000 pasos diarios más: 15% menos riesgo de muerte.
+5310|En un estudio de más de 226,000 personas, el beneficio empezó cerca de los 4,000 pasos al día.
+5312|Corazón
+5313|Las enfermedades del corazón y los derrames matan a un estadounidense cada 34 segundos.
+5314|Las enfermedades del corazón son la principal causa de muerte de hombres y mujeres en EE. UU.
+5315|Tabaco
+5316|Quienes fuman pierden en promedio al menos 10 años de vida.
+5317|Dejarlo antes de los 40 evita cerca del 90% de ese riesgo de muerte adicional. A cualquier edad se ganan años.
+5319|Vitamina D
+5320|Unos 4 de cada 10 adultos en EE. UU. tienen poca vitamina D.
+5321|Es más común en personas de piel más oscura y en quienes pasan poco tiempo al aire libre.
+5323|Después de los 30, se pierde entre 3 y 8% del músculo cada década.
+5324|Levantar pesas es la forma más directa de conservarlo, a cualquier edad.
+5326|Mujeres
+5327|Las mujeres necesitan más del doble de hierro que los hombres.
+5328|18 mg al día de los 19 a los 50 años, frente a 8 mg en los hombres. En el embarazo sube a 27 mg.
+5330|Dormir cinco horas bajó la testosterona entre 10 y 15% en una semana.
+5331|Hombres jóvenes durmieron 5 horas por noche durante una semana. Su testosterona diurna bajó entre 10 y 15%.
+5333|4 g de omega-3 al día pueden bajar los triglicéridos entre 20 y 30%.
+5334|Es la dosis recetada para triglicéridos altos, y baja más cuando están muy altos. Consulta antes a tu médico.
+5336|El beneficio de los pasos se estabiliza cerca de 8,000–10,000.
+5337|Eso es para menores de 60 años. Después de los 60, se estabiliza entre 6,000 y 8,000 al día.
+5339|Casi la mitad de los adultos en EE. UU. tiene la presión alta.
+5340|Menos de 1 de cada 4 la tiene controlada, y muchos no saben que la tienen.
+5341|Una noche sin dormir redujo 18% la formación de músculo.
+5342|Tras una noche sin dormir, la síntesis de proteína muscular bajó 18% y el cortisol subió 21%.
+5344|Unos 9 de cada 10 estadounidenses comen menos pescado y mariscos de lo recomendado.
+5345|Se recomiendan 8 onzas (unos 225 g) por semana, unas dos porciones, por el omega-3. Los más ricos son salmón, sardinas y trucha.
+5347|Un cigarrillo al día tiene cerca de la mitad del riesgo cardíaco de 20.
+5348|Los hombres que fumaban uno al día tenían 46% del riesgo cardíaco adicional de una cajetilla diaria. Fumar menos no es dejarlo.
+5350|En invierno, el sol del norte casi no produce vitamina D.
+5351|En Boston, la piel no produjo vitamina D de noviembre a febrero. La comida o un suplemento cubren esa falta.
+5353|Más de 6 tramos de escaleras al día: 16–23% menos enfermedad del corazón.
+5354|En 458,860 adultos, quienes subían escaleras a diario tuvieron menos enfermedades del corazón y derrames que quienes no.
+5356|Una hora de pesas a la semana se asocia con una vida más larga.
+5357|Entre 30 y 60 minutos de fuerza por semana se asociaron con 10–20% menos riesgo de muerte.
+5359|Casi 1 de cada 3 mujeres de 15 a 49 años tiene anemia.
+5360|En todo el mundo. La causa principal es la falta de hierro: cansancio, debilidad y falta de aire.
+5362|Dormir menos de 6 horas: 4 veces más probable resfriarse.
+5363|Personas expuestas a un virus del resfriado se contagiaron mucho más cuando dormían menos de 6 horas por noche.
+5365|El zinc tomado al empezar un resfriado podría acortarlo 2 días.
+5366|La evidencia es débil, así que los resultados varían. El zinc no previno resfriados y puede caer mal al estómago.
+5368|La mala condición física se asoció con más riesgo de muerte que fumar.
+5369|En 122,007 pruebas en caminadora, el cuarto con peor condición tuvo 5 veces el riesgo de muerte de los mejores.
+5371|Caminatas cortas cada 20–30 minutos bajan el azúcar en la sangre.
+5372|Interrumpir el estar sentado con 2 a 5 minutos de caminata suave bajó el azúcar y la insulina después de comer.
+5374|Fumar hace entre 2 y 4 veces más probables las enfermedades del corazón y los derrames.
+5375|Daña el interior de los vasos, facilita los coágulos y sube la presión.
+5376|La piel más oscura produce menos vitamina D con el mismo sol.
+5377|La melanina protege la piel, así que necesita más tiempo al sol para producir lo mismo.
+5378|Dos noches cortas subieron 28% la hormona del hambre.
+5379|Tras dos noches de 4 horas, la grelina subió 28%, la leptina bajó 18% y el hambre subió 24%.
+5381|Cerca de 1 de cada 6 personas en el mundo consume muy poco zinc.
+5382|El zinc sostiene las defensas, la cicatrización, el gusto y el olfato. Abunda en ostras, carne de res, cangrejo y frijoles.
+5384|Paso rápido: 24% menos riesgo de muerte temprana.
+5385|Frente a quienes caminan lento, un paso normal se asoció con 20% menos riesgo y un paso rápido con 24%.
+5387|Un pulso en reposo de más de 90 se asoció con el triple de riesgo de muerte.
+5388|En 16 años, los hombres con más de 90 latidos en reposo tuvieron 3 veces el riesgo de muerte de quienes tenían 50 o menos.
+5390|La fuerza de agarre predice muy bien cuánto se vive.
+5391|Cada 5 kg menos de agarre se asociaron con 16% más riesgo de muerte.
+5393|Las mujeres pueden perder hasta 20% de densidad ósea tras la menopausia.
+5394|La mayor parte se pierde en los primeros 5 a 7 años. Las pesas, el calcio y la vitamina D frenan la pérdida.
+5396|Tu cerebro limpia sus desechos sobre todo mientras duermes.
+5397|Al dormir, el espacio entre las células del cerebro crece cerca de 60% y los desechos salen más rápido.
+5399|Más zinc no es mejor: el límite para adultos es 40 mg al día.
+5400|Demasiado durante semanas puede causar falta de cobre. Los adultos necesitan de 8 mg (mujeres) a 11 mg (hombres).
+5401|1–2 años después de dejar de fumar, el riesgo de infarto baja mucho.
+5402|En 3 a 6 años, el riesgo cardíaco adicional se reduce a la mitad.
+5403|La vitamina D permite que tu cuerpo absorba el calcio.
+5404|Sin suficiente, los huesos pueden ablandarse. Los adultos necesitan 600 UI al día, y 800 UI después de los 70.
+5405|En 4,840 adultos de EE. UU., 8,000 pasos diarios se asociaron con 51% menos riesgo que 4,000, y 12,000 con 65% menos.
+5407|Bajar 10 puntos la presión reduce 27% el riesgo de derrame.
+5408|En 123 ensayos y 613,815 personas, cada 10 mmHg menos en el número de arriba redujo 20% los eventos cardíacos graves.
+5410|Los adultos necesitan al menos 7 horas de sueño por noche.
+5411|Cerca de 1 de cada 3 adultos en EE. UU. duerme menos. Dormir poco se asocia con aumento de peso, diabetes y enfermedades del corazón.
+5412|Muchos adultos mayores tienen poca vitamina B12.
+5413|Según cómo se mida, entre 3% y 43% de los adultos mayores tienen poca. Con la edad cuesta más absorberla.
+5414|Las pesas fortalecen el hueso, no solo el músculo.
+5415|Las pesas fuertes y supervisadas aumentaron la densidad ósea en mujeres con poca masa ósea.
+5417|Las mujeres de más de 50 necesitan 1,200 mg de calcio al día.
+5418|Son 200 mg más que antes de los 50, para proteger el hueso cuando baja el estrógeno.
+5419|Frente a no hacer actividad. Incluso la mitad se asoció con 18% menos riesgo.
+5421|Dormir 4–5 horas cuadruplica el riesgo de chocar.
+5422|Quienes durmieron de 4 a 5 horas chocaron más de 4 veces lo que quienes durmieron 7 o más.
+5424|Cerca de la mitad de los estadounidenses obtuvo muy poco magnesio de la comida.
+5425|48% en una encuesta nacional (2005–2006). Abunda en nueces, semillas, frijoles, hojas verdes y granos integrales.
+5427|Fumar se asocia con cerca del 80% de las muertes por cáncer de pulmón.
+5428|La vitamina D diaria redujo la probabilidad de resfriados e infecciones respiratorias.
+5429|En 43 ensayos y 48,000 personas, las dosis diarias la bajaron cerca de 22%. Las dosis mensuales grandes hicieron poco.
+5431|Los estadounidenses comen cerca de 50% más sal que el límite diario.
+5432|Unos 3,400 mg de sodio al día frente a un límite de 2,300. Más del 70% viene de comida empacada y preparada.
+5433|Caminar hace más creativa a la mayoría de la gente.
+5434|En pruebas de laboratorio, 81% de las personas tuvo ideas más creativas caminando que sentadas.
+5436|El café 6 horas antes de dormir todavía quita sueño.
+5437|La cafeína tomada 6 horas antes de acostarse redujo el sueño total cerca de una hora.
+5439|Quienes fuman necesitan 35 mg más de vitamina C al día.
+5440|Fumar consume la vitamina C. Una naranja mediana tiene unos 70 mg.
+5441|Los adultos deben entrenar fuerza al menos 2 días por semana.
+5442|Trabaja todos los grupos musculares grandes: piernas, cadera, espalda, pecho, hombros, brazos y abdomen.
+5444|El ácido fólico antes del embarazo ayuda a prevenir defectos de nacimiento.
+5445|El humo ajeno sube 25–30% el riesgo de enfermedad del corazón.
+5446|Eso es para no fumadores que lo respiran en casa o en el trabajo. No hay un nivel seguro.
+5447|El límite de vitamina D para adultos es 4,000 UI al día.
+5448|Más que eso durante mucho tiempo puede subir demasiado el calcio. Revisa tu nivel antes de tomar dosis grandes.
+5449|En las mujeres, un infarto también puede traer náuseas o dolor de espalda.
+5450|El dolor de pecho sigue siendo la señal más común también en mujeres. Puede venir con falta de aire o un cansancio inusual.
+5452|Caminar rápido 3 horas por semana: 35% menos eventos cardíacos.
+5453|En 72,488 mujeres, caminar rápido 3 horas o más por semana se asoció con 35% menos que casi no caminar.
+5455|Seis noches cortas hicieron que hombres sanos procesaran el azúcar 40% más lento.
+5456|Tras seis noches de 4 horas, hombres jóvenes y sanos procesaron el azúcar como adultos mayores con intolerancia a la glucosa.
+5458|La vitamina B12 viene de forma natural solo en alimentos de origen animal.
+5459|Los veganos necesitan alimentos fortificados o un suplemento. Sin B12 puede haber anemia y daño en los nervios.
+5460|¿Sabías que…?
+5461|Gracias.
+5462|Cada reseña ayuda a otro cazador a encontrar Awakened.
+5463|Ayuda a otros cazadores a encontrar Awakened.
+5464|Abrir Llamas de Pacto
+5465|Leer el dato de hoy
+5466|Abrir la tabla de pasos
+5467|Escribir una reseña en la App Store
+5468|Abrir tus cacerías
+5469|Conectar Apple Health
+5470|calorías
+5471|Los datos de ayer
+5472|Mantén presionado para empezar el día
+5473|Mantén presionado para empezar
+5474|El día es tuyo.
+5475|La racha empieza hoy
+5479|Manto del Juramento
+5480|Ultrarrara
+5481|Corona Hueca
+5487|Los recordatorios están apagados. Actívalos cuando quieras en Ajustes de iOS → Awakened.
+5488|No pierdas el ritmo
+5489|Solo el resumen de la mañana.
+5490|El resto depende de ti.
+5491|{0} {1} más
+5492|y el Lobo de Acero es tuyo. Te avisaremos entonces, cuando un amigo cace contigo y cuando tu racha termine esta noche.
+5496|Saltar
+5499|Nivel {0}{1}
+5500|· Máx
+5501|· MÁX 👑
+5502|AL MÁXIMO
+5503|{0} XP para el nivel {1}{2}
+5504|Más allá del máximo
+5505|XP actual
+5506|Qué tan fuerte pegas.
+5507|Cuánto puedes aguantar.
+5508|Quién golpea primero, y qué tan seguido aciertas y haces críticos.
+5509|{0} Cada nivel también suma 2% a: {1} de tus reliquias.
+5510|Entrenar
+5516|RESUMEN DE LA MAÑANA
+5517|Día nuevo. A darle.
+5518|CHEQUEO DE IMPULSO
+5519|Mantén el impulso.
+5521|CIERRE DE LA TARDE
+5522|Cierra con fuerza esta noche.
+5524|Buscando...
+5525|¡Actualización encontrada! Recargando...
+5526|Estás al día ✓
+5527|Buscar actualizaciones
+5528|· VERSIÓN {0}
+5529|Miembro desde {0}
+5530|Sin sesión
+5531|Recuperar estado anterior
+5532|Toca otra vez para reemplazar el progreso actual
+5533|Recuperando…
+5534|No se pudo recuperar nada de esa copia.
+5535|Respaldo creado — elige dónde guardarlo
+5536|Respaldo guardado en Descargas
+5537|Falló el respaldo — inténtalo de nuevo
+5538|Inicia sesión para activar el respaldo en la nube.
+5539|Último respaldo {0}
+5540|Nunca respaldado
+5541|Respaldando…
+5542|Respaldo en la nube completo
+5543|El respaldo en la nube necesita una cuenta — inicia sesión con Apple para activarlo
+5544|Sin respaldar: tu respaldo guardado tiene más progreso
+5545|Falló el respaldo: {0}
+5546|Eliminar para siempre
+5547|Eliminando…
+5548|Tu sesión venció. Inicia sesión de nuevo.
+5549|No se pudo eliminar la cuenta. Inténtalo de nuevo.
+5551|Este archivo no es un respaldo válido de Awakened.
+5552|Respaldo de {0} (versión {1} de la app).
+5553|No se pudo leer ese archivo.
+5554|Permitido ✓
+5555|Denegado
+5556|No disponible aquí
+5557|Sin configurar
+5558|En pausa hasta {0}
+5559|En pausa
+5561|Permiso denegado. Actívalo en Ajustes de iOS → Awakened.
+5562|Recordatorio de la mañana apagado
+5563|Conectado
+5564|Sin conectar
+5565|sin nombre
+5566|Licencia de cazador
+5568|Enviamos tu nombre de cazador y tus totales verificados para las tablas, y guardamos un respaldo privado para que tu progreso te siga.
+5569|Continuar
+5570|Toca la marca
+5571|Bienvenido de vuelta, {0}
+5572|El Portal está abierto.
+5573|Tu sesión venció mientras no estabas. Inicia sesión para reconectar. No se perdió nada.
+5574|Solo pueden cruzar quienes tienen nombre.
+5575|La introducción no está disponible en esta versión.
+5576|Nombre de usuario
+5577|Elige tu apariencia
+5578|Elige tu nombre de usuario
+5579|Confirmar
+5580|Solo letras, números, espacios, _ y -.
+5581|Ya está tomado. El Sistema conoce a otro {0}.
+5582|El Sistema rechaza ese nombre.
+5583|La sesión venció. Cierra la app e inicia sesión de nuevo.
+5584|No se pudo reservar ese nombre.
+5585|Soy el Primer Despertado. El Sistema solo lee lo que hizo el cuerpo. Pasos. Sueño. Entrenamientos.
+5586|Los lee de Apple Health. Solo tus totales diarios salen de tu teléfono.
+5587|El Sistema lee tus pasos.
+5588|Sistema
+5589|Entonces no puede verte. La puerta queda abierta.
+5590|Últimos 7 días · Apple Health
+5591|Golpea uno
+5592|Salud aún no tiene pasos. Lleva tu teléfono contigo.
+5593|Aún no llegas a un Lobo de Acero. Esta noche cambia eso.
+5594|Eso son {0} {1} de Acero.
+5595|Lobo
+5596|Lobos
+5597|Golpea al Lobo de Acero
+5598|pasos hoy
+5599|Toca para golpear
+5600|· prueba
+5601|· tuyo
+5602|almas.
+5603|La victoria de hoy ya está reclamada.
+5604|Vuelve mañana.
+5605|Está sangrando
+5606|más hoy y cae esta noche.
+5607|Ni se inmutó
+5608|Nada acertó.
+5609|Camina y vuelve.
+5610|de {0} · vencido hoy
+5611|pasos por dar hoy
+5612|pasos en un día
+5613|No puede verte. Abre Salud y golpea.
+5614|Pasos semanales
+5615|Cada puesto aquí se ganó caminando.
+5616|Nadie por encima de ti esta semana.
+5617|Igual que {0}.
+5618|Abre Salud para tomar tu lugar
+5619|Toma tu lugar
+5620|Girar la reliquia {0}{1}
+5621|Rango {0} · Dúo
+5622|pasos entre los dos. La reliquia cae para ambos.
+5623|Gira las reliquias
+5624|Te emparejamos con
+5625|Tu primer jefe cooperativo
+5626|pasos juntos hoy. La reliquia cae para ambos.
+5627|de 100
+5628|Cada piso es un combate.
+5629|Piso 100 · El Salón de los Despertados
+5630|Arrastra hacia arriba
+5631|Fuerza de cuerpo completo
+5632|¿Cómo conociste Awakened?
+5633|¿Dónde?
+5634|¿Dónde conociste Awakened?
+5635|¿Cómo encontraste el Portal?
+5636|Otro
+5637|Búsqueda en la App Store
+5638|Recomendación de la App Store
+5639|Recomendación de un amigo
+5640|Reddit o redes sociales
+5662|⬆ Actualización disponible
+5663|Actualizar
+5664|Construye el cuerpo. Gana el poder.
+5665|Recuperarte es parte del trabajo.
+5668|La comodidad puede esperar.
+5670|Una acción mantiene el sistema en marcha.
+5674|Día de descanso, {0}
+5675|Nada para hoy. Descansa a propósito — te lo ganaste.
+5676|Buenos días, {0}
+5696|Tus pasos y tu sueño
+5697|Tus pasos
+5698|{0} se quedan en tu dispositivo. Awakened nunca los ve salir de tu teléfono.
+5712|Falló el respaldo: tu partida es demasiado grande para subirla
+5714|¿Restaurar a tu cazador? Hay un respaldo en la nube para esta cuenta de Apple (guardado {0}). {1}
+5715|¿Restaurar tu progreso en este dispositivo?
+5716|No hay respaldo en la nube para esta cuenta.
+5717|¿Reemplazar los datos de este dispositivo con el respaldo de {0}? Se sobrescribirá tu progreso actual.
+5719|Restaurando…
+5720|Hay una nueva versión de Awakened. Toca para actualizar en la App Store.
+5721|Ocultar por esta semana
+5722|Actualización del Sistema
+5723|Una nueva versión ha
+5724|La App Store no se actualiza sola
+5725|Actualizar
+5727|Escribe tu nombre de cazador...
+5728|Saldo de almas — toca para más información
+5729|Ajustes
+5730|Abrir Tablas Globales
+5731|Abrir Registro de Victorias
+5732|Fin de semana de doble XP activo — toca para ver detalles
+5733|Abrir Batallas en equipo
+5734|Principal
+5735|Estado
+5736|Comunidad
+5738|Mazmorra de rango E
+5739|Mazmorra de rango D
+5740|Mazmorra de rango C
+5741|Mazmorra de rango B
+5742|Mazmorra de rango A
+5743|Mazmorra de rango S
+5744|Portal de incursión
+5745|Los Pactos — cacerías cooperativas. Toca para abrir.
+5746|Salir de la mazmorra, volver a los portales
+5747|Secciones de la Comunidad
+5748|Filtro de actividad de amigos
+5749|código de invitación
+5751|Resumen de hoy
+5752|Volver a la mazmorra
+5753|Historial de cacerías cooperativas
+5754|Resultado de la cacería
+5755|Cerrar tablas globales
+5756|Perfil del cazador
+5757|El Vestuario
+5758|Cómo se calcula el Poder de Equipo
+5759|Fuerza, Defensa, Velocidad
+5760|Vistas del registro de victorias
+5761|Filtrar cacerías
+5762|Elegir emoji
+5763|Hora del día
+5767|Intercambio de reliquias
+5768|Salir de la Arena
+5771|Cerrar Informe de Cazador
+5772|Vista previa del Informe de Cazador
+5773|Hora del resumen de la mañana
+5774|Hora
+5775|Minuto
+5779|Divisiones de rango
+5782|Quitar recordatorio
+5783|Subiste de división
+5784|Horas de silencio
+5785|Apagar todos los recordatorios
+5787|Efectos de sonido
+5788|Música de combate
+5789|Volumen de la música
+5790|Volumen de los efectos
+5792|Escribe RESET aquí
+5794|La disciplina se vuelve poder
+5795|Preparando tu sistema…
+5796|Guarda tu progreso
+5797|Inicia sesión para conservar a tu cazador para siempre, subir en las tablas y tener respaldo en todos tus dispositivos. Todo lo que has construido viene contigo.
+5798|3–20 caracteres · solo letras, números, espacios, _ y -
+5799|Un nuevo cazador despierta...
+5800|Tus pasos vencen a los jefes.
+5808|CONTINUAR →
+5814|RANGO
+5815|0 pts
+5816|500 para D
+5817|ESTADO
+5823|Llega al rango E
+5824|Llega al rango D
+5825|Llega al rango B
+5826|✦ INCURSIÓN
+5827|Los Pactos
+5828|Salir de la mazmorra
+5829|ARCHIVO
+5830|COLECCIÓN
+5831|0 NUEVAS
+5832|ARMERÍA
+5833|Abrir tu equipo
+5834|REPUESTOS
+5835|REGISTRO DE COLECCIÓN
+5836|Reliquias registradas
+5837|TEMA NUEVO
+5838|VER TODOS LOS TEMAS ›
+5839|Actividad de cazadores
+5840|＋ AGREGAR AMIGO
+5841|RESPONDER
+5843|Tu Primera Marca
+5844|El sistema solo cuenta lo que haces.
+5845|Has empezado.
+5846|Día 1
+5847|ADELANTE
+5848|DÍA 2 DE TU ASCENSO
+5849|Bienvenido de vuelta
+5850|La cadena resiste.
+5851|El día de hoy es tuyo.
+5852|VAMOS
+5853|¿Eres nuevo en el Sistema?
+5854|Rango, XP, tus atributos —
+5855|el manual lo explica todo, sin rodeos.
+5856|LEER EL MANUAL
+5857|Quizá después
+5859|Agregar nota
+5860|Horario
+5861|Todas las rachas
+5862|Actual
+5863|Mejor
+5864|RECORDATORIO
+5865|HORARIO
+5868|Llamado recibido
+5869|RANGO E
+5870|Cacería cooperativa
+5871|Historial
+5872|Sin cacerías activas
+5873|Invocar a un aliado
+5874|Aceptar todas
+5875|Historial de cacerías
+5876|Aún no hay cacerías
+5877|CACERÍA COMPLETA
+5878|Rango E · Derrotado
+5879|ÚLTIMO BOTÍN
+5880|HISTORIAL DE CACERÍAS
+5881|JEFE DE RANGO E
+5882|ATRIBUTO
+5883|FRECUENCIA
+5884|CONDICIÓN DE VICTORIA
+5885|CACERÍA
+5886|CAZANDO DESDE —
+5887|Dejar de cazar
+5888|Solo cuenta mientras cazas · 3 a la vez
+5889|Llega al rango D para enfrentarlo
+5890|PROGRESO ACTUAL
+5891|PIEDAD DE RELIQUIA
+5892|Crece con cada victoria
+5893|CLUB DE LOS 100K PASOS
+5894|Este cazador registró más de 100,000 pasos verificados en una sola semana.
+5895|Entró
+5896|Semanas logradas
+5897|Última vez
+5898|Apple Health verifica cada paso de la tabla. El Club es permanente — una vez ganado, siempre es tuyo.
+5899|GLOBAL · POSICIONES
+5900|Tablas Globales
+5901|Según tus datos de Apple Health. Posiciones en tiempo real contra todos los cazadores de la tabla.
+5902|Solo entran datos que Apple Health puede verificar.
+5903|Piso más alto
+5904|Colección
+5905|Esta semana
+5906|Club 100K
+5907|Amigos
+5908|CAZADOR · PERFIL
+5909|DESLIZA PARA CERRAR
+5910|AWAKENED · FUNDADOR
+5911|Poder de Equipo
+5912|Equipo
+5913|/ 8 equipadas
+5914|Bonos de equipo
+5915|Bonos de conjunto
+5916|Sin conjunto activo
+5917|ELEGIR RELIQUIA
+5918|Toca una reliquia descubierta para equiparla.
+5919|Aún no hay reliquias descubiertas. Derrota jefes para obtener la primera.
+5920|Rareza
+5921|Origen
+5922|CAZAR JEFE
+5923|LOS TRES ATRIBUTOS
+5924|Cada victoria entrena los tres. El que elijas entrena más.
+5925|: qué tan fuerte pegas
+5926|: cuánto puedes aguantar
+5927|: quién golpea primero, qué tan seguido aciertas y haces críticos
+5928|Cada nivel también suma 2% a lo que tus reliquias dan a ese atributo, hasta 40% en el nivel 20.
+5929|Formas de ganar
+5930|Economía de jefes · por rango
+5931|LA VICTORIA DA
+5932|ENTRADA
+5933|Formas de gastar
+5934|El Mercado
+5935|Compra y vende reliquias
+5936|Las entradas no se devuelven
+5937|Si paras antes, pierdes la entrada.
+5938|VER MOVIMIENTOS
+5939|LIBRO DE ALMAS
+5940|Movimientos
+5941|Historial de botines
+5942|Miembros
+5943|Tu gremio y las hazañas que ha registrado.
+5944|HAZAÑAS · ÚLTIMAS 24 H
+5945|Hazañas de hoy
+5946|Victorias e hitos registrados desde medianoche.
+5947|✦ PORTAL DE INCURSIÓN
+5948|La Corte Interior
+5949|Registro de Victorias
+5950|VICTORIAS TOTALES
+5951|MEJOR RANGO
+5952|CACERÍAS · 7 D
+5953|% DE VICTORIAS
+5954|ALMAS · 7 D
+5955|Toca para elegir un emoji
+5956|HORA DEL DÍA
+5957|TARDE
+5958|Meta
+5959|3,000 pasos
+5960|7 horas
+5961|6 h
+5962|7 h
+5963|8 h
+5964|9 h
+5965|📅 RECORDATORIO
+5969|✕ Quitar emoji
+5970|Empieza rápido
+5971|BORRAR
+5975|AVISO DEL SISTEMA
+5978|Ahora no
+5979|SALIR
+5981|ORDENAR
+5982|TU MOMENTO ESTÁ LISTO
+5983|Comparte tu Informe de Cazador
+5984|COMPARTIR ESTE MOMENTO
+5985|Solo se muestran tu alias y tus totales.
+5986|El Sistema
+5987|Deja que el sistema
+5988|te llame de vuelta
+5989|Notificaciones
+5990|Awakened envía recordatorios para ayudarte a empezar el día, cuidar el impulso y cerrarlo bien.
+5991|Cuando una cacería esté lista, cuando un amigo cace contigo y cuando tu racha termine esta noche.
+5992|Revisa los objetivos de hoy.
+5993|HORA
+5994|MINUTO
+5995|Chequeo de impulso
+5996|Protege la cadena antes de que se vaya el día.
+5997|Cierre de la tarde
+5998|Termina lo que falta. Sella el día.
+5999|Sin spam. Tú tienes el control.
+6000|Oferta del Sistema
+6001|Elige cuándo te llama el sistema
+6008|CAMBIO DE CLASE
+6011|BIENVENIDO DE VUELTA
+6012|Ayer ganó el camino sin despertar.
+6013|Hoy elegiste distinto.
+6014|Toca en cualquier parte para cerrar
+6015|EL SISTEMA TE RECONOCE
+6016|Te moviste en el mundo real.
+6017|El sistema lo vio — y respondió.
+6018|📜 EL COMIENZO
+6019|⚔️ EL CAMINO ESPERA
+6020|Elige tu camino
+6021|Has demostrado maestría en varias disciplinas.
+6022|Marcas personales
+6023|🏆 NUEVO RÉCORD
+6024|MARCA PERSONAL
+6045|PERDÓN DE RACHA
+6049|XP de Resistencia
+6050|Cuando una racha se rompe de verdad y vuelves, ganas XP extra según el tiempo fuera:
+6052|(1-3 / 4-7 / 8-30 / más de 30 días).
+6054|DÍA PERFECTO
+6055|· PERFECTO
+6056|Hoy ·
+6057|XP ganada
+6058|TOCA EN CUALQUIER PARTE PARA CONTINUAR
+6062|Diario
+6063|Entre semana
+6064|Fines de semana
+6067|XP total
+6069|COMPARTIR TU INFORME DE CAZADOR
+6070|SUBISTE DE DIVISIÓN
+6071|Novedades
+6072|MEMBRESÍA
+6073|✦ SIN ENTRADAS · ESTATUS DE MIEMBRO
+6074|Inicia sesión y guarda tu progreso
+6075|Juegas como invitado. Conserva a tu cazador para siempre.
+6076|CUENTA
+6077|Respaldo en la nube
+6078|Revisando…
+6079|Respaldar ahora
+6080|Cerrar sesión
+6081|Restaurar compras
+6082|Una copia anterior del progreso de este dispositivo (de antes del último cambio de cuenta,
+6083|) se guarda 7 días. Recuperarla reemplaza lo que hay ahora en el dispositivo.
+6084|NOTIFICACIONES
+6085|0 activos
+6086|Permiso del sistema
+6087|Configurar notificaciones
+6088|Los recordatorios necesitan la app de iOS.
+6089|Avisos diarios del sistema
+6090|Aviso de racha
+6091|Desde
+6092|Pausar notificaciones
+6093|24 horas
+6094|7 días
+6095|Ahora: activas
+6096|Cancelar pausa
+6098|APPLE HEALTH
+6099|Apple Health necesita la app de iOS.
+6100|Pasos, sueño y entrenamientos
+6101|La verificación automática está en pausa.
+6102|Solo cuentan los datos que registró tu iPhone o Apple Watch. Lo que se escribe a mano en Salud se ignora.
+6103|Administrar acceso a datos
+6104|Tus pasos, sueño, entrenamientos y tramos mueven las cacerías, el Portal del Mundo y las tablas. Tus datos se quedan en tu dispositivo; solo se envían los totales con los que eliges competir.
+6105|Si antes lo rechazaste, activa el acceso a Pasos en Ajustes del iPhone → Privacidad y seguridad → Salud → Awakened.
+6106|SONIDO
+6107|Niveles
+6108|Vol. música
+6109|Vol. efectos
+6110|APARIENCIA
+6112|AYUDA E INFORMACIÓN
+6113|Manual de Campo
+6114|Reportar un problema
+6115|Por correo
+6116|Créditos y licencias
+6117|Repetir el despertar
+6118|No se guarda nada
+6143|Registros que no deberían existir
+6144|Calificar Awakened
+6145|Versión
+6146|COMUNIDAD
+6147|LEGAL
+6148|Zona de peligro
+6149|Reiniciar todo el progreso
+6150|Eliminar cuenta
+6151|Cerrando sesión…
+6153|Vamos
+6154|¿Seguro?
+6155|Todo tu progreso se eliminará para siempre: rango, XP, atributos, rachas, equipo y logros.
+6156|Último aviso
+6157|Escribe
+6159|abajo para eliminar todos los datos para siempre.
+6160|Eliminar todo
+6161|¿Eliminar tu cuenta?
+6162|Esto elimina para siempre tu cuenta, tu puesto en las tablas y tu identidad global. Tus botines, almas y atributos de este dispositivo se quedan, pero perderás tu nombre de cazador y tu rango.
+6163|Esto no se puede deshacer.
+6164|abajo para confirmar:
+6165|¿Restaurar desde un respaldo?
+6166|Esto va a
+6167|SOBRESCRIBIR
+6168|todos tus datos actuales: botines, almas, XP y progreso. Tendrás que iniciar sesión de nuevo cuando termine.
+6169|Asegúrate de tener un respaldo reciente antes de continuar. Esto no se puede deshacer.
+6170|Elegir archivo
+6171|¿Restaurar este respaldo?
+6172|Tus datos actuales se sobrescribirán. Se cerrará tu sesión y tendrás que entrar de nuevo.
+6173|Restaurar ahora
+6174|Archivo de respaldo no válido
+6175|Este archivo no es un respaldo válido de Awakened. Elige otro.

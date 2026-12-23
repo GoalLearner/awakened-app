@@ -1,0 +1,808 @@
+1147|Una victoria devuelve
+1148|— en todos los rangos menos {0}.
+1149|El Usurpador
+1150|Ahora la corona es solo mía.
+1151|Aun robada, pesaba.
+1152|El Pretendiente
+1153|Un trono. Un aspirante. Yo.
+1154|Llevé la máscara demasiado tiempo.
+1155|Cabeza de Colmillos
+1156|No saldrás de esta torre.
+1157|Muerde… la mano…
+1158|Cabeza de Fuego
+1159|Ardan. Todos ustedes, ardan.
+1160|El fuego… sigue sin mí.
+1161|Cabeza de Humo
+1162|No puedes golpear lo que no puedes ver.
+1163|Solo humo… al final.
+1164|Tres Cabezas
+1165|Forma Dormida
+1166|Forma Despierta
+1167|Se rompe el primer sello.
+1168|Forma Berserker
+1169|Se rompe el segundo sello.
+1170|Evolución Suprema
+1171|Forma Suprema
+1172|Se rompe el último sello.
+1173|El Alquimista
+1174|El Golpeador
+1175|El Escudo
+1176|Forma de Veneno
+1177|Acto II · El Primer Frasco
+1178|Forma de Muchos Brazos
+1179|El Segundo Frasco
+1180|Forma del Último Frasco
+1181|Acto III · El Último Frasco
+1182|Cada bestia de estos pisos salió de mis frascos.
+1183|Así que tú eres quien destroza mi obra.
+1184|El Arquitecto construyó esta torre. Yo la llené.
+1185|Conoce a mis mejores. Alguna vez fueron hombres.
+1186|¿Golpearías al creador? Qué osadía.
+1187|Qué desperdicio. Haré otro.
+1188|Bien. Lo haré yo mismo.
+1189|Hagamos un experimento. Elige uno.
+1190|Otra vez.
+1191|Última oportunidad. Elige bien.
+1192|Uno cura. Dos maldicen.
+1193|Mm. Qué suerte.
+1194|Ah. Ese quema.
+1195|¿Sientes cómo se te va la fuerza?
+1196|Todavía no. Guardé tres para mí.
+1197|Oh... mucho mejor.
+1198|Más. Necesito más.
+1199|Seis manos. Seis veces el trabajo.
+1200|¿Creíste que dejaría uno sin usar?
+1201|Este lo hice para ti.
+1202|Bébelo todo.
+1203|El Arquitecto... no será tan amable.
+1204|Un buen espécimen. Me quedaré con lo que sobre.
+1205|¿Vuelves por otra dosis?
+1206|Acto I · El Creador
+1207|Derriba primero a sus Brutos. Mientras sigan en pie, no se le puede tocar.
+1208|Su vida está llena otra vez. La tuya no.
+1209|PISO 104 · TRES FRASCOS
+1210|El Alquimista Resiste
+1211|Piso 104 Conquistado
+1212|Creador + Brutos
+1213|El Arquitecto
+1214|La Fundición
+1215|Constructo
+1216|Corona de Asedio
+1217|Corona de Bóveda
+1218|Corona de Oráculo
+1219|Corona de Relicario
+1220|El Armazón
+1221|En llamas
+1222|Yo dibujé cada piso de esta torre. Tú eres la última línea que borraré.
+1223|Así que eres tú quien escaló mi torre.
+1224|Dibujé cada escalón donde sangraste. A cada bestia que mataste le di un cuarto.
+1225|El Alquimista la llenó. Yo la construí. Y lo que construyo, lo puedo deshacer.
+1226|Ven. Te mostraré cómo se hace una torre.
+1227|De vuelta. Ya volví a dibujar los planos.
+1228|Rasguñas la piedra. La piedra no lo nota.
+1229|Del molde. Fundido, frío, enviado.
+1230|Otro.
+1231|La Fundición nunca se cansa.
+1232|Escombros. Tengo más.
+1233|¿Rompiste mi Fundición? Entonces construiré con mis propias manos.
+1234|Basta.
+1235|¿Quieres ver qué sostiene esta torre? Mira abajo.
+1236|Esto es lo que soy. Cada piedra te recuerda.
+1237|Asedio. Aguanta, si puedes.
+1238|Bóveda. Nada de lo que hagas importará.
+1239|Oráculo. Veo tu próximo movimiento antes que tú.
+1240|Relicario. Ábrelo. Atrévete.
+1241|Mi armazón... no importa. La corona aguanta.
+1242|El armazón se levanta otra vez. En llamas.
+1243|Ruina.
+1244|Veneno. Qué apropiado.
+1245|¿Tu fuerza? Me la llevo de vuelta.
+1246|Tu armadura siempre fue mía.
+1247|Un regalo. Hasta yo trazo una línea mal.
+1248|Rompiste cada forma que dibujé.
+1249|Entonces quemaré los planos. Y a ti con ellos.
+1250|La torre... es tuya.
+1251|Construye algo mejor.
+1252|Borrado. Como debe ser toda línea.
+1253|Acto I · La Fundición
+1254|Acto II · La Forma Verdadera
+1255|Acto III · En llamas
+1256|Rompe la Fundición y ya no habrá Constructos. O ignórala y derríbalo a él.
+1257|La Corona cambia de forma cada 3 turnos. Derriba el Armazón para fijarla.
+1258|Se hace más fuerte cada turno. Acábalo.
+1259|PISO 105 · EL PISO FINAL
+1260|El Arquitecto Resiste
+1261|La Torre Es Tuya
+1262|Arquitecto + Fundición
+1263|El Umbral
+1264|La Cripta
+1265|La Subida Cenicienta
+1266|El Tramo Hueco
+1267|El Nivel Dorado
+1268|El Puente Partido
+1269|La Corona de Tormenta
+1270|La Extensión Pálida
+1271|Los Escalones del Soberano
+1272|La Cima
+1273|Más Allá de la Cima
+1274|Equilibrado
+1275|Fuerza
+1276|Defensa
+1277|Velocidad
+1278|Pura Fuerza
+1279|Pura Defensa
+1280|El Lacayo Hueco
+1281|Subiste diez pisos. La torre tiene diez mil.
+1282|El Centinela Pálido
+1283|Nadie pasa mientras yo siga en pie.
+1284|El Aparecido de Hierro
+1285|Me rompí hace mucho. Te enseñaré cómo.
+1286|El Espectro Desterrado
+1287|No verás el golpe que te acabe.
+1288|El Saqueador Ceniciento
+1289|A mitad de camino. Aquí se devuelven los débiles.
+1290|El Devorador de Juramentos
+1291|Cada promesa que rompiste — me las comí todas.
+1292|El Tirano Dorado
+1293|Arrodíllate, y quizá te deje tu título.
+1294|El Guardián Silencioso
+1295|El Heraldo del Terror
+1296|La cima conoce tu nombre. No le impresiona.
+1297|El Primer Despertado
+1298|Fui el primero en subir. Nadie me ha alcanzado desde entonces.
+1299|Los Dos Aspirantes
+1300|Un trono. Somos dos. Arrodíllate ante ambos, o cae ante ambos.
+1301|Rey Dragón Negro
+1302|Tres cabezas. Un fuego. Nunca se ha apagado.
+1303|El Juggernaut Eterno
+1304|Tres sellos me retienen. Rómpelos y mira lo que has liberado.
+1305|Sombrío
+1306|Pálido
+1307|Ceniciento
+1308|Hueco
+1309|de Hierro
+1310|Temible
+1311|Azabache
+1312|Demacrado
+1313|Partido
+1314|Espectral
+1315|de Ceniza
+1316|Doliente
+1317|Desolado
+1318|Vil
+1319|Severo
+1320|Umbrío
+1321|Guardián
+1322|Acechador
+1323|Aparecido
+1324|Cascarón
+1325|Centinela
+1326|Saqueador
+1327|Peregrino
+1328|Desterrado
+1329|Espectro
+1330|Merodeador
+1331|Acólito
+1332|Vagabundo
+1333|Heraldo
+1334|Errante
+1335|Penitente
+1336|Perjuro
+1337|Aspirante
+1338|Peleador
+1339|Duelista
+1340|Hoja
+1341|Élite
+1342|Señor de la Guerra
+1343|Soberano
+1344|Ápice
+1345|Monarca
+1346|Maestro
+1347|Llegaste al piso {0} del Ascenso.
+1348|Gran Maestro
+1349|Subiste los 100 pisos y venciste al Primer Despertado.
+1350|DEIDAD
+1351|Vence a los Dos Aspirantes en el piso 101.
+1352|Matadragones
+1353|Vence al Rey Dragón Negro en el piso 102.
+1354|El Rey
+1355|Vence al Juggernaut Eterno en el piso 103.
+1356|Reina
+1357|ÉL.
+1358|Vence al Alquimista en el piso 104.
+1359|ELLA.
+1360|Jefe Final
+1361|Vence al Arquitecto en el piso 105, lo más alto de la torre.
+1362|Vence al Guardián del Portal 50 veces, o encuéntralo: 1% de cualquier jefe de rango S.
+1364|PELEA PAREJA
+1365|MUY EFICAZ
+1366|CON VENTAJA
+1367|POCO EFICAZ
+1368|RESISTIDO
+1369|SANGRE AÚN CALIENTE
+1370|Entrenaste, y el calor sigue en ti.
+1371|Durante treinta minutos la torre cede — +10% de poder.
+1372|SANGRE CALIENTE · {0} min
+1373|Directo
+1374|Rápido y seguro.
+1375|Gancho
+1376|Puño pesado.
+1377|Tajo
+1378|Un corte limpio.
+1379|Estocada
+1380|Una estocada decidida.
+1381|Hendidura
+1382|Un golpe amplio y pesado.
+1383|Aplastar
+1384|Un golpe que rompe huesos.
+1385|Golpe del Juramento
+1386|Un juramento hecho acero.
+1387|Eclipse
+1388|Golpea dos veces — una en la luz, otra en la sombra.
+1389|Caída del Sueño
+1390|Cae dos veces — una despierta, otra soñando.
+1391|Doble Disparo
+1392|Dos flechas, a un suspiro de distancia.
+1393|Ráfaga
+1394|Tres cortes rápidos.
+1395|Paso Veloz
+1396|Siempre golpea primero.
+1397|Mil Cortes
+1398|Una tormenta de hojas.
+1399|Brasa
+1400|Abre una herida que sangra.
+1401|Corte Ardiente
+1402|Un corte que sigue ardiendo.
+1403|Inmolar
+1404|Envuelve en llamas.
+1405|Quebrar
+1406|Rompe la armadura −25% (3 t).
+1407|Aturdir
+1408|Aturde — el rival pierde un turno.
+1409|Temblor
+1410|Rompe la armadura −20% (2 t).
+1411|Rompevoluntad
+1412|El rival golpea 25% más suave.
+1413|Golpe Protector
+1414|Golpea y sana.
+1415|Guardia
+1416|Cúbrete — recibes 40% menos por 3 turnos.
+1417|Cubrirse
+1418|Recibes 35% menos por 2 turnos.
+1419|Enfoque
+1420|Tus golpes pegan 40% más fuerte.
+1421|Temple
+1422|Aviva tu furia (+40%).
+1423|Evadir
+1424|Rechazo
+1425|Cúbrete y quítate los males.
+1426|Baluarte
+1427|Cúbrete, fortalécete y límpiate — 3 turnos.
+1428|Último Juramento
+1429|Recupera el 40% de tu vida.
+1430|Rayo Arcano
+1431|Un rayo de maná puro.
+1432|Onda de Fuerza
+1433|Una onda que aplasta.
+1434|Escudo de Maná
+1435|Los glifos frenan los golpes — recibes 35% menos (2 t).
+1436|Disipar
+1437|Deshace los males y protege.
+1438|Sifón
+1439|Drena vitalidad — golpea y sana.
+1440|Maleficio Quebrador
+1441|Un maleficio que agrieta la armadura −20% (2 t).
+1442|Lluvia de Flechas
+1443|Tres flechas en un suspiro.
+1444|Disparo Rápido
+1445|Dispara primero — siempre golpea primero.
+1446|Voltereta
+1447|Rueda a un lado — 40% de esquiva (2 t).
+1448|Flecha de Fuego
+1449|Una flecha envuelta en fuego.
+1450|Disparo Veloz
+1451|Un disparo limpio.
+1452|Cataclismo
+1453|Los cielos responden.
+1454|Buscacorazones
+1455|Una flecha. Un corazón.
+1456|Ajuste de Cuentas
+1457|Acaba lo que empezó la pelea — brutal por debajo del 30%.
+1458|Ruina
+1459|Lo que está roto, se rompe — brutal por debajo del 30%.
+1460|Disparo Perforante
+1461|Por la grieta de la armadura — brutal por debajo del 30%.
+1462|Desgarrar
+1463|Un desgarro que no deja de sangrar.
+1464|Disparo Inmovilizador
+1465|Inmoviliza al rival — pierde un turno.
+1466|Destrozar
+1467|Fauces que se cierran como un portal.
+1468|Rechinar
+1469|Dientes que desgarran sin parar.
+1470|Mordisco
+1471|Una mordida rápida.
+1472|Bramido
+1473|Un rugido que sacude la torre (+40%).
+1474|Aliento de Fuego
+1475|Un largo aliento de fuego. Ninguna guardia lo frena.
+1476|Infierno
+1477|Arde todo el piso. Ninguna guardia lo frena.
+1478|Chamuscar
+1479|Una lengua de fuego. Ninguna guardia la frena.
+1480|Avivar
+1481|Aviva el fuego de su garganta (+40%).
+1482|Nube de Humo
+1483|Humo asfixiante: tus ataques fallan más (2 t).
+1484|Ráfaga de Ceniza
+1485|Escupitajo de Brasas
+1486|Un escupitajo de ceniza ardiente.
+1487|Velo
+1488|Se esconde en su propio humo (40% de esquiva, 2 t).
+1489|Golpe de Grillete
+1490|Un puño atado con hierro.
+1491|Endurecer
+1492|Su piel dorada se endurece: recibe 40% menos (2 t).
+1493|Latigazo de Cadena
+1494|La cadena rompe tu armadura −25% (3 t).
+1495|Rompetierra
+1496|Los dos puños, con todo su peso.
+1497|Tormenta de Cadenas
+1498|Las cadenas rotas, girando como una tormenta.
+1499|Rompemundos
+1500|Todo lo que es, en un solo golpe.
+1501|Frasco de Ácido
+1502|Un frasco de ácido. Quema.
+1503|Polvo Cegador
+1504|Polvo en los ojos: fallas más (2 t).
+1505|Estimulante
+1506|Se bebe un estimulante (+35%).
+1507|Garra de Veneno
+1508|Una garra que gotea.
+1509|Escupir
+1510|Veneno en los ojos: fallas más (2 t).
+1511|Su piel se endurece: recibe 40% menos (2 t).
+1512|Cuatro manos a la vez.
+1513|El Último Frasco
+1514|Todo lo que hizo, en un solo golpe.
+1515|Disparo de Ruina
+1516|Todo lo que construyó, disparado contra ti.
+1517|Atizar
+1518|La Fundición atiza su fuego.
+1519|Deshacer
+1520|Tu armadura se deshace (2 t).
+1521|Quieto
+1522|No se mueve.
+1523|Azote de Cadena
+1524|Una cadena rota que gira después de cada golpe.
+1525|Puños Desnudos
+1526|El Primer Despertado, Desatado
+1527|Solo conociste la máscara. Ahora enfréntate a lo que el sistema hizo de mí.
+1528|Forcejear
+1529|Un golpe desesperado.
+1530|Veneno fundido. Nada lo limpia.
+1531|Recibes {0} por veneno.
+1532|Azote de Brazos
+1533|Un golpe extra después de cada movimiento.
+1534|La Corona queda fija en su forma.
+1535|{0}. El suelo cede.
+1536|La caja guarda un elixir: te curas {0} y golpeas más fuerte.
+1537|La caja derrama veneno sobre ti. Nada lo limpia.
+1538|Podredumbre: se te va la fuerza.
+1539|Un maleficio: cada golpe te duele más.
+1540|La Bóveda deshace tus protecciones.
+1541|La Bóveda se sella.
+1542|La Fundición funde un Constructo.
+1543|El Armazón se levanta otra vez, en llamas.
+1544|La Corona puede cambiar otra vez.
+1545|La Bóveda se cura {0}.
+1546|La Corona gira: {0}.
+1547|El Elixir: te curas {0} y golpeas más fuerte.
+1548|Veneno: quema, y nada lo limpia.
+1549|INSTINTO
+1550|TÁCTICO
+1551|ESTRATEGA
+1552|{0} — aturdido, no puede moverse.
+1553|Parada
+1554|Esquiva lateral
+1555|Protegido
+1556|{0} — {1} no encuentra nada.
+1557|{0} — {1}{2}: {3}{4}.
+1558|(¡CRÍTICO!)
+1559|¡{0} esquiva {1}!
+1560|¡{0} — {1} falla!
+1561|Reflejado — {0}{1}
+1562|{0} — ataque arriba.
+1563|{0} — ataque abajo.
+1564|{0} — perdido en el humo.
+1565|{0} — preparado.
+1566|{0} — armadura rota.
+1567|{0} — evasivo.
+1568|{0} se niega — males fuera, heridas cerradas.
+1569|{0} alza un baluarte — protegido, enfocado, heridas cerradas.
+1570|Tomas tu Forma Eterna. Se cierran todas las heridas.
+1571|{0} — recupera {1} de vida.
+1572|Recibes
+1573|Veredicto Quebrador
+1574|CUERPO A CUERPO
+1575|Todo lo que te enseñó la subida, en un solo golpe.
+1576|Lluvia de Estrellas
+1577|MAGIA
+1578|El cielo cae sobre un rival.
+1579|Lluvia Perforacorazones
+1580|A DISTANCIA
+1581|Cien flechas, un latido.
+1582|Festín Carmesí
+1583|DRENAJE
+1584|Golpea y, si acierta, cura el 13% de tu vida.
+1585|Guárdala para cuando vayas perdiendo.
+1586|Mejor en
+1587|Los combates largos de la cima
+1588|Mercurio
+1589|VELOZ
+1590|Siempre golpea primero, y luego esquivas más por 2 turnos.
+1591|Nada ataca antes que ella, y sus golpes fuertes fallan.
+1592|Mejor contra
+1593|Rivales de Fuerza
+1594|Fuego Infernal
+1595|Golpea y prende un fuego propio: 14% de su vida por turno durante 4 turnos.
+1596|Cuanta más vida tenga el rival, más quema. Un rival que se limpia lo apaga.
+1597|Jefes de hito
+1598|Tormenta de Hojas
+1599|HOJAS
+1600|Una tormenta de cortes que ignora guardias, protecciones y esquivas.
+1601|Nada la esquiva.
+1602|Rivales de Velocidad
+1603|TEMBLOR
+1604|Golpea, y la armadura del rival se rompe 40% por 3 turnos.
+1605|Sus protecciones y su armadura dejan de importar.
+1606|Rivales de Defensa
+1607|Tributo de la Parca
+1608|EJECUTAR
+1609|Un golpe ligero que pega casi tres veces más si el rival está por debajo del 35%. Si acaba con una de sus vidas, tu Oleada se recarga.
+1610|Como el Juggernaut del piso 103. Guárdala para el final.
+1611|Rivales que se vuelven a levantar
+1612|Levántate
+1613|SOMBRAS
+1614|Tus sombras golpean contigo: más fuerte por cada sombra en marcha, hasta 12.
+1615|Débil con pocas sombras, la más fuerte de todas con muchas.
+1616|Mejor con
+1617|Un gran ejército de sombras
+1618|Rompealba
+1619|Golpea a todos los rivales a la vez, y luego un escudo del alba por 2 turnos: 30% menos daño recibido, golpes 25% más fuertes.
+1620|Todos los rivales reciben el golpe.
+1621|Más de un rival
+1622|Forma Eterna
+1623|RENACER
+1624|Recupera toda tu vida. El resto del combate eres 25% más rápido y 10% más fuerte, con más críticos y más esquivas.
+1625|Una vez por combate. Guárdala hasta que estés a punto de caer.
+1626|Todos los combates
+1627|Tuya desde el principio
+1628|Vence al Juggernaut Eterno en el piso {0}
+1629|Cae de cualquier jefe que derrotes: 1 victoria de cada {0}
+1630|PISO {0}
+1631|SOLO BOTÍN
+1632|Cayó un título: {0}
+1633|Cayó un título
+1634|Megarraro · {0}%
+1635|Usarlo
+1636|🐐 Título: {0} · {1}
+1637|Cayó una definitiva: {0}
+1638|Cayó una definitiva
+1639|Definitiva · {0}
+1640|Equiparla
+1641|Verla
+1642|Una definitiva que aún no encuentras
+1643|Definitiva
+1644|Cae de cualquier jefe
+1645|Equipado
+1646|Insignia
+1647|Recompensa del piso {0}
+1648|Piso {0}
+1649|DEFINITIVAS
+1650|Cualquier jefe puede soltar una · 1 en {0}
+1651|Un golpe enorme.
+1652|Cambia según tu arma.
+1653|Buena en
+1654|Cualquier combate
+1655|{0}EQUIPADA
+1656|EQUIPAR
+1657|VER PRUEBA
+1658|Definitiva anterior
+1659|Definitiva siguiente
+1661|QUIETO
+1662|CARGA
+1663|GUARDIA
+1664|MALDICIÓN
+1665|GOLPE
+1666|ATURDIDO
+1667|Dos golpes y luego el grande.
+1668|Un rayo, se sacude, un rayo, y luego se alimenta.
+1669|Un maleficio, luego el martillo, luego un respiro.
+1670|Primero fuego. Luego baila.
+1671|Toma impulso y luego golpea a matar.
+1672|Te rompe la armadura y luego los huesos.
+1673|Paciente. Se carga, golpea y espera.
+1674|Se protege, lanza rayos, se sacude, se alimenta.
+1675|Rápido, ardiente, se fue. Luego la lluvia.
+1676|Parada
+1677|Gasta Oleada para detener el golpe.
+1678|Contraataque
+1679|Interrumpido — se rompe la carga.
+1680|Te alcanza el fuego de dragón. Nada lo apaga.
+1681|Recibes {0} por fuego de dragón.
+1682|DURO
+1683|La Torre es Tuya
+1684|EL ASCENSO
+1685|PISOS
+1686|CIMA
+1687|El Ascenso - sube la torre
+1688|El Ascenso
+1689|Portales
+1690|Portales Cooperativos - enfrenta jefes con un amigo
+1691|Portales Cooperativos - enfrenta jefes con un amigo. Sellados por ahora.
+1692|ABIERTO
+1693|{0}SELLADO
+1694|LA ARENA
+1695|“Fui el primero en subir.
+1696|Nadie me ha alcanzado desde entonces.”
+1697|— EL PRIMER DESPERTADO
+1698|POR VENCER
+1699|COMENZAR EL ASCENSO ▸
+1700|Atributos
+1701|Reliquias
+1702|· equipo
+1703|TU PODER · {0}
+1704|Adelante
+1705|DEFINITIVA
+1706|Tu definitiva. Toca para cambiarla
+1707|De qué está hecho tu poder
+1708|Fuerza, Defensa y Velocidad
+1709|PODER {0}
+1710|VIDAS
+1711|TÍTULOS
+1712|Favorece
+1713|MÁS ALLÁ DE LA CIMA
+1714|· PISO {0}{1}
+1715|· COMPLETADO
+1716|LA CIMA
+1717|· PISO 100 · JEFE FINAL
+1718|HITO
+1719|· PISO {0} · {1}
+1720|· CLASE {0}
+1721|LUCHAR {0}
+1722|{0} LA SUBIDA SIGUE MAÑANA
+1723|LUCHAR
+1724|{0} DE {1}
+1725|{0} DE 10
+1726|ENTRAR AL SALÓN {0}
+1727|LUCHAR CON CUALQUIER JEFE
+1728|AMULETO
+1729|ARMA
+1730|ARMADURA
+1731|GUANTES
+1732|BOTAS
+1733|Versión de prueba. Nada cuenta.
+1734|Completa primero el Piso {0}
+1735|Sin nada en juego
+1736|Ganas: el título {0}
+1737|Ganas: lo más alto de la torre
+1738|Ganas: la cima
+1739|Ganas: Piso {0}{1}
+1740|Perder cuesta una vida
+1741|· quedan {0}
+1742|Recuperar · +{0} almas
+1743|Ya reclamado hoy
+1744|Límite de recuperación alcanzado
+1745|{0}EN REPOSO
+1746|Tus ventajas
+1747|LISTA DEL EJÉRCITO DE SOMBRAS →
+1748|EN REPOSO
+1749|{0} DE {1}{2} EN MARCHA · +{3}%
+1750|Sangre Aún Caliente
+1751|· QUEDAN {0} MIN
+1752|El estandarte de {0}
+1753|1% · ESTA SEMANA
+1754|Tu poder
+1755|TU PODER · PISO {0}
+1756|Poder base
+1757|PODER DE COMBATE
+1758|COMPARACIÓN
+1759|Vacío
+1760|Reliquia
+1761|TU EQUIPO
+1762|AJUSTAR EN LA ARMERÍA →
+1763|RELIQUIAS
+1764|SIN RELIQUIAS
+1765|BONO TOTAL DE EQUIPO {0}
+1766|{0} cayeron aquí esta semana
+1767|No debiste subir tan alto.
+1768|PISO {0} · {1}
+1769|EL PISO FINAL
+1770|TRES FRASCOS
+1771|TRES CABEZAS
+1772|CUATRO FORMAS
+1773|DOS A LA VEZ
+1774|VS
+1775|TU PODER
+1776|GANAR
+1777|PISO {0}{1}
+1778|PODER DEL JEFE
+1779|PODER DEL PISO
+1780|DESAFIAR
+1781|DESAFIAR A AMBOS
+1782|DESAFIAR AL JEFE
+1783|· LO MÁS ALTO
+1784|· LA CIMA
+1785|· HITO
+1787|SISTEMA
+1788|El Primer Despertado cae…
+1789|…no.
+1790|Solo conociste la máscara.
+1791|El Primer Despertado,
+1792|Desatado
+1793|“Ahora enfréntate a lo que
+1794|el sistema hizo de mí.”
+1795|FASE II · PISO 100 · SIN SELLO
+1796|Introducción
+1797|SANGRADO
+1798|FUEGO INFERNAL
+1799|ATQ{0}{1}
+1800|DEF{0}{1}
+1801|ARMADURA−{0}
+1802|CAUTERIZADO{0}
+1803|EVA{0}
+1804|HUMO{0}
+1805|VENENO{0}
+1806|FUEGO DE DRAGÓN
+1807|ATURDIDO
+1808|APOYO
+1809|CONTINUAR ▸
+1810|1.º
+1811|TURNOS
+1812|Elegido
+1813|PARADA
+1814|ESQUIVA
+1815|REFLEJO
+1816|INTERRUMPE
+1817|EN LLAMAS
+1818|LIMPIEZA
+1819|Próximo turno: {0}
+1820|Viene un golpe pesado, mucho más fuerte que uno normal.
+1821|El próximo golpe trae una maldición: quemadura, sangrado, aturdimiento o debilidad.
+1822|El rival reúne poder. Sus próximos golpes pegarán más fuerte.
+1823|El rival se cubre. Un ataque normal hace menos este turno.
+1824|Un golpe normal.
+1825|El rival está aturdido y no puede actuar este turno.
+1826|No se mueve este turno.
+1827|Estás aturdido: nada lo responde este turno.
+1828|O gasta dos segmentos de Oleada para hacer una parada.
+1829|No tienes con qué pararlo este turno. Guarda Oleada para el próximo.
+1830|No tienes con qué responder este turno: la maldición te alcanzará.
+1831|Cualquier golpe lo interrumpe: {0}.
+1832|Un golpe lo interrumpiría, pero no tienes ninguno listo.
+1833|Una mejora, cura o limpieza que puedas usar es un turno gratis. Un ataque se desperdicia.
+1834|Nada que leer. Devuelve el golpe.
+1835|Un golpe gratis. Que sea el más grande.
+1836|Solo se puede interrumpir al monstruo que golpeas. Sus Brutos lo protegen: derríbalos primero.
+1837|Solo se puede interrumpir al monstruo que golpeas. Tócalo para que sea tu objetivo.
+1838|Desata tu definitiva
+1839|Para el golpe pesado por {0}% de Oleada
+1840|Oleada {0}%
+1841|LECTURA PERFECTA +{0}%
+1842|{0}DEFINITIVA{1}
+1843|TOCA
+1844|· EL PISO FINAL
+1845|· TRES FRASCOS
+1846|· TRES CABEZAS
+1847|· CUATRO FORMAS
+1848|· DOS A LA VEZ
+1849|· JEFE
+1850|SU RITMO
+1851|Diez pisos tuyos. Déjame quitarte uno.
+1852|Dije que nadie pasa. Lo dije en serio.
+1853|Rómpeme otra vez. Tengo práctica.
+1854|Ahora me ves. Esa fue la piedad.
+1855|¿A mitad de camino y sigues en pie? Entonces arde.
+1856|Tu próxima promesa también es mía.
+1857|Se acabó el arrodillarse. Ahora te arrastras.
+1858|…Basta.
+1859|La cima está mirando. Decepciónala.
+1860|FASE II
+1861|Sus Brutos lo protegen. Derríbalos primero.
+1862|ENFURECIDO
+1863|Ahora solo quedo yo.
+1864|LA CORONA GIRA
+1865|PISO 105 · LO MÁS ALTO DE LA TORRE
+1866|Todos sus pisos, escalados.
+1867|La Corona se rompe.
+1868|El Arquitecto cae.
+1869|El Alquimista cae.
+1870|La Corona se rompe. El Armazón cae con ella.
+1871|El Arquitecto cae. Su Fundición se apaga.
+1872|El Alquimista cae. Sus Brutos se desploman con él.
+1873|Tu Oleada está llena. ¡Desátala!
+1874|¿Qué vas a hacer?
+1875|Curado {0}% · Tus golpes pegan {1}% más fuerte por {2} turnos
+1876|Veneno por {0} turnos · No se puede limpiar
+1877|Tus golpes pegan {0}% más débil por {1} turnos
+1878|Frasco {0}{1}
+1879|+{0}% DE VELOCIDAD · +{1}% DE ATAQUE
+1880|FORMA ETERNA
+1881|Se cierran todas las heridas.
+1882|TÚ
+1883|Su ritmo
+1884|Oleada 0%
+1885|OLEADA
+1886|OLEADA LISTA
+1887|DESATAR
+1888|Avance rápido
+1889|Música
+1891|Rival
+1892|Sombra de Práctica
+1893|Prueba: {0}
+1894|PRUEBA · {0}
+1895|REPETIR
+1897|{0} se tambalea — ¡un golpe limpio lo acaba!
+1898|Te mantienes firme — una herida más y se acaba.
+1899|¡{0} cae!
+1900|{0} toma la Forma Eterna. Se cierran todas las heridas.
+1901|Retador
+1902|PISO {0} — {1}
+1903|¡Contraatacas!
+1904|Usaste
+1905|¡GOLPE CRÍTICO!
+1906|¡MUY EFICAZ!
+1907|POCO EFICAZ…
+1908|¡{0} usó {1}!
+1909|¡PARADA!
+1910|¡ESQUIVA!
+1911|¡PROTEGIDO!
+1912|¡REFLEJADO!
+1913|¡INTERRUMPIDO!
+1914|¡ESQUIVADO!
+1915|CAUTERIZADO — SIN EFECTO
+1916|Caen los dos — empate.
+1917|¡{0} ha caído!
+1918|Tu rival
+1919|Caes…
+1920|¡{0} cae!
+1921|¡Caen los dos aspirantes!
+1922|JEFE DERROTADO
+1923|PISO COMPLETADO
+1924|VICTORIA
+1925|Elige tu primer movimiento.
+1926|DÉBIL ANTE TI
+1927|TE RESISTE
+1928|El {0} en despertar
+1929|Recién despertado
+1930|SISTEMA · LIBERACIÓN
+1931|“El Desatado se estremece…”
+1932|…y
+1933|se recuerda a sí mismo.
+1934|“Nadie me ha alcanzado desde entonces.”
+1935|“Entonces está hecho.
+1936|Sube más allá de mí.”
+1937|El Segundo
+1938|en despertar
+1939|Eres el {0} en despertar.
+1940|Tu lugar está quedando registrado.
+1941|QUE QUEDE REGISTRADO
+1942|EL SEGUNDO DESPERTADO
+1943|Quienes Llegaron Antes
+1944|EL ASCENSO · COMPLETO
+1945|El Segundo Despertado
+1946|VENCIDOS
+1947|TIEMPO HASTA LA CIMA
+1948|EL SALÓN DE LOS DESPERTADOS
+1949|♪ FINAL
+1950|CRECE
+1951|La Ascensión — Piso {0} completo. El Segundo Despertado.
+1952|Toca para continuar ▸
+1953|{0}Comparte tu cima
+1954|Entrar al Salón ▸
+1955|Diez pisos. Sigue contando.
+1956|Entonces pasa.
+1957|Ahí. Así se hace.
+1958|Yo tampoco.
+1959|No te devolviste.

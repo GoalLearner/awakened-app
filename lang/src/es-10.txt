@@ -1,0 +1,12 @@
+~{0} background|Fondo: {0}
+~{0} look|Aspecto: {0}
+~{0} times|{0} veces
+~{0} time|{0} vez
+~any relic resets|cualquier reliquia lo reinicia
+~{0} / {1} night|{0} / {1} noche
+~{0} / {1} nights|{0} / {1} noches
+~{0}{1} MARCHING · {2} SLOT{3} AT YOUR RANK{4}|{0}{1} EN MARCHA · HASTA {2} EN TU RANGO{4}
+~Language|Idioma
+~REST|DESCANSAR
+~Apex-class|clase Cúspide
+~GATE DROP|DEL PORTAL

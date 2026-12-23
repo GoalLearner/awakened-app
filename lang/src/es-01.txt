@@ -1,0 +1,562 @@
+0|Cazador
+1|Iniciar sesión con Apple solo está disponible en la app de iOS.
+2|No se pudo iniciar sesión. Inténtalo de nuevo.
+3|Iniciar sesión con Apple
+4|Fácil
+5|Medio
+6|Difícil
+7|Legendario
+9|¿Nuevo en Awakened? Escribe el código {0} en Comunidad y los dos recibimos 500 almas.
+10|Ese código no parece correcto.
+11|La llamada, respondida
+12|Entraste por el Portal de {0} — +{1} almas. Tu solicitud de gremio espera su respuesta.
+13|+{0} almas — respondiste a la llamada.
+14|Las recompensas de invitación son para cazadores nuevos en el Portal.
+15|¿Entrar por el Portal de este cazador? Le enviarás una solicitud de gremio y recibirás tus almas de bienvenida.
+16|Respondieron a tu llamada
+17|{0} entró por tu Portal. +{1} almas.
+18|Un cazador
+19|FUERZA
+20|DEFENSA
+21|VELOCIDAD
+22|Convierte tus pasos y tu sueño en un RPG.
+23|El Insomne
+24|Una criatura nacida de noches inquietas.
+25|Una criatura nacida de noches inquietas. Se alimenta de las horas que debiste dormir.
+26|Duerme más de 6.5 horas en una sola noche
+27|Duerme al menos 6.5 horas en una sola noche. Cualquier noche que alcances esa marca derrota al jefe de esa cacería.
+28|El Lobo de Acero
+29|Un lobo forjado de kilómetros.
+30|Ronda las fronteras de cada distancia que has caminado. Muévete lo suficiente y caminarás a su lado. Detente y te quedarás atrás.
+33|Las Fauces Gemelas
+34|La Marcha Incansable
+35|El Terror Acechante
+36|El Monarca Hueco
+37|Los Guardianes Demacrados
+38|El Coro Quebrado
+39|El Titán Hendido
+40|La Corte Triple
+41|El Sabueso de la Encrucijada
+42|El Centinela Trino
+43|El Coloso de la Trinidad
+44|El Rey Mirmidón
+45|Los Errantes Uncidos
+46|Los Ascendentes Encadenados
+47|Los Reyes Atados
+48|El Serafín Partido
+49|El Dios Sonriente
+50|El Espectro del Trineo
+51|Sus campanas suenan en caminos que ya nadie recorre.
+52|Monta un trineo roto a través de la tormenta y recoge los caminos que la gente dejó de andar. Camina cinco mil pasos hoy y las campanas callarán.
+53|Camina más de 5,000 pasos hoy
+54|Camina al menos 5,000 pasos hoy (Apple Health). Cae por sí solo: no hay cacería que iniciar.
+55|La tormenta se quedó con el camino.
+56|El Guardián de la Chimenea
+57|Vigila cada escalera que lleva hacia arriba y hacia afuera.
+58|Se enrosca en la chimenea más alta del pueblo y mantiene las escaleras a oscuras. Sube cuatro tramos hoy y su farol se apagará.
+59|Sube más de 4 tramos hoy
+60|Sube al menos 4 tramos de escaleras hoy (Apple Health). Cae por sí solo: no hay cacería que iniciar.
+61|Las escaleras siguieron a oscuras.
+62|El Juerguista
+63|Tiene una mesa larga, y sus invitados rara vez se van.
+64|Reina al pie de cada escalera, sirviendo razones para tomar el camino fácil. Pasa de largo — cuatro tramos, cualquier día — y la mesa quedará vacía.
+65|Sube más de 4 tramos verificados hoy
+67|Ganó la mesa. Nadie subió las escaleras.
+68|El Guardián de Hierro
+69|El acero recuerda lo que la carne olvida.
+70|Está en el umbral de la forja, y el precio del paso es hierro levantado. Sáltate el trabajo y el portal se sella. Gánatelo y el camino se abre — por hoy.
+71|Entrenamiento verificado (más de 10 min) hoy
+72|Completa hoy al menos 10 minutos de entrenamiento verificado por Apple Health. Cualquier actividad que califique cuenta para derrotar al jefe ese día.
+73|El Caminante de Cristal
+74|Por cada paso que da, te pide uno más.
+75|Un ser de patas largas y cristal pálido que camina delante de ti. Iguala su ritmo hoy y te dejará pasar. Quédate corto y seguirá sin ti.
+76|Alcanza al menos 3,000 pasos hoy (verificados por Apple Health). Cualquier día que llegues a la marca derrota al jefe de ese día.
+77|El Tirano de los Sueños
+78|Gobierna las horas que le das. Dale menos y gobernará menos.
+79|Una figura coronada que cobra cada noche que entregas. El precio de su retirada es el descanso profundo que te debías — al menos siete horas y cuarto.
+80|Duerme al menos 7 horas 15 minutos en una sola noche (verificado por Apple Health). Cualquier noche que cruces la marca derrota al jefe de esa noche.
+81|El Espectro del Maratón
+82|Un fantasma que sigue cada camino que no terminaste.
+83|Un fantasma que sigue cada camino que no terminaste. Solo se desvanece cuando tus pasos duran más que su sombra.
+86|El camino desapareció antes de que reclamaras la distancia.
+87|El Mensajero Ceniciento
+88|Lleva una carta que nunca entregará.
+89|Un mensajero que un camino sin fin volvió ceniza, aún con una carta que nadie leerá. Nunca ha dejado de caminar. Camina más que él en un día y por fin soltará la carta.
+92|El mensajero siguió andando. La carta sigue sellada.
+93|El Jinete Pálido
+94|Va delante de cada camino y espera donde te detienes.
+95|Un jinete sin rostro en un caballo sin aliento. Se adelanta a cada viajero y espera donde se rinde, contando. Camina más que él un día y no tendrá dónde esperar.
+98|El jinete esperó en el lugar donde te detuviste.
+99|El Devorador del Horizonte
+100|Camina hasta el borde del mundo y se lo traga.
+101|Algo inmenso que camina hacia el horizonte y se lo come, kilómetro a kilómetro, para que nadie más llegue. Solo quien camine en un día más de lo que puede tragar recupera el horizonte.
+104|Se comió el horizonte antes de que llegaras.
+105|El Caballero del Horno
+106|Un caballero sellado dentro de una forja viva.
+107|Un caballero sellado dentro de una forja viva. Solo cede ante quienes levantan bajo el fuego y arden durante toda la prueba.
+108|Entrenamiento de fuerza verificado Y más de 150 kcal activas antes de que termine la cacería
+109|Completa un entrenamiento de fuerza verificado y quema al menos 150 kcal de Energía Activa durante las 24 horas de la cacería. Hacen falta las dos condiciones.
+110|La forja se enfrió antes de completar la prueba.
+111|El Diablillo del Sudor
+112|Huye en cuanto empiezas a sudar.
+113|Una criatura pequeña y malvada que vive de las calorías que nunca quemas. No soporta el calor: ponte a sudar y se dispersa como chispas.
+116|El diablillo aguantó todo el día, gordo de fuego sin quemar.
+117|El Glotón de las Brasas
+118|Engorda con cada caloría que dejas sin quemar.
+119|Una bestia encorvada que se traga el fuego que no gastas. Cada hora quieta la alimenta. Quema lo suficiente en un día y su panza se enfría.
+122|El glotón comió todo el día y nunca pasó hambre.
+123|El Guardián del Ardor
+124|Vigila la línea entre el descanso y el esfuerzo.
+125|Un guardián de hierro con un horno por corazón. No deja pasar a nadie que no se haya esforzado de verdad, y solo se aparta ante quien arde durante toda la prueba.
+128|El guardián defendió el portal. Al fuego le faltó un poco.
+129|La Hidra del Horno
+130|Cada caloría que quemas le quita una cabeza.
+131|Una serpiente de tubos de hierro y bocas de horno, enroscada en una fundición en llamas. Cada cabeza exhala el fuego que no gastaste. Quema lo suficiente en un día y todas se apagan.
+134|A la hidra le volvieron a crecer las cabezas antes de acabar el día.
+135|El Devorador del Infierno
+136|Come fuego. Tienes que arder más.
+137|Un demonio hambriento que se traga las llamas enteras. Nada común lo llena. Solo un día de fuego de verdad, quemado por ti, es demasiado caliente para él.
+140|El devorador se tragó el día y siguió con hambre.
+141|El Coloso de las Calorías
+142|Una montaña hecha de cada comida que existió.
+143|Un titán de roca fundida con un sol ardiendo en el pecho, hecho de cada caloría que el mundo dejó sin gastar. No cae con un buen día. Cae con un gran día.
+146|El coloso siguió en pie. Mil doscientas fue demasiado por hoy.
+147|El Coloso Ascendente
+148|Un gigante encadenado sobre la escalera entre la tierra y el cielo.
+149|Un gigante encadenado sobre la escalera entre la tierra y el cielo. Solo se debilita cuando asciendes.
+152|La torre se selló antes de que llegaras a la cima.
+153|El Peregrino Gris
+154|Cruza el mundo en siete días. Sube a su encuentro antes de que pase.
+155|Cada cierto número de días una figura gris cruza el horizonte, y todo a su paso queda en silencio. No se le puede dejar atrás ni apurar — solo encontrarlo, escalón a escalón, durante toda su travesía. Quien sube lo suficiente antes del séptimo día gana lo que lleva el Peregrino: nunca se va con las manos vacías, y nunca premia a los ociosos.
+156|Sube al menos 42 tramos de escaleras verificados (Apple Health) en siete días seguidos. Es acumulativo: cada tramo cuenta. Cae por sí solo en cuanto tus siete días lleguen. El Peregrino siempre deja algo: cada victoria da una reliquia.
+157|El Peregrino cruzó el horizonte y se llevó la semana.
+158|La Forja de los Diez Mil Días
+159|Una forja divina que solo se abre para el martillo que nunca cae.
+160|Completa 40 minutos de entrenamiento verificado en total en dos días seguidos, repartidos como quieras. Cuenta cualquier entrenamiento de Apple Health. Hazlo todo en un día y cae ese mismo día.
+161|El martillo calló. La forja se selló.
+162|El Guardián del Juramento
+163|Vigila las horas que juraste darte.
+164|Una figura silenciosa coronada de velas sin encender. Pesa las noches que dormiste contra las que no. Solo cede cuando la cuenta se inclina a tu favor.
+165|Duerme al menos 7 horas 15 minutos, verificadas, dos noches seguidas. Cae por sí solo la mañana en que entra la segunda noche.
+166|El juramento no se cumplió. El guardián se dio la vuelta.
+167|La Llama Paciente
+168|Una llama tranquila que espera disciplina medida en pasos.
+169|No arde con ruido. No persigue. Espera, y pesa el camino que recorres en dos días. Alcanza su distancia, repartida como quieras, y te calentará la mano.
+171|La llama esperó más de lo que aguantaste.
+172|ENFOQUE
+173|El Marchante sin Marea
+174|No ha dejado de caminar desde que el mundo era joven.
+175|Una figura en movimiento eterno, atada al camino mismo. No se cansa ni frena — para igualarla debes recorrer terreno llano y cuesta arriba durante dos días. Si un día te atrasas, aún puedes alcanzarla al siguiente.
+176|Alcanza 14,000 pasos verificados Y 8 tramos de escaleras en total en dos días seguidos, repartidos como quieras. Haz las dos cosas en un día y cae ese mismo día.
+177|Te quedaste atrás. La marcha siguió sin ti.
+178|El Ascenso sin Sueño
+179|Exige que te gastes de día y te repongas de noche.
+180|Un ascenso sin fin que no solo prueba el esfuerzo sino la recuperación — nadie llega a la cima vacío. Entrena dos días, duerme profundo las dos noches, y el camino se abre. La única prueba que pide una noche de descanso registrada.
+181|La escalera se apagó. Esfuerzo sin descanso, o descanso sin esfuerzo — la subida exige ambos.
+182|El Yunque Inquebrantable
+183|Solo lo mueven quienes suben hasta él.
+184|Un yunque que recibió diez mil golpes y nunca se agrietó. Está en lo alto de una larga subida, y solo responde a quienes la hacen en serio — ocho tramos de escaleras en un solo día, ni uno menos.
+185|Sube al menos 8 tramos de escaleras verificados en un solo día durante la cacería. Un día honesto de subida y el yunque cede.
+186|Faltó subida. El yunque siguió sellado.
+187|Erebus, el Soberano de las Sombras
+188|La oscuridad coronada que espera en la cima.
+189|Un soberano envuelto en sombra viva, en su trono sobre todos los terrores menores de la mazmorra. No prueba una virtud sino dos a la vez — el camino y la subida. Paga su peaje de terreno y escaleras en tres días, y la sombra entregará lo que nada más da: las galas del propio Soberano.
+190|Alcanza 25,500 pasos verificados Y 12 tramos de escaleras en total en tres días seguidos, repartidos como quieras. Haz las dos cosas en un día y cae ese mismo día. La cima de la mazmorra, y la única fuente de la hoja Mítica Nightfall.
+191|A un día le faltó, y con él a toda la subida. La sombra conserva su corona.
+192|El Centinela Hambriento
+193|Ha hecho la larga guardia durante siglos, y tiene hambre de quienes no pueden.
+194|El primer consorte del Soberano hace la guardia que él no quiere hacer por orgullo — noche tras noche, camino tras camino. Respeta a quienes se reponen en la oscuridad cada noche de la guardia. Duerme sus tres noches y recorre su camino, y abrirá las manos.
+195|La guardia se rompió, y el Centinela conservó sus galas.
+196|La Espina del Mundo
+197|La montaña que camina. Crúzala en tres días, al ritmo que quieras.
+198|El segundo consorte del Soberano no es una criatura sino una carga — una montaña de terreno puesta de punta a punta. Recórrela en tres días, al ritmo que quieras, y cederá.
+199|Camina 25,500 pasos verificados en total en tres días seguidos, repartidos como quieras. Basta con el iPhone: no hace falta reloj. Hazlo todo en un día y cae ese mismo día.
+200|Un día quedó en silencio, y la montaña esperó a que empezaras de nuevo.
+201|El Heraldo de Pies Cansados
+202|Lleva un solo mensaje durante toda la semana y nunca descansa.
+203|Un mensajero de botas gastadas con una carta que nadie ha leído. No corre. Sigue caminando, día tras día, hasta que se acaba el sábado. Iguala su camino para entonces y la carta será tuya.
+205|La semana se acabó primero.
+206|El Sabueso de los Hitos
+207|Cuenta cada marca que pasas, toda la semana.
+208|Un sabueso flaco que corre las piedras del camino de domingo a sábado. Ningún día solo lo deja atrás. Sigue pasando marcas toda la semana y se echará a tus pies.
+210|El Caballero Caminante
+211|Un caballero sin caballo que juró cruzar el reino a pie cada semana.
+212|Su armadura es polvo del camino y su juramento es la distancia. Camina a tu lado desde el domingo y solo pide que le sigas el ritmo. Mantenlo hasta el sábado y te entregará su espada.
+214|El Acechador de las Siete Leguas
+215|Cada zancada suya cubre una legua. Tienes siete días para seguirle el paso.
+216|Lleva las botas del viejo cuento y nunca parece tener prisa, pero siempre va delante. Ningún arranque cierra la distancia. Solo una semana de caminar de verdad.
+218|El Camino sin Fin
+219|No es una criatura sino el camino mismo, que se alza para probar a quien lo recorre.
+220|Empieza en tu puerta el domingo y no termina hasta la noche del sábado. Camínalo lo suficiente y el camino por fin dejará de moverse.
+222|El Coloso Séptuple
+223|Un gigante hecho de siete días de distancia. Despierta cada domingo.
+224|Siete soles salen y se ponen sobre sus hombros. No se le vence en un día ni por suerte, solo con siete mil pasos diarios durante una semana entera. Trae la semana y se arrodillará.
+226|El Espectro de la Nana
+227|Arrulla al pueblo hasta dormirlo, y se queda con quienes escuchan.
+228|El Guardián del Pozo Lunar
+229|Vigila el pozo donde la luna va a descansar.
+230|Cada noche la luna baja al viejo pozo y el Guardián gira la llave. Solo lo abre a quienes descansan tan hondo como la luna, cuatro noches en una misma semana.
+231|El Oráculo de las Horas Profundas
+232|Cuenta las horas que duermes y lee en ellas tus días.
+233|Sobre un mar de nubes nocturnas, el Oráculo gira su reloj de arena. Cada hora de sueño real es un grano que sabe leer. Llévale cinco noches completas en una semana y te dirá lo que el mundo despierto no pudo.
+234|La Séptima Noche
+235|Un titán que solo despierta para quienes descansaron todas las noches de la semana.
+236|Siete lunas cruzan sus hombros, una por noche. Duerme hasta que un cazador haya dormido la noche completa bajo las siete. Entonces abre los ojos y se arrodilla.
+237|AGRESOR
+238|RESISTENTE
+239|HECHICERO
+240|Derrotado esta semana. Vuelve a alzarse el domingo.
+241|DERROTADO ESTA SEMANA
+242|Vuelve a alzarse el domingo.
+243|No hay cacería que iniciar. Cae cuando tu semana llegue a {0}.
+244|SIN CACERÍA
+245|Cae por sí solo cuando tu semana llegue a {0}.
+247|Derrotado hoy. Vuelve a alzarse a medianoche.
+248|DERROTADO HOY
+249|Vuelve a alzarse a medianoche.
+250|No hay cacería que iniciar. Cae cuando el día llegue a {0}.
+251|Cae por sí solo cuando el día llegue a {0}.
+252|La cacería diaria ya está completa. Se reinicia a medianoche.
+253|DISPONIBLE MAÑANA
+254|Las cacerías diarias se reinician a medianoche.
+255|El Cazador Navideño
+256|Aspecto
+257|La Cazadora Navideña
+258|Noche de Paz
+259|Fondo
+260|Navidad
+261|Tinta del nombre
+263|El Portal Navideño está abierto
+264|Felices Fiestas{0}
+265|Hasta el 1 de enero, dos jefes navideños se alzan para cada cazador, cada día. Camina
+266|5,000 pasos
+267|para derribar al Espectro del Trineo. Sube
+268|4 tramos
+269|para derribar al Guardián de la Chimenea.
+270|Cazador Navideño
+271|Cazadora Navideña
+272|Tinta Navideña
+273|Cada victoria deja un regalo que aún no tienes. Son tuyos para siempre, aunque el portal se cierre.
+274|Entrar al Portal Navideño
+275|Más tarde
+276|Tinta
+277|Botín navideño
+278|· Tinta del nombre
+279|Ya puedes usarlo desde el Vestuario.
+280|Toca para continuar
+281|OBTENIDO
+282|Botines navideños
+283|Termina el 1 ene
+284|Cada victoria deja uno que aún no tienes. Exclusivos del Portal Navideño, y tuyos cuando se cierre.
+285|No hay cacería que iniciar. Cae por sí solo cuando Apple Health muestre la racha.
+286|Cae por sí solo cuando Apple Health muestre la racha. Su costo sale de la victoria.
+288|BIBLIOTECA
+289|Hay una cacería lista
+290|Un toque toma las dos.
+291|Un toque toma las {0}.
+292|Las notificaciones solo llegan al teléfono.
+293|Llega en 8 segundos. Sal de la app para verla.
+294|Terminó
+295|LIGERO
+296|El rastro del Lobo: lo cazas gratis cada día hasta que las Botas Gastadas del Sendero sean tuyas.
+297|GRATIS — EL RASTRO DEL LOBO
+298|PRIMERA CACERÍA GRATIS
+299|GRATIS — LA DEUDA DE LA PIEDRA
+300|GRATIS — EL REGALO DEL ALTAR
+301|Llega al rango {0} para enfrentar a {1}.
+302|Solo puedes cazar 3 jefes a la vez. Deja uno primero.
+303|Tu primera cacería va por la casa.
+304|La deuda de la piedra está pagada — esta cacería es gratis.
+305|El altar ya pagó esta cacería.
+306|Necesitas {0} almas. Tienes {1}.
+307|PESADO
+308|PORTAL ROJO
+309|El portal se sella detrás de ti. De este no te puedes ir — complétalo y las recompensas se duplican, o deja que se acabe el tiempo y te soltará. No se pide nada más. No se acepta nada menos.
+310|Ahora cazas a {0}.{1}
+311|El portal está sellado desde afuera. Complétalo — o deja que se acabe el tiempo.
+312|Dejaste de cazar a {0}. El rastro sigue mañana.
+313|Dejaste de cazar a {0}.
+314|Capucha Tejida de Sueños
+315|Una capucha hilada con sueño sin interrupciones.
+316|Capa del Sonámbulo
+317|La llevan quienes caminan la línea entre los sueños y el alba.
+318|Colgante de los Despiertos
+319|Pesa con todas las noches de buen descanso. Lo mejor de su tipo — hasta que algo más antiguo se rompa.
+320|Anillo del Juramento
+321|Lo llevan quienes eligieron irse antes de medianoche.
+322|Cáliz del Rechazo
+323|Un cáliz que se carga pero nunca se alza.
+324|Guantes del Rey Sobrio
+325|Manos firmes. Copa vacía. Lo mejor de su tipo — la disciplina hecha objeto.
+326|Cuchilla de Doble Colmillo
+327|Arrancada a la bestia que muerde hacia ambos lados. Un filo para el camino que viene, otro para el que quedó atrás.
+328|Filo de duelista — equipo Slash / Cleave / Crush / Lunge.
+329|La Mirada Doble
+330|Un foco con los dos ojos de la bestia. Mira a la vez por donde viniste y hacia donde vas.
+331|Foco arcano — equipo Arcane Bolt / Immolate / Cataclysm / Siphon.
+332|Bothsight, la Larga Cacería
+333|Encordado con el tendón de la propia bestia. Ningún viajero escapa de un arco que vigila los dos caminos a la vez. Lo mejor de su tipo — hasta que se abra un ojo más agudo.
+334|Ráfaga de explorador — equipo Arrow Volley / Snap Shot / Flame Arrow / Tumble.
+335|Recurvo Colmillo de Sabueso
+336|Tallado de la bestia que nunca perdió el paso. Dispara rápido en movimiento — la flecha que por fin ganó la persecución.
+337|Llamado del Sabueso
+338|Un foco que vibra con el aullido de la jauría. No suelta la presa que nombres.
+339|La Larga Persecución
+340|Encordado para la cacería que no tiene fin. No dispara más rápido — simplemente nunca se cansa, y tú tampoco.
+341|El Edicto del Monarca
+342|Un decreto que el rey hueco nunca revocó. Pronúncialo y hasta el aire obedece al trono.
+343|Perforacoronas
+344|Una ballesta larga que derriba lo que no se arrodilla. Un virote, un trono — ha destronado reyes desde el pie de la escalera.
+345|La Corona Hueca
+346|La corona sale fría y sin peso — todo el pensamiento helado que la llenaba ahora afila el tuyo. Lo mejor de su tipo, hasta que caiga un trono de rango A.
+347|Vigilia del Guardián
+348|Placas gastadas por una guardia que nunca acabó. Aún vigila el camino largo y la escalera alta.
+349|Pisadas del Escalador
+350|Suelas gastadas por mil tramos. Nunca se han devuelto en un descanso.
+351|Diadema Famélica
+352|Manto Demacrado
+353|Raído y estrellado, cubre los hombros de quienes caminan lejos y suben más.
+354|Vestidura del Maestro del Coro
+355|Cosida con el silencio entre dos voces. Mientras la llevas, la canción se dobla a tu pensamiento. Lo mejor de su tipo, hasta que caiga un himno de rango A.
+356|Corona Discordante
+357|Dos notas que nunca deberían sonar juntas, fundidas en un solo acorde frío. Aclara la mente ahogando todo lo demás.
+358|Guantes Quebrados
+359|Guanteletes que aprendieron a tensar y soltar a un ritmo que solo el Coro llevaba. Ahora tu puntería lleva el compás.
+360|Zancadas de la Antífona
+361|Una bota guarda la oscuridad llana, la otra la escalera — llamada y respuesta, paso a paso, hasta que acabe la canción.
+362|Vestiduras del Veredicto Final
+363|Túnicas del asiento que habla al último. Tres cortes pueden discutir — el veredicto ya está cosido en el dobladillo.
+364|Guantes del Cazacortes
+365|Sello de la Corte Triple
+366|Un sello de jade partido en tres y vuelto a unir. Ninguna mano sola lleva un veredicto — pero tres juntas pueden con todo.
+367|Arnés del Guardacaminos
+368|Quitado a la columna que nunca descansa. Carga el peso para que el caminante siga — kilómetro tras kilómetro.
+369|Capucha de los Hitos
+370|Una capucha gris de camino que mantiene la vista en la próxima marca, nunca en lo que quedó atrás.
+371|Guantes del Camino Largo
+372|Suaves tras dos días de marcha. Las manos dejan de preguntar cuándo acaba el camino.
+373|Grebas del Líder de la Manada
+374|El lobo no se detiene.
+375|Manto del Alfa
+376|Manto de quien dirige la cacería.
+377|Botas Gastadas del Sendero
+378|Cada paso cuenta. Estas han contado miles. Lo mejor de su tipo — hasta que el sendero siga.
+379|Manta del Desvelo
+380|La aprietan quienes temen las horas oscuras. Es delgada, pero te sostiene cuando el sueño no llega.
+381|Sello Somnoliento
+382|Un anillo simple con la media luna grabada. Lo llevan quienes aún aprenden cuándo descansar.
+383|Ficha de Sobriedad
+384|Un medallón gastado que pasó por círculos de templanza. Lleva grabado: UN DÍA A LA VEZ.
+385|Pasos Firmes
+386|Botas de cuero agrietado, con las suelas blandas de mil noches sobrias de vuelta a casa.
+387|Capucha del Cachorro
+388|La capucha maltrecha de un cazador joven que aún busca su lugar en la manada. El pelaje es irregular, pero el espíritu es feroz.
+389|Abrigo del Rastreador
+390|Una capa curtida que ganan quienes siguen el rastro antes de unirse a la presa del alfa.
+391|Vendas de Agarre de Hierro
+392|Vendas de cuero endurecidas por polvo de hierro y esfuerzo repetido.
+393|Cinturón de Cadena del Guardián
+394|Un tramo corto de cadena de prisión que llevan quienes dejaron de huir del trabajo.
+395|Espada de Práctica Oxidada
+396|Una hoja sin filo que pesa más cuando vuelven las excusas.
+397|Coraza del Guardián
+398|Una coraza pesada marcada por el peso de las series completadas.
+399|Espada del Juramento del Titán
+400|Una hoja que pesa más cuando se rompe el juramento. Lo mejor de su tipo para un estilo de disciplina.
+401|Cordones del Caminante
+402|Enhebrados con el ritmo tranquilo de los caminos largos.
+403|Banda Paso de Cristal
+404|Una banda transparente que aprieta cuando se ignora el camino.
+405|Abrigo de Esquirlas
+406|Un abrigo rasgado que brilla con fragmentos de caminos ya cruzados.
+407|Botas del Sendero de Cristal
+408|Botas que no dejan más huella que la distancia.
+409|Anillo del Paso al Horizonte
+410|Un anillo que apunta al siguiente paso antes de que la mente se resista. Lo mejor de su tipo para un estilo de movimiento.
+411|Hilo Silencioso
+412|Una hebra fina sacada del borde del sueño.
+413|Lente de Luna
+414|Una lente pálida que atenúa el ruido del mundo despierto.
+415|Capa de la Noche Callada
+416|Una capa suave que pesa más cuando se retrasa el descanso.
+417|Antifaz del Tirano
+418|Un antifaz oscuro que silencia el mundo antes de empezar a recuperarte.
+419|Corona del Descanso Profundo
+420|Una corona que solo llevan quienes aprendieron que recuperarse no es debilidad. Lo mejor de su tipo para un estilo de recuperación.
+421|Pisadas de la Cima
+422|Botas de quienes suben hasta que el aire se vuelve delgado.
+423|Grebas de la Escalera
+424|Grebas reforzadas con piedra que recuerdan cada paso hacia arriba.
+425|Banda del Portal Superior
+426|Un anillo estrecho grabado con el juramento de quienes se niegan a bajar.
+427|Colgante de la Piedra Angular
+428|Un colgante tallado de la primera piedra del portal más alto de la torre.
+429|Manto del Camino Gastado
+430|Un manto gastado por el viaje, de quienes se negaron a dejar de moverse.
+431|Vendas de la Milla Fantasma
+432|Vendas que dejaron corredores que cruzaron caminos que ningún mapa recuerda.
+433|Sello del Caminante
+434|Un anillo de viajeros que midieron la disciplina en kilómetros, no en momentos.
+435|Espada de los Diez Mil Pasos
+436|Una hoja que solo se afila cuando su dueño se ha ganado el camino.
+437|Grebas del Camino Interminable
+438|Armadura de piernas de los pocos que caminaron hasta que el horizonte se inclinó. Lo mejor de su tipo para un estilo de resistencia.
+439|Guanteletes de Brasa
+440|Guantes ennegrecidos por el humo de la forja, hechos para aguantar cuando sube el calor.
+441|Quijotes del Horno
+442|Quijotes templados por cada paso sobre el suelo del horno.
+443|Arnés de Ceniza
+444|Un arnés chamuscado de retadores que se negaron a dejar la forja.
+445|Espada de Guerra del Horno
+446|Una hoja sacada del horno antes de que el metal dejara de gritar.
+447|Capa del Monarca Ceniciento
+448|Un manto real tejido de ceniza fría y voluntad de soportar la llama. Lo mejor de su tipo para un estilo de forja.
+449|Corona del Ascendente
+450|Una corona solo para quienes llegaron a la cima mientras otros se devolvían. Lo mejor de su tipo para un estilo de ascenso.
+451|Vendas Negras de la Forja
+452|Vendas empapadas del hollín de mil golpes silenciosos. El cuero recuerda el ritmo.
+453|Diadema del Yunque Ardiente
+454|Una banda de acero oscuro aún tibia del yunque. Se aprieta con cada golpe sin respuesta.
+455|Banda Paso de Carbón
+456|Un anillo de hierro marcado con el hollín de diez mil días. El herrero que lo llevaba nunca faltó.
+457|Mazo de la Caída del Martillo
+458|Un mazo a dos manos cuya cabeza es el yunque roto de una forja que duró una generación. Cada golpe es un juramento.
+459|Guanteletes de los Diez Mil Días
+460|Forjados durante la vida de un herrero que nunca faltó un día al fuelle. Lo mejor de su tipo — la disciplina hecha acero.
+461|Amuleto del Guardavelas
+462|Un pequeño colgante con una mecha sin encender en el centro. Vibra apenas las noches en que cumples tu palabra.
+463|Guantes del Vigía Nocturno
+464|Guantes suaves cosidos para quienes cuentan las horas oscuras y se quedan.
+465|Manto de las Horas Guardadas
+466|Una capa pesada tejida con el gris de noches sin romper. Abriga más cuanto más dura la cuenta.
+467|Anillo del Juramento Intacto
+468|Una banda de plata con las siete marcas de una semana cumplida. El metal no se opaca para quien no rompe la cadena.
+469|Amuleto de la Palabra Cumplida
+470|Un colgante tallado de una sola piedra oscura, con el sello del propio guardián. Lo mejor de su tipo — solo para quienes duraron más que el vigía.
+471|Botas Paso de Brasa
+472|Suelas que gastó un peregrino caminando hacia algo tranquilo durante diez mil días.
+473|Sello de la Llama en Espera
+474|Un anillo con una piedrita que se calienta cuando te acercas a la cuenta y se enfría cuando no.
+475|Vendas de Carbón del Peregrino
+476|Vendas oscurecidas por el carbón del último fuego de cada noche. Las manos bajo ellas aprendieron a esperar.
+477|Botas del Largo Camino
+478|Botas pesadas de una peregrina que llegó al final de cada camino que emprendió. No miden la prisa, solo el regreso.
+479|Libro de Brasas de la Llama Paciente
+480|Una pequeña brasa en un marco de obsidiana, grabado con cada día en que llegaste a la cuenta. Lo mejor de su tipo — la llama lleva el libro para que tú no tengas que hacerlo.
+481|Nightfall, Hoja del Soberano de las Sombras
+482|Forjada del propio eclipse, su filo cae dos veces — una a través de la luz y otra a través de la sombra que la sigue. La única hoja Mítica que existe. Lo mejor de su tipo, y más allá.
+483|Eclipse: tu golpe insignia pega dos veces.
+484|Reverie, Bastón de la Corte Soñadora
+485|Tallado del poste de la cama del trono que la Corona nunca usó. Lanza con el peso de cada sueño que rechazó — y son legión. El primer foco Mítico que existe.
+486|Caída del Sueño: tu hechizo insignia pega dos veces.
+487|Vigil, Arco de la Guardia sin Sueño
+488|Encordado con el último hilo de la guardia que nunca acabó. No se cansa, no parpadea, y cuando por fin descansas — hace guardia. El primer arco Mítico que existe.
+489|Doble Disparo: tu flecha insignia pega dos veces.
+490|Caparazón del Guardia
+491|Láminas curtidas en las murallas durante mil noches honestas. Armadura de incursión para el explorador que hace la guardia.
+492|Guantes de la Tercera Noche
+493|La primera noche tiemblan las manos. La segunda se calman. La tercera, no fallan. Forjados para tensar el arco.
+494|Zancadas de la Marcha Despierta
+495|Botas que aprendieron la diferencia entre marchar por disciplina y marchar por locura. Hechas para el paso del explorador.
+496|Diadema del Sueño Lúcido
+497|La usaban para dormir los magos de la corte que soñaban a propósito. Siete horas bajo ella valen una biblioteca. Lo mejor de su tipo para el mago.
+498|Sudario de la Corte Soñadora
+499|La corte dormía por turnos para que el reino nunca tuviera que hacerlo. Esta es la tela que los cubría. Lo mejor de su tipo para el mago.
+500|Colgante de la Séptima Hora
+501|Suena una vez, suave, en la séptima hora de sueño real — la hora que la Corona nunca alcanzó. Lo mejor de su tipo para el mago.
+502|Corona de la Noche Eterna
+503|La corona del Soberano de las Sombras, con una gema que se bebe el alba. Lo mejor de su tipo.
+504|Manto del Soberano de las Sombras
+505|Un manto regio de placas de obsidiana y sombra rasgada, solo para quien gobierna la cima. Lo mejor de su tipo.
+506|Grebas del Trono Umbrío
+507|Grebas talladas del trono del ocaso sin fin, con vetas de oro y envueltas en sombra. Lo mejor de su tipo.
+508|Zancadas del Camino sin Marea
+509|Botas que han durado más que todos los caminos. Lo mejor de su tipo — llevan más lejos a quien descansa.
+510|Manto de la Larga Vigilia
+511|Una capa de viaje gastada tanto por la distancia como por el descanso profundo. Lo mejor de su tipo.
+512|Banda del Guardacaminos
+513|Una banda sencilla para quienes cumplen el camino largo y la noche larga.
+514|Placas de Reposo del Errante
+515|Quijotes ligeros para caminar todo el día y tibios para descansar toda la noche.
+516|Amuleto de la Escalera sin Fin
+517|Un colgante con forma de escalera sin cima. Lo mejor de su tipo — sube mientras descansas.
+518|Anillo de la Vigilia Celeste
+519|Un anillo para quienes suben hacia el alba y aun así duermen antes de ella. Lo mejor de su tipo.
+520|Corona Nocturna del Ascenso
+521|Una diadema para el escalador sin sueño — solo superada por la Corona de la Noche Eterna.
+522|Capa Gastada del Ascenso
+523|Una capa deshilachada por mil escaleras y doblada durante mil noches.
+524|Duskforge, Veredicto del Yunque
+525|Una gran espada forjada con trabajo y descanso por igual. La segunda arma más fuerte del mundo — y la única que rivaliza con Nightfall.
+526|Un filo implacable — equipo Cleave / Oathstrike / Immolate.
+527|Aetherspire, el Conducto
+528|Un gran bastón coronado de luz de estrellas enjaulada. No corta — deshace. La respuesta del arcanista a la espada.
+529|Maestría arcana — equipo Arcane Bolt / Force Wave / Shatter Hex / Siphon.
+530|Wraithwind, la Cacería Lejana
+531|Un arco recurvo encordado con viento capturado. Sus flechas hallan el hueco que ninguna armadura cierra. Muerte, a distancia.
+532|Ráfaga de explorador — equipo Arrow Volley / Snap Shot / Flame Arrow / Tumble.
+533|Sello del Segundo Despertado
+534|Tomado de la mano del Primer Despertado. Llevaba tiempo esperando a un segundo.
+535|El Yelmo del Guardián del Portal
+536|El Guardián del Portal
+537|El gran yelmo del caballero que guarda el primer portal. Dos luces rojas aún arden tras la visera.
+538|Guanteletes del Guardaforja
+539|Guanteletes que aprietan el martillo de día y descansan abiertos de noche. Lo mejor de su tipo.
+540|Coraza del Yunque en Reposo
+541|Placas pesadas hechas para el trabajo y forradas para el descanso — solo superadas por el Manto del Soberano.
+542|Amuleto del Guardabrasas
+543|Un carbón tibio que se lleva cerca — para las ganas de entrenar y la calma de dormir.
+544|Galas del Soberano
+547|Vigilia Despierta
+550|Coro Quebrado
+559|La Guardia sin Sueño
+562|La Corte Soñadora
+564|Común
+565|Rara
+566|Ultrarrara
+567|Megarrara
+568|Una cacería
+569|Duelo ganado contra {0}
+570|Duelo perdido contra {0}
+571|Duelo ganado
+572|Duelo perdido
+573|Recompensa de duelo verificado
+574|Apuesta de duelo verificado
+575|Racha de días
+576|Regalo del desarrollador
+577|Piso {0} recuperado
+578|Recompensa del Ascenso
+579|Regalo del Primer Despertado
+580|Reliquia comprada
+581|Repuestos vendidos
+582|Reliquia vendida
+583|Mejora reembolsada
+584|Reliquia mejorada
+585|Regalo del Fundador
+586|Gracias por probar Awakened
+587|Bono de mercader
+590|Derrotaste a {0}
+591|Jefe derrotado
+592|Enfrentaste a {0}
+593|Enfrentar jefe
+594|Entrada diaria
+595|Bono diario
+596|Almas iniciales
+597|Regalo de bienvenida
+598|Costo cooperativo devuelto
+599|Costo de entrada cooperativa
+600|Cacería cooperativa
+601|Completaste {0}
+602|Mazmorra cooperativa completada
+603|Mazmorra cooperativa
+604|Almas ganadas
+~Walk {0}+ steps in a single day|Camina más de {0} pasos en un solo día
+~Walk at least {0} steps in a single day. Any day you hit the threshold defeats the boss for that hunt.|Camina al menos {0} pasos en un solo día. Cualquier día que llegues a la marca derrota al jefe de esa cacería.
+~Walk {0}+ verified steps before the hunt expires|Camina más de {0} pasos verificados antes de que termine la cacería
+~Walk at least {0} Apple Health verified steps during the 24-hour hunt window. Any device-local day inside the window that reaches the threshold defeats the boss.|Camina al menos {0} pasos verificados por Apple Health durante las 24 horas de la cacería. Cualquier día dentro de ese plazo que llegue a la marca derrota al jefe.
+~Burn {0} active calories in a day|Quema {0} calorías activas en un día
+~Burn at least {0} active calories (Apple Health Active Energy) in the hunt. Any movement counts: a walk, a workout, a busy day. Calories typed into Apple Health by hand do not count.|Quema al menos {0} calorías activas (Energía Activa de Apple Health) durante la cacería. Cuenta cualquier movimiento: una caminata, un entrenamiento, un día activo. Las calorías escritas a mano en Apple Health no cuentan.
+~Climb {0}+ verified flights before the hunt expires|Sube más de {0} tramos verificados antes de que termine la cacería
+~Climb at least {0} verified flights of stairs (Apple Health) during the 24-hour hunt window. Cumulative — every flight counts.|Sube al menos {0} tramos de escaleras verificados (Apple Health) durante las 24 horas de la cacería. Es acumulativo: cada tramo cuenta.
+~Walk {0} verified steps in total over two days in a row, split any way you like. Do it all in one day and it falls that day.|Camina {0} pasos verificados en total en dos días seguidos, repartidos como quieras. Hazlo todo en un día y cae ese mismo día.
+~Walk {0} verified steps between Sunday and Saturday (the week resets Sunday 12:00 AM Pacific). There is no hunt to start: it falls on its own the moment your week gets there, once a week.|Camina {0} pasos verificados de domingo a sábado (la semana se reinicia el domingo a las 12:00 AM, hora del Pacífico). No hay cacería que iniciar: cae por sí solo en cuanto tu semana llegue, una vez por semana.

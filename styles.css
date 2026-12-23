@@ -40291,3 +40291,10 @@ html.v4 #hunt-row.hunt-row--idle .hunt-row-idle-text b{font-weight:700;color:#f5
 .bgfx--full .bgfx-art { position: absolute; inset: 0; background: center / 100% 100% no-repeat;
   -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 12%, #000 88%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 12%, #000 88%, transparent 100%); }
 .bgfx--full .bgfx-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,10,23,.3) 0%, rgba(10,10,23,0) 14%, rgba(10,10,23,0) 56%, rgba(10,10,23,.72) 76%, #0a0a17 92%); }
+
+/* W1588 — the language row in Settings, and the words that live in the stylesheet */
+.settings-v2 .settings-lang-row { padding: 14px 16px; }
+.settings-v2 #settings-lang .settings-v2-seg-item.is-on { color: #f5f3fb; background: rgba(255,255,255,.12); }
+html[lang=es] .pkb.pkb2.pkb2--duo .pkb-plate.duo.walled .pkb2-bname::after { content: "PROTEGIDO"; }
+html[lang=es] .bcard-cond { font-size: 13px; line-height: 1.25; }
+html[lang=es] .pkb-plate.duo.archi-locked .pkb2-bname::after { content: 'FIJADA'; }

@@ -72,6 +72,7 @@ for js in $SCRIPTS; do
   mkdir -p "www/$(dirname "$js")"
   cp "$js" "www/$js"
 done
+cp lang/es.js www/lang/   # W1588 — lang.js loads it only when the hunter plays in Spanish
 cp avatar-*.png www/
 cp icon-192.png icon-512.png www/
 # W565 — splash-screen logo. index.html's .splash-logo-img references

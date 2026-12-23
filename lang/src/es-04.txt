@@ -1,0 +1,741 @@
+1928|El {0} Despertado
+1939|Eres el {0} Despertado.
+1960|Recupéralas. Esta vez, cúmplelas.
+1961|Quédate tu título. El mío era dorado por fuera.
+1962|Le diré que vas en camino.
+1963|Piso {0} · Hito
+1964|Jefe derrotado
+1965|Pisos {0}–{1}{2}
+1966|Conquistado
+1967|Su poder
+1968|No dijo nada.
+1969|· sigue: {0}
+1970|Impecable
+1971|Piso 100 — El Primer Despertado
+1972|, Desatado
+1973|El Desatado se estremece…
+1974|La Cima · Piso 100
+1975|— El Primer Despertado
+1976|Día {0}
+1977|El Ascenso · 100 de 100
+1978|Piso
+1979|Tiempo hasta la cima · {0}
+1980|{0} hasta la cima
+1981|Pisos
+1982|Día
+1983|La Cima · Tuya
+1984|El Ascenso · Completo
+1985|El Salón de los Despertados
+1986|ENTRAR AL SALÓN
+1987|· el {0} Despertado
+1988|↗ Compartir la cima
+1989|Primer
+1990|Segundo
+1991|Tercer
+1992|Cuarto
+1993|Quinto
+1994|Sexto
+1995|Séptimo
+1996|Octavo
+1997|Noveno
+1998|Décimo
+1999|Undécimo
+2000|Duodécimo
+2001|Decimotercer
+2002|Decimocuarto
+2003|Decimoquinto
+2004|Decimosexto
+2005|Decimoséptimo
+2006|Decimoctavo
+2007|Decimonoveno
+2008|Vigésimo
+2009|Ningún cazador lo había logrado.
+2010|Solo {0} cazadores lo han logrado.
+2011|El {0} Despertado
+2012|es el {0} Despertado
+2013|Completó el piso 100 del Ascenso. {0}
+2014|Continuar
+2015|PRIMERO
+2016|TU LUGAR
+2017|Completa el Piso {0} para entrar.
+2018|VOLVER A LA TORRE
+2019|El piso
+2020|IMPECABLE
+2021|{0}{1} POR HOY
+2022|ASCENDIDO
+2023|La cima es tuya
+2024|El Piso {0}{1} está abierto
+2025|TÍTULO NUEVO
+2026|DEFINITIVA NUEVA
+2027|ALMAS RECUPERADAS
+2028|QUEDAN {0} HOY
+2029|Nada cuenta
+2030|EXHIBICIÓN
+2031|LA TORRE RESPONDE A LA FUERZA
+2032|El Guardián de Hierro custodia una espada.
+2033|LO QUE TE VENCIÓ
+2034|de daño, turno {0}
+2035|SIGUIENTE PISO · {0}
+2036|SALIR DEL ASCENSO
+2037|INTENTAR DE NUEVO
+2038|{0}Comparte esta victoria
+2039|COMPLETADO
+2040|Color del título
+2041|COLOR DEL TÍTULO
+2042|Llamas{0}
+2043|EN USO
+2044|PISO {0} / {1}
+2045|VICTORIAS {0} / {1}
+2046|Títulos
+2047|‹ Volver a tu tarjeta
+2048|‹ Volver a la Torre
+2049|¿Abandonar este combate? Cuenta como derrota.
+2050|Vence el piso {0} para desbloquear Llamas.
+2051|Se desbloquea en el piso {0}.
+2052|La Arena Está Sellada
+2053|Los duelos clasificatorios abren cuando suficientes rivales hayan
+2054|despertado
+2055|— la Arena aún está reuniendo cazadores.
+2056|Hasta entonces, la Torre es donde entrenan las leyendas:
+2057|sube el Ascenso
+2062|AVISA SU OBJETIVO
+2063|Avisa a quién va a atacar. Pasada la mitad, los golpes pesados llegan más rápido.
+2064|CUBIERTO
+2065|ESQUIVA
+2066|COBERTURA
+2067|ROTURA
+2068|CIEGO
+2069|ATADURA
+2070|ROTO
+2071|FURIA
+2072|ATURDIDO
+2073|SOLO
+2074|TÓNICO
+2075|Comida
+2076|Cura 15%
+2077|Poción Curativa
+2078|Cura 35%
+2079|Poción
+2080|Tónico de Ataque
+2081|Tónico
+2082|Tónico de Guardia
+2083|Reanimar
+2084|Levanta a tu aliado con 30%
+2085|Restauración Total
+2086|Cura toda la vida
+2087|Restaurar
+2088|Reanimación Total
+2089|Levanta a tu aliado con toda la vida
+2090|Reanimación
+2091|Tu poder es {0}. {1}
+2092|DEMASIADO FUERTE PARA TI
+2093|POR DEBAJO DE LO RECOMENDADO
+2094|Las parejas tan por debajo de {0} casi nunca ganan.
+2095|Por debajo de {0}, la mayoría de las parejas pierde sin Restauración Total y Reanimación Total.
+2096|Comprar {0}, {1} almas
+2097|TIENDA
+2098|· SUMINISTROS
+2099|‹ Atrás
+2100|Sacar {0}
+2101|Llevar {0}
+2102|PORTAL {0}
+2103|COMPRAR SUMINISTROS {0}
+2104|Peaje: {0} almas
+2105|, se gastan ganes o pierdas.
+2106|Si los dos caen, se pierde todo lo que quede en tu bolsa.
+2107|Si ganan, lo que no usaste vuelve a casa.
+2108|ENTRAR AL PORTAL {0}
+2109|{0} te espera ·
+2110|Aún no hay suministros.
+2111|Tu poder es {0}
+2112|, {0} de los {1} para los que está hecho este jefe.{2}
+2113|Las parejas tan por debajo casi nunca ganan.
+2114|Necesitas {0} almas para el peaje.
+2117|PORTALES COOPERATIVOS
+2118|TABLA{0}
+2119|PODER
+2120|VICTORIAS
+2121|REC {0}
+2122|VOLVER AL COMBATE {0}
+2123|INVITAR A UN AMIGO {0}
+2124|TIENDA DE SUMINISTROS
+2125|SIGUE
+2126|Aún no hay amigos.
+2127|En línea
+2128|Necesita la actualización
+2129|Ninguno de tus amigos ha entrado últimamente.
+2130|EN LA APP AHORA
+2131|AMIGOS
+2132|· INVITAR A UN AMIGO
+2133|Solo puedes entrar con un amigo.
+2134|Ese cazador no está disponible.
+2135|Uno de ustedes aún no ha llegado a este portal.
+2136|Ese cazador ya está en un combate.
+2137|Primero necesita la última actualización.
+2138|Ya estás en un combate.
+2139|Espera un momento e inténtalo de nuevo.
+2140|Inicia sesión para luchar con un amigo.
+2141|Esa invitación terminó.
+2142|Ese combate ya está lleno.
+2143|No se pudo llegar al portal. Revisa tu conexión e inténtalo de nuevo.
+2144|Tu aliado
+2145|· SALA
+2146|CANCELAR
+2147|CANCELAR INVITACIÓN
+2148|Entrando con {0}…
+2149|Enviando tu invitación…
+2150|El combate empieza cuando entre al portal.
+2151|Invitación enviada a {0}
+2152|PREPARANDO
+2153|Invitación abierta
+2154|Tu amigo
+2155|Se abandonó el combate.
+2156|La invitación terminó.
+2157|Un amigo
+2158|{0} te invita al Portal {1}
+2159|{0} te invita
+2160|PORTAL {0} · {1}
+2161|UNIRME
+2162|Ahora no
+2163|Se acabó el tiempo de la invitación.
+2164|No se pudo cargar la tabla.
+2165|Aún no hay parejas.
+2166|PAREJA
+2167|PORTAL
+2168|RONDAS
+2169|TABLA
+2170|· MEJOR PORTAL, MENOS RONDAS
+2171|Aliado
+2172|Engendro
+2173|Ustedes dos
+2174|CAÍDO {0}
+2175|OBJETIVO
+2176|Enlace
+2177|ENLACE
+2178|Fase
+2179|Desatar {0}
+2180|ATURDIDO
+2181|Cubrir
+2182|Aguantar
+2183|Golpe de Enlace
+2184|Fuera
+2185|Caído · {0}{1} para levantarlo
+2186|Ausente · juega la IA
+2187|Fijado: {0}
+2188|Eligió {0}
+2189|Eligiendo…
+2190|PORTAL {0} · RONDA {1}
+2191|Objeto
+2192|Bolsa
+2193|Para {0}
+2194|Atraer al jefe
+2195|Lo eligen los dos. Un solo golpe.
+2196|Tu Oleada está llena.
+2197|De la bolsa
+2198|Usar en
+2199|USAR EN
+2200|Objetivo
+2201|‹ Movimientos
+2202|FIJADO
+2203|Los dos listos.
+2204|Listo. Esperando a {0}…
+2205|Estás fuera.
+2206|Caíste. {0} puede levantarte.
+2207|Levántalo con algo de tu bolsa.
+2208|Ahora estás solo.
+2209|El Enlace está lleno. Golpeen juntos.
+2210|Tu Oleada está llena. Desata {0}.
+2211|ESQUIVADO
+2212|El Enlace está lleno.
+2213|Enlace {0}{1}.
+2214|GOLPE DE ENLACE
+2215|Golpe de Enlace: {0}
+2216|{0}{1} para el Golpe de Enlace.
+2217|Atraes a
+2218|ATAQUE ARRIBA
+2219|GUARDIA ARRIBA
+2220|Usas
+2221|LEVANTADO
+2222|Levantas a
+2223|ARMADURA ROTA
+2224|CON ARMADURA
+2225|La armadura se rompe{0}
+2226|ENGENDRO
+2227|{0} llama a un Engendro.
+2228|La Condena cae sobre {0}{1}.
+2229|CONDENA BLOQUEADA
+2230|{0} detiene la Condena.
+2231|La Condena se desvanece.
+2232|Cae en {0}.
+2233|FASE {0}
+2234|RECHAZADO
+2235|TORMENTA
+2236|La tormenta
+2237|REFLEJADO
+2238|La atadura: {0} comparte{1}.
+2239|Levántalo.
+2240|El portal resiste.
+2241|MÍTICO
+2242|S · ULTRARRARA
+2243|SOMBRA MÍTICA · +{0}%
+2244|FONDO DE TARJETA
+2245|TÍTULO GANADO
+2246|BOTINES
+2247|VICTORIA {0}
+2248|Esta victoria no dejó botín.
+2249|{0}{1} EN CADA VICTORIA
+2250|Yelmo
+2251|Su sombra · +{0}%
+2252|Una reliquia S
+2253|Su fondo de tarjeta
+2254|Título: {0}
+2255|GANADO
+2256|{0} / {1} VICTORIAS
+2257|CONTINUAR {0}
+2258|El portal resiste
+2259|ALMAS
+2260|Vuelve contigo:
+2261|Perdido en el portal:
+2263|Cae el Portal
+2264|Estocada del Guardián
+2265|Portazo
+2266|Avisa su objetivo
+2268|Diamante
+2269|Platino
+2270|Oro
+2271|Plata
+2272|Bronce
+2273|Emblema de rango Bronce
+2274|Emblema de rango Plata
+2275|Emblema de rango Oro
+2276|Emblema de rango Platino
+2277|Emblema de rango Diamante
+2278|Emblema de rango Maestro
+2279|Emblema de rango Despertado
+2280|No se encontró ese código de duelo.
+2281|Ese duelo ya está lleno.
+2282|Ese duelo ya terminó.
+2283|No puedes batirte en duelo contigo.
+2284|Inicia sesión para batirte en duelo.
+2285|Intenta crearlo de nuevo.
+2286|No se pudo llegar al duelo. Revisa tu conexión e inténtalo de nuevo.
+2287|Inicia sesión para retar a un amigo.
+2288|Pronto habrá clasificatorias
+2289|clasificatorios
+2290|combates contra un cazador de IA de tu rango, así tu ELO sigue moviéndose.
+2291|{0}Entrena con un Eco
+2292|Entendido
+2293|Último día
+2294|Temporada {0}
+2295|Racha de {0}
+2296|Forma reciente
+2297|Historial
+2298|Entrenar con un Eco
+2299|Clasificatorio
+2300|Entrar
+2301|Buscar combate
+2302|{0} Pronto
+2303|Amistoso
+2304|Clasificación
+2305|Historial de combates
+2306|LA
+2307|ARENA
+2308|No se pudo cargar tu posición.
+2309|Toca para reintentar
+2310|Sin rango
+2311|Demuestra tu nivel
+2312|Colocación {0} / {1}
+2313|Gana tus combates de colocación para obtener un rango.
+2314|Tu rango queda oculto hasta que termines la colocación.
+2315|ELO máximo
+2316|Rango global
+2317|ELO actual
+2319|{0} para
+2320|Global
+2321|PvP CLASIFICATORIO
+2322|La Arena
+2323|En tiempo real, con el servidor de juez.
+2324|BATALLA DE ECO
+2325|DUELO CLASIFICATORIO
+2326|Invocando un Eco
+2327|cuenta para tu rango
+2328|RETAR A UN AMIGO
+2329|Duelo amistoso
+2330|Toca para copiar
+2331|COMPARTE ESTE CÓDIGO
+2332|Copiar código
+2333|Esperando a que se una tu rival…
+2334|ESCRIBE EL CÓDIGO
+2335|Crear un código
+2336|Compártelo — el primero en unirse es tu rival
+2337|O ESCRIBE UN CÓDIGO
+2338|Unirme
+2339|Colocación {0}/{1}
+2340|Gana tu rango
+2341|Volver a la Arena
+2342|La Clasificación
+2343|La Clasificación Espera
+2344|Reclama la cima
+2345|Aún no hay cazadores con rango. Gana tus combates de colocación y los puestos serán tuyos.
+2346|Aún no hay duelos. Busca un combate para empezar tu historial.
+2347|BOT
+2348|Clasificatorio
+2349|Amistoso
+2350|Victoria
+2351|Empate
+2352|Derrota
+2353|TU HISTORIAL
+2354|Tus duelos recientes.
+2355|Inicia sesión primero
+2356|No hay Eco por ahora
+2357|Solo puedes entrenar con el Eco de un amigo aceptado.
+2358|Este cazador debe abrir primero la última versión de la app.
+2359|No se encontró a ese cazador.
+2360|No se pudo llegar al Eco. Revisa tu conexión e inténtalo de nuevo.
+2361|Aún no hay amigos
+2362|amistoso
+2363|ECO AMISTOSO
+2364|Escribe el código que te compartió tu amigo.
+2365|¡Copiado!
+2366|+{0} sombras
+2367|Golpea primero
+2368|Arma
+2369|Especial
+2370|DUELO CLASIFICATORIO
+2371|CLASIFICATORIO
+2372|Empieza el duelo. Elige tu movimiento.
+2373|Tu turno
+2374|Bajas a
+2375|Te unes a
+2376|Asciendes a
+2377|“La clasificación prueba a todos los que suben. Afirma el paso — y vuelve a subir.”
+2378|“Estás en lo más alto. Muy pocos cazadores llegan a llamarse Despertados.”
+2379|“Quien demuestra su valor sube más alto. La clasificación cede ante tu voluntad.”
+2380|Nuevo ELO
+2381|Bajada
+2382|Subida
+2383|Vencido
+2384|Toca en cualquier parte para continuar
+2385|Reclama tu lugar
+2386|Final
+2387|Tu puntuación
+2388|desde {0}
+2389|Llegaste a lo más alto
+2390|Racha de victorias
+2391|Estuviste fuera demasiado tiempo
+2392|Dejaste el combate
+2393|Por delante
+2394|Empatados tras
+2395|Ganaste en
+2396|Perdiste en
+2397|Eco
+2398|ENTRENAR OTRA VEZ
+2399|Listo
+2400|DAÑO CAUSADO
+2401|GOLPE MÁS GRANDE
+2402|VIDA RESTANTE
+2403|TABLAS
+2404|Empate exacto al sonar la campana.
+2405|Abandonaste el duelo.
+2406|Perdiste la conexión.
+2407|Superaste a {0} hasta el último segundo.
+2408|Venciste a {0}. Ganado, no regalado.
+2409|{0} te venció. Vuelve con más filo.
+2410|Arena
+2411|Reclama tu rango
+2412|Duelo clasificatorio
+2413|Eco amistoso
+2414|Duelo amistoso
+2415|Volver a la Arena
+2416|Entrenar otra vez
+2417|Nuevo combate
+2418|Revancha
+2419|¡{0} quiere la revancha!
+2420|Rechazar
+2421|La oferta de revancha venció.
+2422|¿Salir de este combate?
+2423|¿Salir del combate? Cuenta como abandono.
+2424|{0} ELO{1}
+2425|Sellado — reuniendo cazadores. Sube el Ascenso.
+2426|PvP clasificatorio
+2427|Entrar a la Arena
+2432|Rival
+2451|REPETIDA
+2452|rango {0}
+2453|RANGO {0}
+2454|Nivel de reliquia {0}
+2455|NV {0}
+2456|Bono de conjunto
+2457|Total
+2458|Equipa reliquias para construir tu Poder de Equipo.
+2459|Una medida de la fuerza de combate de tu equipo — los mismos atributos que tu cazador lleva al Ascenso y al PvP.
+2460|Los atributos de cada reliquia cuentan según su papel en combate:
+2461|Mejorar reliquias y completar conjuntos lo sube.
+2462|Cómo funciona el Poder de Equipo
+2463|Toca para cerrar
+2464|★ La mejor
+2465|▲ +{0} vs. la equipada
+2466|▼ {0} vs. la equipada
+2467|= Igual que la equipada
+2468|{0} · EQUIPADA
+2469|· ESPACIO VACÍO
+2470|EN USO
+2471|Todo
+2472|Abrir historial de botines
+2473|Recompensas
+2474|POD {0}
+2475|Las reliquias míticas ahora vienen mejoradas al máximo. Se devolvieron {0} almas.
+2476|Las reliquias raras ya no se mejoran. Se devolvieron {0} almas.
+2477|Mejorar reliquias de E a B ahora cuesta menos. Se devolvieron {0} almas.
+2478|Cae de {0} en el Portal Cooperativo {1}{2}
+2479|Vence el piso {0} del Ascenso
+2480|NO SE VENDE
+2481|TROFEO
+2482|VENDER
+2483|COMPRAR
+2484|Faltan {0}
+2485|ULTRARRARA
+2486|Cae de {0}
+2487|Precio
+2488|Tu saldo
+2489|Después de comprar
+2490|Necesitas
+2491|{0} almas más
+2492|Confirmar compra
+2493|Vender por
+2494|Después de vender
+2495|Equipada — última copia.
+2496|Quítate esta reliquia antes de venderla.
+2497|Confirmar venta
+2498|En {0}{1}
+2499|Vender {0}{1}
+2500|Te quedas con una de cada reliquia. Las míticas nunca se venden.
+2501|Vender todo
+2502|{0} comprada −{1} almas
+2503|✦ ¡Cayó {0}!
+2504|La piedad despertó:
+2505|El destino respondió:
+2506|Salió:
+2507|{0} repetida ({1}{2}
+2508|). Límite alcanzado, vendida por {0} almas.
+2509|). Límite alcanzado ({0}).
+2510|{0} repetida ({1}). Tienes {2}.
+2511|{0}{1} (Común).
+2512|El destino respondió.
+2513|Ver
+2514|RESULTADO DEL SISTEMA · BOTÍN
+2515|ULTRARRARA
+2516|"Una reliquia del Rey Hueco ha despertado."
+2517|"Una reliquia rara ha despertado."
+2518|Portal Cooperativo {0}
+2519|Nightfall
+2520|MÍTICA · {0}
+2521|MEGARRARA
+2522|◆ MÍTICA · {0}
+2523|TOCA PARA RECLAMAR TU LEYENDA
+2524|DERROTADO
+2525|JEFE DE RANGO S DERROTADO
+2526|PORTAL {0} ROTO
+2527|CIMA COMPLETADA
+2528|{0} DE RANGO S DERROTADO
+2529|SOBERANO
+2530|CORONA
+2531|El eclipse responde.
+2532|Termina la larga guardia.
+2533|GANADA, NO COMPRADA
+2534|PROBABILIDAD
+2535|UNA HOJA MÍTICA, GANADA Y NO COMPRADA
+2536|UN FOCO MÍTICO, GANADO Y NO COMPRADO
+2537|UN ARCO MÍTICO, GANADO Y NO COMPRADO
+2538|UNA MÍTICA DEL REINO
+2539|TROFEO DE LA CACERÍA
+2540|COMPLETADO:
+2541|DERROTADO:
+2542|ECLIPSE
+2543|CAÍDA DEL SUEÑO
+2544|DOBLE DISPARO
+2545|{0} · EL GOLPE PEGA DOS VECES (×2)
+2546|JEFE DE RANGO S
+2547|PORTAL COOPERATIVO {0}
+2548|SALÓN DEL PRIMER PORTADOR
+2549|LA LLEVA
+2550|PRIMER PORTADOR:
+2551|RANGO S
+2552|Arrebatada a {0}.
+2553|Tomada del portal, con tu aliado.
+2554|Tu nombre queda escrito en el Ascenso.
+2555|Meta de sueño lograda: más de 6.5 horas
+2556|Entrenamiento verificado (más de 10 min)
+2558|El jefe
+2559|El {0}
+2560|Mejor día
+2561|Mejor noche
+2562|Mejor sesión
+2563|Mejores {0} días
+2564|Una reliquia sellada
+2565|{0} · se revela después
+2566|· repetida
+2567|VENDER {0}{1}
+2568|REPETIDAS
+2569|Agregar a {0} como amigo
+2570|No se pudo enviar · toca para reintentar
+2571|Ya son amigos
+2572|Solicitud enviada
+2573|Condición de victoria
+2575|Botín navideño
+2576|Conjunto completo
+2577|Uno que no tienes
+2578|Se revela después
+2579|Ninguno esta vez
+2580|faltaron {0}
+2581|/ {0} tramos
+2582|Vencido
+2583|Condición de victoria ·
+2584|cumplida
+2585|Primera victoria
+2586|victoria {0}
+2587|Condición cumplida
+2588|Vencido en equipo
+2589|Logrado en
+2590|MVP de la cacería
+2591|{0} cargó con la cacería
+2592|+{0}% de almas y suerte de reliquia
+2593|El hambre está saciada · 2× almas
+2594|Pacto con {0} · {1} días
+2595|Portal Navideño
+2596|Cacería {0} · Rango {1}
+2597|El día {0} se quedó corto{1}. La serie terminó antes.
+2598|Escapó
+2599|Condición de victoria{0}
+2600|Se acabó el tiempo
+2601|de la condición
+2602|Sobrevive
+2603|Ya no hace falta iniciar cacería: cae por sí solo cuando completes una serie.
+2604|Caza otra vez, y hoy cuenta.
+2605|Cazar otra vez
+2606|Convocar otra vez
+2607|Uno
+2608|Dos
+2609|Tres
+2610|Cuatro
+2611|Cinco
+2612|Seis
+2613|Siete
+2614|Ocho
+2615|Nueve
+2616|Diez
+2617|Solo almas
+2618|Con {0}
+2619|Juntos
+2620|1 sellada · se revela después
+2621|{0} selladas · se revelan después
+2622|Vendida
+2623|Todo vendido
+2624|{0} · {1} caídos
+2625|{0} jefes caídos
+2626|Cacerías en solitario
+2627|Cacerías cooperativas
+2628|{0} jefes caídos.
+2629|Ahora sube.
+2630|Lucha piso por piso, turno por turno, con tus propios movimientos.
+2631|Entrar al Ascenso
+2646|Jefe derrotado
+2647|Primer jefe derrotado
+2648|ha caído.
+2649|jefe de rango{0}
+2650|· primera victoria
+2651|Cada golpe fue un paso que diste.
+2652|Subiste de rango
+2653|Subiste de
+2654|a
+2655|puntos de rango
+2656|Nadie sube por accidente.
+2657|Escribe dónde empezaste y dónde estás — es lo que un cazador nuevo no puede imaginar.
+2658|Victoria cooperativa
+2659|Primera victoria cooperativa
+2660|quedó completada.
+2661|La mazmorra
+2662|Grupo de
+2663|· primera victoria cooperativa
+2664|Hay puertas que no se abren para uno solo.
+2665|Cuenta cómo es cazar con alguien a tu lado — es la parte que ninguna captura muestra.
+2668|Escribir una reseña
+2669|Abre la App Store
+2680|De: {0}
+2681|EQUIPAR · +{0}
+2682|CONSERVAR {0}
+2683|EQUIPAR DE TODOS MODOS
+2684|equipada — reemplazó a {0}.
+2685|Esa reliquia ya está equipada.
+2686|No se pudo equipar esa reliquia aquí.
+2687|Todos los jefes semanales
+2688|Piso {0} del Ascenso
+2689|Poder de Equipo {0} · {1} / {2} equipadas
+2690|MÁX
+2691|vender todo +{0}
+2692|ULTRA
+2693|LEGENDARIA
+2694|Portal {0}
+2695|Sellada
+2696|Sin descubrir
+2697|Primera · {0}
+2698|Tuya
+2699|{0}Todo completado
+2700|{0}Se requiere rango {1}
+2701|{0}Portal completado
+2702|Portal actual
+2703|Portal sellado — llega al rango {0} para entrar
+2704|Portal de Rango {0}
+2705|Portales completados
+2706|Jefes dominados
+2707|Reliquias ultra
+2708|COMÚN
+2709|EQUIPADA
+2710|Recién obtenida
+2711|tienes {0}
+2712|Vence a {0}
+2713|Aún no hay objetos de este nivel.
+2714|RELIQUIA DESCONOCIDA
+2715|NIVEL MÁXIMO
+2716|MEJORAR
+2717|Siguiente: {0}{1}
+2718|· faltan {0}
+2719|NIVEL DE RELIQUIA
+2720|{0} por mejoras
+2721|⚔ ATAQUE ESPECIAL DESBLOQUEADO —
+2722|⚔ El nivel máximo desbloquea
+2723|(×{0} por debajo del {1}%)
+2724|{0}. No se puede comprar ni vender.
+2725|Cayó de {0}
+2726|Conjunto · usa {0} para el bono completo
+2727|Ganada
+2728|Hallada por primera vez
+2729|Tienes {0}
+2730|QUITAR
+2731|EQUIPAR
+2732|EQUIPAR EN {0}
+2733|REEMPLAZAR {0}
+2734|{0} no se puede equipar — falta el tipo de espacio.
+2735|{0} equipada — reemplazó a {1}.
+2736|{0} mejorada — NV {1}, {2}
+2737|No tienes almas suficientes para mejorar esta reliquia.
+2738|Entrenamiento
+2739|Entrenamiento de fuerza
+2740|⚔ La Torre recuerda — tu ascenso volvió al Piso {0}
+2742|Necesitarás un reloj, un anillo o una app de entrenamiento.
+2743|Apple Health solo registra un entrenamiento cuando lo guarda un Apple Watch, Oura, Whoop o una app como Strava o Nike Run Club. Tu iPhone por sí solo no crea entrenamientos. Si entrenas sin reloj, registra la sesión en una app que escriba en Apple Health para que Awakened pueda verificarla.
+2744|Necesitarás un dispositivo o una app que registre el sueño.
+2745|Apple Health registra el sueño cuando lo guarda un Apple Watch, un anillo Oura o una app de sueño compatible. Tu iPhone por sí solo no crea registros completos de sueño. Revisa que tu dispositivo o app se sincronice con Apple Health para que Awakened pueda verificarlo.
+2746|Requiere datos de sueño de Apple Watch, Oura o una app de sueño sincronizada con Apple Health.
+2747|Requiere un entrenamiento registrado y calorías activas de Apple Health.
+2748|Requiere un entrenamiento registrado por Apple Watch, Oura, Whoop o una app sincronizada con Apple Health.
+2749|Tu iPhone cuenta las calorías al caminar. Un Apple Watch las cuenta todas.
+2750|Los cazadores nuevos empiezan con un compañero.
+2751|Caza junto a un cazador nuevo
+2752|Los cazadores nuevos ahora empiezan con un compañero activo y un jefe cooperativo. Juega casi todos los días y ese compañero podrías ser tú. Puedes desactivarlo en Cacerías automáticas.
+2753|Mira lo que viene
+2754|Tu tabla de Cacerías ahora muestra bajo candado los jefes del siguiente rango. Toca uno para ver cuánta XP lo abre.
+2755|El Libro está abierto
+2756|Tu registro de victorias, XP y pasos está ahí desde el primer día.
+2757|Música nueva en la torre
+2758|El Ascenso tiene tres canciones nuevas. Suena una distinta cada vez que llegas.

@@ -1,0 +1,526 @@
+605|Almas gastadas
+606|Aún no hay movimientos de almas.
+607|Gana o gasta almas y aparecerán aquí.
+608|Saldo: {0}
+609|{0}{1} almas
+610|Mostrar {0} movimientos anteriores
+611|Mostrar anteriores · {0}
+612|Hoy
+613|Ayer
+614|RELIQUIA
+615|Vendida +{0} almas
+616|Límite alcanzado
+617|Repetida
+618|Nueva reliquia
+619|Cooperativo
+620|Solitario
+621|Una reliquia
+622|Sin ver
+623|Aún no has ganado reliquias.
+624|{0} botines
+625|Mostrar {0} botines anteriores
+626|CACERÍA EN TRÍO
+627|CACERÍA EN DÚO
+628|CACERÍA EN SOLITARIO
+629|EL HAMBRE
+630|Esta semana
+631|tiene hambre — 2× almas · +1% de suerte de reliquia.
+632|PORTAL DE RANGO {0}
+633|IR ›
+635|EL CAMINO
+636|pasos · promedio diario
+637|LA ESCALERA
+638|tramos · promedio diario
+639|LA CALMA
+640|noches de 7 h o más · por semana
+641|EL HIERRO
+642|días de entrenamiento · por semana
+643|SIN MEDIR
+644|A TODA MARCHA
+645|EN RESERVA
+646|ESTABLE
+647|Ventana de Estado
+648|Forja tu fondo de Licencia
+649|Cerrar
+650|VENTANA DE ESTADO
+651|RANGO DE PORTAL
+652|LATENTE
+653|CONDICIÓN · {0}
+654|MEDIDO CON 30 DÍAS DE REGISTROS VERIFICADOS.
+655|LAS ENTRADAS ESCRITAS A MANO NO EXISTEN AQUÍ.
+656|FORJAR LICENCIA — FONDO DE PANTALLA BLOQUEADA
+657|CERRAR VENTANA
+658|FORJANDO…
+659|Licencia forjada. Guárdala y ponla en tu pantalla bloqueada.
+660|{0} · RANGO {1}
+661|DESPERTADO
+662|ESCALERA
+663|CALMA
+664|XP TOTAL
+665|MEJOR RACHA
+666|PISO MÁS ALTO
+667|JEFES CAÍDOS
+668|VERIFICADO POR EL SISTEMA · FORJADO {0}
+669|EL ASCENSO ES LA PRUEBA
+671|LA PIEDRA DE MEDICIÓN
+672|ACEPTAR LA MEDICIÓN
+673|ERROR DE MEDICIÓN
+674|Tu cuerpo marca {0}. Tu rango de portal dice {1}.
+675|La piedra no se hizo para cazadores que superan sus papeles.
+676|EL SISTEMA SALDA SU DEUDA — TU PRÓXIMA CACERÍA ES GRATIS.
+677|LATENTE · {0}
+678|La piedra te volvió a medir. Está satisfecha — por ahora.
+679|MEDIO
+680|Una petición, que he hecho a nueve cazadores en nueve siglos: recorre un camino por mí. No por almas ni por las tablas. Antes de que vuelva a cruzar — un solo día de 10 tramos, subidos en una vuelta del sol. Hazlo y te diré qué era yo antes de ser gris. — G.P.
+681|PÁGINA DE LEYENDA I — LO QUE ERA: Fue el primer arquitecto de la Torre — quien construyó los cien pisos, y el único que nunca los subió.
+682|Deslizaron una carta bajo tu puerta.
+683|El Peregrino cumplió su palabra. Una página de leyenda te espera en la Correspondencia.
+684|CARTA {0}{1} · {2}{3}
+685|· EL CRUCE SE CUMPLIÓ
+686|La Correspondencia
+687|LA CORRESPONDENCIA
+688|CERRAR EL CAJÓN
+689|Aún no hay cartas. Enfrenta al Peregrino Gris — ganes o pierdas, escribe. Siempre escribe.
+690|PRIMER MANDAMIENTO: CAMINA — 4,000 pasos verificados antes de medianoche.
+691|SUBE
+692|SEGUNDO MANDAMIENTO: SUBE — 5 tramos verificados antes de medianoche.
+693|RESISTE
+694|TERCER MANDAMIENTO: RESISTE — 6,000 pasos verificados antes de medianoche.
+695|SEGUNDO MANDAMIENTO — LA ESCALERA ESTÁ SELLADA PARA TI: CAMINA 8,000 pasos verificados antes de medianoche.
+696|Un portal oculto se abrió dentro de tu primera mazmorra.
+697|Tres estatuas. Tres mandamientos. Uno por día.
+698|Cúmplelo y la primera mirada se apaga. Rómpelo y el día se repite. El portal es paciente.
+699|ENFRENTAR LAS ESTATUAS
+700|La {0} mirada se apaga. Se cumplió el mandamiento {1}.
+701|LA MAZMORRA DOBLE
+702|LA ESCALERA ESTÁ SELLADA
+703|Ninguna escalera te responde. El portal no castiga lo que no puede ofrecer.
+704|Los ojos de la estatua se encienden. El día se repite — el portal es paciente.
+705|LOGRADO
+706|La {0} mirada se apaga. Se cumple el mandamiento {1}.
+707|Tres miradas apagadas. El altar te acepta.
+708|DESPERTADO EN EL ALTAR — muy pocos lo logran.
+709|Más allá del altar espera tu primera cacería de verdad. Ya está pagada.
+710|Te llevaré hasta ella.
+711|ENTRAR AL PRIMER PORTAL
+712|LA MAZMORRA DOBLE · DÍA {0} DE 3{1}
+713|· EL DÍA SE REPITE
+714|Apple Health desconectado · Reconectar
+715|Esta mirada ya está apagada. Conserva lo que tienes hasta medianoche.
+716|{0} de {1} hasta ahora. El portal es paciente.
+717|ENTENDIDO
+718|VENGADO
+719|{0} derribó el Piso {1}
+720|En tu nombre.
+721|⚔ Vengaste a {0} en el Piso {1} — +{2} almas.
+722|El Guardián Ceniciento
+723|El Soberano Hueco
+724|El Coloso Pálido
+725|El Tirano de la Tumba
+726|El Leviatán de Sal
+727|El Rey del Bosque de Espinas
+728|La Matriarca de Ceniza
+729|El Abad Ahogado
+730|El Portal del Mundo
+731|El Portal del Mundo soltó {0}{1}
+732|. Ya tenías el máximo, así que se vendió por {0} almas.
+733|dom
+734|lun
+735|mar
+736|mié
+737|jue
+738|vie
+739|sáb
+740|ene
+741|feb
+742|mar
+743|abr
+744|may
+745|jun
+746|jul
+747|ago
+748|sep
+749|oct
+750|nov
+751|dic
+752|MVP del Portal del Mundo, {0}
+753|Tú
+754|almas
+755|Tu daño ·
+756|Tus golpes ·
+757|{0}Recompensa ·
+758|El Portal del Mundo ha caído
+759|cazadores ·
+760|pasos
+761|Un monstruo · todos nosotros
+762|Roto
+763|MVP del Portal del Mundo ·
+767|Batallas en equipo
+768|NUEVO
+770|Dom {0} {1}
+771|· mañana
+772|· en {0} días
+773|Próximo jefe
+774|Jefe nuevo cada domingo
+775|Último día
+776|Jefe nuevo
+777|{0}Hecho
+778|Pasos
+779|Tramos
+780|Sueño
+781|Vida restante
+782|Otros
+783|F {0}
+784|Tu gremio
+785|{0} pasos · {1} tramos · {2} de sueño
+786|Cuenta tras {0} días en la app.
+787|{0} de {1}{2}
+788|· {0} en espera
+789|En el Muro de Victorias.
+790|Recompensa recogida.
+791|Tu recompensa va en camino.
+792|El Muro de Victorias pedía
+793|Alcanza
+794|para el Muro de Victorias.
+795|{0}Final
+796|Cuenta desde el día {0}
+797|Golpeando…
+798|{0}Golpear con {1} pasos
+799|Daño
+800|· {0} pasos en espera
+801|pasos.
+802|Camina
+803|más para el Muro de Victorias.
+804|Los pasos cuentan desde el día {0}
+805|Golpes
+806|Aún no hay golpes.
+807|Muro de Victorias
+808|Aún no hay nombres.
+809|Caído
+810|MVP
+811|El Muro de Victorias
+812|{0}% del daño antes del domingo.
+813|La recompensa
+814|{0} almas para cada uno
+815|{0} reliquia de rango S · {1} arma mítica
+816|Los 3 mejores por daño.
+817|{0} pasos antes del domingo.
+818|Los 3 mejores por pasos.
+819|Golpes recientes
+820|Mejores cazadores
+821|La victoria
+822|Cómo un paso se vuelve un golpe
+823|Compartir progreso
+824|Fase {0} de 4
+825|tramos
+826|y
+827|sueño
+828|de cada cazador lo golpean.
+829|Cada
+830|paso verificado
+831|de cada cazador lo golpea.
+832|{0}Camina
+833|Pasos de Apple Health
+834|{0}Sube
+835|Tramos, hasta 50 al día
+836|{0}Duerme
+837|Con un dispositivo, hasta 9 h por noche
+838|Los pasos se cuentan desde tu teléfono
+839|{0}Verifica
+840|La sincronización con Salud los confirma
+841|{0}Golpea
+842|1 paso = 1 de vida menos al portal
+843|Ya convocaste hoy
+844|Convoca a tu gremio
+845|Tu equipo
+846|{0}Pasos
+847|{0}Tramos
+848|A buen ritmo
+849|Con retraso
+850|{0}MVP
+851|{0}Ausente
+852|{0}Suplente
+853|Cazadores
+854|De cazadores que se fueron:
+855|En espera
+856|Reloj detenido · quedan {0} h
+857|Faltan cazadores.
+858|quedan {0} h
+859|Termina {0}
+860|Miembros
+861|: su equipo
+863|El próximo sorteo
+864|de {0} abre
+865|Estás en el próximo sorteo.
+866|Sin dueño
+867|Nuevo récord
+868|En su poder {0}{1}
+869|{0}El Trono
+870|Ningún equipo ha vencido al Dios Sonriente. La victoria más rápida en {0} horas se queda con el trono.
+871|Le quitó el trono a
+872|El primero en lograrlo. Supera
+873|para tomar el trono.
+874|Salón de la Fama
+875|Aún no hay victorias
+876|Rango S
+877|6 cazadores ·
+878|{0} pasos
+879|{0} tramos
+880|cazadores en incursiones
+881|Sin incursiones
+882|No se pudieron cargar las incursiones.
+883|Cargando…
+884|Otros equipos
+885|Incursiones en curso
+886|La próxima incursión se forma con 6 cazadores libres.
+887|Terminadas hace poco
+888|{0}Ganada
+889|Se acabó el tiempo
+890|Ganada
+891|Portal del Mundo
+892|Incursiones
+893|{0} en vivo
+894|0 en vivo
+895|El portal sigue cargando — inténtalo en un momento.
+896|Ya se contó.
+897|Inicia sesión con Apple para convocar a tu gremio.
+898|No se pudo tocar el cuerno ahora.
+899|Ya convocaste a tu gremio hoy.
+900|Cuerno de convocatoria enviado a {0}{1}
+901|Aún no tienes gremio que convocar — agrega un cazador primero.
+902|El Portal del Mundo CAYÓ — todo el servidor de Awakened derribó a {0} esta semana.
+903|El Portal del Mundo — {0} — ha perdido un {1}% en Awakened.
+904|Yo hice {0} del daño. Cuenta cada paso, tramo y hora de sueño.
+905|Mis {0} golpes están ahí. Cuenta cada paso verificado.
+907|Progreso copiado — pégalo para enviarlo
+908|Este dispositivo no permite compartir
+909|EL DÍA LARGO
+910|Veinte mil pasos verificados en un solo día. El camino lo notó.
+911|LA GUARDIA DEL ALBA
+912|Cinco amaneceres en siete días, despierto antes que el sol. El Sistema también lleva esas horas.
+913|EL SELLO TARDÍO
+914|Todo cumplido, sellado en la última hora del día. La disciplina no se duerme temprano.
+915|EL JURAMENTO DEL LUNES
+916|Cuatro lunes seguidos, hierro en mano. La mayoría entrega el primero.
+917|LA TRIPLE CACERÍA
+918|Tres portales enfrentados a la vez. Codicia — o valor. El libro no distingue.
+919|LA ESCALERA DEL SIGLO
+920|Cien tramos verificados en una semana. El Peregrino bajó el paso para mirar.
+921|SIETE NOCHES EN CALMA
+922|Siete noches de descanso real, sin romper. El Insomne no puede mirarte.
+923|DIEZ DE DIEZ MIL
+924|Diez mil pasos, diez días sin fallar. A esto llamaban los viejos textos recorrer el camino.
+925|EL TESORO
+926|Cinco mil almas sin gastar. El Mercado susurra tu nombre.
+927|LA BOLSA VACÍA
+928|Una fortuna ganada, y nada guardado. El Sistema respeta a quien gasta.
+929|EL TRECE
+930|Piso trece, el día trece. La Torre tiene sentido del humor. No es amable.
+931|LA VICTORIA SIN ALBA
+932|Un jefe derribado antes de las siete. Nunca vio la mañana. Tú tampoco.
+933|EL QUE SIGUE ECOS
+934|Un amigo vengado en la Torre. Ya no se arrodilla, porque no lo permitiste.
+935|LA LEGIÓN
+936|Dos sombras marchan detrás de ti. Eso ya no es una escolta. Es el comienzo de una procesión.
+937|MEDIA BÓVEDA
+938|Veinticinco reliquias a la vez. El Registro de Colección ya pasa sus páginas por ti.
+939|LA QUINCENA PERFECTA
+940|Catorce días perfectos, sin romper. El Sistema revisó sus registros dos veces.
+941|EL CORRESPONSAL
+942|Cuatro cartas guardadas. Él se fija en los cazadores que guardan sus cartas.
+943|EL MES DE ACERO
+944|Treinta días caminando, ninguno por debajo de ocho mil. El camino ha empezado a andar contigo.
+945|EL FANTASMA DEL MARATÓN
+946|Veinticinco mil pasos en una vuelta del sol. El Espectro presentó una queja.
+947|DOCE PORTALES A OSCURAS
+948|Doce jefes distintos derribados. A la mazmorra se le acaban los cuartos donde esconderse.
+949|DESCANSO Y HIERRO
+950|Entrenaste duro y dormiste siete horas, cinco días seguidos. El Ascenso sin Sueño te manda saludos.
+951|EL DÍA HACIA EL CIELO
+952|Cincuenta tramos en un solo día. La Espina del Mundo sintió pasos en la espalda.
+953|LA CERRADURA CUARENTA
+954|Cuarenta pisos de la Torre, abiertos. Quedan sesenta cerraduras. El arquitecto cuenta contigo.
+955|EL PACTO INTACTO
+956|Una llama de treinta días con un cazador. La mayoría de los matrimonios aguanta menos.
+957|LA ALMOHADA DEL DRAGÓN
+958|Veinte mil almas a la vez. Cosas con alas se han dado cuenta.
+959|MISIÓN OCULTA COMPLETA — {0}
+960|+{0} almas. Esta misión no aparece en ninguna lista. Nunca apareció.{1}
+961|◈ FRAGMENTOS RECUPERADOS
+962|Anomalías
+963|ANOMALÍAS
+964|CERRAR
+965|Nada registrado. Y aun así, el estante existe.
+966|QUEDAN {0} MISIONES SIN DOCUMENTAR
+967|Cada jefe que derrotas tiene 1 posibilidad en {0} de dejar su sombra.
+968|Tus sombras se levantan. El ejército vuelve a marchar.
+969|Tus sombras se arrodillan, sin alimento. Esperan — no se van.
+970|Sombra de {0}
+971|el Caído
+972|LEVÁNTATE — {0} se une a tu ejército.
+973|TOCA PARA SELLAR EL PACTO
+974|LEVÁNTATE.
+975|Una sombra mítica. Marcha en un espacio propio. +{0}% de poder.
+976|Marcha contigo en el Ascenso. +{0}% de poder.
+977|Tus espacios están llenos. Pon a descansar una sombra en tu Ejército de Sombras para que esta marche.
+978|Los {0} espacios ya marchan. Pon a descansar una primero.
+979|SOMBRA MÍTICA
+980|SOMBRA DE RANGO {0}
+981|· DE RODILLAS
+982|EN MARCHA
+983|Aún no hay sombras. {0}
+984|Ejército de Sombras
+985|EJÉRCITO DE SOMBRAS
+986|{0}{1} EN MARCHA · {2} ESPACIOS EN TU RANGO{4}
+987|· EL EJÉRCITO SE ARRODILLA ({0} días sin alimento)
+988|EJÉRCITO DE SOMBRAS · {0} ›
+989|{0} · DE RODILLAS
+990|Sombra de
+991|+{0}% en cada combate del Ascenso · marcha contigo
+992|una racha Perfecta de {0} días
+993|n.º {0} en la tabla de Pasos
+994|los 10 primeros de la tabla de Pasos
+995|se unió a tu Gremio
+996|CAZADOR
+997|JEFES
+998|Agrega cazadores para comparar el progreso del gremio.
+999|DESCONOCIDO
+1000|Ninguna hazaña en las últimas 24 horas.
+1001|Pacto con {0}
+1002|Entra a una cacería cooperativa con {0} para empezar una racha diaria de Pacto — hagan equipo cada día, ganen o pierdan, para mantener viva la llama.
+1003|🔥 racha de {0} días
+1004|— hagan equipo hoy otra vez para mantenerla encendida.
+1005|Racha rota
+1006|— una mazmorra cooperativa juntos hoy enciende una llama nueva.
+1007|Mejor marca:
+1008|días de racha.
+1009|Vínculo:
+1010|{0} cooperativos derrotados juntos.
+1011|Última cacería: {0}{1}.
+1012|ETERNA
+1013|INFIERNO
+1014|LLAMARADA
+1015|LLAMA
+1016|ENCENDIDA
+1017|CHISPA
+1018|Quitar cazador
+1019|Cancelar
+1020|Quitar
+1021|{0}, aún sin vínculo
+1022|aún sin vínculo
+1023|{0}Asegurada
+1024|restante
+1025|{0}, llama de {1} días
+1026|Vínculo: {0} {1}
+1027|Aún no hay llama
+1028|Su primera cacería juntos la enciende.
+1029|Tu llama se está apagando
+1030|Entra a una cacería con {0} antes de medianoche — ganen o pierdan, estar ahí la mantiene encendida.
+1031|Queda
+1032|Asegurada por hoy
+1033|Respondieron juntos a la llamada — {0} espera, y la llama sigue ardiendo.
+1034|La llama se enfrió
+1035|Empiecen una cacería juntos para encender una racha nueva.
+1036|Siguiente nivel
+1037|{0} días más
+1038|juntos para encender el nivel {0}{1}.
+1039|Vínculo máximo
+1040|La llama eterna — ningún vínculo arde más.
+1041|Pacto forjado {0} ·
+1042|Rango {0}
+1043|Días de llama
+1044|Días
+1045|De vínculo
+1046|Histórico
+1047|Mejor llama
+1048|Jefes
+1049|Derrotados
+1050|La Cadena
+1051|Últimos 14 días
+1052|Cazaron juntos
+1053|Mejor marca
+1054|Hoy — aún no
+1055|Entrar juntos a la mazmorra
+1056|Reavivar la llama
+1057|Cazar juntos
+1058|Cazar otra vez
+1059|Las cacerías diarias con {0} están apagadas
+1060|Cazas con {0} todos los días
+1061|REANUDAR
+1062|No se pudo conectar con el servidor. Inténtalo de nuevo.
+1063|vínculos encendidos
+1064|{0} es la más fuerte
+1065|Las cacerías diarias con amigos están apagadas ·
+1066|ACTIVAR
+1067|Las cacerías diarias con amigos están activas ·
+1068|DESACTIVAR
+1069|Aún no hay pactos.
+1070|Entra a una cacería cooperativa con un amigo para encender tu primera llama — ganen o pierdan, estar juntos la mantiene encendida.
+1071|busca un cazador…
+1072|Buscar un cazador
+1073|Atrás
+1074|Cooperativo · Rachas de mazmorra
+1075|Llamas de Pacto
+1076|Toca una llama para ver su vínculo histórico
+1077|Agregar amigo
+1078|Invitar a un cazador
+1079|Los dos reciben 500 almas
+1080|Escribe el alias de un cazador.
+1081|Inicia sesión para agregar amigos.
+1082|No se pudo enviar la solicitud.
+1083|Ahora son amigos.
+1084|Ya son amigos.
+1085|La solicitud ya está pendiente.
+1086|Solicitud de amistad enviada.
+1087|Error de red
+1092|{0} CAÍDOS
+1093|Incursión
+1094|Navidad
+1095|Rango {0}
+1096|COOPERATIVO
+1097|CAÍDO
+1098|Aún no hay jefes caídos.
+1099|Aún no hay cacerías cooperativas — invoca a un aliado desde Los Pactos.
+1100|Aún no hay cacerías. Desde ahora, cada victoria quedará aquí en el momento en que ocurra.
+1101|con {0}
+1102|DERROTA
+1103|+{0} almas
+1104|derrotó a
+1105|completó
+1106|Desconocido
+1107|Sombras
+1108|Hitos
+1109|Botines
+1110|Almas
+1111|Salud
+1112|Gremio
+1113|Hazañas
+1114|Ver {0} más
+1116|venció el Piso {0} y ganó el título
+1117|Club de los 100K pasos
+1118|Salón de la Fama de Pasos
+1119|{0} jefes
+1120|HOY
+1121|AYER
+1122|ESTA SEMANA
+1123|ANTES
+1124|· vendida por {0} almas
+1125|Te gusta
+1126|Me gusta
+1127|Durmió
+1128|+{0}% en cada combate del Ascenso
+1129|Sombras alzadas
+1131|El jefe de la incursión
+1132|Incursión completada
+1134|Botín mítico
+1135|CAZADORES
+1136|Esa hazaña ya no está en tu lista.
+1137|Puedes dar "Me gusta" a 12 hazañas por minuto. Inténtalo en un momento.
+1138|No se pudo dar "Me gusta" ahora.
+1139|♥ LES GUSTAN TUS HAZAÑAS
+1140|{0} NUEVOS
+1141|ME GUSTA
+1143|· +{0} almas
+1144|Nada todavía.
+1145|Una victoria siempre devuelve
+1146|2× lo apostado
