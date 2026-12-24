@@ -124,11 +124,14 @@ test('a long post keeps its lines, blank ones and lists', async ({ page }) => {
   expect(r).toEqual({ ok: true, title: 'Many thanks! [en]', body: 'Many thanks! [en]\nMany thanks! [en]\n\n🎃\nMany thanks! [en]' });
 });
 
-test('the longest message stays on a small phone', async ({ page }) => {
+test('the longest message shows over the topic and stays on a small phone', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 667 });
   await boot(page, 'ja');
-  await page.evaluate(() => { (window as any).answer = async () => { throw { code: 'NO_MODEL' }; }; });
+  await page.evaluate(() => { (window as any).answer = () => new Promise((_, no) => setTimeout(() => no({ code: 'NO_MODEL' }), 1800)); });   // long after the tap
   await btn(page, 1).click();
+  await expect(page.locator('.habit-toast--visible')).toContainText('Apple');
+  const onTop = await page.locator('.habit-toast').evaluate((t: HTMLElement) => { t.style.pointerEvents = 'auto'; const b = t.getBoundingClientRect(); return document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2) === t; });
+  expect(onTop).toBe(true);   // not behind the open topic
   const r = (await page.locator('.habit-toast').boundingBox())!;
   expect(r.x).toBeGreaterThanOrEqual(0); expect(r.x + r.width).toBeLessThanOrEqual(375);
 });

@@ -4031,6 +4031,9 @@ footer {
   transform: translateX(-50%) translateY(0);
 }
 
+/* W1598: answers a tap inside a full-screen sheet, so it sits above it (the board's is 12240) */
+.habit-toast--over { z-index: 12400; }
+
 /* Tappable variant — shown when the toast carries an action (e.g. "Set goal →") */
 .habit-toast--tappable {
   cursor: pointer;

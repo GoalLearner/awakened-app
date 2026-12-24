@@ -54334,7 +54334,7 @@
     opts = opts || {};
     // W950 — an automatic toast waits for the screen to clear; one raised by
     // the hunter's own tap (feedback inside an open surface) shows at once.
-    if ((performance.now() - _stageLastGesture) > 1500 &&
+    if (!opts.over && (performance.now() - _stageLastGesture) > 1500 &&
         _stageDefer('toast:' + msg, 80, function () { showHabitToast(msg, opts); }, ['ach'])) return;
     if (typeof opts.onlyIf === 'function') { try { if (!opts.onlyIf()) return; } catch (_) {} }   // W950 — still true when it shows?
     document.querySelectorAll('.habit-toast').forEach(t => t.remove());
@@ -54343,7 +54343,7 @@
     const sticky  = !!opts.sticky;
     // Sticky toasts are always tap-dismissable, even without an onTap callback.
     const tappable = isTap || sticky;
-    toast.className = 'habit-toast' + (tappable ? ' habit-toast--tappable' : '');
+    toast.className = 'habit-toast' + (tappable ? ' habit-toast--tappable' : '') + (opts.over ? ' habit-toast--over' : '');
     if (tappable) {
       toast.setAttribute('role', 'button');
       toast.setAttribute('tabindex', '0');
@@ -67660,7 +67660,7 @@
   function _boardEmit(name, detail) {
     try { if (typeof window.__funnelEmit === 'function') window.__funnelEmit(name, detail); } catch (_) {}
   }
-  function _boardToast(msg) { try { showHabitToast(msg); } catch (_) {} }
+  function _boardToast(msg) { try { showHabitToast(msg, { over: true }); } catch (_) {} }   // W1598 — an open topic (z 12240) used to cover it
 
   // ── W912 — THE CROWN. The owner ("I want a crown for me and Rendell to signify
   // that we are the developers / moderators") gets the pixel crown from his own
