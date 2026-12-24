@@ -2278,7 +2278,7 @@ test.describe('W · Sign-in gate (W930)', () => {
     });
     // Three controls on the whole screen: the mark, Apple's button, and the language with its list (W1589). (The Skip
     // in the list is the engine's own, shown from the board on; the gate has no board.)
-    expect(r.buttons).toEqual(['Skip', 'Tap the mark', 'Sign in with Apple', 'Language: English', 'English', 'Español']);
+    expect(r.buttons).toEqual(['Skip', 'Tap the mark', 'Sign in with Apple', 'Language: English', 'English', 'Español', '日本語']);
     expect(r.screens).toEqual(['gate']);
     expect(r.text).not.toMatch(/try it first|guest|not now|maybe later/i);
 

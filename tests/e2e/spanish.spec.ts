@@ -42,7 +42,7 @@ test('Settings: Español opens the app in Spanish and it stays; English brings i
   await ready(page);
   await expect(page.locator('#settings-lang [data-lang="es"]')).toHaveAttribute('aria-checked', 'true');
   await expect(page.locator('#settings-lang .aw-lang-btn')).toHaveText('Español');
-  await expect(page.locator('#settings-lang .aw-lang-menu button')).toHaveText(['English', 'Español']);   // each language in its own words
+  await expect(page.locator('#settings-lang .aw-lang-menu button')).toHaveText(['English', 'Español', '日本語']);   // each language in its own words
   await expect(page.locator('h1.awakened-wordmark')).toHaveText('Awakened');
   await page.reload(); await ready(page);
   await expect(label(page)).toContainText('Cacerías');
@@ -98,9 +98,9 @@ test('the first screen: the language button opens a list, closes on a tap outsid
 });
 
 test.describe('a phone in a language the app does not have yet', () => {
-  test.use({ locale: 'ja-JP' });
+  test.use({ locale: 'fr-FR' });
   test('opens in English, even with Spanish second on the phone', async ({ page }) => {
-    await page.addInitScript(() => Object.defineProperty(navigator, 'languages', { get: () => ['ja-JP', 'es-US'] }));
+    await page.addInitScript(() => Object.defineProperty(navigator, 'languages', { get: () => ['fr-FR', 'es-US'] }));
     await boot(page); await expect(label(page)).toContainText('Hunts');
     expect(await page.evaluate(() => localStorage.getItem('hb_lang'))).toBeNull();
   });

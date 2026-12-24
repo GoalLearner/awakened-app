@@ -1,0 +1,21 @@
+~{0}s ago|hace {0} s
+~{0}m ago|hace {0} min
+~{0}h ago|hace {0} h
+~{0}d ago|hace {0} d
+~{0}w ago|hace {0} sem
+~{0} days ago|hace {0} días
+~{0} weeks ago|hace {0} semanas
+~{0} min ago|hace {0} min
+~{0} hr ago|hace {0} h
+~a week ago|hace una semana
+~a while ago|hace un rato
+~yesterday|ayer
+~today|hoy
+~Ends in {0}|Termina en {0}
+~{0}d {1}h left|quedan {0} d {1} h
+~{0} minutes ago|hace {0} minutos
+~{0} hours ago|hace {0} horas
+~{0} hour ago|hace {0} hora
+~{0} minute ago|hace {0} minuto
+~{0} day ago|hace {0} día
+~· {0} spot|· {0} puesto

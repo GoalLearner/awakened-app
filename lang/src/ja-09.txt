@@ -1,0 +1,64 @@
+~To go|あと
+~{0}-RANK SHADOW · +{1}%|{0}ランクの影 ・ +{1}%
+~{0}-RANK SHADOW · +{1}% · KNEELING|{0}ランクの影 ・ +{1}% ・ 休息中
+~steps · daily mean|歩 ・ 1日平均
+~flights · daily mean|階分 ・ 1日平均
+~7h+ nights · per week|7時間以上の夜 ・ 週平均
+~training days · per week|運動した日 ・ 週平均
+~{0} steps · daily mean|{0}歩 ・ 1日平均
+~{0} flights · daily mean|{0}階分 ・ 1日平均
+~{0} 7h+ nights · per week|7時間以上の夜 {0} ・ 週平均
+~{0} training days · per week|運動した日 {0} ・ 週平均
+~Ends in {0}|あと{0}で終了
+~{0} days|{0}日
+~{0} day|{0}日
+~{0} hours|{0}時間
+~{0} hour|{0}時間
+~{0} minutes|{0}分
+~{0} weeks|{0}週間
+~{0} SHADOWS|影{0}体
+~{0} SPOTS|{0}人
+~{0} SPOT|{0}人
+~▲ UP {0} SPOTS|▲ {0}つ上昇
+~▲ UP {0} SPOT|▲ {0}つ上昇
+~▼ DOWN {0} SPOTS|▼ {0}つ下降
+~▼ DOWN {0} SPOT|▼ {0}つ下降
+~{0} letters|手紙{0}通
+~{0} kills|{0}体撃破
+~{0} wins|{0}勝
+~{0} hunters|ハンター{0}人
+~{0} hunter|ハンター{0}人
+~{0} friends|フレンド{0}人
+~{0} friend|フレンド{0}人
+~{0} relics|遺物{0}個
+~{0} hunts|討伐{0}件
+~{0} rounds|{0}ラウンド
+~{0} replies|返信{0}件
+~{0} reply|返信{0}件
+~{0} floors|{0}層
+~{0} weeks left|残り{0}週間
+~{0} days left|残り{0}日
+~{0} day left|残り{0}日
+~{0}d {1}h left|残り{0}日{1}時間
+~· {0} spots|· {0}つ上昇
+~· {0} spot|· {0}つ上昇
+~sent to {0} hunter|{0}人に送信
+~{0}s ago|{0}秒前
+~{0}m ago|{0}分前
+~{0}h ago|{0}時間前
+~{0}d ago|{0}日前
+~{0}w ago|{0}週間前
+~{0} days ago|{0}日前
+~{0} weeks ago|{0}週間前
+~{0} min ago|{0}分前
+~{0} hr ago|{0}時間前
+~a week ago|1週間前
+~a while ago|しばらく前
+~yesterday|昨日
+~today|今日
+~{0} minutes ago|{0}分前
+~{0} hours ago|{0}時間前
+~{0} hour ago|{0}時間前
+~{0} minute ago|{0}分前
+~{0} day ago|{0}日前
+~Rally horn sent to {0} hunter{1}|{0}人に呼びかけました
