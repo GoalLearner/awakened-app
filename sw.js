@@ -1,6 +1,6 @@
 // ─────────────────────────────────────────────────────────────
 // INCREMENT THIS VERSION NUMBER WITH EVERY NETLIFY DEPLOYMENT
-const CACHE_VERSION = 'v7.173';
+const CACHE_VERSION = 'v7.174';
 // ─────────────────────────────────────────────────────────────
 
 const CACHE_NAME = 'awakened-cache-' + CACHE_VERSION;
@@ -336,41 +336,6 @@ const PRECACHE_ASSETS = [
   '/assets/audio/sfx_seal_break.m4a',
   '/assets/audio/sfx_surge_full.m4a',
   '/assets/audio/sfx_stamp.m4a',
-  '/assets/audio/battle_loop.mp3',
-  '/assets/audio/boss_loop.mp3',
-  '/assets/audio/arena_menu.mp3',
-  '/assets/audio/victory_sting.mp3',
-  '/assets/audio/defeat_sting.mp3',
-  '/assets/audio/boss_victory_sting.mp3',
-  '/assets/audio/boss_defeat_sting.mp3',
-  '/assets/audio/sfx_lunge.mp3',
-  '/assets/audio/sfx_hit_normal.mp3',
-  '/assets/audio/sfx_hit_crit.mp3',
-  '/assets/audio/sfx_hit_slice.mp3',
-  '/assets/audio/sfx_hit_burst.mp3',
-  '/assets/audio/sfx_hit_heavy.mp3',
-  '/assets/audio/sfx_hit_magic.mp3',
-  '/assets/audio/sfx_hit_arrow.mp3',
-  '/assets/audio/sfx_miss_dodge.mp3',
-  '/assets/audio/sfx_hp_drain.mp3',
-  '/assets/audio/sfx_ko.mp3',
-  '/assets/audio/sfx_boss_intro.mp3',
-  '/assets/audio/sfx_rank_up.mp3',
-  '/assets/audio/sfx_achievement.mp3',
-  '/assets/audio/sfx_stat_up.mp3',
-  '/assets/audio/sfx_rare_drop.mp3',
-  '/assets/audio/sfx_perfect_day.mp3',
-  '/assets/audio/sfx_hall_greeting.mp3',
-  '/assets/audio/sfx_habit_check.mp3',
-  '/assets/audio/sfx_heal.mp3',
-  '/assets/audio/sfx_status_burn.mp3',
-  '/assets/audio/sfx_status_stun.mp3',
-  '/assets/audio/sfx_cauterize.mp3',
-  '/assets/audio/sfx_mythic_reveal.mp3',
-  '/assets/audio/sfx_phase_shift.mp3',
-  '/assets/audio/sfx_seal_break.mp3',
-  '/assets/audio/sfx_surge_full.mp3',
-  '/assets/audio/sfx_stamp.mp3',
   // W296 — mythic mega-rare hero art (the Eclipse Coronation reveal)
   '/assets/items/nightfall-blade-of-the-sovereign.webp',
   // W251 — NPC battle sprites (archetypes; boss portraits added as art lands)
