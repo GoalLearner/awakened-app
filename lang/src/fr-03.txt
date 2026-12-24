@@ -1,0 +1,600 @@
+1200|La Couronne d’orage
+1201|L’Étendue pâle
+1202|Les Marches du Souverain
+1203|Le Sommet
+1204|Au-delà du sommet
+1205|Équilibré
+1206|Force
+1207|Défense
+1208|Vitesse
+1209|Tout en Force
+1210|Tout en Défense
+1211|Le Valet creux
+1212|Tu as gravi dix étages. La tour en compte dix mille.
+1213|La Sentinelle pâle
+1214|Nul ne passe tant que je tiens debout.
+1215|Le Revenant de fer
+1216|Je me suis brisé il y a longtemps. Je vais te montrer comment.
+1217|Le Paria spectral
+1218|Tu ne verras pas le coup qui t’achèvera.
+1219|Le Pillard de cendre
+1220|La moitié. C’est ici que les faibles font demi-tour.
+1221|Le Mangeur de serments
+1222|Chaque promesse que tu as brisée — je les ai toutes mangées.
+1223|Le Tyran doré
+1224|À genoux, et je te laisserai peut-être garder ton titre.
+1225|Le Gardien silencieux
+1226|Le Messager d’effroi
+1227|Le sommet connaît ton nom. Il n’est pas impressionné.
+1228|Le Premier Éveillé
+1229|J’ai été le premier à monter. Personne ne m’a rejoint depuis.
+1230|Les Deux Prétendants
+1231|Un trône. Nous sommes deux. Agenouille-toi devant les deux, ou tombe face aux deux.
+1232|Le Roi Dragon noir
+1233|Trois têtes. Un seul feu. Il ne s’est jamais éteint.
+1234|Le Colosse éternel
+1235|Trois sceaux me retiennent. Brise-les, et vois ce que tu as libéré.
+1236|Sinistre
+1237|Pâle
+1238|De cendre
+1239|Creux
+1240|De fer
+1241|D’effroi
+1242|Noir
+1243|Décharné
+1244|Fendu
+1245|Spectral
+1246|De braise
+1247|De deuil
+1248|Morne
+1249|Vil
+1250|Austère
+1251|Ombreux
+1252|Gardien
+1253|Traqueur
+1254|Revenant
+1255|Dépouille
+1256|Sentinelle
+1257|Pillard
+1258|Pèlerin
+1259|Paria
+1260|Ombre
+1261|Maraudeur
+1262|Acolyte
+1263|Vagabond
+1264|Héraut
+1265|Errant
+1266|Pénitent
+1267|Parjure
+1268|Challenger
+1269|Bagarreur
+1270|Duelliste
+1271|Lame
+1272|Élite
+1273|Porte-guerre
+1274|Souverain
+1275|Apex
+1276|Monarque
+1277|Maître
+1278|A atteint l’étage {0} de l’Ascension.
+1279|Grand Maître
+1280|A gravi les 100 étages et vaincu le Premier Éveillé.
+1281|DIVINITÉ
+1282|Vaincs les Deux Prétendants à l’étage 101.
+1283|Tueur de dragon
+1284|Vaincs le Roi Dragon noir à l’étage 102.
+1285|Le Roi
+1286|Vaincs le Colosse éternel à l’étage 103.
+1287|La Reine
+1288|LUI.
+1289|Vaincs l’Alchimiste à l’étage 104.
+1290|ELLE.
+1291|Boss final
+1292|Vaincs l’Architecte à l’étage 105, le sommet de la tour.
+1293|Vaincs le Gardien du portail 50 fois, ou trouve-le : 1 % de chance sur tout boss de rang S.
+1294|À ÉGALITÉ
+1295|SUPER EFFICACE
+1296|FAVORABLE
+1297|PEU EFFICACE
+1298|RÉSISTÉ
+1299|LE SANG ENCORE CHAUD
+1300|Tu t’es entraîné, et la chaleur ne t’a pas encore quitté.
+1301|Pendant trente minutes, la tour cède du terrain — +10 % de puissance.
+1302|SANG CHAUD · {0} min
+1303|Direct
+1304|Rapide, fiable.
+1305|Crochet
+1306|Un poing lourd.
+1307|Taillade
+1308|Une coupe nette.
+1309|Fente
+1310|Une estocade sans retenue.
+1311|Fauchage
+1312|Un coup large et lourd.
+1313|Broyage
+1314|Un coup à briser les os.
+1315|Frappe du serment
+1316|Un serment fait acier.
+1317|Éclipse
+1318|Frappe deux fois — une fois dans la lumière, une fois dans l’ombre.
+1319|Chute onirique
+1320|Tombe deux fois — une fois éveillée, une fois rêvée.
+1321|Tir jumeau
+1322|Deux flèches, à un souffle d’écart.
+1323|Rafale
+1324|Trois coupes rapides.
+1325|Pas vif
+1326|Frappe toujours en premier.
+1327|Mille entailles
+1328|Une tempête de lames.
+1329|Braise
+1330|Ouvre une plaie qui saigne.
+1331|Entaille ardente
+1332|Une coupe qui couve.
+1333|Immolation
+1334|Enveloppe de flammes.
+1335|Fracas
+1336|Brise l’armure −25 % (3 t).
+1337|Ébranlement
+1338|Étourdit — l’ennemi passe un tour.
+1339|Séisme
+1340|Brise l’armure −20 % (2 t).
+1341|Brise-volonté
+1342|L’ennemi frappe 25 % moins fort.
+1343|Frappe protectrice
+1344|Frappe et soigne.
+1345|Garde
+1346|Encaisse — subis 40 % de dégâts en moins pendant 3 tours.
+1347|Rempart
+1348|Subis 35 % de dégâts en moins pendant 2 tours.
+1349|Concentration
+1350|Tes coups frappent 40 % plus fort.
+1351|Trempe
+1352|Attise ta rage (+40 %).
+1353|Esquive
+1354|Refus
+1355|Te protège et chasse les afflictions.
+1356|Bastion
+1357|Protège, renforce et purifie — 3 tours.
+1358|Dernier serment
+1359|Rend 40 % de ta santé.
+1360|Trait arcanique
+1361|Un trait de mana brut.
+1362|Onde de force
+1363|Une onde qui écrase tout.
+1364|Égide de mana
+1365|Des glyphes amortissent les coups — subis 35 % de moins (2 t).
+1366|Dissipation
+1367|Défait les afflictions et protège.
+1368|Siphon
+1369|Draine la vitalité — frappe et soigne.
+1370|Maléfice briseur
+1371|Un maléfice qui fend l’armure −20 % (2 t).
+1372|Volée de flèches
+1373|Trois flèches en un souffle.
+1374|Tir réflexe
+1375|Part en premier — frappe toujours d’abord.
+1376|Roulade
+1377|Roule sur le côté — 40 % d’esquive (2 t).
+1378|Flèche enflammée
+1379|Une flèche drapée de feu.
+1380|Tir rapide
+1381|Un tir net.
+1382|Cataclysme
+1383|Les cieux répondent.
+1384|Perce-cœur
+1385|Une flèche. Un cœur.
+1386|Jugement
+1387|Achève ce que le combat a commencé — brutal sous 30 %.
+1388|Ruine
+1389|Ce qui est fendu se brise — brutal sous 30 %.
+1390|Tir perçant
+1391|Par la faille de l’armure — brutal sous 30 %.
+1392|Déchirure
+1393|Une plaie béante qui n’arrête pas de saigner.
+1394|Tir clouant
+1395|Cloue l’ennemi — il passe un tour.
+1396|Lacération
+1397|Des mâchoires qui se ferment comme un portail.
+1398|Crocs
+1399|Des dents qui déchirent, encore et encore.
+1400|Coup de dents
+1401|Une morsure rapide.
+1402|Rugissement
+1403|Un cri qui fait trembler la tour (+40 %).
+1404|Souffle de feu
+1405|Un long souffle de feu. Aucune garde ne l’arrête.
+1406|Brasier
+1407|Tout l’étage brûle. Aucune garde ne l’arrête.
+1408|Roussissure
+1409|Une langue de feu. Aucune garde ne l’arrête.
+1410|Attisement
+1411|Attise le feu dans sa gorge (+40 %).
+1412|Nuage de fumée
+1413|Une fumée étouffante : tes attaques ratent plus souvent (2 t).
+1414|Rafale de cendres
+1415|Crachat de braise
+1416|Une boule de cendre brûlante.
+1417|Voile
+1418|Se cache dans sa propre fumée (40 % d’esquive, 2 t).
+1419|Coup d’entraves
+1420|Un poing cerclé de fer.
+1421|Durcissement
+1422|Sa peau d’or durcit : il subit 40 % de moins (2 t).
+1423|Fouet de chaînes
+1424|La chaîne déchire ton armure −25 % (3 t).
+1425|Brise-terre
+1426|Les deux poings, et tout son poids.
+1427|Tempête de chaînes
+1428|Les chaînes brisées, lancées en tempête.
+1429|Brise-monde
+1430|Tout ce qu’il est, en un seul coup.
+1431|Fiole d’acide
+1432|Une fiole d’acide. Ça brûle.
+1433|Poudre aveuglante
+1434|De la poudre dans les yeux : tu rates plus souvent (2 t).
+1435|Stimulant
+1436|Il boit un stimulant (+35 %).
+1437|Griffe venimeuse
+1438|Une griffe qui suinte.
+1439|Crachat
+1440|Du venin dans les yeux : tu rates plus souvent (2 t).
+1441|Sa peau se fige : il subit 40 % de moins (2 t).
+1442|Quatre mains à la fois.
+1443|La dernière fiole
+1444|Tout ce qu’il a créé, en un seul coup.
+1445|Tir de ruine
+1446|Tout ce qu’il a bâti, tiré sur toi.
+1447|Attise
+1448|La Fonderie attise son feu.
+1449|Démontage
+1450|Ton armure se défait (2 t).
+1451|Immobile
+1452|Il ne bouge pas.
+1453|Fléau de chaînes
+1454|Une chaîne brisée, lancée après chaque coup.
+1455|Poings nus
+1456|Le Premier Éveillé, Déchaîné
+1457|Tu n’as rencontré que le masque. Monte maintenant contre ce que le système a fait de moi.
+1458|Lutte
+1459|Un coup désespéré.
+1460|Du venin en fusion. Rien ne le lave.
+1461|Tu subis {0} de venin.
+1462|Moulinet de bras
+1463|Un coup gratuit après chaque action.
+1464|La Couronne est bloquée dans sa forme.
+1465|{0}. Le sol cède.
+1466|Le coffret contient un élixir : tu récupères {0} et frappes plus fort.
+1467|Le coffret renverse du venin sur toi. Rien ne le lave.
+1468|Pourriture : ta force s’épuise.
+1469|Un maléfice : chaque coup te blesse davantage.
+1470|Le Coffre défait tes protections.
+1471|Le Coffre se scelle.
+1472|La Fonderie coule un Automate.
+1473|L’Ossature se relève, en flammes.
+1474|La Couronne peut de nouveau changer.
+1475|Le Coffre répare {0}.
+1476|La Couronne tourne : {0}.
+1477|L’Élixir : tu récupères {0} et frappes plus fort.
+1478|Venin : ça brûle, et rien ne le lave.
+1479|INSTINCT
+1480|TACTICIEN
+1481|STRATÈGE
+1482|{0} — étourdi, incapable de bouger.
+1483|Paré
+1484|Esquivé
+1485|Protégé
+1486|{0} — {1} ne trouve rien.
+1487|{0} — {1}{2} : {3}{4}.
+1488|(CRIT !)
+1489|{0} esquive {1} !
+1490|{0} — {1} rate !
+1491|Renvoyé — {0}{1}
+1492|{0} — attaque en hausse.
+1493|{0} — attaque en baisse.
+1494|{0} — perdu dans la fumée.
+1495|{0} — prêt.
+1496|{0} — armure brisée.
+1497|{0} — insaisissable.
+1498|{0} refuse — afflictions chassées, plaies cautérisées.
+1499|{0} dresse un bastion — protégé, concentré, afflictions cautérisées.
+1500|Tu prends ta Forme éternelle. Chaque plaie se referme.
+1501|{0} — récupère {1} PV.
+1502|Tu subis
+1503|Verdict fracassant
+1504|MÊLÉE
+1505|Tout ce que la montée t’a appris, en un seul coup.
+1506|Pluie d’étoiles
+1507|MAGIE
+1508|Le ciel s’abat sur un ennemi.
+1509|Pluie perce-cœur
+1510|DISTANCE
+1511|Cent flèches, un battement de cœur.
+1512|Festin écarlate
+1513|DRAIN
+1514|Frappe et, si le coup touche, te rend 13 % de ta santé.
+1515|Garde-le pour quand tu es en train de perdre.
+1516|Idéal dans
+1517|Les longs combats tout en haut
+1518|Vif-argent
+1519|RAPIDE
+1520|Frappe toujours en premier, puis te rend insaisissable pendant 2 tours.
+1521|Rien ne frappe avant lui, et leurs gros coups ratent.
+1522|Idéal contre
+1523|Ennemis de Force
+1524|Feu infernal
+1525|Frappe et allume un feu bien à lui : 14 % de sa santé par tour pendant 4 tours.
+1526|Plus un ennemi a de santé, plus ça brûle. Un ennemi qui se purifie l’éteint.
+1527|Boss de palier
+1528|Tempête de lames
+1529|LAMES
+1530|Une tempête d’entailles qui ignore gardes, remparts, protections et esquives.
+1531|Rien ne l’esquive.
+1532|Ennemis de Vitesse
+1533|SÉISME
+1534|Frappe, et l’armure de l’ennemi se brise de 40 % pendant 3 tours.
+1535|Leurs protections et leur armure ne comptent plus.
+1536|Ennemis de Défense
+1537|Dû de la Faucheuse
+1538|EXÉCUTION
+1539|Un coup léger qui frappe presque trois fois plus fort quand l’ennemi est sous 35 %. S’il met fin à l’une de ses vies, ta Fureur se recharge.
+1540|Comme le Colosse éternel à l’étage 103. Garde-le pour la fin.
+1541|Ennemis qui se relèvent
+1542|Lève-toi
+1543|OMBRES
+1544|Tes ombres frappent avec toi : plus fort pour chaque ombre en marche, jusqu’à 12.
+1545|Faible avec peu d’ombres, la plus forte de toutes avec beaucoup.
+1546|Idéal avec
+1547|Une grande armée des ombres
+1548|Brise-aube
+1549|Frappe tous les ennemis à la fois, puis une égide d’aube pendant 2 tours : 30 % de dégâts subis en moins, coups 25 % plus forts.
+1550|Chaque ennemi prend le coup.
+1551|Plusieurs ennemis
+1552|Forme éternelle
+1553|RENAISSANCE
+1554|Te rend toute ta santé. Pour le reste du combat, tu es 25 % plus rapide et 10 % plus fort, avec plus de critiques et d’esquives.
+1555|Une fois par combat. Garde-la jusqu’à frôler la défaite.
+1556|Chaque combat
+1557|À toi dès le départ
+1558|Vaincs le Colosse éternel à l’étage {0}
+1559|Peut tomber de tout boss vaincu : 1 victoire sur {0}
+1560|ÉTAGE {0}
+1561|BUTIN SEULEMENT
+1562|Titre obtenu : {0}
+1563|Titre obtenu
+1564|Méga-rare · {0} %
+1565|Le porter
+1566|🐐 Titre : {0} · {1}
+1567|Ultime obtenue : {0}
+1568|Ultime obtenue
+1569|Ultime · {0}
+1570|L’équiper
+1571|La voir
+1572|Une ultime pas encore trouvée
+1573|Ultime
+1574|Peut tomber de tout boss
+1575|Équipée
+1576|Signature
+1577|Récompense de l’étage {0}
+1578|Étage {0}
+1579|ULTIMES
+1580|Tout boss peut en laisser une · 1 sur {0}
+1581|Un coup énorme.
+1582|Change avec ton arme.
+1583|Bonne dans
+1584|N’importe quel combat
+1585|{0}ÉQUIPÉE
+1586|ÉQUIPER
+1587|APERÇU
+1588|Ultime précédente
+1589|Ultime suivante
+1590|IMMOBILE
+1591|CHARGE
+1592|GARDE
+1593|MALÉDICTION
+1594|FRAPPE
+1595|ÉTOURDI
+1596|Deux frappes, puis le grand coup.
+1597|Un trait, une dissipation, un trait, puis il se nourrit.
+1598|Un maléfice, puis le marteau, puis un répit.
+1599|Le feu d’abord. Puis il danse.
+1600|Il prend son élan, puis frappe pour tuer.
+1601|Il brise ton armure, puis tes os.
+1602|Patient. Il monte en puissance, frappe et attend.
+1603|Il se protège, il tire, il dissipe, il se nourrit.
+1604|Rapide, brûlant, disparu. Puis la pluie.
+1605|Parade
+1606|Dépense de la Fureur pour arrêter le coup.
+1607|Riposte
+1608|Interrompu — la charge se brise.
+1609|Le feu du dragon te prend. Rien ne l’éteint.
+1610|Tu subis {0} de feu du dragon.
+1611|COSTAUD
+1612|La Tour est à toi
+1613|L’ASCENSION
+1614|ÉTAGES
+1615|SOMMET
+1616|L’Ascension - gravis la tour
+1617|L’Ascension
+1618|Portails
+1619|Portails coop - affronte des boss avec un ami
+1620|Portails coop - affronte des boss avec un ami. Scellés pour l’instant.
+1621|OUVERT
+1622|{0}SCELLÉ
+1623|L’ARÈNE
+1624|« J’ai été le premier à monter.
+1625|Personne ne m’a rejoint depuis. »
+1626|— LE PREMIER ÉVEILLÉ
+1627|À VAINCRE
+1628|COMMENCER L’ASCENSION ▸
+1629|Stats
+1630|Reliques
+1631|· équipement
+1632|TA PUISSANCE · {0}
+1633|En avant
+1634|ULTIME
+1635|Ton ultime. Touche pour la changer
+1636|Ce qui compose ta puissance
+1637|Force, Défense et Vitesse
+1638|PUISSANCE {0}
+1639|VIES
+1640|TITRES
+1641|Avantage
+1642|AU-DELÀ DU SOMMET
+1643|· ÉTAGE {0}{1}
+1644|· RÉUSSI
+1645|LE SOMMET
+1646|· ÉTAGE 100 · BOSS FINAL
+1647|PALIER
+1648|· ÉTAGE {0} · {1}
+1649|· CLASSE {0}
+1650|COMBATTRE {0}
+1651|{0} LA MONTÉE REPREND DEMAIN
+1652|COMBATTRE
+1653|{0} SUR {1}
+1654|{0} SUR 10
+1655|ENTRER DANS LE PANTHÉON {0}
+1656|COMBATTRE TOUT BOSS
+1657|AMULETTE
+1658|ARME
+1659|ARMURE
+1660|GANTS
+1661|BOTTES
+1662|Version de test. Rien ne compte.
+1663|Réussis d’abord l’étage {0}
+1664|Sans enjeu
+1665|Victoire : le titre {0}
+1666|Victoire : le haut de la tour
+1667|Victoire : le sommet
+1668|Victoire : étage {0}{1}
+1669|Une défaite coûte une vie
+1670|· {0} restantes
+1671|Reprendre · +{0} âmes
+1672|Repris aujourd’hui
+1673|Limite de reprises atteinte
+1674|{0}AU REPOS
+1675|Tes bonus
+1676|LISTE DE L’ARMÉE DES OMBRES →
+1677|AU REPOS
+1678|{0} SUR {1}{2} EN MARCHE · +{3} %
+1679|Le sang encore chaud
+1680|· {0} MIN RESTANTES
+1681|Bannière de {0}
+1682|1 % · CETTE SEMAINE
+1683|Ta puissance
+1684|TA PUISSANCE · ÉTAGE {0}
+1685|Puissance de base
+1686|PUISSANCE DE COMBAT
+1687|FACE À FACE
+1688|Vide
+1689|Relique
+1690|TON ÉQUIPEMENT
+1691|MODIFIER DANS L’ARMURERIE →
+1692|RELIQUES
+1693|AUCUNE RELIQUE
+1694|BONUS D’ÉQUIPEMENT TOTAL {0}
+1695|{0} ont perdu ici cette semaine
+1696|Tu n’aurais pas dû monter si haut.
+1697|ÉTAGE {0} · {1}
+1698|LE DERNIER ÉTAGE
+1699|TROIS FIOLES
+1700|TROIS TÊTES
+1701|QUATRE FORMES
+1702|DEUX À LA FOIS
+1703|VS
+1704|TA PUISSANCE
+1705|VICTOIRE
+1706|ÉTAGE {0}{1}
+1707|PUISSANCE DU BOSS
+1708|PUISSANCE DE L’ÉTAGE
+1709|DÉFIER
+1710|DÉFIER LES DEUX
+1711|DÉFIER LE BOSS
+1712|· TOUT EN HAUT
+1713|· LE SOMMET
+1714|· PALIER
+1715|SYSTÈME
+1716|Le Premier Éveillé tombe…
+1717|…non.
+1718|Tu n’as rencontré que le masque.
+1719|Le Premier Éveillé,
+1720|Déchaîné
+1721|« Monte maintenant contre ce que
+1722|le système a fait de moi. »
+1723|PHASE II · ÉTAGE 100 · DESCELLÉ
+1724|Intro
+1725|SAIGNEMENT
+1726|FEU INFERNAL
+1727|ATQ{0}{1}
+1728|DÉF{0}{1}
+1729|ARMURE−{0}
+1730|CAUTÉRISÉ{0}
+1731|ESQ{0}
+1732|FUMÉE{0}
+1733|VENIN{0}
+1734|FEU DU DRAGON
+1735|ÉTOURDI
+1736|SOUTIEN
+1737|CONTINUER ▸
+1738|1ER
+1739|TOURS
+1740|Choisi
+1741|PARADE
+1742|ESQUIVE
+1743|RENVOI
+1744|INTERRUPTION
+1745|EMBRASÉ
+1746|PURIFICATION
+1747|Prochain tour : {0}
+1748|Un coup lourd arrive, bien plus fort qu’une simple frappe.
+1749|Le prochain coup porte une malédiction : brûlure, saignement, étourdissement ou affaiblissement.
+1750|L’ennemi concentre sa puissance. Ses prochaines frappes feront plus mal.
+1751|L’ennemi se met en garde. Une attaque simple fait moins d’effet ce tour.
+1752|Une simple frappe.
+1753|L’ennemi est étourdi et ne peut pas agir ce tour.
+1754|Il ne bouge pas ce tour.
+1755|Tu es étourdi : rien n’y répond ce tour.
+1756|Ou dépense deux segments de Fureur pour parer.
+1757|Rien chez toi ne le pare ce tour. Garde de la Fureur pour le prochain.
+1758|Rien chez toi n’y répond ce tour : la malédiction va toucher.
+1759|N’importe quel coup l’interrompt : {0}.
+1760|Un coup l’interromprait, mais aucun des tiens n’est prêt.
+1761|Un bonus, un soin ou une purification utile, c’est un tour gratuit. Une attaque y serait gâchée.
+1762|Rien à lire. Rends les coups.
+1763|Un coup gratuit. Choisis ton plus gros.
+1764|Seul le monstre que tu frappes peut être interrompu. Ses Brutes le protègent : abats-les d’abord.
+1765|Seul le monstre que tu frappes peut être interrompu. Touche-le pour en faire ta cible.
+1766|Déchaîne ton ultime
+1767|Pare le coup lourd pour {0} % de Fureur
+1768|Fureur {0} %
+1769|LECTURE PARFAITE +{0} %
+1770|{0}ULTIME{1}
+1771|TOUCHE
+1772|· LE DERNIER ÉTAGE
+1773|· TROIS FIOLES
+1774|· TROIS TÊTES
+1775|· QUATRE FORMES
+1776|· DEUX À LA FOIS
+1777|· BOSS
+1778|SON RYTHME
+1779|Dix étages de toi. Laisse-moi t’en reprendre un.
+1780|J’ai dit que nul ne passe. Je le pensais.
+1781|Brise-moi encore. J’ai l’habitude.
+1782|Maintenant tu me vois. C’était de la clémence.
+1783|La moitié, et toujours debout ? Alors brûle.
+1784|Ta prochaine promesse est à moi aussi.
+1785|Fini de t’agenouiller. Maintenant, rampe.
+1786|…Assez.
+1787|Le sommet regarde. Déçois-le.
+1788|PHASE II
+1789|Ses Brutes le protègent. Abats-les d’abord.
+1790|ENRAGÉ
+1791|Maintenant, il n’y a plus que moi.
+1792|LA COURONNE TOURNE
+1793|ÉTAGE 105 · LE SOMMET DE LA TOUR
+1794|Chacun de ses étages, gravi.
+1795|La Couronne se brise.
+1796|L’Architecte tombe.
+1797|L’Alchimiste tombe.
+1798|La Couronne se brise. L’Ossature tombe avec elle.
+1799|L’Architecte tombe. Sa Fonderie s’éteint.

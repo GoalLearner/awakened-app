@@ -1,0 +1,600 @@
+3000|✦ PRESTIGE
+3001|L’ÉVEILLÉ
+3002|RANG SUPÉRIEUR
+3003|Prestige {0}
+3004|CLASSE DÉBLOQUÉE : {0}
+3005|{0} XP au total
+3006|{0} jours actifs
+3007|+{0} ÂMES · LE DON DU PREMIER ÉVEILLÉ
+3008|✦ Passe Premium — soutiens la montée
+3009|CHASSES COOP GRATUITES · STATUT DE MEMBRE
+3010|STAT MAÎTRISÉE
+3011|NIVEAU SUPÉRIEUR
+3012|{0} : MAÎTRISÉE
+3013|NIVEAU 20 — MAX
+3014|NIVEAU {0}
+3015|BONUS MAX : +{0} XP
+3016|BONUS : +{0} XP
+3017|Division {0}
+3018|JOUR {0} DE TON ASCENSION
+3019|SUCCÈS DÉBLOQUÉ
+3020|Touche pour voir tes marques
+3021|Touche pour fermer
+3022|Janvier
+3023|Février
+3024|Mars
+3025|Avril
+3026|Juin
+3027|Juillet
+3028|Août
+3029|Septembre
+3030|Octobre
+3031|Novembre
+3032|Décembre
+3033|Calories
+3034|Plus tôt
+3035|Un boss
+3036|Chasses gagnées
+3037|{0} XP
+3038|Une victoire
+3039|Jusqu’ici
+3040|{0} gagnées ·
+3041|Jours à {0} XP
+3042|{0} à {1} ·
+3043|XP cette année
+3044|Marques
+3045|sur {0} gagnées
+3046|Semaine
+3047|Mois
+3048|Année
+3049|Semaine précédente
+3050|Semaine suivante
+3051|Semaine {0} · {1}
+3052|Le Registre
+3053|En savoir plus sur {0}
+3054|{0}/{1} CETTE SEMAINE
+3055|Vérifié automatiquement par Apple Santé
+3056|AUTO
+3057|PARFAIT
+3058|Manqué
+3059|Jour de repos
+3060|Synchro auto
+3061|Record :
+3062|· {0} sur {1}
+3063|Meilleur jour
+3064|Total fait
+3065|Meilleure série
+3066|Succès débloqués
+3067|INARRÊTABLE — Jour {0}
+3068|Voir toutes les séries
+3069|Ensuite :
+3070|jours
+3071|Record : {0} j
+3072|Voie :
+3073|Pas encore de séries.
+3074|NON ÉVEILLÉ
+3075|Atteins le niveau 5 dans une stat.
+3076|LES TROIS STATS
+3077|⚔️ L’ÉVEIL
+3078|+{0} XP bonus
+3079|Suivi automatique via Apple Santé
+3080|Connecte Apple Santé pour le suivi
+3081|Synchronisation depuis Apple Santé…
+3082|{0} / {1} jours ·
+3083|{0} entraînement · {1} / {2} kcal
+3084|Ta moitié {0} / {1} {2}{3}
+3085|· la sienne est faite
+3086|Ta part est faite · encore {0} {1}
+3087|{0} / {1} pas · {2} / {3} étages
+3088|Activer Apple Santé
+3089|Ouvre l’app Santé, touche ta photo, puis Apps, puis Awakened, et active tout.
+3090|Musculation
+3091|Une séance de musculation
+3092|Un entraînement de {0} min
+3093|Rang {0}
+3094|Chasses
+3095|Registre
+3096|XP du jour
+3097|jours de série
+3098|Le briefing du jour
+3099|XP du jour
+3100|Bonus de série
+3101|Au-delà de l’objectif
+3102|Tour coop, étage {0}
+3103|Bonus tous les 30 jours
+3104|Bonus tous les 7 jours
+3105|Donjon
+3106|Boss de la semaine
+3107|Boss sur plusieurs jours
+3108|Plus tôt aujourd’hui
+3109|Chasses du jour
+3110|Extra
+3111|Pas encore d’XP aujourd’hui.
+3112|Les chasses du jour s’arrêtent à {0} par jour. Tout le reste compte toujours.
+3113|Encore {0} XP à gagner avec les chasses du jour.
+3114|Continue de marcher
+3115|Continue de monter
+3116|Bien reposé
+3117|Pas cette semaine
+3118|Nuits de {0} cette semaine
+3119|de sommeil
+3120|min d’entraînement
+3121|à faire
+3122|ouvre à
+3123|rang {0}
+3124|· encore {0} XP
+3125|atteint · tes 100 XP du jour sont pleins
+3126|vaincu{0}
+3127|· +{0} XP
+3128|prêt
+3129|est prêt ·
+3130|Il faut {0} âmes
+3131|prêts ·
+3132|Tous vaincus {0}{1}
+3133|· tes 100 XP du jour sont pleins
+3134|d’autres ouvrent à
+3135|Nuits d’affilée
+3136|{0}D’autres chasses longues ouvrent à
+3137|{0} âmes
+3138|Chasse longue
+3139|Tout frapper · {0}
+3140|1 prête
+3141|Les routes du jour
+3142|Prêt
+3143|Donne encore de l’XP aujourd’hui
+3144|Chasses longues
+3145|Pas assez d’âmes pour les frais d’entrée.
+3146|Apple Santé ne l’a pas encore confirmé. Réessaie dans un instant.
+3147|Ta chasse
+3148|Vaincu · Récupérer
+3149|FÊTES
+3150|Aucune chasse en cours ·
+3151|Chasses auto
+3152|{0} chasses sont prêtes
+3153|{0} est prêt
+3154|Ta première chasse est gratuite
+3155|Gratuit : la dette de la pierre
+3156|Gratuit : le don de l’autel
+3157|Coûte {0} · tu as {1}.{2}
+3158|Coûte {0} âmes · tu en as {1}
+3159|Tu as {0} âmes.{1}
+3160|Frais : {0} âmes · tu en as {1}{2}
+3161|. Chaque victoire paie la suivante.
+3162|Pas assez d’âmes
+3163|Aperçu · rien n’est enregistré
+3164|Frapper
+3165|Il manque {0} âmes
+3166|Tout frapper
+3167|Frapper {0} sur {1}
+3168|Rare · révélée ensuite
+3169|Commune · en double
+3170|Capuche du louveteau
+3171|{0} ÂMES
+3172|CHASSE {0}
+3173|Tes chasses
+3174|TES CHASSES
+3175|Traque : {0}
+3176|En traque
+3177|Tout butin qui te manque · encore {0}
+3178|Nouvelle chasse · tous les butins obtenus
+3179|Tu as tous les butins de {0}. Il est retiré de tes cibles.
+3180|Aucun partenaire ne peut le faire
+3181|pour l’instant
+3182|Corriger
+3183|Chasses auto :
+3184|Surprends-moi
+3185|Gérer
+3186|Cibles :
+3187|aucune choisie
+3188|Ajouter
+3189|En traque :
+3190|Changer
+3191|Auto
+3192|Ta cible · {0} la veut aussi
+3193|Tour de {0} : sa cible
+3194|Ta cible · ton tour
+3195|Ta cible
+3196|Cible de {0}
+3197|Ta cible · trio
+3198|Chasseur associé
+3199|Équipe de raid
+3200|Tirage de raid · équipes de six
+3201|{0} pas
+3202|{0} étages
+3203|{0} de sommeil
+3204|· {0} jours
+3205|Retirer {0}
+3206|Possible avec : {0}
+3207|{0}Aucun partenaire ne peut le faire pour l’instant
+3208|Ses chasses repassent en Auto.
+3209|Cibles
+3210|Désactivé
+3211|Les nouveaux boss d’abord, puis les butins manquants.{0}
+3212|Cibles conservées : {0}.
+3213|{0} sur {1}
+3214|{0}Ajouter une cible
+3215|Désactivé : pas de chasses quotidiennes ensemble
+3216|Désactivé de son côté
+3217|Ne marche pas cette semaine
+3218|Chasses quotidiennes avec {0}
+3219|Pas de chasses automatiques demain.
+3220|Demain · chasses : {0}
+3221|Traquer tout butin qui me manque
+3222|En traque de tout butin manquant
+3223|Le chasser de nouveau
+3224|Chassé de nouveau
+3225|Mythique
+3226|Ultra-rare
+3227|· Obtenue
+3228|{0}En traque
+3229|Rang {0} · {1}{2}
+3230|· Tous les butins obtenus
+3231|Demande le suivi du sommeil dans Apple Santé
+3232|Aucun partenaire actuel ne peut encore le faire
+3233|Ajouter une cible
+3234|Boss en duo
+3235|Boss en trio
+3236|Jusqu’à {0}
+3237|Partenaires
+3238|Plus de chasseurs
+3239|Chasses de demain
+3240|Les changements prennent effet à minuit PST.
+3241|Ajoute un ami et vous chassez ensemble chaque jour.
+3242|Chargement de tes partenaires…
+3243|M’associer à de nouveaux chasseurs
+3244|Participer au tirage de raid
+3245|Le Dieu au rictus · équipes de six
+3246|Trois cibles définies
+3247|Choisis celle à remplacer par
+3248|Garder mes cibles
+3249|Échanger
+3250|Arrêter
+3251|Dès minuit PST
+3252|{0} cibles définies sur {1}.
+3253|{0}Échanger une cible contre ce butin ({1})
+3254|{0}Traquer ce butin ({1})
+3255|Obtenue.
+3256|Tombe de
+3257|en coop
+3258|{0}Ta cible
+3259|{0} a besoin de ce butin
+3260|Ton partenaire
+3261|{0}{1} XP avant ✦{2}{3}
+3262|✦ Prestige {0} ·
+3263|Apprenti chasseur
+3264|Chasseur d’élite
+3265|L’Éveillé
+3266|Ta classe
+3267|Errant
+3268|Lune de sang
+3269|Tempête
+3270|Tisseuse de givre
+3271|Souverain de poussière d’étoiles
+3272|Le ciel nocturne lui sert de cape.
+3273|Porte-aube
+3274|La première lueur, dotée d’un corps.
+3275|Protocole Néant
+3276|Un chasseur que le système n’a pas su afficher.
+3277|Protocole Néant II
+3278|Un bug que le système n’a pas su contenir.
+3279|Né des braises
+3280|Forgé au cœur de la montagne, jamais refroidi.
+3281|Touché par le Vide
+3282|Quelque chose a répondu.
+3283|L’Oracle verdoyante
+3284|La forêt la porte comme une couronne.
+3285|L’Enfant des ombres
+3286|Son armée, c’est chaque boss qu’il a vaincu.
+3287|L’Avant-garde
+3288|Le premier à passer le portail, le dernier à le quitter.
+3289|L’Ascendante
+3290|À mi-chemin, et les marches se lèvent encore à sa rencontre.
+3291|Marcheur des routes
+3292|La route s’arrête avant lui.
+3293|La Troisième Lame
+3294|Deux amis à ses côtés, une troisième lame qui tourne toujours.
+3295|Brise-portail
+3296|Le Portail-Monde se souvient de qui l’a frappé le plus fort.
+3297|Impératrice des ombres
+3298|Érèbe a effacé son nom de toutes les chansons.
+3299|Capitaine noyé
+3300|Il a coulé avec son navire, puis il est rentré à pied.
+3301|Sorcière aux corbeaux
+3302|Les oiseaux lui disent qui tombera ensuite.
+3303|Sang de dragon
+3304|Les écailles ont poussé quelque part après l’étage 90.
+3305|Rōnin à la lanterne
+3306|Un demi-million de pas, et la lanterne ne s’est jamais éteinte.
+3307|Moine phénix
+3308|Réduit en cendres cinquante fois. Relevé cinquante et une.
+3309|Juge des étoiles
+3310|Elle pèse la journée pendant que tu dors.
+3311|La Reine violette
+3312|Couronnée d’épines, drapée de feu violet.
+3313|Manteau rouge, écharpe chaude, et aucune intention de s’arrêter de marcher.
+3314|La première neige, et une lame à son côté.
+3315|{0} est en place. Change quand tu veux dans ta garde-robe.
+3316|Connexion à l’App Store…
+3317|Déblocage de ton skin…
+3318|Achat reçu. Si ton skin n’apparaît pas, touche Restaurer les achats dans Réglages.
+3319|L’App Store met trop de temps. Vérifie ta connexion et réessaie.
+3320|Échec de l’achat. Réessaie.
+3321|Bienvenue au Club des 100K pas.
+3322|Semaine du {1} {0} {2}
+3323|Entraînement
+3324|Entraînement : {0}
+3325|Entraîner : {0}
+3326|Détails de la classe
+3327|Ouvrir ton Armée des ombres
+3328|RANG {0}{1}
+3329|{0}PARTAGER LA CARTE
+3330|Membre {0} du Club des 100K pas. Touche pour les détails.
+3331|CLUB
+3332|Modifier le nom
+3333|Changement de classe
+3334|Avatar : {0} — touche pour changer de look
+3335|Série de jours
+3336|Jours actifs
+3337|Meilleure série : {0} jours — touche pour voir toutes les séries
+3338|Meilleure série ›
+3339|Nom de chasseur déjà pris.
+3340|Graphique radar des stats
+3341|+{0} XP{1}
+3342|Modifier
+3343|Apple Santé
+3344|Semaine {0}
+3345|FLAMME DE PACTE
+3346|GARDE-ROBE
+3347|STATUT CHASSEUR
+3348|BARRE D’XP
+3349|TOUCHE POUR CONTINUER
+3350|Stat au niveau supérieur
+3351|{0} atteint
+3352|✦ SYSTÈME
+3353|SÉRIE DE {0} JOURS
+3354|PAROLES À VIVRE
+3355|Choisis une citation
+3356|{0} citations
+3357|Aucune citation
+3358|Voir toutes les citations
+3359|{0} XP au total
+3360|RANG MAX atteint 👑
+3361|{0} XP avant le rang {1}
+3362|{0} XP avant {1}
+3363|7 derniers jours :
+3364|· ~{0}/jour
+3365|À ce rythme : {0}
+3366|rang supérieur demain !
+3367|Tu es l’élite de l’élite.
+3368|Bats un boss pour fixer ton rythme.
+3369|ALLUMÉ
+3370|TREMPÉ
+3371|ASCENDANT
+3372|SCEAU DE MAÎTRISE · ÉTERNEL
+3373|SCEAU DE MAÎTRISE
+3374|⚡+{0} XP{1}
+3375|RANG MONDIAL
+3376|PAS
+3377|Connecter Santé
+3378|iPhone seulement
+3379|Ouvrir le classement des pas
+3380|Déplier l’en-tête
+3381|Replier l’en-tête
+3382|EMPLACEMENT {0}{1}
+3383|{0} — {1}, puissance {2}
+3384|{0} — vide, touche pour équiper
+3385|/ {0} équipées
+3386|La couronne ne répond à personne.
+3387|Le sommeil est une discipline, pas une reddition.
+3388|Deux voix, une discipline.
+3389|Ils tiennent le mur qui ne tombe jamais.
+3390|De {0}
+3391|Pas trouvée
+3392|Aucune pièce d’ensemble équipée pour l’instant.
+3393|Toutes
+3394|Portée
+3395|Afficher moins
+3396|Afficher {0} reliques de plus
+3397|Équipe-toi pour révéler tes bonus.
+3398|Aucun ensemble actif
+3399|CHOISIR
+3400|{0} portée · {1} PUI. Touche une autre relique pour la remplacer.
+3401|Choisis dans ta collection : {0}.
+3402|{0} : aucune relique découverte. Vaincs des boss pour en trouver une.
+3403|Choisis quoi entraîner
+3404|Entrer dans le Portail de rang E
+3405|Gagner un combat de l’Ascension
+3406|Ajouter un ami
+3407|Lancer une chasse coop
+3408|Palier débloqué. Il est dans ton Registre.
+3409|Ton Registre est ouvert.
+3410|Aujourd’hui, À faire ou Registre
+3411|CHASSES
+3412|À FAIRE
+3413|REGISTRE {0}
+3414|Planifier la semaine
+3415|Ton registre s’ouvre après {0} jours actifs.
+3416|· {0} SUR {1}
+3417|· N’IMPORTE QUEL JOUR
+3418|Semaine parfaite · {0}, {1} sur {2}.
+3419|DIMANCHE
+3420|LUNDI
+3421|MARDI
+3422|MERCREDI
+3423|JEUDI
+3424|VENDREDI
+3425|SAMEDI
+3426|SANS JOUR
+3427|CHAQUE SEMAINE
+3428|CHAQUE {0}
+3429|CHAQUE MOIS
+3430|Ajouter une tâche
+3431|Heure du rappel
+3432|Répéter
+3433|Priorité
+3434|Note
+3435|Lait, œufs, pain…
+3436|Une autre heure
+3437|Choisir une heure
+3438|Moins de jours
+3439|Plus de jours
+3440|AJOUTER
+3441|RAPPEL
+3442|RÉPÉTER
+3443|PRIORITÉ
+3444|NOTE
+3445|NON
+3446|APRÈS FAIT
+3447|3 JOURS APRÈS
+3448|DEMAIN
+3449|SEMAINE PROCHAINE {0}
+3450|{0} CETTE SEMAINE
+3451|JOUR APRÈS
+3452|JOURS APRÈS
+3453|{0} JOURS
+3454|EN RETARD
+3455|Supprimer
+3456|Glisse vers un autre jour
+3457|Modifier {0}
+3458|{0}SUPPRIMER
+3459|Déplacer à {0}
+3460|Annuler
+3461|Terminer
+3462|· LIBRE
+3463|· {0} RESTANTES
+3464|Rien en attente.
+3465|SEMAINE PROCHAINE
+3466|PLUS TARD
+3467|NON PLANIFIÉ
+3468|SEMAINE {0} · {1}
+3469|Ajouté pour {0}
+3470|Prévu pour {0}
+3471|AJOUTER UNE NOTE
+3472|Ajouté · pas encore de jour
+3473|Se répète · prochaine fois {0}
+3474|Supprimé
+3475|Déplacé à {0}
+3476|Modifier la tâche
+3477|Tâche
+3478|Quelque chose à retenir ?
+3479|Notes
+3480|ENREGISTRER
+3481|TÂCHE
+3482|PAS ENCORE DE JOUR
+3483|3 JOURS UNE FOIS FAIT
+3484|NOTES
+3485|SUPPRIMER LA TÂCHE
+3486|SEM {0}
+3487|JOUR UNE FOIS FAIT
+3488|JOURS UNE FOIS FAIT
+3489|Première chasse gratuite
+3490|FAIT
+3491|RÉCUPÉRER +{0}
+3492|Afficher Premiers pas
+3493|PREMIERS PAS
+3494|Masquer Premiers pas
+3495|+{0} âmes — {1}
+3496|Voici l’onglet Coop. Tes chasses du jour sont dans l’onglet Chasses.
+3497|Les portails sont des boss en solo, classés de E à S. Les Pactes, en bas, sont des chasses entre amis.
+3498|Un boss est un vrai objectif — pas, entraînements, sommeil — dans un temps donné. Atteins-le et le boss tombe.
+3499|Touche un portail pour lire exactement ce qu’il demande.
+3500|Lancer une chasse coûte des Âmes. Gagne et elles reviennent, avec une relique en plus. Manque de temps et tu ne perds que les frais.
+3501|Choisis un portail à ton rang et commence.
+3502|Voici l’onglet Objets. Les reliques que tu gagnes sur les boss arrivent ici.
+3503|Ouvre l’Archive pour les voir. Équipe une relique et ses stats te renforcent au combat.
+3504|Le Marché vend contre des Âmes les reliques que tu n’as pas encore gagnées.
+3505|Équipe ce que tu gagnes. Une relique rangée ne sert à rien.
+3506|Maintenant, va.
+3507|Bon retour, chasseur. Rien n’a été perdu.
+3508|Je te montrerai les nouveautés en chemin.
+3509|Premier seuil franchi. Ces âmes ouvrent le portail D — va chasser.
+3510|Le chasseur du dimanche est derrière toi. Affronte le boss de ton rang.
+3511|Peu de ceux qui ont commencé avec toi sont encore debout. La chasse se corse.
+3512|Peu arrivent ici. Moins encore continuent. La prochaine chasse attend.
+3513|Tu es là où la plupart ne seront jamais. Affronte le boss.
+3514|Tu es là où j’étais seul autrefois. Désormais, nous chassons d’égal à égal.
+3515|Chaque boss demande quelque chose de réel : des pas, des étages, des calories, un entraînement, une nuit de sommeil. Atteins son chiffre et il est vaincu. Certains prennent un jour, d’autres deux ou trois, d’autres une semaine entière.
+3516|Ton onglet Chasses montre ce qu’il te reste pour chacun.
+3517|RANG · XP
+3518|Chasse à ton propre rang.
+3519|ENTRAÎNEMENT
+3520|Tu choisis ce qu’une victoire entraîne : Force, Défense, Vitesse, ou les trois à parts égales. Toute l’XP d’une victoire va aussi dans tes stats, surtout dans celle que tu choisis. Au niveau 5, une stat éveille ta classe, et le niveau 20 est le maximum.
+3521|Change dans Statut quand tu veux.
+3522|LA SÉRIE
+3523|Un jour compte quand tu gagnes une chasse. Un jour de repos par semaine ne la brise pas. À 30, 90 et 365 jours, elle rapporte des âmes.
+3524|STATS · CLASSE
+3525|BOSS · ÂMES
+3526|Un boss est un défi devenu réel — un acte accompli dans le monde, puis prouvé au système. Les âmes sont la monnaie qu’il demande pour l’affronter. Gagne pendant la chasse et elles reviennent, avec la relique que gardait le boss. Manque de temps et tu ne perds que les frais.
+3527|Lis la condition avant d’affronter. Le système ne lit pas les excuses.
+3528|RELIQUES · ARMURERIE
+3529|Ce qu’un boss garde, il le cède dans la défaite. Les reliques s’accumulent dans ton armurerie, chacune marquée par sa rareté — et elles t’arment : équipe tes huit, et leur puissance et leurs liens d’ensemble te suivent dans chaque combat. Certaines s’achètent avec des âmes au Marché. Les plus rares, jamais.
+3530|Les reliques les plus rares ne sont jamais vendues. La traque est le but.
+3531|Cent étages te séparent du sommet, {0} Perds, et remonte aussitôt : la tour garde ce que tu as réussi, et la montée reprend là où le courage a manqué.
+3532|La tour n’éprouve pas la chance. Elle éprouve ce que tes journées ont bâti.
+3533|COOP · LES PACTES
+3534|Certaines bêtes sont trop fortes pour un seul chasseur. Invoque des alliés, réunissez vos pas, vos étages et votre sommeil vérifiés, et abattez la bête dans le temps donné. Lance une chasse avec le même allié chaque jour — victoire ou défaite — et une Flamme de pacte brûle entre vous.
+3535|La flamme récompense la présence. Le Lien compte les victoires.
+3536|Montre-toi. Se comparer n’a jamais été le but.
+3537|LA LISIÈRE DU JOUR
+3538|Ta journée tourne à ton propre minuit. La semaine, pour chaque chasseur du monde, tourne le dimanche à minuit PST.
+3539|La semaine du classement finit dimanche, à minuit PST. Emploie bien le dernier jour.
+3540|LA RÈGLE DU SYSTÈME
+3541|Fais la chose. Le système ne croit rien d’autre.
+3542|LE PREMIER ÉVEILLÉ
+3543|Le Premier Éveillé — pose {0}
+3544|CONTINUER
+3545|C’EST BON
+3546|Trois jours, et tu chasses toujours.
+3547|Continue.
+3548|Sept jours. Le système te compte désormais autrement.
+3549|Ce n’est pas l’arrivée. C’est le portail.
+3550|La série s’est brisée. Pas la discipline.
+3551|Ta première chasse de boss est gratuite.
+3552|Tes pas et ton sommeil comptent déjà. Je vais te conduire au portail.
+3553|CONDUIS-MOI AU PORTAIL
+3554|REVENIR
+3555|ÉVEIL
+3556|ÉPROUVÉ
+3557|ÉLITE
+3558|MONARQUE
+3559|AWAKENED · BILAN DU CHASSEUR
+3560|RANG {0}
+3561|DIV {0}
+3562|{0}× CHAMPION
+3563|TRANSFORME TES PAS EN RPG
+3564|Étage {0} de l’Ascension
+3565|Je suis {1} de rang {0} dans Awakened{2}. {3}{4}{5}
+3566|Ajoute-moi : {0}.
+3567|Lien copié
+3568|Partage non disponible sur cet appareil
+3569|L’ASCENSION · LE SOMMET
+3570|AU-DELÀ DU SOMMET · ÉTAGE {0}
+3571|L’ASCENSION · ÉTAGE {0}
+3572|Étage {0} — le Premier Éveillé, surpassé
+3573|Étage 102 — le Roi Dragon noir, les trois têtes
+3574|Étage {0} — deux boss à la fois, tous deux vaincus
+3575|Étage {0} réussi, la montée continue
+3576|Le Boss
+3577|RANG {0} · {1}
+3578|CHASSE COOP
+3579|CHASSE DE DONJON
+3580|VICTOIRE N° {0}
+3581|AWAKENED · TRANSFORME TES PAS EN RPG
+3582|Je viens de vaincre {0} à l’étage {1} dans Awakened.
+3583|Je viens de vaincre l’étage {0} dans Awakened, deux boss à la fois.
+3584|Tout le jeu tourne avec de vrais pas, de vrais escaliers et un vrai sommeil.
+3585|Je viens d’atteindre l’étage {0} dans Awakened et de vaincre le Premier Éveillé. {1}
+3586|Je viens de réussir l’étage {0} de l’Ascension dans Awakened — porté par de vrais mouvements. {1}
+3587|Je viens de vaincre {0} dans Awakened — ici, on ne bat les boss qu’en atteignant de vrais objectifs de sport et de pas.{1}
+3588|Copié — colle pour partager
+3589|SÉRIE DE MARCHE
+3590|SÉRIE DE SOMMEIL
+3591|MOYENNE PAR JOUR
+3592|MOYENNE PAR NUIT
+3593|RPG DE MARCHE ET DE FITNESS
+3594|Copié. Colle pour partager
+3595|Partager
+3596|{0}{1}{2} : surpassé
+3597|· +{0} ELO
+3598|DUEL CLASSÉ · {0}
+3599|Retour à l’index du manuel

@@ -1,0 +1,549 @@
+5400|POPULAIRES
+5401|Celui qui vainc les autres est fort ; celui qui se vainc lui-même est puissant.
+5402|Tiens bon.
+5403|Populaires
+5404|IDÉE
+5405|EN UN JOUR
+5406|INVITER UN AMI
+5407|Si ce n’est pas juste, ne le fais pas ; si ce n’est pas vrai, ne le dis pas.
+5408|C’est le premier de la liste du jour.
+5409|Direct ou Crochet
+5410|Savoir ne suffit pas ; il faut appliquer. Vouloir ne suffit pas ; il faut agir.
+5411|Langue
+5412|Dernière chance. Choisis bien. {0} Choisis-en une.
+5413|La semaine dernière a été calme. Celle-ci repart de zéro aujourd’hui.
+5414|Resté en suspens
+5415|Tentons une expérience.
+5416|Verrouillé : {0} sur toi
+5417|Verrouillé : {0} sur {1}
+5418|Perdu en {0} tour
+5419|Perdu en {0} tours
+5420|MÉGA
+5421|RATÉ
+5422|Les nouveaux boss d’abord, puis les butins manquants. Ta cible est conservée.
+5423|Les nouveaux boss d’abord, puis les butins manquants. Tes {0} cibles sont conservées.
+5424|Le lendemain compte
+5425|Ensuite : {0} · encore {1}
+5426|Ni les tiennes, ni celles des autres. Pas de numéros de téléphone, d’adresses ni de vrais noms que les gens n’ont pas partagés eux-mêmes.
+5427|ENCORE UNE MARQUE AVANT {0}
+5428|Pour ouvrir un sujet, il faut le rang {0} ; pour répondre, le rang {1}. Tout le monde peut lire. Chasse d’abord, parle ensuite.
+5429|PUBLIER
+5430|PUI
+5431|Déjà payé
+5432|REPOS
+5433|ANNEAU
+5434|POURRITURE
+5435|Objet rare
+5436|Renvoi — {0} ne trouve rien.
+5437|Renvoi — {0} fait demi-tour.
+5438|Refus le pare : aucun dégât, et tu ripostes. Ou dépense deux segments de Fureur pour parer.
+5439|Refus renvoie la malédiction à l’ennemi.
+5440|Cours quand tu peux, marche s’il le faut, rampe si tu n’as pas le choix ; mais n’abandonne jamais.
+5441|VUE
+5442|CHOISIR UNE ARME
+5443|CHOISIR : {0}
+5444|ENVOYÉE
+5445|ACHETER DES PROVISIONS
+5446|CHEVALIÈRE
+5447|EMPLACEMENT
+5448|CHANGER : {0}
+5449|L’ombre de {0} a rejoint ton armée.
+5450|Dors {0} heures ou plus
+5451|Niveau de Vitesse
+5452|Bâton de la Cour des rêves
+5453|Toujours là.
+5454|Tempête de
+5455|Niveau de Force
+5456|Invocation de l’Écho de {0}
+5457|Fracassant
+5458|DISCUSSION
+5459|LE SOMMET
+5460|TOP
+5461|TOUR
+5462|ENCORE DEUX MARQUES AVANT {0}
+5463|Raconte au prochain chasseur comment tu l’as vaincu ; personne ne croit qu’une marche peut tuer un boss avant de le lire de quelqu’un qui l’a fait.
+5464|Dis-nous ce qui s’est passé
+5465|L’Acolyte de cendre
+5466|L’Errant de cendre
+5467|Le Parjure de cendre
+5468|Le Héraut de cendre
+5469|La Dépouille de cendre
+5470|Le Maraudeur de cendre
+5471|Le Paria de cendre
+5472|Le Pénitent de cendre
+5473|Le Pèlerin de cendre
+5474|Le Revenant de cendre
+5475|La Sentinelle de cendre
+5476|L’Ombre de cendre
+5477|Le Traqueur de cendre
+5478|Le Vagabond de cendre
+5479|L’Acolyte morne
+5480|L’Errant morne
+5481|Le Parjure morne
+5482|Le Héraut morne
+5483|La Dépouille morne
+5484|Le Maraudeur morne
+5485|Le Paria morne
+5486|Le Pénitent morne
+5487|Le Pèlerin morne
+5488|Le Pillard morne
+5489|Le Revenant morne
+5490|La Sentinelle morne
+5491|L’Ombre morne
+5492|Le Traqueur morne
+5493|Le Vagabond morne
+5494|Le Gardien morne
+5495|La Brute
+5496|Les Brutes
+5497|L’Acolyte de braise
+5498|L’Errant de braise
+5499|Le Parjure de braise
+5500|Le Héraut de braise
+5501|La Dépouille de braise
+5502|Le Maraudeur de braise
+5503|Le Paria de braise
+5504|Le Pénitent de braise
+5505|Le Pèlerin de braise
+5506|Le Pillard de braise
+5507|Le Revenant de braise
+5508|La Sentinelle de braise
+5509|L’Ombre de braise
+5510|Le Traqueur de braise
+5511|Le Vagabond de braise
+5512|Le Gardien de braise
+5513|L’Acolyte d’effroi
+5514|L’Errant d’effroi
+5515|Le Parjure d’effroi
+5516|Le Héraut d’effroi
+5517|La Dépouille d’effroi
+5518|Le Maraudeur d’effroi
+5519|Le Paria d’effroi
+5520|Le Pénitent d’effroi
+5521|Le Pèlerin d’effroi
+5522|Le Pillard d’effroi
+5523|Le Revenant d’effroi
+5524|La Sentinelle d’effroi
+5525|L’Ombre d’effroi
+5526|Le Traqueur d’effroi
+5527|Le Vagabond d’effroi
+5528|Le Gardien d’effroi
+5529|La Première Fiole
+5530|Le Gardien du portail est brisé
+5531|Le Gardien du portail est vaincu.
+5532|Le Gardien du portail est sonné.
+5533|L’Acolyte décharné
+5534|L’Errant décharné
+5535|Le Parjure décharné
+5536|Le Héraut décharné
+5537|La Dépouille décharnée
+5538|Le Maraudeur décharné
+5539|Le Paria décharné
+5540|Le Pénitent décharné
+5541|Le Pèlerin décharné
+5542|Le Pillard décharné
+5543|Le Revenant décharné
+5544|La Sentinelle décharnée
+5545|L’Ombre décharnée
+5546|Le Traqueur décharné
+5547|Le Vagabond décharné
+5548|Le Gardien décharné
+5549|L’Acolyte sinistre
+5550|L’Errant sinistre
+5551|Le Parjure sinistre
+5552|Le Héraut sinistre
+5553|La Dépouille sinistre
+5554|Le Maraudeur sinistre
+5555|Le Paria sinistre
+5556|Le Pénitent sinistre
+5557|Le Pèlerin sinistre
+5558|Le Pillard sinistre
+5559|Le Revenant sinistre
+5560|La Sentinelle sinistre
+5561|L’Ombre sinistre
+5562|Le Traqueur sinistre
+5563|Le Vagabond sinistre
+5564|Le Gardien sinistre
+5565|L’Acolyte creux
+5566|L’Errant creux
+5567|Le Parjure creux
+5568|Le Héraut creux
+5569|La Dépouille creuse
+5570|Le Maraudeur creux
+5571|Le Paria creux
+5572|Le Pénitent creux
+5573|Le Pèlerin creux
+5574|Le Pillard creux
+5575|Le Revenant creux
+5576|La Sentinelle creuse
+5577|L’Ombre creuse
+5578|Le Traqueur creux
+5579|Le Vagabond creux
+5580|Le Gardien creux
+5581|L’Acolyte de fer
+5582|L’Errant de fer
+5583|Le Parjure de fer
+5584|Le Héraut de fer
+5585|La Dépouille de fer
+5586|Le Maraudeur de fer
+5587|Le Paria de fer
+5588|Le Pénitent de fer
+5589|Le Pèlerin de fer
+5590|Le Pillard de fer
+5591|La Sentinelle de fer
+5592|L’Ombre de fer
+5593|Le Traqueur de fer
+5594|Le Vagabond de fer
+5595|Le Roi ou la Reine
+5596|Le Créateur
+5597|L’Acolyte endeuillé
+5598|L’Errant endeuillé
+5599|Le Parjure endeuillé
+5600|Le Héraut endeuillé
+5601|La Dépouille endeuillée
+5602|Le Maraudeur endeuillé
+5603|Le Paria endeuillé
+5604|Le Pénitent endeuillé
+5605|Le Pèlerin endeuillé
+5606|Le Pillard endeuillé
+5607|Le Revenant endeuillé
+5608|La Sentinelle endeuillée
+5609|L’Ombre endeuillée
+5610|Le Traqueur endeuillé
+5611|Le Vagabond endeuillé
+5612|Le Gardien endeuillé
+5613|L’Oracle
+5614|L’Acolyte pâle
+5615|L’Errant pâle
+5616|Le Parjure pâle
+5617|Le Héraut pâle
+5618|La Dépouille pâle
+5619|Le Maraudeur pâle
+5620|Le Paria pâle
+5621|Le Pénitent pâle
+5622|Le Pèlerin pâle
+5623|Le Pillard pâle
+5624|Le Revenant pâle
+5625|L’Ombre pâle
+5626|Le Traqueur pâle
+5627|Le Vagabond pâle
+5628|Le Gardien pâle
+5629|Le Reliquaire
+5630|La Bête retraitée
+5631|L’Acolyte fendu
+5632|L’Errant fendu
+5633|Le Parjure fendu
+5634|Le Héraut fendu
+5635|La Dépouille fendue
+5636|Le Maraudeur fendu
+5637|Le Paria fendu
+5638|Le Pénitent fendu
+5639|Le Pèlerin fendu
+5640|Le Pillard fendu
+5641|Le Revenant fendu
+5642|La Sentinelle fendue
+5643|L’Ombre fendue
+5644|Le Traqueur fendu
+5645|Le Vagabond fendu
+5646|Le Gardien fendu
+5647|L’Acolyte noir
+5648|L’Errant noir
+5649|Le Parjure noir
+5650|Le Héraut noir
+5651|La Dépouille noire
+5652|Le Maraudeur noir
+5653|Le Paria noir
+5654|Le Pénitent noir
+5655|Le Pèlerin noir
+5656|Le Pillard noir
+5657|Le Revenant noir
+5658|La Sentinelle noire
+5659|L’Ombre noire
+5660|Le Traqueur noir
+5661|Le Vagabond noir
+5662|Le Gardien noir
+5663|Le Siège
+5664|L’Acolyte austère
+5665|L’Errant austère
+5666|Le Parjure austère
+5667|Le Héraut austère
+5668|La Dépouille austère
+5669|Le Maraudeur austère
+5670|Le Paria austère
+5671|Le Pénitent austère
+5672|Le Pèlerin austère
+5673|Le Pillard austère
+5674|Le Revenant austère
+5675|La Sentinelle austère
+5676|L’Ombre austère
+5677|Le Traqueur austère
+5678|Le Vagabond austère
+5679|Le Gardien austère
+5680|Le Trône
+5681|La vraie forme
+5682|L’Acolyte des ténèbres
+5683|L’Errant des ténèbres
+5684|Le Parjure des ténèbres
+5685|Le Héraut des ténèbres
+5686|La Dépouille des ténèbres
+5687|Le Maraudeur des ténèbres
+5688|Le Paria des ténèbres
+5689|Le Pénitent des ténèbres
+5690|Le Pèlerin des ténèbres
+5691|Le Pillard des ténèbres
+5692|Le Revenant des ténèbres
+5693|La Sentinelle des ténèbres
+5694|L’Ombre des ténèbres
+5695|Le Traqueur des ténèbres
+5696|Le Vagabond des ténèbres
+5697|Le Gardien des ténèbres
+5698|L’Acolyte infâme
+5699|L’Errant infâme
+5700|Le Parjure infâme
+5701|Le Héraut infâme
+5702|La Dépouille infâme
+5703|Le Maraudeur infâme
+5704|Le Paria infâme
+5705|Le Pénitent infâme
+5706|Le Pèlerin infâme
+5707|Le Pillard infâme
+5708|Le Revenant infâme
+5709|La Sentinelle infâme
+5710|L’Ombre infâme
+5711|Le Traqueur infâme
+5712|Le Vagabond infâme
+5713|Le Gardien infâme
+5714|L’Acolyte spectral
+5715|L’Errant spectral
+5716|Le Parjure spectral
+5717|Le Héraut spectral
+5718|La Dépouille spectrale
+5719|Le Maraudeur spectral
+5720|Le Pénitent spectral
+5721|Le Pèlerin spectral
+5722|Le Pillard spectral
+5723|Le Revenant spectral
+5724|La Sentinelle spectrale
+5725|L’Ombre spectrale
+5726|Le Traqueur spectral
+5727|Le Vagabond spectral
+5728|Le Gardien spectral
+5729|Monte une stat au niv. 5 pour éveiller ta voie.
+5730|Réessaie. Si ça continue, dis-le-nous et on corrigera.
+5731|ULTIME · {0}
+5732|Objet ultra-rare
+5733|Sans verrou
+5734|Verdict
+5735|Entraînement vérifié ✓
+5736|ÉGIDE
+5737|PORTÉE PAR {0}
+5738|Marche au moins {0} pas vérifiés par Apple Santé pendant les 24 heures de la chasse. Tout jour, à l’heure de ton appareil, qui atteint ce seuil pendant la chasse bat le boss.
+5739|Marche au moins {0} pas en un seul jour. Tout jour où tu atteins ce seuil bat le boss pour cette chasse.
+5740|Marche {0} pas vérifiés entre dimanche et samedi (la semaine repart dimanche à 0 h, heure du Pacifique). Aucune chasse à lancer : il tombe tout seul dès que ta semaine y arrive, une fois par semaine.
+5741|Marche {0} pas vérifiés au total sur deux jours d’affilée, répartis comme tu veux. Fais tout en un jour et il tombe ce jour-là.
+5742|Marche {0} pas ou plus en un seul jour
+5743|Marche {0} pas vérifiés ou plus avant la fin de la chasse
+5744|Gagné en {0} tour
+5745|Gagné en {0} tours
+5746|Vous avez répondu ensemble à l’appel — un boss coop vous attend, et la flamme brûle toujours.
+5747|Tu chancelles déjà.
+5748|Tu saignes.
+5749|Tu brûles.
+5750|Tu es à terre.
+5751|Le coup t’étourdit.
+5752|Le feu infernal t’enveloppe.
+5753|Tu couvres {0}.
+5754|Tu attires le boss.
+5755|Tu as trop de demandes en attente.
+5756|Tu relèves {0}.
+5757|Tu l’as vu venir.
+5758|Tu prends le coup à la place de {0}.
+5759|Le saignement t’inflige {0}.
+5760|La brûlure t’inflige {0}.
+5761|Tu as touché
+5762|Tu utilises {0} sur {1}.
+5763|Tu utilises {0}.
+5764|Tes 14 derniers jours sont déjà comptés : {0} victoires, {1} XP.
+5765|par nuit
+5766|toute relique la remet à zéro
+5767|chassent avec toi
+5768|à {0} ce soir
+5769|saignement
+5770|brûlure
+5771|vérification
+5772|a obtenu
+5773|montés
+5774|au total
+5775|malédiction
+5776|feu du dragon
+5777|chacun
+5778|trouvées
+5779|feu infernal
+5780|les plus populaires
+5781|chasse avec toi
+5782|à l’instant
+5783|en butin
+5784|nuit de {0}
+5785|nuits de {0}
+5786|du Deuxième Éveillé
+5787|de l’objectif
+5788|de l’objectif de sommeil
+5789|plus de {0} heures ✓
+5790|atteint
+5791|reliques obtenues
+5792|brisure
+5793|fumée
+5794|vendue pour {0} âmes
+5795|étourdissement
+5796|le Souverain des ombres
+5797|venin
+5798|{0} +{1}
+5799|{0} / {1} étages aujourd’hui
+5800|{0} / {1} étages ensemble
+5801|{0} / {1} nuit
+5802|{0} / {1} nuits
+5803|{0} TOUR
+5804|{0} TOURS
+5805|{0} ensemble actif
+5806|{0} ensembles actifs
+5807|{0} activités
+5808|{0} activité
+5809|{0} et {1}
+5810|Fond {0}
+5811|{0} se met en garde.
+5812|{0} se brise.
+5813|{0} brûle plus fort.
+5814|{0} victoire
+5815|{0} victoires
+5816|{0} s’effondre.
+5817|{0} te couvre
+5818|{0} te couvre.
+5819|{0} jour restant
+5820|{0} jours restants
+5821|{0} ne bouge pas.
+5822|{0} attire le boss.
+5823|{0} tombent
+5824|{0} tombe
+5825|{0} étages aujourd’hui
+5826|{0} étages aujourd’hui ·
+5827|{0} reçoit une notification.
+5828|{0} se protège.
+5829|{0} t’inflige {1}
+5830|{0} t’inflige {1}, en garde
+5831|{0} t’inflige {1}, à couvert
+5832|{0} inflige {1} à {2}
+5833|{0} inflige {1} à {2}, en garde
+5834|{0} inflige {1} à {2}, à couvert
+5835|{0} tient bon
+5836|{0} heures de sommeil
+5837|{0} te protège déjà.
+5838|{0} chancelle déjà.
+5839|{0} saigne.
+5840|{0} brûle.
+5841|{0} est à terre. Relève ton allié avec ton sac.
+5842|{0} est à terre. Te voilà sans allié.
+5843|{0} enrage.
+5844|{0} tombe à terre.
+5845|{0} regarde ton invitation
+5846|{0} est hors combat.
+5847|{0} prépare ses provisions
+5848|{0} : vaincu.
+5849|{0} accuse le coup.
+5850|Coup étourdissant sur {0}.
+5851|Le feu infernal enveloppe {0}.
+5852|{0} est maintenant ton ultime.
+5853|Victoire {0} · {1} · {2}
+5854|Victoire {0} · {1} · {2} · en double
+5855|Victoire {0} · {1} · {2} · vendue pour {3} âmes
+5856|encore {0}
+5857|{0} te relève.
+5858|Look {0}
+5859|{0} min de sommeil
+5860|encore {0}
+5861|{0} a d’abord besoin de la dernière mise à jour.
+5862|{0} nuit
+5863|{0} nuits
+5864|{0} de sommeil, {1} nuits d’affilée
+5865|{0} équipes sur {1}
+5866|{0} sur {1} cette semaine
+5867|{0} sur {1} cette semaine · à faire aujourd’hui
+5868|{0} sur {1} · {2} pas, {3} étages, {4} de sommeil en réserve
+5869|{0} sur tes cibles
+5870|{0} ouvertures en {1} jours te font entrer au tirage.
+5871|{0} ou {1}
+5872|{0} a tenu plus longtemps que toi.
+5873|{0} objet rare
+5874|{0} objets rares
+5875|{0} l’a vu venir.
+5876|{0} manche pour se faire relever
+5877|{0} manches pour se faire relever
+5878|{0} jusqu’ici
+5879|{0} âmes par chasse
+5880|{0} copies en double ·
+5881|{0} copie en double ·
+5882|{0} pas + {1} étages en {2} jours
+5883|{0} pas en une semaine
+5884|{0} pas en {1} jours
+5885|{0} pas en {1} jours + {2} de sommeil chaque nuit
+5886|{0} pas pour dépasser {1}.
+5887|{0} pas ensemble
+5888|{0} pas marchés
+5889|{0} provisions
+5890|{0} provision
+5891|{0} prend le coup à ta place.
+5892|{0} subit {1} ({2}).
+5893|{0} fois
+5894|{0} fois
+5895|{0} à {1} lettres, chiffres, espaces, _ ou -.
+5896|{0} objets ultra-rares
+5897|{0} amélioration prête
+5898|{0} améliorations prêtes
+5899|{0} étages vérifiés sur les {1} jours de la chasse
+5900|{0} min d’entraînement en {1} jours + {2} de sommeil les deux nuits
+5901|{0} minutes d’entraînement en {1} jours
+5902|{0} {1} évolue : {2}.
+5903|{0} · BUILD {1}
+5904|{0} · ULTIME · {1}
+5905|{0} · Boss de la semaine
+5906|{0} · vendue pour {1} âmes
+5907|{0} · à toi
+5908|{0} · {1} MIN RESTANTES
+5909|{0} ×{1}
+5910|{0} — VAINCU
+5911|{0} — cautérisé ; sans effet : {1}.
+5912|{0} — {1} : {2}
+5913|{0} — {1} : {2} (CRIT !).
+5914|{0} % de dégâts en moins, {1} manches
+5915|L’app de {0} a reçu ton invitation
+5916|Équipe de {0}
+5917|CLASSE {0}
+5918|{0}. {1} brûle.
+5919|{0}. {1} boit : {2}.
+5920|{0}. {1} se lève : {2}.
+5921|{0} : il manque {1} étages
+5922|{0} : il manque {1} pas
+5923|Victoire {0} · {1} · {2}
+5924|Victoire {0} · {1} · {2} · en double
+5925|Victoire {0} · {1} · {2} · révélée ensuite
+5926|Victoire {0} · {1} · {2} · vendue pour {3} âmes
+5927|Victoire {0} · {1} · {2}
+5928|Victoire {0} · {1} · {2} · en double
+5929|Victoire {0} · {1} · {2} · révélée ensuite
+5930|Victoire {0} · {1} · {2} · vendue pour {3} âmes
+5931|Victoire {0} · {1} · {2}
+5932|Victoire {0} · {1} · {2} · en double
+5933|Victoire {0} · {1} · {2} · révélée ensuite
+5934|Victoire {0} · {1} · {2} · vendue pour {3} âmes
+5935|Victoire {0} · {1} · {2}
+5936|Victoire {0} · {1} · {2} · en double
+5937|Victoire {0} · {1} · {2} · révélée ensuite
+5938|Victoire {0} · {1} · {2} · vendue pour {3} âmes
+5939|{1} utilise {0} sur toi.
+5940|{1} utilise {0}.
+5941|· choisie à minuit
+5942|· gains de {0}
+5943|— UN ARC MYTHIQUE, GAGNÉ, PAS ACHETÉ
+5944|« Ce n’est pas que nous ayons peu de temps, c’est que nous en gaspillons beaucoup. »
+5945|→ LES DEUX
+5946|◆ Fond {0} · {1}
+5947|◆ Look {0} · {1}
+~Erebus|Érèbe
