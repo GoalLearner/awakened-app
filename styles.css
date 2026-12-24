@@ -40316,7 +40316,7 @@ html[lang=fr] .pkb.pkb2.pkb2--duo .pkb-plate.duo.walled .pkb2-bname::after { con
 html[lang=fr] .pkb-plate.duo.archi-locked .pkb2-bname::after { content: "BLOQUÉE"; }
 html[lang=de] .pkb.pkb2.pkb2--duo .pkb-plate.duo.walled .pkb2-bname::after { content: "GESCHÜTZT"; }
 html[lang=de] .settings-v2-btn { font-size: 13px; padding-left: 6px; padding-right: 6px; }   /* Käufe wiederherstellen */
-html[lang=de] .bcard-name { hyphens: auto; -webkit-hyphens: auto; max-height: none; }
+html[lang=de] .bcard-name { font-size: .66rem !important; letter-spacing: 0; hyphens: auto; -webkit-hyphens: auto; max-height: none; }
 @media (max-width: 374px) { html[lang=de] .bcard-name { font-size: .58rem !important; letter-spacing: -.02em; } }
 html[lang=de] .pkb-plate.duo.archi-locked .pkb2-bname::after { content: "GESPERRT"; }
 html:is([lang=fr], [lang=de]) .pkb.pkb2 .ar-bmove:not(.exe) .nm { font-size: 12px; letter-spacing: -.3px; }   /* Concentration */
