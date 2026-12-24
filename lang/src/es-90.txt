@@ -32,3 +32,11 @@
 ~{0} day streak|Racha de {0} días
 ~{0}-day streak|Racha de {0} días
 ~You used {0}!|¡Usaste {0}!
+~TRANSLATE|TRADUCIR
+~TRANSLATING…|TRADUCIENDO…
+~SHOW ORIGINAL|VER ORIGINAL
+~⇄ Translate|⇄ Traducir
+~This post is already in your language.|Esta publicación ya está en tu idioma.
+~Could not translate. Check that Apple’s Translate app is installed.|No se pudo traducir. Revisa que la app Traducir de Apple esté instalada.
+~This post cannot be translated.|Esta publicación no se puede traducir.
+~Could not translate. Try again.|No se pudo traducir. Inténtalo de nuevo.

@@ -93,3 +93,11 @@
 ~{0} day streak|Série de {0} jours
 ~{0}-day streak|Série de {0} jours
 ~You used {0}!|Tu utilises {0} !
+~TRANSLATE|TRADUIRE
+~TRANSLATING…|TRADUCTION…
+~SHOW ORIGINAL|VOIR L’ORIGINAL
+~⇄ Translate|⇄ Traduire
+~This post is already in your language.|Ce message est déjà dans ta langue.
+~Could not translate. Check that Apple’s Translate app is installed.|Traduction impossible. Vérifie que l’app Traduire d’Apple est installée.
+~This post cannot be translated.|Ce message ne peut pas être traduit.
+~Could not translate. Try again.|Traduction impossible. Réessaie.

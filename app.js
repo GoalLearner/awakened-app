@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.11';   // 4.0.11 (W1582, owner 2026-12-22 "push it and build 804 when the tests pass"; 4.0.10 is live, its train closed). 4.0.10 (W1574, owner 2026-12-21 "Build it for now"; Apple approved 4.0.9 on 2026-12-21 and closed its train). 4.0.9 (W1565, owner 2026-12-20 "Build it this way"): the Outsiders, the floor backgrounds, the boss look drops. 4.0.9 (owner 2026-12-19 "Build when all of this is completed"): S-tier drops, Echo without the Arena, the first day. 4.0.8 (W1546, owner 2026-12-13 "Build it and push to TestFlight"; Apple approved 4.0.7 on 2026-12-13 and closed its train): floor 105, the Architect. 4.0.7 (W1525, Apple approved 4.0.6 on 2026-12-11 and closed its train). 4.0.6 (W1497, Apple approved 4.0.5 on 2026-12-08 and closed its train). 4.0.5 (W1490, owner 2026-12-07 "once all is done raise the version and build 761"): co-op plays like the Ascent (W1488), cheaper E-B relic upgrades (W1489), holiday bosses 2 XP (W1487); 4.0.4 was approved, its train closed. 4.0.4 (W1458, owner 2026-12-05 "yes do a test build"): the battle feel test build (4.0.3 was approved, its train closed). 4.0.3 (W1453, owner 2026-12-04 "add the star prompt"): Apple's star sheet in the iOS app. 4.0.2 (W1448, owner 2026-12-04 "Yes build" 727 as 4.0.2): floor 103 eased, the Collection Log counts all 75 relics. 4.0.1 (W1432): floor 103, Eternal Form, the Ascent's music on by default. 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.11-w1596';   // 4.0.11
+  const APP_BUILD_TAG = '4.0.11-w1598';   // 4.0.11
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -68385,6 +68385,125 @@
       '<button type="button" class="board-dots" data-board-menu aria-label="Post options">···</button>' +
     '</div>';
   }
+  // ── W1597 — TRANSLATE (owner 2026-12-24: "yes build the translate button") ──
+  // A post in another language wears TRANSLATE under its words; a tap swaps them for the app's language, another brings the
+  // original back. A post that reads as the hunter's own language has no button, only a row in its ⋯.
+  // W1598 (owner: "Let's do apple's version since it's completely free") — the iPhone itself translates (iOS 18 and up,
+  // native/translate/TranslateBridgePlugin.swift): no server, no cost, and the words never leave the phone. The first time, iOS asks
+  // the hunter to download the two languages. Where the phone cannot do it there is no button at all.
+  const _boardTr = {};   // 'topic:<id>' → { of: the words it was made from, title, body, on, busy }
+  const _BOARD_LANG_WORDS = {
+    en: 'the and you your is are was of for with this that it its my i im to in on we be been can but not just how what when do does did no yes me a an so if at get got have has had will would should all any more new game app boss thanks thank nice good great please love add there they from or as by up out who why still really very steps day today week',
+    es: 'el la los las de que y es un una unos por para con no mi mis se en lo como pero más mas muy gracias hola me te tu yo si sí hay esta este esto está estoy soy ya al del le cuando también tambien todo todos bien juego jefe pasos hoy día buen bueno buenos a porque quiero puede puedo tengo',
+    fr: 'le la les des du de et est un une pour avec que qui pas je tu il elle on nous vous mon ma mes ce cette ça ca sur dans merci bonjour salut cest jai mais très tres plus en ne se si au aux jeu bien tout tous aujourdhui oui non jour pas quand comment suis sont faire',
+    de: 'der die das den dem und ist ein eine einen ich du er sie wir ihr nicht mit für fur auf zu im in es von mein meine aber auch danke hallo sehr wie was wenn kann habe hat bin sind so noch nur schon mehr heute spiel gut ja nein beim zum vom als oder man mir mich dich',
+  };
+  Object.keys(_BOARD_LANG_WORDS).forEach(function (k) { _BOARD_LANG_WORDS[k] = new Set(_BOARD_LANG_WORDS[k].split(' ')); });
+  function _boardMyLang() { try { return (window.AWLang && AWLang.lang) || 'en'; } catch (_) { return 'en'; } }
+  /** True when the text looks like it is not in the app's language. */
+  function _boardForeign(text) {
+    const mine = _boardMyLang();
+    const s = String(text || '').replace(/@[\p{L}\p{N}_]+/gu, ' ').toLowerCase();
+    const all = (s.match(/\p{L}/gu) || []).length; if (all < 2) return false;
+    const kana = (s.match(/[\u3040-\u30ff]/g) || []).length, latin = (s.match(/\p{Script=Latin}/gu) || []).length;
+    if (latin < all / 2) return mine !== 'ja' || !(kana || (s.match(/[\u3400-\u9fff]/g) || []).length > all / 2);   // Japanese, or a script the app has no language for
+    if (mine === 'ja') return true;
+    const words = s.normalize('NFC').replace(/['’]/g, '').match(/\p{L}+/gu) || [];
+    const score = {}; Object.keys(_BOARD_LANG_WORDS).forEach(function (k) { score[k] = words.filter(function (w) { return _BOARD_LANG_WORDS[k].has(w); }).length; });
+    if (/[¿¡ñ]/.test(s)) score.es += 2; if (/ß/.test(s)) score.de += 2;
+    const best = Math.max.apply(null, Object.keys(score).map(function (k) { return score[k]; }));
+    return best > 0 ? score[mine] < best : words.length >= 5;   // five words and none we know: another language
+  }
+  function _boardTrText(kind, p) { return (kind === 'topic' ? String(p.title || '') + '\n' : '') + String(p.body || ''); }
+  function _boardTrOf(kind, p) { const s = _boardTr[kind + ':' + p.id]; return s && s.of === _boardTrText(kind, p) ? s : null; }   // an edited post starts over
+  /** What the post says right now: the translation when it is showing. */
+  function _boardShown(kind, p) { const s = _boardTrOf(kind, p); return s && s.on ? { title: s.title || p.title, body: s.body } : p; }
+  let _boardTrOn = false, _boardTrLine = Promise.resolve();
+  const _BOARD_TR_WAIT = 120000;   // a first download can take a while
+  function _boardTrPlug() { try { return (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.TranslateBridge) || null; } catch (_) { return null; } }
+  (function () { const P = _boardTrPlug(); if (P) { try { P.available().then(function (r) { _boardTrOn = !!(r && r.ok); }, function () {}); } catch (_) {} } })();
+  /** The language the post most looks like, to help the phone with a short one. '' = no idea. */
+  function _boardTrHint(text) {
+    if (/[\u3040-\u30ff]/.test(text)) return 'ja';
+    const words = String(text).toLowerCase().replace(/@[\p{L}\p{N}_]+/gu, ' ').replace(/['’]/g, '').match(/\p{L}+/gu) || [];
+    let best = '', top = 0, tie = false;
+    Object.keys(_BOARD_LANG_WORDS).forEach(function (k) {
+      const n = words.filter(function (w) { return _BOARD_LANG_WORDS[k].has(w); }).length;
+      if (n > top) { best = k; top = n; tie = false; } else if (n && n === top) tie = true;
+    });
+    return tie ? '' : best;
+  }
+  /** One post through the phone, line by line, so its breaks and lists survive. → { ok, title, body } | { ok, same } | { ok: false, code } */
+  async function _boardTrAsk(kind, p) {
+    const P = _boardTrPlug(); if (!P) return { ok: false, code: 'UNAVAILABLE' };
+    const all = _boardTrText(kind, p).split('\n'), at = [];
+    all.forEach(function (l, i) { if (/\p{L}/u.test(l)) at.push(i); });
+    if (!at.length) return { ok: true, same: true };
+    let r;
+    try { r = await P.translate({ lines: at.map(function (i) { return all[i]; }), target: _boardMyLang(), hint: _boardTrHint(all.join(' ')) }); }
+    catch (e) { return { ok: false, code: (e && e.code) || 'FAILED' }; }
+    if (r && r.same) return { ok: true, same: true };
+    if (!r || !Array.isArray(r.lines) || r.lines.length !== at.length) return { ok: false, code: 'FAILED' };
+    at.forEach(function (i, n) {
+      const names = all[i].match(/@[\p{L}\p{N}_]+/gu) || [], out = String(r.lines[n] || '').replace(/\s*\n\s*/g, ' ');
+      const got = out.match(/@[\p{L}\p{N}_]+/gu) || []; let k = 0;
+      all[i] = names.length && got.length === names.length ? out.replace(/@[\p{L}\p{N}_]+/gu, function () { return names[k++]; }) : out;   // a name is never translated
+    });
+    const title = kind === 'topic' ? all.shift() : '';
+    return { ok: true, title: title, body: all.join('\n') };
+  }
+  /** One at a time: the phone runs a single translation. */
+  function _boardTrQueue(kind, p) {
+    const run = _boardTrLine.then(function () {
+      return Promise.race([_boardTrAsk(kind, p), new Promise(function (r) { setTimeout(function () { r({ ok: false, code: 'FAILED' }); }, _BOARD_TR_WAIT); })]);
+    });
+    _boardTrLine = run.catch(function () {});
+    return run;
+  }
+  function _boardTrBtn(kind, p) {
+    if (!_boardTrOn) return '';
+    const s = _boardTrOf(kind, p);
+    if (!s && (_boardIsMe(p.author) || !_boardForeign(_boardTrText(kind, p)))) return '';
+    if (s && s.same) return '';
+    return '<button type="button" class="board-tr" data-board-translate' + (s && s.busy ? ' disabled' : '') + '>' + (s && s.busy ? 'TRANSLATING…' : s && s.on ? 'SHOW ORIGINAL' : 'TRANSLATE') + '</button>';
+  }
+  function _boardTrFind(postEl) {
+    const d = _boardTopicData; if (!d || !postEl) return null;
+    const id = postEl.getAttribute('data-board-post');
+    return postEl.getAttribute('data-board-kind') === 'topic' ? (d.topic && d.topic.id === id ? d.topic : null) : d.replies.filter(function (x) { return x.id === id; })[0] || null;
+  }
+  /** Repaint only this post's words and button: nothing else on the page moves or closes. */
+  function _boardTrPaint(kind, p) {
+    if (!_boardSheet) return;
+    const el = _boardSheet.querySelector('[data-board-kind="' + kind + '"][data-board-post="' + p.id + '"]'); if (!el) return;
+    const own = function (sel) { return Array.prototype.filter.call(el.querySelectorAll(sel), function (x) { return x.closest('[data-board-post]') === el; })[0]; };
+    const shown = _boardShown(kind, p), tt = own('.board-op-title'), tx = own('.board-ptext'), old = own('.board-tr');
+    if (tt) tt.textContent = shown.title || '';
+    if (tx) tx.innerHTML = _boardFmt(shown.body);
+    if (old) old.remove();
+    if (tx) tx.insertAdjacentHTML('afterend', _boardTrBtn(kind, p));
+  }
+  async function _boardTranslate(postEl) {
+    const p = _boardTrFind(postEl); if (!p) return;
+    const kind = postEl.getAttribute('data-board-kind'), key = kind + ':' + p.id;
+    const panel = postEl.querySelector('[data-board-menu-panel]'); if (panel) panel.classList.add('hidden');
+    let s = _boardTrOf(kind, p);
+    if (s && s.busy) return;
+    if (s && s.body) { s.on = !s.on; _boardTrPaint(kind, p); return; }
+    s = _boardTr[key] = { of: _boardTrText(kind, p), busy: true };
+    _boardTrPaint(kind, p);
+    let res; try { res = await _boardTrQueue(kind, p); } catch (_) { res = { ok: false, code: 'FAILED' }; }
+    if (_boardTr[key] !== s) return;
+    if (res && res.ok && res.same) { _boardTr[key] = { of: s.of, same: true }; _boardToast('This post is already in your language.'); }
+    else if (res && res.ok && res.body) _boardTr[key] = { of: s.of, title: res.title || '', body: res.body, on: true };
+    else {
+      delete _boardTr[key];
+      const c = res && res.code;
+      if (c !== 'CANCELLED') _boardToast(c === 'UNSUPPORTED' ? 'This post cannot be translated.' : c === 'NO_MODEL' ? 'Could not translate. Check that Apple’s Translate app is installed.' : 'Could not translate. Try again.');
+    }
+    const now = _boardTopicData && (kind === 'topic' ? _boardTopicData.topic : _boardTopicData.replies.filter(function (x) { return x.id === p.id; })[0]);
+    if (now && now.id === p.id) _boardTrPaint(kind, now);
+  }
   /** The ⋯ popover: Edit / Delete on your own post, Copy, Block + Report on others', the MOD row for moderators. */
   function _boardMenuHtml(kind, p, mine, canMod) {
     const alias = (p.author && p.author.alias) || 'hunter';
@@ -68393,6 +68512,7 @@
       rows += '<button type="button" class="board-menu-item" data-board-edit>✎ Edit</button>' +   // W1001 — topics too
         '<button type="button" class="board-menu-item board-menu-item--d" data-board-del>🗑 Delete</button><div class="board-menu-sep"></div>';
     }
+    if (_boardTrOn && !_boardTrBtn(kind, p) && !(_boardTrOf(kind, p) || {}).same) rows += '<button type="button" class="board-menu-item" data-board-translate>⇄ Translate</button>';   // W1597
     rows += '<button type="button" class="board-menu-item" data-board-copy>⧉ Copy text</button>';
     if (!mine) {
       rows += '<button type="button" class="board-menu-item" data-board-block>◌ Block ' + esc(_dn(alias)) + '</button>' +
@@ -68428,8 +68548,8 @@
         (t.locked ? '<span class="board-tag board-tag--lock">LOCKED</span>' : '') +
         (t.hidden ? '<span class="board-hiddenpill">HIDDEN · moderators only</span>' : '') +
       '</div>' +
-      '<h2 class="board-op-title">' + esc(t.title || '') + '</h2>' +
-      '<p class="board-ptext">' + _boardFmt(t.body) + '</p>' +
+      '<h2 class="board-op-title">' + esc(_boardShown('topic', t).title || '') + '</h2>' +
+      '<p class="board-ptext">' + _boardFmt(_boardShown('topic', t).body) + '</p>' + _boardTrBtn('topic', t) +
       '<div class="board-pfoot">' +
         '<button type="button" class="board-up' + (t.voted ? ' board-up--on' : '') + '" data-board-vote="' + esc(t.id || '') + '" aria-pressed="' + (t.voted ? 'true' : 'false') + '" aria-label="Upvote">▲ <span class="board-up-n">' + (Number(t.up_count) || 0) + '</span></button>' +
         '<button type="button" class="board-act" data-board-reply-to="" data-name="' + esc(a.alias || '') + '">' + _BOARD_REPLY_ICON + 'REPLY</button>' +
@@ -68457,7 +68577,7 @@
     return '<article class="' + (isSub ? 'board-subrp' : 'board-rp') + (mine ? ' board-rp--mine' : '') + (r.hidden ? ' board-rp--hidden' : '') + (_boardHlId && _boardHlId === r.id ? ' board-rp--hl' : '') + '"' +
         ' data-board-post="' + esc(r.id || '') + '" data-board-kind="reply" data-board-author="' + esc(a.author_id || '') + '" data-board-alias="' + esc(a.alias || 'hunter') + '">' +
       _boardWhoHtml(a, r, { opId: opId, sub: isSub }) +
-      '<p class="board-ptext">' + _boardFmt(r.body) + '</p>' +
+      '<p class="board-ptext">' + _boardFmt(_boardShown('reply', r).body) + '</p>' + _boardTrBtn('reply', r) +
       '<div class="board-pfoot">' +
         '<button type="button" class="board-up' + (r.voted ? ' board-up--on' : '') + '" data-board-rvote="' + esc(r.id || '') + '" aria-pressed="' + (r.voted ? 'true' : 'false') + '" aria-label="Upvote reply">▲ <span class="board-up-n">' + (Number(r.up_count) || 0) + '</span></button>' +
         '<button type="button" class="board-act" data-board-reply-to="' + esc(parent) + '" data-name="' + esc(a.alias || '') + '">' + _BOARD_REPLY_ICON + 'REPLY</button>' +
@@ -68662,8 +68782,9 @@
     if (!postEl) return;
     const id = postEl.getAttribute('data-board-post'); const kind = postEl.getAttribute('data-board-kind');
     const d = _boardTopicData; let text = '';
-    if (d && kind === 'topic' && d.topic) text = (d.topic.title || '') + '\n' + (d.topic.body || '');
-    else if (d) { const r = d.replies.filter(function (x) { return x.id === id; })[0]; if (r) text = r.body || ''; }
+    const sh = function (p) { return _boardShown(kind, p); };   // W1597 — the words on screen
+    if (d && kind === 'topic' && d.topic) text = (sh(d.topic).title || '') + '\n' + (sh(d.topic).body || '');
+    else if (d) { const r = d.replies.filter(function (x) { return x.id === id; })[0]; if (r) text = sh(r).body || ''; }
     if (!text) { const pt = postEl.querySelector('.board-ptext'); text = (pt && pt.textContent) || ''; }
     const panel = postEl.querySelector('[data-board-menu-panel]'); if (panel) panel.classList.add('hidden');
     _boardCopyText(text, 'Copied.');
@@ -68839,6 +68960,7 @@
       if ((el = t.closest('[data-board-share]'))) { e.preventDefault(); _boardShare(); return; }
       if ((el = t.closest('[data-board-edit]'))) { e.preventDefault(); _boardEditStart(el.closest('[data-board-post]')); return; }
       if ((el = t.closest('[data-board-del]'))) { e.preventDefault(); if (_boardArm(el, 'Tap again to delete')) _boardAct('delete', el.closest('[data-board-post]')); return; }
+      if ((el = t.closest('[data-board-translate]'))) { e.preventDefault(); _boardTranslate(el.closest('[data-board-post]')); return; }   // W1597
       if ((el = t.closest('[data-board-copy]'))) { e.preventDefault(); _boardCopy(el.closest('[data-board-post]')); return; }
       if ((el = t.closest('[data-board-report-open]'))) { e.preventDefault(); const row = el.parentNode.querySelector('[data-board-report-row]'); if (row) row.classList.toggle('hidden'); return; }
       if ((el = t.closest('[data-board-reply-to], [data-board-reply]'))) {
@@ -69004,6 +69126,7 @@
   // QA hooks
   try {
     window.__board = {
+      foreign: _boardForeign, ask: _boardTrAsk,   // W1597, W1598
       render: renderBoardSection, me: function () { return _boardMe; },
       rules: openBoardRules, compose: openBoardComposer, open: openBoardTopic, list: openBoardList,
       settings: renderBoardBlocksSettings, pane: _cmSetPane, sort: _boardSetSort, tag: _boardSetTag,

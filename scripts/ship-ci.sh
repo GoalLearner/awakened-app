@@ -192,6 +192,16 @@ echo "  Archive: $ARCHIVE"
 echo "  Version: $(/usr/libexec/PlistBuddy -c 'Print :ApplicationProperties:CFBundleShortVersionString' "$ARCHIVE/Info.plist") ($(/usr/libexec/PlistBuddy -c 'Print :ApplicationProperties:CFBundleVersion' "$ARCHIVE/Info.plist"))"
 echo ""
 
+# W1598 — Translation must be a WEAK link: iOS 15 and 16 do not have it, and a normal link closes the app at launch there.
+APP_BIN="$(find "$ARCHIVE/Products/Applications" -maxdepth 2 -name App -type f | head -1)"
+[ -n "$APP_BIN" ] || { echo "✖ The app's binary was not found in the archive. Not uploading."; exit 1; }
+TB_LINKS="$(otool -l "$APP_BIN" | grep -A2 -E 'cmd LC_LOAD(_WEAK)?_DYLIB' | grep -B2 'Translation' || true)"
+if echo "$TB_LINKS" | grep -q 'cmd LC_LOAD_DYLIB'; then
+  echo "✖ Translation is linked normally, not weakly. Not uploading:"; echo "$TB_LINKS"; exit 1
+fi
+echo "  Translation link: $(echo "$TB_LINKS" | grep -c 'LC_LOAD_WEAK_DYLIB' || true) weak, 0 normal"
+echo ""
+
 # ── 8. Export + upload to App Store Connect (TestFlight) ─────────────
 echo "── [8] Export and upload ──"
 EXPORT_OPTS="$WORK/ExportOptions.plist"

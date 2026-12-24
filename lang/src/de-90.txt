@@ -97,3 +97,11 @@
 ~{0} Day Streak|{0} Tage in Serie
 ~{0} day streak|{0} Tage in Serie
 ~{0}-day streak|{0} Tage in Serie
+~TRANSLATE|ÜBERSETZEN
+~TRANSLATING…|WIRD ÜBERSETZT…
+~SHOW ORIGINAL|ORIGINAL ZEIGEN
+~⇄ Translate|⇄ Übersetzen
+~This post is already in your language.|Dieser Beitrag ist schon in deiner Sprache.
+~Could not translate. Check that Apple’s Translate app is installed.|Übersetzung fehlgeschlagen. Prüfe, ob Apples App „Übersetzen“ installiert ist.
+~This post cannot be translated.|Dieser Beitrag kann nicht übersetzt werden.
+~Could not translate. Try again.|Übersetzung fehlgeschlagen. Versuch es noch einmal.

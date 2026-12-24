@@ -682,6 +682,49 @@ echo "  UIScene life cycle: manifest + SceneDelegate + configurationForConnectin
 echo "  Xcode: $(xcodebuild -version 2>/dev/null | head -1)"
 echo ""
 
+# ── 8f. Translate on the Community board (W1598) ───────────────────
+# native/translate/TranslateBridgePlugin.swift lets the board use Apple's on-device translation.
+# Each run, idempotently: the file into the App target (the 8d xcodeproj pattern), its class into
+# packageClassList of the bundled capacitor.config.json (the list Capacitor registers plugins
+# from; `cap sync` writes only npm plugins there), and Translation linked WEAKLY: the framework
+# does not exist on iOS 15 and 16, where a normal link would close the app at launch.
+# scripts/ship-ci.sh checks the finished archive for that.
+echo "── [8f] Translate bridge (W1598) ──"
+TB_SRC="native/translate/TranslateBridgePlugin.swift"
+TB_DST="ios/App/App/TranslateBridgePlugin.swift"
+TB_CFG="ios/App/App/capacitor.config.json"
+[ -f "$TB_SRC" ] && [ -f "$TB_CFG" ] || { echo "  ✖ $TB_SRC or $TB_CFG not found. STOPPING."; exit 1; }
+cp -f "$TB_SRC" "$TB_DST"
+TB_WEAK="Translation"
+# translationTask lives in this companion framework; name it only where the SDK has it
+if [ -d "$(xcrun --sdk iphoneos --show-sdk-path)/System/Library/Frameworks/_Translation_SwiftUI.framework" ]; then TB_WEAK="$TB_WEAK _Translation_SwiftUI"; fi
+(cd ios/App && TB_WEAK="$TB_WEAK" ruby -e "
+  require 'xcodeproj'
+  project = Xcodeproj::Project.open('App.xcodeproj')
+  target = project.targets.find { |t| t.name == 'App' }
+  raise 'App target not found' unless target
+  group = project.main_group['App']
+  raise 'App group not found' unless group
+  ref = group.files.find { |f| f.path == 'TranslateBridgePlugin.swift' }
+  ref ||= group.new_file('TranslateBridgePlugin.swift')
+  target.add_file_references([ref]) unless target.source_build_phase.files_references.include?(ref)
+  target.build_configurations.each do |c|
+    flags = c.build_settings['OTHER_LDFLAGS'] || ['\$(inherited)']
+    flags = flags.split(' ') if flags.is_a?(String)
+    ENV['TB_WEAK'].split(' ').each { |f| flags += ['-weak_framework', f] unless flags.include?(f) }
+    c.build_settings['OTHER_LDFLAGS'] = flags
+  end
+  project.save
+  puts '  TranslateBridgePlugin.swift: in the App target, weak: ' + ENV['TB_WEAK']
+")
+TB_CFG="$TB_CFG" node -e "
+  const fs = require('fs'), p = process.env.TB_CFG, c = JSON.parse(fs.readFileSync(p, 'utf8'));
+  c.packageClassList = [...new Set([...(c.packageClassList || []), 'TranslateBridgePlugin'])];
+  fs.writeFileSync(p, JSON.stringify(c, null, '\t'));
+  console.log('  packageClassList: ' + c.packageClassList.length + ' plugins, TranslateBridgePlugin in');
+"
+echo ""
+
 # ── 9. Wire CODE_SIGN_ENTITLEMENTS into Xcode project ───────────────
 echo "── [9/9] Wire CODE_SIGN_ENTITLEMENTS into project.pbxproj ──"
 (cd ios/App && ruby -e "

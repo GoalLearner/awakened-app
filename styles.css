@@ -33460,6 +33460,9 @@ button.pc-shard { cursor: pointer; font: inherit; -webkit-appearance: none; appe
 .board-rp { position: relative; padding: 12px 12px 10px; border-radius: 14px; background: var(--b-card); border: 1px solid rgba(255,255,255,0.08); animation: board-in .3s cubic-bezier(.2,.9,.2,1); }
 .board-rp--mine { border-color: rgba(139,92,246,0.4); }
 .board-rp--hl { border-color: rgba(245,184,66,0.55) !important; box-shadow: 0 0 16px rgba(245,184,66,0.15); }
+.board-tr { display: inline-block; margin: 6px 0 0 -7px; padding: 7px; border: 0; background: transparent; font-family: var(--b-mono); font-size: 9px; font-weight: 800; letter-spacing: 1.2px; color: var(--b-vio-lt); cursor: pointer; -webkit-appearance: none; appearance: none; -webkit-tap-highlight-color: transparent; }   /* W1597 */
+.board-tr:disabled { color: var(--b-ink3); }
+.board-tr + .board-pfoot { margin-top: 5px; }
 .board-rp .board-ptext { font-size: 14px; margin-top: 9px; }
 .board-subs { margin-top: 10px; padding-left: 12px; border-left: 2px solid rgba(139,92,246,0.3); display: flex; flex-direction: column; gap: 6px; }
 .board-subs.hidden { display: none !important; }

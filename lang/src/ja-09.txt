@@ -74,3 +74,11 @@
 ~{0} Day Streak|{0}日連続
 ~{0} day streak|{0}日連続
 ~{0}-day streak|{0}日連続
+~TRANSLATE|翻訳
+~TRANSLATING…|翻訳中…
+~SHOW ORIGINAL|原文を表示
+~⇄ Translate|⇄ 翻訳する
+~This post is already in your language.|この投稿はすでにあなたの言語です。
+~Could not translate. Check that Apple’s Translate app is installed.|翻訳できませんでした。Appleの「翻訳」アプリが入っているか確認してください。
+~This post cannot be translated.|この投稿は翻訳できません。
+~Could not translate. Try again.|翻訳できませんでした。もう一度お試しください。
