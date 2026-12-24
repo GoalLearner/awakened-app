@@ -5477,6 +5477,7 @@ window.AW_PHRASES = {"\"A rare relic has awakened.\"":"「レアな遺物が目�
 "{0} calls a Spawn.":"{0}が眷属を呼び出した。",
 "{0} calls you to a co-op hunt against {1}. Tap to answer.":"{0}が{1}との共闘に呼んでいます。タップして応じましょう。",
 "{0} can't be equipped — missing slot type.":"{0}は装備できません。対応する枠がありません。",
+"{0} cancelled the invite.":"{0}が招待を取り消しました。",
 "{0} carried the hunt":"{0}が討伐を引っ張りました",
 "{0} clear":"攻略{0}回",
 "{0} clears":"攻略{0}回",

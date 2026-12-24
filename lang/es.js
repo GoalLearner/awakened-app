@@ -5470,6 +5470,7 @@ window.AW_PHRASES = {"\"A rare relic has awakened.\"":"\"Una reliquia rara ha de
 "{0} calls a Spawn.":"{0} llama a un Engendro.",
 "{0} calls you to a co-op hunt against {1}. Tap to answer.":"{0} te llama a una cacería cooperativa contra {1}. Toca para responder.",
 "{0} can't be equipped — missing slot type.":"{0} no se puede equipar — falta el tipo de espacio.",
+"{0} cancelled the invite.":"{0} canceló la invitación.",
 "{0} carried the hunt":"{0} cargó con la cacería",
 "{0} clear":"{0} victoria",
 "{0} clears":"{0} victorias",

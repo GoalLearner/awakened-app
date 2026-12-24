@@ -62,3 +62,4 @@
 ~{0} minute ago|{0}分前
 ~{0} day ago|{0}日前
 ~Rally horn sent to {0} hunter{1}|{0}人に呼びかけました
+~{0} cancelled the invite.|{0}が招待を取り消しました。

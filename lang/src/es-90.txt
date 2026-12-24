@@ -19,3 +19,4 @@
 ~{0} minute ago|hace {0} minuto
 ~{0} day ago|hace {0} día
 ~· {0} spot|· {0} puesto
+~{0} cancelled the invite.|{0} canceló la invitación.
