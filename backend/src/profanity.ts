@@ -377,7 +377,9 @@ export function isProfaneWord(token: string): boolean {
   if (stripped.length === 0) return false;
   for (const w of PROFANITY_WORDS) { if (matchesProseWord(stripped, w)) return true; }
   const normalized = normalizeFull(token);
-  for (const w of NORMALIZED_WORDS) { if (matchesProseWord(normalized, w)) return true; }
+  // W1593 — "con" (Spanish "with") and "pis" are what coon and piss collapse to; the words themselves are caught above
+  for (const w of NORMALIZED_WORDS) { if (!ALIAS_SKIP_COLLAPSED.has(w) && matchesProseWord(normalized, w)) return true; }
+  if (/^co{2,}ns?$/.test(stripped) || /^f+u+k+$/.test(stripped)) return true;
   const deleeted = deLeet(token);
   for (const w of PROFANITY_WORDS) { if (matchesProseWord(deleeted, w)) return true; }
   return false;
