@@ -2505,7 +2505,7 @@ window.AW_PHRASES = {"\"A rare relic has awakened.\"":"„Ein seltenes Relikt is
 "No one has reached me since.”":"Seitdem hat mich niemand erreicht.“",
 "No pacts yet.":"Noch keine Pakte.",
 "No pairs yet.":"Noch keine Duos.",
-"No partner can run":"Kein Partner schafft das",
+"No partner can run":"Kein Partner frei für:",
 "No personal information.":"Keine persönlichen Daten.",
 "No quote":"Kein Zitat",
 "No raids":"Keine Raids",

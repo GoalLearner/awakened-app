@@ -90,3 +90,4 @@
 ~EXIT|BEENDEN
 ~BOARD|SCORES
 ~BOARD{0}|SCORES{0}
+~No partner can run|Kein Partner frei für:

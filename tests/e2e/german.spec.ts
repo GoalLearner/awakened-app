@@ -29,7 +29,7 @@ test('dates, times, numbers, names and quotes the German way', async ({ page }) 
   await boot(page, 'de');
   const N = '\u00a0';
   const say: Record<string, string> = {
-    'Jan 1': `1.${N}Jan.`, 'Sat, Dec 26': `Sa, 26.${N}Dez.`, '7:00 PM': '19:00', '12:30 AM PST': '0:30 PST', '12:00 PM': '12:00',
+    'Jan 2': `2.${N}Jan.`, 'Sat, Dec 26': `Sa, 26.${N}Dez.`, '7:00 PM': '19:00', '12:30 AM PST': '0:30 PST', '12:00 PM': '12:00',
     '12,400 steps': '12.400 Schritte', '14,000 / 21,000': '14.000 / 21.000', '1.25%': '1,25%', '4.0.11': '4.0.11', '233,999': '233.999',
     'The Bleak Shade used CLEAVE!': 'Der Trostlose Schemen setzt SPALTHIEB ein!', 'You passed Julius': 'Du hast Julius überholt', 'Drops from Erebus': 'Droppt bei: Erebus',
     '+1 STRENGTH +2 SPEED from upgrades': '+1 STÄRKE +2 TEMPO durch Aufwertungen', 'A line nobody has put into German, 1,000 days long': 'A line nobody has put into German, 1,000 days long',
