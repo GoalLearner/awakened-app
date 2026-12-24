@@ -1,0 +1,600 @@
+1800|L’Alchimiste tombe. Ses Brutes s’effondrent avec lui.
+1801|Ta Fureur est au max. Déchaîne-la !
+1802|Que vas-tu faire ?
+1803|Santé rendue : {0} % · Tes coups frappent {1} % plus fort pendant {2} tours
+1804|Venin pendant {0} tours · Impossible à purifier
+1805|Tes coups frappent {0} % moins fort pendant {1} tours
+1806|Fiole {0}{1}
+1807|+{0} % VITESSE · +{1} % ATTAQUE
+1808|FORME ÉTERNELLE
+1809|Chaque plaie se referme.
+1810|TOI
+1811|Son rythme
+1812|Fureur 0 %
+1813|FUREUR
+1814|FUREUR PRÊTE
+1815|DÉCHAÎNER
+1816|Accélérer
+1817|Musique
+1818|Ennemi
+1819|Ombre d’entraînement
+1820|Aperçu : {0}
+1821|APERÇU · {0}
+1822|REJOUER
+1823|{0} chancelle — un coup net et c’est fini !
+1824|Tu reprends appui — une blessure de plus et c’est fini.
+1825|{0} tombe !
+1826|{0} prend la Forme éternelle. Chaque plaie se referme.
+1827|Challenger
+1828|ÉTAGE {0} — {1}
+1829|Tu ripostes !
+1830|Tu as utilisé
+1831|COUP CRITIQUE !
+1832|SUPER EFFICACE !
+1833|PEU EFFICACE…
+1834|{0} utilise {1} !
+1835|PARADE !
+1836|ESQUIVE !
+1837|PROTÉGÉ !
+1838|RENVOYÉ !
+1839|INTERROMPU !
+1840|ESQUIVÉ !
+1841|CAUTÉRISÉ — AUCUN EFFET
+1842|Les deux combattants tombent — égalité.
+1843|{0} est à terre !
+1844|Ton ennemi
+1845|Tu tombes…
+1846|{0} tombe !
+1847|Les deux prétendants tombent !
+1848|BOSS VAINCU
+1849|ÉTAGE RÉUSSI
+1850|VICTOIRE
+1851|Choisis ton premier coup.
+1852|FAIBLE FACE À TOI
+1853|TE RÉSISTE
+1854|{0} à s’éveiller
+1855|Fraîchement éveillé
+1856|SYSTÈME · LIBÉRATION
+1857|« Le Déchaîné tremble… »
+1858|…et
+1859|se souvient de lui-même.
+1860|« Personne ne m’a rejoint depuis. »
+1861|« Alors c’est fait.
+1862|Monte plus haut que moi. »
+1863|Deuxième
+1864|à s’éveiller
+1865|Tu es n° {0} à s’éveiller.
+1866|Ta place est en train d’être inscrite.
+1867|QUE CELA SOIT INSCRIT
+1868|LE DEUXIÈME ÉVEILLÉ
+1869|Ceux d’avant
+1870|L’ASCENSION · ACHEVÉE
+1871|Le Deuxième Éveillé
+1872|SURPASSÉ
+1873|TEMPS JUSQU’AU SOMMET
+1874|LE PANTHÉON DES ÉVEILLÉS
+1875|♪ FINAL
+1876|MONTE EN PUISSANCE
+1877|L’Ascension — étage {0} achevé. Le Deuxième Éveillé.
+1878|Touche pour continuer ▸
+1879|{0}Partager ton sommet
+1880|Entrer dans le Panthéon ▸
+1881|Dix étages. Continue de compter.
+1882|Alors passe.
+1883|Voilà. C’est comme ça.
+1884|Moi non plus.
+1885|Tu n’as pas fait demi-tour.
+1886|Reprends-les. Garde-les, cette fois.
+1887|Garde ton titre. Le mien n’était que dorure.
+1888|Je lui dirai que tu arrives.
+1889|Étage {0} · Palier
+1890|Boss vaincu
+1891|Étages {0}–{1}{2}
+1892|Conquis
+1893|Sa puissance
+1894|Il n’a rien dit.
+1895|· ensuite : {0}
+1896|Sans faute
+1897|Étage 100 — Le Premier Éveillé
+1898|, Déchaîné
+1899|Le Déchaîné tremble…
+1900|Le Sommet · Étage 100
+1901|— Le Premier Éveillé
+1902|Jour {0}
+1903|L’Ascension · 100 sur 100
+1904|Étage
+1905|Temps jusqu’au sommet · {0}
+1906|{0} jusqu’au sommet
+1907|Étages
+1908|Jour
+1909|Le Sommet · À toi
+1910|L’Ascension · Achevée
+1911|Le Panthéon des Éveillés
+1912|ENTRER DANS LE PANTHÉON
+1913|· {0} à s’éveiller
+1914|↗ Partager le sommet
+1915|Premier
+1916|Deuxième
+1917|Troisième
+1918|Quatrième
+1919|Cinquième
+1920|Sixième
+1921|Septième
+1922|Huitième
+1923|Neuvième
+1924|Dixième
+1925|Onzième
+1926|Douzième
+1927|Treizième
+1928|Quatorzième
+1929|Quinzième
+1930|Seizième
+1931|Dix-septième
+1932|Dix-huitième
+1933|Dix-neuvième
+1934|Vingtième
+1935|Aucun chasseur ne l’avait jamais fait.
+1936|Seuls {0} chasseurs y sont parvenus.
+1937|{0} Éveillé
+1938|est le {0} Éveillé
+1939|A réussi l’étage 100 de l’Ascension. {0}
+1940|Continuer
+1941|PREMIER
+1942|TA PLACE
+1943|Réussis l’étage {0} pour entrer.
+1944|RETOUR À LA TOUR
+1945|L’étage
+1946|SANS FAUTE
+1947|{0}{1} RESTANTES AUJOURD’HUI
+1948|ÉLEVÉ
+1949|Le sommet est à toi
+1950|L’étage {0}{1} est ouvert
+1951|NOUVEAU TITRE
+1952|NOUVELLE ULTIME
+1953|ÂMES REPRISES
+1954|{0} RESTANTES AUJOURD’HUI
+1955|Rien ne compte
+1956|EXHIBITION
+1957|LA TOUR RÉPOND À LA FORCE
+1958|Le Gardien de fer garde une lame.
+1959|CE QUI T’A VAINCU
+1960|dégâts, tour {0}
+1961|ÉTAGE SUIVANT · {0}
+1962|QUITTER L’ASCENSION
+1963|RÉESSAYER
+1964|{0}Partager cette victoire
+1965|RÉUSSI
+1966|Couleur du titre
+1967|COULEUR DU TITRE
+1968|Flammes{0}
+1969|PORTÉ
+1970|ÉTAGE {0} / {1}
+1971|VICTOIRES {0} / {1}
+1972|Titres
+1973|‹ Retour à ta carte
+1974|‹ Retour à la Tour
+1975|Abandonner ce combat ? Il comptera comme une défaite.
+1976|Vaincs l’étage {0} pour débloquer Flammes.
+1977|Se débloque à l’étage {0}.
+1978|L’Arène est scellée
+1979|Les duels classés ouvriront quand assez de rivaux se seront
+1980|éveillés
+1981|— l’Arène rassemble encore des chasseurs.
+1982|D’ici là, c’est à la Tour que s’entraînent les légendes :
+1983|gravis l’Ascension
+1984|DÉSIGNE SA CIBLE
+1985|Il désigne sa cible. Passé la moitié, les coups lourds arrivent plus vite.
+1986|EN GARDE
+1987|ESQUIVE
+1988|COUVERTURE
+1989|BRISURE
+1990|AVEUGLÉ
+1991|LIEN
+1992|BRISÉ
+1993|RAGE
+1994|SONNÉ
+1995|SEUL
+1996|TONIQUE
+1997|Nourriture
+1998|Rend 15 %
+1999|Potion de soin
+2000|Rend 35 %
+2001|Potion
+2002|Tonique d’attaque
+2003|Tonique
+2004|Tonique de garde
+2005|Réanimation
+2006|Relève ton allié à 30 %
+2007|Soin complet
+2008|Rend toute la santé
+2009|Soin
+2010|Réanimation totale
+2011|Relève ton allié à fond
+2012|Relève
+2013|Ta puissance est de {0}. {1}
+2014|TROP FORT POUR TOI
+2015|SOUS LE NIVEAU CONSEILLÉ
+2016|Les duos aussi loin sous {0} ne gagnent presque jamais.
+2017|Sous {0}, la plupart des duos perdent sans Soin complet et Réanimation totale.
+2018|Acheter {0}, {1} âmes
+2019|BOUTIQUE
+2020|· PROVISIONS
+2021|‹ Retour
+2022|Retirer {0}
+2023|Emporter {0}
+2024|PORTAIL {0}
+2025|ACHETER DES PROVISIONS {0}
+2026|Péage : {0} âmes
+2027|, dépensées victoire ou défaite.
+2028|Si vous êtes tous les deux à terre, tout ce qui reste dans ton sac est perdu.
+2029|En cas de victoire, les objets non utilisés reviennent avec toi.
+2030|ENTRER DANS LE PORTAIL {0}
+2031|{0} attend ·
+2032|Pas encore de provisions.
+2033|Ta puissance est de {0}
+2034|, {0} des {1} pour lesquels ce boss est conçu.{2}
+2035|Les duos aussi loin en dessous ne gagnent presque jamais.
+2036|Il te faut {0} âmes pour le péage.
+2037|PORTAILS COOP
+2038|CLASSEMENT{0}
+2039|PUISSANCE
+2040|VICTOIRES
+2041|CONSEILLÉ {0}
+2042|REPRENDRE LE COMBAT {0}
+2043|INVITER UN AMI {0}
+2044|BOUTIQUE DE PROVISIONS
+2045|SUIVANT
+2046|Pas encore d’amis.
+2047|En ligne
+2048|Doit faire la mise à jour
+2049|Aucun de tes amis n’est passé récemment.
+2050|DANS L’APP EN CE MOMENT
+2051|AMIS
+2052|· INVITER UN AMI
+2053|Tu ne peux entrer qu’avec un ami.
+2054|Ce chasseur n’est pas disponible.
+2055|L’un de vous n’a pas encore atteint ce portail.
+2056|Ce chasseur est déjà en combat.
+2057|Il lui faut d’abord la dernière mise à jour.
+2058|Tu es déjà en combat.
+2059|Ralentis un instant, puis réessaie.
+2060|Connecte-toi pour combattre avec un ami.
+2061|Cette invitation a pris fin.
+2062|Ce combat est déjà complet.
+2063|Portail injoignable. Vérifie ta connexion et réessaie.
+2064|Ton ami
+2065|· SALON
+2066|ANNULER
+2067|ANNULER L’INVITATION
+2068|Tu rejoins {0}…
+2069|Envoi de ton invitation…
+2070|Le combat commence quand ton ami entre dans le portail.
+2071|Invitation envoyée à {0}
+2072|PRÉPARATION
+2073|Invitation ouverte
+2074|Ton ami
+2075|Le combat a été abandonné.
+2076|L’invitation a pris fin.
+2077|Un ami
+2078|{0} t’invite au Portail {1}
+2079|{0} t’invite
+2080|PORTAIL {0} · {1}
+2081|REJOINDRE
+2082|Pas maintenant
+2083|L’invitation a expiré.
+2084|Impossible de charger le classement.
+2085|Pas encore de duos.
+2086|DUO
+2087|PORTAIL
+2088|MANCHES
+2089|CLASSEMENT
+2090|· MEILLEUR PORTAIL, MOINS DE MANCHES
+2091|Allié
+2092|Rejeton
+2093|Vous deux
+2094|À TERRE {0}
+2095|CIBLE
+2096|Union
+2097|UNION
+2098|Phase
+2099|Déchaîner {0}
+2100|SONNÉ
+2101|Couvrir
+2102|Tenir
+2103|Frappe unie
+2104|Hors combat
+2105|À terre · {0}{1} pour relever
+2106|Absent · l’IA joue
+2107|Verrouillé : {0}
+2108|A choisi {0}
+2109|Choisit…
+2110|PORTAIL {0} · MANCHE {1}
+2111|Objet
+2112|Sac
+2113|Pour {0}
+2114|Attirer le boss
+2115|Vous la choisissez tous les deux. Une seule frappe.
+2116|Ta Fureur est au max.
+2117|Depuis le sac
+2118|Utiliser sur
+2119|UTILISER SUR
+2120|Cible
+2121|‹ Coups
+2122|VERROUILLÉ
+2123|Tous les deux verrouillés.
+2124|Verrouillé. En attente de {0}…
+2125|Tu es hors combat.
+2126|Tu es à terre. {0} peut te relever.
+2127|Relève ton allié avec ton sac.
+2128|Tu es seul.
+2129|L’Union est au max. Frappez ensemble.
+2130|Ta Fureur est au max. Déchaîne {0}.
+2131|ESQUIVÉ
+2132|L’Union est au max.
+2133|Union {0}{1}.
+2134|FRAPPE UNIE
+2135|Frappe unie : {0}
+2136|{0}{1} pour la Frappe unie.
+2137|Tu attires
+2138|ATTAQUE +
+2139|GARDE +
+2140|Tu utilises
+2141|RELEVÉ
+2142|Tu relèves
+2143|ARMURE BRISÉE
+2144|BLINDÉ
+2145|L’armure se brise{0}
+2146|REJETON
+2147|{0} appelle un Rejeton.
+2148|La Sentence s’abat sur {0}{1}.
+2149|SENTENCE BLOQUÉE
+2150|{0} arrête la Sentence.
+2151|La Sentence se dissipe.
+2152|Elle s’abat dans {0}.
+2153|PHASE {0}
+2154|REPOUSSÉ
+2155|TEMPÊTE
+2156|La tempête
+2157|REFLÉTÉ
+2158|Le lien : {0} partage{1}.
+2159|Relève ton allié.
+2160|Le portail tient.
+2161|MYTHIQUE
+2162|S · ULTRA-RARE
+2163|OMBRE MYTHIQUE · +{0} %
+2164|FOND DE CARTE
+2165|TITRE GAGNÉ
+2166|BUTINS
+2167|VICTOIRE {0}
+2168|Pas de butin cette fois.
+2169|{0}{1} À CHAQUE VICTOIRE
+2170|Heaume
+2171|Son ombre · +{0} %
+2172|Une relique S
+2173|Son fond de carte
+2174|Titre : {0}
+2175|GAGNÉ
+2176|{0} / {1} VICTOIRES
+2177|CONTINUER {0}
+2178|Le portail tient
+2179|ÂMES
+2180|De retour avec toi :
+2181|Perdu dans le portail :
+2182|Le portail tombe
+2183|Estocade du gardien
+2184|Choc du portail
+2185|Désigne sa cible
+2186|Diamant
+2187|Platine
+2188|Or
+2189|Argent
+2190|Bronze
+2191|Emblème de rang Bronze
+2192|Emblème de rang Argent
+2193|Emblème de rang Or
+2194|Emblème de rang Platine
+2195|Emblème de rang Diamant
+2196|Emblème de rang Maître
+2197|Emblème de rang Éveillé
+2198|Ce code de duel est introuvable.
+2199|Ce duel est déjà complet.
+2200|Ce duel est déjà terminé.
+2201|Tu ne peux pas te défier toi-même.
+2202|Connecte-toi pour lancer un duel.
+2203|Essaie d’en créer un autre.
+2204|Duel injoignable. Vérifie ta connexion et réessaie.
+2205|Connecte-toi pour défier un ami en duel.
+2206|Le mode classé s’éveille bientôt
+2207|classés
+2208|combats contre un chasseur IA de ton rang, pour que ton ELO bouge quand même.
+2209|{0}Affronter un Écho à la place
+2210|Compris
+2211|Dernier jour
+2212|Saison {0}
+2213|Série de {0}
+2214|Forme récente
+2215|Bilan
+2216|Affronter un Écho
+2217|Classé
+2218|Entrer
+2219|Trouver un match
+2220|{0} Bientôt
+2221|Non classé
+2222|Échelle
+2223|Historique des matchs
+2224|L’
+2225|ARÈNE
+2226|Impossible de charger ton classement.
+2227|Touche pour réessayer
+2228|Sans rang
+2229|Prouve ta valeur
+2230|Placement {0} / {1}
+2231|Gagne tes matchs de placement pour obtenir un rang.
+2232|Ton rang reste caché jusqu’à la fin du placement.
+2233|ELO max
+2234|Rang mondial
+2235|ELO actuel
+2236|{0} avant
+2237|Mondial
+2238|PvP CLASSÉ
+2239|L’Arène
+2240|En temps réel, arbitré par le serveur.
+2241|COMBAT D’ÉCHO
+2242|DUEL CLASSÉ
+2243|Invocation d’un Écho
+2244|compte pour ton rang
+2245|DÉFIER UN AMI
+2246|Duel amical
+2247|Touche pour copier
+2248|PARTAGE CE CODE
+2249|Copier le code
+2250|En attente de ton adversaire…
+2251|ENTRE LE CODE
+2252|Créer un code
+2253|Partage-le — le premier à entrer sera ton adversaire
+2254|OU ENTRE UN CODE
+2255|Rejoindre
+2256|Placement {0}/{1}
+2257|Gagne ton rang
+2258|Retour à l’Arène
+2259|L’Échelle
+2260|L’Échelle t’attend
+2261|Prends le sommet
+2262|Aucun chasseur n’est encore classé. Gagne tes matchs de placement, et les places sont à prendre.
+2263|Pas encore de duels. Trouve un match pour commencer ton bilan.
+2264|BOT
+2265|Classé
+2266|Amical
+2267|Victoire
+2268|Égalité
+2269|Défaite
+2270|TON BILAN
+2271|Tes duels récents.
+2272|Connecte-toi d’abord
+2273|Aucun Écho pour l’instant
+2274|Tu ne peux affronter que l’Écho d’un ami accepté.
+2275|Ce chasseur doit d’abord ouvrir la dernière version de l’app.
+2276|Ce chasseur est introuvable.
+2277|Écho injoignable. Vérifie ta connexion et réessaie.
+2278|Pas encore d’amis
+2279|non classé
+2280|ÉCHO AMICAL
+2281|Entre le code partagé par ton ami.
+2282|Copié !
+2283|+{0} ombres
+2284|Frappe en premier
+2285|Arme
+2286|Spécial
+2287|DUEL CLASSÉ
+2288|CLASSÉ
+2289|Le duel commence. Choisis ton coup.
+2290|À toi de jouer
+2291|Tu descends en
+2292|Tu rejoins les
+2293|Tu montes en
+2294|« L’échelle éprouve tous ceux qui montent. Garde l’équilibre — et remonte. »
+2295|« Tu es au sommet de l’échelle. Peu de chasseurs comptent un jour parmi les Éveillés. »
+2296|« Ceux qui ont fait leurs preuves montent plus haut. L’échelle plie à ta volonté. »
+2297|Nouvel ELO
+2298|Chute
+2299|Montée
+2300|Surpassé
+2301|Touche l’écran pour continuer
+2302|Prends ta place
+2303|Final
+2304|Ta cote
+2305|depuis {0}
+2306|Sommet atteint
+2307|Série de victoires
+2308|Tu t’es absenté trop longtemps
+2309|Tu as quitté le combat
+2310|En tête
+2311|Égalité après
+2312|Gagné en
+2313|Perdu en
+2314|Écho
+2315|REFAIRE UN COMBAT
+2316|Fini
+2317|DÉGÂTS INFLIGÉS
+2318|PLUS GROS COUP
+2319|SANTÉ RESTANTE
+2320|MATCH NUL
+2321|Parfaite égalité au son de la cloche.
+2322|Tu as abandonné le duel.
+2323|Tu as perdu la connexion.
+2324|Tu as devancé {0} jusqu’au bout.
+2325|Tu as surpassé {0}. Mérité, pas offert.
+2326|{0} t’a surpassé. Reviens plus affûté.
+2327|Arène
+2328|Prends ton rang
+2329|Duel classé
+2330|Écho amical
+2331|Duel amical
+2332|Retour à l’Arène
+2333|Refaire un combat
+2334|Nouveau match
+2335|Revanche
+2336|{0} veut une revanche !
+2337|Refuser
+2338|L’offre de revanche a expiré.
+2339|Quitter ce combat ?
+2340|Quitter le match ? Ça compte comme un abandon.
+2341|{0} ELO{1}
+2342|Scellée — elle rassemble des chasseurs. Gravis l’Ascension.
+2343|PvP classé
+2344|Entrer dans l’Arène
+2345|Rival
+2346|DOUBLE
+2347|rang {0}
+2348|RANG {0}
+2349|Relique niveau {0}
+2350|NIV {0}
+2351|Bonus d’ensemble
+2352|Total
+2353|Équipe des reliques pour augmenter ta Puissance d’équipement.
+2354|Une mesure pondérée de la force de combat de ton build — les stats mêmes que ton chasseur emporte dans l’Ascension et en PvP.
+2355|Les stats de chaque relique comptent selon leur rôle au combat :
+2356|Améliorer des reliques et compléter des ensembles l’augmente.
+2357|Comment marche la Puissance d’équipement
+2358|Touche pour fermer
+2359|★ Meilleure
+2360|▲ +{0} face à l’équipée
+2361|▼ {0} face à l’équipée
+2362|= Égale à l’équipée
+2363|{0} · ÉQUIPÉE
+2364|· EMPLACEMENT VIDE
+2365|PORTÉE
+2366|Tout
+2367|Ouvrir l’historique des butins
+2368|Récompenses
+2369|PUI {0}
+2370|Les reliques mythiques arrivent maintenant au niveau max. {0} âmes remboursées.
+2371|Les reliques rares ne s’améliorent plus. {0} âmes remboursées.
+2372|Améliorer les reliques de E à B coûte moins cher. {0} âmes remboursées.
+2373|Tombe de {0} dans le Portail coop {1}{2}
+2374|Vaincs l’étage {0} de l’Ascension
+2375|NON ÉCHANGEABLE
+2376|TROPHÉE
+2377|VENDRE
+2378|ACHETER
+2379|Il manque {0}
+2380|ULTRA-RARE
+2381|Tombe de {0}
+2382|Prix
+2383|Ton solde
+2384|Après l’achat
+2385|Il te faut
+2386|{0} âmes de plus
+2387|Confirmer l’achat
+2388|Vendre pour
+2389|Après la vente
+2390|Équipée — dernier exemplaire.
+2391|Retire cette relique avant de la vendre.
+2392|Confirmer la vente
+2393|Sur {0}{1}
+2394|Vendre {0}{1}
+2395|Tu gardes un exemplaire de chaque relique. Les mythiques ne sont jamais vendues.
+2396|Tout vendre
+2397|{0} achetée −{1} âmes
+2398|✦ Butin : {0} !
+2399|Pitié éveillée :

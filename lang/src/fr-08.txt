@@ -1,0 +1,600 @@
+4200|Podiums au Portail-Monde
+4201|Finis en tête des dégâts d’un Portail-Monde
+4202|{0}MVP DU PORTAIL-MONDE
+4203|Un jour à 15 000 pas
+4204|{0} EN UN JOUR
+4205|Jour à 20K
+4206|Marche 20 000 pas en un jour
+4207|Un jour à 20 000 pas
+4208|JOUR À 20K
+4209|LA GARDE-ROBE
+4210|{0}Looks
+4211|{0}Fonds
+4212|{0}Encres
+4213|{0}Auras
+4214|{0}Insignes
+4215|{0}Cadres
+4216|{0}Ultimes
+4217|Achetés{0}
+4218|Gagnés · {0}{1}
+4219|BUTIN DE PORTAIL
+4220|1 SUR {0}
+4221|Les huit d’élite
+4222|Les montants
+4223|Les marginaux
+4224|Tes looks
+4225|Rien qu’à toi
+4226|Rang {0} · {1}
+4227|PAR DÉFAUT
+4228|De base
+4229|Gagné · {0}
+4230|RANG {0} / {1}
+4231|Retirer {0}
+4232|Insignes · {0} sur {1}
+4233|AUCUN INSIGNE
+4234|Par défaut
+4235|La Forge
+4236|L’Encrier
+4237|Les Éléments
+4238|Les Insignes
+4239|Les Ultimes
+4240|Ton rang
+4241|Ton palier
+4242|/ Éveillé
+4243|Boss vaincus
+4244|existent
+4245|Fin
+4246|1er janv.
+4247|{0}{1} sur {2}
+4248|Précédent
+4249|Suivant
+4250|RANG {0} · {1}
+4251|BUTIN DES FÊTES
+4252|FAIT POUR TOI
+4253|METTRE SUR LA CARTE
+4254|ÉQUIPER LES DEUX
+4255|Tu ne peux pas encore porter ce skin.
+4256|Awakened Premium
+4257|Tu es membre. Merci.
+4258|✓ Abonnement actif
+4259|Gère ou annule quand tu veux dans Réglages → Identifiant Apple → Abonnements.
+4260|L’abonnement complet. Annule quand tu veux.
+4261|Mensuel — {0}/mois
+4262|Annuel — {0}/an · 33 % DE MOINS
+4263|Restaurer les achats
+4264|Conditions d’utilisation
+4265|Politique de confidentialité
+4266|Chasses coop gratuites
+4267|Invoque et réponds sans payer les frais d’entrée.
+4268|Statut de membre
+4269|Chaque futur avantage de membre, dès sa sortie.
+4270|Premium arrive bientôt — merci pour ton soutien.
+4271|✦ Bienvenue dans Awakened Premium.
+4272|Achat reçu — ton abonnement apparaîtra sous peu.
+4273|Connecte-toi d’abord avec Apple — une session d’invité ne peut pas avoir d’abonnement
+4274|La restauration sera possible quand les achats seront ouverts.
+4275|Achats restaurés.
+4276|Rien à restaurer.
+4277|Essaie l’un de ceux-ci :
+4278|3 à 20 caractères · lettres, chiffres, espaces, _ et - seulement.
+4279|Ce nom est pris — choisis-en un autre.
+4280|La connexion a expiré. Touche de nouveau Se connecter avec Apple.
+4281|Connexion impossible. Réessaie.
+4282|Échec de la connexion — réessaie.
+4283|EN CHASSE
+4284|A FAIM · 2×
+4285|Vaincu ×{0}
+4286|Voir les détails : {0}
+4287|Vaincu aujourd’hui
+4288|Vaincu cette semaine
+4289|{0} musculation · {1} / {2} kcal
+4290|{0} / {1} {2} · d’affilée
+4291|Aucun boss ne t’attend pour l’instant. Reviens quand d’autres donjons se rempliront.
+4292|PORTAIL DES FÊTES · JUSQU’AU 1ER JANV.
+4293|BOSS DE RANG {0}
+4294|🐾 LA PISTE DU LOUP — gratuite chaque jour jusqu’à obtenir les Bottes usées par la piste.{0}
+4295|◈ OMBRE LIÉE — {0} marche avec toi.
+4296|◈ EXTRACTION OUVERTE — {0} en moins de {1} h, et elle se lève.
+4297|◈ Ombre 1 sur {0} · +{1} % Ascension
+4298|◆ JACKPOT S · {0} % par victoire : une relique du Souverain, ou une mythique.
+4299|✉ LA CORRESPONDANCE · lettres : {0}{2} ›
+4300|{0}Musculation{1}
+4301|{0} / {1} kcal actives
+4302|sur {0} jours d’affilée{1}
+4303|· {0} jusqu’ici
+4304|{0} / {1} {2} — d’affilée
+4305|{0} / {1} pas
+4306|Atteins le rang {0} pour l’affronter
+4307|Atteins le rang {0} pour la chasse
+4308|EN CHASSE DEPUIS {0}
+4309|CHASSE EXPIRÉE
+4310|FIN DE LA CHASSE DANS {0}
+4311|CHASSER DE NOUVEAU
+4312|AFFRONTER LE BOSS
+4313|{0} — {1} ÂMES
+4314|Il te faut plus d’âmes — comment en gagner ›
+4315|Cette chasse est déjà payée
+4316|Âmes disponibles
+4317|Ce boss ne compte tes progrès que pendant que tu le chasses. Tu peux chasser jusqu’à 3 boss à la fois.
+4318|INDISPONIBLE
+4319|Relique garantie
+4320|Pitié rare
+4321|une Rare ou une Ultra la remet à zéro
+4322|Pitié ultra
+4323|seule une Ultra la remet à zéro
+4324|Portail des fêtes · Vaincu
+4325|Rang {0} · Vaincu
+4326|CHASSER DE NOUVEAU — {0} ÂMES
+4327|{0}Partager cette victoire
+4328|Arrêter de chasser {0} ? Ta série en cours repartira de zéro.
+4329|Une bête à deux têtes, sans angle mort.
+4330|Elle s’enroule en travers de l’ancienne route frontalière, une tête tournée vers l’avant, l’autre vers l’arrière. Aucun voyageur seul n’échappe aux deux. Chasse-la avec un allié, et partagez son regard.
+4331|Deux chasseurs : 4 000 pas ensemble en 24 h
+4332|Fais équipe avec un autre chasseur. Dans les 24 heures qui suivent l’arrivée de ton allié, marchez 4 000 pas vérifiés à vous deux, une route par tête. La victoire compte pour les deux chasseurs.
+4333|LES DEUX TÊTES TOMBENT
+4334|LA GUEULE A ENCORE FAIM
+4335|Elle ne s’arrête pas pour dormir. Toi non plus.
+4336|Une colonne d’ombres en armure qui marche sur la route frontalière depuis la fin de l’ancienne guerre — sans repos, sans arrivée. Impossible de l’épuiser en un seul jour. Amène un allié, et usez-la en deux jours.
+4337|Deux chasseurs : 12 000 pas ensemble en 48 h
+4338|Fais équipe avec un autre chasseur. Dans les 48 heures qui suivent l’arrivée de ton allié, marchez 12 000 pas vérifiés à vous deux — tenez plus longtemps que la colonne qui ne se repose jamais. La victoire compte pour les deux chasseurs.
+4339|LA MARCHE S’ARRÊTE
+4340|LA COLONNE MARCHE TOUJOURS
+4341|Trois routes se croisent là où il attend. Prenez-en une chacun.
+4342|Il dort là où trois routes se croisent et s’éveille dès que quelqu’un en foule une. Quelle que soit ta route, il court les deux autres. Viens avec deux alliés, prenez une route chacun, et ne lui laissez nulle part où courir.
+4343|Trois chasseurs : 9 000 pas ensemble en 24 h
+4344|Invoque DEUX alliés. Dans les 24 heures qui suivent la formation du groupe complet, parcourez 9 000 pas vérifiés à vous trois. La victoire compte pour les trois chasseurs.
+4345|LES CARREFOURS SONT LIBRES
+4346|LE MOLOSSE CHASSE TOUJOURS
+4347|Il rattrape tout ce qui fuit. Alors cesse de fuir — et devancez-le ensemble.
+4348|Une longue bête basse qui vit pour la poursuite : elle ne sprinte jamais, ne se fatigue jamais, elle avance simplement jusqu’à ce que la proie tombe. Un chasseur seul, elle l’use jusqu’à l’os. Deux, qui se relaient sans jamais rompre l’allure, l’épuisent à leur tour.
+4349|Deux chasseurs : 8 000 pas ensemble en 24 h
+4350|Fais équipe avec un autre chasseur. Dans les 24 heures qui suivent l’arrivée de ton allié, parcourez 8 000 pas vérifiés à vous deux — restez en mouvement, gardez l’avance, et épuisez l’Effroi. La victoire compte pour les deux chasseurs.
+4351|L’EFFROI EST ÉPUISÉ
+4352|L’EFFROI COURT TOUJOURS
+4353|Une couronne attend en haut du dernier escalier. Monte la prendre.
+4354|Il ne descend pas. Il n’est jamais descendu. Le Monarque creux garde son trône en haut d’un escalier sans fin et laisse la montée faucher tous ceux qui voudraient l’atteindre. Montez ensemble — étage après étage — jusqu’à hauteur de la couronne, et arrachez-la.
+4355|Deux chasseurs : 14 étages ensemble en 24 h
+4356|LE TRÔNE EST PRIS
+4357|LE TRÔNE GARDE SON ROI
+4358|Deux gardiens, deux routes. Marchez ET montez plus qu’eux — ensemble.
+4359|On les a chargés de garder la route basse et le haut escalier, et ils ont dépéri à leur poste jusqu’à n’être plus que guet. Un seul chemin ne suffit jamais : il faut parcourir le terrain ET gravir les marches. Deux chasseurs qui se partagent la distance et la montée ne laissent plus rien à garder aux Gardiens décharnés.
+4360|Deux chasseurs : 8 000 pas ET 6 étages en 24 h
+4361|Fais équipe avec un autre chasseur. Dans les 24 heures qui suivent l’arrivée de ton allié, parcourez 8 000 pas vérifiés ET montez 6 étages vérifiés à vous deux. Il faut LES DEUX pour vaincre les Gardiens — partagez-vous la route et la montée comme vous voulez. La victoire compte pour les deux chasseurs.
+4362|LES GARDIENS TOMBENT
+4363|LES GARDIENS TIENNENT TOUJOURS
+4364|Une voix marche, une voix monte. Faites taire les deux pour finir le chant.
+4365|Il chante à deux voix qui ne se rejoignent jamais — l’une arpente le long plat obscur, l’autre tourne dans l’escalier sans fin. Ne réponds qu’à l’une et l’autre chante plus fort. Usez la première en marchant ET dépassez la seconde en montant, ensemble, et le Chœur brisé se tait enfin.
+4366|Deux chasseurs : 11 000 pas ET 8 étages en 24 h
+4367|Fais équipe avec un autre chasseur. Dans les 24 heures qui suivent l’arrivée de ton allié, parcourez 11 000 pas vérifiés ET montez 8 étages vérifiés à vous deux. Il faut atteindre LES DEUX objectifs. La victoire compte pour les deux chasseurs.
+4368|LE CHŒUR SE TAIT
+4369|LE CHŒUR TIENT
+4370|Trois portails, un seul guetteur. Elle ne peut pas les tenir tous à la fois.
+4371|Elle se tient là où trois portails s’ouvrent sur la même obscurité, et nul n’est jamais passé, car elle n’a jamais eu qu’un portail à surveiller à la fois. Trois chasseurs, trois portails, tous en même temps, et la Sentinelle doit choisir.
+4372|Trois chasseurs : 16 500 pas ensemble en 24 h
+4373|Invoque DEUX alliés. Dans les 24 heures qui suivent la formation du groupe complet, parcourez 16 500 pas vérifiés à vous trois. La victoire compte pour les trois chasseurs.
+4374|LA SENTINELLE EST AVEUGLÉE
+4375|LA SENTINELLE VEILLE TOUJOURS
+4376|Un titan, fendu en deux. Chaque moitié marche vers un horizon différent.
+4377|Bien avant l’ouverture des portails, quelque chose a fendu un titan par le milieu — et les deux moitiés ont continué à marcher. Elles vont chacune de leur côté, l’une use les routes, l’autre use les escaliers, et le sol entre elles ne guérit jamais. Aucun chasseur n’abat la moitié d’un titan. Amène un partenaire, prenez un horizon chacun, et refermez la plaie en deux jours.
+4378|Deux chasseurs : 28 000 pas ET 16 étages en 48 h
+4379|Fais équipe avec un autre chasseur. Dans les 48 heures qui suivent l’arrivée de ton allié, parcourez 28 000 pas vérifiés ET montez 16 étages vérifiés à vous deux. Il faut atteindre LES DEUX objectifs. La victoire compte pour les deux chasseurs.
+4380|LA PLAIE EST REFERMÉE
+4381|LES MOITIÉS MARCHENT TOUJOURS
+4382|Trois géants, un seul corps. Suivez le rythme des trois.
+4383|Trois géants ont été liés en un seul corps pour garder fermé le dernier portail. Chacun y marche encore à sa façon, et aucun chasseur seul ne peut suivre les trois. Amène deux alliés, suivez-le foulée pour foulée, et il se défait.
+4384|Trois chasseurs : 21 000 pas ensemble en 24 h
+4385|Invoque DEUX alliés. Dans les 24 heures qui suivent la formation du groupe complet, parcourez 21 000 pas vérifiés à vous trois. La victoire compte pour les trois chasseurs.
+4386|LE COLOSSE SE DÉFAIT
+4387|LE COLOSSE TIENT TOUJOURS
+4388|Deux géants sous un seul joug. Aucun ne bouge si les deux ne marchent pas.
+4389|Deux géants partagent un joug de fer. Chacun marche sur sa route, et aucun ne bouge si l’autre ne bouge pas.
+4390|Deux chasseurs : 7 000 pas chacun en 24 h
+4391|Chacun de vous marche 7 000 pas vérifiés en 24 heures. Les pas en trop de l’un ne comptent pas pour l’autre. La victoire compte pour les deux chasseurs.
+4392|LE JOUG SE BRISE
+4393|LE JOUG TIENT
+4394|Deux grimpeurs, une seule chaîne. Aucun ne s’élève seul.
+4395|Deux grimpeurs ailés partagent une chaîne. Chacun gravit son escalier, et aucun ne s’élève si l’autre ne s’élève pas.
+4396|Deux chasseurs : 8 étages chacun en 24 h
+4397|Chacun de vous monte 8 étages vérifiés en 24 heures. Les étages en trop de l’un ne comptent pas pour l’autre. La victoire compte pour les deux chasseurs.
+4398|LA CHAÎNE CÈDE
+4399|LA CHAÎNE TIENT
+4400|Trois trônes, une seule faim. Il faut trois chasseurs pour l’affamer.
+4401|Trois ombres couronnées tiennent leur cour dans les profondeurs, et leur faim est triple : quelle que soit la route d’un chasseur, deux trônes surveillent encore les autres. Aucun duo ne les a jamais détrônées. Amenez un troisième — divisez le regard de la cour en trois — et faites se dérober le royaume sous elle.
+4402|Trois chasseurs : 12 000 pas ensemble en 24 h
+4403|Invoque DEUX alliés. Dans les 24 heures qui suivent la formation du groupe complet, parcourez 12 000 pas vérifiés à vous trois. La victoire compte pour les trois chasseurs.
+4404|LA COUR EST RENVERSÉE
+4405|LA COUR RÈGNE TOUJOURS
+4406|La colonie n’a jamais dormi. Son roi n’est jamais tombé.
+4407|Loin sous le portail, la colonie travaille sans fin — un million de pattes, pas d’aube, pas de repos, et sur son trône un roi à la chitine violette qui n’a jamais fermé les yeux. On ne peut ni surpasser son essaim en nombre ni sa cour en labeur. Deux chasseurs restent son seul angle mort : marchez plus que la colonie le jour, puis faites la seule chose dont le Roi est incapable — dormir, vraiment, et vous réveiller plus forts que l’essaim.
+4408|Deux chasseurs : 51 000 pas + 43,5 h de sommeil en 72 h
+4409|Fais équipe avec un autre chasseur. Dans les 72 heures qui suivent l’arrivée de ton allié, marchez 51 000 pas vérifiés ET cumulez 43,5 heures de sommeil vérifié à vous deux — soit 8 500 pas et une nuit de 7 h 15 chacun, chaque jour pendant trois jours. La victoire compte pour les deux chasseurs.
+4410|LA COLONIE S’AGENOUILLE
+4411|LE ROI NE DORT JAMAIS
+4412|Deux rois enchaînés poignet contre poignet. L’un ne peut pas traîner l’autre.
+4413|Deux rois ont été enchaînés poignet contre poignet pour une guerre qu’aucun ne voulait perdre. L’un ne peut pas entraîner la chute de l’autre. Chacun de vous abat le sien.
+4414|Deux chasseurs : 8 500 pas chacun en 24 h
+4415|Chacun de vous marche 8 500 pas vérifiés en 24 heures. Les pas en trop de l’un ne comptent pas pour l’autre. La victoire compte pour les deux chasseurs.
+4416|LES DEUX COURONNES TOMBENT
+4417|LES ROIS TIENNENT TOUJOURS
+4418|Fendu par le milieu. Chaque moitié s’élève de sa propre aile.
+4419|Quelque chose l’a fendu par le milieu, et chaque moitié s’élève encore de sa propre aile. Chacun de vous en fait tomber une en montant.
+4420|Deux chasseurs : 10 étages chacun en 24 h
+4421|Chacun de vous monte 10 étages vérifiés en 24 heures. Les étages en trop de l’un ne comptent pas pour l’autre. La victoire compte pour les deux chasseurs.
+4422|LES DEUX MOITIÉS TOMBENT
+4423|IL S’ÉLÈVE ENCORE
+4424|Un dieu qui ricane parce qu’il t’a déjà compté.
+4425|Rassemble un groupe de quatre à six chasseurs. Dans les 80 heures qui suivent la formation du groupe, parcourez 200 000 pas vérifiés ET montez 200 étages vérifiés à vous tous — l’objectif ne diminue jamais, donc un groupe plus petit porte une part plus lourde. La victoire compte pour chaque chasseur encore debout, et le Dieu peut céder l’une de ses trois armes mythiques.
+4426|LE RICTUS TOMBE
+4427|IL SOURIAIT DEPUIS LE DÉBUT
+4428|La chasse n’a jamais commencé — {0} âmes rendues.
+4429|RAID · {0}–{1} CHASSEURS
+4430|TRIO · 3 CHASSEURS
+4431|COOP · 2 CHASSEURS
+4432|Groupe trouvé — la chasse est lancée.
+4433|Assez de chasseurs dans la file — ton groupe se forme d’un instant à l’autre.
+4434|Tu es en tête de file. Dès qu’un autre chasseur arrive, vous êtes associés.
+4435|{0} chasseurs en file · il en faut {1}.
+4436|EN FILE DE RAID
+4437|en file
+4438|Tu peux fermer l’app — on te prévient dès que ton groupe se forme.
+4439|QUITTER LA FILE
+4440|{0} est tombé !
+4441|Ta chasse coop est gagnée{0}
+4442|— +{0} âmes{1}
+4443|Vaincu par {0}
+4444|Ta chasse coop n’a pas suffi. Rassemble ton allié et relance l’appel.
+4445|Appels envoyés aux chasseurs : {0}{2}.
+4446|· impossible d’invoquer {0}
+4447|{0}{1} max — touches-en un pour le remplacer.
+4448|Commencer avec {0} chasseurs sur {1} ? L’objectif ne diminue jamais — un groupe plus petit porte une part plus lourde.
+4449|Toi : {0}
+4450|Quitter cette chasse ? Elle prend fin pour {0} et les progrès sont perdus.
+4451|Tu as quitté le groupe. La chasse continue sans toi.
+4452|Coop, {0}{1} pour ta réponse
+4453|Le temps est écoulé
+4454|La coop n’est possible qu’avec un ami accepté.
+4455|Tu as déjà une chasse en cours avec ce chasseur.
+4456|Choisis un ami autre que toi.
+4457|Le rang de ce chasseur est trop bas pour cette chasse{0}
+4458|Il te faut {0} pour invoquer cette chasse.
+4459|Serveur injoignable. Vérifie ta connexion.
+4460|Ta session a expiré. Reconnecte-toi.
+4461|Trop rapide, réessaie dans un instant.
+4462|Pas assez d’âmes — les frais d’entrée de cette chasse sont de {0}.
+4463|Le Dieu au rictus ne répond qu’aux membres.
+4464|Chaque chasseur de ce raid doit être membre — choisis un allié membre.
+4465|Tu es déjà dans un raid. Un raid à la fois.
+4466|Ce chasseur a besoin de la dernière mise à jour pour ce boss.
+4467|L’un de ces chasseurs est déjà dans un raid.
+4468|Ton téléphone n’a aucun sommeil dans Apple Santé pour les 7 dernières nuits. Ce boss compte le sommeil.
+4469|Ce chasseur n’a aucun sommeil dans Apple Santé pour les 7 dernières nuits. Ce boss compte le sommeil.
+4470|Un problème est survenu. Réessaie.
+4471|EN COURS
+4472|EN ATTENTE
+4473|Tes chasses sur ce boss
+4474|La dernière chasse n’a pas suffi — l’objectif n’a pas été atteint à temps. Relance l’appel.
+4475|Cette chasse a pris fin avant de commencer. Lance un nouvel appel.
+4476|Cette chasse a été annulée. Lance un nouvel appel pour recommencer.
+4477|Sans un groupe complet de {0}, le Dieu au rictus est sans pitié — recrute les {1} alliés si tu peux. L’objectif ne diminue jamais.
+4478|Entrée : {0} âmes chacun · chaque chasseur gagne {1} âmes {2}.
+4479|Chaque chasseur gagne {0} âmes {1}.
+4480|ATTEINS LE RANG {0} POUR INVOQUER
+4481|Il faut le rang {0} pour invoquer cette chasse. Continue de monter.
+4482|IL MANQUE {0} ÂMES
+4483|RECRUTE TON GROUPE
+4484|RECRUTE DEUX CHASSEURS
+4485|RECRUTE UN CHASSEUR
+4486|TROUVER UN GROUPE
+4487|Pas de groupe complet ? Entre dans la file pour être associé à d’autres chasseurs.
+4488|{0} chacun · {1} h · {2}
+4489|pas + {0} étages · ensemble · {1} h · {2}
+4490|pas + {0} de sommeil · ensemble · {1} h · {2}
+4491|{0} ensemble · {1} h · {2}
+4492|{0} est dans le groupe
+4493|En attente de la réponse de {0}
+4494|Tu es dans le groupe
+4495|Chasseurs recherchés : {0}…
+4496|ANNULER L’APPEL
+4497|COMMENCER AVEC {0}
+4498|QUITTER LE GROUPE
+4499|En attente de la réponse de {0} — la recherche de raid commence une fois que tout le monde a répondu.
+4500|La recherche de raid remplit ton groupe. La chasse commence à {0}{1}
+4501|— ou quand tu la lances.
+4502|Le groupe est complet — la chasse commence dès que chaque place a répondu.
+4503|GROUPE {0}/{1}
+4504|{0} a répondu
+4505|Tu as répondu à l’appel
+4506|La chasse de {0} heures commence dès que le groupe complet arrive.
+4507|La chasse de {0} heures commence dès que {1} arrive.
+4508|Appel à une chasse coop de {0} : {1}, rang {2}.
+4509|{0} t’appelle
+4510|Allié de guilde
+4511|Combats avec moi contre
+4512|Le Pacte
+4513|h une fois que tout le groupe a répondu
+4514|h dès que tu arrives
+4515|Il te manque {0} âmes pour répondre — les frais d’entrée sont de {1}.
+4516|La chasse de {0} heures commence une fois que tout le groupe a répondu.
+4517|La chasse de {0} heures commence dès que tu acceptes.
+4518|Frais d’entrée : {0} âmes.
+4519|Rejoindre la chasse
+4520|Ralliez-vous à moi
+4521|On continue
+4522|Finissons-en
+4523|Mets ton app à jour
+4524|Bien joué
+4525|Bonne chance
+4526|{0} chassent avec toi
+4527|Ton groupe
+4528|a frappé pour
+4529|RAID · RANG {0}
+4530|CHASSE COOP · PORTAIL DE RANG {0}
+4531|Rien en réserve pour l’instant
+4532|Il cède — achevez-le
+4533|Il chancelle
+4534|En chasse
+4535|/ {0} étages ensemble{1}
+4536|✓ TERMINÉ
+4537|/ {0} de sommeil ensemble{1}
+4538|Série de pacte
+4539|En chasse maintenant
+4540|{0} % · max
+4541|{0} dormi
+4542|Chaque chasseur compte jusqu’à
+4543|{0} en réserve
+4544|Tes {0} se synchronisent tout seuls tant que cette page est ouverte. Touche FRAPPER pour lancer toi-même contre la bête les {1} que tu as en réserve.
+4545|✦ Rallier
+4546|Mettre à jour l’app
+4547|QUITTER LA CHASSE
+4548|Le pacte de {0} t’attend. Réponds dans Les Pactes.
+4549|En attente de la réponse de {0}.
+4550|Tu as déjà cette chasse avec {0}.
+4551|Pas encore de chasseurs. Ajoute d’abord un ami depuis l’onglet Amis.
+4552|Membre
+4553|Membres seulement
+4554|Demande {0}
+4555|Chaque chasseur choisi reçoit son propre appel. Tous ceux qui répondent lancent une chasse avec toi.
+4556|Choisis-en au moins {0} pour invoquer.
+4557|Un groupe complet de {0}{1} est bien plus sûr — places libres : {2}.
+4558|INVOQUER {0} CHASSEURS
+4559|LANCER L’APPEL
+4560|INVOQUER LE GROUPE
+4561|INVOQUER ET COMPLÉTER
+4562|Tes {0}{1} lancent le groupe — la recherche de raid remplit les autres places ({2}).
+4563|Raid réservé aux membres — seuls les membres d’Awakened peuvent répondre à cet appel. Les chasseurs grisés ne sont pas encore membres et doivent s’abonner pour participer.
+4564|RETOUR
+4565|En attente de {0}
+4566|prochaine fin {0}
+4567|Aucun pacte actif
+4568|Tu rejoins…
+4569|Tu rejoins {0}{1}/{2}…
+4570|Chasse acceptée — la meute est à toi.
+4571|{0} chasses acceptées — les meutes sont à toi.
+4572|{0} acceptées — pas assez d’âmes pour les autres.
+4573|{0} acceptées sur {1}{2}{3}
+4574|— trop rapide pour les autres, réessaie dans un instant.
+4575|Impossible de rejoindre ces chasses. Réessaie.
+4576|Ton allié
+4577|{0} t’appelle à une chasse coop contre {1}. Touche pour répondre.
+4578|Fermer
+4579|Appels coop
+4580|t’appelle à la chasse
+4581|Tout accepter {0}
+4582|Répondre
+4583|Acceptation…
+4584|Acceptation {0}{1}/{2}…
+4585|{0} acceptées sur {1}{2} — les autres étaient injoignables.
+4586|Impossible d’accepter pour l’instant. Réessaie depuis l’onglet Amis.
+4587|{0} veut rejoindre ta guilde. Touche pour voir la demande.
+4588|Demande de guilde
+4589|Accepte pour chasser ensemble
+4590|+ {0} autres
+4591|veulent rejoindre
+4592|Terminé
+4593|RAID AUTO
+4594|AUTO · {0} JOURS
+4595|{0} et {1} autres
+4596|Boss coop
+4597|Étages ensemble
+4598|Sommeil ensemble
+4599|{0}, chasse coop en cours contre {1}. Touche pour ouvrir.
+4600|{0}{1}{2} · chrono de {3} h
+4601|Accepter le pacte
+4602|En attente que
+4603|accepte
+4604|Pacte envoyé
+4605|Pacte envoyé, en attente de la réponse de {0}.
+4606|Active
+4607|{0} actives
+4608|{0} en attente
+4609|Réponse…
+4610|Réponse {0}{1}/{2}…
+4611|Trop rapide. Réessaie dans un instant.
+4612|Pas assez d’âmes. Les frais d’entrée de cette chasse sont de {0}.
+4613|Tu as déjà cette chasse avec l’un de ces chasseurs.
+4614|Tu es déjà dans un raid. Un raid à la fois.
+4615|Tu as déjà accepté. En attente du reste du groupe.
+4616|Ce pacte est terminé.
+4617|Pas de connexion. Réessaie.
+4618|Impossible de rejoindre cette chasse. Réessaie.
+4619|Pas encore de chasses
+4620|gagnées
+4621|{0} perdues
+4622|Le MVP est, dans la chasse,
+4623|qui apporte le plus
+4624|Gagne en MVP et chaque chasseur que tu as porté vaut
+4625|+1 % d’âmes
+4626|+1 % de chance de relique
+4627|— porte les quatre dans un raid de 5 et reçois
+4628|Échec du chargement
+4629|Tableau des chasses injoignable. Vérifie ta connexion — nouvel essai…
+4630|Réessayer
+4631|{0}–{1} chasseurs
+4632|{0} · fenêtre de {1}
+4633|{0} — ouvrir le raid
+4634|La cour est vide. De nouveaux raids se préparent.
+4635|DONJON DE RANG E
+4636|DONJON DE RANG D
+4637|DONJON DE RANG C
+4638|DONJON DE RANG B
+4639|DONJON DE RANG A
+4640|DONJON DE RANG S
+4641|PORTAIL DES FÊTES
+4642|Ouvre pendant les fêtes
+4643|Portail des fêtes — ouvre pendant les événements saisonniers
+4644|Entrer dans le raid — Le Dieu au rictus
+4645|Bientôt disponible
+4646|Raid du Dieu au rictus — bientôt disponible
+4647|Raid réservé aux membres — touche pour passer Premium
+4648|Entrer dans le donjon de rang {0} — tous les boss du jour sont vaincus
+4649|Entrer dans le donjon de rang {0}
+4650|Donjon de rang {0}, verrouillé. Atteins le rang {1} pour le débloquer.
+4651|Aller voir {0} dans le portail de rang {1}
+4652|Portail de rang {0} — Verrouillé
+4653|Atteins le rang {0} pour l’ouvrir.
+4654|Atteins le rang {0} pour débloquer
+4655|Ce portail n’ouvre que pendant les événements saisonniers — reviens vers les fêtes.
+4656|Le Portail des fêtes n’ouvre que pendant les événements saisonniers — reviens vers les fêtes.
+4657|Ça remue derrière le sceau — ce raid arrive bientôt.
+4658|Le Dieu au rictus remue derrière le sceau — ce raid arrive bientôt.
+4659|« {0} » s’est scellé tout seul — vérifié par Apple Santé.
+4660|Rien à toucher. Tu l’as fait dans le monde réel, et le système a répondu.
+4661|Passe Premium — garde Awakened pour toujours
+4662|Jour {0} {1}
+4663|gagnées aujourd’hui
+4664|RESTANTES AUJOURD’HUI
+4665|Stat au niveau supérieur
+4666|BONUS +{0} XP
+4667|Voir le record : {0}
+4668|{0} · +{1} XP
+4669|Version {0}
+4670|Semaine dernière
+4671|Première du matin
+4672|Première du jour
+4673|Associé
+4674|Flammes de pacte
+4675|allumées
+4676|Ton partenaire de chasse associé.
+4677|En duo avec {0}.
+4678|Marchez tous les deux aujourd’hui et votre flamme s’allume.
+4679|Ajoute un ami.
+4680|Ou continue de chasser des boss. Les chasseurs actifs reçoivent un partenaire.
+4681|Marche aujourd’hui. Tout ami qui marche aussi en rallume une.
+4682|Ta flamme est éteinte.
+4683|Tes {0} flammes sont éteintes.
+4684|Tes autres flammes ({0}) sont éteintes.
+4685|+{0} autres
+4686|Sédentaire
+4687|Sain
+4688|Monde {0}
+4689|Tes pas face au monde
+4690|Connecte Apple Santé pour voir où tu te situes.
+4691|{0} jours sur 3
+4692|Ta moyenne apparaît après 3 jours de pas.
+4693|par jour
+4694|atteint la moyenne mondiale.
+4695|la moyenne mondiale
+4696|L’essentiel de l’hormone de croissance est libéré pendant le sommeil profond.
+4697|Le sommeil profond arrive tôt dans la nuit. Écourter la nuit, c’est réduire le principal moment de réparation du corps.
+4698|Nutriments
+4699|Des oméga-3 sur ordonnance ont réduit les accidents cardiaques de 25 % chez des personnes à risque.
+4700|Chez 8 179 personnes à haut risque sous statines, 4 g d’EPA purifié par jour ont réduit les accidents cardiaques majeurs de 25 %.
+4701|Marche
+4702|Chaque tranche de 1 000 pas de plus par jour : 15 % de risque de décès en moins.
+4703|Dans une étude sur plus de 226 000 personnes, le bénéfice commençait vers 4 000 pas par jour.
+4704|Cœur
+4705|Les maladies cardiaques et les AVC tuent une personne toutes les 34 secondes aux États-Unis.
+4706|Les maladies cardiaques sont la première cause de décès chez les hommes comme chez les femmes aux États-Unis.
+4707|Tabac
+4708|Les fumeurs perdent au moins 10 ans de vie en moyenne.
+4709|Arrêter avant 40 ans évite environ 90 % de ce surrisque de décès. Arrêter à tout âge fait gagner des années.
+4710|Vitamine D
+4711|Environ 4 adultes sur 10 manquent de vitamine D aux États-Unis.
+4712|C’est plus fréquent chez les personnes à la peau foncée et chez celles qui passent peu de temps dehors.
+4713|Après 30 ans, les adultes perdent 3 à 8 % de leur muscle tous les dix ans.
+4714|La musculation est le moyen le plus direct de le garder, à tout âge.
+4715|Femmes
+4716|Les femmes ont besoin de plus de deux fois plus de fer que les hommes.
+4717|18 mg par jour de 19 à 50 ans, contre 8 mg pour les hommes. La grossesse fait passer ce besoin à 27 mg.
+4718|Des nuits de cinq heures font baisser la testostérone de 10 à 15 % en une semaine.
+4719|De jeunes hommes ont dormi 5 heures par nuit pendant une semaine. Leur testostérone en journée a baissé de 10 à 15 %.
+4720|4 g d’oméga-3 par jour peuvent faire baisser les triglycérides de 20 à 30 %.
+4721|C’est la dose sur ordonnance pour des triglycérides élevés, et l’effet est plus fort quand ils sont très élevés. Demande d’abord à un médecin.
+4722|Le bénéfice des pas plafonne vers 8 000 à 10 000.
+4723|C’est pour les adultes de moins de 60 ans. Après 60 ans, il plafonne vers 6 000 à 8 000 par jour.
+4724|Près de la moitié des adultes ont de l’hypertension aux États-Unis.
+4725|Moins de 1 sur 4 la maîtrise, et beaucoup ignorent qu’ils en ont.
+4726|Une nuit blanche a réduit la construction musculaire de 18 %.
+4727|Après une nuit sans sommeil, la synthèse des protéines musculaires a baissé de 18 % et le cortisol a augmenté de 21 %.
+4728|Environ 9 Américains sur 10 mangent moins de poisson que conseillé.
+4729|Le conseil est d’environ 225 g par semaine, soit deux portions, pour les oméga-3. Le saumon, la sardine et la truite en sont les plus riches.
+4730|Une cigarette par jour porte environ la moitié du risque cardiaque de 20.
+4731|Les hommes qui en fumaient une par jour avaient 46 % du surrisque cardiaque d’un paquet par jour. Réduire n’est pas arrêter.
+4732|En hiver, le soleil du nord ne produit presque pas de vitamine D.
+4733|À Boston, la peau n’en a pas produit de novembre à février. L’alimentation ou un complément comble le manque.
+4734|6 étages ou plus par jour : 16 à 23 % de maladies cardiaques en moins.
+4735|Sur 458 860 adultes, ceux qui prenaient l’escalier chaque jour avaient moins de maladies cardiaques et d’AVC que ceux qui ne le prenaient pas.
+4736|Une heure de musculation par semaine est associée à une vie plus longue.
+4737|30 à 60 minutes de musculation par semaine allaient de pair avec un risque de décès réduit de 10 à 20 %.
+4738|Près d’une femme de 15 à 49 ans sur 3 fait de l’anémie.
+4739|Dans le monde. Le manque de fer en est la cause principale : fatigue, faiblesse et essoufflement.
+4740|Moins de 6 heures de sommeil : 4× plus de risque d’attraper un rhume.
+4741|Exposées à un virus du rhume, des personnes l’attrapaient bien plus souvent quand elles dormaient moins de 6 heures par nuit.
+4742|Pris dès le début d’un rhume, le zinc peut l’écourter de 2 jours.
+4743|Les preuves sont faibles, donc les résultats varient. Le zinc n’a pas empêché les rhumes et peut déranger l’estomac.
+4744|Être en mauvaise forme était associé à plus de risque de décès que fumer.
+4745|Sur 122 007 tests sur tapis roulant, le quart le moins en forme avait 5 fois le risque de décès des sujets d’élite.
+4746|De petites marches toutes les 20 à 30 minutes font baisser la glycémie.
+4747|Couper la position assise par 2 à 5 minutes de marche légère a fait baisser la glycémie et l’insuline après les repas.
+4748|Fumer rend les maladies cardiaques et les AVC 2 à 4 fois plus probables.
+4749|Le tabac abîme la paroi des vaisseaux, facilite la formation de caillots et augmente la tension.
+4750|Une peau plus foncée produit moins de vitamine D avec le même soleil.
+4751|La mélanine protège la peau, qui a donc besoin de plus de soleil pour en produire autant.
+4752|Deux nuits courtes ont fait grimper l’hormone de la faim de 28 %.
+4753|Après deux nuits de 4 heures, la ghréline a augmenté de 28 %, la leptine a baissé de 18 % et la faim a augmenté de 24 %.
+4754|Environ 1 personne sur 6 dans le monde manque de zinc.
+4755|Le zinc sert à l’immunité, à la cicatrisation, au goût et à l’odorat. Les huîtres, le bœuf, le crabe et les haricots en sont riches.
+4756|Une allure rapide : 24 % de risque de décès précoce en moins.
+4757|Par rapport aux marcheurs lents, une allure moyenne allait de pair avec un risque réduit de 20 %, et une allure rapide de 24 %.
+4758|Un pouls au repos au-dessus de 90 allait de pair avec un risque de décès triplé.
+4759|Sur 16 ans, les hommes au-dessus de 90 au repos avaient 3 fois le risque de décès de ceux à 50 ou moins.
+4760|La force de poigne prédit bien la longévité.
+4761|Chaque baisse de 5 kg de force de poigne allait de pair avec un risque de décès 16 % plus élevé.
+4762|Les femmes peuvent perdre jusqu’à 20 % de densité osseuse après la ménopause.
+4763|L’essentiel part dans les 5 à 7 premières années. La musculation, le calcium et la vitamine D ralentissent la perte.
+4764|Ton cerveau évacue ses déchets surtout pendant que tu dors.
+4765|Pendant le sommeil, l’espace entre les cellules du cerveau s’élargit d’environ 60 % et les déchets s’évacuent plus vite.
+4766|Plus de zinc n’est pas mieux : la limite pour un adulte est de 40 mg par jour.
+4767|Trop pendant des semaines peut causer un manque de cuivre. Un adulte a besoin de 8 mg (femmes) à 11 mg (hommes).
+4768|1 à 2 ans après l’arrêt du tabac, le risque de crise cardiaque chute nettement.
+4769|En 3 à 6 ans, le surrisque de maladie cardiaque est divisé par deux.
+4770|La vitamine D permet au corps d’absorber le calcium.
+4771|Sans elle, les os peuvent se ramollir. Un adulte a besoin de 600 UI par jour, et de 800 UI après 70 ans.
+4772|Chez 4 840 adultes américains, 8 000 pas par jour allaient de pair avec un risque réduit de 51 % par rapport à 4 000, et 12 000 avec un risque réduit de 65 %.
+4773|10 points de tension en moins réduisent le risque d’AVC de 27 %.
+4774|Sur 123 essais et 613 815 personnes, chaque baisse de 10 mmHg du chiffre du haut a réduit les accidents cardiaques majeurs de 20 %.
+4775|Un adulte a besoin d’au moins 7 heures de sommeil par nuit.
+4776|Environ 1 adulte sur 3 dort moins aux États-Unis. Le manque de sommeil est associé à la prise de poids, au diabète et aux maladies cardiaques.
+4777|Beaucoup de personnes âgées manquent de vitamine B12.
+4778|Selon la mesure utilisée, 3 % à 43 % des personnes âgées en manquent. La B12 s’absorbe moins bien avec l’âge.
+4779|La musculation construit de l’os, pas seulement du muscle.
+4780|Une musculation lourde et encadrée a augmenté la densité osseuse de femmes à faible masse osseuse.
+4781|Après 50 ans, les femmes ont besoin de 1 200 mg de calcium par jour.
+4782|C’est 200 mg de plus qu’avant 50 ans, pour protéger les os quand les œstrogènes baissent.
+4783|Par rapport à aucune activité. Même la moitié allait de pair avec un risque réduit de 18 %.
+4784|Dormir 4 à 5 heures quadruple ton risque d’accident de la route.
+4785|Les conducteurs qui avaient dormi 4 à 5 heures avaient plus de 4 fois plus d’accidents que ceux qui avaient dormi 7 heures ou plus.
+4786|Environ la moitié des Américains manquaient de magnésium dans leur alimentation.
+4787|48 % dans une enquête nationale (2005–2006). Les noix, les graines, les haricots, les légumes verts et les céréales complètes en sont riches.
+4788|Le tabac est associé à environ 80 % des décès par cancer du poumon.
+4789|La vitamine D prise chaque jour a réduit la probabilité de rhumes et d’infections pulmonaires.
+4790|Sur 43 essais et 48 000 personnes, des doses quotidiennes ont réduit cette probabilité d’environ 22 %. De grosses doses mensuelles ont eu peu d’effet.
+4791|Les Américains mangent environ 50 % de sel de plus que la limite quotidienne.
+4792|Environ 3 400 mg de sodium par jour pour une limite de 2 300. Plus de 70 % vient des aliments emballés et préparés.
+4793|Marcher rend la plupart des gens plus créatifs.
+4794|En laboratoire, 81 % des personnes ont trouvé des idées plus créatives en marchant qu’en restant assises.
+4795|Un café 6 heures avant le coucher coûte encore du sommeil.
+4796|De la caféine prise 6 heures avant le coucher a réduit le sommeil total d’environ une heure.
+4797|Les fumeurs ont besoin de 35 mg de vitamine C de plus par jour.
+4798|Fumer consomme la vitamine C. Une orange moyenne en contient environ 70 mg.
+4799|Un adulte devrait faire de la musculation au moins 2 jours par semaine.

@@ -1,0 +1,600 @@
+600|MESURÉ SUR 30 JOURS DE DONNÉES VÉRIFIÉES.
+601|LES SAISIES À LA MAIN N’EXISTENT PAS ICI.
+602|FORGER LA LICENCE — FOND D’ÉCRAN VERROUILLÉ
+603|FERMER LA FENÊTRE
+604|FORGE EN COURS…
+605|Licence forgée. Enregistre-la, puis définis-la comme écran verrouillé.
+606|{0} · RANG {1}
+607|AWAKENED
+608|ESCALIER
+609|SILENCE
+610|XP TOTALE
+611|MEILLEURE SÉRIE
+612|ÉTAGE LE PLUS HAUT
+613|BOSS VAINCUS
+614|VÉRIFIÉ PAR LE SYSTÈME · FORGÉ LE {0}
+615|LA MONTÉE EST LA PREUVE
+616|LA PIERRE DE MESURE
+617|ACCEPTER LA MESURE
+618|ERREUR DE MESURE
+619|Ton corps indique {0}. Ton rang de portail dit {1}.
+620|La pierre n’a pas été faite pour les chasseurs qui dépassent leurs papiers.
+621|LE SYSTÈME RÈGLE SA DETTE — TA PROCHAINE CHASSE EST GRATUITE.
+622|LATENT · {0}
+623|La pierre t’a mesuré de nouveau. Elle est satisfaite — pour l’instant.
+624|MOYENNE
+625|Une demande, que j’ai faite à neuf chasseurs en neuf siècles : parcours une route pour moi. Pas pour les âmes, pas pour les classements. Avant que je traverse de nouveau — un seul jour de 10 étages, montés en un seul tour de soleil. Fais-le et je te dirai ce que j’étais avant d’être gris. — P.G.
+626|PAGE DE LÉGENDE I — CE QU’IL ÉTAIT : le premier architecte de la Tour — celui qui a bâti les cent étages, et le seul qui ne les a jamais gravis.
+627|Une lettre a été glissée sous ta porte.
+628|Le Pèlerin a tenu parole. Une page de légende t’attend dans la Correspondance.
+629|LETTRE {0}{1} · {2}{3}
+630|· LA TRAVERSÉE A ÉTÉ HONORÉE
+631|La Correspondance
+632|LA CORRESPONDANCE
+633|FERMER LE TIROIR
+634|Pas encore de lettres. Affronte le Pèlerin gris — victoire ou défaite, il écrit. Il écrit toujours.
+635|PREMIER COMMANDEMENT : MARCHE — 4 000 pas vérifiés avant minuit.
+636|MONTE
+637|DEUXIÈME COMMANDEMENT : MONTE — 5 étages vérifiés avant minuit.
+638|ENDURE
+639|TROISIÈME COMMANDEMENT : ENDURE — 6 000 pas vérifiés avant minuit.
+640|DEUXIÈME COMMANDEMENT — L’ESCALIER T’EST SCELLÉ : MARCHE 8 000 pas vérifiés avant minuit.
+641|Un portail caché s’est ouvert dans ton premier donjon.
+642|Trois statues. Trois commandements. Un par jour.
+643|Accomplis-le, et le premier regard s’éteint. Échoue, et le jour recommence. Le portail est patient.
+644|AFFRONTER LES STATUES
+645|Le {0} regard s’éteint. Commandement {1} accompli.
+646|LE DOUBLE DONJON
+647|L’ESCALIER EST SCELLÉ
+648|Aucun escalier ne te répond. Le portail ne punit pas ce qu’il ne peut offrir.
+649|Les yeux de la statue s’embrasent. Le jour recommence — le portail est patient.
+650|RÉUSSITE
+651|Le {0} regard s’éteint. Commandement {1} accompli.
+652|Trois regards, éteints. L’autel t’accepte.
+653|ÉVEILLÉ À L’AUTEL — peu l’ont été.
+654|Au-delà de l’autel t’attend ta première vraie chasse. Elle est déjà payée.
+655|Je vais t’y conduire.
+656|ENTRER DANS LE PREMIER PORTAIL
+657|LE DOUBLE DONJON · JOUR {0} SUR 3{1}
+658|· LE JOUR RECOMMENCE
+659|Apple Santé déconnecté · Reconnecter
+660|Ce regard est déjà éteint. Garde ce que tu as jusqu’à minuit.
+661|{0} sur {1} pour l’instant. Le portail est patient.
+662|COMPRIS
+663|VENGÉ
+664|{0} a fait tomber l’étage {1}
+665|En ton nom.
+666|⚔ Tu as vengé {0} à l’étage {1} — +{2} âmes.
+667|Le Gardien de cendre
+668|Le Souverain creux
+669|Le Colosse pâle
+670|Le Tyran des tombes
+671|Le Léviathan de sel
+672|Le Roi du Bois-Épine
+673|La Matriarche des braises
+674|L’Abbé noyé
+675|Le Portail-Monde
+676|Le Portail-Monde a laissé {0}{1}
+677|. Tu en avais déjà le maximum, alors c’est vendu pour {0} âmes.
+678|Dim
+679|Lun
+680|Mar
+681|Mer
+682|Jeu
+683|Ven
+684|Sam
+685|Janv
+686|Févr
+687|Mars
+688|Avr
+689|Mai
+690|Juin
+691|Juil
+692|Août
+693|Sept
+694|Oct
+695|Nov
+696|Déc
+697|MVP du Portail-Monde, {0}
+698|Toi
+699|âmes
+700|Tes dégâts ·
+701|Tes frappes ·
+702|{0}Prime ·
+703|Le Portail-Monde est tombé
+704|chasseurs ·
+705|pas
+706|Un seul monstre · nous tous
+707|Brisé
+708|MVP du Portail-Monde ·
+709|Combats d’équipe
+710|NOUVEAU
+711|Dim {0} {1}
+712|· demain
+713|· dans {0} jours
+714|Prochain boss
+715|Un nouveau boss chaque dimanche
+716|Dernier jour
+717|Nouveau boss
+718|{0}Fini
+719|Pas
+720|Étages
+721|Sommeil
+722|PV restants
+723|Autres
+724|PH {0}
+725|Ta guilde
+726|{0} pas · {1} étages · {2} de sommeil
+727|Compte après {0} jours dans l’app.
+728|{0} sur {1}{2}
+729|· {0} en attente
+730|Sur le Mur des vainqueurs.
+731|Récompense récupérée.
+732|Récompense en route.
+733|Le Mur des vainqueurs demandait
+734|Atteins
+735|pour le Mur des vainqueurs.
+736|{0}Final
+737|Compte dès le jour {0}
+738|Frappe en cours…
+739|{0}Frapper {1} pas
+740|Dégâts
+741|· {0} pas en attente
+742|pas.
+743|Marche
+744|de plus pour le Mur des vainqueurs.
+745|Les pas comptent dès le jour {0}
+746|Frappes
+747|Aucune frappe pour l’instant.
+748|Mur des vainqueurs
+749|Aucun nom pour l’instant.
+750|À terre
+751|MVP
+752|Le Mur des vainqueurs
+753|{0} % des dégâts avant dimanche.
+754|La prime
+755|{0} âmes chacun
+756|{0} relique de rang S · {1} arme mythique
+757|Top 3 aux dégâts.
+758|{0} pas avant dimanche.
+759|Top 3 aux pas.
+760|Frappes récentes
+761|Meilleurs chasseurs
+762|Le coup fatal
+763|Comment un pas devient une frappe
+764|Partager les progrès
+765|Phase {0} sur 4
+766|étages
+767|et
+768|le sommeil
+769|de chaque chasseur le frappent.
+770|Chaque
+771|pas vérifié
+772|de chaque chasseur le frappe.
+773|{0}Marche
+774|Pas depuis Apple Santé
+775|{0}Monte
+776|Étages, jusqu’à 50 par jour
+777|{0}Dors
+778|Depuis un tracker, jusqu’à 9 h par nuit
+779|Les pas sont comptés par ton téléphone
+780|{0}Vérifie
+781|La synchro Santé les confirme
+782|{0}Frappe
+783|1 pas = 1 PV de moins au portail
+784|Rassemblée aujourd’hui
+785|Rassembler ta guilde
+786|Ton équipe
+787|{0}Pas
+788|{0}Étages
+789|Dans les temps
+790|En retard
+791|{0}MVP
+792|{0}Absent
+793|{0}Remplaçant
+794|Chasseurs
+795|De chasseurs partis :
+796|En attente
+797|Chrono arrêté · {0} h restantes
+798|Il manque des chasseurs.
+799|{0} h restantes
+800|Fin {0}
+801|Membres
+802|: son équipe
+803|Le prochain tirage
+804|de {0} ouvre
+805|Tu participes au prochain tirage.
+806|À prendre
+807|Nouveau record
+808|Tenu {0}{1}
+809|{0}Le Trône
+810|Aucune équipe n’a vaincu le Dieu au rictus. La victoire la plus rapide en moins de {0} heures prend le trône.
+811|A pris le trône à
+812|Premiers à le vaincre. Bats
+813|pour prendre le trône.
+814|Panthéon
+815|Aucune victoire pour l’instant
+816|Rang S
+817|6 chasseurs ·
+818|{0} pas
+819|{0} étages
+820|chasseurs en raid
+821|Aucun raid
+822|Impossible de charger les raids.
+823|Chargement…
+824|Autres équipes
+825|Raids en cours
+826|Le prochain raid se forme dès 6 chasseurs libres.
+827|Terminés récemment
+828|{0}Gagné
+829|Temps écoulé
+830|Gagné
+831|Portail-Monde
+832|Raids
+833|{0} en cours
+834|0 en cours
+835|Le portail charge encore — réessaie dans un instant.
+836|Déjà compté.
+837|Connecte-toi avec Apple pour rassembler ta guilde.
+838|Impossible de sonner le cor pour l’instant.
+839|Tu as déjà rassemblé ta guilde aujourd’hui.
+840|Cor de ralliement envoyé à {0}{1}
+841|Pas encore de guilde à rassembler — ajoute d’abord un chasseur.
+842|Le Portail-Monde est TOMBÉ — tout le serveur Awakened a terrassé {0} cette semaine.
+843|Le Portail-Monde — {0} — est entamé à {1} % dans Awakened.
+844|J’ai infligé {0} des dégâts. Chaque pas, chaque étage et chaque heure de sommeil compte.
+845|Mes {0} frappes y sont. Chaque pas vérifié compte.
+846|Progrès copiés — colle-les pour les envoyer
+847|Le partage n’est pas disponible sur cet appareil
+848|LE LONG JOUR
+849|Vingt mille pas vérifiés en un seul jour. La route l’a remarqué.
+850|LA GARDE DE L’AUBE
+851|Cinq aubes en sept jours, debout avant le soleil. Le Système tient aussi ces heures-là.
+852|LE SCEAU TARDIF
+853|Chaque serment tenu, scellé dans la dernière heure du jour. La discipline ne se couche pas tôt.
+854|LE SERMENT DU LUNDI
+855|Quatre lundis d’affilée, le fer en main. La plupart abandonnent le premier.
+856|LA TRIPLE CHASSE
+857|Trois portails affrontés à la fois. Avidité — ou courage. Le registre ne fait pas la différence.
+858|L’ESCALIER DU SIÈCLE
+859|Cent étages vérifiés en une semaine. Le Pèlerin a ralenti pour regarder.
+860|SEPT NUITS CALMES
+861|Sept nuits de vrai repos, sans rupture. L’Insomniaque ne peut plus te regarder en face.
+862|DIX FOIS DIX MILLE
+863|Dix mille pas, dix jours sans rupture. C’est ce que les vieux textes appelaient suivre la voie.
+864|LE MAGOT
+865|Cinq mille âmes, jamais dépensées. Le Marché murmure ton nom.
+866|LA BOURSE VIDE
+867|Une fortune gagnée, et rien de gardé. Le Système respecte les dépensiers.
+868|LE TREIZE
+869|L’étage treize, un treize. La Tour a le sens de l’humour. Pas un humour tendre.
+870|LA VICTOIRE SANS AUBE
+871|Un boss abattu avant sept heures. Il n’a jamais vu le matin. Toi non plus.
+872|LE MARCHEUR D’ÉCHOS
+873|Un ami vengé dans la Tour. Il n’est plus à genoux, parce que tu ne l’as pas permis.
+874|LA LÉGION
+875|Deux ombres marchent derrière toi. Ce n’est plus une escorte. C’est le début d’un cortège.
+876|LA MOITIÉ DU COFFRE
+877|Vingt-cinq reliques détenues à la fois. Le Journal de collection tourne désormais ses pages pour toi.
+878|LA QUINZAINE SANS FAUTE
+879|Quatorze jours parfaits, sans rupture. Le Système a vérifié ses registres deux fois.
+880|LE CORRESPONDANT
+881|Quatre lettres gardées. Il remarque les chasseurs qui gardent ses lettres.
+882|LE MOIS D’ACIER
+883|Trente jours de marche, aucun sous huit mille. La route s’est mise à marcher avec toi.
+884|LE FANTÔME DU MARATHON
+885|Vingt-cinq mille pas en un seul tour de soleil. Le Spectre a porté plainte.
+886|DOUZE PORTAILS ÉTEINTS
+887|Douze boss différents abattus. Le donjon n’a bientôt plus de salles où se cacher.
+888|REPOS ET FER
+889|Entraînement intense et sept heures de sommeil, cinq jours de suite. L’Ascension sans sommeil te salue.
+890|LE JOUR VERS LE CIEL
+891|Cinquante étages en un seul jour. L’Échine du monde a senti des pas sur son dos.
+892|LA QUARANTIÈME SERRURE
+893|Quarante étages de la Tour, ouverts. Il reste soixante serrures. L’architecte compte avec toi.
+894|LE PACTE INTACT
+895|Une flamme de trente jours avec un même chasseur. Bien des mariages tiennent moins.
+896|L’OREILLER DU DRAGON
+897|Vingt mille âmes détenues à la fois. Des choses ailées l’ont remarqué.
+898|QUÊTE CACHÉE ACCOMPLIE — {0}
+899|+{0} âmes. Cette quête n’apparaît dans aucune liste. Elle n’y a jamais été.{1}
+900|◈ FRAGMENTS RETROUVÉS
+901|Anomalies
+902|ANOMALIES
+903|FERMER
+904|Rien n’est consigné. Et pourtant l’étagère existe.
+905|QUÊTES NON RÉPERTORIÉES ENCORE CACHÉES : {0}
+906|Chaque boss vaincu a 1 chance sur {0} de laisser son ombre.
+907|Tes ombres se relèvent. L’armée marche de nouveau.
+908|Tes ombres s’agenouillent, affamées. Elles attendent — elles ne partent pas.
+909|Ombre de {0}
+910|le Vaincu
+911|LÈVE-TOI — {0} rejoint ton armée.
+912|TOUCHE POUR SCELLER LE PACTE
+913|LÈVE-TOI.
+914|Une ombre mythique. Elle marche à un emplacement bien à elle. +{0} % de puissance.
+915|Elle marche avec toi dans l’Ascension. +{0} % de puissance.
+916|Tes emplacements sont pleins. Mets une ombre au repos dans ton Armée des ombres pour la faire marcher.
+917|Les {0} emplacements marchent déjà. Mets une ombre au repos d’abord.
+918|OMBRE MYTHIQUE
+919|OMBRE DE RANG {0}
+920|· À GENOUX
+921|EN MARCHE
+922|Pas encore d’ombres. {0}
+923|Armée des ombres
+924|ARMÉE DES OMBRES
+925|{0}{1} EN MARCHE · EMPLACEMENTS À TON RANG : {2}{4}
+926|· L’ARMÉE S’AGENOUILLE ({0} jours sans nourriture)
+927|ARMÉE DES OMBRES · {0} ›
+928|{0} · À GENOUX
+929|Ombre de
+930|+{0} % dans chaque combat de l’Ascension · elle marche avec toi
+931|une série parfaite de {0} jours
+932|n° {0} au classement des pas
+933|le top 10 du classement des pas
+934|a rejoint ta guilde
+935|CHASSEUR
+936|BOSS
+937|Ajoute des chasseurs pour comparer les progrès de la guilde.
+938|INCONNU
+939|Aucun exploit ces dernières 24 heures.
+940|Pacte avec {0}
+941|Lance une chasse coop avec {0} pour démarrer une série de Pacte — faites équipe chaque jour, victoire ou défaite, pour garder la flamme en vie.
+942|🔥 Série de {0} jours
+943|— refaites équipe aujourd’hui pour la garder allumée.
+944|Série brisée
+945|— un donjon coop ensemble aujourd’hui allume une nouvelle flamme.
+946|Record :
+947|jours de série.
+948|Lien :
+949|{0} coop vaincus ensemble.
+950|Dernière chasse : {0}{1}.
+951|ÉTERNELLE
+952|FOURNAISE
+953|BRASIER
+954|FLAMME
+955|FLAMMÈCHE
+956|ÉTINCELLE
+957|Retirer ce chasseur
+958|Annuler
+959|Retirer
+960|{0}, pas encore de lien
+961|pas encore de lien
+962|{0}Assurée
+963|restantes
+964|{0}, flamme de {1} jours
+965|Lien : {0} {1}
+966|Pas encore de flamme
+967|Votre première chasse ensemble l’allume.
+968|Votre flamme s’éteint
+969|Lancez une chasse avec {0} avant minuit — victoire ou défaite, être là suffit à la garder allumée.
+970|Reste
+971|Assurée pour aujourd’hui
+972|Vous avez répondu à l’appel ensemble — {0} vous attend, et la flamme brûle toujours.
+973|La flamme s’est éteinte
+974|Lancez une chasse ensemble pour allumer une nouvelle série.
+975|Palier suivant
+976|Encore {0} j
+977|ensemble pour atteindre le palier {0}{1}.
+978|Lien suprême
+979|La flamme éternelle — aucun lien ne brûle plus fort.
+980|Pacte forgé {0} ·
+981|Rang {0}
+982|jours de flamme
+983|Jours
+984|de lien
+985|Meilleure
+986|flamme
+987|Boss
+988|vaincus
+989|La Chaîne
+990|14 derniers jours
+991|Chassé ensemble
+992|Record absolu
+993|Aujourd’hui — pas encore
+994|Entrer ensemble dans le donjon
+995|Rallumer la flamme
+996|Chasser ensemble
+997|Chasser de nouveau
+998|Les chasses quotidiennes avec {0} sont désactivées
+999|Chasse avec {0} chaque jour
+1000|REPRENDRE
+1001|Serveur injoignable. Réessaie.
+1002|liens allumés
+1003|{0} au plus fort
+1004|Les chasses quotidiennes entre amis sont désactivées ·
+1005|ACTIVER
+1006|Les chasses quotidiennes entre amis sont activées ·
+1007|DÉSACTIVER
+1008|Pas encore de pactes.
+1009|Lance une chasse coop avec un ami pour allumer ta première flamme — victoire ou défaite, être là ensemble la garde allumée.
+1010|trouve un chasseur…
+1011|Trouver un chasseur
+1012|Retour
+1013|Coop · Séries de donjon
+1014|Flammes de pacte
+1015|Touche une flamme pour voir l’histoire de votre lien
+1016|Ajouter un ami
+1017|Inviter un chasseur
+1018|Vous recevez chacun 500 âmes
+1019|Entre un nom de chasseur.
+1020|Connecte-toi pour ajouter des amis.
+1021|Impossible d’envoyer la demande.
+1022|Vous êtes maintenant amis.
+1023|Déjà amis.
+1024|Demande déjà en attente.
+1025|Demande d’ami envoyée.
+1026|Erreur réseau
+1027|{0} VAINCU
+1028|Raid
+1029|Fêtes
+1030|Rang {0}
+1031|COOP
+1032|VAINCU
+1033|Aucun boss vaincu pour l’instant.
+1034|Aucune chasse coop pour l’instant — invoque un allié depuis Les Pactes.
+1035|Aucune chasse pour l’instant. Désormais, chaque victoire s’inscrit ici dès qu’elle arrive.
+1036|avec {0}
+1037|DÉFAITE
+1038|+{0} âmes
+1039|a vaincu
+1040|a réussi
+1041|Inconnu
+1042|Ombres
+1043|Paliers
+1044|Butins
+1045|Âmes
+1046|Santé
+1047|Guilde
+1048|Exploits
+1049|Voir {0} de plus
+1050|a vaincu l’étage {0} et gagné le titre
+1051|Club des 100K pas
+1052|Panthéon des pas
+1053|{0} boss
+1054|AUJOURD’HUI
+1055|HIER
+1056|CETTE SEMAINE
+1057|PLUS TÔT
+1058|· vendue pour {0} âmes
+1059|Aimé
+1060|J’aime
+1061|A dormi
+1062|+{0} % dans chaque combat de l’Ascension
+1063|Ombres levées
+1064|Le boss de raid
+1065|Raid réussi
+1066|Butin mythique
+1067|CHASSEURS
+1068|Cet exploit n’est plus dans ton fil.
+1069|Tu peux aimer jusqu’à 12 exploits par minute. Réessaie dans un instant.
+1070|Impossible d’aimer pour l’instant.
+1071|♥ J’AIME SUR TES EXPLOITS
+1072|NOUVEAUX : {0}
+1073|J’AIME
+1074|· +{0} âmes
+1075|Rien pour l’instant.
+1076|Une victoire rapporte toujours
+1077|2× sa mise
+1078|Une victoire rapporte
+1079|— à tous les rangs sauf {0}.
+1080|L’Usurpateur
+1081|La couronne n’est plus qu’à moi.
+1082|Même volée, elle pesait lourd.
+1083|Le Prétendant
+1084|Un trône. Un prétendant. Moi.
+1085|J’ai porté le masque trop longtemps.
+1086|Tête aux crocs
+1087|Tu ne quitteras pas cette tour.
+1088|Mordre… la main…
+1089|Tête de feu
+1090|Brûlez. Brûlez tous.
+1091|Le feu… continue sans moi.
+1092|Tête de fumée
+1093|Tu ne peux pas frapper ce que tu ne vois pas.
+1094|Rien que de la fumée… au fond.
+1095|Trois têtes
+1096|Forme dormante
+1097|Forme éveillée
+1098|Le premier sceau se brise.
+1099|Forme berserk
+1100|Le deuxième sceau se brise.
+1101|Évolution ultime
+1102|Forme ultime
+1103|Le dernier sceau se brise.
+1104|L’Alchimiste
+1105|Le Cogneur
+1106|Le Bouclier
+1107|Forme venimeuse
+1108|Acte II · La première fiole
+1109|Forme aux bras multiples
+1110|La deuxième fiole
+1111|Forme de la dernière fiole
+1112|Acte III · La dernière fiole
+1113|Chaque bête de ces étages est sortie de mes fioles.
+1114|C’est donc toi qui brises mon œuvre.
+1115|L’Architecte a bâti cette tour. Moi, je l’ai remplie.
+1116|Voici mes plus belles réussites. C’étaient des hommes, autrefois.
+1117|Tu oserais frapper le créateur ? Audacieux.
+1118|Quel gâchis. J’en ferai un autre.
+1119|Bien. Je m’en charge moi-même.
+1120|Tentons une expérience. Choisis-en une.
+1121|Encore.
+1122|Dernière chance. Choisis bien.
+1123|Une guérit. Deux maudissent.
+1124|Hm. De la chance.
+1125|Ah. Celle-là brûle.
+1126|Tu sens ta force te quitter ?
+1127|Pas encore. J’en ai gardé trois pour moi.
+1128|Oh... voilà qui est mieux.
+1129|Encore. Il m’en faut encore.
+1130|Six mains. Six fois plus de travail.
+1131|Tu croyais que j’en laisserais une inutilisée ?
+1132|Celle-ci, je l’ai faite pour toi.
+1133|Bois jusqu’à la lie.
+1134|L’Architecte... ne sera pas aussi clément.
+1135|Un beau spécimen. Je garderai ce qu’il en reste.
+1136|De retour pour une autre dose ?
+1137|Acte I · Le Créateur
+1138|Abats d’abord ses Brutes. Tant qu’elles tiennent debout, il est intouchable.
+1139|Sa santé est de nouveau pleine. Pas la tienne.
+1140|ÉTAGE 104 · TROIS FIOLES
+1141|L’Alchimiste tient bon
+1142|Étage 104 conquis
+1143|Créateur + Brutes
+1144|L’Architecte
+1145|La Fonderie
+1146|Automate
+1147|Couronne du Siège
+1148|Couronne du Coffre
+1149|Couronne de l’Oracle
+1150|Couronne du Reliquaire
+1151|L’Ossature
+1152|En flammes
+1153|J’ai dessiné chaque étage de cette tour. Tu es le dernier trait que j’effacerai.
+1154|Alors c’est toi qui as gravi ma tour.
+1155|J’ai dessiné chaque marche où tu as saigné. À chaque bête que tu as tuée, j’avais donné une salle.
+1156|L’Alchimiste l’a remplie. Je l’ai bâtie. Et ce que je bâtis, je peux le défaire.
+1157|Viens. Je vais te montrer comment on fait une tour.
+1158|Te revoilà. J’ai redessiné les plans.
+1159|Tu griffes la pierre. La pierre ne le remarque pas.
+1160|Du moule. Coulé, refroidi, envoyé.
+1161|Un autre.
+1162|La Fonderie ne se fatigue jamais.
+1163|Des gravats. J’en ai d’autres.
+1164|Tu as brisé ma Fonderie ? Alors je bâtirai de mes propres mains.
+1165|Assez.
+1166|Tu veux voir ce qui tient cette tour debout ? Regarde en bas.
+1167|Voilà ce que je suis. Chacune de ses pierres se souvient de toi.
+1168|Siège. Tiens bon, si tu peux.
+1169|Coffre. Rien de ce que tu feras ne comptera.
+1170|Oracle. Je vois ton prochain geste avant toi.
+1171|Reliquaire. Ouvre-le. Je t’en défie.
+1172|Mon ossature... peu importe. La couronne tient.
+1173|L’ossature se relève. En flammes.
+1174|Ruine.
+1175|Du poison. Comme c’est approprié.
+1176|Ta force ? Je vais la reprendre.
+1177|Ton armure a toujours été à moi.
+1178|Un cadeau. Même moi, je trace parfois de travers.
+1179|Tu as brisé chaque forme que j’ai dessinée.
+1180|Alors je brûlerai les plans. Et toi avec.
+1181|La tour... est à toi.
+1182|Bâtis quelque chose de mieux.
+1183|Effacé. Comme tout trait doit l’être.
+1184|Acte I · La Fonderie
+1185|Acte II · La vraie forme
+1186|Acte III · En flammes
+1187|Brise la Fonderie et les Automates s’arrêtent. Ou ignore-la et abats-le.
+1188|La Couronne change de forme tous les 3 tours. Mets l’Ossature à terre pour la bloquer.
+1189|Il devient plus fort à chaque tour. Finis-en.
+1190|ÉTAGE 105 · LE DERNIER ÉTAGE
+1191|L’Architecte tient bon
+1192|La Tour est à toi
+1193|Architecte + Fonderie
+1194|Le Seuil
+1195|La Crypte
+1196|La Montée de cendre
+1197|L’Étendue creuse
+1198|Le Niveau doré
+1199|La Travée fendue

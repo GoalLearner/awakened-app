@@ -1,0 +1,600 @@
+4800|Travaille chaque grand groupe musculaire : jambes, hanches, dos, poitrine, épaules, bras et sangle abdominale.
+4801|L’acide folique avant la grossesse aide à prévenir des malformations.
+4802|Le tabagisme passif augmente le risque de maladie cardiaque de 25 à 30 %.
+4803|C’est pour les non-fumeurs qui le respirent chez eux ou au travail. Il n’y a pas de niveau sans danger.
+4804|La limite de vitamine D pour un adulte est de 4 000 UI par jour.
+4805|Au-delà, sur de longues périodes, le calcium peut monter trop haut. Fais contrôler ton taux avant de prendre de grosses doses.
+4806|Chez les femmes, une crise cardiaque peut aussi donner des nausées ou un mal de dos.
+4807|La douleur à la poitrine reste le signe le plus courant chez les femmes aussi. Un essoufflement ou une fatigue inhabituelle peut l’accompagner.
+4808|Marche rapide 3 heures par semaine : 35 % d’accidents cardiaques en moins.
+4809|Chez 72 488 femmes, marcher d’un bon pas 3 heures ou plus par semaine allait de pair avec 35 % d’accidents en moins que marcher rarement.
+4810|Six nuits courtes ont ralenti de 40 % la gestion du sucre chez des hommes en bonne santé.
+4811|Après six nuits de 4 heures, de jeunes hommes en bonne santé géraient le sucre comme des personnes âgées intolérantes au glucose.
+4812|La vitamine B12 ne vient naturellement que des aliments d’origine animale.
+4813|Les véganes ont besoin d’aliments enrichis ou d’un complément. Sans B12, une anémie et des lésions nerveuses peuvent apparaître.
+4814|Le savais-tu ?
+4815|Merci.
+4816|Chaque avis aide un autre chasseur à trouver Awakened.
+4817|Ça aide d’autres chasseurs à trouver Awakened.
+4818|Ouvrir les Flammes de pacte
+4819|Lire l’info du jour
+4820|Ouvrir le classement des pas
+4821|Écrire un avis sur l’App Store
+4822|Ouvrir tes chasses
+4823|Connecter Apple Santé
+4824|calories
+4825|Stats d’hier
+4826|Maintiens pour commencer la journée
+4827|Maintiens pour commencer
+4828|La journée est à toi.
+4829|La série commence aujourd’hui
+4830|Mante du serment
+4831|Ultra-rare
+4832|Couronne creuse
+4833|Les rappels sont désactivés. Active-les quand tu veux dans Réglages iOS → Awakened.
+4834|Garde le cap
+4835|Juste le Briefing du matin.
+4836|Le reste dépend de toi.
+4837|Encore {0} {1}
+4838|et le Loup d’acier est à toi. On te préviendra à ce moment-là, quand un ami chasse avec toi, et quand ta série s’arrête le soir même.
+4839|Passer
+4840|Niveau {0}{1}
+4841|· Max
+4842|· MAX 👑
+4843|AU MAX
+4844|{0} XP avant le niveau {1}{2}
+4845|Au-delà du max
+4846|XP actuelle
+4847|La force de tes coups.
+4848|Ce que tu peux encaisser.
+4849|Qui frappe en premier, à quelle fréquence tu touches et fais un critique.
+4850|{0} Chaque niveau ajoute aussi 2 % à ce que tes reliques donnent en {1}.
+4851|Entraîner
+4852|BRIEFING DU MATIN
+4853|Nouveau jour. Au travail.
+4854|POINT D’ÉLAN
+4855|Garde l’élan.
+4856|BILAN DU SOIR
+4857|Finis en beauté ce soir.
+4858|Vérification...
+4859|Mise à jour trouvée ! Rechargement...
+4860|Tout est à jour ✓
+4861|Rechercher des mises à jour
+4862|· BUILD {0}
+4863|Membre depuis {0}
+4864|Déconnecté
+4865|Récupérer l’état précédent
+4866|Touche encore pour remplacer les progrès actuels
+4867|Récupération…
+4868|Rien n’a pu être récupéré de cette copie.
+4869|Sauvegarde créée — choisis où l’enregistrer
+4870|Sauvegarde enregistrée dans Téléchargements
+4871|Échec de la sauvegarde — réessaie
+4872|Connecte-toi pour activer la sauvegarde cloud.
+4873|Dernière sauvegarde {0}
+4874|Jamais sauvegardé
+4875|Sauvegarde…
+4876|Sauvegarde cloud terminée
+4877|La sauvegarde cloud demande un compte — connecte-toi avec Apple pour l’activer
+4878|Non sauvegardé : ta sauvegarde existante a plus de progrès
+4879|Échec de la sauvegarde : {0}
+4880|Supprimer pour toujours
+4881|Suppression…
+4882|Ta session a expiré. Reconnecte-toi.
+4883|Impossible de supprimer le compte. Réessaie.
+4884|Ce fichier n’est pas une sauvegarde Awakened valide.
+4885|Sauvegarde du {0} (version de l’app {1}).
+4886|Impossible de lire ce fichier.
+4887|Autorisé ✓
+4888|Refusé
+4889|Non pris en charge ici
+4890|Non défini
+4891|En pause jusqu’au {0}
+4892|En pause
+4893|Autorisation refusée. Active-la dans Réglages iOS → Awakened.
+4894|Rappel du matin désactivé
+4895|Connecté
+4896|Non connecté
+4897|sans nom
+4898|Licence de chasseur
+4899|On envoie ton nom de chasseur et tes totaux vérifiés pour alimenter les classements, et on garde une sauvegarde privée pour que tes progrès te suivent.
+4900|Poursuivre
+4901|Touche la marque
+4902|Bon retour, {0}
+4903|Le Portail est ouvert.
+4904|Ta session a expiré pendant ton absence. Connecte-toi pour te relier. Rien n’a été perdu.
+4905|Seuls ceux qui ont un nom peuvent passer.
+4906|L’ouverture n’est pas disponible dans cette version.
+4907|Nom d’utilisateur
+4908|Choisis ton look
+4909|Choisis ton nom d’utilisateur
+4910|Confirmer
+4911|Lettres, chiffres, espaces, _ et - seulement.
+4912|Pris. Le Système connaît un autre {0}.
+4913|Le Système rejette ce nom d’utilisateur.
+4914|La connexion a expiré. Ferme l’app et reconnecte-toi.
+4915|Impossible de prendre ce nom d’utilisateur.
+4916|Je suis le Premier Éveillé. Le Système ne lit que ce que le corps a fait. Les pas. Le sommeil. Les entraînements.
+4917|Il les lit dans Apple Santé. Seuls tes totaux du jour quittent ton téléphone.
+4918|Le Système lit tes pas.
+4919|Système
+4920|Alors il ne peut pas te voir. La porte reste ouverte.
+4921|7 derniers jours · Apple Santé
+4922|Frappe-en un
+4923|Santé n’a pas encore de pas. Garde ton téléphone sur toi.
+4924|Pas encore un seul Loup d’acier. Ce soir, ça change.
+4925|Ça fait {0} {1} d’acier.
+4926|Loup
+4927|Loups
+4928|Frapper le Loup d’acier
+4929|pas aujourd’hui
+4930|Touche pour frapper
+4931|· aperçu
+4932|· à toi
+4933|âmes.
+4934|La victoire du jour est déjà récupérée.
+4935|Il revient demain.
+4936|Il saigne
+4937|de plus aujourd’hui et il est vaincu ce soir.
+4938|Il n’a pas bougé
+4939|Rien n’a porté.
+4940|Marche, puis reviens.
+4941|sur {0} · vaincu aujourd’hui
+4942|pas restants aujourd’hui
+4943|pas en un jour
+4944|Il ne peut pas te voir. Ouvre Santé, puis frappe.
+4945|Pas de la semaine
+4946|Chaque rang ici a été gagné en marchant.
+4947|Personne au-dessus de toi cette semaine.
+4948|À égalité avec {0}.
+4949|Ouvre Santé pour prendre ta place
+4950|Prends ta place
+4951|Retourner la relique {0}{1}
+4952|Rang {0} · Duo
+4953|pas ensemble. La relique tombe pour les deux.
+4954|Retourne les reliques
+4955|Tu es associé à
+4956|Ton premier boss coop
+4957|pas ensemble aujourd’hui. La relique tombe pour les deux.
+4958|sur 100
+4959|Chaque étage est un combat.
+4960|Étage 100 · Le Panthéon des Éveillés
+4961|Glisse vers le haut
+4962|Force de tout le corps
+4963|Comment as-tu découvert Awakened ?
+4964|Où ?
+4965|Où as-tu découvert Awakened ?
+4966|Comment as-tu trouvé le Portail ?
+4967|Autre
+4968|Recherche dans l’App Store
+4969|Recommandation de l’App Store
+4970|Un ami m’en a parlé
+4971|Reddit ou réseaux sociaux
+4972|⬆ Mise à jour disponible
+4973|Actualiser
+4974|Bâtis le corps. Gagne la puissance.
+4975|La récupération fait partie du travail.
+4976|Le confort peut attendre.
+4977|Une seule action garde le système en mouvement.
+4978|Jour de repos, {0}
+4979|Rien de prévu aujourd’hui. Récupère exprès — tu l’as mérité.
+4980|Bonjour, {0}
+4981|Tes pas et ton sommeil
+4982|Tes pas
+4983|{0} restent sur ton appareil. Awakened ne les voit jamais quitter ton téléphone.
+4984|Échec de la sauvegarde : tes données sont trop volumineuses pour l’envoi
+4985|Restaurer ton chasseur ? Une sauvegarde cloud a été trouvée pour ce compte Apple (enregistrée le {0}). {1}
+4986|Restaurer tes progrès sur cet appareil ?
+4987|Aucune sauvegarde cloud pour ce compte.
+4988|Remplacer l’état de cet appareil par la sauvegarde cloud du {0} ? Tes progrès actuels sur l’appareil seront écrasés.
+4989|Restauration…
+4990|Une nouvelle version d’Awakened est disponible. Touche pour mettre à jour dans l’App Store.
+4991|Masquer pour la semaine
+4992|Mise à jour du système
+4993|Une nouvelle version apporte
+4994|L’App Store ne la fera pas tout seul
+4995|Mettre à jour
+4996|Entre ton nom de chasseur...
+4997|Solde d’âmes — touche pour plus d’infos
+4998|Réglages
+4999|Ouvrir les Classements mondiaux
+5000|Ouvrir le Journal des victoires
+5001|Week-end double XP en cours — touche pour les détails
+5002|Ouvrir les Combats d’équipe
+5003|Principal
+5004|Statut
+5005|Communauté
+5006|Donjon de rang E
+5007|Donjon de rang D
+5008|Donjon de rang C
+5009|Donjon de rang B
+5010|Donjon de rang A
+5011|Donjon de rang S
+5012|Portail de raid
+5013|Les Pactes — chasses coop. Touche pour ouvrir.
+5014|Quitter le donjon, revenir au choix des portails
+5015|Sections de la communauté
+5016|Filtre d’activité des amis
+5017|code d’invitation
+5018|Le briefing du jour
+5019|Retour au donjon
+5020|Historique des chasses coop
+5021|Résultat de la chasse
+5022|Fermer les classements mondiaux
+5023|Profil du chasseur
+5024|La Garde-robe
+5025|Comment se calcule la Puissance d’équipement
+5026|Force, Défense, Vitesse
+5027|Vues du journal des victoires
+5028|Filtrer les chasses
+5029|Choisir un emoji
+5030|Moment de la journée
+5031|Échange de reliques
+5032|Quitter l’Arène
+5033|Fermer le Bilan du chasseur
+5034|Aperçu de la carte Bilan du chasseur
+5035|Heure du Briefing du matin
+5036|Heure
+5037|Minute
+5038|Divisions du rang
+5039|Retirer le rappel
+5040|Division supérieure
+5041|Heures calmes
+5042|Désactiver tous les rappels
+5043|Effets sonores
+5044|Musique de combat
+5045|Volume de la musique
+5046|Volume des effets sonores
+5047|Écris RESET ici
+5048|La discipline devient puissance
+5049|Préparation de ton système…
+5050|Sauvegarde tes progrès
+5051|Connecte-toi pour garder ton chasseur pour toujours, monter aux classements et sauvegarder sur tous tes appareils. Tout ce que tu as bâti jusqu’ici te suit.
+5052|3 à 20 caractères · lettres, chiffres, espaces, _ et - seulement
+5053|Un nouveau chasseur s’éveille...
+5054|Tes pas battent les boss.
+5055|CONTINUER →
+5056|RANG
+5057|0 pt
+5058|500 avant D
+5059|STATUT
+5060|Atteins le rang E
+5061|Atteins le rang D
+5062|Atteins le rang B
+5063|✦ RAID
+5064|Les Pactes
+5065|Quitter le donjon
+5066|ARCHIVE
+5067|COLLECTION
+5068|0 NOUVEAU
+5069|ARMURERIE
+5070|Ouvrir ton build
+5071|DOUBLES
+5072|JOURNAL DE COLLECTION
+5073|Reliques inscrites
+5074|NOUVEAU SUJET
+5075|VOIR TOUS LES SUJETS ›
+5076|Activité des chasseurs
+5077|＋ AJOUTER UN AMI
+5078|RÉPONDRE
+5079|Ta première marque
+5080|Le système ne compte que ce que tu fais.
+5081|Tu as commencé.
+5082|Jour 1
+5083|EN AVANT
+5084|JOUR 2 DE TON ASCENSION
+5085|Bon retour
+5086|La chaîne tient.
+5087|Aujourd’hui est à prendre.
+5088|C’EST PARTI
+5089|Tu découvres le Système ?
+5090|Rang, XP, effet cumulé, tes stats —
+5091|le manuel explique tout, simplement.
+5092|LIRE LE MANUEL
+5093|Peut-être plus tard
+5094|Ajouter une note
+5095|Planning
+5096|Toutes les séries
+5097|Actuelle
+5098|Meilleure
+5099|RAPPEL
+5100|PLANNING
+5101|Appels reçus
+5102|RANG E
+5103|Chasse coop
+5104|Historique
+5105|Aucune chasse en cours
+5106|Invoquer un allié
+5107|Tout accepter
+5108|Historique des chasses
+5109|Pas encore de chasses
+5110|CHASSE TERMINÉE
+5111|Rang E · Vaincu
+5112|DERNIER BUTIN
+5113|HISTORIQUE DES CHASSES
+5114|BOSS DE RANG E
+5115|DOMAINE DE STAT
+5116|CADENCE
+5117|CONDITION DE VICTOIRE
+5118|CHASSER
+5119|EN CHASSE DEPUIS —
+5120|Arrêter la chasse
+5121|Compte seulement pendant la chasse · 3 à la fois
+5122|Atteins le rang D pour la chasse
+5123|PROGRÈS ACTUELS
+5124|PITIÉ DES RELIQUES
+5125|Augmente à chaque victoire
+5126|CLUB DES 100K PAS
+5127|Ce chasseur a enregistré plus de 100 000 pas vérifiés en une seule semaine.
+5128|Entrée
+5129|Semaines qualifiées
+5130|Dernière qualification
+5131|Apple Santé vérifie chaque pas du classement. Le Club est permanent — une fois gagné, à toi pour toujours.
+5132|MONDIAL · CLASSEMENT
+5133|Classements mondiaux
+5134|Suivi grâce à tes données Apple Santé. Classements en temps réel face à tous les chasseurs inscrits.
+5135|Seules les stats vérifiables par Apple Santé sont classées.
+5136|Étage le plus haut
+5137|Collection
+5138|Cette semaine
+5139|Club des 100K
+5140|Amis
+5141|CHASSEUR · PROFIL
+5142|GLISSE POUR FERMER
+5143|AWAKENED · FONDATEUR
+5144|Puissance d’équipement
+5145|Build d’équipement
+5146|/ 8 équipées
+5147|Bonus d’équipement
+5148|Bonus d’ensemble
+5149|Aucun ensemble actif
+5150|CHOISIR UNE RELIQUE
+5151|Touche une relique découverte pour l’équiper dans ton build.
+5152|Aucune relique découverte pour l’instant. Vaincs des boss pour obtenir ta première relique.
+5153|Rareté
+5154|Source
+5155|CHASSER LE BOSS
+5156|LES TROIS STATS
+5157|Chaque victoire entraîne les trois. Celle que tu choisis s’entraîne le plus.
+5158| : la force de tes coups
+5159| : ce que tu peux encaisser
+5160| : qui frappe en premier, à quelle fréquence tu touches et fais un critique
+5161|Chaque niveau ajoute aussi 2 % à ce que tes reliques donnent à cette stat, jusqu’à 40 % au niveau 20.
+5162|Façons d’en gagner
+5163|Économie des boss · par rang
+5164|UNE VICTOIRE RAPPORTE
+5165|COÛT DE LA CHASSE
+5166|Façons de dépenser
+5167|Le Marché
+5168|Achète et vends des reliques
+5169|Les mises ne sont pas remboursées
+5170|Arrête tôt et les frais sont perdus.
+5171|VOIR LES MOUVEMENTS
+5172|REGISTRE DES ÂMES
+5173|Mouvements
+5174|Historique des butins
+5175|Membres
+5176|Ta guilde et ses exploits.
+5177|EXPLOITS · DERNIÈRES 24 H
+5178|Exploits du jour
+5179|Victoires et paliers enregistrés depuis minuit.
+5180|✦ PORTAIL DE RAID
+5181|La Cour intérieure
+5182|Journal des victoires
+5183|TOTAL DES VICTOIRES
+5184|MEILLEUR RANG
+5185|CHASSES · 7 J
+5186|TAUX DE VICTOIRE
+5187|ÂMES · 7 J
+5188|Touche pour choisir un emoji
+5189|MOMENT DE LA JOURNÉE
+5190|SOIR
+5191|Objectif
+5192|3 000 pas
+5193|7 heures
+5194|6 h
+5195|7 h
+5196|8 h
+5197|9 h
+5198|📅 RAPPEL
+5199|✕ Retirer l’emoji
+5200|Commence vite
+5201|EFFACER
+5202|AVIS DU SYSTÈME
+5203|Pas maintenant
+5204|QUITTER
+5205|TRIER
+5206|TON MOMENT EST PRÊT
+5207|Partager ton Bilan du chasseur
+5208|PARTAGER CE MOMENT
+5209|Seuls ton pseudo et tes totaux sont affichés.
+5210|Le Système
+5211|Laisse le système
+5212|te rappeler
+5213|Notifications
+5214|Awakened envoie des rappels tactiques pour t’aider à lancer la journée, garder l’élan et boucler la boucle.
+5215|Quand une chasse est prête, quand un ami chasse avec toi, et quand ta série s’arrête le soir même.
+5216|Passe en revue les objectifs du jour.
+5217|HEURE
+5218|MINUTE
+5219|Point d’élan
+5220|Protège la chaîne avant que la journée file.
+5221|Bilan du soir
+5222|Finis ce qui reste. Scelle la journée.
+5223|Pas de spam. Tu gardes le contrôle.
+5224|Offre du Système
+5225|Choisis quand le système te rappelle
+5226|Utiliser un emoji à la place
+5227|CLASSE CHANGÉE
+5228|BON RETOUR
+5229|Hier, la voie du sommeil l’a emporté.
+5230|Aujourd’hui, tu as choisi autrement.
+5231|Touche l’écran pour fermer
+5232|LE SYSTÈME TE RECONNAÎT
+5233|Tu as bougé dans le monde réel.
+5234|Le système l’a vu — et il a répondu.
+5235|📜 LE COMMENCEMENT
+5236|⚔️ LA VOIE T’ATTEND
+5237|Choisis ta voie
+5238|Tu as prouvé ta maîtrise de plusieurs disciplines.
+5239|Records personnels
+5240|🏆 NOUVEAU RECORD
+5241|RECORD PERSONNEL
+5242|PARDON DE SÉRIE
+5243|XP de résilience
+5244|Quand une série se brise vraiment et que tu reviens, tu gagnes de l’XP bonus selon la durée de l’absence :
+5245|(1-3 / 4-7 / 8-30 / 30+ jours).
+5246|JOUR PARFAIT
+5247|· PARFAIT
+5248|Aujourd’hui ·
+5249|XP gagnée
+5250|TOUCHE L’ÉCRAN POUR CONTINUER
+5251|Chaque jour
+5252|En semaine
+5253|Week-ends
+5254|Une seule notification à l’heure de ton choix. Uniquement les jours prévus.
+5255|XP totale
+5256|PARTAGER TON BILAN DU CHASSEUR
+5257|DIVISION SUPÉRIEURE
+5258|Nouveautés
+5259|ABONNEMENT
+5260|✦ SANS FRAIS D’ENTRÉE · STATUT DE MEMBRE
+5261|Connecte-toi et sauvegarde tes progrès
+5262|Tu joues en invité. Garde ton chasseur pour toujours.
+5263|COMPTE
+5264|Sauvegarde cloud
+5265|Vérification…
+5266|Sauvegarder maintenant
+5267|Se déconnecter
+5268|Restaurer les achats
+5269|Une copie plus ancienne des progrès de cet appareil (d’avant le dernier changement de compte,
+5270|) est gardée 7 jours. La récupérer remplace ce qui est sur l’appareil maintenant.
+5271|NOTIFICATIONS
+5272|0 active
+5273|Autorisation du système
+5274|Configurer les notifications
+5275|Les rappels demandent l’app iOS.
+5276|Rappels quotidiens du système
+5277|Note de série
+5278|De
+5279|Mettre les notifications en pause
+5280|24 heures
+5281|7 jours
+5282|Actuellement : actives
+5283|Annuler la pause
+5284|APPLE SANTÉ
+5285|Apple Santé demande l’app iOS.
+5286|Pas, sommeil et entraînements
+5287|La vérification automatique est en pause.
+5288|Seules comptent les données enregistrées par ton iPhone ou ton Apple Watch. Les saisies à la main dans Santé sont ignorées.
+5289|Gérer l’accès aux données
+5290|Tes pas, ton sommeil, tes entraînements et tes étages alimentent les chasses, le Portail-Monde et les classements. Tes données restent sur ton appareil ; seuls les totaux que tu choisis de classer sont envoyés.
+5291|Si tu avais refusé, active l’accès aux pas dans Réglages iPhone → Confidentialité et sécurité → Santé → Awakened.
+5292|SON
+5293|Niveaux
+5294|Vol. musique
+5295|Vol. effets
+5296|APPARENCE
+5297|AIDE ET À PROPOS
+5298|Manuel de terrain
+5299|Signaler un problème
+5300|Par e-mail
+5301|Crédits et licences
+5302|Revoir l’éveil
+5303|Rien n’est enregistré
+5304|Des archives qui ne devraient pas exister
+5305|Noter Awakened
+5306|Version
+5307|COMMUNAUTÉ
+5308|MENTIONS LÉGALES
+5309|Zone de danger
+5310|Réinitialiser tous les progrès
+5311|Supprimer le compte
+5312|Déconnexion…
+5313|C’est parti
+5314|Tu confirmes ?
+5315|Tous tes progrès seront supprimés pour toujours : rang, XP, stats, séries, équipement et succès.
+5316|Dernier avertissement
+5317|Écris
+5318|ci-dessous pour supprimer toutes les données pour toujours.
+5319|Tout supprimer
+5320|Supprimer ton compte ?
+5321|Ton compte, ta place aux classements et ton identité mondiale seront supprimés pour toujours. Tes butins, tes âmes et tes stats resteront sur cet appareil, mais tu perdras ton nom de chasseur et ton rang.
+5322|C’est irréversible.
+5323|ci-dessous pour confirmer :
+5324|Restaurer depuis une sauvegarde ?
+5325|Cela va
+5326|ÉCRASER
+5327|toutes tes données actuelles : butins, âmes, XP et progrès. Tu devras te reconnecter une fois la restauration terminée.
+5328|Vérifie que tu as une sauvegarde récente de ton état actuel avant de continuer. C’est irréversible.
+5329|Choisir un fichier
+5330|Restaurer cette sauvegarde ?
+5331|Tes données actuelles seront écrasées. Tu seras déconnecté et invité à te reconnecter.
+5332|Restaurer maintenant
+5333|Fichier de sauvegarde invalide
+5334|Ce fichier n’est pas une sauvegarde Awakened valide. Choisis-en un autre.
+5335|+{0} étage
+5336|+{0} âmes (bonus du jour)
+5337|+{0} pas
+5338|+{0} % d’attaque, {1} manches
+5339|, loin sous les {0} pour lesquels ce boss est conçu. Les duos aussi loin en dessous ne gagnent presque jamais.
+5340|, sous les {0} pour lesquels ce boss est conçu.
+5341|/ {0} étages aujourd’hui
+5342|/ {0} nuits
+5343|/ {0} nuits de {1}
+5344|1 sur {0}
+5345|8 000 pas par jour : moitié moins de risque de décès qu’à 4 000.
+5346|Un spectre qui dérive et chante au-dessus des toits au crépuscule. Il n’effraie pas ceux qui dorment mal ; il les attend. Donne-lui trois vraies nuits de repos en une semaine et son chant se change en silence.
+5347|APEX
+5348|Acte I
+5349|Acte II
+5350|Acte III
+5351|Après la victoire.
+5352|Encore. {0} Choisis-en une.
+5353|Classe Apex
+5354|Auras
+5355|Actus automatiques
+5356|Awakened n’a pas démarré
+5357|LIEN
+5358|BOSS
+5359|BUG
+5360|BUGS
+5361|Brûle au moins {0} calories actives (énergie active d’Apple Santé) pendant la chasse. Tout mouvement compte : une marche, un entraînement, une journée chargée. Les calories saisies à la main dans Apple Santé ne comptent pas.
+5362|Brûle {0} calories actives en un jour
+5363|CAPE
+5364|RÉUSSI : ÉTAGE {0}
+5365|FORUM DE LA COMMUNAUTÉ
+5366|CRIT !
+5367|Monte au moins {0} étages vérifiés (Apple Santé) pendant les 24 heures de la chasse. C’est un cumul — chaque étage compte.
+5368|Monte {0} étages vérifiés ou plus avant la fin de la chasse
+5369|Écarlate
+5370|VAINCU : {0}
+5371|DUEL
+5372|Le jour {0} n’a pas eu assez de sommeil. La série s’est arrêtée tôt.
+5373|Vaincu il y a {0}
+5374|Niveau de Défense
+5375|Tombée de {0} et de chaque boss de la semaine
+5376|Tombe de {0} +{1}
+5377|Tombe de {0} et de chaque boss de la semaine
+5378|ÉLIXIR
+5379|ENTRER DANS LE PORTAIL
+5380|ÉGALITÉ
+5381|Égalité après {0} tours
+5382|Chaque chasseur gagne {0} âmes et une relique quand il tombe.
+5383|FEU
+5384|PREMIER PORTEUR : {0}
+5385|ÉTAGE 105 · LE DERNIER ÉTAGE
+5386|ÉTAGE {0} · LE DERNIER ÉTAGE
+5387|COMPLET
+5388|Festin
+5389|Frais : {0} âmes · tu en as {1}. Chaque victoire paie la suivante.
+5390|Trouvée la première fois {0}
+5391|Première victoire · {1} · {2}
+5392|Première victoire · {1} · {2} · en double
+5393|Première victoire · {1} · {2} · révélée ensuite
+5394|Première victoire · {1} · {2} · vendue pour {3} âmes
+5395|Dis-toi d’abord qui tu veux être ; puis fais ce que tu as à faire.
+5396|Étages {0}–{1} · ensuite : {2}
+5397|Forme
+5398|HEAUME
+5399|LUI. ou ELLE.

@@ -1,0 +1,600 @@
+3600|Fermer le Manuel de terrain
+3601|INDEX
+3602|LE MANUEL DE TERRAIN
+3603|Le système, dit simplement.
+3604|« Je ne garde aucun secret ici.
+3605|Le système a des règles.
+3606|Je les ai seulement lues plus longtemps que toi. »
+3607|Un récit tenu par le premier à être allé au bout.
+3608|OUVRIR LE MANUEL
+3609|Lire la section {0}{1} : {2}
+3610|Le Manuel
+3611|Sept systèmes. À lire dans l’ordre que tu veux.
+3612|Section précédente
+3613|Section suivante
+3614|PRÉC
+3615|Les rappels sont désactivés. Active-les dans Réglages iOS → Awakened pour les recevoir.
+3616|Infos de débogage — appui long à l’intérieur pour Tout sélectionner, puis Copier
+3617|Tout sélectionner
+3618|Impossible de préparer les infos de débogage.
+3619|Infos de débogage copiées — colle-les dans le chat.
+3620|Diagnostics débloqués.
+3621|Copier les infos de débogage
+3622|Diagnostic local uniquement. Colle-le dans le chat pour aider au débogage.
+3623|Enregistrer
+3624|+{0} âmes · Récompense de palier
+3625|Jour {0} d’affilée 🔥
+3626|Portails coop
+3627|Dix boss, à affronter avec un ami. Scellés pour l’instant.
+3628|Atteins le rang {0} pour le battre.
+3629|Rang max atteint — plus rien à battre.
+3630|À battre : {0}
+3631|· établi le {0}
+3632|Établi le {0}
+3633|Pas encore établi
+3634|Précédent : {0}
+3635|Ton premier record. Place la barre.
+3636|RANG {0}
+3637|iOS seulement
+3638|Ces stats viennent d’Apple Santé dans l’app iOS. Les cartes ci-dessous montrent tes valeurs actuelles (zéro sur le web).
+3639|Apple Santé non connecté
+3640|Autorise HealthKit pour commencer à suivre ces stats. Ouvre l’onglet Chasses, ou active-le dans Réglages iOS → Confidentialité → Santé → Awakened.
+3641|pas cette semaine
+3642|Meilleure semaine :
+3643|Meilleure semaine : — (commence à marcher pour monter au classement)
+3644|série de sommeil · 7 h ou plus
+3645|série d’entraînement · 30 min ou plus
+3646|Plus de classements · Étages montés ›
+3647|Envoyer la demande
+3648|Inviter un chasseur
+3649|Chargement des amis…
+3650|Que s’est-il passé : - Chasseur : {0} App : {1} iOS : {2}
+3651|Awakened : un problème
+3652|MISE À JOUR
+3653|RÉCENTS
+3654|SANS RÉPONSE
+3655|Harcèlement
+3656|Spam
+3657|Offensant
+3658|Autre chose
+3659|Connecte-toi d’abord avec Apple.
+3660|Ralentis un peu.
+3661|Réservé aux modérateurs.
+3662|Seul le propriétaire peut faire ça.
+3663|Les modérateurs ne peuvent pas être mis en sourdine.
+3664|Ton rang est trop bas pour ça.
+3665|Communauté injoignable.
+3666|Ça n’est pas passé.
+3667|Développeur
+3668|Modérateur
+3669|Fondateur
+3670|Pas encore de réponses
+3671|a répondu · {0}
+3672|Voter pour
+3673|Vu par {0} chasseurs
+3674|{0} VUES
+3675|RÉSOLU
+3676|ÉPINGLÉ
+3677|MASQUÉ
+3678|ACTUS
+3679|IDÉES
+3680|Nouvelle actu
+3681|Trier les sujets
+3682|Rien ici pour l’instant.
+3683|Pas encore de sujets.
+3684|TOUT VOIR ›
+3685|En sourdine jusqu’au {0}.
+3686|{0}Sujets dès le rang {1}
+3687|Réponses dès le rang {0} ·
+3688|Connecte-toi avec Apple pour lire le forum.
+3689|Impossible de charger le forum : {0}
+3690|CHARGER DES SUJETS PLUS ANCIENS
+3691|Forum de la communauté
+3692|+ NOUVEAU
+3693|Impossible d’en charger plus.
+3694|Les chasseurs simulés ne peuvent pas voter.
+3695|Règles de la communauté
+3696|À accepter avant ton premier message.
+3697|Reste correct.
+3698|Pas de harcèlement, de haine, de menaces ni d’insultes, envers qui que ce soit.
+3699|Pas d’informations personnelles.
+3700|Rien de choquant.
+3701|Tolérance zéro pour les contenus abusifs, sexuels ou illégaux. Les messages sont filtrés, et les modérateurs retirent ce qui passe au travers.
+3702|Mérite ta voix.
+3703|Pas de spam.
+3704|Quelques sujets par jour, une pause entre les messages, pas de liens, pas de répétitions. Les messages refusés comptent comme des avertissements, et les avertissements mènent à la sourdine.
+3705|Signale ce que tu vois.
+3706|Chaque message a Signaler et Bloquer. Les signalements arrivent tout de suite aux modérateurs et sont examinés sous 24 heures.
+3707|Les modérateurs décident.
+3708|Ils peuvent retirer des messages et mettre des chasseurs en sourdine. Les récidivistes perdent l’accès au forum.
+3709|Une question, ou un signalement que l’app ne permet pas :
+3710|J’ACCEPTE
+3711|Quelque chose qu’Awakened devrait faire
+3712|Quelque chose ne marche pas
+3713|Tout ce que tu veux dire à la communauté
+3714|Cette semaine dans Awakened
+3715|Modification de ta réponse à
+3716|Modification du sujet
+3717|Réponse à
+3718|Étiquette du sujet
+3719|Titre
+3720|Dis-en plus…
+3721|Participe à la discussion…
+3722|RÉPONDRE
+3723|Dis-en un peu plus — au moins {0} caractères.
+3724|Les adresses e-mail ne sont pas autorisées sur le forum.
+3725|Les liens ne sont pas autorisés sur le forum.
+3726|Les numéros de téléphone ne sont pas autorisés sur le forum.
+3727|Prochain sujet dans {0}.
+3728|Tu pourras répondre dans {0}.
+3729|La limite est de {0} sujets par jour. Prochain dans {1}.
+3730|La limite est de {0} réponses par jour. La suite dans {1}.
+3731|{0} réponses par heure sur un même sujet — laisse parler les autres. De nouveau dans {1}.
+3732|Doucement.
+3733|PAUSE
+3734|Tu as déjà publié ça.
+3735|Tu es en sourdine jusqu’au {0}.
+3736|{0}rang {1}. Tu es {2} — continue de chasser.
+3737|Pour ouvrir un sujet, il faut le
+3738|Pour répondre, il faut le
+3739|Nouveau sujet
+3740|Modifier la réponse
+3741|Modifier le sujet
+3742|Répondre
+3743|Donne un titre au sujet.
+3744|Écris quelque chose d’abord.
+3745|Tu es en sourdine pour l’instant. Tu peux toujours lire le forum.
+3746|Ce message contient des mots que le forum n’autorise pas.
+3747|Le forum n’autorise pas ça.
+3748|Ce sujet est verrouillé.
+3749|Doucement — quelques messages par minute suffisent largement.
+3750|Cette réponse n’existe plus. Réponds plutôt au sujet.
+3751|Ce message n’est pas à toi, tu ne peux pas le modifier.
+3752|Réponse mise à jour · marquée MODIFIÉ.
+3753|Sujet mis à jour · marqué MODIFIÉ.
+3754|Publié.
+3755|AUTEUR
+3756|Options du message
+3757|· MODIFIÉ
+3758|✎ Modifier
+3759|🗑 Supprimer
+3760|⧉ Copier le texte
+3761|◌ Bloquer {0}
+3762|⚑ Signaler
+3763|Afficher
+3764|Masquer
+3765|Désépingler
+3766|Épingler
+3767|Déverrouiller
+3768|Verrouiller
+3769|Rouvrir
+3770|Résoudre
+3771|Retirer 24 h
+3772|Sourdine 1 j
+3773|Sourdine 7 j
+3774|Sourdine 30 j
+3775|MODO
+3776|{0}RÉPONDRE
+3777|PARTAGER
+3778|MASQUÉ · modérateurs seulement
+3779|RÉPONSES
+3780|Voter pour la réponse
+3781|· VU PAR {0}
+3782|PAS ENCORE DE RÉPONSES
+3783|Trier les réponses
+3784|RÉCENTES
+3785|ANCIENNES
+3786|CHARGER PLUS DE RÉPONSES
+3787|IL FAUT LE RANG {0} POUR RÉPONDRE · TU ES {1}
+3788|Sujet
+3789|Suivre ce sujet
+3790|Ce sujet n’existe plus.
+3791|Suivi · tu recevras une notification à chaque réponse.
+3792|Tu ne suis plus ce sujet.
+3793|Copié.
+3794|Copie impossible.
+3795|{0} {1} Sur le forum de la communauté dans Awakened.
+3796|Un sujet
+3797|Sujet copié.
+3798|Signalé. Masqué en attendant l’examen.
+3799|Tu l’as déjà signalé.
+3800|Signalé. Les modérateurs vont l’examiner.
+3801|{0} est bloqué. Vous ne vous verrez plus sur le forum.
+3802|Retiré.
+3803|Sujet masqué aux chasseurs.
+3804|Sujet de nouveau visible.
+3805|Sujet verrouillé. Plus de réponses.
+3806|Sujet déverrouillé.
+3807|Marqué comme résolu. Il est maintenant sous RÉSOLU.
+3808|Rouvert.
+3809|{0} sujets et {1} réponses de {2} retirés.
+3810|Épinglé en haut du forum.
+3811|Désépinglé.
+3812|{0} est en sourdine jusqu’au {1}.
+3813|Connecte-toi pour gérer les chasseurs bloqués.
+3814|Aucun chasseur bloqué.
+3815|Bloqués sur le forum de la communauté
+3816|Débloquer
+3817|Débloqué.
+3818|Appareil · version de l’app Ce qui s’est passé Étapes pour le reproduire
+3819|Ce qui a changé cette semaine, en mots simples…
+3820|Semaine du {0}
+3821|Touche encore pour supprimer
+3822|Touche encore pour bloquer
+3823|Touche encore
+3824|Serveur injoignable.
+3825|Connecte-toi avec Apple pour ajouter des amis.
+3826|Impossible de charger les amis : {0}
+3827|Demandes reçues
+3828|Accepter
+3829|Envoyées
+3830|En attente
+3831|Aucun chasseur ajouté pour l’instant.
+3832|Ajoute un chasseur par son nom — ou invites-en un à te rejoindre.
+3833|Viens chasser avec moi dans Awakened, chasseur. Ajoute-moi par mon nom : {0}. {1}
+3834|Tes pas, tes escaliers, tes entraînements et ton sommeil battent les boss.
+3835|Viens chasser avec moi dans Awakened. Tes pas, tes escaliers, tes entraînements et ton sommeil battent les boss.
+3836|Invitation copiée — colle-la pour l’envoyer
+3837|Retirer cet ami ?
+3838|L’action a échoué.
+3839|Ami ajouté.
+3840|Demande refusée.
+3841|Ami retiré.
+3842|Pas · cette semaine
+3843|Étage le plus haut
+3844|Journal de collection
+3845|Chasseurs de ton rang
+3846|Semaine du {1} au {2} {0} {3}
+3847|La Cité des cent mille
+3848|Réussis l’étage 100
+3849|L’Île aux tempêtes
+3850|Réussis l’étage 101
+3851|L’Antre du dragon
+3852|Réussis l’étage 102
+3853|Le Trône de l’éclipse
+3854|Réussis l’étage 103
+3855|La Fiole de l’Alchimiste
+3856|Réussis l’étage 104
+3857|La Dernière Tour
+3858|Réussis l’étage 105
+3859|Le Dragon de braise
+3860|Butin de tout boss
+3861|Fleur de cerisier
+3862|Butin des boss de rang D
+3863|Lune de sang
+3864|Butin des boss de rang C
+3865|Temple englouti
+3866|Butin des boss de rang B
+3867|Le Portail gelé
+3868|Palais des étoiles
+3869|Brise-tempête
+3870|Atteins le rang S
+3871|Au-delà du pic
+3872|Prestige S+
+3873|L’Ossuaire
+3874|500 boss vaincus
+3875|Le Ring du champion
+3876|Palier Éveillé de l’Arène
+3877|Le Coffre
+3878|Possède une Méga-rare
+3879|La Flamme éternelle
+3880|Série de 365 jours
+3881|Les Ténèbres au rictus
+3882|Vaincs le Dieu au rictus
+3883|Le Portail E
+3884|Vaincs tous les boss de rang E
+3885|Le Portail D
+3886|Vaincs tous les boss de rang D
+3887|Le Portail C
+3888|Vaincs tous les boss de rang C
+3889|Le Portail B
+3890|Vaincs tous les boss de rang B
+3891|Le Portail A
+3892|Vaincs tous les boss de rang A
+3893|Le Portail S
+3894|Vaincs tous les boss de rang S
+3895|Le Coffre plein
+3896|Possède les 3 Méga-rares
+3897|Le Journal complet
+3898|Complète le Journal de collection
+3899|Trente jours jurés
+3900|Série de marche ou de sommeil de 30 jours
+3901|L’Aube du Fondateur
+3902|Fondateur — il n’en existe que 20
+3903|La Galaxie du Gardien
+3904|Butin du Gardien du portail
+3905|Butin du Portail des fêtes
+3906|Fondateur n° {0}
+3907|Pas encore de chasseurs.
+3908|· envoi…
+3909|· FINAL
+3910|· CETTE SEMAINE
+3911|· AMIS
+3912|· DEPUIS TOUJOURS
+3913|300K : 300 000 pas en une semaine
+3914|200K : 200 000 pas en une semaine
+3915|Membre du Club des 100K pas
+3916|Collection complète — toutes les reliques inscrites
+3917|Collection complète
+3918|Fondateur numéro {0}
+3919|★ EN TÊTE · TOI
+3920|★ EN TÊTE
+3921|Pas encore de records
+3922|Pas encore de record
+3923|Ton record
+3924|n° {0} · {1} pas{2}
+3925|Pas encore de chasseurs dans le Club des 100K.
+3926|Qualifié {0} semaines différentes
+3927|Pas encore membre · 100 000 pas en une semaine
+3928|n° {0} · {1} pas{2}{3}
+3929|Connecte-toi pour voir les classements.
+3930|Impossible de charger les classements.
+3931|DERNIER JOUR
+3932|{0} J RESTANTS
+3933|Voir les semaines passées
+3934|Semaine d’avant
+3935|FINAL
+3936|A aussi gagné la semaine dernière ·
+3937|Classement final · Nouveau classement à 12 h PST
+3938|Repart à zéro dimanche à 0 h PST
+3939|Dernière mise à jour {0}
+3940|EXPIRÉ
+3941|Cohorte de rang {0}
+3942|Pas encore d’amis au classement.
+3943|ENTRER DANS LA NOUVELLE SEMAINE
+3944|Tu n’étais pas au classement la semaine dernière. Tout le monde repart de zéro aujourd’hui — une marche et tu y reviens.
+3945|COMMENCER LA SEMAINE
+3946|— ta meilleure semaine à ce jour.
+3947|— ta deuxième meilleure semaine.
+3948|— ta troisième meilleure semaine.
+3949|Meilleur jour : {0} — {1}{2}
+3950|· ton plus gros jour du mois
+3951|Tu as remporté la semaine.{0} Défends-la.
+3952|Couronne des pas ×{0}.
+3953|Tu as fini à {0} pas du n° {1} ({2}).
+3954|Tu as dépassé {0}{1}
+3955|— l’avance était de {0} la semaine dernière.
+3956|▲ +{0}{1}
+3957|PLACES
+3958|▼ −{0}{1}
+3959|STABLE
+3960|NOUVEAU AU CLASSEMENT
+3961|CHAMPION · SEMAINE TERMINÉE
+3962|SEMAINE TERMINÉE
+3963|Bilan de la semaine
+3964|Semaine d’après
+3965|Pas de classement final pour cette semaine.
+3966|Touche un chasseur pour voir sa carte
+3967|Ce classement a été retiré.
+3968|Classement
+3969|Rejoindre le classement
+3970|Meilleure semaine : —
+3971|Au-delà du sommet :
+3972|Sommet atteint —
+3973|Étage 100
+3974|Ta montée :
+3975|Journal :
+3976|Ton rang :
+3977|Ta cohorte
+3978|Rejoins les classements
+3979|Connecte-toi pour figurer aux classements mondiaux.
+3980|Skin par défaut
+3981|Profil indisponible — réessaie.
+3982|Choisis un titre
+3983|VALEUR TOTALE
+3984|Tout ce que contient le compte, compté en âmes
+3985|détenues en ce moment
+3986|Objets
+3987|chaque relique, à son prix en boutique
+3988|Améliorations
+3989|âmes investies pour les améliorer
+3990|provisions en réserve
+3991|Changer de look
+3992|Affronter son Écho
+3993|MEILLEUR ÉTAGE
+3994|BOSS VAINCUS
+3995|MOY. PAS / JOUR
+3996|Ajouter une citation
+3997|Changer ta citation
+3998|Accepter la demande d’ami
+3999|Ajouter en ami
+4000|Impossible d’envoyer la demande.
+4001|MONDIAL
+4002|{0} AVANT {1}
+4003|MEILLEUR PALIER
+4004|COTE D’ARÈNE · SAISON 1
+4005|Palier {0}
+4006|Invocation…
+4007|Épique
+4008|Unique
+4009|Rang S+ atteint
+4010|Garde une flamme de pacte avec un même ami pendant 30 jours
+4011|Meilleure flamme
+4012|Trente jours · une flamme de pacte
+4013|Une flamme de pacte gardée 30 jours
+4014|Lève 10 ombres
+4015|Dix ombres levées
+4016|Ouvre l’app 30 jours d’affilée
+4017|D’affilée
+4018|Trente jours d’affilée
+4019|Réussis l’étage 90 de l’Ascension
+4020|Étage 90 réussi
+4021|Vaincs 200 boss
+4022|Boss vaincus
+4023|Deux cents boss vaincus
+4024|Rang S atteint
+4025|Pas à vie
+4026|Vaincs 50 boss et entraîne-toi 10 jours
+4027|Cinquante boss, dix entraînements
+4028|Vaincs 50 boss
+4029|Jours d’entraînement
+4030|Entraîne-toi 30 minutes pendant 10 jours
+4031|Rang A atteint
+4032|Réussis l’étage 50 de l’Ascension
+4033|Étage 50 réussi
+4034|Marche 15 000 pas en un jour
+4035|Réussis l’étage 100 de l’Ascension
+4036|Étage 100 réussi
+4037|Gagne 10 chasses avec des amis et marche 500 000 pas
+4038|Dix chasses gagnées, 500 000 pas
+4039|Gagne 10 chasses avec des amis
+4040|Marche 500 000 pas
+4041|Gagne 25 chasses en trio
+4042|Trios gagnés
+4043|Vingt-cinq trios gagnés
+4044|Gagne un trio à chaque rang et dors 7 heures pendant 30 nuits
+4045|Chaque rang en trio, trente bonnes nuits
+4046|Rangs gagnés
+4047|Gagne une chasse en trio à chaque rang, de D à A
+4048|Bonnes nuits
+4049|Dors 7 heures ou plus pendant 30 nuits
+4050|Finis dans le top 3 d’un Portail-Monde
+4051|Podiums
+4052|Un podium au Portail-Monde
+4053|Butin d’Érèbe, 1 sur 25
+4054|Pris à Érèbe
+4055|Butin de tout boss de rang B, 1 sur 100
+4056|Un butin de boss de rang B
+4057|Butin de tout boss de rang C, 1 sur 200
+4058|Un butin de boss de rang C
+4059|Fait pour un seul chasseur
+4060|Fait pour Galilea
+4061|La Montée
+4062|La Chasse
+4063|Les Portails
+4064|La Route
+4065|Le Magot
+4066|Fondateurs
+4067|Réussis l’étage 101 de l’Ascension
+4068|Étage 101 réussi
+4069|Réussis l’étage 102 de l’Ascension
+4070|Étage 102 réussi
+4071|Réussis l’étage 103 de l’Ascension
+4072|Étage 103 réussi
+4073|Réussis l’étage 104 de l’Ascension
+4074|Étage 104 réussi
+4075|Réussis l’étage 105, le sommet de la tour
+4076|Étage 105 réussi
+4077|Prestige S+
+4078|Atteins le prestige S+
+4079|Palier Éveillé de l’Arène
+4080|Atteins le palier Éveillé de l’Arène
+4081|Palier Éveillé de l’Arène
+4082|Vaincs 500 boss
+4083|Cinq cents boss vaincus
+4084|Vaincs le Dieu au rictus
+4085|Le Dieu au rictus, vaincu
+4086|Le Gardien du portail, 1 sur 50
+4087|Butin du Gardien du portail dans le Portail coop 1
+4088|Le butin du Gardien du portail
+4089|Boss de rang D, 1 sur 100
+4090|Butin de tout boss de rang D, 1 sur 100
+4091|Un butin de boss de rang D
+4092|Boss de rang C, 1 sur 100
+4093|Butin de tout boss de rang C, 1 sur 100
+4094|Boss de rang B, 1 sur 50
+4095|Butin de tout boss de rang B, 1 sur 50
+4096|Tout boss, 1 sur 200
+4097|Butin de tout boss, 1 sur 200
+4098|Un butin de boss
+4099|Marche 100 000 pas en une semaine
+4100|Meilleure semaine
+4101|Garde une série de marche ou de sommeil pendant 30 jours
+4102|Meilleure série
+4103|Trente jours, jurés et tenus
+4104|Garde une série pendant 365 jours
+4105|Une série de 365 jours
+4106|Reliques inscrites
+4107|Le Journal de collection, complet
+4108|Possède une méga-rare
+4109|Méga-rares
+4110|Une méga-rare obtenue
+4111|Possède les 3 méga-rares
+4112|Les trois méga-rares
+4113|Fondateurs seulement · il en existe 20
+4114|Fondateurs seulement
+4115|L’un des vingt premiers
+4116|Butin du Portail des fêtes
+4117|Un butin du Portail des fêtes
+4118|Vaincs tous les boss de rang {0}
+4119|Tous les boss de rang {0} vaincus
+4120|Doré
+4121|Forgé par le rang
+4122|Rang C atteint
+4123|Obsidienne
+4124|Vaincs 100 boss
+4125|Cent boss vaincus
+4126|Lié aux runes
+4127|Ivoire
+4128|Rejoins le Club des 100K pas, ou sois Fondateur
+4129|Le Club des 100K pas, ou un Fondateur
+4130|Violet
+4131|Bleu canard
+4132|Garde une série pendant 30 jours
+4133|Une série de 30 jours
+4134|Rose
+4135|Givre
+4136|Réussis l’étage 40 de l’Ascension
+4137|Étage 40 réussi
+4138|Aube
+4139|Vide
+4140|Poussière d’étoiles
+4141|Poussière d’or
+4142|Réussis l’étage 25 de l’Ascension
+4143|Étage 25 réussi
+4144|Braises
+4145|Lueur d’orage
+4146|Réussis l’étage 75 de l’Ascension
+4147|Étage 75 réussi
+4148|Volutes du Vide
+4149|Mythiques
+4150|Armes mythiques
+4151|Trouve une arme mythique
+4152|Une arme mythique trouvée
+4153|LES 3 MYTHIQUES
+4154|{0} MYTHIQUES
+4155|Tueur de dieu
+4156|Dieu au rictus vaincu
+4157|Gagne un raid contre le Dieu au rictus
+4158|Le Dieu au rictus vaincu
+4159|TUEUR DE DIEU ×{0}
+4160|TUEUR DE DIEU
+4161|Champion de la semaine
+4162|Semaines en tête
+4163|Finis une semaine n° 1 au classement des pas
+4164|Une semaine en tête
+4165|N° 1 DE LA SEMAINE ×{0}
+4166|N° 1 DE LA SEMAINE
+4167|Chasseur d’anomalies
+4168|Quêtes cachées trouvées
+4169|Trouve 5 quêtes cachées
+4170|Cinq quêtes cachées trouvées
+4171|{0} ANOMALIES
+4172|Everest
+4173|Étages montés
+4174|Monte 2 903 étages, la hauteur de l’Everest
+4175|Everest gravi
+4176|EVEREST ×{0}
+4177|EVEREST GRAVI
+4178|Million de pas
+4179|Un million de pas marchés
+4180|1 000 000 DE PAS
+4181|Semaines à 100K
+4182|Une semaine à 100 000 pas
+4183|CLUB DES 100K{0}
+4184|Semaine à 200K
+4185|Marche 200 000 pas en une semaine
+4186|Une semaine à 200 000 pas
+4187|SEMAINE À 200K
+4188|Semaine à 300K
+4189|Marche 300 000 pas en une semaine
+4190|Une semaine à 300 000 pas
+4191|SEMAINE À 300K
+4192|Prestige
+4193|Monte au-delà du rang S+
+4194|Prestige au-delà de S+
+4195|PRESTIGE {0}
+4196|Lève une ombre
+4197|Une ombre levée
+4198|OMBRES : {0}
+4199|MVP du Portail-Monde

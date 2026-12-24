@@ -1,0 +1,600 @@
+0|Chasseur
+1|La connexion avec Apple n’est disponible que dans l’app iOS.
+2|Échec de la connexion. Réessaie.
+3|Se connecter avec Apple
+4|Facile
+5|Moyen
+6|Difficile
+7|Légendaire
+8|Tu découvres Awakened ? Entre le code {0} dans Communauté et on reçoit chacun 500 âmes.
+9|Ce code n’a pas l’air correct.
+10|L’appel, entendu
+11|Tu es entré par le Portail de {0} — +{1} âmes. Ta demande de guilde attend sa réponse.
+12|+{0} âmes — tu as répondu à l’appel.
+13|Les récompenses d’invitation sont réservées aux chasseurs qui découvrent le Portail.
+14|Entrer par le Portail de ce chasseur ? Tu lui enverras une demande de guilde et tu recevras tes âmes de bienvenue.
+15|On a répondu à ton appel
+16|{0} est entré par ton Portail. +{1} âmes.
+17|Un chasseur
+18|FORCE
+19|DÉFENSE
+20|VITESSE
+21|Transforme tes pas et ton sommeil en RPG.
+22|L’Insomniaque
+23|Une créature née des nuits agitées.
+24|Une créature née des nuits agitées. Elle se nourrit des heures que tu aurais dû dormir.
+25|Dors 6,5 h ou plus en une seule nuit
+26|Dors au moins 6,5 heures en une seule nuit. Toute nuit qui atteint ce seuil vainc le boss de cette chasse.
+27|Le Loup d’acier
+28|Un loup forgé de kilomètres.
+29|Il arpente les confins de chaque distance que tu as parcourue. Bouge assez, et tu marches à ses côtés. Arrête-toi, et tu restes derrière.
+30|La Double Gueule
+31|La Marche sans repos
+32|L’Effroi en chasse
+33|Le Monarque creux
+34|Les Gardiens décharnés
+35|Le Chœur brisé
+36|Le Titan fendu
+37|La Triple Cour
+38|Le Molosse des carrefours
+39|La Triple Sentinelle
+40|Le Colosse trinitaire
+41|Le Roi Myrmidon
+42|Les Errants sous le joug
+43|Les Ascendants enchaînés
+44|Les Rois liés
+45|Le Séraphin scindé
+46|Le Dieu au rictus
+47|Le Spectre du traîneau
+48|Ses grelots tintent sur des routes que plus personne n’emprunte.
+49|Il traverse la tempête sur un traîneau brisé et ramasse les routes que les gens ont cessé de parcourir. Marche cinq mille pas aujourd’hui et les grelots se taisent.
+50|Marche 5 000 pas ou plus aujourd’hui
+51|Marche au moins 5 000 pas aujourd’hui (Apple Santé). Il tombe tout seul : aucune chasse à lancer.
+52|La tempête a gardé la route.
+53|Le Gardien de la cheminée
+54|Il garde chaque escalier qui mène vers le haut et vers la sortie.
+55|Il s’enroule autour de la plus haute cheminée de la ville et garde les escaliers dans le noir. Monte quatre étages aujourd’hui et sa lanterne s’éteint.
+56|Monte 4 étages ou plus aujourd’hui
+57|Monte au moins 4 étages aujourd’hui (Apple Santé). Il tombe tout seul : aucune chasse à lancer.
+58|Les escaliers sont restés dans le noir.
+59|Le Noceur
+60|Il tient longue table, et ses convives repartent rarement.
+61|Il tient sa cour au pied de chaque escalier et te sert des raisons de choisir la facilité. Passe devant lui en montant — quatre étages, n’importe quel jour — et la table reste vide.
+62|Monte 4 étages vérifiés ou plus aujourd’hui
+63|La table a gagné. Personne n’a monté les escaliers.
+64|Le Gardien de fer
+65|L’acier se souvient de ce que la chair oublie.
+66|Il se tient au seuil de la forge, et le prix du passage est le fer soulevé. Esquive l’effort et le portail se scelle. Mérite-le, et la voie s’ouvre — pour aujourd’hui.
+67|Entraînement vérifié (10 min ou plus) aujourd’hui
+68|Fais au moins 10 minutes d’entraînement vérifié par Apple Santé aujourd’hui. Toute activité d’entraînement éligible compte pour vaincre le boss ce jour-là.
+69|L’Arpenteur de verre
+70|À chaque pas qu’il fait, il t’en demande un de plus.
+71|Une longue créature de verre pâle qui marche devant toi sur la route. Suis son rythme aujourd’hui et il te laisse passer. Traîne, et il continue sans toi.
+72|Atteins au moins 3 000 pas aujourd’hui (vérifiés par Apple Santé). Tout jour où tu atteins le seuil vainc le boss ce jour-là.
+73|Le Tyran des rêves
+74|Il règne sur les heures que tu lui donnes. Donne-lui-en moins et il règne moins.
+75|Une silhouette couronnée qui collecte chaque nuit abandonnée. Le prix de sa retraite est le repos profond que tu te devais — au moins sept heures et quart.
+76|Dors au moins 7 h 15 en une seule nuit (vérifié par Apple Santé). Toute nuit qui franchit le seuil vainc le boss pour cette nuit.
+77|Le Spectre du marathon
+78|Un fantôme qui suit chaque route que tu n’as pas su finir.
+79|Un fantôme qui suit chaque route que tu n’as pas su finir. Il ne s’efface que lorsque tes pas survivent à son ombre.
+80|La route a disparu avant que la distance soit conquise.
+81|Le Messager de cendre
+82|Il porte une lettre qu’il ne remettra jamais.
+83|Un messager grisé par une route sans fin, qui porte encore une lettre que personne ne lira. Il ne s’est jamais arrêté de marcher. Marche plus loin que lui en un seul jour et la lettre est enfin posée.
+84|Le messager a poursuivi sa route. La lettre est toujours scellée.
+85|Le Cavalier pâle
+86|Il chevauche en tête de chaque route et attend là où tu t’arrêtes.
+87|Un cavalier sans visage sur un cheval sans souffle. Il précède chaque voyageur et attend à l’endroit où il abandonne, en comptant. Marche plus que lui un seul jour et il n’a plus nulle part où attendre.
+88|Le cavalier t’attendait là où tu t’es arrêté.
+89|Le Mangeur d’horizon
+90|Il marche jusqu’au bord du monde et l’avale.
+91|Une chose immense qui marche vers l’horizon et le dévore, kilomètre après kilomètre, pour que personne d’autre ne l’atteigne jamais. Seul un chasseur qui marche en un jour plus loin qu’elle ne peut avaler reprend l’horizon.
+92|L’horizon a été dévoré avant que tu l’atteignes.
+93|Le Chevalier de la fournaise
+94|Un chevalier enfermé dans une forge vivante.
+95|Un chevalier enfermé dans une forge vivante. Il ne cède qu’à ceux qui soulèvent sous le feu et brûlent jusqu’au bout de l’épreuve.
+96|Musculation vérifiée ET 150 kcal actives ou plus avant la fin de la chasse
+97|Termine un entraînement de musculation vérifié et brûle au moins 150 kcal d’énergie active pendant les 24 heures de la chasse. Les deux conditions sont requises.
+98|La forge a refroidi avant la fin de l’épreuve.
+99|Le Diablotin de sueur
+100|Il fuit dès que tu commences à transpirer.
+101|Une petite chose mauvaise qui vit des calories que tu ne brûles jamais. Elle ne supporte pas la chaleur : transpire un bon coup et elle se disperse en étincelles.
+102|Le diablotin a survécu à la journée, gavé de feu jamais brûlé.
+103|Le Glouton de braise
+104|Il engraisse de chaque calorie que tu ne brûles pas.
+105|Une bête voûtée qui avale le feu que tu ne dépenses jamais. Chaque heure oisive la nourrit. Brûle assez en un jour et son ventre refroidit.
+106|Le glouton s’est nourri toute la journée sans jamais avoir faim.
+107|Le Gardien du brasier
+108|Il garde la frontière entre le repos et l’effort.
+109|Un gardien de fer au cœur de fournaise. Il ne laisse passer personne sans un véritable effort, et ne s’écarte que devant ceux qui brûlent jusqu’au bout de l’épreuve.
+110|Le gardien a tenu le portail. Le feu n’a pas suffi.
+111|L’Hydre de la fournaise
+112|Chaque calorie que tu brûles fait tomber une tête.
+113|Un serpent de tuyaux de fer et de gueules de fourneau, enroulé autour d’une fonderie en feu. Chaque tête souffle le feu que tu n’as pas dépensé. Brûle assez fort en un jour et toutes les têtes s’éteignent.
+114|L’hydre a fait repousser ses têtes avant la fin du jour.
+115|Le Dévoreur de flammes
+116|Il mange le feu. À toi de brûler plus fort.
+117|Un démon affamé qui avale la flamme d’un trait. Rien d’ordinaire ne le rassasie. Seul un jour de vrai feu, brûlé par toi, est trop ardent pour lui.
+118|Le dévoreur a avalé la journée et il avait encore faim.
+119|Le Colosse des calories
+120|Une montagne faite de tous les repas jamais mangés.
+121|Un titan de roche en fusion, un soleil brûlant dans la poitrine, bâti de chaque calorie que le monde n’a jamais dépensée. Un bon jour ne le fait pas tomber. Un grand jour, si.
+122|Le colosse a tenu. Mille deux cents, c’était trop loin aujourd’hui.
+123|Le Colosse ascendant
+124|Un géant enchaîné au-dessus de l’escalier entre terre et ciel.
+125|Un géant enchaîné au-dessus de l’escalier entre terre et ciel. Il ne faiblit que lorsque tu montes.
+126|La tour s’est scellée avant que tu atteignes le sommet.
+127|Le Pèlerin gris
+128|Il traverse le monde en sept jours. Monte à sa rencontre avant qu’il passe.
+129|De loin en loin, une silhouette grise traverse l’horizon, et tout ce qu’elle frôle se tait. On ne peut ni la distancer ni la presser — seulement la rejoindre, marche après marche, le temps de sa traversée. Ceux qui gravissent assez du monde avant le septième jour gagnent ce que porte le Pèlerin : il ne repart jamais les mains vides, et il ne récompense jamais les oisifs.
+130|Monte au moins 42 étages vérifiés (Apple Santé) sur sept jours d’affilée. C’est un cumul — chaque étage compte. Il tombe tout seul dès que tes sept jours y sont. Le Pèlerin laisse toujours quelque chose : chaque victoire rapporte une relique.
+131|Le Pèlerin a franchi l’horizon, et la semaine avec lui.
+132|La Forge des dix mille jours
+133|Une forge divine qui ne s’ouvre qu’au marteau qui ne faiblit jamais.
+134|Fais 40 minutes d’entraînement vérifié au total sur deux jours d’affilée, réparties comme tu veux. Tout type d’entraînement Apple Santé compte. Fais tout en un jour et elle tombe ce jour-là.
+135|Le marteau s’est tu. La forge s’est scellée.
+136|Le Gardien du serment
+137|Il veille sur les heures que tu as juré de t’accorder.
+138|Une silhouette muette couronnée de bougies jamais allumées. Il pèse les nuits où tu as dormi contre celles où tu n’as pas dormi. Il ne cède que lorsque le compte penche en ta faveur.
+139|Dors au moins 7 h 15, vérifiées, deux nuits d’affilée. Il tombe tout seul le matin où la deuxième nuit est comptée.
+140|Le serment n’a pas été tenu. Le gardien s’est détourné.
+141|La Flamme patiente
+142|Une flamme discrète qui attend une discipline mesurée en pas.
+143|Elle ne brûle pas fort. Elle ne poursuit pas. Elle attend, et pèse la route que tu parcours en deux jours. Atteins sa distance, répartie comme tu veux, et elle te réchauffe la main.
+144|La flamme a attendu plus longtemps que tu n’as tenu.
+145|CONCENTRATION
+146|Le Marcheur éternel
+147|Il n’a pas cessé de marcher depuis que le monde est jeune.
+148|Une figure de mouvement perpétuel, liée à la route elle-même. Il ne se fatigue pas et ne ralentit pas — pour l’égaler, tu dois avancer sur le plat et en montée pendant deux jours. Traîne un jour, et tu peux encore le rattraper le lendemain.
+149|Atteins À LA FOIS 14 000 pas vérifiés et 8 étages au total sur deux jours d’affilée, répartis comme tu veux. Fais les deux en un jour et il tombe ce jour-là.
+150|Tu as pris du retard. La marche a continué sans toi.
+151|L’Ascension sans sommeil
+152|Elle exige que tu te dépenses le jour et que tu te répares la nuit.
+153|Une ascension sans fin qui éprouve l’effort autant que la récupération — car nul n’atteint le sommet à bout de forces. Entraîne-toi pendant deux jours et dors bien les deux nuits, et la voie s’ouvre. La seule épreuve qui demande une nuit de repos mesurée.
+154|L’escalier s’est éteint. L’effort sans repos, ou le repos sans effort — la montée exige les deux.
+155|L’Enclume intacte
+156|Seuls ceux qui montent jusqu’à elle l’ébranlent.
+157|Une enclume qui a encaissé dix mille coups sans jamais se fendre. Elle trône en haut d’une longue montée et ne répond qu’à ceux qui la gravissent vraiment — huit étages en un seul jour, pas un de moins.
+158|Monte au moins 8 étages vérifiés en un seul jour pendant la chasse. Un jour de vraie montée et l’enclume cède.
+159|La montée n’a pas suffi. L’enclume est restée scellée.
+160|Érèbe, le Souverain des ombres
+161|L’obscurité couronnée qui attend au sommet de la montée.
+162|Un souverain drapé d’ombre vivante, qui trône au-dessus de toutes les terreurs mineures du donjon. Il n’éprouve pas une vertu mais deux à la fois — la route et la montée. Paie son tribut de pas et de marches sur trois jours, et l’ombre cède ce que rien d’autre ne cédera : les insignes du Souverain lui-même.
+163|Atteins À LA FOIS 25 500 pas vérifiés et 12 étages au total sur trois jours d’affilée, répartis comme tu veux. Fais les deux en un jour et il tombe ce jour-là. Le sommet du donjon, et la seule source de la lame mythique Tombenuit.
+164|Un jour n’a pas suffi, et toute la montée avec lui. L’ombre garde sa couronne.
+165|La Sentinelle affamée
+166|Elle monte la garde depuis des siècles et a faim de ceux qui en sont incapables.
+167|La première consort du Souverain monte la garde qu’il est trop fier pour monter — nuit après nuit, route après route. Elle respecte ceux qui se réparent dans le noir, chaque nuit de la veille. Dors pendant ses trois nuits et parcours sa route, et elle ouvrira les mains.
+168|La veille s’est brisée, et la Sentinelle a gardé ses insignes.
+169|L’Échine du monde
+170|La montagne qui marche. Traverse-la en trois jours, au rythme que tu veux.
+171|La deuxième consort du Souverain n’est pas une créature mais un fardeau — une montagne entière de terrain mise bout à bout. Parcours-la en trois jours, au rythme que tu veux, et elle cède.
+172|Marche 25 500 pas vérifiés au total sur trois jours d’affilée, répartis comme tu veux. L’iPhone suffit — pas besoin de montre. Fais tout en un jour et elle tombe ce jour-là.
+173|Un jour s’est tu, et la montagne a attendu que tu repartes.
+174|Le Héraut aux pieds meurtris
+175|Il porte un seul message toute la semaine et ne s’arrête jamais.
+176|Un messager aux bottes usées, avec une lettre que personne n’a lue. Il ne court pas. Il marche, jour après jour, jusqu’à la fin du samedi. Égale sa route d’ici là et la lettre est à toi.
+177|La semaine s’est terminée avant.
+178|Le Molosse des bornes
+179|Il compte chaque borne que tu dépasses, toute la semaine.
+180|Un molosse maigre qui longe les bornes du dimanche au samedi. Aucun jour ne suffit à le distancer. Continue de dépasser les bornes toute la semaine et il se couche à tes pieds.
+181|Le Chevalier errant
+182|Un chevalier sans cheval, qui a juré de traverser le royaume à pied chaque semaine.
+183|Son armure est la poussière des routes et son serment, la distance. Il marche à tes côtés dès dimanche et ne demande qu’une chose : tenir le rythme. Tiens-le jusqu’à samedi et il te remet son épée.
+184|Le Traqueur de sept lieues
+185|Chacune de ses enjambées couvre une lieue. Tu as sept jours pour le suivre.
+186|Il porte les bottes du vieux conte et ne semble jamais pressé, pourtant il est toujours devant. Aucun sprint ne comble l’écart. Seule une semaine de vraie marche y parvient.
+187|La Route sans fin
+188|Pas une créature, mais la route elle-même, qui se dresse pour éprouver quiconque la foule.
+189|Elle commence à ta porte le dimanche et ne finit que le samedi soir. Marche assez loin et la route cesse enfin de bouger.
+190|Le Colosse septuple
+191|Un géant bâti de sept jours de distance. Il s’éveille chaque dimanche.
+192|Sept soleils se lèvent et se couchent sur ses épaules. Ni un jour ni la chance ne le vaincront, seulement sept mille pas par jour tenus toute une semaine. Apporte la semaine et il s’agenouille.
+193|Le Spectre à la berceuse
+194|Il fredonne pour endormir le village, et garde ceux qui écoutent.
+195|Le Gardien du puits de lune
+196|Il garde le puits où la lune va se reposer.
+197|Chaque nuit, la lune descend dans le vieux puits et le Gardien tourne la clé. Il n’ouvre le puits qu’à ceux qui se reposent aussi profondément que la lune, quatre nuits dans une même semaine.
+198|L’Oracle des heures profondes
+199|Il compte les heures que tu dors et y lit tes journées.
+200|Au-dessus d’une mer de nuages nocturnes, l’Oracle retourne son sablier. Chaque heure de vrai sommeil est un grain qu’il sait lire. Apporte-lui cinq nuits complètes en une semaine et il te dit ce que le monde éveillé n’a pas su te dire.
+201|La Septième Nuit
+202|Un titan qui ne s’éveille que pour ceux qui se sont reposés chaque nuit de la semaine.
+203|Sept lunes traversent ses épaules, une par nuit. Il dort jusqu’à ce qu’un chasseur ait dormi une nuit complète sous chacune d’elles. Alors il ouvre les yeux, et s’agenouille.
+204|AGRESSEUR
+205|ENDURANT
+206|MAGE
+207|Vaincu cette semaine. Il se relève dimanche.
+208|VAINCU CETTE SEMAINE
+209|Il se relève dimanche.
+210|Aucune chasse à lancer. Il tombe quand ta semaine atteint {0}.
+211|AUCUNE CHASSE REQUISE
+212|Il tombe tout seul quand ta semaine atteint {0}.
+213|Vaincu aujourd’hui. Il se relève à minuit.
+214|VAINCU AUJOURD’HUI
+215|Il se relève à minuit.
+216|Aucune chasse à lancer. Il tombe quand ta journée atteint {0}.
+217|Il tombe tout seul quand ta journée atteint {0}.
+218|Chasse du jour déjà réussie. Elle revient à minuit.
+219|DISPONIBLE DEMAIN
+220|Les chasses du jour reviennent à minuit.
+221|Le Chasseur de Yule
+222|Skin
+223|La Chasseresse de Yule
+224|Nuit silencieuse
+225|Fond
+226|Yule
+227|Encre du nom
+228|Le Portail des fêtes est ouvert
+229|Joyeuses fêtes{0}
+230|Jusqu’au 1er janvier, deux boss des fêtes se dressent chaque jour pour chaque chasseur. Marche
+231|5 000 pas
+232|pour abattre le Spectre du traîneau. Monte
+233|4 étages
+234|pour abattre le Gardien de la cheminée.
+235|Chasseur de Yule
+236|Chasseresse de Yule
+237|Encre de Yule
+238|Chaque victoire laisse un cadeau que tu n’as pas encore. Tu les gardes après la fermeture du portail.
+239|Entrer dans le Portail des fêtes
+240|Plus tard
+241|Encre
+242|Butin des fêtes
+243|· Encre du nom
+244|À porter depuis la Garde-robe.
+245|Touche pour continuer
+246|OBTENU
+247|Butins des fêtes
+248|Jusqu’au 1er janv.
+249|Chaque victoire en laisse un que tu n’as pas encore. Exclusif au Portail des fêtes, et à toi même après sa fermeture.
+250|Aucune chasse à lancer. Il tombe tout seul quand Apple Santé affiche la course.
+251|Il tombe tout seul quand Apple Santé affiche la course. Ses frais sont pris sur la victoire.
+252|BIBLIOTHÈQUE
+253|Une chasse est prête
+254|Un geste prend les deux.
+255|Un geste prend les {0}.
+256|Les notifications n’arrivent que sur le téléphone.
+257|Elle arrive dans 8 secondes. Quitte l’app pour la voir.
+258|Expiré
+259|LÉGÈRE
+260|La piste du Loup : tu le chasses gratuitement chaque jour jusqu’à obtenir les Bottes usées par la piste.
+261|GRATUIT — LA PISTE DU LOUP
+262|PREMIÈRE CHASSE GRATUITE
+263|GRATUIT — LA DETTE DE LA PIERRE
+264|GRATUIT — LE DON DE L’AUTEL
+265|Atteins le rang {0} pour affronter {1}.
+266|Tu ne peux chasser que 3 boss à la fois. Abandonne-en un d’abord.
+267|Ta première chasse est offerte.
+268|La dette de la pierre est payée — cette chasse est gratuite.
+269|L’autel a déjà payé cette chasse.
+270|Il faut {0} âmes. Tu en as {1}.
+271|LOURDE
+272|PORTAIL ROUGE
+273|Le portail se scelle derrière toi. Impossible de reculer — réussis et les récompenses sont doublées, ou laisse le temps s’écouler et il te libère. Rien de plus n’est demandé. Rien de moins n’est accepté.
+274|Chasse en cours : {0}.{1}
+275|Le portail est scellé de l’extérieur. Réussis — ou laisse le temps s’écouler.
+276|Tu ne chasses plus {0}. La piste reprend demain.
+277|Tu ne chasses plus {0}.
+278|Capuche tissée de rêves
+279|Une capuche filée dans un sommeil paisible.
+280|Cape du somnambule
+281|Portée par ceux qui marchent sur la ligne entre les rêves et l’aube.
+282|Pendentif de l’éveillé
+283|Lourd du poids des nuits reposantes. Meilleur objet de son emplacement — jusqu’à ce que cède quelque chose de plus ancien.
+284|Anneau du serment
+285|Porté par ceux qui ont choisi de partir avant minuit.
+286|Calice du refus
+287|Un calice porté mais jamais levé.
+288|Gants du roi sobre
+289|Mains sûres. Coupe vide. Meilleur objet de son emplacement — la discipline incarnée.
+290|Fendoir aux deux crocs
+291|Arraché à la bête qui mord des deux côtés. Un tranchant pour la route devant, un pour la route derrière.
+292|Le fil d’un duelliste — kit Taillade / Fauchage / Broyage / Fente.
+293|Le Double Regard
+294|Un focus serti des deux yeux de la bête. Il surveille d’où tu viens et où tu vas, en même temps.
+295|Focus arcanique — kit Trait arcanique / Immolation / Cataclysme / Siphon.
+296|Double-Vue, la Longue Chasse
+297|Cordé avec le tendon de la bête. Aucun voyageur ne distance un arc qui surveille les deux routes à la fois. Meilleur objet de son emplacement — jusqu’à ce que s’ouvre un œil plus vif.
+298|La volée d’un rôdeur — kit Volée de flèches / Tir réflexe / Flèche enflammée / Roulade.
+299|Arc courbe aux crocs du molosse
+300|Taillé dans la bête qui n’a jamais rompu l’allure. Il tire vite en mouvement — la flèche qui a enfin distancé la traque.
+301|Appel de meute de l’Effroi
+302|Un focus qui vibre du cri de la meute. Quelle que soit la proie que tu désignes, il ne la lâchera pas.
+303|La Longue Poursuite
+304|Cordé pour la chasse qui n’a pas de fin. Il ne tire pas plus vite — il ne se fatigue jamais, et toi non plus.
+305|Le Décret du monarque
+306|Un décret que le roi creux n’a jamais révoqué. Prononce-le, et l’air lui-même obéit au trône.
+307|Perce-couronne
+308|Une longue arbalète qui abat ce qui refuse de s’agenouiller. Un carreau, un trône — elle a défait des rois depuis le pied de l’escalier.
+309|La Couronne creuse
+310|La couronne se détache, froide et sans poids — toute la pensée glacée qui l’emplissait aiguise maintenant la tienne. Meilleur objet de son emplacement, jusqu’à la chute d’un trône de rang A.
+311|Veille du gardien
+312|Une plate usée par une garde sans fin. Elle garde encore en vue la longue route et le haut escalier.
+313|Semelles de l’arpenteur d’escaliers
+314|Des semelles aplaties par mille étages. Elles n’ont jamais fait demi-tour sur un palier.
+315|Diadème famélique
+316|Mante décharnée
+317|Élimée et étoilée, elle drape les épaules de ceux qui marchent loin et montent plus loin encore.
+318|Habit du maître de chœur
+319|Cousu dans le silence entre deux voix. Quand tu le portes, le chant se plie à ta pensée. Meilleur objet de son emplacement, jusqu’à la chute d’un hymne de rang A.
+320|Couronne discordante
+321|Deux notes qui ne devraient jamais sonner ensemble, fondues en un seul accord glacé. Elle éclaircit l’esprit en noyant tout le reste.
+322|Poignes brisées
+323|Des gantelets qui ont appris à encocher et à tirer sur un rythme que seul le Chœur tenait. Ta visée est désormais en mesure.
+324|Foulées de l’antienne
+325|Une botte garde le plat obscur, l’autre l’escalier qui monte — appel et réponse, pas à pas, jusqu’à la fin du chant.
+326|Habits du verdict final
+327|Des robes portées par le siège qui parle en dernier. Trois cours peuvent débattre — le verdict est déjà cousu dans l’ourlet.
+328|Poignes du chasseur de cour
+329|Sceau de la Triple Cour
+330|Un sceau de jade fendu en trois puis réuni. Aucune main seule ne porte un verdict — mais trois ensemble peuvent tout porter.
+331|Harnais du gardien des routes
+332|Pris à la colonne qui ne se repose jamais. Il porte le poids pour que le marcheur continue de marcher — kilomètre après kilomètre.
+333|Capuchon des bornes
+334|Une capuche gris de route qui garde les yeux sur la prochaine borne, jamais sur les kilomètres passés.
+335|Poignes de la longue route
+336|Assouplies par deux jours de marche. Les mains cessent de demander quand finit la route.
+337|Jambières du chef de meute
+338|Le loup ne s’arrête pas.
+339|Mante de l’alpha
+340|La mante de celui qui mène la chasse.
+341|Bottes usées par la piste
+342|Chaque pas compte. Celles-ci en ont compté des milliers. Meilleur objet de son emplacement — jusqu’à ce que la piste aille plus loin.
+343|Couche des nuits agitées
+344|Bien serrée par ceux qui craignent les heures noires. Mince, mais elle te garde debout quand le sommeil refuse de venir.
+345|Chevalière somnolente
+346|Un simple anneau gravé d’une demi-lune. Porté par ceux qui apprennent encore quand se reposer.
+347|Jeton de sobriété
+348|Un médaillon usé, transmis dans les cercles de la retenue. Il porte les mots UN JOUR À LA FOIS.
+349|Pas assurés
+350|Des bottes de marche en cuir craquelé, aux semelles assouplies par mille nuits sobres à rentrer à pied.
+351|Capuche du louveteau
+352|La capuche rapiécée d’un jeune chasseur qui cherche encore sa place dans la meute. La fourrure est clairsemée, mais l’esprit est féroce.
+353|Étoffe du pisteur
+354|Une cape patinée, gagnée par ceux qui suivent la piste avant de rejoindre la curée de l’alpha.
+355|Bandes à poigne de fer
+356|Des bandes de cuir durcies par la limaille et l’effort répété.
+357|Ceinture de chaîne du gardien
+358|Un bout de chaîne de prison porté par ceux qui ont cessé de fuir l’effort.
+359|Lame d’entraînement rouillée
+360|Une lame émoussée qui s’alourdit quand reviennent les excuses.
+361|Plate du gardien
+362|Un lourd plastron marqué par le poids des séries accomplies.
+363|Lame de serment du titan
+364|Une lame qui s’alourdit quand le serment est rompu. Meilleur objet de son emplacement pour le build discipline FOR/VOL.
+365|Lacets de l’arpenteur
+366|Tressés du rythme calme des longues routes.
+367|Anneau du pas de verre
+368|Un anneau limpide qui se resserre dès qu’on ignore le chemin.
+369|Étoffe du marcheur d’éclats
+370|Une étoffe déchirée où scintillent des fragments de routes déjà franchies.
+371|Bottes du chemin de verre
+372|Des bottes qui ne laissent aucune trace, sauf la distance.
+373|Anneau du pas vers l’horizon
+374|Un anneau qui pointe vers le prochain pas avant que l’esprit résiste. Meilleur objet de son emplacement pour le build mouvement VIT/CON.
+375|Fil du silence
+376|Un fin brin tiré du bord du sommeil.
+377|Lentille au clair de lune
+378|Une lentille pâle qui atténue le bruit du monde éveillé.
+379|Cape de nuit feutrée
+380|Une cape douce qui s’alourdit quand on retarde le repos.
+381|Masque de sommeil du tyran
+382|Un masque sombre qui fait taire le monde avant la récupération.
+383|Couronne du repos profond
+384|Une couronne portée seulement par ceux qui ont compris que récupérer n’est pas une faiblesse. Meilleur objet de son emplacement pour le build récupération VIT/CON.
+385|Semelles du sommet
+386|Des bottes portées par ceux qui montent jusqu’à ce que l’air se raréfie.
+387|Jambières de l’escalier
+388|Des jambières cerclées de pierre qui se souviennent de chaque pas vers le haut.
+389|Anneau du haut portail
+390|Un anneau étroit gravé du serment de ceux qui refusent de redescendre.
+391|Pendentif de la clé de voûte
+392|Un pendentif taillé dans la première pierre du plus haut portail de la tour.
+393|Mante des longues routes
+394|Une mante usée par le voyage, portée par ceux qui ont refusé de s’arrêter.
+395|Bandes du kilomètre fantôme
+396|Des bandes laissées par des coureurs qui ont traversé des routes qu’aucune carte n’a retenues.
+397|Chevalière du voyageur
+398|Un anneau porté par des voyageurs qui mesuraient la discipline en kilomètres, pas en instants.
+399|Lame des dix mille pas
+400|Une lame qui ne s’aiguise que lorsque son porteur a mérité la route.
+401|Jambières de la route infinie
+402|L’armure de jambes des rares qui ont marché jusqu’à ce que l’horizon s’incline enfin. Meilleur objet de son emplacement pour le build endurance VIT/FOR/CON.
+403|Gantelets d’étreinte de braise
+404|Des gants noircis par la fumée de forge, faits pour tenir la ligne quand la chaleur monte.
+405|Jambières de la marche ardente
+406|Des jambières trempées par chaque pas fait sur le sol de la fournaise.
+407|Harnais de plate calcinée
+408|Un harnais roussi porté par ceux qui ont refusé de quitter la forge.
+409|Lame de guerre du four
+410|Une lame tirée du four avant que le métal ait fini de hurler.
+411|Cape du monarque de cendre
+412|Une mante royale tissée de cendre froide et de la volonté d’endurer la flamme. Meilleur objet de son emplacement pour le build forge FOR/CON.
+413|Couronne de l’ascendant
+414|Une couronne remise seulement à ceux qui ont atteint le sommet quand d’autres rebroussaient chemin. Meilleur objet de son emplacement pour le build ascension FOR/VIT.
+415|Bandes noircies à la forge
+416|Des bandes imprégnées de la suie de mille coups silencieux. Le cuir se souvient du rythme.
+417|Diadème de l’enclume ardente
+418|Un cercle d’acier sombre encore tiède de l’enclume. Il se resserre à chaque coup sans réponse.
+419|Anneau du pas de charbon
+420|Un simple anneau de fer marqué par la suie de dix mille jours. Le forgeron qui le portait n’a jamais manqué la porte.
+421|Masse de guerre du marteau tombant
+422|Une masse à deux mains dont la tête est l’enclume brisée d’une forge qui a tenu une génération. Chaque coup est un serment.
+423|Gantelets des dix mille jours
+424|Forgés sur toute la vie d’un forgeron qui n’a jamais manqué un jour au soufflet. Meilleur objet de son emplacement — la discipline faite acier.
+425|Charme du gardien des bougies
+426|Un petit pendentif avec en son centre une mèche jamais allumée. Il fredonne doucement les nuits où tu tiens parole.
+427|Gants du veilleur de nuit
+428|Des gants doux, cousus pour ceux qui comptent les heures noires et restent malgré tout.
+429|Mante des heures tenues
+430|Une lourde cape tissée du gris des nuits sans rupture. Elle se réchauffe à mesure que le compte dure.
+431|Anneau du serment intact
+432|Un anneau d’argent gravé des sept marques d’une semaine tenue. Le métal ne ternit pas pour ceux qui ne brisent pas la chaîne.
+433|Amulette de la parole tenue
+434|Un pendentif taillé dans une seule pierre sombre, au sceau du gardien. Meilleur objet de son emplacement — remis seulement à ceux dont le compte a survécu au veilleur.
+435|Bottes au pas de braise
+436|Des semelles façonnées par un pèlerin qui a marché dix mille jours vers quelque chose de paisible.
+437|Chevalière de la flamme en attente
+438|Un anneau serti d’une petite pierre qui tiédit quand le porteur approche du compte, et refroidit quand il s’en éloigne.
+439|Bandes de charbon du pèlerin
+440|Des bandes noircies par le charbon porté pour un dernier feu chaque soir. Les mains qu’elles couvrent ont appris à attendre.
+441|Bottes de la longue route
+442|De lourdes bottes de voyage portées jadis par une pèlerine qui a atteint le bout de chaque route entreprise. Elles ne mesurent pas la hâte, seulement le retour.
+443|Registre de braise de la Flamme patiente
+444|Une petite braise dans un cadre d’obsidienne, gravée de chaque jour où le porteur a atteint le compte. Meilleur objet de son emplacement — la flamme tient le registre pour que tu n’aies pas à le faire.
+445|Tombenuit, Lame du Souverain des ombres
+446|Forgée dans l’éclipse elle-même, elle s’abat deux fois — une fois à travers la lumière, une fois à travers l’ombre qui suit. La seule lame mythique qui existe. Meilleur objet de son emplacement, et au-delà.
+447|Éclipse : ta frappe signature touche deux fois.
+448|Rêverie, Bâton de la Cour des rêves
+449|Taillé dans le montant du lit que la Couronne n’a jamais utilisé. Il lance avec le poids de chaque rêve refusé — et ils sont légion. Le premier focus mythique qui existe.
+450|Chute onirique : ton sort signature touche deux fois.
+451|Vigile, Arc de la Garde sans sommeil
+452|Cordé avec le dernier fil de la garde qui n’a jamais fini. Il ne se fatigue pas, il ne cligne pas des yeux, et à l’heure où tu te reposes enfin — il veille. Le premier arc mythique qui existe.
+453|Tir jumeau : ta flèche signature touche deux fois.
+454|Carapace du veilleur
+455|Des lamelles durcies sur les remparts par mille nuits honnêtes. Armure de raid pour le rôdeur qui tient la garde.
+456|Poignes de la troisième nuit
+457|La première nuit, les mains tremblent. La deuxième, elles s’affermissent. La troisième, elles ne ratent plus. Forgées pour le tir du rôdeur.
+458|Foulées de la marche éveillée
+459|Des bottes qui ont appris la différence entre marcher par discipline et marcher par folie. Faites pour la foulée du rôdeur.
+460|Diadème du sommeil lucide
+461|Porté au lit par les mages de la cour qui rêvaient exprès. Sept heures dessous valent une bibliothèque. Meilleur objet de son emplacement pour le mage.
+462|Voile de la Cour des rêves
+463|La cour dormait par roulement pour que le royaume n’ait jamais à le faire. Voici l’étoffe sous laquelle elle dormait. Meilleur objet de son emplacement pour le mage.
+464|Pendentif de la septième heure
+465|Il tinte une fois, doucement, à la septième heure de vrai sommeil — l’heure que la Couronne n’a jamais atteinte. Meilleur objet de son emplacement pour le mage.
+466|Couronne de la nuit éternelle
+467|La couronne du Souverain des ombres, sertie d’une gemme qui boit l’aube. Meilleur objet de son emplacement.
+468|Mante du Souverain des ombres
+469|Une mante royale de plate d’obsidienne et d’ombre déchirée, portée par le seul maître du sommet. Meilleur objet de son emplacement.
+470|Jambières du trône ombreux
+471|Des jambières taillées dans le trône du crépuscule sans fin, veinées d’or et drapées d’ombre. Meilleur objet de son emplacement.
+472|Foulées de la route éternelle
+473|Des bottes qui ont survécu à toutes les routes. Meilleur objet de son emplacement — elles portent plus loin ceux qui se reposent.
+474|Mante de la longue veille
+475|Une cape de voyage usée par la distance autant que par le repos profond. Meilleur objet de son emplacement.
+476|Anneau du gardien de la route
+477|Un anneau tout simple donné à ceux qui tiennent la longue route et la longue nuit.
+478|Plate de repos de l’errant
+479|Des jambières assez légères pour marcher tout le jour, assez chaudes pour se reposer toute la nuit.
+480|Amulette de l’escalier sans fin
+481|Un pendentif en forme d’escalier sans sommet. Meilleur objet de son emplacement — il monte pendant que tu te reposes.
+482|Anneau de la veille céleste
+483|Un anneau pour ceux qui montent vers l’aube et dorment quand même avant elle. Meilleur objet de son emplacement.
+484|Couronne nocturne de la montée
+485|Un diadème pour le grimpeur sans sommeil — surpassé seulement par la Couronne de la nuit éternelle.
+486|Cape usée par l’ascension
+487|Une cape effilochée par mille marches et pliée pour mille nuits.
+488|Forge-crépuscule, Verdict de l’enclume
+489|Une grande lame forgée à parts égales de labeur et de repos. La deuxième arme la plus puissante du monde — et la seule qui rivalise avec Tombenuit.
+490|Un tranchant unique et implacable — kit Fauchage / Frappe du serment / Immolation.
+491|Flèche d’éther, le Conduit
+492|Un grand bâton couronné de lumière d’étoile captive. Il ne coupe pas — il défait. La réponse de l’arcaniste à la lame.
+493|Maîtrise arcanique — kit Trait arcanique / Onde de force / Maléfice briseur / Siphon.
+494|Vent-spectre, la Chasse lointaine
+495|Un arc courbe cordé de vent captif. Ses flèches trouvent la faille qu’aucune armure ne ferme. La mort, à distance.
+496|La volée d’un rôdeur — kit Volée de flèches / Tir réflexe / Flèche enflammée / Roulade.
+497|Chevalière du Deuxième Éveillé
+498|Prise à la main du Premier Éveillé. Elle en attendait un deuxième.
+499|Le Heaume du Gardien du portail
+500|Le Gardien du portail
+501|Le grand heaume du chevalier qui garde le premier portail. Deux lueurs rouges brûlent encore derrière la visière.
+502|Gantelets du gardien de la forge
+503|Des gantelets qui serrent le marteau le jour et reposent ouverts la nuit. Meilleur objet de son emplacement.
+504|Cuirasse du repos de l’enclume
+505|Une lourde plate faite pour l’effort, doublée pour le repos d’après — surpassée seulement par la Mante du Souverain.
+506|Charme du gardien des braises
+507|Un charbon tiède gardé tout près — pour la volonté de s’entraîner et le calme de dormir.
+508|Insignes du Souverain
+509|Veille éveillée
+510|Chœur brisé
+511|La Garde sans sommeil
+512|La Cour des rêves
+513|Commune
+514|Rare
+515|Ultra-rare
+516|Méga-rare
+517|Une chasse
+518|Duel gagné contre {0}
+519|Duel perdu contre {0}
+520|Duel gagné
+521|Duel perdu
+522|Récompense de duel vérifié
+523|Mise de duel vérifié
+524|Série de jours
+525|Don des développeurs
+526|Étage {0} repris
+527|Prime de l’Ascension
+528|Don du Premier Éveillé
+529|Relique achetée
+530|Doubles vendus
+531|Relique vendue
+532|Amélioration remboursée
+533|Relique améliorée
+534|Don de Fondateur
+535|Merci d’avoir testé Awakened
+536|Bonus de marchand
+537|{0} vaincu
+538|Boss vaincu
+539|{0} : chasse lancée
+540|Chasse de boss lancée
+541|Connexion du jour
+542|Bonus du jour
+543|Âmes de départ
+544|Don de première installation
+545|Frais coop remboursés
+546|Frais d’entrée coop
+547|Chasse coop
+548|{0} réussi
+549|Donjon coop réussi
+550|Donjon coop
+551|Âmes gagnées
+552|Âmes dépensées
+553|Aucun mouvement d’âmes pour l’instant.
+554|Gagne ou dépense des âmes et elles apparaîtront ici.
+555|Solde : {0}
+556|{0}{1} âmes
+557|Afficher {0} mouvements d’âmes plus anciens
+558|Afficher les anciens · {0}
+559|Aujourd’hui
+560|Hier
+561|RELIQUE
+562|Vendue +{0} âmes
+563|Limite atteinte
+564|Double
+565|Nouvelle relique
+566|Coop
+567|Solo
+568|Une relique
+569|Pas encore vue
+570|Aucune relique gagnée pour l’instant.
+571|Butins : {0}
+572|Afficher {0} butins plus anciens
+573|CHASSE EN TRIO
+574|CHASSE EN DUO
+575|CHASSE EN SOLO
+576|LA FAIM
+577|Cette semaine
+578|a faim — 2× âmes · +1 % de chance de relique.
+579|PORTAIL DE RANG {0}
+580|ALLER ›
+581|LA ROUTE
+582|pas · moyenne par jour
+583|L’ESCALIER
+584|étages · moyenne par jour
+585|LE SILENCE
+586|nuits de 7 h ou plus · par semaine
+587|LE FER
+588|jours d’entraînement · par semaine
+589|NON MESURÉ
+590|EN SURCHAUFFE
+591|EN RÉSERVE
+592|STABLE
+593|Fenêtre de statut
+594|Forge le fond d’écran de ta Licence
+595|Fermer
+596|FENÊTRE DE STATUT
+597|RANG DE PORTAIL
+598|LATENT
+599|CONDITION · {0}
