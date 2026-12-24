@@ -51,6 +51,7 @@
   .lift { position: absolute; z-index: 4; background-repeat: no-repeat; border-radius: 30px;
     box-shadow: 0 0 0 4px rgba(245,184,66,.95), 0 50px 90px rgba(0,0,0,.75), 0 18px 30px rgba(0,0,0,.5); }
   html[lang=ja] h1 { font: 800 196px/1.16 'Shippori Mincho B1', serif; letter-spacing: 0; white-space: nowrap; }
+  html[lang=ja] .ipad h1 { font-size: 160px; }
   html[lang=ja] .sub, html[lang=ja] .free { font-family: 'Noto Sans JP', sans-serif; letter-spacing: .08em; }
   html[lang=ja] .sub { font-size: 44px; } h1 { white-space: nowrap; }
 </style>
@@ -219,7 +220,8 @@
   document.documentElement.lang = LANG;
   const two = LANG === 'de' || LANG === 'es';   // the co-op boss's name takes two lines there
   FRAMES.forEach((f, i) => { delete f.free; Object.assign(f, TEXT[i]); });
-  FRAMES[4].lift = { x: 50, y: two ? 1880 : 1790, w: 1220, h: 336, k: 1.0 };
+  FRAMES[4].lift = { x: 50, y: two ? 1880 : 1790, w: 1220, h: 336, k: IPAD ? 0.8 : 1.0 };
+  if (IPAD && LANG === 'fr') FRAMES[0].h = 'Tes pas battent<br>les <em>boss</em>.';
   FRAMES[4].lift.y += 0; if (LANG === 'es') FRAMES[2].lift.h = 930;
   if (LANG === 'de') FRAMES[5].lift.h = 1400;
   FRAMES[6].lift = { x: 56, y: 1346, w: 1208, h: 816, k: 0.95 };
