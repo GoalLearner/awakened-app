@@ -123,3 +123,12 @@ test('a long post keeps its lines, blank ones and lists', async ({ page }) => {
   const r = await page.evaluate(() => (window as any).__board.ask('topic', { title: 'Hola', body: 'EL ASCENSO\n1. Batallas\n\n🎃\nfin' }));
   expect(r).toEqual({ ok: true, title: 'Many thanks! [en]', body: 'Many thanks! [en]\nMany thanks! [en]\n\n🎃\nMany thanks! [en]' });
 });
+
+test('the longest message stays on a small phone', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 667 });
+  await boot(page, 'ja');
+  await page.evaluate(() => { (window as any).answer = async () => { throw { code: 'NO_MODEL' }; }; });
+  await btn(page, 1).click();
+  const r = (await page.locator('.habit-toast').boundingBox())!;
+  expect(r.x).toBeGreaterThanOrEqual(0); expect(r.x + r.width).toBeLessThanOrEqual(375);
+});

@@ -4017,13 +4017,13 @@ footer {
   font-size: 0.82rem;
   font-weight: 600;
   padding: 10px 20px;
-  border-radius: 100px;
+  border-radius: 22px;
   border: 1px solid rgba(139, 92, 246, 0.35);
   z-index: 9999;
   opacity: 0;
   transition: opacity 0.2s, transform 0.2s;
   pointer-events: none;
-  white-space: nowrap;
+  width: max-content; max-width: calc(100% - 24px); box-sizing: border-box; text-align: center;   /* W1598: a long message wraps instead of leaving the screen */
   box-shadow: 0 4px 20px rgba(0,0,0,0.4);
 }
 .habit-toast--visible {
