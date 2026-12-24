@@ -1,7 +1,7 @@
 # listing.py — App Store text for every language, checked against Apple's limits. Writes out/listing.json.
 #   python marketing/aso-4.2/listing.py
 # 2026-12-24. Words come from Apple's own search suggestions per country (C:/dev/awakened-aso/data/hints-*.json) and the
-# top-10 strength check (comp-jp.json whole, comp-fr.json part; Germany and Spanish were NOT checked for competition).
+# top-10 strength check (comp-{jp,fr,de,mx}.json, all complete; Spain itself was not checked, it follows Mexico).
 import json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -61,7 +61,7 @@ L['fr'] = dict(
     label='French', where='France, Belgium, Switzerland (and paste the same into French (Canada))',
     name='Awakened: RPG Fitness & Marche',
     subtitle='Compteur de pas, jeu de boss',
-    keywords='podometre,leveling,musculation,sport,anime,donjon,aventure,niveau,amis,defi,marcher,jeux,salle,tour',
+    keywords='podometre,leveling,musculation,sport,anime,donjon,aventure,niveau,amis,defi,marcher,coop,salle,tour',
     promo='Fais 2 000 pas et bats ton premier boss dès aujourd’hui. Pas, étages, sport et sommeil font monter ton rang de E à S. Chasse entre amis et grimpe la tour.',
     description="""PLUS TU MARCHES, PLUS TU DEVIENS FORT.
 
@@ -114,7 +114,7 @@ L['de'] = dict(
     label='German', where='Germany, Austria, Switzerland',
     name='Awakened: Fitness RPG Spiel',
     subtitle='Schrittzähler & Bosskämpfe',
-    keywords='schritte,zählen,laufen,gehen,level,up,life,leveling,workout,challenge,anime,dungeon,spiele,sport',
+    keywords='schritte,gehen,spazieren,sammeln,rundenbasiert,level,up,life,leveling,challenge,anime,treppen,koop',
     promo='Geh 2.000 Schritte und besiege heute deinen ersten Boss. Schritte, Treppen, Training und Schlaf heben deinen Rang von E bis S. Jage mit Freunden.',
     description="""JE MEHR DU GEHST, DESTO STÄRKER WIRST DU.
 
@@ -215,13 +215,13 @@ L['es-MX'] = dict(
     label='Spanish (Mexico)', where='All of Latin America. Also searched in the United States',
     name='Awakened: Juego de Caminar RPG',
     subtitle='Contador de Pasos y Fitness',
-    keywords='podometro,cuenta,diarios,ejercicio,gym,amigos,reto,nivel,caminata,game,pedometer,leveling,anime,step',
+    keywords='podometro,subir,nivel,mazmorras,turnos,reto,amigos,gym,gimnasio,leveling,anime,battle,game,jefes',
     promo=ES_PROMO, description=ES_DESC, new=ES_NEW)
 L['es-ES'] = dict(
     label='Spanish (Spain)', where='Spain (new page)',
     name='Awakened: Juego de Caminar RPG',
     subtitle='Contador de Pasos y Fitness',
-    keywords='podometro,cuenta,andar,km,calorias,diarios,ejercicio,gym,amigos,reto,nivel,turnos,mazmorras,anime',
+    keywords='podometro,andar,subir,nivel,mazmorras,turnos,reto,amigos,gym,gimnasio,leveling,anime,jefes,calorias',
     promo=ES_PROMO.replace('2,000', '2.000'), description=ES_DESC.replace('2,000', '2.000').replace('MIENTRAS MÁS CAMINAS', 'CUANTO MÁS CAMINAS'), new=ES_NEW)
 
 EN_NEW = """Awakened now speaks five languages.
