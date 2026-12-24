@@ -20,3 +20,8 @@
 ~{0} day ago|hace {0} día
 ~· {0} spot|· {0} puesto
 ~{0} cancelled the invite.|{0} canceló la invitación.
+~+{0} STRENGTH +{1} DEFENSE|+{0} FUERZA +{1} DEFENSA
+~+{0} STRENGTH +{1} SPEED|+{0} FUERZA +{1} VELOCIDAD
+~+{0} DEFENSE +{1} SPEED|+{0} DEFENSA +{1} VELOCIDAD
+~+{0} STRENGTH +{1} DEFENSE +{2} SPEED|+{0} FUERZA +{1} DEFENSA +{2} VELOCIDAD
+~No partner can run|Ningún compañero puede cazar a

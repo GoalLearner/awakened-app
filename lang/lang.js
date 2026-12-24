@@ -6,7 +6,7 @@
    lang/xx.js holds a language's phrases: { "Floor {0}": "Piso {0}" }. A {0} is a moving part; it is looked up in turn. */
 (function () {
   'use strict';
-  var KEY = 'hb_lang', LANGS = { en: 'English', es: 'Español', ja: '日本語' };
+  var KEY = 'hb_lang', LANGS = { en: 'English', es: 'Español', fr: 'Français', ja: '日本語' };
   function pick() {
     var v = null; try { v = localStorage.getItem(KEY); } catch (_) {}
     return v && LANGS[v] ? v : phone();
@@ -26,8 +26,26 @@
       day: function (w, rest) { return this.dow[w] + ' ' + rest; },
       fix: function (t) { return t.replace(/\b(de|a) El (?=\S)/g, function (_, w) { return w === 'a' ? 'al ' : 'del '; }).replace(/\b(DE|A) EL (?=\S)/g, function (_, w) { return w === 'A' ? 'AL ' : 'DEL '; }); }
     },
+    fr: {
+      num: function (t) { return t.replace(/(\d),(?=\d{3}(?!\d))/g, '$1\u00a0').replace(/(^|[^\d.])(\d+)\.(\d+)(?![\d.])/g, '$1$2,$3'); },   // 2,000 is 2 000 and 1.25 is 1,25; a version (4.0.11) stays
+      word: 'Langue', week: 'DLMMJVS', comma: ', ', quote: ['«\u00a0', '\u00a0»'],
+      mon: ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'], dow: ['dim.', 'lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.'],
+      date: function (mo, d, y) { return (+d === 1 ? '1er' : +d) + ' ' + this.mon[mo] + (y ? ' ' + y : ''); },
+      span: function (mo, a, b, dash) { return (+a === 1 ? '1er' : a) + dash + b + ' ' + this.mon[mo]; },
+      dur: function (d, h, m, s) { return [d && d + '\u00a0j', h && h + '\u00a0h', m && +m + '\u00a0min', s && +s + '\u00a0s'].filter(Boolean).join(' '); },
+      time: function (h, m, pm) { return (h % 12 + (pm ? 12 : 0)) + '\u00a0h' + (m === '00' ? '' : '\u00a0' + m); },
+      day: function (w, rest) { return this.dow[w] + ' ' + rest; },
+      // "de Le Loup" is "du Loup", "de Érèbe" is "d’Érèbe", a name's "Le" is small inside a sentence, 2,000 is 2 000
+      fix: function (t) {
+        return t.replace(/(^|[\s(«])([Dd]e|[ÀàA]) (Les?) (?=[A-ZÀ-Þ])/g, function (_, p, w, a) { var d = /^d/i.test(w), up = /^[DÀA]/.test(w); var o = d ? (a === 'Le' ? 'du' : 'des') : (a === 'Le' ? 'au' : 'aux'); return p + (up ? o.charAt(0).toUpperCase() + o.slice(1) : o) + ' '; })
+          .replace(/(^|[\s(«])(DE|À) (LES?) (?=[A-ZÀ-Þ])/g, function (_, p, w, a) { return p + (w === 'DE' ? (a === 'LE' ? 'DU' : 'DES') : (a === 'LE' ? 'AU' : 'AUX')) + ' '; })
+          .replace(/(^|[\s(«])(de|que) (?=[AEIOUÀÂÉÈÊÎÔÛaeiouàâéèêîôû])(?!(?:onze|oui)\b)/g, function (_, p, w) { return p + (w === 'de' ? 'd’' : 'qu’'); })
+          .replace(/(^|[\s(«])(DE|QUE) (?=[AEIOUÀÂÉÈÊÎÔÛ])/g, function (_, p, w) { return p + (w === 'DE' ? 'D’' : 'QU’'); })
+          .replace(/([a-zà-ÿ,] )(Le|La|Les|L’)(?=[ A-ZÀ-Þ])/g, function (_, p, a) { return p + a.toLowerCase(); });
+      }
+    },
     ja: {
-      word: '言語', nocase: true, small: 10, quote: ['「', '」'], week: '日月火水木金土', comma: '、',
+      word: '言語', pst: '（PST）', nocase: true, small: 10, quote: ['「', '」'], week: '日月火水木金土', comma: '、',
       date: function (mo, d, y) { return (y ? y + '年' : '') + (mo + 1) + '月' + d + '日'; },
       span: function (mo, a, b) { return (mo + 1) + '月' + a + '日〜' + b + '日'; },
       dur: function (d, h, m, s) { return (d ? d + '日' : '') + (h ? h + '時間' : '') + (m ? +m + '分' : '') + (s ? +s + '秒' : ''); },
@@ -101,8 +119,10 @@
     if (names.has(s) && (depth > 0 || !exact.has(s))) return s;
     var v = exact.get(s); if (v !== undefined) return v;
     v = lower.get(s.toLowerCase()); if (v !== undefined) return like(s, v);
+    if (R.num && !/[A-Za-z]/.test(s)) return s;
     if (!/[A-Za-z]{2}/.test(s) && !(R.dur && /\d[dhms]\b/.test(s))) return s;
-    var m = R.time && /^(\d{1,2}):(\d{2}) ?([AP])M( PST)?$/i.exec(s); if (m) return R.time(+m[1], m[2], /p/i.test(m[3])) + (m[4] ? '（PST）' : '');
+    var m = R.time && /^(\d{1,2}):(\d{2}) ?([AP])M( PST)?$/i.exec(s); if (m) return R.time(+m[1], m[2], /p/i.test(m[3])) + (m[4] ? R.pst || ' PST' : '');
+    m = R.dur && /^\/ ([\d,]+)h$/.exec(s); if (m) return '/ ' + (R.num ? R.num(m[1]) : m[1]) + R.dur('', 1, '', '').replace(/^1/, '');   // the goal beside "300h"
     m = R.dur && /\d[dhms]\b/.test(s) && /^(?:(\d+)d)? ?(?:(\d+)h)? ?(?:(\d+)m)? ?(?:(\d+)s)?$/.exec(s); if (m) return R.dur(m[1], m[2], m[3], m[4]);   // "3h 20m"
     m = /^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)[a-z]*\.? (\d{1,2})(?:, (\d{4}))?$/i.exec(s);
     if (m) return like(s, R.date(at(MON, m[1]), m[2], m[3]));
@@ -145,13 +165,14 @@
     if (L.misses && depth === 0) L.misses.add(s);
     return s;
   }
-  function seen(s) { return /[A-Za-z]{2}/.test(s) || !!R.dur && /\d[dhms]\b/.test(s); }
+  function seen(s) { return /[A-Za-z]{2}/.test(s) || !!R.num && /\d[,.]\d/.test(s) || !!R.dur && /\d[dhms]\b/.test(s); }
   function tr(s, depth) {
     if (!s || typeof s !== 'string' || !seen(s)) return s;
     if (!exact) { if (!window.AW_PHRASES) return s; build(); }
     var c = cache.get(s); if (c !== undefined) return c;
     if (outs.has(s) && !exact.has(s)) return s;   // our own words, read back
     var core = s.replace(/\s+/g, ' ').trim(), out = core ? look(core.replace(/[\u2019]/g, "'"), depth || 0) : s;
+    if (R.num && (out !== core || !/[A-Za-z]/.test(core))) out = R.num(out);
     if (out === core.replace(/[\u2019]/g, "'")) out = s; else out = /^\s*/.exec(s)[0] + out + /\s*$/.exec(s)[0];
     if (cache.size > 4000) { cache.clear(); outs.clear(); }
     if (out !== s) outs.add(out);

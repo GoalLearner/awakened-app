@@ -64,3 +64,7 @@
 ~Rally horn sent to {0} hunter{1}|{0}人に呼びかけました
 ~{0} cancelled the invite.|{0}が招待を取り消しました。
 ~Say a little more — at least 8 characters.|もう少し詳しく書いてください。
+~+{0} STRENGTH +{1} DEFENSE|+{0} 力 +{1} 防御
+~+{0} STRENGTH +{1} SPEED|+{0} 力 +{1} 速さ
+~+{0} DEFENSE +{1} SPEED|+{0} 防御 +{1} 速さ
+~+{0} STRENGTH +{1} DEFENSE +{2} SPEED|+{0} 力 +{1} 防御 +{2} 速さ

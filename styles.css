@@ -40306,11 +40306,25 @@ html.v4 #hunt-row.hunt-row--idle .hunt-row-idle-text b{font-weight:700;color:#f5
 .aw-lang-menu button[aria-checked="true"]::after { content: ""; width: 6px; height: 11px; margin: -3px 4px 0 0; border: solid #f0b93a; border-width: 0 2px 2px 0; transform: rotate(45deg); }
 .ob4-lang { position: absolute; z-index: 40; top: calc(env(safe-area-inset-top, 0px) + 56px); right: 24px; }
 html[lang=es] .pkb.pkb2.pkb2--duo .pkb-plate.duo.walled .pkb2-bname::after { content: "PROTEGIDO"; }
-html[lang=es] .pokedex-section-label { padding-top: .25em; margin-top: -.25em; }   /* the accent of MÍTICO */
-html[lang=es] .bcard-cond { font-size: 13px; line-height: 1.25; }
-html[lang=es] .pdx-seg-btn, html[lang=es] .pdx-rewardsbtn, html[lang=es] .pdx-sortbtn { padding-left: 6px; padding-right: 6px; letter-spacing: 0; white-space: nowrap; }
-@media (max-width: 350px) { html[lang=es] .bcard-cond { font-size: 11.5px; line-height: 1.2; padding: 4px 5px; } }
+html:is([lang=es], [lang=fr]) .pokedex-section-label { padding-top: .25em; margin-top: -.25em; }   /* the accent of MÍTICO */
+html:is([lang=es], [lang=fr]) .bcard-cond { font-size: 13px; line-height: 1.25; }
+html:is([lang=es], [lang=fr]) :is(.pdx-seg-btn, .pdx-rewardsbtn, .pdx-sortbtn) { padding-left: 6px; padding-right: 6px; letter-spacing: 0; white-space: nowrap; }
+@media (max-width: 350px) { html:is([lang=es], [lang=fr]) .bcard-cond { font-size: 11.5px; line-height: 1.2; padding: 4px 5px; } }
 html[lang=es] .pkb-plate.duo.archi-locked .pkb2-bname::after { content: 'FIJADA'; }
+/* W1594 — French, the longest of them */
+html[lang=fr] .pkb.pkb2.pkb2--duo .pkb-plate.duo.walled .pkb2-bname::after { content: "PROTÉGÉ"; }
+html[lang=fr] .pkb-plate.duo.archi-locked .pkb2-bname::after { content: "BLOQUÉE"; }
+html[lang=fr] .pkb.pkb2 .ar-bmove:not(.exe) .nm { font-size: 12px; letter-spacing: -.3px; }   /* Concentration */
+html[lang=fr] .ct-tw .tw-brand { letter-spacing: .1em; }
+@media (max-width: 349px) { html[lang=fr] #ct-hero * { letter-spacing: 0; } }
+html[lang=fr] .ct-tw .ct-chips { margin-right: 14px; }   /* QUITTER is wider than EXIT */
+html[lang=fr] .sc-am-kick { letter-spacing: 1.2px; }
+html[lang=fr] .pdx-seg-btn { font-size: 9px; }
+@media (max-width: 374px) { html[lang=fr] .sc-am-tile { padding: 12px 9px; } html[lang=fr] .sc-am-tile-top { gap: 6px; } html[lang=fr] .sc-am-kick { letter-spacing: .4px; } html[lang=fr] .sc-am-duel { font-size: 14.5px; } html[lang=fr] .pdx-seg-btn { font-size: 8.5px; padding-left: 3px; padding-right: 3px; } html[lang=fr] :is(.pdx-rewardsbtn, .pdx-sortbtn) { font-size: 8.5px; padding-left: 5px; padding-right: 5px; }
+  html[lang=fr] .bcard-cond { font-size: 11px; line-height: 1.15; }
+  html[lang=fr] .pkb.pkb2 .ar-bmove:not(.exe) .nm { font-size: 11px; }
+  html[lang=fr] .bcard-name { font-size: .66rem !important; letter-spacing: 0; } }
+html[lang=fr] .bcard-coop-badge { top: 48px; }   /* on the picture: "La Double Gueule" needs its whole line */
 /* W1591 — Japanese. The app's serif titles have no Japanese letters, so those come from the Mincho already on every iPhone
    (nothing is downloaded). One face for each weight index.html asks for: a face only fills in for its exact match. */
 @font-face { font-family: "Cinzel"; font-style: normal; font-weight: 500; src: local("HiraMinProN-W6"), local("Hiragino Mincho ProN W6"), local("YuMincho-Demibold"), local("Yu Mincho Demibold"); unicode-range: U+3000-30FF, U+3400-4DBF, U+4E00-9FFF, U+FF00-FFEF; }

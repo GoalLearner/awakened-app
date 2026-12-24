@@ -1,0 +1,88 @@
+~{0}s ago|il y a {0} s
+~{0}m ago|il y a {0} min
+~{0}h ago|il y a {0} h
+~{0}d ago|il y a {0} j
+~{0}w ago|il y a {0} sem.
+~{0} days ago|il y a {0} jours
+~{0} day ago|il y a {0} jour
+~{0} weeks ago|il y a {0} semaines
+~{0} min ago|il y a {0} min
+~{0} hr ago|il y a {0} h
+~{0} minutes ago|il y a {0} minutes
+~{0} minute ago|il y a {0} minute
+~{0} hours ago|il y a {0} heures
+~{0} hour ago|il y a {0} heure
+~a week ago|il y a une semaine
+~a while ago|il y a un moment
+~yesterday|hier
+~today|aujourd’hui
+~Ends in {0}|Fin dans {0}
+~{0}d {1}h left|encore {0} j {1} h
+~· {0} spot|· {0} place
+~· {0} spots|· {0} places
+~{0} cancelled the invite.|{0} a annulé l’invitation.
+~Say a little more — at least 8 characters.|Dis-en un peu plus (8 caractères au moins).
+~Reach {0} rank|Atteins le rang {0}
+~To go|À faire
+~{0}-RANK SHADOW · +{1}%|OMBRE DE RANG {0} · +{1}%
+~{0}-RANK SHADOW · +{1}% · KNEELING|OMBRE DE RANG {0} · +{1}% · À GENOUX
+~steps · daily mean|pas · moyenne par jour
+~flights · daily mean|étages · moyenne par jour
+~7h+ nights · per week|nuits de 7 h ou plus · par semaine
+~training days · per week|jours d’entraînement · par semaine
+~{0} steps · daily mean|{0} pas · moyenne par jour
+~{0} flights · daily mean|{0} étages · moyenne par jour
+~{0} 7h+ nights · per week|{0} nuits de 7 h ou plus · par semaine
+~{0} training days · per week|{0} jours d’entraînement · par semaine
+~{0} days|{0} jours
+~{0} day|{0} jour
+~{0} hours|{0} heures
+~{0} hour|{0} heure
+~{0} minutes|{0} minutes
+~{0} weeks|{0} semaines
+~{0} SHADOWS|{0} OMBRES
+~{0} SPOTS|{0} PLACES
+~{0} SPOT|{0} PLACE
+~▲ UP {0} SPOTS|▲ +{0} PLACES
+~▲ UP {0} SPOT|▲ +{0} PLACE
+~▼ DOWN {0} SPOTS|▼ −{0} PLACES
+~▼ DOWN {0} SPOT|▼ −{0} PLACE
+~{0} letters|{0} lettres
+~{0} kills|{0} victoires
+~{0} wins|{0} victoires
+~{0} hunters|{0} chasseurs
+~{0} hunter|{0} chasseur
+~{0} friends|{0} amis
+~{0} friend|{0} ami
+~{0} relics|{0} reliques
+~{0} hunts|{0} chasses
+~{0} rounds|{0} tours
+~{0} replies|{0} réponses
+~{0} reply|{0} réponse
+~{0} floors|{0} étages
+~{0} weeks left|encore {0} semaines
+~sent to {0} hunter|envoyé à {0} chasseur
+~Rally horn sent to {0} hunter{1}|Cor de ralliement : {0} appelés
+~Community Board|Forum
+~COMMUNITY BOARD|FORUM
+~Hunter Activity|Activité
+~BOARD|SCORES
+~BOARD{0}|SCORES{0}
+~hottest|la plus vive
+~{0} hottest|{0} pour la plus vive
+~FLOOR 105 · THE FINAL FLOOR|ÉTAGE 105 · FINAL
+~FLOOR {0} · THE FINAL FLOOR|ÉTAGE {0} · FINAL
+~Rewards|Butins
+~REWARDS|BUTINS
+~Restore|Restaurer
+~to|à
+~Contender|Prétendant
+~Unmake|Anéantissement
+~Scorch|Embrasement
+~GATE DROP|DU PORTAIL
+~+{0} STRENGTH +{1} DEFENSE|+{0} FORCE +{1} DÉFENSE
+~+{0} STRENGTH +{1} SPEED|+{0} FORCE +{1} VITESSE
+~+{0} DEFENSE +{1} SPEED|+{0} DÉFENSE +{1} VITESSE
+~+{0} STRENGTH +{1} DEFENSE +{2} SPEED|+{0} FORCE +{1} DÉFENSE +{2} VITESSE
+~No partner can run|Aucun partenaire ne peut affronter
+~SUPPLY STORE|PROVISIONS
