@@ -25,3 +25,10 @@
 ~+{0} DEFENSE +{1} SPEED|+{0} DEFENSA +{1} VELOCIDAD
 ~+{0} STRENGTH +{1} DEFENSE +{2} SPEED|+{0} FUERZA +{1} DEFENSA +{2} VELOCIDAD
 ~No partner can run|Ningún compañero puede cazar a
+~FALTERS|FLAQUEA
+~BREAKS|CEDE
+~{0}-Day Streak|Racha de {0} días
+~{0} Day Streak|Racha de {0} días
+~{0} day streak|Racha de {0} días
+~{0}-day streak|Racha de {0} días
+~You used {0}!|¡Usaste {0}!

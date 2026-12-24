@@ -91,3 +91,9 @@
 ~BOARD|SCORES
 ~BOARD{0}|SCORES{0}
 ~No partner can run|Kein Partner frei für:
+~FALTERS|WANKT
+~BREAKS|BRICHT
+~{0}-Day Streak|{0} Tage in Serie
+~{0} Day Streak|{0} Tage in Serie
+~{0} day streak|{0} Tage in Serie
+~{0}-day streak|{0} Tage in Serie

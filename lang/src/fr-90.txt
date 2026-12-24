@@ -86,3 +86,10 @@
 ~+{0} STRENGTH +{1} DEFENSE +{2} SPEED|+{0} FORCE +{1} DÉFENSE +{2} VITESSE
 ~No partner can run|Aucun partenaire ne peut affronter
 ~SUPPLY STORE|PROVISIONS
+~FALTERS|CHANCELLE
+~BREAKS|CÈDE
+~{0}-Day Streak|Série de {0} jours
+~{0} Day Streak|Série de {0} jours
+~{0} day streak|Série de {0} jours
+~{0}-day streak|Série de {0} jours
+~You used {0}!|Tu utilises {0} !

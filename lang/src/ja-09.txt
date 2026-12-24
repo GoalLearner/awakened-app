@@ -68,3 +68,9 @@
 ~+{0} STRENGTH +{1} SPEED|+{0} 力 +{1} 速さ
 ~+{0} DEFENSE +{1} SPEED|+{0} 防御 +{1} 速さ
 ~+{0} STRENGTH +{1} DEFENSE +{2} SPEED|+{0} 力 +{1} 防御 +{2} 速さ
+~FALTERS|動揺
+~BREAKS|崩壊
+~{0}-Day Streak|{0}日連続
+~{0} Day Streak|{0}日連続
+~{0} day streak|{0}日連続
+~{0}-day streak|{0}日連続

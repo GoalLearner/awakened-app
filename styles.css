@@ -32323,7 +32323,7 @@ button.pc-shard { cursor: pointer; font: inherit; -webkit-appearance: none; appe
 .chd-big { margin-top: 10px; display: flex; align-items: baseline; justify-content: center; gap: 8px; }
 .chd-big b { font-size: 40px; font-weight: 800; letter-spacing: -1.5px; color: var(--text-primary); line-height: 1; font-variant-numeric: tabular-nums; }
 .chd-big span { font-family: ui-monospace, monospace; font-size: 16px; font-weight: 700; color: var(--text-tertiary); font-variant-numeric: tabular-nums; }
-.chd-duel { margin: 14px 2px 0; position: relative; height: 12px; border-radius: 7px; background: rgba(255,255,255,.07); box-shadow: inset 0 1px 3px rgba(0,0,0,.5); }
+.chd-duel { margin: 24px 2px 0; position: relative; height: 12px; border-radius: 7px; background: rgba(255,255,255,.07); box-shadow: inset 0 1px 3px rgba(0,0,0,.5); }
 .chd-seg { position: absolute; top: 0; bottom: 0; transition: width .7s cubic-bezier(.22,1,.36,1), left .7s cubic-bezier(.22,1,.36,1); }
 .chd-seg.chd-c0 { background: linear-gradient(90deg, #c17d0c, var(--gold) 70%, #ffd574); box-shadow: 0 0 12px rgba(245,158,11,.5); border-radius: 7px 0 0 7px; }
 .chd-seg.chd-c1 { background: linear-gradient(90deg, #6d28d9, var(--accent) 70%, #c4b5fd); box-shadow: 0 0 12px rgba(139,92,246,.5); }
@@ -32332,7 +32332,7 @@ button.pc-shard { cursor: pointer; font: inherit; -webkit-appearance: none; appe
 .chd-seg.chd-c4 { background: linear-gradient(90deg, #075985, #0ea5e9 70%, #7dd3fc); box-shadow: 0 0 12px rgba(14,165,233,.5); }
 .chd-seg:last-of-type { border-radius: 0 7px 7px 0; }
 .chd-tick { position: absolute; top: -4px; bottom: -4px; width: 2px; background: rgba(255,255,255,.22); border-radius: 1px; }
-.chd-tick::after { content: attr(data-l); position: absolute; top: -15px; left: 50%; transform: translateX(-50%);
+.chd-tick i { font-style: normal; white-space: nowrap; position: absolute; top: -15px; left: 50%; transform: translateX(-50%);
   font-family: ui-monospace, monospace; font-size: 8px; font-weight: 800; letter-spacing: 1px; color: var(--text-tertiary); }
 .chd-head { position: absolute; top: 50%; width: 18px; height: 18px; transform: translate(-50%,-50%); border-radius: 50%;
   background: #fff6df; box-shadow: 0 0 0 3px rgba(11,11,26,.9), 0 0 16px rgba(245,158,11,.8); transition: left .7s cubic-bezier(.22,1,.36,1); z-index: 2; }
@@ -40316,6 +40316,7 @@ html[lang=fr] .pkb.pkb2.pkb2--duo .pkb-plate.duo.walled .pkb2-bname::after { con
 html[lang=fr] .pkb-plate.duo.archi-locked .pkb2-bname::after { content: "BLOQUÉE"; }
 html[lang=de] .pkb.pkb2.pkb2--duo .pkb-plate.duo.walled .pkb2-bname::after { content: "GESCHÜTZT"; }
 html[lang=de] .settings-v2-btn { font-size: 13px; padding-left: 6px; padding-right: 6px; }   /* Käufe wiederherstellen */
+html[lang=de] .hx-wn>span:last-child { font-size: 10.5px; letter-spacing: -.01em; hyphens: auto; }
 html[lang=de] .bcard-name { font-size: .66rem !important; letter-spacing: 0; hyphens: auto; -webkit-hyphens: auto; max-height: none; }
 @media (max-width: 374px) { html[lang=de] .bcard-name { font-size: .58rem !important; letter-spacing: -.02em; } }
 html[lang=de] .pkb-plate.duo.archi-locked .pkb2-bname::after { content: "GESPERRT"; }

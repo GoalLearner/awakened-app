@@ -61,3 +61,5 @@ wrangler.jsonc
 
 # short-form video captures (large; regenerate with marketing/tiktok/capture.mjs)
 marketing/tiktok/raw/
+marketing/aso-4.2/out/
+marketing/aso-4.2/raw-*/
