@@ -1,0 +1,548 @@
+5400|BELIEBT
+5401|Wer andere besiegt, ist stark; wer sich selbst besiegt, ist mächtig.
+5402|Halt durch.
+5403|Beliebt
+5404|IDEE
+5405|AN EINEM TAG
+5406|EINEN FREUND EINLADEN
+5407|Ist es nicht recht, dann tu es nicht; ist es nicht wahr, dann sag es nicht.
+5408|Er steht heute ganz oben auf der Liste.
+5409|Jab oder Haken
+5410|Wissen reicht nicht, wir müssen es anwenden. Wollen reicht nicht, wir müssen es tun.
+5411|Sprache
+5412|Letzte Chance. Wähle gut. {0} Wähle eine.
+5413|Letzte Woche war es ruhig. Diese beginnt heute von vorn.
+5414|Offen geblieben
+5415|Lass uns etwas ausprobieren.
+5416|Gesperrt: {0} auf dir
+5417|Gesperrt: {0} auf {1}
+5418|Verloren in {0} Runde
+5419|Verloren in {0} Runden
+5420|MEGA
+5421|DANEBEN
+5422|Zuerst neue Bosse, dann fehlende Drops. Dein Ziel bleibt.
+5423|Zuerst neue Bosse, dann fehlende Drops. Deine {0} Ziele bleiben.
+5424|Der nächste Tag zählt
+5425|Nächstes: {0} · noch {1}
+5426|Weder deine noch die von anderen. Keine Telefonnummern, Adressen oder echten Namen, die jemand nicht selbst genannt hat.
+5427|NOCH EIN ZEICHEN BIS {0}
+5428|Für ein neues Thema brauchst du Rang {0}, zum Antworten Rang {1}. Lesen kann jeder. Erst jagen, dann reden.
+5429|POSTEN
+5430|KRA
+5431|Schon bezahlt
+5432|RUHE
+5433|RING
+5434|FÄULNIS
+5435|Seltenes Item
+5436|Reflektiert – {0} trifft nichts.
+5437|Reflektiert – {0} kehrt um.
+5438|„Verweigern“ pariert es: kein Schaden, und du schlägst zurück. Oder setz zwei Zorn-Segmente ein, um zu parieren.
+5439|„Verweigern“ wirft den Fluch auf den Gegner zurück.
+5440|Lauf, wenn du kannst, geh, wenn du musst, kriech, wenn es sein muss; nur gib niemals auf.
+5441|GESEHEN
+5442|WAFFE WÄHLEN
+5443|WÄHLEN: {0}
+5444|GESENDET
+5445|VORRÄTE KAUFEN
+5446|SIEGELRING
+5447|PLATZ
+5448|TAUSCHEN: {0}
+5449|Der Schatten von {0} ist deiner Armee beigetreten.
+5450|Schlaf {0}+ Stunden
+5451|Tempolevel
+5452|Stab des Träumenden Hofs
+5453|Noch da.
+5454|Sturm der
+5455|Stärkelevel
+5456|Das Echo von {0} wird gerufen
+5457|Zerschmetterndes
+5458|DISKUSSION
+5459|DIE SPITZE
+5460|TOP
+5461|RUNDE
+5462|NOCH ZWEI ZEICHEN BIS {0}
+5463|Erzähl dem nächsten Jäger, wie du ihn zu Fall gebracht hast. Niemand glaubt, dass ein Spaziergang einen Boss besiegen kann, bis es jemand schreibt, der es getan hat.
+5464|Erzähl uns, was passiert ist
+5465|Der Aschene Akolyth
+5466|Der Aschene Streuner
+5467|Der Aschene Eidbrecher
+5468|Der Aschene Herold
+5469|Die Aschene Hülle
+5470|Der Aschene Marodeur
+5471|Der Aschene Ausgestoßene
+5472|Der Aschene Büßer
+5473|Der Aschene Pilger
+5474|Der Aschene Wiedergänger
+5475|Der Aschene Wachposten
+5476|Der Aschene Schemen
+5477|Der Aschene Schleicher
+5478|Der Aschene Vagabund
+5479|Der Trostlose Akolyth
+5480|Der Trostlose Streuner
+5481|Der Trostlose Eidbrecher
+5482|Der Trostlose Herold
+5483|Die Trostlose Hülle
+5484|Der Trostlose Marodeur
+5485|Der Trostlose Ausgestoßene
+5486|Der Trostlose Büßer
+5487|Der Trostlose Pilger
+5488|Der Trostlose Plünderer
+5489|Der Trostlose Wiedergänger
+5490|Der Trostlose Wachposten
+5491|Der Trostlose Schemen
+5492|Der Trostlose Schleicher
+5493|Der Trostlose Vagabund
+5494|Der Trostlose Wächter
+5495|Der Rohling
+5496|Die Rohlinge
+5497|Der Glühende Akolyth
+5498|Der Glühende Streuner
+5499|Der Glühende Eidbrecher
+5500|Der Glühende Herold
+5501|Die Glühende Hülle
+5502|Der Glühende Marodeur
+5503|Der Glühende Ausgestoßene
+5504|Der Glühende Büßer
+5505|Der Glühende Pilger
+5506|Der Glühende Plünderer
+5507|Der Glühende Wiedergänger
+5508|Der Glühende Wachposten
+5509|Der Glühende Schemen
+5510|Der Glühende Schleicher
+5511|Der Glühende Vagabund
+5512|Der Glühende Wächter
+5513|Der Furchtbare Akolyth
+5514|Der Furchtbare Streuner
+5515|Der Furchtbare Eidbrecher
+5516|Der Furchtbare Herold
+5517|Die Furchtbare Hülle
+5518|Der Furchtbare Marodeur
+5519|Der Furchtbare Ausgestoßene
+5520|Der Furchtbare Büßer
+5521|Der Furchtbare Pilger
+5522|Der Furchtbare Plünderer
+5523|Der Furchtbare Wiedergänger
+5524|Der Furchtbare Wachposten
+5525|Der Furchtbare Schemen
+5526|Der Furchtbare Schleicher
+5527|Der Furchtbare Vagabund
+5528|Der Furchtbare Wächter
+5529|Die Erste Phiole
+5530|Der Torwächter ist gebrochen
+5531|Der Torwächter ist besiegt.
+5532|Der Torwächter wankt.
+5533|Der Hagere Akolyth
+5534|Der Hagere Streuner
+5535|Der Hagere Eidbrecher
+5536|Der Hagere Herold
+5537|Die Hagere Hülle
+5538|Der Hagere Marodeur
+5539|Der Hagere Ausgestoßene
+5540|Der Hagere Büßer
+5541|Der Hagere Pilger
+5542|Der Hagere Plünderer
+5543|Der Hagere Wiedergänger
+5544|Der Hagere Wachposten
+5545|Der Hagere Schemen
+5546|Der Hagere Schleicher
+5547|Der Hagere Vagabund
+5548|Der Hagere Wächter
+5549|Der Grimmige Akolyth
+5550|Der Grimmige Streuner
+5551|Der Grimmige Eidbrecher
+5552|Der Grimmige Herold
+5553|Die Grimmige Hülle
+5554|Der Grimmige Marodeur
+5555|Der Grimmige Ausgestoßene
+5556|Der Grimmige Büßer
+5557|Der Grimmige Pilger
+5558|Der Grimmige Plünderer
+5559|Der Grimmige Wiedergänger
+5560|Der Grimmige Wachposten
+5561|Der Grimmige Schemen
+5562|Der Grimmige Schleicher
+5563|Der Grimmige Vagabund
+5564|Der Grimmige Wächter
+5565|Der Hohle Akolyth
+5566|Der Hohle Streuner
+5567|Der Hohle Eidbrecher
+5568|Der Hohle Herold
+5569|Die Hohle Hülle
+5570|Der Hohle Marodeur
+5571|Der Hohle Ausgestoßene
+5572|Der Hohle Büßer
+5573|Der Hohle Pilger
+5574|Der Hohle Plünderer
+5575|Der Hohle Wiedergänger
+5576|Der Hohle Wachposten
+5577|Der Hohle Schemen
+5578|Der Hohle Schleicher
+5579|Der Hohle Vagabund
+5580|Der Hohle Wächter
+5581|Der Eiserne Akolyth
+5582|Der Eiserne Streuner
+5583|Der Eiserne Eidbrecher
+5584|Der Eiserne Herold
+5585|Die Eiserne Hülle
+5586|Der Eiserne Marodeur
+5587|Der Eiserne Ausgestoßene
+5588|Der Eiserne Büßer
+5589|Der Eiserne Pilger
+5590|Der Eiserne Plünderer
+5591|Der Eiserne Wachposten
+5592|Der Eiserne Schemen
+5593|Der Eiserne Schleicher
+5594|Der Eiserne Vagabund
+5595|Der König oder die Königin
+5596|Der Schöpfer
+5597|Der Trauernde Akolyth
+5598|Der Trauernde Streuner
+5599|Der Trauernde Eidbrecher
+5600|Der Trauernde Herold
+5601|Die Trauernde Hülle
+5602|Der Trauernde Marodeur
+5603|Der Trauernde Ausgestoßene
+5604|Der Trauernde Büßer
+5605|Der Trauernde Pilger
+5606|Der Trauernde Plünderer
+5607|Der Trauernde Wiedergänger
+5608|Der Trauernde Wachposten
+5609|Der Trauernde Schemen
+5610|Der Trauernde Schleicher
+5611|Der Trauernde Vagabund
+5612|Der Trauernde Wächter
+5613|Das Orakel
+5614|Der Fahle Akolyth
+5615|Der Fahle Streuner
+5616|Der Fahle Eidbrecher
+5617|Der Fahle Herold
+5618|Die Fahle Hülle
+5619|Der Fahle Marodeur
+5620|Der Fahle Ausgestoßene
+5621|Der Fahle Büßer
+5622|Der Fahle Pilger
+5623|Der Fahle Plünderer
+5624|Der Fahle Wiedergänger
+5625|Der Fahle Schemen
+5626|Der Fahle Schleicher
+5627|Der Fahle Vagabund
+5628|Der Fahle Wächter
+5629|Die Reliquie
+5630|Die Bestie im Ruhestand
+5631|Der Gespaltene Akolyth
+5632|Der Gespaltene Streuner
+5633|Der Gespaltene Eidbrecher
+5634|Der Gespaltene Herold
+5635|Die Gespaltene Hülle
+5636|Der Gespaltene Marodeur
+5637|Der Gespaltene Ausgestoßene
+5638|Der Gespaltene Büßer
+5639|Der Gespaltene Pilger
+5640|Der Gespaltene Plünderer
+5641|Der Gespaltene Wiedergänger
+5642|Der Gespaltene Wachposten
+5643|Der Gespaltene Schemen
+5644|Der Gespaltene Schleicher
+5645|Der Gespaltene Vagabund
+5646|Der Gespaltene Wächter
+5647|Der Schwarze Akolyth
+5648|Der Schwarze Streuner
+5649|Der Schwarze Eidbrecher
+5650|Der Schwarze Herold
+5651|Die Schwarze Hülle
+5652|Der Schwarze Marodeur
+5653|Der Schwarze Ausgestoßene
+5654|Der Schwarze Büßer
+5655|Der Schwarze Pilger
+5656|Der Schwarze Plünderer
+5657|Der Schwarze Wiedergänger
+5658|Der Schwarze Wachposten
+5659|Der Schwarze Schemen
+5660|Der Schwarze Schleicher
+5661|Der Schwarze Vagabund
+5662|Der Schwarze Wächter
+5663|Die Belagerung
+5664|Der Schroffe Akolyth
+5665|Der Schroffe Streuner
+5666|Der Schroffe Eidbrecher
+5667|Der Schroffe Herold
+5668|Die Schroffe Hülle
+5669|Der Schroffe Marodeur
+5670|Der Schroffe Ausgestoßene
+5671|Der Schroffe Büßer
+5672|Der Schroffe Pilger
+5673|Der Schroffe Plünderer
+5674|Der Schroffe Wiedergänger
+5675|Der Schroffe Wachposten
+5676|Der Schroffe Schemen
+5677|Der Schroffe Schleicher
+5678|Der Schroffe Vagabund
+5679|Der Schroffe Wächter
+5680|Der Thron
+5681|Die Wahre Form
+5682|Der Schattenhafte Akolyth
+5683|Der Schattenhafte Streuner
+5684|Der Schattenhafte Eidbrecher
+5685|Der Schattenhafte Herold
+5686|Die Schattenhafte Hülle
+5687|Der Schattenhafte Marodeur
+5688|Der Schattenhafte Ausgestoßene
+5689|Der Schattenhafte Büßer
+5690|Der Schattenhafte Pilger
+5691|Der Schattenhafte Plünderer
+5692|Der Schattenhafte Wiedergänger
+5693|Der Schattenhafte Wachposten
+5694|Der Schattenhafte Schemen
+5695|Der Schattenhafte Schleicher
+5696|Der Schattenhafte Vagabund
+5697|Der Schattenhafte Wächter
+5698|Der Abscheuliche Akolyth
+5699|Der Abscheuliche Streuner
+5700|Der Abscheuliche Eidbrecher
+5701|Der Abscheuliche Herold
+5702|Die Abscheuliche Hülle
+5703|Der Abscheuliche Marodeur
+5704|Der Abscheuliche Ausgestoßene
+5705|Der Abscheuliche Büßer
+5706|Der Abscheuliche Pilger
+5707|Der Abscheuliche Plünderer
+5708|Der Abscheuliche Wiedergänger
+5709|Der Abscheuliche Wachposten
+5710|Der Abscheuliche Schemen
+5711|Der Abscheuliche Schleicher
+5712|Der Abscheuliche Vagabund
+5713|Der Abscheuliche Wächter
+5714|Der Geisterhafte Akolyth
+5715|Der Geisterhafte Streuner
+5716|Der Geisterhafte Eidbrecher
+5717|Der Geisterhafte Herold
+5718|Die Geisterhafte Hülle
+5719|Der Geisterhafte Marodeur
+5720|Der Geisterhafte Büßer
+5721|Der Geisterhafte Pilger
+5722|Der Geisterhafte Plünderer
+5723|Der Geisterhafte Wiedergänger
+5724|Der Geisterhafte Wachposten
+5725|Der Geisterhafte Schemen
+5726|Der Geisterhafte Schleicher
+5727|Der Geisterhafte Vagabund
+5728|Der Geisterhafte Wächter
+5729|Trainiere einen beliebigen Wert auf Lv 5, um deinen Weg zu erwecken.
+5730|Versuch es noch einmal. Wenn es wieder passiert, sag uns Bescheid, dann beheben wir es.
+5731|ULTIMATE · {0}
+5732|Ultraseltenes Item
+5733|Entriegelt
+5734|Urteil
+5735|Bestätigtes Training ✓
+5736|SCHUTZ
+5737|GETRAGEN VON {0}
+5738|Geh während der Jagd von 24 Stunden mindestens {0} von Apple Health bestätigte Schritte. Jeder Tag in diesem Zeitfenster, der das Ziel erreicht, besiegt den Boss.
+5739|Geh mindestens {0} Schritte an einem einzigen Tag. Jeder Tag, an dem du das Ziel erreichst, besiegt den Boss für diese Jagd.
+5740|Geh von Sonntag bis Samstag {0} bestätigte Schritte (die Woche startet Sonntag um 0:00 PST neu). Du musst keine Jagd starten: Er fällt von selbst, sobald deine Woche so weit ist, einmal pro Woche.
+5741|Geh an zwei aufeinanderfolgenden Tagen insgesamt {0} bestätigte Schritte, aufgeteilt, wie du willst. Schaffst du alles an einem Tag, fällt er noch an diesem Tag.
+5742|Geh {0}+ Schritte an einem einzigen Tag
+5743|Geh {0}+ bestätigte Schritte, bevor die Jagd abläuft
+5744|Gewonnen in {0} Runde
+5745|Gewonnen in {0} Runden
+5746|Ihr habt den Ruf zusammen angenommen – ein Koop-Boss wartet, und die Flamme brennt weiter.
+5747|Du wankst schon.
+5748|Du blutest.
+5749|Du brennst.
+5750|Du bist am Boden.
+5751|Du bist betäubt.
+5752|Höllenfeuer umhüllt dich.
+5753|Du deckst {0}.
+5754|Du lenkst den Boss auf dich.
+5755|Du hast zu viele offene Anfragen.
+5756|Du hilfst {0} auf.
+5757|Du durchschaust es.
+5758|Du steckst den Schlag für {0} ein.
+5759|Du erleidest {0} durch Blutung.
+5760|Du erleidest {0} durch Brand.
+5761|Du hast getippt auf
+5762|Du setzt {0} bei {1} ein.
+5763|Du setzt {0} ein.
+5764|Deine letzten 14 Tage sind schon gezählt: {0} Siege, {1} XP.
+5765|pro Nacht
+5766|jedes Relikt setzt zurück
+5767|jagen mit dir
+5768|heute Abend um {0}
+5769|Blutung
+5770|Brand
+5771|wird geprüft
+5772|errang den
+5773|gestiegen
+5774|zusammen
+5775|Fluch
+5776|Drachenfeuer
+5777|jeder
+5778|gefunden
+5779|Höllenfeuer
+5780|beliebteste
+5781|jagt mit dir
+5782|gerade eben
+5783|erbeutete
+5784|Nacht mit {0}
+5785|Nächte mit {0}
+5786|des Zweiten Erwachten
+5787|des Ziels
+5788|des Schlafziels
+5789|über {0} Stunden ✓
+5790|erreicht
+5791|gesammelte Relikte
+5792|Zerfetzen
+5793|Rauch
+5794|verkauft für {0} Seelen
+5795|Betäubung
+5796|der Schattenherrscher
+5797|Gift
+5798|{0} +{1}
+5799|{0} / {1} Stockwerke heute
+5800|{0} / {1} Stockwerke zusammen
+5801|{0} / {1} Nacht
+5802|{0} / {1} Nächte
+5803|{0} RUNDE
+5804|{0} RUNDEN
+5805|{0} aktives Set
+5806|{0} aktive Sets
+5807|{0} Aktivitäten
+5808|{0} Aktivität
+5809|{0} und {1}
+5810|Hintergrund {0}
+5811|{0} macht sich bereit.
+5812|{0} zerbricht.
+5813|{0} brennt heißer.
+5814|{0} Sieg
+5815|{0} Siege
+5816|{0} bricht zusammen.
+5817|{0} deckt dich
+5818|{0} deckt dich.
+5819|noch {0} Tag
+5820|noch {0} Tage
+5821|{0} rührt sich nicht.
+5822|{0} lenkt den Boss auf sich.
+5823|{0} fallen
+5824|{0} fällt
+5825|{0} Stockwerke heute
+5826|{0} Stockwerke heute ·
+5827|{0} bekommt eine Mitteilung.
+5828|{0} geht in Deckung.
+5829|{0} trifft dich für {1}
+5830|{0} trifft dich für {1}, abgefangen
+5831|{0} trifft dich für {1}, gedeckt
+5832|{0} trifft @A{2} für {1}
+5833|{0} trifft @A{2} für {1}, abgefangen
+5834|{0} trifft @A{2} für {1}, gedeckt
+5835|{0} hält stand
+5836|{0} Stunden Schlaf
+5837|{0} deckt dich schon.
+5838|{0} wankt schon.
+5839|{0} blutet.
+5840|{0} brennt.
+5841|{0} ist am Boden. Hilf mit etwas aus deiner Tasche auf.
+5842|{0} ist am Boden. Du bist allein.
+5843|{0} gerät in Raserei.
+5844|{0} geht zu Boden.
+5845|{0} sieht sich deine Einladung an
+5846|{0} ist raus.
+5847|{0} packt Vorräte ein
+5848|{0} ist besiegt.
+5849|{0} wankt.
+5850|{0} ist betäubt.
+5851|{0} ist in Höllenfeuer gehüllt.
+5852|{0} ist jetzt deine Ultimate.
+5853|{0} Sieg · {1} · {2}
+5854|{0} Sieg · {1} · {2} · doppelt
+5855|{0} Sieg · {1} · {2} · verkauft für {3} Seelen
+5856|noch {0}
+5857|{0} hilft dir auf.
+5858|Look {0}
+5859|{0} Min. Schlaf
+5860|noch {0}
+5861|{0} braucht zuerst das neueste Update.
+5862|{0} Nacht
+5863|{0} Nächte
+5864|{0} Schlaf, {1} Nächte nacheinander
+5865|{0} von {1} Teams
+5866|{0} von {1} diese Woche
+5867|{0} von {1} diese Woche · heute nötig
+5868|{0} von {1} · {2} Schritte, {3} Stockwerke, {4} Schlaf warten
+5869|{0} bei deinen Zielen
+5870|Öffne die App an {0} von {1} Tagen, dann wirst du ausgelost.
+5871|{0} oder {1}
+5872|{0} hält länger durch als du.
+5873|{0} seltenes Item
+5874|{0} seltene Items
+5875|{0} durchschaut es.
+5876|{0} Runde, bis dir aufgeholfen wird
+5877|{0} Runden, bis dir aufgeholfen wird
+5878|bisher {0}
+5879|{0} Seelen pro Jagd
+5880|{0} doppelte ·
+5881|{0} doppeltes ·
+5882|{0} Schritte + {1} Stockwerke in {2} Tagen
+5883|{0} Schritte in einer Woche
+5884|{0} Schritte in {1} Tagen
+5885|{0} Schritte in {1} Tagen + {2} Schlaf jede Nacht
+5886|{0} Schritte, um {1} zu überholen.
+5887|{0} Schritte zusammen
+5888|{0} Schritte gegangen
+5889|{0} Vorräte
+5890|{0} Vorrat
+5891|{0} steckt den Schlag für dich ein.
+5892|{0} erleidet {1} durch {2}.
+5893|{0} Mal
+5894|{0} Mal
+5895|{0} bis {1} Buchstaben, Zahlen, Leerzeichen, _ oder -.
+5896|{0} ultraseltene Items
+5897|{0} Aufwertung bereit
+5898|{0} Aufwertungen bereit
+5899|{0} bestätigte Stockwerke in der Jagd über {1} Tage
+5900|{0} Trainingsmin. in {1} Tagen + {2} Schlaf in beiden Nächten
+5901|{0} Trainingsminuten in {1} Tagen
+5902|{0} {1} entwickelt sich: {2}.
+5903|{0} · BUILD {1}
+5904|{0} · ULTIMATE · {1}
+5905|{0} · Wochenboss
+5906|{0} · verkauft für {1} Seelen
+5907|{0} · deins
+5908|{0} · NOCH {1} MIN
+5909|{0} ×{1}
+5910|{0} – BESIEGT
+5911|{0} – ausgebrannt; {1} greift nicht.
+5912|{0} – {1} für {2}
+5913|{0} – {1} für {2} (KRIT!).
+5914|{0} % weniger Schaden, {1} Runden
+5915|Die App von {0} hat deine Einladung
+5916|Team von {0}
+5917|KLASSE {0}
+5918|{0}. {1} brennt.
+5919|{0}. {1} trinkt: {2}.
+5920|{0}. {1} erhebt sich: {2}.
+5921|{0}: Es fehlen {1} Stockwerke
+5922|{0}: Es fehlen {1} Schritte
+5923|{0}. Sieg · {1} · {2}
+5924|{0}. Sieg · {1} · {2} · doppelt
+5925|{0}. Sieg · {1} · {2} · wird gleich enthüllt
+5926|{0}. Sieg · {1} · {2} · verkauft für {3} Seelen
+5927|{0}. Sieg · {1} · {2}
+5928|{0}. Sieg · {1} · {2} · doppelt
+5929|{0}. Sieg · {1} · {2} · wird gleich enthüllt
+5930|{0}. Sieg · {1} · {2} · verkauft für {3} Seelen
+5931|{0}. Sieg · {1} · {2}
+5932|{0}. Sieg · {1} · {2} · doppelt
+5933|{0}. Sieg · {1} · {2} · wird gleich enthüllt
+5934|{0}. Sieg · {1} · {2} · verkauft für {3} Seelen
+5935|{0}. Sieg · {1} · {2}
+5936|{0}. Sieg · {1} · {2} · doppelt
+5937|{0}. Sieg · {1} · {2} · wird gleich enthüllt
+5938|{0}. Sieg · {1} · {2} · verkauft für {3} Seelen
+5939|{1} setzt {0} gegen dich ein.
+5940|{1} setzt {0} ein.
+5941|· um Mitternacht gewählt
+5942|· Gewinne von {0}
+5943|– EIN MYTHISCHER BOGEN, VERDIENT, NICHT GEKAUFT
+5944|„Nicht die Zeit, die wir haben, ist zu kurz, sondern die, die wir vergeuden, ist zu lang.“
+5945|→ BEIDE
+5946|◆ Hintergrund {0} · {1}
+5947|◆ Look {0} · {1}

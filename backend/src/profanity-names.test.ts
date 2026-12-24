@@ -1,0 +1,34 @@
+import { describe, it, expect } from 'vitest';
+import { isProfane, isReservedAlias } from './profanity';
+
+describe('W1595 — usernames in every language the app speaks', () => {
+  it.each(['mierda', 'M13rda', 'Cabron99', 'ElPuto', 'elputo', 'LaPuta', 'laputa', 'puta_madre', 'HijoDePuta', 'hijueputa', 'Pendejo', 'P3ndejo', 'gilipollas', 'culero', 'verga', 'La Verga', 'maricon', 'Mar1c0n', 'joto', 'malparido', 'conchatumadre', 'chingatumadre', 'Chingada', 'culiao', 'HDP', 'chupapollas', 'Sudaca', 'cono', 'p_u_t_a', 'puuuta'])
+    ('refuses Spanish %s', (n) => expect(isProfane(n)).toBe(true));
+  it.each(['putain', 'Putain2Merde', 'merde', 'M3rde', 'connard', 'Connasse', 'salope', 'encule', 'Encul3', 'FDP', 'NTM', 'nique ta mere', 'NiqueTaMere', 'fils de pute', 'pute', 'LaPute', 'batard', 'bougnoule', 'youpin', 'pede', 'negre', 'gouine', 'tafiole', 'ta gueule', 'trouduc', 'petasse', 'couilles'])
+    ('refuses French %s', (n) => expect(isProfane(n)).toBe(true));
+  it.each(['Scheisse', 'Sch3isse', 'scheiss boss', 'Arschloch', '4rschloch', 'Arsch', 'Hurensohn', 'Hur3nsohn', 'Hure', 'Fotze', 'Wichser', 'W1chser', 'Wixxer', 'fick dich', 'FickDich', 'Ficker', 'ficken', 'Schlampe', 'Nutte', 'Missgeburt', 'Schwuchtel', 'schwul', 'Kanake', 'Neger', 'Zigeuner', 'Spasti', 'Judensau', 'Juden Raus', 'DerFuehrer', 'Auschwitz', '1488', 'Wolf1488', '14_88', 'Titten', 'Pimmel'])
+    ('refuses German %s', (n) => expect(isProfane(n)).toBe(true));
+  it.each(['chinko', 'Chinpo', 'manko', 'omanko', 'kusoyaro', 'oppai', '0ppai', 'yariman', 'kintama', 'lolicon', 'kichigai', 'hentai'])
+    ('refuses Japanese in Latin letters %s', (n) => expect(isProfane(n)).toBe(true));
+
+  // names, places and ordinary words of every one of these languages
+  it.each([
+    // Spanish and Latin American
+    'Concha', 'Montenegro', 'Negrete', 'Caputo', 'Caputa', 'Computadora', 'Disputa', 'Reputacion', 'Maputo', 'Vergara', 'Virginia', 'Marica', 'Loca', 'Penelope', 'Pilar', 'Culiacan', 'Jose Luis', 'Santiago', 'Guadalupe', 'Consuelo', 'Chiquita', 'Pollo Loco', 'Apollo', 'Terapeuta', 'Hospicio', 'Falcao', 'Mamani', 'Icono', 'Economia', 'Conor', 'Tetra', 'Hidalgo', 'Lobo Solitario', 'Sebastian', 'Analia', 'Violeta', 'Violant', 'Matador', 'Matias', 'Cabrera',
+    // French
+    'Dominique', 'Monique', 'Unique', 'Conard', 'Merdeka', 'Depute', 'Dispute', 'Pedro', 'Impede', 'Velocipede', 'Gouin', 'Pissarro', 'Thierry', 'Chatelain', 'Baptiste', 'Loup Garou', 'Batardeau', 'Negresco', 'Coulomb', 'Salomon', 'Bordeaux', 'Therapeute', 'Japon',
+    // German
+    'Weniger', 'Reiniger', 'Heiniger', 'Steiniger', 'Klang', 'Klangmeister', 'Marsch', 'Warschau', 'Karsch', 'Harsch', 'Huesser', 'Schwarzenegger', 'Tolgay', 'Jewgeni', 'Kuntz', 'Kunterbunt', 'Dickmann', 'Jude', 'Jude Bellingham', 'Fuchs', 'Fischer', 'Wichmann', 'Wichita', 'Schwanzer', 'Schwalbe', 'Schlager', 'Scheer', 'Scheidt', 'Schulze', 'Hurley', 'Nuttall', 'Nutter', 'Hoeneger', 'Traffic', 'Trafficker', 'Fickle', 'Spaetzle', 'Sebastian Vettel', 'Wolf1988', 'Emma88', 'Leo2014', '1948', 'Therapeut',
+    // Japanese
+    'Nagayama', 'Niigata', 'Onigashima', 'Shinji', 'Shine', 'Sunshine', 'Kintamani', 'Kusanagi', 'Kusakabe', 'Mankoff', 'Chinatsu', 'Sakura', 'Takeshi', 'Gaijin', 'Oniichan', 'Gintama', 'Romanko', 'Donani', 'Haruto', 'Yamamoto', 'Opaline', 'Sopaipilla',
+    // the app
+    'Nightwatcher', 'Wrapped', 'Rappel', 'Frappe', 'Attrape', 'Koenigreich', 'Hunter 12', 'Schattenjaeger', 'Cazador', 'Chasseur', 'Aufstieg', 'Steel Wolf', 'Juggernaut', 'Computer', 'Marathon Man', 'Verdun', 'Iconic', 'Second Wind', 'Analyst', 'Assassin'])
+    ('lets %s through', (n) => expect(isProfane(n)).toBe(false));
+  it('an allowed word does not shield a bad one next to it', () => {
+    for (const n of ['NightwatchMierda', 'RappelPutain', 'FrappeNeger', 'Koenigreich Hure', 'wrapped rape', 'frapperape', 'RapeLover', 'thatrapist', 'raaape']) expect(isProfane(n), n).toBe(true);
+  });
+  it('three more names nobody can take', () => {
+    for (const n of ['Eichmann', 'Heydrich', 'Goering']) expect(isReservedAlias(n)).toBe(true);
+    expect(isReservedAlias('Eichmannsdorf')).toBe(false);
+  });
+});

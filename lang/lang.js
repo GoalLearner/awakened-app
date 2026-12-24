@@ -6,7 +6,7 @@
    lang/xx.js holds a language's phrases: { "Floor {0}": "Piso {0}" }. A {0} is a moving part; it is looked up in turn. */
 (function () {
   'use strict';
-  var KEY = 'hb_lang', LANGS = { en: 'English', es: 'Español', fr: 'Français', ja: '日本語' };
+  var KEY = 'hb_lang', LANGS = { en: 'English', es: 'Español', fr: 'Français', de: 'Deutsch', ja: '日本語' };
   function pick() {
     var v = null; try { v = localStorage.getItem(KEY); } catch (_) {}
     return v && LANGS[v] ? v : phone();
@@ -42,6 +42,42 @@
           .replace(/(^|[\s(«])(de|que) (?=[AEIOUÀÂÉÈÊÎÔÛaeiouàâéèêîôû])(?!(?:onze|oui)\b)/g, function (_, p, w) { return p + (w === 'de' ? 'd’' : 'qu’'); })
           .replace(/(^|[\s(«])(DE|QUE) (?=[AEIOUÀÂÉÈÊÎÔÛ])/g, function (_, p, w) { return p + (w === 'DE' ? 'D’' : 'QU’'); })
           .replace(/([a-zà-ÿ,] )(Le|La|Les|L’)(?=[ A-ZÀ-Þ])/g, function (_, p, a) { return p + a.toLowerCase(); });
+      }
+    },
+    de: {
+      // 2,000 is 2.000 and 1.25 is 1,25; three digits after a dot are thousands already, and a version (4.0.11) stays. Safe to run twice.
+      num: function (t) { return t.replace(/(^|[^\d.,])(\d{1,3}(?:,\d{3})+)(\.\d+)?(?![\d,]*\d)/g, function (_, p, n, d) { return p + n.replace(/,/g, '.') + (d ? ',' + d.slice(1) : ''); }).replace(/(^|[^\d.,])(\d+)\.(\d{1,2})(?![\d.])/g, '$1$2,$3'); },
+      nouns: true,
+      word: 'Sprache', week: 'SMDMDFS', comma: ', ', quote: ['„', '“'],
+      mon: ['Jan.', 'Feb.', 'März', 'Apr.', 'Mai', 'Juni', 'Juli', 'Aug.', 'Sept.', 'Okt.', 'Nov.', 'Dez.'], dow: ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'],
+      date: function (mo, d, y) { return +d + '.\u00a0' + this.mon[mo] + (y ? ' ' + y : ''); },
+      span: function (mo, a, b, dash) { return +a + '.' + dash + +b + '.\u00a0' + this.mon[mo]; },
+      dur: function (d, h, m, s) { return [d && d + '\u00a0T', h && h + '\u00a0h', m && +m + '\u00a0min', s && +s + '\u00a0s'].filter(Boolean).join(' '); },
+      time: function (h, m, pm) { return (h % 12 + (pm ? 12 : 0)) + ':' + m; },
+      day: function (w, rest) { return this.dow[w] + ', ' + rest; },
+      // a name changes with its place: "Besiege @ADer Eiserne Wächter" is "Besiege den Eisernen Wächter" (@A marks it in the phrase file),
+      // "von Der Eiserne Wächter" is "vom Eisernen Wächter", and a name's "Der" is small inside a sentence
+      fix: function (t) {
+        var L = 'A-Za-zÄÖÜäöüß', NAME = '([Dd]er|[Dd]ie|[Dd]as|DER|DIE|DAS) ((?:[A-ZÄÖÜ][' + L + '-]*)(?: [A-ZÄÖÜ][' + L + '-]*)*)';
+        var WEAK = /^(?:Monarch|Titan|Tyrann|Architekt|Alchemist|Gigant|Akolyth|Vagabund)$|tyrann$/i;
+        function bend(a, name, dat) {
+          var g = a.toLowerCase(), up = a === a.toUpperCase();
+          var art = dat ? (g === 'die' ? 'der' : 'dem') : g === 'der' ? 'den' : g;
+          if (g === 'der' || dat) name = name.split(' ').map(function (w, i, all) {
+            var e = /e$/i.test(w) && (i < all.length - 1 || g === 'der'), k = WEAK.test(w) && g === 'der';
+            return w + (e ? (up ? 'N' : 'n') : k ? (up ? 'EN' : 'en') : '');
+          }).join(' ');
+          return [up ? art.toUpperCase() : art, name];
+        }
+        return t.replace(new RegExp('@A' + NAME, 'g'), function (_, a, n) { return bend(a, n).join(' '); })
+          .replace(/@A(Erebus|EREBUS) der|@A/g, function (_, e) { return e ? e + ' den' : ''; })
+          .replace(new RegExp('(^|[^' + L + '])(für|gegen|durch|um|auf|FÜR|GEGEN|DURCH|UM|AUF) ' + NAME, 'g'), function (_, p, w, a, n) { return p + w + ' ' + bend(a, n).join(' '); })
+          .replace(new RegExp('(^|[^' + L + '])([Vv]on|[Mm]it|[Bb]ei|[Zz]u|VON|MIT|BEI|ZU) ' + NAME, 'g'), function (_, p, w, a, n) {
+            var b = bend(a, n, true), s = w + ' ' + b[0], j = { 'von dem': 'vom', 'bei dem': 'beim', 'zu dem': 'zum', 'zu der': 'zur' }[s.toLowerCase()];
+            if (j) s = w === w.toUpperCase() ? j.toUpperCase() : w.charAt(0) + j.slice(1);
+            return p + s + ' ' + b[1];
+          })
+          .replace(new RegExp('([a-zäöüß,] )(Der|Die|Das) (?=[A-ZÄÖÜ])', 'g'), function (_, p, a) { return p + a.toLowerCase() + ' '; });
       }
     },
     ja: {
@@ -100,14 +136,17 @@
       var bare = k.replace(/\{\d+\}/g, ''), p = { loud: shout(bare), re: new RegExp('^' + re + '$', 'i'), order: order, v: v, lit: k.replace(/\{\d+\}/g, '').length, drop: order.map(function (n, i) { return v.indexOf('{' + n + '}') < 0 ? i + 1 : 0; }).filter(Boolean) };
       if (!byWord.has(w)) byWord.set(w, []); byWord.get(w).push(p);
     });
+    if (R.nouns) Object.keys(src).forEach(function (k) { if (!shout(src[k])) (src[k].match(/[a-zäöüß,] (?:[A-ZÄÖÜ][a-zäöüß]+)/g) || []).forEach(function (w) { w = w.slice(2); nouns.set(w.toLowerCase(), w); }); });
     byWord.forEach(function (a) { a.sort(function (x, y) { return y.lit - x.lit; }); });
   }
+  var nouns = new Map();   // German writes its nouns with a capital: learned from the phrases
   function shout(s) { return /[A-Z]{2}/.test(s) && s === s.toUpperCase(); }
   function like(from, to) {
     if (R.nocase) return to;
     if (shout(from)) return to.toUpperCase();
     if (!shout(to) || to.length < 5) return to;   // "CURSE" is a label; "the curse" is not
-    var l = to.toLowerCase(); return /^[A-Z]/.test(from) ? l.charAt(0).toUpperCase() + l.slice(1) : l;
+    var l = to.toLowerCase(); if (R.nouns) l = l.replace(/[a-zäöüß]{2,}/g, function (w) { return nouns.get(w) || w; }).replace(/(rang )([a-es])(?![a-zäöüß])/gi, function (_, a, b) { return a + b.toUpperCase(); }).replace(/[a-zäöüß]{3,}(?:ung|heit|keit|schaft)(?![a-zäöüß])/g, function (w) { return w.charAt(0).toUpperCase() + w.slice(1); });
+    return /^[A-Z]/.test(from) ? l.charAt(0).toUpperCase() + l.slice(1) : l;
   }
   var names = new Set();   // hunters' names, as the app shows them (_dn)
   // a very short phrase ("The {0}") only when the rest of it is known too: never "El Frozen Gate"

@@ -33,6 +33,7 @@ import { isProfaneWord } from '../profanity';
 import { isProfaneJa } from '../profanity-ja';
 import { isProfaneEs, isProfaneEsWord } from '../profanity-es';
 import { isProfaneFr, frLate } from '../profanity-fr';
+import { isProfaneDe, isProfaneDeWord, deEveryday } from '../profanity-de';
 
 export const BOARD_RULES_VERSION = 1;
 export const BOARD_TAGS = ['improvement', 'bug', 'talk', 'update'] as const;
@@ -185,12 +186,12 @@ function clampText(v: unknown, max: number): string | null {
 
 /** Per-word profanity (W914: word-aware — "second", "Japan", "grape" are words, not slurs): true when the text is clean. */
 export function textIsClean(text: string): boolean {
-  if (isProfaneJa(text) || isProfaneEs(text) || isProfaneFr(text)) return false;   // W1592-W1594
-  text = frLate(text).normalize('NFKC').normalize('NFD').replace(/[\u0300-\u036f]/g, '');   // full-width letters are letters, and so is á ("cuántos" lost it and read as a slur)
+  if (isProfaneJa(text) || isProfaneEs(text) || isProfaneFr(text) || isProfaneDe(text)) return false;   // W1592-W1595
+  text = deEveryday(frLate(text)).normalize('NFKC').normalize('NFD').replace(/[\u0300-\u036f]/g, '');   // full-width letters are letters, and so is á ("cuántos" lost it and read as a slur)
   const toks = text.split(/\s+/).filter(Boolean);
-  for (const tok of toks) { if (isProfaneWord(tok)) return false; }
+  for (const tok of toks) { if (isProfaneWord(tok) || (/^(?:[a-z][^a-z0-9]+){2,}[a-z]$/i.test(tok) && (isProfaneEsWord(tok) || isProfaneDeWord(tok)))) return false; }   // "p.u.t.a"
   // spaced-out obfuscation ("f u c k") — short texts only, joined
-  if (text.length <= 20 && toks.length > 1 && toks.every((t) => t.length <= 3) && (isProfaneWord(toks.join('')) || isProfaneEsWord(toks.join('')))) return false;   // not Finish it
+  if (text.length <= 20 && toks.length > 1 && toks.every((t) => t.length <= 3) && (isProfaneWord(toks.join('')) || isProfaneEsWord(toks.join('')) || isProfaneDeWord(toks.join('')))) return false;   // not Finish it
   return true;
 }
 

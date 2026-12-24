@@ -1,0 +1,600 @@
+1800|Der Alchemist fällt. Seine Rohlinge brechen mit ihm zusammen.
+1801|Dein Zorn ist voll. Entfessle ihn!
+1802|Was tust du?
+1803|{0} % geheilt · Deine Treffer sind {2} Runden lang {1} % härter
+1804|Gift für {0} Runden · Es lässt sich nicht reinigen
+1805|Deine Treffer sind {1} Runden lang {0} % schwächer
+1806|Phiole {0}{1}
+1807|+{0} % TEMPO · +{1} % ANGRIFF
+1808|EWIGE FORM
+1809|Jede Wunde schließt sich.
+1810|DU
+1811|Sein Rhythmus
+1812|Zorn 0 %
+1813|ZORN
+1814|ZORN BEREIT
+1815|ENTFESSELN
+1816|Vorspulen
+1817|Musik
+1818|Gegner
+1819|Übungsschatten
+1820|Vorschau: {0}
+1821|VORSCHAU · {0}
+1822|NOCH EINMAL
+1823|{0} wankt – ein sauberer Treffer beendet es!
+1824|Du fängst dich – noch eine Wunde beendet es.
+1825|{0} fällt!
+1826|{0} nimmt die Ewige Form an. Jede Wunde schließt sich.
+1827|Herausforderer
+1828|ETAGE {0} – {1}
+1829|Du konterst!
+1830|Du nutzt
+1831|KRITISCHER TREFFER!
+1832|SEHR EFFEKTIV!
+1833|WENIG EFFEKTIV …
+1834|{0} setzt {1} ein!
+1835|PARADE!
+1836|AUSGEWICHEN!
+1837|GESCHÜTZT!
+1838|ZURÜCKGEWORFEN!
+1839|UNTERBROCHEN!
+1840|AUSGEWICHEN!
+1841|AUSGEBRANNT – KEINE WIRKUNG
+1842|Beide Kämpfer fallen – unentschieden.
+1843|{0} liegt am Boden!
+1844|Dein Gegner
+1845|Du fällst …
+1846|{0} fällt!
+1847|Beide Thronanwärter fallen!
+1848|BOSS BESIEGT
+1849|ETAGE GESCHAFFT
+1850|SIEG
+1851|Wähle deinen ersten Zug.
+1852|SCHWACH GEGEN DICH
+1853|WIDERSTEHT DIR
+1854|Erwacht als {0}
+1855|Frisch erwacht
+1856|SYSTEM · FREIGABE
+1857|„Der Entfesselte erbebt …“
+1858|… und
+1859|erinnert sich an sich selbst.
+1860|„Seitdem hat mich niemand erreicht.“
+1861|„Dann ist es vollbracht.
+1862|Steig an mir vorbei.“
+1863|Als Zweiter
+1864|erwacht
+1865|Du bist Nr. {0} unter den Erwachten.
+1866|Dein Platz wird gerade verzeichnet.
+1867|SO SEI ES VERZEICHNET
+1868|DER ZWEITE ERWACHTE
+1869|Die vor dir kamen
+1870|DER AUFSTIEG · VOLLENDET
+1871|Der Zweite Erwachte
+1872|BEZWUNGEN
+1873|ZEIT BIS ZUM GIPFEL
+1874|DIE HALLE DER ERWACHTEN
+1875|♪ FINALE
+1876|SCHWILLT AN
+1877|Der Aufstieg – Etage {0} geschafft. Der Zweite Erwachte.
+1878|Tippe, um fortzufahren ▸
+1879|{0}Teile deinen Gipfel
+1880|Die Halle betreten ▸
+1881|Zehn Etagen. Zähl weiter.
+1882|Dann geh vorbei.
+1883|So. Genau so.
+1884|Ich auch nicht.
+1885|Du bist nicht umgekehrt.
+1886|Nimm sie zurück. Behalte sie diesmal.
+1887|Behalte deinen Titel. Meiner war nur vergoldet.
+1888|Ich sage ihm, dass du kommst.
+1889|Etage {0} · Meilenstein
+1890|Boss besiegt
+1891|Etagen {0}–{1}{2}
+1892|Bezwungen
+1893|Seine Kraft
+1894|Es sagte nichts.
+1895|· als Nächstes: {0}
+1896|Makellos
+1897|Etage 100 – Der Erste Erwachte
+1898|, Entfesselt
+1899|Der Entfesselte erbebt …
+1900|Der Gipfel · Etage 100
+1901|– Der Erste Erwachte
+1902|Tag {0}
+1903|Der Aufstieg · 100 von 100
+1904|Etage
+1905|Zeit bis zum Gipfel · {0}
+1906|{0} bis zum Gipfel
+1907|Etagen
+1908|Tag
+1909|Der Gipfel · Er gehört dir
+1910|Der Aufstieg · Vollendet
+1911|Die Halle der Erwachten
+1912|DIE HALLE BETRETEN
+1913|· erwacht als {0}
+1914|↗ Den Gipfel teilen
+1915|Erste
+1916|Zweite
+1917|Dritte
+1918|Vierte
+1919|Fünfte
+1920|Sechste
+1921|Siebte
+1922|Achte
+1923|Neunte
+1924|Zehnte
+1925|Elfte
+1926|Zwölfte
+1927|Dreizehnte
+1928|Vierzehnte
+1929|Fünfzehnte
+1930|Sechzehnte
+1931|Siebzehnte
+1932|Achtzehnte
+1933|Neunzehnte
+1934|Zwanzigste
+1935|Kein Jäger hatte es je geschafft.
+1936|Nur {0} Jäger haben es je geschafft.
+1937|Der {0} Erwachte
+1938|ist der {0} Erwachte
+1939|Hat Etage 100 des Aufstiegs geschafft. {0}
+1940|Weiter
+1941|ERSTER
+1942|DEIN PLATZ
+1943|Schaff Etage {0}, um einzutreten.
+1944|ZURÜCK ZUM TURM
+1945|Die Etage
+1946|MAKELLOS
+1947|HEUTE NOCH {0}{1}
+1948|AUFGESTIEGEN
+1949|Der Gipfel gehört dir
+1950|Etage {0}{1} ist offen
+1951|NEUER TITEL
+1952|NEUES ULTIMATE
+1953|SEELEN ZURÜCKGEHOLT
+1954|HEUTE NOCH {0}
+1955|Nichts zählt
+1956|SCHAUKAMPF
+1957|DER TURM ANTWORTET AUF STÄRKE
+1958|Der Eiserne Wächter hütet eine Klinge.
+1959|WAS DICH BESIEGT HAT
+1960|Schaden, Runde {0}
+1961|NÄCHSTE ETAGE · {0}
+1962|DEN AUFSTIEG VERLASSEN
+1963|NOCH EINMAL VERSUCHEN
+1964|{0}Diesen Sieg teilen
+1965|GESCHAFFT
+1966|Titelfarbe
+1967|TITELFARBE
+1968|Flammen{0}
+1969|GETRAGEN
+1970|ETAGE {0} / {1}
+1971|SIEGE {0} / {1}
+1972|Titel
+1973|‹ Zurück zu deiner Karte
+1974|‹ Zurück zum Turm
+1975|Diesen Kampf aufgeben? Das zählt als Niederlage.
+1976|Besiege Etage {0}, um Flammen freizuschalten.
+1977|Wird auf Etage {0} freigeschaltet.
+1978|Die Arena ist versiegelt
+1979|Ranglistenduelle öffnen, sobald genug Rivalen
+1980|erwacht
+1981|sind – die Arena sammelt noch Jäger.
+1982|Bis dahin trainieren Legenden im Turm:
+1983|wag den Aufstieg
+1984|NENNT SEIN ZIEL
+1985|Er nennt sein Ziel. Ab der Hälfte kommen die schweren Schläge schneller.
+1986|STANDFEST
+1987|AUSWEICHEN
+1988|SCHÜTZEN
+1989|RISS
+1990|GEBLENDET
+1991|FESSEL
+1992|GEBROCHEN
+1993|RASEREI
+1994|WANKT
+1995|ALLEIN
+1996|TONIKUM
+1997|Essen
+1998|Heilt 15 %
+1999|Heiltrank
+2000|Heilt 35 %
+2001|Trank
+2002|Angriffstonikum
+2003|Tonikum
+2004|Abwehrtonikum
+2005|Wiederbelebung
+2006|Hol deinen Verbündeten mit 30 % zurück
+2007|Vollheilung
+2008|Heilt vollständig
+2009|Heilung
+2010|Volle Wiederbelebung
+2011|Hol deinen Verbündeten mit voller Gesundheit zurück
+2012|Belebung
+2013|Deine Kraft ist {0}. {1}
+2014|ZU STARK FÜR DICH
+2015|UNTER DER EMPFEHLUNG
+2016|Duos so weit unter {0} gewinnen fast nie.
+2017|Unter {0} verlieren die meisten Duos ohne Vollheilung und Volle Wiederbelebung.
+2018|{0} kaufen, {1} Seelen
+2019|LADEN
+2020|· VORRÄTE
+2021|‹ Zurück
+2022|{0} herausnehmen
+2023|{0} einpacken
+2024|TOR {0}
+2025|VORRÄTE KAUFEN {0}
+2026|Zoll: {0} Seelen
+2027|, egal ob Sieg oder Niederlage.
+2028|Geht ihr beide zu Boden, ist alles verloren, was noch in deiner Tasche ist.
+2029|Bei einem Sieg kommen ungenutzte Gegenstände mit nach Hause.
+2030|DAS TOR BETRETEN {0}
+2031|{0} wartet ·
+2032|Noch keine Vorräte.
+2033|Deine Kraft ist {0}
+2034|, {0} der {1}, für die dieser Boss gemacht ist.{2}
+2035|Duos so weit darunter gewinnen fast nie.
+2036|Du brauchst {0} Seelen für den Zoll.
+2037|KOOP-TORE
+2038|RANGLISTE{0}
+2039|KRAFT
+2040|SIEGE
+2041|EMPF. {0}
+2042|ZURÜCK IN DEN KAMPF {0}
+2043|EINEN FREUND EINLADEN {0}
+2044|VORRATSLADEN
+2045|WEITER
+2046|Noch keine Freunde.
+2047|Online
+2048|Braucht das Update
+2049|Keiner deiner Freunde war in letzter Zeit hier.
+2050|GERADE IN DER APP
+2051|FREUNDE
+2052|· EINEN FREUND EINLADEN
+2053|Hier kommst du nur mit einem Freund hinein.
+2054|Dieser Jäger ist nicht verfügbar.
+2055|Einer von euch hat dieses Tor noch nicht erreicht.
+2056|Dieser Jäger ist schon in einem Kampf.
+2057|Dein Freund braucht zuerst das neueste Update.
+2058|Du bist schon in einem Kampf.
+2059|Etwas langsamer, dann versuch es noch einmal.
+2060|Melde dich an, um mit einem Freund zu kämpfen.
+2061|Diese Einladung ist beendet.
+2062|Dieser Kampf ist schon voll.
+2063|Das Tor war nicht erreichbar. Prüf deine Verbindung und versuch es noch einmal.
+2064|Dein Freund
+2065|· LOBBY
+2066|ABBRECHEN
+2067|EINLADUNG ABBRECHEN
+2068|Du trittst {0} bei …
+2069|Deine Einladung wird gesendet …
+2070|Der Kampf beginnt, wenn dein Freund das Tor betritt.
+2071|Einladung an {0} gesendet
+2072|PACKT
+2073|Einladung offen
+2074|Dein Freund
+2075|Der Kampf wurde abgebrochen.
+2076|Die Einladung ist beendet.
+2077|Ein Freund
+2078|{0} lädt dich zu Tor {1} ein
+2079|{0} lädt dich ein
+2080|TOR {0} · {1}
+2081|BEITRETEN
+2082|Nicht jetzt
+2083|Die Zeit für die Einladung ist abgelaufen.
+2084|Rangliste konnte nicht geladen werden.
+2085|Noch keine Duos.
+2086|DUO
+2087|TOR
+2088|RUNDEN
+2089|RANGLISTE
+2090|· BESTES TOR, WENIGSTE RUNDEN
+2091|Verbündeter
+2092|Brut
+2093|Ihr beide
+2094|AM BODEN {0}
+2095|ZIEL
+2096|Verbund
+2097|VERBUND
+2098|Phase
+2099|{0} entfesseln
+2100|WANKT
+2101|Schützen
+2102|Halten
+2103|Verbundschlag
+2104|Ausgeschieden
+2105|Am Boden · {0}{1} zum Aufhelfen
+2106|Weg · KI spielt
+2107|Festgelegt: {0}
+2108|Gewählt: {0}
+2109|Wählt …
+2110|TOR {0} · RUNDE {1}
+2111|Gegenstand
+2112|Tasche
+2113|Für {0}
+2114|Zieh den Boss auf dich
+2115|Ihr wählt ihn beide. Ein Schlag.
+2116|Dein Zorn ist voll.
+2117|Aus der Tasche
+2118|Einsetzen für
+2119|EINSETZEN FÜR
+2120|Ziel
+2121|‹ Angriffe
+2122|FESTGELEGT
+2123|Beide festgelegt.
+2124|Festgelegt. Warten auf {0} …
+2125|Du bist ausgeschieden.
+2126|Du bist am Boden. {0} kann dir aufhelfen.
+2127|Hilf ihm mit etwas aus deiner Tasche auf.
+2128|Du bist allein.
+2129|Der Verbund ist voll. Schlagt zusammen zu.
+2130|Dein Zorn ist voll. Entfessle {0}.
+2131|AUSGEWICHEN
+2132|Der Verbund ist voll.
+2133|Verbund {0}{1}.
+2134|VERBUNDSCHLAG
+2135|Verbundschlag: {0}
+2136|{0}{1} für den Verbundschlag.
+2137|Du lockst
+2138|ANGRIFF +
+2139|ABWEHR +
+2140|Du benutzt
+2141|AUFGEHOLFEN
+2142|Du hilfst auf:
+2143|RÜSTUNG GEBROCHEN
+2144|GEPANZERT
+2145|Die Rüstung bricht{0}
+2146|BRUT
+2147|{0} ruft eine Brut.
+2148|Das Verhängnis trifft {0}{1}.
+2149|VERHÄNGNIS GEBLOCKT
+2150|{0} stoppt das Verhängnis.
+2151|Das Verhängnis verblasst.
+2152|Es trifft in {0}.
+2153|PHASE {0}
+2154|ZURÜCKGESCHLAGEN
+2155|STURM
+2156|Der Sturm
+2157|GESPIEGELT
+2158|Die Fessel: {0} teilt{1}.
+2159|Hilf ihm auf.
+2160|Das Tor hält.
+2161|MYTHISCH
+2162|S · ULTRASELTEN
+2163|MYTHISCHER SCHATTEN · +{0} %
+2164|KARTENHINTERGRUND
+2165|TITEL VERDIENT
+2166|DROPS
+2167|SIEG {0}
+2168|Kein Drop bei diesem Sieg.
+2169|{0}{1} BEI JEDEM SIEG
+2170|Helm
+2171|Sein Schatten · +{0} %
+2172|Ein Relikt Rang S
+2173|Sein Kartenhintergrund
+2174|Titel: {0}
+2175|VERDIENT
+2176|{0} / {1} SIEGE
+2177|WEITER {0}
+2178|Das Tor hält
+2179|SEELEN
+2180|Mit dir nach Hause:
+2181|Im Tor verloren:
+2182|Das Tor fällt
+2183|Stoß des Wächters
+2184|Torschmetterer
+2185|Nennt sein Ziel
+2186|Diamant
+2187|Platin
+2188|Gold
+2189|Silber
+2190|Bronze
+2191|Emblem Rang Bronze
+2192|Emblem Rang Silber
+2193|Emblem Rang Gold
+2194|Emblem Rang Platin
+2195|Emblem Rang Diamant
+2196|Emblem Rang Meister
+2197|Emblem Rang Awakened
+2198|Dieser Duellcode wurde nicht gefunden.
+2199|Dieses Duell ist schon voll.
+2200|Dieses Duell ist schon vorbei.
+2201|Du kannst dich nicht mit dir selbst duellieren.
+2202|Melde dich an, um dich zu duellieren.
+2203|Versuch, es neu zu erstellen.
+2204|Das Duell war nicht erreichbar. Prüf deine Verbindung und versuch es noch einmal.
+2205|Melde dich an, um dich mit einem Freund zu duellieren.
+2206|Die Rangliste erwacht bald
+2207|gewertete
+2208|Kämpfe gegen einen KI-Jäger auf deinem Rang, damit sich deine ELO trotzdem bewegt.
+2209|{0}Stattdessen gegen ein Echo üben
+2210|Verstanden
+2211|Letzter Tag
+2212|Saison {0}
+2213|Serie: {0}
+2214|Aktuelle Form
+2215|Bilanz
+2216|Gegen ein Echo üben
+2217|Gewertet
+2218|Eintreten
+2219|Match suchen
+2220|{0} Bald
+2221|Ungewertet
+2222|Leiter
+2223|Match-Verlauf
+2224|DIE
+2225|ARENA
+2226|Dein Stand konnte nicht geladen werden.
+2227|Tippe, um es noch einmal zu versuchen
+2228|Ohne Rang
+2229|Beweise, was du kannst
+2230|Platzierung {0} / {1}
+2231|Gewinn deine Platzierungsspiele, um einen Rang zu verdienen.
+2232|Dein Rang bleibt verborgen, bis du platziert bist.
+2233|Höchste ELO
+2234|Weltrang
+2235|Aktuelle ELO
+2236|{0} bis
+2237|Weltweit
+2238|PvP MIT RANGLISTE
+2239|Die Arena
+2240|In Echtzeit, vom Server gewertet.
+2241|ECHOKAMPF
+2242|GEWERTETES DUELL
+2243|Ein Echo wird beschworen
+2244|zählt für deinen Rang
+2245|DUELL MIT EINEM FREUND
+2246|Freundschaftsduell
+2247|Tippe zum Kopieren
+2248|TEILE DIESEN CODE
+2249|Code kopieren
+2250|Warten auf deinen Herausforderer …
+2251|CODE EINGEBEN
+2252|Einen Code erstellen
+2253|Teile ihn – wer zuerst beitritt, ist dein Herausforderer
+2254|ODER GIB EINEN CODE EIN
+2255|Beitreten
+2256|Platzierung {0}/{1}
+2257|Verdien dir deinen Rang
+2258|Zurück zur Arena
+2259|Die Leiter
+2260|Die Leiter wartet
+2261|Hol dir den Gipfel
+2262|Noch hat kein Jäger einen Rang. Gewinn deine Platzierungsspiele, und die Plätze gehören dir.
+2263|Noch keine Duelle. Such ein Match, um deine Bilanz zu beginnen.
+2264|BOT
+2265|Rangliste
+2266|Freundschaftlich
+2267|Sieg
+2268|Unentschieden
+2269|Niederlage
+2270|DEINE BILANZ
+2271|Deine letzten Duelle.
+2272|Melde dich zuerst an
+2273|Gerade kein Echo da
+2274|Du kannst nur gegen das Echo eines bestätigten Freundes üben.
+2275|Dieser Jäger muss zuerst die neueste Version der App öffnen.
+2276|Dieser Jäger wurde nicht gefunden.
+2277|Das Echo war nicht erreichbar. Prüf deine Verbindung und versuch es noch einmal.
+2278|Noch keine Freunde
+2279|ungewertet
+2280|FREUNDSCHAFTLICHES ECHO
+2281|Gib den Code ein, den dein Freund geteilt hat.
+2282|Kopiert!
+2283|+{0} Schatten
+2284|Trifft zuerst
+2285|Waffe
+2286|Spezial
+2287|RANGLISTENDUELL
+2288|RANGLISTE
+2289|Das Duell beginnt. Wähle deinen Zug.
+2290|Du bist dran
+2291|Du fällst auf
+2292|Du gehörst jetzt zu
+2293|Du steigst auf:
+2294|„Die Leiter prüft jeden, der steigt. Behalt deinen Halt – und steig wieder.“
+2295|„Du stehst ganz oben auf der Leiter. Nur wenige Jäger zählen je zu den Erwachten.“
+2296|„Die Erprobten steigen höher. Die Leiter beugt sich deinem Willen.“
+2297|Neue ELO
+2298|Abstieg
+2299|Aufstieg
+2300|Bezwungen
+2301|Tippe irgendwo, um fortzufahren
+2302|Nimm deinen Platz ein
+2303|Endstand
+2304|Deine Wertung
+2305|von {0}
+2306|Spitze erreicht
+2307|Siegesserie
+2308|Du warst zu lange weg
+2309|Du hast den Kampf verlassen
+2310|Vorn
+2311|Gleichstand nach
+2312|Gewonnen in
+2313|Verloren in
+2314|Echo
+2315|NOCH EINMAL ÜBEN
+2316|Fertig
+2317|SCHADEN AUSGETEILT
+2318|GRÖSSTER TREFFER
+2319|RESTLICHE GESUNDHEIT
+2320|PATT
+2321|Genau gleichauf, als die Glocke schlug.
+2322|Du hast das Duell aufgegeben.
+2323|Du hast die Verbindung verloren.
+2324|Du hast {0} bis zur letzten Sekunde niedergekämpft.
+2325|Du hast {0} bezwungen. Verdient, nicht geschenkt.
+2326|{0} hat dich bezwungen. Komm schärfer zurück.
+2327|Arena
+2328|Hol dir deinen Rang
+2329|Ranglistenduell
+2330|Freundschaftliches Echo
+2331|Freundschaftsduell
+2332|Zurück zur Arena
+2333|Noch einmal üben
+2334|Neues Match
+2335|Revanche
+2336|{0} will eine Revanche!
+2337|Ablehnen
+2338|Das Angebot zur Revanche ist abgelaufen.
+2339|Diesen Kampf verlassen?
+2340|Das Match verlassen? Das zählt als Aufgabe.
+2341|{0} ELO{1}
+2342|Versiegelt – Jäger sammeln sich. Wag den Aufstieg.
+2343|PvP mit Rangliste
+2344|Die Arena betreten
+2345|Rivale
+2346|DOPPELT
+2347|Rang {0}
+2348|RANG {0}
+2349|Reliktlevel {0}
+2350|LV {0}
+2351|Setbonus
+2352|Gesamt
+2353|Leg Relikte an, um deine Rüstkraft aufzubauen.
+2354|Ein gewichtetes Maß für die Kampfstärke deines Builds – genau die Werte, die dein Jäger in den Aufstieg und ins PvP mitnimmt.
+2355|Die Werte jedes Relikts zählen nach ihrer Rolle im Kampf:
+2356|Relikte aufzuwerten und Sets zu vervollständigen erhöht sie.
+2357|So funktioniert Rüstkraft
+2358|Tippe zum Schließen
+2359|★ Beste
+2360|▲ +{0} ggü. angelegt
+2361|▼ {0} ggü. angelegt
+2362|= Gleich wie angelegt
+2363|{0} · ANGELEGT
+2364|· PLATZ LEER
+2365|ANGELEGT
+2366|Alle
+2367|Verlauf der Beute öffnen
+2368|Belohnungen
+2369|KRAFT {0}
+2370|Mythische Relikte kommen jetzt voll aufgewertet. {0} Seelen erstattet.
+2371|Seltene Relikte werden nicht mehr aufgewertet. {0} Seelen erstattet.
+2372|Relikte der Ränge E bis B aufzuwerten kostet jetzt weniger. {0} Seelen erstattet.
+2373|Droppt bei: {0}, Koop-Tor {1}{2}
+2374|Schaff Etage {0} des Aufstiegs
+2375|NICHT HANDELBAR
+2376|TROPHÄE
+2377|VERKAUFEN
+2378|KAUFEN
+2379|Noch {0} nötig
+2380|ULTRASELTEN
+2381|Droppt bei: {0}
+2382|Preis
+2383|Dein Guthaben
+2384|Nach dem Kauf
+2385|Du brauchst
+2386|noch {0} Seelen
+2387|Kauf bestätigen
+2388|Verkaufen für
+2389|Nach dem Verkauf
+2390|Angelegt – letztes Exemplar.
+2391|Leg dieses Relikt ab, bevor du es verkaufst.
+2392|Verkauf bestätigen
+2393|Über {0}{1}
+2394|{0}{1} verkaufen
+2395|Du behältst eins von jedem Relikt. Mythische werden nie verkauft.
+2396|Alle verkaufen
+2397|{0} gekauft −{1} Seelen
+2398|✦ Drop: {0}!
+2399|Gnade erwacht:

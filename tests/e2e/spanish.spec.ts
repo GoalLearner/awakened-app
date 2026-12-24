@@ -42,7 +42,7 @@ test('Settings: Español opens the app in Spanish and it stays; English brings i
   await ready(page);
   await expect(page.locator('#settings-lang [data-lang="es"]')).toHaveAttribute('aria-checked', 'true');
   await expect(page.locator('#settings-lang .aw-lang-btn')).toHaveText('Español');
-  await expect(page.locator('#settings-lang .aw-lang-menu button')).toHaveText(['English', 'Español', 'Français', '日本語']);   // each language in its own words
+  await expect(page.locator('#settings-lang .aw-lang-menu button')).toHaveText(['English', 'Español', 'Français', 'Deutsch', '日本語']);   // each language in its own words
   await expect(page.locator('h1.awakened-wordmark')).toHaveText('Awakened');
   await page.reload(); await ready(page);
   await expect(label(page)).toContainText('Cacerías');

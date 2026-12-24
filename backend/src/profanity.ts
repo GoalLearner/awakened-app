@@ -26,6 +26,8 @@
  * upgrades the matcher.
  */
 
+import { NAMES_LONG, NAMES_SHORT, NAMES_BENIGN, NAMES_SKIP_COLLAPSED, NAMES_LEAD, NAMES_NUMBER } from './profanity-names';
+
 /**
  * Wordlist v1. All entries are lowercase, alphanumeric-only, and
  * already in "collapsed-repeats" form (no double letters). Order
@@ -199,6 +201,7 @@ const ALIAS_EXTRA: ReadonlyArray<string> = [
 ];
 const ALIAS_SHORT: ReadonlySet<string> = new Set([
   'ass', 'asses', 'arse', 'cum', 'cums', 'fag', 'fags', 'hoe', 'hoes', 'tit', 'tits', 'titty', 'titties', 'boob', 'boobs',
+  ...NAMES_SHORT,
   'sex', 'anal', 'kys', 'thot', 'heil', 'nude', 'nudes', 'horny', 'milf', 'dilf', 'lesbo', 'homo',
   'nig', 'nigs', 'fck', 'fk', 'fuc', 'shat', 'cok', 'dik', 'puss', 'smut', 'tranny', 'chink',
 ]);
@@ -209,12 +212,13 @@ const ALIAS_BENIGN: ReadonlyArray<string> = [
   'auspicious', 'conspicuous', 'despicable', 'grape', 'drape', 'scrape', 'trapeze', 'therapist', 'torpedo', 'ashton', 'ashtray',
   'nazir', 'nazim', 'nutcracker', 'firecracker', 'analyst', 'analysis', 'canal', 'banal', 'document', 'cucumber',
   'penistone', 'shitake', 'shiitake', 'cockney', 'scrapes', 'grapes', 'drapes',
+  ...NAMES_BENIGN,
   'gayle', 'gaynor', 'jewel', 'jewell', 'jewelry', 'jewellery', 'jeweler', 'jeweller',   // W1276 — names that contain gay / jew
 ];
 const ALIAS_SKIP_COLLAPSED: ReadonlySet<string> = new Set(['con', 'pis', 'bob', 'nig', 'fuk']);
-const ALIAS_LONG: ReadonlyArray<string> = Array.from(new Set([...PROFANITY_WORDS, ...ALIAS_EXTRA]));
+const ALIAS_LONG: ReadonlyArray<string> = Array.from(new Set([...PROFANITY_WORDS, ...ALIAS_EXTRA, ...NAMES_LONG]));
 const ALIAS_LONG_COLLAPSED: ReadonlyArray<string> = Array.from(new Set(ALIAS_LONG.map(normalizeFull)))
-  .filter((w) => w.length >= 3 && !ALIAS_SKIP_COLLAPSED.has(w));
+  .filter((w) => w.length >= 3 && !ALIAS_SKIP_COLLAPSED.has(w) && !NAMES_SKIP_COLLAPSED.includes(w));
 function foldDigits(input: string, one: 'i' | 'l'): string {
   const map: Record<string, string> = { '0': 'o', '1': one, '3': 'e', '4': 'a', '5': 's', '6': 'g', '7': 't', '8': 'b', '9': 'g', '@': 'a', '$': 's', '!': one };
   return input.toLowerCase().replace(/./g, (c) => map[c] ?? c).replace(/[^a-z]/g, '');
@@ -235,11 +239,12 @@ function aliasPieces(alias: string): string[] {
 }
 /** W1275 — the stricter alias pass (see above). */
 function isProfaneAliasV2(alias: string): boolean {
+  if (NAMES_NUMBER.test(alias)) return true;
   const forms = new Set<string>();
   for (const s of [lowerStripped(alias), foldDigits(alias, 'i'), foldDigits(alias, 'l')]) {
     if (!s) continue;
     forms.add(stripBenign(s));
-    forms.add(stripBenign(s.replace(/(.)\1+/g, '$1')));
+    forms.add(stripBenign(stripBenign(s).replace(/(.)\1+/g, '$1')));   // W1595 — ordinary words go before doubles fold: "Rappel" is not "rapel"
   }
   for (const s of forms) {
     if (!s) continue;
@@ -252,6 +257,7 @@ function isProfaneAliasV2(alias: string): boolean {
     for (const s of [p.toLowerCase(), foldDigits(p, 'i'), foldDigits(p, 'l')]) {
       if (!s) continue;
       // as written, every repeat collapsed ("Cuuum"), or long runs cut to two ("Asss" → ass)
+      if (ALIAS_SHORT.has(s.replace(NAMES_LEAD, ''))) return true;   // "elputo", "lapute"
       if (ALIAS_SHORT.has(s) || ALIAS_SHORT.has(s.replace(/(.)\1+/g, '$1')) || ALIAS_SHORT.has(s.replace(/(.)\1{2,}/g, '$1$1'))) return true;
     }
   }
@@ -317,6 +323,7 @@ const RESERVED_ALIASES: ReadonlySet<string> = new Set([
   // W745c — political/dictator figures (owner-requested). Exact match keeps collateral
   // tiny: "trump" refuses "Trump" but not "Trumpet"; "lenin" not "Lenina".
   'putin', 'trump', 'lenin',
+  'eichmann', 'heydrich', 'goering',
   // DELIBERATELY NOT 'hussein': it's a top-tier global given name/surname (hundreds of
   // millions of real people) — even exact-match would refuse their real name for ~zero
   // impersonation benefit, since 'saddam' already covers the dictator. Do not "helpfully" add.

@@ -1,0 +1,600 @@
+4200|Podestplätze am Weltentor
+4201|Mach an einem Weltentor den meisten Schaden
+4202|{0}MVP DES WELTENTORS
+4203|Ein Tag mit 15.000 Schritten
+4204|{0} AN EINEM TAG
+4205|20K-Tag
+4206|Geh 20.000 Schritte an einem Tag
+4207|Ein Tag mit 20.000 Schritten
+4208|20K-TAG
+4209|DIE GARDEROBE
+4210|{0}Looks
+4211|{0}Hintergründe
+4212|{0}Tinten
+4213|{0}Auren
+4214|{0}Anstecker
+4215|{0}Rahmen
+4216|{0}Ultimates
+4217|Gekauft{0}
+4218|Verdient · {0}{1}
+4219|TOR-DROP
+4220|1 VON {0}
+4221|Die Elite-Acht
+4222|Die Aufsteigenden
+4223|Die Außenseiter
+4224|Deine Looks
+4225|Nur für dich
+4226|Rang {0} · {1}
+4227|STANDARD
+4228|Einfach
+4229|Verdient · {0}
+4230|RANG {0} / {1}
+4231|{0} ablegen
+4232|Anstecker · {0} von {1}
+4233|KEINE ANSTECKER
+4234|Standard
+4235|Die Schmiede
+4236|Das Tintenfass
+4237|Die Elemente
+4238|Die Anstecker
+4239|Die Ultimates
+4240|Dein Rang
+4241|Deine Stufe
+4242|/ Awakened
+4243|Besiegte Bosse
+4244|gibt es
+4245|Endet
+4246|1. Jan.
+4247|{0}{1} von {2}
+4248|Zurück
+4249|Weiter
+4250|RANG {0} · {1}
+4251|FESTTAGSDROP
+4252|FÜR DICH GEMACHT
+4253|ALS KARTE FESTLEGEN
+4254|BEIDE ANLEGEN
+4255|Diesen Skin kannst du noch nicht tragen.
+4256|Awakened Premium
+4257|Du bist Mitglied. Danke.
+4258|✓ Mitgliedschaft aktiv
+4259|Verwalten oder kündigen kannst du jederzeit unter Einstellungen → Apple-ID → Abos.
+4260|Die volle Mitgliedschaft. Jederzeit kündbar.
+4261|Monatlich – {0}/Monat
+4262|Jährlich – {0}/Jahr · SPARE 33 %
+4263|Käufe wiederherstellen
+4264|Nutzungsbedingungen
+4265|Datenschutzerklärung
+4266|Koop-Jagden gratis
+4267|Rufen und antworten, ohne die Gebühr zu zahlen.
+4268|Mitgliedsstatus
+4269|Jeder künftige Vorteil der Mitgliedschaft, sobald er erscheint.
+4270|Premium öffnet bald – danke für deine Unterstützung.
+4271|✦ Willkommen bei Awakened Premium.
+4272|Kauf erhalten – deine Mitgliedschaft erscheint in Kürze.
+4273|Melde dich zuerst mit Apple an – als Gast kannst du keine Mitgliedschaft haben
+4274|Wiederherstellen geht, sobald Käufe möglich sind.
+4275|Käufe wiederhergestellt.
+4276|Nichts wiederherzustellen.
+4277|Probier einen davon:
+4278|3–20 Zeichen · nur Buchstaben, Zahlen, Leerzeichen, _ und -.
+4279|Dieser Name ist vergeben – wähle einen anderen.
+4280|Anmeldung abgelaufen. Tippe noch einmal auf „Mit Apple anmelden“.
+4281|Anmeldung nicht möglich. Versuch es noch einmal.
+4282|Anmeldung fehlgeschlagen – versuch es noch einmal.
+4283|AUF DER JAGD
+4284|HUNGERT · 2×
+4285|Besiegt ×{0}
+4286|Details zu {0}
+4287|Heute besiegt
+4288|Diese Woche besiegt
+4289|{0} Krafttraining · {1} / {2} kcal
+4290|{0} / {1} {2} · nacheinander
+4291|Noch wartet kein Boss. Schau wieder vorbei, wenn sich mehr Dungeons füllen.
+4292|FESTTAGSTOR · ENDET AM 1. JAN.
+4293|BOSS RANG {0}
+4294|🐾 DIE FÄHRTE DES WOLFS – jeden Tag gratis, bis dir die Ausgetretenen Stiefel gehören.{0}
+4295|◈ SCHATTEN GEBUNDEN – {0} marschiert mit dir.
+4296|◈ EXTRAKTION OFFEN – {0} binnen {1} h, und er erhebt sich.
+4297|◈ Schatten 1 von {0} · +{1} % Aufstieg
+4298|◆ S-JACKPOT · {0} % pro Sieg: ein Relikt des Herrschers oder ein mythisches.
+4299|✉ DIE KORRESPONDENZ · Briefe: {0}{2} ›
+4300|{0}Krafttraining{1}
+4301|{0} / {1} aktive kcal
+4302|über {0} Tage in Folge{1}
+4303|· bisher {0}
+4304|{0} / {1} {2} – nacheinander
+4305|{0} / {1} Schritte
+4306|Erreiche Rang {0}, um ihm gegenüberzutreten
+4307|Erreiche Rang {0} für diese Jagd
+4308|AUF DER JAGD SEIT {0}
+4309|JAGD ABGELAUFEN
+4310|JAGD ENDET IN {0}
+4311|NOCH EINMAL JAGEN
+4312|BOSS HERAUSFORDERN
+4313|{0} – {1} SEELEN
+4314|Du brauchst mehr Seelen – so verdienst du sie ›
+4315|Diese Jagd ist schon bezahlt
+4316|Verfügbare Seelen
+4317|Bei diesem Boss zählt dein Fortschritt nur, während du ihn jagst. Du kannst bis zu 3 Bosse gleichzeitig jagen.
+4318|NICHT VERFÜGBAR
+4319|Garantiertes Relikt
+4320|Gnade für Selten
+4321|Selten oder Ultraselten setzt zurück
+4322|Gnade für Ultraselten
+4323|nur Ultraselten setzt zurück
+4324|Festtagstor · Besiegt
+4325|Rang {0} · Besiegt
+4326|NOCH EINMAL JAGEN – {0} SEELEN
+4327|{0}Diesen Sieg teilen
+4328|{0} nicht weiter jagen? Deine aktuelle Serie startet dann neu.
+4329|Eine Bestie mit zwei Köpfen und ohne toten Winkel.
+4330|Sie liegt quer über der alten Grenzstraße, ein Kopf blickt nach vorn, der andere zurück. Kein einzelner Reisender kommt an beiden vorbei. Jag sie mit einem Verbündeten und teilt euch ihren Blick.
+4331|Zwei Jäger: zusammen 4.000 Schritte in 24 h
+4332|Tu dich mit einem anderen Jäger zusammen. Geht innerhalb von 24 Stunden, nachdem dein Verbündeter dabei ist, zusammen 4.000 bestätigte Schritte, eine Straße für jeden Kopf. Der Sieg zählt für beide Jäger.
+4333|BEIDE KÖPFE FALLEN
+4334|DER SCHLUND HUNGERT WEITER
+4335|Sie hält nicht an, um zu schlafen. Ihr auch nicht.
+4336|Eine Kolonne gepanzerter Schemen, die seit dem Ende des alten Kriegs die Grenzstraße entlangzieht – ohne Rast, ohne Ziel. An einem einzigen Tag ist sie nicht zu bezwingen. Bring einen Verbündeten mit und lauft sie in zweien in Grund und Boden.
+4337|Zwei Jäger: zusammen 12.000 Schritte in 48 h
+4338|Tu dich mit einem anderen Jäger zusammen. Geht innerhalb von 48 Stunden, nachdem dein Verbündeter dabei ist, zusammen 12.000 bestätigte Schritte – haltet länger durch als die Kolonne, die nie ruht. Der Sieg zählt für beide Jäger.
+4339|DER MARSCH ENDET
+4340|DIE KOLONNE MARSCHIERT WEITER
+4341|Wo er wartet, treffen sich drei Straßen. Nehmt jeder eine.
+4342|Er schläft, wo drei Straßen sich treffen, und erwacht, sobald jemand eine davon betritt. Welche Straße du auch nimmst, er läuft die beiden anderen. Komm mit zwei Verbündeten, nehmt jeder eine Straße und lasst ihm keinen Ausweg.
+4343|Drei Jäger: zusammen 9.000 Schritte in 24 h
+4344|Ruf ZWEI Verbündete. Legt innerhalb von 24 Stunden, nachdem eure Gruppe vollständig ist, zu dritt 9.000 bestätigte Schritte zurück. Der Sieg zählt für alle drei Jäger.
+4345|DIE KREUZUNG IST FREI
+4346|DER HUND JAGT WEITER
+4347|Er hetzt alles, was rennt. Also hört auf zu rennen – und haltet zusammen länger durch.
+4348|Ein langes, geducktes Wesen, das für die Hetzjagd lebt: Es sprintet nie, es ermüdet nie, es kommt einfach immer näher, bis die Beute fällt. Einen einzelnen Jäger zermürbt es. Zwei, die sich vorn abwechseln und nie aus dem Tritt geraten, zermürben stattdessen das Wesen.
+4349|Zwei Jäger: zusammen 8.000 Schritte in 24 h
+4350|Tu dich mit einem anderen Jäger zusammen. Legt innerhalb von 24 Stunden, nachdem dein Verbündeter dabei ist, zusammen 8.000 bestätigte Schritte zurück – bleibt in Bewegung, bleibt vor ihm und hetzt das Grauen, bis es fällt. Der Sieg zählt für beide Jäger.
+4351|DAS GRAUEN IST GESTELLT
+4352|DAS GRAUEN LÄUFT WEITER
+4353|Am Ende der letzten Treppe wartet eine Krone. Steigt hinauf und nehmt sie.
+4354|Er steigt nicht herab. Kein einziges Mal ist er heruntergekommen. Der Hohle Monarch hält seinen Thron am Ende einer endlosen Treppe und lässt den Aufstieg alle aussieben, die ihn erreichen wollen. Steigt zusammen hinauf – Stockwerk um Stockwerk –, bis ihr auf Höhe der Krone steht, und reißt sie herunter.
+4355|Zwei Jäger: zusammen 14 Stockwerke in 24 h
+4356|DER THRON IST GENOMMEN
+4357|DER THRON BEHÄLT SEINEN KÖNIG
+4358|Zwei Wächter, zwei Wege. Geht weiter als sie UND steigt höher – zusammen.
+4359|Sie sollten die Straße unten und die Treppe oben bewachen und verhungerten auf ihrem Posten, bis nur noch das Wachen übrig war. Ein einziger Weg an ihnen vorbei reicht nie: Die Strecke muss gegangen UND die Treppe gestiegen werden. Zwei Jäger, die sich Strecke und Anstieg teilen, lassen den Hageren Wächtern nichts mehr zu bewachen.
+4360|Zwei Jäger: 8.000 Schritte UND 6 Stockwerke in 24 h
+4361|Tu dich mit einem anderen Jäger zusammen. Legt innerhalb von 24 Stunden, nachdem dein Verbündeter dabei ist, zusammen 8.000 bestätigte Schritte zurück UND steigt 6 bestätigte Stockwerke. BEIDES muss erreicht sein, um die Wächter zu besiegen – teilt euch Straße und Treppe auf, wie ihr wollt. Der Sieg zählt für beide Jäger.
+4362|DIE WÄCHTER FALLEN
+4363|DIE WÄCHTER STEHEN NOCH
+4364|Eine Stimme geht, eine Stimme steigt. Bringt beide zum Schweigen, und das Lied endet.
+4365|Er singt mit zwei Stimmen, die sich nie begegnen – eine schreitet durch das lange, flache Dunkel, eine windet sich die endlose Treppe hinauf. Antwortet ihr nur der einen, singt die andere lauter. Holt die erste zu Fuß ein UND die zweite auf der Treppe, zusammen, und der Zerrissene Chor verstummt endlich.
+4366|Zwei Jäger: 11.000 Schritte UND 8 Stockwerke in 24 h
+4367|Tu dich mit einem anderen Jäger zusammen. Legt innerhalb von 24 Stunden, nachdem dein Verbündeter dabei ist, zusammen 11.000 bestätigte Schritte zurück UND steigt 8 bestätigte Stockwerke. BEIDE Ziele müssen erreicht sein. Der Sieg zählt für beide Jäger.
+4368|DER CHOR IST VERSTUMMT
+4369|DER CHOR SINGT WEITER
+4370|Drei Tore, ein Wachposten. Alle auf einmal kann er nicht halten.
+4371|Er steht, wo sich drei Tore in dasselbe Dunkel öffnen, und noch nie kam jemand an ihm vorbei, weil er immer nur ein Tor auf einmal bewachen musste. Drei Jäger, drei Tore, alle zugleich, und der Wachposten muss sich entscheiden.
+4372|Drei Jäger: zusammen 16.500 Schritte in 24 h
+4373|Ruf ZWEI Verbündete. Legt innerhalb von 24 Stunden, nachdem eure Gruppe vollständig ist, zu dritt 16.500 bestätigte Schritte zurück. Der Sieg zählt für alle drei Jäger.
+4374|DER WACHPOSTEN IST GEBLENDET
+4375|DER WACHPOSTEN WACHT WEITER
+4376|Ein Titan, in zwei Hälften gespalten. Jede geht auf einen anderen Horizont zu.
+4377|Lange bevor sich die Tore öffneten, spaltete etwas einen Titanen genau in der Mitte – und beide Hälften gingen weiter. Getrennt ziehen sie dahin, eine zermürbt die Straßen, eine die Treppen, und der Boden dazwischen heilt nie. Kein Jäger bringt einen halben Titanen zu Fall. Bring einen Partner mit, nehmt jeder einen Horizont und schließt die Wunde in zwei Tagen.
+4378|Zwei Jäger: 28.000 Schritte UND 16 Stockwerke in 48 h
+4379|Tu dich mit einem anderen Jäger zusammen. Legt innerhalb von 48 Stunden, nachdem dein Verbündeter dabei ist, zusammen 28.000 bestätigte Schritte zurück UND steigt 16 bestätigte Stockwerke. BEIDE Ziele müssen erreicht sein. Der Sieg zählt für beide Jäger.
+4380|DIE WUNDE IST GESCHLOSSEN
+4381|DIE HÄLFTEN GEHEN WEITER
+4382|Drei Riesen, ein Körper. Haltet mit allen dreien Schritt.
+4383|Drei Riesen wurden in einen Körper gebunden, um das letzte Tor geschlossen zu halten. Darin geht jeder noch immer seinen eigenen Weg, und kein einzelner Jäger hält mit allen dreien Schritt. Bring zwei Verbündete mit, haltet Schritt um Schritt mit, und er bricht auseinander.
+4384|Drei Jäger: zusammen 21.000 Schritte in 24 h
+4385|Ruf ZWEI Verbündete. Legt innerhalb von 24 Stunden, nachdem eure Gruppe vollständig ist, zu dritt 21.000 bestätigte Schritte zurück. Der Sieg zählt für alle drei Jäger.
+4386|DER KOLOSS BRICHT AUSEINANDER
+4387|DER KOLOSS STEHT NOCH
+4388|Zwei Riesen unter einem Joch. Keiner bewegt sich, wenn nicht beide gehen.
+4389|Zwei Riesen teilen sich ein eisernes Joch. Jeder geht seine eigene Straße, und keiner bewegt sich, wenn es nicht beide tun.
+4390|Zwei Jäger: je 7.000 Schritte in 24 h
+4391|Jeder von euch geht innerhalb von 24 Stunden 7.000 bestätigte Schritte. Überzählige Schritte des einen zählen nicht für den anderen. Der Sieg zählt für beide Jäger.
+4392|DAS JOCH ZERBRICHT
+4393|DAS JOCH HÄLT
+4394|Zwei Kletterer an einer Kette. Keiner steigt allein.
+4395|Zwei geflügelte Kletterer teilen sich eine Kette. Jeder steigt seine eigene Treppe hinauf, und keiner steigt, wenn es nicht beide tun.
+4396|Zwei Jäger: je 8 Stockwerke in 24 h
+4397|Jeder von euch steigt innerhalb von 24 Stunden 8 bestätigte Stockwerke. Überzählige Stockwerke des einen zählen nicht für den anderen. Der Sieg zählt für beide Jäger.
+4398|DIE KETTE REISST
+4399|DIE KETTE HÄLT
+4400|Drei Throne, ein Hunger. Es braucht drei Jäger, um ihn auszuhungern.
+4401|In der Tiefe halten drei gekrönte Schemen Hof, und ihr Hunger ist dreifach: Welche Straße ein Jäger auch nimmt, zwei Throne behalten die anderen im Blick. Kein Paar hat sie je gestürzt. Bringt einen Dritten mit – teilt den Blick des Hofs durch drei – und zieht ihnen Schritt für Schritt das Reich unter den Füßen weg.
+4402|Drei Jäger: zusammen 12.000 Schritte in 24 h
+4403|Ruf ZWEI Verbündete. Legt innerhalb von 24 Stunden, nachdem eure Gruppe vollständig ist, zu dritt 12.000 bestätigte Schritte zurück. Der Sieg zählt für alle drei Jäger.
+4404|DER HOF IST GESTÜRZT
+4405|DER HOF HERRSCHT WEITER
+4406|Die Kolonie hat nie geschlafen. Ihr König ist nie gefallen.
+4407|Tief unter dem Tor arbeitet die Kolonie ohne Ende – eine Million Beine, kein Morgen, keine Rast, und auf ihrem Thron ein König in violettem Chitin, der nie die Augen geschlossen hat. Sein Schwarm ist nicht zu überzählen, sein Hof nicht zu überarbeiten. Nur zwei Jäger bleiben sein blinder Fleck: Marschiert am Tag mehr als die Kolonie und tut dann das Eine, was der König nicht kann – schlaft, wirklich, und wacht stärker auf als der Schwarm.
+4408|Zwei Jäger: 51.000 Schritte + 43,5 h Schlaf in 72 h
+4409|Tu dich mit einem anderen Jäger zusammen. Geht innerhalb von 72 Stunden, nachdem dein Verbündeter dabei ist, zusammen 51.000 bestätigte Schritte UND sammelt 43,5 Stunden bestätigten Schlaf – das sind für jeden von euch 8.500 Schritte und eine Nacht von 7 h 15 min, drei Tage lang, jeden Tag. Der Sieg zählt für beide Jäger.
+4410|DIE KOLONIE KNIET
+4411|DER KÖNIG SCHLÄFT NIE
+4412|Zwei Könige, Handgelenk an Handgelenk gekettet. Keiner kann den anderen mitziehen.
+4413|Zwei Könige wurden Handgelenk an Handgelenk gekettet, für einen Krieg, den keiner verlieren wollte. Keiner kann den anderen zu Fall bringen. Jeder von euch bringt seinen eigenen zu Fall.
+4414|Zwei Jäger: je 8.500 Schritte in 24 h
+4415|Jeder von euch geht innerhalb von 24 Stunden 8.500 bestätigte Schritte. Überzählige Schritte des einen zählen nicht für den anderen. Der Sieg zählt für beide Jäger.
+4416|BEIDE KRONEN FALLEN
+4417|DIE KÖNIGE STEHEN NOCH
+4418|In der Mitte gespalten. Jede Hälfte steigt auf eigenen Flügeln.
+4419|Etwas spaltete ihn in der Mitte, und jede Hälfte steigt noch immer auf eigenen Flügeln. Jeder von euch holt eine Hälfte Stufe für Stufe herunter.
+4420|Zwei Jäger: je 10 Stockwerke in 24 h
+4421|Jeder von euch steigt innerhalb von 24 Stunden 10 bestätigte Stockwerke. Überzählige Stockwerke des einen zählen nicht für den anderen. Der Sieg zählt für beide Jäger.
+4422|BEIDE HÄLFTEN FALLEN
+4423|ER STEIGT WEITER
+4424|Ein Gott, der grinst, weil er dich schon gezählt hat.
+4425|Stell eine Gruppe aus vier bis sechs Jägern zusammen. Legt innerhalb von 80 Stunden, nachdem die Gruppe steht, zusammen 200.000 bestätigte Schritte zurück UND steigt 200 bestätigte Stockwerke – das Ziel schrumpft nie, in einer kleineren Gruppe trägt also jeder mehr. Der Sieg zählt für jeden Jäger, der am Ende dabei ist, und der Gott gibt vielleicht eine seiner drei mythischen Waffen her.
+4426|DAS GRINSEN FÄLLT
+4427|ER HAT IMMER GELÄCHELT
+4428|Die Jagd hat nie begonnen – {0} Seelen zurück.
+4429|RAID · {0}–{1} JÄGER
+4430|TRIO · 3 JÄGER
+4431|KOOP · 2 JÄGER
+4432|Gruppe gefunden – die Jagd läuft.
+4433|Genug Jäger stehen in der Warteschlange – gleich steht deine Gruppe.
+4434|Du bist der Erste in der Warteschlange. Sobald ein anderer Jäger dazukommt, seid ihr ein Team.
+4435|{0} Jäger in der Warteschlange · {1} nötig.
+4436|IN DER RAID-WARTESCHLANGE
+4437|in der Warteschlange
+4438|Du kannst die App schließen – wir melden uns, sobald deine Gruppe steht.
+4439|WARTESCHLANGE VERLASSEN
+4440|{0} ist gefallen!
+4441|Deine Koop-Jagd ist gewonnen{0}
+4442|– +{0} Seelen{1}
+4443|Besiegt von {0}
+4444|Deine Koop-Jagd hat nicht gereicht. Sammle deinen Verbündeten und ruf noch einmal.
+4445|Rufe an Jäger gesendet: {0}{2}.
+4446|· {0} konnte nicht gerufen werden
+4447|{0}{1} max. – tippe einen an, um zu tauschen.
+4448|Mit {0} von {1} Jägern starten? Das Ziel schrumpft nie – in einer kleineren Gruppe trägt jeder mehr.
+4449|Du: {0}
+4450|Diese Jagd verlassen? Sie endet auch für {0}, und der bisherige Fortschritt geht verloren.
+4451|Du hast die Gruppe verlassen. Die Jagd geht ohne dich weiter.
+4452|Koop, {0}{1} für deine Antwort
+4453|Die Zeit ist um
+4454|Koop geht nur mit einem Freund, der deine Anfrage angenommen hat.
+4455|Mit diesem Jäger läuft schon eine Jagd.
+4456|Wähle einen Freund, nicht dich selbst.
+4457|Der Rang dieses Jägers reicht für diese Jagd nicht{0}
+4458|Du brauchst {0}, um zu dieser Jagd zu rufen.
+4459|Server nicht erreichbar. Prüf deine Verbindung.
+4460|Deine Sitzung ist abgelaufen. Melde dich wieder an.
+4461|Zu schnell, versuch es gleich noch einmal.
+4462|Nicht genug Seelen – die Gebühr für diese Jagd beträgt {0}.
+4463|Der Grinsende Gott antwortet nur Mitgliedern.
+4464|Jeder Jäger in diesem Raid muss Mitglied sein – wähle einen Verbündeten mit Mitgliedschaft.
+4465|Du bist schon in einem Raid. Immer nur ein Raid auf einmal.
+4466|Dieser Jäger braucht für diesen Boss das neueste Update.
+4467|Einer dieser Jäger ist schon in einem Raid.
+4468|Dein iPhone hat aus den letzten 7 Nächten keinen Schlaf in Apple Health. Bei diesem Boss zählt Schlaf.
+4469|Dieser Jäger hat aus den letzten 7 Nächten keinen Schlaf in Apple Health. Bei diesem Boss zählt Schlaf.
+4470|Etwas ist schiefgelaufen. Versuch es noch einmal.
+4471|LIVE
+4472|WARTET
+4473|Deine Jagden auf diesen Boss
+4474|Letztes Mal hat die Jagd nicht gereicht – das Ziel war nicht erreicht, als das Zeitfenster schloss. Ruf noch einmal.
+4475|Diese Jagd endete, bevor sie begann. Sende einen neuen Ruf.
+4476|Diese Jagd wurde abgesagt. Sende einen neuen Ruf, um es noch einmal zu versuchen.
+4477|Unter einer vollen Gruppe von {0} kennt der Grinsende Gott keine Gnade – hol alle {1} Verbündeten dazu, wenn du kannst. Das Ziel schrumpft nie.
+4478|Gebühr: je {0} Seelen · jeder Jäger verdient {1} Seelen {2}.
+4479|Jeder Jäger verdient {0} Seelen {1}.
+4480|ERREICHE RANG {0}, UM ZU RUFEN
+4481|Für diese Jagd musst du Rang {0} haben. Steig weiter auf.
+4482|ES FEHLEN {0} SEELEN
+4483|STELL DEINE GRUPPE ZUSAMMEN
+4484|HOL ZWEI JÄGER DAZU
+4485|HOL EINEN JÄGER DAZU
+4486|GRUPPE FINDEN
+4487|Keine volle Gruppe? Stell dich an, dann bringen wir dich mit anderen Jägern zusammen.
+4488|je {0} · {1} h · {2}
+4489|Schritte + {0} Stockwerke · zusammen · {1} h · {2}
+4490|Schritte + {0} Schlaf · zusammen · {1} h · {2}
+4491|{0} zusammen · {1} h · {2}
+4492|{0} ist in der Gruppe
+4493|Warten, bis {0} annimmt
+4494|Du bist in der Gruppe
+4495|Noch gesuchte Jäger: {0} …
+4496|RUF ABBRECHEN
+4497|MIT {0} STARTEN
+4498|GRUPPE VERLASSEN
+4499|Warten auf die Antwort deiner eingeladenen Verbündeten – danach füllt die Raid-Suche die freien Plätze.
+4500|Die Raid-Suche füllt deine Gruppe. Die Jagd beginnt um {0}{1}
+4501|– oder wenn du sie startest.
+4502|Die Gruppe ist voll – die Jagd beginnt, sobald alle geantwortet haben.
+4503|GRUPPE {0}/{1}
+4504|{0} hat geantwortet
+4505|Du hast den Ruf angenommen
+4506|Die Jagd über {0} Stunden beginnt, sobald die ganze Gruppe da ist.
+4507|Die Jagd über {0} Stunden beginnt, sobald {1} da ist.
+4508|Ruf zu einer Koop-Jagd von {0}: {1}, Rang {2}.
+4509|{0} ruft dich
+4510|Verbündeter der Gilde
+4511|Kämpf mit mir gegen
+4512|Der Pakt
+4513|h, sobald die ganze Gruppe geantwortet hat
+4514|h, sobald du dabei bist
+4515|Dir fehlen {0} Seelen, um zu antworten – die Gebühr beträgt {1}.
+4516|Die Jagd über {0} Stunden beginnt, sobald die ganze Gruppe geantwortet hat.
+4517|Die Jagd über {0} Stunden beginnt, sobald du annimmst.
+4518|Gebühr: {0} Seelen.
+4519|Bei der Jagd mitmachen
+4520|Sammelt euch bei mir
+4521|Weiter so
+4522|Bringen wir es zu Ende
+4523|Aktualisier deine App
+4524|Gut gespielt
+4525|Viel Glück
+4526|{0} jagen mit dir
+4527|Deine Gruppe
+4528|traf mit
+4529|RAID · RANG {0}
+4530|KOOP-JAGD · TOR RANG {0}
+4531|Noch nichts gesammelt
+4532|Er bricht – bringt es zu Ende
+4533|Er wankt
+4534|Auf der Jagd
+4535|/ {0} Stockwerke zusammen{1}
+4536|✓ GESCHAFFT
+4537|/ {0} Schlaf zusammen{1}
+4538|Paktserie
+4539|Jagt gerade
+4540|{0} % · max
+4541|{0} geschlafen
+4542|Pro Jäger zählen höchstens
+4543|{0} gesammelt
+4544|Automatisch abgeglichen, solange das hier offen ist: {0}. Tippe auf ZUSCHLAGEN, um der Bestie selbst zu geben, was du gesammelt hast ({1}).
+4545|✦ Sammeln
+4546|App aktualisieren
+4547|JAGD VERLASSEN
+4548|Der Pakt von {0} wartet auf dich. Antworte unter „Die Pakte“.
+4549|Warten, bis {0} annimmt.
+4550|Du hast diese Jagd schon mit {0}.
+4551|Noch keine Jäger. Füg zuerst im Tab „Freunde“ jemanden hinzu.
+4552|Mitglied
+4553|Nur für Mitglieder
+4554|Braucht {0}
+4555|Jeder Jäger, den du wählst, bekommt einen eigenen Ruf. Wer antwortet, startet eine Jagd mit dir.
+4556|Wähle mindestens {0}, um zu rufen.
+4557|Eine volle Gruppe von {0}{1} ist viel sicherer – freie Plätze: {2}.
+4558|{0} JÄGER RUFEN
+4559|ZUR JAGD RUFEN
+4560|DIE GRUPPE RUFEN
+4561|RUFEN UND AUFFÜLLEN
+4562|Mit {0}{1} startet die Gruppe – die Raid-Suche füllt die übrigen Plätze ({2}).
+4563|Raid nur für Mitglieder – nur Mitglieder von Awakened können diesen Ruf annehmen. Abgedunkelte Jäger sind noch keine Mitglieder und brauchen dafür ein Abo.
+4564|ZURÜCK
+4565|Warten auf {0}
+4566|nächstes Ende {0}
+4567|Keine aktiven Pakte
+4568|Du trittst bei …
+4569|Beitritt {0}{1}/{2} …
+4570|Jagd angenommen – das Rudel gehört dir.
+4571|{0} Jagden angenommen – die Rudel gehören dir.
+4572|{0} angenommen – nicht genug Seelen für den Rest.
+4573|{0} von {1} angenommen{2}{3}
+4574|– zu schnell für den Rest, versuch es gleich noch einmal.
+4575|Beitritt zu diesen Jagden nicht möglich. Versuch es noch einmal.
+4576|Dein Verbündeter
+4577|{0} ruft dich zu einer Koop-Jagd gegen @A{1}. Tippe, um zu antworten.
+4578|Schließen
+4579|Koop-Rufe
+4580|ruft dich zur Jagd
+4581|Alle {0} annehmen
+4582|Antworten
+4583|Wird angenommen …
+4584|Annehmen {0}{1}/{2} …
+4585|{0} von {1} angenommen{2} – der Rest war nicht erreichbar.
+4586|Annehmen gerade nicht möglich. Versuch es im Tab „Freunde“ noch einmal.
+4587|{0} möchte deiner Gilde beitreten. Tippe, um die Anfrage zu sehen.
+4588|Gildenanfrage
+4589|Nimm an, um zusammen zu jagen
+4590|+ {0} weitere
+4591|möchten beitreten
+4592|Beendet
+4593|AUTO-RAID
+4594|AUTO · {0} TAGE
+4595|{0} und {1} weitere
+4596|Koop-Boss
+4597|Stockwerke zusammen
+4598|Schlaf zusammen
+4599|{0}, laufende Koop-Jagd gegen @A{1}. Tippe zum Öffnen.
+4600|{0}{1}{2} · {3} h Zeit
+4601|Pakt annehmen
+4602|Warten, bis
+4603|annimmt
+4604|Pakt gesendet
+4605|Pakt gesendet, warten, bis {0} annimmt.
+4606|Aktiv
+4607|{0} aktiv
+4608|{0} offen
+4609|Antwort läuft …
+4610|Antworten {0}{1}/{2} …
+4611|Zu schnell. Versuch es gleich noch einmal.
+4612|Nicht genug Seelen. Die Gebühr für diese Jagd beträgt {0}.
+4613|Du hast diese Jagd schon mit einem dieser Jäger.
+4614|Du bist schon in einem Raid. Immer nur ein Raid auf einmal.
+4615|Du hast schon angenommen. Jetzt fehlt noch der Rest der Gruppe.
+4616|Dieser Pakt ist vorbei.
+4617|Keine Verbindung. Versuch es noch einmal.
+4618|Beitritt zu dieser Jagd nicht möglich. Versuch es noch einmal.
+4619|Noch keine Jagden
+4620|gewonnen
+4621|{0} verloren
+4622|MVP ist, wer zur Jagd
+4623|am meisten beiträgt
+4624|Gewinn als MVP, und jeder Jäger, den du getragen hast, bringt
+4625|+1 % Seelen
+4626|+1 % Reliktglück
+4627|– trag alle vier in einem Raid zu fünft und hol dir
+4628|Laden fehlgeschlagen
+4629|Jagden nicht erreichbar. Prüf deine Verbindung – neuer Versuch …
+4630|Jetzt noch einmal
+4631|{0}–{1} Jäger
+4632|{0} · Zeitfenster {1}
+4633|{0} – Raid öffnen
+4634|Der Hof ist leer. Neue Raids werden vorbereitet.
+4635|DUNGEON RANG E
+4636|DUNGEON RANG D
+4637|DUNGEON RANG C
+4638|DUNGEON RANG B
+4639|DUNGEON RANG A
+4640|DUNGEON RANG S
+4641|FESTTAGSTOR
+4642|Öffnet an Festtagen
+4643|Festtagstor – öffnet bei Saison-Events
+4644|Den Raid betreten – Der Grinsende Gott
+4645|Bald verfügbar
+4646|Raid gegen den Grinsenden Gott – bald verfügbar
+4647|Raid nur für Mitglieder – tippe für Premium
+4648|Dungeon Rang {0} betreten – für heute sind alle Bosse besiegt
+4649|Dungeon Rang {0} betreten
+4650|Dungeon Rang {0}, gesperrt. Erreiche Rang {1} zum Freischalten.
+4651|Zu {0} im Tor Rang {1}
+4652|Tor Rang {0} – gesperrt
+4653|Öffnet ab Rang {0}.
+4654|Erreiche Rang {0} zum Freischalten
+4655|Dieses Tor öffnet nur bei Saison-Events – schau um die Festtage wieder vorbei.
+4656|Das Festtagstor öffnet nur bei Saison-Events – schau um die Festtage wieder vorbei.
+4657|Hinter dem Siegel regt es sich – dieser Raid kommt bald.
+4658|Der Grinsende Gott regt sich hinter dem Siegel – dieser Raid kommt bald.
+4659|„{0}“ hat sich selbst besiegelt – bestätigt von Apple Health.
+4660|Ganz ohne Tippen. Du hast es in der echten Welt getan, und das System hat geantwortet.
+4661|Hol dir Premium – behalte Awakened für immer
+4662|Tag {0} {1}
+4663|heute verdient
+4664|HEUTE NOCH
+4665|Wert steigt auf
+4666|BONUS +{0} XP
+4667|Bilanz von {0} ansehen
+4668|{0} · +{1} XP
+4669|Version {0}
+4670|Letzte Woche
+4671|Die erste am Morgen
+4672|Die erste des Tages
+4673|Zugeteilt
+4674|Paktflammen
+4675|brennen
+4676|Dein zugeteilter Jagdpartner.
+4677|Im Duo mit {0}.
+4678|Geht heute beide, dann entzündet sich eure Flamme.
+4679|Füg einen Freund hinzu.
+4680|Oder jag weiter Bosse. Aktive Jäger bekommen einen Partner.
+4681|Geh heute. Jeder Freund, der auch geht, entzündet wieder eine.
+4682|Deine Flamme ist erloschen.
+4683|Alle {0} Flammen sind erloschen.
+4684|Deine anderen Flammen ({0}) sind erloschen.
+4685|+{0} weitere
+4686|Sitzend
+4687|Gesund
+4688|Welt {0}
+4689|Deine Schritte und die Welt
+4690|Verbinde Apple Health, um zu sehen, wo du stehst.
+4691|{0} von 3 Tagen
+4692|Dein Schnitt erscheint nach 3 Tagen mit Schritten.
+4693|am Tag
+4694|erreicht den Weltdurchschnitt.
+4695|der Weltdurchschnitt
+4696|Das meiste Wachstumshormon wird im Tiefschlaf ausgeschüttet.
+4697|Tiefschlaf kommt früh in der Nacht. Wer die Nacht verkürzt, verkürzt die wichtigste Reparaturzeit des Körpers.
+4698|Nährstoffe
+4699|Omega-3 auf Rezept senkte Herzereignisse bei Risikopatienten um 25 %.
+4700|Bei 8.179 Hochrisikopatienten unter Statinen senkten 4 g gereinigtes EPA am Tag schwere Herzereignisse um 25 %.
+4701|Gehen
+4702|Je 1.000 Schritte mehr am Tag: 15 % geringeres Sterberisiko.
+4703|In einer Studie mit über 226.000 Menschen begann der Nutzen bei etwa 4.000 Schritten am Tag.
+4704|Herz
+4705|Herzkrankheiten und Schlaganfälle töten in den USA alle 34 Sekunden einen Menschen.
+4706|Herzkrankheiten sind in den USA bei Männern und Frauen die häufigste Todesursache.
+4707|Rauchen
+4708|Raucher verlieren im Schnitt mindestens 10 Lebensjahre.
+4709|Wer vor 40 aufhört, vermeidet etwa 90 % dieses zusätzlichen Sterberisikos. Aufhören bringt in jedem Alter noch Jahre.
+4710|Vitamin D
+4711|Etwa 4 von 10 Erwachsenen in den USA haben zu wenig Vitamin D.
+4712|Bei Menschen mit dunklerer Haut und bei allen, die selten draußen sind, ist der Anteil höher.
+4713|Ab 30 verlieren Erwachsene in jedem Jahrzehnt 3–8 % ihrer Muskeln.
+4714|Krafttraining ist in jedem Alter der direkteste Weg, sie zu behalten.
+4715|Frauen
+4716|Frauen brauchen mehr als doppelt so viel Eisen wie Männer.
+4717|18 mg am Tag von 19 bis 50, bei Männern sind es 8 mg. In der Schwangerschaft steigt der Bedarf auf 27 mg.
+4718|Nächte mit fünf Stunden senkten das Testosteron in einer Woche um 10–15 %.
+4719|Junge Männer schliefen eine Woche lang 5 Stunden pro Nacht. Ihr Testosteron am Tag sank um 10 bis 15 %.
+4720|4 g Omega-3 am Tag können Triglyceride um 20–30 % senken.
+4721|Das ist die verschriebene Dosis bei hohen Triglyceriden, bei sehr hohen Werten sinken sie noch mehr. Frag zuerst einen Arzt.
+4722|Der Nutzen von Schritten flacht bei 8.000–10.000 ab.
+4723|Das gilt für Erwachsene unter 60. Über 60 flacht er bei etwa 6.000 bis 8.000 am Tag ab.
+4724|Fast die Hälfte der Erwachsenen in den USA hat Bluthochdruck.
+4725|Weniger als 1 von 4 davon hat ihn im Griff, und viele wissen nicht, dass sie ihn haben.
+4726|Eine schlaflose Nacht senkte den Muskelaufbau um 18 %.
+4727|Nach einer Nacht ohne Schlaf sank die Muskelproteinsynthese um 18 %, und das Cortisol stieg um 21 %.
+4728|Etwa 9 von 10 Menschen in den USA essen weniger Fisch als empfohlen.
+4729|Empfohlen werden dort etwa 230 g pro Woche, rund zwei Portionen, wegen der Omega-3-Fette. Lachs, Sardinen und Forelle enthalten am meisten.
+4730|Eine Zigarette am Tag bringt etwa das halbe Herzrisiko von 20.
+4731|Männer mit einer am Tag hatten 46 % des zusätzlichen Herzrisikos einer Schachtel am Tag. Weniger rauchen ist nicht aufhören.
+4732|Im Winter bildet die Haut in der Sonne des Nordens fast kein Vitamin D.
+4733|In Boston bildete die Haut von November bis Februar kein Vitamin D. Essen oder ein Präparat füllt die Lücke.
+4734|6+ Stockwerke am Tag: 16–23 % weniger Herzkrankheiten.
+4735|Unter 458.860 Erwachsenen hatten tägliche Treppensteiger weniger Herzkrankheiten und Schlaganfälle als Menschen, die keine Treppen nahmen.
+4736|Eine Stunde Krafttraining pro Woche geht mit einem längeren Leben einher.
+4737|30 bis 60 Minuten Krafttraining pro Woche gingen mit einem 10–20 % geringeren Sterberisiko einher.
+4738|Fast 1 von 3 Frauen zwischen 15 und 49 hat Blutarmut.
+4739|Weltweit. Die Hauptursache ist Eisenmangel: Müdigkeit, Schwäche und Atemnot.
+4740|Unter 6 Stunden Schlaf: 4× höheres Risiko für eine Erkältung.
+4741|Menschen, denen man ein Erkältungsvirus gab, erkrankten viel häufiger, wenn sie unter 6 Stunden pro Nacht schliefen.
+4742|Zink, ab Beginn einer Erkältung genommen, kann sie um 2 Tage verkürzen.
+4743|Die Belege sind schwach, die Ergebnisse schwanken also. Zink beugte Erkältungen nicht vor und kann auf den Magen schlagen.
+4744|Schlechte Fitness ging mit höherem Sterberisiko einher als Rauchen.
+4745|Bei 122.007 Tests auf dem Laufband hatte das am wenigsten fitte Viertel das 5-fache Sterberisiko der Spitzengruppe.
+4746|Kurze Spaziergänge alle 20–30 Minuten senken den Blutzucker.
+4747|Wer das Sitzen mit 2 bis 5 Minuten leichtem Gehen unterbrach, senkte Blutzucker und Insulin nach dem Essen.
+4748|Rauchen macht Herzkrankheiten und Schlaganfälle 2–4-mal so wahrscheinlich.
+4749|Es schädigt die Innenwand der Blutgefäße, lässt Blut leichter gerinnen und erhöht den Blutdruck.
+4750|Dunklere Haut bildet bei gleicher Sonne weniger Vitamin D.
+4751|Melanin schirmt die Haut ab, deshalb braucht sie mehr Zeit in der Sonne für dieselbe Menge.
+4752|Zwei kurze Nächte ließen das Hungerhormon um 28 % steigen.
+4753|Nach zwei Nächten mit 4 Stunden stieg Ghrelin um 28 %, Leptin sank um 18 %, und der Hunger stieg um 24 %.
+4754|Etwa 1 von 6 Menschen weltweit bekommt zu wenig Zink.
+4755|Zink hält Immunsystem, Wundheilung, Geschmack und Geruch in Gang. Austern, Rindfleisch, Krabben und Bohnen enthalten viel davon.
+4756|Zügiges Gehen: 24 % geringeres Risiko, früh zu sterben.
+4757|Verglichen mit langsamen Gehern ging ein mittleres Tempo mit 20 % geringerem Risiko einher und ein zügiges mit 24 %.
+4758|Ein Ruhepuls über 90 ging mit dem dreifachen Sterberisiko einher.
+4759|Männer mit einem Ruhepuls über 90 hatten über 16 Jahre das 3-fache Sterberisiko von Männern mit 50 oder weniger.
+4760|Griffkraft sagt viel über die Lebensdauer aus.
+4761|Je 5 kg weniger Griffkraft gingen mit einem 16 % höheren Sterberisiko einher.
+4762|Frauen können nach der Menopause bis zu 20 % ihrer Knochendichte verlieren.
+4763|Das meiste davon in den ersten 5 bis 7 Jahren. Krafttraining, Calcium und Vitamin D bremsen den Verlust.
+4764|Dein Gehirn räumt seinen Abfall vor allem im Schlaf weg.
+4765|Im Schlaf weiten sich die Räume zwischen den Hirnzellen um etwa 60 %, und Abfallstoffe fließen schneller ab.
+4766|Mehr Zink ist nicht besser: Die Obergrenze für Erwachsene liegt in den USA bei 40 mg am Tag.
+4767|Zu viel über Wochen kann zu Kupfermangel führen. Erwachsene brauchen 8 mg (Frauen) bis 11 mg (Männer).
+4768|1–2 Jahre nach dem Aufhören sinkt das Herzinfarktrisiko stark.
+4769|Innerhalb von 3 bis 6 Jahren halbiert sich das zusätzliche Risiko für Herzkrankheiten.
+4770|Mit Vitamin D nimmt dein Körper Calcium auf.
+4771|Ohne genug davon können Knochen weich werden. Erwachsene brauchen 600 IE am Tag, ab 70 sind es 800 IE.
+4772|Bei 4.840 Erwachsenen in den USA gingen 8.000 Schritte am Tag mit 51 % geringerem Risiko einher als 4.000, und 12.000 mit 65 % geringerem.
+4773|10 Punkte weniger Blutdruck senken das Schlaganfallrisiko um 27 %.
+4774|In 123 Studien mit 613.815 Menschen senkten je 10 mmHg weniger beim oberen Wert schwere Herzereignisse um 20 %.
+4775|Erwachsene brauchen mindestens 7 Stunden Schlaf pro Nacht.
+4776|Etwa 1 von 3 Erwachsenen in den USA bekommt weniger. Kurzer Schlaf geht mit Gewichtszunahme, Diabetes und Herzkrankheiten einher.
+4777|Viele ältere Erwachsene haben wenig Vitamin B12.
+4778|Je nach Messung haben 3 % bis 43 % der älteren Erwachsenen zu wenig. Mit dem Alter wird B12 schlechter aufgenommen.
+4779|Krafttraining baut Knochen auf, nicht nur Muskeln.
+4780|Schweres Training unter Aufsicht erhöhte die Knochendichte bei Frauen mit geringer Knochenmasse.
+4781|Frauen über 50 brauchen 1.200 mg Calcium am Tag.
+4782|Das sind 200 mg mehr als vor 50, um die Knochen zu schützen, wenn das Östrogen sinkt.
+4783|Verglichen mit gar keiner Bewegung. Schon die Hälfte ging mit einem 18 % geringeren Risiko einher.
+4784|Wer 4–5 Stunden schläft, vervierfacht sein Unfallrisiko.
+4785|Fahrer, die 4 bis 5 Stunden geschlafen hatten, bauten über 4-mal so oft Unfälle wie Fahrer mit 7 oder mehr.
+4786|Etwa die Hälfte der Menschen in den USA bekam zu wenig Magnesium aus dem Essen.
+4787|48 % in einer nationalen Erhebung (2005–2006). Nüsse, Samen, Bohnen, Blattgemüse und Vollkorn enthalten viel davon.
+4788|Rauchen hängt mit etwa 80 % der Todesfälle durch Lungenkrebs zusammen.
+4789|Tägliches Vitamin D senkte das Risiko für Erkältungen und Atemwegsinfekte.
+4790|In 43 Studien mit 48.000 Menschen senkten tägliche Dosen das Risiko um etwa 22 %. Große Monatsdosen brachten wenig.
+4791|Menschen in den USA essen etwa 50 % mehr Salz als das Tageslimit.
+4792|Etwa 3.400 mg Natrium am Tag bei einem Limit von 2.300. Über 70 % stammen aus verpackten und fertigen Speisen.
+4793|Gehen macht die meisten Menschen kreativer.
+4794|In Labortests hatten 81 % der Menschen beim Gehen kreativere Ideen als im Sitzen.
+4795|Kaffee 6 Stunden vor dem Schlafen kostet noch immer Schlaf.
+4796|Koffein 6 Stunden vor dem Schlafen verkürzte den Schlaf um etwa eine Stunde.
+4797|Raucher brauchen 35 mg mehr Vitamin C am Tag.
+4798|Rauchen verbraucht Vitamin C. Eine mittelgroße Orange hat etwa 70 mg.
+4799|Erwachsene sollten an mindestens 2 Tagen pro Woche ihre Kraft trainieren.

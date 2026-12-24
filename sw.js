@@ -1,6 +1,6 @@
 // ─────────────────────────────────────────────────────────────
 // INCREMENT THIS VERSION NUMBER WITH EVERY NETLIFY DEPLOYMENT
-const CACHE_VERSION = 'v7.177';
+const CACHE_VERSION = 'v7.178';
 // ─────────────────────────────────────────────────────────────
 
 const CACHE_NAME = 'awakened-cache-' + CACHE_VERSION;
@@ -12,7 +12,7 @@ const PRECACHE_ASSETS = [
   '/styles.css',
   '/app.js',
   '/lang/lang.js',
-  '/lang/es.js', '/lang/fr.js', '/lang/ja.js',
+  '/lang/es.js', '/lang/fr.js', '/lang/de.js', '/lang/ja.js',
   '/lib/economy.js',
   '/lib/drops.js',
   // W1188 — the battle FX: the Lottie player, Kenney's particles, the LottieFiles effects

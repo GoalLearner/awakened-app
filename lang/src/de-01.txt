@@ -1,0 +1,600 @@
+0|Jäger
+1|„Mit Apple anmelden“ geht nur in der iOS-App.
+2|Anmeldung fehlgeschlagen. Versuch es noch einmal.
+3|Mit Apple anmelden
+4|Leicht
+5|Mittel
+6|Schwer
+7|Legendär
+8|Neu bei Awakened? Gib unter Community den Code {0} ein, dann bekommen wir beide 500 Seelen.
+9|Dieser Code sieht nicht richtig aus.
+10|Der Ruf, erhört
+11|Du bist durch das Tor von {0} gekommen – +{1} Seelen. Deine Gildenanfrage wartet auf Antwort.
+12|+{0} Seelen – du bist dem Ruf gefolgt.
+13|Einladungsbelohnungen gibt es nur für Jäger, die neu am Tor sind.
+14|Durch das Tor dieses Jägers eintreten? Du schickst ihm eine Gildenanfrage und bekommst deine Willkommensseelen.
+15|Dein Ruf wurde erhört
+16|{0} ist durch dein Tor gekommen. +{1} Seelen.
+17|Ein Jäger
+18|STÄRKE
+19|ABWEHR
+20|TEMPO
+21|Mach aus deinen Schritten und deinem Schlaf ein RPG.
+22|Der Schlaflose
+23|Eine Kreatur, geboren aus ruhelosen Nächten.
+24|Eine Kreatur, geboren aus ruhelosen Nächten. Sie nährt sich von den Stunden, die du hättest schlafen sollen.
+25|Schlaf 6,5 Stunden oder mehr in einer Nacht
+26|Schlaf mindestens 6,5 Stunden in einer einzigen Nacht. Jede Nacht, die diese Schwelle erreicht, besiegt den Boss dieser Jagd.
+27|Der Stahlwolf
+28|Ein Wolf, geschmiedet aus Kilometern.
+29|Er streift am Rand jeder Strecke entlang, die du je gegangen bist. Beweg dich genug, und du gehst neben ihm. Bleib stehen, und du fällst zurück.
+30|Der Doppelschlund
+31|Der Rastlose Marsch
+32|Der Hetzende Schrecken
+33|Der Hohle Monarch
+34|Die Hageren Wächter
+35|Der Zerrissene Chor
+36|Der Gespaltene Titan
+37|Der Dreifache Hof
+38|Der Kreuzweghund
+39|Der Dreieinige Wächter
+40|Der Dreifaltige Koloss
+41|Der Myrmidonenkönig
+42|Die Wanderer im Joch
+43|Die Geketteten Aufsteiger
+44|Die Gebundenen Könige
+45|Der Halbierte Seraph
+46|Der Grinsende Gott
+47|Der Schlittengeist
+48|Seine Glocken läuten auf Straßen, die niemand mehr geht.
+49|Er jagt auf einem zerbrochenen Schlitten durch den Sturm und sammelt die Wege ein, die niemand mehr geht. Geh heute fünftausend Schritte, und die Glocken verstummen.
+50|Geh heute 5.000 Schritte oder mehr
+51|Geh heute mindestens 5.000 Schritte (Apple Health). Er fällt von selbst: Du musst keine Jagd starten.
+52|Der Sturm hat die Straße behalten.
+53|Der Kaminwächter
+54|Er bewacht jede Treppe, die nach oben und hinaus führt.
+55|Er windet sich um den höchsten Schornstein der Stadt und hält die Treppen dunkel. Steig heute vier Stockwerke, und seine Laterne erlischt.
+56|Steig heute 4 Stockwerke oder mehr
+57|Steig heute mindestens 4 Stockwerke (Apple Health). Er fällt von selbst: Du musst keine Jagd starten.
+58|Die Treppen sind dunkel geblieben.
+59|Der Zecher
+60|Er hält eine lange Tafel, und seine Gäste gehen selten.
+61|Er hält Hof am Fuß jeder Treppe und schenkt dir Gründe ein, den leichten Weg nach oben zu nehmen. Steig an ihm vorbei – vier Stockwerke, an irgendeinem Tag –, und die Tafel bleibt leer.
+62|Steig heute 4 bestätigte Stockwerke oder mehr
+63|Die Tafel hat gewonnen. Niemand hat die Treppe genommen.
+64|Der Eiserne Wächter
+65|Stahl erinnert sich an das, was Fleisch vergisst.
+66|Er steht an der Schwelle der Schmiede, und der Preis für den Durchgang ist gestemmtes Eisen. Drück dich, und das Tor schließt sich. Verdien es dir, und der Weg ist frei – für heute.
+67|Bestätigtes Training (10 Min. oder mehr) heute
+68|Mach heute mindestens 10 Minuten Training, bestätigt durch Apple Health. Jede anerkannte Trainingsart zählt für den Sieg über den Boss an diesem Tag.
+69|Der Glasläufer
+70|Für jeden Schritt, den er macht, verlangt er einen mehr von dir.
+71|Ein langbeiniges Ding aus blassem Glas, das vor dir auf der Straße geht. Halte heute sein Tempo, und es lässt dich vorbei. Bleib zurück, und es geht ohne dich weiter.
+72|Erreiche heute mindestens 3.000 Schritte (bestätigt durch Apple Health). Jeder Tag, an dem du die Schwelle erreichst, besiegt den Boss für diesen Tag.
+73|Der Traumtyrann
+74|Er herrscht über die Stunden, die du ihm gibst. Gib ihm weniger, und er herrscht weniger.
+75|Eine gekrönte Gestalt, die jede aufgegebene Nacht einsammelt. Der Preis für ihren Rückzug ist der tiefe Schlaf, den du dir schuldig warst – mindestens siebeneinviertel Stunden.
+76|Schlaf mindestens 7 Stunden 15 Minuten in einer einzigen Nacht (bestätigt durch Apple Health). Jede Nacht über der Schwelle besiegt den Boss für diese Nacht.
+77|Der Marathongeist
+78|Ein Geist, der jeder Straße folgt, die du nicht zu Ende gegangen bist.
+79|Ein Geist, der jeder Straße folgt, die du nicht zu Ende gegangen bist. Er verblasst erst, wenn deine Schritte seinen Schatten überdauern.
+80|Die Straße verschwand, bevor die Strecke geschafft war.
+81|Der Aschenbote
+82|Er trägt einen Brief, den er nie abliefern wird.
+83|Ein Bote, grau gebrannt von einer Straße ohne Ende, der noch immer einen Brief trägt, den niemand je lesen wird. Er ist nie stehen geblieben. Geh an einem Tag weiter als er, und der Brief wird endlich abgelegt.
+84|Der Bote ist weitergegangen. Der Brief ist noch versiegelt.
+85|Der Fahle Vorreiter
+86|Er reitet jeder Straße voraus und wartet dort, wo du stehen bleibst.
+87|Ein Reiter ohne Gesicht auf einem Pferd ohne Atem. Er eilt jedem Reisenden voraus und wartet zählend an dem Ort, an dem er aufgibt. Geh einen Tag lang weiter als er, und er hat keinen Ort mehr zum Warten.
+88|Der Vorreiter wartete dort, wo du stehen geblieben bist.
+89|Der Horizontfresser
+90|Er geht bis zum Rand der Welt und verschluckt ihn.
+91|Etwas Gewaltiges, das auf den Horizont zugeht und ihn Kilometer für Kilometer frisst, damit ihn niemand sonst je erreicht. Nur ein Jäger, der an einem Tag weiter geht, als es schlucken kann, holt den Horizont zurück.
+92|Der Horizont war gefressen, bevor du ihn erreicht hast.
+93|Der Glutritter
+94|Ein Ritter, eingeschlossen in einer lebenden Schmiede.
+95|Ein Ritter, eingeschlossen in einer lebenden Schmiede. Er weicht nur denen, die im Feuer Gewichte stemmen und sich durch die Prüfung brennen.
+96|Bestätigtes Krafttraining UND 150 aktive kcal oder mehr, bevor die Jagd endet
+97|Schließ ein bestätigtes Krafttraining ab und verbrenn mindestens 150 kcal Aktivitätsenergie im 24-Stunden-Fenster der Jagd. Beide Bedingungen müssen erfüllt sein.
+98|Die Schmiede ist abgekühlt, bevor die Prüfung bestanden war.
+99|Der Schweißkobold
+100|Er flieht, sobald du ins Schwitzen kommst.
+101|Ein kleines, bösartiges Ding, das von den Kalorien lebt, die du nie verbrennst. Hitze erträgt es nicht: Komm ins Schwitzen, und es stiebt davon wie Funken.
+102|Der Kobold hat den Tag überstanden, fett von unverbranntem Feuer.
+103|Der Glutvielfraß
+104|Er wird fett von jeder Kalorie, die du nicht verbrennst.
+105|Eine bucklige Bestie, die das Feuer verschluckt, das du nie einsetzt. Jede müßige Stunde füttert sie. Verbrenn an einem Tag genug, und ihr Bauch wird kalt.
+106|Der Vielfraß hat den ganzen Tag gefressen und hatte nie Hunger.
+107|Der Brandwächter
+108|Er bewacht die Grenze zwischen Ruhe und Anstrengung.
+109|Ein eiserner Wächter mit einem Glutofen als Herz. Er lässt niemanden vorbei, der sich nicht wirklich angestrengt hat, und weicht nur denen, die sich durch die ganze Prüfung brennen.
+110|Der Wächter hat das Tor gehalten. Das Feuer hat nicht gereicht.
+111|Die Gluthydra
+112|Jede Kalorie, die du verbrennst, kostet sie einen Kopf.
+113|Eine Schlange aus Eisenrohren und Ofenmäulern, gewunden um eine brennende Gießerei. Jeder Kopf atmet das Feuer, das du nicht eingesetzt hast. Verbrenn an einem Tag genug, und jeder Kopf erlischt.
+114|Der Hydra sind die Köpfe nachgewachsen, bevor der Tag zu Ende war.
+115|Der Flammenverschlinger
+116|Er frisst Feuer. Du musst heißer brennen.
+117|Ein ausgehungerter Dämon, der Flammen im Ganzen verschluckt. Nichts Gewöhnliches macht ihn satt. Nur ein Tag voll echtem Feuer, von dir verbrannt, ist ihm zu heiß.
+118|Der Verschlinger hat den Tag verschluckt und war noch immer hungrig.
+119|Der Kalorienkoloss
+120|Ein Berg aus jeder Mahlzeit, die je gegessen wurde.
+121|Ein Titan aus geschmolzenem Gestein mit einer brennenden Sonne in der Brust, gebaut aus jeder Kalorie, die die Welt je übrig ließ. Ein guter Tag bringt ihn nicht zu Fall. Ein großartiger schon.
+122|Der Koloss steht noch. Zwölfhundert waren heute zu weit.
+123|Der Aufsteigende Koloss
+124|Ein Riese, angekettet über der Treppe zwischen Erde und Himmel.
+125|Ein Riese, angekettet über der Treppe zwischen Erde und Himmel. Er wird nur schwächer, wenn du aufsteigst.
+126|Der Turm hat sich geschlossen, bevor du den Gipfel erreicht hast.
+127|Der Graue Pilger
+128|Er durchquert die Welt in sieben Tagen. Steig ihm entgegen, bevor er vorüberzieht.
+129|Alle paar Tage zieht eine graue Gestalt über den Horizont, und alles, woran sie vorbeikommt, wird still. Man kann ihr nicht davonlaufen und sie nicht drängen – nur ihr begegnen, Stufe für Stufe, auf ihrem ganzen Weg. Wer vor dem siebten Tag genug von der Welt erklimmt, verdient sich, was der Pilger trägt: Er geht nie mit leeren Händen und belohnt nie die Müßigen.
+130|Steig mindestens 42 bestätigte Stockwerke (Apple Health) an sieben Tagen in Folge. Alles zusammengezählt – jedes Stockwerk zählt. Er fällt von selbst, sobald deine sieben Tage so weit sind. Beim Pilger gehst du nie leer aus: Jeder Sieg bringt ein Relikt.
+131|Der Pilger ist über den Horizont gezogen, und die Woche mit ihm.
+132|Die Schmiede der Zehntausend Tage
+133|Eine Götterschmiede, die sich nur dem Hammer öffnet, der niemals ruht.
+134|Schaff insgesamt 40 bestätigte Trainingsminuten an zwei Tagen in Folge, aufgeteilt, wie du willst. Jede Trainingsart aus Apple Health zählt. Schaffst du alles an einem Tag, fällt sie noch am selben Tag.
+135|Der Hammer ist verstummt. Die Schmiede hat sich geschlossen.
+136|Der Schwurhüter
+137|Er wacht über die Stunden, die du dir selbst geschworen hast.
+138|Eine stumme Gestalt, gekrönt mit nie angezündeten Kerzen. Er wiegt die Nächte, in denen du geschlafen hast, gegen die anderen auf. Er weicht erst, wenn die Waage sich zu deinen Gunsten neigt.
+139|Schlaf in zwei Nächten in Folge mindestens 7 Stunden 15 Minuten, bestätigt. Er fällt von selbst am Morgen nach der zweiten Nacht.
+140|Der Schwur wurde nicht gehalten. Der Hüter hat sich abgewandt.
+141|Die Geduldige Flamme
+142|Eine stille Flamme, die auf Disziplin wartet, gemessen in Schritten.
+143|Sie brennt nicht laut. Sie jagt nicht. Sie wartet und wiegt die Strecke, die du in zwei Tagen zurücklegst. Erreich ihre Distanz, egal wie du sie aufteilst, und sie wärmt dir die Hand.
+144|Die Flamme hat länger gewartet, als du durchgehalten hast.
+145|FOKUS
+146|Der Ewige Marschierer
+147|Er ist nicht stehen geblieben, seit die Welt jung war.
+148|Eine Gestalt in endloser Bewegung, an die Straße selbst gebunden. Er wird weder müde noch langsamer – um mitzuhalten, musst du in zwei Tagen Strecke und Höhe machen. Bleibst du an einem Tag zurück, kannst du ihn am nächsten noch einholen.
+149|Erreiche SOWOHL 14.000 bestätigte Schritte ALS AUCH 8 Stockwerke, insgesamt an zwei Tagen in Folge, aufgeteilt, wie du willst. Schaffst du beides an einem Tag, fällt er noch am selben Tag.
+150|Du bist zurückgefallen. Der Marsch ging ohne dich weiter.
+151|Der Schlaflose Aufstieg
+152|Er verlangt, dass du dich am Tag verausgabst und in der Nacht erholst.
+153|Ein endloser Aufstieg, der nicht nur Anstrengung prüft, sondern auch Erholung – denn niemand erreicht den Gipfel mit leeren Reserven. Trainiere an zwei Tagen und schlaf in beiden Nächten tief, dann öffnet sich der Weg. Die einzige Prüfung, die eine aufgezeichnete Nacht verlangt.
+154|Die Treppe ist dunkel geworden. Anstrengung ohne Ruhe oder Ruhe ohne Anstrengung – der Aufstieg verlangt beides.
+155|Der Ungebrochene Amboss
+156|Ihn bewegt nur, wer zu ihm hinaufsteigt.
+157|Ein Amboss, der zehntausend Schläge geschluckt hat und nie gesprungen ist. Er steht am Ende eines langen Aufstiegs und antwortet nur denen, die es mit dem Klettern ernst meinen – acht Stockwerke an einem einzigen Tag, nicht weniger.
+158|Steig im Jagdfenster an einem einzigen Tag mindestens 8 bestätigte Stockwerke. Ein ehrlicher Tag auf der Treppe, und der Amboss gibt nach.
+159|Der Aufstieg hat nicht gereicht. Der Amboss blieb versiegelt.
+160|Erebus, der Schattenherrscher
+161|Das gekrönte Dunkel, das am Gipfel des Aufstiegs wartet.
+162|Ein Herrscher, gehüllt in lebende Schatten, der über allen geringeren Schrecken des Dungeons thront. Er prüft nicht eine Tugend, sondern zwei zugleich – die Straße und den Aufstieg. Zahl seinen Zoll aus Strecke und Stufen in drei Tagen, und der Schatten gibt her, was sonst nichts hergibt: die Insignien des Herrschers selbst.
+163|Erreiche SOWOHL 25.500 bestätigte Schritte ALS AUCH 12 Stockwerke, insgesamt an drei Tagen in Folge, aufgeteilt, wie du willst. Schaffst du beides an einem Tag, fällt er noch am selben Tag. Der Gipfel des Dungeons und die einzige Quelle der mythischen Klinge Nachtfall.
+164|Ein Tag hat nicht gereicht, und mit ihm der ganze Aufstieg. Der Schatten behält seine Krone.
+165|Die Ausgehungerte Wächterin
+166|Sie hält seit Jahrhunderten die lange Wache und hungert nach denen, die es nicht können.
+167|Die erste Gefährtin des Herrschers hält die Wache, für die er zu stolz ist – Nacht für Nacht, Straße für Straße. Sie achtet alle, die sich im Dunkeln erholen, in jeder Nacht der Wache. Schlaf ihre drei Nächte durch und geh ihre Straße, dann öffnet sie die Hände.
+168|Die Wache ist gebrochen, und die Wächterin hat ihre Insignien behalten.
+169|Das Weltenrückgrat
+170|Der Berg, der geht. Überquer ihn in drei Tagen, in deinem Tempo.
+171|Der zweite Gefährte des Herrschers ist keine Kreatur, sondern eine Last – ein ganzer Berg an Strecke, Stück an Stück gelegt. Leg sie in drei Tagen zurück, in deinem Tempo, und er gibt nach.
+172|Geh insgesamt 25.500 bestätigte Schritte an drei Tagen in Folge, aufgeteilt, wie du willst. Dein iPhone reicht dafür – keine Uhr nötig. Schaffst du alles an einem Tag, fällt es noch am selben Tag.
+173|Ein Tag blieb still, und der Berg hat gewartet, dass du neu beginnst.
+174|Der Wundgelaufene Herold
+175|Er trägt eine einzige Botschaft durch die ganze Woche und ruht nie.
+176|Ein Bote in abgetragenen Stiefeln mit einem Brief, den niemand gelesen hat. Er rennt nicht. Er geht weiter, Tag für Tag, bis der Samstag vorbei ist. Hast du bis dahin seine Strecke geschafft, gehört der Brief dir.
+177|Die Woche war schneller vorbei.
+178|Der Meilensteinhund
+179|Er zählt jeden Stein, an dem du vorbeikommst, die ganze Woche lang.
+180|Ein magerer Hund, der von Sonntag bis Samstag die Steine am Wegrand abläuft. Kein einzelner Tag hängt ihn ab. Geh die ganze Woche an den Steinen vorbei, und er legt sich dir zu Füßen.
+181|Der Wanderritter
+182|Ein Ritter ohne Pferd, der geschworen hat, das Reich jede Woche zu Fuß zu durchqueren.
+183|Seine Rüstung ist Straßenstaub, sein Eid ist die Strecke. Er geht ab Sonntag neben dir und verlangt nur, dass du mithältst. Halt das Tempo bis Samstag, und er übergibt dir sein Schwert.
+184|Der Siebenmeilenschleicher
+185|Jeder seiner Schritte ist eine Meile lang. Du hast sieben Tage, um mitzuhalten.
+186|Er trägt die Stiefel aus dem alten Märchen und scheint es nie eilig zu haben, ist aber immer voraus. Kein Sprint schließt die Lücke. Nur eine Woche ehrliches Gehen.
+187|Die Endlose Straße
+188|Keine Kreatur, sondern die Straße selbst, die sich erhebt, um jeden zu prüfen, der sie geht.
+189|Sie beginnt am Sonntag vor deiner Tür und endet erst am Samstagabend. Geh sie weit genug, und die Straße steht endlich still.
+190|Der Siebenfache Koloss
+191|Ein Riese aus sieben Tagen Strecke. Er erwacht jeden Sonntag.
+192|Sieben Sonnen gehen auf seinen Schultern auf und unter. Weder ein einzelner Tag noch Glück besiegt ihn, nur siebentausend Schritte am Tag, eine ganze Woche lang. Bring ihm die Woche, und er kniet.
+193|Der Wiegenliedgeist
+194|Er summt das Dorf in den Schlaf und behält die, die zuhören.
+195|Der Mondbrunnenhüter
+196|Er bewacht den Brunnen, in dem der Mond sich ausruht.
+197|Jede Nacht sinkt der Mond in den alten Brunnen, und der Hüter dreht den Schlüssel. Er öffnet den Brunnen nur denen, die so tief ruhen wie der Mond, vier Nächte in einer Woche.
+198|Das Orakel der Tiefen Stunden
+199|Es zählt die Stunden, die du schläfst, und liest darin deine Tage.
+200|Über einem Meer aus Nachtwolken dreht das Orakel sein Stundenglas. Jede Stunde echten Schlafs ist ein Korn, das es lesen kann. Bring ihm fünf volle Nächte in einer Woche, und es sagt dir, was die wache Welt nicht konnte.
+201|Die Siebte Nacht
+202|Ein Titan, der nur für die erwacht, die jede Nacht der Woche geruht haben.
+203|Sieben Monde ziehen über seine Schultern, einer für jede Nacht. Er schläft, bis ein Jäger in allen sieben Nächten durchgeschlafen hat. Dann öffnet er die Augen und kniet.
+204|ANGREIFER
+205|AUSDAUERND
+206|MAGIER
+207|Diese Woche besiegt. Er steht am Sonntag wieder auf.
+208|DIESE WOCHE BESIEGT
+209|Er steht am Sonntag wieder auf.
+210|Du musst keine Jagd starten. Er fällt, sobald deine Woche {0} erreicht.
+211|KEINE JAGD NÖTIG
+212|Er fällt von selbst, sobald deine Woche {0} erreicht.
+213|Heute besiegt. Er steht um Mitternacht wieder auf.
+214|HEUTE BESIEGT
+215|Er steht um Mitternacht wieder auf.
+216|Du musst keine Jagd starten. Er fällt, sobald dein Tag {0} erreicht.
+217|Er fällt von selbst, sobald dein Tag {0} erreicht.
+218|Tagesjagd schon geschafft. Um Mitternacht geht es von vorn los.
+219|MORGEN VERFÜGBAR
+220|Tagesjagden starten um Mitternacht neu.
+221|Der Juljäger
+222|Skin
+223|Die Juljägerin
+224|Stille Nacht
+225|Hintergrund
+226|Julzeit
+227|Namenstinte
+228|Das Festtagstor ist offen
+229|Frohe Feiertage{0}
+230|Bis zum 1. Januar erheben sich jeden Tag zwei Festtagsbosse für jeden Jäger. Geh
+231|5.000 Schritte
+232|und du besiegst den Schlittengeist. Steig
+233|4 Stockwerke
+234|und du besiegst den Kaminwächter.
+235|Juljäger
+236|Juljägerin
+237|Jultinte
+238|Jeder Sieg bringt ein Geschenk, das du noch nicht hast. Du behältst sie auch, wenn das Tor sich schließt.
+239|Festtagstor betreten
+240|Später
+241|Tinte
+242|Festtagsbeute
+243|· Namenstinte
+244|In der Garderobe kannst du es anlegen.
+245|Tippe, um fortzufahren
+246|IM BESITZ
+247|Festtagsbeute
+248|Bis 1. Jan.
+249|Jeder Sieg bringt eins, das du noch nicht hast. Nur im Festtagstor, und du behältst sie, wenn es sich schließt.
+250|Du musst keine Jagd starten. Er fällt von selbst, sobald Apple Health den Lauf zeigt.
+251|Er fällt von selbst, sobald Apple Health den Lauf zeigt. Die Gebühr wird vom Gewinn abgezogen.
+252|BIBLIOTHEK
+253|Eine Jagd ist bereit
+254|Ein Tippen holt beide.
+255|Ein Tippen holt alle {0}.
+256|Mitteilungen kommen nur auf dem Handy an.
+257|Sie kommt in 8 Sekunden. Verlass die App, um sie zu sehen.
+258|Abgelaufen
+259|LEICHT
+260|Die Fährte des Wolfs: Du jagst ihn jeden Tag gratis, bis die Ausgetretenen Stiefel dir gehören.
+261|GRATIS – DIE FÄHRTE DES WOLFS
+262|ERSTE JAGD GRATIS
+263|GRATIS – DIE SCHULD DES STEINS
+264|GRATIS – DIE GABE DES ALTARS
+265|Erreiche Rang {0}, um gegen @A{1} anzutreten.
+266|Du kannst nur 3 Bosse gleichzeitig jagen. Brich zuerst eine Jagd ab.
+267|Deine erste Jagd geht aufs Haus.
+268|Die Schuld des Steins ist beglichen – diese Jagd ist gratis.
+269|Der Altar hat diese Jagd schon bezahlt.
+270|Du brauchst {0} Seelen. Du hast {1}.
+271|SCHWER
+272|ROTES TOR
+273|Das Tor versiegelt sich hinter dir. Hier gibt es kein Zurück – schaff es, und die Belohnungen verdoppeln sich, oder lass die Zeit ablaufen, und es gibt dich frei. Mehr wird nicht verlangt. Weniger wird nicht angenommen.
+274|Jagd läuft: {0}.{1}
+275|Das Tor ist von außen versiegelt. Schaff es – oder lass die Zeit ablaufen.
+276|Jagd beendet: {0}. Die Fährte beginnt morgen neu.
+277|Jagd beendet: {0}.
+278|Traumgewebte Kapuze
+279|Eine Kapuze, gesponnen aus ungestörtem Schlaf.
+280|Umhang des Schlafwandlers
+281|Getragen von denen, die auf der Linie zwischen Traum und Morgengrauen gehen.
+282|Anhänger der Wachenden
+283|Hängt schwer vom Gewicht erholsamer Nächte. Bestes Teil für seinen Platz – bis etwas Älteres zerbricht.
+284|Schwurring
+285|Getragen von denen, die sich entschieden haben, vor Mitternacht zu gehen.
+286|Kelch des Verzichts
+287|Ein Kelch, getragen, aber nie gehoben.
+288|Handschuhe des nüchternen Königs
+289|Ruhige Hände. Leerer Becher. Bestes Teil für seinen Platz – fleischgewordene Disziplin.
+290|Spalter der zwei Fänge
+291|Der Bestie entrissen, die in beide Richtungen beißt. Eine Schneide für den Weg voraus, eine für den Weg zurück.
+292|Die Schneide eines Duellanten – Hieb, Spalthieb, Zermalmen, Ausfall.
+293|Der Zwiefache Blick
+294|Ein Fokus, besetzt mit beiden Augen der Bestie. Er sieht zugleich, woher du kommst und wohin du gehst.
+295|Arkaner Fokus – Arkaner Blitz, Verbrennen, Kataklysmus, Entzug.
+296|Doppelsicht, die Lange Jagd
+297|Bespannt mit der Sehne der Bestie selbst. Kein Reisender entkommt einem Bogen, der beide Straßen zugleich sieht. Bestes Teil für seinen Platz – bis ein schärferes Auge sich öffnet.
+298|Die Salve eines Waldläufers – Pfeilsalve, Schnellschuss, Flammenpfeil, Hechtrolle.
+299|Hundsfang-Recurve
+300|Geschnitten aus der Bestie, die nie aus dem Tritt kam. Schießt schnell in der Bewegung – der Schuss, der die Jagd endlich überholte.
+301|Ruf der hetzenden Hunde
+302|Ein Fokus, der vom Geheul der Meute summt. Welche Beute du auch nennst, er lässt sie nicht los.
+303|Die Lange Verfolgung
+304|Bespannt für die Jagd ohne Ende. Er schießt nicht schneller – er wird nur nie müde, und du auch nicht.
+305|Der Erlass des Monarchen
+306|Ein Erlass, den der hohle König nie zurücknahm. Sprich ihn aus, und selbst die Luft gehorcht dem Thron.
+307|Kronenbrecher
+308|Eine lange Armbrust, die niederstreckt, was nicht knien will. Ein Bolzen, ein Thron – sie hat Könige vom Fuß der Treppe aus gestürzt.
+309|Die Hohle Krone
+310|Die Krone löst sich kalt und schwerelos – all die kalten Gedanken, die sie einst füllten, schärfen jetzt deine. Bestes Teil für seinen Platz, bis ein Thron des Rangs A fällt.
+311|Nachtwache des Wächters
+312|Platten, dünn gerieben von einer Wache ohne Ende. Sie behalten noch immer die lange Straße und die hohe Treppe im Blick.
+313|Sohlen des Treppengängers
+314|Sohlen, flach getreten von tausend Stockwerken. Sie sind nie auf einem Absatz umgekehrt.
+315|Reif des Hungers
+316|Hagerer Mantel
+317|Fadenscheinig und sternenhell fällt er über die Schultern derer, die weit gehen und noch höher steigen.
+318|Gewand des Chormeisters
+319|Genäht aus der Stille zwischen zwei Stimmen. Solange du es trägst, beugt sich das Lied deinen Gedanken. Bestes Teil für seinen Platz, bis eine Hymne des Rangs A verstummt.
+320|Krone des Missklangs
+321|Zwei Töne, die nie zusammen klingen sollten, verschmolzen zu einem einzigen kalten Akkord. Er macht den Kopf frei, indem er alles andere übertönt.
+322|Zerrissene Griffe
+323|Handschuhe, die gelernt haben, in einem Rhythmus zu spannen und loszulassen, den nur der Chor kannte. Jetzt hält dein Ziel den Takt.
+324|Schreiter des Wechselgesangs
+325|Ein Stiefel hält das flache Dunkel, der andere die steigende Treppe – Ruf und Antwort, Schritt für Schritt, bis das Lied verklingt.
+326|Roben des letzten Urteils
+327|Roben, getragen von dem Sitz, der zuletzt spricht. Drei Höfe mögen streiten – das Urteil ist schon in den Saum genäht.
+328|Griffe des Hofjägers
+329|Siegel des Dreifachen Hofs
+330|Ein Siegel aus Jade, dreigeteilt und wieder vereint. Keine einzelne Hand trägt ein Urteil – aber drei zusammen tragen alles.
+331|Geschirr des Straßenwächters
+332|Der Kolonne abgenommen, die nie ruht. Es trägt das Gewicht, damit der Wanderer weitergehen kann – Kilometer um Kilometer um Kilometer.
+333|Kapuze der Meilensteine
+334|Eine straßengraue Kapuze, die den Blick auf den nächsten Stein richtet, nie auf die Kilometer dahinter.
+335|Griffe der langen Straße
+336|Weich getragen in zwei Marschtagen. Die Hände fragen nicht mehr, wann die Straße endet.
+337|Beinschienen des Rudelführers
+338|Der Wolf bleibt nicht stehen.
+339|Mantel des Alphas
+340|Der Mantel dessen, der die Jagd anführt.
+341|Ausgetretene Stiefel
+342|Jeder Schritt zählt. Diese haben Tausende gezählt. Bestes Teil für seinen Platz – bis die Fährte weiterführt.
+343|Bettrolle der Unruhigen
+344|Fest umgewickelt von denen, die die dunklen Stunden fürchten. Dünn, aber sie hält dich aufrecht, wenn der Schlaf nicht kommen will.
+345|Schläfriger Siegelring
+346|Ein schlichter Ring mit eingraviertem Halbmond. Getragen von denen, die noch lernen, wann sie ruhen müssen.
+347|Marke der Nüchternheit
+348|Ein abgegriffenes Medaillon, weitergereicht in den Kreisen der Enthaltsamkeit. Darauf stehen die Worte EIN TAG NACH DEM ANDEREN.
+349|Sichere Schritte
+350|Rissige Wanderstiefel aus Leder, die Sohlen weich von tausend nüchternen Heimwegen bei Nacht.
+351|Kapuze des Welpen
+352|Die struppige Kapuze eines jungen Jägers, der seinen Platz im Rudel noch sucht. Das Fell ist löchrig, der Geist ist wild.
+353|Tuch des Fährtenlesers
+354|Ein verwitterter Umhang, verdient von denen, die der Fährte folgen, bevor sie sich dem Alpha anschließen.
+355|Eisengriff-Bandagen
+356|Lederbandagen, gehärtet von Eisenstaub und wiederholter Mühe.
+357|Kettengürtel des Wächters
+358|Ein kurzes Stück Gefängniskette, getragen von denen, die der Arbeit nicht mehr davonlaufen.
+359|Rostige Übungsklinge
+360|Eine stumpfe Klinge, die schwerer wird, wenn die Ausreden zurückkommen.
+361|Panzer des Wächters
+362|Ein schwerer Brustpanzer, gezeichnet vom Gewicht geschaffter Sätze.
+363|Eidklinge des Titanen
+364|Eine Klinge, die schwerer wird, wenn der Eid gebrochen wird. Bestes Teil für seinen Platz im STÄ/WIL-Build.
+365|Schnürsenkel des Läufers
+366|Durchzogen vom ruhigen Rhythmus langer Straßen.
+367|Glasschritt-Ring
+368|Ein klarer Ring, der sich zusammenzieht, sobald der Weg vergessen wird.
+369|Tuch des Scherbengängers
+370|Ein zerrissenes Tuch, in dem die Splitter überquerter Straßen glitzern.
+371|Stiefel des Glaspfads
+372|Stiefel, die keine Spur hinterlassen außer der Strecke.
+373|Ring des Horizontschritts
+374|Ein Ring, der auf den nächsten Schritt zeigt, bevor der Kopf sich sträubt. Bestes Teil für seinen Platz im VIT/FOK-Build für Bewegung.
+375|Faden der Stille
+376|Ein dünner Faden, gezogen vom Rand des Schlafs.
+377|Mondlichtlinse
+378|Eine blasse Linse, die den Lärm der wachen Welt dämpft.
+379|Umhang der leisen Nacht
+380|Ein weicher Umhang, der schwerer wird, wenn die Ruhe aufgeschoben wird.
+381|Schlafmaske des Tyrannen
+382|Eine dunkle Maske, die die Welt zum Schweigen bringt, bevor die Erholung beginnt.
+383|Krone der tiefen Ruhe
+384|Eine Krone, die nur trägt, wer gelernt hat, dass Erholung keine Schwäche ist. Bestes Teil für seinen Platz im VIT/FOK-Build für Erholung.
+385|Gipfelsohlen
+386|Stiefel für alle, die klettern, bis die Luft dünn wird.
+387|Beinschienen der Treppe
+388|Steinverstärkte Beinschienen, die sich an jeden Schritt nach oben erinnern.
+389|Ring des oberen Tors
+390|Ein schmaler Ring, graviert mit dem Eid derer, die sich weigern hinabzusteigen.
+391|Schlussstein-Anhänger
+392|Ein Anhänger, geschnitten aus dem ersten Stein des höchsten Tors im Turm.
+393|Mantel der weiten Wege
+394|Ein abgetragener Reisemantel von denen, die nicht stehen bleiben wollten.
+395|Bandagen der Geistermeile
+396|Handbandagen, zurückgelassen von Läufern, die Straßen überquerten, an die sich keine Karte erinnert.
+397|Siegelring des Wanderers
+398|Ein Ring von Reisenden, die Disziplin in Kilometern maßen, nicht in Augenblicken.
+399|Klinge der Zehntausend Schritte
+400|Eine Klinge, die erst scharf wird, wenn ihr Träger sich die Straße verdient hat.
+401|Beinschienen der endlosen Straße
+402|Beinrüstung der wenigen, die gingen, bis der Horizont sich verneigte. Bestes Teil für seinen Platz im VIT/STÄ/FOK-Build für Ausdauer.
+403|Glutgriff-Handschuhe
+404|Handschuhe, geschwärzt vom Rauch der Schmiede, gemacht zum Standhalten, wenn die Hitze steigt.
+405|Beinplatten des Glutgangs
+406|Beinplatten, gehärtet von jedem Schritt über den glühenden Boden.
+407|Schlackenharnisch
+408|Ein versengter Harnisch, getragen von denen, die die Schmiede nicht verlassen wollten.
+409|Ofengeschmiedete Kriegsklinge
+410|Eine Klinge, aus dem Ofen gezogen, bevor das Metall zu Ende geschrien hatte.
+411|Umhang des Aschenmonarchen
+412|Ein königlicher Mantel, gewebt aus erkalteter Asche und dem Willen, die Flamme zu ertragen. Bestes Teil für seinen Platz im STÄ/FOK-Build der Schmiede.
+413|Krone des Aufgestiegenen
+414|Eine Krone nur für die, die den Gipfel erreichten, während andere umkehrten. Bestes Teil für seinen Platz im STÄ/VIT-Build des Aufstiegs.
+415|Schmiedeschwarze Handbandagen
+416|Bandagen, durchtränkt vom Ruß tausend stiller Schläge. Das Leder erinnert sich an den Rhythmus.
+417|Glutamboss-Reif
+418|Ein Reif aus dunklem Stahl, noch warm vom Amboss. Er zieht sich mit jedem unbeantworteten Schlag enger.
+419|Ring des Kohleschritts
+420|Ein schlichter Eisenring, gezeichnet vom Ruß zehntausend Tage. Der Schmied, der ihn trug, fehlte nie an der Tür.
+421|Kriegshammer Hammerfall
+422|Ein zweihändiger Kriegshammer, dessen Kopf der zerbrochene Amboss einer Schmiede ist, die eine Generation überdauerte. Jeder Schlag ist ein Schwur.
+423|Handschuhe der Zehntausend Tage
+424|Geschmiedet im Lauf eines ganzen Lebens von einem Schmied, der keinen Tag am Blasebalg fehlte. Bestes Teil für seinen Platz – Disziplin, zu Stahl geworden.
+425|Amulett des Kerzenhüters
+426|Ein kleiner Anhänger mit einem nie angezündeten Docht in der Mitte. Er summt leise in den Nächten, in denen du Wort hältst.
+427|Handschuhe des Nachtwächters
+428|Weiche Handschuhe, genäht für die, die die dunklen Stunden zählen und trotzdem bleiben.
+429|Mantel der gehaltenen Stunden
+430|Ein schwerer Umhang, gewebt aus dem Grau ungebrochener Nächte. Er wird wärmer, je länger du durchhältst.
+431|Ring des ungebrochenen Schwurs
+432|Ein Silberring, graviert mit den sieben Zeichen einer gehaltenen Woche. Das Metall läuft nicht an bei denen, die die Kette nicht brechen.
+433|Amulett des gehaltenen Worts
+434|Ein Anhänger aus einem einzigen dunklen Stein mit dem Siegel des Hüters. Bestes Teil für seinen Platz – nur für die, die länger durchhielten als der Wächter.
+435|Stiefel des Glutschritts
+436|Sohlen, geformt von einem Pilger, der zehntausend Tage auf etwas Stilles zuging.
+437|Siegelring der wartenden Flamme
+438|Ein Ring mit einem kleinen Stein, der warm wird, wenn das Ziel nah ist, und kalt, wenn nicht.
+439|Kohlebandagen des Pilgers
+440|Bandagen, dunkel von der Kohle für ein letztes Feuer an jedem Abend. Die Hände darunter haben gelernt zu warten.
+441|Stiefel der langen Straße
+442|Schwere Reisestiefel einer Pilgerin, die das Ende jeder Straße erreichte, zu der sie aufbrach. Sie messen nicht die Eile, nur die Rückkehr.
+443|Glutregister der Geduldigen Flamme
+444|Eine kleine Glut in einem Rahmen aus Obsidian, graviert mit jedem Tag, an dem das Ziel erreicht wurde. Bestes Teil für seinen Platz – die Flamme führt Buch, damit du es nicht musst.
+445|Nachtfall, Klinge des Schattenherrschers
+446|Geschmiedet aus der Finsternis selbst, fällt ihre Schneide zweimal – einmal durch das Licht und einmal durch den Schatten, der folgt. Die einzige mythische Klinge, die es gibt. Bestes Teil für seinen Platz, und mehr als das.
+447|Finsternis: Dein Spezialangriff trifft zweimal.
+448|Tagtraum, Stab des Träumenden Hofs
+449|Geschnitzt aus dem Bettpfosten des Throns, den die Krone nie benutzte. Er zaubert mit dem Gewicht jedes Traums, den sie verweigerte – und das sind viele. Der erste mythische Fokus, den es gibt.
+450|Traumsturz: Dein Spezialzauber trifft zweimal.
+451|Vigil, Bogen der Schlaflosen Wache
+452|Bespannt mit dem letzten Faden der Wache, die nie endete. Er wird nicht müde, er blinzelt nicht, und in der Stunde, in der du endlich ruhst, hält er Wache. Der erste mythische Bogen, den es gibt.
+453|Zwillingsschuss: Dein Spezialpfeil trifft zweimal.
+454|Panzer des Wachhalters
+455|Lamellen, gehärtet auf den Mauern in tausend ehrlichen Nächten. Raid-Rüstung für den Waldläufer, der die Wache hält.
+456|Griffe der dritten Nacht
+457|In der ersten Nacht zittern die Hände. In der zweiten werden sie ruhig. In der dritten verfehlen sie nicht. Geschmiedet für den Bogenzug des Waldläufers.
+458|Schreiter des wachen Marschs
+459|Stiefel, die den Unterschied lernten zwischen Marschieren aus Disziplin und Marschieren aus Wahnsinn. Gemacht für den Schritt des Waldläufers.
+460|Reif des Klartraums
+461|Im Bett getragen von den Hofmagiern, die mit Absicht träumten. Sieben Stunden darunter sind eine Bibliothek wert. Bestes Teil für seinen Platz beim Magier.
+462|Schleier des Träumenden Hofs
+463|Der Hof schlief in Schichten, damit das Königreich es nie musste. Das ist das Tuch, unter dem er schlief. Bestes Teil für seinen Platz beim Magier.
+464|Anhänger der siebten Stunde
+465|Er klingt einmal, leise, zur siebten Stunde echten Schlafs – der Stunde, die die Krone nie erreichte. Bestes Teil für seinen Platz beim Magier.
+466|Krone der ewigen Nacht
+467|Die Krone des Schattenherrschers, besetzt mit einem Edelstein, der das Morgengrauen trinkt. Bestes Teil für seinen Platz.
+468|Mantel des Schattenherrschers
+469|Ein königlicher Mantel aus Obsidianplatten und zerrissenen Schatten, getragen nur von dem, der über den Gipfel herrscht. Bestes Teil für seinen Platz.
+470|Beinschienen des Schattenthrons
+471|Beinschienen, geschnitten aus dem Thron der endlosen Dämmerung, von Gold durchzogen und in Schatten gehüllt. Bestes Teil für seinen Platz.
+472|Schreiter der ewigen Straße
+473|Stiefel, die jede Straße überdauert haben. Bestes Teil für seinen Platz – sie tragen die Ausgeruhten am weitesten.
+474|Mantel der langen Nachtwache
+475|Ein Reiseumhang, dünn getragen von Strecke und tiefer Ruhe zugleich. Bestes Teil für seinen Platz.
+476|Ring des Straßenhüters
+477|Ein schlichter Ring für die, die der langen Straße und der langen Nacht treu bleiben.
+478|Ruheplatten des Wanderers
+479|Beinplatten, leicht genug für einen ganzen Tag Gehen, warm genug für eine ganze Nacht Ruhe.
+480|Amulett der endlosen Treppe
+481|Ein Anhänger, geformt wie eine Treppe ohne Ende. Bestes Teil für seinen Platz – es steigt, während du ruhst.
+482|Ring der Himmelswache
+483|Ein Ring für die, die dem Morgengrauen entgegenklettern und trotzdem vorher schlafen. Bestes Teil für seinen Platz.
+484|Nachtkrone des Aufstiegs
+485|Ein Reif für den schlaflosen Kletterer – übertroffen nur von der Krone der ewigen Nacht.
+486|Aufstiegsgezeichneter Umhang
+487|Ein Umhang, ausgefranst von tausend Treppen und zusammengelegt für tausend Nächte.
+488|Dämmerstahl, Urteil des Ambosses
+489|Eine Großklinge, geschmiedet zu gleichen Teilen aus Arbeit und Ruhe. Die zweitstärkste Waffe der Welt – und die einzige, die es mit Nachtfall aufnimmt.
+490|Eine einzige, unerbittliche Schneide – Spalthieb, Eidschlag, Verbrennen.
+491|Ätherspitze, der Kanal
+492|Ein Großstab, gekrönt mit gefangenem Sternenlicht. Er schneidet nicht – er löst auf. Die Antwort des Arkanisten auf die Klinge.
+493|Arkane Meisterschaft – Arkaner Blitz, Machtwelle, Splitterfluch, Entzug.
+494|Geisterwind, die Ferne Jagd
+495|Ein Recurvebogen, bespannt mit gefangenem Wind. Seine Pfeile finden die Lücke, die keine Rüstung schließt. Der Tod aus der Ferne.
+496|Die Salve eines Waldläufers – Pfeilsalve, Schnellschuss, Flammenpfeil, Hechtrolle.
+497|Siegelring des Zweiten Erwachten
+498|Von der Hand des Ersten Erwachten genommen. Er hat auf einen Zweiten gewartet.
+499|Der Helm des Torwächters
+500|Der Torwächter
+501|Der große Helm des Ritters, der das erste Tor bewacht. Zwei rote Lichter brennen noch immer hinter dem Visier.
+502|Handschuhe des Schmiedewächters
+503|Handschuhe, die am Tag den Hammer halten und in der Nacht offen ruhen. Bestes Teil für seinen Platz.
+504|Kürass der Ambossruhe
+505|Schwere Platten, gebaut für die Arbeit, gefüttert für die Ruhe danach – übertroffen nur vom Mantel des Herrschers.
+506|Amulett des Gluthüters
+507|Eine warme Kohle, nah am Herzen getragen – für den Willen zu trainieren und die Ruhe zu schlafen.
+508|Insignien des Herrschers
+509|Die Wache der Wachenden
+510|Zerrissener Chor
+511|Die Schlaflose Wache
+512|Der Träumende Hof
+513|Gewöhnlich
+514|Selten
+515|Ultraselten
+516|Megaselten
+517|Eine Jagd
+518|Duell gewonnen gegen {0}
+519|Duell verloren gegen {0}
+520|Duell gewonnen
+521|Duell verloren
+522|Belohnung für bestätigtes Duell
+523|Einsatz für bestätigtes Duell
+524|Tagesserie
+525|Geschenk der Entwickler
+526|Etage {0} zurückerobert
+527|Kopfgeld im Aufstieg
+528|Geschenk des Ersten Erwachten
+529|Relikt gekauft
+530|Doppelte verkauft
+531|Relikt verkauft
+532|Aufwertung erstattet
+533|Relikt aufgewertet
+534|Gründergeschenk
+535|Danke, dass du Awakened testest
+536|Händlerbonus
+537|Besiegt: {0}
+538|Bosssieg
+539|Jagd gestartet: {0}
+540|Bossjagd gestartet
+541|Tägliche Anmeldung
+542|Tagesbonus
+543|Startseelen
+544|Geschenk zur ersten Installation
+545|Koop-Gebühr erstattet
+546|Koop-Gebühr
+547|Koop-Jagd
+548|Geschafft: {0}
+549|Koop-Dungeon geschafft
+550|Koop-Dungeon
+551|Seelen verdient
+552|Seelen ausgegeben
+553|Noch keine Seelenbuchungen.
+554|Verdiene Seelen oder gib sie aus, dann siehst du sie hier.
+555|Guthaben: {0}
+556|{0}{1} Seelen
+557|{0} ältere Seelenbuchungen anzeigen
+558|Ältere anzeigen · {0}
+559|Heute
+560|Gestern
+561|RELIKT
+562|Verkauft: +{0} Seelen
+563|Limit erreicht
+564|Doppelt
+565|Neues Relikt
+566|Koop
+567|Solo
+568|Ein Relikt
+569|Noch nicht angesehen
+570|Noch keine Relikte verdient.
+571|{0} Drops
+572|{0} ältere Drops anzeigen
+573|TRIO-JAGD
+574|DUO-JAGD
+575|SOLO-JAGD
+576|DER HUNGER
+577|Diese Woche
+578|hungert – 2× Seelen · +1 % Reliktglück.
+579|TOR RANG {0}
+580|LOS ›
+581|DIE STRASSE
+582|Schritte · Tagesschnitt
+583|DIE TREPPE
+584|Stockwerke · Tagesschnitt
+585|DIE STILLE
+586|Nächte mit 7 Std.+ · pro Woche
+587|DAS EISEN
+588|Trainingstage · pro Woche
+589|NICHT GEMESSEN
+590|IN TOPFORM
+591|AUFGEHOBEN
+592|STETIG
+593|Statusfenster
+594|Schmiede dein Lizenz-Hintergrundbild
+595|Schließen
+596|STATUSFENSTER
+597|TORRANG
+598|LATENT
+599|ZUSTAND · {0}

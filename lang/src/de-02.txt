@@ -1,0 +1,600 @@
+600|GEMESSEN AN 30 TAGEN BESTÄTIGTER DATEN.
+601|VON HAND EINGETIPPTES GIBT ES HIER NICHT.
+602|LIZENZ SCHMIEDEN – HINTERGRUND FÜR DEN SPERRBILDSCHIRM
+603|FENSTER SCHLIESSEN
+604|WIRD GESCHMIEDET …
+605|Lizenz geschmiedet. Sichere sie und stell sie als Sperrbildschirm ein.
+606|{0} · RANG {1}
+607|AWAKENED
+608|TREPPE
+609|STILLE
+610|XP GESAMT
+611|BESTE SERIE
+612|HÖCHSTE ETAGE
+613|BESIEGTE BOSSE
+614|VOM SYSTEM BESTÄTIGT · GESCHMIEDET AM {0}
+615|DER AUFSTIEG IST DER BEWEIS
+616|DER MESSSTEIN
+617|MESSUNG ANNEHMEN
+618|MESSFEHLER
+619|Dein Körper zeigt {0}. Dein Torrang sagt {1}.
+620|Der Stein wurde nicht für Jäger gebaut, die über ihre Papiere hinauswachsen.
+621|DAS SYSTEM BEGLEICHT SEINE SCHULD – DEINE NÄCHSTE JAGD IST GRATIS.
+622|LATENT · {0}
+623|Der Stein hat dich neu gemessen. Er ist zufrieden – vorerst.
+624|MITTEL
+625|Eine Bitte, die ich in neun Jahrhunderten an neun Jäger gerichtet habe: Geh eine Straße für mich. Nicht für Seelen, nicht für die Ranglisten. Bevor ich wieder vorüberziehe – ein einziger Tag mit 10 Stockwerken, gestiegen in einem Umlauf der Sonne. Tu es, und ich erzähle dir, was ich war, bevor ich grau wurde. – G. P.
+626|SAGENSEITE I – WAS ER WAR: Er war der erste Architekt des Turms – der Erbauer der hundert Etagen und der Einzige, der sie nie erklommen hat.
+627|Unter deiner Tür liegt ein Brief.
+628|Der Pilger hat Wort gehalten. Eine Sagenseite wartet in der Korrespondenz.
+629|BRIEF {0}{1} · {2}{3}
+630|· DIE BEGEGNUNG IST GELUNGEN
+631|Die Korrespondenz
+632|DIE KORRESPONDENZ
+633|SCHUBLADE SCHLIESSEN
+634|Noch keine Briefe. Fordere den Grauen Pilger heraus – ob du gewinnst oder verlierst, er schreibt. Er schreibt immer.
+635|ERSTES GEBOT: GEH – 4.000 bestätigte Schritte vor Mitternacht.
+636|STEIG
+637|ZWEITES GEBOT: STEIG – 5 bestätigte Stockwerke vor Mitternacht.
+638|HALTE DURCH
+639|DRITTES GEBOT: HALTE DURCH – 6.000 bestätigte Schritte vor Mitternacht.
+640|ZWEITES GEBOT – DIE TREPPE IST DIR VERSIEGELT: GEH 8.000 bestätigte Schritte vor Mitternacht.
+641|In deinem ersten Dungeon hat sich ein verborgenes Tor geöffnet.
+642|Drei Statuen. Drei Gebote. Eins pro Tag.
+643|Erfüll es, und der erste Blick erlischt. Brich es, und der Tag beginnt von vorn. Das Tor ist geduldig.
+644|TRITT VOR DIE STATUEN
+645|Der {0} Blick erlischt. Gebot {1} wurde erfüllt.
+646|DER DOPPELTE DUNGEON
+647|DIE TREPPE IST VERSIEGELT
+648|Keine Treppe antwortet dir. Das Tor bestraft nicht, was es nicht bieten kann.
+649|Die Augen der Statue entflammen. Der Tag beginnt von vorn – das Tor ist geduldig.
+650|ERFOLG
+651|Der {0} Blick erlischt. Gebot {1} ist erfüllt.
+652|Drei Blicke, erloschen. Der Altar nimmt dich an.
+653|AM ALTAR ERWACHT – nur wenige waren es je.
+654|Hinter dem Altar wartet deine erste echte Jagd. Sie ist schon bezahlt.
+655|Ich bringe dich hin.
+656|DAS ERSTE TOR BETRETEN
+657|DER DOPPELTE DUNGEON · TAG {0} VON 3{1}
+658|· DER TAG BEGINNT VON VORN
+659|Apple Health getrennt · Neu verbinden
+660|Dieser Blick ist schon erloschen. Halte bis Mitternacht, was du hast.
+661|Bisher {0} von {1}. Das Tor ist geduldig.
+662|VERSTANDEN
+663|GERÄCHT
+664|{0} hat Etage {1} bezwungen
+665|In deinem Namen.
+666|⚔ Du hast {0} auf Etage {1} gerächt – +{2} Seelen.
+667|Der Aschene Wächter
+668|Der Hohle Herrscher
+669|Der Fahle Koloss
+670|Der Gruftyrann
+671|Der Salzleviathan
+672|Der Dornwaldkönig
+673|Die Schlackenmatriarchin
+674|Der Ertrunkene Abt
+675|Das Weltentor
+676|Das Weltentor hat dir {0}{1} gebracht
+677|. Mehr kannst du davon nicht tragen, also wurde es für {0} Seelen verkauft.
+678|So
+679|Mo
+680|Di
+681|Mi
+682|Do
+683|Fr
+684|Sa
+685|Jan.
+686|Feb.
+687|März
+688|Apr.
+689|Mai
+690|Juni
+691|Juli
+692|Aug.
+693|Sept.
+694|Okt.
+695|Nov.
+696|Dez.
+697|Weltentor-MVP, {0}
+698|Du
+699|Seelen
+700|Dein Schaden ·
+701|Deine Schläge ·
+702|{0}Kopfgeld ·
+703|Das Weltentor ist gefallen
+704|Jäger ·
+705|Schritte
+706|Ein Monster · wir alle
+707|Zerbrochen
+708|Weltentor-MVP ·
+709|Teamkämpfe
+710|NEU
+711|So, {0} {1}
+712|· morgen
+713|· in {0} Tagen
+714|Nächster Boss
+715|Jeden Sonntag ein neuer Boss
+716|Letzter Tag
+717|Neuer Boss
+718|{0}Erledigt
+719|Schritte
+720|Stockwerke
+721|Schlaf
+722|LP übrig
+723|Andere
+724|PH {0}
+725|Deine Gilde
+726|{0} Schritte · {1} Stockwerke · {2} Schlaf
+727|Zählt nach {0} App-Tagen.
+728|{0} von {1}{2}
+729|· {0} warten
+730|Auf der Siegeswand.
+731|Belohnung abgeholt.
+732|Belohnung ist unterwegs.
+733|Für die Siegeswand nötig:
+734|Erreiche
+735|für die Siegeswand.
+736|{0}Finale
+737|Zählt ab Tag {0}
+738|Schlag läuft …
+739|{0}Mit {1} Schritten zuschlagen
+740|Schaden
+741|· {0} Schritte warten
+742|Schritte.
+743|Geh
+744|mehr für die Siegeswand.
+745|Schritte zählen ab Tag {0}
+746|Schläge
+747|Noch keine Schläge.
+748|Siegeswand
+749|Noch keine Namen.
+750|Gefallen
+751|MVPs
+752|Die Siegeswand
+753|{0} % des Schadens bis Sonntag.
+754|Das Kopfgeld
+755|Je {0} Seelen
+756|{0} Relikt Rang S · {1} mythische Waffe
+757|Die Top 3 nach Schaden.
+758|{0} Schritte bis Sonntag.
+759|Die Top 3 nach Schritten.
+760|Letzte Schläge
+761|Beste Jäger
+762|Der Sieg
+763|Wie aus einem Schritt ein Schlag wird
+764|Fortschritt teilen
+765|Phase {0} von 4
+766|Stockwerke
+767|und
+768|Schlaf
+769|von jedem Jäger treffen es.
+770|Jeder
+771|bestätigte Schritt
+772|von jedem Jäger trifft es.
+773|{0}Gehen
+774|Schritte aus Apple Health
+775|{0}Steigen
+776|Stockwerke, bis zu 50 am Tag
+777|{0}Schlafen
+778|Vom Tracker, bis zu 9 Std. pro Nacht
+779|Schritte zählen über dein Handy
+780|{0}Bestätigen
+781|Der Health-Abgleich bestätigt sie
+782|{0}Zuschlagen
+783|1 Schritt = 1 LP weniger für das Tor
+784|Heute gerufen
+785|Ruf deine Gilde
+786|Dein Team
+787|{0}Schritte
+788|{0}Stockwerke
+789|Im Plan
+790|Im Rückstand
+791|{0}MVP
+792|{0}Weg
+793|{0}Ersatz
+794|Jäger
+795|Von Jägern, die gegangen sind:
+796|Wartet
+797|Uhr angehalten · noch {0} Std.
+798|Es fehlen noch Jäger.
+799|noch {0} Std.
+800|Endet {0}
+801|Mitglieder
+802|: das Team
+803|Die nächste Auslosung
+804|von {0} öffnet
+805|Du bist in der nächsten Auslosung dabei.
+806|Noch frei
+807|Neuer Rekord
+808|Gehalten: {0}{1}
+809|{0}Der Thron
+810|Noch kein Team hat den Grinsenden Gott geschafft. Der schnellste Sieg innerhalb von {0} Stunden holt den Thron.
+811|Thron erobert von
+812|Als Erste geschafft. Schlagt
+813|und holt euch den Thron.
+814|Ruhmeshalle
+815|Noch keine Siege
+816|Rang S
+817|6 Jäger ·
+818|{0} Schritte
+819|{0} Stockwerke
+820|Jäger in Raids
+821|Keine Raids
+822|Raids konnten nicht geladen werden.
+823|Lädt …
+824|Andere Teams
+825|Laufende Raids
+826|Der nächste Raid startet bei 6 freien Jägern.
+827|Zuletzt beendet
+828|{0}Gewonnen
+829|Zeit abgelaufen
+830|Gewonnen
+831|Weltentor
+832|Raids
+833|{0} live
+834|0 live
+835|Das Tor lädt noch – versuch es gleich noch einmal.
+836|Schon gezählt.
+837|Melde dich mit Apple an, um deine Gilde zu rufen.
+838|Das Horn lässt sich gerade nicht blasen.
+839|Du hast deine Gilde heute schon gerufen.
+840|Horn geblasen: {0}{1} gerufen
+841|Noch keine Gilde zum Rufen – füg zuerst einen Jäger hinzu.
+842|Das Weltentor ist GEFALLEN – ganz Awakened hat diese Woche @A{0} zu Fall gebracht.
+843|Das Weltentor – {0} – ist in Awakened zu {1} % besiegt.
+844|{0} des Schadens kommen von mir. Jeder Schritt, jedes Stockwerk und jede Stunde Schlaf zählt.
+845|Meine {0} Schläge stecken darin. Jeder bestätigte Schritt zählt.
+846|Fortschritt kopiert – einfügen und abschicken
+847|Teilen wird auf diesem Gerät nicht unterstützt
+848|DER LANGE TAG
+849|Zwanzigtausend bestätigte Schritte an einem einzigen Tag. Die Straße hat es bemerkt.
+850|DIE MORGENWACHE
+851|Fünf Morgendämmerungen in sieben Tagen, wach vor der Sonne. Auch diese Stunden zählt das System.
+852|DAS SPÄTE SIEGEL
+853|Jeder Schwur gehalten, besiegelt in der letzten Stunde des Tages. Disziplin geht nicht früh schlafen.
+854|DER MONTAGSEID
+855|Vier Montage in Folge, Eisen in der Hand. Die meisten geben beim ersten auf.
+856|DIE DREIFACHE JAGD
+857|Drei Tore auf einmal betreten. Gier – oder Mut. Das Register macht keinen Unterschied.
+858|DIE HUNDERTERTREPPE
+859|Hundert bestätigte Stockwerke in einer Woche. Der Pilger ist langsamer geworden, um zuzusehen.
+860|SIEBEN STILLE NÄCHTE
+861|Sieben Nächte echter Ruhe in Folge. Der Schlaflose kann dich nicht ansehen.
+862|ZEHNMAL ZEHNTAUSEND
+863|Zehntausend Schritte, zehn Tage in Folge. Das meinten die alten Texte mit dem Weg.
+864|DER HORT
+865|Fünftausend Seelen, nicht ausgegeben. Der Marktplatz flüstert deinen Namen.
+866|DER LEERE BEUTEL
+867|Ein Vermögen verdient und nichts zurückgehalten. Das System achtet, wer ausgibt.
+868|DIE DREIZEHNTE
+869|Etage dreizehn, am Dreizehnten. Der Turm hat Humor. Keinen freundlichen.
+870|DER SIEG VOR DEM MORGEN
+871|Ein Boss, besiegt vor sieben Uhr. Er hat den Morgen nie gesehen. Du auch nicht.
+872|DER ECHOGÄNGER
+873|Ein Freund, im Turm gerächt. Er kniet nicht mehr, weil du es nicht zugelassen hast.
+874|DIE LEGION
+875|Zwei Schatten marschieren hinter dir. Das ist keine Eskorte mehr. Das ist der Anfang eines Heerzugs.
+876|DIE HALBE SCHATZKAMMER
+877|Fünfundzwanzig Relikte auf einmal. Das Sammelbuch blättert jetzt für dich um.
+878|DIE MAKELLOSEN VIERZEHN TAGE
+879|Vierzehn perfekte Tage in Folge. Das System hat seine eigenen Daten zweimal geprüft.
+880|DER BRIEFFREUND
+881|Vier Briefe aufbewahrt. Er bemerkt Jäger, die seine Briefe behalten.
+882|DER STÄHLERNE MONAT
+883|Dreißig Tage gegangen, keiner unter achttausend. Die Straße geht jetzt mit dir.
+884|DAS MARATHONPHANTOM
+885|Fünfundzwanzigtausend Schritte in einem Umlauf der Sonne. Der Geist hat Beschwerde eingelegt.
+886|ZWÖLF DUNKLE TORE
+887|Zwölf verschiedene Bosse besiegt. Dem Dungeon gehen die Verstecke aus.
+888|RUHE UND EISEN
+889|Hart trainiert und sieben Stunden geschlafen, fünf Tage in Folge. Der Schlaflose Aufstieg lässt grüßen.
+890|DER HIMMELWÄRTSTAG
+891|Fünfzig Stockwerke an einem einzigen Tag. Das Weltenrückgrat hat Schritte auf seinem Rücken gespürt.
+892|DAS VIERZIGSTE SCHLOSS
+893|Vierzig Etagen des Turms, geöffnet. Sechzig Schlösser bleiben. Der Architekt zählt mit dir.
+894|DER UNGEBROCHENE PAKT
+895|Eine Flamme von dreißig Tagen mit einem Jäger. Die meisten Ehen halten weniger.
+896|DAS KISSEN DES DRACHEN
+897|Zwanzigtausend Seelen auf einmal. Wesen mit Flügeln haben es bemerkt.
+898|GEHEIME QUEST GESCHAFFT – {0}
+899|+{0} Seelen. Diese Quest steht auf keiner Liste. Das tat sie nie.{1}
+900|◈ GEBORGENE FRAGMENTE
+901|Anomalien
+902|ANOMALIEN
+903|SCHLIESSEN
+904|Nichts verzeichnet. Und doch gibt es das Regal.
+905|NOCH {0} UNVERZEICHNETE QUESTS UNENTDECKT
+906|Jeder Boss, den du besiegst, lässt mit einer Chance von 1 zu {0} seinen Schatten zurück.
+907|Deine Schatten erheben sich von den Knien. Die Armee marschiert wieder.
+908|Deine Schatten knien, ungenährt. Sie warten – sie gehen nicht.
+909|Schatten: {0}
+910|der Erschlagene
+911|ERHEBE DICH – {0} schließt sich deiner Armee an.
+912|TIPPE, UM DEN PAKT ZU BESIEGELN
+913|ERHEBE DICH.
+914|Ein mythischer Schatten. Er marschiert auf einem eigenen Platz. +{0} % Kraft.
+915|Er marschiert mit dir im Aufstieg. +{0} % Kraft.
+916|Deine Plätze sind voll. Lass in deiner Schattenarmee einen Schatten ruhen, damit er marschieren kann.
+917|Alle {0} Plätze marschieren schon. Lass zuerst einen ruhen.
+918|MYTHISCHER SCHATTEN
+919|SCHATTEN RANG {0}
+920|· KNIET
+921|MARSCHIERT
+922|Noch keine Schatten. {0}
+923|Schattenarmee
+924|SCHATTENARMEE
+925|{0}{1} MARSCHIEREN · {2} PLÄTZE AUF DEINEM RANG{4}
+926|· DIE ARMEE KNIET (seit {0} Tagen ungenährt)
+927|SCHATTENARMEE · {0} ›
+928|{0} · KNIET
+929|Schatten:
+930|+{0} % in jedem Kampf im Aufstieg · er marschiert mit dir
+931|eine perfekte Serie von {0} Tagen
+932|Platz {0} der Schritte-Rangliste
+933|die Top 10 der Schritte-Rangliste
+934|ist deiner Gilde beigetreten
+935|JÄGER
+936|BOSSE
+937|Füg Jäger hinzu, um den Gildenfortschritt zu vergleichen.
+938|UNBEKANNT
+939|In den letzten 24 Stunden keine Heldentaten.
+940|Pakt mit {0}
+941|Geh mit {0} auf eine Koop-Jagd, um eine tägliche Paktserie zu starten – tut euch jeden Tag zusammen, ob Sieg oder Niederlage, damit die Flamme brennt.
+942|🔥 Serie: {0} Tage
+943|– tut euch heute wieder zusammen, damit sie weiterbrennt.
+944|Serie gerissen
+945|– ein gemeinsamer Koop-Dungeon heute entzündet eine neue Flamme.
+946|Bestwert aller Zeiten:
+947|Tage Serie.
+948|Bund:
+949|Koop {0} gemeinsam besiegt.
+950|Letzte Jagd: {0}{1}.
+951|EWIG
+952|INFERNO
+953|LOHE
+954|FLAMME
+955|GLIMMEN
+956|FUNKE
+957|Jäger entfernen
+958|Abbrechen
+959|Entfernen
+960|{0}, noch kein Bund
+961|noch kein Bund
+962|{0}Gesichert
+963|übrig
+964|{0}, Flamme seit {1} Tagen
+965|Bund: {0} {1}
+966|Noch keine Flamme
+967|Eure erste gemeinsame Jagd entzündet sie.
+968|Eure Flamme erlischt gleich
+969|Geh vor Mitternacht mit {0} auf eine Jagd – ob Sieg oder Niederlage, dabei sein hält sie am Brennen.
+970|Übrig
+971|Für heute gesichert
+972|Ihr seid dem Ruf gemeinsam gefolgt – {0} wartet, und die Flamme brennt weiter.
+973|Die Flamme ist erkaltet
+974|Startet eine gemeinsame Jagd, um eine neue Serie zu entzünden.
+975|Nächste Stufe
+976|Noch {0} Tage
+977|gemeinsam bis zur Stufe {0}{1}.
+978|Höchster Bund
+979|Die ewige Flamme – kein Bund brennt heißer.
+980|Pakt geschmiedet: {0} ·
+981|Rang {0}
+982|Tage Flamme
+983|Tage
+984|Verbunden
+985|Aller Zeiten
+986|Beste Flamme
+987|Bosse
+988|Besiegt
+989|Die Kette
+990|Letzte 14 Tage
+991|Gemeinsam gejagt
+992|Bestwert aller Zeiten
+993|Heute – noch nicht
+994|Gemeinsam in den Dungeon
+995|Flamme neu entzünden
+996|Gemeinsam jagen
+997|Noch einmal jagen
+998|Tägliche Jagden mit {0} sind aus
+999|Jeden Tag Jagd mit {0}
+1000|FORTSETZEN
+1001|Server nicht erreichbar. Versuch es noch einmal.
+1002|Bünde brennen
+1003|{0} am heißesten
+1004|Tägliche Jagden mit Freunden sind aus ·
+1005|EINSCHALTEN
+1006|Tägliche Jagden mit Freunden sind an ·
+1007|AUSSCHALTEN
+1008|Noch keine Pakte.
+1009|Geh mit einem Freund auf eine Koop-Jagd, um eure erste Flamme zu entzünden – ob Sieg oder Niederlage, gemeinsam dabei sein hält sie am Brennen.
+1010|Jäger suchen …
+1011|Einen Jäger finden
+1012|Zurück
+1013|Koop · Dungeon-Serien
+1014|Paktflammen
+1015|Tippe auf eine Flamme, um euren ganzen Bund zu sehen
+1016|Freund hinzufügen
+1017|Einen Jäger einladen
+1018|Ihr bekommt beide 500 Seelen
+1019|Gib den Namen eines Jägers ein.
+1020|Melde dich an, um Freunde hinzuzufügen.
+1021|Anfrage konnte nicht gesendet werden.
+1022|Ihr seid jetzt Freunde.
+1023|Schon befreundet.
+1024|Anfrage läuft schon.
+1025|Freundschaftsanfrage gesendet.
+1026|Netzwerkfehler
+1027|{0} BESIEGT
+1028|Raid
+1029|Festtag
+1030|Rang {0}
+1031|KOOP
+1032|BESIEGT
+1033|Noch keine Bosse besiegt.
+1034|Noch keine Koop-Jagden verzeichnet – ruf dir in den Pakten einen Verbündeten.
+1035|Noch keine Jagden verzeichnet. Von jetzt an steht jeder Sieg hier, sobald er passiert.
+1036|mit {0}
+1037|NIEDERLAGE
+1038|+{0} Seelen
+1039|besiegt
+1040|geschafft
+1041|Unbekannt
+1042|Schatten
+1043|Meilensteine
+1044|Drops
+1045|Seelen
+1046|Gesundheit
+1047|Gilde
+1048|Heldentaten
+1049|{0} weitere ansehen
+1050|hat Etage {0} geschafft und den Titel verdient
+1051|Club der 100.000 Schritte
+1052|Ruhmeshalle der Schritte
+1053|{0} Bosse
+1054|HEUTE
+1055|GESTERN
+1056|DIESE WOCHE
+1057|FRÜHER
+1058|· für {0} Seelen verkauft
+1059|Gefällt dir
+1060|Gefällt mir
+1061|Geschlafen
+1062|+{0} % in jedem Kampf im Aufstieg
+1063|Erhobene Schatten
+1064|Der Raid-Boss
+1065|Raid geschafft
+1066|Mythischer Drop
+1067|JÄGER
+1068|Diese Heldentat ist nicht mehr in deinem Feed.
+1069|Du kannst bis zu 12 Heldentaten pro Minute liken. Versuch es gleich noch einmal.
+1070|Das hat gerade nicht geklappt.
+1071|♥ LIKES FÜR DEINE HELDENTATEN
+1072|{0} NEU
+1073|LIKES
+1074|· +{0} Seelen
+1075|Noch nichts.
+1076|Ein Sieg zahlt immer zurück:
+1077|2× den Einsatz
+1078|Ein Sieg zahlt zurück
+1079|– jeder Rang außer {0}.
+1080|Der Usurpator
+1081|Die Krone gehört jetzt mir allein.
+1082|Selbst gestohlen war sie schwer.
+1083|Der Thronräuber
+1084|Ein Thron. Ein Anwärter. Ich.
+1085|Ich habe die Maske zu lange getragen.
+1086|Fangkopf
+1087|Du wirst diesen Turm nicht verlassen.
+1088|Beiß … die Hand …
+1089|Feuerkopf
+1090|Brennt. Ihr alle, brennt.
+1091|Das Feuer … brennt ohne mich weiter.
+1092|Rauchkopf
+1093|Du kannst nicht treffen, was du nicht siehst.
+1094|Am Ende … nur Rauch.
+1095|Drei Köpfe
+1096|Schlafende Form
+1097|Erwachte Form
+1098|Das erste Siegel bricht.
+1099|Berserkerform
+1100|Das zweite Siegel bricht.
+1101|Letzte Evolution
+1102|Letzte Form
+1103|Das letzte Siegel bricht.
+1104|Der Alchemist
+1105|Der Schläger
+1106|Der Schild
+1107|Giftform
+1108|Akt II · Die erste Phiole
+1109|Vielarmige Form
+1110|Die zweite Phiole
+1111|Form der letzten Phiole
+1112|Akt III · Die letzte Phiole
+1113|Jede Bestie auf diesen Etagen kam aus meinen Phiolen.
+1114|Du bist es also, der meine Arbeit zerstört.
+1115|Der Architekt hat diesen Turm gebaut. Ich habe ihn gefüllt.
+1116|Darf ich vorstellen: meine Besten. Sie waren einmal Menschen.
+1117|Du willst den Schöpfer schlagen? Kühn.
+1118|Verschwenderisch. Ich mache einen neuen.
+1119|Gut. Dann mache ich es selbst.
+1120|Machen wir ein Experiment. Such dir eine aus.
+1121|Noch einmal.
+1122|Letzte Chance. Wähle gut.
+1123|Eine heilt. Zwei verfluchen.
+1124|Hm. Glück gehabt.
+1125|Ah. Die brennt.
+1126|Spürst du, wie deine Kraft dich verlässt?
+1127|Noch nicht. Drei habe ich für mich aufgehoben.
+1128|Oh … das ist besser.
+1129|Mehr. Ich brauche mehr.
+1130|Sechs Hände. Sechsmal so viel Arbeit.
+1131|Dachtest du, ich lasse eine ungenutzt?
+1132|Die hier habe ich für dich gemacht.
+1133|Trink sie aus.
+1134|Der Architekt … wird nicht so gütig sein.
+1135|Ein prächtiges Exemplar. Was übrig ist, behalte ich.
+1136|Zurück für die nächste Dosis?
+1137|Akt I · Der Schöpfer
+1138|Bring zuerst seine Rohlinge zu Fall. Solange sie stehen, ist er unantastbar.
+1139|Er ist wieder bei voller Gesundheit. Du nicht.
+1140|ETAGE 104 · DREI PHIOLEN
+1141|Der Alchemist hält stand
+1142|Etage 104 bezwungen
+1143|Schöpfer + Rohlinge
+1144|Der Architekt
+1145|Die Gießerei
+1146|Konstrukt
+1147|Belagerungskrone
+1148|Tresorkrone
+1149|Orakelkrone
+1150|Reliquienkrone
+1151|Das Gerüst
+1152|Brennend
+1153|Ich habe jede Etage dieses Turms gezeichnet. Du bist die letzte Linie, die ich ausradiere.
+1154|So. Du bist also der, der meinen Turm erklommen hat.
+1155|Ich habe jede Stufe gezeichnet, auf der du geblutet hast. Jeder Bestie, die du getötet hast, gab ich ein Zimmer.
+1156|Der Alchemist hat ihn gefüllt. Ich habe ihn gebaut. Und was ich baue, kann ich auch vernichten.
+1157|Komm. Ich zeige dir, wie man einen Turm macht.
+1158|Schon wieder hier. Ich habe die Pläne neu gezeichnet.
+1159|Du kratzt am Stein. Der Stein merkt es nicht.
+1160|Aus der Form. Gegossen, gekühlt, losgeschickt.
+1161|Noch eins.
+1162|Die Gießerei wird nie müde.
+1163|Schutt. Ich habe mehr davon.
+1164|Du hast meine Gießerei zerstört? Dann baue ich mit meinen eigenen Händen.
+1165|Genug.
+1166|Du willst sehen, was diesen Turm hält? Sieh nach unten.
+1167|Das bin ich. Jeder Stein davon erinnert sich an dich.
+1168|Belagerung. Halte die Stellung, wenn du kannst.
+1169|Tresor. Nichts, was du tust, wird etwas ändern.
+1170|Orakel. Ich sehe deinen nächsten Zug vor dir.
+1171|Reliquie. Öffne sie. Trau dich.
+1172|Mein Gerüst … einerlei. Die Krone hält.
+1173|Das Gerüst steht wieder. Brennend.
+1174|Verderben.
+1175|Gift. Wie passend.
+1176|Deine Stärke? Die nehme ich zurück.
+1177|Deine Rüstung war immer meine.
+1178|Ein Geschenk. Selbst ich ziehe mal eine falsche Linie.
+1179|Du hast jede Form zerbrochen, die ich gezeichnet habe.
+1180|Dann verbrenne ich die Pläne. Und dich mit ihnen.
+1181|Der Turm … gehört dir.
+1182|Bau etwas Besseres.
+1183|Ausradiert. Wie es jeder Linie gebührt.
+1184|Akt I · Die Gießerei
+1185|Akt II · Die wahre Form
+1186|Akt III · Brennend
+1187|Zerstör die Gießerei, dann kommen keine Konstrukte mehr. Oder ignorier sie und streck ihn nieder.
+1188|Die Krone wechselt alle 3 Runden die Form. Wirf das Gerüst um, um sie festzuhalten.
+1189|Er wird jede Runde stärker. Bring es zu Ende.
+1190|ETAGE 105 · DIE LETZTE ETAGE
+1191|Der Architekt hält stand
+1192|Der Turm gehört dir
+1193|Architekt + Gießerei
+1194|Die Schwelle
+1195|Das Untergewölbe
+1196|Der Aschene Aufstieg
+1197|Die Hohle Weite
+1198|Die Vergoldete Stufe
+1199|Die Zerklüftete Spanne
