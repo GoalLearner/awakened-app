@@ -552,7 +552,7 @@
 1151|L’Ossature
 1152|En flammes
 1153|J’ai dessiné chaque étage de cette tour. Tu es le dernier trait que j’effacerai.
-1154|Ainsi, voilà qui a gravi ma tour.
+1154|Alors c’est toi qui as gravi ma tour.
 1155|J’ai dessiné chaque marche où tu as saigné. À chaque bête que tu as tuée, j’avais donné une salle.
 1156|L’Alchimiste l’a remplie. Je l’ai bâtie. Et ce que je bâtis, je peux le défaire.
 1157|Viens. Je vais te montrer comment on fait une tour.

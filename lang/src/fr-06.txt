@@ -539,7 +539,7 @@
 3538|Ta journée tourne à ton propre minuit. La semaine, pour chaque chasseur du monde, tourne le dimanche à minuit PST.
 3539|La semaine du classement finit dimanche, à minuit PST. Emploie bien le dernier jour.
 3540|LA RÈGLE DU SYSTÈME
-3541|Fais la chose. Le système ne croit rien d’autre.
+3541|Agis. Le système ne croit rien d’autre.
 3542|LE PREMIER ÉVEILLÉ
 3543|Le Premier Éveillé — pose {0}
 3544|CONTINUER
