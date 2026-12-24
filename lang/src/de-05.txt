@@ -1,0 +1,600 @@
+2400|Das Schicksal hat geantwortet:
+2401|Gezogen:
+2402|Doppelt: {0} ({1}{2}
+2403|). Limit erreicht, für {0} Seelen verkauft.
+2404|). Limit erreicht ({0}).
+2405|Doppelt: {0} ({1}). Du hast {2}.
+2406|{0}{1} (Gewöhnlich).
+2407|Das Schicksal hat geantwortet.
+2408|Ansehen
+2409|SYSTEMERGEBNIS · DROP
+2410|ULTRASELTEN
+2411|„Ein Relikt des Hohlen Königs ist erwacht.“
+2412|„Ein seltenes Relikt ist erwacht.“
+2413|Koop-Tor {0}
+2414|Nachtfall
+2415|MYTHISCH · {0}
+2416|MEGASELTEN
+2417|◆ MYTHISCH · {0}
+2418|TIPPE, UM DEINE LEGENDE ZU HOLEN
+2419|BESIEGT
+2420|BOSS RANG S BESIEGT
+2421|TOR {0} GEBROCHEN
+2422|DER GIPFEL GESCHAFFT
+2423|RANG S BESIEGT: {0}
+2424|HERRSCHER
+2425|KRONE
+2426|Die Finsternis antwortet.
+2427|Die lange Wache endet.
+2428|VERDIENT, NICHT GEKAUFT
+2429|DROPRATE
+2430|EINE MYTHISCHE KLINGE, VERDIENT, NICHT GEKAUFT
+2431|EIN MYTHISCHER FOKUS, VERDIENT, NICHT GEKAUFT
+2432|EIN MYTHISCHER BOGEN, VERDIENT, NICHT GEKAUFT
+2433|EIN MYTHISCHES RELIKT DES REICHS
+2434|TROPHÄE DER JAGD
+2435|GESCHAFFT:
+2436|BESIEGT:
+2437|FINSTERNIS
+2438|TRAUMSTURZ
+2439|ZWILLINGSSCHUSS
+2440|{0} · DER SCHLAG TRIFFT ZWEIMAL (×2)
+2441|BOSS RANG S
+2442|KOOP-TOR {0}
+2443|HALLE DES ERSTEN TRÄGERS
+2444|GETRAGEN VON
+2445|ERSTER TRÄGER:
+2446|RANG S
+2447|Erbeutet von: {0}.
+2448|Am Tor erbeutet, mit deinem Verbündeten.
+2449|Dein Name steht jetzt im Aufstieg geschrieben.
+2450|Schlafziel erreicht: 6,5 Stunden oder mehr
+2451|Training bestätigt (10 Min. oder mehr)
+2452|Der Boss
+2453|{0}
+2454|Bester Tag
+2455|Beste Nacht
+2456|Beste Einheit
+2457|Beste {0} Tage
+2458|Ein versiegeltes Relikt
+2459|{0} · wird gleich enthüllt
+2460|· doppelt
+2461|{0}{1} VERKAUFEN
+2462|DOPPELTE
+2463|{0} als Freund hinzufügen
+2464|Nicht gesendet · tippe für einen neuen Versuch
+2465|Jetzt Freunde
+2466|Anfrage gesendet
+2467|Siegbedingung
+2468|Festtagsbeute
+2469|Set vollständig
+2470|Eins, das du nicht hast
+2471|Wird gleich enthüllt
+2472|Diesmal keins
+2473|{0} zu wenig
+2474|/ {0} Stockwerke
+2475|Besiegt
+2476|Siegbedingung ·
+2477|erfüllt
+2478|Erster Sieg
+2479|{0} Sieg
+2480|Bedingung erfüllt
+2481|Gemeinsam besiegt
+2482|Geschafft in
+2483|MVP der Jagd
+2484|{0} hat die Jagd getragen
+2485|+{0} % Seelen und Reliktglück
+2486|Der Hunger ist gestillt · 2× Seelen
+2487|Pakt mit {0} · {1} Tage
+2488|Festtagstor
+2489|Jagd: {0} · Rang {1}
+2490|Tag {0} hat nicht gereicht{1}. Die Serie endete vorzeitig.
+2491|Entkommen
+2492|Siegbedingung{0}
+2493|Die Zeit ist abgelaufen
+2494|der Bedingung
+2495|Überlebt
+2496|Du brauchst keine Jagd mehr: Er fällt von selbst, wenn du einen Lauf beendest.
+2497|Jag noch einmal, und heute zählt.
+2498|Noch einmal jagen
+2499|Noch einmal rufen
+2500|Eins
+2501|Zwei
+2502|Drei
+2503|Vier
+2504|Fünf
+2505|Sechs
+2506|Sieben
+2507|Acht
+2508|Neun
+2509|Zehn
+2510|Nur Seelen
+2511|Mit {0}
+2512|Zusammen
+2513|1 versiegelt · wird gleich enthüllt
+2514|{0} versiegelt · werden gleich enthüllt
+2515|Verkauft
+2516|Alles verkauft
+2517|{0} · {1} besiegt
+2518|{0} Bosse besiegt
+2519|Solo-Jagden
+2520|Koop-Jagden
+2521|{0} Bosse besiegt.
+2522|Jetzt steig auf.
+2523|Kämpf dich Etage für Etage und Runde für Runde nach oben, mit deinen eigenen Angriffen.
+2524|Den Aufstieg betreten
+2525|Boss besiegt
+2526|Erster Boss besiegt
+2527|ist gefallen.
+2528|Boss dieses Rangs{0}
+2529|· erster Sieg
+2530|Jeder Schlag war ein Schritt, den du gegangen bist.
+2531|Rang aufgestiegen
+2532|Du bist aufgestiegen
+2533|auf
+2534|Rangpunkte
+2535|Niemand steigt aus Versehen auf.
+2536|Schreib, wo du angefangen hast und wo du jetzt stehst. Genau das kann sich ein neuer Jäger nicht vorstellen.
+2537|Koop-Sieg
+2538|Erster Koop-Sieg
+2539|ist geschafft.
+2540|Der Dungeon
+2541|Gruppe mit
+2542|· erster Koop-Sieg
+2543|Manche Türen öffnen sich nicht für einen allein.
+2544|Erzähl, wie es ist, mit jemandem an deiner Seite zu jagen. Das zeigt kein Screenshot.
+2545|Bewertung schreiben
+2546|Öffnet den App Store
+2547|Von: {0}
+2548|ANLEGEN · +{0}
+2549|{0} BEHALTEN
+2550|TROTZDEM ANLEGEN
+2551|angelegt – ersetzt {0}.
+2552|Dieses Relikt ist schon angelegt.
+2553|Dieses Relikt lässt sich hier nicht anlegen.
+2554|Jeder Wochenboss
+2555|Etage {0} im Aufstieg
+2556|Rüstkraft {0} · {1} / {2} angelegt
+2557|MAX
+2558|alle verkaufen +{0}
+2559|ULTRA
+2560|LEGENDÄR
+2561|Tor {0}
+2562|Versiegelt
+2563|Unentdeckt
+2564|Zuerst · {0}
+2565|Im Besitz
+2566|{0}Alles geschafft
+2567|{0}Rang {1} nötig
+2568|{0}Tor geschafft
+2569|Aktuelles Tor
+2570|Tor versiegelt – erreiche Rang {0}, um einzutreten
+2571|Tor Rang {0}
+2572|Tore geschafft
+2573|Bosse gemeistert
+2574|Ultrarelikte
+2575|GEWÖHNLICH
+2576|ANGELEGT
+2577|Neu erhalten
+2578|{0} im Besitz
+2579|Besiege @A{0}
+2580|In dieser Stufe gibt es noch nichts.
+2581|UNBEKANNTES RELIKT
+2582|HÖCHSTLEVEL
+2583|AUFWERTEN
+2584|Nächstes: {0}{1}
+2585|· noch {0} nötig
+2586|RELIKTLEVEL
+2587|{0} durch Aufwertungen
+2588|⚔ SPEZIALANGRIFF FREIGESCHALTET –
+2589|⚔ Höchstlevel schaltet frei:
+2590|(×{0} unter {1} %)
+2591|{0}. Weder käuflich noch verkäuflich.
+2592|Gedroppt von: {0}
+2593|Set · trag {0} davon für den vollen Bonus
+2594|Verdient
+2595|Zuerst gefunden
+2596|Du hast {0}
+2597|ABLEGEN
+2598|IM BUILD ANLEGEN
+2599|ANLEGEN: {0}
+2600|{0} ERSETZEN
+2601|{0} kann nicht angelegt werden – kein Platz angegeben.
+2602|{0} angelegt – ersetzt {1}.
+2603|{0} aufgewertet – LV {1}, {2}
+2604|Nicht genug Seelen, um dieses Relikt aufzuwerten.
+2605|Training
+2606|Krafttraining
+2607|⚔ Der Turm erinnert sich – dein Aufstieg ist wieder auf Etage {0}
+2608|Du brauchst eine Uhr oder eine Trainings-App.
+2609|Apple Health zeichnet ein Training nur auf, wenn eine Apple Watch, Oura, Whoop oder eine Fitness-App wie Strava oder Nike Run Club es erfasst. Dein iPhone allein erstellt keine Trainingsdaten. Trainierst du ohne Uhr, dann erfass die Einheit in einer Trainings-App, die in Apple Health schreibt, damit Awakened sie bestätigen kann.
+2610|Du brauchst ein Gerät oder eine App, die deinen Schlaf aufzeichnet.
+2611|Apple Health zeichnet Schlaf auf, wenn eine Apple Watch, ein Oura-Ring oder eine passende Schlaf-App ihn erfasst. Dein iPhone allein erstellt keine vollständigen Schlafdaten. Achte darauf, dass dein Gerät oder deine Schlaf-App mit Apple Health abgleicht, damit Awakened sie bestätigen kann.
+2612|Braucht Schlafdaten von Apple Watch, Oura oder einer Schlaf-App, die mit Apple Health abgleicht.
+2613|Braucht ein erfasstes Training und aktive Kalorien aus Apple Health.
+2614|Braucht ein Training, erfasst von Apple Watch, Oura, Whoop oder einer Fitness-App, die mit Apple Health abgleicht.
+2615|Dein iPhone zählt die Kalorien beim Gehen. Eine Apple Watch zählt alles.
+2616|Neue Jäger starten mit einem Partner.
+2617|Jag an der Seite eines neuen Jägers
+2618|Neue Jäger starten jetzt mit einem aktiven Partner und einem Koop-Boss. Spiel an den meisten Tagen, dann könntest du dieser Partner sein. Du kannst es bei den Auto-Jagden ausschalten.
+2619|Sieh, was als Nächstes kommt
+2620|Bei deinen Jagden siehst du jetzt die Bosse des nächsten Rangs hinter einem Schloss. Tippe einen an, um zu sehen, wie viel XP ihn öffnen.
+2621|Das Register ist offen
+2622|Deine Siege, XP und Schritte stehen dort vom ersten Tag an.
+2623|Neue Musik im Turm
+2624|Der Aufstieg hat drei neue Songs. Bei jedem Besuch läuft ein anderer.
+2625|Wir sind das, was wir immer wieder tun. Vortrefflichkeit ist also keine Tat, sondern eine Gewohnheit.
+2626|– Aristoteles
+2627|Das Geheimnis deiner Zukunft liegt in deinem täglichen Tun verborgen.
+2628|Kleine Übungen, jeden Tag beständig wiederholt, führen zu großen Leistungen.
+2629|Du steigst nicht auf die Höhe deiner Ziele. Du fällst auf das Niveau deiner Systeme.
+2630|Jede deiner Handlungen ist eine Stimme für den Menschen, der du werden willst.
+2631|Die Ketten der Gewohnheit sind zu schwach, um sie zu spüren, bis sie zu stark sind, um sie zu brechen.
+2632|Gewinn den Morgen, gewinn den Tag.
+2633|Motivation bringt dich in Gang. Gewohnheit hält dich in Bewegung.
+2634|Ein Gramm Praxis ist mehr wert als eine Tonne Theorie.
+2635|Der Unterschied zwischen dem, der du bist, und dem, der du sein willst, ist das, was du tust.
+2636|– Unbekannt
+2637|Erfolg ist die Summe kleiner Anstrengungen, Tag für Tag wiederholt.
+2638|Disziplin ist die Brücke zwischen Zielen und Erfolg.
+2639|Nicht die Zeit, die wir haben, ist zu kurz, sondern die, die wir vergeuden, ist zu lang.
+2640|– Seneca
+2641|In einem Jahr wirst du dir wünschen, du hättest heute angefangen.
+2642|Sei jeden Tag da. Allein das bringt dich vor die meisten.
+2643|Streite nicht länger darüber, wie ein guter Mensch sein soll. Sei einer.
+2644|– Mark Aurel
+2645|Du hast Macht über deinen Geist, nicht über äußere Ereignisse. Erkenne das, und du findest Stärke.
+2646|Was das Handeln hemmt, treibt es voran. Was im Weg steht, wird zum Weg.
+2647|Beschränke dich auf die Gegenwart.
+2648|– Epiktet
+2649|Nicht was dir geschieht, zählt, sondern wie du darauf reagierst.
+2650|Niemand ist frei, der nicht über sich selbst Herr ist.
+2651|Während wir auf das Leben warten, vergeht es.
+2652|Schwierigkeiten stärken den Geist wie Arbeit den Körper.
+2653|Glück ist, wenn Vorbereitung auf Gelegenheit trifft.
+2654|Vortrefflichkeit ist nie ein Zufall. Sie ist das Ergebnis hoher Absicht und kluger Ausführung.
+2655|Gewohnheiten sind der Zinseszins der Selbstverbesserung.
+2656|Deine Richtung sollte dir viel wichtiger sein als deine aktuellen Ergebnisse.
+2657|Werde jeden Tag 1 % besser.
+2658|Disziplin ist Freiheit.
+2659|Wenn es schlecht läuft, lauf nicht mit.
+2660|Wer weiß, was zählt, weiß auch, was nicht zählt.
+2661|Menschen sind am besten, wenn sie tief in etwas Schwieriges versinken.
+2662|Was der Geist sich vorstellen und glauben kann, das kann er erreichen.
+2663|Geduld, Ausdauer und Schweiß sind eine unschlagbare Mischung für den Erfolg.
+2664|Es geht nicht darum, deinem Zeitplan Prioritäten zu geben, sondern deinen Prioritäten Zeit.
+2665|Beginne mit dem Ende im Sinn.
+2666|Die meisten hören bei 40 % ihrer wahren Kraft auf.
+2667|Hör nicht auf, wenn du müde bist. Hör auf, wenn du fertig bist.
+2668|Bleib hart.
+2669|Die besten Trader denken in Wahrscheinlichkeiten.
+2670|Du musst nicht wissen, was als Nächstes passiert, um Geld zu verdienen.
+2671|Spiel lange Spiele mit Menschen, die lange denken.
+2672|Verdiene mit deinem Kopf, nicht mit deiner Zeit.
+2673|Lies, was du liebst, bis du das Lesen liebst.
+2674|Die wichtigste Fähigkeit, um reich zu werden: nie aufhören zu lernen.
+2675|Großes entsteht aus harter Arbeit und Ausdauer. Keine Ausreden.
+2676|Ruh dich am Ende aus, nicht in der Mitte.
+2677|Ich bin in meinem Leben immer und immer wieder gescheitert. Genau deshalb habe ich Erfolg.
+2678|Manche wollen, dass es passiert, manche wünschen es sich, andere sorgen dafür.
+2679|Sei Wasser, mein Freund.
+2680|Die höchste Kunst des Krieges ist es, den Feind ohne Kampf zu bezwingen.
+2681|Mitten im Chaos liegt auch eine Gelegenheit.
+2682|Anstrengung ist die einzige Währung, die dauerhaft etwas verändert.
+2683|Je weiter der Horizont, desto kleiner die Konkurrenz.
+2684|Fleiß schlägt Talent, wenn das Talent nicht fleißig ist.
+2685|Sei lieber produktiv als beschäftigt.
+2686|Was wir am meisten fürchten, müssen wir meist am dringendsten tun.
+2687|Es ist egal, wie langsam du gehst, solange du nicht stehen bleibst.
+2688|– Konfuzius
+2689|Eine Reise von tausend Meilen beginnt mit einem einzigen Schritt.
+2690|– Laotse
+2691|Mir scheint, sobald sich meine Beine bewegen, beginnen meine Gedanken zu fließen.
+2692|Verlier vor allem nicht die Lust am Gehen.
+2693|Alle wahrhaft großen Gedanken kommen einem beim Gehen.
+2694|Stück für Stück kommt man weit.
+2695|– Spanisches Sprichwort
+2696|Zum Erfolg fährt kein Aufzug. Du musst die Treppe nehmen.
+2697|Kannst du nicht fliegen, dann renn. Kannst du nicht rennen, dann geh. Kannst du nicht gehen, dann kriech. Aber bleib in Bewegung, egal wie.
+2698|Das Wunder ist nicht, dass ich es geschafft habe. Das Wunder ist, dass ich den Mut hatte anzufangen.
+2699|Nicht den Berg bezwingen wir, sondern uns selbst.
+2700|Pass auf deinen Körper auf. Er ist der einzige Ort, an dem du leben kannst.
+2701|Wer glaubt, keine Zeit für Bewegung zu haben, muss früher oder später Zeit für Krankheit finden.
+2702|Stärke kommt nicht vom Gewinnen. Deine Kämpfe machen dich stark.
+2703|Die letzten drei, vier Wiederholungen lassen den Muskel wachsen.
+2704|Ich hasste jede Minute des Trainings, aber ich sagte mir: „Gib nicht auf. Leide jetzt und leb den Rest deines Lebens als Champion.“
+2705|Zähl nicht die Tage. Sorg dafür, dass die Tage zählen.
+2706|Der einzige leichte Tag war gestern.
+2707|Schwere Entscheidungen, leichtes Leben. Leichte Entscheidungen, schweres Leben.
+2708|Erfolg hat nicht immer mit Größe zu tun. Er hat mit Beständigkeit zu tun.
+2709|Champions spielen weiter, bis es klappt.
+2710|Eins von beiden müssen wir alle ertragen: den Schmerz der Disziplin oder den Schmerz der Reue.
+2711|Wünsch dir nicht, es wäre leichter. Wünsch dir, du wärst besser.
+2712|Amateure warten auf Inspiration. Wir anderen stehen auf und gehen an die Arbeit.
+2713|Talent ist billiger als Kochsalz. Was den Talentierten vom Erfolgreichen trennt, ist eine Menge harte Arbeit.
+2714|Genie ist ein Prozent Inspiration und neunundneunzig Prozent Schweiß.
+2715|Zu keinem Ort, der sich lohnt, gibt es eine Abkürzung.
+2716|Gut getan ist besser als gut gesagt.
+2717|Verlorene Zeit findet man nie wieder.
+2718|Gewohnheit ist entweder der beste Diener oder der schlimmste Herr.
+2719|Sei so gut, dass sie dich nicht übersehen können.
+2720|Wer ein Warum zu leben hat, erträgt fast jedes Wie.
+2721|Wir leiden öfter in der Vorstellung als in der Wirklichkeit.
+2722|Fall siebenmal hin, steh achtmal auf.
+2723|– Japanisches Sprichwort
+2724|Der beste Weg hinaus führt immer hindurch.
+2725|Gib niemals nach. Niemals, niemals, niemals, niemals.
+2726|Je härter der Kampf, desto herrlicher der Triumph.
+2727|Tu, was du kannst, mit dem, was du hast, dort, wo du bist.
+2728|Steh auf, erwache und halt nicht an, bis das Ziel erreicht ist.
+2729|Rang E
+2730|Ganz am Anfang
+2731|Rang D
+2732|Das Bewusstsein wächst
+2733|Rang C
+2734|Beständigkeit entsteht
+2735|Rang B
+2736|Überdurchschnittliche Disziplin. Die meisten kommen nie hierher.
+2737|Rang A
+2738|Wahre Vortrefflichkeit. Das ist selten.
+2739|Rang S
+2740|Elite. Du bist die Disziplin geworden.
+2741|Rang S+
+2742|Legendär. Weniger als 1 % der Menschen sind auf diesem Niveau.
+2743|XP an einem Tag
+2744|Meiste XP an einem einzigen Tag.
+2745|Jede Wiederholung zählt. Die Zahl steigt nur.
+2746|XP insgesamt
+2747|Alle verdienten XP, einschließlich aller Boni.
+2748|Hier warst du schon einmal. Vergiss nicht, was du kannst.
+2749|Der höchste Rang, den du je erreicht hast.
+2750|Wochenkrieger
+2751|Serienjäger
+2752|Eiserner Wille
+2753|Die 200
+2754|Die 365
+2755|Seit zwei Jahren dabei
+2756|Erster Schritt
+2757|Zenturio
+2758|Verdiene insgesamt 500 Punkte
+2759|Die Plackerei
+2760|Erreiche Rang C (1.200 Pkt.)
+2761|Erreiche Rang A (9.000 Pkt.)
+2762|Schattenmonarch
+2763|Erreiche Rang S (16.000 Pkt.)
+2764|Der Eine
+2765|Erreiche Rang S+ (48.000 Pkt.)
+2766|Goldene Stunde
+2767|Verdiene insgesamt 7.500 XP
+2768|Erstes Erwachen
+2769|Verdiene deine erste Klasse (eine von 7)
+2770|Spezialist
+2771|Erreiche Lv 10 in einem Wert
+2772|Erreiche Lv 20 (MAX) in einem Wert
+2773|Universalgelehrter
+2774|Erreiche Lv 5 in 3 oder mehr Werten
+2775|Der Weise
+2776|Erreiche die Klasse Weiser (alle 6 Werte Lv 5+, ausgewogen)
+2777|Vollständig erwacht
+2778|Bring alle 6 Werte aufs Maximum – Gesamtlevel 120 (+2.000 Bonus-XP)
+2779|Legendärer Jäger
+2780|Kalte Seele
+2781|Eiserner Körper
+2782|Stoiker
+2783|Jahr des Schweißes
+2784|Disziplinprobe
+2785|Perfekte Woche
+2786|Perfekter Monat
+2787|Persönliche Bestleistung
+2788|Brich zum ersten Mal einen persönlichen Rekord
+2789|Gewinn deine erste Jagd
+2790|Verdiene 500 XP
+2791|Erreiche Rang C
+2792|Erreiche Rang A
+2793|Erreiche Rang S
+2794|Erreiche Rang S+
+2795|Verdiene 7.500 XP
+2796|Erwecke eine Klasse
+2797|Level 10 in einem Wert
+2798|Level 20 in einem Wert
+2799|Level 5 in allen drei Werten
+2800|Erwache als Weiser
+2801|Level 20 in allen drei Werten (+2.000 XP)
+2802|Fünfundzwanzig gefallen
+2803|Gewinn 25 Jagden
+2804|Hundert gefallen
+2805|Gewinn 100 Jagden
+2806|Fünfhundert gefallen
+2807|Gewinn 500 Jagden
+2808|Tausend gefallen
+2809|Gewinn 1.000 Jagden
+2810|Fünf an einem Tag
+2811|Gewinn 5 Jagden an einem Tag
+2812|Zehn an einem Tag
+2813|Gewinn 10 Jagden an einem Tag
+2814|Jedes Tor
+2815|Gewinn eine Jagd in allen sechs Toren
+2816|Nie allein
+2817|Gewinn 50 Jagden mit anderen Jägern
+2818|Eine Million Schritte
+2819|Geh 1.000.000 Schritte
+2820|Fünf Millionen Schritte
+2821|Geh 5.000.000 Schritte
+2822|Tausend Stockwerke
+2823|Steig 1.000 Stockwerke
+2824|Dreißig Nächte
+2825|Schlaf 7 Stunden in 30 Nächten
+2826|Fünfzig Einheiten
+2827|Trainiere an 50 Tagen
+2828|Cardiotraining
+2829|Täglicher Spaziergang
+2830|Vitalität
+2831|Intelligenz
+2832|Willenskraft
+2833|Reichtum
+2834|ERHOLUNG
+2835|PRÄSENZ
+2836|DISZIPLIN
+2837|REICHTUM
+2838|KLASSE
+2839|TENDENZ
+2840|TENDENZ {0}
+2841|{0} DOMINIERT
+2842|ZIVILIST
+2843|Du bist noch nicht erwacht.
+2844|Trainiere einen Wert auf Lv 5, um deinen Weg zu finden.
+2845|{0} Lv {1}
+2846|ERWACHEN bei {0} Lv {1}
+2847|Lv. {0}
+2848|BEREIT
+2849|Die Reise endet nie. Du auch nicht.
+2850|Dein Körper wird stärker.
+2851|Deine Ausdauer wächst.
+2852|Dein Geist wird schärfer.
+2853|Deine Konzentration wird tiefer.
+2854|Deine Entschlossenheit wird härter.
+2855|Dein Reichtum wächst.
+2856|Wucht · schlägt zuerst zu
+2857|Zähigkeit · überdauert die Jagd
+2858|Taktik · erkennt das Muster
+2859|Präzision · schärft jede Klasse
+2860|Widerstandskraft · trägt jede Klasse
+2861|Wirtschaft · keine Wirkung im Kampf
+2862|Tank
+2863|Zivilist
+2864|Erreiche Level 5 in einem Wert, um deine Klasse zu erwecken.
+2865|Krieger
+2866|Du schlägst am härtesten zu.
+2867|Waldläufer
+2868|Du schlägst zuerst zu, und aus der Ferne.
+2869|Magier
+2870|Du überdauerst, was du bekämpfst.
+2871|Assassine
+2872|Du schlägst zuerst zu.
+2873|Du steckst den Schlag ein und bleibst stehen.
+2874|Händler
+2875|Jede Jagd ist eine Investition.
+2876|Weiser
+2877|Kein einzelner Wert bestimmt dich.
+2878|· perfekte Woche
+2879|· heute nötig
+2880|Di
+2881|Do
+2882|Sa
+2883|So
+2884|Sa–So
+2885|Montag
+2886|Dienstag
+2887|Mittwoch
+2888|Donnerstag
+2889|Freitag
+2890|Samstag
+2891|Sonntag
+2892|✓ Erledigt
+2893|✗ Verpasst
+2894|○ Offen
+2895|– Kommt noch
+2896|Körper
+2897|Geist
+2898|Disziplin
+2899|Lernen
+2900|Wohlbefinden
+2901|Jemand kommt deinem Rang näher
+2902|Lass nicht heute Abend alles reißen. Bring den Tag sauber zu Ende.
+2903|Sie läuft noch, aber nur, wenn du heute fertig wirst. Jetzt nicht blinzeln.
+2904|Du hast 15 Seelen liegen lassen
+2905|Der Bonus von heute ist noch zu haben. Komm rein und hol ihn dir.
+2906|15 Seelen, noch immer nicht abgeholt 👀
+2907|Sie liegen seit heute Morgen da. Holst du sie dir oder was?
+2908|Hol dir deine 15 vor Mitternacht
+2909|Der Tagesbonus startet heute Nacht neu. Zweimal tippen, fertig. Hol ihn dir.
+2910|Die leichtesten 15 Seelen deines Tages
+2911|Der Bonus liegt bereit. Hol ihn jetzt, später dankst du es dir.
+2912|Du hast etwas vergessen (+15)
+2913|Dein täglicher Seelenbonus liegt noch da. Einmal tippen, und er gehört dir.
+2914|Verschlaf nicht 15 Gratis-Seelen
+2915|Noch nicht abgeholt, und die Uhr läuft. Schnapp sie dir, bevor der Tag endet.
+2916|Den Bonus von heute hat noch niemand angerührt. Komm vorbei und sichere ihn dir.
+2917|Dieser Abstand schließt sich nicht von selbst. Geh raus und hol auf.
+2918|Du liegst heute gut im Plan
+2919|Nichts brennt, nichts ist liegen geblieben. Geh eine Runde und bau den Vorsprung aus. 🔥
+2920|Auch ein stiller Vorsprung ist ein Vorsprung
+2921|Genau da, wo du sein willst
+2922|Die Serien sind sicher, die Rangliste ist gnädig. Beste Zeit, um deine Zahlen auszubauen.
+2923|Du hast Luft
+2924|Noch sitzt dir kein Rivale im Nacken. Damit es so bleibt: Sammle Schritte.
+2925|Der Tag läuft für dich. Lass nicht nach und bau das Polster aus, solange es leicht ist.
+2926|Alles ruhig, also bau aus
+2927|Nichts drängt. Genau dann entstehen Vorsprünge. Leg noch etwas drauf.
+2928|Der Schwung ist auf deiner Seite
+2929|Die Serien leben, du stehst gut da. Halt alles in Gang mit einem kurzen Spaziergang.
+2930|Alles geschafft
+2931|Die Hälfte ist geschafft. Weiter so.
+2932|Der Tag ist noch nicht vorbei
+2933|Halt die Serie am Leben
+2934|Der Abend gehört noch dir
+2935|Jetzt nicht ausrollen lassen
+2936|Solide, aber da geht noch was
+2937|Der Tag ist nicht verloren
+2938|Such dir eins aus und los
+2939|Noch ist Zeit, das Blatt zu wenden
+2940|Komm wieder rein
+2941|Lass den Tag nicht davontreiben
+2942|Du hast noch Stunden
+2943|Für eins ist noch Zeit
+2944|Noch nichts erfasst
+2945|Das Rudel ist unterwegs
+2946|Deine Serie lebt noch
+2947|Fang heute Abend klein an
+2948|Noch schnell eins vor dem Schlafen?
+2949|Bring es stark zu Ende
+2950|Heute Abend fehlt noch eins
+2951|So nah dran
+2952|Die Rangliste startet morgen neu
+2953|Bald geht es von vorn los 📉
+2954|Endspurt vor Sonntag
+2955|Das Rudel ist noch unterwegs
+2956|Schon Sehnsucht nach uns?
+2957|Schnell, vor Sonntag
+2958|Vier Tage lang haben die anderen Schritte gesammelt, während du weg warst. Der Abstand ist jetzt echt, aber nicht uneinholbar.
+2959|Vier Tage weg haben ihren Preis. Die Rivalen sind auf-, du bist abgestiegen. Eine gute Einheit, und die Aufholjagd beginnt.
+2960|Dein Platz ist noch frei
+2961|Das Rudel zieht davon
+2962|Das passiert nach einer Woche Pause. Eine Einheit sagt etwas anderes. Komm und beweis es.
+2963|Wir haben das Licht angelassen
+2964|In einer Woche ist das ganze Rudel an dir vorbeigezogen. Es ist ein weiter Weg zurück, aber du hast schon Härteres geschafft. Fang jetzt an.
+2965|Es ist eine Woche her. Dein Platz wartet. Eine Jagd, und du bist wieder dabei.
+2966|Noch ist Zeit zu antworten
+2967|Eine ganze Woche Vorsprung. Ein großer Abstand, aber keine Mauer. Komm zurück und hol heute Abend auf.
+2968|Letzter Tag zum Aufsteigen
+2969|Die Schritte-Rangliste der Woche startet am Sonntag neu. Geh eine Runde und sichere deinen Rang.
+2970|Du hast aufgeholt. Halt den Vorsprung.
+2971|Langer Weg. Gleiches Ziel. Willkommen zu Hause, Jäger.
+2972|Du warst verschwunden. Du bist zurückgekommen. Nur das zählt.
+2973|Eine Woche weg. Der Weg hat gewartet.
+2974|Der Jäger, der zurückkehrt, ist stärker als der, der nie gestolpert ist.
+2975|Speicher voll
+2976|Die letzten Fortschritte werden vielleicht nicht gespeichert. Mach Speicher frei oder melde dich an, um in der Cloud zu sichern.
+2977|Fortschritt konnte nicht auf dem Gerät gespeichert werden.
+2978|Du bist Gründer Nr. {0}
+2979|Fünfzig Bosse besiegt – du gehörst zu den ersten 20 Gründern.
+2980|✦ Du bist Gründer Nr. {0}
+2981|hat eine perfekte Serie von {0} Tagen besiegelt
+2982|ist dem Club der 100.000 Schritte beigetreten
+2983|TAGE IN SERIE
+2984|Awakened verändert sich
+2985|Ab jetzt wachsen dein Rang und deine Werte, wenn du Bosse besiegst. Gewohnheiten gibt es nicht mehr.
+2986|Die meisten von euch spielen wegen der Bosse, und die Bosse leben von dem, was du wirklich tust: Schritte, Treppen, Kalorien, Training und Schlaf. Jetzt gilt das für das ganze Spiel.
+2987|Du behältst alles. Dein Rang, deine Level, Seelen, Ausrüstung, Siege und deine Serie sind alle da, und dein Gewohnheitsverlauf ist gespeichert.
+2988|Jagd
+2989|Deine letzten 14 Tage sind schon gezählt: {0}{1}{2} XP.
+2990|Der Stahlwolf braucht 2.000 Schritte.
+2991|Der Stahlwolf braucht {0} Schritte.
+2992|Der Stahlwolf ist {0} Schritte entfernt.
+2993|Du bist genug gegangen, um heute eine Jagd zu gewinnen.
+2994|Halt deine Serie von {0} Tagen
+2995|ERFOLG
+2996|Tippe zum Überspringen · oder warte
+2997|{0} wählen
+2998|DU WURDEST ANERKANNT.
+2999|DAS SYSTEM VERNEIGT SICH. PRESTIGE {0}.

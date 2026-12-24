@@ -1,0 +1,600 @@
+4800|Trainiere jede große Muskelgruppe: Beine, Hüften, Rücken, Brust, Schultern, Arme und Rumpf.
+4801|Folsäure vor der Schwangerschaft beugt Fehlbildungen vor.
+4802|Passivrauchen erhöht das Risiko für Herzkrankheiten um 25–30 %.
+4803|Das gilt für Nichtraucher, die ihn zu Hause oder bei der Arbeit einatmen. Eine unbedenkliche Menge gibt es nicht.
+4804|Die Obergrenze für Vitamin D liegt für Erwachsene bei 4.000 IE am Tag.
+4805|Mehr über lange Zeit kann das Calcium zu stark ansteigen lassen. Lass deinen Wert prüfen, bevor du hohe Dosen nimmst.
+4806|Bei Frauen kann ein Herzinfarkt auch Übelkeit oder Rückenschmerzen auslösen.
+4807|Brustschmerz ist auch bei Frauen das häufigste Zeichen. Atemnot oder ungewöhnliche Müdigkeit können dazukommen.
+4808|Zügiges Gehen, 3 Stunden pro Woche: 35 % weniger Herzereignisse.
+4809|Bei 72.488 Frauen ging zügiges Gehen von 3 oder mehr Stunden pro Woche mit 35 % weniger einher als seltenes Gehen.
+4810|Nach sechs kurzen Nächten verarbeiteten gesunde Männer Zucker 40 % langsamer.
+4811|Nach sechs Nächten mit 4 Stunden verarbeiteten gesunde junge Männer Zucker wie ältere Erwachsene mit gestörter Glukosetoleranz.
+4812|Vitamin B12 kommt von Natur aus nur in tierischen Lebensmitteln vor.
+4813|Veganer brauchen angereicherte Lebensmittel oder ein Präparat. Ohne B12 drohen Blutarmut und Nervenschäden.
+4814|Wusstest du schon?
+4815|Danke.
+4816|Jede Bewertung hilft einem weiteren Jäger, Awakened zu finden.
+4817|Das hilft anderen Jägern, Awakened zu finden.
+4818|Paktflammen öffnen
+4819|Den Fakt des Tages lesen
+4820|Die Schritte-Rangliste öffnen
+4821|Eine Bewertung im App Store schreiben
+4822|Deine Jagden öffnen
+4823|Apple Health verbinden
+4824|Kalorien
+4825|Werte von gestern
+4826|Halten, um den Tag zu beginnen
+4827|Halten zum Beginnen
+4828|Der Tag gehört dir.
+4829|Die Serie beginnt heute
+4830|Schwurmantel
+4831|Ultraselten
+4832|Hohle Krone
+4833|Erinnerungen sind aus. Du kannst sie jederzeit unter iOS-Einstellungen → Awakened einschalten.
+4834|Bleib dran
+4835|Nur die Morgenlage.
+4836|Der Rest liegt bei dir.
+4837|Noch {0} {1}
+4838|und der Stahlwolf gehört dir. Wir melden uns dann, wenn ein Freund mit dir jagt und wenn deine Serie heute Abend endet.
+4839|Überspringen
+4840|Level {0}{1}
+4841|· Max
+4842|· MAX 👑
+4843|AUF MAX
+4844|{0} XP bis Level {1}{2}
+4845|Über dem Maximum
+4846|Aktuelle XP
+4847|Wie hart du zuschlägst.
+4848|Wie viel du aushältst.
+4849|Wer zuerst zuschlägt, wie oft du triffst und wie oft kritisch.
+4850|{0} Jedes Level gibt außerdem 2 % mehr auf den Wert deiner Relikte: {1}.
+4851|Trainieren
+4852|MORGENLAGE
+4853|Neuer Tag. Auf geht’s.
+4854|SCHWUNG-CHECK
+4855|Halt den Schwung.
+4856|TAGESABSCHLUSS
+4857|Bring den Abend stark zu Ende.
+4858|Wird geprüft ...
+4859|Update gefunden! Lädt neu ...
+4860|Du bist auf dem neuesten Stand ✓
+4861|Nach Updates suchen
+4862|· BUILD {0}
+4863|Mitglied seit {0}
+4864|Abgemeldet
+4865|Früheren Stand wiederherstellen
+4866|Tippe noch einmal, um den aktuellen Fortschritt zu ersetzen
+4867|Wird wiederhergestellt …
+4868|Aus diesem Stand ließ sich nichts wiederherstellen.
+4869|Backup erstellt – wähle, wo es gesichert wird
+4870|Backup unter „Downloads“ gesichert
+4871|Backup fehlgeschlagen – versuch es noch einmal
+4872|Melde dich an, um das Cloud-Backup einzuschalten.
+4873|Letztes Backup {0}
+4874|Noch kein Backup
+4875|Backup läuft …
+4876|Cloud-Backup fertig
+4877|Das Cloud-Backup braucht ein Konto – melde dich mit Apple an, um es einzuschalten
+4878|Kein Backup gemacht: Dein gespeichertes Backup ist weiter
+4879|Backup fehlgeschlagen: {0}
+4880|Für immer löschen
+4881|Wird gelöscht …
+4882|Deine Sitzung ist abgelaufen. Melde dich noch einmal an.
+4883|Konto konnte nicht gelöscht werden. Versuch es noch einmal.
+4884|Diese Datei ist kein gültiges Awakened-Backup.
+4885|Backup vom {0} (App-Version {1}).
+4886|Diese Datei konnte nicht gelesen werden.
+4887|Erlaubt ✓
+4888|Abgelehnt
+4889|Hier nicht unterstützt
+4890|Nicht festgelegt
+4891|Pausiert bis {0}
+4892|Pausiert
+4893|Zugriff abgelehnt. Schalte ihn unter iOS-Einstellungen → Awakened ein.
+4894|Morgenerinnerung ausgeschaltet
+4895|Verbunden
+4896|Nicht verbunden
+4897|ohne Namen
+4898|Jägerlizenz
+4899|Wir senden deinen Jägernamen und bestätigte Summen für die Ranglisten und behalten ein privates Backup, damit dein Fortschritt dir folgt.
+4900|Weiter
+4901|Tippe auf das Zeichen
+4902|Willkommen zurück, {0}
+4903|Das Tor ist offen.
+4904|Deine Sitzung ist abgelaufen, während du weg warst. Melde dich an, um die Verbindung herzustellen. Nichts ging verloren.
+4905|Nur wer einen Namen trägt, darf hindurch.
+4906|Der Vorspann ist in diesem Build nicht verfügbar.
+4907|Name
+4908|Wähle deinen Look
+4909|Wähle deinen Namen
+4910|Bestätigen
+4911|Nur Buchstaben, Zahlen, Leerzeichen, _ und -.
+4912|Vergeben. Das System kennt schon {0}.
+4913|Das System lehnt diesen Namen ab.
+4914|Anmeldung abgelaufen. Schließ die App und melde dich noch einmal an.
+4915|Dieser Name konnte nicht vergeben werden.
+4916|Ich bin der Erste Erwachte. Das System liest nur, was der Körper getan hat. Schritte. Schlaf. Training.
+4917|Es liest sie aus Apple Health. Nur deine Tagessummen verlassen dein iPhone.
+4918|Das System liest deine Schritte.
+4919|System
+4920|Dann kann es dich nicht sehen. Die Tür bleibt offen.
+4921|Letzte 7 Tage · Apple Health
+4922|Schlag einen
+4923|Health hat noch keine Schritte. Nimm dein iPhone mit.
+4924|Noch kein einziger Stahlwolf. Das ändert sich heute Abend.
+4925|Das sind {0} {1}.
+4926|Stahlwolf
+4927|Stahlwölfe
+4928|Schlag den Stahlwolf
+4929|Schritte heute
+4930|Tippe zum Zuschlagen
+4931|· Vorschau
+4932|· deins
+4933|Seelen.
+4934|Der Sieg von heute ist schon abgeholt.
+4935|Morgen kehrt er zurück.
+4936|Er blutet
+4937|mehr heute, und er ist noch heute Abend besiegt.
+4938|Unbeeindruckt
+4939|Nichts hat getroffen.
+4940|Geh, dann komm wieder.
+4941|von {0} · heute besiegt
+4942|Schritte fehlen heute
+4943|Schritte an einem Tag
+4944|Er kann dich nicht sehen. Öffne Health, dann schlag zu.
+4945|Schritte der Woche
+4946|Jeder Platz hier wurde erlaufen.
+4947|Diese Woche ist niemand über dir.
+4948|Gleichauf mit {0}.
+4949|Öffne Health, um deinen Platz einzunehmen
+4950|Nimm deinen Platz ein
+4951|Relikt {0} umdrehen{1}
+4952|Rang {0} · Duo
+4953|Schritte zusammen. Das Relikt droppt für euch beide.
+4954|Dreh die Relikte um
+4955|Dein Partner:
+4956|Dein erster Koop-Boss
+4957|Schritte zusammen, heute. Das Relikt droppt für euch beide.
+4958|von 100
+4959|Jede Etage ist ein Kampf.
+4960|Etage 100 · Die Halle der Erwachten
+4961|Nach oben ziehen
+4962|Kraft für den ganzen Körper
+4963|Wie hast du Awakened gefunden?
+4964|Wo?
+4965|Wo hast du Awakened gefunden?
+4966|Wie hast du das Tor gefunden?
+4967|Anderes
+4968|Suche im App Store
+4969|Empfehlung im App Store
+4970|Empfehlung eines Freundes
+4971|Reddit oder soziale Medien
+4972|⬆ Update verfügbar
+4973|Aktualisieren
+4974|Bau den Körper auf. Verdien dir die Kraft.
+4975|Erholung gehört zur Arbeit.
+4976|Bequemlichkeit kann warten.
+4977|Eine Handlung hält das System in Bewegung.
+4978|Ruhetag, {0}
+4979|Heute steht nichts an. Erhol dich bewusst – du hast es dir verdient.
+4980|Guten Morgen, {0}
+4981|Deine Schritte und dein Schlaf
+4982|Deine Schritte
+4983|{0} bleiben auf deinem Gerät. Awakened sieht nie, dass sie dein iPhone verlassen.
+4984|Backup fehlgeschlagen: Dein Spielstand ist zu groß zum Hochladen
+4985|Deinen Jäger wiederherstellen? Für dieses Apple-Konto wurde ein Cloud-Backup gefunden (gesichert {0}). {1}
+4986|Deinen Fortschritt auf diesem Gerät wiederherstellen?
+4987|Kein Cloud-Backup für dieses Konto gefunden.
+4988|Den Stand dieses Geräts durch das Cloud-Backup vom {0} ersetzen? Dein aktueller Fortschritt auf dem Gerät wird überschrieben.
+4989|Wird wiederhergestellt …
+4990|Eine neue Version von Awakened ist da. Tippe, um im App Store zu aktualisieren.
+4991|Für diese Woche ausblenden
+4992|System-Update
+4993|Eine neue Version ist
+4994|Der App Store aktualisiert nicht von selbst
+4995|Aktualisieren
+4996|Gib deinen Jägernamen ein ...
+4997|Seelenstand – tippe für Infos
+4998|Einstellungen
+4999|Weltweite Ranglisten öffnen
+5000|Siegesprotokoll öffnen
+5001|Wochenende mit doppelten XP läuft – tippe für Details
+5002|Teamkämpfe öffnen
+5003|Haupt
+5004|Status
+5005|Community
+5006|Dungeon Rang E
+5007|Dungeon Rang D
+5008|Dungeon Rang C
+5009|Dungeon Rang B
+5010|Dungeon Rang A
+5011|Dungeon Rang S
+5012|Raid-Tor
+5013|Die Pakte – Koop-Jagden. Tippe zum Öffnen.
+5014|Dungeon verlassen, zurück zur Auswahl der Tore
+5015|Bereiche der Community
+5016|Filter für Freundesaktivität
+5017|Einladungscode
+5018|Die Lage heute
+5019|Zurück zum Dungeon
+5020|Verlauf der Koop-Jagden
+5021|Ergebnis der Jagd
+5022|Weltweite Ranglisten schließen
+5023|Jägerprofil
+5024|Die Garderobe
+5025|So wird die Rüstkraft berechnet
+5026|Stärke, Abwehr, Tempo
+5027|Ansichten des Siegesprotokolls
+5028|Jagden filtern
+5029|Emoji wählen
+5030|Tageszeit
+5031|Relikthandel
+5032|Die Arena verlassen
+5033|Jägerbericht schließen
+5034|Vorschau des Jägerberichts
+5035|Uhrzeit der Morgenlage
+5036|Stunde
+5037|Minute
+5038|Divisionen des Rangs
+5039|Erinnerung entfernen
+5040|Division aufgestiegen
+5041|Ruhezeiten
+5042|Alle Erinnerungen ausschalten
+5043|Soundeffekte
+5044|Kampfmusik
+5045|Lautstärke der Musik
+5046|Lautstärke der Soundeffekte
+5047|Hier RESET eingeben
+5048|Disziplin wird zu Kraft
+5049|Dein System wird vorbereitet …
+5050|Sichere deinen Fortschritt
+5051|Melde dich an, um deinen Jäger für immer zu behalten, in den Ranglisten aufzusteigen und auf allen Geräten zu sichern. Alles, was du bisher aufgebaut hast, kommt mit.
+5052|3–20 Zeichen · nur Buchstaben, Zahlen, Leerzeichen, _ und -
+5053|Ein neuer Jäger erwacht ...
+5054|Deine Schritte besiegen die Bosse.
+5055|WEITER →
+5056|RANG
+5057|0 Pkt.
+5058|500 bis D
+5059|STATUS
+5060|Erreiche Rang E
+5061|Erreiche Rang D
+5062|Erreiche Rang B
+5063|✦ RAID
+5064|Die Pakte
+5065|Dungeon verlassen
+5066|ARCHIV
+5067|SAMMLUNG
+5068|0 NEU
+5069|RÜSTKAMMER
+5070|Deinen Build öffnen
+5071|DOPPELTE
+5072|SAMMELBUCH
+5073|Eingetragene Relikte
+5074|NEUES THEMA
+5075|ALLE THEMEN ANSEHEN ›
+5076|Jägeraktivität
+5077|＋ FREUND HINZUFÜGEN
+5078|ANTWORTEN
+5079|Dein erstes Zeichen
+5080|Das System zählt nur, was du tust.
+5081|Du hast begonnen.
+5082|Tag 1
+5083|VORWÄRTS
+5084|TAG 2 DEINES AUFSTIEGS
+5085|Willkommen zurück
+5086|Die Kette hält.
+5087|Der heutige Tag gehört dir.
+5088|LOS GEHT’S
+5089|Neu im System?
+5090|Rang, XP, der Zinseszinseffekt, deine Werte –
+5091|das Handbuch erklärt alles, ganz einfach.
+5092|HANDBUCH LESEN
+5093|Vielleicht später
+5094|Notiz hinzufügen
+5095|Planen
+5096|Alle Serien
+5097|Aktuell
+5098|Beste
+5099|ERINNERUNG
+5100|PLAN
+5101|Eingehende Rufe
+5102|RANG E
+5103|Koop-Jagd
+5104|Verlauf
+5105|Keine aktiven Jagden
+5106|Ruf einen Verbündeten
+5107|Alle annehmen
+5108|Verlauf der Jagden
+5109|Noch keine Jagden
+5110|JAGD ABGESCHLOSSEN
+5111|Rang E · Besiegt
+5112|LETZTER DROP
+5113|VERLAUF DER JAGDEN
+5114|BOSS RANG E
+5115|WERTEBEREICH
+5116|RHYTHMUS
+5117|SIEGBEDINGUNG
+5118|JAGEN
+5119|AUF DER JAGD SEIT –
+5120|Jagd beenden
+5121|Zählt nur während der Jagd · 3 auf einmal
+5122|Erreiche Rang D für diese Jagd
+5123|AKTUELLER STAND
+5124|RELIKTGNADE
+5125|Wächst mit jedem Sieg
+5126|CLUB DER 100.000 SCHRITTE
+5127|Dieser Jäger hat in einer einzigen Woche über 100.000 bestätigte Schritte geschafft.
+5128|Beigetreten
+5129|Geschaffte Wochen
+5130|Zuletzt geschafft
+5131|Apple Health bestätigt jeden Schritt in der Rangliste. Der Club ist für immer – einmal verdient, bleibt er dein.
+5132|WELTWEIT · STAND
+5133|Weltweite Ranglisten
+5134|Aus deinen Apple-Health-Daten. Ranglisten in Echtzeit gegen jeden Jäger, der dabei ist.
+5135|Es zählen nur Werte, die Apple Health bestätigen kann.
+5136|Höchste Etage
+5137|Sammlung
+5138|Diese Woche
+5139|100K-Club
+5140|Freunde
+5141|JÄGER · PROFIL
+5142|ZUM SCHLIESSEN WISCHEN
+5143|AWAKENED · GRÜNDER
+5144|Rüstkraft
+5145|Ausrüstungs-Build
+5146|/ 8 angelegt
+5147|Ausrüstungsboni
+5148|Setboni
+5149|Kein aktives Set
+5150|RELIKT WÄHLEN
+5151|Tippe auf ein entdecktes Relikt, um es in deinem Build anzulegen.
+5152|Noch keine Relikte entdeckt. Besiege Bosse, um dein erstes Relikt zu bekommen.
+5153|Seltenheit
+5154|Quelle
+5155|BOSS JAGEN
+5156|DIE DREI WERTE
+5157|Jeder Sieg trainiert alle drei. Der gewählte wächst am meisten.
+5158|: wie hart du zuschlägst
+5159|: wie viel du aushältst
+5160|: wer zuerst zuschlägt, wie oft du triffst und wie oft kritisch
+5161|Jedes Level gibt außerdem 2 % mehr auf das, was deine Relikte diesem Wert geben, bis zu 40 % auf Level 20.
+5162|So verdienst du sie
+5163|Boss-Wirtschaft · pro Rang
+5164|SIEG BRINGT
+5165|JAGD KOSTET
+5166|So gibst du sie aus
+5167|Der Marktplatz
+5168|Relikte kaufen und verkaufen
+5169|Einsätze werden nicht erstattet
+5170|Hörst du vorher auf, ist die Gebühr weg.
+5171|BEWEGUNGEN ANSEHEN
+5172|SEELENREGISTER
+5173|Bewegungen
+5174|Drop-Verlauf
+5175|Mitglieder
+5176|Deine Gilde und ihre Heldentaten.
+5177|HELDENTATEN · LETZTE 24 H
+5178|Heldentaten von heute
+5179|Siege und Meilensteine seit Mitternacht.
+5180|✦ RAID-TOR
+5181|Der Innere Hof
+5182|Siegesprotokoll
+5183|SIEGE INSGESAMT
+5184|HÖCHSTER RANG
+5185|JAGDEN · 7 T
+5186|SIEGQUOTE
+5187|SEELEN · 7 T
+5188|Tippe, um ein Emoji zu wählen
+5189|TAGESZEIT
+5190|ABEND
+5191|Ziel
+5192|3.000 Schritte
+5193|7 Stunden
+5194|6 Std.
+5195|7 Std.
+5196|8 Std.
+5197|9 Std.
+5198|📅 ERINNERUNG
+5199|✕ Emoji entfernen
+5200|Schneller Start
+5201|LEEREN
+5202|SYSTEMHINWEIS
+5203|Nicht jetzt
+5204|VERLASSEN
+5205|SORTIEREN
+5206|DEIN MOMENT IST BEREIT
+5207|Teile deinen Jägerbericht
+5208|DIESEN MOMENT TEILEN
+5209|Nur dein Name und deine Summen sind zu sehen.
+5210|Das System
+5211|Lass dich vom System
+5212|zurückrufen
+5213|Mitteilungen
+5214|Awakened sendet gezielte Erinnerungen, damit du gut in den Tag startest, den Schwung hältst und den Tag abschließt.
+5215|Wenn eine Jagd bereit ist, wenn ein Freund mit dir jagt und wenn deine Serie heute Abend endet.
+5216|Sieh dir die Ziele von heute an.
+5217|STUNDE
+5218|MINUTE
+5219|Schwung-Check
+5220|Schütz die Kette, bevor dir der Tag entgleitet.
+5221|Tagesabschluss
+5222|Bring den Rest zu Ende. Besiegle den Tag.
+5223|Kein Spam. Du hast die Kontrolle.
+5224|Angebot des Systems
+5225|Wähle, wann das System dich zurückruft
+5226|Stattdessen ein Emoji verwenden
+5227|KLASSE GEWECHSELT
+5228|WILLKOMMEN ZURÜCK
+5229|Gestern hat der Weg der Schlafenden gewonnen.
+5230|Heute hast du anders gewählt.
+5231|Zum Schließen irgendwo tippen
+5232|DAS SYSTEM ERKENNT DICH
+5233|Du hast dich in der echten Welt bewegt.
+5234|Das System hat es gesehen – und geantwortet.
+5235|📜 DER ANFANG
+5236|⚔️ DER WEG WARTET
+5237|Wähle deinen Weg
+5238|Du hast in mehreren Disziplinen Meisterschaft bewiesen.
+5239|Persönliche Rekorde
+5240|🏆 NEUER REKORD
+5241|PERSÖNLICHE BESTLEISTUNG
+5242|NACHSICHT FÜR SERIEN
+5243|Comeback-XP
+5244|Wenn eine Serie wirklich reißt und du zurückkommst, verdienst du Bonus-XP, je nachdem, wie lange du weg warst:
+5245|(1-3 / 4-7 / 8-30 / 30+ Tage).
+5246|PERFEKTER TAG
+5247|· PERFEKT
+5248|Heute ·
+5249|XP verdient
+5250|ZUM FORTFAHREN IRGENDWO TIPPEN
+5251|Täglich
+5252|Wochentags
+5253|Am Wochenende
+5254|Eine einzige Mitteilung zu der Uhrzeit, die du wählst. Sie kommt nur an geplanten Tagen.
+5255|XP insgesamt
+5256|TEILE DEINEN JÄGERBERICHT
+5257|DIVISION AUFGESTIEGEN
+5258|Neuigkeiten
+5259|MITGLIEDSCHAFT
+5260|✦ KEINE GEBÜHREN · MITGLIEDSSTATUS
+5261|Anmelden und Fortschritt sichern
+5262|Du spielst als Gast. Behalte deinen Jäger für immer.
+5263|KONTO
+5264|Cloud-Backup
+5265|Wird geprüft …
+5266|Jetzt sichern
+5267|Abmelden
+5268|Käufe wiederherstellen
+5269|Eine frühere Kopie des Fortschritts auf diesem Gerät (vor dem letzten Kontowechsel,
+5270|) wird 7 Tage aufbewahrt. Wenn du sie wiederherstellst, ersetzt sie, was jetzt auf dem Gerät ist.
+5271|MITTEILUNGEN
+5272|0 aktiv
+5273|Systemberechtigung
+5274|Mitteilungen einrichten
+5275|Erinnerungen brauchen die iOS-App.
+5276|Tägliche Systemmeldungen
+5277|Hinweis zur Serie
+5278|Von
+5279|Mitteilungen pausieren
+5280|24 Stunden
+5281|7 Tage
+5282|Zurzeit: Aktiv
+5283|Pause aufheben
+5284|APPLE HEALTH
+5285|Apple Health braucht die iOS-App.
+5286|Schritte, Schlaf und Training
+5287|Automatisches Bestätigen ist pausiert.
+5288|Es zählen nur Daten, die dein iPhone oder deine Apple Watch aufgezeichnet hat. Von Hand in Health eingetragene Werte werden ignoriert.
+5289|Datenzugriff verwalten
+5290|Deine Schritte, dein Schlaf, deine Trainings und Stockwerke treiben Jagden, das Weltentor und die Ranglisten an. Deine Daten bleiben auf deinem Gerät; gesendet werden nur Summen, mit denen du antreten willst.
+5291|Wenn du vorher abgelehnt hast, musst du den Zugriff auf Schritte unter iPhone-Einstellungen → Datenschutz & Sicherheit → Health → Awakened einschalten.
+5292|TON
+5293|Pegel
+5294|Musik
+5295|Effekte
+5296|DARSTELLUNG
+5297|HILFE UND INFOS
+5298|Handbuch
+5299|Ein Problem melden
+5300|Per E-Mail
+5301|Mitwirkende und Lizenzen
+5302|Das Erwachen noch einmal ansehen
+5303|Nichts wird gespeichert
+5304|Aufzeichnungen, die es nicht geben dürfte
+5305|Awakened bewerten
+5306|Version
+5307|COMMUNITY
+5308|RECHTLICHES
+5309|Gefahrenzone
+5310|Gesamten Fortschritt zurücksetzen
+5311|Konto löschen
+5312|Wird abgemeldet …
+5313|Los geht’s
+5314|Bist du sicher?
+5315|Dein ganzer Fortschritt wird für immer gelöscht: Rang, XP, Werte, Serien, Ausrüstung und Erfolge.
+5316|Letzte Warnung
+5317|Gib
+5318|unten ein, um alle Daten für immer zu löschen.
+5319|Alles löschen
+5320|Dein Konto löschen?
+5321|Das löscht dein Konto, deinen Platz in der Rangliste und deine weltweite Identität für immer. Drops, Seelen und Werte auf diesem Gerät bleiben, aber deinen Jägernamen und Rang verlierst du.
+5322|Das lässt sich nicht rückgängig machen.
+5323|unten zur Bestätigung ein:
+5324|Aus Backup wiederherstellen?
+5325|Das wird deine Daten
+5326|ÜBERSCHREIBEN,
+5327|und zwar alle aktuellen: Drops, Seelen, XP und Fortschritt. Danach musst du dich noch einmal anmelden.
+5328|Achte darauf, dass du ein aktuelles Backup deines jetzigen Stands hast, bevor du weitermachst. Das lässt sich nicht rückgängig machen.
+5329|Datei wählen
+5330|Dieses Backup wiederherstellen?
+5331|Deine aktuellen Daten werden überschrieben. Du wirst abgemeldet und musst dich noch einmal anmelden.
+5332|Jetzt wiederherstellen
+5333|Ungültige Backup-Datei
+5334|Diese Datei ist kein gültiges Awakened-Backup. Wähle eine andere Datei.
+5335|+{0} Stockwerk
+5336|+{0} Seelen (Tagesbonus)
+5337|+{0} Schritt
+5338|+{0} % Angriff, {1} Runden
+5339|, weit unter den {0}, für die dieser Boss gemacht ist. Duos, die so weit darunter liegen, gewinnen fast nie.
+5340|, unter den {0}, für die dieser Boss gemacht ist.
+5341|/ {0} Stockwerke heute
+5342|/ {0} Nächte
+5343|/ {0} Nächte mit {1}
+5344|1 von {0}
+5345|8.000 Schritte am Tag: das halbe Sterberisiko von 4.000.
+5346|Ein treibender Geist, der in der Dämmerung über den Dächern singt. Die Rastlosen erschreckt er nicht; er wartet auf sie. Gib ihm drei echte Nächte Ruhe in einer Woche, und sein Lied wird zu Stille.
+5347|APEX
+5348|Akt I
+5349|Akt II
+5350|Akt III
+5351|Nach dem Sieg.
+5352|Noch einmal. {0} Wähle eins.
+5353|Apex-Klasse
+5354|Auren
+5355|Automatische Meldungen
+5356|Awakened ist nicht gestartet
+5357|BUND
+5358|BOSS
+5359|FEHLER
+5360|FEHLER
+5361|Verbrenn während der Jagd mindestens {0} aktive Kalorien (Aktivitätsenergie in Apple Health). Jede Bewegung zählt: ein Spaziergang, ein Training, ein voller Tag. Von Hand in Apple Health eingetragene Kalorien zählen nicht.
+5362|Verbrenn {0} aktive Kalorien an einem Tag
+5363|UMHANG
+5364|GESCHAFFT: ETAGE {0}
+5365|COMMUNITY-FORUM
+5366|KRIT!
+5367|Steig während der Jagd von 24 Stunden mindestens {0} bestätigte Stockwerke (Apple Health). Alles wird addiert – jedes Stockwerk zählt.
+5368|Steig {0}+ bestätigte Stockwerke, bevor die Jagd abläuft
+5369|Karmesin
+5370|BESIEGT: {0}
+5371|DUELL
+5372|Tag {0} hatte zu wenig Schlaf. Die Serie endete vorzeitig.
+5373|Besiegt vor {0}
+5374|Abwehrlevel
+5375|Gedroppt von: {0} und jedem Wochenboss
+5376|Droppt bei: {0} +{1}
+5377|Droppt bei: {0} und jedem Wochenboss
+5378|ELIXIER
+5379|DAS TOR BETRETEN
+5380|GLEICHSTAND
+5381|Gleichstand nach {0} Runden
+5382|Jeder Jäger verdient {0} Seelen und ein Relikt, wenn er fällt.
+5383|FEUER
+5384|ERSTER TRÄGER: {0}
+5385|ETAGE 105 · DIE LETZTE ETAGE
+5386|ETAGE {0} · DIE LETZTE ETAGE
+5387|VOLL
+5388|Festmahl
+5389|Gebühren: {0} Seelen · du hast {1}. Jeder Sieg bezahlt den nächsten.
+5390|Zuerst gefunden {0}
+5391|Erster Sieg · {1} · {2}
+5392|Erster Sieg · {1} · {2} · doppelt
+5393|Erster Sieg · {1} · {2} · wird gleich enthüllt
+5394|Erster Sieg · {1} · {2} · verkauft für {3} Seelen
+5395|Sag dir zuerst, was du sein willst; dann tu, was du tun musst.
+5396|Etagen {0}–{1} · als Nächstes: {2}
+5397|Form
+5398|HELM
+5399|ER. oder SIE.

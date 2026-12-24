@@ -1,0 +1,82 @@
+~{0}s ago|vor {0} s
+~{0}m ago|vor {0} min
+~{0}h ago|vor {0} h
+~{0}d ago|vor {0} T
+~{0}w ago|vor {0} Wo.
+~{0} days ago|vor {0} Tagen
+~{0} day ago|vor {0} Tag
+~{0} weeks ago|vor {0} Wochen
+~{0} min ago|vor {0} min
+~{0} hr ago|vor {0} h
+~{0} minutes ago|vor {0} Minuten
+~{0} minute ago|vor {0} Minute
+~{0} hours ago|vor {0} Stunden
+~{0} hour ago|vor {0} Stunde
+~a week ago|vor einer Woche
+~a while ago|vor einer Weile
+~yesterday|gestern
+~today|heute
+~Ends in {0}|Endet in {0}
+~{0}d {1}h left|noch {0} T {1} h
+~· {0} spot|· {0} Platz
+~· {0} spots|· {0} Plätze
+~{0} cancelled the invite.|{0} hat die Einladung zurückgezogen.
+~Say a little more — at least 8 characters.|Schreib etwas mehr (mindestens 8 Zeichen).
+~Reach {0} rank|Erreiche Rang {0}
+~To go|Noch offen
+~{0}-RANK SHADOW · +{1}%|SCHATTEN RANG {0} · +{1} %
+~{0}-RANK SHADOW · +{1}% · KNEELING|SCHATTEN RANG {0} · +{1} % · KNIET
+~steps · daily mean|Schritte · Tagesschnitt
+~flights · daily mean|Stockwerke · Tagesschnitt
+~7h+ nights · per week|Nächte mit 7 h+ · pro Woche
+~training days · per week|Trainingstage · pro Woche
+~{0} steps · daily mean|{0} Schritte · Tagesschnitt
+~{0} flights · daily mean|{0} Stockwerke · Tagesschnitt
+~{0} 7h+ nights · per week|{0} Nächte mit 7 h+ · pro Woche
+~{0} training days · per week|{0} Trainingstage · pro Woche
+~{0} days|{0} Tage
+~{0} day|{0} Tag
+~{0} hours|{0} Stunden
+~{0} hour|{0} Stunde
+~{0} minutes|{0} Minuten
+~{0} weeks|{0} Wochen
+~{0} SHADOWS|{0} SCHATTEN
+~{0} SPOTS|{0} PLÄTZE
+~{0} SPOT|{0} PLATZ
+~▲ UP {0} SPOTS|▲ +{0} PLÄTZE
+~▲ UP {0} SPOT|▲ +{0} PLATZ
+~▼ DOWN {0} SPOTS|▼ −{0} PLÄTZE
+~▼ DOWN {0} SPOT|▼ −{0} PLATZ
+~{0} letters|{0} Briefe
+~{0} kills|{0} Siege
+~{0} wins|{0} Siege
+~{0} hunters|{0} Jäger
+~{0} hunter|{0} Jäger
+~{0} friends|{0} Freunde
+~{0} friend|{0} Freund
+~{0} relics|{0} Relikte
+~{0} hunts|{0} Jagden
+~{0} rounds|{0} Runden
+~{0} replies|{0} Antworten
+~{0} reply|{0} Antwort
+~{0} floors|{0} Etagen
+~{0} weeks left|noch {0} Wochen
+~sent to {0} hunter|an {0} Jäger gesendet
+~Rally horn sent to {0} hunter{1}|Signalhorn an {0} Jäger gesendet
+~Community Board|Forum
+~COMMUNITY BOARD|FORUM
+~Hunter Activity|Aktivität
+~BOARD|RANGLISTE
+~BOARD{0}|RANGLISTE{0}
+~hottest|die heißeste
+~{0} hottest|{0} die heißeste
+~FLOOR 105 · THE FINAL FLOOR|ETAGE 105 · FINALE
+~FLOOR {0} · THE FINAL FLOOR|ETAGE {0} · FINALE
+~Rewards|Beute
+~REWARDS|BEUTE
+~Restore|Wiederherstellen
+~to|auf
+~Contender|Anwärter
+~Unmake|Vernichtung
+~Scorch|Versengen
+~GATE DROP|TOR-DROP

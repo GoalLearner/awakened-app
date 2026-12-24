@@ -1,0 +1,600 @@
+3600|Handbuch schließen
+3601|VERZEICHNIS
+3602|DAS HANDBUCH
+3603|Das System, einfach erklärt.
+3604|„Ich habe hier keine Geheimnisse.
+3605|Das System hat Regeln.
+3606|Ich habe sie nur länger gelesen als du.“
+3607|Aufgezeichnet vom Ersten, der es zu Ende brachte.
+3608|HANDBUCH ÖFFNEN
+3609|Abschnitt {0}{1} lesen: {2}
+3610|Das Handbuch
+3611|Sieben Systeme. Lies sie in beliebiger Reihenfolge.
+3612|Voriger Abschnitt
+3613|Nächster Abschnitt
+3614|ZURÜCK
+3615|Erinnerungen sind aus. Schalte sie unter iOS-Einstellungen → Awakened ein, um sie zu bekommen.
+3616|Diagnosedaten – lange darauf drücken, „Alles auswählen“, dann „Kopieren“
+3617|Alles auswählen
+3618|Diagnosedaten konnten nicht erstellt werden.
+3619|Diagnosedaten kopiert – füg sie in den Chat ein.
+3620|Diagnose freigeschaltet.
+3621|Diagnosedaten kopieren
+3622|Diagnose nur auf diesem Gerät. Füg sie in den Chat ein, um bei der Fehlersuche zu helfen.
+3623|Sichern
+3624|+{0} Seelen · Belohnung für den Meilenstein
+3625|Tag {0} in Folge 🔥
+3626|Koop-Tore
+3627|Zehn Bosse, im Kampf mit einem Freund. Noch versiegelt.
+3628|Erreiche Rang {0}, um das Siegel zu brechen.
+3629|Höchster Rang erreicht – es gibt nichts mehr zu schlagen.
+3630|Zu schlagen: {0}
+3631|· aufgestellt am {0}
+3632|Aufgestellt am {0}
+3633|Noch nicht aufgestellt
+3634|Vorher: {0}
+3635|Dein erster Rekord. Leg die Latte.
+3636|RANG {0}
+3637|Nur iOS
+3638|Diese Werte kommen in der iOS-App aus Apple Health. Die Karten unten zeigen deine aktuellen Werte (im Web null).
+3639|Apple Health nicht verbunden
+3640|Erlaube den Zugriff auf Apple Health, um diese Werte zu erfassen. Öffne den Tab „Jagden“ oder schalte ihn unter iOS-Einstellungen → Datenschutz → Health → Awakened ein.
+3641|Schritte diese Woche
+3642|Beste Woche:
+3643|Beste Woche: – (geh los, um in der Rangliste aufzusteigen)
+3644|Schlafserie · 7+ Std.
+3645|Trainingsserie · 30+ Min.
+3646|Weitere Ranglisten · Gestiegene Stockwerke ›
+3647|Anfrage senden
+3648|Einen Jäger einladen
+3649|Freunde werden geladen …
+3650|Was ist passiert: - Jäger: {0} App: {1} iOS: {2}
+3651|Awakened: ein Problem
+3652|UPDATE
+3653|NEUESTE
+3654|OHNE ANTWORT
+3655|Belästigung
+3656|Spam
+3657|Beleidigend
+3658|Etwas anderes
+3659|Melde dich zuerst mit Apple an.
+3660|Etwas langsamer.
+3661|Nur für Moderatoren.
+3662|Das kann nur der Inhaber.
+3663|Moderatoren können nicht stummgeschaltet werden.
+3664|Dein Rang ist dafür zu niedrig.
+3665|Forum nicht erreichbar.
+3666|Das hat nicht geklappt.
+3667|Entwickler
+3668|Moderator
+3669|Gründer
+3670|Noch keine Antworten
+3671|hat geantwortet · {0}
+3672|Hochstimmen
+3673|Gesehen von {0} Jägern
+3674|{0} GESEHEN
+3675|GELÖST
+3676|ANGEPINNT
+3677|VERBORGEN
+3678|NEUES
+3679|IDEEN
+3680|Neues Update
+3681|Themen sortieren
+3682|Hier ist noch nichts.
+3683|Noch keine Themen.
+3684|ALLE ANSEHEN ›
+3685|Stumm bis {0}.
+3686|{0}Themen ab Rang {1}
+3687|Antworten ab Rang {0} ·
+3688|Melde dich mit Apple an, um das Forum zu lesen.
+3689|Forum konnte nicht geladen werden: {0}
+3690|ÄLTERE THEMEN LADEN
+3691|Community-Forum
+3692|+ NEU
+3693|Mehr konnte nicht geladen werden.
+3694|Simulierte Jäger können nicht abstimmen.
+3695|Regeln der Community
+3696|Stimm zu, bevor du das erste Mal schreibst.
+3697|Bleib anständig.
+3698|Keine Belästigung, kein Hass, keine Drohungen und keine Beschimpfungen, gegen niemanden.
+3699|Keine persönlichen Daten.
+3700|Nichts Anstößiges.
+3701|Null Toleranz für beleidigende, sexuelle oder illegale Inhalte. Beiträge werden gefiltert, und Moderatoren entfernen, was durchrutscht.
+3702|Verdien dir deine Stimme.
+3703|Kein Spam.
+3704|Ein paar Themen am Tag, eine Atempause zwischen Beiträgen, keine Links, keine Wiederholungen. Abgelehnte Beiträge zählen als Verstoß, und Verstöße führen zur Stummschaltung.
+3705|Melde, was du siehst.
+3706|Jeder Beitrag hat „Melden“ und „Blockieren“. Meldungen erreichen die Moderatoren sofort und werden innerhalb von 24 Stunden geprüft.
+3707|Die Moderatoren entscheiden.
+3708|Sie können Beiträge entfernen und Jäger stummschalten. Wer es wieder tut, verliert das Forum.
+3709|Fragen, oder eine Meldung, für die es in der App keinen Platz gibt:
+3710|ICH STIMME ZU
+3711|Etwas, das Awakened können sollte
+3712|Etwas ist kaputt
+3713|Alles andere für das Forum
+3714|Diese Woche in Awakened
+3715|Deine Antwort bearbeiten in
+3716|Thema bearbeiten
+3717|Antwort an
+3718|Kategorie des Themas
+3719|Titel
+3720|Erzähl mehr …
+3721|Schreib etwas dazu …
+3722|ANTWORTEN
+3723|Schreib etwas mehr – mindestens {0} Zeichen.
+3724|E-Mail-Adressen sind im Forum nicht erlaubt.
+3725|Links sind im Forum nicht erlaubt.
+3726|Telefonnummern sind im Forum nicht erlaubt.
+3727|Nächstes Thema in {0}.
+3728|Du kannst in {0} wieder antworten.
+3729|Mehr als {0} Themen am Tag gehen nicht. Das nächste in {1}.
+3730|Mehr als {0} Antworten am Tag gehen nicht. Weiter in {1}.
+3731|{0} Antworten pro Stunde in einem Thema – lass auch andere zu Wort kommen. Weiter in {1}.
+3732|Langsam.
+3733|PAUSE
+3734|Das hast du schon geschrieben.
+3735|Du bist stumm bis {0}.
+3736|{0}Rang {1}. Du bist auf {2} – jag weiter.
+3737|Für ein neues Thema brauchst du
+3738|Zum Antworten brauchst du
+3739|Neues Thema
+3740|Antwort bearbeiten
+3741|Thema bearbeiten
+3742|Antworten
+3743|Gib dem Thema einen Titel.
+3744|Schreib zuerst etwas.
+3745|Du bist gerade stummgeschaltet. Lesen kannst du das Forum weiterhin.
+3746|Das enthält Wörter, die im Forum nicht erlaubt sind.
+3747|Das ist im Forum nicht erlaubt.
+3748|Dieses Thema ist gesperrt.
+3749|Langsam – ein paar Beiträge pro Minute reichen.
+3750|Diese Antwort gibt es nicht mehr. Schreib deine direkt ins Thema.
+3751|Dieser Beitrag gehört dir nicht, du kannst ihn nicht ändern.
+3752|Antwort aktualisiert · als BEARBEITET markiert.
+3753|Thema aktualisiert · als BEARBEITET markiert.
+3754|Veröffentlicht.
+3755|AUTOR
+3756|Optionen für den Beitrag
+3757|· BEARBEITET
+3758|✎ Bearbeiten
+3759|🗑 Löschen
+3760|⧉ Text kopieren
+3761|◌ {0} blockieren
+3762|⚑ Melden
+3763|Einblenden
+3764|Verbergen
+3765|Lösen
+3766|Anpinnen
+3767|Entsperren
+3768|Sperren
+3769|Wieder öffnen
+3770|Als gelöst markieren
+3771|24 h entfernen
+3772|1 T stumm
+3773|7 T stumm
+3774|30 T stumm
+3775|MOD
+3776|{0}ANTWORTEN
+3777|TEILEN
+3778|VERBORGEN · nur für Moderatoren
+3779|ANTWORTEN
+3780|Antwort hochstimmen
+3781|· GESEHEN VON {0}
+3782|NOCH KEINE ANTWORTEN
+3783|Antworten sortieren
+3784|NEUESTE
+3785|ÄLTESTE
+3786|MEHR ANTWORTEN LADEN
+3787|ANTWORTEN AB RANG {0} · DU BIST AUF {1}
+3788|Thema
+3789|Diesem Thema folgen
+3790|Dieses Thema gibt es nicht mehr.
+3791|Du folgst dem Thema · bei neuen Antworten bekommst du eine Nachricht.
+3792|Du folgst dem Thema nicht mehr.
+3793|Kopiert.
+3794|Kopieren nicht möglich.
+3795|{0} {1} Im Community-Forum von Awakened.
+3796|Ein Thema
+3797|Thema kopiert.
+3798|Gemeldet. Bis zur Prüfung verborgen.
+3799|Das hast du schon gemeldet.
+3800|Gemeldet. Die Moderatoren sehen es sich an.
+3801|{0} blockiert. Ihr seht euch im Forum nicht mehr.
+3802|Entfernt.
+3803|Thema für Jäger verborgen.
+3804|Thema wieder sichtbar.
+3805|Thema gesperrt. Keine weiteren Antworten.
+3806|Thema entsperrt.
+3807|Als gelöst markiert. Es steht jetzt unter GELÖST.
+3808|Wieder geöffnet.
+3809|{0} Themen und {1} Antworten von {2} entfernt.
+3810|Oben im Forum angepinnt.
+3811|Nicht mehr angepinnt.
+3812|{0} ist stumm bis {1}.
+3813|Melde dich an, um blockierte Jäger zu verwalten.
+3814|Keine blockierten Jäger.
+3815|Im Community-Forum blockiert
+3816|Freigeben
+3817|Freigegeben.
+3818|Gerät · App-Version Was ist passiert Schritte zum Nachstellen
+3819|Was sich diese Woche geändert hat, in einfachen Worten …
+3820|Woche vom {0}
+3821|Tippe noch einmal zum Löschen
+3822|Tippe noch einmal zum Blockieren
+3823|Tippe noch einmal
+3824|Server nicht erreichbar.
+3825|Melde dich mit Apple an, um Freunde hinzuzufügen.
+3826|Freunde konnten nicht geladen werden: {0}
+3827|Erhaltene Anfragen
+3828|Annehmen
+3829|Gesendet
+3830|Offen
+3831|Noch keine Jäger hinzugefügt.
+3832|Füg einen Jäger über den Namen hinzu – oder lade jemanden ein.
+3833|Komm mit mir jagen in Awakened, Jäger. Füg mich über meinen Namen hinzu: {0}. {1}
+3834|Deine Schritte, Treppen, Trainings und dein Schlaf besiegen die Bosse.
+3835|Komm mit mir jagen in Awakened. Deine Schritte, Treppen, Trainings und dein Schlaf besiegen die Bosse.
+3836|Einladung kopiert – einfügen und verschicken
+3837|Diesen Freund entfernen?
+3838|Das hat nicht geklappt.
+3839|Freund hinzugefügt.
+3840|Anfrage abgelehnt.
+3841|Freund entfernt.
+3842|Schritte · diese Woche
+3843|Höchste Etage
+3844|Sammelbuch
+3845|Jäger auf deinem Rang
+3846|Woche vom {1}. bis {2}. {0} {3}
+3847|Die Stadt der Hunderttausend
+3848|Schaff Etage 100
+3849|Die Sturminsel
+3850|Schaff Etage 101
+3851|Der Drachenhort
+3852|Schaff Etage 102
+3853|Der Finsternisthron
+3854|Schaff Etage 103
+3855|Die Phiole des Alchemisten
+3856|Schaff Etage 104
+3857|Der Letzte Turm
+3858|Schaff Etage 105
+3859|Der Glutdrache
+3860|Drop von jedem Boss
+3861|Kirschblüte
+3862|Drop von Bossen Rang D
+3863|Blutmond
+3864|Drop von Bossen Rang C
+3865|Versunkener Tempel
+3866|Drop von Bossen Rang B
+3867|Das Gefrorene Tor
+3868|Sternenpalast
+3869|Sturmbrecher
+3870|Erreiche Rang S
+3871|Jenseits des Gipfels
+3872|Prestige S+
+3873|Das Knochenfeld
+3874|500 Bosse besiegt
+3875|Ring des Champions
+3876|Arenastufe Awakened
+3877|Der Tresor
+3878|Besitze ein Megaseltenes
+3879|Die Ewige Flamme
+3880|Serie von 365 Tagen
+3881|Die Grinsende Finsternis
+3882|Besiege den Grinsenden Gott
+3883|Das Tor E
+3884|Besiege jeden Boss Rang E
+3885|Das Tor D
+3886|Besiege jeden Boss Rang D
+3887|Das Tor C
+3888|Besiege jeden Boss Rang C
+3889|Das Tor B
+3890|Besiege jeden Boss Rang B
+3891|Das Tor A
+3892|Besiege jeden Boss Rang A
+3893|Das Tor S
+3894|Besiege jeden Boss Rang S
+3895|Der Volle Tresor
+3896|Besitze alle 3 Megaseltenen
+3897|Das Vollständige Buch
+3898|Vervollständige das Sammelbuch
+3899|Dreißig Tage geschworen
+3900|Geh- oder Schlafserie von 30 Tagen
+3901|Morgen der Gründer
+3902|Gründer – es gibt nur 20
+3903|Die Galaxie des Wächters
+3904|Drop vom Torwächter
+3905|Drop vom Festtagstor
+3906|Gründer Nr. {0}
+3907|Noch keine Jäger.
+3908|· wird gesendet …
+3909|· ENDSTAND
+3910|· DIESE WOCHE
+3911|· FREUNDE
+3912|· ALLER ZEITEN
+3913|300K: 300.000 Schritte in einer Woche
+3914|200K: 200.000 Schritte in einer Woche
+3915|Mitglied im Club der 100.000 Schritte
+3916|Sammlung vollständig – jedes Relikt eingetragen
+3917|Sammlung vollständig
+3918|Gründer Nummer {0}
+3919|★ VORN · DU
+3920|★ VORN
+3921|Noch keine Rekorde
+3922|Noch kein Rekord
+3923|Dein Bestwert
+3924|Nr. {0} · {1} Schritte{2}
+3925|Noch keine Jäger im 100K-Club.
+3926|In {0} verschiedenen Wochen geschafft
+3927|Noch nicht dabei · 100.000 Schritte in einer Woche
+3928|Nr. {0} · {1} Schritte{2}{3}
+3929|Melde dich an, um die Ranglisten zu sehen.
+3930|Ranglisten konnten nicht geladen werden.
+3931|LETZTER TAG
+3932|NOCH {0} T
+3933|Vergangene Wochen ansehen
+3934|Frühere Woche
+3935|ENDSTAND
+3936|Auch letzte Woche gewonnen ·
+3937|Endstand · Neue Rangliste um 12:00 PST
+3938|Startet Sonntag um 0:00 PST neu
+3939|Zuletzt aktualisiert {0}
+3940|ABGELAUFEN
+3941|Gruppe Rang {0}
+3942|Noch keine Freunde in der Rangliste.
+3943|IN DIE NEUE WOCHE
+3944|Letzte Woche warst du nicht in der Rangliste. Heute starten alle bei null – ein Spaziergang bringt dich zurück.
+3945|WOCHE STARTEN
+3946|– deine beste Woche bisher.
+3947|– deine zweitbeste Woche.
+3948|– deine drittbeste Woche.
+3949|Bester Tag: {0} – {1}{2}
+3950|· dein stärkster Tag diesen Monat
+3951|Die Woche gehört dir.{0} Verteidige sie.
+3952|Schrittkrone ×{0}.
+3953|Dir fehlten {0} Schritte auf Platz {1} ({2}).
+3954|Du hast {0} überholt{1}
+3955|– letzte Woche lagst du noch {0} dahinter.
+3956|▲ +{0}{1}
+3957|PLÄTZE
+3958|▼ −{0}{1}
+3959|GEHALTEN
+3960|NEU IN DER RANGLISTE
+3961|CHAMPION · WOCHE BEENDET
+3962|WOCHE BEENDET
+3963|Rückblick auf die Woche
+3964|Spätere Woche
+3965|Kein Endstand für diese Woche.
+3966|Tippe auf einen Jäger, um die Karte zu sehen
+3967|Diese Rangliste gibt es nicht mehr.
+3968|Rangliste
+3969|In die Rangliste einsteigen
+3970|Beste Woche: –
+3971|Jenseits des Gipfels:
+3972|Gipfel erreicht –
+3973|Etage 100
+3974|Dein Aufstieg:
+3975|Buch:
+3976|Dein Rang:
+3977|Deine Gruppe
+3978|Steig in die Ranglisten ein
+3979|Melde dich an, um in den weltweiten Ranglisten anzutreten.
+3980|Standard-Skin
+3981|Profil nicht verfügbar – versuch es noch einmal.
+3982|Wähle einen Titel
+3983|GESAMTWERT
+3984|Alles auf dem Konto, in Seelen gezählt
+3985|gerade im Besitz
+3986|Items
+3987|jedes Relikt zum Marktpreis
+3988|Aufwertungen
+3989|Seelen, die in Aufwertungen stecken
+3990|Vorräte auf Lager
+3991|Look ändern
+3992|Gegen das Echo antreten
+3993|BESTE ETAGE
+3994|BOSSE BESIEGT
+3995|Ø SCHRITTE / TAG
+3996|Zitat hinzufügen
+3997|Dein Zitat ändern
+3998|Freundschaftsanfrage annehmen
+3999|Als Freund hinzufügen
+4000|Anfrage konnte nicht gesendet werden.
+4001|WELTWEIT
+4002|{0} BIS {1}
+4003|HÖCHSTE STUFE
+4004|ARENAWERTUNG · SAISON 1
+4005|Stufe {0}
+4006|Wird gerufen …
+4007|Episch
+4008|Einzigartig
+4009|Rang S+ erreicht
+4010|Halt 30 Tage lang eine Paktflamme mit einem Freund
+4011|Beste Flamme
+4012|Dreißig Tage · eine Paktflamme
+4013|Eine Paktflamme 30 Tage gehalten
+4014|Erhebe 10 Schatten
+4015|Zehn Schatten erhoben
+4016|Öffne die App 30 Tage in Folge
+4017|In Folge
+4018|Dreißig Tage in Folge
+4019|Schaff Etage 90 im Aufstieg
+4020|Etage 90 geschafft
+4021|Besiege 200 Bosse
+4022|Besiegte Bosse
+4023|Zweihundert Bosse besiegt
+4024|Rang S erreicht
+4025|Schritte insgesamt
+4026|Besiege 50 Bosse und trainiere an 10 Tagen
+4027|Fünfzig Bosse, zehn Trainings
+4028|Besiege 50 Bosse
+4029|Trainingstage
+4030|Trainiere an 10 Tagen 30 Minuten
+4031|Rang A erreicht
+4032|Schaff Etage 50 im Aufstieg
+4033|Etage 50 geschafft
+4034|Geh 15.000 Schritte an einem Tag
+4035|Schaff Etage 100 im Aufstieg
+4036|Etage 100 geschafft
+4037|Gewinn 10 Jagden mit Freunden und geh 500.000 Schritte
+4038|Zehn Jagden gewonnen, 500.000 Schritte
+4039|Gewinn 10 Jagden mit Freunden
+4040|Geh 500.000 Schritte
+4041|Gewinn 25 Trio-Jagden
+4042|Gewonnene Trios
+4043|Fünfundzwanzig Trios gewonnen
+4044|Gewinn auf jedem Rang ein Trio und schlaf in 30 Nächten 7 Stunden
+4045|Trios auf jedem Rang, dreißig gute Nächte
+4046|Gewonnene Ränge
+4047|Gewinn auf jedem Rang von D bis A eine Trio-Jagd
+4048|Gute Nächte
+4049|Schlaf in 30 Nächten 7 Stunden oder mehr
+4050|Komm an einem Weltentor unter die ersten 3
+4051|Podestplätze
+4052|Ein Podestplatz am Weltentor
+4053|Drop von Erebus, 1 von 25
+4054|Erebus abgenommen
+4055|Drop von jedem Boss Rang B, 1 von 100
+4056|Ein Drop von einem Boss Rang B
+4057|Drop von jedem Boss Rang C, 1 von 200
+4058|Ein Drop von einem Boss Rang C
+4059|Für einen einzigen Jäger gemacht
+4060|Gemacht für Galilea
+4061|Der Anstieg
+4062|Die Jagd
+4063|Die Tore
+4064|Die Straße
+4065|Der Hort
+4066|Gründer
+4067|Schaff Etage 101 im Aufstieg
+4068|Etage 101 geschafft
+4069|Schaff Etage 102 im Aufstieg
+4070|Etage 102 geschafft
+4071|Schaff Etage 103 im Aufstieg
+4072|Etage 103 geschafft
+4073|Schaff Etage 104 im Aufstieg
+4074|Etage 104 geschafft
+4075|Schaff Etage 105, die Spitze des Turms
+4076|Etage 105 geschafft
+4077|Prestige S+
+4078|Erreiche Prestige S+
+4079|Arenastufe Awakened
+4080|Erreiche in der Arena die Stufe Awakened
+4081|Arenastufe Awakened
+4082|Besiege 500 Bosse
+4083|Fünfhundert Bosse besiegt
+4084|Besiege den Grinsenden Gott
+4085|Der Grinsende Gott, besiegt
+4086|Der Torwächter, 1 von 50
+4087|Drop vom Torwächter in Koop-Tor 1
+4088|Der Drop des Torwächters
+4089|Bosse Rang D, 1 von 100
+4090|Drop von jedem Boss Rang D, 1 von 100
+4091|Ein Drop von einem Boss Rang D
+4092|Bosse Rang C, 1 von 100
+4093|Drop von jedem Boss Rang C, 1 von 100
+4094|Bosse Rang B, 1 von 50
+4095|Drop von jedem Boss Rang B, 1 von 50
+4096|Jeder Boss, 1 von 200
+4097|Drop von jedem Boss, 1 von 200
+4098|Ein Boss-Drop
+4099|Geh 100.000 Schritte in einer Woche
+4100|Beste Woche
+4101|Halt 30 Tage lang eine Geh- oder Schlafserie
+4102|Beste Serie
+4103|Dreißig Tage, geschworen und gehalten
+4104|Halt eine Serie 365 Tage lang
+4105|Eine Serie von 365 Tagen
+4106|Eingetragene Relikte
+4107|Das Sammelbuch, vollständig
+4108|Besitze ein megaseltenes Relikt
+4109|Megaseltene
+4110|Ein megaseltenes Relikt im Besitz
+4111|Besitze alle 3 megaseltenen Relikte
+4112|Alle drei megaseltenen Relikte
+4113|Nur für Gründer · es gibt 20
+4114|Nur für Gründer
+4115|Einer der ersten zwanzig
+4116|Drop vom Festtagstor
+4117|Ein Drop vom Festtagstor
+4118|Besiege jeden Boss Rang {0}
+4119|Jeder Boss Rang {0} besiegt
+4120|Vergoldet
+4121|Ranggeschmiedet
+4122|Rang C erreicht
+4123|Obsidian
+4124|Besiege 100 Bosse
+4125|Hundert Bosse besiegt
+4126|Runengebunden
+4127|Elfenbein
+4128|Tritt dem Club der 100.000 Schritte bei oder sei Gründer
+4129|Der Club der 100.000 Schritte oder ein Gründer
+4130|Violett
+4131|Petrol
+4132|Halt eine Serie 30 Tage lang
+4133|Eine Serie von 30 Tagen
+4134|Rosé
+4135|Frost
+4136|Schaff Etage 40 im Aufstieg
+4137|Etage 40 geschafft
+4138|Morgenrot
+4139|Nichts
+4140|Sternenstaub
+4141|Goldstaub
+4142|Schaff Etage 25 im Aufstieg
+4143|Etage 25 geschafft
+4144|Glut
+4145|Sturmlicht
+4146|Schaff Etage 75 im Aufstieg
+4147|Etage 75 geschafft
+4148|Schleier des Nichts
+4149|Mythische
+4150|Mythische Waffen
+4151|Finde eine mythische Waffe
+4152|Eine mythische Waffe gefunden
+4153|ALLE 3 MYTHISCHEN
+4154|{0} MYTHISCHE
+4155|Gottbezwinger
+4156|Grinsender Gott besiegt
+4157|Gewinn einen Raid gegen den Grinsenden Gott
+4158|Der Grinsende Gott besiegt
+4159|GOTTBEZWINGER ×{0}
+4160|GOTTBEZWINGER
+4161|Champion der Woche
+4162|Wochen auf Platz 1
+4163|Beende eine Woche auf Platz 1 der Schritte-Rangliste
+4164|Eine Woche auf Platz 1
+4165|NR. 1 DER WOCHE ×{0}
+4166|NR. 1 DER WOCHE
+4167|Anomaliejäger
+4168|Gefundene verborgene Quests
+4169|Finde 5 verborgene Quests
+4170|Fünf verborgene Quests gefunden
+4171|{0} ANOMALIEN
+4172|Everest
+4173|Gestiegene Stockwerke
+4174|Steig 2.903 Stockwerke, die Höhe des Everest
+4175|Everest bestiegen
+4176|EVEREST ×{0}
+4177|EVEREST BESTIEGEN
+4178|Eine Million Schritte
+4179|Eine Million Schritte gegangen
+4180|1.000.000 SCHRITTE
+4181|100K-Wochen
+4182|Eine Woche mit 100.000 Schritten
+4183|100K-CLUB{0}
+4184|200K-Woche
+4185|Geh 200.000 Schritte in einer Woche
+4186|Eine Woche mit 200.000 Schritten
+4187|200K-WOCHE
+4188|300K-Woche
+4189|Geh 300.000 Schritte in einer Woche
+4190|Eine Woche mit 300.000 Schritten
+4191|300K-WOCHE
+4192|Prestige
+4193|Steig über Rang S+ hinaus
+4194|Prestige jenseits von S+
+4195|PRESTIGE {0}
+4196|Erhebe einen Schatten
+4197|Ein Schatten erhoben
+4198|SCHATTEN: {0}
+4199|MVP des Weltentors

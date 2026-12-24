@@ -1,0 +1,600 @@
+1200|Die Sturmkrone
+1201|Die Fahle Weite
+1202|Die Herrscherstufen
+1203|Der Gipfel
+1204|Jenseits des Gipfels
+1205|Ausgewogen
+1206|Stärke
+1207|Abwehr
+1208|Tempo
+1209|Alles auf Stärke
+1210|Alles auf Abwehr
+1211|Der Hohle Fußsoldat
+1212|Du bist zehn Etagen gestiegen. Der Turm hat zehntausend.
+1213|Der Fahle Wachposten
+1214|Niemand kommt vorbei, solange ich stehe.
+1215|Der Eiserne Wiedergänger
+1216|Ich bin vor langer Zeit zerbrochen. Ich zeige dir, wie.
+1217|Der Geisterhafte Ausgestoßene
+1218|Den Schlag, der dich beendet, wirst du nicht sehen.
+1219|Der Aschene Plünderer
+1220|Die Hälfte. Hier kehren die Schwachen um.
+1221|Der Schwurfresser
+1222|Jedes Versprechen, das du gebrochen hast – ich habe sie alle gefressen.
+1223|Der Vergoldete Tyrann
+1224|Knie nieder, dann lasse ich dir vielleicht deinen Titel.
+1225|Der Stumme Wächter
+1226|Der Furchtbare Vorbote
+1227|Der Gipfel kennt deinen Namen. Er ist nicht beeindruckt.
+1228|Der Erste Erwachte
+1229|Ich war der Erste, der hinaufstieg. Seitdem hat mich niemand erreicht.
+1230|Die Zwei Thronanwärter
+1231|Ein Thron. Zwei von uns. Knie vor beiden oder falle durch beide.
+1232|Der Schwarze Drachenkönig
+1233|Drei Köpfe. Ein Feuer. Es ist nie erloschen.
+1234|Der Ewige Koloss
+1235|Drei Siegel halten mich. Brich sie und sieh, was du befreit hast.
+1236|Grimmig
+1237|Fahl
+1238|Aschen
+1239|Hohl
+1240|Eisern
+1241|Furchtbar
+1242|Schwarz
+1243|Hager
+1244|Gespalten
+1245|Geisterhaft
+1246|Glühend
+1247|Trauernd
+1248|Trostlos
+1249|Abscheulich
+1250|Schroff
+1251|Schattenhaft
+1252|Wächter
+1253|Schleicher
+1254|Wiedergänger
+1255|Hülle
+1256|Wachposten
+1257|Plünderer
+1258|Pilger
+1259|Ausgestoßener
+1260|Schemen
+1261|Marodeur
+1262|Akolyth
+1263|Vagabund
+1264|Herold
+1265|Streuner
+1266|Büßer
+1267|Eidbrecher
+1268|Herausforderer
+1269|Raufbold
+1270|Duellant
+1271|Klinge
+1272|Elite
+1273|Kriegsbringer
+1274|Herrscher
+1275|Apex
+1276|Monarch
+1277|Meister
+1278|Hat Etage {0} des Aufstiegs erreicht.
+1279|Großmeister
+1280|Hat alle 100 Etagen erklommen und den Ersten Erwachten besiegt.
+1281|GOTTHEIT
+1282|Hat die Zwei Thronanwärter auf Etage 101 besiegt.
+1283|Drachentöter
+1284|Hat den Schwarzen Drachenkönig auf Etage 102 besiegt.
+1285|Der König
+1286|Hat den Ewigen Koloss auf Etage 103 besiegt.
+1287|Königin
+1288|ER.
+1289|Hat den Alchemisten auf Etage 104 besiegt.
+1290|SIE.
+1291|Endboss
+1292|Hat den Architekten auf Etage 105 besiegt, ganz oben im Turm.
+1293|Besiege den Torwächter 50-mal oder finde es: 1 % bei jedem Boss der Klasse S.
+1294|AUSGEGLICHEN
+1295|SEHR EFFEKTIV
+1296|IM VORTEIL
+1297|WENIG EFFEKTIV
+1298|WIDERSTANDEN
+1299|DAS BLUT NOCH HEISS
+1300|Du hast trainiert, und die Hitze steckt noch in dir.
+1301|Dreißig Minuten lang gibt der Turm nach – +10 % Kraft.
+1302|BLUT HEISS · {0} Min.
+1303|Jab
+1304|Schnell, zuverlässig.
+1305|Haken
+1306|Eine schwere Faust.
+1307|Hieb
+1308|Ein sauberer Schnitt.
+1309|Ausfall
+1310|Ein entschlossener Stoß.
+1311|Spalthieb
+1312|Weiter, schwerer Schwung.
+1313|Zermalmen
+1314|Ein Schlag, der Knochen bricht.
+1315|Eidschlag
+1316|Ein Schwur, zu Stahl geworden.
+1317|Finsternis
+1318|Trifft zweimal – einmal im Licht, einmal im Schatten.
+1319|Traumsturz
+1320|Fällt zweimal – einmal wach, einmal träumend.
+1321|Zwillingsschuss
+1322|Zwei Pfeile, einen Atemzug auseinander.
+1323|Klingenwirbel
+1324|Drei schnelle Schnitte.
+1325|Schnellschritt
+1326|Schlägt immer zuerst zu.
+1327|Tausend Schnitte
+1328|Ein Sturm aus Klingen.
+1329|Glut
+1330|Reißt eine blutende Wunde.
+1331|Sengender Schnitt
+1332|Ein Schnitt, der weiterschwelt.
+1333|Verbrennen
+1334|Hüllt in Flammen.
+1335|Zertrümmern
+1336|Zerfetzt Rüstung −25 % (3 R.).
+1337|Wanken
+1338|Betäubt – der Gegner setzt eine Runde aus.
+1339|Beben
+1340|Zerfetzt Rüstung −20 % (2 R.).
+1341|Willensbruch
+1342|Der Gegner trifft 25 % schwächer.
+1343|Schutzschlag
+1344|Zuschlagen und heilen.
+1345|Deckung
+1346|Mach dich bereit – 3 Runden lang 40 % weniger Schaden.
+1347|Standfest
+1348|2 Runden lang 35 % weniger Schaden.
+1349|Fokus
+1350|Deine Treffer sind 40 % härter.
+1351|Grimm
+1352|Schür deine Wut (+40 %).
+1353|Ausweichen
+1354|Verweigern
+1355|Deckung, und alle Leiden sind weg.
+1356|Bollwerk
+1357|Schutz, Stärkung und Reinigung – 3 Runden.
+1358|Letzter Schwur
+1359|Stellt 40 % deiner Gesundheit wieder her.
+1360|Arkaner Blitz
+1361|Ein Blitz aus reinem Mana.
+1362|Machtwelle
+1363|Eine zermalmende Welle der Macht.
+1364|Manaschild
+1365|Glyphen dämpfen die Schläge – 35 % weniger Schaden (2 R.).
+1366|Bannen
+1367|Löst Leiden auf und schützt.
+1368|Entzug
+1369|Saugt Lebenskraft ab – zuschlagen und heilen.
+1370|Splitterfluch
+1371|Ein Fluch, der Rüstung bricht −20 % (2 R.).
+1372|Pfeilsalve
+1373|Drei Pfeile in einem Atemzug.
+1374|Schnellschuss
+1375|Schießt zuerst – trifft immer als Erster.
+1376|Hechtrolle
+1377|Roll dich zur Seite – 40 % Ausweichen (2 R.).
+1378|Flammenpfeil
+1379|Ein Schaft, in Feuer gehüllt.
+1380|Flinker Schuss
+1381|Ein sauberer Schuss.
+1382|Kataklysmus
+1383|Der Himmel antwortet.
+1384|Herzsucher
+1385|Ein Pfeil. Ein Herz.
+1386|Abrechnung
+1387|Beendet, was der Kampf begonnen hat – brutal unter 30 %.
+1388|Verderben
+1389|Was zerbrochen ist, zerbricht ganz – brutal unter 30 %.
+1390|Durchschuss
+1391|Durch den Riss in der Rüstung – brutal unter 30 %.
+1392|Zerfleischen
+1393|Ein zackiger Riss, der weiterblutet.
+1394|Fesselschuss
+1395|Nagelt den Gegner fest – er setzt eine Runde aus.
+1396|Zerfetzen
+1397|Kiefer, die sich schließen wie ein Tor.
+1398|Zerbeißen
+1399|Zähne, die reißen und weiterreißen.
+1400|Schnappen
+1401|Ein schneller Biss.
+1402|Brüllen
+1403|Ein Gebrüll, das den Turm erschüttert (+40 %).
+1404|Feueratem
+1405|Ein langer Feuerstoß. Keine Deckung hält ihn auf.
+1406|Inferno
+1407|Die ganze Etage brennt. Keine Deckung hält es auf.
+1408|Versengen
+1409|Eine Flammenzunge. Keine Deckung hält sie auf.
+1410|Entfachen
+1411|Schürt das Feuer in seiner Kehle (+40 %).
+1412|Rauchwolke
+1413|Erstickender Rauch: Deine Angriffe gehen öfter daneben (2 R.).
+1414|Aschenböe
+1415|Glutspucke
+1416|Ein Klumpen brennender Asche.
+1417|Rauchschleier
+1418|Verbirgt sich im eigenen Rauch (40 % Ausweichen, 2 R.).
+1419|Fesselschlag
+1420|Eine Faust in Eisen.
+1421|Verhärten
+1422|Seine goldene Haut wird hart: 40 % weniger Schaden (2 R.).
+1423|Kettenhieb
+1424|Die Kette zerfetzt deine Rüstung −25 % (3 R.).
+1425|Erdbrecher
+1426|Beide Fäuste, mit vollem Gewicht.
+1427|Kettensturm
+1428|Die zerbrochenen Ketten, wie ein Sturm geschwungen.
+1429|Weltenbrecher
+1430|Alles, was es ist, in einem Schlag.
+1431|Säureflasche
+1432|Eine Flasche Säure. Sie brennt.
+1433|Blendpulver
+1434|Pulver in den Augen: Du triffst öfter daneben (2 R.).
+1435|Stärkungstrank
+1436|Er trinkt einen Stärkungstrank (+35 %).
+1437|Giftklaue
+1438|Eine triefende Klaue.
+1439|Giftspucke
+1440|Gift in den Augen: Du triffst öfter daneben (2 R.).
+1441|Seine Haut wird hart: 40 % weniger Schaden (2 R.).
+1442|Vier Hände auf einmal.
+1443|Die letzte Phiole
+1444|Alles, was er geschaffen hat, in einem Schlag.
+1445|Verderbensschuss
+1446|Alles, was er gebaut hat, auf dich abgefeuert.
+1447|Schüren
+1448|Die Gießerei schürt ihr Feuer.
+1449|Auflösen
+1450|Deine Rüstung fällt auseinander (2 R.).
+1451|Reglos
+1452|Es rührt sich nicht.
+1453|Kettenflegel
+1454|Eine zerbrochene Kette, nach jedem Schlag geschwungen.
+1455|Bloße Fäuste
+1456|Der Erste Erwachte, Entfesselt
+1457|Du hast nur die Maske getroffen. Steig jetzt gegen das an, was das System aus mir gemacht hat.
+1458|Aufbäumen
+1459|Ein verzweifelter Schlag.
+1460|Geschmolzenes Gift. Nichts wäscht es ab.
+1461|Du erleidest {0} durch Gift.
+1462|Armwirbel
+1463|Ein Gratisschlag nach jedem Zug.
+1464|Die Krone ist in ihrer Form gefangen.
+1465|{0}. Der Boden gibt nach.
+1466|In der Schatulle ist ein Elixier: Du heilst {0} und triffst härter.
+1467|Die Schatulle ergießt Gift über dich. Nichts wäscht es ab.
+1468|Fäulnis: Deine Stärke schwindet.
+1469|Ein Fluch: Jeder Schlag schadet dir mehr.
+1470|Der Tresor löst deinen Schutz auf.
+1471|Der Tresor versiegelt sich.
+1472|Die Gießerei gießt ein Konstrukt.
+1473|Das Gerüst steht wieder, brennend.
+1474|Die Krone kann sich wieder verwandeln.
+1475|Der Tresor repariert {0}.
+1476|Die Krone dreht sich: {0}.
+1477|Das Elixier: Du heilst {0} und triffst härter.
+1478|Gift: Es brennt, und nichts wäscht es ab.
+1479|INSTINKT
+1480|TAKTIKER
+1481|STRATEGE
+1482|{0} – betäubt, kann nicht handeln.
+1483|Pariert
+1484|Ausgewichen
+1485|Geschützt
+1486|{0} – {1} geht ins Leere.
+1487|{0} – {1}{2}: {3}{4}.
+1488|(KRIT!)
+1489|{0} weicht aus: {1}!
+1490|{0} – {1} geht daneben!
+1491|Zurückgeworfen – {0}{1}
+1492|{0} – Angriff steigt.
+1493|{0} – Angriff sinkt.
+1494|{0} – im Rauch verloren.
+1495|{0} – bereit.
+1496|{0} – Rüstung zerfetzt.
+1497|{0} – schwer zu treffen.
+1498|{0} verweigert sich – Leiden abgeschüttelt, Wunden ausgebrannt.
+1499|{0} errichtet ein Bollwerk – geschützt, fokussiert, Leiden ausgebrannt.
+1500|Du nimmst deine Ewige Form an. Jede Wunde schließt sich.
+1501|{0} – stellt {1} LP wieder her.
+1502|Du erleidest
+1503|Zerschmetterndes Urteil
+1504|NAHKAMPF
+1505|Alles, was der Aufstieg dich gelehrt hat, in einem Schlag.
+1506|Sternenfall
+1507|MAGIE
+1508|Der Himmel stürzt auf einen Gegner herab.
+1509|Regen der Herzpfeile
+1510|FERNKAMPF
+1511|Hundert Pfeile, ein Herzschlag.
+1512|Blutmahl
+1513|ENTZUG
+1514|Schlägt zu und heilt bei einem Treffer 13 % deiner Gesundheit.
+1515|Heb es auf, bis du am Verlieren bist.
+1516|Am besten in
+1517|Den langen Kämpfen ganz oben
+1518|Quecksilber
+1519|FLINK
+1520|Schlägt immer zuerst zu, danach bist du 2 Runden lang schwer zu treffen.
+1521|Nichts schlägt vor dir zu, und schwere Schläge gehen daneben.
+1522|Am besten gegen
+1523|Stärke-Gegner
+1524|Höllenfeuer
+1525|Schlägt zu und legt ein eigenes Feuer: 14 % der Gesundheit des Gegners pro Runde, 4 Runden lang.
+1526|Je mehr Gesundheit ein Gegner hat, desto mehr brennt es. Ein Gegner, der sich reinigt, löscht es.
+1527|Meilensteinbosse
+1528|Klingensturm
+1529|KLINGEN
+1530|Ein Sturm aus Schnitten, der Deckung, Standfestigkeit, Schutz und Ausweichen ignoriert.
+1531|Nichts weicht ihm aus.
+1532|Tempo-Gegner
+1533|BEBEN
+1534|Schlägt zu und bricht 40 % der gegnerischen Rüstung für 3 Runden.
+1535|Schutz und Rüstung des Gegners zählen nicht mehr.
+1536|Abwehr-Gegner
+1537|Lohn des Schnitters
+1538|HINRICHTUNG
+1539|Ein leichter Schlag, der fast dreimal so hart trifft, wenn der Gegner unter 35 % ist. Beendet er eines der Leben des Gegners, füllt sich dein Zorn wieder auf.
+1540|Wie beim Koloss auf Etage 103. Heb es für das Ende auf.
+1541|Gegner, die wieder aufstehen
+1542|Erhebt euch
+1543|SCHATTEN
+1544|Deine Schatten schlagen mit dir zu: härter für jeden marschierenden Schatten, bis zu 12.
+1545|Schwach mit wenigen Schatten, am stärksten von allen mit vielen.
+1546|Am besten mit
+1547|Einer großen Schattenarmee
+1548|Morgenbrecher
+1549|Trifft alle Gegner auf einmal, danach 2 Runden Morgenschutz: 30 % weniger Schaden, 25 % härtere Treffer.
+1550|Jeder Gegner bekommt den Schlag ab.
+1551|Mehr als einen Gegner
+1552|Ewige Form
+1553|WIEDERGEBURT
+1554|Stellt deine ganze Gesundheit wieder her. Für den Rest des Kampfes bist du 25 % schneller und 10 % stärker, mit mehr kritischen Treffern und mehr Ausweichen.
+1555|Einmal pro Kampf. Heb es auf, bis du fast besiegt bist.
+1556|Jedem Kampf
+1557|Gehört dir von Anfang an
+1558|Besiege den Ewigen Koloss auf Etage {0}
+1559|Kann bei jedem besiegten Boss droppen: 1 von {0} Siegen
+1560|ETAGE {0}
+1561|NUR ALS DROP
+1562|Ein Titel ist gedroppt: {0}
+1563|Ein Titel ist gedroppt
+1564|Megaselten · {0} %
+1565|Tragen
+1566|🐐 Titel: {0} · {1}
+1567|Ein Ultimate ist gedroppt: {0}
+1568|Ein Ultimate ist gedroppt
+1569|Ultimate · {0}
+1570|Anlegen
+1571|Ansehen
+1572|Ein Ultimate, noch nicht gefunden
+1573|Ultimate
+1574|Droppt bei jedem Boss
+1575|Angelegt
+1576|Spezial
+1577|Belohnung für Etage {0}
+1578|Etage {0}
+1579|ULTIMATES
+1580|Jeder Boss kann eins droppen · 1 zu {0}
+1581|Ein gewaltiger Schlag.
+1582|Ändert sich mit deiner Waffe.
+1583|Gut in
+1584|Jedem Kampf
+1585|{0}ANGELEGT
+1586|ANLEGEN
+1587|VORSCHAU
+1588|Voriges Ultimate
+1589|Nächstes Ultimate
+1590|REGLOS
+1591|AUFLADEN
+1592|DECKUNG
+1593|FLUCH
+1594|SCHLAG
+1595|BETÄUBT
+1596|Zwei Schläge, dann der große Schwung.
+1597|Ein Blitz, ein Abschütteln, ein Blitz, dann nährt er sich.
+1598|Ein Fluch, dann der Hammer, dann eine Pause.
+1599|Erst Feuer. Dann tanzt er.
+1600|Er holt aus und schlägt, um zu töten.
+1601|Er bricht deine Rüstung, dann deine Knochen.
+1602|Geduldig. Er lädt auf, schlägt zu und wartet.
+1603|Er schützt sich, blitzt, schüttelt ab, nährt sich.
+1604|Schnell, brennend, fort. Dann der Regen.
+1605|Parade
+1606|Setz Zorn ein, um den Schlag zu stoppen.
+1607|Riposte
+1608|Unterbrochen – die Ladung zerbricht.
+1609|Du fängst Drachenfeuer. Nichts löscht es.
+1610|Du erleidest {0} durch Drachenfeuer.
+1611|ZÄH
+1612|Der Turm gehört dir
+1613|DER AUFSTIEG
+1614|ETAGEN
+1615|GIPFEL
+1616|Der Aufstieg - erklimm den Turm
+1617|Der Aufstieg
+1618|Tore
+1619|Koop-Tore - kämpf mit einem Freund gegen Bosse
+1620|Koop-Tore - kämpf mit einem Freund gegen Bosse. Vorerst versiegelt.
+1621|OFFEN
+1622|{0}VERSIEGELT
+1623|DIE ARENA
+1624|„Ich war der Erste, der hinaufstieg.
+1625|Seitdem hat mich niemand erreicht.“
+1626|– DER ERSTE ERWACHTE
+1627|ZU SCHLAGEN
+1628|AUFSTIEG BEGINNEN ▸
+1629|Werte
+1630|Relikte
+1631|· Ausrüstung
+1632|DEINE KRAFT · {0}
+1633|Weiter
+1634|ULTIMATE
+1635|Dein Ultimate. Tippe, um es zu wechseln
+1636|Woraus deine Kraft besteht
+1637|Stärke, Abwehr und Tempo
+1638|KRAFT {0}
+1639|LEBEN
+1640|TITEL
+1641|Vorteil
+1642|JENSEITS DES GIPFELS
+1643|· ETAGE {0}{1}
+1644|· GESCHAFFT
+1645|DER GIPFEL
+1646|· ETAGE 100 · ENDBOSS
+1647|MEILENSTEIN
+1648|· ETAGE {0} · {1}
+1649|· KLASSE {0}
+1650|KÄMPF {0}
+1651|{0} DER AUFSTIEG GEHT MORGEN WEITER
+1652|KÄMPFEN
+1653|{0} VON {1}
+1654|{0} VON 10
+1655|DIE HALLE BETRETEN {0}
+1656|JEDEN BOSS BEKÄMPFEN
+1657|AMULETT
+1658|WAFFE
+1659|RÜSTUNG
+1660|HANDSCHUHE
+1661|STIEFEL
+1662|Testversion. Nichts zählt.
+1663|Schaff zuerst Etage {0}
+1664|Ohne Einsatz
+1665|Sieg: der Titel {0}
+1666|Sieg: die Turmspitze
+1667|Sieg: der Gipfel
+1668|Sieg: Etage {0}{1}
+1669|Eine Niederlage kostet ein Leben
+1670|· noch {0}
+1671|Zurückerobern · +{0} Seelen
+1672|Heute schon geholt
+1673|Limit für Rückeroberungen erreicht
+1674|{0}RUHT
+1675|Deine Boosts
+1676|LISTE DER SCHATTENARMEE →
+1677|RUHT
+1678|{0} VON {1}{2} MARSCHIEREN · +{3} %
+1679|Das Blut noch heiß
+1680|· NOCH {0} MIN.
+1681|Banner von {0}
+1682|1 % · DIESE WOCHE
+1683|Deine Kraft
+1684|DEINE KRAFT · ETAGE {0}
+1685|Grundkraft
+1686|KAMPFKRAFT
+1687|DER VERGLEICH
+1688|Leer
+1689|Relikt
+1690|DEINE AUSRÜSTUNG
+1691|IN DER RÜSTKAMMER ÄNDERN →
+1692|RELIKTE
+1693|KEINE RELIKTE
+1694|AUSRÜSTUNGSBONUS GESAMT {0}
+1695|{0} haben hier diese Woche verloren
+1696|So hoch hättest du nicht steigen sollen.
+1697|ETAGE {0} · {1}
+1698|DIE LETZTE ETAGE
+1699|DREI PHIOLEN
+1700|DREI KÖPFE
+1701|VIER FORMEN
+1702|ZWEI AUF EINMAL
+1703|VS
+1704|DEINE KRAFT
+1705|SIEG
+1706|ETAGE {0}{1}
+1707|BOSSKRAFT
+1708|ETAGENKRAFT
+1709|HERAUSFORDERN
+1710|BEIDE HERAUSFORDERN
+1711|BOSS HERAUSFORDERN
+1712|· GANZ OBEN
+1713|· DER GIPFEL
+1714|· MEILENSTEIN
+1715|SYSTEM
+1716|Der Erste Erwachte fällt …
+1717|… nein.
+1718|Du hast nur die Maske getroffen.
+1719|Der Erste Erwachte,
+1720|Entfesselt
+1721|„Steig jetzt gegen das an, was
+1722|das System aus mir gemacht hat.“
+1723|PHASE II · ETAGE 100 · ENTSIEGELT
+1724|Intro
+1725|BLUTUNG
+1726|HÖLLENFEUER
+1727|ANG{0}{1}
+1728|ABW{0}{1}
+1729|RÜSTUNG−{0}
+1730|AUSGEBRANNT{0}
+1731|AUSW{0}
+1732|RAUCH{0}
+1733|GIFT{0}
+1734|DRACHENFEUER
+1735|BETÄUBT
+1736|UNTERSTÜTZUNG
+1737|WEITER ▸
+1738|1.
+1739|RUNDEN
+1740|Ausgewählt
+1741|PARADE
+1742|AUSWEICHEN
+1743|ZURÜCKWERFEN
+1744|UNTERBRECHEN
+1745|ENTZÜNDET
+1746|REINIGUNG
+1747|Nächste Runde: {0}
+1748|Ein schwerer Schlag kommt, viel härter als ein normaler.
+1749|Der nächste Schlag trägt einen Fluch: Brand, Blutung, Betäubung oder Schwächung.
+1750|Der Gegner sammelt Kraft. Seine nächsten Schläge treffen härter.
+1751|Der Gegner geht in Deckung. Ein normaler Angriff bringt diese Runde weniger.
+1752|Ein normaler Schlag.
+1753|Der Gegner ist betäubt und kann diese Runde nicht handeln.
+1754|Er rührt sich diese Runde nicht.
+1755|Du bist betäubt: Diese Runde hält ihn nichts auf.
+1756|Oder setz zwei Zorn-Segmente ein, um zu parieren.
+1757|Diese Runde kannst du nicht parieren. Spar Zorn für die nächste.
+1758|Diese Runde hast du keine Antwort: Der Fluch wird treffen.
+1759|Jeder Treffer unterbricht es: {0}.
+1760|Ein Treffer würde es unterbrechen, aber keiner deiner Angriffe ist bereit.
+1761|Eine Stärkung, Heilung oder Reinigung kostet dich hier nichts. Ein Angriff wäre verschwendet.
+1762|Nichts zu lesen. Schlag zurück.
+1763|Ein freier Treffer. Nimm deinen größten.
+1764|Nur das Monster, das du triffst, lässt sich unterbrechen. Seine Rohlinge bewachen ihn: Bring sie zuerst zu Fall.
+1765|Nur das Monster, das du triffst, lässt sich unterbrechen. Tippe es an, um es als Ziel zu wählen.
+1766|Entfessle dein Ultimate
+1767|Parier den schweren Schlag für {0} % Zorn
+1768|Zorn {0} %
+1769|PERFEKT GELESEN +{0} %
+1770|{0}ULTIMATE{1}
+1771|TIPPEN
+1772|· DIE LETZTE ETAGE
+1773|· DREI PHIOLEN
+1774|· DREI KÖPFE
+1775|· VIER FORMEN
+1776|· ZWEI AUF EINMAL
+1777|· BOSS
+1778|SEIN RHYTHMUS
+1779|Zehn Etagen hast du. Eine hole ich mir zurück.
+1780|Ich sagte, niemand kommt vorbei. Das war mein Ernst.
+1781|Zerbrich mich noch einmal. Ich habe Übung.
+1782|Jetzt siehst du mich. Das war die Gnade.
+1783|Die Hälfte, und du stehst noch? Dann brenn.
+1784|Auch dein nächstes Versprechen gehört mir.
+1785|Genug gekniet. Jetzt kriechst du.
+1786|… Genug.
+1787|Der Gipfel sieht zu. Enttäusch ihn.
+1788|PHASE II
+1789|Seine Rohlinge bewachen ihn. Bring sie zuerst zu Fall.
+1790|RASEND
+1791|Jetzt bin nur noch ich übrig.
+1792|DIE KRONE DREHT SICH
+1793|ETAGE 105 · GANZ OBEN IM TURM
+1794|Jede Etage davon, erklommen.
+1795|Die Krone zerbricht.
+1796|Der Architekt fällt.
+1797|Der Alchemist fällt.
+1798|Die Krone zerbricht. Das Gerüst fällt mit ihr.
+1799|Der Architekt fällt. Seine Gießerei erlischt.

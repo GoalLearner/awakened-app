@@ -1,0 +1,600 @@
+3000|✦ PRESTIGE
+3001|DER ERWACHTE
+3002|RANG AUFGESTIEGEN
+3003|Prestige {0}
+3004|KLASSE FREIGESCHALTET: {0}
+3005|{0} XP insgesamt
+3006|{0} aktive Tage
+3007|+{0} SEELEN · DAS GESCHENK DES ERSTEN ERWACHTEN
+3008|✦ Hol dir Premium – unterstütz den Aufstieg
+3009|KOOP-JAGDEN GRATIS · MITGLIEDSSTATUS
+3010|WERT GEMEISTERT
+3011|LEVEL AUFGESTIEGEN
+3012|{0} GEMEISTERT
+3013|LEVEL 20 – MAX
+3014|LEVEL {0}
+3015|MAX-BONUS: +{0} XP
+3016|BONUS: +{0} XP
+3017|Division {0}
+3018|TAG {0} DEINES AUFSTIEGS
+3019|ERFOLG FREIGESCHALTET
+3020|Tippe, um deine Zeichen zu sehen
+3021|Tippe zum Schließen
+3022|Januar
+3023|Februar
+3024|März
+3025|April
+3026|Juni
+3027|Juli
+3028|August
+3029|September
+3030|Oktober
+3031|November
+3032|Dezember
+3033|Kalorien
+3034|Früher
+3035|Ein Boss
+3036|Gewonnene Jagden
+3037|{0} XP
+3038|Ein Sieg
+3039|Bisher
+3040|{0} gewonnen ·
+3041|Tage mit {0} XP
+3042|{0} bei {1} ·
+3043|XP dieses Jahr
+3044|Zeichen
+3045|von {0} verdient
+3046|Woche
+3047|Monat
+3048|Jahr
+3049|Vorige Woche
+3050|Nächste Woche
+3051|Woche {0} · {1}
+3052|Das Register
+3053|Mehr über {0}
+3054|{0}/{1} DIESE WOCHE
+3055|Automatisch bestätigt über Apple Health
+3056|AUTO
+3057|PERFEKT
+3058|Verpasst
+3059|Ruhetag
+3060|Auto-Abgleich
+3061|Bestwert:
+3062|· {0} von {1}
+3063|Bester Tag
+3064|Insgesamt geschafft
+3065|Beste Serie
+3066|Freigeschaltete Erfolge
+3067|NICHT AUFZUHALTEN – Tag {0}
+3068|Alle Serien ansehen
+3069|Nächstes:
+3070|Tage
+3071|Bestwert: {0} T
+3072|Weg:
+3073|Noch keine Serien.
+3074|NICHT ERWACHT
+3075|Erreiche Level 5 in einem Wert.
+3076|ALLE DREI WERTE
+3077|⚔️ DAS ERWACHEN
+3078|+{0} Bonus-XP
+3079|Automatisch erfasst über Apple Health
+3080|Verbinde Apple Health, um es zu erfassen
+3081|Abgleich mit Apple Health …
+3082|{0} / {1} Tage ·
+3083|{0} Training · {1} / {2} kcal
+3084|Deine Hälfte {0} / {1} {2}{3}
+3085|· die andere ist geschafft
+3086|Dein Teil ist geschafft · noch {0} {1}
+3087|{0} / {1} Schritte · {2} / {3} Stockwerke
+3088|Apple Health einschalten
+3089|Öffne die App Health, tippe auf dein Bild, dann auf Apps und Awakened, und schalte alles ein.
+3090|Krafttraining
+3091|Ein Krafttraining
+3092|Ein Training von {0} Min.
+3093|Rang {0}
+3094|Jagden
+3095|Register
+3096|XP heute
+3097|Tage in Serie
+3098|Die Lage heute
+3099|XP von heute
+3100|Serienbonus
+3101|Über dem Ziel
+3102|Koop-Turm, Etage {0}
+3103|Bonus an jedem 30. Tag
+3104|Bonus an jedem 7. Tag
+3105|Dungeon
+3106|Wochenboss
+3107|Boss über mehrere Tage
+3108|Früher heute
+3109|Tagesjagden
+3110|Extra
+3111|Heute noch keine XP.
+3112|Tagesjagden bringen höchstens {0} am Tag. Alles andere zählt immer.
+3113|Heute noch {0} XP aus Tagesjagden möglich.
+3114|Geh weiter
+3115|Steig weiter
+3116|Gut ausgeruht
+3117|Schritte diese Woche
+3118|Nächte mit {0} diese Woche
+3119|geschlafen
+3120|Trainingsmin.
+3121|noch offen
+3122|öffnet bei
+3123|Rang {0}
+3124|· noch {0} XP
+3125|erreicht · deine 100 XP für heute sind voll
+3126|besiegt{0}
+3127|· +{0} XP
+3128|bereit
+3129|ist bereit ·
+3130|Du brauchst {0} Seelen
+3131|bereit ·
+3132|Alle besiegt {0}{1}
+3133|· deine 100 XP für heute sind voll
+3134|weitere öffnen bei
+3135|Nächte in Folge
+3136|{0}Weitere längere Jagden öffnen bei
+3137|{0} Seelen
+3138|Längere Jagd
+3139|Alle schlagen · {0}
+3140|1 bereit
+3141|Die Straßen von heute
+3142|Bereit
+3143|Bringt heute noch XP
+3144|Längere Jagden
+3145|Nicht genug Seelen für die Gebühr.
+3146|Apple Health hat es noch nicht bestätigt. Versuch es gleich noch einmal.
+3147|Deine Jagd
+3148|Besiegt · Abholen
+3149|FESTTAG
+3150|Keine Jagd läuft ·
+3151|Auto-Jagden
+3152|{0} Jagden sind bereit
+3153|{0} ist bereit
+3154|Deine erste Jagd ist gratis
+3155|Gratis: die Schuld des Steins
+3156|Gratis: die Gabe des Altars
+3157|Kostet {0} · du hast {1}.{2}
+3158|Kostet {0} Seelen · du hast {1}
+3159|Du hast {0} Seelen.{1}
+3160|Gebühren: {0} Seelen · du hast {1}{2}
+3161|. Jeder Sieg bezahlt den nächsten.
+3162|Nicht genug Seelen
+3163|Vorschau · nichts wird gespeichert
+3164|Zuschlagen
+3165|Es fehlen noch {0} Seelen
+3166|Alle schlagen
+3167|{0} von {1} schlagen
+3168|Selten · wird gleich enthüllt
+3169|Gewöhnlich · doppelt
+3170|Kapuze des Welpen
+3171|{0} SEELEN
+3172|JAGD {0}
+3173|Deine Jagden
+3174|DEINE JAGDEN
+3175|Hinter {0} her
+3176|Verfolgt
+3177|Jeder Drop, der dir fehlt · noch {0}
+3178|Wird wieder gejagt · du hast alle Drops
+3179|Du hast jeden Drop von {0}. Er ist nicht mehr bei deinen Zielen.
+3180|Kein Partner schafft das
+3181|gerade
+3182|Beheben
+3183|Auto-Jagden:
+3184|Überrasch mich
+3185|Verwalten
+3186|Ziele:
+3187|keine gewählt
+3188|Hinzufügen
+3189|Verfolgt:
+3190|Ändern
+3191|Auto
+3192|Dein Ziel · {0} will es auch
+3193|{0} ist dran: Ziel deines Partners
+3194|Dein Ziel · du bist dran
+3195|Dein Ziel
+3196|Ziel von {0}
+3197|Dein Ziel · Trio
+3198|Zugeteilter Jäger
+3199|Raid-Team
+3200|Raid-Auslosung · Sechserteams
+3201|{0} Schritte
+3202|{0} Stockwerke
+3203|{0} Schlaf
+3204|· {0} Tage
+3205|{0} entfernen
+3206|Möglich mit: {0}
+3207|{0}Gerade schafft das kein Partner
+3208|Seine Jagden laufen wieder auf Auto.
+3209|Ziele
+3210|Aus
+3211|Zuerst neue Bosse, dann fehlende Drops.{0}
+3212|Ziele behalten: {0}.
+3213|{0} von {1}
+3214|{0}Ziel hinzufügen
+3215|Aus: keine täglichen gemeinsamen Jagden
+3216|Dort ausgeschaltet
+3217|Geht diese Woche nicht
+3218|Tägliche Jagden mit {0}
+3219|Morgen keine automatischen Jagden.
+3220|Morgen · Jagden: {0}
+3221|Jeden Drop verfolgen, der mir fehlt
+3222|Jeder fehlende Drop wird verfolgt
+3223|Noch einmal jagen
+3224|Wird wieder gejagt
+3225|Mythisch
+3226|Ultraselten
+3227|· Im Besitz
+3228|{0}Verfolgt
+3229|Rang {0} · {1}{2}
+3230|· Alle Drops im Besitz
+3231|Braucht Schlafdaten in Apple Health
+3232|Noch schafft das keiner deiner Partner
+3233|Ziel hinzufügen
+3234|Duo-Bosse
+3235|Trio-Bosse
+3236|Bis zu {0}
+3237|Partner
+3238|Mehr Jäger
+3239|Jagden von morgen
+3240|Änderungen gelten ab Mitternacht PST.
+3241|Füg einen Freund hinzu, dann jagt ihr jeden Tag zusammen.
+3242|Deine Partner werden geladen …
+3243|Mit neuen Jägern zusammenbringen
+3244|An der Raid-Auslosung teilnehmen
+3245|Der Grinsende Gott · Sechserteams
+3246|Drei Ziele gesetzt
+3247|Wähle eins, das du aufgibst für
+3248|Meine Ziele behalten
+3249|Tauschen
+3250|Beenden
+3251|Ab Mitternacht PST
+3252|{0} von {1} Zielen gesetzt.
+3253|{0}Ein Ziel dagegen tauschen ({1})
+3254|{0}Diesen Drop verfolgen ({1})
+3255|Im Besitz.
+3256|Droppt bei
+3257|im Koop
+3258|{0}Dein Ziel
+3259|{0} braucht diesen Drop
+3260|Dein Partner
+3261|{0}{1} XP bis ✦{2}{3}
+3262|✦ Prestige {0} ·
+3263|Jägerlehrling
+3264|Elitejäger
+3265|Der Erwachte
+3266|Deine Klasse
+3267|Wanderer
+3268|Blutmond
+3269|Unwetter
+3270|Frostweberin
+3271|Sternenstaub-Herrscher
+3272|Er trägt den Nachthimmel wie einen Umhang.
+3273|Morgenbringer
+3274|Das erste Licht, das einen Körper bekam.
+3275|Nullprotokoll
+3276|Ein Jäger, den das System nicht darstellen konnte.
+3277|Nullprotokoll II
+3278|Ein Fehler, den das System nicht eindämmen konnte.
+3279|Glutgeschmiedet
+3280|Geschmiedet im Herzen des Berges, nie erkaltet.
+3281|Der vom Nichts Berührte
+3282|Etwas hat zurückgegriffen.
+3283|Das Grünende Orakel
+3284|Der Wald trägt sie wie eine Krone.
+3285|Der Schattengeborene
+3286|Seine Armee ist jeder Boss, den er je besiegt hat.
+3287|Die Vorhut
+3288|Als Erster durchs Tor, als Letzter hinaus.
+3289|Die Aufgestiegene
+3290|Halb oben, und noch immer steigen ihr die Stufen entgegen.
+3291|Straßengänger
+3292|Die Straße endet vor ihm.
+3293|Die Dritte Klinge
+3294|Zwei Freunde an ihrer Seite, eine dritte Klinge immer im Kreis.
+3295|Torbrecher
+3296|Das Weltentor weiß noch, wer am härtesten zugeschlagen hat.
+3297|Schattenkaiserin
+3298|Erebus hielt ihren Namen aus jedem Lied heraus.
+3299|Ertrunkener Kapitän
+3300|Er ging mit dem Schiff unter und lief dann nach Hause.
+3301|Rabenhexe
+3302|Die Vögel sagen ihr, wer als Nächstes fällt.
+3303|Drachenblut
+3304|Die Schuppen wuchsen irgendwo jenseits von Etage 90.
+3305|Laternen-Ronin
+3306|Eine halbe Million Schritte, und die Laterne ging nie aus.
+3307|Phönixmönch
+3308|Fünfzigmal niedergebrannt. Einundfünfzigmal aufgestanden.
+3309|Sternenrichterin
+3310|Sie wiegt den Tag, während du schläfst.
+3311|Die Violette Königin
+3312|Mit Dornen gekrönt, von violettem Feuer umgeben.
+3313|Roter Mantel, warmer Schal und keine Absicht, stehen zu bleiben.
+3314|Der erste Schnee und eine Klinge an ihrer Seite.
+3315|{0} ist angelegt. In deiner Garderobe kannst du jederzeit wechseln.
+3316|Verbindung zum App Store …
+3317|Dein Skin wird freigeschaltet …
+3318|Kauf erhalten. Wenn dein Skin nicht erscheint, tippe in den Einstellungen auf „Käufe wiederherstellen“.
+3319|Der App Store braucht zu lange. Prüf deine Verbindung und versuch es noch einmal.
+3320|Kauf fehlgeschlagen. Versuch es noch einmal.
+3321|Willkommen im Club der 100.000 Schritte.
+3322|Woche vom {1}. {0} {2}
+3323|Training
+3324|Training: {0}
+3325|Trainieren: {0}
+3326|Details zur Klasse
+3327|Deine Schattenarmee öffnen
+3328|RANG {0}{1}
+3329|{0}KARTE TEILEN
+3330|Rang {0}, Mitglied im Club der 100.000 Schritte. Tippe für Details.
+3331|CLUB
+3332|Namen ändern
+3333|Klasse wechselt
+3334|Avatar von {0} – tippe, um deinen Look zu ändern
+3335|Tagesserie
+3336|Aktive Tage
+3337|Beste Serie {0} Tage – tippe für alle Serien
+3338|Beste Serie ›
+3339|Dieser Jägername ist schon vergeben.
+3340|Netzdiagramm der Werte
+3341|+{0} XP{1}
+3342|Bearbeiten
+3343|Apple Health
+3344|Woche {0}
+3345|PAKTFLAMME
+3346|GARDEROBE
+3347|STATUS JÄGER
+3348|XP-LEISTE
+3349|TIPPE, UM FORTZUFAHREN
+3350|Wert steigt auf
+3351|{0} erreicht
+3352|✦ SYSTEM
+3353|SERIE: {0} TAGE
+3354|WORTE FÜR DEN WEG
+3355|Wähle ein Zitat
+3356|{0} Zitate
+3357|Kein Zitat
+3358|Alle Zitate ansehen
+3359|{0} XP insgesamt
+3360|HÖCHSTER RANG erreicht 👑
+3361|{0} XP bis Rang {1}
+3362|{0} XP bis {1}
+3363|Letzte 7 Tage:
+3364|· ~{0}/Tag
+3365|Bei diesem Tempo: {0}
+3366|morgen ein Rang höher!
+3367|Besser geht es nicht. Du bist ganz oben.
+3368|Besiege einen Boss, um dein Tempo festzulegen.
+3369|ENTFACHT
+3370|GEHÄRTET
+3371|AUFGESTIEGEN
+3372|SIEGEL DER MEISTERSCHAFT · EWIG
+3373|SIEGEL DER MEISTERSCHAFT
+3374|⚡+{0} XP{1}
+3375|WELTRANG
+3376|SCHRITTE
+3377|Health verbinden
+3378|Nur iPhone
+3379|Schritte-Rangliste öffnen
+3380|Kopfbereich ausklappen
+3381|Kopfbereich einklappen
+3382|PLATZ {0}{1}
+3383|{0} – {1}, Kraft {2}
+3384|{0} – leer, tippe zum Anlegen
+3385|/ {0} angelegt
+3386|Die Krone gehorcht niemandem.
+3387|Schlaf ist Disziplin, keine Kapitulation.
+3388|Zwei Stimmen, eine Disziplin.
+3389|Sie halten die Mauer, die niemals fällt.
+3390|Von {0}
+3391|Nicht gefunden
+3392|Noch keine Setteile angelegt.
+3393|Alle
+3394|Getragen
+3395|Weniger anzeigen
+3396|{0} weitere Relikte anzeigen
+3397|Leg Ausrüstung an, um deine Boni zu sehen.
+3398|Keine aktiven Sets
+3399|AUSWÄHLEN
+3400|Du trägst {0} · Kraft {1}. Tippe auf ein anderes Relikt, um zu tauschen.
+3401|{0}: Wähle aus deiner Sammlung.
+3402|{0}: noch keine Relikte entdeckt. Besiege Bosse, um eins zu finden.
+3403|Wähle, was du trainierst
+3404|Betritt das Tor Rang E
+3405|Gewinn einen Kampf im Aufstieg
+3406|Füg einen Freund hinzu
+3407|Starte eine Koop-Jagd
+3408|Meilenstein freigeschaltet. Er steht in deinem Register.
+3409|Dein Register ist offen.
+3410|Heute, Aufgaben oder das Register
+3411|JAGDEN
+3412|AUFGABEN
+3413|REGISTER {0}
+3414|Die Woche planen
+3415|Dein Register öffnet nach {0} aktiven Tagen.
+3416|· {0} VON {1}
+3417|· JEDERZEIT
+3418|Perfekte Woche · {0}, {1} von {2}.
+3419|SONNTAG
+3420|MONTAG
+3421|DIENSTAG
+3422|MITTWOCH
+3423|DONNERSTAG
+3424|FREITAG
+3425|SAMSTAG
+3426|KEIN TAG
+3427|WÖCHENTLICH
+3428|JEDEN {0}
+3429|MONATLICH
+3430|Aufgabe hinzufügen
+3431|Uhrzeit der Erinnerung
+3432|Wiederholen
+3433|Priorität
+3434|Notiz
+3435|Milch, Eier, Brot …
+3436|Andere Uhrzeit
+3437|Uhrzeit wählen
+3438|Weniger Tage
+3439|Mehr Tage
+3440|HINZUFÜGEN
+3441|ERINNERN
+3442|WIEDERHOLEN
+3443|PRIORITÄT
+3444|NOTIZ
+3445|AUS
+3446|NACH ERLEDIGUNG
+3447|3 TAGE DANACH
+3448|MORGEN
+3449|NÄCHSTE WOCHE {0}
+3450|{0} DIESE WOCHE
+3451|TAG DANACH
+3452|TAGE DANACH
+3453|{0} TAGE
+3454|ÜBERFÄLLIG
+3455|Löschen
+3456|Auf einen anderen Tag ziehen
+3457|{0} bearbeiten
+3458|{0}LÖSCHEN
+3459|Verschieben: {0}
+3460|Rückgängig
+3461|Erledigen
+3462|· FREI
+3463|· NOCH {0}
+3464|Nichts offen.
+3465|NÄCHSTE WOCHE
+3466|SPÄTER
+3467|OHNE TERMIN
+3468|WOCHE {0} · {1}
+3469|Hinzugefügt für {0}
+3470|Geplant für {0}
+3471|NOTIZ HINZUFÜGEN
+3472|Hinzugefügt · noch kein Tag
+3473|Wiederholt sich · nächstes Mal {0}
+3474|Gelöscht
+3475|Verschoben: {0}
+3476|Aufgabe bearbeiten
+3477|Aufgabe
+3478|Etwas, das du dir merken willst?
+3479|Notizen
+3480|SICHERN
+3481|AUFGABE
+3482|NOCH KEIN TAG
+3483|3 TAGE NACH ERLEDIGUNG
+3484|NOTIZEN
+3485|AUFGABE LÖSCHEN
+3486|WO {0}
+3487|TAG NACH ERLEDIGUNG
+3488|TAGE NACH ERLEDIGUNG
+3489|Erste Jagd gratis
+3490|FERTIG
+3491|+{0} ABHOLEN
+3492|Erste Schritte anzeigen
+3493|ERSTE SCHRITTE
+3494|Erste Schritte ausblenden
+3495|+{0} Seelen – {1}
+3496|Das ist der Koop-Tab. Deine Tagesjagden findest du im Tab „Jagden“.
+3497|Tore sind Solo-Bosse, von Rang E bis S. Die Pakte ganz unten sind Jagden mit Freunden.
+3498|Ein Boss ist ein echtes Ziel – Schritte, Training, Schlaf – innerhalb eines Zeitfensters. Erreich es, und der Boss fällt.
+3499|Tippe auf ein Tor, um genau zu lesen, was es braucht.
+3500|Eine Jagd zu starten kostet Seelen. Gewinnst du, kommen sie zurück, dazu ein Relikt. Läuft die Zeit ab, verlierst du nur die Gebühr.
+3501|Wähle ein Tor auf deinem Rang und fang an.
+3502|Das ist der Tab „Items“. Hier landen die Relikte, die du von Bossen gewinnst.
+3503|Öffne das Archiv, um sie zu sehen. Leg ein Relikt an, und seine Werte stärken dich im Kampf.
+3504|Der Marktplatz verkauft Relikte, die du noch nicht gewonnen hast, gegen Seelen.
+3505|Leg an, was du verdienst. Ein Relikt im Lager bringt nichts.
+3506|Jetzt geh.
+3507|Willkommen zurück, Jäger. Nichts ging verloren.
+3508|Ich zeige dir unterwegs, was neu ist.
+3509|Erste Schwelle überschritten. Diese Seelen öffnen das Tor Rang D – geh jagen.
+3510|Der Gelegenheitsjäger liegt hinter dir. Stell dich dem Boss auf deinem Rang.
+3511|Wenige, die mit dir begannen, stehen noch. Die Jagd wird tiefer.
+3512|Wenige kommen so weit. Noch weniger machen weiter. Die nächste Jagd wartet.
+3513|Du stehst, wo die meisten nie stehen werden. Stell dich dem Boss.
+3514|Du stehst, wo ich einst allein stand. Jetzt jagen wir als Ebenbürtige.
+3515|Jeder Boss verlangt etwas Echtes: Schritte, Stockwerke, Kalorien, ein Training, eine Nacht Schlaf. Erreich seine Zahl, und er ist besiegt. Manche brauchen einen Tag, manche zwei oder drei, manche eine ganze Woche.
+3516|Dein Tab „Jagden“ zeigt, wie weit du von jedem entfernt bist.
+3517|RANG · XP
+3518|Jag auf deinem eigenen Rang.
+3519|TRAINING
+3520|Du entscheidest, was ein Sieg trainiert: Stärke, Abwehr, Tempo oder alle drei gleichmäßig. Alle XP eines Siegs fließen auch in deine Werte, das meiste davon in deine Wahl. Auf Level 5 erweckt ein Wert deine Klasse, Level 20 ist das Höchste.
+3521|Du kannst es jederzeit unter „Status“ ändern.
+3522|DIE SERIE
+3523|Ein Tag zählt, wenn du eine Jagd gewinnst. Ein freier Tag pro Woche bricht sie nicht. Nach 30, 90 und 365 Tagen zahlt sie Seelen.
+3524|WERTE · KLASSE
+3525|BOSSE · SEELEN
+3526|Ein Boss ist eine Herausforderung, die echt wird – eine Tat in der Welt, dem System bewiesen. Seelen sind die Währung, die er für den Eintritt verlangt. Gewinnst du im Zeitfenster der Jagd, kommen sie zurück, zusammen mit dem Relikt, das der Boss bewachte. Schaffst du es nicht, verlierst du nur die Gebühr.
+3527|Lies die Bedingung, bevor du beginnst. Das System liest keine Ausreden.
+3528|RELIKTE · RÜSTKAMMER
+3529|Was ein Boss bewacht, gibt er bei seiner Niederlage her. Relikte sammeln sich in deiner Rüstkammer, jedes mit seiner Seltenheit – und sie rüsten dich aus: Leg deine acht an, und ihre Kraft und Setboni begleiten dich in jeden Kampf. Manche gibt es für Seelen auf dem Marktplatz. Die seltensten nie.
+3530|Die seltensten Relikte werden nie verkauft. Die Jagd ist der Sinn.
+3531|Hundert Etagen stehen zwischen dir und dem Gipfel, {0} Verlier, und steig sofort wieder auf: Der Turm merkt sich, was du geschafft hast, und der Aufstieg geht dort weiter, wo der Mut dich verließ.
+3532|Der Turm prüft nicht dein Glück. Er prüft, was deine Tage aufgebaut haben.
+3533|KOOP · DIE PAKTE
+3534|Manche Bestien sind zu groß für einen Jäger. Ruf Verbündete, legt eure bestätigten Schritte, Stockwerke und euren Schlaf zusammen und bringt die Bestie in ihrem Zeitfenster zu Fall. Geh jeden Tag mit demselben Verbündeten auf eine Jagd – ob Sieg oder Niederlage –, und zwischen euch brennt eine Paktflamme.
+3535|Die Flamme belohnt das Dabeisein. Der Bund zählt die Siege.
+3536|Werde gesehen. Ums Vergleichen ging es nie.
+3537|DIE KANTE DES TAGES
+3538|Dein Tag wechselt um deine eigene Mitternacht. Die Woche wechselt für jeden Jäger der Welt am Sonntag um Mitternacht PST.
+3539|Die Woche der Rangliste endet am Sonntag um Mitternacht PST. Nutz den letzten Tag gut.
+3540|DIE REGEL DES SYSTEMS
+3541|Tu es. Etwas anderes glaubt das System nicht.
+3542|DER ERSTE ERWACHTE
+3543|Der Erste Erwachte – Pose {0}
+3544|WEITER
+3545|ICH BIN BEREIT
+3546|Drei Tage, und du jagst noch immer.
+3547|Mach weiter.
+3548|Sieben Tage. Das System zählt dich jetzt anders.
+3549|Das ist nicht das Ziel. Es ist das Tor.
+3550|Die Serie ist gerissen. Die Disziplin nicht.
+3551|Deine erste Bossjagd ist gratis.
+3552|Deine Schritte und dein Schlaf zählen schon. Ich bringe dich zum Tor.
+3553|BRING MICH ZUM TOR
+3554|ZURÜCK
+3555|ERWACHEN
+3556|ERPROBT
+3557|ELITE
+3558|MONARCH
+3559|AWAKENED · JÄGERBERICHT
+3560|RANG {0}
+3561|DIV {0}
+3562|{0}× CHAMPION
+3563|MACH AUS DEINEN SCHRITTEN EIN RPG
+3564|Etage {0} des Aufstiegs
+3565|Ich bin {1} auf Rang {0} in Awakened{2}. {3}{4}{5}
+3566|Füg mich hinzu: {0}.
+3567|Link kopiert
+3568|Teilen wird auf diesem Gerät nicht unterstützt
+3569|DER AUFSTIEG · DER GIPFEL
+3570|JENSEITS DES GIPFELS · ETAGE {0}
+3571|DER AUFSTIEG · ETAGE {0}
+3572|Etage {0} – der Erste Erwachte, bezwungen
+3573|Etage 102 – der Schwarze Drachenkönig, alle drei Köpfe
+3574|Etage {0} – zwei Bosse auf einmal, beide besiegt
+3575|Etage {0} geschafft, der Aufstieg geht weiter
+3576|Der Boss
+3577|RANG {0} · {1}
+3578|KOOP-JAGD
+3579|DUNGEON-JAGD
+3580|SIEG NR. {0}
+3581|AWAKENED · MACH AUS DEINEN SCHRITTEN EIN RPG
+3582|Gerade @A{0} auf Etage {1} in Awakened besiegt.
+3583|Gerade Etage {0} in Awakened geschafft, zwei Bosse auf einmal.
+3584|Das ganze Spiel läuft mit echten Schritten, Treppen und Schlaf.
+3585|Gerade Etage {0} in Awakened erreicht und den Ersten Erwachten besiegt. {1}
+3586|Gerade Etage {0} des Aufstiegs in Awakened geschafft – angetrieben von echter Bewegung. {1}
+3587|Gerade @A{0} in Awakened besiegt – hier fallen Bosse nur durch echte Trainings- und Schrittziele.{1}
+3588|Kopiert – einfügen und teilen
+3589|GEHSERIE
+3590|SCHLAFSERIE
+3591|TAGESSCHNITT
+3592|NACHTSCHNITT
+3593|FITNESS-RPG ZUM GEHEN
+3594|Kopiert. Einfügen und teilen
+3595|Teilen
+3596|{0}{1}{2} bezwungen
+3597|· +{0} ELO
+3598|RANGLISTENDUELL · {0}
+3599|Zurück zum Verzeichnis des Handbuchs
