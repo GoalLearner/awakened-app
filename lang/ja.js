@@ -3200,6 +3200,7 @@ window.AW_PHRASES = {"\"A rare relic has awakened.\"":"「レアな遺物が目�
 "Saturday":"土曜日",
 "Save":"保存",
 "Save your progress":"進み具合を保存",
+"Say a little more — at least 8 characters.":"もう少し詳しく書いてください。",
 "Say a little more — at least {0} characters.":"もう少し書いてください（{0}文字以上）。",
 "Say more…":"続きを書く…",
 "Say something first.":"先に内容を書いてください。",

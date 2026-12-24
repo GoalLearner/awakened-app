@@ -30,6 +30,7 @@ import type { SessionPayload } from '../session-jwt';
 import { jsonOk, jsonError } from '../lib/responses';
 import { notifyUser } from '../lib/apns';
 import { isProfaneWord } from '../profanity';
+import { isProfaneJa } from '../profanity-ja';
 
 export const BOARD_RULES_VERSION = 1;
 export const BOARD_TAGS = ['improvement', 'bug', 'talk', 'update'] as const;
@@ -182,6 +183,8 @@ function clampText(v: unknown, max: number): string | null {
 
 /** Per-word profanity (W914: word-aware — "second", "Japan", "grape" are words, not slurs): true when the text is clean. */
 export function textIsClean(text: string): boolean {
+  if (isProfaneJa(text)) return false;   // W1592
+  text = text.normalize('NFKC');   // full-width letters are letters
   const toks = text.split(/\s+/).filter(Boolean);
   for (const tok of toks) { if (isProfaneWord(tok)) return false; }
   // spaced-out obfuscation ("f u c k") — short texts only, joined
@@ -197,10 +200,14 @@ export function looksLikePhone(text: string): boolean {
   const runs = text.match(/\+?[\d\s().-]{9,}/g) || [];
   return runs.some((r) => { const d = (r.match(/\d/g) || []).length; return d >= 9 && d <= 15; });
 }
+/** W1592 — a kana or kanji says about as much as two letters: ありがとう is a whole reply. */
+export function textSize(text: string): number {
+  return text.trim().length + (text.match(/[\u3040-\u30ff\u3400-\u9fff]/g) || []).length;
+}
 export function junkReason(text: string, kind: 'title' | 'body'): { code: string; detail: string } | null {
   if (kind === 'body') {
     const letters = (text.match(/\p{L}/gu) || []).length;
-    if (text.trim().length < SPAM.BODY_MIN || letters < SPAM.MIN_LETTERS) {
+    if (textSize(text) < SPAM.BODY_MIN || letters < SPAM.MIN_LETTERS) {
       return { code: 'TOO_SHORT', detail: `Say a little more — at least ${SPAM.BODY_MIN} characters.` };
     }
   }
