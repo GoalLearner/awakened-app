@@ -40,3 +40,5 @@
 ~Could not translate. Check that Apple’s Translate app is installed.|No se pudo traducir. Revisa que la app Traducir de Apple esté instalada.
 ~This post cannot be translated.|Esta publicación no se puede traducir.
 ~Could not translate. Try again.|No se pudo traducir. Inténtalo de nuevo.
+~AUTO-TRANSLATE|AUTOTRADUCIR
+~Auto-translate turned off.|Traducción automática desactivada.

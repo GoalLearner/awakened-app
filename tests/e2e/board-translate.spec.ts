@@ -35,12 +35,12 @@ async function boot(page: Page, lang = 'en', ios = true) {
   await expect(page.locator('.board-op')).toBeVisible();
 }
 const post = (page: Page, n: number) => page.locator(`[data-board-post="bbbbbbbb-000${n}"]`);
-const btn = (page: Page, n: number) => post(page, n).locator('> .board-tr');
+const btn = (page: Page, n: number) => post(page, n).locator('> .board-trans');
 const asked = (page: Page) => page.evaluate(() => (window as any).asked);
 
 test('only a post in another language wears the button; a tap swaps the words and back', async ({ page }) => {
   await boot(page);
-  const op = page.locator('.board-op'), b = op.locator('.board-tr');
+  const op = page.locator('.board-op'), b = op.locator('.board-trans');
   await expect(b).toHaveText('TRANSLATE');
   await expect(btn(page, 1)).toHaveCount(0);   // English
   await expect(btn(page, 2)).toHaveCount(1); await expect(btn(page, 4)).toHaveCount(1);
@@ -63,7 +63,7 @@ test('only a post in another language wears the button; a tap swaps the words an
 test('while it works the button waits; a failure says so and the post stays as it was', async ({ page }) => {
   await boot(page);
   await page.evaluate(() => { const W = window as any; W.answer = () => new Promise((_, no) => { W.fail = no; }); });
-  const b = page.locator('.board-op .board-tr');
+  const b = page.locator('.board-op .board-trans');
   await b.click(); await expect(b).toHaveText('TRANSLATING…'); await expect(b).toBeDisabled();
   await page.evaluate(() => (window as any).fail({ code: 'FAILED' }));
   await expect(b).toHaveText('TRANSLATE'); await expect(b).toBeEnabled();
@@ -90,7 +90,7 @@ for (const [lang, word, back] of [['es', 'TRADUCIR', 'VER ORIGINAL'], ['fr', 'TR
     await expect(btn(page, 1)).toHaveText(back);
     await expect(post(page, 1).locator('> .board-ptext')).toHaveText('Many thanks! [' + lang + ']');
     expect(await asked(page)).toEqual([{ lines: ['You need more Defense for that boss.'], target: lang, hint: 'en' }]);
-    await expect(page.locator('.board-op .board-tr')).toHaveCount(lang === 'ja' ? 0 : 1);
+    await expect(page.locator('.board-op .board-trans')).toHaveCount(lang === 'ja' ? 0 : 1);
     await expect(btn(page, 2)).toHaveCount(lang === 'es' ? 0 : 1);
     await expect(btn(page, 4)).toHaveCount(lang === 'de' ? 0 : 1);
   });
@@ -98,13 +98,13 @@ for (const [lang, word, back] of [['es', 'TRADUCIR', 'VER ORIGINAL'], ['fr', 'TR
 
 test('an iPhone that cannot translate shows no button and no row', async ({ page }) => {
   await boot(page, 'en', false);
-  await expect(page.locator('.board-tr, [data-board-translate]')).toHaveCount(0);
+  await expect(page.locator('.board-trans, [data-board-translate]')).toHaveCount(0);
 });
 
 test('closing Apple’s download sheet says nothing; a missing Translate app is named; one at a time', async ({ page }) => {
   await boot(page);
   const set = (code: string) => page.evaluate((c) => { (window as any).answer = async () => { throw { code: c }; }; }, code);
-  const b = page.locator('.board-op .board-tr');
+  const b = page.locator('.board-op .board-trans');
   await set('CANCELLED'); await b.click(); await expect(b).toHaveText('TRANSLATE');
   await expect(page.getByText(/Could not translate/)).toHaveCount(0);
   await set('NO_MODEL'); await b.click();
@@ -134,4 +134,71 @@ test('the longest message shows over the topic and stays on a small phone', asyn
   expect(onTop).toBe(true);   // not behind the open topic
   const r = (await page.locator('.habit-toast').boundingBox())!;
   expect(r.x).toBeGreaterThanOrEqual(0); expect(r.x + r.width).toBeLessThanOrEqual(375);
+});
+
+// W1599 — AUTO-TRANSLATE
+const row = (id: string, title: string, preview: string, alias = 'Haru') => ({ id, tag: 'talk', title, preview, created_at: Date.now() - 5e6, last_activity_at: Date.now() - 5e6, reply_count: 1, up_count: 2, voted: false, repliers: [], author: { author_id: 'u-' + alias, user_id: 'u-' + alias, alias, rank_label: 'A' } });
+async function bootList(page: Page, lang = 'en', ios = true) {
+  await boot(page, lang, ios);
+  await page.locator('.board-sheet-head [data-board-close]').click();
+  await page.evaluate((topics) => {
+    const W = window as any; W.asked = [];
+    W.Auth.boardTopics = async () => ({ ok: true, topics, next_cursor: null, counts: { all: topics.length }, me: { consented: true, role: null, rank_tier: 'A', topic_min_tier: 'C', reply_min_tier: 'D' } });
+    W.__board.list();
+  }, [row('aaaaaaaa-0001', '第50層', 'このボスに勝てません。'), row('aaaaaaaa-0002', 'How do you get your flights in?', 'Some of you have really impressive counts', 'Emma')]);
+  await expect(page.locator('.board-sheet .board-topic')).toHaveCount(2);
+}
+const sw = (page: Page) => page.locator('.board-sheet [data-board-autotr]');
+const tl = (page: Page, n: number) => page.locator('.board-sheet .board-topic .board-tl').nth(n);
+
+test('auto-translate is off at first; on, the list and every post open translated; off brings the originals back', async ({ page }) => {
+  await bootList(page);
+  await expect(sw(page)).toHaveAttribute('aria-checked', 'false');
+  await page.waitForTimeout(200); expect(await asked(page)).toEqual([]);
+  await sw(page).click();
+  await expect(sw(page)).toHaveAttribute('aria-checked', 'true');
+  await expect(tl(page, 0)).toHaveText('Floor 50'); await expect(page.locator('.board-sheet .board-ts').first()).toHaveText('I can’t beat this boss.');
+  await expect(tl(page, 1)).toHaveText('How do you get your flights in?');
+  expect((await asked(page)).length).toBe(1);   // English was not asked for
+  await page.locator('.board-sheet .board-topic').first().click();
+  await expect(page.locator('.board-op .board-op-title')).toHaveText('Floor 50');
+  await expect(page.locator('.board-op .board-trans')).toHaveText('SHOW ORIGINAL');
+  await expect(post(page, 2).locator('> .board-ptext')).toHaveText('Many thanks! [en]');
+  await expect(post(page, 4).locator('> .board-ptext')).toHaveText('Many thanks! [en]');
+  await expect(post(page, 3).locator('> .board-ptext')).toHaveText('Hola amigos, yo soy nuevo');   // their own
+  await page.locator('.board-op .board-trans').click();   // one original, and it stays
+  await expect(page.locator('.board-op .board-op-title')).toHaveText('第50層');
+  await page.locator('[data-board-rsort="new"]').click();
+  await expect(page.locator('.board-op .board-op-title')).toHaveText('第50層');
+  await page.locator('.board-sheet-head [data-board-close]').click();
+  await expect(page.locator('.board-sheet .board-topic')).toHaveCount(2);   // the app goes back to the list by itself
+  await sw(page).click();
+  await expect(tl(page, 0)).toHaveText('第50層');
+});
+
+test('auto-translate: saying no to the download turns it off after one ask; a failure moves on to the next post', async ({ page }) => {
+  await bootList(page);
+  await page.evaluate(() => { (window as any).answer = async () => { throw { code: 'CANCELLED' }; }; });
+  await sw(page).click();
+  await expect(page.locator('.habit-toast--visible')).toContainText('Auto-translate turned off.');
+  await expect(sw(page)).toHaveAttribute('aria-checked', 'false'); expect((await asked(page)).length).toBe(1);
+  await page.evaluate(() => { const W = window as any; W.asked = []; W.answer = async (o: any) => { if (o.hint === 'ja') throw { code: 'FAILED' }; return { lines: o.lines.map(() => 'OK') }; }; });
+  await sw(page).click();
+  await page.locator('.board-sheet .board-topic').first().click();
+  await expect(post(page, 4).locator('> .board-ptext')).toHaveText('OK');
+  await expect(page.locator('.board-op .board-trans')).toHaveText('TRANSLATE');
+  await page.waitForTimeout(200); expect((await asked(page)).length).toBe(4);   // the row, the topic, two replies: nothing twice
+});
+
+test('auto-translate: no switch on a phone that cannot, and the votes column keeps its place', async ({ page }) => {
+  await bootList(page, 'en', false);
+  await expect(page.locator('[data-board-autotr]')).toHaveCount(0);
+  expect(await page.locator('.board-sheet .board-topic .board-tr').first().evaluate((e) => getComputedStyle(e).marginLeft)).toBe('0px');
+});
+
+for (const l of ['en', 'es', 'fr', 'de', 'ja']) test('auto-translate fits a small phone: ' + l, async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 667 });
+  await bootList(page, l);
+  const r = await page.locator('.board-sheet [data-board-sortrow]').evaluate((e) => ({ over: e.scrollWidth - e.clientWidth, right: innerWidth - e.querySelector('.board-autotr')!.getBoundingClientRect().right, gap: e.querySelector('.board-autotr')!.getBoundingClientRect().left - e.querySelector('.board-sortseg')!.getBoundingClientRect().right }));
+  expect(r.over).toBeLessThanOrEqual(0); expect(r.right).toBeGreaterThanOrEqual(0); expect(r.gap).toBeGreaterThanOrEqual(0);
 });

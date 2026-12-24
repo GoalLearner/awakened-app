@@ -33463,9 +33463,16 @@ button.pc-shard { cursor: pointer; font: inherit; -webkit-appearance: none; appe
 .board-rp { position: relative; padding: 12px 12px 10px; border-radius: 14px; background: var(--b-card); border: 1px solid rgba(255,255,255,0.08); animation: board-in .3s cubic-bezier(.2,.9,.2,1); }
 .board-rp--mine { border-color: rgba(139,92,246,0.4); }
 .board-rp--hl { border-color: rgba(245,184,66,0.55) !important; box-shadow: 0 0 16px rgba(245,184,66,0.15); }
-.board-tr { display: inline-block; margin: 6px 0 0 -7px; padding: 7px; border: 0; background: transparent; font-family: var(--b-mono); font-size: 9px; font-weight: 800; letter-spacing: 1.2px; color: var(--b-vio-lt); cursor: pointer; -webkit-appearance: none; appearance: none; -webkit-tap-highlight-color: transparent; }   /* W1597 */
-.board-tr:disabled { color: var(--b-ink3); }
-.board-tr + .board-pfoot { margin-top: 5px; }
+.board-trans { display: inline-block; margin: 6px 0 0 -7px; padding: 7px; border: 0; background: transparent; font-family: var(--b-mono); font-size: 9px; font-weight: 800; letter-spacing: 1.2px; color: var(--b-vio-lt); cursor: pointer; -webkit-appearance: none; appearance: none; -webkit-tap-highlight-color: transparent; }   /* W1597 */
+.board-trans:disabled { color: var(--b-ink3); }
+.board-trans + .board-pfoot { margin-top: 5px; }
+/* W1599: the AUTO-TRANSLATE switch, right of the sort */
+.board-autotr { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 2px 0 8px; border: 0; background: transparent; font-family: var(--b-mono); font-size: 7.5px; font-weight: 800; letter-spacing: 1px; color: var(--b-ink3); white-space: nowrap; cursor: pointer; -webkit-appearance: none; appearance: none; }
+.board-autotr i { position: relative; flex: 0 0 auto; width: 26px; height: 15px; border-radius: 8px; background: rgba(255,255,255,0.12); transition: background 0.18s; }
+.board-autotr i::after { content: ''; position: absolute; left: 2px; top: 2px; width: 11px; height: 11px; border-radius: 50%; background: var(--b-ink3); transition: transform 0.18s, background 0.18s; }
+.board-autotr[aria-checked="true"] { color: var(--b-vio-lt); }
+.board-autotr[aria-checked="true"] i { background: rgba(139,92,246,0.55); }
+.board-autotr[aria-checked="true"] i::after { transform: translateX(11px); background: #fff; }
 .board-rp .board-ptext { font-size: 14px; margin-top: 9px; }
 .board-subs { margin-top: 10px; padding-left: 12px; border-left: 2px solid rgba(139,92,246,0.3); display: flex; flex-direction: column; gap: 6px; }
 .board-subs.hidden { display: none !important; }
