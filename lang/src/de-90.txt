@@ -125,4 +125,6 @@
 ~Your daily goal|Dein Tagesziel
 ~Pick your number of steps in the Ledger. It stands on your Steps line as a flag, and reaching it pays 10 XP on top of the day's 100.|Wähle deine Schrittzahl im Register. Sie steht als Flagge auf deiner Schrittlinie. Erreichst du sie, gibt es 10 XP zusätzlich zu den 100 des Tages.
 ~Your steps, day by day|Deine Schritte, Tag für Tag
-~The Ledger now draws your steps for every week. The days you reached your goal are gold.|Das Register zeigt jetzt deine Schritte für jede Woche. Tage, an denen du dein Ziel erreicht hast, sind golden.
+~The Ledger draws your steps for every week, and Today’s Briefing shows your last seven days. The days you reached your goal are gold.|Das Register zeigt deine Schritte für jede Woche, und „Die Lage heute“ zeigt deine letzten sieben Tage. Tage, an denen du dein Ziel erreicht hast, sind golden.
+~Last 7 days|Letzte 7 Tage
+~Connect Apple Health to see your steps.|Verbinde Apple Health, um deine Schritte zu sehen.

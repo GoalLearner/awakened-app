@@ -7600,26 +7600,25 @@ test.describe('BI2 · Briefing tiles (W1178, W1179)', () => {
     await expect(tile(page, 'pact').locator('.tb4-empty p')).toHaveText('Both walk today and your flame lights.');
   });
 
-  test('W1179: steps against the world average (4,961 a day): above it, the band you walk in; below it, the step to reach it', async ({ page }) => {
+  test('W1601: the last seven days of steps, a bar each; with a daily goal its line, and gold where it was reached', async ({ page }) => {
     await seed(page, { you: 9184 });
-    expect(await page.evaluate(() => { const s = (window as any).__tb.steps(); return [s.mode, s.you, s.band]; })).toEqual(['world', 9184, 'Healthy']);   // W1181 — the owner's levels: <5k Sedentary, 5k Active, 8k Healthy, 10k Elite
+    const set = (f: string) => page.evaluate((src) => { const d = JSON.parse(localStorage.getItem('hb_leaderboard')!); Object.keys(d.steps_daily).sort().reverse().forEach((k, i) => { d.steps_daily[k] = new Function('i', 'return ' + src)(i); }); localStorage.setItem('hb_leaderboard', JSON.stringify(d)); }, f);
+    const T = tile(page, 'steps');
     await show(page);
-    await expect(tile(page, 'steps').locator('.tb4-tl')).toHaveText('Steps vs the world');
-    await expect(tile(page, 'steps').locator('.tb4-hero')).toHaveText('1.9×the world average', { timeout: 5_000 });
-    await expect(tile(page, 'steps').locator('.tb4-sub')).toHaveText('9,184 a day · Healthy', { timeout: 3_000 });
-    await expect(tile(page, 'steps').locator('.tb4-band')).toHaveCount(4);
-    await expect(tile(page, 'steps').locator('.tb4-youd')).toHaveCount(1);
-    await expect(tile(page, 'steps').locator('.tb4-axis')).toHaveText(/World 4,961.*15k/);
-    // below the world: the step to reach it
-    await page.evaluate(() => { const d = JSON.parse(localStorage.getItem('hb_leaderboard')!); Object.keys(d.steps_daily).forEach((k) => { d.steps_daily[k] = 3400; }); localStorage.setItem('hb_leaderboard', JSON.stringify(d)); });
+    await expect(T.locator('.tb4-tl')).toHaveText('Last 7 days');
+    await expect(T.locator('.tb4-avg')).toHaveText('9,184 a day', { timeout: 5_000 });   // no goal: no line, no gold
+    await expect(T.locator('.tb4-bars i')).toHaveCount(7);
+    await expect(T.locator('.tb4-bars s')).toHaveCount(0); await expect(T.locator('.tb4-won')).toHaveCount(0);
+    const w = await page.evaluate(() => 'SMTWTFS'[(new Date().getDay() + 6) % 7]);
+    await expect(T.locator('.tb4-dl .tb4-on')).toHaveText(w);   // yesterday, on the right
+    await expect(T.locator('.tb4-dl span').last()).toHaveText(w);
+    // only the seven days before today count; the day before yesterday had none
+    await set('i > 6 ? 30000 : i === 1 ? 0 : i % 2 ? 4000 : 8000');
+    await page.evaluate(() => localStorage.setItem('hb_step_goal', JSON.stringify([{ d: '2026-01-01', g: 6000 }])));
     await show(page);
-    await expect(tile(page, 'steps').locator('.tb4-hero')).toHaveText('0.7×the world average', { timeout: 5_000 });
-    await expect(tile(page, 'steps').locator('.tb4-sub')).toHaveText('3,400 a day. +1,600 reaches the world average.', { timeout: 3_000 });
-    // the top band
-    await page.evaluate(() => { const d = JSON.parse(localStorage.getItem('hb_leaderboard')!); Object.keys(d.steps_daily).forEach((k) => { d.steps_daily[k] = 14000; }); localStorage.setItem('hb_leaderboard', JSON.stringify(d)); });
-    await show(page);
-    await expect(tile(page, 'steps').locator('.tb4-sub')).toHaveText('14,000 a day · Elite', { timeout: 5_000 });
-    expect(await page.evaluate(() => typeof (window as any).Auth.stepsRank)).toBe('undefined');   // nothing to fetch: it works offline
+    await expect(T.locator('.tb4-avg')).toHaveText('6,667 a dayGoal 6,000', { timeout: 5_000 });
+    await expect(T.locator('.tb4-bars s')).toHaveCount(1);
+    expect(await T.locator('.tb4-bars i').evaluateAll((a) => a.map((e) => e.className === 'tb4-won' ? 'G' : parseFloat((e as HTMLElement).style.height) === 0 ? '-' : 'v').join(''))).toBe('GvGvG-G');
   });
 
   test('steps: fewer than three days waits; no steps and no Apple Health asks to connect', async ({ page }) => {
@@ -7630,7 +7629,7 @@ test.describe('BI2 · Briefing tiles (W1178, W1179)', () => {
     await expect(tile(page, 'steps').locator('.tb4-sub')).toHaveText('Your average appears after 3 days of steps.');
     await page.evaluate(() => localStorage.setItem('hb_leaderboard', JSON.stringify({ steps_daily: {} })));
     await show(page);
-    await expect(tile(page, 'steps').locator('.tb4-sub')).toHaveText('Connect Apple Health to see where you stand.', { timeout: 5_000 });
+    await expect(tile(page, 'steps').locator('.tb4-sub')).toHaveText('Connect Apple Health to see your steps.', { timeout: 5_000 });
     await expect(tile(page, 'steps')).toHaveAttribute('aria-label', 'Connect Apple Health');
   });
 

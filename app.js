@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.12';   // 4.0.12 (W1600, owner 2026-12-24 "Yes go ahead and build it in all languages"): the daily goal. 4.0.11 (W1582, owner 2026-12-22 "push it and build 804 when the tests pass"; 4.0.10 is live, its train closed). 4.0.10 (W1574, owner 2026-12-21 "Build it for now"; Apple approved 4.0.9 on 2026-12-21 and closed its train). 4.0.9 (W1565, owner 2026-12-20 "Build it this way"): the Outsiders, the floor backgrounds, the boss look drops. 4.0.9 (owner 2026-12-19 "Build when all of this is completed"): S-tier drops, Echo without the Arena, the first day. 4.0.8 (W1546, owner 2026-12-13 "Build it and push to TestFlight"; Apple approved 4.0.7 on 2026-12-13 and closed its train): floor 105, the Architect. 4.0.7 (W1525, Apple approved 4.0.6 on 2026-12-11 and closed its train). 4.0.6 (W1497, Apple approved 4.0.5 on 2026-12-08 and closed its train). 4.0.5 (W1490, owner 2026-12-07 "once all is done raise the version and build 761"): co-op plays like the Ascent (W1488), cheaper E-B relic upgrades (W1489), holiday bosses 2 XP (W1487); 4.0.4 was approved, its train closed. 4.0.4 (W1458, owner 2026-12-05 "yes do a test build"): the battle feel test build (4.0.3 was approved, its train closed). 4.0.3 (W1453, owner 2026-12-04 "add the star prompt"): Apple's star sheet in the iOS app. 4.0.2 (W1448, owner 2026-12-04 "Yes build" 727 as 4.0.2): floor 103 eased, the Collection Log counts all 75 relics. 4.0.1 (W1432): floor 103, Eternal Form, the Ascent's music on by default. 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.12-w1600';   // 4.0.12
+  const APP_BUILD_TAG = '4.0.12-w1601';   // 4.0.12
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -40055,7 +40055,7 @@
       subtitle: 'Set your own daily goal.',
       items: [
         { emoji: '', title: 'Your daily goal', description: "Pick your number of steps in the Ledger. It stands on your Steps line as a flag, and reaching it pays 10 XP on top of the day's 100." },
-        { emoji: '', title: 'Your steps, day by day', description: "The Ledger now draws your steps for every week. The days you reached your goal are gold." },
+        { emoji: '', title: 'Your steps, day by day', description: "The Ledger draws your steps for every week, and Today’s Briefing shows your last seven days. The days you reached your goal are gold." },
       ],
     },
     // W1582 — 4.0.11: the guides lead (W1579), then the locked next rank and the open Ledger (W1578/W1579).
@@ -47723,9 +47723,7 @@
     const mean = function (list) { const a = list.map(val).filter(function (v) { return v > 0; }); return a.length ? { v: a.reduce(function (x, y) { return x + y; }, 0) / a.length, n: a.length } : { v: 0, n: 0 }; };
     const cur = days.indexOf(now) !== -1, vals = days.map(function (d) { return d > now ? 0 : val(d); });
     if (!cur && !vals.some(Boolean)) return '';
-    const list = _dgList(), first = list.filter(function (e) { return Number(e.g) > 0; })[0];
-    const goalOf = function (d) { return first && d < first.d ? Number(first.g) : _dgOn(d); };
-    const goal = goalOf(cur ? now : days[6]), next = cur ? _dgNext() : null;
+    const goal = _dgFor(cur ? now : days[6]), next = cur ? _dgNext() : null;
     const full = mean(days.filter(function (d) { return d < now; })), m = full.n ? full : mean(days.filter(function (d) { return d <= now; }));
     const before = mean(days.map(function (d) { const t = new Date(d + 'T12:00:00'); t.setDate(t.getDate() - 7); return _localDateKey(t); }));
     const diff = full.n && before.n >= 3 ? Math.round((full.v / before.v - 1) * 100) : 0;
@@ -47734,7 +47732,7 @@
     return '<div class="hx-card hx-sg7"><div class="hx-sgh"><div><b>' + _hxN(m.v) + '</b><p><span>steps a day</span>' + (diff ? '<i>·</i><span' + (diff > 0 ? ' class="up"' : '') + '>' + Math.abs(diff) + '% ' + (diff > 0 ? 'up' : 'down') + '</span>' : '') + '</p></div>' +
         (cur ? '<button type="button" class="hx-goal" data-dg-open><span>' + (next ? _hxN(next) + ' from tomorrow' : goal ? 'Goal ' + _hxN(goal) : 'Set a goal') + '</span>' + _hxChev(false) + '</button>' : '') + '</div>' +
       '<div class="hx-sgp" style="height:' + (H + 18) + 'px">' + (goal ? '<s style="bottom:' + line.toFixed(1) + 'px"></s>' : '') + days.map(function (d, i) {
-        const v = vals[i], h = Math.max(v ? 3 : 0, v / top * H), g = goalOf(d), won = !!g && v >= g;
+        const v = vals[i], h = Math.max(v ? 3 : 0, v / top * H), g = _dgFor(d), won = !!g && v >= g;
         const lift = goal && h < line && line - h < 19 ? line - h + 4 : 4;   // the number steps over the goal's line
         return '<div class="' + (won ? 'won' : '') + '" aria-label="' + _HX_WKL[i] + ', ' + _hxQty('steps', v) + '">' + (v ? '<i style="height:' + h.toFixed(1) + 'px"></i><b style="bottom:' + (h + lift).toFixed(1) + 'px">' + _hxN(v) + '</b>' : '') + '</div>';
       }).join('') + '</div><div class="hx-sgd">' + _wkLetters(['S', 'M', 'T', 'W', 'T', 'F', 'S']).map(function (l, i) { return '<span' + (days[i] === now ? ' class="now"' : '') + '>' + l + '</span>'; }).join('') + '</div></div>';
@@ -50071,6 +50069,8 @@
     } catch (_) { return []; }
   }
   function _dgOn(day) { let g = 0; _dgList().forEach(function (e) { if (e.d <= day) g = Number(e.g) || 0; }); return g; }
+  // the goal a day is measured by; one from before the first goal, by the first
+  function _dgFor(day) { const f = _dgList().filter(function (e) { return Number(e.g) > 0; })[0]; return f && day < f.d ? Number(f.g) : _dgOn(day); }
   function _dgTomorrow() { const t = new Date(getDeviceLocalDate() + 'T12:00:00'); t.setDate(t.getDate() + 1); return _localDateKey(t); }
   function _dgNext() { const now = getDeviceLocalDate(), e = _dgList().filter(function (x) { return x.d > now; }).pop(); return e ? Number(e.g) || 0 : null; }   // what starts tomorrow, or null
   function _dgIsPaid() { try { return localStorage.getItem(DG_PAID_KEY) === getDeviceLocalDate(); } catch (_) { return false; } }
@@ -82391,7 +82391,6 @@
   const TB_MATCH_KEY = 'hb_coop_match_v1';     // W1179 — { uid, alias, day }: the partner the server matched (no friends yet)
   const TB_REVIEW_KEY = 'hb_tb_review_thanks'; // = the device day the review tile was tapped: thanks until midnight
   const TB_REVIEW_URL = 'https://apps.apple.com/app/id6764727990?action=write-review';
-  const TB4_CW = 180;
   const _TB4_DEFS = '<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>' +
     '<linearGradient id="tb4-fg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffd574"/><stop offset=".5" stop-color="#ff8a3c"/><stop offset="1" stop-color="#e2531c"/></linearGradient>' +
     '<linearGradient id="tb4-fgi" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fff6d5"/><stop offset="1" stop-color="#ffd574"/></linearGradient>' +
@@ -82459,64 +82458,41 @@
       (burn.length > 3 ? '<div class="tb4-more">+' + (burn.length - 3) + ' more</div>' : '');
   }
 
-  // ── tile 2 · Your steps against the world. W1179 (owner 2026-11-10): with ~14 hunters on the app,
-  // rank against the world instead. Your average over the 14 finished days before today (only
-  // days with steps; three needed), against the worldwide average of 4,961 steps a day (Althoff
-  // et al., Nature 2017: 717,527 people in 111 countries). The four levels are the owner's own
-  // (W1181, 2026-11-10): under 5,000 Sedentary, 5,000 Active, 8,000 Healthy, 10,000 Elite.
-  // Nothing to fetch: it works offline. ──
-  const TB4_WORLD = 4961;
-  const TB4_BANDS = [[0, 'Sedentary'], [5000, 'Active'], [8000, 'Healthy'], [10000, 'Elite']];
-  function _tb4Band(v) { let b = TB4_BANDS[0][1]; TB4_BANDS.forEach(function (x) { if (v >= x[0]) b = x[1]; }); return b; }
-  function _tb4StepsLocal() {
-    let daily = {}; try { daily = (loadLeaderboardState() || {}).steps_daily || {}; } catch (_) {}
-    let sum = 0, have = 0, k = prevDay(today);
-    for (let i = 0; i < 14; i++) { const v = Number(daily[k]) || 0; if (v > 0 && v < 200000) { sum += v; have++; } k = prevDay(k); }
-    return { have: have, avg: have ? Math.round(sum / have) : 0 };
-  }
+  // ── tile 2 · Your last seven days of steps. W1601 (owner 2026-12-24: "replace steps vs the world and put a mini graph to
+  // display and show the weekly of daily steps"; was W1179's average against the world's). The seven finished days before today,
+  // a bar each, yesterday's letter lit; their mean over the days with steps (three needed). With a daily goal set (W1600) its
+  // line crosses them and the days that reached theirs are gold. Nothing to fetch: it works offline. ──
   function _tb4HealthOk() {
     try { return (typeof Health !== 'undefined') && !!Health.isAvailable && !!Health.isAvailable() && !!Health.permissionStatus && Health.permissionStatus() === 'granted'; } catch (_) { return false; }
   }
   function _tb4Steps() {
-    const me = _tb4StepsLocal();
-    if (me.have < 3) return (me.have > 0 || _tb4HealthOk()) ? { mode: 'days', have: me.have } : { mode: 'nohealth' };
-    return { mode: 'world', you: me.avg, x: me.avg / TB4_WORLD, band: _tb4Band(me.avg) };
+    let daily = {}; try { daily = (loadLeaderboardState() || {}).steps_daily || {}; } catch (_) {}
+    const goal = _dgOn(today), days = []; let k = today;
+    for (let i = 0; i < 7; i++) {
+      k = prevDay(k); const n = Number(daily[k]) || 0, v = n > 0 && n < 200000 ? n : 0, g = _dgFor(k);
+      days.unshift({ v: v, dow: new Date(k + 'T12:00:00').getDay(), won: goal > 0 && g > 0 && v >= g });
+    }
+    const had = days.filter(function (d) { return d.v > 0; });
+    const you = had.length ? Math.round(had.reduce(function (a, d) { return a + d.v; }, 0) / had.length) : 0;
+    const mode = had.length >= 3 ? 'week' : had.length || _tb4HealthOk() ? 'days' : 'nohealth';
+    return { mode: mode, have: had.length, you: you, goal: goal, days: days };
   }
-  /** 0 → 15,000 in the four levels (brighter as they climb), the world's average as a
-   *  dashed line, and you as the green dot. No you: the scale alone, dimmed. */
-  function _tb4Scale(you) {
-    const W = TB4_CW, MAX = 15000, y = 22, X = function (v) { return Math.max(0, Math.min(W, v / MAX * W)); };
-    const edges = TB4_BANDS.map(function (b) { return b[0]; }).concat([MAX]);
-    let bands = '';
-    for (let i = 0; i < edges.length - 1; i++) {
-      const x0 = X(edges[i]) + (i ? 1 : 0), x1 = X(edges[i + 1]);
-      bands += '<rect class="tb4-band" x="' + x0.toFixed(1) + '" y="' + (y - 2) + '" width="' + Math.max(0, x1 - x0).toFixed(1) + '" height="4" rx="1" style="opacity:' + (0.18 + i * 0.17).toFixed(2) + ';--d:' + (520 + i * 70) + 'ms"/>';
-    }
-    const wx = X(TB4_WORLD);
-    const world = '<line x1="' + wx.toFixed(1) + '" x2="' + wx.toFixed(1) + '" y1="6" y2="' + (y + 8) + '" stroke="#9596b2" stroke-width="1" stroke-dasharray="2 2"/>';
-    let me = '';
-    if (you != null) {
-      const cx = X(you), left = cx > W - 34;
-      me = '<g class="tb4-youg" style="--d:1000ms"><circle class="tb4-pulse" cx="' + cx.toFixed(1) + '" cy="' + y + '" r="3.4" fill="none" stroke="#4ade80"/>' +
-        '<circle class="tb4-youd" cx="' + cx.toFixed(1) + '" cy="' + y + '" r="3.4"/>' +
-        '<text class="tb4-yl" x="' + (left ? cx - 6 : cx + 6).toFixed(1) + '" y="' + (y - 6) + '" text-anchor="' + (left ? 'end' : 'start') + '">YOU</text></g>';
-    }
-    return '<div class="tb4-chart"><svg viewBox="0 0 ' + W + ' 32" aria-hidden="true"' + (you == null ? ' opacity=".4"' : '') + '>' + bands + world + me + '</svg></div>' +
-      '<div class="tb4-axis"><span style="left:' + Math.max(0, wx / W * 100 - 6).toFixed(1) + '%">World ' + _wgmFmtN(TB4_WORLD) + '</span><span style="right:0">15k</span></div>';
+  function _tb4Bars(s) {
+    const top = Math.max.apply(null, s.days.map(function (d) { return d.v; }).concat([s.goal, 1])) * 1.02, L = _wkLetters(['S', 'M', 'T', 'W', 'T', 'F', 'S']);
+    return '<div class="tb4-bars" aria-hidden="true">' + s.days.map(function (d, i) {
+        return '<i' + (d.won ? ' class="tb4-won"' : '') + ' style="height:' + (d.v ? Math.max(4, d.v / top * 100) : 0).toFixed(1) + '%;--d:' + (520 + i * 50) + 'ms"></i>';
+      }).join('') + (s.goal ? '<s style="bottom:' + (s.goal / top * 100).toFixed(1) + '%"></s>' : '') + '</div>' +
+      '<div class="tb4-dl" aria-hidden="true">' + s.days.map(function (d, i) { return '<span' + (i === 6 ? ' class="tb4-on"' : '') + '>' + L[d.dow] + '</span>'; }).join('') + '</div>';
   }
   function _tb4StepsInner(s) {
-    const head = '<div class="tb4-tl">' + _TB4_FEET + '<span>Steps vs the world</span></div>';
-    if (s.mode === 'nohealth') return head + '<p class="tb4-sub tb4-lead">Connect Apple Health to see where you stand.</p>' + _tb4Scale(null);
+    const head = '<div class="tb4-tl">' + _TB4_FEET + '<span>Last 7 days</span></div>';
+    if (s.mode === 'nohealth') return head + '<p class="tb4-sub tb4-lead">Connect Apple Health to see your steps.</p>';
     if (s.mode === 'days') {
       let pips = ''; for (let i = 0; i < 3; i++) pips += '<i' + (i < s.have ? ' class="tb4-on"' : '') + '></i>';
-      return head + '<div class="tb4-hero tb4-hl"><span class="tb4-pips">' + pips + '</span><span class="tb4-hm">' + s.have + ' of 3 days</span></div><p class="tb4-sub">Your average appears after 3 days of steps.</p>' + _tb4Scale(null);
+      return head + '<div class="tb4-hero tb4-hl"><span class="tb4-pips">' + pips + '</span><span class="tb4-hm">' + s.have + ' of 3 days</span></div><p class="tb4-sub">Your average appears after 3 days of steps.</p>';
     }
-    const xs = s.x >= 10 ? String(Math.round(s.x)) : s.x.toFixed(1);
-    const count = '<b data-tb4-count="' + s.you + '" data-cd="520">' + _wgmFmtN(s.you) + '</b> a day';
-    let sub;
-    if (s.you >= TB4_WORLD) sub = count + ' · <span class="tb4-g">' + s.band + '</span>';
-    else { const gap = Math.max(100, Math.round((TB4_WORLD - s.you) / 100) * 100); sub = count + '. <b class="tb4-g">+' + _wgmFmtN(gap) + '</b> reaches the world average.'; }
-    return head + '<div class="tb4-hero tb4-hw"><b>' + xs + '×</b><span class="tb4-hm">the world average</span></div><p class="tb4-sub">' + sub + '</p>' + _tb4Scale(s.you);
+    return head + '<div class="tb4-avg"><p><b data-tb4-count="' + s.you + '" data-cd="520">' + _wgmFmtN(s.you) + '</b> <span>a day</span></p>' +
+      (s.goal ? '<em>Goal ' + _wgmFmtN(s.goal) + '</em>' : '') + '</div>' + _tb4Bars(s);
   }
 
   // ── tile 3 · the newest developer update (W973/W986 cache), NEW until it is opened. Once it has

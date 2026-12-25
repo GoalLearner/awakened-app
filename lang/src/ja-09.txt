@@ -102,4 +102,6 @@
 ~Your daily goal|1日の目標
 ~Pick your number of steps in the Ledger. It stands on your Steps line as a flag, and reaching it pays 10 XP on top of the day's 100.|戦績帳で目標の歩数を選ぼう。歩数の道に旗が立ち、達成すると1日の100 XPとは別に10 XPもらえる。
 ~Your steps, day by day|毎日の歩数
-~The Ledger now draws your steps for every week. The days you reached your goal are gold.|戦績帳に毎週の歩数グラフが登場。目標を達成した日は金色になる。
+~The Ledger draws your steps for every week, and Today’s Briefing shows your last seven days. The days you reached your goal are gold.|戦績帳に毎週の歩数グラフが登場。「今日のまとめ」では直近7日間が見られる。目標を達成した日は金色になる。
+~Last 7 days|直近7日間
+~Connect Apple Health to see your steps.|ヘルスケアに接続すると、歩数が見られます。
