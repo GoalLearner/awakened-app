@@ -7639,6 +7639,61 @@ test.describe('BI2 · Briefing tiles (W1178, W1179)', () => {
     await expect(T).toHaveAttribute('aria-label', 'Connect Apple Health');
   });
 
+  test('W1603: Set a goal on the tile: the picker opens over the briefing, and the goal takes its place', async ({ page }) => {
+    await seed(page, { you: 9184 });
+    const T = tile(page, 'steps'), sheet = page.locator('#goal-sheet');
+    await show(page);
+    await expect(T.locator('[data-dg-ask]')).toHaveText('Set a goal', { timeout: 5_000 });
+    await page.waitForTimeout(900);
+    const b = (await T.locator('[data-dg-ask]').boundingBox())!; expect(b.height).toBeGreaterThanOrEqual(43);
+    await T.locator('[data-dg-ask]').click();
+    await expect(sheet.locator('#dg-h')).toHaveText('Daily Goal'); await expect(sheet.locator('.dg-off')).toHaveCount(0);
+    await expect(page.locator('#tb-root')).not.toHaveClass(/tb-stamped/);   // the day is not begun, the board not opened
+    await page.waitForTimeout(400); await sheet.locator('[data-dg-by="1"]').click(); await sheet.locator('[data-dg-by="-1"]').click();
+    await page.evaluate(() => (window as any).__stage.toast('Automatic news'));   // right after a tap here: it waits, and does not cover the picker
+    expect((await page.evaluate(() => (window as any).__stage.keys())).join()).toContain('toast:');
+    await sheet.locator('[data-dg-set]').click();
+    await expect(sheet).toHaveCount(0);
+    await expect(T.locator('.tb4-avg em')).toHaveText('Goal 10,000'); await expect(T.locator('[data-dg-ask]')).toHaveCount(0);
+    await expect(T.locator('.tb4-bars s')).toHaveCount(1);
+    await expect(page.locator('#daily-insight-sheet')).toBeVisible();
+  });
+
+  test('W1603: January asks once for the year\'s goal, never again, and never a hunter who has one', async ({ page }) => {
+    await page.clock.install({ time: new Date('2027-01-05T10:00:00') });
+    await seed(page, { you: 9184 });
+    const sheet = page.locator('#goal-sheet');
+    await show(page);
+    await expect(sheet.locator('#dg-h')).toHaveText('Your step goal for 2027', { timeout: 8_000 });
+    await page.waitForTimeout(400);
+    await sheet.locator('.dg-off').click();   // Not now
+    await expect(sheet).toHaveCount(0);
+    expect(await page.evaluate(() => localStorage.getItem('hb_step_goal'))).toBeNull();
+    await expect(tile(page, 'steps').locator('[data-dg-ask]')).toHaveCount(1);
+    await show(page); await page.waitForTimeout(3000); await expect(sheet).toHaveCount(0);
+    const year = (asked: boolean, goals: unknown) => page.evaluate(([a, g]) => { localStorage.removeItem('hb_step_goal_asked'); if (a) localStorage.setItem('hb_step_goal_asked', '2027'); localStorage.setItem('hb_step_goal', JSON.stringify(g)); return (window as any).__goal.askYear(); }, [asked, goals] as [boolean, unknown]);
+    expect(await year(false, [])).toBe('2027'); expect(await year(true, [])).toBe('');
+    expect(await year(false, [{ d: '2026-12-24', g: 7000 }])).toBe('');                               // has a goal
+    expect(await year(false, [{ d: '2026-12-24', g: 7000 }, { d: '2027-01-02', g: 0 }])).toBe('');   // took it off this year
+    // answered, it is set, and the tile shows it
+    await page.evaluate(() => { localStorage.removeItem('hb_step_goal'); localStorage.removeItem('hb_step_goal_asked'); });
+    await show(page);
+    await expect(sheet).toHaveCount(1, { timeout: 8_000 }); await page.waitForTimeout(400);
+    await sheet.locator('[data-dg-set]').click();
+    await expect(tile(page, 'steps').locator('.tb4-avg em')).toHaveText('Goal 10,000');
+    // Apple Health off: nothing to ask about
+    await page.evaluate(() => { ['hb_step_goal', 'hb_step_goal_asked'].forEach((k) => localStorage.removeItem(k)); localStorage.setItem('hb_leaderboard', JSON.stringify({ steps_daily: {} })); });
+    await show(page); await page.waitForTimeout(3000); await expect(sheet).toHaveCount(0);
+  });
+
+  test('W1603: December does not ask', async ({ page }) => {
+    await page.clock.install({ time: new Date('2026-12-29T10:00:00') });
+    await seed(page, { you: 9184 });
+    await show(page); await page.waitForTimeout(3000);
+    await expect(page.locator('#goal-sheet')).toHaveCount(0);
+    await expect(tile(page, 'steps').locator('[data-dg-ask]')).toHaveCount(1);
+  });
+
   test('W1179: Did you know? A tap opens today’s fact on a card; Got it closes it and the briefing stays', async ({ page }) => {
     await seed(page, {});
     await show(page);

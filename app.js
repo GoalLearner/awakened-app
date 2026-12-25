@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.12';   // 4.0.12 (W1600, owner 2026-12-24 "Yes go ahead and build it in all languages"): the daily goal. 4.0.11 (W1582, owner 2026-12-22 "push it and build 804 when the tests pass"; 4.0.10 is live, its train closed). 4.0.10 (W1574, owner 2026-12-21 "Build it for now"; Apple approved 4.0.9 on 2026-12-21 and closed its train). 4.0.9 (W1565, owner 2026-12-20 "Build it this way"): the Outsiders, the floor backgrounds, the boss look drops. 4.0.9 (owner 2026-12-19 "Build when all of this is completed"): S-tier drops, Echo without the Arena, the first day. 4.0.8 (W1546, owner 2026-12-13 "Build it and push to TestFlight"; Apple approved 4.0.7 on 2026-12-13 and closed its train): floor 105, the Architect. 4.0.7 (W1525, Apple approved 4.0.6 on 2026-12-11 and closed its train). 4.0.6 (W1497, Apple approved 4.0.5 on 2026-12-08 and closed its train). 4.0.5 (W1490, owner 2026-12-07 "once all is done raise the version and build 761"): co-op plays like the Ascent (W1488), cheaper E-B relic upgrades (W1489), holiday bosses 2 XP (W1487); 4.0.4 was approved, its train closed. 4.0.4 (W1458, owner 2026-12-05 "yes do a test build"): the battle feel test build (4.0.3 was approved, its train closed). 4.0.3 (W1453, owner 2026-12-04 "add the star prompt"): Apple's star sheet in the iOS app. 4.0.2 (W1448, owner 2026-12-04 "Yes build" 727 as 4.0.2): floor 103 eased, the Collection Log counts all 75 relics. 4.0.1 (W1432): floor 103, Eternal Form, the Ascent's music on by default. 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.12-w1602';   // 4.0.12
+  const APP_BUILD_TAG = '4.0.12-w1603';   // 4.0.12
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -40054,7 +40054,7 @@
     '4.0.12': {
       subtitle: 'Set your own daily goal.',
       items: [
-        { emoji: '', title: 'Your daily goal', description: "Pick your number of steps in the Ledger. It stands on your Steps line as a flag, and reaching it pays 10 XP on top of the day's 100." },
+        { emoji: '', title: 'Your daily goal', description: "Pick your number of steps in Today’s Briefing or the Ledger. It stands on your Steps line as a flag, and reaching it pays 10 XP on top of the day's 100." },
         { emoji: '', title: 'Your steps, day by day', description: "The Ledger draws your steps for every week, and Today’s Briefing shows this one. The days you reached your goal are gold." },
       ],
     },
@@ -50101,17 +50101,34 @@
     o.classList.remove('xpt--on');
     setTimeout(function () { try { o.remove(); } catch (_) {} }, _rhRM() ? 0 : 220);
   }
-  function _dgOpen() {
+  // W1603 — the goal is also asked for (owner 2026-12-24: "users have to go into ledger to set goal so it is a hidden feature"):
+  // "Set a goal" on the briefing's graph while there is none, and one question over the briefing in January, "Your step goal for
+  // 2027". The question comes once ever, and never to a hunter who has a goal, set one this year, or has no Apple Health.
+  const DG_ASK_KEY = 'hb_step_goal_asked';
+  function _dgNone() { return !_dgOn(getDeviceLocalDate()) && !_dgNext(); }
+  function _dgAskYear() {   // the year to ask for, or ''
+    const now = getDeviceLocalDate(), y = now.slice(0, 4);
+    if (now.slice(5, 7) !== '01' || !_dgNone() || _dgList().some(function (e) { return e.d.slice(0, 4) === y; })) return '';
+    try { return localStorage.getItem(DG_ASK_KEY) ? '' : y; } catch (_) { return ''; }
+  }
+  function _dgAsk(year, done) {
+    if (document.getElementById('goal-sheet')) return;
+    try { localStorage.setItem(DG_ASK_KEY, year); } catch (e) { _logSwallow('goal:ask', e); return; }   // not kept: it would ask every day
+    _dgOpen({ year: year, done: done });
+  }
+  // o.year: January's question. o.done: runs once a goal is set or removed.
+  function _dgOpen(opt) {
+    opt = opt || {};
     if (document.getElementById('goal-sheet')) return;
     const next = _dgNext(), cur = next != null ? next : _dgOn(getDeviceLocalDate()), usual = _dgUsual();
     let v = cur || _dgSuggest();
     const ico = function (d) { return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg>'; };
     const o = document.createElement('div'); o.id = 'goal-sheet'; o.className = 'xpt';
     o.innerHTML = '<div class="xpt-sheet dg-sheet" role="dialog" aria-modal="true" aria-labelledby="dg-h"><div class="xpt-head"><i class="xpt-grab"></i>' +
-      '<button type="button" class="xpt-x" data-dg-close aria-label="Close">' + ico('M6 6l12 12M18 6L6 18') + '</button><div class="xpt-title"><h3 id="dg-h">' + DG_NAME + '</h3></div></div>' +
+      '<button type="button" class="xpt-x" data-dg-close aria-label="Close">' + ico('M6 6l12 12M18 6L6 18') + '</button><div class="xpt-title"><h3 id="dg-h">' + (opt.year ? 'Your step goal for ' + opt.year : DG_NAME) + '</h3></div></div>' +
       '<div class="dg-pick"><button type="button" data-dg-by="-1" aria-label="Lower">' + ico('M5 12h14') + '</button><div><b data-dg-v aria-live="polite"></b><span>steps a day</span></div><button type="button" data-dg-by="1" aria-label="Higher">' + ico('M12 5v14M5 12h14') + '</button></div>' +
       (usual > 0 ? '<p class="dg-sub">You usually walk ' + _hxN(usual) + ' steps</p>' : '') + (_dgAtOnce() ? '' : '<p class="dg-sub dg-when">Your new goal starts tomorrow</p>') +
-      '<button type="button" class="dg-set" data-dg-set>Set goal</button>' + (cur ? '<button type="button" class="dg-off" data-dg-off>Remove goal</button>' : '') + '</div>';
+      '<button type="button" class="dg-set" data-dg-set>Set goal</button>' + (cur ? '<button type="button" class="dg-off" data-dg-off>Remove goal</button>' : opt.year ? '<button type="button" class="dg-off" data-dg-close>Not now</button>' : '') + '</div>';
     const draw = function () {
       o.querySelector('[data-dg-v]').textContent = _hxN(v);
       o.querySelector('[data-dg-by="-1"]').disabled = v <= DG_MIN; o.querySelector('[data-dg-by="1"]').disabled = v >= DG_MAX;
@@ -50120,8 +50137,8 @@
     o.addEventListener('click', function (e) {
       const by = e.target.closest('[data-dg-by]');
       if (by) { v = Math.max(DG_MIN, Math.min(DG_MAX, v + Number(by.getAttribute('data-dg-by')) * DG_STEP)); try { _hapticTick('LIGHT'); } catch (_) {} draw(); return; }
-      if (e.target.closest('[data-dg-set]')) { try { _hapticTick('MEDIUM'); } catch (_) {} _dgSet(v); _dgClose(); return; }
-      if (e.target.closest('[data-dg-off]')) { _dgSet(0); _dgClose(); return; }
+      if (e.target.closest('[data-dg-set]')) { try { _hapticTick('MEDIUM'); } catch (_) {} _dgSet(v); _dgClose(); if (opt.done) opt.done(); return; }
+      if (e.target.closest('[data-dg-off]')) { _dgSet(0); _dgClose(); if (opt.done) opt.done(); return; }
       if (!e.target.closest('.xpt-sheet') || e.target.closest('[data-dg-close]')) _dgClose();
     });
     o._key = function (e) { if (e.key === 'Escape') _dgClose(); };
@@ -50130,7 +50147,7 @@
     try { attachSheetDismissGesture(o.querySelector('.xpt-sheet'), null, _dgClose, { baseTransform: ' ', handleSelector: '.xpt-head', openClass: 'xpt-sheet--open' }); } catch (_) {}
     requestAnimationFrame(function () { o.classList.add('xpt--on'); });
   }
-  try { window.__goal = { set: _dgSet, on: _dgOn, next: _dgNext, open: _dgOpen, suggest: _dgSuggest }; } catch (_) {}   // QA
+  try { window.__goal = { set: _dgSet, on: _dgOn, next: _dgNext, open: _dgOpen, suggest: _dgSuggest, askYear: _dgAskYear }; } catch (_) {}   // QA
 
   // ── Walk on ── 4.0.2 (owner 2026-12-04: "I want to make sure E-Rank Hunters with no friends and no sleep device have an
   // opportunity to level up quickly"; then "Also do the same mechanic for flights and sleep for 8+ hours ... they should get
@@ -60387,9 +60404,11 @@
   //     line for at most 6 s, so a stuck flag can never freeze it.
   var _stageQueue = [], _stageSeq = 0, _stageTimer = 0, _stageClearAt = 0, _stageClearKey = '';
   var _stageFlagOnlySince = 0, _stageBigMoment = false, _stageLastGesture = -1e9;
+  // W1603 — a tap on the briefing or the goal picker asks for no notice: one that comes just then waits like any other.
+  function _stageGesture(e) { try { if (e.target.closest('#daily-insight-sheet, #goal-sheet')) return; } catch (_) {} _stageLastGesture = performance.now(); }
   try {
-    document.addEventListener('pointerdown', function () { _stageLastGesture = performance.now(); }, true);
-    document.addEventListener('keydown', function () { _stageLastGesture = performance.now(); }, true);
+    document.addEventListener('pointerdown', _stageGesture, true);
+    document.addEventListener('keydown', _stageGesture, true);
   } catch (_) {}
   function _stageVis(id) {
     var el = document.getElementById(id);
@@ -60448,7 +60467,8 @@
     ['sheet',    'dom',  function () {
       return ['fa-manual-overlay', 'mv-overlay', 'system-full-overlay', 'arena-overlay', 'boss-fs-overlay'].some(_stageVis)
         || _stageOn('#hunt-list-overlay') || _stageOn('.jump-sh--on')   // W1021 — the jump start-day sheet
-        || _stageOn('.rh-sheet--on');   // W1034 — the ready hunt
+        || _stageOn('.rh-sheet--on')   // W1034 — the ready hunt
+        || _stageOn('#goal-sheet');   // W1603 — the goal picker
     }],
   ];
   function _stageBusyKeys(except, pri) {
@@ -82491,7 +82511,7 @@
     if (s.mode === 'nohealth') return head + '<p class="tb4-sub tb4-lead">Connect Apple Health to see your steps.</p>';
     if (s.mode === 'none') return head + '<p class="tb4-sub tb4-lead">No steps yet this week.</p>';
     return head + '<div class="tb4-avg"><p><b data-tb4-count="' + s.you + '" data-cd="520">' + _wgmFmtN(s.you) + '</b> <span>a day</span></p>' +
-      (s.goal ? '<em>Goal ' + _wgmFmtN(s.goal) + '</em>' : '') + '</div>' + _tb4Bars(s);
+      (s.goal ? '<em>Goal ' + _wgmFmtN(s.goal) + '</em>' : _dgNone() ? '<button type="button" class="tb4-ask" data-dg-ask>Set a goal</button>' : '') + '</div>' + _tb4Bars(s);
   }
 
   // ── tile 3 · the newest developer update (W973/W986 cache), NEW until it is opened. Once it has
@@ -82666,11 +82686,12 @@
   }
   function _tbYdayHtml(y) {
     const dt = new Date(y.at);
-    const T = { steps: ['Steps', '', _MU_IC.feet], flights: ['Flights', ' climbed', _MU_IC.stairs], kcal: ['<u>Active </u>calories', '', _TB_FLAME], sleep: ['Sleep', '', _MU_IC.moon] };
+    // [the label, the short one for a narrow panel, icon]: whole phrases, so that each translates (W1603; "Active" + "calories" did not)
+    const T = { steps: ['Steps', '', _MU_IC.feet], flights: ['Flights climbed', 'Flights', _MU_IC.stairs], kcal: ['Active calories', 'Calories', _TB_FLAME], sleep: ['Sleep', '', _MU_IC.moon] };
     const when = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][dt.getDay()] + ' · ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][dt.getMonth()] + ' ' + dt.getDate();
     return '<div class="tb-ydh"><span>Yesterday’s stats</span><em>' + when + '</em></div><div class="tb-ydg">' + y.cells.map(function (c) {
       const val = c.k === 'sleep' ? '<b>' + Math.floor(c.v / 60) + '<i>h</i>' + String(c.v % 60).padStart(2, '0') + '<i>m</i></b>' : '<b data-tb4-count="' + c.v + '" data-cd="120">' + _wgmFmtN(c.v) + '</b>';
-      return '<div class="tb-ydc ' + c.k + '"><span class="tb-ydl">' + T[c.k][2] + '<span>' + T[c.k][0] + '<u>' + T[c.k][1] + '</u></span></span>' + val + '</div>';
+      return '<div class="tb-ydc ' + c.k + '"><span class="tb-ydl">' + T[c.k][2] + (T[c.k][1] ? '<span class="tb-ydf">' + T[c.k][0] + '</span><span class="tb-yds">' + T[c.k][1] + '</span>' : '<span>' + T[c.k][0] + '</span>') + '</span>' + val + '</div>';
     }).join('') + '</div>';
   }
   function _tbHtml(d) {
@@ -82823,12 +82844,22 @@
       else if (k === 'board' && t.hasAttribute('data-fact')) openFact();
       else quick(k, t);
     };
+    // W1603 — "Set a goal" on the steps tile opens the picker over the briefing; the tile itself still opens the Steps board.
+    const askTap = function (e) { return !!(e.target.closest && e.target.closest('[data-dg-ask]')); };
+    const goalSet = function () {   // the tile again, with the goal and its line; the bars do not grow a second time
+      const t = root.querySelector('[data-tile="steps"]'); if (dead || !t) return;
+      t.innerHTML = _tb4StepsInner(d.steps = _tb4Steps()); t.classList.add('tb4-still');
+    };
+    root.firstElementChild.addEventListener('click', function (e) { if (askTap(e) && !done && !held) { _tbHap('light'); _dgOpen({ done: goalSet }); } });
+    const askYear = opts.preview || d.steps.mode === 'nohealth' ? '' : _dgAskYear();
+    if (askYear) at(1900, function () { if (!done && !held && !root.querySelector('.tb4-fcard')) _dgAsk(askYear, goalSet); });   // busy already: tomorrow
+
     root.querySelectorAll('.tb4-tile').forEach(function (t) {
       const off = function () { t.classList.remove('tb4-down'); };
-      t.addEventListener('pointerdown', function () { if (done || held || t.classList.contains('tb4-inert')) return; t.classList.add('tb4-down'); _tbHap('light'); });
+      t.addEventListener('pointerdown', function (e) { if (askTap(e) || done || held || t.classList.contains('tb4-inert')) return; t.classList.add('tb4-down'); _tbHap('light'); });
       t.addEventListener('pointerleave', off); t.addEventListener('pointercancel', off);
       t.addEventListener('pointerup', function () { if (!t.classList.contains('tb4-down')) return; off(); act(t); });
-      t.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && !done && !t.classList.contains('tb4-inert')) { e.preventDefault(); act(t); } });
+      t.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && !askTap(e) && !done && !t.classList.contains('tb4-inert')) { e.preventDefault(); act(t); } });
       t.addEventListener('contextmenu', function (e) { e.preventDefault(); });
     });
     // Numbers count up from their own moment (streaks, your average).
@@ -92892,7 +92923,7 @@
       'hb_todos_v1',              // W995 — to-dos (bounded: done ones clear after seven days)
       'hb_completions',
       'hb_training', 'hb_train_carry',          // 4.0 — what the hunter trains, and the part of a point left over
-      'hb_step_goal', 'hb_step_goal_paid',      // W1600 — the daily goal, by the day each began, and the last day it paid
+      'hb_step_goal', 'hb_step_goal_paid', 'hb_step_goal_asked',   // W1600 — the daily goal, by the day each began, the last day it paid; W1603 — January's question, asked once
       'hb_win_days', 'hb_win_ledger',                            // 4.0 — hunts won per day: the streak is read from it (bounded: 2,000 days)
       'hb_day_streak_seed', 'hb_day_streak_best', 'hb_day_streak_paid', 'hb_day_streak_xp',   // 4.0
       'hb_v4', 'hb_v4_letter',                  // 4.0 — the switch happened (its catch-up must never pay twice), the letter was read

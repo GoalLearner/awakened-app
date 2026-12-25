@@ -123,8 +123,10 @@
 ~SEEN BY {0}|GESEHEN VON {0}
 ~Set your own daily goal.|Setz dir dein eigenes Tagesziel.
 ~Your daily goal|Dein Tagesziel
-~Pick your number of steps in the Ledger. It stands on your Steps line as a flag, and reaching it pays 10 XP on top of the day's 100.|Wähle deine Schrittzahl im Register. Sie steht als Flagge auf deiner Schrittlinie. Erreichst du sie, gibt es 10 XP zusätzlich zu den 100 des Tages.
+~Pick your number of steps in Today’s Briefing or the Ledger. It stands on your Steps line as a flag, and reaching it pays 10 XP on top of the day's 100.|Wähle deine Schrittzahl in „Die Lage heute“ oder im Register. Sie steht als Flagge auf deiner Schrittlinie. Erreichst du sie, gibt es 10 XP zusätzlich zu den 100 des Tages.
 ~Your steps, day by day|Deine Schritte, Tag für Tag
 ~The Ledger draws your steps for every week, and Today’s Briefing shows this one. The days you reached your goal are gold.|Das Register zeigt deine Schritte für jede Woche, und „Die Lage heute“ zeigt die laufende. Tage, an denen du dein Ziel erreicht hast, sind golden.
+~Your step goal for {0}|Dein Schrittziel für {0}
+~Active calories|Aktive Kalorien
 ~No steps yet this week.|Diese Woche noch keine Schritte.
 ~Connect Apple Health to see your steps.|Verbinde Apple Health, um deine Schritte zu sehen.

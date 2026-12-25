@@ -160,7 +160,7 @@
 5277|El primero del día
 5278|Emparejado
 5279|Llamas de pacto
-5280|encendidas
+5280|activas
 5281|Tu compañero de cacería emparejado.
 5282|En pareja con {0}.
 5283|Caminen los dos hoy y su llama se enciende.
