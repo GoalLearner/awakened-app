@@ -157,10 +157,10 @@
   // Single source of truth for the app's marketing version. Bump this
   // when shipping a new TestFlight / App Store build (and add the
   // matching WHATS_NEW entry below).
-  const APP_VERSION = '4.0.11';   // 4.0.11 (W1582, owner 2026-12-22 "push it and build 804 when the tests pass"; 4.0.10 is live, its train closed). 4.0.10 (W1574, owner 2026-12-21 "Build it for now"; Apple approved 4.0.9 on 2026-12-21 and closed its train). 4.0.9 (W1565, owner 2026-12-20 "Build it this way"): the Outsiders, the floor backgrounds, the boss look drops. 4.0.9 (owner 2026-12-19 "Build when all of this is completed"): S-tier drops, Echo without the Arena, the first day. 4.0.8 (W1546, owner 2026-12-13 "Build it and push to TestFlight"; Apple approved 4.0.7 on 2026-12-13 and closed its train): floor 105, the Architect. 4.0.7 (W1525, Apple approved 4.0.6 on 2026-12-11 and closed its train). 4.0.6 (W1497, Apple approved 4.0.5 on 2026-12-08 and closed its train). 4.0.5 (W1490, owner 2026-12-07 "once all is done raise the version and build 761"): co-op plays like the Ascent (W1488), cheaper E-B relic upgrades (W1489), holiday bosses 2 XP (W1487); 4.0.4 was approved, its train closed. 4.0.4 (W1458, owner 2026-12-05 "yes do a test build"): the battle feel test build (4.0.3 was approved, its train closed). 4.0.3 (W1453, owner 2026-12-04 "add the star prompt"): Apple's star sheet in the iOS app. 4.0.2 (W1448, owner 2026-12-04 "Yes build" 727 as 4.0.2): floor 103 eased, the Collection Log counts all 75 relics. 4.0.1 (W1432): floor 103, Eternal Form, the Ascent's music on by default. 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
+  const APP_VERSION = '4.0.12';   // 4.0.12 (W1600, owner 2026-12-24 "Yes go ahead and build it in all languages"): the daily goal. 4.0.11 (W1582, owner 2026-12-22 "push it and build 804 when the tests pass"; 4.0.10 is live, its train closed). 4.0.10 (W1574, owner 2026-12-21 "Build it for now"; Apple approved 4.0.9 on 2026-12-21 and closed its train). 4.0.9 (W1565, owner 2026-12-20 "Build it this way"): the Outsiders, the floor backgrounds, the boss look drops. 4.0.9 (owner 2026-12-19 "Build when all of this is completed"): S-tier drops, Echo without the Arena, the first day. 4.0.8 (W1546, owner 2026-12-13 "Build it and push to TestFlight"; Apple approved 4.0.7 on 2026-12-13 and closed its train): floor 105, the Architect. 4.0.7 (W1525, Apple approved 4.0.6 on 2026-12-11 and closed its train). 4.0.6 (W1497, Apple approved 4.0.5 on 2026-12-08 and closed its train). 4.0.5 (W1490, owner 2026-12-07 "once all is done raise the version and build 761"): co-op plays like the Ascent (W1488), cheaper E-B relic upgrades (W1489), holiday bosses 2 XP (W1487); 4.0.4 was approved, its train closed. 4.0.4 (W1458, owner 2026-12-05 "yes do a test build"): the battle feel test build (4.0.3 was approved, its train closed). 4.0.3 (W1453, owner 2026-12-04 "add the star prompt"): Apple's star sheet in the iOS app. 4.0.2 (W1448, owner 2026-12-04 "Yes build" 727 as 4.0.2): floor 103 eased, the Collection Log counts all 75 relics. 4.0.1 (W1432): floor 103, Eternal Form, the Ascent's music on by default. 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.11-w1599';   // 4.0.11
+  const APP_BUILD_TAG = '4.0.12-w1600';   // 4.0.12
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -40050,6 +40050,14 @@
     // ride here, as W1237 did for 3.0.26. Co-op Gates leads.
     // W1532 — 4.0.7: floor 104 leads (owner 2026-12-11), then every boss's own music, the living bosses past 100, floor
     // 103's new title name, and the Steps board's titles. Floor 104's only reward is the title pair (owner: no drop, no background).
+    // W1600 — 4.0.12: the daily goal and the week's step graph.
+    '4.0.12': {
+      subtitle: 'Set your own daily goal.',
+      items: [
+        { emoji: '', title: 'Your daily goal', description: "Pick your number of steps in the Ledger. It stands on your Steps line as a flag, and reaching it pays 10 XP on top of the day's 100." },
+        { emoji: '', title: 'Your steps, day by day', description: "The Ledger now draws your steps for every week. The days you reached your goal are gold." },
+      ],
+    },
     // W1582 — 4.0.11: the guides lead (W1579), then the locked next rank and the open Ledger (W1578/W1579).
     '4.0.11': {
       subtitle: 'New hunters start with a partner.',
@@ -46053,6 +46061,9 @@
   // W1426 — each win's XP, for the Hunter feed: owner 2026-12-02, "maybe include the xp gained next to the souls here to keep
   // track" (15 wins, 25 XP toward the day's 100). [{ id, xp, ts }], newest last; a win the day's limit left at 0 is kept as 0.
   const WIN_XP_LOG_KEY = 'hb_win_xp_log', WIN_XP_LOG_MAX = 300;
+  // W1600 — the daily goal's id in the win records, its name, and its flag on the Steps road
+  const DG_ID = 'daily_goal', DG_NAME = 'Daily Goal';
+  const DG_ART = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#2a2140"/><path d="M37 20v50" stroke="#f5b842" stroke-width="6" stroke-linecap="round"/><path d="M40 23h31l-9 11 9 11H40z" fill="#f5b842"/></svg>');
   function _winXpLog() { try { const a = JSON.parse(localStorage.getItem(WIN_XP_LOG_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (_) { return []; } }
   // The header's list of today's XP (owner 2026-12-05) reads it too: x = 1 for XP outside the day's 100, d = the day it counts
   // to (a win found late counts to its own day), n = the streak a streak bonus paid on. Records from before have neither.
@@ -46067,8 +46078,8 @@
   let _winPaid = null;   // the last win paid, for the results screen: { id, xp, style, at }
   function payWin(kind, id, rank, day, share) {   // share: a co-op win's, 0 to 1 (nothing else has one)
     if (HABITS_ON) return 0;
-    const _wo = /^walk_on(_|$)/.test(String(id || ''));   // W1507 — a Walk on mark pays a flat WALK_ON_XP, not a day's win
-    const raw = _wo ? AwakenedEconomy.WALK_ON_XP : AwakenedEconomy.shareXp(AwakenedEconomy.winXp(rank, getRank(totalPoints).id, kind), share);
+    const _dg = id === DG_ID, _wo = _dg || /^walk_on(_|$)/.test(String(id || ''));   // W1600: the daily goal pays its own flat XP, on top of the day's 100 (kind 'goal') · W1507 — a Walk on mark pays a flat WALK_ON_XP, not a day's win
+    const raw = _dg ? AwakenedEconomy.STEP_GOAL_XP : _wo ? AwakenedEconomy.WALK_ON_XP : AwakenedEconomy.shareXp(AwakenedEconomy.winXp(rank, getRank(totalPoints).id, kind), share);
     if (!(raw > 0)) return 0;   // carried, with nothing done: no XP, and no day won
     if (!_progHold) _progHold = _progressBefore();
     const xp = AwakenedEconomy.winXpCapped(kind) ? _winCredit(kind, id, raw, day) : raw;   // W1515 — the raid: every win (was once a month)
@@ -47705,6 +47716,29 @@
       (nav ? '<div class="hx-ar"><button type="button" aria-label="Earlier" data-hx-nav="' + nav + ':-1"' + (earlier ? '' : ' disabled') + '>' + _hxChev(true) + '</button>' +
         '<button type="button" aria-label="Later" data-hx-nav="' + nav + ':1"' + (later ? '' : ' disabled') + '>' + _hxChev(false) + '</button></div>' : '') + '</div>';
   }
+  // W1600 — the week's steps, a bar a day: gold on a day that reached its goal, with today's goal (or that week's last) as the line.
+  // Beside it the mean of the full days and how it stands against the week before. A day from before the first goal is measured by it.
+  function _hxStepsHtml(days, now) {
+    const map = (loadLeaderboardState() || {}).steps_daily || {}, val = function (d) { return Math.max(0, Number(map[d]) || 0); };
+    const mean = function (list) { const a = list.map(val).filter(function (v) { return v > 0; }); return a.length ? { v: a.reduce(function (x, y) { return x + y; }, 0) / a.length, n: a.length } : { v: 0, n: 0 }; };
+    const cur = days.indexOf(now) !== -1, vals = days.map(function (d) { return d > now ? 0 : val(d); });
+    if (!cur && !vals.some(Boolean)) return '';
+    const list = _dgList(), first = list.filter(function (e) { return Number(e.g) > 0; })[0];
+    const goalOf = function (d) { return first && d < first.d ? Number(first.g) : _dgOn(d); };
+    const goal = goalOf(cur ? now : days[6]), next = cur ? _dgNext() : null;
+    const full = mean(days.filter(function (d) { return d < now; })), m = full.n ? full : mean(days.filter(function (d) { return d <= now; }));
+    const before = mean(days.map(function (d) { const t = new Date(d + 'T12:00:00'); t.setDate(t.getDate() - 7); return _localDateKey(t); }));
+    const diff = full.n && before.n >= 3 ? Math.round((full.v / before.v - 1) * 100) : 0;
+    const top = Math.max(goal, Math.max.apply(null, vals), 1000) * 1.06, H = 130;
+    const line = goal / top * H;
+    return '<div class="hx-card hx-sg7"><div class="hx-sgh"><div><b>' + _hxN(m.v) + '</b><p><span>steps a day</span>' + (diff ? '<i>·</i><span' + (diff > 0 ? ' class="up"' : '') + '>' + Math.abs(diff) + '% ' + (diff > 0 ? 'up' : 'down') + '</span>' : '') + '</p></div>' +
+        (cur ? '<button type="button" class="hx-goal" data-dg-open><span>' + (next ? _hxN(next) + ' from tomorrow' : goal ? 'Goal ' + _hxN(goal) : 'Set a goal') + '</span>' + _hxChev(false) + '</button>' : '') + '</div>' +
+      '<div class="hx-sgp" style="height:' + (H + 18) + 'px">' + (goal ? '<s style="bottom:' + line.toFixed(1) + 'px"></s>' : '') + days.map(function (d, i) {
+        const v = vals[i], h = Math.max(v ? 3 : 0, v / top * H), g = goalOf(d), won = !!g && v >= g;
+        const lift = goal && h < line && line - h < 19 ? line - h + 4 : 4;   // the number steps over the goal's line
+        return '<div class="' + (won ? 'won' : '') + '" aria-label="' + _HX_WKL[i] + ', ' + _hxQty('steps', v) + '">' + (v ? '<i style="height:' + h.toFixed(1) + 'px"></i><b style="bottom:' + (h + lift).toFixed(1) + 'px">' + _hxN(v) + '</b>' : '') + '</div>';
+      }).join('') + '</div><div class="hx-sgd">' + _wkLetters(['S', 'M', 'T', 'W', 'T', 'F', 'S']).map(function (l, i) { return '<span' + (days[i] === now ? ' class="now"' : '') + '>' + l + '</span>'; }).join('') + '</div></div>';
+  }
   function _hxWeekHtml(D) {
     const now = getDeviceLocalDate(), sun = new Date(now + 'T12:00:00'), days = [];
     sun.setDate(sun.getDate() - sun.getDay() + _hxL.wk * 7);   // Sunday to Saturday (owner 2026-12-02)
@@ -47717,7 +47751,7 @@
     const past = days.filter(function (d) { return d <= now; });
     const earliest = D.first ? D.first : now;
     let xpSum = 0;
-    let h = _hxPeriod(lab, _hxL.wk ? '' : 'This week', 'wk', days[0] > earliest, _hxL.wk < 0) + '<div class="hx-card hx-wg">' +
+    let h = _hxPeriod(lab, _hxL.wk ? '' : 'This week', 'wk', days[0] > earliest, _hxL.wk < 0) + _hxStepsHtml(days, now) + '<div class="hx-card hx-wg">' +
       '<div class="hx-wgr hx-wgh"><span></span>' + days.map(function (d) { return '<span' + (d === now ? ' class="now"' : '') + '>' + _wkLetters(['S', 'M', 'T', 'W', 'T', 'F', 'S'])[new Date(d + 'T12:00:00').getDay()] + '<small>' + (+d.slice(8)) + '</small></span>'; }).join('') + '</div>' +
       '<div class="hx-wgr hx-wgx"><span class="hx-lab">XP</span>' + days.map(function (d) {
         if (d > now) return '<b class="fut">–</b>';
@@ -47809,8 +47843,9 @@
       '<div class="hx-pane">' + (mode === 'weekly' ? _hxWeekHtml(D) : mode === 'monthly' ? _hxMonthHtml(D) : mode === 'yearly' ? _hxYearHtml(D) : _hxMarksHtml()) + '</div>';
     el.appendChild(box);
     box.addEventListener('click', function (e) {
-      const t = e.target && e.target.closest ? e.target.closest('[data-hx-range],[data-hx-nav],[data-hx-day]') : null;
+      const t = e.target && e.target.closest ? e.target.closest('[data-hx-range],[data-hx-nav],[data-hx-day],[data-dg-open]') : null;
       if (!t || t.disabled) return;
+      if (t.hasAttribute('data-dg-open')) { try { _hapticTick('LIGHT'); } catch (_) {} _dgOpen(); return; }   // W1600
       if (t.hasAttribute('data-hx-range')) { histViewMode = t.getAttribute('data-hx-range'); try { _hapticTick('LIGHT'); } catch (_) {} renderHistory(); return; }
       if (t.hasAttribute('data-hx-day')) { _hxL.moSel = t.getAttribute('data-hx-day'); renderHistory(); return; }
       const nv = t.getAttribute('data-hx-nav').split(':'), step = Number(nv[1]);
@@ -49923,6 +49958,7 @@
     // a mark paid before the road was kept (plain 'walk_on') reads as what it was, a goal passed
     const wo = /^walk_on_(steps|flights|sleep)$/.exec(id); if (wo) return WO_ROADS[wo[1]];
     if (id === 'walk_on') return 'Past the goal';
+    if (id === DG_ID) return DG_NAME;   // W1600
     if (id === 'worldgate') return 'The Worldgate';
     const f = /^coop_tower_f(\d+)$/.exec(id); if (f) return 'Co-op Tower, floor ' + f[1];
     const c = BOSSES[id] || ((typeof COOP_BOSSES !== 'undefined' && COOP_BOSSES[id]) || null);
@@ -49932,6 +49968,7 @@
     const id = String(r.id || '');
     if (id === 'streak') return (r.n && r.n % 30 === 0) ? 'Bonus every 30th day' : 'Bonus every 7th day';
     if (id === 'worldgate') return 'Dungeon';
+    if (id === DG_ID) return 'Steps';   // W1600
     if (/^coop_tower_f/.test(id)) return 'Co-op';
     if (typeof AwakenedEconomy !== 'undefined' && id === AwakenedEconomy.RAID_BOSS) return 'Raid';
     const cfg = BOSSES[id];
@@ -50020,6 +50057,81 @@
   }
   try { window.__xpToday = _xpTodayOpen; } catch (_) {}   // QA
 
+  // ── The daily goal ── W1600 (owner 2026-12-24: "I like the set your daily goal especially for the new year"; "Can we put daily
+  // goal in this line here?"; "Yes go ahead and build it in all languages"). The hunter's own number of steps: a flag on the Steps
+  // road, set in the Ledger beside the week's graph. Reached, it is tapped like a mark and pays STEP_GOAL_XP once a day, on top of
+  // the day's 100 (the most active hunters fill that every day). The first goal counts at once; a change starts the next day, so
+  // a goal is never lowered at night to be claimed. hb_step_goal = [{ d: first day, g: steps }], oldest first, g 0 = no goal;
+  // hb_step_goal_paid = the last day paid. Both ride in the cloud save.
+  const DG_KEY = 'hb_step_goal', DG_PAID_KEY = 'hb_step_goal_paid', DG_MIN = 2000, DG_MAX = 50000, DG_STEP = 500;
+  function _dgList() {
+    try {
+      const a = JSON.parse(localStorage.getItem(DG_KEY) || '[]');
+      return (Array.isArray(a) ? a : []).filter(function (e) { return e && _DAY_RE.test(e.d) && Number(e.g) >= 0; }).sort(function (x, y) { return x.d < y.d ? -1 : x.d > y.d ? 1 : 0; });
+    } catch (_) { return []; }
+  }
+  function _dgOn(day) { let g = 0; _dgList().forEach(function (e) { if (e.d <= day) g = Number(e.g) || 0; }); return g; }
+  function _dgTomorrow() { const t = new Date(getDeviceLocalDate() + 'T12:00:00'); t.setDate(t.getDate() + 1); return _localDateKey(t); }
+  function _dgNext() { const now = getDeviceLocalDate(), e = _dgList().filter(function (x) { return x.d > now; }).pop(); return e ? Number(e.g) || 0 : null; }   // what starts tomorrow, or null
+  function _dgIsPaid() { try { return localStorage.getItem(DG_PAID_KEY) === getDeviceLocalDate(); } catch (_) { return false; } }
+  function _dgState(steps) { const g = _dgOn(getDeviceLocalDate()); return _dgIsPaid() ? 'won' : g && Number(steps) >= g ? 'ready' : ''; }
+  function _dgKeep() {   // true once a day
+    if (_dgIsPaid()) return false;
+    try { localStorage.setItem(DG_PAID_KEY, getDeviceLocalDate()); return true; } catch (e) { _logSwallow('goal:keep', e); return false; }
+  }
+  // Does a goal set now count today? Only for a hunter who has had none before today, and has not been paid for one.
+  function _dgAtOnce() { const now = getDeviceLocalDate(); return !_dgIsPaid() && !_dgList().some(function (e) { return e.d < now && Number(e.g) > 0; }); }
+  function _dgSet(g) {
+    g = Number(g) > 0 ? Math.max(DG_MIN, Math.min(DG_MAX, Math.round(Number(g) / DG_STEP) * DG_STEP)) : 0;
+    const now = getDeviceLocalDate(), at = !g || _dgAtOnce() ? now : _dgTomorrow();   // no goal: at once
+    let a = _dgList().filter(function (e) { return e.d <= now && e.d !== at; });
+    const was = a.length ? Number(a[a.length - 1].g) || 0 : 0;
+    if (was !== g) a.push({ d: at, g: g });
+    try { localStorage.setItem(DG_KEY, JSON.stringify(a.slice(-120))); } catch (e) { _logSwallow('goal:set', e); return; }
+    try { save(); } catch (_) {}
+    try { _hbLastHtml = ''; _renderHuntBoard(); } catch (_) {}
+    try { renderHistory(); } catch (_) {}
+  }
+  function _dgUsual() { let v = 0; try { v = lbGetSnapshot().avg_steps_per_day_21d | 0; } catch (_) {} return v; }
+  // a little past what the hunter usually walks
+  function _dgSuggest() { const u = _dgUsual(); return u > 0 ? Math.max(DG_MIN, Math.min(DG_MAX, Math.ceil(u * 1.05 / DG_STEP) * DG_STEP)) : 5000; }
+  function _dgClose() {
+    const o = document.getElementById('goal-sheet'); if (!o) return;
+    if (o._key) document.removeEventListener('keydown', o._key);
+    o.classList.remove('xpt--on');
+    setTimeout(function () { try { o.remove(); } catch (_) {} }, _rhRM() ? 0 : 220);
+  }
+  function _dgOpen() {
+    if (document.getElementById('goal-sheet')) return;
+    const next = _dgNext(), cur = next != null ? next : _dgOn(getDeviceLocalDate()), usual = _dgUsual();
+    let v = cur || _dgSuggest();
+    const ico = function (d) { return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg>'; };
+    const o = document.createElement('div'); o.id = 'goal-sheet'; o.className = 'xpt';
+    o.innerHTML = '<div class="xpt-sheet dg-sheet" role="dialog" aria-modal="true" aria-labelledby="dg-h"><div class="xpt-head"><i class="xpt-grab"></i>' +
+      '<button type="button" class="xpt-x" data-dg-close aria-label="Close">' + ico('M6 6l12 12M18 6L6 18') + '</button><div class="xpt-title"><h3 id="dg-h">' + DG_NAME + '</h3></div></div>' +
+      '<div class="dg-pick"><button type="button" data-dg-by="-1" aria-label="Lower">' + ico('M5 12h14') + '</button><div><b data-dg-v aria-live="polite"></b><span>steps a day</span></div><button type="button" data-dg-by="1" aria-label="Higher">' + ico('M12 5v14M5 12h14') + '</button></div>' +
+      (usual > 0 ? '<p class="dg-sub">You usually walk ' + _hxN(usual) + ' steps</p>' : '') + (_dgAtOnce() ? '' : '<p class="dg-sub dg-when">Your new goal starts tomorrow</p>') +
+      '<button type="button" class="dg-set" data-dg-set>Set goal</button>' + (cur ? '<button type="button" class="dg-off" data-dg-off>Remove goal</button>' : '') + '</div>';
+    const draw = function () {
+      o.querySelector('[data-dg-v]').textContent = _hxN(v);
+      o.querySelector('[data-dg-by="-1"]').disabled = v <= DG_MIN; o.querySelector('[data-dg-by="1"]').disabled = v >= DG_MAX;
+    };
+    draw();
+    o.addEventListener('click', function (e) {
+      const by = e.target.closest('[data-dg-by]');
+      if (by) { v = Math.max(DG_MIN, Math.min(DG_MAX, v + Number(by.getAttribute('data-dg-by')) * DG_STEP)); try { _hapticTick('LIGHT'); } catch (_) {} draw(); return; }
+      if (e.target.closest('[data-dg-set]')) { try { _hapticTick('MEDIUM'); } catch (_) {} _dgSet(v); _dgClose(); return; }
+      if (e.target.closest('[data-dg-off]')) { _dgSet(0); _dgClose(); return; }
+      if (!e.target.closest('.xpt-sheet') || e.target.closest('[data-dg-close]')) _dgClose();
+    });
+    o._key = function (e) { if (e.key === 'Escape') _dgClose(); };
+    document.addEventListener('keydown', o._key);
+    document.body.appendChild(o);
+    try { attachSheetDismissGesture(o.querySelector('.xpt-sheet'), null, _dgClose, { baseTransform: ' ', handleSelector: '.xpt-head', openClass: 'xpt-sheet--open' }); } catch (_) {}
+    requestAnimationFrame(function () { o.classList.add('xpt--on'); });
+  }
+  try { window.__goal = { set: _dgSet, on: _dgOn, next: _dgNext, open: _dgOpen, suggest: _dgSuggest }; } catch (_) {}   // QA
+
   // ── Walk on ── 4.0.2 (owner 2026-12-04: "I want to make sure E-Rank Hunters with no friends and no sleep device have an
   // opportunity to level up quickly"; then "Also do the same mechanic for flights and sleep for 8+ hours ... they should get
   // rewarded for going above and beyond their rank"; AwakenedEconomy.walkOnMarks). Once the road's top one-day boss at or below
@@ -50030,9 +50142,9 @@
   // hb_walk_on = { 'YYYY-MM-DD': { bossId: [1, 2] } } (today only): a mark is kept before it pays.
   const WO_KEY = 'hb_walk_on';
   const WO_ROADS = { steps: 'Walk on', flights: 'Climb on', sleep: 'Well rested' };
-  function _woIs(id) { return /^walk_on_[12]_/.test(String(id || '')); }
-  function _woRoadOf(id) { const o = _hbOneDay(BOSSES[String(id || '').replace(/^walk_on_[12]_/, '')]); return o ? o.road : ''; }
-  function _woName(id) { return _woIs(id) ? (WO_ROADS[_woRoadOf(id)] || 'Walk on') : ((BOSSES[id] || {}).name || ''); }
+  function _woIs(id) { return id === DG_ID || /^walk_on_[12]_/.test(String(id || '')); }
+  function _woRoadOf(id) { if (id === DG_ID) return 'steps'; const o = _hbOneDay(BOSSES[String(id || '').replace(/^walk_on_[12]_/, '')]); return o ? o.road : ''; }
+  function _woName(id) { return id === DG_ID ? DG_NAME : _woIs(id) ? (WO_ROADS[_woRoadOf(id)] || 'Walk on') : ((BOSSES[id] || {}).name || ''); }
   function _woRank() { const r = _hxMyRank(); return r === 'S+' ? 'S' : r; }
   // The road's top one-day boss at or below the hunter's rank (Steps: the hunter's own; Flights at D: The Carouser).
   function _woBoss(road) {
@@ -50059,6 +50171,7 @@
   }
   // What a mark pays now: WALK_ON_XP (W1507, was a day's win of the hunter's rank), less what the day's 100 has already paid.
   function _woPay(xpNow) { return AwakenedEconomy.cappedWinXp(AwakenedEconomy.WALK_ON_XP, xpNow); }   // W1507: a flat 10
+  function _woPayOf(b, xpNow) { return b.id === DG_ID ? AwakenedEconomy.STEP_GOAL_XP : _woPay(xpNow); }   // W1600: the goal pays past the 100
   // A road's marks today, or none: { boss, marks: [{ id, i, at, st: won | ready | far, full }] }. A mark reached with the day's
   // 100 full pays nothing, and is crossed off (W1500, owner 2026-12-08 of a hunter at 239 / 100 whose 14 flights showed Climb On
   // "reached" and unlit: "It needs to be clear by crossing off"); its line says the day's 100 is full.
@@ -50075,12 +50188,16 @@
   }
   function _woClaim(id) {
     if (_hx.run || _rhBusy) return;
-    const road = _woRoadOf(id), w = road && _woToday(road, _hbReadings()[road]), m = w && w.marks.filter(function (x) { return x.id === id; })[0];
-    if (!m || m.st !== 'ready' || !_woKeep(w.boss.id, m.i)) return;
+    const road = _woRoadOf(id), dg = id === DG_ID;
+    if (dg) { if (_dgState(_hbReadings().steps) !== 'ready' || !_dgKeep()) return; }   // W1600
+    else {
+      const w = road && _woToday(road, _hbReadings()[road]), m = w && w.marks.filter(function (x) { return x.id === id; })[0];
+      if (!m || m.st !== 'ready' || !_woKeep(w.boss.id, m.i)) return;
+    }
     _hx.run = true; _rhBusy = true; _rhHold = true; _hx.dirty = true;   // as a strike: the board, the header and what was earned wait for the drop
     delete _hx.focus[road];
     let xp = 0;
-    try { xp = payWin('daily', 'walk_on_' + road, _woRank(), getDeviceLocalDate()) || 0; } catch (e) { _logSwallow('walkOn:pay', e); }
+    try { xp = (dg ? payWin('goal', DG_ID, _woRank(), getDeviceLocalDate()) : payWin('daily', 'walk_on_' + road, _woRank(), getDeviceLocalDate())) || 0; } catch (e) { _logSwallow('walkOn:pay', e); }
     _hx.kept[id] = { pay: xp, souls: 0, gain: _hxGain(xp, (_winPaid && _winPaid.style) || getTraining()), ord: Object.keys(_hx.kept).length };
     _hxDrop(id, xp, 0);
     setTimeout(function () {
@@ -50109,6 +50226,8 @@
         if (w) w.marks.forEach(function (m) { roads[road].push({ id: m.id, art: w.boss.id, wo: m.i, cfg: { name: WO_ROADS[road], rank: _woRank() }, goal: m.at, at: m.at, also: 0, st: m.st, full: m.full }); });
       } catch (e) { _logSwallow('walkOn:road', e); }
     });
+    // W1600 (owner 2026-12-24: "Can we put daily goal in this line here?"): the hunter's own goal, a flag on the Steps road
+    if (roads.steps && _dgOn(getDeviceLocalDate())) { const g = _dgOn(getDeviceLocalDate()); roads.steps.push({ id: DG_ID, wo: 'goal', cfg: { name: DG_NAME, rank: _woRank() }, goal: g, at: g, also: 0, st: _dgState(now.steps) }); }
     const out = [];
     HB_ROADS.forEach(function (r) {
       const all = roads[r.key] || [], own = all.filter(function (b) { return !b.lock; }), locked = all.filter(function (b) { return b.lock; });   // W1499
@@ -50171,9 +50290,11 @@
   }
   // Where each boss stands: by its number, eased apart so no two plates touch; the last at the road's right end.
   function _h5Place(goals, W, s) {
-    const L = 5, R = W - s / 2 - 1, d = s + 6, n = goals.length, max = goals[n - 1] || 1;
+    const L = 5, R = W - s / 2 - 1, n = goals.length, max = goals[n - 1] || 1;
+    // W1600 — ten plates on a small phone (S, both Walk on marks, the daily goal): closer together, never off the left edge
+    const pack = (n - 1) * (s + 6) > W - s - 24, lead = pack ? 4 : 18, d = pack ? Math.min(s + 6, (R - L - s / 2 - lead) / (n - 1)) : s + 6;
     const xs = goals.map(function (g) { return L + g / max * (R - L); });
-    xs[0] = Math.max(xs[0], L + s / 2 + 18);
+    xs[0] = Math.max(xs[0], L + s / 2 + lead);
     for (let i = 1; i < n; i++) xs[i] = Math.max(xs[i], xs[i - 1] + d);
     xs[n - 1] = Math.min(xs[n - 1], R);
     for (let i = n - 2; i >= 0; i--) xs[i] = Math.min(xs[i], xs[i + 1] - d);
@@ -50193,7 +50314,7 @@
   const H5_C = 2 * Math.PI * 48;
   // The plate. o: { x, s, st, frac, sel, pop, wake, lab, still, attrs }
   function _h5P(id, o) {
-    const st = o.st, tg = st === 'target', f = Math.max(0, Math.min(1, Number(o.frac) || 0)), art = esc(getBossArtPath(o.art || id) || ''), tag = o.still ? 'span' : 'button';
+    const st = o.st, tg = st === 'target', f = Math.max(0, Math.min(1, Number(o.frac) || 0)), art = esc(id === DG_ID ? DG_ART : getBossArtPath(o.art || id) || ''), tag = o.still ? 'span' : 'button';
     return '<' + tag + (o.still ? '' : ' type="button"') + ' class="b5 s-' + st + (o.sel ? ' sel' : '') + (o.pop ? ' pop' : '') + (o.wake ? ' wake' : '') + '" data-b="' + esc(id) + '"' + (o.attrs || '') +
         ' style="--s:' + o.s + 'px;--cut:' + ((1 - f) * 100).toFixed(1) + '%' + (o.x != null ? ';left:' + o.x.toFixed(1) + 'px' : '') + '">' +
       '<span class="b5-po"><img src="' + art + '" alt="" draggable="false">' +
@@ -50249,14 +50370,14 @@
       if (sel.lock) { const n = _hxRankToGo(sel.cfg.rank); return { k: 's:' + sel.id, h: _hlNm(sel.cfg.name) + '<span class="hl-lock">opens at <b>' + esc(sel.cfg.rank) + ' rank</b>' + (n > 0 ? ' · ' + _hxN(n) + ' XP to go' : '') + '</span>' }; }   // W1578
       if (sel.h5 === 'won' && sel.wo) return { k: 's:' + sel.id, h: _hlNm(sel.cfg.name) + '<span>' + (sel.full ? 'reached · today’s 100 XP is full' : 'paid today') + '</span>' };
       if (sel.h5 === 'won') { const t = _hxWonAt(sel.id); return { k: 's:' + sel.id, h: _hlNm(sel.cfg.name) + '<span>beaten' + (t ? ' ' + esc(t) : '') + '</span>' }; }
-      const pay = sel.wo ? _woPay(_hx.m.day.xp) : _hxPayOf(sel.id, _hx.m.day.xp);
+      const pay = sel.wo ? _woPayOf(sel, _hx.m.day.xp) : _hxPayOf(sel.id, _hx.m.day.xp);
       return { k: 's:' + sel.id, h: _hlNm(sel.cfg.name) + '<span>' + _h5ToGo(r, sel) + (pay > 0 ? ' · +' + pay + ' XP' : '') + '</span>' };
     }
     const walk = rdy.filter(function (b) { return b.wo; });
     rdy = rdy.filter(function (b) { return !b.wo; });
     if (!rdy.length && walk.length) {   // Walk on: a mark reached
       let xp = _hx.m.day.xp, p = 0;
-      walk.forEach(function () { const x = _woPay(xp); p += x; xp += x; });
+      walk.forEach(function (b) { const x = _woPayOf(b, xp); p += x; if (b.id !== DG_ID) xp += x; });
       return { k: 'w:' + walk.length, h: _hlNm(walk[0].cfg.name, true) + '<span class="gold">' + (walk.length > 1 ? '<b>' + walk.length + '</b> ready' : 'is ready') + ' · <b>+' + p + ' XP</b></span>' };
     }
     if (rdy.length === 1) {
@@ -50270,7 +50391,7 @@
       return { k: 'rn', h: '<span class="gold"><b>' + rdy.length + '</b> ready · <b>' + (p > 0 ? '+' + p + ' XP' : '+' + _hxN(so) + ' souls') + '</b></span>' + (sh ? '<span class="hl-need">Need ' + _hxN(sh) + ' souls</span>' : '') };
     }
     const t = r.list.filter(function (b) { return b.h5 === 'target' && b.left > 0; })[0] || r.list.filter(function (b) { return b.h5 === 'target'; })[0];   // the next to reach, before one reached that Apple Health has still to confirm
-    if (t) { const wp = t.wo ? _woPay(_hx.m.day.xp) : 0; return { k: 't:' + t.id, h: _hlNm(t.cfg.name) + '<span>' + _h5ToGo(r, t) + (wp > 0 ? ' · +' + wp + ' XP' : '') + '</span>' }; }
+    if (t) { const wp = t.wo ? _woPayOf(t, _hx.m.day.xp) : 0; return { k: 't:' + t.id, h: _hlNm(t.cfg.name) + '<span>' + _h5ToGo(r, t) + (wp > 0 ? ' · +' + wp + ' XP' : '') + '</span>' }; }
     if (r.list.every(function (b) { return b.lock || b.h5 === 'won'; })) {
       const nx = _hxNextRank(r.locked);   // W1499: more on this road, above the hunter's rank
       const fl = r.list.some(function (b) { return b.full; });   // W1500: a mark crossed off with the day's 100 full
@@ -50292,8 +50413,9 @@
     r.list.forEach(function (b, i) { if (ti < 0 && b.h5 === 'target' && b.left > 0) ti = i; });
     const feat = rdy[0] || r.list[ti] || r.list.filter(function (b) { return b.h5 === 'target'; })[0] || r.list.filter(function (b) { return !b.lock; }).pop() || r.list[n - 1];
     const say = _h5Say(r, rdy);
-    return '<div class="r5' + (rdy.length ? ' hot' : '') + '" data-hl-road="' + esc(r.key) + '" style="--s:' + s + 'px">' +
-      '<span class="r5-bg" data-h5-k="' + esc(feat.id) + '" aria-hidden="true"><img src="' + esc(getBossArtPath(feat.art || feat.id) || '') + '" alt="" draggable="false"></span>' +
+    const back = feat.id === DG_ID ? r.list.filter(function (b) { return !b.lock && !b.wo; }).pop() || feat : feat;   // the flag has no painting: its road keeps its last boss's
+    return '<div class="r5' + (rdy.length ? ' hot' : '') + (s < 34 && r.list.some(function (b) { return String(b.tag).length > 5; }) ? n > 8 ? ' tight pack' : ' tight' : '') + '" data-hl-road="' + esc(r.key) + '" style="--s:' + s + 'px">' +
+      '<span class="r5-bg" data-h5-k="' + esc(back.id) + '" aria-hidden="true"><img src="' + esc(getBossArtPath(back.art || back.id) || '') + '" alt="" draggable="false"></span>' +
       (rdy.length ? '<i class="r5-glow" style="--gx:' + xs[r.list.indexOf(rdy[0])].toFixed(1) + 'px"></i>' : '') +
       '<div class="r5-h"><span class="r5-v">' + _h5Count(r) + '</span><span class="r5-s" data-hl-line data-h5-k="' + esc(say.k) + '">' + say.h + '</span></div>' +
       '<div class="r5-tk"><span class="r5-ln"></span><span class="r5-fl" style="width:' + (clear ? '100%' : hx.toFixed(1) + 'px') + '"><i></i></span>' +
@@ -92795,6 +92917,7 @@
       'hb_todos_v1',              // W995 — to-dos (bounded: done ones clear after seven days)
       'hb_completions',
       'hb_training', 'hb_train_carry',          // 4.0 — what the hunter trains, and the part of a point left over
+      'hb_step_goal', 'hb_step_goal_paid',      // W1600 — the daily goal, by the day each began, and the last day it paid
       'hb_win_days', 'hb_win_ledger',                            // 4.0 — hunts won per day: the streak is read from it (bounded: 2,000 days)
       'hb_day_streak_seed', 'hb_day_streak_best', 'hb_day_streak_paid', 'hb_day_streak_xp',   // 4.0
       'hb_v4', 'hb_v4_letter',                  // 4.0 — the switch happened (its catch-up must never pay twice), the letter was read

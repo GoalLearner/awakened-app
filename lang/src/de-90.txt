@@ -107,3 +107,22 @@
 ~Could not translate. Try again.|Übersetzung fehlgeschlagen. Versuch es noch einmal.
 ~AUTO-TRANSLATE|AUTO-ÜBERSETZUNG
 ~Auto-translate turned off.|Automatische Übersetzung ausgeschaltet.
+~Daily Goal|Tagesziel
+~steps a day|Schritte am Tag
+~{0}% up|{0} % mehr
+~{0}% down|{0} % weniger
+~Goal {0}|Ziel {0}
+~Set a goal|Ziel festlegen
+~{0} from tomorrow|{0} ab morgen
+~You usually walk {0} steps|Du gehst sonst {0} Schritte
+~Your new goal starts tomorrow|Dein neues Ziel gilt ab morgen
+~Set goal|Ziel festlegen
+~Remove goal|Ziel entfernen
+~Lower|Weniger
+~Higher|Mehr
+~SEEN BY {0}|GESEHEN VON {0}
+~Set your own daily goal.|Setz dir dein eigenes Tagesziel.
+~Your daily goal|Dein Tagesziel
+~Pick your number of steps in the Ledger. It stands on your Steps line as a flag, and reaching it pays 10 XP on top of the day's 100.|Wähle deine Schrittzahl im Register. Sie steht als Flagge auf deiner Schrittlinie. Erreichst du sie, gibt es 10 XP zusätzlich zu den 100 des Tages.
+~Your steps, day by day|Deine Schritte, Tag für Tag
+~The Ledger now draws your steps for every week. The days you reached your goal are gold.|Das Register zeigt jetzt deine Schritte für jede Woche. Tage, an denen du dein Ziel erreicht hast, sind golden.

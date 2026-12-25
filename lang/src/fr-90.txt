@@ -103,3 +103,22 @@
 ~Could not translate. Try again.|Traduction impossible. Réessaie.
 ~AUTO-TRANSLATE|TRADUCTION AUTO
 ~Auto-translate turned off.|Traduction automatique désactivée.
+~Daily Goal|Objectif du jour
+~steps a day|pas par jour
+~{0}% up|{0} % de plus
+~{0}% down|{0} % de moins
+~Goal {0}|Objectif {0}
+~Set a goal|Fixer un objectif
+~{0} from tomorrow|{0} dès demain
+~You usually walk {0} steps|Tu fais d’habitude {0} pas
+~Your new goal starts tomorrow|Ton nouvel objectif commence demain
+~Set goal|Fixer l’objectif
+~Remove goal|Retirer l’objectif
+~Lower|Moins
+~Higher|Plus
+~SEEN BY {0}|VU PAR {0}
+~Set your own daily goal.|Fixe ton propre objectif.
+~Your daily goal|Ton objectif du jour
+~Pick your number of steps in the Ledger. It stands on your Steps line as a flag, and reaching it pays 10 XP on top of the day's 100.|Choisis ton nombre de pas dans le Registre. Il apparaît comme un drapeau sur ta ligne de pas, et l’atteindre rapporte 10 XP en plus des 100 du jour.
+~Your steps, day by day|Tes pas, jour après jour
+~The Ledger now draws your steps for every week. The days you reached your goal are gold.|Le Registre montre maintenant tes pas de chaque semaine. Les jours où tu as atteint ton objectif sont en or.

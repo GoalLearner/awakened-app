@@ -39388,6 +39388,8 @@ html.v4 #hunt-row.hunt-row--idle .hunt-row-idle-text b{font-weight:700;color:#f5
 .h5 .b5.s-ready .b5-po{box-shadow:0 0 0 2px var(--gold),0 0 14px 2px rgba(245,184,66,.45);animation:b5-glow 2.4s ease-in-out infinite}
 .h5 .b5-rp{position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 2px rgba(245,184,66,.75);pointer-events:none;animation:b5-ripple 2.4s ease-out infinite}
 .h5 .b5.s-won .b5-po>img{filter:grayscale(1) brightness(.3)}
+.h5 .b5[data-b="daily_goal"] .b5-cut,.h5 .b5[data-b="daily_goal"] .b5-x{display:none}   /* W1600 — a goal is reached, not slain: its flag stays gold */
+.h5 .b5.s-won[data-b="daily_goal"] .b5-po>img{filter:none;opacity:.8}
 .h5 .b5-cut{position:absolute;left:50%;top:50%;z-index:3;width:140%;height:2px;margin:-1px 0 0 -70%;transform:rotate(-45deg);background:linear-gradient(90deg,rgba(245,184,66,0),var(--gold) 30%,var(--gold) 70%,rgba(245,184,66,0))}
 .h5 .b5.pop .b5-cut{animation:b5-cutin .32s .05s ease-out both}
 .h5 .b5.sel .b5-po{box-shadow:0 0 0 2px var(--ink),0 0 12px rgba(243,241,251,.25)}
@@ -39397,6 +39399,9 @@ html.v4 #hunt-row.hunt-row--idle .hunt-row-idle-text b{font-weight:700;color:#f5
 .h5 .b5.wake .b5-po{animation:b5-wake .7s cubic-bezier(.3,1.5,.5,1),b5-glow 2.4s .7s ease-in-out infinite}
 .h5 .b5.wake::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 2px var(--gold),0 0 16px rgba(245,184,66,.8);pointer-events:none;animation:b5-wring .8s ease-out forwards}
 .h5 .b5-pl{position:absolute;left:50%;bottom:-7px;z-index:5;display:flex;align-items:center;gap:2px;height:15px;padding:0 5px;border-radius:8px;transform:translateX(-50%);background:#1e1d3a;box-shadow:0 0 0 1px rgba(255,255,255,.12);font:700 11px/1 var(--fc);font-style:normal;color:var(--quiet);white-space:nowrap;transition:background-color .3s,color .3s}
+.h5 .r5.tight .b5-pl{padding:0 3px;font-size:9.5px}   /* W1600 — eight plates and five-figure numbers on a small phone */
+.h5 .r5.pack .b5-pl{padding:0 2px;font-size:8.5px;letter-spacing:-.01em}
+.h5 .r5.pack .b5-pl svg{display:none}
 .h5 .b5.s-target .b5-pl{background:#2a2452;box-shadow:0 0 0 1px rgba(171,152,255,.5);color:var(--ink)}
 .h5 .b5.s-ready .b5-pl{background:var(--gold);box-shadow:none;color:#1d1606}
 .h5 .b5.s-won .b5-pl{color:var(--gold)}
@@ -40035,6 +40040,35 @@ html.v4 #hunt-row.hunt-row--idle .hunt-row-idle-text b{font-weight:700;color:#f5
 .xpt-xp--z{color:var(--text-secondary);font-weight:600}
 .xpt-note,.xpt-empty{margin:14px 0 0;font-size:12.5px;color:var(--text-secondary)}
 @media (prefers-reduced-motion:reduce){.xpt,.xpt-sheet{transition:none}}
+/* W1600 — the daily goal: the picker, and the week's steps in the Ledger */
+.dg-pick{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:24px}
+.dg-pick>div{min-width:150px;text-align:center}
+.dg-pick b{display:block;font:800 44px/1 'Sofia Sans',Inter,system-ui,sans-serif;color:var(--text-primary)}
+.dg-pick span{display:block;margin-top:7px;font-size:14px;color:var(--text-secondary)}
+.dg-pick button{flex:none;width:52px;height:52px;display:grid;place-items:center;border:1px solid #4a3c8a;border-radius:15px;background:#2d2756;cursor:pointer}
+.dg-pick button:active{transform:scale(.95)}
+.dg-pick button:disabled{opacity:.35}
+.dg-pick svg{width:22px;height:22px;fill:none;stroke:#f5f3fb;stroke-width:2.4;stroke-linecap:round}
+.dg-sub{margin:20px 0 0;text-align:center;font-size:14px;line-height:1.35;color:var(--text-secondary)}
+.dg-sub+.dg-sub{margin-top:5px}
+.dg-set{display:block;width:100%;min-height:50px;margin-top:22px;border:0;border-radius:14px;background:#f5b842;color:#13132a;font:700 16px/1.2 'Sofia Sans',Inter,system-ui,sans-serif;cursor:pointer}
+.dg-off{display:block;width:100%;min-height:44px;margin-top:6px;border:0;background:none;color:var(--text-secondary);font:500 14px/1.2 'Sofia Sans',Inter,system-ui,sans-serif;cursor:pointer}
+.hx-sg7{margin-bottom:12px;padding:16px 12px 12px}
+.hx-sgh{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:0 2px}
+.hx-sgh b{display:block;font:700 24px/1 var(--sans)}
+.hx-sgh p{display:flex;flex-wrap:wrap;column-gap:5px;margin-top:6px;font:400 13px/1.25 var(--sans);color:var(--quiet)}
+.hx-sgh p i{font-style:normal}
+.hx-sgh .up{color:var(--spd)}
+.hx-goal{flex:none;max-width:58%;min-height:44px;margin:-6px 0;padding:0 8px 0 13px!important;display:flex;align-items:center;gap:4px;border:1px solid var(--pt)!important;border-radius:12px;background:var(--vt)!important;font:600 13.5px/1.15 var(--sans)!important;text-align:left}
+.hx-goal svg{flex:none}
+.hx-sgp{position:relative;margin-top:16px;display:grid;grid-template-columns:repeat(7,1fr);align-items:end;border-bottom:1px solid var(--line)}
+.hx-sgp>div{position:relative;height:100%;display:flex;align-items:flex-end;justify-content:center}
+.hx-sgp i{width:22px;border-radius:5px 5px 0 0;background:var(--violet)}
+.hx-sgp .won i{background:var(--gold)}
+.hx-sgp b{position:absolute;left:0;right:0;text-align:center;font:600 12px/1 var(--sans)}
+.hx-sgp s{position:absolute;left:0;right:0;border-top:1.5px dashed rgba(245,243,251,.42);z-index:1}
+.hx-sgd{display:grid;grid-template-columns:repeat(7,1fr);padding-top:9px;text-align:center;font:500 12px/1 var(--sans);color:var(--quiet)}
+.hx-sgd .now{font-weight:700;color:var(--ink)}
 
 /* The Holiday Gate (Christmas 2026) ─────────────────────────────────────────────────────────────────────────────
    The Yuletide ink (owner: "Ink is flashing christmas colors"): the name steps through tree-light colours. */

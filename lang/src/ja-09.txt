@@ -84,3 +84,22 @@
 ~Could not translate. Try again.|翻訳できませんでした。もう一度お試しください。
 ~AUTO-TRANSLATE|自動翻訳
 ~Auto-translate turned off.|自動翻訳をオフにしました。
+~Daily Goal|1日の目標
+~steps a day|歩／日
+~{0}% up|{0}%アップ
+~{0}% down|{0}%ダウン
+~Goal {0}|目標 {0}
+~Set a goal|目標を決める
+~{0} from tomorrow|明日から {0}
+~You usually walk {0} steps|ふだんは1日{0}歩
+~Your new goal starts tomorrow|新しい目標は明日から
+~Set goal|目標を決める
+~Remove goal|目標をなくす
+~Lower|減らす
+~Higher|増やす
+~SEEN BY {0}|閲覧 {0}人
+~Set your own daily goal.|自分だけの目標を決めよう。
+~Your daily goal|1日の目標
+~Pick your number of steps in the Ledger. It stands on your Steps line as a flag, and reaching it pays 10 XP on top of the day's 100.|戦績帳で目標の歩数を選ぼう。歩数の道に旗が立ち、達成すると1日の100 XPとは別に10 XPもらえる。
+~Your steps, day by day|毎日の歩数
+~The Ledger now draws your steps for every week. The days you reached your goal are gold.|戦績帳に毎週の歩数グラフが登場。目標を達成した日は金色になる。

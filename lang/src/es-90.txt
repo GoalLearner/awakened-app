@@ -42,3 +42,22 @@
 ~Could not translate. Try again.|No se pudo traducir. Inténtalo de nuevo.
 ~AUTO-TRANSLATE|AUTOTRADUCIR
 ~Auto-translate turned off.|Traducción automática desactivada.
+~Daily Goal|Meta diaria
+~steps a day|pasos al día
+~{0}% up|{0} % más
+~{0}% down|{0} % menos
+~Goal {0}|Meta {0}
+~Set a goal|Fijar una meta
+~{0} from tomorrow|{0} desde mañana
+~You usually walk {0} steps|Sueles caminar {0} pasos
+~Your new goal starts tomorrow|Tu nueva meta empieza mañana
+~Set goal|Fijar meta
+~Remove goal|Quitar meta
+~Lower|Menos
+~Higher|Más
+~SEEN BY {0}|VISTO POR {0}
+~Set your own daily goal.|Fija tu propia meta diaria.
+~Your daily goal|Tu meta diaria
+~Pick your number of steps in the Ledger. It stands on your Steps line as a flag, and reaching it pays 10 XP on top of the day's 100.|Elige tu número de pasos en el Libro. Aparece como una bandera en tu línea de pasos, y alcanzarla da 10 XP además de los 100 del día.
+~Your steps, day by day|Tus pasos, día a día
+~The Ledger now draws your steps for every week. The days you reached your goal are gold.|El Libro ahora muestra tus pasos de cada semana. Los días en que alcanzaste tu meta salen en dorado.
