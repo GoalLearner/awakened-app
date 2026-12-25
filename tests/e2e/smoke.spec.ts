@@ -7600,37 +7600,43 @@ test.describe('BI2 · Briefing tiles (W1178, W1179)', () => {
     await expect(tile(page, 'pact').locator('.tb4-empty p')).toHaveText('Both walk today and your flame lights.');
   });
 
-  test('W1601: the last seven days of steps, a bar each; with a daily goal its line, and gold where it was reached', async ({ page }) => {
+  test('W1602: this week of steps, Sunday to Saturday, as the Ledger draws it; on a Sunday, the week that just ended', async ({ page }) => {
     await seed(page, { you: 9184 });
-    const set = (f: string) => page.evaluate((src) => { const d = JSON.parse(localStorage.getItem('hb_leaderboard')!); Object.keys(d.steps_daily).sort().reverse().forEach((k, i) => { d.steps_daily[k] = new Function('i', 'return ' + src)(i); }); localStorage.setItem('hb_leaderboard', JSON.stringify(d)); }, f);
-    const T = tile(page, 'steps');
-    await show(page);
-    await expect(T.locator('.tb4-tl')).toHaveText('Last 7 days');
-    await expect(T.locator('.tb4-avg')).toHaveText('9,184 a day', { timeout: 5_000 });   // no goal: no line, no gold
-    await expect(T.locator('.tb4-bars i')).toHaveCount(7);
-    await expect(T.locator('.tb4-bars s')).toHaveCount(0); await expect(T.locator('.tb4-won')).toHaveCount(0);
-    const w = await page.evaluate(() => 'SMTWTFS'[(new Date().getDay() + 6) % 7]);
-    await expect(T.locator('.tb4-dl .tb4-on')).toHaveText(w);   // yesterday, on the right
-    await expect(T.locator('.tb4-dl span').last()).toHaveText(w);
-    // only the seven days before today count; the day before yesterday had none
-    await set('i > 6 ? 30000 : i === 1 ? 0 : i % 2 ? 4000 : 8000');
-    await page.evaluate(() => localStorage.setItem('hb_step_goal', JSON.stringify([{ d: '2026-01-01', g: 6000 }])));
-    await show(page);
-    await expect(T.locator('.tb4-avg')).toHaveText('6,667 a dayGoal 6,000', { timeout: 5_000 });
-    await expect(T.locator('.tb4-bars s')).toHaveCount(1);
-    expect(await T.locator('.tb4-bars i').evaluateAll((a) => a.map((e) => e.className === 'tb4-won' ? 'G' : parseFloat((e as HTMLElement).style.height) === 0 ? '-' : 'v').join(''))).toBe('GvGvG-G');
+    // made-up weeks: Dec 13-19 2026 all 8,000 but a 4,000 Saturday; Dec 20 (Sunday) on: 5,000 / 7,000 / 1,000 / 600 so far
+    await page.evaluate(() => { const sd: Record<string, number> = {}; for (let d = 13; d <= 18; d++) sd['2026-12-' + d] = 8000; sd['2026-12-19'] = 4000; sd['2026-12-20'] = 5000; sd['2026-12-21'] = 7000; sd['2026-12-22'] = 1000; sd['2026-12-23'] = 600;
+      localStorage.setItem('hb_leaderboard', JSON.stringify({ steps_daily: sd })); });
+    const at = (d: string) => page.evaluate((k) => { const s = (window as any).__tb.steps(k); return [s.mode, s.last, s.you, s.days.map((x: any) => (x.won ? 'G' : '') + x.v + (x.now ? '*' : '')).join(' ')]; }, d);
+    expect(await at('2026-12-23')).toEqual(['week', false, 4333, '5000 7000 1000 600* 0 0 0']);   // today's bar stands, but the mean is of the days that ended
+    expect(await at('2026-12-20')).toEqual(['week', true, 7429, '8000 8000 8000 8000 8000 8000 4000']);
+    expect(await at('2026-12-21')).toEqual(['week', false, 5000, '5000 7000* 0 0 0 0 0']);
+    expect(await at('2026-12-27')).toEqual(['week', true, 3400, '5000 7000 1000 600 0 0 0']);
+    expect((await at('2027-02-03'))[0]).toBe('none');
+    await page.evaluate(() => localStorage.setItem('hb_step_goal', JSON.stringify([{ d: '2026-12-01', g: 6000 }])));
+    expect((await at('2026-12-23'))[3]).toBe('5000 G7000 1000 600* 0 0 0');
   });
 
-  test('steps: fewer than three days waits; no steps and no Apple Health asks to connect', async ({ page }) => {
-    await seed(page, { you: 7000, days: 2 });
+  test('W1602: the tile: seven bars, today lit, the goal line only with a goal; no steps, and no Apple Health', async ({ page }) => {
+    await seed(page, { you: 9184 });
+    const T = tile(page, 'steps'), sun = new Date().getDay() === 0;
     await show(page);
-    await expect(tile(page, 'steps').locator('.tb4-hm')).toHaveText('2 of 3 days', { timeout: 5_000 });
-    await expect(tile(page, 'steps').locator('.tb4-pips .tb4-on')).toHaveCount(2);
-    await expect(tile(page, 'steps').locator('.tb4-sub')).toHaveText('Your average appears after 3 days of steps.');
+    await expect(T.locator('.tb4-tl')).toHaveText(sun ? 'Last week' : 'This week');
+    await expect(T.locator('.tb4-avg')).toHaveText('9,184 a day', { timeout: 5_000 });
+    await expect(T.locator('.tb4-bars i')).toHaveCount(7);
+    await expect(T.locator('.tb4-dl')).toHaveText('SMTWTFS');
+    await expect(T.locator('.tb4-dl .tb4-on')).toHaveCount(sun ? 0 : 1);
+    await expect(T.locator('.tb4-bars s')).toHaveCount(0); await expect(T.locator('.tb4-won')).toHaveCount(0);
+    await page.evaluate(() => localStorage.setItem('hb_step_goal', JSON.stringify([{ d: '2026-01-01', g: 6000 }])));
+    await show(page);
+    await expect(T.locator('.tb4-avg')).toHaveText('9,184 a dayGoal 6,000', { timeout: 5_000 });
+    await expect(T.locator('.tb4-bars s')).toHaveCount(1);
+    await expect(T.locator('.tb4-won')).toHaveCount(sun ? 7 : new Date().getDay());
+    await page.evaluate(() => localStorage.setItem('hb_leaderboard', JSON.stringify({ steps_daily: { '2026-01-05': 4000 } })));
+    await show(page);
+    await expect(T.locator('.tb4-sub')).toHaveText('No steps yet this week.', { timeout: 5_000 });
     await page.evaluate(() => localStorage.setItem('hb_leaderboard', JSON.stringify({ steps_daily: {} })));
     await show(page);
-    await expect(tile(page, 'steps').locator('.tb4-sub')).toHaveText('Connect Apple Health to see your steps.', { timeout: 5_000 });
-    await expect(tile(page, 'steps')).toHaveAttribute('aria-label', 'Connect Apple Health');
+    await expect(T.locator('.tb4-sub')).toHaveText('Connect Apple Health to see your steps.', { timeout: 5_000 });
+    await expect(T).toHaveAttribute('aria-label', 'Connect Apple Health');
   });
 
   test('W1179: Did you know? A tap opens today’s fact on a card; Got it closes it and the briefing stays', async ({ page }) => {

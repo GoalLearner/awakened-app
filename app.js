@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.12';   // 4.0.12 (W1600, owner 2026-12-24 "Yes go ahead and build it in all languages"): the daily goal. 4.0.11 (W1582, owner 2026-12-22 "push it and build 804 when the tests pass"; 4.0.10 is live, its train closed). 4.0.10 (W1574, owner 2026-12-21 "Build it for now"; Apple approved 4.0.9 on 2026-12-21 and closed its train). 4.0.9 (W1565, owner 2026-12-20 "Build it this way"): the Outsiders, the floor backgrounds, the boss look drops. 4.0.9 (owner 2026-12-19 "Build when all of this is completed"): S-tier drops, Echo without the Arena, the first day. 4.0.8 (W1546, owner 2026-12-13 "Build it and push to TestFlight"; Apple approved 4.0.7 on 2026-12-13 and closed its train): floor 105, the Architect. 4.0.7 (W1525, Apple approved 4.0.6 on 2026-12-11 and closed its train). 4.0.6 (W1497, Apple approved 4.0.5 on 2026-12-08 and closed its train). 4.0.5 (W1490, owner 2026-12-07 "once all is done raise the version and build 761"): co-op plays like the Ascent (W1488), cheaper E-B relic upgrades (W1489), holiday bosses 2 XP (W1487); 4.0.4 was approved, its train closed. 4.0.4 (W1458, owner 2026-12-05 "yes do a test build"): the battle feel test build (4.0.3 was approved, its train closed). 4.0.3 (W1453, owner 2026-12-04 "add the star prompt"): Apple's star sheet in the iOS app. 4.0.2 (W1448, owner 2026-12-04 "Yes build" 727 as 4.0.2): floor 103 eased, the Collection Log counts all 75 relics. 4.0.1 (W1432): floor 103, Eternal Form, the Ascent's music on by default. 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.12-w1601';   // 4.0.12
+  const APP_BUILD_TAG = '4.0.12-w1602';   // 4.0.12
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -40055,7 +40055,7 @@
       subtitle: 'Set your own daily goal.',
       items: [
         { emoji: '', title: 'Your daily goal', description: "Pick your number of steps in the Ledger. It stands on your Steps line as a flag, and reaching it pays 10 XP on top of the day's 100." },
-        { emoji: '', title: 'Your steps, day by day', description: "The Ledger draws your steps for every week, and Today’s Briefing shows your last seven days. The days you reached your goal are gold." },
+        { emoji: '', title: 'Your steps, day by day', description: "The Ledger draws your steps for every week, and Today’s Briefing shows this one. The days you reached your goal are gold." },
       ],
     },
     // W1582 — 4.0.11: the guides lead (W1579), then the locked next rank and the open Ledger (W1578/W1579).
@@ -82458,39 +82458,38 @@
       (burn.length > 3 ? '<div class="tb4-more">+' + (burn.length - 3) + ' more</div>' : '');
   }
 
-  // ── tile 2 · Your last seven days of steps. W1601 (owner 2026-12-24: "replace steps vs the world and put a mini graph to
-  // display and show the weekly of daily steps"; was W1179's average against the world's). The seven finished days before today,
-  // a bar each, yesterday's letter lit; their mean over the days with steps (three needed). With a daily goal set (W1600) its
-  // line crosses them and the days that reached theirs are gold. Nothing to fetch: it works offline. ──
+  // ── tile 2 · Your week of steps. W1601 (owner 2026-12-24: "replace steps vs the world and put a mini graph"; was W1179's average
+  // against the world's); W1602 ("Sunday-Saturday weekly so stick to the current weekly"): the same week, bars, mean and goal as
+  // the Ledger's graph. On a Sunday the week has only just begun, so it shows the one that ended yesterday. Works offline. ──
   function _tb4HealthOk() {
     try { return (typeof Health !== 'undefined') && !!Health.isAvailable && !!Health.isAvailable() && !!Health.permissionStatus && Health.permissionStatus() === 'granted'; } catch (_) { return false; }
   }
-  function _tb4Steps() {
+  function _tb4Steps(now) {
+    now = now || today;
     let daily = {}; try { daily = (loadLeaderboardState() || {}).steps_daily || {}; } catch (_) {}
-    const goal = _dgOn(today), days = []; let k = today;
-    for (let i = 0; i < 7; i++) {
-      k = prevDay(k); const n = Number(daily[k]) || 0, v = n > 0 && n < 200000 ? n : 0, g = _dgFor(k);
-      days.unshift({ v: v, dow: new Date(k + 'T12:00:00').getDay(), won: goal > 0 && g > 0 && v >= g });
-    }
-    const had = days.filter(function (d) { return d.v > 0; });
-    const you = had.length ? Math.round(had.reduce(function (a, d) { return a + d.v; }, 0) / had.length) : 0;
-    const mode = had.length >= 3 ? 'week' : had.length || _tb4HealthOk() ? 'days' : 'nohealth';
-    return { mode: mode, have: had.length, you: you, goal: goal, days: days };
+    const val = function (k) { const n = Number(daily[k]) || 0; return n > 0 && n < 200000 ? n : 0; };
+    const week = function (back) { const t = new Date(now + 'T12:00:00'), first = t.getDate() - t.getDay() - back; return [0, 1, 2, 3, 4, 5, 6].map(function (i) { const d = new Date(t); d.setDate(first + i); return _localDateKey(d); }); };
+    let keys = week(0), last = false;
+    if (keys[0] === now) { const w = week(7); if (w.some(val)) { keys = w; last = true; } }
+    const goal = _dgFor(last ? keys[6] : now), vals = keys.map(function (k) { return k > now ? 0 : val(k); });
+    const had = vals.filter(function (v, i) { return v > 0 && keys[i] < now; }), mean = had.length ? had : vals.filter(Boolean);
+    return {
+      mode: mean.length ? 'week' : _tb4HealthOk() || Object.keys(daily).some(val) ? 'none' : 'nohealth', last: last, goal: goal,
+      you: mean.length ? Math.round(mean.reduce(function (a, v) { return a + v; }, 0) / mean.length) : 0,
+      days: keys.map(function (k, i) { const g = _dgFor(k); return { v: vals[i], won: g > 0 && vals[i] >= g, now: k === now }; })
+    };
   }
   function _tb4Bars(s) {
     const top = Math.max.apply(null, s.days.map(function (d) { return d.v; }).concat([s.goal, 1])) * 1.02, L = _wkLetters(['S', 'M', 'T', 'W', 'T', 'F', 'S']);
     return '<div class="tb4-bars" aria-hidden="true">' + s.days.map(function (d, i) {
         return '<i' + (d.won ? ' class="tb4-won"' : '') + ' style="height:' + (d.v ? Math.max(4, d.v / top * 100) : 0).toFixed(1) + '%;--d:' + (520 + i * 50) + 'ms"></i>';
       }).join('') + (s.goal ? '<s style="bottom:' + (s.goal / top * 100).toFixed(1) + '%"></s>' : '') + '</div>' +
-      '<div class="tb4-dl" aria-hidden="true">' + s.days.map(function (d, i) { return '<span' + (i === 6 ? ' class="tb4-on"' : '') + '>' + L[d.dow] + '</span>'; }).join('') + '</div>';
+      '<div class="tb4-dl" aria-hidden="true">' + s.days.map(function (d, i) { return '<span' + (d.now ? ' class="tb4-on"' : '') + '>' + L[i] + '</span>'; }).join('') + '</div>';
   }
   function _tb4StepsInner(s) {
-    const head = '<div class="tb4-tl">' + _TB4_FEET + '<span>Last 7 days</span></div>';
+    const head = '<div class="tb4-tl">' + _TB4_FEET + '<span>' + (s.last ? 'Last week' : 'This week') + '</span></div>';
     if (s.mode === 'nohealth') return head + '<p class="tb4-sub tb4-lead">Connect Apple Health to see your steps.</p>';
-    if (s.mode === 'days') {
-      let pips = ''; for (let i = 0; i < 3; i++) pips += '<i' + (i < s.have ? ' class="tb4-on"' : '') + '></i>';
-      return head + '<div class="tb4-hero tb4-hl"><span class="tb4-pips">' + pips + '</span><span class="tb4-hm">' + s.have + ' of 3 days</span></div><p class="tb4-sub">Your average appears after 3 days of steps.</p>';
-    }
+    if (s.mode === 'none') return head + '<p class="tb4-sub tb4-lead">No steps yet this week.</p>';
     return head + '<div class="tb4-avg"><p><b data-tb4-count="' + s.you + '" data-cd="520">' + _wgmFmtN(s.you) + '</b> <span>a day</span></p>' +
       (s.goal ? '<em>Goal ' + _wgmFmtN(s.goal) + '</em>' : '') + '</div>' + _tb4Bars(s);
   }

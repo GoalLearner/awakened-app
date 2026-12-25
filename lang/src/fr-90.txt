@@ -121,6 +121,6 @@
 ~Your daily goal|Ton objectif du jour
 ~Pick your number of steps in the Ledger. It stands on your Steps line as a flag, and reaching it pays 10 XP on top of the day's 100.|Choisis ton nombre de pas dans le Registre. Il apparaît comme un drapeau sur ta ligne de pas, et l’atteindre rapporte 10 XP en plus des 100 du jour.
 ~Your steps, day by day|Tes pas, jour après jour
-~The Ledger draws your steps for every week, and Today’s Briefing shows your last seven days. The days you reached your goal are gold.|Le Registre montre tes pas de chaque semaine, et le briefing du jour tes sept derniers jours. Les jours où tu as atteint ton objectif sont en or.
-~Last 7 days|7 derniers jours
+~The Ledger draws your steps for every week, and Today’s Briefing shows this one. The days you reached your goal are gold.|Le Registre montre tes pas de chaque semaine, et le briefing du jour ceux de la semaine en cours. Les jours où tu as atteint ton objectif sont en or.
+~No steps yet this week.|Pas encore de pas cette semaine.
 ~Connect Apple Health to see your steps.|Connecte Apple Santé pour voir tes pas.

@@ -33823,10 +33823,6 @@ button.pc-shard { cursor: pointer; font: inherit; -webkit-appearance: none; appe
 .tb4-hero b.tb4-sm{font-size:17px;}
 .tb4-hm{font:800 9px/1 var(--tb-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--tb-ink2);}
 .tb4-hm.tb4-tight{letter-spacing:.04em;}
-.tb4-hl{justify-content:flex-start;align-items:center;gap:10px;}
-.tb4-pips{display:flex;gap:5px;}
-.tb4-pips i{width:10px;height:10px;box-sizing:border-box;border-radius:50%;border:1.5px solid rgba(74,222,128,.45);}
-.tb4-pips i.tb4-on{background:var(--tb4-green);border-color:var(--tb4-green);box-shadow:0 0 6px rgba(74,222,128,.5);}
 .tb4-sub{flex:none;margin:5px 0 0;font-size:12px;line-height:1.3;color:var(--tb-ink2);text-wrap:pretty;}
 .tb4-sub b{color:var(--tb-ink);font-weight:600;}
 .tb4-sub.tb4-lead{margin-top:10px;font-size:13px;color:var(--tb-ink);}
