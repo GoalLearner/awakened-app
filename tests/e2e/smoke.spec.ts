@@ -7620,7 +7620,7 @@ test.describe('BI2 · Briefing tiles (W1178, W1179)', () => {
     const T = tile(page, 'steps'), sun = new Date().getDay() === 0;
     await show(page);
     await expect(T.locator('.tb4-tl')).toHaveText(sun ? 'Last week' : 'This week');
-    await expect(T.locator('.tb4-avg')).toHaveText('9,184 a day', { timeout: 5_000 });
+    await expect(T.locator('.tb4-avg')).toHaveText('9,184 a daySet a goal', { timeout: 5_000 });   // W1603 — with no goal, the button stands beside the mean
     await expect(T.locator('.tb4-bars i')).toHaveCount(7);
     await expect(T.locator('.tb4-dl')).toHaveText('SMTWTFS');
     await expect(T.locator('.tb4-dl .tb4-on')).toHaveCount(sun ? 0 : 1);

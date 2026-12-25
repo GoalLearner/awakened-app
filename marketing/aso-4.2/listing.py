@@ -53,6 +53,7 @@ Apple Watchは必要？
     new="""日本語に対応しました。
 
 ・ゲーム全体が日本語で遊べます。iPhoneの言語に合わせて自動で切り替わり、設定からいつでも変更できます。
+・1日の目標歩数を自分で決められます。達成するとボーナスXP。今週の歩数はグラフで見られます。
 ・スペイン語、フランス語、ドイツ語にも対応。どの言語のハンターとも、同じ世界で遊べます。
 ・掲示板の投稿をワンタップで翻訳。自動翻訳をオンにすると、すべての投稿を自分の言語で読めます（iOS 18以降）。
 ・はじめたその日に、最初の共闘相手が見つかるようになりました。
@@ -107,6 +108,7 @@ Disponible en français, anglais, espagnol, allemand et japonais.""",
     new="""Awakened parle français.
 
 • Tout le jeu est en français. Il suit la langue de ton iPhone, et tu peux en changer dans les réglages.
+• Fixe ton propre objectif de pas par jour. L’atteindre rapporte de l’XP en plus, et un graphique montre ta semaine.
 • Aussi en espagnol, en allemand et en japonais. Tout le monde joue dans le même monde.
 • Traduis un message du forum d’un simple toucher, ou active la traduction auto pour tout lire dans ta langue (iOS 18 ou plus).
 • Les nouveaux chasseurs trouvent un premier partenaire de coop dès le premier jour.
@@ -161,6 +163,7 @@ Auf Deutsch, Englisch, Spanisch, Französisch und Japanisch.""",
     new="""Awakened spricht Deutsch.
 
 • Das ganze Spiel ist auf Deutsch. Es folgt der Sprache deines iPhones, und du kannst sie in den Einstellungen ändern.
+• Setz dir dein eigenes Schrittziel für den Tag. Erreichst du es, gibt es Bonus-XP, und ein Diagramm zeigt deine Woche.
 • Auch auf Spanisch, Französisch und Japanisch. Alle spielen in derselben Welt.
 • Übersetze Beiträge im Forum mit einem Tipp, oder schalte die Auto-Übersetzung ein und lies alles in deiner Sprache (ab iOS 18).
 • Neue Jäger finden schon am ersten Tag einen Koop-Partner.
@@ -209,6 +212,7 @@ En español, inglés, francés, alemán y japonés."""
 ES_NEW = """Awakened ahora habla español.
 
 • Todo el juego está en español. Sigue el idioma de tu iPhone y puedes cambiarlo en los ajustes.
+• Fija tu propia meta de pasos al día. Alcanzarla da XP extra, y una gráfica muestra tu semana.
 • También en francés, alemán y japonés. Todos juegan en el mismo mundo.
 • Traduce las publicaciones de la comunidad con un toque, o activa Autotraducir y léelas todas en tu idioma (iOS 18 o posterior).
 • Los cazadores nuevos encuentran a su primera pareja de cacería desde el primer día.
@@ -228,9 +232,10 @@ L['es-ES'] = dict(
     keywords='podometro,andar,subir,nivel,mazmorras,turnos,reto,amigos,gym,gimnasio,leveling,anime,jefes,calorias',
     promo=ES_PROMO.replace('2,000', '2.000'), description=ES_DESC.replace('2,000', '2.000').replace('MIENTRAS MÁS CAMINAS', 'CUANTO MÁS CAMINAS'), new=ES_NEW)
 
-EN_NEW = """Awakened now speaks five languages.
+EN_NEW = """Set your own daily step goal.
 
-• The whole game is in Spanish, Japanese, French and German. It follows your iPhone's language, and you can change it in Settings.
+• Pick your number of steps. Reaching it pays bonus XP, and a graph shows your week, day by day.
+• Awakened now speaks five languages: English, Spanish, Japanese, French and German. It follows your iPhone's language, and you can change it in Settings.
 • Everyone still plays in the same world, whatever language they read.
 • Translate a Community post with one tap, or turn on Auto-translate and read them all in your language (iOS 18 or later).
 • New hunters are matched with a first co-op partner on day one.
