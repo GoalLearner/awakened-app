@@ -6,7 +6,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: tokomofu
+  group: tokomofu-${{ contains(github.event.head_commit.message, '[sim]') && 'sim' || 'ship' }}          # an upload never pushes a simulator check out of line
 jobs:
   sim:
     if: contains(github.event.head_commit.message, '[sim]')
