@@ -94,10 +94,10 @@ test.describe('W1449 — the board crests pop', () => {
       };
     });
     expect(geo.row).toBeCloseTo(56, 0);
-    expect(geo.lead).toBeCloseTo(68, 0);
+    expect(geo.lead).toBeCloseTo(74, 0);   // W1608 — the gold #1 card is taller, and so is its face
     // the bigger crest overhangs its row's padding instead of stretching the row (66px min-height + border)
-    for (const h of geo.heights) expect(h).toBeLessThanOrEqual(72);
-    expect(geo.leadCard).toBeLessThanOrEqual(97);
+    for (const h of geo.heights) expect(h).toBeLessThanOrEqual(74);
+    expect(geo.leadCard).toBeLessThanOrEqual(130);
     // the glow takes the ring's own colour: Orin's row is C rank (#34d399)
     expect(geo.rowShadow).toContain(geo.glowC);
     // the leader keeps its gold halo and gains the glow of its ring (E rank, #8b5cf6)

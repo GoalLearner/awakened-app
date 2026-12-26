@@ -60,6 +60,7 @@ window.AW_PHRASES = {"\"A rare relic has awakened.\"":"「レアな遺物が目�
 "0 live":"進行中なし",
 "0 pts":"0 pt",
 "1 IN {0}":"{0}分の1",
+"1 hunt":"討伐1件",
 "1 in {0}":"{0}分の1",
 "1 ready":"準備完了1件",
 "1 sealed · revealed next":"封印1個 · 次に公開",

@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.12';   // W1605: above build 814 (labelled 4.0.12) in TestFlight; 4.0.11 was never released
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.12-w1606';   // 4.0.11
+  const APP_BUILD_TAG = '4.0.12-w1609';   // 4.0.11
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -12470,20 +12470,29 @@
     }
     return best;
   }
-  // v3 Phase 1z.188 — Variation C (Monster Archive) diamond crest
-  // for the group headers. Same rank-palette painting as the shield
-  // (driven by parent group's --rank-color custom property).
-  function _killLogDiamondCrestSvg(rank) {
-    const r = esc(rank || '?');
-    return (
-      '<span class="guild-bosses-group-crest" aria-hidden="true">' +
-        '<svg viewBox="0 0 40 40" width="22" height="22" focusable="false">' +
-          '<path class="guild-bosses-crest-outer" d="M20 2 L38 20 L20 38 L2 20 Z"/>' +
-          '<path class="guild-bosses-crest-inner" d="M20 7 L33 20 L20 33 L7 20 Z"/>' +
-        '</svg>' +
-        '<span class="guild-bosses-group-crest-letter">' + r + '</span>' +
-      '</span>'
-    );
+  // W1609 — the Kill Log in carved metal and stone: each boss's own painting fills the left of its row.
+  // [width in % of the picture's box, down %, across %]: where the face is, for the ones the usual cut misses.
+  const _KL_CUT = { the_grinning_god:[118,30], erebus_the_shadow_sovereign:[170,9], the_seventh_night:[120,21], the_starved_sentinel:[165,7,57], the_worldspine:[115,28], the_calorie_colossus:[150,20], the_halved_seraph:[115,40], the_horizon_eater:[110,42], the_pale_outrider:[105,45], the_ashen_courier:[105,45], the_gray_pilgrim:[200,29,50], the_triune_sentinel:[170,16,72], the_unresting_march:[130,42], the_iron_warden:[125,7], the_tideless_marcher:[130,10], the_yoked_wanderers:[150,25] };
+  function _klArtHtml(id) {
+    const c = _KL_CUT[id] || [130, 18], x = c[2] == null ? 50 : c[2];
+    return '<span class="kl-art" aria-hidden="true"><img src="' + esc(getBossArtPath(id)) + '" alt="" loading="lazy" decoding="async" onerror="this.remove()" ' +
+      'style="width:' + c[0] + '%;left:' + x + '%;top:' + c[1] + '%;transform:translate(-' + x + '%,-' + c[1] + '%)"></span>';
+  }
+  function _klGem(rank) { return ({ RAID: 'b', H: 'a', S: 's', A: 'a', B: 'b', C: 'c', D: 'd' })[rank] || 'e'; }
+  const _KL_CHEV = '<svg class="kl-chev" viewBox="0 0 12 12" width="13" height="13" aria-hidden="true" focusable="false"><path d="M2 4 L6 8 L10 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  // Owner 2026-12-26: "make sure that they are expandable and collapsable as well". A tap on a rank (or a day of the
+  // History) closes it; everything starts open. Closed ranks are remembered on the phone, closed days until the app closes.
+  const _KL_SHUT_KEY = 'hb_kill_log_shut';
+  const _klShut = { log: new Set(), hist: new Set() };
+  try { const a = JSON.parse(localStorage.getItem(_KL_SHUT_KEY) || '[]'); if (Array.isArray(a)) a.forEach(function (k) { _klShut.log.add(String(k)); }); } catch (_) {}
+  function _klFoldTap(e) {
+    const head = e.target && e.target.closest ? e.target.closest('[data-kl-fold]') : null; if (!head) return;
+    const p = head.getAttribute('data-kl-fold').split(':'), shut = _klShut[p[0]]; if (!shut) return;
+    const open = head.getAttribute('aria-expanded') !== 'true';
+    if (open) shut.delete(p[1]); else shut.add(p[1]);
+    head.setAttribute('aria-expanded', String(open));
+    if (head.nextElementSibling) head.nextElementSibling.hidden = !open;
+    if (p[0] === 'log') { try { localStorage.setItem(_KL_SHUT_KEY, JSON.stringify(Array.from(shut))); } catch (err) { _logSwallow('kill_log_shut:persist', err); } }
   }
   // v3 Phase 1z.188 — bucket rows by rank, ordered highest tier
   // first (S → E). Empty buckets are skipped so an unranked legacy
@@ -12518,18 +12527,19 @@
     const rank = group.rank;
     const isRaid = rank === 'RAID';
     const rankClass = isRaid ? ' guild-bosses-group--raid' : (rank ? (' guild-bosses-group--rank-' + esc(rank.toLowerCase())) : '');
-    const totalTxt = group.total.toLocaleString('en-US') + ' SLAIN';
+    const totalTxt = group.total.toLocaleString('en-US') + ' slain';
+    const open = !_klShut.log.has(rank);
     const labelTxt = isRaid ? 'Raid' : (rank === 'H' ? 'Holiday' : rank + ' Rank');
     const rowsHtml = group.bosses.map(b => (b.kill_count || 0) <= 0
       // W1202 — a boss not beaten yet: on the list, dimmed, nothing to share
       ? ('<div class="guild-bosses-row guild-bosses-row--archive guild-bosses-row--unslain' + (b.coop ? ' guild-bosses-row--coop' : '') + '" data-boss-id="' + esc(b.id) + '">' +
-          '<span class="guild-bosses-row-dot" aria-hidden="true"></span>' +
+          _klArtHtml(b.id) +
           '<span class="guild-bosses-title">' + esc(b.name) + (b.coop ? '<span class="guild-bosses-coop-tag">CO-OP</span>' : '') + '</span>' +
           _killLogKillCapsule(0) +
         '</div>')
       : (
       '<div class="guild-bosses-row guild-bosses-row--archive' + (b.coop ? ' guild-bosses-row--coop' : '') + '" data-bkshare data-bk-source="' + (b.coop ? 'coop' : 'dungeon') + '" data-boss-id="' + esc(b.id) + '" role="button" tabindex="0">' +
-        '<span class="guild-bosses-row-dot" aria-hidden="true"></span>' +
+        _klArtHtml(b.id) +
         '<span class="guild-bosses-title">' + esc(b.name) + (b.coop ? '<span class="guild-bosses-coop-tag">CO-OP</span>' : '') + '</span>' +
         _killLogKillCapsule(b.kill_count) +
         '<span class="guild-bosses-row-share" aria-hidden="true">' + _bksShareIconSvg() + '</span>' +
@@ -12537,13 +12547,13 @@
     )).join('');
     return (
       '<div class="guild-bosses-group' + rankClass + '">' +
-        '<div class="guild-bosses-group-head">' +
-          _killLogDiamondCrestSvg(isRaid ? 'R' : rank) +
+        '<button type="button" class="guild-bosses-group-head" data-kl-fold="log:' + esc(rank) + '" aria-expanded="' + open + '">' +
+          '<span class="guild-bosses-group-crest" data-gem="' + _klGem(rank) + '" aria-hidden="true">' + esc(isRaid ? 'R' : rank) + '</span>' +
           '<span class="guild-bosses-group-label">' + esc(labelTxt) + '</span>' +
           '<span class="guild-bosses-group-rule" aria-hidden="true"></span>' +
-          '<span class="guild-bosses-group-total">' + esc(totalTxt) + '</span>' +
-        '</div>' +
-        '<div class="guild-bosses-group-panel">' + rowsHtml + '</div>' +
+          '<span class="guild-bosses-group-total">' + esc(totalTxt) + '</span>' + _KL_CHEV +
+        '</button>' +
+        '<div class="guild-bosses-group-panel"' + (open ? '' : ' hidden') + '>' + rowsHtml + '</div>' +
       '</div>'
     );
   }
@@ -12556,7 +12566,6 @@
           '<path d="M2 2 L8 8 M8 2 L2 8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" fill="none"/>' +
         '</svg>' +
         '<span class="guild-bosses-capsule-num">' + esc(num) + '</span>' +
-        '<span class="guild-bosses-capsule-lbl">SLAIN</span>' +
       '</span>'
     );
   }
@@ -12651,16 +12660,7 @@
     // group renders its own diamond crest header, per-group SLAIN
     // total, and a rank-color left-accent panel.
     const groups = _killLogGroupBosses(rows);
-    // W734 — legend so the row-dot color isn't a hidden code (yellow = solo,
-    // purple = co-op). Only show the Co-op key when a co-op kill exists.
-    const _hasCoop = slainRows.some(function (r) { return r && r.coop; });
-    const _legend = _hasCoop
-      ? ('<div class="guild-bosses-legend" aria-hidden="true">' +
-           '<span class="gbl-item"><span class="gbl-dot gbl-dot--solo"></span>Solo</span>' +
-           '<span class="gbl-item"><span class="gbl-dot gbl-dot--coop"></span>Co-op</span>' +
-         '</div>')
-      : '';
-    list.innerHTML = _legend + groups.map(_killLogGroupHtml).join('');
+    list.innerHTML = groups.map(_killLogGroupHtml).join('');
   }
   function openBossesSlainSheet() {
     const overlay = document.getElementById('guild-bosses-overlay');
@@ -12741,31 +12741,42 @@
       return;
     }
     if (empty) empty.classList.add('hidden');
-    var html = ''; var lastDay = '';
+    // W1609 — one group per day, open and shut like the ranks; the same rows as the Kill Log
+    var days = [];
     rows.forEach(function (r) {
-      var day = _ghhDayLabel(r.ts);
-      if (day !== lastDay) { html += '<div class="ghh-day">' + esc(day) + '</div>'; lastDay = day; }
-      var time = '';
-      try { time = new Date(r.ts).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }); } catch (_) {}
-      var sub = '';
-      if (r.mode === 'coop' && r.partners && r.partners.length) sub += '<span class="ghh-with">with ' + esc(_coopNameList(r.partners)) + '</span>';
-      if (r.drop && r.drop.name) sub += (sub ? ' <span class="ghh-dot">·</span> ' : '') + '<span class="ghh-drop ghh-drop--' + esc(String(r.drop.rarity || 'rare')) + '">' + esc(r.drop.name) + '</span>';
-      html +=
-        '<div class="ghh-row' + (r.result === 'loss' ? ' ghh-row--loss' : '') + '">' +
-          '<span class="ghh-rank" data-rank="' + esc(String(r.rank || '').toUpperCase()) + '">' + esc(String(r.rank || '—').toUpperCase()) + '</span>' +
-          '<div class="ghh-main">' +
-            '<div class="ghh-name">' + esc(r.bossName || 'a boss') +
-              '<span class="ghh-mode ghh-mode--' + (r.mode === 'coop' ? 'coop' : 'solo') + '">' + (r.mode === 'coop' ? 'CO-OP' : 'SOLO') + '</span></div>' +
-            (sub ? '<div class="ghh-sub">' + sub + '</div>' : '') +
-          '</div>' +
-          '<div class="ghh-right">' +
-            '<span class="ghh-res ghh-res--' + (r.result === 'loss' ? 'loss' : 'win') + '">' + (r.result === 'loss' ? 'DEFEAT' : 'SLAIN') + '</span>' +
-            ((r.souls || 0) > 0 ? '<span class="ghh-souls">+' + Number(r.souls).toLocaleString('en-US') + ' souls</span>' : '') +
-            '<span class="ghh-time">' + esc(time) + '</span>' +
-          '</div>' +
-        '</div>';
+      var d = new Date(r.ts), key = d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+      if (!days.length || days[days.length - 1].key !== key) days.push({ key: key, label: _ghhDayLabel(r.ts), rows: [] });
+      days[days.length - 1].rows.push(r);
     });
+    var html = days.map(function (day) {
+      var open = !_klShut.hist.has(day.key), n = day.rows.length;
+      return '<button type="button" class="ghh-day" data-kl-fold="hist:' + day.key + '" aria-expanded="' + open + '">' +
+          '<span class="ghh-day-label">' + esc(day.label) + '</span>' +
+          '<span class="guild-bosses-group-rule" aria-hidden="true"></span>' +
+          '<span class="guild-bosses-group-total">' + n + (n === 1 ? ' hunt' : ' hunts') + '</span>' + _KL_CHEV +
+        '</button>' +
+        '<div class="ghh-day-rows"' + (open ? '' : ' hidden') + '>' + day.rows.map(_ghhRowHtml).join('') + '</div>';
+    }).join('');
     list.innerHTML = html;
+  }
+  function _ghhRowHtml(r) {
+    var time = '', loss = r.result === 'loss', rank = String(r.rank || '').toUpperCase();
+    try { time = new Date(r.ts).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }); } catch (_) {}
+    return '<div class="ghh-row' + (loss ? ' ghh-row--loss' : '') + '">' +
+        (r.boss_id ? _klArtHtml(r.boss_id) : '') +
+        '<span class="ghh-rank" data-rank="' + esc(rank) + '" data-gem="' + _klGem(rank) + '">' + esc(rank || '—') + '</span>' +
+        '<div class="ghh-main">' +
+          '<div class="ghh-name">' + esc(r.bossName || 'a boss') + '</div>' +
+          (r.mode === 'coop' ? '<div class="ghh-sub"><span class="guild-bosses-coop-tag">CO-OP</span>' +
+            (r.partners && r.partners.length ? '<span class="ghh-with">with ' + esc(_coopNameList(r.partners)) + '</span>' : '') + '</div>' : '') +
+          (r.drop && r.drop.name ? '<div class="ghh-drop ghh-drop--' + esc(String(r.drop.rarity || 'rare')) + '">' + esc(r.drop.name) + '</div>' : '') +
+        '</div>' +
+        '<div class="ghh-right">' +
+          '<span class="ghh-res ghh-res--' + (loss ? 'loss' : 'win') + '">' + (loss ? 'Defeat' : 'Slain') + '</span>' +
+          ((r.souls || 0) > 0 ? '<span class="ghh-souls">+' + Number(r.souls).toLocaleString('en-US') + ' souls</span>' : '') +
+          '<span class="ghh-time">' + esc(time) + '</span>' +
+        '</div>' +
+      '</div>';
   }
   function _gbShowTab(which) {
     var log = document.getElementById('gb-pane-log'), hist = document.getElementById('gb-pane-hist');
@@ -12782,6 +12793,8 @@
       var tL = document.getElementById('gb-tab-log'), tH = document.getElementById('gb-tab-hist');
       if (tL) tL.addEventListener('click', function () { _gbShowTab('log'); });
       if (tH) tH.addEventListener('click', function () { _gbShowTab('hist'); });
+      var gbSheet = document.getElementById('guild-bosses-sheet');
+      if (gbSheet) gbSheet.addEventListener('click', _klFoldTap);
       document.querySelectorAll('.ghh-chip').forEach(function (ch) {
         ch.addEventListener('click', function () {
           _ghhFilter = ch.getAttribute('data-ghh-filter') || 'all';

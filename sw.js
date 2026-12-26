@@ -1,6 +1,6 @@
 // ─────────────────────────────────────────────────────────────
 // INCREMENT THIS VERSION NUMBER WITH EVERY NETLIFY DEPLOYMENT
-const CACHE_VERSION = 'v7.188';
+const CACHE_VERSION = 'v7.190';
 // ─────────────────────────────────────────────────────────────
 
 const CACHE_NAME = 'awakened-cache-' + CACHE_VERSION;
@@ -232,6 +232,11 @@ const PRECACHE_ASSETS = [
   '/assets/forge/crest-e.webp',
   '/assets/forge/crest-s.webp',
   '/assets/forge/crest-sp.webp',
+  '/assets/forge/frame-bronze.webp',
+  '/assets/forge/frame-gold.webp',
+  '/assets/forge/frame-iron.webp',
+  '/assets/forge/frame-silver.webp',
+  '/assets/forge/frame-you.webp',
   '/assets/forge/gate.webp',
   '/assets/forge/gem-b.webp',
   '/assets/forge/gem-g.webp',

@@ -60,6 +60,7 @@ window.AW_PHRASES = {"\"A rare relic has awakened.\"":"\"Una reliquia rara ha de
 "0 live":"0 en vivo",
 "0 pts":"0 pts",
 "1 IN {0}":"1 EN {0}",
+"1 hunt":"1 cacería",
 "1 in {0}":"1 en {0}",
 "1 ready":"1 listo",
 "1 sealed · revealed next":"1 sellada · se revela después",
