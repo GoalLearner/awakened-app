@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.12';   // W1605: above build 814 (labelled 4.0.12) in TestFlight; 4.0.11 was never released
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.12-w1611';   // 4.0.11
+  const APP_BUILD_TAG = '4.0.12-w1612';   // 4.0.11
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -7374,19 +7374,6 @@
     return Math.floor(base * frac);
   }
 
-  // ── W845 (Train 5, E2) — THE HUNGER: rotating weekly boss modifier ───────
-  // Each Pacific week (same Sunday anchor as the boards) one boss HUNGERS:
-  // 2× souls (a separate transparent ledger row, the WLT-bonus pattern —
-  // killRewardSouls stays pure) and +1% relic luck (rides the existing
-  // rollBossDrop luck option, the W793 MVP plumbing). Goals are UNTOUCHED —
-  // pure carrot, owner design 2026-08-19. The pick is DETERMINISTIC from the
-  // week key over the eligible catalog, so every device agrees with no
-  // server call; a server override (weekly_hunger_overrides, fetched at
-  // boot) lets the owner hand-pick a week. Mythic drop sources (the
-  // Grinning God, the summit) are EXCLUDED — a weekly spotlight would
-  // cheapen them.
-  const HUNGER_LUCK_MULT = 1.01;   // +1% relic luck on the hungered boss
-  const _HUNGER_OVERRIDE_KEY = 'hb_hunger_override';
   function _ptWeekStartFor(ms) {
     try {
       const d = new Date(ms);
@@ -7400,127 +7387,40 @@
       return u.getUTCFullYear() + '-' + String(u.getUTCMonth() + 1).padStart(2, '0') + '-' + String(u.getUTCDate()).padStart(2, '0');
     } catch (_) { return null; }
   }
-  // Eligible pool: every solo gate + co-op boss EXCEPT mythic drop sources
-  // (dropTable.mythic or an explicit mythic pool) and the coopOnly stubs
-  // (their live co-op cfg is considered under its own id). Sorted for a
-  // stable deterministic order on every device and build.
+  // W1612 — THE HUNGER (W845: one boss a week paid 2x souls and +1% relic luck) is retired. Owner 2026-12-26: "I lowkey want to
+  // remove the hunger feature... it takes too much space and secondly it really isn't necessary". What is left pays one thing: a
+  // co-op hunt already under way against the week's Hunger boss when this build first opened still pays its double. The pool and
+  // the hash are W845's own, so it is the same boss that hunt was started for.
+  const HUNGER_END_KEY = 'hb_hunger_end';
+  function _hungerRetire() { try { if (!localStorage.getItem(HUNGER_END_KEY)) localStorage.setItem(HUNGER_END_KEY, String(Date.now())); } catch (_) {} }
   function _hungerPool() {
-    const out = [];
-    const seen = {};
+    const out = [], seen = {};
     const consider = function (id, cfg) {
       if (!id || !cfg || seen[id]) return;
-      const dt = cfg.dropTable || {};
-      if (dt.mythic || (cfg.pool && cfg.pool.mythic)) return;   // mythic sources stay pristine
-      if (_isWeekBoss(cfg)) return;   // W1070 — never engaged, and the week's pick stays the same on every build
-      if (_isCalorieBoss(cfg)) return;   // W1227 — six new ids would reshuffle this week's pick mid-week
-      if (cfg.lateAdd) return;   // 2026-12-02 — the three new steps bosses, for the same reason
-      if (cfg.coopHalfEach) return;   // W1340 — the four half-each duos, for the same reason
+      if ((cfg.dropTable || {}).mythic || (cfg.pool && cfg.pool.mythic)) return;
+      if (_isWeekBoss(cfg) || _isCalorieBoss(cfg) || cfg.lateAdd || cfg.coopHalfEach) return;
       seen[id] = true; out.push(id);
     };
+    for (const id in BOSSES) { const c = BOSSES[id]; if (c && !c.coopOnly) consider(id, c); }
+    for (const id in COOP_BOSSES) {
+      const c = COOP_BOSSES[id];
+      if (c && !c.special) consider(id, Object.assign({}, (c.dropSourceBoss && BOSSES[c.dropSourceBoss]) || {}, c));
+    }
+    return out.sort();
+  }
+  function _hungerOwed(inst) {
     try {
-      if (typeof BOSSES === 'object' && BOSSES) {
-        for (const id in BOSSES) { const c = BOSSES[id]; if (c && !c.coopOnly) consider(id, c); }
-      }
-      if (typeof COOP_BOSSES === 'object' && COOP_BOSSES) {
-        for (const id in COOP_BOSSES) {
-          const c = COOP_BOSSES[id];
-          if (!c || c.special) continue;   // the members raid enters no rotation (W693 gate rule)
-          const stub = (typeof BOSSES === 'object' && BOSSES && c.dropSourceBoss) ? BOSSES[c.dropSourceBoss] : null;
-          consider(id, Object.assign({}, stub || {}, c));
-        }
-      }
-    } catch (_) {}
-    out.sort();
-    return out;
-  }
-  function _hungerPickFor(weekKey) {
-    try {
-      const pool = _hungerPool();
-      if (!pool.length || !weekKey) return null;
-      let h = 5381;
-      const s = 'hunger:' + weekKey;
-      for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0;
-      return pool[Math.abs(h) % pool.length];
-    } catch (_) { return null; }
-  }
-  function weeklyHungerWeekKey() {
-    try { return lbGetCurrentWeekStartPT(); } catch (_) { return _ptWeekStartFor(Date.now()); }
-  }
-  /** The hungered boss id for the CURRENT week (owner override wins). */
-  function weeklyHungerBossId() {
-    const wk = weeklyHungerWeekKey();
-    try {
-      const ov = JSON.parse(localStorage.getItem(_HUNGER_OVERRIDE_KEY) || 'null');
-      if (ov && ov.week === wk && typeof ov.boss_id === 'string' && ov.boss_id) return ov.boss_id;
-    } catch (_) {}
-    return _hungerPickFor(wk);
-  }
-  /** Week-aware pick for historical awards (co-op claims can land after the
-   *  week flips). Current week is override-aware; past weeks fall back to
-   *  the deterministic pick (override history isn't tracked — acceptable
-   *  drift on the rare hand-picked week). */
-  function weeklyHungerBossIdFor(weekKey) {
-    if (!weekKey) return null;
-    return weekKey === weeklyHungerWeekKey() ? weeklyHungerBossId() : _hungerPickFor(weekKey);
-  }
-  function isBossHungered(bossId) {
-    return !!bossId && weeklyHungerBossId() === bossId;
-  }
-  function _hungerBossName(bossId) {
-    try {
-      if (typeof COOP_BOSSES === 'object' && COOP_BOSSES && COOP_BOSSES[bossId]) return COOP_BOSSES[bossId].name;
-      if (typeof BOSSES === 'object' && BOSSES && BOSSES[bossId]) return BOSSES[bossId].name;
-    } catch (_) {}
-    return null;
-  }
-  /** W932 — the week's mark with its GATE and hunt type. Owner (2026-09-08):
-   *  "make sure the user knows the rank of the special dungeon boss — I didn't
-   *  know and had to look for it." { id, name, rank, coop, party, kind } */
-  function _hungerMark() {
-    const id = weeklyHungerBossId(); if (!id) return null;
-    let cfg = null; let coop = false;
-    try {
-      if (typeof COOP_BOSSES === 'object' && COOP_BOSSES && COOP_BOSSES[id]) { cfg = COOP_BOSSES[id]; coop = true; }
-      else if (typeof BOSSES === 'object' && BOSSES && BOSSES[id]) cfg = BOSSES[id];
-    } catch (_) {}
-    if (!cfg || !cfg.name) return null;
-    const party = coop ? (Number(cfg.partySize) || 2) : 1;
-    const kind = party >= 5 ? 'RAID' : (party === 3 ? 'TRIO HUNT' : (party === 2 ? 'DUO HUNT' : 'SOLO HUNT'));
-    return { id: id, name: String(cfg.name), rank: String(cfg.rank || 'E'), coop: coop, party: party, kind: kind };
-  }
-  /** W932 — the hub line's body (W934: the in-gate copy of it is gone). */
-  function _hungerBannerInner(hm) {
-    return '<span class="hunger-banner-kicker">THE HUNGER</span>' +
-      'This week <b>' + esc(hm.name) + '</b> hungers — 2× souls · +1% relic luck.' +
-      '<span class="hunger-where"><span class="hunger-rank" data-rank="' + esc(hm.rank) + '">' + esc(hm.rank) + '-RANK GATE</span>' +
-        '<span class="hunger-kind">· ' + hm.kind + '</span>' +
-        '<em>GO ›</em>' +
-      '</span>';
-  }
-  /** SQLite/ISO timestamp → the PT week key it fell in (co-op starts_at). */
-  function _hungerWeekOfInstant(ts) {
-    try {
-      let s = String(ts || '').trim();
-      if (!s) return null;
+      let s = String((inst && inst.starts_at) || '').trim(); if (!s) return false;
       if (!s.includes('T')) s = s.replace(' ', 'T');
       if (!/[Zz]$|[+-]\d{2}:?\d{2}$/.test(s)) s += 'Z';
-      const ms = Date.parse(s);
-      return isFinite(ms) ? _ptWeekStartFor(ms) : null;
-    } catch (_) { return null; }
+      const ms = Date.parse(s), end = Number(localStorage.getItem(HUNGER_END_KEY)) || 0;
+      if (!isFinite(ms) || !(ms < end)) return false;
+      const pool = _hungerPool(), k = 'hunger:' + _ptWeekStartFor(ms);
+      let h = 5381; for (let i = 0; i < k.length; i++) h = ((h << 5) + h + k.charCodeAt(i)) | 0;
+      return pool[Math.abs(h) % pool.length] === inst.boss_id;
+    } catch (_) { return false; }
   }
-  /** Boot: adopt/clear the owner's override for this week (fail → determinism). */
-  function _refreshHungerOverride() {
-    try {
-      if (!(window.Auth && typeof Auth.fetchWeeklyHunger === 'function')) return;
-      Auth.fetchWeeklyHunger().then(function (r) {
-        try {
-          if (!(r && r.ok)) return;
-          if (r.boss_id) localStorage.setItem(_HUNGER_OVERRIDE_KEY, JSON.stringify({ week: r.week_start, boss_id: r.boss_id }));
-          else localStorage.removeItem(_HUNGER_OVERRIDE_KEY);
-        } catch (_) {}
-      }).catch(function () {});
-    } catch (_) {}
-  }
+  try { window.__hungerOwed = _hungerOwed; } catch (_) {}
 
   // W915 — THE WATCHER'S WRIT (W859/W896) is gone for good. Owner, 2026-09-06:
   // "I want to get rid of The watcher's writ" — reduction means reduction: the
@@ -37841,10 +37741,6 @@
         // reward above, so failed hunts and engages never trigger.
         const _wltBonus_1 = _firstKill ? wltKillBonusSouls(cfg.rank) : 0;
         if (_wltBonus_1 > 0) earnSouls(_wltBonus_1, 'wlt_bonus_kill_' + id);
-        // W845 — THE HUNGER: 2× souls on the week's hungered boss, as its own
-        // transparent ledger row (the WLT-bonus pattern).
-        const _hungerBonus_1 = (_firstKill && isBossHungered(id)) ? killRewardSouls(cfg.rank) : 0;
-        if (_hungerBonus_1 > 0) earnSouls(_hungerBonus_1, 'hunger_kill_' + id);
         // W869 — RED GATE: the sealed hunt pays double + a mercy re-roll below.
         const _rgBonus_1 = (_firstKill && state._was_red_gate === true) ? killRewardSouls(cfg.rank) : 0;
         if (_rgBonus_1 > 0) earnSouls(_rgBonus_1, 'red_gate_kill_' + id);
@@ -37853,7 +37749,7 @@
         if (_firstKill) _sDropOnBossKill(id);                             // W1559 — an S boss: GOAT, and the Colossus's helm
         // v2.0.1 DROPS: roll for a card drop. May return null (~70%
         // standard rate, less during first-common protection).
-        let dropped = _firstKill ? rollBossDrop(id, isBossHungered(id) ? { luck: HUNGER_LUCK_MULT } : undefined) : null;
+        let dropped = _firstKill ? rollBossDrop(id) : null;
         if (_firstKill && !dropped && state._was_red_gate === true) { try { dropped = rollBossDrop(id, { noMythic: true }); } catch (_) {} }   // W869 — the seal's second roll
         if (_firstKill) announceKillAndDrop(cfg, reward, dropped, { day: nightDate });   // W1519 — the night it fell (dated by the morning)
         // W847 (V1a) — this verified-kill path (sleep bosses: the most common
@@ -37972,16 +37868,13 @@
         // v3 Phase 1z.277D — WLT Merchant bonus (per-day boss path).
         const _wltBonus_3 = _firstKill ? wltKillBonusSouls(cfg.rank) : 0;
         if (_wltBonus_3 > 0) earnSouls(_wltBonus_3, 'wlt_bonus_kill_' + id);
-        // W845 — THE HUNGER (per-day boss path).
-        const _hungerBonus_3 = (_firstKill && isBossHungered(id)) ? killRewardSouls(cfg.rank) : 0;
-        if (_hungerBonus_3 > 0) earnSouls(_hungerBonus_3, 'hunger_kill_' + id);
         // W869 — RED GATE double + mercy re-roll (per-day boss path).
         const _rgBonus_3 = (_firstKill && state._was_red_gate === true) ? killRewardSouls(cfg.rank) : 0;
         if (_rgBonus_3 > 0) earnSouls(_rgBonus_3, 'red_gate_kill_' + id);
         if (_firstKill) { try { _shadowOnBossKill(id); } catch (_) {} }   // W862 · W1047 — the roll for this boss's shadow
         if (_firstKill) { try { _ultOnBossKill(id); } catch (_) {} }      // W1183 — and the roll for an ultimate
         if (_firstKill) _sDropOnBossKill(id);                             // W1559 — an S boss: GOAT, and the Colossus's helm
-        let dropped = _firstKill ? rollBossDrop(id, isBossHungered(id) ? { luck: HUNGER_LUCK_MULT } : undefined) : null;
+        let dropped = _firstKill ? rollBossDrop(id) : null;
         if (_firstKill && !dropped && state._was_red_gate === true) { try { dropped = rollBossDrop(id, { noMythic: true }); } catch (_) {} }   // W869
         if (_firstKill) announceKillAndDrop(cfg, reward, dropped, { day: dayDate });   // W1519 — the day it fell
         // W847 (V1a) — same firstBoss + review arm as the sleep path above:
@@ -38133,16 +38026,13 @@
     // v3 Phase 1z.277D — WLT Merchant bonus (single-shot kill path).
     const _wltBonus_4 = wltKillBonusSouls(_hol ? 'E' : cfg.rank);
     if (_wltBonus_4 > 0) earnSouls(_wltBonus_4, 'wlt_bonus_kill_' + id);
-    // W845 — THE HUNGER (single-shot kill path).
-    const _hungerBonus_4 = isBossHungered(id) ? reward : 0;
-    if (_hungerBonus_4 > 0) earnSouls(_hungerBonus_4, 'hunger_kill_' + id);
     // W869 — RED GATE double + mercy re-roll (single-shot kill path).
     const _rgBonus_4 = (state._was_red_gate === true) ? killRewardSouls(cfg.rank) : 0;
     if (_rgBonus_4 > 0) earnSouls(_rgBonus_4, 'red_gate_kill_' + id);
     if (!_hol) { try { _shadowOnBossKill(id); } catch (_) {} }   // W862 · W1047 — the roll for this boss's shadow
     if (!_hol) { try { _ultOnBossKill(id); } catch (_) {} }      // W1183 — and the roll for an ultimate
     if (!_hol) _sDropOnBossKill(id);                             // W1559 — an S boss: GOAT, and the Colossus's helm
-    let dropped = _hol ? null : rollBossDrop(id, isBossHungered(id) ? { luck: HUNGER_LUCK_MULT } : undefined);
+    let dropped = _hol ? null : rollBossDrop(id);
     if (!dropped && state._was_red_gate === true) { try { dropped = rollBossDrop(id, { noMythic: true }); } catch (_) {} }   // W869 — the seal's second roll
     // W762 — one history row per solo kill (the Kill Log History tab's solo feed;
     // counters above stay the Kill Log tab's source — this is the chronology).
@@ -38154,7 +38044,7 @@
         // removed from this sum, so EVERY solo kill threw a ReferenceError into
         // the swallow below and the solo Kill Log History has been empty since.
         // The trail makes solo kills the common case, so it matters now.
-        souls: (reward || 0) + (_wltBonus_4 || 0) + (_hungerBonus_4 || 0) + (_rgBonus_4 || 0),   // W845/W869 — history shows what was actually earned
+        souls: (reward || 0) + (_wltBonus_4 || 0) + (_rgBonus_4 || 0),   // W845/W869 — history shows what was actually earned
         drop: dropped ? { id: dropped.id, name: dropped.name, rarity: dropped.rarity } : null,
         ts: Date.now(),
       });
@@ -40047,8 +39937,7 @@
     // 2.4.3 while eleven trains shipped; updaters saw none of it).
     // W849 — 3.0.0 folds the never-shipped 2.5.1 span (Trains 3-5 client) +
     // v3 Train V1. The invite item deliberately names no souls amount (the
-    // 50/50 figure is still owner-unconfirmed); THE HUNGER item names the
-    // mechanic, not this week's boss (the banner does that live).
+    // 50/50 figure is still owner-unconfirmed).
     // W959 — 3.0.5 (W950–W958). The sheet had been frozen at 3.0.2 while
     // 3.0.3, 3.0.4 and 3.0.5 shipped, which is the exact failure the W822 note
     // above describes. Ordered by significance TO AN UPDATER: the co-op cap
@@ -40089,7 +39978,7 @@
     '4.0.12': {
       subtitle: 'A new look.',
       items: [
-        { emoji: '', title: 'A new look', description: "Status, Hunts and Your Hunts are redrawn in carved metal and stone. Your rank stays at the top, and the tabs are now at the bottom." },
+        { emoji: '', title: 'A new look', description: "Status, Hunts, Co-op and Your Hunts are redrawn in carved metal and stone. Your rank stays at the top, and the tabs are now at the bottom." },
         { emoji: '', title: 'Your daily goal', description: "Pick your number of steps in Today’s Briefing or the Ledger. It stands on your Steps line as a flag, and reaching it pays 10 XP on top of the day's 100." },
         { emoji: '', title: 'Your steps, day by day', description: "The Ledger draws your steps for every week, and Today’s Briefing shows this one. The days you reached your goal are gold." },
         { emoji: '', title: 'Hunt beside a new hunter', description: "New hunters now start with an active partner and a co-op boss. Play most days and that partner could be you. You can turn it off in Auto Hunts." },
@@ -40482,7 +40371,6 @@
       subtitle: 'The System reaches out — and the world answers back.',
       items: [
         { emoji: '', title: 'Bring a hunter',            description: "Your share cards now carry a real invite link. A friend who joins through it becomes your first pact — and you both earn souls the moment they answer the call." },
-        { emoji: '', title: 'THE HUNGER',                description: "Each week one gate hungers: double souls and sharper relic luck on that boss until Sunday's reset. The banner on the Co-op tab names the week's mark and its gate — tap it to go straight to the boss." },
         { emoji: '', title: 'You can feel it now',       description: "Every ceremony finally lands on iPhone — rank-ups, relic reveals, the mythic coronation, achievements. The System's touch was silent before; it isn't anymore." },
         { emoji: '', title: 'Capstones take the screen', description: "Iron Will, The 200, The 365, and Two Years In no longer settle for a passing toast — they take the whole screen, letter by letter, sealed forever." },
         { emoji: '', title: 'A Shield speaks up',        description: "When a Shield saves your chain overnight, the morning notification says so — and the midday warning knows the difference between danger and a guarded streak." },
@@ -40780,7 +40668,7 @@
     return esc(base) + '<span class="habit-name-sep"> • </span>' + esc(goal);
   }
 
-  // ── DAILY QUOTES (Feature 2) ─────────────────────────────
+  // ── QUOTES: the ones a hunter can wear on the player card ─────────────────────────────
   // W1362 — a hunter wears one on their player card by its id: an id is never changed or given to another quote (a new
   // quote takes the next number, a removed one leaves a gap).
   const QUOTES = [
@@ -49270,7 +49158,6 @@
     document.getElementById('main-footer').style.display = currentTab === 'habits' ? '' : 'none';
     renderRank();
     renderHabits();
-    renderDailyQuote();
     checkStreakDanger();
     checkMorningRoutineNudge();
     if (currentTab === 'profile')      renderProfile();
@@ -55253,67 +55140,9 @@
     } catch (_) {}
   }
 
-  // ── FEATURE 2: DAILY QUOTE ───────────────────────────────
-  // ── QUOTE ROTATION (Feature 2 — rotating display) ────────
-  let _quoteCurrent  = null;
-  let _quoteTimer    = null;
-  let _quoteRotating = false;
-
-  function _quoteApply(el, q) {
-    el.innerHTML = '“' + q.text + '”' + '<span class="dq-attr">' + q.attr + '</span>';
-    _quoteCurrent = q;
-  }
-
-  function _quotePickNext() {
-    if (QUOTES.length <= 1) return QUOTES[0];
-    let q;
-    do { q = QUOTES[Math.floor(Math.random() * QUOTES.length)]; }
-    while (q === _quoteCurrent);
-    return q;
-  }
-
-  function _quoteDisplayMs(text) {
-    // W391 — tester flagged quotes vanishing too fast to read. Lengthened each
-    // window; tapping the quote opens the full list (_openQuotesSheet).
-    const len = (text || '').length;
-    if (len < 40) return 6000;    // short
-    if (len < 80) return 9000;    // medium
-    return 12000;                 // long
-  }
-
-  function _quoteScheduleNext() {
-    if (!_quoteRotating) return;
-    const el = document.getElementById('daily-quote');
-    if (!el || !_quoteCurrent) return;
-
-    const displayMs = _quoteDisplayMs(_quoteCurrent.text);
-
-    _quoteTimer = setTimeout(() => {
-      if (!_quoteRotating) return;
-      // Fade out (500ms via CSS opacity transition)
-      el.style.opacity = '0';
-      _quoteTimer = setTimeout(() => {
-        if (!_quoteRotating) return;
-        // Swap content while invisible, then fade back in
-        _quoteApply(el, _quotePickNext());
-        el.style.opacity = '';   // back to CSS default 0.85
-        _quoteScheduleNext();
-      }, 500);
-    }, displayMs);
-  }
-
-  function startQuoteRotation() {
-    if (_quoteRotating) return;
-    _quoteRotating = true;
-    _quoteScheduleNext();
-  }
-
-  // W391 — tap the rotating header quote to read the whole collection at your
-  // own pace (tester couldn't catch them before they rotated away). A
-  // self-contained, inline-styled bottom sheet — no shared markup/CSS.
-  // W1362 — opts.pick: the same list, to choose the player card's quote (opts.worn = its id now; opts.pick(id), '' = none).
+  // W1362 — the list that chooses the player card's quote (opts.worn = its id now; opts.pick(id), '' = none).
   function _openQuotesSheet(opts) {
-    const pick = opts && typeof opts.pick === 'function' ? opts.pick : null;
+    const pick = opts.pick;
     try {
       const _e = (typeof esc === 'function') ? esc : function (s) { return String(s == null ? '' : s); };
       const old = document.getElementById('dq-sheet-overlay');
@@ -55327,8 +55156,7 @@
       hdr.style.cssText = 'flex:none;padding:14px 22px 12px;text-align:center;position:relative;';
       hdr.innerHTML =
         '<div style="width:40px;height:4px;border-radius:3px;background:rgba(255,255,255,0.18);margin:0 auto 14px;"></div>' +
-        (pick ? '' : '<div style="font-family:\'JetBrains Mono\',monospace;font-size:10px;font-weight:800;letter-spacing:2.4px;color:#a78bfa;">WORDS TO LIVE BY</div>') +
-        '<div style="font-family:\'Cinzel\',Georgia,serif;font-size:24px;font-weight:700;color:#f5f3fb;letter-spacing:0.5px;margin-top:5px;">' + (pick ? 'Choose a quote' : QUOTES.length + ' Quotes') + '</div>';
+        '<div style="font-family:\'Cinzel\',Georgia,serif;font-size:24px;font-weight:700;color:#f5f3fb;letter-spacing:0.5px;margin-top:5px;">' + 'Choose a quote' + '</div>';
       const closeBtn = document.createElement('button');
       closeBtn.type = 'button';
       closeBtn.setAttribute('aria-label', 'Close');
@@ -55338,22 +55166,17 @@
       const list = document.createElement('div');
       list.style.cssText = 'flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:4px 20px 30px;';
       const row = function (q) {
-        const on = !!pick && q.id === (opts.worn || '');
+        const on = q.id === (opts.worn || '');
         const inner = '<div style="font-family:\'Cormorant Garamond\',Georgia,serif;font-style:italic;font-size:18px;line-height:1.4;color:#f3f1fb;">' + (q.text ? '\u201C' + _e(q.text) + '\u201D' : 'No quote') + '</div>' +
           (q.attr ? '<div style="margin-top:6px;font-family:\'JetBrains Mono\',monospace;font-size:11px;font-weight:700;letter-spacing:0.8px;color:#8e8ca8;">' + _e(q.attr) + '</div>' : '');
-        if (!pick) return '<div style="padding:15px 2px;border-top:1px solid rgba(255,255,255,0.06);">' + inner + '</div>';
         return '<button type="button" class="dq-pick" data-dq="' + _e(q.id) + '" aria-pressed="' + on + '"><span>' + inner + '</span><i aria-hidden="true">' + (on ? _SET_CHECK_SVG : '') + '</i></button>';
       };
       // W1362 — owner 2026-11-30: "I want it randomized so people aren't just unwilling to pick the first quotes": a new
       // order every time it opens, under No quote and the one worn now.
-      let shown = QUOTES;
-      if (pick) {
-        const worn = _quoteById(opts.worn), rest = QUOTES.filter(function (q) { return q !== worn; });
-        for (let i = rest.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = rest[i]; rest[i] = rest[j]; rest[j] = t; }
-        shown = [{ id: '' }].concat(worn ? [worn] : [], rest);
-      }
-      list.innerHTML = shown.map(row).join('');
-      if (pick) list.addEventListener('click', function (ev) {
+      const worn = _quoteById(opts.worn), rest = QUOTES.filter(function (q) { return q !== worn; });
+      for (let i = rest.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = rest[i]; rest[i] = rest[j]; rest[j] = t; }
+      list.innerHTML = [{ id: '' }].concat(worn ? [worn] : [], rest).map(row).join('');
+      list.addEventListener('click', function (ev) {
         const b = ev.target.closest && ev.target.closest('[data-dq]');
         if (b) { done(); pick(b.getAttribute('data-dq')); }
       });
@@ -55369,45 +55192,6 @@
     } catch (_) {}
   }
   try { window.__openQuotesSheet = _openQuotesSheet; } catch (_) {}
-
-  function renderDailyQuote() {
-    const el = document.getElementById('daily-quote');
-    if (!el) return;
-    el.classList.remove('hidden');
-    // W391 — make the header quote tappable to open the full list. Per-element
-    // flag so a re-rendered header re-wires cleanly without double-binding.
-    if (!el.dataset.dqTap) {
-      el.dataset.dqTap = '1';
-      try {
-        el.style.cursor = 'pointer';
-        el.setAttribute('role', 'button');
-        el.setAttribute('tabindex', '0');
-        el.setAttribute('aria-label', 'View all quotes');
-        el.addEventListener('click', function () { _openQuotesSheet(); });
-        el.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); _openQuotesSheet(); } });
-      } catch (_) {}
-    }
-
-    // First call this session: show today's deterministic daily quote.
-    // Subsequent calls (e.g., after habit toggles re-render the screen) keep
-    // whatever quote the rotation has currently displayed.
-    //
-    // Defensive: if _quoteCurrent IS set but the element somehow has empty
-    // innerHTML (e.g., DOM rebuilt mid-session, header redesign re-rendered
-    // header markup, etc.), re-apply the current quote so the box never
-    // shows up blank.
-    if (!_quoteCurrent) {
-      const d   = new Date();
-      const doy = Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 86400000);
-      _quoteApply(el, QUOTES[doy % QUOTES.length]);
-    } else if (!el.innerHTML || el.innerHTML.trim() === '') {
-      _quoteApply(el, _quoteCurrent);
-    }
-
-    // The quote lives in the shared header, visible on every tab —
-    // start rotation unconditionally on first render.
-    startQuoteRotation();
-  }
 
   // ── FEATURE 3: STREAK DANGER WARNING ─────────────────────
   let streakDangerDismissed = false;
@@ -56830,78 +56614,8 @@
     });
   }
 
-  // ─────────────────────────────────────────────────────────────
-  // v3 Phase 1z.135 — Manual compact header toggle.
-  //
-  // Supersedes the 1z.134 scroll-triggered collapse per tester
-  // feedback ("don't make me scroll" + "1z.134 left a dead zone").
-  //
-  // Two issues with 1z.134:
-  //   1. UX: scroll-triggered collapse felt unintentional/janky.
-  //   2. Layout bug: `.daily-quote { min-height: 58px }` meant
-  //      `max-height: 0` couldn't actually collapse the row, leaving
-  //      ~58px of dead space below the today-strip.
-  //
-  // 1z.135 fix:
-  //   - CSS now sets `min-height: 0 !important` on the compact
-  //     overrides for daily-quote/rune/status-pills/nudges so they
-  //     actually collapse. (rest of the CSS lives in styles.css.)
-  //   - JS replaces the scroll listener with a manual chevron
-  //     button wired in .header-top (#header-collapse-btn).
-  //   - State is ephemeral (no localStorage) — see 1z.179 update
-  //     below for the boot-default change.
-  //
-  // v3 Phase 1z.179 — boot default flipped to COMPACT. User wants
-  // the header to start collapsed on every cold launch + force-
-  // quit, so the habit grid + tab content claim the screen first.
-  // The chevron still toggles back to expanded on tap; state is
-  // still ephemeral so a fresh launch always lands compact. The
-  // expanded mode is now opt-in for the current session only.
-  // ─────────────────────────────────────────────────────────────
-  let _headerCompactState = false;
-
-  function _setHeaderCompact(next) {
-    const headerEl = document.querySelector('header');
-    if (!headerEl) return;
-    next = !!next;
-    if (next === _headerCompactState) return;
-    _headerCompactState = next;
-    headerEl.classList.toggle('header--compact', next);
-    // Keep aria-label in sync so VoiceOver announces the next action.
-    const btn = document.getElementById('header-collapse-btn');
-    if (btn) {
-      btn.setAttribute('aria-label', next ? 'Expand header' : 'Collapse header');
-      btn.setAttribute('aria-expanded', next ? 'false' : 'true');
-    }
-    try {
-      if (typeof _addHealthVerifyBreadcrumb === 'function') {
-        _addHealthVerifyBreadcrumb(next ? 'header-compact-on' : 'header-compact-off', {
-          source: 'manual',
-        });
-      }
-    } catch (_) {}
-  }
-
-  function setupCollapsibleHeader() {
-    const btn = document.getElementById('header-collapse-btn');
-    if (!btn || btn.getAttribute('data-wired') === '1') return;
-    btn.setAttribute('data-wired', '1');
-    btn.addEventListener('click', (e) => {
-      try { e.preventDefault(); } catch (_) {}
-      try { e.stopPropagation(); } catch (_) {}
-      _setHeaderCompact(!_headerCompactState);
-    });
-    // v3 Phase 1z.179 — boot the header in compact mode on every
-    // cold launch / force-quit. State is ephemeral (no
-    // localStorage), so this fires fresh every time the bundle
-    // mounts. The chevron still toggles to expanded for the
-    // current session if the user wants the full RPG dashboard.
-    try { _setHeaderCompact(true); } catch (_) {}
-  }
-  try {
-    window.setupCollapsibleHeader = setupCollapsibleHeader;
-    window.__setHeaderCompact = _setHeaderCompact; // exposed for tests / rollback
-  } catch (_) {}
+  // W1612 — the header is one size on every tab. Owner 2026-12-26: "I dont want this feature anymore the up arrow and the quotes, we
+  // will just keep it standard across all screens". It is the compact one (index.html wears header--compact for good).
 
   // Renders the status pill row: active habit packs (Morning Routine,
   // Locked-In) + class affinity lean. Hides the row entirely when
@@ -75966,9 +75680,6 @@
       cornerLabel = '<span class="bcard-preview-label" aria-hidden="true">PREVIEW</span>';
     } else if (state.engaged === true) {
       cornerLabel = '<span class="bcard-hunting-label" aria-hidden="true">HUNTING</span>';
-    } else if (isBossHungered(id)) {
-      // W845 — THE HUNGER chip (HUNTING/PREVIEW own the slot when active).
-      cornerLabel = '<span class="bcard-hunger-label" aria-hidden="true">HUNGERS · 2×</span>';
     }
 
     // Cadence display: capitalize first letter for the stat strip.
@@ -76111,10 +75822,6 @@
       return;
     }
     list.classList.add('bosses-list--cards');
-    // W845 — THE HUNGER banner: one System line naming the week's hungered
-    // boss, on every rank view (the chip on its card does the local work).
-    // W934 — THE HUNGER banner reads ONCE, on the Co-op hub (owner: "redundant to
-    // have the hunger banner displayed twice"); inside a gate the card's HUNGERS · 2× chip is the mark.
     // W915 — the Worldgate card moved to the top of the Habits tab (it used to lead every dungeon rank view).
     list.innerHTML = bossIds.map(buildBossCardHTML).join('');
     if (effectiveRank === 'H') { try { list.insertAdjacentHTML('beforeend', _holDropsHtml()); } catch (_) {} }   // the Holiday Gate's four drops
@@ -77561,7 +77268,6 @@
     return (
       '<button type="button" class="bcard bcard--coop bcard--dormant" data-coop-boss="' + id + '" aria-label="View ' + esc(cfg.name) + ' details">' +
         '<span class="bcard-coop-badge" aria-hidden="true">CO-OP</span>' +
-        (isBossHungered(id) ? '<span class="bcard-hunger-label bcard-hunger-label--coop" aria-hidden="true">HUNGERS · 2×</span>' : '') +   // W845
         '<div class="bcard-header">' +
           '<span class="bcard-rank-pill rank-badge" data-rank="' + esc(cfg.rank) + '">' + esc(cfg.rank) + '</span>' +
           '<span class="' + _bossNameClass(cfg.name) + '">' + esc(cfg.name) + '</span>' +
@@ -78150,14 +77856,7 @@
       if (_topI >= 0 && _topV > 0 && _roster[_topI].me) _isMvp = true;   // W1201
     } catch (_) {}
     const _mvpMult = 1 + 0.01 * _mvpCarried;
-    // W845 — THE HUNGER: 2× souls + 1% extra relic luck when THIS hunt's boss
-    // was the hungered one during the week the hunt STARTED (claims can land
-    // after the Sunday flip; the week-aware pick keeps late claims honest).
-    let _hungered = false;
-    try {
-      const _hWk = _hungerWeekOfInstant(inst.starts_at) || weeklyHungerWeekKey();
-      _hungered = weeklyHungerBossIdFor(_hWk) === inst.boss_id;
-    } catch (_) {}
+    const _hungered = _hungerOwed(inst);   // W1612 — retired; a hunt begun before that keeps its double
     const _hungerMult = _hungered ? 2 : 1;
     const reward = Math.round((cfg.coopRewardSouls || 0) * _mvpMult * _hungerMult);
     // W1094 — an automatic hunt charges its entrance fee FROM the win (members and founders pay
@@ -78186,7 +77885,7 @@
     // W1201 — a boss with an MVP table (The Grinning God: 4% instead of 2%) hands it to its MVP, flat.
     let _mvpTable = null;
     try { const _src = BOSSES[cfg.dropSourceBoss || '']; if (_isMvp && _src && _src.mvpDropTable) _mvpTable = _src.mvpDropTable; } catch (_) {}
-    try { dropInfo = rollBossDrop(cfg.dropSourceBoss || 'the_steel_wolf', _mvpTable ? { source: 'coop', sourceName: cfg.name, dropTable: _mvpTable } : { source: 'coop', sourceName: cfg.name, luck: _mvpMult * (_hungered ? HUNGER_LUCK_MULT : 1) }); } catch (_) {}
+    try { dropInfo = rollBossDrop(cfg.dropSourceBoss || 'the_steel_wolf', _mvpTable ? { source: 'coop', sourceName: cfg.name, dropTable: _mvpTable } : { source: 'coop', sourceName: cfg.name, luck: _mvpMult * (_hungered ? 1.01 : 1) }); } catch (_) {}
     // W980 — the results screen names the MVP and the fed hunger; no toasts on top of it.
     try {
       announceKillAndDrop(
@@ -81215,50 +80914,12 @@
         cell.setAttribute('aria-label', label);
       });
       _renderSpecialGates(gateView);   // W691 — holiday + members raid gate states
-      try { _hungerHubPaint(gateView); } catch (_) {}   // W932 — the week's mark + its gate, before a door is picked
     }
     // W564 — keep the Dungeon-tab Pacts entry in sync when the gate view renders:
     // paint from cache immediately, then refresh from the live pact list.
     if (!questsGateExpanded) { try { _pactsEntryRender(); _coopRefreshBadge(); } catch (_) {} }
   }
   try { window.renderQuestsPanel = renderQuestsPanel; } catch (_) {}
-  // ── W932 — THE HUNGER points at its mark ────────────────────────────────
-  // The hub line names the week's boss AND its gate; the in-gate banner adds
-  // the hunt type; tapping either walks the hunter to the card (through the
-  // gate cell's own handler, so the lock rule and first-steps stamp still run).
-  function _hungerHubPaint(gateView) {
-    const el = gateView && gateView.querySelector('#hunger-hub'); if (!el) return;
-    const hm = _hungerMark();
-    if (!hm) { el.classList.add('hidden'); return; }
-    el.setAttribute('data-hunger-go', hm.id); el.setAttribute('data-hunger-rank', hm.rank);
-    el.setAttribute('aria-label', 'Go to ' + hm.name + ' in the ' + hm.rank + '-rank gate');
-    el.innerHTML = _hungerBannerInner(hm);
-    el.classList.remove('hidden');
-  }
-  function _hungerGo(bossId, rank) {
-    if (!bossId || !rank) return;
-    const scrollTo = function () {
-      const card = document.querySelector('[data-boss="' + bossId + '"], [data-coop-boss="' + bossId + '"]');
-      if (!card) return false;
-      try { card.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (_) { try { card.scrollIntoView(); } catch (_2) {} }
-      card.classList.add('bcard--hunger-flash');
-      setTimeout(function () { try { card.classList.remove('bcard--hunger-flash'); } catch (_) {} }, 1800);
-      return true;
-    };
-    try { _hapticTick('LIGHT'); } catch (_) {}
-    if (questsGateExpanded && currentDungeonRank === rank) { scrollTo(); return; }
-    const cell = document.querySelector('.gate-cell[data-gate-rank="' + rank + '"]');
-    if (!cell) return;
-    if (questsGateExpanded) { questsGateExpanded = false; renderQuestsPanel(); }   // back to the hub so the cell handler is the one path in
-    cell.click();   // locked → the cell's notice card; open → currentDungeonRank = rank + render
-    setTimeout(scrollTo, 120);
-  }
-  document.addEventListener('click', function (e) {
-    const t = e.target; if (!t || !t.closest) return;
-    const el = t.closest('[data-hunger-go]'); if (!el) return;
-    e.preventDefault();
-    _hungerGo(el.getAttribute('data-hunger-go'), el.getAttribute('data-hunger-rank'));
-  });
   // v3 Phase 1z.117 — test surfaces for the dungeon rank-filter
   // regression (renderBossesPanel called without a rank from boss
   // kill/streak paths dumping every boss into the active dungeon).
@@ -94087,7 +93748,6 @@
         try { _refreshInviteUrl(); } catch (_) {}
         try { _tryRedeemPendingInvite(); } catch (_) {}
         try { _claimInviteRewards(); } catch (_) {}
-        try { _refreshHungerOverride(); } catch (_) {}   // W845 — owner's hand-picked week, if any
       }, 6500);
     } catch (_) {}
     // ── v1.1.5 sleep auth upgrade-path ───────────────────────
@@ -94215,8 +93875,7 @@
     // on every habit toggle, but we paint here too so the card is
     // not stuck in 'is-loading' before the first habit interaction.
     try { setupStepsCard(); updateStepsCard(); } catch (_) {}
-    // v3 Phase 1z.134 — compact collapsible header on scroll.
-    try { setupCollapsibleHeader(); } catch (_) {}
+    _hungerRetire();   // W1612
 
     // v3 Phase 1z.164 — Guild Hall body class. v3 Phase 1z.279 —
     // duel-visibility body classes removed (Duels retired).

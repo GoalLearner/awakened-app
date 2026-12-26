@@ -30,24 +30,16 @@ const show = (page: Page, own: boolean, extra: Record<string, unknown> = {}) => 
 const quote = (page: Page) => page.locator('#pc-body .pcc-quote');
 const list = (page: Page) => page.locator('#dq-sheet-overlay');
 const saved = (page: Page) => page.evaluate(() => localStorage.getItem('hb_card_quote'));
-// The list as the app has it: what the header's own sheet shows, in order.
-const all = (page: Page) => page.evaluate(() => {
-  (window as any).__openQuotesSheet();
-  const out = [].map.call(document.querySelectorAll('#dq-sheet-overlay > div > div:last-child > div'), (d: any) => [d.children[0].textContent, d.children[1].textContent]) as string[][];
-  document.getElementById('dq-sheet-overlay')!.remove();
-  return out;
-});
 
 test.describe('W1362 -- choosing your quote', () => {
   test('Add a quote opens the list; a tap wears it, saves it and closes the list', async ({ page }) => {
     await boot(page); await show(page, true);
     await expect(quote(page)).toHaveText('Add a quote');
-    const quotes = await all(page);
-    expect(quotes.length).toBe(100);   // W1444 — owner 2026-12-03: "I want a 100 total quotes that people can select from"
+    const COUNT = 100;   // W1444 — owner 2026-12-03: "I want a 100 total quotes that people can select from"
     await quote(page).click();
     await expect(list(page)).toContainText('Choose a quote');
     const rows = list(page).locator('.dq-pick');
-    await expect(rows).toHaveCount(quotes.length + 1);                // every quote in the header's list, and No quote
+    await expect(rows).toHaveCount(COUNT + 1);                // every quote, and No quote
     await expect(rows.first()).toHaveText('No quote');
     await expect(rows.first()).toHaveAttribute('aria-pressed', 'true');
     await rows.filter({ hasText: 'The supreme art of war' }).click();
@@ -102,7 +94,6 @@ test.describe('W1362 -- choosing your quote', () => {
     }
     expect(new Set(seen).size).toBe(8);
     expect(firsts.size).toBeGreaterThan(2);
-    const before = await all(page); expect(await all(page)).toEqual(before);   // the header's own list keeps its order
   });
 
   test('every quote has its own number, and the first sixty are where they were', async ({ page }) => {
@@ -114,13 +105,10 @@ test.describe('W1362 -- choosing your quote', () => {
     }
   });
 
-  test('nothing can be typed, and the header list stays a list', async ({ page }) => {
+  test('nothing can be typed', async ({ page }) => {
     await boot(page); await show(page, true); await quote(page).click();
     await expect(list(page).locator('input, textarea, [contenteditable]')).toHaveCount(0);
     await list(page).locator('[aria-label="Close"]').click();
-    await page.evaluate(() => (window as any).__openQuotesSheet());
-    await expect(list(page)).toContainText('WORDS TO LIVE BY');
-    await expect(list(page).locator('.dq-pick')).toHaveCount(0);
   });
 });
 
@@ -141,7 +129,7 @@ test.describe('W1362 -- another hunter\u2019s quote', () => {
     test('every quote fits the card at ' + w + ' points', async ({ page }) => {
       await page.setViewportSize({ width: w, height: 800 });
       await boot(page);
-      const n = (await all(page)).length;
+      const n = 100;
       for (let i = 1; i <= n; i++) {
         await show(page, true, { cardQuoteId: 'q' + i });
         const r = await page.evaluate(() => {

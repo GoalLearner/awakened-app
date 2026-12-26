@@ -69,7 +69,9 @@
 ~Share card|Compartir tarjeta
 ~Needs this drop|Necesita este botín
 ~A new look|Nuevo aspecto
-~Status, Hunts and Your Hunts are redrawn in carved metal and stone. Your rank stays at the top, and the tabs are now at the bottom.|Estado, Cacerías y Tus cacerías tienen un nuevo diseño de metal y piedra. Tu rango queda siempre arriba y las pestañas ahora están abajo.
+~Status, Hunts, Co-op and Your Hunts are redrawn in carved metal and stone. Your rank stays at the top, and the tabs are now at the bottom.|Estado, Cacerías, Cooperativo y Tus cacerías tienen un nuevo diseño de metal y piedra. Tu rango queda siempre arriba y las pestañas ahora están abajo.
 ~Strength, Defense and Speed|Fuerza, Defensa y Velocidad
 ~1 hunt|1 cacería
 ~Step done. Claim +{0} souls|Paso completado. Reclama +{0} almas
+~{0} hunts live|{0} cacerías en curso
+~1 hunt live|1 cacería en curso

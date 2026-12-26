@@ -130,7 +130,9 @@
 ~Share card|Partager la carte
 ~Needs this drop|A besoin de ce butin
 ~A new look|Un nouveau look
-~Status, Hunts and Your Hunts are redrawn in carved metal and stone. Your rank stays at the top, and the tabs are now at the bottom.|Statut, Chasses et Tes chasses sont redessinés en métal et en pierre. Ton rang reste toujours en haut, et les onglets sont maintenant en bas.
+~Status, Hunts, Co-op and Your Hunts are redrawn in carved metal and stone. Your rank stays at the top, and the tabs are now at the bottom.|Statut, Chasses, Coop et Tes chasses sont redessinés en métal et en pierre. Ton rang reste toujours en haut, et les onglets sont maintenant en bas.
 ~Strength, Defense and Speed|Force, Défense et Vitesse
 ~1 hunt|1 chasse
 ~Step done. Claim +{0} souls|Étape terminée. Récupère +{0} âmes
+~{0} hunts live|{0} chasses en cours
+~1 hunt live|1 chasse en cours

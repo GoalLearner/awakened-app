@@ -134,7 +134,9 @@
 ~Share card|Karte teilen
 ~Needs this drop|Braucht diesen Drop
 ~A new look|Ein neuer Look
-~Status, Hunts and Your Hunts are redrawn in carved metal and stone. Your rank stays at the top, and the tabs are now at the bottom.|Status, Jagden und Deine Jagden sind neu gestaltet, in Metall und Stein. Dein Rang steht immer oben, und die Tabs sind jetzt unten.
+~Status, Hunts, Co-op and Your Hunts are redrawn in carved metal and stone. Your rank stays at the top, and the tabs are now at the bottom.|Status, Jagden, Koop und Deine Jagden sind neu gestaltet, in Metall und Stein. Dein Rang steht immer oben, und die Tabs sind jetzt unten.
 ~Strength, Defense and Speed|Stärke, Abwehr und Tempo
 ~1 hunt|1 Jagd
 ~Step done. Claim +{0} souls|Schritt geschafft. Hol dir +{0} Seelen
+~{0} hunts live|{0} Jagden live
+~1 hunt live|1 Jagd live

@@ -46,6 +46,6 @@ test.describe('No memberships for now (W1122)', () => {
       document.getElementById('members-hall-sheet')!.textContent,
     ].join(' '));
     expect(text).not.toMatch(/members/i);
-    expect(text).toContain('RAID');
+    expect(text).toContain('Raid');
   });
 });

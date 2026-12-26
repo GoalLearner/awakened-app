@@ -110,20 +110,6 @@ header.header--compact .aw-header__rune {
   overflow: hidden;
   transition: max-height 160ms ease, opacity 120ms ease, margin 160ms ease;
 }
-/* Daily quote — 1z.135 fix: `.daily-quote` carries min-height:58px
-   which was the entire root cause of the 1z.134 dead-zone bug.
-   Forcing min-height:0 lets max-height:0 actually collapse it. */
-header.header--compact #daily-quote {
-  max-height: 0;
-  min-height: 0 !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  border-top: 0 !important;
-  opacity: 0;
-  overflow: hidden;
-  display: block !important; /* override the source .daily-quote display:flex column so transition is predictable */
-  transition: max-height 160ms ease, opacity 120ms ease;
-}
 header.header--compact #status-pills {
   max-height: 0;
   min-height: 0 !important;
@@ -254,52 +240,6 @@ header.header--compact .steps-card__label-text {
 header.header--compact .steps-card__head {
   margin-bottom: 0 !important;
 }
-/* Manual collapse/expand chevron button (1z.135, restyled 1z.136).
-   Sibling control to #settings-btn — same 34px square frame so they
-   read as a matched pair in the top-right of .header-top. Brighter
-   violet border + soft glow so testers don't miss it. */
-.header-collapse-btn {
-  width: 34px;
-  height: 34px;
-  border-radius: 8px;
-  background: rgba(167,139,250,0.08);
-  border: 1px solid rgba(167,139,250,0.45);
-  color: #d4c4ff;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  padding: 0;
-  margin-left: 6px;
-  box-shadow: 0 0 8px rgba(167,139,250,0.18);
-  transition: background 120ms ease, border-color 120ms ease, transform 160ms ease, box-shadow 160ms ease;
-  -webkit-tap-highlight-color: transparent;
-}
-.header-collapse-btn:active {
-  background: rgba(167,139,250,0.22);
-  border-color: rgba(167,139,250,0.70);
-  box-shadow: 0 0 12px rgba(167,139,250,0.30);
-}
-.header-collapse-btn svg {
-  display: block;
-  width: 16px;
-  height: 16px;
-  transition: transform 160ms ease;
-}
-/* When compact, rotate the chevron 180° so its up/down meaning
-   stays intuitive without needing two icons. */
-header.header--compact .header-collapse-btn svg {
-  transform: rotate(180deg);
-}
-/* 44px-min tap target via expanded hit-area pseudo (the visible
-   button is 28px for aesthetics, but the pseudo extends the
-   tappable region). */
-.header-collapse-btn::before {
-  content: '';
-  position: absolute;
-  inset: -8px;
-}
-.header-collapse-btn { position: relative; }
 
 .header-top {
   display: flex;
@@ -9572,44 +9512,6 @@ footer {
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   FEATURE 2 — Daily Quote
-   ═══════════════════════════════════════════════════════════════ */
-
-.daily-quote {
-  /* v3 Phase 1q refinement — second small breathing-room bump on top
-     of the vertical-efficiency pass. ~6px more padding + 10px more
-     min-height so the quote feels intentionally centered, not pinned
-     against the tab bar. Still well below the pre-Phase-1o 76px
-     min-height that crowded out a full card row. */
-  padding: 10px 16px 9px;
-  font-size: 0.66rem;
-  font-style: italic;
-  color: var(--text-secondary);
-  text-align: center;
-  letter-spacing: 0.01em;
-  line-height: 1.45;
-  border-top: 1px solid var(--border);
-  opacity: 0.85;
-  transition: opacity 0.5s ease-in-out;
-  min-height: 58px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-}
-.daily-quote.hidden { display: none !important; }
-.daily-quote .dq-attr {
-  display: block;
-  font-style: normal;
-  font-size: 0.58rem;
-  color: var(--text-tertiary);
-  /* Small gap between quote and attribution so the two lines read as
-     a paired block rather than a single run. */
-  margin-top: 4px;
-  letter-spacing: 0.04em;
-}
-
-/* ═══════════════════════════════════════════════════════════════
    FEATURE 3 — Streak Danger Warning Banner
    ═══════════════════════════════════════════════════════════════ */
 
@@ -13297,36 +13199,11 @@ footer {
   border: 1px solid rgba(255, 255, 255, 0.12);
   background: radial-gradient(120% 90% at 50% 15%, rgba(24, 26, 46, 0.9), rgba(9, 10, 22, 0.96));
 }
-.gate-cell--special .gate-special-emblem { width: 24%; max-width: 40px; opacity: 0.92; }
-.gate-cell--special .gate-special-emblem svg { width: 100%; height: 100%; display: block; }
 .gate-special-pill {
   font-family: 'JetBrains Mono', ui-monospace, monospace;
   font-size: 9px; font-weight: 800; letter-spacing: 1.4px;
   padding: 3px 9px; border-radius: 999px; text-transform: uppercase;
 }
-/* Holiday — festive multi-light glow (stands in for christmas-lights art). */
-.gate-cell--holiday {
-  border-color: rgba(240, 90, 90, 0.4);
-  box-shadow: 0 0 22px rgba(240, 90, 90, 0.18), inset 0 0 30px rgba(46, 160, 90, 0.12);
-  background:
-    radial-gradient(60% 50% at 22% 18%, rgba(240, 90, 90, 0.22), transparent 70%),
-    radial-gradient(60% 50% at 78% 20%, rgba(52, 200, 120, 0.20), transparent 70%),
-    radial-gradient(70% 60% at 50% 92%, rgba(245, 184, 66, 0.20), transparent 72%),
-    radial-gradient(120% 90% at 50% 15%, rgba(20, 24, 40, 0.9), rgba(8, 12, 20, 0.96));
-}
-.gate-cell--holiday .gate-special-emblem { color: #ffd574; filter: drop-shadow(0 0 6px rgba(245, 184, 66, 0.6)); }
-.gate-cell--holiday .gate-special-pill { color: #ffe6a8; background: rgba(240, 90, 90, 0.16); border: 1px solid rgba(245, 184, 66, 0.4); }
-/* Members — gold/violet apex-raid glow. */
-.gate-cell--members {
-  border-color: rgba(245, 184, 66, 0.45);
-  box-shadow: 0 0 26px rgba(245, 184, 66, 0.16), inset 0 0 34px rgba(139, 92, 246, 0.14);
-  background:
-    radial-gradient(70% 60% at 50% 30%, rgba(139, 92, 246, 0.22), transparent 72%),
-    radial-gradient(80% 60% at 50% 100%, rgba(245, 184, 66, 0.20), transparent 70%),
-    radial-gradient(120% 90% at 50% 12%, rgba(20, 18, 40, 0.92), rgba(8, 8, 20, 0.97));
-}
-.gate-cell--members .gate-special-emblem { color: #ffd574; filter: drop-shadow(0 0 7px rgba(245, 184, 66, 0.65)); }
-.gate-cell--members .gate-special-pill { color: #160b26; background: linear-gradient(100deg, #a78bfa, #ffd574); border: 1px solid rgba(245, 184, 66, 0.6); }
 /* Special-gate CLOSED overlay — always shown while the gate is dormant. */
 .gate-cell--special .gate-special-closed {
   display: flex; opacity: 1;
@@ -13799,46 +13676,6 @@ footer {
 .bcard--preview:hover {
   filter: none;
   opacity: 1;
-}
-/* W845 — THE HUNGER chip: the week's hungered boss wears it top-right
-   (gold, hungry). The co-op variant drops below the CO-OP badge. */
-.bcard-hunger-label {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  z-index: 4;
-  font-size: 0.55rem;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  color: #f5b842;
-  background: rgba(245, 184, 66, 0.12);
-  border: 1px solid rgba(245, 184, 66, 0.4);
-  padding: 2px 6px;
-  border-radius: 4px;
-  text-transform: uppercase;
-  filter: drop-shadow(0 0 6px rgba(245, 184, 66, 0.35));
-}
-.bcard-hunger-label--coop { top: 30px; }
-/* W845 — the one-line System banner atop the dungeon card grid. */
-.hunger-banner {
-  grid-column: 1 / -1;
-  display: block;
-  font-size: 0.72rem;
-  color: var(--text-secondary, #b8b8d4);
-  background: rgba(245, 184, 66, 0.07);
-  border: 1px solid rgba(245, 184, 66, 0.22);
-  border-radius: 10px;
-  padding: 8px 12px;
-  margin: 0 0 4px;
-}
-.hunger-banner b { color: #f5b842; font-weight: 700; }
-.hunger-banner-kicker {
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 0.58rem;
-  font-weight: 800;
-  letter-spacing: 0.18em;
-  color: #f5b842;
-  margin-right: 8px;
 }
 .bcard-preview-label {
   position: absolute;
@@ -20925,14 +20762,6 @@ body.bro-locked { overflow: hidden; }
    card (was 16, briefly 4, now 6). Card sits close to the tab row
    without crowding it. */
 #profile-panel .status-content { padding: 6px 16px 10px; }
-
-/* 2. Daily quote — conservative trim (shared across tabs).
-   Restores a few pixels over 1z.13 so the quote feels intentionally
-   centered rather than thinned. */
-.daily-quote {
-  padding: 7px 16px 7px;
-  min-height: 48px;
-}
 
 /* 3. Hunter Profile banner — restored breathing. Sits between the
    1z.12 original (14/12) and the 1z.13 squeeze (9/8). */
@@ -33505,17 +33334,6 @@ button.pc-shard { cursor: pointer; font: inherit; -webkit-appearance: none; appe
 .board-last-new { margin-left: auto; flex: none; font-family: var(--b-mono); font-size: 8px; letter-spacing: 1px; color: var(--b-vio-lt); font-weight: 800; white-space: nowrap; }
 .board-last--none { color: var(--b-ink3); }
 
-/* ═══ W932 — THE HUNGER points at its mark: gate + hunt type, tappable ═══ */
-.hunger-banner--go { appearance: none; -webkit-appearance: none; width: 100%; text-align: left; font: inherit; font-size: 0.72rem; line-height: 1.4; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background .2s; }
-.hunger-banner--go:active { background: rgba(245, 184, 66, 0.14); }
-.hunger-banner--hub { margin: 0; }
-.hunger-banner--hub.hidden { display: none !important; }
-.hunger-where { display: flex; align-items: center; gap: 6px; margin-top: 7px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.6rem; font-weight: 800; letter-spacing: 0.14em; color: var(--text-secondary, #b8b8d4); }
-.hunger-rank { display: inline-flex; align-items: center; padding: 2px 7px; border-radius: 6px; border: 1px solid var(--rank-color, #a78bfa); color: var(--rank-color, #a78bfa); background: var(--rank-color-bg, rgba(139, 92, 246, 0.12)); }
-.hunger-kind { color: var(--text-secondary, #b8b8d4); }
-.hunger-where em { font-style: normal; color: #f5b842; margin-left: auto; white-space: nowrap; }
-.bcard--hunger-flash { outline: 2px solid #f5b842; outline-offset: 2px; box-shadow: 0 0 26px rgba(245, 184, 66, 0.5) !important; }
-
 /* ═══ W933 — THE WORLDGATE pulse: one line under the today strip, on every tab ═══ */
 .wg-pulse { display: flex; align-items: center; gap: 8px; width: 100%; margin: 0 0 10px; padding: 7px 11px; border-radius: 10px; border: 1px solid rgba(239, 68, 68, 0.28); background: linear-gradient(90deg, rgba(239, 68, 68, 0.08), rgba(139, 92, 246, 0.06)); color: var(--wg-ink); font-family: var(--wg-sans); text-align: left; cursor: pointer; -webkit-appearance: none; appearance: none; -webkit-tap-highlight-color: transparent; transition: background .2s; }
 .wg-pulse.hidden { display: none !important; }
@@ -38544,11 +38362,6 @@ button.pcc-quote { width: calc(100% - 40px); cursor: pointer; -webkit-appearance
 /* Numbers and headings: plain ink, no halo */
 .steps-card__rank, .metric-card-value--combat, .sc-am-word, .board-h2,
 .archive-rarity-header--ultra .pokedex-section-label, .archive-rarity-header--mythic .pokedex-section-label { text-shadow: none !important; }
-/* Co-op: the event gates keep their colour, lose the haze */
-.gate-cell--holiday { box-shadow: inset 0 0 0 1px rgba(240, 90, 90, 0.18) !important; }
-.gate-cell--members { box-shadow: inset 0 0 0 1px rgba(245, 184, 66, 0.18) !important; }
-.gate-cell--holiday .gate-special-emblem, .gate-cell--members .gate-special-emblem { filter: none !important; }
-
 /* ══ W1337 — VISUAL PASS 2 (owner 2026-11-26: "get started", then "You have my ok") — cards in cards, everyday glows ═════════════════════════
    Settings was a panel holding section cards holding more cards: the sections are the cards now, and the
    account's name and backup rows sit flat inside theirs. The Ascent's gold buttons and your portrait lose
@@ -40427,9 +40240,9 @@ html.v4 .header-right{display:flex;align-items:center;gap:3px}
 html.v4 :where(#app)>header .souls-badge,html.v4 :where(#app)>header.header--compact .souls-badge{height:30px;padding:0 4px!important;gap:4px!important;border:0;border-radius:6px;background:none;box-shadow:none;font:700 14px/1 var(--fg-s)}
 html.v4 .souls-badge .souls-balance{font:700 14px/1 var(--fg-s);letter-spacing:0;color:#ecc061}
 html.v4 .souls-badge .souls-icon{width:17px;height:17px}
-html.v4 .settings-btn,html.v4 .header-collapse-btn{position:relative;width:30px;height:30px;margin:0;border:0;border-radius:6px;background:none;box-shadow:none;opacity:1;color:#c9b48a}
-html.v4 .settings-btn::before,html.v4 .header-collapse-btn::before{content:"";position:absolute;inset:-7px -1px}
-html.v4 .settings-btn:active,html.v4 .header-collapse-btn:active{background:rgba(201,180,138,.14);box-shadow:none}
+html.v4 .settings-btn{position:relative;width:30px;height:30px;margin:0;border:0;border-radius:6px;background:none;box-shadow:none;opacity:1;color:#c9b48a}
+html.v4 .settings-btn::before{content:"";position:absolute;inset:-7px -1px}
+html.v4 .settings-btn:active{background:rgba(201,180,138,.14);box-shadow:none}
 html.v4 .aw-header__rune{display:none}
 /* three plaques */
 html.v4 :where(#app)>header .metric-strip{margin:0 0 2px!important;gap:4px!important}
@@ -40476,7 +40289,7 @@ html.v4 :where(#app)>header .wg-pulse{height:29px;margin:0;padding:0 11px;border
 html.v4 .wg-pulse-name{font:700 13px/1 var(--fg-c);letter-spacing:0;color:#f4efe4}
 html.v4 .wg-pulse-bar{height:7px;border-radius:4px}
 html.v4 .wg-pulse>:last-child{color:var(--fg-red)}
-html.v4 :where(#app)>header .status-pill-row,html.v4 :where(#app)>header .daily-quote{margin-top:6px}
+html.v4 :where(#app)>header .status-pill-row{margin-top:6px}
 /* ── the tab bar, at the foot of the screen ── */
 html.v4 .tab-bar{order:9;position:relative;z-index:9;border:0;border-top:1px solid #4a4030;background:linear-gradient(#0e1418,#0a0e12);padding:5px 4px max(4px,calc(var(--safe-bottom) - 8px))}
 html.v4 .tab-btn{min-height:52px;margin:0;padding:1px 0 0;gap:1px;border:0}
@@ -40885,3 +40698,53 @@ html.v4 #guild-bosses-sheet .guild-bosses-ledger{align-items:flex-start}html.v4 
 @media (max-width:359px){html.v4:is([lang=es],[lang=fr],[lang=de]) #guild-bosses-sheet :is(.guild-bosses-title,.ghh-name){font-size:13px;line-height:17px}html.v4:is([lang=es],[lang=fr],[lang=de]) #guild-bosses-sheet .guild-bosses-group--raid .guild-bosses-title{font-size:14.5px;line-height:18px}html.v4 #guild-bosses-sheet .guild-bosses-ledger-lbl{font-size:13px}html.v4 #guild-bosses-sheet :is(.guild-bosses-title,.ghh-name){font-size:14.5px;line-height:18px}html.v4 #guild-bosses-sheet .guild-bosses-row.guild-bosses-row--archive{gap:5px;padding-left:34%}html.v4 #guild-bosses-sheet .guild-bosses-capsule{min-width:44px;padding:0 6px}}
 @media (max-width:379px){html.v4:is([lang=es],[lang=fr],[lang=de]) #guild-bosses-sheet .guild-bosses-group--raid .guild-bosses-title{font-size:14.5px;line-height:19px}}
 html.v4 #lb-rank-sheet .lb-rank-leader-eyebrow{white-space:nowrap}
+
+/* ═══ W1612 — CO-OP in the forge look (owner's Midjourney picks, approved 2026-12-26: "Yes remove the hunger and build it"), and
+   "Ideally, I don't want to have to scroll up or down to see what I need to see on the co-op tab": the hub is exactly as tall
+   as the room the tab has, so the gates grow and shrink with the phone. ═══ */
+html.v4 :where(#app)>header .wg-pulse{height:33px;padding:0 6px 0 3px;gap:7px;border:solid;border-width:8px;border-radius:0;border-image:url(assets/forge/red.webp) 46 44/8px stretch;background:linear-gradient(90deg,#350a0f,#2c0a0e 60%,#26080c) padding-box}
+html.v4 .wg-pulse-live i{width:19px;height:21px;border-radius:0;background:url(assets/forge/gem-r.webp) 50%/contain no-repeat;box-shadow:none;animation:none;filter:drop-shadow(0 0 5px rgba(255,70,70,.7))}
+html.v4 .wg-pulse-live--down i{filter:grayscale(1) brightness(1.1)}
+html.v4 .wg-pulse-bar{height:9px;border:1px solid #140507;box-shadow:0 0 0 1px #6b4a35;background:#14080c}
+html.v4 #quests-panel:not(.hidden):has(>#quests-gate-view:not(.hidden)){display:flex;flex-direction:column}
+html.v4 #quests-gate-view{flex:1 0 290px;min-height:0;margin:0 14px;padding:2px 0 8px;gap:0}
+html.v4 #quests-gate-view.hidden{display:none}
+html.v4 .gate-grid{flex:2.05 1 0;min-height:0;max-height:348px;width:calc(100% - 16px);grid-template-rows:repeat(2,minmax(0,1fr));gap:7px;margin:0 auto}
+html.v4 .gate-cell{--f:url(assets/forge/frame-iron.webp);aspect-ratio:auto;min-height:0;min-width:0;border-radius:9px;background:#07090d}
+html.v4 .gate-cell[data-gate-rank="B"]{--f:url(assets/forge/frame-bronze.webp)}
+html.v4 .gate-cell:is([data-gate-rank="A"],[data-gate-special="holiday"]){--f:url(assets/forge/frame-silver.webp)}
+html.v4 .gate-cell::before{content:"";position:absolute;inset:0;z-index:1;border:solid transparent;border-width:13px 12px;border-image:var(--f) 78 84/20px 21.5px stretch;pointer-events:none}
+html.v4 .gate-cell:is([data-gate-rank="S"],[data-gate-special="members"])::before{border-image:url(assets/forge/frame-gold.webp) 177 177/34px 34px stretch}
+html.v4 .gate-cell-img{position:absolute;inset:5px;width:calc(100% - 10px);height:calc(100% - 10px);object-position:50% 40%;border-radius:5px}
+html.v4 :is(.gate-cell-rank-pill,.gate-special-pill){position:absolute;z-index:2;top:auto;right:auto;left:50%;bottom:-3px;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;width:auto;min-width:58px;height:28px;padding:0 3px;box-sizing:border-box;border:solid transparent;border-width:7px 8px;border-radius:0;border-image:url(assets/forge/plate.webp) 28 32 fill/7px 8px stretch;background:none;box-shadow:none;font:700 16px/14px var(--fg-c);letter-spacing:0;text-transform:none;white-space:nowrap}
+html.v4 .gate-cell-rank-pill{color:var(--rank-color);text-shadow:0 0 9px var(--rank-color-shadow),0 1px 2px #000}
+html.v4 .gate-cell--locked .gate-cell-lock-overlay{top:9px;bottom:26px;justify-content:center;gap:3px;padding:0 9px}
+html.v4 .gate-cell-lock-icon{font-size:20px}
+html.v4 .gate-cell-lock-label{font:600 13px/15px var(--fg-s);letter-spacing:0;text-transform:none;color:#e6decb;text-shadow:0 1px 3px #000,0 0 5px #000}
+html.v4 .gate-cell--cleared::after{right:9px;top:9px;bottom:auto}
+html.v4 .gate-grid-special{flex:.95 1 0;min-height:0;max-height:152px;width:calc(100% - 16px);max-width:600px;grid-template-rows:minmax(0,1fr);gap:7px;margin:7px auto 0}
+html.v4 .gate-cell--special{padding:0;border:0;overflow:visible}
+html.v4 .gate-special-emblem{position:absolute;inset:5px;border-radius:5px;background:url(assets/forge/holiday.webp) 50% 0/cover}
+html.v4 .gate-cell--members .gate-special-emblem{inset:6px;background-image:url(assets/forge/raid.webp)}
+html.v4 .gate-cell--special:not(.gate-cell--open) .gate-special-emblem{filter:brightness(.5) saturate(.7)}
+html.v4 .gate-special-pill{min-width:82px;padding:0 9px;color:#f0c469;text-shadow:0 1px 2px #000}
+html.v4 .gate-cell--members .gate-special-pill{bottom:0;height:24px;border:1px solid #ffe9a6;border-radius:4px;background:linear-gradient(#f0c964,#b07a22);box-shadow:0 1px 5px #000;color:#22170a;text-shadow:none}
+html.v4 .gate-cell--special .gate-special-closed{z-index:2;top:9px;bottom:27px;justify-content:center;padding:0 12px;background:none}
+html.v4 .gate-cell--special .gate-special-closed .gate-cell-lock-label{font:600 14px/17px var(--fg-s);letter-spacing:0;color:#f0e8d6}
+html.v4 .pacts-entry{flex:none;width:calc(100% - 16px);min-height:62px;margin:8px 8px 0;padding:0 6px;gap:10px;box-sizing:border-box;border:solid;border-width:11px 12px;border-radius:0;border-image:url(assets/forge/big.webp) 48 52 fill/11px 12px stretch;background:none;box-shadow:none;overflow:visible}
+html.v4 .pacts-entry::after{display:none}
+html.v4 .pacts-entry.pending{filter:drop-shadow(0 0 7px rgba(240,196,105,.5))}
+html.v4 .pe-title,html.v4 .pacts-entry.empty .pe-title{font:700 18px/21px var(--fg-c);letter-spacing:0;color:#eab54e}
+html.v4 .pe-txt{gap:2px}
+html.v4 .pe-standing,html.v4 .pacts-entry.empty .pe-standing{flex-wrap:wrap;gap:0 6px;font:500 14px/18px var(--fg-s);letter-spacing:0;color:var(--fg-quiet)}
+html.v4 .pe-standing b{font-weight:700;white-space:nowrap;color:#6fd8b4}
+html.v4 .pacts-entry.pending .pe-standing b{color:#f3c765}
+html.v4 .pe-chev{color:#eab54e}
+html.v4 .pe-ava,html.v4 .pacts-entry.live .pe-ava{border:1.5px solid #a98443;background:#0d131a;box-shadow:none;color:#eab54e}
+html.v4 .pe-summon{border:2px solid #8d7a55;background:#0d131a;box-shadow:none;color:#eab54e}
+@media (max-height:700px){
+  html.v4 .pacts-entry{min-height:44px;margin-top:6px;border-width:8px 10px}
+  html.v4 .pe-emblem{transform:scale(.8);margin:-8px -6px}
+  html.v4 .gate-cell-rank-pill,html.v4 .gate-special-pill{height:24px;font-size:14px}
+}
+@media (max-height:600px){html.v4 #quests-gate-view{flex-basis:246px}html.v4 .gate-cell-rank-pill,html.v4 .gate-special-pill{height:21px;font-size:13px}html.v4 .pacts-entry{min-height:36px}}

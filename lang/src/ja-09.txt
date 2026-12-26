@@ -111,7 +111,9 @@
 ~Share card|カードをシェア
 ~Needs this drop|このドロップが必要
 ~A new look|新しいデザイン
-~Status, Hunts and Your Hunts are redrawn in carved metal and stone. Your rank stays at the top, and the tabs are now at the bottom.|ステータス、討伐、「あなたの討伐」が、金属と石のデザインに一新。ランクはいつも上に表示され、タブは画面の下に移動した。
+~Status, Hunts, Co-op and Your Hunts are redrawn in carved metal and stone. Your rank stays at the top, and the tabs are now at the bottom.|ステータス、討伐、共闘、「あなたの討伐」が、金属と石のデザインに一新。ランクはいつも上に表示され、タブは画面の下に移動した。
 ~Strength, Defense and Speed|力・防御・速さ
 ~1 hunt|討伐1件
 ~Step done. Claim +{0} souls|ステップ達成。+{0}ソウルを受け取ろう
+~{0} hunts live|{0}件の討伐が進行中
+~1 hunt live|1件の討伐が進行中

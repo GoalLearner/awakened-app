@@ -165,7 +165,7 @@ test.describe('Automatic friend hunts (W1094)', () => {
     expect(fee.detail).toBe('The Coursing Dread');
     const win = log.find((e: any) => e.type === 'coop_kill' && e.ref_id === 'the_coursing_dread');
     expect(win).toBeTruthy();
-    expect([100, 200]).toContain(win.delta);   // 200 only if the Coursing Dread hungers this week
+    expect([100, 200]).toContain(win.delta);   // 200 only if the Coursing Dread was the Hunger's boss the week it began (W1612)
     expect(await page.evaluate(() => (window as any).__coopCalls.claim)).toEqual(['a-win']);
   });
 
