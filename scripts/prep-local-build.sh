@@ -124,6 +124,8 @@ for icon in souls-icon; do
   src="assets/icons/$icon.png"
   if [ -f "$src" ]; then cp "$src" "www/assets/icons/$icon.png"; fi
 done
+mkdir -p www/assets/forge   # W1605
+cp assets/forge/*.webp www/assets/forge/
 mkdir -p www/assets/items
 if compgen -G "assets/items/*.webp" > /dev/null; then   # W1192
   cp assets/items/*.webp www/assets/items/

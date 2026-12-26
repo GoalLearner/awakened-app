@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-title" content="Awakened">
   <meta name="theme-color" content="#0a0a0a">
   <!-- W1588 — the hunter's language. First, so the page is never seen in the wrong one. -->
-  <script src="lang/lang.js?v=14"></script>
+  <script src="lang/lang.js?v=15"></script>
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="icon-192.png">
   <title data-own>Awakened</title>
@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=JetBrains+Mono:wght@400;500;700;800&family=Grenze+Gotisch:wght@400..900&family=Chakra+Petch:wght@500;600;700&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Sofia+Sans:wght@400;500;600;700;800&family=Sofia+Sans+Condensed:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=1001">
+  <link rel="stylesheet" href="styles.css?v=1002">
   <!-- Preload tab-bar icons so they render instantly on first paint
        instead of pop-in. Above the fold, always visible — eager load. -->
   <link rel="preload" as="image" href="assets/tab-icons/tab-status.png">
@@ -211,6 +211,8 @@
   <div id="app">
     <header>
       <div class="header-top">
+        <!-- W1605 — the rank crest: a gem in the rank's colour with its letter on it (renderRank writes it) -->
+        <span id="rank-badge" class="rank-badge" data-rank="E">E</span>
         <h1 class="awakened-wordmark" data-own>Awakened</h1>
         <div class="header-right">
           <!-- W810 (ClaudeDesign Home Header · Vitals Row, Option B) — souls pill
@@ -221,7 +223,7 @@
             <img class="souls-icon" src="assets/icons/souls-icon.png" alt="" draggable="false" loading="lazy" decoding="async">
             <span id="souls-balance" class="souls-balance">0</span>
           </button>
-          <button id="settings-btn" class="settings-btn" aria-label="Settings">⚙️</button>
+          <button id="settings-btn" class="settings-btn" aria-label="Settings"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.9 2.9l-.1-.1a1.7 1.7 0 0 0-2.8 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.9l.1-.1A1.7 1.7 0 0 0 3 14H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.9-2.8l.1.1A1.7 1.7 0 0 0 10 3.1V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.9l-.1.1a1.7 1.7 0 0 0 1.2 2.8h.1a2 2 0 1 1 0 4H21a1.7 1.7 0 0 0-1.6 1z"/></svg></button>
           <!-- v3 Phase 1z.135 — manual compact header toggle. Replaces
                the 1z.134 scroll-triggered collapse per tester feedback.
                Chevron rotates 180° via CSS when header.header--compact
@@ -259,15 +261,14 @@
         <!-- Card 1: Rank — hosts the existing rank-* IDs -->
         <div class="metric-card metric-card--rank">
           <div class="metric-card-head">
-            <span class="metric-card-label">RANK</span>
+            <span class="metric-card-label">Rank</span>
             <span id="rank-class-sub" class="metric-card-reset">CIVILIAN</span>
           </div>
           <div class="metric-card-bar">
             <div id="rank-bar" class="rank-fill metric-card-bar-fill"></div>
           </div>
           <div class="metric-card-body">
-            <span id="rank-badge" class="rank-badge metric-card-value" data-rank="E">E</span>
-            <span id="rank-pts" class="metric-card-unit">0 pts</span>
+            <span id="rank-pts" class="metric-card-unit"><b>0</b> XP</span>
           </div>
           <div class="metric-card-sub">
             <span id="rank-next" class="rank-next">500 to D</span>
@@ -293,7 +294,7 @@
                       fill="none" stroke="#f5b842" stroke-width="0.9" stroke-linejoin="round"/>
                 <path d="M5 5 H9" stroke="#f5b842" stroke-width="0.7" stroke-linecap="round"/>
               </svg>
-              <span class="steps-card__label-text">WORLD RANK</span>
+              <span class="steps-card__label-text">World rank</span>
             </span>
             <span class="steps-card__chev" aria-hidden="true">›</span>
           </div>
@@ -320,7 +321,7 @@
         <div class="metric-card metric-card--spark metric-card--bosses"
              role="button" tabindex="0" aria-label="Open Kill Log">
           <div class="metric-card-head">
-            <span class="metric-card-label">BOSSES SLAIN</span>
+            <span class="metric-card-label">Bosses slain</span>
             <span class="metric-card-reset metric-card-reset--chev" aria-hidden="true">›</span>
           </div>
           <div class="metric-card-body metric-card-body--bosses">
@@ -2897,7 +2898,7 @@
   <script src="lib/rewardRive.js?v=12"></script>
   <script src="lib/battleCamera.js?v=1"></script>
   <script src="lib/battle3d.js?v=1"></script>
-  <script src="app.js?v=1983"></script>
+  <script src="app.js?v=1984"></script>
 
   <!-- Schedule picker sheet -->
   <div id="sched-overlay" class="sched-overlay hidden"></div>

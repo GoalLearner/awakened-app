@@ -40402,3 +40402,309 @@ html[lang=ja] .pkb-plate.duo.archi-locked .pkb2-bname::after { content: '固定�
 html[lang=ja] #lb-rank-sheet .lb-tap-tip { width: max-content; max-width: calc(100% - 32px); box-sizing: border-box; white-space: normal; }
 html[lang=ja] .ob4-title { word-break: keep-all; line-height: 1.25; }   /* a title breaks at its commas, not inside a word */
 html[lang=ja] .lb-tap-tip__ok { flex: none; white-space: nowrap; }
+
+/* ═══ W1605 — THE FORGE: the owner's Midjourney redesign (approved 2026-12-26). Carved metal, stone and leather, cut from
+   his pictures (assets/forge). The header and the tab bar on every tab; Status; Hunts; Your hunts. ═══ */
+html.v4{--fg-gold:#efbe5c;--fg-ink:#f6f0e2;--fg-quiet:#bdb7ab;--fg-tan:#bdb39d;--fg-vio:#c39bff;--fg-red:#ee7b6c;--fg-teal:#86dccb;--fg-line:#8d7a55;--fg-page:#0b1115;
+  --fg-s:'Sofia Sans',-apple-system,system-ui,sans-serif;--fg-c:'Cinzel',Georgia,serif}
+html.v4 body,html.v4 #app{background:var(--fg-page)}
+/* ── the header ── */
+html.v4 :where(#app)>header{padding:calc(12px + var(--safe-top)) 12px 43px;border:0;
+  background:url(assets/forge/ledge.webp) 50% 100%/100% 37px no-repeat,linear-gradient(#111921,#18212c 30%,#131b24);box-shadow:inset 0 0 26px #05080c,0 8px 14px rgba(0,0,0,.55)}
+html.v4 :where(#app)>header.header--compact{padding-top:calc(12px + var(--safe-top));padding-bottom:43px}
+html.v4 :where(#app)>header::after{content:"";position:absolute;left:0;right:0;top:100%;height:0;padding-top:4.19%;background:url(assets/forge/lips.webp) 0 0/100% 100% no-repeat;pointer-events:none}
+html.v4 .header-top{position:relative;height:40px;align-items:center;margin:0 0 2px;padding:0 2px 0 39px;border:solid;border-width:9px 11px;border-image:url(assets/forge/long.webp) 32 40 fill/9px 11px stretch}
+html.v4 .header-top .rank-badge{position:absolute;left:-17px;top:-19px;z-index:2;display:flex;align-items:center;justify-content:center;width:48px;height:57.6px;margin:0;padding:0 0 1px;border:0!important;border-radius:0!important;box-shadow:none!important;animation:none!important;
+  background:url(assets/forge/crest-e.webp) 50%/100% 100% no-repeat!important;filter:drop-shadow(0 3px 5px rgba(0,0,0,.6));font:800 19px/1 var(--fg-s);letter-spacing:-.02em;color:#f3e9d2!important;text-shadow:0 1px 0 #0009,0 0 5px #0008;cursor:pointer}
+html.v4 .header-top .rank-badge[data-rank="D"]{background-image:url(assets/forge/crest-d.webp)!important}
+html.v4 .header-top .rank-badge[data-rank="C"]{background-image:url(assets/forge/crest-c.webp)!important}
+html.v4 .header-top .rank-badge[data-rank="B"]{background-image:url(assets/forge/crest-b.webp)!important}
+html.v4 .header-top .rank-badge[data-rank="A"]{background-image:url(assets/forge/crest-a.webp)!important}
+html.v4 .header-top .rank-badge[data-rank="S"]{background-image:url(assets/forge/crest-s.webp)!important}
+html.v4 .header-top .rank-badge[data-rank="S+"]{background-image:url(assets/forge/crest-sp.webp)!important}
+html.v4 .awakened-wordmark{font-size:20px;font-weight:800!important;letter-spacing:.3px;color:#eab54e;-webkit-text-fill-color:#eab54e;filter:none;text-shadow:0 1px 3px #000a}
+html.v4 .header-right{display:flex;align-items:center;gap:3px}
+html.v4 :where(#app)>header .souls-badge,html.v4 :where(#app)>header.header--compact .souls-badge{height:30px;padding:0 4px!important;gap:4px!important;border:0;border-radius:6px;background:none;box-shadow:none;font:700 14px/1 var(--fg-s)}
+html.v4 .souls-badge .souls-balance{font:700 14px/1 var(--fg-s);letter-spacing:0;color:#ecc061}
+html.v4 .souls-badge .souls-icon{width:17px;height:17px}
+html.v4 .settings-btn,html.v4 .header-collapse-btn{position:relative;width:30px;height:30px;margin:0;border:0;border-radius:6px;background:none;box-shadow:none;opacity:1;color:#c9b48a}
+html.v4 .settings-btn::before,html.v4 .header-collapse-btn::before{content:"";position:absolute;inset:-7px -1px}
+html.v4 .settings-btn:active,html.v4 .header-collapse-btn:active{background:rgba(201,180,138,.14);box-shadow:none}
+html.v4 .aw-header__rune{display:none}
+/* three plaques */
+html.v4 :where(#app)>header .metric-strip{margin:0 0 2px!important;gap:4px!important}
+html.v4 :where(#app)>header .metric-card,html.v4 :where(#app)>header .metric-card.steps-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px!important;min-height:54px;padding:0!important;overflow:visible;border:solid;border-width:9px 10px;border-radius:0;border-color:transparent;border-image:url(assets/forge/plaque.webp) 30 34 fill/9px 10px stretch;background:none;box-shadow:none;text-align:center}
+html.v4 .metric-card-head,html.v4 .steps-card__head{display:flex;flex-wrap:wrap;justify-content:center;gap:0 5px;margin:0 -8px!important;max-width:calc(100% + 16px)}
+html.v4 :where(#app)>header .metric-card-label,html.v4 :where(#app)>header .steps-card__label{font:600 12px/16px var(--fg-s);letter-spacing:0;text-transform:none;color:var(--fg-tan);white-space:nowrap}
+html.v4 :where(#app)>header .steps-card__label-text,html.v4 :where(#app)>header.header--compact .steps-card__label-text{font-size:12px;color:var(--fg-tan)!important}
+html.v4 :where(#app)>header .steps-card__icon path{stroke:#e0b862!important}
+html.v4 .steps-card__chev,html.v4 .metric-card-reset--chev{display:none!important}
+html.v4 :where(#app)>header .metric-card-head,html.v4 :where(#app)>header .steps-card__head,html.v4 :where(#app)>header .steps-card__label{min-height:16px;line-height:16px;align-items:center}
+html.v4 .metric-card-body,html.v4 .steps-card__body{display:flex;flex-direction:column;align-items:center;gap:1px;min-height:0;white-space:nowrap}
+html.v4 .metric-card--rank .metric-card-unit{font:600 12px/20px var(--fg-s);letter-spacing:0;text-transform:uppercase;color:var(--fg-vio)}
+html.v4 .metric-card--rank .metric-card-unit b{font:700 19px/20px var(--fg-c);color:var(--fg-vio);margin-right:1px}
+html.v4 .steps-card__rankrow{align-items:baseline;gap:0}
+html.v4 .steps-card__hash,html.v4 .steps-card__rank,html.v4 .metric-card.steps-card .steps-card__rank{font:700 19px/20px var(--fg-c);color:var(--fg-gold);letter-spacing:0;text-shadow:none}
+html.v4 .steps-card__rankrow:not(.steps-card__rankrow--loading)::after,html.v4 .metric-card-value--combat::after{content:"›";margin-left:5px;font-weight:600}
+html.v4 .metric-card .metric-card-value--combat{font:700 19px/20px var(--fg-c);color:var(--fg-red);text-shadow:none}
+html.v4 .steps-card__empty{align-items:center;text-align:center;font:600 13px/20px var(--fg-s);letter-spacing:0;white-space:nowrap}
+html.v4 .steps-card__empty-title{color:var(--fg-gold)}
+html.v4 .steps-card__pulse{margin-left:6px}
+html.v4 .metric-card-reset{font:600 11px/14px var(--fg-s);letter-spacing:0;text-transform:none;color:#8f897c}
+html.v4 .metric-card .metric-card-sub,html.v4 .metric-card .rank-next{font:600 11.5px/14px var(--fg-s);letter-spacing:0;color:var(--fg-tan)}
+html.v4 .steps-card__totalrow{font:600 11.5px/14px var(--fg-s);letter-spacing:0;color:var(--fg-tan)}
+html.v4 .steps-card__total b{color:var(--fg-ink)}
+html.v4 :where(#app)>header:not(.header--compact) .metric-card{justify-content:flex-start}
+html.v4 :where(#app)>header .metric-card--rank .rank-next{display:block;font-size:10.5px;line-height:13px;white-space:normal;text-align:center}
+html.v4 .metric-card--rank .metric-card-sub{align-self:stretch;margin:0 -6px;overflow:visible;white-space:normal}
+html.v4 :where(#app)>header .metric-card--rank .metric-card-bar{position:absolute;left:-1px;right:-1px;bottom:-4px;height:3px;border-radius:2px;background:rgba(255,255,255,.08)}
+/* the day's line */
+html.v4 :where(#app)>header .xp-strip,html.v4 :where(#app)>header.header--compact .xp-strip{min-height:38px!important;margin:0 0 2px!important;padding:0 0 0 3px!important;gap:6px;border:solid;border-width:9px 11px;border-color:transparent;border-radius:0;border-image:url(assets/forge/long.webp) 32 40 fill/9px 11px stretch;background:none}
+html.v4 .xp-strip .today-strip-left{gap:0}
+html.v4 .xp-strip .today-strip-value,html.v4 .xp-strip .today-strip-target{font:700 17px/20px var(--fg-s);color:#f4efe4}
+html.v4 .xp-strip .today-strip-value{color:#a77cf5}
+html.v4 .xp-strip .today-strip-divider{margin:0 5px;font:500 15px/20px var(--fg-s);color:#6f6a60}
+html.v4 .xp-strip-lab,html.v4 .xp-strip-stk{font:500 14px/20px var(--fg-s);color:var(--fg-quiet)}
+html.v4 .xp-strip-chev{font:500 14px/20px var(--fg-s);color:var(--fg-quiet)}
+html.v4 .xp-strip-stk b{font:700 17px/20px var(--fg-s);color:#f4efe4;margin:0}
+html.v4 .wg-pulse-pct{font:700 13px/1 var(--fg-s);color:var(--fg-red)}
+html.v4 .xp-strip .today-strip-right{gap:9px}
+html.v4 :where(#app)>header .xp-strip-brief{width:27px;height:27px;margin:-4px -3px -4px 0;border:1px solid #a98443;border-radius:7px;background:#0d131a;color:#f0bd55}
+html.v4 :where(#app)>header .xp-strip-bar,html.v4 :where(#app)>header.header--compact .xp-strip-bar{left:2px;right:2px;bottom:-4px;height:2px}
+/* Team Battles */
+html.v4 :where(#app)>header .wg-pulse{height:29px;margin:0;padding:0 11px;border:1px solid #6b3350;border-radius:7px;background:linear-gradient(90deg,#241526,#2a1d3c 60%,#241526)}
+html.v4 .wg-pulse-name{font:700 13px/1 var(--fg-c);letter-spacing:0;color:#f4efe4}
+html.v4 .wg-pulse-bar{height:7px;border-radius:4px}
+html.v4 .wg-pulse>:last-child{color:var(--fg-red)}
+html.v4 :where(#app)>header .status-pill-row,html.v4 :where(#app)>header .daily-quote{margin-top:6px}
+/* ── the tab bar, at the foot of the screen ── */
+html.v4 .tab-bar{order:9;position:relative;z-index:9;border:0;border-top:1px solid #4a4030;background:linear-gradient(#0e1418,#0a0e12);padding:5px 4px max(4px,calc(var(--safe-bottom) - 8px))}
+html.v4 .tab-btn{min-height:52px;margin:0;padding:1px 0 0;gap:1px;border:0}
+html.v4 .tab-icon{width:33px;height:33px;opacity:.72;filter:saturate(.45) brightness(.85)}
+html.v4 .tab-btn.active .tab-icon{transform:none;filter:drop-shadow(0 0 8px #a45cff)}
+html.v4 .tab-label{font:600 11.5px/16px var(--fg-s);letter-spacing:0;color:#948e82}
+html.v4 .tab-btn.active .tab-label{font-weight:700;color:#c9a2ff}
+html.v4 .tab-badge{top:0;left:calc(50% + 9px);box-shadow:0 0 0 2px #0c1115}
+/* what a tab holds starts under the ledge's lips */
+html.v4 .tab-panel{padding-top:16px}
+/* ── Status ── */
+html.v4 #profile-panel{padding-top:0}
+html.v4 #profile-panel>.dd-card:not(.hidden),html.v4 #profile-panel>.fs-strip:not(.hidden){margin-top:22px}
+html.v4 #profile-panel .status-content{padding:0 0 16px}
+html.v4 .sc-card.sc-card--profile{display:flex;flex-direction:column;border:0;border-radius:0;background:none;box-shadow:none;overflow:visible;animation:none}
+html.v4 .sc-card--profile>.sc-portrait-frame{order:1}
+html.v4 .sc-card--profile>.sc-hero{order:2}
+html.v4 .sc-card--profile>.sc-origin-row{order:3}
+html.v4 .sc-card--profile>.sc-train{order:4}
+html.v4 .sc-card--profile>.sc-metrics{order:5}
+html.v4 .sc-card--profile>.sc-share-btn{order:6}
+html.v4 .sc-card.sc-card--profile .sc-portrait-frame{height:266px;min-height:0;border:0;overflow:visible;background:radial-gradient(60% 50% at 30% 58%,rgba(74,43,138,.42),transparent 75%),radial-gradient(90% 30% at 50% 76%,rgba(51,38,94,.5),transparent 78%)}
+html.v4 .sc-portrait-hex,html.v4 .sc-portrait-corner{display:none}
+html.v4 .sc-card.sc-card--profile .sc-portrait-row{display:flex;flex-direction:row;align-items:stretch;justify-content:space-between;height:100%;padding:3px 10px 0;gap:0}
+html.v4 .sc-card--profile .sc-portrait-row .sc-avatar-row.sc-hunter{position:relative;flex:0 0 47%;min-width:0;height:100%}
+html.v4 .sc-hunter-fig{width:100%;height:100%}
+html.v4 .sc-card.sc-card--profile .sc-portrait-row .sc-avatar{width:100%;height:100%;object-fit:contain;object-position:50% 100%;border:0;background:none}
+html.v4 .sc-hunter-g{object-position:50% 100%}
+html.v4 .sc-avatar-cue{right:0;bottom:26px;width:22px;height:22px;font-size:11px;color:#d9c391;background:#14121ee6;border-color:#8d7a5566}
+html.v4 .sc-card.sc-card--profile .sc-radar-wrap{flex:0 0 50%;min-width:0;padding:8px 0 0;align-items:center;justify-content:center}
+html.v4 .sc-card.sc-card--profile .sc-portrait-row .sc-radar-svg.sc-triad{width:100%;max-width:206px}
+.sc-triad .sc-tri-n{font:800 16px 'Sofia Sans',-apple-system,system-ui,sans-serif;fill:#fff;paint-order:stroke;stroke:#000a;stroke-width:2px}
+.sc-triad .sc-tri-n.max{font-size:11px;fill:#ffd772}
+.sc-triad .sc-tri-l{font:700 12.5px 'Cinzel',Georgia,serif;letter-spacing:.3px}
+html.v4 .sc-card.sc-card--profile .sc-hero{align-items:center;gap:10px;margin-top:-6px;padding:0 13px}
+html.v4 .sc-hero>.sc-rank-hero:not(.club-badge){display:none}
+html.v4 .sc-hero-nameline{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+html.v4 .sc-card--profile .sc-hero-name{min-width:0;max-width:100%;font:700 32px/38px var(--fg-c);letter-spacing:0;color:var(--fg-gold);text-shadow:0 2px 8px #000;overflow-wrap:anywhere}
+html.v4 .sc-card--profile .sc-hero-name.m{font-size:25px}
+html.v4 .sc-card--profile .sc-hero-name.s{font-size:21px;line-height:30px}
+html.v4 .sc-card--profile .sc-hero-name.xs{font-size:17px;line-height:26px}
+html.v4 .sc-title-chip{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:35px;margin:0 0 0 auto;padding:0 5px;border:solid;border-width:8px 9px;border-radius:0;border-color:transparent!important;border-image:url(assets/forge/plate.webp) 28 32 fill/8px 9px stretch;font:700 13px/19px var(--fg-c);letter-spacing:.6px;color:#f0c469}
+html.v4 .sc-card.sc-card--profile .sc-identity-strip{flex-wrap:wrap;margin-top:3px;gap:2px 0;font:600 14px/18px var(--fg-s);letter-spacing:0}
+html.v4 .sc-card--profile .sc-identity-rank,html.v4 .sc-card--profile .sc-identity-class .sc-hero-class-name{font-weight:600;letter-spacing:0;text-transform:none}
+html.v4 .sc-card--profile .sc-identity-rank[data-rank="S+"]{color:var(--fg-vio)}
+html.v4 .sc-card--profile .sc-identity-class.sc-hero-class{padding:6px 2px;font-size:14px;letter-spacing:0;text-shadow:none}
+html.v4 .sc-tap-cue{font-size:1em;color:inherit}
+html.v4 .sc-card--profile .sc-awakening-msg{font:500 14px/18px var(--fg-s);color:var(--fg-quiet)}
+html.v4 .sc-card--profile .shadow-strip{display:inline-block;width:auto;min-height:34px;margin:0 0 0 auto;padding:0 4px;border:solid;border-width:8px 9px;border-radius:0;border-color:transparent;border-image:url(assets/forge/plate.webp) 28 32 fill/8px 9px stretch;background:none;font:600 13px/18px var(--fg-s);letter-spacing:0;color:var(--fg-vio);white-space:nowrap}
+html.v4 .shadow-strip b{margin:0 1px 0 3px;font-size:15px;font-weight:700;color:#e4d3ff}
+/* the Arena */
+html.v4 .sc-card.sc-card--profile .sc-origin-row{padding:0 12px}
+html.v4 .sc-arena-merged{padding:0;border:0;border-radius:0;background:none;box-shadow:none}
+html.v4 .sc-am-head,html.v4 .sc-train-h{display:flex;align-items:center;justify-content:center;gap:12px;margin:7px 0 4px}
+html.v4 .sc-am-word,html.v4 .sc-train-h{font:700 13px/18px var(--fg-c);letter-spacing:2px;color:#d8b061;text-shadow:none}
+html.v4 .sc-am-rule{width:52px;background:var(--fg-line)}
+html.v4 .sc-train-h::before,html.v4 .sc-train-h::after{content:"";width:52px;height:1px;background:var(--fg-line)}
+html.v4 .sc-am-tiles{gap:6px}
+html.v4 .sc-am-tile{position:relative;padding:0;border:0;border-radius:0;background:none;box-shadow:none!important}
+html.v4 .sc-am-tile::before{content:"";display:block;height:86px;background:url(assets/forge/tower.webp) 50% 35%/cover}
+html.v4 .sc-am-tile--duel::before{background-image:url(assets/forge/gate.webp)}
+html.v4 .sc-am-tile--locked::before{filter:grayscale(.8) brightness(.6)}
+html.v4 .sc-am-plate{display:flex;align-items:flex-end;justify-content:space-between;gap:4px;min-height:62px;margin-top:2px;border:solid;border-width:11px 12px;border-image:url(assets/forge/big.webp) 48 52 fill/11px 12px stretch}
+html.v4 .sc-am-tower,html.v4 .sc-am-swords{display:none}
+html.v4 .sc-am-tile-top{flex:0 1 auto;min-width:0}
+html.v4 .sc-am-kick{font:600 12px/14px var(--fg-s);letter-spacing:0;text-transform:none;color:#c9bfa8;white-space:nowrap}
+html.v4 .sc-am-floor{margin:0;gap:1px}
+html.v4 .sc-am-floor b,html.v4 .sc-am-duel{margin:0;font:800 24px/25px var(--fg-c);color:var(--fg-ink)}
+html.v4 .sc-am-floor .of{font:600 13px/25px var(--fg-c);color:#9d978c}
+html.v4 .sc-am-foot{flex:none;margin:0 0 3px}
+html.v4 .sc-am-cta{font:700 13px/18px var(--fg-s);letter-spacing:0}
+html.v4 .sc-am-cta--gold{color:var(--fg-gold)}
+html.v4 .sc-am-cta--teal{color:var(--fg-teal)}
+html.v4 .sc-am-chev{width:6px;height:9px;margin-top:1px}
+html.v4 .sc-am-bh{position:absolute;left:8px;top:8px;z-index:1;margin:0;padding:3px 8px;font:700 12px/15px var(--fg-s);letter-spacing:0;background:rgba(40,8,12,.88)}
+/* training, the two counts, the share */
+html.v4 .sc-train{padding:0 12px}
+html.v4 .sc-train-seg.seg{height:52px;padding:0;border:solid;border-width:9px 11px;border-radius:0;border-image:url(assets/forge/long.webp) 32 40 fill/9px 11px stretch;background:none}
+html.v4 .sc-train-seg.seg::before{top:0;bottom:0;left:0;width:calc(100% / var(--seg-n));border:0;border-radius:0;background:#4b2f8f;box-shadow:inset 0 0 0 1px #a77cf5}
+html.v4 .sc-train-seg .seg-btn{height:34px;font:600 12.5px/1 var(--fg-c);letter-spacing:0;color:#a39c8e}
+html.v4 .sc-train-seg .seg-btn[aria-selected="true"]{color:#fff}
+html.v4 .sc-card.sc-card--profile .sc-metrics.sc-metrics--two{grid-template-columns:1fr 1fr!important;gap:6px;padding:5px 12px 0}
+html.v4 .sc-card.sc-card--profile .sc-metric.sc-metric--sigil{min-height:70px;padding:0;border:solid;border-width:11px 12px;border-radius:0;border-image:url(assets/forge/big.webp) 48 52 fill/11px 12px stretch;background:none}
+html.v4 .sc-card.sc-card--profile .sc-metric--sigil .sc-metric-val{font:700 23px/27px var(--fg-c);color:var(--fg-ink)}
+html.v4 .sc-card.sc-card--profile .sc-metric--sigil .sc-metric-lbl{margin:0;font:600 12px/17px var(--fg-s);letter-spacing:0;text-transform:none;color:var(--fg-tan)}
+html.v4 .sc-card--profile .sc-share-btn{width:auto;height:54px;margin:6px 12px 0;border:solid;border-width:9px 11px;border-radius:0;border-image:url(assets/forge/long.webp) 32 40 fill/9px 11px stretch;background:none;box-shadow:none;font:700 15px/1 var(--fg-c);letter-spacing:0;color:var(--fg-gold)}
+/* First steps, in the same metal */
+html.v4 #profile-panel>.fs-strip{margin:22px 12px 6px;padding:0 3px;border:solid;border-width:11px 12px;border-radius:0;border-image:url(assets/forge/big.webp) 48 52 fill/11px 12px stretch;background:none}
+html.v4 .fs-title{font:700 13px/20px var(--fg-c);letter-spacing:1.8px;color:#d8b061}
+html.v4 .fs-count{font:600 13px/20px var(--fg-s);color:var(--fg-tan)}
+html.v4 .fs-row{border-top-color:rgba(141,122,85,.28)}
+html.v4 .fs-label{font:600 15px/20px var(--fg-s);color:var(--fg-ink)}
+html.v4 .fs-sub{font:500 12.5px/16px var(--fg-s);color:var(--fg-tan)}
+html.v4 .fs-claimbtn{border:1px solid #ffe9a6;border-radius:4px;background:linear-gradient(#f7d674,#c9932c);color:#231603;font:700 13px/18px var(--fg-s);letter-spacing:0;box-shadow:none}
+html.v4 .fs-claimtag{font:600 12px/16px var(--fg-s);letter-spacing:0}
+/* ── Hunts ── */
+html.v4 .hl{--bg:var(--fg-page);--line:#2b313a;--ink:#fff;--quiet:#cfc8ba;--parch:#f0cf8a;--gold:#f5c65a;--sep:#141b22}
+html.v4 .hunt-board.hl{padding:0 12px 20px}
+/* the hunt under way */
+html.v4 .hunt-row{position:relative;gap:11px;min-height:76px;margin:0 8px 5px;padding:0 4px;border:solid;border-width:9px;border-radius:0;border-image:url(assets/forge/red.webp) 46 44/9px stretch;background:linear-gradient(90deg,#350a0f,#2c0a0e 60%,#26080c) padding-box;box-shadow:none}
+html.v4 .hunt-row-art{width:52px;height:52px;border:0;border-radius:7px;box-shadow:0 0 0 1px #a07a4a,0 0 12px rgba(0,0,0,.5)}
+html.v4 .hunt-row-main{gap:0}
+html.v4 .hunt-row-name{font:700 17px/20px var(--fg-c);letter-spacing:0;color:var(--fg-ink)}
+html.v4 .hunt-row-more{padding:0 6px;border-color:#9d8a76;border-radius:9px;background:none;font:700 12px/17px var(--fg-s);color:#d9d0c0}
+html.v4 .hunt-row-meta{font:600 13px/20px var(--fg-s);letter-spacing:0;color:#d9c3b8}
+html.v4 .hunt-row-bar{margin:4px 0;overflow:visible;background:#5a2b31}
+html.v4 .hunt-row-bar i{background:linear-gradient(#ff8c7a,#f0453f);box-shadow:0 0 9px rgba(255,59,48,.65)}
+html.v4 .hunt-row--won .hunt-row-bar i{background:linear-gradient(#ffe08a,#e2a62f);box-shadow:0 0 9px rgba(245,184,66,.6)}
+html.v4 .hunt-row-line{font:600 13px/16px var(--fg-s);letter-spacing:0;color:#f3b257}
+html.v4 #hunt-row.hunt-row--idle{height:auto;min-height:44px;margin:2px 12px 5px;gap:9px;padding:0 5px;border:solid;border-width:9px 11px;border-radius:0;border-image:url(assets/forge/long.webp) 32 40 fill/9px 11px stretch;background:none;box-shadow:none}
+html.v4 #hunt-row.hunt-row--idle .hunt-row-idle-text{font:500 14px/20px var(--fg-s);color:var(--fg-quiet)}
+html.v4 #hunt-row.hunt-row--idle .hunt-row-idle-text b{color:var(--fg-gold)}
+html.v4 #hunt-row .hunt-row-ic{width:20px;height:20px}
+/* Hunts | Ledger */
+html.v4 .hl-sw{gap:6px;margin:0 12px;box-shadow:none}
+html.v4 .hl-sw i{display:none}
+html.v4 .hl-sw button{position:relative;height:36px;border:solid;border-width:7px 9px;border-image:url(assets/forge/tab.webp) 34 40 fill/7px 9px stretch;font:700 15px/22px var(--fg-c)!important;color:#a59d8d!important}
+html.v4 .hl-sw button::after{content:"";position:absolute;inset:-11px -9px}
+html.v4 .hl-sw button[aria-selected="true"]{color:#fff!important;text-shadow:0 0 10px #b07cff;background:radial-gradient(70% 160% at 50% 120%,rgba(138,77,255,.69),rgba(91,47,176,.25) 60%,transparent) padding-box}
+html.v4 .hl-sw button[aria-selected="true"]::before{content:"";position:absolute;inset:-2px -4px;border-radius:3px;background:radial-gradient(70% 160% at 50% 120%,rgba(150,92,255,.62),rgba(91,47,176,.25) 60%,transparent);mix-blend-mode:screen;pointer-events:none}
+/* section heads */
+html.v4 .h5 .s5{height:26px;margin:2px 2px 0}
+html.v4 .h5 .s5>b{font:700 12.5px/17px var(--fg-c);letter-spacing:1.8px;text-transform:none;color:#d8b061}
+html.v4 .h5 .s5>i{background:linear-gradient(90deg,var(--fg-line),transparent)}
+html.v4 .h5 .s5-n{font:700 14px/1 var(--fg-s)}
+html.v4 .h5 .s5-all{height:26px;border:1px solid #ffe9a6!important;border-radius:4px;background:linear-gradient(#f7d674,#c9932c)!important;color:#231603!important;font:700 13px/1 var(--fg-s)!important;letter-spacing:0!important;text-transform:none!important}
+/* a road: its land, in a stone frame */
+html.v4 .h5 .r5l{gap:3px;margin:0 -5px}
+html.v4 .h5 .r5{min-height:110px;padding:11px 14px 14px;border-radius:0;background:none;box-shadow:none;overflow:visible}
+html.v4 .h5 .r5::after{content:"";position:absolute;z-index:-1;inset:0;border:solid;border-width:8px 9px;border-image:url(assets/forge/road.webp) 40 52/8px 10px stretch;pointer-events:none}
+html.v4 .h5 .r5-bg{inset:5px 6px;width:auto;border-radius:7px;-webkit-mask-image:none;mask-image:none;background:url(assets/forge/land-steps.webp) 50% 50%/cover;filter:brightness(1.3) saturate(1.1)}
+html.v4 .h5 .r5-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(5,8,12,.82),rgba(5,8,12,.5) 26%,transparent 48%)}
+html.v4 .h5 .r5-bg img{display:none}
+html.v4 .h5 .r5[data-hl-road="weeksteps"] .r5-bg{background-position:0 82%;background-size:145% auto}
+html.v4 .h5 .r5[data-hl-road="flights"] .r5-bg{background-image:url(assets/forge/land-flights.webp)}
+html.v4 .h5 .r5[data-hl-road="kcal"] .r5-bg,html.v4 .h5 .r5[data-hl-road="workout"] .r5-bg{background-image:url(assets/forge/land-kcal.webp)}
+html.v4 .h5 .r5[data-hl-road="sleep"] .r5-bg,html.v4 .h5 .r5[data-hl-road="nights"] .r5-bg{background-image:url(assets/forge/land-sleep.webp)}
+html.v4 .h5 .r5-glow{left:calc(14px + var(--gx));top:65px}
+html.v4 .h5 .r5-h{min-height:20px;padding:0 3px 0 4px}
+html.v4 .h5 .r5-v{gap:4px;font:500 13px/20px var(--fg-s);color:#cfc8ba;text-shadow:0 1px 3px #000}
+html.v4 .h5 .r5-v b{font:700 19px/20px var(--fg-s);color:#fff}
+html.v4 .h5 .r5-s{column-gap:6px;row-gap:0;font:500 13px/20px var(--fg-s);color:#cfc8ba;text-shadow:0 1px 3px #000}
+html.v4 .h5 .r5-s .hl-nm{font:700 14px/20px var(--fg-c);letter-spacing:0}
+html.v4 .h5 .r5-s b{font:700 13px/20px var(--fg-s)}
+html.v4 .h5 .r5-tk{margin-top:14px}
+html.v4 .h5 .r5-ln{top:calc(var(--s) / 2 - .75px);height:1.5px;background:rgba(185,166,122,.33)}
+html.v4 .h5 .r5-ah{top:calc(var(--s) / 2 - 1.5px);height:3px;background:radial-gradient(circle at 1.5px 1.5px,#fff 1.2px,transparent 1.6px) 0 0/7px 3px repeat-x;filter:drop-shadow(0 0 3px #b58cff);animation-name:r5-march7}
+html.v4 .h5 .r5-hd{width:13px;height:13px;margin:-6.5px 0 0 -6.5px;background:#fff;box-shadow:0 0 0 2px #a06bff,0 0 12px 4px #8b4dff}
+@keyframes r5-march7{to{background-position:7px 0}}
+/* a boss on the road */
+html.v4 .h5 .b5{filter:drop-shadow(0 2px 4px rgba(0,0,0,.8))}
+html.v4 .h5 .b5::before{background:url(assets/forge/ring-dull.webp) 3px 4px/var(--s) var(--s) no-repeat}
+html.v4 .h5 .b5.s-target::before,html.v4 .h5 .b5.s-ready::before{background:url(assets/forge/ring-gold.webp) 1px 2px/calc(var(--s) + 4px) calc(var(--s) + 4px) no-repeat}
+html.v4 .h5 .b5.s-target{filter:drop-shadow(0 0 6px rgba(255,200,60,.75))}
+html.v4 .h5 .b5-po{inset:3px;background:#14161c;box-shadow:none}
+html.v4 .h5 .b5.s-far .b5-po>img,html.v4 .h5 .b5.s-target .b5-po>img:not(.rv){filter:brightness(1.05)}
+html.v4 .h5 .b5-po>img.rv,html.v4 .h5 .b5-wl,html.v4 .h5 .b5-arc{display:none}
+html.v4 .h5 .b5.s-lock .b5-po>img{filter:grayscale(.75) brightness(.62)}
+html.v4 .h5 .b5.s-ready .b5-po{box-shadow:0 0 0 1px #ffe9a6,0 0 16px 4px rgba(255,200,60,.75)}
+html.v4 .h5 .b5-pl{bottom:-8px;gap:2px;height:17px;min-width:24px;justify-content:center;padding:0 3px;border:1px solid #8a7350;border-radius:3px;background:linear-gradient(#3a3129,#241e19);box-shadow:none;font:700 12px/15px var(--fg-s);letter-spacing:0;color:#efe6d2}
+html.v4 .h5 .b5.s-target .b5-pl,html.v4 .h5 .b5.s-ready .b5-pl{border-color:#ffe9a6;background:linear-gradient(#f7d674,#c9932c);box-shadow:none;color:#231603}
+html.v4 .h5 .b5.s-ready .b5-pl{background:linear-gradient(#fff0b0,#eab33c)}
+html.v4 .h5 .b5.s-won .b5-pl{color:var(--gold)}
+html.v4 .h5 .b5.s-won .b5-po>img{filter:grayscale(1) brightness(.5)}
+html.v4 .h5 .b5.s-won .b5-pl svg{display:none}
+html.v4 .h5 .r5.tight .b5-pl{min-width:0;padding:0 2px;font-size:10px}
+html.v4 .h5 .r5.pack .b5-pl{padding:0 1px;font-size:8.5px}
+html.v4 .h5 .b5-rk{right:-6px;top:-5px;min-width:16px;height:16px;border:1px solid #a58c5e;background:#14161c;box-shadow:none;font:700 10px/14px var(--fg-s);color:#ecd9ac}
+/* the longer hunts */
+html.v4 .h5 .hl-lr .b5.s-target{filter:drop-shadow(0 2px 4px rgba(0,0,0,.8))}
+html.v4 .h5 .hl-lr .b5.s-target::before{background:url(assets/forge/ring-dull.webp) 3px 4px/var(--s) var(--s) no-repeat}
+html.v4 .h5 .hl-lgw{padding-top:8px}
+html.v4 .hl-pn{margin:0 -4px;border:solid;border-width:11px 12px;border-radius:0;border-image:url(assets/forge/big.webp) 48 52 fill/11px 12px stretch;background:none}
+html.v4 .hl-tt{gap:12px;padding:2px 0 0}
+html.v4 .hl-tt::before,html.v4 .hl-tt::after{width:40px;background:var(--fg-line)}
+html.v4 .hl-tt b{font:700 12.5px/18px var(--fg-c);letter-spacing:1.8px;text-transform:none;color:#d8b061}
+html.v4 .h5 .hl-lr{padding:10px 4px!important}
+html.v4 .h5 .hl-ld{padding:0 4px 12px 56px}
+html.v4 .h5 .hl-lx .hl-nm{font:700 14px/18px var(--fg-c);letter-spacing:0}
+html.v4 .h5 .hl-l2 .hl-ct,html.v4 .hl .hl-xp{font-family:var(--fg-s);font-size:13px}
+/* ── Your hunts ── */
+html.v4 .hunt-list-sheet{position:relative;padding:0 0 calc(18px + var(--safe-bottom));border:0;border-radius:0;background:linear-gradient(#141c25,#0c1217 30%);max-height:82vh}
+html.v4 .hunt-list-sheet::before{content:"";display:block;position:sticky;top:0;z-index:3;height:30px;background:url(assets/forge/ledge.webp) 50%/100% 100%;box-shadow:0 6px 12px rgba(0,0,0,.66)}
+html.v4 .hunt-list-head{padding:9px 16px 0 18px;font:700 19px/26px var(--fg-c);letter-spacing:.6px;color:#eab54e}
+html.v4 .hunt-list-close{position:relative;width:30px;height:30px;padding:0;border:1px solid #6d5f45;border-radius:7px;background:#0d131a;color:#d9c391;font:500 15px/28px var(--fg-s)}
+html.v4 .hunt-list-close::after{content:"";position:absolute;inset:-7px}
+html.v4 .hunt-list-sheet .ah-status{width:calc(100% - 24px);min-height:44px;margin:7px 12px 6px;padding:0 5px;gap:8px;border:solid;border-width:9px 11px;border-radius:0;border-image:url(assets/forge/long.webp) 32 40 fill/9px 11px stretch;background:none;font:500 15px/20px var(--fg-s);color:var(--fg-quiet)}
+html.v4 .hunt-list-sheet .ah-status b{font-weight:700;color:#fff}
+html.v4 .hunt-list-sheet .ah-status .cta{font:700 14px/20px var(--fg-s);letter-spacing:0;text-transform:none}
+html.v4 .hunt-list-sheet .ah-status:not(.tgt):not(.warn) .cta{color:var(--fg-vio)}
+html.v4 .hunt-row--in-list{gap:0;min-height:75px;margin:0 6px 4px;padding:0 7px 0 0;background:linear-gradient(90deg,#1c0b10,#1a0c12 60%,#140a0f) padding-box}
+html.v4 .hunt-row--in-list .hunt-row-art{align-self:stretch;width:126px;height:auto;min-height:57px;margin:-4px -23px -4px -4px;object-position:50% 25%;border-radius:0;box-shadow:none;-webkit-mask-image:linear-gradient(90deg,#000 62%,transparent);mask-image:linear-gradient(90deg,#000 62%,transparent);position:relative;height:65px}
+html.v4 .hunt-row--in-list .hunt-row-main{position:relative;z-index:1}
+html.v4 .hunt-row--in-list .hunt-row-name{text-shadow:0 1px 4px #000,0 0 8px #000}
+html.v4 .hunt-row--in-list .hunt-row-meta{color:#c9b8ae}
+html.v4 .hunt-row--in-list .hunt-row-bar{background:#4a2a30}
+html.v4 .hunt-row--in-list .hunt-row-line{line-height:18px;text-shadow:0 1px 3px #000}
+html.v4 .hunt-row--in-list .hunt-row-main:has(.ah-tag){display:grid;grid-template-columns:minmax(0,1fr) auto}
+html.v4 .hunt-row--in-list .hunt-row-main:has(.ah-tag)>.hunt-row-top,html.v4 .hunt-row--in-list .hunt-row-main:has(.ah-tag)>.hunt-row-bar{grid-column:1/-1}
+html.v4 .hunt-row--in-list .ah-tag{align-self:center;height:18px;margin:0 0 0 6px;padding:0 6px;border-radius:4px;font:700 12px/16px var(--fg-s);letter-spacing:0;text-transform:none}
+html.v4 .hunt-row--in-list .ah-tag.theirs{color:#8ff0dc;background:#0d2a2a;border-color:#3f8f84}
+html.v4 .hunt-list-sheet .hunt-add{width:calc(100% - 24px);margin:4px 12px 6px;border-radius:4px}
+html.v4 .hunt-add-name{font:700 15px/20px var(--fg-c);letter-spacing:0}
+html.v4 .hunt-add-meta,html.v4 .hunt-add-line{font:600 13px/17px var(--fg-s);letter-spacing:0}
+/* small phones */
+@media (max-width:359px){
+  html.v4 .awakened-wordmark{font-size:17px}
+  html.v4 .hunt-board.hl{padding:0 10px 20px}
+  html.v4 .hl-sw{margin:0 10px}
+  html.v4 .h5 .r5{padding-left:12px;padding-right:12px}
+  html.v4 .h5 .r5-glow{left:calc(12px + var(--gx))}
+  html.v4 :where(#app)>header .metric-card-label,html.v4 :where(#app)>header .steps-card__label-text,html.v4 :where(#app)>header.header--compact .steps-card__label-text{font-size:11px}
+  html.v4 :where(#app)>header .steps-card__icon{display:none}
+  html.v4 .metric-card--rank .metric-card-unit b,html.v4 .metric-card .metric-card-value--combat,html.v4 .steps-card__hash,html.v4 .metric-card.steps-card .steps-card__rank{font-size:17px}
+  html.v4 .sc-train-seg .seg-btn{font:600 12px/1 var(--fg-s)}
+  html.v4 .h5 .s5{gap:6px}
+  html.v4 .h5 .s5>b{flex:0 1 auto;min-width:0;font-size:11.5px;letter-spacing:.6px}
+  html.v4 .h5 .s5-all{padding:0 8px!important;font-size:12px!important}
+  html.v4 .h5 .r5-s{min-width:0;font-size:12px}
+  html.v4 .h5 .r5-s .hl-nm{font-size:12.5px;white-space:normal}
+  html.v4 .sc-card.sc-card--profile .sc-portrait-frame{height:228px}
+  html.v4 .sc-am-floor b,html.v4 .sc-am-duel{font-size:21px}
+  html.v4 .tab-label{font-size:10.5px}
+  html.v4 .hunt-row--in-list .hunt-row-art{width:96px}
+}
+@media (max-height:700px){
+  html.v4 :where(#app)>header,html.v4 :where(#app)>header.header--compact{padding-top:calc(10px + var(--safe-top));padding-bottom:27px;background-size:100% 23px,auto}
+  html.v4 :where(#app)>header .metric-card,html.v4 :where(#app)>header .metric-card.steps-card{min-height:50px}
+  html.v4 .tab-btn{min-height:46px}
+  html.v4 .tab-icon{width:28px;height:28px}
+}

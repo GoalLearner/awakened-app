@@ -65,3 +65,9 @@
 ~Active calories|Calorías activas
 ~No steps yet this week.|Aún no hay pasos esta semana.
 ~Connect Apple Health to see your steps.|Conecta Apple Health para ver tus pasos.
+~Rank|Rango
+~Share card|Compartir tarjeta
+~Needs this drop|Necesita este botín
+~A new look|Nuevo aspecto
+~Status, Hunts and Your Hunts are redrawn in carved metal and stone. Your rank stays at the top, and the tabs are now at the bottom.|Estado, Cacerías y Tus cacerías tienen un nuevo diseño de metal y piedra. Tu rango queda siempre arriba y las pestañas ahora están abajo.
+~Strength, Defense and Speed|Fuerza, Defensa y Velocidad

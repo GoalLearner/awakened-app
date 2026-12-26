@@ -5577,7 +5577,7 @@ test.describe('AP · The hunt row (W951)', () => {
     await expect(page.locator('#dungeon-tease-pointer')).toHaveCount(0);   // the old banner is gone for good
     await expect(row.locator('.hunt-row-name')).toHaveText('The Steel Wolf');
     await expect(row.locator('.hunt-row-line')).toHaveText('1,100 / 2,000 steps');
-    await expect(row.locator('.hunt-row-meta')).toContainText('E-RANK');
+    await expect(row.locator('.hunt-row-meta')).toContainText('E-Rank');
     await expect(row.locator('.hunt-row-more')).toHaveCount(0);            // only one hunt: no count chip
     // The bar is the share walked, not a guess.
     const pct = await row.locator('.hunt-row-bar i').evaluate((el) => parseFloat((el as HTMLElement).style.width));
@@ -5836,8 +5836,8 @@ test.describe('AR \u00b7 A second hunt, one tap away (W953)', () => {
     const sheet = page.locator('#hunt-list-overlay');
     await expect(sheet).toBeVisible();
     const add = sheet.locator('.hunt-add');
-    await expect(add.locator('.hunt-add-name')).toHaveText('HUNT THE CAROUSER');
-    await expect(add.locator('.hunt-add-meta')).toHaveText('E-RANK');
+    await expect(add.locator('.hunt-add-name')).toHaveText('Hunt The Carouser');
+    await expect(add.locator('.hunt-add-meta')).toHaveText('E-Rank');
     await expect(add.locator('.hunt-add-line')).toHaveText('Climb 4+ verified flights today \u00b7 25 SOULS');
 
     await add.click();
@@ -8035,8 +8035,8 @@ test.describe('BT · Status tab interactive (W1020)', () => {
     await page.evaluate(() => document.getElementById('tab-profile')!.click());
     await expect(page.locator('#status-content .sc-hunter')).toHaveClass(/sc-hunter--risk/, { timeout: 6_000 });
     await expect(page.locator('#status-content .sc-hunter-g')).toHaveCount(2);
-    await expect(page.locator('#status-content .sc-title-chip')).toHaveText('DUELIST');
-    await expect(page.locator('#status-content .sc-share-btn[data-bkshare]')).toHaveText('SHARE CARD');
+    await expect(page.locator('#status-content .sc-title-chip')).toHaveText('Duelist');
+    await expect(page.locator('#status-content .sc-share-btn[data-bkshare]')).toHaveText('Share card');
     await expect(page.locator('#status-content [data-open-statuswindow], #status-content .sc-share-link')).toHaveCount(0);
     await expect(page.locator('#sc-avatar-img')).toHaveCount(1);
     // seal the day from the header: the flicker stops, the glow comes on

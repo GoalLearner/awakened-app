@@ -107,3 +107,9 @@
 ~Active calories|アクティブカロリー
 ~No steps yet this week.|今週の歩数はまだありません。
 ~Connect Apple Health to see your steps.|ヘルスケアに接続すると、歩数が見られます。
+~Rank|ランク
+~Share card|カードをシェア
+~Needs this drop|このドロップが必要
+~A new look|新しいデザイン
+~Status, Hunts and Your Hunts are redrawn in carved metal and stone. Your rank stays at the top, and the tabs are now at the bottom.|ステータス、討伐、「あなたの討伐」が、金属と石のデザインに一新。ランクはいつも上に表示され、タブは画面の下に移動した。
+~Strength, Defense and Speed|力・防御・速さ

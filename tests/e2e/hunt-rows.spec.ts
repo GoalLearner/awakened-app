@@ -62,7 +62,7 @@ test("Julius's screen: the ready one, and the running hunts under it, one tap fr
   expect(order).toBe('hunt-row-running');
   await expect(under(page).locator('.hunt-row-more')).toHaveText('+1');
   await under(page).dispatchEvent('click');
-  await expect(page.locator('#hunt-list-overlay')).toContainText('YOUR HUNTS');
+  await expect(page.locator('#hunt-list-overlay')).toContainText('Your hunts');
   await expect(page.locator('#hunt-list-overlay')).toContainText('The Furnace Knight');
   await expect(page.locator('#hunt-list-overlay')).toContainText('The Carouser');
   await page.locator('.hunt-list-close').dispatchEvent('click');
@@ -86,7 +86,7 @@ test('hunts running and nothing ready: the one row, as before', async ({ page })
   await expect(ready(page)).toHaveCount(0);
   await expect(under(page)).toHaveCount(0);
   await page.locator('#hunt-row').dispatchEvent('click');
-  await expect(page.locator('#hunt-list-overlay')).toContainText('YOUR HUNTS');
+  await expect(page.locator('#hunt-list-overlay')).toContainText('Your hunts');
 });
 test('once the ready one is gone, the running hunts take the row back', async ({ page }) => {
   await boot(page, { the_furnace_knight: { ...KNIGHT, ...running(), kill_count: 1 } }, 11_500);

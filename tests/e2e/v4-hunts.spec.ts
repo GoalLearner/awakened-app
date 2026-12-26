@@ -725,12 +725,12 @@ test.describe('Status and gear', () => {
     await boot(page, { ...NOBONUS, hb_stats: JSON.stringify({ STR: { pts: 6650 }, VIT: { pts: 0 }, INT: { pts: 1650 }, FOCUS: { pts: 825 }, WILL: { pts: 825 }, WLT: { pts: 825 } }), hb_class: 'STR' });
     await page.locator('#tab-profile').dispatchEvent('click');
     const r = page.locator('#sc-radar-wrap');
-    await expect(r).toContainText('STRENGTH'); await expect(r).toContainText('MAX');
-    await expect(r).toContainText('DEFENSE'); await expect(r).toContainText('Lv.10');   // (0 + 1,650) / 2 = 825
-    await expect(r).toContainText('SPEED');
+    await expect(r).toContainText('Strength'); await expect(r).toContainText('MAX');
+    await expect(r).toContainText('Defense'); await expect(r).toContainText('10');   // (0 + 1,650) / 2 = 825
+    await expect(r).toContainText('Speed');
     for (const gone of [/STR(?!ENGTH)/, 'VIT', 'FOCUS', 'WILL', 'WLT']) await expect(r).not.toContainText(gone);
     const tiles = page.locator('.sc-metrics--sigil').first();
-    await expect(tiles).toContainText('Day Streak'); await expect(tiles).toContainText('Days Active');
+    await expect(tiles).toContainText('Day streak'); await expect(tiles).toContainText('Days active');
     await expect(tiles).not.toContainText('Souls Bonus'); await expect(page.locator('.sc-metrics--three')).toHaveCount(0);
     await page.locator('.sc-train [data-train="defense"]').dispatchEvent('click');
     expect(await page.evaluate(() => (window as any).__v4.training())).toBe('defense');

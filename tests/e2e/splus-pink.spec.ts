@@ -58,8 +58,7 @@ test('W1351 — Status: the S+ rank badge and its bar are pink, not gold', async
   await page.evaluate(() => (document.querySelector('[data-tab="profile"]') as HTMLElement).click());
   await expect(page.locator('#rank-badge')).toHaveText('S+');
   await expect(page.locator('#rank-badge')).toHaveClass(/rank-s-plus/);
-  await expect.poll(() => colorOf(page, '#rank-badge')).toBe(PINK);   // the badge eases into its colour
-  await expect.poll(() => colorOf(page, '#rank-badge', 'border-top-color')).toBe(PINK);
+  await expect.poll(() => colorOf(page, '#rank-badge', 'background-image')).toContain('crest-sp.webp');   // W1605 — the S+ gem
   await expect(page.locator('#rank-bar')).toHaveClass(/splus-fill/);
   expect(await colorOf(page, '#rank-bar', 'background-image')).toContain(PINK);
   await page.locator('#rank-badge').scrollIntoViewIfNeeded();

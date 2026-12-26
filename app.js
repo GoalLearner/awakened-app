@@ -157,10 +157,10 @@
   // Single source of truth for the app's marketing version. Bump this
   // when shipping a new TestFlight / App Store build (and add the
   // matching WHATS_NEW entry below).
-  const APP_VERSION = '4.0.11';   // W1604: 4.0.11 was pulled from review unreleased, so 4.0.12's work ships as 4.0.11 (owner 2026-12-24 "v4.0.11 when done"). Was 4.0.12 (W1600, owner 2026-12-24 "Yes go ahead and build it in all languages"): the daily goal. 4.0.11 (W1582, owner 2026-12-22 "push it and build 804 when the tests pass"; 4.0.10 is live, its train closed). 4.0.10 (W1574, owner 2026-12-21 "Build it for now"; Apple approved 4.0.9 on 2026-12-21 and closed its train). 4.0.9 (W1565, owner 2026-12-20 "Build it this way"): the Outsiders, the floor backgrounds, the boss look drops. 4.0.9 (owner 2026-12-19 "Build when all of this is completed"): S-tier drops, Echo without the Arena, the first day. 4.0.8 (W1546, owner 2026-12-13 "Build it and push to TestFlight"; Apple approved 4.0.7 on 2026-12-13 and closed its train): floor 105, the Architect. 4.0.7 (W1525, Apple approved 4.0.6 on 2026-12-11 and closed its train). 4.0.6 (W1497, Apple approved 4.0.5 on 2026-12-08 and closed its train). 4.0.5 (W1490, owner 2026-12-07 "once all is done raise the version and build 761"): co-op plays like the Ascent (W1488), cheaper E-B relic upgrades (W1489), holiday bosses 2 XP (W1487); 4.0.4 was approved, its train closed. 4.0.4 (W1458, owner 2026-12-05 "yes do a test build"): the battle feel test build (4.0.3 was approved, its train closed). 4.0.3 (W1453, owner 2026-12-04 "add the star prompt"): Apple's star sheet in the iOS app. 4.0.2 (W1448, owner 2026-12-04 "Yes build" 727 as 4.0.2): floor 103 eased, the Collection Log counts all 75 relics. 4.0.1 (W1432): floor 103, Eternal Form, the Ascent's music on by default. 4.0 (owner 2026-12-01: "This will be a big change so I guess it will be the start of version 4.0"): habits off, the game runs on boss wins
+  const APP_VERSION = '4.0.12';   // W1605: above build 814 (labelled 4.0.12) in TestFlight; 4.0.11 was never released
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.11-w1604';   // 4.0.11
+  const APP_BUILD_TAG = '4.0.12-w1605';   // 4.0.11
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -10307,8 +10307,8 @@
     const n = Object.keys(s.extracted).length;
     if (!n) { host.classList.add('hidden'); host.innerHTML = ''; return; }
     const marching = _shadowActiveCount();
-    host.innerHTML = '<span class="shs-glyph" aria-hidden="true">◈</span> SHADOW ARMY · ' +
-      (s.dormant ? n + ' · KNEELING' : (marching === n ? n : marching + ' / ' + n) + ' · +' + _shPctText(_shadowPowerPct()) + '%') + ' ›';
+    host.innerHTML = '<span class="shs-l">Shadow Army</span> <b>' + (s.dormant || marching === n ? n : marching + ' / ' + n) + '</b> <span class="shs-p">' +
+      (s.dormant ? 'Kneeling' : '+' + _shPctText(_shadowPowerPct()) + '%') + ' ›</span>';
     host.classList.remove('hidden');
   }
   try {
@@ -19928,7 +19928,7 @@
     const dispFloor = finished ? _ascentBeyondNow() : floor;
     const summit = finished || dispFloor >= 91;
     const litColor = (dispFloor >= 40 || summit) ? '#f5b842' : '#c8c6d8';
-    const climbCta = summit ? 'SUMMIT' : 'CLIMB';
+    const climbCta = summit ? 'Summit' : 'Climb';
     const chev = function (stroke) {
       return '<svg class="sc-am-chev" width="9" height="13" viewBox="0 0 8 12" aria-hidden="true"><path d="M1.5 1l5 5-5 5" stroke="' + stroke + '" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     };
@@ -19943,16 +19943,15 @@
       }
     } catch (_) {}
     const climbTile =
-      '<button class="sc-am-tile sc-am-tile--climb" id="sc-arena-btn" type="button" aria-label="The Ascent - climb the tower">' +
-        '<span class="sc-am-tile-top">' +
+      '<button class="sc-am-tile sc-am-tile--climb" id="sc-arena-btn" type="button" aria-label="The Ascent - climb the tower">' + _bhChip +
+        '<span class="sc-am-plate"><span class="sc-am-tile-top">' +
           '<span class="sc-am-tower">' + _aoTowerHtml(Math.min(1, dispFloor / top), 24, 44, litColor, summit) + '</span>' +
           '<span class="sc-am-tx">' +
             '<span class="sc-am-kick sc-am-kick--gold">The Ascent</span>' +
             '<span class="sc-am-floor"><b>' + dispFloor + '</b><span class="of">/' + top + '</span></span>' +
           '</span>' +
         '</span>' +
-        _bhChip +
-        '<span class="sc-am-foot"><span class="sc-am-cta sc-am-cta--gold">' + climbCta + '</span>' + chev('#f5b842') + '</span>' +
+        '<span class="sc-am-foot"><span class="sc-am-cta sc-am-cta--gold">' + climbCta + '</span>' + chev('#efbe5c') + '</span></span>' +
       '</button>';
     // W1434 — owner 2026-12-03: "Instead of duel... let's change it to co-op tower where it's like the ascent tower but
     // co-op version of it". The Ranked PvP tile (sealed since W795) gives its place to the Co-op Tower: the Ascent's
@@ -19969,7 +19968,7 @@
     let ctOpen = false; try { ctOpen = COOP_TOWER_ON; } catch (_) {}   // W1434 — open: OPEN in teal, like the old FIGHT
     const coopTile =
       '<button class="sc-am-tile sc-am-tile--duel' + (ctOpen ? '' : ' sc-am-tile--locked') + '" id="sc-coop-btn" type="button" aria-label="' + (ctOpen ? 'Co-op Gates - fight bosses with a friend' : 'Co-op Gates - fight bosses with a friend. Sealed for now.') + '">' +
-        '<span class="sc-am-tile-top">' +
+        '<span class="sc-am-plate"><span class="sc-am-tile-top">' +
           towers +
           '<span class="sc-am-tx">' +
             '<span class="sc-am-kick sc-am-kick--teal">Co-op</span>' +
@@ -19977,13 +19976,13 @@
           '</span>' +
         '</span>' +
         (ctOpen
-          ? '<span class="sc-am-foot"><span class="sc-am-cta sc-am-cta--teal">OPEN</span>' + chev('#5eead4') + '</span>'
-          : '<span class="sc-am-foot"><span class="sc-am-cta sc-am-cta--locked">' + lockGlyph + 'SEALED</span></span>') +
+          ? '<span class="sc-am-foot"><span class="sc-am-cta sc-am-cta--teal">Open</span>' + chev('#86dccb') + '</span></span>'
+          : '<span class="sc-am-foot"><span class="sc-am-cta sc-am-cta--locked">' + lockGlyph + 'Sealed</span></span></span>') +
       '</button>';
     return '<div class="sc-arena-merged">' +
         '<div class="sc-am-head">' +
           '<span class="sc-am-rule sc-am-rule--l" aria-hidden="true"></span>' +
-          '<span class="sc-am-word">THE ARENA</span>' +
+          '<span class="sc-am-word">The Arena</span>' +
           '<span class="sc-am-rule sc-am-rule--r" aria-hidden="true"></span>' +
         '</div>' +
         '<div class="sc-am-tiles">' + climbTile + coopTile + '</div>' +
@@ -20867,6 +20866,7 @@
     ctx: null, music: null, sfx: null, buffers: {}, musicSrc: null, musicGain: null,
     missing: {}, status: {}, lastPlay: null, voices: 0, loaded: false, duckT: null, log: false,
     musicSlot: null, want: null,   // W248 — want: slot to auto-start once its buffer decodes (menu-music race)
+    left: true,   // W1605 — the Arena is not open: no song may start
     wantAlt: null, loading: {}, keep: null, cues: [],   // W1430 — wantAlt: what plays instead if `want` turns out absent; loading: fetches in flight; keep: the lazy themes the screen holds
     slots: ['battle_loop', 'boss_loop', 'victory_sting', 'defeat_sting', 'arena_menu',
             // W535 — The First Awakened (F100) two-phase boss music. Absent slots fall
@@ -21225,10 +21225,15 @@
   function _audFreeOnEnd(src, g) {
     try { src.addEventListener('ended', () => { try { src.disconnect(); } catch (_) {} try { if (g) g.disconnect(); } catch (_) {} try { src.buffer = null; } catch (_) {} }); } catch (_) {}
   }
+  // W1605 — owner 2026-12-26: "the music plays without entering the ascent tower. It will just play randomly". Leaving the
+  // Arena stopped the song but kept its name (_AUD.theme); after a trip to the background the first tap anywhere revived the
+  // sound (W1571), and the revive plays the theme again. Leaving forgets the theme now, and _AUD.left keeps every late start
+  // quiet too (a win theme 350 ms after the KO, a song that finished decoding on the way out) until the Arena opens again.
   function _audPlayMusic(slot, loop) {
     const c = _audCtx();
     if (!c) { _AUD.lastPlay = slot + ': no-ctx'; return; }
     if (!_audMusicOn()) { _AUD.lastPlay = slot + ': music-off'; return; }
+    if (_AUD.left) { _AUD.lastPlay = slot + ': left the Arena'; return; }   // W1605
     const buf = _AUD.buffers[slot];
     if (!buf) { _AUD.lastPlay = slot + ': no-buffer (' + (_AUD.status[slot] || 'still loading') + ')'; return; }
     _AUD.lastPlay = slot + ': started';
@@ -21253,6 +21258,7 @@
   // W248 — request a music slot: plays now if decoded, else defers to load-complete.
   function _audWantMusic(slot, alt) {
     if (_AUD.musicSrc && _AUD.musicSlot === slot) return;        // already playing it
+    if (_AUD.left) return;   // W1605
     if (_AUD_LAZY.has(slot)) { _audPlayLoop(slot, alt); return; }   // W1430
     if (_AUD.buffers[slot]) { _AUD.want = null; _audPlayMusic(slot, true); }
     else if (!_AUD.missing[slot]) { _AUD.want = slot; if (_AUD.loaded) _audEnsure([slot]); }   // W1534 — let go during a fight: decode it again
@@ -21281,6 +21287,7 @@
   }
   // W1430 — loop `slot`: now if decoded, else the moment it decodes; `alt` plays instead when the file is absent.
   function _audPlayLoop(slot, alt) {
+    if (_AUD.left) return;   // W1605
     _AUD.theme = [slot, alt || null, 0];   // W1549 — what the music button brings back
     if (_AUD.buffers[slot]) { _AUD.want = null; _AUD.wantAlt = null; _audPlayMusic(slot, true); return; }
     if (_AUD.missing[slot] || !_audMusicOn()) { _AUD.want = null; _AUD.wantAlt = null; if (!_audMusicOn()) _AUD.lastPlay = slot + ': music-off'; if (alt && alt !== slot && _audMusicOn()) _audPlayAlt(alt); return; }   // W1534 — the alt may have been shed
@@ -21385,6 +21392,7 @@
   // W1530 — a KO: the win or loss theme opens on its hit and loops under the result. Decoded at the KO (one of the two,
   // so a fight never holds both); `alt`, the old sting, plays once instead when the file is absent.
   function _audPlayOutcome(slot, alt) {
+    if (_AUD.left) return;   // W1605
     _AUD.theme = [slot, alt || null, 1];   // W1549
     if (slot && _AUD.buffers[slot]) { _AUD.want = null; _AUD.wantAlt = null; _audPlayMusic(slot, true); return; }
     if (!slot || _AUD.missing[slot] || !_audMusicOn()) { _AUD.want = null; _AUD.wantAlt = null; if (alt) _audPlayMusic(alt, false); return; }
@@ -21405,7 +21413,8 @@
   function _audKick() {
     if (!_audMusicOn()) return;
     _audKicks += 1;
-    try { const s = navigator.audioSession; if (s) { try { s.type = 'auto'; } catch (_) {} try { s.type = 'playback'; } catch (_) {} } } catch (_) {}
+    // W1605 — outside the Arena the wake is for the small sounds only: 'ambient' never pauses the hunter's own music
+    try { const s = navigator.audioSession; if (s) { if (_AUD.left) { try { s.type = 'ambient'; } catch (_) {} } else { try { s.type = 'auto'; } catch (_) {} try { s.type = 'playback'; } catch (_) {} } } } catch (_) {}
     try {
       if (!_audKickUrl) {
         const n = 4410, b = new ArrayBuffer(44 + n * 2), v = new DataView(b);
@@ -21427,14 +21436,17 @@
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'visible') { _audWokeAt = Date.now(); _audWokeClock = _AUD.ctx ? _AUD.ctx.currentTime : 0; }
     });
-    document.addEventListener('pointerdown', () => {
-      if (!_audWokeAt) return;
-      const c = _AUD.ctx, ms = Date.now() - _audWokeAt; _audWokeAt = 0;
-      if (!c || !_audMusicOn()) return;
-      const stuck = c.state !== 'running' || (!!_AUD.musicSrc && ms > 800 && c.currentTime - _audWokeClock < ms / 4000);
-      if (stuck) _audRevive(); else _audKick();
-    }, true);
+    document.addEventListener('pointerdown', () => { _audWoke(); }, true);
   } catch (_) {}
+  let _audKickDue = false;   // W1605 — woken outside the Arena: the next way in asks for the phone's sound properly
+  function _audWoke() {
+    if (!_audWokeAt) return;
+    const c = _AUD.ctx, ms = Date.now() - _audWokeAt; _audWokeAt = 0;
+    if (!c || !_audMusicOn()) return;
+    _audKickDue = _AUD.left;
+    const stuck = c.state !== 'running' || (!!_AUD.musicSrc && ms > 800 && c.currentTime - _audWokeClock < ms / 4000);
+    if (stuck) _audRevive(); else _audKick();
+  }
   function _audRevive() {
     if (!_audMusicOn()) return false;
     _audKick();   // W1571
@@ -26714,6 +26726,7 @@
     if (!ov) return;
     _ascTestBuild = testBuild ? _ascMakeTestBuild() : null;   // W1061 — only the owner's test door passes it
     if (testBuild) skipOpening = true;
+    _audEnter();   // W1605
     setupArena();
     _arClearTimers();
     // W248 — opening the Arena is a user gesture: unlock the context, start the
@@ -26744,6 +26757,11 @@
     try { openArena(true); } catch (_) { return; }   // true = skip the Ascent opening over the hub
     try { _pvpOpenLobby(); } catch (_) {}
   }
+  // W1605 — the two ways in (the tower, the co-op gates) let the music play; closeArena is the one way out
+  function _audEnter() {
+    _AUD.left = false;
+    if (_audKickDue) { _audKickDue = false; try { _audKick(); } catch (_) {} }
+  }
   function closeArena() {
     const ov = document.getElementById('arena-overlay');
     if (!ov) return;
@@ -26753,7 +26771,7 @@
     try { _ctTeardown(); } catch (_) {}    // W1434 — nor does a co-op room
     _arSess = null;
     _ascTestBuild = null;   // W1061 — leaving the Arena ends a test build
-    try { _AUD.want = null; _audStopMusic(0.25); _audSession(true); setTimeout(() => { try { _audRelease([]); } catch (_) {} }, 400); } catch (_) {}   // W243/W248 — music never outlives the Arena (W1430: nor do its decoded themes)
+    try { _AUD.left = true; _AUD.theme = null; _AUD.want = null; _AUD.wantAlt = null; _audStopMusic(0.25); _audSession(true); setTimeout(() => { try { _audRelease([]); } catch (_) {} }, 400); } catch (_) {}   // W243/W248 — music never outlives the Arena (W1430: nor do its decoded themes)
     try { window.FighterRive && FighterRive.releaseAll && FighterRive.releaseAll(); } catch (_) {}   // W1534 — nor do its rigs
     try { _audShed([]); _AUD_PVP.forEach((sl) => { if (!(sl === _AUD.musicSlot && _AUD.musicSrc)) delete _AUD.buffers[sl]; }); } catch (_) {}   // W1534 — nor the menu theme, the old loops and the duel stings (~75 MB); they decode again when asked for
     ov.classList.add('hidden');
@@ -27590,6 +27608,7 @@
     const ov = document.getElementById('arena-overlay');
     if (!ov) return;
     try { _ascTestBuild = null; } catch (_) {}
+    _audEnter();   // W1605
     setupArena();
     _ctWire(ov);
     _arClearTimers();
@@ -35924,7 +35943,7 @@
     if (document.getElementById('dev-panel')) { _devClose(); return; }
     var rows = [
       ['🎬  Unbind cinematic (F100)', function () { _devClose(); try { _faPlayUnbindCinematic(function () {}, function () {}); } catch (e) { _devToast(e); } }],
-      ['👑  The Ascension (F100 victory finale)', function () { _devClose(); try { if (_AUD.musicLoop) _audStopMusic(0.4); _audPlayMusic(_AUD.buffers['first_awakened_win'] ? 'first_awakened_win' : 'victory_sting', false); _arPlayAscension({ onHall: function () { try { showTab && showTab('status'); } catch (_) {} } }); } catch (e) { _devToast(e); } }],
+      ['👑  The Ascension (F100 victory finale)', function () { _devClose(); _AUD.left = false; try { if (_AUD.musicLoop) _audStopMusic(0.4); _audPlayMusic(_AUD.buffers['first_awakened_win'] ? 'first_awakened_win' : 'victory_sting', false); _arPlayAscension({ onHall: function () { try { showTab && showTab('status'); } catch (_) {} } }); } catch (e) { _devToast(e); } }],
       ['🐺  Boss-defeated celebration → review', function () { _devClose(); _devBossCeleb(); }],
       ['🎉  Perfect-day celebration', function () { _devClose(); try { triggerPerfectDayCelebration(7); } catch (e) { _devToast(e); } }],
       ['🗡️  Review pre-prompt: Boss', function () { _devClose(); _rmShow('boss', _rmSample('boss'), { preview: true }); }],
@@ -40052,9 +40071,11 @@
     // 103's new title name, and the Steps board's titles. Floor 104's only reward is the title pair (owner: no drop, no background).
     // W1604 — 4.0.11 (owner 2026-12-24: pulled from review before it was released, "v4.0.11 when done"): the daily goal and the week's
     // step graph (W1600-W1603, first numbered 4.0.12) lead, then the guides (W1579), the locked next rank and the tower's songs.
-    '4.0.11': {
-      subtitle: 'Set your own daily goal.',
+    // W1605 — 4.0.12: the owner's redesign leads; 4.0.11 never went out, so its lines ride here.
+    '4.0.12': {
+      subtitle: 'A new look.',
       items: [
+        { emoji: '', title: 'A new look', description: "Status, Hunts and Your Hunts are redrawn in carved metal and stone. Your rank stays at the top, and the tabs are now at the bottom." },
         { emoji: '', title: 'Your daily goal', description: "Pick your number of steps in Today’s Briefing or the Ledger. It stands on your Steps line as a flag, and reaching it pays 10 XP on top of the day's 100." },
         { emoji: '', title: 'Your steps, day by day', description: "The Ledger draws your steps for every week, and Today’s Briefing shows this one. The days you reached your goal are gold." },
         { emoji: '', title: 'Hunt beside a new hunter', description: "New hunters now start with an active partner and a co-op boss. Play most days and that partner could be you. You can turn it off in Auto Hunts." },
@@ -50297,7 +50318,7 @@
     let w = b ? b.clientWidth : 0;
     if (!w && b && b.parentNode) w = b.parentNode.clientWidth;
     if (!w) w = document.documentElement.clientWidth || 390;
-    return Math.max(140, w - (nw ? 24 : 32) - (nw ? 20 : 24));
+    return Math.max(140, w - (nw ? 34 : 42));   // W1605: the board's sides, less what the frame hangs out, plus the frame's own
   }
   // Where each boss stands: by its number, eased apart so no two plates touch; the last at the road's right end.
   function _h5Place(goals, W, s) {
@@ -50921,7 +50942,7 @@
           (it.nameHtml ? '<span class="hunt-row-name hunt-row-name--ppl">' + it.nameHtml + '</span>'   // W1243
             : '<span class="hunt-row-name">' + esc(it.name || '') + '</span>') +
           (extraCount ? '<span class="hunt-row-more">+' + extraCount + '</span>' : '') +
-          '<span class="hunt-row-meta">' + esc((it.rank ? (it.rank === 'H' ? 'HOLIDAY' : it.rank + '-RANK') : '') + (remain ? ' · ' + remain : '')) + ' ›</span>' +
+          '<span class="hunt-row-meta">' + esc((it.rank ? (it.rank === 'H' ? 'Holiday' : it.rank + '-Rank') : '') + (remain ? ' · ' + remain : '')) + ' ›</span>' +
         '</span>' +
         '<span class="hunt-row-bar"><i style="width:' + Math.round(Math.max(2, Math.min(100, (it.pct || 0) * 100))) + '%"></i></span>' +
         '<span class="hunt-row-line">' + esc(it.line || '') + '</span>' +
@@ -51465,8 +51486,8 @@
         '<img class="hunt-add-art" src="' + esc(offer.art || '') + '" alt="" aria-hidden="true" decoding="async">' +
         '<span class="hunt-add-main">' +
           '<span class="hunt-add-top">' +
-            '<span class="hunt-add-name">HUNT ' + esc(String(offer.name || '').toUpperCase()) + '</span>' +
-            '<span class="hunt-add-meta">' + esc(offer.rank ? offer.rank + '-RANK' : '') + '</span>' +
+            '<span class="hunt-add-name">Hunt ' + esc(String(offer.name || '')) + '</span>' +
+            '<span class="hunt-add-meta">' + esc(offer.rank ? offer.rank + '-Rank' : '') + '</span>' +
           '</span>' +
           '<span class="hunt-add-line">' + esc(offer.cond) + ' · ' + esc(offer.price) + '</span>' +
         '</span>' +
@@ -51485,7 +51506,7 @@
     ov.className = 'hunt-list-overlay';
     ov.innerHTML =
       '<div class="hunt-list-sheet" role="dialog" aria-modal="true" aria-label="Your hunts">' +
-        '<div class="hunt-list-head"><span>YOUR HUNTS</span><button type="button" class="hunt-list-close" aria-label="Close">✕</button></div>' +
+        '<div class="hunt-list-head"><span>Your hunts</span><button type="button" class="hunt-list-close" aria-label="Close">✕</button></div>' +
         _ahStatusRowHtml() +   // W1269 — Auto Hunts, way in A: the setting, and the way to the manager
         items.map(function (it, i) {
           return '<div class="hunt-row hunt-row--in-list' + (it.defeated ? ' hunt-row--won' : '') + '" role="button" tabindex="0" data-hunt-i="' + i + '">' +
@@ -51972,8 +51993,7 @@
       if (!rs.length) return '';
       const me = String(_coopMyId() || '');
       if (me && rs.indexOf(me) !== -1) return '<span class="ah-tag mine">' + _ahIc('ret', 10) + 'Your target</span>';
-      const o = (_coopView(inst).others || []).find(function (p) { return p && rs.indexOf(String(p.user_id)) !== -1; });
-      return '<span class="ah-tag theirs">' + esc(o && o.alias ? _coopAlias(o.alias) : 'Your partner') + ' needs this drop</span>';
+      return '<span class="ah-tag theirs">Needs this drop</span>';
     } catch (_) { return ''; }
   }
   try { window.__autoHunts = { open: _ahOpen, close: _ahClose, state: _ahState, load: _ahLoad, plan: _ahPlan, status: _ahStatus, list: function () { _openHuntList(); }, setCoop: function (l) { _huntCoop.list = l; } }; } catch (_) {}
@@ -52330,7 +52350,7 @@
     badge.textContent = rank.id;
     badge.setAttribute('data-rank', rank.id); // drives per-rank color via CSS vars
     label.textContent = rank.label;
-    pts.textContent   = totalPoints + ' XP';
+    pts.innerHTML     = '<b>' + Number(totalPoints || 0).toLocaleString('en-US') + '</b> XP';
 
     const isSPlus = rank.id === 'S+';
     badge.className = 'rank-badge' + (isSPlus ? ' rank-s-plus' : '');
@@ -52997,6 +53017,8 @@
     if (btn && btn.getAttribute('data-train')) { const on = btn.getAttribute('data-train') === id; btn.textContent = on ? 'Training ' + btn.getAttribute('data-name') : 'Train ' + btn.getAttribute('data-name'); btn.classList.toggle('is-on', on); }
     try { _hapticTick('LIGHT'); } catch (_) {}
   });
+  // W1605 — a long name is set smaller, never cut off
+  function _scNameSize() { const n = Array.from(String(_dn(playerName) || 'Hunter')).length; return n > 14 ? ' xs' : n > 11 ? ' s' : n > 8 ? ' m' : ''; }
   function renderStatus() {
     const rank       = getRank(totalPoints);
     const isSPlus    = rank.id === 'S+';
@@ -53076,12 +53098,14 @@
           })() +
           '<div class="sc-hero-info">' +
             '<div class="sc-hero-nameline">' +
-              '<span class="sc-hero-name" id="sc-name-val">' + esc(_dn(playerName) || 'Hunter') + _crownForMe() + '</span>' +   // W972 · W1092 lowercase
+              '<span class="sc-hero-name' + _scNameSize() + '" id="sc-name-val">' + esc(_dn(playerName) || 'Hunter') + _crownForMe() + '</span>' +   // W972 · W1092 lowercase
               // v3 Phase 1j — hunter name is claim-once. Render the
               // edit pencil only for users who haven't claimed yet.
               (localStorage.getItem('hb_hunter_name_claimed') === '1'
                 ? ''
                 : '<button class="sc-edit-btn" id="sc-name-edit" aria-label="Edit name">✎</button>') +
+              // W1020 — the equipped Arena title, as a plate beside the name (nothing when no title is equipped)
+              (function () { let t = null, burn = false, gem = ''; try { const eq = getEquippedArenaTitle(); t = eq && eq.name; burn = !!eq && _titleBurns(eq.id, _titleInkLocal().id); if (eq && eq.id === 'beyond_architect') gem = '<i class="ttl-tower" aria-hidden="true"></i>'; } catch (_) {} return t ? '<span class="sc-title-chip' + (burn ? ' sc-title-chip--fire' : '') + '">' + gem + (burn ? '<span class="ttl-fire">' + esc(t) + '</span>' : esc(t)) + '</span>' : ''; })() +   // W1348
             '</div>' +
             // Inline stat strip — carries .sc-hero-class + data-class-key
             // on the class segment so the existing class-detail delegated
@@ -53092,15 +53116,15 @@
             // total-XP value still appears in the bottom "85
             // TOTAL XP" stat cell so the number isn't lost.
             '<div class="sc-identity-strip">' +
-              '<span class="sc-identity-rank" data-rank="' + esc(rank.id) + '">' + esc(rank.id) + ' RANK' +
+              '<span class="sc-identity-rank" data-rank="' + esc(rank.id) + '">' + esc(rank.id) + ' Rank' +
                 (scPrestige > 0 ? ' ' + prestigeStars(scPrestige) : '') + '</span>' +
               '<span class="sc-identity-sep">·</span>' +
               '<span class="sc-identity-class sc-hero-class" style="color:' + cls.color + '" data-class-key="' + esc(currentClass) + '" role="button" tabindex="0" aria-label="Class details">' +
-                '<span class="sc-hero-class-name">' + esc((cls.name || '').toUpperCase()) + '</span>' +
+                '<span class="sc-hero-class-name">' + esc(cls.name || '') + '</span>' +
                 '<span class="sc-tap-cue" aria-hidden="true">›</span>' +   // W490 — tappability cue (class details)
               '</span>' +
-              // W1020 — the equipped Arena title, as a chip (nothing when no title is equipped)
-              (function () { let t = null, burn = false; try { const eq = getEquippedArenaTitle(); t = eq && eq.name; burn = !!eq && _titleBurns(eq.id, _titleInkLocal().id); } catch (_) {} return t ? '<span class="sc-title-chip' + (burn ? ' sc-title-chip--fire' : '') + '">' + (burn ? '<span class="ttl-fire">' + esc(String(t).toUpperCase()) + '</span>' : esc(String(t).toUpperCase())) + '</span>' : ''; })() +   // W1348
+              // W1605 — the Shadow Army plate at the row's end (renderShadowStrip fills it; hidden until the first shadow)
+              '<button type="button" id="shadow-strip" class="shadow-strip hidden" data-open-shadows aria-label="Open your Shadow Army"></button>' +
             '</div>' +
             // W1119 — the class flavor line is gone (owner 2026-10-31); only a Civilian keeps it,
             // because it says how to awaken a class. The Shadow Army strip took the space.
@@ -53119,8 +53143,6 @@
         // tiles (gold climb / teal duel). Same #sc-arena-btn / #sc-pvp-btn ids →
         // existing delegated handlers unchanged. (_scClimbStripHtml retired.)
         '<div class="sc-origin-row">' +
-          // W1119 — SHADOW ARMY strip, filled by renderShadowStrip (hidden until the first shadow).
-          '<button type="button" id="shadow-strip" class="shadow-strip hidden" data-open-shadows aria-label="Open your Shadow Army"></button>' +
           _scArenaMergedHtml() +
         '</div>' +
         // Portrait frame — avatar + radar inside one bounded gold-cornered
@@ -53176,8 +53198,8 @@
         // count (owner: "less is more"). Reduction means reduction — not relocated.
         (HABITS_ON ? '' : _trainingHtml()) +   // 4.0
         (v4Streak ? '<div class="sc-metrics sc-metrics--sigil sc-metrics--two">' +
-          '<div class="sc-metric sc-metric--sigil"><span class="sc-metric-val">' + v4Streak.count.toLocaleString('en-US') + '</span><span class="sc-metric-lbl">Day Streak</span></div>' +
-          '<div class="sc-metric sc-metric--sigil"><span class="sc-metric-val">' + (daysActive || 0).toLocaleString('en-US') + '</span><span class="sc-metric-lbl">Days Active</span></div>' +
+          '<div class="sc-metric sc-metric--sigil"><span class="sc-metric-val">' + v4Streak.count.toLocaleString('en-US') + '</span><span class="sc-metric-lbl">Day streak</span></div>' +
+          '<div class="sc-metric sc-metric--sigil"><span class="sc-metric-val">' + (daysActive || 0).toLocaleString('en-US') + '</span><span class="sc-metric-lbl">Days active</span></div>' +
         '</div>' :
         '<div class="sc-metrics sc-metrics--sigil sc-metrics--two">' +
           // W822 (Train 2, L2) — the All-Streaks sheet's only opener died in
@@ -53196,7 +53218,7 @@
         '</div>') +
         // W1020 — one SHARE CARD button (the design's gold button). The STATUS WINDOW button left
         // the Status tab (owner 2026-10-01: "Share only").
-        '<button type="button" class="sc-share-btn" data-bkshare data-bk-source="profile">' + _bksShareIconSvg() + 'SHARE CARD</button>' +
+        '<button type="button" class="sc-share-btn" data-bkshare data-bk-source="profile">' + _bksShareIconSvg() + 'Share card</button>' +
       '</div>';
 
     try { renderShadowStrip(); } catch (_) {}   // W1119 — before paint: this render just rebuilt the strip's host
@@ -53241,6 +53263,28 @@
     });
   }
 
+  // W1605 — the three styles as a triangle: a gem at each corner with its level on it, the shape filling toward them
+  function _buildTriad(wrap, AX, levels, shown, max) {
+    const CX = 100, CY = 119, R = 71, GEM = ['r', 'b', 'g'], INK = ['#f08a85', '#8db7f2', '#86d59a'];
+    const at = function (r, i) { const g = 2 * Math.PI * i / 3 - Math.PI / 2; return [CX + r * Math.cos(g), CY + r * Math.sin(g)]; };
+    const poly = function (r) { return AX.map(function (_, i) { return at(typeof r === 'function' ? r(i) : r, i).map(function (v) { return v.toFixed(1); }).join(','); }).join(' '); };
+    let s = '<svg class="sc-radar-svg sc-triad" viewBox="0 0 200 208" xmlns="http://www.w3.org/2000/svg" aria-label="Strength, Defense and Speed">' +
+      '<defs><radialGradient id="sc-tri-in" gradientUnits="userSpaceOnUse" cx="100" cy="112" r="62"><stop offset="0" stop-color="#9a74ff" stop-opacity=".85"/><stop offset="1" stop-color="#5b35c9" stop-opacity=".62"/></radialGradient></defs>' +
+      '<polygon points="' + poly(R) + '" fill="rgba(12,16,24,.35)" stroke="#b9a67a" stroke-opacity=".45" stroke-width="1"/>' +
+      AX.map(function (_, i) { const p = at(R, i); return '<line x1="' + CX + '" y1="' + CY + '" x2="' + p[0].toFixed(1) + '" y2="' + p[1].toFixed(1) + '" stroke="#b9a67a" stroke-opacity=".28" stroke-width="1"/>'; }).join('') +
+      '<polygon class="sc-radar-fill" points="' + poly(function (i) { return levels[i] / max * R; }) + '" fill="url(#sc-tri-in)" stroke="#b594ff" stroke-width="1.6" stroke-linejoin="round"/>';
+    AX.forEach(function (st, i) {
+      const p = at(R + 1, i), top = shown[i] >= max;
+      s += '<g data-statid="' + st.id + '" class="sc-tri-g"><circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="27" fill="transparent"/>' +
+        '<image href="assets/forge/gem-' + GEM[i] + '.webp" x="' + (p[0] - 20).toFixed(1) + '" y="' + (p[1] - 22).toFixed(1) + '" width="40" height="44"/>' +
+        '<text class="sc-tri-n' + (top ? ' max' : '') + '" x="' + p[0].toFixed(1) + '" y="' + (p[1] + (top ? 4 : 5.8)).toFixed(1) + '" text-anchor="middle">' + (top ? 'MAX' : shown[i]) + '</text>' +
+        '<text class="sc-tri-l" x="' + p[0].toFixed(1) + '" y="' + (i ? p[1] + 37 : p[1] - 28).toFixed(1) + '" text-anchor="middle" fill="' + INK[i] + '">' + esc(st.name) + '</text></g>';
+    });
+    wrap.innerHTML = s + '</svg>';
+    setTimeout(function () { const f = wrap.querySelector('.sc-radar-fill'); if (f) f.classList.add('sc-radar-fill--animate'); }, 20);
+    wrap.querySelectorAll('[data-statid]').forEach(function (el) { el.style.cursor = 'pointer'; el.addEventListener('click', function () { openStatDetail(el.getAttribute('data-statid')); }); });
+  }
+
   function buildRadarChart() {
     const wrap = document.getElementById('sc-radar-wrap');
     if (!wrap) return;
@@ -53257,6 +53301,7 @@
     // Stat levels, capped at MAX_LV for display; minimum 2 so the shape is always visible
     const levels = AX.map(st => Math.max(2, Math.min(MAX_LV, HABITS_ON ? statLevel(stats[st.id]?.pts || 0) : styleLevel(st))));
     const shown  = AX.map(st => HABITS_ON ? Math.max(2, statLevel(stats[st.id]?.pts || 0)) : styleLevel(st));
+    if (!HABITS_ON) { _buildTriad(wrap, AX, levels, shown, MAX_LV); return; }
 
     // Axis angles: first axis points straight up (−π/2), then clockwise
     function angle(i) { return (2 * Math.PI * i / N) - Math.PI / 2; }
@@ -55781,6 +55826,8 @@
     const rankCard = document.querySelector('.metric-card--rank') ||
                      document.querySelector('.rank-track');
     if (rankCard) rankCard.addEventListener('click', showRankInfoPopup);
+    const crest = document.querySelector('.header-top > #rank-badge');
+    if (crest) crest.addEventListener('click', showRankInfoPopup);   // W1605
     const closeBtn = document.getElementById('rank-popup-close');
     if (closeBtn) closeBtn.addEventListener('click', closeRankPopup);
     const overlay = document.getElementById('rank-popup-overlay');
@@ -56699,7 +56746,7 @@
 
     // ACTIVE: we have a post-merge me with a rank > 0
     if (displayMe && typeof displayMe.rank === 'number' && displayMe.rank > 0) {
-      if (labelText) labelText.textContent = 'WORLD RANK';
+      if (labelText) labelText.textContent = 'World rank';
       const rank = displayMe.rank;
       const steps = (typeof displayMe.current_value === 'number') ? displayMe.current_value : 0;
       const showHash = _stepsCardRankHasHash(rank);
@@ -56723,7 +56770,7 @@
     if (!hasHealth || !permGranted) {
       card.classList.add('is-empty');
       if (!hasHealth) card.classList.add('is-web');
-      if (labelText) labelText.textContent = 'WORLD RANK';
+      if (labelText) labelText.textContent = 'World rank';
       // W1329 — was "iOS only / Sync steps to rank", shown on iPhones too (Health not yet allowed)
       body.innerHTML =
         '<div class="steps-card__empty">' +
@@ -56736,7 +56783,7 @@
     // "Syncing..." subline. Will refresh once renderLeaderboard
     // populates the cache.
     card.classList.add('is-loading');
-    if (labelText) labelText.textContent = 'WORLD RANK';
+    if (labelText) labelText.textContent = 'World rank';
     body.innerHTML =
       '<div class="steps-card__rankrow steps-card__rankrow--loading">' +
         '<span class="steps-card__rank-pending">#&mdash;&mdash;</span>' +

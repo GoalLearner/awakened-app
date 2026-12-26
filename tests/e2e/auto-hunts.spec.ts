@@ -90,7 +90,7 @@ test.describe('W1269 — Auto Hunts', () => {
     await expect(row).toContainText(/Change/i);
     await expect(row.locator('svg')).toHaveCount(2);   // the reticle and the chevron: line icons
     await expect(sheet.locator('.ah-tag.mine')).toHaveText(/Your target/i);
-    await expect(sheet.locator('.ah-tag.theirs')).toHaveText(/Thane needs this drop/i);
+    await expect(sheet.locator('.ah-tag.theirs')).toHaveText(/^Needs this drop$/i);
     await expect(sheet.locator('.ah-tag')).toHaveCount(2);   // none on the Auto pick
     expect(EMOJI.test(await row.innerText())).toBe(false);
   });

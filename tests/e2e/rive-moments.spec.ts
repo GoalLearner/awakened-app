@@ -214,7 +214,7 @@ test.describe('Rive batch 2 moments', () => {
     await page.locator('[data-tab="profile"]').first().click();
     // it waits until the picture is on the screen
     await page.evaluate(() => window.scrollTo(0, 0));
-    const below = await page.locator('#sc-avatar-img').evaluate((e) => e.getBoundingClientRect().top > innerHeight * 0.4);
+    const below = await page.locator('#sc-avatar-img').evaluate((e) => e.getBoundingClientRect().top > innerHeight);   // W1605 — the hunter now stands at the top of the tab
     if (below) { await page.waitForTimeout(900); expect(await page.evaluate(() => (window as any).__rigs.filter((x: any) => x.sm === 'Idle').length)).toBe(0); }
     await page.locator('#sc-avatar-img').evaluate((e) => e.scrollIntoView({ block: 'center' }));
     await expect.poll(() => rig(page, 'Idle').then((r) => r && r.fired), { timeout: 4000 }).toEqual(['play']);

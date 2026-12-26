@@ -1,6 +1,6 @@
 // ─────────────────────────────────────────────────────────────
 // INCREMENT THIS VERSION NUMBER WITH EVERY NETLIFY DEPLOYMENT
-const CACHE_VERSION = 'v7.186';
+const CACHE_VERSION = 'v7.187';
 // ─────────────────────────────────────────────────────────────
 
 const CACHE_NAME = 'awakened-cache-' + CACHE_VERSION;
@@ -223,6 +223,34 @@ const PRECACHE_ASSETS = [
   // scripts/process-battle-audio.js), stings + battle SFX one-shots
   // (scripts/process-sting-audio.js). mp3 twins = iOS decode fallback.
   // Licenses: assets/audio/LICENSES.md.
+  // W1605 — the redesign's metal, stone and gems
+  '/assets/forge/big.webp',
+  '/assets/forge/crest-a.webp',
+  '/assets/forge/crest-b.webp',
+  '/assets/forge/crest-c.webp',
+  '/assets/forge/crest-d.webp',
+  '/assets/forge/crest-e.webp',
+  '/assets/forge/crest-s.webp',
+  '/assets/forge/crest-sp.webp',
+  '/assets/forge/gate.webp',
+  '/assets/forge/gem-b.webp',
+  '/assets/forge/gem-g.webp',
+  '/assets/forge/gem-r.webp',
+  '/assets/forge/land-flights.webp',
+  '/assets/forge/land-kcal.webp',
+  '/assets/forge/land-sleep.webp',
+  '/assets/forge/land-steps.webp',
+  '/assets/forge/ledge.webp',
+  '/assets/forge/lips.webp',
+  '/assets/forge/long.webp',
+  '/assets/forge/plaque.webp',
+  '/assets/forge/plate.webp',
+  '/assets/forge/red.webp',
+  '/assets/forge/ring-dull.webp',
+  '/assets/forge/ring-gold.webp',
+  '/assets/forge/road.webp',
+  '/assets/forge/tab.webp',
+  '/assets/forge/tower.webp',
   // W249 — battle tier backgrounds (webp ≤252KB each, 1.16MB total)
   '/assets/backgrounds/bg_e.webp',
   '/assets/backgrounds/bg_d.webp',
