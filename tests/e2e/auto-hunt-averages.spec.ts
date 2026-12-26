@@ -75,6 +75,25 @@ test.describe('The automatic duo hunts read the hunters’ averages (W1195)', ()
     });
     await expect.poll(() => bodies.length, { timeout: 6_000 }).toBeGreaterThan(0);
     expect(bodies[bodies.length - 1].flights_avg).toBe(3.7);
+    expect(bodies[bodies.length - 1].lang).toBe('en');   // W1615 — and the language the app is shown in
+  });
+
+  test('W1615: the ping says the language the hunter picked', async ({ page }) => {
+    const bodies: any[] = [];
+    await page.route(BACKEND, async (route) => {
+      const req = route.request();
+      if (/\/v1\/users\/me\/app-open/.test(req.url())) { try { bodies.push(JSON.parse(req.postData() || '{}')); } catch (_) { /* noop */ } }
+      await route.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true}' });
+    });
+    await page.addInitScript(() => { try { localStorage.setItem('hb_lang', 'ja'); } catch (_) { /* noop */ } });
+    await boot(page, {});
+    await page.evaluate(() => {
+      localStorage.setItem('hb_user', JSON.stringify({ jwt: 'e2e-not-a-real-token', userId: 'e2e-user', alias: 'e2e' }));
+      (window as any).Auth.reportAppOpen({ force: true });
+      localStorage.removeItem('hb_user');
+    });
+    await expect.poll(() => bodies.length, { timeout: 6_000 }).toBeGreaterThan(0);
+    expect(bodies[bodies.length - 1].lang).toBe('ja');
   });
 
   test('a steps + flights hunt row reads both goals; its bar is the one further behind', async ({ page }) => {

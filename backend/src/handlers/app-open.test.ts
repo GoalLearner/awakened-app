@@ -4,7 +4,8 @@
  * other handler tests), extended with a batch() capture.
  */
 import { describe, expect, it } from 'vitest';
-import { handleAppOpenPost, readFlightsAvg, _sample, readSleepNights } from './app-open';
+import { readFileSync } from 'node:fs';
+import { handleAppOpenPost, readFlightsAvg, _sample, readSleepNights, readLang } from './app-open';
 import type { Env } from '../env';
 import type { SessionPayload } from '../session-jwt';
 
@@ -80,6 +81,24 @@ describe('POST /v1/users/me/app-open (W834)', () => {
     const bare = makeEnv();
     await handleAppOpenPost(makeReq({ build: '3.0.23-w1190' }), bare.env, session);
     expect(bare.calls.find((c) => /INSERT INTO app_opens/.test(c.sql))!.binds[4]).toBeNull();   // older builds send none
+  });
+  // W1615 — the language the app is shown in
+  it('W1615: records the language on the day row, keeping the last good one; older builds send none', async () => {
+    const { env, calls } = makeEnv();
+    await handleAppOpenPost(makeReq({ build: '4.0.12-w1615', lang: 'ja' }), env, session);
+    const upsert = calls.find((c) => /INSERT INTO app_opens/.test(c.sql))!;
+    expect(upsert.binds[6]).toBe('ja');
+    expect(/COALESCE\(excluded\.lang, app_opens\.lang\)/.test(upsert.sql)).toBe(true);
+    const bare = makeEnv();
+    await handleAppOpenPost(makeReq({ build: '4.0.11-w1600' }), bare.env, session);
+    expect(bare.calls.find((c) => /INSERT INTO app_opens/.test(c.sql))!.binds[6]).toBeNull();
+  });
+  it('W1615: every language the app speaks is accepted, anything else is dropped', () => {
+    const src = readFileSync(new URL('../../../lang/lang.js', import.meta.url), 'utf8');
+    const langs = [...src.match(/LANGS = \{([^}]*)\}/)![1]!.matchAll(/(\w+):/g)].map((m) => m[1]!);
+    expect(langs.length).toBeGreaterThanOrEqual(5);
+    for (const l of langs) expect(readLang(l)).toBe(l);
+    for (const v of ['pt', 'EN', 'en-US', '', 7, null, undefined, {}]) expect(readLang(v)).toBeNull();
   });
   it('W1195: anything but a number from 0 to 200 is dropped', () => {
     expect(readFlightsAvg(0)).toBe(0);
