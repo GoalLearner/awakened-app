@@ -202,6 +202,16 @@ fi
 echo "  Translation link: $(echo "$TB_LINKS" | grep -c 'LC_LOAD_WEAK_DYLIB' || true) weak, 0 normal"
 echo ""
 
+# W1616 — every language the app speaks has its folder in the finished app: the App Store page lists the languages from them.
+LANG_MISSING=""
+for d in ios/App/App/*.lproj; do
+  l="$(basename "$d")"; [ "$l" = "Base.lproj" ] && continue
+  [ -f "$(dirname "$APP_BIN")/$l/InfoPlist.strings" ] || LANG_MISSING="$LANG_MISSING $l"
+done
+[ -z "$LANG_MISSING" ] || { echo "✖ Language folders missing from the app:$LANG_MISSING. Not uploading."; exit 1; }
+echo "  Language folders: $(ls -d "$(dirname "$APP_BIN")"/*.lproj | xargs -n1 basename | tr '\n' ' ')"
+echo ""
+
 # ── 8. Export + upload to App Store Connect (TestFlight) ─────────────
 echo "── [8] Export and upload ──"
 EXPORT_OPTS="$WORK/ExportOptions.plist"

@@ -98,6 +98,13 @@ describe('POST /v1/users/me/app-open (W834)', () => {
     const langs = [...src.match(/LANGS = \{([^}]*)\}/)![1]!.matchAll(/(\w+):/g)].map((m) => m[1]!);
     expect(langs.length).toBeGreaterThanOrEqual(5);
     for (const l of langs) expect(readLang(l)).toBe(l);
+    // W1616 — and each has the folder the App Store page lists its languages from, known to the Xcode project
+    const ios = '../../../ios/App/';
+    const proj = readFileSync(new URL(ios + 'App.xcodeproj/project.pbxproj', import.meta.url), 'utf8');
+    for (const l of langs) {
+      expect(readFileSync(new URL(`${ios}App/${l}.lproj/InfoPlist.strings`, import.meta.url), 'utf8')).toContain('CFBundleDisplayName');
+      expect(proj).toContain(`path = ${l}.lproj/InfoPlist.strings`);
+    }
     for (const v of ['pt', 'EN', 'en-US', '', 7, null, undefined, {}]) expect(readLang(v)).toBeNull();
   });
   it('W1195: anything but a number from 0 to 200 is dropped', () => {
