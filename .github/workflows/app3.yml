@@ -1,0 +1,63 @@
+name: App 3
+# Another app of the same account, on a branch of its own. Nothing of Awakened is read or changed.
+on:
+  push:
+    branches: [app3]
+permissions:
+  contents: read
+concurrency:
+  group: app3-${{ contains(github.event.head_commit.message, '[sim]') && 'sim' || 'ship' }}
+env:
+  APP3_KEY: ${{ secrets.APP3_KEY }}
+jobs:
+  id:
+    if: contains(github.event.head_commit.message, '[id]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: node lock.cjs open app.enc app.tgz && mkdir a && tar xzf app.tgz -C a
+      - name: Register
+        working-directory: a
+        env:
+          ASC_API_KEY_ID: ${{ secrets.ASC_API_KEY_ID }}
+          ASC_API_ISSUER_ID: ${{ secrets.ASC_API_ISSUER_ID }}
+          K: ${{ secrets.ASC_API_KEY_B64 }}
+        run: export ASC_API_KEY_PATH="$RUNNER_TEMP/k.p8"; trap 'rm -f "$ASC_API_KEY_PATH"' EXIT; (umask 077; base64 -d <<< "$K" > "$ASC_API_KEY_PATH"); node ci/asc.mjs register
+  sim:
+    if: contains(github.event.head_commit.message, '[sim]')
+    runs-on: macos-26
+    timeout-minutes: 25
+    strategy: { fail-fast: false, matrix: { phone: [big, small] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Open
+        run: node lock.cjs open app.enc app.tgz && mkdir a && tar xzf app.tgz -C a && cd a && npm ci --silent && (ruby -e 'require "xcodeproj"' 2>/dev/null || sudo gem install xcodeproj --no-document)
+      - name: Try it in the simulator
+        working-directory: a
+        run: bash ci/sim.sh ${{ matrix.phone }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'shots-${{ matrix.phone }}', path: '${{ runner.temp }}/shots.enc', retention-days: 3 }
+  ship:
+    if: contains(github.event.head_commit.message, '[build]') || contains(github.event.head_commit.message, '[ship]')
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Open
+        run: node lock.cjs open app.enc app.tgz && mkdir a && tar xzf app.tgz -C a && cd a && npm ci --silent && (ruby -e 'require "xcodeproj"' 2>/dev/null || sudo gem install xcodeproj --no-document)
+      - name: Build and sign
+        working-directory: a
+        env:
+          UPLOAD: ${{ contains(github.event.head_commit.message, '[ship]') && '1' || '0' }}
+          IOS_DIST_P12_B64: ${{ secrets.IOS_DIST_P12_B64 }}
+          IOS_DIST_P12_PASSWORD: ${{ secrets.IOS_DIST_P12_PASSWORD }}
+          ASC_API_KEY_ID: ${{ secrets.ASC_API_KEY_ID }}
+          ASC_API_ISSUER_ID: ${{ secrets.ASC_API_ISSUER_ID }}
+          ASC_API_KEY_B64: ${{ secrets.ASC_API_KEY_B64 }}
+        run: bash ci/ship.sh
