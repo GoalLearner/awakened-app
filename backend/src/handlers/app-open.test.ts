@@ -102,7 +102,10 @@ describe('POST /v1/users/me/app-open (W834)', () => {
     const ios = '../../../ios/App/';
     const proj = readFileSync(new URL(ios + 'App.xcodeproj/project.pbxproj', import.meta.url), 'utf8');
     for (const l of langs) {
-      expect(readFileSync(new URL(`${ios}App/${l}.lproj/InfoPlist.strings`, import.meta.url), 'utf8')).toContain('CFBundleDisplayName');
+      const words = readFileSync(new URL(`${ios}App/${l}.lproj/InfoPlist.strings`, import.meta.url), 'utf8');
+      expect(words).toContain('CFBundleDisplayName = "Awakened";');
+      // W1617 — the Apple Health pop-up speaks it too (English lives in Info.plist)
+      if (l !== 'en') for (const k of ['Share', 'Update']) expect(words).toMatch(new RegExp(`^NSHealth${k}UsageDescription = "[^"]{40,}";\\r?$`, 'm'));
       expect(proj).toContain(`path = ${l}.lproj/InfoPlist.strings`);
     }
     for (const v of ['pt', 'EN', 'en-US', '', 7, null, undefined, {}]) expect(readLang(v)).toBeNull();
