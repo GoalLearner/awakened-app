@@ -40629,15 +40629,17 @@ html.v4 .h5 .r5-hd{width:13px;height:13px;margin:-6.5px 0 0 -6.5px;background:#f
 /* a boss on the road */
 html.v4 .h5 .b5{filter:drop-shadow(0 2px 4px rgba(0,0,0,.8))}
 html.v4 .h5 .b5::before{background:url(assets/forge/ring-dull.webp) 3px 4px/var(--s) var(--s) no-repeat}
-html.v4 .h5 .b5.s-target::before,html.v4 .h5 .b5.s-ready::before{background:url(assets/forge/ring-gold.webp) 1px 2px/calc(var(--s) + 4px) calc(var(--s) + 4px) no-repeat}
-html.v4 .h5 .b5.s-target{filter:drop-shadow(0 0 6px rgba(255,200,60,.75))}
+html.v4 .h5 .b5.s-ready::before{background:url(assets/forge/ring-gold.webp) 1px 2px/calc(var(--s) + 4px) calc(var(--s) + 4px) no-repeat}
+/* W1606 — gold means one thing: strike now (owner 2026-12-26 "Why is it golden ringed if it is not ready"). The next boss is violet, like the road to it */
+html.v4 .h5 .b5.s-target{filter:drop-shadow(0 0 6px rgba(150,96,255,.95))}
 html.v4 .h5 .b5-po{inset:3px;background:#14161c;box-shadow:none}
 html.v4 .h5 .b5.s-far .b5-po>img,html.v4 .h5 .b5.s-target .b5-po>img:not(.rv){filter:brightness(1.05)}
 html.v4 .h5 .b5-po>img.rv,html.v4 .h5 .b5-wl,html.v4 .h5 .b5-arc{display:none}
 html.v4 .h5 .b5.s-lock .b5-po>img{filter:grayscale(.75) brightness(.62)}
 html.v4 .h5 .b5.s-ready .b5-po{box-shadow:0 0 0 1px #ffe9a6,0 0 16px 4px rgba(255,200,60,.75)}
 html.v4 .h5 .b5-pl{bottom:-8px;gap:2px;height:17px;min-width:24px;justify-content:center;padding:0 3px;border:1px solid #8a7350;border-radius:3px;background:linear-gradient(#3a3129,#241e19);box-shadow:none;font:700 12px/15px var(--fg-s);letter-spacing:0;color:#efe6d2}
-html.v4 .h5 .b5.s-target .b5-pl,html.v4 .h5 .b5.s-ready .b5-pl{border-color:#ffe9a6;background:linear-gradient(#f7d674,#c9932c);box-shadow:none;color:#231603}
+html.v4 .h5 .b5.s-target .b5-pl{border-color:#b594ff;background:linear-gradient(#5a3aa6,#38216f);box-shadow:none;color:#fff}
+html.v4 .h5 .b5.s-ready .b5-pl{border-color:#ffe9a6;box-shadow:none;color:#231603}
 html.v4 .h5 .b5.s-ready .b5-pl{background:linear-gradient(#fff0b0,#eab33c)}
 html.v4 .h5 .b5.s-won .b5-pl{color:var(--gold)}
 html.v4 .h5 .b5.s-won .b5-po>img{filter:grayscale(1) brightness(.5)}
