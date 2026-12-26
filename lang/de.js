@@ -3471,6 +3471,7 @@ window.AW_PHRASES = {"\"A rare relic has awakened.\"":"„Ein seltenes Relikt is
 "Steady hands. Empty cup. Best in slot — discipline made manifest.":"Ruhige Hände. Leerer Becher. Bestes Teil für seinen Platz – fleischgewordene Disziplin.",
 "Steel remembers what flesh forgets.":"Stahl erinnert sich an das, was Fleisch vergisst.",
 "Step Crown ×{0}.":"Schrittkrone ×{0}.",
+"Step done. Claim +{0} souls":"Schritt geschafft. Hol dir +{0} Seelen",
 "Steps":"Schritte",
 "Steps Hall of Fame":"Ruhmeshalle der Schritte",
 "Steps count from day {0}":"Schritte zählen ab Tag {0}",

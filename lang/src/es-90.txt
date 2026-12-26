@@ -72,3 +72,4 @@
 ~Status, Hunts and Your Hunts are redrawn in carved metal and stone. Your rank stays at the top, and the tabs are now at the bottom.|Estado, Cacerías y Tus cacerías tienen un nuevo diseño de metal y piedra. Tu rango queda siempre arriba y las pestañas ahora están abajo.
 ~Strength, Defense and Speed|Fuerza, Defensa y Velocidad
 ~1 hunt|1 cacería
+~Step done. Claim +{0} souls|Paso completado. Reclama +{0} almas

@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.12';   // W1605: above build 814 (labelled 4.0.12) in TestFlight; 4.0.11 was never released
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.12-w1609';   // 4.0.11
+  const APP_BUILD_TAG = '4.0.12-w1610';   // 4.0.11
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -26792,6 +26792,7 @@
     _arTitlesFromCard = null;   // W1318
     try { document.body.classList.remove('combat-active'); } catch (_) {}   // W714 — resume home-screen animations
     document.removeEventListener('keydown', _arKeydown, true);
+    _fsSync();   // W1610 — a won fight is a step done
   }
   // EXIT acts as Back: from any sub-screen (vs / bossintro / fight / result)
   // it returns to the tower (the Arena's main page); it only leaves the Arena
@@ -53020,6 +53021,7 @@
     if (!b) return;
     const id = b.getAttribute('data-train');
     if (!setTraining(id)) return;
+    _fsSync();   // W1610
     const i = TRAINING.findIndex(function (t) { return t.id === id; });
     document.querySelectorAll('.hx-sg[data-train]').forEach(function (x) { x.setAttribute('aria-checked', x.getAttribute('data-train') === id ? 'true' : 'false'); });   // 4.0
     document.querySelectorAll('.sc-train-seg').forEach(function (seg) {
@@ -57737,11 +57739,11 @@
     { id: 'coop',   label: 'Start a co-op hunt',          sub: '', tab: 'quests' },
   ];
   function _fsLoad() {
-    try { const s = JSON.parse(localStorage.getItem(_FS_KEY) || '{}'); return { claimed: (s && s.claimed) || {}, dismissed: !!(s && s.dismissed) }; }
-    catch (_) { return { claimed: {}, dismissed: false }; }
+    try { const s = JSON.parse(localStorage.getItem(_FS_KEY) || '{}'); return { claimed: (s && s.claimed) || {}, dismissed: !!(s && s.dismissed), told: (s && s.told) || {} }; }
+    catch (_) { return { claimed: {}, dismissed: false, told: {} }; }
   }
   function _fsSave(s) { try { localStorage.setItem(_FS_KEY, JSON.stringify(s)); } catch (_) {} }
-  function _fsStamp(flag) { try { localStorage.setItem('hb_fs_seen_' + flag, '1'); } catch (_) {} try { renderFirstSteps(); } catch (_) {} }
+  function _fsStamp(flag) { try { localStorage.setItem('hb_fs_seen_' + flag, '1'); } catch (_) {} _fsSync(); }
 
   // ── W785 — History unlocks after 3 active days ───────────────────────────
   // Owner: a brand-new user opening History sees a 46-row grid of BLANK squares
@@ -59013,12 +59015,31 @@
     } catch (_) {}
     return false;
   }
+  // W1610 — owner 2026-12-26: "it didn't notify me to claim choose what to train and win an ascent battle". The strip was
+  // only drawn on the way INTO Status, and those two are done without leaving it. Whatever finishes a step now calls this:
+  // the row turns to CLAIM at once, and each step says so once.
+  function _fsReady(s) { return _FS_STEPS.filter(function (st) { return !s.claimed[st.id] && _fsSignalMet(st.id); }).map(function (st) { return st.id; }); }
+  let _fsDrawn = '';
+  function _fsSync() {
+    try {
+      const s = _fsLoad(); if (s.dismissed) return;
+      const ready = _fsReady(s); if (ready.join() !== _fsDrawn) renderFirstSteps();
+      const fresh = ready.filter(function (id) { return !s.told[id]; }); if (!fresh.length) return;
+      fresh.forEach(function (id) { s.told[id] = true; }); _fsSave(s);
+      showHabitToast('Step done. Claim +' + _FS_REWARD * fresh.length + ' souls', {
+        onlyIf: function () { return _fsReady(_fsLoad()).length > 0; },
+        onTap: function () { if (currentTab !== 'profile') switchTab('profile'); _fsShow('first-steps-strip'); },
+      });
+    } catch (_) {}
+  }
+  function _fsShow(id) { const el = document.getElementById(id) || document.querySelector('.' + id); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
   let _fsExpandedDuringDD = false;   // W888 — session-scoped; a DD lasts 3 days at most
   function renderFirstSteps() {
     const host = document.getElementById('first-steps-strip');
     if (!host) return;
     const s = _fsLoad();
     const allClaimed = _FS_STEPS.every(st => s.claimed[st.id]);
+    _fsDrawn = _fsReady(s).join();
     if (s.dismissed || allClaimed) { host.classList.add('hidden'); host.innerHTML = ''; return; }
     const doneCount = _FS_STEPS.filter(st => s.claimed[st.id] || _fsSignalMet(st.id)).length;
     let rows = '';
@@ -59084,7 +59105,8 @@
         try { if (typeof showHabitToast === 'function') showHabitToast('+' + _FS_REWARD + ' souls — ' + st.label); } catch (_) {}
         renderFirstSteps();
       } else if (st) {
-        switchTab(st.tab);   // not done yet → take them there
+        if (currentTab !== st.tab) switchTab(st.tab);   // not done yet → take them there
+        else _fsShow(id === 'battle' ? 'sc-arena-btn' : 'sc-train');   // W1610 — already on Status: the tap did nothing
       }
     });
   }
@@ -69438,7 +69460,7 @@
       body.innerHTML = '<div class="social-error">Could not load friends: ' + esc((res && res.detail) || 'unknown error') + '</div>';
       return;
     }
-    _friendsCache = res;
+    _friendsCache = res; _fsSync();
     _paintFriendsSection(res, true);
   }
 
@@ -79859,7 +79881,7 @@
   // transient hb_coop_engaged flag was already cleared ("partner got the drop, I
   // didn't").
   function _coopEverEngaged() { try { return localStorage.getItem('hb_coop_ever') === '1'; } catch (_) { return false; } }
-  function _coopSetEngaged(on) { try { if (on) { localStorage.setItem('hb_coop_engaged', '1'); localStorage.setItem('hb_coop_ever', '1'); } else localStorage.removeItem('hb_coop_engaged'); } catch (e) { _logSwallow('coop_engaged:persist', e); } }
+  function _coopSetEngaged(on) { try { if (on) { localStorage.setItem('hb_coop_engaged', '1'); localStorage.setItem('hb_coop_ever', '1'); _fsSync(); } else localStorage.removeItem('hb_coop_engaged'); } catch (e) { _logSwallow('coop_engaged:persist', e); } }
   let _coopBgInFlight = false;
   let _coopBgLast = 0;
   const _coopBgResolveAt = {};   // W1077 — instance id → last background resolve (ms)
@@ -80353,7 +80375,7 @@
     // W659 — this poll fetches the FULL /v1/friends payload every 90s but used
     // to read only `incoming`. Capture the whole roster so the Guild/Friends
     // tab paints instantly from cache (SWR) instead of re-downloading it.
-    _friendsCache = res;
+    _friendsCache = res; _fsSync();
     const incoming = Array.isArray(res.incoming) ? res.incoming : [];
     if (!incoming.length) { _friendHideRequestBanner(); return; }   // answered/declined elsewhere → clear a stale banner
     const seen = _frbDismissed();

@@ -3468,6 +3468,7 @@ window.AW_PHRASES = {"\"A rare relic has awakened.\"":"「レアな遺物が目�
 "Steady hands. Empty cup. Best in slot — discipline made manifest.":"揺るがぬ手。空の杯。この部位で最強。鍛錬が形になったもの。",
 "Steel remembers what flesh forgets.":"肉体が忘れても、鋼は覚えている。",
 "Step Crown ×{0}.":"歩数の王冠 ×{0}。",
+"Step done. Claim +{0} souls":"ステップ達成。+{0}ソウルを受け取ろう",
 "Steps":"歩数",
 "Steps Hall of Fame":"歩数の殿堂",
 "Steps count from day {0}":"歩数は{0}日目から数えられます",
