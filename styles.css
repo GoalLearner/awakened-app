@@ -40726,7 +40726,7 @@ html.v4 #lb-rank-sheet .lb-rank-header{align-items:center;padding:11px 16px 11px
 html.v4 #lb-rank-sheet .lb-rank-title{margin:0;font:700 25px/32px var(--fg-c);letter-spacing:.8px;color:#eab54e}
 html.v4 #lb-rank-sheet .lb-rank-header .vn-close-btn{position:relative;inset:auto;margin:0;width:32px;height:32px;border:1px solid #6d5f45;border-radius:7px;background:#0d131a;color:#d9c391;font:500 15px/28px var(--fg-s)}
 html.v4 #lb-rank-sheet .lb-rank-header .vn-close-btn::after{content:"";position:absolute;inset:-7px}
-html.v4 #lb-rank-sheet .lb-rank-body{padding:0 12px 16px}
+html.v4 #lb-rank-sheet .lb-rank-body{padding:0 12px 16px;overflow-x:hidden}
 html.v4 #lb-rank-sheet .lb-metric-switch{gap:5px;padding:0;border:0;border-radius:0;background:none}
 html.v4 #lb-rank-sheet .lb-metric-btn{position:relative;height:38px;padding:0;border:solid;border-width:7px 9px;border-radius:0;border-image:url(assets/forge/tab.webp) 34 40 fill/7px 9px stretch;background:none;box-shadow:none;font:700 13px/24px var(--fg-c);letter-spacing:0;white-space:nowrap;color:#a59d8d}
 html.v4 #lb-rank-sheet .lb-metric-btn.is-active{color:#fff;text-shadow:0 0 10px #b07cff}
@@ -40803,7 +40803,7 @@ html.v4 #guild-bosses-sheet .vn-drag-handle{display:none}
 html.v4 #guild-bosses-sheet .lb-rank-header{display:flex;align-items:center;justify-content:space-between;padding:11px 16px;border:0}
 html.v4 #guild-bosses-sheet .lb-rank-title{margin:0;padding:0;font:700 25px/32px var(--fg-c);letter-spacing:.8px;color:#eab54e}
 html.v4 #guild-bosses-sheet .vn-close-btn{position:relative;inset:auto;margin:0;width:32px;height:32px;border:1px solid #6d5f45;border-radius:7px;background:#0d131a;color:#d9c391;font:500 15px/28px var(--fg-s)}
-html.v4 #guild-bosses-sheet .lb-rank-body{padding:0 12px 16px}
+html.v4 #guild-bosses-sheet .lb-rank-body{padding:0 12px 16px;overflow-x:hidden}
 html.v4 #guild-bosses-sheet .gb-tabs{gap:6px;margin:0 0 7px}
 html.v4 #guild-bosses-sheet .gb-tab{position:relative;height:40px;padding:0;border:solid;border-width:7px 9px;border-radius:0;border-image:url(assets/forge/tab.webp) 34 40 fill/7px 9px stretch;background:none;font:700 15px/26px var(--fg-c);letter-spacing:0;text-transform:none;color:#a59d8d}
 html.v4 #guild-bosses-sheet .gb-tab.active{color:#fff;text-shadow:0 0 10px #b07cff}

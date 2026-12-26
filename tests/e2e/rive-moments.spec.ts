@@ -515,6 +515,24 @@ test.describe('The Steps board', () => {
     await expect.poll(() => page.evaluate(() => (window as any).__rigs.filter((x: any) => x.sm === 'Lead' || x.sm === 'Ring').every((r: any) => r.cleaned)), { timeout: 4000 }).toBe(true);
   });
 
+  // W1611 — owner 2026-12-26, build 817: "The ring aura effects on the first three leaders are offcenter" and "You can scroll right and left"
+  for (const w of [320, 393, 440]) test('the top three\'s effects sit on their crests, and the board never slides sideways @' + w, async ({ page }) => {
+    await page.setViewportSize({ width: w, height: 852 });
+    await seed(page); await standIn(page); await boot(page);
+    await openBoard(page, { leadAura: 'storm' });
+    const rings = '#lb-rank-list .lb-rank-leader > canvas.rr-rive:last-child, #lb-rank-list .lb-rank-row > canvas.rr-rive';
+    await expect.poll(() => page.locator(rings).count(), { timeout: 6000 }).toBe(3);
+    const got = await page.evaluate((rings) => {
+      const mid = (e: Element) => { const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+      const off = [...document.querySelectorAll(rings)].map((c) => { const a = mid(c), b = mid(c.parentElement!.querySelector('.lb-crest-frame')!); return Math.max(Math.abs(a[0] - b[0]), Math.abs(a[1] - b[1])); });
+      const body = document.querySelector('#lb-rank-sheet .lb-rank-body')! as HTMLElement;
+      body.scrollLeft = 200;
+      return { off: off.map((n) => Math.round(n * 10) / 10), wide: body.scrollWidth - body.clientWidth, slid: body.scrollLeft };
+    }, rings);
+    expect(got.off.every((n) => n <= 1), JSON.stringify(got)).toBe(true);
+    expect([got.wide, got.slid], JSON.stringify(got)).toEqual([0, 0]);
+  });
+
   test('the top three wear their own aura: from the board row, from their card, and yours as you wear it', async ({ page }) => {
     await seed(page); await standIn(page); await boot(page);
     await openBoard(page, { leadAura: 'storm', cardAuras: { arnould: 'void' }, myAura: 'embers' });
