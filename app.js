@@ -2750,6 +2750,22 @@
     _rhMulti = { day: today, hunts: hunts };
     return hunts;
   }
+  // W1619 — the watcher speaks while the app is closed, so it is handed its sentences in the language the app is shown in
+  // (lang/src, the same phrases _ntx uses): by metric, for one hunt, two, and more. All of them, or none: never half English.
+  function _rhWatchWords() {
+    try {
+      if (!window.AWLang || window.AWLang.lang === 'en') return null;
+      const said = window.AW_PHRASES || {}, last = ['{x} is yours.', 'One tap takes both.', 'One tap takes all {x}.'];
+      const head = { steps: '{0} steps today. ', flights: '{0} flights today. ', workout: '{0} workout minutes today. ', sleep: '{0} h {1} m last night. ', sleepWhole: '{0} h last night. ' };
+      const out = { title: said['A hunt is ready'], titleMany: said['{0} hunts are ready'], comma: window.AWLang.t('1,000').charAt(1) };
+      if (!out.title || !out.titleMany) return null;
+      for (const k of Object.keys(head)) {
+        out[k] = last.map(function (s) { return said[head[k] + s.replace('{x}', k === 'sleep' ? '{2}' : '{1}')]; });
+        if (!out[k].every(Boolean)) return null;
+      }
+      return out;
+    } catch (_) { return null; }
+  }
   function _rhWatchPayload() {
     const now = Date.now(), today = getDeviceLocalDate();
     const out = { v: 1, on: false, at: now, pausedUntil: 0, quiet: null, hold: '', seenDay: today, seen: [], hunts: [] };
@@ -2785,6 +2801,8 @@
         });
       }
       if (_rhMulti.day === today) out.hunts = out.hunts.concat(_rhMulti.hunts);   // W1149 — the multi-day bosses, judged by the last scan
+      const words = _rhWatchWords();   // W1619 — absent in English: the watcher has those words itself
+      if (words) { out.words = words; out.hunts = out.hunts.map(function (h) { return Object.assign({}, h, { name: window.AWLang.t(h.name) }); }); }
     } catch (_) {}
     return out;
   }

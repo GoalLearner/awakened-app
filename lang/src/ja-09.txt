@@ -117,3 +117,18 @@
 ~Step done. Claim +{0} souls|ステップ達成。+{0}ソウルを受け取ろう
 ~{0} hunts live|{0}件の討伐が進行中
 ~1 hunt live|1件の討伐が進行中
+~{0} steps today. {1} is yours.|今日{0}歩。{1}を討てます。
+~{0} steps today. One tap takes both.|今日{0}歩。1回のタップで両方受け取れます。
+~{0} steps today. One tap takes all {1}.|今日{0}歩。1回のタップで{1}件すべて受け取れます。
+~{0} flights today. {1} is yours.|今日{0}階分。{1}を討てます。
+~{0} flights today. One tap takes both.|今日{0}階分。1回のタップで両方受け取れます。
+~{0} flights today. One tap takes all {1}.|今日{0}階分。1回のタップで{1}件すべて受け取れます。
+~{0} workout minutes today. {1} is yours.|今日の運動{0}分。{1}を討てます。
+~{0} workout minutes today. One tap takes both.|今日の運動{0}分。1回のタップで両方受け取れます。
+~{0} workout minutes today. One tap takes all {1}.|今日の運動{0}分。1回のタップで{1}件すべて受け取れます。
+~{0} h {1} m last night. {2} is yours.|昨夜の睡眠{0}時間{1}分。{2}を討てます。
+~{0} h {1} m last night. One tap takes both.|昨夜の睡眠{0}時間{1}分。1回のタップで両方受け取れます。
+~{0} h {1} m last night. One tap takes all {2}.|昨夜の睡眠{0}時間{1}分。1回のタップで{2}件すべて受け取れます。
+~{0} h last night. {1} is yours.|昨夜の睡眠{0}時間。{1}を討てます。
+~{0} h last night. One tap takes both.|昨夜の睡眠{0}時間。1回のタップで両方受け取れます。
+~{0} h last night. One tap takes all {1}.|昨夜の睡眠{0}時間。1回のタップで{1}件すべて受け取れます。

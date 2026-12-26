@@ -75,3 +75,18 @@
 ~Step done. Claim +{0} souls|Paso completado. Reclama +{0} almas
 ~{0} hunts live|{0} cacerías en curso
 ~1 hunt live|1 cacería en curso
+~{0} steps today. {1} is yours.|{0} pasos hoy. A tu alcance: {1}.
+~{0} steps today. One tap takes both.|{0} pasos hoy. Un toque toma las dos.
+~{0} steps today. One tap takes all {1}.|{0} pasos hoy. Un toque toma las {1}.
+~{0} flights today. {1} is yours.|{0} tramos hoy. A tu alcance: {1}.
+~{0} flights today. One tap takes both.|{0} tramos hoy. Un toque toma las dos.
+~{0} flights today. One tap takes all {1}.|{0} tramos hoy. Un toque toma las {1}.
+~{0} workout minutes today. {1} is yours.|{0} minutos de entrenamiento hoy. A tu alcance: {1}.
+~{0} workout minutes today. One tap takes both.|{0} minutos de entrenamiento hoy. Un toque toma las dos.
+~{0} workout minutes today. One tap takes all {1}.|{0} minutos de entrenamiento hoy. Un toque toma las {1}.
+~{0} h {1} m last night. {2} is yours.|{0} h {1} min de sueño anoche. A tu alcance: {2}.
+~{0} h {1} m last night. One tap takes both.|{0} h {1} min de sueño anoche. Un toque toma las dos.
+~{0} h {1} m last night. One tap takes all {2}.|{0} h {1} min de sueño anoche. Un toque toma las {2}.
+~{0} h last night. {1} is yours.|{0} h de sueño anoche. A tu alcance: {1}.
+~{0} h last night. One tap takes both.|{0} h de sueño anoche. Un toque toma las dos.
+~{0} h last night. One tap takes all {1}.|{0} h de sueño anoche. Un toque toma las {1}.
