@@ -2498,13 +2498,16 @@ test.describe('AB · Honest step uploads (W935)', () => {
       } catch (_) {}
     }, n);
     await page.reload();
-    await expect(page.locator('#tab-habits')).toBeVisible({ timeout: 15_000 });
-    await page.waitForTimeout(600);   // the boot upload has settled
+    await page.waitForFunction(() => !!(window as any).Auth && !!(window as any).Leaderboard);
     await page.evaluate(() => {
       const w = window as any;
       w.__sent = [];
       w.Auth.submitLeaderboardSnapshot = async (m: string, v: number) => { if (m === 'step_total') w.__sent.push(v); return { ok: true, best_value: v }; };
     });
+    await expect(page.locator('#tab-habits')).toBeVisible({ timeout: 15_000 });
+    // W1632 — the app's own boot upload comes about a second after launch: wait for it, or it lands inside the test
+    await page.waitForFunction((v) => localStorage.getItem('hb_lb_last_step_submitted') === String(v), n, { timeout: 15_000 });
+    await page.evaluate(() => { (window as any).__sent = []; });
   }
 
   test('W1166: steps that land inside the throttle go up once, 30 s after the last upload', async ({ page }) => {

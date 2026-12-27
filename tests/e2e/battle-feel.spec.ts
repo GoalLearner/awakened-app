@@ -300,6 +300,7 @@ test.describe('battle feel (Phase 2, Rive) @390x844 touch', () => {
     }
     expect(await page.evaluate(() => getComputedStyle(document.querySelector('#pkb-spot-b .spr > img')!).opacity)).toBe('0');
     await keepTrading(page);
+    await page.evaluate(() => { (window as any).Arena._live.sess().m.bot.attack = 1; });   // W1632 — its first blow can end this small hunter
     await tapMove(page);
     await ready(page);
     await shot(page, 'p2-real-rigs-103');

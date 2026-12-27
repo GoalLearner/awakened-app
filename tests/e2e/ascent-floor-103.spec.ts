@@ -53,9 +53,9 @@ const calm = (page: Page) => sess(page, `(() => { const s = Arena._live.sess(); 
 // just over a seal (or at 1 HP in the last form) with nothing up, and one big blow for this tap only
 const blow = async (page: Page, frac: number) => {
   await sess(page, `(() => { const s = Arena._live.sess(); s.bHP = ${frac} > 0 ? s.bMax * ${frac} + 1 : 1; s.bS.guard = 0; s.bS.dodge = 0; s.bS.mods = [];
-    s.__atk = s.m.player.attack; s.m.player.attack *= 50; Arena._live.paint(); })()`);
+    s.__atk = s.m.player.attack; s.m.player.attack *= 50; s.__rng = s.rng; s.rng = () => 0.5; Arena._live.paint(); })()`);   // W1632 — this blow lands: every move can miss
   await tapMove(page);
-  await sess(page, `(() => { const s = Arena._live.sess(); if (s.__atk) { s.m.player.attack = s.__atk; delete s.__atk; } })()`);
+  await sess(page, `(() => { const s = Arena._live.sess(); if (s.__atk) { s.m.player.attack = s.__atk; delete s.__atk; } if (s.__rng) { s.rng = s.__rng; delete s.__rng; } })()`);
 };
 const stage = (page: Page) => sess(page, 'Arena._live.sess()._jugg.stage');
 
