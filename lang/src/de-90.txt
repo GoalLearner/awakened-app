@@ -198,24 +198,16 @@
 ~From January 1, walk 8,000 steps every day. How long can you go?|Geh ab dem 1. Januar jeden Tag 8.000 Schritte. Wie lange hältst du durch?
 ~1 day in a row|1 Tag in Folge
 ~{0} days in a row|{0} Tage in Folge
-~Ended at 1 day|Vorbei nach 1 Tag
-~Ended at {0} days|Vorbei nach {0} Tagen
-~New streak: {0}|Neue Serie: {0}
-~Reach {0} to lose the skull|Schaff {0}, dann geht der Schädel
 ~Still alive|Noch am Leben
 ~Walk 8,000 steps today to start|Geh heute 8.000 Schritte, um zu starten
-~#{0} in 2027|#{0} in 2027
-~2027 is over|2027 ist vorbei
 ~{0} / 8,000|{0} / 8.000
 ~Done today|Heute geschafft
 ~{0} to go|noch {0}
 ~Name|Name
 ~No streaks yet|Noch keine Serien
-~Miss one day and your streak ends. Your name stays on the board with a skull.|Ein verpasster Tag beendet deine Serie. Dein Name bleibt mit einem Schädel auf der Tafel.
 ~On the way|Auf dem Weg
 ~{0} to the 100K Club|{0} bis zum 100K-Club
 ~Streak ended|Serie beendet
-~From January 1, walk 8,000 steps every day and climb a new board. Miss a day and your row gets a skull until you beat your old streak.|Geh ab dem 1. Januar jeden Tag 8.000 Schritte und steig auf einer neuen Tafel auf. Verpasst du einen Tag, bekommt deine Zeile einen Schädel, bis du deine alte Serie schlägst.
 ~Boots of the Sixty-Day March|Stiefel des Sechzig-Tage-Marsches
 ~of the Sixty-Day March|des Sechzig-Tage-Marsches
 ~Sixty days on the road. Not one missed.|Sechzig Tage unterwegs. Keinen einzigen verpasst.
@@ -230,3 +222,21 @@
 ~Yours to keep, even when the streak ends.|Sie gehören dir, auch wenn die Serie endet.
 ~{0} / {1} days|{0} / {1} Tage
 ~Walk 8,000 steps a day for 60 days in a row and earn a Mega-Rare pair of boots. Nobody can buy them.|Geh 60 Tage in Folge je 8.000 Schritte und verdiene dir ein megaseltenes Paar Stiefel. Niemand kann sie kaufen.
+~Start a new streak|Starte eine neue Serie
+~Best: 1 day|Rekord: 1 Tag
+~Best: {0} days|Rekord: {0} Tage
+~Today is saved|Heute ist gesichert
+~Miss one day and your streak ends. From 7 days up it stays on the board, crossed out.|Ein verpasster Tag beendet deine Serie. Ab 7 Tagen bleibt sie durchgestrichen auf der Tafel.
+~From January 1, reach 8,000 steps every day and open the app before midnight to save it. Miss one day and the streak ends, but its row stays on the board, crossed out.|Ab dem 1. Januar: Schaff jeden Tag 8.000 Schritte und öffne die App vor Mitternacht, um den Tag zu sichern. Ein verpasster Tag beendet die Serie, aber ihre Zeile bleibt durchgestrichen auf der Tafel.
+~8K Streak rules|Regeln der 8K-Serie
+~Walk 8,000 steps every day, starting January 1, 2027.|Geh ab dem 1. Januar 2027 jeden Tag 8.000 Schritte.
+~Reach 8,000 and open Awakened before midnight, or the day is lost.|Schaff 8.000 und öffne Awakened vor Mitternacht, sonst ist der Tag verloren.
+~Miss one day and the streak ends. No exceptions.|Ein verpasster Tag beendet die Serie. Keine Ausnahmen.
+~Ended streaks of 7 days or more stay on the board, crossed out.|Beendete Serien ab 7 Tagen bleiben durchgestrichen auf der Tafel.
+~Start again any time. Each streak gets its own row.|Fang jederzeit neu an. Jede Serie bekommt ihre eigene Zeile.
+~Most days ranks first. Ties go to more steps.|Die meisten Tage stehen oben. Bei Gleichstand zählen mehr Schritte.
+~Steps typed into Apple Health don’t count.|In Apple Health eingetippte Schritte zählen nicht.
+~60 days in one streak earns the Boots of the Sixty-Day March.|60 Tage in einer Serie bringen dir die Stiefel des Sechzig-Tage-Marsches.
+~Late start? Open the app by January 10 and your days since January 1 count.|Später dran? Öffne die App bis zum 10. Januar, dann zählen deine Tage seit dem 1. Januar.
+~Your {0}-day streak|Deine Serie: {0} Tage
+~Reach 8,000 steps and open Awakened before midnight.|Schaff 8.000 Schritte und öffne Awakened vor Mitternacht.

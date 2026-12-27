@@ -1085,7 +1085,7 @@
     if (res.status === 401) { _clearUserOn401(u.jwt); return { ok: false, code: 'EXPIRED' }; }
     return { ok: false, code: res.status === 429 ? 'RATE_LIMITED' : 'ERROR' };
   }
-  function submitStreak8k(today, days) { return _streak8k({ method: 'POST', body: JSON.stringify({ today: today, days: days }) }); }
+  function submitStreak8k(today, days, more) { return _streak8k({ method: 'POST', body: JSON.stringify(Object.assign({ today: today, days: days }, more)) }); }   // more: { saved, first, tz } (W1635)
   function fetchStreak8k() { return _streak8k({ method: 'GET' }); }
 
   async function fetchStep100kClub(limit) {

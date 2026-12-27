@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.12';   // W1605: above build 814 (labelled 4.0.12) in TestFlight; 4.0.11 was never released
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.12-w1634';   // 4.0.11
+  const APP_BUILD_TAG = '4.0.12-w1635';   // 4.0.11
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -32209,6 +32209,7 @@
       return n;
     } catch (_) { return 0; }
   }
+  try { window.__sk8 = { steps: n => lbRecordStepsToday(n), remind: () => _sk8Remind(), sync: () => _sk8Sync(), now: () => _sk8Now((_sk8Kept() || {}).me, getDeviceLocalDate()) }; } catch (_) {}   // QA
   try { window.__earnedRelics = { grant: _grantEarnedRelics }; } catch (_) {}   // QA
   // W671 — items were far too cheap to buy once co-op souls-farming scaled up, so
   // the BUY price is marked up 25% while the SELL price is UNCHANGED. Both used to
@@ -38519,6 +38520,7 @@
     const _stepDelta = next - prev;
     if (_stepDelta > 0) state.lifetime_steps_total = (state.lifetime_steps_total || 0) + _stepDelta;
     state.steps_daily[today] = next;
+    try { _sk8Mark(next); } catch (_) {}   // W1635 — 8,000 in the app before midnight saves the day
     lbPruneDailyMap(state.steps_daily, LB_DAILY_RETENTION_DAYS);
 
     // W714 — walk streak. Steps accumulate through the day, so credit today ONCE, the
@@ -40033,7 +40035,7 @@
       subtitle: 'A new look.',
       items: [
         { emoji: '', title: 'A new look', description: "Status, Hunts, Co-op, Team Battles and Your Hunts are redrawn in carved metal and stone. Your rank stays at the top, and the tabs are now at the bottom." },
-        { emoji: '', title: '8K Streak', description: "From January 1, walk 8,000 steps every day and climb a new board. Miss a day and your row gets a skull until you beat your old streak." },   // W1632
+        { emoji: '', title: '8K Streak', description: "From January 1, reach 8,000 steps every day and open the app before midnight to save it. Miss one day and the streak ends, but its row stays on the board, crossed out." },   // W1632, W1635
         { emoji: '', title: 'Boots of the Sixty-Day March', description: "Walk 8,000 steps a day for 60 days in a row and earn a Mega-Rare pair of boots. Nobody can buy them." },   // W1634
         { emoji: '', title: 'Your daily goal', description: "Pick your number of steps in Today’s Briefing or the Ledger. It stands on your Steps line as a flag, and reaching it pays 10 XP on top of the day's 100." },
         { emoji: '', title: 'Your steps, day by day', description: "The Ledger draws your steps for every week, and Today’s Briefing shows this one. The days you reached your goal are gold." },
@@ -48976,7 +48978,9 @@
         try {
           let kind = '';
           try { kind = (event && event.notification && event.notification.extra && event.notification.extra.kind) || ''; } catch (_) {}
-          if (kind === 'weekly' && typeof openLeaderboardRanking === 'function') {
+          if (kind === 'streak8k') {   // W1635 — straight to the 8K Streak
+            Promise.resolve(openLeaderboardRanking('step_total')).then(() => { const t = document.querySelector('[data-lb-tab="streak-8k"]'); if (t) t.click(); }).catch(() => {});
+          } else if (kind === 'weekly' && typeof openLeaderboardRanking === 'function') {
             openLeaderboardRanking('step_total');
           } else if (kind === 'hunt' && _notifOpenHunt(event.notification.extra.bossId)) {
             // W1033 — straight to the boss, no dungeon in between
@@ -71976,58 +71980,112 @@
     } catch (_) {}
   }
 
-  // ── W1632 — the 8K Streak (owner 2026-12-27) ─────────────────────────────────────────────────────────────────────────
+  // ── W1632/W1635 — the 8K Streak (owner 2026-12-27) ───────────────────────────────────────────────────────────────────
   // "Steps challenge for 2027: How many consecutive days you can walk 8,000 steps in the high scores", "like the Ironman high
-  // scores on osrs": a missed day puts a skull on the row and a line through it, and the name stays at the number it ended on.
-  // "you can try again but the streak starts over": the skull goes once the new run beats the old one. The phone sends its daily
-  // steps (Apple Health only) and the server counts; the same count runs here so the card is right before the server answers.
-  const SK8_FROM = '2027-01-01', SK8_TO = '2027-12-31', SK8_GOAL = 8000;
-  const SK8_CACHE_KEY = 'hb_lb_streak_8k', SK8_FILL_KEY = 'hb_streak_8k_days';
-  function _sk8Kept() { try { return JSON.parse(localStorage.getItem(SK8_FILL_KEY) || '{}') || {}; } catch (_) { return {}; } }
-  function _sk8Days() {
-    const today = getDeviceLocalDate(), sd = loadLeaderboardState().steps_daily || {}, kept = _sk8Kept(), out = {};
-    [kept, sd].forEach(src => { for (const k in src) if (k >= SK8_FROM && k <= SK8_TO && k <= today && src[k] > 0) out[k] = Math.max(out[k] || 0, Math.round(src[k])); });
-    return out;
+  // scores on osrs". His rules, the same day: a day is saved by having its 8,000 steps in the app before midnight ("forgetting to
+  // open the app will kill a streak"); an ended streak keeps its own row, crossed out, from 7 days up; the next try is a new row;
+  // there is no last day and no zero on the board. The server counts (backend/src/lib/step-streak.ts). The phone keeps the days
+  // it saved in time, so a server that is down, or no signal, never ends a streak: they are sent the next time it answers.
+  const SK8_FROM = '2027-01-01', SK8_GRACE = '2027-01-10', SK8_GOAL = 8000, SK8_KEEP = 7;
+  const SK8_CACHE_KEY = 'hb_lb_streak_8k', SK8_SAVED_KEY = 'hb_streak_8k_saved', SK8_NOTE_IDS = [88150, 88151];
+  function _sk8User() { try { return (window.Auth && Auth.getCurrentUser && (Auth.getCurrentUser() || {}).sub) || ''; } catch (_) { return ''; } }
+  // { u: whose, first: the day this hunter's app first counted, d: { day: steps } saved in time, h: { day: steps } from Apple Health }
+  function _sk8Mine() {
+    let m = null; try { m = JSON.parse(localStorage.getItem(SK8_SAVED_KEY) || 'null'); } catch (_) {}
+    if (!m || m.u !== _sk8User()) m = { u: _sk8User() };
+    m.d = m.d || {}; m.h = m.h || {}; return m;
   }
-  function _sk8Next(k) { const p = k.split('-').map(Number), d = new Date(Date.UTC(p[0], p[1] - 1, p[2] + 1)); return d.toISOString().slice(0, 10); }
-  function _sk8Runs(days, today) {
-    let best = 0, cur = 0, curSteps = 0, bestSteps = 0, bestEnd = '';
-    for (let k = SK8_FROM; k <= today && k <= SK8_TO; k = _sk8Next(k)) {
-      if ((days[k] || 0) >= SK8_GOAL) { cur++; curSteps += days[k]; if (cur > best) { best = cur; bestSteps = curSteps; bestEnd = k; } }
-      else if (k < today) { cur = 0; curSteps = 0; }
-    }
-    return { days: best, steps: bestSteps, current: cur, alive: best > 0 && bestEnd >= lbPrevDate(today) };
-  }
-  // Days Apple Health knows and the app never read (a phone off, the app closed, a new phone): each past day is asked once.
-  let _sk8FillBusy = false;
-  async function _sk8Fill() {
+  function _sk8Keep(m) { [m.d, m.h].forEach(o => lbPruneDailyMap(o, 70)); try { localStorage.setItem(SK8_SAVED_KEY, JSON.stringify(m)); } catch (_) {} }
+  function _sk8First(m, today) { if (!m.first) { m.first = today; _sk8Keep(m); } return m.first; }
+  // Called with every new step count of today: at 8,000 the day is saved.
+  function _sk8Mark(steps) {
     const today = getDeviceLocalDate();
-    if (_sk8FillBusy || today < SK8_FROM || typeof Health === 'undefined' || !Health.isAvailable || !Health.isAvailable() ||
+    if (today < SK8_FROM || !(steps >= SK8_GOAL)) return;
+    const m = _sk8Mine(), was = m.d[today] || 0;
+    _sk8First(m, today);
+    if (steps > was) { m.d[today] = Math.round(steps); _sk8Keep(m); }
+    if (!was) _sk8Remind();
+  }
+  function _sk8Kept() { let k = null; try { k = JSON.parse(localStorage.getItem(SK8_CACHE_KEY) || 'null'); } catch (_) {} return k && k.u === _sk8User() ? k : null; }
+  function _sk8Next(k) { const p = k.split('-').map(Number), d = new Date(Date.UTC(p[0], p[1] - 1, p[2] + 1)); return d.toISOString().slice(0, 10); }
+  // The streak going now: the server's, plus the days this phone saved after it (the server may not have heard yet).
+  function _sk8Now(me, today) {
+    const d = _sk8Mine().d, end = (me && me.current > 0 && me.end) || '';
+    if (end && end >= today) return me.current;
+    let n = 0, k = d[today] >= SK8_GOAL ? today : lbPrevDate(today);
+    for (; k >= SK8_FROM; k = lbPrevDate(k)) { if (k === end) return n + me.current; if (!(d[k] >= SK8_GOAL)) break; n++; }
+    return n;
+  }
+  // Apple Health's own numbers for the days before a first open made by January 10 (they count), and for the last two days (an
+  // evening walk after the day was saved still adds its steps).
+  let _sk8FillBusy = false;
+  async function _sk8Fill(m, today) {
+    if (_sk8FillBusy || typeof Health === 'undefined' || !Health.isAvailable || !Health.isAvailable() ||
         typeof Health.permissionStatus !== 'function' || Health.permissionStatus() !== 'granted' || typeof Health.getStepsBetween !== 'function') return;
     _sk8FillBusy = true;
     try {
-      const kept = _sk8Kept(), have = _sk8Days(), ask = [], late = lbPrevDate(lbPrevDate(today));   // a watch can send the last two days late
-      for (let k = lbPrevDate(today < SK8_TO ? today : _sk8Next(SK8_TO)); k && k >= SK8_FROM && ask.length < 60; k = lbPrevDate(k)) if ((kept[k] === undefined || k >= late) && (have[k] || 0) < SK8_GOAL) ask.push(k);
+      const ask = [], late = lbPrevDate(lbPrevDate(today));
+      for (let k = lbPrevDate(today), i = 0; k >= SK8_FROM && i < 12; k = lbPrevDate(k), i++) if (k >= late ? m.d[k] || k < m.first : m.first <= SK8_GRACE && k < m.first && m.h[k] === undefined) ask.push(k);
       for (const k of ask) {
         const e = new Date(k + 'T00:00:00'); e.setDate(e.getDate() + 1);
         const n = await Health.getStepsBetween(new Date(k + 'T00:00:00').toISOString(), e.toISOString());
-        if (typeof n === 'number' && Number.isFinite(n)) kept[k] = Math.max(0, Math.round(n));
+        if (typeof n === 'number' && Number.isFinite(n)) m.h[k] = Math.max(0, Math.round(n));
         else break;   // Apple Health did not answer: ask again next time
       }
-      if (ask.length) localStorage.setItem(SK8_FILL_KEY, JSON.stringify(kept));
+      if (ask.length) { const now = _sk8Mine(); now.first = now.first || m.first; Object.assign(now.h, m.h); _sk8Keep(now); }
     } catch (_) {} finally { _sk8FillBusy = false; }
   }
   let _sk8Sent = '';
   async function _sk8Sync() {
     const today = getDeviceLocalDate();
     if (today < SK8_FROM || !window.Auth || typeof Auth.submitStreak8k !== 'function' || (Auth.isGuest && Auth.isGuest())) return null;
-    await _sk8Fill();
-    const days = _sk8Days(), sig = today + JSON.stringify(days);
+    let m = _sk8Mine(); _sk8First(m, today);
+    const sd = loadLeaderboardState().steps_daily || {};
+    if (sd[today] >= SK8_GOAL) _sk8Mark(sd[today]);
+    await _sk8Fill(m, today); m = _sk8Mine();
+    const days = {};
+    [sd, m.h, m.d].forEach(o => { for (const k in o) if (k >= SK8_FROM && k <= today && o[k] > 0) days[k] = Math.max(days[k] || 0, Math.round(o[k])); });
+    const saved = Object.keys(m.d).sort(), sig = m.u + today + JSON.stringify([days, saved]);
     if (sig === _sk8Sent || !Object.keys(days).length) return null;
     let r = null;
-    try { r = await Auth.submitStreak8k(today, days); } catch (_) {}
-    if (r && r.ok) { _sk8Sent = sig; _sk8Reward(r.me); }
+    try { r = await Auth.submitStreak8k(today, days, { saved: saved, first: m.first, tz: -new Date().getTimezoneOffset() }); } catch (_) {}
+    if (r && r.ok) {
+      _sk8Sent = sig;
+      const kept = _sk8Kept() || {}; try { localStorage.setItem(SK8_CACHE_KEY, JSON.stringify({ u: m.u, rows: kept.rows, me: r.me })); } catch (_) {}
+      _sk8Reward(r.me); _sk8Remind();
+    }
     return r;
+  }
+  // Owner 2026-12-27: "a reminder for those with a strong live streak especially after 7-days". 8 PM on the phone, today if the day
+  // is not saved yet, and tomorrow; saving the day takes that day's away. The Settings switch and a pause silence it.
+  function _sk8Remind() {
+    try {
+      const cap = window.Capacitor, ln = cap && cap.isNativePlatform && cap.isNativePlatform() && cap.Plugins && cap.Plugins.LocalNotifications;
+      if (!ln || typeof ln.schedule !== 'function') return null;
+      const today = getDeviceLocalDate(), kept = _sk8Kept(), n = _sk8Now(kept && kept.me, today), done = _sk8Mine().d[today] >= SK8_GOAL;
+      const quiet = localStorage.getItem('hb_notif_disabled') === '1', paused = parseInt(localStorage.getItem('hb_notif_paused_until') || '0', 10) || 0;
+      const notes = [];
+      if (today >= SK8_FROM && n >= SK8_KEEP && !quiet) [0, 1].forEach(i => {
+        const at = new Date(); at.setDate(at.getDate() + i); at.setHours(20, 0, 0, 0);
+        // tomorrow's only stands if today is saved: a streak that ends tonight is not nagged about
+        if ((i === 0 ? !done : done) && at.getTime() > Date.now() && at.getTime() > paused) notes.push({ id: SK8_NOTE_IDS[i], title: 'Your ' + n + '-day streak', body: 'Reach 8,000 steps and open Awakened before midnight.', schedule: { at: at, allowWhileIdle: true }, extra: { kind: 'streak8k' } });
+      });
+      Promise.resolve(ln.cancel({ notifications: SK8_NOTE_IDS.map(id => ({ id: id })) })).catch(() => {}).then(() => { if (notes.length) return ln.schedule(_ntx({ notifications: notes })); }).catch(() => {});
+      return notes;
+    } catch (_) { return null; }
+  }
+  // The rules, behind the small "i" (owner: "a small rules button or like info i").
+  function _sk8Rules() {
+    if (document.getElementById('sk8-rules')) return;
+    const el = document.createElement('div'); el.id = 'sk8-rules'; el.className = 'sk8-rules';
+    const list = ['Walk 8,000 steps every day, starting January 1, 2027.', 'Reach 8,000 and open Awakened before midnight, or the day is lost.', 'Miss one day and the streak ends. No exceptions.',
+      'Ended streaks of 7 days or more stay on the board, crossed out.', 'Start again any time. Each streak gets its own row.', 'Most days ranks first. Ties go to more steps.',
+      'Steps typed into Apple Health don\u2019t count.', '60 days in one streak earns the Boots of the Sixty-Day March.'];
+    if (getDeviceLocalDate() <= SK8_GRACE) list.push('Late start? Open the app by January 10 and your days since January 1 count.');
+    el.innerHTML = '<div class="sk8-rp" role="dialog" aria-modal="true" aria-label="8K Streak rules"><button type="button" class="sk8-rx" aria-label="Close">\u2715</button><h3>8K Streak rules</h3><ul>' +
+      list.map(t => '<li>' + esc(t) + '</li>').join('') + '</ul></div>';
+    el.addEventListener('click', e => { if (e.target === el || e.target.closest('.sk8-rx')) el.remove(); });
+    document.body.appendChild(el);
   }
   // W1634 — the boots, given on the server's word alone (it leaves out days from before the account), and given back the same
   // way to a phone that lost its items. The strip shows the run going now: only a run still alive can reach 60.
@@ -72037,43 +72095,41 @@
     const c = CARDS[SK8_PRIZE], goal = c.earned.streak, today = getDeviceLocalDate();
     let e = null; try { e = (getInventory().cards || {})[SK8_PRIZE]; } catch (_) {}
     const own = !!(e && e.count > 0);
-    if (today > SK8_TO && !own) return '';
-    const n = own ? goal : today < SK8_FROM ? 0 : Math.min(goal, Math.max(_sk8Runs(_sk8Days(), today).current, (me && me.current) || 0));
+    const n = own ? goal : today < SK8_FROM ? 0 : Math.min(goal, _sk8Now(me, today));
     return '<button type="button" class="sk8-rule sk8-prize" data-sk8-prize="1"><img src="' + esc(c.art_path) + '" alt="" decoding="async"><span class="sk8-pt"><b>' + esc(c.name) +
       '</b><span class="sk8-bar"><i style="width:' + (n / goal * 100).toFixed(1) + '%"></i></span><span class="sk8-ln"><span>' + n + ' / ' + goal + ' days</span>' +
       (own ? '<span>Earned</span>' : n < goal ? '<span>' + (goal - n) + ' to go</span>' : '') + '</span></span></button>';
   }
   function _sk8Card(me) {
-    const today = getDeviceLocalDate(), box = '<div class="sk8-top">';
+    const today = getDeviceLocalDate(), box = '<button type="button" class="sk8-i" aria-label="8K Streak rules"><i>i</i></button><div class="sk8-top">';
     if (today < SK8_FROM) {
       const left = Math.round((Date.parse(SK8_FROM + 'T00:00:00Z') - Date.parse(today + 'T00:00:00Z')) / 86400000);
       return box + '<span class="sk8-ring is-off"><b>0</b></span><div class="sk8-t"><h3>' + (left === 1 ? 'Starts tomorrow' : 'Starts in ' + left + ' days') +
         '</h3><p>From January 1, walk 8,000 steps every day. How long can you go?</p></div></div>';
     }
-    const days = _sk8Days(), mine = _sk8Runs(days, today), srv = me || {};
-    // the server knows every day this account ever sent; this phone knows today first
-    const r = (srv.days || 0) > mine.days ? { days: srv.days, alive: !!srv.alive, current: Math.max(srv.current || 0, mine.current) } : mine;
-    const n = days[today] || 0, dead = r.days > 0 && !r.alive, over = today > SK8_TO;
-    const rank = srv.rank && srv.days === r.days ? '<span>#' + srv.rank + ' in 2027</span><span> · </span>' : '';
-    const title = dead ? (r.days === 1 ? 'Ended at 1 day' : 'Ended at ' + r.days + ' days') : (r.days === 1 ? '1 day in a row' : r.days + ' days in a row');
-    const sub = over ? rank + '<span>2027 is over</span>'
-      : dead ? '<span>New streak: ' + r.current + '</span><br><span>Reach ' + (r.days + 1) + ' to lose the skull</span>'
-      : r.days ? rank + '<span>Still alive</span>' : '<span>Walk 8,000 steps today to start</span>';
-    const bar = over ? '' : '<div class="sk8-bar"><i style="width:' + Math.min(100, n / SK8_GOAL * 100).toFixed(1) + '%"></i></div><div class="sk8-ln"><span>' + n.toLocaleString('en-US') + ' / 8,000</span><span>' +
-      (n >= SK8_GOAL ? 'Done today' : (SK8_GOAL - n).toLocaleString('en-US') + ' to go') + '</span></div>';
-    // this week: the days that counted, today, and the day that broke a run
+    const m = _sk8Mine(), cur = _sk8Now(me, today), best = Math.max(cur, (me && me.days) || 0), dead = !cur && best > 0;
+    const n = Math.max((loadLeaderboardState().steps_daily || {})[today] || 0, m.d[today] || 0), done = n >= SK8_GOAL;
+    const title = dead ? 'Start a new streak' : cur === 1 ? '1 day in a row' : cur + ' days in a row';
+    const old = best > cur ? '<span>' + (best === 1 ? 'Best: 1 day' : 'Best: ' + best + ' days') + '</span>' : '';
+    const sub = !cur ? old || '<span>Walk 8,000 steps today to start</span>'
+      : (me && me.rank && me.current === cur ? '<span>#' + me.rank + '</span><span> · </span>' : '') + (old || '<span>Still alive</span>');
+    const bar = '<div class="sk8-bar"><i style="width:' + Math.min(100, n / SK8_GOAL * 100).toFixed(1) + '%"></i></div><div class="sk8-ln"><span>' + n.toLocaleString('en-US') + ' / 8,000</span><span>' +
+      (done ? 'Today is saved' : (SK8_GOAL - n).toLocaleString('en-US') + ' to go') + '</span></div>';
+    // this week: the days that counted, today, and the day that broke a streak
+    const from = me && me.current > 0 && me.end ? new Date(Date.parse(me.end + 'T00:00:00Z') - (me.current - 1) * 86400000).toISOString().slice(0, 10) : '';
+    const ok = k => m.d[k] >= SK8_GOAL || (!!from && k >= from && k <= me.end);
     const keys = []; { const d = new Date(today + 'T00:00:00'); let k = today; for (let i = 0; i < d.getDay(); i++) k = lbPrevDate(k); for (let i = 0; i < 7; i++) { keys.push(k); k = _sk8Next(k); } }
     const wk = _wkLetters(['S', 'M', 'T', 'W', 'T', 'F', 'S']).map((l, i) => {
-      const k = keys[i], ok = (days[k] || 0) >= SK8_GOAL;
-      const c = ok ? 'd' : k === today ? 'n' : (k < today && k > SK8_FROM && (days[lbPrevDate(k)] || 0) >= SK8_GOAL) ? 'm' : '';
+      const k = keys[i], c = ok(k) ? 'd' : k === today ? 'n' : (k < today && k > SK8_FROM && ok(lbPrevDate(k))) ? 'm' : '';
       return '<span class="' + c + '">' + l + '</span>';
     }).join('');
-    return box + '<span class="sk8-ring' + (dead ? ' is-off' : '') + '">' + (dead ? '<i class="sk8-skull"></i>' : '<b>' + r.days + '</b>') + '</span><div class="sk8-t"><h3>' + title + '</h3><p>' + sub + '</p>' + bar +
-      '</div></div>' + (over ? '' : '<div class="sk8-wk">' + wk + '</div>');
+    return box + '<span class="sk8-ring' + (dead ? ' is-off' : '') + '">' + (dead ? '<i class="sk8-skull"></i>' : '<b>' + cur + '</b>') + '</span><div class="sk8-t"><h3>' + title + '</h3><p>' + sub + '</p>' + bar +
+      '</div></div><div class="sk8-wk">' + wk + '</div>';
   }
   function _sk8Board(rows) {
-    if (getDeviceLocalDate() < SK8_FROM) return '<div class="sk8-rule"><i class="sk8-skull"></i><p>Miss one day and your streak ends. Your name stays on the board with a skull.</p></div>';
-    if (!rows || !rows.length) return '<div class="lb-rank-empty"><div class="lb-rank-empty-title">No streaks yet</div></div>';
+    if (getDeviceLocalDate() < SK8_FROM) return '<div class="sk8-rule"><i class="sk8-skull"></i><p>Miss one day and your streak ends. From 7 days up it stays on the board, crossed out.</p></div>';
+    rows = (rows || []).filter(r => r.days > 0);   // owner: "No zeroes allowed on this list"
+    if (!rows.length) return '<div class="lb-rank-empty"><div class="lb-rank-empty-title">No streaks yet</div></div>';
     const my = lbGetMyAlias();
     return '<div class="sk8-tb"><div class="sk8-r sk8-h"><span>Rank</span><span>Name</span><i></i><span>Days</span><span>Steps</span></div>' + rows.map(r => {
       const isMe = !!my && r.alias === my;
@@ -72087,25 +72143,25 @@
     if (!listEl || !card) return;
     ['lb-week-reset', 'lb-rank-mebest'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.add('hidden'); });
     const blurb = document.getElementById('lb-rank-blurb'); if (blurb) blurb.textContent = '';
-    let kept = null;
-    try { kept = JSON.parse(localStorage.getItem(SK8_CACHE_KEY) || 'null'); } catch (_) {}
+    let kept = _sk8Kept();
     card.innerHTML = _sk8Card(kept && kept.me);
+    card.onclick = e => { if (e.target.closest('.sk8-i')) _sk8Rules(); };
     card.classList.remove('hidden');
     let me = kept && kept.me;
     const paint = html => { listEl.innerHTML = _sk8Prize(me) + html; };   // W1634 — the boots over the board
     if (getDeviceLocalDate() < SK8_FROM) { paint(_sk8Board([])); return; }
     paint(kept && kept.rows ? _sk8Board(kept.rows) : lbBuildLoadingSkeleton());
-    try { await _sk8Sync(); } catch (_) {}
+    try { const p = await _sk8Sync(); if (p && p.ok) me = p.me; } catch (_) {}
     let r;
     try { r = await window.Auth.fetchStreak8k(); } catch (_) { r = { ok: false, code: 'NETWORK' }; }
     if (_lbCurrentOpenMetric !== metric || _lbCurrentTab !== 'streak-8k') return;
     if (r && r.ok) {
-      try { localStorage.setItem(SK8_CACHE_KEY, JSON.stringify({ rows: r.rows, me: r.me })); } catch (_) {}
+      try { localStorage.setItem(SK8_CACHE_KEY, JSON.stringify({ u: _sk8User(), rows: r.rows, me: r.me })); } catch (_) {}
       me = r.me; _sk8Reward(me);
       card.innerHTML = _sk8Card(me);
       paint(_sk8Board(r.rows));
     } else if (r && r.code === 'EXPIRED') window.location.reload();
-    else if (!kept) paint(lbBuildErrorState(r && r.code));
+    else { card.innerHTML = _sk8Card(me); if (!(kept && kept.rows)) paint(lbBuildErrorState(r && r.code)); }
   }
 
   // W319 — "Hunters in your rank" cohort board. Fetches the caller's rank-

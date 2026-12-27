@@ -1,21 +1,28 @@
 /**
- * step-streak.ts — W1632: the 2027 challenge, days in a row with 8,000 steps. Pure date + number work (no DB, no clock).
+ * step-streak.ts — W1632/W1635: the 8K Streak, days in a row with 8,000 steps. Pure date + number work (no DB, no clock).
  *
- * Owner 2026-12-27: "How many consecutive days you can walk 8,000 steps", "like the Ironman high scores on osrs", and on a
- * missed day: "you can try again but the streak starts over so you have to climb again".
+ * Owner 2026-12-27: "How many consecutive days you can walk 8,000 steps", "like the Ironman high scores on osrs", "you can try
+ * again but the streak starts over so you have to climb again". The rules he settled the same day:
+ *   - a day counts when its 8,000 steps were in the app before the hunter's own midnight ("forgetting to open the app will kill
+ *     a streak"); the phone says which days it saved in time, so our server being down never ends a streak;
+ *   - through January 10 the first open counts the days back to January 1;
+ *   - every streak has its own row; an ended one stays, crossed out, from 7 days up;
+ *   - there is no last day: the board never resets.
  */
 import { STEP_TOTAL_PER_DAY_CEILING } from './metrics';
 
+/** The year the board began: its id in step_streaks. */
 export const STREAK_YEAR = 2027;
 export const STREAK_GOAL = 8000;
-/** A hunter not heard from for this many days carries the skull until the app is opened again (their phone may still know). */
-export const STREAK_SILENT_DAYS = 3;
+/** An ended streak shorter than this leaves the board. */
+export const STREAK_KEEP_DAYS = 7;
+/** First open on or before January 10 (index 9): the days before it still count. */
+export const STREAK_GRACE_INDEX = 9;
 
 const DAY = 86_400_000;
 const T0 = Date.UTC(STREAK_YEAR, 0, 1);
-export const STREAK_DAYS = Math.round((Date.UTC(STREAK_YEAR + 1, 0, 1) - T0) / DAY);
 
-/** 'YYYY-MM-DD' → day of the challenge year (Jan 1 = 0; before it is negative), or null when it is no real date. */
+/** 'YYYY-MM-DD' → day of the challenge (Jan 1, 2027 = 0; before it is negative), or null when it is no real date. */
 export function streakDayIndex(key: unknown): number | null {
   if (typeof key !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(key)) return null;
   const t = Date.parse(key + 'T00:00:00Z');
@@ -27,47 +34,46 @@ export function streakDayKey(index: number): string {
   return new Date(T0 + index * DAY).toISOString().slice(0, 10);
 }
 
-/** The stored days and the phone's days together: a day is only ever raised. Days after `today` are dropped. */
-export function mergeStreakDays(stored: unknown, sent: unknown, today: number): number[] {
+/**
+ * The stored days and the phone's days together; a day is only ever raised. A past day is taken when the phone saved it in time
+ * (`saved`), when it comes before a first open made by January 10, or when it already counts here (a later walk adds its steps).
+ */
+export function mergeStreakDays(stored: unknown, sent: unknown, today: number, saved: unknown, firstDay: number): number[] {
   const out: number[] = [];
-  const last = Math.min(today, STREAK_DAYS - 1);
   const old = Array.isArray(stored) ? stored : [];
-  for (let i = 0; i <= last; i++) out.push(Number.isFinite(old[i]) && old[i] > 0 ? Math.floor(old[i]) : 0);
+  for (let i = 0; i <= today; i++) out.push(Number.isFinite(old[i]) && old[i] > 0 ? Math.floor(old[i]) : 0);
+  const kept = new Set((Array.isArray(saved) ? saved : []).map(streakDayIndex));
   if (sent && typeof sent === 'object' && !Array.isArray(sent)) {
     for (const [key, raw] of Object.entries(sent as Record<string, unknown>)) {
       const i = streakDayIndex(key);
-      if (i === null || i < 0 || i > last) continue;
+      if (i === null || i < 0 || i > today) continue;
       if (typeof raw !== 'number' || !Number.isFinite(raw) || raw <= 0) continue;
-      out[i] = Math.max(out[i], Math.min(Math.floor(raw), STEP_TOTAL_PER_DAY_CEILING));
+      const inTime = i === today || kept.has(i) || out[i] >= STREAK_GOAL || (firstDay <= STREAK_GRACE_INDEX && i < firstDay);
+      if (inTime) out[i] = Math.max(out[i], Math.min(Math.floor(raw), STEP_TOTAL_PER_DAY_CEILING));
     }
   }
   return out;
 }
 
-export interface StreakRun { days: number; steps: number; end: string | null }
+export interface StreakRun { days: number; steps: number; start: string; end: string }
 
-/**
- * The longest run and the one going now, counting from day `from`. Today counts once it reaches the goal and never breaks a
- * run before it is over. A new run must BEAT the longest to replace it: a tie leaves the earlier one (and its skull).
- */
-export function streakRuns(days: number[], from: number, today: number): { best: StreakRun; cur: StreakRun } {
-  let best: StreakRun = { days: 0, steps: 0, end: null };
-  let cur: StreakRun = { days: 0, steps: 0, end: null };
-  for (let i = Math.max(0, from); i <= Math.min(today, STREAK_DAYS - 1); i++) {
+/** Every streak from day `from` on, oldest first. Today counts once it reaches the goal and never ends a streak before it is over. */
+export function streakRuns(days: number[], from: number, today: number): { runs: StreakRun[]; best: StreakRun | null; cur: StreakRun | null } {
+  const runs: StreakRun[] = [];
+  let cur: StreakRun | null = null;
+  for (let i = Math.max(0, from); i <= today; i++) {
     const s = days[i] || 0;
     if (s >= STREAK_GOAL) {
-      cur = { days: cur.days + 1, steps: cur.steps + s, end: streakDayKey(i) };
-      if (cur.days > best.days) best = cur;
-    } else if (i < today) {
-      cur = { days: 0, steps: 0, end: null };
-    }
+      if (cur) { cur.days++; cur.steps += s; cur.end = streakDayKey(i); }
+      else { cur = { days: 1, steps: s, start: streakDayKey(i), end: streakDayKey(i) }; runs.push(cur); }
+    } else if (i < today) cur = null;
   }
-  return { best, cur };
+  let best: StreakRun | null = null;
+  for (const r of runs) if (!best || r.days > best.days || (r.days === best.days && r.steps > best.steps)) best = r;
+  return { runs, best, cur };
 }
 
-/** Does the longest run still stand? Its last day is the hunter's yesterday or today, and we have heard from them lately. */
-export function streakAlive(bestEnd: string | null, syncedDay: string, serverDay: string): boolean {
-  const end = streakDayIndex(bestEnd), synced = streakDayIndex(syncedDay), now = streakDayIndex(serverDay);
-  if (end === null || synced === null || now === null) return false;
-  return end >= synced - 1 && synced >= Math.min(now, STREAK_DAYS) - STREAK_SILENT_DAYS;
+/** When a streak whose last day is `end` is over: the midnight that closes the day after it, on the hunter's clock (`tz` = minutes ahead of UTC). */
+export function streakAliveUntil(end: string, tz: number): number {
+  return T0 + ((streakDayIndex(end) as number) + 2) * DAY - tz * 60_000;
 }

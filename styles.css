@@ -41692,6 +41692,12 @@ html.v4 #lb-rank-sheet .lb-rank-list{margin:9px -12px 0;padding:3px 12px 18px}
 .sk8-rule .sk8-skull{flex:none;width:28px;height:33px}.sk8-rule p{margin:0;font:500 15px/20px var(--fg-s);color:#d3cbbb}
 /* the table: Rank, Name, Days, Steps */
 /* W1634 — the 60-day boots over the 8K Streak board */
+/* W1635 — the rules, behind the small i */
+.sk8{position:relative}.sk8-i{position:absolute;top:-9px;right:-9px;z-index:1;width:44px;height:44px;padding:0;border:0;background:none;display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent}.sk8-i i{width:22px;height:22px;box-sizing:border-box;border:1.5px solid #c9862f;border-radius:50%;background:#0a0d14;font:italic 700 15px/18px Georgia,serif;color:#f3c765;text-align:center}.sk8-i:active{opacity:.7}.sk8-t h3{padding-right:20px}
+.sk8-rules{position:fixed;inset:0;z-index:9310;display:flex;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top) + 16px) 14px calc(env(safe-area-inset-bottom) + 16px);box-sizing:border-box;background:rgba(0,0,0,.78)}
+.sk8-rp{position:relative;width:100%;max-width:400px;max-height:100%;overflow:hidden auto;touch-action:pan-y;overscroll-behavior:contain;box-sizing:border-box;padding:6px 8px 8px;border:solid;border-width:15px 16px;border-image:url(assets/forge/big.webp) 40 44 fill/16px 17px stretch;font-family:var(--fg-s)}
+.sk8-rp h3{margin:0 40px 6px 0;font:700 21px/28px var(--fg-c);color:#f3c765}.sk8-rx{position:absolute;top:-4px;right:0;width:44px;height:44px;padding:0;border:0;background:none;color:#d3cbbb;font:600 17px/44px var(--fg-s)}
+.sk8-rp ul{list-style:none;margin:0;padding:0}.sk8-rp li{padding:8px 0;border-top:1px solid rgba(141,122,85,.28);font:500 15.5px/21px var(--fg-s);color:#e6dfd0}
 .sk8-prize{width:100%;box-sizing:border-box;gap:12px;margin:0 0 10px;padding:4px 7px 5px;background:none;text-align:left;color:inherit;-webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent}.sk8-prize:active{opacity:.82}
 .sk8-prize img{flex:none;width:66px;height:66px;object-fit:cover;box-sizing:border-box;border:1.5px solid #c9862f;border-radius:6px;background:#000}.sk8-pt{flex:1;min-width:0}.sk8-pt b{display:block;font:700 16px/20px var(--fg-c);color:#f3c765}
 .sk8-prize .sk8-bar{display:block;margin-top:5px}.sk8-prize .sk8-bar i{background:linear-gradient(#ffe7a3,#eab54e 45%,#8a5a12)}

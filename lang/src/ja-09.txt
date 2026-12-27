@@ -175,24 +175,16 @@
 ~From January 1, walk 8,000 steps every day. How long can you go?|1月1日から毎日8,000歩。何日続けられる？
 ~1 day in a row|1日連続
 ~{0} days in a row|{0}日連続
-~Ended at 1 day|1日で終了
-~Ended at {0} days|{0}日で終了
-~New streak: {0}|新しい連続：{0}
-~Reach {0} to lose the skull|{0}日でドクロが消える
 ~Still alive|継続中
 ~Walk 8,000 steps today to start|今日8,000歩でスタート
-~#{0} in 2027|2027年 {0}位
-~2027 is over|2027年は終了
 ~{0} / 8,000|{0} / 8,000
 ~Done today|今日は達成
 ~{0} to go|あと{0}
 ~Name|名前
 ~No streaks yet|まだ記録なし
-~Miss one day and your streak ends. Your name stays on the board with a skull.|1日でも逃すと連続は終わり。名前はドクロ付きで残る。
 ~On the way|あと少し
 ~{0} to the 100K Club|100Kクラブまで{0}
 ~Streak ended|連続終了
-~From January 1, walk 8,000 steps every day and climb a new board. Miss a day and your row gets a skull until you beat your old streak.|1月1日から毎日8,000歩で新しいランキングに挑戦。1日逃すとドクロが付き、前の連続記録を超えるまで消えない。
 ~Boots of the Sixty-Day March|六十日行軍のブーツ
 ~of the Sixty-Day March|六十日行軍の
 ~Sixty days on the road. Not one missed.|六十日の道のり。一日も欠かさず。
@@ -207,3 +199,21 @@
 ~Yours to keep, even when the streak ends.|連続が途切れても、ずっとあなたのもの。
 ~{0} / {1} days|{0} / {1}日
 ~Walk 8,000 steps a day for 60 days in a row and earn a Mega-Rare pair of boots. Nobody can buy them.|1日8,000歩を60日連続で歩くと、メガレアのブーツが手に入ります。買うことはできません。
+~Start a new streak|新しい連続を始めよう
+~Best: 1 day|最高：1日
+~Best: {0} days|最高：{0}日
+~Today is saved|今日の分は保存済み
+~Miss one day and your streak ends. From 7 days up it stays on the board, crossed out.|1日でも逃すと連続は終わり。7日以上の記録は、線を引かれて残る。
+~From January 1, reach 8,000 steps every day and open the app before midnight to save it. Miss one day and the streak ends, but its row stays on the board, crossed out.|1月1日から毎日8,000歩を歩き、夜12時までにアプリを開いて保存しよう。1日逃すと連続は終わるが、記録は線を引かれてランキングに残る。
+~8K Streak rules|8千歩連続のルール
+~Walk 8,000 steps every day, starting January 1, 2027.|2027年1月1日から毎日8,000歩を歩く。
+~Reach 8,000 and open Awakened before midnight, or the day is lost.|8,000歩を達成し、夜12時までにAwakenedを開く。開かないとその日は無効。
+~Miss one day and the streak ends. No exceptions.|1日でも逃すと連続は終わり。例外なし。
+~Ended streaks of 7 days or more stay on the board, crossed out.|終わった連続は、7日以上なら線を引かれてランキングに残る。
+~Start again any time. Each streak gets its own row.|いつでも再挑戦できる。連続ごとに別の行で記録される。
+~Most days ranks first. Ties go to more steps.|日数が多いほど上位。同じ日数なら歩数で決まる。
+~Steps typed into Apple Health don’t count.|Appleヘルスケアに手入力した歩数は対象外。
+~60 days in one streak earns the Boots of the Sixty-Day March.|1回の連続で60日に達すると「六十日行軍のブーツ」が手に入る。
+~Late start? Open the app by January 10 and your days since January 1 count.|出遅れても大丈夫。1月10日までにアプリを開けば、1月1日からの日数が数えられる。
+~Your {0}-day streak|{0}日連続中
+~Reach 8,000 steps and open Awakened before midnight.|8,000歩を達成して、夜12時までにAwakenedを開こう。

@@ -133,35 +133,45 @@
 ~From January 1, walk 8,000 steps every day. How long can you go?|Desde el 1 de enero, camina 8,000 pasos cada día. ¿Hasta dónde llegas?
 ~1 day in a row|1 día seguido
 ~{0} days in a row|{0} días seguidos
-~Ended at 1 day|Terminó en 1 día
-~Ended at {0} days|Terminó en {0} días
-~New streak: {0}|Nueva racha: {0}
-~Reach {0} to lose the skull|Llega a {0} para quitar la calavera
 ~Still alive|Sigue viva
 ~Walk 8,000 steps today to start|Camina 8,000 pasos hoy para empezar
-~#{0} in 2027|#{0} en 2027
-~2027 is over|2027 terminó
 ~{0} / 8,000|{0} / 8,000
 ~Done today|Hecho por hoy
 ~{0} to go|faltan {0}
 ~Name|Nombre
 ~No streaks yet|Aún no hay rachas
-~Miss one day and your streak ends. Your name stays on the board with a skull.|Si fallas un día, tu racha termina. Tu nombre se queda en la tabla con una calavera.
 ~On the way|En camino
 ~{0} to the 100K Club|{0} para el Club 100K
 ~Streak ended|Racha terminada
-~From January 1, walk 8,000 steps every day and climb a new board. Miss a day and your row gets a skull until you beat your old streak.|Desde el 1 de enero, camina 8,000 pasos cada día y sube en una tabla nueva. Si fallas un día, tu fila lleva una calavera hasta que superes tu racha anterior.
 ~Boots of the Sixty-Day March|Botas de la Marcha de Sesenta Días
 ~of the Sixty-Day March|de la Marcha de Sesenta Días
 ~Sixty days on the road. Not one missed.|Sesenta días en el camino. Ni uno perdido.
-~Walk 8,000 steps a day, 60 days in a row|Camina 8000 pasos al día, 60 días seguidos
-~Walk 8,000 steps a day, 60 days in a row. Can’t be bought or sold.|Camina 8000 pasos al día, 60 días seguidos. No se puede comprar ni vender.
-~60 days of 8,000 steps|60 días de 8000 pasos
-~8,000 steps a day, 60 days in a row|8000 pasos al día, 60 días seguidos
-~8,000 STEPS A DAY|8000 PASOS AL DÍA
+~Walk 8,000 steps a day, 60 days in a row|Camina 8,000 pasos al día, 60 días seguidos
+~Walk 8,000 steps a day, 60 days in a row. Can’t be bought or sold.|Camina 8,000 pasos al día, 60 días seguidos. No se puede comprar ni vender.
+~60 days of 8,000 steps|60 días de 8,000 pasos
+~8,000 steps a day, 60 days in a row|8,000 pasos al día, 60 días seguidos
+~8,000 STEPS A DAY|8,000 PASOS AL DÍA
 ~60 DAYS IN A ROW|60 DÍAS SEGUIDOS
 ~8K STREAK|RACHA 8K
 ~The march is yours.|La marcha es tuya.
 ~Yours to keep, even when the streak ends.|Son tuyas, aunque termine la racha.
 ~{0} / {1} days|{0} / {1} días
-~Walk 8,000 steps a day for 60 days in a row and earn a Mega-Rare pair of boots. Nobody can buy them.|Camina 8000 pasos al día durante 60 días seguidos y gana unas botas megarraras. Nadie puede comprarlas.
+~Walk 8,000 steps a day for 60 days in a row and earn a Mega-Rare pair of boots. Nobody can buy them.|Camina 8,000 pasos al día durante 60 días seguidos y gana unas botas megarraras. Nadie puede comprarlas.
+~Start a new streak|Empieza una racha nueva
+~Best: 1 day|Récord: 1 día
+~Best: {0} days|Récord: {0} días
+~Today is saved|Hoy está guardado
+~Miss one day and your streak ends. From 7 days up it stays on the board, crossed out.|Si fallas un día, tu racha termina. Desde 7 días se queda en la tabla, tachada.
+~From January 1, reach 8,000 steps every day and open the app before midnight to save it. Miss one day and the streak ends, but its row stays on the board, crossed out.|Desde el 1 de enero, llega a 8,000 pasos cada día y abre la app antes de medianoche para guardarlo. Si fallas un día, la racha termina, pero su fila se queda en la tabla, tachada.
+~8K Streak rules|Reglas de la Racha 8K
+~Walk 8,000 steps every day, starting January 1, 2027.|Camina 8,000 pasos cada día desde el 1 de enero de 2027.
+~Reach 8,000 and open Awakened before midnight, or the day is lost.|Llega a 8,000 y abre Awakened antes de medianoche, o el día se pierde.
+~Miss one day and the streak ends. No exceptions.|Si fallas un día, la racha termina. Sin excepciones.
+~Ended streaks of 7 days or more stay on the board, crossed out.|Las rachas terminadas de 7 días o más se quedan en la tabla, tachadas.
+~Start again any time. Each streak gets its own row.|Empieza de nuevo cuando quieras. Cada racha tiene su propia fila.
+~Most days ranks first. Ties go to more steps.|Gana quien tenga más días. En empate, más pasos.
+~Steps typed into Apple Health don’t count.|Los pasos escritos a mano en Apple Health no cuentan.
+~60 days in one streak earns the Boots of the Sixty-Day March.|60 días en una sola racha te dan las Botas de la Marcha de Sesenta Días.
+~Late start? Open the app by January 10 and your days since January 1 count.|¿Empiezas tarde? Abre la app antes del 11 de enero y cuentan tus días desde el 1 de enero.
+~Your {0}-day streak|Tu racha de {0} días
+~Reach 8,000 steps and open Awakened before midnight.|Llega a 8,000 pasos y abre Awakened antes de medianoche.
