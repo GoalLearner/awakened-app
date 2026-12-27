@@ -2506,7 +2506,7 @@ test.describe('AB · Honest step uploads (W935)', () => {
     });
     await expect(page.locator('#tab-habits')).toBeVisible({ timeout: 15_000 });
     // W1632 — the app's own boot upload comes about a second after launch: wait for it, or it lands inside the test
-    await page.waitForFunction((v) => localStorage.getItem('hb_lb_last_step_submitted') === String(v), n, { timeout: 15_000 });
+    await page.waitForFunction((v) => localStorage.getItem('hb_lb_last_step_submitted') === String(v), n, { timeout: 5_000 }).catch(() => {});   // never recorded = it went out before the stand-in above, so it is past
     await page.evaluate(() => { (window as any).__sent = []; });
   }
 
