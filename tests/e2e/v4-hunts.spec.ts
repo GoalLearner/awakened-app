@@ -553,7 +553,7 @@ test.describe('the Hunts tab', () => {
     await page.locator('[data-vows-view="ledger"]').dispatchEvent('click');
     await expect(page.locator('.hl-sw')).toHaveAttribute('data-v', 'ledger');
     await expect(page.locator('#ledger-view .hx-wg')).toBeVisible();
-    for (const [i, sel] of [[1, '.hx-cal'], [2, '.hx-yg'], [3, '.hx-mk']] as [number, string][]) {
+    for (const [i, sel] of [[1, '.hx-tot'], [2, '.hx-tot'], [3, '.hx-mk']] as [number, string][]) {
       await page.locator('.hx-rt button').nth(i).dispatchEvent('click');
       await expect(page.locator('#ledger-view ' + sel).first()).toBeVisible();
     }
@@ -680,35 +680,49 @@ test.describe('the Ledger, in boxes', () => {
     await expect(page.locator('#ledger-view .hx-rt button').first()).toBeVisible();
     await page.screenshot({ path: 'test-results/w1579-ledger.png' });
   });
-  test('the week and the month start on Sunday', async ({ page }) => {
+  test('the week starts on Sunday', async ({ page }) => {
     await boot(page, { ...NOBONUS, ...V4, ...UNLOCK });
     await open(page);
     const heads = await page.locator('#ledger-view .hx-wgh > span:not(:first-child)').evaluateAll(els => els.map(e => (e.firstChild && e.firstChild.textContent) || ''));
     expect(heads).toEqual(['S', 'M', 'T', 'W', 'T', 'F', 'S']);
-    await open(page, 1);
-    await expect(page.locator('.hx-cal .hx-wd')).toHaveText(['S', 'M', 'T', 'W', 'T', 'F', 'S']);
-    const lead = await page.evaluate(() => { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), 1).getDay(); });
-    const firstDay = page.locator('.hx-cal > *').nth(7 + lead);
-    await expect(firstDay).toHaveAttribute('data-hx-day', /-01$/);
   });
-  test('the month: a 100 XP day is solid gold, a day with a win light gold, the rest empty', async ({ page }) => {
-    await boot(page, { ...NOBONUS, ...V4, ...UNLOCK, hb_win_ledger: JSON.stringify({ [key(0)]: { raw: 100, co: {}, top: 142 }, [key(1)]: { raw: 30, co: {} } }), hb_win_days: JSON.stringify({ [key(0)]: 4, [key(1)]: 2 }) });
+  // W1625 (owner 2026-12-26: "No just the calendar") — Month and Year are kept, as totals with no day grid
+  const LEDGER = { ...NOBONUS, ...V4, ...UNLOCK, hb_leaderboard: JSON.stringify({ steps_daily: { [key(0)]: 4200, [key(1)]: 5000 } }), hb_win_ledger: JSON.stringify({ [key(0)]: { raw: 100, co: {}, top: 142 }, [key(1)]: { raw: 30, co: {} }, '2024-03-05': { raw: 100, co: {} } }), hb_win_days: JSON.stringify({ [key(0)]: 4, [key(1)]: 2, '2024-03-05': 3 }) };
+  const totals = (page: Page) => page.locator('#ledger-view .hx-tot > div').evaluateAll(els => els.map(e => e.textContent));
+  test('the month: its totals, an arrow each way, and no calendar', async ({ page }) => {
+    await boot(page, LEDGER);
     await open(page, 1);
-    await expect(page.locator('[data-hx-day="' + key(0) + '"]')).toHaveClass(/d100/);
-    if (await page.locator('[data-hx-day="' + key(1) + '"]').count() === 0) await page.locator('[data-hx-nav="mo:-1"]').dispatchEvent('click');
-    await expect(page.locator('[data-hx-day="' + key(1) + '"]')).toHaveClass(/dwin/);
-    await page.locator('[data-hx-day="' + key(1) + '"]').dispatchEvent('click');
-    await expect(page.locator('.hx-ro p')).toHaveText('2 won · 30 XP');
-    await page.locator('[data-hx-day="' + key(0) + '"]').dispatchEvent('click');
-    await expect(page.locator('.hx-ro p')).toHaveText('4 won · 242 XP');   // the 100 and what came on top, one total (owner 2026-12-05)
+    const same = key(0).slice(0, 7) === key(1).slice(0, 7);
+    await expect(page.locator('#ledger-view .hx-ph p')).toHaveText('So far');
+    expect((await totals(page)).slice(0, 4)).toEqual(['XP' + (same ? 272 : 242), 'Hunts won' + (same ? 6 : 4), 'Days at 100 XP1', expect.stringMatching(/^Steps/)]);
+    await expect(page.locator('#ledger-view :is(.hx-cal, .hx-ro, [data-hx-day])')).toHaveCount(0);
+    await expect(page.locator('[data-hx-nav="mo:1"]')).toBeDisabled();
+    const was = await page.locator('#ledger-view .hx-ph h4').textContent();
+    await page.locator('[data-hx-nav="mo:-1"]').dispatchEvent('click');
+    await expect(page.locator('#ledger-view .hx-ph h4')).not.toHaveText(was || '');
+    await expect(page.locator('[data-hx-nav="mo:1"]')).toBeEnabled();
   });
-  test('the year: a box a day filled by its XP; days before the first record are not drawn as zeros', async ({ page }) => {
-    await boot(page, { ...NOBONUS, ...V4, ...UNLOCK, hb_win_ledger: JSON.stringify({ [key(0)]: { raw: 100, co: {} }, [key(1)]: { raw: 50, co: {} } }), hb_win_days: JSON.stringify({ [key(0)]: 4, [key(1)]: 2 }) });
+  test('the year: its XP, hunts won and 100 XP days, each year its own, and no calendar', async ({ page }) => {
+    await boot(page, LEDGER);
     await open(page, 2);
-    const filled = await page.locator('.hx-yd i:not(.fut)').count();
-    const firstOfYear = key(1).slice(0, 4) === key(0).slice(0, 4);
-    expect(filled).toBe(firstOfYear ? 2 : 1);
-    await expect(page.locator('.hx-ph p')).toContainText(firstOfYear ? '150' : '100');
+    const same = key(0).slice(0, 4) === key(1).slice(0, 4), y = +key(0).slice(0, 4);
+    await expect(page.locator('#ledger-view .hx-ph h4')).toHaveText(String(y));
+    expect(await totals(page)).toEqual(['XP' + (same ? 272 : 242), 'Hunts won' + (same ? 6 : 4), 'Days at 100 XP1']);
+    await expect(page.locator('#ledger-view :is(.hx-yg, .hx-yd, .hx-ro)')).toHaveCount(0);
+    for (let i = y; i > 2024; i--) await page.locator('[data-hx-nav="yr:-1"]').dispatchEvent('click');
+    await expect(page.locator('#ledger-view .hx-ph h4')).toHaveText('2024');
+    expect(await totals(page)).toEqual(['XP100', 'Hunts won3', 'Days at 100 XP1']);
+    await expect(page.locator('[data-hx-nav="yr:-1"]')).toBeDisabled();
+  });
+  for (const w of [375, 430]) for (const lang of ['', 'de', 'ja']) test('the forge Ledger fits a ' + w + ' phone' + (lang ? ' in ' + lang : ''), async ({ page }) => {
+    await page.setViewportSize({ width: w, height: 844 });
+    await boot(page, { ...LEDGER, ...(lang ? { hb_lang: lang } : {}), hb_step_goal: JSON.stringify([{ d: '2026-01-01', g: 12000 }]), hb_hunt_history: JSON.stringify([row('the_crossroads_hound', 0), row('the_marathon_wraith', 0)]) });
+    for (const i of [0, 1, 2, 3]) {
+      await open(page, i);
+      const bad = await page.evaluate(() => { const L = document.querySelector('.hx-lgr') as HTMLElement, r = L.getBoundingClientRect();
+        return (L.scrollWidth > L.clientWidth ? ['wide ' + L.scrollWidth] : []).concat([...L.querySelectorAll('button,h4,h6,.hx-tot b,.hx-tot span,.hx-wn > span:last-child')].filter(e => { const b = e.getBoundingClientRect(); return b.width && (b.right > r.right + 1 || b.left < r.left - 1 || e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline'); }).map(e => e.className + ':' + e.textContent)); });
+      expect(bad, 'tab ' + i).toEqual([]);
+    }
   });
   test('Marks: the closest first, the earned at the foot, and none only habits could move', async ({ page }) => {
     await boot(page, { ...NOBONUS, ...V4, ...UNLOCK, hb_points: '700' });

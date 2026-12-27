@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.12';   // W1605: above build 814 (labelled 4.0.12) in TestFlight; 4.0.11 was never released
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.12-w1624';   // 4.0.11
+  const APP_BUILD_TAG = '4.0.12-w1625';   // 4.0.11
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -47587,11 +47587,11 @@
     return out;
   }
 
-  // ── 4.0 — THE LEDGER, in boxes (Claude Design handoff 15): the week as a box per boss per day, the month as a calendar
-  // (solid gold: a 100 XP day, light gold: a win), the year as a box per day filled by its XP, and the Marks. XP per day is
+  // ── 4.0 — THE LEDGER, in boxes (Claude Design handoff 15): the week as a box per boss per day, the month and
+  // the year as their totals (W1625), and the Marks. XP per day is
   // the win ledger's (hb_win_ledger), so it starts on the day 4.0 did: no day before it is drawn as a zero.
   const _HX_WKL = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-  const _hxL = { wk: 0, mo: 0, moSel: '', yr: 0, yrSel: -1 };
+  const _hxL = { wk: 0, mo: 0, yr: 0 };
   function _hxKey(y, m, d) { return y + '-' + String(m + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0'); }
   function _hxShort(key) { return MONTH_SHORT[+key.slice(5, 7) - 1] + ' ' + (+key.slice(8)); }
   function _hxLedgerDays() {   // { day: { cap, top } } from the win ledger, and the first day anything was recorded
@@ -47708,50 +47708,24 @@
     let wins = 0; past.forEach(function (d) { wins += Number(D.wins[d]) || 0; });
     return h + _hxTotals([['XP', _hxN(xpSum), '', 1], ['Hunts won', _hxN(wins)]].concat(_hxReadings(past)));
   }
+  // W1625 (owner 2026-12-26: "Don't need the calendar", "just the calendar") — the month and the year are their totals; no day grid.
+  function _hxSum(D, keys) {
+    const cap = AwakenedEconomy.WIN_XP_DAY_CAP;
+    let xp = 0, wins = 0, full = 0;
+    keys.forEach(function (k) { xp += _hxXpOf(D, k); wins += Number(D.wins[k]) || 0; if (D.xp[k] && D.xp[k].cap >= cap) full++; });
+    return [['XP', _hxN(xp), '', 1], ['Hunts won', _hxN(wins)], ['Days at ' + cap + ' XP', _hxN(full)]];
+  }
   function _hxMonthHtml(D) {
     const now = getDeviceLocalDate(), base = new Date(now + 'T12:00:00'); base.setDate(1); base.setMonth(base.getMonth() + _hxL.mo);
-    const y = base.getFullYear(), m = base.getMonth(), n = new Date(y, m + 1, 0).getDate(), lead = new Date(y, m, 1).getDay(), keys = [];   // Sunday first
+    const y = base.getFullYear(), m = base.getMonth(), n = new Date(y, m + 1, 0).getDate(), keys = [];
     for (let d = 1; d <= n; d++) keys.push(_hxKey(y, m, d));
     const past = keys.filter(function (k) { return k <= now; });
-    let sel = _hxL.moSel && keys.indexOf(_hxL.moSel) !== -1 && _hxL.moSel <= now ? _hxL.moSel : (past.indexOf(now) !== -1 ? now : past[past.length - 1] || keys[0]);
-    const cap = AwakenedEconomy.WIN_XP_DAY_CAP, earliest = D.first || now;
-    let h = _hxPeriod(MONTH_NAMES[m] + ' ' + y, _hxL.mo ? '' : 'So far', 'mo', keys[0] > earliest, _hxL.mo < 0) +
-      '<div class="hx-card"><div class="hx-cal">' + _wkLetters(['S', 'M', 'T', 'W', 'T', 'F', 'S']).map(function (w) { return '<span class="hx-wd">' + w + '</span>'; }).join('') +
-      new Array(lead + 1).join('<span></span>') +
-      keys.map(function (k, i) {
-        const fut = k > now, e = D.xp[k], c = fut ? 'dfut' : e && e.cap >= cap ? 'd100' : (Number(D.wins[k]) || 0) > 0 ? 'dwin' : 'dnone';
-        return '<button type="button" class="' + c + (k === sel ? ' sel' : '') + '" data-hx-day="' + k + '"' + (fut ? ' disabled' : '') + ' aria-label="' + MONTH_SHORT[m] + ' ' + (i + 1) + '"><span>' + (i + 1) + '</span></button>';
-      }).join('') + '</div><div class="hx-lg"><span><i></i>' + cap + ' XP</span><span><i class="lt"></i>A win</span></div></div>';
-    const e = D.xp[sel] || { cap: 0, top: 0 }, wd = _HX_WKL[new Date(sel + 'T12:00:00').getDay()];
-    h += '<div class="hx-ro"><h5>' + (sel === now ? 'Today' : wd + ', ' + _hxShort(sel)) + '</h5><p>' + _hxN(D.wins[sel] || 0) + ' won · <b>' + _hxN(e.cap + e.top) + ' XP</b></p></div>';   // one total, as the header (owner 2026-12-05)
-    let xp = 0, wins = 0, full = 0;
-    past.forEach(function (k) { xp += _hxXpOf(D, k); wins += Number(D.wins[k]) || 0; if (D.xp[k] && D.xp[k].cap >= cap) full++; });
-    return h + _hxTotals([['XP', _hxN(xp), '', 1], ['Hunts won', _hxN(wins)], ['Days at ' + cap + ' XP', _hxN(full)]].concat(_hxReadings(past)));
-  }
-  function _hxFill(v) {
-    const cap = AwakenedEconomy.WIN_XP_DAY_CAP;
-    return v >= cap ? '#f5b842' : v >= cap * 0.67 ? '#b88c3f' : v >= cap * 0.34 ? '#7f633c' : v > 0 ? '#4f4039' : '#2c2a4a';
+    return _hxPeriod(MONTH_NAMES[m] + ' ' + y, _hxL.mo ? '' : 'So far', 'mo', keys[0] > (D.first || now), _hxL.mo < 0) + _hxTotals(_hxSum(D, past).concat(_hxReadings(past)));
   }
   function _hxYearHtml(D) {
-    const now = getDeviceLocalDate(), y = +now.slice(0, 4) + _hxL.yr, curM = _hxL.yr ? 11 : +now.slice(5, 7) - 1, cap = AwakenedEconomy.WIN_XP_DAY_CAP;
-    const sel = _hxL.yrSel >= 0 && _hxL.yrSel <= curM ? _hxL.yrSel : curM, first = D.first || now;
-    let total = 0;
-    const months = MONTH_SHORT.map(function (name, mi) {
-      const n = new Date(y, mi + 1, 0).getDate(); let xp = 0, full = 0, cells = '';
-      for (let d = 1; d <= n; d++) {
-        const k = _hxKey(y, mi, d);
-        if (k > now || k < first) { cells += '<i class="fut"></i>'; continue; }
-        const v = _hxXpOf(D, k); xp += v; if (D.xp[k] && D.xp[k].cap >= cap) full++;
-        cells += '<i style="background:' + _hxFill(v) + '"></i>';
-      }
-      total += xp;
-      return { name: name, mi: mi, xp: xp, full: full, html: '<div class="hx-yr' + (mi === sel ? ' sel' : '') + '" data-hx-mon="' + mi + '"><span>' + name + '</span><span class="hx-yd">' + cells + '</span></div>' };
-    });
-    const m = months[sel];
-    return _hxPeriod(String(y), '<b>' + _hxN(total) + '</b> XP this year', 'yr', y > +first.slice(0, 4), _hxL.yr < 0) +
-      '<div class="hx-card hx-yg" data-hx-year>' + months.map(function (x) { return x.html; }).join('') + '</div>' +
-      '<div class="hx-lg hx-yl"><span>0</span>' + [0, cap * 0.2, cap * 0.5, cap * 0.8, cap].map(function (v) { return '<i style="background:' + _hxFill(v) + '"></i>'; }).join('') + '<span>' + cap + ' XP</span></div>' +
-      '<div class="hx-ro" data-hx-yro><h5>' + MONTH_NAMES[sel] + (sel === curM && !_hxL.yr ? ' so far' : '') + '</h5><p>' + m.full + ' at ' + cap + ' · <b>' + _hxN(m.xp) + ' XP</b></p></div>';
+    const now = getDeviceLocalDate(), y = String(+now.slice(0, 4) + _hxL.yr);
+    const days = Object.keys(Object.assign({}, D.xp, D.wins)).filter(function (k) { return _DAY_RE.test(k) && k.slice(0, 4) === y && k <= now; });
+    return _hxPeriod(y, _hxL.yr ? '' : 'So far', 'yr', y > (D.first || now).slice(0, 4), _hxL.yr < 0) + _hxTotals(_hxSum(D, days));
   }
   // Marks: the closest first, the earned at the foot with the day each was earned. Marks only habits could move (vows, packs,
   // Perfect Days, a streak on a habit) are left off unless they were earned.
@@ -47782,39 +47756,16 @@
       '<div class="hx-pane">' + (mode === 'weekly' ? _hxWeekHtml(D) : mode === 'monthly' ? _hxMonthHtml(D) : mode === 'yearly' ? _hxYearHtml(D) : _hxMarksHtml()) + '</div>';
     el.appendChild(box);
     box.addEventListener('click', function (e) {
-      const t = e.target && e.target.closest ? e.target.closest('[data-hx-range],[data-hx-nav],[data-hx-day],[data-dg-open]') : null;
+      const t = e.target && e.target.closest ? e.target.closest('[data-hx-range],[data-hx-nav],[data-dg-open]') : null;
       if (!t || t.disabled) return;
       if (t.hasAttribute('data-dg-open')) { try { _hapticTick('LIGHT'); } catch (_) {} _dgOpen(); return; }   // W1600
       if (t.hasAttribute('data-hx-range')) { histViewMode = t.getAttribute('data-hx-range'); try { _hapticTick('LIGHT'); } catch (_) {} renderHistory(); return; }
-      if (t.hasAttribute('data-hx-day')) { _hxL.moSel = t.getAttribute('data-hx-day'); renderHistory(); return; }
       const nv = t.getAttribute('data-hx-nav').split(':'), step = Number(nv[1]);
       if (nv[0] === 'wk') _hxL.wk = Math.min(0, _hxL.wk + step);
-      else if (nv[0] === 'mo') { _hxL.mo = Math.min(0, _hxL.mo + step); _hxL.moSel = ''; }
-      else { _hxL.yr = Math.min(0, _hxL.yr + step); _hxL.yrSel = -1; }
+      else if (nv[0] === 'mo') _hxL.mo = Math.min(0, _hxL.mo + step);
+      else _hxL.yr = Math.min(0, _hxL.yr + step);
       renderHistory();
     });
-    // the year: tap or drag down the months
-    const yg = box.querySelector('[data-hx-year]');
-    if (yg) {
-      let down = false;
-      const pick = function (ev) {
-        const rows = yg.querySelectorAll('.hx-yr'), r = yg.getBoundingClientRect();
-        let i = Math.floor((ev.clientY - r.top) / Math.max(1, r.height) * rows.length);
-        const now = getDeviceLocalDate(), cur = _hxL.yr ? 11 : +now.slice(5, 7) - 1;
-        i = Math.max(0, Math.min(cur, i));
-        if (i === _hxL.yrSel) return;
-        _hxL.yrSel = i;
-        rows.forEach(function (row, j) { row.classList.toggle('sel', j === i); });
-        const ro = box.querySelector('[data-hx-yro]'), tmp = document.createElement('div');
-        tmp.innerHTML = _hxYearHtml(_hxLedgerDays());
-        const fresh = tmp.querySelector('[data-hx-yro]');
-        if (ro && fresh) ro.innerHTML = fresh.innerHTML;
-      };
-      yg.addEventListener('pointerdown', function (ev) { down = true; try { yg.setPointerCapture(ev.pointerId); } catch (_) {} pick(ev); });
-      yg.addEventListener('pointermove', function (ev) { if (down) pick(ev); });
-      yg.addEventListener('pointerup', function () { down = false; });
-      yg.addEventListener('pointercancel', function () { down = false; });
-    }
   }
 
   function renderHistory() {
