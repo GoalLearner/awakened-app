@@ -143,3 +143,18 @@
 ~Everything else always counts.|Alles andere zählt immer.
 ~the day was full|Tageslimit erreicht
 ~already paid today|heute schon belohnt
+~{0} steps today. {1} is yours.|{0} Schritte heute. In deiner Reichweite: {1}.
+~{0} steps today. One tap takes both.|{0} Schritte heute. Ein Tippen holt beide.
+~{0} steps today. One tap takes all {1}.|{0} Schritte heute. Ein Tippen holt alle {1}.
+~{0} flights today. {1} is yours.|{0} Stockwerke heute. In deiner Reichweite: {1}.
+~{0} flights today. One tap takes both.|{0} Stockwerke heute. Ein Tippen holt beide.
+~{0} flights today. One tap takes all {1}.|{0} Stockwerke heute. Ein Tippen holt alle {1}.
+~{0} workout minutes today. {1} is yours.|{0} Trainingsminuten heute. In deiner Reichweite: {1}.
+~{0} workout minutes today. One tap takes both.|{0} Trainingsminuten heute. Ein Tippen holt beide.
+~{0} workout minutes today. One tap takes all {1}.|{0} Trainingsminuten heute. Ein Tippen holt alle {1}.
+~{0} h {1} m last night. {2} is yours.|{0} Std. {1} Min. Schlaf letzte Nacht. In deiner Reichweite: {2}.
+~{0} h {1} m last night. One tap takes both.|{0} Std. {1} Min. Schlaf letzte Nacht. Ein Tippen holt beide.
+~{0} h {1} m last night. One tap takes all {2}.|{0} Std. {1} Min. Schlaf letzte Nacht. Ein Tippen holt alle {2}.
+~{0} h last night. {1} is yours.|{0} Std. Schlaf letzte Nacht. In deiner Reichweite: {1}.
+~{0} h last night. One tap takes both.|{0} Std. Schlaf letzte Nacht. Ein Tippen holt beide.
+~{0} h last night. One tap takes all {1}.|{0} Std. Schlaf letzte Nacht. Ein Tippen holt alle {1}.

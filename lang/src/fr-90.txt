@@ -139,3 +139,18 @@
 ~Everything else always counts.|Tout le reste compte toujours.
 ~the day was full|limite du jour atteinte
 ~already paid today|déjà payé aujourd’hui
+~{0} steps today. {1} is yours.|{0} pas aujourd’hui. À ta portée : {1}.
+~{0} steps today. One tap takes both.|{0} pas aujourd’hui. Un geste prend les deux.
+~{0} steps today. One tap takes all {1}.|{0} pas aujourd’hui. Un geste prend les {1}.
+~{0} flights today. {1} is yours.|{0} étages aujourd’hui. À ta portée : {1}.
+~{0} flights today. One tap takes both.|{0} étages aujourd’hui. Un geste prend les deux.
+~{0} flights today. One tap takes all {1}.|{0} étages aujourd’hui. Un geste prend les {1}.
+~{0} workout minutes today. {1} is yours.|{0} minutes d’entraînement aujourd’hui. À ta portée : {1}.
+~{0} workout minutes today. One tap takes both.|{0} minutes d’entraînement aujourd’hui. Un geste prend les deux.
+~{0} workout minutes today. One tap takes all {1}.|{0} minutes d’entraînement aujourd’hui. Un geste prend les {1}.
+~{0} h {1} m last night. {2} is yours.|{0} h {1} min de sommeil cette nuit. À ta portée : {2}.
+~{0} h {1} m last night. One tap takes both.|{0} h {1} min de sommeil cette nuit. Un geste prend les deux.
+~{0} h {1} m last night. One tap takes all {2}.|{0} h {1} min de sommeil cette nuit. Un geste prend les {2}.
+~{0} h last night. {1} is yours.|{0} h de sommeil cette nuit. À ta portée : {1}.
+~{0} h last night. One tap takes both.|{0} h de sommeil cette nuit. Un geste prend les deux.
+~{0} h last night. One tap takes all {1}.|{0} h de sommeil cette nuit. Un geste prend les {1}.

@@ -2360,6 +2360,8 @@
       try { var fa = typeof window.__flightsAvg14 === 'function' ? window.__flightsAvg14() : null; if (typeof fa === 'number' && isFinite(fa)) payload.flights_avg = fa; } catch (_) {}
       // W1281 — nights with sleep over the last 7 (app.js), so sleep co-op bosses go only to hunters who track sleep
       try { var sn = typeof window.__sleepNights7 === 'function' ? window.__sleepNights7() : null; if (typeof sn === 'number' && isFinite(sn)) payload.sleep_nights7 = sn; } catch (_) {}
+      // W1615 — the language the app is shown in (lang/lang.js)
+      try { if (window.AWLang && window.AWLang.lang) payload.lang = window.AWLang.lang; } catch (_) {}
       try {
         var q = JSON.parse(localStorage.getItem('hb_funnel_queue') || '[]');
         if (Array.isArray(q) && q.length) payload.events = q.slice(0, 10);

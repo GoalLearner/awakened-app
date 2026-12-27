@@ -1981,10 +1981,9 @@ export async function resolveCoopInstance(
         for (const uid of winners) {
           const others = winners
             .filter((w) => w !== uid)
-            .map((w) => aliasMap.get(w) ?? 'your ally')
-            .join(' and ');
+            .map((w) => aliasMap.get(w) ?? 'your ally');
           ctx.waitUntil(notifyUser(env, uid, {
-            title: 'Hunt Complete', body: `You and ${others} brought down your ${row.boss_rank}-rank quarry.`, type: 'coop_complete', data,
+            title: 'Hunt Complete', body: `You and ${others.join(' and ')} brought down your ${row.boss_rank}-rank quarry.`, type: 'coop_complete', data, names: others,
           }));
         }
       }
@@ -2052,11 +2051,11 @@ async function pushAutoWin(
     if (!claimed) continue;
     const others = winners
       .filter((w) => w !== uid)
-      .map((w) => aliasMap.get(w) ?? 'your friend')
-      .join(' and ');
+      .map((w) => aliasMap.get(w) ?? 'your friend');
     ctx.waitUntil(notifyUser(env, uid, {
       title: 'Hunt Complete',
-      body: `You and ${others} brought down ${bossName}.`,
+      body: `You and ${others.join(' and ')} brought down ${bossName}.`,
+      names: others,
       type: 'coop_complete',
       data: { bossId: row.boss_id, instanceId: row.id },
     }));

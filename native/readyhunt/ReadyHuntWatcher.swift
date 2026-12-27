@@ -25,6 +25,12 @@ import UserNotifications
 /// is ignored), and, for a boss that needs several numbers on the same day, the other bars today must
 /// reach (`also`). Such a boss is listed once per metric, so whichever number crosses last wakes this.
 ///
+/// W1619 — when the app is shown in another language it also hands over `words` (`_rhWatchWords`): whole
+/// sentences with {0} {1} {2} for the moving parts, and the boss names already in that language.
+///   "words": { "title":"Hay una cacería lista", "titleMany":"{0} cacerías están listas", "comma":",",
+///              "steps":["{0} pasos hoy. A tu alcance: {1}.", "...two...", "...more..."], ... }
+/// Without it, or with any of it missing, the English in `ReadyHuntCopy` is used.
+///
 /// MAIN APP target only. Installed by scripts/prep-local-build.sh (step 8d), which also adds
 /// the HealthKit background-delivery entitlement and the one call in AppDelegate. No plugin,
 /// no bridge: the tap is routed by @capacitor/local-notifications because the notification
@@ -151,7 +157,7 @@ final class ReadyHuntWatcher {
                 self.permitted { ok in
                     self.work.async {
                         if !ok { finish(); return }
-                        self.post(metric, value, ready, today, finish)
+                        self.post(metric, value, ready, today, watch.words, finish)
                     }
                 }
             }
@@ -234,7 +240,7 @@ final class ReadyHuntWatcher {
         store.execute(query)
     }
 
-    private func post(_ metric: String, _ value: Double, _ ready: [ReadyHuntEntry], _ today: String, _ finish: @escaping () -> Void) {
+    private func post(_ metric: String, _ value: Double, _ ready: [ReadyHuntEntry], _ today: String, _ words: ReadyHuntWords?, _ finish: @escaping () -> Void) {
         // Two metrics can arrive together: look at the day's record again before speaking.
         var memo = ReadyHuntMemo.load(today)
         if memo.count >= ReadyHuntWatcher.maxPerDay { finish(); return }
@@ -247,8 +253,8 @@ final class ReadyHuntWatcher {
         }
         let extra: [String: Any] = ["kind": "hunt", "bossId": lead.id]
         let content = UNMutableNotificationContent()
-        content.title = ReadyHuntCopy.title(ready.count)
-        content.body = ReadyHuntCopy.body(metric, value, ready.count, lead.name)
+        content.title = ReadyHuntCopy.title(ready.count, words)
+        content.body = ReadyHuntCopy.body(metric, value, ready.count, lead.name, words)
         content.sound = UNNotificationSound.default
         content.userInfo = ["cap_extra": extra]
         let request = UNNotificationRequest(identifier: ReadyHuntWatcher.notificationId, content: content, trigger: nil)
@@ -295,6 +301,7 @@ struct ReadyHuntWatch {
     var seenDay: String = ""
     var seen: [String] = []
     var hunts: [ReadyHuntEntry] = []
+    var words: ReadyHuntWords? = nil   // W1619 — nil = English
 
     static let fileName: String = "ready-hunt-watch.json"
 
@@ -334,6 +341,7 @@ struct ReadyHuntWatch {
         watch.hold = ReadyHuntWatch.text(root["hold"])
         watch.seenDay = ReadyHuntWatch.text(root["seenDay"])
         if let seen = root["seen"] as? [String] { watch.seen = seen }
+        if let raw = root["words"] as? [String: Any] { watch.words = ReadyHuntWords.parse(raw) }
         if let list = root["hunts"] as? [[String: Any]] {
             for item in list {
                 let id = ReadyHuntWatch.text(item["id"])
@@ -363,6 +371,41 @@ struct ReadyHuntWatch {
             }
         }
         return watch
+    }
+}
+
+/// W1619 — the notification's sentences in the app's language, as app.js handed them over.
+struct ReadyHuntWords {
+    let title: String
+    let titleMany: String
+    let comma: String
+    let bodies: [String: [String]]   // by kind: [one hunt, two hunts, more]
+
+    static let kinds: [String] = ["steps", "flights", "workout", "sleep", "sleepWhole"]
+
+    /// All of it, or nil (and the notification is in English).
+    static func parse(_ raw: [String: Any]) -> ReadyHuntWords? {
+        let title: String = ReadyHuntWatch.text(raw["title"])
+        let titleMany: String = ReadyHuntWatch.text(raw["titleMany"])
+        if title.isEmpty || titleMany.isEmpty { return nil }
+        var bodies: [String: [String]] = [:]
+        for kind in ReadyHuntWords.kinds {
+            guard let lines = raw[kind] as? [String] else { return nil }
+            if lines.count != 3 { return nil }
+            bodies[kind] = lines
+        }
+        let comma: String = ReadyHuntWatch.text(raw["comma"])
+        return ReadyHuntWords(title: title, titleMany: titleMany, comma: comma, bodies: bodies)
+    }
+
+    /// Puts `parts` into {0} {1} {2}. The boss's name goes in last, so nothing is looked for inside it.
+    static func fill(_ line: String, _ parts: [String]) -> String {
+        var out: String = line
+        for (index, part) in parts.enumerated() {
+            let slot: String = "{" + String(index) + "}"
+            out = out.replacingOccurrences(of: slot, with: part)
+        }
+        return out
     }
 }
 
@@ -559,31 +602,65 @@ enum ReadyHuntMath {
 // MARK: - The words (no exclamation marks; the hunter's own number, never a guess)
 
 enum ReadyHuntCopy {
-    static func title(_ count: Int) -> String {
+    static func title(_ count: Int, _ words: ReadyHuntWords?) -> String {
+        if let said = words {
+            if count == 1 { return said.title }
+            return ReadyHuntWords.fill(said.titleMany, [String(count)])
+        }
         if count == 1 { return "A hunt is ready" }
         return "\(count) hunts are ready"
     }
 
-    static func number(_ metric: String, _ value: Double) -> String {
-        if metric == "sleep" {
-            let minutes: Int = Int((value * 60 + 0.000001).rounded(.down))
-            let hours: Int = minutes / 60
-            let rest: Int = minutes % 60
-            if rest == 0 { return "\(hours) h last night" }
-            return "\(hours) h \(rest) m last night"
-        }
+    static func sleepMinutes(_ value: Double) -> Int {
+        return Int((value * 60 + 0.000001).rounded(.down))
+    }
+
+    /// 10412 -> "10,412"
+    static func grouped(_ value: Double) -> String {
         let formatter = NumberFormatter()
         formatter.numberStyle = .decimal
         formatter.locale = Locale(identifier: "en_US")
         formatter.maximumFractionDigits = 0
         let rounded: Double = value.rounded()
-        let text: String = formatter.string(from: NSNumber(value: rounded)) ?? String(Int(rounded))
+        return formatter.string(from: NSNumber(value: rounded)) ?? String(Int(rounded))
+    }
+
+    static func number(_ metric: String, _ value: Double) -> String {
+        if metric == "sleep" {
+            let minutes: Int = sleepMinutes(value)
+            let hours: Int = minutes / 60
+            let rest: Int = minutes % 60
+            if rest == 0 { return "\(hours) h last night" }
+            return "\(hours) h \(rest) m last night"
+        }
+        let text: String = grouped(value)
         if metric == "steps" { return "\(text) steps today" }
         if metric == "workout" { return "\(text) workout minutes today" }
         return "\(text) flights today"
     }
 
-    static func body(_ metric: String, _ value: Double, _ count: Int, _ lead: String) -> String {
+    /// W1619 — the same sentence in the app's language; nil when there is no line for it.
+    static func bodyInWords(_ metric: String, _ value: Double, _ count: Int, _ lead: String, _ said: ReadyHuntWords) -> String? {
+        var kind: String = metric
+        var parts: [String] = []
+        if metric == "sleep" {
+            let minutes: Int = sleepMinutes(value)
+            let rest: Int = minutes % 60
+            parts.append(String(minutes / 60))
+            if rest == 0 { kind = "sleepWhole" } else { parts.append(String(rest)) }
+        } else {
+            let text: String = grouped(value)
+            parts.append(said.comma.isEmpty ? text : text.replacingOccurrences(of: ",", with: said.comma))
+        }
+        guard let lines = said.bodies[kind] else { return nil }
+        if count == 1 { parts.append(lead) }
+        if count > 2 { parts.append(String(count)) }
+        let which: Int = min(max(count, 1), 3) - 1
+        return ReadyHuntWords.fill(lines[which], parts)
+    }
+
+    static func body(_ metric: String, _ value: Double, _ count: Int, _ lead: String, _ words: ReadyHuntWords?) -> String {
+        if let said = words, let line = bodyInWords(metric, value, count, lead, said) { return line }
         let head: String = number(metric, value)
         if count == 1 { return "\(head). \(lead) is yours." }
         if count == 2 { return "\(head). One tap takes both." }

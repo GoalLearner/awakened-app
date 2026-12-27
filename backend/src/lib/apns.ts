@@ -32,6 +32,7 @@
  */
 import { SignJWT, importPKCS8 } from 'jose';
 import type { Env } from '../env';
+import { pushInLang } from './push-lang';
 
 const PROD_HOST = 'https://api.push.apple.com';
 const SANDBOX_HOST = 'https://api.sandbox.push.apple.com';
@@ -44,9 +45,13 @@ export interface PushNotif {
   body: string;
   type: string;
   data?: Record<string, string>;
+  /** W1618 — the hunters' names behind a joined "A and B" in the body, so "and" can be said in the reader's language.
+   *  Never sent to the phone. */
+  names?: string[];
 }
 
 interface DeviceTokenRow {
+  lang?: string | null;
   token: string;
   environment: string | null;
   bundle_id: string | null;
@@ -141,19 +146,32 @@ async function sendOne(
 export async function notifyUser(env: Env, userId: string, notif: PushNotif): Promise<void> {
   try {
     if (!pushConfigured(env) || !userId) return;
-    const rows = await env.DB.prepare(
-      'SELECT token, environment, bundle_id FROM device_tokens WHERE user_id = ?',
-    )
-      .bind(userId)
-      .all<DeviceTokenRow>();
+    // W1618 — with the language this hunter's app was last shown in (W1615), in the same query: a push must not cost another
+    // subrequest. Before migration 0091 the column is not there; the push then goes out in English.
+    let rows: D1Result<DeviceTokenRow>;
+    try {
+      rows = await env.DB.prepare(
+        `SELECT token, environment, bundle_id,
+                (SELECT o.lang FROM app_opens o WHERE o.user_id = device_tokens.user_id AND o.lang IS NOT NULL
+                  ORDER BY o.date_utc DESC LIMIT 1) AS lang
+           FROM device_tokens WHERE user_id = ?`,
+      )
+        .bind(userId)
+        .all<DeviceTokenRow>();
+    } catch {
+      rows = await env.DB.prepare('SELECT token, environment, bundle_id FROM device_tokens WHERE user_id = ?')
+        .bind(userId)
+        .all<DeviceTokenRow>();
+    }
     const tokens = rows.results || [];
     if (!tokens.length) return;
+    const said = pushInLang(notif, tokens[0]!.lang);
 
     const jwt = await getProviderJwt(env);
     for (const t of tokens) {
       const host = t.environment === 'sandbox' ? SANDBOX_HOST : PROD_HOST;
       const topic = t.bundle_id || env.APPLE_BUNDLE_ID;
-      const { prune } = await sendOne(jwt, host, t.token, topic, notif);
+      const { prune } = await sendOne(jwt, host, t.token, topic, said);
       if (prune) {
         try {
           await env.DB.prepare('DELETE FROM device_tokens WHERE token = ?').bind(t.token).run();

@@ -33,6 +33,9 @@
  * on the day row like flights_avg (latest non-null wins), so a sleep co-op boss is only made for two hunters who both track
  * sleep. Anything else is dropped. See migration 0081.
  *
+ * W1615 — `lang` (en / es / fr / de / ja): the language the app is shown in, kept on the day row like the build. Anything else
+ * is dropped. See migration 0091 (it holds the query that counts accounts by language).
+ *
  * Auth: required. user_id is ALWAYS the verified session `sub`; clients cannot
  * specify or override it (date_utc is derived server-side from the Worker clock,
  * not from the request body, so the table can't be back/forward-dated by a client).
@@ -94,21 +97,23 @@ export async function handleAppOpenPost(
   const build = clamp(body?.build, 40);
   const flightsAvg = readFlightsAvg(body?.flights_avg);
   const sleepNights = readSleepNights(body?.sleep_nights7);   // W1281
+  const lang = readLang(body?.lang);   // W1615
 
   const nowMs = Date.now();
   const nowSec = Math.floor(nowMs / 1000);
   const dateUtc = new Date(nowSec * 1000).toISOString().slice(0, 10); // 'YYYY-MM-DD' (UTC)
 
   await env.DB.prepare(
-    `INSERT INTO app_opens (user_id, opened_at, date_utc, build, flights_avg, sleep_nights)
-       VALUES (?, ?, ?, ?, ?, ?)
+    `INSERT INTO app_opens (user_id, opened_at, date_utc, build, flights_avg, sleep_nights, lang)
+       VALUES (?, ?, ?, ?, ?, ?, ?)
      ON CONFLICT(user_id, date_utc) DO UPDATE SET
        opened_at    = excluded.opened_at,
        build        = COALESCE(excluded.build, app_opens.build),
        flights_avg  = COALESCE(excluded.flights_avg, app_opens.flights_avg),
-       sleep_nights = COALESCE(excluded.sleep_nights, app_opens.sleep_nights)`,
+       sleep_nights = COALESCE(excluded.sleep_nights, app_opens.sleep_nights),
+       lang         = COALESCE(excluded.lang, app_opens.lang)`,
   )
-    .bind(session.userId, nowSec, dateUtc, build, flightsAvg, sleepNights)
+    .bind(session.userId, nowSec, dateUtc, build, flightsAvg, sleepNights, lang)
     .run();
 
   // ── W1127 — count every open (migration 0071) ──
@@ -193,6 +198,12 @@ export async function handleAppOpenPost(
   }
 
   return jsonOk({ ok: true, date_utc: dateUtc, events_accepted: accepted });
+}
+
+/** W1615 — a language the app speaks (LANGS in lang/lang.js; a new one there needs adding here), or null. */
+const APP_LANGS = new Set(['en', 'es', 'fr', 'de', 'ja']);
+export function readLang(v: unknown): string | null {
+  return typeof v === 'string' && APP_LANGS.has(v) ? v : null;
 }
 
 /** W1281 — the phone's nights with sleep over the last 7 (an integer 0-7), or null. */

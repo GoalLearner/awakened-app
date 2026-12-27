@@ -390,7 +390,8 @@ echo ""
 # Apple-accepted purpose strings (Awakened 2.2.3 build 92, May 20, 2026
 # upload). Apple rejected build 91 with ITMS-90683 for missing these
 # keys; build 92 uploaded successfully after adding them with the exact
-# wording below. KEEP IN SYNC with scripts/patch-ios-health-plist.sh.
+# wording below. KEEP IN SYNC with scripts/patch-ios-health-plist.sh
+# and the translations in ios/App/App/<language>.lproj/InfoPlist.strings (W1617).
 echo "── [7/9] HealthKit Info.plist + entitlement ──"
 ENTITLEMENTS="ios/App/App/App.entitlements"
 SHARE_DESC="Awakened reads your steps, flights climbed, active calories, workouts and sleep to see which bosses you have beaten and to grow your hunter."
