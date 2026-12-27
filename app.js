@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.12';   // W1605: above build 814 (labelled 4.0.12) in TestFlight; 4.0.11 was never released
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.12-w1640';   // 4.0.11
+  const APP_BUILD_TAG = '4.0.12-w1641';   // 4.0.11
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -21156,9 +21156,9 @@
     const s = navigator.audioSession; if (!s) return;
     const set = (t) => { try { if (s.type !== t) s.type = t; } catch (_) {} };
     if (_audSessT) { clearTimeout(_audSessT); _audSessT = null; }
-    if (_AUD.live && _audMusicOn()) { set('playback'); return; }
+    if (_AUD.mega || (_AUD.live && _audMusicOn())) { set('playback'); return; }   // W1635 — a Mega-Rare's score is heard on Silent
     if (s.type !== 'playback') return;
-    _audSessT = setTimeout(() => { _audSessT = null; if (!(_AUD.live && _audMusicOn())) set('ambient'); }, now ? 600 : 20000);
+    _audSessT = setTimeout(() => { _audSessT = null; if (!_AUD.mega && !(_AUD.live && _audMusicOn())) set('ambient'); }, now ? 600 : 20000);
   }
   function _audLoadMusic() {
     if (_AUD.loaded || !_audCtx()) return;
@@ -33958,32 +33958,110 @@
       _hapticTick(Array.isArray(pattern) && pattern.length > 2 ? 'SUCCESS' : peak >= 60 ? 'HEAVY' : peak >= 30 ? 'MEDIUM' : 'LIGHT');
     } catch (_) {}
   }
-  function _playMythicRevealSfx() {
-    if (typeof soundEnabled !== 'undefined' && !soundEnabled) return;
-    try {
-      const Ctx = window.AudioContext || window.webkitAudioContext; if (!Ctx) return;
-      if (!window.__bloomCtx) window.__bloomCtx = new Ctx();
-      const ctx = window.__bloomCtx;
-      if (ctx.state === 'suspended') { try { ctx.resume().catch(function () {}); } catch (_) {} }
-      _cutMythicSfx();
-      // Decode + play through the app's already-unlocked reveal AudioContext
-      // (more reliable on iOS WKWebView than a fresh HTMLAudio). The m4a
-      // is precached so the fetch is instant.
-      const playBuf = function(url, onFail) {
-        fetch(url).then(function(r){ return r.arrayBuffer(); })
-          .then(function(buf){ return ctx.decodeAudioData(buf); })
-          .then(function(audioBuf){
-            const src = ctx.createBufferSource(); src.buffer = audioBuf;
-            const g = ctx.createGain(); g.gain.value = 0.9;
-            src.connect(g); g.connect(ctx.destination); src.start();
-            _megaAudio = src;
-          })
-          .catch(function(){ if (onFail) onFail(); });
-      };
-      playBuf('assets/audio/sfx_mythic_reveal.m4a', null);   // W1590 — the mp3 twin no longer ships
-    } catch (_) {}
+  // W1634 — the Mega-Rare's own score, heard nowhere else in the game (owner 2026-12-27: "dramatic, cinematic music ... the
+  // most prized cinematic reveals in the game"). The song (his "The King Returns") is cut to this screen: it builds through
+  // the dark and its hit is at MEGA_HIT, the moment the edge falls. Closing fades it out.
+  // W1635 — owner: "make sure the music always plays during this reveal and user cannot skip or tap through". It plays with
+  // the app's sound off and on Silent too (_audSession), and the reveal waits for it: _megaWhenReady holds the first beat
+  // until the song is decoded and the phone lets it sound; a phone that wants a touch first is asked for one.
+  const MEGA_HIT = 6.42;
+  let _megaPlay = 0, _megaBuf = null;
+  function _megaCtx() {
+    const Ctx = window.AudioContext || window.webkitAudioContext; if (!Ctx) return null;
+    if (!window.__bloomCtx) window.__bloomCtx = new Ctx();
+    return window.__bloomCtx;
   }
-  function _cutMythicSfx() { try { if (_megaAudio) { try { _megaAudio.stop(); } catch (_) {} _megaAudio = null; } } catch (_) {} }
+  /** Resolves true once the sound is really going (its clock moves: it can say running a second before), false if the phone
+   *  has not let it start within ms. */
+  function _megaWake(ms) {
+    let ctx = null; try { ctx = _megaCtx(); } catch (_) {}
+    if (!ctx) return Promise.resolve(false);
+    const t0 = performance.now(), c0 = ctx.currentTime;
+    if (ctx.state !== 'running') { try { ctx.resume().catch(function () {}); } catch (_) {} }
+    return new Promise(function (res) {
+      (function look() {
+        const gone = performance.now() - t0, on = ctx.state === 'running';
+        if (on && ctx.currentTime > c0) res(true);
+        else if (gone > (on ? 2500 : ms)) res(on);
+        else setTimeout(look, 25);
+      })();
+    });
+  }
+  // The beats follow the song's own clock, so its hit lands on the strike on any phone. With no song, or one that has stood
+  // still for 1.5 s in all, they go on by the time that passes.
+  let _megaBeats = [], _megaClockId = 0;
+  function _megaAt(fn, ms) { _megaBeats.push({ fn: fn, ms: ms }); }
+  function _megaRunClock() {
+    let t = 0, last = performance.now(), still = 0, song = !!_megaAudio, was = 0;
+    clearInterval(_megaClockId);
+    _megaClockId = setInterval(function () {
+      const now = performance.now(), dt = Math.min(250, now - last); last = now;
+      if (song && _megaAudio) {
+        const at = (window.__bloomCtx.currentTime - _megaAudio.from) * 1000;
+        if (at > was) { was = at; t = Math.max(t, at); } else if ((still += dt) > 1500) song = false;
+      } else t += dt;
+      _megaNow = t;
+      while (_megaBeats.length && _megaBeats[0].ms <= t) { const b = _megaBeats.shift(); try { b.fn(); } catch (e) { _logSwallow('mega:beat', e); } }
+      if (!_megaBeats.length) clearInterval(_megaClockId);
+    }, 16);
+  }
+  function _megaLoadScore() {
+    const get = function () { return fetch('assets/audio/mythic_score.m4a').then(function (r) { if (!r.ok) throw new Error('score ' + r.status); return r.arrayBuffer(); }).then(function (b) { return _megaCtx().decodeAudioData(b); }); };
+    return get().catch(get).catch(function (e) { _logSwallow('mega:score', e); return null; });
+  }
+  let _megaKit = null, _megaNow = 0;
+  function _megaWhenReady(begin, kitId) {
+    _megaKit = null;
+    const play = ++_megaPlay, mine = function () { return play === _megaPlay; };
+    _megaState = 'waiting';
+    _AUD.mega = true; _audSession();   // before the first note
+    const forge = kitId && window.MegaForge ? MegaForge.load(kitId).then(function (k) { if (mine()) _megaKit = k; }) : null;   // W1636
+    const load = Promise.all([_megaLoadScore().then(function (b) { if (mine()) _megaBuf = b; }), forge]);
+    const late = new Promise(function (res) { setTimeout(res, 2500); });   // never held longer than this by a slow phone
+    Promise.all([Promise.race([load, late]), _megaWake(600)]).then(function (r) {
+      if (!mine()) return;
+      if (r[1]) { begin(); return; }
+      const stage = document.getElementById('sigil-bloom-stage');
+      const ask = document.createElement('div'); ask.className = 'mega-ask'; ask.textContent = 'TAP TO REVEAL';
+      if (stage) stage.appendChild(ask);
+      _megaState = 'asking';
+      _megaAsk = function () {
+        _megaAsk = null; _megaState = 'waiting'; ask.remove(); _megaStartedAt = performance.now();
+        _megaWake(500).then(function () { if (mine()) begin(); });   // the touch wakes the sound
+      };
+    }).catch(function (e) { _logSwallow('mega:ready', e); if (mine()) begin(); });
+  }
+  let _megaAsk = null, _megaHidAt = 0;
+  function _playMegaScore(at) {
+    try {
+      const ctx = _megaCtx(); if (!ctx || !_megaBuf) return;
+      try { if (_AUD.ctx && _AUD.musicGain) { const m = _AUD.musicGain.gain, t = _AUD.ctx.currentTime; m.cancelScheduledValues(t); m.setValueAtTime(m.value, t); m.linearRampToValueAtTime(0.0001, t + 0.5); } } catch (_) {}   // a tower theme gives way to it
+      const src = ctx.createBufferSource(), g = ctx.createGain(); src.buffer = _megaBuf; g.gain.value = 0.9;
+      src.connect(g); g.connect(ctx.destination); src.start(0, at || 0);
+      _megaAudio = { src: src, g: g, from: ctx.currentTime - (at || 0) };
+    } catch (e) { _logSwallow('mega:play', e); }
+  }
+  // a call or a trip to the home screen pauses the song: it goes on when the hunter is back
+  document.addEventListener('visibilitychange', function () {
+    if (!_AUD.mega) return;
+    if (document.hidden) { _megaHidAt = performance.now(); return; }
+    if (_megaHidAt) { _megaStartedAt += performance.now() - _megaHidAt; _megaHidAt = 0; }   // time away does not open the lock
+    try { window.__bloomCtx.resume().catch(function () {}); } catch (_) {}
+  });
+  function _megaFadeScore(a, sec) {
+    try {
+      const t = window.__bloomCtx.currentTime, g = a.g.gain;
+      g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(0.0001, t + sec);
+      a.src.stop(t + sec + 0.05);
+    } catch (_) { try { a.src.stop(); } catch (_) {} }
+  }
+  function _cutMythicSfx() {
+    _megaPlay++; _megaAsk = null;
+    if (_AUD.mega) { _AUD.mega = false; _audSession(); }
+    if (!_megaAudio) { _megaBuf = null; return; }
+    _megaFadeScore(_megaAudio, 0.9); _megaAudio = null; _megaBuf = null;
+    try { if (_AUD.ctx && _AUD.musicGain) { const m = _AUD.musicGain.gain, t = _AUD.ctx.currentTime; m.cancelScheduledValues(t); m.setValueAtTime(Math.max(0.0001, m.value), t); m.linearRampToValueAtTime(1, t + 1.2); } } catch (_) {}
+  }
   function _megaRunLightDrain(drain) {
     if (!drain) return;
     const dur = 600, t0 = performance.now();
@@ -34030,7 +34108,8 @@
     imp(stage.querySelector('.forever-mark'),'transform','none');
   }
   function _teardownMegaReveal() {
-    _megaTimers.forEach(clearTimeout); _megaTimers = [];
+    _megaTimers.forEach(clearTimeout); _megaTimers = []; _megaBeats = []; clearInterval(_megaClockId); _megaKit = null;
+    try { if (window.MegaForge) MegaForge.stop(); } catch (_) {}
     cancelAnimationFrame(_megaRafId);
     _cutMythicSfx();
     _megaState = 'idle';
@@ -34039,30 +34118,15 @@
     if (stage) { stage.classList.remove('is-mega-phase-0','is-mega-phase-1','is-mega-phase-2','is-mega-phase-3','is-mega-phase-4','is-strike-1','is-strike-2','is-revealed','is-aftermath','is-kick'); stage.innerHTML = ''; }
     if (overlay) overlay.classList.remove('is-reduced');
   }
-  function _megaFastForwardToSettled() {
-    const stage = document.getElementById('sigil-bloom-stage'); if (!stage) return;
-    _megaTimers.forEach(clearTimeout); _megaTimers = [];
-    _megaState = 'settled';
-    stage.classList.add('is-strike-2','is-revealed','is-aftermath');
-    const w = stage.querySelector('.mega-wordmark'); if (w) w.classList.remove('is-kicker','is-whisper');
-    _megaSetPhase('is-mega-phase-4');
-    const p = stage.querySelector('.mega-particles'); if (p) p.innerHTML = '';
-    if (!stage.querySelector('.mega-mote--drift')) _megaSpawnMotes(7, 'aftermath');
-    _megaLockFinalState();
+  // W1635 — the cinematic plays to its end: no tap, key or button closes or skips it before the card has settled. One way out
+  // stays for a reveal that broke (W1359, the black screen of build 705): not running at all, or 6 s past its own end.
+  function _megaLocked() {
+    return _megaState !== 'idle' && _megaState !== 'settled' && (_megaState === 'asking' || performance.now() - _megaStartedAt < 19000);
   }
   function _megaPointerTap() {
     try {
-      // W1359 — a tap always answers: the card comes forward from any beat (every tap was ignored for 6.8 s), and a reveal
-      // that is not running closes instead of holding the hunter on a dark screen. The first second is kept, so a tap
-      // already under way does not skip it, and the tap that brings the card forward never closes it as well.
-      if (_megaState === 'idle') { closeCardRevealModal(); return; }
-      const now = performance.now();
-      if (_megaState !== 'settled') {
-        if (now - _megaStartedAt < 1000) return;
-        _megaFastForwardToSettled(); _megaSettledAt = now;
-        return;
-      }
-      if (now - _megaSettledAt < 600) return;
+      if (_megaState === 'asking' && _megaAsk) { _megaAsk(); return; }
+      if (_megaState === 'settled' && performance.now() - _megaSettledAt < 600) return;   // a tap already under way as it ended
       closeCardRevealModal();
     } catch (_) {}
   }
@@ -34074,12 +34138,12 @@
     overlay.classList.add('is-reduced');
     stage.classList.add('is-revealed','is-aftermath');
     _megaSetPhase('is-mega-phase-4');
-    _playMythicRevealSfx();
+    _playMegaScore(MEGA_HIT);   // no build to wait through: the hit comes with the card
     _megaRunOdometer();
     _megaT(function(){ _megaHaptic(40, true); }, 600);
-    _megaT(function(){ _megaState = 'settled'; _megaLockFinalState(); }, 2500);
+    _megaT(function(){ _megaState = 'settled'; _megaSettledAt = performance.now(); _megaLockFinalState(); }, 2500);
   }
-  try { window.__megaReveal = { teardown: _teardownMegaReveal }; } catch (_) {}   // QA
+  try { window.__megaReveal = { teardown: _teardownMegaReveal, score: function () { const c = window.__bloomCtx; return _megaAudio && c ? { at: c.currentTime - _megaAudio.from, len: _megaBuf && _megaBuf.duration } : null; } }; } catch (_) {}   // QA
   function _runMegaReveal(card) {
     const overlay = document.getElementById('reveal-overlay');
     const stage = document.getElementById('sigil-bloom-stage');
@@ -34089,26 +34153,41 @@
     _buildMegaRevealDOM(card);
     try { const ia = document.getElementById('megaBladeArt'); if (ia) { const im = new Image(); im.onerror = function(){ ia.style.display = 'none'; }; im.src = (card && card.art_path) || 'assets/items/nightfall-blade-of-the-sovereign.webp'; } } catch (_) {}
     let reduced = false; try { reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (_) {}
-    if (reduced) { _megaRunReducedPath(); return; }
+    _megaWhenReady(function () { _megaStartedAt = performance.now(); if (reduced) _megaRunReducedPath(); else _megaRunBeats(stage); }, reduced ? null : card && card.id);
+  }
+  function _megaRunBeats(stage) {
+    _megaBeats = [];
     const drain = stage.querySelector('.light-drain');
     // M0 — THE INTERRUPT
     _megaState = 'cut'; _megaSetPhase('is-mega-phase-0');
-    _cutMythicSfx(); _megaRunLightDrain(drain); _playMythicRevealSfx(); _megaHaptic(60);
+    _playMegaScore(0); _megaRunLightDrain(drain); _megaHaptic(60);
     // M1 — TOTALITY / THE HELD BREATH
-    _megaT(function(){ _megaState = 'totality'; _megaSetPhase('is-mega-phase-1'); }, 900);
-    _megaT(function(){ _megaHaptic([90,220,90]); }, 2700);
-    _megaT(function(){ const w = stage.querySelector('.mega-wordmark'); if (w) w.classList.add('is-kicker'); }, 2650);
-    _megaT(function(){ const w = stage.querySelector('.mega-wordmark'); if (w) w.classList.add('is-whisper'); }, 3450);
+    _megaAt(function(){ _megaState = 'totality'; _megaSetPhase('is-mega-phase-1'); }, 900);
+    _megaAt(function(){ _megaHaptic([90,220,90]); }, 2700);
+    _megaAt(function(){ const w = stage.querySelector('.mega-wordmark'); if (w) w.classList.add('is-kicker'); }, 900);   // W1637 — long enough to read: both lines stay until the hush before the strike
+    _megaAt(function(){ const w = stage.querySelector('.mega-wordmark'); if (w) w.classList.add('is-whisper'); }, 1700);
+    _megaAt(function(){ const w = stage.querySelector('.mega-wordmark'); if (w) w.classList.add('is-gone'); }, 5900);
     // M2 — THE FORGING / EDGE FALLS TWICE
-    _megaT(function(){ _megaState = 'forge'; _megaSetPhase('is-mega-phase-2'); const w = stage.querySelector('.mega-wordmark'); if (w) w.classList.remove('is-kicker','is-whisper'); _megaSpawnMotes(26, 'forge'); }, 4200);
-    _megaT(function(){ stage.classList.add('is-strike-1'); _megaHaptic([40,30,80,30,140]); }, 6300);
-    _megaT(function(){ stage.classList.add('is-strike-2'); stage.classList.add('is-kick'); _megaT(function(){ stage.classList.remove('is-kick'); }, 160); }, 6420);
+    _megaAt(function(){ _megaState = 'forge'; _megaSetPhase('is-mega-phase-2'); _megaSpawnMotes(26, 'forge'); }, 4200);
+    _megaAt(function(){ stage.classList.add('is-strike-1'); _megaHaptic([40,30,80,30,140]); }, 6300);
+    _megaAt(function(){ stage.classList.add('is-strike-2'); stage.classList.add('is-kick'); _megaT(function(){ stage.classList.remove('is-kick'); }, 160); }, 6420);
     // M3 — THE REVEAL
-    _megaT(function(){ _megaState = 'reveal'; _megaSetPhase('is-mega-phase-3'); stage.classList.add('is-revealed'); const p = stage.querySelector('.mega-particles'); if (p) p.innerHTML = ''; _megaRunOdometer(); }, 6800);
-    _megaT(function(){ _megaHaptic(40); }, 8250);
+    _megaAt(function(){ _megaState = 'reveal'; _megaSetPhase('is-mega-phase-3'); stage.classList.add('is-revealed'); const p = stage.querySelector('.mega-particles'); if (p) p.innerHTML = ''; _megaRunOdometer(); }, 6800);
+    _megaAt(function(){ _megaHaptic(40); }, 8250);
     // M4 — THE FOREVER-MARK + AFTERMATH
-    _megaT(function(){ _megaState = 'aftermath'; _megaSetPhase('is-mega-phase-4'); stage.classList.add('is-aftermath'); _megaSpawnMotes(7, 'aftermath'); }, 9800);
-    _megaT(function(){ _megaState = 'settled'; _megaLockFinalState(); }, 11300);
+    _megaAt(function(){ _megaState = 'aftermath'; _megaSetPhase('is-mega-phase-4'); stage.classList.add('is-aftermath'); _megaSpawnMotes(7, 'aftermath'); }, 9800);
+    _megaAt(function(){ _megaState = 'settled'; _megaSettledAt = performance.now(); _megaLockFinalState(); }, 11300);
+    if (_megaKit) {   // W1636 — the forging, over the plain one
+      _megaNow = 0;
+      const box = stage.getBoundingClientRect();
+      MegaForge.start({ stage: stage, kit: _megaKit, time: function () { return _megaNow / 1000; }, card: function () {
+        const el = document.getElementById('megaBladeArt'), b = el && el.getBoundingClientRect(); if (!b || !b.width) return null;
+        return { x: b.left - box.left + b.width / 2, y: b.top - box.top + b.height / 2, s: b.height * 1.08 };
+      } });
+      MegaForge.blows.forEach(function (at, i) { _megaAt(function () { _megaHaptic(i === 2 ? 60 : 30); }, at * 1000); });
+    }
+    _megaBeats.sort(function (x, y) { return x.ms - y.ms; });
+    _megaRunClock();
   }
 
   // v3 Phase 1z.7 — short per-boss defeat-condition copy for the
@@ -36184,6 +36263,7 @@
   function closeCardRevealModal() {
     const overlay = document.getElementById('reveal-overlay');
     if (!overlay) return;
+    if (overlay.classList.contains('reveal-overlay--mythic') && _megaLocked()) return;   // W1635
     overlay.classList.remove('reveal-overlay--showing');
     overlay.classList.add('reveal-overlay--closing');
     setTimeout(() => {
@@ -54338,11 +54418,26 @@
     show();
   }
   try { window.__previewRewardAnimations = previewRewardAnimations; } catch (_) {}
+  // W1633 — owner-only Settings row: the reveal each mythic gets: the three Mega-Rare weapons, then the three that are earned (W1636). The same
+  // screen as a real drop in its preview form: nothing is granted, saved or announced.
+  function previewMegaRare() {
+    if (_revealActive) return;
+    const ids = ['nightfall_blade', 'reverie_staff', 'vigil_bow', 'signet_of_the_second_awakened', 'gatewarden_helm', 'boots_of_the_sixty_day_march'];
+    let i = 0;
+    const next = function () {
+      const c = CARDS[ids[i++]];
+      if (c) openCardRevealModal(c, { preview: true, onClose: function () { setTimeout(next, 280); } });
+    };
+    next();
+  }
+  try { window.__previewMegaRare = previewMegaRare; } catch (_) {}
   function syncPreviewCelebrationsRow() {
     const row = document.getElementById('settings-preview-celebrations');
     if (row) row.classList.toggle('hidden', !_previewAllowed());
     const rwRow = document.getElementById('settings-preview-rewards');   // Rive rewards — same owner gate
     if (rwRow) rwRow.classList.toggle('hidden', !_previewAllowed());
+    const mgRow = document.getElementById('settings-preview-mega');   // W1633 — same owner gate
+    if (mgRow) mgRow.classList.toggle('hidden', !_previewAllowed());
     const rateRow = document.getElementById('settings-preview-rating');   // W974 — same owner gate
     if (rateRow) rateRow.classList.toggle('hidden', !_previewAllowed());
     const wgmRow = document.getElementById('settings-preview-wgmvp');   // W975 — same owner gate
@@ -94258,6 +94353,13 @@
         if (!_previewAllowed()) return;
         try { closeSettings(); } catch (_) {}
         setTimeout(function () { try { previewRewardAnimations(); } catch (_) {} }, 280);
+      });
+      // W1633 — owner-only: the three Mega-Rare reveals; saves nothing.
+      const mgPreviewRow = document.getElementById('settings-preview-mega');
+      if (mgPreviewRow) mgPreviewRow.addEventListener('click', function () {
+        if (!_previewAllowed()) return;
+        try { closeSettings(); } catch (_) {}
+        setTimeout(function () { try { previewMegaRare(); } catch (_) {} }, 280);
       });
       // W1083 — owner-only: the solo tally, then the co-op tally; saves nothing.
       const hrPreviewRow = document.getElementById('settings-preview-hunts');

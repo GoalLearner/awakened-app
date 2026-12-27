@@ -204,6 +204,8 @@
 ~On the way|En chemin
 ~{0} to the 100K Club|{0} avant le Club 100K
 ~Streak ended|Série terminée
+~From January 1, walk 8,000 steps every day and climb a new board. Miss a day and your row gets a skull until you beat your old streak.|Dès le 1er janvier, fais 8 000 pas chaque jour et grimpe dans un nouveau classement. Un jour manqué, et ta ligne porte un crâne jusqu’à ce que tu battes ton ancienne série.
+~TAP TO REVEAL|TOUCHE POUR RÉVÉLER
 ~Boots of the Sixty-Day March|Bottes de la Marche des soixante jours
 ~of the Sixty-Day March|de la Marche des soixante jours
 ~Sixty days on the road. Not one missed.|Soixante jours sur la route. Pas un seul manqué.

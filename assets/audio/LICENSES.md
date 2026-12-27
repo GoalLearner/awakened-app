@@ -115,7 +115,8 @@ intro modes, -12 LUFS; floor 104's acts -13.5 / -12.5 / -11.5), loop points writ
 | `sfx_hit_heavy.m4a` (+`.mp3`) | SHIPPING (W302 batch, 2026-06-14) | sfx_hit_heavy — generated with the June SFX prompt set (Suno per the batch); license line backfilled 2026-12-03, confirm the source date |
 | `sfx_hit_magic.m4a` (+`.mp3`) | SHIPPING (W302 batch, 2026-06-14) | sfx_hit_magic — generated with the June SFX prompt set (Suno per the batch); license line backfilled 2026-12-03, confirm the source date |
 | `sfx_hit_arrow.m4a` (+`.mp3`) | SHIPPING (W302 batch, 2026-06-14) | sfx_hit_arrow — generated with the June SFX prompt set (Suno per the batch); license line backfilled 2026-12-03, confirm the source date |
-| `sfx_mythic_reveal.m4a` (+`.mp3`) | SHIPPING (W296 Nightfall mythic reveal, 2026-06-14) | sfx_mythic_reveal — generated with the June SFX prompt set (Suno per the batch); license line backfilled 2026-12-03, confirm the source date |
+| `mythic_score.m4a` | SHIPPING (the Mega-Rare reveal, W1634; 44 s from 81.5 s, its hit at 6.42 s on the strike; Suno "The King Returns" aebfa566) | mythic_score — Suno generation by the owner, 2026-07-12 |
+| `sfx_mythic_reveal.m4a` (+`.mp3`) | RETIRED, file removed (W1634; was W296 Nightfall mythic reveal, 2026-06-14) | sfx_mythic_reveal — generated with the June SFX prompt set (Suno per the batch); license line backfilled 2026-12-03, confirm the source date |
 | `sfx_hit_execute.m4a` (+`.mp3`) | SHIPPING (W755, owner-generated Suno one-shot, 2026-07-22) | sfx_hit_execute — Suno (paid plan) generation, commercial license, 2026-07-22 |
 | `sfx_bleed_apply.m4a` (+`.mp3`) | SHIPPING (W755, owner-generated Suno one-shot, 2026-07-22) | sfx_bleed_apply — Suno (paid plan) generation, commercial license, 2026-07-22 |
 | `sfx_finisher_stop.m4a` (+`.mp3`) | SHIPPING (W755, owner-generated Suno one-shot, 2026-07-22) | sfx_finisher_stop — Suno (paid plan) generation, commercial license, 2026-07-22 |

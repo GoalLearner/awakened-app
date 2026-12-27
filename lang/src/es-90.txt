@@ -143,6 +143,8 @@
 ~On the way|En camino
 ~{0} to the 100K Club|{0} para el Club 100K
 ~Streak ended|Racha terminada
+~From January 1, walk 8,000 steps every day and climb a new board. Miss a day and your row gets a skull until you beat your old streak.|Desde el 1 de enero, camina 8,000 pasos cada día y sube en una tabla nueva. Si fallas un día, tu fila lleva una calavera hasta que superes tu racha anterior.
+~TAP TO REVEAL|TOCA PARA REVELAR
 ~Boots of the Sixty-Day March|Botas de la Marcha de Sesenta Días
 ~of the Sixty-Day March|de la Marcha de Sesenta Días
 ~Sixty days on the road. Not one missed.|Sesenta días en el camino. Ni uno perdido.
