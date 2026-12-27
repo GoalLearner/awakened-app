@@ -8,7 +8,8 @@
 import { test, expect, Page } from '@playwright/test';
 
 const MYTHICS = ['signet_of_the_second_awakened', 'nightfall_blade', 'reverie_staff', 'vigil_bow'];
-test.use({ viewport: { width: 393, height: 852 }, deviceScaleFactor: 1 });
+// the iPhone app lets sound start without a touch; the browser is told to as well
+test.use({ viewport: { width: 393, height: 852 }, deviceScaleFactor: 1, launchOptions: { args: ['--autoplay-policy=no-user-gesture-required'] } });
 
 async function open(page: Page, id: string) {
   await page.addInitScript((cardId: string) => {
@@ -66,16 +67,18 @@ test.describe('W1359 — the mythic reveal', () => {
     });
   }
 
-  test('a tap brings the card forward from the dark beats; a double tap does not throw it away', async ({ page }) => {
+  test('nothing skips it: taps, Escape and buttons wait until the card has settled (W1635)', async ({ page }) => {
+    test.setTimeout(60_000);
     await open(page, MYTHICS[0]);
-    await page.mouse.click(200, 700);                       // under way as it opened: the cinematic still plays
-    await at(page, 2000);
-    await expect(stage(page)).not.toHaveClass(/is-revealed/);
-    await page.mouse.dblclick(200, 700);
-    await expect(stage(page)).toHaveClass(/is-revealed/);
+    for (const ms of [500, 2000, 4500, 6600, 8500, 10_500]) {
+      await at(page, ms);
+      await page.mouse.dblclick(200, 700); await page.keyboard.press('Escape');
+      await page.evaluate(() => (document.getElementById('reveal-keep') as HTMLElement).click());
+      await expect(overlay(page)).toHaveClass(/reveal-overlay--showing/);
+      if (ms < 6000) await expect(stage(page)).not.toHaveClass(/is-revealed/);
+    }
+    await at(page, 13_500);
     expect(await cardShown(page)).toBe(true);
-    await page.waitForTimeout(800);
-    await expect(overlay(page)).toHaveClass(/reveal-overlay--showing/);
     await page.mouse.click(200, 700);
     await expect(overlay(page)).toHaveClass(/hidden/);
     expect(await page.evaluate(() => JSON.parse(localStorage.getItem('hb_inventory')!).reveal_queue)).toEqual([]);
@@ -86,7 +89,7 @@ test.describe('W1359 — the mythic reveal', () => {
     await open(page, MYTHICS[0]);
     await at(page, 5500);
     await expect(stage(page)).not.toHaveClass(/is-revealed/);
-    await at(page, 12_000);
+    await at(page, 13_500);
     expect(await cardShown(page)).toBe(true);
     await page.mouse.click(200, 700);
     await expect(overlay(page)).toHaveClass(/hidden/);

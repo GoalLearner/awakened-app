@@ -3631,6 +3631,7 @@ window.AW_PHRASES = {"\"A rare relic has awakened.\"":"「レアな遺物が目�
 "TAP ANYWHERE TO CONTINUE":"どこかをタップして次へ",
 "TAP TO CLAIM YOUR LEGEND":"タップして伝説を手に入れる",
 "TAP TO CONTINUE":"タップして次へ",
+"TAP TO REVEAL":"タップして開封",
 "TAP TO SEAL THE PACT":"タップして契りを結ぶ",
 "TARGET":"標的",
 "TARGET CALLS":"標的宣言",

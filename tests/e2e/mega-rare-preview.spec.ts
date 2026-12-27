@@ -34,8 +34,7 @@ test('the row plays all three reveals in turn and saves nothing', async ({ page 
   for (let i = 0; i < 3; i++) {
     await expect(page.locator('#reveal-card-name')).toHaveText(names[i], { timeout: 8000 });
     await expect(ov).toHaveClass(/reveal-overlay--mythic/);
-    if (i === 0) { await page.waitForTimeout(12_500); }            // the first plays through
-    else { await page.waitForTimeout(1300); await ov.click({ position: { x: 200, y: 700 } }); await page.waitForTimeout(900); }   // the others: a tap brings the card
+    await page.waitForTimeout(13_500);   // each plays through: nothing skips it (W1635)
     await page.screenshot({ path: test.info().outputPath('drop' + i + '.png') });
     await ov.click({ position: { x: 200, y: 700 } });
   }
@@ -50,35 +49,49 @@ test('other hunters never see the row', async ({ page }) => {
   await expect(page.locator('#settings-preview-mega')).toHaveClass(/hidden/);
 });
 
-/* W1634 — the Mega-Rare score: the song's hit is at 6.42 s, on the strike; a skip takes it there; closing ends it. */
+/* W1634/W1635 — the Mega-Rare score: the song's hit is at 6.42 s, on the strike; it always plays; closing ends it. */
 const score = (page: Page) => page.evaluate(() => (window as any).__megaReveal.score());
-test('the score keeps time with the reveal, follows a skip, and stops with the screen', async ({ page }) => {
+const atStrike = (page: Page) => page.evaluate(() => new Promise<number>((res) => {
+  const st = document.getElementById('sigil-bloom-stage')!;
+  new MutationObserver((_, o) => { if (st.classList.contains('is-strike-2')) { o.disconnect(); const s = (window as any).__megaReveal.score(); res(s ? s.at : -1); } }).observe(st, { attributes: true });
+}));
+const play = (page: Page) => page.evaluate(() => (window as any).__previewMegaRare());
+
+test('the song keeps time with the reveal, with the app sound off too, and ends with the screen', async ({ page }) => {
+  test.setTimeout(60_000);
+  await page.addInitScript(() => { localStorage.setItem('hb_sound', 'off'); localStorage.setItem('hb_music', 'off'); });
   await boot(page, 'owner');
   await page.locator('body').click({ position: { x: 5, y: 300 } });
-  const ov = page.locator('#reveal-overlay');
-  // at the strike the song is within a fifth of a second of its hit
-  const at = await page.evaluate(() => new Promise<number>((res) => {
-    const st = document.getElementById('sigil-bloom-stage')!;
-    new MutationObserver((_, o) => { if (st.classList.contains('is-strike-2')) { o.disconnect(); const s = (window as any).__megaReveal.score(); res(s ? s.at : -1); } }).observe(st, { attributes: true });
-    (window as any).__previewMegaRare();
-  }));
-  expect(Math.abs(at - 6.42)).toBeLessThan(0.2);
-  await page.waitForTimeout(5500);
+  await play(page);
+  expect(Math.abs(await atStrike(page) - 6.42)).toBeLessThan(0.2);
+  await page.waitForTimeout(6500);
   expect((await score(page)).len).toBeGreaterThan(40);   // it plays on while the card is read
-  await ov.click({ position: { x: 200, y: 700 } });
-  await expect.poll(() => score(page)).toBeNull();
-  // the second weapon: a tap brings the card forward, and the song goes to its hit
-  await expect(page.locator('#reveal-card-name')).toHaveText(/Reverie/);
-  await page.waitForTimeout(1600);
-  expect((await score(page)).at).toBeLessThan(4);
-  await ov.click({ position: { x: 200, y: 700 } });
-  expect((await score(page)).at).toBeGreaterThan(6.3);
+  await page.locator('#reveal-overlay').click({ position: { x: 200, y: 700 } });
+  await expect.poll(async () => { const s = await score(page); return !s || s.at < 5; }).toBe(true);   // gone, or the next weapon's own has begun
 });
 
-test('sound off: no score', async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem('hb_sound', 'off'));
+test('a phone that wants a touch before sound is asked for one, and the reveal waits for it', async ({ page }) => {
   await boot(page, 'owner');
-  await page.evaluate(() => (window as any).__previewMegaRare());
-  await page.waitForTimeout(2000);
-  expect(await score(page)).toBeNull();
+  await page.evaluate(async () => {   // a strict phone: the context stays silent until a touch
+    const w = window as any, native = AudioContext.prototype.resume; let touched = false;
+    document.addEventListener('pointerdown', () => { touched = true; }, true);
+    w.__bloomCtx = w.__bloomCtx || new AudioContext(); await w.__bloomCtx.suspend();
+    AudioContext.prototype.resume = function () { return touched ? native.call(this) : new Promise(() => {}); };
+  });
+  await play(page);
+  const ask = page.locator('#sigil-bloom-stage .mega-ask');
+  await expect(ask).toBeVisible();
+  await expect(page.locator('#sigil-bloom-stage')).not.toHaveClass(/is-mega-phase/);
+  await page.screenshot({ path: test.info().outputPath('ask.png') });
+  await page.locator('#reveal-overlay').click({ position: { x: 200, y: 700 } });
+  await expect(ask).toHaveCount(0);
+  expect(Math.abs(await atStrike(page) - 6.42)).toBeLessThan(0.2);
+});
+
+test('no song file: the reveal still plays, and still ends', async ({ page }) => {
+  await page.route('**/mythic_score.m4a', (r) => r.abort());
+  await boot(page, 'owner');
+  await page.locator('body').click({ position: { x: 5, y: 300 } });
+  await play(page);
+  expect(await atStrike(page)).toBe(-1);
 });

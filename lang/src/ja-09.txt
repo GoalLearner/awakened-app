@@ -193,3 +193,4 @@
 ~{0} to the 100K Club|100Kクラブまで{0}
 ~Streak ended|連続終了
 ~From January 1, walk 8,000 steps every day and climb a new board. Miss a day and your row gets a skull until you beat your old streak.|1月1日から毎日8,000歩で新しいランキングに挑戦。1日逃すとドクロが付き、前の連続記録を超えるまで消えない。
+~TAP TO REVEAL|タップして開封
