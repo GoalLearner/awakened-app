@@ -33978,6 +33978,7 @@
         const at = (window.__bloomCtx.currentTime - _megaAudio.from) * 1000;
         if (at > was) { was = at; t = Math.max(t, at); } else if ((still += dt) > 1500) song = false;
       } else t += dt;
+      _megaNow = t;
       while (_megaBeats.length && _megaBeats[0].ms <= t) { const b = _megaBeats.shift(); try { b.fn(); } catch (e) { _logSwallow('mega:beat', e); } }
       if (!_megaBeats.length) clearInterval(_megaClockId);
     }, 16);
@@ -33986,11 +33987,14 @@
     const get = function () { return fetch('assets/audio/mythic_score.m4a').then(function (r) { if (!r.ok) throw new Error('score ' + r.status); return r.arrayBuffer(); }).then(function (b) { return _megaCtx().decodeAudioData(b); }); };
     return get().catch(get).catch(function (e) { _logSwallow('mega:score', e); return null; });
   }
-  function _megaWhenReady(begin) {
+  let _megaKit = null, _megaNow = 0;
+  function _megaWhenReady(begin, kitId) {
+    _megaKit = null;
     const play = ++_megaPlay, mine = function () { return play === _megaPlay; };
     _megaState = 'waiting';
     _AUD.mega = true; _audSession();   // before the first note
-    const load = _megaLoadScore().then(function (b) { if (mine()) _megaBuf = b; });
+    const forge = kitId && window.MegaForge ? MegaForge.load(kitId).then(function (k) { if (mine()) _megaKit = k; }) : null;   // W1636
+    const load = Promise.all([_megaLoadScore().then(function (b) { if (mine()) _megaBuf = b; }), forge]);
     const late = new Promise(function (res) { setTimeout(res, 2500); });   // never held longer than this by a slow phone
     Promise.all([Promise.race([load, late]), _megaWake(600)]).then(function (r) {
       if (!mine()) return;
@@ -34082,7 +34086,8 @@
     imp(stage.querySelector('.forever-mark'),'transform','none');
   }
   function _teardownMegaReveal() {
-    _megaTimers.forEach(clearTimeout); _megaTimers = []; _megaBeats = []; clearInterval(_megaClockId);
+    _megaTimers.forEach(clearTimeout); _megaTimers = []; _megaBeats = []; clearInterval(_megaClockId); _megaKit = null;
+    try { if (window.MegaForge) MegaForge.stop(); } catch (_) {}
     cancelAnimationFrame(_megaRafId);
     _cutMythicSfx();
     _megaState = 'idle';
@@ -34126,7 +34131,7 @@
     _buildMegaRevealDOM(card);
     try { const ia = document.getElementById('megaBladeArt'); if (ia) { const im = new Image(); im.onerror = function(){ ia.style.display = 'none'; }; im.src = (card && card.art_path) || 'assets/items/nightfall-blade-of-the-sovereign.webp'; } } catch (_) {}
     let reduced = false; try { reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (_) {}
-    _megaWhenReady(function () { _megaStartedAt = performance.now(); if (reduced) _megaRunReducedPath(); else _megaRunBeats(stage); });
+    _megaWhenReady(function () { _megaStartedAt = performance.now(); if (reduced) _megaRunReducedPath(); else _megaRunBeats(stage); }, reduced ? null : card && card.id);
   }
   function _megaRunBeats(stage) {
     _megaBeats = [];
@@ -34149,6 +34154,15 @@
     // M4 — THE FOREVER-MARK + AFTERMATH
     _megaAt(function(){ _megaState = 'aftermath'; _megaSetPhase('is-mega-phase-4'); stage.classList.add('is-aftermath'); _megaSpawnMotes(7, 'aftermath'); }, 9800);
     _megaAt(function(){ _megaState = 'settled'; _megaSettledAt = performance.now(); _megaLockFinalState(); }, 11300);
+    if (_megaKit) {   // W1636 — the forging, over the plain one
+      _megaNow = 0;
+      const box = stage.getBoundingClientRect();
+      MegaForge.start({ stage: stage, kit: _megaKit, time: function () { return _megaNow / 1000; }, card: function () {
+        const el = document.getElementById('megaBladeArt'), b = el && el.getBoundingClientRect(); if (!b || !b.width) return null;
+        return { x: b.left - box.left + b.width / 2, y: b.top - box.top + b.height / 2, s: b.height * 1.08 };
+      } });
+      MegaForge.blows.forEach(function (at, i) { _megaAt(function () { _megaHaptic(i === 2 ? 60 : 30); }, at * 1000); });
+    }
     _megaBeats.sort(function (x, y) { return x.ms - y.ms; });
     _megaRunClock();
   }
@@ -54367,11 +54381,11 @@
     show();
   }
   try { window.__previewRewardAnimations = previewRewardAnimations; } catch (_) {}
-  // W1633 — owner-only Settings row: the reveal a Mega-Rare drop gets, for each of the three weapons in turn. The same
+  // W1633 — owner-only Settings row: the reveal each mythic gets: the three Mega-Rare weapons, then the two that are earned (W1636). The same
   // screen as a real drop in its preview form: nothing is granted, saved or announced.
   function previewMegaRare() {
     if (_revealActive) return;
-    const ids = ['nightfall_blade', 'reverie_staff', 'vigil_bow'];
+    const ids = ['nightfall_blade', 'reverie_staff', 'vigil_bow', 'signet_of_the_second_awakened', 'gatewarden_helm'];
     let i = 0;
     const next = function () {
       const c = CARDS[ids[i++]];

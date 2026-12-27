@@ -28429,6 +28429,7 @@ button.pc-shard { cursor: pointer; font: inherit; -webkit-appearance: none; appe
 
 .reveal-overlay--mythic .aftermath-actions{ display:flex; gap:10px; align-items:center; margin-top:2px; opacity:0; }
 .reveal-overlay--mythic .is-aftermath .aftermath-actions{ animation:beat-in 700ms ease forwards 1.5s; }
+.reveal-overlay--mythic .mega-forge{ position:absolute; inset:0; z-index:40; width:100%; height:100%; pointer-events:none; }   /* W1636 */
 .reveal-overlay--mythic .mega-ask{ position:absolute; inset:0; padding-top:110px; z-index:60; display:flex; align-items:center; justify-content:center; font-family:var(--mr-mono); font-size:15px; font-weight:800; letter-spacing:4px; color:var(--gold); text-shadow:0 0 16px rgba(255,210,74,.6); }   /* W1635 */
 .reveal-overlay--mythic .mega-continue-hint{ font-family:var(--mr-mono); font-size:10px; font-weight:800; letter-spacing:3px; color:var(--gold); text-shadow:0 0 12px rgba(255,210,74,.5); opacity:.0; }
 .reveal-overlay--mythic .is-aftermath .mega-continue-hint{ animation:hint-pulse 2.4s ease-in-out infinite 1.5s, beat-in 700ms ease forwards 1.5s; }
