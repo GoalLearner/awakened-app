@@ -84,3 +84,19 @@ test('a co-op hunt begun against the week\u2019s Hunger boss before this build s
   expect(await owed('the_unresting_march', '2026-12-26 23:00:00')).toBe(false);
   expect(await page.evaluate(() => localStorage.getItem('hb_hunger_end'))).toBe(at('2026-12-26T22:00:00Z'));   // set once, never moved
 });
+
+// W1624 — owner 2026-12-26, a recording of build 819: "Why do gate borders blink like that?" The touched gate grew and the
+// iPhone redrew the gates round it with their frames missing. A framed tile only dims now; it never moves or fades.
+test('a touched gate, header tile or pact stays put: it only dims, at once', async ({ page }) => {
+  await boot(page, 430, 932, 59, 34);
+  await coop(page);
+  for (const sel of ['.gate-cell[data-gate-rank="C"]', '.gate-cell[data-gate-special="holiday"]', '#pacts-entry', '#steps-card', '#xp-strip']) {
+    const b = (await page.locator(sel).boundingBox())!;
+    await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2);
+    const css = () => page.locator(sel).evaluate((e) => { const s = getComputedStyle(e); return [s.transform, s.transitionDuration, s.opacity]; });
+    expect(await css(), sel + ' under a finger').toEqual(['none', '0s', '1']);
+    await page.mouse.down();
+    expect(await css(), sel + ' pressed').toEqual(['none', '0s', '0.82']);
+    await page.mouse.move(2, 2); await page.mouse.up();
+  }
+});

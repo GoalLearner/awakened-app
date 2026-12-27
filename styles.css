@@ -41162,3 +41162,14 @@ html.v4 .mx--forge .mx-sh .st{min-width:78px;box-sizing:border-box;text-align:ce
 html.v4 .mx--forge .mx-sh.on .st{color:var(--fg-vio);border-color:rgba(160,110,255,.6)}
 html.v4 .mx--forge .mx-roster{margin:4px 0 2px;padding:10px 0;font:600 14px/20px var(--fg-s);letter-spacing:0;color:var(--fg-gold)}
 @media (max-width:360px){html.v4 .mx--forge .mx-ribbon{gap:7px;font-size:16px}html.v4 .mx--forge .mx-ribbon i{font-size:13px}html.v4 .mx--forge.mx--boss .mx-fighter.foe .mx-name{font-size:18px;line-height:21px}html.v4 .mx--forge .mx-ldt-h .r{gap:2px}html.v4 .mx--forge .mx-ldt-h .mx-rl{width:18px;height:18px}html.v4 .mx--forge .mx-pw .n{font-size:24px}html.v4 .mx--forge .mx-taunt{font-size:13px;line-height:17px;left:16px;right:16px}html.v4 .mx--forge .mx-cell .b{font-size:11px}html.v4 .mx--forge .mx-row-h{grid-template-columns:46px 1fr 46px;gap:5px}html.v4 .mx--forge .mx-row .y,html.v4 .mx--forge .mx-row.lead .y,html.v4 .mx--forge .mx-row .f,html.v4 .mx--forge .mx-row.lead .f{font-size:15px}}
+
+/* W1624 — owner 2026-12-26 (build 819, a recording): "Why do gate borders blink like that?" A touched gate grew, so the iPhone
+   gave its neighbours new layers and their frames were missing until those were drawn. Nothing with a carved frame, or beside
+   one, moves or fades under a finger: it only dims, at once. */
+html.v4 :is(.gate-cell,.pacts-entry,.metric-card,.today-strip,.hunt-row,.sc-am-tile,.sc-hero-class,.mx--forge .mx-fight){transition:none!important}
+html.v4 :is(.gate-cell,.pacts-entry,.metric-card,.today-strip,.hunt-row,.sc-am-tile,.sc-hero-class,.mx--forge .mx-fight):is(:hover,:active){transform:none!important}
+html.v4 .gate-cell:hover{box-shadow:none}
+html.v4 :is(.gate-cell,.pacts-entry,.metric-card,.today-strip,.hunt-row,.sc-am-tile,.sc-hero-class,.mx--forge .mx-fight):active{opacity:.82}
+/* "In the matchup screen I can go to the right and left instead of a fixed screen": these scroll up and down only. */
+html.v4 :is(.ar-body--fg,.ar-body--bleed,#tw-scroll,#xp-today-sheet .xpt-sheet,#lb-rank-sheet .lb-rank-body,#guild-bosses-sheet .lb-rank-body){overflow-x:hidden;overscroll-behavior-x:none;touch-action:pan-y}
+html.v4 .mx--forge .mx-portrait.alch .mx-alch .b2{right:-6%}   /* the rear figure stood 1px past a wide phone's edge */

@@ -94,8 +94,8 @@ async function matchup(page: Page, w: number, h: number, st: { hc: number; bc: n
   await page.waitForTimeout(900);
 }
 
-for (const [w, h, lang, hc, bc] of [[320, 568, 'en', 100, 104], [375, 667, 'de', 100, 100], [393, 852, 'fr', 100, 102], [393, 852, 'ja', 59, 0], [440, 956, 'es', 37, 0]] as [number, number, string, number, number][])
-  test(`matchup, ${lang} at ${w}x${h}: nothing is cut or covered, and the big button is on the first screen`, async ({ page }) => {
+for (const [w, h, lang, hc, bc] of [[320, 568, 'en', 100, 104], [375, 667, 'de', 100, 100], [393, 852, 'fr', 100, 102], [393, 852, 'ja', 59, 0], [440, 956, 'es', 37, 0], [430, 932, 'en', 100, 105], [430, 932, 'en', 100, 103], [440, 956, 'en', 100, 105]] as [number, number, string, number, number][])
+  test(`matchup, ${lang} at ${w}x${h}, floor ${bc ? Math.min(105, bc + 1) : hc + 1}: nothing is cut or covered, and the big button is on the first screen`, async ({ page }) => {
     await matchup(page, w, h, { hc, bc, lang });
     const m = await page.evaluate(() => {
       const el = (s: string) => document.querySelector('#arena-body .mx--forge ' + s)!, r = (s: string) => el(s).getBoundingClientRect(), b = document.getElementById('arena-body')!;
@@ -152,4 +152,17 @@ test('German nouns carry one capital, never two', async ({ page }) => {
   await matchup(page, 393, 852, { hc: 100, bc: 105, lang: 'de' });
   await expect(page.locator(M + '.mx-ldt-h')).toContainText('Deine Ausrüstung');
   expect(await page.locator('#arena-body .mx--forge').textContent()).not.toMatch(/(^|[^A-ZÄÖÜ])[A-ZÄÖÜ]{2}[a-zäöüß]{3}/);
+});
+
+// W1624 — owner 2026-12-26: "In the matchup screen I can go to the right and left instead of a fixed screen."
+test('the tower and the matchup scroll up and down only, the loadout open too', async ({ page }) => {
+  await matchup(page, 430, 932, { hc: 100, bc: 105 });
+  await page.locator(M + '.mx-ldt-h').click();
+  await page.waitForTimeout(300);
+  const x = (sel: string) => page.evaluate((sel) => { const e = document.querySelector(sel)!, s = getComputedStyle(e); return [e.scrollWidth - e.clientWidth, s.overflowX, s.touchAction]; }, sel);
+  expect(await x('#arena-body')).toEqual([0, 'hidden', 'pan-y']);
+  await page.setViewportSize({ width: 393, height: 852 });
+  await tower(page, 430, 932, { hc: 100, bc: 105 });
+  expect(await x('#arena-body')).toEqual([0, 'hidden', 'pan-y']);
+  expect(await x('#tw-scroll')).toEqual([0, 'hidden', 'pan-y']);
 });
