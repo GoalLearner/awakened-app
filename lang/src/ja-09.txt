@@ -143,3 +143,16 @@
 ~Test build|テスト版
 ~Fight any boss|どのボスとも戦える
 ~Lives|ライフ
+~Total gear bonus|装備ボーナス合計
+~Adjust in Armory ›|武器庫で調整 ›
+~{0} of {1} marching · +{2}%|{1}体中{0}体が進軍中 · +{2}%
+~Marching|進軍中
+~At rest|休息中
+~Shadow Army roster ›|影の軍勢の一覧 ›
+~Tough|難関
+~Cape|マント
+~Boss|ボス
+~Ring|指輪
+~1% · this week|1% · 今週
+~{0} min left|残り{0}分
+~No relics|遺物なし

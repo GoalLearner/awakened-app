@@ -166,3 +166,16 @@
 ~Test build|Testversion
 ~Fight any boss|Jeden Boss bekämpfen
 ~Lives|Leben
+~Total gear bonus|Ausrüstungsbonus gesamt
+~Adjust in Armory ›|In der Rüstkammer ändern ›
+~{0} of {1} marching · +{2}%|{0} von {1} marschieren · +{2} %
+~Marching|Marschiert
+~At rest|Ruht
+~Shadow Army roster ›|Liste der Schattenarmee ›
+~Tough|Zäh
+~Cape|Umhang
+~Boss|Boss
+~Ring|Ring
+~1% · this week|1 % · diese Woche
+~{0} min left|noch {0} Min.
+~No relics|Keine Relikte

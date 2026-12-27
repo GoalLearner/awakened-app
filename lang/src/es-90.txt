@@ -101,3 +101,16 @@
 ~Test build|Versión de prueba
 ~Fight any boss|Lucha contra cualquier jefe
 ~Lives|Vidas
+~Total gear bonus|Bonificación total del equipo
+~Adjust in Armory ›|Ajustar en la Armería ›
+~{0} of {1} marching · +{2}%|{0} de {1} en marcha · +{2}%
+~Marching|En marcha
+~At rest|En reposo
+~Shadow Army roster ›|Lista del Ejército de Sombras ›
+~Tough|Duro
+~Cape|Capa
+~Boss|Jefe
+~Ring|Anillo
+~1% · this week|1% · esta semana
+~{0} min left|quedan {0} min
+~No relics|Sin reliquias

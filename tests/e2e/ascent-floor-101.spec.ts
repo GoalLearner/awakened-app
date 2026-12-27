@@ -60,7 +60,7 @@ test('W1344 — floor 101: two monsters, tap to target, the survivor is ENRAGED,
   await expect(page.locator(B + ' #tw-hero .tw-fname')).toHaveText('The Two Claimants');
   await expect(page.locator(B + ' [data-ar="hall"]')).toHaveText(/Enter the Hall/);
   await page.locator(B + ' #tw-hero [data-ar="fight"][data-floor="101"]').click();
-  await expect(page.locator(B + ' .mx-fight')).toContainText('CHALLENGE BOTH');
+  await expect(page.locator(B + ' .mx-fight')).toContainText('Challenge both');
   await expect(page.locator(B + ' .mx')).toContainText('Win: the title DEITY')   // W1535 renamed;
   await page.locator(B + ' [data-ar="introgo"]').click();
   await expect(page.locator(B + ' .pkb2-intro .kick')).toHaveText(/FLOOR 101 · TWO AT ONCE/);

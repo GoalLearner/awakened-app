@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.12';   // W1605: above build 814 (labelled 4.0.12) in TestFlight; 4.0.11 was never released
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.12-w1621';   // 4.0.11
+  const APP_BUILD_TAG = '4.0.12-w1622';   // 4.0.11
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -19769,7 +19769,7 @@
     } catch (_) {}
   };
   function _arBody() { return document.getElementById('arena-body'); }
-  function _arSet(html) { const b = _arBody(); if (b) { b.classList.remove('ar-body--mx'); b.innerHTML = html; try { b.closest('.ar-overlay').classList.toggle('ar--tw', !!b.querySelector('.tw--forge')); } catch (_) {} } try { window.FighterRive && FighterRive.sweep && FighterRive.sweep(); } catch (_) {} }   // W1058 — the Matchup re-adds its own padding. W1534 — the rigs of the screen it replaced go now
+  function _arSet(html) { const b = _arBody(); if (b) { b.classList.remove('ar-body--mx', 'ar-body--fg'); b.innerHTML = html; try { b.closest('.ar-overlay').classList.toggle('ar--tw', !!b.querySelector('.tw--forge, .mx--forge')); } catch (_) {} } try { window.FighterRive && FighterRive.sweep && FighterRive.sweep(); } catch (_) {} }   // W1058 — the Matchup re-adds its own padding. W1534 — the rigs of the screen it replaced go now
   function _arBodyMode(tower) { const b = _arBody(); if (b) { b.classList.toggle('ar-body--bleed', !!tower); b.classList.remove('ar-body--clip'); } }   // W1348 — --clip: the Titles view's own
   function _arD(n) { return Math.round((Number(n) || 0) * _ASC_DISP); }
   function _arFoeSil() {
@@ -20409,11 +20409,14 @@
     }
     return claimed ? 'Claimed today' : capHit ? 'Reclaim cap reached' : 'No stakes';
   }
+  // W1622 — the forge look writes numbers with a comma and labels in normal case.
+  function _mxN(v) { return (Math.round(Number(v)) || 0).toLocaleString('en-US'); }
+  function _mxCap(s) { s = String(s || ''); return s.charAt(0) + s.slice(1).toLowerCase(); }
   function _mxMarksHtml(c, marching, owned) {
     const sigs = function (ids) { return '<span class="mx-sigs">' + ids.slice(0, 6).map(function (id) { return _mxSigil(id, 14); }).join('') + '</span>'; };
     // W1062 — a hunter whose shadows all rest still gets the army's mark, so the panel is a tap away
     const resting = (owned.length && !c.steps.some(function (x) { return x.id === 'army'; }))
-      ? '<span class="mx-mark army rest">' + sigs(owned) + 'AT REST</span>' : '';
+      ? '<span class="mx-mark army rest">' + sigs(owned) + 'At rest</span>' : '';
     if (!c.steps.length && !resting) return '';
     return '<div class="mx-marks" data-ar="mxpanel" role="button" tabindex="0" aria-label="Your boosts">' + c.steps.map(function (x, i) {
       if (x.id === 'army') return '<span class="mx-mark army" data-i="' + i + '">' + sigs(marching) + '+' + _shPctText(x.pct) + '%</span>';
@@ -20435,34 +20438,34 @@
         const inner = _mxSigil(id, 18) + '<span class="nm">' + esc(nm) + '</span>' +
           '<span class="rk" style="color:' + MX_RANK_COLOR[r] + '">' + r + '</span>' +
           '<span class="pc">+' + _shPctText(_shPct(id)) + '%</span>' +
-          '<span class="st">' + (on ? 'MARCHING' : 'AT REST') + '</span>';
+          '<span class="st">' + (on ? 'Marching' : 'At rest') + '</span>';
         return canToggle
           ? '<button type="button" class="mx-sh' + (on ? ' on' : '') + '" data-ar="mxmarch" data-id="' + esc(id) + '">' + inner + '</button>'
           : '<div class="mx-sh on">' + inner + '</div>';
-      }).join('') + '<button type="button" class="mx-roster" data-ar="mxroster">SHADOW ARMY ROSTER →</button></div>';
+      }).join('') + '<button type="button" class="mx-roster" data-ar="mxroster">Shadow Army roster ›</button></div>';
     };
     const armyLine = function (add, pct) {
       return '<div class="mx-pl army"><span class="k"><span class="gl">◈</span><span>Shadow Army<small>' +
-        marching.length + ' OF ' + (slots + (_ascTestBuild ? 0 : owned.filter(_shIsGate).length)) + ' MARCHING · +' + _shPctText(pct) + '%</small></span></span>' +
-        '<span class="v">+' + add + '</span></div>' + list();
+        marching.length + ' of ' + (slots + (_ascTestBuild ? 0 : owned.filter(_shIsGate).length)) + ' marching · +' + _shPctText(pct) + '%</small></span></span>' +
+        '<span class="v">+' + _mxN(add) + '</span></div>' + list();
     };
     let body = c.steps.map(function (x) {
       if (x.id === 'blood') {
         let min = 0; try { min = Math.max(1, Math.ceil((_bloodHotUntilMs - Date.now()) / 60000)); } catch (_) {}
-        return '<div class="mx-pl blood"><span class="k">' + MX_BLOOD_SVG + '<span>Blood Still Hot<small>10%' + (min ? ' · ' + min + ' MIN LEFT' : '') + '</small></span></span>' +
-          '<span class="v">+' + x.add + '</span></div>';
+        return '<div class="mx-pl blood"><span class="k">' + MX_BLOOD_SVG + '<span>Blood Still Hot<small>10%' + (min ? ' · ' + min + ' min left' : '') + '</small></span></span>' +
+          '<span class="v">+' + _mxN(x.add) + '</span></div>';
       }
       if (x.id === 'army') return armyLine(x.add, x.pct);
-      return '<div class="mx-pl banner"><span class="k">' + MX_BANNER_SVG + '<span>' + esc(_dn(m.player.bannerAlias)) + '’s banner<small>1% · THIS WEEK</small></span></span>' +
-        '<span class="v">+' + x.add + '</span></div>';
+      return '<div class="mx-pl banner"><span class="k">' + MX_BANNER_SVG + '<span>' + esc(_dn(m.player.bannerAlias)) + '’s banner<small>1% · this week</small></span></span>' +
+        '<span class="v">+' + _mxN(x.add) + '</span></div>';
     }).join('');
     if (owned.length && !c.steps.some(function (x) { return x.id === 'army'; })) body += armyLine(0, 0);
     return '<div class="mx-scrim" data-ar="mxclose"></div>' +
       '<div class="mx-sheet" role="dialog" aria-label="Your power">' +
-        '<div class="mx-sh-h"><span>YOUR POWER · FLOOR ' + m.floor + '</span>' +
+        '<div class="mx-sh-h"><span>Your power · Floor ' + m.floor + '</span>' +
           '<button type="button" class="mx-x" data-ar="mxclose" aria-label="Close">' + MX_X_SVG + '</button></div>' +
-        '<div class="mx-pl base"><span class="k">Base power</span><span class="v">' + c.baseD + '</span></div>' + body +
-        '<div class="mx-pl final"><span class="k">FIGHT POWER</span><span class="v">' + c.fight + '</span></div>' +
+        '<div class="mx-pl base"><span class="k">Base power</span><span class="v">' + _mxN(c.baseD) + '</span></div>' + body +
+        '<div class="mx-pl final"><span class="k">Fight power</span><span class="v">' + _mxN(c.fight) + '</span></div>' +
       '</div>';
   }
   // W1062 — march or rest a shadow from the panel: the fight power is re-read at once and the
@@ -20511,34 +20514,35 @@
       const boosts = c.steps.map(function (s, j) {
         const add = j === c.steps.length - 1 ? yv - cur : Math.round(cur * s.rate);
         cur += add;
-        return bl(s.id, boostName(s.id), '+' + add);
+        return bl(s.id, boostName(s.id), '+' + _mxN(add));
       }).join('');
-      const lines = (HABITS_ON ? lv : [[r.name, lv.reduce(function (s, p) { return s + p[1]; }, 0)]]).map(function (p) { return bl('', p[0] + ' level', p[1]); }).join('') +
-        (relics ? bl('', 'Relics', '+' + relics) : '') + boosts + bl('sum', r.key, yv);
+      const lines = (HABITS_ON ? lv : [[r.name, lv.reduce(function (s, p) { return s + p[1]; }, 0)]]).map(function (p) { return bl('', p[0] + ' level', _mxN(p[1])); }).join('') +
+        (relics ? bl('', 'Relics', '+' + _mxN(relics)) : '') + boosts + bl('sum', r.name, _mxN(yv));
       return '<div class="mx-row' + (lead ? ' lead' : '') + '" data-ar="mxrow">' +
-        '<div class="mx-row-h"><span class="y">' + yv + '</span>' +
-          '<div class="mx-row-c"><div class="mx-row-l">' + r.key + MX_CHEV + '</div>' +
+        '<div class="mx-row-h"><span class="y">' + _mxN(yv) + '</span>' +
+          '<div class="mx-row-c"><div class="mx-row-l">' + r.name + MX_CHEV + '</div>' +
             '<div class="mx-bars"><i><b style="width:' + (yv / max * 100).toFixed(1) + '%"></b></i><i><b style="width:' + (fv / max * 100).toFixed(1) + '%"></b></i></div></div>' +
-          '<span class="f">' + fv + '</span></div>' +
+          '<span class="f">' + _mxN(fv) + '</span></div>' +
         '<div class="mx-brk">' + lines + '</div></div>';
     }).join('');
-    return '<div class="mx-kick"><span>TALE OF THE TAPE</span></div>' +
-      '<div class="mx-tape">' + rows + '</div>';   // W1333 — no TAP A ROW, no verdict sentence
+    return '<div class="mx-tape">' + rows + '</div>';   // W1333 — no TAP A ROW, no verdict sentence; W1622 — no heading
   }
   // Your Loadout, folded: one line, eight relics one tap deep.
   function _mxLoadoutHtml() {
     const labels = _ldtSlotLabels();
-    let n = 0, cells = '';
+    let n = 0, cells = '', minis = '';
     for (let i = 0; i < labels.length; i++) {
       const card = _ldtCardAt(i);
+      const pic = '<span class="mx-rl' + (card ? '' : ' empty') + '">' + (card && card.art_path ? '<img src="' + esc(card.art_path) + '" alt="" decoding="async">' : '') + '</span>';   // W1622 — the relic's picture, small in the folded line
+      minis += pic;
       if (!card) {
-        cells += '<div class="mx-cell empty"><span class="s">' + esc(labels[i]) + '</span><span class="b">＋</span><span class="nm">Empty</span></div>';
+        cells += '<div class="mx-cell empty">' + pic + '<span class="s">' + esc(_mxCap(labels[i])) + '</span><span class="b">＋</span><span class="nm">Empty</span></div>';
         continue;
       }
       n++;
       const bl = _ldtBonuses(card), prim = bl[0] || ['', 0];
-      cells += '<div class="mx-cell" data-ar="mxcell" data-slot="' + i + '"><span class="s">' + esc(labels[i]) + '</span>' +
-        '<span class="b">+' + prim[1] + ' ' + esc(prim[0]) + (bl.length > 1 ? '<i>+</i>' : '') + '</span>' +
+      cells += '<div class="mx-cell" data-ar="mxcell" data-slot="' + i + '">' + pic + '<span class="s">' + esc(_mxCap(labels[i])) + '</span>' +
+        '<span class="b">+' + prim[1] + ' ' + esc(_mxCap(prim[0])) + (bl.length > 1 ? '<i>+</i>' : '') + '</span>' +
         '<span class="nm">' + esc(card.name || 'Relic') + '</span></div>';
     }
     let totals = {}; try { totals = (_aggregateBuildBonuses() || {}).totals || {}; } catch (_) {}
@@ -20546,12 +20550,12 @@
     totals = gearShown(totals);
     const keys = GEAR_KEYS.filter(function (k) { return k !== 'wlt' && Math.round(Number(totals[k]) || 0) > 0; });
     const sum = keys.reduce(function (a, k) { return a + Math.round(Number(totals[k])); }, 0);
-    const tot = keys.map(function (k) { return '<span>+' + Math.round(Number(totals[k])) + ' ' + GEAR_LABEL[k] + '</span>'; }).join('');
-    return '<div class="mx-ldt"><div class="mx-ldt-h" data-ar="mxldt" role="button" tabindex="0"><span>YOUR LOADOUT</span>' +
-        '<span class="r">' + (n ? n + (n === 1 ? ' RELIC' : ' RELICS') + ' · +' + sum : 'NO RELICS') + MX_CHEV + '</span></div>' +
+    const tot = keys.map(function (k) { return '<span>+' + Math.round(Number(totals[k])) + ' ' + _mxCap(GEAR_LABEL[k]) + '</span>'; }).join('');
+    return '<div class="mx-ldt"><div class="mx-ldt-h" data-ar="mxldt" role="button" tabindex="0"><span>Your loadout<small>' + (n ? n + (n === 1 ? ' relic' : ' relics') + ' · +' + sum : 'No relics') + '</small></span>' +
+        '<span class="r">' + minis + MX_CHEV + '</span></div>' +
       '<div class="mx-ldt-b"><div class="mx-grid">' + cells + '</div><div class="mx-detail" id="mx-detail"></div>' +
-        (tot ? '<div class="mx-tot">TOTAL GEAR BONUS ' + tot + '</div>' : '') +
-        '<button type="button" class="mx-arm" data-ar="armory">ADJUST IN ARMORY →</button></div></div>';
+        (tot ? '<div class="mx-tot">Total gear bonus ' + tot + '</div>' : '') +
+        '<button type="button" class="mx-arm" data-ar="armory">Adjust in Armory ›</button></div></div>';
   }
   // The count-up: base power to fight power in ~700 ms while each boost mark lights in turn.
   function _mxCountUp(c, still) {
@@ -20559,10 +20563,10 @@
     if (!el || !c) return;
     const marks = Array.prototype.slice.call(document.querySelectorAll('#arena-body .mx-mark[data-i]'));
     if (_mxRaf) { try { cancelAnimationFrame(_mxRaf); } catch (_) {} _mxRaf = 0; }
-    const done = function () { _mxRaf = 0; el.textContent = c.fight; marks.forEach(function (mk) { mk.classList.add('lit'); }); };
+    const done = function () { _mxRaf = 0; el.textContent = _mxN(c.fight); marks.forEach(function (mk) { mk.classList.add('lit'); }); };
     if (!c.steps.length || still || _arReduceMotion()) { done(); return; }
     marks.forEach(function (mk) { mk.classList.remove('lit'); });
-    el.textContent = c.baseD;
+    el.textContent = _mxN(c.baseD);
     const n = c.steps.length, seg = 700 / n;
     let start = null;
     const tick = function (ts) {
@@ -20570,7 +20574,7 @@
       if (start === null) start = ts;
       const t = Math.min(ts - start, 700), i = Math.min(n - 1, Math.floor(t / seg));
       const from = i ? c.steps[i - 1].cum : c.baseD, to = c.steps[i].cum, f = Math.min(1, (t - i * seg) / seg);
-      el.textContent = Math.round(from + (to - from) * f);
+      el.textContent = _mxN(from + (to - from) * f);
       marks.forEach(function (mk, k) { if (k <= i) mk.classList.add('lit'); });
       if (t < 700) _mxRaf = requestAnimationFrame(tick); else done();
     };
@@ -20603,34 +20607,34 @@
     const taunt = boss ? ((ASCENT_BOSSES[m.floor] || {}).taunt || 'You should not have climbed this high.') : '';
     const marks = _mxMarksHtml(c, marching, owned);
     const top = boss
-      ? '<span class="mx-ribbon">FLOOR ' + m.floor + ' · ' + (F.isArchi ? 'THE FINAL FLOOR' : F.isAlch ? 'THREE VIALS' : F.isDragon ? 'THREE HEADS' : F.isJugg ? 'FOUR FORMS' : duo ? 'TWO AT ONCE' : apex ? 'SUMMIT' : 'MILESTONE') + '</span>'   // fits beside EXIT at 375
-      : '<span class="mx-floor">FLOOR ' + m.floor + '</span>';
+      ? '<span class="mx-ribbon">Floor ' + m.floor + '<i>' + (F.isArchi ? 'The final floor' : F.isAlch ? 'Three vials' : F.isDragon ? 'Three heads' : F.isJugg ? 'Four forms' : duo ? 'Two at once' : apex ? 'The summit' : 'Milestone') + '</i></span>'   // fits beside EXIT at 320
+      : '<span class="mx-ribbon">Floor ' + m.floor + '</span>';
     _arSet(
-      '<div class="mx' + (boss ? ' mx--boss' : '') + (apex ? ' mx--apex' : '') + (duo ? ' mx--duo' : '') + '">' +
+      '<div class="mx mx--forge' + (boss ? ' mx--boss' : '') + (apex ? ' mx--apex' : '') + (duo ? ' mx--duo' : '') + '">' +
         '<div class="mx-top">' + top + '</div>' +
         '<div class="mx-hero">' +
           '<div class="mx-fighter you"><div class="mx-portrait you">' + (avatar ? '<img src="' + esc(avatar) + '" alt="">' : '') + '</div>' +
             '<div class="mx-name">' + esc(P.name) + '</div>' + (_ARENA_TYPES_ON ? '<span class="mx-tag">' + esc(paLabel.toUpperCase()) + '</span>' : '') + '</div>' +
           '<div class="mx-vs">VS</div>' +
           '<div class="mx-fighter foe"><div class="mx-portrait foe' + (F.isAlch ? ' alch' : '') + '">' + (F.isAlch ? _mxAlchArt(F) : _arFoeArt(F, boss)) + '</div>' +   // W1527 — floor 104: him, his Brutes small behind
-            '<div class="mx-name">' + esc(F.name) + '</div>' + (boss || _ARENA_TYPES_ON ? '<span class="mx-tag">' + (boss ? 'BOSS' : '') + (_ARENA_TYPES_ON ? (boss ? ' · ' : '') + esc(String(F.archetype || '').toUpperCase()) : '') + '</span>' : '') + '</div>' +
+            '<div class="mx-name">' + esc(F.name) + '</div>' + (boss || _ARENA_TYPES_ON ? '<span class="mx-tag">' + (boss ? 'Boss' : '') + (_ARENA_TYPES_ON ? (boss ? ' · ' : '') + esc(String(F.archetype || '').toUpperCase()) : '') + '</span>' : '') + '</div>' +
+          (taunt ? '<div class="mx-taunt">“' + esc(taunt) + '”</div>' : '') +
         '</div>' +
         (eff.label ? '<div class="mx-read' + (eff.key === 'super' ? ' super' : eff.key === 'weak' ? ' weak' : '') + '">' + esc(eff.label) + '</div>' : '') +   // no types, no read
-        (taunt ? '<div class="mx-taunt">“' + esc(taunt) + '”</div>' : '') +
         '<div class="mx-power' + (marks ? ' has-marks' : '') + '"><div class="mx-pw-row">' +
-          '<div class="mx-pw you"><div class="n" id="mx-you" data-ar="mxreplay">' + c.fight + '</div><div class="l">YOUR POWER</div></div>' +
+          '<div class="mx-pw you"><div class="n" id="mx-you" data-ar="mxreplay">' + _mxN(c.fight) + '</div><div class="l">Your power</div></div>' +
           '<div class="mx-pw-vs">VS</div>' +
-          '<div class="mx-pw foe"><div class="n">' + c.foePow + '</div><div class="l">' + (boss ? 'BOSS POWER' : 'FLOOR POWER') + '</div></div>' +
+          '<div class="mx-pw foe"><div class="n">' + _mxN(c.foePow) + '</div><div class="l">' + (boss ? 'Boss power' : 'Floor power') + '</div></div>' +
         '</div>' + marks + '</div>' +
-        '<div class="mx-odds"><span class="mx-band' + (d.cls === 'tough' ? ' out' : '') + '"><i></i>' + d.key + '</span><span>≈ <b>' + o + '%</b> WIN</span></div>' +
-        '<button class="mx-fight" data-ar="introgo" type="button"><b>' + ((F.isDragon || F.isJugg || F.isAlch) ? 'CHALLENGE' : duo ? 'CHALLENGE BOTH' : apex ? 'CHALLENGE' : boss ? 'CHALLENGE BOSS' : 'FIGHT') + '</b>' +
-          '<span>FLOOR ' + m.floor + (F.isArchi ? ' · THE TOP' : duo ? '' : apex ? ' · THE SUMMIT' : boss ? ' · MILESTONE' : '') + '</span></button>' +
+        '<div class="mx-odds"><span class="mx-band' + (d.cls === 'tough' ? ' out' : '') + '"><i></i>' + _mxCap(d.key) + '</span><span>Odds <b>≈' + o + '%</b></span></div>' +
+        '<button class="mx-fight" data-ar="introgo" type="button"><b>' + ((F.isDragon || F.isJugg || F.isAlch) ? 'Challenge' : duo ? 'Challenge both' : apex ? 'Challenge' : boss ? 'Challenge boss' : 'Fight') + '</b>' +
+          '<span>Floor ' + m.floor + (F.isArchi ? ' · The top' : duo ? '' : apex ? ' · The summit' : boss ? ' · Milestone' : '') + '</span></button>' +
         '<div class="mx-stakes">' + _mxStakesHtml(m) + '</div>' + echo +
         _mxTapeHtml(m, c, boss) + _mxLoadoutHtml() +
         (marks ? _mxSheetHtml(m, c, marching, owned) : '') +
       '</div>'
     );
-    const b = _arBody(); if (b) b.classList.add('ar-body--mx');
+    const b = _arBody(); if (b) b.classList.add('ar-body--mx', 'ar-body--fg');
     if (opts.panel) { const root = b && b.querySelector('.mx'); if (root) root.classList.add('mx-panel-open'); }
     _mxCountUp(c, opts.still);
     try { window.FighterRive && FighterRive.warm(b); } catch (_) {}   // battle feel: the rigs' first GPU draw happens here, on a still screen
@@ -26859,7 +26863,7 @@
           if (was) { if (det) det.textContent = ''; return; }
           act.classList.add('sel');
           const card = _ldtCardAt(parseInt(act.getAttribute('data-slot'), 10));
-          if (det && card) det.textContent = (card.name || 'Relic') + ' · ' + _ldtBonuses(card).map((p) => '+' + p[1] + ' ' + p[0]).join(' · ');
+          if (det && card) det.textContent = (card.name || 'Relic') + ' · ' + _ldtBonuses(card).map((p) => '+' + p[1] + ' ' + _mxCap(p[0])).join(' · ');
         } catch (_) {}
       }
       else if (a === 'mxreplay') _mxCountUp(_mxLast);

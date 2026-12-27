@@ -145,7 +145,7 @@
     if (R.nocase) return to;
     if (shout(from)) return to.toUpperCase();
     if (!shout(to) || to.length < 5) return to;   // "CURSE" is a label; "the curse" is not
-    var l = to.toLowerCase(); if (R.nouns) l = l.replace(/[a-zäöüß]{2,}/g, function (w) { return nouns.get(w) || w; }).replace(/(rang )([a-es])(?![a-zäöüß])/gi, function (_, a, b) { return a + b.toUpperCase(); }).replace(/[a-zäöüß]{3,}(?:ung|heit|keit|schaft)(?![a-zäöüß])/g, function (w) { return w.charAt(0).toUpperCase() + w.slice(1); });
+    var l = to.toLowerCase(); if (R.nouns) l = l.replace(/[a-zäöüß]{2,}/g, function (w) { return nouns.get(w) || w; }).replace(/(rang )([a-es])(?![a-zäöüß])/gi, function (_, a, b) { return a + b.toUpperCase(); }).replace(/(^|[^A-Za-zÄÖÜäöüß])([a-zäöüß]{3,}(?:ung|heit|keit|schaft))(?![a-zäöüß])/g, function (_, b, w) { return b + w.charAt(0).toUpperCase() + w.slice(1); });
     return /^[A-Z]/.test(from) ? l.charAt(0).toUpperCase() + l.slice(1) : l;
   }
   var names = new Set();   // hunters' names, as the app shows them (_dn)

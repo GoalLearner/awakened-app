@@ -77,7 +77,7 @@ test('W1428 — floor 103: it rests while Dormant, breaks three seals in turn, a
   await expect(page.locator(B + ' #tw-hero .tw-fname')).toHaveText('The Eternal Juggernaut');
   await page.locator(B + ' #tw-hero [data-ar="fight"][data-floor="103"]').click();
   await expect(page.locator(B + ' .mx')).toContainText('Win: the title The King');   // W1429 · W1532 · W1535 renamed
-  await expect(page.locator(B + ' .mx-ribbon')).toContainText('FOUR FORMS');
+  await expect(page.locator(B + ' .mx-ribbon')).toContainText('Four forms');
   await page.locator(B + ' [data-ar="introgo"]').click();
   await expect(page.locator(B + ' .pkb2-intro .kick')).toHaveText(/FLOOR 103 · FOUR FORMS/);
   await page.locator(B + ' .pkb2-intro').click();

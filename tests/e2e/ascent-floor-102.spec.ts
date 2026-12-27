@@ -126,7 +126,7 @@ test('W1348 — floor 102: three heads, tap to target, dragonfire, a fall enrage
   await expect(page.locator(B + ' [data-ar="hall"]')).toHaveText(/Enter the Hall/);
   await page.locator(B + ' #tw-hero [data-ar="fight"][data-floor="102"]').click();
   await expect(page.locator(B + ' .mx')).toContainText('Win: the title Dragon Slayer');
-  await expect(page.locator(B + ' .mx-ribbon')).toContainText('THREE HEADS');
+  await expect(page.locator(B + ' .mx-ribbon')).toContainText('Three heads');
   await page.locator(B + ' [data-ar="introgo"]').click();
   await expect(page.locator(B + ' .pkb2-intro .kick')).toHaveText(/FLOOR 102 · THREE HEADS/);
   await page.locator(B + ' .pkb2-intro').click();

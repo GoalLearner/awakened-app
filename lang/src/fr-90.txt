@@ -162,3 +162,16 @@
 ~Test build|Version de test
 ~Fight any boss|Affronte n’importe quel boss
 ~Lives|Vies
+~Total gear bonus|Bonus d’équipement total
+~Adjust in Armory ›|Modifier dans l’armurerie ›
+~{0} of {1} marching · +{2}%|{0} sur {1} en marche · +{2} %
+~Marching|En marche
+~At rest|Au repos
+~Shadow Army roster ›|Liste de l’Armée des ombres ›
+~Tough|Costaud
+~Cape|Cape
+~Boss|Boss
+~Ring|Anneau
+~1% · this week|1 % · cette semaine
+~{0} min left|{0} min restantes
+~No relics|Aucune relique

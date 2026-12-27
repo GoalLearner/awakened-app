@@ -10902,7 +10902,7 @@ test.describe('CC · The Shadow Army drops like a pet (W1035 · W1047)', () => {
     expect(adds.length).toBe(3);
     expect(base + adds.reduce((a, b) => a + b, 0)).toBe(fight);
     expect(Math.abs(fight - base * 1.1 * 1.045 * 1.01)).toBeLessThanOrEqual(2);
-    await expect(page.locator('#mx-you')).toHaveText(String(fight), { timeout: 3000 });
+    await expect(page.locator('#mx-you')).toHaveText(fight.toLocaleString('en-US'), { timeout: 3000 });
     // the tape: three rows that sum to the fight power, each row's lines summing to the row
     const rows = await nums('#arena-body .mx-row .y');
     expect(rows.reduce((a, b) => a + b, 0)).toBe(fight);
@@ -10919,7 +10919,7 @@ test.describe('CC · The Shadow Army drops like a pet (W1035 · W1047)', () => {
     await page.locator('#arena-body .mx-x').click();
     await expect(page.locator('#arena-body .mx')).not.toHaveClass(/mx-panel-open/);
     await expect(page.locator('#arena-body .mx-stakes')).toHaveText('Win: Floor 100');   // W1087 · W1333 — unlimited lives: no life line
-    await expect(page.locator('#arena-body .mx-kick')).not.toContainText('TAP A ROW');
+    await expect(page.locator('#arena-body .mx-kick')).toHaveCount(0);   // W1622 — no heading
     await expect(page.locator('#arena-body .mx-verdict')).toHaveCount(0);
 
     // floor 90, a milestone: the boosts count there too (W1060, owner 2026-10-15: "I want boosts to
@@ -10930,7 +10930,7 @@ test.describe('CC · The Shadow Army drops like a pet (W1035 · W1047)', () => {
     expect(pl90[0]).toBe(base);
     expect(pl90.length).toBe(4);
     expect(Math.abs(pl90[3] - base * 1.1 * 1.045)).toBeLessThanOrEqual(2);
-    await expect(page.locator('#mx-you')).toHaveText(String(pl90[3]), { timeout: 3000 });
+    await expect(page.locator('#mx-you')).toHaveText(pl90[3].toLocaleString('en-US'), { timeout: 3000 });
     // and the roster no longer promises a kneel
     expect(await page.evaluate(() => document.body.innerText)).not.toMatch(/KNEELS AT THE THRESHOLD/);
   });
@@ -10972,7 +10972,7 @@ test.describe('CC · The Shadow Army drops like a pet (W1035 · W1047)', () => {
     // the tower's odds are the matchup's odds: both count the marching army (W1058)
     const towerPct = (await page.locator(T + ' .tw-read .pct').textContent() || '').replace(/[^0-9]/g, '');
     await page.evaluate(() => (document.querySelector('#arena-body [data-ar="fight"]') as HTMLElement).click());
-    await expect(page.locator('#arena-body .mx-odds')).toContainText('≈ ' + towerPct + '% WIN');
+    await expect(page.locator('#arena-body .mx-odds')).toContainText('Odds ≈' + towerPct + '%');
 
     // floor 60 (TACTICIAN): the style line unfolds the known moves
     await arena({ currentFloor: 60, highestCleared: 59 });
@@ -11028,7 +11028,7 @@ test.describe('CC · The Shadow Army drops like a pet (W1035 · W1047)', () => {
     await expect(page.locator('#arena-body .mx-marks')).toHaveText(/\+54\.25%/);    // every shadow: 38 with the three steps bosses (2026-12-02: +5.25%); 35 with the six calorie bosses (W1227: +8.25%); 29 since the weekly ten (W1070, W1071)
     await expect(page.locator('#arena-body .mx-sh')).toHaveCount(38);   // 2026-12-02 — the three steps bosses; W1227
     await expect(page.locator('#arena-body .mx-stakes')).toHaveText('Test build. Nothing counts.');
-    await expect(page.locator('#arena-body .mx-ldt-h')).toContainText('8 RELICS');
+    await expect(page.locator('#arena-body .mx-ldt-h')).toContainText('8 relics');
     expect(await page.evaluate(() => (window as any).Arena.matchup(47).advances)).toBe(false);
     // the chip ends it: the real build is back, and the climb counts again
     await page.evaluate(() => (window as any).openArena(true, true));
@@ -11075,12 +11075,12 @@ test.describe('CC · The Shadow Army drops like a pet (W1035 · W1047)', () => {
     await expect(page.locator(M + ' .mx-marks')).toHaveText('+0.75%');
     await tap(page, '.mx-marks');
     await expect(page.locator(M + ' .mx')).toHaveClass(/mx-panel-open/);
-    await expect(page.locator(M + ' .mx-sh .st')).toHaveText(['AT REST', 'AT REST', 'MARCHING']);   // strongest first
-    await expect(page.locator(M + ' .mx-pl.army small')).toHaveText(/1 OF 38 MARCHING/);   // 2026-12-02; W1227
+    await expect(page.locator(M + ' .mx-sh .st')).toHaveText(['At rest', 'At rest', 'Marching']);   // strongest first
+    await expect(page.locator(M + ' .mx-pl.army small')).toHaveText(/1 of 38 marching/);   // 2026-12-02; W1227
     // the Worldspine marches: saved, the panel stays open, the number on the screen is the panel's
     await tap(page, '.mx-sh[data-id="the_worldspine"]');
     await expect(page.locator(M + ' .mx')).toHaveClass(/mx-panel-open/);
-    await expect(page.locator(M + ' .mx-sh[data-id="the_worldspine"] .st')).toHaveText('MARCHING');
+    await expect(page.locator(M + ' .mx-sh[data-id="the_worldspine"] .st')).toHaveText('Marching');
     await expect(page.locator(M + ' .mx-marks')).toHaveText('+2.75%');
     expect(await marchingIds(page)).toEqual(['the_carouser', 'the_worldspine']);
     const fight = ((await page.locator(M + ' .mx-pl.final .v').textContent()) || '').trim();
@@ -11089,8 +11089,8 @@ test.describe('CC · The Shadow Army drops like a pet (W1035 · W1047)', () => {
     await tap(page, '.mx-sh[data-id="the_worldspine"]');
     await tap(page, '.mx-sh[data-id="the_carouser"]');
     expect(await marchingIds(page)).toEqual([]);
-    await expect(page.locator(M + ' .mx-marks')).toHaveText('AT REST');
-    await expect(page.locator(M + ' .mx-pl.army small')).toHaveText(/0 OF 38 MARCHING/);   // 2026-12-02; W1227
+    await expect(page.locator(M + ' .mx-marks')).toHaveText('At rest');
+    await expect(page.locator(M + ' .mx-pl.army small')).toHaveText(/0 of 38 marching/);   // 2026-12-02; W1227
     await expect(page.locator(M + ' .mx-sh')).toHaveCount(3);
     // and the roster agrees
     await tap(page, '.mx-sh[data-id="the_unbroken_anvil"]');
@@ -11101,9 +11101,9 @@ test.describe('CC · The Shadow Army drops like a pet (W1035 · W1047)', () => {
     await army(page, 0, ['the_carouser', 'the_steel_wolf'], ['the_carouser']);
     await intoMatchup(page, 9);
     await tap(page, '.mx-marks');
-    await expect(page.locator('#arena-body .mx-pl.army small')).toHaveText(/1 OF 1 MARCHING/);
+    await expect(page.locator('#arena-body .mx-pl.army small')).toHaveText(/1 of 1 marching/);
     await tap(page, '.mx-sh[data-id="the_steel_wolf"]');
-    await expect(page.locator('#arena-body .mx-sh[data-id="the_steel_wolf"] .st')).toHaveText('AT REST');
+    await expect(page.locator('#arena-body .mx-sh[data-id="the_steel_wolf"] .st')).toHaveText('At rest');
     expect(await marchingIds(page)).toEqual(['the_carouser']);
   });
 
@@ -11115,11 +11115,11 @@ test.describe('CC · The Shadow Army drops like a pet (W1035 · W1047)', () => {
     const M = '#arena-body';
     await expect(page.locator(M + ' .mx-marks')).toHaveText('+3.75%');
     await tap(page, '.mx-marks');
-    await expect(page.locator(M + ' .mx-sh .st')).toHaveText(['MARCHING', 'AT REST', 'MARCHING']);   // strongest first: 3, 2, 0.75
-    await expect(page.locator(M + ' .mx-pl.army small')).toHaveText(/2 OF 39 MARCHING · \+3\.75%/);
+    await expect(page.locator(M + ' .mx-sh .st')).toHaveText(['Marching', 'At rest', 'Marching']);   // strongest first: 3, 2, 0.75
+    await expect(page.locator(M + ' .mx-pl.army small')).toHaveText(/2 of 39 marching · \+3\.75%/);
     await expect(page.locator(M + ' button.mx-sh')).toHaveCount(3);
     await tap(page, '.mx-sh[data-id="gate_gatewarden"]');
-    await expect(page.locator(M + ' .mx-pl.army small')).toHaveText(/1 OF 39 MARCHING · \+0\.75%/);
+    await expect(page.locator(M + ' .mx-pl.army small')).toHaveText(/1 of 39 marching · \+0\.75%/);
     await expect(page.locator(M + ' .mx-marks')).toHaveText('+0.75%');
     // the roster agrees, counts it, and marches it again
     await page.evaluate(() => (window as any).openShadowRoster ? (window as any).openShadowRoster() : (() => { const b = document.createElement('button'); b.setAttribute('data-open-shadows', ''); document.body.appendChild(b); b.click(); b.remove(); })());
