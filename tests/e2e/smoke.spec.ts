@@ -1985,17 +1985,17 @@ test.describe('Q · Community board (W907)', () => {
     });
     const sheet = page.locator('.board-sheet--topic');
     await expect(sheet).toBeVisible();
-    await expect(sheet.locator('.board-sheet-sub')).toHaveText('2 HUNTERS');   // W1328 — the tag and the reply count show below
+    await expect(sheet.locator('.board-sheet-sub')).toHaveText('2 hunters');   // W1328 — the tag and the reply count show below
     await expect(sheet.locator('.board-op .board-op-title')).toHaveText('App Ideas');
     await expect(sheet.locator('.board-op .board-pill--op')).toBeVisible();
     await expect(sheet.locator('.board-op [data-board-vote]')).toHaveClass(/board-up--on/);
-    await expect(sheet.locator('.board-rhead-n')).toHaveText('3 REPLIES');
+    await expect(sheet.locator('.board-rhead-n')).toHaveText('3 replies');
     await expect(sheet.locator('.board-rp')).toHaveCount(2);
     await expect(sheet.locator('.board-subrp')).toHaveCount(1);
     await expect(sheet.locator('.board-subrp .board-pill--op')).toBeVisible();
-    await expect(sheet.locator('.board-subrp .board-edited')).toHaveText(/EDITED/);
+    await expect(sheet.locator('.board-subrp .board-edited')).toHaveText(/edited/);
     await expect(sheet.locator('.board-subrp .board-at')).toHaveText('@Grubbadub');
-    await expect(sheet.locator('.board-subtoggle')).toHaveText(/1 REPLY/);
+    await expect(sheet.locator('.board-subtoggle')).toHaveText(/1 reply/);
     // TOP: the 3-vote reply leads; NEWEST: the later one leads.
     await expect(sheet.locator('.board-rp').first()).toHaveAttribute('data-board-post', 'bbbbbbbb-0001');
     await page.click('[data-board-rsort="new"]');
@@ -6757,7 +6757,7 @@ test.describe('BD · Updates on the board (W973)', () => {
     await boardWith(page, null);
     const chips = await page.evaluate(() => [].map.call(document.querySelectorAll('[data-board-filters] .board-f'), (b: any) => b.getAttribute('data-board-tag')));
     expect(chips.slice(0, 5)).toEqual(['', 'update', 'improvement', 'bug', 'talk']);
-    await expect(page.locator('#board-body .board-topic').first().locator('.board-tag--update')).toHaveText('UPDATE');
+    await expect(page.locator('#board-body .board-topic').first().locator('.board-tag--update')).toHaveText('Updates');
   });
 
   test('only the owner and moderators can pick UPDATE when opening a topic', async ({ page }) => {
@@ -7805,7 +7805,7 @@ test.describe('BK · Resolved topics (W990)', () => {
     await expect(page.locator('[data-board-tag="resolved"] .board-f-n')).toHaveText('1');
     // the RESOLVED rail
     await page.click('[data-board-tag="resolved"]');
-    await expect(page.locator('#board-body .board-topic--resolved .board-tag--resolved')).toHaveText('RESOLVED');
+    await expect(page.locator('#board-body .board-topic--resolved .board-tag--resolved')).toHaveText('Resolved');
     expect(await page.evaluate(() => (window as any).__seen.some((s: string[]) => s[0] === 'resolved'))).toBe(true);
     // the owner's chip on the topic reads Reopen
     await page.evaluate(() => (window as any).__board.open('cccccccc-0002'));
@@ -9286,7 +9286,7 @@ test.describe('BN · Edit a topic (W1001)', () => {
     // the topic reopens with the new title, body and the EDITED mark
     await expect(page.locator('.board-sheet--topic .board-op .board-op-title')).toHaveText('Week of Sep 24, revised', { timeout: 5_000 });
     await expect(page.locator('.board-sheet--topic .board-op .board-ptext')).toContainText('corrected version');
-    await expect(page.locator('.board-sheet--topic .board-op .board-edited')).toHaveText('· EDITED');
+    await expect(page.locator('.board-sheet--topic .board-op .board-edited')).toHaveText('· edited');
   });
 });
 
@@ -9717,11 +9717,11 @@ test.describe('BH · Hunt results (W980)', () => {
       }, role);
       await expect(page.locator('#board-body .board-topic')).toHaveCount(1);
       await expect(page.locator('#board-body .board-tag--seen')).toHaveCount(role ? 1 : 0);
-      if (role) await expect(page.locator('#board-body .board-tag--seen')).toHaveText('9 SEEN');
+      if (role) await expect(page.locator('#board-body .board-tag--seen')).toHaveText('9 seen');
       await page.evaluate(() => (window as any).__board.open('dddddddd-0001'));
       const sub = page.locator('.board-sheet--topic [data-board-sub]');
-      await expect(sub).toContainText(/HUNTERS?/, { timeout: 6_000 });   // W1328 — the sub-line is the hunter count now
-      if (role) await expect(sub).toContainText('SEEN BY 9'); else await expect(sub).not.toContainText('SEEN');
+      await expect(sub).toContainText(/hunters?/, { timeout: 6_000 });   // W1328 — the sub-line is the hunter count now
+      if (role) await expect(sub).toContainText('seen by 9'); else await expect(sub).not.toContainText('seen by');
       await page.evaluate(() => { const s = document.querySelector('.board-sheet--topic'); if (s) s.remove(); });
     }
   });

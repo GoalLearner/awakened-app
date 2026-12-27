@@ -41717,3 +41717,189 @@ html.v4 #lb-rank-sheet .sk8-r.is-dead .lb-crest-frame{filter:grayscale(1) bright
 .sk8-r.is-me{margin:0 -5px;padding:0 5px;background:linear-gradient(90deg,rgba(234,181,78,.24),rgba(234,181,78,.07));color:#f3c765}.sk8-r.is-me.is-dead{color:#c9a765}
 @media (max-width:389px){html.v4 #lb-rank-sheet .lb-rank-tabs{gap:15px}.sk8-prize img{width:58px;height:58px}.sk8-pt b{font-size:14px;letter-spacing:-.2px}.sk8-ring{width:60px;height:60px}.sk8-r{grid-template-columns:30px minmax(0,1fr) 20px 38px 76px}.sk8-r>:nth-child(5){font-size:14px}html.v4 #lb-rank-sheet :is(.lb-rank-row--hof,.lb-rank-row--club-100k) .lb-rank-value{font-size:16px}html.v4 #lb-rank-sheet .lb-rank-row__weeks{font-size:12.5px}}
 @media (max-height:700px){.sk8-wk{display:none}}
+
+/* W1638 — THE FORGE: Community (owner 2026-12-27: "Yes perfect") */
+html.v4 #cm-subnav{display:flex;gap:6px;margin:0 12px;padding:0;border:0;border-radius:0;background:none}
+html.v4 #cm-subnav::before{display:none}
+html.v4 #cm-subnav .cm-sn{position:relative;flex:1;height:40px;padding:0;border:solid;border-width:7px 9px;border-radius:0;border-image:url(assets/forge/tab.webp) 34 40 fill/7px 9px stretch;background:none;font:700 14px/24px var(--fg-c);letter-spacing:0;text-transform:none;color:#a59d8d}
+html.v4 #cm-subnav .cm-sn[data-active="true"]{color:#fff;text-shadow:0 0 10px #b07cff}
+html.v4 #cm-subnav .cm-sn[data-active="true"]::before{content:"";position:absolute;inset:-3px -5px;border-radius:3px;background:radial-gradient(75% 170% at 50% 115%,rgba(158,98,255,.78),rgba(91,47,176,.34) 62%,transparent);mix-blend-mode:screen;pointer-events:none}
+html.v4 .cm-bdg{padding:1px 6px;border-radius:4px;font:700 12px/16px var(--fg-s);box-shadow:none}
+html.v4 .cm-pane{padding:0 12px}
+html.v4 #board-section,html.v4 #guildhall-activity-section,html.v4 #guildhall-friends-section{margin:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important}
+html.v4 .board-head{align-items:center;padding:14px 4px 9px}
+html.v4 .board-head::before,html.v4 .board-sigil{display:none}
+html.v4 .board-h2{font:700 21px/27px var(--fg-c);letter-spacing:.4px;text-transform:none;text-shadow:none;color:#eab54e}
+html.v4 .board-newbtn{height:38px;padding:0 6px;gap:7px;border:solid;border-width:8px 9px;border-radius:0;border-image:url(assets/forge/plate.webp) 28 32 fill/8px 9px stretch;background:none;box-shadow:none;font:700 14px/20px var(--fg-c);letter-spacing:0;color:#f3c765;transition:none}
+html.v4 .board-newbtn:active{transform:none}
+html.v4 .board-filters{gap:20px;margin:0 4px;padding:0;border-bottom:1px solid rgba(141,122,85,.4);touch-action:pan-x}
+html.v4 .board-f{position:relative;height:auto;padding:8px 0;gap:6px;border:0;border-radius:0;background:none!important;font:600 15px/20px var(--fg-s);letter-spacing:0;color:var(--fg-quiet)}
+html.v4 .board-f i{width:8px;height:8px;border-radius:1px;transform:rotate(45deg)}
+html.v4 .board-f-n{font:500 13px/20px var(--fg-s);color:#8d877b}
+html.v4 .board-f[data-active="true"]{color:#fff}html.v4 .board-f[data-active="true"] .board-f-n{color:#cfc7b6}
+html.v4 .board-f[data-active="true"]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:#d8b061}
+html.v4 .board-sortrow{padding:9px 4px 0;font:500 14px/20px var(--fg-s);letter-spacing:0;color:#8d877b}
+html.v4 .board-sortseg{gap:6px;padding:0;border:0;background:none}
+html.v4 .board-sort{height:28px;padding:0 11px;border:1px solid transparent;border-radius:5px;font:600 14px/20px var(--fg-s);letter-spacing:0;color:var(--fg-quiet)}
+html.v4 .board-sort[data-active="true"]{border-color:#6d5f45;background:#0d131a;color:#f3c765}
+html.v4 .board-total{font-weight:500}
+html.v4 .board-body{margin-top:9px!important;border:solid;border-width:11px 12px;border-radius:0;border-image:url(assets/forge/big.webp) 48 52 fill/11px 12px stretch;background:none;box-shadow:none;overflow:visible}
+html.v4 .board-body::before,html.v4 .board-body::after{display:none}
+html.v4 .board-topic,html.v4 .board-topic:first-child,html.v4 .board-topic:last-child{grid-template-columns:42px 1fr auto;gap:11px;padding:12px 2px;border-radius:0;transition:none}
+html.v4 .board-topic{border-bottom:1px solid rgba(141,122,85,.28)}
+html.v4 .board-topic:active{background:rgba(216,176,97,.06)}
+html.v4 .board-topic--pinned{background:none}
+html.v4 .board-topic--unread::before{left:-7px;top:12px;bottom:12px;width:3px;background:#b07cff;box-shadow:0 0 8px rgba(176,124,255,.8)}
+html.v4 .board-topic .board-av{width:42px;height:42px}
+html.v4 .board-av{box-shadow:none;border-width:2px;background-color:#0d131a}
+html.v4 .board-tags,html.v4 .board-cat{gap:7px}
+html.v4 .board-rune{border-radius:1px;box-shadow:none!important}
+html.v4 .board-tag{padding:0;font:600 13px/17px var(--fg-s);letter-spacing:0;text-transform:none}
+html.v4 .board-tag--talk{color:#c39bff}html.v4 .board-tag--improvement{color:#eab54e}html.v4 .board-tag--bug{color:#ee7b6c}html.v4 .board-tag--update{color:#86dccb}
+html.v4 .board-tag:is(.board-tag--pin,.board-tag--lock,.board-tag--hidden,.board-tag--seen,.board-tag--resolved,.board-tag--new){padding:0 6px;border:1px solid #6d5f45;border-radius:4px;background:#0d131a;font-size:12px;line-height:16px}
+html.v4 .board-tag--resolved{color:#8fe0a4!important}html.v4 .board-tag--pin{color:#f3c765}
+html.v4 .board-tl{margin-top:4px;font:700 17px/22px var(--fg-s);color:var(--fg-ink)}
+html.v4 .board-ts{margin-top:1px;font:500 15px/20px var(--fg-s);color:var(--fg-quiet)}
+html.v4 .board-tm{margin-top:5px;gap:6px;font:500 13px/17px var(--fg-s);letter-spacing:0;color:#8d877b}
+html.v4 .board-tm .board-who,html.v4 .board-name{font:700 14px/18px var(--fg-s);letter-spacing:0}
+html.v4 .board-rk{font:700 13px/17px var(--fg-c)}
+html.v4 .board-up,html.v4 .board-rep{min-height:30px;padding:0 9px;border:1px solid #57503f;border-radius:5px;background:#0d131a;font:700 14px/20px var(--fg-s);color:#d9d1bf;transition:none}
+html.v4 .board-up:active{transform:none}
+html.v4 .board-up--on{border-color:#d8b061;background:#2a1f0c;box-shadow:none;color:#f3c765}
+html.v4 .board-rep{border-color:transparent;background:none;padding:0 2px;color:var(--fg-quiet)}
+html.v4 .board-rep--zero{color:#8d877b}html.v4 .board-rs i{width:19px;height:19px;border-color:#141b22;font-size:9px}
+html.v4 .board-more{height:44px;margin:9px 0 0;padding:0;border:solid;border-width:9px 11px;border-radius:0;border-image:url(assets/forge/long.webp) 32 40 fill/9px 11px stretch;background:none;font:700 14px/24px var(--fg-c);letter-spacing:0;text-transform:none;color:#f3c765}
+/* sheets */
+html.v4 .board-sheet{background:linear-gradient(#141c25,#0b1115 26%)}
+html.v4 .board-sheet-head{padding:9px 14px;border-color:rgba(141,122,85,.4)}
+html.v4 .board-sheet-title{font:700 21px/28px var(--fg-c);letter-spacing:.4px;text-shadow:none;color:#eab54e}
+html.v4 .board-back,html.v4 .board-dots,html.v4 .board-bell{border:1px solid #6d5f45;border-radius:7px;background:#0d131a;color:#d9c391;transition:none}
+/* the last reply under each topic */
+html.v4 .board-last{margin-top:6px;padding-top:0;border:0;gap:6px;font:500 13px/17px var(--fg-s);color:#8d877b}
+html.v4 .board-last b{font:600 13px/17px var(--fg-s);color:var(--fg-tan)}html.v4 .board-last .board-av{display:none}
+html.v4 .board-last-arrow{font:500 13px/17px var(--fg-s)}html.v4 .board-last-new{font:700 12px/17px var(--fg-s);letter-spacing:0;color:#c39bff}
+/* topic page */
+html.v4 .board-sheet-sub{margin:0;font:500 13px/17px var(--fg-s);letter-spacing:0;text-transform:none;color:#8d877b}
+html.v4 .board-bell--on{border-color:#d8b061;background:#2a1f0c;box-shadow:none;color:#f3c765}
+html.v4 .board-sheet-body{padding:12px 12px 28px;overflow-x:hidden}
+html.v4 .board-op{padding:3px 4px 1px;border:solid;border-width:11px 12px;border-radius:0;border-image:url(assets/forge/big.webp) 48 52 fill/11px 12px stretch;background:none;box-shadow:none}
+html.v4 .board-pwho .board-name{font-size:16px;line-height:20px}
+html.v4 .board-prank{font:700 13px/18px var(--fg-c);color:#eab54e}
+html.v4 .board-pill{padding:0 6px;border:1px solid #6d5f45;border-radius:4px;background:#0d131a;font:600 12px/16px var(--fg-s);letter-spacing:0}
+html.v4 .board-pill--op{color:#f3c765}html.v4 .board-pill--you{color:#c39bff}
+html.v4 .board-ptime,html.v4 .board-edited{font:500 13px/17px var(--fg-s);letter-spacing:0;color:#8d877b}
+html.v4 .board-cat{font:600 14px/18px var(--fg-s);letter-spacing:0;text-transform:none;color:#c39bff}
+html.v4 .board-cat--improvement{color:#eab54e}html.v4 .board-cat--bug{color:#ee7b6c}html.v4 .board-cat--update{color:#86dccb}
+html.v4 .board-op-title{margin-top:5px;font:700 23px/28px var(--fg-s);color:#fff}
+html.v4 .board-ptext,html.v4 .board-rp .board-ptext,html.v4 .board-subrp .board-ptext{margin-top:7px;font:500 16px/23px var(--fg-s);color:#e4ddcd}
+html.v4 .board-at{font:700 1em/1 var(--fg-s);color:#c39bff}
+html.v4 .board-pfoot{margin-top:11px;padding-top:9px;border-color:rgba(141,122,85,.28)}
+html.v4 .board-pfoot .board-up{padding:0 10px;font:700 14px/20px var(--fg-s);background:#0d131a;border-color:#57503f}
+html.v4 .board-pfoot .board-up--on{background:#2a1f0c;border-color:#d8b061}
+html.v4 .board-act{min-height:30px;padding:0 8px;font:600 14px/20px var(--fg-s);letter-spacing:0;text-transform:none;color:var(--fg-tan)}
+html.v4 .board-rhead{margin:16px 4px 0}
+html.v4 .board-rhead-n{font:700 17px/22px var(--fg-c);letter-spacing:0;text-transform:none;color:#eab54e}
+html.v4 .board-rsort{gap:4px;padding:0;border:0;background:none}
+html.v4 .board-rsort button{padding:3px 9px;border:1px solid transparent;border-radius:5px;font:600 14px/20px var(--fg-s);letter-spacing:0;text-transform:none;color:var(--fg-quiet)}
+html.v4 .board-rsort button[data-active="true"]{border-color:#6d5f45;background:#0d131a;color:#f3c765}
+html.v4 .board-replies{margin-top:9px;gap:7px}
+html.v4 .board-rp{padding:2px 4px 0;border:solid;border-width:9px 11px;border-radius:0;border-image:url(assets/forge/long.webp) 32 40 fill/9px 11px stretch!important;background:none;animation:none}
+html.v4 .board-subs{padding-left:11px;border-left:2px solid #6d5f45;gap:4px}
+html.v4 .board-subrp{padding:7px 0 4px 2px;border:0;border-radius:0;background:none;animation:none}
+html.v4 .board-subrp+.board-subrp{border-top:1px solid rgba(141,122,85,.28)}
+html.v4 .board-subtoggle{padding:5px 0;background:none;font:600 14px/18px var(--fg-s);letter-spacing:0;text-transform:none;color:#c39bff}
+html.v4 .board-trans{font:600 14px/18px var(--fg-s);letter-spacing:0;text-transform:none;color:#c39bff}
+html.v4 .board-autotr{font:600 13px/18px var(--fg-s);letter-spacing:0;text-transform:none;color:#8d877b}
+html.v4 .board-comp{background:#0b1115}
+html.v4 .board-cbar{min-height:52px;padding:0 2px 0 6px;border:solid;border-width:7px 9px;border-radius:0;border-image:url(assets/forge/long.webp) 32 40 fill/9px 11px stretch;background:none;box-shadow:none}
+html.v4 .board-cbar-ph{font:500 16px/22px var(--fg-s);color:#8d877b}
+html.v4 .board-send{border:1px solid #ffe9a6;border-radius:6px;background:linear-gradient(#f0c964,#c08a2a);box-shadow:none}
+/* the menu */
+html.v4 .board-menu{border:1px solid #8d7a55;border-radius:7px;background:#141b22}
+html.v4 .board-menu-item{min-height:40px;border-radius:4px;font:600 15px/20px var(--fg-s);color:var(--fg-ink)}html.v4 .board-menu-item--d{color:#ee7b6c}
+html.v4 .board-menu-lbl{font:600 13px/18px var(--fg-s);letter-spacing:0}html.v4 .board-chip{border-color:#57503f;border-radius:5px;background:#0d131a;font:600 13px/18px var(--fg-s)}
+/* writing */
+html.v4 .board-cats{gap:6px}
+html.v4 .board-catb{flex-direction:row;justify-content:center;gap:8px;height:42px;padding:0;border:solid;border-width:7px 9px;border-radius:0;border-image:url(assets/forge/tab.webp) 34 40 fill/7px 9px stretch!important;background:none!important;position:relative;transition:none}
+html.v4 .board-catb .board-rune{margin:0;width:9px;height:9px}
+html.v4 .board-cl{font:700 14px/24px var(--fg-c);letter-spacing:0;text-transform:none;color:#a59d8d}
+html.v4 .board-catb[data-active="true"] .board-cl{color:#fff}
+html.v4 .board-catb[data-active="true"]::before{content:"";position:absolute;inset:-3px -5px;border-radius:3px;background:radial-gradient(75% 170% at 50% 115%,rgba(158,98,255,.78),rgba(91,47,176,.34) 62%,transparent);mix-blend-mode:screen;pointer-events:none}
+html.v4 .board-input,html.v4 .board-textarea,html.v4 #guildhall-friends-section .guildhall-friend-add--bottom .social-friend-input{border:1px solid #6d5f45;border-radius:6px;background:#0a0f14;font:500 16px/23px var(--fg-s);color:var(--fg-ink)}
+html.v4 .board-input{font-weight:700}
+html.v4 .board-input:focus,html.v4 .board-textarea:focus,html.v4 #guildhall-friends-section .social-friend-input:focus{border-color:#d8b061;background:#0a0f14;box-shadow:none}
+html.v4 .board-compose-ctx{font:500 15px/20px var(--fg-s);color:var(--fg-quiet)}
+html.v4 .board-count,html.v4 .board-compose-note{font:500 14px/18px var(--fg-s);letter-spacing:0;color:#8d877b}
+html.v4 .board-primary,html.v4 #guildhall-friends-section .guildhall-friend-add--bottom #social-friend-send{min-height:44px;padding:0 20px;border:1px solid #ffe9a6;border-radius:6px;background:linear-gradient(#f0c964,#c08a2a);box-shadow:none;font:700 16px/22px var(--fg-c);letter-spacing:0;text-transform:none;text-shadow:none;color:#231603;animation:none;transition:none}
+/* rules */
+html.v4 .board-rules-eyebrow{font:600 14px/18px var(--fg-s);letter-spacing:0;color:var(--fg-tan)}html.v4 .board-rules-title{font:700 23px/29px var(--fg-c);letter-spacing:0;color:#eab54e}
+html.v4 .board-rules p,html.v4 .board-rules li{font:500 16px/22px var(--fg-s);color:#e4ddcd}html.v4 .board-rules-contact{font:500 14px/20px var(--fg-s)}
+/* friends: what they did */
+html.v4 .fa-head{align-items:center;padding:14px 4px 9px}
+html.v4 .guildhall-activity-filter.seg{gap:4px;padding:0;border:0;background:none;display:flex}html.v4 .guildhall-activity-filter.seg::before{display:none}
+html.v4 .guildhall-activity-filter .seg-btn{height:30px;min-width:0;padding:0 11px;border:1px solid transparent;border-radius:5px;font:600 14px/20px var(--fg-s);letter-spacing:0;text-transform:none;color:var(--fg-quiet)}
+html.v4 .guildhall-activity-filter .seg-btn[data-active="true"]{border-color:#6d5f45;background:#0d131a;color:#f3c765}
+html.v4 .fa-day{margin-top:7px;border:solid;border-width:9px 11px;border-radius:0;border-image:url(assets/forge/long.webp) 32 40 fill/9px 11px stretch;background:none;overflow:visible}
+html.v4 .fa-dh{padding:4px 3px}
+html.v4 .fa-dh-h{font:700 17px/24px var(--fg-c);letter-spacing:0;text-transform:none;color:#eab54e}html.v4 .fa-dh-h--dim{color:var(--fg-tan)}
+html.v4 .fa-cnt2{font:500 14px/18px var(--fg-s);letter-spacing:0;text-transform:lowercase;color:var(--fg-quiet)}
+html.v4 .fa-mini{width:24px;height:24px;border-color:#141b22;background:#0d131a;box-shadow:0 0 0 1px var(--bc,#a78bfa);font-size:10px}
+html.v4 .fa-dbody,html.v4 .fa-hunter,html.v4 .fa-act{border-color:rgba(141,122,85,.28)}html.v4 .fa-act{border-top-style:solid}
+html.v4 .fa-hh{padding:11px 3px}html.v4 .fa-hh .board-av{width:40px;height:40px}
+html.v4 .fa-hn,html.v4 .fa-who{font:700 16px/20px var(--fg-s);letter-spacing:0}
+html.v4 .fa-chip{height:auto;padding:0;margin-right:7px;border:0;background:none;font:500 14px/18px var(--fg-s)}
+html.v4 .fa-ago,html.v4 .fa-t{font:500 13px/17px var(--fg-s);color:#8d877b}html.v4 .fa-num{font:600 14px/18px var(--fg-s);letter-spacing:0;color:var(--fg-tan)}
+html.v4 .fa-acts{padding:0 3px 6px 53px}html.v4 .fa-act{font:500 15px/20px var(--fg-s);color:#e4ddcd}
+html.v4 .fa-ico{border-color:#57503f;border-radius:4px;background:#0d131a}
+html.v4 .fa-like{height:28px;padding:0 10px;border:1px solid #6d5f45;border-radius:5px;background:#0d131a;font:600 13px/18px var(--fg-s);letter-spacing:0;text-transform:none;color:#f3c765}
+html.v4 .fa-like--on{border-color:#ffe9a6;background:linear-gradient(#f0c964,#c08a2a);color:#231603}html.v4 .fa-like-n{border:0;background:none;font:700 14px/18px var(--fg-s)}
+html.v4 .fa-hunter--mythic{background:linear-gradient(90deg,rgba(240,180,70,.13),transparent 75%);box-shadow:none}
+/* friends: the list */
+html.v4 #guildhall-friends-section .guildhall-friends-toggle{padding:16px 4px 9px}
+html.v4 #guildhall-friends-section .guildhall-section-title{font:700 21px/27px var(--fg-c);letter-spacing:.4px;background:none;-webkit-text-fill-color:currentColor;color:#eab54e}
+html.v4 #guildhall-friends-section .guildhall-section-count{font:500 14px/18px var(--fg-s);letter-spacing:0;text-transform:none;-webkit-text-fill-color:currentColor;color:#8d877b}
+html.v4 .guildhall-friends-chevron{color:#d9c391}
+html.v4 #social-friends-body .social-section-subhead{margin:8px 4px 5px;font:600 14px/18px var(--fg-s);letter-spacing:0;text-transform:none;color:var(--fg-tan)}
+html.v4 #social-friends-body .pf-list{padding:0;gap:6px;overflow:visible}
+html.v4 #social-friends-body :is(.pf-row,.friend-row){min-height:64px;margin:0 0 6px;padding:0 3px;gap:12px;border:solid;border-width:9px 11px;border-radius:0;border-image:url(assets/forge/long.webp) 32 40 fill/9px 11px stretch;background:none;box-shadow:none;transition:none;box-sizing:border-box}
+html.v4 #social-friends-body .pf-row{margin:0}html.v4 #social-friends-body .pf-row:active{transform:none}html.v4 #social-friends-body .pf-row::before{display:none}
+html.v4 #social-friends-body .pf-av{width:46px;height:46px;background:#0d131a;box-shadow:0 0 0 2px var(--pf-rc,#8b5cf6)}
+html.v4 #social-friends-body .pf-badge{padding:1px 5px;font:700 11px/13px var(--fg-c);background:#0d131a}
+html.v4 #social-friends-body :is(.pf-name,.social-row-alias){font:700 18px/23px var(--fg-s);letter-spacing:0;text-transform:none;color:var(--fg-ink)}
+html.v4 #social-friends-body .pf-meta,html.v4 #social-friends-body .pf-nobond{margin-top:1px;font:500 14px/18px var(--fg-s);letter-spacing:0;text-transform:none;font-style:normal;color:var(--fg-quiet)}
+html.v4 #social-friends-body .pf-num{font:700 22px/26px var(--fg-s);letter-spacing:0;color:#f3c765;text-shadow:none}
+html.v4 #social-friends-body .pf-tag{font:600 13px/16px var(--fg-s);letter-spacing:0;text-transform:none}html.v4 #social-friends-body .pf-safe{color:#86dccb}
+html.v4 #social-friends-body .pf-row--nobond{opacity:1}html.v4 .pf-nobond-dash{display:none}
+html.v4 #social-friends-body .social-btn,html.v4 #social-invite-redeem{min-height:36px;padding:0 13px;border:1px solid #6d5f45;border-radius:6px;background:#0d131a;font:600 15px/20px var(--fg-s);letter-spacing:0;text-transform:none;color:#d9c391}
+html.v4 #social-friends-body .social-btn--primary{border-color:#ffe9a6;background:linear-gradient(#f0c964,#c08a2a);color:#231603}
+html.v4 #social-friends-body .social-btn--icon{padding:0;width:36px;font-size:12px}
+html.v4 #social-friends-body .ww-status{padding:0;border:0;background:none;font:500 14px/18px var(--fg-s);letter-spacing:0;text-transform:none;color:#8d877b}
+html.v4 #guildhall-friends-section .guildhall-friend-add--bottom{gap:8px;padding-top:9px}
+html.v4 #guildhall-friends-section .guildhall-friend-add--bottom .social-friend-input{height:46px;padding:0 13px}
+html.v4 #guildhall-friends-section .guildhall-friend-add--bottom #social-friend-send{height:46px;padding:0 15px;font-size:15px}
+html.v4 #social-invite-redeem{height:46px;padding:0 16px;font:700 15px/20px var(--fg-c);text-transform:none}
+html.v4 #guildhall-friends-section .social-invite-btn{min-height:62px;margin:9px 0 0;padding:0 5px;gap:11px;border:solid;border-width:9px 11px;border-radius:0;border-image:url(assets/forge/long.webp) 32 40 fill/9px 11px stretch;background:none;box-shadow:none}
+html.v4 #guildhall-friends-section .social-invite-btn .social-invite-ic{border-color:#6d5f45;border-radius:6px;background:#0d131a}
+html.v4 #guildhall-friends-section .social-invite-btn .social-invite-txt b{font:700 16px/21px var(--fg-c);letter-spacing:0;text-transform:none;color:#eab54e}
+html.v4 #guildhall-friends-section .social-invite-btn .social-invite-txt span{font:500 14px/18px var(--fg-s);letter-spacing:0;color:var(--fg-quiet)}
+html.v4 .board-sheet .board-sheet-head,html.v4 .board-sheet-head{background:#141c25}
+html.v4 .guildhall-section--friends .guildhall-friend-body{border:0;border-radius:0;background:none;box-shadow:none;padding:0}
+html.v4 #social-friends-body{display:block}
+html.v4 #social-friends-body>.friend-row{margin:0 0 6px}
+html.v4 .board-rs i{background:#0d131a;border-color:#6d5f45}
+html.v4 .board-tag,html.v4 .board-cat,html.v4 .board-act,html.v4 .board-f,html.v4 .board-sort,html.v4 .board-rhead-n,html.v4 .board-rsort button,html.v4 .board-subtoggle,html.v4 .board-sheet-sub,html.v4 .board-primary,html.v4 .board-cl,html.v4 .fa-dh-h{text-transform:none}
+html.v4 #social-panel .fa-sec,html.v4 #social-panel .fa-sec b{font:600 14px/18px var(--fg-s);letter-spacing:0;text-transform:none;color:var(--fg-tan)}
+/* an opened hunter: one line a feat, a clear gap before each group (owner's picture, 2026-12-27) */
+html.v4 .fa-hunter .fa-acts{padding:0 3px 8px 53px}
+html.v4 .fa-hunter .fa-act{flex-wrap:nowrap;gap:9px;min-height:40px;padding:0;box-sizing:border-box;border-top:1px dashed rgba(189,179,157,.2)}
+html.v4 .fa-hunter .fa-act:first-child,html.v4 .fa-hunter .fa-sec+.fa-act{border-top:0}
+html.v4 #social-panel .fa-hunter .fa-sec{align-items:center;gap:7px;padding:16px 0 3px}
+html.v4 #social-panel .fa-hunter .fa-sec:first-child{padding-top:4px}
+html.v4 #social-panel .fa-hunter .fa-sec b{color:var(--fg-ink)}
+html.v4 .fa-hunter .fa-act-txt{display:flex;align-items:center;gap:0 4px;min-width:0;font:600 16px/21px var(--fg-s)}
+html.v4 .fa-hunter .fa-act-txt b{font-weight:600}
+html.v4 .fa-hunter .fa-ico{width:23px;height:23px;font-size:12px}
+html.v4 .fa-hunter .fa-act-txt .guildhall-boss-sub-rank{flex:none;min-width:20px;height:19px;margin:0 5px 0 0;border-radius:4px;font:700 12px/17px var(--fg-c)}
+html.v4 .fa-hunter .fa-t{flex:none;white-space:nowrap}
+html.v4 .fa-hunter .fa-like{justify-content:center;width:34px;height:27px;padding:0;font-size:15px}
+@media (max-width:400px){html.v4 .fa-hunter .fa-acts{padding-left:6px}html.v4 .fa-hunter .fa-act{gap:7px}html.v4 .fa-hunter .fa-act-txt{font-size:15px}html.v4 .board-head .board-h2{font-size:18px;letter-spacing:0}html.v4 .board-newbtn{font-size:13px;padding:0 3px}html.v4 .board-sortseg{gap:0}html.v4 .board-sort{padding:0 7px;font-size:13px}html.v4 .board-autotr{font-size:12px;padding-left:4px;gap:4px}}

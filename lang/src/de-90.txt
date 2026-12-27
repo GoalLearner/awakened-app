@@ -240,3 +240,12 @@
 ~Late start? Open the app by January 10 and your days since January 1 count.|Später dran? Öffne die App bis zum 10. Januar, dann zählen deine Tage seit dem 1. Januar.
 ~Your {0}-day streak|Deine Serie: {0} Tage
 ~Reach 8,000 steps and open Awakened before midnight.|Schaff 8.000 Schritte und öffne Awakened vor Mitternacht.
+~Board|Forum
+~Top|Top
+~Idea|Idee
+~Bug|Fehler
+~New|Neu
+~{0} · {1} hunters|{0} · {1} Jäger
+~{0} · {1} hunter|{0} · {1} Jäger
+~Bond: {0} bosses|Bund: {0} Bosse
+~No replies yet|Noch keine Antworten

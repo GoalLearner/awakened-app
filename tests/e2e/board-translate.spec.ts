@@ -41,7 +41,7 @@ const asked = (page: Page) => page.evaluate(() => (window as any).asked);
 test('only a post in another language wears the button; a tap swaps the words and back', async ({ page }) => {
   await boot(page);
   const op = page.locator('.board-op'), b = op.locator('.board-trans');
-  await expect(b).toHaveText('TRANSLATE');
+  await expect(b).toHaveText('Translate');
   await expect(btn(page, 1)).toHaveCount(0);   // English
   await expect(btn(page, 2)).toHaveCount(1); await expect(btn(page, 4)).toHaveCount(1);
   await expect(btn(page, 3)).toHaveCount(0);   // the hunter's own
@@ -49,8 +49,8 @@ test('only a post in another language wears the button; a tap swaps the words an
   await expect(op.locator('.board-op-title')).toHaveText('Floor 50');
   await expect(op.locator('.board-ptext')).toContainText('please <b>help</b>');   // words, never markup
   await expect(op.locator('.board-at')).toHaveText('@Emma');
-  await expect(b).toHaveText('SHOW ORIGINAL');
-  await b.click(); await expect(op.locator('.board-op-title')).toHaveText('第50層'); await expect(b).toHaveText('TRANSLATE');
+  await expect(b).toHaveText('Show original');
+  await b.click(); await expect(op.locator('.board-op-title')).toHaveText('第50層'); await expect(b).toHaveText('Translate');
   await b.click(); await expect(op.locator('.board-op-title')).toHaveText('Floor 50');
   expect(await asked(page)).toEqual([{ lines: ['第50層', 'このボスに勝てません。', '@Emma 助けてください'], target: 'en', hint: 'ja' }]);
   await page.locator('[data-board-rsort="new"]').click();   // the list paints again
@@ -64,9 +64,9 @@ test('while it works the button waits; a failure says so and the post stays as i
   await boot(page);
   await page.evaluate(() => { const W = window as any; W.answer = () => new Promise((_, no) => { W.fail = no; }); });
   const b = page.locator('.board-op .board-trans');
-  await b.click(); await expect(b).toHaveText('TRANSLATING…'); await expect(b).toBeDisabled();
+  await b.click(); await expect(b).toHaveText('Translating…'); await expect(b).toBeDisabled();
   await page.evaluate(() => (window as any).fail({ code: 'FAILED' }));
-  await expect(b).toHaveText('TRANSLATE'); await expect(b).toBeEnabled();
+  await expect(b).toHaveText('Translate'); await expect(b).toBeEnabled();
   await expect(page.locator('.board-op .board-op-title')).toHaveText('第50層');
   await expect(page.getByText('Could not translate. Try again.')).toBeVisible();
 });
@@ -82,7 +82,7 @@ test('the ⋯ of a post without the button has Translate; one already in the lan
   await expect(btn(page, 1)).toHaveCount(0);
 });
 
-for (const [lang, word, back] of [['es', 'TRADUCIR', 'VER ORIGINAL'], ['fr', 'TRADUIRE', 'VOIR L’ORIGINAL'], ['de', 'ÜBERSETZEN', 'ORIGINAL ZEIGEN'], ['ja', '翻訳', '原文を表示']]) {
+for (const [lang, word, back] of [['es', 'Traducir', 'Ver original'], ['fr', 'Traduire', 'Voir l’original'], ['de', 'Übersetzen', 'Original zeigen'], ['ja', '翻訳', '原文を表示']]) {
   test('in ' + lang + ': the button speaks it, asks for it, and the translation is left as it came', async ({ page }) => {
     await boot(page, lang);
     await expect(btn(page, 1)).toHaveText(word);   // English is the other language now
@@ -105,13 +105,13 @@ test('closing Apple’s download sheet says nothing; a missing Translate app is 
   await boot(page);
   const set = (code: string) => page.evaluate((c) => { (window as any).answer = async () => { throw { code: c }; }; }, code);
   const b = page.locator('.board-op .board-trans');
-  await set('CANCELLED'); await b.click(); await expect(b).toHaveText('TRANSLATE');
+  await set('CANCELLED'); await b.click(); await expect(b).toHaveText('Translate');
   await expect(page.getByText(/Could not translate/)).toHaveCount(0);
   await set('NO_MODEL'); await b.click();
   await expect(page.getByText('Could not translate. Check that Apple’s Translate app is installed.')).toBeVisible();
   await page.evaluate(() => { const W = window as any; W.asked = []; W.answer = () => new Promise((r) => { W.done = r; }); });
   await b.click(); await btn(page, 2).click();
-  await expect(btn(page, 2)).toHaveText('TRANSLATING…');
+  await expect(btn(page, 2)).toHaveText('Translating…');
   expect((await asked(page)).length).toBe(1);
   await page.evaluate(() => { const W = window as any, d = W.done; W.answer = async () => ({ lines: ['Thanks'] }); d({ lines: ['a', 'b', 'c'] }); });
   await expect(page.locator('.board-op .board-op-title')).toHaveText('a');
@@ -162,7 +162,7 @@ test('auto-translate is off at first; on, the list and every post open translate
   expect((await asked(page)).length).toBe(1);   // English was not asked for
   await page.locator('.board-sheet .board-topic').first().click();
   await expect(page.locator('.board-op .board-op-title')).toHaveText('Floor 50');
-  await expect(page.locator('.board-op .board-trans')).toHaveText('SHOW ORIGINAL');
+  await expect(page.locator('.board-op .board-trans')).toHaveText('Show original');
   await expect(post(page, 2).locator('> .board-ptext')).toHaveText('Many thanks! [en]');
   await expect(post(page, 4).locator('> .board-ptext')).toHaveText('Many thanks! [en]');
   await expect(post(page, 3).locator('> .board-ptext')).toHaveText('Hola amigos, yo soy nuevo');   // their own
@@ -186,7 +186,7 @@ test('auto-translate: saying no to the download turns it off after one ask; a fa
   await sw(page).click();
   await page.locator('.board-sheet .board-topic').first().click();
   await expect(post(page, 4).locator('> .board-ptext')).toHaveText('OK');
-  await expect(page.locator('.board-op .board-trans')).toHaveText('TRANSLATE');
+  await expect(page.locator('.board-op .board-trans')).toHaveText('Translate');
   await page.waitForTimeout(200); expect((await asked(page)).length).toBe(4);   // the row, the topic, two replies: nothing twice
 });
 

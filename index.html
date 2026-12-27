@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-title" content="Awakened">
   <meta name="theme-color" content="#0a0a0a">
   <!-- W1588 — the hunter's language. First, so the page is never seen in the wrong one. -->
-  <script src="lang/lang.js?v=27"></script>
+  <script src="lang/lang.js?v=28"></script>
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="icon-192.png">
   <title data-own>Awakened</title>
@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=JetBrains+Mono:wght@400;500;700;800&family=Grenze+Gotisch:wght@400..900&family=Chakra+Petch:wght@500;600;700&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Sofia+Sans:wght@400;500;600;700;800&family=Sofia+Sans+Condensed:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=1021">
+  <link rel="stylesheet" href="styles.css?v=1022">
   <!-- Preload tab-bar icons so they render instantly on first paint
        instead of pop-in. Above the fold, always visible — eager load. -->
   <link rel="preload" as="image" href="assets/tab-icons/tab-status.png">
@@ -793,8 +793,8 @@
            feats with LIKE (owner: "instead of cheer ... like, so you can see
            multiple people like a person's achievement"). -->
       <div id="cm-subnav" class="seg cm-subnav" role="tablist" aria-label="Community sections" data-pane="board">
-        <button type="button" class="seg-btn cm-sn" role="tab" data-cm-pane="board" data-active="true" aria-selected="true">BOARD <span id="cm-board-badge" class="cm-bdg hidden">0</span></button>
-        <button type="button" class="seg-btn cm-sn" role="tab" data-cm-pane="friends" data-active="false" aria-selected="false">FRIENDS <span id="cm-friends-badge" class="cm-bdg hidden">0</span></button>
+        <button type="button" class="seg-btn cm-sn" role="tab" data-cm-pane="board" data-active="true" aria-selected="true">Board <span id="cm-board-badge" class="cm-bdg hidden">0</span></button>
+        <button type="button" class="seg-btn cm-sn" role="tab" data-cm-pane="friends" data-active="false" aria-selected="false">Friends <span id="cm-friends-badge" class="cm-bdg hidden">0</span></button>
       </div>
 
       <div id="cm-pane-board" class="cm-pane" data-active="true">
@@ -804,13 +804,13 @@
           <div class="board-head-txt">
             <h2 class="board-h2">Community Board</h2>
           </div>
-          <button id="board-new" class="board-newbtn" type="button" data-board-new><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 1v8M1 5h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>NEW TOPIC</button>
+          <button id="board-new" class="board-newbtn" type="button" data-board-new><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 1v8M1 5h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>New topic</button>
         </div>
         <div id="board-filters" class="board-filters" data-board-filters></div>
         <div id="board-sortrow" class="board-sortrow" data-board-sortrow></div>
         <div id="board-note" class="board-note hidden"></div>
         <div id="board-body" class="board-body"></div>
-        <button id="board-viewall" class="board-more hidden" type="button" data-board-viewall>VIEW ALL TOPICS ›</button>
+        <button id="board-viewall" class="board-more hidden" type="button" data-board-viewall>View all topics ›</button>
       </section>
       </div>
 
@@ -850,12 +850,12 @@
             <button type="button" id="guildhall-filter-hunter"
                     class="seg-btn guildhall-activity-filter-btn"
                     data-filter="hunter"
-                    aria-pressed="false">HUNTER</button>
+                    aria-pressed="false">Hunter</button>
             <button type="button" id="guildhall-filter-guild"
                     class="seg-btn guildhall-activity-filter-btn"
                     data-filter="guild"
                     data-active="true"
-                    aria-pressed="true">ALL</button>
+                    aria-pressed="true">All</button>
           </div>
         </div>
         <!-- W1319 — the kicker (YOUR OWN FEATS / N HUNTERS) and the GROUPED BY line are gone (owner 2026-11-25: "too much fluff") -->
@@ -914,7 +914,7 @@
           <div class="guildhall-friend-add guildhall-friend-add--bottom">
             <input id="social-friend-input" class="social-friend-input" type="text"
                    placeholder="find a hunter…" maxlength="20" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
-            <button id="social-friend-send" class="social-btn social-btn--primary" type="button">＋ ADD FRIEND</button>
+            <button id="social-friend-send" class="social-btn social-btn--primary" type="button">＋ Add friend</button>
           </div>
           <!-- W596/W598 (fix) — invite a hunter who isn't in the app yet. This
                is the LIVE friends markup (#social-panel); the delegated
@@ -935,7 +935,7 @@
             <input id="social-invite-code" class="social-friend-input" type="text"
                    placeholder="invite code" maxlength="12" autocomplete="off"
                    autocorrect="off" autocapitalize="off" spellcheck="false">
-            <button id="social-invite-redeem" class="social-btn" type="button">ANSWER</button>
+            <button id="social-invite-redeem" class="social-btn" type="button">Answer</button>
           </div>
         </div>
       </section>
@@ -2876,7 +2876,7 @@
   <script src="lib/rewardRive.js?v=14"></script>
   <script src="lib/battleCamera.js?v=1"></script>
   <script src="lib/battle3d.js?v=1"></script>
-  <script src="app.js?v=2005"></script>
+  <script src="app.js?v=2006"></script>
 
   <!-- Schedule picker sheet -->
   <div id="sched-overlay" class="sched-overlay hidden"></div>

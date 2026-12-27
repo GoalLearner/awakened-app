@@ -150,7 +150,7 @@ test.describe('A risen shadow reaches the public feed (W1117)', () => {
     await page.evaluate(() => document.getElementById('tab-social')!.click());
     await page.evaluate(() => (document.querySelector('[data-cm-pane="friends"]') as HTMLElement).click());
     await page.locator('.fa-dh').first().click();
-    await expect(page.locator('.fa-dh .fa-cnt2').first()).toHaveText('5 · 4 HUNTERS');   // the folded hunters still count
+    await expect(page.locator('.fa-dh .fa-cnt2').first()).toHaveText('5 · 4 hunters');   // the folded hunters still count
     const group = page.locator('.fa-hunter--shadows');
     await expect(group).toHaveCount(1);
     await expect(group.locator('.fa-hn')).toHaveText('Shadows raised');

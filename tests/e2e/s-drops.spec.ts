@@ -211,6 +211,7 @@ test.describe('S-tier drops (W1559)', () => {
     await page.reload();
     await page.waitForFunction(() => !!(window as any).__pcRender && !!document.querySelector('[data-tab="profile"]'));
     await page.evaluate(() => (window as any).__pcRender({ found: true, alias: 'richie', points: 20000, rank: 'S', cardTitle: 'gate_blood_red' }, true));
+    await page.addStyleTag({ content: '#reveal-overlay{display:none!important}' });   // W1637 - the helm's own reveal plays over the card now; it is not what this looks at
     const pick = page.locator('#pc-body button.pcc-title--pick');
     await expect(pick).toHaveText(/GOAT/);
     await expect(pick.locator('i')).toHaveClass('ttl-goat');

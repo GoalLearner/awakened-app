@@ -217,3 +217,6 @@
 ~Late start? Open the app by January 10 and your days since January 1 count.|出遅れても大丈夫。1月10日までにアプリを開けば、1月1日からの日数が数えられる。
 ~Your {0}-day streak|{0}日連続中
 ~Reach 8,000 steps and open Awakened before midnight.|8,000歩を達成して、夜12時までにAwakenedを開こう。
+~Board|掲示板
+~{0} · {1} hunters|{0} · ハンター{1}人
+~{0} · {1} hunter|{0} · ハンター{1}人

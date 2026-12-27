@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.12';   // W1605: above build 814 (labelled 4.0.12) in TestFlight; 4.0.11 was never released
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.12-w1637';   // 4.0.11
+  const APP_BUILD_TAG = '4.0.12-w1638';   // 4.0.11
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -13574,10 +13574,10 @@
   function _faDayBucket(ts) {
     const dayStart = function (x) { return new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime(); };
     const diff = Math.round((dayStart(new Date()) - dayStart(new Date(ts))) / 86400000);
-    if (diff <= 0) return { key: '0-today', label: 'TODAY', order: 0 };
-    if (diff === 1) return { key: '1-yesterday', label: 'YESTERDAY', order: 1 };
-    if (diff < 7) return { key: '2-week', label: 'THIS WEEK', order: 2 };
-    return { key: '3-earlier', label: 'EARLIER', order: 3 };
+    if (diff <= 0) return { key: '0-today', label: 'Today', order: 0 };
+    if (diff === 1) return { key: '1-yesterday', label: 'Yesterday', order: 1 };
+    if (diff < 7) return { key: '2-week', label: 'This week', order: 2 };
+    return { key: '3-earlier', label: 'Earlier', order: 3 };
   }
   function _faParts(ev) {
     const label = (typeof ev.eventLabel === 'string' && ev.eventLabel) ? ev.eventLabel : 'achieved a feat';
@@ -13841,7 +13841,7 @@
       return '<div class="fa-day' + (open ? ' fa-day--open' : '') + '">' +
         '<button type="button" class="fa-dh" data-fa-day="' + esc(day.key) + '" aria-expanded="' + (open ? 'true' : 'false') + '">' +
           '<h3 class="fa-dh-h' + (day.order ? ' fa-dh-h--dim' : '') + '">' + day.label + '</h3>' +
-          '<span class="fa-sum"><span class="fa-stack">' + stack + '</span><span class="fa-cnt2">' + day.n + ' · ' + people + (people === 1 ? ' HUNTER' : ' HUNTERS') + '</span>' + _FA_CAR + '</span>' +
+          '<span class="fa-sum"><span class="fa-stack">' + stack + '</span><span class="fa-cnt2">' + day.n + ' · ' + people + (people === 1 ? ' hunter' : ' hunters') + '</span>' + _FA_CAR + '</span>' +
         '</button>' +
         '<div class="fa-dbody"' + (open ? '' : ' hidden') + '>' + hunters.map(function (h) {
           if (h.mythic) return h.mythic.eventType === 'raid_won' ? _faRaidHtml(day, h.mythic) : _faMythicHtml(day, h.mythic);   // W1229 · W1241
@@ -13983,8 +13983,8 @@
     }).join('');
     return '<div class="fa-ol' + (open ? ' fa-ol--open' : '') + '">' +
       '<button type="button" class="fa-ol-h" data-fa-ol aria-expanded="' + (open ? 'true' : 'false') + '">' +
-        '<span class="fa-ol-t">♥ LIKES ON YOUR FEATS</span>' +
-        '<span class="fa-sum">' + (fresh ? '<span class="fa-ol-new">' + fresh + ' NEW</span>' : '') + '<span class="fa-cnt2">' + total + (total === 1 ? ' LIKE' : ' LIKES') + '</span>' + _FA_CAR + '</span>' +
+        '<span class="fa-ol-t">♥ Likes on your feats</span>' +
+        '<span class="fa-sum">' + (fresh ? '<span class="fa-ol-new">' + fresh + ' new</span>' : '') + '<span class="fa-cnt2">' + total + (total === 1 ? ' like' : ' likes') + '</span>' + _FA_CAR + '</span>' +
       '</button>' +
       '<div class="fa-ol-body"' + (open ? '' : ' hidden') + '>' + rows + '</div>' +
     '</div>';
@@ -67552,8 +67552,8 @@
   const BOARD_UPDATE_BODY_MAX = 10000;   // W1086 — an UPDATE post is a changelog; the server allows the same
   const BOARD_TAB_ROWS = 6;      // W913 — the board has its own pane now; the page no longer stacks
   const BOARD_TIERS = ['E', 'D', 'C', 'B', 'A', 'S', 'S+'];
-  const BOARD_TAG_LABEL = { improvement: 'IDEA', bug: 'BUG', talk: 'TALK', update: 'UPDATE' };   // W973 — UPDATE = the developers' weekly voice   // W913 — v3 names the improvement tag IDEA
-  const BOARD_SORTS = [['latest', 'LATEST'], ['hot', 'HOT'], ['unanswered', 'UNANSWERED']];
+  const BOARD_TAG_LABEL = { improvement: 'Idea', bug: 'Bug', talk: 'Talk', update: 'Updates' };   // W973 — UPDATE = the developers' weekly voice   // W913 — v3 names the improvement tag IDEA
+  const BOARD_SORTS = [['latest', 'Latest'], ['hot', 'Hot'], ['unanswered', 'Unanswered']];
   const BOARD_REASONS = [['harassment', 'Harassment'], ['spam', 'Spam'], ['offensive', 'Offensive'], ['other', 'Something else']];
   let _boardLists = {};          // W913 — `${tag}|${sort}` → { topics, next_cursor } (tab + full-board sheet share it)
   let _boardCounts = null;       // W913 — { all, improvement, bug, talk } from the first page
@@ -67800,7 +67800,7 @@
     const n = _boardNewCount(t);
     return '<div class="board-last">' + _boardAvHtml(lr, 'board-av--xs') + '<b>' + esc(_dn(lr.alias)) + _crownFor(lr.alias) + '</b>' +
       '<span class="board-last-arrow">replied · ' + esc(_boardRel(lr.at)) + '</span>' +
-      (n ? '<span class="board-last-new">' + (n > 0 ? n + ' NEW' : 'NEW') + '</span>' : '') +
+      (n ? '<span class="board-last-new">' + (n > 0 ? n + ' new' : 'New') + '</span>' : '') +
     '</div>';
   }
   function _boardIsHot(t) { return (Number(t.up_count) || 0) >= 5 || (Number(t.reply_count) || 0) >= 5; }
@@ -67830,13 +67830,13 @@
       _boardAvHtml(a) +
       '<div class="board-tb">' +
         '<div class="board-tags"><span class="board-rune board-rune--' + esc(tag) + '"></span>' +
-          ((_boardIsMod() && t.views != null) ? '<span class="board-tag board-tag--seen" aria-label="Seen by ' + (Number(t.views) || 0) + ' hunters">' + (Number(t.views) || 0) + ' SEEN</span>' : '') +   // W994 — moderators only
-          (t.resolved ? '<span class="board-tag board-tag--resolved">RESOLVED</span>' : '') +
-          (_boardIsNew(t) ? '<span class="board-tag board-tag--new">NEW</span>' : '') +
-          (t.pinned ? '<span class="board-tag board-tag--pin">PINNED</span>' : '') +
-          (t.locked ? '<span class="board-tag board-tag--lock">LOCKED</span>' : '') +
-          (t.hidden ? '<span class="board-tag board-tag--hidden">HIDDEN</span>' : '') +
-          '<span class="board-tag board-tag--' + esc(tag) + '">' + (BOARD_TAG_LABEL[tag] || 'TALK') + '</span>' +
+          ((_boardIsMod() && t.views != null) ? '<span class="board-tag board-tag--seen" aria-label="Seen by ' + (Number(t.views) || 0) + ' hunters">' + (Number(t.views) || 0) + ' seen</span>' : '') +   // W994 — moderators only
+          (t.resolved ? '<span class="board-tag board-tag--resolved">Resolved</span>' : '') +
+          (_boardIsNew(t) ? '<span class="board-tag board-tag--new">New</span>' : '') +
+          (t.pinned ? '<span class="board-tag board-tag--pin">Pinned</span>' : '') +
+          (t.locked ? '<span class="board-tag board-tag--lock">Locked</span>' : '') +
+          (t.hidden ? '<span class="board-tag board-tag--hidden">Hidden</span>' : '') +
+          '<span class="board-tag board-tag--' + esc(tag) + '">' + (BOARD_TAG_LABEL[tag] || 'Talk') + '</span>' +
         '</div>' +
         '<div class="board-tl">' + esc(_boardShown('row', _boardRowPost(t)).title || '') + '</div>' +   // W1599 — AUTO-TRANSLATE reads the list too
         (t.preview ? '<div class="board-ts">' + esc(_boardShown('row', _boardRowPost(t)).body || t.preview) + '</div>' : '') +
@@ -67854,7 +67854,7 @@
     const c = _boardCounts || {};
     const cnt = function (k) { return (c[k] != null) ? ' <span class="board-f-n">' + (Number(c[k]) || 0) + '</span>' : ''; };
     // W990 — RESOLVED is a rail of its own (a pseudo-tag; auth.js sends state=resolved).
-    return [['', 'ALL', 'all'], ['update', 'UPDATES', 'update'], ['improvement', 'IDEAS', 'improvement'], ['bug', 'BUGS', 'bug'], ['talk', 'TALK', 'talk'], ['resolved', 'RESOLVED', 'resolved']].map(function (f) {
+    return [['', 'All', 'all'], ['update', 'Updates', 'update'], ['improvement', 'Ideas', 'improvement'], ['bug', 'Bugs', 'bug'], ['talk', 'Talk', 'talk'], ['resolved', 'Resolved', 'resolved']].map(function (f) {
       const dot = (f[0] === 'update' && _cmUpdateUnseen()) ? '<span class="board-f-new" aria-label="New update"></span>' : '';   // W973
       return '<button type="button" class="board-f' + (f[0] ? ' board-f--' + f[0] : '') + '" data-board-tag="' + f[0] + '" data-active="' + (f[0] === _boardTag ? 'true' : 'false') + '">' + (f[0] ? '<i></i>' : '') + f[1] + cnt(f[2]) + dot + '</button>';
     }).join('');
@@ -67967,7 +67967,7 @@
     return '<div class="board-filters" data-board-filters></div>' +
       '<div class="board-sortrow" data-board-sortrow></div>' +
       '<div class="board-body" data-board-list></div>' +
-      '<button type="button" class="board-more hidden" data-board-more>LOAD OLDER TOPICS</button>';
+      '<button type="button" class="board-more hidden" data-board-more>Load older topics</button>';
   }
   function _boardListPaint() {
     const el = _boardListEl; if (!el) return;
@@ -67986,7 +67986,7 @@
     _boardReturnToList = false;
     const el = _boardSheetOpen('Community Board', _boardListHtml(), 'board-sheet--list');
     const head = el.querySelector('.board-sheet-head');
-    if (head) head.insertAdjacentHTML('beforeend', '<button type="button" class="board-newbtn board-sheet-newbtn" data-board-new>+ NEW</button>');
+    if (head) head.insertAdjacentHTML('beforeend', '<button type="button" class="board-newbtn board-sheet-newbtn" data-board-new>+ New</button>');
     _boardListEl = el;
     _boardListPaint();
     renderBoardSection();
@@ -68095,7 +68095,7 @@
         '<li><b>Moderators decide.</b> They can remove posts and mute hunters. Repeat offenders lose the board.</li>' +
       '</ul>' +
       '<p class="board-rules-contact">Questions, or a report the app cannot express: <a href="mailto:' + BOARD_SUPPORT_EMAIL + '?subject=Awakened%20Community">' + BOARD_SUPPORT_EMAIL + '</a></p>' +
-      '<button type="button" class="board-primary" data-board-agree>I AGREE</button>' +
+      '<button type="button" class="board-primary" data-board-agree>I agree</button>' +
     '</div>';
   }
   function openBoardRules(then) {
@@ -68125,8 +68125,8 @@
     const isEdit = kind === 'edit';   // W929 — editing your own reply
     const isEditTopic = kind === 'edit-topic';   // W1001 — editing a topic's title + body
     const me = _boardMe || {};
-    const cats = [['improvement', 'IDEA', 'Something Awakened should do'], ['bug', 'BUG', 'Something broke'], ['talk', 'TALK', 'Anything for the Hall']];
-    if (me.role === 'owner' || me.role === 'mod') cats.push(['update', 'UPDATE', 'This week in Awakened']);   // W973 — server enforces it too
+    const cats = [['improvement', 'Idea', 'Something Awakened should do'], ['bug', 'Bug', 'Something broke'], ['talk', 'Talk', 'Anything for the Hall']];
+    if (me.role === 'owner' || me.role === 'mod') cats.push(['update', 'Updates', 'This week in Awakened']);   // W973 — server enforces it too
     const prefill = (isEdit || isEditTopic) ? String((opts && opts.body) || '') : ((opts && opts.replyTo) ? '@' + String(opts.replyTo).replace(/\s+/g, '') + ' ' : '');
     const ctx = isEdit ? 'Editing your reply on <b>' + esc(topicTitle || 'this topic') + '</b>'
       : isEditTopic ? 'Editing topic'
@@ -68146,7 +68146,7 @@
       '<div class="board-compose-note hidden" data-board-note></div>' +
       '<div class="board-compose-foot">' +
         '<span class="board-count" data-board-count>' + prefill.length + ' / ' + ((isEditTopic && opts && opts.tag === 'update') ? BOARD_UPDATE_BODY_MAX : BOARD_BODY_MAX) + '</span>' +
-        '<button type="submit" class="board-primary board-primary--sm">' + (isTopic ? 'POST' : ((isEdit || isEditTopic) ? 'SAVE' : 'REPLY')) + '</button>' +
+        '<button type="submit" class="board-primary board-primary--sm">' + (isTopic ? 'Post' : ((isEdit || isEditTopic) ? 'Save' : 'Reply')) + '</button>' +
       '</div>' +
       '<div class="board-compose-err hidden" data-board-err></div>' +
     '</form>';
@@ -68316,12 +68316,12 @@
     try { _hapticTick('SUCCESS'); } catch (_) {}
     try { if (ta) ta.blur(); } catch (_) {}
     if (kind === 'edit') {   // W929
-      _boardSheetClose({ noReturn: true }); _boardToast('Reply updated · marked EDITED.');
+      _boardSheetClose({ noReturn: true }); _boardToast('Reply updated · marked edited.');
       setTimeout(function () { openBoardTopic(topicId, { highlight: editId }); }, 300);
       return;
     }
     if (kind === 'edit-topic') {   // W1001 — the list shows the new title too
-      _boardSheetClose({ noReturn: true }); _boardToast('Topic updated · marked EDITED.');
+      _boardSheetClose({ noReturn: true }); _boardToast('Topic updated · marked edited.');
       _boardLists = {}; try { renderBoardSection(); } catch (_) {}
       setTimeout(function () { openBoardTopic(topicId); }, 300);
       return;
@@ -68350,7 +68350,7 @@
   function _boardPillsHtml(a, opId) {
     const aid = a && a.author_id;
     return ((aid && opId && aid === opId) ? '<span class="board-pill board-pill--op">OP</span>' : '') +
-      (_boardIsMe(a) ? '<span class="board-pill board-pill--you">YOU</span>' : '');
+      (_boardIsMe(a) ? '<span class="board-pill board-pill--you">You</span>' : '');
   }
   /** The who-row of a post: avatar (crown for devs/mods), name, rank, OP / YOU pills, time (· EDITED), ⋯. */
   function _boardWhoHtml(a, p, opts) {
@@ -68361,7 +68361,7 @@
     return '<div class="board-pwho">' + _boardAvHtml(a, opts.sub ? 'board-av--sm' : 'board-av--md') +
       '<button type="button" class="board-name" data-board-profile="' + esc(alias) + '" style="--bc:' + col + '">' + esc(_dn(alias)) + _crownFor(alias) + '</button>' +
       '<span class="board-prank">' + esc(tier) + '</span>' + founder + _boardPillsHtml(a, opts.opId) +
-      '<span class="board-ptime">' + esc(_boardRel(p.created_at)) + (p.edited_at ? '<span class="board-edited">· EDITED</span>' : '') + '</span>' +
+      '<span class="board-ptime">' + esc(_boardRel(p.created_at)) + (p.edited_at ? '<span class="board-edited">· edited</span>' : '') + '</span>' +
       '<button type="button" class="board-dots" data-board-menu aria-label="Post options">···</button>' +
     '</div>';
   }
@@ -68448,7 +68448,7 @@
   let _boardAutoBusy = false; const _boardAutoSkip = {};   // key → the words that could not be translated
   function _boardAutoOn() { try { return _boardTrOn && localStorage.getItem(BOARD_AUTO_KEY) === '1'; } catch (_) { return false; } }
   function _boardAutoHtml() {
-    return _boardTrOn ? '<button type="button" class="board-autotr" role="switch" data-board-autotr aria-checked="' + _boardAutoOn() + '">AUTO-TRANSLATE<i></i></button>' : '';
+    return _boardTrOn ? '<button type="button" class="board-autotr" role="switch" data-board-autotr aria-checked="' + _boardAutoOn() + '">Auto-translate<i></i></button>' : '';
   }
   function _boardRowPost(t) { return { id: t.id, title: t.title || '', body: t.preview || '', author: t.author }; }
   /** The next post to translate: the open topic from the top, else the rows of the list on screen. */
@@ -68503,7 +68503,7 @@
     const s = _boardTrOf(kind, p);
     if (!s && (_boardIsMe(p.author) || !_boardForeign(_boardTrText(kind, p)))) return '';
     if (s && s.same) return '';
-    return '<button type="button" class="board-trans" data-board-translate' + (s && s.busy ? ' disabled' : '') + '>' + (s && s.busy ? 'TRANSLATING…' : s && s.on ? 'SHOW ORIGINAL' : 'TRANSLATE') + '</button>';
+    return '<button type="button" class="board-trans" data-board-translate' + (s && s.busy ? ' disabled' : '') + '>' + (s && s.busy ? 'Translating…' : s && s.on ? 'Show original' : 'Translate') + '</button>';
   }
   function _boardTrFind(postEl) {
     const d = _boardTopicData; if (!d || !postEl) return null;
@@ -68588,19 +68588,19 @@
     return '<article class="board-op' + (t.hidden ? ' board-op--hidden' : '') + '" data-board-post="' + esc(t.id || '') + '" data-board-kind="topic"' +
         ' data-board-author="' + esc(a.author_id || '') + '" data-board-alias="' + esc(a.alias || 'hunter') + '">' +
       _boardWhoHtml(a, t, { opId: a.author_id }) +
-      '<div class="board-cat board-cat--' + esc(tag) + '"><i class="board-rune board-rune--' + esc(tag) + '"></i>' + (BOARD_TAG_LABEL[tag] || 'TALK') +
-        (t.resolved ? '<span class="board-tag board-tag--resolved">RESOLVED</span>' : '') +
-        (t.pinned ? '<span class="board-tag board-tag--pin">PINNED</span>' : '') +
-        (t.locked ? '<span class="board-tag board-tag--lock">LOCKED</span>' : '') +
-        (t.hidden ? '<span class="board-hiddenpill">HIDDEN · moderators only</span>' : '') +
+      '<div class="board-cat board-cat--' + esc(tag) + '"><i class="board-rune board-rune--' + esc(tag) + '"></i>' + (BOARD_TAG_LABEL[tag] || 'Talk') +
+        (t.resolved ? '<span class="board-tag board-tag--resolved">Resolved</span>' : '') +
+        (t.pinned ? '<span class="board-tag board-tag--pin">Pinned</span>' : '') +
+        (t.locked ? '<span class="board-tag board-tag--lock">Locked</span>' : '') +
+        (t.hidden ? '<span class="board-hiddenpill">Hidden · moderators only</span>' : '') +
       '</div>' +
       '<h2 class="board-op-title">' + esc(_boardShown('topic', t).title || '') + '</h2>' +
       '<p class="board-ptext">' + _boardFmt(_boardShown('topic', t).body) + '</p>' + _boardTrBtn('topic', t) +
       '<div class="board-pfoot">' +
         '<button type="button" class="board-up' + (t.voted ? ' board-up--on' : '') + '" data-board-vote="' + esc(t.id || '') + '" aria-pressed="' + (t.voted ? 'true' : 'false') + '" aria-label="Upvote">▲ <span class="board-up-n">' + (Number(t.up_count) || 0) + '</span></button>' +
-        '<button type="button" class="board-act" data-board-reply-to="" data-name="' + esc(a.alias || '') + '">' + _BOARD_REPLY_ICON + 'REPLY</button>' +
+        '<button type="button" class="board-act" data-board-reply-to="" data-name="' + esc(a.alias || '') + '">' + _BOARD_REPLY_ICON + 'Reply</button>' +
         '<span class="board-sp"></span>' +
-        '<button type="button" class="board-act" data-board-share>SHARE</button>' +
+        '<button type="button" class="board-act" data-board-share>Share</button>' +
       '</div>' +
       _boardMenuHtml('topic', t, mine, canMod) +
     '</article>';
@@ -68615,7 +68615,7 @@
       const seen = {}; const stack = [];
       subs.forEach(function (x) { const al = (x.author && x.author.alias) || '?'; if (!seen[al] && stack.length < 3) { seen[al] = 1; stack.push(_boardAvHtml(x.author)); } });
       subsHtml = '<button type="button" class="board-subtoggle" data-board-subtoggle="' + esc(r.id) + '" aria-expanded="' + (open ? 'true' : 'false') + '">' +
-          '<span class="board-stack">' + stack.join('') + '</span>' + subs.length + (subs.length === 1 ? ' REPLY' : ' REPLIES') +
+          '<span class="board-stack">' + stack.join('') + '</span>' + subs.length + (subs.length === 1 ? ' reply' : ' replies') +
           '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 4l3 3 3-3" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>' +
         '</button>' +
         '<div class="board-subs' + (open ? '' : ' hidden') + '" data-board-subs>' + subs.map(function (x) { return _boardReplyHtml(x, opId, null, true); }).join('') + '</div>';
@@ -68626,7 +68626,7 @@
       '<p class="board-ptext">' + _boardFmt(_boardShown('reply', r).body) + '</p>' + _boardTrBtn('reply', r) +
       '<div class="board-pfoot">' +
         '<button type="button" class="board-up' + (r.voted ? ' board-up--on' : '') + '" data-board-rvote="' + esc(r.id || '') + '" aria-pressed="' + (r.voted ? 'true' : 'false') + '" aria-label="Upvote reply">▲ <span class="board-up-n">' + (Number(r.up_count) || 0) + '</span></button>' +
-        '<button type="button" class="board-act" data-board-reply-to="' + esc(parent) + '" data-name="' + esc(a.alias || '') + '">' + _BOARD_REPLY_ICON + 'REPLY</button>' +
+        '<button type="button" class="board-act" data-board-reply-to="' + esc(parent) + '" data-name="' + esc(a.alias || '') + '">' + _BOARD_REPLY_ICON + 'Reply</button>' +
       '</div>' +
       _boardMenuHtml('reply', r, mine, canMod) +
       subsHtml +
@@ -68669,9 +68669,9 @@
     const hunters = Object.keys(who).length;
     const label = t.tag === 'improvement' ? 'IDEAS' : (t.tag === 'bug' ? 'BUGS' : (t.tag === 'update' ? 'UPDATES' : 'TALK'));
     const sub = el.querySelector('[data-board-sub]');
-    if (sub) sub.textContent = hunters + (hunters === 1 ? ' HUNTER' : ' HUNTERS') +   // W1328 — the tag and the reply count show below
-      ((_boardIsMod() && d.topic && d.topic.views != null) ? ' · SEEN BY ' + (Number(d.topic.views) || 0) : '');   // W994 — moderators only
-    const rc = el.querySelector('[data-board-rcount]'); if (rc) rc.textContent = total ? total + (total === 1 ? ' REPLY' : ' REPLIES') : 'NO REPLIES YET';
+    if (sub) sub.textContent = hunters + (hunters === 1 ? ' hunter' : ' hunters') +   // W1328 — the tag and the reply count show below
+      ((_boardIsMod() && d.topic && d.topic.views != null) ? ' · seen by ' + (Number(d.topic.views) || 0) : '');   // W994 — moderators only
+    const rc = el.querySelector('[data-board-rcount]'); if (rc) rc.textContent = total ? total + (total === 1 ? ' reply' : ' replies') : 'No replies yet';
     const bell = el.querySelector('[data-board-follow]');
     if (bell) { bell.classList.remove('hidden'); bell.classList.toggle('board-bell--on', !!d.following); bell.setAttribute('aria-pressed', d.following ? 'true' : 'false'); }
   }
@@ -68680,20 +68680,20 @@
     return '<div class="board-thread">' +
       _boardOpHtml(t) +
       '<div class="board-rhead"><span class="board-rhead-n" data-board-rcount></span>' +
-        '<div class="board-rsort" role="tablist" aria-label="Sort replies">' + [['top', 'TOP'], ['new', 'NEWEST'], ['old', 'OLDEST']].map(function (o) {
+        '<div class="board-rsort" role="tablist" aria-label="Sort replies">' + [['top', 'Top'], ['new', 'Newest'], ['old', 'Oldest']].map(function (o) {
           const on = o[0] === _boardRSort;
           return '<button type="button" role="tab" data-board-rsort="' + o[0] + '" data-active="' + (on ? 'true' : 'false') + '" aria-selected="' + (on ? 'true' : 'false') + '">' + o[1] + '</button>';
         }).join('') + '</div>' +
       '</div>' +
       '<div class="board-replies" data-board-replies>' + _boardRepliesHtml(d) + '</div>' +
-      (d.next_cursor ? '<button type="button" class="board-more" data-board-more-replies>LOAD MORE REPLIES</button>' : '') +
+      (d.next_cursor ? '<button type="button" class="board-more" data-board-more-replies>Load more replies</button>' : '') +
     '</div>';
   }
   /** The bottom bar: "Add to the discussion…" → the composer; the lock / rank gate reads here instead. */
   function _boardCompHtml(d) {
     const t = d.topic || {}; const bar = _boardRankBar('reply');
     const locked = !!(t.locked && !_boardIsMod());
-    const gate = locked ? 'LOCKED' : (bar ? 'REPLYING TAKES ' + bar.need + ' RANK · YOU ARE ' + bar.mine : '');
+    const gate = locked ? 'Locked' : (bar ? 'Replying takes ' + bar.need + ' rank · you are ' + bar.mine : '');
     return '<div class="board-comp" data-board-comp>' +
       '<div class="board-cbar' + (gate ? ' board-cbar--gate' : '') + '" role="button" tabindex="0" data-board-reply-to="" data-name="' + esc((t.author && t.author.alias) || '') + '"' + (locked ? ' aria-disabled="true"' : '') + '>' +
         '<span class="board-cbar-ph">' + (gate ? esc(gate) : 'Add to the discussion…') + '</span>' +

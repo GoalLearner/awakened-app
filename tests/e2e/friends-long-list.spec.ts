@@ -27,10 +27,11 @@ async function boot(page: Page, n: number) {
 for (const n of [3, 60]) test('Add Friend, Invite and the invite code show under ' + n + ' friends; the header still folds the list', async ({ page }) => {
   await page.setViewportSize({ width: 430, height: 932 });
   await boot(page, n);
+  await page.addStyleTag({ content: '.habit-toast{display:none!important}' });   // the first day's Claim pill floats over the list's end
   const wrap = page.locator('#guildhall-friends-body-wrap');
   expect(await wrap.evaluate((e) => e.scrollHeight - e.clientHeight)).toBeLessThanOrEqual(1);   // nothing is cut
   for (const id of ['#social-friend-input', '#social-friend-send', '#guildhall-friends-section .social-invite-btn', '#social-invite-code', '#social-invite-redeem']) {
-    await page.locator(id).scrollIntoViewIfNeeded();
+    await page.locator(id).evaluate((e) => e.scrollIntoView({ block: 'center', behavior: 'instant' as ScrollBehavior }));   // W1638 - in view can still be under the tab bar
     // it can be touched: a tap on its middle lands on it, not on the tab bar or on nothing
     expect(await page.locator(id).evaluate((e) => { const r = e.getBoundingClientRect(), h = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return !!h && (e === h || e.contains(h)); }), id).toBe(true);
   }
