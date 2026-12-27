@@ -2831,6 +2831,7 @@ window.AW_PHRASES = {"\"A rare relic has awakened.\"":"„Ein seltenes Relikt is
 "Posted.":"Veröffentlicht.",
 "Potion":"Trank",
 "Powder in your eyes: you miss more (2t).":"Pulver in den Augen: Du triffst öfter daneben (2 R.).",
+"Power":"Kraft",
 "Precision · sharpens every class":"Präzision · schärft jede Klasse",
 "Premium unlocks soon — thank you for the support.":"Premium öffnet bald – danke für deine Unterstützung.",
 "Preparing your system…":"Dein System wird vorbereitet …",

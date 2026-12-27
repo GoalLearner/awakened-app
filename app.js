@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.12';   // W1605: above build 814 (labelled 4.0.12) in TestFlight; 4.0.11 was never released
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.12-w1629';   // 4.0.11
+  const APP_BUILD_TAG = '4.0.12-w1631';   // 4.0.11
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -19769,7 +19769,7 @@
     } catch (_) {}
   };
   function _arBody() { return document.getElementById('arena-body'); }
-  function _arSet(html) { const b = _arBody(); if (b) { b.classList.remove('ar-body--mx', 'ar-body--fg'); b.innerHTML = html; try { b.closest('.ar-overlay').classList.toggle('ar--tw', !!b.querySelector('.tw--forge, .mx--forge')); } catch (_) {} } try { window.FighterRive && FighterRive.sweep && FighterRive.sweep(); } catch (_) {} }   // W1058 — the Matchup re-adds its own padding. W1534 — the rigs of the screen it replaced go now
+  function _arSet(html) { const b = _arBody(); if (b) { b.classList.remove('ar-body--mx', 'ar-body--fg'); b.innerHTML = html; try { b.closest('.ar-overlay').classList.toggle('fg-bt', !!b.querySelector('.pkb2:not(.ct-bt)')); b.closest('.ar-overlay').classList.toggle('ar--tw', !!b.querySelector('.tw--forge, .mx--forge')); } catch (_) {} } try { window.FighterRive && FighterRive.sweep && FighterRive.sweep(); } catch (_) {} }   // W1058 — the Matchup re-adds its own padding. W1534 — the rigs of the screen it replaced go now
   function _arBodyMode(tower) { const b = _arBody(); if (b) { b.classList.toggle('ar-body--bleed', !!tower); b.classList.remove('ar-body--clip'); } }   // W1348 — --clip: the Titles view's own
   function _arD(n) { return Math.round((Number(n) || 0) * _ASC_DISP); }
   function _arFoeSil() {
@@ -21913,6 +21913,13 @@
     const kit = allCd ? [{ id: 'struggle', name: 'Struggle', gl: 'sword', power: _STRUGGLE_POWER, desc: 'A desperate blow.' }] : s.pMoves;
     box.innerHTML = '<div class="ar-bmoves' + (_pkbBusy ? ' lock' : '') + '">' + kit.map(card).join('') + '</div>';
   }
+  // W1630 — which painted medal a move wears: its glyph, except the crushing blows (hammer) and the bare hands (fist)
+  function _arMoveArt(mv) {
+    const g = (mv && mv.gl) || 'sword', n = (mv && mv.name) || '';
+    if (g === 'sword' && /^(Crush|Oathstrike|Maul|Earthbreaker|Worldbreaker)$/.test(n)) return 'hammer';
+    if (g === 'sword' && /^(Jab|Hook|Struggle)$/.test(n)) return 'fist';
+    return g;
+  }
   function _pkb2RefreshMoves(s, box) {
     const word = s._pvp ? null : (s._duo ? _arIntentWordAt(s, s.target) : _arIntentWord(s));
     const duoMoves = s._duo ? s.foes.map((sl, i) => (sl.dead ? null : (i === s._fi ? s._bNext : sl._bNext))) : null;   // W1344 · W1348 — N
@@ -21936,7 +21943,7 @@
           '<span class="embers" aria-hidden="true">' + embers + '</span>' +
           '<span class="ic">' + (onCd ? '<span class="cdn">' + cdn + '</span>' : _arGlyph(mv.gl || 'sword', lit ? '#ffd574' : '#fda4af', 15)) + '</span>' +
           '<span class="tx"><span class="nm">' + esc(mv.name) + '</span><span class="desc">' + esc(mv.desc || '') + '</span></span>' +
-          '<span class="stat"><span class="lab">PWR</span><span class="val">' + Math.round((mv.power || 0) * 100) + ' ×' + mv.exe.mult + '</span>' +
+          '<span class="stat"><span class="lab">Power</span><span class="val">' + Math.round((mv.power || 0) * 100) + ' ×' + mv.exe.mult + '</span>' +
             '<span class="c">' + (onCd ? turns(cdn) : lit ? 'IGNITED' : '≤' + Math.round(mv.exe.thr * 100) + '%') + '</span></span>' +
         '</button>';
       }
@@ -21960,13 +21967,13 @@
       const extra = (mv.hits ? '<span class="val sup">×' + mv.hits + '</span>' : '') + (mv.prio ? '<span class="val sup">1ST</span>' : '');
       const stat = ty === 'defense'
         ? '<span class="stat"><span class="val s">SUPPORT</span></span>'
-        : '<span class="stat"><span class="lab">' + A.lab + '</span><span class="val">' + Math.round((mv.power || 0) * 100) + '</span>' + extra + '</span>';
+        : '<span class="stat"><span class="lab">' + (ty === 'attack' ? 'Power' : 'Foe') + '</span><span class="val">' + Math.round((mv.power || 0) * 100) + '</span>' + extra + '</span>';
       const tag = onCd ? '<span class="tag cd">' + turns(cdn) + '</span>'
         : read === 'INTERRUPT' ? '<span class="tag read">INTERRUPT</span>'
         : read ? '<span class="tag brace">' + read + '</span>'
         : cleanse ? '<span class="tag brace">CLEANSE</span>' : '';
       return '<button class="ar-bmove ' + kind + (onCd ? ' cd' : '') + (brace || cleanse ? ' best brace' : '') + (read === 'INTERRUPT' ? ' best read' : '') + '"' + style + attrs + '>' +
-        '<span class="top"><span class="ic">' + icon + '</span><span class="tx"><span class="nm">' + esc(mv.name) + '</span><span class="desc">' + esc(mv.desc || '') + '</span></span></span>' +
+        '<span class="top"><span class="ic g-' + _arMoveArt(mv) + '">' + icon + '</span><span class="tx"><span class="nm">' + esc(mv.name) + '</span><span class="desc">' + esc(mv.desc || '') + '</span></span></span>' +
         '<span class="bot">' + stat + tag + '</span>' +
       '</button>';
     };
@@ -49440,7 +49447,7 @@
       nameHtml: themHtml || '',   // W1243 — the names with their crowns (the plain name stays for sorting and tests)
       tagHtml: _ahReasonTag(inst),   // W1269 — "Your target" / "<partner> needs this drop" (W1268 instance.reason)
       rank: String(inst.boss_rank || cfg.rank || ''),
-      art: getBossArtPath(inst.boss_id),
+      bossId: inst.boss_id, art: getBossArtPath(inst.boss_id),
       pct: halfPct != null ? halfPct : both ? Math.min(goal ? cur / goal : 1, gf ? cf / gf : 1) : (goal ? (cur / goal) : 0),
       line: halfLine != null ? halfLine : both
         ? _huntFmt(cur) + ' / ' + _huntFmt(goal) + ' steps · ' + _huntFmt(cf) + ' / ' + _huntFmt(gf) + ' flights'
@@ -50795,7 +50802,7 @@
         const cfg = (BOSSES[pend.bossId] || ((typeof COOP_BOSSES !== 'undefined' && COOP_BOSSES[pend.bossId]) || {}));
         out.push({
           key: 'pending', defeated: true, name: pend.bossName || cfg.name || 'Your hunt',
-          rank: String(cfg.rank || ''), art: getBossArtPath(pend.bossId), pct: 1,
+          rank: String(cfg.rank || ''), bossId: pend.bossId, art: getBossArtPath(pend.bossId), pct: 1,
           line: 'Defeated · Claim', remainMs: null, startedAt: Date.now(),
           open: function () { try { openBossResultFromPending(); } catch (_) {} },
         });
@@ -50808,7 +50815,7 @@
         if (!st || st.engaged !== true || !cfg || cfg.coopOnly) return;
         const p = _huntSoloProgress(cfg, st);
         out.push({
-          key: 'solo:' + id, name: cfg.name, rank: String(cfg.rank || ''), art: getBossArtPath(id),
+          key: 'solo:' + id, name: cfg.name, rank: String(cfg.rank || ''), bossId: id, art: getBossArtPath(id),
           pct: Math.max(0, Math.min(1, p.pct || 0)), line: p.line,
           remainMs: _bossHuntRemainingMs(st, cfg),
           startedAt: _bossHuntStartMs(st) || 0,
@@ -50833,10 +50840,20 @@
     return out;
   }
 
+  // W1631 — each boss centred in its box (owner 2026-12-27: "make them centered and actually fit the boxes"): the Kill Log's
+  // cuts, with these where the face sat off to one side. [width %, down %, across %] of a 112 x 65 window.
+  const _HUNT_CUT = { the_burn_warden:[140,9,5], the_footsore_herald:[145,9,99], the_inferno_devourer:[130,13,89], the_milestone_hound:[165,30,100], the_seven_league_stalker:[150,10,100], the_triune_sentinel:[190,21,99], the_chimney_warden:[145,24,100], the_sleepless_ascent:[130,9], the_sleigh_wraith:[140,24,4], the_calorie_colossus:[120,3], the_moonwell_keeper:[108,7,30], the_ember_glutton:[140,20,26], the_yoked_wanderers:[125,24], the_furnace_hydra:[115,18] };
+  function _huntArtHtml(it) {
+    const c = _HUNT_CUT[it.bossId] || _KL_CUT[it.bossId] || [130, 18], x = c[2] == null ? 50 : c[2], src = esc(it.art || '');
+    return '<span class="hunt-row-art" aria-hidden="true"' + (c[0] < 100 ? ' style="--bk:url(\'' + src + '\')"' : '') + '><i><img src="' + src + '" alt="" decoding="async" ' + (c[0] < 100 ? 'class="is-slim" ' : '') +
+      'style="--w:' + c[0] + '%;--x:' + x + '%;--y:' + c[1] + '%"></i></span>';
+  }
+
+  try { window.__bossArt.hunt = _huntArtHtml; } catch (_) {}   // QA
   function _huntRowHtml(it, extraCount) {
     const remain = (it.remainMs != null) ? _formatHuntRemaining(it.remainMs) : '';
     return '' +
-      '<img class="hunt-row-art" src="' + esc(it.art || '') + '" alt="" aria-hidden="true" decoding="async">' +
+      _huntArtHtml(it) +
       '<span class="hunt-row-main">' +
         '<span class="hunt-row-top">' +
           (it.nameHtml ? '<span class="hunt-row-name hunt-row-name--ppl">' + it.nameHtml + '</span>'   // W1243

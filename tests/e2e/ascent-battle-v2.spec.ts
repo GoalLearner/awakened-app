@@ -162,7 +162,7 @@ for (const vp of [{ width: 390, height: 844 }, { width: 375, height: 667 }]) {
       await expect(fin).not.toHaveClass(/exe-ready/);
       await expect(fin.locator('.stat .c')).toHaveText('≤30%');
       // owner build 618: dormant must still read as a usable attack (it is one), not a greyed-out card
-      expect(await fin.locator('.nm').evaluate((el) => getComputedStyle(el).color)).toBe('rgb(245, 243, 251)');
+      expect(await fin.locator('.nm').evaluate((el) => getComputedStyle(el).color)).toBe('rgb(255, 233, 196)');   // W1630 — the forged strip's warm white
       // owner build 618: the old W760 5-move height caps shrank the fighters to ~145pt; they keep their size
       const sizes = await page.evaluate(() => {
         const st = (document.getElementById('pkb-stage') as HTMLElement).getBoundingClientRect().height;

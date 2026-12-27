@@ -190,3 +190,5 @@
 ~Help & About|Hilfe und Infos
 ~Legal|Rechtliches
 ~1-day streak|1 Tag in Serie
+~Power|Kraft
+~Foe|Gegner

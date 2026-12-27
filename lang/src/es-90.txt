@@ -125,3 +125,5 @@
 ~Help & About|Ayuda e información
 ~Legal|Legal
 ~1-day streak|Racha de 1 día
+~Power|Poder
+~Foe|Rival

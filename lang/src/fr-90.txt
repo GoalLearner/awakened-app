@@ -186,3 +186,5 @@
 ~Help & About|Aide et à propos
 ~Legal|Mentions légales
 ~1-day streak|Série de 1 jour
+~Power|Force
+~Foe|Ennemi

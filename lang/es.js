@@ -2830,6 +2830,7 @@ window.AW_PHRASES = {"\"A rare relic has awakened.\"":"\"Una reliquia rara ha de
 "Posted.":"Publicado.",
 "Potion":"Poción",
 "Powder in your eyes: you miss more (2t).":"Polvo en los ojos: fallas más (2 t).",
+"Power":"Poder",
 "Precision · sharpens every class":"Precisión · afina cada clase",
 "Premium unlocks soon — thank you for the support.":"Premium se abre pronto — gracias por el apoyo.",
 "Preparing your system…":"Preparando tu sistema…",

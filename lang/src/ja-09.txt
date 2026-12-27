@@ -167,3 +167,5 @@
 ~Help & About|ヘルプと情報
 ~Legal|法的情報
 ~1-day streak|1日連続
+~Power|威力
+~Foe|敵

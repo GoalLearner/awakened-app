@@ -2830,6 +2830,7 @@ window.AW_PHRASES = {"\"A rare relic has awakened.\"":"「レアな遺物が目�
 "Posted.":"投稿しました。",
 "Potion":"回復薬",
 "Powder in your eyes: you miss more (2t).":"目に粉が入り、攻撃が外れやすくなる（2ターン）。",
+"Power":"威力",
 "Precision · sharpens every class":"精度 · すべてのクラスを鋭くする",
 "Premium unlocks soon — thank you for the support.":"プレミアムはまもなく開始します。応援ありがとうございます。",
 "Preparing your system…":"システムを準備中…",
