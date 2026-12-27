@@ -243,4 +243,9 @@ test('60 on the phone alone gives nothing; 60 on the server gives the boots once
   const r = await page.evaluate((id) => { const w = window as any, C = w.Drops.CARDS, m = (c: any) => { const g: any = {}; for (const k of ['str', 'vit', 'int', 'focus', 'will']) g[k] = c.bonuses[k] + Math.round(c.bonuses[k] * 0.3); return [g.str, g.vit + g.int, g.focus + g.will]; };
     return { boots: m(C[id]), greaves: m(C.greaves_of_the_umbral_throne), set: [C[id].set_id, C.greaves_of_the_umbral_throne.set_id] }; }, BOOTS);
   expect(r).toEqual({ boots: [12, 18, 26], greaves: [10, 17, 19], set: ['sovereign_regalia', 'sovereign_regalia'] });
+  // W1637 — their reveal plays over the open Steps board, not behind it (a boss result goes first, so it is put away here)
+  await page.addStyleTag({ content: '#boss-result-overlay{display:none!important}' });
+  await expect(page.locator('#reveal-overlay')).toBeVisible({ timeout: 20_000 });
+  expect(await page.evaluate(() => [0.3, 0.6, 0.9].every((y) => document.getElementById('reveal-overlay')!.contains(document.elementFromPoint(innerWidth / 2, innerHeight * y))))).toBe(true);
+  await expect(page.locator('#reveal-overlay')).toContainText(/Sixty-Day March/i, { timeout: 15_000 });
 });
