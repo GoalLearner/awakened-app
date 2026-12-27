@@ -188,3 +188,27 @@
 ~1-day streak|Série de 1 jour
 ~Power|Force
 ~Foe|Ennemi
+~8K Streak|Série 8K
+~Starts tomorrow|Commence demain
+~Starts in {0} days|Commence dans {0} jours
+~From January 1, walk 8,000 steps every day. How long can you go?|Dès le 1er janvier, fais 8 000 pas chaque jour. Jusqu’où iras-tu ?
+~1 day in a row|1 jour d’affilée
+~{0} days in a row|{0} jours d’affilée
+~Ended at 1 day|Finie à 1 jour
+~Ended at {0} days|Finie à {0} jours
+~New streak: {0}|Nouvelle série : {0}
+~Reach {0} to lose the skull|Atteins {0} pour perdre le crâne
+~Still alive|Toujours en vie
+~Walk 8,000 steps today to start|Fais 8 000 pas aujourd’hui pour commencer
+~#{0} in 2027|#{0} en 2027
+~2027 is over|2027 est terminée
+~{0} / 8,000|{0} / 8 000
+~Done today|Fait pour aujourd’hui
+~{0} to go|encore {0}
+~Name|Nom
+~No streaks yet|Aucune série pour l’instant
+~Miss one day and your streak ends. Your name stays on the board with a skull.|Un jour manqué et ta série s’arrête. Ton nom reste au tableau avec un crâne.
+~On the way|En chemin
+~{0} to the 100K Club|{0} avant le Club 100K
+~Streak ended|Série terminée
+~From January 1, walk 8,000 steps every day and climb a new board. Miss a day and your row gets a skull until you beat your old streak.|Dès le 1er janvier, fais 8 000 pas chaque jour et grimpe dans un nouveau classement. Un jour manqué, et ta ligne porte un crâne jusqu’à ce que tu battes ton ancienne série.

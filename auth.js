@@ -1066,6 +1066,28 @@
   //
   //   { ok: true, type, members: [...], me: {...} | null }
   //   { ok: false, code: 'EXPIRED' | 'RATE_LIMITED' | 'NETWORK' | 'ERROR' }
+  // W1632 — the 8K Streak board: send this year's daily steps (the server counts the run), and read the board.
+  async function _streak8k(init) {
+    const u = readUser();
+    const gate = _stubGate(u);
+    if (gate) return gate;
+    let res;
+    try {
+      res = await fetch(BACKEND_URL + '/v1/leaderboard/streak-8k', Object.assign({}, init, {
+        headers: Object.assign({ 'Authorization': 'Bearer ' + u.jwt }, init.body ? { 'Content-Type': 'application/json' } : {}),
+      }));
+    } catch (e) {
+      return { ok: false, code: 'NETWORK', detail: 'Could not reach server.' };
+    }
+    let data;
+    try { data = await res.json(); } catch (_) { data = null; }
+    if (res.status === 200 && data) return { ok: true, rows: Array.isArray(data.rows) ? data.rows : [], me: data.me || null };
+    if (res.status === 401) { _clearUserOn401(u.jwt); return { ok: false, code: 'EXPIRED' }; }
+    return { ok: false, code: res.status === 429 ? 'RATE_LIMITED' : 'ERROR' };
+  }
+  function submitStreak8k(today, days) { return _streak8k({ method: 'POST', body: JSON.stringify({ today: today, days: days }) }); }
+  function fetchStreak8k() { return _streak8k({ method: 'GET' }); }
+
   async function fetchStep100kClub(limit) {
     const u = readUser();
     const gate = _stubGate(u);
@@ -2572,6 +2594,9 @@
     fetchLeaderboardHallOfFame,
     // 100K Step Club roster (v3 Phase 1z.52)
     fetchStep100kClub,
+    // W1632 — the 8K Streak board
+    submitStreak8k,
+    fetchStreak8k,
     // 100K Step Club + future accolades (v3 Phase 1z.27)
     fetchAccolades,
     // W297 — skins IAP (RevenueCat) + entitlements

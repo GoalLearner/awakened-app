@@ -4,7 +4,7 @@
  */
 import { test, expect } from '@playwright/test';
 
-test('the 100K Club tab lists every member, past 50 and 100', async ({ page }) => {
+test('the 100K Club lists every member, past 50 and 100', async ({ page }) => {
   await page.addInitScript(() => {
     const css = '#awakened-splash,#fri-challenge-overlay,#fri-challenge-modal,#upd-banner,.habit-toast{display:none!important;visibility:hidden!important;pointer-events:none!important}';
     const inject = () => {
@@ -35,7 +35,7 @@ test('the 100K Club tab lists every member, past 50 and 100', async ({ page }) =
     return true;
   });
   expect(asked).toBe(true);
-  await page.locator('[data-lb-tab="club-100k"]').click();
+  await page.locator('[data-lb-tab="hof"]').click();   // W1632 — the club heads the Hall of Fame
   await expect(page.locator('#lb-rank-list .lb-rank-row--club-100k')).toHaveCount(130);
   const lims = await page.evaluate(() => (window as any).__club100kAsked);
   expect(lims.every((l: unknown) => l === undefined)).toBe(true);   // never a cap

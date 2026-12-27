@@ -192,3 +192,27 @@
 ~1-day streak|1 Tag in Serie
 ~Power|Kraft
 ~Foe|Gegner
+~8K Streak|8K-Serie
+~Starts tomorrow|Startet morgen
+~Starts in {0} days|Startet in {0} Tagen
+~From January 1, walk 8,000 steps every day. How long can you go?|Geh ab dem 1. Januar jeden Tag 8.000 Schritte. Wie lange hältst du durch?
+~1 day in a row|1 Tag in Folge
+~{0} days in a row|{0} Tage in Folge
+~Ended at 1 day|Vorbei nach 1 Tag
+~Ended at {0} days|Vorbei nach {0} Tagen
+~New streak: {0}|Neue Serie: {0}
+~Reach {0} to lose the skull|Schaff {0}, dann geht der Schädel
+~Still alive|Noch am Leben
+~Walk 8,000 steps today to start|Geh heute 8.000 Schritte, um zu starten
+~#{0} in 2027|#{0} in 2027
+~2027 is over|2027 ist vorbei
+~{0} / 8,000|{0} / 8.000
+~Done today|Heute geschafft
+~{0} to go|noch {0}
+~Name|Name
+~No streaks yet|Noch keine Serien
+~Miss one day and your streak ends. Your name stays on the board with a skull.|Ein verpasster Tag beendet deine Serie. Dein Name bleibt mit einem Schädel auf der Tafel.
+~On the way|Auf dem Weg
+~{0} to the 100K Club|{0} bis zum 100K-Club
+~Streak ended|Serie beendet
+~From January 1, walk 8,000 steps every day and climb a new board. Miss a day and your row gets a skull until you beat your old streak.|Geh ab dem 1. Januar jeden Tag 8.000 Schritte und steig auf einer neuen Tafel auf. Verpasst du einen Tag, bekommt deine Zeile einen Schädel, bis du deine alte Serie schlägst.

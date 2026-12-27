@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.12';   // W1605: above build 814 (labelled 4.0.12) in TestFlight; 4.0.11 was never released
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.12-w1631';   // 4.0.11
+  const APP_BUILD_TAG = '4.0.12-w1632';   // 4.0.11
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -39359,6 +39359,7 @@
         // actually POSTed.
         return false;
       }
+      try { _sk8Sync().catch(() => {}); } catch (_) {}   // W1632 — the 8K Streak goes along with every board submit
       const snap = lbGetSnapshot();
       // W634 — the leaderboard is now Steps · Highest Floor · Collection. The
       // sleep_streak / bedtime_streak / workout_streak / flights_climbed boards
@@ -40014,6 +40015,7 @@
       subtitle: 'A new look.',
       items: [
         { emoji: '', title: 'A new look', description: "Status, Hunts, Co-op, Team Battles and Your Hunts are redrawn in carved metal and stone. Your rank stays at the top, and the tabs are now at the bottom." },
+        { emoji: '', title: '8K Streak', description: "From January 1, walk 8,000 steps every day and climb a new board. Miss a day and your row gets a skull until you beat your old streak." },   // W1632
         { emoji: '', title: 'Your daily goal', description: "Pick your number of steps in Today’s Briefing or the Ledger. It stands on your Steps line as a flag, and reaching it pays 10 XP on top of the day's 100." },
         { emoji: '', title: 'Your steps, day by day', description: "The Ledger draws your steps for every week, and Today’s Briefing shows this one. The days you reached your goal are gold." },
         { emoji: '', title: 'Hunt beside a new hunter', description: "New hunters now start with an active partner and a co-op boss. Play most days and that partner could be you. You can turn it off in Auto Hunts." },
@@ -71760,7 +71762,7 @@
   // week_start triple from the backend response.
   //
   // Returns: { records: [...], me_best_displayed: {...} | null }
-  function _lbMergeHofRecords(realRecords, realMeBest) {
+  function _lbMergeHofRecords(realRecords, realMeBest, skip) {   // W1632 — skip: aliases already in the 100K Club above
     const real = Array.isArray(realRecords) ? realRecords.slice() : [];
     const myAlias = lbGetMyAlias();
 
@@ -71801,6 +71803,7 @@
       if (myAlias) realAliases.add(myAlias);
       sims = sims.filter(s => !realAliases.has(s.alias));
     }
+    if (skip && skip.size) sims = sims.filter(s => !skip.has(s.alias));   // W1632
     const merged = real.concat(sims);
     // Re-sort: steps DESC, then older week_start ASC (matches
     // backend convention). Real records over 45,555 always rank
@@ -71862,79 +71865,70 @@
     return { records: cappedMerged, me_best_displayed: meBestDisplayed };
   }
 
-  // v3 Phase 1z.36/37 — Hall of Fame tab renderer.
-  // me_best is taken EXCLUSIVELY from the real backend response —
-  // sims never affect a real user's "your best" surface. The cache
-  // stores the raw backend response (records + me_best); the sim
-  // merge happens at render time so paging the past-week boundary
-  // refreshes the sim list naturally.
+  // W1632 — one Hall of Fame (owner 2026-12-27: "Thinking of just combining 100K club and Hall of Fame"): the 100K Club first,
+  // every member with their ×N, then the ten best weeks still under 100,000. The sims (never cached, never sent) only ever fill
+  // the second list. "Your best" says how far the club is until you are in it.
+  function _lbHofHtml(club, clubMe, records, meBest) {
+    const members = Array.isArray(club) ? club : [];
+    const inClub = new Set(members.map(m => m && m.alias).filter(Boolean));
+    const rest = (Array.isArray(records) ? records : []).filter(r => r && !inClub.has(r.alias));
+    const mine = clubMe ? null : (meBest || null);
+    const m = _lbMergeHofRecords(rest, mine, inClub);
+    m.records.forEach(r => { r.rank += members.length; });
+    const line = t => '<p class="lb-hof-line"><span>' + t + '</span></p>';
+    let list = '';
+    if (members.length) list += line('100K Club') + lbBuild100kClubList(members);
+    if (m.records.length) list += (members.length ? line('On the way') : '') + lbBuildHofList(m.records);
+    if (!list) list = lbBuildHofList([]);
+    let top;
+    if (clubMe) top = lbBuild100kClubMeBest(clubMe);
+    else if (m.me_best_displayed) {
+      const b = m.me_best_displayed, seen = m.records.some(r => r.alias === lbGetMyAlias() && r.week_start === b.week_start);
+      const rank = seen ? b.rank + members.length : Math.max(b.rank, (mine && mine.rank) || 0);
+      const left = 100000 - (Number(b.steps) || 0);
+      top = '<div><div class="lb-rank-mebest__label">Your best</div><div class="lb-rank-mebest__value"><span>#' + rank + ' · ' + esc(lbFormatStepsCompact(b.steps)) + ' steps</span>' +
+        (left > 0 ? '<span> · </span><span>' + esc(lbFormatStepsCompact(left)) + ' to the 100K Club</span>' : '') + '</div></div>';
+    } else top = lbBuild100kClubMeBest(null);
+    return { top: top, list: list, shown: m.records };
+  }
   async function _lbRenderHofTab(metric) {
     const listEl   = document.getElementById('lb-rank-list');
     const meBestEl = document.getElementById('lb-rank-mebest');
     const blurbEl  = document.getElementById('lb-rank-blurb');
     if (!listEl) return;
     var _hofRe = document.getElementById('lb-week-reset'); if (_hofRe) _hofRe.classList.add('hidden');
-
     if (blurbEl) blurbEl.textContent = '';
-
-    // Phase 1: render from cache instantly if fresh. Re-run the sim
-    // merge on every render — sims are never cached, only the real
-    // backend response is. v3 1z.40: me_best rank is recomputed
-    // against the merged list so the pinned card matches the visible
-    // ranking (it used to show backend-only rank, e.g. "#1", while
-    // the user actually appeared at ~#13 once sims were merged in).
-    const cached = lbHofCacheRead(metric);
-    if (cached) {
-      const m = _lbMergeHofRecords(cached.records, cached.me_best);
-      if (meBestEl) {
-        meBestEl.innerHTML = lbBuildHofMeBest(m.me_best_displayed);
-        meBestEl.classList.remove('hidden');
-      }
-      listEl.innerHTML = lbBuildHofList(m.records);
-      _bcHofRender('cached', cached.records, m.records);
-    } else {
+    const paint = (club, clubMe, records, meBest, path) => {
+      const h = _lbHofHtml(club, clubMe, records, meBest);
+      if (meBestEl) { meBestEl.innerHTML = h.top; meBestEl.classList.remove('hidden'); }
+      listEl.innerHTML = h.list;
+      _bcHofRender(path, records, h.shown);
+    };
+    const hofC = lbHofCacheRead(metric), clubC = lb100kClubCacheRead();
+    if (hofC || clubC) paint(clubC ? clubC.members : [], clubC ? clubC.me : null, hofC ? hofC.records : [], hofC ? hofC.me_best : null, 'cached');
+    else {
       if (meBestEl) meBestEl.classList.add('hidden');
       listEl.innerHTML = lbBuildLoadingSkeleton();
     }
-
-    // Phase 2: fresh fetch.
-    let result;
-    try {
-      result = await window.Auth.fetchLeaderboardHallOfFame(metric, 50);
-    } catch (e) {
-      result = { ok: false, code: 'NETWORK' };
-    }
+    const A = window.Auth, miss = () => ({ ok: false, code: 'NETWORK' });
+    const got = await Promise.all([
+      Promise.resolve().then(() => A.fetchLeaderboardHallOfFame(metric, 100)).catch(miss),
+      Promise.resolve().then(() => A.fetchStep100kClub()).catch(miss),
+    ]);
+    const hof = got[0] || miss(), club = got[1] || miss();
     if (_lbCurrentOpenMetric !== metric || _lbCurrentTab !== 'hof') return;
-
-    if (result && result.ok) {
-      // Cache the REAL response only — sims are regenerated at render
-      // time, never persisted. Mirrors the "This Week" cache discipline.
-      lbHofCacheWrite(metric, result.records, result.me_best);
-      const m = _lbMergeHofRecords(result.records, result.me_best);
-      if (meBestEl) {
-        meBestEl.innerHTML = lbBuildHofMeBest(m.me_best_displayed);
-        meBestEl.classList.remove('hidden');
-      }
-      listEl.innerHTML = lbBuildHofList(m.records);
-      _bcHofRender('fresh', result.records, m.records);
-    } else if (result && result.code === 'EXPIRED') {
-      window.location.reload();
-    } else if (!cached) {
-      // No cache + fetch failed. Show sims as offline-friendly filler
-      // so the board isn't completely empty during a transient outage.
-      // me_best stays hidden — we have no real data to attribute.
-      const m = _lbMergeHofRecords([], null);
-      if (m.records.length > 0) {
-        if (meBestEl) {
-          meBestEl.innerHTML = lbBuildHofMeBest(null);
-          meBestEl.classList.remove('hidden');
-        }
-        listEl.innerHTML = lbBuildHofList(m.records);
-        _bcHofRender('sim-fallback', [], m.records);
-      } else {
-        listEl.innerHTML = lbBuildErrorState(result && result.code);
-      }
+    if (hof.code === 'EXPIRED' || club.code === 'EXPIRED') { window.location.reload(); return; }
+    if (hof.ok) lbHofCacheWrite(metric, hof.records, hof.me_best);
+    if (club.ok) lb100kClubCacheWrite(club.members, club.me);
+    if (!hof.ok && !club.ok) {
+      if (hofC || clubC) return;
+      const h = _lbHofHtml([], null, [], null);   // offline with nothing kept: the fillers, so the board is never empty
+      if (meBestEl) meBestEl.classList.add('hidden');
+      listEl.innerHTML = h.shown.length ? h.list : lbBuildErrorState(hof.code);
+      return;
     }
+    const cl = club.ok ? club : (clubC || {}), hf = hof.ok ? hof : (hofC || {});
+    paint(cl.members || [], cl.me || null, hf.records || [], hf.me_best || null, 'fresh');
   }
 
   // v3 Phase 1z.142 — single-shot diagnostic breadcrumb for the
@@ -71963,62 +71957,119 @@
     } catch (_) {}
   }
 
-  // v3 Phase 1z.52 — 100K Step Club tab renderer.
-  // Real-users-only board sourced from /v1/leaderboard/step-100k-club.
-  // No sim filler ever runs here -- this is the exclusive prestige
-  // surface. The pinned `YOUR 100K CLUB RECORD` card shows the
-  // caller's status (rank + best week steps + repeat count) when
-  // they're a member, or an encouragement prompt when they're not.
-  //
-  // Cache: `hb_lb_100k_club` (10-min TTL). Stores backend response
-  // verbatim; client never injects extra rows.
-  async function _lbRender100kClubTab(metric) {
-    const listEl   = document.getElementById('lb-rank-list');
-    const meBestEl = document.getElementById('lb-rank-mebest');
-    const blurbEl  = document.getElementById('lb-rank-blurb');
-    if (!listEl) return;
-    var _clubRe = document.getElementById('lb-week-reset'); if (_clubRe) _clubRe.classList.add('hidden');
-
-    if (blurbEl) blurbEl.textContent = '';
-
-    // Phase 1: render from cache instantly if fresh.
-    const cached = lb100kClubCacheRead();
-    if (cached) {
-      if (meBestEl) {
-        meBestEl.innerHTML = lbBuild100kClubMeBest(cached.me);
-        meBestEl.classList.remove('hidden');
-      }
-      listEl.innerHTML = lbBuild100kClubList(cached.members);
-    } else {
-      if (meBestEl) meBestEl.classList.add('hidden');
-      listEl.innerHTML = lbBuildLoadingSkeleton();
+  // ── W1632 — the 8K Streak (owner 2026-12-27) ─────────────────────────────────────────────────────────────────────────
+  // "Steps challenge for 2027: How many consecutive days you can walk 8,000 steps in the high scores", "like the Ironman high
+  // scores on osrs": a missed day puts a skull on the row and a line through it, and the name stays at the number it ended on.
+  // "you can try again but the streak starts over": the skull goes once the new run beats the old one. The phone sends its daily
+  // steps (Apple Health only) and the server counts; the same count runs here so the card is right before the server answers.
+  const SK8_FROM = '2027-01-01', SK8_TO = '2027-12-31', SK8_GOAL = 8000;
+  const SK8_CACHE_KEY = 'hb_lb_streak_8k', SK8_FILL_KEY = 'hb_streak_8k_days';
+  function _sk8Kept() { try { return JSON.parse(localStorage.getItem(SK8_FILL_KEY) || '{}') || {}; } catch (_) { return {}; } }
+  function _sk8Days() {
+    const today = getDeviceLocalDate(), sd = loadLeaderboardState().steps_daily || {}, kept = _sk8Kept(), out = {};
+    [kept, sd].forEach(src => { for (const k in src) if (k >= SK8_FROM && k <= SK8_TO && k <= today && src[k] > 0) out[k] = Math.max(out[k] || 0, Math.round(src[k])); });
+    return out;
+  }
+  function _sk8Next(k) { const p = k.split('-').map(Number), d = new Date(Date.UTC(p[0], p[1] - 1, p[2] + 1)); return d.toISOString().slice(0, 10); }
+  function _sk8Runs(days, today) {
+    let best = 0, cur = 0, curSteps = 0, bestSteps = 0, bestEnd = '';
+    for (let k = SK8_FROM; k <= today && k <= SK8_TO; k = _sk8Next(k)) {
+      if ((days[k] || 0) >= SK8_GOAL) { cur++; curSteps += days[k]; if (cur > best) { best = cur; bestSteps = curSteps; bestEnd = k; } }
+      else if (k < today) { cur = 0; curSteps = 0; }
     }
-
-    // Phase 2: fresh fetch.
-    let result;
+    return { days: best, steps: bestSteps, current: cur, alive: best > 0 && bestEnd >= lbPrevDate(today) };
+  }
+  // Days Apple Health knows and the app never read (a phone off, the app closed, a new phone): each past day is asked once.
+  let _sk8FillBusy = false;
+  async function _sk8Fill() {
+    const today = getDeviceLocalDate();
+    if (_sk8FillBusy || today < SK8_FROM || typeof Health === 'undefined' || !Health.isAvailable || !Health.isAvailable() ||
+        typeof Health.permissionStatus !== 'function' || Health.permissionStatus() !== 'granted' || typeof Health.getStepsBetween !== 'function') return;
+    _sk8FillBusy = true;
     try {
-      result = await window.Auth.fetchStep100kClub();
-    } catch (e) {
-      result = { ok: false, code: 'NETWORK' };
-    }
-    if (_lbCurrentOpenMetric !== metric || _lbCurrentTab !== 'club-100k') return;
-
-    if (result && result.ok) {
-      lb100kClubCacheWrite(result.members, result.me);
-      if (meBestEl) {
-        meBestEl.innerHTML = lbBuild100kClubMeBest(result.me);
-        meBestEl.classList.remove('hidden');
+      const kept = _sk8Kept(), have = _sk8Days(), ask = [], late = lbPrevDate(lbPrevDate(today));   // a watch can send the last two days late
+      for (let k = lbPrevDate(today < SK8_TO ? today : _sk8Next(SK8_TO)); k && k >= SK8_FROM && ask.length < 60; k = lbPrevDate(k)) if ((kept[k] === undefined || k >= late) && (have[k] || 0) < SK8_GOAL) ask.push(k);
+      for (const k of ask) {
+        const e = new Date(k + 'T00:00:00'); e.setDate(e.getDate() + 1);
+        const n = await Health.getStepsBetween(new Date(k + 'T00:00:00').toISOString(), e.toISOString());
+        if (typeof n === 'number' && Number.isFinite(n)) kept[k] = Math.max(0, Math.round(n));
+        else break;   // Apple Health did not answer: ask again next time
       }
-      listEl.innerHTML = lbBuild100kClubList(result.members);
-    } else if (result && result.code === 'EXPIRED') {
-      window.location.reload();
-    } else if (!cached) {
-      // No cache + fetch failed. 100K Club is real-users-only, so
-      // there's no sim fallback like HoF -- just show the error/stub
-      // state. me-best stays hidden in that path.
-      if (meBestEl) meBestEl.classList.add('hidden');
-      listEl.innerHTML = lbBuildErrorState(result && result.code);
+      if (ask.length) localStorage.setItem(SK8_FILL_KEY, JSON.stringify(kept));
+    } catch (_) {} finally { _sk8FillBusy = false; }
+  }
+  let _sk8Sent = '';
+  async function _sk8Sync() {
+    const today = getDeviceLocalDate();
+    if (today < SK8_FROM || !window.Auth || typeof Auth.submitStreak8k !== 'function' || (Auth.isGuest && Auth.isGuest())) return null;
+    await _sk8Fill();
+    const days = _sk8Days(), sig = today + JSON.stringify(days);
+    if (sig === _sk8Sent || !Object.keys(days).length) return null;
+    let r = null;
+    try { r = await Auth.submitStreak8k(today, days); } catch (_) {}
+    if (r && r.ok) _sk8Sent = sig;
+    return r;
+  }
+  function _sk8Card(me) {
+    const today = getDeviceLocalDate(), box = '<div class="sk8-top">';
+    if (today < SK8_FROM) {
+      const left = Math.round((Date.parse(SK8_FROM + 'T00:00:00Z') - Date.parse(today + 'T00:00:00Z')) / 86400000);
+      return box + '<span class="sk8-ring is-off"><b>0</b></span><div class="sk8-t"><h3>' + (left === 1 ? 'Starts tomorrow' : 'Starts in ' + left + ' days') +
+        '</h3><p>From January 1, walk 8,000 steps every day. How long can you go?</p></div></div>';
     }
+    const days = _sk8Days(), mine = _sk8Runs(days, today), srv = me || {};
+    // the server knows every day this account ever sent; this phone knows today first
+    const r = (srv.days || 0) > mine.days ? { days: srv.days, alive: !!srv.alive, current: Math.max(srv.current || 0, mine.current) } : mine;
+    const n = days[today] || 0, dead = r.days > 0 && !r.alive, over = today > SK8_TO;
+    const rank = srv.rank && srv.days === r.days ? '<span>#' + srv.rank + ' in 2027</span><span> · </span>' : '';
+    const title = dead ? (r.days === 1 ? 'Ended at 1 day' : 'Ended at ' + r.days + ' days') : (r.days === 1 ? '1 day in a row' : r.days + ' days in a row');
+    const sub = over ? rank + '<span>2027 is over</span>'
+      : dead ? '<span>New streak: ' + r.current + '</span><br><span>Reach ' + (r.days + 1) + ' to lose the skull</span>'
+      : r.days ? rank + '<span>Still alive</span>' : '<span>Walk 8,000 steps today to start</span>';
+    const bar = over ? '' : '<div class="sk8-bar"><i style="width:' + Math.min(100, n / SK8_GOAL * 100).toFixed(1) + '%"></i></div><div class="sk8-ln"><span>' + n.toLocaleString('en-US') + ' / 8,000</span><span>' +
+      (n >= SK8_GOAL ? 'Done today' : (SK8_GOAL - n).toLocaleString('en-US') + ' to go') + '</span></div>';
+    // this week: the days that counted, today, and the day that broke a run
+    const keys = []; { const d = new Date(today + 'T00:00:00'); let k = today; for (let i = 0; i < d.getDay(); i++) k = lbPrevDate(k); for (let i = 0; i < 7; i++) { keys.push(k); k = _sk8Next(k); } }
+    const wk = _wkLetters(['S', 'M', 'T', 'W', 'T', 'F', 'S']).map((l, i) => {
+      const k = keys[i], ok = (days[k] || 0) >= SK8_GOAL;
+      const c = ok ? 'd' : k === today ? 'n' : (k < today && k > SK8_FROM && (days[lbPrevDate(k)] || 0) >= SK8_GOAL) ? 'm' : '';
+      return '<span class="' + c + '">' + l + '</span>';
+    }).join('');
+    return box + '<span class="sk8-ring' + (dead ? ' is-off' : '') + '">' + (dead ? '<i class="sk8-skull"></i>' : '<b>' + r.days + '</b>') + '</span><div class="sk8-t"><h3>' + title + '</h3><p>' + sub + '</p>' + bar +
+      '</div></div>' + (over ? '' : '<div class="sk8-wk">' + wk + '</div>');
+  }
+  function _sk8Board(rows) {
+    if (getDeviceLocalDate() < SK8_FROM) return '<div class="sk8-rule"><i class="sk8-skull"></i><p>Miss one day and your streak ends. Your name stays on the board with a skull.</p></div>';
+    if (!rows || !rows.length) return '<div class="lb-rank-empty"><div class="lb-rank-empty-title">No streaks yet</div></div>';
+    const my = lbGetMyAlias();
+    return '<div class="sk8-tb"><div class="sk8-r sk8-h"><span>Rank</span><span>Name</span><i></i><span>Days</span><span>Steps</span></div>' + rows.map(r => {
+      const isMe = !!my && r.alias === my;
+      return '<div class="sk8-r' + (r.alive ? '' : ' is-dead') + (isMe ? ' is-me' : '') + '" data-profile-alias="' + esc(r.alias || '') + '"><span>' + r.rank + '</span><span class="sk8-n">' +
+        _lbCrestHtml(r, isMe, '', { ring: _lbRankColor(r.rankTier) }) + '<span class="sk8-nm">' + esc(lbNormalizeAliasForDisplay(r.alias) || '—') + '</span></span>' +
+        '<i class="' + (r.alive ? '' : 'sk8-skull') + '"' + (r.alive ? '' : ' role="img" aria-label="Streak ended"') + '></i><span>' + r.days + '</span><span>' + Number(r.steps || 0).toLocaleString('en-US') + '</span></div>';
+    }).join('') + '</div>';
+  }
+  async function _lbRenderStreakTab(metric) {
+    const listEl = document.getElementById('lb-rank-list'), card = document.getElementById('lb-sk8');
+    if (!listEl || !card) return;
+    ['lb-week-reset', 'lb-rank-mebest'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.add('hidden'); });
+    const blurb = document.getElementById('lb-rank-blurb'); if (blurb) blurb.textContent = '';
+    let kept = null;
+    try { kept = JSON.parse(localStorage.getItem(SK8_CACHE_KEY) || 'null'); } catch (_) {}
+    card.innerHTML = _sk8Card(kept && kept.me);
+    card.classList.remove('hidden');
+    if (getDeviceLocalDate() < SK8_FROM) { listEl.innerHTML = _sk8Board([]); return; }
+    listEl.innerHTML = kept && kept.rows ? _sk8Board(kept.rows) : lbBuildLoadingSkeleton();
+    try { await _sk8Sync(); } catch (_) {}
+    let r;
+    try { r = await window.Auth.fetchStreak8k(); } catch (_) { r = { ok: false, code: 'NETWORK' }; }
+    if (_lbCurrentOpenMetric !== metric || _lbCurrentTab !== 'streak-8k') return;
+    if (r && r.ok) {
+      try { localStorage.setItem(SK8_CACHE_KEY, JSON.stringify({ rows: r.rows, me: r.me })); } catch (_) {}
+      card.innerHTML = _sk8Card(r.me);
+      listEl.innerHTML = _sk8Board(r.rows);
+    } else if (r && r.code === 'EXPIRED') window.location.reload();
+    else if (!kept) listEl.innerHTML = lbBuildErrorState(r && r.code);
   }
 
   // W319 — "Hunters in your rank" cohort board. Fetches the caller's rank-
@@ -72681,7 +72732,7 @@
     // empty board. Show the sheet with the join prompt and skip the fetch.
     if (window.Auth && typeof Auth.isGuest === 'function' && Auth.isGuest()) {
       const _t = document.getElementById('lb-rank-title'); if (_t) _t.textContent = (meta.title || 'Leaderboard');
-      ['lb-rank-tabs','lb-rank-metric-switch','lb-rank-mebest','lb-week-reset','lb-you-footer'].forEach(function (id) {
+      ['lb-rank-tabs','lb-rank-metric-switch','lb-sk8','lb-rank-mebest','lb-week-reset','lb-you-footer'].forEach(function (id) {
         const el = document.getElementById(id); if (el) el.classList.add('hidden');
       });
       // W386 — clear any pinned YOU-footer state left over from a prior signed-in session.
@@ -72733,6 +72784,7 @@
 
     _lbCurrentOpenMetric = metric;
     _lbCurrentTab = 'this-week';
+    { const c = document.getElementById('lb-sk8'); if (c) c.classList.add('hidden'); listEl.scrollTop = 0; }   // W1632
 
     overlay.classList.remove('hidden');
     sheet.classList.remove('hidden');
@@ -72782,12 +72834,13 @@
   // Tab click handler — switches active tab for the current open
   // metric, refreshes the visible list. Idempotent: clicking the
   // same tab is a no-op.
-  // v3 Phase 1z.52 — added 'club-100k' tab routing.
+  // W1632 — 'streak-8k' joins; the 100K Club is part of 'hof'.
   async function _lbSwitchTab(tab) {
     if (!_lbCurrentOpenMetric) return;
-    if (tab !== 'this-week' && tab !== 'hof' && tab !== 'club-100k' && tab !== 'friends') return;
+    if (tab !== 'this-week' && tab !== 'hof' && tab !== 'streak-8k' && tab !== 'friends') return;
     if (_lbCurrentTab === tab) return;
     _lbCurrentTab = tab;
+    { const c = document.getElementById('lb-sk8'); if (c) c.classList.add('hidden'); const l = document.getElementById('lb-rank-list'); if (l) l.scrollTop = 0; }   // W1632
     // W386 — the pinned YOU footer is This-Week-only; hide it on every switch
     // (the This Week render re-populates it). Keeps it off HoF/100K/Friends.
     var _yfHide = document.getElementById('lb-you-footer'); if (_yfHide) { _yfHide.innerHTML = ''; _yfHide.classList.add('hidden'); }
@@ -72805,8 +72858,8 @@
       await _lbRenderThisWeekTab(_lbCurrentOpenMetric);
     } else if (tab === 'hof') {
       await _lbRenderHofTab(_lbCurrentOpenMetric);
-    } else if (tab === 'club-100k') {
-      await _lbRender100kClubTab(_lbCurrentOpenMetric);
+    } else if (tab === 'streak-8k') {
+      await _lbRenderStreakTab(_lbCurrentOpenMetric);
     } else if (tab === 'friends') {
       await _lbRenderFriendsTab(_lbCurrentOpenMetric);
     }

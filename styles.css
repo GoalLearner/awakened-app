@@ -41655,3 +41655,55 @@ html.v4 .hunt-row--in-list .hunt-row-art img.is-slim{-webkit-mask-image:linear-g
 /* the tag clears the foe's head */
 html.v4 .pkb.pkb2:not(.ct-bt):not(.pkb2--duo) .pkb2-intent{top:calc(env(safe-area-inset-top,0px) + 51px);height:28px}
 @media (max-height:700px){html.v4 .pkb.pkb2:not(.ct-bt):not(.pkb2--duo) .pkb2-intent{top:calc(env(safe-area-inset-top,0px) + 43px)}}
+
+/* ══ W1632 — the 8K Streak board, one Hall of Fame, and lists that stop at their ends (owner 2026-12-27) ══ */
+/* "Fix this so it doesn't allow to scroll too high or too low": Team Battles had no guard; on the boards only the rows move now. */
+.mu-scr,.tb-sheet,.wx-pane{overscroll-behavior-y:none}
+#lb-rank-sheet .lb-rank-body{display:flex;flex-direction:column;overflow:hidden}
+#lb-rank-sheet .lb-rank-body>*{flex:none}
+#lb-rank-sheet .lb-rank-body>.lb-rank-list{flex:0 1 auto;min-height:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:none;touch-action:pan-y;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#lb-rank-sheet .lb-rank-list::-webkit-scrollbar{display:none}
+#lb-rank-sheet .lb-rank-list>*{flex:none}
+html.v4 #lb-rank-sheet .lb-rank-body{padding-bottom:0}
+html.v4 #lb-rank-sheet .lb-rank-list{margin:9px -12px 0;padding:3px 12px 18px}
+.lb-hof-line{display:flex;align-items:center;gap:10px;margin:2px 4px;font:700 15px/22px var(--fg-c,serif);color:#f3c765}
+.lb-hof-line::before,.lb-hof-line::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,#b98f4a)}
+.lb-hof-line::after{background:linear-gradient(90deg,#b98f4a,transparent)}
+.lb-rank-mebest__value>span{display:inline-block;white-space:pre}
+/* your streak */
+.sk8{margin:10px 0 0;padding:3px 7px 4px;border:solid;border-width:13px 14px;border-image:url(assets/forge/big.webp) 40 44 fill/14px 15px stretch;font-family:var(--fg-s)}
+.sk8-top{display:flex;align-items:center;gap:12px}
+.sk8-ring{position:relative;flex:none;width:70px;height:70px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,#2a1206 60%,transparent 62%)}
+.sk8-ring::before{content:"";position:absolute;inset:0;background:url(assets/forge/ring-gold.webp) 50%/100% 100% no-repeat}
+.sk8-ring>*{position:relative}
+.sk8-ring.is-off{background:radial-gradient(circle,#0a0d12 60%,transparent 62%)}.sk8-ring.is-off::before{filter:grayscale(1) brightness(.62)}
+.sk8-ring b{font:700 26px/30px var(--fg-c);color:#fff;text-shadow:0 2px 4px #000}.sk8-ring.is-off b{color:#8f8878}
+.sk8-skull{display:block;background:url(assets/forge/skull.webp) 50%/contain no-repeat}.sk8-ring .sk8-skull{width:33px;height:39px}
+.sk8-t{flex:1;min-width:0}.sk8-t h3{margin:0;font:700 18px/23px var(--fg-c);letter-spacing:.2px;color:#f3c765}
+.sk8-t p{margin:2px 0 0;font:500 14.5px/19px var(--fg-s);color:#d3cbbb}.sk8-t p span{display:inline-block;white-space:pre}
+.sk8-bar{height:14px;margin-top:7px;box-sizing:border-box;border:solid transparent;border-width:4px 5px;border-image:url(assets/forge/plate.webp) 28 32/5px 6px stretch;background:#05070b;background-clip:padding-box}
+.sk8-bar i{display:block;height:100%;background:linear-gradient(#a8f0b8,#3fbf62 45%,#1b6b33)}
+.sk8-ln{display:flex;justify-content:space-between;gap:8px;margin-top:4px;font:600 14px/18px var(--fg-s);color:#a79d8a;white-space:nowrap}.sk8-ln span:first-child{color:#fff}
+.sk8-wk{display:flex;gap:5px;margin-top:9px}
+.sk8-wk span{flex:1;height:28px;box-sizing:border-box;border-radius:5px;border:1.5px solid #4b4234;background:#0a0d14;display:flex;align-items:center;justify-content:center;font:700 13px/1 var(--fg-s);color:#8a8272}
+.sk8-wk .d{border-color:#c9862f;background:linear-gradient(#5a2c0c,#2a1206);color:#ffcf7a}.sk8-wk .n{border-color:#4fc56d;color:#bff3cb}
+.sk8-wk .m{border-color:#6a6356;background:#0a0d14 url(assets/forge/skull.webp) 50%/13px auto no-repeat;color:transparent}
+.sk8-rule{display:flex;align-items:center;gap:12px;min-height:50px;padding:2px 8px;border:solid;border-width:9px 11px;border-image:url(assets/forge/long.webp) 32 40 fill/9px 11px stretch}
+.sk8-rule .sk8-skull{flex:none;width:28px;height:33px}.sk8-rule p{margin:0;font:500 15px/20px var(--fg-s);color:#d3cbbb}
+/* the table: Rank, Name, Days, Steps */
+.sk8-tb{border:solid;border-width:13px 14px;border-image:url(assets/forge/big.webp) 40 44 fill/14px 15px stretch}
+.sk8-r{display:grid;grid-template-columns:34px minmax(0,1fr) 22px 40px 84px;align-items:center;height:38px;font:600 16px/20px var(--fg-s);color:#fff;font-variant-numeric:tabular-nums;border-top:1px solid rgba(141,122,85,.22);-webkit-tap-highlight-color:transparent}
+.sk8-r:active{opacity:.82}
+.sk8-r.sk8-h{height:26px;border:0;font:700 14px/18px var(--fg-c);color:#eab54e;white-space:nowrap}.sk8-h>:nth-child(2){padding-left:38px}
+.sk8-r>:nth-child(4),.sk8-r>:nth-child(5){text-align:right}.sk8-r:not(.sk8-h):not(.is-dead)>:nth-child(4){color:#ffcf7a}
+.sk8-r>:nth-child(5){font-size:15px}.sk8-h>:nth-child(5){font-size:14px}
+.sk8-n{display:flex;align-items:center;gap:8px;min-width:0;padding-left:2px}
+.sk8-nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html.v4 #lb-rank-sheet .sk8-n .lb-crest-frame{flex:none;width:28px;height:28px;margin:0;box-shadow:0 0 0 1.5px var(--rc,#8a8272);border:0}
+.sk8-r>.sk8-skull{width:19px;height:22px}
+.sk8-r.is-dead{color:#a39b89}
+.sk8-r.is-dead>:not(.sk8-n),.sk8-r.is-dead .sk8-nm{text-decoration:line-through;text-decoration-thickness:1.5px;text-decoration-color:#b9ab8d}
+html.v4 #lb-rank-sheet .sk8-r.is-dead .lb-crest-frame{filter:grayscale(1) brightness(.62)}
+.sk8-r.is-me{margin:0 -5px;padding:0 5px;background:linear-gradient(90deg,rgba(234,181,78,.24),rgba(234,181,78,.07));color:#f3c765}.sk8-r.is-me.is-dead{color:#c9a765}
+@media (max-width:389px){html.v4 #lb-rank-sheet .lb-rank-tabs{gap:15px}.sk8-ring{width:60px;height:60px}.sk8-r{grid-template-columns:30px minmax(0,1fr) 20px 38px 76px}.sk8-r>:nth-child(5){font-size:14px}html.v4 #lb-rank-sheet :is(.lb-rank-row--hof,.lb-rank-row--club-100k) .lb-rank-value{font-size:16px}html.v4 #lb-rank-sheet .lb-rank-row__weeks{font-size:12.5px}}
+@media (max-height:700px){.sk8-wk{display:none}}

@@ -169,3 +169,27 @@
 ~1-day streak|1日連続
 ~Power|威力
 ~Foe|敵
+~8K Streak|8千歩連続
+~Starts tomorrow|明日スタート
+~Starts in {0} days|あと{0}日でスタート
+~From January 1, walk 8,000 steps every day. How long can you go?|1月1日から毎日8,000歩。何日続けられる？
+~1 day in a row|1日連続
+~{0} days in a row|{0}日連続
+~Ended at 1 day|1日で終了
+~Ended at {0} days|{0}日で終了
+~New streak: {0}|新しい連続：{0}
+~Reach {0} to lose the skull|{0}日でドクロが消える
+~Still alive|継続中
+~Walk 8,000 steps today to start|今日8,000歩でスタート
+~#{0} in 2027|2027年 {0}位
+~2027 is over|2027年は終了
+~{0} / 8,000|{0} / 8,000
+~Done today|今日は達成
+~{0} to go|あと{0}
+~Name|名前
+~No streaks yet|まだ記録なし
+~Miss one day and your streak ends. Your name stays on the board with a skull.|1日でも逃すと連続は終わり。名前はドクロ付きで残る。
+~On the way|あと少し
+~{0} to the 100K Club|100Kクラブまで{0}
+~Streak ended|連続終了
+~From January 1, walk 8,000 steps every day and climb a new board. Miss a day and your row gets a skull until you beat your old streak.|1月1日から毎日8,000歩で新しいランキングに挑戦。1日逃すとドクロが付き、前の連続記録を超えるまで消えない。

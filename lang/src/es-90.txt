@@ -127,3 +127,27 @@
 ~1-day streak|Racha de 1 día
 ~Power|Poder
 ~Foe|Rival
+~8K Streak|Racha 8K
+~Starts tomorrow|Empieza mañana
+~Starts in {0} days|Empieza en {0} días
+~From January 1, walk 8,000 steps every day. How long can you go?|Desde el 1 de enero, camina 8,000 pasos cada día. ¿Hasta dónde llegas?
+~1 day in a row|1 día seguido
+~{0} days in a row|{0} días seguidos
+~Ended at 1 day|Terminó en 1 día
+~Ended at {0} days|Terminó en {0} días
+~New streak: {0}|Nueva racha: {0}
+~Reach {0} to lose the skull|Llega a {0} para quitar la calavera
+~Still alive|Sigue viva
+~Walk 8,000 steps today to start|Camina 8,000 pasos hoy para empezar
+~#{0} in 2027|#{0} en 2027
+~2027 is over|2027 terminó
+~{0} / 8,000|{0} / 8,000
+~Done today|Hecho por hoy
+~{0} to go|faltan {0}
+~Name|Nombre
+~No streaks yet|Aún no hay rachas
+~Miss one day and your streak ends. Your name stays on the board with a skull.|Si fallas un día, tu racha termina. Tu nombre se queda en la tabla con una calavera.
+~On the way|En camino
+~{0} to the 100K Club|{0} para el Club 100K
+~Streak ended|Racha terminada
+~From January 1, walk 8,000 steps every day and climb a new board. Miss a day and your row gets a skull until you beat your old streak.|Desde el 1 de enero, camina 8,000 pasos cada día y sube en una tabla nueva. Si fallas un día, tu fila lleva una calavera hasta que superes tu racha anterior.

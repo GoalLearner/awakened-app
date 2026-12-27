@@ -29,6 +29,7 @@ import { handleAuthRefresh } from './handlers/auth-refresh';
 import { handleLeaderboardSubmit } from './handlers/leaderboard-submit';
 import { handleLeaderboardTop } from './handlers/leaderboard-top';
 import { handleLeaderboardHallOfFame } from './handlers/hall-of-fame';
+import { handleStreak8kGet, handleStreak8kPost } from './handlers/step-streak';
 import { handleLeaderboardLastWeek } from './handlers/leaderboard-last-week';
 import { handleLeaderboardRecapGet, handleLeaderboardRecapSeenPost } from './handlers/leaderboard-recap';
 import { handleLeaderboardArchiveGet } from './handlers/leaderboard-archive';
@@ -420,6 +421,9 @@ export default {
           } else if (path === '/v1/leaderboard/hall-of-fame' && method === 'GET') {
             // v3 Phase 1z.36 — Weekly Steps Hall of Fame read endpoint.
             response = await handleLeaderboardHallOfFame(request, env, session);
+          } else if (path === '/v1/leaderboard/streak-8k' && (method === 'GET' || method === 'POST')) {
+            // W1632 — the 2027 challenge: days in a row with 8,000 steps.
+            response = method === 'GET' ? await handleStreak8kGet(request, env, session) : await handleStreak8kPost(request, env, session);
           } else if (path === '/v1/leaderboard/last-week' && method === 'GET') {
             // W321 — last week's final step standings (the retention recap).
             response = await handleLeaderboardLastWeek(request, env, session);

@@ -241,6 +241,7 @@ REQUIRED_ARENA_ART=(
   "assets/forge/tb-lantern.webp"
   "assets/forge/tb-quill.webp"
   "assets/forge/bt-exe.webp"
+  "assets/forge/skull.webp"
   "assets/forge/bt-icons.webp"
   "assets/forge/frame-iron.webp"
   "assets/forge/frame-silver.webp"
