@@ -139,7 +139,7 @@ test.describe('Relic power follows boss rank (W1112)', () => {
     for (const L of [0, 1, 2, 3]) {
       const inv: Record<string, unknown> = {};
       ids.forEach((id) => { inv[id] = owned(L); });
-      await page.evaluate((v) => { localStorage.setItem('hb_inventory', JSON.stringify({ cards: v })); }, inv);
+      await page.addInitScript((v) => { localStorage.setItem('hb_inventory', JSON.stringify({ cards: v })); }, inv);   // on the way in: written under the running page, its own late save could put the last level back
       await page.reload();
       await expect(page.locator('#tab-profile')).toBeVisible({ timeout: 15_000 });
       await page.evaluate(() => document.getElementById('tab-items')!.click());

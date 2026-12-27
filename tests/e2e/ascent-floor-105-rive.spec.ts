@@ -99,6 +99,7 @@ const blow = async (page: Page, frac: number) => {
   for (let k = 0; k < 4; k++) {
     const before = JSON.parse(await sess(page, 'JSON.stringify((({ _alch, target }) => ({ act: _alch.act, fi: target }))(Arena._live.sess()))') as string);
     await sess(page, `(() => { const s = Arena._live.sess(); s.bHP = ${frac} > 0 ? s.bMax * ${frac} + 1 : 1; s.bS.guard = 0; s.bS.dodge = 0; s.bS.mods = [];
+      if (s._alch.act === 1 && s.turn % 3 === 0) s.turn++;   // after two misses the kill fell on the Foundry's casting turn, and a new Construct stood at once
       s.__b = s.m.player.attack; s.m.player.attack = Math.max(s.m.player.attack, 1) * 400; Arena._live.paint(); })()`);
     await tapMove(page);
     await sess(page, `(() => { const s = Arena._live.sess(); if (s.__b != null) { s.m.player.attack = s.__b; delete s.__b; } })()`);

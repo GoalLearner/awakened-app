@@ -23557,10 +23557,10 @@ button.guildhall-summary-tile:active {
 .guildhall-section--friends.is-collapsed .guildhall-friends-chevron {
   transform: rotate(-90deg);
 }
+/* W1626 — no limit when open (owner 2026-12-27: "why add friends isn't showing"): at 1500px, Add Friend, Invite and the invite code
+   were cut off below about fifteen friends. */
 .guildhall-friends-body-wrap {
   overflow: hidden;
-  max-height: 1500px;
-  transition: max-height 220ms ease;
 }
 .guildhall-section--friends.is-collapsed .guildhall-friends-body-wrap {
   max-height: 0;
