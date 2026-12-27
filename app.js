@@ -34158,10 +34158,11 @@
     // M1 — TOTALITY / THE HELD BREATH
     _megaAt(function(){ _megaState = 'totality'; _megaSetPhase('is-mega-phase-1'); }, 900);
     _megaAt(function(){ _megaHaptic([90,220,90]); }, 2700);
-    _megaAt(function(){ const w = stage.querySelector('.mega-wordmark'); if (w) w.classList.add('is-kicker'); }, 2650);
-    _megaAt(function(){ const w = stage.querySelector('.mega-wordmark'); if (w) w.classList.add('is-whisper'); }, 3450);
+    _megaAt(function(){ const w = stage.querySelector('.mega-wordmark'); if (w) w.classList.add('is-kicker'); }, 900);   // W1637 — long enough to read: both lines stay until the hush before the strike
+    _megaAt(function(){ const w = stage.querySelector('.mega-wordmark'); if (w) w.classList.add('is-whisper'); }, 1700);
+    _megaAt(function(){ const w = stage.querySelector('.mega-wordmark'); if (w) w.classList.add('is-gone'); }, 5900);
     // M2 — THE FORGING / EDGE FALLS TWICE
-    _megaAt(function(){ _megaState = 'forge'; _megaSetPhase('is-mega-phase-2'); const w = stage.querySelector('.mega-wordmark'); if (w) w.classList.remove('is-kicker','is-whisper'); _megaSpawnMotes(26, 'forge'); }, 4200);
+    _megaAt(function(){ _megaState = 'forge'; _megaSetPhase('is-mega-phase-2'); _megaSpawnMotes(26, 'forge'); }, 4200);
     _megaAt(function(){ stage.classList.add('is-strike-1'); _megaHaptic([40,30,80,30,140]); }, 6300);
     _megaAt(function(){ stage.classList.add('is-strike-2'); stage.classList.add('is-kick'); _megaT(function(){ stage.classList.remove('is-kick'); }, 160); }, 6420);
     // M3 — THE REVEAL

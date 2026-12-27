@@ -136,3 +136,22 @@ test('less motion asked for: no forging', async ({ page }) => {
   await expect(page.locator('#sigil-bloom-stage')).toHaveClass(/is-revealed/, { timeout: 20_000 });
   await expect(page.locator('.mega-forge')).toHaveCount(0);
 });
+
+/* W1637 — owner 2026-12-27: the words went by too quickly to read. */
+test('both lines of words can be read: over three seconds each, above the forging', async ({ page }) => {
+  await boot(page, 'owner');
+  await page.locator('body').click({ position: { x: 5, y: 300 } });
+  await reveal(page, 'boots_of_the_sixty_day_march');
+  const seen = await page.evaluate(() => new Promise<any>((res) => {
+    const out: any = { kicker: 0, whisper: 0, over: false }; let last = performance.now();
+    (function f(now: number) {
+      const st = document.getElementById('sigil-bloom-stage')!, w = st.querySelector('.mega-wordmark') as HTMLElement | null;
+      if (w) for (const k of ['kicker', 'whisper']) if (+getComputedStyle(w).opacity > 0.8 && +getComputedStyle(w.querySelector('.mega-wordmark-' + k)!).opacity > 0.8) out[k] += now - last;
+      const c = st.querySelector('.mega-forge'); if (w && c && +getComputedStyle(w).zIndex > +getComputedStyle(c).zIndex) out.over = true;
+      last = now;
+      if (st.classList.contains('is-revealed')) { out.left = +getComputedStyle(w!).opacity; res(out); } else requestAnimationFrame(f);
+    })(last);
+  }));
+  expect(seen.kicker).toBeGreaterThan(4000); expect(seen.whisper).toBeGreaterThan(3000);
+  expect(seen.over).toBe(true); expect(seen.left).toBeLessThan(0.1);
+});

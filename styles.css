@@ -28330,14 +28330,14 @@ button.pc-shard { cursor: pointer; font: inherit; -webkit-appearance: none; appe
 .reveal-overlay--mythic .is-mega-phase-3 .mega-systemline,
 .reveal-overlay--mythic .is-mega-phase-4 .mega-systemline{ opacity:0; transform:translate(-50%,-50%) scaleX(1); transition:opacity .5s ease; }
 
-.reveal-overlay--mythic .mega-wordmark{ position:absolute; left:0; right:0; top:14%; text-align:center; z-index:5; }
+.reveal-overlay--mythic .mega-wordmark{ position:absolute; left:0; right:0; top:12%; text-align:center; z-index:41; pointer-events:none; }   /* W1637 - over the forging */
 .reveal-overlay--mythic .mega-wordmark-kicker{ font-family:var(--mr-mono); font-size:11px; letter-spacing:5px; font-weight:700; color:var(--gold); opacity:0; text-shadow:0 0 12px rgba(255,210,74,.6); }
-.reveal-overlay--mythic .mega-wordmark-whisper{ margin-top:10px; font-family:"Cormorant Garamond",Georgia,serif; font-style:italic; font-size:15px; letter-spacing:2px; color:var(--vio-glow2); opacity:0; }
+.reveal-overlay--mythic .mega-wordmark-whisper{ margin-top:10px; font-family:"Cormorant Garamond",Georgia,serif; font-style:italic; font-size:18px; letter-spacing:1.5px; color:#d9ccff; opacity:0; }
 .reveal-overlay--mythic .mega-wordmark.is-kicker .mega-wordmark-kicker{ animation:type-in 700ms steps(24,end) forwards; }
 .reveal-overlay--mythic .mega-wordmark.is-whisper .mega-wordmark-whisper{ animation:whisper-in 1100ms ease forwards; }
 @keyframes type-in{ from{opacity:0; clip-path:inset(0 100% 0 0);} 10%{opacity:1;} to{opacity:1; clip-path:inset(0 0 0 0);} }
 @keyframes whisper-in{ from{opacity:0; transform:translateY(4px);} to{opacity:.9; transform:translateY(0);} }
-.reveal-overlay--mythic .is-mega-phase-2 .mega-wordmark,
+.reveal-overlay--mythic .mega-wordmark.is-gone,
 .reveal-overlay--mythic .is-mega-phase-3 .mega-wordmark,
 .reveal-overlay--mythic .is-mega-phase-4 .mega-wordmark{ opacity:0; transition:opacity .6s ease; }
 
