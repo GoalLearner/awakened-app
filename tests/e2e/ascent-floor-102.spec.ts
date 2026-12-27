@@ -102,7 +102,7 @@ test('W1350 — Beyond the Summit: its own tile under the Hall, open, newest on 
   await expect(tile.locator('.bm')).toContainText('1 OF 5');   // W1428 — floor 103 joined the tile (locked until 102 falls) · W1525 — and 104 · W1545 — and 105
   await expect(tile.locator('.tw-floor .fn')).toHaveText(['105', '104', '103', '102', '101']);
   await expect(tile.locator('.tw-floor.locked .fn')).toHaveText(['105', '104', '103']);
-  await expect(tile.locator('[data-floor="102"] .tw-fnext')).toHaveText('FIGHT');
+  await expect(tile.locator('[data-floor="102"] .tw-fnext')).toHaveText('Fight');
   await tile.locator('[data-floor="101"]').click();
   await expect(page.locator(B + ' .mx')).toContainText('No stakes');
 });
@@ -110,7 +110,7 @@ test('W1350 — Beyond the Summit: its own tile under the Hall, open, newest on 
 test('W1348 — floor 102 waits for floor 101: the tower leads with 101 until it is beaten', async ({ page }) => {
   await boot(page, 0);
   await openTower(page);
-  await expect(page.locator(B + ' #tw-hero .tw-hl')).toContainText('BEYOND THE SUMMIT · FLOOR 101');
+  await expect(page.locator(B + ' #tw-hero .tw-hl')).toContainText('Beyond the Summit · Floor 101');
   const locked = await sess(page, 'JSON.stringify([Arena.floorInfo(102).locked, Arena.floorInfo(101).locked])');
   expect(JSON.parse(locked as string)).toEqual([true, false]);
 });
@@ -121,9 +121,9 @@ test('W1348 — floor 102: three heads, tap to target, dragonfire, a fall enrage
   page.on('pageerror', (e) => errs.push(String(e)));
   await boot(page, 101);
   await openTower(page);
-  await expect(page.locator(B + ' #tw-hero.duo .tw-hl')).toContainText('BEYOND THE SUMMIT · FLOOR 102');
+  await expect(page.locator(B + ' #tw-hero.duo .tw-hl')).toContainText('Beyond the Summit · Floor 102');
   await expect(page.locator(B + ' #tw-hero .tw-fname')).toHaveText('King Black Dragon');
-  await expect(page.locator(B + ' [data-ar="hall"]')).toHaveText(/ENTER THE HALL/);
+  await expect(page.locator(B + ' [data-ar="hall"]')).toHaveText(/Enter the Hall/);
   await page.locator(B + ' #tw-hero [data-ar="fight"][data-floor="102"]').click();
   await expect(page.locator(B + ' .mx')).toContainText('Win: the title Dragon Slayer');
   await expect(page.locator(B + ' .mx-ribbon')).toContainText('THREE HEADS');

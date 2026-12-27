@@ -40955,3 +40955,101 @@ html.v4 #xp-today-sheet .xpt-pic[src*="land-"]{filter:brightness(1.35)}
 html.v4 #xp-today-sheet .xpt-pic[src*="land-steps"]{object-position:12% 0}
 html.v4 #xp-today-sheet .xpt-pic[src*="land-flights"]{object-position:23% 0}
 html.v4 #xp-today-sheet .xpt-pic[src*="land-sleep"]{object-position:83% 0}
+
+/* W1621 — THE ASCENT in the forge look (owner approved the mockup 2026-12-26, "Yes build it next"). Scoped to .tw--forge: the
+   co-op tower (.ct-tw) and the fight's own screens share .tw-* and keep theirs. */
+html.v4 .tw--forge{--tw-serif:var(--fg-c);--tw-mono:var(--fg-s);background:var(--fg-page)}
+html.v4 .tw--forge .tw-bgfx{background:radial-gradient(75% 34% at 44% 30%,rgba(96,48,170,.28),transparent),linear-gradient(#0d141a,#080c10)}
+html.v4 .tw--forge .tw-hdr{padding:calc(var(--safe-top) + 6px) 12px 22px;background:linear-gradient(#111921,#18212c 40%,#131b24);box-shadow:inset 0 0 26px #05080c,0 8px 14px rgba(0,0,0,.55)}
+html.v4 .tw--forge .tw-hdr::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:25px;background:url(assets/forge/ledge.webp) 50%/100% 100%;pointer-events:none}
+html.v4 .tw--forge .tw-r1{height:40px;gap:9px;padding-right:86px}
+html.v4 .tw--forge .tw-brand{font:700 21px/26px var(--fg-c);letter-spacing:.01em;color:var(--fg-gold)}
+html.v4 .tw--forge .tw-chip{border:solid;border-width:7px 9px;border-radius:0;border-image:url(assets/forge/tab.webp) 34 40 fill/7px 9px stretch;background:none;padding:0 3px;height:36px;box-sizing:border-box;font:600 14px/20px var(--fg-s);letter-spacing:0;color:#f3d48c}
+html.v4 .tw--forge .tw-chip.test{color:var(--fg-vio)}
+html.v4 .ar--tw .ar-exit{top:calc(var(--safe-top) + 8px);right:12px;height:36px;box-sizing:border-box;border:solid;border-width:7px 9px;border-radius:0;border-image:url(assets/forge/tab.webp) 34 40 fill/7px 9px stretch;background:none;padding:0 4px;font:600 14px/20px var(--fg-s);letter-spacing:0;color:var(--fg-ink)}
+html.v4 .ar--tw .ar-exit span{display:inline-block;font:inherit;letter-spacing:0;text-transform:lowercase}html.v4 .ar--tw .ar-exit span::first-letter{text-transform:uppercase}
+html.v4 .tw--forge .tw-r2{height:62px;margin-top:3px;align-items:stretch;gap:0;border:solid;border-width:11px 12px;box-sizing:border-box;border-image:url(assets/forge/big.webp) 48 52 fill/11px 12px stretch}
+html.v4 .tw--forge .tw-r2l{gap:0;align-items:stretch;flex:1}
+html.v4 .tw--forge .tw-r2 :is(.tw-power,.tw-ult,.tw-lives){display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:0;padding:0 11px}
+html.v4 .tw--forge .tw-r2 .tw-power{flex:none;padding-left:3px}
+html.v4 .tw--forge .tw-r2 .tw-lives{flex:none;padding-right:0}
+html.v4 .tw--forge .tw-r2 :is(.tw-ult,.tw-lives){border-left:1px solid rgba(141,122,85,.42)}
+html.v4 .tw--forge .tw-ult{flex:1}
+html.v4 .tw--forge .tw-lbl{font:500 13px/16px var(--fg-s);letter-spacing:0;color:var(--fg-quiet);gap:5px}
+html.v4 .tw--forge .tw-power .num{font:700 23px/25px var(--fg-c);margin:0;color:var(--fg-gold)}
+html.v4 .tw--forge .tw-ult .tw-ult-v{margin:0;height:25px;max-width:100%}
+html.v4 .tw--forge .tw-ult .tw-ult-v .nm{max-width:none;font:700 16px/22px var(--fg-c);color:var(--fg-ink)}
+html.v4 .tw--forge .tw-ult .tw-ult-v .nm.is-l{font:600 15px/22px var(--fg-s)}
+html.v4 .tw--forge .tw-lives .row{height:25px;gap:9px}
+html.v4 .tw--forge .tw-lives .inf{font:700 24px/25px var(--fg-c);color:var(--fg-gold)}
+html.v4 .tw--forge .tw-q{width:23px;height:23px;border:1px solid var(--fg-line);font:700 13px var(--fg-s);color:var(--fg-ink)}
+html.v4 .tw--forge .tw-scroll{padding:17px 41px calc(var(--safe-bottom) + 18px) 10px}
+html.v4 .tw--forge .tw-hero{--h:clamp(190px,37.4vh,318px);padding:0 0 3px;border:solid transparent;border-width:12px 11px;border-radius:16px;border-image:url(assets/forge/frame-gold.webp) 177 177/52px 52px stretch;box-shadow:0 0 22px rgba(150,86,255,.28);overflow:visible;isolation:isolate;background:radial-gradient(46% 34% at 50% 34%,rgba(140,60,230,.38),transparent),linear-gradient(transparent 50%,rgba(7,6,14,.93) 72%,#090811 86%),url(assets/forge/asc-hall.webp) 50% 0/auto calc(var(--h) + 82px) #090811;background-clip:padding-box}
+html.v4 .tw--forge .tw-hero::before{display:none}
+html.v4 .tw--forge .tw-hero .tw-hl{position:absolute;z-index:2;left:26px;right:26px;top:9px;font:600 13px/17px var(--fg-s);letter-spacing:0;text-transform:none;text-wrap:balance;color:#e4d3ab;text-shadow:0 1px 3px #000,0 0 8px #000}
+html.v4 .tw--forge .tw-hl .hf{color:var(--fg-gold)}
+html.v4 .tw--forge .tw-hero .tw-art{width:100%;height:var(--h);margin:0;border:0;border-radius:0;background:none;box-shadow:none;overflow:visible;align-items:flex-end}
+html.v4 .tw--forge .tw-hero .tw-art .ar-foe-art.big{width:100%;height:calc(var(--h) - 20px);max-width:none;max-height:none;object-fit:contain;object-position:50% 100%;margin:0 0 -8px;filter:drop-shadow(0 0 14px rgba(154,92,255,.5)) brightness(1.12);-webkit-mask:linear-gradient(#000 80%,transparent 99%);mask:linear-gradient(#000 80%,transparent 99%)}
+html.v4 .tw--forge .tw-hero .tw-fname{margin:-28px 4px 0;font:700 28px/32px var(--fg-c);color:var(--fg-ink);text-shadow:0 2px 6px #000,0 0 14px #000;z-index:1}
+html.v4 .tw--forge .tw-style{font:600 14px/18px var(--fg-s);letter-spacing:0;color:var(--fg-vio);padding:1px 6px}
+html.v4 .tw--forge button.tw-style{padding:5px 10px;margin:-3px 0 -4px}
+html.v4 .tw--forge .tw-moves>div{padding:0 12px}
+html.v4 .tw--forge .tw-moves span{font:600 13px/17px var(--fg-s);letter-spacing:0;border-radius:4px;padding:3px 8px;margin-top:6px;color:var(--fg-quiet);border-color:rgba(141,122,85,.5)}
+html.v4 .tw--forge .tw-moves .fav{color:var(--fg-teal);border-color:rgba(134,220,203,.5)}
+html.v4 .tw--forge .tw-read{margin:7px 15px 0;padding:7px 0 0;border-top:1px solid rgba(141,122,85,.45)}
+html.v4 .tw--forge .tw-read :is(p,.pct){font:500 15px/19px var(--fg-s);color:var(--fg-quiet)}
+html.v4 .tw--forge .tw-read b{font:700 15px/19px var(--fg-s);letter-spacing:0;color:var(--fg-teal)}
+html.v4 .tw--forge .tw-read .pct b{color:var(--fg-ink)}
+html.v4 .tw--forge .tw-hero .tw-fight{width:calc(100% - 30px);margin:9px 15px 7px;height:50px;border:1px solid #ffeab0;border-radius:4px;background:linear-gradient(#f3d079,#d9a640 55%,#b98329);box-shadow:inset 0 0 0 2px rgba(120,76,14,.35),0 3px 8px #000;font:700 19px/24px var(--fg-c);letter-spacing:.02em;color:#211505;gap:9px}
+html.v4 .tw--forge .tw-hero .tw-fight.locked{border-color:var(--fg-line);background:rgba(20,27,36,.9);color:var(--fg-quiet);font:600 15px/20px var(--fg-s)}
+html.v4 .tw--forge .tw-hall{display:flex;align-items:center;justify-content:center;gap:6px;height:46px;box-sizing:border-box;margin:9px 0 0;padding:0;border:solid;border-width:9px 11px;border-radius:0;border-image:url(assets/forge/long.webp) 32 40 fill/9px 11px stretch;background:none;font:700 16px/22px var(--fg-c);letter-spacing:.01em;color:var(--fg-gold)}
+html.v4 .tw--forge .tw-bands{margin-top:9px;gap:6px}
+html.v4 .tw--forge .tw-band{position:relative;isolation:isolate;border:0;border-radius:11px;background:linear-gradient(90deg,var(--tw-c16),transparent 46%),linear-gradient(#141b24,#0c1218);overflow:visible}
+html.v4 .tw--forge .tw-band::after{content:"";position:absolute;z-index:2;inset:0;border:solid transparent;border-width:12px;border-image:url(assets/forge/frame-iron.webp) 78 84/20px 21.5px stretch;pointer-events:none}
+html.v4 .tw--forge .tw-band.open{padding:8px 3px 5px}
+html.v4 .tw--forge .tw-band.open::after{border-image:url(assets/forge/frame-gold.webp) 177 177/34px 34px stretch}
+html.v4 .tw--forge .tw-bhead{min-height:68px;gap:11px;padding:8px 15px 8px 11px;box-sizing:border-box}
+html.v4 .tw--forge .tw-bossart{width:50px;height:50px;box-sizing:border-box;border-radius:5px;border:2px solid #8a6636;box-shadow:0 0 0 1px #1a1208,inset 0 0 10px #000,0 0 9px var(--tw-c40);background:radial-gradient(circle at 50% 35%,var(--tw-c45),#0b0d14 78%)}
+html.v4 .tw--forge .tw-bossart img{filter:brightness(1.2)}
+html.v4 .tw--forge .tw-bhead .bt{gap:1px}
+html.v4 .tw--forge .tw-bhead .bn{font:700 17px/22px var(--fg-c);color:var(--fg-ink)}
+html.v4 .tw--forge .tw-bhead .bm{font:500 14px/22px var(--fg-s);letter-spacing:0;color:var(--fg-quiet);gap:6px}
+html.v4 .tw--forge .tw-bhead .tier{display:grid;place-items:center;width:20px;height:24px;padding:0;border:0;border-radius:0;font:800 11px/24px var(--fg-s);color:#fff;text-shadow:0 1px 2px #000,0 0 3px #000;background:50%/100% 100% no-repeat}
+html.v4 .tw--forge .t-E.tier{background-image:url(assets/forge/crest-e.webp)}
+html.v4 .tw--forge .t-D.tier{background-image:url(assets/forge/crest-d.webp)}
+html.v4 .tw--forge .t-C.tier{background-image:url(assets/forge/crest-c.webp)}
+html.v4 .tw--forge .t-B.tier{background-image:url(assets/forge/crest-b.webp)}
+html.v4 .tw--forge .t-A.tier{background-image:url(assets/forge/crest-a.webp)}
+html.v4 .tw--forge .t-S.tier{background-image:url(assets/forge/crest-s.webp)}
+html.v4 .tw--forge .tw-chev{width:15px;height:15px;color:var(--fg-gold)}
+html.v4 .tw--forge .tw-style .tw-chev{width:12px;height:12px;color:inherit}
+html.v4 .tw--forge .tw-floors{border-top:1px solid rgba(141,122,85,.4);margin:0 13px;padding:2px 0 12px}
+html.v4 .tw--forge .tw-band:not(.open) .tw-floors{border-color:transparent}
+html.v4 .tw--forge .tw-floor{height:44px;padding:0 5px 0 2px;gap:9px;border-radius:0}
+html.v4 .tw--forge .tw-floor+.tw-floor{border-top:1px solid rgba(141,122,85,.18)}
+html.v4 .tw--forge .tw-floor .fn{font:700 15px/20px var(--fg-s);letter-spacing:0;width:29px;color:var(--fg-quiet)}
+html.v4 .tw--forge .tw-floor .fn.ms{color:var(--fg-gold)}
+html.v4 .tw--forge .tw-floor .name{font:600 16px/22px var(--fg-s);color:var(--fg-ink)}
+html.v4 .tw--forge .tw-floor .bounty,html.v4 .tw--forge .tw-floor .tw-fnext{font:700 14px/20px var(--fg-s);letter-spacing:0;color:var(--fg-gold)}
+html.v4 .tw--forge .tw-re{width:18px;height:18px;color:#c9b27f}
+html.v4 .tw--forge .tw-testbosses{border-radius:4px;background:#121920;border-color:rgba(141,122,85,.5)}
+html.v4 .tw--forge .tw-tb{border-radius:4px;border-color:rgba(141,122,85,.6);background:#1a222c;color:var(--fg-gold);letter-spacing:0;font:700 14px/20px var(--fg-s)}
+html.v4 .tw--forge .tw-rail{right:10px;width:16px;top:calc(var(--safe-top) + 187px);bottom:calc(var(--safe-bottom) + 21px);gap:0;filter:drop-shadow(0 0 5px rgba(0,0,0,.9))}
+html.v4 .tw--forge .tw-spire{position:absolute;left:50%;top:-39px;width:27px;height:47px;margin:0 0 0 -13.5px;border:0;background:url(assets/forge/asc-fire.webp) 50%/100% 100%;filter:drop-shadow(0 0 7px rgba(255,160,50,.75))}
+html.v4 .tw--forge:not(.climbed) .tw-spire{filter:grayscale(1) brightness(.45);opacity:.7}
+html.v4 .tw--forge .tw-rb{gap:1px;margin:0 -10px;padding:0 10px}
+html.v4 .tw--forge .tw-rb::before,html.v4 .tw--forge .tw-rail::after{content:"";flex:none;height:6px;margin:0 -3px;border-radius:1.5px;background:linear-gradient(90deg,#3f2a12,#caa05a 28%,#f0cf8c 45%,#9a7138 70%,#38240f);box-shadow:0 1px 2px #000,inset 0 -1px 0 rgba(50,28,8,.7),inset 0 1px 0 rgba(255,236,186,.4)}
+html.v4 .tw--forge .tw-rail::after{height:9px;margin:0 -5px}
+html.v4 .tw--forge .tw-rb .c{border-radius:1px;background:linear-gradient(90deg,rgba(0,0,0,.6),transparent 45%,rgba(0,0,0,.6)),#2a323b}
+html.v4 .tw--forge .tw-rb .c.ms{margin:0}
+html.v4 .tw--forge .tw-rb .c.on{background:linear-gradient(90deg,rgba(0,0,0,.62),transparent 32%,rgba(255,255,255,.34) 46%,transparent 62%,rgba(0,0,0,.66)),var(--tw-c)}
+html.v4 .tw--forge.ready .tw-rb .c.on{opacity:.7}
+html.v4 .tw--forge .tw-rb .c.now{background:#ffd979;box-shadow:0 0 7px #ffb52e}
+html.v4 .tw--forge .tw-rb.tw-rb--beyond{flex:0 0 27px}
+html.v4 .tw--forge .tw-rail .num{right:22px;padding:0 4px;border:1px solid var(--fg-line);border-radius:4px;background:#0b1115;font:700 13px/17px var(--fg-s);letter-spacing:0;color:var(--fg-gold)}
+html.v4 .tw--forge .tw-rail .num.top{top:-46px;right:auto;left:50%;transform:translateX(-50%);padding:0;border:0;background:none}
+@media (max-width:360px){html.v4 .tw--forge .tw-r1{gap:6px;padding-right:76px}html.v4 .tw--forge .tw-brand{font-size:18px}html.v4 .tw--forge .tw-chip{padding:0;font-size:13px}html.v4 .tw--forge .tw-r2 :is(.tw-power,.tw-ult,.tw-lives){padding:0 6px}html.v4 .tw--forge .tw-r2 .tw-power{padding-left:0}html.v4 .tw--forge .tw-r2 .tw-lives{padding-right:0}html.v4 .tw--forge .tw-r2 .tw-ult .tw-ult-v{gap:4px}html.v4 .tw--forge .tw-ult .tw-ult-v .nm,html.v4 .tw--forge .tw-ult .tw-ult-v .nm.is-l{font:600 14px/22px var(--fg-s)}html.v4 .tw--forge .tw-ult-v>svg:last-child{display:none}html.v4 .tw--forge .tw-hero .tw-fname{font-size:24px}html.v4 .tw--forge .tw-bhead .bn{font-size:15px}html.v4 .tw--forge .tw-read :is(p,.pct,b){font-size:14px}}
+html.v4:not(:lang(en)) .tw--forge .tw-ult .tw-ult-v .nm{font:600 15px/22px var(--fg-s)}
+@media (max-width:360px){html.v4 .tw--forge .tw-hero .tw-hl{left:14px;right:14px;font-size:11.5px}html.v4 .tw--forge .tw-bossart{width:42px;height:42px}html.v4 .tw--forge .tw-bhead{gap:8px;padding-right:10px}html.v4 .tw--forge .tw-bhead .bn{font-size:14px}}
+html.v4:not(:lang(en)) .tw--forge .tw-r1{padding-right:100px;gap:6px}
+@media (max-width:380px){html.v4:not(:lang(en)) .tw--forge .tw-brand{font-size:18px}html.v4:not(:lang(en)) .tw--forge .tw-chip{padding:0;gap:4px}}

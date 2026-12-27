@@ -111,7 +111,7 @@ test('W1545 — floor 105 waits for floor 104; the matchup is the final floor an
   await page.waitForFunction(() => !!(window as any).Arena && !!document.querySelector('[data-tab="profile"]'));
   expect(await sess(page, 'Arena.floorInfo(105).locked')).toBe(false);
   await openTower(page);
-  await expect(page.locator(B + ' #tw-hero .tw-hl')).toContainText('BEYOND THE SUMMIT · FLOOR 105');
+  await expect(page.locator(B + ' #tw-hero .tw-hl')).toContainText('Beyond the Summit · Floor 105');
   await expect(page.locator(B + ' #tw-hero .tw-fname')).toHaveText('The Architect');
   await page.locator(B + ' #tw-hero [data-ar="fight"][data-floor="105"]').click();
   await expect(page.locator(B + ' .mx-ribbon')).toHaveText('FLOOR 105 · THE FINAL FLOOR');

@@ -154,3 +154,11 @@
 ~{0} h last night. {1} is yours.|{0} h de sommeil cette nuit. À ta portée : {1}.
 ~{0} h last night. One tap takes both.|{0} h de sommeil cette nuit. Un geste prend les deux.
 ~{0} h last night. One tap takes all {1}.|{0} h de sommeil cette nuit. Un geste prend les {1}.
+~Odds|Chances
+~Tactician-class|Classe Tacticien
+~Strategist-class|Classe Stratège
+~Final boss|Boss final
+~The climb resumes tomorrow|L’ascension reprend demain
+~Test build|Version de test
+~Fight any boss|Affronte n’importe quel boss
+~Lives|Vies

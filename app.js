@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.12';   // W1605: above build 814 (labelled 4.0.12) in TestFlight; 4.0.11 was never released
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.12-w1620';   // 4.0.11
+  const APP_BUILD_TAG = '4.0.12-w1621';   // 4.0.11
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -19769,7 +19769,7 @@
     } catch (_) {}
   };
   function _arBody() { return document.getElementById('arena-body'); }
-  function _arSet(html) { const b = _arBody(); if (b) { b.classList.remove('ar-body--mx'); b.innerHTML = html; } try { window.FighterRive && FighterRive.sweep && FighterRive.sweep(); } catch (_) {} }   // W1058 — the Matchup re-adds its own padding. W1534 — the rigs of the screen it replaced go now
+  function _arSet(html) { const b = _arBody(); if (b) { b.classList.remove('ar-body--mx'); b.innerHTML = html; try { b.closest('.ar-overlay').classList.toggle('ar--tw', !!b.querySelector('.tw--forge')); } catch (_) {} } try { window.FighterRive && FighterRive.sweep && FighterRive.sweep(); } catch (_) {} }   // W1058 — the Matchup re-adds its own padding. W1534 — the rigs of the screen it replaced go now
   function _arBodyMode(tower) { const b = _arBody(); if (b) { b.classList.toggle('ar-body--bleed', !!tower); b.classList.remove('ar-body--clip'); } }   // W1348 — --clip: the Titles view's own
   function _arD(n) { return Math.round((Number(n) || 0) * _ASC_DISP); }
   function _arFoeSil() {
@@ -20051,7 +20051,7 @@
   function _twUltInner() {
     let id = 'signature'; try { id = getEquippedUltimate(); } catch (_) {}
     const uid = id === 'signature' ? ultSignatureId() : id, u = ASCENT_ULTIMATES[uid] || ASCENT_ULTIMATES.verdict;
-    return '<span class="tw-lbl">ULTIMATE</span><span class="tw-ult-v">' + ultEmblem(id, 24) + '<span class="nm">' + esc(u.name) + '</span>' + TW_I.chevR + '</span>';
+    return '<span class="tw-lbl">Ultimate</span><span class="tw-ult-v">' + ultEmblem(id, 24) + '<span class="nm' + (u.name.length > 13 ? ' is-l' : '') + '">' + esc(u.name) + '</span>' + TW_I.chevR + '</span>';
   }
   function _twUltChipHtml() {
     let live = false; try { live = ultsLive(); } catch (_) {}
@@ -20068,14 +20068,14 @@
     const capped = Number.isFinite(_ascentDailyLivesCap());   // W1087 — false today: the tower never closes
     if (capped) { const n = Math.max(_ascentDailyLivesCap(), left); for (let i = 0; i < n; i++) hearts += TW_I.heart(i < left); }
     return '<header class="tw-hdr">' +
-      '<div class="tw-r1"><span class="tw-brand">THE ASCENT</span>' +
+      '<div class="tw-r1"><span class="tw-brand">The Ascent</span>' +
         (_ascTestBuild
-          ? '<button class="tw-chip test" data-ar="twtestend" type="button">TEST BUILD ✕</button></div>'   // W1061
-          : '<button class="tw-chip" data-ar="titles" type="button">' + (eqTitle ? (eqBurn ? '<span class="ttl-fire">“' + esc(eqTitle) + '”</span>' : '“' + esc(eqTitle) + '”') : 'TITLES') + TW_I.chevR + '</button></div>') +
+          ? '<button class="tw-chip test" data-ar="twtestend" type="button">Test build ✕</button></div>'   // W1061
+          : '<button class="tw-chip" data-ar="titles" type="button">' + (eqTitle ? (eqBurn ? '<span class="ttl-fire">“' + esc(eqTitle) + '”</span>' : '“' + esc(eqTitle) + '”') : 'Titles') + TW_I.chevR + '</button></div>') +
       '<div class="tw-r2"><div class="tw-r2l">' +
-        '<button class="tw-power" data-ar="powerinfo" type="button" aria-label="What makes up your power"><span class="tw-lbl">POWER ' + TW_I.info + '</span>' +
+        '<button class="tw-power" data-ar="powerinfo" type="button" aria-label="What makes up your power"><span class="tw-lbl">Power ' + TW_I.info + '</span>' +
           '<span class="num">' + pwr.toLocaleString('en-US') + '</span></button>' + _twUltChipHtml() + '</div>' +   // W1173 — the equipped ultimate, beside POWER
-        '<div class="tw-lives"><span class="tw-lbl">LIVES</span>' +
+        '<div class="tw-lives"><span class="tw-lbl">Lives</span>' +
           '<div class="row">' + (capped ? hearts : '<span class="inf">∞</span>') +
           '<button class="tw-q" data-ar="tips" type="button" aria-label="Strength, Defense and Speed">?</button></div></div>' +
       '</div></header>';
@@ -20094,7 +20094,7 @@
     const you = _ascFightPower() * _twBoostMult(info.floor), foe = info.opponent.power;
     const o = _ascOdds(you, foe);
     const mv = _ascFavoredMove(info);   // W1333 — was "A favored read — the Reaver favors Melee."
-    return '<div class="tw-read"><p>Favors <b>' + esc(mv || 'direct assault') + '</b></p><span class="pct">≈' + o + '%</span></div>';
+    return '<div class="tw-read"><p>Favors <b>' + esc(mv || 'direct assault') + '</b></p><span class="pct">Odds <b>≈' + o + '%</b></span></div>';
   }
   function _twFoeImg(info) {
     if (info.floor === ASCENT_FLOORS) return '<img src="assets/coach/first-awakened-idle.png" alt="" class="ar-foe-art big">';
@@ -20106,23 +20106,23 @@
   // The next fight: the only card on screen.
   function _twHeroHtml(info, left) {
     const f = info.floor, apex = f === ASCENT_FLOORS, boss = !!info.isBoss, band = info.band;
-    const label = info.isBeyond ? '<span class="hf">BEYOND THE SUMMIT</span> · FLOOR ' + f + (info.cleared ? ' · CLEARED' : '')   // W1344
-      : apex ? '<span class="hf">THE SUMMIT</span> · FLOOR 100 · FINAL BOSS'
-      : boss ? '<span class="hf">MILESTONE</span> · FLOOR ' + f + ' · ' + esc(band.name.toUpperCase())
-      : '<span class="hf">FLOOR ' + f + '</span> · ' + esc(band.name.toUpperCase());
+    const label = info.isBeyond ? '<span class="hf">Beyond the Summit</span> · Floor ' + f + (info.cleared ? ' · Cleared' : '')   // W1344
+      : apex ? '<span class="hf">The Summit</span> · Floor 100 · Final boss'
+      : boss ? '<span class="hf">Milestone</span> · Floor ' + f + ' · ' + esc(band.name)
+      : '<span class="hf">Floor ' + f + '</span> · ' + esc(band.name);
     const tier = aiTierFor(f);
-    const styleL = ((info.isBeyond ? info.opponent.archetype : (ASCENT_ARCHETYPES[info.opponent.archKey] || {}).label) || info.opponent.archetype || '').toUpperCase() +
-      (tier > 2 ? ' · ' + AI_TIER_NAMES[tier] + '-CLASS' : '');
+    const styleL = ((info.isBeyond ? info.opponent.archetype : (ASCENT_ARCHETYPES[info.opponent.archKey] || {}).label) || info.opponent.archetype || '') +
+      (tier > 2 ? ' · ' + AI_TIER_NAMES[tier].charAt(0) + AI_TIER_NAMES[tier].slice(1).toLowerCase() + '-class' : '');
     // W260 — from floor 51 the foe's kit is one tap deep, on its style line
     let kit = [];
     if (tier > 2 && !info.isBeyond) { try { kit = _arenaFoeKit(info.opponent.archKey, f).map(function (mv) { return mv.name || mv.id; }); } catch (_) {} }
     const fav = _ascFavoredMove(info);
     const moves = kit.length
-      ? '<div class="tw-moves"><div>' + kit.map(function (n) { return '<span' + (n === fav ? ' class="fav"' : '') + '>' + esc(String(n).toUpperCase()) + '</span>'; }).join('') + '</div></div>'
+      ? '<div class="tw-moves"><div>' + kit.map(function (n) { return '<span' + (n === fav ? ' class="fav"' : '') + '>' + esc(String(n)) + '</span>'; }).join('') + '</div></div>'
       : '';
     const fight = left > 0
-      ? '<button class="tw-fight" data-ar="fight" data-floor="' + f + '" type="button">FIGHT ' + TW_I.play + '</button>'
-      : '<button class="tw-fight locked" type="button" disabled>' + TW_I.lock + ' THE CLIMB RESUMES TOMORROW</button>';
+      ? '<button class="tw-fight" data-ar="fight" data-floor="' + f + '" type="button">Fight ' + TW_I.play + '</button>'
+      : '<button class="tw-fight locked" type="button" disabled>' + TW_I.lock + ' The climb resumes tomorrow</button>';
     return '<section class="tw-hero' + (boss ? ' boss' : '') + (apex ? ' summit' : '') + (info.isBeyond ? ' duo' : '') + '" id="tw-hero">' +
       '<div class="tw-hl">' + label + '</div>' +
       '<div class="tw-art">' + _twFoeImg(info) + '</div>' +
@@ -20148,7 +20148,7 @@
       const name = esc((ASCENT_BOSSES[f] || {}).name || ('Floor ' + f)), beaten = bc >= f;
       rows += _ascentBeyondOpen(f, st)
         ? '<button class="tw-floor" data-ar="fight" data-floor="' + f + '" type="button"><span class="fn ms">' + f + '</span><span class="name">' + name + '</span>' +
-            (beaten ? TW_I.re : '<span class="tw-fnext">FIGHT</span>') + '</button>'
+            (beaten ? TW_I.re : '<span class="tw-fnext">Fight</span>') + '</button>'
         : '<div class="tw-floor locked" aria-disabled="true"><span class="fn ms">' + f + '</span><span class="name">' + name + '</span><span class="tw-flock">' + TW_I.lock + '</span></div>';
     }
     const nextF = Math.min(ASCENT_TOP, Math.max(ASCENT_DUO_FLOOR, bc + 1));
@@ -20156,7 +20156,7 @@
     return '<div class="tw-band tw-band--beyond open" data-b="beyond" style="' + _twVars('#e5484d') + '">' +
       '<button class="tw-bhead" data-ar="twband" type="button">' +
         '<span class="tw-bossart' + (won >= total ? '' : ' dim') + '"><img src="' + art + '" alt="" onerror="this.remove()"></span>' +
-        '<span class="bt"><span class="bn">' + esc(ASCENT_BEYOND_BAND.name) + '</span><span class="bm"><b class="tier" style="' + _twVars(TW_TIER.S) + '">S</b>' + won + ' OF ' + total + '</span></span>' +   // W1351 — S is pink everywhere
+        '<span class="bt"><span class="bn">' + esc(ASCENT_BEYOND_BAND.name) + '</span><span class="bm"><b class="tier t-S" style="' + _twVars(TW_TIER.S) + '">S</b>' + won + ' of ' + total + '</span></span>' +   // W1351 — S is pink everywhere
         TW_I.chev + '</button>' +
       '<div class="tw-wrap"><div><div class="tw-floors">' + rows + '</div></div></div></div>';
   }
@@ -20188,7 +20188,7 @@
       h += '<div class="tw-band' + (bi === curBandIdx ? ' cur' : '') + (first ? ' open' : '') + '" data-b="' + bi + '" style="' + _twVars(TW_TIER[b.tier] || TW_TIER.E) + '">' +
         '<button class="tw-bhead" data-ar="twband" type="button">' +
           '<span class="tw-bossart' + (beaten >= b.to ? '' : ' dim') + '"><img src="' + art + '" alt="" onerror="this.remove()"></span>' +
-          '<span class="bt"><span class="bn">' + esc(b.name) + '</span><span class="bm"><b class="tier">' + b.tier + '</b>' + n + ' OF 10</span></span>' +
+          '<span class="bt"><span class="bn">' + esc(b.name) + '</span><span class="bm"><b class="tier t-' + b.tier + '">' + b.tier + '</b>' + n + ' of 10</span></span>' +
           TW_I.chev + '</button>' +
         '<div class="tw-wrap"><div><div class="tw-floors">' + rows + '</div></div></div></div>';
       first = false;
@@ -20235,16 +20235,16 @@
     // W1344 — past the summit, floor 101 is the next fight; the Hall of the Awakened is one tap under it
     const hero = done
       ? _twHeroHtml(ascentFloorInfo(Math.min(ASCENT_TOP, Math.max(ASCENT_DUO_FLOOR, (st.beyondCleared | 0) + 1))), Infinity) +   // W1348 — the next floor past the summit (102 once 101 is beaten)
-        '<button class="tw-hall" data-ar="hall" type="button">ENTER THE HALL ' + TW_I.play + '</button>'   // W269 — the Hall of the Awakened
+        '<button class="tw-hall" data-ar="hall" type="button">Enter the Hall ' + TW_I.play + '</button>'   // W269 — the Hall of the Awakened
       : _twHeroHtml(ascentFloorInfo(cur), left);
     // W1064 — the test build can fight any of the ten bosses, to see each one's celebration.
     let testBosses = '';
     if (_ascTestBuild) {
       for (let f = 10; f <= ASCENT_TOP; f += (f < ASCENT_FLOORS ? 10 : 1)) testBosses += '<button class="tw-tb" data-ar="fight" data-floor="' + f + '" type="button">' + f + '</button>';   // W1344 — and 101
-      testBosses = '<div class="tw-testbosses"><div class="tw-lbl">FIGHT ANY BOSS</div><div class="row">' + testBosses + '</div></div>';
+      testBosses = '<div class="tw-testbosses"><div class="tw-lbl">Fight any boss</div><div class="row">' + testBosses + '</div></div>';
     }
     // W513 — no PvP banner in the tower (the Status card's DUEL tile is the one way in).
-    _arSet('<div class="tw' + (done ? ' climbed' : '') + '" style="' + _twVars(TW_TIER[ASCENT_BANDS[curBandIdx].tier] || TW_TIER.E) + '">' +
+    _arSet('<div class="tw tw--forge' + (done ? ' climbed' : '') + '" style="' + _twVars(TW_TIER[ASCENT_BANDS[curBandIdx].tier] || TW_TIER.E) + '">' +
       '<div class="tw-bgfx"></div>' + _twHeaderHtml() +
       '<div class="tw-scroll" id="tw-scroll">' + hero + testBosses + '<div class="tw-bands">' + _twBandsHtml(st, curBandIdx) + '</div></div>' +
       '<div class="tw-rail">' + _twRailHtml(st, cur, done) + '</div></div>');

@@ -62,7 +62,7 @@ const stage = (page: Page) => sess(page, 'Arena._live.sess()._jugg.stage');
 test('W1428 — floor 103 waits for floor 102: the tower leads with 102 until it is beaten', async ({ page }) => {
   await boot(page, 101);
   await openTower(page);
-  await expect(page.locator(B + ' #tw-hero .tw-hl')).toContainText('BEYOND THE SUMMIT · FLOOR 102');
+  await expect(page.locator(B + ' #tw-hero .tw-hl')).toContainText('Beyond the Summit · Floor 102');
   const locked = await sess(page, 'JSON.stringify([Arena.floorInfo(103).locked, Arena.floorInfo(102).locked])');
   expect(JSON.parse(locked as string)).toEqual([true, false]);
 });
@@ -73,7 +73,7 @@ test('W1428 — floor 103: it rests while Dormant, breaks three seals in turn, a
   page.on('pageerror', (e) => errs.push(String(e)));
   await boot(page, 102);
   await openTower(page);
-  await expect(page.locator(B + ' #tw-hero .tw-hl')).toContainText('BEYOND THE SUMMIT · FLOOR 103');
+  await expect(page.locator(B + ' #tw-hero .tw-hl')).toContainText('Beyond the Summit · Floor 103');
   await expect(page.locator(B + ' #tw-hero .tw-fname')).toHaveText('The Eternal Juggernaut');
   await page.locator(B + ' #tw-hero [data-ar="fight"][data-floor="103"]').click();
   await expect(page.locator(B + ' .mx')).toContainText('Win: the title The King');   // W1429 · W1532 · W1535 renamed

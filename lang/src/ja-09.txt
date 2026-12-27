@@ -135,3 +135,11 @@
 ~{0} h last night. {1} is yours.|昨夜の睡眠{0}時間。{1}を討てます。
 ~{0} h last night. One tap takes both.|昨夜の睡眠{0}時間。1回のタップで両方受け取れます。
 ~{0} h last night. One tap takes all {1}.|昨夜の睡眠{0}時間。1回のタップで{1}件すべて受け取れます。
+~Odds|勝率
+~Tactician-class|戦術家級
+~Strategist-class|策略家級
+~Final boss|最終ボス
+~The climb resumes tomorrow|登頂は明日再開
+~Test build|テスト版
+~Fight any boss|どのボスとも戦える
+~Lives|ライフ

@@ -158,3 +158,11 @@
 ~{0} h last night. {1} is yours.|{0} Std. Schlaf letzte Nacht. In deiner Reichweite: {1}.
 ~{0} h last night. One tap takes both.|{0} Std. Schlaf letzte Nacht. Ein Tippen holt beide.
 ~{0} h last night. One tap takes all {1}.|{0} Std. Schlaf letzte Nacht. Ein Tippen holt alle {1}.
+~Odds|Chance
+~Tactician-class|Taktiker-Klasse
+~Strategist-class|Strategen-Klasse
+~Final boss|Endboss
+~The climb resumes tomorrow|Der Aufstieg geht morgen weiter
+~Test build|Testversion
+~Fight any boss|Jeden Boss bekämpfen
+~Lives|Leben

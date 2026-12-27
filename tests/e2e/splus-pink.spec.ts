@@ -74,8 +74,8 @@ test('W1351 — the tower: Beyond the Summit wears a pink S, like The Summit', a
   });
   const beyond = '#arena-body .tw-band--beyond .tw-bhead .tier';
   await expect(page.locator(beyond)).toHaveText('S');
-  expect(await colorOf(page, beyond)).toBe(PINK);
-  expect(await colorOf(page, '#arena-body .tw-band:not(.tw-band--beyond) .tw-bhead .tier')).toBe(PINK);   // The Summit's S
+  expect(await colorOf(page, beyond, 'background-image')).toContain('crest-s.webp');   // W1621 — the S gem (pink), its letter white
+  expect(await colorOf(page, '#arena-body .tw-band:not(.tw-band--beyond) .tw-bhead .tier', 'background-image')).toContain('crest-s.webp');   // The Summit's S
   await page.locator('#arena-body .tw-band--beyond').scrollIntoViewIfNeeded();
   await shot(page, 'splus-3-tower');
 });

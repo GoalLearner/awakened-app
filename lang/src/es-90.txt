@@ -93,3 +93,11 @@
 ~{0} h last night. {1} is yours.|{0} h de sueño anoche. A tu alcance: {1}.
 ~{0} h last night. One tap takes both.|{0} h de sueño anoche. Un toque toma las dos.
 ~{0} h last night. One tap takes all {1}.|{0} h de sueño anoche. Un toque toma las {1}.
+~Odds|Probabilidad
+~Tactician-class|clase Táctico
+~Strategist-class|clase Estratega
+~Final boss|Jefe final
+~The climb resumes tomorrow|El ascenso continúa mañana
+~Test build|Versión de prueba
+~Fight any boss|Lucha contra cualquier jefe
+~Lives|Vidas

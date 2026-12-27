@@ -56,9 +56,9 @@ test('W1344 — floor 101: two monsters, tap to target, the survivor is ENRAGED,
     (document.getElementById('sc-arena-btn') as HTMLElement).click();
   });
   // the tower, past the summit: floor 101 leads, the Hall is one tap under it
-  await expect(page.locator(B + ' #tw-hero.duo .tw-hl')).toContainText('BEYOND THE SUMMIT · FLOOR 101');
+  await expect(page.locator(B + ' #tw-hero.duo .tw-hl')).toContainText('Beyond the Summit · Floor 101');
   await expect(page.locator(B + ' #tw-hero .tw-fname')).toHaveText('The Two Claimants');
-  await expect(page.locator(B + ' [data-ar="hall"]')).toHaveText(/ENTER THE HALL/);
+  await expect(page.locator(B + ' [data-ar="hall"]')).toHaveText(/Enter the Hall/);
   await page.locator(B + ' #tw-hero [data-ar="fight"][data-floor="101"]').click();
   await expect(page.locator(B + ' .mx-fight')).toContainText('CHALLENGE BOTH');
   await expect(page.locator(B + ' .mx')).toContainText('Win: the title DEITY')   // W1535 renamed;

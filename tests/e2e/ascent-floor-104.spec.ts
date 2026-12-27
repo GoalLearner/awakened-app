@@ -131,7 +131,7 @@ const assertPaused = async (page: Page) => {
 test('W1525 — floor 104 waits for floor 103: the tower leads with 103 until it is beaten', async ({ page }) => {
   await boot(page, 102);
   await openTower(page);
-  await expect(page.locator(B + ' #tw-hero .tw-hl')).toContainText('BEYOND THE SUMMIT · FLOOR 103');
+  await expect(page.locator(B + ' #tw-hero .tw-hl')).toContainText('Beyond the Summit · Floor 103');
   const locked = await sess(page, 'JSON.stringify([Arena.floorInfo(104).locked, Arena.floorInfo(103).locked, Arena.floorInfo(104).isAlch])');
   expect(JSON.parse(locked as string)).toEqual([true, false, true]);
 });
@@ -143,7 +143,7 @@ test('W1525 · W1526 — floor 104: three acts, his script one box at a time, th
   page.on('pageerror', (e) => errs.push(String(e)));
   await boot(page, 103);
   await openTower(page);
-  await expect(page.locator(B + ' #tw-hero .tw-hl')).toContainText('BEYOND THE SUMMIT · FLOOR 104');
+  await expect(page.locator(B + ' #tw-hero .tw-hl')).toContainText('Beyond the Summit · Floor 104');
   await expect(page.locator(B + ' #tw-hero .tw-fname')).toHaveText('The Alchemist');
   await page.locator(B + ' #tw-hero [data-ar="fight"][data-floor="104"]').click();
   await expect(page.locator(B + ' .mx-ribbon')).toHaveText('FLOOR 104 · THREE VIALS');

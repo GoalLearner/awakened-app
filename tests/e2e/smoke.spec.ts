@@ -10954,15 +10954,15 @@ test.describe('CC · The Shadow Army drops like a pet (W1035 · W1047)', () => {
     // mid-climb, floor 47: the hero, the Gilded Tier open, six of ten behind, 46 cells lit and one gold
     await arena({});
     const T = '#arena-body .tw';
-    await expect(page.locator(T + ' .tw-hl')).toHaveText(/FLOOR 47.*THE GILDED TIER/);
-    await expect(page.locator(T + ' .tw-fight')).toHaveText(/FIGHT/);
+    await expect(page.locator(T + ' .tw-hl')).toHaveText(/Floor 47.*The Gilded Tier/);
+    await expect(page.locator(T + ' .tw-fight')).toHaveText(/Fight/);
     await expect(page.locator(T + ' .tw-rb .c')).toHaveCount(100);
     await expect(page.locator(T + ' .tw-rb .c.on')).toHaveCount(46);
     await expect(page.locator(T + ' .tw-rb .c.now')).toHaveCount(1);
     await expect(page.locator('#tw-rail-num')).toHaveText('47');
     await expect(page.locator(T + ' .tw-band')).toHaveCount(5);
     await expect(page.locator(T + ' .tw-band.open')).toHaveCount(1);
-    await expect(page.locator(T + ' .tw-band.cur.open .bm')).toHaveText(/6 OF 10/);
+    await expect(page.locator(T + ' .tw-band.cur.open .bm')).toHaveText(/6 of 10/);
     await expect(page.locator(T + ' .tw-band.cur [data-ar="rematch"]')).toHaveCount(6);
     // a band on the rail opens its tile; a tile's head folds it again
     await page.evaluate(() => (document.querySelector('#arena-body .tw-rb[data-b="1"]') as HTMLElement).click());
@@ -10986,7 +10986,7 @@ test.describe('CC · The Shadow Army drops like a pet (W1035 · W1047)', () => {
     const day = await page.evaluate(() => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); });
     await arena({ dailyLosses: 2, dailyDate: day });
     await expect(page.locator(T + ' .tw-fight')).toBeEnabled();
-    await expect(page.locator(T + ' .tw-fight')).not.toHaveText(/RESUMES TOMORROW/);
+    await expect(page.locator(T + ' .tw-fight')).not.toHaveText(/resumes tomorrow/);
     await expect(page.locator(T + ' .tw-lives .inf')).toHaveText('∞');
     await expect(page.locator(T + ' .tw-lives .prem')).toHaveCount(0);
     await expect(page.locator(T + ' [data-ar="rematch"]')).toHaveCount(46);
@@ -10997,7 +10997,7 @@ test.describe('CC · The Shadow Army drops like a pet (W1035 · W1047)', () => {
     await expect(page.locator(T + ' .tw-rb .c.on')).toHaveCount(0);
     await arena({ currentFloor: 100, highestCleared: 100 });
     await expect(page.locator(T)).toHaveClass(/climbed/);
-    await expect(page.locator(T + ' [data-ar="hall"]')).toHaveText(/ENTER THE HALL/);
+    await expect(page.locator(T + ' [data-ar="hall"]')).toHaveText(/Enter the Hall/);
     await expect(page.locator(T + ' .tw-rb .c.on')).toHaveCount(100);
   });
 
@@ -11021,7 +11021,7 @@ test.describe('CC · The Shadow Army drops like a pet (W1035 · W1047)', () => {
     await page.evaluate(() => { const bc = JSON.parse(localStorage.getItem('hb_board_cache_v1') || '{}'); bc.me = Object.assign({}, bc.me || {}, { role: 'owner' }); localStorage.setItem('hb_board_cache_v1', JSON.stringify(bc)); });
     await page.evaluate(() => (window as any).__openMaxBuildTest());
     const T = '#arena-body .tw';
-    await expect(page.locator(T + ' .tw-chip.test')).toHaveText(/TEST BUILD/, { timeout: 4000 });
+    await expect(page.locator(T + ' .tw-chip.test')).toHaveText(/Test build/, { timeout: 4000 });
     const power = parseInt(((await page.locator(T + ' .tw-power .num').textContent()) || '').replace(/[^0-9]/g, ''), 10);
     expect(power).toBeGreaterThan(5500);                                   // every stat 20, the best relic in every slot
     await page.evaluate(() => (document.querySelector('#arena-body [data-ar="fight"]') as HTMLElement).click());
