@@ -156,3 +156,14 @@
 ~1% · this week|1% · 今週
 ~{0} min left|残り{0}分
 ~No relics|遺物なし
+~Max rank reached|最高ランク到達
+~Last 7 days|この7日間
+~A day|1日あたり
+~Kill earns|撃破報酬
+~Engage cost|参加費
+~View transactions|取引履歴を見る
+~Account|アカウント
+~Sound|サウンド
+~Help & About|ヘルプと情報
+~Legal|法的情報
+~1-day streak|1日連続

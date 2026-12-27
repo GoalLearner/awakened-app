@@ -179,3 +179,14 @@
 ~1% · this week|1 % · diese Woche
 ~{0} min left|noch {0} Min.
 ~No relics|Keine Relikte
+~Max rank reached|Höchster Rang erreicht
+~Last 7 days|Letzte 7 Tage
+~A day|Am Tag
+~Kill earns|Sieg bringt
+~Engage cost|Jagd kostet
+~View transactions|Bewegungen ansehen
+~Account|Konto
+~Sound|Ton
+~Help & About|Hilfe und Infos
+~Legal|Rechtliches
+~1-day streak|1 Tag in Serie

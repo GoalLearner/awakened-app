@@ -175,3 +175,14 @@
 ~1% · this week|1 % · cette semaine
 ~{0} min left|{0} min restantes
 ~No relics|Aucune relique
+~Max rank reached|Rang max atteint
+~Last 7 days|7 derniers jours
+~A day|Par jour
+~Kill earns|Victoire
+~Engage cost|Coût de la chasse
+~View transactions|Voir les mouvements
+~Account|Compte
+~Sound|Son
+~Help & About|Aide et à propos
+~Legal|Mentions légales
+~1-day streak|Série de 1 jour

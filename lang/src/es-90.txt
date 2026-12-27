@@ -114,3 +114,14 @@
 ~1% · this week|1% · esta semana
 ~{0} min left|quedan {0} min
 ~No relics|Sin reliquias
+~Max rank reached|Rango máximo alcanzado
+~Last 7 days|Últimos 7 días
+~A day|Al día
+~Kill earns|La victoria da
+~Engage cost|Entrada
+~View transactions|Ver movimientos
+~Account|Cuenta
+~Sound|Sonido
+~Help & About|Ayuda e información
+~Legal|Legal
+~1-day streak|Racha de 1 día

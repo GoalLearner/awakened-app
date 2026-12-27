@@ -7327,7 +7327,7 @@ test.describe('BG · Today’s Briefing v2 (W978)', () => {
     await page.waitForTimeout(1600);
     const v = await view(page);
     expect(v.shown).toBe(true);
-    expect(v.date).toMatch(/^(SUN|MON|TUE|WED|THU|FRI|SAT) · [A-Z]{3} \d{1,2}$/);
+    expect(v.date).toMatch(/^(Sun|Mon|Tue|Wed|Thu|Fri|Sat) · [A-Z][a-z]{2} \d{1,2}$/);
     expect(v.day).toMatch(/^Day \d+$/);
     expect(v.streak).toBe('2-day streak');
     await expect(page.locator('#tb-root .tb-wk')).toBeVisible();                 // W1014 — the owner preview always carries the Monday recap

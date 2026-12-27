@@ -1,6 +1,6 @@
 // ─────────────────────────────────────────────────────────────
 // INCREMENT THIS VERSION NUMBER WITH EVERY NETLIFY DEPLOYMENT
-const CACHE_VERSION = 'v7.201';
+const CACHE_VERSION = 'v7.202';
 // ─────────────────────────────────────────────────────────────
 
 const CACHE_NAME = 'awakened-cache-' + CACHE_VERSION;
@@ -235,6 +235,7 @@ const PRECACHE_ASSETS = [
   '/assets/forge/frame-bronze.webp',
   '/assets/forge/frame-gold.webp',
   '/assets/forge/raid-god.webp',
+  '/assets/forge/rank-crown.webp','/assets/forge/rank-xtal.webp','/assets/forge/soul-altar.webp','/assets/forge/soul-stall.webp','/assets/forge/set-icons.webp','/assets/forge/tb-seal.webp','/assets/forge/tb-lantern.webp','/assets/forge/tb-quill.webp',
   '/assets/forge/frame-iron.webp',
   '/assets/forge/frame-silver.webp',
   '/assets/forge/frame-you.webp',

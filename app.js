@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.12';   // W1605: above build 814 (labelled 4.0.12) in TestFlight; 4.0.11 was never released
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.12-w1627';   // 4.0.11
+  const APP_BUILD_TAG = '4.0.12-w1629';   // 4.0.11
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -55528,7 +55528,7 @@
 
     const tonextEl = document.getElementById('rp-tonext');
     if (isMax) {
-      tonextEl.textContent = 'MAX RANK reached 👑';
+      tonextEl.textContent = 'Max rank reached';
     } else {
       const nextRank = RANKS[rankIdx + 1];
       tonextEl.textContent = toNext.toLocaleString() + ' XP to ' + (nextRank ? nextRank.id : 'next') + ' Rank';
@@ -55549,10 +55549,11 @@
     }
     if (ladderEl) {
       if (divInfo.isMax || !Array.isArray(divInfo.divisions) || divInfo.divisions.length === 0) {
-        ladderEl.classList.add('hidden');
-        ladderEl.innerHTML = '';
+        // W1629 — at the top there are no divisions left to climb: the whole climb shows instead, E to S+
+        ladderEl.classList.remove('hidden'); ladderEl.classList.add('rp-climb');
+        ladderEl.innerHTML = RANKS.map(function (r) { return '<i data-rank="' + esc(r.id) + '"' + (r.id === rank.id ? ' class="on"' : '') + '>' + esc(r.id) + '</i>'; }).join('');
       } else {
-        ladderEl.classList.remove('hidden');
+        ladderEl.classList.remove('hidden', 'rp-climb');
         const nodes = divInfo.divisions.map(d => {
           const cls = 'rp-ladder-node rp-ladder-node--' + d.kind + ' rp-ladder-node--' + d.state;
           return '<span class="' + cls + '" data-rank="' + esc(divInfo.majorRank) + '">' + esc(d.label) + '</span>';
@@ -55564,7 +55565,7 @@
     }
 
     const avgEl = document.getElementById('rp-avg');
-    avgEl.innerHTML = 'Last 7 days: <strong>' + sevenDayXP.toLocaleString() + ' XP</strong> · ~' + dailyAvg + '/day';
+    avgEl.innerHTML = '<div><b>' + sevenDayXP.toLocaleString() + ' XP</b><span>Last 7 days</span></div><div><b>~' + dailyAvg.toLocaleString() + ' XP</b><span>A day</span></div>';
 
     const etaEl = document.getElementById('rp-eta');
     if (!isMax && dailyAvg > 0) {
@@ -82099,7 +82100,7 @@
     let board = { id: '', title: '', date: '', isNew: false }; try { board = _tb4Board(); } catch (_) {}
     let recap = null; try { recap = _tbRecap(); } catch (e) { _logSwallow('tb:recap', e); }   // W1014 — the Monday recap
     return {
-      date: ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'][dt.getDay()] + ' · ' + ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'][dt.getMonth()] + ' ' + dt.getDate(),
+      date: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][dt.getDay()] + ' · ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][dt.getMonth()] + ' ' + dt.getDate(),
       day: dayN != null ? dayN : 1,
       streak: _tbStreak(),
       vows: todays.length, xp: xp,
@@ -82426,7 +82427,8 @@
     const T = { steps: ['Steps', '', _MU_IC.feet], flights: ['Flights climbed', 'Flights', _MU_IC.stairs], kcal: ['Active calories', 'Calories', _TB_FLAME], sleep: ['Sleep', '', _MU_IC.moon] };
     const when = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][dt.getDay()] + ' · ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][dt.getMonth()] + ' ' + dt.getDate();
     return '<div class="tb-ydh"><span>Yesterday’s stats</span><em>' + when + '</em></div><div class="tb-ydg">' + y.cells.map(function (c) {
-      const val = c.k === 'sleep' ? '<b>' + Math.floor(c.v / 60) + '<i>h</i>' + String(c.v % 60).padStart(2, '0') + '<i>m</i></b>' : '<b data-tb4-count="' + c.v + '" data-cd="120">' + _wgmFmtN(c.v) + '</b>';
+      const lg = (window.AWLang && AWLang.lang) || 'en', hm = lg === 'ja' ? ['時間', '分'] : ['h', lg === 'en' ? 'm' : 'min'];
+      const val = c.k === 'sleep' ? '<b>' + Math.floor(c.v / 60) + '<i>' + hm[0] + '</i>' + String(c.v % 60).padStart(2, '0') + '<i>' + hm[1] + '</i></b>' : '<b data-tb4-count="' + c.v + '" data-cd="120">' + _wgmFmtN(c.v) + '</b>';
       return '<div class="tb-ydc ' + c.k + '"><span class="tb-ydl">' + T[c.k][2] + (T[c.k][1] ? '<span class="tb-ydf">' + T[c.k][0] + '</span><span class="tb-yds">' + T[c.k][1] + '</span>' : '<span>' + T[c.k][0] + '</span>') + '</span>' + val + '</div>';
     }).join('') + '</div>';
   }

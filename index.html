@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-title" content="Awakened">
   <meta name="theme-color" content="#0a0a0a">
   <!-- W1588 — the hunter's language. First, so the page is never seen in the wrong one. -->
-  <script src="lang/lang.js?v=22"></script>
+  <script src="lang/lang.js?v=23"></script>
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="icon-192.png">
   <title data-own>Awakened</title>
@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=JetBrains+Mono:wght@400;500;700;800&family=Grenze+Gotisch:wght@400..900&family=Chakra+Petch:wght@500;600;700&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Sofia+Sans:wght@400;500;600;700;800&family=Sofia+Sans+Condensed:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=1015">
+  <link rel="stylesheet" href="styles.css?v=1016">
   <!-- Preload tab-bar icons so they render instantly on first paint
        instead of pop-in. Above the fold, always visible — eager load. -->
   <link rel="preload" as="image" href="assets/tab-icons/tab-status.png">
@@ -1673,7 +1673,7 @@
     <div class="souls-info-body-scroll">
       <div class="souls-info-header">
         <img class="souls-info-icon" src="assets/icons/souls-icon.png" alt="" draggable="false" loading="lazy" decoding="async">
-        <h2 id="souls-info-title" class="souls-info-title">SOULS</h2>
+        <h2 id="souls-info-title" class="souls-info-title">Souls</h2>
       </div>
 
       <!-- W334 — ClaudeDesign "Souls Sheet" redesign: one rank-keyed economy
@@ -1695,9 +1695,9 @@
         <div class="souls-econ">
           <div class="souls-econ-takeaway" id="souls-econ-takeaway"></div>
           <div class="souls-econ-head">
-            <span>RANK</span>
-            <span class="souls-econ-h-earn">KILL EARNS</span>
-            <span class="souls-econ-h-cost">ENGAGE COST</span>
+            <span>Rank</span>
+            <span class="souls-econ-h-earn">Kill earns</span>
+            <span class="souls-econ-h-cost">Engage cost</span>
           </div>
           <div id="souls-econ-rows"></div>
         </div>
@@ -1726,7 +1726,7 @@
         </div>
       </div>
 
-      <button id="souls-info-ledger-btn" class="souls-info-ledger-btn" type="button">VIEW TRANSACTIONS</button>
+      <button id="souls-info-ledger-btn" class="souls-info-ledger-btn" type="button">View transactions</button>
     </div>
   </div>
 
@@ -2877,7 +2877,7 @@
   <script src="lib/rewardRive.js?v=14"></script>
   <script src="lib/battleCamera.js?v=1"></script>
   <script src="lib/battle3d.js?v=1"></script>
-  <script src="app.js?v=1998"></script>
+  <script src="app.js?v=1999"></script>
 
   <!-- Schedule picker sheet -->
   <div id="sched-overlay" class="sched-overlay hidden"></div>
@@ -3142,7 +3142,7 @@
            backup surface (local file backup retired in 1z.229). -->
       <div class="settings-collapsible">
         <button id="settings-account-toggle" class="settings-collapsible-toggle" type="button" aria-expanded="false" data-collapsible="account">
-          <span class="settings-collapsible-lbl">ACCOUNT</span>
+          <span class="settings-collapsible-lbl">Account</span>
           <span id="settings-account-summary" class="settings-collapsible-summary">Signed out</span>
           <span class="settings-collapsible-chevron">›</span>
         </button>
@@ -3201,7 +3201,7 @@
            and Voice Preview cards retired in 1z.229. -->
       <div class="settings-collapsible">
         <button id="settings-rem-section-toggle" class="settings-collapsible-toggle" type="button" aria-expanded="false" data-collapsible="reminders">
-          <span class="settings-collapsible-lbl">NOTIFICATIONS</span>
+          <span class="settings-collapsible-lbl">Notifications</span>
           <span id="settings-rem-section-summary" class="settings-collapsible-summary">0 active</span>
           <span class="settings-collapsible-chevron">›</span>
         </button>
@@ -3289,7 +3289,7 @@
       <!-- APPLE HEALTH — collapsible -->
       <div class="settings-collapsible">
         <button id="settings-health-toggle" class="settings-collapsible-toggle" type="button" aria-expanded="false" data-collapsible="health">
-          <span class="settings-collapsible-lbl">APPLE HEALTH</span>
+          <span class="settings-collapsible-lbl">Apple Health</span>
           <span id="settings-health-summary" class="settings-collapsible-summary">Not connected</span>
           <span class="settings-collapsible-chevron">›</span>
         </button>
@@ -3354,7 +3354,7 @@
       </div>
       <div class="settings-collapsible">
         <button id="settings-sound-toggle" class="settings-collapsible-toggle" type="button" aria-expanded="false" data-collapsible="sound">
-          <span class="settings-collapsible-lbl">SOUND</span>
+          <span class="settings-collapsible-lbl">Sound</span>
           <span class="settings-collapsible-summary"></span>
           <span class="settings-collapsible-chevron">›</span>
         </button>
@@ -3406,7 +3406,7 @@
            removal dropped "What's Coming" — its PvP tease is old news) -->
       <div class="settings-collapsible">
         <button id="settings-help-toggle" class="settings-collapsible-toggle" type="button" aria-expanded="false" data-collapsible="help">
-          <span class="settings-collapsible-lbl">HELP &amp; ABOUT</span>
+          <span class="settings-collapsible-lbl">Help &amp; About</span>
           <span class="settings-collapsible-summary" id="settings-ver-summary">v—</span>
           <span class="settings-collapsible-chevron">›</span>
         </button>
@@ -3586,7 +3586,7 @@
       <!-- W907 — COMMUNITY (the board): blocked hunters + the rules -->
       <div class="settings-collapsible">
         <button id="settings-board-toggle" class="settings-collapsible-toggle" type="button" aria-expanded="false" data-collapsible="board">
-          <span class="settings-collapsible-lbl">COMMUNITY</span>
+          <span class="settings-collapsible-lbl">Community</span>
           <span id="settings-board-summary" class="settings-collapsible-summary"></span>
           <span class="settings-collapsible-chevron">›</span>
         </button>
@@ -3602,7 +3602,7 @@
       <!-- LEGAL — collapsible (end-of-list per convention) -->
       <div class="settings-collapsible">
         <button id="settings-legal-toggle" class="settings-collapsible-toggle" type="button" aria-expanded="false" data-collapsible="legal">
-          <span class="settings-collapsible-lbl">LEGAL</span>
+          <span class="settings-collapsible-lbl">Legal</span>
           <span class="settings-collapsible-summary"></span>
           <span class="settings-collapsible-chevron">›</span>
         </button>
