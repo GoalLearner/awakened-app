@@ -194,3 +194,17 @@
 ~Streak ended|連続終了
 ~From January 1, walk 8,000 steps every day and climb a new board. Miss a day and your row gets a skull until you beat your old streak.|1月1日から毎日8,000歩で新しいランキングに挑戦。1日逃すとドクロが付き、前の連続記録を超えるまで消えない。
 ~TAP TO REVEAL|タップして開封
+~Boots of the Sixty-Day March|六十日行軍のブーツ
+~of the Sixty-Day March|六十日行軍の
+~Sixty days on the road. Not one missed.|六十日の道のり。一日も欠かさず。
+~Walk 8,000 steps a day, 60 days in a row|1日8,000歩を60日連続で歩く
+~Walk 8,000 steps a day, 60 days in a row. Can’t be bought or sold.|1日8,000歩を60日連続で歩く。売買はできません。
+~60 days of 8,000 steps|8,000歩を60日
+~8,000 steps a day, 60 days in a row|1日8,000歩、60日連続
+~8,000 STEPS A DAY|1日8,000歩
+~60 DAYS IN A ROW|60日連続
+~8K STREAK|8千歩連続
+~The march is yours.|この行軍はお前のものだ。
+~Yours to keep, even when the streak ends.|連続が途切れても、ずっとあなたのもの。
+~{0} / {1} days|{0} / {1}日
+~Walk 8,000 steps a day for 60 days in a row and earn a Mega-Rare pair of boots. Nobody can buy them.|1日8,000歩を60日連続で歩くと、メガレアのブーツが手に入ります。買うことはできません。

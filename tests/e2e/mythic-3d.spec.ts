@@ -13,7 +13,7 @@ import * as fs from 'fs';
 import * as path from 'path';
 import { test, expect, Page } from '@playwright/test';
 
-const MYTHICS = ['nightfall_blade', 'reverie_staff', 'vigil_bow', 'signet_of_the_second_awakened', 'gatewarden_helm'];
+const MYTHICS = ['nightfall_blade', 'reverie_staff', 'vigil_bow', 'signet_of_the_second_awakened', 'gatewarden_helm', 'boots_of_the_sixty_day_march'];
 
 async function boot(page: Page, cleared: number) {
   await page.addInitScript((c: number) => {
@@ -58,7 +58,7 @@ test.describe('W1471 — the mythics in 3D', () => {
       else await expect(t.locator('.archive-mystery-name')).not.toBeEmpty();
     }
     const sec = page.locator('#pokedex-sections .pokedex-section--mythic');
-    await expect(sec.locator('.pokedex-section-count')).toHaveText('0 / 5');
+    await expect(sec.locator('.pokedex-section-count')).toHaveText('0 / 6');
     await expect(sec.locator('.market-trade:not([disabled])')).toHaveCount(0);   // nothing to buy, sell or equip
     await expect(sec.locator('.pokedex-card--equipped')).toHaveCount(0);
     await expect(page.locator('#pokedex-sections .pokedex-section--ultra_rare .archive-mystery-mark').first()).toHaveText('?');

@@ -41693,6 +41693,10 @@ html.v4 #lb-rank-sheet .lb-rank-list{margin:9px -12px 0;padding:3px 12px 18px}
 .sk8-rule{display:flex;align-items:center;gap:12px;min-height:50px;padding:2px 8px;border:solid;border-width:9px 11px;border-image:url(assets/forge/long.webp) 32 40 fill/9px 11px stretch}
 .sk8-rule .sk8-skull{flex:none;width:28px;height:33px}.sk8-rule p{margin:0;font:500 15px/20px var(--fg-s);color:#d3cbbb}
 /* the table: Rank, Name, Days, Steps */
+/* W1634 — the 60-day boots over the 8K Streak board */
+.sk8-prize{width:100%;box-sizing:border-box;gap:12px;margin:0 0 10px;padding:4px 7px 5px;background:none;text-align:left;color:inherit;-webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent}.sk8-prize:active{opacity:.82}
+.sk8-prize img{flex:none;width:66px;height:66px;object-fit:cover;box-sizing:border-box;border:1.5px solid #c9862f;border-radius:6px;background:#000}.sk8-pt{flex:1;min-width:0}.sk8-pt b{display:block;font:700 16px/20px var(--fg-c);color:#f3c765}
+.sk8-prize .sk8-bar{display:block;margin-top:5px}.sk8-prize .sk8-bar i{background:linear-gradient(#ffe7a3,#eab54e 45%,#8a5a12)}
 .sk8-tb{border:solid;border-width:13px 14px;border-image:url(assets/forge/big.webp) 40 44 fill/14px 15px stretch}
 .sk8-r{display:grid;grid-template-columns:34px minmax(0,1fr) 22px 40px 84px;align-items:center;height:38px;font:600 16px/20px var(--fg-s);color:#fff;font-variant-numeric:tabular-nums;border-top:1px solid rgba(141,122,85,.22);-webkit-tap-highlight-color:transparent}
 .sk8-r:active{opacity:.82}
@@ -41707,5 +41711,5 @@ html.v4 #lb-rank-sheet .sk8-n .lb-crest-frame{flex:none;width:28px;height:28px;m
 .sk8-r.is-dead>:not(.sk8-n),.sk8-r.is-dead .sk8-nm{text-decoration:line-through;text-decoration-thickness:1.5px;text-decoration-color:#b9ab8d}
 html.v4 #lb-rank-sheet .sk8-r.is-dead .lb-crest-frame{filter:grayscale(1) brightness(.62)}
 .sk8-r.is-me{margin:0 -5px;padding:0 5px;background:linear-gradient(90deg,rgba(234,181,78,.24),rgba(234,181,78,.07));color:#f3c765}.sk8-r.is-me.is-dead{color:#c9a765}
-@media (max-width:389px){html.v4 #lb-rank-sheet .lb-rank-tabs{gap:15px}.sk8-ring{width:60px;height:60px}.sk8-r{grid-template-columns:30px minmax(0,1fr) 20px 38px 76px}.sk8-r>:nth-child(5){font-size:14px}html.v4 #lb-rank-sheet :is(.lb-rank-row--hof,.lb-rank-row--club-100k) .lb-rank-value{font-size:16px}html.v4 #lb-rank-sheet .lb-rank-row__weeks{font-size:12.5px}}
+@media (max-width:389px){html.v4 #lb-rank-sheet .lb-rank-tabs{gap:15px}.sk8-prize img{width:58px;height:58px}.sk8-pt b{font-size:14px;letter-spacing:-.2px}.sk8-ring{width:60px;height:60px}.sk8-r{grid-template-columns:30px minmax(0,1fr) 20px 38px 76px}.sk8-r>:nth-child(5){font-size:14px}html.v4 #lb-rank-sheet :is(.lb-rank-row--hof,.lb-rank-row--club-100k) .lb-rank-value{font-size:16px}html.v4 #lb-rank-sheet .lb-rank-row__weeks{font-size:12.5px}}
 @media (max-height:700px){.sk8-wk{display:none}}

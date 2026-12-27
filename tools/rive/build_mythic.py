@@ -29,6 +29,7 @@ TINT = {
     'vigil_bow': ('FF6F9BFF', 'FFE2ECFF'),
     'signet_of_the_second_awakened': ('FFF5B842', 'FFFFF1C4'),
     'gatewarden_helm': ('FFFF4A3D', 'FFFFD9D2'),
+    'boots_of_the_sixty_day_march': ('FFFFA62E', 'FFFFE9B0'),
 }
 AURA_IDS = tuple('mythic_aura_' + k for k in TINT)
 IDS = AURA_IDS + ('mythic_seal',)

@@ -152,3 +152,17 @@
 ~Streak ended|Racha terminada
 ~From January 1, walk 8,000 steps every day and climb a new board. Miss a day and your row gets a skull until you beat your old streak.|Desde el 1 de enero, camina 8,000 pasos cada día y sube en una tabla nueva. Si fallas un día, tu fila lleva una calavera hasta que superes tu racha anterior.
 ~TAP TO REVEAL|TOCA PARA REVELAR
+~Boots of the Sixty-Day March|Botas de la Marcha de Sesenta Días
+~of the Sixty-Day March|de la Marcha de Sesenta Días
+~Sixty days on the road. Not one missed.|Sesenta días en el camino. Ni uno perdido.
+~Walk 8,000 steps a day, 60 days in a row|Camina 8000 pasos al día, 60 días seguidos
+~Walk 8,000 steps a day, 60 days in a row. Can’t be bought or sold.|Camina 8000 pasos al día, 60 días seguidos. No se puede comprar ni vender.
+~60 days of 8,000 steps|60 días de 8000 pasos
+~8,000 steps a day, 60 days in a row|8000 pasos al día, 60 días seguidos
+~8,000 STEPS A DAY|8000 PASOS AL DÍA
+~60 DAYS IN A ROW|60 DÍAS SEGUIDOS
+~8K STREAK|RACHA 8K
+~The march is yours.|La marcha es tuya.
+~Yours to keep, even when the streak ends.|Son tuyas, aunque termine la racha.
+~{0} / {1} days|{0} / {1} días
+~Walk 8,000 steps a day for 60 days in a row and earn a Mega-Rare pair of boots. Nobody can buy them.|Camina 8000 pasos al día durante 60 días seguidos y gana unas botas megarraras. Nadie puede comprarlas.

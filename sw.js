@@ -583,6 +583,7 @@ const PRECACHE_ASSETS = [
   '/assets/items/anvilrest-cuirass.webp',
   '/assets/items/ascent-worn-cloak.webp',
   '/assets/items/band-of-the-roadkeeper.webp',
+  '/assets/items/boots_of_the_sixty_day_march.webp',
   '/assets/items/bothsight_longbow.webp',
   '/assets/items/charm-of-the-emberkeeper.webp',
   '/assets/items/coursing_houndcall.webp',

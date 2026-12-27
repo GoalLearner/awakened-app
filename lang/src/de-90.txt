@@ -217,3 +217,17 @@
 ~Streak ended|Serie beendet
 ~From January 1, walk 8,000 steps every day and climb a new board. Miss a day and your row gets a skull until you beat your old streak.|Geh ab dem 1. Januar jeden Tag 8.000 Schritte und steig auf einer neuen Tafel auf. Verpasst du einen Tag, bekommt deine Zeile einen Schädel, bis du deine alte Serie schlägst.
 ~TAP TO REVEAL|TIPPE ZUM ENTHÜLLEN
+~Boots of the Sixty-Day March|Stiefel des Sechzig-Tage-Marsches
+~of the Sixty-Day March|des Sechzig-Tage-Marsches
+~Sixty days on the road. Not one missed.|Sechzig Tage unterwegs. Keinen einzigen verpasst.
+~Walk 8,000 steps a day, 60 days in a row|Geh 60 Tage in Folge je 8.000 Schritte
+~Walk 8,000 steps a day, 60 days in a row. Can’t be bought or sold.|Geh 60 Tage in Folge je 8.000 Schritte. Kann nicht gekauft oder verkauft werden.
+~60 days of 8,000 steps|60 Tage mit 8.000 Schritten
+~8,000 steps a day, 60 days in a row|8.000 Schritte am Tag, 60 Tage in Folge
+~8,000 STEPS A DAY|8.000 SCHRITTE AM TAG
+~60 DAYS IN A ROW|60 TAGE IN FOLGE
+~8K STREAK|8K-SERIE
+~The march is yours.|Der Marsch gehört dir.
+~Yours to keep, even when the streak ends.|Sie gehören dir, auch wenn die Serie endet.
+~{0} / {1} days|{0} / {1} Tage
+~Walk 8,000 steps a day for 60 days in a row and earn a Mega-Rare pair of boots. Nobody can buy them.|Geh 60 Tage in Folge je 8.000 Schritte und verdiene dir ein megaseltenes Paar Stiefel. Niemand kann sie kaufen.

@@ -46,7 +46,7 @@ async function open(page: Page, at: string, daily: Record<string, number>, tab =
 test('before January 1: the countdown and the one rule, nothing sent', async ({ page }) => {
   await open(page, '2026-12-30T14:00:00', { '2026-12-30': 9000 });
   await expect(page.locator('#lb-sk8 h3')).toHaveText('Starts in 2 days');
-  await expect(page.locator('.sk8-rule')).toContainText('Miss one day and your streak ends');
+  await expect(page.locator('.sk8-rule:not(.sk8-prize)')).toContainText('Miss one day and your streak ends');
   await expect(page.locator('.sk8-r')).toHaveCount(0);
   expect(await page.evaluate(() => (window as any).__sent.length)).toBe(0);
 });
@@ -55,8 +55,8 @@ test('a run going: today under 8,000 does not break it, and the days are sent to
   await open(page, '2027-01-04T14:00:00', { '2026-12-31': 20000, ...days([8000, 9000, 12000, 5120]) });
   await expect(page.locator('#lb-sk8 h3')).toHaveText('3 days in a row');
   await expect(page.locator('#lb-sk8 .sk8-t p')).toContainText('Still alive');
-  await expect(page.locator('.sk8-ln')).toContainText('5,120 / 8,000');
-  await expect(page.locator('.sk8-ln')).toContainText('2,880 to go');
+  await expect(page.locator('#lb-sk8 .sk8-ln')).toContainText('5,120 / 8,000');
+  await expect(page.locator('#lb-sk8 .sk8-ln')).toContainText('2,880 to go');
   await expect(page.locator('.sk8-r:not(.sk8-h)')).toHaveCount(43);
   const last = await page.evaluate(() => (window as any).__sent.slice(-1)[0]);
   expect(last).toEqual(['2027-01-04', days([8000, 9000, 12000, 5120])]);   // this year only
@@ -81,7 +81,7 @@ test('the server remembers more than a new phone does', async ({ page }) => {
   await open(page, '2027-02-11T14:00:00', { '2027-02-11': 8100 }, 'streak-8k', { me: { rank: 7, days: 42, steps: 400000, current: 42, alive: true } });
   await expect(page.locator('#lb-sk8 h3')).toHaveText('42 days in a row');
   await expect(page.locator('#lb-sk8 .sk8-t p')).toContainText('#7 in 2027');
-  await expect(page.locator('.sk8-ln')).toContainText('Done today');
+  await expect(page.locator('#lb-sk8 .sk8-ln')).toContainText('Done today');
 });
 
 test('a row opens that hunter\'s card, and the streak card leaves with its tab', async ({ page }) => {
@@ -127,3 +127,51 @@ for (const [w, h] of [[430, 932], [375, 667]]) {
     expect(mu).toBe('none');   // Team Battles
   });
 }
+
+// W1634 — owner 2026-12-27: "The reward for 60-day streak if 8,000 steps will be a mega rare item ... boots"
+const BOOTS = 'boots_of_the_sixty_day_march';
+const count = (page: Page) => page.evaluate((id) => (((window as any).Drops.state.cards[id] || {}).count || 0), BOOTS);
+
+test('the boots over the board: how far the run going now is, and a tap turns them', async ({ page }) => {
+  await open(page, '2027-01-04T14:00:00', days([8000, 9000, 12000, 5120]));
+  const strip = page.locator('.sk8-prize');
+  await expect(strip).toHaveCount(1);
+  await expect(strip).toContainText('Boots of the Sixty-Day March');
+  await expect(strip).toContainText('3 / 60 days');
+  await expect(strip).toContainText('57 to go');
+  expect(await count(page)).toBe(0);
+  await strip.click();
+  const modal = page.locator('#mystery-card-modal');
+  await expect(modal).toBeVisible();
+  await expect(modal.locator('#mystery-card-3d img')).toHaveAttribute('src', 'assets/relics3d/' + BOOTS + '.webp');
+  await expect(modal.locator('#mystery-card-source')).toHaveText('Walk 8,000 steps a day, 60 days in a row');
+  // above the Steps sheet, not behind it
+  expect(await modal.evaluate((m) => { const b = m.getBoundingClientRect(); return m.contains(document.elementFromPoint(b.left + b.width / 2, b.top + 30)); })).toBe(true);
+});
+
+test('a broken run starts again at 0; 59 days on the server give nothing', async ({ page }) => {
+  await open(page, '2027-03-05T14:00:00', days(Array.from({ length: 63 }, (_, i) => (i < 59 ? 9000 : 100))), 'streak-8k', { me: { rank: 1, days: 59, steps: 531000, current: 0, alive: false } });
+  await expect(page.locator('.sk8-prize')).toContainText('0 / 60 days');
+  await expect(page.locator('#lb-sk8 h3')).toHaveText('Ended at 59 days');
+  expect(await count(page)).toBe(0);
+});
+
+test('60 on the phone alone gives nothing; 60 on the server gives the boots once, fully upgraded, and they stay', async ({ page }) => {
+  const sixty = days(Array.from({ length: 60 }, () => 9000));
+  await open(page, '2027-03-01T20:00:00', sixty, 'streak-8k', { me: { rank: 9, days: 12, steps: 108000, current: 12, alive: true } });   // joined late: the server counts 12
+  await expect(page.locator('.sk8-prize')).toBeVisible();
+  await page.waitForTimeout(300);
+  expect(await count(page)).toBe(0);
+  await page.evaluate(() => { (window as any).Auth.fetchStreak8k = async () => ({ ok: true, rows: [], me: { rank: 1, days: 60, steps: 540000, current: 60, alive: true } }); });
+  for (let i = 0; i < 2; i++) {
+    await page.locator('[data-lb-tab="hof"]').click();
+    await page.locator('[data-lb-tab="streak-8k"]').click();
+    await expect(page.locator('.sk8-prize')).toContainText('Earned');
+  }
+  await expect(page.locator('.sk8-prize')).toContainText('60 / 60 days');
+  expect(await count(page)).toBe(1);
+  // 78 PWR at the full level every mythic has; more than the Greaves in every stat
+  const r = await page.evaluate((id) => { const w = window as any, C = w.Drops.CARDS, m = (c: any) => { const g: any = {}; for (const k of ['str', 'vit', 'int', 'focus', 'will']) g[k] = c.bonuses[k] + Math.round(c.bonuses[k] * 0.3); return [g.str, g.vit + g.int, g.focus + g.will]; };
+    return { boots: m(C[id]), greaves: m(C.greaves_of_the_umbral_throne), set: [C[id].set_id, C.greaves_of_the_umbral_throne.set_id] }; }, BOOTS);
+  expect(r).toEqual({ boots: [12, 18, 26], greaves: [10, 17, 19], set: ['sovereign_regalia', 'sovereign_regalia'] });
+});

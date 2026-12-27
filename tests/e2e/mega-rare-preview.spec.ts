@@ -1,6 +1,6 @@
 import { test, expect, Page } from '@playwright/test';
 
-/* W1633 — Settings › "Preview a Mega-Rare drop": the real reveal of each of the five mythics, nothing granted or saved. */
+/* W1633 — Settings › "Preview a Mega-Rare drop": the real reveal of each of the six mythics, nothing granted or saved. */
 async function boot(page: Page, role: string | null) {
   await page.setViewportSize({ width: 393, height: 852 });
   await page.addInitScript((r) => {
@@ -18,8 +18,8 @@ async function boot(page: Page, role: string | null) {
 const saved = (page: Page) => page.evaluate(() => Object.keys(localStorage)
   .filter((k) => /invent|relic|card|guild|achiev|activity|nonce|feed|souls/i.test(k)).sort().map((k) => k + '=' + localStorage.getItem(k)));
 
-test('the row plays all five reveals in turn and saves nothing', async ({ page }) => {
-  test.setTimeout(150_000);
+test('the row plays all six reveals in turn and saves nothing', async ({ page }) => {
+  test.setTimeout(180_000);
   await boot(page, 'owner');
   await page.evaluate(() => (document.getElementById('settings-btn') as HTMLElement).click());
   const row = page.locator('#settings-preview-mega');
@@ -30,8 +30,8 @@ test('the row plays all five reveals in turn and saves nothing', async ({ page }
   await page.screenshot({ path: test.info().outputPath('row.png') });
   await row.click();
   const ov = page.locator('#reveal-overlay');
-  const names = await page.evaluate(() => ['nightfall_blade', 'reverie_staff', 'vigil_bow', 'signet_of_the_second_awakened', 'gatewarden_helm'].map((id) => (window as any).Drops.CARDS[id].name));
-  for (let i = 0; i < 5; i++) {
+  const names = await page.evaluate(() => ['nightfall_blade', 'reverie_staff', 'vigil_bow', 'signet_of_the_second_awakened', 'gatewarden_helm', 'boots_of_the_sixty_day_march'].map((id) => (window as any).Drops.CARDS[id].name));
+  for (let i = 0; i < 6; i++) {
     await expect(page.locator('#reveal-card-name')).toHaveText(names[i], { timeout: 8000 });
     await expect(ov).toHaveClass(/reveal-overlay--mythic/);
     await page.waitForTimeout(13_500);   // each plays through: nothing skips it (W1635)
@@ -97,10 +97,10 @@ test('no song file: the reveal still plays, and still ends', async ({ page }) =>
 });
 
 /* W1636 — the forging: each mythic is made in its own shape between 4.2 s and 8.3 s, over the plain one. */
-const MYTHICS = ['nightfall_blade', 'reverie_staff', 'vigil_bow', 'signet_of_the_second_awakened', 'gatewarden_helm'];
+const MYTHICS = ['nightfall_blade', 'reverie_staff', 'vigil_bow', 'signet_of_the_second_awakened', 'gatewarden_helm', 'boots_of_the_sixty_day_march'];
 const reveal = (page: Page, id: string) => page.evaluate((i) => (window as any).__openCardReveal(i), id);
 test('every mythic is forged in its own shape, then its card is there and the forging is gone', async ({ page }) => {
-  test.setTimeout(150_000);
+  test.setTimeout(180_000);
   await boot(page, 'owner');
   await page.locator('body').click({ position: { x: 5, y: 300 } });
   const all = await page.evaluate(() => { const c = (window as any).Drops.CARDS; return Object.keys(c).filter((k) => c[k].rarity === 'mythic').sort(); });
