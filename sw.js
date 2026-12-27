@@ -1,6 +1,6 @@
 // ─────────────────────────────────────────────────────────────
 // INCREMENT THIS VERSION NUMBER WITH EVERY NETLIFY DEPLOYMENT
-const CACHE_VERSION = 'v7.204';
+const CACHE_VERSION = 'v7.205';
 // ─────────────────────────────────────────────────────────────
 
 const CACHE_NAME = 'awakened-cache-' + CACHE_VERSION;
@@ -583,6 +583,7 @@ const PRECACHE_ASSETS = [
   '/assets/items/anvilrest-cuirass.webp',
   '/assets/items/ascent-worn-cloak.webp',
   '/assets/items/band-of-the-roadkeeper.webp',
+  '/assets/items/boots_of_the_sixty_day_march.webp',
   '/assets/items/bothsight_longbow.webp',
   '/assets/items/charm-of-the-emberkeeper.webp',
   '/assets/items/coursing_houndcall.webp',

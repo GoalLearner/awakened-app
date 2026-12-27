@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.12';   // W1605: above build 814 (labelled 4.0.12) in TestFlight; 4.0.11 was never released
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.12-w1632';   // 4.0.11
+  const APP_BUILD_TAG = '4.0.12-w1634';   // 4.0.11
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -6282,6 +6282,19 @@
       bonuses:       { str: 11, vit: 12, int: 3, focus: 9, will: 8, wlt: 0 },
       bonus_ranges:  { str: [11,11], vit: [12,12], int: [3,3], focus: [9,9], will: [8,8], wlt: [0,0] },
       set_id: null, required_level: null, special_effect: null, on_equip: null, cooldown_seconds: null,
+    },
+    // W1634 — THE 60-DAY BOOTS (owner 2026-12-27: "The reward for 60-day streak if 8,000 steps will be a mega rare item", "the
+    // boots need to be in the 70s like the ring", "an upgrade from the greaves", "a bit more strength too"). The 8K Streak's
+    // prize: the server counts 60 days in a row and the phone gives them (_sk8Reward), once, kept when the streak ends. Full
+    // power 12 / 18 / 26 = 78 PWR; the Greaves are 10 / 17 / 19 = 64, and these count toward the same set so nobody loses it.
+    boots_of_the_sixty_day_march: {
+      id: 'boots_of_the_sixty_day_march', name: 'Boots of the Sixty-Day March', slot: 'boots',
+      source_boss: null, rarity: 'mythic', tier: 'S', earned: { streak: 60 },
+      flavor: 'Sixty days on the road. Not one missed.',
+      art_path: 'assets/items/boots_of_the_sixty_day_march.webp',
+      bonuses:       { str: 9, vit: 11, int: 3, focus: 11, will: 9, wlt: 0 },
+      bonus_ranges:  { str: [9,9], vit: [11,11], int: [3,3], focus: [11,11], will: [9,9], wlt: [0,0] },
+      set_id: 'sovereign_regalia', required_level: null, special_effect: null, on_equip: null, cooldown_seconds: null,
     },
     forgewarden_gauntlets: {
       id: 'forgewarden_gauntlets', name: 'Forgewarden Gauntlets', slot: 'gloves',
@@ -32166,9 +32179,11 @@
   // or restored inventory gets it back, and a hunter already past the floor has it on the first open).
   function _relicEarnedHow(card) {
     const e = card && card.earned; if (!e) return '';
+    if (e.streak) return 'Walk 8,000 steps a day, ' + e.streak + ' days in a row';   // W1634
     return e.gate ? 'Drops from ' + (e.boss || 'a gate boss') + ' in Co-op Gate ' + e.gate + (e.also && BOSSES[e.also] ? ' and from ' + BOSSES[e.also].name : '') : 'Beat floor ' + e.floor + ' of the Ascent';   // W1435
   }
-  function _grantEarnedRelics() {
+  // W1634 — `streakDays` = the server's count of the longest 8K Streak, given by _sk8Reward; without it only floors are looked at.
+  function _grantEarnedRelics(streakDays) {
     try {
       const inv = getInventory();
       if (!inv || !inv.cards || _inventoryCorrupt) return 0;   // a corrupt save is left alone (W494: a write would wipe it)
@@ -32176,7 +32191,7 @@
       let n = 0;
       Object.keys(CARDS).forEach(function (id) {
         const c = CARDS[id];
-        if (!c.earned || !c.earned.floor || best < c.earned.floor) return;   // W1435 — a gate's drop is never given for a floor
+        if (!c.earned || !(c.earned.streak ? streakDays >= c.earned.streak : c.earned.floor && best >= c.earned.floor)) return;   // W1435 — a gate's drop is never given for a floor
         const e = inv.cards[id] || _stubCard();
         if (e.discovered && (e.count || 0) >= 1) return;
         e.discovered = true; e.count = 1;
@@ -33860,9 +33875,10 @@
     const stage = document.getElementById('sigil-bloom-stage');
     if (!stage) return;
     const earned = (card && card.earned) || null;   // W1358 — given for a floor, not dropped by a boss
+    const stN = earned && earned.streak ? earned.streak : 0;   // W1634 — the 8K Streak's boots
     const gateN = earned && earned.gate ? earned.gate : 0;   // W1435 — a co-op gate's mythic (the Gatewarden's Helm)
     const fromSolo = gateN && earned.also && BOSSES[earned.also] && _relicDroppedBy(card) === BOSSES[earned.also].name;   // W1559 — the helm, from the Colossus
-    const bossName = earned ? (fromSolo ? BOSSES[earned.also].name : earned.gate ? (earned.boss || 'Co-op Gate ' + earned.gate) : 'Floor ' + earned.floor) : (card && _relicDroppedBy(card)) || 'Erebus, the Shadow Sovereign';   // W1435   // W1109 — the boss that dropped it
+    const bossName = earned ? (fromSolo ? BOSSES[earned.also].name : earned.gate ? (earned.boss || 'Co-op Gate ' + earned.gate) : stN ? stN + ' days in a row' : 'Floor ' + earned.floor) : (card && _relicDroppedBy(card)) || 'Erebus, the Shadow Sovereign';   // W1435   // W1109 — the boss that dropped it
     const bossUpper = String(bossName).toUpperCase();
     const nm = (card && card.name) || 'Nightfall';
     const oi = earned ? nm.indexOf(' of ') : -1;   // W1358 — "SIGNET" / "of the Second Awakened"
@@ -33875,7 +33891,7 @@
     const dateStamp = _megaDateStamp();
     const art = (card && card.art_path) || 'assets/items/nightfall-blade-of-the-sovereign.webp';
     stage.innerHTML =
-      '<div class="pre-snapshot"><b>' + esc(bossUpper) + ' \u2014 ' + (earned && !gateN ? 'CLEARED' : 'DEFEATED') + '</b></div>' +
+      '<div class="pre-snapshot"><b>' + esc(bossUpper) + (stN ? '' : ' \u2014 ' + (earned && !gateN ? 'CLEARED' : 'DEFEATED')) + '</b></div>' +
       '<div class="light-drain"></div>' +
       '<div class="mega-vignette"></div>' +
       '<div class="mega-rays mega-rays--umbral"></div>' +
@@ -33886,7 +33902,7 @@
       '<div class="mega-rays mega-rays--prism"></div>' +
       '<div class="mega-flash mega-flash--1"></div><div class="mega-flash mega-flash--2"></div><div class="mega-flash mega-flash--ghost"></div>' +
       '<div class="mega-systemline"></div>' +
-      '<div class="mega-wordmark"><div class="mega-wordmark-kicker">' + (earned ? (fromSolo ? 'S-RANK BOSS DEFEATED' : gateN ? 'GATE ' + gateN + ' BROKEN' : 'THE SUMMIT CLEARED') : 'S-RANK ' + (card && card.id === 'nightfall_blade' ? 'SOVEREIGN' : 'CROWN') + ' DEFEATED') + '</div><div class="mega-wordmark-whisper">' + (card && card.id === 'nightfall_blade' ? 'The eclipse answers.' : 'The long watch ends.') + '</div></div>' +
+      '<div class="mega-wordmark"><div class="mega-wordmark-kicker">' + (earned ? (fromSolo ? 'S-RANK BOSS DEFEATED' : gateN ? 'GATE ' + gateN + ' BROKEN' : stN ? '8,000 STEPS A DAY' : 'THE SUMMIT CLEARED') : 'S-RANK ' + (card && card.id === 'nightfall_blade' ? 'SOVEREIGN' : 'CROWN') + ' DEFEATED') + '</div><div class="mega-wordmark-whisper">' + (card && card.id === 'nightfall_blade' ? 'The eclipse answers.' : stN ? 'The march is yours.' : 'The long watch ends.') + '</div></div>' +
       '<div class="reveal-group">' +
         '<div class="mega-card-wrap"><div class="prism-ring"></div>' +
           '<div class="mega-card"><div class="mega-card-inner">' +
@@ -33903,7 +33919,7 @@
         '<div class="rc-beats">' +
           '<div class="rc-flex">' + (earned ? 'EARNED, NOT BOUGHT</div>' : 'DROP RATE <span class="odo" id="megaOdo">1%</span>\u00a0 \u2014 \u00a0' + (card && card.id === 'nightfall_blade' ? 'A MYTHIC BLADE, EARNED NOT BOUGHT' : card && card.id === 'reverie_staff' ? 'A MYTHIC FOCUS, EARNED NOT BOUGHT' : card && card.id === 'vigil_bow' ? 'A MYTHIC BOW, EARNED NOT BOUGHT' : 'A MYTHIC OF THE REALM') + '</div>') +   // W693 \u2014 mythics are uncapped now; no "1 of 1"/"only in existence" claims
           '<div class="rc-onlypill">\u25c6 MYTHIC \u00b7 ' + (earned ? 'UNTRADEABLE' : 'TROPHY OF THE HUNT') + '</div>' +
-          '<div class="rc-source">' + (earned && !gateN ? 'CLEARED: ' : 'DEFEATED: ') + esc(bossUpper) + '</div>' +
+          '<div class="rc-source">' + (stN ? '' : earned && !gateN ? 'CLEARED: ' : 'DEFEATED: ') + esc(bossUpper) + '</div>' +
           '<div class="rc-stats">' + _megaStatBadges(card) + (function () {   // W1509 — each mythic's twin strike: Eclipse, Dreamfall, Twin Shot
             const kit = (typeof WEAPON_MOVES !== 'undefined' && card && WEAPON_MOVES[card.id]) || [];
             const tw = kit.indexOf('eclipse') !== -1 ? 'ECLIPSE' : kit.indexOf('dreamfall') !== -1 ? 'DREAMFALL' : kit.indexOf('twinshot') !== -1 ? 'TWIN SHOT' : '';
@@ -33912,10 +33928,10 @@
           '<div class="rc-flavor">' + esc(flavor) + '</div>' +
         '</div>' +
         '<div class="forever-mark">' +
-          '<div class="fm-label">' + (earned ? (fromSolo ? 'S-RANK BOSS' : gateN ? 'CO-OP GATE ' + gateN : 'THE SUMMIT') : 'HALL OF THE FIRST WIELDER') + '</div>' +
+          '<div class="fm-label">' + (earned ? (fromSolo ? 'S-RANK BOSS' : gateN ? 'CO-OP GATE ' + gateN : stN ? '8K STREAK' : 'THE SUMMIT') : 'HALL OF THE FIRST WIELDER') + '</div>' +
           '<div class="fm-name">' + (earned ? 'WORN BY ' : 'FIRST WIELDER: ') + esc(wielder) + '</div>' +
-          '<div class="fm-stamp">' + (earned ? (fromSolo ? 'S RANK' : gateN ? 'GATE ' + gateN : 'FLOOR ' + earned.floor) : 'ECLIPSE') + ' \u00b7 ' + esc(dateStamp) + '</div>' +
-          '<div class="fm-copy">' + (fromSolo ? 'Taken from ' + esc(bossName) + '.' : gateN ? 'Taken from the gate, with your ally.' : 'Your name is now written into the Ascent.') + '</div>' +
+          '<div class="fm-stamp">' + (earned ? (fromSolo ? 'S RANK' : gateN ? 'GATE ' + gateN : stN ? stN + ' DAYS' : 'FLOOR ' + earned.floor) : 'ECLIPSE') + ' \u00b7 ' + esc(dateStamp) + '</div>' +
+          '<div class="fm-copy">' + (fromSolo ? 'Taken from ' + esc(bossName) + '.' : gateN ? 'Taken from the gate, with your ally.' : stN ? 'Yours to keep, even when the streak ends.' : 'Your name is now written into the Ascent.') + '</div>' +
         '</div>' +
         '<div class="aftermath-actions"><div class="mega-continue-hint">TAP TO CLAIM YOUR LEGEND</div></div>' +
       '</div>';
@@ -36487,6 +36503,7 @@
   // A card tile's one line: the first source, and how many more.
   function getCardDropSourceLabel(card) {
     if (!card) return '';
+    if (card.earned && card.earned.streak) return card.earned.streak + ' days of 8,000 steps';   // W1634
     if (card.earned) return card.earned.gate ? (card.earned.boss || 'Co-op Gate ' + card.earned.gate) : 'Ascent floor ' + card.earned.floor;   // W1358 · W1435
     const src = relicDropSources(card.id);
     if (!src.length) return '';
@@ -36695,6 +36712,7 @@
   // Signet under floor 100's First Awakened, the Gatewarden's Helm under The Gatewarden (co-op), both at the relic's tier.
   function _clEarnedNode(c) {
     const e = c && c.earned; if (!e) return null;
+    if (e.streak) return { nodeId: 'streak_' + e.streak, name: '8K Streak', rank: c.tier || 'S' };   // W1634
     if (e.gate) return { nodeId: 'gate_' + e.gate, name: e.boss || ('Gate ' + e.gate), rank: c.tier || 'S', coopOnly: true };
     if (e.floor) { let n = ''; try { n = (ASCENT_BOSSES[e.floor] || {}).name || ''; } catch (_) {} return { nodeId: 'floor_' + e.floor, name: n || ('Floor ' + e.floor), rank: c.tier || 'S' }; }
     return null;
@@ -37087,7 +37105,7 @@
         // source hint so the user knows where to hunt. Item name
         // stays hidden until discovered.
         const rarityTeaser = RARITY_LABELS[c.rarity] || c.rarity;
-        const mysteryHint = c.earned ? 'Beat ' + sourceLabel : sourceLabel   // W1358
+        const mysteryHint = c.earned && c.earned.streak ? '8,000 steps a day, ' + c.earned.streak + ' days in a row' : c.earned ? 'Beat ' + sourceLabel : sourceLabel   // W1358
           ? 'Drops from ' + sourceLabel
           : '';
         // W1471 — a mythic not owned yet shows its 3D relic turning in place of the "?",
@@ -37266,7 +37284,7 @@
   // W1471 — the mythics' 3D relics (Blender turns of a model built from each painting).
   // 'sm' = 300px loop for the Items tiles, '' = 600px loop for the preview; reduced
   // motion gets the still. Owned mythics keep their painted art.
-  const RELIC_3D = { nightfall_blade: 1, reverie_staff: 1, vigil_bow: 1, signet_of_the_second_awakened: 1, gatewarden_helm: 1 };
+  const RELIC_3D = { nightfall_blade: 1, reverie_staff: 1, vigil_bow: 1, signet_of_the_second_awakened: 1, gatewarden_helm: 1, boots_of_the_sixty_day_march: 1 };
   function _relic3d(id) { return !!(id && RELIC_3D[id]); }
   function _relic3dHtml(id, size, cls) {
     const base = 'assets/relics3d/' + id;
@@ -40016,6 +40034,7 @@
       items: [
         { emoji: '', title: 'A new look', description: "Status, Hunts, Co-op, Team Battles and Your Hunts are redrawn in carved metal and stone. Your rank stays at the top, and the tabs are now at the bottom." },
         { emoji: '', title: '8K Streak', description: "From January 1, walk 8,000 steps every day and climb a new board. Miss a day and your row gets a skull until you beat your old streak." },   // W1632
+        { emoji: '', title: 'Boots of the Sixty-Day March', description: "Walk 8,000 steps a day for 60 days in a row and earn a Mega-Rare pair of boots. Nobody can buy them." },   // W1634
         { emoji: '', title: 'Your daily goal', description: "Pick your number of steps in Today’s Briefing or the Ledger. It stands on your Steps line as a flag, and reaching it pays 10 XP on top of the day's 100." },
         { emoji: '', title: 'Your steps, day by day', description: "The Ledger draws your steps for every week, and Today’s Briefing shows this one. The days you reached your goal are gold." },
         { emoji: '', title: 'Hunt beside a new hunter', description: "New hunters now start with an active partner and a co-op boss. Play most days and that partner could be you. You can turn it off in Auto Hunts." },
@@ -56945,7 +56964,7 @@
     return Object.keys(CARDS).map(id => CARDS[id]).filter(c => c && c.set_id === setId).map(c => {
       const key = getCardEquipmentSlot(c), idx = key != null ? EQUIPMENT_SLOT_INDEX[key] : 99;
       return { card: c, slot: idx, worn: worn.indexOf(c.id) >= 0, owned: !!(inv[c.id] && inv[c.id].discovered), pwr: _equippedRelicPower(c.id, c) | 0 };
-    }).sort((a, b) => (b.worn - a.worn) || (a.worn ? a.slot - b.slot : 0) || (b.owned - a.owned) || (b.pwr - a.pwr));
+    }).sort((a, b) => (b.worn - a.worn) || (a.worn ? a.slot - b.slot : 0) || (b.owned - a.owned) || (!a.owned && !!a.card.earned - !!b.card.earned) || (b.pwr - a.pwr));   // W1634 — a prize not earned yet comes last, after what can be bought or hunted
   }
   function _setRelicTileHtml(r) {
     const c = r.card, label = (EQUIPMENT_SLOTS[r.slot] || { label: '' }).label;
@@ -72007,8 +72026,22 @@
     if (sig === _sk8Sent || !Object.keys(days).length) return null;
     let r = null;
     try { r = await Auth.submitStreak8k(today, days); } catch (_) {}
-    if (r && r.ok) _sk8Sent = sig;
+    if (r && r.ok) { _sk8Sent = sig; _sk8Reward(r.me); }
     return r;
+  }
+  // W1634 — the boots, given on the server's word alone (it leaves out days from before the account), and given back the same
+  // way to a phone that lost its items. The strip shows the run going now: only a run still alive can reach 60.
+  const SK8_PRIZE = 'boots_of_the_sixty_day_march';
+  function _sk8Reward(me) { return me && me.days >= CARDS[SK8_PRIZE].earned.streak ? _grantEarnedRelics(me.days) : 0; }
+  function _sk8Prize(me) {
+    const c = CARDS[SK8_PRIZE], goal = c.earned.streak, today = getDeviceLocalDate();
+    let e = null; try { e = (getInventory().cards || {})[SK8_PRIZE]; } catch (_) {}
+    const own = !!(e && e.count > 0);
+    if (today > SK8_TO && !own) return '';
+    const n = own ? goal : today < SK8_FROM ? 0 : Math.min(goal, Math.max(_sk8Runs(_sk8Days(), today).current, (me && me.current) || 0));
+    return '<button type="button" class="sk8-rule sk8-prize" data-sk8-prize="1"><img src="' + esc(c.art_path) + '" alt="" decoding="async"><span class="sk8-pt"><b>' + esc(c.name) +
+      '</b><span class="sk8-bar"><i style="width:' + (n / goal * 100).toFixed(1) + '%"></i></span><span class="sk8-ln"><span>' + n + ' / ' + goal + ' days</span>' +
+      (own ? '<span>Earned</span>' : n < goal ? '<span>' + (goal - n) + ' to go</span>' : '') + '</span></span></button>';
   }
   function _sk8Card(me) {
     const today = getDeviceLocalDate(), box = '<div class="sk8-top">';
@@ -72058,18 +72091,21 @@
     try { kept = JSON.parse(localStorage.getItem(SK8_CACHE_KEY) || 'null'); } catch (_) {}
     card.innerHTML = _sk8Card(kept && kept.me);
     card.classList.remove('hidden');
-    if (getDeviceLocalDate() < SK8_FROM) { listEl.innerHTML = _sk8Board([]); return; }
-    listEl.innerHTML = kept && kept.rows ? _sk8Board(kept.rows) : lbBuildLoadingSkeleton();
+    let me = kept && kept.me;
+    const paint = html => { listEl.innerHTML = _sk8Prize(me) + html; };   // W1634 — the boots over the board
+    if (getDeviceLocalDate() < SK8_FROM) { paint(_sk8Board([])); return; }
+    paint(kept && kept.rows ? _sk8Board(kept.rows) : lbBuildLoadingSkeleton());
     try { await _sk8Sync(); } catch (_) {}
     let r;
     try { r = await window.Auth.fetchStreak8k(); } catch (_) { r = { ok: false, code: 'NETWORK' }; }
     if (_lbCurrentOpenMetric !== metric || _lbCurrentTab !== 'streak-8k') return;
     if (r && r.ok) {
       try { localStorage.setItem(SK8_CACHE_KEY, JSON.stringify({ rows: r.rows, me: r.me })); } catch (_) {}
-      card.innerHTML = _sk8Card(r.me);
-      listEl.innerHTML = _sk8Board(r.rows);
+      me = r.me; _sk8Reward(me);
+      card.innerHTML = _sk8Card(me);
+      paint(_sk8Board(r.rows));
     } else if (r && r.code === 'EXPIRED') window.location.reload();
-    else if (!kept) listEl.innerHTML = lbBuildErrorState(r && r.code);
+    else if (!kept) paint(lbBuildErrorState(r && r.code));
   }
 
   // W319 — "Hunters in your rank" cohort board. Fetches the caller's rank-
@@ -75523,6 +75559,11 @@
       if (!pcList || pcList.getAttribute('data-pc-wired') === '1') return;
       pcList.setAttribute('data-pc-wired', '1');
       pcList.addEventListener('click', (e) => {
+        if (e.target && e.target.closest && e.target.closest('[data-sk8-prize]')) {   // W1634 — the boots, turning
+          const en = (getInventory().cards || {})[SK8_PRIZE];
+          if (en && en.count > 0) openCardDetailModal(CARDS[SK8_PRIZE], en); else openMysteryCardModal(CARDS[SK8_PRIZE]);
+          return;
+        }
         const row = e.target && e.target.closest && e.target.closest('[data-profile-alias]');
         if (!row) return;
         const alias = row.getAttribute('data-profile-alias');

@@ -167,6 +167,7 @@ try: sc.eevee.taa_render_samples = 48
 except Exception: pass
 
 if cfg["mode"] == "anim":
+    if cfg.get("range"): sc.frame_start, sc.frame_end = cfg["range"]   # a part of the turn, so parts can render side by side
     sc.render.filepath = cfg["out"] + "/f_"
     bpy.ops.render.render(animation=True)
 else:

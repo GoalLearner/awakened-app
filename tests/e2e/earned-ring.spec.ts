@@ -90,13 +90,13 @@ test.describe('W1358 — the Signet of the Second Awakened', () => {
     expect(r.over).toEqual([]);   // nothing is painted beneath the dark layer
   });
 
-  test('floor 99 does not have it; the row reads 0 / 5 and the sheet says how', async ({ page }) => {
+  test('floor 99 does not have it; the row reads 0 / 6 and the sheet says how', async ({ page }) => {
     await boot(page, { cleared: 99 });
     await page.waitForTimeout(6000);
     expect((await entry(page)).count).toBe(0);
     await items(page);
     const sec = page.locator('#pokedex-sections .pokedex-section--mythic');
-    await expect(sec.locator('.pokedex-section-count')).toHaveText('0 / 5');   // W1435: + the Gatewarden's Helm
+    await expect(sec.locator('.pokedex-section-count')).toHaveText('0 / 6');   // W1435: + the Gatewarden's Helm; W1634: + the 60-day boots
     await expect(page.locator('#pokedex-sections .pokedex-section--ultra_rare .pokedex-section-count')).toHaveText(/\/ 36$/);   // the ultra-rares stay 36
     const cell = sec.locator('.pokedex-card[data-card-id="' + RING + '"]');
     await expect(cell.locator('.archive-mystery-hint')).toHaveText('Beat Ascent floor 100');
