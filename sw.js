@@ -1,6 +1,6 @@
 // ─────────────────────────────────────────────────────────────
 // INCREMENT THIS VERSION NUMBER WITH EVERY NETLIFY DEPLOYMENT
-const CACHE_VERSION = 'v7.204';
+const CACHE_VERSION = 'v7.205';
 // ─────────────────────────────────────────────────────────────
 
 const CACHE_NAME = 'awakened-cache-' + CACHE_VERSION;
@@ -368,7 +368,7 @@ const PRECACHE_ASSETS = [
   '/assets/audio/sfx_status_burn.m4a',
   '/assets/audio/sfx_status_stun.m4a',
   '/assets/audio/sfx_cauterize.m4a',
-  '/assets/audio/sfx_mythic_reveal.m4a',
+  '/assets/audio/mythic_score.m4a',
   '/assets/audio/sfx_phase_shift.m4a',   // W1431
   '/assets/audio/sfx_seal_break.m4a',
   '/assets/audio/sfx_surge_full.m4a',

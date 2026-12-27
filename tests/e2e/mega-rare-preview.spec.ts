@@ -49,3 +49,36 @@ test('other hunters never see the row', async ({ page }) => {
   await page.evaluate(() => (document.getElementById('settings-btn') as HTMLElement).click());
   await expect(page.locator('#settings-preview-mega')).toHaveClass(/hidden/);
 });
+
+/* W1634 — the Mega-Rare score: the song's hit is at 6.42 s, on the strike; a skip takes it there; closing ends it. */
+const score = (page: Page) => page.evaluate(() => (window as any).__megaReveal.score());
+test('the score keeps time with the reveal, follows a skip, and stops with the screen', async ({ page }) => {
+  await boot(page, 'owner');
+  await page.locator('body').click({ position: { x: 5, y: 300 } });
+  const ov = page.locator('#reveal-overlay');
+  // at the strike the song is within a fifth of a second of its hit
+  const at = await page.evaluate(() => new Promise<number>((res) => {
+    const st = document.getElementById('sigil-bloom-stage')!;
+    new MutationObserver((_, o) => { if (st.classList.contains('is-strike-2')) { o.disconnect(); const s = (window as any).__megaReveal.score(); res(s ? s.at : -1); } }).observe(st, { attributes: true });
+    (window as any).__previewMegaRare();
+  }));
+  expect(Math.abs(at - 6.42)).toBeLessThan(0.2);
+  await page.waitForTimeout(5500);
+  expect((await score(page)).len).toBeGreaterThan(40);   // it plays on while the card is read
+  await ov.click({ position: { x: 200, y: 700 } });
+  await expect.poll(() => score(page)).toBeNull();
+  // the second weapon: a tap brings the card forward, and the song goes to its hit
+  await expect(page.locator('#reveal-card-name')).toHaveText(/Reverie/);
+  await page.waitForTimeout(1600);
+  expect((await score(page)).at).toBeLessThan(4);
+  await ov.click({ position: { x: 200, y: 700 } });
+  expect((await score(page)).at).toBeGreaterThan(6.3);
+});
+
+test('sound off: no score', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('hb_sound', 'off'));
+  await boot(page, 'owner');
+  await page.evaluate(() => (window as any).__previewMegaRare());
+  await page.waitForTimeout(2000);
+  expect(await score(page)).toBeNull();
+});

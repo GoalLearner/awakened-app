@@ -33936,7 +33936,20 @@
       _hapticTick(Array.isArray(pattern) && pattern.length > 2 ? 'SUCCESS' : peak >= 60 ? 'HEAVY' : peak >= 30 ? 'MEDIUM' : 'LIGHT');
     } catch (_) {}
   }
-  function _playMythicRevealSfx() {
+  // W1634 — the Mega-Rare's own score, heard nowhere else in the game (owner 2026-12-27: "dramatic, cinematic music ... the
+  // most prized cinematic reveals in the game"). The song is cut to this screen: it builds through the dark and its hit is
+  // at MEGA_HIT, the moment the edge falls. A tap that skips ahead takes the song to its hit too; closing fades it out.
+  const MEGA_HIT = 6.42;
+  let _megaPlay = 0, _megaBuf = null;
+  function _megaStartScore(at, fadeIn) {
+    const ctx = window.__bloomCtx; if (!ctx || !_megaBuf || at >= _megaBuf.duration) return;
+    const src = ctx.createBufferSource(), g = ctx.createGain(); src.buffer = _megaBuf;
+    g.gain.setValueAtTime(fadeIn ? 0.0001 : 0.9, ctx.currentTime);
+    if (fadeIn) g.gain.linearRampToValueAtTime(0.9, ctx.currentTime + fadeIn);
+    src.connect(g); g.connect(ctx.destination); src.start(0, Math.max(0, at));
+    _megaAudio = { src: src, g: g, from: ctx.currentTime - Math.max(0, at) };
+  }
+  function _playMythicRevealSfx(from) {
     if (typeof soundEnabled !== 'undefined' && !soundEnabled) return;
     try {
       const Ctx = window.AudioContext || window.webkitAudioContext; if (!Ctx) return;
@@ -33944,24 +33957,40 @@
       const ctx = window.__bloomCtx;
       if (ctx.state === 'suspended') { try { ctx.resume().catch(function () {}); } catch (_) {} }
       _cutMythicSfx();
-      // Decode + play through the app's already-unlocked reveal AudioContext
-      // (more reliable on iOS WKWebView than a fresh HTMLAudio). The m4a
-      // is precached so the fetch is instant.
-      const playBuf = function(url, onFail) {
-        fetch(url).then(function(r){ return r.arrayBuffer(); })
-          .then(function(buf){ return ctx.decodeAudioData(buf); })
-          .then(function(audioBuf){
-            const src = ctx.createBufferSource(); src.buffer = audioBuf;
-            const g = ctx.createGain(); g.gain.value = 0.9;
-            src.connect(g); g.connect(ctx.destination); src.start();
-            _megaAudio = src;
-          })
-          .catch(function(){ if (onFail) onFail(); });
-      };
-      playBuf('assets/audio/sfx_mythic_reveal.m4a', null);   // W1590 — the mp3 twin no longer ships
+      try { if (_AUD.ctx && _AUD.musicGain) { const m = _AUD.musicGain.gain, t = _AUD.ctx.currentTime; m.cancelScheduledValues(t); m.setValueAtTime(m.value, t); m.linearRampToValueAtTime(0.0001, t + 0.5); } } catch (_) {}   // a tower theme gives way to it
+      // Decode + play through the app's already-unlocked reveal AudioContext (more reliable on iOS WKWebView than a fresh
+      // HTMLAudio). Precached, so the fetch is instant; the decode's time is made up, so the hit still lands on the strike.
+      const play = ++_megaPlay, t0 = performance.now(), start = from || 0;
+      fetch('assets/audio/mythic_score.m4a').then(function (r) { return r.arrayBuffer(); })
+        .then(function (buf) { return ctx.decodeAudioData(buf); })
+        .then(function (audioBuf) {
+          if (play !== _megaPlay) return;   // closed, or another reveal began, while it decoded
+          _megaBuf = audioBuf;
+          const skipped = _megaState === 'settled' && !start;
+          _megaStartScore(skipped ? MEGA_HIT : start + (performance.now() - t0) / 1000, 0.03);
+        })
+        .catch(function () {});
     } catch (_) {}
   }
-  function _cutMythicSfx() { try { if (_megaAudio) { try { _megaAudio.stop(); } catch (_) {} _megaAudio = null; } } catch (_) {} }
+  function _megaScoreToHit() {   // skipped ahead before the strike: the song's hit lands with the card
+    try {
+      const a = _megaAudio, ctx = window.__bloomCtx; if (!a || !ctx || ctx.currentTime - a.from >= MEGA_HIT) return;
+      _megaFadeScore(a, 0.08); _megaStartScore(MEGA_HIT - 0.03, 0.02);
+    } catch (_) {}
+  }
+  function _megaFadeScore(a, sec) {
+    try {
+      const t = window.__bloomCtx.currentTime, g = a.g.gain;
+      g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(0.0001, t + sec);
+      a.src.stop(t + sec + 0.05);
+    } catch (_) { try { a.src.stop(); } catch (_) {} }
+  }
+  function _cutMythicSfx() {
+    _megaPlay++;
+    if (!_megaAudio) return;
+    _megaFadeScore(_megaAudio, 0.9); _megaAudio = null; _megaBuf = null;
+    try { if (_AUD.ctx && _AUD.musicGain) { const m = _AUD.musicGain.gain, t = _AUD.ctx.currentTime; m.cancelScheduledValues(t); m.setValueAtTime(Math.max(0.0001, m.value), t); m.linearRampToValueAtTime(1, t + 1.2); } } catch (_) {}
+  }
   function _megaRunLightDrain(drain) {
     if (!drain) return;
     const dur = 600, t0 = performance.now();
@@ -34027,6 +34056,7 @@
     const p = stage.querySelector('.mega-particles'); if (p) p.innerHTML = '';
     if (!stage.querySelector('.mega-mote--drift')) _megaSpawnMotes(7, 'aftermath');
     _megaLockFinalState();
+    _megaScoreToHit();
   }
   function _megaPointerTap() {
     try {
@@ -34052,12 +34082,12 @@
     overlay.classList.add('is-reduced');
     stage.classList.add('is-revealed','is-aftermath');
     _megaSetPhase('is-mega-phase-4');
-    _playMythicRevealSfx();
+    _playMythicRevealSfx(MEGA_HIT);   // no build to wait through: the hit comes with the card
     _megaRunOdometer();
     _megaT(function(){ _megaHaptic(40, true); }, 600);
     _megaT(function(){ _megaState = 'settled'; _megaLockFinalState(); }, 2500);
   }
-  try { window.__megaReveal = { teardown: _teardownMegaReveal }; } catch (_) {}   // QA
+  try { window.__megaReveal = { teardown: _teardownMegaReveal, score: function () { const c = window.__bloomCtx; return _megaAudio && c ? { at: c.currentTime - _megaAudio.from, len: _megaBuf && _megaBuf.duration } : null; } }; } catch (_) {}   // QA
   function _runMegaReveal(card) {
     const overlay = document.getElementById('reveal-overlay');
     const stage = document.getElementById('sigil-bloom-stage');
