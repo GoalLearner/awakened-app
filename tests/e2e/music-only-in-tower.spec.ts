@@ -89,3 +89,21 @@ test('W1605 - away while in the tower: the song comes back there, and leaving en
   await page.waitForTimeout(2500);
   expect(await slot(page)).toBe(null);
 });
+
+test('W1625 - left while the song still loads: it is let go when it lands, and the tower has it again', async ({ page }) => {
+  test.setTimeout(120_000);
+  await boot(page);
+  let late = 0;
+  await page.route('**/assets/audio/tower_loop_*', async (r) => { if (!late) { await new Promise((ok) => setTimeout(ok, 4000)); late = 1; } await r.continue(); });
+  const held = () => page.evaluate(() => (window as any).Arena._battle.music.bytes().map((x: any) => x[0]).filter((n: string) => /^tower_loop/.test(n)));
+  await tower(page);
+  await page.waitForTimeout(700);
+  await leave(page);
+  expect(late).toBe(0);   // still on its way
+  await expect.poll(() => late, { timeout: 15_000 }).toBe(1);
+  await page.waitForTimeout(2500);
+  expect(await held()).toEqual([]);
+  expect(await slot(page)).toBe(null);
+  await tower(page);
+  await expect.poll(() => slot(page), { timeout: 30_000 }).toMatch(/^tower_loop/);
+});

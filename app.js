@@ -21087,6 +21087,8 @@
   // AAC/m4a that desktop Chromium accepts; the mp3 twin decodes everywhere
   // (its seam carries ~25ms codec padding — acceptable for a fallback).
   // Status lands in Copy Debug Info → payload.audio.
+  // W1625 — a song that finishes loading after the hunter left the Arena is let go (it stayed in memory, silent, ~23 MB); it loads again on the way in
+  function _audTooLate(slot) { return !!_AUD.left && _AUD_LAZY.has(slot); }
   function _audLoadSlot(slot) {
     if (!_AUD.ctx) return;
     _AUD.loading[slot] = Date.now();   // W1430 · W1549 — when it started: _audEnsure retries one stuck 20s
@@ -21108,12 +21110,14 @@
     attempt('m4a')
       .then((buf) => {
         _AUD.loading[slot] = false;
+        if (_audTooLate(slot)) return;
         _AUD.buffers[slot] = buf; _AUD.status[slot] = 'm4a ok ' + buf.duration.toFixed(1) + 's';
         if (_AUD.want === slot) { _AUD.want = null; _audPlayMusic(slot, true); }   // W248 — deferred start (menu race)
       })
       .catch((e1) => attempt('mp3')
         .then((buf) => {
           _AUD.loading[slot] = false;
+          if (_audTooLate(slot)) return;
           _AUD.buffers[slot] = buf;
           _AUD.status[slot] = 'mp3 fallback ok (m4a: ' + e1 + ')';
           if (_AUD.want === slot) { _AUD.want = null; _audPlayMusic(slot, true); }
