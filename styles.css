@@ -40663,6 +40663,7 @@ html.v4 #guild-bosses-sheet :is(.guild-bosses-group-panel,.ghh-day-rows){display
 html.v4 #guild-bosses-sheet :is(.guild-bosses-group-panel,.ghh-day-rows)[hidden]{display:none}
 html.v4 #guild-bosses-sheet .kl-art{position:absolute;z-index:-1;left:-8px;top:-8px;bottom:-8px;width:42%;overflow:hidden;border-radius:7px 0 0 7px;-webkit-mask-image:linear-gradient(90deg,#000 62%,transparent);mask-image:linear-gradient(90deg,#000 62%,transparent)}
 html.v4 #guild-bosses-sheet .kl-art img{position:absolute;max-width:none;height:auto}
+html.v4 #guild-bosses-sheet .kl-art img.is-slim{-webkit-mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent)}
 html.v4 #guild-bosses-sheet .guild-bosses-group--raid .kl-art{left:0;top:0;bottom:0;width:50%}
 html.v4 #guild-bosses-sheet .guild-bosses-row--unslain .kl-art{filter:grayscale(1) brightness(.62) contrast(1.1) sepia(1) hue-rotate(175deg) saturate(1.4)}
 /* the History */

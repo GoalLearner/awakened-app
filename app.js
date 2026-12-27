@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.12';   // W1605: above build 814 (labelled 4.0.12) in TestFlight; 4.0.11 was never released
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.12-w1622';   // 4.0.11
+  const APP_BUILD_TAG = '4.0.12-w1623';   // 4.0.11
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -12392,10 +12392,10 @@
   }
   // W1609 — the Kill Log in carved metal and stone: each boss's own painting fills the left of its row.
   // [width in % of the picture's box, down %, across %]: where the face is, for the ones the usual cut misses.
-  const _KL_CUT = { the_grinning_god:[118,30], erebus_the_shadow_sovereign:[170,9], the_seventh_night:[120,21], the_starved_sentinel:[165,7,57], the_worldspine:[115,28], the_calorie_colossus:[150,20], the_halved_seraph:[115,40], the_horizon_eater:[110,42], the_pale_outrider:[105,45], the_ashen_courier:[105,45], the_gray_pilgrim:[200,29,50], the_triune_sentinel:[170,16,72], the_unresting_march:[130,42], the_iron_warden:[125,7], the_tideless_marcher:[130,10], the_yoked_wanderers:[150,25] };
+  const _KL_CUT = { the_grinning_god:[78,0], the_steel_wolf:[80,4], the_sundered_choir:[110,4], the_cloven_titan:[105,6], the_trinity_colossus:[125,5], the_hollow_monarch:[115,7], the_marathon_wraith:[125,7], the_furnace_knight:[135,3], the_calorie_colossus:[120,6], the_ascendant_colossus:[115,8], the_forge_of_ten_thousand_days:[100,0], the_vow_keeper:[100,0], the_footsore_herald:[125,9], the_seven_league_stalker:[125,7,62], the_unending_road:[100,3], the_sevenfold_colossus:[100,5], the_unbroken_anvil:[110,12], the_twin_maw:[100,10], the_chained_ascendants:[100,32], the_bound_kings:[100,22], the_glass_strider:[115,2], the_dream_tyrant:[100,8], the_insomniac:[105,3], the_sleepless_crown:[110,6], the_worldspine:[100,22], the_seventh_night:[100,8], the_halved_seraph:[100,40], the_carouser:[115,12], the_patient_flame:[115,10], the_gaunt_wardens:[115,8], the_lullaby_wraith:[125,14], the_coursing_dread:[100,30], the_moonwell_keeper:[115,8], the_inferno_devourer:[120,12], erebus_the_shadow_sovereign:[150,7], the_starved_sentinel:[140,5,57], the_horizon_eater:[110,42], the_pale_outrider:[105,45], the_ashen_courier:[105,45], the_gray_pilgrim:[200,29,50], the_triune_sentinel:[150,14,72], the_unresting_march:[130,42], the_iron_warden:[125,7], the_tideless_marcher:[130,10], the_yoked_wanderers:[150,25] };
   function _klArtHtml(id) {
     const c = _KL_CUT[id] || [130, 18], x = c[2] == null ? 50 : c[2];
-    return '<span class="kl-art" aria-hidden="true"><img src="' + esc(getBossArtPath(id)) + '" alt="" loading="lazy" decoding="async" onerror="this.remove()" ' +
+    return '<span class="kl-art" aria-hidden="true"><img src="' + esc(getBossArtPath(id)) + '" alt="" loading="lazy" decoding="async" onerror="this.remove()" ' + (c[0] < 100 ? 'class="is-slim" ' : '') +   // W1623 — narrower than its window, so the whole head shows; its sides melt into the row
       'style="width:' + c[0] + '%;left:' + x + '%;top:' + c[1] + '%;transform:translate(-' + x + '%,-' + c[1] + '%)"></span>';
   }
   function _klGem(rank) { return ({ RAID: 'b', H: 'a', S: 's', A: 'a', B: 'b', C: 'c', D: 'd' })[rank] || 'e'; }
@@ -84382,14 +84382,19 @@
   //     handleSelector    — CSS selector for top "drag-zone" elements (drag works from these even
   //                         when content is scrolled). Anywhere else, we only drag if scrollTop===0.
   //     dismissThreshold  — fraction of sheet height beyond which release dismisses (default 0.30)
-  //     flickVelocity     — px/ms downward velocity that counts as a "flick" (default 0.6)
+  //     flickVelocity     — px/ms downward velocity that counts as a "flick" (default 0.3)
+  // W1623 — owner 2026-12-26 ("when I swipe down, it doesn't immediately close this profile card, there is a lag"). The
+  // speed was read from the last two touch points alone, and a finger slows just before it lifts: an ordinary swipe fell
+  // under the bar and the sheet sprang back. The speed is now the last 100 ms of the finger, a pull of 120 px is enough,
+  // the slide carries on at the finger's own speed instead of starting slowly, and it ends on a timer too (iOS does not
+  // always send transitionend). The sheet is its own layer while it moves, so it is not repainted at every step.
   //     openClass         — class indicating sheet is open (default 'ss-open')
   function attachSheetDismissGesture(sheet, overlay, onDismiss, opts) {
     opts = opts || {};
     const baseTransform    = opts.baseTransform    || 'translateX(-50%) ';
     const handleSelector   = opts.handleSelector   || '.settings-drag-handle, .settings-header';
     const dismissThreshold = opts.dismissThreshold || 0.30;
-    const flickVelocity    = opts.flickVelocity    || 0.6;
+    const flickVelocity    = opts.flickVelocity    || 0.3;
     const openClass        = opts.openClass        || 'ss-open';
     // Optional inner scrollable child selector. When the sheet has
     // overflow: hidden and a nested scrollable element (e.g., lib-sheet
@@ -84397,8 +84402,16 @@
     // whether the user is at the top vs scrolling content.
     const scrollTargetSel  = opts.scrollTarget     || null;
 
-    let startY = 0, lastY = 0, lastTime = 0, velocity = 0;
-    let dragging = false, allowDrag = false, mouseDown = false;
+    let startY = 0, lastY = 0, sheetH = 1, pts = [];
+    let dragging = false, allowDrag = false, mouseDown = false, closing = false, settle = 0;
+    // px/ms over the finger's last 100 ms; 0 when it had come to rest before it lifted
+    function speed(now) {
+      const last = pts[pts.length - 1];
+      if (!last || now - last[0] > 90) return 0;
+      let first = last;
+      for (let i = pts.length - 1; i >= 0 && last[0] - pts[i][0] <= 100; i--) first = pts[i];
+      return last[0] > first[0] ? (last[1] - first[1]) / (last[0] - first[0]) : 0;
+    }
 
     function getY(e) { return e.touches ? e.touches[0].clientY : e.clientY; }
 
@@ -84408,11 +84421,11 @@
     }
 
     function onStart(e) {
-      if (sheet.classList.contains('hidden')) return;
+      allowDrag = false;
+      if (closing || sheet.classList.contains('hidden')) return;
       startY   = getY(e);
       lastY    = startY;
-      lastTime = e.timeStamp || Date.now();
-      velocity = 0;
+      pts      = [[e.timeStamp || Date.now(), startY]];
       dragging = false;
 
       // Allow drag-to-dismiss only if user starts in the header/handle region,
@@ -84425,9 +84438,12 @@
     }
 
     function onMove(e) {
-      if (!allowDrag || sheet.classList.contains('hidden')) return;
+      if (!allowDrag || closing || sheet.classList.contains('hidden')) return;
       const y  = getY(e);
       const dy = y - startY;
+      lastY = y;
+      pts.push([e.timeStamp || Date.now(), y]);
+      if (pts.length > 40) pts.shift();
 
       // Only track downward movement
       if (dy <= 0) {
@@ -84437,12 +84453,18 @@
           sheet.style.transform  = '';
           if (overlay) overlay.style.opacity = '';
           dragging = false;
+          settleSoon();
         }
         return;
       }
 
       if (!dragging) {
         dragging = true;
+        clearTimeout(settle);
+        sheetH = sheet.offsetHeight || 1;
+        // still sliding in? finish that first: a running animation wins over the finger
+        try { sheet.getAnimations().forEach((a) => { try { a.finish(); } catch (_) {} }); } catch (_) {}
+        sheet.style.willChange = 'transform';
         sheet.style.transition = 'none';
         if (overlay) overlay.style.transition = 'none';
       }
@@ -84453,38 +84475,40 @@
       sheet.style.transform = baseTransform + 'translateY(' + dy + 'px)';
 
       if (overlay) {
-        const sheetH = sheet.offsetHeight || 1;
-        const fade   = Math.min(1, dy / sheetH);
+        const fade = Math.min(1, dy / sheetH);
         overlay.style.opacity = String(1 - fade * 0.85);
       }
-
-      // Track instantaneous velocity for flick detection
-      const now = e.timeStamp || Date.now();
-      const dt  = now - lastTime;
-      if (dt > 0) velocity = (y - lastY) / dt;
-      lastY    = y;
-      lastTime = now;
     }
 
-    function onEnd() {
+    function onEnd(e) {
       mouseDown = false;
       if (!dragging) return;
       dragging = false;
 
       const dy            = lastY - startY;
-      const sheetH        = sheet.offsetHeight || 1;
-      const overThreshold = dy > sheetH * dismissThreshold;
-      const flicked       = velocity > flickVelocity;
+      const v             = speed((e && e.timeStamp) || Date.now());
+      const overThreshold = dy > Math.min(sheetH * dismissThreshold, 120) && v > -0.2;   // pushed back up at the end: stay
+      const flicked       = dy > 20 && v > flickVelocity;
 
       if (overThreshold || flicked) {
-        // Slide the rest of the way down, then run dismiss callback
-        sheet.style.transition = 'transform 0.22s ease-in';
+        // Slide the rest of the way down at the finger's speed, then run dismiss callback
+        const ms = Math.round(Math.max(90, Math.min(180, (sheetH - dy) / Math.max(v, 0.1))));
+        closing = true;
+        sheet.style.transition = 'transform ' + ms + 'ms cubic-bezier(0.25, 0.6, 0.6, 1)';
         sheet.style.transform  = baseTransform + 'translateY(' + sheetH + 'px)';
         if (overlay) {
-          overlay.style.transition = 'opacity 0.22s ease-in';
+          overlay.style.transition = 'opacity ' + ms + 'ms linear';
           overlay.style.opacity    = '0';
+          overlay.style.pointerEvents = 'none';
         }
-        sheet.addEventListener('transitionend', function done() {
+        const ended = function (ev) { if (ev.target === sheet) done(); };
+        const timer = setTimeout(done, ms + 40);
+        sheet.addEventListener('transitionend', ended);
+        function done() {
+          if (!closing) return;
+          closing = false;
+          clearTimeout(timer);
+          sheet.removeEventListener('transitionend', ended);
           // Order matters: call onDismiss first so the sheet is hidden
           // (display:none) BEFORE we clear inline transforms — otherwise
           // sheets without an openClass would briefly snap back to their
@@ -84493,11 +84517,13 @@
           if (typeof onDismiss === 'function') onDismiss();
           sheet.style.transition = '';
           sheet.style.transform  = '';
+          sheet.style.willChange = '';
           if (overlay) {
             overlay.style.transition = '';
             overlay.style.opacity    = '';
+            overlay.style.pointerEvents = '';
           }
-        }, { once: true });
+        }
       } else {
         // Snap back to fully open
         sheet.style.transition = 'transform 0.25s ease-out';
@@ -84506,11 +84532,18 @@
           overlay.style.transition = 'opacity 0.25s ease-out';
           overlay.style.opacity    = '';
         }
-        sheet.addEventListener('transitionend', function done() {
-          sheet.style.transition = '';
-          if (overlay) overlay.style.transition = '';
-        }, { once: true });
+        settleSoon();
       }
+    }
+    // back in place: leave nothing of the drag behind
+    function settleSoon() {
+      clearTimeout(settle);
+      settle = setTimeout(function () {
+        if (dragging || closing) return;
+        sheet.style.transition = '';
+        sheet.style.willChange = '';
+        if (overlay) overlay.style.transition = '';
+      }, 290);
     }
 
     // Touch
@@ -84522,7 +84555,7 @@
     // Mouse (desktop PWA)
     sheet.addEventListener('mousedown', e => { mouseDown = true; onStart(e); });
     document.addEventListener('mousemove', e => { if (mouseDown) onMove(e); });
-    document.addEventListener('mouseup',   ()   => { if (mouseDown) onEnd();   });
+    document.addEventListener('mouseup',   e => { if (mouseDown) onEnd(e);  });
   }
 
   function showReset1() {

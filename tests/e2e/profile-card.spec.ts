@@ -493,3 +493,39 @@ test.describe('W1259 — the 200K pin', () => {
     await expect(body.locator('.pcc-seal--pin')).toHaveText(['300K WEEK']);
   });
 });
+
+// W1623 — owner 2026-12-26: "when I swipe down, it doesn't immediately close this profile card, there is a lag." A finger
+// slows before it lifts, and the card read only that last slow step, so an ordinary swipe sprang back.
+test.describe('W1623 — a swipe down closes the card', () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+  const swipe = (page: Page, ys: number[]) => page.evaluate(async (ys) => {
+    const sh = document.getElementById('pc-sheet')!, at = document.querySelector('#pc-body .pcc-hero')!, ov = document.getElementById('pc-overlay')!;
+    const ev = (type: string, y: number) => { const e: any = new Event(type, { bubbles: true, cancelable: true }); e.touches = type === 'touchend' ? [] : [{ clientX: 180, clientY: 300 + y }]; at.dispatchEvent(e); };
+    ev('touchstart', 0);
+    for (const y of ys) { await new Promise((r) => setTimeout(r, 16)); ev('touchmove', y); }
+    ev('touchend', 0);
+    await new Promise((r) => setTimeout(r, 700));
+    return { hidden: sh.classList.contains('hidden') && ov.classList.contains('hidden'), left: sh.style.transform + sh.style.willChange + sh.style.transition + ov.style.opacity + ov.style.pointerEvents };
+  }, ys);
+  const open = async (page: Page) => { await render(page, true); await expect(page.locator('#pc-sheet')).toBeVisible(); await settle(page); };
+  const SLOWING = [30, 60, 86, 108, 125, 138, 147, 153, 157, 159, 160];
+
+  test('a swipe that slows at the end closes it, even when the phone never reports the slide as ended; it opens again after', async ({ page }) => {
+    await boot(page);
+    await open(page);
+    expect(await swipe(page, SLOWING)).toEqual({ hidden: true, left: '' });
+    await open(page);
+    await page.evaluate(() => window.addEventListener('transitionend', (e) => e.stopImmediatePropagation(), true));
+    expect(await swipe(page, SLOWING)).toEqual({ hidden: true, left: '' });
+    await open(page);
+    expect((await box(page, '#pc-sheet')).b).toBeCloseTo(844, 0);
+  });
+
+  test('a small nudge, or a pull pushed back up, leaves it open and in place', async ({ page }) => {
+    await boot(page);
+    await open(page);
+    expect(await swipe(page, [4, 8, 12, 15, 17, 18])).toEqual({ hidden: false, left: '' });
+    expect(await swipe(page, [60, 120, 170, 200, 160, 110, 60, 25, 5, -4])).toEqual({ hidden: false, left: '' });
+    expect((await box(page, '#pc-sheet')).b).toBeCloseTo(844, 0);
+  });
+});
