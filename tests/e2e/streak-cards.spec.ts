@@ -16,6 +16,8 @@ const run = (n: number, v: number) => Array(n).fill(v);
 async function boot(page: Page, steps: number[], sleep: number[] = [], cards?: unknown) {
   await page.setViewportSize({ width: 393, height: 852 });
   await page.addInitScript(([steps, sleep, cards]) => {
+    // the seeded steps win a weekly hunt on some weekdays: its screens go first, so tap through them as a player does, and the card is next
+    setInterval(() => (document.querySelector('#boss-result-overlay[aria-hidden="false"] .hr-frame, #reveal-overlay.is-card-revealed') as HTMLElement | null)?.click(), 400);
     const css = '#awakened-splash,#fri-challenge-overlay,#fri-challenge-modal,#upd-banner,#fa-coachmark-overlay,#coop-invite-banner{display:none!important}';
     const inject = () => { const r = document.head || document.documentElement; if (r && !document.getElementById('e2e-k')) { const s = document.createElement('style'); s.id = 'e2e-k'; s.textContent = css; r.appendChild(s); } };
     inject(); document.addEventListener('DOMContentLoaded', inject);
@@ -82,7 +84,7 @@ test('sleep: 21 nights of 8+ hours is the 8-hour card; walking and sleep show on
   await expect(pop(page)).toHaveAttribute('data-days', '30');
   await expect(pop(page)).toHaveClass(/sk-btns/, { timeout: 5000 });
   await closeIt(page);
-  await expect(pop(page)).toHaveAttribute('data-kind', 'sleep', { timeout: 5000 });   // the sleep card waited its turn
+  await expect(pop(page)).toHaveAttribute('data-kind', 'sleep', { timeout: 15000 });   // the sleep card waited its turn
   await expect(pop(page)).toHaveAttribute('data-tier', '8');
   await expect(pop(page)).toHaveAttribute('data-days', '21');
 });

@@ -31,6 +31,6 @@ test('the rank sheet counts the week from the win ledger', async ({ page }) => {
   await expect(page.locator('#tab-profile')).toBeVisible({ timeout: 15_000 });
   await page.locator('.metric-card--rank').first().click();
   // 67 + (100 + 25) + 40 = 232 over seven days, about 33 a day
-  await expect(page.locator('#rp-avg')).toHaveText('Last 7 days: 232 XP · ~33/day');
+  await expect(page.locator('#rp-avg')).toHaveText('232 XPLast 7 days~33 XPA day');
   await expect(page.locator('#rp-eta')).not.toContainText('habit');
 });

@@ -11,7 +11,7 @@ async function boot(page: Page, w = 430, h = 932, ls: Record<string, string> = {
   await page.clock.install({ time: new Date('2026-12-27T20:00:00Z') });
   await page.setViewportSize({ width: w, height: h });
   await page.addInitScript((ls) => {
-    const css = '#awakened-splash,#fri-challenge-overlay,#fri-challenge-modal,#upd-banner,#fa-coachmark-overlay,#coop-invite-banner,.arise-overlay,#boss-result-overlay{display:none!important}';
+    const css = '#awakened-splash,#fri-challenge-overlay,#fri-challenge-modal,#upd-banner,#fa-coachmark-overlay,#coop-invite-banner,.arise-overlay,#boss-result-overlay,#reveal-overlay{display:none!important}';
     const inject = () => { const r = document.head || document.documentElement; if (r && !document.getElementById('e2e-k')) { const s = document.createElement('style'); s.id = 'e2e-k'; s.textContent = css; r.appendChild(s); } };
     inject(); document.addEventListener('DOMContentLoaded', inject);
     if (sessionStorage.getItem('f4')) return; sessionStorage.setItem('f4', '1');
