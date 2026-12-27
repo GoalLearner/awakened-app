@@ -249,6 +249,8 @@ REQUIRED_ARENA_ART=(
   "assets/forge/plaque.webp"
   "assets/forge/plate.webp"
   "assets/forge/raid.webp"
+  "assets/forge/wg-leviathan.webp"
+  "assets/forge/flame.webp"
   "assets/forge/red.webp"
   "assets/forge/ring-dull.webp"
   "assets/forge/ring-gold.webp"

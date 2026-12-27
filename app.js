@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.12';   // W1605: above build 814 (labelled 4.0.12) in TestFlight; 4.0.11 was never released
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.12-w1612';   // 4.0.11
+  const APP_BUILD_TAG = '4.0.12-w1613';   // 4.0.11
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -8356,6 +8356,7 @@
   // Kill Wall, a rally horn for your guild, a share card. Every number is the
   // server's (GET /v1/worldgate) — nothing on screen is simulated.
   const WG_BOSSES = ['The Ashen Warden', 'The Hollow Sovereign', 'The Pale Colossus', 'The Grave Tyrant', 'The Salt Leviathan', 'The Thornwood King', 'The Cinder Matriarch', 'The Drowned Abbot'];
+  const WG_ART = { 'The Salt Leviathan': 'assets/forge/wg-leviathan.webp' };   // W1613 — a boss with no painting yet keeps the red eye in the frame
   const _WG_EMBLEM = '<svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M14 3 24 9v10L14 25 4 19V9z" stroke="currentColor" stroke-width="1.6"/><path d="M9 14c1.5-3 8.5-3 10 0-1.5 3-8.5 3-10 0z" fill="currentColor"/><circle cx="14" cy="14" r="1.6" fill="#fff"/></svg>';
   let _wgSheet = null; let _wgTab = 'feed'; let _wgSeg = null; let _wgStriking = false; let _wgWired = false;
   function _wgCache() { try { return JSON.parse(localStorage.getItem(WG_CACHE_KEY) || 'null'); } catch (_) { return null; } }
@@ -8930,8 +8931,7 @@
         }).join('') + '</div>' +
         '<div class="mu-hpt" data-wg-track><div class="mu-hpf" style="--w:' + pct3.toFixed(2) + '%"><i class="o" style="flex-grow:' + o3 + '"></i><i class="g" style="flex-grow:' + g3 + '"></i>' + (my3 > 0 ? '<i class="y" style="flex-grow:' + Math.max(my3, 0.4) + '"></i>' : '') + '</div>' +
           [25, 50, 75].map(function (p) { return '<i class="mu-tick" style="left:' + p + '%"></i>'; }).join('') + '<div class="wg2-flash" data-wg-flash></div></div>' +
-        '<div class="mu-hpn"><span></span><span class="r"><b>' + Math.max(0, 100 - pct3).toFixed(1) + '%</b> HP left</span></div>' +
-        '<div class="mu-leg"><span class="o"><i></i>Others</span>' + (gh3 ? '<span class="g"><i></i>Your guild</span>' : '') + '<span class="y"><i></i>You</span></div></section>' + _muBarsHtml(c);
+        '<div class="mu-leg"><span class="o"><i></i>Others</span>' + (gh3 ? '<span class="g"><i></i>Your guild</span>' : '') + '<span class="y"><i></i>You</span><span class="mu-hpn"><b>' + Math.max(0, 100 - pct3).toFixed(1) + '%</b> HP left</span></div></section>';
     }
     const hp = Math.max(1, Number(c.hp) || 1), pct = _wgPct(c), phase = c.status === 'slain' ? 5 : _wgPhase(c);
     const my = Math.max(0, Number(c.my) || 0), guild = Math.max(0, (c.guild && Number(c.guild.steps)) || 0);
@@ -8942,8 +8942,7 @@
       }).join('') + '</div>' +
       '<div class="mu-hpt" data-wg-track><div class="mu-hpf" style="--w:' + pct.toFixed(2) + '%"><i class="o" style="flex-grow:' + others + '"></i><i class="g" style="flex-grow:' + guild + '"></i>' + (my > 0 ? '<i class="y" style="flex-grow:' + Math.max(my, hp * 0.004) + '"></i>' : '') + '</div>' +
         [25, 50, 75].map(function (p) { return '<i class="mu-tick" style="left:' + p + '%"></i>'; }).join('') + '<div class="wg2-flash" data-wg-flash></div></div>' +
-      '<div class="mu-hpn"><span></span><span class="r"><b>' + _wgFmt(Math.max(0, hp - (Number(c.pool) || 0))) + '</b> HP left</span></div>' +
-      '<div class="mu-leg"><span class="o"><i></i>Others</span>' + (gh ? '<span class="g"><i></i>Your guild</span>' : '') + '<span class="y"><i></i>You</span></div></section>';
+      '<div class="mu-leg"><span class="o"><i></i>Others</span>' + (gh ? '<span class="g"><i></i>Your guild</span>' : '') + '<span class="y"><i></i>You</span><span class="mu-hpn"><b>' + _wgFmt(Math.max(0, hp - (Number(c.pool) || 0))) + '</b> HP left</span></div></section>';
   }
   function _muShareHtml3(c) {   // W1283 — your damage (% of the kill), its three parts, the 0.5% Kill Wall line
     const slain = c.status === 'slain', mp = Number(c.my_pct) || 0, wl = Number(c.wall_pct) || 0.5, b = c.bars;
@@ -9060,8 +9059,15 @@
   function _muWgHtml(c) {
     const slain = c.status === 'slain', clock = _muClock(c), gh = (c.guild && Number(c.guild.hunters)) || 0, three = _wgThree(c);
     const nh = _wgFmt(c.hunters) + (Number(c.hunters) === 1 ? ' hunter' : ' hunters');
-    return '<section class="mu-foe mu-e" style="--d:120ms"><div class="mu-emb' + (slain ? ' is-down' : '') + '" data-wg-mon>' + (slain ? _MU_EYE_DOWN : _MU_EYE_ALIVE) + '</div>' +
-        '<div class="mu-ft"><h2>' + esc(_wgBossName(c.week)) + '</h2><p class="mu-fs"><b>' + (slain ? 'Down' : 'Phase ' + _wgPhase(c) + ' of 4') + '</b></p></div></section>' +
+    const boss = _wgBossName(c.week), art = WG_ART[boss], ph = slain ? 4 : _wgPhase(c);
+    // W1613 — the boss in its frame with the phase, the hunters and the damage on it; then the bar, the clock, the rule, the three bars
+    return '<section class="mu-foe mu-boss' + (slain ? ' is-down' : '') + ' mu-e" style="--d:120ms">' +
+        (art ? '<div class="mu-bpic" data-wg-mon><img src="' + art + '" alt=""></div>' : '<div class="mu-emb' + (slain ? ' is-down' : '') + '" data-wg-mon>' + (slain ? _MU_EYE_DOWN : _MU_EYE_ALIVE) + '</div>') +
+        '<div class="mu-ft"><h2>' + esc(boss) + '</h2><div class="mu-total"><p class="mu-fs"><span class="mu-gems" aria-hidden="true">' + [1, 2, 3, 4].map(function (i) { return '<i' + (i <= ph ? ' class="on"' : '') + '></i>'; }).join('') + '</span><b>' + (slain ? 'Down' : 'Phase ' + _wgPhase(c) + ' of 4') + '</b></p><p class="mu-lab">' + nh + '</p>' +
+        (three ? '<div class="mu-big"><b>' + _wgPct(c).toFixed(1) + '%</b></div>'
+               : '<div class="mu-big is-n"><b data-mu-count="' + (Number(c.pool) || 0) + '" data-cd="260">' + _wgFmt(c.pool) + '</b><small>/ ' + _wgFmt(c.hp) + '</small></div>') + '</div></div></section>' +
+      _muPhaseBar(c) +
+      (clock ? '<div class="mu-clock mu-e" style="--d:200ms">' + _MU_IC.clock + '<div><b>' + esc(clock.k) + '</b><span>' + clock.v + '</span></div></div>' : '') +
       (three   // W1283 — three bars: steps, flights and sleep all strike it
         ? '<p class="mu-rule mu-e" style="--d:160ms"><b>Steps</b>, <b>flights</b> and <b>sleep</b> from every hunter strike it.'
         : '<p class="mu-rule mu-e" style="--d:160ms">Every <b>verified step</b> from every hunter strikes it.') +
@@ -9069,11 +9075,7 @@
       (three
         ? '<div class="mu-how' + (_muInfo ? ' on' : '') + '"><div><div class="mu-howi"><span><b style="color:var(--mu-steps)">' + _MU_IC.feet + 'Walk</b>Steps from Apple Health</span><em>›</em><span><b style="color:var(--mu-flights)">' + _MU_IC.stairs + 'Climb</b>Flights, up to 50 a day</span><em>›</em><span><b style="color:var(--mu-violet2)">' + _MU_IC.moon + 'Sleep</b>From a tracker, up to 9h a night</span></div></div></div>'
         : '<div class="mu-how' + (_muInfo ? ' on' : '') + '"><div><div class="mu-howi"><span><b style="color:var(--mu-steps)">' + _MU_IC.feet + 'Walk</b>Steps count from your phone</span><em>›</em><span><b style="color:var(--mu-violet2)">' + _MU_IC.shield + 'Verify</b>Health sync confirms them</span><em>›</em><span><b style="color:var(--mu-red)">' + _MU_IC.bolt + 'Strike</b>1 step = 1 HP off the gate</span></div></div></div>') +
-      (clock ? '<div class="mu-clock mu-e" style="--d:200ms">' + _MU_IC.clock + '<div><b>' + esc(clock.k) + '</b><span>' + clock.v + '</span></div></div>' : '') +
-      (three
-        ? '<section class="mu-total mu-e" style="--d:260ms"><div class="mu-big"><b>' + _wgPct(c).toFixed(1) + '%</b></div><p class="mu-lab">' + nh + '</p></section>'
-        : '<section class="mu-total mu-e" style="--d:260ms"><div class="mu-big"><b data-mu-count="' + (Number(c.pool) || 0) + '" data-cd="260">' + _wgFmt(c.pool) + '</b><small>/ ' + _wgFmt(c.hp) + '</small></div><p class="mu-lab">' + nh + '</p></section>') +
-      _muPhaseBar(c) + _muShareHtml(c) + _muListsHtml(c) +
+      (three ? _muBarsHtml(c) : '') + _muShareHtml(c) + _muListsHtml(c) +
       '<div class="mu-acts">' + (gh ? '<button type="button" class="mu-btn mu-btn--ghost" data-wg-rally' + (c.rallied ? ' disabled' : '') + '>' + (c.rallied ? 'Rallied today' : 'Rally your guild') + '</button>' : '') +
         '<button type="button" class="mu-btn mu-btn--ghost" data-wg-share>Share progress</button></div>';
   }
@@ -9222,7 +9224,7 @@
   function _muRaidsHtml(feed) {
     const live = feed ? _muTeams(feed) : [], n = live.length, mine = live.find(function (t) { return t.mine; });
     const goal = feed ? feed : { goal_steps: 200000, goal_flights: 200, window_hours: 80 };
-    let h = '<section class="mu-foe mu-e" style="--d:120ms"><img class="mu-por" src="' + esc(getBossArtPath('the_grinning_god')) + '" alt="The Grinning God" data-mu-court onerror="this.style.visibility=\'hidden\'">' +
+    let h = '<section class="mu-foe mu-boss mu-boss--god mu-e" style="--d:120ms"><img class="mu-por" src="' + esc(getBossArtPath('the_grinning_god')) + '" alt="The Grinning God" data-mu-court onerror="this.style.visibility=\'hidden\'">' +
       '<div class="mu-ft"><h2>The Grinning God</h2><p class="mu-fs"><span class="mu-chip">S-rank</span></p><p class="mu-live">' +
         (n ? '<i></i><span><b>' + live.reduce(function (a, t) { return a + t.m.length; }, 0) + '</b> hunters in raids</span>' : (feed ? 'No raids' : '')) + '</p></div></section>' +
       '<p class="mu-rule is-mono mu-e" style="--d:160ms">6 hunters · <b class="s">' + _wgFmt(goal.goal_steps) + ' steps</b> + <b class="f">' + _wgFmt(goal.goal_flights) + ' flights</b> · ' + (goal.window_hours | 0) + 'h</p>';
@@ -39978,7 +39980,7 @@
     '4.0.12': {
       subtitle: 'A new look.',
       items: [
-        { emoji: '', title: 'A new look', description: "Status, Hunts, Co-op and Your Hunts are redrawn in carved metal and stone. Your rank stays at the top, and the tabs are now at the bottom." },
+        { emoji: '', title: 'A new look', description: "Status, Hunts, Co-op, Team Battles and Your Hunts are redrawn in carved metal and stone. Your rank stays at the top, and the tabs are now at the bottom." },
         { emoji: '', title: 'Your daily goal', description: "Pick your number of steps in Today’s Briefing or the Ledger. It stands on your Steps line as a flag, and reaching it pays 10 XP on top of the day's 100." },
         { emoji: '', title: 'Your steps, day by day', description: "The Ledger draws your steps for every week, and Today’s Briefing shows this one. The days you reached your goal are gold." },
         { emoji: '', title: 'Hunt beside a new hunter', description: "New hunters now start with an active partner and a co-op boss. Play most days and that partner could be you. You can turn it off in Auto Hunts." },
@@ -49889,6 +49891,19 @@
     if (cfg) return cfg.cadence === 'weekly' ? 'Weekly boss' : 'Multi-day boss';
     return 'Co-op hunt';
   }
+  // W1613 — the picture beside each line: the boss's own, the road walked, the streak's flame
+  function _xpTodayPic(r) {
+    const id = String(r.id || ''), wo = /^walk_on_(steps|flights|sleep)$/.exec(id);
+    if (id === 'streak') return 'assets/forge/flame.webp';
+    if (wo) return 'assets/forge/land-' + wo[1] + '.webp';
+    if (id === DG_ID || id === 'walk_on') return 'assets/forge/land-steps.webp';
+    if (/^coop_tower_f/.test(id)) return 'assets/forge/tower.webp';
+    return BOSSES[id] || (typeof COOP_BOSSES !== 'undefined' && COOP_BOSSES[id]) ? _shThumb(id) : 'assets/forge/gate.webp';
+  }
+  function _xpTodayCrest() {
+    const b = document.getElementById('rank-badge'), k = String((b && b.dataset.rank) || 'E');
+    return k === 'S+' ? 'sp' : /^[SABCDE]$/.test(k) ? k.toLowerCase() : 'e';
+  }
   function _xpTodayRows() {
     const today = getDeviceLocalDate(), out = [];
     _winXpLog().forEach(function (r) {
@@ -49904,8 +49919,9 @@
   function _xpTodayHtml() {
     const d = _hxDay(), cap = AwakenedEconomy.WIN_XP_DAY_CAP, rows = _xpTodayRows(), to = d.xp + d.top;
     const tm = function (ts) { try { return new Date(ts).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }); } catch (_) { return ''; } };
-    const item = function (name, sub, xp, extra) {
-      return '<div class="xpt-it"><i class="xpt-dot' + (extra ? ' xpt-dot--x' : '') + '"></i><div class="xpt-n"><b>' + esc(name) + '</b>' +
+    const item = function (name, sub, xp, extra, r) {
+      const pic = r ? _xpTodayPic(r) : '';
+      return '<div class="xpt-it' + (extra ? ' xpt-it--x' : '') + '">' + (pic ? '<img class="xpt-pic" src="' + pic + '" alt="" onerror="this.onerror=null;this.src=\'assets/forge/gate.webp\'">' : '<i class="xpt-dot' + (extra ? ' xpt-dot--x' : '') + '"></i>') + '<div class="xpt-n"><b>' + esc(name) + '</b>' +
         (sub ? '<small>' + esc(sub) + '</small>' : '') + '</div><span class="xpt-xp' + (extra ? ' xpt-xp--x' : '') + (xp > 0 ? '' : ' xpt-xp--z') + '">+' + _hxN(xp) + '</span></div>';
     };
     const group = function (extra, title, total) {
@@ -49930,12 +49946,12 @@
       [].concat.apply([], mine).forEach(function (o) {
         named += o.r.xp | 0;
         const sub = extra ? (o.r.id === 'streak' ? _xpTodayKind(o.r) : tm(o.r.ts) + ' · ' + _xpTodayKind(o.r)) : tm(o.r.ts) + (o.r.xp > 0 ? '' : ' · ' + (o.why || 'the day was full'));
-        h += item(_xpTodayName(o.r), sub, o.r.xp | 0, extra);
+        h += item(_xpTodayName(o.r), sub, o.r.xp | 0, extra, o.r);
       });
       if (total - named >= 1) h += item('Earlier today', '', Math.round(total - named), extra);
       if (!h) return '';
-      return '<div class="xpt-grp"><div class="xpt-grp-h"><span>' + title + '</span><span class="' + (extra ? 'xpt-gx' : 'xpt-gd') + '">' +
-        (extra ? '+' + _hxN(total) : _hxN(total) + ' / ' + cap) + '</span></div>' + h + '</div>';
+      return '<div class="xpt-grp"><div class="xpt-grp-h' + (extra ? ' xpt-grp-h--x' : '') + '"><span>' + title + '</span><span class="' + (extra ? 'xpt-gx' : 'xpt-gd') + '">' +
+        '+' + _hxN(total) + '</span></div>' + h + '</div>';
     };
     let body = group(false, 'Daily hunts', d.xp) + group(true, 'Extra', d.top);
     if (!body) body = '<p class="xpt-empty">No XP yet today.</p>';
@@ -49944,9 +49960,12 @@
     // scrolls, with a close button in it, and the sheet slides down from there (or from anywhere once the list is at the top).
     return '<div class="xpt-sheet" role="dialog" aria-modal="true" aria-labelledby="xpt-h"><div class="xpt-head"><i class="xpt-grab"></i>' +
       '<button type="button" class="xpt-x" data-xpt-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' +
-      '<div class="xpt-title"><h3 id="xpt-h">Today’s XP</h3><span class="xpt-tot">' + _hxN(to) + '</span></div>' +
-      '<p class="xpt-sub">Daily hunts stop at ' + cap + ' a day. Everything else always counts.</p></div>' + body +
-      (left > 0 && to > 0 ? '<p class="xpt-note">' + _hxN(left) + ' XP left from daily hunts today.</p>' : '') + '</div>';
+      '<div class="xpt-title"><h3 id="xpt-h">Today’s XP</h3></div></div>' +
+      // W1613 — the day's total, the daily hunts' 100 as a bar, and what is left of it, on one card
+      '<section class="xpt-card"><img src="assets/forge/crest-' + _xpTodayCrest() + '.webp" alt=""><div><p class="xpt-sum"><b class="xpt-tot">' + _hxN(to) + '</b><small>XP today</small></p>' +
+        '<p class="xpt-cap"><span>Daily hunts</span><b>' + _hxN(d.xp) + ' / ' + cap + '</b></p><div class="xpt-bar"><i style="width:' + Math.max(0, Math.min(100, d.xp / cap * 100)).toFixed(1) + '%"></i></div>' +
+        (left > 0 && to > 0 ? '<p class="xpt-left"><span class="xpt-note">' + _hxN(left) + ' XP left from daily hunts today.</span> <span>Everything else always counts.</span></p>'
+          : '<p class="xpt-left">Daily hunts stop at ' + cap + ' a day. Everything else always counts.</p>') + '</div></section>' + body + '</div>';
   }
   function _xpTodayClose() {
     const o = document.getElementById('xp-today-sheet'); if (!o) return;

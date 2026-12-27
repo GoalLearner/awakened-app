@@ -74,13 +74,14 @@ test('a tap lists where the XP came from: the daily hunts under their 100, the e
   const sh = page.locator('#xp-today-sheet');
   await expect(sh).toBeVisible();
   await expect(sh.locator('.xpt-tot')).toHaveText('165');
+  await expect(sh.locator('.xpt-cap b')).toHaveText('100 / 100');   // W1613 — on the card now, with its bar
   const groups = await sh.locator('.xpt-grp').evaluateAll((gs) => gs.map((g) => ({
     h: (g.querySelector('.xpt-grp-h') as HTMLElement).innerText.replace(/\s+/g, ' '),
     rows: Array.from(g.querySelectorAll('.xpt-it')).map((r) => [(r.querySelector('.xpt-n b') as HTMLElement).innerText, (r.querySelector('.xpt-xp') as HTMLElement).innerText]),
   })));
   expect(groups).toEqual([
-    { h: 'DAILY HUNTS 100 / 100', rows: [['The Sweat Imp', '+25'], ['The Insomniac', '+25'], ['Walk on', '+25'], ['Well rested', '+25'], ['Past the goal', '+0']] },
-    { h: 'EXTRA +65', rows: [['14-day streak', '+25'], ['The Gray Pilgrim', '+40']] },
+    { h: 'Daily hunts +100', rows: [['The Sweat Imp', '+25'], ['The Insomniac', '+25'], ['Walk on', '+25'], ['Well rested', '+25'], ['Past the goal', '+0']] },
+    { h: 'Extra +65', rows: [['14-day streak', '+25'], ['The Gray Pilgrim', '+40']] },
   ]);
   await expect(sh.locator('.xpt-it').filter({ hasText: '+0' })).toContainText('the day was full');
   await expect(sh.locator('.xpt-it').filter({ hasText: 'The Gray Pilgrim' })).toContainText('Weekly boss');
