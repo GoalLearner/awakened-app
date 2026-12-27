@@ -40270,6 +40270,12 @@ html.v4 .tab-btn.active .tab-label{font-weight:700;color:#c9a2ff}
 html.v4 .tab-badge{top:0;left:calc(50% + 9px);box-shadow:0 0 0 2px #0c1115}
 /* what a tab holds starts under the ledge's lips */
 html.v4 .tab-panel{padding-top:16px}
+/* W1627 — Community starts where the other tabs do, and its heading sits closer (owner 2026-12-27: "I don't like this extra space up here") */
+html.v4 .cm-subnav{margin-top:0}
+html.v4 #board-section,html.v4 #guildhall-activity-section{margin-top:0}
+html.v4 .board-head,html.v4 .fa-head{padding-top:10px}
+html.v4 #guildhall-activity-body>.fa-day:first-child{margin-top:0}
+@media (max-width:400px){html.v4 .fa-head .board-h2{font-size:17px;letter-spacing:.3px}}   /* the Hunter / All switch stays on the page */
 /* W1607 — a bar that sticks starts AT the ledge and is solid, so nothing scrolls past in a gap above it (owner 2026-12-26).
    In the Archive only the filters stick: the lens switch went under them and showed below. */
 html.v4 #items-panel{padding-top:0;isolation:isolate}   /* isolate: the ledge's carved corners stay in front of the bars */

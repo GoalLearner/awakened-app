@@ -39,3 +39,16 @@ for (const n of [3, 60]) test('Add Friend, Invite and the invite code show under
   await page.locator('#guildhall-friends-toggle').click();
   await expect.poll(() => wrap.evaluate((e) => e.scrollHeight - e.clientHeight)).toBeLessThanOrEqual(1);
 });
+
+for (const width of [375, 430]) test('W1627 - Community starts where Co-op does, close to its heading, and nothing pokes out at ' + width, async ({ page }) => {
+  await page.setViewportSize({ width, height: 800 });
+  await boot(page, 3);
+  const top = (sel: string) => page.locator(sel).evaluate((e) => e.getBoundingClientRect().top - document.querySelector('#app>header')!.getBoundingClientRect().bottom);
+  const tabs = await top('.cm-subnav');
+  expect(tabs).toBeGreaterThanOrEqual(14);   // under the ledge's carved corners
+  expect(tabs).toBeLessThanOrEqual(17);
+  expect(await top('.fa-head .board-h2')).toBeLessThanOrEqual(85);
+  expect(await page.locator('.guildhall-activity-filter').evaluate((e) => innerWidth - e.getBoundingClientRect().right)).toBeGreaterThanOrEqual(10);
+  await page.evaluate(() => (document.querySelector('[data-cm-pane="board"]') as HTMLElement).click());
+  expect(await top('.board-head')).toBeLessThanOrEqual(62);
+});
