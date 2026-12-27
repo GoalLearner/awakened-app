@@ -47715,17 +47715,20 @@
     keys.forEach(function (k) { xp += _hxXpOf(D, k); wins += Number(D.wins[k]) || 0; if (D.xp[k] && D.xp[k].cap >= cap) full++; });
     return [['XP', _hxN(xp), '', 1], ['Hunts won', _hxN(wins)], ['Days at ' + cap + ' XP', _hxN(full)]];
   }
+  // The phone's readings are kept for LB_DAILY_RETENTION_DAYS: a month or year that began before then would add up short, so it shows none.
+  function _hxKept(from) { const t = new Date(getDeviceLocalDate() + 'T12:00:00'); t.setDate(t.getDate() - LB_DAILY_RETENTION_DAYS); return from >= _localDateKey(t); }
   function _hxMonthHtml(D) {
     const now = getDeviceLocalDate(), base = new Date(now + 'T12:00:00'); base.setDate(1); base.setMonth(base.getMonth() + _hxL.mo);
     const y = base.getFullYear(), m = base.getMonth(), n = new Date(y, m + 1, 0).getDate(), keys = [];
     for (let d = 1; d <= n; d++) keys.push(_hxKey(y, m, d));
     const past = keys.filter(function (k) { return k <= now; });
-    return _hxPeriod(MONTH_NAMES[m] + ' ' + y, _hxL.mo ? '' : 'So far', 'mo', keys[0] > (D.first || now), _hxL.mo < 0) + _hxTotals(_hxSum(D, past).concat(_hxReadings(past)));
+    return _hxPeriod(MONTH_NAMES[m] + ' ' + y, _hxL.mo ? '' : 'So far', 'mo', keys[0] > (D.first || now), _hxL.mo < 0) + _hxTotals(_hxSum(D, past).concat(_hxKept(keys[0]) ? _hxReadings(past) : []));
   }
   function _hxYearHtml(D) {
     const now = getDeviceLocalDate(), y = String(+now.slice(0, 4) + _hxL.yr);
-    const days = Object.keys(Object.assign({}, D.xp, D.wins)).filter(function (k) { return _DAY_RE.test(k) && k.slice(0, 4) === y && k <= now; });
-    return _hxPeriod(y, _hxL.yr ? '' : 'So far', 'yr', y > (D.first || now).slice(0, 4), _hxL.yr < 0) + _hxTotals(_hxSum(D, days));
+    const days = [];
+    for (let d = new Date(+y, 0, 1, 12); d.getFullYear() === +y; d.setDate(d.getDate() + 1)) { const k = _localDateKey(d); if (k > now) break; days.push(k); }
+    return _hxPeriod(y, _hxL.yr ? '' : 'So far', 'yr', y > (D.first || now).slice(0, 4), _hxL.yr < 0) + _hxTotals(_hxSum(D, days).concat(_hxKept(y + '-01-01') ? _hxReadings(days) : []));
   }
   // Marks: the closest first, the earned at the foot with the day each was earned. Marks only habits could move (vows, packs,
   // Perfect Days, a streak on a habit) are left off unless they were earned.

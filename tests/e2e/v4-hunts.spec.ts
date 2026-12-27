@@ -702,12 +702,12 @@ test.describe('the Ledger, in boxes', () => {
     await expect(page.locator('#ledger-view .hx-ph h4')).not.toHaveText(was || '');
     await expect(page.locator('[data-hx-nav="mo:1"]')).toBeEnabled();
   });
-  test('the year: its XP, hunts won and 100 XP days, each year its own, and no calendar', async ({ page }) => {
+  test('the year: its totals with the steps, each year its own, no calendar; a year older than the readings shows none', async ({ page }) => {
     await boot(page, LEDGER);
     await open(page, 2);
     const same = key(0).slice(0, 4) === key(1).slice(0, 4), y = +key(0).slice(0, 4);
     await expect(page.locator('#ledger-view .hx-ph h4')).toHaveText(String(y));
-    expect(await totals(page)).toEqual(['XP' + (same ? 272 : 242), 'Hunts won' + (same ? 6 : 4), 'Days at 100 XP1']);
+    expect((await totals(page)).slice(0, 6)).toEqual(['XP' + (same ? 272 : 242), 'Hunts won' + (same ? 6 : 4), 'Days at 100 XP1', 'Steps' + (same ? '9,200' : '4,200'), 'Flights0', 'Calories0']);
     await expect(page.locator('#ledger-view :is(.hx-yg, .hx-yd, .hx-ro)')).toHaveCount(0);
     for (let i = y; i > 2024; i--) await page.locator('[data-hx-nav="yr:-1"]').dispatchEvent('click');
     await expect(page.locator('#ledger-view .hx-ph h4')).toHaveText('2024');
