@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.12';   // W1605: above build 814 (labelled 4.0.12) in TestFlight; 4.0.11 was never released
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.12-w1635';   // 4.0.11
+  const APP_BUILD_TAG = '4.0.12-w1636';   // 4.0.11
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -32241,10 +32241,14 @@
     const raw  = base + RELIC_STAT_WEIGHT * _relicTotalBonus(card);
     return Math.max(10, Math.round(raw / 10) * 10);
   }
+  // W1636 — owner 2026-12-27: "Make it 100,000 to purchase S-Tier items" (was ~39,600, about 20% over an A-tier ultra).
+  // Buy only: the sell price stays on the base value. Net worth counts items at the shop price, so it follows this.
+  const RELIC_BUY_S_TIER = 100000;
   function relicBuyPrice(cardId) {
     const base = _relicBaseValue(cardId);
     if (base == null) return null;
     const card = CARDS[cardId];
+    if (card.tier === 'S' && card.rarity !== 'mythic') return RELIC_BUY_S_TIER;
     const mult = _relicSqueezed(card) ? RELIC_SQUEEZE_BUY_MULT : 1;   // W804
     return Math.max(10, Math.round(base * RELIC_BUY_MARKUP * mult / 10) * 10);   // +25% buy markup (+30% more on rare/ultra)
   }
@@ -32474,7 +32478,7 @@
     return '<button class="market-trade market-trade--buy' + (affordable ? '' : ' is-disabled') + '" ' +
       'type="button" data-market-action="buy" data-card-id="' + esc(card.id) + '">' +
       '<span class="market-trade-label">BUY</span>' +
-      '<span class="market-trade-amt">−' + buy + _marketSoulsSvg() + '</span>' +
+      '<span class="market-trade-amt">−' + buy.toLocaleString('en-US') + _marketSoulsSvg() + '</span>' +
     '</button>' +
     (need > 0 ? '<div class="market-trade-need">Need ' + need + ' more</div>' : '');
   }
