@@ -40856,13 +40856,13 @@ html.v4 .mu-ttl{font:700 14px/18px var(--fg-s);letter-spacing:0;text-transform:n
 html.v4 .mu-mv{font:700 14px/18px var(--fg-s)}
 html.v4 .mu-top{padding-left:0;padding-right:0}
 html.v4 .mu-boss{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-end;height:226px;margin:2px -2px 0;padding:0 23px 12px 17px;border:solid transparent;border-width:11px 10px;border-radius:14px;box-shadow:0 0 24px rgba(240,180,70,.14);box-sizing:border-box}
-html.v4 .mu-boss--god{height:206px}
+html.v4 .mu-boss--god{height:236px}   /* W1628 — tall enough for his whole face above the name (owner 2026-12-27) */
 html.v4 .mu-boss::after{content:"";position:absolute;z-index:-1;inset:-11px -10px;border:solid transparent;border-width:11px 10px;border-image:url(assets/forge/frame-gold.webp) 177 177/46px 46px stretch;pointer-events:none}
 html.v4 .mu-boss::before{content:"";position:absolute;z-index:-2;inset:-4px -3px;border-radius:8px;background:linear-gradient(transparent 48%,rgba(5,7,11,.82) 76%,#05070b);pointer-events:none}
-html.v4 .mu-boss--god::before{background:linear-gradient(transparent 56%,rgba(5,7,11,.8) 80%,#05070b)}
+html.v4 .mu-boss--god::before{background:linear-gradient(transparent 66%,rgba(5,7,11,.82) 82%,#05070b)}
 html.v4 .mu-boss :is(.mu-bpic,.mu-emb,.mu-por){position:absolute;z-index:-3;inset:-4px -3px;width:auto;height:auto;border:0;border-radius:8px;background-color:#05070b;box-shadow:none;overflow:hidden}
 html.v4 .mu-boss .mu-bpic img{display:block;width:100%;height:auto}
-html.v4 .mu-boss .mu-por{width:calc(100% + 6px);height:calc(100% + 8px);object-fit:cover;object-position:50% 57%}
+html.v4 .mu-boss .mu-por{width:calc(100% + 6px);height:calc(100% + 8px);object-fit:cover;object-position:50% 0}
 html.v4 .mu-boss .mu-emb{padding-bottom:62px;background:radial-gradient(62% 74% at 50% 34%,rgba(190,24,30,.62),rgba(74,8,16,.5) 52%,transparent),#07070b}
 html.v4 .mu-boss .mu-emb svg{width:104px;height:104px}
 html.v4 .mu-boss .mu-emb.is-down{background:radial-gradient(62% 74% at 50% 34%,rgba(110,34,38,.4),transparent),#07070b}

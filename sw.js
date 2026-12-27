@@ -234,6 +234,7 @@ const PRECACHE_ASSETS = [
   '/assets/forge/crest-sp.webp',
   '/assets/forge/frame-bronze.webp',
   '/assets/forge/frame-gold.webp',
+  '/assets/forge/raid-god.webp',
   '/assets/forge/frame-iron.webp',
   '/assets/forge/frame-silver.webp',
   '/assets/forge/frame-you.webp',

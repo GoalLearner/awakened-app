@@ -89,3 +89,17 @@ test('Today’s XP: every boss there is has a picture that exists', async ({ pag
     .filter(([name, src, w]) => !w || (src === 'assets/forge/gate.webp' && name !== 'The Worldgate')));
   expect(bad).toEqual([]);
 });
+
+for (const w of [375, 430]) test('Raids: the Grinning God’s whole face is in the frame, centered, his smile above his name at ' + w, async ({ page }) => {
+  await boot(page, w, 932);
+  await gate(page, '2026-12-20');
+  await page.locator('[data-mu-go="raids"]').click(); await page.waitForTimeout(900);
+  const r = await page.evaluate(() => {
+    const i = document.querySelector('.mu-boss--god .mu-por') as HTMLImageElement, b = i.getBoundingClientRect(), n = document.querySelector('.mu-boss--god h2')!.getBoundingClientRect();
+    const z = Math.max(b.width / i.naturalWidth, b.height / i.naturalHeight);   // cover, from the top
+    return { ok: i.complete && i.naturalWidth === 1296, off: Math.abs(b.left + b.width / 2 - innerWidth / 2), teeth: b.top + 505 * z, chin: b.top + 604 * z, name: n.top, end: b.bottom, ears: [b.left + b.width / 2 - 218 * z - b.left, b.right - (b.left + b.width / 2 + 218 * z)] };
+  });
+  expect(r.ok).toBe(true); expect(r.off).toBeLessThanOrEqual(2);
+  expect(r.teeth).toBeLessThanOrEqual(r.name + 4); expect(r.chin).toBeLessThan(r.end); expect(Math.min(...r.ears)).toBeGreaterThan(20);
+  if (process.env.SHOTS) await page.screenshot({ path: process.env.SHOTS + '/god-' + w + '.png', clip: { x: 0, y: 0, width: w, height: 620 } });
+});

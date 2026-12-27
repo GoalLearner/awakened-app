@@ -9242,7 +9242,7 @@
   function _muRaidsHtml(feed) {
     const live = feed ? _muTeams(feed) : [], n = live.length, mine = live.find(function (t) { return t.mine; });
     const goal = feed ? feed : { goal_steps: 200000, goal_flights: 200, window_hours: 80 };
-    let h = '<section class="mu-foe mu-boss mu-boss--god mu-e" style="--d:120ms"><img class="mu-por" src="' + esc(getBossArtPath('the_grinning_god')) + '" alt="The Grinning God" data-mu-court onerror="this.style.visibility=\'hidden\'">' +
+    let h = '<section class="mu-foe mu-boss mu-boss--god mu-e" style="--d:120ms"><img class="mu-por" src="assets/forge/raid-god.webp" alt="The Grinning God" data-mu-court onerror="this.style.visibility=\'hidden\'">' +
       '<div class="mu-ft"><h2>The Grinning God</h2><p class="mu-fs"><span class="mu-chip">S-rank</span></p><p class="mu-live">' +
         (n ? '<i></i><span><b>' + live.reduce(function (a, t) { return a + t.m.length; }, 0) + '</b> hunters in raids</span>' : (feed ? 'No raids' : '')) + '</p></div></section>' +
       '<p class="mu-rule is-mono mu-e" style="--d:160ms">6 hunters · <b class="s">' + _wgFmt(goal.goal_steps) + ' steps</b> + <b class="f">' + _wgFmt(goal.goal_flights) + ' flights</b> · ' + (goal.window_hours | 0) + 'h</p>';
