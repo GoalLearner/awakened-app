@@ -11,6 +11,9 @@ import { test, expect, Page } from '@playwright/test';
 const SHOTS = process.env.HF_SHOTS || '';
 
 async function boot(page: Page, rows: unknown[], souls: unknown[]) {
+  // midday today: just after midnight, rows "40 minutes ago" belong to yesterday and the day splits in two
+  const noon = new Date(); noon.setHours(12, 0, 0, 0);
+  await page.clock.install({ time: noon });
   await page.addInitScript(([rows, souls]) => {
     const css = '#awakened-splash,#fri-challenge-overlay,#fri-challenge-modal,#upd-banner,#fa-coachmark-overlay{display:none!important;visibility:hidden!important;pointer-events:none!important}';
     const inject = () => { const root = document.head || document.documentElement; if (root && !document.getElementById('e2e-splash-kill')) { const s = document.createElement('style'); s.id = 'e2e-splash-kill'; s.textContent = css; root.appendChild(s); } };
