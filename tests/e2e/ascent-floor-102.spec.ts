@@ -72,7 +72,7 @@ test('W1348 — Flames: floor 102 beaten, Dragon Slayer burns, and Flames burns 
   await page.evaluate(() => localStorage.setItem('hb_arena_title', 'beyond_dragon_slayer'));
   await openTitles(page);
   await expect(page.locator(B + ' .tm-row--worn .nm.ttl-fire')).toHaveText('Dragon Slayer');   // its own colour: fire
-  await expect(page.locator(B + ' .tm-row--worn .tm-gem.ttl-flame')).toHaveCount(1);
+  await expect(page.locator(B + ' .tm-row--worn .tm-gem.ttl-p13')).toHaveCount(1);
   // owner: "Make sure that exit isn't blocking the color" — the list scrolls in a box that starts below the EXIT pill
   const gap = await page.evaluate(() => { const b = document.getElementById('arena-body')!.getBoundingClientRect(), x = document.getElementById('arena-close')!.getBoundingClientRect(); return b.top - x.bottom; });
   expect(gap).toBeGreaterThanOrEqual(0);

@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.12';   // W1605: above build 814 (labelled 4.0.12) in TestFlight; 4.0.11 was never released
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.12-w1638';   // 4.0.11
+  const APP_BUILD_TAG = '4.0.12-w1639';   // 4.0.11
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -13569,6 +13569,7 @@
   let _faWired = false;
   try { _faSeenTs = Number(localStorage.getItem('hb_fa_seen_ts') || 0) || 0; } catch (_) {}
   if (!_faSeenTs) { _faSeenTs = Date.now() - 86400000; try { localStorage.setItem('hb_fa_seen_ts', String(_faSeenTs)); } catch (_) {} }
+  const _FA_PAINT = { boss_kill: 0, ultra_rare_drop: 1, mythic_drop: 1, rare_item_drop: 2, verified_sleep_7h: 3, verified_workout: 4, step_milestone_bucket: 5, step_100k_club_unlocked: 5, flights_milestone_bucket: 6, rank_up: 7, shadow_drop: 8, arena_title_earned: 9, hall_of_fame_entry: 10, raid_won: 10, verified_streak: 11, perfect_day: 11 };
   const _FA_ICON = { shadow_drop: ['✧', 'shadow'], boss_kill: ['⚔', 'combat'], rank_up: ['◆', 'rank'], step_milestone_bucket: ['⇈', 'step'], ultra_rare_drop: ['✦', 'ultra'], mythic_drop: ['✦', 'mythic'], raid_won: ['♛', 'mythic'], rare_item_drop: ['◆', 'rare'], step_100k_club_unlocked: ['⇈', 'club'], verified_streak: ['✦', 'verify'], verified_workout: ['✦', 'verify'], verified_sleep_7h: ['☾', 'verify'], flights_milestone_bucket: ['▲', 'flight'], arena_title_earned: ['❖', 'arenatitle'], perfect_day: ['★', 'perfect'] , hall_of_fame_entry: ['♛', 'club'], awakened_summit: ['♛', 'mythic']};
   function _faTs(ev) { const t = ev && ev.createdAt ? Date.parse(ev.createdAt) : 0; return Number.isFinite(t) ? t : 0; }
   function _faDayBucket(ts) {
@@ -13605,7 +13606,8 @@
       if (art) return '<span class="fa-myth fa-myth--ico" aria-hidden="true"><i class="fa-myth-ring"></i><span class="fa-myth-in"><img src="' + esc(art) + '" alt="" draggable="false"></span></span>';
     }
     if (ev && ev.eventType === 'awakened_summit') return '<span class="fa-ico fa-ico--summit" aria-hidden="true"><img src="assets/coach/first-awakened-idle.png" alt="" draggable="false"></span>';
-    return '<span class="fa-ico fa-ico--' + ic[1] + '" aria-hidden="true">' + ic[0] + '</span>';
+    const n = _FA_PAINT[ev && ev.eventType];   // W1639 — painted, one strip; the glyph stays in the page as the fallback
+    return '<span class="fa-ico fa-ico--' + ic[1] + (n >= 0 ? ' fa-ico--p" style="--i:' + n : '') + '" aria-hidden="true">' + ic[0] + '</span>';
   }
   function _faChipCls(cls) {
     if (cls === 'combat') return 'bs';
@@ -17833,7 +17835,7 @@
     ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', 'A title dropped: ' + t.name);
     let rays = ''; for (let i = 0; i < 12; i++) rays += '<i style="--a:' + (i * 30) + 'deg"></i>';
     ov.innerHTML = '<div class="ud-flash"></div><div class="ud-rays" aria-hidden="true">' + rays + '</div>' +
-      '<div class="ud-card"><div class="ud-eyebrow">A title dropped</div><div class="ud-em ud-em--goat" aria-hidden="true">\ud83d\udc10</div>' +
+      '<div class="ud-card"><div class="ud-eyebrow">A title dropped</div><div class="ud-em ud-em--goat" aria-hidden="true"></div>' +
         '<div class="ud-kind">Mega-Rare · ' + S_DROPS.title.pct + '%</div><div class="ud-name">' + esc(t.name) + '</div>' +
         '<div class="ud-btns"><button type="button" class="ud-btn ud-btn--main" data-ud="wear">Wear it</button></div>' +
         '<button type="button" class="ud-later" data-ud="later">Later</button></div>';
@@ -19782,7 +19784,7 @@
     } catch (_) {}
   };
   function _arBody() { return document.getElementById('arena-body'); }
-  function _arSet(html) { const b = _arBody(); if (b) { b.classList.remove('ar-body--mx', 'ar-body--fg'); b.innerHTML = html; try { b.closest('.ar-overlay').classList.toggle('fg-bt', !!b.querySelector('.pkb2:not(.ct-bt)')); b.closest('.ar-overlay').classList.toggle('ar--tw', !!b.querySelector('.tw--forge, .mx--forge')); } catch (_) {} } try { window.FighterRive && FighterRive.sweep && FighterRive.sweep(); } catch (_) {} }   // W1058 — the Matchup re-adds its own padding. W1534 — the rigs of the screen it replaced go now
+  function _arSet(html) { const b = _arBody(); if (b) { b.classList.remove('ar-body--mx', 'ar-body--fg'); b.innerHTML = html; try { b.closest('.ar-overlay').classList.toggle('fg-bt', !!b.querySelector('.pkb2:not(.ct-bt)')); b.closest('.ar-overlay').classList.toggle('ar--tw', !!b.querySelector('.tw--forge, .mx--forge')); b.closest('.ar-overlay').classList.toggle('fg-tm', !!b.querySelector('.tm-ladder')); } catch (_) {} } try { window.FighterRive && FighterRive.sweep && FighterRive.sweep(); } catch (_) {} }   // W1058 — the Matchup re-adds its own padding. W1534 — the rigs of the screen it replaced go now
   function _arBodyMode(tower) { const b = _arBody(); if (b) { b.classList.toggle('ar-body--bleed', !!tower); b.classList.remove('ar-body--clip'); } }   // W1348 — --clip: the Titles view's own
   function _arD(n) { return Math.round((Number(n) || 0) * _ASC_DISP); }
   function _arFoeSil() {
@@ -26623,11 +26625,10 @@
     // W1315 — the worn title's colour: its own (the tier) or one of the name's inks; the worn row previews it
     const tiId = equipped ? _titleInkLocal().id : '', tiIt = tiId ? _wxSlotItem('ink', tiId) : null;
     const wornNm = !tiIt ? { cls: '', attr: '' } : tiIt.grad ? { cls: ' wx-ink-g', attr: ' style="background-image:linear-gradient(100deg,' + tiIt.grad + ')"' } : { cls: '', attr: ' style="color:' + tiIt.css + '"' };
-    const wornGem = !tiIt ? '' : ' style="background:' + (tiIt.grad ? 'linear-gradient(135deg,' + tiIt.grad + ')' : tiIt.css) + ';box-shadow:0 0 8px ' + (tiIt.glow || tiIt.css) + '"';   // W1316 — the gem wears it too
     let inkRow = '';
     if (equipped) {
       const sw = (id, cls, c, label) => '<button type="button" class="tm-ink' + cls + (tiId === id ? ' on' : '') + '" data-ar="tink" data-ink="' + id + '" style="--c:' + c + '" role="radio" aria-checked="' + (tiId === id) + '"' + (/ lock/.test(cls) ? ' aria-disabled="true"' : '') + ' aria-label="' + label + '"></button>';
-      inkRow = '<div class="tm-inks"><span class="lbl">TITLE COLOR</span><div class="sw" role="radiogroup" aria-label="Title color">' +
+      inkRow = '<div class="tm-inks"><span class="lbl">Title color</span><div class="sw" role="radiogroup" aria-label="Title color">' +
         sw('', ' tm-ink--tier', _PC_TIER_COLORS[equipped.tier] || '#f5b842', 'The title&#39;s own color') +
         WX_INKS.filter((k) => !k.hol || _holOwned(k.item)).map((k) => { const open = _titleInkOpen(k); return sw(k.id, open ? '' : ' lock', k.grad ? 'linear-gradient(135deg,' + k.grad + ')' : k.css, k.n + (open ? '' : ', unlocks at floor ' + TITLE_INK_LIVING_FLOOR)); }).join('') +
         (() => { const open = _titleFlamesOpen(); return sw('flames', ' tm-ink--fire' + (open ? '' : ' lock'), '#ff6a1f', 'Flames' + (open ? '' : ', unlocks at floor ' + ASCENT_DRAGON_FLOOR)); })() +   // W1348 — Dragon Slayer's reward, last
@@ -26640,23 +26641,23 @@
       const isNext = !unlocked && !firstLockedSeen;
       if (isNext) firstLockedSeen = true;
       let right;
-      if (isEq) right = '<span class="tm-worn">WORN</span>';
-      else if (unlocked) right = '<span class="tm-equip">EQUIP</span>';
+      if (isEq) right = '<span class="tm-worn">Worn</span>';
+      else if (unlocked) right = '<span class="tm-equip">Equip</span>';
       else if (t.kind === 'summit') {
         const fc = st.highestCleared || 0;
-        right = '<span class="tm-prog tm-prog--summit"><span class="n">FLOOR ' + fc + ' / ' + ASCENT_FLOORS + '</span>' +
+        right = '<span class="tm-prog tm-prog--summit"><span class="n">Floor ' + fc + ' / ' + ASCENT_FLOORS + '</span>' +
           '<span class="bar"><span style="width:' + Math.round(Math.min(1, fc / ASCENT_FLOORS) * 100) + '%"></span></span></span>';
       }
       else if (t.kind === 'gate') {   // W1435 — a kill count, not a floor
         const kc = _titleGateKills();
-        right = '<span class="tm-prog"><span class="n">KILLS ' + kc + ' / ' + t.kills + '</span>' +
+        right = '<span class="tm-prog"><span class="n">Kills ' + kc + ' / ' + t.kills + '</span>' +
           '<span class="bar"><span style="width:' + Math.round(Math.min(1, kc / t.kills) * 100) + '%"></span></span></span>';
       }
       else if (isNext && t.kind !== 'beyond') {   // W1344 — the King shows a lock, never a FLOOR 100 / 101 bar
         const prevFloor = i > 0 ? (ARENA_TITLES[i - 1].floor || 0) : 0;
         const fc = st.highestCleared || 0;
         const frac = Math.max(0, Math.min(1, (fc - prevFloor) / ((t.floor || 1) - prevFloor)));
-        right = '<span class="tm-prog"><span class="n">FLOOR ' + fc + ' / ' + t.floor + '</span>' +
+        right = '<span class="tm-prog"><span class="n">Floor ' + fc + ' / ' + t.floor + '</span>' +
           '<span class="bar"><span style="width:' + Math.round(frac * 100) + '%"></span></span></span>';
       } else {
         right = '<svg class="tm-lock" width="11" height="11" viewBox="0 0 14 14" aria-hidden="true"><g stroke="#6b6b86" stroke-width="1.2" fill="none"><rect x="3.2" y="6" width="7.6" height="5.6" rx="1.2"/><path d="M4.8 6V4.4a2.2 2.2 0 0 1 4.4 0V6"/></g></svg>';
@@ -26667,13 +26668,13 @@
       const tap = unlocked ? ' data-ar="equip" data-tid="' + esc(t.id) + '"' : '';
       return '<div class="' + cls + '"' + tap + '>' +
         '<span class="at">' + (t.kind === 'summit' ? 'F' + ASCENT_FLOORS : t.kind === 'gate' ? 'G' + t.gate : 'F' + t.floor) + '</span>' +
-        '<span class="tm-gem' + (unlocked ? '' : ' locked') + (burn ? ' ttl-flame' : unlocked || _titleGoat(t.id) ? _titleGemCls(t.id) : '') + '"' + (isEq ? wornGem : '') + '></span>' +
+        '<span class="tm-gem' + (unlocked ? '' : ' locked') + _titleGemCls(t.id) + '"></span>' +
         '<span class="nm' + (isEq ? wornNm.cls : '') + (burn ? ' ttl-fire' : '') + '"' + (isEq ? wornNm.attr : '') + '>' + esc(t.name) + '</span>' + right + '</div>';
     }).join('');
     _arSet(
       '<div class="tm-head"><div class="tm-name">Titles</div></div>' +   // W1333 — no kicker, no sub
-      '<div class="tm-band"><span class="lbl">HIGHEST FLOOR</span>' +
-        '<span class="num">' + ascentBoardFloor() + '<span style="font-size:0.5em;color:#6b6b86"> / ' + ascentFloorTop() + '</span></span></div>' +   // W1344
+      '<div class="tm-band"><span class="lbl">Highest floor</span>' +
+        '<span class="num">' + ascentBoardFloor() + '<span class="of"> / ' + ascentFloorTop() + '</span></span></div>' +   // W1344
       inkRow +
       '<div class="tm-ladder">' + rows + '</div>' +
       '<div class="ar-spacer"></div>' +
@@ -53052,7 +53053,7 @@
                 ? ''
                 : '<button class="sc-edit-btn" id="sc-name-edit" aria-label="Edit name">✎</button>') +
               // W1020 — the equipped Arena title, as a plate beside the name (nothing when no title is equipped)
-              (function () { let t = null, burn = false, gem = ''; try { const eq = getEquippedArenaTitle(); t = eq && eq.name; burn = !!eq && _titleBurns(eq.id, _titleInkLocal().id); if (eq && eq.id === 'beyond_architect') gem = '<i class="ttl-tower" aria-hidden="true"></i>'; } catch (_) {} return t ? '<span class="sc-title-chip' + (burn ? ' sc-title-chip--fire' : '') + '">' + gem + (burn ? '<span class="ttl-fire">' + esc(t) + '</span>' : esc(t)) + '</span>' : ''; })() +   // W1348
+              (function () { let t = null, burn = false, gem = ''; try { const eq = getEquippedArenaTitle(); t = eq && eq.name; burn = !!eq && _titleBurns(eq.id, _titleInkLocal().id); if (eq && eq.id === 'beyond_architect') gem = '<i class="' + _titleGemCls(eq.id).trim() + '" aria-hidden="true"></i>'; } catch (_) {} return t ? '<span class="sc-title-chip' + (burn ? ' sc-title-chip--fire' : '') + '">' + gem + (burn ? '<span class="ttl-fire">' + esc(t) + '</span>' : esc(t)) + '</span>' : ''; })() +   // W1348
             '</div>' +
             // Inline stat strip — carries .sc-hero-class + data-class-key
             // on the class segment so the existing class-detail delegated
@@ -70488,7 +70489,7 @@
           const _ti = _titleInkRow(_titleInkFor(row, isMe));   // W1316 — the title's colour
           const _burn = _titleBurns(tdef.id, _titleInkFor(row, isMe));   // W1348
           classLabel = '<span class="lb-rank-class lb-rank-class--' + _lbTier + _ti.cls + '"' + _ti.attr + '>' +
-            '<i class="lb-rank-gem' + (_burn ? ' ttl-flame' : _titleGemCls(tdef.id)) + '" aria-hidden="true"></i>' +
+            '<i class="lb-rank-gem' + _titleGemCls(tdef.id) + '" aria-hidden="true"></i>' +
             '<span class="lb-rank-class-name' + (_burn ? ' ttl-fire' : '') + '">' + esc(tdef.name) + '</span>' + _stampsBox +
           '</span>';
         }
@@ -71166,7 +71167,7 @@
           const _ti = _titleInkRow(_titleInkFor(null, true));   // W1316 — the title's colour
           const _burn = _titleBurns(tdef.id, _titleInkFor(null, true));   // W1348
           classLabel = '<span class="lb-rank-class lb-rank-class--' + tier + _ti.cls + '"' + _ti.attr + '>' +
-            '<i class="lb-rank-gem' + (_burn ? ' ttl-flame' : _titleGemCls(tdef.id)) + '" aria-hidden="true"></i><span class="lb-rank-class-name' + (_burn ? ' ttl-fire' : '') + '">' + esc(tdef.name) + '</span></span>';
+            '<i class="lb-rank-gem' + _titleGemCls(tdef.id) + '" aria-hidden="true"></i><span class="lb-rank-class-name' + (_burn ? ' ttl-fire' : '') + '">' + esc(tdef.name) + '</span></span>';
         }
       }
     } catch (_) {}
@@ -73259,7 +73260,7 @@
     // W1315 — the title in its chosen ink: the own card reads this phone's choice, a visitor's card the published one
     const tInk = titleName ? _titleInkAttrs(isOwn ? _titleInkLocal().id : (data.cardTitleInk || ''), tierColor) : { cls: '', style: '--tc:#8e8ca6' };
     const tBurn = !!titleName && _titleBurns(titleId, isOwn ? _titleInkLocal().id : (data.cardTitleInk || ''));   // W1348 — Dragon Slayer burns
-    const tGem = tBurn ? '<i class="ttl-flame"></i>' : '<i class="' + (titleName ? _titleGemCls(titleId).trim() : '') + '"></i>', tSpan = tBurn ? '<span class="ttl-fire">' : '<span>';
+    const tGem = '<i class="' + (titleName ? _titleGemCls(titleId).trim() : '') + '"></i>', tSpan = tBurn ? '<span class="ttl-fire">' : '<span>';
     const titleHtml = isOwn
       ? '<button type="button" class="pcc-title pcc-title--pick' + (titleName ? '' : ' pcc-title--none') + tInk.cls + '" data-pctitle="1" style="' + tInk.style + '">' + tGem + tSpan + (titleName ? esc(titleName) : 'Choose a title') + '</span>' + _PCC_CHEV_SM + '</button>'
       : (titleName ? '<div class="pcc-title' + tInk.cls + '" style="' + tInk.style + '">' + tGem + tSpan + esc(titleName) + '</span></div>' : '');
@@ -73960,10 +73961,10 @@
   // its gem a small flame, wherever it shows with no colour picked for it (a picked ink still wins: it was chosen).
   // W1348 — then "It unlocks the burning flames effect": the Flames colour burns any title.
   // W1535 — The King (floor 103) wears a crown for its gem, wherever the gem shows (a burning title keeps its flame)
-  function _titleCrown(titleId) { return titleId === 'beyond_forbidden_one' || titleId === 'beyond_queen'; }   // W1552 — Queen wears the crown too
-  // W1559 — GOAT's gem is a goat (owner 2026-12-19: "with the goat symbol instead of the red triangle")
-  function _titleGoat(titleId) { return titleId === 'gate_blood_red'; }
-  function _titleGemCls(titleId) { return _titleCrown(titleId) ? ' ttl-crown' : _titleGoat(titleId) ? ' ttl-goat' : titleId === 'beyond_architect' ? ' ttl-tower' : ''; }   // W1560 — Final Boss: the Architect's own tower, burning (owner 2026-12-19)
+  // W1639 — every title wears a painted emblem, wherever it shows: one strip, in this order. Final Boss's tower burns (its own
+  // twenty frames). They took the place of the diamond, the drawn crown, the goat emoji and the small flame.
+  const _TITLE_PAINT = ['rt_contender', 'rt_brawler', 'rt_duelist', 'rt_blade', 'rt_reaver', 'rt_elite', 'rt_warbringer', 'rt_sovereign', 'rt_apex', 'rt_monarch', 'rt_grandmaster', 'summit_second_awakened', 'beyond_the_king', 'beyond_dragon_slayer', 'beyond_forbidden_one', 'beyond_queen', 'beyond_him', 'beyond_her', 'beyond_architect', 'gate_blood_red'];
+  function _titleGemCls(titleId) { const n = _TITLE_PAINT.indexOf(titleId); return n < 0 ? '' : ' ttl-p ttl-p' + n + (titleId === 'beyond_architect' ? ' ttl-tower' : ''); }
   function _titleBurns(titleId, inkId) { if (inkId === 'flames') return !!titleId; return titleId === 'beyond_dragon_slayer' && !(inkId && _wxSlotItem('ink', inkId)); }
   function _titleInkAttrs(id, tierColor) {
     const it = id ? _wxSlotItem('ink', id) : null;

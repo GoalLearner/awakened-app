@@ -1,6 +1,6 @@
 // ─────────────────────────────────────────────────────────────
 // INCREMENT THIS VERSION NUMBER WITH EVERY NETLIFY DEPLOYMENT
-const CACHE_VERSION = 'v7.209';
+const CACHE_VERSION = 'v7.210';
 // ─────────────────────────────────────────────────────────────
 
 const CACHE_NAME = 'awakened-cache-' + CACHE_VERSION;
@@ -225,6 +225,9 @@ const PRECACHE_ASSETS = [
   // Licenses: assets/audio/LICENSES.md.
   // W1605 — the redesign's metal, stone and gems
   '/assets/forge/big.webp',
+  '/assets/forge/feed-icons.webp',
+  '/assets/forge/title-icons.webp',
+  '/assets/forge/title-goat.webp',
   '/assets/forge/crest-a.webp',
   '/assets/forge/crest-b.webp',
   '/assets/forge/crest-c.webp',

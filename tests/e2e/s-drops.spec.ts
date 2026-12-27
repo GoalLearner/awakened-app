@@ -109,7 +109,7 @@ test.describe('S-tier drops (W1559)', () => {
     const ov = page.locator('#title-drop-overlay');
     await expect(ov).toBeVisible({ timeout: 8000 });
     await expect(ov.locator('.ud-name')).toHaveText('GOAT');
-    await expect(ov.locator('.ud-em')).toHaveText('🐐');
+    expect(await ov.locator('.ud-em').evaluate((el) => getComputedStyle(el).backgroundImage)).toContain('title-goat.webp');   // W1639 — painted
     await expect(ov.locator('.ud-kind')).toHaveText('Mega-Rare · 1%');
     await shot(page, 'title-drop');
     await page.reload();   // closed before it was answered: it comes back
@@ -204,7 +204,7 @@ test.describe('S-tier drops (W1559)', () => {
     const dt = page.locator('#ct-dt');
     await expect(dt.locator('.ct-dt-row.mythic .od')).toHaveText('OWNED');
     await expect(dt.locator('.ct-dt-row.title .od')).toHaveText('EARNED');
-    await expect(dt.locator('.ct-dt-row.title .gem')).toHaveClass(/ttl-goat/);
+    await expect(dt.locator('.ct-dt-row.title .gem')).toHaveClass(/ttl-p19/);
     await dt.scrollIntoViewIfNeeded();
     await shot(page, 'gatewarden-table');
     // the card and the titles list
@@ -214,12 +214,12 @@ test.describe('S-tier drops (W1559)', () => {
     await page.addStyleTag({ content: '#reveal-overlay{display:none!important}' });   // W1637 - the helm's own reveal plays over the card now; it is not what this looks at
     const pick = page.locator('#pc-body button.pcc-title--pick');
     await expect(pick).toHaveText(/GOAT/);
-    await expect(pick.locator('i')).toHaveClass('ttl-goat');
+    await expect(pick.locator('i')).toHaveClass('ttl-p ttl-p19');
     await shot(page, 'card');
     await pick.click();
     const row = page.locator('#arena-overlay .tm-row--worn');
     await expect(row.locator('.nm')).toHaveText('GOAT');
-    await expect(row.locator('.tm-gem')).toHaveClass(/ttl-goat/);
+    await expect(row.locator('.tm-gem')).toHaveClass(/ttl-p19/);
     await expect(row.locator('.tm-gem')).not.toHaveClass(/locked/);
     await row.scrollIntoViewIfNeeded();
     await shot(page, 'titles');
@@ -237,10 +237,10 @@ test.describe('S-tier drops (W1559)', () => {
       const c = getComputedStyle(el), url = c.backgroundImage.replace(/^url\("?|"?\)$/g, '');
       const img = new Image(); img.src = url; await img.decode();
       const a = el.getAnimations()[0], at = (t: number) => { a.currentTime = t; return getComputedStyle(el).backgroundPositionX; };
-      a.pause(); const out = { size: [img.naturalWidth, img.naturalHeight], box: [el.clientWidth, el.clientHeight], x: [at(0), at(63), at(1249)], rot: c.transform };
+      a.pause(); const out = { size: [img.naturalWidth, img.naturalHeight], box: [el.clientWidth, el.clientHeight], x: [at(0), at(76), at(1499)].map((v) => Math.round(parseFloat(v) * 10) / 10), rot: c.transform };
       a.play(); return out;
     });
-    expect(g).toEqual({ size: [1440, 96], box: [18, 24], x: ['0px', '-18px', '-342px'], rot: 'none' });   // 20 frames, each exactly on its picture
+    expect(g).toEqual({ size: [1920, 96], box: [24, 24], x: [0, 5.3, 100], rot: 'none' });   // 20 frames, each exactly on its picture
     await shot(page, 'boss-title-card');
     await pick.click();
     const row = page.locator('#arena-overlay .tm-row--worn');

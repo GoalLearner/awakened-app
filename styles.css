@@ -38487,28 +38487,7 @@ button.pcc-quote { width: calc(100% - 40px); cursor: pointer; -webkit-appearance
   filter: drop-shadow(0 1px 1.5px rgba(0,0,0,.8)) drop-shadow(0 0 4px rgba(255,96,24,.4)); animation: ttlFire 2.3s ease-in-out infinite; }
 @keyframes ttlFire { 0% { background-position: 50% 100%; } 17% { background-position: 50% 66%; } 30% { background-position: 50% 86%; } 49% { background-position: 50% 52%; }
   66% { background-position: 50% 78%; } 83% { background-position: 50% 58%; } 100% { background-position: 50% 100%; } }
-/* W1535 — The King's crown (floor 103): its gem, in the list, on the boards and the card. Drawn by a mask, filled gold. */
-.ttl-crown, .tm-gem.ttl-crown, .lb-rank-gem.ttl-crown, .lb-rank-class--g .lb-rank-gem.ttl-crown, .pcc-title i.ttl-crown { display: inline-block; flex: none; width: 12px; height: 10px; transform: none; border: 0; border-radius: 0; box-shadow: none; opacity: 1; background: #f2c14e; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 20'%3E%3Cpath d='M2 5.5l5.2 5L12 2l4.8 8.5L22 5.5 20 16H4z'/%3E%3Crect x='4' y='17' width='16' height='2.4' rx='.6'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 20'%3E%3Cpath d='M2 5.5l5.2 5L12 2l4.8 8.5L22 5.5 20 16H4z'/%3E%3Crect x='4' y='17' width='16' height='2.4' rx='.6'/%3E%3C/svg%3E") center / contain no-repeat; }
-/* W1559 — GOAT's gem is a goat, wherever a title's gem shows */
-.ttl-goat, .tm-gem.ttl-goat, .lb-rank-gem.ttl-goat, .lb-rank-class--g .lb-rank-gem.ttl-goat, .pcc-title i.ttl-goat, .ct-dt-row .gem.ttl-goat, .ct-drop .gem.ttl-goat { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 15px; height: 14px; transform: none; border: 0; border-radius: 0; box-shadow: none !important; background: none !important; animation: none; }
-.ttl-goat::before { content: "\1F410"; font: normal 13px/1 "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; letter-spacing: 0; color: #fff; -webkit-text-fill-color: currentColor; }
-.tm-gem.locked.ttl-goat { opacity: .45; }
-.ct-dt-row .gem.ttl-goat { width: 26px; height: 26px; }
-.ct-dt-row .gem.ttl-goat::before { font-size: 24px; }
-.ct-drop .gem.ttl-goat { width: 36px; height: 36px; }
-.ct-drop .gem.ttl-goat::before { font-size: 34px; }
-.ud-em--goat { margin-bottom: 20px; font: normal 76px/1 "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
-/* W1560 — Final Boss's gem: the tower the Architect holds in his hand (cut from his painting), burning. 20 frames in one strip. */
-.ttl-tower, .tm-gem.ttl-tower, .lb-rank-gem.ttl-tower, .lb-rank-class--g .lb-rank-gem.ttl-tower, .pcc-title i.ttl-tower { display: inline-block; flex: none; width: 18px; height: 24px; margin: -8px 0 -6px; transform: none; border: 0; border-radius: 0; box-shadow: none; opacity: 1; background: url("assets/fx/ttl-tower.webp") 0 0 / 360px 24px no-repeat; animation: ttlTower 1.25s steps(20) infinite; }
-@keyframes ttlTower { to { background-position: -360px 0; } }
-@media (prefers-reduced-motion: reduce) { .ttl-tower, .tm-gem.ttl-tower, .lb-rank-gem.ttl-tower, .pcc-title i.ttl-tower { animation: none !important; } }
-.ttl-flame, .tm-gem.ttl-flame, .lb-rank-gem.ttl-flame, .pcc-title i.ttl-flame { position: relative; flex: none; display: inline-block; width: 8px; height: 11px; transform: none; border: 0; border-radius: 0; background: none; box-shadow: none; opacity: 1; }
-.ttl-flame::before { content: ""; position: absolute; left: 50%; bottom: 0; width: 7px; height: 7px; margin-left: -3.5px; border-radius: 50% 0 50% 50%; transform: rotate(-45deg);
-  background: radial-gradient(circle at 62% 38%, #fff1c2 0%, #ffbe45 30%, #ff6a1f 62%, #b8220b 100%); animation: ttlFlame 0.85s ease-in-out infinite alternate; }
 @keyframes ttlFlame { 0% { transform: rotate(-45deg) scale(1, 1); } 45% { transform: rotate(-40deg) scale(.9, 1.14); } 100% { transform: rotate(-50deg) scale(1.08, .94); } }
-.ttl-flame::after { content: ""; position: absolute; left: 50%; bottom: 7px; width: 2px; height: 2px; border-radius: 50%; background: #ffc15a;
-  box-shadow: 3px 2px 0 0 rgba(255,140,50,.85), -3px 4px 0 0 rgba(255,190,90,.75); animation: ttlEmber 1.7s linear infinite; }
-@keyframes ttlEmber { 0% { transform: translateY(4px); opacity: 0; } 25% { opacity: 1; } 100% { transform: translate(1px, -8px); opacity: 0; } }
 .sc-title-chip.sc-title-chip--fire { border-color: rgba(255,110,40,.5); }
 /* the Flames swatch (Dragon Slayer's reward): a dark coal with a small flame in it; locked, the lock shows over the coal */
 .tm-ink.tm-ink--fire::before { background: radial-gradient(circle at 50% 80%, #6a1206 0%, #2a0b08 70%); box-shadow: inset 0 0 0 1px rgba(255,120,50,.5); }
@@ -38516,7 +38495,7 @@ button.pcc-quote { width: calc(100% - 40px); cursor: pointer; -webkit-appearance
 .tm-ink.tm-ink--fire:not(.lock)::after { content: ""; position: absolute; left: 50%; top: 50%; width: 9px; height: 9px; margin: -3px 0 0 -4.5px; border-radius: 50% 0 50% 50%; transform: rotate(-45deg);
   background: radial-gradient(circle at 62% 38%, #fff1c2 0%, #ffbe45 30%, #ff6a1f 62%, #b8220b 100%); animation: ttlFlame 0.85s ease-in-out infinite alternate; }
 @media (prefers-reduced-motion: reduce) { .tm-ink.tm-ink--fire:not(.lock)::after { animation: none; } }
-@media (prefers-reduced-motion: reduce) { .ttl-fire, .ttl-flame::before, .ttl-flame::after { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .ttl-fire { animation: none; } }
 .tw-hall { display: block; width: 100%; margin-top: 10px; padding: 12px; background: transparent; border: 1px solid var(--tw-line, rgba(255,255,255,0.1)); border-radius: 14px;
   color: #c8c6d8; font: 800 11px var(--tw-mono, "JetBrains Mono", ui-monospace, monospace); letter-spacing: 0.24em; }
 .tw-hall svg { vertical-align: -2px; margin-left: 6px; }
@@ -41903,3 +41882,37 @@ html.v4 .fa-hunter .fa-act-txt .guildhall-boss-sub-rank{flex:none;min-width:20px
 html.v4 .fa-hunter .fa-t{flex:none;white-space:nowrap}
 html.v4 .fa-hunter .fa-like{justify-content:center;width:34px;height:27px;padding:0;font-size:15px}
 @media (max-width:400px){html.v4 .fa-hunter .fa-acts{padding-left:6px}html.v4 .fa-hunter .fa-act{gap:7px}html.v4 .fa-hunter .fa-act-txt{font-size:15px}html.v4 .board-head .board-h2{font-size:18px;letter-spacing:0}html.v4 .board-newbtn{font-size:13px;padding:0 3px}html.v4 .board-sortseg{gap:0}html.v4 .board-sort{padding:0 7px;font-size:13px}html.v4 .board-autotr{font-size:12px;padding-left:4px;gap:4px}}
+/* W1639 - painted emblems: the feed's twelve feats and the ladder's twelve titles, each a strip of twelve squares */
+.fa-ico.fa-ico--p,html.v4 .fa-ico.fa-ico--p,html.v4 .fa-hunter .fa-ico.fa-ico--p{width:27px;height:27px;border:0;border-radius:0;font-size:0;color:transparent;background:url(assets/forge/feed-icons.webp) calc(var(--i)*100%/11) 0/1200% 100% no-repeat}
+.ttl-p,.tm-gem.ttl-p,.lb-rank-gem.ttl-p,.lb-rank-class--g .lb-rank-gem.ttl-p,.pcc-title i.ttl-p,.ct-dt-row .gem.ttl-p,.ct-drop .gem.ttl-p{display:inline-block;flex:none;width:20px;height:20px;margin:-4px 0;transform:none;border:0;border-radius:0;box-shadow:none;animation:none;background:url(assets/forge/title-icons.webp) calc(var(--i)*100%/19) 0/2000% 100% no-repeat}
+.ttl-tower,.tm-gem.ttl-tower,.lb-rank-gem.ttl-tower,.lb-rank-class--g .lb-rank-gem.ttl-tower,.pcc-title i.ttl-tower,.ct-dt-row .gem.ttl-tower,.ct-drop .gem.ttl-tower{background:url(assets/fx/ttl-tower.webp) 0 0/2000% 100% no-repeat;animation:ttlTower 1.5s steps(20) infinite}
+@keyframes ttlTower{to{background-position:105.2632% 0}}
+@media (prefers-reduced-motion:reduce){.ttl-tower,.tm-gem.ttl-tower,.lb-rank-gem.ttl-tower,.lb-rank-class--g .lb-rank-gem.ttl-tower,.pcc-title i.ttl-tower,.ct-dt-row .gem.ttl-tower,.ct-drop .gem.ttl-tower{animation:none}}
+.ttl-p0{--i:0}.ttl-p1{--i:1}.ttl-p2{--i:2}.ttl-p3{--i:3}.ttl-p4{--i:4}.ttl-p5{--i:5}.ttl-p6{--i:6}.ttl-p7{--i:7}.ttl-p8{--i:8}.ttl-p9{--i:9}.ttl-p10{--i:10}.ttl-p11{--i:11}.ttl-p12{--i:12}.ttl-p13{--i:13}.ttl-p14{--i:14}.ttl-p15{--i:15}.ttl-p16{--i:16}.ttl-p17{--i:17}.ttl-p18{--i:18}.ttl-p19{--i:19}
+.lb-rank-gem.ttl-p{width:26px;height:26px;margin:-6px 0}.lb-rank-class,html.v4 #lb-rank-sheet .lb-rank-class{overflow:visible}.pcc-title i.ttl-p{width:24px;height:24px;margin:-6px 0}
+.ct-dt-row .gem.ttl-p{width:34px;height:34px}.ct-drop .gem.ttl-p{width:44px;height:44px}
+.ud-em--goat{width:124px;height:124px;margin:0 auto 16px;background:url(assets/forge/title-goat.webp) 50%/contain no-repeat}
+.tm-gem.ttl-p{width:40px;height:40px;margin:0}.tm-gem.locked.ttl-p{opacity:.5;filter:grayscale(.75);animation:none}
+/* W1639 - Titles in the forge look */
+html.v4 .fg-tm .ar-exit{top:calc(var(--safe-top) + 8px);right:12px;height:36px;box-sizing:border-box;border:solid;border-width:7px 9px;border-radius:0;border-image:url(assets/forge/tab.webp) 34 40 fill/7px 9px stretch;background:none;box-shadow:none;font:600 14px/20px var(--fg-s);letter-spacing:0;color:#f3d48c}
+html.v4 .fg-tm .ar-exit span{display:inline-block;font:inherit;letter-spacing:0;text-transform:lowercase}html.v4 .fg-tm .ar-exit span::first-letter{text-transform:uppercase}
+html.v4 .fg-tm .ar-body{overflow-x:hidden;touch-action:pan-y}
+html.v4 .tm-head{padding:0 16px}html.v4 .tm-name{font:700 25px/30px var(--fg-c);letter-spacing:.01em;color:var(--fg-gold)}
+html.v4 .tm-band{margin:12px 12px 0;min-height:48px;padding:0 6px;border:solid;border-width:9px 11px;border-radius:0;border-image:url(assets/forge/long.webp) 32 40 fill/9px 11px stretch;background:none}
+html.v4 .tm-band .lbl{font:500 16px/20px var(--fg-s);letter-spacing:0;color:var(--fg-tan)}
+html.v4 .tm-band .num{font:700 23px/26px var(--fg-s);color:var(--fg-gold)}html.v4 .tm-band .of{font:500 15px/20px var(--fg-s);color:var(--fg-quiet)}
+html.v4 .tm-inks{margin:14px 16px 0}html.v4 .tm-inks .lbl{margin:0 0 4px;font:500 15px/19px var(--fg-s);letter-spacing:0;color:var(--fg-quiet)}
+html.v4 .tm-ladder{margin-top:12px;gap:6px}
+html.v4 .tm-row{height:62px;box-sizing:border-box;margin:0 12px;padding:0 6px 0 2px;gap:11px;border:solid;border-width:9px 11px;border-radius:0;border-image:url(assets/forge/long.webp) 32 40 fill/9px 11px stretch;background:none;box-shadow:none;opacity:1}
+html.v4 .tm-row--worn{position:relative}html.v4 .tm-row--worn::before{content:"";position:absolute;inset:-5px -7px;border:1.5px solid var(--fg-gold);border-radius:5px;box-shadow:0 0 12px rgba(245,184,66,.25),inset 0 0 16px rgba(245,184,66,.12);pointer-events:none}
+html.v4 .tm-row .at{width:38px;text-align:left;font:600 15px/19px var(--fg-s);letter-spacing:0;color:var(--fg-tan);opacity:1}html.v4 .tm-row--deep .at{color:var(--fg-quiet)}
+html.v4 .tm-row .nm{font:700 18px/24px var(--fg-c);letter-spacing:.01em}html.v4 .tm-row--deep .nm,html.v4 .tm-row--next .nm{color:var(--fg-quiet)}
+html.v4 .tm-worn,html.v4 .tm-equip{min-width:62px;height:32px;box-sizing:border-box;padding:0 10px;border-radius:5px;font:700 14px/30px var(--fg-s);letter-spacing:0;text-align:center}
+html.v4 .tm-worn{border:1px solid transparent;color:var(--fg-gold)}html.v4 .tm-equip{border:1px solid #6b5a37;background:#0d131a;color:#f3d48c}
+html.v4 .tm-prog .n{font:500 14px/18px var(--fg-s);letter-spacing:0;color:var(--fg-tan)}html.v4 .tm-prog .bar{height:5px;background:#0a0e13}
+html.v4 .tm-lock{width:16px;height:16px;margin-right:6px;opacity:.85}
+html.v4 .fg-tm .ar-ghost{font:600 16px/20px var(--fg-s);color:var(--fg-tan)}
+@media (max-width:400px){html.v4 .tm-row{gap:8px}html.v4 .tm-row .at{width:34px;font-size:14px}html.v4 .tm-row .nm{font-size:16px;letter-spacing:0}html.v4 .tm-prog{flex-direction:column;align-items:flex-end;gap:3px}}
+html.v4 .ar-overlay.fg-tm{background:var(--fg-page)}html.v4 .fg-tm .ar-body{padding-left:12px;padding-right:12px}
+html.v4 .fg-tm :is(.tm-band,.tm-row){margin-left:0;margin-right:0}html.v4 .fg-tm .tm-inks{margin:14px 2px 0}
+html.v4 .tm-prog{flex-direction:column;align-items:flex-end;gap:4px;padding-right:4px}html.v4 .tm-prog .bar{width:76px}
