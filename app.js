@@ -54302,11 +54302,26 @@
     show();
   }
   try { window.__previewRewardAnimations = previewRewardAnimations; } catch (_) {}
+  // W1633 — owner-only Settings row: the reveal a Mega-Rare drop gets, for each of the three weapons in turn. The same
+  // screen as a real drop in its preview form: nothing is granted, saved or announced.
+  function previewMegaRare() {
+    if (_revealActive) return;
+    const ids = ['nightfall_blade', 'reverie_staff', 'vigil_bow'];
+    let i = 0;
+    const next = function () {
+      const c = CARDS[ids[i++]];
+      if (c) openCardRevealModal(c, { preview: true, onClose: function () { setTimeout(next, 280); } });
+    };
+    next();
+  }
+  try { window.__previewMegaRare = previewMegaRare; } catch (_) {}
   function syncPreviewCelebrationsRow() {
     const row = document.getElementById('settings-preview-celebrations');
     if (row) row.classList.toggle('hidden', !_previewAllowed());
     const rwRow = document.getElementById('settings-preview-rewards');   // Rive rewards — same owner gate
     if (rwRow) rwRow.classList.toggle('hidden', !_previewAllowed());
+    const mgRow = document.getElementById('settings-preview-mega');   // W1633 — same owner gate
+    if (mgRow) mgRow.classList.toggle('hidden', !_previewAllowed());
     const rateRow = document.getElementById('settings-preview-rating');   // W974 — same owner gate
     if (rateRow) rateRow.classList.toggle('hidden', !_previewAllowed());
     const wgmRow = document.getElementById('settings-preview-wgmvp');   // W975 — same owner gate
@@ -94148,6 +94163,13 @@
         if (!_previewAllowed()) return;
         try { closeSettings(); } catch (_) {}
         setTimeout(function () { try { previewRewardAnimations(); } catch (_) {} }, 280);
+      });
+      // W1633 — owner-only: the three Mega-Rare reveals; saves nothing.
+      const mgPreviewRow = document.getElementById('settings-preview-mega');
+      if (mgPreviewRow) mgPreviewRow.addEventListener('click', function () {
+        if (!_previewAllowed()) return;
+        try { closeSettings(); } catch (_) {}
+        setTimeout(function () { try { previewMegaRare(); } catch (_) {} }, 280);
       });
       // W1083 — owner-only: the solo tally, then the co-op tally; saves nothing.
       const hrPreviewRow = document.getElementById('settings-preview-hunts');
