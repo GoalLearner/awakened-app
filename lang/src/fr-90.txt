@@ -246,3 +246,5 @@
 ~{0} · {1} hunter|{0} · {1} chasseur
 ~Bond: {0} bosses|Lien : {0} boss
 ~Bond: {0} boss|Lien : {0} boss
+~Replace {0}|Remplacer {0}
+~Mega-rare drop|Butin méga-rare

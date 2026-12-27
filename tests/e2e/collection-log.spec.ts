@@ -10,7 +10,7 @@
  */
 import { test, expect, Page } from '@playwright/test';
 
-const BADGE: Record<string, string> = { rare: 'RARE', ultra_rare: 'ULTRA', mythic: 'MYTHIC', legendary: 'LEGENDARY' };
+const BADGE: Record<string, string> = { rare: 'Rare', ultra_rare: 'Ultra', mythic: 'Mythic', legendary: 'Legendary' };
 const SHARED = ['The Sweat Imp', 'The Ember Glutton', 'The Burn Warden', 'The Gray Pilgrim', 'The Furnace Hydra'];   // the five that listed commons
 type Own = 'nothing' | 'commons only' | 'all but the Greaves' | 'every relic, no common' | 'everything' | 'every other relic';
 
@@ -84,17 +84,17 @@ test.describe('W1360 — the Collection Log adds up', () => {
     const c = gates.find((g) => g.gate === 'C-Rank Gate')!;
     expect(c.total).toBe(16);
     const missing = c.bosses.flatMap((b: any) => b.tiles.filter((t: any) => !t.owned).map((t: any) => b.name + ' ' + t.badge));
-    expect(missing.sort()).toEqual(['The Burn Warden ULTRA', 'The Gray Pilgrim ULTRA', 'The Marathon Wraith ULTRA']);
+    expect(missing.sort()).toEqual(['The Burn Warden Ultra', 'The Gray Pilgrim Ultra', 'The Marathon Wraith Ultra']);
     for (const n of ['The Burn Warden', 'The Gray Pilgrim']) expect(c.bosses.find((b: any) => b.name === n).frac).toBe('5 / 6');
   });
 
   test('W1447 — every relic is in the log, the earned ones too: the Signet under the First Awakened, the Helm under the Gatewarden', async ({ page }) => {
     const gates = await open(page, 'every relic, no common');
     const relics = await page.evaluate(() => { const C = (window as any).Drops.CARDS; return Object.keys(C).filter((id) => C[id].rarity !== 'common').length; });
-    expect(relics).toBeGreaterThanOrEqual(75);
+    expect(relics).toBeGreaterThanOrEqual(76);
     expect(gates.reduce((t, g) => t + g.total, 0), 'the gates add up to every relic').toBe(relics);
     const s = gates.find((g) => g.gate === 'S-Rank Gate')!;
-    for (const [boss, relic] of [['The First Awakened', 'Signet of the Second Awakened'], ['The Gatewarden', 'The Gatewarden’s Helm']]) {
+    for (const [boss, relic] of [['The First Awakened', 'Signet of the Second Awakened'], ['The Gatewarden', 'The Gatewarden’s Helm'], ['8K Streak', 'Boots of the Sixty-Day March']]) {
       const b = s.bosses.find((x: any) => x.name === boss);
       expect(b, boss + ' is in the S-Rank Gate').toBeTruthy();
       expect(b.tiles.map((t: any) => t.name)).toEqual([relic]);

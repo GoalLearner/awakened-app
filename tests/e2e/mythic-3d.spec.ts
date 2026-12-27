@@ -75,7 +75,7 @@ test.describe('W1471 — the mythics in 3D', () => {
     const big = page.locator('#mystery-card-3d img');
     await expect(big).toHaveAttribute('src', 'assets/relics3d/nightfall_blade.webp');
     await expect.poll(() => big.evaluate((n) => (n as HTMLImageElement).naturalWidth), { timeout: 10_000 }).toBe(600);
-    await expect(page.locator('#mystery-card-title')).not.toHaveText('UNKNOWN RELIC');
+    await expect(page.locator('#mystery-card-title')).not.toHaveText('Unknown relic');
     await expect(modal.locator('.mystery-card-mark')).toBeHidden();
     await expect(page.locator('#mystery-card-source .mcs-src').first()).toBeVisible();
     await page.locator('#mystery-card-cancel').click();
@@ -85,7 +85,7 @@ test.describe('W1471 — the mythics in 3D', () => {
     await page.locator('#pokedex-sections .pokedex-section--ultra_rare .archive-mystery-card').first().evaluate((n) => (n as HTMLElement).click());
     await expect(modal).toBeVisible();
     await expect(modal).not.toHaveClass(/mystery-card-modal--3d/);
-    await expect(page.locator('#mystery-card-title')).toHaveText('UNKNOWN RELIC');
+    await expect(page.locator('#mystery-card-title')).toHaveText('Unknown relic');
     await expect(modal.locator('.mystery-card-mark')).toBeVisible();
     await expect(page.locator('#mystery-card-3d')).toBeHidden();
   });

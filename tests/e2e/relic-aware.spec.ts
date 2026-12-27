@@ -72,8 +72,8 @@ test.describe('W1427 — mythic weapons come fully upgraded', () => {
     const box = page.locator('#carddetail-upgrade');
     await expect(box).toBeVisible();
     await expect(box).toContainText('3 / 3');
-    await expect(box).toContainText('SPECIAL ATTACK UNLOCKED');
-    await expect(page.locator('#carddetail-upgrade-btn')).toHaveText('MAX LEVEL');
+    await expect(box).toContainText('Special attack unlocked');
+    await expect(page.locator('#carddetail-upgrade-btn')).toHaveText('Max level');
   });
 });
 
@@ -94,7 +94,7 @@ test.describe('W1427 — relic awareness', () => {
     await mark.click();
     await expect(page.locator('#carddetail-overlay')).toBeVisible();
     await expect(page.locator('#carddetail-name')).toHaveText(/Crown of Eternal Night/);
-    await expect(page.locator('#carddetail-upgrade-btn')).toContainText('UPGRADE');
+    await expect(page.locator('#carddetail-upgrade-btn')).toContainText('Upgrade');
     // Seen: the dot stays gone on another tab until something new is affordable.
     expect(await page.evaluate(() => JSON.parse(localStorage.getItem('hb_upg_seen_v1') || '[]'))).toEqual(['crown_of_eternal_night:0']);
   });

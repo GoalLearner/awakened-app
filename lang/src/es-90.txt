@@ -186,3 +186,5 @@
 ~{0} hunter|{0} cazador
 ~{0} replies|{0} respuestas
 ~{0} reply|{0} respuesta
+~Replace {0}|Reemplazar {0}
+~Mega-rare drop|Botín megarraro

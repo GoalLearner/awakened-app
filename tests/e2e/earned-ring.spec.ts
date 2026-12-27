@@ -100,7 +100,7 @@ test.describe('W1358 — the Signet of the Second Awakened', () => {
     await expect(page.locator('#pokedex-sections .pokedex-section--ultra_rare .pokedex-section-count')).toHaveText(/\/ 36$/);   // the ultra-rares stay 36
     const cell = sec.locator('.pokedex-card[data-card-id="' + RING + '"]');
     await expect(cell.locator('.archive-mystery-hint')).toHaveText('Beat Ascent floor 100');
-    await expect(sec.locator('.pokedex-cell', { has: page.locator('[data-card-id="' + RING + '"]') }).locator('.market-trade')).toHaveText('UNTRADEABLE');
+    await expect(sec.locator('.pokedex-cell', { has: page.locator('[data-card-id="' + RING + '"]') }).locator('.market-trade')).toHaveText('Untradeable');
     await cell.evaluate((n) => (n as HTMLElement).click());
     await expect(page.locator('#mystery-card-source')).toHaveText('Beat floor 100 of the Ascent');
     await expect(page.locator('#mystery-card-hunt')).toBeHidden();

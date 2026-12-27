@@ -41916,3 +41916,163 @@ html.v4 .fg-tm .ar-ghost{font:600 16px/20px var(--fg-s);color:var(--fg-tan)}
 html.v4 .ar-overlay.fg-tm{background:var(--fg-page)}html.v4 .fg-tm .ar-body{padding-left:12px;padding-right:12px}
 html.v4 .fg-tm :is(.tm-band,.tm-row){margin-left:0;margin-right:0}html.v4 .fg-tm .tm-inks{margin:14px 2px 0}
 html.v4 .tm-prog{flex-direction:column;align-items:flex-end;gap:4px;padding-right:4px}html.v4 .tm-prog .bar{width:76px}
+
+/* W1640 - ITEMS in the forge look: the Archive and the Collection */
+html.v4 .cl-lensbar{padding:22px 12px 6px}
+html.v4 .cl-lens{display:flex;gap:6px;width:auto;max-width:none;height:auto;padding:0;border:0;border-radius:0;background:none;box-shadow:none}
+html.v4 .cl-lens::before,html.v4 .cl-lens::after{display:none}
+html.v4 .cl-lens button{position:relative;flex:1;height:40px;padding:0;gap:8px;border:solid;border-width:7px 9px;border-radius:0;border-image:url(assets/forge/tab.webp) 34 40 fill/7px 9px stretch;background:none;box-shadow:none;font:700 14px/24px var(--fg-c);letter-spacing:0;text-transform:none;text-shadow:none;color:#a59d8d;transition:none}
+html.v4 .cl-lens button svg{display:none}
+html.v4 .cl-lens button[data-on="1"]{color:#fff;text-shadow:0 0 10px #b07cff;background:none;border-color:transparent;box-shadow:none}
+html.v4 .cl-lens button[data-on="1"]::before{content:"";position:absolute;inset:-3px -5px;border-radius:3px;background:radial-gradient(75% 170% at 50% 115%,rgba(158,98,255,.78),rgba(91,47,176,.34) 62%,transparent);mix-blend-mode:screen;pointer-events:none}
+html.v4 #items-archive{padding:0 12px;margin:0}
+html.v4 .pokedex-header{margin:0;padding:0}html.v4 .pokedex-title-row--pill-only{justify-content:flex-end;margin:0;padding:0;min-height:0}
+html.v4 .archive-new-count{margin:2px 2px 6px;padding:3px 10px;border:1px solid #8a6a2b;border-radius:5px;background:#0d131a;box-shadow:none;animation:none;font:600 14px/19px var(--fg-s);letter-spacing:0;text-transform:none;color:#f3c765}
+html.v4 .armory-open-btn.archive-armory-cta{width:100%;min-height:62px;margin:0;padding:0 5px;gap:12px;border:solid;border-width:9px 11px;border-radius:0;border-image:url(assets/forge/long.webp) 32 40 fill/9px 11px stretch;background:none;box-shadow:none;transition:none}
+html.v4 .armory-open-btn.archive-spares-cta{margin-top:7px}html.v4 .armory-open-btn.archive-armory-cta:active{transform:none}
+html.v4 .archive-armory-cta::before,html.v4 .archive-armory-cta::after{display:none}
+html.v4 .archive-armory-cta .armory-open-icon{width:34px;font-size:22px;text-align:center;color:#f3c765;text-shadow:none}html.v4 .archive-armory-cta .armory-open-icon svg{display:inline-block;width:24px;height:24px}
+html.v4 .archive-armory-cta-main{font:700 18px/23px var(--fg-c);letter-spacing:.01em;text-transform:none;color:var(--fg-gold);text-shadow:none}
+html.v4 .archive-armory-cta-sub{font:500 15px/20px var(--fg-s);letter-spacing:0;text-transform:none;color:var(--fg-tan)}html.v4 .archive-cta-gold{color:#8fe6cf}
+html.v4 .archive-armory-cta .armory-open-chev{font-size:22px;color:#c9a55c}
+html.v4 .pdx-controls{gap:6px;margin:0 -12px;padding:14px 12px 9px;border:0}
+html.v4 .pdx-seg{flex:1;gap:0;height:auto;padding:0;border:0;border-radius:0;background:none;justify-content:flex-start}
+html.v4 .pdx-seg-btn{flex:none;height:32px;padding:0 9px;border:1px solid transparent;border-radius:5px;background:none;box-shadow:none;font:600 15px/20px var(--fg-s);letter-spacing:0;text-transform:none;color:var(--fg-quiet)}
+html.v4 .pdx-seg-btn[data-active="1"]{border-color:#6d5f45;background:#0d131a;color:#f3c765}
+html.v4 :is(.pdx-rewardsbtn,.pdx-sortbtn){flex:none;height:32px;margin:0;padding:0 10px;border:1px solid #6d5f45;border-radius:5px;background:#0d131a;box-shadow:none;font:600 14px/20px var(--fg-s);letter-spacing:0;text-transform:none;color:#f3d48c}
+html.v4 .pokedex-sections{gap:7px}
+html.v4 .pokedex-section{margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;overflow:visible}
+html.v4 .pokedex-section::before,html.v4 .pokedex-section::after{display:none}
+html.v4 .pokedex-section-header{width:100%;min-height:58px;margin:0;padding:0 4px;gap:11px;border:solid;border-width:9px 11px;border-radius:0;border-image:url(assets/forge/long.webp) 32 40 fill/9px 11px stretch;background:none;box-shadow:none}
+html.v4 .pokedex-section-header::before,html.v4 .pokedex-section-header::after,html.v4 .pdx-sec-accent{display:none}
+html.v4 .pdx-sec-glyph{width:26px;height:26px;color:var(--ac);filter:none}
+html.v4 .pokedex-section-label{font:700 18px/23px var(--fg-c);letter-spacing:.01em;text-transform:none;color:var(--ac);background:none;-webkit-text-fill-color:currentColor;text-shadow:none;animation:none}
+html.v4 .pdx-sec-sub{margin-top:0;font:500 14px/18px var(--fg-s);letter-spacing:0;text-transform:none;color:var(--fg-quiet)}
+html.v4 .pokedex-section-count{font:500 15px/19px var(--fg-s);letter-spacing:0;color:var(--fg-tan)}html.v4 .pokedex-section-count b{font-weight:700;color:#fff}
+html.v4 .pdx-sec-minibar{width:64px;height:5px;margin-top:4px;border-radius:2px;background:#0a0e13}html.v4 .pdx-sec-minibar i{border-radius:2px;background:var(--ac);box-shadow:none}
+html.v4 .pokedex-section-chevron{color:#c9a55c}
+html.v4 .pokedex-section-body{padding:0}html.v4 .pokedex-section:not(.pokedex-section--collapsed) .pokedex-section-body{padding:7px 0 5px}
+html.v4 .pokedex-grid{gap:7px;padding:0}
+/* a relic's card */
+html.v4 .pokedex-cell{border:1px solid #4b4335;border-radius:5px;background:linear-gradient(#18212b,#10171e);box-shadow:inset 0 0 0 1px #0a0e13;overflow:hidden}
+html.v4 .pokedex-cell::before,html.v4 .pokedex-cell::after{display:none}
+html.v4 .pokedex-cell--eq{border-color:#e2ae4d;box-shadow:inset 0 0 0 1px #0a0e13,0 0 9px rgba(245,184,66,.22)}
+html.v4 .pokedex-cell--mystery{border-style:solid;border-color:#343a42;background:#0f151b}
+html.v4 .pokedex-card{border:0;border-radius:0;background:none;box-shadow:none;animation:none}html.v4 .pokedex-card::before,html.v4 .pokedex-card::after{display:none}
+html.v4 .pokedex-card-art{border-radius:0;border-bottom:1px solid #3b352a}
+html.v4 .pdx-art-top{padding:0;gap:4px}
+html.v4 .pokedex-card :is(.relic-lv,.archive-equipped-badge,.archive-card-new-chip){height:auto;padding:1px 6px;border-radius:4px;box-shadow:none;animation:none;font:700 12px/17px var(--fg-s);letter-spacing:0;text-transform:none}
+html.v4 .pokedex-card .relic-lv{border:1px solid #8a6a2b;background:rgba(9,13,18,.86);color:#f3c765}
+html.v4 .pokedex-card .archive-equipped-badge{border:1px solid #ffd98a;background:linear-gradient(#f0c465,#c9942f);color:#1a1206}
+html.v4 .pokedex-card .archive-card-new-chip{border:1px solid #6ee7d2;background:#0d2a28;color:#aef7e8}
+html.v4 .pokedex-card :is(.archive-slot-badge,.pdx-class){font:600 12px/16px var(--fg-s);letter-spacing:0;text-transform:none;text-shadow:0 1px 2px #000,0 0 5px #000}
+html.v4 .pokedex-card .archive-slot-badge{color:#e9e2d3}
+html.v4 .pdx-stats{padding:7px 8px 0;align-items:center}
+html.v4 .pokedex-card .relic-tier{min-width:22px;height:22px;border-radius:4px;font:700 13px/20px var(--fg-c)}
+html.v4 .pdx-count{font:600 13px/18px var(--fg-s);color:var(--fg-tan)}
+html.v4 .pdx-pwr{flex-direction:row;align-items:baseline;gap:3px}html.v4 .pdx-pwr .pn{font:700 20px/23px var(--fg-s);letter-spacing:0;color:#fff}html.v4 .pdx-pwr .pl{font:600 12px/16px var(--fg-s);letter-spacing:0;color:var(--fg-quiet)}
+html.v4 .pokedex-card-name{margin:0;padding:5px 8px 0;font:700 14px/17px var(--fg-s);letter-spacing:0;color:#f4eee1}
+html.v4 .archive-item-source,html.v4 .archive-mystery-hint{margin:0;padding:3px 8px 0;font:500 12.5px/16px var(--fg-s);letter-spacing:0;text-transform:none;color:var(--fg-quiet)}
+html.v4 .pdx-delta{margin:0;padding:4px 8px 0;font:600 12.5px/16px var(--fg-s);letter-spacing:0;text-transform:none}
+html.v4 .archive-mystery-rarity{margin:0;padding:7px 8px 0;font:600 12.5px/16px var(--fg-s);letter-spacing:0;text-transform:none;color:var(--fg-tan)}
+html.v4 .pokedex-card-mystery{font:700 34px/1 var(--fg-c);color:#4d5560}
+html.v4 .market-trade{min-height:34px;margin-top:7px;padding:0 8px;border:0;border-top:1px solid #3b352a;border-radius:0;background:#0c1218;box-shadow:none}
+html.v4 .market-trade-label{font:600 13.5px/18px var(--fg-s);letter-spacing:0;text-transform:none;color:#f3d48c}html.v4 .market-trade-amt{font:700 13.5px/18px var(--fg-s);letter-spacing:0;color:#f3c765}
+html.v4 .market-trade.is-disabled .market-trade-label{color:#8d877b}html.v4 .market-trade-need{padding:0 8px 6px;font:500 12.5px/16px var(--fg-s);letter-spacing:0;text-transform:none;background:#0c1218}
+html.v4 .ua-card{border:0;border-radius:0;background:none;box-shadow:none}html.v4 .ua-nm{font:700 14px/17px var(--fg-s);letter-spacing:0;color:#f4eee1}html.v4 .ua-kd{font:500 12.5px/16px var(--fg-s);letter-spacing:0;text-transform:none;color:var(--fg-quiet)}
+/* the Collection */
+html.v4 #items-collection{padding:0 12px}
+html.v4 .cl-head{margin:0;padding:6px 6px 4px;border:solid;border-width:11px 12px;border-radius:0;border-image:url(assets/forge/big.webp) 48 52 fill/11px 12px stretch;background:none;box-shadow:none}
+html.v4 .cl-head::before,html.v4 .cl-head::after{display:none}
+html.v4 .cl-h-title{font:700 21px/27px var(--fg-c);letter-spacing:.01em;text-transform:none;color:var(--fg-gold);background:none;-webkit-text-fill-color:currentColor;text-shadow:none}
+html.v4 .cl-h-meter{margin-top:4px;align-items:baseline}html.v4 .cl-h-big b{font:700 30px/34px var(--fg-s);color:#fff}html.v4 .cl-h-big span{font:500 16px/20px var(--fg-s);letter-spacing:0;color:var(--fg-tan)}
+html.v4 .cl-h-pct .p{font:700 22px/26px var(--fg-s);letter-spacing:0;color:var(--fg-gold);text-shadow:none}html.v4 .cl-h-pct .pl{display:none}
+html.v4 .cl-h-bar{height:8px;margin-top:8px;border:1px solid #3b352a;border-radius:3px;background:#0a0e13}html.v4 .cl-h-bar i{border-radius:2px;background:linear-gradient(90deg,#b07a22,#f3c765);box-shadow:none}
+html.v4 .cl-h-stats{gap:0;margin-top:10px;padding-top:9px;border-top:1px solid rgba(141,122,85,.35)}
+html.v4 .cl-h-stat{padding:0 6px;border:0;border-radius:0;background:none;text-align:center}html.v4 .cl-h-stat+.cl-h-stat{border-left:1px solid rgba(141,122,85,.35)}
+html.v4 .cl-h-stat .sv{font:600 16px/21px var(--fg-s);letter-spacing:0;color:var(--fg-tan)}html.v4 .cl-h-stat .sv b{font-size:19px;color:#fff}html.v4 .cl-h-stat .sl{margin-top:0;font:500 14px/18px var(--fg-s);letter-spacing:0;text-transform:none;color:var(--fg-quiet)}
+html.v4 .cl-dungeons{gap:7px;margin-top:8px;padding:0}
+html.v4 .cl-dungeon{border:0!important;border-radius:0;background:none;box-shadow:none!important;overflow:visible}html.v4 .cl-dungeon::before,html.v4 .cl-dungeon::after{display:none!important}
+html.v4 .cl-dhead{min-height:62px;padding:0 4px;gap:12px;border:solid;border-width:9px 11px;border-radius:0;border-image:url(assets/forge/long.webp) 32 40 fill/9px 11px stretch;background:none}
+html.v4 .cl-dcrest,html.v4 .cl-dcrest svg{width:36px;height:36px;filter:none}html.v4 .cl-dcrest b{font:700 16px/1 var(--fg-c);text-shadow:none}
+html.v4 .cl-dname{font:700 17px/22px var(--fg-c);letter-spacing:.01em;text-transform:none;color:#f4eee1}html.v4 .cl-dungeon.cl-locked .cl-dname{color:var(--fg-quiet)}
+html.v4 .cl-dsub{margin-top:0}html.v4 :is(.cl-lockpill,.cl-curpill,.cl-gateseal){padding:0;border:0;border-radius:0;background:none;box-shadow:none;font:500 14px/18px var(--fg-s);letter-spacing:0;text-transform:none}html.v4 .cl-curpill{color:#c9b1ff}html.v4 .cl-gateseal{color:#8fe6cf}html.v4 .cl-lockpill{color:var(--fg-quiet)}
+html.v4 .cl-dfrac{font:500 15px/19px var(--fg-s);letter-spacing:0;color:var(--fg-tan)}html.v4 .cl-dfrac b{font-weight:700;color:#fff}
+html.v4 .cl-dbar{width:64px;height:5px;margin-top:4px;border-radius:2px;background:#0a0e13}html.v4 .cl-dbar i{border-radius:2px;background:var(--rc);box-shadow:none}
+html.v4 .cl-dchev{color:#c9a55c}
+html.v4 .cl-dgate{gap:14px;padding:11px 0 6px}
+html.v4 .cl-sealbanner{border:1px solid #4b4335;border-radius:5px;background:#0d131a}html.v4 .cl-sealbanner .lt{font:500 14px/18px var(--fg-s);letter-spacing:0;text-transform:none;color:var(--fg-tan)}
+html.v4 .cl-boss{padding:0;border:0;background:none;box-shadow:none}html.v4 .cl-boss-head{margin:0 0 7px;padding:0 3px 6px;gap:8px;border-bottom:1px solid rgba(141,122,85,.35)}html.v4 .cl-bossico{display:none}
+html.v4 .cl-bname{font:700 16px/21px var(--fg-c);letter-spacing:.01em;text-transform:none;color:var(--fg-gold)}html.v4 .cl-bfrac{font:500 15px/19px var(--fg-s);letter-spacing:0;color:var(--fg-tan)}
+html.v4 .cl-bseal{padding:0;border:0;background:none;box-shadow:none;font:600 14px/19px var(--fg-s);letter-spacing:0;text-transform:none;color:#8fe6cf}
+html.v4 .cl-coop{padding:1px 6px;border:1px solid #2f7f78;border-radius:4px;background:none;font:600 12px/16px var(--fg-s);letter-spacing:0;text-transform:none;color:#8fe6cf}
+html.v4 .cl-grid{gap:7px}
+html.v4 .cl-relic{border:1px solid #4b4335;border-radius:5px;background:linear-gradient(#18212b,#10171e);box-shadow:inset 0 0 0 1px #0a0e13}html.v4 .cl-relic.cl-r-ultra{border-color:#8a6a2b}html.v4 .cl-relic.cl-r-rare{border-color:#5d4f88}html.v4 .cl-relic.cl-r-mythic{border-color:#2f7f78}
+html.v4 .cl-relic.cl-mystery{border-style:solid;border-color:#343a42;background:#0f151b}
+html.v4 .cl-art{border-bottom:1px solid #3b352a}html.v4 .cl-art.cl-myst{background:#0c1116}html.v4 .cl-art .cl-q{font:700 30px/1 var(--fg-c);color:#4d5560}
+html.v4 .cl-seen .cl-art{background:#07070c}html.v4 .cl-seen .cl-art-img{opacity:.55!important;filter:saturate(.55)}
+html.v4 .cl-rbadge{top:5px;left:5px;padding:1px 6px;border-radius:4px;box-shadow:none;font:700 12px/16px var(--fg-s);letter-spacing:0;text-transform:none}
+html.v4 .cl-cnt{right:5px;bottom:5px;padding:1px 7px;border:1px solid #6d5f45;border-radius:4px;background:rgba(9,13,18,.88);box-shadow:none;font:700 13px/17px var(--fg-s);color:#f3c765}html.v4 .cl-cnt :is(.x,.nn){font:inherit;color:inherit}
+html.v4 .cl-cmeta{padding:6px 8px 8px}html.v4 .cl-cname{font:700 14px/17px var(--fg-s);letter-spacing:0;color:#f4eee1}html.v4 .cl-cname.cl-muted{font:500 14px/17px var(--fg-s);font-style:normal;color:var(--fg-quiet)}
+html.v4 .cl-cdate{margin-top:3px;font:500 12.5px/16px var(--fg-s);letter-spacing:0;text-transform:none;color:var(--fg-quiet)}html.v4 .cl-cdate .dt{display:none}
+/* item details: one framed sheet, the button always on screen */
+html.v4 .carddetail-overlay .carddetail-modal{width:min(398px,calc(100vw - 20px));max-width:none;max-height:calc(100vh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));padding:6px 8px 4px;border:solid;border-width:15px 16px;border-radius:0;border-image:url(assets/forge/big.webp) 48 52 fill/15px 16px stretch;background:none;box-shadow:0 18px 50px rgba(0,0,0,.7);overflow-x:hidden;touch-action:pan-y}
+html.v4 .carddetail-modal::before,html.v4 .carddetail-modal::after{display:none}
+html.v4 .carddetail-overlay .carddetail-close{top:0;right:0;width:36px;height:36px;border:0;border-radius:0;background:none;box-shadow:none;font:500 22px/36px var(--fg-s);color:#d9c79c;text-shadow:0 1px 3px #000}
+html.v4 .carddetail-art{width:176px;max-width:60%;height:auto;aspect-ratio:1;margin:0 auto 7px;border:1px solid #8a6a2b;border-radius:5px;background:#07070c;box-shadow:inset 0 0 0 1px #0a0e13}
+html.v4 .carddetail-overlay--rare .carddetail-art{border-color:#5d4f88}html.v4 .carddetail-overlay--common .carddetail-art{border-color:#4b4335}html.v4 .carddetail-overlay--mythic .carddetail-art{border-color:#2f7f78}
+html.v4 .carddetail-rarity{margin:0;font:600 15px/20px var(--fg-s);letter-spacing:0;text-transform:none}
+html.v4 .carddetail-rarity .relic-tier{height:auto;min-width:0;padding:1px 7px;border-radius:4px;box-shadow:none;font:700 13px/18px var(--fg-c);letter-spacing:0;text-transform:none}
+html.v4 .carddetail-overlay .carddetail-rarity-txt{background:none;-webkit-text-fill-color:currentColor;text-shadow:none;animation:none;color:#f3c765}
+html.v4 .carddetail-overlay--mythic .carddetail-rarity-txt{color:#8fe6cf}html.v4 .carddetail-overlay--rare .carddetail-rarity-txt{color:#c9b1ff}html.v4 .carddetail-overlay--common .carddetail-rarity-txt{color:var(--fg-tan)}
+html.v4 .carddetail-overlay .carddetail-name{margin:4px 0 0;font:700 21px/26px var(--fg-c);letter-spacing:.01em;text-transform:none;background:none;-webkit-text-fill-color:currentColor;color:var(--fg-gold);text-shadow:none}
+html.v4 .carddetail-source{margin:4px 0 0;font:500 14px/19px var(--fg-s);letter-spacing:0;text-transform:none;color:var(--fg-tan)}
+html.v4 .carddetail-flavor{margin:5px 0 0;font:italic 500 14px/19px var(--fg-s);color:var(--fg-quiet)}
+html.v4 .carddetail-set{margin:7px 0 0;padding:0;gap:6px;border:0;background:none;flex-wrap:wrap;justify-content:center}
+html.v4 .carddetail-set-glyph{color:#c9b1ff}html.v4 .carddetail-set-name{font:700 15px/20px var(--fg-c);letter-spacing:0;text-transform:none;color:#c9b1ff}html.v4 .carddetail-set-note{font:500 14px/19px var(--fg-s);letter-spacing:0;color:var(--fg-quiet)}
+html.v4 .carddetail-stats{margin:9px 0 0;padding:9px 0;border:0;border-top:1px solid rgba(141,122,85,.35);border-bottom:1px solid rgba(141,122,85,.35);border-radius:0;background:none;box-shadow:none}
+html.v4 .carddetail-stats::after,html.v4 .carddetail-stats::before{display:none}
+html.v4 .carddetail-stats .stat-row{display:flex;gap:0;margin:0;padding:0;flex-wrap:nowrap;justify-content:space-around;border:0;background:none}
+html.v4 .carddetail-stats .stat-badge{gap:5px;padding:0;border:0;border-radius:0;background:none;box-shadow:none;font:600 15px/22px var(--fg-s);letter-spacing:0}
+html.v4 .carddetail-stats .stat-badge-icon{width:22px;height:22px}html.v4 .carddetail-stats .stat-badge-value{font:700 17px/22px var(--fg-s)}html.v4 .carddetail-stats .stat-badge-label{font:500 14px/22px var(--fg-s);letter-spacing:0;text-transform:capitalize}
+html.v4 .rcmp{margin:9px 0 0;padding:0;border:0;border-radius:0;background:none}
+html.v4 .rcmp-kicker{font:500 14px/19px var(--fg-s);letter-spacing:0;text-transform:capitalize;color:var(--fg-quiet);text-align:center}
+html.v4 .rcmp--equipped{display:flex;align-items:center;justify-content:center;gap:9px}html.v4 .rcmp--equipped .rcmp-power{margin:0}html.v4 .rcmp--equipped .pdx-delta{padding:0}
+html.v4 .rcmp-head{margin-top:5px}html.v4 .rcmp-tag{font:500 13px/17px var(--fg-s);letter-spacing:0;text-transform:capitalize;color:var(--fg-quiet)}
+html.v4 .rcmp-name{font:600 14px/18px var(--fg-s);white-space:normal;color:#f4eee1}html.v4 .rcmp-side--new .rcmp-name{color:var(--fg-gold)}
+html.v4 .rcmp-pwr{font:700 19px/23px var(--fg-s)}html.v4 .rcmp-pwr i{font:600 12px/16px var(--fg-s);letter-spacing:0;color:var(--fg-quiet)}html.v4 .rcmp-arrow{color:#c9a55c}
+html.v4 .rcmp-stats{display:flex;justify-content:space-around;margin-top:6px}html.v4 .rcmp-stat{font:500 13px/17px var(--fg-s);letter-spacing:0;text-transform:capitalize;color:var(--fg-quiet)}html.v4 .rcmp-stat b{font:700 15px/19px var(--fg-s);margin:0}
+html.v4 .rcmp-power{margin-top:5px}html.v4 .rcmp .pdx-delta{padding:0;border:0;background:none;font:700 15px/20px var(--fg-s)}
+html.v4 .carddetail-upgrade{margin:9px 0 0;padding:9px 0 0;border:0;border-top:1px solid rgba(141,122,85,.35);border-radius:0;background:none;box-shadow:none}
+html.v4 .cdu-title{font:700 16px/21px var(--fg-c);letter-spacing:0;text-transform:none;color:#f4eee1}html.v4 .cdu-level{font:700 15px/21px var(--fg-s);letter-spacing:0;color:var(--fg-gold)}
+html.v4 .cdu-pips{gap:5px;margin:6px 0 0}html.v4 .cdu-pip{height:7px;border:1px solid #3b352a;border-radius:2px;background:#0a0e13;box-shadow:none}html.v4 .cdu-pip--on{border-color:#8a6a2b;background:linear-gradient(90deg,#b07a22,#f3c765)}
+html.v4 .cdu-current{margin:6px 0 0;font:500 14px/19px var(--fg-s);letter-spacing:0;text-transform:none;color:#8fe6cf}
+html.v4 .cdu-exe{margin:6px 0 0;padding:0;border:0;background:none;font:500 14px/19px var(--fg-s);letter-spacing:0;text-transform:none;color:var(--fg-tan)}html.v4 .cdu-gain{margin:5px 0 0;font:500 14px/19px var(--fg-s);letter-spacing:0;color:var(--fg-tan)}
+html.v4 .cdu-btn,html.v4 .carddetail-overlay .carddetail-equip-btn{width:100%;min-height:50px;margin:9px 0 0;padding:0 6px;border:solid;border-width:9px 11px;border-radius:0;border-image:url(assets/forge/plate.webp) 28 32 fill/9px 11px stretch;background:none;box-shadow:none;font:700 16px/22px var(--fg-c);letter-spacing:.01em;text-transform:none;text-shadow:none;color:#f3c765;transition:none;animation:none}
+html.v4 .cdu-btn-main,html.v4 .cdu-btn-cost{font:inherit;letter-spacing:0;text-transform:none;color:inherit}html.v4 .cdu-btn-cost{font-family:var(--fg-s)}
+html.v4 .cdu-btn--max{min-height:0;margin:5px 0 0;border:0;border-image:none;font:600 14px/19px var(--fg-s);color:var(--fg-quiet);opacity:1}html.v4 .cdu-btn--short{color:#8d877b;opacity:1}
+html.v4 .carddetail-equip-btn::before,html.v4 .carddetail-equip-btn::after{display:none}
+html.v4 .carddetail-overlay .carddetail-equip-btn--primary{border-image-source:url(assets/forge/tab.webp);border-image-slice:34 40 fill;color:#fff;text-shadow:0 0 10px #b07cff;background:radial-gradient(75% 170% at 50% 115%,rgba(158,98,255,.5),rgba(91,47,176,.25) 62%,transparent)}
+html.v4 .carddetail-equip-btn:active,html.v4 .cdu-btn:active{transform:none}
+html.v4 :is(.carddetail-acquired,.carddetail-stack){margin:5px 0 0;font:500 14px/19px var(--fg-s);letter-spacing:0;text-transform:none;color:var(--fg-quiet)}
+html.v4 .carddetail-overlay .carddetail-equip-btn:not(.hidden){position:sticky;bottom:-4px;z-index:3;background-color:#121a22}
+html.v4 .carddetail-stats .stat-row{justify-content:space-between}
+@media (max-width:400px){html.v4 .pdx-controls{gap:4px}html.v4 .pdx-seg-btn{padding:0 6px;font-size:14px}html.v4 :is(.pdx-rewardsbtn,.pdx-sortbtn){padding:0 7px;white-space:nowrap}html.v4 .carddetail-stats .stat-badge-icon{width:18px;height:18px}}
+@media (max-width:400px){html.v4 .carddetail-stats .stat-badge-icon{display:none}}
+html.v4 .cdu-gain{margin-bottom:4px}html.v4 .market-trade{gap:4px;white-space:nowrap}html[lang=de].v4 :is(.pokedex-card-name,.archive-item-source,.archive-mystery-hint,.cl-cname,.cl-cdate){-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word;word-break:normal}
+@media (max-width:400px){html.v4 .market-trade{padding:0 5px}html.v4 .market-trade :is(.market-trade-label,.market-trade-amt){font-size:12px}html.v4 .pokedex-card-name{font-size:13px}html:is([lang=es],[lang=fr],[lang=de]).v4 .pdx-seg-btn{padding:0 4px;font-size:13.5px}html:is([lang=es],[lang=fr],[lang=de]).v4 :is(.pdx-rewardsbtn,.pdx-sortbtn){padding:0 6px;font-size:13px}}
+/* an item you do not own yet: the same framed sheet */
+html.v4 .mystery-card-modal{width:min(398px,calc(100vw - 20px));max-width:none;padding:8px 10px 4px;border:solid;border-width:15px 16px;border-radius:0;border-image:url(assets/forge/big.webp) 48 52 fill/15px 16px stretch;background:none;box-shadow:0 18px 50px rgba(0,0,0,.7);overflow-x:hidden;touch-action:pan-y}
+html.v4 .mystery-card-modal::before,html.v4 .mystery-card-modal::after{display:none}
+html.v4 .mystery-card-modal .mystery-card-close{top:0;right:0;width:36px;height:36px;min-width:0;min-height:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;font:500 22px/36px var(--fg-s);color:#d9c79c}
+html.v4 .mystery-card-mark{font:700 64px/76px var(--fg-c);color:#8d7c58;text-shadow:none;animation:none}
+html.v4 .mystery-card-modal .mystery-card-title{margin:4px 0 8px;font:700 21px/26px var(--fg-c);letter-spacing:.01em;text-transform:none;text-align:center;color:var(--fg-gold);text-shadow:none}
+html.v4 .mystery-card-meta{width:100%;max-width:none;margin:0;padding:2px 0;border:0;border-top:1px solid rgba(141,122,85,.35);border-bottom:1px solid rgba(141,122,85,.35);border-radius:0;background:none}
+html.v4 .mystery-card-row{padding:7px 2px;gap:14px;border:0}html.v4 .mystery-card-row+.mystery-card-row{border-top:1px solid rgba(141,122,85,.2)}
+html.v4 .mystery-card-row dt{font:500 15px/20px var(--fg-s);letter-spacing:0;text-transform:none;color:var(--fg-quiet)}html.v4 .mystery-card-row dd{font:600 15px/20px var(--fg-s);letter-spacing:0;text-transform:none;color:#f4eee1}
+html.v4 .mystery-card-row .mcs-coop{padding:0 5px;border:1px solid #2f7f78;border-radius:4px;background:none;font:600 12px/16px var(--fg-s);letter-spacing:0;text-transform:none;color:#8fe6cf}
+html.v4 .mystery-card-actions{position:sticky;bottom:-4px;z-index:3;gap:8px;margin-top:11px;background:#141c25}
+html.v4 .mystery-card-actions .mystery-card-btn{min-height:50px;padding:0 6px;border:solid;border-width:9px 11px;border-radius:0;border-image:url(assets/forge/plate.webp) 28 32 fill/9px 11px stretch;background:none;box-shadow:none;font:700 16px/22px var(--fg-c);letter-spacing:.01em;text-transform:none;text-shadow:none;color:#f3c765;transition:none}
+html.v4 .mystery-card-actions .mystery-card-btn:active{transform:none}
+html.v4 .mystery-card-actions .mystery-card-btn--primary{border-image-source:url(assets/forge/tab.webp);border-image-slice:34 40 fill;color:#fff;text-shadow:0 0 10px #b07cff;background:radial-gradient(75% 170% at 50% 115%,rgba(158,98,255,.5),rgba(91,47,176,.25) 62%,transparent)}
+@media (max-width:400px){html[lang=de].v4 .market-trade{padding:0 3px;gap:2px}html[lang=de].v4 .market-trade :is(.market-trade-label,.market-trade-amt){font-size:11.5px}html[lang=de].v4 .market-trade svg{width:9px;height:9px}}

@@ -249,3 +249,5 @@
 ~{0} · {1} hunter|{0} · {1} Jäger
 ~Bond: {0} bosses|Bund: {0} Bosse
 ~No replies yet|Noch keine Antworten
+~Replace {0}|{0} ersetzen
+~Mega-rare drop|Megaseltener Drop

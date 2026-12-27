@@ -757,7 +757,7 @@ test.describe('Status and gear', () => {
     await page.locator('#tab-items').dispatchEvent('click');
     await expect(page.locator('.pdx-seg')).toHaveText('AllStrengthDefenseSpeed');
     await page.locator('.pokedex-card[data-card-id="mantle_of_the_sovereign"]').dispatchEvent('click');
-    await expect(page.locator('#carddetail-modal .stat-badge, #carddetail .stat-badge, [id^="carddetail"] .stat-badge')).toHaveText(['+9STRENGTH', '+16DEFENSE', '+12SPEED']);   // STR 9 · VIT 13 + INT 3 · FOCUS 6 + WILL 6
+    await expect(page.locator('#carddetail-modal .stat-badge, #carddetail .stat-badge, [id^="carddetail"] .stat-badge')).toHaveText(['+9Strength', '+16Defense', '+12Speed']);   // STR 9 · VIT 13 + INT 3 · FOCUS 6 + WILL 6
   });
   test('a fighter is named by the stat it leans on, and each stat has its class', async ({ page }) => {
     await boot(page, { ...NOBONUS, hb_points: '7400' });

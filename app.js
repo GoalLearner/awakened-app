@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.12';   // W1605: above build 814 (labelled 4.0.12) in TestFlight; 4.0.11 was never released
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.12-w1639';   // 4.0.11
+  const APP_BUILD_TAG = '4.0.12-w1640';   // 4.0.11
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -17952,7 +17952,7 @@
       '<button class="pokedex-section-header archive-rarity-header archive-rarity-header--mythic" type="button" data-section-toggle="ultimates" aria-expanded="' + (isC ? 'false' : 'true') + '">' +
         '<span class="pdx-sec-accent" aria-hidden="true"></span>' +
         '<svg class="pdx-sec-glyph" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 2.5l1.9 5.6 5.6 1.9-5.6 1.9L11 17.5l-1.9-5.6L3.5 10l5.6-1.9z" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linejoin="round"/><circle cx="11" cy="10" r="1.6" fill="currentColor"/></svg>' +
-        '<span class="pdx-sec-titlewrap"><span class="pokedex-section-label">ULTIMATES</span><span class="pdx-sec-sub">Any boss can drop one · 1 in ' + ULT_DROP_ONE_IN + '</span></span>' +
+        '<span class="pdx-sec-titlewrap"><span class="pokedex-section-label">Ultimates</span><span class="pdx-sec-sub">Any boss can drop one · 1 in ' + ULT_DROP_ONE_IN + '</span></span>' +
         '<span class="pdx-sec-right"><span class="pokedex-section-count"><b>' + n + '</b> / ' + all + '</span><span class="pdx-sec-minibar"><i style="width:' + pct + '%"></i></span></span>' +
         '<span class="pokedex-section-chevron" aria-hidden="true"><svg viewBox="0 0 9 14" width="9" height="14" fill="none"><path d="M1.5 1.5l6 5.5-6 5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>' +
       '</button>' +
@@ -31561,7 +31561,7 @@
     const newPower = _equippedRelicPower(card.id, card);
     const curPower = cur ? _equippedRelicPower(curId, cur) : 0;
     const nb = gearShown(_relicEffectiveBonuses(card.id, card)); const cb = gearShown(cur ? _relicEffectiveBonuses(curId, cur) : {});
-    const stats = GEAR_KEYS.map(function (k) { const c = cb[k] | 0, n = nb[k] | 0; return { k: k, label: GEAR_LABEL[k], cur: c, nu: n, d: n - c }; });
+    const stats = GEAR_KEYS.map(function (k) { const c = cb[k] | 0, n = nb[k] | 0; return { k: k, label: _mxCap(GEAR_LABEL[k]), cur: c, nu: n, d: n - c }; });
     const delta = newPower - curPower;
     const state = (curId === card.id) ? 'equipped' : !cur ? 'empty' : delta > 0 ? 'up' : delta < 0 ? 'down' : 'even';
     return { state: state, id: card.id, name: card.name || '', slotKey: slotKey, slotIndex: slotIndex, slotLabel: slotLabel, curId: curId, cur: cur, newPower: newPower, curPower: curPower, delta: delta, stats: stats };
@@ -31576,7 +31576,7 @@
       : '<span class="pdx-delta pdx-delta--down">= Even vs Equipped</span>';
     if (variant !== 'strip') return line;
     if (cmp.state === 'equipped') {
-      return '<div class="rcmp rcmp--equipped"><div class="rcmp-kicker">' + esc(cmp.slotLabel) + ' · EQUIPPED</div><div class="rcmp-power">' + line + '</div></div>';
+      return '<div class="rcmp rcmp--equipped"><div class="rcmp-kicker">' + esc(_mxCap(cmp.slotLabel)) + ' · Equipped</div><div class="rcmp-power">' + line + '</div></div>';
     }
     const empty = cmp.state === 'empty';
     const statsHtml = cmp.stats.map(function (st) {
@@ -31585,13 +31585,13 @@
       return '<span class="rcmp-stat ' + cls + '" title="' + esc(st.label) + ' ' + st.cur + ' → ' + st.nu + '">' + esc(st.label) + '<b>' + txt + '</b></span>';
     }).join('');
     return '<div class="rcmp rcmp--' + esc(cmp.state) + '">' +
-      '<div class="rcmp-kicker">' + esc(cmp.slotLabel) + (empty ? ' · SLOT EMPTY' : '') + '</div>' +
+      '<div class="rcmp-kicker">' + esc(_mxCap(cmp.slotLabel)) + (empty ? ' · Slot empty' : '') + '</div>' +
       '<div class="rcmp-head">' +
-        '<div class="rcmp-side rcmp-side--cur"><span class="rcmp-tag">' + (empty ? 'SLOT' : 'WEARING') + '</span>' +
+        '<div class="rcmp-side rcmp-side--cur"><span class="rcmp-tag">' + (empty ? 'Slot' : 'Wearing') + '</span>' +
           '<span class="rcmp-name">' + (empty ? 'Empty' : esc(cmp.cur.name || '')) + '</span>' +
           '<span class="rcmp-pwr">' + cmp.curPower + '<i>PWR</i></span></div>' +
         '<span class="rcmp-arrow" aria-hidden="true">›</span>' +
-        '<div class="rcmp-side rcmp-side--new"><span class="rcmp-tag">NEW</span>' +
+        '<div class="rcmp-side rcmp-side--new"><span class="rcmp-tag">New</span>' +
           '<span class="rcmp-name">' + esc(cmp.name || '') + '</span>' +
           '<span class="rcmp-pwr">' + cmp.newPower + '<i>PWR</i></span></div>' +
       '</div>' +
@@ -32031,7 +32031,7 @@
   // "+1 STR +2 VIT" — what going from level `from` to level `to` adds.
   function relicUpgradeGainText(card, from, to) {
     const a = gearShown(relicUpgradeGain(card, from)), b = gearShown(relicUpgradeGain(card, to));
-    return GEAR_KEYS.filter(function (k) { return (b[k] || 0) - (a[k] || 0) > 0; }).map(function (k) { return '+' + (b[k] - a[k]) + ' ' + GEAR_LABEL[k]; }).join(' ');
+    return GEAR_KEYS.filter(function (k) { return (b[k] || 0) - (a[k] || 0) > 0; }).map(function (k) { return '+' + (b[k] - a[k]) + ' ' + _mxCap(GEAR_LABEL[k]); }).join(' ');
   }
   try { window.__relicUpgradeGain = function (id, lvl) { return relicUpgradeGain(CARDS[id], lvl); }; } catch (_) {}
   // Souls to go from `fromLevel` → `fromLevel+1`. null when already at max or
@@ -32444,7 +32444,7 @@
   function _marketAffordanceHtml(card, entry) {
     if (card && card.earned) {   // W1358 — never bought, never sold
       return '<button class="market-trade market-trade--sell is-disabled" type="button" disabled>' +
-        '<span class="market-trade-label">UNTRADEABLE</span>' +
+        '<span class="market-trade-label">Untradeable</span>' +
       '</button>';
     }
     if (!card || !_relicIsTradeable(card.id)) return '';
@@ -32454,14 +32454,14 @@
       // no sell action, so the reward stays a trophy you keep and equip.
       if (_relicIsTrophy(card.id)) {
         return '<button class="market-trade market-trade--sell is-disabled" type="button" disabled>' +
-          '<span class="market-trade-label">TROPHY</span>' +
+          '<span class="market-trade-label">Trophy</span>' +
         '</button>';
       }
       const sell = relicSellPrice(card.id);
       return '<button class="market-trade market-trade--sell" type="button" ' +
         'data-market-action="sell" data-card-id="' + esc(card.id) + '">' +
-        '<span class="market-trade-label">SELL</span>' +
-        '<span class="market-trade-amt">+' + sell + _marketSoulsSvg() + '</span>' +
+        '<span class="market-trade-label">Sell</span>' +
+        '<span class="market-trade-amt">+' + sell.toLocaleString('en-US') + _marketSoulsSvg() + '</span>' +
       '</button>';
     }
     const buy = relicBuyPrice(card.id);
@@ -32471,14 +32471,14 @@
     // ("Drops from Erebus, the Shadow Sovereign") — the chip reinforces it.
     if (chk.reason === 'drop_only') {
       return '<button class="market-trade market-trade--buy is-disabled" type="button" disabled>' +
-        '<span class="market-trade-label">DROP ONLY</span>' +
+        '<span class="market-trade-label">Drop only</span>' +
       '</button>';
     }
     const affordable = chk.ok;
     const need = (chk.reason === 'insufficient') ? chk.shortBy : 0;
     return '<button class="market-trade market-trade--buy' + (affordable ? '' : ' is-disabled') + '" ' +
       'type="button" data-market-action="buy" data-card-id="' + esc(card.id) + '">' +
-      '<span class="market-trade-label">BUY</span>' +
+      '<span class="market-trade-label">Buy</span>' +
       '<span class="market-trade-amt">−' + buy.toLocaleString('en-US') + _marketSoulsSvg() + '</span>' +
     '</button>' +
     (need > 0 ? '<div class="market-trade-need">Need ' + need + ' more</div>' : '');
@@ -36686,7 +36686,7 @@
   // ════════════════════════════════════════════════════════════════════════
   const _CL_RANK_HEX   = { E:'#8b5cf6', D:'#22d3ee', C:'#34d399', B:'#fbbf24', A:'#ef4444', S:'#e879f9', 'S+':'#e879f9' };   // W1351 — S+ is S pink
   const _CL_RANK_ORDER = ['E','D','C','B','A','S','S+'];
-  const _CL_RARTAG  = { rare:'RARE', ultra_rare:'ULTRA', mythic:'MYTHIC', legendary:'LEGENDARY' };
+  const _CL_RARTAG  = { rare:'Rare', ultra_rare:'Ultra', mythic:'Mythic', legendary:'Legendary' };
   const _CL_RARGLOW = { rare:'rgba(167,139,250,.30)', ultra_rare:'rgba(245,184,66,.32)', mythic:'rgba(251,113,133,.34)', legendary:'rgba(245,184,66,.32)' };
   const _CL_RARCLS  = { rare:'cl-r-rare', ultra_rare:'cl-r-ultra', mythic:'cl-r-mythic', legendary:'cl-r-ultra' };
   const _CL_RARHEX  = { rare:'#a78bfa', ultra_rare:'#f5b842', mythic:'#fb7185', legendary:'#f5b842' };
@@ -36797,6 +36797,14 @@
     const tag = _CL_RARTAG[r.rarity] || '';   // W1360 — a rarity with no badge gets none; it used to be called RARE
     const hex = _CL_RARHEX[r.rarity] || '#a78bfa';
     const glyph = _CL_SLOTG[r.slot] || '';
+    if (!r.owned && r.rarity === 'mythic') {
+      const e = (CARDS[r.id] || {}).earned;
+      const how = !e ? 'Mega-rare drop' : e.streak ? '8,000 steps a day, ' + e.streak + ' days in a row' : 'Beat ' + getCardDropSourceLabel(CARDS[r.id]);
+      return '<div class="cl-relic cl-mystery cl-seen ' + rcls + '">' +
+        '<div class="cl-art">' + (r.art ? '<img class="cl-art-img" data-cl-art="' + esc(r.art) + '" alt="" />' : '') + '<span class="cl-rbadge cl-ghost ' + rcls + '" style="--bc:' + hex + '">' + tag + '</span></div>' +
+        '<div class="cl-cmeta"><div class="cl-cname">' + esc(r.name) + '</div><div class="cl-cdate">' + esc(how) + '</div></div>' +
+      '</div>';
+    }
     if (!r.owned) {
       return '<div class="cl-relic cl-mystery ' + rcls + '">' +
         '<div class="cl-art cl-myst">' +
@@ -36962,7 +36970,7 @@
       if (newCountEl) {
         const n = _countRelicArchiveNewLast24h();
         if (n > 0) {
-          newCountEl.textContent = n + ' NEW';
+          newCountEl.textContent = n + ' new';
           newCountEl.classList.remove('hidden');
         } else {
           newCountEl.classList.add('hidden');
@@ -36971,10 +36979,10 @@
     } catch (_) {}
 
     const sections = [
-      { key: 'mythic',     label: 'MYTHIC' },        // W1332 — one name for one thing (the drops say mythic)
-      { key: 'ultra_rare', label: 'ULTRA-RARE' },
-      { key: 'rare',       label: 'RARE' },
-      { key: 'common',     label: 'COMMON' },
+      { key: 'mythic',     label: 'Mythic' },        // W1332 — one name for one thing (the drops say mythic)
+      { key: 'ultra_rare', label: 'Ultra-rare' },
+      { key: 'rare',       label: 'Rare' },
+      { key: 'common',     label: 'Common' },
     ];
     // W475 — ClaudeDesign Relic Archive refresh: per-rarity accent colour, sigil,
     // and sub-label powering the enriched section headers (accent bar + glyph +
@@ -37043,7 +37051,7 @@
           ? EQUIPMENT_SLOTS[EQUIPMENT_SLOT_INDEX[slotKey]] : null;
         const slotLabel = slotDef ? slotDef.label : (slotKey ? slotKey.toUpperCase() : '');
         const slotBadge = slotLabel
-          ? '<span class="archive-slot-badge">' + esc(slotLabel) + '</span>'
+          ? '<span class="archive-slot-badge">' + esc(_mxCap(slotLabel)) + '</span>'
           : '';
         const sourceLabel = (typeof getCardDropSourceLabel === 'function') ? getCardDropSourceLabel(c) : '';
         const sourceLine = sourceLabel
@@ -37069,9 +37077,9 @@
           const isNew = _isRelicNew(c.id) && !isEq;   // W991 — EQUIPPED wins over NEW
           let chip = '';
           if (isEq) {
-            chip = '<span class="pokedex-card-equipped-badge archive-equipped-badge" aria-label="Equipped">EQUIPPED</span>';
+            chip = '<span class="pokedex-card-equipped-badge archive-equipped-badge" aria-label="Equipped">Equipped</span>';
           } else if (isNew) {
-            chip = '<span class="archive-card-new-chip" aria-label="Newly acquired"><span class="archive-card-new-spark" aria-hidden="true">✦</span>NEW</span>';
+            chip = '<span class="archive-card-new-chip" aria-label="Newly acquired"><span class="archive-card-new-spark" aria-hidden="true">✦</span>New</span>';
           }
           const newCls = isNew ? ' archive-card--new archive-card--new-' + c.rarity : '';
           // W1113 — ClaudeDesign "Relic Cards · Three Across": the cell is the card. The art keeps
@@ -37198,7 +37206,7 @@
         '<span class="stat-badge stat-badge--' + k + '">' +
           '<img class="stat-badge-icon" src="' + icons[k] + '" alt="" aria-hidden="true">' +
           '<span class="stat-badge-value">+' + bon[k] + '</span>' +
-          '<span class="stat-badge-label">' + labels[k] + '</span>' +
+          '<span class="stat-badge-label">' + _mxCap(labels[k]) + '</span>' +
         '</span>'
       ));
     if (badges.length === 0) return '';
@@ -37358,7 +37366,7 @@
     const has3d = _relic3d(card.id);
     if (view3d) { view3d.innerHTML = has3d ? _relic3dHtml(card.id, '', 'mc3d-pic') : ''; view3d.classList.toggle('hidden', !has3d); }
     if (mark) mark.classList.toggle('hidden', has3d);
-    if (titleEl) titleEl.textContent = has3d ? card.name : 'UNKNOWN RELIC';
+    if (titleEl) titleEl.textContent = has3d ? card.name : 'Unknown relic';
     modal.classList.toggle('mystery-card-modal--3d', has3d);
     try { if (_mcAura) _mcAura.stop(0); } catch (_) {} _mcAura = null;
     const rarityEl = document.getElementById('mystery-card-rarity');
@@ -37368,7 +37376,7 @@
     if (rarityEl) rarityEl.textContent = (RARITY_LABELS && RARITY_LABELS[card.rarity]) || card.rarity || '—';
     const sources = relicDropSources(card.id);   // W1109 — every boss that drops it
     if (sourceEl) sourceEl.innerHTML = sources.length
-      ? sources.map(function (s) { return '<span class="mcs-src">' + esc(s.name) + (s.coop ? '<span class="mcs-coop">CO-OP</span>' : '') + '</span>'; }).join('')
+      ? sources.map(function (s) { return '<span class="mcs-src">' + esc(s.name) + (s.coop ? '<span class="mcs-coop">Co-op</span>' : '') + '</span>'; }).join('')
       : (card.earned ? esc(_relicEarnedHow(card)) : 'Unknown');   // W1358
     if (howEl) howEl.textContent = '';   // W1332 — the sources and the HUNT BOSS button say how
     if (huntBtn) { huntBtn.disabled = !sources.length; huntBtn.classList.toggle('hidden', !!card.earned); } // No boss known → can't navigate · W1358 — no boss drops it
@@ -37439,19 +37447,19 @@
     }
     let btnHtml;
     if (atMax) {
-      btnHtml = '<button id="' + btnId + '" class="cdu-btn cdu-btn--max" type="button" disabled>MAX LEVEL</button>';
+      btnHtml = '<button id="' + btnId + '" class="cdu-btn cdu-btn--max" type="button" disabled>Max level</button>';
     } else {
       const cost = relicUpgradeCost(card.id, level);
       const bal = (typeof getSoulsBalance === 'function') ? getSoulsBalance() : 0;
       const afford = bal >= cost;
       btnHtml = '<button id="' + btnId + '" class="cdu-btn' + (afford ? '' : ' cdu-btn--short') + '" type="button"' + (afford ? '' : ' disabled') + '>' +
-          '<span class="cdu-btn-main">UPGRADE</span>' +
-          '<span class="cdu-btn-cost">−' + cost + _marketSoulsSvg('cdu-souls') + '</span>' +
+          '<span class="cdu-btn-main">Upgrade</span>' +
+          '<span class="cdu-btn-cost">−' + cost.toLocaleString('en-US') + _marketSoulsSvg('cdu-souls') + '</span>' +
         '</button>' +
-        '<div class="cdu-gain">Next: ' + relicUpgradeGainText(card, level, level + 1) + (afford ? '' : ' · need ' + (cost - bal) + ' more') + '</div>';
+        '<div class="cdu-gain">Next: ' + relicUpgradeGainText(card, level, level + 1) + (afford ? '' : ' · need ' + (cost - bal).toLocaleString('en-US') + ' more') + '</div>';
     }
     box.innerHTML =
-      '<div class="cdu-head"><span class="cdu-title">RELIC LEVEL</span>' +
+      '<div class="cdu-head"><span class="cdu-title">Relic level</span>' +
         '<span class="cdu-level">' + level + ' / ' + RELIC_UPGRADE_MAX + '</span></div>' +
       '<div class="cdu-pips">' + pips + '</div>' +
       (level > 0 && nowTxt ? '<div class="cdu-current">' + nowTxt + ' from upgrades</div>' : '') +
@@ -37462,7 +37470,7 @@
         if (!exeId) return '';
         const mv = ARENA_MOVE_LIB[exeId] || { name: exeId };
         return atMax
-          ? '<div class="cdu-exe cdu-exe--on">\u2694 SPECIAL ATTACK UNLOCKED \u2014 <b>' + esc(mv.name) + '</b></div>'
+          ? '<div class="cdu-exe cdu-exe--on">\u2694 Special attack unlocked: <b>' + esc(mv.name) + '</b></div>'
           : '<div class="cdu-exe">\u2694 Max level unlocks <b>' + esc(mv.name) + '</b> (\u00d7' + ((mv.exe && mv.exe.mult) || 2) + ' below ' + Math.round(((mv.exe && mv.exe.thr) || 0.3) * 100) + '%)</div>';
       })() +
       btnHtml;
@@ -37533,13 +37541,13 @@
       _carddetailCurrentCardId = card.id;
       const equippedNow = (typeof isItemEquippedInBuild === 'function') && isItemEquippedInBuild(card.id);
       if (equippedNow) {
-        equipBtn.textContent = 'UNEQUIP';
+        equipBtn.textContent = 'Unequip';
         equipBtn.classList.remove('carddetail-equip-btn--primary');
         equipBtn.classList.add('carddetail-equip-btn--unequip');
       } else {
         // W927 — name the slot, or what this replaces
-        let label = 'EQUIP TO BUILD';
-        try { const cmp = relicCompare(card); label = cmp.state === 'empty' ? 'EQUIP TO ' + cmp.slotLabel : (cmp.cur ? 'REPLACE ' + String(cmp.cur.name || '').toUpperCase() : label); } catch (_) {}
+        let label = 'Equip';
+        try { const cmp = relicCompare(card); label = cmp.cur ? 'Replace ' + cmp.cur.name : label; } catch (_) {}
         equipBtn.textContent = label;
         equipBtn.classList.add('carddetail-equip-btn--primary');
         equipBtn.classList.remove('carddetail-equip-btn--unequip');

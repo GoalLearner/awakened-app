@@ -49,9 +49,9 @@ test.describe('Every boss that drops a relic (W1109)', () => {
       'Erebus, the Shadow Sovereign',
       'The Calorie Colossus',   // W1228 — the S calorie boss drops a mythic at 1%
       'The Horizon Eater',      // 2026-12-02 — the S steps boss, too
-      'The Bound KingsCO-OP',   // W1340 — the S half-each duos
-      'The Grinning GodCO-OP',
-      'The Halved SeraphCO-OP',
+      'The Bound KingsCo-op',   // W1340 — the S half-each duos
+      'The Grinning GodCo-op',
+      'The Halved SeraphCo-op',
       'Every weekly boss',
     ]);
     await expect(page.locator('#mystery-card-howto')).toHaveText('');   // W1332 — the sources and HUNT BOSS say how

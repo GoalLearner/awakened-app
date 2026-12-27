@@ -64,8 +64,8 @@ test.describe('W1539 — upgrade from the Armory', () => {
     await expect(row).toContainText('0 / 3');
     const btn = page.locator('#build-detail-upgrade-btn');
     await expect(btn).toBeEnabled();
-    await expect(btn).toContainText('UPGRADE');
-    await expect(btn).toContainText('3200');
+    await expect(btn).toContainText('Upgrade');
+    await expect(btn).toContainText('3,200');
     await expect(row.locator('.cdu-gain')).toContainText('Next:');
     if (process.env.W1539_SHOT) await page.screenshot({ path: process.env.W1539_SHOT });
 
@@ -78,7 +78,7 @@ test.describe('W1539 — upgrade from the Armory', () => {
     await expect(row).toContainText('1 / 3');
     await expect(btn).toBeDisabled();
     await expect(btn).toHaveClass(/cdu-btn--short/);
-    await expect(row.locator('.cdu-gain')).toContainText('need ' + (6400 - (soulsBefore - 3200)) + ' more');
+    await expect(row.locator('.cdu-gain')).toContainText('need ' + (6400 - (soulsBefore - 3200)).toLocaleString('en-US') + ' more');
     // the Armory behind it: the mark, Gear Power and the bonuses
     await expect(mark).toHaveText('LV 1');
     await expect(mark).not.toHaveClass(/is-up/);
@@ -98,7 +98,7 @@ test.describe('W1539 — upgrade from the Armory', () => {
     await page.locator('#hunter-build-grid [data-slot-index="4"] .gear-card__name').click();
     await page.locator('#build-picker-grid [data-card-id="mantle_of_the_sovereign"]').click();
     await expect(page.locator('#build-detail-upgrade')).toContainText('3 / 3');
-    await expect(page.locator('#build-detail-upgrade-btn')).toHaveText('MAX LEVEL');
+    await expect(page.locator('#build-detail-upgrade-btn')).toHaveText('Max level');
     await expect(page.locator('#build-detail-upgrade-btn')).toBeDisabled();
   });
 
