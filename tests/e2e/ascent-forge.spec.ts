@@ -126,6 +126,8 @@ test('matchup: every fact and button of the old screen is there and still works'
   await page.locator(M + '.mx-marks').click();
   await expect(page.locator('#arena-body .mx--forge')).toHaveClass(/mx-panel-open/);
   await page.waitForTimeout(400);
+  await page.locator(M + '.mx-sh[data-id="the_insomniac"]').click();   // one slot at this rank: the first one rests, then the other marches
+  await expect(page.locator(M + '.mx-sh[data-id="the_insomniac"] .st')).toHaveText('At rest');
   await page.locator(M + '.mx-sh[data-id="the_carouser"]').click();
   await expect(page.locator(M + '.mx-sh[data-id="the_carouser"] .st')).toHaveText('Marching');
   await page.locator(M + '.mx-x').click();

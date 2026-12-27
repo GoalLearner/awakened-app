@@ -2878,7 +2878,7 @@ test.describe('AC · Onboarding v4 (W936 → W1050)', () => {
       w.Auth.isApplePending = () => true;
       w.Auth.completeSignIn = async (name: string) => {
         w.__claims.push(name);
-        await new Promise((res) => setTimeout(res, 300));   // long enough to see the screen hold
+        await new Promise((res) => setTimeout(res, 900));   // long enough to see the screen hold (300 ms fell between two looks)
         if (name === 'Offline') throw new Error('fetch failed');
         if (name === 'Richie') return { ok: false, code: 'ALIAS_TAKEN', suggested: ['Richie7', 'Richie_X', 'RichieTheBold', 'Richie4'] };
         return { ok: true, alias: name };

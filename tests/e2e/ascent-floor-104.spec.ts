@@ -147,7 +147,7 @@ test('W1525 · W1526 — floor 104: three acts, his script one box at a time, th
   await expect(page.locator(B + ' #tw-hero .tw-fname')).toHaveText('The Alchemist');
   await page.locator(B + ' #tw-hero [data-ar="fight"][data-floor="104"]').click();
   await expect(page.locator(B + ' .mx-ribbon')).toHaveText('Floor 104Three vials');
-  await expect(page.locator(B + ' [data-ar="introgo"]')).toContainText('CHALLENGE');
+  await expect(page.locator(B + ' [data-ar="introgo"]')).toContainText('Challenge');
   await expect(page.locator(B + ' .mx')).toContainText('Win: the title HIM. or HER.');   // W1532 — the pair
   await page.locator(B + ' [data-ar="introgo"]').click();
 

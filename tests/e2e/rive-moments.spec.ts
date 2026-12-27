@@ -192,7 +192,12 @@ test.describe('Rive batch 2 moments', () => {
     test.describe.configure({ retries: 2 });
     test('the launch logo forges in on a launch after one that found it able to play, then hands the picture back', async ({ page }) => {
       // The rig must have started by 0.9 s after launch or the plain logo shows (by design); a machine busy with other
-      // workers can miss that window, so this one may retry.
+      // workers can miss that window, so here the window is wider (this checks the hand-over, not the speed of the PC).
+      await page.route('**/rewardRive.js*', async (r) => {
+        const res = await r.fetch(), js = await res.text();
+        expect(js).toContain('readyByMs: 900');
+        await r.fulfill({ response: res, body: js.replace('readyByMs: 900', 'readyByMs: 9000') });
+      });
       await seed(page, { hb_rr_logo: '1' }); await standIn(page);
       await page.goto('/');
       await expect.poll(() => rig(page, 'Forge').then((r) => r && r.fired), { timeout: 4000 }).toEqual(['play']);
