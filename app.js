@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.12';   // W1605: above build 814 (labelled 4.0.12) in TestFlight; 4.0.11 was never released
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.12-w1649';   // 4.0.11
+  const APP_BUILD_TAG = '4.0.12-w1650';   // 4.0.11
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -10164,7 +10164,8 @@
   /** Roster sheet: march/rest toggles up to the rank slot cap. */
   function openShadowRoster(after) {   // after: { id, marching } when it re-renders after a toggle (Rive batch 3)
     try {
-      const old = document.getElementById('shadow-roster'); if (old) old.remove();
+      const old = document.getElementById('shadow-roster'), oldList = old && old.querySelector('.shr-list'), keepY = after && oldList ? oldList.scrollTop : 0;
+      if (old) old.remove();
       _shFillSlots();   // W1048
       const s = _shLoad();
       const slots = _shSlots();
@@ -10178,25 +10179,31 @@
         const cfg = BOSSES[id] || {};
         const gate = _shIsGate(id);   // W1435 — a mythic gate shadow
         const marching = gate ? s.rested.indexOf(id) === -1 : s.active.indexOf(id) !== -1;
-        return '<div class="shr-row">' +
-          '<img class="shr-art' + (gate ? ' shr-art--gate' : '') + '" data-sh-art="' + esc(id) + '"' + (marching ? ' data-sh-on="1"' : '') + ' src="' + esc(_shThumb(id)) + '" data-full="' + esc(_shArt(id)) + '" alt="" onerror="if(this.dataset.full){this.src=this.dataset.full;delete this.dataset.full}else{this.style.display=\'none\'}">' +
-          '<div class="shr-main"><div class="shr-name">' + esc(s.extracted[id].name) + '</div>' +
-          '<div class="shr-sub">' + (gate ? 'MYTHIC SHADOW' : esc(cfg.rank || '?') + '-RANK SHADOW') + ' · +' + _shPctText(_shPct(id)) + '%' + (s.dormant ? ' · KNEELING' : '') + '</div></div>' +
-          '<button type="button" class="shr-toggle' + (marching ? ' on' : '') + '" data-shadow-toggle="' + esc(id) + '">' + (marching ? 'MARCHING' : 'REST') + '</button>' +
+        // W1650 — the forge look (approved 2026-12-27): the title already says Shadow, so a row says only whose it is
+        const nm = gate ? SHADOW_GATE[id].name : cfg.name || String(s.extracted[id].name || id).replace(/^Shadow of /i, '');
+        return '<div class="shr-row' + (marching ? '' : ' is-rest') + (s.dormant ? ' is-kneel' : '') + '">' +
+          '<span class="shr-pt' + (gate ? ' shr-pt--gate' : '') + '"><img class="shr-art' + (gate ? ' shr-art--gate' : '') + '" data-sh-art="' + esc(id) + '"' + (marching ? ' data-sh-on="1"' : '') + ' src="' + esc(_shThumb(id)) + '" data-full="' + esc(_shArt(id)) + '" alt="" onerror="if(this.dataset.full){this.src=this.dataset.full;delete this.dataset.full}else{this.style.display=\'none\'}"></span>' +
+          '<div class="shr-main"><div class="shr-name">' + esc(nm) + '</div>' +
+          '<div class="shr-sub"><span>' + (gate ? 'Mythic' : esc(cfg.rank || '?') + '-Rank') + '</span> <b>+' + _shPctText(_shPct(id)) + '%</b>' + (s.dormant ? ' <em>Kneeling</em>' : '') + '</div></div>' +
+          '<button type="button" class="shr-toggle' + (marching ? ' on' : '') + '" data-shadow-toggle="' + esc(id) + '" aria-pressed="' + marching + '">' + (marching ? 'Marching' : 'Resting') + '</button>' +
         '</div>';
-      }).join('') : '<div class="shr-empty">No shadows yet. ' + SHADOW_HOW + '</div>';
+      }).join('') : '';
       const all = slots + ids.filter(_shIsGate).length;   // W1577 — a gate shadow brings its slot, and is counted with the rest
+      const on = Math.min(s.active.filter(function (id) { return !_shIsGate(id); }).length, slots) + _shGateOn(s).length, sl = ' slot' + (all === 1 ? '' : 's');
       const ov = document.createElement('div');
-      ov.id = 'shadow-roster'; ov.className = 'sw-overlay';
+      ov.id = 'shadow-roster'; ov.className = 'sw-overlay' + (after ? ' on' : '');   // a toggle re-renders in place: no second slide-in
       ov.innerHTML =
-        '<div class="sw-window" role="dialog" aria-modal="true" aria-label="Shadow Army">' +
-          '<div class="sw-titlebar">SHADOW ARMY</div>' +
-          '<div class="shr-slots">' + (Math.min(s.active.filter(function (id) { return !_shIsGate(id); }).length, slots) + _shGateOn(s).length) + ' MARCHING · ' + all + ' SLOT' + (all === 1 ? '' : 'S') + ' AT YOUR RANK' + (s.dormant ? ' · THE ARMY KNEELS (unfed ' + s.zeroDays + ' days)' : '') + '</div>' +
-          rows +
-          (ids.length ? '<div class="shr-how">' + SHADOW_HOW + '</div>' : '') +
-          '<button type="button" class="sw-close" aria-label="Close">CLOSE</button>' +
+        '<div class="sw-window" role="dialog" aria-modal="true" aria-labelledby="shr-h">' +
+          '<div class="shr-top"><h3 id="shr-h">Shadow Army</h3><button type="button" class="sw-close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>' +
+          (ids.length
+            ? '<div class="shr-card' + (s.dormant ? ' is-kneel' : '') + '">' + ultEmblem('arise', 74) + '<div class="shr-sum"><div class="shr-pow"><b>' + (s.dormant ? '0' : '+' + _shPctText(_shadowPowerPct())) + '%</b> <span>power</span></div>' +
+              (s.dormant ? '<div class="shr-kneel">The army kneels, unfed ' + s.zeroDays + ' days</div>' : '') +
+              '<div class="shr-bar" aria-hidden="true"><i style="width:' + Math.min(100, Math.round(on / Math.max(1, all) * 100)) + '%"></i></div><div class="shr-slots" data-own="">' + _pccLine(on + ' of ' + all + sl + ' marching') + '</div></div></div>' +
+              '<div class="shr-list">' + rows + '<div class="shr-how">' + SHADOW_HOW + '</div></div>'
+            : '<div class="shr-empty">' + ultEmblem('arise', 104) + '<b>No shadows yet</b><div class="shr-how">' + SHADOW_HOW + '</div><div class="shr-slots">' + all + sl + ' at your rank</div></div>') +
         '</div>';
       document.body.appendChild(ov);
+      if (keepY) { const l = ov.querySelector('.shr-list'); if (l) l.scrollTop = keepY; }   // W1650 — a toggle far down the list keeps its place
       requestAnimationFrame(function () { ov.classList.add('on'); });
       // Rive batch 3: a shadow set to march rises in wisps, one set to rest sinks; as the roster opens, the marching ones
       // stir in turn (up to four). Effects only: the rows are the same without them.
@@ -10229,6 +10236,7 @@
         try { renderShadowStrip(); } catch (_) {}
       });
       const btn = ov.querySelector('.sw-close'); if (btn) btn.addEventListener('click', close);
+      try { attachSheetDismissGesture(ov.querySelector('.sw-window'), null, close, { baseTransform: ' ', handleSelector: '.shr-top', openClass: 'shr--open', scrollTarget: '.shr-list' }); } catch (_) {}
     } catch (e) { _logSwallow('shadowRoster:open', e); }
   }
   /** The profile-card strip (delegated opener, like the Status Window). */

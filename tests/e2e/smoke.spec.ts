@@ -10868,8 +10868,8 @@ test.describe('CC · The Shadow Army drops like a pet (W1035 · W1047)', () => {
     expect(r.each).toEqual([0.75, 1, 1.25, 1.5, 1.75, 2]);
     expect(r.army).toBe(4.5);                                  // 0.75 + 1.75 + 2
     await page.evaluate(() => { document.getElementById('tab-profile')!.click(); (document.querySelector('[data-open-shadows]') as HTMLElement).click(); });   // W1119 — the strip lives on Status
-    await expect(page.locator('#shadow-roster .shr-sub').filter({ hasText: 'S-RANK' })).toContainText('+2%');
-    await expect(page.locator('#shadow-roster .shr-sub').filter({ hasText: 'E-RANK' })).toContainText('+0.75%');
+    await expect(page.locator('#shadow-roster .shr-sub').filter({ hasText: 'S-Rank' })).toContainText('+2%');
+    await expect(page.locator('#shadow-roster .shr-sub').filter({ hasText: 'E-Rank' })).toContainText('+0.75%');
     await expect(page.locator('#shadow-roster .sw-foot')).toHaveCount(0);   // W1330 — each row shows its own %
   });
 
@@ -11127,11 +11127,11 @@ test.describe('CC · The Shadow Army drops like a pet (W1035 · W1047)', () => {
     // the roster agrees, counts it, and marches it again
     await page.evaluate(() => (window as any).openShadowRoster ? (window as any).openShadowRoster() : (() => { const b = document.createElement('button'); b.setAttribute('data-open-shadows', ''); document.body.appendChild(b); b.click(); b.remove(); })());
     const G = page.locator('#shadow-roster [data-shadow-toggle="gate_gatewarden"]');
-    await expect(G).toHaveText('REST');
-    await expect(page.locator('#shadow-roster .shr-slots')).toHaveText(/^1 MARCHING · 39 SLOTS AT YOUR RANK/);
+    await expect(G).toHaveText('Resting');
+    await expect(page.locator('#shadow-roster .shr-slots')).toHaveText('1 of 39 slots marching');
     await G.click();
-    await expect(page.locator('#shadow-roster [data-shadow-toggle="gate_gatewarden"]')).toHaveText('MARCHING');
-    await expect(page.locator('#shadow-roster .shr-slots')).toHaveText(/^2 MARCHING · 39 SLOTS AT YOUR RANK/);
+    await expect(page.locator('#shadow-roster [data-shadow-toggle="gate_gatewarden"]')).toHaveText('Marching');
+    await expect(page.locator('#shadow-roster .shr-slots')).toHaveText('2 of 39 slots marching');
     const lines = await page.locator('#shadow-roster .shr-row').evaluateAll((r) => r.map((e) => getComputedStyle(e).borderBottomColor));
     expect(new Set(lines).size).toBe(1);   // the same line under every row
     if (process.env.SHR_SHOT) { await page.waitForTimeout(1500); await page.locator('#shadow-roster .sw-window').screenshot({ path: process.env.SHR_SHOT }); }
@@ -11386,7 +11386,7 @@ test.describe('CC · The Shadow Army drops like a pet (W1035 · W1047)', () => {
     expect([m.n, m.slots]).toEqual([8, 38]);   // 2026-12-02; W1227
     expect(m.active.slice().sort()).toEqual(SOLO.slice(0, 8).sort());
     await page.evaluate(() => { document.getElementById('tab-profile')!.click(); (document.querySelector('[data-open-shadows]') as HTMLElement).click(); });   // W1119 — the strip lives on Status
-    await expect(page.locator('#shadow-roster .shr-slots')).toHaveText(/^8 MARCHING · 38 SLOTS AT YOUR RANK/);   // 2026-12-02; W1227
+    await expect(page.locator('#shadow-roster .shr-slots')).toHaveText('8 of 38 slots marching');   // 2026-12-02; W1227
     await expect(page.locator('#shadow-roster .shr-toggle.on')).toHaveCount(8);
   });
 
@@ -11401,7 +11401,7 @@ test.describe('CC · The Shadow Army drops like a pet (W1035 · W1047)', () => {
     // rest one by hand: the slot stays free until the hunter fills it (growth is what fills, not a free slot)
     await page.evaluate(() => { document.getElementById('tab-profile')!.click(); (document.querySelector('[data-open-shadows]') as HTMLElement).click(); });   // W1119 — the strip lives on Status
     await page.locator('#shadow-roster [data-shadow-toggle="the_insomniac"]').click();
-    await expect(page.locator('#shadow-roster .shr-slots')).toHaveText(/^11 MARCHING · 12 SLOTS AT YOUR RANK/);
+    await expect(page.locator('#shadow-roster .shr-slots')).toHaveText('11 of 12 slots marching');
     await page.reload();
     await expect(page.locator('#tab-profile')).toBeVisible({ timeout: 15_000 });
     m = await marchingNow(page);

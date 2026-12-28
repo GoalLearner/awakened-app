@@ -292,3 +292,14 @@
 ~{0} mythics|{0} mythiques
 ~Weekly #1 ×{0}|N° 1 de la semaine ×{0}
 ~Weekly #1|N° 1 de la semaine
+~Resting|Au repos
+~Kneeling|À genoux
+~No shadows yet|Pas encore d’ombres
+~{0} of {1} slots marching|{0} sur {1} en marche
+~{0} of {1} slot marching|{0} sur {1} en marche
+~{0} slots at your rank|{0} emplacements à ton rang
+~{0} slot at your rank|{0} emplacement à ton rang
+~The army kneels, unfed {0} days|L’armée s’agenouille, sans nourriture depuis {0} jours
+~wants to join your guild|veut rejoindre ta guilde
+~{0} wants to join your guild. Tap to view the request.|{0} veut rejoindre ta guilde. Touche pour voir la demande.
+~Accept all {0}|Accepter les {0}

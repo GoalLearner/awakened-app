@@ -42312,3 +42312,74 @@ html.v4 :is(.pcc-act,.pcc-actions .pcc-friend){transition:none}html.v4 :is(.pcc-
 html.v4 .pcc-x{position:absolute;right:4px;top:6px;z-index:6;width:44px;height:44px;margin:0;padding:0;display:grid;place-items:center;border:0;background:radial-gradient(circle,rgba(11,17,21,.6) 34%,rgba(11,17,21,0) 68%);color:#e6d6ac;cursor:pointer;-webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent}
 @media (max-width:400px){html.v4 .pcc-title{font-size:16px;gap:6px;letter-spacing:0}html.v4 .pcc-title i.ttl-p{width:24px;height:24px}html.v4 .pcc-seal{font-size:14px;column-gap:7px}html.v4 .pcc-act{height:52px}}
 html.v4 .pcc-title--l span{white-space:normal;overflow:visible;line-height:21px}
+
+/* ═══ W1650 - Shadow Army, Daily goal and the guild request in the forge look (approved 2026-12-27) ═══ */
+html.v4 #shadow-roster{align-items:flex-end;background:rgba(5,5,14,.72);backdrop-filter:none;-webkit-backdrop-filter:none;touch-action:none}
+html.v4 #shadow-roster .sw-window{display:flex;flex-direction:column;box-sizing:border-box;width:100%;max-width:560px;max-height:calc(100vh - var(--safe-top) - 34px);margin:0 auto;padding:0;border:0;border-radius:0;box-shadow:none;overflow:hidden;font-family:var(--fg-s);color:var(--fg-ink);background:radial-gradient(90% 40% at 50% 22%,rgba(84,34,150,.26),transparent),linear-gradient(#141c25,#0b1115 26%);transform:translateY(100%)}
+html.v4 #shadow-roster.on .sw-window{transform:none}
+html.v4 .shr-top{flex:none;position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:42px 14px 9px 16px;touch-action:none}
+html.v4 .shr-top::before{content:"";position:absolute;left:0;right:0;top:0;height:30px;background:url(assets/forge/ledge.webp) 50%/100% 100%;box-shadow:0 6px 12px rgba(0,0,0,.66)}
+html.v4 .shr-top h3{margin:0;font:700 25px/32px var(--fg-c);letter-spacing:.8px;color:#eab54e}
+html.v4 #shadow-roster .sw-close{position:relative;flex:none;width:36px;height:36px;margin:0;padding:0;border:1px solid #6d5f45;border-radius:7px;background:#0d131a;display:flex;align-items:center;justify-content:center;box-shadow:none}
+html.v4 #shadow-roster .sw-close::after{content:"";position:absolute;inset:-5px}
+html.v4 #shadow-roster .sw-close svg{width:14px;height:14px;fill:none;stroke:#d9c391;stroke-width:3;stroke-linecap:round}
+html.v4 #shadow-roster .sw-close:active{transform:none;opacity:.7}
+html.v4 .shr-card{flex:none;display:flex;align-items:center;gap:12px;margin:0 12px 8px;padding:3px 8px 3px 2px;border:solid transparent;border-width:11px 12px;border-image:url(assets/forge/big.webp) 48 52 fill/11px 12px stretch}
+html.v4 .shr-card .ult-em{flex:none;filter:drop-shadow(0 0 11px rgba(150,86,255,.75))}html.v4 .shr-card.is-kneel .ult-em{filter:grayscale(1) brightness(.7)}
+html.v4 .shr-sum{flex:1;min-width:0}
+html.v4 .shr-pow{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+html.v4 .shr-pow b{font:700 34px/38px var(--fg-c);color:#d3b2ff;text-shadow:0 0 14px rgba(150,86,255,.55)}html.v4 .shr-card.is-kneel .shr-pow b{color:#a59d8d;text-shadow:none}
+html.v4 .shr-pow span,html.v4 .shr-slots{font:500 15px/19px var(--fg-s);letter-spacing:0;color:var(--fg-quiet)}
+html.v4 .shr-slots{margin:6px 0 0;text-align:left}html.v4 .shr-slots b{font-weight:700;color:var(--fg-ink)}
+html.v4 .shr-kneel{margin-top:6px;font:600 15px/19px var(--fg-s);color:#ff9a8c}
+html.v4 .shr-bar{height:9px;margin-top:6px;border:1px solid #6d5f45;border-radius:3px;background:#05070a;overflow:hidden}html.v4 .shr-bar i{display:block;height:100%;background:linear-gradient(#c79bff,#7438d8)}
+html.v4 .shr-list{flex:0 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;touch-action:pan-y;overscroll-behavior:contain;scrollbar-width:none;padding:0 14px calc(18px + var(--safe-bottom))}
+html.v4 .shr-list::-webkit-scrollbar{display:none}
+html.v4 .shr-row{position:relative;gap:12px;padding:9px 0;border-bottom:1px solid #2b323b}
+html.v4 .shr-pt{flex:none;width:52px;height:52px;box-sizing:border-box;border:1px solid #a98443;border-radius:6px;box-shadow:0 0 0 1px #000;background:radial-gradient(circle at 50% 45%,#4a2a86,#130b24 75%)}
+html.v4 .shr-pt .shr-art{display:block;width:100%;height:100%;border-radius:5px;filter:brightness(1.75) contrast(1.05) saturate(1.2)}
+html.v4 .shr-pt .shr-art--gate{filter:drop-shadow(0 0 1px #c79bff) drop-shadow(0 0 5px #a86bff)}
+html.v4 .shr-row.is-rest .shr-pt{border-color:#4c4a45}html.v4 .shr-row.is-rest .shr-art,html.v4 .shr-row.is-kneel .shr-art{filter:grayscale(1) brightness(1.1)}
+html.v4 .shr-name{font:700 17px/21px var(--fg-s);color:var(--fg-ink)}html.v4 .shr-row.is-rest .shr-name{color:#aaa598}
+html.v4 .shr-sub{display:flex;align-items:center;flex-wrap:wrap;gap:0 7px;margin-top:3px;font:500 15px/19px var(--fg-s);letter-spacing:0;color:var(--fg-quiet)}
+html.v4 .shr-sub b{font-weight:700;color:#c9a6ff}html.v4 .shr-row.is-rest .shr-sub b{color:#9a95a6}html.v4 .shr-sub em{font-style:normal;font-weight:600;color:#ffb0a0}
+html.v4 .shr-toggle{position:relative;isolation:isolate;flex:none;min-width:104px;height:44px;box-sizing:border-box;padding:0 2px;border:solid transparent;border-width:8px 9px;border-radius:0;border-image:url(assets/forge/tab.webp) 34 40 fill/8px 9px stretch;background:none;font:700 15px/26px var(--fg-s);letter-spacing:0;white-space:nowrap;color:#a59d8d;transition:none}
+html.v4 .shr-toggle.on{border-color:transparent;background:none;color:#fff;text-shadow:0 0 9px #b07cff}
+html.v4 .shr-toggle.on::before{content:"";position:absolute;inset:-5px -6px;z-index:-1;border-radius:4px;background:radial-gradient(75% 150% at 50% 115%,rgba(150,92,255,.75),rgba(91,47,176,.3) 60%,transparent)}
+html.v4 .shr-row.is-kneel .shr-toggle.on::before{opacity:.45}html.v4 .shr-toggle:active{transform:none;filter:brightness(1.25)}
+html.v4 .shr-how{margin:12px 6px 0;text-align:center;font:500 14.5px/20px var(--fg-s);color:var(--fg-quiet)}
+html.v4 .shr-empty{padding:18px 26px calc(34px + var(--safe-bottom));text-align:center}
+html.v4 .shr-empty .ult-em{display:block;margin:0 auto 10px;filter:grayscale(.55) brightness(.75)}
+html.v4 .shr-empty b{display:block;font:700 20px/26px var(--fg-c);color:var(--fg-ink)}html.v4 .shr-empty .shr-how{margin:5px 0 0;font-size:16px;line-height:23px}html.v4 .shr-empty .shr-slots{text-align:center}
+html.v4 #goal-sheet .xpt-sheet{padding:0 0 calc(18px + env(safe-area-inset-bottom));border:0;border-radius:0;background:linear-gradient(#141c25,#0b1115 40%)}
+html.v4 #goal-sheet .xpt-head{top:0;margin:0;padding:42px 16px 9px;border:0;background:none}
+html.v4 #goal-sheet .xpt-head::before{content:"";position:absolute;left:0;right:0;top:0;height:30px;background:url(assets/forge/ledge.webp) 50%/100% 100%;box-shadow:0 6px 12px rgba(0,0,0,.66)}
+html.v4 #goal-sheet .xpt-grab{display:none}html.v4 #goal-sheet .xpt-title{margin:0;padding-right:48px}
+html.v4 #goal-sheet .xpt-title h3{font:700 25px/32px var(--fg-c);letter-spacing:.8px;text-transform:none;color:#eab54e}
+html.v4 #goal-sheet .xpt-x{top:40px;right:14px;width:36px;height:36px;border:1px solid #6d5f45;border-radius:7px;background:#0d131a}html.v4 #goal-sheet .xpt-x::after{content:"";position:absolute;inset:-5px}
+html.v4 #goal-sheet .xpt-x svg{width:14px;height:14px;stroke:#d9c391;stroke-width:3}
+html.v4 #goal-sheet .dg-pick{position:relative;display:flex;align-items:center;justify-content:space-between;gap:6px;height:128px;box-sizing:border-box;margin:0 12px;padding:0 10px;border:solid transparent;border-width:11px 12px;border-image:url(assets/forge/big.webp) 48 52/11px 12px stretch;background:linear-gradient(rgba(7,10,16,.28),rgba(7,10,16,.62)),url(assets/forge/land-steps.webp) 34% 50%/cover padding-box}
+html.v4 #goal-sheet .dg-pick>div{flex:1;min-width:0;text-align:center}
+html.v4 #goal-sheet .dg-pick b{display:block;font:700 44px/46px var(--fg-c);letter-spacing:0;color:#f3c765;text-shadow:0 2px 5px #000,0 0 18px #000}
+html.v4 #goal-sheet .dg-pick span{display:block;margin-top:2px;font:600 16px/20px var(--fg-s);color:var(--fg-ink);text-shadow:0 1px 4px #000}
+html.v4 #goal-sheet .dg-pick button{flex:none;width:58px;height:54px;padding:0;border:solid transparent;border-width:9px 10px;border-radius:0;border-image:url(assets/forge/tab.webp) 34 40 fill/9px 10px stretch;background:none;box-shadow:none;display:flex;align-items:center;justify-content:center}
+html.v4 #goal-sheet .dg-pick button svg{flex:none;width:22px;height:22px;fill:none;stroke:#f0c469;stroke-width:3;stroke-linecap:round}
+html.v4 #goal-sheet .dg-sub{margin:11px 16px 0;text-align:center;font:500 16px/21px var(--fg-s);color:var(--fg-quiet)}
+html.v4 #goal-sheet .dg-sub.dg-when{margin-top:2px;color:#d8c08a}
+html.v4 #goal-sheet .dg-off{display:block;width:calc(100% - 24px);height:46px;margin:7px 12px 0;padding:0;border:0;background:none;font:600 16px/46px var(--fg-s);color:var(--fg-quiet)}
+html.v4 #goal-sheet .dg-pick button:active{transform:none;filter:brightness(1.35)}
+html.v4 #goal-sheet .dg-set{width:calc(100% - 24px);min-height:50px;margin:14px 12px 0;border:1px solid #ffe9a6;border-radius:6px;background:linear-gradient(#efc65f,#b98327);box-shadow:inset 0 0 0 1px #7a5213,0 3px 8px #0009;font:700 18px/1.2 var(--fg-s);color:#231603}
+html.v4 #goal-sheet .dg-set:active,html.v4 #friend-req-banner .csb-answer:active{transform:none;filter:brightness(1.12)}
+html.v4 #friend-req-banner{top:calc(env(safe-area-inset-top,0px) + 6px);left:8px;right:8px;gap:10px;padding:4px 2px 4px 4px;border:solid transparent;border-width:11px 12px;border-radius:0;border-image:url(assets/forge/big.webp) 48 52 fill/11px 12px stretch;background:#0f161e padding-box;box-shadow:0 14px 30px rgba(0,0,0,.75);overflow:visible;animation:none}
+html.v4 #friend-req-banner::before,html.v4 #friend-req-banner::after{display:none}
+html.v4 #friend-req-banner .csb-ally{width:52px;height:52px;border-radius:50%;background:url(assets/forge/ring-gold.webp) 50%/100% 100%,radial-gradient(circle,#2b2230 0 60%,transparent 62%);box-shadow:none;font:700 21px/52px var(--fg-c);letter-spacing:0;color:#f3c765}
+html.v4 #friend-req-banner .csb-eyebrow{margin:0 0 1px;white-space:nowrap;font:700 15px/19px var(--fg-c);letter-spacing:.2px;text-transform:none;color:#eab54e}
+html.v4 #friend-req-banner .csb-spark{display:none}
+html.v4 #friend-req-banner .csb-msg{font:500 15.5px/19px var(--fg-s);letter-spacing:0;color:#d8d2c5}
+html.v4 #friend-req-banner .csb-msg>span{color:#d8d2c5!important}
+html.v4 #friend-req-banner .csb-msg .csb-who{font-weight:700;font-size:17px;color:#fff!important}
+html.v4 #friend-req-banner .csb-sub{margin-top:2px;font:500 14px/18px var(--fg-s);font-style:normal;letter-spacing:0;color:var(--fg-quiet)}
+html.v4 #friend-req-banner .csb-answer{flex:none;height:44px;padding:0 13px;border:1px solid #ffe9a6;border-radius:6px;background:linear-gradient(#efc65f,#b98327);box-shadow:inset 0 0 0 1px #7a5213,0 3px 8px #0009;font:700 16px/1 var(--fg-s);letter-spacing:0;text-transform:none;text-shadow:none;color:#231603;animation:none}
+html.v4 #friend-req-banner .csb-dismiss{position:relative;top:auto;right:auto;flex:none;align-self:center;width:34px;height:44px;margin-left:-4px;border:0;border-radius:0;background:none;color:#d9c391}
+html.v4 #friend-req-banner .csb-dismiss svg{width:13px;height:13px;margin:auto}
+@media (max-width:400px){html.v4 .shr-toggle{min-width:96px}html.v4 .shr-name{font-size:16px}html.v4 #goal-sheet .xpt-title h3{font-size:21px;letter-spacing:.3px}html.v4 #friend-req-banner{gap:8px}html.v4 #friend-req-banner .csb-ally{width:46px;height:46px;line-height:46px}html.v4 #friend-req-banner .csb-answer{align-self:flex-end;padding:0 10px;font-size:15px}html.v4 #friend-req-banner .csb-dismiss{position:absolute;top:-3px;right:-3px;width:38px;height:36px}}

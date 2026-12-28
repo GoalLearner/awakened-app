@@ -268,3 +268,14 @@
 ~Weekly #1|週間1位
 ~{0} in a day|1日で{0}歩
 ~{0} shadows|影{0}体
+~Resting|休息中
+~Kneeling|ひざまずく
+~No shadows yet|影はまだいません
+~{0} of {1} slots marching|{0}/{1}枠が進軍中
+~{0} of {1} slot marching|{0}/{1}枠が進軍中
+~{0} slots at your rank|今のランクで{0}枠
+~{0} slot at your rank|今のランクで{0}枠
+~The army kneels, unfed {0} days|影の軍勢はひざまずいている（{0}日間活動なし）
+~wants to join your guild|がギルドへの参加を希望
+~{0} wants to join your guild. Tap to view the request.|{0}がギルドへの参加を希望しています。タップして申請を確認。
+~Accept all {0}|{0}件すべて承認

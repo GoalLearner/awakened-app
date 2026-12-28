@@ -54,8 +54,8 @@ test.describe('The Shadow Army strip sits on the Status card (W1119)', () => {
     const order = ['the_worldspine', 'the_patient_flame', 'the_ascendant_colossus', 'the_marathon_wraith', 'the_glass_strider', 'the_carouser', 'the_steel_wolf'];
     const ids = () => page.locator('#shadow-roster .shr-toggle').evaluateAll((els) => els.map((e) => e.getAttribute('data-shadow-toggle')));
     await expect.poll(ids).toEqual(order);
-    await expect(page.locator('#shadow-roster .shr-sub').first()).toContainText('S-RANK');
-    await expect(page.locator('#shadow-roster .shr-sub').last()).toContainText('E-RANK');
+    await expect(page.locator('#shadow-roster .shr-sub').first()).toContainText('S-Rank');
+    await expect(page.locator('#shadow-roster .shr-sub').last()).toContainText('E-Rank');
     await page.locator('#shadow-roster .shr-toggle[data-shadow-toggle="the_glass_strider"]').click();
     await expect.poll(ids).toEqual(order);
   });
@@ -87,7 +87,20 @@ test('the whole army shows its pictures, each from a small copy (W1586)', async 
   await expect(arts).toHaveCount(all.length);
   await expect.poll(() => arts.evaluateAll((els) => els.filter((e) => {
     const i = e as HTMLImageElement;
-    return !(i.complete && i.naturalWidth > 0 && i.naturalWidth <= 132 && i.src.includes('/sh-') && i.offsetWidth === 40);
+    return !(i.complete && i.naturalWidth > 0 && i.naturalWidth <= 132 && i.src.includes('/sh-') && i.offsetWidth === 50);
   }).map((e) => (e as HTMLImageElement).src))).toEqual([]);
+  // W1650 — the forge sheet: the X stays put, the list scrolls, and a toggle far down keeps its place
+  const list = page.locator('#shadow-roster .shr-list');
+  const T = page.locator('#shadow-roster [data-shadow-toggle="the_carouser"]');   // the one that marches: an E-Rank, near the end
+  await T.evaluate((e) => e.scrollIntoView({ block: 'center' }));
+  const y0 = await list.evaluate((e) => e.scrollTop); expect(y0).toBeGreaterThan(600);
+  for (const [w, on] of [['Resting', 'false'], ['Marching', 'true']]) {
+    await T.click();
+    await expect(T).toHaveText(w); await expect(T).toHaveAttribute('aria-pressed', on);
+    expect(await list.evaluate((e) => e.scrollTop)).toBe(y0);
+  }
+  expect(await list.evaluate((e) => e.scrollWidth - e.clientWidth)).toBe(0);
+  await page.locator('#shadow-roster .sw-close').click();
+  await expect(page.locator('#shadow-roster')).toHaveCount(0);
   if (process.env.SH_SHOT) { await page.locator('#shadow-roster .sw-close').scrollIntoViewIfNeeded(); await page.waitForTimeout(600); await page.screenshot({ path: process.env.SH_SHOT }); }
 });
