@@ -42964,7 +42964,7 @@ html.v4 #coop-fs-overlay.coop-overlay--battle .chd-row{padding:7px 0;border-colo
 html.v4 #coop-fs-overlay.coop-overlay--battle .chd-av{width:46px;height:46px;clip-path:none;border-radius:50%;background:url(assets/forge/ring-gold.webp) 50%/100% 100%,radial-gradient(circle,#2b2230 0 60%,transparent 62%);filter:none}
 html.v4 #coop-fs-overlay.coop-overlay--battle .chd-av .chd-av-in{clip-path:none;background:none;font:700 19px/46px var(--fg-c);color:#f3e3bb}
 html.v4 #coop-fs-overlay.coop-overlay--battle .chd-name{font:600 18px/22px var(--fg-s);color:#fff}
-html.v4 #coop-fs-overlay.coop-overlay--battle .chd-crown{padding:0 7px;border:1px solid #a4722c;border-radius:4px;background:#2a1c0e;font:600 13px/18px var(--fg-s);letter-spacing:0;color:#f3c765}
+html.v4 #coop-fs-overlay.coop-overlay--battle .chd-crown{padding:0 7px;border:1px solid #a4722c;border-radius:4px;background:#2a1c0e;font:600 14px/18px var(--fg-s);letter-spacing:0;color:#f3c765}
 html.v4 #coop-fs-overlay.coop-overlay--battle .chd-status{font:500 15px/19px var(--fg-s);letter-spacing:0;text-transform:none;color:#bdb7ab}
 html.v4 #coop-fs-overlay.coop-overlay--battle .chd-val{font:700 20px/23px var(--fg-c);letter-spacing:0;color:#f6f0e2}
 html.v4 #coop-fs-overlay.coop-overlay--battle .chd-share{font:500 15px/18px var(--fg-s);letter-spacing:0;text-transform:none}
@@ -42987,3 +42987,97 @@ html.v4 #coop-fs-overlay.coop-overlay--battle .chd-duel .chd-seg.chd-c2{backgrou
 html.v4 #coop-fs-overlay.coop-overlay--battle .bfs-hero.art-loaded{animation:none;box-shadow:none}html.v4 #coop-fs-overlay.coop-overlay--battle .bfs-rank-label{text-transform:none}html.v4 #coop-fs-overlay.coop-overlay--battle .chd-pfchip{font:600 15px/18px var(--fg-s);margin-left:0}
 html.v4 #coop-fs-overlay.coop-overlay--battle .chd-tick i{transform:translateX(-88%)}html.v4 #coop-fs-overlay.coop-overlay--battle .chd-tick+.chd-tick i{transform:translateX(-40%)}
 html.v4 #coop-fs-overlay.coop-overlay--battle .chd-sec-num{font:500 16px/22px var(--fg-s);letter-spacing:0;color:var(--fg-quiet)}html.v4 #coop-fs-overlay.coop-overlay--battle .chd-sec-num b{color:var(--fg-ink)}html.v4 #coop-fs-overlay.coop-overlay--battle .chd-sec-rail{height:12px;box-sizing:border-box;border:1px solid #8d7a55;border-radius:3px;background:#0a0e12}html.v4 #coop-fs-overlay.coop-overlay--battle .chd-second{margin-top:10px}html.v4 #coop-fs-overlay.coop-overlay--battle .chd-sub{font:500 15px/18px var(--fg-s);letter-spacing:0;text-transform:none;color:var(--fg-quiet)}html.v4 #coop-fs-overlay.coop-overlay--battle .chd-stream-done{font:600 15px/20px var(--fg-s);letter-spacing:0;text-transform:none}html.v4 #coop-fs-overlay.coop-overlay--battle .chd-phase-tag.chd-p3{border-color:#a4483a;background:#2b120e;color:#ffb3a5}html.v4 #coop-fs-overlay.coop-overlay--battle .chd-strike[disabled]{border-color:var(--fg-line);background:#1a2026;box-shadow:none}html.v4 #coop-fs-overlay.coop-overlay--battle .chd-strike[disabled] :is(.chd-lab,.chd-sub){color:var(--fg-tan)}html.v4 #coop-fs-overlay.coop-overlay--battle .chd-strike{height:auto;transition:none}html.v4 #coop-fs-overlay.coop-overlay--battle :is(.chd-strike,.chd-emote):active{transform:none}html.v4 #coop-fs-overlay.coop-overlay--battle .chd-emote{transition:none;flex:1 1 30%;box-sizing:border-box}html.v4 #coop-fs-overlay.coop-overlay--battle .chd-name{flex-wrap:wrap;gap:0 8px;overflow-wrap:anywhere}html.v4 #coop-fs-overlay.coop-overlay--battle .chd-row{gap:10px}
+/* ═══ W1657 (owner 2026-12-28: "Yes perfect do this build it"): the co-op pages before a hunt, in the forge look ═══ */
+.coop-goal-unit{font-size:1rem}.coop-finder-seats{display:none}.coop-partner-row em{margin-left:auto;font-style:normal}
+html.v4 #coop-fs-overlay.coop-overlay--pre{background:#0b1115;font-family:var(--fg-s);color:var(--fg-ink);overflow-x:hidden}
+html.v4 #coop-fs-overlay.coop-overlay--pre .bfs-header{border:0;background:linear-gradient(#0b1115 70%,#0b111500);backdrop-filter:none;-webkit-backdrop-filter:none}
+html.v4 #coop-fs-overlay.coop-overlay--pre .bfs-header::after,html.v4 #coop-fs-overlay.coop-overlay--pre .bfs-header::before{display:none}
+html.v4 #coop-fs-overlay.coop-overlay--pre .bfs-back{border:0;background:none;box-shadow:none;font:600 18px/24px var(--fg-s);letter-spacing:0;text-transform:none;color:#efd9a4}
+html.v4 #coop-fs-overlay.coop-overlay--pre .bfs-rank-pill{display:block;width:46px;height:54px;min-width:0;padding:0;border:0;border-radius:0;box-shadow:none;background:url(assets/forge/crest-e.webp) 50%/contain no-repeat;font:800 22px/54px var(--fg-s);color:#fff;text-align:center;text-shadow:0 1px 3px #000}
+html.v4 #coop-fs-overlay.coop-overlay--pre .bfs-rank-pill[data-rank="E"],html.v4 #coop-fs-overlay.coop-overlay--pre .coop-crest[data-rank="E"],html.v4 #coop-fs-overlay.coop-overlay--pre .coop-friend-rank[data-rank="E"]{background-image:url(assets/forge/crest-e.webp)}
+html.v4 #coop-fs-overlay.coop-overlay--pre .bfs-rank-pill[data-rank="D"],html.v4 #coop-fs-overlay.coop-overlay--pre .coop-crest[data-rank="D"],html.v4 #coop-fs-overlay.coop-overlay--pre .coop-friend-rank[data-rank="D"]{background-image:url(assets/forge/crest-d.webp)}
+html.v4 #coop-fs-overlay.coop-overlay--pre .bfs-rank-pill[data-rank="C"],html.v4 #coop-fs-overlay.coop-overlay--pre .coop-crest[data-rank="C"],html.v4 #coop-fs-overlay.coop-overlay--pre .coop-friend-rank[data-rank="C"]{background-image:url(assets/forge/crest-c.webp)}
+html.v4 #coop-fs-overlay.coop-overlay--pre .bfs-rank-pill[data-rank="B"],html.v4 #coop-fs-overlay.coop-overlay--pre .coop-crest[data-rank="B"],html.v4 #coop-fs-overlay.coop-overlay--pre .coop-friend-rank[data-rank="B"]{background-image:url(assets/forge/crest-b.webp)}
+html.v4 #coop-fs-overlay.coop-overlay--pre .bfs-rank-pill[data-rank="A"],html.v4 #coop-fs-overlay.coop-overlay--pre .coop-crest[data-rank="A"],html.v4 #coop-fs-overlay.coop-overlay--pre .coop-friend-rank[data-rank="A"]{background-image:url(assets/forge/crest-a.webp)}
+html.v4 #coop-fs-overlay.coop-overlay--pre .bfs-rank-pill[data-rank="S"],html.v4 #coop-fs-overlay.coop-overlay--pre .coop-crest[data-rank="S"],html.v4 #coop-fs-overlay.coop-overlay--pre .coop-friend-rank[data-rank="S"]{background-image:url(assets/forge/crest-s.webp)}
+html.v4 #coop-fs-overlay.coop-overlay--pre .bfs-rank-pill[data-rank="S+"],html.v4 #coop-fs-overlay.coop-overlay--pre .coop-crest[data-rank="S+"],html.v4 #coop-fs-overlay.coop-overlay--pre .coop-friend-rank[data-rank="S+"]{background-image:url(assets/forge/crest-sp.webp)}
+html.v4 #coop-fs-overlay.coop-overlay--pre .bfs-hero,html.v4 #coop-fs-overlay.coop-overlay--pre .bfs-hero.art-loaded{position:relative;height:300px;min-height:0;max-height:none;max-width:none;width:auto;aspect-ratio:auto;margin:0 10px;border:0;border-radius:0;background:none;box-shadow:none;animation:none;overflow:visible}
+html.v4 #coop-fs-overlay.coop-overlay--pre .bfs-hero>img{position:absolute;left:10px;top:10px;width:calc(100% - 20px);height:calc(100% - 20px);object-fit:cover;object-position:50% 30%;border-radius:0}
+html.v4 #coop-fs-overlay.coop-overlay--pre .bfs-hero::before{content:"";position:absolute;z-index:1;left:10px;right:10px;top:45%;bottom:10px;background:linear-gradient(#0b111500,#0b1115ee 70%)}
+html.v4 #coop-fs-overlay.coop-overlay--pre .bfs-hero-fade{display:block;position:absolute;z-index:2;inset:0;height:auto;box-sizing:border-box;background:none;border:solid transparent;border-width:40px;border-image:url(assets/forge/frame-gold.webp) 177/40px stretch}
+html.v4 #coop-fs-overlay.coop-overlay--pre .chd-scrim,html.v4 #coop-fs-overlay.coop-overlay--pre .chd-vign,html.v4 #coop-fs-overlay.coop-overlay--pre .chd-flash,html.v4 #coop-fs-overlay.coop-overlay--pre .chd-dmg-layer{display:none}
+html.v4 #coop-fs-overlay.coop-overlay--pre .coopsm-fx>*{display:none}
+html.v4 #coop-fs-overlay.coop-overlay--pre .coopsm-fx{inset:10px;overflow:hidden}
+html.v4 #coop-fs-overlay.coop-overlay--pre .coopsm-fx>.coopsm-art{display:block;animation:none;transform:none}
+html.v4 #coop-fs-overlay.coop-overlay--pre .bfs-name-block{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100px;box-sizing:border-box;margin:-100px 38px 0;padding:0 0 22px;text-align:center;pointer-events:none}
+html.v4 #coop-fs-overlay.coop-overlay--pre .bfs-name{margin:0;font:700 28px/32px var(--fg-c);letter-spacing:.2px;text-transform:none;color:var(--fg-gold);text-shadow:0 2px 6px #000;background:none;-webkit-text-fill-color:currentColor}
+html.v4 #coop-fs-overlay.coop-overlay--pre .bfs-rank-label{order:-1;margin:0;font:600 16px/22px var(--fg-s);letter-spacing:0;text-transform:none;color:var(--fg-ink);text-shadow:0 1px 4px #000}
+html.v4 #coop-fs-overlay.coop-overlay--pre.coop-overlay--pick .bfs-hero{height:150px}html.v4 #coop-fs-overlay.coop-overlay--pre.coop-overlay--pick .bfs-hero>img{object-position:50% 36%}
+html.v4 #coop-fs-overlay.coop-overlay--pre .coop-body{max-width:560px;margin:0 auto;padding:0 12px calc(28px + var(--safe-bottom))}
+html.v4 #coop-fs-overlay.coop-overlay--pre .coop-panel{margin:12px 0 0;padding:4px 6px;text-align:left;animation-duration:.4s;border:solid transparent;border-width:14px;border-radius:0;border-image:url(assets/forge/big.webp) 48 52 fill/14px 15px stretch;background:none;box-shadow:none}
+html.v4 #coop-fs-overlay.coop-overlay--pre .coop-picker-head{margin:0 0 6px;font:700 19px/24px var(--fg-c);letter-spacing:.2px;text-transform:none;text-align:left;color:var(--fg-gold)}
+html.v4 #coop-fs-overlay.coop-overlay--pre .coop-goal-big{font:700 36px/42px var(--fg-c);letter-spacing:0;color:var(--fg-ink);text-shadow:none}
+html.v4 #coop-fs-overlay.coop-overlay--pre .coop-goal-unit{margin-left:3px;font:600 18px/24px var(--fg-s);color:var(--fg-ink)}
+html.v4 #coop-fs-overlay.coop-overlay--pre .coop-goal-sub{margin:3px 0 0;font:500 16px/22px var(--fg-s);letter-spacing:0;color:var(--fg-quiet)}
+html.v4 #coop-fs-overlay.coop-overlay--pre .coop-foot{margin:8px 14px 0;font:500 16px/22px var(--fg-s);letter-spacing:0;text-align:center;color:var(--fg-quiet)}
+html.v4 #coop-fs-overlay.coop-overlay--pre .coop-panel .coop-foot{margin:4px 0 0;text-align:left}
+html.v4 #coop-fs-overlay.coop-overlay--pre .coop-goal-warn{margin:4px 0 0;font:500 16px/22px var(--fg-s);color:#f3c765}
+html.v4 #coop-fs-overlay.coop-overlay--pre .coop-cta,html.v4 #coop-fs-overlay.coop-overlay--pre .coopsm-join{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:calc(100% - 8px);min-height:56px;margin:12px 4px 0;padding:0 12px;animation:none;transition:none;border:1px solid #ffe9a6;border-radius:6px;background:linear-gradient(#efc65f,#b98327);box-shadow:inset 0 0 0 1px #7a5213,0 3px 8px #0009;font:700 19px/24px var(--fg-s);letter-spacing:0;text-transform:none;color:#23180a;text-shadow:none}
+html.v4 #coop-fs-overlay.coop-overlay--pre .coop-cta:active,html.v4 #coop-fs-overlay.coop-overlay--pre .coopsm-join:active{transform:none}
+html.v4 #coop-fs-overlay.coop-overlay--pre .coopsm-join::after,html.v4 #coop-fs-overlay.coop-overlay--pre .coopsm-join::before{display:none}
+html.v4 #coop-fs-overlay.coop-overlay--pre .coop-cta[disabled]:not(.coop-cta--off),html.v4 #coop-fs-overlay.coop-overlay--pre .coopsm-join[disabled]{opacity:.5}
+html.v4 #coop-fs-overlay.coop-overlay--pre .coop-cta--off,html.v4 #coop-fs-overlay.coop-overlay--pre [data-coop-action="find"],html.v4 #coop-fs-overlay.coop-overlay--pre [data-coop-action="pick-confirm-fill"],html.v4 #coop-fs-overlay.coop-overlay--pre .ahm-inline .ah-btn1{min-height:52px;height:auto;padding:0 8px;margin-top:8px;opacity:1;border:solid transparent;border-width:10px;border-radius:0;border-image:url(assets/forge/plate.webp) 40 fill/10px stretch;background:none;box-shadow:none;font:600 18px/22px var(--fg-s);letter-spacing:0;text-transform:none;color:#efd9a4}
+html.v4 #coop-fs-overlay.coop-overlay--pre .coop-cta--off{margin-top:12px;color:#d8c9a4}
+html.v4 #coop-fs-overlay.coop-overlay--pre .ahm-inline{display:block;margin:0}
+html.v4 #coop-fs-overlay.coop-overlay--pre .ahm-inline .ah-btn1{display:flex;box-sizing:border-box;width:calc(100% - 8px);margin-left:4px;margin-right:4px}
+html.v4 #coop-fs-overlay.coop-overlay--pre .ahm-inline .ah-note3{margin:8px 14px 0;font:500 16px/22px var(--fg-s);color:var(--fg-quiet)}
+html.v4 #coop-fs-overlay.coop-overlay--pre .ahm-inline .ah-chasing{height:auto;min-height:52px;box-sizing:border-box;margin:8px 4px 0;padding:0 0 0 6px;border:solid transparent;border-width:10px;border-radius:0;border-image:url(assets/forge/plate.webp) 40 fill/10px stretch;background:none;box-shadow:none;font:600 18px/22px var(--fg-s);letter-spacing:0;text-transform:none;color:#efd9a4}
+html.v4 #coop-fs-overlay.coop-overlay--pre .ahm-inline .ah-chasing b{font:600 17px/20px var(--fg-s);color:var(--fg-ink)}
+html.v4 #coop-fs-overlay.coop-overlay--pre .ahm-inline .ah-chasing em{font:500 15px/18px var(--fg-s);color:var(--fg-quiet)}
+html.v4 #coop-fs-overlay.coop-overlay--pre .ahm-inline .ah-chasing button{height:44px;border-color:#8d7a5577;font:600 16px/20px var(--fg-s);letter-spacing:0;text-transform:none;color:#d9a79c}
+html.v4 #coop-fs-overlay.coop-overlay--pre [data-coop-action="cancel"],html.v4 #coop-fs-overlay.coop-overlay--pre [data-coop-action="decline"],html.v4 #coop-fs-overlay.coop-overlay--pre [data-coop-action="find-cancel"],html.v4 #coop-fs-overlay.coop-overlay--pre [data-coop-action="pick-cancel"],html.v4 #coop-fs-overlay.coop-overlay--pre .coopsm-decline{display:flex;align-items:center;justify-content:center;width:100%;min-height:46px;margin:6px 0 0;padding:0 10px;border:0;border-radius:0;background:none;box-shadow:none;font:600 17px/22px var(--fg-s);letter-spacing:0;text-transform:none;color:#d9a79c}
+html.v4 #coop-fs-overlay.coop-overlay--pre [data-coop-action="pick-cancel"]{color:#efd9a4}
+html.v4 #coop-fs-overlay.coop-overlay--pre .coop-note{margin:12px 10px 0;padding:0;border:0;background:none;font:500 16px/22px var(--fg-s);text-align:center;color:var(--fg-quiet)}
+html.v4 #coop-fs-overlay.coop-overlay--pre .coop-note--loss{color:var(--fg-red)}
+html.v4 #coop-fs-overlay.coop-overlay--pre .coop-lead{margin:14px 18px 0;font:500 16px/23px var(--fg-s);text-align:center;color:var(--fg-quiet)}
+html.v4 #coop-fs-overlay.coop-overlay--pre .bfs-drop{padding:6px 0;margin:0;border-top:1px solid #8d7a5544;font:600 17px/22px var(--fg-s);color:var(--fg-ink);text-align:left}
+html.v4 #coop-fs-overlay.coop-overlay--pre .coop-picker-head+.bfs-drop{border-top:0}
+html.v4 #coop-fs-overlay.coop-overlay--pre .bfs-drop b{flex:none;font-weight:600;color:var(--fg-vio)}
+html.v4 #coop-fs-overlay.coop-overlay--pre .coop-partner-row,html.v4 #coop-fs-overlay.coop-overlay--pre .coop-friend,html.v4 #coop-fs-overlay.coop-overlay--pre .coop-friend.coop-friend--selected{display:flex;align-items:center;gap:11px;box-sizing:border-box;width:100%;min-height:50px;margin:0;padding:4px 0;border:0;border-top:1px solid #8d7a5544;border-radius:0;background:none;box-shadow:none;font:600 18px/22px var(--fg-s);color:var(--fg-ink);text-align:left}
+html.v4 #coop-fs-overlay.coop-overlay--pre .coop-picker-head+.coop-partner-row,html.v4 #coop-fs-overlay.coop-overlay--pre .coop-friend:first-child{border-top:0}
+html.v4 #coop-fs-overlay.coop-overlay--pre .coop-friend-list{display:block;margin:0}
+html.v4 #coop-fs-overlay.coop-overlay--pre .coop-crest,html.v4 #coop-fs-overlay.coop-overlay--pre .coop-friend-rank{flex:none;box-sizing:border-box;width:30px;height:36px;min-width:0;margin:0;padding:0;border:0;border-radius:0;background:50%/contain no-repeat;font:800 15px/36px var(--fg-s);letter-spacing:0;text-align:center;color:#fff;text-shadow:0 1px 2px #000}
+html.v4 #coop-fs-overlay.coop-overlay--pre .coop-friend-rank{order:-1}
+html.v4 #coop-fs-overlay.coop-overlay--pre .coop-crest--ring{height:30px;background-image:url(assets/forge/ring-gold.webp);font:700 14px/30px var(--fg-s);color:#f3e3bb}
+html.v4 #coop-fs-overlay.coop-overlay--pre .coop-seat-name,html.v4 #coop-fs-overlay.coop-overlay--pre .coop-friend-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:600 18px/24px var(--fg-s);color:var(--fg-ink)}
+html.v4 #coop-fs-overlay.coop-overlay--pre .coop-friend-name{flex:0 1 auto}
+html.v4 #coop-fs-overlay.coop-overlay--pre .coop-partner-row em{flex:none;margin-left:auto;font:500 16px/20px var(--fg-s);color:var(--fg-teal)}
+html.v4 #coop-fs-overlay.coop-overlay--pre .coop-partner-row em.coop-wait{color:#f3c765}
+html.v4 #coop-fs-overlay.coop-overlay--pre .coop-partner-row--open{color:var(--fg-quiet)}
+html.v4 #coop-fs-overlay.coop-overlay--pre .coop-friend-go{flex:none;box-sizing:border-box;margin-left:auto;width:28px;height:28px;border:1px solid var(--fg-line);border-radius:5px;background:#0a0d10;font:700 19px/26px var(--fg-s);text-align:center;color:transparent}
+html.v4 #coop-fs-overlay.coop-overlay--pre .coop-friend--selected .coop-friend-go{border-color:#ffe9a6;background:linear-gradient(#efc65f,#b98327);color:#23180a}
+html.v4 #coop-fs-overlay.coop-overlay--pre [data-coop-action="pick"] .coop-friend-go{border:0;background:none;font-size:26px;color:var(--fg-gold)}
+html.v4 #coop-fs-overlay.coop-overlay--pre .coop-friend--locked{opacity:1}
+html.v4 #coop-fs-overlay.coop-overlay--pre .coop-friend--locked .coop-friend-rank,html.v4 #coop-fs-overlay.coop-overlay--pre .coop-friend--locked .coop-friend-name{opacity:.5}
+html.v4 #coop-fs-overlay.coop-overlay--pre .coop-friend-need{flex:1 1 0;min-width:52%;margin-left:auto;display:block;font:500 15px/19px var(--fg-s);letter-spacing:0;text-align:right;color:#f3c765}
+html.v4 #coop-fs-overlay.coop-overlay--pre .coop-friend-need svg{display:none}
+html.v4 #coop-fs-overlay.coop-overlay--pre .coopsm-msg{margin:12px 8px 0;padding:0;border:0;background:none;box-shadow:none;text-align:center}
+html.v4 #coop-fs-overlay.coop-overlay--pre .coopsm-msg::before{display:none}
+html.v4 #coop-fs-overlay.coop-overlay--pre .coop-call{font:700 21px/28px var(--fg-s);letter-spacing:0;color:var(--fg-gold);overflow-wrap:anywhere}
+html.v4 #coop-fs-overlay.coop-overlay--pre .coopsm-cry{margin:0;font:600 19px/26px var(--fg-s);color:var(--fg-ink);font-style:normal}
+html.v4 #coop-fs-overlay.coop-overlay--pre .coopsm-ctas{margin:0}
+html.v4 #coop-fs-overlay.coop-overlay--pre .coopsm-expires{margin:8px 14px 0;font:500 16px/22px var(--fg-s);letter-spacing:0;color:var(--fg-red)}
+html.v4 #coop-fs-overlay.coop-overlay--pre .coop-finder{padding:22px 10px 0;gap:0}
+html.v4 #coop-fs-overlay.coop-overlay--pre .coop-finder-count,html.v4 #coop-fs-overlay.coop-overlay--pre .coop-finder-count b{font:700 44px/48px var(--fg-c);color:var(--fg-ink)}
+html.v4 #coop-fs-overlay.coop-overlay--pre .coop-finder-head{font:600 18px/24px var(--fg-s);letter-spacing:0;text-transform:none;color:var(--fg-quiet)}
+html.v4 #coop-fs-overlay.coop-overlay--pre .coop-finder-seats{display:flex;justify-content:center;gap:9px;margin:16px 0 0}
+html.v4 #coop-fs-overlay.coop-overlay--pre .coop-finder-seats i{width:46px;height:46px;background:url(assets/forge/ring-dull.webp) 50%/contain no-repeat;opacity:.55}
+html.v4 #coop-fs-overlay.coop-overlay--pre .coop-finder-seats i.on{opacity:1;background-image:url(assets/forge/ring-gold.webp),radial-gradient(circle,#5a4422 0 58%,transparent 60%)}
+html.v4 #coop-fs-overlay.coop-overlay--pre .coop-finder-sub,html.v4 #coop-fs-overlay.coop-overlay--pre .coop-finder-note{max-width:none;margin:16px 6px 0;font:500 18px/25px var(--fg-s);color:var(--fg-ink)}
+html.v4 #coop-fs-overlay.coop-overlay--pre .coop-finder-sub{color:var(--fg-teal)}
+html.v4 #coop-fs-overlay.coop-overlay--pre .coop-sibs{justify-content:center;margin:10px 0 0}
+html.v4 #coop-fs-overlay.coop-overlay--pre .coop-sibs-lbl{font:500 15px/20px var(--fg-s);letter-spacing:0;text-transform:none;color:var(--fg-quiet)}
+html.v4 #coop-fs-overlay.coop-overlay--pre .coop-sib{min-height:44px;padding:0 14px;border:1px solid var(--fg-line);border-radius:5px;background:#12181e;font:600 16px/20px var(--fg-s);letter-spacing:0;color:var(--fg-ink)}
+html.v4 #coop-fs-overlay.coop-overlay--pre .coop-sib--on{border-color:var(--fg-gold);background:#2a1f10}
+html.v4 #coop-fs-overlay.coop-overlay--pre .coop-sib i{font:500 15px/18px var(--fg-s);letter-spacing:0;text-transform:none}
+@media (max-height:700px){html.v4 #coop-fs-overlay.coop-overlay--pre .bfs-hero{height:230px}html.v4 #coop-fs-overlay.coop-overlay--pre.coop-overlay--pick .bfs-hero{height:130px}}

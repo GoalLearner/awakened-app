@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.13';   // 4.0.12 (build 827) went to review 2026-12-27
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.13-w1656';   // 4.0.11
+  const APP_BUILD_TAG = '4.0.13-w1658';   // 4.0.11
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -21379,8 +21379,8 @@
   // app asks for its sound again. Inside a tap: the audio session asked for again, and a short silent clip played through
   // an <audio> element, which wakes the app's sound the way a relaunch did. Music off: nothing (it would pause other apps).
   let _audKickEl = null, _audKickUrl = null, _audKicks = 0;
-  function _audKick() {
-    if (!_audMusicOn()) return;
+  function _audKick(always) {
+    if (!always && !_audMusicOn()) return;
     _audKicks += 1;
     // W1605 — outside the Arena the wake is for the small sounds only: 'ambient' never pauses the hunter's own music
     try { const s = navigator.audioSession; if (s) { if (_AUD.left) { try { s.type = 'ambient'; } catch (_) {} } else { try { s.type = 'auto'; } catch (_) {} try { s.type = 'playback'; } catch (_) {} } } } catch (_) {}
@@ -34020,15 +34020,22 @@
     }, 16);
   }
   function _megaLoadScore() {
-    const get = function () { return fetch('assets/audio/mythic_score.m4a').then(function (r) { if (!r.ok) throw new Error('score ' + r.status); return r.arrayBuffer(); }).then(function (b) { return _megaCtx().decodeAudioData(b); }); };
-    return get().catch(get).catch(function (e) { _logSwallow('mega:score', e); return null; });
+    // W1658 — owner 2026-12-28: "There's no music or sound playing on the mega rare reveal". In the iPhone app a bundled audio
+    // file answers with status 0, not 200 (Capacitor's WebViewAssetHandler; W247): this took it for a missing file. A file
+    // that is really absent rejects.
+    const get = function () {
+      return fetch('assets/audio/mythic_score.m4a').then(function (r) { if (!r.ok && r.status !== 0) throw new Error('score ' + r.status); return r.arrayBuffer(); })
+        .then(function (b) { if (!b || b.byteLength < 1024) throw new Error('score empty'); return new Promise(function (res, rej) { _megaCtx().decodeAudioData(b, res, function (e) { rej(e || new Error('score decode')); }); }); });
+    };
+    return get().catch(get).then(function (b) { _AUD.status.mythic_score = 'm4a ok ' + b.duration.toFixed(1) + 's'; return b; })
+      .catch(function (e) { _AUD.status.mythic_score = 'absent (' + ((e && e.message) || e) + ')'; _logSwallow('mega:score', e); return null; });
   }
   let _megaKit = null, _megaNow = 0;
   function _megaWhenReady(begin, kitId) {
     _megaKit = null;
     const play = ++_megaPlay, mine = function () { return play === _megaPlay; };
     _megaState = 'waiting';
-    _AUD.mega = true; _audSession();   // before the first note
+    _AUD.mega = true; _audKick(true); _audSession();   // before the first note · W1658 — iOS may have taken the app's sound (W1571)
     const forge = kitId && window.MegaForge ? MegaForge.load(kitId).then(function (k) { if (mine()) _megaKit = k; }) : null;   // W1636
     const load = Promise.all([_megaLoadScore().then(function (b) { if (mine()) _megaBuf = b; }), forge]);
     const late = new Promise(function (res) { setTimeout(res, 2500); });   // never held longer than this by a slow phone
@@ -76985,7 +76992,7 @@
       coopWindowHours: 80,   // W783 — owner: 72h -> 80h (new hunts only; live hunts keep their stored end time)
       statDomain:      'VIT',
       flavorShort:     'A god that grins because it has already counted you.',
-      flavorLong:      'Behind the last seal waits a thing that was worshipped long before it was feared — a monarch of the deepest floors wearing a wide, patient smile, certain no party of hunters has ever been enough. It does not rage. It does not hurry. It simply outlasts. Five hunters, three days, and a mountain of ground covered together is the one thing its grin has never accounted for. Bring everyone; leave nothing in reserve.',
+      flavorLong:      'Behind the last seal waits a thing that was worshipped long before it was feared — a monarch of the deepest floors wearing a wide, patient smile, certain no party of hunters has ever been enough. It does not rage. It does not hurry. It simply outlasts. A full party, eighty hours, and a mountain of ground covered together is the one thing its grin has never accounted for. Bring everyone; leave nothing in reserve.',
       killCondShort:   '4 to 6 hunters: 200,000 steps + 200 flights in 80h',
       killCondLong:    'Assemble a party of four to six hunters. Within 80 hours of the party forming, cover 200,000 verified steps AND climb 200 verified flights between you — the goal never shrinks, so a smaller party each carries a heavier share. Every hunter standing at the kill is credited, and the God may yield one of its three mythic weapons.',
       coopVictoryTitle:'THE GRIN FALLS',
@@ -77277,11 +77284,6 @@
     const waiting = (typeof _coopSheet.finderWaiting === 'number') ? _coopSheet.finderWaiting : 1;
     const need = (typeof _coopSheet.finderNeed === 'number') ? _coopSheet.finderNeed : ((cfg.minParty | 0) || 2);
     const enough = waiting >= need;
-    const sub = enough
-      ? 'Enough hunters are queued — your party forms any moment.'
-      : (waiting <= 1
-          ? 'You are first in the queue. The instant another hunter queues, you are paired.'
-          : (waiting + ' hunters queued · ' + need + ' needed to form.'));
     const errHtml = _coopSheet.finderError
       ? '<div class="coop-note coop-note--loss">' + esc(_coopErrText(_coopSheet.finderError)) + '</div>'
       : '';
@@ -77289,14 +77291,14 @@
     // leave/close the app; the matchmaking cron pairs you and pushes you when the raid goes live.
     return (
       '<div class="coop-finder">' +
-        '<div class="coop-finder-spin" aria-hidden="true"></div>' +
-        '<div class="coop-finder-head">IN THE RAID QUEUE</div>' +
-        '<div class="coop-finder-sub">' + esc(sub) + '</div>' +
-        '<div class="coop-finder-count"><b>' + waiting + '</b> in the queue</div>' +
+        '<div class="coop-finder-count"><b>' + waiting + (enough ? '' : ' of ' + need) + '</b></div>' +
+        '<div class="coop-finder-head">' + (waiting === 1 && enough ? 'hunter in the queue' : 'hunters in the queue') + '</div>' +
+        '<div class="coop-finder-seats" aria-hidden="true">' + Array.from({ length: Math.min(8, Math.max(need, 1)) }, function (_, i) { return '<i' + (i < waiting ? ' class="on"' : '') + '></i>'; }).join('') + '</div>' +
+        (enough ? '<div class="coop-finder-sub">Enough hunters are queued — your party forms any moment.</div>' : '') +
         '<div class="coop-finder-note">You can close the app — we’ll notify you the moment your party forms.</div>' +
       '</div>' +
       errHtml +
-      '<button class="coop-cta coop-cta--ghost" data-coop-action="find-cancel">LEAVE QUEUE</button>'
+      '<button class="coop-cta coop-cta--ghost" data-coop-action="find-cancel">Leave queue</button>'
     );
   }
 
@@ -78353,6 +78355,8 @@
     const isBattle = !_coopSheet.picking && !_coopSheet.finding && !!inst && inst.status === 'active';
     if (overlay) {
       overlay.classList.toggle('coop-overlay--battle', isBattle);
+      overlay.classList.toggle('coop-overlay--pre', !isBattle);   // W1657
+      overlay.classList.toggle('coop-overlay--pick', !!_coopSheet.picking);
       if (!isBattle) overlay.classList.remove('chd-phase-2', 'chd-phase-3', 'chd-hit');
     }
 
@@ -78443,6 +78447,26 @@
     return '<div class="coop-note coop-note--loss">' + esc(_coopErrText(_coopSheet.error)) + '</div>';
   }
 
+  // W1657 — the pages before a hunt, in the forge look (owner 2026-12-28: "Yes perfect do this build it"). One seat: a rank
+  // crest when the hunter is a friend (or you), else their first letter in the ring.
+  function _coopSeatHtml(p, me, joined) {
+    let tier = '';
+    try { tier = me ? getRank(totalPoints).id : ((((typeof _friendsCache === 'object' && _friendsCache && _friendsCache.friends) || []).find(function (f) { return f && p && f.user_id === p.user_id; }) || {}).rankTier || ''); } catch (_) {}
+    const nm = me ? 'You' : _coopAlias((p && p.alias) || 'your ally');
+    return '<div class="coop-partner-row' + (joined ? '' : ' coop-partner-row--wait') + '">' +
+      (tier ? '<span class="coop-crest" data-rank="' + esc(tier) + '" aria-hidden="true">' + esc(tier) + '</span>'
+            : '<span class="coop-crest coop-crest--ring" aria-hidden="true" data-own>' + esc((nm.trim().charAt(0) || '?').toUpperCase()) + '</span>') +
+      '<span class="coop-seat-name">' + esc(nm) + '</span><em class="' + (joined ? 'coop-in' : 'coop-wait') + '">' + (joined ? 'In the party' : 'Waiting') + '</em></div>';
+  }
+  function _coopPartyPanel(size, target, rows) { return '<section class="coop-panel"><h2 class="coop-picker-head">Party ' + size + '/' + target + '</h2>' + rows + '</section>'; }
+  // the goal as number + unit, a line for each thing counted, then who and how long
+  function _coopGoalHtml(o) {
+    const row = function (n, u) { return '<div class="coop-goal-row"><span class="coop-goal-big">' + n + '</span> <span class="coop-goal-unit">' + u + '</span></div>'; };
+    const two = o.flights || o.sleep;
+    return row(o.n.toLocaleString('en-US'), esc(o.unit) + (two ? '' : o.each ? ' each' : ' together')) +
+      (o.flights ? row(o.flights, 'flights') : '') + (o.sleep ? row(_coopFmtSleep(o.sleep), 'sleep') : '') +
+      '<div class="coop-goal-sub">' + (two ? '<span>Together</span> · ' : '') + '<span>' + o.who + '</span> · <span>' + o.time + '</span></div>';
+  }
   function _coopRecruitHtml(inst) {
     const cfg = _coopSheet.cfg;
     let note = '';
@@ -78472,44 +78496,37 @@
     const _maxParty = (cfg.maxParty | 0) || (cfg.partySize | 0) || 2;
     const _isRange = _maxParty > _minParty;
     const _party = _maxParty;
-    const _partyNoun = _maxParty <= 2 ? 'two hunters' : _isRange ? ('up to ' + _maxParty + ' hunters') : (_maxParty + ' hunters');
+    const _partyNoun = _maxParty <= 2 ? 'Two hunters' : _isRange ? (_minParty + ' to ' + _maxParty + ' hunters') : (_maxParty + ' hunters');
     // W693 — the members raid is brutal below a full party of 5; warn on the summon surface.
-    if (cfg.brutalBelowFull) note += '<div class="coop-note coop-note--warn">Below a full party of ' + _maxParty + ', The Grinning God is merciless — recruit all ' + (_maxParty - 1) + ' allies if you can. The goal never shrinks.</div>';
-    const _feeFoot = _fee > 0
-      ? 'Entrance: ' + _fee + ' souls each · every hunter earns ' + cfg.coopRewardSouls + ' souls ' + _relicPromise(cfg) + '.'
-      : 'Every hunter earns ' + cfg.coopRewardSouls + ' souls ' + _relicPromise(cfg) + '.';
-    const _sdropFoot = _sDropLines(cfg.id, cfg.rank).map((t) => '<p class="coop-foot coop-foot--sdrop">' + esc(t) + '</p>').join('');   // W1559
+    const _warn = cfg.brutalBelowFull ? '<p class="coop-goal-warn">Below a full party of ' + _maxParty + ' it is merciless. The goal never shrinks.</p>' : '';
+    const _earns = 'Every hunter earns ' + cfg.coopRewardSouls + ' souls ' + _relicPromise(cfg) + '.';
+    // W1559 — W1657: the rare drops, as on a boss page: what, and its odds
+    const _drops = _sDropLines(cfg.id, cfg.rank).map(function (t) { const m = /^\S+ (.+) · (.+)$/.exec(t) || [t, t, '']; return '<div class="bfs-drop coop-foot--sdrop"><span>' + esc(m[1]) + '</span><b>' + esc(m[2]) + '</b></div>'; }).join('');
     // W1269 — "Chase this boss" for an automatic boss, above the summon (the Auto Hunts handoff's ChaseButton)
-    const cta = (cfg && _ahIsAuto(cfg.id) ? _ahChaseBossHtml(cfg.id) : '') + (_rankLocked
-      ? '<button class="coop-cta" disabled style="opacity:.5;cursor:not-allowed">REACH ' + esc(cfg.rank) + ' RANK TO SUMMON</button>' +
-        '<p class="coop-foot">This hunt requires ' + esc(cfg.rank) + ' rank to summon. Keep climbing.</p>' + _sdropFoot
+    const chase = cfg && _ahIsAuto(cfg.id) ? _ahChaseBossHtml(cfg.id) : '';
+    const cta = _rankLocked
+      ? '<button class="coop-cta coop-cta--off" disabled>Reach ' + esc(cfg.rank) + ' rank to summon</button>'
       : _brokeLocked
-      ? '<button class="coop-cta" disabled style="opacity:.5;cursor:not-allowed">NEED ' + (_fee - _bal) + ' MORE SOULS</button>' +
-        '<p class="coop-foot">' + _feeFoot + '</p>' + _sdropFoot
-      : '<button class="coop-cta" data-coop-action="invite"' + dis + '>' + (_isRange ? 'RECRUIT YOUR PARTY' : _maxParty === 3 ? 'RECRUIT TWO HUNTERS' : 'RECRUIT A HUNTER') + '</button>' +
-        '<p class="coop-foot">' + _feeFoot + '</p>' + _sdropFoot);
+      ? '<button class="coop-cta coop-cta--off" disabled>Need ' + (_fee - _bal) + ' more souls</button>'
+      : '<button class="coop-cta" data-coop-action="invite"' + dis + '>' + (_isRange ? 'Recruit your party' : _maxParty === 3 ? 'Recruit two hunters' : 'Recruit a hunter') + '</button>';
     // W694 — the raid finder: queue to be matched with other seeking members when you
     // can't field a full party from your own friends. Only offered when eligible to summon.
     const finderCta = (cfg.matchmaking && !_rankLocked && !_brokeLocked)
-      ? '<button class="coop-cta coop-cta--ghost" data-coop-action="find"' + dis + '>FIND A PARTY</button>' +
-        '<p class="coop-foot">No full party? Queue and get matched with other seeking hunters.</p>'
+      ? '<button class="coop-cta coop-cta--ghost" data-coop-action="find"' + dis + '>Find a party</button>' +
+        '<p class="coop-foot">No full party? Queue and get matched with other hunters.</p>'
       : '';
+    const _goal = cfg.coopHalfEach ? Math.ceil((cfg.coopGoalSteps || 0) / 2) : (cfg.coopGoalSteps || 0);   // W1340 — each hunter's own half
     return (
       note +
-      '<p class="coop-lead">' + esc(cfg.flavorLong) + '</p>' +
-      '<div class="coop-goal-card">' +
-        '<div class="coop-goal-big">' + (cfg.coopHalfEach ? Math.ceil((cfg.coopGoalSteps || 0) / 2) : (cfg.coopGoalSteps || 0)).toLocaleString('en-US') + '</div>' +
-        '<div class="coop-goal-sub">' + (cfg.coopHalfEach   // W1340 — each hunter's own half
-          ? esc(cfg.coopUnit || 'steps') + ' each \u00B7 ' + cfg.coopWindowHours + 'h \u00B7 ' + _partyNoun
-          : cfg.coopMetric === 'both'
-          ? 'steps + ' + cfg.coopGoalFlights + ' flights \u00B7 combined \u00B7 ' + cfg.coopWindowHours + 'h \u00B7 ' + _partyNoun
-          : cfg.coopMetric === 'steps_sleep'
-            ? 'steps + ' + _coopFmtSleep(cfg.coopGoalSleepMinutes || 0) + ' sleep \u00B7 combined \u00B7 ' + cfg.coopWindowHours + 'h \u00B7 ' + _partyNoun
-            : 'combined ' + esc(cfg.coopUnit || 'steps') + ' \u00B7 ' + cfg.coopWindowHours + 'h \u00B7 ' + _partyNoun) + '</div>' +
-      '</div>' +
+      '<section class="coop-panel coop-goal-card"><h2 class="coop-picker-head">The hunt</h2>' +
+        _coopGoalHtml({ n: _goal, unit: cfg.coopUnit || 'steps', each: !!cfg.coopHalfEach, flights: cfg.coopMetric === 'both' && !cfg.coopHalfEach ? cfg.coopGoalFlights : 0,
+          sleep: cfg.coopMetric === 'steps_sleep' ? cfg.coopGoalSleepMinutes || 0 : 0, who: _partyNoun, time: cfg.coopWindowHours + ' hours' }) +
+        '<p class="coop-foot">' + _earns + '</p>' + (_fee > 0 ? '<p class="coop-foot">Entrance: ' + _fee + ' souls each</p>' : '') + _warn +
+      '</section>' +
       _coopErrBlock() +
-      cta +
-      finderCta
+      cta + chase + finderCta +
+      (_drops ? '<section class="coop-panel"><h2 class="coop-picker-head">Rare drops</h2>' + _drops + '</section>' : '') +
+      '<p class="coop-lead">' + esc(cfg.flavorLong) + '</p>'
     );
   }
 
@@ -78541,56 +78558,37 @@
     // matchmade member may LEAVE (server: seat-leave, the party survives).
     if (inst.fill_target) {
       const target = inst.fill_target | 0;
-      const seatRowF = function (p) {
-        const a = esc(_coopAlias((p && p.alias) || 'your ally'));
-        return p && p.joined
-          ? '<div class="coop-partner-row"><span class="coop-dot coop-dot--live"></span> ' + a + ' is in the party</div>'
-          : '<div class="coop-partner-row"><span class="coop-dot coop-dot--wait"></span> Waiting for ' + a + ' to accept</div>';
-      };
       const isLeader = inst.role === 'challenger';
       const myId = _coopMyId();
-      let rows = isLeader ? '' : '<div class="coop-partner-row"><span class="coop-dot coop-dot--live"></span> You are in the party</div>';
+      let rows = _coopSeatHtml(null, true, true);
       const others = _coopOthers(inst);
       let unanswered = 0;
-      others.forEach(function (p) { if (p && p.user_id !== myId) { rows += seatRowF(p); if (!p.joined) unanswered++; } });
+      others.forEach(function (p) { if (p && p.user_id !== myId) { rows += _coopSeatHtml(p, false, !!p.joined); if (!p.joined) unanswered++; } });
       const size = _coopPartySize(inst);
       const openSeats = Math.max(0, target - size);
       // W695 review — the finder only fills a READY hunt (every invited friend has
       // answered). While seats are unanswered, say THAT — don't promise a search
       // the backend is deliberately not running yet.
-      const searching = (openSeats > 0 && unanswered === 0)
-        ? '<div class="coop-finder coop-finder--inline">' +
-            '<div class="coop-finder-spin" aria-hidden="true"></div>' +
-            '<div class="coop-finder-sub">Searching for ' + openSeats + ' more hunter' + (openSeats === 1 ? '' : 's') + '…</div>' +
-          '</div>'
-        : '';
+      if (openSeats > 0) rows += '<div class="coop-partner-row coop-partner-row--open"><span>' + openSeats + ' open seat' + (openSeats === 1 ? '' : 's') + '</span>' + (unanswered === 0 ? '<em class="coop-wait">Searching…</em>' : '') + '</div>';
       const cfgMin = ((COOP_BOSSES[inst.boss_id] || {}).minParty | 0) || 2;
       const canStart = isLeader && unanswered === 0 && size >= cfgMin;
       const controls = isLeader
-        ? (openSeats > 0 ? '<button class="coop-cta" data-coop-action="start"' + (canStart ? '' : ' disabled') + dis + '>START WITH ' + size + '</button>' : '') +
-          '<button class="coop-cta coop-cta--ghost" data-coop-action="cancel"' + dis + '>CANCEL SUMMONS</button>'
-        : '<button class="coop-cta coop-cta--ghost" data-coop-action="decline"' + dis + '>LEAVE THE PARTY</button>';
+        ? (openSeats > 0 ? '<button class="coop-cta" data-coop-action="start"' + (canStart ? '' : ' disabled') + dis + '>Start with ' + size + '</button>' : '') +
+          '<button class="coop-cta coop-cta--ghost" data-coop-action="cancel"' + dis + '>Cancel summons</button>'
+        : '<button class="coop-cta coop-cta--ghost" data-coop-action="decline"' + dis + '>Leave the party</button>';
       const lead = unanswered > 0
-        ? 'Waiting for your invited all' + (unanswered === 1 ? 'y' : 'ies') + ' to answer — the raid finder starts filling once everyone has.'
+        ? 'The raid finder starts once everyone you invited has answered.'
         : openSeats > 0
-          ? 'The raid finder is filling your party. The hunt begins at ' + target + (isLeader ? ' — or when you start it.' : ', or when your leader starts it.')
+          ? 'The hunt begins at ' + target + (isLeader ? ', or when you start it.' : ', or when your leader starts it.')
           : 'The party is full — the hunt begins the moment every seat is answered.';
       return (
-        '<div class="coop-picker-head">PARTY ' + size + '/' + target + '</div>' +
-        rows +
-        searching +
+        _coopPartyPanel(size, target, rows) +
         '<p class="coop-lead">' + lead + '</p>' +
         _coopErrBlock() +
         controls
       );
     }
     if (_coopIsMultiAlly(inst)) {
-      const seatRow = function (p) {
-        const a = esc(_coopAlias((p && p.alias) || 'your ally'));
-        return p && p.joined
-          ? '<div class="coop-partner-row"><span class="coop-dot coop-dot--live"></span> ' + a + ' has answered</div>'
-          : '<div class="coop-partner-row"><span class="coop-dot coop-dot--wait"></span> Waiting for ' + a + ' to accept</div>';
-      };
       const isSummoner = inst.role === 'challenger';
       // W692 — one wait-row PER ALLY seat (up to 4), each with its live answered state.
       // The challenger is the summoner (implicitly present) so is never a wait-row; an
@@ -78599,20 +78597,21 @@
       const allies = (Array.isArray(inst.party) && inst.party.length)
         ? inst.party.filter(function (p) { return p && p.role === 'ally'; })
         : [inst.partner, inst.partner2].filter(Boolean);
-      let rows = isSummoner ? '' : '<div class="coop-partner-row"><span class="coop-dot coop-dot--live"></span> You answered the summons</div>';
-      allies.forEach(function (p) { if (p && p.user_id !== myId) rows += seatRow(p); });
+      const boss1 = isSummoner ? null : ((Array.isArray(inst.party) && inst.party.find(function (p) { return p && p.role === 'challenger'; })) || inst.challenger);
+      let rows = _coopSeatHtml(null, true, true) + (boss1 ? _coopSeatHtml(boss1, false, true) : ''), inN = 1 + (boss1 ? 1 : 0), all = inN;
+      allies.forEach(function (p) { if (p && p.user_id !== myId) { rows += _coopSeatHtml(p, false, !!p.joined); all++; if (p.joined) inN++; } });
       return (
-        rows +
+        _coopPartyPanel(inN, all, rows) +
         '<p class="coop-lead">The ' + _coopWindowHrs(inst) + '-hour hunt begins the moment the full party joins.</p>' +
         _coopErrBlock() +
-        (isSummoner ? '<button class="coop-cta coop-cta--ghost" data-coop-action="cancel"' + dis + '>CANCEL SUMMONS</button>' : '')
+        (isSummoner ? '<button class="coop-cta coop-cta--ghost" data-coop-action="cancel"' + dis + '>Cancel summons</button>' : '')
       );
     }
     return (
-      '<div class="coop-partner-row"><span class="coop-dot coop-dot--wait"></span> Waiting for ' + themAlias + ' to accept</div>' +
+      _coopPartyPanel(1, 2, _coopSeatHtml(null, true, true) + _coopSeatHtml(v.them, false, false)) +
       '<p class="coop-lead">The ' + _coopWindowHrs(inst) + '-hour hunt begins the moment ' + themAlias + ' joins.</p>' +
       _coopErrBlock() +
-      '<button class="coop-cta coop-cta--ghost" data-coop-action="cancel"' + dis + '>CANCEL INVITE</button>'
+      '<button class="coop-cta coop-cta--ghost" data-coop-action="cancel"' + dis + '>Cancel invite</button>'
     );
   }
 
@@ -78629,7 +78628,6 @@
     const v = _coopView(inst);
     const themRaw = _coopAlias((v.them && v.them.alias) || 'your ally');
     const themAlias = esc(themRaw);
-    const initial = esc((String(themRaw).trim().charAt(0) || '?').toUpperCase());
     const dis = _coopSheet.busy ? ' disabled' : '';
     // Entrance animations play once per entry into the summons state — not on
     // every busy re-render (which would re-trigger the rise on tap/network).
@@ -78639,40 +78637,21 @@
     const r3 = firstShow ? ' coopsm-reveal coopsm-d3' : '';
     const r4 = firstShow ? ' coopsm-reveal coopsm-d4' : '';
     const halfSm = _coopIsHalfEach(inst);   // W1340 — the pact asks each hunter for their half
-    const goal = (halfSm ? _coopHalfProgress(inst).share : (inst.goal_steps || cfg.coopGoalSteps)).toLocaleString('en-US');
+    const goal = Number(halfSm ? _coopHalfProgress(inst).share : (inst.goal_steps || cfg.coopGoalSteps)) || 0;
     const hrs = cfg.coopWindowHours;
     return (
       // sr-only context (the decorative hero FX — title + threat rank — is aria-hidden)
       '<p class="hidden-compat">Incoming co-op hunt summons from ' + themAlias + ': ' + esc(cfg.name) + ', rank ' + esc(cfg.rank) + '.</p>' +
-      '<div class="coopsm-msg' + r2 + '">' +
-        '<div class="coopsm-msg-head">' +
-          '<div class="coopsm-av">' + initial + '</div>' +
-          '<div class="coopsm-meta">' +
-            '<div class="coopsm-eyebrow">' + themAlias + ' summons you</div>' +
-            '<div class="coopsm-name">' + themAlias + '</div>' +
-            '<div class="coopsm-sub">Guild Ally</div>' +
-          '</div>' +
-        '</div>' +
-        '<div class="coopsm-cry"><span class="coopsm-q">“</span>Stand with me against ' +
-          '<span class="coopsm-accent">' + esc(cfg.name) + '</span>.<span class="coopsm-q">”</span></div>' +
-      '</div>' +
-      '<div class="coopsm-pact' + r3 + '">' +
-        '<div class="coopsm-pact-label">The Pact</div>' +
-        '<div class="coopsm-pact-num">' + goal + '</div>' +
-        '<div class="coopsm-pact-sub"><b>' + (halfSm ? esc(_coopUnit(inst)) + ' each' : _coopIsBoth(inst)
-          ? 'combined steps + ' + ((inst.goal_flights || cfg.coopGoalFlights) || 0) + ' flights'
-          : _coopIsSleep(inst)
-            ? 'combined steps + ' + _coopFmtSleep((inst.goal_sleep_minutes || cfg.coopGoalSleepMinutes) || 0) + ' sleep'
-            : 'combined ' + esc(_coopUnit(inst))) + '</b> · ' + hrs + (_coopIsMultiAlly(inst) ? 'h once the full party answers</div>' : 'h from when you join</div>') +   // W692 — the clock starts on the FULL party
-        '<div class="coopsm-pact-split">' +
-          '<span class="coopsm-who">You</span>' +
-          '<div class="coopsm-bar"><div class="coopsm-me"></div><div class="coopsm-them"></div></div>' +
-          // W677 — the party preview names EVERY other hunter (summoner + the other ally on a trio).
-          '<span class="coopsm-who">' + esc((v.others && v.others.length)
-            ? v.others.map(function (o) { return _coopAlias((o && o.alias) || 'ally'); }).join(' · ')
-            : _coopAlias((v.them && v.them.alias) || 'ally')) + '</span>' +
-        '</div>' +
-      '</div>' +
+      '<div class="coopsm-msg' + r2 + '"><div class="coop-call">' + themAlias + ' summons you</div>' +
+        '<div class="coopsm-cry">“Stand with me against ' + esc(cfg.name) + '.”</div></div>' +
+      '<section class="coop-panel coopsm-pact' + r3 + '"><h2 class="coop-picker-head">The Pact</h2>' +
+        _coopGoalHtml({ n: goal, unit: _coopUnit(inst), each: halfSm, flights: !halfSm && _coopIsBoth(inst) ? (inst.goal_flights || cfg.coopGoalFlights || 0) : 0,
+          sleep: _coopIsSleep(inst) ? (inst.goal_sleep_minutes || cfg.coopGoalSleepMinutes || 0) : 0,
+          // W677 — names EVERY other hunter
+          who: 'You and ' + esc((v.others && v.others.length) ? v.others.map(function (o) { return _coopAlias((o && o.alias) || 'ally'); }).join(', ') : themRaw),
+          time: hrs + (_coopIsMultiAlly(inst) ? ' hours once the full party answers' : ' hours from when you join') }) +   // W692 — the clock starts on the FULL party
+        (_coopEntranceFee(cfg) > 0 ? '<p class="coop-foot">Entrance fee: ' + _coopEntranceFee(cfg) + ' souls.</p>' : '') +
+      '</section>' +
       _coopErrBlock() +
       // W648 — the answering hunter pays the same entrance fee as the summoner
       // (half the solo engage; Founders free). Can't cover it → JOIN locks and
@@ -78682,17 +78661,13 @@
         const bal = (typeof getSoulsBalance === 'function') ? getSoulsBalance() : 0;
         const broke = fee > 0 && bal < fee;
         const joinDis = (broke ? ' disabled' : dis);
-        const footer = broke
-          ? 'You need ' + (fee - bal) + ' more souls to answer — the entrance fee is ' + fee + '.'
-          : (_coopIsMultiAlly(inst) ? 'The ' + hrs + '-hour hunt begins once the full party has answered.' : 'The ' + hrs + '-hour hunt begins the instant you accept.') +   // W692
-            (fee > 0 ? ' Entrance fee: ' + fee + ' souls.' : '');
+        const footer = broke ? 'You need ' + (fee - bal) + ' more souls to answer — the entrance fee is ' + fee + '.' : '';
         return '<div class="coopsm-ctas' + r4 + '">' +
           '<button class="coopsm-join" data-coop-action="join"' + joinDis + (broke ? ' style="opacity:.5;cursor:not-allowed"' : '') + '>' +
-            '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l9 9 1.6-1.1L4.4 1.4zM15 3l-5.5 5.5 1.2 1.2L16 4.2zM9 11l-1 5h2z" fill="#1a1206"/></svg>' +
-            'Join the Hunt' +
+            'Join the hunt' +
           '</button>' +
           '<button class="coopsm-decline" data-coop-action="decline"' + dis + '>Decline</button>' +
-          '<div class="coopsm-expires">' + footer + '</div>' +
+          (footer ? '<div class="coopsm-expires">' + footer + '</div>' : '') +
         '</div>';
       })()
     );
@@ -79284,7 +79259,7 @@
     } else {
       rows = friends.filter(function (f) { return f && f.user_id; }).map(function (f) {
         const tier = (typeof f.rankTier === 'string' && f.rankTier) ? f.rankTier : null;
-        const rankBadge = '<span class="coop-friend-rank">' + esc(tier || '?') + '</span>';
+        const rankBadge = '<span class="coop-friend-rank" data-rank="' + esc(tier || '') + '">' + esc(tier || '?') + '</span>';
         // W663 \u2014 already on a live hunt with this hunter (on THIS boss) \u2192 fade + lock,
         // don't offer a tap that would only bounce as ALREADY_ACTIVE. Checked BEFORE
         // the rank gate so the busy reason (the actionable one) wins if both apply.
@@ -79334,29 +79309,29 @@
     }
     const _inRange = sel.length >= minAllies && sel.length <= pickCap;
     const head = fanOut
-      ? ('SELECT YOUR ALLIES · ' + sel.length + '/' + pickCap)
-      : maxAllies > 1 ? ('SELECT YOUR ALLIES · ' + sel.length + '/' + maxAllies) : 'SELECT YOUR ALLY';
+      ? ('Select your allies · ' + sel.length + '/' + pickCap)
+      : maxAllies > 1 ? ('Select your allies · ' + sel.length + '/' + maxAllies) : 'Select your ally';
     const ftaNote = fanOut
       ? '<div class="coop-note">Each hunter you pick gets their own summons. Everyone who answers starts a hunt with you.</div>'
       : '';
     // W693 — live "brutal below a full party" nudge for the raid while under-full.
     const warn = (_pcfg.brutalBelowFull && maxAllies > 1 && sel.length < maxAllies)
-      ? '<div class="coop-note coop-note--warn">' + (sel.length < minAllies
+      ? '<p class="coop-foot">' + (sel.length < minAllies
           ? 'Pick at least ' + minAllies + ' to summon.'
-          : 'A full party of ' + (maxAllies + 1) + ' is far safer — ' + (maxAllies - sel.length) + ' seat' + ((maxAllies - sel.length) === 1 ? '' : 's') + ' still open.') + '</div>'
+          : 'A full party of ' + (maxAllies + 1) + ' is far safer — ' + (maxAllies - sel.length) + ' seat' + ((maxAllies - sel.length) === 1 ? '' : 's') + ' still open.') + '</p>'
       : '';
     const confirmBtn = fanOut
       ? '<button class="coop-cta" data-coop-action="pick-confirm"' + (_inRange ? '' : ' disabled') + '>' +
-          (sel.length > 1 ? 'SUMMON ' + sel.length + ' HUNTERS' : 'SUMMON THE HUNT') + '</button>'
+          (sel.length > 1 ? 'Summon ' + sel.length + ' hunters' : 'Summon the hunt') + '</button>'
       : maxAllies > 1
-        ? '<button class="coop-cta" data-coop-action="pick-confirm"' + (_inRange ? '' : ' disabled') + '>SUMMON THE PARTY</button>'
+        ? '<button class="coop-cta" data-coop-action="pick-confirm"' + (_inRange ? '' : ' disabled') + '>Summon the party</button>'
         : '';
     // W695 — "Summon & Fill": with an UNDER-full pick on a matchmaking boss, offer to
     // open the remaining seats to the raid finder (friends answer first, then the
     // finder pours hunters in until the party hits 5 or the leader starts early).
     const fillBtn = (_pcfg.matchmaking && maxAllies > 1 && sel.length >= 1 && sel.length < maxAllies)
-      ? '<button class="coop-cta coop-cta--ghost" data-coop-action="pick-confirm-fill">SUMMON & FILL THE REST</button>' +
-        '<p class="coop-foot">Your ' + (sel.length + 1) + ' start the party — the raid finder fills the other ' + (maxAllies - sel.length) + ' seat' + ((maxAllies - sel.length) === 1 ? '' : 's') + '.</p>'
+      ? '<button class="coop-cta coop-cta--ghost" data-coop-action="pick-confirm-fill">Summon and fill the rest</button>' +
+        '<p class="coop-foot">The raid finder fills the other ' + (maxAllies - sel.length) + ' seat' + ((maxAllies - sel.length) === 1 ? '' : 's') + '.</p>'
       : '';
     // W732 — members-only raid: tell the (member) summoner WHY some allies are
     // dimmed and that they need Awakened membership. The recruit entry is already
@@ -79365,15 +79340,14 @@
       ? '<div class="coop-note coop-note--members"><span class="coop-note-star">✦</span> Members-only raid — only Awakened members can answer this summon. Dimmed hunters aren’t members yet and must subscribe to join.</div>'
       : '';
     return (
-      '<div class="coop-picker-head">' + head + '</div>' +
       membersNote +
+      '<section class="coop-panel"><h2 class="coop-picker-head">' + head + '</h2><div class="coop-friend-list">' + rows + '</div></section>' +
       ftaNote +
       warn +
       _coopErrBlock() +
-      '<div class="coop-friend-list">' + rows + '</div>' +
       confirmBtn +
       fillBtn +
-      '<button class="coop-cta coop-cta--ghost" data-coop-action="pick-cancel">BACK</button>'
+      '<button class="coop-cta coop-cta--ghost" data-coop-action="pick-cancel">Back</button>'
     );
   }
 

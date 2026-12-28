@@ -184,7 +184,7 @@ test.describe('S-tier drops (W1559)', () => {
         (list.lastElementChild as HTMLElement).click();
       }, id);
       await expect(page.locator('.coop-foot').first()).toBeAttached({ timeout: 8000 });
-      await expect(page.locator('.coop-foot--sdrop')).toHaveText([...want]);
+      await expect(page.locator('.coop-foot--sdrop')).toHaveText(want.map((t: string) => t.replace(/^\S+ /, '').replace(/ · (?=[^·]*$)/, '')));   // W1657 — rows, as on a boss page
       if (want.length) { await page.locator('.coop-foot--sdrop').last().scrollIntoViewIfNeeded(); await shot(page, 'boss-coop'); }
     }
   });

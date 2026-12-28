@@ -164,7 +164,8 @@ test.describe('Half-each duo bosses (W1340)', () => {
     await boot(page, []);
     await page.evaluate(() => (window as any).openCoopSheet('the_yoked_wanderers'));
     await expect(page.locator('.coop-goal-big')).toHaveText('7,000', { timeout: 10_000 });   // W1479 (was 6,000)
-    await expect(page.locator('.coop-goal-sub')).toHaveText(/^steps each · 24h · two hunters$/);
+    await expect(page.locator('.coop-goal-sub')).toHaveText(/^Two hunters · 24 hours$/);   // W1657
+    await expect(page.locator('.coop-goal-unit')).toHaveText('steps each');
   });
 
   test('each boss drops its themed pieces; the S pair also the mythics', async ({ page }) => {

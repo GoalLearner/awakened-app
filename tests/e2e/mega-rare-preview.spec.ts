@@ -155,3 +155,18 @@ test('both lines of words can be read: over three seconds each, above the forgin
   expect(seen.kicker).toBeGreaterThan(4000); expect(seen.whisper).toBeGreaterThan(3000);
   expect(seen.over).toBe(true); expect(seen.left).toBeLessThan(0.1);
 });
+
+/* W1658 — owner 2026-12-28, on his iPhone: "There's no music or sound playing on the mega rare reveal". The app's own files
+   arrive there without a status: audio reads 0, not 200. */
+test('on an iPhone, where a bundled song answers with status 0, the song plays', async ({ page }) => {
+  await page.addInitScript(() => {
+    const real = window.fetch;
+    window.fetch = (async (u: any, o: any) => {
+      const r = await real(u, o); if (!/assets\/audio\//.test(String((u && u.url) || u))) return r;
+      return { ok: false, status: 0, arrayBuffer: () => r.arrayBuffer() } as any;
+    }) as any;
+  });
+  await boot(page, 'owner');
+  await play(page);
+  expect(await atStrike(page)).toBeGreaterThan(6);
+});

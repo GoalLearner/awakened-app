@@ -331,3 +331,53 @@
 ~{0}-rank boss|Jefe de rango {0}
 ~Falters|Flaquea
 ~Breaks|Cede
+~steps together|pasos juntos
+~flights together|tramos juntos
+~steps each|pasos cada uno
+~flights each|tramos cada uno
+~sleep|de sueño
+~Two hunters|Dos cazadores
+~{0} to {1} hunters|De {0} a {1} cazadores
+~{0} hours|{0} horas
+~Below a full party of {0} it is merciless. The goal never shrinks.|Con menos de {0} cazadores no tiene piedad. La meta nunca baja.
+~Reach {0} rank to summon|Alcanza el rango {0} para invocar
+~No full party? Queue and get matched with other hunters.|¿No tienes el grupo completo? Entra en la cola y te uniremos a otros cazadores.
+~hunters in the queue|cazadores en la cola
+~hunter in the queue|cazador en la cola
+~In the party|En el grupo
+~Party {0}/{1}|Grupo {0}/{1}
+~{0} open seat|{0} lugar libre
+~{0} open seats|{0} lugares libres
+~Searching…|Buscando…
+~The raid finder starts once everyone you invited has answered.|El buscador empieza cuando todos tus invitados hayan respondido.
+~The hunt begins at {0}, or when you start it.|La cacería empieza con {0}, o cuando tú la inicies.
+~The hunt begins at {0}, or when your leader starts it.|La cacería empieza con {0}, o cuando tu líder la inicie.
+~Start with {0}|Empezar con {0}
+~“Stand with me against {0}.”|“Lucha a mi lado contra {0}.”
+~You and {0}|Tú y {0}
+~{0} hours from when you join|{0} horas desde que te unes
+~{0} hours once the full party answers|{0} horas cuando responda todo el grupo
+~Select your ally|Elige a tu aliado
+~Select your allies · {0}/{1}|Elige a tus aliados · {0}/{1}
+~Summon {0} hunters|Invocar a {0} cazadores
+~Summon and fill the rest|Invocar y completar el grupo
+~The raid finder fills the other {0} seat.|El buscador completa el otro lugar ({0}).
+~The raid finder fills the other {0} seats.|El buscador completa los otros {0} lugares.
+~Entrance: {0} souls each|Entrada: {0} almas por cazador
+~Every hunter earns {0} souls and a chance at its relics when it falls.|Cada cazador gana {0} almas y la opción a sus reliquias cuando cae.
+~Every hunter earns {0} souls and a relic when it falls.|Cada cazador gana {0} almas y una reliquia cuando cae.
+~Chase this boss|Buscar a este jefe
+~Chase this drop|Buscar este botín
+~A god-forge sealed since the second age. It counts every minute you train across two days, and its doors part when the tally is paid. A slow day can be made up the next; the steel does not care which blow finishes it.|Una forja divina sellada desde la segunda era. Cuenta cada minuto que entrenas en dos días, y sus puertas se abren cuando la cuenta queda saldada. Un día flojo se compensa al siguiente; al acero no le importa qué golpe lo termina.
+~Behind the last seal waits a thing that was worshipped long before it was feared — a monarch of the deepest floors wearing a wide, patient smile, certain no party of hunters has ever been enough. It does not rage. It does not hurry. It simply outlasts. A full party, eighty hours, and a mountain of ground covered together is the one thing its grin has never accounted for. Bring everyone; leave nothing in reserve.|Tras el último sello espera algo que fue adorado mucho antes de ser temido: un monarca de los pisos más profundos, de sonrisa amplia y paciente, seguro de que ningún grupo de cazadores ha bastado jamás. No se enfurece. No se apresura. Simplemente resiste más que nadie. Un grupo completo, ochenta horas y una montaña de camino recorrida entre todos es lo único que su sonrisa nunca ha previsto. Trae a todos; no te guardes nada.
+~It hungers for thought the way the Wardens hungered for rest. Feed it; it pays you back in clarity.|Tiene hambre de pensamiento como los Guardianes la tenían de descanso. Aliméntala; te lo devuelve en claridad.
+~Drawn leather for the hand that serves the summons. The Court names the quarry; these make sure the arrow arrives.|Cuero tensado para la mano que entrega el llamado. La Corte nombra la presa; estos se aseguran de que la flecha llegue.
+~Over two days in a row, complete 60 workout minutes in total and sleep 7 hours 15 minutes each night. Any Apple Health workout type counts. The minutes can be split any way you like; each night still needs its 7 hours 15 minutes. Note: tracking a workout and sleep needs a wearable — this is the wearable-only elite of the dungeon.|En dos días seguidos, completa 60 minutos de entrenamiento en total y duerme 7 horas y 15 minutos cada noche. Cuenta cualquier entrenamiento de Apple Health. Reparte los minutos como quieras; cada noche necesita igual sus 7 horas y 15 minutos. Nota: para registrar entrenamiento y sueño hace falta un reloj — esta es la élite de la mazmorra solo para quienes usan uno.
+~Over three days in a row, walk 25,500 verified steps in total and sleep 7 hours 15 minutes, verified, each night. The steps can be split any way you like; each night still needs its hours. Sleep tracking needs a wearable — this trial belongs to the wearable elite.|En tres días seguidos, camina 25,500 pasos verificados en total y duerme 7 horas y 15 minutos verificados cada noche. Reparte los pasos como quieras; cada noche necesita igual sus horas. Para registrar el sueño hace falta un reloj — esta prueba es para la élite que lo usa.
+~Sleep 7 hours 15 minutes, verified, on any {0} nights between Sunday and Saturday (a night counts for the morning you wake; the week resets Sunday 12:00 AM Pacific). There is no hunt to start: it falls on its own the moment your week gets there, once a week.|Duerme 7 horas y 15 minutos verificados en {0} noches cualesquiera de domingo a sábado (una noche cuenta para la mañana en que despiertas; la semana se reinicia el domingo a las 12:00 AM, hora del Pacífico). No hay cacería que iniciar: cae por sí solo en cuanto tu semana llegue, una vez por semana.
+~Sleep 7 hours 15 minutes, verified, on all 7 nights between Sunday and Saturday (a night counts for the morning you wake; the week resets Sunday 12:00 AM Pacific). There is no hunt to start: it falls on its own the moment your week gets there, once a week.|Duerme 7 horas y 15 minutos verificados las 7 noches de domingo a sábado (una noche cuenta para la mañana en que despiertas; la semana se reinicia el domingo a las 12:00 AM, hora del Pacífico). No hay cacería que iniciar: cae por sí solo en cuanto tu semana llegue, una vez por semana.
+~Team up with a fellow hunter. Within 24 hours of your ally joining, climb 14 verified flights of stairs between you — each flight is roughly ten steps up. Ascend to the throne together; both hunters are credited the kill.|Haz equipo con otro cazador. En las 24 horas desde que se una tu aliado, suban 14 tramos de escaleras verificados entre los dos — cada tramo son unos diez escalones. Suban juntos hasta el trono; la victoria cuenta para ambos.
+~7h 15m+ of sleep last night|Más de 7 h 15 min de sueño anoche
+~8 flights of stairs in one day|8 tramos de escaleras en un día
+~7h 15m sleep, {0} nights this week|7 h 15 min de sueño, {0} noches esta semana
+~4 to 6 hunters: 200,000 steps + 200 flights in 80h|De 4 a 6 cazadores: 200,000 pasos + 200 tramos en 80 h
