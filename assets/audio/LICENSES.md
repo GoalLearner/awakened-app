@@ -72,6 +72,9 @@ Audio synthesis (nothing to license).
 | `tower_loop_2.m4a` (+`.mp3` twin) | SHIPPING (the tower screen, one of three at random; 64s gapless loop, -14.0 LUFS; Suno "Ascent Tower - Halls of the Fallen", 28-92 s) | tower_loop_2 — Suno (paid plan) generation, commercial license, 2026-12-22 |
 | `tower_loop_3.m4a` (+`.mp3` twin) | SHIPPING (the tower screen, one of three at random; 64s gapless loop, -14.0 LUFS; Suno "Ascent Tower - Before the Fight", 16.5-80.5 s) | tower_loop_3 — Suno (paid plan) generation, commercial license, 2026-12-22 |
 | `hall_loop.m4a` (+`.mp3` twin) | SHIPPING (the Hall of the Awakened, -14 LUFS; Suno "Hall of the Awakened") | hall_loop — Suno (paid plan) generation, commercial license, 2026-12-03 |
+| `onb_gate.m4a` (+`.mp3` twin) | SHIPPING (the onboarding from the mark on; -14.5 LUFS; Suno "Awakened Onboarding - The Gate") | onb_gate — Suno (paid plan) generation, commercial license, 2026-12-28 |
+| `onb_wolf.m4a` (+`.mp3` twin) | SHIPPING (the onboarding's Steel Wolf; -13.5 LUFS; Suno "Awakened Onboarding - The Steel Wolf") | onb_wolf — Suno (paid plan) generation, commercial license, 2026-12-28 |
+| `onb_tower.m4a` (+`.mp3` twin) | SHIPPING (the onboarding's last two screens; -14.5 LUFS; Suno "Awakened Onboarding - The Tower") | onb_tower — Suno (paid plan) generation, commercial license, 2026-12-28 |
 | `boss_victory_sting.m4a` (+`.mp3` twin) | SHIPPING (precached; since W1530 the fallback when a boss's own win theme is missing; Suno "Ascent Victory") | boss_victory_sting — Suno (paid plan) generation, commercial license, 2026-12-03 |
 | `boss_defeat_sting.m4a` (+`.mp3` twin) | SHIPPING (precached; since W1530 the fallback when a boss's own loss theme is missing; Suno "Ascent Defeat") | boss_defeat_sting — Suno (paid plan) generation, commercial license, 2026-12-03 |
 

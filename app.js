@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.13';   // 4.0.12 (build 827) went to review 2026-12-27
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.13-w1661';   // 4.0.11
+  const APP_BUILD_TAG = '4.0.13-w1662';   // 4.0.11
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -85722,13 +85722,13 @@
     const sndOn = () => saved('hb_sound', 'on') !== 'off', musOn = () => saved('hb_music', 'on') === 'on';
     const audio = () => (sndOn() ? wake() : null);
 
-    // W1661 — the opening has a score (owner 2026-12-28: "Onboarding should have more sounds/short music"). It borrows the
-    // game's own songs and recorded sounds, so the app is no bigger: the Hall's song from the mark on, a boss theme while the
-    // Steel Wolf stands, the tower's song at the tower. Music off (Settings, or the note at the top right) keeps it quiet.
+    // W1661 — the opening has a score (owner 2026-12-28: "Onboarding should have more sounds/short music"). Three songs
+    // made for it (W1662, Suno 2026-12-28): the Gate's from the mark on, the Wolf's while it stands, the Tower's to the end. The
+    // short sounds are the game's own. Music off (Settings, or the note at the top right) keeps it quiet.
     // Songs are decoded when their screen is near and dropped after (~23 MB each); all of it goes when the Gate opens.
     try { if (window.__obMusEnd) window.__obMusEnd(0); } catch (_) {}   // a replay opened over a replay
-    const SONG = { name: 'hall_loop', witness: 'hall_loop', reveal: 'hall_loop', board: 'hall_loop', hunt: 'hall_loop', ascent: 'tower_loop_1', source: 'tower_loop_1' };
-    const TRIM = { hall_loop: 1.2, tower_loop_1: 1, boss_loop_10: 0.9 };
+    const SONG = { name: 'onb_gate', witness: 'onb_gate', reveal: 'onb_gate', board: 'onb_gate', hunt: 'onb_gate', ascent: 'onb_tower', source: 'onb_tower' };
+    const LOOP = { onb_gate: [21.6642, 62.8341], onb_wolf: [17.7633, 57.1663], onb_tower: [14.466, 69.446] };   // each opens on its own beginning, then goes round here (C:/dev/awk-music/cut_1228.py)
     // the recorded sound a moment has: [file, gain]; until it has loaded, the short effect above plays
     const REC = {
       crack: ['sfx_seal_break', 0.8], stamp: ['sfx_stamp', 0.8], seal: ['sfx_stat_up', 0.55], hit: ['sfx_hit_crit', 0.9], burst: ['boss_victory_sting', 0.9],
@@ -85754,7 +85754,7 @@
       try { g.gain.cancelScheduledValues(c.currentTime); g.gain.setValueAtTime(g.gain.value, c.currentTime); g.gain.linearRampToValueAtTime(0.0001, c.currentTime + sec); } catch (_) {}
       setTimeout(() => {
         try { src.stop(); src.disconnect(); g.disconnect(); src.buffer = null; } catch (_) {}
-        if (slot !== 'hall_loop' && slot !== mus.slot && slot !== mus.want) delete bufs[slot];
+        if (slot !== 'onb_gate' && slot !== mus.slot && slot !== mus.want) delete bufs[slot];
       }, sec * 1000 + 60);
     };
     mus.play = (slot) => {
@@ -85768,8 +85768,8 @@
         try {
           fadeOut(1.1);
           if (!mus.bus) { mus.bus = c.createGain(); mus.bus.connect(c.destination); mus.bus.gain.value = 1; }
-          const src = c.createBufferSource(), g = c.createGain(), top = vol('hb_music_vol', 0.25) * (TRIM[slot] || 1);
-          src.buffer = buf; src.loop = true;
+          const src = c.createBufferSource(), g = c.createGain(), top = vol('hb_music_vol', 0.25), lp = LOOP[slot];
+          src.buffer = buf; src.loop = true; if (lp && lp[1] <= buf.duration) { src.loopStart = lp[0]; src.loopEnd = lp[1]; }
           g.gain.setValueAtTime(0.0001, c.currentTime);
           g.gain.linearRampToValueAtTime(Math.max(0.0001, top), c.currentTime + 1.2);
           src.connect(g); g.connect(mus.bus);
@@ -86040,7 +86040,7 @@
       e.classList.remove('is-shiver');
       setC(1);
       ctx.fx.hap('heavy'); ctx.fx.snd('crack');
-      ctx.mus.play('hall_loop');
+      ctx.mus.play('onb_gate');
       e.classList.add('is-split');
       ctx.setBeat(1);
       ctx.after(650, () => e.classList.add('is-open'));
@@ -86052,7 +86052,7 @@
       // 2026-12-06 — Rive: the charge, the cracks of light and the seam over the screen's own split
       try { const RR = window.RewardRive; if (RR && !ctx.rm() && RR.momentOn('obMark')) RR.playObMark({ screen: e, mark: mark }); } catch (_) {}
       ctx.fx.hap('medium'); ctx.fx.snd('seal');
-      ctx.mus.near('hall_loop');
+      ctx.mus.near('onb_gate');
       ctx.tween(550, (p) => setC(from + (1 - from) * p), burst);
     }
     mark.addEventListener('pointerdown', (ev) => { if (done || autoing) return; ev.preventDefault(); auto(); });
@@ -86548,7 +86548,7 @@
         enter: () => {
           // The reveal is skipped when Health is closed: there is nothing true to count.
           if (D.health !== true) { ctx.go('wolf'); return; }
-          ctx.mus.near('boss_loop_10');
+          ctx.mus.near('onb_wolf');
           total = (typeof D.steps7 === 'number') ? D.steps7 : (D.today || 0);
           wolves.innerHTML = '';
           conv.classList.remove('is-on'); conv.textContent = '';
@@ -86655,7 +86655,7 @@
           stamp.textContent = 'Beaten';
           stamp.classList.add('is-on');
           ctx.fx.hap('success'); ctx.fx.snd('burst');
-          ctx.mus.play(null); ctx.after(3200, () => ctx.mus.play('hall_loop'));
+          ctx.mus.play(null); ctx.after(3200, () => ctx.mus.play('onb_gate'));
           burst();
           ctx.after(350, () => {
             if (r.card) {
@@ -86684,7 +86684,7 @@
           result.innerHTML = walked(today) + '<p class="ob4-body">Nothing landed. <b>Walk, then come back.</b></p>';
         }
         ctx.fx.hap('medium');
-        ctx.mus.play('hall_loop');
+        ctx.mus.play('onb_gate');
         openCarry();
       }
       function hit() {
@@ -86744,7 +86744,7 @@
             openCarry();
             return;
           }
-          ctx.mus.play('boss_loop_10');
+          ctx.mus.play('onb_wolf');
           ctx.after(700, () => { if (!done) { wakeRig = wolfRive('wake', 0); ctx.fx.snd('wolf'); } });
         },
       };
@@ -86930,7 +86930,7 @@
         enter: () => {
           e.classList.remove('is-bolt');
           if (_match) _matchPaint(); else seekMatch();
-          ctx.mus.near('tower_loop_1');
+          ctx.mus.near('onb_tower');
           if (arrived) { bolt(); return; }
           arrived = true;
           e.classList.add('is-arrive');

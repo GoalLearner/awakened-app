@@ -350,6 +350,9 @@ REQUIRED_AUDIO=(
   "assets/audio/battle_loop.m4a"
   "assets/audio/boss_loop.m4a"
   "assets/audio/arena_menu.m4a"
+  "assets/audio/onb_gate.m4a"   # W1662 — the onboarding's three songs
+  "assets/audio/onb_wolf.m4a"
+  "assets/audio/onb_tower.m4a"
   "assets/audio/victory_sting.m4a"
   "assets/audio/defeat_sting.m4a"
   "assets/audio/sfx_lunge.m4a"

@@ -43,17 +43,17 @@ test('the score follows the screens, on a phone that answers status 0, and ends 
   test.setTimeout(90_000);
   await open(page, {}, true);
   await page.locator('.ob4-s-name .ob4-title').click();   // the first touch
-  await plays(page, 'hall_loop');
+  await plays(page, 'onb_gate');
   await go(page, 'witness'); await page.locator('#cn-healthBtn').click();
   await expect(page.locator('#cn-strikeOne')).toBeEnabled({ timeout: 9_000 });
-  await plays(page, 'hall_loop');
+  await plays(page, 'onb_gate');
   await page.locator('#cn-strikeOne').click();
-  await plays(page, 'boss_loop_10');
+  await plays(page, 'onb_wolf');
   await page.locator('#cn-wolf').click();
   await expect(page.locator('.ob4-s-wolf')).toHaveAttribute('data-outcome', 'beaten', { timeout: 6_000 });
-  await plays(page, 'hall_loop');
-  await go(page, 'hunt'); await plays(page, 'hall_loop');
-  await go(page, 'ascent'); await plays(page, 'tower_loop_1');
+  await plays(page, 'onb_gate');
+  await go(page, 'hunt'); await plays(page, 'onb_gate');
+  await go(page, 'ascent'); await plays(page, 'onb_tower');
   await go(page, 'source');
   const log = (await page.evaluate(() => (window as any).__ob.fxLog)) as string[];
   for (const s of ['tap', 'step', 'count', 'hit', 'burst', 'arrive']) expect(log).toContain('snd:' + s);
@@ -66,11 +66,11 @@ test('the score follows the screens, on a phone that answers status 0, and ends 
 test('the note turns the music off and on; Music off in the settings stays quiet', async ({ page }) => {
   await open(page);
   const note = page.locator('#cin-onboarding .ob4-mus');
-  await page.locator('.ob4-s-name .ob4-title').click(); await plays(page, 'hall_loop');
+  await page.locator('.ob4-s-name .ob4-title').click(); await plays(page, 'onb_gate');
   await note.click(); await plays(page, null);
   await expect(note).toHaveAttribute('aria-pressed', 'false');
   await go(page, 'ascent'); await page.waitForTimeout(800); expect(await song(page)).toBe(null);
-  await note.click(); await plays(page, 'tower_loop_1');
+  await note.click(); await plays(page, 'onb_tower');
 });
 
 test('Music off in the settings stays quiet, and the short sounds still play', async ({ page }) => {
