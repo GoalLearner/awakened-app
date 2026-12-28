@@ -1,6 +1,6 @@
 // ─────────────────────────────────────────────────────────────
 // INCREMENT THIS VERSION NUMBER WITH EVERY NETLIFY DEPLOYMENT
-const CACHE_VERSION = 'v7.212';
+const CACHE_VERSION = 'v7.213';
 // ─────────────────────────────────────────────────────────────
 
 const CACHE_NAME = 'awakened-cache-' + CACHE_VERSION;
@@ -256,7 +256,7 @@ const PRECACHE_ASSETS = [
   '/assets/forge/long.webp',
   '/assets/forge/plaque.webp',
   '/assets/forge/plate.webp',
-  '/assets/forge/raid.webp','/assets/forge/wg-leviathan.webp','/assets/forge/flame.webp','/assets/forge/asc-hall.webp','/assets/forge/asc-fire.webp','/assets/forge/mx-vs.webp','/assets/forge/mx-str.webp','/assets/forge/mx-def.webp','/assets/forge/mx-spd.webp',
+  '/assets/forge/raid.webp','/assets/forge/wg-ashen.webp','/assets/forge/wg-hollow.webp','/assets/forge/wg-pale.webp','/assets/forge/wg-grave.webp','/assets/forge/wg-leviathan.webp','/assets/forge/wg-thornwood.webp','/assets/forge/wg-cinder.webp','/assets/forge/wg-abbot.webp','/assets/forge/flame.webp','/assets/forge/asc-hall.webp','/assets/forge/asc-fire.webp','/assets/forge/mx-vs.webp','/assets/forge/mx-str.webp','/assets/forge/mx-def.webp','/assets/forge/mx-spd.webp',
   '/assets/forge/red.webp',
   '/assets/forge/ring-dull.webp',
   '/assets/forge/ring-gold.webp',
