@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.13';   // 4.0.12 (build 827) went to review 2026-12-27
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.13-w1664';   // 4.0.11
+  const APP_BUILD_TAG = '4.0.13-w1665';   // 4.0.11
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -71863,7 +71863,7 @@
     if (today < SK8_FROM) {
       const left = Math.round((Date.parse(SK8_FROM + 'T00:00:00Z') - Date.parse(today + 'T00:00:00Z')) / 86400000);
       return box + '<span class="sk8-ring is-off"><b>0</b></span><div class="sk8-t"><h3>' + (left === 1 ? 'Starts tomorrow' : 'Starts in ' + left + ' days') +
-        '</h3><p>From January 1, walk 8,000 steps every day. How long can you go?</p></div></div>';
+        '</h3><p>From January 1, walk 8,000 steps every day.</p></div></div>';
     }
     const m = _sk8Mine(), cur = _sk8Now(me, today), best = Math.max(cur, (me && me.days) || 0), dead = !cur && best > 0;
     const n = Math.max((loadLeaderboardState().steps_daily || {})[today] || 0, m.d[today] || 0), done = n >= SK8_GOAL;

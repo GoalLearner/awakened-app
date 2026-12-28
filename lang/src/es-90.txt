@@ -397,3 +397,4 @@
 ~Strength workout + {0} active calories in a day|Entrenamiento de fuerza + {0} calorías activas en un día
 ~Community in your language|La comunidad en tu idioma
 ~Posts in other languages now translate on their own. You can turn it off at the top of the board.|Las publicaciones en otros idiomas ahora se traducen solas. Puedes desactivarlo en la parte de arriba del foro.
+~From January 1, walk 8,000 steps every day.|Desde el 1 de enero, camina 8,000 pasos cada día.

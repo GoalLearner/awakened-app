@@ -49,6 +49,7 @@ async function open(page: Page, at: string, daily: Record<string, number>, tab =
 test('before January 1: the countdown and the boots, nothing else, nothing sent', async ({ page }) => {
   await open(page, '2026-12-30T14:00:00', { '2026-12-30': 9000 });
   await expect(page.locator('#lb-sk8 h3')).toHaveText('Starts in 2 days');
+  await expect(page.locator('#lb-sk8 .sk8-t p')).toHaveText('From January 1, walk 8,000 steps every day.');
   await expect(page.locator('.sk8-rule')).toHaveCount(1);   // the boots; the skull and its rule are behind the i (W1664)
   await expect(page.locator('#lb-sk8 .sk8-skull')).toHaveCount(0);
   await expect(page.locator('.sk8-r')).toHaveCount(0);

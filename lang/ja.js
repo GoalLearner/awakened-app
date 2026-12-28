@@ -1753,6 +1753,7 @@ window.AW_PHRASES = {"\"A rare relic has awakened.\"":"「レアな遺物が目�
 "From":"開始",
 "From January 1, reach 8,000 steps every day and open the app before midnight to save it. Miss one day and the streak ends, but its row stays on the board, crossed out.":"1月1日から毎日8,000歩を歩き、夜12時までにアプリを開いて保存しよう。1日逃すと連続は終わるが、記録は線を引かれてランキングに残る。",
 "From January 1, walk 8,000 steps every day and climb a new board. Miss a day and your row gets a skull until you beat your old streak.":"1月1日から毎日8,000歩で新しいランキングに挑戦。1日逃すとドクロが付き、前の連続記録を超えるまで消えない。",
+"From January 1, walk 8,000 steps every day.":"1月1日から毎日8,000歩。",
 "From January 1, walk 8,000 steps every day. How long can you go?":"1月1日から毎日8,000歩。何日続けられる？",
 "From a tracker, up to 9h a night":"トラッカーの記録、一晩9時間まで",
 "From hunters who left:":"抜けたハンターの分：",

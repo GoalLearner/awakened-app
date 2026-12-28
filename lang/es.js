@@ -1756,6 +1756,7 @@ window.AW_PHRASES = {"\"A rare relic has awakened.\"":"\"Una reliquia rara ha de
 "From":"Desde",
 "From January 1, reach 8,000 steps every day and open the app before midnight to save it. Miss one day and the streak ends, but its row stays on the board, crossed out.":"Desde el 1 de enero, llega a 8,000 pasos cada día y abre la app antes de medianoche para guardarlo. Si fallas un día, la racha termina, pero su fila se queda en la tabla, tachada.",
 "From January 1, walk 8,000 steps every day and climb a new board. Miss a day and your row gets a skull until you beat your old streak.":"Desde el 1 de enero, camina 8,000 pasos cada día y sube en una tabla nueva. Si fallas un día, tu fila lleva una calavera hasta que superes tu racha anterior.",
+"From January 1, walk 8,000 steps every day.":"Desde el 1 de enero, camina 8,000 pasos cada día.",
 "From January 1, walk 8,000 steps every day. How long can you go?":"Desde el 1 de enero, camina 8,000 pasos cada día. ¿Hasta dónde llegas?",
 "From a tracker, up to 9h a night":"Con un dispositivo, hasta 9 h por noche",
 "From hunters who left:":"De cazadores que se fueron:",

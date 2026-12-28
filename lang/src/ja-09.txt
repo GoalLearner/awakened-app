@@ -428,3 +428,4 @@
 ~Strength workout + {0} active calories in a day|1日で筋力トレーニング＋アクティブカロリー{0}kcal
 ~Community in your language|掲示板をあなたの言語で
 ~Posts in other languages now translate on their own. You can turn it off at the top of the board.|ほかの言語の投稿が自動で翻訳されるようになりました。掲示板の上部でオフにできます。
+~From January 1, walk 8,000 steps every day.|1月1日から毎日8,000歩。
