@@ -18094,9 +18094,8 @@
     return h + _uP2('M32 17.5L37 31 32 46.5 27 31Z', c, _uFl(gl, c), ' fill-opacity=".35"') + _uP2('M32 24V38', a);
   } };
   const ULT_EM_ID = { verdict: 'verdict', starfall: 'starfall', rain: 'heartpiercer', feast: 'feast', quicksilver: 'quick', hellfire: 'hell', storm: 'blades', worldbreaker: 'quake', reaper: 'reaper', arise: 'arise', dawnbreaker: 'dawn', eternal: 'eternal' };
-  // W1648 — the ultimates are painted now (his Midjourney sheet): one strip of twelve, in this order. The last two places wait
-  // for their paintings, so a magic or a ranged weapon's Signature still wears its drawn emblem.
-  const ULT_PAINT = ['verdict', 'feast', 'quicksilver', 'hellfire', 'storm', 'worldbreaker', 'reaper', 'arise', 'dawnbreaker', 'eternal'];
+  // W1648 — the ultimates are painted now (his Midjourney sheet): one strip of twelve, in this order.
+  const ULT_PAINT = ['verdict', 'feast', 'quicksilver', 'hellfire', 'storm', 'worldbreaker', 'reaper', 'arise', 'dawnbreaker', 'eternal', 'starfall', 'rain'];
   let _uEmN = 0;
   function ultEmblem(id, size, locked) {
     const uid = id === 'signature' ? ultSignatureId() : id, e = ULT_EM[ULT_EM_ID[uid]]; if (!e) return '';
