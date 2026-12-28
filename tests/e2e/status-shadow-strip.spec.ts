@@ -92,10 +92,12 @@ test('the whole army shows its pictures, each from a small copy (W1586)', async 
   // W1650 — the forge sheet: the X stays put, the list scrolls, and a toggle far down keeps its place
   const list = page.locator('#shadow-roster .shr-list');
   const T = page.locator('#shadow-roster [data-shadow-toggle="the_carouser"]');   // the one that marches: an E-Rank, near the end
+  await page.waitForFunction(() => { const e = document.getElementById('awakened-splash'); return !e || getComputedStyle(e).display === 'none' || getComputedStyle(e).pointerEvents === 'none' || getComputedStyle(e).visibility === 'hidden'; });   // the opening splash is gone: it was taking the taps
+  await page.locator('#shadow-roster .sw-window').evaluate((e) => Promise.all(e.getAnimations().map((x) => x.finished.catch(() => 0))));   // the sheet has slid up
   await T.evaluate((e) => e.scrollIntoView({ block: 'center' }));
   const y0 = await list.evaluate((e) => e.scrollTop); expect(y0).toBeGreaterThan(600);
   for (const [w, on] of [['Resting', 'false'], ['Marching', 'true']]) {
-    await T.click();
+    const r = (await T.boundingBox())!; await page.mouse.click(r.x + r.width / 2, r.y + r.height / 2);   // a plain tap: click() scrolls the list itself when it retries
     await expect(T).toHaveText(w); await expect(T).toHaveAttribute('aria-pressed', on);
     expect(await list.evaluate((e) => e.scrollTop)).toBe(y0);
   }

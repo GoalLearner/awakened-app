@@ -143,12 +143,12 @@ test('W1428 — floor 103: it rests while Dormant, breaks three seals in turn, a
   // W1429 — the rewards: the title, and Eternal Form (its row opens its page, sealed no more)
   await expect(page.locator(B + ' .pkb2-result')).toContainText('NEW TITLE');
   await expect(page.locator(B + ' .pkb2-result')).toContainText('The King or Queen');   // W1532 · W1535 · W1552 — a pair now
-  await expect(page.locator(B + ' .pkb2-result [data-ult="eternal"]')).toContainText('NEW ULTIMATE');
-  await expect(page.locator(B + ' .pkb2-result [data-ult="eternal"]')).toContainText('Eternal Form');
+  await expect(page.locator(B + ' .pkb2-result button[data-ult="eternal"]')).toContainText('NEW ULTIMATE');
+  await expect(page.locator(B + ' .pkb2-result button[data-ult="eternal"]')).toContainText('Eternal Form');
   expect(await page.evaluate(() => (window as any).Arena._battle.ultUnlocked('eternal'))).toBe(true);
   await expect.poll(() => page.evaluate(() => JSON.stringify(((window as any).__lbSent || []).filter((x: [string, number]) => x[0] === 'floor_best'))), { timeout: 15_000 }).toContain('["floor_best",103]');
   expect(await page.evaluate(() => ((window as any).__lbSent || []).some((x: [string, number]) => x[0] === 'floor_best' && x[1] > 103))).toBe(false);
-  await page.locator(B + ' .pkb2-result [data-ult="eternal"]').click();
+  await page.locator(B + ' .pkb2-result button[data-ult="eternal"]').click();
   await expect(page.locator('#ult-sheet .us-pg .us-nm')).toHaveText('Eternal Form');
   await expect(page.locator('#ult-sheet .us-pg [data-us="eq"]')).toBeVisible();
   expect(errs).toEqual([]);
