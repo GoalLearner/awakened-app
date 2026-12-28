@@ -207,7 +207,7 @@ test.describe('W1427 — relic awareness', () => {
     await expect(panel).toBeVisible();
     const price = await page.evaluate(() => (window as any).canBuyRelic('greaves_of_the_umbral_throne').price);
     const chip = panel.locator('[data-set-buy="greaves_of_the_umbral_throne"]');
-    await expect(chip).toHaveText('BUY ' + price.toLocaleString('en-US'));
+    await expect(chip).toHaveText('Buy ' + price.toLocaleString('en-US'));
     await expect(panel.locator('[data-set-buy="nightfall_blade"]')).toHaveCount(0);
     await chip.click();
     await expect(page.locator('#market-overlay')).toBeVisible();
