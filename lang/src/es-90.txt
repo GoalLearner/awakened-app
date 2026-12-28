@@ -243,3 +243,63 @@
 ~wants to join your guild|quiere unirse a tu gremio
 ~{0} wants to join your guild. Tap to view the request.|{0} quiere unirse a tu gremio. Toca para ver la solicitud.
 ~Accept all {0}|Aceptar las {0}
+~Rejoin the fight|Volver al combate
+~Lobby|Sala
+~Best gate, fewest rounds|Mejor portal, menos rondas
+~· Best gate, fewest rounds|· Mejor portal, menos rondas
+~Kill {0}|Victoria {0}
+~every kill|por cada victoria
+~{0} every kill|{0} por cada victoria
+~Round {0}|Ronda {0}
+~Gate {0} · Round {1}|Portal {0} · Ronda {1}
+~Fight Floor {0}|Luchar en el piso {0}
+~New class: {0}|Clase nueva: {0}
+~Two marks to {0}|Dos marcas para {0}
+~One mark to {0}|Una marca para {0}
+~total XP|XP total
+~days active|días activos
+~day active|día activo
+~souls, a gift from the First Awakened|almas, regalo del Primer Despertado
+~Hunter Report|Informe de Cazador
+~{0} lives left today|{0} vidas para hoy
+~{0} life left today|{0} vida para hoy
+~{0} left today|Quedan {0} hoy
+~Pair|Pareja
+~Bond|Vínculo
+~Surge|Oleada
+~Seen|Vista
+~Sent|Enviada
+~Packing|Preparando
+~Gate|Portal
+~Lock|Fijar
+~Both|Ambos
+~Full|Lleno
+~Supplies|Suministros
+~Champion|Campeón
+~Turn your steps into an RPG|Convierte tus pasos en un RPG
+~{0}-Rank|Rango {0}
+~Floor {0} · Cleared|Piso {0} · Completado
+~Floor {0} · Won|Piso {0} · Ganado
+~Gate {0} · Cleared|Portal {0} · Superado
+~{0} day|{0} día
+~{0} days|{0} días
+~{0} kills|{0} victorias
+~Exit|Salir
+~Rec. {0}|Rec. {0}
+~New|Nuevo
+~The game is redrawn in carved metal and stone. Your rank stays at the top, and the tabs are now at the bottom.|El juego está rediseñado en metal y piedra tallados. Tu rango queda arriba y las pestañas están ahora abajo.
+~E-Rank|Rango E
+~D-Rank|Rango D
+~C-Rank|Rango C
+~B-Rank|Rango B
+~A-Rank|Rango A
+~S-Rank|Rango S
+~S+-Rank|Rango S+
+~Co-op Gates|Portales co-op
+~The climb is not granted. It is recorded.|El ascenso no se concede. Se registra.
+~A rank is not given. It is witnessed.|Un rango no se regala. Se presencia.
+~What you repeated, you became.|En lo que repetiste te convertiste.
+~The hunt became record.|La cacería quedó registrada.
+~The threshold remains. So do you.|El umbral sigue en pie. Tú también.
+~You have been acknowledged.|Has sido reconocido.
+~Eligible with: all {0} partners|Disponible con: los {0} compañeros

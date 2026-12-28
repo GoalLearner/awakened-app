@@ -134,16 +134,16 @@ test('W1428 — floor 103: it rests while Dormant, breaks three seals in turn, a
     if (!(await page.locator(B + ' .pkb2-result').count())) await calm(page);
   }
   await expect(page.locator(B + ' .pkb2-result')).toBeVisible({ timeout: 30_000 });
-  await expect(page.locator(B + ' .pkb2-result')).toContainText('FLOOR CLEARED');
+  await expect(page.locator(B + ' .pkb2-result')).toContainText('Floor Cleared');
   await expect(page.locator(B + ' .pkb2-result')).toContainText('The Eternal Juggernaut falls');
   await expect(page.locator(B + ' .pkb2-result')).not.toContainText('EXHIBITION');
   await expect(page.locator('.bc-bgfx')).toHaveCount(0);   // the floor-100 ending never plays here
   const st = JSON.parse(await page.evaluate(() => localStorage.getItem('hb_arena_v2') || '{}'));
   expect([st.highestCleared, st.beyondCleared, st.wins]).toEqual([100, 103, 100]);
   // W1429 — the rewards: the title, and Eternal Form (its row opens its page, sealed no more)
-  await expect(page.locator(B + ' .pkb2-result')).toContainText('NEW TITLE');
+  await expect(page.locator(B + ' .pkb2-result')).toContainText('New title');
   await expect(page.locator(B + ' .pkb2-result')).toContainText('The King or Queen');   // W1532 · W1535 · W1552 — a pair now
-  await expect(page.locator(B + ' .pkb2-result button[data-ult="eternal"]')).toContainText('NEW ULTIMATE');
+  await expect(page.locator(B + ' .pkb2-result button[data-ult="eternal"]')).toContainText('New ultimate');
   await expect(page.locator(B + ' .pkb2-result button[data-ult="eternal"]')).toContainText('Eternal Form');
   expect(await page.evaluate(() => (window as any).Arena._battle.ultUnlocked('eternal'))).toBe(true);
   await expect.poll(() => page.evaluate(() => JSON.stringify(((window as any).__lbSent || []).filter((x: [string, number]) => x[0] === 'floor_best'))), { timeout: 15_000 }).toContain('["floor_best",103]');

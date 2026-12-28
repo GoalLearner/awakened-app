@@ -283,12 +283,12 @@ test('W1525 · W1526 — floor 104: three acts, his script one box at a time, th
     if (!(await page.locator(B + ' .pkb2-result').count()) && !(await page.locator(B + ' [data-ar="next"]').count())) await calm(page);
   }
   await expect(page.locator(B + ' .pkb2-result')).toBeVisible({ timeout: 30_000 });
-  await expect(page.locator(B + ' .pkb2-result')).toContainText('FLOOR CLEARED');
+  await expect(page.locator(B + ' .pkb2-result')).toContainText('Floor Cleared');
   await expect(page.locator(B + ' .pkb2-result')).toContainText('The Alchemist falls');
   await expect(page.locator(B + ' .pkb2-result .alch-card')).toHaveText('Floor 104 Conquered');
-  await expect(page.locator(B + ' .pkb2-result')).toContainText('NEW TITLE');   // W1532 — one row for the pair
+  await expect(page.locator(B + ' .pkb2-result')).toContainText('New title');   // W1532 — one row for the pair
   await expect(page.locator(B + ' .pkb2-result')).toContainText('HIM. or HER.');
-  await expect(page.locator(B + ' .pkb2-result')).not.toContainText('NEW ULTIMATE');
+  await expect(page.locator(B + ' .pkb2-result')).not.toContainText('New ultimate');
   const st = JSON.parse(await page.evaluate(() => localStorage.getItem('hb_arena_v2') || '{}'));
   expect([st.highestCleared, st.beyondCleared, st.wins]).toEqual([100, 104, 100]);
 
@@ -574,7 +574,7 @@ test.describe('W1527 — floor 104 scenes', () => {
       if (await page.locator(B + ' [data-ar="next"]').count()) { await page.locator(B + ' [data-ar="next"]').click(); continue; }
       await settle(page);
     }
-    await expect(page.locator(B + ' .pkb2-result')).toContainText('FLOOR CLEARED', { timeout: 30_000 });
+    await expect(page.locator(B + ' .pkb2-result')).toContainText('Floor Cleared', { timeout: 30_000 });
     expect(await cine(page)).toEqual({ on: false, kind: '', timers: 0, nodes: 0 });
     await expect(page.locator(B + ' .alch-vic, ' + CINE)).toHaveCount(0);
     expect(errs).toEqual([]);

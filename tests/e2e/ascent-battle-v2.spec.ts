@@ -227,9 +227,9 @@ for (const vp of [{ width: 390, height: 844 }, { width: 375, height: 667 }]) {
       await playOut(page, 'b');
       const sheet = page.locator('#arena-body .pkb2-result.win');
       await expect(sheet).toBeVisible({ timeout: 12_000 });
-      await expect(sheet.locator('.ar-result-word')).toHaveText(/^(FLOOR CLEARED|FLAWLESS)$/);
-      await expect(sheet.locator('[data-ar="fight"][data-floor="38"]')).toHaveText('NEXT FLOOR · 38');
-      await expect(sheet.locator('[data-ar="tower"]')).toHaveText('LEAVE THE ASCENT');
+      await expect(sheet.locator('.ar-result-word')).toHaveText(/^(Floor Cleared|Flawless)$/);
+      await expect(sheet.locator('[data-ar="fight"][data-floor="38"]')).toHaveText('Fight Floor 38');
+      await expect(sheet.locator('[data-ar="tower"]')).toHaveText('Leave the Ascent');
       await expect(sheet.locator('.loot')).toContainText('Floor 38 is open');
       await page.waitForTimeout(1500);
       await shot(page, '06-victory');
@@ -245,10 +245,10 @@ for (const vp of [{ width: 390, height: 844 }, { width: 375, height: 667 }]) {
       await playOut(page, 'p');
       const sheet = page.locator('#arena-body .pkb2-result.loss');
       await expect(sheet).toBeVisible({ timeout: 12_000 });
-      await expect(sheet.locator('.ar-result-word')).toHaveText('DEFEAT');
-      await expect(sheet.locator('.cause')).toContainText('WHAT BEAT YOU');
+      await expect(sheet.locator('.ar-result-word')).toHaveText('Defeat');
+      await expect(sheet.locator('.cause')).toContainText('What beat you');
       await expect(sheet.locator('.cause')).toContainText(/turn \d+/);
-      await expect(sheet.locator('[data-ar="rematch"][data-floor="37"]')).toHaveText('TRY AGAIN');
+      await expect(sheet.locator('[data-ar="rematch"][data-floor="37"]')).toHaveText('Try again');
       await page.waitForTimeout(1500);
       await shot(page, '07-defeat');
     });

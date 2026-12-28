@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.12';   // W1605: above build 814 (labelled 4.0.12) in TestFlight; 4.0.11 was never released
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.12-w1650';   // 4.0.11
+  const APP_BUILD_TAG = '4.0.12-w1653';   // 4.0.11
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -17994,7 +17994,7 @@
     const state = eq === id ? 'worn' : (id === 'signature' || ultUnlocked(id)) ? 'found' : 'locked';
     const foot = state === 'locked' ? '<div class="us-cond">' + _US_LOCK + '<span>' + esc(ultCondText(id)) + '</span></div>'
       : state === 'worn' ? '<div class="us-worn">' + _US_CHECK + 'EQUIPPED</div>'
-      : '<button type="button" class="us-eq" data-us="eq">EQUIP</button>';
+      : '<button type="button" class="us-eq" data-us="eq">Equip</button>';
     return '<div class="us-pg is-' + state + '" data-us-id="' + id + '">' +
       '<div class="us-em">' + ultEmblem(id, 132, state === 'locked') + '</div>' +
       '<div class="us-kind">' + esc(I.kind) + '</div>' +
@@ -18002,13 +18002,13 @@
       '<div class="us-box">' + (I.best ? '<div class="us-best"><span class="k">' + esc(I.best[0]) + '</span><span class="v">' + esc(I.best[1]) + '</span></div>' : '') +   // W1543 — where it is the pick, locked or not
         '<div class="us-eff">' + esc(I.eff) + '</div><div class="us-how">' + esc(I.how) + '</div>' +
         ((state !== 'locked' && (ASCENT_ULTIMATES[id] || {}).earn) ? '<div class="us-earn">Floor ' + ASCENT_ULTIMATES[id].earn + ' reward</div>' : '') + foot + '</div>' +   // W1542
-      '<button type="button" class="us-pv" data-us="pv"><svg width="10" height="11" viewBox="0 0 10 11" aria-hidden="true"><path d="M1 1l8 4.5L1 10z" fill="currentColor"/></svg>PREVIEW</button>' +
+      '<button type="button" class="us-pv" data-us="pv"><svg width="10" height="11" viewBox="0 0 10 11" aria-hidden="true"><path d="M1 1l8 4.5L1 10z" fill="currentColor"/></svg>Preview</button>' +
     '</div>';
   }
   function _ultSheetPaint(dir) {
     const S = _usState; if (!S) return;
     const id = S.order[S.i], body = S.el.querySelector('.us-body');
-    S.el.style.setProperty('--ut', _ultInfo(id).tint);
+    S.el.style.setProperty('--ut', _ultInfo(id).tint); S.el.style.setProperty('--ut-tint', _divRgba(_ultInfo(id).tint, 0.2));
     body.innerHTML = _ultSheetPage(id);
     S.el.querySelector('.us-n').textContent = (S.i + 1) + ' / ' + S.order.length;
     S.el.querySelector('[data-us="prev"]').disabled = S.i === 0;
@@ -26545,10 +26545,10 @@
     const f = _arFight, won = f.won, m = _arMatchup, floor = m.floor;
     const foe = m.bot || {}, foeName = esc(foe.name || 'The floor');
     const flawless = !!(won && _arFlawless);
-    const word = !won ? 'DEFEAT' : flawless ? 'FLAWLESS' : (f.advanced || f.beyondFirst) ? 'FLOOR CLEARED' : 'VICTORY';   // W1344
+    const word = !won ? 'Defeat' : flawless ? 'Flawless' : (f.advanced || f.beyondFirst) ? 'Floor Cleared' : 'Victory';   // W1344
     const rated = !!(f.advanced || f.rated);
     const lives = !rated ? '' : (f.livesLeft === Infinity) ? ''
-      : (typeof f.livesLeft === 'number' ? f.livesLeft + (f.livesLeft === 1 ? ' LIFE' : ' LIVES') + ' LEFT TODAY' : '');
+      : (typeof f.livesLeft === 'number' ? f.livesLeft + (f.livesLeft === 1 ? ' life' : ' lives') + ' left today' : '');
     // Only what the Ascent really gives (owner-approved): the floor, a boss, a title, reclaimed souls.
     const row = (ic, k, v, extra, attrs) => '<' + (attrs ? 'button type="button"' + attrs : 'div') + ' class="row">' +
       '<span class="ri' + (ic.indexOf('coin') > 0 ? ' gold' : '') + '">' + ic + '</span><span class="rt"><span class="k">' + k + '</span><span class="v">' + v + '</span></span>' + (extra || '') +
@@ -26556,45 +26556,45 @@
     const rows = [];
     if (won && f.advanced) {
       const top = f.floorCleared >= ASCENT_FLOORS;
-      rows.push(row(_ascStar(), f.bossCleared ? 'BOSS SLAIN' : 'ASCENDED',
+      rows.push(row(_ascStar(), f.bossCleared ? 'Boss slain' : 'Ascended',
         f.bossCleared ? esc(f.bossCleared.name) + ' falls' : top ? 'The summit is yours' : 'Floor ' + (f.floorCleared + 1) + ' is open'));
     }
-    if (won && f.beyondFirst && f.bossCleared) rows.push(row(_ascStar(), 'BOSS SLAIN', esc(f.bossCleared.name) + (f.floorCleared === ASCENT_DUO_FLOOR ? ' fall' : ' falls')));   // W1428 — the two fall; the dragon, the Juggernaut falls   // W1344 — floor 101 · W1348 — 102
+    if (won && f.beyondFirst && f.bossCleared) rows.push(row(_ascStar(), 'Boss slain', esc(f.bossCleared.name) + (f.floorCleared === ASCENT_DUO_FLOOR ? ' fall' : ' falls')));   // W1428 — the two fall; the dragon, the Juggernaut falls   // W1344 — floor 101 · W1348 — 102
     if (won && f.newTitles && f.newTitles.length) {
       const nt0 = f.newTitles[0], ntPair = nt0.pair ? f.newTitles.filter((x) => x.pair === nt0.pair) : [nt0];   // W1532 — a pair shows as one row
       const nt = ntPair.length > 1 ? { id: nt0.id, name: ntPair.map((x) => x.name).join(' or ') } : nt0, ntBurn = _titleBurns(nt.id, '');   // W1348 — Dragon Slayer burns the moment it is earned
-      rows.push(row(_pkb2Svg('relic', 16), 'NEW TITLE', ntBurn ? '<span class="ttl-fire">' + esc(nt.name) + '</span>' : esc(nt.name), '<span class="tag new">NEW</span>', ' data-ar="titles"'));
+      rows.push(row(_pkb2Svg('relic', 16), 'New title', ntBurn ? '<span class="ttl-fire">' + esc(nt.name) + '</span>' : esc(nt.name), '<span class="tag new">New</span>', ' data-ar="titles"'));
     }
     // W1429 — beating floor 103 earns Eternal Form: its row opens its page (EQUIP is there)
-    if (won && f.beyondFirst && f.floorCleared === ASCENT_JUGG_FLOOR) rows.push(row(ultEmblem('eternal', 18), 'NEW ULTIMATE', esc(ASCENT_ULTIMATES.eternal.name), '<span class="tag new">NEW</span>', ' data-ar="ults" data-ult="eternal"'));
+    if (won && f.beyondFirst && f.floorCleared === ASCENT_JUGG_FLOOR) rows.push(row(ultEmblem('eternal', 18), 'New ultimate', esc(ASCENT_ULTIMATES.eternal.name), '<span class="tag new">New</span>', ' data-ar="ults" data-ult="eternal"'));
     if (f.reclaimedSouls > 0) {   // W439 — Reclaim the Floor payout
       const left = Math.max(0, ASCENT_RECLAIM_DAILY_CAP - ((f.state && f.state.reclaimSouls) || 0));
-      rows.push(row('<i class="coin"></i>', 'SOULS RECLAIMED', '<b>+' + f.reclaimedSouls + '</b>', '<span class="aside">' + left + ' LEFT TODAY</span>'));
+      rows.push(row('<i class="coin"></i>', 'Souls reclaimed', '<b>+' + f.reclaimedSouls + '</b>', '<span class="aside">' + left + ' left today</span>'));
     } else if (m.test) {   // W1061 — a test-build fight
-      rows.push(row(_pkb2Svg('GUARD', 16), 'TEST BUILD', 'Nothing counts'));
+      rows.push(row(_pkb2Svg('GUARD', 16), 'Test build', 'Nothing counts'));
     } else if (!rated && !f.beyondFirst) {
-      rows.push(row(_pkb2Svg('GUARD', 16), 'EXHIBITION', 'No stakes'));
+      rows.push(row(_pkb2Svg('GUARD', 16), 'Exhibition', 'No stakes'));
     }
     // Defeat: the blow that ended it, or the W235 gate hint at the F6 cliff with no weapon.
     let cause = '';
     if (!won) {
       const hit = _arLastFoeHit;
       if (_arGateHint()) {
-        cause = '<div class="cause"><span class="ic">' + _pkb2Svg('relic', 16) + '</span><span><span class="k">THE TOWER ANSWERS STRENGTH</span>' +
+        cause = '<div class="cause"><span class="ic">' + _pkb2Svg('relic', 16) + '</span><span><span class="k">The tower answers strength</span>' +
           '<span class="v">The Iron Warden guards a blade.</span></span></div>';
       } else if (hit && hit.dmg > 0) {
         cause = '<div class="cause"><span class="ic">' + _pkb2Svg(hit.word === 'CURSE' ? 'CURSE' : hit.word === 'HEAVY' ? 'HEAVY' : 'skull', 16) + '</span>' +
-          '<span><span class="k">WHAT BEAT YOU</span><span class="v">' + esc(hit.name) + ' — <b>' + Math.round(hit.dmg) + '</b> damage, turn ' + hit.turn + '</span></span></div>';
+          '<span><span class="k">What beat you</span><span class="v">' + esc(hit.name) + ' — <b>' + Math.round(hit.dmg) + '</b> damage, turn ' + hit.turn + '</span></span></div>';
       }
     }
     const next = floor + 1;
     const cta = won
       ? ((f.advanced && next <= ASCENT_FLOORS)
-          ? '<button type="button" class="cta" data-ar="fight" data-floor="' + next + '">NEXT FLOOR · ' + next + '</button>' +
-            '<button type="button" class="ghostbtn" data-ar="tower">LEAVE THE ASCENT</button>'
-          : '<button type="button" class="cta" data-ar="tower">BACK TO THE TOWER</button>')
-      : '<button type="button" class="cta red" data-ar="rematch" data-floor="' + floor + '">TRY AGAIN</button>' +
-        '<button type="button" class="ghostbtn" data-ar="tower">LEAVE THE ASCENT</button>';
+          ? '<button type="button" class="cta" data-ar="fight" data-floor="' + next + '">Fight Floor ' + next + '</button>' +
+            '<button type="button" class="ghostbtn" data-ar="tower">Leave the Ascent</button>'
+          : '<button type="button" class="cta" data-ar="tower">Back to the tower</button>')
+      : '<button type="button" class="cta red" data-ar="rematch" data-floor="' + floor + '">Try again</button>' +
+        '<button type="button" class="ghostbtn" data-ar="tower">Leave the Ascent</button>';
     const share = (won && !m.test)
       ? '<button class="ghostbtn bks-share-cta" data-bkshare data-bk-source="ascent" data-floor="' + (f.floorCleared || floor) + '" data-boss-name="' +
           esc((f.bossCleared && f.bossCleared.name) || foe.name || ('Floor ' + (f.floorCleared || floor))) + '">' + _bksShareIconSvg() + 'Share this win</button>'
@@ -26604,7 +26604,7 @@
         '<div class="boss">' + _arFoeArt(foe, !!foe.isBoss) + '</div></div>' +
       '<div class="dark"></div>' +
       '<div class="body">' +
-        '<div class="kick">FLOOR ' + floor + (won ? ' · ' + ((f.advanced || f.beyondFirst) ? 'CLEARED' : 'WON') : '') + '</div>' +
+        '<div class="kick">Floor ' + floor + (won ? ' · ' + ((f.advanced || f.beyondFirst) ? 'Cleared' : 'Won') : '') + '</div>' +
         '<div class="ar-result-word ttl ' + (won ? 'win' : 'loss') + '">' + word + '</div>' +
         (foe.isAlch && !m._pvp ? '<div class="sub alch-card">' + esc(won ? (foe.isArchi ? ARCHI_LINES : ALCH_LINES).victoryCard : (foe.isArchi ? ARCHI_LINES : ALCH_LINES).defeatCard) + '</div>' : '') +   // W1525 — floor 104's card
         (rows.length ? '<div class="loot">' + rows.join('') + '</div>' : '') + cause +
@@ -27182,7 +27182,7 @@
   // forms, poses = its stance for each move, bg = the battle background. No combat numbers live here: the server owns
   // them, and sends the gate's recommended power with GET /v1/coop-tower/me.
   const CT_FLOORS = [
-    { f: 1, name: 'The Gatewarden', word: 'TARGET CALLS', twist: 'It calls its target. Past half, the heavy blows come faster.', art: ['boss_g1b'], phases: 2, bg: 'e', music: 'gate1_loop', musicWin: 'gate1_win', musicLose: 'gate1_lose', musicIntro: 'gate1_intro',   // W1530 — its own music
+    { f: 1, name: 'The Gatewarden', word: 'Target calls', twist: 'It calls its target. Past half, the heavy blows come faster.', art: ['boss_g1b'], phases: 2, bg: 'e', music: 'gate1_loop', musicWin: 'gate1_win', musicLose: 'gate1_lose', musicIntro: 'gate1_intro',   // W1530 — its own music
       poses: { slash: 'boss_g1a', cleave: 'boss_g1c', oathstrike: 'boss_g1b' } },
   ].map((g) => Object.assign({ boss: true }, g));
   const CT_TIER = ['A'];   // a gate's hidden XP tier for payWin's table (never shown; when end.rewards has none)
@@ -27237,7 +27237,7 @@
   function _ctUnderHtml(u) {
     if (!u) return '';
     const n = (x) => Math.round(x).toLocaleString('en-US');
-    return '<div class="ct-warn' + (u.far ? ' far' : '') + '" role="note"><b>' + (u.far ? 'TOO STRONG FOR YOU' : 'BELOW RECOMMENDED') + '</b>' +
+    return '<div class="ct-warn' + (u.far ? ' far' : '') + '" role="note"><b>' + (u.far ? 'Too strong for you' : 'Below recommended') + '</b>' +
       '<span>Your power is ' + n(u.pwr) + '. ' + (u.far ? 'Pairs this far under ' + n(u.rec) + ' almost never win.' : 'Under ' + n(u.rec) + ', most pairs lose without Full Restore and Full Revival.') + '</span></div>';
   }
   // the build sent to the room, with the packed bag (coop-core cleans it again: 5 slots, one revive item, one Full Restore)
@@ -27301,7 +27301,7 @@
     }).join('');
     _arSet(_ctShell(
       '<section class="ct-sec ct-store">' +
-        '<div class="tw-hl"><span class="hf">STORE</span> · SUPPLIES</div>' +
+        '<div class="tw-hl"><span class="hf">Store</span> · Supplies</div>' +
         '<div class="ct-bal">' + _CT_SOUL + '<b>' + bal.toLocaleString('en-US') + '</b></div>' +
         '<div class="ct-slist">' + rows + '</div>' +
       '</section>' +
@@ -27353,12 +27353,12 @@
     const short = bal < toll, under = _ctUnder(f);
     _arSet(_ctShell(
       '<section class="ct-sec ct-pack">' +
-        '<div class="tw-hl"><span class="hf">GATE ' + f + '</span> · ' + esc(fl.name.toUpperCase()) + '</div>' +
+        '<div class="tw-hl"><span class="hf">Gate ' + f + '</span> · ' + esc(fl.name) + '</div>' +
         (_ct.packMode === 'guest' && _ct.packInv && _ct.packExp   // W1456 — whose invite, and how long it stays open
           ? '<p class="ct-hostw">' + esc(_ctInvFrom(_ct.packInv)) + ' is waiting · <span id="ct-pleft">' + _ctPackLeftTime() + '</span></p>' : '') +
         '<div class="ct-slots">' + slots + '</div>' +
         (tiles ? '<div class="ct-tiles">' + tiles + '</div>' : '<div class="ct-note">No supplies yet.</div>') +
-        '<button class="ct-tostore" type="button" data-ct="store" data-from="pack">SHOP SUPPLIES ' + TW_I.chevR + '</button>' +
+        '<button class="ct-tostore" type="button" data-ct="store" data-from="pack">Shop supplies ' + TW_I.chevR + '</button>' +
         '<ul class="ct-risk">' +
           (under ? '<li class="pw"><b>Your power is ' + Math.round(under.pwr).toLocaleString('en-US') + '</b>, ' + (under.far ? 'far under' : 'under') + ' the ' + Math.round(under.rec).toLocaleString('en-US') + ' this boss is built for.' + (under.far ? ' Pairs that far under almost never win.' : '') + '</li>' : '') +   // W1452
           '<li><b>Toll: ' + toll.toLocaleString('en-US') + ' souls</b>, spent win or lose.</li>' +
@@ -27366,7 +27366,7 @@
           '<li>Win and unused items come home.</li>' +
         '</ul>' +
         (short ? '<div class="ct-err">You need ' + toll.toLocaleString('en-US') + ' souls for the toll.</div>' : '') +
-        '<button class="tw-fight' + (short ? ' locked' : '') + '" type="button" data-ct="enter"' + (short ? ' aria-disabled="true"' : '') + '>ENTER THE GATE ' + TW_I.play + '</button>' +
+        '<button class="tw-fight' + (short ? ' locked' : '') + '" type="button" data-ct="enter"' + (short ? ' aria-disabled="true"' : '') + '>Enter the gate ' + TW_I.play + '</button>' +
       '</section>' +
       '<button class="ar-ghost" data-ct="packquit" type="button">‹ Back</button>'));
     _ctReady();
@@ -27642,10 +27642,10 @@
     let pwr = 0; try { pwr = _arD(_ascFightPower()); } catch (_) {}
     return '<div class="tw ct-tw" style="' + _twVars('#5eead4') + '">' +
       '<div class="tw-bgfx"></div>' +
-      '<header class="tw-hdr"><div class="tw-r1"><span class="tw-brand">CO-OP GATES</span>' +
-        (o.board ? '<span class="ct-chips"><button class="tw-chip" data-ct="board" type="button">BOARD' + TW_I.chevR + '</button></span>' : '') + '</div>' +
-        (o.stats ? '<div class="tw-r2"><div class="tw-r2l"><div class="tw-power"><span class="tw-lbl">POWER</span><span class="num">' + pwr.toLocaleString('en-US') + '</span></div></div>' +
-          '<div class="tw-lives"><span class="tw-lbl">KILLS</span><div class="row"><span class="inf">' + Math.max(0, _ctMe().clears | 0).toLocaleString('en-US') + '</span></div></div></div>' : '') +
+      '<header class="tw-hdr"><div class="tw-r1"><span class="tw-brand">Co-op Gates</span>' +
+        (o.board ? '<span class="ct-chips"><button class="tw-chip" data-ct="board" type="button"><span class="ct-cap">BOARD</span>' + TW_I.chevR + '</button></span>' : '') + '</div>' +
+        (o.stats ? '<div class="tw-r2"><div class="tw-r2l"><div class="tw-power"><span class="tw-lbl">Power</span><span class="num">' + pwr.toLocaleString('en-US') + '</span></div></div>' +
+          '<div class="tw-lives"><span class="tw-lbl">Kills</span><div class="row"><span class="inf">' + Math.max(0, _ctMe().clears | 0).toLocaleString('en-US') + '</span></div></div></div>' : '') +
       '</header>' +
       '<div class="tw-scroll ct-scroll" id="ct-scroll">' + inner + '</div></div>';
   }
@@ -27661,15 +27661,15 @@
     const fl = _ctFloor(_ct.sel), f = fl.f, cleared = f <= best, rec = _ctRec(f), act = _ctMe().active;
     const art = fl.art.length > 1 ? '<span class="ct-twin">' + fl.art.map((a) => _ctImg(a, 'big')).join('') + '</span>' : _ctImg(fl.art[0], 'big');
     return '<section class="tw-hero' + (fl.boss ? ' boss' : '') + '" id="ct-hero" data-f="' + f + '">' +
-      '<div class="tw-hl"><span class="hf">GATE ' + f + '</span>' + (cleared ? ' · CLEARED' : '') + '</div>' +
+      '<div class="tw-hl"><span class="hf">Gate ' + f + '</span>' + (cleared ? ' · Cleared' : '') + '</div>' +
       '<div class="tw-art">' + art + '</div>' +
       '<h2 class="tw-fname">' + esc(fl.name) + '</h2>' +
       '<span class="tw-style ct-word">' + esc(fl.word) + '</span>' +
       '<div class="tw-read"><p>' + esc(fl.twist) + '</p>' + (rec ? '<span class="pct">REC ' + rec.toLocaleString('en-US') + '</span>' : '') + '</div>' +
       (act && act.code ? '' : _ctUnderHtml(_ctUnder(f))) +   // W1452
       (act && act.code
-        ? '<button class="tw-fight" data-ct="rejoin" type="button">REJOIN THE FIGHT ' + TW_I.play + '</button>'
-        : '<button class="tw-fight" data-ct="invite" type="button">INVITE A FRIEND ' + TW_I.play + '</button>') +
+        ? '<button class="tw-fight" data-ct="rejoin" type="button">Rejoin the fight ' + TW_I.play + '</button>'
+        : '<button class="tw-fight" data-ct="invite" type="button">Invite a friend ' + TW_I.play + '</button>') +
     '</section>';
   }
   // the supply store, in plain sight under the boss (owner 2026-12-03: "make sure the store is well known to the user
@@ -27680,10 +27680,10 @@
     const pics = CT_STORE.map(([id]) => '<span class="ct-spic' + (CT_RARE[id] ? ' rare' : '') + '">' + _ctItemImg(id) +
       (st[id] ? '<span class="n">' + st[id] + '</span>' : '') + '</span>').join('');
     return '<button class="ct-supply" type="button" data-ct="store" data-from="tower">' +
-      '<span class="ct-suphd"><span class="t">SUPPLY STORE</span>' + (seen ? '' : '<span class="ct-new">NEW</span>') +
+      '<span class="ct-suphd"><span class="t">Supply Store</span>' + (seen ? '' : '<span class="ct-new">New</span>') +
         '<span class="ct-supbal">' + _CT_SOUL + bal.toLocaleString('en-US') + '</span></span>' +
       '<span class="ct-spics">' + pics + '</span>' +
-      '<span class="ct-supgo">SHOP SUPPLIES ' + TW_I.chevR + '</span>' +
+      '<span class="ct-supgo">Shop supplies ' + TW_I.chevR + '</span>' +
     '</button>';
   }
   function _ctFloorsHtml() {
@@ -27691,7 +27691,7 @@
     let rows = '';
     for (let f = CT_FLOORS.length; f >= 1; f--) {
       const fl = _ctFloor(f), st = f <= best ? 'cleared' : f === next ? 'next' : 'locked';
-      const tail = st === 'cleared' ? TW_I.re : st === 'next' ? '<span class="tw-fnext">NEXT</span>' : '<span class="tw-flock">' + TW_I.lock + '</span>';
+      const tail = st === 'cleared' ? TW_I.re : st === 'next' ? '<span class="tw-fnext">Next</span>' : '<span class="tw-flock">' + TW_I.lock + '</span>';
       const inner = '<span class="fn' + (fl.boss ? ' ms' : '') + '">' + f + '</span><span class="name">' + esc(fl.name) + '</span><span class="ct-fw">' + esc(fl.word) + '</span>' + tail;
       rows += st === 'locked'
         ? '<div class="tw-floor ct-floor locked" data-f="' + f + '" aria-disabled="true">' + inner + '</div>'
@@ -27778,19 +27778,19 @@
         return '<button class="ct-fr' + (old ? ' off' : '') + '" type="button"' + (old ? ' disabled' : ' data-ct="friend"') + ' data-uid="' + esc(f.user_id) + '" data-alias="' + esc(al) + '">' +
           '<span class="ct-av">' + esc((_ctAlias(al)[0] || '?').toUpperCase()) + (on ? '<i class="ct-on" aria-label="Online"></i>' : '') + '</span>' +
           '<span class="nm">' + esc(_ctAlias(al)) + '</span>' +
-          (old ? '<span class="ct-upd">Needs the update</span>' : (tier ? '<span class="ct-rk">' + esc(tier) + '</span>' : '') + '<span class="go">' + TW_I.chevR + '</span>') + '</button>';
+          (old ? '<span class="ct-upd">Needs the update</span>' : (tier ? '<span class="ct-rk" data-r="' + esc(tier) + '">' + esc(tier) + '</span>' : '') + '<span class="go">' + TW_I.chevR + '</span>') + '</button>';
       };
       const rows = friends.filter(_ctRecent).map((f) => { const old = _ctNeedsUpdate(f); return { f: f, old: old, on: !old && _ctOnline(f) }; });
       const on = rows.filter((r) => r.on), rest = rows.filter((r) => !r.on);
       rest.sort((a, b) => a.old - b.old);
       const head = (t) => '<div class="ct-grp">' + t + '</div>';
       body = !rows.length ? '<div class="ct-note">None of your friends have been on lately.</div>'
-        : (on.length ? head('IN THE APP NOW') + on.map((r) => row(r.f, false, true)).join('') + (rest.length ? head('FRIENDS') : '') : '') +
+        : (on.length ? head('In the app now') + on.map((r) => row(r.f, false, true)).join('') + (rest.length ? head('Friends') : '') : '') +
           rest.map((r) => row(r.f, r.old, false)).join('');
     }
     _arSet(_ctShell(
       '<section class="ct-sec ct-pick">' +
-        '<div class="tw-hl"><span class="hf">GATE ' + fl.f + '</span> · INVITE A FRIEND</div>' +
+        '<div class="tw-hl"><span class="hf">Gate ' + fl.f + '</span> · Invite a friend</div>' +
         (err ? '<div class="ct-err">' + esc(err) + '</div>' : '') +
         '<div class="ct-list">' + body + '</div>' +
       '</section>' +
@@ -27860,13 +27860,13 @@
     const mine = (function () { try { return String(playerName || 'H'); } catch (_) { return 'H'; } })();
     _arSet(_ctShell(
       '<section class="tw-hero ct-lobby' + (fl.boss ? ' boss' : '') + '">' +
-        '<div class="tw-hl"><span class="hf">GATE ' + fl.f + '</span> · LOBBY</div>' +
+        '<div class="tw-hl"><span class="hf">Gate ' + fl.f + '</span> · Lobby</div>' +
         '<div class="tw-art">' + _ctImg(fl.art[0], 'big') + '</div>' +
         '<h2 class="tw-fname">' + esc(fl.name) + '</h2>' +
         '<div class="ct-pairrow"><span class="ct-av">' + esc((mine[0] || 'H').toUpperCase()) + '</span><span class="x">+</span>' +
           '<span class="ct-av wait" id="ct-pav">' + esc((who[0] || '?').toUpperCase()) + '</span></div>' +
         '<div id="ct-lstat">' + _ctLobbyStatHtml() + '</div>' +
-        '<button class="tw-fight locked ct-cancel" data-ct="cancel" type="button">' + (mode === 'joining' ? 'CANCEL' : 'CANCEL INVITE') + '</button>' +
+        '<button class="tw-fight locked ct-cancel" data-ct="cancel" type="button">' + (mode === 'joining' ? 'Cancel' : 'Cancel invite') + '</button>' +
       '</section>'));
     _ctReady();
     if (mode !== 'joining') _ct.tick = setInterval(_ctLobbyTick, 1000);
@@ -27892,7 +27892,7 @@
     if (s.step < 0) return '<p class="ct-wait">' + esc(s.line) + '</p>';
     // the track SENT · SEEN · PACKING: the steps reached, and the next one (a slow pulse) until they are all reached
     const reached = _ct.lobbyMode === 'sending' ? 0 : s.step >= 3 ? 3 : s.step >= 2 ? 2 : 1;
-    const steps = ['SENT', 'SEEN', 'PACKING'].map((t, i) => '<li class="' + (i < reached ? 'done' : i === reached ? 'cur' : '') + '">' + t + '</li>').join('');
+    const steps = ['Sent', 'Seen', 'Packing'].map((t, i) => '<li class="' + (i < reached ? 'done' : i === reached ? 'cur' : '') + '">' + t + '</li>').join('');
     return '<p class="ct-wait" aria-live="polite">' + esc(s.line) + '</p>' +
       '<p class="ct-wsub">' + (s.sub ? esc(s.sub) : '&nbsp;') + '</p>' +   // always there: the screen never jumps
       '<ol class="ct-steps">' + steps + '</ol>' +
@@ -27965,8 +27965,8 @@
     wrap.innerHTML = '<div class="notice-card ct-inv">' +
       '<div class="ct-inv-art">' + _ctImg(fl.art[0]) + '</div>' +
       '<div class="notice-card-title">' + esc(from) + ' invites you</div>' +
-      '<div class="ct-inv-sub">GATE ' + fl.f + ' · ' + esc(fl.name.toUpperCase()) + '</div>' +
-      '<div class="ct-inv-acts"><button type="button" class="ct-inv-join" data-ctinv="join">JOIN</button>' +
+      '<div class="ct-inv-sub">Gate ' + fl.f + ' · ' + esc(fl.name) + '</div>' +
+      '<div class="ct-inv-acts"><button type="button" class="ct-inv-join" data-ctinv="join">Join</button>' +
         '<button type="button" class="ct-inv-later" data-ctinv="later">Not now</button></div></div>';
     document.body.appendChild(wrap);
     requestAnimationFrame(() => requestAnimationFrame(() => { if (wrap.getAttribute('data-closing') !== '1') wrap.classList.add('notice-card-wrap--visible'); }));
@@ -28045,7 +28045,7 @@
     let body;
     if (rows === null) body = (typeof _skelHtml === 'function') ? _skelHtml('rows', 5) : '';
     else if (!rows.length) body = '<div class="ct-note">' + (err ? 'Could not load the board.' : 'No pairs yet.') + '</div>';
-    else body = '<div class="ct-bhd"><span></span><span class="tw-lbl">PAIR</span><span class="tw-lbl">GATE</span><span class="tw-lbl">ROUNDS</span></div>' +
+    else body = '<div class="ct-bhd"><span></span><span class="tw-lbl">Pair</span><span class="tw-lbl">Gate</span><span class="tw-lbl">Rounds</span></div>' +
       rows.slice(0, 50).map((p, i) => {
         const names = Array.isArray(p.aliases) ? p.aliases : Array.isArray(p.names) ? p.names
           : [p.a && typeof p.a === 'object' ? p.a.alias : p.a, p.b && typeof p.b === 'object' ? p.b.alias : p.b];
@@ -28055,7 +28055,7 @@
           '<span class="pr">' + esc(names.filter(Boolean).map(_ctAlias).join(' & ')) + '</span>' +
           '<span class="fl">' + floor + '</span><span class="rd">' + (rd ? rd : '—') + '</span></div>';
       }).join('');
-    _arSet(_ctShell('<section class="ct-sec ct-board"><div class="tw-hl"><span class="hf">BOARD</span> · BEST GATE, FEWEST ROUNDS</div>' + body + '</section>' +
+    _arSet(_ctShell('<section class="ct-sec ct-board"><div class="tw-hl"><span class="hf ct-cap">BOARD</span> · Best gate, fewest rounds</div>' + body + '</section>' +
       '<button class="ar-ghost" data-ct="tower" type="button">‹ Back</button>'));
     _ctReady();
   }
@@ -28328,7 +28328,7 @@
   function _ctHPlateHtml(h, seat, me) {
     const nm = me ? _ctMyName() : _ctAlias((h && (h.name || h.alias)) || (_ct.friend && _ct.friend.alias) || 'Ally');
     return '<div class="ct-hpl ' + (me ? 'me' : 'ally') + '" id="ct-hp-h' + seat + '">' +
-      '<div class="ct-hpn"><span class="who">' + (me ? 'YOU' : 'ALLY') + '</span><span class="nm">' + esc(nm) + '</span><span class="ct-tg">TARGET</span></div>' +
+      '<div class="ct-hpn"><span class="who">' + (me ? 'You' : 'Ally') + '</span><span class="nm">' + esc(nm) + '</span><span class="ct-tg">Target</span></div>' +
       '<div class="ct-bar"><i class="g"></i><i class="f ok"></i></div>' +
       '<div class="ct-hpm"><span class="num"></span><span class="chips"></span></div></div>';
   }
@@ -28351,7 +28351,7 @@
       '<div class="pkb2-band ct-band">' +
         '<div class="ct-hplates">' + _ctHPlateHtml(hs[you], you, true) + _ctHPlateHtml(hs[1 - you], 1 - you, false) + '</div>' +
         '<div class="ct-link" id="ct-link" role="meter" aria-label="Link" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">' +
-          '<span class="ct-ll">LINK</span><span class="ct-segs">' + segs + '</span><span class="ct-lv" id="ct-lv">0</span></div>' +
+          '<span class="ct-ll">Link</span><span class="ct-segs">' + segs + '</span><span class="ct-lv" id="ct-lv">0</span></div>' +
         _ctSurgeHtml(hs[you]) +
       '</div>' +
       '<div class="ct-row2"><span class="ct-partner" id="ct-partner"></span><span class="ct-timer" id="ct-timer"></span></div>' +
@@ -28427,7 +28427,7 @@
     const el = document.getElementById('ct-link'); if (!el) return;
     el.setAttribute('aria-valuenow', String(n));
     el.querySelectorAll('.ct-sg i').forEach((i, k) => { i.style.width = (Math.max(0, Math.min(1, (n - k * 20) / 20)) * 100).toFixed(1) + '%'; });
-    const lv = document.getElementById('ct-lv'); if (lv) lv.textContent = n >= 100 ? 'FULL' : String(n);
+    const lv = document.getElementById('ct-lv'); if (lv) lv.textContent = n >= 100 ? 'Full' : String(n);
     el.classList.toggle('full', n >= 100);
     if (pop) { el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); }
   }
@@ -28435,13 +28435,13 @@
   function _ctSurgeHtml(h) {
     let sg = ''; for (let i = 0; i < 5; i++) sg += '<span class="seg"><i></i></span>';
     return '<button type="button" class="pkb2-surge ct-surge lock" id="ct-surge" aria-label="Surge 0%">' +
-      '<span class="sl">SURGE</span><span class="segs">' + sg + '</span><span class="sv">0%</span>' +
+      '<span class="sl">Surge</span><span class="segs">' + sg + '</span><span class="sv">0%</span>' +
       '<span class="bolts" aria-hidden="true"><svg viewBox="0 0 300 44" preserveAspectRatio="none">' +
         '<path class="b1" d="M0 22 L26 13 L44 29 L68 9 L92 31 L116 15 L140 27 L164 7 L190 31 L214 13 L238 27 L262 11 L300 21"/>' +
         '<path class="b2" d="M0 27 L22 33 L48 17 L74 35 L98 19 L124 37 L150 17 L178 33 L202 15 L228 35 L254 19 L300 29"/>' +
         '<path class="b3" d="M0 16 L30 24 L52 8 L80 22 L104 6 L130 24 L156 10 L184 26 L208 8 L236 22 L260 6 L300 14"/></svg></span>' +
-      '<span class="ult"><span class="ulx"><span class="k">SURGE READY</span><span class="n">' + esc((h && h.ult) || '') + '</span></span>' +
-        '<span class="go"><svg width="11" height="13" viewBox="0 0 11 13" aria-hidden="true"><path d="M6.6 0.6 1.2 7.4h3.6L3.9 12.4l5.9-7.3H6.1Z" fill="currentColor"/></svg>UNLEASH</span></span>' +
+      '<span class="ult"><span class="ulx"><span class="k">Surge ready</span><span class="n">' + esc((h && h.ult) || '') + '</span></span>' +
+        '<span class="go"><svg width="11" height="13" viewBox="0 0 11 13" aria-hidden="true"><path d="M6.6 0.6 1.2 7.4h3.6L3.9 12.4l5.9-7.3H6.1Z" fill="currentColor"/></svg>Unleash</span></span>' +
       '<span class="shine" aria-hidden="true"></span></button>';
   }
   function _ctSurgePaint() {
@@ -28491,7 +28491,7 @@
       const left = fo.kind === 'spawn' ? 15 : lo + (mi + 0.5) * ((100 - lo) / n);
       const word = it.stunned ? 'STAGGERED' : String(it.badge || 'STRIKE').toUpperCase(), b = CT_BADGE[word] || CT_BADGE.STRIKE;
       const seat = _ctTgtSeat(it.target);
-      const tg = it.stunned || seat === null ? '' : seat === 'both' ? 'BOTH' : seat === _ctYou() ? 'YOU' : _ctHName(seat).toUpperCase();
+      const tg = it.stunned || seat === null ? '' : seat === 'both' ? 'Both' : seat === _ctYou() ? 'You' : _ctHName(seat);
       h += '<div class="pkb2-intent ct-intent ' + b[0] + ' pop" style="left:' + left.toFixed(1) + '%" data-x="' + left.toFixed(1) + '" role="img" aria-label="' + esc(word + (it.name ? ' ' + it.name : '') + (tg ? ' on ' + tg : '')) + '">' +
         _pkb2Svg(b[1]) + '<span>' + esc(word) + '</span>' + (tg ? '<b class="ct-it">→ ' + esc(tg) + '</b>' : '') + '</div>';
     });
@@ -28592,7 +28592,7 @@
   }
   function _ctRoundPaint(v) {
     const el = document.getElementById('ct-rd');
-    if (el) el.textContent = 'GATE ' + _ctFloor(v.floor).f + ' · ROUND ' + Math.max(1, v.round | 0);
+    if (el) el.textContent = 'Gate ' + _ctFloor(v.floor).f + ' · Round ' + Math.max(1, v.round | 0);
   }
   function _ctTimerStart(v) {
     _ctTimerStop();
@@ -28703,7 +28703,7 @@
       const act = special === 'bag' ? ' data-ct="bag"' : ' data-ct="mv" data-mv="' + esc(mv.id) + '"';
       return '<button type="button" class="ar-bmove ' + kind + (special ? (wide ? ' ct-wide' : '') + ' ct-m' + special : '') + (sel ? ' sel' : '') + (onCd ? ' cd' : '') + (mv.off ? ' ct-off' : '') + (read ? ' best brace' : '') + '"' +
         ' style="--acc:' + A.acc + ';--rgb:' + A.rgb + '"' + (off ? ' disabled' : act) + '>' +
-        '<span class="top"><span class="ic">' + icon + '</span><span class="tx"><span class="nm">' + esc(name) + '</span>' + (tag || '<span class="desc">' + esc(desc) + '</span>') + '</span></span></button>';   // the read (or the rest) sits under the name
+        '<span class="top"><span class="ic' + (onCd || (special && special !== 'link' && special !== 'ult') ? '' : ' g-' + (special === 'link' ? 'burst' : special === 'ult' ? 'magic' : _arMoveArt(lib ? Object.assign({ id: mv.id }, lib) : mv))) + '">' + icon + '</span><span class="tx"><span class="nm">' + esc(name) + '</span>' + (tag || '<span class="desc">' + esc(desc) + '</span>') + '</span></span></button>';   // the read (or the rest) sits under the name
     };
     const exeCard = (mv) => {
       const lib = ARENA_MOVE_LIB[mv.id] || {}, x = lib.exe, cd = left(mv.id), onCd = cd > 0;
@@ -28715,7 +28715,7 @@
       return '<button type="button" class="ar-bmove atk exe' + (lit ? ' exe-ready' : '') + (onCd ? ' cd' : '') + (sel ? ' sel' : '') + (read ? ' best read' : '') + '"' +
         ' style="--acc:' + A.acc + ';--rgb:' + A.rgb + '"' + (onCd ? ' disabled' : ' data-ct="mv" data-mv="' + esc(mv.id) + '"') + '>' +
         '<span class="embers" aria-hidden="true">' + emb + '</span>' +
-        '<span class="ic">' + (onCd ? '<span class="cdn">' + cd + '</span>' : _arGlyph(lib.gl || 'sword', lit ? '#ffd574' : '#fda4af', 15)) + '</span>' +
+        '<span class="ic ct-exi">' + (onCd ? '<span class="cdn">' + cd + '</span>' : _arGlyph(lib.gl || 'sword', lit ? '#ffd574' : '#fda4af', 15)) + '</span>' +
         '<span class="tx"><span class="nm">' + esc(mv.name || lib.name || mv.id) + '</span>' + (read ? '<span class="tag brace">' + read + '</span>' : '<span class="desc">' + esc(lib.desc || '') + '</span>') + '</span>' +
         '<span class="stat"><span class="lab">PWR</span><span class="val">' + Math.round((lib.power || 0) * 100) + ' ×' + x.mult + '</span>' +
           '<span class="c">' + (onCd ? cd + (cd === 1 ? ' TURN' : ' TURNS') : lit ? 'IGNITED' : '≤' + Math.round(x.thr * 100) + '%') + '</span></span></button>';
@@ -28723,7 +28723,7 @@
     let tg = '';
     if ((_ct.bagOpen && bag.length && items.some(healsAlly)) || (pickMv && isItem(pickMv) && healsAlly(pickMv))) {   // a heal: on you or your ally
       const onAlly = _ct.healOn != null && String(_ct.healOn) === allyId;
-      tg = '<div class="ct-tgts ct-useon" role="group" aria-label="Use on"><span class="ct-tgl">USE ON</span>' +
+      tg = '<div class="ct-tgts ct-useon" role="group" aria-label="Use on"><span class="ct-tgl">Use on</span>' +
         '<button type="button" class="ct-tgtb' + (onAlly ? '' : ' on') + '" data-ct="healon" data-id="me"' + (busy ? ' disabled' : '') + '>You</button>' +
         '<button type="button" class="ct-tgtb' + (onAlly ? ' on' : '') + '" data-ct="healon" data-id="' + allyId + '"' + (busy ? ' disabled' : '') + '>' + esc(ally) + '</button></div>';
     } else if (live.length > 1) {
@@ -28743,7 +28743,7 @@
       grid = plain.map((m) => card(m)).join('') + exes.map(exeCard).join('') + (trio ? '<div class="ct-trio">' + trio + '</div>' : '') + (link ? card(link, 'link') : '');
     }
     box.innerHTML = tg + '<div class="ar-bmoves ct-grid' + (busy ? ' lock' : '') + (_ct.bagOpen && bag.length ? ' ct-bagopen' : '') + '">' + grid + '</div>' +
-      '<button type="button" class="ct-lock' + (_ct.locked ? ' done' : '') + '" data-ct="lock"' + (lockOff ? ' disabled' : '') + '>' + (_ct.locked ? 'LOCKED' : 'LOCK') + '</button>';
+      '<button type="button" class="ct-lock' + (_ct.locked ? ' done' : '') + '" data-ct="lock"' + (lockOff ? ' disabled' : '') + '>' + (_ct.locked ? 'Locked' : 'Lock') + '</button>';
   }
   function _ctPick(id) {
     const v = _ct.view;
@@ -29288,18 +29288,18 @@
   function _ctLootDesc(x) {
     if (x.kind === 'helm' || x.kind === 'relic') {
       const c = CARDS[x.id] || {};
-      return { cls: x.kind === 'helm' ? 'mythic' : 'ultra', name: c.name || x.id, tag: x.kind === 'helm' ? 'MYTHIC' : 'S · ULTRA RARE',
+      return { cls: x.kind === 'helm' ? 'mythic' : 'ultra', name: c.name || x.id, tag: x.kind === 'helm' ? 'Mythic' : 'S · Ultra Rare',
         img: '<img src="' + esc(c.art_path || '') + '" alt="" loading="lazy" decoding="async">' };
     }
-    if (x.kind === 'shadow') return { cls: 'shadow', name: 'Shadow of ' + SHADOW_GATE[x.id].name, tag: 'MYTHIC SHADOW · +' + SHADOW_GATE[x.id].pct + '%',
+    if (x.kind === 'shadow') return { cls: 'shadow', name: 'Shadow of ' + SHADOW_GATE[x.id].name, tag: 'Mythic shadow · +' + SHADOW_GATE[x.id].pct + '%',
       img: '<img class="ct-shimg" src="' + esc(SHADOW_GATE[x.id].art) + '" alt="" loading="lazy" decoding="async">' };
     const b = _cardBgById(x.id) || {};
-    return { cls: 'bg', name: b.name || x.id, tag: 'CARD BACKGROUND', img: '<img class="ct-bgimg" src="' + esc(_cardBgArt(x.id)) + '" alt="" loading="lazy" decoding="async">' };
+    return { cls: 'bg', name: b.name || x.id, tag: 'Card background', img: '<img class="ct-bgimg" src="' + esc(_cardBgArt(x.id)) + '" alt="" loading="lazy" decoding="async">' };
   }
   function _ctLootHtml(g) {
     const chips = (g.loot || []).map((x) => { const d = _ctLootDesc(x); return '<div class="ct-drop ' + d.cls + '"><span class="pic">' + d.img + '</span><span class="txt"><span class="nm">' + esc(d.name) + '</span><span class="k">' + d.tag + '</span></span></div>'; });
-    if (g.title) chips.push('<div class="ct-drop title"><span class="pic ttl"><span class="gem' + _titleGemCls(g.title.id) + '"></span></span><span class="txt"><span class="nm">' + esc(g.title.name) + '</span><span class="k">TITLE EARNED</span></span></div>');
-    return '<div class="ct-drops"><div class="ct-drops-hd"><span class="tw-lbl">DROPS</span>' + (g.kills > 0 ? '<span class="ct-kc">KILL ' + g.kills.toLocaleString('en-US') + '</span>' : '') + '</div>' +
+    if (g.title) chips.push('<div class="ct-drop title"><span class="pic ttl"><span class="gem' + _titleGemCls(g.title.id) + '"></span></span><span class="txt"><span class="nm">' + esc(g.title.name) + '</span><span class="k">Title earned</span></span></div>');
+    return '<div class="ct-drops"><div class="ct-drops-hd"><span class="tw-lbl">Drops</span>' + (g.kills > 0 ? '<span class="ct-kc">Kill ' + g.kills.toLocaleString('en-US') + '</span>' : '') + '</div>' +
       (chips.length ? '<div class="ct-droplist">' + chips.join('') + '</div>' : '<p class="ct-nodrop">No drop this kill.</p>') + '</div>';
   }
   // The drop table under the boss (what every kill can give; the once-ever ones read OWNED when you have them).
@@ -29311,12 +29311,12 @@
     const hasTitle = kills >= L.title || !!(t && _titleFound(t.id));   // W1559
     let hasShadow = own.indexOf('shadow') !== -1; try { const s = _shLoad(); hasShadow = hasShadow || !!s.extracted[CT_SHADOW]; } catch (_) {}
     return '<section class="ct-dt" id="ct-dt">' +
-      '<div class="ct-dt-hd"><span class="t">DROPS</span><span class="s">' + _CT_SOUL + L.souls.toLocaleString('en-US') + ' EVERY KILL</span></div>' +
-      row('mythic', img(helm.art_path || ''), esc(helm.name || 'Helm'), hasHelm ? 'OWNED' : '1 in ' + L.helm, hasHelm) +
-      row('shadow', img(SHADOW_GATE[CT_SHADOW].art, 'ct-shimg'), 'His shadow · +' + SHADOW_GATE[CT_SHADOW].pct + '%', hasShadow ? 'OWNED' : '1 in ' + L.shadow, hasShadow) +
+      '<div class="ct-dt-hd"><span class="t">Drops</span><span class="s">' + _CT_SOUL + L.souls.toLocaleString('en-US') + ' every kill</span></div>' +
+      row('mythic', img(helm.art_path || ''), esc(helm.name || 'Helm'), hasHelm ? 'Owned' : '1 in ' + L.helm, hasHelm) +
+      row('shadow', img(SHADOW_GATE[CT_SHADOW].art, 'ct-shimg'), 'His shadow · +' + SHADOW_GATE[CT_SHADOW].pct + '%', hasShadow ? 'Owned' : '1 in ' + L.shadow, hasShadow) +
       row('ultra', img(relic.art_path || '') + '<span class="x">' + L.relics.length + '</span>', 'An S relic', '1 in ' + L.relic, false) +
-      row('bg', img(_cardBgArt(CT_BG), 'ct-bgimg'), 'His card background', own.indexOf('bg') !== -1 ? 'OWNED' : '1 in ' + L.bg, own.indexOf('bg') !== -1) +
-      (t ? row('title', '<span class="gem' + _titleGemCls(t.id) + '"></span>', 'Title: ' + esc(t.name), hasTitle ? 'EARNED' : kills.toLocaleString('en-US') + ' / ' + L.title + ' KILLS', hasTitle) : '') +
+      row('bg', img(_cardBgArt(CT_BG), 'ct-bgimg'), 'His card background', own.indexOf('bg') !== -1 ? 'Owned' : '1 in ' + L.bg, own.indexOf('bg') !== -1) +
+      (t ? row('title', '<span class="gem' + _titleGemCls(t.id) + '"></span>', 'Title: ' + esc(t.name), hasTitle ? 'Earned' : kills.toLocaleString('en-US') + ' / ' + L.title + ' kills', hasTitle) : '') +
     '</section>';
   }
   function _ctBond(end) {
@@ -29345,18 +29345,18 @@
     const art = fl.art.length > 1 ? '<span class="ct-twin">' + fl.art.map((a) => _ctImg(a, 'big')).join('') + '</span>' : _ctImg(fl.art[0], 'big');
     _arSet(_ctShell(
       '<section class="tw-hero ct-res ' + (won ? 'won' : 'lost') + (fl.boss ? ' boss' : '') + '" id="ct-res">' +
-        '<div class="tw-hl"><span class="hf">GATE ' + fl.f + '</span> · ' + (won ? 'BOSS SLAIN' : 'DEFEAT') + '</div>' +
+        '<div class="tw-hl"><span class="hf">Gate ' + fl.f + '</span> · ' + (won ? 'Boss slain' : 'Defeat') + '</div>' +
         '<div class="tw-art">' + art + '</div>' +
         '<h2 class="tw-fname">' + (won ? esc(fl.name) + ' is broken' : 'The gate holds') + '</h2>' +
         '<div class="ct-pair">' + esc(me) + ' &amp; ' + esc(ally) + '</div>' +
         '<div class="ct-grid4">' +
-          cell('ROUNDS', rounds ? String(rounds) : '—') +
-          cell('BOND', bond ? String(bond.level) : '—', '', bond && bond.gained > 0 ? '+' + bond.gained : '') +
-          cell('SOULS', g.souls > 0 ? '+' + g.souls.toLocaleString('en-US') : '—', g.souls > 0 ? 'gold' : '') +
+          cell('Rounds', rounds ? String(rounds) : '—') +
+          cell('Bond', bond ? String(bond.level) : '—', '', bond && bond.gained > 0 ? '+' + bond.gained : '') +
+          cell('Souls', g.souls > 0 ? '+' + g.souls.toLocaleString('en-US') : '—', g.souls > 0 ? 'gold' : '') +
         '</div>' +
         (won ? _ctLootHtml(g) : '') +   // W1435
         (bagEnd && bagEnd.left.length ? '<p class="ct-bagline' + (bagEnd.won ? '' : ' lost') + '">' + (bagEnd.won ? 'Home with you: ' : 'Lost in the gate: ') + _ctBagWords(bagEnd.left) + '</p>' : '') +
-        '<button class="tw-fight" data-ct="tower" type="button">CONTINUE ' + TW_I.play + '</button>' +
+        '<button class="tw-fight" data-ct="tower" type="button">Continue ' + TW_I.play + '</button>' +
       '</section>'));
     _ctReady();
   }
@@ -40140,7 +40140,7 @@
     '4.0.12': {
       subtitle: 'A new look.',
       items: [
-        { emoji: '', title: 'A new look', description: "Status, Hunts, Co-op, Team Battles and Your Hunts are redrawn in carved metal and stone. Your rank stays at the top, and the tabs are now at the bottom." },
+        { emoji: '', title: 'A new look', description: "The game is redrawn in carved metal and stone. Your rank stays at the top, and the tabs are now at the bottom." },
         { emoji: '', title: '8K Streak', description: "From January 1, reach 8,000 steps every day and open the app before midnight to save it. Miss one day and the streak ends, but its row stays on the board, crossed out." },   // W1632, W1635
         { emoji: '', title: 'Boots of the Sixty-Day March', description: "Walk 8,000 steps a day for 60 days in a row and earn a Mega-Rare pair of boots. Nobody can buy them." },   // W1634
         { emoji: '', title: 'Your daily goal', description: "Pick your number of steps in Today’s Briefing or the Ledger. It stands on your Steps line as a flag, and reaching it pays 10 XP on top of the day's 100." },
@@ -45987,7 +45987,7 @@
       xpAll += m.xp;
       if (m.xp) parts.push('+' + m.xp + ' XP');
       if (m.souls) parts.push('+' + m.souls.toLocaleString('en-US') + ' souls');
-      try { achQueue.push({ label: 'DAY STREAK', icon: '', name: n + ' days', pts: 0, desc: parts.join(' · ') }); } catch (_) {}
+      try { achQueue.push({ label: 'Day streak', icon: '', name: n + ' days', pts: 0, desc: parts.join(' · ') }); } catch (_) {}
     });
     if (xpAll > 0) _dayStreakXpPay(xpAll);
     return s;
@@ -47025,7 +47025,7 @@
     const ov = document.createElement('div');
     ov.className = 'ack-overlay';
     ov.innerHTML = '<div class="ack-line" aria-live="polite"></div>';
-    ov.querySelector('.ack-line').textContent = label || 'YOU HAVE BEEN ACKNOWLEDGED.';   // whole line, at once
+    ov.querySelector('.ack-line').textContent = label || 'You have been acknowledged.';   // whole line, at once
     document.body.appendChild(ov);
     try { _hapticTick('MEDIUM'); } catch (_) {}
     ov.addEventListener('click', finish);   // tap = finish early
@@ -47033,7 +47033,7 @@
     setTimeout(finish, 3000);               // hard failsafe — the queue must never stall
   }
   // W855 QA — preview the seizure without a real rank-up.
-  try { window.__ackPreview = function (label) { _ackPrelude(label || 'YOU HAVE BEEN ACKNOWLEDGED.', function () {}); }; } catch (_) {}
+  try { window.__ackPreview = function (label) { _ackPrelude(label || 'You have been acknowledged.', function () {}); }; } catch (_) {}
 
   // W941 — THE ONE RANK-UP SCREEN. A crossing used to fire four things in a
   // row: this screen, a First Awakened coach card (three typed lines, three
@@ -47057,12 +47057,12 @@
   function _rankRive(screen, badgeEl, rank, fromId, fx) {
     try { if (_rankRiveH) _rankRiveH.stop(); } catch (_) {}
     let landed = false;
-    const land = function () { if (landed) return; landed = true; try { playSfx('rank_fanfare'); } catch (_) {} try { _hapticTick('HEAVY'); } catch (_) {} };
-    const back = function () { badgeEl.textContent = rank.id; badgeEl.classList.remove('rr-letter-off'); };
-    badgeEl.textContent = fromId;
+    const land = function () { if (landed) return; landed = true; badgeEl.setAttribute('data-r', rank.id); try { playSfx('rank_fanfare'); } catch (_) {} try { _hapticTick('HEAVY'); } catch (_) {} };
+    const back = function () { badgeEl.textContent = rank.id; badgeEl.setAttribute('data-r', rank.id); badgeEl.classList.remove('rr-letter-off'); };
+    badgeEl.textContent = fromId; badgeEl.setAttribute('data-r', fromId);
     const h = RewardRive.playRank({
       host: screen, letter: badgeEl, from: fromId, to: rank.id, division: 0, marks: true,
-      fromColor: _rankHex(fromId), toColor: fx.color, notBefore: 900,   // after the badge's own slam (0.35 s + 0.5 s)
+      fromColor: '#ffffff', toColor: '#ffffff', notBefore: 900,   // after the badge's own slam (0.35 s + 0.5 s)
       onReady: function () { badgeEl.classList.add('rr-letter-off'); },
       onImpact: land,
       onSettled: function () { if (_rankRiveH === h) _rankRiveH = null; back(); },
@@ -47084,7 +47084,7 @@
     // the fireworks below. Guarded so the recursive re-entry skips it.
     if (!showRankUpScreen._ackDone) {
       showRankUpScreen._ackDone = true;
-      _ackPrelude(isPrestige ? 'THE SYSTEM BOWS. PRESTIGE ' + prestigeLevel + '.' : 'YOU HAVE BEEN ACKNOWLEDGED.', function () {
+      _ackPrelude(isPrestige ? 'THE SYSTEM BOWS. PRESTIGE ' + prestigeLevel + '.' : 'You have been acknowledged.', function () {
         try { showRankUpScreen(rank, prestigeLevel, ctx); } finally { showRankUpScreen._ackDone = false; }
       });
       return;
@@ -47103,24 +47103,24 @@
     // Reset, set color vars, apply rank class
     screen.className = 'rankup-screen ' + fx.cls;
     screen.style.setProperty('--ru-color', fx.color);
-    screen.style.setProperty('--ru-glow',  fx.glow);
+    screen.style.setProperty('--ru-glow',  fx.glow); screen.style.setProperty('--ru-tint', _divRgba(fx.color, 0.26));
 
     // Badge
     const badgeEl = document.getElementById('rankup-badge');
     badgeEl.textContent = rank.id;
-    badgeEl.classList.remove('rr-letter-off');
+    badgeEl.classList.remove('rr-letter-off'); badgeEl.setAttribute('data-r', isPrestige ? 'S+' : rank.id);
     if (_rrRank) { try { _rankRive(screen, badgeEl, rank, isPrestige ? 'S+' : (ctx.oldRankId || _rankBefore(rank.id)), fx); } catch (_) {} }
 
     // Top label
     const topLabel = document.getElementById('rankup-top-label');
     if (isPrestige) {
-      topLabel.textContent = '✦ PRESTIGE';
+      topLabel.textContent = 'Prestige';
       topLabel.classList.add('ru-awakened');
     } else if (rank.id === 'S+') {
-      topLabel.textContent = 'THE AWAKENED ONE';
+      topLabel.textContent = 'The Awakened One';
       topLabel.classList.add('ru-awakened');
     } else {
-      topLabel.textContent = 'RANK UP';
+      topLabel.textContent = 'Rank Up';
       topLabel.classList.remove('ru-awakened');
     }
 
@@ -47135,17 +47135,17 @@
       const prevId  = ctx.oldRankId || _prevRankId(rank.id);
       const classChanged = getClass(rank.id) !== getClass(prevId);
       if (isPrestige)        { classEl.textContent = prestigeStars(prestigeLevel); classEl.classList.remove('hidden'); }
-      else if (classChanged) { classEl.textContent = 'CLASS UNLOCKED: ' + getClass(rank.id); classEl.classList.remove('hidden'); }
+      else if (classChanged) { classEl.textContent = 'New class: ' + getClass(rank.id); classEl.classList.remove('hidden'); }
       else                   { classEl.textContent = ''; classEl.classList.add('hidden'); }
     }
-    document.getElementById('rankup-xp-line').textContent     = totalPoints.toLocaleString() + ' Total XP';
-    document.getElementById('rankup-days-line').textContent   = daysActive + ' Days Active';
+    document.getElementById('rankup-xp-line').innerHTML = '<b>' + totalPoints.toLocaleString() + '</b><span>total XP</span>';
+    document.getElementById('rankup-days-line').innerHTML = '<b>' + daysActive.toLocaleString() + '</b><span>' + (daysActive === 1 ? 'day active' : 'days active') + '</span>';
     // W941 — the First Awakened's gift and his line, on this screen.
     {
       const soulsEl = document.getElementById('rankup-souls-line');
       const gifted  = (!isPrestige && ctx.gifted > 0) ? ctx.gifted : 0;
       if (soulsEl) {
-        soulsEl.textContent = gifted ? ('+' + gifted.toLocaleString() + ' SOULS \u00b7 THE FIRST AWAKENED\u2019S GIFT') : '';
+        soulsEl.innerHTML = gifted ? ('<b>+' + gifted.toLocaleString() + '</b> <span>souls, a gift from the First Awakened</span>') : '';
         soulsEl.classList.toggle('hidden', !gifted);
       }
       const faWrap = document.getElementById('rankup-fa');
@@ -47661,7 +47661,7 @@
     // the attribute); ad-hoc pushes (stat bonus, weekend warrior) fall back
     // to the neutral look via 'general'.
     try { popup.setAttribute('data-ach-cat', ach.category || 'general'); } catch (_) {}
-    document.querySelector('.ach-popup-label').textContent = ach.label || 'ACHIEVEMENT UNLOCKED';
+    document.querySelector('.ach-popup-label').textContent = ach.label || 'Achievement unlocked';
     // Use innerHTML + streakify so 🔥-keyed achievements ("Streak Hunter",
     // "Compound Month") render the custom flame icon. Other achievement
     // emojis pass through escaped via streakify.
@@ -54034,7 +54034,7 @@
   const _DIV_NUM = ['III', 'II', 'I'];
   const _DIV_SEEN_KEY = 'hb_rank_div_seen_v1';
   const _DIV_LAST_KEY = 'hb_rank_div_last_v1';
-  const _DIV_WORD = ['', 'ONE', 'TWO', 'THREE'];
+  const _DIV_WORD = ['', 'One', 'Two', 'Three'];
 
   function _divSeen(key) {
     try { const a = JSON.parse(localStorage.getItem(_DIV_SEEN_KEY) || '[]'); return Array.isArray(a) && a.indexOf(key) >= 0; } catch (_) { return false; }
@@ -54104,7 +54104,7 @@
 
     // Resting state: before the crossing. n-1 marks lit, the numeral still
     // carrying the stroke this crossing is about to take off it.
-    el.L.textContent = tier;
+    el.L.textContent = tier; el.L.setAttribute('data-r', tier);
     strokes(3 - (n - 1));
     el.marks.forEach((m, i) => { m.classList.toggle('lit', i < (n - 1)); m.style.transform = 'none'; m.style.opacity = 1; });
     el.hairFill.style.transform = 'scaleX(.82)';
@@ -54112,11 +54112,11 @@
     el.sub.style.opacity = 0; el.fact.style.opacity = 0; el.tapc.style.opacity = 0;
     el.flash.style.opacity = 0;
     const rem = 3 - n;
-    el.sub.textContent = _DIV_WORD[rem] + ' MARK' + (rem === 1 ? '' : 'S') + ' TO ' + nextLetter;
+    el.sub.textContent = _DIV_WORD[rem] + ' mark' + (rem === 1 ? '' : 's') + ' to ' + nextLetter;
     const days = _divDaysSinceLast();
     const xpSpan = Math.max(0, Math.round(Number(opts.divisionXp) || 0));
     el.fact.textContent = (xpSpan ? xpSpan.toLocaleString() + ' XP' : '') +
-      (xpSpan && days ? ' \u00b7 ' : '') + (days ? days + (days === 1 ? ' DAY' : ' DAYS') : '');
+      (xpSpan && days ? ' \u00b7 ' : '') + (days ? days + (days === 1 ? ' day' : ' days') : '');
     killFx();
 
     scr.classList.remove('hidden');
@@ -54127,7 +54127,7 @@
     if (!reduced && window.RewardRive && RewardRive.rankOn()) {
       try {
         rrDiv = RewardRive.playRank({
-          host: scr, letter: el.L, from: tier, to: tier, division: n, marks: false, fromColor: hex, toColor: hex, notBefore: 700,
+          host: scr, letter: el.L, from: tier, to: tier, division: n, marks: false, fromColor: '#ffffff', toColor: '#ffffff', notBefore: 700,
           onReady: function () { el.L.style.opacity = '0'; },
           onImpact: function () { try { _hapticTick('HEAVY'); } catch (_) {} },
           onSettled: function () { el.L.style.opacity = ''; },
@@ -60791,445 +60791,70 @@
     ctx.closePath();
   }
 
-  // Main renderer. Returns the canvas after every load completes.
+  // W1651 — the Hunter Report in the forge look (approved 2026-12-27): carved frame, the hunter on their own card
+  // background (the burning tower without one), rank crest, four plates. Same facts as before, in the hunter's language.
+  function _hrNine(ctx, im, sy, sx, X, Y, w, h, by, bx, fill) {   // a frame picture stretched as CSS border-image does
+    const iw = im.naturalWidth, ih = im.naturalHeight, a = [0, sx, iw - sx, iw], b = [0, sy, ih - sy, ih], c = [X, X + bx, X + w - bx, X + w], d = [Y, Y + by, Y + h - by, Y + h];
+    for (let p = 0; p < 3; p++) for (let q = 0; q < 3; q++) {
+      if (p === 1 && q === 1 && !fill) continue;
+      ctx.drawImage(im, a[p], b[q], a[p + 1] - a[p], b[q + 1] - b[q], c[p], d[q], c[p + 1] - c[p], d[q + 1] - d[q]);
+    }
+  }
   async function _hrRenderCanvas(data, opts) {
     opts = opts || {};
-    const W = 1200, H = 1500;
-    const DPR = 2;
-    await _hrLoadFonts();
-    // Preload class avatar (fall back to avatar-base.png on miss)
-    const avatarImg = new Image();
-    avatarImg.crossOrigin = 'anonymous';
-    let avatarLoaded = false;
-    try {
-      avatarImg.src = data.classAsset || 'avatar-base.png';
-      await avatarImg.decode();
-      avatarLoaded = true;
-    } catch (_) {
-      try {
-        avatarImg.src = 'avatar-base.png';
-        await avatarImg.decode();
-        avatarLoaded = true;
-      } catch (_) { avatarLoaded = false; }
-    }
-
-    // W716 — the equipped card background paints behind the Hunter Report, so the
-    // status symbol travels onto the shareable card (matches the board rows + profile
-    // card). "Basic" keeps the plain navy (W1098: no member gate any more).
-    // Awaited like the avatar so the draw below has the bitmap ready.
-    let hrBgImg = null;
-    try {
-      const _cbId = (typeof _cardBgEquipped === 'function') ? _cardBgEquipped() : '';   // W1098 — free for everyone
-      const _cbArt = (_cbId && typeof _cardBgArt === 'function') ? _cardBgArt(_cbId) : '';
-      if (_cbArt) {
-        const _bi = new Image();
-        _bi.crossOrigin = 'anonymous';
-        _bi.src = _cbArt;
-        await _bi.decode();
-        if (_bi.width) hrBgImg = _bi;
-      }
-    } catch (_) { hrBgImg = null; }
-
+    const W = 1200, H = 1500, DPR = 2, F = 'assets/forge/', C = 'Cinzel, Georgia, serif', S = '"Sofia Sans", -apple-system, system-ui, sans-serif';
+    const load = async function (src) {
+      if (!src) return null;
+      try { const i = new Image(); i.crossOrigin = 'anonymous'; i.src = src; await i.decode(); return i.naturalWidth ? i : null; } catch (_) { return null; }
+    };
+    if (document.fonts && document.fonts.load) await Promise.all(['700 80px Cinzel', '700 80px "Sofia Sans"', '500 40px "Sofia Sans"', 'italic 500 40px "Sofia Sans"'].map(function (f) { return document.fonts.load(f).catch(function () {}); }));
+    let bgSrc = ''; try { const id = _cardBgEquipped(); bgSrc = (id && _cardBgArt(id)) || ''; } catch (_) {}   // W1098 — free for everyone
+    const crestId = data.rank === 'S+' ? 'sp' : String(data.rank || 'E').toLowerCase();
+    const got = await Promise.all([load(data.classAsset), load(F + 'big.webp'), load(F + 'crest-' + crestId + '.webp'), load(bgSrc)]);
+    const av = got[0] || await load('avatar-base.png'), frame = got[1], crest = got[2], bg = got[3] || await load(F + 'tower.webp');
     const canvas = opts.canvas || document.createElement('canvas');
-    canvas.width  = W * DPR;
-    canvas.height = H * DPR;
-    canvas.style.width  = W + 'px';
-    canvas.style.height = H + 'px';
-    const ctx = canvas.getContext('2d');
-    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-
-    const r = _hrPaletteForRank(data.rank);
-
-    // ── 1. Opaque base + layered background gradients ──
-    // Solid navy first → guarantees opacity (Apple icon 90717 lesson).
-    ctx.fillStyle = '#08081a';
-    ctx.fillRect(0, 0, W, H);
-
-    const baseG = ctx.createLinearGradient(0, 0, 0, H);
-    baseG.addColorStop(0,    '#0a0a1f');
-    baseG.addColorStop(0.55, '#050513');
-    baseG.addColorStop(1,    '#030309');
-    ctx.fillStyle = baseG;
-    ctx.fillRect(0, 0, W, H);
-
-    // W716 — member card background: cover-fit + dimmed, then a readability scrim
-    // (lighter up top where the art shows, solid at the bottom under the stats/tagline).
-    // The rank/violet/vignette glows below still layer over it. Drawn here so it sits
-    // behind the frame, avatar arch and all text.
-    if (hrBgImg && hrBgImg.width) {
-      const _iw = hrBgImg.width, _ih = hrBgImg.height;
-      const _scale = Math.max(W / _iw, H / _ih);
-      const _dw = _iw * _scale, _dh = _ih * _scale;
-      ctx.save();
-      ctx.globalAlpha = 0.55;
-      ctx.drawImage(hrBgImg, (W - _dw) / 2, (H - _dh) / 2, _dw, _dh);
-      ctx.restore();
-      const _scrim = ctx.createLinearGradient(0, 0, 0, H);
-      _scrim.addColorStop(0,    'rgba(5,5,16,0.52)');
-      _scrim.addColorStop(0.40, 'rgba(5,5,16,0.40)');
-      _scrim.addColorStop(0.62, 'rgba(5,5,16,0.74)');
-      _scrim.addColorStop(1,    'rgba(3,3,9,0.95)');
-      ctx.fillStyle = _scrim;
-      ctx.fillRect(0, 0, W, H);
+    canvas.width = W * DPR; canvas.height = H * DPR;
+    const ctx = canvas.getContext('2d'); ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    // one line of text; it steps down until it fits max
+    const t = function (s, x, y, style, px, fam, col, al, max) {
+      let z = px; ctx.textAlign = al || 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = col; ctx.font = style + ' ' + z + 'px ' + fam;
+      while (max && ctx.measureText(s).width > max && z > 18) { z -= 2; ctx.font = style + ' ' + z + 'px ' + fam; }
+      ctx.fillText(s, x, y); return ctx.measureText(s).width;
+    };
+    ctx.fillStyle = '#0b1115'; ctx.fillRect(0, 0, W, H);   // solid first: the shared picture is never see-through
+    if (bg) {
+      const w = W - 60, h = 800, k = Math.max(w / bg.naturalWidth, h / bg.naturalHeight), dw = bg.naturalWidth * k, dh = bg.naturalHeight * k;
+      ctx.save(); ctx.beginPath(); ctx.rect(30, 30, w, h); ctx.clip(); ctx.drawImage(bg, 30 + (w - dw) / 2, 30 + (h - dh) * 0.3, dw, dh); ctx.restore();
     }
-
-    // Top rank-color glow
-    const topGlow = ctx.createRadialGradient(W/2, -120, 0, W/2, -120, W * 0.85);
-    topGlow.addColorStop(0,    _hrWithAlpha(r.glow, 0.20));
-    topGlow.addColorStop(0.46, 'rgba(0,0,0,0)');
-    ctx.fillStyle = topGlow;
-    ctx.fillRect(0, 0, W, H);
-
-    // Violet system accent
-    const violetGlow = ctx.createRadialGradient(W/2, H * 0.08, 0, W/2, H * 0.08, W * 0.7);
-    violetGlow.addColorStop(0,    'rgba(167,139,250,0.10)');
-    violetGlow.addColorStop(0.5,  'rgba(0,0,0,0)');
-    ctx.fillStyle = violetGlow;
-    ctx.fillRect(0, 0, W, H);
-
-    // Bottom vignette
-    const botFade = ctx.createRadialGradient(W/2, H * 1.2, 0, W/2, H * 1.2, W);
-    botFade.addColorStop(0,   '#02020a');
-    botFade.addColorStop(0.6, 'rgba(0,0,0,0)');
-    ctx.fillStyle = botFade;
-    ctx.fillRect(0, 0, W, H);
-
-    // Inset vignette shadow (simulates the design's boxShadow inset 220 0.8)
-    const vignette = ctx.createRadialGradient(W/2, H/2, W * 0.35, W/2, H/2, W * 0.78);
-    vignette.addColorStop(0, 'rgba(0,0,0,0)');
-    vignette.addColorStop(1, 'rgba(0,0,0,0.55)');
-    ctx.fillStyle = vignette;
-    ctx.fillRect(0, 0, W, H);
-
-    // ── 2. Double gold frame ──
-    const frameInset = 40;
-    const frameRadius = 18;
-    // Outer thick gold border
-    _hrRoundRectPath(ctx, frameInset, frameInset, W - frameInset * 2, H - frameInset * 2, frameRadius);
-    const frameG = ctx.createLinearGradient(0, frameInset, 0, H - frameInset);
-    frameG.addColorStop(0,    '#f7c558');
-    frameG.addColorStop(0.5,  '#f5b842');
-    frameG.addColorStop(1,    '#c08418');
-    ctx.lineWidth = 2;
-    ctx.strokeStyle = frameG;
-    ctx.shadowColor = 'rgba(245,184,66,0.16)';
-    ctx.shadowBlur = 40;
-    ctx.stroke();
-    ctx.shadowBlur = 0;
-    // Inner hairline
-    const innerInset = 52;
-    _hrRoundRectPath(ctx, innerInset, innerInset, W - innerInset * 2, H - innerInset * 2, 12);
-    ctx.lineWidth = 1;
-    ctx.strokeStyle = 'rgba(245,184,66,0.28)';
-    ctx.stroke();
-
-    // ── 3. Corner sigils (small geometric brackets, 4 corners) ──
-    function drawCornerSigil(cx, cy, rotation) {
-      ctx.save();
-      ctx.translate(cx, cy);
-      ctx.rotate(rotation);
-      ctx.strokeStyle = '#f5b842';
-      ctx.lineWidth = 1.6;
-      ctx.globalAlpha = 0.7;
-      ctx.beginPath();
-      ctx.moveTo(2, 14); ctx.lineTo(2, 2); ctx.lineTo(14, 2);
-      ctx.stroke();
-      ctx.lineWidth = 1.1;
-      ctx.globalAlpha = 0.5;
-      ctx.beginPath();
-      ctx.moveTo(7, 7); ctx.lineTo(13, 13);
-      ctx.stroke();
-      ctx.globalAlpha = 0.8;
-      ctx.fillStyle = '#f5b842';
-      ctx.beginPath();
-      ctx.arc(5.5, 5.5, 1.6, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
-    }
-    const sigInset = 48;
-    drawCornerSigil(sigInset, sigInset, 0);
-    drawCornerSigil(W - sigInset, sigInset, Math.PI / 2);
-    drawCornerSigil(W - sigInset, H - sigInset, Math.PI);
-    drawCornerSigil(sigInset, H - sigInset, Math.PI * 1.5);
-
-    // ── 4. Header: small diamond + AWAKENED · HUNTER REPORT + rule ──
-    const headerY = 120;
-    // Diamond glyph
-    ctx.save();
-    ctx.translate(W / 2, headerY);
-    ctx.strokeStyle = '#f5b842';
-    ctx.lineWidth = 1.5;
-    ctx.globalAlpha = 0.85;
-    ctx.beginPath();
-    ctx.moveTo(0, -16); ctx.lineTo(16, 0); ctx.lineTo(0, 16); ctx.lineTo(-16, 0); ctx.closePath();
-    ctx.stroke();
-    ctx.fillStyle = '#f5b842';
-    ctx.beginPath();
-    ctx.moveTo(0, -8); ctx.lineTo(8, 0); ctx.lineTo(0, 8); ctx.lineTo(-8, 0); ctx.closePath();
-    ctx.fill();
-    ctx.restore();
-    // Title text
-    ctx.font = '700 24px "JetBrains Mono", "SF Mono", ui-monospace, monospace';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'alphabetic';
-    ctx.fillStyle = '#f5b842';
-    ctx.shadowColor = 'rgba(245,184,66,0.30)';
-    ctx.shadowBlur = 18;
-    // letterSpacing not natively supported in canvas — emulate with text positioning
-    const headerText = 'AWAKENED · HUNTER REPORT';
-    _hrDrawSpacedText(ctx, headerText, W / 2, headerY + 56, 9);
-    ctx.shadowBlur = 0;
-    // Gold rule under header
-    _hrDrawGoldRule(ctx, W / 2, headerY + 90, 560, true);
-
-    // ── 5. PORTRAIT MEDALLION ──
-    // Arched frame: rounded-rect with rounded TOP corners (radius ~ width/2)
-    // and shallow BOTTOM corners (12% of size). Inside: tier accent ring,
-    // navy well, class avatar PNG, floor glow.
-    const medSize = 300;
-    const medH = medSize * 1.14;
-    const medCx = W / 2;
-    const medTop = headerY + 130;
-    const medLeft = medCx - medSize / 2;
-    const arcRad = medSize * 0.46;
-    const botRad = medSize * 0.12;
-
-    // Glow halo behind
-    const haloG = ctx.createRadialGradient(medCx, medTop + medH * 0.46, 0, medCx, medTop + medH * 0.46, medSize * 0.85);
-    haloG.addColorStop(0,    r.glow);
-    haloG.addColorStop(0.38, _hrWithAlpha(r.glow, 0.10));
-    haloG.addColorStop(0.70, 'rgba(0,0,0,0)');
-    ctx.fillStyle = haloG;
-    ctx.fillRect(medLeft - medSize * 0.2, medTop - medSize * 0.2, medSize * 1.4, medH + medSize * 0.4);
-
-    // Outer gold border (the medallion frame)
-    const goldPad = Math.max(3, medSize * 0.012);
-    _hrRoundRectPath(ctx, medLeft, medTop, medSize, medH, { tl: arcRad, tr: arcRad, br: botRad, bl: botRad });
-    const medFrameG = ctx.createLinearGradient(0, medTop, 0, medTop + medH);
-    medFrameG.addColorStop(0,    '#f7c558');
-    medFrameG.addColorStop(0.48, '#f5b842');
-    medFrameG.addColorStop(1,    '#c08418');
-    ctx.fillStyle = medFrameG;
-    ctx.shadowColor = r.glow;
-    ctx.shadowBlur = medSize * 0.12;
-    ctx.fill();
-    ctx.shadowBlur = 0;
-
-    // Tier accent ring (inset 1 padding inside gold)
-    const ringInset = goldPad;
-    const ringSize = medSize - ringInset * 2;
-    const ringH = medH - ringInset * 2;
-    const ringArc = arcRad - 4;
-    const ringBot = medSize * 0.10;
-    _hrRoundRectPath(ctx, medLeft + ringInset, medTop + ringInset, ringSize, ringH,
-      { tl: ringArc, tr: ringArc, br: ringBot, bl: ringBot });
-    const tierG = ctx.createLinearGradient(0, medTop + ringInset, 0, medTop + ringInset + ringH);
-    tierG.addColorStop(0, r.hue + 'cc');
-    tierG.addColorStop(1, r.hue + '33');
-    ctx.fillStyle = tierG;
-    ctx.fill();
-
-    // Navy well (inside the tier ring)
-    const wellInset = ringInset + Math.max(1, medSize * 0.006);
-    const wellSize = medSize - wellInset * 2;
-    const wellH = medH - wellInset * 2;
-    const wellArc = arcRad - 6;
-    const wellBot = medSize * 0.085;
-    ctx.save();
-    _hrRoundRectPath(ctx, medLeft + wellInset, medTop + wellInset, wellSize, wellH,
-      { tl: wellArc, tr: wellArc, br: wellBot, bl: wellBot });
-    ctx.clip();
-    // Navy fill with rank-tint at top
-    const wellTop = ctx.createRadialGradient(medCx, medTop + medH * 0.18, 0, medCx, medTop + medH * 0.18, medSize * 0.7);
-    wellTop.addColorStop(0,    r.hue + '26');
-    wellTop.addColorStop(0.52, 'rgba(0,0,0,0)');
-    const wellBase = ctx.createRadialGradient(medCx, medTop + medH * 0.30, 0, medCx, medTop + medH * 0.30, medSize * 0.85);
-    wellBase.addColorStop(0,    '#1a1640');
-    wellBase.addColorStop(0.72, '#08081a');
-    ctx.fillStyle = wellBase;
-    ctx.fillRect(medLeft + wellInset, medTop + wellInset, wellSize, wellH);
-    ctx.fillStyle = wellTop;
-    ctx.fillRect(medLeft + wellInset, medTop + wellInset, wellSize, wellH);
-
-    // Floor glow inside well
-    const floorY = medTop + medH - medSize * 0.10;
-    const floorG = ctx.createRadialGradient(medCx, floorY, 0, medCx, floorY, medSize * 0.35);
-    floorG.addColorStop(0,   r.glow);
-    floorG.addColorStop(0.7, 'rgba(0,0,0,0)');
-    ctx.fillStyle = floorG;
-    ctx.fillRect(medLeft + wellInset, medTop + wellInset, wellSize, wellH);
-
-    // Class avatar PNG
-    if (avatarLoaded) {
-      const avH = wellH * 0.85;
-      const avW = avH * (avatarImg.width / avatarImg.height || 1);
-      const avX = medCx - avW / 2;
-      const avY = medTop + medH - avH - medSize * 0.05;
-      ctx.drawImage(avatarImg, avX, avY, avW, avH);
-    } else {
-      // Fallback: a class-color rim-lit oblong silhouette
-      ctx.fillStyle = '#08081a';
-      _hrRoundRectPath(ctx, medCx - medSize * 0.18, medTop + medH * 0.18, medSize * 0.36, medH * 0.66, 24);
-      ctx.fill();
-    }
-    ctx.restore();
-
-    // ── 6. RANK CREST pendant (overlaps medallion bottom) ──
-    const crestSize = 112;
-    const crestCx = W / 2;
-    const crestCy = medTop + medH + 40;
-    _hrDrawRankCrest(ctx, crestCx, crestCy, crestSize, data.rank, data.division, r);
-
-    // ── 7. ALIAS (Cinzel 84) ──
-    const aliasY = crestCy + crestSize / 2 + 72;
-    ctx.font = '700 84px "Cinzel", Georgia, serif';
-    ctx.fillStyle = '#f5f3fb';
-    ctx.shadowColor = 'rgba(245,184,66,0.28)';
-    ctx.shadowBlur = 34;
-    ctx.textAlign = 'center';
-    ctx.fillText((data.alias || 'HUNTER').toUpperCase(), W / 2, aliasY);
-    ctx.shadowBlur = 0;
-
-    // ── 8. Meta line: CLASS · RANK X · DIV Y ──
-    const metaY = aliasY + 56;
-    ctx.font = '700 22px "JetBrains Mono", monospace';
-    const metaClass = (data.className || 'AWAKENED').toUpperCase();
-    const metaRank  = 'RANK ' + (data.rank || 'E');
-    const metaDiv   = 'DIV ' + (data.division || 'I');
-    // Measure each segment to space evenly
-    const segs = [
-      { text: metaClass, color: data.classColor || '#a78bfa' },
-      { text: '·',       color: '#5c5c78' },
-      { text: metaRank,  color: r.letter },
-      { text: '·',       color: '#5c5c78' },
-      { text: metaDiv,   color: '#9090a8' },
-    ];
-    // W323 — weekly Step Crown flex on the identity line (if the hunter has
-    // ever topped a weekly steps board). Omitted cleanly when crowns = 0.
-    if (data.crowns && data.crowns > 0) {
-      segs.push({ text: '·', color: '#5c5c78' });
-      segs.push({ text: data.crowns + '\u00d7 CHAMPION', color: '#f5b842' });
-    }
-    const gap = 16;
-    let metaTotal = 0;
-    segs.forEach(function (s, i) {
-      metaTotal += ctx.measureText(s.text).width;
-      if (i < segs.length - 1) metaTotal += gap;
+    let g = ctx.createLinearGradient(0, 30, 0, 840);
+    g.addColorStop(0, 'rgba(8,12,17,.72)'); g.addColorStop(0.25, 'rgba(8,12,17,.12)'); g.addColorStop(0.7, 'rgba(8,12,17,.35)'); g.addColorStop(1, '#0b1115');
+    ctx.fillStyle = g; ctx.fillRect(30, 30, W - 60, 815);
+    g = ctx.createRadialGradient(W / 2, 520, 40, W / 2, 520, 420); g.addColorStop(0, _divRgba(_rankHex(data.rank || 'E'), 0.42)); g.addColorStop(1, _divRgba(_rankHex(data.rank || 'E'), 0));
+    ctx.fillStyle = g; ctx.fillRect(100, 100, 1000, 740);
+    if (av) { const k = Math.min(590 / av.naturalHeight, 760 / av.naturalWidth), w = av.naturalWidth * k, h = av.naturalHeight * k; ctx.drawImage(av, (W - w) / 2, 178 + (590 - h), w, h); }
+    g = ctx.createLinearGradient(0, 680, 0, 800); g.addColorStop(0, 'rgba(11,17,21,0)'); g.addColorStop(1, '#0b1115'); ctx.fillStyle = g; ctx.fillRect(30, 680, W - 60, 130);
+    ctx.shadowColor = '#000'; ctx.shadowBlur = 28; t(_txt('Hunter Report'), W / 2, 142, '700', 58, C, '#eab54e', 'center', 960); ctx.shadowBlur = 0;
+    const name = String(data.alias || 'Hunter'); ctx.font = '700 92px ' + S;
+    const nw = Math.min(760, ctx.measureText(name).width), left = (W - nw - 128) / 2;
+    if (crest) ctx.drawImage(crest, left, 752, 108, 130);
+    t(name, left + 128, 850, '700', 92, S, '#fff', 'left', 760);
+    const meta = [_txt('Rank ' + (data.rank || 'E')), _txt('Division ' + (data.division || 'I')), _txt(data.className || 'Hunter')];
+    if (data.crowns > 0) meta.push(data.crowns + '× ' + _txt('Champion'));   // W323 — weekly Step Crowns
+    const floor = data.floor > 0 ? _txt('Floor ' + data.floor) + (data.bandName ? ' · ' + _txt(data.bandName) : '') : '';
+    t(meta.join(' · '), W / 2, floor ? 928 : 958, '500', 42, S, '#d9c79c', 'center', 1040);
+    if (floor) t(floor, W / 2, 986, '700', 42, S, '#f3c765', 'center', 1040);
+    [['Total XP', data.totalXP], [HABITS_ON ? 'Best streak' : 'Day streak', data.streak], ['Bosses slain', data.bosses], ['Souls', data.souls]].forEach(function (c, i) {
+      const x = 84 + (i % 2) * 524, y = 1026 + (i >> 1) * 142, w = 508, h = 130;
+      if (frame) _hrNine(ctx, frame, 48, 52, x, y, w, h, 24, 26, true);
+      const vw = t(_txt(_hrFmtNum(c[1])), x + w - 40, y + 84, '700', 58, S, '#fff', 'right', 270);
+      t(_txt(c[0]), x + 40, y + 78, '500', 36, S, '#c9bd9f', 'left', w - 100 - vw);
     });
-    let metaX = W / 2 - metaTotal / 2;
-    segs.forEach(function (s, i) {
-      ctx.fillStyle = s.color;
-      ctx.textAlign = 'left';
-      _hrDrawSpacedText(ctx, s.text, metaX, metaY, 2);
-      metaX += ctx.measureText(s.text).width + 2 * Math.max(0, s.text.length - 1) + gap;
-    });
-    ctx.textAlign = 'center';
-
-    // ── 8b. ASCENT FLOOR headline (the spine of the app — headline weight) ──
-    let floorBlockH = 0;
-    if (data.floor && data.floor > 0) {
-      const fY = metaY + 56;
-      const fTxt = 'FLOOR ' + data.floor + (data.bandName ? ' · ' + String(data.bandName).toUpperCase() : '');
-      ctx.textAlign = 'center';
-      ctx.fillStyle = '#f5b842';
-      ctx.shadowColor = 'rgba(245,184,66,0.30)';
-      ctx.shadowBlur = 18;
-      let fSize = 32;
-      ctx.font = '800 ' + fSize + 'px "JetBrains Mono", monospace';
-      while (ctx.measureText(fTxt).width + 3 * Math.max(0, fTxt.length - 1) > 900 && fSize > 22) {
-        fSize -= 2; ctx.font = '800 ' + fSize + 'px "JetBrains Mono", monospace';
-      }
-      _hrDrawSpacedText(ctx, fTxt, W / 2, fY, 3);
-      ctx.shadowBlur = 0;
-      const fW = ctx.measureText(fTxt).width + 3 * Math.max(0, fTxt.length - 1);
-      ctx.fillStyle = 'rgba(245,184,66,0.5)';
-      ctx.fillRect(W / 2 - fW / 2 - 40, fY - 11, 26, 2);
-      ctx.fillRect(W / 2 + fW / 2 + 14, fY - 11, 26, 2);
-      floorBlockH = 70;
-    }
-
-    // ── 9. STAT GRID 2×2 ──
-    const gridY = metaY + 60 + floorBlockH;
-    const gridW = 880;
-    const gridH = 240;
-    const gridX = W / 2 - gridW / 2;
-    // Hairline cross
-    const hairV = ctx.createLinearGradient(W / 2, gridY, W / 2, gridY + gridH);
-    hairV.addColorStop(0,   'rgba(245,184,66,0)');
-    hairV.addColorStop(0.5, 'rgba(245,184,66,0.22)');
-    hairV.addColorStop(1,   'rgba(245,184,66,0)');
-    ctx.fillStyle = hairV;
-    ctx.fillRect(W / 2 - 0.5, gridY + gridH * 0.08, 1, gridH * 0.84);
-    const hairH = ctx.createLinearGradient(gridX, gridY + gridH / 2, gridX + gridW, gridY + gridH / 2);
-    hairH.addColorStop(0,   'rgba(245,184,66,0)');
-    hairH.addColorStop(0.5, 'rgba(245,184,66,0.22)');
-    hairH.addColorStop(1,   'rgba(245,184,66,0)');
-    ctx.fillStyle = hairH;
-    ctx.fillRect(gridX + gridW * 0.06, gridY + gridH / 2 - 0.5, gridW * 0.88, 1);
-    // 4 cells
-    _hrDrawStatCell(ctx, gridX + gridW / 4, gridY + gridH / 4, 'TOTAL XP', _hrFmtNum(data.totalXP), true);
-    // W823 (Train 2, L12) — data.streak is the longest single-HABIT streak;
-    // the home header's number is the PERFECT-DAY streak. Same label on two
-    // different numbers read as a bug in tester screenshots — name it truly.
-    _hrDrawStatCell(ctx, gridX + gridW * 3 / 4, gridY + gridH / 4, HABITS_ON ? 'BEST HABIT STREAK' : 'DAY STREAK', _hrFmtNum(data.streak), false, 'flame');
-    _hrDrawStatCell(ctx, gridX + gridW / 4, gridY + gridH * 3 / 4, 'BOSSES SLAIN', _hrFmtNum(data.bosses), false);
-    _hrDrawStatCell(ctx, gridX + gridW * 3 / 4, gridY + gridH * 3 / 4, 'SOULS', _hrFmtNum(data.souls), false, 'soul');
-
-    // ── 10. QUOTE + attribution ──
-    const quoteY = gridY + gridH + 96;
-    // Flanking rules
-    ctx.fillStyle = 'rgba(245,184,66,0.5)';
-    ctx.fillRect(W / 2 - 280 - 40, quoteY - 18, 40, 1);
-    ctx.fillRect(W / 2 + 280, quoteY - 18, 40, 1);
-    ctx.font = '500 italic 44px "Cormorant Garamond", Georgia, serif';
-    ctx.fillStyle = '#c8c6d8';
-    ctx.textAlign = 'center';
-    ctx.fillText('"' + data.quote + '"', W / 2, quoteY);
-    ctx.font = '700 14px "JetBrains Mono", monospace';
-    ctx.fillStyle = '#5c5c78';
-    _hrDrawSpacedText(ctx, 'THE FIRST AWAKENED', W / 2, quoteY + 36, 4);
-
-    // ── 11. FOOTER: gold rule + tagline + brand mark ──
-    const footerBaseY = H - 110;
-    _hrDrawGoldRule(ctx, W / 2, footerBaseY - 40, 620, false);
-    ctx.font = '800 22px "JetBrains Mono", monospace';
-    ctx.fillStyle = '#f5b842';
-    ctx.shadowColor = 'rgba(245,184,66,0.16)';
-    ctx.shadowBlur = 16;
-    _hrDrawSpacedText(ctx, HABITS_ON ? 'TURN YOUR HABITS INTO AN RPG' : 'TURN YOUR STEPS INTO AN RPG', W / 2, footerBaseY, 5);
-    ctx.shadowBlur = 0;
-    // Brand row: small spark + AWAKENED: HABIT RPG · awakened.app
-    ctx.font = '600 17px "JetBrains Mono", monospace';
-    ctx.fillStyle = '#9090a8';
-    const brandA = HABITS_ON ? 'AWAKENED: HABIT RPG' : 'AWAKENED';
-    const brandB = 'awakened.app';
-    const sepW = 12, sparkW = 30;
-    const brandAW = ctx.measureText(brandA).width;
-    const brandBW = ctx.measureText(brandB).width;
-    const brandTotal = sparkW + 10 + brandAW + sepW + brandBW;
-    let brandX = W / 2 - brandTotal / 2;
-    // Small spark mark (4-point star) glyph
-    ctx.save();
-    ctx.translate(brandX + 10, footerBaseY + 32);
-    ctx.fillStyle = '#f5b842';
-    ctx.globalAlpha = 0.85;
-    ctx.beginPath();
-    ctx.moveTo(0, -8); ctx.lineTo(2.5, -2.5); ctx.lineTo(8, 0); ctx.lineTo(2.5, 2.5);
-    ctx.lineTo(0, 8); ctx.lineTo(-2.5, 2.5); ctx.lineTo(-8, 0); ctx.lineTo(-2.5, -2.5);
-    ctx.closePath();
-    ctx.fill();
-    ctx.restore();
-    brandX += sparkW + 10;
-    ctx.fillStyle = '#9090a8';
-    ctx.textAlign = 'left';
-    ctx.fillText(brandA, brandX, footerBaseY + 36);
-    brandX += brandAW + sepW / 2;
-    ctx.fillStyle = '#5c5c78';
-    ctx.fillRect(brandX - 2, footerBaseY + 30, 4, 4);
-    brandX += sepW / 2;
-    ctx.fillText(brandB, brandX, footerBaseY + 36);
-    ctx.textAlign = 'center';
-
+    t('“' + _txt(data.quote) + '”', W / 2, 1350, 'italic 500', 37, S, '#e9e2d3', 'center', 1040);
+    t(_txt('The First Awakened'), W / 2, 1387, '600', 26, S, '#c9a55a', 'center', 900);
+    const brand = 'Awakened', line = _txt(HABITS_ON ? 'Turn your habits into an RPG' : 'Turn your steps into an RPG') + ' · awakened.app';
+    ctx.font = '700 34px ' + C; const a1 = ctx.measureText(brand).width; ctx.font = '500 28px ' + S; const a2 = Math.min(1040 - a1, ctx.measureText(line).width), x0 = (W - a1 - a2 - 22) / 2;
+    t(brand, x0, 1440, '700', 34, C, '#eab54e', 'left'); t(line, x0 + a1 + 22, 1439, '500', 28, S, '#b9b09d', 'left', 1040 - a1);
+    if (frame) _hrNine(ctx, frame, 48, 52, 0, 0, W, H, 48, 52, false);
     return canvas;
   }
 
@@ -61355,62 +60980,6 @@
     ctx.fillText(division || 'I', cx, cy + size * 0.24);
     ctx.globalAlpha = 1;
     ctx.textBaseline = 'alphabetic';
-  }
-
-  // Stat cell — label above, value below, optional glyph beside.
-  function _hrDrawStatCell(ctx, cx, cy, label, value, highlight, glyphKind) {
-    // Label
-    ctx.font = '700 19px "JetBrains Mono", monospace';
-    ctx.fillStyle = highlight ? '#f5b842' : '#9090a8';
-    ctx.textAlign = 'center';
-    _hrDrawSpacedText(ctx, label, cx, cy - 30, 3);
-    // Value
-    ctx.font = '800 66px "JetBrains Mono", monospace';
-    ctx.fillStyle = highlight ? '#f5b842' : '#f5f3fb';
-    if (highlight) {
-      ctx.shadowColor = 'rgba(245,184,66,0.45)';
-      ctx.shadowBlur = 26;
-    }
-    // If a glyph is present, offset the value left a bit
-    const valueW = ctx.measureText(value).width;
-    const glyphSize = 40;
-    const glyphGap = 12;
-    if (glyphKind) {
-      ctx.textAlign = 'left';
-      const totalW = valueW + glyphGap + glyphSize;
-      const startX = cx - totalW / 2;
-      ctx.fillText(value, startX, cy + 30);
-      // Glyph
-      ctx.shadowBlur = 0;
-      const gx = startX + valueW + glyphGap + glyphSize / 2;
-      const gy = cy + 12;
-      if (glyphKind === 'flame') {
-        ctx.fillStyle = '#f5b842';
-        ctx.beginPath();
-        ctx.moveTo(gx, gy - glyphSize * 0.5);
-        ctx.bezierCurveTo(gx - glyphSize * 0.18, gy - glyphSize * 0.18, gx - glyphSize * 0.36, gy + glyphSize * 0.1, gx - glyphSize * 0.36, gy + glyphSize * 0.27);
-        ctx.bezierCurveTo(gx - glyphSize * 0.36, gy + glyphSize * 0.45, gx - glyphSize * 0.12, gy + glyphSize * 0.5, gx, gy + glyphSize * 0.5);
-        ctx.bezierCurveTo(gx + glyphSize * 0.12, gy + glyphSize * 0.5, gx + glyphSize * 0.36, gy + glyphSize * 0.45, gx + glyphSize * 0.36, gy + glyphSize * 0.27);
-        ctx.bezierCurveTo(gx + glyphSize * 0.36, gy + glyphSize * 0.1, gx + glyphSize * 0.18, gy - glyphSize * 0.18, gx, gy - glyphSize * 0.5);
-        ctx.closePath();
-        ctx.fill();
-      } else if (glyphKind === 'soul') {
-        // Concentric gold rings (soul mark)
-        ctx.strokeStyle = '#f5b842';
-        ctx.lineWidth = 1.6;
-        ctx.beginPath();
-        ctx.arc(gx, gy, glyphSize * 0.32, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.fillStyle = '#f5b842';
-        ctx.beginPath();
-        ctx.arc(gx, gy, glyphSize * 0.12, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      ctx.textAlign = 'center';
-    } else {
-      ctx.fillText(value, cx, cy + 30);
-    }
-    ctx.shadowBlur = 0;
   }
 
   // Canvas → File for native share.
@@ -80222,9 +79791,9 @@
       el.innerHTML =
         '<div class="csb-ally" aria-hidden="true">' + esc(mono) + '</div>' +
         '<div class="csb-txt">' +
-          '<div class="csb-eyebrow"><span class="csb-spark"></span>Co-op Summons</div>' +
+          '<div class="csb-eyebrow"><span class="csb-spark"></span>Co-op hunt</div>' +
           '<div class="csb-msg"><span class="csb-who">' + esc(_dn(ally)) + _crownFor(ally) + '</span> calls you to the hunt</div>' +
-          '<div class="csb-sub">' + esc(bossName) + '<span class="csb-rank">' + esc(rank) + '-RANK</span></div>' +
+          '<div class="csb-sub">' + esc(bossName) + '<span class="csb-rank">' + esc(rank) + '-Rank</span></div>' +
         '</div>' +
         '<button type="button" class="csb-answer">' + (multi ? ('Accept all ' + _pend.length) : 'Answer') + '</button>' +
         '<button type="button" class="csb-dismiss" aria-label="Dismiss"><svg width="9" height="9" viewBox="0 0 9 9"><path d="M1 1l7 7M8 1l-7 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>';

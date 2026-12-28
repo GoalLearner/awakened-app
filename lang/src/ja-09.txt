@@ -279,3 +279,63 @@
 ~wants to join your guild|がギルドへの参加を希望
 ~{0} wants to join your guild. Tap to view the request.|{0}がギルドへの参加を希望しています。タップして申請を確認。
 ~Accept all {0}|{0}件すべて承認
+~Rejoin the fight|戦いに戻る
+~Lobby|ロビー
+~Best gate, fewest rounds|最高ゲート、最少ラウンド
+~· Best gate, fewest rounds|· 最高ゲート、最少ラウンド
+~Kill {0}|撃破{0}
+~every kill|撃破ごと
+~{0} every kill|撃破ごとに{0}
+~Round {0}|ラウンド{0}
+~Gate {0} · Round {1}|ゲート{0} · ラウンド{1}
+~Fight Floor {0}|第{0}層に挑む
+~New class: {0}|新しいクラス：{0}
+~Two marks to {0}|{0}まであと印ふたつ
+~One mark to {0}|{0}まであと印ひとつ
+~total XP|合計XP
+~days active|活動日数
+~day active|活動日数
+~souls, a gift from the First Awakened|ソウル、最初の覚醒者からの贈り物
+~Hunter Report|ハンターレポート
+~{0} lives left today|今日の残りライフ{0}
+~{0} life left today|今日の残りライフ{0}
+~{0} left today|今日の残り{0}
+~Pair|組
+~Bond|絆
+~Surge|サージ
+~Seen|閲覧
+~Sent|送信済み
+~Packing|準備中
+~Gate|ゲート
+~Lock|決定
+~Both|両方
+~Full|満員
+~Supplies|補給品
+~Champion|チャンピオン
+~Turn your steps into an RPG|歩数がRPGになる
+~{0}-Rank|{0}ランク
+~Floor {0} · Cleared|第{0}層 · 突破
+~Floor {0} · Won|第{0}層 · 勝利
+~Gate {0} · Cleared|ゲート{0} · 突破
+~{0} day|{0}日
+~{0} days|{0}日
+~{0} kills|{0}体撃破
+~Exit|終了
+~Rec. {0}|推奨{0}
+~New|新着
+~The game is redrawn in carved metal and stone. Your rank stays at the top, and the tabs are now at the bottom.|ゲームの画面を、彫刻された金属と石の見た目に描き直しました。ランクは画面の上に、タブは下にあります。
+~E-Rank|Eランク
+~D-Rank|Dランク
+~C-Rank|Cランク
+~B-Rank|Bランク
+~A-Rank|Aランク
+~S-Rank|Sランク
+~S+-Rank|S+ランク
+~Co-op Gates|共闘ゲート
+~The climb is not granted. It is recorded.|登りは与えられない。刻まれるのだ。
+~A rank is not given. It is witnessed.|ランクは与えられない。見届けられるのだ。
+~What you repeated, you became.|繰り返したことが、お前になった。
+~The hunt became record.|狩りは記録となった。
+~The threshold remains. So do you.|境界は残る。お前もまた。
+~You have been acknowledged.|あなたは認められた。
+~Eligible with: all {0} partners|一緒に挑める相手：{0}人全員

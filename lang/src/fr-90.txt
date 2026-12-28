@@ -303,3 +303,63 @@
 ~wants to join your guild|veut rejoindre ta guilde
 ~{0} wants to join your guild. Tap to view the request.|{0} veut rejoindre ta guilde. Touche pour voir la demande.
 ~Accept all {0}|Accepter les {0}
+~Rejoin the fight|Rejoindre le combat
+~Lobby|Salon
+~Best gate, fewest rounds|Meilleur portail, moins de manches
+~· Best gate, fewest rounds|· Meilleur portail, moins de manches
+~Kill {0}|Victoire {0}
+~every kill|par victoire
+~{0} every kill|{0} par victoire
+~Round {0}|Manche {0}
+~Gate {0} · Round {1}|Portail {0} · Manche {1}
+~Fight Floor {0}|Affronter l’étage {0}
+~New class: {0}|Nouvelle classe : {0}
+~Two marks to {0}|Encore deux marques avant {0}
+~One mark to {0}|Encore une marque avant {0}
+~total XP|XP au total
+~days active|jours actifs
+~day active|jour actif
+~souls, a gift from the First Awakened|âmes, un don du Premier Éveillé
+~Hunter Report|Bilan du chasseur
+~{0} lives left today|{0} vies restantes aujourd’hui
+~{0} life left today|{0} vie restante aujourd’hui
+~{0} left today|{0} restants aujourd’hui
+~Pair|Duo
+~Bond|Lien
+~Surge|Fureur
+~Seen|Vue
+~Sent|Envoyée
+~Packing|Préparation
+~Gate|Portail
+~Lock|Valider
+~Both|Les deux
+~Full|Complet
+~Supplies|Provisions
+~Champion|Champion
+~Turn your steps into an RPG|Transforme tes pas en RPG
+~{0}-Rank|Rang {0}
+~Floor {0} · Cleared|Étage {0} · Réussi
+~Floor {0} · Won|Étage {0} · Gagné
+~Gate {0} · Cleared|Portail {0} · Franchi
+~{0} day|{0} jour
+~{0} days|{0} jours
+~{0} kills|{0} victoires
+~Exit|Quitter
+~Rec. {0}|Rec. {0}
+~New|Nouveau
+~The game is redrawn in carved metal and stone. Your rank stays at the top, and the tabs are now at the bottom.|Le jeu est redessiné en métal et en pierre sculptés. Ton rang reste en haut et les onglets sont maintenant en bas.
+~E-Rank|Rang E
+~D-Rank|Rang D
+~C-Rank|Rang C
+~B-Rank|Rang B
+~A-Rank|Rang A
+~S-Rank|Rang S
+~S+-Rank|Rang S+
+~Co-op Gates|Portails coop
+~The climb is not granted. It is recorded.|L’ascension ne s’offre pas. Elle s’inscrit.
+~A rank is not given. It is witnessed.|Un rang ne se donne pas. Il se constate.
+~What you repeated, you became.|Ce que tu as répété, tu l’es devenu.
+~The hunt became record.|La chasse est entrée dans les annales.
+~The threshold remains. So do you.|Le seuil demeure. Toi aussi.
+~You have been acknowledged.|Tu as été reconnu.
+~Eligible with: all {0} partners|Possible avec : les {0} partenaires

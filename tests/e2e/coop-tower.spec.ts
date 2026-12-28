@@ -149,23 +149,23 @@ test.describe('W1434 — Co-op Gates', () => {
     await expect(tile).not.toHaveClass(/sc-am-tile--locked/);
     await tapTile(page);
     await expect(page.locator('#arena-overlay')).toBeVisible();
-    await expect(page.locator('#arena-body .ct-tw .tw-brand')).toHaveText('CO-OP GATES');
+    await expect(page.locator('#arena-body .ct-tw .tw-brand')).toHaveText('Co-op Gates');
     // the hero is Gate 1: its twist, its recommended power, the invite
     const hero = page.locator('#ct-hero');
-    await expect(hero.locator('.tw-hl')).toHaveText('GATE 1');
+    await expect(hero.locator('.tw-hl')).toHaveText('Gate 1');
     await expect(hero.locator('.tw-read p')).toContainText('Past half');
     await expect(hero.locator('.tw-fname')).toHaveText('The Gatewarden');
-    await expect(hero.locator('.ct-word')).toHaveText('TARGET CALLS');
+    await expect(hero.locator('.ct-word')).toHaveText('Target calls');
     await expect(hero.locator('.tw-read .pct')).toHaveText('REC 1,450');
     await expect(hero.locator('[data-ct="invite"]')).toBeVisible();
     await expect(hero.locator('.tw-art img')).toHaveAttribute('src', /assets\/arena\/boss_g1b\.webp/);
     // one gate: no list of gates, and the header counts kills (not BEST x / 10)
     await expect(page.locator('#arena-body .ct-floor')).toHaveCount(0);
     await expect(page.locator('#arena-body .ct-fhead')).toHaveCount(0);
-    await expect(page.locator('#arena-body .tw-lives .tw-lbl')).toHaveText('KILLS');
+    await expect(page.locator('#arena-body .tw-lives .tw-lbl')).toHaveText('Kills');
     await expect(page.locator('#arena-body .tw-lives .inf')).toHaveText('0');
     const all = await page.locator('#arena-body .ct-tw').innerText();
-    expect(all).not.toMatch(/\b[EDCBAS]-RANK\b|\bRANK [EDCBAS]\b|FLOOR|GATE [2-9]|GATE 10|\/ ?10\b/);
+    expect(all).not.toMatch(/\b[EDCBAS]-RANK\b|\bRANK [EDCBAS]\b|FLOOR|GATE [2-9]|GATE 10|\/ ?10\b/i);
     // the board and the picker are one tap away
     await page.locator('#arena-body [data-ct="board"]').click();
     await expect(page.locator('#arena-body .ct-board')).toBeVisible();
@@ -187,7 +187,7 @@ test.describe('W1434 — Co-op Gates', () => {
     const badge = page.locator('#ct-intents .ct-intent');
     await expect(badge).toHaveCount(1);
     await expect(badge).toContainText('HEAVY');
-    await expect(badge.locator('.ct-it')).toHaveText('→ YOU');
+    await expect(badge.locator('.ct-it')).toHaveText('→ You');
     await expect(page.locator('#ct-hp-h0')).toHaveClass(/tgt/);
     await expect(page.locator('#ct-hp-h1')).not.toHaveClass(/tgt/);
     // the ally's choice shows the moment it is locked
@@ -222,7 +222,7 @@ test.describe('W1434 — Co-op Gates', () => {
     expect(await page.locator('#ct-link .ct-sg i').first().evaluate((el) => (el as HTMLElement).style.width)).toBe('100%');
     await expect(page.locator('#ct-moves [data-mv="link"]')).toHaveCount(0);
     // round 2: the call is on your ally, so Cover is the answer
-    await expect(page.locator('#ct-intents .ct-it')).toHaveText('→ JULIUS');
+    await expect(page.locator('#ct-intents .ct-it')).toHaveText('→ julius');
     await expect(page.locator('#ct-moves [data-mv="cover"] .tag')).toHaveText('COVER');
     await playRound(page, 'cover');
     await expect(page.locator('#ct-link')).toHaveAttribute('aria-valuenow', '45');
@@ -241,14 +241,14 @@ test.describe('W1434 — Co-op Gates', () => {
     // the result
     const res = page.locator('#ct-res');
     await expect(res).toBeVisible({ timeout: 10_000 });
-    await expect(res.locator('.tw-hl')).toHaveText('GATE 1 · BOSS SLAIN');
+    await expect(res.locator('.tw-hl')).toHaveText('Gate 1 · Boss slain');
     await expect(res.locator('.tw-fname')).toHaveText('The Gatewarden is broken');
     await expect(res.locator('.ct-cell').nth(0)).toContainText('5');
     await expect(res.locator('.ct-cell').nth(1)).toContainText('+1');
     await expect(res.locator('.ct-cell').nth(2)).toContainText('+1,500');   // W1435: 1,500 souls every kill
     await expect(res.locator('.ct-grid4 .ct-cell')).toHaveCount(3);   // owner 2026-12-06: "Remove xp" — no XP cell, a gate never pays XP
     await expect(res.locator('.ct-grid4')).not.toContainText('XP');
-    await expect(res.locator('.ct-kc')).toHaveText('KILL 1');
+    await expect(res.locator('.ct-kc')).toHaveText('Kill 1');
     await expect(res.locator('.ct-nodrop')).toHaveText('No drop this kill.');
     // the mock never pays
     expect(await page.evaluate(() => localStorage.getItem('hb_ct_granted_v1'))).toBeNull();
@@ -466,7 +466,7 @@ test.describe('W1434 — Co-op Gates', () => {
     const far = Math.max(6500, pwr * 2);                   // Gate 1's real REC when the hunter is that far under
     await open(far);
     await expect(warn).toHaveClass(/far/);
-    await expect(warn.locator('b')).toHaveText('TOO STRONG FOR YOU');
+    await expect(warn.locator('b')).toHaveText('Too strong for you');
     await expect(warn.locator('span')).toHaveText('Your power is ' + n(pwr) + '. Pairs this far under ' + n(far) + ' almost never win.');
     await expect(page.locator('#arena-body #ct-hero [data-ct="invite"]')).toBeVisible();   // a warning, not a lock
     if (SHOTS) { await page.waitForSelector('#arena-body .ct-tw.ready'); await page.waitForTimeout(900); }
@@ -486,7 +486,7 @@ test.describe('W1434 — Co-op Gates', () => {
     const near = Math.ceil(pwr / 0.9);
     await open(near);
     await expect(warn).not.toHaveClass(/far/);
-    await expect(warn.locator('b')).toHaveText('BELOW RECOMMENDED');
+    await expect(warn.locator('b')).toHaveText('Below recommended');
     await expect(warn.locator('span')).toHaveText('Your power is ' + n(pwr) + '. Under ' + n(near) + ', most pairs lose without Full Restore and Full Revival.');
     await page.locator('#arena-body [data-ct="invite"]').click();
     await expect(page.locator('#arena-body .ct-risk li.pw')).toHaveText('Your power is ' + n(pwr) + ', under the ' + n(near) + ' this boss is built for.');
@@ -504,7 +504,7 @@ test.describe('W1434 — Co-op Gates', () => {
     const card = page.locator('#ct-inv');
     await expect(card).toBeVisible();
     await expect(card.locator('.notice-card-title')).toHaveText('julius invites you');
-    await expect(card.locator('.ct-inv-sub')).toHaveText('GATE 1 · THE GATEWARDEN');
+    await expect(card.locator('.ct-inv-sub')).toHaveText('Gate 1 · The Gatewarden');
     await page.waitForTimeout(400);
     await card.locator('.ct-inv-later').click();
     await expect(card).toHaveCount(0);
@@ -666,7 +666,7 @@ test.describe('Co-op Gates: the store and the bag', () => {
     const card = page.locator('#arena-body .ct-supply');
     await expect(card).toBeVisible();
     await expect(card.locator('.ct-spic')).toHaveCount(7);
-    await expect(card.locator('.ct-new')).toHaveText('NEW');
+    await expect(card.locator('.ct-new')).toHaveText('New');
     await expect(card.locator('.ct-supbal')).toContainText('12,000');
     await expect(page.locator('#arena-body .tw-hdr [data-ct="store"]')).toHaveCount(0);
     // the store: seven supplies with their pictures, souls on top
@@ -737,7 +737,7 @@ test.describe('Co-op Gates: the store and the bag', () => {
   test("a friend's invite: JOIN packs the bag first, with the gate's toll; too few souls and ENTER is locked", async ({ page }) => {
     await boot(page, 0);
     await page.evaluate(() => (window as any).__coopTower.pack(1, { code: 'ROOM7', from: { alias: 'julius' }, floor: 1 }));
-    await expect(page.locator('#arena-body .ct-pack .tw-hl')).toContainText('GATE 1');
+    await expect(page.locator('#arena-body .ct-pack .tw-hl')).toContainText('Gate 1');
     await expect(page.locator('#arena-body .ct-risk')).toContainText('Toll: 100 souls');
     await expect(page.locator('#arena-body .ct-note')).toHaveText('No supplies yet.');
     await setSouls(page, 60);
@@ -1007,7 +1007,7 @@ test.describe('W1435 — Gate 1 loot', () => {
     await tapTile(page);
     const dt = page.locator('#ct-dt');
     await expect(dt).toBeVisible();
-    await expect(dt.locator('.ct-dt-hd')).toContainText('1,500 EVERY KILL');
+    await expect(dt.locator('.ct-dt-hd')).toContainText('1,500 every kill');
     await expect(dt.locator('.ct-dt-row')).toHaveCount(5);
     await expect(dt.locator('.ct-dt-row.mythic')).toContainText("The Gatewarden’s Helm");
     await expect(dt.locator('.ct-dt-row.mythic .od')).toHaveText('1 in 20');
@@ -1016,7 +1016,7 @@ test.describe('W1435 — Gate 1 loot', () => {
     await expect(dt.locator('.ct-dt-row.ultra .x')).toHaveText('5');
     await expect(dt.locator('.ct-dt-row.bg .od')).toHaveText('1 in 50');
     await expect(dt.locator('.ct-dt-row.title')).toContainText('GOAT');
-    await expect(dt.locator('.ct-dt-row.title .od')).toHaveText('0 / 50 KILLS');
+    await expect(dt.locator('.ct-dt-row.title .od')).toHaveText('0 / 50 kills');
     await expect(dt.locator('.ct-dt-row.title .gem')).toHaveClass(/ttl-p19/);   // W1559 — a goat, not the red diamond
     expect(await dt.locator('.ct-dt-row.title .gem').evaluate((el) => getComputedStyle(el).backgroundImage)).toContain('title-icons.webp');
     expect(await page.evaluate(() => (window as any).__coopTower.rates())).toMatchObject({ souls: 1500, helm: 20, shadow: 4, relic: 4, bg: 50, title: 50 });
@@ -1024,9 +1024,9 @@ test.describe('W1435 — Gate 1 loot', () => {
     await page.evaluate(() => (window as any).__coopTower.restore(['helm', 'bg']));
     await page.locator('#arena-body [data-ct="board"]').click();
     await page.locator('#arena-body [data-ct="tower"]').click();
-    await expect(dt.locator('.ct-dt-row.mythic .od')).toHaveText('OWNED');
+    await expect(dt.locator('.ct-dt-row.mythic .od')).toHaveText('Owned');
     await expect(dt.locator('.ct-dt-row.mythic')).toHaveClass(/have/);
-    await expect(dt.locator('.ct-dt-row.bg .od')).toHaveText('OWNED');
+    await expect(dt.locator('.ct-dt-row.bg .od')).toHaveText('Owned');
     await expect(dt.locator('.ct-dt-row.shadow .od')).toHaveText('1 in 4');
   });
 
@@ -1090,12 +1090,12 @@ test.describe('W1435 — Gate 1 loot', () => {
       loot: [{ kind: 'helm', id: 'gatewarden_helm' }, { kind: 'shadow', id: 'gate_gatewarden' }, { kind: 'relic', id: 'crown_of_eternal_night' }, { kind: 'bg', id: 'bg-gatewarden' }] } }));
     const res = page.locator('#ct-res');
     await expect(res.locator('.ct-drops')).toBeVisible();
-    await expect(res.locator('.ct-kc')).toHaveText('KILL 21');
+    await expect(res.locator('.ct-kc')).toHaveText('Kill 21');
     await expect(res.locator('.ct-drop')).toHaveCount(4);
-    await expect(res.locator('.ct-drop.mythic')).toContainText('MYTHIC');
+    await expect(res.locator('.ct-drop.mythic')).toContainText('Mythic');
     await expect(res.locator('.ct-drop.shadow')).toContainText('Shadow of The Gatewarden');
     await expect(res.locator('.ct-drop.ultra')).toContainText('Crown of Eternal Night');
-    await expect(res.locator('.ct-drop.bg')).toContainText('CARD BACKGROUND');
+    await expect(res.locator('.ct-drop.bg')).toContainText('Card background');
     await expect(res).toContainText('+1,500');
     await page.evaluate(() => (window as any).__coopTower.result({ won: true, rounds: 12, floor: 1, rewards: { souls: 1500, kills: 22, loot: [] } }));
     await expect(page.locator('#ct-res .ct-nodrop')).toHaveText('No drop this kill.');
@@ -1116,7 +1116,7 @@ test.describe('W1456 — the invite: who is on, the waiting screen, the friend p
     await page.evaluate(() => (window as any).__coopTower.picker(1));
     const rows = page.locator('#arena-body .ct-fr');
     await expect(rows).toHaveCount(2);                                   // galilea: not on in 30 days
-    await expect(page.locator('#arena-body .ct-grp')).toHaveText(['IN THE APP NOW', 'FRIENDS']);
+    await expect(page.locator('#arena-body .ct-grp')).toHaveText(['In the app now', 'Friends']);
     await expect(rows.nth(0).locator('.nm')).toHaveText('rendell');
     await expect(rows.nth(0).locator('.ct-on')).toHaveCount(1);
     await expect(rows.nth(1).locator('.nm')).toHaveText('julius');
@@ -1141,11 +1141,11 @@ test.describe('W1456 — the invite: who is on, the waiting screen, the friend p
     const st = page.locator('#ct-lstat');
     await expect(st.locator('.ct-wait')).toHaveText('Invite sent to julius');
     await expect(st.locator('.ct-wsub')).toHaveText('julius gets a notification.');
-    await expect(st.locator('.ct-steps li')).toHaveText(['SENT', 'SEEN', 'PACKING']);
-    await expect(st.locator('.ct-steps li.done')).toHaveText(['SENT']);
-    await expect(st.locator('.ct-steps li.cur')).toHaveText(['SEEN']);
+    await expect(st.locator('.ct-steps li')).toHaveText(['Sent', 'Seen', 'Packing']);
+    await expect(st.locator('.ct-steps li.done')).toHaveText(['Sent']);
+    await expect(st.locator('.ct-steps li.cur')).toHaveText(['Seen']);
     await expect(st.locator('.ct-left')).toContainText(/Invite open 1[45]:\d\d/);
-    await expect(page.locator('#arena-body .ct-cancel')).toHaveText('CANCEL INVITE');
+    await expect(page.locator('#arena-body .ct-cancel')).toHaveText('Cancel invite');
     const t0 = await st.locator('#ct-left').innerText();
     await page.waitForTimeout(1300);
     expect(await st.locator('#ct-left').innerText()).not.toBe(t0);     // the clock runs
@@ -1156,8 +1156,8 @@ test.describe('W1456 — the invite: who is on, the waiting screen, the friend p
     await expect(st.locator('.ct-wait')).toHaveText("julius's app has your invite");
     await on({ deliveredAt: now + 2000, seenAt: now + 3000 });
     await expect(st.locator('.ct-wait')).toHaveText('julius is looking at your invite');
-    await expect(st.locator('.ct-steps li.done')).toHaveText(['SENT', 'SEEN']);
-    await expect(st.locator('.ct-steps li.cur')).toHaveText(['PACKING']);
+    await expect(st.locator('.ct-steps li.done')).toHaveText(['Sent', 'Seen']);
+    await expect(st.locator('.ct-steps li.cur')).toHaveText(['Packing']);
     await on({ deliveredAt: now + 2000, seenAt: now + 3000, packingAt: now + 6000 });
     await expect(st.locator('.ct-wait')).toHaveText('julius is packing supplies');
     await expect(st.locator('.ct-wsub')).toHaveText('The fight starts when they enter the gate.');

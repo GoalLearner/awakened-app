@@ -306,3 +306,63 @@
 ~wants to join your guild|möchte deiner Gilde beitreten
 ~{0} wants to join your guild. Tap to view the request.|{0} möchte deiner Gilde beitreten. Tippe, um die Anfrage zu sehen.
 ~Accept all {0}|Alle {0} annehmen
+~Rejoin the fight|Zurück in den Kampf
+~Lobby|Lobby
+~Best gate, fewest rounds|Bestes Tor, wenigste Runden
+~· Best gate, fewest rounds|· Bestes Tor, wenigste Runden
+~Kill {0}|Sieg {0}
+~every kill|pro Sieg
+~{0} every kill|{0} pro Sieg
+~Round {0}|Runde {0}
+~Gate {0} · Round {1}|Tor {0} · Runde {1}
+~Fight Floor {0}|Etage {0} angehen
+~New class: {0}|Neue Klasse: {0}
+~Two marks to {0}|Noch zwei Zeichen bis {0}
+~One mark to {0}|Noch ein Zeichen bis {0}
+~total XP|XP insgesamt
+~days active|aktive Tage
+~day active|aktiver Tag
+~souls, a gift from the First Awakened|Seelen, ein Geschenk des Ersten Erwachten
+~Hunter Report|Jägerbericht
+~{0} lives left today|Heute noch {0} Leben
+~{0} life left today|Heute noch {0} Leben
+~{0} left today|Heute noch {0}
+~Pair|Duo
+~Bond|Bund
+~Surge|Zorn
+~Seen|Gesehen
+~Sent|Gesendet
+~Packing|Packt
+~Gate|Tor
+~Lock|Festlegen
+~Both|Beide
+~Full|Voll
+~Supplies|Vorräte
+~Champion|Champion
+~Turn your steps into an RPG|Mach aus deinen Schritten ein RPG
+~{0}-Rank|Rang {0}
+~Floor {0} · Cleared|Etage {0} · Geschafft
+~Floor {0} · Won|Etage {0} · Gewonnen
+~Gate {0} · Cleared|Tor {0} · Geschafft
+~{0} day|{0} Tag
+~{0} days|{0} Tage
+~{0} kills|{0} Siege
+~Exit|Beenden
+~Rec. {0}|Empf. {0}
+~New|Neu
+~The game is redrawn in carved metal and stone. Your rank stays at the top, and the tabs are now at the bottom.|Das Spiel ist neu gezeichnet, in geschnitztem Metall und Stein. Dein Rang steht oben, die Tabs sind jetzt unten.
+~E-Rank|Rang E
+~D-Rank|Rang D
+~C-Rank|Rang C
+~B-Rank|Rang B
+~A-Rank|Rang A
+~S-Rank|Rang S
+~S+-Rank|Rang S+
+~Co-op Gates|Koop-Tore
+~The climb is not granted. It is recorded.|Der Aufstieg wird nicht geschenkt. Er wird aufgezeichnet.
+~A rank is not given. It is witnessed.|Ein Rang wird nicht verliehen. Er wird bezeugt.
+~What you repeated, you became.|Was du wiederholt hast, bist du geworden.
+~The hunt became record.|Die Jagd wurde zur Chronik.
+~The threshold remains. So do you.|Die Schwelle bleibt. Du auch.
+~You have been acknowledged.|Du wurdest anerkannt.
+~Eligible with: all {0} partners|Möglich mit: allen {0} Partnern

@@ -339,7 +339,7 @@ test('W1545 — floor 105 on the screen: his lines, the Construct cast, the floo
   await page.locator(B + ' .archi-end').click();
   await page.locator(B + ' [data-ar="next"], ' + B + ' .pkb2-result').first().waitFor({ timeout: 20_000 });
   if (await page.locator(B + ' [data-ar="next"]').count()) await page.locator(B + ' [data-ar="next"]').click();
-  await expect(page.locator(B + ' .pkb2-result')).toContainText('FLOOR CLEARED', { timeout: 20_000 });
+  await expect(page.locator(B + ' .pkb2-result')).toContainText('Floor Cleared', { timeout: 20_000 });
   await expect(page.locator(B + ' .pkb2-result .alch-card')).toHaveText('The Tower Is Yours');
   const st = await page.evaluate(() => JSON.parse(localStorage.getItem('hb_arena_v2') || '{}').beyondCleared);
   expect(st).toBe(105);

@@ -104,7 +104,7 @@ test('W1344 — floor 101: two monsters, tap to target, the survivor is ENRAGED,
     if (await page.locator(B + ' [data-ar="next"]').count()) await page.locator(B + ' [data-ar="next"]').click();   // W1501 — the KO waits for CONTINUE
   }
   await expect(page.locator(B + ' .pkb2-result')).toBeVisible({ timeout: 30_000 });
-  await expect(page.locator(B + ' .pkb2-result')).toContainText('FLOOR CLEARED');
+  await expect(page.locator(B + ' .pkb2-result')).toContainText('Floor Cleared');
   await expect(page.locator(B + ' .pkb2-result')).toContainText('The Two Claimants fall');
   await expect(page.locator(B + ' .pkb2-result')).toContainText('DEITY');   // W1535
   await expect(page.locator(B + ' .pkb2-result')).not.toContainText('EXHIBITION');

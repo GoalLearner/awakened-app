@@ -174,7 +174,7 @@ test('W1348 — floor 102: three heads, tap to target, dragonfire, a fall enrage
     if (await page.locator(B + ' [data-ar="next"]').count()) await page.locator(B + ' [data-ar="next"]').click();   // W1501 — the KO waits for CONTINUE
   }
   await expect(page.locator(B + ' .pkb2-result')).toBeVisible({ timeout: 30_000 });
-  await expect(page.locator(B + ' .pkb2-result')).toContainText('FLOOR CLEARED');
+  await expect(page.locator(B + ' .pkb2-result')).toContainText('Floor Cleared');
   await expect(page.locator(B + ' .pkb2-result')).toContainText('King Black Dragon falls');
   await expect(page.locator(B + ' .pkb2-result')).toContainText('Dragon Slayer');
   await expect(page.locator(B + ' .pkb2-result')).not.toContainText('EXHIBITION');

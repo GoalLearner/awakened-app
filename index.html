@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-title" content="Awakened">
   <meta name="theme-color" content="#0a0a0a">
   <!-- W1588 — the hunter's language. First, so the page is never seen in the wrong one. -->
-  <script src="lang/lang.js?v=35"></script>
+  <script src="lang/lang.js?v=36"></script>
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="icon-192.png">
   <title data-own>Awakened</title>
@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=JetBrains+Mono:wght@400;500;700;800&family=Grenze+Gotisch:wght@400..900&family=Chakra+Petch:wght@500;600;700&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Sofia+Sans:wght@400;500;600;700;800&family=Sofia+Sans+Condensed:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=1031">
+  <link rel="stylesheet" href="styles.css?v=1032">
   <!-- Preload tab-bar icons so they render instantly on first paint
        instead of pop-in. Above the fold, always visible — eager load. -->
   <link rel="preload" as="image" href="assets/tab-icons/tab-status.png">
@@ -2218,7 +2218,7 @@
   <div id="arena-overlay" class="ar-overlay hidden" aria-hidden="true">
     <div class="ar-sheet" role="dialog" aria-modal="true" aria-label="The Arena">
       <button id="arena-close" class="ar-exit" type="button" aria-label="Exit the Arena">
-        <span>EXIT</span>
+        <span>Exit</span>
         <svg width="11" height="11" viewBox="0 0 11 11" aria-hidden="true"><path d="M1 1l9 9M10 1L1 10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
       </button>
       <div id="arena-body" class="ar-body"></div>
@@ -2287,7 +2287,7 @@
       </button>
       <div class="hr-header">
         <div class="hr-kicker">YOUR MOMENT IS READY</div>
-        <h2 id="hr-title" class="hr-title">Share your Hunter Report</h2>
+        <h2 id="hr-title" class="hr-title">Hunter Report</h2>
       </div>
       <div class="hr-preview-frame">
         <canvas id="hr-canvas" class="hr-canvas" aria-label="Hunter Report card preview"></canvas>
@@ -2301,7 +2301,7 @@
             <path d="M8 1 L8 12 M4 5 L8 1 L12 5" stroke="#1b1405" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
             <path d="M2 9 L2 16 L14 16 L14 9" stroke="#1b1405" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
-          <span>SHARE THIS MOMENT</span>
+          <span>Share</span>
         </button>
         <button id="hr-dismiss-btn" class="hr-cta-ghost" type="button">Dismiss</button>
         <p class="hr-privacy">Only your alias and totals are shown.</p>
@@ -2530,7 +2530,7 @@
   <!-- Achievement unlock popup -->
   <div id="ach-popup" class="ach-popup hidden">
     <div class="ach-popup-card">
-      <div class="ach-popup-label">ACHIEVEMENT UNLOCKED</div>
+      <div class="ach-popup-label">Achievement unlocked</div>
       <div id="ach-popup-icon" class="ach-popup-icon"></div>
       <div id="ach-popup-name" class="ach-popup-name"></div>
       <div id="ach-popup-desc" class="ach-popup-desc"></div>
@@ -2878,7 +2878,7 @@
   <script src="lib/megaForge.js?v=3"></script>
   <script src="lib/battleCamera.js?v=1"></script>
   <script src="lib/battle3d.js?v=1"></script>
-  <script src="app.js?v=2017"></script>
+  <script src="app.js?v=2018"></script>
 
   <!-- Schedule picker sheet -->
   <div id="sched-overlay" class="sched-overlay hidden"></div>
@@ -3005,7 +3005,7 @@
   <div id="rankup-screen" class="rankup-screen hidden">
     <div id="rankup-particles-container"></div>
     <div class="rankup-content">
-      <div id="rankup-top-label" class="rankup-top-label">RANK UP</div>
+      <div id="rankup-top-label" class="rankup-top-label">Rank Up</div>
       <div class="rankup-badge-wrap">
         <div id="rankup-badge" class="rankup-badge-hero"></div>
         <div id="rankup-shockwave" class="rankup-shockwave"></div>
@@ -3018,13 +3018,13 @@
         <div id="rankup-souls-line" class="rankup-souls-line hidden"></div>
       </div>
       <div id="rankup-fa" class="rankup-fa hidden">
-        <div class="rankup-fa-eyebrow">THE FIRST AWAKENED</div>
+        <div class="rankup-fa-eyebrow">The First Awakened</div>
         <p id="rankup-fa-line" class="rankup-fa-line"></p>
       </div>
       <!-- W340 — gated Founder upsell (JS shows it only when IAP is live; W941: C rank up). -->
       <div id="rankup-founder" class="hidden" style="margin: 2px 0 12px;"></div>
-      <button id="rankup-continue" class="rankup-continue-btn">CONTINUE</button>
-      <button id="rankup-share" class="rankup-share-btn hidden" type="button">SHARE YOUR HUNTER REPORT</button>
+      <button id="rankup-continue" class="rankup-continue-btn">Continue</button>
+      <button id="rankup-share" class="rankup-share-btn hidden" type="button">Share your Hunter Report</button>
     </div>
   </div>
 
@@ -3045,13 +3045,13 @@
     <div class="scrim"></div>
     <div class="flash"></div>
     <div class="stage">
-      <div class="eyebrow">DIVISION UP</div>
+      <div class="eyebrow">Division Up</div>
       <div class="title"><span class="L"></span><span class="N"></span></div>
       <div class="ladder"><span class="mk"><svg viewBox="0 0 14 24" aria-hidden="true"><polygon points="7,1 13,12 7,23 1,12"></polygon></svg></span><span class="mk"><svg viewBox="0 0 14 24" aria-hidden="true"><polygon points="7,1 13,12 7,23 1,12"></polygon></svg></span><span class="mk"><svg viewBox="0 0 14 24" aria-hidden="true"><polygon points="7,1 13,12 7,23 1,12"></polygon></svg></span></div>
       <div class="hair"><i></i></div>
       <div class="sub"></div>
       <div class="fact"></div>
-      <div class="tapc">TAP TO CONTINUE</div>
+      <div class="tapc">Tap to continue</div>
     </div>
   </div>
 
