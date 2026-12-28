@@ -48,17 +48,23 @@ for (const [w, h, lang] of [[320, 568, 'en'], [375, 667, 'de'], [393, 852, 'ja']
     expect(m.order).toEqual([...m.order].sort((a, b) => a - b));
   });
 
-test('a boss with a painting wears it; one without keeps the red eye; a slain one says Down', async ({ page }) => {
+test('each week\'s boss wears its own painting; a slain one says Down', async ({ page }) => {
   await boot(page, 393, 852);
-  await gate(page, '2026-12-20');
-  const wg = page.locator('[data-pane="wg"]');
-  await expect(wg.locator('.mu-boss h2')).toHaveText('The Salt Leviathan');
-  expect(await wg.locator('.mu-bpic img').evaluate((i) => (i as HTMLImageElement).naturalWidth)).toBeGreaterThan(300);
-  await page.locator('.mu-wrap [data-wg-close]').first().click(); await page.waitForTimeout(600);
+  const wg = page.locator('[data-pane="wg"]'), seen = new Set<string>();
+  const weeks: [string, string][] = [['2026-12-27', 'The Thornwood King'], ['2027-01-03', 'The Cinder Matriarch'], ['2027-01-10', 'The Drowned Abbot'], ['2027-01-17', 'The Ashen Warden'],
+    ['2027-01-24', 'The Hollow Sovereign'], ['2027-01-31', 'The Pale Colossus'], ['2027-02-07', 'The Grave Tyrant'], ['2027-02-14', 'The Salt Leviathan']];   // W1642
+  for (const [week, name] of weeks) {
+    await gate(page, week);
+    await expect(wg.locator('.mu-boss h2')).toHaveText(name);
+    const img = wg.locator('.mu-bpic img');
+    await expect.poll(() => img.evaluate((i) => (i as HTMLImageElement).naturalWidth)).toBeGreaterThan(1000);
+    seen.add((await img.getAttribute('src'))!);
+    await page.locator('.mu-wrap [data-wg-close]').first().click(); await page.waitForTimeout(600);
+  }
+  expect(seen.size).toBe(8);
   await gate(page, '2026-12-27', { status: 'slain', pct3: 100 });
-  await expect(wg.locator('.mu-boss h2')).not.toHaveText('The Salt Leviathan');
-  await expect(wg.locator('.mu-bpic')).toHaveCount(0);
-  await expect(wg.locator('.mu-boss .mu-emb.is-down svg')).toBeVisible();
+  await expect(wg.locator('.mu-boss.is-down .mu-bpic img')).toBeVisible();
+  await page.screenshot({ path: test.info().outputPath('down.png') });
   await expect(wg.locator('.mu-boss .mu-fs b')).toHaveText('Down');
 });
 

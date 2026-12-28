@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.12';   // W1605: above build 814 (labelled 4.0.12) in TestFlight; 4.0.11 was never released
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.12-w1643';   // 4.0.11
+  const APP_BUILD_TAG = '4.0.12-w1644';   // 4.0.11
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -8387,7 +8387,7 @@
   // Kill Wall, a rally horn for your guild, a share card. Every number is the
   // server's (GET /v1/worldgate) — nothing on screen is simulated.
   const WG_BOSSES = ['The Ashen Warden', 'The Hollow Sovereign', 'The Pale Colossus', 'The Grave Tyrant', 'The Salt Leviathan', 'The Thornwood King', 'The Cinder Matriarch', 'The Drowned Abbot'];
-  const WG_ART = { 'The Salt Leviathan': 'assets/forge/wg-leviathan.webp' };   // W1613 — a boss with no painting yet keeps the red eye in the frame
+  const WG_ART = { 'The Ashen Warden': 'assets/forge/wg-ashen.webp', 'The Hollow Sovereign': 'assets/forge/wg-hollow.webp', 'The Pale Colossus': 'assets/forge/wg-pale.webp', 'The Grave Tyrant': 'assets/forge/wg-grave.webp', 'The Salt Leviathan': 'assets/forge/wg-leviathan.webp', 'The Thornwood King': 'assets/forge/wg-thornwood.webp', 'The Cinder Matriarch': 'assets/forge/wg-cinder.webp', 'The Drowned Abbot': 'assets/forge/wg-abbot.webp' };   // W1642 — all eight painted; one added without a painting keeps the red eye (W1613)
   const _WG_EMBLEM = '<svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M14 3 24 9v10L14 25 4 19V9z" stroke="currentColor" stroke-width="1.6"/><path d="M9 14c1.5-3 8.5-3 10 0-1.5 3-8.5 3-10 0z" fill="currentColor"/><circle cx="14" cy="14" r="1.6" fill="#fff"/></svg>';
   let _wgSheet = null; let _wgTab = 'feed'; let _wgSeg = null; let _wgStriking = false; let _wgWired = false;
   function _wgCache() { try { return JSON.parse(localStorage.getItem(WG_CACHE_KEY) || 'null'); } catch (_) { return null; } }
