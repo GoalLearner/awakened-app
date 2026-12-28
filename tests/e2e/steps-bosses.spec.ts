@@ -140,7 +140,7 @@ test.describe('The steps road past the Wraith (2026-12-02)', () => {
       return { b: w.pool('the_seven_league_stalker'), a: w.pool('the_unending_road'), s: w.pool('the_sevenfold_colossus'), bosses: (window as any).Bosses.BOSSES };
     });
     expect(r.b).not.toContain('the_hollow_crown');
-    expect(r.s).not.toContain('watchkeepers_carapace');
+    expect(r.s.slice().sort()).toEqual(['grips_of_the_third_night', 'striders_of_the_waking_march', 'watchkeepers_carapace']);   // W1659 — the walking set
     for (const n of NEW) expect(r.bosses[n.id].lateAdd).toBe(true);
   });
 });

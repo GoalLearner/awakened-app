@@ -60,7 +60,7 @@ test.describe('The calorie bosses (W1227)', () => {
     }
   });
 
-  test('drops: each pool is exactly its rank\'s sleep-boss relics (the S boss adds the three mythics), and every roll lands inside it', async ({ page }) => {
+  test('drops: each pool is exactly its rank\'s sleep-boss relics (the S boss adds Nightfall, W1659), and every roll lands inside it', async ({ page }) => {
     await boot(page);
     const r = await page.evaluate(({ cal, src }) => {
       const w = window as any, CARDS = w.Drops.CARDS;
@@ -69,7 +69,7 @@ test.describe('The calorie bosses (W1227)', () => {
       for (const c of cal) {
         const pool: string[] = w.__weekBoss.pool(c.id);
         const want = src[c.id] === 'C_GATE' ? cGate
-          : c.id === 'the_calorie_colossus' ? ['crown_of_eternal_night', 'mantle_of_the_sovereign', 'greaves_of_the_umbral_throne', 'nightfall_blade', 'reverie_staff', 'vigil_bow']   // the Sentinel's regalia + W1228 the three mythics
+          : c.id === 'the_calorie_colossus' ? ['crown_of_eternal_night', 'mantle_of_the_sovereign', 'greaves_of_the_umbral_throne', 'nightfall_blade']   // the Sentinel's regalia + W1228 the three mythics
           : Object.keys(CARDS).filter((k) => (src[c.id] as string[]).includes(CARDS[k].source_boss) && CARDS[k].rarity !== 'mythic');
         const rolled = new Set<string>(); let nothing = 0;
         for (let i = 0; i < 400; i++) { const d = w.Drops.rollBossDrop(c.id); if (d && d.card) rolled.add(d.card.id); else nothing++; }
@@ -81,7 +81,7 @@ test.describe('The calorie bosses (W1227)', () => {
     for (const c of CAL) {
       const x = r[c.id];
       expect(x.pool, c.id + ' pool').toEqual(x.want);
-      expect(x.mythic, c.id + ' mythics').toEqual(c.rank === 'S' ? ['nightfall_blade', 'reverie_staff', 'vigil_bow'] : []);   // W1228 — only the S boss
+      expect(x.mythic, c.id + ' mythics').toEqual(c.rank === 'S' ? ['nightfall_blade'] : []);   // W1228 — only the S boss
       expect(x.outside, c.id + ' rolls stay in the pool').toEqual([]);
       expect(x.rolledN, c.id + ' rolls something').toBeGreaterThan(0);
     }

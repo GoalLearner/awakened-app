@@ -11802,7 +11802,7 @@ test.describe('CF · Weekly step bosses (W1070)', () => {
     expect((await card())!.cond).toBe('Beaten this week');
   });
   // W1073 — owner 2026-10-17: "make these drop tables solid more drops the better ... include the most covetted s-drops".
-  test('W1073 — every weekly boss drops its whole rank, and its S jackpot pays a regalia piece or, one time in ten, a mythic', async ({ page }) => {
+  test('W1073 — every weekly boss drops its whole rank (S: its own set, W1659), and its S jackpot pays a regalia piece or, one time in ten, a mythic', async ({ page }) => {
     await week(page, { points: 1200 });
     const r = await page.evaluate(() => {
       const w = window as any;
@@ -11815,6 +11815,8 @@ test.describe('CF · Weekly step bosses (W1070)', () => {
         regalia: roll('the_footsore_herald', [0.005, 0.5, 0.7]),         // under 1%, not a mythic: the third regalia piece
         missE: roll('the_footsore_herald', [0.011]),                     // just over E's 1%: no jackpot
         hitS: roll('the_seventh_night', [0.09, 0.5, 0]),                 // under S's 10%: the crown
+        nightM: roll('the_seventh_night', [0.09, 0.05, 0]), foldM: roll('the_sevenfold_colossus', [0.09, 0.05, 0.9]),   // W1659 — each S weekly boss pays its own mythic
+        nightP: w.__weekBoss.pool('the_seventh_night').slice().sort(), foldP: w.__weekBoss.pool('the_sevenfold_colossus').slice().sort(),
       };
     });
     expect(r.same).toBe(true);
@@ -11823,5 +11825,8 @@ test.describe('CF · Weekly step bosses (W1070)', () => {
     expect(r.regalia).toBe('greaves_of_the_umbral_throne');
     expect(['crown_of_eternal_night', 'mantle_of_the_sovereign', 'greaves_of_the_umbral_throne', 'nightfall_blade', 'reverie_staff', 'vigil_bow']).not.toContain(r.missE);
     expect(r.hitS).toBe('crown_of_eternal_night');
+    expect([r.nightM, r.foldM]).toEqual(['reverie_staff', 'vigil_bow']);
+    expect(r.nightP).toEqual(['circlet_of_lucid_sleep', 'pendant_of_the_seventh_hour', 'shroud_of_the_dreaming_court']);
+    expect(r.foldP).toEqual(['grips_of_the_third_night', 'striders_of_the_waking_march', 'watchkeepers_carapace']);
   });
 });

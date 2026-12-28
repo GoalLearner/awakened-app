@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.13';   // 4.0.12 (build 827) went to review 2026-12-27
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.13-w1658';   // 4.0.11
+  const APP_BUILD_TAG = '4.0.13-w1659';   // 4.0.11
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -1013,7 +1013,11 @@
       coopOnly:   true,
       archetype:  'caster',
       statDomain: 'VIT',
-      dropTable:  { mythic: 0.01, ultra_rare: 0.32 },
+      dropTable:  { mythic: 0.01, ultra_rare: 0.45 },   // W1659 — three days paid the one-day duos' 32%; and every S ultra, the Sovereign's too (no co-op boss had them)
+      pool: {
+        ultra_rare: ['watchkeepers_carapace', 'grips_of_the_third_night', 'striders_of_the_waking_march', 'circlet_of_lucid_sleep', 'shroud_of_the_dreaming_court', 'pendant_of_the_seventh_hour', 'crown_of_eternal_night', 'mantle_of_the_sovereign', 'greaves_of_the_umbral_throne'],
+        mythic:     ['nightfall_blade', 'reverie_staff', 'vigil_bow'],
+      },
     },
     // W1340 — the HALF-EACH duos (owner 2026-11-26: "one player can't carry the load"). Drops are their rank's
     // hard-to-get pieces, split by theme, on their rank's co-op tables: A = the Cloven Titan's shape (ultra .32,
@@ -1055,7 +1059,7 @@
       dropTable:  { mythic: 0.01, ultra_rare: 0.32 },
       pool: {
         ultra_rare: ['watchkeepers_carapace', 'grips_of_the_third_night', 'striders_of_the_waking_march'],
-        mythic:     ['nightfall_blade', 'reverie_staff', 'vigil_bow'],
+        mythic:     ['vigil_bow'],
       },
     },
     the_halved_seraph: {
@@ -1068,15 +1072,15 @@
       dropTable:  { mythic: 0.01, ultra_rare: 0.32 },
       pool: {
         ultra_rare: ['circlet_of_lucid_sleep', 'shroud_of_the_dreaming_court', 'pendant_of_the_seventh_hour'],
-        mythic:     ['nightfall_blade', 'reverie_staff', 'vigil_bow'],
+        mythic:     ['reverie_staff'],
       },
     },
     // W693/W703 — THE GRINNING GOD: the members-only apex raid drop source. A MYTHIC-ONLY
-    // table — no ultras, no rares, nothing else — at a FLAT 2% chance (W1200; W703 was 1%) of ANY mega-rare per
+    // table — no ultras, no rares, nothing else — at a FLAT 1% chance (W1659; W1200 was 2%) of ANY mega-rare per
     // kill (no mercy), split uniformly across the three mythics
-    // → ~0.67% per specific weapon, so the full set is a very long chase. `pool` lists the
+    // → ~0.33% per specific weapon, so the full set is a very long chase. `pool` lists the
     // three by id (their source_boss stays their canonical boss; this doesn't steal or
-    // duplicate them). 98% of wins pay souls only.
+    // duplicate them). 99% of wins pay souls only.
     the_grinning_god: {
       id:         'the_grinning_god',
       name:       'The Grinning God',
@@ -1084,8 +1088,8 @@
       coopOnly:   true,
       archetype:  'caster',
       statDomain: 'VIT',
-      dropTable:  { mythic: 0.02 },   // W1200 — owner 2026-11-13: "the rarest of the rarest of weapons ... maybe 2%" (W703 1%)
-      mvpDropTable: { mythic: 0.04 }, // W1201 — owner 2026-11-13: "Also the mvp gets 4% odds" (the kill's strict-top MVP, flat)
+      dropTable:  { mythic: 0.01 },   // W1659 — owner 2026-12-28: "bring it back down to 1% ... 2% for the MVP"; no ultras. W1200 — owner 2026-11-13: "the rarest of the rarest of weapons ... maybe 2%" (W703 1%)
+      mvpDropTable: { mythic: 0.02 }, // W1659 (was 4%) · W1201 — owner 2026-11-13: "Also the mvp gets 4% odds" (the kill's strict-top MVP, flat)
       pool:       { mythic: ['nightfall_blade', 'reverie_staff', 'vigil_bow'] },
     },
     // The Holiday Gate (Christmas 2026; owner 2026-12-06: "Steps and flights climbed bosses that everyone is automatically
@@ -1449,7 +1453,7 @@
       cadence:          'daily',
       statDomain:       'VIT',
       dropTable:        { mythic: 0.01, ultra_rare: 0.07 },   // W1228 — mythic 1%
-      pool:             { mythic: ['nightfall_blade', 'reverie_staff', 'vigil_bow'], ultra_rare: ['crown_of_eternal_night', 'mantle_of_the_sovereign', 'greaves_of_the_umbral_throne'] },
+      pool:             { mythic: ['nightfall_blade'], ultra_rare: ['crown_of_eternal_night', 'mantle_of_the_sovereign', 'greaves_of_the_umbral_throne'] },
     },
 
     the_ascendant_colossus: {
@@ -1689,6 +1693,9 @@
     // exactly as the W1z.80 loader contract promised (it still renders
     // art-less gracefully if one ever goes missing).
     // Single-key dropTable follows the Grinning God precedent.
+    // W1659 — owner 2026-12-28 on the S gate's drops: "it just seems like a low effort job". How a boss is beaten decides what it drops:
+    // power (calories, Erebus) the Sovereign's set and Nightfall, walking the Watch's set and Vigil, sleep the Dreaming Court's and Reverie.
+    // The Horizon Eater keeps both sets and every mythic: the only solo way to the sleep set without a watch.
     the_starved_sentinel: {
       id:               'the_starved_sentinel',
       name:             'The Starved Sentinel',
@@ -1708,7 +1715,7 @@
       autoKill:         true,   // W1176 — falls by itself, like the Patient Flame (_rhAutoKill)
       huntWindowDays:   3,
       dropTable:        { ultra_rare: 0.20 },
-      pool:             { ultra_rare: ['crown_of_eternal_night', 'mantle_of_the_sovereign', 'greaves_of_the_umbral_throne'] },
+      pool:             { ultra_rare: ['circlet_of_lucid_sleep', 'shroud_of_the_dreaming_court', 'pendant_of_the_seventh_hour'] },
       statDomain:       'VIT',
     },
     the_worldspine: {
@@ -1729,7 +1736,7 @@
       huntWindowDays:   3,
       autoKill:         true,   // W1182 — S is consistency: it falls by itself like the other run bosses (_rhAutoKill)
       dropTable:        { ultra_rare: 0.20 },
-      pool:             { ultra_rare: ['crown_of_eternal_night', 'mantle_of_the_sovereign', 'greaves_of_the_umbral_throne'] },
+      pool:             { ultra_rare: ['watchkeepers_carapace', 'grips_of_the_third_night', 'striders_of_the_waking_march'] },
       statDomain:       'STR',
     },
 
@@ -1847,7 +1854,7 @@
       rank:             'S',
       archetype:        'aggressor',
       flavorShort:      'A giant built from seven days of distance. It wakes every Sunday.',
-      flavorLong:       'Seven suns rise and set across its shoulders. It cannot be beaten in a day or by luck, only by seven thousand steps a day held for a whole week. Bring the week and it kneels.',
+      flavorLong:       'Seven suns rise and set across its shoulders. It cannot be beaten in a day or by luck, only by eight thousand five hundred steps a day held for a whole week. Bring the week and it kneels.',
       killCondShort:    '59,500 steps this week',   // W1189 (was 56,000)
       killCondLong:     'Walk 59,500 verified steps between Sunday and Saturday (the week resets Sunday 12:00 AM Pacific). There is no hunt to start: it falls on its own the moment your week gets there, once a week.',
       failedCopy:       'The week ended first.',
@@ -1857,6 +1864,8 @@
       dropTable:        { ultra_rare: 0.30 },
       poolOfRank:       true,
       weekJackpot:      0.10,   // W1073 — the S jackpot, rank S
+      pool:             { ultra_rare: ['watchkeepers_carapace', 'grips_of_the_third_night', 'striders_of_the_waking_march'] },   // W1659
+      jackpotMythic:    ['vigil_bow'],
       statDomain:       'STR',
     },
 
@@ -1938,6 +1947,8 @@
       dropTable:        { ultra_rare: 0.30 },
       poolOfRank:       true,
       weekJackpot:      0.10,   // W1073 — the S jackpot, rank S
+      pool:             { ultra_rare: ['circlet_of_lucid_sleep', 'shroud_of_the_dreaming_court', 'pendant_of_the_seventh_hour'] },   // W1659
+      jackpotMythic:    ['reverie_staff'],
       statDomain:       'WILL',
     },
   };
@@ -32880,7 +32891,7 @@
       try {
         const dice = (typeof window.__weekJackpotDice === 'function') ? window.__weekJackpotDice : Math.random;
         if (dice() < cfg.weekJackpot) {
-          const ids = dice() < WEEK_JACKPOT.mythicShare ? WEEK_JACKPOT.mythic : WEEK_JACKPOT.regalia;
+          const ids = dice() < WEEK_JACKPOT.mythicShare ? (cfg.jackpotMythic || WEEK_JACKPOT.mythic) : WEEK_JACKPOT.regalia;   // W1659 — an S weekly boss has its own
           jackpot = CARDS[ids[Math.min(ids.length - 1, Math.floor(dice() * ids.length))]] || null;
         }
       } catch (_) { jackpot = null; }
@@ -36576,10 +36587,11 @@
     if (!card) return [];
     let coop = {}; try { coop = (typeof COOP_BOSSES === 'object' && COOP_BOSSES) || {}; } catch (_) {}
     const r = card.rarity;
-    let jackpot = false;
+    let jackpot = false, everyWeek = true;
     try {
-      jackpot = WEEK_JACKPOT.mythic.concat(WEEK_JACKPOT.regalia).indexOf(cardId) >= 0 &&
-        Object.keys(BOSSES).some(function (id) { return BOSSES[id] && BOSSES[id].weekJackpot; });
+      const wk = _weekBossIds().filter(function (id) { return BOSSES[id].weekJackpot; });
+      const pays = wk.filter(function (id) { return (BOSSES[id].jackpotMythic || WEEK_JACKPOT.mythic).concat(WEEK_JACKPOT.regalia).indexOf(cardId) >= 0; });
+      jackpot = pays.length > 0; everyWeek = pays.length === wk.length;   // W1659 — the S pair pay one mythic each
     } catch (_) {}
     const out = [];
     Object.keys(BOSSES).forEach(function (id) {
@@ -36598,12 +36610,12 @@
         (_SRC_RANKS.indexOf(a.rank) - _SRC_RANKS.indexOf(b.rank)) ||
         a.name.localeCompare(b.name);
     });
-    if (jackpot) out.push({ id: null, name: 'Every weekly boss', rank: '', coop: false, jackpot: true });
+    if (jackpot) out.push({ id: null, name: everyWeek ? 'Every weekly boss' : 'Most weekly bosses', rank: '', coop: false, jackpot: true });
     return out;
   }
   // "A", "A and B", "A, B and every weekly boss" — for a sentence.
   function relicSourcesText(cardId) {
-    const names = relicDropSources(cardId).map(function (s, i) { return (s.jackpot && i > 0) ? 'every weekly boss' : s.name; });
+    const names = relicDropSources(cardId).map(function (s, i) { return (s.jackpot && i > 0) ? s.name.charAt(0).toLowerCase() + s.name.slice(1) : s.name; });
     if (names.length < 2) return names[0] || '';
     return names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1];
   }
@@ -36861,14 +36873,14 @@
       const meta = cDef || bDef || {};
       const rank = meta.rank || '?';
       byRank[rank] = byRank[rank] || {};
-      if (byRank[rank][bid]) continue;   // a real source_boss card already owns this node
-      const bg = byRank[rank][bid] = { name: meta.name || bid, coop: !!(cDef || (bDef && bDef.coopOnly)), shared: true, relics: [] };   // W1227 — the Co-op tag was on every pool boss (the Pilgrim, the Sentinel …)
-      const seen = {};
+      const own = byRank[rank][bid];   // W1659 — a boss with relics of its own (the Myrmidon King) lists the others it drops too; those count at their own boss
+      const bg = own || (byRank[rank][bid] = { name: meta.name || bid, coop: !!(cDef || (bDef && bDef.coopOnly)), shared: true, relics: [] });   // W1227 — the Co-op tag was on every pool boss (the Pilgrim, the Sentinel …)
+      const seen = {}; bg.relics.forEach(r => { seen[r.id] = 1; });
       for (const rar in pool) (pool[rar] || []).forEach(cid => {
         if (seen[cid]) return; seen[cid] = 1;
         const c = CARDS[cid]; if (!c || c.rarity === 'common') return;   // W1360 — commons are no more part of a shared boss's list than of any other's (W570): five bosses listed them, badged RARE, and could not reach Full Clear without them
         const e = (inv.cards && inv.cards[cid]) || {};
-        bg.relics.push({ id: cid, name: c.name, rarity: c.rarity, slot: c.slot, art: c.art_path || '', count: e.count || 0, owned: !!e.discovered, date: e.first_acquired_date || null });
+        bg.relics.push({ id: cid, name: c.name, rarity: c.rarity, slot: c.slot, art: c.art_path || '', count: e.count || 0, owned: !!e.discovered, date: e.first_acquired_date || null, also: !!own });
       });
       if (!bg.relics.length) delete byRank[rank][bid];   // W1360
     }
@@ -36898,12 +36910,13 @@
           const bg = byRank[rank][bid];
           bg.relics.sort((x, y) => (_CL_RARORD[x.rarity] - _CL_RARORD[y.rarity]) || x.name.localeCompare(y.name));
           const have = bg.relics.filter(r => r.owned).length;
-          return { name: bg.name, coop: bg.coop, shared: !!bg.shared, jackpot: bg.jackpot || 0, relics: bg.relics, have: have, total: bg.relics.length };
+          return { name: bg.name, coop: bg.coop, shared: !!bg.shared, jackpot: bg.jackpot || 0, relics: bg.relics, have: have, total: bg.relics.length,
+            ownHave: bg.relics.filter(r => r.owned && !r.also).length, ownTotal: bg.relics.filter(r => !r.also).length };
         });
       // W697 — a `shared` pool node (the raid) renders its own block + local seal but is
       // NOT summed into the rank-gate totals (its mythics already count under their
       // canonical boss); double-counting would inflate the S-gate 'X / Y relics'.
-      let have = 0, total = 0; bosses.forEach(b => { if (b.shared) return; have += b.have; total += b.total; });
+      let have = 0, total = 0; bosses.forEach(b => { if (b.shared) return; have += b.ownHave; total += b.ownTotal; });
       out.push({ rank: rank, locked: locked, current: rank === playerRank, bosses: bosses, have: have, total: total });
     }
     return out;
@@ -40175,6 +40188,7 @@
       items: [
         { emoji: '', title: 'A new beginning', description: "The first screens of the game are redrawn, from the Gate to the Tower." },
         { emoji: '', title: 'Every weekly boss in your Collection', description: "All ten weekly bosses are listed now, with the relics they drop." },
+        { emoji: '', title: 'New S-Rank drops', description: "How you beat an S-Rank boss now decides what it drops: one set for power, one for walking, one for sleep." },   // W1659
       ],
     },
     '4.0.12': {
@@ -69892,7 +69906,7 @@
           tree.forEach(function (d) {
             (d.bosses || []).forEach(function (b) {
               if (b.shared) return;
-              have += (b.have | 0); total += (b.total | 0);
+              have += (b.ownHave | 0); total += (b.ownTotal | 0);
             });
           });
           return total > 0 && have === total;
@@ -73428,7 +73442,7 @@
   // (the kill ledger), the summit (floor 100), the best day. `v` is the number the badge shows; the worn pins ride the
   // heartbeat as cardPins [{id, v}] (W1155) so other hunters see the same badge. Progress reuses _wxProg (k 'num').
   // W1312 — THE MYTHICS PIN (owner 2026-11-24: "Yes build the mythics pin"; 2026-11-23: "a pin that counts mythics because
-  // of how rare that drop is and luck based"). The three mythic weapons (1-2% a kill of the hardest bosses, 4% for a raid's
+  // of how rare that drop is and luck based"). The three mythic weapons (1% a kill of the hardest bosses, 2% for a raid's
   // MVP): one names it, two reads "2 MYTHICS", all three "ALL 3 MYTHICS". Earned at the first (stat `mega` = how many),
   // and its number is WHICH (`mythics`, one bit a weapon, below) so another hunter's card names the right one. Weapons
   // only: some mythic looks can be bought, and a status pin is earned. Mythics are never sold (no cap), so owned = found.
@@ -73815,7 +73829,7 @@
     try { const inv = getInventory().cards || {}; st.mythics = MYTHIC_PIN_SLOTS.reduce(function (m, x, i) { return m | ((((inv[x.id] || {}).count) || 0) > 0 ? (1 << i) : 0); }, 0); } catch (_) {}   // W1312
     try {
       let have = 0, total = 0;
-      _buildCollectionTree().forEach(function (d) { (d.bosses || []).forEach(function (b) { if (b.shared) return; have += (b.have | 0); total += (b.total | 0); }); });
+      _buildCollectionTree().forEach(function (d) { (d.bosses || []).forEach(function (b) { if (b.shared) return; have += (b.ownHave | 0); total += (b.ownTotal | 0); }); });
       st.log = have; st.logTotal = Math.max(1, total);
     } catch (_) {}
     try { st.grinning = ((_loadCoopKills()['the_grinning_god'] || {}).count | 0) > 0 ? 1 : 0; } catch (_) {}
@@ -76970,7 +76984,7 @@
     // shrinks. W1234 (owner 2026-11-17, "we have some crazy walkers now" → "Raise the goal"): 200,000 steps + 200 flights
     // in 80h, about 15,000 steps and 15 flights a day each for 4, 10,000 and 10 for 6.
     // W1200 (owner 2026-11-13): 135,000 steps + 150 flights in 80h, about 10,100 steps and 11 flights a day
-    // each for 4, 6,750 and 7.5 for 6. Drops the three mythics (Nightfall/Reverie/Vigil): a 2% chance of one per kill. `special:true` keeps it OUT of the rank-dungeon card list — it is summoned
+    // each for 4, 6,750 and 7.5 for 6. Drops the three mythics (Nightfall/Reverie/Vigil): a 1% chance of one per kill. `special:true` keeps it OUT of the rank-dungeon card list — it is summoned
     // ONLY from the members gate (_openMembersRaid). Mirrors the server COOP_BOSS_CFG.
     the_grinning_god: {
       id:              'the_grinning_god',
@@ -77716,7 +77730,7 @@
     try { earnSouls(reward, 'coop_' + cfg.id); } catch (e) { _logSwallow('coopAward:earnSouls', e); }
     try { _annotateCoopHistorySouls(inst.id, reward); } catch (_) {}   // W809 — history shows what was ACTUALLY earned (MVP + hunger mults included)
     let dropInfo = null;
-    // W1201 — a boss with an MVP table (The Grinning God: 4% instead of 2%) hands it to its MVP, flat.
+    // W1201 — a boss with an MVP table (The Grinning God: 2% instead of 1%) hands it to its MVP, flat.
     let _mvpTable = null;
     try { const _src = BOSSES[cfg.dropSourceBoss || '']; if (_isMvp && _src && _src.mvpDropTable) _mvpTable = _src.mvpDropTable; } catch (_) {}
     try { dropInfo = rollBossDrop(cfg.dropSourceBoss || 'the_steel_wolf', _mvpTable ? { source: 'coop', sourceName: cfg.name, dropTable: _mvpTable } : { source: 'coop', sourceName: cfg.name, luck: _mvpMult * (_hungered ? 1.01 : 1) }); } catch (_) {}

@@ -442,3 +442,9 @@
 ~8 flights of stairs in one day|8 Stockwerke an einem Tag
 ~7h 15m sleep, {0} nights this week|7 h 15 min Schlaf, {0} Nächte diese Woche
 ~4 to 6 hunters: 200,000 steps + 200 flights in 80h|4 bis 6 Jäger: 200.000 Schritte + 200 Stockwerke in 80 h
+~Most weekly bosses|Die meisten Wochenbosse
+~Dropped from {0} and most weekly bosses|Beute von {0} und den meisten Wochenbossen
+~Drops from {0} and most weekly bosses|Beute von {0} und den meisten Wochenbossen
+~New S-Rank drops|Neue Beute auf S-Rang
+~How you beat an S-Rank boss now decides what it drops: one set for power, one for walking, one for sleep.|Wie du einen S-Rang-Boss besiegst, entscheidet jetzt über seine Beute: ein Set für Kraft, eins fürs Gehen, eins für Schlaf.
+~Seven suns rise and set across its shoulders. It cannot be beaten in a day or by luck, only by eight thousand five hundred steps a day held for a whole week. Bring the week and it kneels.|Sieben Sonnen gehen über seinen Schultern auf und unter. Weder an einem Tag noch mit Glück ist er zu besiegen, nur mit achttausendfünfhundert Schritten am Tag, eine ganze Woche lang. Bring die Woche, und er kniet nieder.

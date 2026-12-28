@@ -412,3 +412,9 @@
 ~8 flights of stairs in one day|1日で階段8階分
 ~7h 15m sleep, {0} nights this week|今週{0}晩、7時間15分の睡眠
 ~4 to 6 hunters: 200,000 steps + 200 flights in 80h|4〜6人：80時間で200,000歩＋階段200階分
+~Most weekly bosses|ほとんどの週間ボス
+~Dropped from {0} and most weekly bosses|{0}とほとんどの週間ボスから入手
+~Drops from {0} and most weekly bosses|{0}とほとんどの週間ボスから入手
+~New S-Rank drops|Sランクの新しいドロップ
+~How you beat an S-Rank boss now decides what it drops: one set for power, one for walking, one for sleep.|Sランクボスの倒し方で、ドロップが決まるようになりました。力、歩き、睡眠で、それぞれ別のセットです。
+~Seven suns rise and set across its shoulders. It cannot be beaten in a day or by luck, only by eight thousand five hundred steps a day held for a whole week. Bring the week and it kneels.|その肩の上で、七つの太陽が昇り沈む。一日でも運でも倒せない。倒せるのは、丸一週間、1日8,500歩を歩き続けた者だけ。一週間を捧げれば、それはひざまずく。

@@ -168,7 +168,7 @@ test.describe('Half-each duo bosses (W1340)', () => {
     await expect(page.locator('.coop-goal-unit')).toHaveText('steps each');
   });
 
-  test('each boss drops its themed pieces; the S pair also the mythics', async ({ page }) => {
+  test('each boss drops its themed pieces; the S pair also a mythic each', async ({ page }) => {
     await boot(page, []);
     const r = await page.evaluate(() => {
       const w = window as any;
@@ -187,7 +187,7 @@ test.describe('Half-each duo bosses (W1340)', () => {
     expect(r.boots).toContain('The Bound Kings');
     expect(r.boots).not.toContain('The Halved Seraph');
     expect(r.pendant).toContain('The Halved Seraph');
-    expect(r.night).toEqual(expect.arrayContaining(['The Bound Kings', 'The Halved Seraph']));
+    expect(r.night).not.toContain('The Bound Kings'); expect(r.night).not.toContain('The Halved Seraph');   // W1659 — they pay Vigil and Reverie
     expect(r.dusk).not.toContain('The Yoked Wanderers');   // the easy A piece stays where it is
   });
 });
