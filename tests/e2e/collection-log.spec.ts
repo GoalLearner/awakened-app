@@ -44,11 +44,14 @@ async function open(page: Page, own: Own) {
       return {
         gate: d.querySelector('.cl-dname').textContent as string, locked: d.classList.contains('cl-locked'), done: d.classList.contains('cl-done'), have, total,
         bosses: [].map.call(d.querySelectorAll('.cl-boss'), (b: any) => ({
-          name: (b.querySelector('.cl-bname') as any).firstChild.textContent as string, full: !!b.querySelector('.cl-bseal'),
+          name: (b.querySelector('.cl-bname') as any).textContent as string, id: b.getAttribute('data-cl-boss') as string, full: b.classList.contains('cl-done'),
+          kind: (() => { let k = b.previousElementSibling; while (k && !k.classList.contains('cl-kind')) k = k.previousElementSibling; return k ? k.textContent as string : ''; })(),
+          goal: b.querySelector('.cl-goal').textContent as string,
+          odds: [].map.call(b.querySelectorAll('.cl-gp'), (g: any) => ((g.querySelector('em') || {}).textContent || '') + ':' + g.querySelectorAll('.cl-it').length) as string[],
           frac: (b.querySelector('.cl-bfrac') || { textContent: '' }).textContent as string,
-          tiles: [].map.call(b.querySelectorAll('.cl-relic'), (t: any) => {
-            const owned = !t.classList.contains('cl-mystery'); const nm = t.querySelector('.cl-cname').textContent as string;
-            return { owned, name: owned ? nm : '', rarity: owned ? byName[nm] : '', badge: ((t.querySelector('.cl-rbadge') || {}).textContent || '') as string, slot: (t.querySelector('.cl-slot') || { innerHTML: '' }).innerHTML as string };
+          tiles: [].map.call(b.querySelectorAll('.cl-it'), (t: any) => {
+            const owned = !t.classList.contains('cl-mystery'); const card = C[t.getAttribute('data-cl-card')], nm = card.name as string;
+            return { owned, name: owned ? nm : '', rarity: owned ? byName[nm] : '', badge: t.classList.contains('cl-r-mythic') ? 'Mythic' : t.classList.contains('cl-r-ultra') ? 'Ultra' : t.classList.contains('cl-r-rare') ? 'Rare' : '' as string };
           }),
         })),
       };
@@ -70,7 +73,7 @@ test.describe('W1360 — the Collection Log adds up', () => {
             if (t.owned) { expect(t.rarity, b.name + ' ' + t.name).not.toBe('common'); expect(t.badge, b.name + ' ' + t.name).toBe(BADGE[t.rarity]); names.add(t.name); }
           }
           const have = b.tiles.filter((t: any) => t.owned).length;
-          if (b.frac) expect(b.frac).toBe(have + ' / ' + b.tiles.length);
+          if (b.frac) expect(b.frac).toBe(have + '/' + b.tiles.length);
         }
         expect(names.size, g.gate + ' counts each relic once').toBe(g.have);   // a locked gate too: the market sells its relics at any rank
         if (own === 'nothing' || own === 'commons only') expect(names.size, g.gate).toBe(0);
@@ -85,7 +88,7 @@ test.describe('W1360 — the Collection Log adds up', () => {
     expect(c.total).toBe(16);
     const missing = c.bosses.flatMap((b: any) => b.tiles.filter((t: any) => !t.owned).map((t: any) => b.name + ' ' + t.badge));
     expect(missing.sort()).toEqual(['The Burn Warden Ultra', 'The Gray Pilgrim Ultra', 'The Lullaby Wraith Ultra', 'The Marathon Wraith Ultra', 'The Wayfarer Knight Ultra']);   // W1654 — the C weekly bosses drop them too
-    for (const n of ['The Burn Warden', 'The Gray Pilgrim']) expect(c.bosses.find((b: any) => b.name === n).frac).toBe('5 / 6');
+    for (const n of ['The Burn Warden', 'The Gray Pilgrim']) expect(c.bosses.find((b: any) => b.name === n).frac).toBe('5/6');
   });
 
   test('W1447 — every relic is in the log, the earned ones too: the Signet under the First Awakened, the Helm under the Gatewarden', async ({ page }) => {
@@ -112,18 +115,61 @@ test.describe('W1360 — the Collection Log adds up', () => {
       const node = gates.find((g) => g.gate === b.rank + '-Rank Gate')!.bosses.find((x: any) => x.name === b.name);
       expect(node, b.name + ' is in the ' + b.rank + '-Rank Gate').toBeTruthy();
       for (const t of node.tiles) if (t.rarity !== 'mythic') expect(b.table[t.rarity], b.name + ' can drop ' + t.name).toBeGreaterThan(0);
+      expect(node.kind).toBe('Weekly');
     }
     const s = gates.find((g) => g.gate === 'S-Rank Gate')!;
     expect(s.total, 'shared relics are not counted twice').toBe(15);
-    expect(s.bosses.find((x: any) => x.name === 'The Sevenfold Colossus').tiles[0].name).toBe('The Gatewarden’s Helm');
-    expect(s.bosses.find((x: any) => x.name === 'The Seventh Night').tiles.some((t: any) => t.rarity === 'mythic')).toBe(false);
-    for (const own of [true, false]) {   // found or not, both places say who drops it
-      const says = await page.evaluate((has) => {
+    expect(s.bosses.find((x: any) => x.name === 'The Sevenfold Colossus').odds).toEqual(['30%:3', '9%:3', '5%:1', '1%:1']);   // W1660 — its set, the jackpot's Sovereign set, the Helm, Vigil
+    expect(s.bosses.find((x: any) => x.name === 'The Seventh Night').odds).toEqual(['30%:3', '9%:3', '1%:1']);
+    await page.evaluate(() => document.getElementById('tab-items')!.click());
+    await page.locator('#cl-lens [data-mode="collection"]').click();
+    // found or not, a tap on the Helm says who drops it
+    for (const own of [true, false]) {
+      await page.evaluate((has) => {
         const w = window as any; w.Drops.state.cards.gatewarden_helm.discovered = has; w.renderCollectionLog();
-        return [].filter.call(document.querySelectorAll('#cl-dungeons .cl-relic'), (t: any) => /Gatewarden’s Helm/.test(t.textContent)).map((t: any) => t.querySelector('.cl-cdate:last-child').textContent);
+        (document.querySelector('[data-cl-boss="the_sevenfold_colossus"] [data-cl-card="gatewarden_helm"]') as HTMLElement).click();
       }, own);
-      expect(says).toEqual(['5% from The Gatewarden or The Sevenfold Colossus', '5% from The Gatewarden or The Sevenfold Colossus']);
+      const card = page.locator(own ? '#carddetail-source' : '#mystery-card-source');
+      await expect(card).toContainText('The Gatewarden');
+      await expect(card).toContainText('The Sevenfold Colossus');
+      await page.keyboard.press('Escape');
     }
+  });
+
+  // W1660 — owner 2026-12-28: "Let's go over it and organize it" (Solo, Weekly, Co-op, Earned; the goal and the odds on every boss)
+  test('W1660 — the S gate in four parts; every boss has its goal, and its odds are the kill\u2019s own', async ({ page }) => {
+    const gates = await open(page, 'nothing');
+    const s = gates.find((g) => g.gate === 'S-Rank Gate')!;
+    expect(s.bosses.map((b: any) => [b.kind, b.name])).toEqual([
+      ['Solo', 'Erebus, the Shadow Sovereign'], ['Solo', 'The Calorie Colossus'], ['Solo', 'The Horizon Eater'], ['Solo', 'The Worldspine'], ['Solo', 'The Starved Sentinel'],
+      ['Weekly', 'The Sevenfold Colossus'], ['Weekly', 'The Seventh Night'],
+      ['Co-op', 'The Bound Kings'], ['Co-op', 'The Halved Seraph'], ['Co-op', 'The Myrmidon King'], ['Co-op', 'The Grinning God'], ['Co-op', 'The Gatewarden'],
+      ['Earned', '8K Streak'], ['Earned', 'The First Awakened'],
+    ]);
+    const odds = (n: string) => s.bosses.find((b: any) => b.name === n).odds;
+    expect(odds('Erebus, the Shadow Sovereign')).toEqual(['30%:3', '1%:1']);
+    expect(odds('The Horizon Eater')).toEqual(['7%:6', '1%:3']);
+    expect(odds('The Myrmidon King')).toEqual(['45%:9', '1%:3']);
+    expect(odds('The Grinning God')).toEqual(['1% · MVP 2%:3']);
+    expect(odds('The Gatewarden')).toEqual(['5%:1']);
+    for (const g of gates) for (const b of g.bosses) {
+      expect(b.goal.length, b.name + ' says how it is beaten').toBeGreaterThan(5);
+      expect(b.goal).not.toContain('expires');
+      if (b.kind !== 'Earned') for (const o of b.odds) expect(o, g.gate + ' ' + b.name + ' has odds on every relic').toMatch(/^\d/);
+    }
+  });
+
+  test('W1660 — it fits a 320 phone and never scrolls sideways', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
+    await open(page, 'everything');
+    await page.evaluate(() => document.getElementById('tab-items')!.click());
+    await page.locator('#cl-lens [data-mode="collection"]').click();
+    const over = await page.evaluate(() => {
+      document.querySelectorAll('#cl-dungeons .cl-dungeon').forEach((d) => d.classList.add('cl-open'));
+      const r = document.getElementById('cl-dungeons')!.getBoundingClientRect();
+      return [...document.querySelectorAll('#cl-dungeons .cl-boss, #cl-dungeons .cl-it, #cl-dungeons .cl-bname, #cl-dungeons .cl-bfrac')].filter((e) => { const b = e.getBoundingClientRect(); return b.right > r.right + 1 || b.left < r.left - 1; }).length;
+    });
+    expect(over).toBe(0);
   });
 
   test('every relic and no common: every boss is a Full Clear', async ({ page }) => {

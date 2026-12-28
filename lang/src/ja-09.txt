@@ -418,3 +418,11 @@
 ~New S-Rank drops|Sランクの新しいドロップ
 ~How you beat an S-Rank boss now decides what it drops: one set for power, one for walking, one for sleep.|Sランクボスの倒し方で、ドロップが決まるようになりました。力、歩き、睡眠で、それぞれ別のセットです。
 ~Seven suns rise and set across its shoulders. It cannot be beaten in a day or by luck, only by eight thousand five hundred steps a day held for a whole week. Bring the week and it kneels.|その肩の上で、七つの太陽が昇り沈む。一日でも運でも倒せない。倒せるのは、丸一週間、1日8,500歩を歩き続けた者だけ。一週間を捧げれば、それはひざまずく。
+~Unknown relic|未知のレリック
+~Weekly|週間
+~Co-op Gate|共闘ゲート
+~{0} steps in a day|1日で{0}歩
+~{0} flights in a day|1日で階段{0}階分
+~A new Collection|新しいコレクション
+~Every gate is sorted into Solo, Weekly, Co-op and Earned, and each boss shows its goal and its drop odds.|各ゲートをソロ、週間、共闘、獲得に整理。ボスごとに条件とドロップ率が見られます。
+~Strength workout + {0} active calories in a day|1日で筋力トレーニング＋アクティブカロリー{0}kcal

@@ -127,7 +127,7 @@ test.describe('The calorie bosses (W1227)', () => {
     await expect(root).toContainText('The Sweat Imp', { timeout: 8000 });
     const blocks = await page.evaluate((names) => names.map((n: string) => {
       const el = [].find.call(document.querySelectorAll('#cl-dungeons .cl-boss'), (b: any) => (b.querySelector('.cl-bname') || {}).textContent && b.querySelector('.cl-bname').textContent.indexOf(n) === 0) as any;
-      return el ? { name: n, coop: !!el.querySelector('.cl-coop'), tiles: el.querySelectorAll('.cl-grid > *').length } : { name: n, missing: true };
+      return el ? { name: n, coop: (() => { let k = el.previousElementSibling; while (k && !k.classList.contains('cl-kind')) k = k.previousElementSibling; return k.textContent === 'Co-op'; })(), tiles: el.querySelectorAll('.cl-it').length } : { name: n, missing: true };
     }), [...CAL.map((c) => c.name), 'The Gray Pilgrim', 'The Twin Maw']);
     for (const c of CAL) {
       const b = blocks.find((x: any) => x.name === c.name);

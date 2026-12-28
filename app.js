@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.13';   // 4.0.12 (build 827) went to review 2026-12-27
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.13-w1659';   // 4.0.11
+  const APP_BUILD_TAG = '4.0.13-w1660';   // 4.0.11
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -36836,6 +36836,31 @@
     if (e.floor) { let n = ''; try { n = (ASCENT_BOSSES[e.floor] || {}).name || ''; } catch (_) {} return { nodeId: 'floor_' + e.floor, name: n || ('Floor ' + e.floor), rank: c.tier || 'S' }; }
     return null;
   }
+  // W1660 — owner 2026-12-28 on the S-Rank Gate: "Let's go over it and organize it". A gate is read in four parts, and each
+  // boss says how it is beaten and what each group of relics rolls at (the kill's own tables, never a second list).
+  const _CL_KINDS = ['Solo', 'Weekly', 'Co-op', 'Earned'];
+  const _CL_ORDER = ['erebus_the_shadow_sovereign', 'the_calorie_colossus', 'the_horizon_eater', 'the_worldspine', 'the_starved_sentinel', 'the_sevenfold_colossus', 'the_seventh_night', 'the_bound_kings', 'the_halved_seraph', 'the_sleepless_crown', 'the_grinning_god'];   // S: by set, then the big ones
+  function _clKind(id, bg) { return /^(floor|streak)_/.test(id) ? 3 : bg.coop ? 2 : _isWeekBoss(BOSSES[id]) ? 1 : 0; }
+  function _clGoal(id) {
+    if (/^floor_/.test(id)) return 'Beat Ascent floor ' + id.slice(6);
+    if (/^streak_/.test(id)) return '8,000 steps a day, ' + id.slice(7) + ' days in a row';
+    if (/^gate_/.test(id)) return 'Co-op Gate';
+    const co = COOP_BOSSES[id] || Object.values(COOP_BOSSES).find(c => c && c.dropSourceBoss === id);
+    const t = (co && co.killCondShort) || (BOSSES[id] || {}).killCondShort || '';
+    return t.replace(/^(?:Walk |Climb )?([\d,]+)\+ (?:verified )?(steps|flights) (?:before the hunt expires|today|in a single day)$/, '$1 $2 in a day').replace(/^Verified strength workout AND (\d+)\+ active kcal before the hunt expires$/, 'Strength workout + $1 active calories in a day');
+  }
+  // The percent a kill of this boss gives this relic's group ('' when its roll never lands there).
+  function _clPct(id, r) {
+    if (r.id === S_DROPS.helm.id) return S_DROPS.helm.pct;
+    const cfg = BOSSES[id]; if (!cfg) return 0;
+    const jm = cfg.jackpotMythic || WEEK_JACKPOT.mythic;
+    if (cfg.weekJackpot && jm.indexOf(r.id) >= 0) return cfg.weekJackpot * WEEK_JACKPOT.mythicShare * 100;
+    if (cfg.weekJackpot && WEEK_JACKPOT.regalia.indexOf(r.id) >= 0) return cfg.weekJackpot * (1 - WEEK_JACKPOT.mythicShare) * 100;
+    if (!(_bossDropPools(id)[r.rarity] || []).some(c => c && c.id === r.id)) return 0;
+    if (cfg.dropTable) return (Number(cfg.dropTable[r.rarity]) || 0) * 100;
+    const rt = dropRatesFor(id) || {};
+    return r.rarity === 'ultra_rare' ? rt.ultra_rare * 100 : r.rarity === 'rare' ? rt.rare * (1 - rt.ultra_rare) * 100 : 0;   // the rare roll comes after the ultra's
+  }
   // Live tree: [{rank, locked, current, have, total, bosses:[{name,coop,have,total,relics:[{id,name,rarity,slot,count,owned,date}]}]}]
   function _buildCollectionTree() {
     let inv = { cards: {} }; try { inv = getInventory() || inv; } catch (_) {}
@@ -36891,11 +36916,12 @@
       const cfg = BOSSES[bid];
       if (!cfg || !cfg.poolOfRank) continue;
       const pools = _bossDropPools(bid), list = [];
+      if (cfg.rank === 'S') WEEK_JACKPOT.regalia.concat(cfg.jackpotMythic || WEEK_JACKPOT.mythic).forEach(cid => list.push(CARDS[cid]));   // W1660 — at S the jackpot's relics are the gate's own, so they are shown; the other gates keep the one line
       ['ultra_rare', 'rare'].forEach(rar => { if (Number((cfg.dropTable || {})[rar]) > 0) (pools[rar] || []).forEach(c => list.push(c)); });
       for (const cid in CARDS) if (CARDS[cid] && CARDS[cid].earned && CARDS[cid].earned.also === bid) list.push(CARDS[cid]);
       if (!list.length) continue;
       const rk = byRank[cfg.rank] = byRank[cfg.rank] || {};
-      rk[bid] = { name: cfg.name, coop: false, shared: true, jackpot: cfg.weekJackpot || 0, relics: list.map(c => {
+      rk[bid] = { name: cfg.name, coop: false, shared: true, jackpot: cfg.rank === 'S' ? 0 : (cfg.weekJackpot || 0), relics: list.map(c => {
         const e = (inv.cards && inv.cards[c.id]) || {};
         return { id: c.id, name: c.name, rarity: c.rarity, slot: c.slot, art: c.art_path || '', count: e.count || 0, owned: !!e.discovered, date: e.first_acquired_date || null };
       }) };
@@ -36905,12 +36931,12 @@
       if (!byRank[rank]) continue;
       const locked = pIdx >= 0 && _CL_RANK_ORDER.indexOf(rank) > pIdx;
       const bosses = Object.keys(byRank[rank])
-        .sort((a, b) => (byRank[rank][a].coop ? 1 : 0) - (byRank[rank][b].coop ? 1 : 0) || byRank[rank][a].name.localeCompare(byRank[rank][b].name))
+        .sort((a, b) => (_clKind(a, byRank[rank][a]) - _clKind(b, byRank[rank][b])) || ((_CL_ORDER.indexOf(a) + 1 || 99) - (_CL_ORDER.indexOf(b) + 1 || 99)) || byRank[rank][a].name.localeCompare(byRank[rank][b].name))
         .map(bid => {
           const bg = byRank[rank][bid];
           bg.relics.sort((x, y) => (_CL_RARORD[x.rarity] - _CL_RARORD[y.rarity]) || x.name.localeCompare(y.name));
           const have = bg.relics.filter(r => r.owned).length;
-          return { name: bg.name, coop: bg.coop, shared: !!bg.shared, jackpot: bg.jackpot || 0, relics: bg.relics, have: have, total: bg.relics.length,
+          return { id: bid, kind: _clKind(bid, bg), name: bg.name, coop: bg.coop, shared: !!bg.shared, jackpot: bg.jackpot || 0, relics: bg.relics, have: have, total: bg.relics.length,
             ownHave: bg.relics.filter(r => r.owned && !r.also).length, ownTotal: bg.relics.filter(r => !r.also).length };
         });
       // W697 — a `shared` pool node (the raid) renders its own block + local seal but is
@@ -36922,64 +36948,41 @@
     return out;
   }
 
-  // W1654 — a relic two bosses drop says so on its tile, found or not: the Gatewarden's Helm (owner 2026-12-28: "I want to
-  // show the mythic helmet in the collection and who drops it"). Both roll it at the same 1 in 20.
-  function _clBothDrop(id) {
-    const e = (CARDS[id] || {}).earned, b = e && e.gate && e.also && BOSSES[e.also];
-    return b ? S_DROPS.helm.pct + '% from ' + e.boss + ' or ' + b.name : '';
+  // One relic: its picture, or a question mark until it is found (a mythic is always shown, dimmed). A tap opens its card,
+  // which names it and every boss that drops it.
+  function _clRelicTile(r) {
+    const rcls = _CL_RARCLS[r.rarity] || '', shown = r.owned || r.rarity === 'mythic';
+    return '<button type="button" class="cl-it ' + rcls + (r.owned ? '' : ' cl-mystery') + '" data-cl-card="' + esc(r.id) + '" data-n="' + (r.owned ? r.count : 0) + '" aria-label="' + esc(shown ? r.name : 'Unknown relic') + '">' +
+      (shown ? '<svg class="cl-slot" viewBox="0 0 24 24" aria-hidden="true">' + (_CL_SLOTG[r.slot] || '') + '</svg>' + (r.art ? '<img class="cl-art-img" data-cl-art="' + esc(r.art) + '" alt="" />' : '') : '<span class="cl-q">?</span>') +
+      (r.owned && r.count > 1 ? '<b class="cl-n">×' + r.count + '</b>' : '') +
+    '</button>';
   }
-  function _clRelicTile(r, locked) {
-    const rcls = _CL_RARCLS[r.rarity] || '';
-    const tag = _CL_RARTAG[r.rarity] || '';   // W1360 — a rarity with no badge gets none; it used to be called RARE
-    const hex = _CL_RARHEX[r.rarity] || '#a78bfa';
-    const glyph = _CL_SLOTG[r.slot] || '';
-    if (!r.owned && r.rarity === 'mythic') {
-      const e = (CARDS[r.id] || {}).earned;
-      const how = _clBothDrop(r.id) || (!e ? 'Mega-rare drop' : e.streak ? '8,000 steps a day, ' + e.streak + ' days in a row' : 'Beat ' + getCardDropSourceLabel(CARDS[r.id]));
-      return '<div class="cl-relic cl-mystery cl-seen ' + rcls + '">' +
-        '<div class="cl-art">' + (r.art ? '<img class="cl-art-img" data-cl-art="' + esc(r.art) + '" alt="" />' : '') + '<span class="cl-rbadge cl-ghost ' + rcls + '" style="--bc:' + hex + '">' + tag + '</span></div>' +
-        '<div class="cl-cmeta"><div class="cl-cname">' + esc(r.name) + '</div><div class="cl-cdate">' + esc(how) + '</div></div>' +
-      '</div>';
-    }
-    if (!r.owned) {
-      return '<div class="cl-relic cl-mystery ' + rcls + '">' +
-        '<div class="cl-art cl-myst">' +
-          '<svg class="cl-slot" viewBox="0 0 24 24" style="color:' + hex + '">' + glyph + '</svg>' +
-          '<span class="cl-q">?</span>' +
-          (tag ? '<span class="cl-rbadge cl-ghost ' + rcls + '" style="--bc:' + hex + '">' + tag + '</span>' : '') +
-        '</div>' +
-        '<div class="cl-cmeta">' +
-          '<div class="cl-cname cl-muted">' + (locked ? 'Sealed' : 'Undiscovered') + '</div>' +
-        '</div>' +
-      '</div>';
-    }
-    const cnt = (r.count > 0) ? '<span class="cl-cnt"><span class="x">×</span><span class="nn">' + r.count + '</span></span>' : '';
-    const dateStr = _clFmtDate(r.date);
-    return '<div class="cl-relic ' + rcls + '">' +
-      '<div class="cl-art" style="--glow:' + (_CL_RARGLOW[r.rarity] || '') + '">' +
-        '<svg class="cl-slot" viewBox="0 0 24 24" style="color:' + hex + '">' + glyph + '</svg>' +
-        (r.art ? '<img class="cl-art-img" data-cl-art="' + esc(r.art) + '" alt="" />' : '') +
-        (tag ? '<span class="cl-rbadge ' + rcls + '">' + tag + '</span>' : '') + cnt +
-      '</div>' +
-      '<div class="cl-cmeta">' +
-        '<div class="cl-cname">' + esc(r.name) + '</div>' +
-        '<div class="cl-cdate"><span class="dt"></span>' + (dateStr ? 'First · ' + esc(dateStr) : 'Owned') + '</div>' +
-        (_clBothDrop(r.id) ? '<div class="cl-cdate">' + esc(_clBothDrop(r.id)) + '</div>' : '') +
-      '</div>' +
-    '</div>';
+  function _clPortrait(b) {
+    if (b.kind === 3) return '<span class="cl-pt cl-pt--it"><img src="' + esc((b.relics[0] || {}).art || '') + '" alt="" loading="lazy" decoding="async"></span>';
+    if (/^gate_/.test(b.id)) return '<span class="cl-pt cl-pt--gw"><img src="assets/bosses/sh-gatewarden.webp" alt="" loading="lazy" decoding="async"></span>';
+    const c = _HUNT_CUT[b.id] || _KL_CUT[b.id] || [130, 18], x = c[2] == null ? 50 : c[2];
+    return '<span class="cl-pt"><i><img src="' + esc(getBossArtPath(b.id)) + '" alt="" loading="lazy" decoding="async" style="--w:' + Math.max(100, c[0]) + '%;--x:' + x + '%;--y:' + c[1] + '%"></i></span>';
   }
 
   function _clBossBlock(b, locked) {
     const done = b.total > 0 && b.have === b.total && !locked;
-    const seal = done ? '<span class="cl-bseal">' + _CL_CHECK + 'Full Clear</span>' : '<span class="cl-bfrac">' + b.have + ' / ' + b.total + '</span>';
-    const coopTag = b.coop ? '<span class="cl-coop">Co-op</span>' : '';
-    return '<div class="cl-boss' + (done ? ' cl-done' : '') + '">' +
-      '<div class="cl-boss-head">' +
-        '<svg class="cl-bossico" viewBox="0 0 22 22"><path d="M11 2l2.4 5.3L19 8l-4 3.7 1 5.5L11 14.6 6 17.2l1-5.5L3 8l5.6-.7z" stroke="currentColor" stroke-width="1.3" fill="none" stroke-linejoin="round"/></svg>' +
-        '<span class="cl-bname">' + esc(b.name) + coopTag + '</span>' + seal +
-      '</div>' +
+    const groups = [], mvp = ((BOSSES[b.id] || {}).mvpDropTable || {}).mythic;
+    b.relics.forEach(r => {
+      const pct = b.kind === 3 ? 0 : Math.round(_clPct(b.id, r) * 10) / 10, k = pct + '|' + (r.rarity === 'mythic' ? 'm' : r.rarity);
+      let g = groups.find(x => x.k === k);
+      if (!g) groups.push(g = { k: k, pct: pct, rarity: r.rarity, relics: [] });
+      g.relics.push(r);
+    });
+    groups.sort((x, y) => y.pct - x.pct);
+    const say = p => (p >= 2 ? Math.round(p) : p) + '%';
+    return '<div class="cl-boss' + (done ? ' cl-done' : '') + '" data-cl-boss="' + esc(b.id) + '">' +
+      _clPortrait(b) +
+      '<div class="cl-tx"><div class="cl-boss-head"><span class="cl-bname">' + esc(b.name) + '</span><span class="cl-bfrac">' + b.have + '/' + b.total + '</span></div>' +
+        '<div class="cl-goal">' + esc(_clGoal(b.id)) + '</div></div>' +
+      '<div class="cl-drops">' + groups.map(g => '<div class="cl-gp ' + (_CL_RARCLS[g.rarity] || '') + '">' +
+        (g.pct ? '<em>' + say(g.pct) + (mvp && g.rarity === 'mythic' ? ' · MVP ' + say(mvp * 100) : '') + '</em>' : '') +
+        '<div class="cl-grid">' + g.relics.map(_clRelicTile).join('') + '</div></div>').join('') + '</div>' +
       (b.jackpot ? '<div class="cl-bjack">◆ S JACKPOT · ' + (Math.round(b.jackpot * 1000) / 10) + '% a kill: a Sovereign relic, or a mythic.</div>' : '') +   // W1654 — as on its own page
-      '<div class="cl-grid">' + b.relics.map(r => _clRelicTile(r, locked)).join('') + '</div>' +
     '</div>';
   }
 
@@ -37011,7 +37014,7 @@
         '<span class="cl-dright">' + right + '</span>' +
         '<span class="cl-dchev"><svg width="9" height="14" viewBox="0 0 9 14" fill="none"><path d="M1.5 1.5l6 5.5-6 5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>' +
       '</button>' +
-      '<div class="cl-dbody"><div class="cl-dinner"><div class="cl-dgate">' + banner + d.bosses.map(b => _clBossBlock(b, d.locked)).join('') + '</div></div></div>' +
+      '<div class="cl-dbody"><div class="cl-dinner"><div class="cl-dgate">' + banner + _CL_KINDS.map((k, i) => { const l = d.bosses.filter(b => b.kind === i); return l.length ? '<h4 class="cl-kind">' + k + '</h4>' + l.map(b => _clBossBlock(b, d.locked)).join('') : ''; }).join('') + '</div></div></div>' +
     '</div>';
   }
 
@@ -37031,11 +37034,13 @@
     } catch (_) {}
   }
 
-  function renderCollectionLog() {
+  function renderCollectionLog(keepOpen) {
     const root = document.getElementById('cl-dungeons');
     if (!root) return;
     const tree = _buildCollectionTree();
+    const was = keepOpen === true ? [].map.call(root.querySelectorAll('.cl-dungeon'), n => n.classList.contains('cl-open')) : null;
     root.innerHTML = tree.map(_clDungeonSection).join('');
+    if (was) [].forEach.call(root.querySelectorAll('.cl-dungeon'), (n, i) => n.classList.toggle('cl-open', !!was[i]));
     try { _clLoadArt(root); } catch (_) {}
     let have = 0, total = 0, gatesCleared = 0, bossesMastered = 0, ultraHave = 0, ultraTotal = 0;
     tree.forEach(d => {
@@ -37081,7 +37086,11 @@
     const dg = document.getElementById('cl-dungeons');
     if (dg && dg.getAttribute('data-wired') !== '1') {
       dg.setAttribute('data-wired', '1');
-      dg.addEventListener('click', e => { const h = e.target.closest('.cl-dhead'); if (h) h.closest('.cl-dungeon').classList.toggle('cl-open'); });
+      dg.addEventListener('click', e => { const h = e.target.closest('.cl-dhead'); if (h) { h.closest('.cl-dungeon').classList.toggle('cl-open'); return; }
+        const t = e.target.closest('[data-cl-card]'), card = t && CARDS[t.getAttribute('data-cl-card')]; if (!card) return;   // W1660
+        const entry = getInventory().cards[card.id];
+        if (entry && entry.discovered) openCardDetailModal(card, entry); else openMysteryCardModal(card);
+      });
     }
   }
   try { window.renderCollectionLog = renderCollectionLog; } catch (_) {}
@@ -37703,6 +37712,11 @@
   function closeCardDetailModal() {
     const overlay = document.getElementById('carddetail-overlay');
     if (overlay) overlay.classList.add('hidden');
+    try {   // W1660 — a relic sold from its card: the Collection behind it counts again, with the same gates open
+      const id = _carddetailCurrentCardId, coll = document.getElementById('items-collection');
+      const t = id && coll && coll.classList.contains('cl-show') && coll.querySelector('[data-cl-card="' + id + '"]');
+      if (t) { const e = getInventory().cards[id] || {}; if (Number(t.getAttribute('data-n')) !== (e.discovered ? (e.count || 0) : 0)) renderCollectionLog(true); }
+    } catch (_) {}
     _carddetailCurrentCardId = null; // W494 — honor the "cleared on close" contract the stash comment promises
   }
   function setupCardDetailModal() {
@@ -40187,7 +40201,7 @@
       subtitle: 'A new beginning.',
       items: [
         { emoji: '', title: 'A new beginning', description: "The first screens of the game are redrawn, from the Gate to the Tower." },
-        { emoji: '', title: 'Every weekly boss in your Collection', description: "All ten weekly bosses are listed now, with the relics they drop." },
+        { emoji: '', title: 'A new Collection', description: "Every gate is sorted into Solo, Weekly, Co-op and Earned, and each boss shows its goal and its drop odds." },
         { emoji: '', title: 'New S-Rank drops', description: "How you beat an S-Rank boss now decides what it drops: one set for power, one for walking, one for sleep." },   // W1659
       ],
     },

@@ -387,3 +387,11 @@
 ~New S-Rank drops|Nuevo botín de rango S
 ~How you beat an S-Rank boss now decides what it drops: one set for power, one for walking, one for sleep.|La forma de vencer a un jefe de rango S decide ahora qué suelta: un conjunto de poder, uno de caminata y uno de sueño.
 ~Seven suns rise and set across its shoulders. It cannot be beaten in a day or by luck, only by eight thousand five hundred steps a day held for a whole week. Bring the week and it kneels.|Siete soles salen y se ponen sobre sus hombros. No se le vence en un día ni por suerte, solo con ocho mil quinientos pasos al día durante una semana entera. Trae la semana y se arrodillará.
+~Unknown relic|Reliquia desconocida
+~Weekly|Semanales
+~Co-op Gate|Portal Cooperativo
+~{0} steps in a day|{0} pasos en un día
+~{0} flights in a day|{0} pisos en un día
+~A new Collection|Una nueva Colección
+~Every gate is sorted into Solo, Weekly, Co-op and Earned, and each boss shows its goal and its drop odds.|Cada portal se divide en Solitario, Semanales, Cooperativo y Ganados, y cada jefe muestra su objetivo y su probabilidad de botín.
+~Strength workout + {0} active calories in a day|Entrenamiento de fuerza + {0} calorías activas en un día

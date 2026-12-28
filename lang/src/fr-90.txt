@@ -443,3 +443,11 @@
 ~New S-Rank drops|Nouveaux butins de rang S
 ~How you beat an S-Rank boss now decides what it drops: one set for power, one for walking, one for sleep.|La façon de battre un boss de rang S décide désormais de son butin : un ensemble pour la puissance, un pour la marche, un pour le sommeil.
 ~Seven suns rise and set across its shoulders. It cannot be beaten in a day or by luck, only by eight thousand five hundred steps a day held for a whole week. Bring the week and it kneels.|Sept soleils se lèvent et se couchent sur ses épaules. On ne le bat ni en un jour ni par chance, seulement avec huit mille cinq cents pas par jour tenus toute une semaine. Apporte la semaine et il s’agenouille.
+~Unknown relic|Relique inconnue
+~Weekly|Semaine
+~Co-op Gate|Portail coop
+~{0} steps in a day|{0} pas en un jour
+~{0} flights in a day|{0} étages en un jour
+~A new Collection|Une nouvelle Collection
+~Every gate is sorted into Solo, Weekly, Co-op and Earned, and each boss shows its goal and its drop odds.|Chaque portail est trié en Solo, Semaine, Coop et Gagnés, et chaque boss affiche son objectif et ses chances de butin.
+~Strength workout + {0} active calories in a day|Séance de musculation + {0} calories actives en un jour

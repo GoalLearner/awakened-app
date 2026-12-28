@@ -67,8 +67,8 @@ test('the Collection: the Myrmidon King lists all twelve, and the S gate still c
   await page.evaluate(() => { document.getElementById('tab-items')!.click(); (window as any).renderCollectionLog(); });
   const r = await page.evaluate(() => {
     const d = [...document.querySelectorAll('.cl-dungeon')].find((x) => /S-Rank Gate/i.test(x.querySelector('.cl-dname')!.textContent!))!;
-    const n = (b: string) => { const x = [...d.querySelectorAll('.cl-boss')].find((e) => e.querySelector('.cl-bname')!.textContent!.includes(b))!; return x.querySelectorAll('.cl-relic').length; };
+    const n = (b: string) => { const x = [...d.querySelectorAll('.cl-boss')].find((e) => e.querySelector('.cl-bname')!.textContent!.includes(b))!; return x.querySelectorAll('.cl-it').length; };
     return { frac: d.querySelector('.cl-dfrac')!.textContent!.replace(/\s/g, ''), king: n('Myrmidon King'), god: n('Grinning God'), sevenfold: n('Sevenfold'), night: n('Seventh Night') };
   });
-  expect(r).toEqual({ frac: '0/15', king: 12, god: 3, sevenfold: 4, night: 3 });
+  expect(r).toEqual({ frac: '0/15', king: 12, god: 3, sevenfold: 8, night: 7 });
 });
