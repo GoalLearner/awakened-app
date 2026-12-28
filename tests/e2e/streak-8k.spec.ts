@@ -247,5 +247,10 @@ test('60 on the phone alone gives nothing; 60 on the server gives the boots once
   await page.addStyleTag({ content: '#boss-result-overlay{display:none!important}' });
   await expect(page.locator('#reveal-overlay')).toBeVisible({ timeout: 20_000 });
   expect(await page.evaluate(() => [0.3, 0.6, 0.9].every((y) => document.getElementById('reveal-overlay')!.contains(document.elementFromPoint(innerWidth / 2, innerHeight * y))))).toBe(true);
-  await expect(page.locator('#reveal-overlay')).toContainText(/Sixty-Day March/i, { timeout: 15_000 });
+  // those days beat a weekly boss too: when its own drop is shown first, tap it away as a hunter does; the boots are next
+  await expect(async () => {
+    if (!/Sixty-Day March/i.test(await page.locator('#reveal-overlay').innerText())) await page.mouse.click(8, 8);
+    await expect(page.locator('#reveal-overlay')).toContainText(/Sixty-Day March/i, { timeout: 1500 });
+  }).toPass({ timeout: 40_000 });
+  await expect(page.locator('#reveal-overlay')).toHaveClass(/reveal-overlay--mythic/);
 });

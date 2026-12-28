@@ -210,7 +210,7 @@
 ~of the Sixty-Day March|de la Marche des soixante jours
 ~Sixty days on the road. Not one missed.|Soixante jours sur la route. Pas un seul manqué.
 ~Walk 8,000 steps a day, 60 days in a row|Fais 8 000 pas par jour, 60 jours de suite
-~Walk 8,000 steps a day, 60 days in a row. Can’t be bought or sold.|Fais 8 000 pas par jour, 60 jours de suite. Ne peut être ni acheté ni vendu.
+~Walk 8,000 steps a day, 60 days in a row. Can’t be bought or sold.|Fais 8 000 pas par jour, 60 jours de suite. Impossible de les acheter ou de les vendre.
 ~60 days of 8,000 steps|60 jours à 8 000 pas
 ~8,000 steps a day, 60 days in a row|8 000 pas par jour, 60 jours de suite
 ~8,000 STEPS A DAY|8 000 PAS PAR JOUR
@@ -250,3 +250,23 @@
 ~Bond: {0} boss|Lien : {0} boss
 ~Replace {0}|Remplacer {0}
 ~Mega-rare drop|Butin méga-rare
+~⚔ Special attack unlocked:|⚔ Attaque spéciale débloquée :
+~Slot empty|Emplacement vide
+~+{0} Strength +{1} Defense +{2} Speed|+{0} Force +{1} Défense +{2} Vitesse
+~+{0} Strength +{1} Defense|+{0} Force +{1} Défense
+~+{0} Strength +{1} Speed|+{0} Force +{1} Vitesse
+~+{0} Defense +{1} Speed|+{0} Défense +{1} Vitesse
+~Earned {0}|Gagnée : {0}
+~{0} new|{0} nouveaux
+~1 new|1 nouveau
+~· seen by {0}|· vu par {0}
+~{0} replies · seen by {1}|{0} réponses · vu par {1}
+~{0} reply · seen by {1}|{0} réponse · vu par {1}
+~Replying takes {0} rank · you are {1}|Il faut le rang {0} pour répondre · tu es {1}
+~Beat Ascent floor {0}|Vaincs l’étage {0} de l’Ascension
+~Beat Co-op Gate {0}|Termine le Portail coop {0}
+~every weekly boss|chaque boss de la semaine
+~Preview a Mega-Rare drop|Voir un butin méga-rare
+~All six mythics, one after another · nothing is saved|Les six mythiques, l’une après l’autre · rien n’est enregistré
+~Drops from {0} in Co-op Gate {1} and from {2}|Tombe de {0} dans le Portail coop {1} et aussi de {2}
+~one day streak|jour de série

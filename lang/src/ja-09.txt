@@ -201,7 +201,7 @@
 ~Yours to keep, even when the streak ends.|連続が途切れても、ずっとあなたのもの。
 ~{0} / {1} days|{0} / {1}日
 ~Walk 8,000 steps a day for 60 days in a row and earn a Mega-Rare pair of boots. Nobody can buy them.|1日8,000歩を60日連続で歩くと、メガレアのブーツが手に入ります。買うことはできません。
-~Start a new streak|新しい連続を始めよう
+~Start a new streak|新しい記録に挑戦しよう
 ~Best: 1 day|最高：1日
 ~Best: {0} days|最高：{0}日
 ~Today is saved|今日の分は保存済み
@@ -211,7 +211,7 @@
 ~Walk 8,000 steps every day, starting January 1, 2027.|2027年1月1日から毎日8,000歩を歩く。
 ~Reach 8,000 and open Awakened before midnight, or the day is lost.|8,000歩を達成し、夜12時までにAwakenedを開く。開かないとその日は無効。
 ~Miss one day and the streak ends. No exceptions.|1日でも逃すと連続は終わり。例外なし。
-~Ended streaks of 7 days or more stay on the board, crossed out.|終わった連続は、7日以上なら線を引かれてランキングに残る。
+~Ended streaks of 7 days or more stay on the board, crossed out.|途切れた記録は、7日以上なら線を引かれてランキングに残る。
 ~Start again any time. Each streak gets its own row.|いつでも再挑戦できる。連続ごとに別の行で記録される。
 ~Most days ranks first. Ties go to more steps.|日数が多いほど上位。同じ日数なら歩数で決まる。
 ~Steps typed into Apple Health don’t count.|Appleヘルスケアに手入力した歩数は対象外。
@@ -223,4 +223,24 @@
 ~{0} · {1} hunters|{0} · ハンター{1}人
 ~{0} · {1} hunter|{0} · ハンター{1}人
 ~Replace {0}|{0}と交換
-~Mega-rare drop|超激レアドロップ
+~Mega-rare drop|メガレアドロップ
+~⚔ Special attack unlocked:|⚔ 特殊攻撃を解放：
+~Slot empty|空き枠
+~+{0} Strength +{1} Defense +{2} Speed|+{0} 力 +{1} 防御 +{2} 速さ
+~+{0} Strength +{1} Defense|+{0} 力 +{1} 防御
+~+{0} Strength +{1} Speed|+{0} 力 +{1} 速さ
+~+{0} Defense +{1} Speed|+{0} 防御 +{1} 速さ
+~Earned {0}|{0}に獲得
+~{0} new|新着{0}
+~1 new|新着1
+~· seen by {0}|· 閲覧 {0}人
+~{0} replies · seen by {1}|返信{0}件 · 閲覧 {1}人
+~{0} reply · seen by {1}|返信{0}件 · 閲覧 {1}人
+~Replying takes {0} rank · you are {1}|返信には{0}ランクが必要 · 現在は{1}
+~Beat Ascent floor {0}|覚醒の塔の第{0}層を突破
+~Beat Co-op Gate {0}|共闘ゲート{0}を突破
+~every weekly boss|すべての週間ボス
+~Preview a Mega-Rare drop|メガレアドロップを試し見
+~All six mythics, one after another · nothing is saved|ミシック6種を順番に表示 · 何も保存されません
+~Drops from {0} in Co-op Gate {1} and from {2}|共闘ゲート{1}の{0}と、{2}からドロップ
+~one day streak|日連続

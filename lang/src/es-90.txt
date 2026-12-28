@@ -149,7 +149,7 @@
 ~of the Sixty-Day March|de la Marcha de Sesenta Días
 ~Sixty days on the road. Not one missed.|Sesenta días en el camino. Ni uno perdido.
 ~Walk 8,000 steps a day, 60 days in a row|Camina 8,000 pasos al día, 60 días seguidos
-~Walk 8,000 steps a day, 60 days in a row. Can’t be bought or sold.|Camina 8,000 pasos al día, 60 días seguidos. No se puede comprar ni vender.
+~Walk 8,000 steps a day, 60 days in a row. Can’t be bought or sold.|Camina 8,000 pasos al día, 60 días seguidos. No se pueden comprar ni vender.
 ~60 days of 8,000 steps|60 días de 8,000 pasos
 ~8,000 steps a day, 60 days in a row|8,000 pasos al día, 60 días seguidos
 ~8,000 STEPS A DAY|8,000 PASOS AL DÍA
@@ -190,3 +190,23 @@
 ~{0} reply|{0} respuesta
 ~Replace {0}|Reemplazar {0}
 ~Mega-rare drop|Botín megarraro
+~⚔ Special attack unlocked:|⚔ Ataque especial desbloqueado:
+~Slot empty|Espacio vacío
+~+{0} Strength +{1} Defense +{2} Speed|+{0} Fuerza +{1} Defensa +{2} Velocidad
+~+{0} Strength +{1} Defense|+{0} Fuerza +{1} Defensa
+~+{0} Strength +{1} Speed|+{0} Fuerza +{1} Velocidad
+~+{0} Defense +{1} Speed|+{0} Defensa +{1} Velocidad
+~Earned {0}|Ganada: {0}
+~{0} new|{0} nuevos
+~1 new|1 nuevo
+~· seen by {0}|· visto por {0}
+~{0} replies · seen by {1}|{0} respuestas · visto por {1}
+~{0} reply · seen by {1}|{0} respuesta · visto por {1}
+~Replying takes {0} rank · you are {1}|Responder pide rango {0} · tú eres {1}
+~Beat Ascent floor {0}|Vence el piso {0} del Ascenso
+~Beat Co-op Gate {0}|Vence el Portal Cooperativo {0}
+~every weekly boss|todos los jefes semanales
+~Preview a Mega-Rare drop|Ver un botín megarraro
+~All six mythics, one after another · nothing is saved|Las seis míticas, una tras otra · no se guarda nada
+~Drops from {0} in Co-op Gate {1} and from {2}|Cae de {0} en el Portal Cooperativo {1} y también de {2}
+~one day streak|día de racha

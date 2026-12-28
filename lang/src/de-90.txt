@@ -214,7 +214,7 @@
 ~of the Sixty-Day March|des Sechzig-Tage-Marsches
 ~Sixty days on the road. Not one missed.|Sechzig Tage unterwegs. Keinen einzigen verpasst.
 ~Walk 8,000 steps a day, 60 days in a row|Geh 60 Tage in Folge je 8.000 Schritte
-~Walk 8,000 steps a day, 60 days in a row. Can’t be bought or sold.|Geh 60 Tage in Folge je 8.000 Schritte. Kann nicht gekauft oder verkauft werden.
+~Walk 8,000 steps a day, 60 days in a row. Can’t be bought or sold.|Geh 60 Tage in Folge je 8.000 Schritte. Sie können nicht gekauft oder verkauft werden.
 ~60 days of 8,000 steps|60 Tage mit 8.000 Schritten
 ~8,000 steps a day, 60 days in a row|8.000 Schritte am Tag, 60 Tage in Folge
 ~8,000 STEPS A DAY|8.000 SCHRITTE AM TAG
@@ -253,3 +253,23 @@
 ~No replies yet|Noch keine Antworten
 ~Replace {0}|{0} ersetzen
 ~Mega-rare drop|Megaseltener Drop
+~⚔ Special attack unlocked:|⚔ Spezialangriff freigeschaltet:
+~Slot empty|Platz leer
+~+{0} Strength +{1} Defense +{2} Speed|+{0} Stärke +{1} Abwehr +{2} Tempo
+~+{0} Strength +{1} Defense|+{0} Stärke +{1} Abwehr
+~+{0} Strength +{1} Speed|+{0} Stärke +{1} Tempo
+~+{0} Defense +{1} Speed|+{0} Abwehr +{1} Tempo
+~Earned {0}|Verdient: {0}
+~{0} new|{0} neu
+~1 new|1 neu
+~· seen by {0}|· gesehen von {0}
+~{0} replies · seen by {1}|{0} Antworten · gesehen von {1}
+~{0} reply · seen by {1}|{0} Antwort · gesehen von {1}
+~Replying takes {0} rank · you are {1}|Antworten ab Rang {0} · du bist auf {1}
+~Beat Ascent floor {0}|Schaff Etage {0} des Aufstiegs
+~Beat Co-op Gate {0}|Schaff Koop-Tor {0}
+~every weekly boss|jeder Wochenboss
+~Preview a Mega-Rare drop|Megaseltenen Drop ansehen
+~All six mythics, one after another · nothing is saved|Alle sechs mythischen Relikte nacheinander · nichts wird gespeichert
+~Drops from {0} in Co-op Gate {1} and from {2}|Droppt bei: {0}, Koop-Tor {1}; auch bei: {2}
+~one day streak|Tag in Serie

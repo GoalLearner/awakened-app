@@ -174,6 +174,8 @@
     }
     m = /^(Sun|Mon|Tue|Wed|Thu|Fri|Sat)[a-z]*,? (?:· )?(.+)$/i.exec(s);   // "Sat · Dec 26" too: a dot is not how the others part a day from its date
     if (m && depth < 3) { var dd = tr(m[2], depth + 1); if (dd !== m[2]) return like(s, R.day(at(DOW, m[1]), dd)); }
+    m = lang === 'ja' && depth === 0 && !/ in Co-op Gate /.test(s) && /^((?:Dropped|Drops) from )(.+, .+) and (.+)$/.exec(s);
+    if (m) return tr(m[1] + 'X', 1).replace('X', m[2].replace(/, the (?=[A-Z])/g, '\u0001 the ').split(', ').map(function (x) { return tr(x.replace('\u0001', ','), 1); }).join(R.comma) + 'と' + tr(m[3], 1));
     var words = s.match(WORD) || [], best = null, bm = null, seen = {};
     for (var i = 0; i < words.length; i++) {
       var w = words[i].toLowerCase(); if (seen[w] === 1) continue; seen[w] = 1;
@@ -234,6 +236,7 @@
     var v = n.nodeValue; if (!v || done.get(n) === v || !seen(v)) return;
     var p = n.parentElement; if (p && (p.closest(OWNSEL) || (p.matches(NAMESEL) && v.trim() !== 'You'))) return;
     if (p && v.trim() === 'BOARD' && p.matches('.cm-sn')) v = 'Community Board'.toUpperCase();   // the Community's board, not a leaderboard
+    if (v === ' day streak' && n.previousSibling && n.previousSibling.textContent === '1') v = ' one day streak';   // the header's "1 day streak": the word changes after 1
     var o = tr(v, 0); done.set(n, o); if (o !== v) n.nodeValue = o;
   }
   function attrs(e) {
