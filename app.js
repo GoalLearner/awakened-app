@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.12';   // W1605: above build 814 (labelled 4.0.12) in TestFlight; 4.0.11 was never released
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.12-w1647';   // 4.0.11
+  const APP_BUILD_TAG = '4.0.12-w1648';   // 4.0.11
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -18094,9 +18094,14 @@
     return h + _uP2('M32 17.5L37 31 32 46.5 27 31Z', c, _uFl(gl, c), ' fill-opacity=".35"') + _uP2('M32 24V38', a);
   } };
   const ULT_EM_ID = { verdict: 'verdict', starfall: 'starfall', rain: 'heartpiercer', feast: 'feast', quicksilver: 'quick', hellfire: 'hell', storm: 'blades', worldbreaker: 'quake', reaper: 'reaper', arise: 'arise', dawnbreaker: 'dawn', eternal: 'eternal' };
+  // W1648 — the ultimates are painted now (his Midjourney sheet): one strip of twelve, in this order. The last two places wait
+  // for their paintings, so a magic or a ranged weapon's Signature still wears its drawn emblem.
+  const ULT_PAINT = ['verdict', 'feast', 'quicksilver', 'hellfire', 'storm', 'worldbreaker', 'reaper', 'arise', 'dawnbreaker', 'eternal'];
   let _uEmN = 0;
   function ultEmblem(id, size, locked) {
     const uid = id === 'signature' ? ultSignatureId() : id, e = ULT_EM[ULT_EM_ID[uid]]; if (!e) return '';
+    const pn = ULT_PAINT.indexOf(uid);
+    if (pn >= 0) return '<span class="ult-em ult-p' + (locked ? ' is-lk' : '') + '" data-ult="' + uid + '" style="width:' + (size || 64) + 'px;height:' + (size || 64) + 'px;--i:' + pn + '" aria-hidden="true"></span>';
     const z = size || 64, gid = 'uw' + (++_uEmN), c = locked ? '#5d5d78' : e.c, a = locked ? '#4a4a63' : e.a, ring = locked ? '#34344c' : e.c;
     let h = '<svg class="ult-em" width="' + z + '" height="' + z + '" viewBox="0 0 64 64" style="display:block;flex:none;overflow:visible" aria-hidden="true">' +
       '<defs><radialGradient id="' + gid + '" cx="50%" cy="36%" r="70%"><stop offset="0" stop-color="' + (locked ? '#15152a' : e.w) + '"/><stop offset="1" stop-color="#06061a"/></radialGradient></defs>';

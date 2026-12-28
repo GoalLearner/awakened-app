@@ -244,6 +244,9 @@ test.describe('W1168/W1169 — earned ultimates', () => {
     await us(page).locator('[data-us="next"]').click();
     await expect(usPg(page).locator('.us-nm')).toHaveText('Crimson Feast');
     await page.waitForTimeout(450);
+    const art = usPg(page).locator('.us-em .ult-p');   // W1648 — the painted icon, its own place on the strip
+    await expect(art).toHaveAttribute('data-ult', 'feast');
+    expect(await art.evaluate((e) => getComputedStyle(e).backgroundImage)).toContain('ult-icons.webp');
     // the sheet sits above the Ascent: EQUIP is the top element where it is drawn
     const onTop = await page.evaluate(() => { const t = document.querySelector('#ult-sheet [data-us="eq"]') as HTMLElement; const r = t.getBoundingClientRect(); const e = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return !!(e && t.contains(e)); });
     expect(onTop).toBe(true);

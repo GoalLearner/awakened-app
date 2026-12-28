@@ -1,6 +1,6 @@
 // ─────────────────────────────────────────────────────────────
 // INCREMENT THIS VERSION NUMBER WITH EVERY NETLIFY DEPLOYMENT
-const CACHE_VERSION = 'v7.217';
+const CACHE_VERSION = 'v7.218';
 // ─────────────────────────────────────────────────────────────
 
 const CACHE_NAME = 'awakened-cache-' + CACHE_VERSION;
@@ -224,6 +224,7 @@ const PRECACHE_ASSETS = [
   '/assets/forge/big.webp',
   '/assets/forge/feed-icons.webp',
   '/assets/forge/title-icons.webp',
+  '/assets/forge/ult-icons.webp',
   '/assets/forge/title-goat.webp',
   '/assets/forge/crest-a.webp',
   '/assets/forge/crest-b.webp',

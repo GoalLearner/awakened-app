@@ -284,6 +284,7 @@ REQUIRED_ARENA_ART=(
   "assets/forge/tower.webp"
   "assets/forge/feed-icons.webp"
   "assets/forge/title-icons.webp"
+  "assets/forge/ult-icons.webp"
   "assets/forge/title-goat.webp"
   "assets/arena/foe_aggressor.webp"
   "assets/arena/foe_sentinel.webp"
