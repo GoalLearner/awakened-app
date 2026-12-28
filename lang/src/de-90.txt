@@ -279,3 +279,9 @@
 ~Any {0}|Beliebige {0}
 ~All {0}|Alle {0}
 ~Mega|Mega
+~Reach S+|Erreiche S+
+~Reach S|Erreiche S
+~Reach A|Erreiche A
+~Reach C|Erreiche C
+~100K Step Club, or Founder|100K-Club oder Gründer
+~1 shadow|1 Schatten

@@ -42197,3 +42197,79 @@ html.v4 .notice-card{max-height:calc(100vh - 20px);overflow-y:auto;-webkit-overf
 @media (max-height:720px){html.v4 .build-detail-art{width:128px;margin-bottom:6px}html.v4 .build-detail-flavor{font-size:14px;line-height:18px;margin-bottom:7px}html.v4 .build-detail-stats{padding:5px 0}html.v4 .build-detail-sheet{max-height:calc(100vh - 20px)}html.v4 .gp-info-rows{gap:2px;margin-top:8px}html.v4 .gp-info-row{line-height:19px}html.v4 .gp-info-foot{margin-top:6px}}
 @media (max-width:400px){html.v4 .build-picker-tile-badge{top:28px}html[lang=de].v4 .gear-card__slot{font-size:9.5px}}
 html[lang=de].v4 :is(.gear-card__name,.set-relic__name,.build-picker-tile-name){-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word}
+
+/* W1647 - the Wardrobe in the forge look */
+html.v4 #wd-sheet.wx{--wx-gold:#e2ae4d;--wx-gold-hi:#f3c765;--wx-ink:#f4eee1;--wx-ink2:#b9ab8d;--wx-ink3:#8d877b;--wx-soft:#cdbf9f;--wx-line:rgba(141,122,85,.35);--wx-serif:var(--fg-c);--wx-mono:var(--fg-s);--wx-sans:var(--fg-s);--wx-flavor:var(--fg-s);background:var(--fg-page);border-top:1px solid #6d5f45;border-radius:0;box-shadow:none}
+html.v4 #wd-sheet.wx::before{display:none}
+html.v4 #wd-sheet.wx .wx-head{height:44px;padding:0 4px 0 14px}html.v4 #wd-sheet.wx .wx-k{font:700 24px/30px var(--fg-c);letter-spacing:.01em;color:var(--fg-gold)}
+html.v4 #wd-sheet.wx .wx-xb>span{border:0;background:none;color:#d9c79c}html.v4 #wd-sheet.wx .wx-xb svg{width:16px;height:16px}
+html.v4 #wd-sheet.wx .wx-peek{border-radius:4px}
+html.v4 #wd-sheet.wx .wx-tabs{display:flex!important;gap:0;height:46px;margin:2px 12px 0;padding:0;border:0;border-bottom:1px solid rgba(141,122,85,.45);border-radius:0;background:none;overflow-x:auto;overflow-y:hidden}
+html.v4 #wd-sheet.wx .wx-tab-ind{display:none!important}
+html.v4 #wd-sheet.wx .wx-tab{flex:1 0 auto;height:36px;padding:0 9px;gap:0;font:600 16px/22px var(--fg-s);letter-spacing:0;text-transform:none;color:#b9ab8d;border-bottom:3px solid transparent}html.v4 #wd-sheet.wx .wx-tab svg{display:none}
+html.v4 #wd-sheet.wx .wx-tab.on{color:#f4eee1;border-bottom-color:#e2ae4d}
+html.v4 #wd-sheet.wx .wx-vp{margin-top:0}html.v4 #wd-sheet.wx .wx-pane{padding-left:12px;padding-right:12px}
+/* what you wear: one framed row */
+html.v4 #wd-sheet.wx :is(.wx-hl){display:grid;grid-template-columns:118px 1fr;grid-template-rows:1fr auto auto auto 1fr;column-gap:14px;align-items:center;justify-items:start;margin-top:12px;padding:4px 6px;border:solid;border-width:14px 15px;border-image:url(assets/forge/big.webp) 48 52 fill/14px 15px stretch}
+html.v4 #wd-sheet.wx .wx-hl .wx-med{grid-row:1/-1;width:118px;height:118px}
+html.v4 #wd-sheet.wx .wx-med :is(.wx-runes,.wx-med-ring,.wx-med-glow,.wx-motes){display:none}html.v4 #wd-sheet.wx .wx-med :is(.wx-med-frame,.wx-med-flash,.wx-med-sheen){inset:0;border-radius:6px}
+html.v4 #wd-sheet.wx .wx-med-frame{background:none;border:1px solid #e2ae4d;box-shadow:inset 0 0 0 1px #0a0e13}html.v4 #wd-sheet.wx .wx-med-frame .wx-art{inset:2px;border-radius:4px;box-shadow:none}
+html.v4 #wd-sheet.wx .wx-hl-nm{grid-column:2;grid-row:2;margin:0;text-align:left;font:700 22px/27px var(--fg-c);color:var(--fg-gold)}
+html.v4 #wd-sheet.wx .wx-hl-sub{grid-column:2;grid-row:3;height:auto;margin:2px 0 0}html.v4 #wd-sheet.wx .wx-hl-how{grid-column:2;grid-row:4;min-height:0;margin:3px 0 0;padding:0;font:500 15px/20px var(--fg-s);letter-spacing:0;text-align:left;color:var(--fg-tan)}
+html.v4 #wd-sheet.wx :is(.wx-hl-sub,.wx-hl-how):empty{display:none}
+html.v4 #wd-sheet.wx .wx-rar,html.v4 #wd-sheet.wx .wx-tagc{gap:6px;padding:0;background:none;font:600 15px/20px var(--fg-s);letter-spacing:0;text-transform:none}html.v4 #wd-sheet.wx .wx-tagc{color:var(--fg-tan)}html.v4 #wd-sheet.wx .wx-rar::before{display:none}
+html.v4 #wd-sheet.wx .wx-hl-pins .pc-pins{grid-column:2;grid-row:3;margin:6px 0 0;justify-content:flex-start}
+/* sections */
+html.v4 #wd-sheet.wx .wx-sec-h{gap:8px;margin:18px 2px 10px;padding-bottom:5px;border-bottom:1px solid rgba(141,122,85,.45)}html.v4 #wd-sheet.wx .wx-sec-h i{background:none}
+html.v4 #wd-sheet.wx .wx-sec-h span{font:700 19px/24px var(--fg-c);letter-spacing:.01em;text-transform:none;color:var(--fg-gold)}html.v4 #wd-sheet.wx .wx-sec-h b{font:500 15px/20px var(--fg-s);color:var(--fg-tan)}html.v4 #wd-sheet.wx .wx-sec-h b em{color:#fff;font-weight:700}
+/* looks: square portraits */
+html.v4 #wd-sheet.wx :is(.wx-seven,.wx-outs,.wx-looks){display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px 8px}
+html.v4 #wd-sheet.wx :is(.wx-sk,.wx-lk),html.v4 #wd-sheet.wx .wx-seven .wx-sk:first-child{grid-column:auto!important;gap:0;padding:0;border-radius:0;justify-content:flex-start}
+html.v4 #wd-sheet.wx :is(.wx-sk-port,.wx-lk-port){width:100%;height:auto;aspect-ratio:1;border:1px solid #4b4335;border-radius:5px;background:#0d131a;box-shadow:inset 0 0 0 1px #0a0e13}
+html.v4 #wd-sheet.wx :is(.wx-sk,.wx-lk) .wx-art{inset:1px;border-radius:4px}html.v4 #wd-sheet.wx .wx-sk.is-locked .wx-art{filter:grayscale(.35) brightness(.62)}html.v4 #wd-sheet.wx .wx-sk.is-locked .wx-art::after{display:none}
+html.v4 #wd-sheet.wx .wx-ring,html.v4 #wd-sheet.wx .wx-mini-gems{display:none}
+html.v4 #wd-sheet.wx .wx-sk.is-locked .wx-seal,html.v4 #wd-sheet.wx .wx-bt .wx-seal,html.v4 #wd-sheet.wx .wx-gt .wx-seal{left:auto;top:5px;right:5px;bottom:auto;margin:0;transform:none;width:22px;height:22px;clip-path:none;border-radius:4px;background:rgba(10,14,19,.8);color:#d9c79c}html.v4 #wd-sheet.wx .wx-seal::before{display:none}html.v4 #wd-sheet.wx .wx-seal svg{width:12px;height:12px}
+html.v4 #wd-sheet.wx .wx-bt .wx-seal.ok,html.v4 #wd-sheet.wx .wx-gt .wx-seal.ok{background:linear-gradient(#f0c465,#c9942f);color:#1a1206}
+html.v4 #wd-sheet.wx .wx-sk-nm,html.v4 #wd-sheet.wx .wx-lk-nm{min-height:0;margin-top:5px;padding:0;font:600 14px/17px var(--fg-s);color:#f4eee1!important}
+html.v4 #wd-sheet.wx .wx-sk-st,html.v4 #wd-sheet.wx .wx-lk-st{height:auto;margin-top:1px;font:500 13px/17px var(--fg-s);letter-spacing:0;text-transform:none;color:var(--fg-tan);white-space:normal}
+html.v4 #wd-sheet.wx .wx-lk .wx-tagc{display:none}
+html.v4 #wd-sheet.wx .is-earned :is(.wx-sk-st,.wx-bt-st,.wx-gt-st){color:#7fd6a4!important}html.v4 #wd-sheet.wx .is-worn :is(.wx-sk-st,.wx-lk-st,.wx-bt-st,.wx-gt-st){color:#f3c765!important}
+html.v4 #wd-sheet.wx .is-worn :is(.wx-sk-port,.wx-lk-port){border-color:#e2ae4d;box-shadow:inset 0 0 0 1px #0a0e13,0 0 0 1px #e2ae4d}
+html.v4 #wd-sheet.wx .wx-sk-port .wx-bt-prog{height:5px;border-radius:0 0 4px 4px;overflow:hidden}
+/* backgrounds */
+html.v4 #wd-sheet.wx .wx-hb{padding:12px 0 0}html.v4 #wd-sheet.wx .wx-card{height:120px;border:solid;border-width:9px 11px;border-radius:0;border-image:url(assets/forge/long.webp) 34 40/9px 11px stretch;box-shadow:none;background:#0d131a}
+html.v4 #wd-sheet.wx .wx-crest{border-radius:5px;background:#0d131a;box-shadow:0 0 0 1px #e2ae4d}html.v4 #wd-sheet.wx .wx-crest .wx-art{inset:1px;border-radius:4px}
+html.v4 #wd-sheet.wx .wx-card-nm{font-size:20px}html.v4 #wd-sheet.wx .wx-card-cl{margin-top:4px;font:600 15px/20px var(--fg-s);letter-spacing:0;text-transform:none}html.v4 #wd-sheet.wx .wx-card-cl i{display:none}html.v4 #wd-sheet.wx .wx-card-sc b{font:700 22px/26px var(--fg-s)}html.v4 #wd-sheet.wx .wx-card-sc small{margin-top:0;font:500 14px/18px var(--fg-s);letter-spacing:0}
+html.v4 #wd-sheet.wx .wx-hb-nm{margin-top:9px;font:700 20px/25px var(--fg-c);color:var(--fg-gold)}html.v4 #wd-sheet.wx .wx-hb :is(.wx-hl-sub){margin-top:0}html.v4 #wd-sheet.wx .wx-hb .wx-hl-how{text-align:center;margin-top:0}
+html.v4 #wd-sheet.wx .wx-bgrid,html.v4 #wd-sheet.wx .wx-slgrid{gap:8px}
+html.v4 #wd-sheet.wx .wx-bt{border:1px solid #4b4335;border-radius:5px;background:#10171e;box-shadow:inset 0 0 0 1px #0a0e13}html.v4 #wd-sheet.wx .wx-bt.is-worn{border-color:#e2ae4d;box-shadow:0 0 0 1px #e2ae4d}
+html.v4 #wd-sheet.wx .wx-bt.basic{background:#10171e}html.v4 #wd-sheet.wx .wx-bt:not(.basic):not(.wx-sl){height:88px}html.v4 #wd-sheet.wx .wx-bt.full{height:112px!important}
+html.v4 #wd-sheet.wx .wx-bt-tx{left:10px;right:10px;bottom:8px;gap:0}html.v4 #wd-sheet.wx .wx-bt-nm,html.v4 #wd-sheet.wx .wx-bt.full .wx-bt-nm,html.v4 #wd-sheet.wx .wx-bt.basic .wx-bt-nm{font:700 15px/19px var(--fg-s);color:#fff}html.v4 #wd-sheet.wx .wx-bt.full .wx-bt-nm{font:700 18px/23px var(--fg-c)}
+html.v4 #wd-sheet.wx .wx-bt-st{font:500 13px/17px var(--fg-s);letter-spacing:0;text-transform:none;color:#d8ccb1!important}html.v4 #wd-sheet.wx .wx-bt.is-locked>.wx-art{filter:saturate(.75) brightness(.8)}
+html.v4 #wd-sheet.wx .wx-bt-prog{height:4px;background:#0a0e13}html.v4 #wd-sheet.wx .wx-bt-prog i{background:linear-gradient(90deg,#b98328,#f0c465);box-shadow:none}
+html.v4 #wd-sheet.wx .wx-gates{gap:6px}html.v4 #wd-sheet.wx .wx-gt{border:1px solid #4b4335!important;border-radius:5px;box-shadow:none!important}html.v4 #wd-sheet.wx .wx-gt-l{bottom:24px;font:700 20px/24px var(--fg-c);color:#f4eee1!important;text-shadow:0 1px 3px #000}html.v4 #wd-sheet.wx .wx-gt-st{bottom:6px;font:500 13px/17px var(--fg-s);letter-spacing:0;color:#d8ccb1}html.v4 #wd-sheet.wx .wx-gt .wx-seal{right:4px;top:4px}
+/* inks, auras, pins */
+html.v4 #wd-sheet.wx .wx-sl .wx-bt-st{white-space:normal}html.v4 #wd-sheet.wx .wx-mini{border-radius:6px!important;background:none!important;border:1px solid #6d5f45;box-shadow:none!important}html.v4 #wd-sheet.wx .wx-mini .wx-art{inset:1px!important;border-radius:5px!important}
+html.v4 #wd-sheet .pc-pin{border-radius:5px;letter-spacing:0;font:600 13px/18px var(--fg-s)}
+/* one locked item */
+html.v4 #wd-sheet.wx .wx-dt-back{background:rgba(5,7,10,.8);-webkit-backdrop-filter:none;backdrop-filter:none}
+html.v4 #wd-sheet.wx .wx-dt-panel{left:6px;right:6px;bottom:6px;border:solid;border-width:15px 16px;border-radius:0;border-image:url(assets/forge/big.webp) 48 52 fill/15px 16px stretch;background:none;padding-bottom:4px}
+html.v4 #wd-sheet.wx .wx-dt-top{height:22px}html.v4 #wd-sheet.wx .wx-dt-top .wx-grab{display:none}html.v4 #wd-sheet.wx .wx-dt-top .wx-xb{right:-6px;top:-8px;z-index:3}
+html.v4 #wd-sheet.wx .wx-pg{padding:0 6px}html.v4 #wd-sheet.wx .wx-pa{width:210px;height:210px}html.v4 #wd-sheet.wx .wx-pa :is(.wx-pa-glow,.wx-runes,.wx-ring){display:none}html.v4 #wd-sheet.wx .wx-pa .wx-art{inset:0;border:1px solid #e2ae4d;border-radius:6px;filter:none;box-shadow:inset 0 0 0 1px #0a0e13}
+html.v4 #wd-sheet.wx .wx-pa .wx-seal,html.v4 #wd-sheet.wx .wx-pb .wx-seal,html.v4 #wd-sheet.wx .wx-ps .wx-seal{left:auto;top:7px;right:7px;bottom:auto;margin:0;width:26px;height:26px;clip-path:none;border-radius:4px;background:rgba(10,14,19,.85);color:#d9c79c}html.v4 #wd-sheet.wx .wx-ps .wx-seal{display:none}
+html.v4 #wd-sheet.wx .wx-pb{height:150px;border:1px solid #6d5f45;border-radius:5px;box-shadow:none;margin-top:18px}html.v4 #wd-sheet.wx .wx-pb>.wx-art{filter:none}
+html.v4 #wd-sheet.wx .wx-pg-rar{margin-top:10px}html.v4 #wd-sheet.wx .wx-pg-nm,html.v4 #wd-sheet.wx .wx-pg-bg .wx-pg-nm{margin-top:2px;font:700 24px/30px var(--fg-c);color:var(--fg-gold)}html.v4 #wd-sheet.wx .wx-pg-bg .wx-pg-nm{margin-top:10px}html.v4 #wd-sheet.wx .wx-pg-fl{margin-top:2px;font:italic 500 16px/21px var(--fg-s);color:var(--fg-tan)}
+html.v4 #wd-sheet.wx .wx-ms{margin-top:12px;padding:12px 0 0;border:0;border-top:1px solid rgba(141,122,85,.45);border-radius:0;background:none}html.v4 #wd-sheet.wx .wx-ms-c{font:600 17px/22px var(--fg-s)}html.v4 #wd-sheet.wx .wx-ms-m{margin-top:10px}
+html.v4 #wd-sheet.wx .wx-ms-n{margin-top:8px;font:500 15px/20px var(--fg-s);letter-spacing:0;text-transform:none;color:var(--fg-tan)}html.v4 #wd-sheet.wx .wx-ms-n b{font:700 17px/22px var(--fg-s)}html.v4 #wd-sheet.wx .wx-ms-n b small{font:500 15px/20px var(--fg-s)}
+html.v4 #wd-sheet.wx .wx-bar{height:8px;border-radius:2px;background:#0a0e13;box-shadow:0 0 0 1px #4b4335}html.v4 #wd-sheet.wx .wx-bar i{border-radius:2px;background:linear-gradient(90deg,#b98328,#f0c465);box-shadow:none}
+html.v4 #wd-sheet.wx .wx-rkl span{font:700 15px/1 var(--fg-c)}html.v4 #wd-sheet.wx .wx-dots{margin-top:10px;height:44px}html.v4 #wd-sheet.wx .wx-dots .count{font:600 15px/20px var(--fg-s);letter-spacing:0;color:var(--fg-tan)}html.v4 #wd-sheet.wx .wx-dots button.on i{background:#e2ae4d;box-shadow:none}
+html.v4 #wd-sheet.wx :is(.wx-rising,.wx-outs){grid-template-columns:repeat(3,minmax(0,1fr))!important}html.v4 #wd-sheet.wx :is(.wx-rising,.wx-outs) .wx-sk-port{aspect-ratio:1.25}html.v4 #wd-sheet.wx :is(.wx-rising,.wx-outs) .wx-sk .wx-art{background-position:50% 18%}
+html.v4 #wd-sheet.wx .wx-bt.basic .wx-seal{top:50%;margin-top:-11px;right:10px}html.v4 #wd-sheet.wx .wx-bt.basic .wx-bt-tx{align-items:center;bottom:auto}
+html.v4 #wd-sheet.wx .wx-sec-hol span{color:#ef6a6d}html.v4 #wd-sheet.wx .wx-card{touch-action:pan-y;transition:none}
+html.v4 #wd-sheet.wx .wx-card>.wx-art{inset:0}html.v4 #wd-sheet.wx .wx-flyer{border-radius:6px;box-shadow:0 0 0 1px #e2ae4d}html.v4 #wd-sheet.wx .wx-ripple{border-radius:5px;box-shadow:0 0 0 2px #f3c765}
+html.v4 #wd-sheet.wx .wx-chip-new{top:4px;left:4px;transform:none;padding:0 5px;border-radius:4px;font:700 12px/17px var(--fg-s);letter-spacing:0}
+html.v4 #wd-sheet.wx :is(.wx-sk,.wx-lk,.wx-bt,.wx-gt):active{transform:none;filter:brightness(1.15)}
+html.v4 #wd-sheet.wx .wx-bt.basic.is-worn .wx-bt-tx{right:42px}
+html.v4 #wd-sheet.wx .wx-med .wx-aura{inset:-16px}html.v4 #wd-sheet.wx .wx-hl>:not(.wx-med){position:relative;z-index:1}
+@media (max-width:400px){html.v4 #wd-sheet.wx .wx-tab{padding:0 6px;font-size:15px}}
+@media (max-height:720px){html.v4 #wd-sheet.wx .wx-pa{width:132px;height:132px}html.v4 #wd-sheet.wx .wx-pb{height:128px}html.v4 #wd-sheet.wx .wx-dots{margin-top:4px}html.v4 #wd-sheet.wx .wx-ms{margin-top:9px;padding-top:9px}}

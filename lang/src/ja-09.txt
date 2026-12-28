@@ -250,3 +250,9 @@
 ~Any {0}|どれか{0}つ
 ~All {0}|{0}つすべて
 ~Mega|メガ
+~Reach S+|S+に到達
+~Reach S|Sに到達
+~Reach A|Aに到達
+~Reach C|Cに到達
+~100K Step Club, or Founder|10万歩クラブか創設者
+~1 shadow|影1体

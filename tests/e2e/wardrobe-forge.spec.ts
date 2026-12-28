@@ -136,14 +136,14 @@ test.describe('W1143 — Frames, Inks and Auras', () => {
     await expect(tile(page, 'pin', 'wgmvp').locator('.wx-bt-st')).toHaveText('0 / 1');
     await expect(tile(page, 'pin', 'club100k')).toHaveClass(/is-locked/);   // W1158 — no accolade cached on this device, no Prestige
     await expect(tile(page, 'pin', 'prestige')).toHaveClass(/is-locked/);
-    await expect(pane.locator('.wx-hl .pc-pin')).toHaveText('NO PINS');
+    await expect(pane.locator('.wx-hl .pc-pin')).toHaveText('No pins');
     // wear one, then a second
     await tile(page, 'pin', 'steps1m').click();
     await expect(tile(page, 'pin', 'steps1m')).toHaveClass(/is-worn/);
-    await expect(pane.locator('.wx-hl .pc-pins .pc-pin')).toHaveText(['1,000,000 STEPS']);
+    await expect(pane.locator('.wx-hl .pc-pins .pc-pin')).toHaveText(['1,000,000 steps']);
     await tile(page, 'pin', 'bestday').click();
     expect(await page.evaluate(() => (window as any).__wx.state().pins)).toEqual(['steps1m', 'bestday']);
-    await expect(pane.locator('.wx-hl .pc-pins .pc-pin')).toHaveText(['1,000,000 STEPS', '16,250 IN A DAY']);
+    await expect(pane.locator('.wx-hl .pc-pins .pc-pin')).toHaveText(['1,000,000 steps', '16,250 in a day']);
     // a third replaces the oldest; tapping a worn pin takes it off
     await tile(page, 'pin', 'shadows').click();
     expect(await page.evaluate(() => (window as any).__wx.state().pins)).toEqual(['bestday', 'shadows']);
@@ -167,7 +167,7 @@ test.describe('W1143 — Frames, Inks and Auras', () => {
     // W1161 — the worn pin under the medallion is a button: tap its × to take it off; zero pins is allowed and published as []
     await sheet(page).locator('.wx-hl [data-pinrm="shadows"]').click();
     expect(await page.evaluate(() => (window as any).__wx.state().pins)).toEqual([]);
-    await expect(pane.locator('.wx-hl .pc-pin')).toHaveText('NO PINS');
+    await expect(pane.locator('.wx-hl .pc-pin')).toHaveText('No pins');
     expect(await page.evaluate(() => localStorage.getItem('hb_card_pins'))).toBe('[]');
   });
 
@@ -182,11 +182,11 @@ test.describe('W1143 — Frames, Inks and Auras', () => {
     await expect(pane.locator('.wx-sl').first()).toHaveAttribute('data-id', 'mythics');   // the rarest leads the shelf
     const t = tile(page, 'pin', 'mythics');
     await expect(t).toHaveClass(/is-earned/);
-    await expect(t.locator('.pc-pin--mythics')).toHaveText('REVERIE');
+    await expect(t.locator('.pc-pin--mythics')).toHaveText('Reverie');
     await expect(t.locator('.pmy-off')).toHaveCount(2);   // the blade and the bow still dark
     await t.click();
     expect(await page.evaluate(() => (window as any).__wx.state().pins)).toEqual(['mythics']);
-    await expect(pane.locator('.wx-hl .pc-pins .pc-pin')).toHaveText(['REVERIE']);
+    await expect(pane.locator('.wx-hl .pc-pins .pc-pin')).toHaveText(['Reverie']);
     await shot(page, 'forge-07-mythics');
     // the own card wears it as a seal; a visitor's card names the right weapon from the published number
     await page.evaluate(() => document.getElementById('wd-overlay')!.click());
@@ -209,7 +209,7 @@ test.describe('W1143 — Frames, Inks and Auras', () => {
     await tab(page, 'pins').click();
     const t = tile(page, 'pin', 'mythics');
     await expect(t).toHaveClass(/is-locked/);
-    await expect(t.locator('.pc-pin--mythics')).toHaveText('ALL 3 MYTHICS');
+    await expect(t.locator('.pc-pin--mythics')).toHaveText('All 3 mythics');
     await expect(t.locator('.pmy-off')).toHaveCount(0);
     await expect(t.locator('.wx-bt-st')).toHaveText('0 / 1');
     await shot(page, 'forge-09-mythics-locked');
@@ -231,7 +231,7 @@ test.describe('W1143 — Frames, Inks and Auras', () => {
     await tab(page, 'pins').click();
     const pane = sheet(page).locator('.wx-pane[data-pane="pins"]');
     expect(await pane.locator('.wx-sl').evaluateAll((els) => els.slice(0, 5).map((e) => e.getAttribute('data-id')))).toEqual(['mythics', 'godslayer', 'weekly1', 'anomalies', 'everest']);
-    for (const [id, txt] of [['godslayer', 'GOD SLAYER ×2'], ['weekly1', 'WEEKLY #1 ×3'], ['anomalies', '6 ANOMALIES'], ['everest', 'EVEREST CLIMBED']]) {
+    for (const [id, txt] of [['godslayer', 'God slayer ×2'], ['weekly1', 'Weekly #1 ×3'], ['anomalies', '6 anomalies'], ['everest', 'Everest climbed']]) {
       await expect(tile(page, 'pin', id)).toHaveClass(/is-earned/);
       await expect(tile(page, 'pin', id).locator('.pc-pin--' + id)).toHaveText(txt);
       await expect(tile(page, 'pin', id).locator('.pim')).toHaveAttribute('src', 'assets/badges/pin-' + id + '.webp');
@@ -263,11 +263,11 @@ test.describe('W1143 — Frames, Inks and Auras', () => {
     const pane = sheet(page).locator('.wx-pane[data-pane="pins"]');
     expect((await pane.locator('.wx-sl').evaluateAll((els) => els.map((e) => e.getAttribute('data-id')))).slice(-2)).toEqual(['bestday', 'day20k']);
     await expect(tile(page, 'pin', 'day20k')).toHaveClass(/is-earned/);
-    await expect(tile(page, 'pin', 'day20k').locator('.pc-pin--day20k')).toHaveText('20K DAY');
+    await expect(tile(page, 'pin', 'day20k').locator('.pc-pin--day20k')).toHaveText('20K day');
     await tile(page, 'pin', 'day20k').click();
     await tile(page, 'pin', 'bestday').click();
     expect(await page.evaluate(() => (window as any).__wx.state().pins)).toEqual(['day20k', 'bestday']);
-    await expect(pane.locator('.wx-hl .pc-pins .pc-pin')).toHaveText(['20K DAY', '20,140 IN A DAY']);
+    await expect(pane.locator('.wx-hl .pc-pins .pc-pin')).toHaveText(['20K day', '20,140 in a day']);
     await shot(page, 'forge-12-day20k');
     await page.evaluate(() => document.getElementById('wd-overlay')!.click());
     const body = page.locator('#pc-body');
@@ -292,8 +292,8 @@ test.describe('W1143 — Frames, Inks and Auras', () => {
     await tab(page, 'pins').click();
     for (const id of ['godslayer', 'weekly1', 'anomalies', 'everest']) await expect(tile(page, 'pin', id)).toHaveClass(/is-locked/);
     await expect(tile(page, 'pin', 'anomalies').locator('.wx-bt-st')).toHaveText('0 / 5');
-    await expect(tile(page, 'pin', 'anomalies').locator('.pc-pin--anomalies')).toHaveText('5 ANOMALIES');
-    await expect(tile(page, 'pin', 'everest').locator('.pc-pin--everest')).toHaveText('EVEREST CLIMBED');
+    await expect(tile(page, 'pin', 'anomalies').locator('.pc-pin--anomalies')).toHaveText('5 anomalies');
+    await expect(tile(page, 'pin', 'everest').locator('.pc-pin--everest')).toHaveText('Everest climbed');
   });
 
   test('W1313 — Everest counts flights since the hunter began from Apple Health, never lower, never more than 1,000 a day', async ({ page }) => {

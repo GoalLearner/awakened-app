@@ -90,8 +90,8 @@ test.describe('the Outsiders and the look drops (W1565)', () => {
     expect(await sh.locator('.wx-rising .wx-sk').evaluateAll((a) => a.map((e) => e.getAttribute('data-sk')))).toEqual(
       ['phoenixmonk', 'vanguard', 'ascendant', 'stridewalker', 'dragonblood', 'ronin', 'thirdblade', 'starjudge', 'gatebreaker']);
     for (const gone of ['huntmaster', 'unbroken', 'oathbound', 'triarch']) await expect(sh.locator('[data-sk="' + gone + '"]')).toHaveCount(0);
-    await expect(sh.locator('[data-sk="ronin"] .wx-sk-st')).toHaveText('EARNED');
-    await expect(sh.locator('[data-sk="raven"] .wx-sk-st')).toHaveText('1 IN 200');
+    await expect(sh.locator('[data-sk="ronin"] .wx-sk-st')).toHaveText('Earned');
+    await expect(sh.locator('[data-sk="raven"] .wx-sk-st')).toHaveText('1 in 200');
     await expect(sh.locator('[data-sk="phoenixmonk"] .wx-sk-st')).toHaveText('0 / 50');
     await sh.locator('[data-sk="empress"]').click();
     await expect(sh.locator('.wx-pg .wx-ms-c', { hasText: 'A drop from Erebus, 1 in 25' })).toBeVisible();

@@ -44,7 +44,7 @@ test('gate open, nothing dropped: each tab leads with a Holiday group, locked, a
   await expect(sh).toBeVisible();
   const hol = sh.locator('.wx-hol');
   await expect(hol.locator('.wx-sk')).toHaveCount(2);
-  await expect(hol.locator('[data-sk="yulehis"] .wx-sk-st')).toHaveText('GATE DROP');
+  await expect(hol.locator('[data-sk="yulehis"] .wx-sk-st')).toHaveText('Gate drop');
   await expect(hol.locator('[data-sk="yulehers"]')).toHaveClass(/is-locked/);
   await expect(sh.locator('.wx-sec-hol').first()).toContainText('0 / 2');
   await hol.locator('[data-sk="yulehis"]').click();

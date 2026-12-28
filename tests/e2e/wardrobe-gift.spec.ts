@@ -70,7 +70,7 @@ test.describe('A one-of-one look (W1288)', () => {
     const sh = page.locator('#wd-sheet');
     await expect(sh.locator('.wx-sec-h span').first()).toHaveText('Yours Alone');
     await expect(sh.locator('.wx-only .wx-sk')).toHaveCount(1);
-    await expect(sh.locator('.wx-only [data-sk="violetqueen"] .wx-sk-st')).toHaveText('EARNED');
+    await expect(sh.locator('.wx-only [data-sk="violetqueen"] .wx-sk-st')).toHaveText('Earned');
     await expect(sh.locator('.wx-eight .wx-sk')).toHaveCount(8);   // the Elite Eight stay eight
     await sh.locator('[data-sk="violetqueen"]').click();
     await expect(sh.locator('.wx-hl-nm')).toHaveText('The Violet Queen');

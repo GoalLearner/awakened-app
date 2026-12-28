@@ -73,7 +73,7 @@ test.describe('The Rising (W1105)', () => {
     const rising = sh.locator('.wx-rising .wx-sk');
     await expect(rising).toHaveCount(9);
     await expect(sh.locator('.wx-sec-h span', { hasText: 'The Rising' })).toBeVisible();
-    await expect(sh.locator('[data-sk="phoenixmonk"] .wx-sk-st')).toHaveText('EARNED');
+    await expect(sh.locator('[data-sk="phoenixmonk"] .wx-sk-st')).toHaveText('Earned');
     await expect(sh.locator('[data-sk="stridewalker"] .wx-sk-st')).toHaveText('12K / 15K');
     await expect(sh.locator('[data-sk="ronin"]')).toHaveClass(/is-locked/);
     // three per row: the 4th tile starts a new row, level with the 1st

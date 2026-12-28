@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.12';   // W1605: above build 814 (labelled 4.0.12) in TestFlight; 4.0.11 was never released
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.12-w1646';   // 4.0.11
+  const APP_BUILD_TAG = '4.0.12-w1647';   // 4.0.11
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -73780,7 +73780,7 @@
   ];
   const WX_INKS = [
     { id: 'ivory',    n: 'Ivory',    r: 'F', def: 1, css: '#f5f3fb', cond: 'Yours from the start' },
-    { id: 'gold',     n: 'Gold',     r: 'R', css: '#f5b842', cond: 'Join the 100K Step Club, or be a Founder', k: 'any', of: [{ k: 'num', stat: 'week', goal: 1e5, lab: 'Best week', unit: 'steps' }, { k: 'founder' }], line: 'The 100K Step Club, or a Founder' },
+    { id: 'gold',     n: 'Gold',     r: 'R', css: '#f5b842', req: '100K Step Club, or Founder', cond: 'Join the 100K Step Club, or be a Founder', k: 'any', of: [{ k: 'num', stat: 'week', goal: 1e5, lab: 'Best week', unit: 'steps' }, { k: 'founder' }], line: 'The 100K Step Club, or a Founder' },
     { id: 'violet',   n: 'Violet',   r: 'R', css: '#a78bfa', cond: 'Reach A rank',                  k: 'rank', goal: 'A',                                                    line: 'A rank reached' },
     { id: 'teal',     n: 'Teal',     r: 'R', css: '#5eead4', cond: 'Keep a streak for 30 days',     k: 'pips', stat: 'streak',  goal: 30,  lab: 'Best streak', unit: 'days', line: 'A 30-day streak' },
     { id: 'ember',    n: 'Ember',    r: 'R', css: '#fb923c', cond: 'Slay 100 bosses',               k: 'num',  stat: 'kills',   goal: 100, lab: 'Bosses slain',              line: 'A hundred bosses slain' },
@@ -74283,14 +74283,14 @@
     const ULT_ON = false;   // W1185 — the Ultimates tab is gone (owner: "take this out the wardrobe"); they live on Items › Ultimates now (openUltSheet). W1169's tab code stays dormant behind this.
     el.classList.add('wx'); el.classList.toggle('wx-rm', WX_RM);
     el.innerHTML =
-      '<div class="wx-grab"></div><div class="wx-head"><span class="wx-k">THE WARDROBE</span><span class="wx-peek"><span class="wx-art"></span></span>' +
+      '<div class="wx-grab"></div><div class="wx-head"><span class="wx-k">Wardrobe</span><span class="wx-peek"><span class="wx-art"></span></span>' +
         '<button class="wx-xb" id="wd-close" type="button" aria-label="Close"><span>' + WX_IC.x + '</span></button></div>' +
-      '<div class="wx-tabs wx-tabs5" role="tablist"><i class="wx-tab-ind"></i><button class="wx-tab" data-tab="looks" role="tab" type="button">' + WX_IC.looks + 'Looks</button>' +
-        '<button class="wx-tab" data-tab="bgs" role="tab" type="button">' + WX_IC.bgs + 'Backgrounds</button>' +
+      '<div class="wx-tabs wx-tabs5" role="tablist"><i class="wx-tab-ind"></i><button class="wx-tab" data-tab="looks" role="tab" type="button">Looks</button>' +
+        '<button class="wx-tab" data-tab="bgs" role="tab" type="button">Backgrounds</button>' +
         (FRAMES_ON ? '<button class="wx-tab" data-tab="frames" role="tab" type="button">' + WX_IC.frames + 'Frames</button>' : '') +   // W1143 — three more slots; W1296 — Frames off
-        '<button class="wx-tab" data-tab="inks" role="tab" type="button">' + WX_IC.inks + 'Inks</button>' +
-        '<button class="wx-tab" data-tab="auras" role="tab" type="button">' + WX_IC.auras + 'Auras</button>' +
-        '<button class="wx-tab" data-tab="pins" role="tab" type="button">' + WX_IC.pins + 'Pins</button>' +   // W1156
+        '<button class="wx-tab" data-tab="inks" role="tab" type="button">Inks</button>' +
+        '<button class="wx-tab" data-tab="auras" role="tab" type="button">Auras</button>' +
+        '<button class="wx-tab" data-tab="pins" role="tab" type="button">Pins</button>' +   // W1156
         (ULT_ON ? '<button class="wx-tab" data-tab="ults" role="tab" type="button">' + WX_IC.ults + 'Ultimates</button>' : '') + '</div>' +   // W1169
       '<div class="wx-vp"><div class="wx-track wx-track5' + (FRAMES_ON ? ' wx-track6' : '') + (ULT_ON ? ' wx-track7' : '') + '"><section class="wx-pane" data-pane="looks"></section><section class="wx-pane" data-pane="bgs"></section>' +
         (FRAMES_ON ? '<section class="wx-pane" data-pane="frames"></section>' : '') + '<section class="wx-pane" data-pane="inks"></section><section class="wx-pane" data-pane="auras"></section><section class="wx-pane" data-pane="pins"></section>' +
@@ -74326,7 +74326,7 @@
     const subHTML = function (file) {
       const s = _wxSkinById(file);
       if (s) return '<span class="wx-rar" style="' + _wxTintStyle('c', WX_RAR[s.r].c) + '">' + WX_RAR[s.r].n + '</span>';
-      return !file ? '<span class="wx-tagc">CLASS</span>' : '';
+      return !file ? '<span class="wx-tagc">Your class</span>' : '';
     };
     const medTint = function (file) { const r = lookR(file); return WX_RAR[r] ? WX_RAR[r].c : '#8fa0ff'; };
     // W1106 — how the worn skin was earned (owner 2026-10-27: "see how they earned these skins"):
@@ -74345,16 +74345,17 @@
     const skTile = function (s, i) {
       const pr = _wxProg(s, st), state = skState(s);
       const sk = s.k === 'all' ? (pr.part || {}) : s;   // W1566 — two goals: the one still open
-      const tx = state === 'worn' ? 'WORN' : state === 'earned' ? 'EARNED' : s.k === 'hol' ? 'GATE DROP' : s.k === 'drop' ? '1 IN ' + s.one : s.k === 'rank' ? 'RANK ' + st.rank : sk.k === 'num' ? _wxCmp(pr.have | 0) + ' / ' + _wxCmp(sk.goal) : (pr.have | 0) + ' / ' + sk.goal;
+      const tx = state === 'worn' ? 'Worn' : state === 'earned' ? 'Earned' : s.k === 'hol' ? 'Gate drop' : s.k === 'drop' ? '1 in ' + s.one : s.k === 'rank' ? 'Reach ' + s.goal : sk.k === 'num' ? _wxCmp(pr.have | 0) + ' / ' + _wxCmp(sk.goal) : (pr.have | 0) + ' / ' + sk.goal;
       return '<button type="button" class="wx-sk is-' + state + '" data-r="' + s.r + '" data-sk="' + s.key + '" style="--sd:' + (i * 1.1).toFixed(1) + 's;' + _wxTintStyle('rc', WX_RAR[s.r].c) + '">' +
-        '<span class="wx-sk-port">' + _wxRing(state === 'locked' ? +(pr.p * 100).toFixed(2) : 100, 3, 37, 80) + '<span class="wx-art" style="' + _wxLookArt(s.file) + '"></span>' +
-        (state === 'locked' ? '<span class="wx-seal">' + WX_IC.lock + '</span>' : '') + WX_GEMS + (S.newId === s.id && state !== 'locked' ? '<span class="wx-chip-new">NEW</span>' : '') + '</span>' +
+        '<span class="wx-sk-port"><span class="wx-art" style="' + _wxLookArt(s.file) + '"></span>' + (state === 'locked' && pr.p > 0 && pr.p < 1 ? '<span class="wx-bt-prog"><i style="width:' + (pr.p * 100).toFixed(1) + '%"></i></span>' : '') +   // W1647 — a gold bar, not a ring
+        
+        (state === 'locked' ? '<span class="wx-seal">' + WX_IC.lock + '</span>' : '') + (S.newId === s.id && state !== 'locked' ? '<span class="wx-chip-new">New</span>' : '') + '</span>' +
         '<span class="wx-sk-nm">' + esc(s.n) + '</span><span class="wx-sk-st">' + tx + '</span></button>';
     };
     const lkTile = function (l) {
       const w = (S.look || '') === (l.file || '');
       return '<button type="button" class="wx-lk' + (w ? ' is-worn' : '') + '" data-lk="' + esc(l.file || '') + '"><span class="wx-lk-port"><span class="wx-art" style="' + _wxLookArt(l.klass ? '' : l.file) + '"></span>' +
-        (l.klass ? '<span class="wx-tagc">CLASS</span>' : '') + WX_GEMS + '</span><span class="wx-lk-nm">' + esc(l.name) + '</span><span class="wx-lk-st">' + (w ? 'WORN' : '') + '</span></button>';
+        '</span><span class="wx-lk-nm">' + esc(l.name) + '</span><span class="wx-lk-st">' + (w ? 'Worn' : '') + '</span></button>';
     };
     // W1143 — the hero medallion wears the frame and the aura too (the Looks, Frames and Auras heroes share it)
     const medHTML = function () {
@@ -74391,12 +74392,12 @@
     const cardIn = function () {
       const ik = _wxInk(S.ink);   // W1143
       return '<div class="wx-card-in"><span class="wx-crest"><span class="wx-art" style="' + _wxLookArt(S.look) + '"></span></span><div class="wx-card-id"><div class="wx-card-nm' + ik.cls + '"' + (ik.style ? ' style="' + ik.style + '"' : '') + '>' + esc(me.name) + '</div>' +
-        '<div class="wx-card-cl"><i></i>Rank ' + esc(me.rank) + ' · ' + esc(me.cls) + '</div></div><div class="wx-card-sc"><b>' + _wxFmt(me.steps) + '</b><small>STEPS</small></div></div>';
+        '<div class="wx-card-cl"><i></i>Rank ' + esc(me.rank) + ' · ' + esc(me.cls) + '</div></div><div class="wx-card-sc"><b>' + _wxFmt(me.steps) + '</b><small>Steps</small></div></div>';
     };
     const bgArt = function (id) { return id === 'basic' ? '<div class="wx-art wx-basic"></div>' : '<div class="wx-art" style="' + _wxBgArt(id) + '"></div>'; };
     const btTile = function (b) {
       const state = bgState(b.id), basic = b.id === 'basic', pr = basic ? { p: 1 } : _wxProg(b, st);
-      const tx = state === 'worn' ? 'WORN' : state === 'earned' ? (basic ? 'DEFAULT' : 'EARNED') : b.req;
+      const tx = state === 'worn' ? 'Worn' : state === 'earned' ? (basic ? 'Default' : 'Earned') : b.req;
       const seal = state === 'locked' ? '<span class="wx-seal">' + WX_IC.lock + '</span>' : state === 'worn' ? '<span class="wx-seal ok">' + WX_IC.check + '</span>' : '';
       const bar = state === 'locked' && pr.p > 0 ? '<span class="wx-bt-prog"><i style="width:' + (pr.p * 100).toFixed(1) + '%"></i></span>' : '';
       return '<button type="button" class="wx-bt' + (b.w ? ' full' : '') + (basic ? ' basic' : '') + (b.id === 'bg-founder' ? ' founders' : '') + ' is-' + state + '" data-bg="' + b.id + '">' +
@@ -74407,14 +74408,14 @@
       const state = bgState(b.id), pr = _wxProg(b, st);
       return '<button type="button" class="wx-gt is-' + state + '" data-bg="' + b.id + '" style="' + _wxTintStyle('rk', WX_RK[b.rk]) + '" aria-label="' + esc(b.n) + '"><span class="wx-art" style="' + _wxBgArt(b.id) + '"></span><span class="wx-gt-sc"></span>' +
         (state === 'locked' ? '<span class="wx-seal">' + WX_IC.lock + '</span>' : state === 'worn' ? '<span class="wx-seal ok">' + WX_IC.check + '</span>' : '') +
-        '<span class="wx-gt-l">' + b.rk + '</span><span class="wx-gt-st">' + (state === 'worn' ? 'WORN' : state === 'earned' ? 'EARNED' : pr.have + ' / ' + pr.goal) + '</span></button>';
+        '<span class="wx-gt-l">' + b.rk + '</span><span class="wx-gt-st">' + (state === 'worn' ? 'Worn' : state === 'earned' ? 'Earned' : pr.have + ' / ' + pr.goal) + '</span></button>';
     };
     // W1567 — owner 2026-12-20: "know how you earned each background", under its name like the looks
     function bgHow(id) { const b = id && id !== 'basic' ? WX_BG[id] : null; return b && b.line ? 'Earned · ' + b.line : ''; }
     function renderBgs() {
       pB.innerHTML = '<div class="wx-hb"><div class="wx-card">' + bgArt(S.bg) + '<div class="wx-card-scrim"></div>' + _bgFxHtml(S.bg, 'tile') + cardIn() + '<div class="wx-card-sheen"></div><div class="wx-card-sweep"></div></div>' +
         '<div class="wx-hb-nm">' + esc(S.bg === 'basic' ? 'Basic' : (WX_BG[S.bg] || {}).n || 'Basic') + '</div><div class="wx-hl-how">' + esc(bgHow(S.bg)) + '</div></div><div class="wx-bg-list"></div>';
-      renderBgTiles(); tilt($(pB, '.wx-card'), 12);
+      renderBgTiles();
     }
     function renderBgTiles() {
       let x = '<div class="wx-bgrid" style="margin-top:20px">' + btTile({ id: 'basic' }) + '</div>';
@@ -74435,16 +74436,22 @@
       return S[slot] === it.id ? 'worn' : _wxSlotEarned(slot, it, st) ? 'earned' : 'locked';
     };
     const slStateText = function (slot, it, state, pr) {
-      if (state === 'worn') return 'WORN';
-      if (state === 'earned') return it.def ? 'DEFAULT' : 'EARNED';
+      if (state === 'worn') return 'Worn';
+      if (state === 'earned') return it.def ? 'Default' : 'Earned';
       if (it.k === 'num') return _wxCmp(pr.have) + ' / ' + _wxCmp(pr.goal);
       if (it.k === 'pips') return pr.have + ' / ' + pr.goal;
-      if (it.k === 'rank') return 'RANK ' + st.rank + ' / ' + it.goal;
+      if (it.k === 'rank') return 'Reach ' + it.goal;
       return it.req || it.cond;
+    };
+    // W1647 — the pins' caps read as words in the Wardrobe (the card keeps its own until its turn)
+    const pinH = function (id, v, o) {
+      return _pinHtml(id, v, o).replace(/(<span class="lbl">)([^<]*)/, function (_, t, l) {
+        const w = l.toLowerCase().replace(/(\d)k\b/g, '$1K').replace(/\bmvp\b/, 'MVP').replace(/\bworldgate\b/, 'Worldgate'); return t + w.charAt(0).toUpperCase() + w.slice(1);
+      });
     };
     const slPrev = function (slot, it, big) {
       if (slot === 'ink') { const ik = _wxInk(it.id); return '<span class="wx-ink-prev' + ik.cls + '"' + (ik.style ? ' style="' + ik.style + '"' : '') + '>' + esc(me.name) + '</span>'; }
-      if (slot === 'pin') return '<span class="wx-pin-prev' + (big ? ' big' : '') + '">' + _pinHtml(it.id, it.preview ? it.preview(_pinValue(it, st)) : Math.max(_pinValue(it, st), Number(it.goal) || 0), {}) + '</span>';   // W1156 — the pin itself, with this hunter's number; W1159 — a locked pin previews its goal ("PRESTIGE 1", not "PRESTIGE 0")
+      if (slot === 'pin') return '<span class="wx-pin-prev' + (big ? ' big' : '') + '">' + pinH(it.id, it.preview ? it.preview(_pinValue(it, st)) : Math.max(_pinValue(it, st), Number(it.goal) || 0), {}) + '</span>';   // W1156 — the pin itself, with this hunter's number; W1159 — a locked pin previews its goal ("PRESTIGE 1", not "PRESTIGE 0")
       const fr = slot === 'frame' ? it.id : S.frame, au = slot === 'aura' ? it.id : 'none';
       const mini = '<span class="wx-mini wx-fr-' + fr + (big ? ' big' : '') + '"><i class="wx-art" style="' + _wxLookArt(S.look) + '"></i></span>';
       // W1145 — the aura is a SIBLING behind the mini medallion (as on the hero and the card), never a child of it:
@@ -74465,10 +74472,10 @@
         // card then there should be an ability to remove it and have zero pins"); zero pins saves as [] and publishes as none
         const worn = S.pin, row = worn.length ? '<div class="pc-pins wx-pins-worn">' + worn.map(function (id) {
           const p = _pinById(id);
-          return '<button type="button" class="wx-pinrm" data-pinrm="' + id + '" aria-label="Take off ' + esc(p ? p.n : id) + '">' + _pinHtml(id, _pinValue(p, st), { rm: true }) + '</button>';
+          return '<button type="button" class="wx-pinrm" data-pinrm="' + id + '" aria-label="Take off ' + esc(p ? p.n : id) + '">' + pinH(id, _pinValue(p, st), { rm: true }) + '</button>';
         }).join('') + '</div>' : '';
         return '<div class="wx-hl wx-hl-pins" style="' + _wxTintStyle('mc', '#f5b842') + '">' + medHTML() +
-          (row || '<div class="pc-pins wx-pins-none"><span class="pc-pin" style="--pr:144,144,168"><i class="dm"></i>NO PINS</span></div>') +
+          (row || '<div class="pc-pins wx-pins-none"><span class="pc-pin" style="--pr:144,144,168"><i class="dm"></i>No pins</span></div>') +
           '<div class="wx-hl-nm">Pins · ' + worn.length + ' of ' + WX_PINS_MAX + '</div><div class="wx-hl-sub"></div></div>';   // W1333
       }
       const it = _wxSlotItem(slot, S[slot]) || WX_SLOTS[slot].list[0], R = WX_RAR4[it.r] || WX_RAR4.F;
@@ -74488,7 +74495,6 @@
       const grp = function (label, a, k, cls) { return '<div class="wx-sec-h' + (cls || '') + '"><span>' + label + '</span><i></i><b><em>' + k + '</em> / ' + a.length + '</b></div><div class="wx-slgrid">' + a.map(function (it) { return slTile(slot, it); }).join('') + '</div>'; };
       pane.innerHTML = slHero(slot) + (hol.length ? grp('Holiday', hol, earned(hol), ' wx-sec-hol') : '') + grp(slLabel[slot], list, n);
       const m = $(pane, '.wx-med'); if (m) tilt(m, 16);
-      const c = $(pane, '.wx-card'); if (c) tilt(c, 12);
     }
     function wearSlot(slot, id) {
       const pane = PANE[SLOT_TAB[slot]];
@@ -74499,7 +74505,7 @@
         try { _hapticTick('MEDIUM'); } catch (_) {}
         return;
       }
-      if (S[slot] === id) { bump($(pane, '.wx-med') || $(pane, '.wx-card')); return; }
+      if (S[slot] === id) { bump($(pane, '.wx-med')); return; }
       const it = _wxSlotItem(slot, id); if (!it || !_wxSlotEarned(slot, it, st)) return;
       _wxSlotWear(slot, id); S[slot] = id;
       renderSlot(slot); flashTile($(pane, '[data-sl="' + slot + '"][data-id="' + id + '"]'));
@@ -74576,7 +74582,7 @@
     function burst(host, c) {
       if (WX_RM) return; const m = host.offsetWidth / 2;
       for (let i = 0; i < 16; i++) {
-        const a = i / 16 * Math.PI * 2 + (i % 2) * 0.2, d = 92 + (i * 23) % 34, p = document.createElement('i');
+        const a = i / 16 * Math.PI * 2 + (i % 2) * 0.2, d = (92 + (i * 23) % 34) * m / 116, p = document.createElement('i');
         p.className = 'wx-spark'; p.style.cssText = 'left:' + m + 'px;top:' + m + 'px;background:' + c + ';box-shadow:0 0 8px ' + c; host.appendChild(p);
         p.animate([{ transform: 'translate(-50%,-50%) scale(1)', opacity: 1 }, { transform: 'translate(calc(-50% + ' + (Math.cos(a) * d).toFixed(1) + 'px),calc(-50% + ' + (Math.sin(a) * d).toFixed(1) + 'px)) scale(.3)', opacity: 0 }],
           { duration: 700 + (i * 37) % 320, easing: 'cubic-bezier(.15,.7,.3,1)' }).onfinish = function () { p.remove(); };
@@ -74604,9 +74610,7 @@
           rg.animate([{ transform: 'rotate(' + a0 + 'deg)' }, { transform: 'rotate(' + ringA + 'deg)' }], { duration: 950, easing: 'cubic-bezier(.3,1.4,.4,1)' });
           burst(med, lookR(S.look) === 'L' ? '#c4b5fd' : '#ffd574');
         };
-        let rig = null;
-        if (window.RewardRive && RewardRive.momentOn('showcase')) { try { rig = RewardRive.playShowcase({ med: med, tier: lookR(S.look) === 'L' ? 0 : 1, onFail: cssSwap }); } catch (e) { _logSwallow('wx:rive', e); } }
-        if (!rig) cssSwap();
+        cssSwap();   // W1647 — the portrait is square now: the showcase rig's round ring and its gem flares have nothing to sit on
         $(med, '.wx-med-flash').animate([{ opacity: 1, transform: 'scale(.92)' }, { opacity: 0, transform: 'scale(1.6)' }], { duration: 800, easing: 'cubic-bezier(.2,.7,.2,1)' });
       }
       swapText($(hl, '.wx-hl-nm'), lookName(S.look), function () { $(hl, '.wx-hl-sub').innerHTML = subHTML(S.look); $(hl, '.wx-hl-how').textContent = howText(S.look); });
@@ -74640,7 +74644,7 @@
       try { _hapticTick('MEDIUM'); } catch (_) {}
     }
     function wearBg(id) {
-      if (S.bg === id) { bump($(pB, '.wx-card')); return; }
+      if (S.bg === id) return;
       _cardBgEquip(id === 'basic' ? '' : id);
       S.bg = id; renderBgTiles(); swapCard(); updatePeek(true); flashTile($(pB, '.wx-bg-list [data-bg="' + id + '"]')); doneR.inks = 0;   // W1143
       try { _hapticTick('MEDIUM'); } catch (_) {}
@@ -74653,7 +74657,7 @@
       const a = $(peek, '.wx-art');
       if (S.tab !== 'bgs') { peek.classList.remove('bg'); a.className = 'wx-art'; a.setAttribute('style', _wxLookArt(S.look)); }
       else { peek.classList.add('bg'); if (S.bg === 'basic') { a.className = 'wx-art wx-basic'; a.removeAttribute('style'); } else { a.className = 'wx-art'; a.setAttribute('style', _wxBgArt(S.bg)); } }
-      const show = PANE[S.tab].scrollTop > (S.tab === 'looks' ? 250 : 150); peek.classList.toggle('show', show);
+      const show = PANE[S.tab].scrollTop > 150 && !(S.tab === 'bgs' && S.bg === 'basic'); peek.classList.toggle('show', show);
       if (b && show && !WX_RM) peek.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.3)' }, { transform: 'scale(1)' }], { duration: 420, easing: 'cubic-bezier(.3,1.5,.5,1)' });
     }
     TABS.map(function (t) { return PANE[t]; }).forEach(function (p) { p.addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(function () { raf = 0; updatePeek(); }); }, { passive: true }); });
@@ -74699,7 +74703,7 @@
       if (fl) tabAnims.push(fly(fl, du));
     }
     let sw = null;
-    vp.addEventListener('pointerdown', function (e) { if (e.button || e.target.closest('.wx-med,.wx-card')) return; sw = { x: e.clientX, y: e.clientY, id: e.pointerId, mode: null }; });
+    vp.addEventListener('pointerdown', function (e) { if (e.button || e.target.closest('.wx-med')) return; sw = { x: e.clientX, y: e.clientY, id: e.pointerId, mode: null }; });
     vp.addEventListener('pointermove', function (e) {
       if (!sw || e.pointerId !== sw.id) return; const dx = e.clientX - sw.x, dy = e.clientY - sw.y;
       if (!sw.mode) {

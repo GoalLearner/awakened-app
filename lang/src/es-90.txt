@@ -216,3 +216,9 @@
 ~Any {0}|{0} cualesquiera
 ~All {0}|Las {0}
 ~Mega|Mega
+~Reach S+|Llega a S+
+~Reach S|Llega a S
+~Reach A|Llega a A
+~Reach C|Llega a C
+~100K Step Club, or Founder|Club 100K o Fundador
+~1 shadow|1 sombra

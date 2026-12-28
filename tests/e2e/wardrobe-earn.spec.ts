@@ -99,7 +99,7 @@ test.describe('The Wardrobe, two tabs (W1098)', () => {
     await expect(sh.locator('.wx-eight .wx-sk').first()).toHaveAttribute('data-sk', 'shadowborn');
     await expect(sh.locator('.wx-rising .wx-sk')).toHaveCount(9);
     await expect(sh.locator('.wx-sec-h em').first()).toHaveText('1');
-    await expect(sh.locator('[data-sk="voidtouched"] .wx-sk-st')).toHaveText('EARNED');
+    await expect(sh.locator('[data-sk="voidtouched"] .wx-sk-st')).toHaveText('Earned');
     // locked → the condition, not a shop
     await sh.locator('[data-sk="stardust"]').click();
     await expect(sh.locator('.wx-dt.open .wx-ms-c').nth(6)).toHaveText('Walk 1,000,000 steps');   // W1132 — the Shadowborn's page comes first
@@ -108,7 +108,7 @@ test.describe('The Wardrobe, two tabs (W1098)', () => {
     await expect(sh.locator('.wx-dt.open')).toHaveCount(0);
     // owned → worn
     await sh.locator('[data-sk="voidtouched"]').click();
-    await expect(sh.locator('[data-sk="voidtouched"] .wx-sk-st')).toHaveText('WORN');
+    await expect(sh.locator('[data-sk="voidtouched"] .wx-sk-st')).toHaveText('Worn');
     expect(await page.evaluate(() => localStorage.getItem('hb_avatar_skin'))).toBe(VOID);
     // a free look
     await sh.locator('[data-lk="avatar-mage.png"]').click();
@@ -122,7 +122,7 @@ test.describe('The Wardrobe, two tabs (W1098)', () => {
     await page.evaluate(() => (window as any).__openWardrobe());
     const sh = page.locator('#wd-sheet');
     await sh.locator('.wx-tab[data-tab="bgs"]').click();
-    await expect(sh.locator('.wx-bt.basic .wx-bt-st')).toHaveText('WORN');
+    await expect(sh.locator('.wx-bt.basic .wx-bt-st')).toHaveText('Worn');
     await expect(sh.locator('[data-bg="bg-founder"]')).toHaveClass(/is-earned/);
     await sh.locator('[data-bg="bg-founder"]').click();
     await expect(sh.locator('[data-bg="bg-founder"]')).toHaveClass(/is-worn/);
