@@ -10778,7 +10778,7 @@ test.describe('CC · The Shadow Army drops like a pet (W1035 · W1047)', () => {
     // shadow is not owned says the odds.
     await page.evaluate(() => (window as any).__readyHunt.open('the_glass_strider'));
     await expect(page.locator('#boss-fs-overlay')).toBeVisible({ timeout: 8000 });
-    await expect(page.locator('#bfs-shadow-line')).toHaveText('◈ Shadow 1 in 5 · +1% Ascent');   // W1331   // a D-rank boss (W1057, W1111)
+    await expect(page.locator('#bfs-shadow-line')).toHaveText('Its shadow, +1% Ascent1 in 5');   // W1331 · W1656 — a row of Rare drops: what, and its odds   // a D-rank boss (W1057, W1111)
   });
 
   test('a miss says nothing and opens no window; a hit raises the shadow, once, and the boss never rolls again', async ({ page }) => {

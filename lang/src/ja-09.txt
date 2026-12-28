@@ -348,3 +348,18 @@
 ~The first screens of the game are redrawn, from the Gate to the Tower.|ゲームの最初の画面を、ゲートから塔まで描き直しました。
 ~Every weekly boss in your Collection|週間ボスがすべてコレクションに
 ~All ten weekly bosses are listed now, with the relics they drop.|週間ボス10体と、落とす遺物がすべて載るようになりました。
+~The hunt|狩り
+~Rare drops|レアドロップ
+~Its shadow, +{0}% Ascent|影（塔 +{0}%）
+~A Sovereign relic, or a mythic|ソブリンの遺物かミシック
+~Beaten {0}|{0}に撃破
+~Hunt this boss|このボスを狩る
+~Hunt this boss · {0} souls|このボスを狩る · {0} ソウル
+~Hunt again · {0} souls|もう一度狩る · {0} ソウル
+~Reach {0} rank to hunt it|{0}ランクで狩れるようになる
+~Holiday Gate · ends Jan 1|ホリデーゲート · 1月1日まで
+~free on the Wolf’s trail|狼の足跡で無料
+~first hunt free|初回の狩りは無料
+~free by the Stone’s debt|石の借りで無料
+~free by the Altar’s gift|祭壇の贈り物で無料
+~{0}-rank boss|{0}ランクボス

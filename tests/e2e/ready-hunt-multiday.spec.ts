@@ -567,7 +567,7 @@ test.describe('W1191 — the bosses that fall by themselves need no hunt', () =>
     await boot(page);
     await page.evaluate(() => (window as any).openBossFullScreen('the_worldspine'));
     const btn = page.locator('#bfs-engage-btn');
-    await expect(btn).toHaveText('NO HUNT NEEDED', { timeout: 8000 });
+    await expect(btn).toHaveText('No hunt needed', { timeout: 8000 });
     await expect(btn).toBeDisabled();
     await expect(page.locator('#bfs-souls-balance')).toBeHidden();
     await expect(page.locator('#bfs-engage-cta .bfs-engage-blurb')).toHaveText('It falls on its own when Apple Health shows the run. Its fee comes out of the win.');

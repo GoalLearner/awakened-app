@@ -378,3 +378,18 @@
 ~The first screens of the game are redrawn, from the Gate to the Tower.|Die ersten Bildschirme des Spiels sind neu gezeichnet, vom Tor bis zum Turm.
 ~Every weekly boss in your Collection|Alle Wochenbosse in deiner Sammlung
 ~All ten weekly bosses are listed now, with the relics they drop.|Alle zehn Wochenbosse sind jetzt aufgeführt, mit den Relikten, die sie fallen lassen.
+~The hunt|Die Jagd
+~Rare drops|Seltene Beute
+~Its shadow, +{0}% Ascent|Sein Schatten, +{0} % im Aufstieg
+~A Sovereign relic, or a mythic|Ein Souverän-Relikt oder ein mythisches
+~Beaten {0}|Besiegt {0}
+~Hunt this boss|Diesen Boss jagen
+~Hunt this boss · {0} souls|Diesen Boss jagen · {0} Seelen
+~Hunt again · {0} souls|Erneut jagen · {0} Seelen
+~Reach {0} rank to hunt it|Erreiche Rang {0}, um ihn zu jagen
+~Holiday Gate · ends Jan 1|Festtagstor · endet am 1. Jan.
+~free on the Wolf’s trail|kostenlos auf der Fährte des Wolfs
+~first hunt free|erste Jagd kostenlos
+~free by the Stone’s debt|kostenlos durch die Schuld des Steins
+~free by the Altar’s gift|kostenlos durch die Gabe des Altars
+~{0}-rank boss|Rang-{0}-Boss

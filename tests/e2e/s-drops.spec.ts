@@ -166,13 +166,14 @@ test.describe('S-tier drops (W1559)', () => {
     await boot(page);
     const lines = page.locator('#boss-fs-overlay .bfs-sdrop-line');
     const open = async (id: string) => { await page.evaluate((b) => (window as any).openBossFullScreen ? (window as any).openBossFullScreen(b) : (window as any).__readyHunt.open(b), id); await expect(page.locator('#boss-fs-overlay')).toBeVisible({ timeout: 8000 }); };
+    const row = (t: string) => t.replace(/^\S+ /, '').replace(/ · (?=[^·]*$)/, '');   // W1656 — a boss page's row: the name, then its odds
     await open('the_sevenfold_colossus');
-    await expect(lines).toHaveText([...ANY4, '◆ The Gatewarden’s Helm · 5%', '🐐 Title: GOAT · 1%']);
+    await expect(lines).toHaveText([...ANY4, '◆ The Gatewarden’s Helm · 5%', '🐐 Title: GOAT · 1%'].map(row));
     await shot(page, 'boss-colossus');
     await open('the_worldspine');
-    await expect(lines).toHaveText([...ANY4, '🐐 Title: GOAT · 1%']);
+    await expect(lines).toHaveText([...ANY4, '🐐 Title: GOAT · 1%'].map(row));
     await open('the_glass_strider');
-    await expect(lines).toHaveText(['◆ Cherry Blossom background · 1 in 100', ...ANY4]);   // W1565 — a D boss: no title, its look drop alone
+    await expect(lines).toHaveText(['◆ Cherry Blossom background · 1 in 100', ...ANY4].map(row));   // W1565 — a D boss: no title, its look drop alone
     // the co-op pages, opened from their cards: an S hunt names the title, an A one does not
     for (const [id, want] of [['the_bound_kings', [...ANY4, '🐐 Title: GOAT · 1%']], ['the_yoked_wanderers', ANY4]] as const) {
       await page.reload();

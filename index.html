@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-title" content="Awakened">
   <meta name="theme-color" content="#0a0a0a">
   <!-- W1588 — the hunter's language. First, so the page is never seen in the wrong one. -->
-  <script src="lang/lang.js?v=38"></script>
+  <script src="lang/lang.js?v=39"></script>
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="icon-192.png">
   <title data-own>Awakened</title>
@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=JetBrains+Mono:wght@400;500;700;800&family=Grenze+Gotisch:wght@400..900&family=Chakra+Petch:wght@500;600;700&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Sofia+Sans:wght@400;500;600;700;800&family=Sofia+Sans+Condensed:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=1034">
+  <link rel="stylesheet" href="styles.css?v=1035">
   <!-- Preload tab-bar icons so they render instantly on first paint
        instead of pop-in. Above the fold, always visible — eager load. -->
   <link rel="preload" as="image" href="assets/tab-icons/tab-status.png">
@@ -1156,7 +1156,7 @@
     </div>
     <div class="bfs-name-block">
       <h1 id="coop-fs-name" class="bfs-name">—</h1>
-      <div class="bfs-rank-label">CO-OP HUNT</div>
+      <div class="bfs-rank-label">Co-op hunt</div>
     </div>
     <div id="coop-fs-body" class="coop-body"></div>
   </div>
@@ -1205,130 +1205,44 @@
       <h2>No hunts yet</h2>
     </div>
   </div>
+  <!-- W1656 — the boss page in the forge look: the framed painting with its name, then what to do (goal, bar, clock), the
+       button, the last drop and history once beaten, mercy, rare drops, and its story last. openBossFullScreen() fills it. -->
   <div id="boss-fs-overlay" class="bfs-overlay hidden" role="dialog" aria-labelledby="bfs-name">
     <header class="bfs-header">
       <button id="bfs-back" type="button" class="bfs-back" aria-label="Back to dungeon">
         <span class="bfs-back-chev" aria-hidden="true">‹</span> Back
       </button>
-      <!-- v3 Phase 1z.7 — HUNT COMPLETE gold pill, visible only when
-           the bfs-overlay carries the `bfs-overlay--defeated` modifier
-           (kill_count > 0 AND !engaged). The existing rank pill sits
-           beside it and remains visible in all states. -->
-      <span id="bfs-hunt-complete-pill" class="bfs-hunt-complete-pill" aria-hidden="true">HUNT COMPLETE</span>
       <span id="bfs-rank-pill" class="bfs-rank-pill rank-badge" data-rank="E" aria-hidden="true">E</span>
     </header>
 
-    <!-- v3 Phase 1z.7 — DEFEATED hero card. Shown when kill_count > 0
-         and the user is not currently engaged. Replaces the legacy
-         hunt-pending hero visuals with a "boss is on the ground"
-         treatment: dimmed portrait, gold diagonal slash, fallen
-         subline + time-ago line. -->
-    <section id="bfs-defeated-hero" class="bfs-defeated-hero hidden" aria-hidden="true">
-      <div class="bfs-defeated-portrait">
-        <img id="bfs-defeated-portrait-img" class="bfs-defeated-portrait-img" src="" alt="" loading="lazy">
-        <span class="bfs-defeated-portrait-slash" aria-hidden="true"></span>
-      </div>
-      <div class="bfs-defeated-meta">
-        <span id="bfs-defeated-rank-pill" class="bfs-defeated-rank-pill" data-rank="E">E-Rank · Defeated</span>
-        <h2 id="bfs-defeated-name" class="bfs-defeated-name">—</h2>
-        <div id="bfs-defeated-subline" class="bfs-defeated-subline">—</div>
-      </div>
-    </section>
-
-    <!-- v3 Phase 1z.7 — LAST DROP callout. Tap → opens Relic Archive
-         card-detail modal for that relic. Shown only when defeated
-         AND a relic dropped on the most recent kill. -->
-    <button id="bfs-last-drop" type="button" class="bfs-last-drop hidden" aria-hidden="true" data-card-id="">
-      <span class="bfs-last-drop-art">
-        <img id="bfs-last-drop-img" class="bfs-last-drop-img" src="" alt="" loading="lazy">
-        <span id="bfs-last-drop-slot-icon" class="bfs-last-drop-slot-icon" aria-hidden="true">✦</span>
-      </span>
-      <span class="bfs-last-drop-info">
-        <span class="bfs-last-drop-kicker">LAST DROP</span>
-        <span id="bfs-last-drop-name" class="bfs-last-drop-name">—</span>
-        <span id="bfs-last-drop-meta" class="bfs-last-drop-meta">—</span>
-      </span>
-      <span class="bfs-last-drop-chev" aria-hidden="true">›</span>
-    </button>
-
-    <!-- v3 Phase 1z.7 — Hunt History mini-ledger. Top 3 most-recent
-         drops sourced from this boss. Shown only when defeated. -->
-    <section id="bfs-hunt-history" class="bfs-hunt-history hidden" aria-hidden="true">
-      <h3 class="bfs-hunt-history-label">HUNT HISTORY</h3>
-      <div id="bfs-hunt-history-list" class="bfs-hunt-history-list"></div>
-    </section>
-
-    <!-- v3 Phase 1z.7 — Hunt Again primary CTA + footnote. Shown only
-         when defeated. The legacy ENGAGE-CTA section still ships its
-         own button for the kill_count === 0 case; this is the
-         post-defeat replacement. -->
-    <section id="bfs-defeated-cta" class="bfs-defeated-cta hidden" aria-hidden="true">
-      <button id="bfs-defeated-hunt-again" type="button" class="bfs-defeated-hunt-again">HUNT AGAIN</button>
-      <p id="bfs-defeated-cta-foot" class="bfs-defeated-cta-foot">—</p>
-    </section>
-
     <div class="bfs-hero">
-      <img id="bfs-hero-img" src="" alt="" draggable="false" loading="lazy" decoding="async">
+      <div class="bfs-hero-clip"><img id="bfs-hero-img" src="" alt="" draggable="false" loading="lazy" decoding="async"></div>
       <div class="bfs-hero-fade" aria-hidden="true"></div>
     </div>
 
     <div class="bfs-name-block">
       <h1 id="bfs-name" class="bfs-name">—</h1>
-      <div id="bfs-rank-label" class="bfs-rank-label">E-RANK BOSS</div>
-      <div id="bfs-archetype-row" class="bfs-archetype-row" hidden>
-        <span id="bfs-archetype-pill" class="boss-archetype-pill" data-archetype=""></span>
-      </div>
+      <div id="bfs-rank-label" class="bfs-rank-label">E-rank boss</div>
     </div>
+    <div id="bfs-lines" class="bfs-lines"></div>
 
-    <p id="bfs-flavor" class="bfs-flavor">—</p>
-
-    <div class="bfs-stats">
-      <div class="bfs-stat-cell">
-        <div class="bfs-stat-label">RANK</div>
-        <div id="bfs-stat-rank" class="bfs-stat-value">—</div>
-      </div>
-      <div class="bfs-stat-cell">
-        <div class="bfs-stat-label">STAT DOMAIN</div>
-        <div id="bfs-stat-domain" class="bfs-stat-value">—</div>
-      </div>
-      <div class="bfs-stat-cell">
-        <div class="bfs-stat-label">CADENCE</div>
-        <div id="bfs-stat-cadence" class="bfs-stat-value">—</div>
-      </div>
-      <div class="bfs-stat-cell">
-        <div class="bfs-stat-label">DEFEATED</div>
-        <div id="bfs-stat-defeated" class="bfs-stat-value">—</div>
-      </div>
-    </div>
-
-    <section class="bfs-section">
-      <h2 class="bfs-section-label">KILL CONDITION</h2>
+    <section class="bfs-section bfs-section--goal">
+      <h2 class="bfs-section-label">The hunt</h2>
       <p id="bfs-kill-cond" class="bfs-section-body">—</p>
-      <!-- v3 W202 — wearable/app requirement note (sleep/workout bosses
-           only; populated + shown by the boss-detail renderer, hidden
-           for step/flight bosses which the iPhone tracks natively). -->
+      <!-- W202 — wearable/app requirement (sleep and workout bosses only) -->
       <p id="bfs-verify-note" class="bfs-verify-note hidden">—</p>
+      <div id="bfs-progress" class="bfs-progress"></div>
+      <div id="bfs-engage-since" class="bfs-engage-since hidden">—</div>
     </section>
 
-    <!-- Engagement section (v2.0.1). Renders one of three states:
-         (1) NOT engaged + rank unlocked → big purple-gold ENGAGE BOSS button + blurb
-         (2) Engaged → "HUNTING SINCE [date]" + Stop Hunting button
-         (3) Rank LOCKED (preview mode) → static "Reach X rank to engage" label
-         openBossFullScreen() swaps `.hidden` between the three. -->
+    <!-- One of three: hunting (stop), not hunting (the button), or a rank still locked. -->
     <section class="bfs-section bfs-section--engagement">
-      <h2 class="bfs-section-label">HUNT</h2>
       <div id="bfs-engage-state" class="bfs-engage-state hidden">
-        <div id="bfs-engage-since" class="bfs-engage-since">HUNTING SINCE —</div>
         <button id="bfs-disengage-btn" type="button" class="bfs-disengage-btn">Stop Hunting</button>
       </div>
       <div id="bfs-engage-cta" class="bfs-engage-cta hidden">
-        <!-- v3 Phase 1z.39 — Souls balance readout above the ENGAGE BOSS
-             button so the user can see what they'll have left after
-             spending. Populated by openBossFullScreen() with the
-             current getSoulsBalance() and the engage cost.
-             Two visual states: sufficient (gold) / insufficient
-             (red). The button itself remains tappable — the existing
-             engageBoss() balance guard still fires the precise toast. -->
+        <button id="bfs-engage-btn" type="button" class="bfs-engage-btn">Hunt this boss</button>
+        <!-- 1z.39 — the souls in hand; short of the price it turns red and opens the souls guide -->
         <div id="bfs-souls-balance" class="bfs-souls-balance" aria-live="polite">
           <span class="bfs-souls-balance__label">Souls available</span>
           <span class="bfs-souls-balance__value">
@@ -1336,29 +1250,48 @@
             <span id="bfs-souls-balance-num">0</span>
           </span>
         </div>
-        <button id="bfs-engage-btn" type="button" class="bfs-engage-btn">ENGAGE BOSS</button>
         <p class="bfs-engage-blurb">Counts only while hunting · 3 at a time</p>
       </div>
       <div id="bfs-engage-preview" class="bfs-engage-preview hidden">
-        <div id="bfs-engage-preview-label" class="bfs-engage-preview-label">Reach D rank to engage</div>
+        <div id="bfs-engage-preview-label" class="bfs-engage-preview-label">Reach D rank to hunt it</div>
       </div>
     </section>
 
-    <section class="bfs-section">
-      <h2 class="bfs-section-label">CURRENT PROGRESS</h2>
-      <div id="bfs-progress" class="bfs-progress"></div>
+    <!-- Beaten and not hunting: hunt again and share, the last drop (opens its card), the last three drops. -->
+    <section id="bfs-defeated-cta" class="bfs-defeated-cta hidden">
+      <button id="bfs-defeated-hunt-again" type="button" class="bfs-defeated-hunt-again">Hunt again</button>
+      <p id="bfs-defeated-cta-foot" class="bfs-defeated-cta-foot">—</p>
+    </section>
+    <button id="bfs-last-drop" type="button" class="bfs-last-drop hidden" data-card-id="">
+      <span class="bfs-last-drop-art">
+        <img id="bfs-last-drop-img" class="bfs-last-drop-img" src="" alt="" loading="lazy">
+        <span id="bfs-last-drop-slot-icon" class="bfs-last-drop-slot-icon" aria-hidden="true">✦</span>
+      </span>
+      <span class="bfs-last-drop-info">
+        <span class="bfs-last-drop-kicker">Last drop</span>
+        <span id="bfs-last-drop-name" class="bfs-last-drop-name">—</span>
+        <span id="bfs-last-drop-meta" class="bfs-last-drop-meta">—</span>
+      </span>
+      <span class="bfs-last-drop-chev" aria-hidden="true">›</span>
+    </button>
+    <section id="bfs-hunt-history" class="bfs-hunt-history hidden">
+      <h3 class="bfs-hunt-history-label">Hunt history</h3>
+      <div id="bfs-hunt-history-list" class="bfs-hunt-history-list"></div>
     </section>
 
-    <!-- RELIC MERCY (v3 Phase 1h) — bad-luck protection display.
-         Surfaces "guaranteed relic in N kills" + "ultra mercy in N
-         kills" so the user always sees progress toward a forced
-         drop. Populated by renderBossRelicMercy(). Pure read-out;
-         no inputs. -->
+    <!-- 1h — bad-luck protection: how near each forced drop is. -->
     <section class="bfs-section bfs-section--mercy">
-      <h2 class="bfs-section-label">RELIC MERCY</h2>
+      <h2 class="bfs-section-label">Relic mercy</h2>
       <div id="bfs-mercy" class="bfs-mercy"></div>
       <p class="bfs-mercy-note">Grows with each kill</p>
     </section>
+
+    <section id="bfs-drops" class="bfs-section bfs-section--drops hidden">
+      <h2 class="bfs-section-label">Rare drops</h2>
+      <div id="bfs-drops-list" class="bfs-drops-list"></div>
+    </section>
+
+    <p id="bfs-flavor" class="bfs-flavor">—</p>
   </div>
 
   <!-- W980/W981 — the hunt results screen (solo + co-op, victory + defeat).
@@ -2878,7 +2811,7 @@
   <script src="lib/megaForge.js?v=3"></script>
   <script src="lib/battleCamera.js?v=1"></script>
   <script src="lib/battle3d.js?v=1"></script>
-  <script src="app.js?v=2020"></script>
+  <script src="app.js?v=2021"></script>
 
   <!-- Schedule picker sheet -->
   <div id="sched-overlay" class="sched-overlay hidden"></div>

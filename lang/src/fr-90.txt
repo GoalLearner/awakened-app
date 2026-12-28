@@ -373,3 +373,18 @@
 ~The first screens of the game are redrawn, from the Gate to the Tower.|Les premiers écrans du jeu sont redessinés, du Portail à la Tour.
 ~Every weekly boss in your Collection|Tous les boss de la semaine dans ta Collection
 ~All ten weekly bosses are listed now, with the relics they drop.|Les dix boss de la semaine y figurent maintenant, avec les reliques qu’ils laissent.
+~The hunt|La chasse
+~Rare drops|Butins rares
+~Its shadow, +{0}% Ascent|Son ombre, +{0} % en Ascension
+~A Sovereign relic, or a mythic|Une relique Souveraine ou une mythique
+~Beaten {0}|Vaincu {0}
+~Hunt this boss|Chasser ce boss
+~Hunt this boss · {0} souls|Chasser ce boss · {0} âmes
+~Hunt again · {0} souls|Chasser à nouveau · {0} âmes
+~Reach {0} rank to hunt it|Atteins le rang {0} pour le chasser
+~Holiday Gate · ends Jan 1|Portail des Fêtes · se termine le 1 janv.
+~free on the Wolf’s trail|gratuit sur la piste du Loup
+~first hunt free|1re chasse gratuite
+~free by the Stone’s debt|gratuit par la dette de la Pierre
+~free by the Altar’s gift|gratuit par le don de l’Autel
+~{0}-rank boss|Boss de rang {0}

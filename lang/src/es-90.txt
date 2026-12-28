@@ -314,3 +314,20 @@
 ~The first screens of the game are redrawn, from the Gate to the Tower.|Las primeras pantallas del juego tienen arte nuevo, del Portal a la Torre.
 ~Every weekly boss in your Collection|Todos los jefes semanales en tu Colección
 ~All ten weekly bosses are listed now, with the relics they drop.|Ya aparecen los diez jefes semanales, con las reliquias que sueltan.
+~The hunt|La cacería
+~Rare drops|Botines raros
+~Its shadow, +{0}% Ascent|Su sombra, +{0}% en el Ascenso
+~A Sovereign relic, or a mythic|Una reliquia Soberana o una mítica
+~Beaten {0}|Vencido {0}
+~Hunt this boss|Cazar a este jefe
+~Hunt this boss · {0} souls|Cazar a este jefe · {0} almas
+~Hunt again · {0} souls|Cazar otra vez · {0} almas
+~Reach {0} rank to hunt it|Alcanza el rango {0} para cazarlo
+~Holiday Gate · ends Jan 1|Portal Festivo · termina el 1 ene
+~free on the Wolf’s trail|gratis en el rastro del Lobo
+~first hunt free|primera caza gratis
+~free by the Stone’s debt|gratis por la deuda de la Piedra
+~free by the Altar’s gift|gratis por el don del Altar
+~{0}-rank boss|Jefe de rango {0}
+~Falters|Flaquea
+~Breaks|Cede

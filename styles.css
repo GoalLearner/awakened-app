@@ -42862,3 +42862,128 @@ html.v4 .ob4-body,html.v4 .ob4-root .ob4-say{font-size:16px;line-height:20px}htm
 html.v4 .ob4-gate-copy{gap:2px}html.v4 .ob4-fine{font-size:13px;line-height:17px}
 }
 html:not(.v4) .ob4-bg{display:none}
+/* ═══ W1656 (owner 2026-12-28: "Yes looks good, build it"): the boss page and the co-op hunt page in the forge look ═══ */
+.bfs-hero-clip{display:contents}
+.bfs-bar{height:8px;border-radius:4px;background:#ffffff1a;overflow:hidden}.bfs-bar i{display:block;height:100%;background:var(--gold)}
+.bfs-drop{display:flex;justify-content:space-between;gap:10px}.bfs-drop.hidden{display:none}
+html.v4 :is(#boss-fs-overlay,#coop-fs-overlay.coop-overlay--battle) .bfs-rank-pill[data-rank="E"]{background-image:url(assets/forge/crest-e.webp)}html.v4 :is(#boss-fs-overlay,#coop-fs-overlay.coop-overlay--battle) .bfs-rank-pill[data-rank="D"]{background-image:url(assets/forge/crest-d.webp)}html.v4 :is(#boss-fs-overlay,#coop-fs-overlay.coop-overlay--battle) .bfs-rank-pill[data-rank="C"]{background-image:url(assets/forge/crest-c.webp)}html.v4 :is(#boss-fs-overlay,#coop-fs-overlay.coop-overlay--battle) .bfs-rank-pill[data-rank="B"]{background-image:url(assets/forge/crest-b.webp)}html.v4 :is(#boss-fs-overlay,#coop-fs-overlay.coop-overlay--battle) .bfs-rank-pill[data-rank="A"]{background-image:url(assets/forge/crest-a.webp)}html.v4 :is(#boss-fs-overlay,#coop-fs-overlay.coop-overlay--battle) .bfs-rank-pill[data-rank="S"]{background-image:url(assets/forge/crest-s.webp)}
+html.v4 #boss-fs-overlay{display:flex;flex-direction:column;padding:0 0 28px;background:#0b1115;font-family:var(--fg-s);color:var(--fg-ink);overflow-x:hidden}
+html.v4 #boss-fs-overlay .bfs-header{position:sticky;top:0;z-index:5;padding:calc(var(--safe-top) + 8px) 16px 6px;background:linear-gradient(#0b1115 70%,#0b111500);border:0;backdrop-filter:none;-webkit-backdrop-filter:none}
+html.v4 #boss-fs-overlay .bfs-back{padding:8px 4px;border:0;background:none;box-shadow:none;font:600 18px/24px var(--fg-s);letter-spacing:0;text-transform:none;color:#efd9a4}
+html.v4 #boss-fs-overlay .bfs-rank-pill{margin-left:auto;width:46px;height:54px;min-width:0;padding:0;border:0;border-radius:0;box-shadow:none;background:url(assets/forge/crest-e.webp) 50%/contain no-repeat;font:800 22px/54px var(--fg-s);color:#fff;text-align:center;text-shadow:0 1px 3px #000}
+html.v4 #boss-fs-overlay .bfs-hero{position:relative;height:330px;min-height:0;max-height:none;aspect-ratio:auto;width:auto;margin:0 10px;background:none;border:0;border-radius:0;overflow:visible}
+html.v4 #boss-fs-overlay .bfs-name{margin:0;font:700 28px/32px var(--fg-c);letter-spacing:.2px;text-transform:none;color:var(--fg-gold);text-shadow:0 2px 6px #000;background:none;-webkit-text-fill-color:currentColor}
+html.v4 #boss-fs-overlay .bfs-rank-label{order:-1;margin:0;font:600 16px/22px var(--fg-s);letter-spacing:0;text-transform:none;color:var(--fg-ink);text-shadow:0 1px 4px #000}
+html.v4 #boss-fs-overlay .bfs-section{margin:12px 12px 0;padding:4px 6px;border:solid transparent;border-width:14px;border-radius:0;border-image:url(assets/forge/big.webp) 48 52 fill/14px 15px stretch;background:none;box-shadow:none;text-align:left}
+html.v4 #boss-fs-overlay .bfs-section-label{margin:0 0 6px;font:700 19px/24px var(--fg-c);letter-spacing:.2px;text-transform:none;color:var(--fg-gold);text-align:left}
+html.v4 #boss-fs-overlay .bfs-section-body{margin:0;font:600 18px/24px var(--fg-s);color:var(--fg-ink);text-align:left}
+html.v4 #boss-fs-overlay .bfs-verify-note{margin:4px 0 0;font:500 15px/20px var(--fg-s);color:var(--fg-quiet);text-align:left}
+html.v4 #boss-fs-overlay .bfs-section--engagement{border:0;border-image:none;padding:0;margin:12px 16px 0}
+html.v4 #boss-fs-overlay .bfs-disengage-btn{min-height:44px;padding:0 20px;border:0;background:none;box-shadow:none;font:600 17px/22px var(--fg-s);letter-spacing:0;text-transform:none;color:#d9a79c}
+html.v4 #boss-fs-overlay :is(.bfs-engage-btn,.bfs-defeated-hunt-again){width:100%;max-width:none;min-height:56px;padding:0 12px;border:1px solid #ffe9a6;border-radius:6px;background:linear-gradient(#efc65f,#b98327);box-shadow:inset 0 0 0 1px #7a5213,0 3px 8px #0009;font:700 19px/24px var(--fg-s);letter-spacing:0;text-transform:none;color:#23180a;text-shadow:none}
+html.v4 #boss-fs-overlay .bfs-engage-cta{gap:8px}
+html.v4 #boss-fs-overlay .bfs-souls-balance{width:auto;padding:0;border:0;background:none;box-shadow:none;gap:8px;font:500 16px/22px var(--fg-s);order:2}
+html.v4 #boss-fs-overlay .bfs-souls-balance__label{font:500 16px/22px var(--fg-s);letter-spacing:0;text-transform:none;color:var(--fg-quiet)}
+html.v4 #boss-fs-overlay .bfs-souls-balance__value{font:700 17px/22px var(--fg-s);color:var(--fg-vio)}
+html.v4 #boss-fs-overlay .bfs-engage-blurb{order:3;margin:0;font:500 15px/21px var(--fg-s);color:var(--fg-quiet);text-align:center}
+html.v4 #boss-fs-overlay .bfs-engage-preview{padding:0;border:0;background:none}
+html.v4 #boss-fs-overlay .bfs-engage-preview-label{min-height:52px;display:flex;align-items:center;justify-content:center;padding:0 10px;border:solid transparent;border-width:10px;border-image:url(assets/forge/plate.webp) 40 fill/10px stretch;border-radius:0;background:none;font:600 18px/22px var(--fg-s);letter-spacing:0;text-transform:none;color:#d8c9a4;width:100%;box-sizing:border-box}
+html.v4 #boss-fs-overlay .bfs-mercy{padding:0;border:0;background:none;gap:0}
+html.v4 #boss-fs-overlay .bfs-mercy-row{padding:7px 0;border:0;border-top:1px solid #8d7a5544;display:flex;justify-content:space-between;align-items:center;gap:10px}
+html.v4 #boss-fs-overlay .bfs-mercy-row:first-child{border-top:0}
+html.v4 #boss-fs-overlay .bfs-mercy-label{font:600 17px/22px var(--fg-s);letter-spacing:0;text-transform:none;color:var(--fg-ink)}
+html.v4 #boss-fs-overlay .bfs-mercy-sub{display:block;font:500 15px/19px var(--fg-s);color:var(--fg-quiet)}
+html.v4 #boss-fs-overlay .bfs-mercy-val{flex:none;font:700 19px/24px var(--fg-s);color:var(--fg-gold)}
+html.v4 #boss-fs-overlay .bfs-mercy-note{margin:4px 0 0;font:500 15px/20px var(--fg-s);color:var(--fg-quiet);text-align:left}
+html.v4 #boss-fs-overlay.bfs-overlay--defeated .bfs-section--engagement{display:none}
+html.v4 #boss-fs-overlay .bfs-last-drop{margin:12px 12px 0;padding:0 4px;width:auto;border:solid transparent!important;border-width:13px!important;border-radius:0;border-image:url(assets/forge/big.webp) 48 52 fill/13px 14px stretch!important;background:none;box-shadow:none!important;gap:14px;text-align:left}
+html.v4 #boss-fs-overlay .bfs-last-drop-art{width:62px;height:62px;border:1px solid var(--fg-line);border-radius:4px;background:#15110d;flex:none}
+html.v4 #boss-fs-overlay .bfs-last-drop-slot-icon{display:none}
+html.v4 #boss-fs-overlay .bfs-last-drop-kicker{font:500 15px/19px var(--fg-s);letter-spacing:0;text-transform:none;color:var(--fg-quiet)}
+html.v4 #boss-fs-overlay .bfs-last-drop-name{font:700 19px/24px var(--fg-s);letter-spacing:0;color:var(--fg-ink)}
+html.v4 #boss-fs-overlay .bfs-last-drop-meta{font:600 15px/19px var(--fg-s);letter-spacing:0;text-transform:none}
+html.v4 #boss-fs-overlay .bfs-last-drop-chev{font-size:26px;color:var(--fg-gold)}
+html.v4 #boss-fs-overlay .bfs-hunt-history{margin:12px 12px 0;padding:4px 6px;border:solid transparent;border-width:14px;border-radius:0;border-image:url(assets/forge/big.webp) 48 52 fill/14px 15px stretch;background:none}
+html.v4 #boss-fs-overlay .bfs-hunt-history-label{margin:0 0 4px;font:700 19px/24px var(--fg-c);letter-spacing:.2px;text-transform:none;color:var(--fg-gold)}
+html.v4 #boss-fs-overlay .bfs-hunt-history-row{padding:7px 0;border:0;border-top:1px solid #8d7a5544;display:grid;grid-template-columns:1fr auto;gap:0 10px}
+html.v4 #boss-fs-overlay .bfs-hunt-history-row:first-child{border-top:0}
+html.v4 #boss-fs-overlay .bfs-hunt-history-row-dot{display:none}
+html.v4 #boss-fs-overlay .bfs-hunt-history-row-name{grid-area:1/1;font:600 17px/22px var(--fg-s);color:var(--fg-ink)}
+html.v4 #boss-fs-overlay .bfs-hunt-history-row-when{grid-area:2/1;width:auto;font:500 15px/19px var(--fg-s);letter-spacing:0;text-transform:none;color:var(--fg-quiet)}
+html.v4 #boss-fs-overlay .bfs-hunt-history-row-rarity{grid-area:1/2/3/2;align-self:center;padding:0;border:0;background:none;font:600 16px/20px var(--fg-s);letter-spacing:0;text-transform:none}
+html.v4 #boss-fs-overlay .bfs-defeated-cta{margin:14px 16px 0;padding:0;border:0;background:none}
+html.v4 #boss-fs-overlay .bfs-defeated-cta-foot{margin:6px 0 0;font:500 15px/20px var(--fg-s);color:var(--fg-quiet);text-align:center}
+html.v4 #boss-fs-overlay .bks-share-cta{width:100%;min-height:46px;margin:8px 0 0;border:0;background:none;box-shadow:none;font:600 17px/22px var(--fg-s);letter-spacing:0;text-transform:none;color:#efd9a4}
+html.v4 #boss-fs-overlay .bfs-souls-balance{flex-direction:row;justify-content:center;align-items:center}
+html.v4 #boss-fs-overlay .bfs-souls-balance__icon{width:20px;height:20px;filter:none}
+html.v4 #boss-fs-overlay>*{flex:none}html.v4 #boss-fs-overlay.hidden{display:none!important}
+html.v4 #boss-fs-overlay .bfs-hero-clip{display:block;position:absolute;inset:10px;overflow:hidden}html.v4 #boss-fs-overlay .bfs-hero-clip::after{content:"";position:absolute;inset:50% 0 0;background:linear-gradient(#0b111500,#0b1115e8 68%)}html.v4 #boss-fs-overlay .bfs-hero img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;border-radius:0}
+html.v4 #boss-fs-overlay .bfs-hero-fade{position:absolute;inset:0;height:auto;box-sizing:border-box;background:none;border:solid transparent;border-width:40px;border-image:url(assets/forge/frame-gold.webp) 177/40px stretch}
+html.v4 #boss-fs-overlay .bfs-name-block{position:relative;z-index:2;margin:-100px 34px 0;padding:0 0 22px;min-height:78px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;pointer-events:none}
+html.v4 #boss-fs-overlay .bfs-lines{margin:0 22px;display:flex;flex-direction:column;align-items:center}html.v4 #boss-fs-overlay .bfs-lines>*{margin:8px 0 0;padding:0;border:0;background:none;box-shadow:none;font:600 16px/22px var(--fg-s);letter-spacing:0;text-transform:none;text-align:center;text-shadow:none;color:#c9a9ff}html.v4 #boss-fs-overlay .bfs-lines .bfs-redgate-line{color:var(--fg-red)}html.v4 #boss-fs-overlay .bfs-lines .bfs-trail-line{color:var(--fg-tan)}html.v4 #boss-fs-overlay .bfs-lines .bfs-letters-line{min-height:44px;color:#efd9a4}
+html.v4 #boss-fs-overlay .bfs-name-block+.bfs-lines+.bfs-section{margin-top:12px}
+html.v4 #boss-fs-overlay .bfs-progress{display:block;margin-top:10px;text-align:left}html.v4 #boss-fs-overlay .bfs-progress.hidden,html.v4 #boss-fs-overlay .bfs-engage-since.hidden{display:none}html.v4 #boss-fs-overlay .bfs-bar{height:14px;box-sizing:border-box;margin:0 0 5px;border:1px solid var(--fg-line);border-radius:3px;background:#0a0d10}html.v4 #boss-fs-overlay .bfs-bar i{border-radius:0;background:linear-gradient(#f5cf6c,#b07a20)}html.v4 #boss-fs-overlay .bfs-dots{justify-content:flex-start;margin:0 0 5px}html.v4 #boss-fs-overlay .bfs-progress-label{margin:0;font:600 16px/22px var(--fg-s);letter-spacing:0;text-transform:none;text-align:left;color:var(--fg-ink)}html.v4 #boss-fs-overlay .bfs-engage-since{margin:0;padding:0;border:0;background:none;font:500 16px/22px var(--fg-s);letter-spacing:0;text-transform:none;text-align:left;color:var(--fg-quiet)}
+html.v4 #boss-fs-overlay .bfs-engage-state{display:flex;justify-content:center;padding:0;border:0;background:none}html.v4 #boss-fs-overlay .bfs-engage-state.hidden{display:none}html.v4 #boss-fs-overlay.bfs-overlay--defeated .bfs-section--engagement{display:none}
+html.v4 #boss-fs-overlay .bfs-engage-btn--insufficient{border-color:#8f5a50;background:linear-gradient(#5d3029,#3a1c18);box-shadow:none;color:#f3d3cb}html.v4 #boss-fs-overlay .bfs-engage-btn--locked{border-color:var(--fg-line);background:#1a2026;box-shadow:none;color:var(--fg-tan)}html.v4 #boss-fs-overlay :is(.bfs-engage-btn,.bfs-defeated-hunt-again){transition:none}html.v4 #boss-fs-overlay :is(.bfs-engage-btn,.bfs-defeated-hunt-again):is(:hover,:active){transform:none}html.v4 #boss-fs-overlay .bfs-souls-balance--insufficient{min-height:44px}html.v4 #boss-fs-overlay .bfs-souls-balance--insufficient :is(.bfs-souls-balance__label,.bfs-souls-balance__value){color:var(--fg-red)}
+html.v4 #boss-fs-overlay .bfs-drop{padding:6px 0;margin:0;border:0;border-top:1px solid #8d7a5544;background:none;box-shadow:none;font:600 17px/22px var(--fg-s);letter-spacing:0;text-transform:none;text-align:left;text-shadow:none;color:var(--fg-ink)}html.v4 #boss-fs-overlay .bfs-drop:first-child{border-top:0}html.v4 #boss-fs-overlay .bfs-drop b{flex:none;font-weight:600;color:var(--fg-vio)}
+html.v4 #boss-fs-overlay .bfs-flavor{margin:16px 30px 0;padding:0;border:0;font:500 16px/23px var(--fg-s);letter-spacing:0;color:var(--fg-quiet);text-align:center}
+html.v4 #boss-fs-overlay.bfs-overlay--defeated .bfs-hero img{filter:grayscale(.85) brightness(.75)}html.v4 #boss-fs-overlay .bfs-engage-state{align-items:center}html.v4 #boss-fs-overlay .bfs-section--goal{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:12px}html.v4 #boss-fs-overlay .bfs-section--goal>:is(h2,p){flex:0 0 100%}html.v4 #boss-fs-overlay .bfs-section--goal>p.hidden{display:none}html.v4 #boss-fs-overlay .bfs-progress:not(.hidden){display:contents}html.v4 #boss-fs-overlay :is(.bfs-bar,.bfs-dots){flex:0 0 100%;margin-top:10px}html.v4 #boss-fs-overlay .bfs-dots{display:flex;gap:8px}html.v4 #boss-fs-overlay .bfs-progress-label:not(:last-child){flex:0 0 100%}html.v4 #boss-fs-overlay .bfs-engage-since:not(.hidden){margin-left:auto}
+html.v4 #coop-fs-overlay.coop-overlay--battle .coop-sibs{justify-content:center;margin:8px 0 6px}html.v4 #coop-fs-overlay.coop-overlay--battle .coop-sibs-lbl{font:500 15px/20px var(--fg-s);letter-spacing:0;text-transform:none;color:var(--fg-quiet)}html.v4 #coop-fs-overlay.coop-overlay--battle .coop-sib{min-height:44px;padding:0 14px;border:1px solid var(--fg-line);border-radius:5px;background:#12181e;font:600 16px/20px var(--fg-s);letter-spacing:0;color:var(--fg-ink)}html.v4 #coop-fs-overlay.coop-overlay--battle .coop-sib--on{border-color:var(--fg-gold);background:#2a1c0e;color:#ffe3a1}html.v4 #coop-fs-overlay.coop-overlay--battle .coop-sib i{font:600 14px/18px var(--fg-s);letter-spacing:0}
+html.v4 #boss-fs-overlay .bks-share-cta svg{color:inherit}@media (max-height:700px){html.v4 #boss-fs-overlay .bfs-hero{height:260px}}
+/* the co-op hunt under way */
+html.v4 #coop-fs-overlay.coop-overlay--battle{background:#0b1115;font-family:var(--fg-s)}
+html.v4 #coop-fs-overlay.coop-overlay--battle .bfs-header{background:linear-gradient(#0b1115 60%,#0b111500)}
+html.v4 #coop-fs-overlay.coop-overlay--battle .bfs-back{font:600 17px/1 var(--fg-s);letter-spacing:0;color:#efd9a4;text-transform:none}
+html.v4 #coop-fs-overlay.coop-overlay--battle .bfs-rank-pill{width:44px;height:44px;min-width:0;padding:0;border:0;border-radius:0;box-shadow:none;background-color:transparent;background-position:50%;background-size:contain;background-repeat:no-repeat;font:700 20px/44px var(--fg-c);color:#fff;text-align:center;text-shadow:0 1px 3px #000;display:block}
+html.v4 #coop-fs-overlay.coop-overlay--battle .bfs-hero{height:300px;min-height:0;aspect-ratio:auto;margin:0 8px;border:solid transparent;width:auto;border-width:14px;border-image:url(assets/forge/frame-gold.webp) 177 177/40px 40px stretch;border-radius:0;box-shadow:none;overflow:hidden;background:#0b1115}
+html.v4 #coop-fs-overlay.coop-overlay--battle .bfs-hero img{object-fit:cover;object-position:50% 38%;height:100%;width:100%}
+html.v4 #coop-fs-overlay.coop-overlay--battle .chd-scrim{padding:40px 12px 8px;background:linear-gradient(#0b111500,#0b1115e6 70%)}
+html.v4 #coop-fs-overlay.coop-overlay--battle .chd-kicker{display:none}
+html.v4 #coop-fs-overlay.coop-overlay--battle .chd-vit-label,html.v4 #coop-fs-overlay.coop-overlay--battle .chd-vit-pct{font:600 15px/18px var(--fg-s);letter-spacing:0;text-transform:none;color:#f1b1a6}
+html.v4 #coop-fs-overlay.coop-overlay--battle .chd-vit-rail{height:12px;border:1px solid #8d7a55;border-radius:3px;background:#120d0d}
+html.v4 #coop-fs-overlay.coop-overlay--battle .chd-vit-fill{border-radius:1px;background:linear-gradient(#f0705d,#8d2119);box-shadow:none}
+html.v4 #coop-fs-overlay.coop-overlay--battle .bfs-name-block{padding:8px 14px 0;margin:0}
+html.v4 #coop-fs-overlay.coop-overlay--battle .bfs-name{font:700 27px/32px var(--fg-c);letter-spacing:.2px;text-transform:none;color:#f0c564;text-shadow:0 2px 3px #000;background:none;-webkit-text-fill-color:currentColor}
+html.v4 #coop-fs-overlay.coop-overlay--battle .bfs-rank-label{margin:0;font:500 16px/22px var(--fg-s);letter-spacing:0;color:#86dccb;text-shadow:none}
+html.v4 #coop-fs-overlay.coop-overlay--battle .chd-battle{padding-top:2px}
+html.v4 #coop-fs-overlay.coop-overlay--battle .chd-timer-row{margin:2px 0 0;gap:10px;font:500 16px/24px var(--fg-s);letter-spacing:0;text-transform:none;color:#d8d2c5}
+html.v4 #coop-fs-overlay.coop-overlay--battle .chd-phase-tag{padding:0 9px;border:1px solid #a4722c;border-radius:5px;background:#2a1c0e;font:600 15px/22px var(--fg-s);letter-spacing:0;text-transform:none;color:#f3c765}
+html.v4 #coop-fs-overlay.coop-overlay--battle .chd-big{margin:6px 0 0}
+html.v4 #coop-fs-overlay.coop-overlay--battle .chd-big b{font:700 40px/44px var(--fg-c);letter-spacing:0;color:#f6f0e2;text-shadow:0 2px 3px #000}
+html.v4 #coop-fs-overlay.coop-overlay--battle .chd-big span{font:500 19px/24px var(--fg-s);letter-spacing:0;color:#bdb7ab}
+html.v4 #coop-fs-overlay.coop-overlay--battle .chd-duel{height:18px;margin-top:26px;border:1px solid #8d7a55;border-radius:4px;background:#0a0e12;box-shadow:inset 0 1px 4px #000}
+html.v4 #coop-fs-overlay.coop-overlay--battle .chd-duel .chd-seg{height:100%;border-radius:0;box-shadow:none}
+html.v4 #coop-fs-overlay.coop-overlay--battle .chd-duel .chd-seg.chd-c0{background:linear-gradient(#f5cf6c,#a8741f)}
+html.v4 #coop-fs-overlay.coop-overlay--battle .chd-duel .chd-seg.chd-c1{background:linear-gradient(#a886ff,#56309f)}
+html.v4 #coop-fs-overlay.coop-overlay--battle .chd-tick{background:#cbb98d}
+html.v4 #coop-fs-overlay.coop-overlay--battle .chd-tick i{font:500 14px/16px var(--fg-s);letter-spacing:0;text-transform:none;color:#bdb39d;top:-20px}
+html.v4 #coop-fs-overlay.coop-overlay--battle .chd-head{width:22px;height:22px;border:0;border-radius:0;box-shadow:none;background:url(assets/forge/gem-g.webp) 50%/contain no-repeat}
+html.v4 #coop-fs-overlay.coop-overlay--battle .chd-legend{margin-top:8px;font:500 15px/20px var(--fg-s);letter-spacing:0;text-transform:none;color:#d8d2c5}
+html.v4 #coop-fs-overlay.coop-overlay--battle .chd-party{margin-top:10px;padding:0 4px;border:solid transparent;border-width:12px;border-radius:0;border-image:url(assets/forge/big.webp) 48 52 fill/12px 13px stretch;background:none;box-shadow:none}
+html.v4 #coop-fs-overlay.coop-overlay--battle .chd-row{padding:7px 0;border-color:#8d7a5555}
+html.v4 #coop-fs-overlay.coop-overlay--battle .chd-av{width:46px;height:46px;clip-path:none;border-radius:50%;background:url(assets/forge/ring-gold.webp) 50%/100% 100%,radial-gradient(circle,#2b2230 0 60%,transparent 62%);filter:none}
+html.v4 #coop-fs-overlay.coop-overlay--battle .chd-av .chd-av-in{clip-path:none;background:none;font:700 19px/46px var(--fg-c);color:#f3e3bb}
+html.v4 #coop-fs-overlay.coop-overlay--battle .chd-name{font:600 18px/22px var(--fg-s);color:#fff}
+html.v4 #coop-fs-overlay.coop-overlay--battle .chd-crown{padding:0 7px;border:1px solid #a4722c;border-radius:4px;background:#2a1c0e;font:600 13px/18px var(--fg-s);letter-spacing:0;color:#f3c765}
+html.v4 #coop-fs-overlay.coop-overlay--battle .chd-status{font:500 15px/19px var(--fg-s);letter-spacing:0;text-transform:none;color:#bdb7ab}
+html.v4 #coop-fs-overlay.coop-overlay--battle .chd-val{font:700 20px/23px var(--fg-c);letter-spacing:0;color:#f6f0e2}
+html.v4 #coop-fs-overlay.coop-overlay--battle .chd-share{font:500 15px/18px var(--fg-s);letter-spacing:0;text-transform:none}
+html.v4 #coop-fs-overlay.coop-overlay--battle .chd-log{padding:8px 0 2px;border-color:#8d7a5555}
+html.v4 #coop-fs-overlay.coop-overlay--battle .chd-log-line{font:500 15px/21px var(--fg-s);letter-spacing:0;color:#d8d2c5}
+html.v4 #coop-fs-overlay.coop-overlay--battle .chd-log-line .chd-t{color:#a39c8d;font:inherit}
+html.v4 #coop-fs-overlay.coop-overlay--battle .chd-emotes{gap:6px;margin-top:8px}
+html.v4 #coop-fs-overlay.coop-overlay--battle .chd-emote{min-height:44px;padding:0 4px;border:solid transparent;border-width:9px;border-radius:0;border-image:url(assets/forge/plate.webp) 40 fill/9px stretch;background:none;box-shadow:none;font:600 16px/1 var(--fg-s);letter-spacing:0;text-transform:none;color:#efe4c8}
+html.v4 #coop-fs-overlay.coop-overlay--battle .chd-strike{min-height:58px;margin-top:10px;border:1px solid #ffe9a6;border-radius:6px;background:linear-gradient(#efc65f,#b98327);box-shadow:inset 0 0 0 1px #7a5213,0 3px 8px #0009}
+html.v4 #coop-fs-overlay.coop-overlay--battle .chd-strike .chd-lab{font:700 21px/24px var(--fg-c);letter-spacing:.3px;text-transform:none;color:#23180a}
+html.v4 #coop-fs-overlay.coop-overlay--battle .chd-strike .chd-sub{font:600 15px/18px var(--fg-s);letter-spacing:0;text-transform:none;color:#3d2b10}
+html.v4 #coop-fs-overlay.coop-overlay--battle .chd-battle .coop-cta--ghost{min-height:44px;margin-top:6px;border:0;background:none;box-shadow:none;font:600 16px/1 var(--fg-s);letter-spacing:0;text-transform:none;color:#d9a79c}
+html.v4 #coop-fs-overlay.coop-overlay--battle .chd-fineprint{margin:0;font:500 15px/20px var(--fg-s);color:#bdb7ab}
+html.v4 #coop-fs-overlay.coop-overlay--battle .chd-kicker,html.v4 #coop-fs-overlay.coop-overlay--battle .bfs-header::after,html.v4 #coop-fs-overlay.coop-overlay--battle .bfs-header::before{display:none}
+html.v4 #coop-fs-overlay.coop-overlay--battle .chd-scrim{padding:40px 24px 16px}
+html.v4 #coop-fs-overlay.coop-overlay--battle .bfs-header{border:0}
+html.v4 #coop-fs-overlay.coop-overlay--battle .chd-av::before,html.v4 #coop-fs-overlay.coop-overlay--battle .chd-av::after,html.v4 #coop-fs-overlay.coop-overlay--battle .chd-av-in::before,html.v4 #coop-fs-overlay.coop-overlay--battle .chd-av-in::after{display:none}
+html.v4 #coop-fs-overlay.coop-overlay--battle .chd-av.chd-av .chd-av-in{background:none}
+html.v4 #coop-fs-overlay.coop-overlay--battle .chd-duel .chd-seg.chd-c2{background:linear-gradient(#4fd6c2,#0f6f64)}html.v4 #coop-fs-overlay.coop-overlay--battle .chd-duel .chd-seg.chd-c3{background:linear-gradient(#ff7d92,#9f1f3c)}html.v4 #coop-fs-overlay.coop-overlay--battle .chd-duel .chd-seg.chd-c4{background:linear-gradient(#5cc3f5,#0a5f8d)}
+html.v4 #coop-fs-overlay.coop-overlay--battle .bfs-hero.art-loaded{animation:none;box-shadow:none}html.v4 #coop-fs-overlay.coop-overlay--battle .bfs-rank-label{text-transform:none}html.v4 #coop-fs-overlay.coop-overlay--battle .chd-pfchip{font:600 15px/18px var(--fg-s);margin-left:0}
+html.v4 #coop-fs-overlay.coop-overlay--battle .chd-tick i{transform:translateX(-88%)}html.v4 #coop-fs-overlay.coop-overlay--battle .chd-tick+.chd-tick i{transform:translateX(-40%)}
+html.v4 #coop-fs-overlay.coop-overlay--battle .chd-sec-num{font:500 16px/22px var(--fg-s);letter-spacing:0;color:var(--fg-quiet)}html.v4 #coop-fs-overlay.coop-overlay--battle .chd-sec-num b{color:var(--fg-ink)}html.v4 #coop-fs-overlay.coop-overlay--battle .chd-sec-rail{height:12px;box-sizing:border-box;border:1px solid #8d7a55;border-radius:3px;background:#0a0e12}html.v4 #coop-fs-overlay.coop-overlay--battle .chd-second{margin-top:10px}html.v4 #coop-fs-overlay.coop-overlay--battle .chd-sub{font:500 15px/18px var(--fg-s);letter-spacing:0;text-transform:none;color:var(--fg-quiet)}html.v4 #coop-fs-overlay.coop-overlay--battle .chd-stream-done{font:600 15px/20px var(--fg-s);letter-spacing:0;text-transform:none}html.v4 #coop-fs-overlay.coop-overlay--battle .chd-phase-tag.chd-p3{border-color:#a4483a;background:#2b120e;color:#ffb3a5}html.v4 #coop-fs-overlay.coop-overlay--battle .chd-strike[disabled]{border-color:var(--fg-line);background:#1a2026;box-shadow:none}html.v4 #coop-fs-overlay.coop-overlay--battle .chd-strike[disabled] :is(.chd-lab,.chd-sub){color:var(--fg-tan)}html.v4 #coop-fs-overlay.coop-overlay--battle .chd-strike{height:auto;transition:none}html.v4 #coop-fs-overlay.coop-overlay--battle :is(.chd-strike,.chd-emote):active{transform:none}html.v4 #coop-fs-overlay.coop-overlay--battle .chd-emote{transition:none;flex:1 1 30%;box-sizing:border-box}html.v4 #coop-fs-overlay.coop-overlay--battle .chd-name{flex-wrap:wrap;gap:0 8px;overflow-wrap:anywhere}html.v4 #coop-fs-overlay.coop-overlay--battle .chd-row{gap:10px}

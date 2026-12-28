@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.13';   // 4.0.12 (build 827) went to review 2026-12-27
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.13-w1655';   // 4.0.11
+  const APP_BUILD_TAG = '4.0.13-w1656';   // 4.0.11
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -1970,6 +1970,7 @@
   // never read by engageBoss / resolveBossHuntsAcrossWindow / souls
   // logic. The lowercase string is the source of truth in
   // BOSS_CONFIG; this helper is purely a label formatter.
+  function _senCase(t) { t = String(t || ''); return t.charAt(0).toUpperCase() + t.slice(1).toLowerCase(); }   // W1656 — "NO HUNT NEEDED" reads "No hunt needed"
   function bossArchetypeLabel(archetype) {
     if (archetype === 'aggressor') return 'AGGRESSOR';
     if (archetype === 'sustainer') return 'SUSTAINER';
@@ -4260,10 +4261,10 @@
   // (a surface asserting state that stopped being true) does not get a second
   // outing. PRECEDENCE MIRRORS CONSUMPTION: first → stone → altar → rematch.
   const _ENGAGE_FREE_LABEL = {
-    trail:   'FREE — THE WOLF’S TRAIL',
-    first:   'FIRST HUNT FREE',
-    stone:   'FREE — THE STONE’S DEBT',
-    altar:   'FREE — THE ALTAR’S GIFT',
+    trail:   'free on the Wolf’s trail',
+    first:   'first hunt free',
+    stone:   'free by the Stone’s debt',
+    altar:   'free by the Altar’s gift',
   };
   function _engageFreeReason(bossId, cfg) {
     try {
@@ -75768,9 +75769,7 @@
     try { _sweepExpiredBossHuntsNoHealth(); } catch (_) {}
     try { _wolfTrailTick(); } catch (_) {}   // W952
 
-    const cadenceLabel = (cfg.cadence || 'daily').charAt(0).toUpperCase() +
-                         (cfg.cadence || 'daily').slice(1);
-    const imgPath = getBossArtPath(id);
+    const beaten = isGateUnlocked(cfg.rank) && state.engaged !== true && (state.kill_count || 0) > 0;   // W1656
 
     // Header — rank pill
     const rankPill = document.getElementById('bfs-rank-pill');
@@ -75798,14 +75797,18 @@
     const nameEl = document.getElementById('bfs-name');
     if (nameEl) nameEl.textContent = cfg.name;
     const rankLabel = document.getElementById('bfs-rank-label');
-    if (rankLabel) rankLabel.textContent = _isHolidayBoss(cfg) ? 'HOLIDAY GATE · ENDS JAN 1' : cfg.rank + '-RANK BOSS';
+    if (rankLabel) rankLabel.textContent = _isHolidayBoss(cfg) ? 'Holiday Gate · ends Jan 1'
+      : cfg.rank + '-rank boss' + (beaten ? ' · Beaten ' + _formatTimeAgo(state.last_defeated_at) : bossArchetypeLabel(cfg.archetype) ? ' · ' + _senCase(bossArchetypeLabel(cfg.archetype)) : '');
+    // W1656 — what needs telling now (a red gate, the trail, an open extraction) stands under the painting; every chance is a
+    // row of the Rare drops panel.
+    const lines = document.getElementById('bfs-lines'), drops = document.getElementById('bfs-drops-list');
     // W869 — RED GATE state line (created on demand, above the shadow line).
     try {
       let rgl = document.getElementById('bfs-redgate-line');
-      if (!rgl && rankLabel && rankLabel.parentNode) {
+      if (!rgl && lines) {
         rgl = document.createElement('div');
         rgl.id = 'bfs-redgate-line'; rgl.className = 'bfs-redgate-line hidden';
-        rankLabel.parentNode.insertBefore(rgl, rankLabel.nextSibling);
+        lines.appendChild(rgl);
       }
       if (rgl) {
         if (state.red_gate === true && state.engaged) {
@@ -75822,10 +75825,10 @@
     try {
       let tl = document.getElementById('bfs-trail-line');
       if (_wolfTrailIs(id)) {
-        if (!tl && rankLabel && rankLabel.parentNode) {
+        if (!tl && lines) {
           tl = document.createElement('div');
           tl.id = 'bfs-trail-line'; tl.className = 'bfs-trail-line';
-          rankLabel.parentNode.insertBefore(tl, rankLabel.nextSibling);
+          lines.appendChild(tl);
         }
         if (tl) {
           let tail = '';
@@ -75845,13 +75848,15 @@
     // is static markup; this line is new Wave-2 surface).
     try {
       let shl = document.getElementById('bfs-shadow-line');
-      if (!shl && rankLabel && rankLabel.parentNode) {
+      if (!shl && lines) {
         shl = document.createElement('div');
         shl.id = 'bfs-shadow-line'; shl.className = 'bfs-shadow-line hidden';
-        rankLabel.parentNode.insertBefore(shl, rankLabel.nextSibling);
+        lines.appendChild(shl);
       }
       if (shl) {
-        const shState = _shLoad();
+        const shState = _shLoad(), chance = !shState.extracted[id] && !shState.windows[id];
+        shl.classList.toggle('bfs-drop', chance);
+        (chance ? drops : lines).insertBefore(shl, chance ? drops.firstChild : null);
         if (shState.extracted[id]) {
           shl.textContent = '◈ SHADOW BOUND — ' + shState.extracted[id].name + ' marches with you.';
           shl.classList.remove('hidden');
@@ -75861,7 +75866,7 @@
           shl.classList.remove('hidden');
         } else if (!cfg.coopOnly && !cfg.holiday) {   // (a holiday boss leaves no shadow)
           // W1047 — the one place a hunter with no shadows learns they exist: every solo boss says it.
-          shl.textContent = '◈ Shadow 1 in ' + SHADOW_DROP_ONE_IN + ' · +' + _shPctText(_shPct(id)) + '% Ascent';   // W1057 · W1331
+          shl.innerHTML = '<span>Its shadow, +' + _shPctText(_shPct(id)) + '% Ascent</span><b>1 in ' + SHADOW_DROP_ONE_IN + '</b>';   // W1057 · W1331
           shl.classList.remove('hidden');
         } else {
           shl.classList.add('hidden');
@@ -75872,13 +75877,13 @@
     try {
       let jl = document.getElementById('bfs-jackpot-line');
       if (cfg.weekJackpot) {
-        if (!jl && rankLabel && rankLabel.parentNode) {
+        if (!jl && drops) {
           jl = document.createElement('div');
-          jl.id = 'bfs-jackpot-line'; jl.className = 'bfs-shadow-line';
-          rankLabel.parentNode.insertBefore(jl, rankLabel.nextSibling);
+          jl.id = 'bfs-jackpot-line'; jl.className = 'bfs-drop';
+          drops.appendChild(jl);
         }
         if (jl) {
-          jl.textContent = '◆ S JACKPOT · ' + (Math.round(cfg.weekJackpot * 1000) / 10) + '% a kill: a Sovereign relic, or a mythic.';
+          jl.innerHTML = '<span>A Sovereign relic, or a mythic</span><b>' + (Math.round(cfg.weekJackpot * 1000) / 10) + '%</b>';
           jl.classList.remove('hidden');
         }
       } else if (jl) {
@@ -75888,22 +75893,24 @@
     // W1559 — an S boss names the two rolls of its own: GOAT, and the Colossus's helm.
     try {
       document.querySelectorAll('.bfs-sdrop-line').forEach(function (n) { n.remove(); });
-      let at = document.getElementById('bfs-shadow-line') || rankLabel;
-      _sDropLines(id).forEach(function (txt) {
-        const n = document.createElement('div'); n.className = 'bfs-shadow-line bfs-sdrop-line'; n.textContent = txt;
-        at.parentNode.insertBefore(n, at.nextSibling); at = n;
+      _sDropLines(id).forEach(function (txt) {   // "◆ Star Palace background · 1 in 200": its name on the left, its odds on the right
+        const n = document.createElement('div'), cutAt = txt.lastIndexOf(' · ');
+        n.className = 'bfs-drop bfs-sdrop-line';
+        n.innerHTML = '<span>' + esc(txt.slice(0, cutAt).replace(/^\S+ /, '')) + '</span><b>' + esc(txt.slice(cutAt + 3)) + '</b>';
+        drops.appendChild(n);
       });
+      document.getElementById('bfs-drops').classList.toggle('hidden', !drops.querySelector('.bfs-drop:not(.hidden)'));
     } catch (_) {}
     // W865 — the Gray Pilgrim's Correspondence line (his sheet only).
     try {
       let pll = document.getElementById('bfs-letters-line');
       if (id === PILGRIM_ID) {
-        if (!pll && rankLabel && rankLabel.parentNode) {
+        if (!pll && lines) {
           pll = document.createElement('button');
           pll.id = 'bfs-letters-line'; pll.type = 'button';
           pll.className = 'bfs-letters-line';
           pll.setAttribute('data-open-pilgrim', '');
-          rankLabel.parentNode.insertBefore(pll, rankLabel.nextSibling);
+          lines.appendChild(pll);
         }
         if (pll) {
           const a = _plArc();
@@ -75916,46 +75923,9 @@
       }
     } catch (_) {}
 
-    // v3 Phase 1z.277C — Archetype identity row + disclaimer.
-    // Display-only. Hides the whole row when the boss has no
-    // archetype string (defensive — shouldn't happen after 1z.277C,
-    // but kept null-safe for forward additions). The disclaimer
-    // ("Verified behavior decides victory.") only renders when the
-    // pill renders, so its presence reinforces the hard rule that
-    // stats/labels never bypass real-world conditions.
-    const archRow = document.getElementById('bfs-archetype-row');
-    const archPill = document.getElementById('bfs-archetype-pill');
-    const archDisc = document.getElementById('bfs-archetype-disclaimer');
-    const archLabel = bossArchetypeLabel(cfg.archetype);
-    if (archRow && archPill) {
-      if (archLabel) {
-        archPill.textContent = archLabel;
-        archPill.setAttribute('data-archetype', cfg.archetype);
-        archRow.hidden = false;
-        if (archDisc) archDisc.hidden = false;
-      } else {
-        archPill.textContent = '';
-        archPill.setAttribute('data-archetype', '');
-        archRow.hidden = true;
-        if (archDisc) archDisc.hidden = true;
-      }
-    }
-
     // Long flavor (italic, larger)
     const flavorEl = document.getElementById('bfs-flavor');
     if (flavorEl) flavorEl.textContent = cfg.flavorLong || cfg.flavorShort || '';
-
-    // Stats grid
-    const setStat = (id, val) => {
-      const el = document.getElementById(id);
-      if (el) el.textContent = val;
-    };
-    setStat('bfs-stat-rank',     _isHolidayBoss(cfg) ? 'Holiday' : cfg.rank);
-    setStat('bfs-stat-domain',   cfg.statDomain || '—');
-    setStat('bfs-stat-cadence',  cadenceLabel);
-    setStat('bfs-stat-defeated',
-      state.kill_count + ' time' + (state.kill_count === 1 ? '' : 's')
-    );
 
     // Kill condition (long version)
     const killCondEl = document.getElementById('bfs-kill-cond');
@@ -75981,38 +75951,35 @@
     // check + kcal progress toward activeEnergyKcal.
     const progressEl = document.getElementById('bfs-progress');
     if (progressEl) {
+      const bar = function (cur, goal) { return '<div class="bfs-bar"><i style="width:' + (goal > 0 ? Math.min(100, cur / goal * 100) : 0).toFixed(1) + '%"></i></div>'; };   // W1656
       const isDualBoss = (typeof cfg.workoutMinutes === 'number' && typeof cfg.activeEnergyKcal === 'number');
       if (_isWeekBoss(cfg)) {
         // W1070 — the week's steps toward the weekly boss
         const w = _weekBossStatus(id);
         progressEl.innerHTML =
-          '<div class="bfs-dots"><span class="bfs-dot' + (w.beaten ? ' bfs-dot--filled' : '') + '"></span></div>' +
-          '<div class="bfs-progress-label">' + (w.beaten ? 'Beaten this week' : _weekBossLine(w)) + '</div>' +
-          (w.beaten ? '' : '<div class="bfs-wk"><i style="width:' + w.pct.toFixed(1) + '%"></i></div>');
+          (w.beaten ? '' : bar(w.pct, 100)) +
+          '<div class="bfs-progress-label">' + (w.beaten ? 'Beaten this week' : _weekBossLine(w)) + '</div>';
       } else if (isDualBoss) {
         const kcalCur = Math.max(0, Math.min(cfg.activeEnergyKcal,
           (typeof state.energy_progress === 'number') ? state.energy_progress : 0));
         const strengthOk = state.strength_done === true;
-        const bothDone = strengthOk && kcalCur >= cfg.activeEnergyKcal;
-        const dots = '<span class="bfs-dot' + (bothDone ? ' bfs-dot--filled' : '') + '"></span>';
         const strengthLine = (strengthOk ? '✓ ' : '○ ') + 'Strength workout' + (strengthOk ? ' verified' : '');
         const kcalLine = kcalCur + ' / ' + cfg.activeEnergyKcal + ' active kcal';
         progressEl.innerHTML =
-          '<div class="bfs-dots">' + dots + '</div>' +
+          bar(kcalCur, cfg.activeEnergyKcal) +
           '<div class="bfs-progress-label">' + esc(strengthLine) + '</div>' +
           '<div class="bfs-progress-label">' + esc(kcalLine) + '</div>';
       } else if (_isCalorieBoss(cfg)) {
         // W1227 — a calorie boss: one dot, the hunt's active calories toward the bar
         const kcalCur = Math.max(0, Math.min(cfg.activeEnergyKcal, (typeof state.energy_progress === 'number') ? state.energy_progress : 0));
         progressEl.innerHTML =
-          '<div class="bfs-dots"><span class="bfs-dot' + (kcalCur >= cfg.activeEnergyKcal ? ' bfs-dot--filled' : '') + '"></span></div>' +
+          bar(kcalCur, cfg.activeEnergyKcal) +
           '<div class="bfs-progress-label">' + kcalCur.toLocaleString('en-US') + ' / ' + cfg.activeEnergyKcal.toLocaleString('en-US') + ' active kcal</div>';
       } else if (_bossTotalPlan(cfg)) {
         // W1196 — a totals boss: what today's stretch holds, one line per number (and the nights, when it asks for them)
         const plan = _bossTotalPlan(cfg), cur = _bossTotalsLocal(id, cfg, plan), t = _bossTotalsLine(cfg, plan, cur);
-        const dots = '<span class="bfs-dot' + (t.pct >= 1 ? ' bfs-dot--filled' : '') + '"></span>';
         progressEl.innerHTML =
-          '<div class="bfs-dots">' + dots + '</div>' +
+          bar(t.pct, 1) +
           t.line.split(' · ').map(function (x) { return '<div class="bfs-progress-label">' + esc(x) + '</div>'; }).join('') +
           '<div class="bfs-progress-label">over ' + plan.n + ' days in a row' + (cur.days < plan.n && cur.days > 0 ? ' · ' + cur.days + ' so far' : '') + '</div>';
       } else if (typeof cfg.consecutiveDays === 'number' || typeof cfg.consecutiveNights === 'number') {
@@ -76032,13 +75999,8 @@
       } else if (typeof cfg.flightThreshold === 'number') {
         const cur = Math.max(0, Math.min(cfg.flightThreshold,
           (typeof state.flight_progress === 'number') ? state.flight_progress : 0));
-        // Single threshold-pill dot pair: filled vs. unfilled — matches
-        // the streakTarget=1 visual for daily bosses, but the label
-        // carries the granular count.
-        const filled = cur >= cfg.flightThreshold;
-        const dots = '<span class="bfs-dot' + (filled ? ' bfs-dot--filled' : '') + '"></span>';
         progressEl.innerHTML =
-          '<div class="bfs-dots">' + dots + '</div>' +
+          bar(cur, cfg.flightThreshold) +
           '<div class="bfs-progress-label">' + cur + ' / ' + cfg.flightThreshold + ' ' + _bossProgressNoun(cfg) + '</div>';
       } else if (typeof cfg.stepThreshold === 'number') {
         // v3 Phase 1z.69 — step-threshold bosses (Marathon Wraith,
@@ -76046,10 +76008,8 @@
         // toward the threshold. Single dot fills when defeated.
         const cur = Math.max(0, Math.min(cfg.stepThreshold,
           (typeof state.step_progress === 'number') ? state.step_progress : 0));
-        const filled = cur >= cfg.stepThreshold;
-        const dots = '<span class="bfs-dot' + (filled ? ' bfs-dot--filled' : '') + '"></span>';
         progressEl.innerHTML =
-          '<div class="bfs-dots">' + dots + '</div>' +
+          bar(cur, cfg.stepThreshold) +
           '<div class="bfs-progress-label">' + cur.toLocaleString('en-US') + ' / ' + cfg.stepThreshold.toLocaleString('en-US') + ' steps</div>';
       } else {
         const dots = Array.from({ length: cfg.streakTarget }, (_, i) =>
@@ -76060,6 +76020,9 @@
           '<div class="bfs-progress-label">' + state.streak + ' / ' + cfg.streakTarget + ' ' + _bossProgressNoun(cfg) + '</div>';
       }
     }
+
+    // W1656 — the count shows while it counts: a hunt under way, or a boss that falls by itself.
+    if (progressEl) progressEl.classList.toggle('hidden', state.engaged !== true && !((_isWeekBoss(cfg) || _isAutoBoss(cfg)) && isGateUnlocked(cfg.rank)) && !(_isHolidayBoss(cfg) && _holidayLive()));
 
     // Engagement section (v2.0.1) — three mutually-exclusive states:
     // preview (rank locked), engaged, or not-engaged-but-unlockable.
@@ -76079,6 +76042,7 @@
       engageState.classList.add('hidden');
       engageCta.classList.add('hidden');
       engagePreview.classList.add('hidden');
+      if (engageSince) engageSince.classList.add('hidden');
 
       if (isPreview) {
         // Rank locked — static "Reach X rank to engage" label.
@@ -76086,7 +76050,7 @@
         // refuses preview-state bosses defensively (see helper).
         engagePreview.classList.remove('hidden');
         if (engagePreviewLabel) {
-          engagePreviewLabel.textContent = _isWeekBoss(cfg) ? 'Reach ' + cfg.rank + ' rank to face it' : 'Reach ' + cfg.rank + ' rank to engage';   // W1070
+          engagePreviewLabel.textContent = _isWeekBoss(cfg) ? 'Reach ' + cfg.rank + ' rank to face it' : 'Reach ' + cfg.rank + ' rank to hunt it';   // W1070
         }
       } else if (state.engaged === true) {
         engageState.classList.remove('hidden');
@@ -76099,12 +76063,13 @@
         _migrateBossHuntFields(id, state, cfg);
         const remainingMs = _bossHuntRemainingMs(state, cfg);
         if (engageSince) {
+          engageSince.classList.remove('hidden');
           if (remainingMs == null) {
-            engageSince.textContent = 'HUNTING SINCE ' + formatEngagedAt(state.engaged_at);
+            engageSince.textContent = 'Hunting since ' + formatEngagedAt(state.engaged_at);
           } else if (remainingMs <= 0) {
-            engageSince.textContent = 'HUNT EXPIRED';
+            engageSince.textContent = 'Hunt expired';
           } else {
-            engageSince.textContent = 'HUNT ENDS IN ' + _formatHuntRemaining(remainingMs);
+            engageSince.textContent = 'Ends in ' + _formatHuntRemaining(remainingMs);
           }
         }
         if (disengageBtn) disengageBtn.setAttribute('data-boss-id', id);
@@ -76121,7 +76086,7 @@
           // button copy to "HUNT AGAIN" so the framing is "resume the
           // hunt" rather than "first engagement." Cost still applies.
           const huntedBefore = (state.kill_count || 0) > 0;
-          const verb = huntedBefore ? 'HUNT AGAIN' : 'ENGAGE BOSS';
+          const verb = huntedBefore ? 'Hunt again' : 'Hunt this boss';
           // W850 (v3 V2a) — the W771 freebie fired silently AFTER the tap for
           // a year; now the button says so BEFORE it (the whole point of a
           // free first hunt is removing the fear of the wager).
@@ -76129,8 +76094,8 @@
           const _freeLabel = _ENGAGE_FREE_LABEL[_engageFreeReason(id, cfg)] || null;   // W903 — the param here is `id`, NOT bossId
           const firstFree = !!_freeLabel;
           engageBtn.textContent = _freeLabel
-            ? verb + ' — ' + _freeLabel
-            : cost > 0 ? verb + ' — ' + cost + ' SOULS' : verb;
+            ? verb + ' · ' + _freeLabel
+            : cost > 0 ? verb + ' · ' + cost + ' souls' : verb;
           // v3 Phase 1z.39 — visually soften the button when broke.
           // The existing engageBoss() guard already toasts the
           // precise "Need N souls. You have M." message; this just
@@ -76146,7 +76111,7 @@
         //   sufficient   — "Souls available · {balance}" in gold
         //   insufficient — "{balance} / {cost} needed" in red
         const balanceEl    = document.getElementById('bfs-souls-balance');
-        if (balanceEl) balanceEl.classList.toggle('hidden', _isWeekBoss(cfg) || _isAutoBoss(cfg) || _isHolidayBoss(cfg));   // W1070 · W1191 — nothing to pay now
+        if (balanceEl) balanceEl.classList.toggle('hidden', _isWeekBoss(cfg) || _isAutoBoss(cfg) || _isHolidayBoss(cfg) || !!_ENGAGE_FREE_LABEL[_engageFreeReason(id, cfg)]);   // W1070 · W1191 — nothing to pay now
         const balanceNumEl = document.getElementById('bfs-souls-balance-num');
         const balanceLabelEl = balanceEl ? balanceEl.querySelector('.bfs-souls-balance__label') : null;
         if (balanceEl && balanceNumEl) {
@@ -76193,7 +76158,7 @@
           if (!engageGate.ok) {
             engageBtn.disabled = true;
             engageBtn.setAttribute('aria-disabled', 'true');
-            engageBtn.textContent = engageGate.ctaText || 'UNAVAILABLE';
+            engageBtn.textContent = _senCase(engageGate.ctaText || 'UNAVAILABLE');
           } else {
             engageBtn.disabled = false;
             engageBtn.removeAttribute('aria-disabled');
@@ -76244,11 +76209,9 @@
       _populateBfsDefeatedState(id, cfg, state);
     } else {
       overlay.classList.remove('bfs-overlay--defeated');
-      const heroEl    = document.getElementById('bfs-defeated-hero');
       const lastDrop  = document.getElementById('bfs-last-drop');
       const histEl    = document.getElementById('bfs-hunt-history');
       const ctaEl     = document.getElementById('bfs-defeated-cta');
-      if (heroEl)   heroEl.classList.add('hidden');
       if (lastDrop) lastDrop.classList.add('hidden');
       if (histEl)   histEl.classList.add('hidden');
       if (ctaEl)    ctaEl.classList.add('hidden');
@@ -76309,34 +76272,6 @@
   }
 
   function _populateBfsDefeatedState(id, cfg, state) {
-    // Hero card
-    const heroEl = document.getElementById('bfs-defeated-hero');
-    if (heroEl) heroEl.classList.remove('hidden');
-
-    const portraitImg = document.getElementById('bfs-defeated-portrait-img');
-    if (portraitImg) {
-      portraitImg.removeAttribute('data-art');
-      portraitImg.onerror = () => { portraitImg.setAttribute('data-art', 'missing'); };
-      portraitImg.onload  = () => { portraitImg.removeAttribute('data-art'); };
-      portraitImg.src = getBossArtPath(id);
-    }
-
-    const rankPill = document.getElementById('bfs-defeated-rank-pill');
-    if (rankPill) {
-      const rank = (cfg.rank || 'E').toUpperCase();
-      rankPill.textContent = rank === 'H' ? 'Holiday Gate · Beaten' : rank + '-Rank · Defeated';
-      rankPill.setAttribute('data-rank', rank);
-    }
-
-    const nameEl = document.getElementById('bfs-defeated-name');
-    if (nameEl) nameEl.textContent = cfg.name || '—';
-
-    const subline = document.getElementById('bfs-defeated-subline');
-    if (subline) {
-      const when = _formatTimeAgo(state.last_defeated_at);
-      subline.textContent = 'Defeated ' + when;
-    }
-
     // Last drop callout — top entry from hunt history (if any).
     const history = _bossHuntHistory(id, 3);
     const lastDrop = document.getElementById('bfs-last-drop');
@@ -76351,8 +76286,7 @@
         const metaOut = document.getElementById('bfs-last-drop-meta');
         if (metaOut) {
           const rarityLabel = (RARITY_LABELS && RARITY_LABELS[top.card.rarity]) || top.card.rarity || '';
-          const slotLabel = (top.card.slot || '').toUpperCase();
-          metaOut.textContent = String(rarityLabel).toUpperCase() + (slotLabel ? ' · ' + slotLabel : '');
+          metaOut.textContent = _senCase(String(rarityLabel)) + (top.card.slot ? ' · ' + _senCase(top.card.slot) : '');
         }
         const slotIcon = document.getElementById('bfs-last-drop-slot-icon');
         if (slotIcon) slotIcon.textContent = (SLOT_ICONS && SLOT_ICONS[top.card.slot]) || '✦';
@@ -76391,7 +76325,7 @@
               '<span class="bfs-hunt-history-row-dot" aria-hidden="true"></span>' +
               '<span class="bfs-hunt-history-row-when">' + esc(when) + '</span>' +
               '<span class="bfs-hunt-history-row-name">' + esc(h.card.name || '') + '</span>' +
-              '<span class="bfs-hunt-history-row-rarity" data-rarity="' + esc(h.card.rarity || 'common') + '">' + esc(String(rarityLabel).toUpperCase()) + '</span>' +
+              '<span class="bfs-hunt-history-row-rarity" data-rarity="' + esc(h.card.rarity || 'common') + '">' + esc(_senCase(String(rarityLabel))) + '</span>' +
             '</div>'
           );
         }).join('');
@@ -76408,7 +76342,7 @@
     if (ctaBtn) {
       ctaBtn.setAttribute('data-boss-id', id);
       const cost = (typeof engageCostSouls === 'function') ? engageCostSouls(cfg.rank) : 0;
-      ctaBtn.textContent = cost > 0 ? ('HUNT AGAIN — ' + cost + ' SOULS') : 'HUNT AGAIN';
+      ctaBtn.textContent = cost > 0 ? ('Hunt again · ' + cost + ' souls') : 'Hunt again';
     }
     // W312 — boss-kill share affordance. Persistent RE-TRIGGER surface
     // (this screen reopens for any defeated boss). Append once; just
@@ -79244,8 +79178,8 @@
         '<div class="chd-timer-row"><span>' + esc(_coopFmtRemaining(inst.time_remaining_ms)) + '</span>' + tag + '</div>' +
         '<div class="chd-big"><b>' + _N(pGoal > 0 ? Math.min(pVal, pGoal) : pVal) + '</b><span>/ ' + _N(pGoal) + '</span>' + (pGoal > 0 && pVal >= pGoal ? '<span class="chd-stream-done chd-stream-done--big">✓ COMPLETE</span>' : '') + '</div>' +
         '<div class="chd-duel">' + segs +
-          '<div class="chd-tick" style="left:75%"><i>FALTERS</i></div>' +
-          '<div class="chd-tick" style="left:90%"><i>BREAKS</i></div>' +
+          '<div class="chd-tick" style="left:75%"><i>Falters</i></div>' +
+          '<div class="chd-tick" style="left:90%"><i>Breaks</i></div>' +
           '<div class="chd-head" style="left:' + (prog.pct * 100).toFixed(1) + '%"></div>' +
         '</div>' +
         second +
@@ -79271,7 +79205,7 @@
           '<span class="chd-lab" id="chd-strike-lab">' + (_coopSheet.busy ? 'Striking…' : 'Strike') + '</span>' +
           '<span class="chd-sub" id="chd-strike-sub"><span id="chd-banked">' + _N(_coopBattle.banked) + '</span> ' + esc(unitWord) + ' banked</span>' +
         '</button>' +
-        (Number(inst.auto) === 1 ? '' : '<button class="coop-cta coop-cta--ghost" data-coop-action="cancel"' + dis + '>LEAVE HUNT</button>') +   // W1094
+        (Number(inst.auto) === 1 ? '' : '<button class="coop-cta coop-cta--ghost" data-coop-action="cancel"' + dis + '>Leave hunt</button>') +   // W1094
         '<p class="chd-fineprint">Your ' + esc(unitWord) + ' sync on their own while this is open. Tap STRIKE to drive the ' + esc(unitWord) + ' you’ve banked into the beast yourself.</p>' +
       '</div>'
     );
