@@ -303,3 +303,4 @@
 ~The threshold remains. So do you.|El umbral sigue en pie. Tú también.
 ~You have been acknowledged.|Has sido reconocido.
 ~Eligible with: all {0} partners|Disponible con: los {0} compañeros
+~{0}% from {1} or {2}|{0}% de {1} o {2}

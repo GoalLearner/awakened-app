@@ -366,3 +366,4 @@
 ~The threshold remains. So do you.|Die Schwelle bleibt. Du auch.
 ~You have been acknowledged.|Du wurdest anerkannt.
 ~Eligible with: all {0} partners|Möglich mit: allen {0} Partnern
+~{0}% from {1} or {2}|{0} % bei: {1} oder {2}

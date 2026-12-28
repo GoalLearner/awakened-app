@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.12';   // W1605: above build 814 (labelled 4.0.12) in TestFlight; 4.0.11 was never released
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.12-w1653';   // 4.0.11
+  const APP_BUILD_TAG = '4.0.12-w1654';   // 4.0.11
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -36864,6 +36864,22 @@
       });
       if (!bg.relics.length) delete byRank[rank][bid];   // W1360
     }
+    // W1654 — the ten weekly bosses. Their drops are their whole rank's (`poolOfRank`, worked out at the kill), so the pass
+    // above, which reads `pool`, never saw them (owner 2026-12-28: "The sevenfold colossus isn't on the s-gate"). What each
+    // roll can land on, and a relic it drops on a roll of its own (the helm). `shared`: these already count elsewhere.
+    for (const bid in BOSSES) {
+      const cfg = BOSSES[bid];
+      if (!cfg || !cfg.poolOfRank) continue;
+      const pools = _bossDropPools(bid), list = [];
+      ['ultra_rare', 'rare'].forEach(rar => { if (Number((cfg.dropTable || {})[rar]) > 0) (pools[rar] || []).forEach(c => list.push(c)); });
+      for (const cid in CARDS) if (CARDS[cid] && CARDS[cid].earned && CARDS[cid].earned.also === bid) list.push(CARDS[cid]);
+      if (!list.length) continue;
+      const rk = byRank[cfg.rank] = byRank[cfg.rank] || {};
+      rk[bid] = { name: cfg.name, coop: false, shared: true, jackpot: cfg.weekJackpot || 0, relics: list.map(c => {
+        const e = (inv.cards && inv.cards[c.id]) || {};
+        return { id: c.id, name: c.name, rarity: c.rarity, slot: c.slot, art: c.art_path || '', count: e.count || 0, owned: !!e.discovered, date: e.first_acquired_date || null };
+      }) };
+    }
     const out = [];
     for (const rank of _CL_RANK_ORDER) {
       if (!byRank[rank]) continue;
@@ -36874,7 +36890,7 @@
           const bg = byRank[rank][bid];
           bg.relics.sort((x, y) => (_CL_RARORD[x.rarity] - _CL_RARORD[y.rarity]) || x.name.localeCompare(y.name));
           const have = bg.relics.filter(r => r.owned).length;
-          return { name: bg.name, coop: bg.coop, shared: !!bg.shared, relics: bg.relics, have: have, total: bg.relics.length };
+          return { name: bg.name, coop: bg.coop, shared: !!bg.shared, jackpot: bg.jackpot || 0, relics: bg.relics, have: have, total: bg.relics.length };
         });
       // W697 — a `shared` pool node (the raid) renders its own block + local seal but is
       // NOT summed into the rank-gate totals (its mythics already count under their
@@ -36885,6 +36901,12 @@
     return out;
   }
 
+  // W1654 — a relic two bosses drop says so on its tile, found or not: the Gatewarden's Helm (owner 2026-12-28: "I want to
+  // show the mythic helmet in the collection and who drops it"). Both roll it at the same 1 in 20.
+  function _clBothDrop(id) {
+    const e = (CARDS[id] || {}).earned, b = e && e.gate && e.also && BOSSES[e.also];
+    return b ? S_DROPS.helm.pct + '% from ' + e.boss + ' or ' + b.name : '';
+  }
   function _clRelicTile(r, locked) {
     const rcls = _CL_RARCLS[r.rarity] || '';
     const tag = _CL_RARTAG[r.rarity] || '';   // W1360 — a rarity with no badge gets none; it used to be called RARE
@@ -36892,7 +36914,7 @@
     const glyph = _CL_SLOTG[r.slot] || '';
     if (!r.owned && r.rarity === 'mythic') {
       const e = (CARDS[r.id] || {}).earned;
-      const how = !e ? 'Mega-rare drop' : e.streak ? '8,000 steps a day, ' + e.streak + ' days in a row' : 'Beat ' + getCardDropSourceLabel(CARDS[r.id]);
+      const how = _clBothDrop(r.id) || (!e ? 'Mega-rare drop' : e.streak ? '8,000 steps a day, ' + e.streak + ' days in a row' : 'Beat ' + getCardDropSourceLabel(CARDS[r.id]));
       return '<div class="cl-relic cl-mystery cl-seen ' + rcls + '">' +
         '<div class="cl-art">' + (r.art ? '<img class="cl-art-img" data-cl-art="' + esc(r.art) + '" alt="" />' : '') + '<span class="cl-rbadge cl-ghost ' + rcls + '" style="--bc:' + hex + '">' + tag + '</span></div>' +
         '<div class="cl-cmeta"><div class="cl-cname">' + esc(r.name) + '</div><div class="cl-cdate">' + esc(how) + '</div></div>' +
@@ -36921,6 +36943,7 @@
       '<div class="cl-cmeta">' +
         '<div class="cl-cname">' + esc(r.name) + '</div>' +
         '<div class="cl-cdate"><span class="dt"></span>' + (dateStr ? 'First · ' + esc(dateStr) : 'Owned') + '</div>' +
+        (_clBothDrop(r.id) ? '<div class="cl-cdate">' + esc(_clBothDrop(r.id)) + '</div>' : '') +
       '</div>' +
     '</div>';
   }
@@ -36934,6 +36957,7 @@
         '<svg class="cl-bossico" viewBox="0 0 22 22"><path d="M11 2l2.4 5.3L19 8l-4 3.7 1 5.5L11 14.6 6 17.2l1-5.5L3 8l5.6-.7z" stroke="currentColor" stroke-width="1.3" fill="none" stroke-linejoin="round"/></svg>' +
         '<span class="cl-bname">' + esc(b.name) + coopTag + '</span>' + seal +
       '</div>' +
+      (b.jackpot ? '<div class="cl-bjack">◆ S JACKPOT · ' + (Math.round(b.jackpot * 1000) / 10) + '% a kill: a Sovereign relic, or a mythic.</div>' : '') +   // W1654 — as on its own page
       '<div class="cl-grid">' + b.relics.map(r => _clRelicTile(r, locked)).join('') + '</div>' +
     '</div>';
   }

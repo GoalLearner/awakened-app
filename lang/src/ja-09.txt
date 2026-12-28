@@ -339,3 +339,4 @@
 ~The threshold remains. So do you.|境界は残る。お前もまた。
 ~You have been acknowledged.|あなたは認められた。
 ~Eligible with: all {0} partners|一緒に挑める相手：{0}人全員
+~{0}% from {1} or {2}|{1}か{2}から{0}%

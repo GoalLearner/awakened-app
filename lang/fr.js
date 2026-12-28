@@ -5968,6 +5968,7 @@ window.AW_PHRASES = {"\"A rare relic has awakened.\"":"« Une relique rare s’
 "{0} — {1}, {2} power":"{0} — {1}, puissance {2}",
 "{0} — {1}{2} for {3}{4}.":"{0} — {1}{2} : {3}{4}.",
 "{0}% down":"{0} % de moins",
+"{0}% from {1} or {2}":"{0} % sur {1} ou {2}",
 "{0}% less damage, {1} rounds":"{0} % de dégâts en moins, {1} manches",
 "{0}% of the damage by Sunday.":"{0} % des dégâts avant dimanche.",
 "{0}% up":"{0} % de plus",

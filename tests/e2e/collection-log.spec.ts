@@ -84,7 +84,7 @@ test.describe('W1360 — the Collection Log adds up', () => {
     const c = gates.find((g) => g.gate === 'C-Rank Gate')!;
     expect(c.total).toBe(16);
     const missing = c.bosses.flatMap((b: any) => b.tiles.filter((t: any) => !t.owned).map((t: any) => b.name + ' ' + t.badge));
-    expect(missing.sort()).toEqual(['The Burn Warden Ultra', 'The Gray Pilgrim Ultra', 'The Marathon Wraith Ultra']);
+    expect(missing.sort()).toEqual(['The Burn Warden Ultra', 'The Gray Pilgrim Ultra', 'The Lullaby Wraith Ultra', 'The Marathon Wraith Ultra', 'The Wayfarer Knight Ultra']);   // W1654 — the C weekly bosses drop them too
     for (const n of ['The Burn Warden', 'The Gray Pilgrim']) expect(c.bosses.find((b: any) => b.name === n).frac).toBe('5 / 6');
   });
 
@@ -98,6 +98,31 @@ test.describe('W1360 — the Collection Log adds up', () => {
       const b = s.bosses.find((x: any) => x.name === boss);
       expect(b, boss + ' is in the S-Rank Gate').toBeTruthy();
       expect(b.tiles.map((t: any) => t.name)).toEqual([relic]);
+    }
+  });
+
+  test('W1654 — every weekly boss is at its gate with what it can drop, and the Helm names both bosses that drop it', async ({ page }) => {
+    const gates = await open(page, 'every relic, no common');
+    const want = await page.evaluate(() => {
+      const w = window as any, B = w.Bosses.BOSSES;
+      return Object.keys(B).filter((id) => B[id].poolOfRank).map((id) => ({ id, name: B[id].name, rank: B[id].rank, table: B[id].dropTable }));
+    });
+    expect(want.length).toBe(10);
+    for (const b of want) {
+      const node = gates.find((g) => g.gate === b.rank + '-Rank Gate')!.bosses.find((x: any) => x.name === b.name);
+      expect(node, b.name + ' is in the ' + b.rank + '-Rank Gate').toBeTruthy();
+      for (const t of node.tiles) if (t.rarity !== 'mythic') expect(b.table[t.rarity], b.name + ' can drop ' + t.name).toBeGreaterThan(0);
+    }
+    const s = gates.find((g) => g.gate === 'S-Rank Gate')!;
+    expect(s.total, 'shared relics are not counted twice').toBe(15);
+    expect(s.bosses.find((x: any) => x.name === 'The Sevenfold Colossus').tiles[0].name).toBe('The Gatewarden’s Helm');
+    expect(s.bosses.find((x: any) => x.name === 'The Seventh Night').tiles.some((t: any) => t.rarity === 'mythic')).toBe(false);
+    for (const own of [true, false]) {   // found or not, both places say who drops it
+      const says = await page.evaluate((has) => {
+        const w = window as any; w.Drops.state.cards.gatewarden_helm.discovered = has; w.renderCollectionLog();
+        return [].filter.call(document.querySelectorAll('#cl-dungeons .cl-relic'), (t: any) => /Gatewarden’s Helm/.test(t.textContent)).map((t: any) => t.querySelector('.cl-cdate:last-child').textContent);
+      }, own);
+      expect(says).toEqual(['5% from The Gatewarden or The Sevenfold Colossus', '5% from The Gatewarden or The Sevenfold Colossus']);
     }
   });
 

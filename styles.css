@@ -42692,3 +42692,5 @@ html.v4 .ahm .ah-cnt{font:600 16px/20px var(--fg-s);letter-spacing:0;text-transf
 html.v4 .ahm .ah-pk .hd{padding:0;gap:10px;min-height:62px}html.v4 .ahm .ah-pk .b{gap:0;min-width:0}html.v4 .ahm .ah-pk .nm{white-space:normal;overflow:visible;font-size:18px;line-height:22px}
 html.v4 .ahm .ah-pk .mt{font:500 15px/19px var(--fg-s);letter-spacing:0;text-transform:none;color:var(--fg-tan)}html.v4 .ahm .ah-pk .rt .own{gap:0;font:500 14px/17px var(--fg-s);letter-spacing:0;text-transform:none;color:var(--fg-tan)}html.v4 .ahm .ah-pk .rt .own b{font:700 18px/21px var(--fg-c)}html.v4 .ahm .ah-pk .chs{font:600 14px/17px var(--fg-s);letter-spacing:0;text-transform:none}
 html.v4 .ahm .ah-pk .in{padding:0 2px}
+/* W1654 — a weekly boss’s jackpot line, under its name in the Collection */
+html.v4 .cl-bjack{margin:0 3px 9px;font:500 13.5px/18px var(--fg-s);color:var(--fg-quiet)}
