@@ -273,3 +273,9 @@
 ~All six mythics, one after another · nothing is saved|Alle sechs mythischen Relikte nacheinander · nichts wird gespeichert
 ~Drops from {0} in Co-op Gate {1} and from {2}|Droppt bei: {0}, Koop-Tor {1}; auch bei: {2}
 ~one day streak|Tag in Serie
+~Swap {0}|Tauschen: {0}
+~Select {0}|Wählen: {0}
+~Back to training|Zurück zum Training
+~Any {0}|Beliebige {0}
+~All {0}|Alle {0}
+~Mega|Mega

@@ -244,3 +244,9 @@
 ~All six mythics, one after another · nothing is saved|ミシック6種を順番に表示 · 何も保存されません
 ~Drops from {0} in Co-op Gate {1} and from {2}|共闘ゲート{1}の{0}と、{2}からドロップ
 ~one day streak|日連続
+~Swap {0}|{0}を交換
+~Select {0}|{0}を選ぶ
+~Back to training|トレーニングに戻る
+~Any {0}|どれか{0}つ
+~All {0}|{0}つすべて
+~Mega|メガ

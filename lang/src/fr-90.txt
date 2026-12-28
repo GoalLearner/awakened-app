@@ -270,3 +270,9 @@
 ~All six mythics, one after another · nothing is saved|Les six mythiques, l’une après l’autre · rien n’est enregistré
 ~Drops from {0} in Co-op Gate {1} and from {2}|Tombe de {0} dans le Portail coop {1} et aussi de {2}
 ~one day streak|jour de série
+~Swap {0}|Changer : {0}
+~Select {0}|Choisir : {0}
+~Back to training|Retour à l’entraînement
+~Any {0}|{0} au choix
+~All {0}|Les {0}
+~Mega|Méga

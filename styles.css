@@ -42061,7 +42061,7 @@ html.v4 :is(.carddetail-acquired,.carddetail-stack){margin:5px 0 0;font:500 14px
 html.v4 .carddetail-overlay .carddetail-equip-btn:not(.hidden){position:sticky;bottom:-4px;z-index:3;background-color:#121a22}
 html.v4 .carddetail-stats .stat-row{justify-content:space-between}
 @media (max-width:400px){html.v4 .pdx-controls{gap:4px}html.v4 .pdx-seg-btn{padding:0 6px;font-size:14px}html.v4 :is(.pdx-rewardsbtn,.pdx-sortbtn){padding:0 7px;white-space:nowrap}html.v4 .carddetail-stats .stat-badge-icon{width:18px;height:18px}}
-@media (max-width:400px){html.v4 .carddetail-stats .stat-badge-icon{display:none}}
+@media (max-width:400px){html.v4 :is(.carddetail-stats,.build-detail-stats) .stat-badge-icon{display:none}}
 html.v4 .cdu-gain{margin-bottom:4px}html.v4 .market-trade{gap:4px;white-space:nowrap}html[lang=de].v4 :is(.pokedex-card-name,.archive-item-source,.archive-mystery-hint,.cl-cname,.cl-cdate){-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word;word-break:normal}
 @media (max-width:400px){html.v4 .market-trade{padding:0 5px}html.v4 .market-trade :is(.market-trade-label,.market-trade-amt){font-size:12px}html.v4 .pokedex-card-name{font-size:13px}html:is([lang=es],[lang=fr],[lang=de]).v4 .pdx-seg-btn{padding:0 4px;font-size:13.5px}html:is([lang=es],[lang=fr],[lang=de]).v4 :is(.pdx-rewardsbtn,.pdx-sortbtn){padding:0 6px;font-size:13px}}
 /* an item you do not own yet: the same framed sheet */
@@ -42079,3 +42079,121 @@ html.v4 .mystery-card-actions .mystery-card-btn{min-height:50px;padding:0 6px;bo
 html.v4 .mystery-card-actions .mystery-card-btn:active{transform:none}
 html.v4 .mystery-card-actions .mystery-card-btn--primary{border-image-source:url(assets/forge/tab.webp);border-image-slice:34 40 fill;color:#fff;text-shadow:0 0 10px #b07cff;background:radial-gradient(75% 170% at 50% 115%,rgba(158,98,255,.5),rgba(91,47,176,.25) 62%,transparent)}
 @media (max-width:400px){html[lang=de].v4 .market-trade{padding:0 3px;gap:2px}html[lang=de].v4 .market-trade :is(.market-trade-label,.market-trade-amt){font-size:11.5px}html[lang=de].v4 .market-trade svg{width:9px;height:9px}}
+
+/* W1646 — the Armory, its sheets, buying and selling, the guide and the plain pop-ups in the forge look (owner, 12/27: "build those screens like the mockup") */
+html.v4 .equipment-modal{padding-left:12px;padding-right:12px;background:var(--fg-page);overflow-x:hidden;touch-action:pan-y}
+html.v4 .armory-title{font:700 24px/30px var(--fg-c);letter-spacing:.01em;text-transform:none;color:var(--fg-gold);background:none;-webkit-text-fill-color:currentColor;text-shadow:none}
+html.v4 .armory-head .close-x{width:36px;height:36px;border:0;border-radius:0;background:none;box-shadow:none;color:#d9c79c}html.v4 .armory-head .close-x svg{width:16px;height:16px}
+html.v4 .armory-gp{margin:0 0 -6px;padding:4px 0;font:500 16px/22px var(--fg-s);color:var(--fg-tan)}html.v4 .armory-gp b{font:700 22px/26px var(--fg-s);color:#fff}
+html.v4 .gp-info-dot{border:1px solid #6d5f45;background:none;color:#c9a55c;font:700 12px/16px var(--fg-s)}
+html.v4 .equipment-modal .aw-section{margin-top:16px}
+html.v4 .equipment-modal .aw-section-head{margin:0 2px 8px;padding-bottom:6px;border-bottom:1px solid rgba(141,122,85,.4)}
+html.v4 .equipment-modal .aw-eyebrow{font:700 18px/23px var(--fg-c);letter-spacing:.01em;text-transform:none;color:var(--fg-gold)}
+html.v4 .equipment-modal .aw-meta{font:500 15px/20px var(--fg-s);letter-spacing:0;text-transform:none;color:var(--fg-quiet)}html.v4 .equipment-modal .aw-meta b{font-weight:700;color:#fff}
+html.v4 .build-grid{gap:9px 7px}
+html.v4 .gear-card{gap:5px}
+html.v4 .gear-card__thumb{border:1px solid #4b4335;border-radius:5px;background:#0c1116;box-shadow:inset 0 0 0 1px #0a0e13!important}
+html.v4 .gear-card--ultra .gear-card__thumb{border-color:#b98a3a}html.v4 .gear-card--mega .gear-card__thumb{border-color:#3aa79c}html.v4 .gear-card--rare .gear-card__thumb{border-color:#6f5cab}
+html.v4 .gear-card:active .gear-card__thumb{transform:none}
+html.v4 .gear-card__slot{top:4px;left:5px;font:600 12px/15px var(--fg-s);letter-spacing:0;text-transform:none;color:#e9e2d3;text-shadow:0 1px 2px #000,0 0 5px #000}
+html.v4 .gear-card__pwr{top:3px;right:5px;padding:0;border:0;background:none;text-shadow:0 1px 2px #000,0 0 5px #000}html.v4 .gear-card__pwr .n{font:700 16px/18px var(--fg-s)}html.v4 .gear-card__pwr .u{display:none}
+html.v4 .gear-card__tier{bottom:4px;left:4px}html.v4 .gear-card__thumb .relic-tier{min-width:20px;height:20px;padding:0 3px;border-radius:4px;box-shadow:none;font:700 12px/18px var(--fg-c)}
+html.v4 .gear-card__lv{border-radius:4px;box-shadow:none;font:700 12px/16px var(--fg-s);letter-spacing:0;text-transform:none}
+html.v4 .gear-card__name{min-height:32px;font:600 13px/16px var(--fg-s);letter-spacing:0;text-transform:none;color:#e9e2d3}html.v4 .gear-card__name--muted{color:var(--fg-quiet)}
+html.v4 .gear-card--empty .gear-card__thumb,html.v4 .gear-card--locked .gear-card__thumb{border-style:solid;border-color:#343a42;background:#0f151b}html.v4 .gear-card__plus{color:#8d7c58}
+/* bonuses: one framed row of four */
+html.v4 .bonus-panel{display:flex;gap:0;padding:6px 0;border:solid;border-width:9px 11px;border-radius:0;border-image:url(assets/forge/long.webp) 32 40 fill/9px 11px stretch;background:none}
+html.v4 .bonus-chip{flex:1;justify-content:center;height:auto;padding:0 2px;gap:0;border:0;border-radius:0;background:none;text-align:center}html.v4 .bonus-chip+.bonus-chip{border-left:1px solid rgba(141,122,85,.35)}
+html.v4 .bonus-chip--focus{--sc:#22c55e}html.v4 .bonus-chip .glyph{display:none}html.v4 .bonus-chip .bv{font:700 21px/25px var(--fg-s);text-shadow:none!important}html.v4 .bonus-chip .bl{margin-top:0;font:500 14px/18px var(--fg-s);letter-spacing:0;text-transform:none;color:var(--fg-quiet)}
+html.v4 .bonus-panel .hbb-empty{flex:1;font:500 15px/20px var(--fg-s);letter-spacing:0;color:var(--fg-quiet)}
+/* sets */
+html.v4 .set-panel{padding:4px 5px;border:solid;border-width:11px 12px;border-radius:0;border-image:url(assets/forge/big.webp) 48 52 fill/11px 12px stretch;background:none}html.v4 .set-panel+.set-panel{margin-top:8px}
+html.v4 .set-crest{display:none}html.v4 .set-name{font:700 17px/22px var(--fg-c);letter-spacing:.01em;text-transform:none;color:#f4eee1}html.v4 .set-tagline{margin-top:1px;font:italic 500 14px/18px var(--fg-s);color:var(--fg-quiet)}
+html.v4 .set-frac{font:700 17px/21px var(--fg-s);text-align:right;color:#fff}html.v4 .set-frac span{font-weight:500;color:var(--fg-tan)}html.v4 .set-frac small{margin:0;font:500 13px/17px var(--fg-s);letter-spacing:0;text-transform:none;color:var(--fg-quiet)}
+html.v4 .set-bonuses{margin-top:8px}html.v4 .set-line{gap:9px;padding:7px 9px;border:1px solid #3b352a;border-radius:5px;background:#0d131a}html.v4 .set-line.active{border-color:#7a5bc0;background:#1b1530}
+html.v4 .set-line .pc{font:600 14px/19px var(--fg-s);letter-spacing:0;text-transform:none;color:var(--fg-quiet)}html.v4 .set-line.active .pc{color:#c9b1ff}html.v4 .set-line .desc{font:600 14px/19px var(--fg-s);color:#f4eee1}html.v4 .set-line.locked .desc{color:var(--fg-tan)}html.v4 .set-line .end{color:#c9b1ff}html.v4 .set-line.locked .end{font:600 13px/19px var(--fg-s);letter-spacing:0;text-transform:none;color:var(--fg-tan)}
+html.v4 .set-relics{margin-top:9px;gap:9px 7px}html.v4 .set-relic__thumb{border:1px solid #343a42!important;border-radius:5px;background:#0c1116!important}html.v4 .set-relic.is-worn .set-relic__thumb{border-color:#9a78e0!important}
+html.v4 .set-relic .gear-card__slot{top:3px;left:5px;font-size:12px;letter-spacing:0}html.v4 .set-relic__q{font:700 24px/1 var(--fg-c);color:#4d5560}html.v4 .set-relic__on{border-radius:4px;background:#6f4bc4}
+html.v4 .set-relic__name{font:500 13px/16px var(--fg-s);min-height:32px;color:var(--fg-quiet)}html.v4 .set-relic.is-worn .set-relic__name{color:#e9e2d3}
+html.v4 .set-relic :is(.set-relic__buy,.market-souls,.set-buy){font-family:var(--fg-s);letter-spacing:0}
+html.v4 .set-more{margin-top:6px;border-top:1px solid rgba(141,122,85,.35);font:600 15px/20px var(--fg-s);color:#f3d48c}html.v4 .set-empty{font:500 15px/20px var(--fg-s);letter-spacing:0;color:var(--fg-quiet)}
+/* buying, selling, spares */
+html.v4 .market-sheet{padding:4px 8px calc(4px + env(safe-area-inset-bottom));border:solid;border-width:15px 16px;border-radius:0;border-image:url(assets/forge/big.webp) 48 52 fill/15px 16px stretch;background:none;box-shadow:0 -10px 40px rgba(0,0,0,.6)}html.v4 .market-sheet::before,html.v4 .market-sheet::after,html.v4 .market-sheet-hairline{display:none}
+html.v4 .market-sheet-grabber{background:#5c523e}html.v4 .market-sheet-head{padding-top:10px}
+html.v4 .market-sheet-art{width:92px;height:92px;border:1px solid #6f5cab;border-radius:5px;background:#07070c;box-shadow:inset 0 0 0 1px #0a0e13}html.v4 .market-sheet-art--ultra_rare{border-color:#b98a3a}
+html.v4 .market-sheet-rarity{font:600 15px/20px var(--fg-s);letter-spacing:0;text-transform:none;text-shadow:none;color:#c9b1ff}html.v4 .market-sheet-rarity--ultra_rare{color:#f3c765}html.v4 .market-sheet-rarity--plain{color:var(--fg-tan)}
+html.v4 .market-sheet-name{margin-top:1px;font:700 20px/25px var(--fg-c);letter-spacing:.01em;text-transform:none;color:var(--fg-gold)}
+html.v4 .market-sheet-meta{gap:3px 8px;margin-top:3px}html.v4 .market-sheet-slot{padding:0;border:0;background:none;font:600 14px/19px var(--fg-s);letter-spacing:0;text-transform:none;color:#e9e2d3}html.v4 .market-sheet-source{font:500 14px/19px var(--fg-s);color:var(--fg-quiet)}
+html.v4 .market-ledger{margin-top:12px;padding:10px 0;border:0;border-top:1px solid rgba(141,122,85,.35);border-bottom:1px solid rgba(141,122,85,.35);border-radius:0;background:none}html.v4 .market-ledger-rule{display:none}html.v4 .market-row+.market-row,html.v4 .market-ledger-rule+.market-row{margin-top:6px}
+html.v4 .market-row-label,html.v4 .market-row--big .market-row-label{font:500 16px/21px var(--fg-s);letter-spacing:0;text-transform:none;color:var(--fg-tan)}
+html.v4 .market-row-val{font:600 16px/21px var(--fg-s);letter-spacing:0}html.v4 .market-row--big .market-row-val{font:700 24px/28px var(--fg-s)}html.v4 .market-row-val--gold{color:#f3c765}html.v4 .market-row-val--ink{color:#f4eee1}
+html.v4 .market-warn{margin-top:10px;padding:0;border:0;background:none;font:500 15px/20px var(--fg-s);letter-spacing:0;text-align:center;justify-content:center}
+html.v4 .market-actions{margin-top:12px}
+html.v4 .market-cta{width:100%;min-height:54px;padding:0 8px;border:solid;border-width:9px 11px;border-radius:0;border-image:url(assets/forge/tab.webp) 34 40 fill/9px 11px stretch;background:radial-gradient(75% 170% at 50% 115%,rgba(158,98,255,.5),rgba(91,47,176,.25) 62%,transparent);box-shadow:none;font:700 17px/22px var(--fg-c);letter-spacing:.01em;text-transform:none;color:#fff;text-shadow:0 0 10px #b07cff;transition:none}
+html.v4 .market-cta:active{transform:none}html.v4 .market-cta.is-disabled{background:none;color:#8d877b;text-shadow:none;opacity:1}
+html.v4 .market-dismiss{min-height:44px;font:600 16px/21px var(--fg-s);letter-spacing:0;text-transform:none;color:var(--fg-tan)}
+/* choosing a relic for a slot */
+html.v4 .build-picker-sheet{padding-left:12px;padding-right:12px;background:var(--fg-page);overflow-x:hidden;touch-action:pan-y}
+html.v4 .build-picker-title{font:700 22px/28px var(--fg-c);letter-spacing:.01em;text-transform:none;color:var(--fg-gold)}
+html.v4 .build-picker-sub{margin-bottom:10px;font:500 15px/20px var(--fg-s);letter-spacing:0;text-transform:none;color:var(--fg-tan)}
+html.v4 .build-picker-grid{grid-template-columns:repeat(3,1fr);gap:7px}
+html.v4 .build-picker-tile{border:1px solid #4b4335!important;border-radius:5px;background:linear-gradient(#18212b,#10171e);box-shadow:inset 0 0 0 1px #0a0e13!important}html.v4 .build-picker-tile:active{transform:none}
+html.v4 .build-picker-tile--equipped-here{border-color:#e2ae4d!important}
+html.v4 :is(.build-picker-tile-rarity,.build-picker-tile-badge,.build-picker-tile-lv){height:auto;padding:1px 6px;border-radius:4px;box-shadow:none;font:700 12px/16px var(--fg-s);letter-spacing:0;text-transform:none}
+html.v4 .build-picker-tile .relic-tier{min-width:20px;height:19px;border-radius:4px;font:700 12px/17px var(--fg-c)}
+html.v4 .build-picker-tile-badge{border:1px solid #ffd98a;background:linear-gradient(#f0c465,#c9942f);color:#1a1206}
+html.v4 .build-picker-tile-pwr{border:0;background:none;font:700 17px/19px var(--fg-s);color:#fff;text-shadow:0 1px 2px #000,0 0 5px #000}html.v4 .build-picker-tile-pwr span{font:600 11px/14px var(--fg-s);letter-spacing:0}
+html.v4 .build-picker-tile-class{padding:0;border:0;background:none;font:600 12px/16px var(--fg-s);letter-spacing:0;text-transform:none;text-shadow:0 1px 2px #000,0 0 5px #000}
+html.v4 .build-picker-tile-name{font:700 14px/17px var(--fg-s);letter-spacing:0;color:#f4eee1}
+html.v4 .build-picker-tile-chip{padding:0;border:0;background:none;font:500 12.5px/16px var(--fg-s);letter-spacing:0;text-transform:none;color:var(--fg-tan)}
+html.v4 .build-picker-tile .pdx-delta{padding:0;border:0;background:none}
+html.v4 .build-picker-empty{font:500 15px/21px var(--fg-s);color:var(--fg-quiet)}
+html.v4 .set-relic__buy{padding:2px 7px;border:1px solid #6d5f45;border-radius:4px;background:#0d131a;font:600 13px/17px var(--fg-s);letter-spacing:0;text-transform:none;color:#f3c765}
+
+html.v4 .market-cta:not(.is-disabled){border-image:url(assets/forge/tab.webp) 34 40 fill/9px 11px stretch;background:none;position:relative;isolation:isolate}
+html.v4 .market-cta:not(.is-disabled)::before{content:"";position:absolute;inset:-5px -7px;z-index:-1;background:radial-gradient(75% 170% at 50% 115%,rgba(158,98,255,.62),rgba(91,47,176,.34) 62%,rgba(60,30,120,.16));animation:none;transform:none;opacity:1}html.v4 .market-cta::after{display:none}
+html.v4 .build-picker-tile :is(.build-picker-tile-rarity,.build-picker-tile-badge,.build-picker-tile-lv){padding:0 4px;font-size:11.5px}
+html.v4 .build-picker-tile-badge{right:3px}html.v4 .build-picker-tile-pwr span{display:none}
+html.v4 .build-picker-tile .pdx-delta{display:block;width:auto;margin:1px 0;text-align:left;justify-content:flex-start}
+html.v4 .build-picker-close,html.v4 #build-picker-close{border:0;background:none;box-shadow:none;color:#d9c79c}
+/* the guide */
+html.v4 .fa-coach-overlay{background:rgba(5,7,10,.78);-webkit-backdrop-filter:none;backdrop-filter:none}
+html.v4 .fa-coach-sheet{width:min(366px,calc(100vw - 28px));max-width:none;padding:104px 12px 10px;border:solid;border-width:15px 16px;border-radius:0;border-image:url(assets/forge/big.webp) 48 52 fill/15px 16px stretch;background:none;box-shadow:0 18px 50px rgba(0,0,0,.6)}
+html.v4 .fa-coach-sheet::before,html.v4 .fa-coach-sheet::after,html.v4 .fa-coach-kicker::before,html.v4 .fa-coach-kicker::after,html.v4 .fa-coach-footer::before,html.v4 .fa-coach-footer::after,html.v4 .fa-coach-kicker-diamond{display:none}
+html.v4 .fa-coach-kicker{font:700 20px/26px var(--fg-c);letter-spacing:.01em;text-transform:none;color:var(--fg-gold);text-shadow:none}
+html.v4 .fa-coach-divider{width:100%;height:1px;margin:7px 0 11px;background:rgba(141,122,85,.45)}
+html.v4 .fa-coach-line{font:500 17px/24px var(--fg-s);font-style:normal;letter-spacing:0;text-transform:none;color:#f1ebdd;text-wrap:balance}
+html.v4 .fa-coach-dots{margin-top:12px}html.v4 .fa-coach-dot{height:5px;border-radius:2px;background:#4a4334;box-shadow:none}html.v4 .fa-coach-dot.is-active{background:#e2ae4d;box-shadow:none}
+html.v4 .fa-coach-footer{margin-top:6px}html.v4 .fa-coach-hint{font:600 15px/22px var(--fg-s);letter-spacing:0;text-transform:none;color:var(--fg-tan)}
+html.v4 .fa-coach-cta{width:100%;min-height:52px;border:solid;border-width:9px 11px;border-radius:0;border-image:url(assets/forge/tab.webp) 34 40 fill/9px 11px stretch;background:none;box-shadow:none;font:700 17px/22px var(--fg-c);letter-spacing:.01em;text-transform:none;color:#fff;text-shadow:0 0 10px #b07cff}
+/* how Gear Power works */
+html.v4 .gp-info-row{font:500 15px/20px var(--fg-s)}html.v4 .gp-info-name{color:var(--fg-tan)}html.v4 .gp-info-lvl{font:600 13px/20px var(--fg-s);color:#f3c765}html.v4 .gp-info-val{color:#fff;font-weight:700}
+html.v4 .gp-info-row--total{border-top-color:rgba(141,122,85,.45)}html.v4 .gp-info-row--total .gp-info-name{font:600 16px/22px var(--fg-s);letter-spacing:0;text-transform:none;color:#f4eee1}html.v4 .gp-info-row--total .gp-info-val{font-size:20px;color:var(--fg-gold)}
+html.v4 .gp-info-formula{padding:0 0 8px;border:0;border-bottom:1px solid rgba(141,122,85,.35);border-radius:0;background:none;font:500 15px/20px var(--fg-s);color:var(--fg-tan)}html.v4 .gp-info-foot{font:500 14px/19px var(--fg-s);font-style:normal;color:var(--fg-quiet)}
+
+html.v4 .fa-coach-sheet{padding-top:72px}html.v4 .fa-coach-figure{top:-104px;width:170px;height:182px}html.v4 .fa-coach-speech{min-height:0!important;margin:2px 0}html.v4 .fa-coach-footer{min-height:52px}
+html.v4 .build-picker-tile .pdx-delta{padding:0!important;margin-left:8px!important;text-indent:0;align-self:flex-start}
+html.v4 .mk-soul{width:17px;height:17px;margin-left:4px;vertical-align:-3px}html.v4 .market-row--big .mk-soul{width:23px;height:23px}
+html.v4 .fa-coach-cta{position:relative;isolation:isolate}html.v4 .fa-coach-cta::before{content:"";position:absolute;inset:-5px -7px;z-index:-1;background:radial-gradient(75% 170% at 50% 115%,rgba(158,98,255,.62),rgba(91,47,176,.34) 62%,rgba(60,30,120,.16))}
+html.v4 .notice-card{padding:6px 10px 8px;border:solid;border-width:15px 16px;border-radius:0;border-image:url(assets/forge/big.webp) 48 52 fill/15px 16px stretch;background:none;box-shadow:0 18px 50px rgba(0,0,0,.6)}
+html.v4 .notice-card-ic{display:none}html.v4 .notice-card-amt{font:700 32px/36px var(--fg-s);color:#fff;text-shadow:none}
+html.v4 .notice-card-title{margin-top:2px;font:700 19px/25px var(--fg-c);letter-spacing:.01em;text-transform:none;color:var(--fg-gold)}
+html.v4 .notice-card-body{font:500 15px/20px var(--fg-s);color:#e9e2d3}html.v4 .notice-card-body b{color:#f3c765}
+html.v4 .notice-card-cont{font:600 15px/20px var(--fg-s);letter-spacing:0;text-transform:none;color:var(--fg-tan);animation:none;opacity:1}
+html.v4 .build-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}@media (max-width:400px){html.v4 .gear-card__slot{font-size:11px}html.v4 .gear-card__name{font-size:12px}html.v4 .gear-card__pwr .n{font-size:14px}}
+/* the worn item, tapped in the picker */
+html.v4 .build-detail-sheet{width:min(380px,calc(100vw - 24px));padding:8px 10px 6px;border:solid;border-width:15px 16px;border-radius:0;border-image:url(assets/forge/big.webp) 48 52 fill/15px 16px stretch;background:none;box-shadow:0 18px 50px rgba(0,0,0,.7);overflow-x:hidden;touch-action:pan-y}
+html.v4 .build-detail-sheet .vn-drag-handle{display:none}html.v4 .build-detail-close{top:0;right:0;width:36px;height:36px;border:0;background:none;box-shadow:none;color:#d9c79c}
+html.v4 .build-detail-art{width:min(210px,60%);margin:2px auto 10px;border:1px solid #4b4335;border-radius:5px;background:#07070c;box-shadow:inset 0 0 0 1px #0a0e13}
+html.v4 .build-detail-sheet[data-rarity=ultra_rare] .build-detail-art{border-color:#b98a3a}html.v4 .build-detail-sheet[data-rarity=mythic] .build-detail-art{border-color:#3aa79c}html.v4 .build-detail-sheet[data-rarity=rare] .build-detail-art{border-color:#6f5cab}
+html.v4 .build-detail-rarity{margin:0;font:600 15px/20px var(--fg-s);letter-spacing:0;text-transform:none;color:#f3c765}html.v4 .build-detail-name{margin:1px 0 4px;font:700 21px/26px var(--fg-c);letter-spacing:.01em;color:var(--fg-gold)}
+html.v4 .build-detail-flavor{margin:0 0 9px;font:italic 500 15px/20px var(--fg-s);color:var(--fg-quiet)}
+html.v4 .build-detail-stats{gap:4px 16px;margin:0;padding:8px 0;border:solid rgba(141,122,85,.35);border-width:1px 0}html.v4 .build-detail-stats .stat-row{display:flex;flex-wrap:nowrap;justify-content:space-around;gap:0;width:100%;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none}html.v4 .build-detail-stats .stat-row::after{display:none}html.v4 .build-detail-stats .stat-badge{padding:0;border:0;background:none;box-shadow:none}html.v4 .build-detail-stats .stat-badge-value{font:700 17px/22px var(--fg-s)}html.v4 .build-detail-stats .stat-badge-label{font:500 14px/22px var(--fg-s);letter-spacing:0;text-transform:capitalize}
+html.v4 .build-detail-upgrade{border-top:0;margin:0}
+html.v4 .build-detail-btn,html.v4 .build-detail-btn:is(:hover,:active,:focus-visible){min-height:52px;padding:0 4px;border:solid;border-width:9px 11px;border-radius:0;border-image:url(assets/forge/plate.webp) 28 32 fill/9px 11px stretch;background:none;box-shadow:none;font:700 16px/21px var(--fg-c);letter-spacing:.01em;text-transform:none;text-shadow:none;color:#e9e2d3;transform:none;transition:none;opacity:1}
+html.v4 .build-detail-btn--swap,html.v4 .build-detail-btn--swap:is(:hover,:active,:focus-visible){position:relative;isolation:isolate;border-image:url(assets/forge/tab.webp) 34 40 fill/9px 11px stretch;color:#fff;text-shadow:0 0 10px #b07cff}html.v4 .build-detail-btn--swap::before{content:"";position:absolute;inset:-5px -7px;z-index:-1;background:radial-gradient(75% 170% at 50% 115%,rgba(158,98,255,.62),rgba(91,47,176,.34) 62%,rgba(60,30,120,.16))}
+/* small phones and long languages */
+html.v4 .notice-card{max-height:calc(100vh - 20px);overflow-y:auto;-webkit-overflow-scrolling:touch}
+@media (max-height:720px){html.v4 .build-detail-art{width:128px;margin-bottom:6px}html.v4 .build-detail-flavor{font-size:14px;line-height:18px;margin-bottom:7px}html.v4 .build-detail-stats{padding:5px 0}html.v4 .build-detail-sheet{max-height:calc(100vh - 20px)}html.v4 .gp-info-rows{gap:2px;margin-top:8px}html.v4 .gp-info-row{line-height:19px}html.v4 .gp-info-foot{margin-top:6px}}
+@media (max-width:400px){html.v4 .build-picker-tile-badge{top:28px}html[lang=de].v4 .gear-card__slot{font-size:9.5px}}
+html[lang=de].v4 :is(.gear-card__name,.set-relic__name,.build-picker-tile-name){-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word}

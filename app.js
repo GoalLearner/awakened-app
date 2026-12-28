@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.12';   // W1605: above build 814 (labelled 4.0.12) in TestFlight; 4.0.11 was never released
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.12-w1645';   // 4.0.11
+  const APP_BUILD_TAG = '4.0.12-w1646';   // 4.0.11
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -8070,7 +8070,7 @@
         { pose: 'speaking', lines: ['A hidden gate has opened inside your first dungeon.', 'Three statues. Three commandments. One a day.'] },
         { pose: 'pointing', lines: [DD_COMMANDMENTS[0].line, 'Meet it, and the first gaze goes dark. Break it, and the day repeats. The gate is patient.'] },
       ],
-      cta: 'FACE THE STATUES',
+      cta: 'Face the statues',
       storageKey: null,
       onDismiss: function () { try { renderDoubleDungeonCard(); } catch (_) {} },
     });
@@ -8157,7 +8157,7 @@
         { pose: 'nodding', lines: ['Three gazes, dark. The altar accepts you.', 'AWAKENED AT THE ALTAR — few ever were.'] },
         { pose: 'pointing', lines: ['Beyond the altar waits your first true hunt. It is already paid for.', 'I will take you to it.'] },
       ],
-      cta: 'ENTER THE FIRST GATE',
+      cta: 'Enter the first gate',
       storageKey: null,
       onDismiss: function () {
         try {
@@ -8230,7 +8230,7 @@
             : val.toLocaleString('en-US') + ' of ' + cmd.need.toLocaleString('en-US') + ' so far. The gate is patient.',
         ],
       }],
-      cta: 'UNDERSTOOD',
+      cta: 'Understood',
       storageKey: null,
     });
   }
@@ -32488,6 +32488,7 @@
   let _marketSheetCardId = null;
   let _marketSheetAction = null; // 'buy' | 'sell'
 
+  const _MK_SOUL = '<img class="mk-soul" src="assets/icons/souls-icon.png" alt="" draggable="false">';   // W1646 — the painted soul, as in the header
   function _marketSheetHtml(action, cardId) {
     const card = CARDS[cardId];
     if (!card) return '';
@@ -32496,7 +32497,7 @@
     const slotKey = (typeof getCardEquipmentSlot === 'function') ? getCardEquipmentSlot(card) : (card.slot || null);
     const slotDef = (slotKey != null && typeof EQUIPMENT_SLOT_INDEX !== 'undefined' && typeof EQUIPMENT_SLOTS !== 'undefined')
       ? EQUIPMENT_SLOTS[EQUIPMENT_SLOT_INDEX[slotKey]] : null;
-    const slotLabel = slotDef ? slotDef.label : (slotKey ? String(slotKey).toUpperCase() : '');
+    const slotLabel = _mxCap(slotDef ? slotDef.label : slotKey);
     const sourceLabel = (typeof getCardDropSourceLabel === 'function') ? getCardDropSourceLabel(card) : '';
     const bal = (typeof getSoulsBalance === 'function') ? getSoulsBalance() : 0;
 
@@ -32523,7 +32524,7 @@
     const priceRow = (label, value, big, tone) =>
       '<div class="market-row' + (big ? ' market-row--big' : '') + '">' +
         '<span class="market-row-label">' + esc(label) + '</span>' +
-        '<span class="market-row-val market-row-val--' + (tone || 'gold') + '">' + (typeof value === 'number' ? value.toLocaleString('en-US') : value) + _marketSoulsSvg('market-souls' + (big ? ' market-souls--big' : '')) + '</span>' +
+        '<span class="market-row-val market-row-val--' + (tone || 'gold') + '">' + (typeof value === 'number' ? value.toLocaleString('en-US') : value) + _MK_SOUL + '</span>' +
       '</div>';
 
     if (action === 'buy') {
@@ -32537,10 +32538,10 @@
           priceRow('Price', price, true, 'gold') +
           '<div class="market-ledger-rule"></div>' +
           priceRow('Your balance', bal, false, 'ink') +
-          priceRow('After purchase', (insufficient ? '–' + need : after), false, (insufficient ? 'danger' : 'gold')) +
+          priceRow('After purchase', (insufficient ? '–' + need.toLocaleString('en-US') : after), false, (insufficient ? 'danger' : 'gold')) +
         '</div>';
       const warn = insufficient
-        ? '<div class="market-warn market-warn--danger">You need <b>' + need + ' more souls</b>.</div>'
+        ? '<div class="market-warn market-warn--danger">You need <b>' + need.toLocaleString('en-US') + ' more souls</b>.</div>'
         : '';
       const cta = '<button class="market-cta' + (insufficient ? ' is-disabled' : '') + '" type="button" ' +
         (insufficient ? 'disabled' : 'data-market-confirm="buy"') + '>Confirm Purchase</button>';
@@ -32604,7 +32605,7 @@
     if (!overlay || !sheet || !sp.copies) return;
     const bal = (typeof getSoulsBalance === 'function') ? getSoulsBalance() : 0;
     const row = (label, value, big, tone) => '<div class="market-row' + (big ? ' market-row--big' : '') + '"><span class="market-row-label">' + esc(label) + '</span>' +
-      '<span class="market-row-val market-row-val--' + tone + '">' + value.toLocaleString('en-US') + _marketSoulsSvg('market-souls' + (big ? ' market-souls--big' : '')) + '</span></div>';
+      '<span class="market-row-val market-row-val--' + tone + '">' + value.toLocaleString('en-US') + _MK_SOUL + '</span></div>';
     _marketSheetAction = 'spares'; _marketSheetCardId = null;
     sheet.innerHTML = '<div class="market-sheet-grabber" aria-hidden="true"></div><div class="market-sheet-hairline" aria-hidden="true"></div>' +
       '<div class="market-sheet-head"><div class="market-sheet-headtext">' +
@@ -56875,7 +56876,7 @@
       const cardId     = build.slots[i];
       const card       = cardId ? CARDS[cardId] : null;
       const slotDef    = EQUIPMENT_SLOTS[i] || { key: 'slot', label: 'SLOT ' + (i + 1) };
-      const slotLabel  = esc(slotDef.label);
+      const slotLabel  = esc(_mxCap(slotDef.label));   // W1646 — Helm, not HELM
 
       if (card) {
         const rv = _RV[card.rarity] || 'common';
@@ -57079,7 +57080,7 @@
     }).sort((a, b) => (b.worn - a.worn) || (a.worn ? a.slot - b.slot : 0) || (b.owned - a.owned) || (!a.owned && !!a.card.earned - !!b.card.earned) || (b.pwr - a.pwr));   // W1634 — a prize not earned yet comes last, after what can be bought or hunted
   }
   function _setRelicTileHtml(r) {
-    const c = r.card, label = (EQUIPMENT_SLOTS[r.slot] || { label: '' }).label;
+    const c = r.card, label = _mxCap((EQUIPMENT_SLOTS[r.slot] || { label: '' }).label);
     const have = r.owned || r.worn;
     const src = have ? null : relicDropSources(c.id)[0];
     const name = have ? c.name : c.earned ? getCardDropSourceLabel(c) : src ? 'From ' + src.name : 'Not found';
@@ -57102,7 +57103,7 @@
     const chk = canBuyRelic(cardId);
     if (!chk.ok && chk.reason !== 'insufficient') return '';
     const price = relicBuyPrice(cardId); if (!(price > 0)) return '';
-    return '<span class="set-relic__buy' + (chk.ok ? '' : ' is-short') + '" data-set-buy="' + esc(cardId) + '"><span>BUY</span> <span class="set-relic__price">' + price.toLocaleString('en-US') + _marketSoulsSvg('set-relic__souls') + '</span></span>';
+    return '<span class="set-relic__buy' + (chk.ok ? '' : ' is-short') + '" data-set-buy="' + esc(cardId) + '"><span>Buy</span> <span class="set-relic__price">' + price.toLocaleString('en-US') + _marketSoulsSvg('set-relic__souls') + '</span></span>';
   }
   function _setBonusPanelHtml() {
     let info;
@@ -57126,7 +57127,7 @@
         const on = s.equipped >= t.pieces;
         return '<div class="set-line ' + (on ? 'active' : 'locked') + '">' +
             '<span class="pc">' + (t.pieces >= relics.length ? 'All ' : 'Any ') + t.pieces + '</span>' +
-            '<span class="desc">' + esc(t.label) + '</span>' +
+            '<span class="desc">' + esc(String(t.label || '').replace(/[A-Z]{4,}/g, _mxCap)) + '</span>' +
             '<span class="end">' + (on ? _SET_CHECK_SVG : (t.pieces - s.equipped) + ' more') + '</span>' +
           '</div>';
       }).join('');
@@ -57171,7 +57172,7 @@
       cellsHtml +=
         '<div class="bonus-chip bonus-chip--' + s.key + '">' +
           '<span class="glyph">' + _bonusStatSigilSvg(s.glyph, s.color) + '</span>' +
-          '<span><span class="bv">' + esc(valTxt) + '</span><div class="bl">' + esc(s.label) + '</div></span>' +
+          '<span><span class="bv">' + esc(valTxt) + '</span><div class="bl">' + esc(_mxCap(s.label)) + '</div></span>' +
         '</div>';
     }
 
@@ -57223,7 +57224,7 @@
     const curId = getHunterBuild().slots[slotIndex] || null;
     const cur = curId ? (CARDS[curId] || null) : null;
     const title = document.getElementById('build-picker-title');
-    if (title) title.textContent = (cur ? 'SWAP ' : 'SELECT ') + slotDef.label;
+    if (title) title.textContent = (cur ? 'Swap ' : 'Select ') + _mxCap(slotDef.label);
     const sub = document.getElementById('build-picker-sub');
     if (sub) sub.textContent = cur
       ? 'Wearing ' + cur.name + ' · ' + _equippedRelicPower(curId, cur) + ' PWR. Tap another relic to swap it in.'
@@ -57260,12 +57261,12 @@
       if (empty) empty.classList.add('hidden');
       // Map rarity → short class suffix + display badge label.
       const RARITY_SHORT = { mythic: 'm', ultra_rare: 'u', rare: 'r', common: 'c' };   // W991 — a mythic read "COMMON" here
-      const RARITY_BADGE = { mythic: 'MEGA', ultra_rare: 'ULTRA', rare: 'RARE', common: 'COMMON' };
+      const RARITY_BADGE = { mythic: 'Mega', ultra_rare: 'Ultra', rare: 'Rare', common: 'Common' };
       grid.innerHTML = discovered.map(c => {
         // W928 — a relic fits exactly one slot, so it can only ever be worn HERE.
         const equippedHere = getBuildSlotIndexForCard(c.id) === slotIndex;
         const rarityShort = RARITY_SHORT[c.rarity] || 'c';
-        const rarityLabel = RARITY_BADGE[c.rarity] || 'COMMON';
+        const rarityLabel = RARITY_BADGE[c.rarity] || 'Common';
         const artImg = c.art_path
           ? '<img class="build-picker-tile-img" src="' + esc(c.art_path) + '" alt="" draggable="false" loading="lazy" decoding="async">'
           : '<div class="build-picker-tile-fallback">' + (SLOT_ICONS[c.slot] || '✦') + '</div>';
@@ -57275,7 +57276,7 @@
         const shownB = gearShown(c.bonuses || {});   // 4.0
         const bonusEntries = GEAR_KEYS
           .filter(k => (shownB[k] | 0) > 0)
-          .map(k => '+' + shownB[k] + ' ' + GEAR_LABEL[k]);
+          .map(k => '+' + shownB[k] + ' ' + _mxCap(GEAR_LABEL[k]));
         const shownStats = bonusEntries.slice(0, 2);
         const extraStats = bonusEntries.length - shownStats.length;
         let statHtml = '';
@@ -57290,7 +57291,7 @@
         // ELSEWHERE wins over plain rarity tag (top-left). We render
         // the rarity tag on the LEFT and the equipped tag on the
         // RIGHT so they never overlap.
-        const equippedBadge = equippedHere ? '<div class="build-picker-tile-badge">EQUIPPED</div>' : '';
+        const equippedBadge = equippedHere ? '<div class="build-picker-tile-badge">Equipped</div>' : '';
 
         // W736 — total PWR (bottom-right). W737 — combat class (bottom-left):
         // the dominant combat-triangle role (Melee/Ranger/Mage) so the owner can
@@ -57305,7 +57306,7 @@
         const classBadge = (_prof && _prof.className)
           ? '<div class="build-picker-tile-class" style="--cc:' + esc(_prof.classColor || '#a78bfa') + '">' +
               '<svg viewBox="0 0 14 14" aria-hidden="true">' + (_prof.classGlyph || '') + '</svg>' +
-              '<span>' + esc(_prof.className) + '</span></div>'
+              '<span>' + esc(_mxCap(_prof.className)) + '</span></div>'
           : '';
 
         let cmpChip = '';   // W928 — "▲ +7 vs Equipped" under every candidate (the worn tile wears the badge instead)
@@ -57352,7 +57353,7 @@
     if (!overlay || !sheet) return;
 
     document.getElementById('build-detail-name').textContent = card.name;
-    document.getElementById('build-detail-rarity').textContent = (RARITY_LABELS[card.rarity] || card.rarity || '').toUpperCase();
+    document.getElementById('build-detail-rarity').textContent = RARITY_LABELS[card.rarity] || card.rarity || '';
     const flavorEl = document.getElementById('build-detail-flavor');
     if (flavorEl) flavorEl.textContent = card.flavor || '';
     const statsEl = document.getElementById('build-detail-stats');
@@ -59703,7 +59704,7 @@
     const titleEl = document.getElementById('fa-coach-title');
     if (!sheet || !figEl || !speech || !dots || !footer || !titleEl) return false;
 
-    titleEl.textContent = 'THE FIRST AWAKENED';
+    titleEl.textContent = 'The First Awakened';
     overlay.dataset.context = spec.context || '';
 
     let bi = 0;
@@ -59729,14 +59730,14 @@
     function renderFooter(mode, ctaLabel) {
       if (mode === 'cta') {
         footer.innerHTML = '<button id="fa-coach-cta" class="fa-coach-cta" type="button">' +
-          (ctaLabel || 'CONTINUE').replace(/[<>&]/g, '') + '</button>';
+          (ctaLabel || 'Continue').replace(/[<>&]/g, '') + '</button>';
         const btn = document.getElementById('fa-coach-cta');
         if (btn) btn.addEventListener('click', function (e) {
           e.stopPropagation();
           dismiss();
         });
       } else { // 'next'
-        footer.innerHTML = '<span class="fa-coach-hint">TAP TO CONTINUE ' +
+        footer.innerHTML = '<span class="fa-coach-hint">Tap to continue ' +
           '<svg width="16" height="9" viewBox="0 0 16 9" aria-hidden="true">' +
           '<path d="M1 4.5h13M10 1l4 3.5L10 8" stroke="currentColor" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
       }
@@ -59841,7 +59842,7 @@
     _faRunCoachmark({
       context: 'quests',
       beats: FA_QUESTS_BEATS,
-      cta: 'I’M READY',
+      cta: 'I’m ready',
       storageKey: 'hb_tour_quests_v1',
     });
   }
@@ -59851,7 +59852,7 @@
     _faRunCoachmark({
       context: 'items',
       beats: FA_ITEMS_BEATS,
-      cta: 'UNDERSTOOD',
+      cta: 'Understood',
       storageKey: 'hb_tour_items_v1',
     });
   }
@@ -59923,7 +59924,7 @@
     _faRunCoachmark({
       context: 'jump_welcome_replay',
       beats: _faJumpProgramReplayBeats(),
-      cta: 'BACK TO TRAINING',
+      cta: 'Back to training',
     });
   }
 
@@ -60113,7 +60114,7 @@
     return _faRunCoachmark({
       context: 'welcome_back',
       beats: FA_WELCOME_BACK_BEATS,
-      cta: 'CONTINUE',
+      cta: 'Continue',
       storageKey: 'hb_tour_welcome_back_v1',
     }); // W363 — joins the one-per-launch dispatcher ladder
   }
@@ -60232,7 +60233,7 @@
     return _faRunCoachmark({
       context: 'firstgate',
       beats: FA_FIRST_GATE_BEATS,
-      cta: 'TAKE ME TO THE GATE',
+      cta: 'Take me to the gate',
       storageKey: 'hb_fg_guide_v1',
       onDismiss: function () {
         try {
@@ -60253,7 +60254,7 @@
     return _faRunCoachmark({
       context: 'day3',
       beats: FA_DAY3_BEATS,
-      cta: 'CONTINUE',
+      cta: 'Continue',
       storageKey: 'hb_tour_day3_v1',
     });
   }
@@ -60276,7 +60277,7 @@
     return _faRunCoachmark({
       context: 'day7',
       beats: FA_DAY7_BEATS,
-      cta: 'CONTINUE',
+      cta: 'Continue',
       storageKey: 'hb_tour_day7_v1',
     });
   }
@@ -60306,7 +60307,7 @@
     return _faRunCoachmark({
       context: 'streakloss',
       beats: FA_STREAKLOSS_BEATS,
-      cta: 'RETURN',
+      cta: 'Return',
       storageKey: seenKey,
     });
   }
@@ -66268,7 +66269,7 @@
       wrap.className = 'notice-card-wrap' + (opts.tone ? ' notice-card-wrap--' + opts.tone : '');
       wrap.setAttribute('role', 'dialog');
       wrap.setAttribute('aria-live', 'polite');
-      const head = (opts.icon || opts.amount)
+      const head = opts.amount   // W1646 — the forge card shows no emoji: an icon alone draws nothing
         ? '<div class="notice-card-head">' +
             (opts.icon ? '<span class="notice-card-ic">' + opts.icon + '</span>' : '') +
             (opts.amount ? '<span class="notice-card-amt">' + esc(opts.amount) + '</span>' : '') +

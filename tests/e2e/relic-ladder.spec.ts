@@ -99,7 +99,7 @@ test.describe('Relic power follows boss rank (W1112)', () => {
     await expect(page.locator('.pokedex-card[data-card-id="ember_ledger_of_the_patient_flame"] .relic-lv')).toHaveText('LV 3', { timeout: 10_000 });
     await expect(page.locator('.pokedex-card[data-card-id="amulet_of_the_endless_stair"] .relic-lv')).toHaveCount(0);
     await openSlot(page, 1);
-    await expect(page.locator('#build-picker-title')).toHaveText('SWAP AMULET', { timeout: 10_000 });
+    await expect(page.locator('#build-picker-title')).toHaveText('Swap Amulet', { timeout: 10_000 });
     const order = await page.locator('#build-picker-grid .build-picker-tile').evaluateAll((els) => els.map((e) => e.getAttribute('data-card-id')));
     expect(order).toEqual(['pendant_of_the_seventh_hour', 'ember_ledger_of_the_patient_flame', 'amulet_of_the_endless_stair', 'keystone_pendant', 'pendant_of_the_wakeful', 'moonlit_lens', 'sobriety_token']);
     await expect(page.locator('.build-picker-tile[data-card-id="ember_ledger_of_the_patient_flame"] .build-picker-tile-lv')).toHaveText('LV 3');
@@ -120,7 +120,7 @@ test.describe('Relic power follows boss rank (W1112)', () => {
       houndsfang_recurve: owned(),
     }, [null, null, null, 'duskforge_greatblade', null, null, null, null]);
     await openSlot(page, 3);
-    await expect(page.locator('#build-picker-title')).toHaveText('SWAP WEAPON', { timeout: 10_000 });
+    await expect(page.locator('#build-picker-title')).toHaveText('Swap Weapon', { timeout: 10_000 });
     const order = await page.locator('#build-picker-grid .build-picker-tile').evaluateAll((els) => els.map((e) => e.getAttribute('data-card-id')));
     expect(order.indexOf('crownpiercer')).toBeLessThan(order.indexOf('titan_oathblade'));
     expect(order.indexOf('the_monarchs_writ')).toBeLessThan(order.indexOf('titan_oathblade'));

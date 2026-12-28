@@ -202,10 +202,10 @@ test.describe('Y · Armory swap picker (W928)', () => {
     await expect(page.locator('.gear-card--locked')).toHaveCount(0);
     // the filled HELM slot opens the picker in SWAP mode
     await page.evaluate(() => (document.querySelector('.gear-card[data-slot-index="0"]') as HTMLElement).click());
-    await expect(page.locator('#build-picker-title')).toHaveText('SWAP HELM');
+    await expect(page.locator('#build-picker-title')).toHaveText('Swap Helm');
     const first = page.locator('#build-picker-grid .build-picker-tile').first();
     await expect(first).toHaveAttribute('data-card-id', 'pups_hood');
-    await expect(first.locator('.build-picker-tile-badge')).toHaveText('EQUIPPED');
+    await expect(first.locator('.build-picker-tile-badge')).toHaveText('Equipped');
     await expect(page.locator('.build-picker-tile[data-card-id="milestone_cowl"] .pdx-delta--up')).toHaveText('▲ +13 vs Equipped');
     // one tap swaps
     await page.evaluate(() => (document.querySelector('.build-picker-tile[data-card-id="milestone_cowl"]') as HTMLElement).click());

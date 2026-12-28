@@ -4518,7 +4518,7 @@ test.describe('AI · The First Awakened speaks plainly (W942)', () => {
     expect(r1.lines).toEqual(['Alpha.', 'Beta.']);     // the whole beat, no typing
     expect(r1.caret).toBe(0);
     expect(r1.typed).toBe(false);
-    expect(r1.footer).toContain('TAP TO CONTINUE');
+    expect(r1.footer).toContain('Tap to continue');
     expect(r1.cta).toBeNull();
     expect(r1.activeDot).toBe(0);
     expect(r1.speechMinH).toMatch(/px$/);              // sized to the tallest beat
@@ -4612,7 +4612,7 @@ test.describe('AI · The First Awakened speaks plainly (W942)', () => {
     expect(tour.first.lines.length).toBe(2);            // the whole first beat
     expect(tour.first.caret).toBe(0);
     expect(tour.taps).toBe(1);                          // two beats → one tap to the CTA
-    expect(tour.last.cta).toBe('UNDERSTOOD');
+    expect(tour.last.cta).toBe('Understood');
     expect(tour.key).toBe('1');
   });
 });
@@ -9361,7 +9361,7 @@ test.describe('AZ · Relic NEW + tier chip (W991)', () => {
     await expect(page.locator('.gear-card[data-slot-index="3"]')).toBeVisible({ timeout: 10_000 });
     await page.evaluate(() => (document.querySelector('.gear-card[data-slot-index="3"]') as HTMLElement).click());
     const tile = page.locator('.build-picker-tile[data-card-id="nightfall_blade"]');
-    await expect(tile.locator('.build-picker-tile-rarity--m')).toHaveText('MEGA', { timeout: 10_000 });
+    await expect(tile.locator('.build-picker-tile-rarity--m')).toHaveText('Mega', { timeout: 10_000 });
     await expect(tile.locator('.relic-tier')).toHaveAttribute('data-rank', 'S');
   });
 
