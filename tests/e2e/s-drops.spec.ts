@@ -202,8 +202,8 @@ test.describe('S-tier drops (W1559)', () => {
     // his drop table: OWNED and EARNED, though the kill count is his own
     await page.evaluate(async () => { (document.querySelector('[data-tab="profile"]') as HTMLElement).click(); await new Promise((r) => setTimeout(r, 400)); (document.getElementById('sc-coop-btn') as HTMLElement).click(); });
     const dt = page.locator('#ct-dt');
-    await expect(dt.locator('.ct-dt-row.mythic .od')).toHaveText('OWNED');
-    await expect(dt.locator('.ct-dt-row.title .od')).toHaveText('EARNED');
+    await expect(dt.locator('.ct-dt-row.mythic .od')).toHaveText('Owned');
+    await expect(dt.locator('.ct-dt-row.title .od')).toHaveText('Earned');
     await expect(dt.locator('.ct-dt-row.title .gem')).toHaveClass(/ttl-p19/);
     await dt.scrollIntoViewIfNeeded();
     await shot(page, 'gatewarden-table');

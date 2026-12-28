@@ -4395,7 +4395,7 @@ test.describe('AH · One rank-up screen (W941)', () => {
     const r = await page.evaluate(readRank);
     expect(r.screen).toBe(true);
     expect(r.badge).toBe('D');
-    expect(r.soulsLine).toContain('+50 SOULS');
+    expect(r.soulsLine).toContain('+50 souls');
     expect(r.faLine).toBeTruthy();
     expect(r.classLine).toBeNull();          // E and D are both Civilian: nothing unlocked
     expect(r.share).toBe(false);             // C rank and up
@@ -4435,7 +4435,7 @@ test.describe('AH · One rank-up screen (W941)', () => {
     const r = await page.evaluate(readRank);
     expect(r.screen).toBe(true);
     expect(r.badge).toBe('C');
-    expect(r.soulsLine).toContain('+100 SOULS');
+    expect(r.soulsLine).toContain('+100 souls');
     expect(r.classLine).toBe('New class: Apprentice Hunter');
     expect(r.share).toBe(true);
     expect(r.premium).toBe(true);
