@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.12';   // W1605: above build 814 (labelled 4.0.12) in TestFlight; 4.0.11 was never released
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.12-w1644';   // 4.0.11
+  const APP_BUILD_TAG = '4.0.12-w1645';   // 4.0.11
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -19756,7 +19756,7 @@
     if (foe && foe._duo) return '<span class="ar-foe-duo">' + foe._duo.map((m) => _arFoeArt(m, big)).join('') + '</span>';   // W1344 — both claimants
     if (foe && foe.art) return '<img src="' + esc(foe.art) + '" alt="" class="' + cls + '" onerror="window.__arFoeArtFail(this)">';
     if (foe && foe.isBoss && foe.floor === 100) {
-      const faPose = foe._faPhase === 2 ? 'first-awakened-unbound' : 'first-awakened-idle';   // W538 — Unbound portrait once he sheds the mask
+      const faPose = foe._faPhase === 2 ? 'first-awakened-unbound' : 'first-awakened-speaking';   // W538 — Unbound portrait once he sheds the mask
       return '<img src="assets/coach/' + faPose + '.png" alt="" class="' + cls + ' fa">';
     }
     // W251 — generated NPC art. Milestone bosses get unique portraits
@@ -20112,7 +20112,7 @@
     return '<div class="tw-read"><p>Favors <b>' + esc(mv || 'direct assault') + '</b></p><span class="pct">Odds <b>≈' + o + '%</b></span></div>';
   }
   function _twFoeImg(info) {
-    if (info.floor === ASCENT_FLOORS) return '<img src="assets/coach/first-awakened-idle.png" alt="" class="ar-foe-art big">';
+    if (info.floor === ASCENT_FLOORS) return '<img src="assets/coach/first-awakened-speaking.png" alt="" class="ar-foe-art big">';
     if (info.isDuo) return _arFoeArt(info.opponent, true);   // W1344
     const art = info.isBoss ? 'boss_' + info.floor : (info.opponent.archKey ? 'foe_' + info.opponent.archKey : null);
     return art ? '<img src="assets/arena/' + art + '.webp" alt="" class="ar-foe-art big" onerror="window.__arFoeArtFail(this)">'
@@ -21738,7 +21738,7 @@
       '<div class="fa-cine-bd"></div>' +
       '<div class="fa-cine-lb t"></div><div class="fa-cine-lb b"></div>' +
       '<div class="fa-cine-figwrap">' +
-        '<img class="fa-cine-fig" src="assets/coach/first-awakened-idle.png" alt="">' +
+        '<img class="fa-cine-fig" src="assets/coach/first-awakened-speaking.png" alt="">' +
         '<canvas class="fa-cine-rive" aria-hidden="true"></canvas>' +
         '<svg class="fa-cine-cracks" viewBox="0 0 390 844" preserveAspectRatio="xMidYMid meet">' + crackSvg + '</svg>' +
         '<div class="fa-cine-shards">' + shards + '</div>' +
@@ -59390,8 +59390,8 @@
   //   hb_tour_stats_v1   → set '1' after Stats coachmark dismissed
   //   (Field Manual: no key — always re-readable from Settings)
   //
-  // Character art: 5 PNGs at assets/coach/first-awakened-{pose}.png
-  // (idle / pointing / speaking / nodding / scroll). NOT redrawn here —
+  // Character art (W1645, the owner's paintings): assets/coach/first-awakened-idle.png (hands folded) and -speaking.png
+  // (arms open). The beats still name five poses; setFigure maps them onto these two. NOT redrawn here —
   // these are the canonical character. See assets/coach/ for sources.
   // ════════════════════════════════════════════════════════════════════
 
@@ -59710,7 +59710,8 @@
 
     function setFigure(pose) {
       const safe = (typeof pose === 'string') ? pose.replace(/[^a-z]/gi, '') : 'idle';
-      figEl.innerHTML = '<img src="assets/coach/first-awakened-' + safe +
+      const art = (safe === 'speaking' || safe === 'pointing') ? 'speaking' : 'idle';   // W1645 — the owner's new paintings: arms open, or hands folded
+      figEl.innerHTML = '<img src="assets/coach/first-awakened-' + art +
         '.png" alt="The First Awakened — ' + safe + ' pose" class="fa-coach-figure-img">';
     }
 
@@ -62571,7 +62572,7 @@
         '<div class="mv-row-confirm">' +
           '<div class="mv-row-confirm-inner">' +
             '<div class="mv-row-confirm-portrait">' +
-              '<img src="assets/coach/first-awakened-nodding.png" alt="The First Awakened" class="mv-row-confirm-img">' +
+              '<img src="assets/coach/first-awakened-idle.png" alt="The First Awakened" class="mv-row-confirm-img">' +
             '</div>' +
             '<p class="mv-row-confirm-line" aria-live="polite">' +
               'Release ' + esc(h.name || '') + '? Its history stays.' +
