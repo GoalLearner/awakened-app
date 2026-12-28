@@ -367,3 +367,14 @@
 ~You have been acknowledged.|Du wurdest anerkannt.
 ~Eligible with: all {0} partners|Möglich mit: allen {0} Partnern
 ~{0}% from {1} or {2}|{0} % bei: {1} oder {2}
+~I am the First Awakened. The System reads only what the body did.|Ich bin der Erste Erwachte. Das System liest nur, was der Körper getan hat.
+~Workouts|Training
+~Steps today|Schritte heute
+~helm|Helm
+~ring|Ring
+~amulet|Amulett
+~preview|Vorschau
+~A new beginning|Ein neuer Anfang
+~The first screens of the game are redrawn, from the Gate to the Tower.|Die ersten Bildschirme des Spiels sind neu gezeichnet, vom Tor bis zum Turm.
+~Every weekly boss in your Collection|Alle Wochenbosse in deiner Sammlung
+~All ten weekly bosses are listed now, with the relics they drop.|Alle zehn Wochenbosse sind jetzt aufgeführt, mit den Relikten, die sie fallen lassen.

@@ -2966,7 +2966,8 @@ test.describe('AC · Onboarding v4 (W936 → W1050)', () => {
     expect(await page.evaluate(() => [localStorage.getItem('hb_healthkit_prompted'), !!(window as any).__askedPermission])).toEqual([null, false]);
     // W1052 — what is read and where it stays is simply on the screen: nothing
     // types itself (owner, on the phone: "would rather it already be on the screen").
-    await expect(page.locator(OB + ' .ob4-s-witness .ob4-l1')).toHaveText('I am the First Awakened. The System reads only what the body did. Steps. Sleep. Workouts.');
+    await expect(page.locator(OB + ' .ob4-s-witness .ob4-l1')).toHaveText('I am the First Awakened. The System reads only what the body did.');
+    await expect(page.locator(OB + ' .ob4-s-witness .ob4-reads > div')).toHaveText(['Steps', 'Sleep', 'Workouts']);   // W1655 — three pictures, was a sentence
     await expect(page.locator(OB + ' .ob4-s-witness .ob4-l2')).toHaveText('It reads them from Apple Health. Only your daily totals leave your phone.');
     expect(await page.evaluate(() => !!(window as any).__askedPermission)).toBe(false);
 
@@ -3193,7 +3194,7 @@ test.describe('AC · Onboarding v4 (W936 → W1050)', () => {
     expect(r.wolf.stamp).toBe('It bleeds');
     expect(r.wolf.sub).toBe('456 steps left today');
     expect(r.wolf.bar).toBeCloseTo(22.8, 1);   // 1,544 of 2,000 struck, the rest (456 = 22.8%) stands
-    expect(r.wolf.body).toBe('Walk 456 more today and it is beaten tonight.');
+    expect(r.wolf.body).toBe('Steps today1,544 / 2,000Walk 456 more today and it is beaten tonight.');   // W1655 — the steps bar stands over it
     expect(r.wolf.state.engaged).toBe(true);
     expect(r.wolf.state.kill_count).toBe(0);
     expect(r.wolf.killClaim.length).toBe(0);
@@ -4084,7 +4085,7 @@ test.describe('AF · Sign in v2 (W939)', () => {
       };
     });
     expect(r.host).toBe(true);
-    expect(r.art).toBe('assets/gates/gate-e-rank.webp');
+    expect(r.art).toBe('assets/forge/ob-gate.webp');   // W1655
     expect(r.logo).toBe('assets/awknd-logo.png');
     expect(r.title).toBe('The Gate is open.');
     expect(r.blurb).toBe('Only the named may cross.');
@@ -4987,7 +4988,8 @@ test.describe('AM · Onboarding v4, the touches (W947 → W1050)', () => {
     await expect(page.locator(WOLF)).toHaveAttribute('data-outcome', 'bleeds', { timeout: 5_000 });
     await expect(page.locator('#cn-wolfStamp')).toHaveText('It bleeds');
     await expect(page.locator('#cn-wolfSub')).toHaveText('456 steps left today');   // W1189 — 1,544 of 2,000
-    await expect(page.locator('#cn-pactBody')).toHaveText('Walk 456 more today and it is beaten tonight.');
+    await expect(page.locator('#cn-pactBody .ob4-body')).toHaveText('Walk 456 more today and it is beaten tonight.');
+    await expect(page.locator('#cn-pactBody .ob4-walk')).toHaveText('Steps today1,544 / 2,000');   // W1655
     const done = await page.evaluate(() => ({
       width: parseFloat((document.querySelector('#cn-hpi') as HTMLElement).style.width),
       engaged: !!((JSON.parse(localStorage.getItem('hb_bosses') || '{}').the_steel_wolf || {}).engaged),
@@ -5009,7 +5011,7 @@ test.describe('AM · Onboarding v4, the touches (W947 → W1050)', () => {
     await page.locator('#cn-wolf').click();
     await expect(page.locator(WOLF)).toHaveAttribute('data-outcome', 'unmoved', { timeout: 5_000 });
     await expect(page.locator('#cn-wolfStamp')).toHaveText('Unmoved');
-    await expect(page.locator('#cn-pactBody')).toHaveText('Nothing landed. Walk, then come back.');
+    await expect(page.locator('#cn-pactBody .ob4-body')).toHaveText('Nothing landed. Walk, then come back.');
     await expect(page.locator('#cn-wolfSub')).toHaveText('2,000 steps left today');
     expect(await page.evaluate(() => (document.querySelector('#cn-hpi') as HTMLElement).style.width)).toBe('100%');
     await expect(page.locator(OB + ' .ob4-dmg')).toHaveCount(0);   // no damage number for no damage

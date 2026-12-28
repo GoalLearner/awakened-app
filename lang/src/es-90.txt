@@ -304,3 +304,13 @@
 ~You have been acknowledged.|Has sido reconocido.
 ~Eligible with: all {0} partners|Disponible con: los {0} compañeros
 ~{0}% from {1} or {2}|{0}% de {1} o {2}
+~I am the First Awakened. The System reads only what the body did.|Soy el Primer Despertado. El Sistema solo lee lo que hizo el cuerpo.
+~Workouts|Entrenos
+~Steps today|Pasos de hoy
+~weapon|arma
+~cape|capa
+~preview|vista previa
+~A new beginning|Un nuevo comienzo
+~The first screens of the game are redrawn, from the Gate to the Tower.|Las primeras pantallas del juego tienen arte nuevo, del Portal a la Torre.
+~Every weekly boss in your Collection|Todos los jefes semanales en tu Colección
+~All ten weekly bosses are listed now, with the relics they drop.|Ya aparecen los diez jefes semanales, con las reliquias que sueltan.

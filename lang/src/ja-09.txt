@@ -340,3 +340,11 @@
 ~You have been acknowledged.|あなたは認められた。
 ~Eligible with: all {0} partners|一緒に挑める相手：{0}人全員
 ~{0}% from {1} or {2}|{1}か{2}から{0}%
+~I am the First Awakened. The System reads only what the body did.|私は最初の覚醒者。システムが読むのは、体が成したことだけ。
+~Workouts|運動
+~Steps today|今日の歩数
+~more today and it is beaten tonight.|歩で、今夜倒せる。
+~A new beginning|新たな始まり
+~The first screens of the game are redrawn, from the Gate to the Tower.|ゲームの最初の画面を、ゲートから塔まで描き直しました。
+~Every weekly boss in your Collection|週間ボスがすべてコレクションに
+~All ten weekly bosses are listed now, with the relics they drop.|週間ボス10体と、落とす遺物がすべて載るようになりました。

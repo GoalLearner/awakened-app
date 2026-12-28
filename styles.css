@@ -42694,3 +42694,171 @@ html.v4 .ahm .ah-pk .mt{font:500 15px/19px var(--fg-s);letter-spacing:0;text-tra
 html.v4 .ahm .ah-pk .in{padding:0 2px}
 /* W1654 — a weekly boss’s jackpot line, under its name in the Collection */
 html.v4 .cl-bjack{margin:0 3px 9px;font:500 13.5px/18px var(--fg-s);color:var(--fg-quiet)}
+/* ═══ W1655 — ONBOARDING in the forge look (owner 2026-12-28: "yes build it", mockup onboarding-final-1..3). His Midjourney
+   Gate, Steel Wolf, Twin Maw and hall (assets/forge/ob-*). It dresses the W1050 screens above; what they do is unchanged.
+   No transform on press beside a border-image frame (iOS redraws the frame and it blinks). ═══ */
+html.v4 .ob4-host.ob4-host,html.v4 .ob4-root{background:var(--fg-page)}
+html.v4 .ob4-root{--ob4-night:#0b1115;--ob4-gold:#efbe5c;--ob4-gold2:#ffe0a0;--ob4-ink:#f6f0e2;--ob4-ink2:#c9c2b4;--ob4-ink3:#bdb39d;--ob4-ember:#ee7b6c;--ob4-display:var(--fg-c);--ob4-dw:700;--ob4-dw2:700;--ob4-hud:var(--fg-s);--ob4-body:var(--fg-s);
+  --gih:max(100vh,calc(min(100vw,520px)*2.1064));--gy:0;--ry:calc(var(--gih)*(.204 - var(--gy)));font-family:var(--fg-s)}
+html.v4 .ob4-s{isolation:isolate}
+html.v4 .ob4-s.is-on{animation:ob4-fade .45s ease both}
+html.v4 .ob4-s:not(.ob4-full){padding-left:16px;padding-right:16px}
+html.v4 .ob4-bg{position:absolute;inset:0;z-index:-1;overflow:hidden}
+html.v4 .ob4-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block}
+html.v4 .ob4-bg::after{content:"";position:absolute;inset:0;background:var(--v,none)}
+/* the seam (the progress bar) and Skip */
+html.v4 .ob4-seam{left:20px;right:20px}html.v4 .ob4-root.ob4-canskip .ob4-seam{right:92px}html.v4 .ob4-root.ob4-canskip:lang(de) .ob4-seam{right:138px}html.v4 .ob4-root.ob4-canskip:lang(ja) .ob4-seam{right:112px}
+html.v4 .ob4-seam-track{height:3px;top:5px;background:#05070b;box-shadow:0 0 0 1px #8d7a55aa}html.v4 .ob4-seam-n{display:none}
+html.v4 .ob4-seam-fill{height:3px;top:5px;background:linear-gradient(90deg,#b98327,#efc65f);box-shadow:none}
+html.v4 .ob4-seam-fill::after{width:11px;height:11px;top:-4px;right:-5px;border-radius:2px;transform:rotate(45deg);background:#ffe0a0;box-shadow:0 0 0 1px #7a5213,0 0 9px #efbe5c}
+html.v4 .ob4-skip{background:none;border-radius:0;font:700 17px/28px var(--fg-s);letter-spacing:0;text-transform:none;color:var(--fg-ink);text-shadow:0 1px 4px #000}
+/* type and buttons */
+html.v4 .ob4-root :is(.ob4-kicker,.ob4-prompt,.ob4-hp-txt,.ob4-reveal-unit,.ob4-ammo,.ob4-floor-of,.ob4-hall){font:600 17px/22px var(--fg-s);letter-spacing:0;text-transform:none;color:var(--fg-ink);text-shadow:0 1px 5px #000}
+html.v4 .ob4-title{font:700 25px/31px var(--fg-c);color:var(--fg-ink);text-align:center;text-shadow:0 2px 8px #000}
+html.v4 .ob4-boss{font:700 34px/38px var(--fg-c);color:var(--fg-ink);text-shadow:0 2px 10px #000}
+html.v4 .ob4-body,html.v4 .ob4-root .ob4-say{font:500 18px/24px var(--fg-s);font-style:normal;color:var(--fg-ink)}
+html.v4 .ob4-num{font-family:var(--fg-s);font-weight:800;letter-spacing:0}
+html.v4 .ob4-err{font:600 16px/20px var(--fg-s)}html.v4 .ob4-err:empty{display:none}
+html.v4 .ob4-btn,html.v4 .ob4-btn.ob4-ghost{height:54px;border:1px solid #ffe9a6;border-radius:6px;background:linear-gradient(#efc65f,#b98327);box-shadow:inset 0 0 0 1px #7a5213,0 3px 8px #0009;font:700 20px/1.2 var(--fg-s);letter-spacing:0;text-transform:none;color:#231603;transition:opacity .3s}
+html.v4 .ob4-btn:active{transform:none;filter:none;background:linear-gradient(#ffda7c,#cf9533)}
+html.v4 .ob4-btn.is-off{opacity:.45}
+html.v4 .ob4-quiet{font:600 17px/22px var(--fg-s);letter-spacing:0;text-transform:none;color:var(--fg-quiet)}
+html.v4 .ob4-foot{gap:2px}
+/* the Gate: one painting, dark but for the rune until it is tapped; then it lights and slides up so the hunter stands clear of the words */
+html.v4 .ob4-gate-art,html.v4 .ob4-gate-lit{position:absolute;inset:auto;top:0;left:50%;width:calc(var(--gih)*.47475);max-width:none;height:var(--gih);margin-left:calc(var(--gih)*-.237375);object-fit:fill;transform:translateY(calc(var(--gy)*-100%))}
+html.v4 .ob4-s-gate{background:var(--fg-page)}
+html.v4 .ob4-s-gate .ob4-gate-art{transition:transform 1.1s var(--ob4-settle)}
+html.v4 .ob4-gate-dim{position:absolute;inset:0;background:#04070c;opacity:calc(.64 - .3*var(--ob4-c,0));transition:opacity .9s ease}
+html.v4 .ob4-gate-lit{-webkit-mask:radial-gradient(circle at 50% 20.4%,#000 7%,#0009 13%,transparent 24%);mask:radial-gradient(circle at 50% 20.4%,#000 7%,#0009 13%,transparent 24%);animation:ob4-rune 3.2s ease-in-out infinite;pointer-events:none}
+@keyframes ob4-rune{0%,100%{opacity:1}50%{opacity:.62}}
+html.v4 .ob4-rm .ob4-gate-lit{animation:none}
+html.v4 .ob4-s-gate.is-split .ob4-gate-art{transform:translateY(calc((var(--gy) + .12)*-100%))}html.v4 .ob4-s-gate.is-split .ob4-gate-dim{opacity:0}html.v4 .ob4-s-gate.is-split .ob4-gate-lit{animation:ob4-out .5s ease both}
+html.v4 .ob4-rm .ob4-s-gate .ob4-gate-art{transition:none}
+html.v4 .ob4-gate-veil{background:linear-gradient(180deg,#0b111500 54%,#0b1115a0 66%,#0b1115f7 76%,#0b1115 86%)}
+html.v4 .ob4-s-gate .ob4-cracks{inset:auto;left:0;width:100%;height:100vh;top:calc(var(--ry) - 50vh)}
+html.v4 .ob4-s-gate .ob4-seamglow{opacity:0}
+html.v4 .ob4-mark{top:var(--ry);width:150px;height:150px;margin:-75px 0 0 -75px;filter:none;transform:none;border-radius:50%}html.v4 .ob4-mark svg{opacity:0;animation:none}
+html.v4 .ob4-mark:focus-visible{outline:2px solid var(--fg-gold)}
+html.v4 .ob4-s-gate.is-split .ob4-mark{transform:none}
+html.v4 .ob4-root .ob4-mark-prompt{top:auto;bottom:calc(var(--ob4-sb) + 5vh);font:700 24px/30px var(--fg-c);letter-spacing:0;text-transform:none;color:var(--fg-ink);text-shadow:0 2px 10px #000}
+html.v4 .ob4-gate-copy{left:20px;right:20px;gap:4px;text-align:center}
+html.v4 .ob4-wordmark{justify-content:center;font:700 40px/46px var(--fg-c);letter-spacing:.02em;text-transform:none;color:#f3d48c;text-shadow:0 2px 12px #000}html.v4 .ob4-wordmark img,html.v4 .ob4-rule{display:none}
+html.v4 .ob4-gate-t{font-size:22px;line-height:28px}html.v4 .ob4-gate-b{margin-bottom:6px;color:var(--ob4-ink2)}
+html.v4 .ob4-fine{font:500 15px/20px var(--fg-s);color:var(--ob4-ink2);text-wrap:balance}
+html.v4 .ob4-apple{height:54px;border-radius:6px;margin:0 0 4px}
+html.v4 .ob4-lang{z-index:6}
+/* the license */
+html.v4 .ob4-lic{aspect-ratio:auto;height:176px;border-radius:0;background:none;box-shadow:none;overflow:visible;will-change:transform}
+html.v4 .ob4-lic::before{content:"";position:absolute;inset:6px;background:linear-gradient(120deg,#16202a,#0c1218 60%,#1a140c)}
+html.v4 .ob4-lic::after{content:"";position:absolute;inset:0;border:solid transparent;border-width:46px;border-image:url(assets/forge/frame-gold.webp) 150/46px stretch;pointer-events:none}
+html.v4 .ob4-lic-bust{left:14px;top:14px;bottom:14px;height:148px;width:138px;border-radius:0;-webkit-mask-image:linear-gradient(90deg,#000 80%,transparent);mask-image:linear-gradient(90deg,#000 80%,transparent)}
+html.v4 .ob4-lic-main{left:162px;right:22px;top:24px;bottom:26px;justify-content:flex-start;gap:4px}
+html.v4 .ob4-lic-k{font:600 16px/20px var(--fg-s);letter-spacing:0;text-transform:none;color:var(--fg-tan);padding-right:50px;white-space:nowrap}
+html.v4 .ob4-lic-name{font:800 30px/34px var(--fg-s);color:var(--fg-ink);margin-top:4px;padding-right:54px;min-width:0;flex-wrap:nowrap}
+html.v4 .ob4-lic-row{margin-top:auto;padding-right:30px;font:700 18px/22px var(--fg-s);letter-spacing:0;text-transform:none;color:var(--fg-ink);white-space:nowrap}html.v4 .ob4-lic-row .ob4-lic-look{color:#f3d48c}html.v4 .ob4-lic-wm{display:none}
+html.v4 .ob4-stamp{right:20px;top:18px;width:50px;height:60px;border:0;border-radius:0;box-shadow:none;background:url(assets/forge/crest-e.webp) 50%/100% 100% no-repeat;font:800 24px/60px var(--fg-s);color:#fff;text-shadow:0 1px 3px #000;transform:none;z-index:2}
+html.v4 .ob4-stamp[data-r=d]{background-image:url(assets/forge/crest-d.webp)}html.v4 .ob4-stamp[data-r=c]{background-image:url(assets/forge/crest-c.webp)}html.v4 .ob4-stamp[data-r=b]{background-image:url(assets/forge/crest-b.webp)}html.v4 .ob4-stamp[data-r=a]{background-image:url(assets/forge/crest-a.webp)}html.v4 .ob4-stamp[data-r=s]{background-image:url(assets/forge/crest-s.webp)}html.v4 .ob4-stamp[data-r=sp]{background-image:url(assets/forge/crest-sp.webp)}
+html.v4 .ob4-stamp.is-on{animation:ob4-crest .4s var(--ob4-snap) both;transform:none}@keyframes ob4-crest{from{opacity:0;transform:scale(2.3)}to{opacity:1;transform:none}}
+html.v4 .ob4-rm .ob4-stamp.is-on{animation:ob4-fade .3s both;transform:none}
+/* the name */
+html.v4 .ob4-s-name .ob4-bg img{object-position:50% 100%}html.v4 .ob4-s-name .ob4-bg{--v:linear-gradient(#0b1115d8,#0b1115b0 45%,#0b111540 75%,#0b111500)}
+html.v4 .ob4-field{border:solid transparent;border-width:10px 12px;border-image:url(assets/forge/long.webp) 34 40 fill/10px 12px stretch;padding:0 4px;height:58px}
+html.v4 .ob4-field input{font:600 20px/1.3 var(--fg-s);min-height:38px;padding:0}html.v4 .ob4-field input::placeholder{font-style:normal}html.v4 .ob4-field-n{font:600 16px/1 var(--fg-s);color:var(--fg-tan)}
+html.v4 .ob4-field-n.is-check{color:var(--fg-gold)}
+html.v4 .ob4-sugg button{border-radius:4px;background:#05070bcc;box-shadow:0 0 0 1px var(--fg-line);color:#f3d48c;font:600 17px/1 var(--fg-s)}
+html.v4 .ob4-looks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:0;padding:0;overflow:visible}
+html.v4 .ob4-look{aspect-ratio:.86;border-radius:0;box-shadow:none;background:#0c1218;overflow:visible;transition:none}html.v4 .ob4-look.is-on{transform:none;box-shadow:none}
+html.v4 .ob4-look img{position:absolute;inset:7px;width:calc(100% - 14px);height:calc(100% - 14px);object-position:50% 10%}
+html.v4 .ob4-look::after{content:"";position:absolute;inset:0;border:solid transparent;border-width:22px;border-image:url(assets/forge/frame-iron.webp) 72/22px stretch}html.v4 .ob4-look.is-on::after{inset:-3px;border-width:30px;border-image:url(assets/forge/frame-gold.webp) 150/30px stretch}
+html.v4 .ob4-look span{left:7px;right:7px;bottom:7px;padding:20px 2px 7px;font:700 16px/20px var(--fg-s);letter-spacing:0;text-transform:none;color:var(--fg-ink);background:linear-gradient(transparent,#0b1115f2)}html.v4 .ob4-look.is-on span{color:#f3d48c}
+/* the witness: the First Awakened stands in the hall and fills whatever the words leave */
+html.v4 .ob4-s-witness .ob4-bg{top:-9%;bottom:-2%;--v:linear-gradient(180deg,#0b111500 48%,#0b1115b0 68%,#0b1115 84%)}
+html.v4 .ob4-s-witness .ob4-guide{order:2;position:relative;inset:auto;width:auto;height:auto;flex:1 1 0;min-height:0;margin:0 0 0;z-index:-1}html.v4 .ob4-guide::before{display:none}
+html.v4 .ob4-s-witness .ob4-guide img{position:absolute;left:-20%;top:auto;bottom:-74px;width:140%;height:min(calc(100% + 74px),102vw,530px);object-position:50% 100%;filter:drop-shadow(0 0 16px #efbe5c66) brightness(1.1)}
+html.v4 .ob4-s-witness .ob4-grow{display:none}html.v4 .ob4-s-witness .ob4-title{order:1}html.v4 .ob4-s-witness .ob4-foot{order:5;margin-top:0;padding-top:4px}
+html.v4 .ob4-s-witness .ob4-sys{order:3;margin-top:22px}
+html.v4 .ob4-sys{max-width:none;border:solid transparent;border-width:14px 15px;border-image:url(assets/forge/big.webp) 48 52 fill/14px 15px stretch;border-radius:0;background:none;padding:8px 6px 4px}html.v4 .ob4-sys::before,html.v4 .ob4-sys::after{display:none}
+html.v4 .ob4-sys-tag{top:-30px;left:50%;transform:translateX(-50%);height:36px;box-sizing:border-box;padding:0 12px;border:solid transparent;border-width:8px 10px;border-image:url(assets/forge/plaque.webp) 30 34 fill/8px 10px stretch;background:none;font:700 17px/20px var(--fg-c);letter-spacing:0;text-transform:none;color:#f3d48c;white-space:nowrap}
+html.v4 .ob4-reads{order:4;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;transition:opacity .5s,filter .5s}html.v4 .ob4-s-witness.is-shut .ob4-reads{opacity:.35;filter:grayscale(1)}
+html.v4 .ob4-reads div{position:relative;height:68px;display:flex;align-items:center;justify-content:center;text-align:center;font:700 18px/20px var(--fg-s);color:#fff;text-shadow:0 1px 4px #000,0 0 10px #000}
+html.v4 .ob4-reads div::before{content:"";position:absolute;inset:5px;z-index:-1;background:var(--p) var(--o,50%) 50%/cover;filter:brightness(1.15)}html.v4 .ob4-reads div::after{content:"";position:absolute;inset:0;border:solid transparent;border-width:20px;border-image:url(assets/forge/frame-iron.webp) 72/20px stretch}
+/* the reveal: the lanterns light up the road as the count runs */
+html.v4 .ob4-road{object-position:50% 0;filter:none}
+html.v4 .ob4-road-dark{position:absolute;inset:0;background:linear-gradient(0deg,#04070c00 calc(28% + 78%*var(--ob4-p,0)),#04070cd4 calc(40% + 78%*var(--ob4-p,0)))}
+html.v4 .ob4-road-veil{background:linear-gradient(#0b111560,#0b111500 22%,#0b111500 46%,#0b1115d8 70%,#0b1115)}
+html.v4 .ob4-reveal-copy{left:16px;right:16px;bottom:calc(var(--ob4-sb) + 74px);align-items:center;gap:6px;text-align:center}
+html.v4 .ob4-reveal-copy .ob4-num-xl{font:800 68px/70px var(--fg-s);color:#ffd97f;text-shadow:0 3px 14px #000,0 0 30px #efbe5c66}html.v4 .ob4-root .ob4-reveal-unit{margin-top:-6px;font-size:20px}
+html.v4 .ob4-wolves{margin-top:10px;align-self:stretch;justify-content:center;gap:7px;min-height:70px;box-sizing:border-box;border:solid transparent;border-width:12px 14px;border-image:url(assets/forge/big.webp) 48 52 fill/12px 14px stretch}
+html.v4 .ob4-wolfhead{width:44px;height:44px;border-radius:4px;box-shadow:0 0 0 1px var(--fg-line)}html.v4 .ob4-wolfhead.is-part{box-shadow:0 0 0 1px #8d7a5577}html.v4 .ob4-wolves .ob4-num-l{font:800 30px/1 var(--fg-s);margin-left:4px;white-space:nowrap}
+html.v4 .ob4-root .ob4-convert{font:700 21px/28px var(--fg-c);text-shadow:0 2px 8px #000}
+html.v4 .ob4-s-reveal .ob4-foot,html.v4 .ob4-s-ascent .ob4-foot{left:16px;right:16px}
+/* the Steel Wolf */
+html.v4 .ob4-s-wolf{background:var(--fg-page)}html.v4 .ob4-wolf-art{height:100%}
+html.v4 .ob4-wolf-art img{position:absolute;left:0;top:var(--wy,5%);width:100%;height:auto;object-fit:fill;transform-origin:50% 30%}
+html.v4 .ob4-wolf-veil{background:linear-gradient(180deg,#05080cf2,#05080cb0 11%,#05080c00 24%,#0b111500 58%,#0b1115a8 72%,#0b1115f5 86%)}
+html.v4 .ob4-wolf-top{left:16px;right:16px;align-items:center;text-align:center;gap:2px}html.v4 .ob4-hp{align-self:stretch;align-items:center;gap:3px}
+html.v4 .ob4-hp-bar{align-self:stretch;position:relative;height:28px;box-sizing:border-box;border-radius:0;background:#05070b;background-clip:padding-box;box-shadow:none;border:7px solid transparent;border-width:7px 8px;border-image:url(assets/forge/plate.webp) 28 32/7px 8px stretch;padding:0}
+html.v4 .ob4-hp-bar i{border-radius:0;background:linear-gradient(#e2604f,#8f1d1b);box-shadow:inset 0 1px 0 #ffb1a3}
+html.v4 .ob4-root .ob4-hp-txt .ob4-num{font-weight:800}
+html.v4 .ob4-wolf-bottom{left:16px;right:16px;top:auto;gap:8px}html.v4 .ob4-root .ob4-ammo{font-size:20px;align-items:baseline}html.v4 .ob4-ammo .ob4-num{font:800 38px/42px var(--fg-s);color:#ffd97f}
+html.v4 .ob4-hold{width:calc(100% + 18px);height:92px;border-radius:0;background:url(assets/forge/bt-exe.webp) 50%/100% 100% no-repeat;padding:0 20px 0 25%;transition:none}html.v4 .ob4-hold svg{display:none}html.v4 .ob4-s-wolf.is-charging .ob4-hold{transform:none}html.v4 .ob4-hold:active .ob4-hold-l{color:#ffd97f}
+html.v4 .ob4-hold-l{width:auto;font:700 25px/28px var(--fg-c);letter-spacing:0;text-transform:none;text-shadow:0 2px 6px #000}html.v4 .ob4-hold-l:lang(de){font-size:22px;line-height:25px}
+html.v4 .ob4-s-wolf:not(.is-done) .ob4-foot{display:none}html.v4 .ob4-s-wolf .ob4-foot{padding-top:2px}
+html.v4 .ob4-stamp-big{text-align:center;font:700 40px/44px var(--fg-c);color:#f3d48c;text-shadow:0 2px 10px #000}html.v4 .ob4-stamp-big.ob4-ember{color:var(--fg-red);text-shadow:0 2px 10px #000}
+html.v4 .ob4-s-wolf.is-done .ob4-result:not(:empty):not(.is-bare){border:solid transparent;border-width:13px 14px;border-image:url(assets/forge/big.webp) 48 52 fill/13px 14px stretch;box-sizing:border-box;padding:4px}
+html.v4 .ob4-result.is-bare{padding-top:22px;box-sizing:border-box}
+html.v4 .ob4-walk{align-self:stretch;display:grid;grid-template-columns:1fr auto;gap:4px 8px;font:700 18px/24px var(--fg-s);text-align:left}html.v4 .ob4-walk i{grid-column:1/3;height:10px;background:#05070b;box-shadow:0 0 0 1px var(--fg-line)}html.v4 .ob4-walk b{display:block;height:100%;background:linear-gradient(#efc65f,#b98327)}
+html.v4 .ob4-relic-card{border:0;box-shadow:none;background:none;border-radius:0;padding:0}html.v4 .ob4-relic-card img{width:70px;height:70px;border-radius:0;box-shadow:0 0 0 1px var(--fg-line)}html.v4 .ob4-relic-card .ob4-rn{font:700 20px/24px var(--fg-s)}html.v4 .ob4-relic-card .ob4-rr,html.v4 .ob4-relic-card .ob4-stat{font:600 16px/20px var(--fg-s);letter-spacing:0;text-transform:none;color:var(--fg-tan)}html.v4 .ob4-relic-card .ob4-stat b{font:800 24px/28px var(--fg-s);color:var(--fg-vio)}
+/* the board */
+html.v4 .ob4-s-board .ob4-bg{--v:linear-gradient(#0b111500 34%,#0b1115b0 50%,#0b1115f0)}
+html.v4 .ob4-root .ob4-s-board{gap:6px}html.v4 .ob4-root .ob4-s-board .ob4-kicker{margin-top:auto;text-align:center;color:#f3d48c}html.v4 .ob4-s-board .ob4-title{font-size:22px;line-height:28px;margin:-6px 0 2px}html.v4 .ob4-s-board .ob4-grow{display:none}html.v4 .ob4-s-board .ob4-foot{margin-top:0;padding-top:4px}
+html.v4 .ob4-rows{gap:4px}
+html.v4 .ob4-row{height:55px;box-sizing:border-box;border:solid transparent;border-width:9px 11px;border-radius:0;border-image:url(assets/forge/long.webp) 34 40 fill/9px 11px stretch;padding:0 4px;gap:10px;background:none;box-shadow:none;will-change:transform}
+html.v4 .ob4-row.is-me{height:64px;margin:0 -4px;border:solid transparent;border-width:12px 14px;border-image:url(assets/forge/frame-you.webp) 64/16px stretch;background:linear-gradient(90deg,#3a2a0e,#1b140a) padding-box;box-shadow:none}
+html.v4 .ob4-row.is-me.is-wait{animation:none}html.v4 .ob4-row.is-me.is-wait small{animation:ob4-rune 2s ease-in-out infinite}html.v4 .ob4-rm .ob4-row.is-me.is-wait small{animation:none}
+html.v4 .ob4-row .ob4-r{font:800 20px/1 var(--fg-s);color:var(--fg-tan)}html.v4 .ob4-row .ob4-bust{width:38px;height:38px;border-radius:4px}html.v4 .ob4-row .ob4-bust,html.v4 .ob4-row.is-me .ob4-bust{box-shadow:0 0 0 1px var(--fg-line)}html.v4 .ob4-row .ob4-nm{font:700 19px/22px var(--fg-s)}html.v4 .ob4-row .ob4-nm small{margin:0;font:600 15px/18px var(--fg-s);letter-spacing:0;text-transform:none;color:#f3d48c}html.v4 .ob4-row .ob4-v{font:800 20px/1 var(--fg-s);color:var(--fg-ink)}html.v4 .ob4-row.is-me :is(.ob4-v,.ob4-r){color:#ffd97f}
+html.v4 .ob4-root .ob4-gap{text-align:center;font-weight:700}
+/* the hunt */
+html.v4 .ob4-s-hunt{background:var(--fg-page)}html.v4 .ob4-maw{height:100%}html.v4 .ob4-maw img{position:absolute;left:0;top:var(--my,0px);width:100%;height:auto;object-fit:fill;transform-origin:50% 22%}
+html.v4 .ob4-maw::after{background:linear-gradient(180deg,#0b111590,#0b111500 14%,#0b111500 40%,#0b1115c0 56%,#0b1115f7 68%)}
+html.v4 .ob4-hunt-copy{left:16px;right:16px;top:auto!important;gap:8px;text-align:center}html.v4 .ob4-hunt-copy .ob4-grow{display:none}
+html.v4 .ob4-hunt-copy>div:not([class]){order:1}html.v4 .ob4-root .ob4-hunt-copy .ob4-kicker{color:#f3d48c}html.v4 #cn-mawLine{order:2;text-wrap:balance}html.v4 .ob4-relics{order:4;gap:8px}html.v4 .ob4-turnp{order:5;min-height:22px}html.v4 .ob4-hunt-copy .ob4-foot{order:6;margin:0;padding-top:2px}
+html.v4 .ob4-match{order:3;border:solid transparent;border-width:12px 13px;border-image:url(assets/forge/big.webp) 48 52 fill/12px 13px stretch;text-align:left;padding:0 2px;animation:ob4-fade .6s both}
+html.v4 .ob4-match-f{position:relative;width:58px;height:58px;border-radius:0;box-shadow:none;overflow:visible;background:#0c1218;font:700 24px/1 var(--fg-s)}html.v4 .ob4-match-f img{position:absolute;inset:4px;width:50px;height:50px}html.v4 .ob4-match-f::after{content:"";position:absolute;inset:-2px;border:solid transparent;border-width:16px;border-image:url(assets/forge/frame-gold.webp) 150/16px stretch}html.v4 .ob4-match-f+.ob4-match-f{margin-left:5px}
+html.v4 .ob4-match-t{gap:0}html.v4 .ob4-root .ob4-match-t .ob4-kicker{color:var(--fg-tan)}html.v4 .ob4-match-t b{font:800 23px/28px var(--fg-s)}html.v4 .ob4-match-t i{font:700 17px/1 var(--fg-s);color:#f3d48c}
+html.v4 .ob4-relic{aspect-ratio:.82}html.v4 .ob4-relic-back,html.v4 .ob4-relic-front{border-radius:0;box-shadow:none;overflow:visible}
+html.v4 .ob4-relic-front,html.v4 .ob4-relic.ob4-ur .ob4-relic-front{border:solid transparent;border-width:9px;border-image:url(assets/forge/frame-iron.webp) 72/20px stretch;background:#0c1218 padding-box;box-shadow:none}html.v4 .ob4-relic.ob4-ur .ob4-relic-front{border-image:url(assets/forge/frame-gold.webp) 150/24px stretch}
+html.v4 .ob4-relic-front div{padding:5px 2px 2px;font:700 15px/17px var(--fg-s)}html.v4 .ob4-relic-front small{margin-top:1px;font:600 14px/17px var(--fg-s);letter-spacing:0;text-transform:none;color:#8fb8ff}html.v4 .ob4-relic.ob4-ur .ob4-relic-front small{color:#f3d48c}
+html.v4 .ob4-relic-back{background:url(assets/forge/crest-sp.webp) 50% 50%/46% auto no-repeat,radial-gradient(#2a1d3e,#0c1218 70%);border:solid transparent;border-width:14px;border-image:url(assets/forge/frame-gold.webp) 150/26px stretch;animation:none}html.v4 .ob4-relic-back svg{display:none}
+/* the Ascent */
+html.v4 .ob4-s-ascent{background:var(--fg-page)}
+html.v4 .ob4-tower img{top:0;height:100%;object-position:50% 0;transform-origin:50% 60%;transform:translateY(calc(var(--ob4-p,0)*13%)) scale(calc(1 + var(--ob4-p,0)*.28))}
+html.v4 .ob4-beacon{background:radial-gradient(ellipse at 50% 12%,#c39bffaa,#c39bff00 55%)}
+html.v4 .ob4-tower::after{background:linear-gradient(180deg,#0b111560,#0b111500 16%,#0b111500 55%,#0b1115e8 80%,#0b1115)}
+html.v4 .ob4-ascent-copy{left:16px;right:16px;bottom:calc(var(--ob4-sb) + 78px);align-items:center;gap:4px;text-align:center}
+html.v4 .ob4-floor{position:static;flex-direction:row;align-items:baseline;gap:9px;margin-bottom:18px;border:solid transparent;border-width:14px 20px;border-image:url(assets/forge/plaque.webp) 42 48 fill/16px 20px stretch;padding:0 8px;white-space:nowrap}html.v4 .ob4-floor .ob4-num-xl{min-width:1.1ch;text-align:center;font:800 46px/46px var(--fg-s);color:#ffd97f}html.v4 .ob4-root .ob4-floor :is(.ob4-kicker,.ob4-floor-of){font-size:20px}
+html.v4 .ob4-root .ob4-hall.is-lit{color:#ffd97f}html.v4 .ob4-root .ob4-dragup{color:#f3d48c}
+/* the source */
+html.v4 .ob4-s-source .ob4-bg{--v:linear-gradient(#0b111500 20%,#0b111590 40%,#0b1115f0)}
+html.v4 .ob4-root .ob4-s-source{gap:10px}html.v4 .ob4-s-source .ob4-title{margin-top:auto}html.v4 .ob4-s-source .ob4-grow{display:none}html.v4 .ob4-s-source .ob4-foot{margin-top:0;padding-top:4px}html.v4 .ob4-s-source.is-kb .ob4-title{margin-top:0}
+html.v4 .ob4-src{gap:6px}
+html.v4 .ob4-src-opt{border:solid transparent;border-width:10px 12px;border-radius:0;border-image:url(assets/forge/tab.webp) 34 40 fill/10px 12px stretch;background:none;box-shadow:none;min-height:54px;box-sizing:border-box;transition:opacity .3s}
+html.v4 .ob4-src-lab{padding:0 6px;min-height:36px;font:700 18px/22px var(--fg-s)}html.v4 .ob4-src-lab:active{background:none}html.v4 .ob4-src-other .ob4-src-lab{min-height:36px;padding-top:0}
+html.v4 .ob4-src-opt:is(.is-sel,.is-on){border-image:url(assets/forge/frame-you.webp) 64/14px stretch;background:linear-gradient(90deg,#3a2a0e,#1b140a) padding-box;box-shadow:none;animation:none}html.v4 .ob4-src-opt:is(.is-sel,.is-on) .ob4-src-lab{color:#ffd97f}
+html.v4 .ob4-src-seal{right:4px;top:3px}
+html.v4 .ob4-src-other .ob4-field{border:0;border-image:none;background:#05070b;height:42px;padding:0 10px;box-shadow:0 0 0 1px var(--fg-line)}html.v4 .ob4-src-other .ob4-src-box{padding:2px 6px 4px}
+/* small iPhones */
+@media (max-height:720px){
+html.v4 .ob4-root{--gy:.07}html.v4 .ob4-s:not(.ob4-full){gap:7px;padding-top:calc(var(--ob4-st) + 28px)}html.v4 .ob4-title{font-size:23px;line-height:28px}html.v4 .ob4-boss{font-size:27px;line-height:30px}
+html.v4 .ob4-s-gate.is-split .ob4-gate-art{transform:translateY(-15%)}html.v4 .ob4-gate-veil{background:linear-gradient(180deg,#0b111500 42%,#0b1115c0 56%,#0b1115f7 68%,#0b1115 80%)}html.v4 .ob4-wordmark{font-size:32px;line-height:36px}html.v4 .ob4-gate-t{font-size:19px;line-height:23px}html.v4 .ob4-gate-b{font-size:16px;line-height:20px}
+html.v4 .ob4-lic{height:132px}html.v4 .ob4-lic::after{border-width:34px;border-image-width:34px}html.v4 .ob4-lic-bust{height:104px;width:100px}html.v4 .ob4-lic-main{left:126px;top:21px;bottom:23px;gap:0}html.v4 .ob4-lic-name{font-size:24px;line-height:28px;margin-top:0}html.v4 .ob4-lic-k{font-size:15px}html.v4 .ob4-stamp{right:18px;top:16px;width:44px;height:53px;line-height:53px;font-size:21px}html.v4 .ob4-hold-l{font-size:22px;line-height:24px}html.v4 .ob4-s-board .ob4-bg img{top:-7%}html.v4 .ob4-lic-row{font-size:16px;line-height:20px}html.v4 .ob4-look{aspect-ratio:1.08}html.v4 .ob4-field{height:50px}html.v4 .ob4-field input{min-height:30px}
+html.v4 .ob4-reads div{height:52px;font-size:17px}html.v4 .ob4-s-witness .ob4-guide img{bottom:-50px;height:calc(100% + 50px)}
+html.v4 .ob4-reveal-copy .ob4-num-xl{font-size:52px;line-height:54px}html.v4 .ob4-wolf-art img{--wy:3%}html.v4 .ob4-maw img{--my:-52px}html.v4 .ob4-relic{aspect-ratio:.98}
+html.v4 .ob4-s-board .ob4-title{font-size:20px;line-height:25px}html.v4 .ob4-floor{margin-bottom:10px}html.v4 .ob4-row{height:52px}html.v4 .ob4-row.is-me{height:62px}html.v4 .ob4-stamp-big{font-size:34px;line-height:38px}
+}
+@media (max-height:620px){
+html.v4 .ob4-root .ob4-s-source{gap:7px}html.v4 .ob4-s-source .ob4-src-opt{min-height:52px}html.v4 .ob4-s-source .ob4-src{gap:5px}html.v4 .ob4-title{font-size:20px;line-height:24px}html.v4 .ob4-lic{height:112px}html.v4 .ob4-lic::after{border-width:28px;border-image-width:28px}html.v4 .ob4-lic-bust{height:84px;width:82px}html.v4 .ob4-lic-main{left:102px;right:18px;top:18px;bottom:20px}html.v4 .ob4-lic-k{font-size:13px;line-height:17px;padding-right:40px}html.v4 .ob4-lic-name{font-size:21px;line-height:24px}html.v4 .ob4-lic-row{font-size:14px;line-height:18px;padding-right:22px}html.v4 .ob4-stamp{right:14px;top:14px;width:36px;height:43px;font-size:17px;line-height:43px}html.v4 .ob4-look{aspect-ratio:1.2}html.v4 .ob4-look span{left:4px;right:4px;padding-bottom:6px;font-size:13px;line-height:15px}html.v4 .ob4-stamp-big{font-size:28px;line-height:31px}
+html.v4 .ob4-body,html.v4 .ob4-root .ob4-say{font-size:16px;line-height:20px}html.v4 .ob4-relic{aspect-ratio:1.02}html.v4 .ob4-relic-front div{font-size:13px;line-height:15px}html.v4 .ob4-relic-front small{font-size:12px;line-height:14px}html.v4 .ob4-match{border-width:8px 11px}html.v4 .ob4-match-f{width:46px;height:46px}html.v4 .ob4-match-f img{width:38px;height:38px}html.v4 .ob4-hunt-copy{gap:5px}html.v4 .ob4-wolfhead{width:34px;height:34px}html.v4 .ob4-wolves{min-height:58px}
+html.v4 .ob4-gate-copy{gap:2px}html.v4 .ob4-fine{font-size:13px;line-height:17px}
+}
+html:not(.v4) .ob4-bg{display:none}

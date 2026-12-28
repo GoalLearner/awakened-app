@@ -157,10 +157,10 @@
   // Single source of truth for the app's marketing version. Bump this
   // when shipping a new TestFlight / App Store build (and add the
   // matching WHATS_NEW entry below).
-  const APP_VERSION = '4.0.12';   // W1605: above build 814 (labelled 4.0.12) in TestFlight; 4.0.11 was never released
+  const APP_VERSION = '4.0.13';   // 4.0.12 (build 827) went to review 2026-12-27
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.12-w1654';   // 4.0.11
+  const APP_BUILD_TAG = '4.0.13-w1655';   // 4.0.11
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -40161,6 +40161,14 @@
     // W1604 — 4.0.11 (owner 2026-12-24: pulled from review before it was released, "v4.0.11 when done"): the daily goal and the week's
     // step graph (W1600-W1603, first numbered 4.0.12) lead, then the guides (W1579), the locked next rank and the tower's songs.
     // W1605 — 4.0.12: the owner's redesign leads; 4.0.11 never went out, so its lines ride here.
+    // W1655 — 4.0.13: onboarding in the new look, and the Collection's ten weekly bosses (W1654).
+    '4.0.13': {
+      subtitle: 'A new beginning.',
+      items: [
+        { emoji: '', title: 'A new beginning', description: "The first screens of the game are redrawn, from the Gate to the Tower." },
+        { emoji: '', title: 'Every weekly boss in your Collection', description: "All ten weekly bosses are listed now, with the relics they drop." },
+      ],
+    },
     '4.0.12': {
       subtitle: 'A new look.',
       items: [
@@ -85829,6 +85837,8 @@
       id = requestAnimationFrame(f); rafs.add(id);
       return () => cancelAnimationFrame(id);
     };
+    // W1655 — the painting behind a screen (an <img>, so it is loaded before its screen opens)
+    ctx.bg = (name) => '<div class="ob4-bg" aria-hidden="true"><img src="assets/forge/ob-' + name + '.webp" alt="" decoding="async"></div>';
     ctx.cancelAll = () => { timers.forEach(clearTimeout); timers.clear(); rafs.forEach(cancelAnimationFrame); rafs.clear(); };
     // The hunter's license: struck on the name screen, carried through the Gate at the end.
     ctx.licenseHTML = (o) => {
@@ -85842,8 +85852,19 @@
         '<div class="ob4-lic-main"><div class="ob4-lic-k">Hunter’s license</div>' +
         '<div class="ob4-lic-name">' + letters + (o.caret ? '<i class="ob4-caret"></i>' : '') + '</div>' +
         '<div class="ob4-lic-row"><span class="ob4-lic-look">' + look.l + '</span><span class="ob4-lic-sub">' + escH(o.sub || ('Floor ' + (U.floor || 1))) + '</span></div></div>' +
-        '<div class="ob4-stamp' + (o.stamped ? ' is-on' : '') + '">' + escH(U.rank || 'E') + '</div>' +
+        '<div class="ob4-stamp' + (o.stamped ? ' is-on' : '') + '" data-r="' + escH(String(U.rank || 'E').toLowerCase().replace('+', 'p')) + '">' + escH(U.rank || 'E') + '</div>' +
         '<svg class="ob4-lic-wm" viewBox="0 0 40 40" aria-hidden="true"><path d="' + MARK + '"></path></svg></div>';
+    };
+
+    // W1655 — a name of 20 letters stays on one line and clear of the rank crest: measured, since a W is three times an i.
+    ctx.fitName = (el) => {
+      if (!el) return;
+      el.style.fontSize = '';
+      const ch = el.querySelectorAll('.ob4-ch'), last = ch[ch.length - 1];
+      if (!last || !el.clientWidth) return;
+      const cs = getComputedStyle(el), room = el.clientWidth - parseFloat(cs.paddingRight) - 6;
+      const wide = last.offsetLeft + last.offsetWidth - ch[0].offsetLeft;
+      if (wide > room) el.style.fontSize = Math.max(6.5, Math.floor(parseFloat(cs.fontSize) * room / wide * 10) / 10) + 'px';
     };
 
     // Skip is offered from the board (beat 6) to the vow. Before that it has
@@ -85862,7 +85883,7 @@
     };
 
     // The handoff: ENTER opens the Gate a second time and the license goes through.
-    const hand = el('<div class="ob4-hand" aria-hidden="true"><img class="ob4-gate-art" src="assets/gates/gate-e-rank.webp" alt="">' +
+    const hand = el('<div class="ob4-hand" aria-hidden="true"><img class="ob4-gate-art" src="assets/forge/ob-gate.webp" alt="">' +
       '<div class="ob4-dark ob4-dark-l"></div><div class="ob4-dark ob4-dark-r"></div><div class="ob4-seamglow"></div>' +
       '<div class="ob4-hand-card"></div><div class="ob4-hand-flash"></div></div>');
     stage.appendChild(hand);
@@ -85900,6 +85921,7 @@
       hand.querySelector('.ob4-hand-card').innerHTML = ctx.licenseHTML({ stamped: true, sub: ctx.U.relic ? '1 relic' : '' });
       hand.classList.remove('is-split');
       hand.classList.add('is-on');
+      ctx.fitName(hand.querySelector('.ob4-lic-name'));
       ctx.setBeat(10);
       ctx.fx.hap('success');
       ctx.fx.snd('open');
@@ -85951,8 +85973,8 @@
         '<p class="ob4-fine ob4-gate-fine">We send your hunter name and verified totals to power the boards, and keep a private backup so your progress follows you.</p>'
       : '<button class="ob4-btn ob4-gate-carry" type="button">Carry on</button>';
     const e = el('<section class="ob4-s ob4-full ob4-s-gate">' +
-      '<img class="ob4-gate-art" src="assets/gates/gate-e-rank.webp" alt="" decoding="async"><div class="ob4-gate-veil"></div>' +
-      '<div class="ob4-dark ob4-dark-l"></div><div class="ob4-dark ob4-dark-r"></div><div class="ob4-seamglow"></div>' +
+      '<img class="ob4-gate-art" src="assets/forge/ob-gate.webp" alt="" decoding="async"><div class="ob4-gate-dim"></div>' +
+      '<img class="ob4-gate-lit" src="assets/forge/ob-gate.webp" alt="" decoding="async"><div class="ob4-gate-veil"></div><div class="ob4-seamglow"></div>' +
       '<svg class="ob4-cracks" viewBox="0 0 390 844" preserveAspectRatio="none" aria-hidden="true">' + cracks + '</svg>' +
       '<button class="ob4-mark" type="button" aria-label="Tap the mark"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="' + ctx.MARK + '"></path><path class="ob4-mark-hot" d="' + ctx.MARK + '"></path></svg></button>' +
       '<div class="ob4-mark-prompt">Tap the mark</div>' +
@@ -85971,7 +85993,7 @@
     // 2026-12-06 (owner: "I don't want a hold the mark but just tap the mark"): one tap charges it (the 550 ms fill) and opens it.
     let c = 0, raf = 0, holding = false, done = false, autoing = false;
     const setC = (v) => { c = v; e.style.setProperty('--ob4-c', v.toFixed(3)); e.classList.toggle('is-shiver', holding && v > 0.6 && !ctx.rm()); };
-    // Full charge: the dark splits along the crack and the Gate stands behind it.
+    // Full charge: the Gate lights up and slides clear of the words (W1655, was two dark halves splitting).
     function burst() {
       if (done) return;
       done = true; holding = false;
@@ -85988,7 +86010,7 @@
       autoing = true;
       const from = c;
       // 2026-12-06 — Rive: the charge, the cracks of light and the seam over the screen's own split
-      try { const RR = window.RewardRive; if (RR && !ctx.rm() && RR.momentOn('obMark')) RR.playObMark({ screen: e }); } catch (_) {}
+      try { const RR = window.RewardRive; if (RR && !ctx.rm() && RR.momentOn('obMark')) RR.playObMark({ screen: e, mark: mark }); } catch (_) {}
       ctx.fx.hap('medium');
       ctx.tween(550, (p) => setC(from + (1 - from) * p), burst);
     }
@@ -86158,7 +86180,7 @@
     // The single place the hunter name is captured and, on a first run, the
     // place the Apple Sign-In alias is claimed (1z.245).
     ctx.add('name', (() => {
-      const e = el('<section class="ob4-s ob4-s-name"><h1 class="ob4-title">Choose your username</h1>' +
+      const e = el('<section class="ob4-s ob4-s-name">' + ctx.bg('rank') + '<h1 class="ob4-title">Choose your username</h1>' +
         '<div class="ob4-lic-wrap">' + ctx.licenseHTML({ caret: true }) + '</div>' +
         '<label class="ob4-field"><input id="cin-nameField" type="text" maxlength="20" placeholder="Username" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Username"><span class="ob4-field-n">0 / 20</span></label>' +
         '<div class="ob4-err" id="cin-nameError" role="alert"></div><div class="ob4-sugg" id="cin-nameSuggestions"></div>' +
@@ -86218,6 +86240,7 @@
         val = v;
         if (input.value !== v) input.value = v;
         renderChars(v);
+        ctx.fitName(nameEl);
         if (grew && typed) { ctx.fx.hap('light'); ctx.fx.snd('type'); }
         stamp.classList.remove('is-on');
         setErr(/[^A-Za-z0-9 _-]/.test(v) ? 'Letters, numbers, spaces, _ and - only.' : '');
@@ -86337,10 +86360,11 @@
     // The three W935 funnel events fire from here, so grant-vs-deny stays
     // as measurable as it was.
     ctx.add('witness', (() => {
-      const L1 = 'I am the First Awakened. The System reads only what the body did. Steps. Sleep. Workouts.';
+      const L1 = 'I am the First Awakened. The System reads only what the body did.';
       const L2 = 'It reads them from Apple Health. Only your daily totals leave your phone.';   // W1343 — the old line said nothing leaves; the totals power the boards and hunts (the sign-in fine print says so)
-      const e = el('<section class="ob4-s ob4-s-witness"><h1 class="ob4-title">The System reads your steps.</h1>' +
-        '<div class="ob4-sys"><div class="ob4-sys-tag">System</div><p class="ob4-say ob4-l1"></p><p class="ob4-say ob4-l2"></p></div><div class="ob4-grow"></div>' +
+      const e = el('<section class="ob4-s ob4-s-witness">' + ctx.bg('hall') + '<h1 class="ob4-title">The System reads your steps.</h1>' +
+        '<div class="ob4-sys"><div class="ob4-sys-tag">The First Awakened</div><p class="ob4-say ob4-l1"></p><p class="ob4-say ob4-l2"></p></div><div class="ob4-grow"></div>' +
+        '<div class="ob4-reads"><div style="--p:url(assets/forge/land-steps.webp);--o:30%">Steps</div><div style="--p:url(assets/forge/land-sleep.webp);--o:80%">Sleep</div><div style="--p:url(assets/forge/land-kcal.webp)">Workouts</div></div>' +
         '<div class="ob4-guide"><img src="assets/coach/first-awakened-speaking.png" alt=""></div>' +
         '<div class="ob4-foot"><button class="ob4-btn" id="cn-healthBtn" type="button">Continue</button></div></section>');
       const l1 = e.querySelector('.ob4-l1'), l2 = e.querySelector('.ob4-l2');
@@ -86357,6 +86381,7 @@
       function declined() {
         guide.src = 'assets/coach/first-awakened-idle.png';
         onward = 'wolf';
+        e.classList.add('is-shut');
         l2.textContent = 'Then it cannot see you. The door stays open.';
         btn.textContent = 'Carry on';
         btn.classList.add('ob4-ghost');
@@ -86419,6 +86444,7 @@
         el: e,
         enter: () => {
           asking = false; onward = '';
+          e.classList.remove('is-shut');
           guide.src = 'assets/coach/first-awakened-speaking.png';
           btn.textContent = 'Continue';
           btn.classList.remove('ob4-ghost', 'is-off');
@@ -86434,7 +86460,7 @@
     ctx.add('reveal', (() => {
       const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
       const WOLF = 'assets/bosses/the-steel-wolf.webp';
-      const e = el('<section class="ob4-s ob4-full ob4-s-reveal"><img class="ob4-road" src="assets/backgrounds/lb-bg-100k.webp" alt=""><div class="ob4-road-veil"></div>' +
+      const e = el('<section class="ob4-s ob4-full ob4-s-reveal"><img class="ob4-road" src="assets/forge/ob-road.webp" alt=""><div class="ob4-road-dark"></div><div class="ob4-road-veil"></div>' +
         '<div class="ob4-reveal-copy"><div class="ob4-kicker">Last 7 days · Apple Health</div><div class="ob4-num ob4-num-xl" id="cn-steps7">0</div><div class="ob4-reveal-unit">steps</div>' +
         '<div class="ob4-wolves"></div><p class="ob4-say ob4-convert" id="cn-revealLine"></p></div>' +
         '<div class="ob4-foot"><button class="ob4-btn is-off" id="cn-strikeOne" type="button" disabled>Strike one</button></div></section>');
@@ -86502,7 +86528,7 @@
     // exactly the share of the threshold walked today, never more. Health
     // closed, or no HealthKit: nothing to strike, nothing engaged.
     ctx.add('wolf', (() => {
-      const e = el('<section class="ob4-s ob4-full ob4-s-wolf"><div class="ob4-wolf-art"><img src="assets/bosses/the-steel-wolf.webp" alt="The Steel Wolf"></div><div class="ob4-wolf-veil"></div><div class="ob4-slash"></div>' +
+      const e = el('<section class="ob4-s ob4-full ob4-s-wolf"><div class="ob4-wolf-art"><img src="assets/forge/ob-wolf.webp" alt="The Steel Wolf"></div><div class="ob4-wolf-veil"></div><div class="ob4-slash"></div>' +
         '<div class="ob4-wolf-top"><div class="ob4-kicker">' + escH(WOLF_RANK) + '-rank</div><h1 class="ob4-boss">The Steel Wolf</h1>' +
         '<div class="ob4-hp"><div class="ob4-hp-bar"><i id="cn-hpi"></i></div><div class="ob4-hp-txt" id="cn-wolfSub"></div></div></div>' +
         '<div class="ob4-wolf-bottom"><div class="ob4-ammo"><span class="ob4-num ob4-num-l ob4-today">0</span><span>steps today</span></div>' +
@@ -86572,6 +86598,7 @@
         e.appendChild(b);
         ctx.after(1300, () => b.remove());
       }
+      const walked = (today) => '<div class="ob4-walk"><span>Steps today</span><span>' + fmt(today) + ' / ' + fmt(WOLF_NEED) + '</span><i><b style="width:' + Math.round(clamp(today / WOLF_NEED, 0, 1) * 100) + '%"></b></i></div>';
       function outcome(r, today) {
         if (!preview) _obWolfLeft = (r.kind === 'bleeds' || r.kind === 'unmoved') ? Math.max(0, WOLF_NEED - today) : 0;   // W1558
         e.classList.add('is-done');
@@ -86604,11 +86631,11 @@
         } else if (r.kind === 'bleeds') {
           stamp.textContent = 'It bleeds';
           stamp.classList.add('ob4-ember', 'is-on');
-          result.innerHTML = '<p class="ob4-body">Walk <b>' + fmt(WOLF_NEED - today) + '</b> more today and it is beaten tonight.</p>';
+          result.innerHTML = walked(today) + '<p class="ob4-body">Walk <b>' + fmt(WOLF_NEED - today) + '</b> more today and it is beaten tonight.</p>';
         } else {
           stamp.textContent = 'Unmoved';
           stamp.classList.add('ob4-ember', 'is-on');
-          result.innerHTML = '<p class="ob4-body">Nothing landed. <b>Walk, then come back.</b></p>';
+          result.innerHTML = walked(today) + '<p class="ob4-body">Nothing landed. <b>Walk, then come back.</b></p>';
         }
         ctx.fx.hap('medium');
         openCarry();
@@ -86664,6 +86691,7 @@
             e.classList.add('is-locked', 'is-done');
             e.dataset.outcome = 'locked';
             ammo.hidden = true;
+            result.classList.add('is-bare');
             result.innerHTML = '<div class="ob4-sys ob4-wide"><div class="ob4-sys-tag">System</div><p class="ob4-say">It cannot see you. Open Health, then strike.</p></div>';
             carry.classList.add('ob4-ghost');
             openCarry();
@@ -86681,7 +86709,7 @@
     // the first upload lands it carries a dash, never a position inferred
     // from a slice of the top twenty (W386).
     ctx.add('board', (() => {
-      const e = el('<section class="ob4-s ob4-s-board"><div class="ob4-kicker ob4-dim">Weekly steps</div><h1 class="ob4-title">Every rank here was walked.</h1>' +
+      const e = el('<section class="ob4-s ob4-s-board">' + ctx.bg('rank') + '<div class="ob4-kicker ob4-dim">Weekly steps</div><h1 class="ob4-title">Every rank here was walked.</h1>' +
         '<div class="ob4-rows" id="cn-rows"></div><p class="ob4-say ob4-gap" id="cn-gap"></p><div class="ob4-grow"></div>' +
         '<div class="ob4-foot"><button class="ob4-btn ob4-ghost" id="cn-boardNext" type="button">Onward</button></div></section>');
       const rows = e.querySelector('#cn-rows'), gap = e.querySelector('#cn-gap');
@@ -86813,7 +86841,7 @@
           '<div class="ob4-relic-back"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="' + ctx.MARK + '"></path></svg></div>' +
           '<div class="ob4-relic-front"><img src="' + escH(c.art_path || '') + '" alt=""><div>' + escH(c.name) + '<small>' + escH(label) + '</small></div></div></div></button>';
       }).join('');
-      const e = el('<section class="ob4-s ob4-full ob4-s-hunt"><div class="ob4-maw"><img id="cn-mawimg" src="assets/bosses/the-twin-maw.webp" alt="The Twin Maw"><div class="ob4-maw-flash"></div></div>' +
+      const e = el('<section class="ob4-s ob4-full ob4-s-hunt"><div class="ob4-maw"><img id="cn-mawimg" src="assets/forge/ob-maw.webp" alt="The Twin Maw"><div class="ob4-maw-flash"></div></div>' +
         '<div class="ob4-hunt-copy"><div class="ob4-match" id="cn-match" hidden></div><div><div class="ob4-kicker">' + escH((cfg && cfg.rank) || 'E') + '-rank · Duo</div><h1 class="ob4-boss">The Twin Maw</h1></div>' +
         '<p class="ob4-body" id="cn-mawLine"><b>' + fmt(goal) + '</b> combined steps. The relic drops for both.</p>' +
         '<div class="ob4-relics" id="cn-drops">' + relicHTML + '</div><div class="ob4-turnp" id="cn-party">' + (relicHTML ? '<span class="ob4-prompt">Turn the relics</span>' : '') + '</div><div class="ob4-grow"></div>' +
@@ -86863,10 +86891,9 @@
 
     // ── 8 · THE ASCENT — drag up through the tower, let go, settle ──
     ctx.add('ascent', (() => {
-      const e = el('<section class="ob4-s ob4-full ob4-s-ascent"><div class="ob4-tower" id="cn-tower"><img src="assets/backgrounds/lb-bg-floor100.webp" alt="The Ascent"><div class="ob4-beacon"></div>' +
+      const e = el('<section class="ob4-s ob4-full ob4-s-ascent"><div class="ob4-tower" id="cn-tower"><img src="assets/forge/ob-tower.webp" alt="The Ascent"><div class="ob4-beacon"></div>' +
         '<div class="ob4-clouds"><i style="left:-10%;top:28%;--d:520px"></i><i style="left:40%;top:48%;--d:420px"></i><i style="left:10%;top:68%;--d:620px"></i><i style="left:50%;top:12%;--d:360px"></i></div></div>' +
-        '<div class="ob4-floor"><span class="ob4-kicker">Floor</span><span class="ob4-num ob4-num-xl" id="cn-floorN">1</span><span class="ob4-floor-of">of 100</span></div>' +
-        '<div class="ob4-ascent-copy"><h1 class="ob4-title">Every floor is a fight.</h1><div class="ob4-hall">Floor 100 · The Hall of the Awakened</div><div class="ob4-prompt ob4-dragup">Drag up</div></div>' +
+        '<div class="ob4-ascent-copy"><div class="ob4-floor"><span class="ob4-kicker">Floor</span><span class="ob4-num ob4-num-xl" id="cn-floorN">1</span><span class="ob4-floor-of">of 100</span></div><h1 class="ob4-title">Every floor is a fight.</h1><div class="ob4-hall">Floor 100 · The Hall of the Awakened</div><div class="ob4-prompt ob4-dragup">Drag up</div></div>' +
         '<div class="ob4-foot"><button class="ob4-btn ob4-ghost" id="cn-ascentNext" type="button">Onward</button></div></section>');
       const tower = e.querySelector('.ob4-tower'), n = e.querySelector('#cn-floorN'), hall = e.querySelector('.ob4-hall');
       const floor = e.querySelector('.ob4-floor'), drag = e.querySelector('.ob4-dragup');
@@ -87138,7 +87165,7 @@
     ctx.add('source', (() => {
       const seal = '<span class="ob4-src-seal" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="' + ctx.MARK + '"></path></svg></span>';
       const row = (v, l) => '<div class="ob4-src-opt" data-v="' + v + '"><button class="ob4-src-lab" type="button">' + l + '</button>' + seal + '</div>';
-      const e = el('<section class="ob4-s ob4-s-source"><h1 class="ob4-title">How did you find the Gate?</h1>' +
+      const e = el('<section class="ob4-s ob4-s-source">' + ctx.bg('loot') + '<h1 class="ob4-title">How did you find the Gate?</h1>' +
         '<div class="ob4-src" role="group" aria-label="How did you find Awakened?">' +
         row('search', 'App Store Search') + row('recommended', 'App Store Recommendation') + row('friend', 'Friend Referral') +
         row('social', 'Reddit or Social Media') +   // W1213 — owner 2026-11-15: the Reddit wave had to type it under Other
