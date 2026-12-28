@@ -48,7 +48,7 @@ const key = () => { const d = new Date(); return d.getFullYear() + '-' + String(
 const LB = (steps: number) => JSON.stringify({ steps_daily: { [key()]: steps }, flights_daily: {}, workout_daily: {}, sleep_daily: {} });
 
 test.describe('The steps road past the Wraith (2026-12-02)', () => {
-  test('three one-day steps bosses: B 5,000, A 6,000, S 7,000, not automatic, wearing their gate until their portraits land', async ({ page }) => {
+  test('three one-day steps bosses: B 5,000, A 6,000, S 7,000, not automatic, wearing their own portraits', async ({ page }) => {
     await boot(page);
     const got = await page.evaluate((ids) => {
       const w = window as any, B = w.Bosses.BOSSES;
@@ -57,7 +57,7 @@ test.describe('The steps road past the Wraith (2026-12-02)', () => {
     for (let i = 0; i < NEW.length; i++) {
       const n = NEW[i], g = got[i];
       expect([g.name, g.rank, g.bar, g.streak, g.cadence, g.auto, g.coop]).toEqual([n.name, n.rank, n.bar, 1, 'daily', false, false]);
-      expect(g.art).toBe('assets/gates/gate-' + n.rank.toLowerCase() + '-rank.webp');
+      expect(g.art).toBe('assets/bosses/' + n.id.replace(/_/g, '-') + '.webp');
       expect((await page.request.get('/' + g.art)).status(), g.art).toBe(200);
     }
   });

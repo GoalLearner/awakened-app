@@ -1,6 +1,6 @@
 // ─────────────────────────────────────────────────────────────
 // INCREMENT THIS VERSION NUMBER WITH EVERY NETLIFY DEPLOYMENT
-const CACHE_VERSION = 'v7.232';
+const CACHE_VERSION = 'v7.233';
 // ─────────────────────────────────────────────────────────────
 
 const CACHE_NAME = 'awakened-cache-' + CACHE_VERSION;
@@ -487,6 +487,9 @@ const PRECACHE_ASSETS = [
   '/assets/bosses/sh-the-unending-road.webp',
   '/assets/bosses/sh-the-unresting-march.webp',
   '/assets/bosses/sh-the-vow-keeper.webp',
+  '/assets/bosses/sh-the-ashen-courier.webp',
+  '/assets/bosses/sh-the-pale-outrider.webp',
+  '/assets/bosses/sh-the-horizon-eater.webp',
   '/assets/bosses/sh-the-wayfarer-knight.webp',
   '/assets/bosses/sh-the-worldspine.webp',
   '/assets/bosses/sh-the-yoked-wanderers.webp',
@@ -565,6 +568,9 @@ const PRECACHE_ASSETS = [
   '/assets/bosses/the-worldspine.webp',
   '/assets/bosses/the-footsore-herald.webp',
   '/assets/bosses/the-milestone-hound.webp',
+  '/assets/bosses/the-ashen-courier.webp',
+  '/assets/bosses/the-pale-outrider.webp',
+  '/assets/bosses/the-horizon-eater.webp',
   '/assets/bosses/the-wayfarer-knight.webp',
   '/assets/bosses/the-seven-league-stalker.webp',
   '/assets/bosses/the-unending-road.webp',

@@ -7,7 +7,7 @@ for f in sorted(glob.glob('assets/bosses/the-*.webp') + glob.glob('assets/bosses
     n = os.path.basename(f)
     if n.endswith('-summons.webp'): continue
     im = Image.open(f).convert('RGBA')
-    ImageOps.fit(im, (S, S), Image.LANCZOS).save('assets/bosses/sh-' + n, 'WEBP', quality=84)
+    ImageOps.fit(im, (S, S), Image.LANCZOS, centering=(.5, 0 if 'horizon' in n else .5)).save('assets/bosses/sh-' + n, 'WEBP', quality=84)
 # a boss whose portrait has not landed wears its gate's art (getBossArtPath)
 for r in 'edcbas':
     im = Image.open(f'assets/gates/gate-{r}-rank.png').convert('RGBA')

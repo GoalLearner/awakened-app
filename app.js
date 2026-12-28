@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.13';   // 4.0.12 (build 827) went to review 2026-12-27
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.13-w1662';   // 4.0.11
+  const APP_BUILD_TAG = '4.0.13-w1663';   // 4.0.11
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -1267,7 +1267,6 @@
       cadence:          'daily',
       statDomain:       'VIT',
       lateAdd:          true,   // kept out of the gate backgrounds, the wardrobe gate goals, the Hunger and the weekly pools
-      artPending:       true,   // the gate's art until its portrait lands
       dropTable:        { ultra_rare: 0.05, rare: 0.12 },
       pool:             { ultra_rare: ['the_hollow_crown', 'the_choirmasters_vestment', 'gauntlets_of_ten_thousand_days', 'ember_ledger_of_the_patient_flame'], rare: ['the_monarchs_writ', 'crownpiercer', 'the_discordant_crown', 'the_sundered_grips', 'the_antiphon_striders', 'hammerfall_warmaul', 'boots_of_the_long_road'] },
     },
@@ -1286,7 +1285,6 @@
       cadence:          'daily',
       statDomain:       'VIT',
       lateAdd:          true,   // kept out of the gate backgrounds, the wardrobe gate goals, the Hunger and the weekly pools
-      artPending:       true,   // the gate's art until its portrait lands
       dropTable:        { ultra_rare: 0.08, rare: 0.25 },
       pool:             { ultra_rare: ['striders_of_the_tideless_road', 'mantle_of_the_long_vigil', 'wraithwind_bow'], rare: ['band_of_the_roadkeeper', 'restplate_of_the_wanderer'] },
     },
@@ -1305,7 +1303,6 @@
       cadence:          'daily',
       statDomain:       'VIT',
       lateAdd:          true,   // kept out of the gate backgrounds, the wardrobe gate goals, the Hunger and the weekly pools
-      artPending:       true,   // the gate's art until its portrait lands
       dropTable:        { mythic: 0.01, ultra_rare: 0.07 },
       pool:             { mythic: ['nightfall_blade', 'reverie_staff', 'vigil_bow'], ultra_rare: ['watchkeepers_carapace', 'grips_of_the_third_night', 'striders_of_the_waking_march', 'circlet_of_lucid_sleep', 'shroud_of_the_dreaming_court', 'pendant_of_the_seventh_hour'] },
     },
@@ -12425,7 +12422,7 @@
   }
   // W1609 — the Kill Log in carved metal and stone: each boss's own painting fills the left of its row.
   // [width in % of the picture's box, down %, across %]: where the face is, for the ones the usual cut misses.
-  const _KL_CUT = { the_grinning_god:[78,0], the_steel_wolf:[80,4], the_sundered_choir:[110,4], the_cloven_titan:[105,6], the_trinity_colossus:[125,5], the_hollow_monarch:[115,7], the_marathon_wraith:[125,7], the_furnace_knight:[135,3], the_calorie_colossus:[120,6], the_ascendant_colossus:[115,8], the_forge_of_ten_thousand_days:[100,0], the_vow_keeper:[100,0], the_footsore_herald:[125,9], the_seven_league_stalker:[125,7,62], the_unending_road:[100,3], the_sevenfold_colossus:[100,5], the_unbroken_anvil:[110,12], the_twin_maw:[100,10], the_chained_ascendants:[100,32], the_bound_kings:[100,22], the_glass_strider:[115,2], the_dream_tyrant:[100,8], the_insomniac:[105,3], the_sleepless_crown:[110,6], the_worldspine:[100,22], the_seventh_night:[100,8], the_halved_seraph:[100,40], the_carouser:[115,12], the_patient_flame:[115,10], the_gaunt_wardens:[115,8], the_lullaby_wraith:[125,14], the_coursing_dread:[100,30], the_moonwell_keeper:[115,8], the_inferno_devourer:[120,12], erebus_the_shadow_sovereign:[150,7], the_starved_sentinel:[140,5,57], the_horizon_eater:[110,42], the_pale_outrider:[105,45], the_ashen_courier:[105,45], the_gray_pilgrim:[200,29,50], the_triune_sentinel:[150,14,72], the_unresting_march:[130,42], the_iron_warden:[125,7], the_tideless_marcher:[130,10], the_yoked_wanderers:[150,25] };
+  const _KL_CUT = { the_ashen_courier:[145,16], the_pale_outrider:[125,14,45], the_horizon_eater:[115,3,40], the_grinning_god:[78,0], the_steel_wolf:[80,4], the_sundered_choir:[110,4], the_cloven_titan:[105,6], the_trinity_colossus:[125,5], the_hollow_monarch:[115,7], the_marathon_wraith:[125,7], the_furnace_knight:[135,3], the_calorie_colossus:[120,6], the_ascendant_colossus:[115,8], the_forge_of_ten_thousand_days:[100,0], the_vow_keeper:[100,0], the_footsore_herald:[125,9], the_seven_league_stalker:[125,7,62], the_unending_road:[100,3], the_sevenfold_colossus:[100,5], the_unbroken_anvil:[110,12], the_twin_maw:[100,10], the_chained_ascendants:[100,32], the_bound_kings:[100,22], the_glass_strider:[115,2], the_dream_tyrant:[100,8], the_insomniac:[105,3], the_sleepless_crown:[110,6], the_worldspine:[100,22], the_seventh_night:[100,8], the_halved_seraph:[100,40], the_carouser:[115,12], the_patient_flame:[115,10], the_gaunt_wardens:[115,8], the_lullaby_wraith:[125,14], the_coursing_dread:[100,30], the_moonwell_keeper:[115,8], the_inferno_devourer:[120,12], erebus_the_shadow_sovereign:[150,7], the_starved_sentinel:[140,5,57], the_horizon_eater:[110,42], the_pale_outrider:[105,45], the_ashen_courier:[105,45], the_gray_pilgrim:[200,29,50], the_triune_sentinel:[150,14,72], the_unresting_march:[130,42], the_iron_warden:[125,7], the_tideless_marcher:[130,10], the_yoked_wanderers:[150,25] };
   function _klArtHtml(id) {
     const c = _KL_CUT[id] || [130, 18], x = c[2] == null ? 50 : c[2];
     return '<span class="kl-art" aria-hidden="true"><img src="' + esc(getBossArtPath(id)) + '" alt="" loading="lazy" decoding="async" onerror="this.remove()" ' + (c[0] < 100 ? 'class="is-slim" ' : '') +   // W1623 — narrower than its window, so the whole head shows; its sides melt into the row
