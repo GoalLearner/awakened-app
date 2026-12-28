@@ -46,10 +46,11 @@ async function open(page: Page, at: string, daily: Record<string, number>, tab =
   await page.locator(`[data-lb-tab="${tab}"]`).click();
 }
 
-test('before January 1: the countdown and the one rule, nothing sent', async ({ page }) => {
+test('before January 1: the countdown and the boots, nothing else, nothing sent', async ({ page }) => {
   await open(page, '2026-12-30T14:00:00', { '2026-12-30': 9000 });
   await expect(page.locator('#lb-sk8 h3')).toHaveText('Starts in 2 days');
-  await expect(page.locator('.sk8-rule:not(.sk8-prize)')).toContainText('Miss one day and your streak ends');
+  await expect(page.locator('.sk8-rule')).toHaveCount(1);   // the boots; the skull and its rule are behind the i (W1664)
+  await expect(page.locator('#lb-sk8 .sk8-skull')).toHaveCount(0);
   await expect(page.locator('.sk8-r')).toHaveCount(0);
   expect(await page.evaluate(() => (window as any).__sent.length)).toBe(0);
 });
@@ -122,6 +123,8 @@ test('the small i opens the rules; the January 10 line leaves after it', async (
   await page.locator('.sk8-i').click();
   await expect(page.locator('#sk8-rules li')).toHaveCount(9);
   await expect(page.locator('#sk8-rules')).toContainText('open Awakened before midnight');
+  await expect(page.locator('#sk8-rules .sk8-end .sk8-skull')).toBeVisible();
+  await expect(page.locator('#sk8-rules .sk8-end')).toHaveText('Miss one day and the streak ends. No exceptions.');
   await page.locator('#sk8-rules .sk8-rx').click();
   await expect(page.locator('#sk8-rules')).toHaveCount(0);
   await page.clock.setFixedTime(new Date('2027-01-11T14:00:00'));

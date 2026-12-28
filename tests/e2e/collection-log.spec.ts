@@ -16,7 +16,7 @@ type Own = 'nothing' | 'commons only' | 'all but the Greaves' | 'every relic, no
 
 async function open(page: Page, own: Own) {
   await page.addInitScript(() => {
-    const css = '#awakened-splash,#fri-challenge-overlay,#fri-challenge-modal,#upd-banner,.habit-toast{display:none!important;visibility:hidden!important;pointer-events:none!important}';
+    const css = '#fa-coachmark-overlay,#awakened-splash,#fri-challenge-overlay,#fri-challenge-modal,#upd-banner,.habit-toast{display:none!important;visibility:hidden!important;pointer-events:none!important}';
     const inject = () => { const r = document.head || document.documentElement; if (r && !document.getElementById('e2e-k')) { const s = document.createElement('style'); s.id = 'e2e-k'; s.textContent = css; r.appendChild(s); } };
     inject(); document.addEventListener('DOMContentLoaded', inject);
     ['hb_onboarding_seen_v2', 'hb_welcomed', 'hb_hunter_name_claimed', 'hb_cloud_restore_dismissed', 'hb_dev_pdx_open'].forEach((k) => localStorage.setItem(k, '1'));

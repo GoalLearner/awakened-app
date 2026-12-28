@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.13';   // 4.0.12 (build 827) went to review 2026-12-27
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.13-w1663';   // 4.0.11
+  const APP_BUILD_TAG = '4.0.13-w1664';   // 4.0.11
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -71841,7 +71841,7 @@
       'Steps typed into Apple Health don\u2019t count.', '60 days in one streak earns the Boots of the Sixty-Day March.'];
     if (getDeviceLocalDate() <= SK8_GRACE) list.push('Late start? Open the app by January 10 and your days since January 1 count.');
     el.innerHTML = '<div class="sk8-rp" role="dialog" aria-modal="true" aria-label="8K Streak rules"><button type="button" class="sk8-rx" aria-label="Close">\u2715</button><h3>8K Streak rules</h3><ul>' +
-      list.map(t => '<li>' + esc(t) + '</li>').join('') + '</ul></div>';
+      list.map((t, i) => i === 2 ? '<li class="sk8-end"><i class="sk8-skull"></i><span>' + esc(t) + '</span></li>' : '<li>' + esc(t) + '</li>').join('') + '</ul></div>';   // W1664 — the skull sits here, not on the board (owner)
     el.addEventListener('click', e => { if (e.target === el || e.target.closest('.sk8-rx')) el.remove(); });
     document.body.appendChild(el);
   }
@@ -71885,7 +71885,7 @@
       '</div></div><div class="sk8-wk">' + wk + '</div>';
   }
   function _sk8Board(rows) {
-    if (getDeviceLocalDate() < SK8_FROM) return '<div class="sk8-rule"><i class="sk8-skull"></i><p>Miss one day and your streak ends. From 7 days up it stays on the board, crossed out.</p></div>';
+    if (getDeviceLocalDate() < SK8_FROM) return '';
     rows = (rows || []).filter(r => r.days > 0);   // owner: "No zeroes allowed on this list"
     if (!rows.length) return '<div class="lb-rank-empty"><div class="lb-rank-empty-title">No streaks yet</div></div>';
     const my = lbGetMyAlias();
