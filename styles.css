@@ -42278,3 +42278,37 @@ html.v4 #wd-sheet.wx .wx-med .wx-aura{inset:-16px}html.v4 #wd-sheet.wx .wx-hl>:n
 .ult-p{display:block;flex:none;background:url(assets/forge/ult-icons.webp) calc(var(--i)*100%/11) 0/1200% 100% no-repeat}
 .ult-p.is-lk{filter:grayscale(1) brightness(.62)}
 .us-pg.is-locked .ult-p.is-lk{filter:grayscale(1)}
+
+/* W1649 - the hunter card in the forge look */
+.pcc-x{display:none}
+html.v4 #pc-sheet.vn-sheet,html.v4 #pc-sheet.vn-sheet.pc--painted{background:var(--fg-page);border:0;border-top:1px solid #6d5f45;border-radius:0;box-shadow:none}
+html.v4 #pc-sheet .vn-drag-handle{background:rgba(217,199,156,.5)}
+html.v4 .pcc-scene{z-index:0;height:360px;background:radial-gradient(90% 70% at 30% 20%,#1b2632,var(--fg-page) 75%)}
+html.v4 #pc-sheet.pc--painted .pcc-scene{background:linear-gradient(90deg,rgba(11,17,21,0) 40%,rgba(11,17,21,.7) 60%,rgba(11,17,21,.62)),linear-gradient(180deg,rgba(11,17,21,.25) 0%,rgba(11,17,21,0) 22%,rgba(11,17,21,.1) 55%,rgba(11,17,21,.8) 82%,var(--fg-page) 96%),var(--lb-row-art) var(--pc-bg-x,50%) 40%/cover no-repeat,var(--fg-page)}
+html.v4 .pcc-hero{padding:30px 12px 0}
+html.v4 .pcc-crest[data-rank="E"]{background-image:url(assets/forge/crest-e.webp)}html.v4 .pcc-crest[data-rank="D"]{background-image:url(assets/forge/crest-d.webp)}html.v4 .pcc-crest[data-rank="C"]{background-image:url(assets/forge/crest-c.webp)}html.v4 .pcc-crest[data-rank="B"]{background-image:url(assets/forge/crest-b.webp)}html.v4 .pcc-crest[data-rank="A"]{background-image:url(assets/forge/crest-a.webp)}html.v4 .pcc-crest[data-rank="S"]{background-image:url(assets/forge/crest-s.webp)}html.v4 .pcc-crest[data-rank="S+"]{background-image:url(assets/forge/crest-sp.webp)}
+html.v4 .pcc-crest{left:0;top:0;width:50px;height:60px;border-radius:0;background:center/contain no-repeat;box-shadow:none;font:800 17px/1 var(--fg-s);color:#fff;text-shadow:0 1px 3px #000,0 0 2px #000;filter:drop-shadow(0 2px 5px rgba(0,0,0,.6))}
+html.v4 .pcc-id{padding-left:14px}
+html.v4 #pc-sheet .pcc-name{font-family:var(--fg-s);letter-spacing:0;color:#fff;text-shadow:0 1px 4px #000}
+html.v4 .pcc-title{margin-top:6px;gap:8px;font:700 19px/24px var(--fg-c);letter-spacing:.01em;text-transform:none;text-shadow:0 1px 3px #000,0 0 8px rgba(0,0,0,.7)}
+html.v4 .pcc-title i.ttl-p{width:28px;height:28px;margin:-4px 0}html.v4 .pcc-title svg{margin-left:2px;width:7px;height:12px}
+html.v4 .pcc-seals{margin-top:10px;padding-top:10px;border-top-color:rgba(141,122,85,.55);gap:5px}
+html.v4 .pcc-seal{min-height:26px;font:500 15px/20px var(--fg-s);letter-spacing:0;text-transform:none;color:#e2d9c6;text-shadow:0 1px 3px #000}html.v4 .pcc-seal b{font-weight:700;color:#fff}
+html.v4 .pcc-quote{margin:14px 14px 0;padding:0 26px;font:italic 500 16px/21px var(--fg-s);color:#e2d9c6}html.v4 button.pcc-quote{width:calc(100% - 28px)}html.v4 .pcc-qby{margin-top:2px;font:500 14px/18px var(--fg-s);color:var(--fg-tan)}html.v4 .pcc-quote--none{color:var(--fg-tan)}html.v4 .pcc-quote svg{color:#d9c79c}
+html.v4 .pcc-rec{margin:14px 12px 0;border:solid;border-width:14px 15px;border-radius:0;border-image:url(assets/forge/big.webp) 48 52 fill/14px 15px stretch;background:none;box-shadow:none}
+html.v4 .pcc-cell{gap:2px;padding:4px 8px 10px;border-bottom-color:rgba(141,122,85,.35)}html.v4 .pcc-cell:nth-child(odd){border-right-color:rgba(141,122,85,.35)}html.v4 .pcc-cell:nth-child(2n){padding-left:14px}html.v4 .pcc-cell:nth-child(n+3){padding-top:10px}
+html.v4 .pcc-lbl,html.v4 .pcc-cell--tap .pcc-lbl{height:auto;font:500 15px/20px var(--fg-s);letter-spacing:0;text-transform:none;color:var(--fg-tan)}html.v4 .pcc-i{width:13px;height:13px}
+html.v4 .pcc-v{font:700 25px/30px var(--fg-c);letter-spacing:.01em;color:#f4eee1}html.v4 .pcc-v.gold{color:var(--fg-gold)}html.v4 .pcc-v.nw-m{color:#b98cff}html.v4 .pcc-v.nw-k{color:#34d399}html.v4 .pcc-v.nw-low{color:#facc15}
+html.v4 .pcc-floor{padding:10px 8px 4px}html.v4 .pcc-fv{font:500 15px/22px var(--fg-s);color:var(--fg-tan)}html.v4 .pcc-fv b{font:700 20px/22px var(--fg-c);color:#f4eee1}
+html.v4 .pcc-bar{margin-top:6px;height:7px;border-radius:2px;background:#0a0e13;box-shadow:0 0 0 1px #4b4335}html.v4 .pcc-bar i{border-radius:2px;background:linear-gradient(90deg,#b98328,#f0c465)}
+html.v4 .pcc-nw-info{padding:12px 8px;border-bottom-color:rgba(141,122,85,.35);background:none}html.v4 .pcc-nw-head{font:600 15px/20px var(--fg-s);color:#f4eee1}html.v4 .pcc-nw-info dt{font:600 15px/20px var(--fg-s);letter-spacing:0;text-transform:none;color:var(--fg-gold)}html.v4 .pcc-nw-info dd{font:500 15px/20px var(--fg-s);color:#e2d9c6}
+html.v4 .pcc-actions{margin:8px 12px 0;gap:6px}
+html.v4 .pcc-act{height:56px;padding:0 6px;border:solid;border-width:9px 11px;border-radius:0;border-image:url(assets/forge/tab.webp) 34 40 fill/9px 11px stretch;background:none;box-shadow:none;grid-template-columns:26px minmax(0,1fr) 10px;column-gap:10px}
+html.v4 .pcc-aic{width:26px;height:26px;box-shadow:none;color:#f3d48c}html.v4 .pcc-aic svg{width:22px;height:22px}html.v4 .pcc-atx b{font:700 17px/22px var(--fg-c);letter-spacing:.01em;color:#f6f0e2}html.v4 .pcc-act .pcc-chev{color:#d9c79c}
+html.v4 .pcc-actions .pcc-friend{height:46px;border:1px solid #6d5f45;border-radius:4px;background:rgba(16,23,30,.8);box-shadow:none;font:700 16px/20px var(--fg-s);letter-spacing:0;text-transform:none;color:#f3d48c}html.v4 .pcc-actions .pcc-friend svg{color:#f3d48c}
+html.v4 .pcc-title--none{--tc:#e6d6ac!important;color:#e6d6ac!important}html.v4 .pcc-title--none span{font:600 16px/22px var(--fg-s)}html.v4 .pcc-title--none i{background:#e2ae4d}
+html.v4 .pcc-scene::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:40%;z-index:5;background:linear-gradient(rgba(11,17,21,0),var(--fg-page) 92%)}
+html.v4 :is(.pcc-act,.pcc-actions .pcc-friend){transition:none}html.v4 :is(.pcc-act,.pcc-actions .pcc-friend:not(.pcc-friend--done)):active{transform:none;filter:brightness(1.18)}
+html.v4 .pcc-x{position:absolute;right:4px;top:6px;z-index:6;width:44px;height:44px;margin:0;padding:0;display:grid;place-items:center;border:0;background:radial-gradient(circle,rgba(11,17,21,.6) 34%,rgba(11,17,21,0) 68%);color:#e6d6ac;cursor:pointer;-webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent}
+@media (max-width:400px){html.v4 .pcc-title{font-size:16px;gap:6px;letter-spacing:0}html.v4 .pcc-title i.ttl-p{width:24px;height:24px}html.v4 .pcc-seal{font-size:14px;column-gap:7px}html.v4 .pcc-act{height:52px}}
+html.v4 .pcc-title--l span{white-space:normal;overflow:visible;line-height:21px}

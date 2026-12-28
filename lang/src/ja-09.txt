@@ -256,3 +256,15 @@
 ~Reach C|Cに到達
 ~100K Step Club, or Founder|10万歩クラブか創設者
 ~1 shadow|影1体
+~Avg steps a day|1日の平均歩数
+~100K club|10万歩クラブ
+~100K club ×{0}|10万歩クラブ ×{0}
+~200K week|20万歩の週
+~300K week|30万歩の週
+~20K day|2万歩の日
+~{0} anomalies|異常記録{0}件
+~{0} mythics|ミシック{0}種
+~Weekly #1 ×{0}|週間1位 ×{0}
+~Weekly #1|週間1位
+~{0} in a day|1日で{0}歩
+~{0} shadows|影{0}体

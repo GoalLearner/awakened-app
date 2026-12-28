@@ -54,6 +54,19 @@ for (const vp of [{ width: 390, height: 844 }, { width: 375, height: 667 }]) {
   test.describe('W1308 — the Hunter Profile card @' + vp.width + 'x' + vp.height, () => {
     test.use({ viewport: vp });
 
+    test('W1649 — the X closes the card, stays put while the card scrolls, and the rank wears its painted crest', async ({ page }) => {
+      await boot(page);
+      await render(page, true);
+      await settle(page);
+      expect(await page.evaluate(() => getComputedStyle(document.querySelector('#pc-body .pcc-crest')!).backgroundImage)).toContain('crest-s.webp');
+      const x = page.locator('#pc-x'), before = await box(page, '#pc-x');
+      expect(Math.min(before.w, before.h)).toBeGreaterThanOrEqual(44);
+      await page.evaluate(() => { document.getElementById('pc-body')!.scrollTop = 200; });
+      expect((await box(page, '#pc-x')).t).toBe(before.t);
+      await x.click();
+      await expect(page.locator('#pc-sheet')).toBeHidden();
+    });
+
     test('one grid: the plate, the name column and the record line up; no Arena Rating; the own card changes its look', async ({ page }) => {
       await boot(page);
       await render(page, true);
@@ -66,9 +79,9 @@ for (const vp of [{ width: 390, height: 844 }, { width: 375, height: 667 }]) {
       await expect(page.locator('#pc-sheet .pc-head')).toBeHidden();
       const sh = await box(page, '#pc-sheet'), plate = await box(page, '#pc-body .pcc-plate'), rec = await box(page, '#pc-body .pcc-rec');
       const name = await box(page, '#pc-body .pcc-name'), id = await box(page, '#pc-body .pcc-id'), lbl2 = await box(page, '#pc-body .pcc-cell:nth-child(2) .pcc-lbl');
-      expect(Math.abs(plate.l - sh.l - 20)).toBeLessThanOrEqual(1.5);   // 20px margins
+      expect(Math.abs(plate.l - sh.l - 12)).toBeLessThanOrEqual(1.5);   // W1649 — 12px margins, as on the other forged sheets
       expect(Math.abs(rec.l - plate.l)).toBeLessThanOrEqual(1);
-      expect(Math.abs(sh.r - rec.r - 20)).toBeLessThanOrEqual(1.5);
+      expect(Math.abs(sh.r - rec.r - 12)).toBeLessThanOrEqual(1.5);
       expect(Math.round(plate.h)).toBe(252);
       expect(Math.abs(plate.w - rec.w / 2)).toBeLessThanOrEqual(1);    // the plate is the record's left column
       expect(Math.abs(name.l - lbl2.l)).toBeLessThanOrEqual(1);        // the name starts where the right column's text does
@@ -111,9 +124,9 @@ for (const vp of [{ width: 390, height: 844 }, { width: 375, height: 667 }]) {
         const top = document.elementFromPoint(c.x + c.width / 2, c.y + c.height / 2);
         return { dl: c.left - p.left, dt: c.top - p.top, cw: c.width, top: top ? top.className : '' };
       });
-      expect(Math.round(geo.dl)).toBe(10);
-      expect(Math.round(geo.dt)).toBe(10);
-      expect(Math.round(geo.cw)).toBe(28);
+      expect(Math.round(geo.dl)).toBe(0);
+      expect(Math.round(geo.dt)).toBe(0);
+      expect(Math.round(geo.cw)).toBe(50);   // W1649 — the painted crest
       expect(geo.top).toBe('pcc-crest');
       const aura = page.locator('#pc-body .pcc-plate > .wx-aura.storm');
       await expect(aura).toHaveCount(1);
@@ -357,18 +370,18 @@ for (const vp of [{ width: 390, height: 844 }, { width: 375, height: 667 }]) {
       await render(page, true);   // 316 kills
       const bk = page.locator('#pc-body .pcc-seals > .pcc-seal--bk');
       await expect(bk).toHaveCount(1);
-      await expect(bk).toHaveText('300+ BOSS KILLS');
+      await expect(bk).toHaveText('300+ boss kills');
       await expect(bk.locator('b')).toHaveText('300+');
       await expect(bk.locator('img')).toHaveAttribute('src', 'assets/badges/boss-kills-3.webp');
       await expect.poll(() => bk.locator('img').evaluate((el) => (el as HTMLImageElement).complete && (el as HTMLImageElement).naturalWidth > 0)).toBe(true);
       await render(page, false, { alias: 'Richie', cardPins: [{ id: 'steps1m', v: 1000000 }, { id: 'shadows', v: 7 }] });
-      await expect(page.locator('#pc-body .pcc-seal')).toHaveText(['1,000,000 STEPS', '7 SHADOWS', '300+ BOSS KILLS']);
+      await expect(page.locator('#pc-body .pcc-seal')).toHaveText(['1,000,000 steps', '7 shadows', '300+ boss kills']);
       await settle(page);
       const s1 = await box(page, '#pc-body .pcc-seal:nth-child(1)'), s3 = await box(page, '#pc-body .pcc-seal:nth-child(3)'), n = await box(page, '#pc-body .pcc-name');
       expect(s3.t).toBeGreaterThan(s1.b);
       expect(Math.abs(s1.l - n.l)).toBeLessThanOrEqual(1);   // the seals start on the name's left edge
       await render(page, false, { alias: 'RenDIESEL', bossesSlain: 1234 });
-      await expect(bk).toHaveText('1,200+ BOSS KILLS');
+      await expect(bk).toHaveText('1,200+ boss kills');
       await expect(bk.locator('img')).toHaveAttribute('src', 'assets/badges/boss-kills-10.webp');
       await render(page, false, { alias: 'justin', bossesSlain: 99 });
       await expect(page.locator('#pc-body .pcc-seal--bk')).toHaveCount(0);
@@ -399,7 +412,7 @@ test.describe('W1158 — the Step Club seal and the Prestige chip are pins', () 
     await boot(page);
     const body = page.locator('#pc-body');
     await render(page, false, { ...REN, cardPins: null });
-    await expect(body.locator('.pcc-seal--pin')).toHaveText(['100K CLUB ×2', 'PRESTIGE 1']);
+    await expect(body.locator('.pcc-seal--pin')).toHaveText(['100K club ×2', 'Prestige 1']);
     // W1160 / W1308 — each seal wears its pin's badge (the club's hex, the prestige star); the badge adds no text of its own
     await expect(body.locator('.pcc-seal--club100k .pcc-hex svg')).toHaveCount(1);
     await expect(body.locator('.pcc-seal--prestige .st')).toHaveCount(1);        // one star for Prestige 1
@@ -409,10 +422,10 @@ test.describe('W1158 — the Step Club seal and the Prestige chip are pins', () 
     await render(page, false, { ...REN, cardPins: [] });
     await expect(body.locator('.pcc-seal--pin')).toHaveCount(0);
     await render(page, false, { ...REN, cardPins: [{ id: 'bestday', v: 20140 }] });
-    await expect(body.locator('.pcc-seal--pin')).toHaveText(['20,140 IN A DAY']);
+    await expect(body.locator('.pcc-seal--pin')).toHaveText(['20,140 in a day']);
     // Prestige is the S+ endgame: an S hunter's stray prestige number is not a pin; a club member below S+ wears the club alone
     await render(page, false, { alias: 'RenDIESEL', rankTier: 'S', prestige: 1, club100k: { repeatCount: 1, best: 101000 } });
-    await expect(body.locator('.pcc-seal--pin')).toHaveText(['100K CLUB']);
+    await expect(body.locator('.pcc-seal--pin')).toHaveText(['100K club']);
   });
 
   test('the own card: the accolade cached on this phone wears the club pin by default; "[]" chosen → none', async ({ page }) => {
@@ -423,7 +436,7 @@ test.describe('W1158 — the Step Club seal and the Prestige chip are pins', () 
     await expect(body.locator('.pcc-seal--pin')).toHaveCount(0);   // nothing earned, nothing chosen
     await page.evaluate(() => localStorage.setItem('hb_accolades_cache', JSON.stringify({ accolades: [{ type: 'step_100k_club', repeat_count: 3, best_value: 120000 }], fetched_at: Date.now() })));
     await render(page, true);
-    await expect(body.locator('.pcc-seals--own .pcc-seal--pin')).toHaveText(['100K CLUB ×3']);
+    await expect(body.locator('.pcc-seals--own .pcc-seal--pin')).toHaveText(['100K club ×3']);
     await page.evaluate(() => localStorage.setItem('hb_card_pins', '[]'));
     await render(page, true);
     await expect(body.locator('.pcc-seal--pin')).toHaveCount(0);
@@ -438,19 +451,19 @@ test.describe('W1259 — the 200K pin', () => {
     await boot(page);
     const body = page.locator('#pc-body');
     await render(page, false, { alias: 'Killua', rankTier: 'E', club100k: { repeatCount: 2, best: 267892 }, cardPins: null });
-    await expect(body.locator('.pcc-seal--pin')).toHaveText(['200K WEEK']);
+    await expect(body.locator('.pcc-seal--pin')).toHaveText(['200K week']);
     await expect(body.locator('.pcc-seal--club200k .pcc-hex--violet svg')).toHaveCount(1);
     await expect(body.locator('.pcc-seal--club100k')).toHaveCount(0);
     if (process.env.LB_SHOTS) await page.locator('#pc-body .pcc-seals').screenshot({ path: process.env.LB_SHOTS + '/pin-200k.png' });
     // a chosen club pin upgrades too; a 199,999 week stays the 100K pin
     await render(page, false, { alias: 'Killua', rankTier: 'E', club100k: { repeatCount: 2, best: 267892 }, cardPins: [{ id: 'club100k', v: 2 }] });
-    await expect(body.locator('.pcc-seal--pin')).toHaveText(['200K WEEK']);
+    await expect(body.locator('.pcc-seal--pin')).toHaveText(['200K week']);
     await render(page, false, { alias: 'Angelo', rankTier: 'E', club100k: { repeatCount: 2, best: 199999 }, cardPins: null });
-    await expect(body.locator('.pcc-seal--pin')).toHaveText(['100K CLUB ×2']);
+    await expect(body.locator('.pcc-seal--pin')).toHaveText(['100K club ×2']);
     // the own card
     await page.evaluate(() => { localStorage.removeItem('hb_card_pins'); localStorage.setItem('hb_accolades_cache', JSON.stringify({ accolades: [{ type: 'step_100k_club', repeat_count: 2, best_value: 250000 }], fetched_at: Date.now() })); });
     await render(page, true);
-    await expect(body.locator('.pcc-seals--own .pcc-seal--pin')).toHaveText(['200K WEEK']);
+    await expect(body.locator('.pcc-seals--own .pcc-seal--pin')).toHaveText(['200K week']);
     if (process.env.LB_SHOTS) await page.screenshot({ path: process.env.LB_SHOTS + '/card-200k.png' });
   });
 
@@ -459,15 +472,15 @@ test.describe('W1259 — the 200K pin', () => {
     await boot(page);
     const body = page.locator('#pc-body');
     await render(page, false, { alias: 'Killua', rankTier: 'E', club100k: { repeatCount: 3, best: 306326 }, cardPins: null });
-    await expect(body.locator('.pcc-seal--pin')).toHaveText(['300K WEEK']);
+    await expect(body.locator('.pcc-seal--pin')).toHaveText(['300K week']);
     await expect(body.locator('.pcc-seal--club300k .pcc-hex--nebula')).toHaveCount(1);
     await expect(body.locator('.pcc-seal--club200k')).toHaveCount(0);
     if (process.env.LB_SHOTS) await page.screenshot({ path: process.env.LB_SHOTS + '/card-300k.png' });
     await render(page, false, { alias: 'Ricin', rankTier: 'E', club100k: { repeatCount: 1, best: 299999 }, cardPins: null });
-    await expect(body.locator('.pcc-seal--pin')).toHaveText(['200K WEEK']);
+    await expect(body.locator('.pcc-seal--pin')).toHaveText(['200K week']);
     await page.evaluate(() => { localStorage.removeItem('hb_card_pins'); localStorage.setItem('hb_accolades_cache', JSON.stringify({ accolades: [{ type: 'step_100k_club', repeat_count: 3, best_value: 306326 }], fetched_at: Date.now() })); });
     await render(page, true);
-    await expect(body.locator('.pcc-seals--own .pcc-seal--pin')).toHaveText(['300K WEEK']);
+    await expect(body.locator('.pcc-seals--own .pcc-seal--pin')).toHaveText(['300K week']);
   });
 
   // W1286 — owner 2026-11-22: "There's 2 new pins that we've added that needs to go here" (the Wardrobe's Pins).
@@ -480,17 +493,17 @@ test.describe('W1259 — the 200K pin', () => {
       localStorage.removeItem('hb_card_pins_split_v1');
     });
     await render(page, true);
-    await expect(body.locator('.pcc-seals--own .pcc-seal--pin')).toHaveText(['300K WEEK']);   // moved once (shadows not earned here)
+    await expect(body.locator('.pcc-seals--own .pcc-seal--pin')).toHaveText(['300K week']);   // moved once (shadows not earned here)
     expect(await page.evaluate(() => JSON.parse(localStorage.getItem('hb_card_pins') || '[]'))).toEqual(['club300k', 'shadows']);
     // chosen afterwards, the 100K pin stays the 100K pin beside the 300K one
     await page.evaluate(() => localStorage.setItem('hb_card_pins', JSON.stringify(['club100k', 'club300k'])));
     await render(page, true);
-    await expect(body.locator('.pcc-seals--own .pcc-seal--pin')).toHaveText(['100K CLUB ×3', '300K WEEK']);
+    await expect(body.locator('.pcc-seals--own .pcc-seal--pin')).toHaveText(['100K club ×3', '300K week']);
     // a newer app's card shows each pin as chosen; an older app's 100K pin still turns into the best week
     await render(page, false, { alias: 'Killua', rankTier: 'E', club100k: { repeatCount: 3, best: 306326 }, cardPins: [{ id: 'club200k', v: 306326 }, { id: 'club100k', v: 3 }] });
-    await expect(body.locator('.pcc-seal--pin')).toHaveText(['200K WEEK', '100K CLUB ×3']);
+    await expect(body.locator('.pcc-seal--pin')).toHaveText(['200K week', '100K club ×3']);
     await render(page, false, { alias: 'Killua', rankTier: 'E', club100k: { repeatCount: 3, best: 306326 }, cardPins: [{ id: 'club100k', v: 3 }] });
-    await expect(body.locator('.pcc-seal--pin')).toHaveText(['300K WEEK']);
+    await expect(body.locator('.pcc-seal--pin')).toHaveText(['300K week']);
   });
 });
 

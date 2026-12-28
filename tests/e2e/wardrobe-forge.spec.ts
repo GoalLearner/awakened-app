@@ -156,9 +156,9 @@ test.describe('W1143 — Frames, Inks and Auras', () => {
     await expect(sheet(page)).toBeHidden();
     await page.evaluate((d) => (window as any).__pcRender(d, true), CARD);
     const body = page.locator('#pc-body');
-    await expect(body.locator('.pcc-seals--own .pcc-seal--pin')).toHaveText(['1 SHADOW']);
+    await expect(body.locator('.pcc-seals--own .pcc-seal--pin')).toHaveText(['1 shadow']);
     await page.evaluate((d) => (window as any).__pcRender(Object.assign({}, d, { alias: 'RenDIESEL', cardPins: [{ id: 'wgmvp', v: 2 }, { id: 'shadows', v: 11 }] }), false), CARD);
-    await expect(body.locator('.pcc-seal--pin')).toHaveText(['2× WORLDGATE MVP', '11 SHADOWS']);
+    await expect(body.locator('.pcc-seal--pin')).toHaveText(['2× Worldgate MVP', '11 shadows']);
     await expect(body.locator('.pcc-seals--own')).toHaveCount(0);
     await page.evaluate((d) => (window as any).__pcRender(d, true), CARD);
     await body.locator('.pcc-seals--own').click();
@@ -192,10 +192,10 @@ test.describe('W1143 — Frames, Inks and Auras', () => {
     await page.evaluate(() => document.getElementById('wd-overlay')!.click());
     await page.evaluate((d) => (window as any).__pcRender(d, true), CARD);
     const body = page.locator('#pc-body');
-    await expect(body.locator('.pcc-seals--own .pcc-seal--pin')).toHaveText(['REVERIE']);
+    await expect(body.locator('.pcc-seals--own .pcc-seal--pin')).toHaveText(['Reverie']);
     await expect(body.locator('.pcc-seal--mythics .pmy img')).toHaveAttribute('src', 'assets/badges/pin-mythics.webp');
     await expect.poll(() => body.locator('.pcc-seal--mythics .pmy img').evaluate((el) => (el as HTMLImageElement).complete && (el as HTMLImageElement).naturalWidth > 0)).toBe(true);
-    for (const [v, txt, off] of [[1, 'NIGHTFALL', 2], [4, 'VIGIL', 2], [5, '2 MYTHICS', 1], [7, 'ALL 3 MYTHICS', 0]] as [number, string, number][]) {
+    for (const [v, txt, off] of [[1, 'Nightfall', 2], [4, 'Vigil', 2], [5, '2 mythics', 1], [7, 'All 3 mythics', 0]] as [number, string, number][]) {
       await page.evaluate(([d, n]) => (window as any).__pcRender(Object.assign({}, d, { alias: 'RenDIESEL', cardPins: [{ id: 'mythics', v: n }] }), false), [CARD, v] as [typeof CARD, number]);
       await expect(body.locator('.pcc-seal--pin')).toHaveText([txt]);
       await expect(body.locator('.pcc-seal--mythics .pmy-off')).toHaveCount(off);
@@ -245,8 +245,8 @@ test.describe('W1143 — Frames, Inks and Auras', () => {
     await page.evaluate(() => document.getElementById('wd-overlay')!.click());
     const body = page.locator('#pc-body');
     for (const [pins, txt] of [
-      [[{ id: 'godslayer', v: 1 }, { id: 'everest', v: 6000 }], ['GOD SLAYER', 'EVEREST ×2']],
-      [[{ id: 'weekly1', v: 1 }, { id: 'anomalies', v: 9 }], ['WEEKLY #1', '9 ANOMALIES']],
+      [[{ id: 'godslayer', v: 1 }, { id: 'everest', v: 6000 }], ['God slayer', 'Everest ×2']],
+      [[{ id: 'weekly1', v: 1 }, { id: 'anomalies', v: 9 }], ['Weekly #1', '9 anomalies']],
     ] as [{ id: string; v: number }[], string[]][]) {
       await page.evaluate(([d, p]) => (window as any).__pcRender(Object.assign({}, d, { alias: 'RenDIESEL', cardPins: p }), false), [CARD, pins] as [typeof CARD, typeof pins]);
       await expect(body.locator('.pcc-seal--pin')).toHaveText(txt);
@@ -272,7 +272,7 @@ test.describe('W1143 — Frames, Inks and Auras', () => {
     await page.evaluate(() => document.getElementById('wd-overlay')!.click());
     const body = page.locator('#pc-body');
     await page.evaluate((d) => (window as any).__pcRender(Object.assign({}, d, { alias: 'RenDIESEL', cardPins: [{ id: 'day20k', v: 23512 }, { id: 'bestday', v: 23512 }] }), false), CARD);
-    await expect(body.locator('.pcc-seal--pin')).toHaveText(['20K DAY', '23,512 IN A DAY']);
+    await expect(body.locator('.pcc-seal--pin')).toHaveText(['20K day', '23,512 in a day']);
     await expect(body.locator('.pcc-seal--day20k .pcc-badge svg')).toHaveCount(1);
     await expect(body.locator('.pcc-seal--day20k b')).toHaveText('20K');
     if (SHOTS) await page.screenshot({ path: SHOTS + '/forge-13-day20k-card.png' });

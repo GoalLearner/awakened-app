@@ -285,3 +285,13 @@
 ~Reach C|Erreiche C
 ~100K Step Club, or Founder|100K-Club oder Gründer
 ~1 shadow|1 Schatten
+~Avg steps a day|Ø Schritte am Tag
+~100K club|100K-Club
+~100K club ×{0}|100K-Club ×{0}
+~200K week|200K-Woche
+~300K week|300K-Woche
+~20K day|20K-Tag
+~{0} anomalies|{0} Anomalien
+~{0} mythics|{0} mythische
+~Weekly #1 ×{0}|Nr. 1 der Woche ×{0}
+~Weekly #1|Nr. 1 der Woche

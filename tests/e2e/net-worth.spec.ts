@@ -76,15 +76,15 @@ test.describe('W1458 — NET WORTH on the hunter card', () => {
     await expect(page.locator('#pc-body .pcc-cell')).toHaveCount(4);
     await expect(page.locator('#pc-body')).not.toContainText('ULTRA-RARE');
     const own = await page.evaluate(() => (window as any).__netWorth.fmt((window as any).__netWorth.souls()));
-    await expect(cellValue(page, 'NET WORTH')).toHaveText(own);
+    await expect(cellValue(page, 'Net worth')).toHaveText(own);
     if (process.env.LB_SHOTS) await page.screenshot({ path: process.env.LB_SHOTS + '/net-worth-own.png' });
     await render(page, false, { netWorth: 1100000 });
-    await expect(cellValue(page, 'NET WORTH')).toHaveText('1.1M');
+    await expect(cellValue(page, 'Net worth')).toHaveText('1.1M');
     if (process.env.LB_SHOTS) await page.screenshot({ path: process.env.LB_SHOTS + '/net-worth-visitor.png' });
     await render(page, false, { netWorth: null });
-    await expect(cellValue(page, 'NET WORTH')).toHaveText('—');
+    await expect(cellValue(page, 'Net worth')).toHaveText('—');
     await render(page, false);
-    await expect(cellValue(page, 'NET WORTH')).toHaveText('—');
+    await expect(cellValue(page, 'Net worth')).toHaveText('—');
   });
 
   // W1473 — owner 2026-12-06: "they just need to know that it's from upgrades, items, souls, co-op. Just an explanation"
@@ -110,7 +110,7 @@ test.describe('W1458 — NET WORTH on the hunter card', () => {
   // W1459 — owner 2026-12-06: "Purple represents Million+ / Green represents 100K-999K / Yellow represent 0-99K"
   test('the figure wears the tier of money: purple a million and up, green 100K and up, yellow under', async ({ page }) => {
     await boot(page);
-    const v = cellValue(page, 'NET WORTH');
+    const v = cellValue(page, 'Net worth');
     const seen: Array<[string, string, string]> = [];
     for (const n of [1100000, 999600, 555000, 99950, 99949, 20000, 0]) {
       await render(page, false, { netWorth: n });

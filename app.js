@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.12';   // W1605: above build 814 (labelled 4.0.12) in TestFlight; 4.0.11 was never released
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.12-w1648';   // 4.0.11
+  const APP_BUILD_TAG = '4.0.12-w1649';   // 4.0.11
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -73369,10 +73369,11 @@
     // W1315 — the title in its chosen ink: the own card reads this phone's choice, a visitor's card the published one
     const tInk = titleName ? _titleInkAttrs(isOwn ? _titleInkLocal().id : (data.cardTitleInk || ''), tierColor) : { cls: '', style: '--tc:#8e8ca6' };
     const tBurn = !!titleName && _titleBurns(titleId, isOwn ? _titleInkLocal().id : (data.cardTitleInk || ''));   // W1348 — Dragon Slayer burns
+    const tLong = titleName && (window.AWLang ? window.AWLang.t(titleName) : titleName).length > 13 ? ' pcc-title--l' : '';   // W1649 — a long title ("Señor de la Guerra") takes two lines, never an ellipsis
     const tGem = '<i class="' + (titleName ? _titleGemCls(titleId).trim() : '') + '"></i>', tSpan = tBurn ? '<span class="ttl-fire">' : '<span>';
     const titleHtml = isOwn
-      ? '<button type="button" class="pcc-title pcc-title--pick' + (titleName ? '' : ' pcc-title--none') + tInk.cls + '" data-pctitle="1" style="' + tInk.style + '">' + tGem + tSpan + (titleName ? esc(titleName) : 'Choose a title') + '</span>' + _PCC_CHEV_SM + '</button>'
-      : (titleName ? '<div class="pcc-title' + tInk.cls + '" style="' + tInk.style + '">' + tGem + tSpan + esc(titleName) + '</span></div>' : '');
+      ? '<button type="button" class="pcc-title pcc-title--pick' + (titleName ? '' : ' pcc-title--none') + tInk.cls + tLong + '" data-pctitle="1" style="' + tInk.style + '">' + tGem + tSpan + (titleName ? esc(titleName) : 'Choose a title') + '</span>' + _PCC_CHEV_SM + '</button>'
+      : (titleName ? '<div class="pcc-title' + tInk.cls + tLong + '" style="' + tInk.style + '">' + tGem + tSpan + esc(titleName) + '</span></div>' : '');
     // W1458 — NET WORTH: the own card counts this phone's account now; another hunter's shows what they published, and a
     // hunter on an older build (nothing published yet) shows a dash.
     // W1459 — its colour is the tier of money (owner 2026-12-06: "Purple represents Million+ / Green represents 100K-999K /
@@ -73386,7 +73387,7 @@
     // W1473 — NET WORTH opens what it is made of (owner 2026-12-06: "they just need to know that it's from upgrades, items,
     // souls, co-op. Just an explanation"). The same four lines on every card; no one's figures are broken out.
     const nwCell = '<button type="button" class="pcc-cell pcc-cell--tap" data-pcnw="1" aria-expanded="false" aria-controls="pcc-nw-info">' +
-      '<span class="pcc-lbl">NET WORTH<svg class="pcc-i" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="5.25" fill="none" stroke="currentColor" stroke-width="1"/><path d="M6 5.2v3.6M6 3.4v.1" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></span>' +
+      '<span class="pcc-lbl">Net worth<svg class="pcc-i" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="5.25" fill="none" stroke="currentColor" stroke-width="1"/><path d="M6 5.2v3.6M6 3.4v.1" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></span>' +
       '<b class="pcc-v' + (netWorthCls ? ' ' + netWorthCls : '') + '">' + netWorthTxt + '</b></button>';
     const nwInfo = '<div class="pcc-nw-info" id="pcc-nw-info" hidden>' +
       '<p class="pcc-nw-head">Everything on the account, counted in souls</p>' +
@@ -73414,7 +73415,7 @@
         '<div class="pcc-scene" aria-hidden="true" style="--fxp:' + (((_cardBgById(_pcBg) || {}).fx || 50) / 100).toFixed(2) + '">' + (_pcArt ? _bgFxHtml(_pcBg, 'pc') : '') + '</div>' +   // W1573
         '<div class="pcc-plate" style="--pc-rank:' + rankColor + '">' + _wxAuraHtml(wAura, 1) +
           '<img class="pcc-art" src="' + esc(fullArt) + '" alt="" onerror="this.style.display=\'none\'">' +
-          '<span class="pcc-crest">' + esc(rankLetter) + '</span></div>' +
+          '<span class="pcc-crest" data-rank="' + esc(rankLetter) + '">' + esc(rankLetter) + '</span></div>' +
         '<div class="pcc-id">' +
           // W1229 — the crown rides the username (W969b took away only the badge-row crown)
           '<div class="pc-alias pcc-name' + nameCls + ink.cls + '"' + (ink.style ? ' style="' + ink.style + '"' : '') + '>' + esc(shownName) + _crownFor(data.alias) + '</div>' +
@@ -73424,9 +73425,9 @@
       '</div>' +
       _pcQuoteHtml(data, isOwn) +   // W1362
       '<div class="pcc-rec">' +
-        cell('POWER', num(data.power), 'gold') + cell('BOSS KILLS', num(data.bossesSlain)) +
-        cell('AVG STEPS / DAY', num(data.avgStepsPerDay)) + nwCell + nwInfo +   // W1458 — was ULTRA-RARE DROPS; W1473 — tap for what it counts
-        '<div class="pcc-floor"><div class="pcc-fl"><span class="pcc-lbl">BEST FLOOR</span><span class="pcc-fv"><b>' + floor + '</b> / ' + ascentFloorTop(floor) + '</span></div>' +
+        cell('Power', num(data.power), 'gold') + cell('Boss kills', num(data.bossesSlain)) +
+        cell('Avg steps a day', num(data.avgStepsPerDay)) + nwCell + nwInfo +   // W1458 — was ULTRA-RARE DROPS; W1473 — tap for what it counts
+        '<div class="pcc-floor"><div class="pcc-fl"><span class="pcc-lbl">Best floor</span><span class="pcc-fv"><b>' + floor + '</b> / ' + ascentFloorTop(floor) + '</span></div>' +
         '<div class="pcc-bar"><i style="width:' + Math.round(Math.min(1, floor / ascentFloorTop(floor)) * 100) + '%"></i></div></div>' +   // W1344
       '</div>' +
       '<div class="pcc-actions">' + act + '</div>';
@@ -73480,9 +73481,10 @@
   // a seal's line: the pin's own label, its count in bold ("<b>8</b> SHADOWS", "PRESTIGE <b>1</b>", "<b>100K</b> CLUB").
   // W1313 — the count, not any word with a digit: "WEEKLY #1 <b>×10</b>" (a name like "#1" stays plain).
   function _pccLine(label) {
-    const w = String(label || '').split(' ');
-    let done = false;
-    return w.map(function (x) { if (!done && /^×?\d[\d,.]*[KM+×]?$/.test(x)) { done = true; return '<b>' + esc(x) + '</b>'; } return esc(x); }).join(' ');
+    // W1649 — said whole in the phone's language first, then its count goes bold (a word split off its number reads wrong)
+    const s = window.AWLang ? window.AWLang.t(String(label || '')) : String(label || '');
+    const m = /^\d(?:[\d.,\u00a0\u202f ]*\d)?(?:[KM\u4e07\u00d7])?/.exec(s) || /\u00d7\d+$/.exec(s) || (/[#\u00b0]|\. /.test(s) ? null : /\d+$/.exec(s));
+    return m ? esc(s.slice(0, m.index)) + '<b>' + esc(m[0]) + '</b>' + esc(s.slice(m.index + m[0].length)) : esc(s);
   }
   // W1308 — the seals: the worn pins (resolved as the pins row did: W1158 defaults, W1259/W1286 club weeks), then the
   // boss-kill tier (W1303: the highest century crossed, nothing below 100). '' when there is nothing to show. The own
@@ -73500,12 +73502,12 @@
       const p = _pinById(id); if (!p) return;
       const v = Number(x.v) || 0, hx = _PCC_HEX[id], em = WX_PIN_EMBLEM[id];
       const ic = hx ? _pccHex(hx[0], hx[1]) : id === 'shadows' ? _PCC_HOOD : em ? em(v) : '<i class="pcc-dm"></i>';
-      rows.push('<li class="pcc-seal pcc-seal--pin pcc-seal--' + id + '"><span class="pcc-badge">' + ic + '</span><span class="pcc-stx">' + _pccLine(p.label(v)) + '</span></li>');
+      rows.push('<li class="pcc-seal pcc-seal--pin pcc-seal--' + id + '"><span class="pcc-badge">' + ic + '</span><span class="pcc-stx" data-own="">' + _pccLine(_pinWords(p.label(v))) + '</span></li>');
     });
     const tier = Math.floor((Number(kills) || 0) / 100) * 100;
     if (tier >= 100) {
       rows.push('<li class="pcc-seal pcc-seal--bk"><span class="pcc-badge"><img src="assets/badges/boss-kills-' + Math.min(10, tier / 100) + '.webp" alt="" draggable="false" decoding="async"></span>' +
-        '<span class="pcc-stx"><b>' + tier.toLocaleString('en-US') + '+</b> BOSS KILLS</span></li>');
+        '<span class="pcc-stx"><b>' + tier.toLocaleString('en-US') + '+</b> boss kills</span></li>');
     }
     if (!rows.length) return '';
     return '<ul class="pcc-seals' + (own ? ' pcc-seals--own' : '') + '"' + (own ? ' data-pcpins="1"' : '') + '>' + rows.join('') + '</ul>';
@@ -73991,6 +73993,11 @@
       (opts && opts.rm ? '<i class="rmx" aria-hidden="true"></i>' : '') +
       '</span>';
   }
+  // W1647, W1649 — a pin's caps read as words, in the Wardrobe and on the card ("16,250 in a day", "God slayer ×2")
+  function _pinWords(l) {
+    const w = String(l || '').toLowerCase().replace(/(\d)k\b/g, '$1K').replace(/\bmvp\b/, 'MVP').replace(/\bworldgate\b/, 'Worldgate');
+    return w.charAt(0).toUpperCase() + w.slice(1);
+  }
   function _pinHtml(id, v, opts) {
     const p = _pinById(id); if (!p) return '';
     if (id === 'club300k') return _pin300kHtml(opts);   // W1286 — their own pins now
@@ -74447,12 +74454,7 @@
       if (it.k === 'rank') return 'Reach ' + it.goal;
       return it.req || it.cond;
     };
-    // W1647 — the pins' caps read as words in the Wardrobe (the card keeps its own until its turn)
-    const pinH = function (id, v, o) {
-      return _pinHtml(id, v, o).replace(/(<span class="lbl">)([^<]*)/, function (_, t, l) {
-        const w = l.toLowerCase().replace(/(\d)k\b/g, '$1K').replace(/\bmvp\b/, 'MVP').replace(/\bworldgate\b/, 'Worldgate'); return t + w.charAt(0).toUpperCase() + w.slice(1);
-      });
-    };
+    const pinH = function (id, v, o) { return _pinHtml(id, v, o).replace(/(<span class="lbl">)([^<]*)/, function (_, t, l) { return t + _pinWords(l); }); };
     const slPrev = function (slot, it, big) {
       if (slot === 'ink') { const ik = _wxInk(it.id); return '<span class="wx-ink-prev' + ik.cls + '"' + (ik.style ? ' style="' + ik.style + '"' : '') + '>' + esc(me.name) + '</span>'; }
       if (slot === 'pin') return '<span class="wx-pin-prev' + (big ? ' big' : '') + '">' + pinH(it.id, it.preview ? it.preview(_pinValue(it, st)) : Math.max(_pinValue(it, st), Number(it.goal) || 0), {}) + '</span>';   // W1156 — the pin itself, with this hunter's number; W1159 — a locked pin previews its goal ("PRESTIGE 1", not "PRESTIGE 0")
@@ -75746,7 +75748,9 @@
         _openProfileCard(alias, row.getAttribute('data-profile-sim') === '1' ? { _sim: true } : null);
       });
     });
-    // W374 — the ✕ is gone; the profile sheet dismisses by swipe-down + backdrop tap.
+    // W1649 — the X is back (his mockup, 12/27): the card closes by it, by a swipe down and by a tap beside it.
+    const pcX = document.getElementById('pc-x');
+    if (pcX && pcX.getAttribute('data-wired') !== '1') { pcX.setAttribute('data-wired', '1'); pcX.addEventListener('click', function () { try { _audCue('ui_tap'); } catch (_) {} _closeProfileCard(); }); }
     const pcOverlay = document.getElementById('pc-overlay');
     if (pcOverlay && pcOverlay.getAttribute('data-wired') !== '1') { pcOverlay.setAttribute('data-wired', '1'); pcOverlay.addEventListener('click', _closeProfileCard); }
     const pcSheetEl = document.getElementById('pc-sheet');
