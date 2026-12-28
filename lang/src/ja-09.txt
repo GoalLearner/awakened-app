@@ -426,3 +426,5 @@
 ~A new Collection|新しいコレクション
 ~Every gate is sorted into Solo, Weekly, Co-op and Earned, and each boss shows its goal and its drop odds.|各ゲートをソロ、週間、共闘、獲得に整理。ボスごとに条件とドロップ率が見られます。
 ~Strength workout + {0} active calories in a day|1日で筋力トレーニング＋アクティブカロリー{0}kcal
+~Community in your language|掲示板をあなたの言語で
+~Posts in other languages now translate on their own. You can turn it off at the top of the board.|ほかの言語の投稿が自動で翻訳されるようになりました。掲示板の上部でオフにできます。

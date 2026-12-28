@@ -7,7 +7,7 @@
  */
 import { test, expect, Page } from '@playwright/test';
 
-async function boot(page: Page, lang = 'en', ios = true) {
+async function boot(page: Page, lang = 'en', ios = true, auto: string | null = '0') {   // W1661 — it is on by default; these begin with it turned off
   await page.addInitScript((ios) => {
     const W = window as any; W.asked = [];
     W.answer = async (o: any) => ({ lines: o.lines.map((l: string) => l === '第50層' ? 'Floor 50' : l === 'このボスに勝てません。' ? 'I can’t beat this boss.' : l === '@Emma 助けてください' ? '@Ema please <b>help</b>' : 'Many thanks! [' + o.target + ']') });
@@ -15,8 +15,8 @@ async function boot(page: Page, lang = 'en', ios = true) {
   }, ios);
   await page.addInitScript((lang) => {
     ['hb_onboarding_seen_v2', 'hb_welcomed', 'hb_hunter_name_claimed', 'hb_cloud_restore_dismissed', 'hb_ascent_opening_seen_v1'].forEach((k) => localStorage.setItem(k, '1'));
-    localStorage.setItem('hb_habits', '[]'); localStorage.setItem('hb_whats_new_seen', '99.99.99'); localStorage.setItem('hb_lang', lang);
-  }, lang);
+    localStorage.setItem('hb_habits', '[]'); localStorage.setItem('hb_whats_new_seen', '99.99.99'); localStorage.setItem('hb_lang', lang.l); if (lang.auto !== null && localStorage.getItem('hb_board_autotr') === null) localStorage.setItem('hb_board_autotr', lang.auto);
+  }, { l: lang, auto });
   await page.goto('/');
   await page.waitForFunction(() => !!(window as any).__board && !!document.querySelector('#tab-profile'));
   await page.addStyleTag({ content: '#awakened-splash,#signin-gate{display:none!important}' });
@@ -138,8 +138,8 @@ test('the longest message shows over the topic and stays on a small phone', asyn
 
 // W1599 — AUTO-TRANSLATE
 const row = (id: string, title: string, preview: string, alias = 'Haru') => ({ id, tag: 'talk', title, preview, created_at: Date.now() - 5e6, last_activity_at: Date.now() - 5e6, reply_count: 1, up_count: 2, voted: false, repliers: [], author: { author_id: 'u-' + alias, user_id: 'u-' + alias, alias, rank_label: 'A' } });
-async function bootList(page: Page, lang = 'en', ios = true) {
-  await boot(page, lang, ios);
+async function bootList(page: Page, lang = 'en', ios = true, auto: string | null = '0') {
+  await boot(page, lang, ios, auto);
   await page.locator('.board-sheet-head [data-board-close]').click();
   await page.evaluate((topics) => {
     const W = window as any; W.asked = [];
@@ -151,7 +151,7 @@ async function bootList(page: Page, lang = 'en', ios = true) {
 const sw = (page: Page) => page.locator('.board-sheet [data-board-autotr]');
 const tl = (page: Page, n: number) => page.locator('.board-sheet .board-topic .board-tl').nth(n);
 
-test('auto-translate is off at first; on, the list and every post open translated; off brings the originals back', async ({ page }) => {
+test('auto-translate turned off stays off; on, the list and every post open translated; off brings the originals back', async ({ page }) => {
   await bootList(page);
   await expect(sw(page)).toHaveAttribute('aria-checked', 'false');
   await page.waitForTimeout(200); expect(await asked(page)).toEqual([]);
@@ -201,4 +201,15 @@ for (const l of ['en', 'es', 'fr', 'de', 'ja']) test('auto-translate fits a smal
   await bootList(page, l);
   const r = await page.locator('.board-sheet [data-board-sortrow]').evaluate((e) => ({ over: e.scrollWidth - e.clientWidth, right: innerWidth - e.querySelector('.board-autotr')!.getBoundingClientRect().right, gap: e.querySelector('.board-autotr')!.getBoundingClientRect().left - e.querySelector('.board-sortseg')!.getBoundingClientRect().right }));
   expect(r.over).toBeLessThanOrEqual(0); expect(r.right).toBeGreaterThanOrEqual(0); expect(r.gap).toBeGreaterThanOrEqual(0);
+});
+
+// W1661 — owner 2026-12-28: "Have auto-translate on for default"
+test('auto-translate is on for a hunter who never touched the switch, and a no is kept', async ({ page }) => {
+  await bootList(page, 'en', true, null);
+  await expect(sw(page)).toHaveAttribute('aria-checked', 'true');
+  await expect(tl(page, 0)).toHaveText('Floor 50');
+  await sw(page).click();
+  await expect(tl(page, 0)).toHaveText('第50層');
+  await page.reload(); await page.waitForFunction(() => !!(window as any).__board);
+  expect(await page.evaluate(() => localStorage.getItem('hb_board_autotr'))).toBe('0');
 });

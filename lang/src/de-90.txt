@@ -456,3 +456,5 @@
 ~A new Collection|Eine neue Sammlung
 ~Every gate is sorted into Solo, Weekly, Co-op and Earned, and each boss shows its goal and its drop odds.|Jedes Tor ist in Solo, Wöchentlich, Koop und Verdient sortiert, und jeder Boss zeigt sein Ziel und seine Beutechancen.
 ~Strength workout + {0} active calories in a day|Krafttraining + {0} aktive Kalorien an einem Tag
+~Community in your language|Die Community in deiner Sprache
+~Posts in other languages now translate on their own. You can turn it off at the top of the board.|Beiträge in anderen Sprachen werden jetzt von selbst übersetzt. Oben im Forum kannst du das ausschalten.

@@ -34338,14 +34338,10 @@ button.pc-shard { cursor: pointer; font: inherit; -webkit-appearance: none; appe
 .ob4-root a:hover{color:var(--ob4-gold2)}
 .ob4-seam{position:absolute;top:calc(var(--ob4-st) + 6px);left:28px;right:28px;height:14px;z-index:40;pointer-events:none;opacity:0;transition:opacity .4s,right .3s}
 .ob4-root.ob4-chrome .ob4-seam{opacity:1}
-.ob4-root.ob4-canskip .ob4-seam{right:92px}
 .ob4-seam-track{position:absolute;left:0;right:0;top:6px;height:1px;background:rgba(255,255,255,.16)}
 .ob4-seam-n{position:absolute;top:4px;width:1px;height:5px;background:rgba(255,255,255,.28)}
 .ob4-seam-fill{position:absolute;left:0;top:6px;height:1px;width:0;background:linear-gradient(90deg,rgba(245,184,66,.35),var(--ob4-gold));box-shadow:0 0 8px rgba(245,184,66,.9);transition:width .7s var(--ob4-settle)}
 .ob4-seam-fill::after{content:'';position:absolute;right:-3px;top:-3px;width:7px;height:7px;border-radius:50%;background:var(--ob4-gold2);box-shadow:0 0 10px 2px rgba(245,184,66,.9)}
-.ob4-skip{position:absolute;top:calc(var(--ob4-st) - 1px);right:22px;z-index:41;height:28px;min-width:44px;padding:0 12px;border:0;background:rgba(7,7,26,.5);border-radius:14px;color:var(--ob4-ink2);font:600 .8125rem/1 var(--ob4-hud);letter-spacing:.04em;text-transform:uppercase;cursor:pointer;opacity:0;pointer-events:none;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
-/* visibility, not just opacity: a faded Skip is still in the tab order and still read by VoiceOver (beside the witness's one Health button, 5.1.1(iv)) */
-.ob4-root.ob4-canskip .ob4-skip{opacity:1;pointer-events:auto;visibility:visible;transition:opacity .3s}
 .ob4-stage{position:absolute;inset:0;z-index:1}
 .ob4-s{position:absolute;inset:0;display:none;flex-direction:column;gap:12px;padding:calc(var(--ob4-st) + 38px) 24px calc(var(--ob4-sb) + 4px);opacity:0}
 .ob4-s.is-on{display:flex;opacity:1;animation:ob4-in .45s var(--ob4-settle) both;z-index:1}
@@ -34372,7 +34368,6 @@ button.pc-shard { cursor: pointer; font: inherit; -webkit-appearance: none; appe
 .ob4-btn:active{transform:scale(.98);filter:brightness(1.08)}
 .ob4-btn.ob4-ghost{background:rgba(255,255,255,.08);color:var(--ob4-ink);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
 .ob4-btn.is-off{opacity:.3;pointer-events:none}
-.ob4-quiet{background:none;border:0;color:var(--ob4-ink2);font:600 .8125rem/1 var(--ob4-hud);letter-spacing:.04em;text-transform:uppercase;padding:12px;cursor:pointer;min-height:44px}
 .ob4-foot{flex:none;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:10px;margin-top:auto}
 .ob4-grow{flex:1 1 0;min-height:0}
 .ob4-s-gate{background:#000}
@@ -34431,7 +34426,6 @@ button.pc-shard { cursor: pointer; font: inherit; -webkit-appearance: none; appe
 @keyframes ob4-strike{from{opacity:0;transform:scale(1.6);filter:brightness(3)}to{opacity:1;transform:none;filter:none}}
 .ob4-rm .ob4-lic-name .ob4-ch{animation:ob4-fade .15s ease both}
 .ob4-lic-name .ob4-ph{color:var(--ob4-ink3);font-family:var(--ob4-body);font-weight:400;font-size:1rem;font-style:italic;text-transform:none;letter-spacing:0}
-.ob4-caret{display:inline-block;width:2px;height:1em;background:var(--ob4-gold);margin-left:3px;animation:ob4-blink 1s steps(1) infinite}
 @keyframes ob4-blink{50%{opacity:0}}
 .ob4-lic-row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font:600 .75rem/1.2 var(--ob4-hud);letter-spacing:.05em;text-transform:uppercase;color:var(--ob4-ink2)}
 .ob4-lic-row .ob4-lic-look{color:var(--ob4-gold)}
@@ -34755,7 +34749,6 @@ button.pc-shard { cursor: pointer; font: inherit; -webkit-appearance: none; appe
 .ob4-s-source .ob4-foot{transition:opacity .3s}
 .ob4-s-source.is-kb .ob4-grow{display:none}
 .ob4-s-source.is-kb .ob4-foot{margin-top:0;padding-top:4px}
-.ob4-s-source.is-kb .ob4-src-skip,.ob4-s-source.has-sel .ob4-src-skip{display:none}
 /* the answer lights: gold frame, a flash of gold ink, the seal lands */
 .ob4-src-seal{position:absolute;right:13px;top:13px;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--ob4-gold);box-shadow:inset 0 0 0 1.5px var(--ob4-night),inset 0 0 0 2.5px rgba(245,184,66,.5);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transform:rotate(-12deg)}
 .ob4-src-seal svg{width:14px;height:14px;display:block}
@@ -42656,12 +42649,11 @@ html.v4 .ob4-s:not(.ob4-full){padding-left:16px;padding-right:16px}
 html.v4 .ob4-bg{position:absolute;inset:0;z-index:-1;overflow:hidden}
 html.v4 .ob4-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block}
 html.v4 .ob4-bg::after{content:"";position:absolute;inset:0;background:var(--v,none)}
-/* the seam (the progress bar) and Skip */
-html.v4 .ob4-seam{left:20px;right:20px}html.v4 .ob4-root.ob4-canskip .ob4-seam{right:92px}html.v4 .ob4-root.ob4-canskip:lang(de) .ob4-seam{right:138px}html.v4 .ob4-root.ob4-canskip:lang(ja) .ob4-seam{right:112px}
+/* the seam (the progress bar) */
+html.v4 .ob4-seam{left:20px;right:62px}
 html.v4 .ob4-seam-track{height:3px;top:5px;background:#05070b;box-shadow:0 0 0 1px #8d7a55aa}html.v4 .ob4-seam-n{display:none}
 html.v4 .ob4-seam-fill{height:3px;top:5px;background:linear-gradient(90deg,#b98327,#efc65f);box-shadow:none}
 html.v4 .ob4-seam-fill::after{width:11px;height:11px;top:-4px;right:-5px;border-radius:2px;transform:rotate(45deg);background:#ffe0a0;box-shadow:0 0 0 1px #7a5213,0 0 9px #efbe5c}
-html.v4 .ob4-skip{background:none;border-radius:0;font:700 17px/28px var(--fg-s);letter-spacing:0;text-transform:none;color:var(--fg-ink);text-shadow:0 1px 4px #000}
 /* type and buttons */
 html.v4 .ob4-root :is(.ob4-kicker,.ob4-prompt,.ob4-hp-txt,.ob4-reveal-unit,.ob4-ammo,.ob4-floor-of,.ob4-hall){font:600 17px/22px var(--fg-s);letter-spacing:0;text-transform:none;color:var(--fg-ink);text-shadow:0 1px 5px #000}
 html.v4 .ob4-title{font:700 25px/31px var(--fg-c);color:var(--fg-ink);text-align:center;text-shadow:0 2px 8px #000}
@@ -42672,7 +42664,6 @@ html.v4 .ob4-err{font:600 16px/20px var(--fg-s)}html.v4 .ob4-err:empty{display:n
 html.v4 .ob4-btn,html.v4 .ob4-btn.ob4-ghost{height:54px;border:1px solid #ffe9a6;border-radius:6px;background:linear-gradient(#efc65f,#b98327);box-shadow:inset 0 0 0 1px #7a5213,0 3px 8px #0009;font:700 20px/1.2 var(--fg-s);letter-spacing:0;text-transform:none;color:#231603;transition:opacity .3s}
 html.v4 .ob4-btn:active{transform:none;filter:none;background:linear-gradient(#ffda7c,#cf9533)}
 html.v4 .ob4-btn.is-off{opacity:.45}
-html.v4 .ob4-quiet{font:600 17px/22px var(--fg-s);letter-spacing:0;text-transform:none;color:var(--fg-quiet)}
 html.v4 .ob4-foot{gap:2px}
 /* the Gate: one painting, dark but for the rune until it is tapped; then it lights and slides up so the hunter stands clear of the words */
 html.v4 .ob4-gate-art,html.v4 .ob4-gate-lit{position:absolute;inset:auto;top:0;left:50%;width:calc(var(--gih)*.47475);max-width:none;height:var(--gih);margin-left:calc(var(--gih)*-.237375);object-fit:fill;transform:translateY(calc(var(--gy)*-100%))}
@@ -43053,3 +43044,11 @@ html.v4 .cl-boss{display:grid;grid-template-columns:58px minmax(0,1fr);column-ga
 .cl-it.cl-mystery .cl-art-img.cl-on{opacity:.42;filter:grayscale(.6)}
 .cl-n{position:absolute;right:0;bottom:0;padding:0 4px;font:700 12.5px/16px var(--fg-s);color:#fff;background:rgba(5,8,12,.82)}
 .cl-bjack{grid-column:1/-1;margin-top:9px;font:500 13.5px/18px var(--fg-s);color:var(--fg-quiet)}
+
+/* W1661 — onboarding: the caret waits in the Username field; no Skip; the music note at the top right */
+.ob4-mus{position:absolute;top:calc(var(--ob4-st) - 9px);right:8px;z-index:41;width:44px;height:44px;padding:0;border:0;background:none;color:var(--fg-gold,#f5b842);display:grid;place-items:center;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .3s}
+.ob4-mus svg{width:20px;height:20px;filter:drop-shadow(0 1px 3px #000)}.ob4-mus .slash{display:none}.ob4-mus.off{color:var(--fg-tan,#a99f86)}.ob4-mus.off .slash{display:block}
+.ob4-root.ob4-chrome .ob4-mus{opacity:1;visibility:visible}.ob4-root.is-leaving .ob4-mus{opacity:0;visibility:hidden}
+.ob4-s-name .ob4-field{position:relative}.ob4-s-name .ob4-lic-name{cursor:text}
+.ob4-s-name .ob4-field.is-wait:not(:focus-within)::before{content:"";position:absolute;left:3px;top:50%;width:2px;height:24px;margin-top:-12px;background:var(--ob4-gold);animation:ob4-blink 1s steps(1) infinite;pointer-events:none}
+.ob4-s-name .ob4-field.is-wait:not(:focus-within) input{padding-left:6px}

@@ -451,3 +451,5 @@
 ~A new Collection|Une nouvelle Collection
 ~Every gate is sorted into Solo, Weekly, Co-op and Earned, and each boss shows its goal and its drop odds.|Chaque portail est trié en Solo, Semaine, Coop et Gagnés, et chaque boss affiche son objectif et ses chances de butin.
 ~Strength workout + {0} active calories in a day|Séance de musculation + {0} calories actives en un jour
+~Community in your language|La communauté dans votre langue
+~Posts in other languages now translate on their own. You can turn it off at the top of the board.|Les messages dans d’autres langues se traduisent maintenant tout seuls. Vous pouvez désactiver cela en haut du forum.

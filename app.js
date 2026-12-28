@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.13';   // 4.0.12 (build 827) went to review 2026-12-27
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.13-w1660';   // 4.0.11
+  const APP_BUILD_TAG = '4.0.13-w1661';   // 4.0.11
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -40203,6 +40203,7 @@
         { emoji: '', title: 'A new beginning', description: "The first screens of the game are redrawn, from the Gate to the Tower." },
         { emoji: '', title: 'A new Collection', description: "Every gate is sorted into Solo, Weekly, Co-op and Earned, and each boss shows its goal and its drop odds." },
         { emoji: '', title: 'New S-Rank drops', description: "How you beat an S-Rank boss now decides what it drops: one set for power, one for walking, one for sleep." },   // W1659
+        { emoji: '', title: 'Community in your language', description: "Posts in other languages now translate on their own. You can turn it off at the top of the board." },   // W1661
       ],
     },
     '4.0.12': {
@@ -68196,12 +68197,13 @@
     return run;
   }
   // ── W1599 — AUTO-TRANSLATE (owner 2026-12-24: "It doesn't have an auto translate button for their language set?") ──
-  // One switch beside the sort, off until the hunter turns it on (the first translation can bring up Apple's download sheet).
+  // One switch beside the sort, ON from the start (W1661, owner 2026-12-28: "Have auto-translate on for default"); a hunter who
+  // turned it off, or said no to Apple's download sheet, keeps it off.
   // On: every post in another language opens in the app's language, the list's titles too, one after the other from the top;
   // SHOW ORIGINAL still works on each. Only what is on screen is asked for. Saying no to the download turns it off.
   const BOARD_AUTO_KEY = 'hb_board_autotr';
   let _boardAutoBusy = false; const _boardAutoSkip = {};   // key → the words that could not be translated
-  function _boardAutoOn() { try { return _boardTrOn && localStorage.getItem(BOARD_AUTO_KEY) === '1'; } catch (_) { return false; } }
+  function _boardAutoOn() { try { return _boardTrOn && localStorage.getItem(BOARD_AUTO_KEY) !== '0'; } catch (_) { return false; } }
   function _boardAutoHtml() {
     return _boardTrOn ? '<button type="button" class="board-autotr" role="switch" data-board-autotr aria-checked="' + _boardAutoOn() + '">Auto-translate<i></i></button>' : '';
   }
@@ -85664,7 +85666,7 @@
     let notches = '';
     for (let i = 1; i <= 9; i++) notches += '<i class="ob4-seam-n" style="left:' + (i * 10) + '%"></i>';
     const root = el('<div class="ob4-root"><div class="ob4-seam" aria-hidden="true"><div class="ob4-seam-track"></div>' + notches +
-      '<div class="ob4-seam-fill"></div></div><button class="ob4-skip" type="button" disabled>Skip</button><div class="ob4-stage"></div></div>');
+      '<div class="ob4-seam-fill"></div></div><button class="ob4-mus" type="button" aria-label="Music"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 12.2V3.4l7-1.6v8.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="4.2" cy="12.3" r="2" fill="currentColor"/><circle cx="11.2" cy="10.6" r="2" fill="currentColor"/><path class="slash" d="M1.6 1.6l12.8 12.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><div class="ob4-stage"></div></div>');
     host.innerHTML = '';
     host.appendChild(root);
     const stage = root.querySelector('.ob4-stage');
@@ -85692,24 +85694,128 @@
       pass:   [['triangle', 520, 780, 0.04, 0.01, 0.12]],
       arrive: [['sine', 60, 30, 0.18, 0.02, 0.8], ['noise', 400, 0.5, 0.1, 0.02, 0.5]],
       flip:   [['triangle', 700, 420, 0.04, 0.006, 0.1]],
+      tap:    [['triangle', 620, 480, 0.03, 0.003, 0.05]],
+      step:   [['noise', 700, 0.6, 0.035, 0.09, 0.32]],
+      relic:  [['triangle', 700, 420, 0.04, 0.006, 0.1], ['sine', 990, 1480, 0.05, 0.02, 0.4, 0.05]],
+      count:  [['sine', 660, 0, 0.07, 0.02, 0.4], ['sine', 990, 0, 0.06, 0.02, 0.5, 0.08]],
+      match:  [['sine', 440, 660, 0.08, 0.04, 0.5]],
+      wolf:   [['sine', 70, 45, 0.16, 0.08, 0.9], ['noise', 260, 0.7, 0.08, 0.1, 0.7]],
       open:   [['sine', 330, 660, 0.11, 0.08, 0.6], ['triangle', 220, 440, 0.05, 0.08, 0.55, 0.05], ['noise', 2400, 0.6, 0.05, 0.1, 0.7, 0.15]],
     };
+    const BIG = { crack: 1, hit: 0.8, burst: 3, arrive: 2, open: 2, count: 0.8, match: 0.8, relic: 0.6 };   // seconds the song steps back
     const note = (s) => { ctx.fxLog.push(s); if (ctx.fxLog.length > 60) ctx.fxLog.shift(); };
     // One shared context. iOS only lets sound start from a touch, and the first
     // sound here (the crack) fires while the finger is still down, so every touch
     // inside the flow wakes it.
-    const audio = () => {
+    const wake = () => {
       try {
         const Ctx = window.AudioContext || window.webkitAudioContext;
-        if (!Ctx || localStorage.getItem('hb_sound') === 'off') return null;
+        if (!Ctx) return null;
         if (!window.__cinSfxCtx) window.__cinSfxCtx = new Ctx();
         const c = window.__cinSfxCtx;
-        if (c.state === 'suspended') { const p = c.resume(); if (p && p.catch) p.catch(() => {}); }
+        if (c.state !== 'running' && c.state !== 'closed') { const p = c.resume(); if (p && p.catch) p.catch(() => {}); }   // 'interrupted' too (W1488)
         return c;
       } catch (_) { return null; }
     };
-    root.addEventListener('pointerdown', audio, true);
-    root.addEventListener('pointerup', audio, true);
+    const saved = (k, d) => { try { const v = localStorage.getItem(k); return v === null ? d : v; } catch (_) { return d; } };
+    const vol = (k, d) => { const v = parseFloat(saved(k, d)); return isFinite(v) ? clamp(v, 0, 1) : d; };
+    const sndOn = () => saved('hb_sound', 'on') !== 'off', musOn = () => saved('hb_music', 'on') === 'on';
+    const audio = () => (sndOn() ? wake() : null);
+
+    // W1661 — the opening has a score (owner 2026-12-28: "Onboarding should have more sounds/short music"). It borrows the
+    // game's own songs and recorded sounds, so the app is no bigger: the Hall's song from the mark on, a boss theme while the
+    // Steel Wolf stands, the tower's song at the tower. Music off (Settings, or the note at the top right) keeps it quiet.
+    // Songs are decoded when their screen is near and dropped after (~23 MB each); all of it goes when the Gate opens.
+    try { if (window.__obMusEnd) window.__obMusEnd(0); } catch (_) {}   // a replay opened over a replay
+    const SONG = { name: 'hall_loop', witness: 'hall_loop', reveal: 'hall_loop', board: 'hall_loop', hunt: 'hall_loop', ascent: 'tower_loop_1', source: 'tower_loop_1' };
+    const TRIM = { hall_loop: 1.2, tower_loop_1: 1, boss_loop_10: 0.9 };
+    // the recorded sound a moment has: [file, gain]; until it has loaded, the short effect above plays
+    const REC = {
+      crack: ['sfx_seal_break', 0.8], stamp: ['sfx_stamp', 0.8], seal: ['sfx_stat_up', 0.55], hit: ['sfx_hit_crit', 0.9], burst: ['boss_victory_sting', 0.9],
+      arrive: ['sfx_boss_intro', 0.75], open: ['sfx_rank_up', 0.85], relic: ['sfx_rare_drop', 0.6], count: ['sfx_achievement', 1], match: ['sfx_hall_greeting', 0.5], wolf: ['sfx_phase_shift', 0.5],
+    };
+    const bufs = {}, mus = { want: null, slot: null, src: null, g: null, bus: null, over: false };
+    ctx.mus = mus;
+    const load = (slot) => {
+      if (bufs[slot]) return bufs[slot].p;
+      const c = wake(), b = bufs[slot] = { buf: null };
+      const get = (ext) => fetch('assets/audio/' + slot + '.' + ext).then((r) => {
+        if (!r.ok && r.status !== 0) throw new Error('fetch ' + r.status);   // W247 — the iPhone answers a bundled file with status 0
+        return r.arrayBuffer();
+      }).then((ab) => new Promise((ok, no) => c.decodeAudioData(ab, ok, no)));
+      b.p = !c ? Promise.resolve(null) : get('m4a').catch(() => get('mp3')).then((buf) => { b.buf = buf; return buf; }, () => { if (bufs[slot] === b) delete bufs[slot]; return null; });
+      return b.p;
+    };
+    const session = (t) => { try { const n = navigator.audioSession; if (n && n.type !== t) n.type = t; } catch (_) {} };   // W1561 — heard on Silent while a song plays
+    const fadeOut = (sec) => {
+      const c = window.__cinSfxCtx, src = mus.src, g = mus.g, slot = mus.slot;
+      mus.src = mus.g = mus.slot = null;
+      if (!c || !src) return;
+      try { g.gain.cancelScheduledValues(c.currentTime); g.gain.setValueAtTime(g.gain.value, c.currentTime); g.gain.linearRampToValueAtTime(0.0001, c.currentTime + sec); } catch (_) {}
+      setTimeout(() => {
+        try { src.stop(); src.disconnect(); g.disconnect(); src.buffer = null; } catch (_) {}
+        if (slot !== 'hall_loop' && slot !== mus.slot && slot !== mus.want) delete bufs[slot];
+      }, sec * 1000 + 60);
+    };
+    mus.play = (slot) => {
+      if (mus.over) return;
+      mus.want = slot;
+      if (!slot) { fadeOut(0.7); return; }
+      if (!musOn() || mus.slot === slot) return;
+      load(slot).then((buf) => {
+        const c = window.__cinSfxCtx;
+        if (!buf || !c || mus.over || mus.want !== slot || mus.slot === slot || !musOn()) return;
+        try {
+          fadeOut(1.1);
+          if (!mus.bus) { mus.bus = c.createGain(); mus.bus.connect(c.destination); mus.bus.gain.value = 1; }
+          const src = c.createBufferSource(), g = c.createGain(), top = vol('hb_music_vol', 0.25) * (TRIM[slot] || 1);
+          src.buffer = buf; src.loop = true;
+          g.gain.setValueAtTime(0.0001, c.currentTime);
+          g.gain.linearRampToValueAtTime(Math.max(0.0001, top), c.currentTime + 1.2);
+          src.connect(g); g.connect(mus.bus);
+          session('playback');
+          src.start();
+          mus.src = src; mus.g = g; mus.slot = slot;
+        } catch (_) {}
+      });
+    };
+    mus.near = (slot) => { if (!mus.over && musOn()) load(slot); };   // the next screen's song, ready before it opens
+    // a big moment pushes the song down and lets it back up
+    const duck = (sec) => {
+      const c = window.__cinSfxCtx;
+      if (!c || !mus.bus) return;
+      try { const g = mus.bus.gain, t = c.currentTime; g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(0.35, t + 0.08); g.setValueAtTime(0.35, t + sec); g.linearRampToValueAtTime(1, t + sec + 1); } catch (_) {}
+    };
+    const musBtn = root.querySelector('.ob4-mus');
+    const paintMus = () => { musBtn.classList.toggle('off', !musOn()); musBtn.setAttribute('aria-pressed', String(musOn())); };
+    paintMus();
+    musBtn.addEventListener('click', () => {
+      try { localStorage.setItem('hb_music', musOn() ? 'off' : 'on'); } catch (_) {}
+      paintMus();
+      if (musOn()) mus.play(mus.want); else { fadeOut(0.25); setTimeout(() => { if (!mus.src && !mus.over) session('ambient'); }, 400); }
+    });
+    // Leaving the app silences it; coming back brings it on again (or the next touch does).
+    const away = () => { const c = window.__cinSfxCtx; if (!c || !mus.src) return; try { if (document.hidden) c.suspend(); else c.resume(); } catch (_) {} };
+    document.addEventListener('visibilitychange', away);
+    mus.end = (sec) => {
+      if (mus.over) return;
+      mus.over = true; mus.want = null;
+      document.removeEventListener('visibilitychange', away);
+      if (window.__obMusEnd === mus.end) window.__obMusEnd = null;
+      fadeOut(sec);
+      setTimeout(() => { if (!window.__obMusEnd) session('ambient'); Object.keys(bufs).forEach((k) => delete bufs[k]); }, sec * 1000 + 2500);
+    };
+    window.__obMusEnd = mus.end;
+    let warmed = false;
+    const warm = () => { if (warmed || !audio()) return; warmed = true; Object.keys(REC).forEach((k) => load(REC[k][0])); };
+    const touch = () => { if (sndOn() || musOn()) wake(); warm(); };
+    root.addEventListener('pointerdown', touch, true);
+    root.addEventListener('pointerup', touch, true);
+    // every button answers a touch; the ones below have a sound of their own
+    root.addEventListener('click', (ev) => {
+      const b = ev.target && ev.target.closest && ev.target.closest('button');
+      if (b && !b.disabled && !b.matches('.is-off,.ob4-mark,.ob4-look,.ob4-relic,.ob4-hold')) ctx.fx.snd('tap');
+    }, true);
     ctx.fx = {
       hap: (kind) => {
         const k = String(kind || 'light').toUpperCase();
@@ -85727,6 +85833,14 @@
           if (!spec) return;
           const c = audio();
           if (!c) return;
+          const rec = REC[key], got = rec && bufs[rec[0]] && bufs[rec[0]].buf;
+          if (rec && BIG[key]) duck(BIG[key]);
+          if (got) {
+            const src = c.createBufferSource(), g = c.createGain();
+            src.buffer = got; g.gain.value = rec[1] * vol('hb_sfx_vol', 0.5);
+            src.connect(g); g.connect(c.destination); src.start();
+            return;
+          }
           spec.forEach((s) => {
             const at = c.currentTime + (s[6] || 0);
             const g = c.createGain();
@@ -85786,7 +85900,7 @@
         : '<span class="ob4-ph">unnamed</span>';
       return '<div class="ob4-lic"><img class="ob4-lic-bust" src="' + look.bust + '" alt="">' +
         '<div class="ob4-lic-main"><div class="ob4-lic-k">Hunter’s license</div>' +
-        '<div class="ob4-lic-name">' + letters + (o.caret ? '<i class="ob4-caret"></i>' : '') + '</div>' +
+        '<div class="ob4-lic-name">' + letters + '</div>' +
         '<div class="ob4-lic-row"><span class="ob4-lic-look">' + look.l + '</span><span class="ob4-lic-sub">' + escH(o.sub || ('Floor ' + (U.floor || 1))) + '</span></div></div>' +
         '<div class="ob4-stamp' + (o.stamped ? ' is-on' : '') + '" data-r="' + escH(String(U.rank || 'E').toLowerCase().replace('+', 'p')) + '">' + escH(U.rank || 'E') + '</div>' +
         '<svg class="ob4-lic-wm" viewBox="0 0 40 40" aria-hidden="true"><path d="' + MARK + '"></path></svg></div>';
@@ -85803,18 +85917,9 @@
       if (wide > room) el.style.fontSize = Math.max(6.5, Math.floor(parseFloat(cs.fontSize) * room / wide * 10) / 10) + 'px';
     };
 
-    // Skip is offered from the board (beat 6) to the vow. Before that it has
-    // to be out of reach, not just out of sight: a faded button is still the
-    // first stop for a keyboard and is still read out by VoiceOver. There it
-    // would stand beside the witness's one Health button (5.1.1(iv)), let the
-    // name screen be passed without the alias claim, and on the sign-in gate
-    // hand off into nothing. Disabled here, visibility:hidden in the stylesheet.
-    const skipBtn = root.querySelector('.ob4-skip');
+    // W1661 — no Skip anywhere (owner 2026-12-28: "Remove the skip button on all onboarding screens").
     ctx.setBeat = (b) => {
-      const canSkip = b >= 6 && b < 10;
       root.classList.toggle('ob4-chrome', b >= 1);
-      root.classList.toggle('ob4-canskip', canSkip);
-      skipBtn.disabled = !canSkip;
       root.querySelector('.ob4-seam-fill').style.width = (clamp(b, 0, 10) * 10) + '%';
     };
 
@@ -85843,6 +85948,8 @@
       ctx.cur = nxt;
       nxt.el.classList.add('is-on');
       ctx.setBeat(BEAT[name] || 0);
+      if (cur && cur !== nxt) ctx.fx.snd('step');
+      if (SONG[name]) mus.play(SONG[name]);
       nxt.enter(o || {});
     };
     ctx.next = () => {
@@ -85861,6 +85968,7 @@
       ctx.setBeat(10);
       ctx.fx.hap('success');
       ctx.fx.snd('open');
+      mus.end(3);   // W1661 — the song goes with the Gate's light
       requestAnimationFrame(() => requestAnimationFrame(() => {
         hand.classList.add('is-split');
         // 2026-12-06 — Rive: the pull into the Gate's heart and the flash (the hand's own CSS stays the picture of record)
@@ -85875,11 +85983,6 @@
         try { if (opts.onDone) opts.onDone(); } catch (e) { try { console.warn('[ob] handoff failed', e); } catch (_) {} }
       }, rm() ? 1300 : 2000);
     };
-    skipBtn.addEventListener('click', () => {
-      if (!root.classList.contains('ob4-canskip')) return;   // only where it is offered
-      ctx.fx.hap('light');
-      ctx.handoff();
-    });
     return ctx;
   }
 
@@ -85937,6 +86040,7 @@
       e.classList.remove('is-shiver');
       setC(1);
       ctx.fx.hap('heavy'); ctx.fx.snd('crack');
+      ctx.mus.play('hall_loop');
       e.classList.add('is-split');
       ctx.setBeat(1);
       ctx.after(650, () => e.classList.add('is-open'));
@@ -85947,7 +86051,8 @@
       const from = c;
       // 2026-12-06 — Rive: the charge, the cracks of light and the seam over the screen's own split
       try { const RR = window.RewardRive; if (RR && !ctx.rm() && RR.momentOn('obMark')) RR.playObMark({ screen: e, mark: mark }); } catch (_) {}
-      ctx.fx.hap('medium');
+      ctx.fx.hap('medium'); ctx.fx.snd('seal');
+      ctx.mus.near('hall_loop');
       ctx.tween(550, (p) => setC(from + (1 - from) * p), burst);
     }
     mark.addEventListener('pointerdown', (ev) => { if (done || autoing) return; ev.preventDefault(); auto(); });
@@ -86028,7 +86133,7 @@
     const ctx = _obCore(host, { onDone: _finish });
     const el = ctx.el, fmt = ctx.fmt, clamp = ctx.clamp, easeOut = ctx.easeOut, escH = ctx.esc;
     const U = ctx.U, D = ctx.D;
-    U.pack = 'custom';        // Make Your Own until a banner is sworn (and what SKIP lands on)
+    U.pack = 'custom';        // Make Your Own until a banner is sworn 
     U.jumpStart = null;
     U.summoned = false;
     if (preview) {
@@ -86117,7 +86222,7 @@
     // place the Apple Sign-In alias is claimed (1z.245).
     ctx.add('name', (() => {
       const e = el('<section class="ob4-s ob4-s-name">' + ctx.bg('rank') + '<h1 class="ob4-title">Choose your username</h1>' +
-        '<div class="ob4-lic-wrap">' + ctx.licenseHTML({ caret: true }) + '</div>' +
+        '<div class="ob4-lic-wrap">' + ctx.licenseHTML() + '</div>' +
         '<label class="ob4-field"><input id="cin-nameField" type="text" maxlength="20" placeholder="Username" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Username"><span class="ob4-field-n">0 / 20</span></label>' +
         '<div class="ob4-err" id="cin-nameError" role="alert"></div><div class="ob4-sugg" id="cin-nameSuggestions"></div>' +
         '<div class="ob4-looks" role="radiogroup" aria-label="Choose your look">' + ctx.LOOKS.map((l) =>
@@ -86127,6 +86232,9 @@
       const lookL = e.querySelector('.ob4-lic-look'), stamp = e.querySelector('.ob4-stamp'), input = e.querySelector('#cin-nameField');
       const counter = e.querySelector('.ob4-field-n'), err = e.querySelector('#cin-nameError'), sugg = e.querySelector('#cin-nameSuggestions');
       const confirm = e.querySelector('#cin-nameConfirm'), looks = Array.from(e.querySelectorAll('.ob4-look'));
+      // W1661 — the blinking caret waits in the Username field, not on the license (owner 2026-12-28); a tap on the license's name opens the field too.
+      const field = e.querySelector('.ob4-field');
+      nameEl.addEventListener('click', () => input.focus());
       let val = '', chars = [], busy = false;
 
       // Each letter strikes the card; only what changed is redrawn.
@@ -86136,19 +86244,18 @@
         let common = 0;
         while (common < chars.length && common < v.length && chars[common].textContent === v[common]) common++;
         chars.splice(common).forEach((s) => s.remove());
-        const caret = nameEl.querySelector('.ob4-caret');
         for (let i = common; i < v.length; i++) {
           const s = document.createElement('span');
           s.className = 'ob4-ch';
           s.textContent = v[i];
-          nameEl.insertBefore(s, caret);
+          nameEl.appendChild(s);
           chars.push(s);
         }
         if (!v.length) {
           const p = document.createElement('span');
           p.className = 'ob4-ph';
           p.textContent = 'unnamed';
-          nameEl.insertBefore(p, caret);
+          nameEl.appendChild(p);
         }
       }
       function setErr(msg, suggested) {
@@ -86174,6 +86281,7 @@
       function setVal(v, typed) {
         const grew = v.length > val.length;
         val = v;
+        field.classList.toggle('is-wait', !v);
         if (input.value !== v) input.value = v;
         renderChars(v);
         ctx.fitName(nameEl);
@@ -86433,13 +86541,14 @@
           : n === 0 ? 'Not yet one Steel Wolf. Tonight changes that.'
           : 'That is ' + (n <= 12 ? WORDS[n] : fmt(n)) + ' Steel ' + (n === 1 ? 'Wolf' : 'Wolves') + '.';
         btn.textContent = (D.today || 0) > 0 ? 'Strike one' : 'Carry on';
-        ctx.after(show * 120 + 200, () => { conv.classList.add('is-on'); btn.classList.remove('is-off'); btn.disabled = false; });
+        ctx.after(show * 120 + 200, () => { if (n > 0) ctx.fx.snd('count'); conv.classList.add('is-on'); btn.classList.remove('is-off'); btn.disabled = false; });
       }
       return {
         el: e,
         enter: () => {
           // The reveal is skipped when Health is closed: there is nothing true to count.
           if (D.health !== true) { ctx.go('wolf'); return; }
+          ctx.mus.near('boss_loop_10');
           total = (typeof D.steps7 === 'number') ? D.steps7 : (D.today || 0);
           wolves.innerHTML = '';
           conv.classList.remove('is-on'); conv.textContent = '';
@@ -86546,6 +86655,7 @@
           stamp.textContent = 'Beaten';
           stamp.classList.add('is-on');
           ctx.fx.hap('success'); ctx.fx.snd('burst');
+          ctx.mus.play(null); ctx.after(3200, () => ctx.mus.play('hall_loop'));
           burst();
           ctx.after(350, () => {
             if (r.card) {
@@ -86574,6 +86684,7 @@
           result.innerHTML = walked(today) + '<p class="ob4-body">Nothing landed. <b>Walk, then come back.</b></p>';
         }
         ctx.fx.hap('medium');
+        ctx.mus.play('hall_loop');
         openCarry();
       }
       function hit() {
@@ -86633,7 +86744,8 @@
             openCarry();
             return;
           }
-          ctx.after(700, () => { if (!done) wakeRig = wolfRive('wake', 0); });
+          ctx.mus.play('boss_loop_10');
+          ctx.after(700, () => { if (!done) { wakeRig = wolfRive('wake', 0); ctx.fx.snd('wolf'); } });
         },
       };
     })());
@@ -86757,6 +86869,7 @@
           } catch (_) {}
           _match = m;
           if (_matchPaint) _matchPaint();
+          if (ctx.cur && ctx.cur.name === 'hunt') ctx.fx.snd('match');
         }
       } catch (e) { _logSwallow('onboarding:match', e); }
       _matchBusy = false;
@@ -86788,6 +86901,7 @@
         if (b.classList.contains('is-up')) return;
         b.classList.add('is-up');
         ctx.fx.hap('light'); ctx.fx.snd('flip');
+        if (b.getAttribute('data-rarity') !== 'common') ctx.fx.snd('relic');
         // 2026-12-06 — Rive: the turn glints and the relic bursts in its rarity's colour
         try { const RR = window.RewardRive; if (RR && !ctx.rm() && RR.momentOn('obRelic')) RR.playObRelic({ card: b, host: e.querySelector('.ob4-hunt-copy'), rarity: b.getAttribute('data-rarity') }); } catch (_) {}
         if (relics.every((r) => r.classList.contains('is-up'))) turnp.innerHTML = '';
@@ -86816,6 +86930,7 @@
         enter: () => {
           e.classList.remove('is-bolt');
           if (_match) _matchPaint(); else seekMatch();
+          ctx.mus.near('tower_loop_1');
           if (arrived) { bolt(); return; }
           arrived = true;
           e.classList.add('is-arrive');
@@ -86838,6 +86953,7 @@
         p = v;
         e.style.setProperty('--ob4-p', v.toFixed(3));
         const f = 1 + Math.round(v * 99);
+        if (down && Math.floor(f / 10) !== Math.floor(+n.textContent / 10)) ctx.fx.snd('pass');   // W1661 — a note every ten floors
         n.textContent = f;
         floor.classList.toggle('is-top', f >= 100);
         hall.classList.toggle('is-lit', f >= 100);
@@ -87093,10 +87209,10 @@
     // ── 10 · THE SOURCE — "How did you find the Gate?" ─────────
     // W1125 (Claude Design handoff 4; owner 2026-11-04: ask how hunters found
     // the app). Every way into the handoff (SWEAR IT, ENTER after the path's
-    // question, Skip from any beat) comes here first; this screen opens the Gate.
+    // question) comes here first; this screen opens the Gate.
     // Tapping an answer selects it and can be changed; Continue seals it and
-    // sends ob_source = search | recommended | friend | social | other[:<text>]. Skip
-    // sends nothing. A replay shows it and sends nothing (emit is preview-safe).
+    // sends ob_source = search | recommended | friend | social | other[:<text>]. W1661:
+    // no Skip, an answer opens the Gate. A replay shows it and sends nothing (emit is preview-safe).
     const _openGate = ctx.handoff;
     ctx.add('source', (() => {
       const seal = '<span class="ob4-src-seal" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="' + ctx.MARK + '"></path></svg></span>';
@@ -87107,11 +87223,10 @@
         row('social', 'Reddit or Social Media') +   // W1213 — owner 2026-11-15: the Reddit wave had to type it under Other
         '<div class="ob4-src-opt ob4-src-other" data-v="other"><button class="ob4-src-lab" type="button">Other</button>' + seal +
         '<div class="ob4-src-box"><label class="ob4-field"><input id="cn-srcOther" type="text" maxlength="120" placeholder="Where?" autocomplete="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="done" aria-label="Where did you find Awakened?"></label></div></div>' +
-        '</div><div class="ob4-grow"></div><div class="ob4-foot"><button class="ob4-btn ob4-src-cont is-off" id="cn-srcCont" type="button">Continue</button>' +
-        '<button class="ob4-quiet ob4-src-skip" type="button">Skip</button></div></section>');
+        '</div><div class="ob4-grow"></div><div class="ob4-foot"><button class="ob4-btn ob4-src-cont is-off" id="cn-srcCont" type="button">Continue</button></div></section>');
       const list = e.querySelector('.ob4-src'), rows = Array.from(e.querySelectorAll('.ob4-src-opt'));
       const other = e.querySelector('.ob4-src-other'), input = e.querySelector('#cn-srcOther');
-      const cont = e.querySelector('.ob4-src-cont'), skip = e.querySelector('.ob4-src-skip');
+      const cont = e.querySelector('.ob4-src-cont');
       const sibs = rows.filter((x) => x !== other);
       let answered = false, kbUp = false, sel = null;
       function select(r) {
@@ -87164,7 +87279,6 @@
       input.addEventListener('focus', () => { if (answered) return; select(other); setKb(true); pinSoon(); });
       input.addEventListener('blur', () => { if (!answered) setKb(false); pinSoon(); });
       input.addEventListener('input', () => select(other));
-      skip.addEventListener('click', () => { if (answered) return; ctx.fx.hap('light'); _openGate(); });
       return {
         el: e,
         enter: () => {
@@ -87191,8 +87305,8 @@
     };
 
     // ── ENTER — commit and hand off ────────────────────────────
-    // Runs as the license goes through the Gate (and on SKIP, which lands on
-    // Make Your Own). A replay closes and commits nothing.
+    // Runs as the license goes through the Gate (Make Your Own
+    // unless a path was sworn). A replay closes and commits nothing.
     function _finish() {
       host.classList.add('ob4-out');   // the Gate's light fades into the app
       const close = () => {

@@ -88,7 +88,7 @@ async function toAsk(page: Page) {
   await page.evaluate(() => (window as any).__ob.go('ascent'));
   await page.locator('#cn-ascentNext').dispatchEvent('click');
   await onScreen(page, 'source');
-  await page.locator('.ob4-src-skip').dispatchEvent('click');
+  await page.locator('.ob4-s-source [data-v="search"] .ob4-src-lab').dispatchEvent('click'); await page.locator('#cn-srcCont').dispatchEvent('click');
   await expect(page.locator('#notif-explain-enable')).toBeVisible({ timeout: 12_000 });
 }
 const ask = (page: Page) => page.locator('.notif-explain-body.v4-only');

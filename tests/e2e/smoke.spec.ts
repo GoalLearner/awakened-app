@@ -2276,31 +2276,25 @@ test.describe('W · Sign-in gate (W930)', () => {
         screens: (window as any).__ob.order,
       };
     });
-    // Three controls on the whole screen: the mark, Apple's button, and the language with its list (W1589). (The Skip
-    // in the list is the engine's own, shown from the board on; the gate has no board.)
-    expect(r.buttons).toEqual(['Skip', 'Tap the mark', 'Sign in with Apple', 'Language: English', 'English', 'Español', 'Français', 'Deutsch', '日本語']);
+    // Three controls on the whole screen: the mark, Apple's button, and the language with its list (W1589). (The music
+    // note in the list is the engine's own, shown once the mark is struck: W1661.)
+    expect(r.buttons).toEqual(['Music', 'Tap the mark', 'Sign in with Apple', 'Language: English', 'English', 'Español', 'Français', 'Deutsch', '日本語']);
     expect(r.screens).toEqual(['gate']);
     expect(r.text).not.toMatch(/try it first|guest|not now|maybe later/i);
 
-    // That Skip must be out of reach, not just out of sight: a faded button is
-    // still the first stop for a keyboard and still read out by VoiceOver, and
-    // here it would hand off into nothing and leave a dark screen with no way
-    // to sign in.
-    const skip = page.locator('#signin-gate .ob4-skip');
-    await expect(skip).toBeHidden();
-    await expect(skip).toBeDisabled();
-    await expect(skip).toHaveCSS('pointer-events', 'none');
+    // W1661 — no Skip exists, here or on any screen; the music note waits until the mark is struck.
+    await expect(page.locator('#signin-gate .ob4-skip')).toHaveCount(0);
+    await expect(page.locator('#signin-gate .ob4-mus')).toBeHidden();
     // What assistive tech is offered while the dark is shut: the mark first, then the language, and nothing else.
     await expect(page.locator('#signin-gate').getByRole('button')).toHaveCount(2);
     await expect(page.locator('#signin-gate').getByRole('button').nth(0)).toHaveAccessibleName('Tap the mark'); await expect(page.locator('#signin-gate').getByRole('button').nth(1)).toHaveAccessibleName('Language: English');
     await page.keyboard.press('Tab');
     expect(await page.evaluate(() => (document.activeElement as HTMLElement).className)).toBe('ob4-mark');
-    await skip.evaluate((b) => (b as HTMLElement).click());   // and a click that reaches it anyway does nothing
     await page.evaluate(() => (window as any).__ob.go('gate', { open: true }));
     expect(await page.evaluate(() => (window as any).__ob.leaving)).toBe(false);
     await expect(page.locator('#signin-gate .ob4-hand')).not.toHaveClass(/is-on/);
     await expect(page.locator('#signin-apple-btn')).toBeVisible();
-    await expect(skip).toBeHidden();   // the opened gate is still not a place to skip from
+    await expect(page.locator('#signin-gate .ob4-mus')).toBeVisible();   // struck: the song plays, and the note can hush it
   });
 
   test('on the web, Sign in with Apple says it is an iOS feature and stays on the gate', async ({ page }) => {
@@ -2678,9 +2672,9 @@ function obWolfState(page: Page) {
  */
 async function obFinish(page: Page) {
   await expect.poll(() => page.evaluate(() => {
-    // W1125 — the last question before the Gate; Skip sends nothing.
-    const src = document.querySelector('#cin-onboarding .ob4-s-source.is-on .ob4-src-skip') as HTMLElement | null;
-    if (src && src.offsetParent) src.click();
+    // W1125 — the last question before the Gate; W1661 — it must be answered.
+    const src = document.querySelector('#cin-onboarding .ob4-s-source.is-on:not(.is-done) [data-v="search"] .ob4-src-lab') as HTMLElement | null;
+    if (src && src.offsetParent) { src.click(); (document.getElementById('cn-srcCont') as HTMLElement).click(); }
     const nb = document.getElementById('notif-explain-enable') as HTMLElement | null;
     if (nb && nb.offsetParent) nb.click();
     return localStorage.getItem('hb_onboarding_first_xp_awarded_v1');
@@ -2691,7 +2685,8 @@ async function obFinish(page: Page) {
 /** W1125 — every way into the Gate asks how they found it first; pass it the way a hunter in a hurry does. */
 async function obPassSource(page: Page) {
   await obOn(page, 'source');
-  await page.locator(OB + ' .ob4-src-skip').click();
+  await page.locator(OB + ' .ob4-s-source [data-v="search"] .ob4-src-lab').click();
+  await page.locator('#cn-srcCont').click();
 }
 
 /**
@@ -2713,14 +2708,6 @@ async function obAcknowledgeNotices(page: Page) {
 test.describe('AC · Onboarding v4 (W936 → W1050)', () => {
   test.use(habitsOn);   // 4.0 — the habit code, switched on
   const funnel = (page: Page) => page.evaluate(() => localStorage.getItem('hb_funnel_queue') || '');
-  // Skip out of reach: not merely faded, but disabled and gone from the tab
-  // order and from what VoiceOver reads (a faded button is neither).
-  const SKIP_OFF = () => {
-    const ob = (window as any).__ob;
-    const b = ob.root.querySelector('.ob4-skip') as HTMLButtonElement, cs = getComputedStyle(b);
-    return !ob.root.classList.contains('ob4-canskip') && b.disabled && cs.pointerEvents === 'none' && cs.visibility === 'hidden';
-  };
-
   /**
    * Walk a first run from the name to the struck Wolf with Health granted, the
    * way a thumb does, and hand back what each screen showed and what it moved.
@@ -2958,10 +2945,12 @@ test.describe('AC · Onboarding v4 (W936 → W1050)', () => {
     expect(w.buttons).toEqual(['Continue']);
     expect(w.links).toBe(0);
     expect(w.text).not.toMatch(/not now|maybe later|skip|no thanks/i);
-    expect(await page.evaluate(SKIP_OFF)).toBe(true);
+    await expect(page.locator(OB + ' .ob4-skip')).toHaveCount(0);
     // The same holds for a hunter using VoiceOver or a switch: of everything
     // the flow has mounted, the one button they are offered here is this one.
-    await expect(page.locator(OB).getByRole('button')).toHaveText(['Continue']);
+    // (The music note is a switch for the sound, not a way past the ask: W1661.)
+    await expect(page.locator(OB).getByRole('button')).toHaveText(['', 'Continue']);
+    await expect(page.locator(OB).getByRole('button').first()).toHaveAccessibleName('Music');
     // Nothing is asked, flagged or reported until the button is pressed.
     expect(await page.evaluate(() => [localStorage.getItem('hb_healthkit_prompted'), !!(window as any).__askedPermission])).toEqual([null, false]);
     // W1052 — what is read and where it stays is simply on the screen: nothing
@@ -3449,39 +3438,22 @@ test.describe('AC · Onboarding v4 (W936 → W1050)', () => {
     expect(made).toEqual(['Hydrate: Mon Wed Fri']);   // the picked days, on that vow and no other
   });
 
-  // ── Skip ───────────────────────────────────────────────────
-  test('Skip is offered from the board on, and lands in the app on Make Your Own', async ({ page }) => {
+  // ── No Skip (W1661) ─────────────────────────────────────────
+  test('no screen offers a Skip, and an answer to the last question lands in the app on Make Your Own', async ({ page }) => {
     await obFirstRun(page);
     await obWorld(page, { today: 2100, week: 43900, board: obBoard(43900, 3) });
-    const skip = page.locator(OB + ' .ob4-skip');
-    await expect(skip).toHaveText('Skip');
-    // The name, the witness, the reveal and the Wolf must each be met. A click
-    // that reaches the button anyway (a script, a stale layout) goes nowhere.
-    expect(await page.evaluate(SKIP_OFF)).toBe(true);
-    await expect(skip).toBeHidden();
-    await skip.evaluate((b) => (b as HTMLElement).click());
-    expect(await page.evaluate(() => [(window as any).__ob.leaving, (window as any).__ob.cur.name])).toEqual([false, 'name']);
+    const skips = () => page.locator(OB).getByRole('button', { name: /skip/i }).count();
+    expect(await skips()).toBe(0);
     await obName(page, 'Richie');
-    expect(await page.evaluate(SKIP_OFF)).toBe(true);
-    for (const scr of ['reveal', 'wolf']) {
+    expect(await skips()).toBe(0);
+    for (const scr of ['reveal', 'wolf', 'board', 'hunt', 'ascent', 'vow', 'source']) {
       await obGo(page, scr, { health: true, today: 2100, steps7: 43900 });
       await obOn(page, scr);
-      expect(await page.evaluate(SKIP_OFF), scr).toBe(true);
+      expect(await skips(), scr).toBe(0);
     }
-    for (const scr of ['board', 'hunt', 'ascent', 'vow']) {
-      await obGo(page, scr);
-      await obOn(page, scr);
-      expect(await page.evaluate(SKIP_OFF), scr).toBe(false);
-      await expect(skip).toBeVisible();
-      await expect(skip).toBeEnabled();
-      await expect(skip).toHaveCSS('pointer-events', 'auto');
-    }
-    await expect(skip).toHaveCSS('opacity', '1');
-
-    await skip.click();
-    // W1125 — Skip still asks the last question; the top Skip is out of reach on it
-    await obOn(page, 'source');
-    await expect.poll(() => page.evaluate(SKIP_OFF)).toBe(true);   // visibility follows the fade
+    await page.locator('#cn-srcCont').dispatchEvent('click');   // unanswered, Continue does nothing
+    expect(await page.evaluate(() => [(window as any).__ob.leaving, (window as any).__ob.cur.name])).toEqual([false, 'source']);
+    await obPassSource(page);
     await obFinish(page);
     const r = await page.evaluate(() => ({
       welcomed: localStorage.getItem('hb_welcomed'), path: localStorage.getItem('hb_path'), name: localStorage.getItem('hb_name'),
@@ -3507,16 +3479,14 @@ test.describe('AC · Onboarding v4 (W936 → W1050)', () => {
     await expect(page.locator(SRC + ' .ob4-title')).toHaveText('How did you find the Gate?');
     await expect(page.locator(SRC + ' .ob4-src-lab')).toHaveText(['App Store Search', 'App Store Recommendation', 'Friend Referral', 'Reddit or Social Media', 'Other']);   // W1213
     await expect(page.locator(OB + ' .ob4-seam-fill')).toHaveAttribute('style', /width: 100%/);
-    const cont = page.locator('#cn-srcCont'), skip = page.locator(SRC + ' .ob4-src-skip');
+    const cont = page.locator('#cn-srcCont');
     await expect(cont).toHaveClass(/is-off/);
-    await expect(skip).toBeVisible();
 
     await page.locator(SRC + ' [data-v="search"] .ob4-src-lab').click();
     await page.locator(SRC + ' [data-v="friend"] .ob4-src-lab').click();
     await expect(page.locator(SRC + ' .ob4-src-opt.is-sel')).toHaveCount(1);
     await expect(page.locator(SRC + ' [data-v="friend"]')).toHaveClass(/is-sel/);
     await expect(cont).not.toHaveClass(/is-off/);
-    await expect(skip).toBeHidden();   // once picked, Continue stands alone
     expect(await sources(page)).toEqual([]);   // nothing is sent until Continue
 
     await cont.click();
@@ -3557,7 +3527,6 @@ test.describe('AC · Onboarding v4 (W936 → W1050)', () => {
     expect(await page.evaluate(() => (window as any).__pins)).toBeGreaterThan(0);
     const top = await page.locator(SRC + ' .ob4-title').boundingBox();
     expect(top && top.y).toBeGreaterThan(0);   // the title stays on screen
-    await expect(page.locator(SRC + ' .ob4-src-skip')).toBeHidden();
     await page.keyboard.type('A Reddit thread');
     await page.locator('#cn-srcCont').click();
     await expect(page.locator(OB + ' .ob4-hand')).toHaveClass(/is-on/, { timeout: 4_000 });
@@ -3565,21 +3534,21 @@ test.describe('AC · Onboarding v4 (W936 → W1050)', () => {
     await obFinish(page);
   });
 
-  test('Skip on the source sends nothing, and the small phone shows it without scrolling', async ({ page }) => {
+  test('the source fits a small phone without scrolling', async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 667 });
     await obFirstRun(page);
     await obGo(page, 'source');
     await obOn(page, 'source');
     const fit = await page.evaluate(() => {
       const s = document.querySelector('#cin-onboarding .ob4-s-source') as HTMLElement;
-      const skip = s.querySelector('.ob4-src-skip') as HTMLElement;
+      const skip = s.querySelector('#cn-srcCont') as HTMLElement;
       return { scrolls: s.scrollHeight > s.clientHeight, skipBottom: skip.getBoundingClientRect().bottom, h: window.innerHeight };
     });
     expect(fit.scrolls).toBe(false);
     expect(fit.skipBottom).toBeLessThanOrEqual(fit.h);
-    await page.locator(SRC + ' .ob4-src-skip').click();
+    await obPassSource(page);
     await expect(page.locator(OB + ' .ob4-hand')).toHaveClass(/is-on/, { timeout: 4_000 });
-    expect(await sources(page)).toEqual([]);
+    expect(await sources(page)).toEqual([{ e: 'ob_source', d: 'search' }]);
     await obFinish(page);
   });
 });

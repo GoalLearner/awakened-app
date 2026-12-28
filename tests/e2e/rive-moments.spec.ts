@@ -368,8 +368,8 @@ test.describe('Rive onboarding moments', () => {
     await expect.poll(() => rig(page, 'Flip').then((r) => r && r.fired), { timeout: 3000 }).toEqual(['flip']);
     const want = await first.getAttribute('data-rarity');
     expect((await rig(page, 'Flip'))!.ins.rarity).toBe(['common', 'rare', 'ultra_rare', 'mythic'].indexOf(want || 'common'));
-    await page.locator('#cin-onboarding .ob4-skip').click();
-    await page.locator('#cin-onboarding .ob4-src-skip').click();
+    await page.evaluate(() => (window as any).__ob.go('source'));
+    await page.locator('#cin-onboarding [data-v="search"] .ob4-src-lab').click(); await page.locator('#cn-srcCont').click();
     await expect.poll(() => rig(page, 'Enter').then((r) => r && r.fired), { timeout: 3000 }).toEqual(['enter']);
   });
 

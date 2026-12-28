@@ -65,8 +65,8 @@ for (const [lang, w, h] of [['en', 430, 932], ['de', 393, 852], ['fr', 375, 667]
     await go(page, 'hunt'); await page.waitForTimeout(1000); await look('hunt');
     await go(page, 'ascent'); await look('ascent');
     await go(page, 'source'); await look('source');
-    // the last question, its Skip included, shows without scrolling
-    expect(await page.evaluate(() => { const s = document.querySelector('#cin-onboarding .ob4-s-source') as HTMLElement; return [s.scrollHeight - s.clientHeight, Math.max(0, s.querySelector('.ob4-src-skip')!.getBoundingClientRect().bottom - innerHeight)]; })).toEqual([0, 0]);
+    // the last question, its button included, shows without scrolling
+    expect(await page.evaluate(() => { const s = document.querySelector('#cin-onboarding .ob4-s-source') as HTMLElement; return [s.scrollHeight - s.clientHeight, Math.max(0, s.querySelector('#cn-srcCont')!.getBoundingClientRect().bottom - innerHeight)]; })).toEqual([0, 0]);
     expect(bad).toEqual({});
   });
 }
