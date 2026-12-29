@@ -40212,7 +40212,7 @@ html.v4 :where(#app)>header .status-pill-row{margin-top:6px}
 /* ── the tab bar, at the foot of the screen ── */
 html.v4 .tab-bar{order:9;position:relative;z-index:9;border:0;border-top:1px solid #4a4030;background:linear-gradient(#0e1418,#0a0e12);padding:5px 4px max(4px,calc(var(--safe-bottom) - 8px))}
 html.v4 .tab-btn{min-height:52px;margin:0;padding:1px 0 0;gap:1px;border:0}
-html.v4 .tab-icon{width:33px;height:33px;opacity:.72;filter:saturate(.45) brightness(.85)}
+html.v4 .tab-icon{width:34px;height:34px;opacity:.92;filter:saturate(.8) brightness(.88)}
 html.v4 .tab-btn.active .tab-icon{transform:none;filter:drop-shadow(0 0 8px #a45cff)}
 html.v4 .tab-label{font:600 11.5px/16px var(--fg-s);letter-spacing:0;color:#948e82}
 html.v4 .tab-btn.active .tab-label{font-weight:700;color:#c9a2ff}
