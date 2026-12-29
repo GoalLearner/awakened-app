@@ -63,7 +63,7 @@ test('beaten and walked past both: two marks glow; each tap pays 10 once, with t
   await expect(m1.locator('.b5-pl')).toHaveText('6,000');
   await expect(m2.locator('.b5-pl')).toHaveText('8,000');
   await expect(m1).toHaveClass(/\bs-ready\b/); await expect(m2).toHaveClass(/\bs-ready\b/);
-  await expect(m1.locator('img').first()).toHaveAttribute('src', /marathon/i);   // the Wraith's own face
+  await expect(m1.locator('img').first()).toHaveAttribute('src', /mk-walk/);   // the Wraith's own face
   await expect(steps.locator('[data-hl-line]')).toContainText('Walk on');
   await expect(steps.locator('[data-hl-line]')).toContainText('2 ready');
   await expect(steps.locator('[data-hl-line]')).toContainText('+20 XP');
