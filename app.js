@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.13';   // 4.0.12 (build 827) went to review 2026-12-27
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.13-w1680';   // 4.0.11
+  const APP_BUILD_TAG = '4.0.13-w1681';   // 4.0.11
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -10606,9 +10606,11 @@
       case 'shadow_drop':       glyph = '✧'; clsKey = 'shadow'; break;   // W1093 — the shadow army grows
       default:                  glyph = '·'; clsKey = 'social'; break;
     }
+    const i = _GA_PAINT[type];   // W1681 — the painted feed icons, as in All; the glyph stays in the page as the fallback
     return '<span class="guildhall-activity-icon guildhall-activity-icon--' +
-      clsKey + '" aria-hidden="true">' + glyph + '</span>';
+      clsKey + (i >= 0 ? ' ga-ico--p" style="--i:' + i : '') + '" aria-hidden="true">' + glyph + '</span>';
   }
+  const _GA_PAINT = { boss_kill: 0, ultra_rare_drop: 1, card_drop: 2, sleep_quality_7h: 3, step_milestone_10k: 5, rank_up: 7, shadow_drop: 8, leaderboard_top10_step: 10, habit_streak: 11, perfect_day: 11 };
   function _guildhallRowHtml(entry) {
     if (!entry) return '';
     const p        = entry.payload || {};
@@ -12966,7 +12968,7 @@
   function _hunterFeedSoulsRowHtml(entry) {
     if (!entry || typeof entry.delta !== 'number') return '';
     const time     = _guildhallFormatRelativeTs(entry.ts);
-    const iconHtml = '<span class="guildhall-activity-icon guildhall-activity-icon--violet" aria-hidden="true">◊</span>';
+    const iconHtml = '<span class="guildhall-activity-icon guildhall-activity-icon--violet ga-ico--soul" aria-hidden="true">◊</span>';
     const isGain   = entry.delta > 0;
     const sign     = isGain ? '+' : '−';
     const abs      = Math.abs(entry.delta || 0).toLocaleString('en-US');
@@ -13224,7 +13226,7 @@
           '<button type="button" class="guildhall-activity-date-head" data-date-toggle="' + esc(g.dateKey) + '" aria-expanded="' + expandedAttr + '">' +
             '<span class="guildhall-activity-date-label">' + esc(g.label) + '</span>' +
             '<span class="guildhall-activity-date-count">' + esc(countTxt) + '</span>' +
-            '<span class="guildhall-activity-date-chev" aria-hidden="true">▾</span>' +
+            '<span class="guildhall-activity-date-chev" aria-hidden="true">' + _FA_CAR + '</span>' +
           '</button>' +
           '<div class="guildhall-activity-date-body">' +
             _hfDayBodyHtml(g.entries) +   // W1352 — by kind, like an opened hunter in ALL
@@ -13244,7 +13246,7 @@
         '<div class="guildhall-activity-see-more">' +
           '<button type="button" class="guildhall-activity-see-more-btn" data-activity-see-more="1">' +
             '<span class="guildhall-activity-see-more-label">' + esc(label) + '</span>' +
-            '<span class="guildhall-activity-see-more-chev" aria-hidden="true">▾</span>' +
+            '<span class="guildhall-activity-see-more-chev" aria-hidden="true">' + _FA_CAR + '</span>' +
           '</button>' +
         '</div>';
     }
@@ -13588,7 +13590,7 @@
     const alias    = _displayAliasLower(g.alias || 'a hunter');
     const time     = _guildhallFormatRelativeTs(g.ts);
     const n        = g.bosses.length;
-    const iconHtml = '<span class="guildhall-activity-icon guildhall-activity-icon--combat" aria-hidden="true">⚔</span>';
+    const iconHtml = _guildhallActivityIconHtml('boss_kill');
     const ordered = g.bosses.map(function (b) { return { name: b.name, ts: b.ts, rk: _guildBossRankFromName(b.name) }; })
       .sort(function (a, b) {
         const d = (_GUILD_RANK_ORDER[b.rk] || 0) - (_GUILD_RANK_ORDER[a.rk] || 0);
@@ -13611,7 +13613,7 @@
           '<strong>' + esc(_dn(alias)) + _crownFor(alias) + '</strong> defeated ' +
           '<span class="guildhall-activity-target guildhall-activity-target--combat">' + n + ' bosses</span>' +
         '</div>' +
-        '<span class="guildhall-boss-group-chev" aria-hidden="true">▸</span>' +
+        '<span class="guildhall-boss-group-chev" aria-hidden="true">' + _FA_CAR + '</span>' +
         '<span class="guildhall-activity-time">' + esc(time) + '</span>' +
       '</div>' +
       '<div class="guildhall-boss-group-sub hidden" data-boss-sub="' + id + '">' + sub + '</div>'
@@ -14223,7 +14225,7 @@
     const id = 'hbg' + (++_gbgSeq);
     const time = _guildhallFormatRelativeTs(g.ts);
     const n = g.bosses.length;
-    const iconHtml = '<span class="guildhall-activity-icon guildhall-activity-icon--combat" aria-hidden="true">⚔</span>';
+    const iconHtml = _guildhallActivityIconHtml('boss_kill');
     const ordered = g.bosses.slice().sort(function (a, b) {
       const d = (_GUILD_RANK_ORDER[b.rk] || 0) - (_GUILD_RANK_ORDER[a.rk] || 0);
       return d !== 0 ? d : ((b.ts | 0) - (a.ts | 0));
@@ -14252,7 +14254,7 @@
           '<strong>You</strong> defeated ' +
           '<span class="guildhall-activity-target guildhall-activity-target--combat">' + n + ' bosses</span>' + totalStr +
         '</div>' +
-        '<span class="guildhall-boss-group-chev" aria-hidden="true">▸</span>' +
+        '<span class="guildhall-boss-group-chev" aria-hidden="true">' + _FA_CAR + '</span>' +
         '<span class="guildhall-activity-time">' + esc(time) + '</span>' +
       '</div>' +
       '<div class="guildhall-boss-group-sub hidden" data-boss-sub="' + id + '">' + sub + '</div>'
