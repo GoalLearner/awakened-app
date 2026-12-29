@@ -13,7 +13,7 @@ for (const lang of ['es', 'fr', 'de', 'ja', 'ko', 'pt']) {
     const out: string[] = await page.evaluate((a) => a.map((s) => (window as any).AWLang.t(s)), LINES);
     out.forEach((t, i) => expect(t, LINES[i]).not.toMatch(/\b(Special|Slot empty|Strength|Defense|Speed|Earned|new|seen|Replying|rank · you|Beat|Preview a|mythics|Replace|Mega-rare drop|Dropped|Drops|and|from|every)\b/));
     const day = await page.evaluate(async () => { const d = document.createElement('span'); d.innerHTML = '<b>1</b> day streak'; document.body.appendChild(d); await new Promise((r) => setTimeout(r, 100)); return d.textContent; });
-    expect(day).toBe({ es: '1 día de racha', fr: '1 jour de série', de: '1 Tag in Serie', ja: '1 日連続', ko: '1일 연속', pt: 'sequência de 1 dia' }[lang]);
+    expect(day).toBe({ es: '1 día de racha', fr: '1 jour de série', de: '1 Tag in Serie', ja: '1 日連続', ko: '1일 연속', pt: '1 dia seguido' }[lang]);
     if (lang === 'ja') expect(out[15]).toBe('闇の支配者エレボス、カロリーの巨像とすべての週間ボスからドロップ');   // the ending comes last, once
   });
 }

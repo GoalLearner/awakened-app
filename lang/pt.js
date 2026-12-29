@@ -5660,7 +5660,7 @@ window.AW_PHRASES = {"\"A rare relic has awakened.\"":"\"Uma relíquia rara desp
 "of {0} earned":"de {0} conquistadas",
 "of {0} opens":"de {0} abre",
 "of {0} · beaten today":"de {0} · vencido hoje",
-"one day streak":"sequência de um dia",
+"one day streak":"dia seguido",
 "only Ultra resets":"só Ultra reinicia",
 "opens at":"abre no",
 "over {0} days in a row{1}":"em {0} dias seguidos{1}",

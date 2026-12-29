@@ -119,7 +119,7 @@
         var J = { de: 'd', em: 'n', a: '', por: 'pel' };
         function join(w, a) { w = w.toLowerCase(); a = a.toLowerCase(); return w === 'a' ? (a.charAt(0) === 'a' ? 'à' + a.slice(1) : 'a' + a) : J[w] + a; }
         return t.replace(/(^|[^A-Za-zÀ-ÿ])([Dd]e|[Ee]m|[Aa]|[Pp]or) (O|A|Os|As) (?=[A-ZÀ-Þ][a-zà-ÿ])/g, function (_, p, w, a) { var j = join(w, a); return p + (/^[A-Z]/.test(w) ? j.charAt(0).toUpperCase() + j.slice(1) : j) + ' '; })
-          .replace(/(^|[^A-Za-zÀ-ÿ])(DE|EM|POR) (O|A|OS|AS) (?=[A-ZÀ-Þ]{2})/g, function (_, p, w, a) { return p + join(w, a).toUpperCase() + ' '; })
+          .replace(/(^|[^A-Za-zÀ-ÿ])(DE|EM|POR) (O|A|O[Ss]|A[Ss]) (?=[A-ZÀ-Þ][A-Za-zÀ-ÿ])/g, function (_, p, w, a) { return p + join(w, a).toUpperCase() + ' '; })
           .replace(/([A-Za-zÀ-ÿ]*[a-zà-ÿ],? )(O|A|Os|As)(?= [A-ZÀ-Þ][a-zà-ÿ])/g, function (_, p, a) { return p + (/rank $/i.test(p) ? a : a.toLowerCase()); });
       }
     }
