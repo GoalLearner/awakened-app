@@ -43350,3 +43350,39 @@ html.v4 #guildhall-activity-section .guildhall-activity-empty{font:700 17px/24px
 /* W1684 — the tower on the smallest iPhone (320 wide) in the longer languages: the ultimate takes two lines, the title chip its whole name */
 @media (max-width:340px){html.v4:not(:lang(en)) .tw--forge .tw-r1{gap:4px}html.v4:not(:lang(en)) .tw--forge .tw-brand{font-size:15px}html.v4:not(:lang(en)) .tw--forge .tw-chip{font-size:11px;border-left-width:6px;border-right-width:6px}
 html.v4:not(:lang(en)) .tw--forge .tw-ult .tw-ult-v .nm,html.v4:not(:lang(en)) .tw--forge .tw-ult .tw-ult-v .nm.is-l{font:600 12px/12.5px var(--fg-s);white-space:normal;text-overflow:clip}}
+
+/* W1686 — the header, a size bigger (a player: "a bit too squished"; owner 2026-12-28: "since it's so important we can make it a tad bigger", and of two mockups "A looks better"): same layout, larger numbers, more air. The smallest iPhones (under 360 wide) keep the old size. */
+@media (min-width:360px){
+  html.v4 #app>header.header--compact .header-top{height:46px;margin-bottom:5px;padding-left:46px}
+  html.v4 #app>header.header--compact .header-top .rank-badge{width:56px;height:67px;left:-18px;top:-22px;font-size:22px}
+  html.v4 #app>header.header--compact .awakened-wordmark{font-size:22px}
+  html.v4 #app>header.header--compact .souls-badge .souls-balance{font-size:17px}
+  html.v4 #app>header.header--compact .souls-badge .souls-icon{width:20px;height:20px}
+  html.v4 #app>header.header--compact .settings-btn svg{width:23px;height:23px}
+  html.v4 #app>header.header--compact .metric-strip{margin-bottom:5px!important;gap:5px!important}
+  html.v4 #app>header.header--compact .metric-card,html.v4 #app>header.header--compact .metric-card.steps-card{min-height:70px;gap:3px!important}
+  html.v4 #app>header.header--compact .metric-card-label,html.v4 #app>header.header--compact .steps-card__label,html.v4 #app>header.header--compact .steps-card__label-text{font-size:14px!important;line-height:18px}
+  html.v4 #app>header.header--compact .metric-card--rank .metric-card-unit b,html.v4 #app>header.header--compact .steps-card__hash,html.v4 #app>header.header--compact .metric-card.steps-card .steps-card__rank,html.v4 #app>header.header--compact .metric-card .metric-card-value--combat{font-size:23px;line-height:26px}
+  html.v4 #app>header.header--compact .metric-card--rank .metric-card-unit{font-size:13px;line-height:26px}
+  html.v4 #app>header.header--compact .metric-card--rank .metric-card-bar{height:4px}
+  html.v4 #app>header.header--compact .xp-strip{min-height:47px!important;margin-bottom:5px!important}
+  html.v4 #app>header.header--compact .today-strip-value,html.v4 #app>header.header--compact .today-strip-target,html.v4 #app>header.header--compact .xp-strip-stk b{font-size:21px;line-height:26px}
+  html.v4 #app>header.header--compact .xp-strip-lab,html.v4 #app>header.header--compact .xp-strip-stk,html.v4 #app>header.header--compact .xp-strip-chev{font-size:16px;line-height:26px}
+  html.v4 #app>header.header--compact .xp-strip-brief{width:34px;height:34px}
+  html.v4 #app>header.header--compact .xp-strip-brief svg{width:22px;height:22px}
+  html.v4 #app>header.header--compact .xp-strip-bar{height:3px}
+  html.v4 #app>header.header--compact .wg-pulse{height:40px}
+  html.v4 #app>header.header--compact .wg-pulse-name{font-size:15.5px}
+  html.v4 #app>header.header--compact .wg-pulse-pct{font-size:16px}
+  html.v4 #app>header.header--compact .wg-pulse-bar{height:11px}
+  html.v4 #app>header.header--compact .wg-pulse-live i{width:22px;height:25px}
+}
+@media (min-width:360px) and (max-width:389px){
+  
+html.v4 #app>header.header--compact .today-strip-value,html.v4 #app>header.header--compact .today-strip-target,html.v4 #app>header.header--compact .xp-strip-stk b{font-size:19px}
+html.v4 #app>header.header--compact .xp-strip-lab,html.v4 #app>header.header--compact .xp-strip-stk,html.v4 #app>header.header--compact .xp-strip-chev{font-size:14.5px}
+html.v4 #app>header.header--compact .xp-strip .today-strip-divider{margin:0 3px}html.v4 #app>header.header--compact .xp-strip .today-strip-right{gap:7px}html.v4 #app>header.header--compact .xp-strip{gap:4px}
+html.v4 #app>header.header--compact .wg-pulse-name{font-size:14.5px}html.v4 #app>header.header--compact .wg-pulse-pct{font-size:15px}
+html.v4:not(:lang(en)) #app>header.header--compact :is(.metric-card-label,.steps-card__label,.steps-card__label-text){font-size:13px!important}
+}
+@media (min-width:360px) and (max-width:370px){html.v4 #app>header.header--compact .xp-strip-lab,html.v4 #app>header.header--compact .xp-strip-stk{font-size:13.5px}html.v4 #app>header.header--compact .today-strip-value,html.v4 #app>header.header--compact .today-strip-target,html.v4 #app>header.header--compact .xp-strip-stk b{font-size:18px}html.v4 #app>header.header--compact .xp-strip-brief{width:30px;height:30px}}
