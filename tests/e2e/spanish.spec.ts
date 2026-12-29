@@ -98,9 +98,9 @@ test('the first screen: the language button opens a list, closes on a tap outsid
 });
 
 test.describe('a phone in a language the app does not have yet', () => {
-  test.use({ locale: 'pt-BR' });
+  test.use({ locale: 'it-IT' });
   test('opens in English, even with Spanish second on the phone', async ({ page }) => {
-    await page.addInitScript(() => Object.defineProperty(navigator, 'languages', { get: () => ['pt-BR', 'es-US'] }));
+    await page.addInitScript(() => Object.defineProperty(navigator, 'languages', { get: () => ['it-IT', 'es-US'] }));
     await boot(page); await expect(label(page)).toContainText('Hunts');
     expect(await page.evaluate(() => localStorage.getItem('hb_lang'))).toBeNull();
   });
