@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.13';   // 4.0.12 (build 827) went to review 2026-12-27
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.13-w1667';   // 4.0.11
+  const APP_BUILD_TAG = '4.0.13-w1669';   // 4.0.11
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -10084,7 +10084,7 @@
         '<div class="arise-word"></div>' +
         '<div class="arise-name"></div>' +
         '<div class="arise-does"></div>' +
-        '<div class="arise-hint">TAP TO SEAL THE PACT</div>' +
+        '<div class="arise-hint">Tap to seal the pact</div>' +
       '</div>';
     document.body.appendChild(ov);
     requestAnimationFrame(function () { ov.classList.add('on'); });
@@ -19934,12 +19934,11 @@
         '<span class="sc-am-plate"><span class="sc-am-tile-top">' +
           towers +
           '<span class="sc-am-tx">' +
-            '<span class="sc-am-kick sc-am-kick--teal">Co-op</span>' +
-            '<span class="sc-am-duel">Gates</span>' +
+            '<span class="sc-am-kick sc-am-kick--teal">Co-op Gates</span>' +
           '</span>' +
         '</span>' +
         (ctOpen
-          ? '<span class="sc-am-foot"><span class="sc-am-cta sc-am-cta--teal">Open</span>' + chev('#86dccb') + '</span></span>'
+          ? '<span class="sc-am-foot"><span class="sc-am-cta sc-am-cta--teal">Enter</span>' + chev('#86dccb') + '</span></span>'
           : '<span class="sc-am-foot"><span class="sc-am-cta sc-am-cta--locked">' + lockGlyph + 'Sealed</span></span></span>') +
       '</button>';
     return '<div class="sc-arena-merged">' +
@@ -19971,13 +19970,13 @@
         '<div class="ao-open-kicker">THE ASCENT</div>' +
         '<div class="ao-open-spacer"></div>' +
         '<div class="ao-open-line ao-rise"><span class="q">“I was the first to climb.<br>No one has reached me since.”</span>' +
-          '<span class="by">— THE FIRST AWAKENED</span></div>' +
+          '<span class="by">— The First Awakened</span></div>' +
         '<div class="ao-open-obj">' +
-          '<span class="cell"><b>100</b><i>FLOORS</i></span><span class="div"></span>' +
-          '<span class="cell"><b>1</b><i>SUMMIT</i></span><span class="div"></span>' +
-          '<span class="cell"><b>1</b><i>TO BEAT</i></span>' +
+          '<span class="cell"><b>100</b><i>Floors</i></span><span class="div"></span>' +
+          '<span class="cell"><b>1</b><i>Summit</i></span><span class="div"></span>' +
+          '<span class="cell"><b>1</b><i>To beat</i></span>' +
         '</div>' +
-        '<button type="button" class="ao-open-cta ao-cta-glow" id="ao-begin-btn">BEGIN THE ASCENT ▸</button>' +
+        '<button type="button" class="ao-open-cta ao-cta-glow" id="ao-begin-btn">Begin the Ascent</button>' +
       '</div>' +
     '</div>';
   }
@@ -35641,7 +35640,7 @@
       title: function (c) { return '<span class="rm-d">' + esc(c.bossName || 'The boss') + '</span><br>has fallen.'; },
       stat: function (c) {
         var first = !(c && c.first === false);
-        return c.bossRank ? '<span class="rm-d">' + esc(String(c.bossRank)) + '</span>-rank boss' + (first ? ' · first kill' : '') : (first ? 'First kill' : 'Boss defeated');
+        return c.bossRank ? esc(String(c.bossRank)) + '-rank boss' + (first ? ' · first kill' : '') : (first ? 'First kill' : 'Boss defeated');
       },
       long: function (c) { return String(c.bossName || '').length > 16; },
       feel: 'Every blow was a step you took.',
@@ -71705,14 +71704,14 @@
       variant: 'normal',
       rank: null, movement: null,
       totalLine: null, bestDayLine: null, hookLine: null,
-      cta: 'ENTER THE NEW WEEK',
+      cta: 'Enter the new week',
     };
 
     if (!meRow) {
       // Zero-activity week — forward-framed, never a rebuke (owner-approved copy).
       model.variant = 'zero';
       model.hookLine = 'You weren’t on the board last week. Everyone starts at zero today — one walk puts you back on it.';
-      model.cta = 'START THE WEEK';
+      model.cta = 'Start the week';
       return model;
     }
 
@@ -71823,7 +71822,7 @@
         (model.hookLine ? '<div class="wr-hook">✦ ' + esc(model.hookLine) + '</div>' : '');
     }
     return '<div class="wr-card" role="document">' +
-      '<div class="wr-kicker">' + (model.variant === 'champion' ? 'CHAMPION · WEEK COMPLETE' : 'WEEK COMPLETE') + '</div>' +
+      '<div class="wr-kicker">' + (model.variant === 'champion' ? 'Champion · week complete' : 'Week complete') + '</div>' +
       '<div class="wr-range">' + esc(model.range) + '</div>' +
       _wrPodiumHtml(model.podium) +
       '<div class="wr-divider" aria-hidden="true"></div>' +
@@ -90859,9 +90858,7 @@
           // one-button sheet, saying what Apple Health does in the game.
           : '<h2 class="hk-preprompt-title">Connect Apple Health</h2>' +
             '<p class="hk-preprompt-body">' +
-              'Awakened reads your steps, sleep and workouts from Apple Health. They power your ' +
-              'boss hunts, the Worldgate and every leaderboard &mdash; the things other hunters ' +
-              'see.' + (HABITS_ON ? ' Your vows stay yours to tick.' : '') +
+              'Awakened reads your steps, sleep and workouts from Apple Health. They run your boss hunts, the Worldgate and the boards.' + (HABITS_ON ? ' Your vows stay yours to tick.' : '') +
             '</p>') +
         // Inline chip picker — collapsed by default, opens when the
         // step-goal value above is tapped. Reuses .habit-edit-stepgoal-*

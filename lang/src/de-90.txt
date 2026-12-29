@@ -490,3 +490,17 @@
 ~Level {0} in all three stats, kept even|Level {0} in allen drei Werten, gleichmäßig
 ~Your hunter. Tap to change your look|Dein Jäger. Tippe, um dein Aussehen zu ändern
 ~You choose what a win trains: Strength, Defense, Speed, or all three evenly. All of a win’s XP goes into your stats too, most of it into your pick. Level 20 is the top.|Du entscheidest, was ein Sieg trainiert: Stärke, Abwehr, Tempo oder alle drei gleichmäßig. Alle XP eines Siegs fließen auch in deine Werte, das meiste davon in deine Wahl. Level 20 ist das Höchste.
+~Tap to seal the pact|Tippe, um den Pakt zu besiegeln
+~Summit|Gipfel
+~To beat|Zu schlagen
+~Begin the Ascent|Aufstieg beginnen
+~Enter the new week|In die neue Woche
+~Start the week|Woche starten
+~Week complete|Woche beendet
+~Champion · week complete|Champion · Woche beendet
+~Enter|Betreten
+~{0} steps — your best week yet.|{0} Schritte – deine beste Woche bisher.
+~{0} steps — your second-best week.|{0} Schritte – deine zweitbeste Woche.
+~{0} steps — your third-best week.|{0} Schritte – deine drittbeste Woche.
+~{0}-rank boss · first kill|Rang-{0}-Boss · erster Sieg
+~Awakened reads your steps, sleep and workouts from Apple Health. They run your boss hunts, the Worldgate and the boards.|Awakened liest deine Schritte, deinen Schlaf und deine Trainings aus Apple Health. Sie treiben deine Boss-Jagden, das Welttor und die Ranglisten an.

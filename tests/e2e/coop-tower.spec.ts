@@ -145,7 +145,7 @@ test.describe('W1434 — Co-op Gates', () => {
     await toHome(page);
     const tile = page.locator('#sc-coop-btn');
     await expect(tile).toContainText('Gates');
-    await expect(tile.locator('.sc-am-cta')).toHaveText('Open');
+    await expect(tile.locator('.sc-am-cta')).toHaveText('Enter');
     await expect(tile).not.toHaveClass(/sc-am-tile--locked/);
     await tapTile(page);
     await expect(page.locator('#arena-overlay')).toBeVisible();

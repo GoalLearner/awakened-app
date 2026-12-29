@@ -460,3 +460,17 @@
 ~Level {0} in all three stats, kept even|3つの能力を均等にレベル{0}
 ~Your hunter. Tap to change your look|あなたのハンター。タップで見た目を変更
 ~You choose what a win trains: Strength, Defense, Speed, or all three evenly. All of a win’s XP goes into your stats too, most of it into your pick. Level 20 is the top.|勝利で何を鍛えるかを選べます。力、防御、速さ、または3つを均等に。勝利のXPはすべて能力にも入り、その多くが選んだものに入ります。最大はレベル20です。
+~Tap to seal the pact|タップして契りを結ぶ
+~Summit|頂
+~To beat|倒すべき相手
+~Begin the Ascent|塔を登り始める
+~Enter the new week|新しい週へ
+~Start the week|一週間を始める
+~Week complete|週間終了
+~Champion · week complete|チャンピオン ・ 週間終了
+~Enter|入る
+~{0} steps — your best week yet.|{0}歩 — これまでで最高の週です。
+~{0} steps — your second-best week.|{0}歩 — これまでで2番目の週です。
+~{0} steps — your third-best week.|{0}歩 — これまでで3番目の週です。
+~{0}-rank boss · first kill|{0}ランクのボス ・ 初討伐
+~Awakened reads your steps, sleep and workouts from Apple Health. They run your boss hunts, the Worldgate and the boards.|AwakenedはAppleヘルスケアから歩数、睡眠、ワークアウトを読み取ります。ボス狩り、ワールドゲート、ランキングはその記録で動きます。
