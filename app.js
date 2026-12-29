@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.13';   // 4.0.12 (build 827) went to review 2026-12-27
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.13-w1666';   // 4.0.11
+  const APP_BUILD_TAG = '4.0.13-w1667';   // 4.0.11
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -7050,16 +7050,12 @@
         ? 'Balance: ' + e.balance_after.toLocaleString('en-US')
         : '';
       const dateStr = _formatLedgerTs(e.ts);
-      const metaParts = [];
-      if (balanceStr) metaParts.push(balanceStr);
-      if (dateStr)    metaParts.push(dateStr);
-      const meta = metaParts.join(' · ');
       return (
         '<div class="souls-ledger-row">' +
-          '<span class="souls-ledger-row__delta ' + deltaCls + '">' + sign + abs + ' souls</span>' +
+          '<span class="souls-ledger-row__delta ' + deltaCls + '">' + sign + abs + '</span>' +
           '<div class="souls-ledger-row__main">' +
             '<div class="souls-ledger-row__label">' + esc(e.label || (isGain ? 'Souls earned' : 'Souls spent')) + '</div>' +
-            (meta ? '<div class="souls-ledger-row__meta">' + esc(meta) + '</div>' : '') +
+            '<div class="souls-ledger-row__meta"><span>' + esc(dateStr || '') + '</span><span>' + esc(balanceStr) + '</span></div>' +
           '</div>' +
         '</div>'
       );
@@ -7201,7 +7197,7 @@
     const bucket = _dhBucket(rarity);
     const rLabel = (typeof RARITY_LABELS === 'object' && RARITY_LABELS && RARITY_LABELS[rarity]) || rarity;
     const slot = String(e.slot || (card && card.slot) || '').toLowerCase();
-    const slotLabel = slot ? slot.toUpperCase() : 'RELIC';
+    const slotLabel = slot ? slot.charAt(0).toUpperCase() + slot.slice(1) : 'Relic';
     const artInner = (card && card.art_path)
       ? '<img src="' + esc(card.art_path) + '" alt="" loading="lazy" decoding="async">'
       : '<svg viewBox="0 0 24 24" fill="none" class="dh-glyph">' + (_DH_SLOTG[slot] || _DH_SLOTG._default) + '</svg>';
@@ -7216,7 +7212,7 @@
     const modeLabel = isCoop ? 'Co-op' : 'Solo';   // W768 — pairs with the renamed tabs (Solo/Co-op vocabulary)
     const modeIcon = isCoop ? _DH_COOP_SVG : _DH_DUNGEON_SVG;
     const name = esc(e.cardName || (card && card.name) || 'A relic');
-    const boss = esc(String(e.sourceLabel || 'A hunt').toUpperCase());
+    const boss = esc(String(e.sourceLabel || 'A hunt'));
     const unseen = (e.seen === false);
     return (
       '<button class="dh-row dh-row--' + bucket + '" type="button" data-drop-card="' + esc(e.cardId) + '" data-drop-id="' + esc(e.id) + '">' +
@@ -7689,11 +7685,9 @@
       ctx.fillStyle = '#f4f0ff';
       ctx.font = '700 84px "Cinzel", serif';
       ctx.fillText(String((typeof playerName === 'string' && playerName) || 'Hunter').toUpperCase().slice(0, 14), W / 2, 1310);
-      let classLine = '';
-      try { classLine = (typeof currentClass === 'string' && currentClass) ? String(getClass(rankId) || currentClass) : String(getClass(rankId) || ''); } catch (_) {}
       ctx.fillStyle = 'rgba(183,156,255,0.9)';
       ctx.font = '800 30px "JetBrains Mono", monospace';
-      ctx.fillText((classLine || 'AWAKENED').toUpperCase() + ' · ' + rankId + ' RANK', W / 2, 1372);
+      ctx.fillText(rankId + ' RANK', W / 2, 1372);
       // Latent grades row.
       let readings = []; try { readings = _swReadings(); } catch (_) {}
       const labels = ['ROAD', 'STAIR', 'QUIET', 'IRON'];
@@ -34045,7 +34039,7 @@
     _megaState = 'waiting';
     _AUD.mega = true; _audKick(true); _audSession();   // before the first note · W1658 — iOS may have taken the app's sound (W1571)
     const forge = kitId && window.MegaForge ? MegaForge.load(kitId).then(function (k) { if (mine()) _megaKit = k; }) : null;   // W1636
-    const load = Promise.all([_megaLoadScore().then(function (b) { if (mine()) _megaBuf = b; }), forge]);
+    const load = Promise.all([_megaLoadScore().then(function (b) { if (mine()) { _megaBuf = b; _megaJoin(); } }), forge]);
     const late = new Promise(function (res) { setTimeout(res, 2500); });   // never held longer than this by a slow phone
     Promise.all([Promise.race([load, late]), _megaWake(600)]).then(function (r) {
       if (!mine()) return;
@@ -34061,9 +34055,18 @@
     }).catch(function (e) { _logSwallow('mega:ready', e); if (mine()) begin(); });
   }
   let _megaAsk = null, _megaHidAt = 0;
+  // W1667 — a phone slow to open the song (over 2.5 s) began the reveal without it: the song now comes in where it should be
+  let _megaDue = null;
+  function _megaJoin() {
+    if (!_megaDue || _megaAudio) return;
+    const at = !_megaDue.at && _megaBeats.length ? _megaNow / 1000 : _megaDue.at + (performance.now() - _megaDue.t) / 1000;   // the beats' own clock while it runs
+    if (_megaBuf && at < _megaBuf.duration) _playMegaScore(at);
+  }
   function _playMegaScore(at) {
     try {
-      const ctx = _megaCtx(); if (!ctx || !_megaBuf) return;
+      const ctx = _megaCtx(); if (!ctx) return;
+      if (!_megaBuf) { _megaDue = { at: at || 0, t: performance.now() }; return; }
+      _megaDue = null;
       try { if (_AUD.ctx && _AUD.musicGain) { const m = _AUD.musicGain.gain, t = _AUD.ctx.currentTime; m.cancelScheduledValues(t); m.setValueAtTime(m.value, t); m.linearRampToValueAtTime(0.0001, t + 0.5); } } catch (_) {}   // a tower theme gives way to it
       const src = ctx.createBufferSource(), g = ctx.createGain(); src.buffer = _megaBuf; g.gain.value = 0.9;
       src.connect(g); g.connect(ctx.destination); src.start(0, at || 0);
@@ -34085,7 +34088,7 @@
     } catch (_) { try { a.src.stop(); } catch (_) {} }
   }
   function _cutMythicSfx() {
-    _megaPlay++; _megaAsk = null;
+    _megaPlay++; _megaAsk = null; _megaDue = null;
     if (_AUD.mega) { _AUD.mega = false; _audSession(); }
     if (!_megaAudio) { _megaBuf = null; return; }
     _megaFadeScore(_megaAudio, 0.9); _megaAudio = null; _megaBuf = null;
@@ -41280,11 +41283,11 @@
       shadow_monarch:['Reach S rank',   function (c) { return [c.totalPoints, 16000]; }],
       the_one:       ['Reach S+ rank',  function (c) { return [c.totalPoints, 48000]; }],
       golden_hour:   ['Earn 7,500 XP',  function (c) { return [c.totalPoints - _tierXpAdded(), 7500]; }],
-      first_awakening: ['Awaken a class', function (c) { return [c.hasClass ? 1 : 0, 1]; }],
+      first_awakening: ['Level 5 in a stat', function (c) { return [c.hasClass ? 1 : 0, 1]; }],
       specialist:    ['Level 10 in a stat', function (c) { return [c.maxStyleLv, 10]; }],
       master:        ['Level 20 in a stat', function (c) { return [c.maxStyleLv, 20]; }],
       polymath:      ['Level 5 in all three stats', function (c) { return [c.minStyleLv, 5]; }],
-      the_sage:      ['Awaken as a Sage', function (c) { return [c.isSage ? 1 : 0, 1]; }],
+      the_sage:      ['Level 5 in all three stats, kept even', function (c) { return [c.isSage ? 1 : 0, 1]; }],
       fully_awakened:['Level 20 in all three stats (+2,000 XP)', function (c) { return [c.minStyleLv, 20]; }],
       year_active:   ['365 days active', function (c) { return [c.activeDays, 365]; }],
     };
@@ -46620,99 +46623,16 @@
     return evaluateClass(currentClass).class;
   }
 
-  function isClassShifting() {
-    if (!HABITS_ON) return false;   // 4.0 — a class is kept
-    if (!currentClass || currentClass === 'CIVILIAN' || currentClass === 'SAGE') return false;
-    const levels    = _statLevels();
-    const top       = levels[0];
-    if (top.lv < CLASS_LV5_THRESHOLD) return false;
-    const currentLv = (levels.find(l => l.id === currentClass) || { lv: 0 }).lv;
-    if (top.id === currentClass || currentLv === 0) return false;
-    const ratio = top.lv / currentLv;
-    return ratio >= 1.10 && ratio < CLASS_SHIFT_DOMINANCE;  // 10–20% transition zone
-  }
-
-  function checkClassChange(silent) {
-    const result = evaluateClass(currentClass);
-
-    // Choice required: 2+ stats hit Lv5 simultaneously while still Civilian
-    if (result.choice && currentClass === 'CIVILIAN') {
-      if (silent) {
-        // Migration path — don't fire popup. User stays Civilian until they
-        // either next earn a single new Lv5 (auto-assign) or open the app
-        // and a level-up triggers the choice naturally.
-        return;
-      }
-      levelUpQueue.push({ type: 'classChoice', options: result.choice });
-      if (!levelUpActive) drainLevelUpQueue();
-      return;
-    }
-
-    if (result.class === currentClass) return;
-
-    const wasCivilian = (currentClass === 'CIVILIAN' || currentClass === null);
-    currentClass = result.class;
+  // W1667 — owner 2026-12-28: "remove these titles from the game". A class is no longer shown or announced anywhere; it only
+  // picks the picture of a hunter who wears no skin.
+  function checkClassChange() {
+    const result = evaluateClass(currentClass), next = result.choice && currentClass === 'CIVILIAN' ? result.choice[0] : result.class;
+    if (!next || next === currentClass) return;
+    currentClass = next;
     localStorage.setItem('hb_class', currentClass);
-    // Re-arm the morning digest so its title ("Awakened — Warrior") and
-    // its body (class-flavored copy) reflect the new class. This is
-    // best-effort and silent — it can no-op on web (Notif.reapplyDigest
-    // checks for the native plugin). Same goes for the 7 PM check-in
-    // and the 1 PM mid-day check-in (which also uses the class title).
-    try { Notif.reapplyDigest(); } catch (_) {}
-    try { Notif.reapplyCheckin(); } catch (_) {}
-    try { Notif.reapplyMidDay(); } catch (_) {}
-
-    if (!silent) {
-      // First-time awakening (Civilian → any class) gets a special celebration.
-      // Subsequent class shifts use the lighter class-change popup.
-      const isAwakening = wasCivilian && currentClass !== 'CIVILIAN';
-      const seenAwakeningKey = 'hb_awakened_once';
-      if (isAwakening && !localStorage.getItem(seenAwakeningKey)) {
-        localStorage.setItem(seenAwakeningKey, '1');
-        // Generate + persist the origin story BEFORE queuing — so the
-        // story is saved even if the user closes the app mid-celebration.
-        saveAwakeningIfMissing(currentClass);
-        levelUpQueue.push({ type: 'awakening', classData: CLASSES[currentClass] });
-      } else {
-        levelUpQueue.push({ type: 'class', classData: CLASSES[currentClass] });
-      }
-      if (!levelUpActive) drainLevelUpQueue();
-    }
     if (currentTab === 'profile') renderProfile();
   }
 
-  function showClassChangePopup(cls) {
-    const popup = document.getElementById('class-popup');
-    const card  = document.getElementById('class-popup-card');
-    card.style.borderColor = cls.color + '60';
-    card.style.boxShadow   = '0 0 48px ' + cls.color + '30';
-    card.style.setProperty('--cp-color', cls.color);
-    // Class emoji replaced with custom emblem icon. Falls back to empty
-    // if the class id isn't mapped (no broken image).
-    const _cpKey = (typeof currentClass === 'string') ? currentClass : null;
-    document.getElementById('class-popup-emoji').innerHTML = classIconHtml(_cpKey, { size: 72 });
-    document.getElementById('class-popup-name').textContent  = cls.name;
-    document.getElementById('class-popup-desc').textContent  = cls.desc;
-    popup.classList.remove('hidden');
-    void card.offsetWidth;
-    card.classList.add('cp-animate');
-    try { _hapticTick('SUCCESS'); } catch (_) {}   // W848 — was raw vibrate (iOS no-op)
-    let timer;
-    const dismiss = () => {
-      clearTimeout(timer);
-      popup.classList.add('hidden');
-      card.classList.remove('cp-animate');
-      levelUpActive = false;
-      drainLevelUpQueue();
-    };
-    // Same tap-disarm guard as the stat level-up popup — prevents one tap
-    // from blowing through several queued popups in a row.
-    popup.onclick = null;
-    setTimeout(() => { popup.onclick = dismiss; }, 400);
-    timer = setTimeout(dismiss, 3500);
-  }
-
-  // ── AWAKENING — first-ever class assignment celebration ──
   // ── ORIGIN STORY — generation + migration ───────────────
   function _formatOriginDate(dateStr) {
     try {
@@ -46852,219 +46772,6 @@
     save();
   }
 
-  function _awkAvatarSrc(classKey) {
-    const map = {
-      STR: 'avatar-warrior.png',  VIT: 'avatar-ranger.png',
-      INT: 'avatar-mage.png',     FOCUS: 'avatar-assassin.png',
-      WILL: 'avatar-paladin.png', WLT: 'avatar-merchant.png',
-      SAGE: 'avatar-sage.png',
-    };
-    // Look up by class key — classData passed in is from CLASSES[id]
-    // so resolve via reverse lookup on name/emoji.
-    for (const k in CLASSES) {
-      if (CLASSES[k] === classKey || CLASSES[k].name === classKey.name) return map[k] || 'avatar-base.png';
-    }
-    return 'avatar-base.png';
-  }
-
-  function playAwakeningFanfare() {
-    if (!soundEnabled) return;
-    try {
-      const ac = new (window.AudioContext || window.webkitAudioContext)();
-      const t0 = ac.currentTime;
-      // Heroic ascent — A4 → C#5 → E5 → A5 sustained, distinct from compound/PR
-      const notes = [
-        { f: 440.00, s: 0.00, d: 0.30, p: 0.22 },
-        { f: 554.37, s: 0.18, d: 0.32, p: 0.22 },
-        { f: 659.25, s: 0.36, d: 0.36, p: 0.24 },
-        { f: 880.00, s: 0.55, d: 1.40, p: 0.30 },
-        { f: 659.25, s: 0.55, d: 1.40, p: 0.18 },  // E5 layered with A5 for chord body
-      ];
-      notes.forEach(n => {
-        ['sine', 'triangle'].forEach(type => {
-          const osc = ac.createOscillator();
-          const gain = ac.createGain();
-          osc.type = type;
-          osc.frequency.setValueAtTime(n.f, t0 + n.s);
-          osc.connect(gain); gain.connect(ac.destination);
-          const peak = type === 'sine' ? n.p : n.p * 0.55;
-          gain.gain.setValueAtTime(0.0001, t0 + n.s);
-          gain.gain.exponentialRampToValueAtTime(peak, t0 + n.s + 0.04);
-          gain.gain.exponentialRampToValueAtTime(0.0001, t0 + n.s + n.d);
-          osc.start(t0 + n.s);
-          osc.stop(t0 + n.s + n.d + 0.05);
-        });
-      });
-    } catch (_) {}
-  }
-
-  function showAwakeningScreen(classData) {
-    const overlay = document.getElementById('awakening-screen');
-    if (!overlay) { levelUpActive = false; drainLevelUpQueue(); return; }
-    overlay.style.setProperty('--awk-color', classData.color);
-    document.getElementById('awk-avatar').src = _awkAvatarSrc(classData);
-    document.getElementById('awk-name').textContent = classData.name;
-    document.getElementById('awk-desc').textContent = classData.desc;
-
-    // Story text — revealed with typewriter after the avatar/title animation
-    const storyEl = document.getElementById('awk-story');
-    const hintEl  = document.getElementById('awk-hint');
-    _ownName(_originName());
-    const fullText = (originAwakening && originAwakening.text) ? _txt(originAwakening.text) : '';   // W1666 — in the hunter's language, before it is typed out
-    if (storyEl) {
-      storyEl.textContent = '';
-      storyEl.classList.remove('awk-story--done');
-    }
-    if (hintEl) hintEl.textContent = 'Tap to skip · or wait';
-
-    overlay.classList.remove('hidden');
-    void overlay.offsetWidth;
-    overlay.classList.add('awk-show');
-    playAwakeningFanfare();
-    try { _hapticTick('SUCCESS'); } catch (_) {}   // W848 — class awakening; was raw vibrate (iOS no-op)
-
-    // Typewriter — start after the content fade-in finishes (~800ms)
-    let typeIdx = 0;
-    let typing  = true;
-    let typeTimer = null;
-    const TYPE_MS = 28;
-
-    function tick() {
-      if (!typing || !storyEl) return;
-      typeIdx++;
-      storyEl.textContent = fullText.slice(0, typeIdx);
-      if (typeIdx >= fullText.length) {
-        typing = false;
-        if (storyEl) storyEl.classList.add('awk-story--done');
-        if (hintEl) hintEl.textContent = 'Tap to continue';
-        return;
-      }
-      typeTimer = setTimeout(tick, TYPE_MS);
-    }
-
-    function startTypewriter() {
-      if (!fullText) {
-        typing = false;
-        if (hintEl) hintEl.textContent = 'Tap to continue';
-        return;
-      }
-      typeTimer = setTimeout(tick, 0);
-    }
-    const startTimer = setTimeout(startTypewriter, 850);
-
-    // Auto-dismiss only AFTER the story has fully revealed (typing done) +
-    // a generous read time. Tap behavior: first tap skips typing, second
-    // tap dismisses.
-    let autoDismissTimer = null;
-    function scheduleAutoDismiss() {
-      autoDismissTimer = setTimeout(dismiss, 5500);
-    }
-    // Initial loose auto-dismiss in case story is empty
-    if (!fullText) scheduleAutoDismiss();
-
-    function dismiss() {
-      typing = false;
-      clearTimeout(typeTimer);
-      clearTimeout(startTimer);
-      clearTimeout(autoDismissTimer);
-      autoDismissTimer = null;
-      try { clearInterval(watchdog); } catch (_) {}   // W673 — the 200ms watchdog otherwise runs forever after a tap-to-skip (autoDismissTimer stays truthy → its self-clear never fires), leaking the interval + its closures every awakening.
-      overlay.classList.remove('awk-show');
-      overlay.classList.add('awk-hide');
-      overlay.addEventListener('animationend', () => {
-        overlay.classList.remove('awk-hide');
-        overlay.classList.add('hidden');
-        levelUpActive = false;
-        drainLevelUpQueue();
-      }, { once: true });
-      overlay.removeEventListener('click', onTap);
-    }
-    function onTap() {
-      if (typing) {
-        // Skip typewriter — show full text immediately
-        typing = false;
-        clearTimeout(typeTimer);
-        if (storyEl) {
-          storyEl.textContent = fullText;
-          storyEl.classList.add('awk-story--done');
-        }
-        if (hintEl) hintEl.textContent = 'Tap to continue';
-        scheduleAutoDismiss();
-      } else {
-        dismiss();
-      }
-    }
-    overlay.addEventListener('click', onTap);
-    // Watchdog — if story is so long that it might not finish within reason,
-    // start an auto-dismiss timer once typing completes naturally
-    const watchdog = setInterval(() => {
-      if (!typing && !autoDismissTimer) {
-        scheduleAutoDismiss();
-        clearInterval(watchdog);
-      }
-    }, 200);
-  }
-
-  // ── CLASS CHOICE — modal pick when 2+ stats hit Lv5 simultaneously
-  function showClassChoiceScreen(optionKeys) {
-    const overlay = document.getElementById('class-choice-screen');
-    const list    = document.getElementById('cc-options');
-    if (!overlay || !list) { levelUpActive = false; drainLevelUpQueue(); return; }
-
-    const cards = optionKeys.map(key => {
-      const c = CLASSES[key];
-      if (!c) return '';
-      return '<button class="cc-card" data-cc-key="' + esc(key) + '" ' +
-                  'style="--cc-color:' + c.color + '">' +
-        '<img class="cc-card-avatar" src="' + _awkAvatarSrc(c) + '" alt="">' +
-        '<div class="cc-card-name">' + esc(c.name) + '</div>' +
-        '<div class="cc-card-desc">' + esc(c.desc.split('.')[1] ? c.desc.split('.')[1].trim() : c.desc) + '</div>' +
-        '<div class="cc-card-cta">Choose ' + esc(c.name) + '</div>' +
-      '</button>';
-    }).join('');
-    list.innerHTML = cards;
-    list.classList.toggle('cc-options--rows', optionKeys.length > 2);   // W1666 — three paths: one a row
-
-    overlay.classList.remove('hidden');
-    void overlay.offsetWidth;
-    overlay.classList.add('cc-show');
-    try { _hapticTick('MEDIUM'); } catch (_) {}   // W848 — was raw vibrate (iOS no-op)
-
-    function commit(classKey) {
-      const wasCivilian = (currentClass === 'CIVILIAN' || !currentClass);
-      currentClass = classKey;
-      localStorage.setItem('hb_class', currentClass);
-      // Close the choice overlay immediately
-      overlay.classList.remove('cc-show');
-      overlay.classList.add('cc-hide');
-      overlay.addEventListener('animationend', () => {
-        overlay.classList.remove('cc-hide');
-        overlay.classList.add('hidden');
-        // Then queue the Awakening celebration if this was the first class
-        if (wasCivilian && !localStorage.getItem('hb_awakened_once')) {
-          localStorage.setItem('hb_awakened_once', '1');
-          // Save Chapter 2 now — survives if user closes the app
-          // before the celebration finishes. Belt-and-suspenders: also
-          // ensure Chapter 1 exists in case onboarding hook didn't fire.
-          saveBeginningIfMissing();
-          saveAwakeningIfMissing(classKey);
-          levelUpQueue.unshift({ type: 'awakening', classData: CLASSES[classKey] });
-        }
-        levelUpActive = false;
-        if (currentTab === 'profile') renderProfile();
-        drainLevelUpQueue();
-      }, { once: true });
-    }
-
-    list.querySelectorAll('.cc-card').forEach(btn => {
-      btn.addEventListener('click', e => {
-        e.stopPropagation();
-        commit(btn.getAttribute('data-cc-key'));
-      });
-    });
-    // No background-click dismiss — choice is mandatory.
-  }
-
   // ── LEVEL UP SCREENS ─────────────────────────────────────
 
   // ── W855 (Wave 2, ACKNOWLEDGED) — the System seizes the device ──────────
@@ -47194,15 +46901,9 @@
     // Rank name + class (prestige reuses these slots: name = "Prestige N",
     // the class-unlock line = the ascending star glyphs)
     document.getElementById('rankup-rank-name').textContent   = isPrestige ? ('Prestige ' + prestigeLevel) : rank.label;
-    // W941 — the class line only when the class actually changed. E and D are
-    // both Civilian (getClass), so the first rank-up used to read "CLASS
-    // UNLOCKED: CIVILIAN" — the unawakened default, nothing unlocked.
     {
       const classEl = document.getElementById('rankup-class-unlock');
-      const prevId  = ctx.oldRankId || _prevRankId(rank.id);
-      const classChanged = getClass(rank.id) !== getClass(prevId);
       if (isPrestige)        { classEl.textContent = prestigeStars(prestigeLevel); classEl.classList.remove('hidden'); }
-      else if (classChanged) { classEl.textContent = 'New class: ' + getClass(rank.id); classEl.classList.remove('hidden'); }
       else                   { classEl.textContent = ''; classEl.classList.add('hidden'); }
     }
     document.getElementById('rankup-xp-line').innerHTML = '<b>' + totalPoints.toLocaleString() + '</b><span>total XP</span>';
@@ -47662,9 +47363,6 @@
     }
     else if (item.type === 'rank')        showRankUpScreen(item.rank, null, { oldRankId: item.oldRankId || null });
     else if (item.type === 'prestige')    showRankUpScreen(getRank(totalPoints), item.level);
-    else if (item.type === 'class')       showClassChangePopup(item.classData);
-    else if (item.type === 'awakening')   showAwakeningScreen(item.classData);
-    else if (item.type === 'classChoice') showClassChoiceScreen(item.options);
     else if (item.type === 'perfectday')  showPerfectDayScreen(item);
     else if (item.type === 'subrank') {
       // W965 — was a 2.8s non-blocking toast on the habit-toast pipeline
@@ -48977,127 +48675,6 @@
     document.addEventListener('keydown', (e) => {
       if (e.key !== 'Escape') return;
       if (!sheet.classList.contains('hidden')) closeStreaksSheet();
-    });
-  }
-
-  // ── CLASS DETAIL SHEET ───────────────────────────────────
-  // Tap the class emblem on the Status tab → showcases the emblem at
-  // hero size + class info + linked stats + (if awakened) Chapter 2
-  // origin story excerpt. Provides the "tap to learn more" affordance
-  // for the class identity feature.
-  function openClassDetail(classKey) {
-    const cls = (typeof CLASSES === 'object') && CLASSES[classKey];
-    if (!cls) return;
-    const body = document.getElementById('class-detail-body');
-    if (!body) return;
-
-    // Linked stat list — for non-Sage classes, show the primary stat;
-    // for Sage, list all six. (Civilian gets a "no class yet" hint.)
-    let linkedStatsHTML = '';
-    if (classKey === 'CIVILIAN') {
-      linkedStatsHTML =
-        '<div class="cd-stats-label">UNAWAKENED</div>' +
-        '<div class="cd-stats-hint">' + (HABITS_ON ? 'Train any stat to Lv5 to find your path.' : 'Reach level 5 in a stat.') + '</div>';
-    } else if (classKey === 'SAGE') {
-      const tiles = (HABITS_ON ? STATS : STYLES3).map(st =>
-        '<div class="cd-stat-tile" style="--cd-tile-color:' + st.color + '">' +
-          statIconHtml(st, { size: 22 }) +
-          '<span class="cd-stat-tile-label">' + esc(st.label) + '</span>' +
-        '</div>'
-      ).join('');
-      linkedStatsHTML =
-        '<div class="cd-stats-label">' + (HABITS_ON ? 'UNIFIES ALL SIX STATS' : 'ALL THREE STATS') + '</div>' +
-        '<div class="cd-stats-grid cd-stats-grid--six">' + tiles + '</div>';
-    } else {
-      const sty = HABITS_ON ? null : STYLES3[{ STR: 0, WILL: 1, INT: 1, FOCUS: 2, VIT: 2 }[classKey]] || null;   // 4.0 — Warrior; Tank and Mage; Assassin and Ranger
-      const st = HABITS_ON ? STATS.find(s => s.id === classKey) : sty;
-      if (st) {
-        const lv = sty ? styleLevel(sty) : (typeof statLevel === 'function')
-          ? statLevel((stats[st.id] && stats[st.id].pts) || 0)
-          : 0;
-        linkedStatsHTML =
-          '<div class="cd-stats-label">' + (HABITS_ON ? 'PRIMARY STAT' : 'STAT') + '</div>' +
-          '<div class="cd-stat-tile cd-stat-tile--single" style="--cd-tile-color:' + st.color + '">' +
-            statIconHtml(st, { size: 28 }) +
-            '<span class="cd-stat-tile-label">' + esc(st.label) + '</span>' +
-            '<span class="cd-stat-tile-lv">Lv.' + lv + '</span>' +
-          '</div>';
-      }
-    }
-
-    // Chapter 2 excerpt — only if the user has awakened into this exact class.
-    let chapterHTML = '';
-    if (classKey !== 'CIVILIAN' &&
-        originAwakening && originAwakening.text && originAwakening.classKey === classKey) {
-      chapterHTML =
-        '<div class="cd-chapter-section">' +
-          '<div class="cd-chapter-label">⚔️ THE AWAKENING'.replace('⚔️ ', '') +
-            (originAwakening.dateDisplay ? ' · ' + esc(originAwakening.dateDisplay) : '') +
-          '</div>' +
-          '<div class="cd-chapter-text">' + esc(originAwakening.text) + '</div>' +
-        '</div>';
-    }
-
-    body.innerHTML =
-      '<div class="cd-emblem-wrap" style="--cd-color:' + cls.color + '">' +
-        classIconHtml(classKey, { size: 144, eager: true }) +
-      '</div>' +
-      '<div class="cd-name" style="color:' + cls.color + '">' + esc(cls.name) + '</div>' +
-      '<div class="cd-desc">' + esc(cls.desc) + '</div>' +
-      '<div class="cd-stats-section">' + linkedStatsHTML + '</div>' +
-      chapterHTML;
-
-    document.getElementById('class-detail-overlay').classList.remove('hidden');
-    document.getElementById('class-detail-sheet').classList.remove('hidden');
-  }
-
-  function closeClassDetail() {
-    document.getElementById('class-detail-overlay').classList.add('hidden');
-    document.getElementById('class-detail-sheet').classList.add('hidden');
-  }
-
-  function setupClassDetail() {
-    const overlay  = document.getElementById('class-detail-overlay');
-    const sheet    = document.getElementById('class-detail-sheet');
-    const closeBtn = document.getElementById('class-detail-close-btn');
-    if (!overlay || !sheet) return;
-
-    overlay.addEventListener('click', closeClassDetail);
-    if (closeBtn) closeBtn.addEventListener('click', closeClassDetail);
-
-    // Delegated click on the entire class line (name + emblem). Every
-    // render of the Status hero rebuilds the line, so a body-level
-    // listener keeps it wired without re-attaching per render. Both the
-    // text and the emblem are valid tap targets.
-    document.addEventListener('click', (e) => {
-      const t = e.target && e.target.closest && e.target.closest('.sc-hero-class[data-class-key]');
-      if (!t) return;
-      e.stopPropagation();
-      const key = t.getAttribute('data-class-key') || currentClass;
-      openClassDetail(key);
-    });
-    // Keyboard activation — Enter / Space on the focused class line
-    document.addEventListener('keydown', (e) => {
-      if (e.key !== 'Enter' && e.key !== ' ') return;
-      const t = document.activeElement;
-      if (!t || !t.classList || !t.classList.contains('sc-hero-class')) return;
-      e.preventDefault();
-      const key = t.getAttribute('data-class-key') || currentClass;
-      openClassDetail(key);
-    });
-
-    // Swipe-down dismiss
-    if (typeof attachSheetDismissGesture === 'function') {
-      attachSheetDismissGesture(sheet, overlay, closeClassDetail, {
-        baseTransform:  'translateX(-50%) ',
-        handleSelector: '.class-detail-drag-handle, .class-detail-header',
-        scrollTarget:   '.class-detail-body',
-      });
-    }
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key !== 'Escape') return;
-      if (!sheet.classList.contains('hidden')) closeClassDetail();
     });
   }
 
@@ -52554,7 +52131,7 @@
   // with owned:false until purchased. The 'class' entry equips '' (clear) → the
   // class default. `file` is what getAvatarSrc returns + what syncs as avatar_id.
   const AVATAR_SKINS = [
-    { id: 'class',            name: 'Your Class', file: '',                    klass: true },
+    { id: 'class',            name: 'Default', file: '',                    klass: true },
     { id: 'avatar-warrior.png',  name: 'Warrior',  file: 'avatar-warrior.png'  },
     { id: 'avatar-ranger.png',   name: 'Ranger',   file: 'avatar-ranger.png'   },
     { id: 'avatar-mage.png',     name: 'Mage',     file: 'avatar-mage.png'     },
@@ -53144,8 +52721,6 @@
     const v4Streak   = HABITS_ON ? null : dayStreak();   // 4.0
     const todayDone  = (completions[today] || []).length;
     const todaySched = habits.filter(isScheduledToday).length;
-    const cls        = CLASSES[currentClass] || CLASSES.SAGE;
-    const shifting   = isClassShifting();
 
     // v3 Phase 1z.12 — Status card rebuilt as Direction B "Premium Character
     // Sheet" (Claude Design handoff). Markup restructured into:
@@ -53220,32 +52795,15 @@
               (localStorage.getItem('hb_hunter_name_claimed') === '1'
                 ? ''
                 : '<button class="sc-edit-btn" id="sc-name-edit" aria-label="Edit name">✎</button>') +
-              // W1020 — the equipped Arena title, as a plate beside the name (nothing when no title is equipped)
-              (function () { let t = null, burn = false, gem = ''; try { const eq = getEquippedArenaTitle(); t = eq && eq.name; burn = !!eq && _titleBurns(eq.id, _titleInkLocal().id); if (eq && eq.id === 'beyond_architect') gem = '<i class="' + _titleGemCls(eq.id).trim() + '" aria-hidden="true"></i>'; } catch (_) {} return t ? '<span class="sc-title-chip' + (burn ? ' sc-title-chip--fire' : '') + '">' + gem + (burn ? '<span class="ttl-fire">' + esc(t) + '</span>' : esc(t)) + '</span>' : ''; })() +   // W1348
             '</div>' +
-            // Inline stat strip — carries .sc-hero-class + data-class-key
-            // on the class segment so the existing class-detail delegated
-            // click handler (at ~line 9255) still fires.
-            // v3 Phase 1z.227 — dropped the "<N> PTS" middle
-            // segment per product direction. Rank + class are
-            // now the only identity tokens on this strip; the
-            // total-XP value still appears in the bottom "85
-            // TOTAL XP" stat cell so the number isn't lost.
             '<div class="sc-identity-strip">' +
               '<span class="sc-identity-rank" data-rank="' + esc(rank.id) + '">' + esc(rank.id) + ' Rank' +
                 (scPrestige > 0 ? ' ' + prestigeStars(scPrestige) : '') + '</span>' +
-              '<span class="sc-identity-sep">·</span>' +
-              '<span class="sc-identity-class sc-hero-class" style="color:' + cls.color + '" data-class-key="' + esc(currentClass) + '" role="button" tabindex="0" aria-label="Class details">' +
-                '<span class="sc-hero-class-name">' + esc(cls.name || '') + '</span>' +
-                '<span class="sc-tap-cue" aria-hidden="true">›</span>' +   // W490 — tappability cue (class details)
-              '</span>' +
+              // W1020 — the equipped title (nothing when none is) · W1667 — beside the rank, where the class was
+              (function () { let t = null, burn = false, gem = ''; try { const eq = getEquippedArenaTitle(); t = eq && eq.name; burn = !!eq && _titleBurns(eq.id, _titleInkLocal().id); if (eq && eq.id === 'beyond_architect') gem = '<i class="' + _titleGemCls(eq.id).trim() + '" aria-hidden="true"></i>'; } catch (_) {} return t ? '<span class="sc-identity-sep">·</span><span class="sc-title-chip' + (burn ? ' sc-title-chip--fire' : '') + '">' + gem + (burn ? '<span class="ttl-fire">' + esc(t) + '</span>' : esc(t)) + '</span>' : ''; })() +   // W1348
               // W1605 — the Shadow Army plate at the row's end (renderShadowStrip fills it; hidden until the first shadow)
               '<button type="button" id="shadow-strip" class="shadow-strip hidden" data-open-shadows aria-label="Open your Shadow Army"></button>' +
             '</div>' +
-            // W1119 — the class flavor line is gone (owner 2026-10-31); only a Civilian keeps it,
-            // because it says how to awaken a class. The Shadow Army strip took the space.
-            (cls === CLASSES.CIVILIAN ? '<div class="sc-awakening-msg">' + esc(cls.desc) + '</div>' : '') +
-            (shifting ? '<div class="sc-shifting" style="margin-top:6px">Class shifting</div>' : '') +
           '</div>' +
         '</div>' +
         // v3 W206 — repurposed from the old "Awakening Path" lore entry
@@ -53295,7 +52853,7 @@
                 '<span class="sc-hunter-floor" aria-hidden="true"></span>' +
                 '<span class="sc-hunter-fig">' +
                   '<img id="sc-avatar-img" class="sc-avatar' + (justChanged ? ' sc-avatar-changed' : '') + '" ' +
-                       'src="' + src + '" alt="' + esc(cls.name) + ' avatar — tap to change your look" ' +
+                       'src="' + src + '" alt="Your hunter. Tap to change your look" ' +
                        'loading="eager" ' +
                        'role="button" tabindex="0" ' +
                        'style="cursor:pointer">' +
@@ -56529,16 +56087,6 @@
   // over repair. The Health reads it consumed (getStepsToday /
   // getFlightsClimbedToday / lb sleep state) all remain live for verification.
   function updateHeaderMetrics() {
-    // ── Rank class-affinity sub (top-right of rank card) ─────
-    try {
-      const subEl = document.getElementById('rank-class-sub');
-      if (subEl) {
-        const cls = (typeof currentClass !== 'undefined' && currentClass) ? currentClass : 'CIVILIAN';
-        const def = (typeof CLASSES !== 'undefined') ? CLASSES[cls] : null;
-        subEl.textContent = (def && def.name ? def.name : 'CIVILIAN').toUpperCase();
-      }
-    } catch (_) {}
-
     // ── Week card: XP this calendar week (Sun 00:00 → Sat 23:59) ─
     try {
       const now = new Date();
@@ -59633,7 +59181,7 @@
       body: 'A day’s boss pays by how hard it is for you: 25 for a boss of your own rank, so four of them fill your day at any rank. Each rank above you pays 10 more; a boss below pays less: 13 one rank down, 7 two down, 3 after that. Bosses that take two or three days pay by their own rank instead: 20 at E, 25 at D, 30 at C, 45 at B, 60 at A, 75 at S (less for a boss below you). Weekly bosses pay 25 at E, 35 at D, 45 at C, 60 at B, 80 at A, 100 at S (less for a boss below you). No boss pays more than 100. A co-op hunt’s XP is split evenly between the hunters who did something, and no hunter’s part counts past 60% of its goal (40% in a hunt for three). Every won raid of the Grinning God pays 100 to each hunter who helped. Solo and co-op wins pay up to 100 a day, and a co-op boss pays once a day, for your best kill of it. Weekly bosses, bosses that take two or three days (solo or co-op), the Worldgate and the Grinning God pay on top of that. Each rank is cut into three divisions, and opens the next gate.',
       tip:  'Hunt at your own rank.' },
     { id: 'compound', glyph: 'stats', title: 'TRAINING',
-      body: 'You choose what a win trains: Strength, Defense, Speed, or all three evenly. All of a win’s XP goes into your stats too, most of it into your pick. At level 5 a stat awakens your class, and level 20 is the top.',
+      body: 'You choose what a win trains: Strength, Defense, Speed, or all three evenly. All of a win’s XP goes into your stats too, most of it into your pick. Level 20 is the top.',
       tip:  'Change it on Status whenever you like.' },
     { id: 'stats', glyph: 'vows', title: 'THE STREAK',
       body: 'A day counts when you win a hunt. One day off a week does not break it. At 30, 90 and 365 days it pays souls.',
@@ -60449,8 +59997,8 @@
   var _STAGE_SURFACES = [
     ['levelup',  'flag', function () { return typeof levelUpActive !== 'undefined' && !!levelUpActive; }],
     ['levelup',  'dom',  function () {
-      return ['first-win-overlay', 'rankup-screen', 'comeback-screen', 'firstverify-screen', 'class-popup', 'awakening-screen',
-              'class-choice-screen', 'perfect-day-screen', 'statlvl-popup', 'fm-pointer-overlay',
+      return ['first-win-overlay', 'rankup-screen', 'comeback-screen', 'firstverify-screen',
+              'perfect-day-screen', 'statlvl-popup', 'fm-pointer-overlay',
               'divup-screen'].some(_stageVis) || _stageOn('.ack-overlay');   // W966 — W965 shipped without this
     }],
     ['boss',     'flag', function () { return typeof _bossResultBusy !== 'undefined' && !!_bossResultBusy; }],
@@ -60905,7 +60453,7 @@
     const nw = Math.min(760, ctx.measureText(name).width), left = (W - nw - 128) / 2;
     if (crest) ctx.drawImage(crest, left, 752, 108, 130);
     t(name, left + 128, 850, '700', 92, S, '#fff', 'left', 760);
-    const meta = [_txt('Rank ' + (data.rank || 'E')), _txt('Division ' + (data.division || 'I')), _txt(data.className || 'Hunter')];
+    const meta = [_txt('Rank ' + (data.rank || 'E')), _txt('Division ' + (data.division || 'I'))];
     if (data.crowns > 0) meta.push(data.crowns + '× ' + _txt('Champion'));   // W323 — weekly Step Crowns
     const floor = data.floor > 0 ? _txt('Floor ' + data.floor) + (data.bandName ? ' · ' + _txt(data.bandName) : '') : '';
     t(meta.join(' · '), W / 2, floor ? 928 : 958, '500', 42, S, '#d9c79c', 'center', 1040);
@@ -61070,7 +60618,6 @@
   // matching the casual voice of the boss-kill cards.
   function _hrShareCopy(data) {
     data = data || {};
-    const cls = (data.className && data.className !== 'Awakened') ? data.className : 'hunter';
     const rank = data.rank || 'E';
     const bits = [];
     if (data.floor && data.floor > 0) bits.push('Floor ' + data.floor + ' of the Ascent');
@@ -61079,7 +60626,7 @@
     // W898 — the sender's own alias + code, so a viral share is CONNECTABLE.
     let _me = '';
     try { _me = (lbGetMyAlias() || localStorage.getItem('hb_name') || '').trim(); } catch (_) {}
-    return "I'm a Rank " + rank + ' ' + cls + ' in Awakened' + tail + '. ' + SHARE_LINE +
+    return "I'm a Rank " + rank + ' hunter in Awakened' + tail + '. ' + SHARE_LINE +
       (_me ? ' Add me: ' + _me + '.' : '') + _inviteCodeSuffix();
   }
 
@@ -73883,10 +73430,9 @@
   }
   // The hunter's own row (the leaderboard card) — name, rank, class, today's steps.
   function _wxMe() {
-    const me = { name: 'you', rank: 'E', cls: 'Hunter', steps: 0 };
+    const me = { name: 'you', rank: 'E', steps: 0 };
     try { const u = window.Auth && Auth.getCurrentUser && Auth.getCurrentUser(); if (u && u.alias) me.name = _dn(u.alias) || me.name; } catch (_) {}
     try { me.rank = getRank(totalPoints).id; } catch (_) {}
-    try { me.cls = (CLASSES[currentClass] && currentClass !== 'CIVILIAN') ? CLASSES[currentClass].name : 'Hunter'; } catch (_) {}
     try { me.steps = (loadLeaderboardState().steps_daily || {})[getDeviceLocalDate()] | 0; } catch (_) {}
     return me;
   }
@@ -73976,13 +73522,13 @@
     const lookR = function (file) { const s = _wxSkinById(file); return s ? s.r : 'F'; };
     const lookName = function (file) {
       const s = _wxSkinById(file); if (s) return s.n;
-      if (!file) return me.cls;
-      const f = AVATAR_SKINS.find(function (x) { return x.file === file; }); return f ? f.name : 'Your Class';
+      if (!file) return 'Default';
+      const f = AVATAR_SKINS.find(function (x) { return x.file === file; }); return f ? f.name : 'Default';
     };
     const subHTML = function (file) {
       const s = _wxSkinById(file);
       if (s) return '<span class="wx-rar" style="' + _wxTintStyle('c', WX_RAR[s.r].c) + '">' + WX_RAR[s.r].n + '</span>';
-      return !file ? '<span class="wx-tagc">Your class</span>' : '';
+      return '';
     };
     const medTint = function (file) { const r = lookR(file); return WX_RAR[r] ? WX_RAR[r].c : '#8fa0ff'; };
     // W1106 — how the worn skin was earned (owner 2026-10-27: "see how they earned these skins"):
@@ -74048,7 +73594,7 @@
     const cardIn = function () {
       const ik = _wxInk(S.ink);   // W1143
       return '<div class="wx-card-in"><span class="wx-crest"><span class="wx-art" style="' + _wxLookArt(S.look) + '"></span></span><div class="wx-card-id"><div class="wx-card-nm' + ik.cls + '"' + (ik.style ? ' style="' + ik.style + '"' : '') + '>' + esc(me.name) + '</div>' +
-        '<div class="wx-card-cl"><i></i>Rank ' + esc(me.rank) + ' · ' + esc(me.cls) + '</div></div><div class="wx-card-sc"><b>' + _wxFmt(me.steps) + '</b><small>Steps</small></div></div>';
+        '<div class="wx-card-cl"><i></i>Rank ' + esc(me.rank) + '</div></div><div class="wx-card-sc"><b>' + _wxFmt(me.steps) + '</b><small>Steps</small></div></div>';
     };
     const bgArt = function (id) { return id === 'basic' ? '<div class="wx-art wx-basic"></div>' : '<div class="wx-art" style="' + _wxBgArt(id) + '"></div>'; };
     const btTile = function (b) {
@@ -74597,7 +74143,7 @@
       const sound = function (n) { try { if (n === 'tap') _audCue('ui_tap'); else if (n) playSfx(n); } catch (_) {} };
       const rowIn = function (lookFile) {
         return '<div class="ex-r-scrim"></div><div class="ex-r-in"><span class="ex-r-crest"><span class="ex-r-p" style="background-image:' + _exUrl(_wxArtUrl(lookFile || _classDefaultAvatar())) + '"></span></span>' +
-          '<div class="ex-r-id"><b>' + esc(me.name) + '</b><span><i></i>RANK ' + esc(me.rank) + ' · ' + esc(String(me.cls).toUpperCase()) + '</span></div><div class="ex-r-sc"><b>' + _wxFmt(me.steps) + '</b><small>STEPS</small></div></div>';
+          '<div class="ex-r-id"><b>' + esc(me.name) + '</b><span><i></i>RANK ' + esc(me.rank) + '</span></div><div class="ex-r-sc"><b>' + _wxFmt(me.steps) + '</b><small>STEPS</small></div></div>';
       };
       const rowBgStyle = function (id) { return id ? _exBgStyle(id) : 'background:linear-gradient(180deg,#1d1b40,#131230)'; };
       function seq(steps) {
@@ -83877,7 +83423,7 @@
     document.getElementById('stat-detail-label').textContent = st.label;
     document.getElementById('stat-detail-name').textContent  = style ? '' : st.name;
     document.getElementById('stat-detail-level').textContent =
-      'Level ' + level + (level >= 20 ? (style ? ' · Max' : '  ·  MAX 👑') : '');
+      'Level ' + level + (level >= 20 ? ' · Max' : '');
 
     // Progress bar (animate after paint; gold when maxed)
     const bar    = document.getElementById('stat-detail-prog-bar');
@@ -88716,12 +88262,7 @@
     // word "Civilian" pairs awkwardly with "Awakened — " (they're literally
     // not awakened yet).
     function composeDigestTitle() {
-      let cls = null;
-      try { cls = (typeof currentClass === 'string') ? currentClass : null; } catch (_) {}
-      if (!cls || cls === 'CIVILIAN') return 'Awakened';
-      let name = '';
-      try { name = (typeof CLASSES === 'object' && CLASSES[cls] && CLASSES[cls].name) || ''; } catch (_) {}
-      return name ? ('Awakened — ' + name) : 'Awakened';
+      return 'Awakened';
     }
 
     // Body: combines player name + today's habit count + day-of-week
@@ -93914,7 +93455,6 @@
     setupCustomHabitModal();
     setupReminderOfferModal();
     setupStreaksSheet();
-    setupClassDetail();
     setupNotifTapRouting();
     setupStatDetail();
     setupSettings();

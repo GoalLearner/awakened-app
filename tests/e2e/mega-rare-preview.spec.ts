@@ -118,6 +118,15 @@ test('every mythic is forged in its own shape, then its card is there and the fo
   }
 });
 
+/* W1667 — a phone slow to open the song: past 2.5 s the reveal begins without it, and the song comes in where it should be. */
+test('the song is late: it joins the reveal in time for the strike', async ({ page }) => {
+  await page.route('**/mythic_score.m4a', async (r) => { await new Promise((f) => setTimeout(f, 4500)); await r.continue(); });
+  await boot(page, 'owner');
+  await page.locator('body').click({ position: { x: 5, y: 300 } });
+  await reveal(page, 'nightfall_blade');
+  expect(Math.abs(await atStrike(page) - 6.42)).toBeLessThan(0.35);
+});
+
 test('no forging pictures: the reveal plays as it did before', async ({ page }) => {
   await page.route('**/relics3d/*-hot.webp', (r) => r.abort());
   await boot(page, 'owner');

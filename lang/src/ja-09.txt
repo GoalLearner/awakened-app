@@ -447,3 +447,16 @@
 ~Not because nothing tested it. Because breaking had stopped being an option.|試練がなかったからではない。折れるという選択肢を捨てたからだ。
 ~Not because of luck. Because one path was never enough.|運ではない。一つの道では足りなかったからだ。
 ~The Awakening had begun.|覚醒が始まった。
+~Body|胴
+~Boots|靴
+~Gloves|手袋
+~Amulet|首飾り
+~Helm|兜
+~Weapon|武器
+~Relic|遺物
+~Level {0} · Max|レベル{0} · 最大
+~Level {0}|レベル{0}
+~Level {0} in a stat|どれか1つの能力でレベル{0}
+~Level {0} in all three stats, kept even|3つの能力を均等にレベル{0}
+~Your hunter. Tap to change your look|あなたのハンター。タップで見た目を変更
+~You choose what a win trains: Strength, Defense, Speed, or all three evenly. All of a win’s XP goes into your stats too, most of it into your pick. Level 20 is the top.|勝利で何を鍛えるかを選べます。力、防御、速さ、または3つを均等に。勝利のXPはすべて能力にも入り、その多くが選んだものに入ります。最大はレベル20です。

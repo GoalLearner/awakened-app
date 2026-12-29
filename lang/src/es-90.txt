@@ -416,3 +416,16 @@
 ~Not because nothing tested it. Because breaking had stopped being an option.|No porque nada lo pusiera a prueba. Porque rendirse ya no era una opción.
 ~Not because of luck. Because one path was never enough.|No por suerte. Porque un solo camino nunca fue suficiente.
 ~The Awakening had begun.|El Despertar había comenzado.
+~Body|Cuerpo
+~Boots|Botas
+~Gloves|Guantes
+~Amulet|Amuleto
+~Helm|Yelmo
+~Weapon|Arma
+~Relic|Reliquia
+~Level {0} · Max|Nivel {0} · Máx.
+~Level {0}|Nivel {0}
+~Level {0} in a stat|Nivel {0} en un atributo
+~Level {0} in all three stats, kept even|Nivel {0} en los tres atributos, parejos
+~Your hunter. Tap to change your look|Tu cazador. Toca para cambiar tu aspecto
+~You choose what a win trains: Strength, Defense, Speed, or all three evenly. All of a win’s XP goes into your stats too, most of it into your pick. Level 20 is the top.|Tú eliges qué entrena una victoria: Fuerza, Defensa, Velocidad, o las tres por igual. Toda la XP de una victoria también va a tus atributos, la mayor parte al que elegiste. El nivel 20 es lo máximo.

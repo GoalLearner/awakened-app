@@ -4367,7 +4367,7 @@ test.describe('AH · One rank-up screen (W941)', () => {
     expect(r.badge).toBe('D');
     expect(r.soulsLine).toContain('+50 souls');
     expect(r.faLine).toBeTruthy();
-    expect(r.classLine).toBeNull();          // E and D are both Civilian: nothing unlocked
+    expect(r.classLine).toBeNull();          // W1667 — classes are gone
     expect(r.share).toBe(false);             // C rank and up
     expect(r.premium).toBe(false);           // C rank and up, even with IAP live
     expect(r.coach).toBe(false);
@@ -4406,7 +4406,7 @@ test.describe('AH · One rank-up screen (W941)', () => {
     expect(r.screen).toBe(true);
     expect(r.badge).toBe('C');
     expect(r.soulsLine).toContain('+100 souls');
-    expect(r.classLine).toBe('New class: Apprentice Hunter');
+    expect(r.classLine).toBeNull();          // W1667 — classes are gone
     expect(r.share).toBe(true);
     expect(r.premium).toBe(true);
     expect(r.report).toBe(false);            // offered = the button was shown; nothing opened itself
@@ -7972,7 +7972,7 @@ test.describe('BT · Status tab interactive (W1020)', () => {
     await page.evaluate(() => document.getElementById('tab-profile')!.click());
     await expect(page.locator('#status-content .sc-hunter')).toHaveClass(/sc-hunter--risk/, { timeout: 6_000 });
     await expect(page.locator('#status-content .sc-hunter-g')).toHaveCount(2);
-    await expect(page.locator('#status-content .sc-title-chip')).toHaveText('Duelist');
+    await expect(page.locator('#status-content .sc-identity-strip .sc-title-chip')).toHaveText('Duelist');   // W1667 — beside the rank
     await expect(page.locator('#status-content .sc-share-btn[data-bkshare]')).toHaveText('Share card');
     await expect(page.locator('#status-content [data-open-statuswindow], #status-content .sc-share-link')).toHaveCount(0);
     await expect(page.locator('#sc-avatar-img')).toHaveCount(1);

@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-title" content="Awakened">
   <meta name="theme-color" content="#0a0a0a">
   <!-- W1588 — the hunter's language. First, so the page is never seen in the wrong one. -->
-  <script src="lang/lang.js?v=47"></script>
+  <script src="lang/lang.js?v=48"></script>
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="icon-192.png">
   <title data-own>Awakened</title>
@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=JetBrains+Mono:wght@400;500;700;800&family=Grenze+Gotisch:wght@400..900&family=Chakra+Petch:wght@500;600;700&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Sofia+Sans:wght@400;500;600;700;800&family=Sofia+Sans+Condensed:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=1043">
+  <link rel="stylesheet" href="styles.css?v=1044">
   <!-- Preload tab-bar icons so they render instantly on first paint
        instead of pop-in. Above the fold, always visible — eager load. -->
   <link rel="preload" as="image" href="assets/tab-icons/tab-status.png">
@@ -253,7 +253,6 @@
         <div class="metric-card metric-card--rank">
           <div class="metric-card-head">
             <span class="metric-card-label">Rank</span>
-            <span id="rank-class-sub" class="metric-card-reset">CIVILIAN</span>
           </div>
           <div class="metric-card-bar">
             <div id="rank-bar" class="rank-fill metric-card-bar-fill"></div>
@@ -1658,7 +1657,6 @@
   <div id="souls-ledger-sheet" class="vn-sheet hidden">
     <div class="vn-drag-handle"></div>
     <div class="lb-rank-header">
-      <div class="lb-rank-eyebrow">SOULS LEDGER</div>
       <h2 class="lb-rank-title">Transactions</h2>
       <button id="souls-ledger-close" class="vn-close-btn" type="button" aria-label="Close">✕</button>
     </div>
@@ -1676,18 +1674,12 @@
     <header class="dh-head">
       <div class="dh-head-top">
         <div>
-          <div class="dh-eyebrow">Rewards</div>
           <h2 class="dh-title">Drop History</h2>
         </div>
+        <span class="dh-stat" id="drop-ledger-stat"><span class="dh-n" id="drop-ledger-earned">0</span> <span class="dh-l">Earned</span></span>
         <button id="drop-ledger-close" class="dh-close" type="button" aria-label="Close">
           <svg viewBox="0 0 14 14" fill="none"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
         </button>
-      </div>
-      <div class="dh-head-sub">
-        <span class="dh-stat" id="drop-ledger-stat">
-          <svg viewBox="0 0 24 24" fill="none"><path d="M12 2l3 4h4l-7 16L5 6h4z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
-          <span class="dh-n" id="drop-ledger-earned">0</span><span class="dh-l">Earned</span>
-        </span>
       </div>
     </header>
     <div id="drop-ledger-list" class="dh-list"></div>
@@ -2458,16 +2450,6 @@
   </div>
 
   <!-- Class Change Popup -->
-  <div id="class-popup" class="class-popup hidden">
-    <div id="class-popup-card" class="class-popup-card">
-      <div class="class-popup-top">CLASS CHANGED</div>
-      <div id="class-popup-emoji" class="class-popup-emoji"></div>
-      <div id="class-popup-name" class="class-popup-name"></div>
-      <div id="class-popup-desc" class="class-popup-desc"></div>
-      <div class="class-popup-hint">Tap to dismiss</div>
-    </div>
-  </div>
-
   <!-- Honest Day confirmation modal -->
   <div id="honest-overlay" class="honest-overlay hidden"></div>
   <div id="honest-modal"   class="honest-modal   hidden">
@@ -2517,31 +2499,6 @@
       <div class="bg-eyebrow">📜 THE BEGINNING</div>
       <div id="bg-story" class="bg-story"></div>
       <div id="bg-hint" class="bg-hint">Tap to skip · or wait</div>
-    </div>
-  </div>
-
-  <!-- Awakening — full-screen takeover (first-ever class assignment) -->
-  <div id="awakening-screen" class="awakening-screen hidden">
-    <div class="awk-bg"></div>
-    <div class="awk-content">
-      <div class="awk-eyebrow" data-own>Awakened</div>
-      <img id="awk-avatar" class="awk-avatar" alt="" />
-      <div id="awk-name" class="awk-name"></div>
-      <div id="awk-desc" class="awk-desc"></div>
-      <!-- Origin story revealed with typewriter effect after class info animates in -->
-      <div id="awk-story" class="awk-story" data-own></div>
-      <div id="awk-hint" class="awk-hint">Tap to skip · or wait</div>
-    </div>
-  </div>
-
-
-  <!-- Class Choice — full-screen takeover (multi-stat awakening) -->
-  <div id="class-choice-screen" class="class-choice-screen hidden">
-    <div class="cc-bg"></div>
-    <div class="cc-content">
-      <div class="cc-headline">Choose Your Path</div>
-      <div class="cc-sub">You have proven mastery in multiple disciplines.</div>
-      <div id="cc-options" class="cc-options"></div>
     </div>
   </div>
 
@@ -2796,7 +2753,7 @@
   <script src="lib/megaForge.js?v=3"></script>
   <script src="lib/battleCamera.js?v=1"></script>
   <script src="lib/battle3d.js?v=1"></script>
-  <script src="app.js?v=2033"></script>
+  <script src="app.js?v=2034"></script>
 
   <!-- Schedule picker sheet -->
   <div id="sched-overlay" class="sched-overlay hidden"></div>
@@ -2864,15 +2821,6 @@
   <!-- Class detail sheet — opened by tapping the class emblem on the
        Status tab. Showcases the emblem at hero size + name + description
        + linked stats + (if awakened) Chapter 2 origin excerpt. -->
-  <div id="class-detail-overlay" class="class-detail-overlay hidden"></div>
-  <div id="class-detail-sheet"   class="class-detail-sheet   hidden">
-    <div class="class-detail-drag-handle"></div>
-    <div class="class-detail-header">
-      <button id="class-detail-close-btn" class="class-detail-close-btn" aria-label="Close">✕</button>
-    </div>
-    <div id="class-detail-body" class="class-detail-body"></div>
-  </div>
-
   <!-- Stat detail sheet -->
   <div id="stat-detail-overlay" class="stat-detail-overlay hidden"></div>
   <div id="stat-detail-sheet"   class="stat-detail-sheet hidden">
@@ -3602,7 +3550,7 @@
   <!-- Reset Step 1: "Are you sure?" -->
   <div id="reset1-overlay" class="reset-overlay hidden"></div>
   <div id="reset1-modal"   class="reset-modal hidden">
-    <div class="reset-modal-icon">⚠️</div>
+    <div class="reset-modal-icon" aria-hidden="true"></div>
     <h2 class="reset-modal-title">Are you sure?</h2>
     <p class="reset-modal-body">All your progress will be permanently deleted: rank, XP, stats, streaks, gear and achievements.</p>
     <div class="reset-modal-actions">
@@ -3614,7 +3562,7 @@
   <!-- Reset Step 2: Type RESET -->
   <div id="reset2-overlay" class="reset-overlay hidden"></div>
   <div id="reset2-modal"   class="reset-modal hidden">
-    <div class="reset-modal-icon">☠️</div>
+    <div class="reset-modal-icon" aria-hidden="true"></div>
     <h2 class="reset-modal-title">Final Warning</h2>
     <p class="reset-modal-body">Type <strong data-own>RESET</strong> below to permanently delete all data.</p>
     <input id="reset-type-input" class="reset-type-input" type="text"

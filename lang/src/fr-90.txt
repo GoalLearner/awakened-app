@@ -472,3 +472,16 @@
 ~Not because nothing tested it. Because breaking had stopped being an option.|Non parce que rien ne l’avait mis à l’épreuve. Parce que céder n’était plus une option.
 ~Not because of luck. Because one path was never enough.|Non par chance. Parce qu’une seule voie n’a jamais suffi.
 ~The Awakening had begun.|L’Éveil avait commencé.
+~Body|Corps
+~Boots|Bottes
+~Gloves|Gants
+~Amulet|Amulette
+~Helm|Heaume
+~Weapon|Arme
+~Relic|Relique
+~Level {0} · Max|Niveau {0} · Max
+~Level {0}|Niveau {0}
+~Level {0} in a stat|Niveau {0} dans une stat
+~Level {0} in all three stats, kept even|Niveau {0} dans les trois stats, à égalité
+~Your hunter. Tap to change your look|Ton chasseur. Touche pour changer d’apparence
+~You choose what a win trains: Strength, Defense, Speed, or all three evenly. All of a win’s XP goes into your stats too, most of it into your pick. Level 20 is the top.|Tu choisis ce qu’une victoire entraîne : Force, Défense, Vitesse, ou les trois à parts égales. Toute l’XP d’une victoire va aussi dans tes stats, surtout dans celle que tu choisis. Le niveau 20 est le maximum.

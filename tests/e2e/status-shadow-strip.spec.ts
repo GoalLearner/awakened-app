@@ -66,9 +66,12 @@ test.describe('The Shadow Army strip sits on the Status card (W1119)', () => {
     await expect(page.locator('#status-content .sc-card--profile')).not.toContainText(PALADIN);
   });
 
-  test('a Civilian keeps the line that says how to awaken', async ({ page }) => {
+  // W1667 — owner 2026-12-28: "remove these titles from the game ... move Final Boss title to that place instead"
+  test('no class name on Status: the rank stands alone, or with the title the hunter wears', async ({ page }) => {
     await openStatus(page, { cls: 'CIVILIAN' });
-    await expect(page.locator('.sc-awakening-msg')).toHaveText('Reach level 5 in a stat to awaken your class.');
+    await expect(page.locator('.sc-identity-strip')).toBeVisible();
+    await expect(page.locator('#status-content .sc-card--profile')).not.toContainText(/Civilian|awaken your class/);
+    await expect(page.locator('.sc-identity-class, .sc-identity-sep, #class-detail-sheet, #class-popup')).toHaveCount(0);
   });
 });
 
