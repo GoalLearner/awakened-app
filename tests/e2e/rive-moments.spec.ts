@@ -188,30 +188,23 @@ test.describe('Rive batch 2 moments', () => {
     await expect.poll(() => live(page), { timeout: 3000 }).toEqual([]);
   });
 
-  test.describe('the launch logo', () => {
-    test.describe.configure({ retries: 2 });
-    test('the launch logo forges in on a launch after one that found it able to play, then hands the picture back', async ({ page }) => {
-      // The rig must have started by 0.9 s after launch or the plain logo shows (by design); a machine busy with other
-      // workers can miss that window, so here the window is wider (this checks the hand-over, not the speed of the PC).
-      await page.route('**/rewardRive.js*', async (r) => {
-        const res = await r.fetch(), js = await res.text();
-        expect(js).toContain('readyByMs: 900');
-        await r.fulfill({ response: res, body: js.replace('readyByMs: 900', 'readyByMs: 9000') });
-      });
-      await seed(page, { hb_rr_logo: '1' }); await standIn(page);
-      await page.goto('/');
-      await expect.poll(() => rig(page, 'Forge').then((r) => r && r.fired), { timeout: 4000 }).toEqual(['play']);
-      await expect.poll(() => page.evaluate(() => document.documentElement.className), { timeout: 3000 }).toContain('rr-logo-show');
-      expect(await page.evaluate(() => document.documentElement.classList.contains('rr-logo-wait'))).toBe(false);
-      expect(await page.evaluate(() => localStorage.getItem('hb_rr_logo'))).toBe('1');
-    });
-  });
-
-  test('a first launch only checks the logo for the next one', async ({ page }) => {
-    await seed(page); await standIn(page);
+  // W1688 — the loading screen is plain pictures and CSS now (owner 2026-12-28); no rig plays on it.
+  test('the loading screen: the hunter, then the eyes open, and no rig plays', async ({ page }) => {
+    await seed(page, { hb_rr_logo: '1' }); await standIn(page);
+    await page.route(/\/app\.js(\?|$)/, (r) => r.abort());   // hold it on the loading screen
     await page.goto('/');
-    await expect.poll(() => page.evaluate(() => localStorage.getItem('hb_rr_logo')), { timeout: 4000 }).toBe('1');
+    await page.waitForFunction(() => { const p = [...document.querySelectorAll('.splash-stage img')] as HTMLImageElement[]; return p.length === 5 && p.every((i) => i.complete && i.naturalWidth > 0); });
+    const at = (ms: number) => page.evaluate((t) => { const e = document.querySelector('.splash-eyes')!; e.getAnimations().forEach((a) => { a.pause(); a.currentTime = t; }); return Number(getComputedStyle(e).opacity); }, ms);
+    expect(await at(300)).toBe(0);
+    expect(await at(1000)).toBe(1);
+    await expect(page.locator('.splash-name')).toHaveAttribute('alt', 'Awakened');
+    await expect(page.locator('.splash-subtitle')).toHaveText('Discipline becomes power');
     expect(await page.evaluate(() => (window as any).__rigs.filter((x: any) => x.sm === 'Forge').length)).toBe(0);
+    for (const [w, h] of [[430, 932], [375, 667], [320, 568], [1024, 1366]]) {
+      await page.setViewportSize({ width: w, height: h });
+      const g = await page.evaluate(() => { const r = (s: string) => document.querySelector(s)!.getBoundingClientRect(); const n = r('.splash-name'), t = r('.splash-subtitle'), l = r('.splash-loading-text'); return { gap: t.top - (n.bottom - n.height * 26 / 97) /* the picture's clear margin under the letters */, end: l.top - t.bottom, wide: document.documentElement.scrollWidth }; });
+      expect(g.gap, w + ' name and slogan').toBeGreaterThanOrEqual(0); expect(g.end, w + ' slogan and loading line').toBeGreaterThan(0); expect(g.wide).toBeLessThanOrEqual(w);
+    }
   });
 
   test('the Status tab\'s hunter breathes once, hands the picture back, and waits 20 s before the next', async ({ page }) => {

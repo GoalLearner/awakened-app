@@ -126,6 +126,8 @@ for icon in souls-icon; do
 done
 mkdir -p www/assets/forge   # W1605
 cp assets/forge/*.webp www/assets/forge/
+mkdir -p www/assets/splash   # W1688, the loading screen
+cp assets/splash/*.webp www/assets/splash/
 mkdir -p www/assets/items
 if compgen -G "assets/items/*.webp" > /dev/null; then   # W1192
   cp assets/items/*.webp www/assets/items/

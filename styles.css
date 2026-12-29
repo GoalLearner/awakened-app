@@ -18759,132 +18759,31 @@ body.reveal-locked { overflow: hidden; }
    Fades out via .is-hidden modifier once the underlying flow is
    ready. Min visible time ≈ 900ms governed by app.js.
    ═══════════════════════════════════════════════════════════════ */
-/* v3 Phase 1i.1 — Restrained Tonal-style splash. Pure near-black
-   background with one very subtle ambient orb. Small gold emblem
-   stacks above the wordmark. No decorative ring. */
-.awakened-splash {
-  position: fixed;
-  inset: 0;
-  z-index: 99999;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  padding: max(24px, env(safe-area-inset-top)) 24px max(24px, env(safe-area-inset-bottom));
-  background: #050510;
-  opacity: 1;
-  visibility: visible;
-  transition: opacity 0.65s ease, visibility 0.65s ease;
-  -webkit-user-select: none;
-  user-select: none;
-}
-.awakened-splash.is-hidden {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-}
-/* Single very-subtle aura behind the centered stack — sets mood
-   without competing with the wordmark. */
-.splash-bg-orb {
-  position: absolute;
-  top: 50%; left: 50%;
-  width: 540px;
-  height: 540px;
-  margin: -270px 0 0 -270px;
-  border-radius: 999px;
-  background: radial-gradient(circle, rgba(139, 92, 246, 0.10) 0%, transparent 60%);
-  filter: blur(14px);
-  pointer-events: none;
-  animation: splash-orb-breathe 6s ease-in-out infinite;
-}
-.splash-content {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  /* Cap the stack width so the wordmark never gets within ~18px
-     of the viewport edge on iPhone SE (320px). On desktop, this
-     keeps the cluster from over-spreading. */
-  width: 100%;
-  max-width: 460px;
-  padding: 0 18px;
-}
-.splash-emblem {
-  /* ~9% smaller than before — quiet brand mark, not a focal point. */
-  width: 38px;
-  height: 38px;
-  margin-bottom: 22px;
-  color: #f59e0b;
-  filter: drop-shadow(0 0 10px rgba(245, 158, 11, 0.30));
-  animation: splash-emblem-glow 4s ease-in-out infinite;
-}
-.splash-emblem svg {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-.splash-logo {
-  font-family: 'Cinzel', Georgia, serif;
-  font-weight: 900;
-  /* Tighter clamp: SE never feels cramped; desktop never bloats. */
-  font-size: clamp(36px, 9vw, 56px);
-  letter-spacing: 0.14em;
-  color: #f59e0b;
-  text-shadow: 0 0 18px rgba(245, 158, 11, 0.22);
-  /* Subtle, never bouncy. Pure opacity/glow breath. */
-  animation: splash-logo-breathe 4s ease-in-out infinite;
-}
-/* W555 — splash hero logo (gold-A + AWKND on transparency). Replaces the
-   small triangle emblem + Cinzel wordmark. The glow pulse is owned by the
-   animation; the static filter is the reduced-motion fallback. */
-.splash-logo-img {
-  width: clamp(208px, 58vw, 300px);
-  height: auto;
-  display: block;
-  margin: 0 auto;
-  filter: drop-shadow(0 0 14px rgba(245, 158, 11, 0.30));
-  animation: splash-emblem-glow 4s ease-in-out infinite;
-}
-html.rr-logo-wait .splash-logo-img { opacity: 0; }                       /* the logo rig has it (Rive batch 2) */
-html.rr-logo-show .splash-logo-img { transition: opacity .3s ease; }
-.splash-subtitle {
-  margin-top: 18px;
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 0.66rem;
-  letter-spacing: 0.36em;
-  text-transform: uppercase;
-  color: rgba(242, 242, 247, 0.58);
-}
-.splash-loading-text {
-  position: absolute;
-  bottom: max(36px, env(safe-area-inset-bottom));
-  left: 0; right: 0;
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 0.58rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: rgba(242, 242, 247, 0.38);
-  opacity: 0;
-  transition: opacity 0.32s ease;
-}
-.awakened-splash.is-loading-long .splash-loading-text { opacity: 1; }
-@keyframes splash-logo-breathe {
-  0%, 100% { text-shadow: 0 0 14px rgba(245, 158, 11, 0.18); }
-  50%      { text-shadow: 0 0 28px rgba(245, 158, 11, 0.42); }
-}
-@keyframes splash-emblem-glow {
-  0%, 100% { filter: drop-shadow(0 0 6px rgba(245, 158, 11, 0.22)); }
-  50%      { filter: drop-shadow(0 0 16px rgba(245, 158, 11, 0.48)); }
-}
-@keyframes splash-orb-breathe {
-  0%, 100% { transform: scale(0.96); opacity: 0.85; }
-  50%      { transform: scale(1.04); opacity: 1; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .splash-logo, .splash-logo-img, .splash-emblem, .splash-bg-orb { animation: none; }
-}
+/* W1688 — the loading screen: the app icon come to life. The stage is one box sized off the picture, so the name sits the same
+   distance under the hunter on every phone; the page colour is the picture's own, and iOS's launch image is the same colour. */
+.awakened-splash{position:fixed;inset:0;z-index:99999;overflow:hidden;background:#02040f;opacity:1;visibility:visible;transition:opacity .65s ease,visibility .65s ease;-webkit-user-select:none;user-select:none;text-align:center}
+.awakened-splash.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
+.splash-stage{--sw:min(100vw,58vh);position:absolute;left:50%;top:9vh;width:var(--sw);margin-left:calc(var(--sw) / -2)}
+.splash-art{position:relative;width:100%;padding-top:114.11%}
+.splash-art img{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+.splash-art .splash-hunter{animation:splash-in .3s ease-out both}
+.splash-art .splash-eyes{left:32.77%;top:48.3%;width:34.06%;height:12.19%;transform-origin:50% 48%;animation:splash-eyes .55s .45s cubic-bezier(.2,.9,.3,1) both}
+.splash-art .splash-gold{opacity:.12;animation:splash-gold 1s .4s ease-out both,splash-glow 2.6s 1.4s ease-in-out infinite}
+.splash-art .splash-flames{transform-origin:50% 77%;opacity:.35;animation:splash-flames 1.7s ease-in-out infinite}
+.splash-name{display:block;position:relative;width:69.6%;height:auto;margin:-12.2% auto 0;animation:splash-in .45s .25s ease-out both}
+.splash-subtitle{position:absolute;left:16px;right:16px;top:calc(9vh + min(100vw,58vh) * 1.215);font:500 17px/1.25 'Sofia Sans',-apple-system,system-ui,sans-serif;color:#c9c0ae;animation:splash-in .45s .35s ease-out both}
+.splash-loading-text{position:absolute;left:16px;right:16px;bottom:max(34px,calc(env(safe-area-inset-bottom) + 14px));font:500 15px/1.3 'Sofia Sans',-apple-system,system-ui,sans-serif;color:#8f897c;opacity:0;transition:opacity .32s ease}
+.awakened-splash.is-loading-long .splash-loading-text{opacity:1}
+@keyframes splash-in{from{opacity:0}to{opacity:1}}
+@keyframes splash-eyes{0%{opacity:0;transform:scaleY(.08)}55%{opacity:1;transform:scaleY(1.12)}100%{opacity:1;transform:none}}
+@keyframes splash-gold{0%{opacity:0}35%{opacity:.7}100%{opacity:.18}}
+@keyframes splash-glow{0%,100%{opacity:.18}50%{opacity:.4}}
+@keyframes splash-flames{0%,100%{opacity:.45;transform:none}50%{opacity:1;transform:translateY(-1.1%) scaleY(1.05)}}
+/* wider than the picture (iPad): its sides fade out instead of ending in an edge */
+@media (min-aspect-ratio:29/50){.splash-art{-webkit-mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent)}}
+@media (prefers-reduced-motion:reduce){.splash-stage *,.splash-subtitle{animation:none!important}.splash-art .splash-flames{opacity:.8}}
+/* the owner's preview of the old gold A still uses this */
+.splash-logo-img{width:clamp(208px,58vw,300px);height:auto;display:block;margin:0 auto;filter:drop-shadow(0 0 14px rgba(245,158,11,.30))}
 
 /* ═══════════════════════════════════════════════════════════════
    v3 Phase 1k — CODEX HABIT CARDS (Habits-tab redesign).

@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.13';   // 4.0.12 (build 827) went to review 2026-12-27
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.13-w1687';   // 4.0.11
+  const APP_BUILD_TAG = '4.0.13-w1688';   // 4.0.11
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -92109,7 +92109,7 @@
   // users (no hb_onboarding_seen_v2 AND no hb_welcomed), then sets
   // its flag and lets the existing welcome-screen flow take over.
   // ═══════════════════════════════════════════════════════════════
-  const SPLASH_MIN_VISIBLE_MS  = 1800;   // dwell long enough to land the brand
+  const SPLASH_MIN_VISIBLE_MS  = 1900;   // the eyes are open by 1.0 s, then hold most of a second (owner 2026-12-06: "a half second or full second before moving onto the app")
   const SPLASH_LONG_LOADING_MS = 2400;   // only show "Preparing your system…" if load drags past this
   let _splashStart       = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
   let _splashLongTimer   = null;
@@ -92131,21 +92131,13 @@
     if (!el) return;
     const elapsed = _splashElapsed();
     const wait = Math.max(0, SPLASH_MIN_VISIBLE_MS - elapsed);
-    // Rive batch 2: a logo still forging in finishes first (at most 1.2 s more). 2026-12-06 (owner: "I wish it had a half second
-    // or full second before moving onto the app"): the finished logo then holds for LOGO_HOLD_MS from the moment it settled.
-    const LOGO_HOLD_MS = 800;
-    const nowMs = () => ((typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now());
-    const logo = window.__rrLogoP ? Promise.race([
-      window.__rrLogoP.then((played) => new Promise((r) => setTimeout(r, played ? Math.max(0, LOGO_HOLD_MS - (nowMs() - (window.__rrLogoDoneAt || 0))) : 0))),
-      new Promise((r) => setTimeout(r, wait + 1200 + LOGO_HOLD_MS)),
-    ]) : Promise.resolve();
-    Promise.all([logo, new Promise((r) => setTimeout(r, wait))]).then(() => {
+    setTimeout(() => {
       el.classList.add('is-hidden');
       // Remove from the DOM after the CSS transition completes —
       // 600ms covers the 0.55s fade with a hair of slack. The node
       // is decorative; nothing reads it once hidden.
       setTimeout(() => { try { el.remove(); } catch (_) {} }, 600);
-    });
+    }, wait);
   }
   // Kick the "Preparing your system…" line if loading drags past
   // the threshold. Set up early so the first long-load on a slow
