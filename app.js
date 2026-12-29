@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.13';   // 4.0.12 (build 827) went to review 2026-12-27
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.13-w1679';   // 4.0.11
+  const APP_BUILD_TAG = '4.0.13-w1680';   // 4.0.11
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -13710,7 +13710,7 @@
     else if (ev.eventType === 'shadow_drop' && !who) { p.prefix = ''; }   // "Shadow of The Steel Wolf" (the folded row, which names its hunter, keeps "claimed the")
     const ic = _FA_ICON[ev.eventType] || ['·', 'social'];
     const ts = _faTs(ev);
-    return '<div class="fa-act' + (ts > _faSeenTs ? ' fa-act--new' : '') + (ev.eventType === 'shadow_drop' ? ' fa-act--shadow' : '') + (ev.eventType === 'mythic_drop' ? ' fa-act--mythic' : '') + '" data-fa-ev="' + esc(ev.id || '') + '">' +
+    return '<div class="fa-act' + (ts > _faSeenTs ? ' fa-act--new' : '') + (ev.eventType === 'shadow_drop' ? ' fa-act--shadow' : '') + (ev.eventType === 'mythic_drop' ? ' fa-act--mythic' : '') + (who ? ' fa-act--who' : '') + '" data-fa-ev="' + esc(ev.id || '') + '">' +
       _faIcoHtml(ev, ic) +
       '<span class="fa-act-txt">' +
         // W1220 — in the folded shadows row each feat names its hunter (the name opens their card)

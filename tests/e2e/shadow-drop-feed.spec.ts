@@ -162,6 +162,15 @@ test.describe('A risen shadow reaches the public feed (W1117)', () => {
     await expect(group.locator('.fa-act').first().locator('.fa-act-txt')).toHaveText('killua claimed the Shadow of The Steel Wolf');
     await expect(group.locator('.fa-who')).toHaveText(['killua', 'angelo', 'angelo', 'mercury']);
     await expect(group.locator('.fa-like')).toHaveCount(4);   // strangers' shadows can still be liked
+    // W1680 — owner 2026-12-28 ("Investigate why shadow raised looks like this"): no two pieces of a row sit on each other, at any phone width
+    for (const w of [320, 375, 430]) {
+      await page.setViewportSize({ width: w, height: 860 });
+      expect(await group.locator('.fa-act').evaluateAll((rows) => rows.flatMap((r) => {
+        const k = [...r.children].map((c) => ({ c: c.className, b: c.getBoundingClientRect() })).filter((x) => x.b.width > 0), bad: string[] = [], R = r.getBoundingClientRect();
+        k.forEach((x, i) => { if (x.b.right > R.right + 1) bad.push(x.c + ' leaves the row'); k.slice(i + 1).forEach((y) => { if (x.b.left < y.b.right - 1 && y.b.left < x.b.right - 1 && x.b.top < y.b.bottom - 1 && y.b.top < x.b.bottom - 1) bad.push(x.c + ' on ' + y.c); }); });
+        const txt = r.querySelector('.fa-act-txt')!; if (txt.scrollWidth > txt.clientWidth + 1) bad.push('words leave their place'); return bad;
+      })), 'at ' + w).toEqual([]);
+    }
     // a friend's shadow stays in the friend's row
     const gal = page.locator('.fa-hunter').filter({ hasText: /galilea/i }).filter({ hasNot: page.locator('.fa-av--sh') });
     await expect(gal.locator('.fa-chip--sh')).toHaveText('Shadow of The Insomniac');

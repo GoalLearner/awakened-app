@@ -43316,3 +43316,9 @@ html.v4 #xp-today-sheet .xpt-card[data-r="s"]{background-image:radial-gradient(6
 /* W1677 — the Arena: the painting stays inside its gold frame, and the button clears the corners (owner 2026-12-28) */
 html.v4 .sc-am-tile{min-height:276px}html.v4 .sc-am-tile::before{inset:9px 7px 8px}html.v4 .sc-am-tile::after{border-image-width:34px}html.v4 .sc-am-plate{left:7px;right:7px;bottom:8px;padding:60px 12px 27px}
 @media (max-width:374px){html.v4 .sc-am-tile{min-height:244px}html.v4 .sc-am-plate{padding:52px 9px 26px}}
+/* W1680 — a row that names its hunter, or a shadow, holds a sentence: it wraps, and what the shadow is worth stands under it (owner 2026-12-28) */
+html.v4 .fa-hunter .fa-act--who .fa-act-txt,html.v4 .fa-hunter .fa-act--shadow .fa-act-txt{display:block;overflow-wrap:break-word}
+html.v4 .fa-hunter .fa-act--who{padding:8px 0}html.v4 .fa-hunter .fa-act--who .fa-who{display:inline;margin:0 5px 0 0;vertical-align:baseline}
+html.v4 .fa-hunter .fa-act--shadow{display:grid;grid-template-columns:27px minmax(0,1fr) auto auto;align-items:center;gap:1px 9px;margin:0 0 6px;padding:9px 9px 9px 8px;border:1px solid rgba(150,86,255,.42)!important;border-radius:0;background:linear-gradient(90deg,rgba(96,48,190,.3),rgba(40,22,84,.22));box-shadow:none}
+html.v4 .fa-hunter .fa-act--shadow .fa-act-sub{grid-column:2/-1;margin:0;padding:0;font:500 14px/19px var(--fg-s);letter-spacing:0;text-transform:none;color:#c4b5fd}
+html.v4 .fa-hunter .fa-act--shadow .fa-likewrap{grid-column:4;grid-row:1}html.v4 .fa-hunter .fa-act--shadow .fa-t{grid-column:3;grid-row:1}
