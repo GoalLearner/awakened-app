@@ -6,7 +6,7 @@
    lang/xx.js holds a language's phrases: { "Floor {0}": "Piso {0}" }. A {0} is a moving part; it is looked up in turn. */
 (function () {
   'use strict';
-  var KEY = 'hb_lang', LANGS = { en: 'English', es: 'Español', fr: 'Français', de: 'Deutsch', ja: '日本語' };
+  var KEY = 'hb_lang', LANGS = { en: 'English', es: 'Español', fr: 'Français', de: 'Deutsch', ja: '日本語', ko: '한국어' };
   function pick() {
     var v = null; try { v = localStorage.getItem(KEY); } catch (_) {}
     return v && LANGS[v] ? v : phone();
@@ -81,13 +81,29 @@
       }
     },
     ja: {
-      word: '言語', pst: '（PST）', nocase: true, small: 10, quote: ['「', '」'], week: '日月火水木金土', comma: '、',
+      word: '言語', and: 'と', pst: '（PST）', nocase: true, small: 10, quote: ['「', '」'], week: '日月火水木金土', comma: '、',
       date: function (mo, d, y) { return (y ? y + '年' : '') + (mo + 1) + '月' + d + '日'; },
       span: function (mo, a, b) { return (mo + 1) + '月' + a + '日〜' + b + '日'; },
       dur: function (d, h, m, s) { return (d ? d + '日' : '') + (h ? h + '時間' : '') + (m ? +m + '分' : '') + (s ? +s + '秒' : ''); },
       time: function (h, m, pm) { return (pm ? '午後' : '午前') + (h % 12) + ':' + m; },
       day: function (w, rest) { return rest + '(' + this.week.charAt(w) + ')'; },
       fix: function (t) { return t; }
+    },
+    ko: {
+      word: '언어', pst: '(PST)', nocase: true, small: 10, quote: ['“', '”'], week: '일월화수목금토', comma: ', ',
+      count: /^ (?:일|층|회|번|명|개|시간|분|초|걸음|랭크|소울|마리|주|승|단계|점|위|장|통|킬|배|년|월|\/)/,
+      date: function (mo, d, y) { return (y ? y + '년 ' : '') + (mo + 1) + '월 ' + +d + '일'; },
+      span: function (mo, a, b) { return (mo + 1) + '월 ' + +a + '일~' + +b + '일'; },
+      dur: function (d, h, m, s) { return [d && d + '일', h && h + '시간', m && +m + '분', s && +s + '초'].filter(Boolean).join(' '); },
+      time: function (h, m, pm) { return (pm ? '오후 ' : '오전 ') + (h % 12 || 12) + ':' + m; },
+      day: function (w, rest) { return rest + '(' + this.week.charAt(w) + ')'; },
+      // a particle changes with the sound before it: "을(를)" in the phrase file is 을 after a closed syllable (늑대를, 왕을), and a number is read aloud (3을, 2를)
+      fix: function (t) {
+        return t.replace(/([가-힣A-Za-z0-9%])([^가-힣A-Za-z0-9%]{0,3}?)(을\(를\)|이\(가\)|은\(는\)|[와과]\([와과]\)|\(으\)로)/g, function (_, c, mid, p) {
+          var k = /[가-힣]/.test(c) ? (c.charCodeAt(0) - 0xAC00) % 28 : /[0-9]/.test(c) ? [21, 8, 0, 16, 0, 0, 1, 8, 8, 0][+c] : /[mn]/i.test(c) ? 16 : /l/i.test(c) ? 8 : 0;
+          return c + mid + (p.charAt(0) === '을' ? (k ? '을' : '를') : p.charAt(0) === '이' ? (k ? '이' : '가') : p.charAt(0) === '은' ? (k ? '은' : '는') : p.charAt(0) === '(' ? (k && k !== 8 ? '으로' : '로') : k ? '과' : '와');
+        });
+      }
     }
   };
   var lang = pick();
@@ -175,8 +191,8 @@
     }
     m = /^(Sun|Mon|Tue|Wed|Thu|Fri|Sat)[a-z]*,? (?:· )?(.+)$/i.exec(s);   // "Sat · Dec 26" too: a dot is not how the others part a day from its date
     if (m && depth < 3) { var dd = tr(m[2], depth + 1); if (dd !== m[2]) return like(s, R.day(at(DOW, m[1]), dd)); }
-    m = lang === 'ja' && depth === 0 && !/ in Co-op Gate /.test(s) && /^((?:Dropped|Drops) from )(.+, .+) and (.+)$/.exec(s);
-    if (m) return tr(m[1] + 'X', 1).replace('X', m[2].replace(/, the (?=[A-Z])/g, '\u0001 the ').split(', ').map(function (x) { return tr(x.replace('\u0001', ','), 1); }).join(R.comma) + 'と' + tr(m[3], 1));
+    m = R.nocase && depth === 0 && !/ in Co-op Gate /.test(s) && /^((?:Dropped|Drops) from )(.+, .+) and (.+)$/.exec(s);
+    if (m) return tr(m[1] + 'X', 1).replace('X', m[2].replace(/, the (?=[A-Z])/g, '\u0001 the ').split(', ').map(function (x) { return tr(x.replace('\u0001', ','), 1); }).join(R.comma) + (R.and || R.comma) + tr(m[3], 1));
     var words = s.match(WORD) || [], best = null, bm = null, seen = {};
     for (var i = 0; i < words.length; i++) {
       var w = words[i].toLowerCase(); if (seen[w] === 1) continue; seen[w] = 1;
@@ -238,7 +254,9 @@
     var p = n.parentElement; if (p && (p.closest(OWNSEL) || (p.matches(NAMESEL) && v.trim() !== 'You'))) return;
     if (p && v.trim() === 'BOARD' && p.matches('.cm-sn')) v = 'Community Board'.toUpperCase();   // the Community's board, not a leaderboard
     if (v === ' day streak' && n.previousSibling && n.previousSibling.textContent === '1') v = ' one day streak';   // the header's "1 day streak": the word changes after 1
-    var o = tr(v, 0); done.set(n, o); if (o !== v) n.nodeValue = o;
+    var o = tr(v, 0);
+    if (R.count && o !== v && n.previousSibling && /\d$/.test(n.previousSibling.textContent) && R.count.test(o)) o = o.slice(1);   // Korean: "1" + " 일 연속" is 1일 연속
+    done.set(n, o); if (o !== v) n.nodeValue = o;
   }
   function attrs(e) {
     if (e.id === 'da-confirm-input') return;   // the word to type is English

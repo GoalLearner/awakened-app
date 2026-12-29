@@ -31,6 +31,7 @@ import { jsonOk, jsonError } from '../lib/responses';
 import { notifyUser } from '../lib/apns';
 import { isProfaneWord } from '../profanity';
 import { isProfaneJa } from '../profanity-ja';
+import { isProfaneKo } from '../profanity-ko';
 import { isProfaneEs, isProfaneEsWord } from '../profanity-es';
 import { isProfaneFr, frLate } from '../profanity-fr';
 import { isProfaneDe, isProfaneDeWord, deEveryday } from '../profanity-de';
@@ -186,7 +187,7 @@ function clampText(v: unknown, max: number): string | null {
 
 /** Per-word profanity (W914: word-aware — "second", "Japan", "grape" are words, not slurs): true when the text is clean. */
 export function textIsClean(text: string): boolean {
-  if (isProfaneJa(text) || isProfaneEs(text) || isProfaneFr(text) || isProfaneDe(text)) return false;   // W1592-W1595
+  if (isProfaneJa(text) || isProfaneKo(text) || isProfaneEs(text) || isProfaneFr(text) || isProfaneDe(text)) return false;   // W1592-W1595
   text = deEveryday(frLate(text)).normalize('NFKC').normalize('NFD').replace(/[\u0300-\u036f]/g, '');   // full-width letters are letters, and so is á ("cuántos" lost it and read as a slur)
   const toks = text.split(/\s+/).filter(Boolean);
   for (const tok of toks) { if (isProfaneWord(tok) || (/^(?:[a-z][^a-z0-9]+){2,}[a-z]$/i.test(tok) && (isProfaneEsWord(tok) || isProfaneDeWord(tok)))) return false; }   // "p.u.t.a"
@@ -205,7 +206,7 @@ export function looksLikePhone(text: string): boolean {
 }
 /** W1592 — a kana or kanji says about as much as two letters: ありがとう is a whole reply. */
 export function textSize(text: string): number {
-  return text.trim().length + (text.match(/[\u3040-\u30ff\u3400-\u9fff]/g) || []).length;
+  return text.trim().length + (text.match(/[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7a3]/g) || []).length;
 }
 export function junkReason(text: string, kind: 'title' | 'body'): { code: string; detail: string } | null {
   if (kind === 'body') {

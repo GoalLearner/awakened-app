@@ -1,0 +1,5 @@
+/* W1616: this folder is what makes the App Store list the language. One per language in lang/lang.js. */
+CFBundleDisplayName = "Awakened";
+/* The Apple Health pop-up. English is SHARE_DESC / UPDATE_DESC in scripts/prep-local-build.sh: change them together. */
+NSHealthShareUsageDescription = "Awakened는 걸음, 오른 층수, 활동 칼로리, 운동, 수면을 읽어 어떤 보스를 쓰러뜨렸는지 확인하고 헌터를 성장시킵니다.";
+NSHealthUpdateUsageDescription = "Awakened는 HealthKit 연동을 통해 건강 앱 접근을 요청할 수 있습니다. 건강 데이터는 사냥을 판정하고 진행 상황을 보여 주는 데만 사용합니다.";

@@ -11,6 +11,9 @@ describe('W1595 — usernames in every language the app speaks', () => {
   it.each(['chinko', 'Chinpo', 'manko', 'omanko', 'kusoyaro', 'oppai', '0ppai', 'yariman', 'kintama', 'lolicon', 'kichigai', 'hentai'])
     ('refuses Japanese in Latin letters %s', (n) => expect(isProfane(n)).toBe(true));
 
+  it.each(['ssibal', 'Ssibal', 'sibal', 'shibal', 'sshibalnom', 'gaesaekki', 'Gaeseki', 'byungsin', 'jiral', 'jjangkkae'])
+    ('refuses Korean in Latin letters %s', (n) => expect(isProfane(n)).toBe(true));
+
   // names, places and ordinary words of every one of these languages
   it.each([
     // Spanish and Latin American
@@ -21,6 +24,8 @@ describe('W1595 — usernames in every language the app speaks', () => {
     'Weniger', 'Reiniger', 'Heiniger', 'Steiniger', 'Klang', 'Klangmeister', 'Marsch', 'Warschau', 'Karsch', 'Harsch', 'Huesser', 'Schwarzenegger', 'Tolgay', 'Jewgeni', 'Kuntz', 'Kunterbunt', 'Dickmann', 'Jude', 'Jude Bellingham', 'Fuchs', 'Fischer', 'Wichmann', 'Wichita', 'Schwanzer', 'Schwalbe', 'Schlager', 'Scheer', 'Scheidt', 'Schulze', 'Hurley', 'Nuttall', 'Nutter', 'Hoeneger', 'Traffic', 'Trafficker', 'Fickle', 'Spaetzle', 'Sebastian Vettel', 'Wolf1988', 'Emma88', 'Leo2014', '1948', 'Therapeut',
     // Japanese
     'Nagayama', 'Niigata', 'Onigashima', 'Shinji', 'Shine', 'Sunshine', 'Kintamani', 'Kusanagi', 'Kusakabe', 'Mankoff', 'Chinatsu', 'Sakura', 'Takeshi', 'Gaijin', 'Oniichan', 'Gintama', 'Romanko', 'Donani', 'Haruto', 'Yamamoto', 'Opaline', 'Sopaipilla',
+    // Korean
+    'Sibala', 'Minjun', 'Seoyeon', 'Jihoon', 'Byungho', 'Byunghun', 'Haneul', 'Jonna', 'Boji', 'Sibling', 'Saebyeok', 'Horangi', 'Gaeul', 'Jirisan',
     // the app
     'Nightwatcher', 'Wrapped', 'Rappel', 'Frappe', 'Attrape', 'Koenigreich', 'Hunter 12', 'Schattenjaeger', 'Cazador', 'Chasseur', 'Aufstieg', 'Steel Wolf', 'Juggernaut', 'Computer', 'Marathon Man', 'Verdun', 'Iconic', 'Second Wind', 'Analyst', 'Assassin'])
     ('lets %s through', (n) => expect(isProfane(n)).toBe(false));

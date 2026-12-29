@@ -67933,7 +67933,7 @@
     const L = _boardLimits();
     if (kind === 'body') {
       const letters = (String(text).match(/\p{L}/gu) || []).length;
-      if (String(text).trim().length + (String(text).match(/[\u3040-\u30ff\u3400-\u9fff]/g) || []).length < L.body_min || letters < 3) return 'Say a little more — at least ' + L.body_min + ' characters.';
+      if (String(text).trim().length + (String(text).match(/[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7a3]/g) || []).length < L.body_min || letters < 3) return 'Say a little more — at least ' + L.body_min + ' characters.';
     }
     if (_BOARD_EMAIL_RE.test(text)) return 'Emails are not allowed on the board.';
     if (_BOARD_URL_RE.test(text)) return 'Links are not allowed on the board.';
@@ -68138,8 +68138,9 @@
     const mine = _boardMyLang();
     const s = String(text || '').replace(/@[\p{L}\p{N}_]+/gu, ' ').toLowerCase();
     const all = (s.match(/\p{L}/gu) || []).length; if (all < 2) return false;
-    const kana = (s.match(/[\u3040-\u30ff]/g) || []).length, latin = (s.match(/\p{Script=Latin}/gu) || []).length;
-    if (latin < all / 2) return mine !== 'ja' || !(kana || (s.match(/[\u3400-\u9fff]/g) || []).length > all / 2);   // Japanese, or a script the app has no language for
+    const kana = (s.match(/[\u3040-\u30ff]/g) || []).length, hangul = (s.match(/[\u3131-\u318e\uac00-\ud7a3]/g) || []).length, latin = (s.match(/\p{Script=Latin}/gu) || []).length;
+    if (mine === 'ko') return hangul < all / 2 && !(hangul && hangul >= latin / 4);   // Korean with a few names in English is still Korean
+    if (latin < all / 2) return hangul > all / 2 || mine !== 'ja' || !(kana || (s.match(/[\u3400-\u9fff]/g) || []).length > all / 2);   // Japanese, or a script the app has no language for
     if (mine === 'ja') return true;
     const words = s.normalize('NFC').replace(/['’]/g, '').match(/\p{L}+/gu) || [];
     const score = {}; Object.keys(_BOARD_LANG_WORDS).forEach(function (k) { score[k] = words.filter(function (w) { return _BOARD_LANG_WORDS[k].has(w); }).length; });
@@ -68158,6 +68159,7 @@
   /** The language the post most looks like, to help the phone with a short one. '' = no idea. */
   function _boardTrHint(text) {
     if (/[\u3040-\u30ff]/.test(text)) return 'ja';
+    if (/[\uac00-\ud7a3]/.test(text)) return 'ko';
     const words = String(text).toLowerCase().replace(/@[\p{L}\p{N}_]+/gu, ' ').replace(/['’]/g, '').match(/\p{L}+/gu) || [];
     let best = '', top = 0, tie = false;
     Object.keys(_BOARD_LANG_WORDS).forEach(function (k) {
@@ -82261,7 +82263,7 @@
     const T = { steps: ['Steps', '', _MU_IC.feet], flights: ['Flights climbed', 'Flights', _MU_IC.stairs], kcal: ['Active calories', 'Calories', _TB_FLAME], sleep: ['Sleep', '', _MU_IC.moon] };
     const when = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][dt.getDay()] + ' · ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][dt.getMonth()] + ' ' + dt.getDate();
     return '<div class="tb-ydh"><span>Yesterday’s stats</span><em>' + when + '</em></div><div class="tb-ydg">' + y.cells.map(function (c) {
-      const lg = (window.AWLang && AWLang.lang) || 'en', hm = lg === 'ja' ? ['時間', '分'] : ['h', lg === 'en' ? 'm' : 'min'];
+      const lg = (window.AWLang && AWLang.lang) || 'en', hm = lg === 'ja' ? ['時間', '分'] : lg === 'ko' ? ['시간', '분'] : ['h', lg === 'en' ? 'm' : 'min'];
       const val = c.k === 'sleep' ? '<b>' + Math.floor(c.v / 60) + '<i>' + hm[0] + '</i>' + String(c.v % 60).padStart(2, '0') + '<i>' + hm[1] + '</i></b>' : '<b data-tb4-count="' + c.v + '" data-cd="120">' + _wgmFmtN(c.v) + '</b>';
       return '<div class="tb-ydc ' + c.k + '"><span class="tb-ydl">' + T[c.k][2] + (T[c.k][1] ? '<span class="tb-ydf">' + T[c.k][0] + '</span><span class="tb-yds">' + T[c.k][1] + '</span>' : '<span>' + T[c.k][0] + '</span>') + '</span>' + val + '</div>';
     }).join('') + '</div>';

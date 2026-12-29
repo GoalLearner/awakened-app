@@ -40124,6 +40124,16 @@ html[lang=ja] .pkb-plate.duo.archi-locked .pkb2-bname::after { content: '固定�
 html[lang=ja] #lb-rank-sheet .lb-tap-tip { width: max-content; max-width: calc(100% - 32px); box-sizing: border-box; white-space: normal; }
 html[lang=ja] .ob4-title { word-break: keep-all; line-height: 1.25; }   /* a title breaks at its commas, not inside a word */
 html[lang=ja] .lb-tap-tip__ok { flex: none; white-space: nowrap; }
+/* Korean: words stay whole and break at the spaces */
+html[lang=ko] body { word-break: keep-all; overflow-wrap: anywhere; }
+html[lang=ko] body *:not(#_), html[lang=ko] ::placeholder { font-style: normal !important; }
+html[lang=ko] .gate-cell-lock-label { font-size: 11px; white-space: nowrap; letter-spacing: 0; }
+html[lang=ko] .bcard-cond { font-size: 13px; line-height: 1.25; }
+@media (max-width: 350px) { html[lang=ko] .bcard-cond { font-size: 11.5px; line-height: 1.2; padding: 4px 5px; } }
+html[lang=ko] .pkb.pkb2.pkb2--duo .pkb-plate.duo.walled .pkb2-bname::after { content: "보호 중"; }
+html[lang=ko] .pkb-plate.duo.archi-locked .pkb2-bname::after { content: '고정됨'; }
+html[lang=ko] #lb-rank-sheet .lb-tap-tip { width: max-content; max-width: calc(100% - 32px); box-sizing: border-box; white-space: normal; }
+html[lang=ko] .lb-tap-tip__ok { flex: none; white-space: nowrap; }
 
 /* ═══ W1605 — THE FORGE: the owner's Midjourney redesign (approved 2026-12-26). Carved metal, stone and leather, cut from
    his pictures (assets/forge). The header and the tab bar on every tab; Status; Hunts; Your hunts. ═══ */
@@ -41451,6 +41461,7 @@ html.v4 .tb4-tl2{white-space:normal}
 html.v4[lang="ja"] .tb-dayn{display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:4px;align-items:baseline}
 html.v4[lang="ja"] .tb4-rv{font-size:15px;line-height:20px}html.v4[lang="ja"] .tb4-tl2{font-size:12px}
 html.v4[lang="ja"] .tb4-ft,html.v4[lang="ja"] .tb4-rp{font-size:13px;line-height:17px}
+html.v4[lang="ko"] .tb-dayn{display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:4px;align-items:baseline}html.v4[lang="ko"] .tb4-rv{font-size:15px;line-height:20px}html.v4[lang="ko"] .tb4-tl2{font-size:12px}html.v4[lang="ko"] .tb4-ft,html.v4[lang="ko"] .tb4-rp{font-size:13px;line-height:17px}
 @media (max-width:400px){
 html.v4[lang="de"] .tb4-tl2{font-size:12.5px}
 html.v4:not([lang="en"]) .tb-ydf{display:none!important}html.v4:not([lang="en"]) .tb-yds{display:inline!important}
@@ -41576,7 +41587,7 @@ html.v4 #arena-overlay.fg-bt .ar-exit{height:34px;top:calc(var(--safe-top) + 6px
 }
 html.v4:is([lang=fr],[lang=de],[lang=es]) .pkb.pkb2:not(.ct-bt) .ar-bmove:not(.exe) .nm{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;white-space:normal;font-size:13.5px;line-height:14px;letter-spacing:-.2px}html.v4:is([lang=fr],[lang=de],[lang=es]) .pkb.pkb2:not(.ct-bt) .ar-bmove .desc{line-height:14px}
 html.v4:is([lang=fr],[lang=de],[lang=es]) .pkb.pkb2:not(.ct-bt) .ar-bmove.exe .stat .lab{display:none}html.v4:is([lang=fr],[lang=de],[lang=es]) .pkb.pkb2:not(.ct-bt) .ar-bmove.exe .desc{font-size:11.6px;letter-spacing:-.25px}
-html.v4[lang=ja] .pkb.pkb2:not(.ct-bt) .ar-bmove.exe .desc{font-size:11.5px;letter-spacing:-.4px}
+html.v4:is([lang=ja],[lang=ko]) .pkb.pkb2:not(.ct-bt) .ar-bmove.exe .desc{font-size:11.5px;letter-spacing:-.4px}
 html.v4:is([lang=fr],[lang=de],[lang=es]) .pkb.pkb2:not(.ct-bt) .ar-bmove .stat .val.s,html.v4:is([lang=fr],[lang=de],[lang=es]) .pkb.pkb2:not(.ct-bt) .ar-bmove .tag{font-size:12.2px}html.v4:is([lang=fr],[lang=de],[lang=es]) .pkb.pkb2:not(.ct-bt) .ar-bmove .stat{padding:0 6px}html.v4:is([lang=fr],[lang=de],[lang=es]) .pkb.pkb2:not(.ct-bt) .ar-bmove .tag{padding:0 6px}html.v4:is([lang=fr],[lang=de],[lang=es]) .pkb.pkb2:not(.ct-bt) .ar-bmove .bot{gap:4px}
 @media (max-width:400px){html.v4:is([lang=fr],[lang=de],[lang=es]) .pkb.pkb2:not(.ct-bt) .ar-bmove:not(.exe) .nm{font-size:12.5px;line-height:13px}html.v4:is([lang=fr],[lang=de],[lang=es]) .pkb.pkb2:not(.ct-bt) .ar-bmove .stat .val.s,html.v4:is([lang=fr],[lang=de],[lang=es]) .pkb.pkb2:not(.ct-bt) .ar-bmove .tag{font-size:11px}html.v4:is([lang=fr],[lang=de],[lang=es]) .pkb.pkb2:not(.ct-bt) .pkb2-tag{font-size:11px;letter-spacing:-.2px}html.v4:is([lang=fr],[lang=de],[lang=es]) .pkb.pkb2:not(.ct-bt) .pkb-plate.foe .num .mx{display:none}html.v4:is([lang=fr],[lang=de],[lang=es]) .pkb.pkb2:not(.ct-bt) .pkb2-surge .ult .k{display:none}html.v4:is([lang=fr],[lang=de],[lang=es]) .pkb.pkb2:not(.ct-bt) .ar-bmove.exe .desc{font-size:10.8px}}
 html.v4 .pkb.pkb2:not(.ct-bt){background:#090c13}
