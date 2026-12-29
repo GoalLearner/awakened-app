@@ -101,14 +101,15 @@ describe('POST /v1/users/me/app-open (W834)', () => {
     // W1616 — and each has the folder the App Store page lists its languages from, known to the Xcode project
     const ios = '../../../ios/App/';
     const proj = readFileSync(new URL(ios + 'App.xcodeproj/project.pbxproj', import.meta.url), 'utf8');
-    for (const l of langs) {
+    for (const lang of langs) {
+      const l = lang === 'pt' ? 'pt-BR' : lang;   // Apple's name for Brazilian Portuguese
       const words = readFileSync(new URL(`${ios}App/${l}.lproj/InfoPlist.strings`, import.meta.url), 'utf8');
       expect(words).toContain('CFBundleDisplayName = "Awakened";');
       // W1617 — the Apple Health pop-up speaks it too (English lives in Info.plist)
       if (l !== 'en') for (const k of ['Share', 'Update']) expect(words).toMatch(new RegExp(`^NSHealth${k}UsageDescription = "[^"]{40,}";\\r?$`, 'm'));
-      expect(proj).toContain(`path = ${l}.lproj/InfoPlist.strings`);
+      expect(proj).toMatch(new RegExp(`path = "?${l}\\.lproj/InfoPlist\\.strings`));   // Xcode quotes a name with a hyphen
     }
-    for (const v of ['pt', 'EN', 'en-US', '', 7, null, undefined, {}]) expect(readLang(v)).toBeNull();
+    for (const v of ['it', 'EN', 'en-US', '', 7, null, undefined, {}]) expect(readLang(v)).toBeNull();
   });
   it('W1195: anything but a number from 0 to 200 is dropped', () => {
     expect(readFlightsAvg(0)).toBe(0);
