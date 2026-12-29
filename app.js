@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.13';   // 4.0.12 (build 827) went to review 2026-12-27
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.13-w1677';   // 4.0.11
+  const APP_BUILD_TAG = '4.0.13-w1678';   // 4.0.11
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -46212,7 +46212,7 @@
   const WIN_XP_LOG_KEY = 'hb_win_xp_log', WIN_XP_LOG_MAX = 300;
   // W1600 — the daily goal's id in the win records, its name, and its flag on the Steps road
   const DG_ID = 'daily_goal', DG_NAME = 'Daily Goal';
-  const DG_ART = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#2a2140"/><path d="M37 20v50" stroke="#f5b842" stroke-width="6" stroke-linecap="round"/><path d="M40 23h31l-9 11 9 11H40z" fill="#f5b842"/></svg>');
+  const DG_ART = 'assets/forge/mk-goal.webp', WO_ART = { steps: 'assets/forge/mk-walk.webp', flights: 'assets/forge/mk-climb.webp', sleep: 'assets/forge/mk-rest.webp' };   // W1678 — painted: the goal, and each road's own mark (owner 2026-12-28)
   function _winXpLog() { try { const a = JSON.parse(localStorage.getItem(WIN_XP_LOG_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (_) { return []; } }
   // The header's list of today's XP (owner 2026-12-05) reads it too: x = 1 for XP outside the day's 100, d = the day it counts
   // to (a win found late counts to its own day), n = the streak a streak bonus paid on. Records from before have neither.
@@ -49656,8 +49656,9 @@
   function _xpTodayPic(r) {
     const id = String(r.id || ''), wo = /^walk_on_(steps|flights|sleep)$/.exec(id);
     if (id === 'streak') return 'assets/forge/flame.webp';
-    if (wo) return 'assets/forge/land-' + wo[1] + '.webp';
-    if (id === DG_ID || id === 'walk_on') return 'assets/forge/land-steps.webp';
+    if (wo) return WO_ART[wo[1]];
+    if (id === DG_ID) return DG_ART;
+    if (id === 'walk_on') return WO_ART.steps;
     if (/^coop_tower_f/.test(id)) return 'assets/forge/tower.webp';
     return BOSSES[id] || (typeof COOP_BOSSES !== 'undefined' && COOP_BOSSES[id]) ? _shThumb(id) : 'assets/forge/gate.webp';
   }
@@ -50027,7 +50028,7 @@
   const H5_C = 2 * Math.PI * 48;
   // The plate. o: { x, s, st, frac, sel, pop, wake, lab, still, attrs }
   function _h5P(id, o) {
-    const st = o.st, tg = st === 'target', f = Math.max(0, Math.min(1, Number(o.frac) || 0)), art = esc(id === DG_ID ? DG_ART : getBossArtPath(o.art || id) || ''), tag = o.still ? 'span' : 'button';
+    const st = o.st, tg = st === 'target', f = Math.max(0, Math.min(1, Number(o.frac) || 0)), art = esc(id === DG_ID ? DG_ART : _woIs(id) ? WO_ART[_woRoadOf(id)] || WO_ART.steps : getBossArtPath(o.art || id) || ''), tag = o.still ? 'span' : 'button';
     return '<' + tag + (o.still ? '' : ' type="button"') + ' class="b5 s-' + st + (o.sel ? ' sel' : '') + (o.pop ? ' pop' : '') + (o.wake ? ' wake' : '') + '" data-b="' + esc(id) + '"' + (o.attrs || '') +
         ' style="--s:' + o.s + 'px;--cut:' + ((1 - f) * 100).toFixed(1) + '%' + (o.x != null ? ';left:' + o.x.toFixed(1) + 'px' : '') + '">' +
       '<span class="b5-po"><img src="' + art + '" alt="" draggable="false">' +
