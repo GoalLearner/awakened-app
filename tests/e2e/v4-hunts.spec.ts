@@ -188,7 +188,7 @@ test.describe('what a win raises', () => {
     await boot(page, { ...NOBONUS, hb_points: '40000', hb_class: 'STR', hb_stats: JSON.stringify({ STR: { pts: 95 }, VIT: { pts: 0 }, INT: { pts: 0 }, FOCUS: { pts: 0 }, WILL: { pts: 0 }, WLT: { pts: 0 } }) });
     await page.evaluate(() => (window as any).__v4.train('strength'));
     await win(page, 'daily', 'the_worldspine', 'S');
-    await expect.poll(() => page.evaluate(() => document.body.innerText), { timeout: 8000 }).toMatch(/STRENGTH/);
+    await expect(page.locator('#statup-ov.statup-ov--on')).toContainText(/Level up\s*Strength/, { timeout: 8000 });   // the card itself
   });
   test('the first stat to level 5 awakens its class, and a class never moves', async ({ page }) => {
     await boot(page, { ...NOBONUS, hb_points: '40000', hb_class: 'CIVILIAN', hb_stats: JSON.stringify({ STR: { pts: 0 }, VIT: { pts: 0 }, INT: { pts: 0 }, FOCUS: { pts: 95 }, WILL: { pts: 95 }, WLT: { pts: 0 } }) });   // a 25 XP win trains Speed 8

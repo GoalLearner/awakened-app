@@ -30,7 +30,8 @@ async function openStatus(page: Page, opts: { cls?: string; shadows?: string[] }
   await page.reload();   // a first launch settles the class back to Civilian; the second keeps the seed
   await expect(page.locator('#tab-profile')).toBeVisible({ timeout: 15_000 });
   await page.evaluate(() => document.getElementById('tab-profile')!.click());
-  await expect(page.locator('#status-content .sc-identity-class')).toHaveAttribute('data-class-key', opts.cls || 'CIVILIAN', { timeout: 15_000 });
+  await expect(page.locator('#status-content .sc-identity-strip')).toBeVisible({ timeout: 15_000 });
+  expect(await page.evaluate(() => localStorage.getItem('hb_class') || 'CIVILIAN')).toContain(opts.cls || 'CIVILIAN');   // W1668: kept, never shown
 }
 
 test.describe('The Shadow Army strip sits on the Status card (W1119)', () => {
