@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Awakened 4.0.12 store pictures</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@800;900&family=Shippori+Mincho+B1:wght@800&family=Noto+Serif+KR:wght@900&family=Noto+Sans+KR:wght@700&family=Noto+Sans+JP:wght@700&family=Sofia+Sans:wght@600;700&family=Inter:wght@700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}html,body{overflow:hidden;background:#000}
+.card{position:absolute;top:0;overflow:hidden;background:#0b1115}
+.art{position:absolute;left:0;top:0;width:100%;height:100%;background-size:cover}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,#070a0e 0%,#070a0ee6 4%,#070a0ecc 13%,#070a0e00 24%)}
+.copy{position:absolute;left:0;right:0;top:120px;text-align:center;z-index:5;padding:0 50px}
+h1{font:900 150px/1.02 'Cinzel',serif;color:#f6f0e2;white-space:nowrap;text-shadow:0 5px 0 #0009,0 12px 40px #000c}
+h1 em{font-style:normal;color:#efbe5c}
+.sub{margin-top:24px;font:700 56px/1.15 'Sofia Sans',sans-serif;color:#efe4c8;text-shadow:0 3px 6px #000,0 0 30px #000}
+html[lang=ko] h1{font:900 168px/1.16 'Noto Serif KR',serif}html[lang=ko] .sub{font-family:'Noto Sans KR',sans-serif;font-size:52px}
+html[lang=ja] h1{font:800 178px/1.14 'Shippori Mincho B1',serif}html[lang=ja] .sub{font-family:'Noto Sans JP',sans-serif;font-size:50px}
+.phone{position:absolute;z-index:3;padding:20px;background:#1a1613;box-shadow:0 0 0 4px #8d7a55,0 0 0 7px #1c140b,0 70px 140px #000c}
+.screen{position:relative;overflow:hidden;background:#0b1115}.screen img{display:block;width:100%}
+.bar{position:relative;background-size:100% 100%}.bar b{position:absolute;font-family:Inter,sans-serif;line-height:1;color:#fff}.bar i{position:absolute;left:50%;transform:translateX(-50%);background:#000}.bar span{position:absolute;display:flex;align-items:center}
+.lift{position:absolute;z-index:4;background-repeat:no-repeat;box-shadow:0 0 0 3px #c9a55a,0 50px 90px #000c,0 18px 30px #0009}
+</style></head><body><div id="strip"></div>
+<script>
+const Q=new URLSearchParams(location.search),IPAD=Q.has('ipad'),LANG=Q.get('lang')||'en',W=IPAD?2064:1320,H=IPAD?2752:2868,RW=1320,RAW='raw-'+LANG+'/',R='../../';
+document.documentElement.lang=LANG;
+const A=n=>'art/'+n+'.jpg';
+const F=[{shot:'status',art:A('rank'),dy:470,fade:1},{shot:'hunts',art:A('bosses'),dy:560,fade:1},{shot:'streak',art:A('streak'),dy:400,fade:1},{shot:'battle',art:A('tower'),dy:330},{shot:'relics',art:A('loot'),dy:360},{shot:'friends',art:A('friends'),dy:180}];
+const T={
+en:[['Level up in<br><em>real life</em>','Free. Your steps are your power'],['Your steps<br>beat <em>bosses</em>','No watch needed'],['The <em>8K</em><br>Streak','8,000 steps a day. Miss one, start over'],['Climb the<br><em>Tower</em>','105 floors of turn-based fights'],['Loot you<br><em>earned</em>','Won by walking'],['Hunt with<br><em>friends</em>','Add your steps together']],
+es:[['Sube de nivel en<br>la <em>vida real</em>','Gratis. Tus pasos son tu poder'],['Vence jefes<br>con tus <em>pasos</em>','No necesitas reloj'],['La racha<br><em>8K</em>','8 mil pasos al día. Si fallas, empiezas de cero'],['Sube la<br><em>torre</em>','105 pisos de combates por turnos'],['Gana tu<br><em>botín</em>','Se consigue caminando'],['Caza con<br><em>amigos</em>','Los pasos de todos suman']],
+fr:[['Progresse dans<br>la <em>vraie vie</em>','Gratuit. Tes pas sont ta force'],['Tes pas battent<br>les <em>boss</em>','Sans montre'],['La série<br><em>8K</em>','8 000 pas par jour. Un jour raté, tu repars de zéro'],['Grimpe<br>la <em>tour</em>','105 étages de combats au tour par tour'],['Un butin<br><em>mérité</em>','Gagné en marchant'],['Chasse entre<br><em>amis</em>','Additionnez vos pas']],
+de:[['Level up im<br><em>echten Leben</em>','Kostenlos. Deine Schritte sind deine Kraft'],['Deine Schritte<br>besiegen <em>Bosse</em>','Keine Uhr nötig'],['Die<br><em>8K-Serie</em>','8.000 Schritte am Tag. Tag verpasst? Von vorn'],['Erklimme<br>den <em>Turm</em>','105 Etagen voller Rundenkämpfe'],['Verdiente<br><em>Beute</em>','Beim Gehen erbeutet'],['Jage mit<br><em>Freunden</em>','Zählt eure Schritte zusammen']],
+ja:[['現実で<br><em>レベルアップ</em>','無料。歩いた分だけ強くなる'],['歩いて<br><em>ボス</em>を倒せ','Apple Watch不要'],['<em>8千歩</em>連続<br>チャレンジ','1日8,000歩。1日でも休むと最初から'],['塔を<br><em>登れ</em>','全105層のターン制バトル'],['歩いて得た<br><em>戦利品</em>','ウルトラレア36種'],['友達と<br><em>共闘</em>','歩数を合わせてボス討伐']],
+ko:[['현실에서<br><em>레벨업</em>','무료. 걸을수록 강해집니다'],['걸음으로<br><em>보스</em>를 쓰러뜨려라','Apple Watch 없이도'],['<em>8K</em><br>연속 기록','하루 8,000걸음. 하루 빠지면 처음부터'],['탑을<br><em>올라라</em>','105층의 턴제 전투'],['걸어서 얻는<br><em>전리품</em>','돈이 아니라 걸음으로'],['친구와<br><em>함께 사냥</em>','걸음을 모아 보스를 잡으세요']],
+pt:[['Suba de nível<br>na <em>vida real</em>','Grátis. Seus passos são o seu poder'],['Seus passos<br>vencem <em>chefes</em>','Não precisa de relógio'],['Sequência<br><em>8 Mil</em>','8.000 passos por dia. Falhou, recomeça'],['Suba<br>a <em>torre</em>','105 andares de combates por turnos'],['Saque<br><em>merecido</em>','Ganho caminhando'],['Cace com<br><em>amigos</em>','Somem seus passos']]}[LANG];
+const ready=[],el=(c,s,h)=>{const e=document.createElement('div');e.className=c;if(s)e.style.cssText=s;if(h!=null)e.innerHTML=h;return e;};
+const pre=u=>ready.push(new Promise(r=>{const i=new Image();i.onload=()=>r();i.onerror=()=>{document.body.dataset.missing=(document.body.dataset.missing||'')+u+' ';r();};i.src=u;}));
+const P=IPAD?{x:577,y:1360,w:910}:{x:250,y:1390,w:820},s=(P.w-40)/RW,sb=Math.round(177*s),strip=document.getElementById('strip');
+strip.style.cssText=`position:relative;width:${W*F.length}px;height:${H}px`;document.body.style.width=W*F.length+'px';document.body.style.height=H+'px';
+F.forEach((f,i)=>{const c=el('card',`left:${i*W}px;width:${W}px;height:${H}px`);pre(f.art);pre(RAW+f.shot+'.png');
+ const aw=IPAD?1500:W,ax=(W-aw)/2,ah=Math.round(aw*2898/1376),dy=Math.round(f.dy*(IPAD?.98:1)),side=IPAD?'linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent)':'linear-gradient(#000,#000)';
+ if(IPAD)c.appendChild(el('art',`left:-120px;top:-120px;width:${W+240}px;height:${H+240}px;background:url(${f.art}) 50% 60%/cover;filter:blur(60px) brightness(.55)`));
+ if(!f.fade)c.appendChild(el('art',`left:${ax}px;width:${aw}px;background:url(${f.art}) 0 0/100% auto no-repeat;height:${ah}px;top:${dy-ah+2}px;transform:scaleY(-1);-webkit-mask-image:${side}`));
+ c.appendChild(el('art',`left:${ax}px;width:${aw}px;background:url(${f.art}) 0 0/100% auto no-repeat;height:${ah}px;top:${dy}px;-webkit-mask-image:${side}${f.fade?',linear-gradient(transparent,#000 6%)':''};-webkit-mask-composite:source-in;mask-composite:intersect`));c.appendChild(el('shade'));
+ c.appendChild(el('copy','',`<h1>${T[i][0]}</h1><div class="sub">${T[i][1]}</div>`));
+ const p=el('phone',`left:${P.x}px;top:${P.y}px;width:${P.w}px;border-radius:${P.w*.144}px`),n=el('screen','border-radius:'+P.w*.128+'px'),k=v=>Math.round(v*s);
+ const bar=el('bar',`height:${sb}px`,`<b style="left:${k(150)}px;top:${k(64)}px;font-size:${k(56)}px">9:41</b><i style="top:${k(33)}px;width:${k(378)}px;height:${k(111)}px;border-radius:${k(56)}px"></i><span style="right:${k(110)}px;top:${k(66)}px"><svg width="${k(88)}" height="${k(42)}" viewBox="0 0 76 36"><rect x="1.5" y="1.5" width="64" height="33" rx="10" fill="none" stroke="#ffffff73" stroke-width="3"/><rect x="6" y="6" width="55" height="24" rx="6" fill="#fff"/><path d="M69 12v12c3-1 5-3 5-6s-2-5-5-6z" fill="#ffffff73"/></svg></span>`);
+ const im=new Image();ready.push(new Promise(r=>{im.onload=()=>{const q=document.createElement('canvas');q.width=im.naturalWidth;q.height=1;q.getContext('2d').drawImage(im,0,0,im.naturalWidth,1,0,0,im.naturalWidth,1);bar.style.backgroundImage=`url(${q.toDataURL()})`;r();};im.onerror=r;}));im.src=RAW+f.shot+'.png';
+ n.append(bar,im);p.append(n);c.append(p);
+ if(f.lift){const [x,y,w,h,z0]=f.lift,z=z0*(IPAD?1.2:1),lx=Math.round(Math.max(20,Math.min(W-20-w*z,P.x+20+(x+w/2)*s-w*z/2))),ly=Math.round(P.y+20+sb+(y+h/2)*s-h*z/2);c.append(el('lift',`left:${lx}px;top:${ly}px;width:${Math.round(w*z)}px;height:${Math.round(h*z)}px;background-image:url(${RAW+f.shot}.png);background-size:${RW*z}px auto;background-position:-${x*z}px -${y*z}px`));}
+ strip.append(c);});
+window.FRAME_COUNT=F.length;
+Promise.all([...ready,document.fonts.load("900 100px Cinzel"),document.fonts.load("700 50px 'Sofia Sans'"),document.fonts.load("900 100px 'Noto Serif KR'",'걸음'),document.fonts.load("700 50px 'Noto Sans KR'",'걸음'),document.fonts.load("800 100px 'Shippori Mincho B1'",'歩'),document.fonts.load("700 50px 'Noto Sans JP'",'歩')]).then(()=>document.fonts.ready).then(()=>{document.querySelectorAll('h1,.sub').forEach(h=>{let z=parseFloat(getComputedStyle(h).fontSize);const g=document.createRange(),w=()=>{g.selectNodeContents(h);return g.getBoundingClientRect().width;};h.style.whiteSpace='nowrap';while(w()>W-90&&z>40){z-=2;h.style.fontSize=z+'px';}});document.body.dataset.ready='1';});
+</script></body></html>
