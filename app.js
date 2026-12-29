@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.13';   // 4.0.12 (build 827) went to review 2026-12-27
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.13-w1665';   // 4.0.11
+  const APP_BUILD_TAG = '4.0.13-w1666';   // 4.0.11
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -17853,7 +17853,7 @@
     let rays = ''; for (let i = 0; i < 12; i++) rays += '<i style="--a:' + (i * 30) + 'deg"></i>';
     ov.innerHTML = '<div class="ud-flash"></div><div class="ud-rays" aria-hidden="true">' + rays + '</div>' +
       '<div class="ud-card"><div class="ud-eyebrow">A title dropped</div><div class="ud-em ud-em--goat" aria-hidden="true"></div>' +
-        '<div class="ud-kind">Mega-Rare · ' + S_DROPS.title.pct + '%</div><div class="ud-name">' + esc(t.name) + '</div>' +
+        '<div class="ud-name">' + esc(t.name) + '</div><div class="ud-kind">Mega-Rare · ' + S_DROPS.title.pct + '%</div>' +
         '<div class="ud-btns"><button type="button" class="ud-btn ud-btn--main" data-ud="wear">Wear it</button></div>' +
         '<button type="button" class="ud-later" data-ud="later">Later</button></div>';
     document.body.appendChild(ov);
@@ -17913,8 +17913,8 @@
       '<div class="ud-card">' +
         '<div class="ud-eyebrow">An ultimate dropped</div>' +
         '<div class="ud-em">' + ultEmblem(id, 128) + '</div>' +
-        '<div class="ud-kind">Ultimate · ' + esc(u.kind) + '</div>' +
         '<div class="ud-name">' + esc(u.name) + '</div>' +
+        '<div class="ud-kind"><span>Ultimate</span> · <span class="ud-k">' + esc(u.kind) + '</span></div>' +
         '<p class="ud-eff">' + esc(u.eff) + '</p>' +
         '<div class="ud-btns"><button type="button" class="ud-btn ud-btn--main" data-ud="equip">Equip it</button><button type="button" class="ud-btn" data-ud="see">See it</button></div>' +
         '<button type="button" class="ud-later" data-ud="later">Later</button>' +
@@ -46903,13 +46903,14 @@
     if (!overlay) { levelUpActive = false; drainLevelUpQueue(); return; }
     overlay.style.setProperty('--awk-color', classData.color);
     document.getElementById('awk-avatar').src = _awkAvatarSrc(classData);
-    document.getElementById('awk-name').textContent = classData.name.toUpperCase();
+    document.getElementById('awk-name').textContent = classData.name;
     document.getElementById('awk-desc').textContent = classData.desc;
 
     // Story text — revealed with typewriter after the avatar/title animation
     const storyEl = document.getElementById('awk-story');
     const hintEl  = document.getElementById('awk-hint');
-    const fullText = (originAwakening && originAwakening.text) ? originAwakening.text : '';
+    _ownName(_originName());
+    const fullText = (originAwakening && originAwakening.text) ? _txt(originAwakening.text) : '';   // W1666 — in the hunter's language, before it is typed out
     if (storyEl) {
       storyEl.textContent = '';
       storyEl.classList.remove('awk-story--done');
@@ -47016,13 +47017,13 @@
       return '<button class="cc-card" data-cc-key="' + esc(key) + '" ' +
                   'style="--cc-color:' + c.color + '">' +
         '<img class="cc-card-avatar" src="' + _awkAvatarSrc(c) + '" alt="">' +
-        '<div class="cc-card-emoji">' + c.emoji + '</div>' +
         '<div class="cc-card-name">' + esc(c.name) + '</div>' +
         '<div class="cc-card-desc">' + esc(c.desc.split('.')[1] ? c.desc.split('.')[1].trim() : c.desc) + '</div>' +
         '<div class="cc-card-cta">Choose ' + esc(c.name) + '</div>' +
       '</button>';
     }).join('');
     list.innerHTML = cards;
+    list.classList.toggle('cc-options--rows', optionKeys.length > 2);   // W1666 — three paths: one a row
 
     overlay.classList.remove('hidden');
     void overlay.offsetWidth;
@@ -47570,7 +47571,7 @@
     const overlay = document.getElementById('welcome-back-overlay');
     if (!overlay) return;
     const eb = document.getElementById('welcome-back-eyebrow');
-    if (eb) eb.textContent = 'DAY ' + jd + ' OF YOUR ASCENT';
+    if (eb) eb.textContent = 'Day ' + jd + ' of your ascent';
     overlay.classList.remove('hidden');
     overlay.setAttribute('aria-hidden', 'false');
     try { playSfx('rank_fanfare'); } catch (_) {}
@@ -53050,7 +53051,7 @@
       if (!iso || typeof iso !== 'string') return '—';
       const m = iso.match(/^(\d{4})-(\d{2})-(\d{2})$/);
       if (!m) return iso;
-      const months = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+      const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
       return 'Week of ' + months[parseInt(m[2],10)-1] + ' ' + parseInt(m[3],10) + ', ' + m[1];
     };
 
@@ -80484,19 +80485,16 @@
     } catch (_) { return []; }
   }
   function _membersHallCardHtml(cfg) {
-    var art = getBossArtPath(cfg.artId || cfg.id);
-    var party = (cfg.minParty || 2) + '–' + (cfg.maxParty || 5) + ' hunters';
-    var hours = (cfg.coopWindowHours || 24) + 'h';
+    var art = cfg.id === 'the_grinning_god' ? 'assets/forge/raid-god.webp' : getBossArtPath(cfg.artId || cfg.id);
     return (
       '<a class="mh-card" role="button" tabindex="0" data-mh-boss="' + esc(cfg.id) + '" aria-label="' + esc(cfg.name + ' — open the raid') + '">' +
         '<img class="mh-art" src="' + esc(art) + '" alt="" onerror="this.style.display=\'none\'">' +
         '<div class="mh-main">' +
           '<div class="mh-name-row"><span class="mh-name">' + esc(cfg.name) + '</span>' +
-            '<span class="cph-rank cph-rank--' + esc(String(cfg.rank || 'S').toLowerCase()) + '">' + esc(String(cfg.rank || 'S').toUpperCase()) + '-RANK</span></div>' +
+            '<span class="cph-rank cph-rank--' + esc(String(cfg.rank || 'S').toLowerCase()) + '">' + esc(String(cfg.rank || 'S').toUpperCase()) + '-Rank</span></div>' +
           '<div class="mh-cond">' + esc(cfg.killCondShort || '') + '</div>' +
-          '<div class="mh-meta">' + esc(party) + ' · ' + esc(hours) + ' window</div>' +
+          '<span class="mh-go">Open the raid</span>' +
         '</div>' +
-        '<span class="mh-chev" aria-hidden="true">›</span>' +
       '</a>'
     );
   }
@@ -81309,18 +81307,20 @@
     if (!ov) { ov = document.createElement('div'); ov.id = 'statup-ov'; ov.className = 'statup-ov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'Stat level up'); document.body.appendChild(ov); }
     let burst = '';
     for (let i = 0; i < 16; i++) burst += '<i style="--a:' + (i * 22.5) + 'deg;--dl:' + ((i % 4) * 0.06) + 's;background:' + (i % 3 ? c : '#f5b842') + '"></i>';
+    // W1666 — the forge card: each stat's painted picture and its name
+    const pic = function (st) { return st.iconImg ? '<img class="statup-pic" src="' + esc(st.iconImg) + '" alt="">' : ''; };
     const body = ups.length === 1
-      ? '<div class="statup-stat" style="color:' + c + ';text-shadow:0 0 28px ' + c + '">' + esc(lead.id) + '</div>' +
-        '<div class="statup-lv"><span class="statup-from">' + ups[0].from + '</span><span class="statup-arrow">→</span><span class="statup-to">' + ups[0].to + '</span></div>'
+      ? pic(lead) + '<div class="statup-stat">' + esc(lead.name || lead.id) + '</div>' +
+        '<div class="statup-lv"><span class="statup-from">' + ups[0].from + '</span><span class="statup-arrow">→</span><span class="statup-to">' + ups[0].to + '</span></div>' + (maxed ? '<div class="statup-max">Max level</div>' : '')
       : '<div class="statup-rows">' + ups.map(function (u) {
-          return '<div class="statup-row"><span class="statup-rs" style="color:' + (u.stat.color || c) + '">' + esc(u.stat.id) + '</span><span class="statup-from">' + u.from + '</span><span class="statup-arrow">→</span><span class="statup-to">' + u.to + '</span></div>';
+          return '<div class="statup-row">' + pic(u.stat) + '<span class="statup-rs">' + esc(u.stat.name || u.stat.id) + '</span><span class="statup-from">' + u.from + '</span><span class="statup-arrow">→</span><span class="statup-to">' + u.to + '</span></div>';
         }).join('') + '</div>';
     ov.style.setProperty('--su-c', c);
     ov.innerHTML = '<div class="statup-burst" aria-hidden="true">' + burst + '</div>' +
       '<div class="statup-card">' +
-        '<div class="statup-kick">' + (maxed ? 'STAT MASTERED' : 'LEVEL UP') + '</div>' + body +
-        (bonus ? '<div class="statup-bonus">BONUS +' + bonus + ' XP</div>' : '') +
-        '<div class="statup-tap">TAP TO CONTINUE</div>' +
+        '<div class="statup-kick">' + (maxed ? 'Stat mastered' : 'Level up') + '</div>' + body +
+        (bonus ? '<div class="statup-bonus">Bonus +' + bonus + ' XP</div>' : '') +
+        '<div class="statup-tap">Tap to continue</div>' +
       '</div>';
     ov.classList.add('statup-ov--on');
     // Rive batch 3: a column of light, a ring and sparks behind the number, in place of the CSS burst. If the rig cannot

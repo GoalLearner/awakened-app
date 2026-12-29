@@ -234,7 +234,7 @@ test.describe('reward rigs', () => {
     for (const tier of [0, 1, 2]) {
       await page.waitForFunction((n) => (window as any).__rigs.filter((r: any) => r.sm === 'Level').length === n, tier + 1, { timeout: 5000 });
       expect((await rig(page, 'Level'))!.ins.tier).toBe(tier);
-      await expect(page.locator('#statup-ov .statup-kick')).toHaveText(tier === 2 ? 'STAT MASTERED' : 'LEVEL UP');
+      await expect(page.locator('#statup-ov .statup-kick')).toHaveText(tier === 2 ? 'Stat mastered' : 'Level up');
       await expect(page.locator('#statup-ov .statup-bonus')).toHaveCount(tier ? 1 : 0);
       await page.waitForTimeout(600);
       await page.locator('#statup-ov').click();

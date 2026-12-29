@@ -429,3 +429,21 @@
 ~Community in your language|掲示板をあなたの言語で
 ~Posts in other languages now translate on their own. You can turn it off at the top of the board.|ほかの言語の投稿が自動で翻訳されるようになりました。掲示板の上部でオフにできます。
 ~From January 1, walk 8,000 steps every day.|1月1日から毎日8,000歩。
+~Level up|レベルアップ
+~Stat mastered|能力を極めた
+~Tap to continue|タップして次へ
+~Bonus +{0} XP|ボーナス +{0} XP
+~Max level|最大レベル
+~Day {0} of your ascent|登り始めて{0}日目
+~Let's go|始める
+~Open the raid|レイドを開く
+~Apple Health verifies every step on the leaderboard. The Club is permanent. Once earned, always yours.|ランキングの歩数はすべてAppleヘルスケアで確認済み。クラブは永久です。一度手にすれば、ずっとあなたのもの。
+~{0} chose the path of the Warrior.|{0}は戦士の道を選んだ。
+~{0} chose the path of the Assassin.|{0}は暗殺者の道を選んだ。
+~{0} chose the path of the Tank.|{0}はタンクの道を選んだ。
+~{0} walked every path.|{0}はすべての道を歩んだ。
+~Not because strength came naturally. Because weakness had become unbearable.|力に恵まれていたからではない。弱さに耐えられなくなったからだ。
+~Not because focus came easily. Because distraction had cost too much.|集中が得意だったからではない。気の迷いの代償が大きすぎたからだ。
+~Not because nothing tested it. Because breaking had stopped being an option.|試練がなかったからではない。折れるという選択肢を捨てたからだ。
+~Not because of luck. Because one path was never enough.|運ではない。一つの道では足りなかったからだ。
+~The Awakening had begun.|覚醒が始まった。

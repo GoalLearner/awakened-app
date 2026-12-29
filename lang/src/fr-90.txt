@@ -454,3 +454,21 @@
 ~Community in your language|La communauté dans votre langue
 ~Posts in other languages now translate on their own. You can turn it off at the top of the board.|Les messages dans d’autres langues se traduisent maintenant tout seuls. Vous pouvez désactiver cela en haut du forum.
 ~From January 1, walk 8,000 steps every day.|Dès le 1er janvier, fais 8 000 pas chaque jour.
+~Level up|Niveau supérieur
+~Stat mastered|Stat maîtrisée
+~Tap to continue|Touche pour continuer
+~Bonus +{0} XP|Bonus +{0} XP
+~Max level|Niveau max
+~Day {0} of your ascent|Jour {0} de ton ascension
+~Let's go|C’est parti
+~Open the raid|Ouvrir le raid
+~Apple Health verifies every step on the leaderboard. The Club is permanent. Once earned, always yours.|Apple Santé vérifie chaque pas du classement. Le Club est permanent. Une fois gagné, il est à toi pour toujours.
+~{0} chose the path of the Warrior.|{0} a choisi la voie du Guerrier.
+~{0} chose the path of the Assassin.|{0} a choisi la voie de l’Assassin.
+~{0} chose the path of the Tank.|{0} a choisi la voie du Tank.
+~{0} walked every path.|{0} a parcouru toutes les voies.
+~Not because strength came naturally. Because weakness had become unbearable.|Non parce que la force était innée. Parce que la faiblesse était devenue insupportable.
+~Not because focus came easily. Because distraction had cost too much.|Non parce que la concentration était facile. Parce que la distraction avait coûté trop cher.
+~Not because nothing tested it. Because breaking had stopped being an option.|Non parce que rien ne l’avait mis à l’épreuve. Parce que céder n’était plus une option.
+~Not because of luck. Because one path was never enough.|Non par chance. Parce qu’une seule voie n’a jamais suffi.
+~The Awakening had begun.|L’Éveil avait commencé.

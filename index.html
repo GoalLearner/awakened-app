@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-title" content="Awakened">
   <meta name="theme-color" content="#0a0a0a">
   <!-- W1588 — the hunter's language. First, so the page is never seen in the wrong one. -->
-  <script src="lang/lang.js?v=46"></script>
+  <script src="lang/lang.js?v=47"></script>
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="icon-192.png">
   <title data-own>Awakened</title>
@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=JetBrains+Mono:wght@400;500;700;800&family=Grenze+Gotisch:wght@400..900&family=Chakra+Petch:wght@500;600;700&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Sofia+Sans:wght@400;500;600;700;800&family=Sofia+Sans+Condensed:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=1042">
+  <link rel="stylesheet" href="styles.css?v=1043">
   <!-- Preload tab-bar icons so they render instantly on first paint
        instead of pop-in. Above the fold, always visible — eager load. -->
   <link rel="preload" as="image" href="assets/tab-icons/tab-status.png">
@@ -986,14 +986,11 @@
        journey return (fires once/day, days 2-7). Reuses First Mark styling. -->
   <div id="welcome-back-overlay" class="first-win-overlay hidden" aria-hidden="true">
     <div class="first-win-card" role="dialog" aria-labelledby="welcome-back-title">
-      <div class="first-win-sigil" aria-hidden="true">
-        <span class="first-win-ring"></span>
-        <svg viewBox="0 0 40 40" width="34" height="34"><path d="M20 1l4.6 14.4L40 20l-15.4 4.6L20 40l-4.6-15.4L0 20l15.4-4.6z" fill="#f5b842"/></svg>
-      </div>
-      <div class="first-win-eyebrow" id="welcome-back-eyebrow">DAY 2 OF YOUR ASCENT</div>
+      <div class="first-win-eyebrow" id="welcome-back-eyebrow">Day 2 of your ascent</div>
+      <div class="wb-pic" aria-hidden="true"></div>
       <h2 id="welcome-back-title" class="first-win-title">Welcome Back</h2>
       <p class="first-win-verse">The chain holds.<br>Today is yours to claim.</p>
-      <button id="welcome-back-cta" class="first-win-cta" type="button">LET'S GO</button>
+      <button id="welcome-back-cta" class="first-win-cta" type="button">Let's go</button>
     </div>
   </div>
 
@@ -1313,18 +1310,8 @@
     <div class="vn-drag-handle"></div>
     <div class="acc-sheet-body">
       <div class="acc-sheet-header">
-        <span class="acc-sheet-sigil" aria-hidden="true">
-          <svg viewBox="0 0 100 100" width="40" height="40">
-            <path d="M50 12 L84 82 L16 82 Z" fill="none" stroke="#f5b842" stroke-width="4" stroke-linejoin="round"/>
-            <g stroke="#f5b842" stroke-width="2" stroke-linecap="round">
-              <path d="M48 14 L52 14"/>
-              <path d="M18 84 L22 80"/>
-              <path d="M82 84 L78 80"/>
-            </g>
-            <path d="M50 34 C 42 48 42 60 50 66 C 58 60 58 48 50 34 Z" fill="#f5b842"/>
-          </svg>
-        </span>
-        <h2 id="acc-100k-title" class="acc-sheet-title">100K STEP CLUB</h2>
+        <span class="acc-sheet-boot" aria-hidden="true"></span>
+        <h2 id="acc-100k-title" class="acc-sheet-title">100K Step Club</h2>
         <button id="acc-100k-close" class="vn-close-btn" aria-label="Close">&times;</button>
       </div>
       <p class="acc-sheet-blurb">This hunter recorded 100,000+ verified steps in a single week.</p>
@@ -1346,7 +1333,7 @@
           <span id="acc-100k-last"   class="acc-sheet-stat-value">&mdash;</span>
         </div>
       </div>
-      <p class="acc-sheet-footer">Apple Health verifies every step on the leaderboard. The Club is permanent &mdash; once earned, always yours.</p>
+      <p class="acc-sheet-footer">Apple Health verifies every step on the leaderboard. The Club is permanent. Once earned, always yours.</p>
     </div>
   </div>
 
@@ -1754,8 +1741,7 @@
   <div id="members-hall-sheet" class="vn-sheet hidden">
     <div class="vn-drag-handle"></div>
     <div class="lb-rank-header">
-      <div class="lb-rank-eyebrow">✦ RAID GATE</div>
-      <h2 class="lb-rank-title">The Inner Court</h2>
+            <h2 class="lb-rank-title">The Inner Court</h2>
       <button id="members-hall-close" class="vn-close-btn" type="button" aria-label="Close">✕</button>
     </div>
     <div class="lb-rank-body">
@@ -2538,12 +2524,12 @@
   <div id="awakening-screen" class="awakening-screen hidden">
     <div class="awk-bg"></div>
     <div class="awk-content">
-      <div class="awk-eyebrow" data-own>AWAKENED</div>
+      <div class="awk-eyebrow" data-own>Awakened</div>
       <img id="awk-avatar" class="awk-avatar" alt="" />
       <div id="awk-name" class="awk-name"></div>
       <div id="awk-desc" class="awk-desc"></div>
       <!-- Origin story revealed with typewriter effect after class info animates in -->
-      <div id="awk-story" class="awk-story"></div>
+      <div id="awk-story" class="awk-story" data-own></div>
       <div id="awk-hint" class="awk-hint">Tap to skip · or wait</div>
     </div>
   </div>
@@ -2553,7 +2539,6 @@
   <div id="class-choice-screen" class="class-choice-screen hidden">
     <div class="cc-bg"></div>
     <div class="cc-content">
-      <div class="cc-eyebrow">⚔️ THE PATH AWAITS</div>
       <div class="cc-headline">Choose Your Path</div>
       <div class="cc-sub">You have proven mastery in multiple disciplines.</div>
       <div id="cc-options" class="cc-options"></div>
@@ -2811,7 +2796,7 @@
   <script src="lib/megaForge.js?v=3"></script>
   <script src="lib/battleCamera.js?v=1"></script>
   <script src="lib/battle3d.js?v=1"></script>
-  <script src="app.js?v=2032"></script>
+  <script src="app.js?v=2033"></script>
 
   <!-- Schedule picker sheet -->
   <div id="sched-overlay" class="sched-overlay hidden"></div>

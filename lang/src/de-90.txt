@@ -459,3 +459,21 @@
 ~Community in your language|Die Community in deiner Sprache
 ~Posts in other languages now translate on their own. You can turn it off at the top of the board.|Beiträge in anderen Sprachen werden jetzt von selbst übersetzt. Oben im Forum kannst du das ausschalten.
 ~From January 1, walk 8,000 steps every day.|Geh ab dem 1. Januar jeden Tag 8.000 Schritte.
+~Level up|Level aufgestiegen
+~Stat mastered|Wert gemeistert
+~Tap to continue|Tippe, um fortzufahren
+~Bonus +{0} XP|Bonus +{0} XP
+~Max level|Höchstes Level
+~Day {0} of your ascent|Tag {0} deines Aufstiegs
+~Let's go|Los geht’s
+~Open the raid|Raid öffnen
+~Apple Health verifies every step on the leaderboard. The Club is permanent. Once earned, always yours.|Apple Health prüft jeden Schritt der Rangliste. Der Club ist dauerhaft. Einmal verdient, gehört er dir für immer.
+~{0} chose the path of the Warrior.|{0} wählte den Weg des Kriegers.
+~{0} chose the path of the Assassin.|{0} wählte den Weg des Assassinen.
+~{0} chose the path of the Tank.|{0} wählte den Weg des Tanks.
+~{0} walked every path.|{0} ging jeden Weg.
+~Not because strength came naturally. Because weakness had become unbearable.|Nicht, weil Stärke angeboren war. Sondern weil Schwäche unerträglich geworden war.
+~Not because focus came easily. Because distraction had cost too much.|Nicht, weil Fokus leichtfiel. Sondern weil Ablenkung zu viel gekostet hatte.
+~Not because nothing tested it. Because breaking had stopped being an option.|Nicht, weil es keine Prüfungen gab. Sondern weil Zerbrechen keine Option mehr war.
+~Not because of luck. Because one path was never enough.|Nicht aus Glück. Sondern weil ein Weg nie genug war.
+~The Awakening had begun.|Das Erwachen hatte begonnen.

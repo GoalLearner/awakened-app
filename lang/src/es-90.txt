@@ -398,3 +398,21 @@
 ~Community in your language|La comunidad en tu idioma
 ~Posts in other languages now translate on their own. You can turn it off at the top of the board.|Las publicaciones en otros idiomas ahora se traducen solas. Puedes desactivarlo en la parte de arriba del foro.
 ~From January 1, walk 8,000 steps every day.|Desde el 1 de enero, camina 8,000 pasos cada día.
+~Level up|Subes de nivel
+~Stat mastered|Estadística dominada
+~Tap to continue|Toca para continuar
+~Bonus +{0} XP|Bonificación +{0} XP
+~Max level|Nivel máximo
+~Day {0} of your ascent|Día {0} de tu ascenso
+~Let's go|Vamos
+~Open the raid|Abrir la incursión
+~Apple Health verifies every step on the leaderboard. The Club is permanent. Once earned, always yours.|Salud de Apple verifica cada paso de la clasificación. El Club es permanente. Una vez ganado, siempre es tuyo.
+~{0} chose the path of the Warrior.|{0} eligió el camino del Guerrero.
+~{0} chose the path of the Assassin.|{0} eligió el camino del Asesino.
+~{0} chose the path of the Tank.|{0} eligió el camino del Tanque.
+~{0} walked every path.|{0} recorrió todos los caminos.
+~Not because strength came naturally. Because weakness had become unbearable.|No porque la fuerza fuera un don. Porque la debilidad se había vuelto insoportable.
+~Not because focus came easily. Because distraction had cost too much.|No porque concentrarse fuera fácil. Porque la distracción había costado demasiado.
+~Not because nothing tested it. Because breaking had stopped being an option.|No porque nada lo pusiera a prueba. Porque rendirse ya no era una opción.
+~Not because of luck. Because one path was never enough.|No por suerte. Porque un solo camino nunca fue suficiente.
+~The Awakening had begun.|El Despertar había comenzado.

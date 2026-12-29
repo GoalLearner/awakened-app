@@ -7951,10 +7951,10 @@ test.describe('BT · Status tab interactive (W1020)', () => {
     await page.evaluate(() => (document.querySelector('#habit-list .habit-item[data-id="f"]') as HTMLElement).click());
     const ov = page.locator('#statup-ov');
     await expect(ov).toHaveClass(/statup-ov--on/, { timeout: 6_000 });
-    await expect(ov.locator('.statup-kick')).toHaveText('LEVEL UP');
-    await expect(ov.locator('.statup-stat')).toHaveText('FOCUS');
+    await expect(ov.locator('.statup-kick')).toHaveText('Level up');
+    await expect(ov.locator('.statup-stat')).toHaveText('Focus');
     await expect(ov.locator('.statup-lv')).toHaveText('1→2');
-    await expect(ov.locator('.statup-tap')).toHaveText('TAP TO CONTINUE');
+    await expect(ov.locator('.statup-tap')).toHaveText('Tap to continue');
     await expect(page.locator('.habit-toast--statlvl')).toHaveCount(0);                      // the old toast is retired
     await page.waitForTimeout(500);
     await ov.click();
@@ -7963,7 +7963,7 @@ test.describe('BT · Status tab interactive (W1020)', () => {
     await page.evaluate(() => (document.querySelector('#habit-list .habit-item[data-id="cw"]') as HTMLElement).click());
     await expect(ov).toHaveClass(/statup-ov--on/, { timeout: 6_000 });
     await expect(ov.locator('.statup-row')).toHaveCount(2);
-    expect(await ov.locator('.statup-row').allTextContents()).toEqual(['STR1→2', 'VIT1→2']);
+    expect(await ov.locator('.statup-row').allTextContents()).toEqual(['Strength1→2', 'Vitality1→2']);
     await expect(ov.locator('.statup-stat')).toHaveCount(0);
   });
 

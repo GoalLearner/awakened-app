@@ -43052,3 +43052,99 @@ html.v4 .cl-boss{display:grid;grid-template-columns:58px minmax(0,1fr);column-ga
 .ob4-s-name .ob4-field{position:relative}.ob4-s-name .ob4-lic-name{cursor:text}
 .ob4-s-name .ob4-field.is-wait:not(:focus-within)::before{content:"";position:absolute;left:3px;top:50%;width:2px;height:24px;margin-top:-12px;background:var(--ob4-gold);animation:ob4-blink 1s steps(1) infinite;pointer-events:none}
 .ob4-s-name .ob4-field.is-wait:not(:focus-within) input{padding-left:6px}
+
+/* W1666 — the last old-look pop-ups: title and ultimate drops, level up, day-two welcome, the first class, choose a path,
+   the notifications ask, the Inner Court, the 100K Step Club. One card: the forge panel inside the carved gold frame. */
+html.v4 .ud-ov,html.v4 .statup-ov,html.v4 #welcome-back-overlay,html.v4 .notif-explain.notif-explain--codex,html.v4 .class-choice-screen .cc-bg{background:linear-gradient(rgba(5,7,10,.5),rgba(5,7,10,.5)),#06080b url(assets/forge/asc-hall.webp) 50% 40%/cover;-webkit-backdrop-filter:none;backdrop-filter:none}
+html.v4 .ud-ov{opacity:0;transition:opacity .25s}html.v4 .ud-ov.ud-on{opacity:1}html.v4 .ud-ov.ud-off{opacity:0}
+html.v4 .ud-card,html.v4 .statup-card,html.v4 #welcome-back-overlay .first-win-card,html.v4 .notif-explain.notif-explain--codex .notif-explain-card{position:relative;display:block;width:350px;max-width:calc(100vw - 34px);max-height:calc(100vh - 44px);box-sizing:border-box;margin:0;padding:14px 12px 10px;border:solid transparent;border-width:18px;border-radius:0;border-image:url(assets/forge/big.webp) 40 44 fill/17px 18px stretch;background:none;box-shadow:0 18px 50px rgba(0,0,0,.7);text-align:center;opacity:1;transform:none;overflow:visible;font-family:var(--fg-s)}
+html.v4 .ud-card::after,html.v4 .statup-card::after,html.v4 #welcome-back-overlay .first-win-card::after,html.v4 .notif-explain.notif-explain--codex .notif-explain-card::after{content:"";display:block;position:absolute;inset:-22px;width:auto;height:auto;margin:0;border:solid transparent;border-width:11px 10px;border-radius:0;border-image:url(assets/forge/frame-gold.webp) 177 177/50px 50px stretch;background:none;box-shadow:none;opacity:1;transform:none;animation:none;pointer-events:none}
+html.v4 .ud-on .ud-card,html.v4 .statup-card,html.v4 #welcome-back-overlay .first-win-card{animation:fg-card-in .35s ease-out both}
+@keyframes fg-card-in{from{opacity:0}to{opacity:1}}
+html.v4 .ud-eyebrow,html.v4 .statup-kick,html.v4 #welcome-back-overlay .first-win-eyebrow{margin:0;font:600 17px/22px var(--fg-s);letter-spacing:0;text-transform:none;color:var(--fg-tan)}
+html.v4 .ud-name,html.v4 .statup-stat,html.v4 #welcome-back-overlay .first-win-title,html.v4 .notif-explain--codex .notif-explain-title{margin:0;font:700 32px/38px var(--fg-c);letter-spacing:.01em;text-align:center;text-shadow:none;color:var(--fg-gold);text-wrap:balance;overflow-wrap:break-word}
+html.v4 .ud-kind{margin:4px 0 0;font:600 16px/21px var(--fg-s);letter-spacing:0;text-transform:none;color:var(--fg-tan)}
+html.v4 .ud-k{display:inline-block;text-transform:lowercase}html.v4 .ud-k::first-letter{text-transform:uppercase}
+html.v4 .ud-eff{margin:10px 6px 0;font:500 17px/23px var(--fg-s);color:#f1ebdd}
+html.v4 .ud-flash{background:radial-gradient(circle at 50% 42%,#fff,var(--ut) 30%,transparent 65%)}
+html.v4 .ud-rays{display:none}
+html.v4 .ud-em{margin:14px auto 10px;filter:none}html.v4 .ud-em--goat{width:176px;height:176px}
+html.v4 .ud-em .ult-em,html.v4 .ud-em .ult-p{width:160px!important;height:160px!important}
+html.v4 .ud-btns{display:block;margin:0}
+html.v4 .ud-btn{display:block;width:100%;height:50px;margin:9px 0 0;box-sizing:border-box;padding:0;border:solid transparent;border-width:9px 11px;border-radius:0;border-image:url(assets/forge/plate.webp) 28 32 fill/9px 11px stretch;background:none;font:600 17px/1 var(--fg-s);letter-spacing:0;text-transform:none;color:#e6dfd0}
+html.v4 .ud-btn--main,html.v4 #welcome-back-overlay .first-win-cta,html.v4 .notif-explain--codex .notif-explain-btn--primary,html.v4 .cc-card-cta,html.v4 .mh-go{display:flex;align-items:center;justify-content:center;width:100%;height:auto;min-height:54px;margin:20px 0 0;box-sizing:border-box;padding:4px 8px;border:1px solid #ffe9a6;border-image:none;border-radius:6px;background:linear-gradient(#efc65f,#b98327);box-shadow:inset 0 0 0 1px #7a5213,0 3px 8px #0009;font:700 18px/1.2 var(--fg-s);letter-spacing:0;text-transform:none;text-align:center;color:#231603}
+html.v4 .ud-btn:active,html.v4 #welcome-back-overlay .first-win-cta:active,html.v4 .notif-explain--codex .notif-explain-btn--primary:active{transform:none;filter:brightness(1.12)}
+html.v4 .ud-later{min-width:120px;height:44px;margin:4px 0 0;padding:0 14px;font:500 16px/44px var(--fg-s);color:var(--fg-quiet)}
+/* level up */
+html.v4 .statup-pic{display:block;width:128px;height:128px;margin:14px auto 6px;object-fit:contain}
+html.v4 .statup-lv,html.v4 .statup-row{font-family:var(--fg-s);font-variant-numeric:tabular-nums}
+html.v4 .statup-lv{align-items:center;gap:16px;margin:6px 0 0;font-size:30px}
+html.v4 .statup-from{color:#8f8a80}html.v4 .statup-arrow{font-size:1em;color:#b39a68}
+html.v4 .statup-to{color:#fff;text-shadow:none}html.v4 .statup-lv .statup-to{font-size:60px;line-height:62px}
+html.v4 .statup-max{margin:4px 0 0;font:600 16px/21px var(--fg-s);color:var(--fg-tan)}
+html.v4 .statup-rows{gap:0;margin-top:8px}
+html.v4 .statup-row{align-items:center;justify-content:flex-start;gap:9px;padding:9px 4px;font-size:20px}html.v4 .statup-row+.statup-row{border-top:1px solid rgba(141,122,85,.3)}
+html.v4 .statup-row .statup-pic{flex:none;width:50px;height:50px;margin:0 3px 0 0}
+html.v4 .statup-rs{flex:1;min-width:0;text-align:left;font:600 19px/24px var(--fg-s);letter-spacing:0;color:#f1ebdd;overflow-wrap:anywhere}
+html.v4 .statup-row .statup-to{font-size:32px;line-height:36px}
+html.v4 .statup-bonus{display:inline-block;margin:14px 0 0;padding:0 8px;border:solid transparent;border-width:8px 10px;border-image:url(assets/forge/plate.webp) 28 32 fill/8px 10px stretch;font:700 17px/22px var(--fg-s);letter-spacing:0;color:var(--fg-gold)}
+html.v4 .statup-tap{margin:16px 0 0;padding:10px 0 2px;border-top:1px solid rgba(141,122,85,.45);font:500 16px/22px var(--fg-s);letter-spacing:0;color:var(--fg-quiet)}
+/* day two */
+.wb-pic{display:none}html.v4 .wb-pic{display:block;height:170px;margin:12px 0 14px;border:1px solid #5f4c2c;background:url(assets/forge/ob-road.webp) 50% 45%/cover}
+html.v4 #welcome-back-overlay .first-win-verse{margin:10px 0 0;font:500 18px/26px var(--fg-s);font-style:normal;color:#f1ebdd}
+/* the notifications ask */
+html.v4 .notif-explain.notif-explain--codex .notif-explain-card::before{content:"";display:block;position:static;width:88px;height:88px;margin:6px auto 8px;border:0;opacity:1;animation:none;background:url(assets/forge/set-icons.webp) calc(1*100%/9) 0/1000% 100% no-repeat}
+html.v4 .notif-explain--codex .notif-explain-body{margin:10px 0 0;font:500 18px/26px var(--fg-s);text-align:center;color:#f1ebdd}
+html.v4 .notif-explain--codex .notif-explain-actions{margin:0;padding:0}
+/* the first class */
+html.v4 .awakening-screen{background:#05070a}
+html.v4 .awk-bg{background:linear-gradient(rgba(5,7,10,.15),rgba(5,7,10,.25) 42%,rgba(5,7,10,.95) 70%),url(assets/forge/ob-hall.webp) 50% 50%/cover}
+html.v4 .awk-content{box-sizing:border-box;justify-content:flex-start;padding:calc(env(safe-area-inset-top,0px) + 30px) 24px calc(env(safe-area-inset-bottom,0px) + 64px)}
+html.v4 .awk-eyebrow{flex:none;margin:0 0 8px;font:700 24px/30px var(--fg-c);letter-spacing:.01em;text-transform:none;text-shadow:none;color:var(--fg-gold)}
+html.v4 .awk-avatar{flex:0 1 480px;min-height:0;width:auto;max-width:100%;margin:0;object-fit:contain;filter:drop-shadow(0 16px 16px #000)}
+html.v4 .awk-name{flex:none;margin:8px 0 0;font:700 42px/48px var(--fg-c);letter-spacing:.01em;text-transform:none;text-shadow:none;color:var(--fg-gold)}
+html.v4 .awk-desc{flex:none;max-width:none;margin:2px 0 0;font:600 19px/25px var(--fg-s);font-style:normal;color:#f1ebdd}
+html.v4 .awk-story{flex:none;box-sizing:border-box;width:100%;max-width:380px;min-height:125px;margin:14px 0 0;padding:0;border:0;background:none;font:500 17px/25px var(--fg-s);font-style:normal;letter-spacing:0;text-align:center;color:#d8d1c1}
+html.v4 .awk-hint{bottom:calc(env(safe-area-inset-bottom,0px) + 24px);font:500 16px/22px var(--fg-s);letter-spacing:0;text-transform:none;color:var(--fg-quiet)}
+/* choose a path */
+html.v4 .cc-content{box-sizing:border-box;padding:calc(env(safe-area-inset-top,0px) + 20px) 14px calc(env(safe-area-inset-bottom,0px) + 20px)}
+html.v4 .cc-headline{flex:none;margin:0;font:700 31px/38px var(--fg-c);letter-spacing:.01em;text-transform:none;color:var(--fg-gold);text-wrap:balance}
+html.v4 .cc-sub{flex:none;margin:4px 0 18px;font:600 16px/21px var(--fg-s);font-style:normal;color:var(--fg-tan)}
+html.v4 .cc-options{gap:12px;max-width:410px;min-height:0;overflow-x:hidden;touch-action:pan-y}
+html.v4 .cc-card{min-width:0;box-sizing:border-box;gap:0;padding:4px 0 0;border:solid transparent;border-width:14px;border-radius:0;border-image:url(assets/forge/big.webp) 40 44 fill/15px 16px stretch;background:none;box-shadow:none;transition:none;font-family:var(--fg-s)}
+html.v4 .cc-card:hover{box-shadow:none}html.v4 .cc-card:active{transform:none;filter:brightness(1.15)}
+html.v4 .cc-card-avatar{width:100%;height:min(230px,34vh);object-fit:contain;filter:none}
+html.v4 .cc-card-name{margin-top:8px;font:700 24px/30px var(--fg-c);letter-spacing:0;text-transform:none;color:var(--fg-gold);overflow-wrap:anywhere}
+html.v4 .cc-card-desc{flex:1;min-height:0;margin:4px 0 0;font:500 16px/21px var(--fg-s);font-style:normal;color:#f1ebdd}
+html.v4 .cc-card-cta{min-height:50px;margin-top:14px;font-size:17px}
+html.v4 .cc-options--rows{grid-template-columns:minmax(0,1fr)}
+html.v4 .cc-options--rows .cc-card{display:grid;grid-template-columns:96px minmax(0,1fr);grid-template-rows:auto 1fr auto;column-gap:12px;padding:0;text-align:left}
+html.v4 .cc-options--rows .cc-card-avatar{grid-row:1/4;width:96px;height:min(140px,18vh)}html.v4 .cc-options--rows .cc-card-name{margin-top:0}
+html.v4 .cc-options--rows .cc-card-cta{min-height:44px;margin-top:8px}
+/* the Inner Court and the 100K Step Club: sheets */
+html.v4 #members-hall-sheet,html.v4 #accolade-step-100k-sheet{border:0;border-top:2px solid #8d7a55;border-radius:0;background:linear-gradient(#141c25,#0b1115 40%)}
+html.v4 #members-hall-sheet .lb-rank-header{display:flex;align-items:center;padding:6px 16px 4px;border:0;background:none}
+html.v4 #members-hall-sheet .lb-rank-title,html.v4 .acc-sheet-title{flex:1;min-width:0;margin:0;font:700 26px/33px var(--fg-c);letter-spacing:.01em;text-transform:none;text-shadow:none;color:var(--fg-gold)}
+html.v4 #members-hall-sheet .vn-close-btn,html.v4 #accolade-step-100k-sheet .vn-close-btn{position:static;flex:none;display:grid;place-items:center;width:44px;height:44px;margin:0;box-sizing:border-box;padding:0;border:solid transparent;border-width:8px;border-radius:0;border-image:url(assets/forge/plate.webp) 28 32 fill/9px 10px stretch;background:none;font:600 18px/1 var(--fg-s);color:#d9c08a}
+html.v4 #accolade-step-100k-sheet .vn-close-btn{font-size:30px;line-height:26px}
+html.v4 #members-hall-sheet .lb-rank-body{padding:8px 16px calc(env(safe-area-inset-bottom,0px) + 18px);overflow-x:hidden;touch-action:pan-y}
+html.v4 .mh-card{display:block;margin:0 0 10px;padding:0;border:solid transparent;border-width:12px;border-radius:0;border-image:url(assets/forge/big.webp) 40 44 fill/15px 16px stretch;background:none}
+html.v4 .mh-card:active{transform:none;filter:brightness(1.1)}
+html.v4 .mh-art{display:block;width:100%;height:206px;box-sizing:border-box;border:1px solid #5f4c2c;border-radius:0;object-fit:cover;object-position:50% 22%}
+html.v4 .mh-name-row{flex-wrap:nowrap;gap:10px;margin-top:12px}
+html.v4 .mh-name{flex:1;min-width:0;font:700 24px/30px var(--fg-c);letter-spacing:0;color:var(--fg-gold)}
+html.v4 .mh-card .cph-rank{flex:none;padding:0;border:0;background:none;font:700 16px/22px var(--fg-s);letter-spacing:0;text-transform:none;color:#e8604f}
+html.v4 .mh-cond{margin:5px 0 0;font:500 17px/24px var(--fg-s);color:#f1ebdd}
+html.v4 .mh-go{margin-top:14px;min-height:52px}
+html.v4 .acc-sheet-body{gap:0;padding:4px 16px calc(env(safe-area-inset-bottom,0px) + 22px);overflow-x:hidden;touch-action:pan-y}
+html.v4 .acc-sheet-boot{flex:none;width:60px;height:60px;background:url(assets/forge/feed-icons.webp) calc(5*100%/11) 0/1200% 100% no-repeat}
+html.v4 .acc-sheet-blurb{margin:8px 0 14px;font:500 18px/26px var(--fg-s);color:#f1ebdd}
+html.v4 .acc-sheet-stats{gap:0;border:0;border-radius:0;background:none}
+html.v4 .acc-sheet-stat-row{align-items:center;padding:13px 4px;border-top:1px solid rgba(141,122,85,.35);background:none}
+html.v4 .acc-sheet-stat-label{font:500 17px/24px var(--fg-s);letter-spacing:0;text-transform:none;color:var(--fg-tan)}
+html.v4 .acc-sheet-stat-value{font:700 18px/24px var(--fg-s);letter-spacing:0;text-align:right;text-transform:none;text-shadow:none;color:#f1ebdd}
+html.v4 #acc-100k-best{font-size:24px;line-height:28px;color:var(--fg-gold)}
+html.v4 .acc-sheet-footer{margin:12px 0 0;padding:0;border:0;font:600 16px/21px var(--fg-s);font-style:normal;text-align:left;color:var(--fg-tan)}
+@media (max-width:359px){html.v4 .statup-row{gap:6px;padding:9px 0}html.v4 .statup-row .statup-pic{width:38px;height:38px;margin:0}html.v4 .statup-rs{font-size:17px;line-height:21px;overflow-wrap:normal}html.v4 .statup-row .statup-from,html.v4 .statup-row .statup-arrow{font-size:16px}html.v4 .statup-row .statup-to{font-size:26px}html.v4 .ud-name,html.v4 .statup-stat,html.v4 #welcome-back-overlay .first-win-title,html.v4 .notif-explain--codex .notif-explain-title{font-size:26px;line-height:32px}html.v4 .cc-card-name{font-size:20px}html.v4 .cc-card-cta{font-size:16px;padding:4px}}
+@media (max-height:700px){html.v4 .ud-em{margin:8px auto 4px}html.v4 .ud-em--goat{width:140px;height:140px}html.v4 .ud-em .ult-em,html.v4 .ud-em .ult-p{width:124px!important;height:124px!important}html.v4 .ud-btn--main{margin-top:14px;min-height:50px}html.v4 .awk-content{padding-top:calc(env(safe-area-inset-top,0px) + 16px);padding-bottom:calc(env(safe-area-inset-bottom,0px) + 48px)}html.v4 .awk-name{font-size:34px;line-height:40px;margin-top:4px}html.v4 .awk-hint{bottom:calc(env(safe-area-inset-bottom,0px) + 14px)}}
+@media (prefers-reduced-motion:reduce){html.v4 .ud-on .ud-card,html.v4 .statup-card,html.v4 #welcome-back-overlay .first-win-card{animation:none}}
