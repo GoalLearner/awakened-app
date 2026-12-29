@@ -293,7 +293,8 @@ test.describe('W1168/W1169 — earned ultimates', () => {
 
   test('W1542: Eternal Form, once earned, closes the grid and its page names floor 103', async ({ page }) => {
     await boot(page, 50, { hb_dev_ults: '1', hb_ult_owned: JSON.stringify(['feast', 'quicksilver', 'hellfire', 'storm', 'worldbreaker', 'reaper', 'arise', 'dawnbreaker']), hb_ult_choice: 'arise', hb_tour_items_v1: '1',
-      hb_arena_v2: JSON.stringify({ highestCleared: 100, beyondCleared: 103, wins: 100 }) });
+      hb_arena_v2: JSON.stringify({ highestCleared: 100, beyondCleared: 103, wins: 100 }),
+      hb_inventory: JSON.stringify({ cards: { signet_of_the_second_awakened: { discovered: true, count: 1 } } }) });   // floor 100's ring already in hand: its reveal, on a slow machine, opened over the tap
     await page.evaluate(() => (document.querySelector('[data-tab="items"]') as HTMLElement).click());
     const sec = page.locator('#pokedex-sections .pokedex-section--ultimates');
     await expect(sec).toBeVisible({ timeout: 6000 });
