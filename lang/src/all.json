@@ -6077,5 +6077,12 @@
 "{0} steps — your second-best week.",
 "{0} steps — your third-best week.",
 "{0}-rank boss · first kill",
-"Awakened reads your steps, sleep and workouts from Apple Health. They run your boss hunts, the Worldgate and the boards."
+"Awakened reads your steps, sleep and workouts from Apple Health. They run your boss hunts, the Worldgate and the boards.",
+"First kill · Souls only",
+"{0}st kill · Souls only",
+"{0}nd kill · Souls only",
+"{0}rd kill · Souls only",
+"{0}th kill · Souls only",
+"{0} h {1} m last night",
+"{0} h last night"
 ]
