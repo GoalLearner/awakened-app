@@ -510,3 +510,35 @@
 ~Mega-Rare drop from {0}|Butin méga-rare de {0}
 ~Ultra-Rare drop|Butin ultra-rare
 ~Mega-Rare drop|Butin méga-rare
+~No connection|Pas de connexion
+~Try again|Réessayer
+~Finish your draft|Termine ton brouillon
+~Delete draft|Supprimer le brouillon
+~{0} is stepping in|{0} entre en scène
+~away. {0} waits.|d’absence. {0} attend.
+~steps to {0}|pas jusqu’à {0}
+~{0} steps save your streak|{0} pas sauvent ta série
+~{0} steps save your 8K Streak|{0} pas sauvent ta Série 8K
+~Rejoin|Rejoindre
+~{0} is online|{0} est en ligne
+~Goal reached|Objectif atteint
+~Claim|Récupérer
+~Sell|Vendre
+~The Steel Wolf is at your gate|Le Loup d’acier est à ta porte
+~Open Awakened before midnight to keep your {0} day streak.|Ouvre Awakened avant minuit pour garder ta série de {0} jours.
+~The Steel Wolf is close|Le Loup d’acier est tout près
+~{0} steps save your {1} day streak.|{0} pas sauvent ta série de {1} jours.
+~Day {0} is {1} steps away|Le jour {0} est à {1} pas
+~Walk them, then open Awakened before midnight.|Marche, puis ouvre Awakened avant minuit.
+~{0} is {1} steps ahead|{0} a {1} pas d’avance
+~The board closes this weekend.|Le classement ferme ce week-end.
+~You are #{0} this week|Tu es n° {0} cette semaine
+~The board closes this weekend. Every step still counts.|Le classement ferme ce week-end. Chaque pas compte encore.
+~{0} is waiting at the gate|{0} attend à la porte
+~Two days without a hunt. The Steel Wolf takes 2,000 steps.|Deux jours sans chasse. Le Loup d’acier demande 2 000 pas.
+~The Steel Wolf is still out there|Le Loup d’acier rôde toujours
+~2,000 steps beat it. One short walk.|2 000 pas suffisent. Une petite marche.
+~The gate is freezing over|La porte est en train de geler
+~{0} has not hunted in four days.|{0} n’a pas chassé depuis quatre jours.
+~We will stop calling now|Nous n’appellerons plus
+~{0} will keep watch until you return.|{0} montera la garde jusqu’à ton retour.

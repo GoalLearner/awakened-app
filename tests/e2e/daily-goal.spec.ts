@@ -46,6 +46,8 @@ const goal = (list: [number, number][]) => ({ hb_step_goal: JSON.stringify(list.
 const G = (page: Page) => page.locator('#hunt-board .r5[data-hl-road="steps"] .b5[data-hl-id="daily_goal"]');
 const line = (page: Page) => page.locator('#hunt-board .r5[data-hl-road="steps"] [data-hl-line]');
 const ledger = async (page: Page) => { await page.locator('[data-vows-view="ledger"]').first().dispatchEvent('click'); await expect(page.locator('.hx-sg7')).toBeVisible(); };
+// W1691 — the reached goal opens its own screen; Claim on it pays
+const claim = async (page: Page) => { await G(page).dispatchEvent('click'); await expect(page.locator('#goal-won h2')).toHaveText('Goal reached'); await page.locator('#goal-won [data-gw-claim]').click(); await expect(page.locator('#goal-won')).toHaveCount(0); };
 const saved = (page: Page) => page.evaluate(() => JSON.parse(localStorage.getItem('hb_step_goal') || '[]'));
 
 test('no goal set: no flag on the road', async ({ page }) => {
@@ -68,7 +70,7 @@ test('reached: a tap pays 10 once a day, wins no hunt, and stays claimed', async
   await expect(line(page)).toContainText('Daily Goal'); await expect(line(page)).toContainText('+10 XP');
   const slain = await page.locator('#top-bosses-slain-total').textContent().catch(() => null);
   const p0 = await pts(page);
-  await G(page).dispatchEvent('click');
+  await claim(page);
   await expect(line(page)).toContainText('+10 XP');
   await expect(G(page)).toHaveClass(/\bs-won\b/, { timeout: 3000 });
   expect(await pts(page)).toBe(p0 + 10);
@@ -88,7 +90,7 @@ test('a day already full at 100: the goal still pays its 10', async ({ page }) =
   await expect(line(page)).toContainText('+10 XP');
   await expect(line(page)).not.toContainText('full');
   const p0 = await pts(page);
-  await G(page).dispatchEvent('click');
+  await claim(page);
   await expect(G(page)).toHaveClass(/\bs-won\b/, { timeout: 3000 });
   expect(await pts(page)).toBe(p0 + 10);
 });

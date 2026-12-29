@@ -104,7 +104,7 @@ test('the whole way round: summon, matchup, fight, result, and back to the frien
   await boot(page, { summon: 'slow' });
   await spar(page);
   const body = page.locator('#arena-body');
-  await expect(page.locator('.es .es-t')).toHaveText('Summoning galilea’s Echo');
+  await expect(page.locator('.es .es-t')).toHaveText('galilea is stepping in');
   await expect(body).not.toContainText(OLD);
   expect(await pill(page)).toBe('hidden');
   await page.evaluate(() => (window as any).__srv.release());

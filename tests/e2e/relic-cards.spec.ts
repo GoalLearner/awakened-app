@@ -67,16 +67,14 @@ test.describe('Relic cards, three across (W1113)', () => {
       return { name: n.textContent, nameCut: n.scrollHeight > n.clientHeight + 1, srcWS: getComputedStyle(s).whiteSpace, srcCut: s.scrollWidth > s.clientWidth + 1 };
     });
     expect(text).toEqual({ name: 'Duskforge, Verdict of the Anvil', nameCut: false, srcWS: 'normal', srcCut: false });
-    // The cell draws the card; the trade control is its footer, flush with the bottom.
-    const box = await page.evaluate(() => [].map.call(document.querySelectorAll('.pokedex-section--ultra_rare .pokedex-cell'), (c: HTMLElement) => {
-      // the footer = the trade button (+ its "Need N more" line on an unaffordable BUY)
-      const cr = c.getBoundingClientRect(), t = c.querySelector('.market-trade')!.getBoundingClientRect(), last = c.lastElementChild!.getBoundingClientRect();
-      const footerLast = c.lastElementChild!.matches('.market-trade, .market-trade-need');
-      return { flush: footerLast && Math.abs(cr.bottom - 1 - last.bottom) < 1.5, foot: Math.round(t.bottom), eq: c.classList.contains('pokedex-cell--eq') };
-    }));
+    // The cell draws the card. W1691: an owned card has no Sell under it (it is on the item's own page); a row of three still ends on one line.
+    const box = await page.evaluate(() => [].map.call(document.querySelectorAll('.pokedex-section--ultra_rare .pokedex-cell'), (c: HTMLElement) => ({
+      owned: !!c.querySelector('.pokedex-card:not(.pokedex-card--undiscovered)'), sell: !!c.querySelector('.market-trade--sell'), foot: Math.round(c.getBoundingClientRect().bottom), eq: c.classList.contains('pokedex-cell--eq'),
+    })));
     expect(box.length).toBeGreaterThanOrEqual(3);
-    box.forEach((b: any) => expect(b.flush).toBe(true));
-    expect(new Set(box.slice(0, 3).map((b: any) => b.foot)).size).toBe(1);   // a row of three lines up on the footer
+    expect(box.filter((b: any) => b.owned).length).toBeGreaterThanOrEqual(3);
+    expect(box.some((b: any) => b.sell)).toBe(false);
+    expect(new Set(box.slice(0, 3).map((b: any) => b.foot)).size).toBe(1);
     expect(box.filter((b: any) => b.eq).length).toBe(2);
   });
 

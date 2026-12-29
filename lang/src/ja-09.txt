@@ -485,3 +485,35 @@
 ~Mega-Rare drop from {0}|{0}のメガレアドロップ
 ~Ultra-Rare drop|ウルトラレアドロップ
 ~Mega-Rare drop|メガレアドロップ
+~No connection|接続できません
+~Try again|もう一度
+~Finish your draft|下書きの続きを書く
+~Delete draft|下書きを削除
+~{0} is stepping in|{0}が現れます
+~away. {0} waits.|ぶりです。{0}が待っています。
+~steps to {0}|歩で{0}
+~{0} steps save your streak|あと{0}歩で連続記録を守れます
+~{0} steps save your 8K Streak|あと{0}歩で8K連続記録を守れます
+~Rejoin|戻る
+~{0} is online|{0}がオンライン
+~Goal reached|目標達成
+~Claim|受け取る
+~Sell|売る
+~The Steel Wolf is at your gate|鋼の狼が門の前にいます
+~Open Awakened before midnight to keep your {0} day streak.|夜12時までにAwakenedを開いて、{0}日の連続記録を守ろう。
+~The Steel Wolf is close|鋼の狼がすぐそこに
+~{0} steps save your {1} day streak.|あと{0}歩で{1}日の連続記録を守れます。
+~Day {0} is {1} steps away|{0}日目まであと{1}歩
+~Walk them, then open Awakened before midnight.|歩いて、夜12時までにAwakenedを開こう。
+~{0} is {1} steps ahead|{0}が{1}歩リード
+~The board closes this weekend.|ランキングは今週末に締め切り。
+~You are #{0} this week|今週は{0}位です
+~The board closes this weekend. Every step still counts.|ランキングは今週末に締め切り。まだ1歩ずつ伸ばせます。
+~{0} is waiting at the gate|{0}が門で待っています
+~Two days without a hunt. The Steel Wolf takes 2,000 steps.|2日間、狩りがありません。鋼の狼は2,000歩で倒せます。
+~The Steel Wolf is still out there|鋼の狼はまだ外にいます
+~2,000 steps beat it. One short walk.|2,000歩で倒せます。少し歩くだけ。
+~The gate is freezing over|門が凍りついていきます
+~{0} has not hunted in four days.|{0}は4日間、狩りをしていません。
+~We will stop calling now|もう呼びません
+~{0} will keep watch until you return.|{0}は、あなたが戻るまで見張っています。

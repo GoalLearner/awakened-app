@@ -515,3 +515,35 @@
 ~Mega-Rare drop from {0}|Megaseltener Drop · {0}
 ~Ultra-Rare drop|Ultraseltener Drop
 ~Mega-Rare drop|Megaseltener Drop
+~No connection|Keine Verbindung
+~Try again|Erneut versuchen
+~Finish your draft|Entwurf fertig schreiben
+~Delete draft|Entwurf löschen
+~{0} is stepping in|{0} betritt den Kampf
+~away. {0} waits.|weg. {0} wartet.
+~steps to {0}|Schritte bis zu {0}
+~{0} steps save your streak|{0} Schritte retten deine Serie
+~{0} steps save your 8K Streak|{0} Schritte retten deine 8K-Serie
+~Rejoin|Zurück
+~{0} is online|{0} ist online
+~Goal reached|Ziel erreicht
+~Claim|Abholen
+~Sell|Verkaufen
+~The Steel Wolf is at your gate|Der Stahlwolf steht vor deinem Tor
+~Open Awakened before midnight to keep your {0} day streak.|Öffne Awakened vor Mitternacht und halt deine Serie von {0} Tagen.
+~The Steel Wolf is close|Der Stahlwolf ist nah
+~{0} steps save your {1} day streak.|{0} Schritte retten deine Serie von {1} Tagen.
+~Day {0} is {1} steps away|Tag {0} ist {1} Schritte entfernt
+~Walk them, then open Awakened before midnight.|Geh sie und öffne Awakened vor Mitternacht.
+~{0} is {1} steps ahead|{0} ist {1} Schritte voraus
+~The board closes this weekend.|Die Rangliste schließt dieses Wochenende.
+~You are #{0} this week|Du bist Nr. {0} diese Woche
+~The board closes this weekend. Every step still counts.|Die Rangliste schließt dieses Wochenende. Jeder Schritt zählt noch.
+~{0} is waiting at the gate|{0} wartet am Tor
+~Two days without a hunt. The Steel Wolf takes 2,000 steps.|Zwei Tage ohne Jagd. Der Stahlwolf braucht 2.000 Schritte.
+~The Steel Wolf is still out there|Der Stahlwolf ist noch da draußen
+~2,000 steps beat it. One short walk.|2.000 Schritte besiegen ihn. Ein kurzer Spaziergang.
+~The gate is freezing over|Das Tor friert zu
+~{0} has not hunted in four days.|{0} hat seit vier Tagen nicht gejagt.
+~We will stop calling now|Wir rufen dich jetzt nicht mehr
+~{0} will keep watch until you return.|{0} hält Wache, bis du zurückkommst.

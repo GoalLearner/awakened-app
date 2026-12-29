@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.14';   // 4.0.13 (build 834) went to review 2026-12-29
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.14-w1689';   // 4.0.11
+  const APP_BUILD_TAG = '4.0.14-w1691';   // 4.0.11
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -7078,10 +7078,7 @@
     const entries = _readSoulsLedger();
     if (!entries.length) {
       listEl.innerHTML =
-        '<div class="souls-ledger-empty">' +
-          '<div class="souls-ledger-empty__title">No soul transactions yet.</div>' +
-          '<div>Earn or spend souls and they’ll appear here.</div>' +
-        '</div>';
+        _blankHtml('altar', 'No soul transactions yet.');   // W1691
       return;
     }
     // v3 Phase 1z.144 — visible-slice cap. Entries are newest-first
@@ -7300,9 +7297,7 @@
     } catch (_) {}
     if (!entries.length) {
       listEl.innerHTML =
-        '<div class="dh-empty">' +
-          '<div class="dh-empty__title">No relics earned yet.</div>' +
-        '</div>';
+        _blankHtml('loot', 'No relics earned yet.');   // W1691
       return;
     }
     const showAll = !!_dropLedgerShowAll;
@@ -19937,6 +19932,83 @@
   // so the delegated openArena / openArenaPvP handlers are unchanged — a tap on
   // either tile bubbles to closest('#…'). The tower stays floor-accurate via
   // _aoTowerHtml (the static mock hardcoded 7 lit segments; we read live state).
+  // W1691 (owner 2026-12-29, idea 10) — the hunter's place on Status follows the day. One of six: 'rest' before the walk, 'walk'
+  // on the road, 'near' with a boss close or ready, 'won' with the goal reached, 'last' when a streak ends tonight, 'away' after
+  // days without the app. The number beside it is always the next thing worth walking to.
+  const SC_NEAR = 1200, SC_AWAY = 3, SC_DAY_KEY = 'hb_scene_day';
+  function _scAwayDays() {   // days between this visit's day and the one before it
+    const now = getDeviceLocalDate(); let m = null;
+    try { m = JSON.parse(localStorage.getItem(SC_DAY_KEY) || 'null'); } catch (_) {}
+    if (!m || m.d !== now) { m = { d: now, p: (m && m.d) || '' }; try { localStorage.setItem(SC_DAY_KEY, JSON.stringify(m)); } catch (_) {} }
+    return m.p ? Math.max(0, Math.round((Date.parse(m.d + 'T12:00:00Z') - Date.parse(m.p + 'T12:00:00Z')) / 86400000)) : 0;
+  }
+  function _scMood() {
+    const now = getDeviceLocalDate(), all = _hbReadings(), steps = all.steps, s = dayStreak(), hr = new Date().getHours(), n = function (v) { return Math.round(v).toLocaleString('en-US'); };
+    const road = _hxRoadsToday(all).filter(function (r) { return r.key === 'steps'; })[0];
+    const own = road ? road.list.filter(function (b) { return !b.lock && !b.wo; }) : [];
+    const ready = own.filter(function (b) { return b.st === 'ready' && !_hx.kept[b.id]; })[0], next = own.filter(function (b) { return b.at > steps; })[0];
+    const goal = _dgOn(now), away = _scAwayDays();
+    if (away >= SC_AWAY && !s.today && next) return { m: 'away', v: n(away) + ' days', t: 'away. ' + next.cfg.name + ' waits.' };
+    if (goal && steps >= goal) return { m: 'won', v: n(steps), t: 'steps today' };
+    if (hr >= 18) {
+      let sk = 0; try { const k = _sk8Kept(); sk = now >= SK8_FROM ? _sk8Now(k && k.me, now) : 0; } catch (_) {}
+      if (sk > 0 && steps < SK8_GOAL) return { m: 'last', v: '', t: n(SK8_GOAL - steps) + ' steps save your 8K Streak' };
+      if (s.count >= 2 && !s.today && !ready && own[0] && own[0].at > steps) return { m: 'last', v: '', t: n(own[0].at - steps) + ' steps save your streak' };
+    }
+    if (ready) return { m: 'near', v: 'Ready', t: ready.cfg.name };
+    if (next) return { m: next.at - steps <= SC_NEAR && steps > 0 ? 'near' : steps >= 500 ? 'walk' : 'rest', v: n(next.at - steps), t: 'steps to ' + next.cfg.name };
+    return steps > 0 && own.length ? { m: 'won', v: n(steps), t: 'steps today' } : { m: 'rest', v: '', t: '' };
+  }
+  function _scClock() {   // to midnight on the phone
+    const e = new Date(); e.setHours(24, 0, 0, 0);
+    const s = Math.max(0, Math.round((e - Date.now()) / 1000));
+    return Math.floor(s / 3600) + ':' + String(Math.floor(s / 60) % 60).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+  }
+  let _scTick = 0, _scWas = '';
+  function _scScenePaint() {
+    const f = document.querySelector('.sc-portrait-frame'), go = document.getElementById('sc-go'); if (!f || !go || HABITS_ON) return;
+    let m; try { m = _scMood(); } catch (e) { _logSwallow('status:scene', e); return; }
+    if (f.getAttribute('data-mood') !== m.m) { f.classList.toggle('sc-turn', !!_scWas && _scWas !== m.m); f.setAttribute('data-mood', m.m); _scWas = m.m; }
+    const clock = m.m === 'last', h = m.t ? '<b' + (clock ? ' data-sc-clock data-own' : '') + '>' + (clock ? _scClock() : esc(m.v)) + '</b><span>' + esc(m.t) + '</span>' : '';
+    if (go._h !== (clock ? m.t : h)) { go._h = clock ? m.t : h; go.innerHTML = h; go.classList.toggle('hidden', !h); }
+    clearInterval(_scTick); _scTick = 0;
+    if (clock) _scTick = setInterval(function () {
+      const c = document.querySelector('#sc-go [data-sc-clock]'); if (!c) { clearInterval(_scTick); _scTick = 0; return; }
+      if (document.hidden || !c.offsetParent) return;
+      const t = _scClock(); if (t === '0:00:00') { _scScenePaint(); return; }
+      c.textContent = t;
+    }, 1000);
+  }
+  document.addEventListener('click', function (e) { if (e.target && e.target.closest && e.target.closest('#sc-go')) switchTab('habits'); });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) _scScenePaint(); });
+  setInterval(function () { if (!document.hidden && !_scTick) _scScenePaint(); }, 60000);   // evening falls while the screen is open
+
+  // W1691 (owner 2026-12-29: "What about these buttons?") — the two Arena doors are alive too: the foe that waits on your floor
+  // stands in the tower, the Gatewarden stands at his gate, and the light says how it stands.
+  function _scDoorTower(floor) {
+    let art = '', mood = 'on';
+    try {
+      const foe = _ascentOpponent(floor), g = foe && (foe._duo ? foe._duo[0] : foe);
+      art = _ascentIsDragonDoor(floor) ? 'assets/arena/boss_102.webp' : g && g.art ? g.art : floor === ASCENT_FLOORS ? 'assets/coach/first-awakened-speaking.png' : 'assets/arena/' + (g.isBoss ? 'boss_' + g.floor : 'foe_' + g.archKey) + '.webp';
+      if (_ascentIsBoss(floor)) mood = 'boss';
+      if (floor <= ASCENT_FLOORS && ascentLivesLeft() <= 0) mood = 'out';
+    } catch (e) { _logSwallow('status:tower', e); }
+    return { art: art, mood: mood };
+  }
+  function _ascentIsDragonDoor(floor) { return floor === ASCENT_DRAGON_FLOOR; }
+  function _scDoorGate() {
+    const out = { art: 'assets/arena/boss_g1b.webp', mood: 'on', line: '', cta: 'Enter' };
+    try {
+      const act = _ctMe().active;
+      if (act && act.code) { out.mood = 'live'; out.art = 'assets/arena/boss_g1a.webp'; out.cta = 'Rejoin'; return out; }
+      const on = _ctFriendList().filter(function (f) { return _ctOnline(f) && !_ctNeedsUpdate(f); })[0];
+      if (on) out.line = '<span class="sc-am-on"><i></i>' + _ownName(esc(_dn(on.alias))) + ' is online</span>';
+      if (_ctBest() >= CT_FLOORS.length) out.mood = 'won';
+    } catch (e) { _logSwallow('status:gate', e); }
+    return out;
+  }
+  function _scDoorArt(d) { return d.art ? '<span class="sc-am-sc" aria-hidden="true"><img src="' + esc(d.art) + '" alt="" decoding="async" onerror="this.remove()"></span>' : ''; }
+
   function _scArenaMergedHtml() {
     let floor = 1, done = 0;
     try { const stx = getAscentState(); floor = Math.max(1, Math.min(100, stx.currentFloor || 1)); done = stx.highestCleared || 0; } catch (_) {}
@@ -19959,8 +20031,9 @@
         setTimeout(_bhChipArm, 0);   // arm after this markup mounts
       }
     } catch (_) {}
+    const dT = _scDoorTower(dispFloor), dG = _scDoorGate();   // W1691
     const climbTile =
-      '<button class="sc-am-tile sc-am-tile--climb" id="sc-arena-btn" type="button" aria-label="The Ascent - climb the tower">' + _bhChip +
+      '<button class="sc-am-tile sc-am-tile--climb" data-mood="' + dT.mood + '" id="sc-arena-btn" type="button" aria-label="The Ascent - climb the tower">' + _scDoorArt(dT) + _bhChip +
         '<span class="sc-am-plate"><span class="sc-am-tile-top">' +
           '<span class="sc-am-tower">' + _aoTowerHtml(Math.min(1, dispFloor / top), 24, 44, litColor, summit) + '</span>' +
           '<span class="sc-am-tx">' +
@@ -19984,15 +20057,15 @@
       '</svg>';
     let ctOpen = false; try { ctOpen = COOP_TOWER_ON; } catch (_) {}   // W1434 — open: OPEN in teal, like the old FIGHT
     const coopTile =
-      '<button class="sc-am-tile sc-am-tile--duel' + (ctOpen ? '' : ' sc-am-tile--locked') + '" id="sc-coop-btn" type="button" aria-label="' + (ctOpen ? 'Co-op Gates - fight bosses with a friend' : 'Co-op Gates - fight bosses with a friend. Sealed for now.') + '">' +
-        '<span class="sc-am-plate"><span class="sc-am-tile-top">' +
+      '<button class="sc-am-tile sc-am-tile--duel' + (ctOpen ? '' : ' sc-am-tile--locked') + '" data-mood="' + dG.mood + '" id="sc-coop-btn" type="button" aria-label="' + (ctOpen ? 'Co-op Gates - fight bosses with a friend' : 'Co-op Gates - fight bosses with a friend. Sealed for now.') + '">' +
+        _scDoorArt(dG) + '<span class="sc-am-plate"><span class="sc-am-tile-top">' +
           towers +
           '<span class="sc-am-tx">' +
-            '<span class="sc-am-kick sc-am-kick--teal">Co-op Gates</span>' +
+            '<span class="sc-am-kick sc-am-kick--teal">Co-op Gates</span>' + dG.line +
           '</span>' +
         '</span>' +
         (ctOpen
-          ? '<span class="sc-am-foot"><span class="sc-am-cta sc-am-cta--teal">Enter</span>' + chev('#86dccb') + '</span></span>'
+          ? '<span class="sc-am-foot"><span class="sc-am-cta sc-am-cta--teal">' + dG.cta + '</span>' + chev('#86dccb') + '</span></span>'
           : '<span class="sc-am-foot"><span class="sc-am-cta sc-am-cta--locked">' + lockGlyph + 'Sealed</span></span></span>') +
       '</button>';
     return '<div class="sc-arena-merged">' +
@@ -21058,6 +21131,14 @@
     src.start(t0);
   }
   // ── the cue book — short, punchy, chiptune-adjacent. Per-cue gain trims. ──
+  // W1691 — the same hit never sounds twice the same: a little higher or lower, a little louder or softer than the last.
+  const _AUD_VARY = { hit_normal: 1, hit_slice: 1, hit_burst: 1, hit_heavy: 1, hit_magic: 1, hit_arrow: 1, lunge: 1 };
+  let _audRateWas = 1;
+  function _audRate() {
+    let r = 1;
+    for (let i = 0; i < 6; i++) { r = 0.92 + Math.random() * 0.17; if (Math.abs(r - _audRateWas) >= 0.04) break; }
+    return (_audRateWas = r);
+  }
   function _audCue(name) {
     if (!soundEnabled) return;                                  // SFX on/off = the app's existing Sound toggle
     _AUD.cues.push(name); if (_AUD.cues.length > 24) _AUD.cues.shift();   // W1431 — the last cues asked for (__audState)
@@ -21074,6 +21155,7 @@
           _audSpend(Math.min(1.2, fbuf.duration));
           const src = _AUD.ctx.createBufferSource(); src.buffer = fbuf;
           const g = _AUD.ctx.createGain(); g.gain.value = _AUD_FILE_CUES[name];
+          if (_AUD_VARY[name]) { src.playbackRate.value = _audRate(); g.gain.value *= 0.88 + Math.random() * 0.24; }   // W1691
           src.connect(g); g.connect(_AUD.sfx); src.start(); _audFreeOnEnd(src, g);   // W1534
         } catch (_) {}
         return;
@@ -29914,9 +29996,11 @@
     if (mode === 'searching' && x.friend) {
       // W440 — summoning a friend's Echo · W1556 — the friend, and nothing about an Arena or a rating
       const fav = _pvpSafeAvatar(x.friendAvatar || '');
-      _arSet('<div class="ed es"><div class="ed-top">ECHO BATTLE</div>' +
-        '<div class="es-art">' + (fav ? '<img src="' + esc(fav) + '" alt="">' : '<div class="pvp-mono">' + esc((x.friend[0] || '?').toUpperCase()) + '</div>') + '</div>' +
-        '<div class="es-t">Summoning ' + esc(_dn(x.friend)) + '&rsquo;s Echo</div><div class="es-d" aria-hidden="true"><i></i><i></i><i></i></div>' +
+      // W1691 (owner 2026-12-29: "I like 1-6"): no waiting screen. The matchup itself opens at once, the friend a shadow that
+      // steps into the light when the Echo arrives (_pvpStartVs paints the numbers over it).
+      _arSet('<div class="ed es" aria-busy="true"><div class="ed-top">ECHO BATTLE</div>' +
+        _edHeroHtml({}, { avatar: fav }, x.friend) +
+        '<div class="es-t" role="status">' + esc(_dn(x.friend)) + ' is stepping in</div>' +
         '<button type="button" class="ed-quiet" data-ar="echodone">Cancel</button></div>');
       const sb = _arBody(); if (sb) { sb.classList.add('ar-body--mx'); sb.scrollTop = 0; }
       _pvpExitPill(false);
@@ -30218,10 +30302,7 @@
     if (friends === null) {
       body = '<div class="pvp-wait"><div class="pvp-spinner"></div><div class="pvp-wait-t">Loading your guild&hellip;</div></div>';
     } else if (!friends.length) {
-      body = '<div class="pvp-echo-empty">' +
-        '<div class="pvp-echo-empty-t">No friends yet</div>' +
-        '<div class="pvp-echo-empty-s">Add hunters from the Guild, then spar an AI mirror of their loadout here &mdash; unrated, anytime, even when they&rsquo;re offline.</div>' +
-        '</div>';
+      body = _blankHtml('walk', 'No friends yet.');   // W1691
     } else {
       const rows = friends.map(function (f) {
         const al = (f && typeof f.alias === 'string') ? f.alias : '';
@@ -30431,9 +30512,10 @@
     let myWeapon = me.weaponName || ''; try { if (!myWeapon) myWeapon = _arenaWeaponName(); } catch (_) {}
     const oppWeapon = opp.weaponName || oppMeta.weaponName || '';
     const y = _edSide(me, myWeapon), f = _edSide(opp, oppWeapon);
+    const came = !!document.querySelector('#arena-body .ed.es');   // W1691 — the shadow on this very screen becomes the Echo
     _pvpExitPill(true);
     _arSet(
-      '<div class="ed">' +
+      '<div class="ed' + (came ? ' ed--came' : '') + '">' +
         '<div class="ed-top">' + (opp.isBot ? 'ECHO BATTLE' : 'DUEL') + '</div>' +
         _edHeroHtml(me, opp, oppName) +
         _edNumbersHtml(y, f) +
@@ -32510,28 +32592,13 @@
   // Per-card trade affordance. Owned tradeable → SELL; un-owned tradeable
   // → BUY (affordable / insufficient). Commons → '' (no control).
   function _marketAffordanceHtml(card, entry) {
+    if (entry && (entry.count || 0) > 0) return '';   // W1691 (owner 2026-12-29): selling lives on the item's own page (_cdSellHtml)
     if (card && card.earned) {   // W1358 — never bought, never sold
       return '<button class="market-trade market-trade--sell is-disabled" type="button" disabled>' +
         '<span class="market-trade-label">Untradeable</span>' +
       '</button>';
     }
     if (!card || !_relicIsTradeable(card.id)) return '';
-    const owned = !!(entry && (entry.count || 0) > 0);
-    if (owned) {
-      // W693 — trophy mythics are never sold: a disabled TROPHY chip (mirrors DROP ONLY),
-      // no sell action, so the reward stays a trophy you keep and equip.
-      if (_relicIsTrophy(card.id)) {
-        return '<button class="market-trade market-trade--sell is-disabled" type="button" disabled>' +
-          '<span class="market-trade-label">Trophy</span>' +
-        '</button>';
-      }
-      const sell = relicSellPrice(card.id);
-      return '<button class="market-trade market-trade--sell" type="button" ' +
-        'data-market-action="sell" data-card-id="' + esc(card.id) + '">' +
-        '<span class="market-trade-label">Sell</span>' +
-        '<span class="market-trade-amt">+' + sell.toLocaleString('en-US') + _marketSoulsSvg() + '</span>' +
-      '</button>';
-    }
     const buy = relicBuyPrice(card.id);
     const chk = canBuyRelic(card.id);
     // W645 — drop-only chase relic: no BUY affordance at all (no price, no
@@ -32709,6 +32776,7 @@
     if (res && res.ok) {
       const card = CARDS[cardId];
       const nm = card ? card.name : 'Relic';
+      _hapticTick('MEDIUM');   // W1691
       try {
         if (typeof showHabitToast === 'function') {
           showHabitToast(action === 'buy'
@@ -32717,6 +32785,10 @@
         }
       } catch (_) {}
       closeMarketSheet();
+      if (action === 'sell' && _carddetailCurrentCardId === cardId) {   // W1691 — sold from its own page: the page counts again, or closes with the last one
+        const e = getInventory().cards[cardId];
+        if (e && e.count > 0) openCardDetailModal(card, e); else closeCardDetailModal();
+      }
       try { renderPokedex(); } catch (_) {}
       try { if (typeof refreshSoulsDisplay === 'function') refreshSoulsDisplay(); } catch (_) {}
       try { refreshEquipmentModalIfOpen(); } catch (_) {}   // W1427 — bought from a set in the Armory
@@ -32736,6 +32808,14 @@
         e.preventDefault();
         e.stopPropagation();   // don't also open the card detail modal
         openMarketSheet(btn.getAttribute('data-market-action'), btn.getAttribute('data-card-id'));
+      });
+    }
+    const sellBox = document.getElementById('carddetail-sell');
+    if (sellBox && !sellBox._wired) {
+      sellBox._wired = true;
+      sellBox.addEventListener('click', (e) => {
+        const b = e.target.closest('[data-market-action]');
+        if (b) openMarketSheet('sell', b.getAttribute('data-card-id'));
       });
     }
     const overlay = document.getElementById('market-overlay');
@@ -36427,6 +36507,7 @@
     const res = equipBuildItem(cmp.slotIndex, card.id);
     if (res && res.ok) {
       const prev = res.prevCardId && CARDS[res.prevCardId];
+      _hapticTick('MEDIUM');   // W1691
       try { showHabitToast(card.name + (prev ? ' equipped — replaced ' + prev.name + '.' : ' equipped to ' + cmp.slotLabel + '.')); } catch (_) {}
       try { _markRelicSeen(card.id); } catch (_) {}
       try { refreshEquipmentModalIfOpen(); } catch (_) {}
@@ -37673,6 +37754,13 @@
     box.classList.remove('hidden');
   }
 
+  // W1691 — Sell, under Equip on the item's own page: a card in the grid is for looking, not for losing what is on it.
+  function _cdSellHtml(card, entry) {
+    if (!card || card.earned || !(entry && entry.count > 0) || !_relicIsTradeable(card.id) || _relicIsTrophy(card.id)) return '';
+    return '<button class="market-trade market-trade--sell" type="button" data-market-action="sell" data-card-id="' + esc(card.id) + '">' +
+      '<span class="market-trade-label">Sell</span><span class="market-trade-amt">+' + relicSellPrice(card.id).toLocaleString('en-US') + _marketSoulsSvg() + '</span></button>';
+  }
+
   function openCardDetailModal(card, entry) {
     const overlay = document.getElementById('carddetail-overlay');
     if (!overlay) return;
@@ -37751,6 +37839,8 @@
     } else if (equipBtn) {
       equipBtn.classList.add('hidden');
     }
+    const sellBox = document.getElementById('carddetail-sell');
+    if (sellBox) sellBox.innerHTML = _cdSellHtml(card, entry);
 
     overlay.classList.remove('hidden');
   }
@@ -37807,6 +37897,7 @@
             const res = equipBuildItem(targetIdx, cardId);
             const slotDef = EQUIPMENT_SLOTS[targetIdx];
             if (res.ok) {
+              _hapticTick('MEDIUM');   // W1691
               if (res.prevCardId && CARDS[res.prevCardId]) {
                 try { showHabitToast(card.name + ' equipped — replaced ' + CARDS[res.prevCardId].name + '.'); } catch (_) {}
               } else {
@@ -38734,6 +38825,7 @@
     const _stepDelta = next - prev;
     if (_stepDelta > 0) state.lifetime_steps_total = (state.lifetime_steps_total || 0) + _stepDelta;
     state.steps_daily[today] = next;
+    if (next !== prev) setTimeout(function () { try { _scScenePaint(); } catch (_) {} }, 0);   // W1691
     try { _sk8Mark(next); } catch (_) {}   // W1635 — 8,000 in the app before midnight saves the day
     lbPruneDailyMap(state.steps_daily, LB_DAILY_RETENTION_DAYS);
 
@@ -43130,48 +43222,21 @@
       ],
     },
     weekly: {
-      competitive: [
-        { title: 'Board resets tomorrow', body: "You're #{rank} of {total}. One more walk could bump you up before Sunday wipes it. 🏃" },
-        { title: '{aheadName} is right there', body: 'Only {aheadGap} steps behind {aheadName}. Close it tonight or the reset locks you at #{rank}.' },
-        { title: '{leaderName} is running away', body: "{leaderName}'s at {leaderSteps}, you're at {mySteps}. Board wipes Sunday — make it count." },
-        { title: "Don't freeze at #{rank}", body: 'When the board resets tomorrow, #{rank} is where you land. Walk it up while you still can.' },
-        { title: 'One good walk from {aheadName}', body: "You're {aheadGap} steps under them. Reset's tomorrow — pass them before it's too late. 👀" },
-        { title: 'Reset warning 📉', body: "You're #{rank} of {total}. Everything zeroes out Sunday. Last chance to climb the board." },
-        { title: "{mySteps} won't cut it", body: "{leaderName}'s got {leaderSteps}. You're at {mySteps}. Board resets Sunday — close the gap now." },
-        { title: 'Final push before Sunday', body: 'You sit #{rank} of {total}. One last walk today decides where you finish the week.' },
-        { title: "The pack's still moving", body: "{aheadName} leads you by {aheadGap}. Board resets tomorrow — don't let #{rank} be your final." },
-        { title: 'Beat {aheadName} before reset', body: 'Just {aheadGap} steps between you two. Sunday it all wipes. Go take their spot. 🔥' },
-        { title: 'Last call, #{rank}', body: '{total} hunters, one more day. Walk now or the reset freezes you where you stand.' },
-        { title: 'Catch {aheadName} tonight', body: "{aheadGap} steps behind and the week's almost gone. Move up before the board resets." },
+      competitive: [   // W1691
+        { title: '{aheadName} is {aheadGap} steps ahead', body: 'The board closes this weekend.' },
+        { title: 'You are #{rank} this week', body: 'The board closes this weekend. Every step still counts.' },
       ],
     },
     comeback: {
       d2: [
-        { title: 'Two days off, {name}', body: "The pack kept moving. Your {rank} spot's still yours — for now. Come grab it back before someone else does." },
-        { title: '{rivalName} noticed you’re gone 👀', body: "Two quiet days and {rivalName}'s been racking up steps. Pop back in and remind them who you are." },
-        { title: 'Miss us yet?', body: "You've been gone {daysGone} days. Streak's cold, rank's shaky. Two minutes fixes both." },
-        { title: 'Your {rank} spot is getting looks', body: "Two days away and the board's restless. Log a session before {rivalName} climbs over you." },
-        { title: 'Sneak back in, {name}', body: "Only {daysGone} days. Nobody's lapped you yet — but {rivalName} is closing. Get moving." },
-        { title: 'Quick — before Sunday', body: "{daysGone} days gone and the weekly board's heating up. Your {rank} standing needs you back on your feet." },
-        { title: '{rivalName} pulled ahead', body: 'You blinked and {rivalName} got a two-day head start. Still catchable. Barely. Move.' },
+        { title: '{name} is waiting at the gate', body: 'Two days without a hunt. The Steel Wolf takes 2,000 steps.' },   // W1691
+        { title: 'The Steel Wolf is still out there', body: '2,000 steps beat it. One short walk.' },
       ],
       d4: [
-        { title: '{daysGone} days, {name}. We noticed.', body: "Four days off and the board rearranged itself. You've slipped to {rank}. Come win it back." },
-        { title: "{rivalName} didn't take the week off", body: 'Four days of them grinding steps while you were out. The gap’s real now — but not unwinnable.' },
-        { title: 'Your rank slipped to {rank} 📉', body: 'Four days away has a cost. Rivals moved up, you moved down. One good session starts the climb back.' },
-        { title: 'Still got a spot for you', body: 'It’s been {daysGone} days, {name}. The board misses your name near the top. Come reclaim {rank}.' },
-        { title: "The pack's pulling away", body: 'Four days and {rivalName} is comfortably ahead. Comfortable is beatable. Lace up.' },
-        { title: 'Come back before {rank} slips more', body: '{daysGone} days out and dropping. Every day away, someone climbs. Stop the slide tonight.' },
-        { title: "{name}, the leaderboard's asking", body: "Where'd you go? Four days quiet, rank at {rank}, {rivalName} running away with it. Prove them wrong." },
+        { title: 'The gate is freezing over', body: '{name} has not hunted in four days.' },   // W1691
       ],
       d7: [
-        { title: 'A whole week, {name}', body: "{daysGone} days gone and we still saved your spot. {rank} isn't where you belong. Come take it back." },
-        { title: '{rivalName} thinks you quit', body: 'A week out will do that. One session says otherwise. Show up and shut it down.' },
-        { title: 'We kept the light on', body: "{daysGone} days is a while, but your board's still here and so is {rank}. Ready when you are." },
-        { title: 'Your rank dropped to {rank} 📉', body: "A week away moved the whole pack past you. It's a climb back — but you've done harder. Start now." },
-        { title: 'Come home, {name}', body: HABITS_ON ? "It's been a week. No lecture — just your spot, waiting. Log one vow and you're back in it." : "It's been a week. Your spot is waiting. One hunt and you're back in it." },
-        { title: 'Still time to answer', body: '{daysGone} days gone, {rank} on the board, {rivalName} out in front. One step back in changes everything.' },
-        { title: '{rivalName} pulled way ahead', body: "A full week's head start. Big gap, not a wall. Get back in and start closing it tonight." },
+        { title: 'We will stop calling now', body: '{name} will keep watch until you return.' },   // W1691 — the last of the three
       ],
     },
   };
@@ -46317,7 +46382,12 @@
     try {
       const ask = Number(BOSSES.the_steel_wolf.stepThreshold) || 2000;
       body = 'The Steel Wolf takes ' + ask.toLocaleString('en-US') + ' steps.';
-      if (tonight) { const gap = Math.max(0, ask - _hbReadings().steps); body = gap > 0 ? 'The Steel Wolf is ' + gap.toLocaleString('en-US') + ' steps away.' : 'You have walked enough to win a hunt today.'; }
+      if (tonight) {   // W1691 (idea 12) — said in the game's voice
+        const gap = Math.max(0, ask - _hbReadings().steps), g = gap.toLocaleString('en-US'), n = s.count.toLocaleString('en-US');
+        if (!gap) return { title: 'The Steel Wolf is at your gate', body: 'Open Awakened before midnight to keep your ' + n + ' day streak.', at: at };
+        if (gap <= SC_NEAR) return { title: 'The Steel Wolf is close', body: g + ' steps save your ' + n + ' day streak.', at: at };
+        return { title: 'Day ' + (s.count + 1).toLocaleString('en-US') + ' is ' + g + ' steps away', body: 'Walk them, then open Awakened before midnight.', at: at };
+      }
     } catch (_) {}
     return { title: 'Keep your ' + s.count.toLocaleString('en-US') + ' day streak', body: body, at: at };
   }
@@ -49950,8 +50020,38 @@
     }).filter(function (m) { return road !== 'sleep' || m.reached; });
     return marks.length ? { boss: b, marks: marks } : null;
   }
-  function _woClaim(id) {
+  // W1691 (owner 2026-12-29, idea 14) — the goal reached fills the screen: your hunter in gold, the steps rolling up to the goal,
+  // the week as seven dots. Claim pays it; left without claiming, the flag on the road stays ready.
+  function _goalMoment() {
+    if (document.getElementById('goal-won') || _dgState(_hbReadings().steps) !== 'ready') return;
+    const now = getDeviceLocalDate(), g = _dgOn(now), ls = (loadLeaderboardState() || {}).steps_daily || {}, sun = new Date(now + 'T12:00:00');
+    sun.setDate(sun.getDate() - sun.getDay());
+    const wk = _wkLetters(['S', 'M', 'T', 'W', 'T', 'F', 'S']).map(function (l, i) {
+      const d = new Date(sun); d.setDate(d.getDate() + i); const k = _localDateKey(d), t = _dgOn(k);
+      return '<span class="' + (k === now ? 't' : k < now && t > 0 && Number(ls[k]) >= t ? 'd' : '') + '"><em data-own>' + l + '</em><i></i></span>';
+    }).join('');
+    const o = document.createElement('div'); o.id = 'goal-won'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-labelledby', 'gw-h');
+    o.innerHTML = '<i class="gw-ray" aria-hidden="true"></i><img class="gw-h" src="' + esc(getAvatarSrc()) + '" alt=""><button type="button" class="gw-x" data-gw-x aria-label="Close">\u2715</button>' +
+      '<div class="gw-in"><b class="gw-n" aria-hidden="true">' + _hxN(g) + '</b><h2 id="gw-h">Goal reached</h2><div class="gw-wk" aria-hidden="true">' + wk + '</div>' +
+      '<button type="button" class="gw-go" data-gw-claim>Claim</button></div>';
+    const rm = _rhRM(), close = function () { document.removeEventListener('keydown', key); o.classList.remove('on'); setTimeout(function () { o.remove(); }, rm ? 0 : 260); };
+    const key = function (e) { if (e.key === 'Escape') close(); };
+    o.addEventListener('click', function (e) {
+      if (e.target.closest('[data-gw-claim]')) { close(); _woClaim(DG_ID, true); return; }
+      if (e.target.closest('[data-gw-x]')) close();
+    });
+    document.addEventListener('keydown', key);
+    document.body.appendChild(o);
+    try { _hapticTick('SUCCESS'); } catch (_) {}
+    requestAnimationFrame(function () { o.classList.add('on'); try { o.querySelector('.gw-go').focus({ preventScroll: true }); } catch (_) {} });
+    if (rm) return;
+    const n = o.querySelector('.gw-n'), t0 = performance.now() + 250; n.textContent = '0';
+    const roll = function (t) { const k = Math.min(1, Math.max(0, (t - t0) / 1200)); n.textContent = _hxN(g * (1 - Math.pow(1 - k, 3))); if (k < 1 && o.isConnected) requestAnimationFrame(roll); };
+    requestAnimationFrame(roll);
+  }
+  function _woClaim(id, seen) {
     if (_hx.run || _rhBusy) return;
+    if (id === DG_ID && !seen) { _goalMoment(); return; }   // W1691
     const road = _woRoadOf(id), dg = id === DG_ID;
     if (dg) { if (_dgState(_hbReadings().steps) !== 'ready' || !_dgKeep()) return; }   // W1600
     else {
@@ -50177,6 +50277,7 @@
     r.list.forEach(function (b, i) { if (ti < 0 && b.h5 === 'target' && b.left > 0) ti = i; });
     const feat = rdy[0] || r.list[ti] || r.list.filter(function (b) { return b.h5 === 'target'; })[0] || r.list.filter(function (b) { return !b.lock; }).pop() || r.list[n - 1];
     const say = _h5Say(r, rdy);
+    if (r.key === 'steps') _hx.geo = { goals: goals, xs: xs, W: W, v: v };   // W1691 — what the replay runs on
     const back = feat.id === DG_ID ? r.list.filter(function (b) { return !b.lock && !b.wo; }).pop() || feat : feat;   // the flag has no painting: its road keeps its last boss's
     return '<div class="r5' + (rdy.length ? ' hot' : '') + (s < 34 && r.list.some(function (b) { return String(b.tag).length > 5; }) ? n > 8 ? ' tight pack' : ' tight' : '') + '" data-hl-road="' + esc(r.key) + '" style="--s:' + s + 'px">' +
       '<span class="r5-bg" data-h5-k="' + esc(back.id) + '" aria-hidden="true"><img src="' + esc(getBossArtPath(back.art || back.id) || '') + '" alt="" draggable="false"></span>' +
@@ -50376,6 +50477,39 @@
     return h + (full ? longH + roadsH : roadsH + longH);
   }
   let _hbLastHtml = '';
+  // W1691 (owner 2026-12-29, idea 13) — the walk plays back: coming to Hunts after a walk, the Steps road runs from where it stood
+  // the last time you looked to where it stands now, and each boss you walked past lights up as the light reaches it.
+  const RP_KEY = 'hb_road_seen', RP_MIN = 300;
+  function _h5Replay(board) {
+    const g = _hx.geo; if (!g || currentTab !== 'habits' || _habitsView !== 'today' || document.hidden) return;
+    if (document.documentElement.classList.contains('v4-ob') || (typeof needsOnboarding !== 'undefined' && needsOnboarding)) return;
+    clearTimeout(_hx.rpT);
+    if (document.getElementById('awakened-splash') || _stageBusy()) { _hx.rpT = setTimeout(function () { try { _h5Replay(board); } catch (e) { _logSwallow('hunts:replay', e); } }, 500); return; }   // something covers the road: it waits
+    const day = getDeviceLocalDate(); let m = null; try { m = JSON.parse(localStorage.getItem(RP_KEY) || 'null'); } catch (_) {}
+    const from = m && m.d === day ? Math.max(0, Number(m.v) || 0) : 0;
+    if (m && m.d === day && from === g.v) return;
+    try { localStorage.setItem(RP_KEY, JSON.stringify({ d: day, v: g.v })); } catch (_) {}
+    if (g.v - from < RP_MIN || _rhRM()) return;
+    const rd = board.querySelector('.r5[data-hl-road="steps"]'), num = rd && rd.querySelector('.r5-v b'), fl = rd && rd.querySelector('.r5-fl'), hd = rd && rd.querySelector('.r5-hd');
+    if (!num || !fl || !fl.animate) return;
+    const run = (_hx.rp = (_hx.rp || 0) + 1), t0 = performance.now(), T = 1500, x0 = _h5At(from, g.goals, g.xs, g.W), x1 = _h5At(g.v, g.goals, g.xs, g.W);
+    const pass = [].slice.call(rd.querySelectorAll('.b5')).filter(function (p) { return p.classList.contains('s-ready'); }).map(function (p) { return { id: p.getAttribute('data-b'), x: parseFloat(p.style.left) || 0 }; }).filter(function (p) { return p.x > x0 - 1; });
+    const ease = function (k) { return 1 - Math.pow(1 - k, 3); };
+    const step = function (now) {
+      if (run !== _hx.rp) return;
+      const live = board.querySelector('.r5[data-hl-road="steps"]'); if (!live) return;
+      const k = Math.min(1, Math.max(0, (now - t0) / T)), e = ease(k), x = x0 + (x1 - x0) * e, b = live.querySelector('.r5-v b'), f = live.querySelector('.r5-fl'), h = live.querySelector('.r5-hd');
+      if (k >= 1 || !b || !f) { if (b) b.textContent = _hxN(_hx.geo.v); if (f) { f.style.width = _hx.geo.v >= _hx.geo.goals[_hx.geo.goals.length - 1] ? '100%' : x1.toFixed(1) + 'px'; } if (h) h.style.left = x1.toFixed(1) + 'px'; _hbLastHtml = ''; return; }
+      b.textContent = _hxN(from + (g.v - from) * e); f.style.width = x.toFixed(1) + 'px'; if (h) h.style.left = x.toFixed(1) + 'px';
+      while (pass.length && pass[0].x <= x + 1) {
+        const p = live.querySelector('.b5[data-b="' + pass.shift().id + '"]');
+        if (p) { p.classList.remove('wake'); void p.offsetWidth; p.classList.add('wake'); setTimeout(function () { p.classList.remove('wake'); }, 900); }
+        try { _hapticTick('LIGHT'); } catch (_) {}
+      }
+      requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
   function _renderHuntBoard() {
     if (_hx.run) { _hx.dirty = true; return; }   // a strike is playing: the board redraws when it has
     const list = document.getElementById('habit-list');
@@ -50400,6 +50534,7 @@
       try { _hapticTick('LIGHT'); } catch (_) {}
       setTimeout(function () { board.querySelectorAll('.b5.wake').forEach(function (p) { p.classList.remove('wake'); }); }, 900);
     }
+    try { _h5Replay(board); } catch (e) { _logSwallow('hunts:replay', e); }
     if (!_hx.rsz) {   // a new width (the phone turned, a split view): the roads are laid out again
       _hx.rsz = true;
       let tm = 0;
@@ -52880,6 +53015,7 @@
           let _hGlow = '#8b5cf6';
           try { let top = null, lv = -1; STATS.forEach(function (st) { if (st.id === 'WLT') return; const l = statLevel((stats[st.id] && stats[st.id].pts) || 0); if (l > lv) { lv = l; top = st; } }); if (top && top.color) _hGlow = top.color; } catch (_) {}
           return '<div class="sc-portrait-frame">' +
+            '<span class="sc-scene" aria-hidden="true"><i class="s-rest"></i><i class="s-walk"></i><i class="s-near"></i><i class="s-won"></i><i class="s-last"></i><i class="s-away"></i></span>' +   // W1691
             // Hex grid backdrop (decorative SVG, aria-hidden)
             '<svg class="sc-portrait-hex" viewBox="0 0 390 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
               '<defs>' +
@@ -52915,6 +53051,7 @@
               '</div>' +
               '<div id="sc-radar-wrap" class="sc-radar-wrap"></div>' +
             '</div>' +
+            (HABITS_ON ? '' : '<button type="button" id="sc-go" class="sc-go hidden"></button>') +   // W1691
           '</div>';
         })() +
         // W905 — two sigil tiles. TOTAL XP and TODAY were deleted: the RANK tile in the
@@ -52948,6 +53085,7 @@
     try { renderShadowStrip(); } catch (_) {}   // W1119 — before paint: this render just rebuilt the strip's host
 
     requestAnimationFrame(() => {
+      _scScenePaint();   // W1691
       buildRadarChart();
     });
 
@@ -55569,9 +55707,14 @@
     var k = String(kind || 'LIGHT').toUpperCase();
     try {
       var H = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Haptics;
-      if (H) { if (k === 'SUCCESS') H.notification({ type: 'SUCCESS' }); else H.impact({ style: k }); return; }
+      if (H) {
+        if (k === 'SUCCESS') H.notification({ type: 'SUCCESS' });
+        else if (k === 'SELECT') { H.selectionStart(); H.selectionChanged(); H.selectionEnd(); }   // W1691 — the softest there is: the timer wheel's click
+        else H.impact({ style: k });
+        return;
+      }
     } catch (e) {}
-    try { if (navigator.vibrate) { var map = { LIGHT: 12, MEDIUM: 22, HEAVY: 42, SUCCESS: [18, 40, 28] }; navigator.vibrate(map[k] || 12); } } catch (e) {}
+    try { if (navigator.vibrate) { var map = { LIGHT: 12, MEDIUM: 22, HEAVY: 42, SUCCESS: [18, 40, 28], SELECT: 6 }; navigator.vibrate(map[k] || 12); } } catch (e) {}
   }
   try { window._hapticTick = _hapticTick; } catch (_) {}
   try { window.__pday = function (n, xp) { _pdayPending = true; triggerPerfectDayCelebration(n, xp); }; } catch (_) {}   // W950 — QA hook
@@ -57157,6 +57300,7 @@
         }
         const res = equipBuildItem(_buildPickerSlotIndex, cardId);
         if (res.ok) {
+          _hapticTick('MEDIUM');   // W1691
           if (res.prevCardId && CARDS[res.prevCardId]) {
             try { showHabitToast(card.name + ' equipped — replaced ' + CARDS[res.prevCardId].name + '.'); } catch (_) {}
           } else {
@@ -57255,7 +57399,11 @@
   // ── TABS ──────────────────────────────────────────────────
   function setupTabs() {
     document.querySelectorAll('.tab-btn').forEach(btn => {
-      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      btn.addEventListener('click', () => {
+        // W1691 (owner 2026-12-29: "I don't want to overdo anything"): one soft click, only when the tab really changes
+        if (btn.dataset.tab !== currentTab) _hapticTick('SELECT');
+        switchTab(btn.dataset.tab);
+      });
     });
   }
 
@@ -58691,6 +58839,7 @@
     footer.style.display = (tab === 'habits' && _habitsView !== 'ledger') ? '' : 'none';   // W919 — no Add button under the Ledger
     if (tab === 'habits' || tab === 'quests') { try { renderWorldgatePulse(); } catch (_) {} try { _worldgateSync(); } catch (_) {} }   // W933/W934 — the pulse rides the header on every tab; these two tabs also refresh it
 
+    if (tab === 'habits') { try { const b = document.getElementById('hunt-board'); if (b) _h5Replay(b); } catch (e) { _logSwallow('hunts:replay', e); } }   // W1691
     if (tab === 'profile')      renderProfile();
     // Rive batch 2: the hunter takes two breaths when it is on the screen (as the tab opens, or once scrolled to), then is
     // its picture again (at most once in 20 s, never a loop; not while the evening flicker plays on it)
@@ -60056,6 +60205,7 @@
     ['wgmvp',    'dom',  function () { return !!document.getElementById('wgmvp-screen'); }],   // W975 (replaced W964's wgkill)
     ['earn',     'flag', function () { return !!_earnPlaying; }],                 // W1098 — a skin or background earned
     ['earn',     'dom',  function () { return !!document.getElementById('earn-ce'); }],
+    ['goalwon',  'dom',  function () { return !!document.getElementById('goal-won'); }],   // W1691
     ['reveal',   'flag', function () { return typeof _revealActive !== 'undefined' && !!_revealActive; }],
     ['reveal',   'dom',  function () { return _stageVis('reveal-overlay'); }],
     ['pday',     'flag', function () { return typeof _pdayPending !== 'undefined' && !!_pdayPending; }],
@@ -67244,9 +67394,9 @@
         const all = _boardVisible(cur.topics);
         const list = all.slice(0, BOARD_TAB_ROWS);
         const railed = !!_boardTag || _boardSort !== 'latest';
-        body.innerHTML = list.length
+        body.innerHTML = _bdRowHtml() + (list.length
           ? list.map(_boardTopicRowHtml).join('')
-          : '<div class="guildhall-activity-empty board-empty">' + (railed ? 'Nothing here yet.' : 'No topics yet.') + '</div>';
+          : _blankHtml('quill', railed ? 'Nothing here yet.' : 'No topics yet.'));
         const viewall = document.getElementById('board-viewall');
         if (viewall) {
           viewall.textContent = 'VIEW ALL ›';
@@ -67272,11 +67422,11 @@
   }
   function _boardSignInPaint() {
     const body = document.getElementById('board-body'); if (!body) return;
-    body.innerHTML = '<div class="guildhall-activity-empty board-empty">Sign in with Apple to read the board.</div>';
+    body.innerHTML = _blankHtml('gate', 'Sign in with Apple to read the board.');
   }
   function _boardErrorPaint(detail) {
     const body = document.getElementById('board-body'); if (!body) return;
-    body.innerHTML = '<div class="social-error">Could not load the board: ' + esc(detail || 'network') + '</div>';
+    body.innerHTML = _failHtml('board', detail);
   }
   async function _boardFetch(tag, sort, cursor) {
     if (!(window.Auth && Auth.boardTopics)) return { ok: false, code: 'NO_AUTH' };
@@ -67307,7 +67457,7 @@
       if (res.code === 'NOT_SIGNED_IN' || res.code === 'GUEST_SKIP' || res.code === 'EXPIRED') { _boardSignInPaint(); return; }
       if (res.code === 'LOCAL_DEV_SKIP' || res.code === 'STUB_USER') { _boardStore(tag, sort, { topics: [], counts: { all: 0, improvement: 0, bug: 0, talk: 0, update: 0 } }, false); _boardPaint(); return; }
       if (_boardLists[key]) return;   // never wipe a good paint on a failed refresh
-      _boardErrorPaint(res.detail || res.code); return;
+      _boardErrorPaint(res.code); return;
     }
     _boardStore(tag, sort, res, false);
     if (tag === _boardTag && sort === _boardSort) _boardPaint();
@@ -67330,7 +67480,7 @@
     const list = _boardVisible(cur.topics);
     body.innerHTML = list.length
       ? list.map(_boardTopicRowHtml).join('')
-      : '<div class="guildhall-activity-empty board-empty">' + (_boardTag || _boardSort !== 'latest' ? 'Nothing here yet.' : 'No topics yet.') + '</div>';
+      : _blankHtml('quill', _boardTag || _boardSort !== 'latest' ? 'Nothing here yet.' : 'No topics yet.');
     if (more) more.classList.toggle('hidden', !cur.next_cursor);
   }
   function openBoardList() {
@@ -67390,6 +67540,7 @@
   function _boardSheetClose(opts) {
     if (!_boardSheet) return;
     _boardComposeStop();
+    if (_boardSheet.dataset.draft === 'topic') setTimeout(function () { _boardPaint(); }, 0);   // W1691 — the draft row comes or goes
     const el = _boardSheet; _boardSheet = null; _boardTopicData = null;
     const wasList = el === _boardListEl;
     if (wasList) { _boardListEl = null; }
@@ -67595,6 +67746,32 @@
   function _boardComposeStart() { _boardComposeStop(); _boardComposeTick(); _boardComposeTimer = setInterval(_boardComposeTick, 1000); }
   function _boardComposeStop() { if (_boardComposeTimer) { clearInterval(_boardComposeTimer); _boardComposeTimer = null; } }
 
+  // W1691 (owner 2026-12-29, idea 7) — words are never lost: what is typed in the composer is kept as it is typed, comes back when
+  // the same box is opened again, and goes once it is posted or deleted. One draft for a new topic, one for each reply; the
+  // newest twenty. An edit of a post that exists is not a draft.
+  const BD_KEY = 'hb_board_drafts';
+  function _bdAll() { try { const m = JSON.parse(localStorage.getItem(BD_KEY) || '{}'); return m && typeof m === 'object' ? m : {}; } catch (_) { return {}; } }
+  function _bdSave(m) {
+    const ks = Object.keys(m).sort(function (a, b) { return (m[b].at || 0) - (m[a].at || 0); }), out = {};
+    ks.slice(0, 20).forEach(function (k) { out[k] = m[k]; });
+    try { localStorage.setItem(BD_KEY, JSON.stringify(out)); } catch (e) { _logSwallow('board:draft', e); }
+  }
+  function _bdKey(kind, topicId, parentId) { return kind === 'topic' ? 'topic' : kind === 'reply' ? 'reply:' + (topicId || '') + ':' + (parentId || '') : ''; }
+  function _bdDrop(key) { const m = _bdAll(); if (m[key]) { delete m[key]; _bdSave(m); } }
+  function _bdKeep(form) {
+    const wrap = form.closest('.board-sheet-wrap'), key = wrap && wrap.dataset.draft; if (!key) return;
+    const ti = form.querySelector('input[name="title"]'), ta = form.querySelector('textarea'), pick = form.querySelector('[data-board-pick][data-active="true"]');
+    const t = (ti && ti.value) || '', b = (ta && ta.value) || '';
+    const empty = !t.trim() && (!b.trim() || b === (wrap.dataset.prefill || ''));
+    const del = form.querySelector('[data-bd-del]'); if (del) del.classList.toggle('hidden', empty);
+    if (empty) { _bdDrop(key); return; }
+    const m = _bdAll(); m[key] = { t: t, b: b, tag: pick ? pick.getAttribute('data-board-pick') : '', at: Date.now() }; _bdSave(m);
+  }
+  function _bdRowHtml() {   // the unfinished topic, on top of the board
+    const d = _bdAll().topic; if (!d) return '';
+    return '<button type="button" class="bd-row" data-board-new><b>Finish your draft</b><span data-own>' + esc(String(d.t || d.b || '').trim().slice(0, 80)) + '</span></button>';
+  }
+
   function openBoardComposer(kind, topicId, topicTitle, opts) {
     if (!_boardConsented()) { openBoardRules(function () { openBoardComposer(kind, topicId, topicTitle, opts); }); return; }
     if (_boardMe && _boardMe.muted_until && Number(_boardMe.muted_until) > Date.now()) { _boardToast('You are muted until ' + _boardDate(_boardMe.muted_until) + '.'); return; }
@@ -67607,6 +67784,25 @@
     el.dataset.topicId = topicId || '';
     el.dataset.parentId = (opts && opts.parentId) || '';   // W929 — answering a top-level reply
     el.dataset.editId = (opts && opts.editId) || '';       // W929 — editing your own reply
+    const form = el.querySelector('form[data-board-compose]'), bKey = _bdKey(kind, topicId, opts && opts.parentId);
+    if (form && bKey) {   // W1691 — the words you left here
+      const ti = form.querySelector('input[name="title"]'), ta = form.querySelector('textarea'), d = _bdAll()[bKey];
+      el.dataset.draft = bKey; el.dataset.prefill = ta ? ta.value : '';
+      form.querySelector('.board-compose-foot').insertAdjacentHTML('afterbegin', '<button type="button" class="bd-del hidden" data-bd-del>Delete draft</button>');
+      if (d) {
+        if (ti) ti.value = d.t || '';
+        if (ta) ta.value = d.b || '';
+        const pick = d.tag && form.querySelector('[data-board-pick="' + d.tag + '"]');
+        if (pick) form.querySelectorAll('[data-board-pick]').forEach(function (x) { x.dataset.active = x === pick ? 'true' : 'false'; x.setAttribute('aria-checked', x === pick ? 'true' : 'false'); });
+        const cnt = form.querySelector('[data-board-count]'); if (cnt && ta) cnt.textContent = ta.value.length + ' / ' + ta.maxLength;
+        form.querySelector('[data-bd-del]').classList.remove('hidden');
+      }
+      form.addEventListener('input', function () { _bdKeep(form); });
+      form.addEventListener('click', function (e) {
+        if (e.target.closest('[data-bd-del]')) { _bdDrop(bKey); delete el.dataset.draft; _boardSheetClose(); _boardPaint(); return; }
+        if (e.target.closest('[data-board-pick]')) setTimeout(function () { if (el.dataset.draft) _bdKeep(form); }, 0);
+      });
+    }
     _boardComposeStart();   // W914 — live cooldown note
     setTimeout(function () {
       try {
@@ -67664,6 +67860,7 @@
       if (code === 'NOT_ALLOWED' || code === 'NOT_FOUND') { showErr((res && res.detail) || 'That post is not yours to change.'); return; }   // W929
       showErr(_boardErrMsg(res)); return;
     }
+    if (wrap && wrap.dataset.draft) { _bdDrop(wrap.dataset.draft); delete wrap.dataset.draft; }   // W1691 — posted: the draft is done
     try { _hapticTick('SUCCESS'); } catch (_) {}
     try { if (ta) ta.blur(); } catch (_) {}
     if (kind === 'edit') {   // W929
@@ -68066,7 +68263,7 @@
     if (_boardSheet !== el) return;
     const bodyEl = el.querySelector('.board-sheet-body'); if (!bodyEl) return;
     if (!res || !res.ok) {
-      bodyEl.innerHTML = '<div class="social-error">' + esc(res && res.code === 'NOT_FOUND' ? 'This topic is gone.' : _boardErrMsg(res)) + '</div>';
+      bodyEl.innerHTML = _blankHtml(res && res.code === 'NOT_FOUND' ? 'quill' : 'rest', res && res.code === 'NOT_FOUND' ? 'This topic is gone.' : _boardErrMsg(res));
       return;
     }
     if (res.me) _boardMe = res.me;
@@ -68548,7 +68745,7 @@
     if (!body) return;
     if (countEl) countEl.textContent = '';
     if (!window.Auth || typeof Auth.fetchFriends !== 'function') {
-      body.innerHTML = '<div class="social-empty">Sign in to add friends.</div>';
+      body.innerHTML = _blankHtml('gate', 'Sign in to add friends.');
       return;
     }
     // W659 — cache-first (stale-while-revalidate). If a roster is already in
@@ -68569,10 +68766,10 @@
       // A transient failure must NOT wipe a good cache-first paint.
       if (cached) return;
       if (res && (res.code === 'NOT_SIGNED_IN' || res.code === 'STUB_USER' || res.code === 'LOCAL_DEV_SKIP')) {
-        body.innerHTML = '<div class="social-empty">Sign in with Apple to add friends.</div>';
+        body.innerHTML = _blankHtml('gate', 'Sign in with Apple to add friends.');
         return;
       }
-      body.innerHTML = '<div class="social-error">Could not load friends: ' + esc((res && res.detail) || 'unknown error') + '</div>';
+      body.innerHTML = _failHtml('friends', res && res.code);
       return;
     }
     _friendsCache = res; _fsSync();
@@ -68678,10 +68875,7 @@
       const socialHubOn = (typeof SOCIAL_HUB_ENABLED !== 'undefined') && !!SOCIAL_HUB_ENABLED;
       if (socialHubOn) {
         parts.push(
-          '<div class="guildhall-empty-friends">' +
-            '<div class="guildhall-empty-friends-icon">?</div>' +
-            '<div class="guildhall-empty-friends-title">No friends yet.</div>' +   // W1328 — the invite row sits right below
-          '</div>'
+          _blankHtml('walk', 'No friends yet.')   // W1328 — the invite row sits right below · W1691
         );
       } else {
         parts.push(
@@ -69349,6 +69543,35 @@
     const tpl = _SKEL_TPL[kind] || _SKEL_TPL.cards;
     return '<div class="skel-wrap" data-skel="1">' + tpl(count) + '</div>';
   }
+  // W1691 (owner 2026-12-29, ideas 6, 8 and 9) — one look for a screen with nothing on it: a painted picture and a line, never
+  // an emoji; and where loading failed, a way to try again. retry: which list to load once more (_NB_RETRY).
+  const _NB_ART = { rest: 'assets/forge/mk-rest.webp', walk: 'assets/forge/mk-walk.webp', goal: 'assets/forge/mk-goal.webp', gate: 'assets/forge/gate.webp', crown: 'assets/forge/rank-crown.webp',
+    quill: 'assets/forge/tb-quill.webp', altar: 'assets/forge/soul-altar.webp', loot: 'assets/forge/ob-loot.webp' };
+  function _blankHtml(art, title, retry) {
+    return '<div class="nb" role="' + (retry ? 'alert' : 'status') + '"><img class="nb-' + art + '" src="' + _NB_ART[art] + '" alt="" decoding="async"><p>' + esc(title) + '</p>' +
+      (retry ? '<button type="button" class="nb-go" data-nb-retry="' + retry + '">Try again</button>' : '') + '</div>';
+  }
+  function _failHtml(retry, code) {
+    let off = false; try { off = navigator.onLine === false; } catch (_) {}
+    return _blankHtml('rest', off || /^(NETWORK|TIMEOUT|FETCH_FAILED|OFFLINE)$/.test(String(code || '')) ? 'No connection' : 'Couldn\u2019t load', retry);
+  }
+  const _NB_RETRY = {
+    lb: function () {
+      if (!_lbCurrentOpenMetric) return;
+      if (_lbArchWeek && _lbCurrentTab === 'this-week') { _lbRenderArchiveWeek(_lbArchWeek); return; }
+      const t = _lbCurrentTab; _lbCurrentTab = ''; _lbSwitchTab(t);
+    },
+    friends: function () { _friendsCache = null; renderFriendsSection(); },
+    board: function () { renderBoardSection(); },
+    pc: function () { if (_pcOpenAlias) _openProfileCard(_pcOpenAlias); },
+  };
+  document.addEventListener('click', function (e) {
+    const b = e.target && e.target.closest ? e.target.closest('[data-nb-retry]') : null; if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    const host = b.closest('.nb'); if (host && host.parentNode) { try { showLoading(host.parentNode, 'rows', 4); } catch (_) {} }
+    try { _NB_RETRY[b.getAttribute('data-nb-retry')](); } catch (err) { _logSwallow('retry', err); }
+  });
+
   function showLoading(target, kind, count) {
     const el = _skelEl(target);
     if (!el) return;
@@ -69710,12 +69933,7 @@
     } catch (_) {}
 
     if (!Array.isArray(top) || top.length === 0) {
-      return (
-        '<div class="lb-rank-empty">' +
-          '<div class="lb-rank-empty-icon" aria-hidden="true">🏆</div>' +
-          '<div class="lb-rank-empty-title">No hunters yet.</div>' +
-        '</div>'
-      );
+      return _blankHtml('crown', 'No hunters yet.');
     }
 
     const myAlias = lbGetMyAlias();
@@ -69982,12 +70200,7 @@
   const HOF_DISPLAY_LIMIT = 10;
   function lbBuildHofList(records) {
     if (!Array.isArray(records) || records.length === 0) {
-      return (
-        '<div class="lb-rank-empty">' +
-          '<div class="lb-rank-empty-icon" aria-hidden="true">🏆</div>' +
-          '<div class="lb-rank-empty-title">No records yet</div>' +
-        '</div>'
-      );
+      return _blankHtml('crown', 'No records yet');
     }
     const myAlias = lbGetMyAlias();
     return records.slice(0, HOF_DISPLAY_LIMIT).map(rec => {
@@ -70045,12 +70258,7 @@
   // signal that this is the exclusive board.
   function lbBuild100kClubList(members) {
     if (!Array.isArray(members) || members.length === 0) {
-      return (
-        '<div class="lb-rank-empty">' +
-          '<div class="lb-rank-empty-icon" aria-hidden="true">🩸</div>' +
-          '<div class="lb-rank-empty-title">No hunters in the 100K Club yet.</div>' +
-        '</div>'
-      );
+      return _blankHtml('walk', 'No hunters in the 100K Club yet.');
     }
     const myAlias = lbGetMyAlias();
     return members.map(m => {
@@ -70118,19 +70326,9 @@
 
   function lbBuildErrorState(code) {
     if (code === 'STUB_USER' || code === 'NOT_SIGNED_IN' || code === 'LOCAL_DEV_SKIP') {
-      return (
-        '<div class="lb-rank-empty">' +
-          '<div class="lb-rank-empty-icon" aria-hidden="true">🔒</div>' +
-          '<div class="lb-rank-empty-title">Sign in to see rankings.</div>' +
-        '</div>'
-      );
+      return _blankHtml('gate', 'Sign in to see rankings.');
     }
-    return (
-      '<div class="lb-rank-empty">' +
-        '<div class="lb-rank-empty-icon" aria-hidden="true">📡</div>' +
-        '<div class="lb-rank-empty-title">Couldn’t load rankings.</div>' +
-      '</div>'
-    );
+    return _failHtml('lb', code);
   }
 
   // Reads the signed-in user's alias (for highlighting their row in
@@ -71429,7 +71627,7 @@
       if (today >= SK8_FROM && n >= SK8_KEEP && !quiet) [0, 1].forEach(i => {
         const at = new Date(); at.setDate(at.getDate() + i); at.setHours(20, 0, 0, 0);
         // tomorrow's only stands if today is saved: a streak that ends tonight is not nagged about
-        if ((i === 0 ? !done : done) && at.getTime() > Date.now() && at.getTime() > paused) notes.push({ id: SK8_NOTE_IDS[i], title: 'Your ' + n + '-day streak', body: 'Reach 8,000 steps and open Awakened before midnight.', schedule: { at: at, allowWhileIdle: true }, extra: { kind: 'streak8k' } });
+        if ((i === 0 ? !done : done) && at.getTime() > Date.now() && at.getTime() > paused) notes.push({ id: SK8_NOTE_IDS[i], title: i ? 'Your ' + n + '-day streak' : 'Day ' + (n + 1) + ' is ' + Math.max(1, SK8_GOAL - (_hbReadings().steps || 0)).toLocaleString('en-US') + ' steps away', body: i ? 'Reach 8,000 steps and open Awakened before midnight.' : 'Walk them, then open Awakened before midnight.', schedule: { at: at, allowWhileIdle: true }, extra: { kind: 'streak8k' } });
       });
       Promise.resolve(ln.cancel({ notifications: SK8_NOTE_IDS.map(id => ({ id: id })) })).catch(() => {}).then(async () => {
         for (const n of notes) { const pic = await _notePic('assets/items/' + SK8_NOTE_ART, 'rgba(255,196,72,.62)'); if (run !== _sk8NoteRun) return; await ln.schedule(_ntx({ notifications: [pic ? Object.assign({}, n, { attachments: pic }) : n] })); }
@@ -71577,10 +71775,7 @@
   // W320 — empty/solo state for the Friends tab. No sim filler ever (friends
   // are real people you added); a solo user gets an add-by-alias nudge.
   function _lbFriendsEmptyHtml() {
-    return '<div class="lb-rank-empty">' +
-      '<div class="lb-rank-empty-icon" aria-hidden="true">\uD83E\uDD1D</div>' +
-      '<div class="lb-rank-empty-title">No friends on the board yet.</div>' +
-    '</div>';
+    return _blankHtml('walk', 'No friends on the board yet.');
   }
 
   // W320 — "Friends" tab: steps this week among accepted friends + self.
@@ -72138,10 +72333,7 @@
     const meRow = _wrFindMe(merged);
     const meForList = meRow ? { rank: meRow.rank, current_value: meRow.steps } : null;
     if (!rows.length) {
-      listEl.innerHTML = '<div class="lb-rank-empty">' +
-        '<div class="lb-rank-empty-icon" aria-hidden="true">&#128220;</div>' +
-        '<div class="lb-rank-empty-title">No final board for this week.</div>' +
-      '</div>';
+      listEl.innerHTML = _blankHtml('goal', 'No final board for this week.');
       return;
     }
     try { _lbAnnotateClub100k(rows); } catch (_) {}
@@ -72491,7 +72683,7 @@
         if (p) return p;
       }
       if (window.Auth && typeof Auth.fetchPublicProfile === 'function') {
-        const res = await Auth.fetchPublicProfile(alias);
+        const res = await Auth.fetchPublicProfile(alias); _profileCardResolve.why = (res && res.code) || '';   // W1691 — for its own error screen
         if (res && res.ok) return res;
       }
     } catch (_) {}
@@ -72540,7 +72732,7 @@
     const body = document.getElementById('pc-body');
     if (!body) return;
     _pcAuraStop();
-    if (!data) { body.innerHTML = '<div class="pc-skeleton">Profile unavailable — try again.</div>'; return; }
+    if (!data) { body.innerHTML = _failHtml('pc', _profileCardResolve.why); return; }
     const rankLetter = data.rankTier || ((data.rankLabel || '').trim().split(' ')[0]) || 'E';
     const rankColor = _PC_RANK_COLORS[rankLetter] || '#a78bfa';
     let titleName = null, tierColor = _PC_TIER_COLORS.iron, titleId = null;
@@ -79981,10 +80173,7 @@
     if (emptyEl) emptyEl.classList.add('hidden');
     if (countEl) countEl.innerHTML = '<span class="cph-pip" style="background:#e0683c;box-shadow:none"></span>Couldn’t load';
     if (listEl) listEl.innerHTML =
-      '<div class="coop-dash-err" style="text-align:center;padding:30px 18px;color:#9aa0bd">' +
-        '<p style="margin:0 0 14px;font-size:14px;line-height:1.5">Couldn’t reach the hunt board. Check your connection — retrying…</p>' +
-        '<button type="button" id="coop-dash-retry-btn" class="coop-cta" style="max-width:220px;margin:0 auto">Retry now</button>' +
-      '</div>';
+      _blankHtml('rest', 'No connection') + '<button type="button" id="coop-dash-retry-btn" class="nb-go">Try again</button>';
     const rb = document.getElementById('coop-dash-retry-btn');
     if (rb) rb.addEventListener('click', function () { _coopDashRetry = 0; clearTimeout(_coopDashRetryTimer); _coopDashRetryTimer = null; _coopDashLoad(); });
   }
@@ -83773,11 +83962,8 @@
   //   overlay       — backdrop element to fade (or null)
   //   onDismiss     — callback to fully hide sheet+overlay after slide-out completes
   //   opts:
-  //     baseTransform     — base transform string preserved during drag (default 'translateX(-50%) ')
-  //     handleSelector    — CSS selector for top "drag-zone" elements (drag works from these even
-  //                         when content is scrolled). Anywhere else, we only drag if scrollTop===0.
-  //     dismissThreshold  — fraction of sheet height beyond which release dismisses (default 0.30)
-  //     flickVelocity     — px/ms downward velocity that counts as a "flick" (default 0.3)
+  //     handleSelector    — CSS selector for the top bar: a pull there closes even when the content is scrolled
+  //     can               — function; false = no closing by swipe right now
   // W1623 — owner 2026-12-26 ("when I swipe down, it doesn't immediately close this profile card, there is a lag"). The
   // speed was read from the last two touch points alone, and a finger slows just before it lifts: an ordinary swipe fell
   // under the bar and the sheet sprang back. The speed is now the last 100 ms of the finger, a pull of 120 px is enough,
@@ -83786,111 +83972,102 @@
   //     openClass         — class indicating sheet is open (default 'ss-open')
   function attachSheetDismissGesture(sheet, overlay, onDismiss, opts) {
     opts = opts || {};
-    const baseTransform    = opts.baseTransform    || 'translateX(-50%) ';
     const handleSelector   = opts.handleSelector   || '.settings-drag-handle, .settings-header';
-    const dismissThreshold = opts.dismissThreshold || 0.30;
-    const flickVelocity    = opts.flickVelocity    || 0.3;
     const openClass        = opts.openClass        || 'ss-open';
-    // Optional inner scrollable child selector. When the sheet has
-    // overflow: hidden and a nested scrollable element (e.g., lib-sheet
-    // wraps lib-list), point this at that child so we can correctly tell
-    // whether the user is at the top vs scrolling content.
-    const scrollTargetSel  = opts.scrollTarget     || null;
-
-    let startY = 0, lastY = 0, sheetH = 1, pts = [];
-    let dragging = false, allowDrag = false, mouseDown = false, closing = false, settle = 0;
+    // W1691 (owner 2026-12-29: "the swipe down would swipe down close when scrolling ... Can you make it where it knows the
+    // difference between a swipe down and a scroll down?"): the finger's first movement decides, once, for the whole touch.
+    //   on the top bar (or anywhere that holds nothing to scroll): down closes.
+    //   on a list: down closes only when every scroller under the finger stands at its top AND is at rest. A list still
+    //   gliding, or one the last finger left part-way down a moment ago, is being scrolled, so that touch scrolls.
+    // Up, sideways, two fingers and form fields never close. The scrollers are found under the finger, so a sheet whose
+    // inner list moves to another element cannot break this again (it did: scrollTarget named one that no longer scrolled).
+    const allowed = typeof opts.can === 'function' ? opts.can : null;
+    let x0 = 0, startY = 0, lastY = 0, sheetH = 1, pts = [], base = '';
+    let mode = '', can = false, onBar = false, mouseDown = false, closing = false, settle = 0;   // mode: '' undecided | 'scroll' | 'close'
+    let lastScroll = 0, lastUp = 0, leftScrolled = false;
+    const SLOP = 10;
+    const now = function () { return performance.now(); };
     // px/ms over the finger's last 100 ms; 0 when it had come to rest before it lifted
-    function speed(now) {
+    function speed() {
       const last = pts[pts.length - 1];
-      if (!last || now - last[0] > 90) return 0;
+      if (!last || now() - last[0] > 90) return 0;
       let first = last;
       for (let i = pts.length - 1; i >= 0 && last[0] - pts[i][0] <= 100; i--) first = pts[i];
       return last[0] > first[0] ? (last[1] - first[1]) / (last[0] - first[0]) : 0;
     }
-
-    function getY(e) { return e.touches ? e.touches[0].clientY : e.clientY; }
-
-    function getScrollEl() {
-      if (!scrollTargetSel) return sheet;
-      return sheet.querySelector(scrollTargetSel) || sheet;
+    function pt(e) { return e.touches && e.touches.length ? e.touches[0] : e; }
+    function scrollersOf(el) {
+      const out = [];
+      for (let n = el; n && n.nodeType === 1; n = n.parentElement) {
+        if (n.scrollHeight > n.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(n).overflowY)) out.push(n);
+        if (n === sheet) break;
+      }
+      return out;
     }
 
     function onStart(e) {
-      allowDrag = false;
-      if (closing || sheet.classList.contains('hidden')) return;
-      startY   = getY(e);
-      lastY    = startY;
-      pts      = [[e.timeStamp || Date.now(), startY]];
-      dragging = false;
-
-      // Allow drag-to-dismiss only if user starts in the header/handle region,
-      // OR the sheet's internal scroll is already at the very top.
-      // Otherwise this is a regular content scroll — don't hijack it.
-      const inHandle = e.target && e.target.closest && e.target.closest(handleSelector);
-      const scrollEl = getScrollEl();
-      const atTop    = scrollEl.scrollTop <= 0;
-      allowDrag = !!inHandle || atTop;
+      mode = 'scroll'; can = false;
+      if (closing || sheet.classList.contains('hidden') || (e.touches && e.touches.length > 1)) return;
+      const el = e.target;
+      if (!el || !el.closest || el.closest('input,textarea,select,[contenteditable="true"],[data-no-swipe]')) return;
+      if (allowed && !allowed()) return;
+      const p = pt(e);
+      x0 = p.clientX; startY = lastY = p.clientY;
+      pts = [[now(), startY]];
+      const sc = scrollersOf(el);
+      onBar = !sc.length || !!el.closest(handleSelector);
+      const moving = now() - lastScroll < 250 || (leftScrolled && now() - lastUp < 600);
+      can = onBar || (!moving && sc.every(function (n) { return n.scrollTop <= 0; }));
+      mode = '';
     }
 
     function onMove(e) {
-      if (!allowDrag || closing || sheet.classList.contains('hidden')) return;
-      const y  = getY(e);
-      const dy = y - startY;
-      lastY = y;
-      pts.push([e.timeStamp || Date.now(), y]);
-      if (pts.length > 40) pts.shift();
-
-      // Only track downward movement
-      if (dy <= 0) {
-        if (dragging) {
-          // User reversed direction — let it snap back gently
-          sheet.style.transition = 'transform 0.18s ease-out';
-          sheet.style.transform  = '';
-          if (overlay) overlay.style.opacity = '';
-          dragging = false;
-          settleSoon();
-        }
-        return;
-      }
-
-      if (!dragging) {
-        dragging = true;
+      if (closing) { if (e.cancelable) e.preventDefault(); return; }
+      if (mode === 'scroll') return;
+      if (e.touches && e.touches.length > 1 && mode !== 'close') { mode = 'scroll'; return; }
+      const p = pt(e), dx = p.clientX - x0, dy = p.clientY - startY;
+      lastY = p.clientY;
+      if (!mode) {
+        if (!can || dy < 0 || Math.abs(dx) > Math.abs(dy)) { if (Math.abs(dx) + Math.abs(dy) > 3) mode = 'scroll'; return; }
+        if (e.cancelable) e.preventDefault();   // from the first step down, or iOS starts its own rubber band
+        if (dy < SLOP) return;
+        mode = 'close';
         clearTimeout(settle);
         sheetH = sheet.offsetHeight || 1;
         // still sliding in? finish that first: a running animation wins over the finger
         try { sheet.getAnimations().forEach((a) => { try { a.finish(); } catch (_) {} }); } catch (_) {}
-        sheet.style.willChange = 'transform';
         sheet.style.transition = 'none';
+        sheet.style.transform = '';
+        const cs = getComputedStyle(sheet).transform;   // where the sheet's own CSS holds it
+        base = cs && cs !== 'none' ? cs + ' ' : '';
+        sheet.style.willChange = 'transform';
         if (overlay) overlay.style.transition = 'none';
       }
-
-      // Suppress native scroll/rubber-band while we drag
       if (e.cancelable) e.preventDefault();
-
-      sheet.style.transform = baseTransform + 'translateY(' + dy + 'px)';
-
-      if (overlay) {
-        const fade = Math.min(1, dy / sheetH);
-        overlay.style.opacity = String(1 - fade * 0.85);
-      }
+      pts.push([now(), lastY]);
+      if (pts.length > 40) pts.shift();
+      const d = Math.max(0, dy - SLOP);
+      sheet.style.transform = base + 'translateY(' + d + 'px)';
+      if (overlay) overlay.style.opacity = String(1 - Math.min(1, d / sheetH) * 0.85);
     }
 
     function onEnd(e) {
       mouseDown = false;
-      if (!dragging) return;
-      dragging = false;
+      if (mode !== 'close') {
+        if (mode === 'scroll') { lastUp = now(); try { leftScrolled = !!(e && e.target && e.target.nodeType === 1 && scrollersOf(e.target).some(function (n) { return n.scrollTop > 0; })); } catch (_) { leftScrolled = false; } }
+        mode = 'scroll';
+        return;
+      }
+      mode = 'scroll';
+      const dy = lastY - startY, v = speed(), back = v <= -0.2 || (e && e.type === 'touchcancel');   // pushed back up at the end, or taken by the phone: stay
+      const go = !back && (onBar ? dy > 90 || (dy > 25 && v > 0.35) : dy > 130 || (dy > 45 && v > 0.6));
 
-      const dy            = lastY - startY;
-      const v             = speed((e && e.timeStamp) || Date.now());
-      const overThreshold = dy > Math.min(sheetH * dismissThreshold, 120) && v > -0.2;   // pushed back up at the end: stay
-      const flicked       = dy > 20 && v > flickVelocity;
-
-      if (overThreshold || flicked) {
+      if (go) {
         // Slide the rest of the way down at the finger's speed, then run dismiss callback
         const ms = Math.round(Math.max(90, Math.min(180, (sheetH - dy) / Math.max(v, 0.1))));
         closing = true;
         sheet.style.transition = 'transform ' + ms + 'ms cubic-bezier(0.25, 0.6, 0.6, 1)';
-        sheet.style.transform  = baseTransform + 'translateY(' + sheetH + 'px)';
+        sheet.style.transform  = base + 'translateY(' + sheetH + 'px)';
         if (overlay) {
           overlay.style.transition = 'opacity ' + ms + 'ms linear';
           overlay.style.opacity    = '0';
@@ -83934,13 +84111,14 @@
     function settleSoon() {
       clearTimeout(settle);
       settle = setTimeout(function () {
-        if (dragging || closing) return;
+        if (mode === 'close' || closing) return;
         sheet.style.transition = '';
         sheet.style.willChange = '';
         if (overlay) overlay.style.transition = '';
       }, 290);
     }
 
+    sheet.addEventListener('scroll', function () { lastScroll = now(); }, { passive: true, capture: true });   // capture: its inner lists too
     // Touch
     sheet.addEventListener('touchstart',  onStart, { passive: true  });
     sheet.addEventListener('touchmove',   onMove,  { passive: false }); // need preventDefault
@@ -83952,6 +84130,45 @@
     document.addEventListener('mousemove', e => { if (mouseDown) onMove(e); });
     document.addEventListener('mouseup',   e => { if (mouseDown) onEnd(e);  });
   }
+
+  // W1691 — every sheet that could only be closed by its X. Each is wired the first time a finger lands on it, so a sheet
+  // built on the fly needs no wiring of its own. [sheet, what dims behind it, how it closes, when it may]
+  const SWIPE_SHEETS = [
+    ['#lb-rank-sheet', '#lb-rank-overlay', function () { closeLeaderboardRanking(); }],
+    ['#lb-hub-sheet', '#lb-hub-overlay', function () { closeGlobalRankingsHub(); }],
+    ['#wd-sheet', '#wd-overlay', function () { closeWardrobe(); }],
+    ['#founder-sheet', '#founder-overlay', function () { closeFounder(); }],
+    ['#souls-ledger-sheet', '#souls-ledger-overlay', function () { closeSoulsLedger(); }],
+    ['#drop-ledger-sheet', '#drop-ledger-overlay', function () { closeDropLedger(); }],
+    ['#guild-roster-sheet', '#guild-roster-overlay', function () { closeGuildRosterSheet(); }],
+    ['#guild-feats-sheet', '#guild-feats-overlay', function () { closeFeats24hSheet(); }],
+    ['#guild-bosses-sheet', '#guild-bosses-overlay', function () { closeBossesSlainSheet(); }],
+    ['#members-hall-sheet', '#members-hall-overlay', function () { _closeMembersHall(); }],
+    ['#lib-sheet', '#lib-overlay', function () { closeLibrary(); }],
+    ['#market-sheet', null, function () { closeMarketSheet(); }],
+    ['#rh-sheet', '#rh-scrim', function () { closeReadyHunt(); }, function () { return !_rhBusy; }],
+    ['#hunt-list-overlay .hunt-list-sheet', null, '.hunt-list-close'],
+    ['#credits-sheet .cr-panel', '#credits-sheet .cr-back', function () { closeCredits(true); }],
+    ['#sk8-rules .sk8-rp', null, '.sk8-rx'],
+    ['#dq-sheet-overlay > div', null, 'button[aria-label="Close"]'],
+    ['#ah-sheet-ov .ah-sheet', null, '.ah-btn2'],
+    ['.board-sheet-wrap.open .board-sheet', '.board-sheet-wrap.open .board-scrim', '[data-board-close]'],
+  ];
+  const _swiped = new WeakSet();
+  const _swipeWire = function (e) {
+    const el = e.target; if (!el || !el.closest) return;
+    for (let i = 0; i < SWIPE_SHEETS.length; i++) {
+      const r = SWIPE_SHEETS[i], sh = el.closest(r[0]);
+      if (!sh) continue;
+      if (_swiped.has(sh)) return;
+      _swiped.add(sh);
+      attachSheetDismissGesture(sh, r[1] ? document.querySelector(r[1]) : null, typeof r[2] === 'string' ? function () { const b = sh.querySelector(r[2]); if (b) b.click(); } : r[2],
+        { handleSelector: '.vn-drag-handle, .vn-header, .lb-rank-head, .market-sheet-grabber, .rh-handle, .cr-top, .hunt-list-head', openClass: 'swipe-open', can: r[3] });
+      return;
+    }
+  };
+  document.addEventListener('touchstart', _swipeWire, { capture: true, passive: true });
+  document.addEventListener('mousedown', _swipeWire, true);
 
   function showReset1() {
     closeSettings();

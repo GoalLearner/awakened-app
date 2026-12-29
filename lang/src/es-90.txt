@@ -455,3 +455,35 @@
 ~Mega-Rare drop from {0}|Botín megarraro de {0}
 ~Ultra-Rare drop|Botín ultrarraro
 ~Mega-Rare drop|Botín megarraro
+~No connection|Sin conexión
+~Try again|Reintentar
+~Finish your draft|Termina tu borrador
+~Delete draft|Borrar borrador
+~{0} is stepping in|{0} entra en combate
+~away. {0} waits.|sin venir. {0} espera.
+~steps to {0}|pasos hasta {0}
+~{0} steps save your streak|{0} pasos salvan tu racha
+~{0} steps save your 8K Streak|{0} pasos salvan tu Racha 8K
+~Rejoin|Volver
+~{0} is online|{0} en línea
+~Goal reached|Meta alcanzada
+~Claim|Reclamar
+~Sell|Vender
+~The Steel Wolf is at your gate|El Lobo de Acero está en tu puerta
+~Open Awakened before midnight to keep your {0} day streak.|Abre Awakened antes de medianoche y mantén tu racha de {0} días.
+~The Steel Wolf is close|El Lobo de Acero está cerca
+~{0} steps save your {1} day streak.|{0} pasos salvan tu racha de {1} días.
+~Day {0} is {1} steps away|El día {0} está a {1} pasos
+~Walk them, then open Awakened before midnight.|Camínalos y abre Awakened antes de medianoche.
+~{0} is {1} steps ahead|{0} te lleva {1} pasos
+~The board closes this weekend.|La tabla cierra este fin de semana.
+~You are #{0} this week|Eres n.º {0} esta semana
+~The board closes this weekend. Every step still counts.|La tabla cierra este fin de semana. Cada paso cuenta.
+~{0} is waiting at the gate|{0} espera en la puerta
+~Two days without a hunt. The Steel Wolf takes 2,000 steps.|Dos días sin cazar. El Lobo de Acero pide 2,000 pasos.
+~The Steel Wolf is still out there|El Lobo de Acero sigue ahí
+~2,000 steps beat it. One short walk.|2,000 pasos lo vencen. Un paseo corto.
+~The gate is freezing over|La puerta se está congelando
+~{0} has not hunted in four days.|{0} lleva cuatro días sin cazar.
+~We will stop calling now|Dejaremos de llamarte
+~{0} will keep watch until you return.|{0} hará guardia hasta que vuelvas.
