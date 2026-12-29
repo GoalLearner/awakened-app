@@ -111,7 +111,7 @@ test('Settings: every row opens and closes, the switches switch, the volume move
 test('Settings: the language list is whole and picks a language', async ({ page }) => {
   await boot(page, 375, 667); await settings(page);
   await page.locator('#settings-sheet .aw-lang-btn').click();
-  const m = page.locator('#settings-sheet .aw-lang-menu'); await expect(m).toBeVisible(); await expect(m.locator('button')).toHaveCount(5);
+  const m = page.locator('#settings-sheet .aw-lang-menu'); await expect(m).toBeVisible(); await expect(m.locator("button")).toHaveCount(6);
   await m.locator('[data-lang="de"]').scrollIntoViewIfNeeded(); await m.locator('[data-lang="de"]').click();
   await page.waitForFunction(() => document.documentElement.lang === 'de' && !!(window as any).__tb); await page.waitForTimeout(500);
   await settings(page); await expect(page.locator('#settings-sheet')).toContainText('Hilfe und Infos');
