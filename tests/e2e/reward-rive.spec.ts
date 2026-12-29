@@ -175,13 +175,17 @@ test.describe('reward rigs', () => {
   test('the rank-up plays from the old letter to the new one and hands the badge back', async ({ page }) => {
     await standIn(page);
     await boot(page);
-    await page.evaluate(() => (window as any).__showRankUp('C', 'D'));
+    await page.evaluate(() => {
+      const b = document.getElementById('rankup-badge')!, w = window as any;
+      new MutationObserver(() => { if (b.classList.contains('rr-letter-off')) w.__letterOff = true; }).observe(b, { attributes: true, attributeFilter: ['class'] });
+      w.__showRankUp('C', 'D');
+    });
     await expect(page.locator('.rankup-screen canvas.rr-rive')).toHaveCount(1, { timeout: 4000 });
     const r = await rig(page, 'Rank');
     expect(r!.ins).toMatchObject({ fromRank: 1, toRank: 2, division: 0 });
     expect(r!.fired).toContain('play');
     expect(r!.images.sort()).toEqual(['letterNew', 'letterOld']);
-    expect(await page.evaluate(() => document.getElementById('rankup-badge')!.className)).toContain('rr-letter-off');
+    expect(await page.evaluate(() => (window as any).__letterOff)).toBe(true);
     await expect(page.locator('canvas.rr-rive')).toHaveCount(0, { timeout: 3000 });
     expect(await page.evaluate(() => { const b = document.getElementById('rankup-badge')!; return { t: b.textContent, off: b.classList.contains('rr-letter-off') }; })).toEqual({ t: 'C', off: false });
   });

@@ -174,7 +174,8 @@ export const AUTO_BOSS_DROPS: Readonly<Record<string, readonly string[]>> = {
     'anvilrest_cuirass', 'charm_of_the_emberkeeper',
   ],
   the_sleepless_crown: ['watchkeepers_carapace', 'grips_of_the_third_night', 'striders_of_the_waking_march', 'circlet_of_lucid_sleep',
-    'shroud_of_the_dreaming_court', 'pendant_of_the_seventh_hour'],
+    'shroud_of_the_dreaming_court', 'pendant_of_the_seventh_hour',
+    'crown_of_eternal_night', 'mantle_of_the_sovereign', 'greaves_of_the_umbral_throne'],   // W1659 — the client's S-Rank Gate table
   the_unresting_march: ['roadwardens_harness', 'milestone_cowl', 'longroad_grips'],
   // W1274 — owner 2026-11-22: the Twin Maw also drops every common relic (client poolAllCommons; 36 on 2026-11-22)
   the_twin_maw: ['bothsight_longbow', 'twin_fang_cleaver', 'twofold_gaze',

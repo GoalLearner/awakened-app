@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.13';   // 4.0.12 (build 827) went to review 2026-12-27
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.13-w1665';   // 4.0.11
+  const APP_BUILD_TAG = '4.0.13-w1667';   // 4.0.11
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -34045,7 +34045,7 @@
     _megaState = 'waiting';
     _AUD.mega = true; _audKick(true); _audSession();   // before the first note · W1658 — iOS may have taken the app's sound (W1571)
     const forge = kitId && window.MegaForge ? MegaForge.load(kitId).then(function (k) { if (mine()) _megaKit = k; }) : null;   // W1636
-    const load = Promise.all([_megaLoadScore().then(function (b) { if (mine()) _megaBuf = b; }), forge]);
+    const load = Promise.all([_megaLoadScore().then(function (b) { if (mine()) { _megaBuf = b; _megaJoin(); } }), forge]);
     const late = new Promise(function (res) { setTimeout(res, 2500); });   // never held longer than this by a slow phone
     Promise.all([Promise.race([load, late]), _megaWake(600)]).then(function (r) {
       if (!mine()) return;
@@ -34061,9 +34061,18 @@
     }).catch(function (e) { _logSwallow('mega:ready', e); if (mine()) begin(); });
   }
   let _megaAsk = null, _megaHidAt = 0;
+  // W1667 — a phone slow to open the song (over 2.5 s) began the reveal without it: the song now comes in where it should be
+  let _megaDue = null;
+  function _megaJoin() {
+    if (!_megaDue || _megaAudio) return;
+    const at = !_megaDue.at && _megaBeats.length ? _megaNow / 1000 : _megaDue.at + (performance.now() - _megaDue.t) / 1000;   // the beats' own clock while it runs
+    if (_megaBuf && at < _megaBuf.duration) _playMegaScore(at);
+  }
   function _playMegaScore(at) {
     try {
-      const ctx = _megaCtx(); if (!ctx || !_megaBuf) return;
+      const ctx = _megaCtx(); if (!ctx) return;
+      if (!_megaBuf) { _megaDue = { at: at || 0, t: performance.now() }; return; }
+      _megaDue = null;
       try { if (_AUD.ctx && _AUD.musicGain) { const m = _AUD.musicGain.gain, t = _AUD.ctx.currentTime; m.cancelScheduledValues(t); m.setValueAtTime(m.value, t); m.linearRampToValueAtTime(0.0001, t + 0.5); } } catch (_) {}   // a tower theme gives way to it
       const src = ctx.createBufferSource(), g = ctx.createGain(); src.buffer = _megaBuf; g.gain.value = 0.9;
       src.connect(g); g.connect(ctx.destination); src.start(0, at || 0);
@@ -34085,7 +34094,7 @@
     } catch (_) { try { a.src.stop(); } catch (_) {} }
   }
   function _cutMythicSfx() {
-    _megaPlay++; _megaAsk = null;
+    _megaPlay++; _megaAsk = null; _megaDue = null;
     if (_AUD.mega) { _AUD.mega = false; _audSession(); }
     if (!_megaAudio) { _megaBuf = null; return; }
     _megaFadeScore(_megaAudio, 0.9); _megaAudio = null; _megaBuf = null;
