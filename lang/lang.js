@@ -6,7 +6,7 @@
    lang/xx.js holds a language's phrases: { "Floor {0}": "Piso {0}" }. A {0} is a moving part; it is looked up in turn. */
 (function () {
   'use strict';
-  var KEY = 'hb_lang', LANGS = { en: 'English', es: 'Español', fr: 'Français', de: 'Deutsch', ja: '日本語', ko: '한국어' };
+  var KEY = 'hb_lang', LANGS = { en: 'English', es: 'Español', fr: 'Français', de: 'Deutsch', ja: '日本語', ko: '한국어', pt: 'Português' };
   function pick() {
     var v = null; try { v = localStorage.getItem(KEY); } catch (_) {}
     return v && LANGS[v] ? v : phone();
@@ -104,6 +104,24 @@
           return c + mid + (p.charAt(0) === '을' ? (k ? '을' : '를') : p.charAt(0) === '이' ? (k ? '이' : '가') : p.charAt(0) === '은' ? (k ? '은' : '는') : p.charAt(0) === '(' ? (k && k !== 8 ? '으로' : '로') : k ? '과' : '와');
         });
       }
+    },
+    pt: {
+      num: function (t) { return RULES.de.num(t); },   // 2.000 and 1,25, as in German
+      word: 'Idioma', week: 'DSTQQSS', comma: ', ',
+      mon: ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'], dow: ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'],
+      date: function (mo, d, y) { return (+d === 1 ? '1º' : +d) + ' ' + this.mon[mo] + (y ? ' ' + y : ''); },
+      span: function (mo, a, b, dash) { return (+a === 1 ? '1º' : a) + dash + b + ' ' + this.mon[mo]; },
+      dur: function (d, h, m, s) { return [d && d + 'd', h && h + 'h', m && +m + 'min', s && +s + 's'].filter(Boolean).join(' '); },
+      time: function (h, m, pm) { return (h % 12 + (pm ? 12 : 0)) + ':' + m; },
+      day: function (w, rest) { return this.dow[w] + ', ' + rest; },
+      // "de O Lobo de Aço" is "do Lobo de Aço", "em A Ascensão" is "na Ascensão", and a name's "O" is small inside a sentence (but "Rank A" is a rank)
+      fix: function (t) {
+        var J = { de: 'd', em: 'n', a: '', por: 'pel' };
+        function join(w, a) { w = w.toLowerCase(); a = a.toLowerCase(); return w === 'a' ? (a.charAt(0) === 'a' ? 'à' + a.slice(1) : 'a' + a) : J[w] + a; }
+        return t.replace(/(^|[^A-Za-zÀ-ÿ])([Dd]e|[Ee]m|[Aa]|[Pp]or) (O|A|Os|As) (?=[A-ZÀ-Þ][a-zà-ÿ])/g, function (_, p, w, a) { var j = join(w, a); return p + (/^[A-Z]/.test(w) ? j.charAt(0).toUpperCase() + j.slice(1) : j) + ' '; })
+          .replace(/(^|[^A-Za-zÀ-ÿ])(DE|EM|POR) (O|A|OS|AS) (?=[A-ZÀ-Þ]{2})/g, function (_, p, w, a) { return p + join(w, a).toUpperCase() + ' '; })
+          .replace(/([A-Za-zÀ-ÿ]*[a-zà-ÿ],? )(O|A|Os|As)(?= [A-ZÀ-Þ][a-zà-ÿ])/g, function (_, p, a) { return p + (/rank $/i.test(p) ? a : a.toLowerCase()); });
+      }
     }
   };
   var lang = pick();
@@ -162,7 +180,7 @@
     if (shout(from)) return to.toUpperCase();
     if (!shout(to) || to.length < 5) return to;   // "CURSE" is a label; "the curse" is not
     var l = to.toLowerCase(); if (R.nouns) l = l.replace(/[a-zäöüß]{2,}/g, function (w) { return nouns.get(w) || w; }).replace(/(rang )([a-es])(?![a-zäöüß])/gi, function (_, a, b) { return a + b.toUpperCase(); }).replace(/(^|[^A-Za-zÄÖÜäöüß])([a-zäöüß]{3,}(?:ung|heit|keit|schaft))(?![a-zäöüß])/g, function (_, b, w) { return b + w.charAt(0).toUpperCase() + w.slice(1); });
-    else l = l.replace(/(rango? )([a-es])(?=$|\+| ·|,)/g, function (_, a, b) { return a + b.toUpperCase(); });   // W1655 — "Rango E", not "Rango e"
+    else l = l.replace(/((?:rango?|rank) )([a-es])(?=$|\+| ·|,)/g, function (_, a, b) { return a + b.toUpperCase(); });   // W1655 — "Rango E", not "Rango e"
     return /^[A-Z]/.test(from) ? l.charAt(0).toUpperCase() + l.slice(1) : l;
   }
   var names = new Set();   // hunters' names, as the app shows them (_dn)

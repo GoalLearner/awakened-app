@@ -1,0 +1,352 @@
+~To go|Faltam
+~{0}-RANK SHADOW · +{1}%|SOMBRA DE RANK {0} · +{1}%
+~{0}-RANK SHADOW · +{1}% · KNEELING|SOMBRA DE RANK {0} · +{1}% · AJOELHADA
+~{0} steps · daily mean|{0} passos · média por dia
+~{0} flights · daily mean|{0} lances · média por dia
+~{0} 7h+ nights · per week|{0} noites de 7h+ · por semana
+~{0} training days · per week|{0} dias de treino · por semana
+~{0} days|{0} dias
+~{0} day|{0} dia
+~{0} hour|{0} hora
+~{0} minutes|{0} minutos
+~{0} weeks|{0} semanas
+~{0} SHADOWS|{0} SOMBRAS
+~{0} SPOTS|{0} POSIÇÕES
+~{0} SPOT|{0} POSIÇÃO
+~▲ UP {0} SPOTS|▲ SUBIU {0} POSIÇÕES
+~▲ UP {0} SPOT|▲ SUBIU {0} POSIÇÃO
+~▼ DOWN {0} SPOTS|▼ CAIU {0} POSIÇÕES
+~▼ DOWN {0} SPOT|▼ CAIU {0} POSIÇÃO
+~{0} letters|{0} letras
+~{0} kills|{0} abates
+~{0} wins|{0} vitórias
+~{0} hunter|{0} caçador
+~{0} friends|{0} amigos
+~{0} friend|{0} amigo
+~{0} relics|{0} relíquias
+~{0} hunts|{0} caçadas
+~{0} rounds|{0} rodadas
+~{0} replies|{0} respostas
+~{0} reply|{0} resposta
+~{0} floors|{0} andares
+~{0} weeks left|Faltam {0} semanas
+~{0}d {1}h left|Faltam {0}d {1}h
+~· {0} spots|· {0} posições
+~· {0} spot|· {0} posição
+~sent to {0} hunter|enviado a {0} caçador
+~{0}s ago|há {0} s
+~{0}m ago|há {0} min
+~{0}h ago|há {0} h
+~{0}d ago|há {0} d
+~{0}w ago|há {0} sem.
+~{0} days ago|há {0} dias
+~{0} weeks ago|há {0} semanas
+~{0} min ago|há {0} min
+~{0} hr ago|há {0} h
+~a week ago|há uma semana
+~a while ago|há um tempo
+~yesterday|ontem
+~today|hoje
+~{0} minutes ago|há {0} minutos
+~{0} hours ago|há {0} horas
+~{0} hour ago|há {0} hora
+~{0} minute ago|há {0} minuto
+~{0} day ago|há {0} dia
+~Rally horn sent to {0} hunter{1}|Chamado de guerra enviado a {0} caçador{1}
+~{0} cancelled the invite.|{0} cancelou o convite.
+~Say a little more — at least 8 characters.|Escreva um pouco mais: pelo menos 8 caracteres.
+~+{0} STRENGTH +{1} DEFENSE|+{0} FORÇA +{1} DEFESA
+~+{0} STRENGTH +{1} SPEED|+{0} FORÇA +{1} VELOCIDADE
+~+{0} DEFENSE +{1} SPEED|+{0} DEFESA +{1} VELOCIDADE
+~+{0} STRENGTH +{1} DEFENSE +{2} SPEED|+{0} FORÇA +{1} DEFESA +{2} VELOCIDADE
+~FALTERS|VACILA
+~BREAKS|SE QUEBRA
+~{0}-Day Streak|Sequência de {0} dias
+~{0} Day Streak|Sequência de {0} dias
+~{0} day streak|sequência de {0} dias
+~{0}-day streak|sequência de {0} dias
+~TRANSLATE|TRADUZIR
+~TRANSLATING…|TRADUZINDO…
+~SHOW ORIGINAL|VER ORIGINAL
+~⇄ Translate|⇄ Traduzir
+~This post is already in your language.|Este post já está no seu idioma.
+~Could not translate. Check that Apple’s Translate app is installed.|Não foi possível traduzir. Veja se o app Traduzir da Apple está instalado.
+~This post cannot be translated.|Este post não pode ser traduzido.
+~Could not translate. Try again.|Não foi possível traduzir. Tente de novo.
+~AUTO-TRANSLATE|TRADUÇÃO AUTOMÁTICA
+~Auto-translate turned off.|Tradução automática desligada.
+~Daily Goal|Meta Diária
+~steps a day|passos por dia
+~{0}% up|{0}% a mais
+~{0}% down|{0}% a menos
+~Goal {0}|Meta {0}
+~Set a goal|Definir meta
+~{0} from tomorrow|{0} a partir de amanhã
+~You usually walk {0} steps|Você costuma dar {0} passos
+~Your new goal starts tomorrow|Sua nova meta começa amanhã
+~Set goal|Salvar meta
+~Remove goal|Remover meta
+~Lower|Diminuir
+~Higher|Aumentar
+~SEEN BY {0}|VISTO POR {0}
+~Set your own daily goal.|Defina sua própria meta diária.
+~Your daily goal|Sua meta diária
+~Pick your number of steps in Today’s Briefing or the Ledger. It stands on your Steps line as a flag, and reaching it pays 10 XP on top of the day's 100.|Escolha seu número de passos no Resumo de Hoje ou no Registro. Ele aparece como uma bandeira na sua linha de Passos, e alcançá-lo paga 10 XP além dos 100 do dia.
+~Your steps, day by day|Seus passos, dia a dia
+~The Ledger draws your steps for every week, and Today’s Briefing shows this one. The days you reached your goal are gold.|O Registro desenha seus passos de cada semana, e o Resumo de Hoje mostra a atual. Os dias em que você bateu a meta ficam dourados.
+~Your step goal for {0}|Sua meta de passos para {0}
+~Active calories|Calorias ativas
+~No steps yet this week.|Nenhum passo esta semana ainda.
+~Connect Apple Health to see your steps.|Conecte o Apple Saúde para ver seus passos.
+~Rank|Rank
+~Share card|Compartilhar cartão
+~Needs this drop|Precisa deste drop
+~A new look|Um novo visual
+~Status, Hunts, Co-op, Team Battles and Your Hunts are redrawn in carved metal and stone. Your rank stays at the top, and the tabs are now at the bottom.|Status, Caçadas, Co-op, Batalhas em Equipe e Suas Caçadas foram redesenhados em metal e pedra entalhados. Seu rank fica no topo, e as abas agora ficam embaixo.
+~1 hunt|1 caçada
+~Step done. Claim +{0} souls|Etapa feita. Receba +{0} almas
+~{0} hunts live|{0} caçadas ativas
+~1 hunt live|1 caçada ativa
+~Everything else always counts.|Todo o resto sempre conta.
+~the day was full|o dia já estava cheio
+~already paid today|já pago hoje
+~{0} steps today. {1} is yours.|{0} passos hoje. {1} é seu.
+~{0} steps today. One tap takes both.|{0} passos hoje. Um toque pega os dois.
+~{0} steps today. One tap takes all {1}.|{0} passos hoje. Um toque pega todos os {1}.
+~{0} flights today. {1} is yours.|{0} lances hoje. {1} é seu.
+~{0} flights today. One tap takes both.|{0} lances hoje. Um toque pega os dois.
+~{0} flights today. One tap takes all {1}.|{0} lances hoje. Um toque pega todos os {1}.
+~{0} workout minutes today. {1} is yours.|{0} minutos de treino hoje. {1} é seu.
+~{0} workout minutes today. One tap takes both.|{0} minutos de treino hoje. Um toque pega os dois.
+~{0} workout minutes today. One tap takes all {1}.|{0} minutos de treino hoje. Um toque pega todos os {1}.
+~{0} h {1} m last night. {2} is yours.|{0} h {1} min na última noite. {2} é seu.
+~{0} h {1} m last night. One tap takes both.|{0} h {1} min na última noite. Um toque pega os dois.
+~{0} h {1} m last night. One tap takes all {2}.|{0} h {1} min na última noite. Um toque pega todos os {2}.
+~{0} h last night. {1} is yours.|{0} h na última noite. {1} é seu.
+~{0} h last night. One tap takes both.|{0} h na última noite. Um toque pega os dois.
+~{0} h last night. One tap takes all {1}.|{0} h na última noite. Um toque pega todos os {1}.
+~Odds|Chances
+~Tactician-class|Classe Tático
+~Strategist-class|Classe Estrategista
+~Final boss|Chefe final
+~The climb resumes tomorrow|A subida continua amanhã
+~Test build|Build de teste
+~Fight any boss|Lute contra qualquer chefe
+~Lives|Vidas
+~Total gear bonus|Bônus total de equipamento
+~Adjust in Armory ›|Ajustar no Arsenal ›
+~{0} of {1} marching · +{2}%|{0} de {1} em marcha · +{2}%
+~Marching|Em marcha
+~At rest|Em descanso
+~Shadow Army roster ›|Lista do Exército das Sombras ›
+~Tough|Difícil
+~Boss|Chefe
+~1% · this week|1% · esta semana
+~{0} min left|Faltam {0} min
+~No relics|Sem relíquias
+~Max rank reached|Rank máximo alcançado
+~Last 7 days|Últimos 7 dias
+~A day|Por dia
+~Kill earns|O abate paga
+~Engage cost|Custo de entrada
+~View transactions|Ver transações
+~Account|Conta
+~Sound|Som
+~Help & About|Ajuda e Sobre
+~Legal|Legal
+~1-day streak|Sequência de 1 dia
+~Power|Poder
+~8K Streak|Sequência 8 Mil
+~Starts tomorrow|Começa amanhã
+~Starts in {0} days|Começa em {0} dias
+~From January 1, walk 8,000 steps every day. How long can you go?|A partir de 1º de janeiro, dê 8.000 passos todo dia. Até onde você vai?
+~1 day in a row|1 dia seguido
+~{0} days in a row|{0} dias seguidos
+~Still alive|Ainda viva
+~Walk 8,000 steps today to start|Dê 8.000 passos hoje para começar
+~{0} / 8,000|{0} / 8.000
+~Done today|Feito hoje
+~{0} to go|Faltam {0}
+~Name|Nome
+~No streaks yet|Nenhuma sequência ainda
+~On the way|A caminho
+~{0} to the 100K Club|{0} para o Clube 100K
+~Streak ended|Sequência encerrada
+~From January 1, walk 8,000 steps every day and climb a new board. Miss a day and your row gets a skull until you beat your old streak.|A partir de 1º de janeiro, dê 8.000 passos todo dia e suba em um novo placar. Perca um dia e sua linha ganha uma caveira até você superar sua sequência antiga.
+~TAP TO REVEAL|TOQUE PARA REVELAR
+~Boots of the Sixty-Day March|Botas da Marcha dos Sessenta Dias
+~of the Sixty-Day March|da Marcha dos Sessenta Dias
+~Sixty days on the road. Not one missed.|Sessenta dias na estrada. Nenhum perdido.
+~Walk 8,000 steps a day, 60 days in a row|Dê 8.000 passos por dia, 60 dias seguidos
+~Walk 8,000 steps a day, 60 days in a row. Can’t be bought or sold.|Dê 8.000 passos por dia, 60 dias seguidos. Não pode ser comprada nem vendida.
+~60 days of 8,000 steps|60 dias de 8.000 passos
+~8,000 steps a day, 60 days in a row|8.000 passos por dia, 60 dias seguidos
+~8,000 STEPS A DAY|8.000 PASSOS POR DIA
+~60 DAYS IN A ROW|60 DIAS SEGUIDOS
+~8K STREAK|SEQUÊNCIA 8 MIL
+~The march is yours.|A marcha é sua.
+~Yours to keep, even when the streak ends.|É sua para sempre, mesmo quando a sequência acabar.
+~{0} / {1} days|{0} / {1} dias
+~Walk 8,000 steps a day for 60 days in a row and earn a Mega-Rare pair of boots. Nobody can buy them.|Dê 8.000 passos por dia por 60 dias seguidos e ganhe um par de botas Mega-Raro. Ninguém pode comprá-las.
+~Start a new streak|Começar uma nova sequência
+~Best: 1 day|Recorde: 1 dia
+~Best: {0} days|Recorde: {0} dias
+~Today is saved|O dia de hoje está salvo
+~Miss one day and your streak ends. From 7 days up it stays on the board, crossed out.|Perca um dia e sua sequência acaba. A partir de 7 dias, ela fica no placar, riscada.
+~From January 1, reach 8,000 steps every day and open the app before midnight to save it. Miss one day and the streak ends, but its row stays on the board, crossed out.|A partir de 1º de janeiro, chegue a 8.000 passos todo dia e abra o app antes da meia-noite para salvar. Perca um dia e a sequência acaba, mas sua linha fica no placar, riscada.
+~8K Streak rules|Regras da Sequência 8 Mil
+~Walk 8,000 steps every day, starting January 1, 2027.|Dê 8.000 passos todo dia, a partir de 1º de janeiro de 2027.
+~Reach 8,000 and open Awakened before midnight, or the day is lost.|Chegue a 8.000 e abra o Awakened antes da meia-noite, ou o dia se perde.
+~Miss one day and the streak ends. No exceptions.|Perca um dia e a sequência acaba. Sem exceções.
+~Ended streaks of 7 days or more stay on the board, crossed out.|Sequências encerradas de 7 dias ou mais ficam no placar, riscadas.
+~Start again any time. Each streak gets its own row.|Recomece quando quiser. Cada sequência tem sua própria linha.
+~Most days ranks first. Ties go to more steps.|Mais dias fica na frente. No empate, valem mais passos.
+~Steps typed into Apple Health don’t count.|Passos digitados no Apple Saúde não contam.
+~60 days in one streak earns the Boots of the Sixty-Day March.|60 dias em uma só sequência rendem as Botas da Marcha dos Sessenta Dias.
+~Late start? Open the app by January 10 and your days since January 1 count.|Começou tarde? Abra o app até 10 de janeiro e seus dias desde 1º de janeiro contam.
+~Your {0}-day streak|Sua sequência de {0} dias
+~Reach 8,000 steps and open Awakened before midnight.|Chegue a 8.000 passos e abra o Awakened antes da meia-noite.
+~Board|Mural
+~{0} · {1} hunters|{0} · {1} caçadores
+~{0} · {1} hunter|{0} · {1} caçador
+~Replace {0}|Substituir {0}
+~Mega-rare drop|Drop mega-raro
+~⚔ Special attack unlocked:|⚔ Ataque especial desbloqueado:
+~Slot empty|Slot vazio
+~+{0} Strength +{1} Defense +{2} Speed|+{0} Força +{1} Defesa +{2} Velocidade
+~+{0} Strength +{1} Defense|+{0} Força +{1} Defesa
+~+{0} Strength +{1} Speed|+{0} Força +{1} Velocidade
+~+{0} Defense +{1} Speed|+{0} Defesa +{1} Velocidade
+~Earned {0}|Conquistado {0}
+~{0} new|{0} novos
+~1 new|1 novo
+~· seen by {0}|· visto por {0}
+~{0} replies · seen by {1}|{0} respostas · visto por {1}
+~{0} reply · seen by {1}|{0} resposta · visto por {1}
+~Replying takes {0} rank · you are {1}|Responder exige rank {0} · você é {1}
+~Beat Ascent floor {0}|Vença o andar {0} da Ascensão
+~Beat Co-op Gate {0}|Vença o Portal co-op {0}
+~every weekly boss|todos os chefes semanais
+~Preview a Mega-Rare drop|Ver um drop Mega-Raro
+~All six mythics, one after another · nothing is saved|Os seis míticos, um após o outro · nada é salvo
+~Drops from {0} in Co-op Gate {1} and from {2}|Cai de {0} no Portal co-op {1} e de {2}
+~one day streak|sequência de um dia
+~Swap {0}|Trocar {0}
+~Select {0}|Escolher {0}
+~Back to training|Voltar ao treino
+~Any {0}|Qualquer {0}
+~All {0}|Todos: {0}
+~Mega|Mega
+~Reach S+|Alcance S+
+~Reach S|Alcance S
+~Reach A|Alcance A
+~Reach C|Alcance C
+~100K Step Club, or Founder|Clube dos 100 Mil Passos, ou Fundador
+~1 shadow|1 sombra
+~Avg steps a day|Média de passos por dia
+~100K club|Clube 100K
+~100K club ×{0}|Clube 100K ×{0}
+~200K week|Semana de 200K
+~300K week|Semana de 300K
+~20K day|Dia de 20K
+~{0} anomalies|{0} anomalias
+~{0} mythics|{0} míticos
+~Weekly #1 ×{0}|Nº 1 da semana ×{0}
+~Weekly #1|Nº 1 da semana
+~{0} in a day|{0} em um dia
+~{0} shadows|{0} sombras
+~Resting|Descansando
+~Kneeling|Ajoelhada
+~No shadows yet|Nenhuma sombra ainda
+~{0} of {1} slots marching|{0} de {1} vagas em marcha
+~{0} of {1} slot marching|{0} de {1} vaga em marcha
+~{0} slots at your rank|{0} vagas no seu rank
+~{0} slot at your rank|{0} vaga no seu rank
+~The army kneels, unfed {0} days|O exército se ajoelha, sem alimento há {0} dias
+~wants to join your guild|quer entrar na sua guilda
+~Rejoin the fight|Voltar à luta
+~Lobby|Sala
+~Best gate, fewest rounds|Melhor portal, menos rodadas
+~· Best gate, fewest rounds|· Melhor portal, menos rodadas
+~Kill {0}|Abate {0}
+~every kill|a cada abate
+~{0} every kill|{0} a cada abate
+~Round {0}|Rodada {0}
+~Gate {0} · Round {1}|Portal {0} · Rodada {1}
+~Fight Floor {0}|Lutar no Andar {0}
+~New class: {0}|Nova classe: {0}
+~Two marks to {0}|Duas marcas até {0}
+~One mark to {0}|Uma marca até {0}
+~total XP|XP total
+~days active|dias ativos
+~day active|dia ativo
+~souls, a gift from the First Awakened|almas, um presente do Primeiro Despertado
+~Hunter Report|Relatório do Caçador
+~{0} lives left today|{0} vidas restantes hoje
+~{0} life left today|{0} vida restante hoje
+~{0} left today|Restam {0} hoje
+~Pair|Dupla
+~Bond|Vínculo
+~Surge|Fúria
+~Seen|Visto
+~Sent|Enviado
+~Packing|Preparando
+~Gate|Portal
+~Both|Os dois
+~Full|Cheio
+~Supplies|Provisões
+~Champion|Campeão
+~Turn your steps into an RPG|Transforme seus passos em um RPG
+~Floor {0} · Cleared|Andar {0} · Concluído
+~Floor {0} · Won|Andar {0} · Vencido
+~Gate {0} · Cleared|Portal {0} · Concluído
+~Exit|Sair
+~Rec. {0}|Rec. {0}
+~New|Novo
+~The game is redrawn in carved metal and stone. Your rank stays at the top, and the tabs are now at the bottom.|O jogo foi redesenhado em metal e pedra entalhados. Seu rank fica no topo, e as abas agora ficam embaixo.
+~E-Rank|Rank E
+~D-Rank|Rank D
+~C-Rank|Rank C
+~B-Rank|Rank B
+~A-Rank|Rank A
+~S-Rank|Rank S
+~S+-Rank|Rank S+
+~The climb is not granted. It is recorded.|A subida não é concedida. É registrada.
+~A rank is not given. It is witnessed.|Um rank não é dado. É testemunhado.
+~What you repeated, you became.|O que você repetiu, você se tornou.
+~The hunt became record.|A caçada virou registro.
+~The threshold remains. So do you.|O limiar permanece. Você também.
+~You have been acknowledged.|Você foi reconhecido.
+~Eligible with: all {0} partners|Disponível com: todos os {0} parceiros
+~{0}% from {1} or {2}|{0}% de {1} ou {2}
+~Erebus|Érebo
+~Reach {0} rank|Alcance o rank {0}
+~REWARDS|RECOMPENSAS
+~You used {0}!|Você usou {0}!
+~Top|Topo
+~Idea|Ideia
+~Bug|Bug
+~Bugs|Bugs
+~Bond: {0} bosses|Vínculo: {0} chefes
+~Bond: {0} boss|Vínculo: {0} chefe
+~weapon|arma
+~cape|capa
+~helm|elmo
+~ring|anel
+~amulet|amuleto
+~preview|prévia
+~Falters|Vacila
+~Breaks|Se quebra
+~Tap to seal the pact|Toque para selar o pacto
+~Summit|Topo
+~To beat|A vencer
+~Begin the Ascent|Começar a Ascensão
+~Enter the new week|Entrar na nova semana
+~Start the week|Começar a semana
+~Week complete|Semana concluída
+~Champion · week complete|Campeão · semana concluída
+~{0} steps — your best week yet.|{0} passos: sua melhor semana até agora.
+~{0} steps — your second-best week.|{0} passos: sua segunda melhor semana.
+~{0} steps — your third-best week.|{0} passos: sua terceira melhor semana.
+~{0}-rank boss · first kill|Chefe de rank {0} · primeiro abate
+~Awakened reads your steps, sleep and workouts from Apple Health. They run your boss hunts, the Worldgate and the boards.|O Awakened lê seus passos, sono e treinos do Apple Saúde. Eles movem suas caçadas, o Portal do Mundo e os placares.

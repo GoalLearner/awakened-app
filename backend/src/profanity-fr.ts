@@ -19,7 +19,10 @@ const PHRASES = /\b(?:va|allez) (?:te faire (?:foutre|voir|mettre|enculer)|mouri
 export function frLate(text: string): string {
   return text.replace(/\b(en|du|de|le|un|ton|mon|son|ce|sans|leur|notre|votre|au|aucun|quel|beaucoup de|gros|petit) retards?\b/gi, '$1 late').replace(/\bretard(?:e|es|er|ent|ez|ons|ait|ataires?)\b/gi, 'late');
 }
+/** Portuguese "pede" (asks for: "o chefe pede 2.000 passos") is not "pédé": without its accents it counts only where French would say it of someone. */
+const PEDE = /(^|[^\p{L}])pedes?(?!\p{L})/giu, PEDE_FR = /(?:\b(?:sales?|gros|petits?|un|les|des|quel|bande de|esp[eè]ce de|tu es|t.?es)\s+|^\s*)$/i;
 export function isProfaneFr(text: string): boolean {
+  text = text.replace(PEDE, (m: string, p: string, i: number, all: string) => (PEDE_FR.test(all.slice(0, i + p.length)) ? m : p + '_'));
   const f = foldEs(text).replace(/œ/g, 'oe').replace(/[’`]/g, "'").replace(/\s+/g, ' ');
   if (PHRASES.test(f)) return true;
   return f.split(/[^a-zñ0-9@$]+/).some((w) => {

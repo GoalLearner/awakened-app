@@ -1,0 +1,306 @@
+5760|Você sofre {0} de queimadura.
+5761|Você tocou em
+5762|Você usa {0} em {1}.
+5763|Você usa {0}.
+5764|Seus últimos 14 dias já estão contados: {0} vitórias, {1} XP.
+5765|por noite
+5766|qualquer relíquia zera
+5767|estão caçando com você
+5768|às {0} hoje à noite
+5769|sangramento
+5770|queimadura
+5771|verificando
+5772|conquistou
+5773|subiu
+5774|somados
+5775|maldição
+5776|fogo de dragão
+5777|cada
+5778|encontrou
+5779|fogo do inferno
+5780|mais quente
+5781|está caçando com você
+5782|agora mesmo
+5783|saqueou
+5784|noite de {0}
+5785|noites de {0}
+5786|do Segundo Despertado
+5787|da meta
+5788|da meta de sono
+5789|mais de {0} horas ✓
+5790|alcançou
+5791|relíquias reunidas
+5792|dilacerar
+5793|fumaça
+5794|vendida por {0} almas
+5795|atordoamento
+5796|o Soberano das Sombras
+5797|veneno
+5798|{0} +{1}
+5799|{0} / {1} lances hoje
+5800|{0} / {1} lances juntos
+5801|{0} / {1} noite
+5802|{0} / {1} noites
+5803|{0} TURNO
+5804|{0} TURNOS
+5805|{0} conjunto ativo
+5806|{0} conjuntos ativos
+5807|{0} atividades
+5808|{0} atividade
+5809|{0} e {1}
+5810|Fundo {0}
+5811|{0} se prepara.
+5812|{0} se quebra.
+5813|{0} queima mais forte.
+5814|{0} vitória
+5815|{0} vitórias
+5816|{0} desaba.
+5817|{0} cobre você
+5818|{0} cobre você.
+5819|Falta {0} dia
+5820|Faltam {0} dias
+5821|{0} não se move.
+5822|{0} atrai o chefe.
+5823|{0} caem
+5824|{0} cai
+5825|{0} lances hoje
+5826|{0} lances hoje ·
+5827|{0} recebe uma notificação.
+5828|{0} se defende.
+5829|{0} acerta você: {1}
+5830|{0} acerta você: {1}, com defesa
+5831|{0} acerta você: {1}, com cobertura
+5832|{0} acerta {2}: {1}
+5833|{0} acerta {2}: {1}, com defesa
+5834|{0} acerta {2}: {1}, com cobertura
+5835|{0} resiste
+5836|{0} horas de sono
+5837|{0} já está protegendo você.
+5838|{0} já está cambaleando.
+5839|{0} está sangrando.
+5840|{0} está em chamas.
+5841|{0} caiu. Use sua bolsa para reerguer.
+5842|{0} caiu. Agora é só você.
+5843|{0} entrou em fúria.
+5844|{0} foi ao chão.
+5845|{0} está vendo seu convite
+5846|{0} está fora.
+5847|{0} está preparando as provisões
+5848|{0} foi abatido.
+5849|{0} cambaleia.
+5850|{0} está sem ação.
+5851|{0} arde em fogo do inferno.
+5852|{0} agora é sua suprema.
+5853|{0} abate · {1} · {2}
+5854|{0} abate · {1} · {2} · repetida
+5855|{0} abate · {1} · {2} · vendida por {3} almas
+5856|Faltam {0}
+5857|{0} reergue você.
+5858|Visual {0}
+5859|{0} min de sono
+5860|Mais {0}
+5861|{0} precisa atualizar o app primeiro.
+5862|{0} noite
+5863|{0} noites
+5864|{0} de sono, {1} noites seguidas
+5865|{0} de {1} equipes
+5866|{0} de {1} esta semana
+5867|{0} de {1} esta semana · precisa ser hoje
+5868|{0} de {1} · {2} passos, {3} lances, {4} de sono esperando
+5869|{0} nos seus alvos
+5870|{0} aberturas em {1} dias fazem você ser sorteado.
+5871|{0} ou {1}
+5872|{0} dura mais que você.
+5873|{0} item raro
+5874|{0} itens raros
+5875|{0} prevê o golpe.
+5876|{0} rodada para reerguer
+5877|{0} rodadas para reerguer
+5878|{0} até agora
+5879|{0} almas por caçada
+5880|{0} cópias extras ·
+5881|{0} cópia extra ·
+5882|{0} passos + {1} lances em {2} dias
+5883|{0} passos em uma semana
+5884|{0} passos em {1} dias
+5885|{0} passos em {1} dias + {2} de sono por noite
+5886|{0} passos para passar {1}.
+5887|{0} passos juntos
+5888|{0} passos dados
+5889|{0} provisões
+5890|{0} provisão
+5891|{0} recebe o golpe por você.
+5892|{0} sofre {1} de {2}.
+5893|{0} vez
+5894|{0} vezes
+5895|De {0} a {1} letras, números, espaços, _ ou -.
+5896|{0} itens ultrarraros
+5897|{0} melhoria pronta
+5898|{0} melhorias prontas
+5899|{0} lances verificados na caçada de {1} dias
+5900|{0} min de treino em {1} dias + {2} de sono nas duas noites
+5901|{0} minutos de treino em {1} dias
+5902|{0} {1} evolui: {2}.
+5903|{0} · BUILD {1}
+5904|{0} · SUPREMA · {1}
+5905|{0} · Chefe semanal
+5906|{0} · vendida por {1} almas
+5907|{0} · seu
+5908|{0} · FALTAM {1} MIN
+5909|{0} ×{1}
+5910|{0} — DERROTADO
+5911|{0} — cauterizado; {1} não faz efeito.
+5912|{0} — {1}: {2}
+5913|{0} — {1}: {2} (CRÍTICO!).
+5914|{0}% menos dano, {1} rodadas
+5915|O app de {0} recebeu seu convite
+5916|Equipe de {0}
+5917|CLASSE {0}
+5918|{0}. {1} queima.
+5919|{0}. {1} bebe: {2}.
+5920|{0}. {1} se ergue: {2}.
+5921|{0}: faltaram {1} lances
+5922|{0}: faltaram {1} passos
+5923|{0}º abate · {1} · {2}
+5924|{0}º abate · {1} · {2} · repetida
+5925|{0}º abate · {1} · {2} · revelada a seguir
+5926|{0}º abate · {1} · {2} · vendida por {3} almas
+5927|{0}º abate · {1} · {2}
+5928|{0}º abate · {1} · {2} · repetida
+5929|{0}º abate · {1} · {2} · revelada a seguir
+5930|{0}º abate · {1} · {2} · vendida por {3} almas
+5931|{0}º abate · {1} · {2}
+5932|{0}º abate · {1} · {2} · repetida
+5933|{0}º abate · {1} · {2} · revelada a seguir
+5934|{0}º abate · {1} · {2} · vendida por {3} almas
+5935|{0}º abate · {1} · {2}
+5936|{0}º abate · {1} · {2} · repetida
+5937|{0}º abate · {1} · {2} · revelada a seguir
+5938|{0}º abate · {1} · {2} · vendida por {3} almas
+5939|{1} usa {0} em você.
+5940|{1} usa {0}.
+5941|· escolhido à meia-noite
+5942|· {0} ganha
+5943|— UM ARCO MÍTICO, CONQUISTADO, NÃO COMPRADO
+5944|“Não é que temos pouco tempo para viver, mas que desperdiçamos boa parte dele.”
+5945|→ OS DOIS
+5946|◆ Fundo {0} · {1}
+5947|◆ Visual {0} · {1}
+5948|Eu sou o Primeiro Despertado. O Sistema só lê o que o corpo fez.
+5949|Treinos
+5950|Passos hoje
+5951|Um novo começo
+5952|As primeiras telas do jogo foram redesenhadas, do Portal à Torre.
+5953|Todos os chefes semanais na sua Coleção
+5954|Os dez chefes semanais agora aparecem na lista, com as relíquias que dropam.
+5955|A caçada
+5956|Drops raros
+5957|A sombra dele, +{0}% na Ascensão
+5958|Uma relíquia Soberana, ou uma mítica
+5959|Termina em {0}
+5960|Vencido {0}
+5961|Caçar este chefe
+5962|Caçar este chefe · {0} almas
+5963|Caçar de novo · {0} almas
+5964|Alcance o rank {0} para caçar
+5965|Portal de Natal · termina em 1º de jan.
+5966|grátis na trilha do Lobo
+5967|primeira caçada grátis
+5968|grátis pela dívida da Pedra
+5969|grátis pelo presente do Altar
+5970|Chefe de rank {0}
+5971|passos juntos
+5972|lances juntos
+5973|passos cada um
+5974|lances cada um
+5975|Dois caçadores
+5976|{0} caçadores
+5977|{0} a {1} caçadores
+5978|{0} horas
+5979|Com menos de {0} no grupo, é impiedoso. A meta nunca diminui.
+5980|Alcance o rank {0} para chamar
+5981|Sem grupo completo? Entre na fila e jogue com outros caçadores.
+5982|caçadores na fila
+5983|caçador na fila
+5984|No grupo
+5985|Grupo {0}/{1}
+5986|{0} vaga
+5987|{0} vagas
+5988|Procurando…
+5989|A busca de raid começa quando todos os convidados responderem.
+5990|A caçada começa às {0}, ou quando você iniciar.
+5991|A caçada começa às {0}, ou quando o líder iniciar.
+5992|Começar com {0}
+5993|“Fique ao meu lado contra {0}.”
+5994|Você e {0}
+5995|{0} horas a partir de quando você entrar
+5996|{0} horas depois que o grupo todo responder
+5997|Escolha seu aliado
+5998|Escolha seus aliados · {0}/{1}
+5999|Chamar {0} caçadores
+6000|Chamar e completar o grupo
+6001|A busca de raid preenche a outra {0} vaga.
+6002|A busca de raid preenche as outras {0} vagas.
+6003|Entrada: {0} almas cada
+6004|Todo caçador ganha {0} almas e uma chance nas relíquias quando ele cair.
+6005|Perseguir este chefe
+6006|Perseguir este drop
+6007|Uma forja divina selada desde a segunda era. Ela conta cada minuto que você treina em dois dias, e suas portas se abrem quando a conta é paga. Um dia fraco pode ser compensado no seguinte; o aço não liga para qual golpe o termina.
+6008|Atrás do último selo espera algo que foi adorado muito antes de ser temido: um monarca dos andares mais fundos, com um sorriso largo e paciente, certo de que nenhum grupo de caçadores jamais bastou. Ele não se enfurece. Não tem pressa. Apenas resiste. Um grupo completo, oitenta horas e uma montanha de chão percorrida juntos são a única coisa com que seu sorriso nunca contou. Traga todos; não guarde nada.
+6009|Ele tem fome de pensamento como os Guardiões tinham fome de descanso. Alimente-o; ele devolve em clareza.
+6010|Couro esticado para a mão que serve ao chamado. A Corte nomeia a presa; estas garantem que a flecha chegue.
+6011|Em dois dias seguidos, complete 60 minutos de treino no total e durma 7 horas e 15 minutos por noite. Vale qualquer tipo de treino do Apple Saúde. Divida os minutos como quiser; cada noite ainda precisa das suas 7 horas e 15 minutos. Atenção: registrar treino e sono exige um relógio ou pulseira — esta é a elite da masmorra só para quem usa um.
+6012|Em três dias seguidos, dê 25.500 passos verificados no total e durma 7 horas e 15 minutos, verificadas, por noite. Divida os passos como quiser; cada noite ainda precisa das suas horas. Registrar o sono exige um relógio ou pulseira — esta prova é da elite que usa um.
+6013|Durma 7 horas e 15 minutos, verificadas, em quaisquer {0} noites entre domingo e sábado (a noite conta para a manhã em que você acorda; a semana reinicia domingo à meia-noite do Pacífico). Não há caçada para começar: ele cai sozinho assim que sua semana chega lá, uma vez por semana.
+6014|Durma 7 horas e 15 minutos, verificadas, nas 7 noites entre domingo e sábado (a noite conta para a manhã em que você acorda; a semana reinicia domingo à meia-noite do Pacífico). Não há caçada para começar: ele cai sozinho assim que sua semana chega lá, uma vez por semana.
+6015|Junte-se a outro caçador. Em até 24 horas depois que seu aliado entrar, subam 14 lances de escada verificados somados — cada lance tem uns dez degraus. Subam ao trono juntos; o abate conta para os dois.
+6016|7h15+ de sono na última noite
+6017|8 lances de escada em um dia
+6018|7h15 de sono, {0} noites esta semana
+6019|4 a 6 caçadores: 200.000 passos + 200 lances em 80h
+6020|A maioria dos chefes semanais
+6021|Drop de {0} e da maioria dos chefes semanais
+6022|Cai de {0} e da maioria dos chefes semanais
+6023|Novos drops de Rank S
+6024|O jeito como você vence um chefe de Rank S agora decide o que ele dropa: um conjunto de força, um de caminhada, um de sono.
+6025|Sete sóis nascem e se põem sobre seus ombros. Não se vence em um dia nem por sorte, só com oito mil e quinhentos passos por dia durante uma semana inteira. Traga a semana e ele se ajoelha.
+6026|Relíquia desconhecida
+6027|Semanal
+6028|Portal co-op
+6029|{0} passos em um dia
+6030|{0} lances em um dia
+6031|Uma nova Coleção
+6032|Cada portal está dividido em Solo, Semanal, Co-op e Conquistados, e cada chefe mostra sua meta e suas chances de drop.
+6033|Treino de força + {0} calorias ativas em um dia
+6034|A Comunidade no seu idioma
+6035|Posts em outros idiomas agora são traduzidos sozinhos. Você pode desligar no topo do mural.
+6036|A partir de 1º de janeiro, dê 8.000 passos todo dia.
+6037|Subiu de nível
+6038|Atributo dominado
+6039|Bônus +{0} XP
+6040|Nível máximo
+6041|Dia {0} da sua ascensão
+6042|Vamos lá
+6043|Abrir a raid
+6044|O Apple Saúde verifica cada passo do placar. O Clube é permanente. Uma vez conquistado, é seu para sempre.
+6045|{0} escolheu o caminho do Guerreiro.
+6046|{0} escolheu o caminho do Assassino.
+6047|{0} escolheu o caminho do Tanque.
+6048|{0} trilhou todos os caminhos.
+6049|Não porque a força veio fácil. Porque a fraqueza tinha se tornado insuportável.
+6050|Não porque o foco veio fácil. Porque a distração tinha custado demais.
+6051|Não porque nada o testou. Porque ceder tinha deixado de ser uma opção.
+6052|Não por sorte. Porque um só caminho nunca bastou.
+6053|O Despertar tinha começado.
+6054|Corpo
+6055|Botas
+6056|Luvas
+6057|Amuleto
+6058|Capa
+6059|Anel
+6060|Nível {0} · Máx.
+6061|Nível {0}
+6062|Nível {0} em um atributo
+6063|Nível {0} nos três atributos, em equilíbrio
+6064|Seu caçador. Toque para mudar o visual
+6065|Você escolhe o que uma vitória treina: Força, Defesa, Velocidade, ou os três por igual. Todo o XP de uma vitória também vai para seus atributos, a maior parte para o que você escolheu. O nível 20 é o topo.

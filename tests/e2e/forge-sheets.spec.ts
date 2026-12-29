@@ -32,7 +32,7 @@ async function gate(page: Page, week: string, extra: Record<string, unknown> = {
   await page.waitForTimeout(900);
 }
 
-for (const [w, h, lang] of [[320, 568, 'en'], [375, 667, 'de'], [393, 852, 'ja'], [440, 956, 'fr'], [393, 852, 'es'], [320, 568, 'ko']] as [number, number, string][])
+for (const [w, h, lang] of [[320, 568, 'en'], [375, 667, 'de'], [393, 852, 'ja'], [440, 956, 'fr'], [393, 852, 'es'], [320, 568, 'ko'], [320, 568, 'pt']] as [number, number, string][])
   test(`Team Battles, ${lang} at ${w}: the boss card holds the name, phase, hunters and damage, and nothing slides sideways`, async ({ page }) => {
     await boot(page, w, h, { hb_lang: lang });
     await gate(page, '2026-12-20');

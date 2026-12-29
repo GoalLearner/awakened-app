@@ -1,0 +1,640 @@
+640|SEGUNDO MANDAMENTO — A ESCADA ESTÁ SELADA PARA VOCÊ: ANDE 8.000 passos verificados antes da meia-noite.
+641|Um portal oculto se abriu dentro da sua primeira masmorra.
+642|Três estátuas. Três mandamentos. Um por dia.
+643|Cumpra-o, e o primeiro olhar se apaga. Quebre-o, e o dia se repete. O portal é paciente.
+644|ENCARAR AS ESTÁTUAS
+645|O olhar {0} se apaga. O Mandamento {1} foi cumprido.
+646|A MASMORRA DUPLA
+647|A ESCADA ESTÁ SELADA
+648|Nenhuma escada responde a você. O portal não pune o que não pode oferecer.
+649|Os olhos da estátua se acendem. O dia se repete — o portal é paciente.
+650|SUCESSO
+651|O olhar {0} se apaga. O Mandamento {1} está cumprido.
+652|Três olhares, apagados. O altar aceita você.
+653|DESPERTADO NO ALTAR — poucos já foram.
+654|Além do altar espera sua primeira caçada de verdade. Ela já está paga.
+655|Eu levo você até ela.
+656|ENTRAR NO PRIMEIRO PORTAL
+657|A MASMORRA DUPLA · DIA {0} DE 3{1}
+658|· O DIA SE REPETE
+659|Apple Saúde desconectado · Reconectar
+660|Este olhar já se apagou. Mantenha o que tem até a meia-noite.
+661|{0} de {1} até agora. O portal é paciente.
+662|ENTENDIDO
+663|VINGADO
+664|{0} derrubou o andar {1}
+665|Em seu nome.
+666|⚔ Você vingou {0} no andar {1} — +{2} almas.
+667|O Guardião de Cinzas
+668|O Soberano Oco
+669|O Colosso Pálido
+670|O Tirano Sepulcral
+671|O Leviatã de Sal
+672|O Rei do Espinheiro
+673|A Matriarca das Brasas
+674|O Abade Afogado
+675|O Portal do Mundo
+676|O Portal do Mundo deu {0}{1}
+677|. Você já tinha o máximo, então foi vendida por {0} almas.
+678|Dom
+679|Seg
+680|Ter
+681|Qua
+682|Qui
+683|Sex
+684|Sáb
+685|Jan
+686|Fev
+687|Mar
+688|Abr
+689|Mai
+690|Jun
+691|Jul
+692|Ago
+693|Set
+694|Out
+695|Nov
+696|Dez
+697|MVP do Portal do Mundo, {0}
+698|Você
+699|almas
+700|Seu dano ·
+701|Seus golpes ·
+702|{0}Recompensa ·
+703|O Portal do Mundo caiu
+704|caçadores ·
+705|passos
+706|Um monstro · todos nós
+707|Quebrado
+708|MVP do Portal do Mundo ·
+709|Batalhas em Equipe
+710|NOVO
+711|Dom {0} {1}
+712|· amanhã
+713|· em {0} dias
+714|Próximo chefe
+715|Chefe novo todo domingo
+716|Último dia
+717|Chefe novo
+718|{0}Feito
+719|Passos
+720|Lances
+721|Sono
+722|HP restante
+723|Outros
+724|CP {0}
+725|Sua guilda
+726|{0} passos · {1} lances · {2} de sono
+727|Conta depois de {0} dias no app.
+728|{0} de {1}{2}
+729|· {0} na espera
+730|No Mural dos Vencedores.
+731|Recompensa recebida.
+732|Recompensa a caminho.
+733|O Mural dos Vencedores exigia
+734|Alcance
+735|para o Mural dos Vencedores.
+736|{0}Final
+737|Conta a partir do dia {0}
+738|Golpeando…
+739|{0}Golpear com {1} passos
+740|Dano
+741|· {0} passos na espera
+742|passos.
+743|Caminhe
+744|a mais para o Mural dos Vencedores.
+745|Os passos contam a partir do dia {0}
+746|Golpes
+747|Nenhum golpe ainda.
+748|Mural dos Vencedores
+749|Nenhum nome ainda.
+750|Derrubado
+751|MVPs
+752|O Mural dos Vencedores
+753|{0}% do dano até domingo.
+754|A recompensa
+755|{0} almas para cada um
+756|{0} relíquia de rank S · {1} arma mítica
+757|Top 3 em dano.
+758|{0} passos até domingo.
+759|Top 3 em passos.
+760|Golpes recentes
+761|Melhores caçadores
+762|O abate
+763|Como um passo vira um golpe
+764|Compartilhar progresso
+765|Fase {0} de 4
+766|lances
+767|e
+768|sono
+769|de cada caçador o golpeiam.
+770|Cada
+771|passo verificado
+772|de cada caçador o golpeia.
+773|{0}Ande
+774|Passos do Apple Saúde
+775|{0}Suba
+776|Lances, até 50 por dia
+777|{0}Durma
+778|De um relógio, até 9h por noite
+779|Os passos contam pelo seu celular
+780|{0}Verificar
+781|A sincronização do Saúde os confirma
+782|{0}Golpear
+783|1 passo = 1 HP a menos no portal
+784|Convocou hoje
+785|Convoque sua guilda
+786|Sua equipe
+787|{0}Passos
+788|{0}Lances
+789|No ritmo
+790|Atrasado
+791|{0}MVP
+792|{0}Ausente
+793|{0}Substituto
+794|Caçadores
+795|De caçadores que saíram:
+796|Aguardando
+797|Relógio parado · {0}h restantes
+798|Faltam caçadores.
+799|{0}h restantes
+800|Termina {0}
+801|Membros
+802| — equipe
+803|O próximo sorteio
+804|de {0} abre
+805|Você está no próximo sorteio.
+806|Sem dono
+807|Novo recorde
+808|Manteve por {0}{1}
+809|{0}O Trono
+810|Nenhuma equipe venceu o Deus Sorridente. A vitória mais rápida em até {0} horas leva o trono.
+811|Tomou o trono de
+812|A primeira a vencer. Superou
+813|para tomar o trono.
+814|Hall da Fama
+815|Nenhuma vitória ainda
+816|Rank S
+817|6 caçadores ·
+818|{0} passos
+819|{0} lances
+820|caçadores em raids
+821|Nenhuma raid
+822|Não foi possível carregar as raids.
+823|Carregando…
+824|Outras equipes
+825|Raids em andamento
+826|A próxima raid se forma com 6 caçadores livres.
+827|Encerradas há pouco
+828|{0}Vitória
+829|O tempo acabou
+830|Vitória
+831|Portal do Mundo
+832|Raids
+833|{0} ativas
+834|0 ativas
+835|O portal ainda está carregando — tente de novo em instantes.
+836|Já foi contado.
+837|Entre com a Apple para convocar sua guilda.
+838|Não foi possível tocar a trombeta agora.
+839|Você já convocou sua guilda hoje.
+840|Trombeta enviada para {0}{1}
+841|Sem guilda para convocar — adicione um caçador primeiro.
+842|O Portal do Mundo CAIU — o servidor inteiro do Awakened derrubou {0} nesta semana.
+843|O Portal do Mundo — {0} — já perdeu {1}% no Awakened.
+844|Causei {0} do dano. Cada passo, lance e hora de sono conta.
+845|Meus {0} golpes estão lá. Cada passo verificado conta.
+846|Progresso copiado — cole para enviar
+847|Este aparelho não permite compartilhar
+848|O DIA LONGO
+849|Vinte mil passos verificados em um único dia. A estrada percebeu.
+850|A VIGÍLIA DA AURORA
+851|Cinco auroras em sete dias, de pé antes do sol. O Sistema também guarda essas horas.
+852|O SELO TARDIO
+853|Cada voto cumprido, selado na última hora do dia. A disciplina não dorme cedo.
+854|O JURAMENTO DE SEGUNDA
+855|Quatro segundas seguidas, ferro na mão. A maioria desiste na primeira.
+856|A CAÇADA TRIPLA
+857|Três portais ao mesmo tempo. Ganância — ou coragem. O registro não distingue.
+858|A ESCADA DO SÉCULO
+859|Cem lances verificados em uma semana. O Peregrino diminuiu o passo para olhar.
+860|SETE NOITES QUIETAS
+861|Sete noites de descanso verdadeiro, sem falha. O Insone não consegue olhar para você.
+862|DEZ DE DEZ MIL
+863|Dez mil passos, dez dias sem falha. É isso que os textos antigos chamavam de trilhar o caminho.
+864|O TESOURO
+865|Cinco mil almas, sem gastar. O Mercado sussurra seu nome.
+866|A BOLSA VAZIA
+867|Uma fortuna ganha, e nada guardado. O Sistema respeita quem gasta.
+868|O DÉCIMO TERCEIRO
+869|Andar treze, no dia treze. A Torre tem senso de humor. Não é dos gentis.
+870|O ABATE SEM AURORA
+871|Um chefe derrubado antes das sete badaladas. Ele não viu a manhã. Você também não.
+872|O ANDARILHO DOS ECOS
+873|Um amigo vingado na Torre. Ele não se ajoelha mais, porque você não permitiu.
+874|A LEGIÃO
+875|Duas sombras marcham atrás de você. Isso já não é uma escolta. É o começo de um cortejo.
+876|METADE DO COFRE
+877|Vinte e cinco relíquias ao mesmo tempo. O Registro da Coleção agora vira as páginas para você.
+878|A QUINZENA PERFEITA
+879|Quatorze dias perfeitos, sem falha. O Sistema conferiu os próprios registros duas vezes.
+880|O CORRESPONDENTE
+881|Quatro cartas guardadas. Ele repara nos caçadores que guardam suas cartas.
+882|O MÊS DE AÇO
+883|Trinta dias andando, nenhum abaixo de oito mil. A estrada começou a andar com você.
+884|O FANTASMA DA MARATONA
+885|Vinte e cinco mil passos em uma volta do sol. O Espectro registrou uma queixa.
+886|DOZE PORTAIS APAGADOS
+887|Doze chefes diferentes derrubados. A masmorra está ficando sem salas para se esconder.
+888|DESCANSO E FERRO
+889|Treino pesado e sete horas de sono, cinco dias seguidos. A Ascensão Insone manda lembranças.
+890|O DIA RUMO AO CÉU
+891|Cinquenta lances em um único dia. A Espinha do Mundo sentiu passos nas costas.
+892|A QUADRAGÉSIMA FECHADURA
+893|Quarenta andares da Torre, abertos. Faltam sessenta fechaduras. O arquiteto conta com você.
+894|O PACTO INQUEBRADO
+895|Uma chama de trinta dias com um caçador. Muitos casamentos duram menos.
+896|O TRAVESSEIRO DO DRAGÃO
+897|Vinte mil almas ao mesmo tempo. Coisas com asas perceberam.
+898|MISSÃO OCULTA CONCLUÍDA — {0}
+899|+{0} almas. Esta missão não aparece em lista nenhuma. Nunca apareceu.{1}
+900|◈ FRAGMENTOS RECUPERADOS
+901|Anomalias
+902|ANOMALIAS
+903|FECHAR
+904|Nada registrado. E, no entanto, a prateleira existe.
+905|MISSÕES NÃO DOCUMENTADAS AINDA OCULTAS: {0}{1}
+906|Cada chefe que você vence tem 1 chance em {0} de deixar sua sombra.
+907|Suas sombras se levantam. O exército marcha de novo.
+908|Suas sombras se ajoelham, famintas. Elas esperam — não vão embora.
+909|Sombra de {0}
+910|o Abatido
+911|ERGA-SE — {0} entra no seu exército.
+912|TOQUE PARA SELAR O PACTO
+913|ERGA-SE.
+914|Uma sombra mítica. Ela marcha em uma vaga só dela. +{0}% de poder.
+915|Ela marcha com você na Ascensão. +{0}% de poder.
+916|Suas vagas estão cheias. Descanse uma sombra no Exército das Sombras para ela marchar.
+917|As {0} vagas já estão marchando. Descanse uma primeiro.
+918|SOMBRA MÍTICA
+919|SOMBRA DE RANK {0}
+920|· AJOELHADA
+921|MARCHANDO
+922|Nenhuma sombra ainda. {0}
+923|Exército das Sombras
+924|EXÉRCITO DAS SOMBRAS
+925|{0}{1} MARCHANDO · {2} VAGA{3} NO SEU RANK{4}
+926|· O EXÉRCITO SE AJOELHA (faminto há {0} dias)
+927|EXÉRCITO DAS SOMBRAS · {0} ›
+928|{0} · AJOELHADAS
+929|Sombra de
+930|+{0}% em cada luta da Ascensão · marcha com você
+931|uma sequência Perfeita de {0} dias
+932|#{0} no placar de Passos
+933|o top 10 do placar de Passos
+934|entrou na sua Guilda
+935|CAÇADOR
+936|CHEFES
+937|Adicione caçadores para comparar o progresso da guilda.
+938|DESCONHECIDO
+939|Nenhum feito nas últimas 24 horas.
+940|Pacto com {0}
+941|Entre em uma caçada co-op com {0} para começar uma sequência diária de Pacto — formem equipe todo dia, ganhando ou perdendo, para manter a chama viva.
+942|🔥 Sequência de {0} dias
+943|— formem equipe de novo hoje para mantê-la acesa.
+944|Sequência quebrada
+945|— uma masmorra co-op juntos hoje acende uma nova chama.
+946|Recorde:
+947|dias de sequência.
+948|Vínculo:
+949|co-op {0} vencidos juntos.
+950|Última caçada: {0}{1}.
+951|ETERNA
+952|INFERNO
+953|LABAREDA
+954|CHAMA
+955|GRAVETO
+956|FAÍSCA
+957|Remover caçador
+958|Cancelar
+959|Remover
+960|{0}, sem vínculo ainda
+961|sem vínculo ainda
+962|{0}Garantido
+963|restantes
+964|{0}, chama de {1} dias
+965|Vínculo: {0} {1}
+966|Nenhuma chama ainda
+967|A primeira caçada juntos a acende.
+968|Sua chama está se apagando
+969|Entre em uma caçada com {0} antes da meia-noite — ganhando ou perdendo, aparecer a mantém acesa.
+970|Restam
+971|Garantida por hoje
+972|Vocês atenderam ao chamado juntos — {0} aguarda, e a chama segue acesa.
+973|A chama esfriou
+974|Comecem uma caçada juntos para acender uma nova sequência.
+975|Próximo nível
+976|Mais {0} dia{1}
+977|juntos para acender o nível {0}{1}.
+978|Maior vínculo
+979|A chama eterna — nenhum vínculo arde mais forte.
+980|Pacto forjado em {0} ·
+981|Rank {0}
+982|Dias de Chama
+983|Dias
+984|De Vínculo
+985|Recorde
+986|Melhor Chama
+987|Chefes
+988|Derrotados
+989|A Corrente
+990|Últimos 14 dias
+991|Caçaram juntos
+992|Recorde de sempre
+993|Hoje — ainda não
+994|Entrar juntos na masmorra
+995|Reacender a chama
+996|Caçar juntos
+997|Caçar de novo
+998|As caçadas diárias com {0} estão desligadas
+999|Caçando com {0} todos os dias
+1000|RETOMAR
+1001|Não foi possível falar com o servidor. Tente de novo.
+1002|vínculo{0} em chamas
+1003|{0} o mais forte
+1004|Caçadas diárias com amigos desligadas ·
+1005|LIGAR
+1006|Caçadas diárias com amigos ligadas ·
+1007|DESLIGAR
+1008|Nenhum pacto ainda.
+1009|Entre em uma caçada co-op com um amigo para acender sua primeira chama — ganhando ou perdendo, aparecer juntos a mantém acesa.
+1010|encontrar um caçador…
+1011|Encontrar um caçador
+1012|Voltar
+1013|Co-op · Sequências de Masmorra
+1014|Chamas do Pacto
+1015|Toque em uma chama para ver o histórico do vínculo
+1016|Adicionar amigo
+1017|Convidar um caçador
+1018|Os dois ganham 500 almas
+1019|Digite o nome de um caçador.
+1020|Entre para adicionar amigos.
+1021|Não foi possível enviar o pedido.
+1022|Agora vocês são amigos.
+1023|Vocês já são amigos.
+1024|O pedido já está pendente.
+1025|Pedido de amizade enviado.
+1026|Erro de rede
+1027|{0} ABATIDOS
+1028|Raid
+1029|Natal
+1030|Rank {0}
+1031|CO-OP
+1032|ABATIDO
+1033|Nenhum chefe abatido ainda.
+1034|Nenhuma caçada co-op registrada ainda — chame um aliado em Os Pactos.
+1035|Nenhuma caçada registrada ainda. De agora em diante, cada abate entra aqui na hora.
+1036|com {0}
+1037|DERROTA
+1038|+{0} almas
+1039|derrotou
+1040|venceu
+1041|Desconhecido
+1042|Sombras
+1043|Marcos
+1044|Drops
+1045|Almas
+1046|Saúde
+1047|Guilda
+1048|Feitos
+1049|Ver mais {0}
+1050|venceu o andar {0} e ganhou o título
+1051|Clube dos 100 Mil Passos
+1052|Hall da Fama dos Passos
+1053|{0} chefes
+1054|HOJE
+1055|ONTEM
+1056|ESTA SEMANA
+1057|ANTES
+1058|· vendida por {0} almas
+1059|Curtiu
+1060|Curtir
+1061|Dormiu
+1062|+{0}% em cada luta da Ascensão
+1063|Sombras erguidas
+1064|O chefe da raid
+1065|Raid vencida
+1066|Drop mítico
+1067|CAÇADORES
+1068|Esse feito não está mais no seu feed.
+1069|Você pode curtir até 12 feitos por minuto. Tente de novo em instantes.
+1070|Não foi possível curtir agora.
+1071|♥ CURTIDAS NOS SEUS FEITOS
+1072|{0} NOVAS
+1073|CURTIDAS
+1074|· +{0} almas
+1075|Nada ainda.
+1076|Um abate sempre paga de volta
+1077|2× a aposta
+1078|Um abate paga de volta
+1079|— em todo rank, menos {0}.
+1080|O Usurpador
+1081|A coroa agora é só minha.
+1082|Mesmo roubada, ela pesava.
+1083|O Pretendente
+1084|Um trono. Um dono. Eu.
+1085|Usei a máscara por tempo demais.
+1086|Cabeça da Presa
+1087|Você não vai sair desta torre.
+1088|Morder… a mão…
+1089|Cabeça de Fogo
+1090|Queimem. Todos vocês, queimem.
+1091|O fogo… segue sem mim.
+1092|Cabeça de Fumaça
+1093|Você não acerta o que não vê.
+1094|Só fumaça… afinal.
+1095|Três Cabeças
+1096|Forma Dormente
+1097|Forma Desperta
+1098|O primeiro selo se rompe.
+1099|Forma Berserker
+1100|O segundo selo se rompe.
+1101|Evolução Suprema
+1102|Forma Suprema
+1103|O último selo se rompe.
+1104|O Alquimista
+1105|O Batedor
+1106|O Escudo
+1107|Forma Venenosa
+1108|Ato II · O Primeiro Frasco
+1109|Forma de Muitos Braços
+1110|O Segundo Frasco
+1111|Forma do Último Frasco
+1112|Ato III · O Último Frasco
+1113|Cada fera destes andares saiu dos meus frascos.
+1114|Então é você quem anda quebrando meu trabalho.
+1115|O Arquiteto construiu esta torre. Eu a enchi.
+1116|Conheça os meus melhores. Já foram homens.
+1117|Você atacaria o criador? Ousado.
+1118|Que desperdício. Farei outro.
+1119|Tudo bem. Eu mesmo faço.
+1120|Vamos fazer um experimento. Escolha um.
+1121|De novo.
+1122|Última chance. Escolha bem.
+1123|Um cura. Dois amaldiçoam.
+1124|Hm. Sorte.
+1125|Ah. Esse queima.
+1126|Sente a força indo embora?
+1127|Ainda não. Guardei três para mim.
+1128|Ah... bem melhor.
+1129|Mais. Preciso de mais.
+1130|Seis mãos. Seis vezes o trabalho.
+1131|Achou que eu deixaria um sem usar?
+1132|Este eu fiz para você.
+1133|Beba tudo.
+1134|O Arquiteto... não será tão gentil.
+1135|Um belo espécime. Vou guardar o que sobrou.
+1136|De volta para outra dose?
+1137|Ato I · O Criador
+1138|Derrube primeiro os Brutos dele. Enquanto estiverem de pé, nada o atinge.
+1139|A vida dele está cheia de novo. A sua não.
+1140|ANDAR 104 · TRÊS FRASCOS
+1141|O Alquimista Resiste
+1142|Andar 104 Conquistado
+1143|Criador + Brutos
+1144|O Arquiteto
+1145|A Fundição
+1146|Constructo
+1147|Coroa do Cerco
+1148|Coroa do Cofre
+1149|Coroa do Oráculo
+1150|Coroa do Relicário
+1151|A Armação
+1152|Em Chamas
+1153|Desenhei cada andar desta torre. Você é a última linha que vou apagar.
+1154|Então. Quem subiu a minha torre.
+1155|Desenhei cada degrau onde você sangrou. A cada fera que você matou, eu dei um quarto.
+1156|O Alquimista a encheu. Eu a construí. E o que construo, posso desfazer.
+1157|Venha. Vou mostrar como se faz uma torre.
+1158|De volta. Eu redesenhei a planta.
+1159|Você arranha a pedra. A pedra nem percebe.
+1160|Do molde. Fundido, resfriado, enviado.
+1161|Outro.
+1162|A Fundição nunca cansa.
+1163|Entulho. Tenho mais.
+1164|Quebrou minha Fundição? Então construo com as próprias mãos.
+1165|Chega.
+1166|Quer ver o que sustenta esta torre? Olhe para baixo.
+1167|Isto é o que eu sou. Cada pedra se lembra de você.
+1168|Cerco. Aguente, se puder.
+1169|Cofre. Nada do que fizer vai importar.
+1170|Oráculo. Vejo seu próximo passo antes de você.
+1171|Relicário. Abra. Eu desafio você.
+1172|Minha armação... não importa. A coroa resiste.
+1173|A armação está de pé de novo. Em chamas.
+1174|Ruína.
+1175|Veneno. Que apropriado.
+1176|Sua força? Vou tomar de volta.
+1177|Sua armadura sempre foi minha.
+1178|Um presente. Até eu erro um traço.
+1179|Você quebrou cada forma que desenhei.
+1180|Então vou queimar a planta. E você junto.
+1181|A torre... é sua.
+1182|Construa algo melhor.
+1183|Apagado. Como toda linha deve ser.
+1184|Ato I · A Fundição
+1185|Ato II · A Forma Verdadeira
+1186|Ato III · Em Chamas
+1187|Quebre a Fundição e os Constructos param. Ou ignore-a e derrube-o.
+1188|A Coroa muda de forma a cada 3 turnos. Derrube a Armação para travá-la.
+1189|Ele fica mais forte a cada turno. Acabe com isso.
+1190|ANDAR 105 · O ANDAR FINAL
+1191|O Arquiteto Resiste
+1192|A Torre É Sua
+1193|Arquiteto + Fundição
+1194|O Limiar
+1195|A Cripta
+1196|A Subida de Cinzas
+1197|O Alcance Oco
+1198|O Nível Dourado
+1199|O Vão Fendido
+1200|A Coroa da Tempestade
+1201|A Vastidão Pálida
+1202|Os Degraus do Soberano
+1203|O Topo
+1204|Além do Topo
+1205|Equilibrado
+1206|Força
+1207|Defesa
+1208|Velocidade
+1209|Só Força
+1210|Só Defesa
+1211|O Lacaio Oco
+1212|Você subiu dez andares. A torre tem dez mil.
+1213|O Sentinela Pálido
+1214|Ninguém passa enquanto eu estiver de pé.
+1215|O Redivivo de Ferro
+1216|Eu me quebrei há muito tempo. Vou mostrar como.
+1217|O Pária Espectral
+1218|Você não verá o golpe que vai acabar com você.
+1219|O Saqueador de Cinzas
+1220|Metade. É aqui que os fracos voltam.
+1221|O Devorador de Votos
+1222|Cada promessa que você quebrou — eu comi todas.
+1223|O Tirano Dourado
+1224|Ajoelhe-se, e talvez eu deixe você ficar com seu título.
+1225|O Guardião Silencioso
+1226|O Arauto do Pavor
+1227|O topo sabe o seu nome. E não se impressiona.
+1228|O Primeiro Despertado
+1229|Fui o primeiro a subir. Ninguém me alcançou desde então.
+1230|Os Dois Pretendentes
+1231|Um trono. Dois de nós. Ajoelhe-se para os dois, ou caia diante dos dois.
+1232|Rei Dragão Negro
+1233|Três cabeças. Um fogo. Ele nunca se apagou.
+1234|O Colosso Eterno
+1235|Três selos me prendem. Quebre-os e veja o que você libertou.
+1236|Sinistro
+1237|Pálido
+1238|Cinzento
+1239|Oco
+1240|de Ferro
+1241|Pavoroso
+1242|Negro
+1243|Descarnado
+1244|Fendido
+1245|Espectral
+1246|de Brasa
+1247|Enlutado
+1248|Sombrio
+1249|Vil
+1250|Austero
+1251|Umbral
+1252|Guardião
+1253|Perseguidor
+1254|Redivivo
+1255|Casca
+1256|Sentinela
+1257|Saqueador
+1258|Peregrino
+1259|Pária
+1260|Vulto
+1261|Pilhador
+1262|Acólito
+1263|Vagabundo
+1264|Arauto
+1265|Errante
+1266|Penitente
+1267|Perjuro
+1268|Competidor
+1269|Brigão
+1270|Duelista
+1271|Lâmina
+1272|Elite
+1273|Senhor da Guerra
+1274|Soberano
+1275|Ápice
+1276|Monarca
+1277|Mestre
+1278|Chegou ao andar {0} da Ascensão.
+1279|Grão-Mestre

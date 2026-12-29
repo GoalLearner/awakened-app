@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.13';   // 4.0.12 (build 827) went to review 2026-12-27
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.13-w1671';   // 4.0.11
+  const APP_BUILD_TAG = '4.0.13-w1673';   // 4.0.11
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -67677,6 +67677,7 @@
     es: 'el la los las de que y es un una unos por para con no mi mis se en lo como pero más mas muy gracias hola me te tu yo si sí hay esta este esto está estoy soy ya al del le cuando también tambien todo todos bien juego jefe pasos hoy día buen bueno buenos a porque quiero puede puedo tengo',
     fr: 'le la les des du de et est un une pour avec que qui pas je tu il elle on nous vous mon ma mes ce cette ça ca sur dans merci bonjour salut cest jai mais très tres plus en ne se si au aux jeu bien tout tous aujourdhui oui non jour pas quand comment suis sont faire',
     de: 'der die das den dem und ist ein eine einen ich du er sie wir ihr nicht mit für fur auf zu im in es von mein meine aber auch danke hallo sehr wie was wenn kann habe hat bin sind so noch nur schon mehr heute spiel gut ja nein beim zum vom als oder man mir mich dich',
+    pt: 'o a os as de do da dos das que e é um uma por para com não nao meu minha meus se em no na nos nas como mas mais muito muita obrigado obrigada oi olá me te você voce vocês vcs vc eu já ja sim está estou foi tem tenho isso esse essa este esta aqui agora ainda também quando porque quero pode posso todo todos bem bom boa hoje dia dias jogo chefe passos ao pelo pela até só galera alguém',
   };
   Object.keys(_BOARD_LANG_WORDS).forEach(function (k) { _BOARD_LANG_WORDS[k] = new Set(_BOARD_LANG_WORDS[k].split(' ')); });
   function _boardMyLang() { try { return (window.AWLang && AWLang.lang) || 'en'; } catch (_) { return 'en'; } }
@@ -67691,7 +67692,7 @@
     if (mine === 'ja') return true;
     const words = s.normalize('NFC').replace(/['’]/g, '').match(/\p{L}+/gu) || [];
     const score = {}; Object.keys(_BOARD_LANG_WORDS).forEach(function (k) { score[k] = words.filter(function (w) { return _BOARD_LANG_WORDS[k].has(w); }).length; });
-    if (/[¿¡ñ]/.test(s)) score.es += 2; if (/ß/.test(s)) score.de += 2;
+    if (/[¿¡ñ]/.test(s)) score.es += 2; if (/ß/.test(s)) score.de += 2; if (/[ãõ]/.test(s)) score.pt += 2;
     const best = Math.max.apply(null, Object.keys(score).map(function (k) { return score[k]; }));
     return best > 0 ? score[mine] < best : words.length >= 5;   // five words and none we know: another language
   }

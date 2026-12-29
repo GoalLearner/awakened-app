@@ -1,0 +1,640 @@
+3200|Sorteio da raid · equipes de seis
+3201|{0} passos
+3202|{0} lances
+3203|{0} de sono
+3204|· {0} dias
+3205|Remover {0}
+3206|Disponível com: {0}
+3207|{0}Nenhum parceiro consegue fazer isto agora
+3208|As caçadas voltam para o Auto.
+3209|Alvos
+3210|Desligado
+3211|Primeiro chefes novos, depois os drops que faltam.{0}
+3212|Seus {0} alvo{1} foram mantidos.
+3213|{0} de {1}
+3214|{0}Adicionar um alvo
+3215|Desligado: sem caçadas diárias juntos
+3216|Desligado do outro lado
+3217|Não andou nesta semana
+3218|Caçadas diárias com {0}
+3219|Nenhuma caçada automática amanhã.
+3220|Amanhã · {0} caçada{1}
+3221|Buscar qualquer drop que me falta
+3222|Buscando qualquer drop que falta
+3223|Caçar de novo
+3224|Caçando de novo
+3225|Mítico
+3226|Ultrarraro
+3227|· Obtido
+3228|{0}Buscando
+3229|Rank {0} · {1}{2}
+3230|· Todos os drops obtidos
+3231|Precisa de sono registrado no Apple Saúde
+3232|Nenhum parceiro atual consegue fazer isto ainda
+3233|Adicionar um alvo
+3234|Chefes em dupla
+3235|Chefes em trio
+3236|Até {0}
+3237|Parceiros
+3238|Mais caçadores
+3239|Caçadas de amanhã
+3240|As mudanças começam à meia-noite PST.
+3241|Adicione um amigo e vocês caçam juntos todo dia.
+3242|Carregando seus parceiros…
+3243|Parear com caçadores novos
+3244|Entrar no sorteio da raid
+3245|O Deus Sorridente · equipes de seis
+3246|Três alvos definidos
+3247|Escolha um para trocar por
+3248|Manter meus alvos
+3249|Trocar
+3250|Parar
+3251|A partir da meia-noite PST
+3252|{0} de {1} alvos definidos.
+3253|{0}Trocar um alvo por: {1}
+3254|{0}Buscar: {1}
+3255|Obtido.
+3256|Cai de
+3257|no co-op
+3258|{0}Seu alvo
+3259|{0} precisa deste drop
+3260|Seu parceiro
+3261|{0}{1} XP para ✦{2}{3}
+3262|✦ Prestígio {0} ·
+3263|Caçador Aprendiz
+3264|Caçador de Elite
+3265|O Despertado
+3266|Sua Classe
+3267|Andarilho
+3268|Lua de Sangue
+3269|Tempestade
+3270|Tecelã do Gelo
+3271|Soberano da Poeira Estelar
+3272|Veste o céu noturno como um manto.
+3273|Portadora da Aurora
+3274|A primeira luz, com um corpo.
+3275|Protocolo Nulo
+3276|Um caçador que o sistema não conseguiu renderizar.
+3277|Protocolo Nulo II
+3278|Uma falha que o sistema não conseguiu conter.
+3279|Forjado em Brasa
+3280|Forjado no coração da montanha, nunca esfriou.
+3281|O Tocado pelo Vazio
+3282|Alguma coisa estendeu a mão de volta.
+3283|O Oráculo Verdejante
+3284|A floresta a usa como coroa.
+3285|O Nascido das Sombras
+3286|O exército dele é cada chefe que já venceu.
+3287|A Vanguarda
+3288|Primeira a entrar no portal, última a sair.
+3289|A Ascendente
+3290|Metade do caminho, e os degraus ainda sobem ao encontro dela.
+3291|Andarilho da Passada
+3292|A estrada acaba antes dele.
+3293|A Terceira Lâmina
+3294|Dois amigos ao lado, uma terceira lâmina sempre girando.
+3295|Quebra-Portais
+3296|O Portal do Mundo lembra quem o golpeou mais forte.
+3297|Imperatriz das Sombras
+3298|Erebus manteve o nome dela fora de todas as canções.
+3299|Capitão Afogado
+3300|Ele afundou com o navio, depois voltou andando para casa.
+3301|Bruxa dos Corvos
+3302|Os pássaros contam a ela quem cai a seguir.
+3303|Sangue de Dragão
+3304|As escamas cresceram em algum ponto depois do andar 90.
+3305|Ronin da Lanterna
+3306|Meio milhão de passos, e a lanterna nunca se apagou.
+3307|Monge da Fênix
+3308|Queimou cinquenta vezes. Levantou cinquenta e uma.
+3309|Juíza das Estrelas
+3310|Ela pesa o dia enquanto você dorme.
+3311|A Rainha Violeta
+3312|Coroada de espinhos, envolta em fogo violeta.
+3313|Casaco vermelho, cachecol quente e nenhum plano de parar de andar.
+3314|A primeira neve, e uma lâmina ao lado dela.
+3315|{0} está em uso. Mude quando quiser no seu guarda-roupa.
+3316|Falando com a App Store…
+3317|Liberando sua skin…
+3318|Compra recebida. Se a skin não aparecer, toque em Restaurar Compras nos Ajustes.
+3319|A App Store está demorando demais. Verifique sua conexão e tente de novo.
+3320|A compra falhou. Tente de novo.
+3321|Bem-vindo ao Clube dos 100 Mil Passos.
+3322|Semana de {0} {1}, {2}
+3323|Treinando
+3324|Treinando {0}
+3325|Treinar {0}
+3326|Detalhes da classe
+3327|Abrir seu Exército das Sombras
+3328|RANK {0}{1}
+3329|{0}COMPARTILHAR CARTÃO
+3330|Membro {0} do Clube dos 100 Mil Passos. Toque para detalhes.
+3331|CLUBE
+3332|Editar nome
+3333|Classe mudando
+3334|Avatar de {0} — toque para mudar o visual
+3335|Sequência de Dias
+3336|Dias Ativos
+3337|Melhor sequência: {0} dias — toque para ver todas
+3338|Melhor Sequência ›
+3339|Esse nome de caçador já tem dono.
+3340|Gráfico de radar dos atributos
+3341|+{0} XP{1}
+3342|Editar
+3343|Apple Saúde
+3344|Semana {0}
+3345|CHAMA DO PACTO
+3346|GUARDA-ROUPA
+3347|CAÇADOR DO STATUS
+3348|BARRA DE XP
+3349|TOQUE PARA CONTINUAR
+3350|Atributo Subiu de Nível
+3351|Chegou a {0}
+3352|✦ SISTEMA
+3353|SEQUÊNCIA DE {0} DIAS
+3354|PALAVRAS PARA A VIDA
+3355|Escolha uma frase
+3356|{0} Frases
+3357|Sem frase
+3358|Ver todas as frases
+3359|{0} de XP total
+3360|RANK MÁXIMO alcançado 👑
+3361|{0} XP até o rank {1}
+3362|{0} XP até {1}
+3363|Últimos 7 dias:
+3364|· ~{0}/dia
+3365|Neste ritmo: {0}
+3366|sobe de rank amanhã!
+3367|Você é o melhor dos melhores.
+3368|Vença um chefe para definir seu ritmo.
+3369|ACESO
+3370|TEMPERADO
+3371|ASCENDENTE
+3372|SELO DE MAESTRIA · ETERNO
+3373|SELO DE MAESTRIA
+3374|⚡+{0} XP{1}
+3375|RANK MUNDIAL
+3376|PASSOS
+3377|Conectar o Saúde
+3378|Só no iPhone
+3379|Abrir o placar de Passos
+3380|Expandir cabeçalho
+3381|Recolher cabeçalho
+3382|SLOT {0}{1}
+3383|{0} — {1}, {2} de poder
+3384|{0} — vazio, toque para equipar
+3385|/ {0} equipadas
+3386|A coroa não responde a ninguém.
+3387|O sono é disciplina, não rendição.
+3388|Duas vozes, uma disciplina.
+3389|Eles seguram o muro que nunca cai.
+3390|De {0}
+3391|Não encontrado
+3392|Nenhuma peça de conjunto equipada ainda.
+3393|Qualquer
+3394|Em uso
+3395|Mostrar menos
+3396|Mostrar mais {0} relíquias
+3397|Equipe itens para ver seus bônus.
+3398|Nenhum conjunto ativo
+3399|ESCOLHER
+3400|Usando {0} · {1} POD. Toque em outra relíquia para trocar.
+3401|Escolha na sua coleção: {0}.
+3402|Nenhuma relíquia deste tipo ({0}) ainda. Derrote chefes para achar uma.
+3403|Escolha o que treinar
+3404|Entre no Portal de rank E
+3405|Vença uma batalha da Ascensão
+3406|Adicione um amigo
+3407|Comece uma caçada co-op
+3408|Marco liberado. Está no seu Registro.
+3409|Seu Registro está aberto.
+3410|Hoje, Tarefas ou o Registro
+3411|CAÇADAS
+3412|TAREFAS
+3413|REGISTRO {0}
+3414|Planeje a semana
+3415|Seu registro abre depois de {0} dias ativos.
+3416|· {0} DE {1}
+3417|· QUALQUER DIA
+3418|Semana perfeita · {0}, {1} de {2}.
+3419|DOMINGO
+3420|SEGUNDA
+3421|TERÇA
+3422|QUARTA
+3423|QUINTA
+3424|SEXTA
+3425|SÁBADO
+3426|SEM DIA
+3427|TODA SEMANA
+3428|A CADA {0}
+3429|TODO MÊS
+3430|Adicionar uma tarefa
+3431|Hora do lembrete
+3432|Repetir
+3433|Prioridade
+3434|Nota
+3435|Leite, ovos, pão…
+3436|Outra hora
+3437|Escolha uma hora
+3438|Menos dias
+3439|Mais dias
+3440|ADICIONAR
+3441|LEMBRAR
+3442|REPETIR
+3443|PRIORIDADE
+3444|NOTA
+3445|NÃO
+3446|DEPOIS DE FEITA
+3447|3 DIAS DEPOIS
+3448|AMANHÃ
+3449|PRÓXIMA SEMANA {0}
+3450|{0} NESTA SEMANA
+3451|DIA DEPOIS
+3452|DIAS DEPOIS
+3453|{0} DIAS
+3454|ATRASADA
+3455|Apagar
+3456|Arraste para outro dia
+3457|Editar {0}
+3458|{0}APAGAR
+3459|Mover para {0}
+3460|Desfazer
+3461|Concluir
+3462|· LIVRE
+3463|· RESTAM {0}
+3464|Nada pendente.
+3465|PRÓXIMA SEMANA
+3466|DEPOIS
+3467|SEM DATA
+3468|SEMANA {0} · {1}
+3469|Adicionada para {0}
+3470|Planejada para {0}
+3471|ADICIONAR NOTA
+3472|Adicionada · sem dia ainda
+3473|Repete · próxima em {0}
+3474|Apagada
+3475|Movida para {0}
+3476|Editar tarefa
+3477|Tarefa
+3478|Algo para lembrar?
+3479|Notas
+3480|SALVAR
+3481|TAREFA
+3482|SEM DIA AINDA
+3483|3 DIAS DEPOIS DE FEITA
+3484|NOTAS
+3485|APAGAR TAREFA
+3486|SEM {0}
+3487|DIA DEPOIS DE FEITA
+3488|DIAS DEPOIS DE FEITA
+3489|Primeira caçada grátis
+3490|FEITO
+3491|RECEBER +{0}
+3492|Mostrar Primeiros Passos
+3493|PRIMEIROS PASSOS
+3494|Fechar Primeiros Passos
+3495|+{0} almas — {1}
+3496|Esta é a aba Co-op. Suas caçadas diárias ficam na aba Caçadas.
+3497|Os Portais são chefes solo, do rank E ao S. Os Pactos, embaixo, são caçadas com amigos.
+3498|Um chefe é uma meta real — passos, treinos, sono — dentro de um prazo. Cumpra e o chefe cai.
+3499|Toque em qualquer portal para ler exatamente o que ele pede.
+3500|Começar uma caçada custa almas. Vença e elas voltam, com uma relíquia. Se o tempo acabar, você só perde a taxa.
+3501|Escolha um portal do seu rank e comece.
+3502|Esta é a aba Itens. As relíquias que você ganha dos chefes chegam aqui.
+3503|Abra o Arquivo para vê-las. Equipe uma relíquia e os atributos dela fortalecem você nas batalhas.
+3504|O Mercado vende, por almas, relíquias que você ainda não ganhou.
+3505|Equipe o que ganhar. Uma relíquia guardada não faz nada.
+3506|Agora vá.
+3507|Que bom ter você de volta, caçador. Nada se perdeu.
+3508|Vou mostrar o que é novo conforme você avança.
+3509|Primeiro limiar cruzado. Estas almas abrem o portal D — vá caçar.
+3510|O caçador casual ficou para trás. Enfrente o chefe do seu rank.
+3511|Poucos que começaram com você ainda estão de pé. A caçada se aprofunda.
+3512|Poucos chegam aqui. Menos ainda continuam. A próxima caçada espera.
+3513|Você está onde a maioria nunca vai estar. Enfrente o chefe.
+3514|Você está onde um dia estive só. Agora caçamos como iguais.
+3515|Cada chefe pede algo real: passos, lances, calorias, um treino, uma noite de sono. Chegue ao número e ele está vencido. Alguns levam um dia, outros dois ou três, outros uma semana inteira.
+3516|A aba Caçadas mostra quanto falta para cada um.
+3517|RANK · XP
+3518|Cace no seu próprio rank.
+3519|TREINO
+3520|Você escolhe o que uma vitória treina: Força, Defesa, Velocidade ou as três por igual. Todo o XP de uma vitória também vai para seus atributos, a maior parte para o escolhido. No nível 5 um atributo desperta sua classe, e o nível 20 é o máximo.
+3521|Mude em Status quando quiser.
+3522|A SEQUÊNCIA
+3523|Um dia conta quando você vence uma caçada. Uma folga por semana não a quebra. Em 30, 90 e 365 dias ela paga almas.
+3524|ATRIBUTOS · CLASSE
+3525|CHEFES · ALMAS
+3526|Um chefe é um desafio feito real — um feito no mundo, depois provado ao sistema. Almas são a moeda que ele pede para ser enfrentado. Vença dentro do prazo da caçada e elas voltam, com a relíquia que o chefe guardava. Perca o prazo e você só perde a taxa.
+3527|Leia a condição antes de enfrentar. O sistema não lê desculpas.
+3528|RELÍQUIAS · ARSENAL
+3529|O que um chefe guarda, ele entrega na derrota. As relíquias se juntam no seu arsenal, cada uma marcada pela raridade — e elas armam você: equipe suas oito, e o poder e os conjuntos delas vão com você a toda luta. Algumas podem ser compradas com almas no Mercado. As mais raras, nunca.
+3530|As relíquias mais raras nunca são vendidas. A busca é o sentido.
+3531|Cem andares separam você do topo, {0} Perca, e suba de novo na hora: a torre guarda o que você venceu, e a subida continua de onde a coragem falhou.
+3532|A torre não testa a sorte. Ela testa o que seus dias construíram.
+3533|CO-OP · OS PACTOS
+3534|Algumas feras são grandes demais para um só caçador. Chame aliados, somem passos, lances e sono verificados, e derrubem a fera dentro do prazo. Entre em uma caçada com o mesmo aliado todo dia — ganhando ou perdendo — e uma Chama do Pacto arde entre vocês.
+3535|A chama recompensa a presença. O Vínculo conta os abates.
+3536|Seja visto. A comparação nunca foi o trabalho.
+3537|A VIRADA DO DIA
+3538|Seu dia vira na sua própria meia-noite. A semana, para todo caçador do mundo, vira no domingo à meia-noite PST.
+3539|A semana do placar termina no domingo, à meia-noite do Pacífico. Use bem o último dia.
+3540|A REGRA DO SISTEMA
+3541|Faça. O sistema não acredita em mais nada.
+3542|O PRIMEIRO DESPERTADO
+3543|O Primeiro Despertado — pose {0}
+3544|CONTINUAR
+3545|ESTOU PRONTO
+3546|Três dias, e você ainda está caçando.
+3547|Continue.
+3548|Sete dias. O sistema agora conta você de outro jeito.
+3549|Isto não é a chegada. É o portal.
+3550|A sequência se quebrou. A disciplina, não.
+3551|Sua primeira caçada a um chefe é grátis.
+3552|Seus passos e seu sono já contam. Eu levo você até o portal.
+3553|LEVE-ME AO PORTAL
+3554|VOLTAR
+3555|DESPERTANDO
+3556|PROVADO
+3557|ELITE
+3558|MONARCA
+3559|AWAKENED · RELATÓRIO DO CAÇADOR
+3560|RANK {0}
+3561|DIV {0}
+3562|{0}× CAMPEÃO
+3563|TRANSFORME SEUS PASSOS EM UM RPG
+3564|Andar {0} da Ascensão
+3565|Sou {1} de rank {0} no Awakened{2}. {3}{4}{5}
+3566|Me adicione: {0}.
+3567|Link copiado
+3568|Este aparelho não permite compartilhar
+3569|A ASCENSÃO · O TOPO
+3570|ALÉM DO TOPO · ANDAR {0}
+3571|A ASCENSÃO · ANDAR {0}
+3572|Andar {0} — o Primeiro Despertado, superado
+3573|Andar 102 — o Rei Dragão Negro, as três cabeças
+3574|Andar {0} — dois chefes de uma vez, ambos vencidos
+3575|Andar {0} vencido, a subida continua
+3576|O Chefe
+3577|RANK {0} · {1}
+3578|CAÇADA CO-OP
+3579|CAÇADA NA MASMORRA
+3580|ABATE Nº {0}
+3581|AWAKENED · TRANSFORME SEUS PASSOS EM UM RPG
+3582|Acabei de vencer {0} no andar {1} do Awakened.
+3583|Acabei de vencer o andar {0} do Awakened, dois chefes de uma vez.
+3584|O jogo inteiro funciona com passos, escadas e sono de verdade.
+3585|Cheguei ao andar {0} do Awakened e venci o Primeiro Despertado. {1}
+3586|Acabei de vencer o andar {0} da Ascensão no Awakened — movido por movimento de verdade. {1}
+3587|Acabei de vencer {0} no Awakened — aqui os chefes só caem com metas reais de treino e passos.{1}
+3588|Copiado — cole para compartilhar
+3589|SEQUÊNCIA DE CAMINHADA
+3590|SEQUÊNCIA DE SONO
+3591|MÉDIA DIÁRIA
+3592|MÉDIA POR NOITE
+3593|RPG DE CAMINHADA
+3594|Copiado. Cole para compartilhar
+3595|Compartilhar
+3596|Superou {0}{1}{2}
+3597|· +{0} ELO
+3598|DUELO RANQUEADO · {0}
+3599|Voltar ao índice do manual
+3600|Fechar o Manual de Campo
+3601|ÍNDICE
+3602|O MANUAL DE CAMPO
+3603|O sistema, em palavras simples.
+3604|“Não guardo segredos aqui.
+3605|O sistema tem regras.
+3606|Só as li por mais tempo que você.”
+3607|Um registro do primeiro que terminou.
+3608|ABRIR O MANUAL
+3609|Ler a seção {0}{1}: {2}
+3610|O Manual
+3611|Sete sistemas. Leia em qualquer ordem.
+3612|Seção anterior
+3613|Próxima seção
+3614|VOLTAR
+3615|Os lembretes estão desligados. Ligue em Ajustes do iOS → Awakened para recebê-los.
+3616|Informações de depuração — segure dentro para Selecionar Tudo e depois Copiar
+3617|Selecionar Tudo
+3618|Não foi possível gerar as informações.
+3619|Informações copiadas — cole no chat.
+3620|Diagnóstico liberado.
+3621|Copiar informações de depuração
+3622|Diagnóstico só deste aparelho. Cole no chat para ajudar a corrigir.
+3623|Salvar
+3624|+{0} almas · Recompensa de marco
+3625|Dia {0} seguido 🔥
+3626|Portais Co-op
+3627|Dez chefes, enfrentados com um amigo. Selados por enquanto.
+3628|Alcance o rank {0} para quebrar isto.
+3629|Rank máximo alcançado — nada mais a superar.
+3630|Supere: {0}
+3631|· definido em {0}
+3632|Definido em {0}
+3633|Ainda não definido
+3634|Anterior: {0}
+3635|Seu primeiro recorde. Defina a marca.
+3636|RANK {0}
+3637|Só no iOS
+3638|Estes números vêm do Apple Saúde no app para iOS. Os cartões abaixo mostram seus valores atuais (zero na web).
+3639|Apple Saúde não conectado
+3640|Dê permissão ao Saúde para registrar estes números. Abra a aba Caçadas ou ligue em Ajustes do iOS → Privacidade → Saúde → Awakened.
+3641|passos nesta semana
+3642|Melhor semana:
+3643|Melhor semana: — (comece a andar para subir no placar)
+3644|sequência de sono · 7+ h
+3645|sequência de treino · 30+ min
+3646|Mais classificações · Lances subidos ›
+3647|Enviar Pedido
+3648|Convidar um caçador
+3649|Carregando amigos…
+3650|O que aconteceu: - Caçador: {0} App: {1} iOS: {2}
+3651|Awakened: um problema
+3652|NOVIDADE
+3653|RECENTES
+3654|SEM RESPOSTA
+3655|Assédio
+3656|Spam
+3657|Ofensivo
+3658|Outra coisa
+3659|Entre com a Apple primeiro.
+3660|Vá um pouco mais devagar.
+3661|Só moderadores.
+3662|Só o dono pode fazer isso.
+3663|Moderadores não podem ser silenciados.
+3664|Seu rank é baixo demais para isso.
+3665|Não foi possível alcançar o Salão.
+3666|Isso não foi enviado.
+3667|Desenvolvedor
+3668|Moderador
+3669|Fundador
+3670|Nenhuma resposta ainda
+3671|respondeu · {0}
+3672|Votar a favor
+3673|Visto por {0} caçadores
+3674|{0} VIRAM
+3675|RESOLVIDO
+3676|FIXADO
+3677|OCULTO
+3678|NOVIDADES
+3679|IDEIAS
+3680|Nova novidade
+3681|Ordenar tópicos
+3682|Nada aqui ainda.
+3683|Nenhum tópico ainda.
+3684|VER TUDO ›
+3685|Silenciado até {0}.
+3686|{0}Tópicos no rank {1}
+3687|Respostas no rank {0} ·
+3688|Entre com a Apple para ler o mural.
+3689|Não foi possível carregar o mural: {0}
+3690|CARREGAR TÓPICOS ANTIGOS
+3691|Mural da Comunidade
+3692|+ NOVO
+3693|Não foi possível carregar mais.
+3694|Caçadores simulados não podem votar.
+3695|Regras da comunidade
+3696|Aceite antes do seu primeiro post.
+3697|Respeite as pessoas.
+3698|Sem assédio, ódio, ameaças ou insultos, contra ninguém.
+3699|Sem informações pessoais.
+3700|Nada censurável.
+3701|Tolerância zero com conteúdo abusivo, sexual ou ilegal. Os posts são filtrados, e os moderadores removem o que escapa.
+3702|Conquiste sua voz.
+3703|Sem spam.
+3704|Poucos tópicos por dia, uma pausa entre posts, sem links, sem repetições. Posts rejeitados contam como faltas, e faltas viram silenciamento.
+3705|Denuncie o que vir.
+3706|Todo post tem Denunciar e Bloquear. As denúncias chegam na hora aos moderadores e são revisadas em até 24 horas.
+3707|Os moderadores decidem.
+3708|Eles podem remover posts e silenciar caçadores. Quem repete perde o mural.
+3709|Dúvidas, ou uma denúncia que o app não permite expressar:
+3710|EU ACEITO
+3711|Algo que o Awakened deveria fazer
+3712|Algo quebrou
+3713|Qualquer coisa para o Salão
+3714|Esta semana no Awakened
+3715|Editando sua resposta em
+3716|Editando tópico
+3717|Respondendo a
+3718|Etiqueta do tópico
+3719|Título
+3720|Conte mais…
+3721|Participe da conversa…
+3722|RESPONDER
+3723|Escreva um pouco mais — pelo menos {0} caracteres.
+3724|E-mails não são permitidos no mural.
+3725|Links não são permitidos no mural.
+3726|Telefones não são permitidos no mural.
+3727|Próximo tópico em {0}.
+3728|Você pode responder de novo em {0}.
+3729|O limite é de {0} tópicos por dia. Próximo em {1}.
+3730|O limite é de {0} respostas por dia. Mais em {1}.
+3731|{0} respostas por hora em um tópico — deixe os outros falarem. De novo em {1}.
+3732|Vá mais devagar.
+3733|ESPERA
+3734|Você já postou isto.
+3735|Você está silenciado até {0}.
+3736|{0}Rank {1}. Você é {2} — continue caçando.
+3737|Abrir um tópico exige
+3738|Responder exige
+3739|Novo tópico
+3740|Editar resposta
+3741|Editar tópico
+3742|Responder
+3743|Dê um título ao tópico.
+3744|Escreva algo primeiro.
+3745|Você está silenciado agora. Ainda pode ler o mural.
+3746|Isso contém linguagem que o mural não permite.
+3747|O mural não permite isso.
+3748|Este tópico está trancado.
+3749|Mais devagar — alguns posts por minuto já bastam.
+3750|Essa resposta sumiu. Poste a sua no tópico.
+3751|Esse post não é seu para mudar.
+3752|Resposta atualizada · marcada como EDITADA.
+3753|Tópico atualizado · marcado como EDITADO.
+3754|Postado.
+3755|AUTOR
+3756|Opções do post
+3757|· EDITADO
+3758|✎ Editar
+3759|🗑 Apagar
+3760|⧉ Copiar texto
+3761|◌ Bloquear {0}
+3762|⚑ Denunciar
+3763|Mostrar
+3764|Ocultar
+3765|Desafixar
+3766|Fixar
+3767|Destrancar
+3768|Trancar
+3769|Reabrir
+3770|Resolver
+3771|Remover 24h
+3772|Silenciar 1d
+3773|Silenciar 7d
+3774|Silenciar 30d
+3775|MOD
+3776|{0}RESPONDER
+3777|COMPARTILHAR
+3778|OCULTO · só moderadores
+3779|RESPOSTAS
+3780|Votar na resposta
+3781|· VISTO POR {0}
+3782|NENHUMA RESPOSTA AINDA
+3783|Ordenar respostas
+3784|MAIS NOVAS
+3785|MAIS ANTIGAS
+3786|CARREGAR MAIS RESPOSTAS
+3787|RESPONDER EXIGE RANK {0} · VOCÊ É {1}
+3788|Tópico
+3789|Seguir este tópico
+3790|Este tópico não existe mais.
+3791|Seguindo · você será avisado de novas respostas.
+3792|Deixou de seguir.
+3793|Copiado.
+3794|Não foi possível copiar.
+3795|{0} {1} No Mural da Comunidade do Awakened.
+3796|Um tópico
+3797|Tópico copiado.
+3798|Denunciado. Oculto até a revisão.
+3799|Você já denunciou isto.
+3800|Denunciado. Os moderadores vão revisar.
+3801|{0} foi bloqueado. Vocês não vão se ver no mural.
+3802|Removido.
+3803|Tópico oculto para os caçadores.
+3804|Tópico visível de novo.
+3805|Tópico trancado. Sem mais respostas.
+3806|Tópico destrancado.
+3807|Marcado como resolvido. Agora está em RESOLVIDO.
+3808|Reaberto.
+3809|{0} tópicos e {1} respostas de {2} removidos.
+3810|Fixado no topo do Salão.
+3811|Desafixado.
+3812|{0} silenciado até {1}.
+3813|Entre para gerenciar caçadores bloqueados.
+3814|Nenhum caçador bloqueado.
+3815|Bloqueados no Mural da Comunidade
+3816|Desbloquear
+3817|Desbloqueado.
+3818|Aparelho · versão do app O que aconteceu Passos para repetir
+3819|O que mudou nesta semana, em palavras simples…
+3820|Semana de {0}
+3821|Toque de novo para apagar
+3822|Toque de novo para bloquear
+3823|Toque de novo
+3824|Não foi possível alcançar o servidor.
+3825|Entre com a Apple para adicionar amigos.
+3826|Não foi possível carregar amigos: {0}
+3827|Pedidos recebidos
+3828|Aceitar
+3829|Enviados
+3830|Pendente
+3831|Nenhum caçador adicionado ainda.
+3832|Adicione um caçador pelo nome — ou convide alguém para se juntar a você.
+3833|Venha caçar comigo no Awakened, caçador. Me adicione pelo nome: {0}. {1}
+3834|Seus passos, escadas, treinos e sono vencem os chefes.
+3835|Venha caçar comigo no Awakened. Seus passos, escadas, treinos e sono vencem os chefes.
+3836|Convite copiado — cole para enviar
+3837|Remover este amigo?
+3838|A ação falhou.
+3839|Amigo adicionado.

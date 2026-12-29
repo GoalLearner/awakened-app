@@ -20,6 +20,8 @@ export const NAMES_LONG: ReadonlyArray<string> = [
   'derfuehrer', 'derfuhrer', 'meinfuehrer', 'meinfuhrer', 'arbeitmachtfrei', 'blutundehre', 'auschwitz', 'holocaust', 'endloesung', 'homosex',
   // Japanese in Latin letters
   'chinpo', 'chimpo', 'ochinchin', 'yariman', 'yarichin', 'paizuri', 'oppai', 'kintama', 'kusogaki', 'kusoyaro', 'kichigai', 'shinajin', 'burakumin', 'sekkusu', 'sekusu', 'lolicon', 'lolikon', 'rorikon', 'shotacon', 'shotakon', 'ferachio', 'reipu', 'shinekasu',
+  // Portuguese
+  'caralho', 'karalho', 'buceta', 'boceta', 'piroca', 'punheta', 'arrombad', 'cuzao', 'cuzinho', 'vaisefud', 'vaisefod', 'tomanocu', 'tomarnocu', 'filhadaput', 'filhodaput', 'filhodeput', 'putaquepariu', 'xoxota', 'xereca', 'viadinho', 'viadao', 'boiola', 'baitola', 'estuprador', 'estupro', 'pedofil', 'siririca', 'boqueteira', 'fodase', 'vagabunda',
   // Korean in Latin letters
   'ssibal', 'sshibal', 'sibalnom', 'shibalnom', 'sibalnyeon', 'shibalnyeon', 'sibalnyon', 'shibalnyon', 'sibalsaekki', 'shibalsaekki', 'gaesaekki', 'gaesaeki', 'gaeseki', 'gaesekki', 'gaesaki', 'jotgat', 'jjokbari', 'jjangkkae', 'kkamdungi', 'changnyeo', 'ssangnyeon', 'neugeumma', 'nigeumma', 'nimireol',
 ];
@@ -28,6 +30,7 @@ export const NAMES_SHORT: ReadonlyArray<string> = [
   'pute', 'putes', 'fdp', 'ntm', 'niquer', 'batard', 'batards', 'salop', 'pede', 'pedes', 'negre', 'negres', 'bicot', 'bicots', 'youpin', 'youpins', 'gouine', 'gouines', 'nichon', 'nichons', 'bamboula', 'juif', 'juifs', 'juive', 'feuj', 'violer',
   'arsch', 'hure', 'huren', 'huso', 'fotz', 'wichs', 'wichse', 'wixer', 'fick', 'fickt', 'ficken', 'ficker', 'ficke', 'nutte', 'nutten', 'schwanz', 'spast', 'spasti', 'spasten', 'neger', 'negern', 'negerin', 'kanake', 'kanaken', 'kanacke', 'kanacken', 'polacke', 'itaker', 'bumsen', 'behindert', 'behinderter', 'saujude',
   'manko', 'omanko', 'kuso', 'chinchin', 'onani', 'gaiji',
+  'porra', 'bosta', 'foder', 'fodido', 'fodida', 'fudido', 'viado', 'viados', 'pqp', 'vsf', 'vtnc', 'corno', 'cornos', 'cuzudo', 'tesao', 'traveco', 'sapatao',
   'sibal', 'shibal', 'byungsin', 'byungshin', 'byeongsin', 'byeongshin', 'jiral', 'jaji',
 ];
 /** Real names, places and everyday words the lists (English ones too) would refuse. */

@@ -1,0 +1,640 @@
+4480|ALCANCE O RANK {0} PARA CHAMAR
+4481|Esta caçada exige rank {0} para chamar. Continue subindo.
+4482|FALTAM {0} ALMAS
+4483|RECRUTE SEU GRUPO
+4484|RECRUTE DOIS CAÇADORES
+4485|RECRUTE UM CAÇADOR
+4486|BUSCAR UM GRUPO
+4487|Sem grupo completo? Entre na fila e junte-se a outros caçadores que procuram.
+4488|{0} cada · {1}h · {2}
+4489|passos + {0} lances · somados · {1}h · {2}
+4490|passos + {0} de sono · somados · {1}h · {2}
+4491|{0} somados · {1}h · {2}
+4492|{0} está no grupo
+4493|Esperando {0} aceitar
+4494|Você está no grupo
+4495|Buscando mais {0} caçador{1}…
+4496|CANCELAR CHAMADO
+4497|COMEÇAR COM {0}
+4498|SAIR DO GRUPO
+4499|Esperando a resposta dos seus aliados{0} — a busca começa a preencher quando todos responderem.
+4500|A busca está preenchendo seu grupo. A caçada começa às {0}{1}
+4501|— ou quando você iniciar.
+4502|O grupo está cheio — a caçada começa assim que todos responderem.
+4503|GRUPO {0}/{1}
+4504|{0} respondeu
+4505|Você atendeu ao chamado
+4506|A caçada de {0} horas começa assim que o grupo completo entrar.
+4507|A caçada de {0} horas começa assim que {1} entrar.
+4508|Chamado de caçada co-op de {0}: {1}, rank {2}.
+4509|{0} chama você
+4510|Aliado da Guilda
+4511|Fique ao meu lado contra
+4512|O Pacto
+4513|h assim que o grupo todo responder
+4514|h a partir da sua entrada
+4515|Faltam {0} almas para responder — a taxa de entrada é {1}.
+4516|A caçada de {0} horas começa quando o grupo completo responder.
+4517|A caçada de {0} horas começa no instante em que você aceitar.
+4518|Taxa de entrada: {0} almas.
+4519|Entrar na Caçada
+4520|Venham comigo
+4521|Avancem
+4522|Acabem com ele
+4523|Atualize seu app
+4524|Bom jogo
+4525|Boa sorte
+4526|{0} caçando com você
+4527|Seu grupo
+4528|golpeou por
+4529|RAID · RANK {0}
+4530|CAÇADA CO-OP · PORTAL DE RANK {0}
+4531|Nada guardado ainda
+4532|Está Quebrando — Acabem com Ele
+4533|Ele Vacila
+4534|Caçando
+4535|/ {0} lances somados{1}
+4536|✓ COMPLETO
+4537|/ {0} de sono somado{1}
+4538|Sequência do pacto
+4539|Caçando agora
+4540|{0}% · máx
+4541|{0} de sono
+4542|Cada caçador conta até
+4543|{0} guardados
+4544|Seus {0} sincronizam sozinhos enquanto isto está aberto. Toque em GOLPEAR para lançar você mesmo os {1} que guardou contra a fera.
+4545|✦ Convocar
+4546|Atualizar app
+4547|SAIR DA CAÇADA
+4548|O pacto de {0} espera por você. Responda em Os Pactos.
+4549|Esperando {0} aceitar.
+4550|Você já tem esta caçada com {0}.
+4551|Nenhum caçador ainda. Adicione um amigo na aba Amigos primeiro.
+4552|Membro
+4553|Só para membros
+4554|Precisa de {0}
+4555|Cada caçador que você escolher recebe um chamado próprio. Todos que responderem começam uma caçada com você.
+4556|Escolha pelo menos {0} para chamar.
+4557|Um grupo completo de {0}{1} é bem mais seguro — {2} vaga{3} em aberto.
+4558|CHAMAR {0} CAÇADORES
+4559|CHAMAR PARA A CAÇADA
+4560|CHAMAR O GRUPO
+4561|CHAMAR E PREENCHER O RESTO
+4562|Seus {0}{1} começam o grupo — a busca preenche a{3} outra{3} {2}.
+4563|Raid só para membros — só membros do Awakened podem responder a este chamado. Os caçadores apagados ainda não são membros e precisam assinar para entrar.
+4564|VOLTAR
+4565|Esperando {0}
+4566|o próximo termina em {0}
+4567|Nenhum pacto ativo
+4568|Entrando…
+4569|Entrando {0}{1}/{2}…
+4570|Caçada aceita — a matilha é sua.
+4571|{0} caçadas aceitas — as matilhas são suas.
+4572|{0} aceitas — faltam almas para as outras.
+4573|{0} de {1} aceitas{2}{3}
+4574|— rápido demais para as outras, tente de novo em instantes.
+4575|Não foi possível entrar nessas caçadas. Tente de novo.
+4576|Seu aliado
+4577|{0} chama você para uma caçada co-op contra {1}. Toque para responder.
+4578|Dispensar
+4579|Chamado Co-op
+4580|chama você para a caçada
+4581|Aceitar todas ({0})
+4582|Responder
+4583|Aceitando…
+4584|Aceitando {0}{1}/{2}…
+4585|{0} de {1} aceitas{2} — não foi possível alcançar as outras.
+4586|Não foi possível aceitar agora. Tente de novo na aba Amigos.
+4587|{0} quer entrar na sua guilda. Toque para ver o pedido.
+4588|Pedido de Guilda
+4589|Aceite para caçar juntos
+4590|+ {0} mais
+4591|querem entrar
+4592|Encerrada
+4593|RAID AUTOMÁTICA
+4594|AUTO · {0} DIAS
+4595|{0} e mais {1}
+4596|Chefe Co-op
+4597|Lances Somados
+4598|Sono Somado
+4599|{0}, caçada co-op ativa contra {1}. Toque para abrir.
+4600|{0}{1}{2} · prazo de {3}h
+4601|Aceitar Pacto
+4602|Esperando
+4603|aceitar
+4604|Pacto Enviado
+4605|Pacto enviado, esperando {0} aceitar.
+4606|Ativo
+4607|{0} ativos
+4608|{0} pendentes
+4609|Respondendo…
+4610|Respondendo {0}{1}/{2}…
+4611|Rápido demais. Tente de novo em instantes.
+4612|Almas insuficientes. A taxa de entrada desta caçada é {0}.
+4613|Você já tem esta caçada com um desses caçadores.
+4614|Você já está em uma raid. Uma raid por vez.
+4615|Você já aceitou. Esperando o resto do grupo.
+4616|Esse pacto acabou.
+4617|Sem conexão. Tente de novo.
+4618|Não foi possível entrar nessa caçada. Tente de novo.
+4619|Nenhuma caçada ainda
+4620|vencidas
+4621|{0} perdidas
+4622|O MVP é quem mais
+4623|contribui na caçada
+4624|Vença como MVP e cada caçador que você carregou vale
+4625|+1% de almas
+4626|+1% de sorte em relíquias
+4627|— carregue os quatro em uma raid de 5 e ganhe
+4628|Não foi possível carregar
+4629|Não foi possível alcançar o quadro de caçadas. Verifique sua conexão — tentando de novo…
+4630|Tentar agora
+4631|{0}–{1} caçadores
+4632|{0} · prazo de {1}
+4633|{0} — abrir a raid
+4634|A corte está vazia. Novas raids estão sendo preparadas.
+4635|MASMORRA DE RANK E
+4636|MASMORRA DE RANK D
+4637|MASMORRA DE RANK C
+4638|MASMORRA DE RANK B
+4639|MASMORRA DE RANK A
+4640|MASMORRA DE RANK S
+4641|PORTAL DE NATAL
+4642|Abre nas festas
+4643|Portal de Natal — abre durante eventos sazonais
+4644|Entrar na raid — O Deus Sorridente
+4645|Em breve
+4646|Raid do Deus Sorridente — em breve
+4647|Raid só para membros — toque para ser Premium
+4648|Entrar na masmorra de rank {0} — todos os chefes vencidos por hoje
+4649|Entrar na masmorra de rank {0}
+4650|Masmorra de rank {0}, trancada. Alcance o rank {1} para liberar.
+4651|Ir até {0} no portal de rank {1}
+4652|Portal de rank {0} — Trancado
+4653|Alcance o rank {0} para abrir.
+4654|Alcance o rank {0} para liberar
+4655|Este portal só abre em eventos sazonais — volte perto das festas.
+4656|O Portal de Natal só abre em eventos sazonais — volte perto das festas.
+4657|Algo se mexe atrás do selo — esta raid chega em breve.
+4658|O Deus Sorridente se mexe atrás do selo — esta raid chega em breve.
+4659|“{0}” se selou sozinho — verificado pelo Apple Saúde.
+4660|Sem tocar em nada. Você fez no mundo real, e o sistema respondeu.
+4661|Seja Premium — mantenha o Awakened para sempre
+4662|Dia {0} {1}
+4663|ganhos hoje
+4664|RESTAM HOJE
+4665|Atributo subiu de nível
+4666|BÔNUS +{0} XP
+4667|Ver o histórico de {0}
+4668|{0} · +{1} XP
+4669|Versão {0}
+4670|Semana passada
+4671|Primeira da manhã
+4672|Primeira do dia
+4673|Pareado
+4674|Chamas do Pacto
+4675|acesas
+4676|Seu parceiro de caçada pareado.
+4677|Em dupla com {0}.
+4678|Andem os dois hoje e a chama se acende.
+4679|Adicione um amigo.
+4680|Ou continue caçando chefes. Caçadores ativos ganham um parceiro.
+4681|Ande hoje. Qualquer amigo que também andar reacende uma.
+4682|Sua chama está fria.
+4683|As {0} chamas estão frias.
+4684|Outras {0} chama{1} frias.
+4685|+{0} mais
+4686|Sedentário
+4687|Saudável
+4688|Mundo {0}
+4689|Passos vs o mundo
+4690|Conecte o Apple Saúde para ver onde você está.
+4691|{0} de 3 dias
+4692|Sua média aparece depois de 3 dias de passos.
+4693|por dia
+4694|alcança a média mundial.
+4695|a média mundial
+4696|A maior parte do hormônio do crescimento é liberada no sono profundo.
+4697|O sono profundo vem no começo da noite. Encurte a noite e você corta a principal janela de reparo do corpo.
+4698|Nutrientes
+4699|Ômega-3 com receita reduziu eventos cardíacos em 25% em pessoas de risco.
+4700|Em 8.179 pessoas de alto risco que tomavam estatinas, 4 g por dia de EPA purificado reduziram eventos cardíacos graves em 25%.
+4701|Caminhada
+4702|Cada 1.000 passos a mais por dia: 15% menos risco de morte.
+4703|Em um estudo com mais de 226.000 pessoas, o benefício começou por volta de 4.000 passos por dia.
+4704|Coração
+4705|Doenças do coração e AVC matam um americano a cada 34 segundos.
+4706|As doenças do coração são a principal causa de morte de homens e mulheres nos EUA.
+4707|Tabagismo
+4708|Fumantes perdem em média pelo menos 10 anos de vida.
+4709|Parar antes dos 40 evita cerca de 90% desse risco extra de morte. Parar em qualquer idade ainda ganha anos.
+4710|Vitamina D
+4711|Cerca de 4 em 10 adultos nos EUA têm pouca vitamina D.
+4712|As taxas são maiores em pessoas de pele mais escura e em quem passa pouco tempo ao ar livre.
+4713|Depois dos 30, adultos perdem de 3% a 8% do músculo por década.
+4714|Levantar peso é a forma mais direta de mantê-lo, em qualquer idade.
+4715|Mulheres
+4716|Mulheres precisam de mais que o dobro do ferro dos homens.
+4717|18 mg por dia dos 19 aos 50, contra 8 mg para homens. A gravidez sobe para 27 mg.
+4718|Noites de cinco horas reduziram a testosterona em 10–15% em uma semana.
+4719|Homens jovens dormiram 5 horas por noite durante uma semana. A testosterona diurna caiu de 10% a 15%.
+4720|4 g de ômega-3 por dia podem reduzir os triglicerídeos em 20–30%.
+4721|Essa é a dose com receita para triglicerídeos altos, e mais quando estão muito altos. Consulte um médico antes.
+4722|O benefício dos passos se estabiliza perto de 8.000–10.000.
+4723|Isso vale para adultos com menos de 60. Acima de 60, estabiliza entre 6.000 e 8.000 por dia.
+4724|Quase metade dos adultos nos EUA tem pressão alta.
+4725|Menos de 1 em 4 deles a tem controlada, e muitos não sabem que têm.
+4726|Uma noite sem dormir reduziu a formação de músculo em 18%.
+4727|Depois de uma noite sem sono, a síntese de proteína muscular caiu 18% e o cortisol subiu 21%.
+4728|Cerca de 9 em 10 americanos comem menos peixe do que o recomendado.
+4729|A recomendação é de 225 g por semana, cerca de duas porções, pelo ômega-3. Salmão, sardinha e truta são os mais ricos.
+4730|Um cigarro por dia traz cerca de metade do risco cardíaco de 20.
+4731|Homens que fumavam um por dia tinham 46% do risco extra de doença cardíaca de um maço por dia. Reduzir não é parar.
+4732|No inverno, o sol do norte quase não produz vitamina D.
+4733|Em Boston, a pele não produziu vitamina D de novembro a fevereiro. Comida ou suplemento preenche a falta.
+4734|6+ lances de escada por dia: 16–23% menos doença cardíaca.
+4735|Em 458.860 adultos, quem subia escadas todo dia teve menos doença cardíaca e AVC do que quem não subia.
+4736|Uma hora de peso por semana está ligada a uma vida mais longa.
+4737|De 30 a 60 minutos de treino de força por semana foram associados a 10–20% menos risco de morte.
+4738|Quase 1 em 3 mulheres de 15 a 49 anos tem anemia.
+4739|No mundo todo. A falta de ferro é a principal causa: cansaço, fraqueza e falta de ar.
+4740|Menos de 6 horas de sono: 4× mais chance de pegar um resfriado.
+4741|Pessoas expostas a um vírus de resfriado pegaram muito mais quando dormiam menos de 6 horas por noite.
+4742|Zinco tomado no começo do resfriado pode encurtá-lo em 2 dias.
+4743|A evidência é fraca, então os resultados variam. O zinco não evitou resfriados e pode incomodar o estômago.
+4744|Estar fora de forma foi ligado a mais risco de morte do que fumar.
+4745|Em 122.007 testes de esteira, o quarto menos em forma teve 5 vezes o risco de morte dos de elite.
+4746|Caminhadas curtas a cada 20–30 minutos baixam o açúcar no sangue.
+4747|Interromper o tempo sentado com 2 a 5 minutos de caminhada leve reduziu o açúcar e a insulina depois das refeições.
+4748|Fumar torna doença cardíaca e AVC de 2 a 4 vezes mais prováveis.
+4749|Danifica o revestimento dos vasos, faz o sangue coagular com mais facilidade e aumenta a pressão.
+4750|A pele mais escura produz menos vitamina D com o mesmo sol.
+4751|A melanina protege a pele, que precisa de mais tempo ao sol para produzir a mesma quantidade.
+4752|Duas noites curtas aumentaram o hormônio da fome em 28%.
+4753|Depois de duas noites de 4 horas, a grelina subiu 28%, a leptina caiu 18% e a fome aumentou 24%.
+4754|Cerca de 1 em 6 pessoas no mundo consome pouco zinco.
+4755|O zinco cuida da imunidade, da cicatrização, do paladar e do olfato. Ostras, carne, caranguejo e feijão são ricos nele.
+4756|Um passo acelerado: 24% menos risco de morte precoce.
+4757|Comparado a quem anda devagar, o passo médio teve 20% menos risco, e o acelerado, 24%.
+4758|Pulso em repouso acima de 90 foi associado ao triplo do risco de morte.
+4759|Homens com frequência em repouso acima de 90 tiveram 3 vezes o risco de morte dos com 50 ou menos, em 16 anos.
+4760|A força da mão é um forte indicador de longevidade.
+4761|Cada queda de 5 kg na força da mão foi associada a 16% mais risco de morte.
+4762|Mulheres podem perder até 20% da densidade óssea depois da menopausa.
+4763|A maior parte vai nos primeiros 5 a 7 anos. Levantar peso, cálcio e vitamina D diminuem a perda.
+4764|Seu cérebro limpa os resíduos principalmente enquanto você dorme.
+4765|No sono, o espaço entre as células do cérebro aumenta cerca de 60% e os resíduos saem mais rápido.
+4766|Mais zinco não é melhor: o limite para adultos é 40 mg por dia.
+4767|Em excesso por semanas, pode causar falta de cobre. Adultos precisam de 8 mg (mulheres) a 11 mg (homens).
+4768|1 a 2 anos depois de parar, o risco de infarto cai bastante.
+4769|Em 3 a 6 anos, o risco extra de doença cardíaca cai pela metade.
+4770|A vitamina D permite que o corpo absorva cálcio.
+4771|Sem o suficiente, os ossos podem amolecer. Adultos precisam de 600 UI por dia, e 800 UI depois dos 70.
+4772|Em 4.840 adultos dos EUA, 8.000 passos por dia tiveram 51% menos risco que 4.000, e 12.000, 65% menos.
+4773|Uma queda de 10 pontos na pressão reduz o risco de AVC em 27%.
+4774|Em 123 estudos e 613.815 pessoas, cada 10 mmHg a menos na pressão máxima reduziu eventos cardíacos graves em 20%.
+4775|Adultos precisam de pelo menos 7 horas de sono por noite.
+4776|Cerca de 1 em 3 adultos nos EUA dorme menos. Dormir pouco está ligado a ganho de peso, diabetes e doença cardíaca.
+4777|Muitos idosos têm pouca vitamina B12.
+4778|Dependendo da medida, de 3% a 43% dos idosos têm pouca. Absorver B12 fica mais difícil com a idade.
+4779|Levantar peso constrói osso, não só músculo.
+4780|Levantar peso pesado com supervisão aumentou a densidade óssea em mulheres com pouca massa óssea.
+4781|Mulheres acima de 50 precisam de 1.200 mg de cálcio por dia.
+4782|São 200 mg a mais que antes dos 50, para proteger o osso quando o estrogênio cai.
+4783|Comparado a nenhuma atividade. Até metade disso foi associada a 18% menos risco.
+4784|Dormir de 4 a 5 horas quadruplica o risco de acidente.
+4785|Motoristas que dormiram de 4 a 5 horas bateram mais de 4 vezes mais que os que dormiram 7 ou mais.
+4786|Cerca de metade dos americanos consumia pouco magnésio na comida.
+4787|48% em uma pesquisa nacional (2005–2006). Castanhas, sementes, feijão, verduras e grãos integrais são ricos nele.
+4788|O fumo está ligado a cerca de 80% das mortes por câncer de pulmão.
+4789|Vitamina D diária reduziu a chance de resfriados e infecções no peito.
+4790|Em 43 estudos e 48.000 pessoas, doses diárias reduziram a chance em cerca de 22%. Doses mensais grandes fizeram pouco.
+4791|Americanos comem cerca de 50% mais sal que o limite diário.
+4792|Cerca de 3.400 mg de sódio por dia contra um limite de 2.300. Mais de 70% vem de comidas embaladas e prontas.
+4793|Caminhar deixa a maioria das pessoas mais criativa.
+4794|Em testes de laboratório, 81% das pessoas tiveram ideias mais criativas andando do que sentadas.
+4795|Café 6 horas antes de dormir ainda custa sono.
+4796|Cafeína 6 horas antes de deitar reduziu o sono total em cerca de uma hora.
+4797|Fumantes precisam de 35 mg a mais de vitamina C por dia.
+4798|Fumar consome a vitamina C. Uma laranja média tem cerca de 70 mg.
+4799|Adultos devem treinar força pelo menos 2 dias por semana.
+4800|Trabalhe todos os grandes grupos musculares: pernas, quadris, costas, peito, ombros, braços e abdômen.
+4801|Ácido fólico antes da gravidez ajuda a prevenir defeitos congênitos.
+4802|O fumo passivo aumenta o risco de doença cardíaca em 25–30%.
+4803|Isso vale para não fumantes que o respiram em casa ou no trabalho. Não há nível seguro.
+4804|O limite de vitamina D para adultos é 4.000 UI por dia.
+4805|Mais que isso por muito tempo pode elevar demais o cálcio. Verifique seu nível antes de tomar doses altas.
+4806|Em mulheres, um infarto também pode trazer enjoo ou dor nas costas.
+4807|A dor no peito ainda é o sinal mais comum também nas mulheres. Falta de ar ou cansaço incomum podem vir junto.
+4808|Caminhada acelerada 3 horas por semana: 35% menos eventos cardíacos.
+4809|Em 72.488 mulheres, andar em passo acelerado 3 ou mais horas por semana teve 35% menos eventos do que raramente andar.
+4810|Seis noites curtas fizeram homens saudáveis processar o açúcar 40% mais devagar.
+4811|Depois de seis noites de 4 horas, homens jovens saudáveis processaram o açúcar como idosos com tolerância à glicose reduzida.
+4812|A vitamina B12 só vem naturalmente de alimentos de origem animal.
+4813|Veganos precisam de alimentos fortificados ou suplemento. Sem B12, podem vir anemia e danos aos nervos.
+4814|Você sabia?
+4815|Obrigado.
+4816|Cada avaliação ajuda outro caçador a encontrar o Awakened.
+4817|Ajuda outros caçadores a encontrar o Awakened.
+4818|Abrir as Chamas do Pacto
+4819|Ler o fato de hoje
+4820|Abrir o placar de passos
+4821|Escrever uma avaliação na App Store
+4822|Abrir suas caçadas
+4823|Conectar o Apple Saúde
+4824|calorias
+4825|Números de ontem
+4826|Segure para começar o dia
+4827|Segure para começar
+4828|O dia é seu.
+4829|A sequência começa hoje
+4830|Manto do Juramento
+4831|Ultrarraro
+4832|Coroa Oca
+4833|Os lembretes estão desligados. Ligue quando quiser em Ajustes do iOS → Awakened.
+4834|Mantenha o Ritmo
+4835|Só o Resumo da Manhã.
+4836|O resto é com você.
+4837|Mais {0} {1}
+4838|e o Lobo de Aço é seu. Avisamos nessa hora, quando um amigo caçar com você e quando sua sequência acabar hoje à noite.
+4839|Pular
+4840|Nível {0}{1}
+4841|· Máx
+4842|· MÁX 👑
+4843|NO MÁXIMO
+4844|{0} XP até o nível {1}{2}
+4845|Além do máximo
+4846|XP atual
+4847|A força dos seus golpes.
+4848|Quanto dano você aguenta.
+4849|Quem ataca primeiro, e com que frequência você acerta e dá crítico.
+4850|{0} Cada nível também soma 2% de {1} das suas relíquias.
+4851|Treinar
+4852|RESUMO DA MANHÃ
+4853|Um novo dia. Vamos com tudo.
+4854|CHECAGEM DE RITMO
+4855|Mantenha o embalo.
+4856|FECHAMENTO DA NOITE
+4857|Termine forte hoje à noite.
+4858|Verificando...
+4859|Atualização encontrada! Recarregando...
+4860|Você está atualizado ✓
+4861|Buscar Atualizações
+4862|· BUILD {0}
+4863|Membro desde {0}
+4864|Você saiu da conta
+4865|Recuperar estado anterior
+4866|Toque de novo para substituir o progresso atual
+4867|Recuperando…
+4868|Não foi possível recuperar nada desse registro.
+4869|Backup criado — escolha onde salvar
+4870|Backup salvo em Downloads
+4871|O backup falhou — tente de novo
+4872|Entre para ativar o backup na nuvem.
+4873|Último backup: {0}
+4874|Nunca teve backup
+4875|Fazendo backup…
+4876|Backup na nuvem concluído
+4877|O backup na nuvem precisa de uma conta — entre com a Apple para ativar
+4878|Sem backup agora: o que está salvo tem mais progresso
+4879|O backup falhou: {0}
+4880|Apagar para Sempre
+4881|Apagando…
+4882|Sua sessão expirou. Entre de novo.
+4883|Não foi possível apagar a conta. Tente de novo.
+4884|Este arquivo não é um backup válido do Awakened.
+4885|Backup de {0} (versão do app {1}).
+4886|Não foi possível ler esse arquivo.
+4887|Permitido ✓
+4888|Negado
+4889|Não disponível aqui
+4890|Não definido
+4891|Pausado até {0}
+4892|Pausado
+4893|Permissão negada. Ligue em Ajustes do iOS → Awakened.
+4894|Lembrete da manhã desligado
+4895|Conectado
+4896|Não conectado
+4897|sem nome
+4898|Licença de caçador
+4899|Enviamos seu nome de caçador e seus totais verificados para os placares, e guardamos um backup privado para seu progresso seguir você.
+4900|Seguir
+4901|Toque na marca
+4902|Que bom ter você de volta, {0}
+4903|O Portal está aberto.
+4904|Sua sessão expirou enquanto você estava fora. Entre para reconectar. Nada se perdeu.
+4905|Só quem tem nome pode cruzar.
+4906|A abertura não está disponível nesta versão.
+4907|Nome de usuário
+4908|Escolha seu visual
+4909|Escolha seu nome de usuário
+4910|Confirmar
+4911|Só letras, números, espaços, _ e -.
+4912|Em uso. O Sistema já conhece um {0}.
+4913|O Sistema rejeita esse nome de usuário.
+4914|O login expirou. Feche o app e entre de novo.
+4915|Não foi possível ficar com esse nome.
+4916|Eu sou o Primeiro Despertado. O Sistema só lê o que o corpo fez. Passos. Sono. Treinos.
+4917|Ele lê do Apple Saúde. Só seus totais diários saem do celular.
+4918|O Sistema lê seus passos.
+4919|Sistema
+4920|Então ele não pode ver você. A porta continua aberta.
+4921|Últimos 7 dias · Apple Saúde
+4922|Golpeie um
+4923|O Saúde ainda não tem passos. Leve o celular com você.
+4924|Ainda nenhum Lobo de Aço. Hoje isso muda.
+4925|São {0} {1} de Aço.
+4926|Lobo
+4927|Lobos
+4928|Golpeie o Lobo de Aço
+4929|passos hoje
+4930|Toque para golpear
+4931|· prévia
+4932|· sua
+4933|almas.
+4934|O abate de hoje já foi recebido.
+4935|Ele volta amanhã.
+4936|Ele sangra
+4937|mais hoje e ele está vencido esta noite.
+4938|Imóvel
+4939|Nada acertou.
+4940|Ande, depois volte.
+4941|de {0} · vencido hoje
+4942|passos restantes hoje
+4943|passos em um dia
+4944|Ele não pode ver você. Abra o Saúde, depois golpeie.
+4945|Passos da semana
+4946|Cada posição aqui foi andada.
+4947|Ninguém acima de você nesta semana.
+4948|Empatado com {0}.
+4949|Abra o Saúde para tomar seu lugar
+4950|Tome seu lugar
+4951|Virar a relíquia {0}{1}
+4952|Rank {0} · Dupla
+4953|passos somados. A relíquia cai para os dois.
+4954|Vire as relíquias
+4955|Sua dupla é
+4956|Seu primeiro chefe co-op
+4957|passos juntos hoje. A relíquia cai para os dois.
+4958|de 100
+4959|Cada andar é uma luta.
+4960|Andar 100 · O Salão dos Despertados
+4961|Arraste para cima
+4962|Força de corpo inteiro
+4963|Como você descobriu o Awakened?
+4964|Onde?
+4965|Onde você descobriu o Awakened?
+4966|Como você encontrou o Portal?
+4967|Outro
+4968|Busca na App Store
+4969|Recomendação da App Store
+4970|Indicação de amigo
+4971|Reddit ou redes sociais
+4972|⬆ Atualização disponível
+4973|Atualizar
+4974|Construa o corpo. Ganhe o poder.
+4975|Descansar faz parte do trabalho.
+4976|O conforto pode esperar.
+4977|Uma ação mantém o sistema andando.
+4978|Dia de descanso, {0}
+4979|Nada marcado para hoje. Descanse de propósito — você mereceu.
+4980|Bom dia, {0}
+4981|Seus passos e seu sono
+4982|Seus passos
+4983|{0} ficam no seu aparelho. O Awakened nunca os vê sair do celular.
+4984|O backup falhou: seu progresso é grande demais para enviar
+4985|Restaurar seu caçador? Achamos um backup na nuvem para esta conta Apple (salvo em {0}). {1}
+4986|Restaurar seu progresso neste aparelho?
+4987|Nenhum backup na nuvem para esta conta.
+4988|Substituir o estado deste aparelho pelo backup de {0}? Seu progresso local atual será sobrescrito.
+4989|Restaurando…
+4990|Há uma nova versão do Awakened. Toque para atualizar na App Store.
+4991|Dispensar por esta semana
+4992|Atualização do Sistema
+4993|Chegou uma
+4994|A App Store não atualiza sozinha
+4995|Atualizar
+4996|Digite seu nome de caçador...
+4997|Saldo de almas — toque para saber mais
+4998|Ajustes
+4999|Abrir Classificações Globais
+5000|Abrir Registro de Abates
+5001|Fim de semana de XP em dobro ativo — toque para detalhes
+5002|Abrir Batalhas em Equipe
+5003|Principal
+5004|Status
+5005|Comunidade
+5006|Masmorra de rank E
+5007|Masmorra de rank D
+5008|Masmorra de rank C
+5009|Masmorra de rank B
+5010|Masmorra de rank A
+5011|Masmorra de rank S
+5012|Portal da raid
+5013|Os Pactos — caçadas co-op. Toque para abrir.
+5014|Sair da masmorra, voltar aos portais
+5015|Seções da comunidade
+5016|Filtro de atividade dos amigos
+5017|código de convite
+5018|Resumo de hoje
+5019|Voltar à masmorra
+5020|Histórico de caçadas co-op
+5021|Resultado da caçada
+5022|Fechar classificações globais
+5023|Perfil do caçador
+5024|O Guarda-roupa
+5025|Como o Poder de Equipamento é calculado
+5026|Força, Defesa, Velocidade
+5027|Visões do registro de abates
+5028|Filtrar caçadas
+5029|Escolher emoji
+5030|Hora do dia
+5031|Troca de relíquias
+5032|Sair da Arena
+5033|Fechar Relatório do Caçador
+5034|Prévia do cartão do Relatório do Caçador
+5035|Hora do Resumo da Manhã
+5036|Hora
+5037|Minuto
+5038|Divisões do rank
+5039|Remover lembrete
+5040|Subiu de divisão
+5041|Horas de silêncio
+5042|Desligar todos os lembretes
+5043|Efeitos sonoros
+5044|Música de batalha
+5045|Volume da música
+5046|Volume dos efeitos
+5047|Digite RESET aqui
+5048|A disciplina vira poder
+5049|Preparando seu sistema…
+5050|Salve seu progresso
+5051|Entre para guardar seu caçador para sempre, subir nos placares e ter backup em todos os aparelhos. Tudo o que você construiu até aqui vem com você.
+5052|3 a 20 caracteres · só letras, números, espaços, _ e -
+5053|Um novo caçador desperta...
+5054|Seus passos vencem os chefes.
+5055|CONTINUAR →
+5056|RANK
+5057|0 pts
+5058|500 até D
+5059|STATUS
+5060|Alcance o rank E
+5061|Alcance o rank D
+5062|Alcance o rank B
+5063|✦ RAID
+5064|Os Pactos
+5065|Sair da Masmorra
+5066|ARQUIVO
+5067|COLEÇÃO
+5068|0 NOVOS
+5069|ARSENAL
+5070|Abrir seu equipamento
+5071|REPETIDAS
+5072|REGISTRO DA COLEÇÃO
+5073|Relíquias Registradas
+5074|NOVO TÓPICO
+5075|VER TODOS OS TÓPICOS ›
+5076|Atividade dos Caçadores
+5077|＋ ADICIONAR AMIGO
+5078|RESPONDER
+5079|Sua Primeira Marca
+5080|O sistema só conta o que você faz.
+5081|Você começou.
+5082|Dia 1
+5083|ADIANTE
+5084|DIA 2 DA SUA ASCENSÃO
+5085|Que Bom Ter Você de Volta
+5086|A corrente resiste.
+5087|O dia de hoje é seu.
+5088|VAMOS LÁ
+5089|Novo no Sistema?
+5090|Rank, XP, o Efeito Composto, seus atributos —
+5091|o manual explica tudo, em palavras simples.
+5092|LER O MANUAL
+5093|Talvez depois
+5094|Adicionar Nota
+5095|Agenda
+5096|Todas as Sequências
+5097|Atual
+5098|Melhor
+5099|LEMBRETE
+5100|AGENDA
+5101|Chamado Recebido
+5102|RANK E
+5103|Caçada Co-op
+5104|Histórico
+5105|Nenhuma Caçada Ativa
+5106|Chamar um aliado
+5107|Aceitar Todas
+5108|Histórico de Caçadas
+5109|Nenhuma Caçada Ainda
+5110|CAÇADA CONCLUÍDA
+5111|Rank E · Derrotado
+5112|ÚLTIMO DROP
+5113|HISTÓRICO DE CAÇADAS
+5114|CHEFE DE RANK E
+5115|ÁREA DO ATRIBUTO
+5116|FREQUÊNCIA
+5117|CONDIÇÃO DO ABATE
+5118|CAÇAR
+5119|CAÇANDO DESDE —

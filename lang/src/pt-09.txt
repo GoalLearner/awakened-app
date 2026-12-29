@@ -1,0 +1,640 @@
+5120|Parar de Caçar
+5121|Só conta enquanto caça · 3 por vez
+5122|Alcance o rank D para enfrentar
+5123|PROGRESSO ATUAL
+5124|MISERICÓRDIA DE RELÍQUIA
+5125|Cresce a cada abate
+5126|CLUBE DOS 100 MIL PASSOS
+5127|Este caçador registrou mais de 100.000 passos verificados em uma só semana.
+5128|Entrou em
+5129|Semanas classificadas
+5130|Última classificação
+5131|O Apple Saúde verifica cada passo do placar. O Clube é permanente — uma vez conquistado, é seu para sempre.
+5132|GLOBAL · CLASSIFICAÇÃO
+5133|Classificações Globais
+5134|Medidas pelos dados do seu Apple Saúde. Classificação em tempo real contra todos os caçadores do placar.
+5135|Só entram números que o Apple Saúde pode verificar.
+5136|Andar Mais Alto
+5137|Coleção
+5138|Esta Semana
+5139|Clube 100K
+5140|Amigos
+5141|CAÇADOR · PERFIL
+5142|DESLIZE PARA FECHAR
+5143|AWAKENED · FUNDADOR
+5144|Poder de Equipamento
+5145|Equipamento
+5146|/ 8 Equipadas
+5147|Bônus de Equipamento
+5148|Bônus de Conjunto
+5149|Nenhum conjunto ativo
+5150|ESCOLHER RELÍQUIA
+5151|Toque em uma relíquia descoberta para equipá-la.
+5152|Nenhuma relíquia descoberta ainda. Derrote chefes para ganhar sua primeira relíquia.
+5153|Raridade
+5154|Origem
+5155|CAÇAR CHEFE
+5156|OS TRÊS ATRIBUTOS
+5157|Toda vitória treina os três. O que você escolhe treina mais.
+5158|: a força dos seus golpes
+5159|: quanto dano você aguenta
+5160|: quem ataca primeiro, e com que frequência você acerta e dá crítico
+5161|Cada nível também soma 2% ao que suas relíquias dão a esse atributo, até 40% no nível 20.
+5162|Como ganhar
+5163|Economia dos chefes · por rank
+5164|ABATE PAGA
+5165|TAXA DE ENTRADA
+5166|Como gastar
+5167|O Mercado
+5168|Compre e venda relíquias
+5169|A taxa não é devolvida
+5170|Pare antes e a taxa se perde.
+5171|VER TRANSAÇÕES
+5172|REGISTRO DE ALMAS
+5173|Transações
+5174|Histórico de Drops
+5175|Lista
+5176|Sua guilda e os feitos que ela registrou.
+5177|FEITOS · ÚLTIMAS 24H
+5178|Feitos de Hoje
+5179|Vitórias e marcos registrados desde a meia-noite.
+5180|✦ PORTAL DA RAID
+5181|A Corte Interior
+5182|Registro de Abates
+5183|TOTAL DE ABATES
+5184|MAIOR RANK
+5185|CAÇADAS · 7D
+5186|TAXA DE VITÓRIA
+5187|ALMAS · 7D
+5188|Toque para escolher um emoji
+5189|HORA DO DIA
+5190|NOITE
+5191|Meta
+5192|3.000 passos
+5193|7 horas
+5194|6 h
+5195|7 h
+5196|8 h
+5197|9 h
+5198|📅 LEMBRETE
+5199|✕ Remover emoji
+5200|Comece rápido
+5201|LIMPAR
+5202|AVISO DO SISTEMA
+5203|Agora Não
+5204|SAIR
+5205|ORDENAR
+5206|SEU MOMENTO ESTÁ PRONTO
+5207|Compartilhe seu Relatório do Caçador
+5208|COMPARTILHAR ESTE MOMENTO
+5209|Só seu nome e seus totais aparecem.
+5210|O Sistema
+5211|Deixe o sistema
+5212|chamar você de volta
+5213|Notificações
+5214|O Awakened envia lembretes para ajudar você a começar o dia, manter o ritmo e fechar o ciclo.
+5215|Quando uma caçada está pronta, quando um amigo caça com você e quando sua sequência acaba hoje à noite.
+5216|Veja os objetivos de hoje.
+5217|HORA
+5218|MINUTO
+5219|Checagem de Ritmo
+5220|Proteja a corrente antes que o dia escape.
+5221|Fechamento da Noite
+5222|Termine o que falta. Sele o dia.
+5223|Sem spam. Você continua no controle.
+5224|Oferta do Sistema
+5225|Escolha quando o sistema chama você de volta
+5226|Usar emoji
+5227|CLASSE MUDOU
+5228|QUE BOM TER VOCÊ DE VOLTA
+5229|Ontem o caminho dos adormecidos venceu.
+5230|Hoje, você escolheu diferente.
+5231|Toque em qualquer lugar para fechar
+5232|O SISTEMA RECONHECE VOCÊ
+5233|Você se moveu no mundo real.
+5234|O sistema viu — e respondeu.
+5235|📜 O COMEÇO
+5236|⚔️ O CAMINHO ESPERA
+5237|Escolha Seu Caminho
+5238|Você provou maestria em várias disciplinas.
+5239|Recordes Pessoais
+5240|🏆 NOVO RECORDE
+5241|MELHOR MARCA PESSOAL
+5242|PERDÃO DA SEQUÊNCIA
+5243|XP de Resiliência
+5244|Quando uma sequência se quebra de verdade e você volta, ganha XP bônus conforme o tempo fora:
+5245|(1-3 / 4-7 / 8-30 / 30+ dias).
+5246|DIA PERFEITO
+5247|· PERFEITO
+5248|Hoje ·
+5249|XP ganho
+5250|TOQUE EM QUALQUER LUGAR PARA CONTINUAR
+5251|Todo dia
+5252|Dias úteis
+5253|Fins de semana
+5254|Uma única notificação na hora que você escolher. Só nos dias marcados.
+5255|XP total
+5256|COMPARTILHE SEU RELATÓRIO DO CAÇADOR
+5257|SUBIU DE DIVISÃO
+5258|Novidades
+5259|ASSINATURA
+5260|✦ SEM TAXAS DE ENTRADA · STATUS DE MEMBRO
+5261|Entre e salve seu progresso
+5262|Você está jogando como visitante. Guarde seu caçador para sempre.
+5263|CONTA
+5264|Backup na nuvem
+5265|Verificando…
+5266|Fazer backup agora
+5267|Sair da conta
+5268|Restaurar compras
+5269|Uma cópia anterior do progresso deste aparelho (de antes da última troca de conta,
+5270|) fica guardada por 7 dias. Recuperá-la substitui o que está no aparelho agora.
+5271|NOTIFICAÇÕES
+5272|0 ativas
+5273|Permissão do sistema
+5274|Configurar notificações
+5275|Os lembretes precisam do app para iOS.
+5276|Avisos diários do sistema
+5277|Aviso da sequência
+5278|De
+5279|Pausar notificações
+5280|24 horas
+5281|7 dias
+5282|Agora: ativas
+5283|Cancelar pausa
+5284|APPLE SAÚDE
+5285|O Apple Saúde precisa do app para iOS.
+5286|Passos, sono e treinos
+5287|A verificação automática está pausada.
+5288|Só contam dados registrados pelo seu iPhone ou Apple Watch. Entradas digitadas à mão no Saúde são ignoradas.
+5289|Gerenciar acesso aos dados
+5290|Seus passos, sono, treinos e lances movem as caçadas, o Portal do Mundo e os placares. Seus dados ficam no aparelho; só são enviados os totais com que você escolhe competir.
+5291|Se você recusou antes, precisa liberar o acesso a Passos em Ajustes do iPhone → Privacidade e Segurança → Saúde → Awakened.
+5292|SOM
+5293|Volumes
+5294|Vol. da música
+5295|Vol. dos efeitos
+5296|APARÊNCIA
+5297|AJUDA E SOBRE
+5298|Manual de Campo
+5299|Relatar um problema
+5300|Por e-mail
+5301|Créditos e licenças
+5302|Rever o despertar
+5303|Nada é salvo
+5304|Registros que não deveriam existir
+5305|Avaliar o Awakened
+5306|Versão
+5307|COMUNIDADE
+5308|LEGAL
+5309|Zona de perigo
+5310|Reiniciar todo o progresso
+5311|Apagar conta
+5312|Saindo…
+5313|Vamos lá
+5314|Tem certeza?
+5315|Todo o seu progresso será apagado para sempre: rank, XP, atributos, sequências, equipamento e conquistas.
+5316|Último Aviso
+5317|Digite
+5318|abaixo para apagar todos os dados para sempre.
+5319|Apagar Tudo
+5320|Apagar sua conta?
+5321|Isto apaga para sempre sua conta, sua posição nos placares e sua identidade global. Seus drops, almas e atributos neste aparelho ficam, mas você perde seu nome de caçador e sua posição.
+5322|Isto não pode ser desfeito.
+5323|abaixo para confirmar:
+5324|Restaurar do backup?
+5325|Isto vai
+5326|SOBRESCREVER
+5327|todos os seus dados atuais: drops, almas, XP e progresso. Você precisará entrar de novo depois da restauração.
+5328|Tenha um backup recente do seu estado atual antes de continuar. Isto não pode ser desfeito.
+5329|Escolher Arquivo
+5330|Restaurar este backup?
+5331|Seus dados atuais serão sobrescritos. Você sairá da conta e terá de entrar de novo.
+5332|Restaurar agora
+5333|Arquivo de backup inválido
+5334|Este arquivo não é um backup válido do Awakened. Escolha outro arquivo.
+5335|+{0} lance
+5336|+{0} almas (bônus diário)
+5337|+{0} passo
+5338|+{0}% de ataque, {1} rodadas
+5339|, muito abaixo dos {0} para os quais este chefe foi feito. Duplas tão abaixo quase nunca vencem.
+5340|, abaixo dos {0} para os quais este chefe foi feito.
+5341|/ {0} lances hoje
+5342|/ {0} noites
+5343|/ {0} noites de {1}
+5344|1 em {0}
+5345|8.000 passos por dia: metade do risco de morte de 4.000.
+5346|Um espectro errante que canta sobre os telhados ao anoitecer. Não assusta os inquietos; espera por eles. Dê a ele três noites de descanso de verdade em uma semana e seu canto vira silêncio.
+5347|ÁPICE
+5348|Ato I
+5349|Ato II
+5350|Ato III
+5351|Depois do abate.
+5352|De novo. {0} Escolha um.
+5353|Classe ápice
+5354|Auras
+5355|Novidades automáticas
+5356|O Awakened não iniciou
+5357|VÍNCULO
+5358|CHEFE
+5359|BUG
+5360|BUGS
+5361|Queime pelo menos {0} calorias ativas (Energia Ativa do Apple Saúde) na caçada. Qualquer movimento conta: uma caminhada, um treino, um dia cheio. Calorias digitadas à mão no Apple Saúde não contam.
+5362|Queime {0} calorias ativas em um dia
+5363|CAPA
+5364|VENCIDO: ANDAR {0}
+5365|MURAL DA COMUNIDADE
+5366|CRÍTICO!
+5367|Suba pelo menos {0} lances de escada verificados (Apple Saúde) nas 24 horas da caçada. Somados — cada lance conta.
+5368|Suba {0}+ lances verificados antes do fim da caçada
+5369|Carmesim
+5370|DERROTADO: {0}
+5371|DUELO
+5372|No dia {0} faltou sono. A sequência acabou antes.
+5373|Derrotado há {0}
+5374|Nível de defesa
+5375|Drop de {0} e de todos os chefes semanais
+5376|Cai de {0} +{1}
+5377|Cai de {0} e de todos os chefes semanais
+5378|ELIXIR
+5379|ENTRAR NO PORTAL
+5380|IGUAL
+5381|Empatado após {0} turnos
+5382|Todo caçador ganha {0} almas e uma relíquia quando ele cair.
+5383|FOGO
+5384|PRIMEIRO PORTADOR: {0}
+5385|ANDAR 105 · O ÚLTIMO ANDAR
+5386|ANDAR {0} · O ANDAR FINAL
+5387|CHEIO
+5388|Banquete
+5389|Taxas {0} almas · você tem {1}. Cada vitória paga a próxima.
+5390|Achado pela primeira vez {0}
+5391|Primeiro abate · {1} · {2}
+5392|Primeiro abate · {1} · {2} · repetida
+5393|Primeiro abate · {1} · {2} · revelada a seguir
+5394|Primeiro abate · {1} · {2} · vendida por {3} almas
+5395|Primeiro diga a si mesmo o que quer ser; depois faça o que tem de fazer.
+5396|Andares {0}–{1} · próximo: {2}
+5397|Forma
+5398|ELMO
+5399|ELE. ou ELA.
+5400|QUENTE
+5401|Quem vence os outros é forte; quem vence a si mesmo é poderoso.
+5402|Aguarde.
+5403|Quente
+5404|IDEIA
+5405|EM UM DIA
+5406|CONVIDAR UM AMIGO
+5407|Se não é certo, não faça; se não é verdade, não diga.
+5408|É o primeiro da lista de hoje.
+5409|Jab ou Gancho
+5410|Saber não basta; é preciso aplicar. Querer não basta; é preciso fazer.
+5411|Idioma
+5412|Última chance. Escolha bem. {0} Escolha um.
+5413|A semana passada foi quieta. Esta começa do zero hoje.
+5414|Ficou aberto
+5415|Vamos fazer uma experiência.
+5416|Travado: {0} em você
+5417|Travado: {0} em {1}
+5418|Derrota em {0} turno
+5419|Derrota em {0} turnos
+5420|MEGA
+5421|ERROU
+5422|Primeiro chefes novos, depois os drops que faltam. Seu alvo foi mantido.
+5423|Primeiro chefes novos, depois os drops que faltam. Seus {0} alvos foram mantidos.
+5424|O dia seguinte conta
+5425|Próximo: {0} · faltam {1}
+5426|Nem suas, nem de outra pessoa. Sem telefones, endereços ou nomes reais que a pessoa não tenha compartilhado.
+5427|UMA MARCA ATÉ {0}
+5428|Abrir um tópico exige rank {0}; responder exige rank {1}. Todos podem ler. Cace primeiro, depois fale.
+5429|POSTAR
+5430|POD
+5431|Já pago
+5432|DESCANSO
+5433|ANEL
+5434|PODRIDÃO
+5435|Item raro
+5436|Refletido — {0} não encontra nada.
+5437|Refletido — {0} volta contra o inimigo.
+5438|Recusar o apara: nenhum dano, e você contra-ataca. Ou gaste dois segmentos de Fúria para aparar.
+5439|Recusar reflete a maldição de volta no inimigo.
+5440|Corra quando puder, ande se precisar, rasteje se for preciso; só não desista nunca.
+5441|VISTO
+5442|ESCOLHER ARMA
+5443|ESCOLHER {0}
+5444|ENVIADO
+5445|COMPRAR PROVISÕES
+5446|SINETE
+5447|SLOT
+5448|TROCAR {0}
+5449|A sombra de {0} entrou no seu exército.
+5450|Durma {0}+ horas
+5451|Nível de velocidade
+5452|Cajado da Corte dos Sonhos
+5453|Ainda aqui.
+5454|Tempestade de
+5455|Nível de força
+5456|Invocando o Eco de {0}
+5457|Ruptura
+5458|CONVERSA
+5459|O TOPO
+5460|TOPO
+5461|TURNO
+5462|DUAS MARCAS ATÉ {0}
+5463|Conte ao próximo caçador como você o venceu; ninguém acredita que uma caminhada mata um chefe até ler de quem conseguiu.
+5464|Conte o que aconteceu
+5465|O Acólito das Cinzas
+5466|O Errante das Cinzas
+5467|O Perjuro das Cinzas
+5468|O Arauto das Cinzas
+5469|O Despojo das Cinzas
+5470|O Saqueador das Cinzas
+5471|O Exilado das Cinzas
+5472|O Penitente das Cinzas
+5473|O Peregrino das Cinzas
+5474|O Retornado das Cinzas
+5475|O Sentinela das Cinzas
+5476|O Vulto das Cinzas
+5477|O Perseguidor das Cinzas
+5478|O Andarilho das Cinzas
+5479|O Acólito Sombrio
+5480|O Errante Sombrio
+5481|O Perjuro Sombrio
+5482|O Arauto Sombrio
+5483|O Despojo Sombrio
+5484|O Saqueador Sombrio
+5485|O Exilado Sombrio
+5486|O Penitente Sombrio
+5487|O Peregrino Sombrio
+5488|O Pilhador Sombrio
+5489|O Retornado Sombrio
+5490|O Sentinela Sombrio
+5491|O Vulto Sombrio
+5492|O Perseguidor Sombrio
+5493|O Andarilho Sombrio
+5494|O Guardião Sombrio
+5495|O Bruto
+5496|Os Brutos
+5497|O Acólito da Brasa
+5498|O Errante da Brasa
+5499|O Perjuro da Brasa
+5500|O Arauto da Brasa
+5501|O Despojo da Brasa
+5502|O Saqueador da Brasa
+5503|O Exilado da Brasa
+5504|O Penitente da Brasa
+5505|O Peregrino da Brasa
+5506|O Pilhador da Brasa
+5507|O Retornado da Brasa
+5508|O Sentinela da Brasa
+5509|O Vulto da Brasa
+5510|O Perseguidor da Brasa
+5511|O Andarilho da Brasa
+5512|O Guardião da Brasa
+5513|O Acólito do Pavor
+5514|O Errante do Pavor
+5515|O Perjuro do Pavor
+5516|O Arauto do Pavor
+5517|O Despojo do Pavor
+5518|O Saqueador do Pavor
+5519|O Exilado do Pavor
+5520|O Penitente do Pavor
+5521|O Peregrino do Pavor
+5522|O Pilhador do Pavor
+5523|O Retornado do Pavor
+5524|O Sentinela do Pavor
+5525|O Vulto do Pavor
+5526|O Perseguidor do Pavor
+5527|O Andarilho do Pavor
+5528|O Guardião do Pavor
+5529|O Primeiro Frasco
+5530|O Guardião do Portal está quebrado
+5531|O Guardião do Portal foi abatido.
+5532|O Guardião do Portal está atordoado.
+5533|O Acólito Descarnado
+5534|O Errante Descarnado
+5535|O Perjuro Descarnado
+5536|O Arauto Descarnado
+5537|O Despojo Descarnado
+5538|O Saqueador Descarnado
+5539|O Exilado Descarnado
+5540|O Penitente Descarnado
+5541|O Peregrino Descarnado
+5542|O Pilhador Descarnado
+5543|O Retornado Descarnado
+5544|O Sentinela Descarnado
+5545|O Vulto Descarnado
+5546|O Perseguidor Descarnado
+5547|O Andarilho Descarnado
+5548|O Guardião Descarnado
+5549|O Acólito Sinistro
+5550|O Errante Sinistro
+5551|O Perjuro Sinistro
+5552|O Arauto Sinistro
+5553|O Despojo Sinistro
+5554|O Saqueador Sinistro
+5555|O Exilado Sinistro
+5556|O Penitente Sinistro
+5557|O Peregrino Sinistro
+5558|O Pilhador Sinistro
+5559|O Retornado Sinistro
+5560|O Sentinela Sinistro
+5561|O Vulto Sinistro
+5562|O Perseguidor Sinistro
+5563|O Andarilho Sinistro
+5564|O Guardião Sinistro
+5565|O Acólito Oco
+5566|O Errante Oco
+5567|O Perjuro Oco
+5568|O Arauto Oco
+5569|O Despojo Oco
+5570|O Saqueador Oco
+5571|O Exilado Oco
+5572|O Penitente Oco
+5573|O Peregrino Oco
+5574|O Pilhador Oco
+5575|O Retornado Oco
+5576|O Sentinela Oco
+5577|O Vulto Oco
+5578|O Perseguidor Oco
+5579|O Andarilho Oco
+5580|O Guardião Oco
+5581|O Acólito de Ferro
+5582|O Errante de Ferro
+5583|O Perjuro de Ferro
+5584|O Arauto de Ferro
+5585|O Despojo de Ferro
+5586|O Saqueador de Ferro
+5587|O Exilado de Ferro
+5588|O Penitente de Ferro
+5589|O Peregrino de Ferro
+5590|O Pilhador de Ferro
+5591|O Sentinela de Ferro
+5592|O Vulto de Ferro
+5593|O Perseguidor de Ferro
+5594|O Andarilho de Ferro
+5595|O Rei ou a Rainha
+5596|O Criador
+5597|O Acólito do Luto
+5598|O Errante do Luto
+5599|O Perjuro do Luto
+5600|O Arauto do Luto
+5601|O Despojo do Luto
+5602|O Saqueador do Luto
+5603|O Exilado do Luto
+5604|O Penitente do Luto
+5605|O Peregrino do Luto
+5606|O Pilhador do Luto
+5607|O Retornado do Luto
+5608|O Sentinela do Luto
+5609|O Vulto do Luto
+5610|O Perseguidor do Luto
+5611|O Andarilho do Luto
+5612|O Guardião do Luto
+5613|O Oráculo
+5614|O Acólito Pálido
+5615|O Errante Pálido
+5616|O Perjuro Pálido
+5617|O Arauto Pálido
+5618|O Despojo Pálido
+5619|O Saqueador Pálido
+5620|O Exilado Pálido
+5621|O Penitente Pálido
+5622|O Peregrino Pálido
+5623|O Pilhador Pálido
+5624|O Retornado Pálido
+5625|O Vulto Pálido
+5626|O Perseguidor Pálido
+5627|O Andarilho Pálido
+5628|O Guardião Pálido
+5629|O Relicário
+5630|A Fera Aposentada
+5631|O Acólito Partido
+5632|O Errante Partido
+5633|O Perjuro Partido
+5634|O Arauto Partido
+5635|O Despojo Partido
+5636|O Saqueador Partido
+5637|O Exilado Partido
+5638|O Penitente Partido
+5639|O Peregrino Partido
+5640|O Pilhador Partido
+5641|O Retornado Partido
+5642|O Sentinela Partido
+5643|O Vulto Partido
+5644|O Perseguidor Partido
+5645|O Andarilho Partido
+5646|O Guardião Partido
+5647|O Acólito do Breu
+5648|O Errante do Breu
+5649|O Perjuro do Breu
+5650|O Arauto do Breu
+5651|O Despojo do Breu
+5652|O Saqueador do Breu
+5653|O Exilado do Breu
+5654|O Penitente do Breu
+5655|O Peregrino do Breu
+5656|O Pilhador do Breu
+5657|O Retornado do Breu
+5658|O Sentinela do Breu
+5659|O Vulto do Breu
+5660|O Perseguidor do Breu
+5661|O Andarilho do Breu
+5662|O Guardião do Breu
+5663|O Cerco
+5664|O Acólito Austero
+5665|O Errante Austero
+5666|O Perjuro Austero
+5667|O Arauto Austero
+5668|O Despojo Austero
+5669|O Saqueador Austero
+5670|O Exilado Austero
+5671|O Penitente Austero
+5672|O Peregrino Austero
+5673|O Pilhador Austero
+5674|O Retornado Austero
+5675|O Sentinela Austero
+5676|O Vulto Austero
+5677|O Perseguidor Austero
+5678|O Andarilho Austero
+5679|O Guardião Austero
+5680|O Trono
+5681|A Verdadeira Forma
+5682|O Acólito Umbral
+5683|O Errante Umbral
+5684|O Perjuro Umbral
+5685|O Arauto Umbral
+5686|O Despojo Umbral
+5687|O Saqueador Umbral
+5688|O Exilado Umbral
+5689|O Penitente Umbral
+5690|O Peregrino Umbral
+5691|O Pilhador Umbral
+5692|O Retornado Umbral
+5693|O Sentinela Umbral
+5694|O Vulto Umbral
+5695|O Perseguidor Umbral
+5696|O Andarilho Umbral
+5697|O Guardião Umbral
+5698|O Acólito Vil
+5699|O Errante Vil
+5700|O Perjuro Vil
+5701|O Arauto Vil
+5702|O Despojo Vil
+5703|O Saqueador Vil
+5704|O Exilado Vil
+5705|O Penitente Vil
+5706|O Peregrino Vil
+5707|O Pilhador Vil
+5708|O Retornado Vil
+5709|O Sentinela Vil
+5710|O Vulto Vil
+5711|O Perseguidor Vil
+5712|O Andarilho Vil
+5713|O Guardião Vil
+5714|O Acólito Espectral
+5715|O Errante Espectral
+5716|O Perjuro Espectral
+5717|O Arauto Espectral
+5718|O Despojo Espectral
+5719|O Saqueador Espectral
+5720|O Penitente Espectral
+5721|O Peregrino Espectral
+5722|O Pilhador Espectral
+5723|O Retornado Espectral
+5724|O Sentinela Espectral
+5725|O Vulto Espectral
+5726|O Perseguidor Espectral
+5727|O Andarilho Espectral
+5728|O Guardião Espectral
+5729|Treine qualquer atributo até o Nv5 para despertar seu caminho.
+5730|Tente de novo. Se continuar acontecendo, conte para nós e vamos corrigir.
+5731|SUPREMA · {0}
+5732|Item ultrarraro
+5733|Destrancado
+5734|Veredito
+5735|Treino verificado ✓
+5736|PROTEÇÃO
+5737|USADO POR {0}
+5738|Caminhe pelo menos {0} passos verificados pelo Apple Saúde nas 24 horas da caçada. Qualquer dia do seu aparelho dentro do prazo que chegar à meta derrota o chefe.
+5739|Caminhe pelo menos {0} passos em um só dia. Qualquer dia em que você chegar à meta derrota o chefe dessa caçada.
+5740|Caminhe {0} passos verificados entre domingo e sábado (a semana reinicia domingo à meia-noite do Pacífico). Não há caçada para começar: ele cai sozinho assim que sua semana chega lá, uma vez por semana.
+5741|Caminhe {0} passos verificados no total em dois dias seguidos, divididos como quiser. Faça tudo em um dia e ele cai nesse dia.
+5742|Caminhe {0}+ passos em um só dia
+5743|Caminhe {0}+ passos verificados antes do fim da caçada
+5744|Vitória em {0} turno
+5745|Vitória em {0} turnos
+5746|Vocês atenderam ao chamado juntos — um chefe co-op espera, e a chama continua acesa.
+5747|Você já está cambaleando.
+5748|Você está sangrando.
+5749|Você está em chamas.
+5750|Você caiu.
+5751|Você está atordoado.
+5752|Você está envolto em fogo do inferno.
+5753|Você cobre {0}.
+5754|Você atrai o chefe.
+5755|Você tem pedidos pendentes demais.
+5756|Você ergue {0}.
+5757|Você previu o golpe.
+5758|Você recebe o golpe por {0}.
+5759|Você sofre {0} de sangramento.

@@ -1,0 +1,640 @@
+3840|Pedido recusado.
+3841|Amigo removido.
+3842|Passos · esta semana
+3843|Andar mais alto
+3844|Registro da Coleção
+3845|Caçadores do seu rank
+3846|Semana de {0} {1}–{2} {3}
+3847|A Cidade dos Cem Mil
+3848|Vença o andar 100
+3849|A Ilha da Tempestade
+3850|Vença o andar 101
+3851|O Covil do Dragão
+3852|Vença o andar 102
+3853|O Trono do Eclipse
+3854|Vença o andar 103
+3855|O Frasco do Alquimista
+3856|Vença o andar 104
+3857|A Última Torre
+3858|Vença o andar 105
+3859|O Dragão de Brasa
+3860|Um drop de qualquer chefe
+3861|Flor de Cerejeira
+3862|Um drop de chefes de rank D
+3863|Lua de Sangue
+3864|Um drop de chefes de rank C
+3865|Templo Submerso
+3866|Um drop de chefes de rank B
+3867|O Portal Congelado
+3868|Palácio Estelar
+3869|Quebra-Tempestade
+3870|Alcance o rank S
+3871|Além do Pico
+3872|Prestígio S+
+3873|O Ossuário
+3874|500 chefes abatidos
+3875|Ringue do Campeão
+3876|Nível Despertado da Arena
+3877|O Cofre
+3878|Tenha um Mega-Raro
+3879|A Chama Eterna
+3880|Sequência de 365 dias
+3881|A Escuridão Sorridente
+3882|Derrote O Deus Sorridente
+3883|O Portal E
+3884|Vença todos os chefes de rank E
+3885|O Portal D
+3886|Vença todos os chefes de rank D
+3887|O Portal C
+3888|Vença todos os chefes de rank C
+3889|O Portal B
+3890|Vença todos os chefes de rank B
+3891|O Portal A
+3892|Vença todos os chefes de rank A
+3893|O Portal S
+3894|Vença todos os chefes de rank S
+3895|O Cofre Cheio
+3896|Tenha os 3 Mega-Raros
+3897|O Registro Completo
+3898|Complete o Registro da Coleção
+3899|Trinta Dias Jurados
+3900|Sequência de 30 dias de caminhada ou sono
+3901|Aurora do Fundador
+3902|Fundador — só existem 20
+3903|A Galáxia do Guardião
+3904|Um drop do Guardião do Portal
+3905|Um drop do Portal de Natal
+3906|Fundador nº {0}
+3907|Nenhum caçador ainda.
+3908|· enviando…
+3909|· FINAL
+3910|· ESTA SEMANA
+3911|· AMIGOS
+3912|· DE SEMPRE
+3913|300K: 300.000 passos em uma semana
+3914|200K: 200.000 passos em uma semana
+3915|Membro do Clube dos 100 Mil Passos
+3916|Coleção completa — todas as relíquias registradas
+3917|Coleção completa
+3918|Fundador número {0}
+3919|★ LÍDER · VOCÊ
+3920|★ LÍDER
+3921|Nenhum recorde ainda
+3922|Nenhum recorde ainda
+3923|Seu melhor
+3924|#{0} · {1} passos{2}
+3925|Nenhum caçador no Clube 100K ainda.
+3926|Classificou-se em {0} semanas diferentes
+3927|Ainda fora · 100.000 passos em uma semana
+3928|#{0} · {1} passos{2}{3}
+3929|Entre para ver as classificações.
+3930|Não foi possível carregar as classificações.
+3931|ÚLTIMO DIA
+3932|RESTAM {0}D
+3933|Ver semanas passadas
+3934|Semana anterior
+3935|FINAL
+3936|Também venceu na semana passada ·
+3937|Resultado final · Novo placar às 12h do Pacífico
+3938|Reinicia domingo à meia-noite PST
+3939|Atualizado {0}
+3940|EXPIRADO
+3941|Grupo de rank {0}
+3942|Nenhum amigo no placar ainda.
+3943|ENTRAR NA NOVA SEMANA
+3944|Você não esteve no placar na semana passada. Hoje todos começam do zero — uma caminhada traz você de volta.
+3945|COMEÇAR A SEMANA
+3946|— sua melhor semana até agora.
+3947|— sua segunda melhor semana.
+3948|— sua terceira melhor semana.
+3949|Melhor dia: {0} — {1}{2}
+3950|· seu maior dia neste mês
+3951|A semana foi sua.{0} Defenda-a.
+3952|Coroa dos Passos ×{0}.
+3953|Você terminou {0} passos atrás do #{1} ({2}).
+3954|Você passou {0}{1}
+3955|— que estava {0} à frente na semana passada.
+3956|▲ SUBIU {0}{1}
+3957|POSIÇÕES
+3958|▼ DESCEU {0}{1}
+3959|MANTEVE
+3960|NOVO NO PLACAR
+3961|CAMPEÃO · SEMANA COMPLETA
+3962|SEMANA COMPLETA
+3963|Resumo da semana
+3964|Semana seguinte
+3965|Sem placar final nesta semana.
+3966|Toque em um caçador para ver o cartão
+3967|Esse placar foi aposentado.
+3968|Placar
+3969|Entrar no placar
+3970|Melhor semana: —
+3971|Além do topo:
+3972|Topo alcançado —
+3973|Andar 100
+3974|Sua subida:
+3975|Registro:
+3976|Seu rank:
+3977|Seu grupo
+3978|Entre nas classificações
+3979|Entre para competir nos placares globais.
+3980|Skin padrão
+3981|Perfil indisponível — tente de novo.
+3982|Escolha um título
+3983|PATRIMÔNIO
+3984|Tudo na conta, contado em almas
+3985|em mãos agora
+3986|Itens
+3987|cada relíquia, pelo preço da loja
+3988|Melhorias
+3989|almas gastas para melhorá-las
+3990|provisões em mãos
+3991|Mudar visual
+3992|Treinar com o Eco
+3993|MELHOR ANDAR
+3994|CHEFES ABATIDOS
+3995|MÉDIA DE PASSOS / DIA
+3996|Adicionar uma frase
+3997|Mudar sua frase
+3998|Aceitar pedido de amizade
+3999|Adicionar amigo
+4000|Não foi possível enviar o pedido.
+4001|GLOBAL
+4002|{0} PARA {1}
+4003|NÍVEL MÁXIMO
+4004|PONTOS DA ARENA · TEMPORADA 1
+4005|Nível {0}
+4006|Invocando…
+4007|Épico
+4008|Único no Mundo
+4009|Rank S+ alcançado
+4010|Mantenha uma chama do pacto com um amigo por 30 dias
+4011|Melhor chama
+4012|Trinta dias · uma chama do pacto
+4013|Uma chama do pacto mantida por 30 dias
+4014|Erga 10 sombras
+4015|Dez sombras erguidas
+4016|Abra o app 30 dias seguidos
+4017|Seguidos
+4018|Trinta dias seguidos
+4019|Vença o andar 90 da Ascensão
+4020|Andar 90 vencido
+4021|Abata 200 chefes
+4022|Chefes abatidos
+4023|Duzentos chefes abatidos
+4024|Rank S alcançado
+4025|Passos de sempre
+4026|Abata 50 chefes e treine em 10 dias
+4027|Cinquenta chefes, dez treinos
+4028|Abata 50 chefes
+4029|Dias de treino
+4030|Treine por 30 minutos em 10 dias
+4031|Rank A alcançado
+4032|Vença o andar 50 da Ascensão
+4033|Andar 50 vencido
+4034|Caminhe 15.000 passos em um dia
+4035|Vença o andar 100 da Ascensão
+4036|Andar 100 vencido
+4037|Vença 10 caçadas com amigos e caminhe 500.000 passos
+4038|Dez caçadas vencidas, 500.000 passos
+4039|Vença 10 caçadas com amigos
+4040|Caminhe 500.000 passos
+4041|Vença 25 caçadas em trio
+4042|Trios vencidos
+4043|Vinte e cinco trios vencidos
+4044|Vença um trio em cada rank e durma 7 horas em 30 noites
+4045|Todo rank em trio, trinta boas noites
+4046|Ranks vencidos
+4047|Vença uma caçada em trio em cada rank, de D a A
+4048|Boas noites
+4049|Durma 7 horas ou mais em 30 noites
+4050|Termine no top 3 de um Portal do Mundo
+4051|Pódios
+4052|Um pódio no Portal do Mundo
+4053|Um drop de Erebus, 1 em 25
+4054|Tomado de Erebus
+4055|Um drop de qualquer chefe de rank B, 1 em 100
+4056|Drop de chefe de rank B
+4057|Um drop de qualquer chefe de rank C, 1 em 200
+4058|Drop de chefe de rank C
+4059|Feito para um só caçador
+4060|Feito para Galilea
+4061|A Subida
+4062|A Caçada
+4063|Os Portais
+4064|A Estrada
+4065|O Tesouro
+4066|Fundadores
+4067|Vença o andar 101 da Ascensão
+4068|Andar 101 vencido
+4069|Vença o andar 102 da Ascensão
+4070|Andar 102 vencido
+4071|Vença o andar 103 da Ascensão
+4072|Andar 103 vencido
+4073|Vença o andar 104 da Ascensão
+4074|Andar 104 vencido
+4075|Vença o andar 105, o alto da torre
+4076|Andar 105 vencido
+4077|Prestígio S+
+4078|Alcance o prestígio S+
+4079|Nível Despertado da Arena
+4080|Alcance o nível Despertado da Arena
+4081|Nível Despertado da arena
+4082|Abata 500 chefes
+4083|Quinhentos chefes abatidos
+4084|Derrote o Deus Sorridente
+4085|O Deus Sorridente, derrotado
+4086|O Guardião do Portal, 1 em 50
+4087|Um drop do Guardião do Portal no Portal Co-op 1
+4088|Drop do Guardião do Portal
+4089|Chefes de rank D, 1 em 100
+4090|Um drop de qualquer chefe de rank D, 1 em 100
+4091|Drop de chefe de rank D
+4092|Chefes de rank C, 1 em 100
+4093|Um drop de qualquer chefe de rank C, 1 em 100
+4094|Chefes de rank B, 1 em 50
+4095|Um drop de qualquer chefe de rank B, 1 em 50
+4096|Qualquer chefe, 1 em 200
+4097|Um drop de qualquer chefe, 1 em 200
+4098|Drop de chefe
+4099|Caminhe 100.000 passos em uma semana
+4100|Melhor semana
+4101|Mantenha uma sequência de caminhada ou sono por 30 dias
+4102|Melhor sequência
+4103|Trinta dias, jurados e cumpridos
+4104|Mantenha uma sequência por 365 dias
+4105|Uma sequência de 365 dias
+4106|Relíquias registradas
+4107|O Registro da Coleção, completo
+4108|Tenha um mega-raro
+4109|Mega-raros
+4110|Um mega-raro, seu
+4111|Tenha os 3 mega-raros
+4112|Os três mega-raros
+4113|Só para Fundadores · existem 20
+4114|Só para Fundadores
+4115|Um dos vinte primeiros
+4116|Drop do Portal de Natal
+4117|Um drop do Portal de Natal
+4118|Vença todos os chefes de rank {0}
+4119|Todos os chefes de rank {0} vencidos
+4120|Dourada
+4121|Forjada pelo Rank
+4122|Rank C alcançado
+4123|Obsidiana
+4124|Abata 100 chefes
+4125|Cem chefes abatidos
+4126|Rúnica
+4127|Marfim
+4128|Entre no Clube dos 100 Mil Passos ou seja um Fundador
+4129|O Clube dos 100 Mil Passos, ou um Fundador
+4130|Violeta
+4131|Azul-Petróleo
+4132|Mantenha uma sequência por 30 dias
+4133|Uma sequência de 30 dias
+4134|Rosa
+4135|Gelo
+4136|Vença o andar 40 da Ascensão
+4137|Andar 40 vencido
+4138|Aurora
+4139|Vazio
+4140|Poeira Estelar
+4141|Partículas de Ouro
+4142|Vença o andar 25 da Ascensão
+4143|Andar 25 vencido
+4144|Brasas
+4145|Luz da Tempestade
+4146|Vença o andar 75 da Ascensão
+4147|Andar 75 vencido
+4148|Fiapos do Vazio
+4149|Míticos
+4150|Armas míticas
+4151|Encontre uma arma mítica
+4152|Uma arma mítica encontrada
+4153|OS 3 MÍTICOS
+4154|{0} MÍTICOS
+4155|Matador de Deuses
+4156|Deus Sorridente abatido
+4157|Vença uma raid contra O Deus Sorridente
+4158|O Deus Sorridente abatido
+4159|MATADOR DE DEUSES ×{0}
+4160|MATADOR DE DEUSES
+4161|Campeão da Semana
+4162|Semanas em #1
+4163|Termine uma semana em #1 no placar de Passos
+4164|Uma semana em #1
+4165|#1 DA SEMANA ×{0}
+4166|#1 DA SEMANA
+4167|Caçador de Anomalias
+4168|Missões ocultas encontradas
+4169|Encontre 5 missões ocultas
+4170|Cinco missões ocultas encontradas
+4171|{0} ANOMALIAS
+4172|Everest
+4173|Lances subidos
+4174|Suba 2.903 lances, a altura do Everest
+4175|Everest escalado
+4176|EVEREST ×{0}
+4177|EVEREST ESCALADO
+4178|Milhão de Passos
+4179|Um milhão de passos dados
+4180|1.000.000 DE PASSOS
+4181|Semanas de 100K
+4182|Uma semana de 100.000 passos
+4183|CLUBE 100K{0}
+4184|Semana de 200K
+4185|Caminhe 200.000 passos em uma semana
+4186|Uma semana de 200.000 passos
+4187|SEMANA DE 200K
+4188|Semana de 300K
+4189|Caminhe 300.000 passos em uma semana
+4190|Uma semana de 300.000 passos
+4191|SEMANA DE 300K
+4192|Prestígio
+4193|Passe do rank S+
+4194|Prestígio além do S+
+4195|PRESTÍGIO {0}
+4196|Erga uma sombra
+4197|Uma sombra erguida
+4198|{0} SOMBRA{1}
+4199|MVP do Portal do Mundo
+4200|Pódios no Portal do Mundo
+4201|Lidere o dano em um Portal do Mundo
+4202|{0}MVP DO PORTAL DO MUNDO
+4203|Um dia de 15.000 passos
+4204|{0} EM UM DIA
+4205|Dia de 20K
+4206|Caminhe 20.000 passos em um dia
+4207|Um dia de 20.000 passos
+4208|DIA DE 20K
+4209|O GUARDA-ROUPA
+4210|{0}Visuais
+4211|{0}Fundos
+4212|{0}Tintas
+4213|{0}Auras
+4214|{0}Broches
+4215|{0}Molduras
+4216|{0}Supremas
+4217|Comprado{0}
+4218|Obtido · {0}{1}
+4219|DROP DE PORTAL
+4220|1 EM {0}
+4221|Os Oito de Elite
+4222|Os Que Sobem
+4223|Os Forasteiros
+4224|Seus Visuais
+4225|Só Seus
+4226|Rank {0} · {1}
+4227|PADRÃO
+4228|Básico
+4229|Obtido · {0}
+4230|RANK {0} / {1}
+4231|Tirar {0}
+4232|Broches · {0} de {1}
+4233|SEM BROCHES
+4234|Padrão
+4235|A Oficina
+4236|O Tinteiro
+4237|Os Elementos
+4238|Os Broches
+4239|As Supremas
+4240|Seu rank
+4241|Seu nível
+4242|/ Despertado
+4243|Chefes vencidos
+4244|existem
+4245|Termina
+4246|1º de jan
+4247|{0}{1} de {2}
+4248|Anterior
+4249|Próximo
+4250|RANK {0} · {1}
+4251|DROP DE NATAL
+4252|FEITO PARA VOCÊ
+4253|USAR NO CARTÃO
+4254|EQUIPAR OS DOIS
+4255|Você ainda não pode usar essa skin.
+4256|Awakened Premium
+4257|Você é membro. Obrigado.
+4258|✓ Assinatura ativa
+4259|Gerencie ou cancele quando quiser em Ajustes → Apple ID → Assinaturas.
+4260|A assinatura completa. Cancele quando quiser.
+4261|Mensal — {0}/mês
+4262|Anual — {0}/ano · ECONOMIZE 33%
+4263|Restaurar Compras
+4264|Termos de Uso
+4265|Política de Privacidade
+4266|Caçadas co-op grátis
+4267|Chame e responda sem pagar a taxa de entrada.
+4268|Status de membro
+4269|Todo benefício futuro da assinatura, assim que sair.
+4270|O Premium abre em breve — obrigado pelo apoio.
+4271|✦ Bem-vindo ao Awakened Premium.
+4272|Compra recebida — sua assinatura aparece em instantes.
+4273|Entre com a Apple primeiro — uma sessão de visitante não pode ter assinatura
+4274|A restauração fica disponível quando as compras abrirem.
+4275|Compras restauradas.
+4276|Nada para restaurar.
+4277|Tente um destes:
+4278|3 a 20 caracteres · só letras, números, espaços, _ e -.
+4279|Esse nome já tem dono — escolha outro.
+4280|O login expirou. Toque em Entrar com a Apple de novo.
+4281|Não foi possível entrar. Tente de novo.
+4282|Falha ao entrar — tente de novo.
+4283|CAÇANDO
+4284|COM FOME · 2×
+4285|Derrotado ×{0}
+4286|Ver detalhes de {0}
+4287|Vencido hoje
+4288|Vencido nesta semana
+4289|{0} força · {1} / {2} kcal
+4290|{0} / {1} {2} · seguidos
+4291|Nenhum chefe à espera ainda. Volte quando mais masmorras encherem.
+4292|PORTAL DE NATAL · ATÉ 1º DE JAN
+4293|CHEFE DE RANK {0}
+4294|🐾 O RASTRO DO LOBO — grátis todo dia até as Botas Gastas pela Trilha serem suas.{0}
+4295|◈ SOMBRA LIGADA — {0} marcha com você.
+4296|◈ EXTRAÇÃO ABERTA — {0} em até {1}h, e a sombra se ergue.
+4297|◈ Sombra 1 em {0} · +{1}% na Ascensão
+4298|◆ JACKPOT S · {0}% por abate: uma relíquia do Soberano, ou um mítico.
+4299|✉ A CORRESPONDÊNCIA · {0} carta{1}{2} ›
+4300|{0}Treino de força{1}
+4301|{0} / {1} kcal ativas
+4302|em {0} dias seguidos{1}
+4303|· {0} até agora
+4304|{0} / {1} {2} — seguidos
+4305|{0} / {1} passos
+4306|Alcance o rank {0} para enfrentar
+4307|Alcance o rank {0} para caçar
+4308|CAÇANDO DESDE {0}
+4309|CAÇADA EXPIRADA
+4310|A CAÇADA TERMINA EM {0}
+4311|CAÇAR DE NOVO
+4312|ENFRENTAR CHEFE
+4313|{0} — {1} ALMAS
+4314|Faltam almas — como ganhar ›
+4315|Esta caçada já está paga
+4316|Almas disponíveis
+4317|Este chefe só conta o progresso enquanto você o caça. Você pode caçar até 3 chefes por vez.
+4318|INDISPONÍVEL
+4319|Relíquia garantida
+4320|Misericórdia rara
+4321|Raro ou Ultra reinicia
+4322|Misericórdia ultra
+4323|só Ultra reinicia
+4324|Portal de Natal · Vencido
+4325|Rank {0} · Derrotado
+4326|CAÇAR DE NOVO — {0} ALMAS
+4327|{0}Compartilhar este abate
+4328|Parar de caçar {0}? Sua sequência atual será reiniciada.
+4329|Uma fera de duas cabeças, sem ponto cego.
+4330|Ela se enrosca sobre a velha estrada da fronteira, uma cabeça vigiando o caminho à frente, a outra o de trás. Nenhum viajante sozinho escapa das duas. Cace-a com um aliado e dividam o olhar dela.
+4331|Dois caçadores: 4.000 passos somados em 24h
+4332|Junte-se a outro caçador. Em até 24 horas da entrada do aliado, caminhem 4.000 passos verificados somados, uma estrada para cada cabeça. O abate conta para os dois.
+4333|AS DUAS CABEÇAS CAEM
+4334|A BOCARRA AINDA TEM FOME
+4335|Ela não para para dormir. Você também não.
+4336|Uma coluna de sombras de armadura que percorre a estrada da fronteira desde o fim da velha guerra — sem descansar, sem chegar. Não dá para vencê-la em um só dia. Traga um aliado e canse-a em dois.
+4337|Dois caçadores: 12.000 passos somados em 48h
+4338|Junte-se a outro caçador. Em até 48 horas da entrada do aliado, caminhem 12.000 passos verificados somados — durem mais que a coluna que nunca descansa. O abate conta para os dois.
+4339|A MARCHA PARA
+4340|A COLUNA SEGUE MARCHANDO
+4341|Três estradas se encontram onde ele espera. Uma para cada um.
+4342|Ele dorme onde três estradas se cruzam e acorda quando alguém pisa em uma delas. Seja qual for a sua, ele corre as outras duas. Venha com dois aliados, uma estrada para cada, e não deixe para onde fugir.
+4343|Três caçadores: 9.000 passos somados em 24h
+4344|Chame DOIS aliados. Em até 24 horas do grupo completo, cubram 9.000 passos verificados entre os três. O abate conta para os três.
+4345|A ENCRUZILHADA ESTÁ LIVRE
+4346|O CÃO AINDA CAÇA
+4347|Ele alcança tudo o que corre. Então pare de fugir — e andem mais rápido que ele, juntos.
+4348|Uma coisa longa e baixa que vive da perseguição: nunca dispara, nunca cansa, só continua vindo até a presa cair. Um caçador só ele desgasta até o fim. Dois, revezando a frente sem perder o passo, cansam-no antes.
+4349|Dois caçadores: 8.000 passos somados em 24h
+4350|Junte-se a outro caçador. Em até 24 horas da entrada do aliado, cubram 8.000 passos verificados somados — sigam em movimento, à frente dele, e vençam o Pavor. O abate conta para os dois.
+4351|O PAVOR FOI ALCANÇADO
+4352|O PAVOR SEGUE CORRENDO
+4353|Uma coroa espera no alto da última escada. Suba para tomá-la.
+4354|Ele não desce. Nunca desceu. O Monarca Oco mantém o trono no alto de uma escada sem fim e deixa a subida derrubar todos que tentam alcançá-lo. Subam juntos — lance após lance — até ficarem na altura da coroa, e arranquem-na.
+4355|Dois caçadores: 14 lances de escada somados em 24h
+4356|O TRONO FOI TOMADO
+4357|O TRONO MANTÉM SEU REI
+4358|Dois guardiões, duas estradas. Andem mais E subam mais que eles — juntos.
+4359|Foram postos para guardar a estrada baixa e a escada alta, e definharam em seus postos até sobrar só a vigília. Um caminho só nunca basta: é preciso cobrir o chão E subir as escadas. Dois caçadores, dividindo a distância e a subida, não deixam nada para os Guardiões Descarnados guardarem.
+4360|Dois caçadores: 8.000 passos E 6 lances em 24h
+4361|Junte-se a outro caçador. Em até 24 horas da entrada do aliado, cubram 8.000 passos E subam 6 lances de escada verificados somados. AS DUAS metas valem para derrotar os Guardiões — dividam a estrada e a subida como quiserem. O abate conta para os dois.
+4362|OS GUARDIÕES CAEM
+4363|OS GUARDIÕES CONTINUAM DE PÉ
+4364|Uma voz anda, outra sobe. Cale as duas para acabar com o canto.
+4365|Ele canta em duas vozes que nunca se encontram — uma percorre o longo plano escuro, a outra espirala pela escada sem fim. Responda só a uma e a outra canta mais alto. Vençam a primeira andando E a segunda subindo, juntos, e o Coro Partido enfim se cala.
+4366|Dois caçadores: 11.000 passos E 8 lances em 24h
+4367|Junte-se a outro caçador. Em até 24 horas da entrada do aliado, cubram 11.000 passos E subam 8 lances de escada verificados somados. AS DUAS metas são obrigatórias. O abate conta para os dois.
+4368|O CORO SE CALA
+4369|O CORO RESISTE
+4370|Três portais, um vigia. Ele não segura todos de uma vez.
+4371|Ele fica onde três portais se abrem para a mesma escuridão, e ninguém jamais passou, porque ele só precisou vigiar um portal por vez. Três caçadores, três portais, ao mesmo tempo, e o Sentinela tem de escolher.
+4372|Três caçadores: 16.500 passos somados em 24h
+4373|Chame DOIS aliados. Em até 24 horas do grupo completo, cubram 16.500 passos verificados entre os três. O abate conta para os três.
+4374|O SENTINELA ESTÁ CEGO
+4375|O SENTINELA MANTÉM A VIGÍLIA
+4376|Um titã, partido em dois. Cada metade anda por um horizonte.
+4377|Muito antes de os portais se abrirem, algo partiu um titã bem ao meio — e as duas metades continuaram andando. Elas se afastam, uma gastando as estradas, outra gastando as escadas, e o chão entre elas nunca sara. Nenhum caçador derruba meio titã. Traga um parceiro, um horizonte para cada, e fechem a ferida em dois dias.
+4378|Dois caçadores: 28.000 passos E 16 lances em 48h
+4379|Junte-se a outro caçador. Em até 48 horas da entrada do aliado, cubram 28.000 passos E subam 16 lances de escada verificados somados. AS DUAS metas são obrigatórias. O abate conta para os dois.
+4380|A FERIDA SE FECHA
+4381|AS METADES AINDA ANDAM
+4382|Três gigantes, um corpo. Acompanhem os três.
+4383|Três gigantes foram presos em um só corpo para manter o último portal fechado. Cada um ainda anda do seu jeito lá dentro, e nenhum caçador sozinho acompanha os três. Traga dois aliados, igualem cada passada, e ele se desfaz.
+4384|Três caçadores: 21.000 passos somados em 24h
+4385|Chame DOIS aliados. Em até 24 horas do grupo completo, cubram 21.000 passos verificados entre os três. O abate conta para os três.
+4386|O COLOSSO SE DESFAZ
+4387|O COLOSSO CONTINUA DE PÉ
+4388|Dois gigantes sob um só jugo. Nenhum se move se os dois não andarem.
+4389|Dois gigantes dividem um jugo de ferro. Cada um anda pela sua estrada, e nenhum se move se o outro não andar.
+4390|Dois caçadores: 7.000 passos cada em 24h
+4391|Cada um caminha 7.000 passos verificados em até 24 horas. Os passos a mais de um não contam para o outro. O abate conta para os dois.
+4392|O JUGO SE QUEBRA
+4393|O JUGO RESISTE
+4394|Dois escaladores em uma corrente. Nenhum sobe sozinho.
+4395|Dois escaladores alados dividem uma corrente. Cada um sobe a própria escada, e nenhum se ergue se o outro não subir.
+4396|Dois caçadores: 8 lances cada em 24h
+4397|Cada um sobe 8 lances de escada verificados em até 24 horas. Os lances a mais de um não contam para o outro. O abate conta para os dois.
+4398|A CORRENTE SE ROMPE
+4399|A CORRENTE RESISTE
+4400|Três tronos, uma fome. São precisos três caçadores para vencê-la.
+4401|Três sombras coroadas reinam nas profundezas, e sua fome é trina: seja qual for a estrada de um caçador, dois tronos ainda vigiam as outras. Nenhuma dupla jamais os derrubou. Tragam um terceiro — dividam o olhar da corte em três — e tirem o reino de baixo dela andando.
+4402|Três caçadores: 12.000 passos somados em 24h
+4403|Chame DOIS aliados. Em até 24 horas do grupo completo, cubram 12.000 passos verificados entre os três. O abate conta para os três.
+4404|A CORTE FOI DERRUBADA
+4405|A CORTE AINDA REINA
+4406|A colônia nunca dormiu. Seu rei nunca caiu.
+4407|Bem abaixo do portal a colônia trabalha sem fim — um milhão de patas, sem aurora, sem descanso, e no trono um rei de quitina violeta que nunca fechou os olhos. Seu enxame não pode ser superado em número nem sua corte em trabalho. Dois caçadores são seu único ponto cego: marchem mais que a colônia de dia, depois façam o que o Rei não consegue — dormir de verdade, e acordar mais fortes que o enxame.
+4408|Dois caçadores: 51.000 passos + 43,5h de sono em 72h
+4409|Junte-se a outro caçador. Em até 72 horas da entrada do aliado, caminhem 51.000 passos E somem 43,5 horas de sono verificados — são 8.500 passos e uma noite de 7h 15min de cada um, todo dia por três dias. O abate conta para os dois.
+4410|A COLÔNIA SE AJOELHA
+4411|O REI NUNCA DORME
+4412|Dois reis acorrentados pelo pulso. Um não consegue arrastar o outro.
+4413|Dois reis foram acorrentados pelo pulso em uma guerra que nenhum perderia. Um não derruba o outro. Cada um de vocês derruba o seu.
+4414|Dois caçadores: 8.500 passos cada em 24h
+4415|Cada um caminha 8.500 passos verificados em até 24 horas. Os passos a mais de um não contam para o outro. O abate conta para os dois.
+4416|AS DUAS COROAS CAEM
+4417|OS REIS CONTINUAM DE PÉ
+4418|Partido ao meio. Cada metade sobe com as próprias asas.
+4419|Algo o partiu ao meio, e cada metade ainda sobe com as próprias asas. Cada um de vocês derruba uma metade subindo.
+4420|Dois caçadores: 10 lances cada em 24h
+4421|Cada um sobe 10 lances de escada verificados em até 24 horas. Os lances a mais de um não contam para o outro. O abate conta para os dois.
+4422|AS DUAS METADES CAEM
+4423|ELE AINDA SE ERGUE
+4424|Um deus que sorri porque já contou você.
+4425|Reúna um grupo de quatro a seis caçadores. Em até 80 horas da formação do grupo, cubram 200.000 passos E subam 200 lances verificados somados — a meta nunca encolhe, então em um grupo menor cada um carrega mais. O abate conta para todo caçador presente, e o Deus pode entregar uma de suas três armas míticas.
+4426|O SORRISO CAI
+4427|ELE SEMPRE ESTEVE SORRINDO
+4428|A caçada nunca começou — {0} almas devolvidas.
+4429|RAID · {0}–{1} CAÇADORES
+4430|TRIO · 3 CAÇADORES
+4431|CO-OP · 2 CAÇADORES
+4432|Grupo encontrado — a caçada começou.
+4433|Já há caçadores suficientes na fila — seu grupo se forma a qualquer momento.
+4434|Você é o primeiro da fila. Assim que outro caçador entrar, vocês formam dupla.
+4435|{0} caçadores na fila · {1} para formar.
+4436|NA FILA DA RAID
+4437|na fila
+4438|Você pode fechar o app — avisamos assim que o grupo se formar.
+4439|SAIR DA FILA
+4440|{0} caiu!
+4441|Sua caçada co-op foi vencida{0}
+4442|— +{0} almas{1}
+4443|Derrotado por {0}
+4444|Sua caçada co-op ficou aquém. Reúna seu aliado e chame de novo.
+4445|Chamado enviado a {0} caçador{1}{2}.
+4446|· {0} não pôde ser chamado
+4447|Máximo de {0}{1} — toque em um para trocar.
+4448|Começar com {0} de {1} caçadores? A meta nunca encolhe — um grupo menor carrega mais.
+4449|Você: {0}
+4450|Sair desta caçada? Ela acaba para {0} e o progresso até aqui se perde.
+4451|Você saiu do grupo. A caçada continua sem você.
+4452|Co-op, {0}{1} pela sua resposta
+4453|O tempo acabou
+4454|Só dá para fazer co-op com um amigo aceito.
+4455|Você já tem uma caçada em andamento com esse caçador.
+4456|Escolha um amigo que não seja você.
+4457|O rank desse caçador ainda é baixo para esta caçada{0}
+4458|Você precisa de {0} para chamar esta caçada.
+4459|Não foi possível alcançar o servidor. Verifique sua conexão.
+4460|Sua sessão expirou. Entre de novo.
+4461|Rápido demais, tente de novo em instantes.
+4462|Almas insuficientes — a taxa de entrada desta caçada é {0}.
+4463|O Deus Sorridente só atende membros.
+4464|Todo caçador desta raid precisa ser membro — escolha um aliado membro.
+4465|Você já está em uma raid. Uma raid por vez.
+4466|Esse caçador precisa da atualização mais recente para este chefe.
+4467|Um desses caçadores já está em uma raid.
+4468|Seu celular não tem sono no Apple Saúde nas últimas 7 noites. Este chefe conta o sono.
+4469|Esse caçador não tem sono no Apple Saúde nas últimas 7 noites. Este chefe conta o sono.
+4470|Algo deu errado. Tente de novo.
+4471|AO VIVO
+4472|ESPERANDO
+4473|Suas caçadas a este chefe
+4474|A caçada ficou aquém da última vez — a meta não foi cumprida antes do fim do prazo. Chame de novo.
+4475|Essa caçada acabou antes de começar. Envie um novo chamado.
+4476|Essa caçada foi cancelada. Envie um novo chamado para ir de novo.
+4477|Com menos que o grupo completo de {0}, O Deus Sorridente é impiedoso — recrute os {1} aliados se puder. A meta nunca encolhe.
+4478|Entrada: {0} almas cada · todo caçador ganha {1} almas {2}.
+4479|Todo caçador ganha {0} almas {1}.
