@@ -379,3 +379,10 @@
 ~{0} steps — your third-best week.|{0}걸음. 세 번째로 좋은 주입니다.
 ~{0}-rank boss · first kill|{0}랭크 보스 · 첫 처치
 ~Awakened reads your steps, sleep and workouts from Apple Health. They run your boss hunts, the Worldgate and the boards.|Awakened는 Apple 건강에서 걸음, 수면, 운동을 읽습니다. 보스 사냥, 월드게이트, 순위표가 이 기록으로 움직입니다.
+~First kill · Souls only|첫 처치 · 소울만
+~{0}st kill · Souls only|{0}번째 처치 · 소울만
+~{0}nd kill · Souls only|{0}번째 처치 · 소울만
+~{0}rd kill · Souls only|{0}번째 처치 · 소울만
+~{0}th kill · Souls only|{0}번째 처치 · 소울만
+~{0} h {1} m last night|어젯밤 {0}시간 {1}분 수면
+~{0} h last night|어젯밤 {0}시간 수면

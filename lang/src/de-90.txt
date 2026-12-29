@@ -504,3 +504,10 @@
 ~{0} steps — your third-best week.|{0} Schritte – deine drittbeste Woche.
 ~{0}-rank boss · first kill|Rang-{0}-Boss · erster Sieg
 ~Awakened reads your steps, sleep and workouts from Apple Health. They run your boss hunts, the Worldgate and the boards.|Awakened liest deine Schritte, deinen Schlaf und deine Trainings aus Apple Health. Sie treiben deine Boss-Jagden, das Welttor und die Ranglisten an.
+~First kill · Souls only|Erster Sieg · Nur Seelen
+~{0}st kill · Souls only|{0}. Sieg · Nur Seelen
+~{0}nd kill · Souls only|{0}. Sieg · Nur Seelen
+~{0}rd kill · Souls only|{0}. Sieg · Nur Seelen
+~{0}th kill · Souls only|{0}. Sieg · Nur Seelen
+~{0} h {1} m last night|{0} h {1} min Schlaf letzte Nacht
+~{0} h last night|{0} h Schlaf letzte Nacht

@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@800;900&family=Sofia+Sans:wght@700&family=Shippori+Mincho+B1:wght@800&family=Noto+Sans+JP:wght@700&display=swap" rel="stylesheet">
+<style>
+/* 4.0.12: the wide art at the top of the store page (?shape=header 3840x1646, a phone shows only the middle ~1,900 px) and in search (?shape=search 3840x2560). App Review 2.3.3: real app screens fill the middle. */
+*{box-sizing:border-box;margin:0;padding:0}html,body{overflow:hidden;background:#070a0e}body.header{width:3840px;height:1646px}body.search{width:3840px;height:2560px}
+.p{position:absolute;background-size:100% auto;background-repeat:no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent)}
+.v{position:absolute;inset:0}.word{font:900 170px/1 Cinzel,serif;color:#efbe5c;letter-spacing:.03em;text-shadow:0 8px 0 #0008,0 24px 70px #000}
+.ph{position:absolute;padding:14px 14px 0;background:#1a1613;border-radius:92px 92px 0 0;box-shadow:0 0 0 4px #8d7a55,0 0 0 7px #1c140b,0 40px 120px #000}
+.ph i{display:block;border-radius:78px 78px 0 0;background:#0b1115 center 60px/100% auto no-repeat}
+.big em{font-style:normal;color:#efbe5c}html[lang=ja] .big{font-family:'Shippori Mincho B1',serif;font-weight:800}html[lang=ja] div{font-family:'Sofia Sans','Noto Sans JP',sans-serif}html[lang=ja] .word{font-family:Cinzel,'Shippori Mincho B1',serif!important}</style></head><body><script>
+const S=new URLSearchParams(location.search).get('shape')==='search'?'search':'header';document.body.className=S;const L=new URLSearchParams(location.search).get('lang')||'en';document.documentElement.lang=L;
+const X={en:['Level up in real life','Your steps<br>beat <em>bosses</em>'],es:['Sube de nivel en la vida real','Vence jefes<br>con tus <em>pasos</em>'],fr:['Progresse dans la vraie vie','Tes pas battent<br>les <em>boss</em>'],de:['Level up im echten Leben','Deine Schritte<br>besiegen <em>Bosse</em>'],ja:['現実でレベルアップ','歩いて<br><em>ボス</em>を倒せ'],ko:['현실에서 레벨업','걸음으로<br><em>보스</em>를 쓰러뜨려라'],pt:['Suba de nível na vida real','Seus passos<br>vencem <em>chefes</em>']}[L];
+const P=(n,x,y,w,h,o)=>`<div class="p" style="left:${x}px;top:0;width:${w}px;height:${h}px;opacity:${o};background-image:url(art/${n}.jpg);background-position:0 ${y}px"></div>`;
+const PH=(n,x,y,w,h,z)=>`<div class="ph" style="left:${x}px;top:${y}px;width:${w}px;z-index:${z}"><i style="height:${h-y}px;background-image:url(raw-${L}/${n}.png)"></i></div>`;
+document.body.innerHTML=S==='header'?
+ P('bosses',-60,0,1330,1646,1)+P('loot',2570,0,1330,1646,1)+P('tower',900,-160,2040,1646,1)+
+ `<div class="v" style="background:linear-gradient(180deg,#070a0ecc,#070a0e55 26%,#070a0e00 50%,#070a0e99)"></div><div style="position:absolute;left:0;right:0;top:70px;text-align:center"><div class="word">AWAKENED</div><div style="margin-top:22px;font:700 72px/1 'Sofia Sans';color:#f6f0e2;text-shadow:0 4px 16px #000">${X[0]}</div></div>`+
+ PH('battle',1030,450,560,1646,1)+PH('streak',2250,450,560,1646,1)+PH('hunts',1580,390,680,1646,2):
+ P('bosses',1500,0,2460,2560,1)+`<div class="v" style="background:linear-gradient(90deg,#070a0e 0 30%,#070a0e99 52%,#070a0e00 75%)"></div><div style="position:absolute;left:200px;top:690px"><div class="word big" style="font-size:300px;width:max-content;line-height:1.1;color:#f6f0e2;letter-spacing:0;white-space:nowrap">${X[1]}</div><div style="margin-top:80px;font:700 124px/1.2 'Sofia Sans';color:#efe4c8">${X[0]}</div></div>`+PH('hunts',2420,1010,1020,2560,2);
+const U=['bosses','loot','tower'].map(n=>'art/'+n+'.jpg').concat(['battle','streak','hunts'].map(n=>'raw-'+L+'/'+n+'.png'));
+Promise.all(U.map(u=>new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src=u;}))).then(()=>Promise.all([document.fonts.load('900 100px Cinzel'),document.fonts.load("700 70px 'Sofia Sans'"),document.fonts.load("800 70px 'Shippori Mincho B1'",'歩いてボスを倒せ'),document.fonts.load("700 70px 'Noto Sans JP'",'現実でレベルアップ')])).then(()=>{const b=document.querySelector('.big');if(b){let z=300;while(b.scrollWidth>2070&&z>150){z-=4;b.style.fontSize=z+'px';}}document.body.dataset.ready='1';});
+</script></body></html>
