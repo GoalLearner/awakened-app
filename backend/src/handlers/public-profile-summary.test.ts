@@ -109,6 +109,10 @@ describe('PUT /v1/users/me/public-profile-summary — validation (1z.190)', () =
     expect(json.error).toBe('INVALID_BODY');
   });
 
+  it('answers 400, never a 500, to a body that is not an object (W1674)', async () => {
+    for (const b of [null, 5, 'x', []]) expect((await handlePublicProfileSummaryPut(makeReq(b), makeEnv(makeDb()), session)).status).toBe(400);
+  });
+
   it('rejects invalid tier', async () => {
     const db = makeDb();
     const res = await handlePublicProfileSummaryPut(

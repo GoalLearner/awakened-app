@@ -647,6 +647,7 @@ export async function handlePublicProfileSummaryPut(
   } catch {
     return jsonError(400, 'INVALID_BODY', 'Request body must be valid JSON.');
   }
+  if (!body || typeof body !== 'object') return jsonError(400, 'INVALID_BODY', 'Request body must be a JSON object.');   // W1674 — `null` was a 500
 
   const check = validate(body);
   if (!check.ok) {
