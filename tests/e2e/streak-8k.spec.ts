@@ -141,7 +141,7 @@ test('the 8 PM reminder: from 7 days up, tonight only while today is not saved, 
   await open(page, '2027-01-20T14:00:00', seven);
   const ask = () => page.evaluate(() => { const w = window as any; w.__n = []; w.Capacitor = Object.assign(w.Capacitor || {}, { isNativePlatform: () => true }); w.Capacitor.Plugins = Object.assign(w.Capacitor.Plugins || {}, { LocalNotifications: { cancel: async () => {}, schedule: async () => {} } });
     return (w.__sk8.remind() || []).map((x: any) => [x.title, x.schedule.at.getDate(), x.schedule.at.getHours()]); });
-  expect(await ask()).toEqual([['Your 7-day streak', 20, 20]]);
+  expect(await ask()).toEqual([['Day 8 is not saved yet', 20, 20]]);
   await page.evaluate(() => (window as any).__sk8.steps(8200));
   expect(await ask()).toEqual([['Your 8-day streak', 21, 20]]);
   await page.evaluate(() => localStorage.setItem('hb_notif_disabled', '1'));

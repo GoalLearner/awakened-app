@@ -407,9 +407,8 @@
 ~The Steel Wolf is at your gate|강철 늑대가 문 앞에 왔습니다
 ~Open Awakened before midnight to keep your {0} day streak.|자정 전에 Awakened를 열어 {0}일 연속 기록을 지키세요.
 ~The Steel Wolf is close|강철 늑대가 가까이 있습니다
-~{0} steps save your {1} day streak.|{0}걸음이면 {1}일 연속 기록을 지킵니다.
-~Day {0} is {1} steps away|{0}일째까지 {1}걸음
-~Walk them, then open Awakened before midnight.|걷고 나서 자정 전에 Awakened를 여세요.
+~Day {0} is not saved yet|{0}일째가 아직 저장되지 않았습니다
+~Take a short walk, then open Awakened before midnight.|잠깐 걷고 자정 전에 Awakened를 여세요.
 ~{0} is {1} steps ahead|{0}이(가) {1}걸음 앞서 있습니다
 ~The board closes this weekend.|순위표는 이번 주말에 마감됩니다.
 ~You are #{0} this week|이번 주 {0}위입니다

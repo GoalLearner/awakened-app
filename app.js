@@ -46383,10 +46383,11 @@
       const ask = Number(BOSSES.the_steel_wolf.stepThreshold) || 2000;
       body = 'The Steel Wolf takes ' + ask.toLocaleString('en-US') + ' steps.';
       if (tonight) {   // W1691 (idea 12) — said in the game's voice
-        const gap = Math.max(0, ask - _hbReadings().steps), g = gap.toLocaleString('en-US'), n = s.count.toLocaleString('en-US');
+        // It is written when the app was last open and read at night: no step count in it, it would be hours old by then.
+        const gap = Math.max(0, ask - _hbReadings().steps), n = s.count.toLocaleString('en-US');
         if (!gap) return { title: 'The Steel Wolf is at your gate', body: 'Open Awakened before midnight to keep your ' + n + ' day streak.', at: at };
-        if (gap <= SC_NEAR) return { title: 'The Steel Wolf is close', body: g + ' steps save your ' + n + ' day streak.', at: at };
-        return { title: 'Day ' + (s.count + 1).toLocaleString('en-US') + ' is ' + g + ' steps away', body: 'Walk them, then open Awakened before midnight.', at: at };
+        if (gap <= SC_NEAR) return { title: 'The Steel Wolf is close', body: 'Take a short walk, then open Awakened before midnight.', at: at };
+        return { title: 'Day ' + (s.count + 1).toLocaleString('en-US') + ' is not saved yet', body: body, at: at };
       }
     } catch (_) {}
     return { title: 'Keep your ' + s.count.toLocaleString('en-US') + ' day streak', body: body, at: at };
@@ -71627,7 +71628,7 @@
       if (today >= SK8_FROM && n >= SK8_KEEP && !quiet) [0, 1].forEach(i => {
         const at = new Date(); at.setDate(at.getDate() + i); at.setHours(20, 0, 0, 0);
         // tomorrow's only stands if today is saved: a streak that ends tonight is not nagged about
-        if ((i === 0 ? !done : done) && at.getTime() > Date.now() && at.getTime() > paused) notes.push({ id: SK8_NOTE_IDS[i], title: i ? 'Your ' + n + '-day streak' : 'Day ' + (n + 1) + ' is ' + Math.max(1, SK8_GOAL - (_hbReadings().steps || 0)).toLocaleString('en-US') + ' steps away', body: i ? 'Reach 8,000 steps and open Awakened before midnight.' : 'Walk them, then open Awakened before midnight.', schedule: { at: at, allowWhileIdle: true }, extra: { kind: 'streak8k' } });
+        if ((i === 0 ? !done : done) && at.getTime() > Date.now() && at.getTime() > paused) notes.push({ id: SK8_NOTE_IDS[i], title: i ? 'Your ' + n + '-day streak' : 'Day ' + (n + 1) + ' is not saved yet', body: 'Reach 8,000 steps and open Awakened before midnight.', schedule: { at: at, allowWhileIdle: true }, extra: { kind: 'streak8k' } });
       });
       Promise.resolve(ln.cancel({ notifications: SK8_NOTE_IDS.map(id => ({ id: id })) })).catch(() => {}).then(async () => {
         for (const n of notes) { const pic = await _notePic('assets/items/' + SK8_NOTE_ART, 'rgba(255,196,72,.62)'); if (run !== _sk8NoteRun) return; await ln.schedule(_ntx({ notifications: [pic ? Object.assign({}, n, { attachments: pic }) : n] })); }

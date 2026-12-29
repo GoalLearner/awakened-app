@@ -532,9 +532,8 @@
 ~The Steel Wolf is at your gate|Der Stahlwolf steht vor deinem Tor
 ~Open Awakened before midnight to keep your {0} day streak.|Öffne Awakened vor Mitternacht und halt deine Serie von {0} Tagen.
 ~The Steel Wolf is close|Der Stahlwolf ist nah
-~{0} steps save your {1} day streak.|{0} Schritte retten deine Serie von {1} Tagen.
-~Day {0} is {1} steps away|Tag {0} ist {1} Schritte entfernt
-~Walk them, then open Awakened before midnight.|Geh sie und öffne Awakened vor Mitternacht.
+~Day {0} is not saved yet|Tag {0} ist noch nicht gesichert
+~Take a short walk, then open Awakened before midnight.|Mach einen kurzen Spaziergang und öffne Awakened vor Mitternacht.
 ~{0} is {1} steps ahead|{0} ist {1} Schritte voraus
 ~The board closes this weekend.|Die Rangliste schließt dieses Wochenende.
 ~You are #{0} this week|Du bist Nr. {0} diese Woche

@@ -183,5 +183,8 @@ test('the evening note is said in the game\'s voice', async ({ page }) => {
   await page.clock.install({ time: new Date(new Date().setHours(9, 0, 0, 0)) });
   await boot(page, { hb_leaderboard: LB(1420), hb_win_days: JSON.stringify({ [key(1)]: 1, [key(2)]: 1 }) });
   const n = await page.evaluate(() => (window as any).__v4.note());
-  expect(n).toMatchObject({ title: 'The Steel Wolf is close', body: '580 steps save your 2 day streak.' });
+  expect(n).toMatchObject({ title: 'The Steel Wolf is close', body: 'Take a short walk, then open Awakened before midnight.' });
+  // read hours after it was written: it never quotes a count from this morning
+  await page.evaluate(() => (window as any).__sk8.steps(300));
+  expect(JSON.stringify(await page.evaluate(() => (window as any).__v4.note()))).not.toMatch(/[1-9][\d,]* steps (away|save)/);
 });
