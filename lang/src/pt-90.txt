@@ -350,3 +350,13 @@
 ~{0} steps — your third-best week.|{0} passos: sua terceira melhor semana.
 ~{0}-rank boss · first kill|Chefe de rank {0} · primeiro abate
 ~Awakened reads your steps, sleep and workouts from Apple Health. They run your boss hunts, the Worldgate and the boards.|O Awakened lê seus passos, sono e treinos do Apple Saúde. Eles movem suas caçadas, o Portal do Mundo e os placares.
+~First kill · Souls only|Primeiro abate · Só almas
+~{0}st kill · Souls only|{0}º abate · Só almas
+~{0}nd kill · Souls only|{0}º abate · Só almas
+~{0}rd kill · Souls only|{0}º abate · Só almas
+~{0}th kill · Souls only|{0}º abate · Só almas
+~{0} h {1} m last night|{0} h {1} min de sono na última noite
+~{0} h last night|{0} h de sono na última noite
+~Co-op Gates|Portais co-⁠op
+~Rewards|Prêmios
+~Choose a quote|Escolher frase
