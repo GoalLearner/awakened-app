@@ -36539,7 +36539,8 @@ button.mx-sh { cursor: pointer; min-height: 40px; }
 @keyframes pkbMRoll { 0% { transform: translate(0,0) rotate(0) scale(1); } 50% { transform: translate(calc(-30px * var(--dir) * var(--amp)), 12px) rotate(calc(-180deg * var(--dir))) scale(.86,.8); } 100% { transform: translate(calc(-56px * var(--dir) * var(--amp)), 0) rotate(calc(-360deg * var(--dir))) scale(1); } }
 .pkb.pkb2 .pkb-spot.mp-jitter .spr { animation: pkbMJitter calc(.12s * var(--spd)) linear infinite; }
 @keyframes pkbMJitter { 0%,100% { transform: translate(0,0); } 25% { transform: translate(1.5px,-1px) skewX(1deg); } 50% { transform: translate(-1.5px,1px); } 75% { transform: translate(1px,1px) skewX(-1deg); } }
-.pkb.pkb2 .pkb-spot.mp-vanish .spr { opacity: 0; filter: blur(6px) brightness(1.5); }
+/* W1689 - no blur() on a fighter's pose: iOS could keep the blurred layer after the pose ended (owner 2026-12-29, Ricin after Reckoning) */
+.pkb.pkb2 .pkb-spot.mp-vanish .spr { opacity: 0; }
 .pkb.pkb2 .pkb-spot.mp-behind.mp-vanish .spr { transition-duration: calc(.14s * var(--spd)); }
 /* the defender's special reactions (instead of the knockback) */
 .pkb.pkb2 .pkb-spot.mr-crush .spr { transform: translate(0, 6px) scale(1,.96); transition-duration: calc(.1s * var(--spd)); }
@@ -36556,7 +36557,7 @@ button.mx-sh { cursor: pointer; min-height: 40px; }
 .pkb.pkb2 .pkb-spot.mg-blue .spr { filter: drop-shadow(0 10px 14px rgba(0,0,0,.6)) drop-shadow(0 0 14px rgba(59,130,246,.9)); }
 .pkb.pkb2 .pkb-spot.mg-frost .spr { filter: drop-shadow(0 10px 14px rgba(0,0,0,.6)) drop-shadow(0 0 14px rgba(125,211,252,.9)); }
 .pkb.pkb2 .pkb-spot.mg-white .spr { filter: drop-shadow(0 10px 14px rgba(0,0,0,.6)) drop-shadow(0 0 16px rgba(255,255,255,.9)); }
-.pkb.pkb2 .pkb-spot.mg-blur .spr { filter: blur(2px) brightness(1.25); }
+.pkb.pkb2 .pkb-spot.mg-blur .spr { filter: brightness(1.25) drop-shadow(0 10px 14px rgba(0,0,0,.6)); }
 /* afterimages: copies of the sprite inside the spot, behind it */
 .pkb.pkb2 .pkb-spot .pkb-ghosts { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
 .pkb.pkb2 .pkb-spot .pkb-ghost { position: absolute; inset: 0; animation: pkbMGfade calc(.4s * var(--spd)) ease-out var(--d, 0s) both; filter: brightness(.8) sepia(1) hue-rotate(215deg) saturate(3) blur(1px); }
@@ -40378,7 +40379,7 @@ html.v4 #lb-rank-sheet .lb-ctx-left{padding:3px 11px;border:1px solid #ffe9a6;bo
 html.v4 #lb-rank-sheet .lb-week-reset button{border:1px solid #6d5f45;border-radius:6px;background:#0d131a;color:#d9c391}
 html.v4 #lb-rank-sheet .lb-rank-list{gap:5px;margin-top:11px}
 /* the frames: 1st gold, 2nd silver, 3rd bronze, the rest iron */
-html.v4 #lb-rank-sheet .lb-rank-row{min-height:70px;gap:7px;padding:0 3px 0 2px;border:solid transparent;border-width:14px 12px;margin:0;border-radius:11px;border-image:url(assets/forge/frame-iron.webp) 78 84/20px 21.5px stretch;box-shadow:none;background-origin:border-box!important;background-clip:border-box!important;box-sizing:border-box}
+html.v4 #lb-rank-sheet .lb-rank-row{min-height:70px;gap:7px;padding:11px 12px 11px 11px;border:solid transparent;border-width:3px;margin:0;border-radius:13px;border-image:url(assets/forge/frame-iron.webp) 78 84/20px 21.5px stretch;box-shadow:none;background-origin:border-box!important;background-clip:padding-box!important;box-sizing:border-box}   /* W1689 - the card art stops 3px in, under the rail: it showed as a bright line outside the frame */
 html.v4 #lb-rank-sheet :is(.lb-rank-row--hof,.lb-rank-row--club-100k):first-of-type{border-image-source:url(assets/forge/frame-you.webp);border-image-slice:108 120}
 html.v4 #lb-rank-sheet :is(.lb-rank-row--medal2,:is(.lb-rank-row--hof,.lb-rank-row--club-100k):nth-of-type(2)){border-image-source:url(assets/forge/frame-silver.webp)}
 html.v4 #lb-rank-sheet :is(.lb-rank-row--medal3,:is(.lb-rank-row--hof,.lb-rank-row--club-100k):nth-of-type(3)){border-image-source:url(assets/forge/frame-bronze.webp)}
@@ -40412,6 +40413,7 @@ html.v4 #lb-rank-sheet .lb-list-foot{font:500 13px/18px var(--fg-s);letter-spaci
 
 html.v4 #lb-rank-sheet :is(.lb-rank-row,.lb-you-foot-row){overflow:visible}
 html.v4 #lb-rank-sheet .bgfx{border:0;box-shadow:none;border-radius:8px}
+html.v4 #lb-rank-sheet .lb-rank-row .bgfx--row{inset:11px 9px}
 html.v4 #lb-rank-sheet .bgfx::before,html.v4 #lb-rank-sheet .bgfx::after{border:0;box-shadow:none}
 html.v4 #lb-rank-sheet .lb-rank-leader{background-image:linear-gradient(96deg,rgba(9,8,22,.62),rgba(9,8,22,.3) 46%,rgba(12,9,28,.12)),var(--lb-row-art,url(assets/backgrounds/lb-hero.webp))!important;background-size:auto,cover!important;background-position:0 0,center 30%!important}
 /* W1585 stands: the row cut on the #1 card too, so the tower is between the name and the number */
