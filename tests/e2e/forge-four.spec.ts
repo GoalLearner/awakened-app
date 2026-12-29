@@ -141,7 +141,7 @@ test('Briefing: the fact opens and closes; a day at the goal is gold; "Set a goa
   expect(await page.evaluate(() => [...document.querySelectorAll('[class*="goal"],[id*="goal"]')].some((e) => { const q = e.getBoundingClientRect(); return q.width > 200 && q.height > 100; }))).toBe(true);
   if (SHOTS) await page.screenshot({ path: SHOTS + '/goal.png' });
 });
-for (const [lang, w, h] of [['en', 375, 812], ['de', 375, 812], ['es', 375, 812], ['fr', 375, 812], ['ja', 375, 812], ['de', 430, 932], ['fr', 430, 932], ['es', 430, 932], ['ja', 430, 932]] as [string, number, number][])
+for (const [lang, w, h] of [['en', 375, 812], ['de', 375, 812], ['es', 375, 812], ['fr', 375, 812], ['ja', 375, 812], ['de', 430, 932], ['fr', 430, 932], ['es', 430, 932], ['ja', 430, 932], ['ko', 375, 812], ['ko', 430, 932]] as [string, number, number][])
   test(`all four pages in ${lang} at ${w}: in that language, nothing cut off, nothing sideways`, async ({ page }) => {
     await boot(page, w, h, { hb_points: '330', hb_lang: lang });
     await rank(page); expect(await cut(page, '#rank-popup')).toEqual([]); if (lang !== 'en') await expect(page.locator('#rank-popup')).not.toContainText(/Last 7 days|A day|XP to/); await page.locator('#rank-popup-close').click();
@@ -152,5 +152,5 @@ for (const [lang, w, h] of [['en', 375, 812], ['de', 375, 812], ['es', 375, 812]
     await page.locator('#settings-close').click(); await page.waitForTimeout(500);
     await brief(page); expect(await cut(page, '#tb-root')).toEqual([]);
     expect(await page.locator('#tb-root .tb-sheet').evaluate((s) => s.scrollHeight - s.clientHeight)).toBeLessThanOrEqual(0);
-    if (lang !== 'en') { await expect(page.locator('#tb-root')).not.toContainText(/Pact flames|Last week|Write a review|Sleep|Hold to/); await expect(page.locator('#tb-root .tb-date')).toHaveText(({ de: 'So, 27.\u00a0Dez.', es: 'dom 27 dic', fr: 'dim. 27 déc.', ja: '12月27日(日)' } as Record<string, string>)[lang]); }
+    if (lang !== 'en') { await expect(page.locator('#tb-root')).not.toContainText(/Pact flames|Last week|Write a review|Sleep|Hold to/); await expect(page.locator('#tb-root .tb-date')).toHaveText(({ de: 'So, 27.\u00a0Dez.', es: 'dom 27 dic', fr: 'dim. 27 déc.', ja: '12月27日(日)', ko: '12월 27일(일)' } as Record<string, string>)[lang]); }
   });

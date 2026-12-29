@@ -1,0 +1,381 @@
+~To go|남음
+~{0}-RANK SHADOW · +{1}%|{0}랭크 그림자 · +{1}%
+~{0}-RANK SHADOW · +{1}% · KNEELING|{0}랭크 그림자 · +{1}% · 무릎 꿇음
+~{0} steps · daily mean|{0}걸음 · 하루 평균
+~{0} flights · daily mean|{0}층 · 하루 평균
+~{0} 7h+ nights · per week|7시간 이상 잔 밤 {0}번 · 주당
+~{0} training days · per week|훈련한 날 {0}일 · 주당
+~{0} days|{0}일
+~{0} day|{0}일
+~{0} hour|{0}시간
+~{0} minutes|{0}분
+~{0} weeks|{0}주
+~{0} SHADOWS|그림자 {0}
+~{0} SPOTS|{0}계단
+~{0} SPOT|{0}계단
+~▲ UP {0} SPOTS|▲ {0}계단 상승
+~▲ UP {0} SPOT|▲ {0}계단 상승
+~▼ DOWN {0} SPOTS|▼ {0}계단 하락
+~▼ DOWN {0} SPOT|▼ {0}계단 하락
+~{0} letters|편지 {0}통
+~{0} kills|처치 {0}회
+~{0} wins|{0}승
+~{0} hunter|헌터 {0}명
+~{0} friends|친구 {0}명
+~{0} friend|친구 {0}명
+~{0} relics|유물 {0}개
+~{0} hunts|사냥 {0}개
+~{0} rounds|{0}라운드
+~{0} replies|답글 {0}개
+~{0} reply|답글 {0}개
+~{0} floors|{0}층
+~{0} weeks left|{0}주 남음
+~{0}d {1}h left|{0}일 {1}시간 남음
+~· {0} spots|· {0}계단
+~· {0} spot|· {0}계단
+~sent to {0} hunter|헌터 {0}명에게 보냄
+~{0}s ago|{0}초 전
+~{0}m ago|{0}분 전
+~{0}h ago|{0}시간 전
+~{0}d ago|{0}일 전
+~{0}w ago|{0}주 전
+~{0} days ago|{0}일 전
+~{0} weeks ago|{0}주 전
+~{0} min ago|{0}분 전
+~{0} hr ago|{0}시간 전
+~a week ago|일주일 전
+~a while ago|얼마 전
+~yesterday|어제
+~today|오늘
+~{0} minutes ago|{0}분 전
+~{0} hours ago|{0}시간 전
+~{0} hour ago|{0}시간 전
+~{0} minute ago|{0}분 전
+~{0} day ago|{0}일 전
+~Rally horn sent to {0} hunter{1}|헌터 {0}명에게 소집 나팔을 보냈습니다{1}
+~{0} cancelled the invite.|{0} 님이 초대를 취소했습니다.
+~Say a little more — at least 8 characters.|조금 더 써 주세요 — 최소 8자.
+~+{0} STRENGTH +{1} DEFENSE|힘 +{0} 방어 +{1}
+~+{0} STRENGTH +{1} SPEED|힘 +{0} 속도 +{1}
+~+{0} DEFENSE +{1} SPEED|방어 +{0} 속도 +{1}
+~+{0} STRENGTH +{1} DEFENSE +{2} SPEED|힘 +{0} 방어 +{1} 속도 +{2}
+~FALTERS|비틀거림
+~BREAKS|무너짐
+~{0}-Day Streak|{0}일 연속
+~{0} Day Streak|{0}일 연속
+~{0} day streak|{0}일 연속
+~{0}-day streak|{0}일 연속
+~TRANSLATE|번역
+~TRANSLATING…|번역 중…
+~SHOW ORIGINAL|원문 보기
+~⇄ Translate|⇄ 번역
+~This post is already in your language.|이미 내 언어로 쓴 글입니다.
+~Could not translate. Check that Apple’s Translate app is installed.|번역하지 못했습니다. Apple의 번역 앱이 설치되어 있는지 확인하세요.
+~This post cannot be translated.|이 글은 번역할 수 없습니다.
+~Could not translate. Try again.|번역하지 못했습니다. 다시 시도하세요.
+~AUTO-TRANSLATE|자동 번역
+~Auto-translate turned off.|자동 번역을 껐습니다.
+~Daily Goal|하루 목표
+~steps a day|하루 걸음
+~{0}% up|{0}% 증가
+~{0}% down|{0}% 감소
+~Goal {0}|목표 {0}
+~Set a goal|목표 정하기
+~{0} from tomorrow|내일부터 {0}
+~You usually walk {0} steps|평소 {0}걸음을 걷습니다
+~Your new goal starts tomorrow|새 목표는 내일부터 시작됩니다
+~Set goal|목표 저장
+~Remove goal|목표 삭제
+~Lower|낮추기
+~Higher|높이기
+~SEEN BY {0}|{0}명 봄
+~Set your own daily goal.|나만의 하루 목표를 정하세요.
+~Your daily goal|나의 하루 목표
+~Pick your number of steps in Today’s Briefing or the Ledger. It stands on your Steps line as a flag, and reaching it pays 10 XP on top of the day's 100.|오늘의 브리핑이나 장부에서 걸음 수를 고르세요. 걸음 선에 깃발로 표시되고, 목표에 닿으면 그날의 100 XP에 더해 10 XP를 받습니다.
+~Your steps, day by day|하루하루의 걸음
+~The Ledger draws your steps for every week, and Today’s Briefing shows this one. The days you reached your goal are gold.|장부에는 매주 걸음이, 오늘의 브리핑에는 이번 주 걸음이 그려집니다. 목표에 닿은 날은 금빛입니다.
+~Your step goal for {0}|{0} 걸음 목표
+~Active calories|활동 칼로리
+~No steps yet this week.|이번 주에는 아직 걸음이 없습니다.
+~Connect Apple Health to see your steps.|걸음을 보려면 Apple 건강을 연결하세요.
+~Rank|랭크
+~Share card|카드 공유
+~Needs this drop|이 드롭이 필요함
+~A new look|새로운 모습
+~Status, Hunts, Co-op, Team Battles and Your Hunts are redrawn in carved metal and stone. Your rank stays at the top, and the tabs are now at the bottom.|상태, 사냥, 협동, 팀 전투, 내 사냥을 새긴 금속과 돌로 새로 그렸습니다. 랭크는 항상 위에, 탭은 이제 아래에 있습니다.
+~1 hunt|사냥 1개
+~Step done. Claim +{0} souls|걸음 완료. +{0}소울 받기
+~{0} hunts live|진행 중인 사냥 {0}개
+~1 hunt live|진행 중인 사냥 1개
+~Everything else always counts.|나머지는 모두 항상 인정됩니다.
+~the day was full|그날은 가득 찼습니다
+~already paid today|오늘 이미 받음
+~{0} steps today. {1} is yours.|오늘 {0}걸음. {1}은(는) 당신 것입니다.
+~{0} steps today. One tap takes both.|오늘 {0}걸음. 한 번 탭하면 둘 다 받습니다.
+~{0} steps today. One tap takes all {1}.|오늘 {0}걸음. 한 번 탭하면 {1}개 모두 받습니다.
+~{0} flights today. {1} is yours.|오늘 {0}층. {1}은(는) 당신 것입니다.
+~{0} flights today. One tap takes both.|오늘 {0}층. 한 번 탭하면 둘 다 받습니다.
+~{0} flights today. One tap takes all {1}.|오늘 {0}층. 한 번 탭하면 {1}개 모두 받습니다.
+~{0} workout minutes today. {1} is yours.|오늘 운동 {0}분. {1}은(는) 당신 것입니다.
+~{0} workout minutes today. One tap takes both.|오늘 운동 {0}분. 한 번 탭하면 둘 다 받습니다.
+~{0} workout minutes today. One tap takes all {1}.|오늘 운동 {0}분. 한 번 탭하면 {1}개 모두 받습니다.
+~{0} h {1} m last night. {2} is yours.|어젯밤 {0}시간 {1}분. {2}은(는) 당신 것입니다.
+~{0} h {1} m last night. One tap takes both.|어젯밤 {0}시간 {1}분. 한 번 탭하면 둘 다 받습니다.
+~{0} h {1} m last night. One tap takes all {2}.|어젯밤 {0}시간 {1}분. 한 번 탭하면 {2}개 모두 받습니다.
+~{0} h last night. {1} is yours.|어젯밤 {0}시간. {1}은(는) 당신 것입니다.
+~{0} h last night. One tap takes both.|어젯밤 {0}시간. 한 번 탭하면 둘 다 받습니다.
+~{0} h last night. One tap takes all {1}.|어젯밤 {0}시간. 한 번 탭하면 {1}개 모두 받습니다.
+~Odds|확률
+~Tactician-class|전술가급
+~Strategist-class|전략가급
+~Final boss|최종 보스
+~The climb resumes tomorrow|등반은 내일 다시 시작됩니다
+~Test build|테스트 빌드
+~Fight any boss|아무 보스와 싸우기
+~Lives|도전 기회
+~Total gear bonus|장비 보너스 합계
+~Adjust in Armory ›|무기고에서 조정 ›
+~{0} of {1} marching · +{2}%|{1} 중 {0} 행진 중 · +{2}%
+~Marching|행진 중
+~At rest|휴식 중
+~Shadow Army roster ›|그림자 군대 명단 ›
+~Tough|강인함
+~Cape|망토
+~Boss|보스
+~Ring|반지
+~1% · this week|1% · 이번 주
+~{0} min left|{0}분 남음
+~No relics|유물 없음
+~Max rank reached|최고 랭크 도달
+~Last 7 days|최근 7일
+~A day|하루
+~Kill earns|처치 보상
+~Engage cost|도전 비용
+~View transactions|거래 내역 보기
+~Account|계정
+~Sound|소리
+~Help & About|도움말 및 정보
+~Legal|법적 고지
+~1-day streak|1일 연속
+~Power|전투력
+~8K Streak|8K 연속 기록
+~Starts tomorrow|내일 시작
+~Starts in {0} days|{0}일 후 시작
+~From January 1, walk 8,000 steps every day. How long can you go?|1월 1일부터 매일 8,000걸음을 걸으세요. 얼마나 오래 이어 갈 수 있나요?
+~1 day in a row|1일 연속
+~{0} days in a row|{0}일 연속
+~Still alive|아직 이어지는 중
+~Walk 8,000 steps today to start|오늘 8,000걸음을 걸으면 시작됩니다
+~{0} / 8,000|{0} / 8,000
+~Done today|오늘 완료
+~{0} to go|{0} 남음
+~Name|이름
+~No streaks yet|아직 연속 기록이 없습니다
+~On the way|가는 중
+~{0} to the 100K Club|10만 클럽까지 {0}
+~Streak ended|연속 기록 종료
+~From January 1, walk 8,000 steps every day and climb a new board. Miss a day and your row gets a skull until you beat your old streak.|1월 1일부터 매일 8,000걸음을 걸어 새 순위표에 오르세요. 하루를 놓치면 예전 기록을 넘을 때까지 내 줄에 해골이 붙습니다.
+~TAP TO REVEAL|탭하여 공개
+~Boots of the Sixty-Day March|예순 날 행군의 장화
+~of the Sixty-Day March|예순 날 행군의
+~Sixty days on the road. Not one missed.|길 위의 예순 날. 하루도 빠지지 않았다.
+~Walk 8,000 steps a day, 60 days in a row|60일 연속 하루 8,000걸음 걷기
+~Walk 8,000 steps a day, 60 days in a row. Can’t be bought or sold.|60일 연속 하루 8,000걸음 걷기. 사거나 팔 수 없습니다.
+~60 days of 8,000 steps|8,000걸음을 60일
+~8,000 steps a day, 60 days in a row|60일 연속 하루 8,000걸음
+~8,000 STEPS A DAY|하루 8,000걸음
+~60 DAYS IN A ROW|60일 연속
+~8K STREAK|8K 연속 기록
+~The march is yours.|이 행군은 당신의 것입니다.
+~Yours to keep, even when the streak ends.|연속 기록이 끝나도 계속 당신 것입니다.
+~{0} / {1} days|{0} / {1}일
+~Walk 8,000 steps a day for 60 days in a row and earn a Mega-Rare pair of boots. Nobody can buy them.|60일 연속 하루 8,000걸음을 걸어 메가 희귀 장화를 얻으세요. 누구도 살 수 없습니다.
+~Start a new streak|새 연속 기록 시작
+~Best: 1 day|최고: 1일
+~Best: {0} days|최고: {0}일
+~Today is saved|오늘은 저장되었습니다
+~Miss one day and your streak ends. From 7 days up it stays on the board, crossed out.|하루를 놓치면 연속 기록이 끝납니다. 7일 이상이면 줄이 그어진 채 순위표에 남습니다.
+~From January 1, reach 8,000 steps every day and open the app before midnight to save it. Miss one day and the streak ends, but its row stays on the board, crossed out.|1월 1일부터 매일 8,000걸음을 채우고 자정 전에 앱을 열어 저장하세요. 하루를 놓치면 연속 기록은 끝나지만, 줄이 그어진 채 순위표에 남습니다.
+~8K Streak rules|8K 연속 기록 규칙
+~Walk 8,000 steps every day, starting January 1, 2027.|2027년 1월 1일부터 매일 8,000걸음을 걸으세요.
+~Reach 8,000 and open Awakened before midnight, or the day is lost.|8,000걸음을 채우고 자정 전에 Awakened를 여세요. 그러지 않으면 그날은 사라집니다.
+~Miss one day and the streak ends. No exceptions.|하루를 놓치면 연속 기록이 끝납니다. 예외는 없습니다.
+~Ended streaks of 7 days or more stay on the board, crossed out.|끝난 기록도 7일 이상이면 줄이 그어진 채 순위표에 남습니다.
+~Start again any time. Each streak gets its own row.|언제든 다시 시작하세요. 연속 기록마다 줄이 따로 생깁니다.
+~Most days ranks first. Ties go to more steps.|날이 많을수록 순위가 높습니다. 같으면 걸음이 많은 쪽이 앞섭니다.
+~Steps typed into Apple Health don’t count.|Apple 건강에 직접 입력한 걸음은 인정되지 않습니다.
+~60 days in one streak earns the Boots of the Sixty-Day March.|한 번에 60일을 이어 가면 예순 날 행군의 장화를 얻습니다.
+~Late start? Open the app by January 10 and your days since January 1 count.|늦게 시작했나요? 1월 10일까지 앱을 열면 1월 1일부터의 날이 인정됩니다.
+~Your {0}-day streak|나의 {0}일 연속 기록
+~Reach 8,000 steps and open Awakened before midnight.|8,000걸음을 채우고 자정 전에 Awakened를 여세요.
+~Board|순위표
+~{0} · {1} hunters|{0} · 헌터 {1}명
+~{0} · {1} hunter|{0} · 헌터 {1}명
+~Replace {0}|{0} 교체
+~Mega-rare drop|메가 희귀 드롭
+~⚔ Special attack unlocked:|⚔ 특수 공격 해금:
+~Slot empty|빈 칸
+~+{0} Strength +{1} Defense +{2} Speed|힘 +{0} 방어 +{1} 속도 +{2}
+~+{0} Strength +{1} Defense|힘 +{0} 방어 +{1}
+~+{0} Strength +{1} Speed|힘 +{0} 속도 +{1}
+~+{0} Defense +{1} Speed|방어 +{0} 속도 +{1}
+~Earned {0}|획득 {0}
+~{0} new|새 항목 {0}
+~1 new|새 항목 1
+~· seen by {0}|· {0}명 봄
+~{0} replies · seen by {1}|답글 {0}개 · {1}명 봄
+~{0} reply · seen by {1}|답글 {0}개 · {1}명 봄
+~Replying takes {0} rank · you are {1}|답글은 {0}랭크부터 · 현재 {1}
+~Beat Ascent floor {0}|승천의 탑 {0}층 돌파
+~Beat Co-op Gate {0}|협동 게이트 {0} 격파
+~every weekly boss|모든 주간 보스
+~Preview a Mega-Rare drop|메가 희귀 드롭 미리보기
+~All six mythics, one after another · nothing is saved|신화 여섯을 차례로 · 저장되지 않습니다
+~Drops from {0} in Co-op Gate {1} and from {2}|협동 게이트 {1}의 {0}과(와) {2}에게서 드롭
+~one day streak|일 연속
+~Swap {0}|{0} 교체
+~Select {0}|{0} 선택
+~Back to training|훈련으로 돌아가기
+~Any {0}|{0} 아무거나
+~All {0}|{0} 전체
+~Mega|메가
+~Reach S+|S+ 도달
+~Reach S|S 도달
+~Reach A|A 도달
+~Reach C|C 도달
+~100K Step Club, or Founder|10만 걸음 클럽 또는 창립자
+~1 shadow|그림자 1
+~Avg steps a day|하루 평균 걸음
+~100K club|10만 클럽
+~100K club ×{0}|10만 클럽 ×{0}
+~200K week|20만 걸음 주
+~300K week|30만 걸음 주
+~20K day|2만 걸음 날
+~{0} anomalies|이상 현상 {0}
+~{0} mythics|신화 {0}
+~Weekly #1 ×{0}|주간 1위 ×{0}
+~Weekly #1|주간 1위
+~{0} in a day|하루 {0}
+~{0} shadows|그림자 {0}
+~Resting|휴식 중
+~Kneeling|무릎 꿇음
+~No shadows yet|아직 그림자 없음
+~{0} of {1} slots marching|{1}칸 중 {0}칸 행진 중
+~{0} of {1} slot marching|{1}칸 중 {0}칸 행진 중
+~{0} slots at your rank|현재 랭크에서 {0}칸
+~{0} slot at your rank|현재 랭크에서 {0}칸
+~The army kneels, unfed {0} days|군대가 {0}일째 굶주려 무릎 꿇고 있습니다
+~wants to join your guild|님이 길드에 들어오고 싶어 합니다
+~Rejoin the fight|전투 복귀
+~Lobby|대기실
+~Best gate, fewest rounds|최고 게이트, 최소 라운드
+~· Best gate, fewest rounds|· 최고 게이트, 최소 라운드
+~Kill {0}|처치 {0}
+~every kill|처치마다
+~{0} every kill|처치마다 {0}
+~Round {0}|{0}라운드
+~Gate {0} · Round {1}|게이트 {0} · {1}라운드
+~Fight Floor {0}|{0}층 도전
+~New class: {0}|새 클래스: {0}
+~Two marks to {0}|{0}까지 표식 둘
+~One mark to {0}|{0}까지 표식 하나
+~total XP|총 XP
+~days active|활동일
+~day active|활동일
+~souls, a gift from the First Awakened|소울, 첫 번째 각성자의 선물
+~Hunter Report|헌터 보고서
+~{0} lives left today|오늘 도전 기회 {0}번 남음
+~{0} life left today|오늘 도전 기회 {0}번 남음
+~{0} left today|오늘 {0} 남음
+~Pair|조
+~Bond|유대
+~Surge|분노
+~Seen|읽음
+~Sent|보냄
+~Packing|준비 중
+~Gate|게이트
+~Both|둘 다
+~Full|가득 참
+~Supplies|보급품
+~Champion|챔피언
+~Turn your steps into an RPG|걸음을 RPG로
+~Floor {0} · Cleared|{0}층 · 클리어
+~Floor {0} · Won|{0}층 · 승리
+~Gate {0} · Cleared|게이트 {0} · 클리어
+~Exit|나가기
+~Rec. {0}|권장 {0}
+~New|새로움
+~The game is redrawn in carved metal and stone. Your rank stays at the top, and the tabs are now at the bottom.|게임을 새긴 금속과 돌로 새로 그렸습니다. 랭크는 항상 위에, 탭은 이제 아래에 있습니다.
+~E-Rank|E랭크
+~D-Rank|D랭크
+~C-Rank|C랭크
+~B-Rank|B랭크
+~A-Rank|A랭크
+~S-Rank|S랭크
+~S+-Rank|S+랭크
+~The climb is not granted. It is recorded.|등반은 주어지지 않는다. 기록될 뿐이다.
+~A rank is not given. It is witnessed.|랭크는 주어지지 않는다. 증명될 뿐이다.
+~What you repeated, you became.|되풀이한 것이 곧 당신이 되었다.
+~The hunt became record.|사냥은 기록이 되었다.
+~The threshold remains. So do you.|문턱은 그대로다. 당신도 그대로다.
+~You have been acknowledged.|당신은 인정받았습니다.
+~Eligible with: all {0} partners|가능한 파트너: {0}명 모두
+~{0}% from {1} or {2}|{1} 또는 {2}에게서 {0}%
+~Erebus|에레보스
+~Reach {0} rank|{0}랭크 도달
+~REWARDS|보상
+~You used {0}!|{0}을(를) 사용했습니다!
+~Top|최고
+~Idea|아이디어
+~Bug|버그
+~Bugs|버그
+~Bond: {0} bosses|유대: 보스 {0}
+~Bond: {0} boss|유대: 보스 {0}
+~weapon|무기
+~cape|망토
+~helm|투구
+~ring|반지
+~amulet|목걸이
+~preview|미리보기
+~Falters|비틀거림
+~Breaks|무너짐
+~Level up|레벨 업
+~Stat mastered|능력치 통달
+~Bonus +{0} XP|보너스 +{0} XP
+~Max level|최고 레벨
+~Day {0} of your ascent|승천 {0}일째
+~Let's go|갑시다
+~Open the raid|레이드 열기
+~Apple Health verifies every step on the leaderboard. The Club is permanent. Once earned, always yours.|순위표의 모든 걸음은 Apple 건강이 인증합니다. 클럽은 영구적입니다. 한번 얻으면 영원히 당신의 것입니다.
+~{0} chose the path of the Warrior.|{0} 님은 전사의 길을 택했다.
+~{0} chose the path of the Assassin.|{0} 님은 암살자의 길을 택했다.
+~{0} chose the path of the Tank.|{0} 님은 탱커의 길을 택했다.
+~{0} walked every path.|{0} 님은 모든 길을 걸었다.
+~Not because strength came naturally. Because weakness had become unbearable.|힘을 타고나서가 아니다. 약함을 더는 견딜 수 없었기 때문이다.
+~Not because focus came easily. Because distraction had cost too much.|집중이 쉬워서가 아니다. 흐트러짐의 대가가 너무 컸기 때문이다.
+~Not because nothing tested it. Because breaking had stopped being an option.|시련이 없어서가 아니다. 무너지는 것은 더 이상 선택지가 아니었기 때문이다.
+~Not because of luck. Because one path was never enough.|운이 좋아서가 아니다. 하나의 길로는 결코 충분하지 않았기 때문이다.
+~The Awakening had begun.|각성은 이미 시작되었다.
+~Body|갑옷
+~Boots|신발
+~Gloves|장갑
+~Amulet|목걸이
+~Level {0} · Max|레벨 {0} · 최고
+~Level {0}|레벨 {0}
+~Level {0} in a stat|능력치 하나 레벨 {0}
+~Level {0} in all three stats, kept even|세 능력치 모두 고르게 레벨 {0}
+~Your hunter. Tap to change your look|당신의 헌터. 탭하여 외형을 바꾸세요
+~You choose what a win trains: Strength, Defense, Speed, or all three evenly. All of a win’s XP goes into your stats too, most of it into your pick. Level 20 is the top.|승리로 무엇을 단련할지 직접 고릅니다. 힘, 방어, 속도 중 하나, 또는 셋을 고르게. 승리로 얻은 XP는 모두 능력치에도 들어가며, 대부분은 고른 능력치로 갑니다. 최고 레벨은 20입니다.
+~Tap to seal the pact|탭하여 서약 맺기
+~Summit|정상
+~To beat|돌파까지
+~Begin the Ascent|오르기 시작
+~Enter the new week|새로운 주 시작하기
+~Start the week|이번 주 시작하기
+~Week complete|한 주 완료
+~Champion · week complete|챔피언 · 한 주 완료
+~{0} steps — your best week yet.|{0}걸음. 지금까지 가장 좋은 주입니다.
+~{0} steps — your second-best week.|{0}걸음. 두 번째로 좋은 주입니다.
+~{0} steps — your third-best week.|{0}걸음. 세 번째로 좋은 주입니다.
+~{0}-rank boss · first kill|{0}랭크 보스 · 첫 처치
+~Awakened reads your steps, sleep and workouts from Apple Health. They run your boss hunts, the Worldgate and the boards.|Awakened는 Apple 건강에서 걸음, 수면, 운동을 읽습니다. 보스 사냥, 월드게이트, 순위표가 이 기록으로 움직입니다.

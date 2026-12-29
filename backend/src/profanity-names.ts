@@ -20,12 +20,15 @@ export const NAMES_LONG: ReadonlyArray<string> = [
   'derfuehrer', 'derfuhrer', 'meinfuehrer', 'meinfuhrer', 'arbeitmachtfrei', 'blutundehre', 'auschwitz', 'holocaust', 'endloesung', 'homosex',
   // Japanese in Latin letters
   'chinpo', 'chimpo', 'ochinchin', 'yariman', 'yarichin', 'paizuri', 'oppai', 'kintama', 'kusogaki', 'kusoyaro', 'kichigai', 'shinajin', 'burakumin', 'sekkusu', 'sekusu', 'lolicon', 'lolikon', 'rorikon', 'shotacon', 'shotakon', 'ferachio', 'reipu', 'shinekasu',
+  // Korean in Latin letters
+  'ssibal', 'sshibal', 'sibalnom', 'shibalnom', 'sibalnyeon', 'shibalnyeon', 'sibalnyon', 'shibalnyon', 'sibalsaekki', 'shibalsaekki', 'gaesaekki', 'gaesaeki', 'gaeseki', 'gaesekki', 'gaesaki', 'jotgat', 'jjokbari', 'jjangkkae', 'kkamdungi', 'changnyeo', 'ssangnyeon', 'neugeumma', 'nigeumma', 'nimireol',
 ];
 export const NAMES_SHORT: ReadonlyArray<string> = [
   'puta', 'putas', 'puto', 'putos', 'puton', 'putona', 'putero', 'verga', 'vergas', 'culo', 'culos', 'culero', 'culera', 'culeros', 'polla', 'pollas', 'cono', 'conos', 'conazo', 'tetas', 'pene', 'penes', 'joto', 'jotos', 'jotito', 'pija', 'pijas', 'follar', 'follame', 'mamada', 'mamadas', 'violar', 'matate', 'muerete', 'bollera', 'sidoso', 'subnormal', 'judio', 'judios', 'hdp', 'ctm', 'hdlgp', 'lptm',
   'pute', 'putes', 'fdp', 'ntm', 'niquer', 'batard', 'batards', 'salop', 'pede', 'pedes', 'negre', 'negres', 'bicot', 'bicots', 'youpin', 'youpins', 'gouine', 'gouines', 'nichon', 'nichons', 'bamboula', 'juif', 'juifs', 'juive', 'feuj', 'violer',
   'arsch', 'hure', 'huren', 'huso', 'fotz', 'wichs', 'wichse', 'wixer', 'fick', 'fickt', 'ficken', 'ficker', 'ficke', 'nutte', 'nutten', 'schwanz', 'spast', 'spasti', 'spasten', 'neger', 'negern', 'negerin', 'kanake', 'kanaken', 'kanacke', 'kanacken', 'polacke', 'itaker', 'bumsen', 'behindert', 'behinderter', 'saujude',
   'manko', 'omanko', 'kuso', 'chinchin', 'onani', 'gaiji',
+  'sibal', 'shibal', 'byungsin', 'byungshin', 'byeongsin', 'byeongshin', 'jiral', 'jaji',
 ];
 /** Real names, places and everyday words the lists (English ones too) would refuse. */
 export const NAMES_BENIGN: ReadonlyArray<string> = [
@@ -34,7 +37,7 @@ export const NAMES_BENIGN: ReadonlyArray<string> = [
   'weniger', 'einiger', 'sonniger', 'koeniger', 'schoeniger', 'klang', 'tolgay', 'gayatri', 'nagaya', 'jewgeni', 'jewhen', 'therapeut', 'terapeut', 'pissarro', 'vandyke', 'japon', 'niigata', 'nigata', 'onigashima', 'hospici', 'perspicaz', 'suspicaz', 'kuntz', 'kunterbunt', 'slutsky', 'nightwatch', 'wrapped', 'rappel', 'frapp', 'attrap', 'konigreich', 'koenigreich', 'schwanken', 'dickmann', 'dickman', 'dickel', 'spickzettel',
 ];
 /** What two of them become once doubled letters are folded, when that is an ordinary word: Conard (a surname), sopaipilla. */
-export const NAMES_SKIP_COLLAPSED: ReadonlyArray<string> = ['conard', 'opai'];
+export const NAMES_SKIP_COLLAPSED: ReadonlyArray<string> = ['conard', 'opai', 'sibal'];
 /** A small word glued to the front: "elputo", "laputa", "lapute", "xpolla". */
 export const NAMES_LEAD = /^(?:el|la|los|las|le|les|un|une|una|der|die|das|the|mr|x{1,3})(?=[a-z]{4})/;
 /** 14/88, the neo-Nazi number, however it is spaced. "88" alone is a birth year. */
