@@ -106,6 +106,8 @@ intro modes, -12 LUFS; floor 104's acts -13.5 / -12.5 / -11.5), loop points writ
 | `sfx_achievement.m4a` (+`.mp3`) | SHIPPING (main screen) | sfx_achievement — Suno (paid plan) generation, commercial license, 2026-06-11 |
 | `sfx_stat_up.m4a` (+`.mp3`) | SHIPPING (main screen) | sfx_stat_up — Suno (paid plan) generation, commercial license, 2026-06-11 |
 | `sfx_rare_drop.m4a` (+`.mp3`) | SHIPPING (main screen) | sfx_rare_drop — Suno (paid plan) generation, commercial license, 2026-06-11 |
+| `note_hunt.wav` | SHIPPING (every notification) | cut from sfx_surge_full — Suno (paid plan) generation, commercial license; .wav because iOS plays no .m4a there |
+| `note_drop.wav` | SHIPPING (a relic-drop notification) | cut from sfx_rare_drop — Suno (paid plan) generation, commercial license, 2026-06-11 |
 | `sfx_perfect_day.m4a` (+`.mp3`) | SHIPPING (main screen; candidate B — "Glorious" take — chosen by loudness consistency, A archived) | sfx_perfect_day — Suno (paid plan) generation, commercial license, 2026-06-11 |
 | `sfx_hall_greeting.m4a` (+`.mp3`) | SHIPPING (once-daily first-tap greeting) | sfx_hall_greeting — Suno (paid plan) generation, commercial license, 2026-06-11 |
 | `sfx_habit_check.m4a` (+`.mp3`) | SHIPPING (habit check; W303 batch, 2026-06-14) | sfx_habit_check — generated with the June SFX prompt set (Suno per the batch); license line backfilled 2026-12-03, confirm the source date |

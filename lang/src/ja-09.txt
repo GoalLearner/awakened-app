@@ -481,3 +481,7 @@
 ~{0}th kill · Souls only|{0}回目の討伐・ソウルのみ
 ~{0} h {1} m last night|昨夜の睡眠 {0}時間{1}分
 ~{0} h last night|昨夜の睡眠 {0}時間
+~Ultra-Rare drop from {0}|{0}のウルトラレアドロップ
+~Mega-Rare drop from {0}|{0}のメガレアドロップ
+~Ultra-Rare drop|ウルトラレアドロップ
+~Mega-Rare drop|メガレアドロップ

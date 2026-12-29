@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.13';   // 4.0.12 (build 827) went to review 2026-12-27
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.13-w1678';   // 4.0.11
+  const APP_BUILD_TAG = '4.0.13-w1679';   // 4.0.11
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -2843,6 +2843,58 @@
       }
     } catch (_) {}
   }
+  // ── Notifications, dressed ── W1679 (owner 2026-12-28: "Any way we can make notifications more appealing or cool"; "Yes add the
+  // notification upgrade to build 833"). Apple draws the box, the font and the colours; the picture, the sound and the words are ours.
+  // iOS plays a named sound from Library/Sounds and its own when the file is not there, so the two are written there once.
+  const NOTE_SOUNDS = ['note_hunt.wav', 'note_drop.wav'], NOTE_SOUND_KEY = 'hb_note_sounds', NOTE_SOUND_V = '1';
+  function _noteFs() {
+    const cap = window.Capacitor, fs = cap && cap.isNativePlatform && cap.isNativePlatform() && cap.Plugins && cap.Plugins.Filesystem;
+    return fs && typeof fs.writeFile === 'function' ? fs : null;
+  }
+  function _noteB64(blob) {
+    return new Promise(function (ok, no) { const r = new FileReader(); r.onload = function () { ok(String(r.result).split(',')[1] || ''); }; r.onerror = no; r.readAsDataURL(blob); });
+  }
+  async function _noteSoundsKeep() {
+    try {
+      const fs = _noteFs(); if (!fs || localStorage.getItem(NOTE_SOUND_KEY) === NOTE_SOUND_V) return false;
+      for (const n of NOTE_SOUNDS) {
+        const r = await fetch('assets/audio/' + n); if (!(r.ok || r.status === 0)) return false;
+        const data = await _noteB64(await r.blob()); if (data.length < 1000) return false;
+        await fs.writeFile({ path: 'Sounds/' + n, data: data, directory: 'LIBRARY', recursive: true });
+      }
+      localStorage.setItem(NOTE_SOUND_KEY, NOTE_SOUND_V); return true;
+    } catch (_) { return false; }
+  }
+  try { setTimeout(_noteSoundsKeep, 6000); } catch (_) {}
+  // The picture, as a JPEG iOS can show (it reads no .webp here): the art on the game's own dark, lit from behind.
+  async function _notePic(src, glow) {
+    try {
+      const fs = _noteFs(); if (!fs || !src || typeof fs.getUri !== 'function') return null;
+      const im = new Image(); im.src = src; await im.decode();
+      const c = document.createElement('canvas'), S = 512; c.width = c.height = S; const x = c.getContext('2d');
+      x.fillStyle = '#0b1017'; x.fillRect(0, 0, S, S);
+      const g = x.createRadialGradient(S / 2, S / 2, 20, S / 2, S / 2, S * .62); g.addColorStop(0, glow || 'rgba(132,66,255,.6)'); g.addColorStop(1, 'rgba(11,16,23,0)'); x.fillStyle = g; x.fillRect(0, 0, S, S);
+      const k = Math.max(S / im.naturalWidth, S / im.naturalHeight), fit = glow ? Math.min(S / im.naturalWidth, S / im.naturalHeight) * .94 : k, w = im.naturalWidth * fit, h = im.naturalHeight * fit;
+      x.drawImage(im, (S - w) / 2, glow ? (S - h) / 2 : Math.min(0, (S - h) * .25), w, h);
+      const path = 'note-' + Date.now() + '-' + Math.floor(Math.random() * 1e6) + '.jpg';   // iOS takes the file away with it: a new one each time
+      await fs.writeFile({ path: path, data: c.toDataURL('image/jpeg', .9).split(',')[1], directory: 'CACHE' });
+      const u = await fs.getUri({ path: path, directory: 'CACHE' });
+      return u && /^file:/.test(u.uri || '') ? [{ id: 'pic', url: u.uri }] : null;
+    } catch (_) { return null; }
+  }
+  // One notification with its picture. Whatever goes wrong with the picture, the words still arrive.
+  async function _noteSend(ln, note, pic, glow) {
+    const at = pic && _noteFs() ? await _notePic(pic, glow) : null;
+    if (at) { try { await ln.schedule(_ntx({ notifications: [Object.assign({}, note, { attachments: at })] })); return true; } catch (_) {} }
+    try { await ln.schedule(_ntx({ notifications: [Object.assign({}, note)] })); } catch (_) {}
+    return false;
+  }
+  try { window.__note = { keep: _noteSoundsKeep, send: _noteSend, drop: _noteDrop }; } catch (_) {}   // QA
+  // A drop: the relic by name, where it came from, its picture and its own sound.
+  function _noteDrop(card, from) {
+    const myth = card.rarity === 'mythic', kind = myth ? 'Mega-Rare' : 'Ultra-Rare';
+    return { title: card.name || 'A relic', body: from ? kind + ' drop from ' + from : kind + ' drop', pic: card.art_path || '', glow: myth ? 'rgba(255,196,72,.62)' : 'rgba(150,86,255,.6)', sound: 'note_drop.wav' };
+  }
   // Signing out: the next person on this phone is not this hunter. One empty, switched-off list.
   function _rhWatchOff() {
     try {
@@ -2878,7 +2930,7 @@
         ? _rhNoteText(lead.metric, lead.value, group.length, BOSSES[lead.bossId].name)
         : _rhNoteText('steps', 6412, 1, BOSSES.the_steel_wolf.name);
       const note = { id: RH_PHONE_NOTE_ID, title: text.title, body: text.body, schedule: { at: new Date(Date.now() + 8000) }, extra: { kind: 'hunt', bossId: lead ? lead.bossId : 'the_steel_wolf' } };
-      Promise.resolve(ln.schedule(_ntx({ notifications: [note] }))).catch(function () {});
+      _noteSend(ln, note, getBossArtPath(note.extra.bossId));
       try { showHabitToast('It arrives in 8 seconds. Leave the app to see it.'); } catch (_) {}
       return note;
     } catch (_) { return null; }
@@ -32991,12 +33043,8 @@
     if (!wasCapped && (dropped.rarity === 'ultra_rare' || dropped.rarity === 'mythic')) {
       try {
         var _isCoopDrop = !!(dropOpts && dropOpts.source === 'coop');
-        var _rLbl = RARITY_LABELS[dropped.rarity] || (dropped.rarity === 'mythic' ? 'Mega-Rare' : 'Ultra-Rare');
-        var _dName = dropped.name || 'a relic';
-        var _body = _isCoopDrop
-          ? (_rLbl + ' relic from ' + ((dropOpts && dropOpts.sourceName) || 'the hunt') + ': ' + _dName)
-          : (_rLbl + ' drop: ' + _dName);
-        _coopLocalNotify('✦ ' + _rLbl + ' drop!', _body);
+        var _nd = _noteDrop(dropped, _isCoopDrop ? dropOpts.sourceName : (BOSSES[bossId] || {}).name);   // W1679
+        _coopLocalNotify(_nd.title, _nd.body, _nd);
       } catch (_) {}
     }
 
@@ -66515,7 +66563,7 @@
   function _wkLetters(a) { return window.AWLang && window.AWLang.week ? window.AWLang.week(a) : a; }   // W1588 — Monday or Sunday first
   function _ownName(n) { try { return window.AWLang ? window.AWLang.own(n) : n; } catch (_) { return n; } }   // W1588 — a hunter's name is never translated
   function _txt(s) { try { return window.AWLang ? window.AWLang.t(s) : s; } catch (_) { return s; } }
-  function _ntx(o) { try { return window.AWLang ? window.AWLang.notif(o) : o; } catch (_) { return o; } }      // W1588 — notifications in the hunter's language
+  function _ntx(o) { try { (o.notifications || []).forEach(function (n) { if (!n.sound) n.sound = 'note_hunt.wav'; }); return window.AWLang ? window.AWLang.notif(o) : o; } catch (_) { return o; } }      // W1588 — notifications in the hunter's language
   function _dn(a) {
     if (a === undefined || a === null) return '';
     if (String(a).trim() === '') return '';
@@ -71367,19 +71415,23 @@
   }
   // Owner 2026-12-27: "a reminder for those with a strong live streak especially after 7-days". 8 PM on the phone, today if the day
   // is not saved yet, and tomorrow; saving the day takes that day's away. The Settings switch and a pause silence it.
+  let _sk8NoteRun = 0;
+  const SK8_NOTE_ART = 'boots_of_the_sixty_day_march.webp';
   function _sk8Remind() {
     try {
       const cap = window.Capacitor, ln = cap && cap.isNativePlatform && cap.isNativePlatform() && cap.Plugins && cap.Plugins.LocalNotifications;
       if (!ln || typeof ln.schedule !== 'function') return null;
       const today = getDeviceLocalDate(), kept = _sk8Kept(), n = _sk8Now(kept && kept.me, today), done = _sk8Mine().d[today] >= SK8_GOAL;
       const quiet = localStorage.getItem('hb_notif_disabled') === '1', paused = parseInt(localStorage.getItem('hb_notif_paused_until') || '0', 10) || 0;
-      const notes = [];
+      const notes = [], run = ++_sk8NoteRun;   // W1679: a later look at the day wins over a picture still being drawn
       if (today >= SK8_FROM && n >= SK8_KEEP && !quiet) [0, 1].forEach(i => {
         const at = new Date(); at.setDate(at.getDate() + i); at.setHours(20, 0, 0, 0);
         // tomorrow's only stands if today is saved: a streak that ends tonight is not nagged about
         if ((i === 0 ? !done : done) && at.getTime() > Date.now() && at.getTime() > paused) notes.push({ id: SK8_NOTE_IDS[i], title: 'Your ' + n + '-day streak', body: 'Reach 8,000 steps and open Awakened before midnight.', schedule: { at: at, allowWhileIdle: true }, extra: { kind: 'streak8k' } });
       });
-      Promise.resolve(ln.cancel({ notifications: SK8_NOTE_IDS.map(id => ({ id: id })) })).catch(() => {}).then(() => { if (notes.length) return ln.schedule(_ntx({ notifications: notes })); }).catch(() => {});
+      Promise.resolve(ln.cancel({ notifications: SK8_NOTE_IDS.map(id => ({ id: id })) })).catch(() => {}).then(async () => {
+        for (const n of notes) { const pic = await _notePic('assets/items/' + SK8_NOTE_ART, 'rgba(255,196,72,.62)'); if (run !== _sk8NoteRun) return; await ln.schedule(_ntx({ notifications: [pic ? Object.assign({}, n, { attachments: pic }) : n] })); }
+      }).catch(() => {});
       return notes;
     } catch (_) { return null; }
   }
@@ -77362,7 +77414,7 @@
       // Crown's table pays souls-only on ~2/3 of wins; older pools no-drop 10-23% too).
       const _gotRelic = !!(dropInfo && dropInfo.card && !dropInfo.wasCapped);
       // W1094 — automatic wins already push once a day from the server; ten friends must not mean ten pings.
-      if (!_uDrop && Number(inst.auto) !== 1) _coopLocalNotify(cfg.name + ' has fallen!', 'Your co-op hunt is won' + (reward > 0 ? ' — +' + reward + ' souls' + (_gotRelic ? ' and a relic claimed.' : '.') : '.'));
+      if (!_uDrop && Number(inst.auto) !== 1) _coopLocalNotify(cfg.name + ' has fallen!', 'Your co-op hunt is won' + (reward > 0 ? ' — +' + reward + ' souls' + (_gotRelic ? ' and a relic claimed.' : '.') : '.'), { pic: getBossArtPath(cfg.id || inst.boss_id) });
     } catch (_) {}
    } catch (_) {}
   }
@@ -77397,22 +77449,20 @@
         coop:            _hrCoopData(inst, {}),
       });
     } catch (_) {}
-    try { _coopLocalNotify('Defeated by ' + cfg.name, 'Your co-op hunt came up short. Rally your ally and call again.'); } catch (_) {}
+    try { _coopLocalNotify('Defeated by ' + cfg.name, 'Your co-op hunt came up short. Rally your ally and call again.', { pic: getBossArtPath(cfg.id || inst.boss_id) }); } catch (_) {}
   }
 
   // Best-effort immediate local-notification (native only; no-op on web / when denied /
   // when the plugin is absent). Leaves a record in the tray + alerts when the resolution
   // is detected on app-resume. Reuses the @capacitor/local-notifications plugin.
-  function _coopLocalNotify(title, body) {
+  function _coopLocalNotify(title, body, o) {   // o: { pic, glow, sound } (W1679)
     try {
       const cap = window.Capacitor;
       const ln = cap && cap.Plugins && cap.Plugins.LocalNotifications;
       if (!ln || !(cap.isNativePlatform && cap.isNativePlatform())) return;
-      ln.schedule(_ntx({ notifications: [{
-        id: (Math.abs(Date.now() % 2000000000) | 0) || 1,
-        title: title, body: body,
-        schedule: { at: new Date(Date.now() + 500) },
-      }] }));
+      const n = { id: (Math.abs(Date.now() % 2000000000) | 0) || 1, title: title, body: body, schedule: { at: new Date(Date.now() + 500) } };
+      if (o && o.sound) n.sound = o.sound;
+      _noteSend(ln, n, o && o.pic, o && o.glow);
     } catch (_) {}
   }
 

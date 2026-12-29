@@ -386,3 +386,7 @@
 ~{0}th kill · Souls only|{0}번째 처치 · 소울만
 ~{0} h {1} m last night|어젯밤 {0}시간 {1}분 수면
 ~{0} h last night|어젯밤 {0}시간 수면
+~Ultra-Rare drop from {0}|{0}의 초희귀 드롭
+~Mega-Rare drop from {0}|{0}의 메가 희귀 드롭
+~Ultra-Rare drop|초희귀 드롭
+~Mega-Rare drop|메가 희귀 드롭

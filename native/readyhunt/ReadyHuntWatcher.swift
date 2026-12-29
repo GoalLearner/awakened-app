@@ -255,7 +255,11 @@ final class ReadyHuntWatcher {
         let content = UNMutableNotificationContent()
         content.title = ReadyHuntCopy.title(ready.count, words)
         content.body = ReadyHuntCopy.body(metric, value, ready.count, lead.name, words)
-        content.sound = UNNotificationSound.default
+        // W1679: our own sound (iOS plays its own when the file is not there) and the boss's picture.
+        content.sound = UNNotificationSound(named: UNNotificationSoundName(rawValue: "note_hunt.wav"))
+        if let picture: UNNotificationAttachment = ReadyHuntPicture.make(lead.id) {
+            content.attachments = [picture]
+        }
         content.userInfo = ["cap_extra": extra]
         let request = UNNotificationRequest(identifier: ReadyHuntWatcher.notificationId, content: content, trigger: nil)
         // Written BEFORE the notification is handed over. Everything here runs on one serial
@@ -268,6 +272,27 @@ final class ReadyHuntWatcher {
         memo.save()
         UNUserNotificationCenter.current().add(request) { _ in
             finish()
+        }
+    }
+}
+
+// MARK: - The boss's picture
+
+/// iOS shows no .webp in a notification, so the boss's art is saved as a JPEG first. Nothing found: no picture.
+enum ReadyHuntPicture {
+    static func make(_ bossId: String) -> UNNotificationAttachment? {
+        let name: String = bossId.replacingOccurrences(of: "_", with: "-") + ".webp"
+        guard let root: URL = Bundle.main.resourceURL else { return nil }
+        let source: URL = root.appendingPathComponent("public/assets/bosses/" + name)
+        guard let image: UIImage = UIImage(contentsOfFile: source.path) else { return nil }
+        guard let data: Data = image.jpegData(compressionQuality: 0.9) else { return nil }
+        let file: String = "hunt-" + UUID().uuidString + ".jpg"
+        let target: URL = FileManager.default.temporaryDirectory.appendingPathComponent(file)
+        do {
+            try data.write(to: target)
+            return try UNNotificationAttachment(identifier: "pic", url: target, options: nil)
+        } catch {
+            return nil
         }
     }
 }

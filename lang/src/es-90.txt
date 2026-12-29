@@ -451,3 +451,7 @@
 ~{0} h {1} m last night|{0} h {1} min de sueño anoche
 ~{0} h last night|{0} h de sueño anoche
 ~Co-op Gates|Portales co-⁠op
+~Ultra-Rare drop from {0}|Botín ultrarraro de {0}
+~Mega-Rare drop from {0}|Botín megarraro de {0}
+~Ultra-Rare drop|Botín ultrarraro
+~Mega-Rare drop|Botín megarraro

@@ -506,3 +506,7 @@
 ~{0}th kill · Souls only|Victoire n° {0} · Âmes seulement
 ~{0} h {1} m last night|{0} h {1} min de sommeil cette nuit
 ~{0} h last night|{0} h de sommeil cette nuit
+~Ultra-Rare drop from {0}|Butin ultra-rare de {0}
+~Mega-Rare drop from {0}|Butin méga-rare de {0}
+~Ultra-Rare drop|Butin ultra-rare
+~Mega-Rare drop|Butin méga-rare

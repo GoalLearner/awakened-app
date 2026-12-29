@@ -219,6 +219,7 @@ workflows:
           mkdir -p www/assets/audio
           if compgen -G "assets/audio/*.m4a" > /dev/null; then
             cp assets/audio/*.m4a www/assets/audio/
+            cp assets/audio/note_*.wav www/assets/audio/
           fi
           # W245 — coach pose set parity (prep-local-build.sh has had this
           # since 1z.282; the fallback flow was missing it)

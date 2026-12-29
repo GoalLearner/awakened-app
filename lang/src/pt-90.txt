@@ -360,3 +360,7 @@
 ~Co-op Gates|Portais co-⁠op
 ~Rewards|Prêmios
 ~Choose a quote|Escolher frase
+~Ultra-Rare drop from {0}|Drop Ultrarraro de {0}
+~Mega-Rare drop from {0}|Drop Mega-Raro de {0}
+~Ultra-Rare drop|Drop Ultrarraro
+~Mega-Rare drop|Drop Mega-Raro

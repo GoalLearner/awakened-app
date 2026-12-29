@@ -102,7 +102,7 @@ async function sendOne(
     const payload: Record<string, unknown> = {
       aps: {
         alert: { title: notif.title, body: notif.body },
-        sound: 'default',
+        sound: 'note_hunt.wav',   // W1679: ours, from the app's Library/Sounds; an older build has no such file and iOS plays its own
       },
       type: notif.type,
       ...(notif.data || {}),

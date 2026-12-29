@@ -152,6 +152,7 @@ for f in assets/audio/*.mp3; do
   [ -f "$f" ] || continue
   if [ ! -f "${f%.mp3}.m4a" ]; then cp "$f" www/assets/audio/; fi
 done
+cp assets/audio/note_*.wav www/assets/audio/   # W1679 - the notification sounds (iOS plays .wav, not .m4a, there)
 # W249 — battle tier backgrounds (webp, processed from Midjourney plates by
 # the resolver ladder in app.js; missing tier falls back gracefully but the
 # bundle should always carry all six).

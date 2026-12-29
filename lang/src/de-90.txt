@@ -511,3 +511,7 @@
 ~{0}th kill · Souls only|{0}. Sieg · Nur Seelen
 ~{0} h {1} m last night|{0} h {1} min Schlaf letzte Nacht
 ~{0} h last night|{0} h Schlaf letzte Nacht
+~Ultra-Rare drop from {0}|Ultraseltener Drop · {0}
+~Mega-Rare drop from {0}|Megaseltener Drop · {0}
+~Ultra-Rare drop|Ultraseltener Drop
+~Mega-Rare drop|Megaseltener Drop

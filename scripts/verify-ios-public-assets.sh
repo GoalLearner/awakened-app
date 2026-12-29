@@ -358,6 +358,8 @@ REQUIRED_AUDIO=(
   "assets/audio/onb_wolf.m4a"
   "assets/audio/onb_tower.m4a"
   "assets/audio/victory_sting.m4a"
+  "assets/audio/note_hunt.wav"   # W1679 - the notification sounds
+  "assets/audio/note_drop.wav"
   "assets/audio/defeat_sting.m4a"
   "assets/audio/sfx_lunge.m4a"
   "assets/audio/sfx_hit_normal.m4a"
