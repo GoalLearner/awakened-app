@@ -144,7 +144,7 @@ test('Briefing: the fact opens and closes; a day at the goal is gold; "Set a goa
 for (const [lang, w, h] of [['en', 375, 812], ['de', 375, 812], ['es', 375, 812], ['fr', 375, 812], ['ja', 375, 812], ['de', 430, 932], ['fr', 430, 932], ['es', 430, 932], ['ja', 430, 932], ['ko', 375, 812], ['ko', 430, 932], ['pt', 375, 812], ['pt', 430, 932]] as [string, number, number][])
   test(`all four pages in ${lang} at ${w}: in that language, nothing cut off, nothing sideways`, async ({ page }) => {
     await boot(page, w, h, { hb_points: '330', hb_lang: lang });
-    await rank(page); expect(await cut(page, '#rank-popup')).toEqual([]); if (lang !== 'en') await expect(page.locator('#rank-popup')).not.toContainText(/Last 7 days|A day|XP to/); await page.locator('#rank-popup-close').click();
+    await rank(page); expect(await cut(page, '#rank-popup')).toEqual([]); if (lang !== 'en') await expect(page.locator('#rank-popup')).not.toContainText(/Last 7 days|A day|XP to\b/); await page.locator('#rank-popup-close').click();
     await page.evaluate(() => (window as any).openSoulsInfoModal()); await page.waitForTimeout(300); expect(await cut(page, '#souls-info-modal')).toEqual([]); if (lang !== 'en') await expect(page.locator('#souls-info-modal')).not.toContainText(/Souls|Kill earns|Engage cost|View transactions/); await page.locator('#souls-info-close').click();
     await settings(page); expect(await cut(page, '#settings-sheet')).toEqual([]);
     expect(await page.locator('#settings-sheet').evaluate((e) => e.scrollWidth - e.clientWidth)).toBeLessThanOrEqual(0);

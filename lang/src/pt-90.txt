@@ -230,7 +230,7 @@
 ~Preview a Mega-Rare drop|Ver um drop Mega-Raro
 ~All six mythics, one after another · nothing is saved|Os seis míticos, um após o outro · nada é salvo
 ~Drops from {0} in Co-op Gate {1} and from {2}|Cai de {0} no Portal co-op {1} e de {2}
-~one day streak|sequência de um dia
+~one day streak|dia seguido
 ~Swap {0}|Trocar {0}
 ~Select {0}|Escolher {0}
 ~Back to training|Voltar ao treino
