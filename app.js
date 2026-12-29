@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.13';   // 4.0.12 (build 827) went to review 2026-12-27
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.13-w1676';   // 4.0.11
+  const APP_BUILD_TAG = '4.0.13-w1677';   // 4.0.11
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -49723,7 +49723,7 @@
       '<button type="button" class="xpt-x" data-xpt-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' +
       '<div class="xpt-title"><h3 id="xpt-h">Today’s XP</h3></div></div>' +
       // W1613 — the day's total, the daily hunts' 100 as a bar, and what is left of it, on one card
-      '<section class="xpt-card"><img src="assets/forge/crest-' + _xpTodayCrest() + '.webp" alt=""><div><p class="xpt-sum"><b class="xpt-tot">' + _hxN(to) + '</b><small>XP today</small></p>' +
+      '<section class="xpt-card" data-r="' + _xpTodayCrest() + '"><span class="xpt-gem"><img src="assets/forge/crest-' + _xpTodayCrest() + '.webp" alt=""><b data-own>' + _xpTodayCrest().replace('sp', 's+').toUpperCase() + '</b></span><div><p class="xpt-sum"><b class="xpt-tot">' + _hxN(to) + '</b><small>XP today</small></p>' +
         '<p class="xpt-cap"><span>Daily hunts</span><b>' + _hxN(d.xp) + ' / ' + cap + '</b></p><div class="xpt-bar"><i style="width:' + Math.max(0, Math.min(100, d.xp / cap * 100)).toFixed(1) + '%"></i></div>' +
         (left > 0 && to > 0 ? '<p class="xpt-left"><span class="xpt-note">' + _hxN(left) + ' XP left from daily hunts today.</span> <span>Everything else always counts.</span></p>'
           : '<p class="xpt-left">Daily hunts stop at ' + cap + ' a day. Everything else always counts.</p>') + '</div></section>' + body + '</div>';

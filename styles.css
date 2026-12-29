@@ -40387,7 +40387,7 @@ html.v4 .h5 .b5.s-target .b5-pl{border-color:#b594ff;background:linear-gradient(
 html.v4 .h5 .b5.s-ready .b5-pl{border-color:#ffe9a6;box-shadow:none;color:#231603}
 html.v4 .h5 .b5.s-ready .b5-pl{background:linear-gradient(#fff0b0,#eab33c)}
 html.v4 .h5 .b5.s-won .b5-pl{color:var(--gold)}
-html.v4 .h5 .b5.s-won .b5-po>img{filter:grayscale(1) brightness(.5)}
+html.v4 .h5 .b5.s-won .b5-po>img{filter:grayscale(.55) brightness(.85)}
 html.v4 .h5 .b5.s-won .b5-pl svg{display:none}
 html.v4 .h5 .r5.tight .b5-pl{min-width:0;padding:0 2px;font-size:10px}
 html.v4 .h5 .r5.pack .b5-pl{padding:0 1px;font-size:8.5px}
@@ -40685,7 +40685,7 @@ html.v4 #xp-today-sheet .xpt-title h3{font:700 25px/32px var(--fg-c);letter-spac
 html.v4 #xp-today-sheet .xpt-x{top:42px;right:16px;width:32px;height:32px;border:1px solid #6d5f45;border-radius:7px;background:#0d131a}
 html.v4 #xp-today-sheet .xpt-x svg{width:13px;height:13px;stroke:#d9c391;stroke-width:3}
 html.v4 #xp-today-sheet .xpt-card{position:relative;display:grid;grid-template-columns:88px 1fr;align-items:center;gap:2px 8px;margin:2px 0 14px;padding:7px 10px 8px 3px;border:solid transparent;border-width:11px 10px;border-radius:14px;border-image:url(assets/forge/frame-gold.webp) 177 177/42px 42px stretch;background:radial-gradient(60% 130% at 12% 45%,rgba(132,66,255,.36),transparent),#090c13;background-clip:padding-box}
-html.v4 #xp-today-sheet .xpt-card>img{width:80px;height:96px;justify-self:center;filter:drop-shadow(0 0 13px rgba(150,86,255,.85))}
+html.v4 #xp-today-sheet .xpt-gem{position:relative;width:80px;height:96px;justify-self:center}html.v4 #xp-today-sheet .xpt-gem img{display:block;width:80px;height:96px;filter:drop-shadow(0 0 13px rgba(150,86,255,.85))}html.v4 #xp-today-sheet .xpt-gem b{position:absolute;inset:0;display:grid;place-items:center;font:800 28px/1 var(--fg-s);color:#fff;text-shadow:0 1px 4px #000,0 0 8px rgba(0,0,0,.7)}
 html.v4 #xp-today-sheet .xpt-sum{display:flex;align-items:baseline;gap:7px;font:700 42px/44px var(--fg-c);color:#f3c765;text-shadow:0 2px 6px #000}
 html.v4 #xp-today-sheet .xpt-sum small{font:600 16px/20px var(--fg-s);color:var(--fg-quiet)}
 html.v4 #xp-today-sheet .xpt-cap{display:flex;justify-content:space-between;margin:7px 0 5px;font:600 14px/18px var(--fg-s);color:var(--fg-quiet)}
@@ -43310,3 +43310,13 @@ html.v4 .arise-art{width:72%;margin-bottom:14px;-webkit-mask-image:radial-gradie
 @media (max-height:700px){html.v4 .rm-seal{margin:-8px auto;transform:scale(.8)}html.v4 .rm-later{height:38px;line-height:38px}}
 @media (max-height:600px){html.v4 .rm-why,html.v4 .rm-foot,html.v4 .wgm-bar{display:none}html.v4 .rm-seal{margin:-16px auto;transform:scale(.66)}html.v4 .rm-title{font-size:23px;line-height:28px}html.v4 .rm-cta{margin-top:12px}html.v4 .wgm-boss{font-size:26px;line-height:31px}html.v4 .wgm-podium{margin-top:14px}}
 html.v4 .iap-busy-overlay{background:rgba(5,7,10,.8);-webkit-backdrop-filter:none;backdrop-filter:none}html.v4 .iap-busy-card{border:1px solid #6d5f45;border-radius:0;background:#0d131a;box-shadow:none}html.v4 .iap-busy-label{font:600 17px/23px var(--fg-s);letter-spacing:0;color:#f1ebdd}
+/* W1677 — Today's XP: the card glows in the hunter's own rank colour, with its letter on the gem */
+html.v4 #xp-today-sheet .xpt-card[data-r="e"]{background-image:radial-gradient(60% 130% at 12% 45%,rgba(110,122,230,.34),transparent)}html.v4 #xp-today-sheet .xpt-card[data-r="e"] .xpt-gem img{filter:drop-shadow(0 0 13px rgba(110,122,230,.8))}
+html.v4 #xp-today-sheet .xpt-card[data-r="d"]{background-image:radial-gradient(60% 130% at 12% 45%,rgba(48,176,190,.34),transparent)}html.v4 #xp-today-sheet .xpt-card[data-r="d"] .xpt-gem img{filter:drop-shadow(0 0 13px rgba(48,176,190,.8))}
+html.v4 #xp-today-sheet .xpt-card[data-r="c"]{background-image:radial-gradient(60% 130% at 12% 45%,rgba(58,184,120,.34),transparent)}html.v4 #xp-today-sheet .xpt-card[data-r="c"] .xpt-gem img{filter:drop-shadow(0 0 13px rgba(58,184,120,.8))}
+html.v4 #xp-today-sheet .xpt-card[data-r="b"]{background-image:radial-gradient(60% 130% at 12% 45%,rgba(236,176,58,.34),transparent)}html.v4 #xp-today-sheet .xpt-card[data-r="b"] .xpt-gem img{filter:drop-shadow(0 0 13px rgba(236,176,58,.8))}
+html.v4 #xp-today-sheet .xpt-card[data-r="a"]{background-image:radial-gradient(60% 130% at 12% 45%,rgba(226,62,72,.34),transparent)}html.v4 #xp-today-sheet .xpt-card[data-r="a"] .xpt-gem img{filter:drop-shadow(0 0 13px rgba(226,62,72,.8))}
+html.v4 #xp-today-sheet .xpt-card[data-r="s"]{background-image:radial-gradient(60% 130% at 12% 45%,rgba(232,92,240,.34),transparent)}html.v4 #xp-today-sheet .xpt-card[data-r="s"] .xpt-gem img{filter:drop-shadow(0 0 13px rgba(232,92,240,.8))}
+/* W1677 — the Arena: the painting stays inside its gold frame, and the button clears the corners (owner 2026-12-28) */
+html.v4 .sc-am-tile{min-height:276px}html.v4 .sc-am-tile::before{inset:9px 7px 8px}html.v4 .sc-am-tile::after{border-image-width:34px}html.v4 .sc-am-plate{left:7px;right:7px;bottom:8px;padding:60px 12px 27px}
+@media (max-width:374px){html.v4 .sc-am-tile{min-height:244px}html.v4 .sc-am-plate{padding:52px 9px 26px}}
