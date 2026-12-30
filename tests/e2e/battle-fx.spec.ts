@@ -108,9 +108,11 @@ test.describe('W1188 — battle FX from the free packs', () => {
     await page.evaluate(() => { const s = (window as any).Arena._live.sess(); s.rng = () => 0.5; });
     await page.locator('#arena-body .ar-bmoves:not(.lock) [data-ar="move"]').first().click();
     // W1237 — the hit plays the sword pack's sheet for its family on the screen-blended layer (no W1188 particle then)
-    const p = page.locator('#pkb-stage .bfx-glow .bfx-ss:not([data-ss="claw"])').first();   // the foe may strike first: its claw rakes the hunter
-    await expect(p).toBeAttached({ timeout: 8000 });
-    const look = await p.evaluate((el) => ({ bg: (el as HTMLElement).style.backgroundImage, blend: getComputedStyle(el.parentElement!).mixBlendMode }));
+    // the foe may strike first: its claw rakes the hunter. Read in the same step that finds it: the sheet is gone within half a second.
+    const look = await (await page.waitForFunction(() => {
+      const el = document.querySelector('#pkb-stage .bfx-glow .bfx-ss:not([data-ss="claw"])') as HTMLElement | null;
+      return el && el.parentElement ? { bg: el.style.backgroundImage, blend: getComputedStyle(el.parentElement).mixBlendMode } : null;
+    }, null, { timeout: 8000 })).jsonValue() as { bg: string; blend: string };
     expect(look.bg).toMatch(/assets\/fx\/ss\/(sw1|sw2|stab|heavy|fire|bolt|flurry)\.webp/);
     expect(look.blend).toBe('screen');
     // a crit, straight through the hook: the wide arc and the star, a ring and the Lottie shockwave
