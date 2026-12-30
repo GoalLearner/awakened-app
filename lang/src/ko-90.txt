@@ -434,23 +434,28 @@
 ~Everyone|모두
 ~Show older|이전 활동 보기
 ~Buy for {0} souls|영혼 {0}개로 구매
-~Free ends at D I|무료는 D I까지
+~Free rank complete|무료 랭크 완료
 ~Free up to the end of D I.|D I 끝까지 무료입니다.
-~You reached the end of D I.|D I의 끝에 도달했습니다.
+~You’ve reached the top of the free ranks.|무료 랭크의 정상에 도달했습니다.
 ~✦ C III AND BEYOND|✦ C III 그 너머
-~C III and beyond|C III 그 너머
-~Your rank climbs all the way to S+.|랭크가 S+까지 올라갑니다.
-~Stats grow again|능력치가 다시 성장
-~Strength, Defense and Speed, up to level 20.|힘, 방어, 속도를 레벨 20까지.
-~{0} XP saved|{0} XP 보관 중
+~Every rank to S+|S+까지 모든 랭크
+~XP and stats climb again.|XP와 능력치가 다시 오릅니다.
+~Every boss|모든 보스
+~C, B, A and S gates, co-op and the raid.|C, B, A, S 게이트와 협동, 레이드.
+~Every weapon, armor and look|모든 무기, 방어구, 외형
 ~C rank and up is for members.|C랭크부터는 멤버 전용입니다.
 ~Every hunter must be a member for this one. Meet your friend at E or D.|모든 헌터가 멤버여야 합니다. 친구와는 E나 D에서 함께하세요.
 ~Yearly — {0}/year · SAVE 47%|연간 — 연 {0} · 47% 절약
 ~Yearly — {0}/year|연간 — 연 {0}
 ~✓ Member for life|✓ 평생 멤버
 ~Fifty bosses and seven active days. You are a member for life.|보스 50마리, 활동 7일. 이제 평생 멤버입니다.
-~Awakened Premium is {0}/month or {1}/year. Payment is charged to your Apple ID. It renews automatically unless cancelled at least 24 hours before the end of the current period; manage or cancel anytime in Settings → Apple ID → Subscriptions.|Awakened Premium은 월 {0} 또는 연 {1}입니다. 요금은 Apple ID로 청구됩니다. 현재 기간이 끝나기 24시간 전까지 취소하지 않으면 자동으로 갱신됩니다. 설정 → Apple ID → 구독에서 언제든지 관리하거나 취소할 수 있습니다.
+~Membership is {0}/month or {1}/year. Payment is charged to your Apple ID. It renews automatically unless cancelled at least 24 hours before the end of the current period; manage or cancel anytime in Settings → Apple ID → Subscriptions.|멤버십은 월 {0} 또는 연 {1}입니다. 요금은 Apple ID로 청구됩니다. 현재 기간이 끝나기 24시간 전까지 취소하지 않으면 자동으로 갱신됩니다. 설정 → Apple ID → 구독에서 언제든지 관리하거나 취소할 수 있습니다.
 ~Founder — only 50 exist|창립자 — 단 50명
 ~Founders only · 50 exist|창립자 전용 · 50명뿐
 ~One of the first fifty|첫 쉰 명 중 하나
 ~Anyone can earn the boots. Members can wear them.|장화는 누구나 얻을 수 있습니다. 착용은 멤버만 할 수 있습니다.
+~Wear all you earn.|얻은 것은 모두 착용하세요.
+~Membership|멤버십
+~Welcome, member.|환영합니다, 멤버님.
+~XP is paused|XP 일시 정지
+~More longer hunts for members|더 긴 사냥은 멤버 전용

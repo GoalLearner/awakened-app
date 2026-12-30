@@ -101,7 +101,7 @@ test.describe('W1694 — free ends at D I', () => {
     await win(page, 'the_cloven_titan');
     const sh = page.locator('#founder-sheet');
     await expect(sh).toBeVisible({ timeout: 15_000 });
-    for (const s of ['You reached the end of D I.', '$3.99/month', '$24.99/year · SAVE 47%', 'renews automatically', 'Terms of Use', 'Privacy Policy', 'Restore Purchases']) await expect(sh).toContainText(s);
+    for (const s of ['You’ve reached the top of the free ranks.', 'Every rank to S+', 'Every boss', 'Every weapon, armor and look', 'Membership is $3.99/month or $24.99/year', '$3.99/month', '$24.99/year · SAVE 47%', 'renews automatically', 'Terms of Use', 'Privacy Policy', 'Restore Purchases']) await expect(sh).toContainText(s);
     await expect(sh).not.toContainText('saved');
     await page.locator('#founder-close').click();
     await win(page, 'the_steel_wolf');
@@ -113,7 +113,7 @@ test.describe('W1694 — free ends at D I', () => {
   test('the rank sheet says it and leads to the membership', async ({ page }) => {
     await boot(page, { points: 1199 });
     await page.evaluate(() => { localStorage.setItem('hb_free_cap_seen', '1'); (document.querySelector('.metric-card--rank') as HTMLElement)?.click(); });
-    await expect(page.locator('#rp-tonext')).toHaveText('Free ends at D I');
+    await expect(page.locator('#rp-tonext')).toHaveText('Free rank complete');
     await page.evaluate(() => (document.querySelector('.rp-join') as HTMLElement).click());
     await expect(page.locator('#founder-sheet')).toBeVisible();
   });
@@ -201,7 +201,7 @@ test.describe('W1694 — C and up is for members', () => {
   test('a C+ item in the shop and a C+ gate say Members and open the membership', async ({ page }) => {
     await boot(page, { points: 1199, ls: { hb_free_cap_seen: '1' } });
     await page.click('#tab-items');
-    const chip = page.locator('[data-members]').first();
+    const chip = page.locator('.market-trade--mem').first();
     await expect(chip).toHaveText('Members', { timeout: 10_000 });
     await chip.evaluate((el: HTMLElement) => el.click());
     await expect(page.locator('#founder-sheet')).toBeVisible();
@@ -212,15 +212,82 @@ test.describe('W1694 — C and up is for members', () => {
   });
 
   test('every language has the sheet', async ({ page }) => {
-    for (const [lang, w] of [['ko', 'D I의 끝에 도달했습니다.'], ['pt', 'Você chegou ao fim de D I.'], ['es', 'Llegaste al final de D I.'], ['ja', 'D Iの終わりに到達しました。'], ['fr', 'Tu as atteint la fin de D I.'], ['de', 'Du hast das Ende von D I erreicht.']]) {
+    for (const [lang, w] of [['ko', '무료 랭크의 정상에 도달했습니다.'], ['pt', 'Você chegou ao topo dos ranks grátis.'], ['es', 'Llegaste a lo más alto de los rangos gratis.'], ['ja', '無料ランクの頂点に到達しました。'], ['fr', 'Tu as atteint le sommet des rangs gratuits.'], ['de', 'Du hast die Spitze der freien Ränge erreicht.']]) {
       const p = await page.context().newPage();
       await p.addInitScript(() => sessionStorage.clear());
       await boot(p, { points: 1199, lang });
       await p.evaluate(() => (window as any).__openFounder());
       await expect(p.locator('#founder-body')).toContainText(w);
       const t = await p.locator('#founder-body').innerText();
-      expect(t, lang).not.toMatch(/\((?:月|월)\)|\blun\b|seg,|Mo, |Stats grow|renews automatically|Monthly|Yearly/);
+      expect(t, lang).not.toMatch(/\((?:月|월)\)|\blun\b|seg,|Mo, |Every |Wear all|Membership|Premium|renews automatically|Monthly|Yearly/);
       await p.close();
+    }
+  });
+});
+
+test.describe('W1694 — the screens', () => {
+  const sheet = (page: Page) => page.locator('#founder-sheet');
+
+  test('C, B, A, S and the raid say Members in gold, without a lock; E and D stay open; each one opens the page', async ({ page }) => {
+    await boot(page, { points: 1199, ls: { hb_free_cap_seen: '1' } });
+    await page.click('#tab-quests');
+    for (const k of ['[data-gate-rank="C"]', '[data-gate-rank="B"]', '[data-gate-rank="A"]', '[data-gate-rank="S"]', '[data-gate-special="members"]']) {
+      const g = page.locator('.gate-cell' + k).first();
+      await expect(g.locator('.gate-cell-lock-label')).toHaveText('Members');
+      expect(await g.innerText()).not.toMatch(/🔒|Reach/);
+      await g.click();
+      await expect(sheet(page)).toBeVisible();
+      await page.locator('#founder-close').click();
+      await expect(sheet(page)).toBeHidden();
+    }
+    await expect(page.locator('.gate-cell--mem')).toHaveCount(5);
+    await paid(page, true);
+    await page.click('#tab-quests');
+    await expect(page.locator('.gate-cell--mem')).toHaveCount(0);
+    await expect(page.locator('.gate-cell[data-gate-rank="C"] .gate-cell-lock-label')).toHaveText('Reach C rank');
+  });
+
+  test('before it starts the gates speak of ranks, not of members', async ({ page }) => {
+    await boot(page, { on: false, points: 1199 });
+    await page.click('#tab-quests');
+    await expect(page.locator('.gate-cell[data-gate-rank="C"] .gate-cell-lock-label')).toHaveText('Reach C rank');
+    await expect(page.locator('.gate-cell--mem')).toHaveCount(0);
+  });
+
+  test('a member who left: the page and the rank sheet do not call it the top of the free ranks', async ({ page }) => {
+    await boot(page, { points: 5000, ls: { hb_free_cap_seen: '1' } });
+    await page.evaluate(() => (window as any).__openFounder());
+    await expect(sheet(page)).toContainText('C rank and up is for members.');
+    await page.locator('#founder-close').click();
+    await page.evaluate(() => (document.querySelector('.metric-card--rank') as HTMLElement)?.click());
+    await expect(page.locator('#rp-tonext')).toHaveText('XP is paused');
+  });
+
+  test('at the cap no hunt promises XP; the roads show C without a lock', async ({ page }) => {
+    await boot(page, { points: 1199, ls: { hb_free_cap_seen: '1' } });
+    await page.click('#tab-habits');
+    const board = page.locator('#hunt-board');
+    await expect(board.locator('.b5').first()).toBeVisible();
+    expect(await board.innerText()).not.toMatch(/\+\d+ XP|\+0/);
+    expect(await board.locator('.b5-rk svg').count()).toBe(0);
+  });
+
+  test('the page fits: 320, 375 and 430 wide, nothing runs off, both prices and Close in reach, above every other sheet', async ({ page }) => {
+    await boot(page, { points: 1199, ls: { hb_free_cap_seen: '1' } });
+    for (const [w, h] of [[320, 568], [375, 667], [430, 932]]) {
+      await page.setViewportSize({ width: w, height: h });
+      await page.evaluate(() => (window as any).__openFounder());
+      await page.waitForTimeout(600);   // the sheet slides in
+      await page.evaluate(() => document.getElementById('fa-coachmark-overlay')?.classList.add('hidden'));   // a first-days card
+      const r = await page.evaluate(() => {
+        const s = document.getElementById('founder-sheet')!, b = document.getElementById('founder-body')!, W = innerWidth;
+        const out = [...s.querySelectorAll('*')].filter((e) => { const q = e.getBoundingClientRect(); return q.width > 0 && (q.right > W + 1 || q.left < -1); }).length;
+        const c = document.getElementById('founder-close')!.getBoundingClientRect(), top = document.elementFromPoint(c.left + c.width / 2, c.top + c.height / 2);
+        return { out, wide: b.scrollWidth > b.clientWidth + 1, close: !!top && !!top.closest('#founder-close') };
+      });
+      expect([w, r]).toEqual([w, { out: 0, wide: false, close: true }]);
+      for (const k of ['monthly', 'yearly']) { const c = page.locator('[data-premium-buy="' + k + '"]'); await c.scrollIntoViewIfNeeded(); await expect(c).toBeInViewport(); }
+      await page.locator('#founder-close').click();
     }
   });
 });

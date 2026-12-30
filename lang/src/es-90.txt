@@ -499,23 +499,28 @@
 ~Everyone|Todos
 ~Show older|Ver anteriores
 ~Buy for {0} souls|Comprar por {0} almas
-~Free ends at D I|Gratis hasta D I
+~Free rank complete|Rango gratis completo
 ~Free up to the end of D I.|Gratis hasta el final de D I.
-~You reached the end of D I.|Llegaste al final de D I.
+~You’ve reached the top of the free ranks.|Llegaste a lo más alto de los rangos gratis.
 ~✦ C III AND BEYOND|✦ C III Y MÁS ALLÁ
-~C III and beyond|C III y más allá
-~Your rank climbs all the way to S+.|Tu rango sube hasta S+.
-~Stats grow again|Tus estadísticas vuelven a crecer
-~Strength, Defense and Speed, up to level 20.|Fuerza, Defensa y Velocidad, hasta el nivel 20.
-~{0} XP saved|{0} XP guardados
+~Every rank to S+|Todos los rangos hasta S+
+~XP and stats climb again.|La XP y los atributos vuelven a subir.
+~Every boss|Todos los jefes
+~C, B, A and S gates, co-op and the raid.|Portales C, B, A y S, cooperativo y la incursión.
+~Every weapon, armor and look|Todas las armas, armaduras y looks
 ~C rank and up is for members.|Del rango C en adelante es para miembros.
 ~Every hunter must be a member for this one. Meet your friend at E or D.|Para esto, todos los cazadores deben ser miembros. Juega con tu amigo en E o D.
 ~Yearly — {0}/year · SAVE 47%|Anual — {0}/año · AHORRA 47%
 ~Yearly — {0}/year|Anual — {0}/año
 ~✓ Member for life|✓ Miembro de por vida
 ~Fifty bosses and seven active days. You are a member for life.|Cincuenta jefes y siete días activos. Eres miembro de por vida.
-~Awakened Premium is {0}/month or {1}/year. Payment is charged to your Apple ID. It renews automatically unless cancelled at least 24 hours before the end of the current period; manage or cancel anytime in Settings → Apple ID → Subscriptions.|Awakened Premium cuesta {0}/mes o {1}/año. El pago se carga a tu Apple ID. Se renueva automáticamente salvo que lo canceles al menos 24 horas antes de que termine el periodo actual; adminístralo o cancélalo cuando quieras en Ajustes → Apple ID → Suscripciones.
+~Membership is {0}/month or {1}/year. Payment is charged to your Apple ID. It renews automatically unless cancelled at least 24 hours before the end of the current period; manage or cancel anytime in Settings → Apple ID → Subscriptions.|La membresía cuesta {0}/mes o {1}/año. El pago se carga a tu Apple ID. Se renueva automáticamente salvo que lo canceles al menos 24 horas antes de que termine el periodo actual; adminístralo o cancélalo cuando quieras en Ajustes → Apple ID → Suscripciones.
 ~Founder — only 50 exist|Fundador: solo existen 50
 ~Founders only · 50 exist|Solo para Fundadores · existen 50
 ~One of the first fifty|Entre los primeros cincuenta
 ~Anyone can earn the boots. Members can wear them.|Cualquiera puede ganar las botas. Los miembros pueden usarlas.
+~Wear all you earn.|Usa todo lo que ganes.
+~Membership|Membresía
+~Welcome, member.|Bienvenido, miembro.
+~XP is paused|XP en pausa
+~More longer hunts for members|Más cacerías largas para miembros

@@ -43420,3 +43420,13 @@ html.v4 #founder-sheet .founder-cta,html.v4 .rp-eta .rp-join{min-height:54px;pad
 html.v4 #founder-sheet .founder-owned{border:solid transparent;border-width:9px 11px;border-radius:0;border-image:url(assets/forge/plate.webp) 28 32 fill/9px 11px stretch;background:none;font:600 18px/22px var(--fg-s);color:#f3c765}
 html.v4 #founder-sheet .founder-restore{min-height:44px;font:600 16px/20px var(--fg-s);color:#d9c08a}
 html.v4 #founder-sheet .founder-fineprint{font:500 13px/18px var(--fg-s);letter-spacing:0;color:#a89f8c}
+
+/* W1694 — what is for members says so in gold, never with a lock */
+html.v4 .gate-cell--mem .gate-cell-lock-overlay .gate-cell-lock-label{font:600 17px/22px var(--fg-c);letter-spacing:.04em;text-transform:none;color:#f3c765;text-shadow:0 1px 6px #000,0 0 2px #000}
+html[lang=ja] .gate-cell--mem .gate-cell-lock-overlay .gate-cell-lock-label,html[lang=ko] .gate-cell--mem .gate-cell-lock-overlay .gate-cell-lock-label{font-size:15px;letter-spacing:0}
+html.v4[lang=de] .gate-cell--mem .gate-cell-lock-overlay .gate-cell-lock-label{font:600 min(16px,4vw)/20px var(--fg-s);letter-spacing:0}
+@media (max-width:350px){html.v4 .gate-cell--mem .gate-cell-lock-overlay .gate-cell-lock-label{font-size:12px;letter-spacing:0}}
+html.v4 #boss-fs-overlay .bfs-engage-preview--mem .bfs-engage-preview-label{color:#f3c765;cursor:pointer}
+.hl-mem{border:0;background:none;padding:10px 4px;font:600 14px/18px var(--fg-s,inherit);color:#f3c765;cursor:pointer}b.hl-mem{padding:6px 4px}
+html.v4 #wd-sheet.wx .is-mem :is(.wx-sk-st,.wx-bt-st,.wx-gt-st){color:#f3c765!important}
+#founder-overlay{z-index:12500}#founder-sheet{z-index:12501}

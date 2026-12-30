@@ -46176,6 +46176,7 @@
     try { return !!(window.Auth && typeof Auth.memberLive === 'function' && Auth.memberLive()); } catch (_) { return false; }
   }
   function _capped() { return _freeCapLive() && !Auth.isPaid(); }   // a free hunter, once membership has started
+  function _pastFree() { const r = getRank(totalPoints).id; return r !== 'E' && r !== 'D'; }   // a member who left keeps the rank they had
   function _atCap() { return _capped() && totalPoints >= AwakenedEconomy.FREE_XP_CAP; }
   // Adds rank XP and says how much of it counted.
   function _xpAdd(xp) {
@@ -49748,11 +49749,11 @@
   const HX_LOCK = '<svg viewBox="0 0 12 12" aria-hidden="true"><rect x="2.3" y="5.3" width="7.4" height="5.4" rx="1.2" fill="currentColor"/><path d="M3.9 5.4V4a2.1 2.1 0 0 1 4.2 0v1.4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>';
   // What a boss would pay now: a day's boss what is left of the 100, a longer one all of it.
   function _hxPayOf(id, xpNow) {
-    const cfg = BOSSES[id]; if (!cfg) return 0;
+    const cfg = BOSSES[id]; if (!cfg || _atCap()) return 0;   // W1694 — nothing past D I
     const kind = _winKind(cfg), raw = AwakenedEconomy.winXp(cfg.rank, _hxMyRank(), kind);   // a holiday kill (rank 'H') pays 2 (W1487)
     return AwakenedEconomy.winXpCapped(kind) ? AwakenedEconomy.cappedWinXp(raw, xpNow) : raw;
   }
-  function _hxBaseXp(id) { const cfg = BOSSES[id]; return cfg ? AwakenedEconomy.winXp(cfg.rank, _hxMyRank(), _winKind(cfg)) : 0; }
+  function _hxBaseXp(id) { const cfg = BOSSES[id]; return cfg && !_atCap() ? AwakenedEconomy.winXp(cfg.rank, _hxMyRank(), _winKind(cfg)) : 0; }
   function _hxGoal(id) {
     const cfg = BOSSES[id]; if (!cfg) return '';
     if (_isWeekBoss(cfg)) return _weekBossGoal(cfg) + ' this week';
@@ -50197,7 +50198,7 @@
   }
   // What a mark pays now: WALK_ON_XP (W1507, was a day's win of the hunter's rank), less what the day's 100 has already paid.
   function _woPay(xpNow) { return AwakenedEconomy.cappedWinXp(AwakenedEconomy.WALK_ON_XP, xpNow); }   // W1507: a flat 10
-  function _woPayOf(b, xpNow) { return b.id === DG_ID ? AwakenedEconomy.STEP_GOAL_XP : _woPay(xpNow); }   // W1600: the goal pays past the 100
+  function _woPayOf(b, xpNow) { return _atCap() ? 0 : b.id === DG_ID ? AwakenedEconomy.STEP_GOAL_XP : _woPay(xpNow); }   // W1600: the goal pays past the 100
   // A road's marks today, or none: { boss, marks: [{ id, i, at, st: won | ready | far, full }] }. A mark reached with the day's
   // 100 full pays nothing, and is crossed off (W1500, owner 2026-12-08 of a hunter at 239 / 100 whose 14 flights showed Climb On
   // "reached" and unlit: "It needs to be clear by crossing off"); its line says the day's 100 is full.
@@ -50378,7 +50379,7 @@
       (tg ? '<svg class="b5-arc" viewBox="0 0 100 100" aria-hidden="true"><circle class="tr" cx="50" cy="50" r="48"></circle><circle class="fl" cx="50" cy="50" r="48" style="stroke-dasharray:' +
         Math.max(0.01, f * H5_C).toFixed(1) + ' ' + H5_C.toFixed(1) + '"></circle></svg>' : '') +
       (st === 'ready' ? '<i class="b5-rp"></i>' : '') +
-      (o.rk ? '<i class="b5-rk">' + (st === 'lock' ? HX_LOCK : '') + esc(o.rk) + '</i>' : '') +   // W1499: its rank letter
+      (o.rk ? '<i class="b5-rk">' + (st === 'lock' && !_memLocked(o.rk) ? HX_LOCK : '') + esc(o.rk) + '</i>' : '') +   // W1499: its rank letter
       (o.lab != null ? '<em class="b5-pl">' + (st === 'won' ? HL_CK : '') + esc(o.lab) + '</em>' : '') + '</' + tag + '>';
   }
   // A boss that comes into reach while the tab is open wakes: it pops, a ring leaves it, the phone ticks (_renderHuntBoard).
@@ -50423,6 +50424,7 @@
     if (pb) return { k: 'p:' + pb.id, h: _h5PaidHtml(pb.id, _hx.kept[pb.id]) };
     const sel = find(_hx.focus[r.key]);
     if (sel && sel.h5 !== 'ready') {
+      if (sel.lock && _memLocked(sel.cfg.rank)) return { k: 's:' + sel.id, h: _hlNm(sel.cfg.name) + '<b class="hl-mem" data-members="1">Members only</b>' };   // W1694
       if (sel.lock) { const n = _hxRankToGo(sel.cfg.rank); return { k: 's:' + sel.id, h: _hlNm(sel.cfg.name) + '<span class="hl-lock">opens at <b>' + esc(sel.cfg.rank) + ' rank</b>' + (n > 0 ? ' · ' + _hxN(n) + ' XP to go' : '') + '</span>' }; }   // W1578
       if (sel.h5 === 'won' && sel.wo) return { k: 's:' + sel.id, h: _hlNm(sel.cfg.name) + '<span>' + (sel.full ? 'reached · today’s 100 XP is full' : 'paid today') + '</span>' };
       if (sel.h5 === 'won') { const t = _hxWonAt(sel.id); return { k: 's:' + sel.id, h: _hlNm(sel.cfg.name) + '<span>beaten' + (t ? ' ' + esc(t) : '') + '</span>' }; }
@@ -50616,6 +50618,7 @@
   // W1499: under the longer hunts, where more wait (the hunter's rank has not opened them)
   function _hlMoreLong(locked) {
     const nx = _hxNextRank(locked); if (!nx) return '';
+    if (_memLocked(nx)) return '<div class="hl-more"><button type="button" class="hl-mem" data-members="1">More longer hunts for members</button></div>';   // W1694
     const n = _hxRankToGo(nx);
     return '<div class="hl-more"><span class="hl-lock">' + HX_LOCK + 'More longer hunts open at <b>' + esc(nx) + ' rank</b>' + (n > 0 && !_atCap() ? ' · ' + _hxN(n) + ' XP to go' : '') + '</span></div>';
   }
@@ -50629,7 +50632,7 @@
     const also = l.parts.slice(1).map(function (p) { return '<span' + (p.have >= p.need ? ' class="ok"' : '') + '>' + _hxN(p.have) + ' / ' + esc(l.unitOf(p, p.need)) + (p.have >= p.need ? HL_CK : '') + '</span>'; }).join('');
     return '<div class="hl-li" data-hl-row="' + esc(l.id) + '"><button type="button" class="hl-lr"' + tap + '>' +
         '<span class="hl-lp">' + _h5P(l.id, { still: true, x: 20, s: 40, st: st === 'prog' ? 'target' : st, frac: st === 'won' ? 1 : l.pct, sel: open, pop: !!k, rk: l.cfg.rank }) + '</span>' +
-        '<span class="hl-lx"><span class="hl-l1">' + _hlNm(l.cfg.name, on) + '<span class="hl-xp' + (on ? ' on' : '') + '">+' + (k ? k.pay : l.xp) + ' XP</span></span>' + line2 + '</span></button>' +
+        '<span class="hl-lx"><span class="hl-l1">' + _hlNm(l.cfg.name, on) + ((k ? k.pay : l.xp) > 0 ? '<span class="hl-xp' + (on ? ' on' : '') + '">+' + (k ? k.pay : l.xp) + ' XP</span>' : '') + '</span>' + line2 + '</span></button>' +
       _hlFold(open, '<div class="hl-ld"><span>' + esc(l.span || 'Longer hunt') + '</span><span>' + _hxN(killRewardSouls(l.cfg.rank)) + ' souls</span>' + also + (st === 'won' ? '' : _hlClock(l.remain)) + '</div>', 'long:' + l.id) + '</div>';
   }
   // A ready boss that stands on no road and no longer hunt (a sleep or workout road with no data yet) still gets its row.
@@ -50852,7 +50855,7 @@
   function _hxDrop(id, pay, souls) {
     const rm = _rhRM(), k = _hx.kept[id], board = document.getElementById('hunt-board');
     if (!board) return;
-    const text = pay > 0 ? '+' + pay + ' XP' : '+' + _hxN(souls) + ' souls';
+    const text = pay > 0 ? '+' + pay + ' XP' : souls > 0 ? '+' + _hxN(souls) + ' souls' : '';
     const plates = board.querySelectorAll('.b5[data-b="' + id + '"]'), po = plates[0] && plates[0].querySelector('.b5-po');
     const rd = plates[0] && plates[0].closest('.r5'), rk = rd && rd.getAttribute('data-hl-road');
     if (rk && k) {
@@ -50866,7 +50869,7 @@
         p.classList.remove('hit'); void p.offsetWidth; p.classList.add('hit');
         const q = p.querySelector('.b5-po'); if (q && !q.querySelector('.b5-x')) q.insertAdjacentHTML('beforeend', '<i class="b5-x"></i>');
       });
-      if (po) { try { _h5Burst(po); _h5Float(po, text, !(pay > 0)); } catch (e) { _logSwallow('hx:fx', e); } }
+      if (po) { try { _h5Burst(po); if (text) _h5Float(po, text, !(pay > 0)); } catch (e) { _logSwallow('hx:fx', e); } }
       // Rive batch 2: the slash across the plate and its crack; brighter on the strike that fills the day's 100
       if (po && window.RewardRive && RewardRive.momentOn('strike')) {
         try { const d = _hxDay(), cap = AwakenedEconomy.WIN_XP_DAY_CAP; RewardRive.playStrike({ plate: po, tier: (pay > 0 && d.xp >= cap && d.xp - pay < cap) ? 1 : 0 }); } catch (e) { _logSwallow('hx:rive', e); }
@@ -52477,7 +52480,7 @@
         next.textContent = (rank.next - totalPoints) + ' to ' + RANKS[RANKS.indexOf(rank) + 1].id;
       }
       next.className = 'rank-next';
-      if (_atCap()) { next.textContent = 'Free ends at D I'; bar.style.width = '100%'; }   // W1676
+      if (_atCap()) { next.textContent = _pastFree() ? 'XP is paused' : 'Free rank complete'; bar.style.width = '100%'; }   // W1676
     }
     // v2.1.0 — refresh the redesigned header's dependent cards.
     try { updateHeaderMetrics(); } catch (_) {}
@@ -55748,7 +55751,7 @@
 
     const capped = _atCap();   // W1676
     if (capped) {
-      tonextEl.textContent = 'Free ends at D I';
+      tonextEl.textContent = _pastFree() ? 'XP is paused' : 'Free rank complete';   // W1694
       if (divNextEl) divNextEl.classList.add('hidden');
     }
 
@@ -74034,8 +74037,9 @@
     const skTile = function (s, i) {
       const pr = _wxProg(s, st), state = skState(s);
       const sk = s.k === 'all' ? (pr.part || {}) : s;   // W1566 — two goals: the one still open
-      const tx = state === 'worn' ? 'Worn' : state === 'earned' ? 'Earned' : s.k === 'hol' ? 'Gate drop' : s.k === 'drop' ? '1 in ' + s.one : s.k === 'rank' ? 'Reach ' + s.goal : sk.k === 'num' ? _wxCmp(pr.have | 0) + ' / ' + _wxCmp(sk.goal) : (pr.have | 0) + ' / ' + sk.goal;
-      return '<button type="button" class="wx-sk is-' + state + '" data-r="' + s.r + '" data-sk="' + s.key + '" style="--sd:' + (i * 1.1).toFixed(1) + 's;' + _wxTintStyle('rc', WX_RAR[s.r].c) + '">' +
+      const mem = state !== 'locked' && _lookLocked('skin', s.file);   // W1694
+      const tx = mem ? 'Members' : state === 'worn' ? 'Worn' : state === 'earned' ? 'Earned' : s.k === 'hol' ? 'Gate drop' : s.k === 'drop' ? '1 in ' + s.one : s.k === 'rank' ? 'Reach ' + s.goal : sk.k === 'num' ? _wxCmp(pr.have | 0) + ' / ' + _wxCmp(sk.goal) : (pr.have | 0) + ' / ' + sk.goal;
+      return '<button type="button" class="wx-sk is-' + state + (mem ? ' is-mem' : '') + '" data-r="' + s.r + '" data-sk="' + s.key + '" style="--sd:' + (i * 1.1).toFixed(1) + 's;' + _wxTintStyle('rc', WX_RAR[s.r].c) + '">' +
         '<span class="wx-sk-port"><span class="wx-art" style="' + _wxLookArt(s.file) + '"></span>' + (state === 'locked' && pr.p > 0 && pr.p < 1 ? '<span class="wx-bt-prog"><i style="width:' + (pr.p * 100).toFixed(1) + '%"></i></span>' : '') +   // W1647 — a gold bar, not a ring
         
         (state === 'locked' ? '<span class="wx-seal">' + WX_IC.lock + '</span>' : '') + (S.newId === s.id && state !== 'locked' ? '<span class="wx-chip-new">New</span>' : '') + '</span>' +
@@ -74086,18 +74090,19 @@
     const bgArt = function (id) { return id === 'basic' ? '<div class="wx-art wx-basic"></div>' : '<div class="wx-art" style="' + _wxBgArt(id) + '"></div>'; };
     const btTile = function (b) {
       const state = bgState(b.id), basic = b.id === 'basic', pr = basic ? { p: 1 } : _wxProg(b, st);
-      const tx = state === 'worn' ? 'Worn' : state === 'earned' ? (basic ? 'Default' : 'Earned') : b.req;
+      const mem = state !== 'locked' && _lookLocked('bg', b.id);   // W1694
+      const tx = mem ? 'Members' : state === 'worn' ? 'Worn' : state === 'earned' ? (basic ? 'Default' : 'Earned') : b.req;
       const seal = state === 'locked' ? '<span class="wx-seal">' + WX_IC.lock + '</span>' : state === 'worn' ? '<span class="wx-seal ok">' + WX_IC.check + '</span>' : '';
       const bar = state === 'locked' && pr.p > 0 ? '<span class="wx-bt-prog"><i style="width:' + (pr.p * 100).toFixed(1) + '%"></i></span>' : '';
-      return '<button type="button" class="wx-bt' + (b.w ? ' full' : '') + (basic ? ' basic' : '') + (b.id === 'bg-founder' ? ' founders' : '') + ' is-' + state + '" data-bg="' + b.id + '">' +
+      return '<button type="button" class="wx-bt' + (b.w ? ' full' : '') + (basic ? ' basic' : '') + (b.id === 'bg-founder' ? ' founders' : '') + ' is-' + state + (mem ? ' is-mem' : '') + '" data-bg="' + b.id + '">' +
         (basic ? '' : '<span class="wx-art" style="' + _wxBgArt(b.id) + '"></span><span class="wx-bt-scrim"></span>' + _bgFxHtml(b.id, 'tile')) +
         '<span class="wx-bt-tx"><span class="wx-bt-nm">' + esc(basic ? 'Basic' : b.n) + '</span><span class="wx-bt-st">' + esc(tx) + '</span></span>' + seal + bar + '</button>';
     };
     const gtTile = function (b) {
-      const state = bgState(b.id), pr = _wxProg(b, st);
-      return '<button type="button" class="wx-gt is-' + state + '" data-bg="' + b.id + '" style="' + _wxTintStyle('rk', WX_RK[b.rk]) + '" aria-label="' + esc(b.n) + '"><span class="wx-art" style="' + _wxBgArt(b.id) + '"></span><span class="wx-gt-sc"></span>' +
+      const state = bgState(b.id), pr = _wxProg(b, st), mem = state !== 'locked' && _lookLocked('bg', b.id);   // W1694
+      return '<button type="button" class="wx-gt is-' + state + (mem ? ' is-mem' : '') + '" data-bg="' + b.id + '" style="' + _wxTintStyle('rk', WX_RK[b.rk]) + '" aria-label="' + esc(b.n) + '"><span class="wx-art" style="' + _wxBgArt(b.id) + '"></span><span class="wx-gt-sc"></span>' +
         (state === 'locked' ? '<span class="wx-seal">' + WX_IC.lock + '</span>' : state === 'worn' ? '<span class="wx-seal ok">' + WX_IC.check + '</span>' : '') +
-        '<span class="wx-gt-l">' + b.rk + '</span><span class="wx-gt-st">' + (state === 'worn' ? 'Worn' : state === 'earned' ? 'Earned' : pr.have + ' / ' + pr.goal) + '</span></button>';
+        '<span class="wx-gt-l">' + b.rk + '</span><span class="wx-gt-st">' + (mem ? 'Members' : state === 'worn' ? 'Worn' : state === 'earned' ? 'Earned' : pr.have + ' / ' + pr.goal) + '</span></button>';
     };
     // W1567 — owner 2026-12-20: "know how you earned each background", under its name like the looks
     function bgHow(id) { const b = id && id !== 'basic' ? WX_BG[id] : null; return b && b.line ? 'Earned · ' + b.line : ''; }
@@ -74125,6 +74130,7 @@
       return S[slot] === it.id ? 'worn' : _wxSlotEarned(slot, it, st) ? 'earned' : 'locked';
     };
     const slStateText = function (slot, it, state, pr) {
+      if (state !== 'locked' && _lookLocked(slot, it.id)) return 'Members';   // W1694
       if (state === 'worn') return 'Worn';
       if (state === 'earned') return it.def ? 'Default' : 'Earned';
       if (it.k === 'num') return _wxCmp(pr.have) + ' / ' + _wxCmp(pr.goal);
@@ -74147,7 +74153,7 @@
       const state = slState(slot, it), pr = it.def ? { p: 1 } : _wxProg(it, st), R = WX_RAR4[it.r] || WX_RAR4.F;
       const seal = state === 'locked' ? '<span class="wx-seal">' + WX_IC.lock + '</span>' : state === 'worn' ? '<span class="wx-seal ok">' + WX_IC.check + '</span>' : '';
       const bar = state === 'locked' && pr.p > 0 && pr.p < 1 ? '<span class="wx-bt-prog"><i style="width:' + (pr.p * 100).toFixed(1) + '%"></i></span>' : '';
-      return '<button type="button" class="wx-bt wx-sl wx-sl-' + slot + ' is-' + state + '" data-sl="' + slot + '" data-id="' + it.id + '" style="' + _wxTintStyle('rc', R.c) + '">' +
+      return '<button type="button" class="wx-bt wx-sl wx-sl-' + slot + ' is-' + state + (state !== 'locked' && _lookLocked(slot, it.id) ? ' is-mem' : '') + '" data-sl="' + slot + '" data-id="' + it.id + '" style="' + _wxTintStyle('rc', R.c) + '">' +
         '<span class="wx-sl-prev">' + slPrev(slot, it) + '</span><span class="wx-bt-tx"><span class="wx-bt-nm">' + esc(it.n) + '</span><span class="wx-bt-st">' + esc(slStateText(slot, it, state, pr)) + '</span></span>' + seal + bar + '</button>';
     };
     const slHero = function (slot) {
@@ -75086,7 +75092,7 @@
     if (Auth.isPaid()) {
       body.innerHTML =
         '<div class="founder-hero"><div class="mb-crest mb-crest--in" aria-hidden="true"></div>' +
-          '<div class="founder-title">Awakened Premium</div>' +
+          '<div class="founder-title">Membership</div>' +
           '<div class="founder-tagline">You’re a member. Thank you.</div></div>' +
         '<div class="founder-owned">' + (Auth.founderSeq() > 0 ? '✓ Member for life' : '✓ Membership active') + '</div>' +
         (Auth.founderSeq() > 0 ? '' : '<div class="founder-fineprint">Manage or cancel anytime in Settings → Apple ID → Subscriptions.</div>');
@@ -75101,12 +75107,13 @@
     body.innerHTML =
       '<div class="founder-hero">' +
         '<div class="mb-crest" aria-hidden="true">C</div>' +
-        '<div class="founder-title">Awakened Premium</div>' +
-        '<div class="founder-tagline">' + (_atCap() ? 'You reached the end of D I.' : 'Free up to the end of D I.') + '</div>' +
+        '<div class="founder-title">Membership</div>' +
+        '<div class="founder-tagline">' + (_atCap() && !_pastFree() ? 'You’ve reached the top of the free ranks.' : 'C rank and up is for members.') + '</div>' +
       '</div>' +
       '<div class="founder-benefits">' +
-        benefit('C III and beyond', 'Your rank climbs all the way to S+.') +   // W1676
-        benefit('Stats grow again', 'Strength, Defense and Speed, up to level 20.') +
+        benefit('Every rank to S+', 'XP and stats climb again.') +   // W1694
+        benefit('Every boss', 'C, B, A and S gates, co-op and the raid.') +
+        benefit('Every weapon, armor and look', 'Wear all you earn.') +
       '</div>' +
       '<div class="founder-cta-wrap">' +
         '<button type="button" class="founder-cta' + soon + '" data-premium-buy="monthly">' +
@@ -75115,7 +75122,7 @@
           'Yearly — ' + esc(yr) + (yr === '$24.99' && mo === '$3.99' ? '/year · SAVE 47%' : '/year') + '</button>' +
         '<button type="button" class="founder-restore" data-premium-restore>Restore Purchases</button>' +
       '</div>' +
-      '<div class="founder-fineprint" style="margin-top:12px">Awakened Premium is ' + esc(mo) + '/month or ' + esc(yr) + '/year. ' +
+      '<div class="founder-fineprint" style="margin-top:12px">Membership is ' + esc(mo) + '/month or ' + esc(yr) + '/year. ' +
         'Payment is charged to your Apple ID. It renews automatically unless cancelled at least 24 hours before the ' +
         'end of the current period; manage or cancel anytime in Settings → Apple ID → Subscriptions.</div>' +
       '<div class="founder-fineprint" style="margin-top:8px">' +
@@ -75150,7 +75157,7 @@
       }
     } catch (_) {}
     if (r && r.ok && r.member) {
-      try { if (typeof showHabitToast === 'function') showHabitToast('✦ Welcome to Awakened Premium.'); } catch (_) {}
+      try { if (typeof showHabitToast === 'function') showHabitToast('Welcome, member.'); } catch (_) {}
       try { if (typeof playSfx === 'function') playSfx('boss_victory'); } catch (_) {}
       _renderFounder();
     } else if (r && r.ok) {
@@ -76118,8 +76125,11 @@
         // ENGAGE button is intentionally absent; engageBoss() also
         // refuses preview-state bosses defensively (see helper).
         engagePreview.classList.remove('hidden');
+        const mem = !_isHolidayBoss(cfg) && _memLocked(cfg.rank);   // W1694 — tap it: the membership page
+        engagePreview.classList.toggle('bfs-engage-preview--mem', mem);
+        if (mem) engagePreview.setAttribute('data-members', '1'); else engagePreview.removeAttribute('data-members');
         if (engagePreviewLabel) {
-          engagePreviewLabel.textContent = _isWeekBoss(cfg) ? 'Reach ' + cfg.rank + ' rank to face it' : 'Reach ' + cfg.rank + ' rank to hunt it';   // W1070
+          engagePreviewLabel.textContent = mem ? 'Members only' : _isWeekBoss(cfg) ? 'Reach ' + cfg.rank + ' rank to face it' : 'Reach ' + cfg.rank + ' rank to hunt it';   // W1070
         }
       } else if (state.engaged === true) {
         engageState.classList.remove('hidden');
@@ -80715,12 +80725,13 @@
         const isMember = _isMemberNow();
         const open = _GRINNING_GOD_LIVE && isMember;
         members.classList.toggle('gate-cell--open', open);
+        members.classList.toggle('gate-cell--mem', !isMember);   // W1694
         const lbl = members.querySelector('.gate-cell-lock-label');
         if (open) {
           members.setAttribute('aria-label', 'Enter the raid — The Grinning God');
         } else {
-          if (lbl) lbl.textContent = isMember ? 'Coming soon' : 'Members only';
-          members.setAttribute('aria-label', isMember ? 'The Grinning God raid — coming soon' : 'Members-only raid — tap to go Premium');
+          if (lbl) lbl.textContent = isMember ? 'Coming soon' : 'Members';
+          members.setAttribute('aria-label', isMember ? 'The Grinning God raid — coming soon' : 'Members only');
         }
       }
     } catch (_) {}
@@ -80763,6 +80774,9 @@
         const isHardLocked = !unlocked;
 
         cell.classList.toggle('gate-cell--locked', isHardLocked);
+        const mem = _memLocked(r), lockLbl = cell.querySelector('.gate-cell-lock-label');   // W1694
+        cell.classList.toggle('gate-cell--mem', mem);
+        if (lockLbl) lockLbl.textContent = mem ? 'Members' : 'Reach ' + r + ' rank';
         cell.classList.remove('gate-cell--preview');   // W770 — state retired; clear stale stamps
         // W676 — day-clear dim: an unlocked gate whose SOLO bosses are all cleared
         // for today greys out (still tappable). Co-op bosses don't count.
@@ -80776,7 +80790,7 @@
         } else if (unlocked) {
           label = 'Enter ' + r + '-rank dungeon';
         } else {
-          label = r + '-rank dungeon, locked. Reach ' + r + ' rank to unlock.';
+          label = mem ? 'Members only' : r + '-rank dungeon, locked. Reach ' + r + ' rank to unlock.';
         }
         cell.setAttribute('aria-label', label);
       });
