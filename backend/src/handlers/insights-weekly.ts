@@ -33,7 +33,6 @@ import type { Env } from '../env';
 import type { SessionPayload } from '../session-jwt';
 import { jsonOk, jsonError } from '../lib/responses';
 import { getAccoladeWeekStart } from '../lib/accolade-week';
-import { readEntitlements } from './iap-entitlements';
 
 const METRIC = 'step_total';
 // Percentile confidence floors. Below these the pool is too small for a
@@ -65,12 +64,6 @@ export async function handleInsightsWeekly(
   const rl = await env.RL_INSIGHTS_READ.limit({ key: session.userId });
   if (!rl.success) {
     return jsonError(429, 'RATE_LIMITED', 'Too many insights requests. Slow down.');
-  }
-
-  // Members-only. Non-members get a clean 403 the client maps to the paywall.
-  const { member } = await readEntitlements(env, session.userId);
-  if (!member) {
-    return jsonError(403, 'MEMBERS_ONLY', 'Weekly Insights is a members-only feature.');
   }
 
   const week = getAccoladeWeekStart();

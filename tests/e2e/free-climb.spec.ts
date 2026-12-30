@@ -1,10 +1,12 @@
 /**
- * W1676 — the free climb. Owner, 2026-12-28: "complete everything until the end of D1 ... cap out the XP and stats for all free
- * users right before CIII. But they can participate and use the app everyday until then." XP past it is held until they join.
+ * W1694 — membership ("like osrs", owner 2026-12-29). Free ends at D I: XP and stats stop there and what is won past it is LOST
+ * ("no xp will be gained unless they become a member"). C and up is for members: bosses, gear, looks ("one thing that I don't
+ * want happening is a person subscribes and they get C level and then they unsubscribe thinking they will still be able to use
+ * their C gear plus and fight C level bosses").
  */
 import { test, expect, Page } from '@playwright/test';
 
-async function boot(page: Page, o: { points?: number; paid?: string | null; founder?: number; bank?: object; on?: boolean; lang?: string } = {}) {
+async function boot(page: Page, o: { points?: number; paid?: string | null; until?: number; founder?: number; on?: boolean; lang?: string; ls?: Record<string, unknown> } = {}) {
   await page.addInitScript((o) => {
     const w = window as any;
     w.__freeCapOn = o.on !== false;
@@ -20,8 +22,9 @@ async function boot(page: Page, o: { points?: number; paid?: string | null; foun
     localStorage.setItem('hb_points', String(o.points ?? 1180));
     if (o.lang) localStorage.setItem('hb_lang', o.lang);
     if (o.paid !== null) localStorage.setItem('hb_paid_member', o.paid ?? '0');
+    if (o.until) localStorage.setItem('hb_mem_until', String(o.until));
     if (o.founder) localStorage.setItem('hb_founder_seq', String(o.founder));
-    if (o.bank) localStorage.setItem('hb_xp_bank', JSON.stringify(o.bank));
+    Object.keys(o.ls || {}).forEach((k) => localStorage.setItem(k, typeof o.ls![k] === 'string' ? String(o.ls![k]) : JSON.stringify(o.ls![k])));
   }, o as any);
   await page.goto('/');
   await expect(page.locator('#tab-profile')).toBeVisible({ timeout: 15_000 });
@@ -30,56 +33,59 @@ async function boot(page: Page, o: { points?: number; paid?: string | null; foun
 const win = (page: Page, id: string, rank = 'D') => page.evaluate((a) => (window as any).__v4.payWin('multi', a[0], a[1]), [id, rank]);
 const state = (page: Page) => page.evaluate(() => {
   const st = JSON.parse(localStorage.getItem('hb_stats') || '{}');
-  return { xp: Number(localStorage.getItem('hb_points')), bank: JSON.parse(localStorage.getItem('hb_xp_bank') || 'null')?.xp || 0, str: Number(st.STR?.pts) || 0 };
+  return { xp: Number(localStorage.getItem('hb_points')), str: Number(st.STR?.pts) || 0 };
 });
-const join = (page: Page) => page.evaluate(() => { localStorage.setItem('hb_founder_seq', '0'); const A = (window as any).Auth; A.isPaid = () => true; window.dispatchEvent(new Event('aw-membership')); });
+// the server's answer, as the app hears it
+const paid = (page: Page, on: boolean, until = Date.now() + 30 * 86400000) => page.evaluate(([v, u]) => (window as any).Auth._memberAnswer({ premium: v, live: true, expires_at: v ? u : null }), [on, until] as const);
+const card = (n = 1) => ({ discovered: true, count: n, first_acquired_date: '2027-01-02', upgrade_level: 0 });
 
-test.describe('W1676 — free ends at D I', () => {
-  test('XP and stats stop at 1,199, and what is won past it is held', async ({ page }) => {
+test.describe('W1694 — free ends at D I', () => {
+  test('XP and stats stop at 1,199, and what is won past it is lost, joining later does not bring it back', async ({ page }) => {
     await boot(page);
     const a = await state(page);
-    expect(await win(page, 'the_cloven_titan')).toBe(25);
+    expect(await win(page, 'the_cloven_titan')).toBe(19);   // only what fits
     const b = await state(page);
     expect(b.xp).toBe(1199);
-    expect(b.bank).toBeGreaterThanOrEqual(6);
-    expect(await win(page, 'the_steel_wolf')).toBe(25);
-    const c = await state(page);
-    expect(c.xp).toBe(1199);
-    expect(c.bank).toBe(b.bank + 25);
-    expect(c.str).toBe(b.str);            // full: nothing trains
-    expect(b.str).toBeGreaterThan(a.str); // the part that counted did
+    expect(b.str).toBeGreaterThan(a.str);
+    expect(await win(page, 'the_steel_wolf')).toBe(0);
+    expect(await state(page)).toEqual(b);
+    await paid(page, true);
+    await page.waitForTimeout(500);
+    expect(await state(page)).toEqual(b);                    // nothing was saved up
+    expect(await win(page, 'the_pack_leader')).toBe(25);      // and from here it climbs again
+    expect((await state(page)).xp).toBeGreaterThanOrEqual(1224);
   });
 
-  test('joining pays all of it: XP and stats', async ({ page }) => {
-    await boot(page, { points: 1199, bank: { xp: 640, tr: { balanced: 640 } } });
-    expect((await state(page)).xp).toBe(1199);
-    const was = (await state(page)).str;
-    await join(page);
-    await expect.poll(async () => (await state(page)).bank).toBe(0);
-    const s = await state(page);
-    expect(s.xp).toBeGreaterThanOrEqual(1839);
-    expect(s.str).toBeGreaterThan(was + 200);
-    await join(page);   // never twice
-    expect((await state(page)).xp).toBe(s.xp);
-  });
-
-  test('a paying member and a Founder are never held', async ({ page }) => {
+  test('a paying member and a Founder climb on', async ({ page }) => {
     await boot(page, { paid: '0', founder: 7 });
     await win(page, 'the_cloven_titan');
-    const s = await state(page);
-    expect(s.xp).toBeGreaterThanOrEqual(1205);
-    expect(s.bank).toBe(0);
+    expect((await state(page)).xp).toBeGreaterThanOrEqual(1205);
   });
 
-  test('a hunter already past D I keeps every point; new XP waits', async ({ page }) => {
+  test('a member who leaves keeps the rank; XP and stats stand still', async ({ page }) => {
     await boot(page, { points: 5000 });
-    await win(page, 'the_cloven_titan');
-    const s = await state(page);
-    expect(s.xp).toBe(5000);
-    expect(s.bank).toBeGreaterThan(0);
+    const a = await state(page);
+    expect(await win(page, 'the_cloven_titan')).toBe(0);
+    expect(await state(page)).toEqual(a);
   });
 
-  test('before the server has answered XP is held but nothing is sold', async ({ page }) => {
+  test('before it starts nothing is locked and nothing stops', async ({ page }) => {
+    await boot(page, { on: false, points: 1199 });
+    expect(await win(page, 'the_cloven_titan')).toBe(25);
+    expect(await page.evaluate(() => { const w = window as any; w.Drops.state.cards.crown_of_eternal_night = { discovered: true, count: 1, upgrade_level: 0 };
+      return [w.__mem.equip(0, 'crown_of_eternal_night').ok, w.isGateUnlocked('C')]; })).toEqual([true, true]);
+  });
+
+  test('a phone that is offline keeps a paid membership 3 days past its date, then it ends by itself', async ({ page }) => {
+    await boot(page, { points: 5000 });
+    const open = () => page.evaluate(() => (window as any).isGateUnlocked('C'));
+    await paid(page, true, Date.now() - 2 * 86400000);
+    expect(await open()).toBe(true);
+    await paid(page, true, Date.now() - 4 * 86400000);
+    expect(await open()).toBe(false);
+  });
+
+  test('before the server has answered nothing is sold', async ({ page }) => {
     await boot(page, { points: 1199, paid: null });
     await page.evaluate(() => { (window as any).Auth.paidKnown = () => false; });
     await win(page, 'the_cloven_titan');
@@ -88,21 +94,15 @@ test.describe('W1676 — free ends at D I', () => {
     await expect(page.locator('#founder-sheet')).toBeHidden();
   });
 
-  test('the sheet opens by itself once, with the price, the terms and the XP waiting', async ({ page }) => {
-    await boot(page, { points: 1199, bank: { xp: 615, tr: {} } });
+  test('the sheet opens by itself once, with the price and the terms', async ({ page }) => {
+    await boot(page, { points: 1190 });
     const calm = () => page.evaluate(() => document.getElementById('fa-coachmark-overlay')?.classList.add('hidden'));   // a first-days card: the sheet waits behind it
     const t = setInterval(() => { calm().catch(() => {}); }, 400);
     await win(page, 'the_cloven_titan');
     const sh = page.locator('#founder-sheet');
     await expect(sh).toBeVisible({ timeout: 15_000 });
-    await expect(sh).toContainText('You reached the end of D I.');
-    await expect(sh).toContainText('640 XP saved');
-    await expect(sh).toContainText('$3.99/month');
-    await expect(sh).toContainText('$24.99/year · SAVE 47%');
-    await expect(sh).toContainText('renews automatically');
-    await expect(sh).toContainText('Terms of Use');
-    await expect(sh).toContainText('Privacy Policy');
-    await expect(sh).toContainText('Restore Purchases');
+    for (const s of ['You reached the end of D I.', '$3.99/month', '$24.99/year · SAVE 47%', 'renews automatically', 'Terms of Use', 'Privacy Policy', 'Restore Purchases']) await expect(sh).toContainText(s);
+    await expect(sh).not.toContainText('saved');
     await page.locator('#founder-close').click();
     await win(page, 'the_steel_wolf');
     await page.waitForTimeout(3500);
@@ -111,11 +111,103 @@ test.describe('W1676 — free ends at D I', () => {
   });
 
   test('the rank sheet says it and leads to the membership', async ({ page }) => {
-    await boot(page, { points: 1199, bank: { xp: 640, tr: {} } });
+    await boot(page, { points: 1199 });
     await page.evaluate(() => { localStorage.setItem('hb_free_cap_seen', '1'); (document.querySelector('.metric-card--rank') as HTMLElement)?.click(); });
     await expect(page.locator('#rp-tonext')).toHaveText('Free ends at D I');
-    await expect(page.locator('#rp-division-next')).toHaveText('640 XP saved');
     await page.evaluate(() => (document.querySelector('.rp-join') as HTMLElement).click());
+    await expect(page.locator('#founder-sheet')).toBeVisible();
+  });
+});
+
+test.describe('W1694 — C and up is for members', () => {
+  test('every one of the 76 C+ items: a free hunter who owns it can not wear, buy or upgrade it; all 36 E and D ones they can wear', async ({ page }) => {
+    await boot(page, { points: 1199, ls: { hb_souls: { balance: 9e6, totalEarned: 9e6, totalSpent: 0, history: [] } } });
+    const r = await page.evaluate((c) => {
+      const w = window as any, D = w.Drops, ids = Object.keys(D.CARDS), out = { locked: 0, open: 0, bad: [] as string[] };
+      ids.forEach((id) => { D.state.cards[id] = { ...c }; });
+      ids.forEach((id) => {
+        const free = D.CARDS[id].tier === 'E' || D.CARDS[id].tier === 'D';
+        const codes = [0, 1, 2, 3, 4, 5, 6, 7].map((i) => { const x = w.__mem.equip(i, id); return x.ok ? 'OK' : x.code; });
+        const worn = w.__mem.build().slots.includes(id), buy = w.canBuyRelic(id), up = w.canUpgradeRelic(id);
+        if (free) { out.open++; if (!codes.includes('OK') || buy.reason === 'members' || up.reason === 'members') out.bad.push(id + ' ' + codes); }
+        else { out.locked++; if (codes.some((x) => x !== 'MEMBERS') || worn || buy.ok || up.ok) out.bad.push(id + ' ' + codes + buy.ok + up.ok); }
+      });
+      return out;
+    }, card(3));
+    expect(r).toEqual({ locked: 76, open: 36, bad: [] });
+  });
+
+  const C_KILL = (page: Page) => page.evaluate(() => (window as any).__mem.bosses().filter((b: any) => b.rank === 'C' && !b.coop).map((b: any) => b.id));
+  test('subscribe, reach S, get the gear, beat C bosses, unsubscribe: gear off, gates shut, the running hunt stops. Joining again brings it all back', async ({ page }) => {
+    await boot(page, { points: 17000 });
+    await paid(page, true);
+    const cs = await C_KILL(page);
+    const before = await page.evaluate(([c, ids]) => {
+      const w = window as any, D = w.Drops, best: Record<number, string> = {};
+      Object.keys(D.CARDS).forEach((id) => { D.state.cards[id] = { ...(c as object) }; });
+      Object.keys(D.CARDS).filter((id) => D.CARDS[id].tier === 'S').forEach((id) => { for (let i = 0; i < 8; i++) if (!best[i] && w.__mem.equip(i, id).ok) { best[i] = id; break; } });
+      localStorage.setItem('hb_bosses', JSON.stringify(Object.fromEntries((ids as string[]).map((id, i) => [id, { engaged: i === 0, engaged_at: new Date().toISOString(), kill_count: 4, streak: 1 }]))));
+      return { slots: w.__mem.build().slots.slice(), pwr: w.Arena._statline(), gates: ['C', 'B', 'A', 'S'].map(w.isGateUnlocked) };
+    }, [card(), cs] as const);
+    expect(before.slots.filter(Boolean).length).toBe(8);
+    expect(before.gates).toEqual([true, true, true, true]);
+    await page.evaluate(() => localStorage.setItem('hb_inventory', JSON.stringify((window as any).Drops.state)));
+
+    await paid(page, false);
+    const look = () => page.evaluate((ids) => {
+      const w = window as any, D = w.Drops, slots = w.__mem.build().slots;
+      return { slots: slots.slice(), tiers: slots.map((id: string) => id && D.CARDS[id].tier), gates: ['E', 'D', 'C', 'B', 'A', 'S', 'S+'].map(w.isGateUnlocked), engage: w.__mem.bosses().filter((b: any) => !b.coop && !['E', 'D', 'H'].includes(b.rank)).filter((b: any) => w.__mem.engage(b.id)).length,
+        running: ids.filter((id: string) => (JSON.parse(localStorage.getItem('hb_bosses') || '{}')[id] || {}).engaged === true).length, owned: Object.keys(D.state.cards).length, saved: JSON.parse(localStorage.getItem('hb_hunter_build')!).slots };
+    }, cs);
+    const off = await look();
+    expect(off.tiers.every((t: string) => t === 'E' || t === 'D')).toBe(true);   // their best E and D went on
+    expect(off.gates).toEqual([true, true, false, false, false, false, false]);
+    expect(off.engage).toBe(0);
+    expect(off.running).toBe(0);
+    expect(off.saved).toEqual(off.slots);
+    expect(off.owned).toBeGreaterThanOrEqual(112);                                 // nothing is deleted
+
+    // putting the old build back by hand (a cloud restore, an edited save) does not help: it comes off at the next start
+    await page.evaluate((s) => { localStorage.setItem('hb_hunter_build', JSON.stringify({ slots: s })); }, before.slots);
+    await page.reload();
+    await expect(page.locator('#tab-profile')).toBeVisible({ timeout: 15_000 });
+    expect((await look()).tiers.every((t: string) => t === 'E' || t === 'D')).toBe(true);
+
+    await paid(page, true);
+    const back = await page.evaluate(() => { const w = window as any; return { slots: w.__mem.build().slots, gates: ['C', 'B', 'A', 'S'].map(w.isGateUnlocked) }; });
+    expect(back).toEqual({ slots: before.slots, gates: before.gates });
+  });
+
+  test('the shadow army: two march, E and D only', async ({ page }) => {
+    await boot(page, { points: 17000 });
+    const r = await page.evaluate(() => {
+      const w = window as any, bs = w.__mem.bosses().filter((b: any) => !b.coop && b.rank !== 'H'), ids = bs.map((b: any) => b.id);
+      localStorage.setItem('hb_shadows_v1', JSON.stringify({ extracted: Object.fromEntries(ids.map((id: string) => [id, { at: 1, name: id }])), active: ids, rested: [], windows: {}, pending: {} }));
+      return { ranks: w.__mem.march().map((id: string) => bs.find((b: any) => b.id === id).rank), slots: w.__shadowSlots() };
+    });
+    expect(r.slots).toBe(2);
+    expect(r.ranks.length).toBe(2);
+    expect(r.ranks.every((x: string) => x === 'E' || x === 'D')).toBe(true);
+  });
+
+  test('looks: an earned skin and a C+ background rest, a bought skin and the free ones stay', async ({ page }) => {
+    await boot(page, { points: 17000 });
+    const r = await page.evaluate(() => { const L = (window as any).__mem.look; return [L('bg', 'bg-egate'), L('bg', 'bg-dgate'), L('bg', 'bg-founder'), L('bg', 'bg-cgate'), L('bg', 'bg-sgate'), L('skin', ''), L('pin', 'x')]; });
+    expect(r).toEqual([false, false, false, true, true, false, false]);
+    await paid(page, true);
+    expect(await page.evaluate(() => (window as any).__mem.look('bg', 'bg-sgate'))).toBe(false);
+  });
+
+  test('a C+ item in the shop and a C+ gate say Members and open the membership', async ({ page }) => {
+    await boot(page, { points: 1199, ls: { hb_free_cap_seen: '1' } });
+    await page.click('#tab-items');
+    const chip = page.locator('[data-members]').first();
+    await expect(chip).toHaveText('Members', { timeout: 10_000 });
+    await chip.evaluate((el: HTMLElement) => el.click());
+    await expect(page.locator('#founder-sheet')).toBeVisible();
+    await page.locator('#founder-close').click();
+    await page.click('#tab-quests');
+    await page.locator('.gate-cell[data-gate-rank="C"]').first().evaluate((el: HTMLElement) => el.click());
     await expect(page.locator('#founder-sheet')).toBeVisible();
   });
 
@@ -123,11 +215,11 @@ test.describe('W1676 — free ends at D I', () => {
     for (const [lang, w] of [['ko', 'D I의 끝에 도달했습니다.'], ['pt', 'Você chegou ao fim de D I.'], ['es', 'Llegaste al final de D I.'], ['ja', 'D Iの終わりに到達しました。'], ['fr', 'Tu as atteint la fin de D I.'], ['de', 'Du hast das Ende von D I erreicht.']]) {
       const p = await page.context().newPage();
       await p.addInitScript(() => sessionStorage.clear());
-      await boot(p, { points: 1199, bank: { xp: 640, tr: {} }, lang });
+      await boot(p, { points: 1199, lang });
       await p.evaluate(() => (window as any).__openFounder());
       await expect(p.locator('#founder-body')).toContainText(w);
       const t = await p.locator('#founder-body').innerText();
-      expect(t, lang).not.toMatch(/\((?:月|월)\)|lun|seg,|Mo, |XP saved|Stats grow|renews automatically|Monthly|Yearly|Yours the/);
+      expect(t, lang).not.toMatch(/\((?:月|월)\)|\blun\b|seg,|Mo, |Stats grow|renews automatically|Monthly|Yearly/);
       await p.close();
     }
   });

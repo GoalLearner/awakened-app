@@ -4113,6 +4113,7 @@
   try { window.__bossRunBroken = _bossRunBroken; } catch (_) {}   // QA
 
   async function resolveBossHuntsAcrossWindow() {
+    _memberHunts();   // W1694
     if (typeof Health === 'undefined' || !Health || !Health.isAvailable) return;
     if (!Health.isAvailable()) return;
     if (typeof Health.permissionStatus !== 'function') return;
@@ -4396,6 +4397,7 @@
     // can be viewed but not engaged. The detail modal already swaps
     // ENGAGE BOSS for a static label in this state, but a stray call
     // (e.g., console-poke) still hits this guard.
+    if (_memLocked(cfg.rank)) { if (!_auto && !_ready) _membersAsk(); return false; }   // W1694
     if (!isGateUnlocked(cfg.rank)) {
       try {
         if (typeof showHabitToast === 'function') {
@@ -9816,7 +9818,13 @@
   function _shThumb(id) { return _shIsGate(id) ? 'assets/bosses/sh-gatewarden.webp' : _shArt(id).replace(/^assets\/(bosses|gates)\/(.+)\.\w+$/, 'assets/bosses/sh-$2.webp'); }
   // W1577 — owner 2026-12-21 ("so it is just consistent with other shadows"): it rests and marches like the rest of the army, still
   // in its own slot. It marches unless its id is in s.rested, so every one owned before this keeps marching.
-  function _shGateOn(s) { return Object.keys(s.extracted || {}).filter(function (id) { return _shIsGate(id) && s.rested.indexOf(id) === -1; }); }
+  function _shGateOn(s) { return _capped() ? [] : Object.keys(s.extracted || {}).filter(function (id) { return _shIsGate(id) && s.rested.indexOf(id) === -1; }); }   // W1694
+  function _shLocked(id) { return _shIsGate(id) ? _capped() : _memLocked((BOSSES[id] || {}).rank); }   // W1694 — a C+ boss's shadow marches for members
+  // The solo shadows that march, strongest first, never more than the slots.
+  function _shMarchIds(s) {
+    return s.active.filter(function (id) { return !!s.extracted[id] && !_shIsGate(id) && !_shLocked(id); })
+      .sort(function (a, b) { return _shPct(b) - _shPct(a); }).slice(0, _shSlots());
+  }
   function _shGatePct(s) { return _shGateOn(s).reduce(function (p, id) { return p + SHADOW_GATE[id].pct; }, 0); }
   function _shPct(bossId) {
     if (_shIsGate(bossId)) return SHADOW_GATE[bossId].pct;
@@ -9858,7 +9866,7 @@
   }
   function _shSave(s) { try { localStorage.setItem(SHADOWS_KEY, JSON.stringify(s)); } catch (_) {} _w2Sync('shadows'); }
   function _shSlots() {
-    try { return _shSlotsFor((getRank(totalPoints) || {}).id); } catch (_) { return 1; }
+    try { const n = _shSlotsFor((getRank(totalPoints) || {}).id); return _capped() ? Math.min(n, SHADOW_SLOTS.D) : n; } catch (_) { return 1; }   // W1694
   }
   // W1048 — when the number of slots GROWS (a new rank, or this build's wider table), shadows
   // that were resting only for want of room start marching, oldest first. It runs on growth
@@ -9884,7 +9892,7 @@
       const s = _shLoad();
       if (s.dormant) return 0;
       const gate = _shGateOn(s).length;   // W1435 — in its own slot
-      return Math.min(s.active.filter(function (id) { return !_shIsGate(id); }).length, _shSlots()) + gate;
+      return _shMarchIds(s).length + gate;
     } catch (_) { return 0; }
   }
   // W1057 — the army's power: each marching shadow at its boss's rank (the strongest count first
@@ -9894,8 +9902,7 @@
       _shFillSlots();
       const s = _shLoad();
       if (s.dormant) return 0;
-      const ids = s.active.filter(function (id) { return !!s.extracted[id] && !_shIsGate(id); })
-        .sort(function (a, b) { return _shPct(b) - _shPct(a); }).slice(0, _shSlots());
+      const ids = _shMarchIds(s);
       let p = _shGatePct(s);   // W1435 — a gate shadow marches in its own slot
       ids.forEach(function (id) { p += _shPct(id); });
       return Math.round(p * 100) / 100;
@@ -10099,7 +10106,7 @@
       const had = s.extracted[bossId] || null;
       shName = (had && had.name) || ('Shadow of ' + (cfg.name || 'the Slain'));
       shAt = Date.now();
-      marches = had ? s.active.indexOf(bossId) !== -1 : s.active.length < _shSlots();
+      marches = had ? s.active.indexOf(bossId) !== -1 : _shMarchIds(s).length < _shSlots();
     } else {
       if (s.extracted[bossId]) return;
       // W950 — waits its turn; nothing is saved until it plays, so a closed app
@@ -10108,7 +10115,7 @@
       s.extracted[bossId] = { at: Date.now(), name: 'Shadow of ' + (cfg.name || 'the Slain') };
       delete s.windows[bossId];
       delete s.pending[bossId];   // W1047 — it has risen
-      if (!_shIsGate(bossId) && s.active.indexOf(bossId) === -1 && s.active.length < _shSlots()) s.active.push(bossId);   // W1435 — a gate shadow needs no slot
+      if (!_shIsGate(bossId) && s.active.indexOf(bossId) === -1 && _shMarchIds(s).length < _shSlots()) s.active.push(bossId);   // W1435 — a gate shadow needs no slot
       _shSave(s);
       // W1093 — owner 2026-10-25: "make shadow drops a big announcement ... to all other hunters". The
       // shadow is its own feed feat (no longer a boss_kill row named "Shadow of ..."), and it goes to the
@@ -10205,6 +10212,7 @@
   function _shToggleMarch(id) {
     const cur = _shLoad();
     if (!cur.extracted[id]) return { ok: false };
+    if (_shLocked(id)) { _membersAsk(); return { ok: false }; }   // W1694
     if (_shIsGate(id)) {   // W1577 — its own slot is always there for it
       const on = cur.rested.indexOf(id) !== -1;
       cur.rested = on ? cur.rested.filter(function (x) { return x !== id; }) : cur.rested.concat(id);
@@ -10214,7 +10222,7 @@
     cur.active = cur.active.filter(function (x) { return !!cur.extracted[x]; });
     const i = cur.active.indexOf(id);
     if (i !== -1) cur.active.splice(i, 1);
-    else if (cur.active.length < _shSlots()) cur.active.push(id);
+    else if (_shMarchIds(cur).length < _shSlots()) cur.active.push(id);
     else { try { showHabitToast('All ' + _shSlots() + ' slots march already. Rest one first.'); } catch (_) {} return { ok: false }; }
     _shSave(cur);
     return { ok: true, marching: i === -1 };
@@ -10236,18 +10244,18 @@
       const rows = ids.length ? ids.map(function (id) {
         const cfg = BOSSES[id] || {};
         const gate = _shIsGate(id);   // W1435 — a mythic gate shadow
-        const marching = gate ? s.rested.indexOf(id) === -1 : s.active.indexOf(id) !== -1;
+        const lock = _shLocked(id), marching = !lock && (gate ? s.rested.indexOf(id) === -1 : _shMarchIds(s).indexOf(id) !== -1);   // W1694
         // W1650 — the forge look (approved 2026-12-27): the title already says Shadow, so a row says only whose it is
         const nm = gate ? SHADOW_GATE[id].name : cfg.name || String(s.extracted[id].name || id).replace(/^Shadow of /i, '');
         return '<div class="shr-row' + (marching ? '' : ' is-rest') + (s.dormant ? ' is-kneel' : '') + '">' +
           '<span class="shr-pt' + (gate ? ' shr-pt--gate' : '') + '"><img class="shr-art' + (gate ? ' shr-art--gate' : '') + '" data-sh-art="' + esc(id) + '"' + (marching ? ' data-sh-on="1"' : '') + ' src="' + esc(_shThumb(id)) + '" data-full="' + esc(_shArt(id)) + '" alt="" onerror="if(this.dataset.full){this.src=this.dataset.full;delete this.dataset.full}else{this.style.display=\'none\'}"></span>' +
           '<div class="shr-main"><div class="shr-name">' + esc(nm) + '</div>' +
           '<div class="shr-sub"><span>' + (gate ? 'Mythic' : esc(cfg.rank || '?') + '-Rank') + '</span> <b>+' + _shPctText(_shPct(id)) + '%</b>' + (s.dormant ? ' <em>Kneeling</em>' : '') + '</div></div>' +
-          '<button type="button" class="shr-toggle' + (marching ? ' on' : '') + '" data-shadow-toggle="' + esc(id) + '" aria-pressed="' + marching + '">' + (marching ? 'Marching' : 'Resting') + '</button>' +
+          '<button type="button" class="shr-toggle' + (marching ? ' on' : '') + '" data-shadow-toggle="' + esc(id) + '" aria-pressed="' + marching + '">' + (lock ? 'Members' : marching ? 'Marching' : 'Resting') + '</button>' +
         '</div>';
       }).join('') : '';
-      const all = slots + ids.filter(_shIsGate).length;   // W1577 — a gate shadow brings its slot, and is counted with the rest
-      const on = Math.min(s.active.filter(function (id) { return !_shIsGate(id); }).length, slots) + _shGateOn(s).length, sl = ' slot' + (all === 1 ? '' : 's');
+      const all = slots + (_capped() ? 0 : ids.filter(_shIsGate).length);   // W1577 — a gate shadow brings its slot, and is counted with the rest
+      const on = _shMarchIds(s).length + _shGateOn(s).length, sl = ' slot' + (all === 1 ? '' : 's');
       const ov = document.createElement('div');
       ov.id = 'shadow-roster'; ov.className = 'sw-overlay' + (after ? ' on' : '');   // a toggle re-renders in place: no second slide-in
       ov.innerHTML =
@@ -20554,9 +20562,7 @@
       const s = _shLoad();
       if (s.dormant) return [];
       const gate = _shGateOn(s);   // W1495 — a gate shadow marches in its own slot (W1435), so it is listed too
-      return gate.concat(s.active.filter(function (id) { return !!s.extracted[id] && !_shIsGate(id); })
-        .sort(function (a, b) { return _shPct(b) - _shPct(a); }).slice(0, _shSlots()))
-        .sort(function (a, b) { return _shPct(b) - _shPct(a); });
+      return gate.concat(_shMarchIds(s)).sort(function (a, b) { return _shPct(b) - _shPct(a); });
     } catch (_) { return []; }
   }
   // W1062 — every shadow a hunter owns, strongest first, so a rested one can march from the panel.
@@ -27778,6 +27784,7 @@
 
   // ── open / exit (the Arena overlay hosts every co-op view; EXIT and Escape come through _arExit) ──
   function _ctOpen(noRender) {
+    if (_capped()) { try { closeArena(); } catch (_) {} _membersAsk(); return; }   // W1694 — the Co-op Gates drop S gear: members
     const ov = document.getElementById('arena-overlay');
     if (!ov) return;
     try { _ascTestBuild = null; } catch (_) {}
@@ -31566,7 +31573,37 @@
     };
   }
 
+  // W1694 — a hunter who is not a member wears E and D only. Whatever C+ they had on (a membership that ended, a save from the
+  // cloud, an older app) comes off here, the one place every fight and every screen reads the build from; their best E or D
+  // piece goes on instead. The old set is kept in hb_member_set and goes back on the day they join again.
+  const MEMBER_SET_KEY = 'hb_member_set';
+  let _memSet;   // undefined = not read yet, null = none
+  function _memberGear() {
+    const b = _hunterBuild; if (!b) return;
+    if (_memSet === undefined) { try { const s = JSON.parse(localStorage.getItem(MEMBER_SET_KEY) || 'null'); _memSet = (s && Array.isArray(s.slots)) ? s : null; } catch (_) { _memSet = null; } }
+    const own = function (id) { const e = getInventory().cards[id]; return !!e && (e.count || 0) > 0; };
+    if (_capped()) {
+      const off = []; b.slots.forEach(function (id, i) { if (id && _cardLocked(id)) off.push(i); });
+      if (!off.length) return;
+      const keep = _memSet || { slots: new Array(HUNTER_BUILD_SLOT_COUNT).fill(null) };
+      off.forEach(function (i) {
+        keep.slots[i] = b.slots[i];
+        const key = EQUIPMENT_SLOTS[i] && EQUIPMENT_SLOTS[i].key;
+        const best = Object.keys(CARDS).filter(function (id) { return getCardEquipmentSlot(CARDS[id]) === key && !_cardLocked(id) && own(id); })
+          .sort(function (x, y) { return _relicPowerOf(CARDS[y].bonuses) - _relicPowerOf(CARDS[x].bonuses); })[0];
+        b.slots[i] = best || null;
+      });
+      _memSet = keep;
+    } else {
+      if (!_memSet) return;
+      const set = _memSet; _memSet = null;
+      set.slots.forEach(function (id, i) { if (id && CARDS[id] && own(id) && i < HUNTER_BUILD_SLOT_COUNT) b.slots[i] = id; });
+    }
+    try { if (_memSet) localStorage.setItem(MEMBER_SET_KEY, JSON.stringify(_memSet)); else localStorage.removeItem(MEMBER_SET_KEY); } catch (e) { _logSwallow('member:set', e); }
+    saveHunterBuild();
+  }
   function loadHunterBuild() {
+    _memSet = undefined;
     try {
       const raw = localStorage.getItem(HUNTER_BUILD_STORAGE_KEY);
       if (raw) {
@@ -31585,6 +31622,7 @@
   }
   function getHunterBuild() {
     if (!_hunterBuild) loadHunterBuild();
+    try { _memberGear(); } catch (e) { _logSwallow('member:gear', e); }   // W1694
     return _hunterBuild;
   }
 
@@ -31602,6 +31640,7 @@
     if (!cardId || !CARDS[cardId]) {
       return { ok: false, code: 'BAD_CARD' };
     }
+    if (_cardLocked(cardId)) return { ok: false, code: 'MEMBERS' };   // W1694
     // Slot-type enforcement: card's typed slot MUST match the target
     // slot at this index. Prevents Pup's Hood landing in RING etc.
     const card = CARDS[cardId];
@@ -32545,6 +32584,7 @@
     // W721 — gate on rarity too (mirrors canSellRelic's _relicIsTrophy), so any
     // FUTURE mythic auto-inherits the drop-only rule without touching the id list.
     if (DROP_ONLY_RELICS[card.id] || _relicIsTrophy(card.id)) return { ok: false, reason: 'drop_only' };
+    if (_cardLocked(cardId)) return { ok: false, reason: 'members' };   // W1694
     const price = relicBuyPrice(cardId);
     const entry = getInventory().cards[cardId] || _stubCard();
     const cap = STACK_CAPS[card.rarity] != null ? STACK_CAPS[card.rarity] : Infinity;
@@ -32631,6 +32671,7 @@
     if (!RELIC_UPGRADE_RARITIES[card.rarity]) return { ok: false, reason: 'rarity' };   // W1174 — ultra rare and mythic only
     if (RELIC_UPGRADE_BASE_COST[card.tier] == null) return { ok: false, reason: 'untradeable' };
     if (!_relicDominantStatKey(card)) return { ok: false, reason: 'no_stat' };
+    if (_cardLocked(cardId)) return { ok: false, reason: 'members' };   // W1694
     const entry = getInventory().cards[cardId] || _stubCard();
     if ((entry.count || 0) < 1) return { ok: false, reason: 'not_owned' };
     const level = getRelicLevel(cardId);
@@ -32683,6 +32724,7 @@
         '<span class="market-trade-label">Drop only</span>' +
       '</button>';
     }
+    if (chk.reason === 'members') return '<button class="market-trade market-trade--buy market-trade--mem" type="button" data-members="1"><span class="market-trade-label">Members</span></button>';   // W1694
     const affordable = chk.ok;
     // W1693 (owner 2026-12-29: "curious if buy is fine" -> "Looks good. Build those") — the soul and the price only: gold when you
     // can pay, grey when not. The sheet it opens says how many more you need.
@@ -34860,7 +34902,6 @@
     const artId = coop ? ((typeof COOP_BOSSES !== 'undefined' && COOP_BOSSES[evt.bossId] && COOP_BOSSES[evt.bossId].artId) || evt.bossId) : evt.bossId;
     const d = { kind: failed ? 'defeat' : 'victory', solo: !coop, boss: evt.bossName || 'The boss', rank: String(evt.rank || 'E').toUpperCase(), art: getBossArtPath(artId), short: _hrShort(evt.bossName) };
     d.xp = Number(evt.xp) || 0;   // 4.0
-    d.held = _winHeld(evt.bossId);   // W1676
     if (coop) { Object.assign(d, coop); d.souls = evt.souls; d.relic = _hrRelic(evt.drop); return d; }
     d.cond = evt.conditionLabel || (cfg && (cfg.killCondShort || cfg.killCondLong)) || 'Kill condition';
     const m = _hrSoloMetric(cfg);
@@ -34920,7 +34961,7 @@
     } catch (e) { _logSwallow('hr:rive', e); }
   }
   function _hrCnt(n, fmt) { return '<b class="hr-cnt" data-to="' + (Number(n) || 0) + '"' + (fmt === 'hm' ? ' data-fmt="hm"' : '') + '>' + (fmt === 'hm' ? '0h 00m' : '0') + '</b>'; }
-  function _hrXpCell(xp, held) { return '<div class="hr-rc hr-xp hr-rv"><span class="hr-lab">' + (held ? 'XP saved' : 'XP') + '</span><b class="hr-big">+<span class="hr-cnt" data-to="' + (xp | 0) + '">0</span></b></div>'; }
+  function _hrXpCell(xp) { return '<div class="hr-rc hr-xp hr-rv"><span class="hr-lab">XP</span><b class="hr-big">+<span class="hr-cnt" data-to="' + (xp | 0) + '">0</span></b></div>'; }
   function _hrRewardHtml(d) {
     const _sv = _hrSoulsOf(d);   // W1512 — with a drop sold past its cap
     const souls = _sv > 0 ? '<div class="hr-rc hr-souls hr-rv"><span class="hr-lab">Souls</span><b class="hr-big">+<span class="hr-cnt" data-to="' + _sv + '">0</span></b></div>' : '';
@@ -34929,7 +34970,7 @@
       : d.relic === false ? ''   // W981 — not known on this device: say nothing rather than guess
       : d.relic ? '<div class="hr-rc hr-relic hr-rv"><span class="hr-lab">Relic</span><span class="hr-rn">' + esc(d.relic.n) + '</span><span class="hr-rr">' + esc(d.relic.r) + '</span>' + _hrSellBtnHtml(_hrSellable([d.relic]), false) + '</div>'   // W1427
       : '<div class="hr-rc hr-none hr-rv"><span class="hr-lab">Relic</span><span class="hr-rn">' + (HABITS_ON ? 'Souls only this time' : 'None this time') + '</span></div>';
-    const xp = d.xp > 0 ? _hrXpCell(d.xp, d.held) : '';   // 4.0
+    const xp = d.xp > 0 ? _hrXpCell(d.xp) : '';   // 4.0
     return '<div class="hr-reward' + (xp ? ((souls && relic) ? ' hr-three' : '') : ((souls && relic) ? '' : ' hr-one')) + '">' + xp + souls + relic + '</div>';
   }
   function _hrRowsHtml(d, cols) {
@@ -36434,7 +36475,8 @@
         else {
           actions.classList.remove('hidden');
           const better = cmp.state === 'empty' || cmp.state === 'up';
-          if (better) {
+          if (_cardLocked(card.id)) { eq.textContent = 'KEEP'; eq.setAttribute('data-act', 'keep'); keep.classList.add('hidden'); }   // W1694 — it can't be worn: it goes in the bag
+          else if (better) {
             eq.textContent = cmp.state === 'empty' ? 'EQUIP' : 'EQUIP · +' + cmp.delta; eq.setAttribute('data-act', 'equip');
             keep.classList.add('hidden');
           } else {
@@ -36579,6 +36621,7 @@
     if (!card) { closeCardRevealModal(); return; }
     let cmp; try { cmp = relicCompare(card); } catch (_) { cmp = null; }
     if (!cmp || cmp.slotIndex < 0) { closeCardRevealModal(); return; }
+    if (_cardLocked(card.id)) { closeCardRevealModal(); _membersAsk(); return; }   // W1694
     const res = equipBuildItem(cmp.slotIndex, card.id);
     if (res && res.ok) {
       const prev = res.prevCardId && CARDS[res.prevCardId];
@@ -37907,6 +37950,7 @@
         // W927 — name the slot, or what this replaces
         let label = 'Equip';
         try { const cmp = relicCompare(card); label = cmp.cur ? 'Replace ' + cmp.cur.name : label; } catch (_) {}
+        if (_cardLocked(card.id)) label = 'Members only';   // W1694
         equipBtn.textContent = label;
         equipBtn.classList.add('carddetail-equip-btn--primary');
         equipBtn.classList.remove('carddetail-equip-btn--unequip');
@@ -37960,6 +38004,7 @@
         // build, unequip from its slot. Otherwise route to the
         // card's matching typed slot (helm card → HELM slot etc).
         const currentSlot = (typeof getBuildSlotIndexForCard === 'function') ? getBuildSlotIndexForCard(cardId) : -1;
+        if (currentSlot < 0 && _cardLocked(cardId)) { closeCardDetailModal(); _membersAsk(); return; }   // W1694
         if (currentSlot >= 0) {
           unequipBuildItem(currentSlot);
           try { showHabitToast(card.name + ' unequipped.'); } catch (_) {}
@@ -42312,7 +42357,7 @@
     if (localStorage.getItem(bonusKey)) return; // already awarded this weekend
 
     localStorage.setItem(bonusKey, '1');
-    totalPoints += 30;
+    _xpAdd(30);   // W1694
     save();
     renderRank();
     achQueue.push({
@@ -46123,43 +46168,60 @@
   }
   // All of a win's XP trains (W1575, was half): the style picked takes the most. Levels are whole points, so the part of a
   // point left over waits in hb_train_carry for the next win.
-  // ── W1676 · The free climb ── owner 2026-12-28: free hunters have everything up to the end of D I; XP and stats stop there and
-  // the app stays open to them every day. What they win past it is not lost: hb_xp_bank = { xp, tr: { style: xp } } holds it,
-  // and it is paid the moment they join. XP already earned is never taken back (a hunter past D I stays where they are).
-  const XP_BANK_KEY = 'hb_xp_bank', CAP_SEEN_KEY = 'hb_free_cap_seen';
+  // ── W1694 · Membership ── owner 2026-12-29 ("like osrs"): free hunters have E and D, up to the end of D I. There XP and stats stop
+  // and what is won past it is LOST ("no xp will be gained unless they become a member"). C and up is for members: ranks, bosses,
+  // gear, looks. A member who leaves keeps the rank, gains nothing, and every C+ lock closes again at once; joining again opens them.
+  const CAP_SEEN_KEY = 'hb_free_cap_seen';
   function _freeCapLive() {
-    try { if (navigator.webdriver && window.__freeCapOn !== true) return false; return !!(window.Auth && Auth.FREE_CAP_ON && typeof Auth.isPaid === 'function'); } catch (_) { return false; }
+    try { return !!(window.Auth && typeof Auth.memberLive === 'function' && Auth.memberLive()); } catch (_) { return false; }
   }
-  function _capped() { return _freeCapLive() && !Auth.isPaid(); }
+  function _capped() { return _freeCapLive() && !Auth.isPaid(); }   // a free hunter, once membership has started
   function _atCap() { return _capped() && totalPoints >= AwakenedEconomy.FREE_XP_CAP; }
-  function _xpBank() { try { const b = JSON.parse(localStorage.getItem(XP_BANK_KEY) || 'null'); return (b && Number(b.xp) > 0) ? b : { xp: 0, tr: {} }; } catch (_) { return { xp: 0, tr: {} }; } }
-  // Adds rank XP and says how much of it counted. `style` = what it would train.
-  function _xpAdd(xp, style) {
-    const s = AwakenedEconomy.capSplit(totalPoints, xp, _capped());
-    totalPoints += s.now;
-    if (s.held > 0) {
-      const b = _xpBank();
-      b.xp = Number(b.xp) + s.held;
-      if (style) { b.tr = b.tr || {}; b.tr[style] = (Number(b.tr[style]) || 0) + s.held; }
-      try { localStorage.setItem(XP_BANK_KEY, JSON.stringify(b)); } catch (e) { _logSwallow('xpBank:persist', e); }
-    }
-    return s.now;
+  // Adds rank XP and says how much of it counted.
+  function _xpAdd(xp) {
+    const n = AwakenedEconomy.capXp(totalPoints, xp, _capped());
+    totalPoints += n;
+    return n;
   }
-  function _xpBankPay() {
-    if (_capped() || (typeof needsOnboarding !== 'undefined' && needsOnboarding)) return 0;
-    const b = _xpBank();
-    if (!(b.xp > 0)) return 0;
-    try { localStorage.removeItem(XP_BANK_KEY); } catch (_) { return 0; }
-    if (!_progHold) _progHold = _progressBefore();
-    totalPoints += b.xp;
-    Object.keys(b.tr || {}).forEach(function (st) { _trainFromWin(Number(b.tr[st]) || 0, st); });
-    save(); try { saveFlush(); } catch (_) {}
-    try { checkAchievements(); } catch (_) {}
-    try { checkStatBonuses(); } catch (_) {}
+  // THE lock: is something of this rank (a boss, a gate, an item) for members, and this hunter is not one?
+  function _memLocked(rank) { return !!rank && rank !== 'E' && rank !== 'D' && rank !== 'H' && _capped(); }
+  function _cardLocked(cardId) { const c = CARDS[cardId]; return !!c && _memLocked(c.tier); }
+  function _membersAsk() {
+    try { if (_founderIapReady()) { openFounder(); return; } } catch (_) {}
+    try { showNoticeCard({ title: 'Members only', body: 'C rank and up is for members.' }); } catch (_) {}
+  }
+  // A C+ solo hunt still running when the membership ends stops there: it can't be won.
+  function _memberHunts() {
+    try {
+      if (!_capped()) return;
+      const all = loadBosses(); let hit = false;
+      for (const id in all) {
+        if (!BOSSES[id] || !all[id] || all[id].engaged !== true || !_memLocked(BOSSES[id].rank)) continue;
+        all[id].streak = 0; _clearBossHuntFields(all[id]); hit = true;
+      }
+      if (hit) saveBosses(all);
+    } catch (e) { _logSwallow('member:hunts', e); }
+  }
+  // The server's answer landed: open or close every lock now, wherever the hunter is standing.
+  let _memWas = null;
+  document.addEventListener('click', function (e) {   // a "Members" mark anywhere opens the membership page
+    const t = e.target && e.target.closest ? e.target.closest('[data-members]') : null; if (!t) return;
+    e.preventDefault(); e.stopPropagation(); _membersAsk();
+  }, true);
+  function _memberChanged() {
+    const now = _capped();
+    if (_memWas === now) return;
+    _memWas = now;
+    try { _memberHunts(); } catch (_) {}
+    try { getHunterBuild(); } catch (_) {}   // the C+ set comes off, or goes back on
+    try { const im = document.getElementById('sc-avatar-img'); if (im) { im.src = getAvatarSrc(); _lastAvatarSrc = im.src; } } catch (_) {}
+    try { _renderWardrobe(); } catch (_) {}
+    try { _maybeSubmitPublicRankSummary('membership'); } catch (_) {}
     try { renderRank(); } catch (_) {}
-    try { updateProgress(); } catch (_) {}
-    clearTimeout(_progTimer); _progTimer = setTimeout(_progressSettle, 900);
-    return b.xp;
+    try { refreshEquipmentModalIfOpen(); } catch (_) {}
+    try { if (currentTab === 'items') renderPokedex(); } catch (_) {}
+    try { if (currentTab === 'quests') renderQuestsPanel(); } catch (_) {}
+    try { if (currentTab === 'habits') _renderHuntBoard(); } catch (_) {}
   }
   // Once, when the climb first stops: the sheet that says why. After that it waits in the rank sheet and in Settings.
   function _capMoment() {
@@ -46171,7 +46233,7 @@
       openFounder();
     } catch (e) { _logSwallow('freeCap:moment', e); }
   }
-  try { window.addEventListener('aw-membership', function () { try { _xpBankPay(); } catch (e) { _logSwallow('xpBank:pay', e); } setTimeout(_capMoment, 1500); }); } catch (_) {}
+  try { window.addEventListener('aw-membership', function () { try { _memberChanged(); } catch (e) { _logSwallow('member:changed', e); } setTimeout(_capMoment, 1500); }); } catch (_) {}
 
   function _trainFromWin(xp, style) {
     if (!(xp > 0)) return;
@@ -46225,7 +46287,9 @@
   }
   function _dayStreakXpPay(xp) {
     if (!_progHold) _progHold = _progressBefore();
-    _trainFromWin(_xpAdd(xp, getTraining()), getTraining());   // W1676
+    xp = _xpAdd(xp);   // W1694 — past the end of the free climb it is lost
+    if (!(xp > 0)) return;
+    _trainFromWin(xp, getTraining());
     _winTopAdd('', xp);   // today's, on top of the day's 100 (the Ledger shows it there)
     let n = 0; try { n = dayStreak().count; } catch (_) {}
     _winXpLogAdd('streak', xp, true, '', n);   // the header's list of today's XP names it
@@ -46472,14 +46536,14 @@
     const raw = _dg ? AwakenedEconomy.STEP_GOAL_XP : _wo ? AwakenedEconomy.WALK_ON_XP : AwakenedEconomy.shareXp(AwakenedEconomy.winXp(rank, getRank(totalPoints).id, kind), share);
     if (!(raw > 0)) return 0;   // carried, with nothing done: no XP, and no day won
     if (!_progHold) _progHold = _progressBefore();
-    const xp = AwakenedEconomy.winXpCapped(kind) ? _winCredit(kind, id, raw, day) : raw;   // W1515 — the raid: every win (was once a month)
-    if (!AwakenedEconomy.winXpCapped(kind)) _winTopAdd(day, xp);   // the Ledger's "on top"
+    // W1694 — a free hunter at the end of D I wins no XP: nothing is credited to the day either
+    const xp = _xpAdd(_atCap() ? 0 : AwakenedEconomy.winXpCapped(kind) ? _winCredit(kind, id, raw, day) : raw);   // W1515 — the raid: every win (was once a month)
+    if (!AwakenedEconomy.winXpCapped(kind) && xp > 0) _winTopAdd(day, xp);   // the Ledger's "on top"
     _winXpLogAdd(id, xp, !AwakenedEconomy.winXpCapped(kind), day);   // W1426 — the feed shows it beside the win's souls
     const style = getTraining();
-    const counted = _xpAdd(xp, style);   // W1676 — what a free hunter at the end of D I wins is held
-    _trainFromWin(counted, style);
+    _trainFromWin(xp, style);
     if (!_wo) _winDayAdd(day);   // 4.0.2 — a Walk on mark wins no hunt (Five in a Day, the Ledger's wins); its boss already made the day
-    _winPaid = { id: id, xp: xp, style: style, at: Date.now(), held: xp > 0 && counted === 0 };
+    _winPaid = { id: id, xp: xp, style: style, at: Date.now() };
     try { prUpdate('total_xp_lifetime', getPR('total_xp_lifetime').value + xp); } catch (_) {}
     try { lastActiveDate = today; } catch (_) {}
     if (!(typeof needsOnboarding !== 'undefined' && needsOnboarding)) {   // the onboarding's Wolf is saved when it finishes: a save before then would end it
@@ -46519,7 +46583,6 @@
     return { title: 'Keep your ' + s.count.toLocaleString('en-US') + ' day streak', body: body, at: at };
   }
   // The last win's XP, for the results screen that shows it.
-  function _winHeld(id) { return !!(_winPaid && _winPaid.id === id && _winPaid.held && Date.now() - _winPaid.at < 15000); }   // W1676
   function _winXpFor(id) { return (_winPaid && _winPaid.id === id && Date.now() - _winPaid.at < 15000) ? _winPaid.xp : 0; }
 
   // ── The switch ── once per hunter, the first 4.0 boot that has a hunter in it: the streak is seeded from Perfect Days,
@@ -46586,7 +46649,7 @@
         let xp = raw;
         if (AwakenedEconomy.winXpCapped(r.kind)) xp = _winCreditIn(L, r.kind, r.id, raw, r.day);   // W1515 — a raid pays each win
         xp = Math.min(xp, V4_CATCHUP_MAX - rec.xp);
-        _trainFromWin(_xpAdd(xp, 'balanced'), 'balanced'); if (r.winDay) _winDayAdd(r.winDay);
+        _trainFromWin(_xpAdd(xp), 'balanced'); if (r.winDay) _winDayAdd(r.winDay);
         rec.wins++; rec.xp += xp;
       });
       _winLedgerSave(L);
@@ -46758,6 +46821,7 @@
   }
   function applyStatPts(habit, pts, direction) {
     if (!habit) return;
+    if (direction > 0 && _atCap()) return;   // W1694 — stats stop with the XP
 
     // Custom habits don't appear in any STATS[].habits list, so the
     // name-match path below would skip them. Use getHabitPrimaryStat
@@ -48721,7 +48785,7 @@
     if (!ms) return;
 
     psAwarded.add(key);
-    totalPoints += ms.bonus;
+    _xpAdd(ms.bonus);   // W1694
     save();
     renderRank();
     // W469 — surface the milestone to the guild. _emitPerfectDayEvent gates to
@@ -49754,7 +49818,7 @@
     return '<span class="hx-gn" style="color:' + s.c + '"><img src="' + s.i + '" alt=""><span>+' + g[k] + ' ' + s.n + '</span></span>';
   }
   function _hxResultHtml(k) {
-    return k.pay > 0 ? '<div class="hx-res"><b>+' + k.pay + (k.held ? ' XP saved' : ' XP') + '</b>' + _hxGainHtml(k.gain) + '</div>'
+    return k.pay > 0 ? '<div class="hx-res"><b>+' + k.pay + ' XP</b>' + _hxGainHtml(k.gain) + '</div>'
       : '<div class="hx-res"><b class="zero">+0 XP</b><span class="hx-gn souls">+' + _hxN(k.souls) + ' souls</span></div>';
   }
 
@@ -50190,8 +50254,7 @@
     delete _hx.focus[road];
     let xp = 0;
     try { xp = (dg ? payWin('goal', DG_ID, _woRank(), getDeviceLocalDate()) : payWin('daily', 'walk_on_' + road, _woRank(), getDeviceLocalDate())) || 0; } catch (e) { _logSwallow('walkOn:pay', e); }
-    const _hw = _winHeld(dg ? DG_ID : 'walk_on_' + road);   // W1676
-    _hx.kept[id] = { pay: xp, souls: 0, held: _hw, gain: _hw ? null : _hxGain(xp, (_winPaid && _winPaid.style) || getTraining()), ord: Object.keys(_hx.kept).length };
+    _hx.kept[id] = { pay: xp, souls: 0, gain: _hxGain(xp, (_winPaid && _winPaid.style) || getTraining()), ord: Object.keys(_hx.kept).length };
     _hxDrop(id, xp, 0);
     setTimeout(function () {
       if (_hx.loop) return;   // a strike began meanwhile: it lets go when it is done
@@ -52561,9 +52624,22 @@
   // AVATAR_SKINS, or a PREMIUM_SKINS file the entitlement set says is owned.
   // Unknown files (e.g. a renamed art asset from an older build) fall back to
   // the class default instead of a broken <img>.
+  // W1694 — looks a free hunter can't wear: every earned one, except the E and D ones, the Holiday Gate's and a one-of-one. A skin
+  // that was BOUGHT never locks. Titles and pins are free.
+  const FREE_BGS = ['bg-egate', 'bg-dgate', 'bg-cherry', 'bg-yuletide', 'bg-founder'];
+  function _lookLocked(kind, id) {
+    try {
+      if (!id || !_capped()) return false;
+      if (kind === 'bg') return id !== 'basic' && FREE_BGS.indexOf(id) < 0;
+      if (kind === 'skin') { const s = _wxSkinById(id); return !!s && !s.only && s.r !== 'H' && (_skinsAcquired()[s.id] || {}).how !== 'bought'; }
+      if (kind === 'pin') return false;
+      const it = _wxSlotItem(kind, id); return !!it && !it.def && !it.hol;
+    } catch (_) { return false; }
+  }
   function _skinFileAllowed(file) {
     try {
       if (!file) return true;
+      if (_lookLocked('skin', file)) return false;   // W1694
       if (AVATAR_SKINS.some(function (s) { return s.file === file; })) return true;
       const prem = PREMIUM_SKINS.find(function (s) { return s.file === file; });
       if (prem) return isSkinOwned(prem.id);
@@ -55673,7 +55749,7 @@
     const capped = _atCap();   // W1676
     if (capped) {
       tonextEl.textContent = 'Free ends at D I';
-      if (divNextEl) { const held = Math.floor(_xpBank().xp); divNextEl.textContent = held.toLocaleString() + ' XP saved'; divNextEl.classList.toggle('hidden', !(held > 0)); }
+      if (divNextEl) divNextEl.classList.add('hidden');
     }
 
     const avgEl = document.getElementById('rp-avg');
@@ -56177,7 +56253,7 @@
         let _firstStepClaimed = false;
         try { localStorage.setItem(FIRST_COMPLETION_GUARD_KEY, '1'); _firstStepClaimed = true; } catch (_) {}
         if (_firstStepClaimed) {
-          totalPoints += FIRST_COMPLETION_BONUS_XP;            // real rank XP (getRank reads totalPoints)
+          _xpAdd(FIRST_COMPLETION_BONUS_XP);            // real rank XP (getRank reads totalPoints)
           save(); saveFlush();   // W721 — flush synchronously: the guard is already
                                  // persisted, so an OS kill in the celebration tail
                                  // must not strand the +XP behind a microtask-only save
@@ -57450,6 +57526,8 @@
           renderHunterBuild();
           renderHunterBuildSummary();
           if (currentTab === 'items') renderPokedex();
+        } else if (res.code === 'MEMBERS') {   // W1694
+          closeBuildPicker(); _membersAsk();
         } else if (res.code === 'DUPLICATE') {
           try { showHabitToast(card.name + ' is already equipped in slot ' + (res.existingSlot + 1) + '.'); } catch (_) {}
         } else if (res.code === 'WRONG_SLOT') {
@@ -69815,6 +69893,7 @@
       const raw = localStorage.getItem('hb_card_bg');
       if (raw === null) return { set: false, id: null };
       if (raw === '') return { set: true, id: null };
+      if (_lookLocked('bg', raw)) return { set: true, id: null };   // W1694 — kept, not worn (here and on the boards)
       return _cardBgById(raw) ? { set: true, id: raw } : { set: false, id: null };
     } catch (_) { return { set: false, id: null }; }
   }
@@ -73627,14 +73706,14 @@
   const WX_SLOTS = { frame: { key: 'hb_card_frame', list: WX_FRAMES, def: 'gilded' }, ink: { key: 'hb_card_ink', list: WX_INKS, def: 'ivory' }, aura: { key: 'hb_card_aura', list: WX_AURAS, def: 'none' },
     pin: { key: WX_PINS_KEY, list: WX_PINS, def: '' } };   // W1156 — pins share the slot plumbing (items, earned, pager); worn state is the array in _pinsWorn
   function _wxSlotItem(slot, id) { const S = WX_SLOTS[slot]; if (!S) return null; return S.list.find(function (x) { return x.id === id; }) || null; }
-  function _wxSlotWorn(slot) { const S = WX_SLOTS[slot]; let id = ''; try { id = localStorage.getItem(S.key) || ''; } catch (_) {} return _wxSlotItem(slot, id) ? id : S.def; }
+  function _wxSlotWorn(slot) { const S = WX_SLOTS[slot]; let id = ''; try { id = localStorage.getItem(S.key) || ''; } catch (_) {} return _wxSlotItem(slot, id) && !_lookLocked(slot, id) ? id : S.def; }
   function _wxSlotWear(slot, id) {
     const S = WX_SLOTS[slot]; try { localStorage.setItem(S.key, id === S.def ? '' : id); } catch (_) {}
     try { _maybeSubmitPublicRankSummary('card-look-change'); } catch (_) {}   // W1147 — publish it (the board rows + other hunters' view of the card)
   }
   // W1147 — what THIS device chose for a slot: { set:false } = never chose here (the heartbeat omits it so the
   // server keeps another device's choice); '' = chose the default on purpose. Mirrors _cardBgLocal.
-  function _wxSlotLocal(slot) { const S = WX_SLOTS[slot]; let raw = null; try { raw = localStorage.getItem(S.key); } catch (_) {} if (raw === null) return { set: false, id: S.def }; return { set: true, id: _wxSlotItem(slot, raw) ? raw : S.def }; }
+  function _wxSlotLocal(slot) { const S = WX_SLOTS[slot]; let raw = null; try { raw = localStorage.getItem(S.key); } catch (_) {} if (raw === null) return { set: false, id: S.def }; return { set: true, id: _wxSlotItem(slot, raw) && !_lookLocked(slot, raw) ? raw : S.def }; }
   function _wxSlotEarned(slot, it, st) { return !!(it && (it.def || _wxProg(it, st || _wxStats()).done)); }
   // the name in its ink: a solid colour, or a living gradient (background-clip text; the class carries the sweep)
   function _wxInk(id) {
@@ -74117,7 +74196,7 @@
       TABS.forEach(function (t) { if (t !== SLOT_TAB[slot]) doneR[t] = 0; });   // the other heroes wear it on their next visit
       try { _hapticTick('MEDIUM'); } catch (_) {}
     }
-    const onSlot = function (slot, id) { const it = _wxSlotItem(slot, id); if (!it) return; if (slState(slot, it) === 'locked') openDetail('sl:' + slot, id); else wearSlot(slot, id); };
+    const onSlot = function (slot, id) { const it = _wxSlotItem(slot, id); if (!it) return; if (slState(slot, it) === 'earned' && _lookLocked(slot, id)) { _membersAsk(); return; } if (slState(slot, it) === 'locked') openDetail('sl:' + slot, id); else wearSlot(slot, id); };
     const slPage = function (slot) {
       return function (it) {
         const pr = _wxProg(it, st), R = WX_RAR4[it.r] || WX_RAR4.F;
@@ -74254,8 +74333,8 @@
       S.bg = id; renderBgTiles(); swapCard(); updatePeek(true); flashTile($(pB, '.wx-bg-list [data-bg="' + id + '"]')); doneR.inks = 0;   // W1143
       try { _hapticTick('MEDIUM'); } catch (_) {}
     }
-    const onSkin = function (key) { const s = WX_SKIN[key]; if (!s) return; if (skState(s) === 'locked') openDetail('sk', key); else wearLook(s.file); };
-    const onBg = function (id) { if (bgState(id) === 'locked') openDetail('bg', id); else wearBg(id); };
+    const onSkin = function (key) { const s = WX_SKIN[key]; if (!s) return; if (isSkinOwned(s.id) && _lookLocked('skin', s.file)) { _membersAsk(); return; } if (skState(s) === 'locked') openDetail('sk', key); else wearLook(s.file); };
+    const onBg = function (id) { if (bgState(id) === 'earned' && _lookLocked('bg', id)) { _membersAsk(); return; } if (bgState(id) === 'locked') openDetail('bg', id); else wearBg(id); };
 
     /* ---------- peek ---------- */
     function updatePeek(b) {
@@ -74364,7 +74443,7 @@
           m = '<div class="wx-bl">' + a.map(function (b) { return '<div class="' + (b.done ? 'on' : '') + '"><i>' + (b.done ? WX_IC.check : '') + '</i>' + esc(b.n) + '</div>'; }).join('') + '</div>';
           n = '<span>Bosses cleared</span><b>' + pr.have + ' <small>/ ' + pr.goal + '</small></b>'; break;
         }
-        case 'founder': n = '<span>Founders</span><b>20 <small>exist</small></b>'; break;
+        case 'founder': n = '<span>Founders</span><b>50 <small>exist</small></b>'; break;
         case 'hol': n = '<span>Holiday Gate</span><b>Ends <small>Jan 1</small></b>'; break;   // W1463 — exclusive: gone from the Wardrobe after it closes unless dropped
         case 'drop': break;   // W1565 — the condition names the boss and the odds
         case 'bin': break;
@@ -74963,7 +75042,7 @@
     try { return !!(window.Auth && typeof Auth.isMember === 'function' && Auth.isMember()); } catch (_) { return false; }
   }
   function _membershipOpen() {
-    try { return !!(window.Auth && Auth.MEMBERSHIP_OPEN); } catch (_) { return false; }
+    return !_freeCapLive();   // W1694 — before it starts, everyone is a member
   }
   // W342 — shared Founder-prompt throttle. One mechanism for every value-peak
   // surface (rank-up, perfect-day) so a user never sees two upsells stacked.
@@ -75013,7 +75092,7 @@
         (Auth.founderSeq() > 0 ? '' : '<div class="founder-fineprint">Manage or cancel anytime in Settings → Apple ID → Subscriptions.</div>');
       return;
     }
-    const soon = ready ? '' : ' founder-cta--soon', held = Math.floor(_xpBank().xp);
+    const soon = ready ? '' : ' founder-cta--soon';
     const benefit = function (title, bodyTxt) {
       return '<div class="founder-benefit">' +
         '<span class="founder-benefit-text"><span class="founder-benefit-title">' + esc(title) + '</span>' +
@@ -75028,7 +75107,6 @@
       '<div class="founder-benefits">' +
         benefit('C III and beyond', 'Your rank climbs all the way to S+.') +   // W1676
         benefit('Stats grow again', 'Strength, Defense and Speed, up to level 20.') +
-        (held > 0 ? benefit(held.toLocaleString() + ' XP saved', 'Yours the moment you join.') : '') +
       '</div>' +
       '<div class="founder-cta-wrap">' +
         '<button type="button" class="founder-cta' + soon + '" data-premium-buy="monthly">' +
@@ -76996,7 +77074,7 @@
   const COOP_FEES_KEY = 'hb_coop_fees_v1';   // { [instanceId]: feePaid }
   function _coopEntranceFee(cfg) {
     // W651 — members (Founder lifetime OR active Premium sub) summon/join free.
-    try { if (window.Auth && typeof Auth.isMember === 'function' && Auth.isMember()) return 0; } catch (_) {}
+    try { if (_freeCapLive() || (window.Auth && typeof Auth.isMember === 'function' && Auth.isMember())) return 0; } catch (_) {}   // W1694 — no fees for free hunters either
     const engage = (cfg && SOULS_ENGAGE_COSTS[cfg.rank]) || 0;
     return Math.ceil(engage / 2);
   }
@@ -78263,8 +78341,8 @@
         return 'Not enough souls — this hunt’s entrance fee is ' + (f || '?') + '.';
       }
       // W699 — the members raid (The Grinning God) is gated on membership, not rank.
-      case 'MEMBERS_ONLY': return 'The Grinning God answers only to members.';
-      case 'ALLY_NOT_MEMBER': return 'Every hunter in this raid must be a member — pick a member ally.';
+      case 'MEMBERS_ONLY': return 'C rank and up is for members.';
+      case 'ALLY_NOT_MEMBER': return 'Every hunter must be a member for this one. Meet your friend at E or D.';
       // W1211 — one raid at a time (owner 2026-11-14)
       case 'IN_RAID': return 'You’re already in a raid. One raid at a time.';
       case 'NEEDS_UPDATE': return / needs the latest update for this boss\.$/.test(_coopSheet.errorDetail || '') ? _coopSheet.errorDetail : 'That hunter needs the latest update for this boss.';   // W1340
@@ -78465,7 +78543,8 @@
     // W699 — a members-only raid (The Grinning God) gates on MEMBERSHIP, not rank: any
     // member may summon it at any rank (mirrors the server, which drops the rank gate for
     // memberOnly bosses). Ordinary rank bosses still lock below their rank.
-    const _rankLocked  = !cfg.membersOnly && _bossRankIdx > _myRankIdx;
+    const _memLock = _memLocked(cfg.rank);   // W1694 — C and up (and the raid, an S boss) is for members
+    const _rankLocked  = _memLock || (!cfg.membersOnly && _bossRankIdx > _myRankIdx);
     // W648 — entrance fee on the summon surface. Founders see "summon free";
     // a hunter who can't cover the fee gets a NEED-N-MORE lock instead of a
     // doomed recruit flow (mirrors the market's insufficient state).
@@ -78486,7 +78565,9 @@
     const _drops = _sDropLines(cfg.id, cfg.rank).map(function (t) { const m = /^\S+ (.+) · (.+)$/.exec(t) || [t, t, '']; return '<div class="bfs-drop coop-foot--sdrop"><span>' + esc(m[1]) + '</span><b>' + esc(m[2]) + '</b></div>'; }).join('');
     // W1269 — "Chase this boss" for an automatic boss, above the summon (the Auto Hunts handoff's ChaseButton)
     const chase = cfg && _ahIsAuto(cfg.id) ? _ahChaseBossHtml(cfg.id) : '';
-    const cta = _rankLocked
+    const cta = _memLock
+      ? '<button class="coop-cta" type="button" data-members="1">Members only</button>'
+      : _rankLocked
       ? '<button class="coop-cta coop-cta--off" disabled>Reach ' + esc(cfg.rank) + ' rank to summon</button>'
       : _brokeLocked
       ? '<button class="coop-cta coop-cta--off" disabled>Need ' + (_fee - _bal) + ' more souls</button>'
@@ -79263,9 +79344,10 @@
         const _isMemberBoss = !!_pcfg.membersOnly;
         // W1122 \u2014 no memberships for now: any friend may join, and no badge sets one apart.
         const _memberOk = _membershipOpen() || f.member === true;
+        const _needMember = !_memberOk && bossRank !== 'E' && bossRank !== 'D';   // W1694
         const _memberBadge = (_isMemberBoss && !_membershipOpen() && f.member === true)
           ? '<span class="coop-friend-member" title="Member" aria-hidden="true">\u2726</span>' : '';
-        const _invitable = _isMemberBoss ? _memberOk : _coopRankMeets(tier, bossRank);
+        const _invitable = _isMemberBoss ? _memberOk : (!_needMember && _coopRankMeets(tier, bossRank));
         if (_invitable) {
           // W677\u2192W692 \u2014 multi-ally boss: tap toggles selection (checkmark), Summon confirms below.
           if (maxAllies > 1 || fanOut) {
@@ -79285,7 +79367,7 @@
         return '<div class="coop-friend coop-friend--locked" aria-disabled="true">' +
           '<span class="coop-friend-name">' + esc(_coopAlias(f.alias)) + _crownFor(f.alias) + '</span>' +
           rankBadge +
-          '<span class="coop-friend-need">' + (_isMemberBoss ? 'Members only' : ('Needs ' + esc(bossRank))) + '</span>' +
+          '<span class="coop-friend-need">' + (_isMemberBoss || _needMember ? 'Members only' : ('Needs ' + esc(bossRank))) + '</span>' +
         '</div>';
       }).join('');
     }
@@ -80542,6 +80624,7 @@
   // grinding to C. The check is intentionally scoped to gateRankId
   // === 'C' so D/B/A/S/S+ gates retain normal locking.
   function isGateUnlocked(gateRankId) {
+    if (_memLocked(gateRankId)) return false;   // W1694 — before the rule below that keeps a gate open once a boss in it was beaten
     if (QA_UNLOCK_C_RANK_DUNGEONS && gateRankId === 'C') return true;
     const userRankId = getRank(totalPoints).id;
     const userIdx = RANKS.findIndex(r => r.id === userRankId);
@@ -80564,6 +80647,7 @@
     return false;
   }
   try { window.isGateUnlocked = isGateUnlocked; } catch (_) {}
+  try { window.__mem = { equip: equipBuildItem, build: getHunterBuild, engage: engageBoss, look: _lookLocked, march: function () { return _shMarchIds(_shLoad()); }, bosses: function () { return Object.keys(BOSSES).map(function (id) { return { id: id, rank: BOSSES[id].rank, coop: !!BOSSES[id].coopOnly }; }); } }; } catch (_) {}   // QA (W1694)
 
   // Returns true if any boss in the BOSSES roster has rank === rankId.
   // Used to determine if a locked gate should be walkable in preview
@@ -80730,6 +80814,7 @@
         // for gates with prior kills / a live hunt). A locked tap teaches instead of
         // dead-ending: the centered notice card (W481) explains how ranks advance,
         // in the plain W769 voice.
+        if (_memLocked(rank)) { _membersAsk(); return; }   // W1694
         if (!isGateUnlocked(rank)) {
           if (typeof showNoticeCard === 'function') {
             showNoticeCard({
@@ -92623,7 +92708,7 @@
       'hb_day_streak_seed', 'hb_day_streak_best', 'hb_day_streak_paid', 'hb_day_streak_xp',   // 4.0
       'hb_v4', 'hb_v4_letter',                  // 4.0 — the switch happened (its catch-up must never pay twice), the letter was read
       'hb_streaks',
-      'hb_xp_bank', 'hb_free_cap_seen',         // W1676 — XP held past the free climb
+      'hb_free_cap_seen', 'hb_member_set',      // W1694 — the membership sheet was shown; the C+ set a member who left was wearing
       'hb_points', 'hb_tier_xp_v3',             // W1575 — and that it has moved to the new tiers
       'hb_achievements',
       'hb_ach_dates',
@@ -92850,8 +92935,6 @@
         });
         // W1575 — a backup from before the new tiers brings back XP that has not moved yet: the next boot moves it.
         if (Object.prototype.hasOwnProperty.call(snapshot.keys, 'hb_points') && !Object.prototype.hasOwnProperty.call(snapshot.keys, 'hb_tier_xp_v3')) { try { localStorage.removeItem('hb_tier_xp_v3'); } catch (_) {} }
-        // W1676 — XP held on this phone belongs to the progress the backup replaces
-        if (Object.prototype.hasOwnProperty.call(snapshot.keys, 'hb_points') && !Object.prototype.hasOwnProperty.call(snapshot.keys, 'hb_xp_bank')) { try { localStorage.removeItem('hb_xp_bank'); } catch (_) {} }
         // 4.0 — a backup made before the switch has none of these: what this phone wrote (a new hunter's onboarding) must not
         // stand in for them, or the switch never runs for the hunter who came back.
         if (!Object.prototype.hasOwnProperty.call(snapshot.keys, 'hb_v4')) ['hb_v4', 'hb_v4_letter', 'hb_win_days', 'hb_win_ledger', 'hb_training', 'hb_train_carry', 'hb_day_streak_seed', 'hb_day_streak_best', 'hb_day_streak_paid', 'hb_day_streak_xp'].forEach(k => { try { localStorage.removeItem(k); } catch (_) {} });
@@ -93621,7 +93704,7 @@
     try { tryGrantDailyLoginBonus(); } catch (_) {}
     try { refreshSoulsDisplay(); } catch (_) {}
     try { _v4Switch(); setTimeout(function () { try { _v4LetterShow(false); } catch (_) {} }, 1200); } catch (e) { _logSwallow('v4:switch', e); }
-    try { _xpBankPay(); } catch (_) {}   // W1676
+    try { _memberHunts(); } catch (_) {}   // W1694
     try { _dayXpBaseline(); } catch (_) {}   // 4.0 — the streak's XP marks count from here   // 4.0 — after the souls are loaded (a streak reward can pay)
     try { checkMissedNightForInsomniac(); } catch (_) {}
     try { checkMissedDayForSteelWolf(); } catch (_) {}

@@ -119,7 +119,7 @@ import { getAccoladeWeekStart, priorWeekStart } from '../lib/accolade-week';
 import { ptDayKey, nextDay, prevDay, ptMidnightIso } from '../lib/pact-streak';
 import { notifyUser } from '../lib/apns';
 import { clearShares } from '../lib/raid-share';   // W1354
-import { MEMBERSHIP_OPEN } from '../lib/membership';
+import { isMemberRank, memberIds, membershipLive } from '../lib/membership';
 import { readEntitlements } from './iap-entitlements';
 import {
   COOP_BOSS_CFG,
@@ -1058,10 +1058,16 @@ async function openedRecently(env: Env, today: string): Promise<Set<string>> {
   return new Set((rows.results ?? []).map((r) => r.user_id).filter(Boolean));
 }
 
-async function rankByUser(env: Env): Promise<Map<string, string>> {
+// W1694 — for forming hunts, a hunter who is not a member counts as D at most, so no group with them is ever given a C+ boss.
+// `shown` = the real rank, for a list people read.
+export async function rankByUser(env: Env, shown = false): Promise<Map<string, string>> {
   const out = new Map<string, string>();
+  const members = !shown && (await membershipLive(env)) ? await memberIds(env) : null;
   const rows = await env.DB.prepare('SELECT user_id, rank_tier FROM public_profile_summary').all<{ user_id: string; rank_tier: string | null }>();
-  for (const r of rows.results ?? []) out.set(r.user_id, r.rank_tier || 'E');
+  for (const r of rows.results ?? []) {
+    const rank = r.rank_tier || 'E';
+    out.set(r.user_id, members && isMemberRank(rank) && !members.has(r.user_id) ? 'D' : rank);
+  }
   return out;
 }
 
@@ -1612,6 +1618,7 @@ async function sweepAutoRaids(
   if (active.length < min) return 0;
 
   const [optouts, blocks, builds] = await shared();
+  const membersOnly = !!cfg.memberOnly && await membershipLive(env);   // W1694
   const busy = await huntersInLiveRaid(env, AUTO_RAID_BOSS);   // one raid at a time
   const opened = await inApp();   // W1217
   const seen = await lastSeen();   // W1248
@@ -1623,7 +1630,7 @@ async function sweepAutoRaids(
     if (buildW(builds.get(uid)) < AUTO_HUNT_MIN_W) continue;   // the automatic client is not on their phone
     if (optouts.has(uid + '>*')) continue;                     // switched automatic hunts off
     if (optouts.has(uid + '>#raid')) continue;                 // W1268 — "Join the raid draw" off
-    if (cfg.memberOnly && !MEMBERSHIP_OPEN) {
+    if (membersOnly) {
       try { if (!(await readEntitlements(env, uid)).member) continue; } catch { continue; }
     }
     pool.push(uid);
@@ -1876,12 +1883,13 @@ async function sweepRaidStandIns(
   const [optouts, blocks, builds] = await shared();
   const busy = await huntersInLiveRaid(env, AUTO_RAID_BOSS);
   const opens = await opensSince(env, activeWindowStart(today));
+  const membersOnly = !!cfg.memberOnly && await membershipLive(env);   // W1694
   const qualifies = async (uid: string): Promise<boolean> => {
     if (!uid || busy.has(uid) || !seenWithin(seen, uid, nowMs)) return false;
     if (buildW(builds.get(uid)) < AUTO_HUNT_MIN_W) return false;   // the automatic client is not on their phone
     if (optouts.has(uid + '>*')) return false;                     // switched automatic hunts off
     if (optouts.has(uid + '>#raid')) return false;                 // W1268 — "Join the raid draw" off
-    if (cfg.memberOnly && !MEMBERSHIP_OPEN) {
+    if (membersOnly) {
       try { if (!(await readEntitlements(env, uid)).member) return false; } catch { return false; }
     }
     return true;
@@ -2319,12 +2327,13 @@ async function sweepRaidWaiting(
     const [optouts, blocks, builds] = await shared();
     const busy = await huntersInLiveRaid(env, AUTO_RAID_BOSS);
     const opens = await opensSince(env, activeWindowStart(today));
+    const membersOnly = !!cfg.memberOnly && await membershipLive(env);   // W1694
     const qualifies = async (uid: string): Promise<boolean> => {
       if (!uid || busy.has(uid) || !seenWithin(seen, uid, nowMs)) return false;
       if (buildW(builds.get(uid)) < AUTO_HUNT_MIN_W) return false;
       if (optouts.has(uid + '>*')) return false;
       if (optouts.has(uid + '>#raid')) return false;   // W1268
-      if (cfg.memberOnly && !MEMBERSHIP_OPEN) {
+      if (membersOnly) {
         try { if (!(await readEntitlements(env, uid)).member) return false; } catch { return false; }
       }
       return true;
@@ -2498,7 +2507,7 @@ export async function handleRaidsLive(_request: Request, env: Env, session: Sess
       .bind(...slice).all<{ instance_id: string; in_user_id: string }>()).results ?? [];
     for (const s of rs) subs.add(s.instance_id + '|' + s.in_user_id);
   }
-  const [ranks, seen] = await Promise.all([rankByUser(env), lastSeenByUser(env, nowMs)]);
+  const [ranks, seen] = await Promise.all([rankByUser(env, true), lastSeenByUser(env, nowMs)]);
   const awayMs = MUSTER_AWAY_HOURS * 3_600_000;
   const raids = live.map((r) => {
     const p = prog.get(r.id) ?? emptyProgress();

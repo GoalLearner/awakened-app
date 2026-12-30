@@ -22,9 +22,10 @@
  * total can't be forged into an instant free membership. The cap of 20 remains the belt.
  */
 import type { Env } from '../env';
+import { FOUNDER_SPOTS, membershipLive } from './membership';
 
 // W1676 — 50 lifetime Founders (owner 2026-12-28: "Let's make it 50 founders -- get a free lifetime membership"; was 20).
-export const FOUNDER_MARK_CAP = 50;
+export const FOUNDER_MARK_CAP = FOUNDER_SPOTS;
 // W698 — the Founder requirement: 50 boss kills (solo + co-op), read from the
 // client-reported public-profile total.
 export const FOUNDER_KILL_THRESHOLD = 50;
@@ -84,7 +85,7 @@ export async function maybeGrantFounderMark(env: Env, userId: string): Promise<n
       .first<{ seq: number }>();
     if (existing) {
       seq = Number(existing.seq);
-    } else if (await isFounderMarkEligible(env, userId)) {
+    } else if (!(await membershipLive(env)) && await isFounderMarkEligible(env, userId)) {   // W1694 — the spots close the moment membership starts
       // Atomic guarded insert: ONE statement so the count-check and the insert
       // cannot interleave. UNIQUE(seq) is the belt.
       // W1075 — seq = MAX(seq) + 1, not COUNT + 1: a Founder who deleted their account

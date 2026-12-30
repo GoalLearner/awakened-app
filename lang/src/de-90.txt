@@ -568,8 +568,8 @@
 ~Stats grow again|Deine Werte wachsen wieder
 ~Strength, Defense and Speed, up to level 20.|Stärke, Abwehr und Tempo, bis Stufe 20.
 ~{0} XP saved|{0} XP aufgehoben
-~XP saved|XP aufgehoben
-~Yours the moment you join.|Sie gehören dir, sobald du Mitglied wirst.
+~C rank and up is for members.|Ab Rang C ist alles für Mitglieder.
+~Every hunter must be a member for this one. Meet your friend at E or D.|Dafür müssen alle Jäger Mitglieder sein. Triff deinen Freund bei E oder D.
 ~Yearly — {0}/year · SAVE 47%|Jährlich – {0}/Jahr · SPARE 47 %
 ~Yearly — {0}/year|Jährlich – {0}/Jahr
 ~✓ Member for life|✓ Mitglied auf Lebenszeit

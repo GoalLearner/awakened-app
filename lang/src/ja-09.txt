@@ -538,8 +538,8 @@
 ~Stats grow again|ステータスが再び成長
 ~Strength, Defense and Speed, up to level 20.|力・防御・速さをレベル20まで。
 ~{0} XP saved|{0} XPを保管中
-~XP saved|保管XP
-~Yours the moment you join.|メンバーになった瞬間に受け取れます。
+~C rank and up is for members.|Cランクからはメンバー専用です。
+~Every hunter must be a member for this one. Meet your friend at E or D.|全員がメンバーである必要があります。フレンドとはEかDで一緒に戦えます。
 ~Yearly — {0}/year · SAVE 47%|年額 — {0}／年 · 47%お得
 ~Yearly — {0}/year|年額 — {0}／年
 ~✓ Member for life|✓ 永久メンバー

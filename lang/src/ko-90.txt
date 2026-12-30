@@ -443,8 +443,8 @@
 ~Stats grow again|능력치가 다시 성장
 ~Strength, Defense and Speed, up to level 20.|힘, 방어, 속도를 레벨 20까지.
 ~{0} XP saved|{0} XP 보관 중
-~XP saved|보관된 XP
-~Yours the moment you join.|가입하는 즉시 받습니다.
+~C rank and up is for members.|C랭크부터는 멤버 전용입니다.
+~Every hunter must be a member for this one. Meet your friend at E or D.|모든 헌터가 멤버여야 합니다. 친구와는 E나 D에서 함께하세요.
 ~Yearly — {0}/year · SAVE 47%|연간 — 연 {0} · 47% 절약
 ~Yearly — {0}/year|연간 — 연 {0}
 ~✓ Member for life|✓ 평생 멤버

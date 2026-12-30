@@ -8,7 +8,7 @@
 import { describe, expect, it, vi } from 'vitest';
 
 // W1122 — guards the old rule for the day memberships return.
-vi.mock('../lib/membership', () => ({ MEMBERSHIP_OPEN: false }));
+vi.mock('../lib/membership', async (orig) => ({ ...(await orig<typeof import('../lib/membership')>()), membershipLive: async () => true }));
 
 import { handleInsightsWeekly } from './insights-weekly';
 import type { Env } from '../env';
@@ -61,11 +61,9 @@ describe('handleInsightsWeekly', () => {
     expect(res.status).toBe(429);
   });
 
-  it('403s for non-members', async () => {
+  it('W1694 — the weekly stats are free for everyone', async () => {
     const res = await handleInsightsWeekly(req, makeEnv(makeDb({ member: false })), session);
-    expect(res.status).toBe(403);
-    const body = await res.json();
-    expect((body as { error: string }).error).toBe('MEMBERS_ONLY');
+    expect(res.status).toBe(200);
   });
 
   it('returns me:null when the member has no step row this week', async () => {

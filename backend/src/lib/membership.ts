@@ -1,6 +1,33 @@
 /**
- * W1122 — no memberships for now (owner 2026-11-01). While this is true every hunter
- * reads as a member, which also reaches builds already on phones. `premium`, founder_seq
- * and the purchase rails are untouched, so setting it false restores the old rule.
+ * membership.ts — W1694 (owner 2026-12-29, "like osrs"): free hunters have E and D rank, up to the end of D I; members
+ * have everything from C up. It replaces W1122's fixed "everyone is a member".
+ *
+ * It starts when MEMBERS_READY is true AND either January 15, 2027 12:00 AM PST has come or all 50 Founder spots are
+ * taken. Until then every hunter reads as a member. MEMBERS_READY goes true (one deploy) only once the app version that
+ * sells the membership is live in the App Store, and only on the owner's word.
  */
-export const MEMBERSHIP_OPEN = true;
+import type { Env } from '../env';
+
+export const MEMBERS_READY = false;
+export const MEMBERS_START_MS = Date.UTC(2027, 0, 15, 8, 0, 0);   // midnight in Los Angeles (PST, UTC-8)
+export const FOUNDER_SPOTS = 50;
+
+const FREE_RANKS = new Set(['E', 'D']);
+/** Is a boss of this rank for members only (once membership has started)? */
+export function isMemberRank(rank: string | null | undefined): boolean { return !!rank && !FREE_RANKS.has(rank); }
+
+export async function membershipLive(env: Env, nowMs: number = Date.now(), ready: boolean = MEMBERS_READY): Promise<boolean> {
+  if (!ready) return false;
+  if (nowMs >= MEMBERS_START_MS) return true;
+  const row = await env.DB.prepare('SELECT COUNT(*) AS n FROM founder_marks').first<{ n: number }>();
+  return Number(row?.n ?? 0) >= FOUNDER_SPOTS;
+}
+
+/** Every hunter with a membership: Founders, and paid up (or given one) past now. */
+export async function memberIds(env: Env, nowMs: number = Date.now()): Promise<Set<string>> {
+  const [f, p] = await Promise.all([
+    env.DB.prepare('SELECT user_id FROM founder_marks').all<{ user_id: string }>(),
+    env.DB.prepare('SELECT user_id FROM premium_subscriptions WHERE expires_at_ms > ?').bind(nowMs).all<{ user_id: string }>(),
+  ]);
+  return new Set([...(f.results ?? []), ...(p.results ?? [])].map((r) => r.user_id));
+}

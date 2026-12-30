@@ -6,12 +6,17 @@
  * create and join, so a modded client cannot bypass it. Same hand-rolled
  * substring-routed D1 mock as the other handler tests.
  */
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 // W761 — capture pushes (the real notifyUser silently no-ops without APNs keys;
 // the spy lets the reminder tests assert exactly who got nudged).
 vi.mock('../lib/apns', () => ({ notifyUser: vi.fn(async () => {}) }));
 // W1122 — guards the old raid gates for the day memberships return.
-vi.mock('../lib/membership', () => ({ MEMBERSHIP_OPEN: false }));
+// W1694 — these tests are about the hunts' other rules, so C+ is open to all in them; `mem.ranks = true` turns that lock on.
+const mem = vi.hoisted(() => ({ ranks: false }));
+vi.mock('../lib/membership', async (orig) => {
+  const real = await orig<typeof import('../lib/membership')>();
+  return { ...real, membershipLive: async () => true, isMemberRank: (r: string) => mem.ranks && real.isMemberRank(r) };
+});
 import { notifyUser } from '../lib/apns';
 import {
   handleCoopBossCreate,
@@ -1303,5 +1308,42 @@ describe('W1339 — half-each duos: each hunter finishes their own half', () => 
     const log: string[] = [];
     await handleCoopBossCreate(summon('the_twin_maw'), makeEnv(makeDb({}, log)), session('u1'));
     expect(log.some((q) => q.includes('FROM app_opens'))).toBe(false);
+  });
+});
+
+// ── W1694 — C and up is for members (owner 2026-12-29: "Members dungeons aka C and up get locked to all F2P users") ──
+describe('W1694 — C+ co-op bosses without a membership', () => {
+  beforeEach(() => { mem.ranks = true; });
+  afterEach(() => { mem.ranks = false; });
+  const req = (body: Record<string, unknown>) => new Request('http://test/v1/coop-boss', { method: 'POST', body: JSON.stringify(body) });
+  const trio = { partner_user_id: 'u2', partner2_user_id: 'u3', boss_id: 'the_threefold_court' };
+  const err = async (r: Response) => ((await r.json()) as { error?: string }).error;
+
+  it('every C+ boss refuses a hunter who is not one, at any rank (a lapsed S rank too)', async () => {
+    const ids = Object.keys(COOP_BOSS_CFG).filter((id) => !['E', 'D'].includes(COOP_BOSS_CFG[id].rank) && !COOP_BOSS_CFG[id].memberOnly);   // the raid has its own tests above
+    expect(ids.length).toBeGreaterThan(5);
+    for (const id of ids) {
+      const n = COOP_BOSS_CFG[id].minParty ?? COOP_BOSS_CFG[id].partySize ?? 2;
+      const allies = ['u2', 'u3', 'u4', 'u5', 'u6'].slice(0, n - 1);
+      const res = await handleCoopBossCreate(req({ partner_user_ids: allies, partner_user_id: allies[0], partner2_user_id: allies[1], boss_id: id }), makeEnv(makeDb({ rankTier: 'S' })), session('u1'));
+      expect([id, res.status]).toEqual([id, 403]);
+      expect([id, await err(res)]).toEqual([id, 'MEMBERS_ONLY']);
+    }
+  });
+  it('a membership that has ended does not count; a paid one opens it', async () => {
+    const lapsed = await handleCoopBossCreate(req(trio), makeEnv(makeDb({ rankTier: 'S', premiumExpiresAt: Date.now() - 1000 })), session('u1'));
+    expect(await err(lapsed)).toBe('MEMBERS_ONLY');
+    const paid = await handleCoopBossCreate(req(trio), makeEnv(makeDb({ rankTier: 'S', premiumExpiresAt: Date.now() + 86_400_000, instance: { ...TRIO_PENDING_ROW } })), session('u1'));
+    expect(paid.status).toBe(200);
+  });
+  it('an invite sent to them cannot be answered either', async () => {
+    const res = await handleCoopBossJoin(createReq(), makeEnv(makeDb({ instance: { ...TRIO_PENDING_ROW } })), session('u2'), 'inst-3');
+    expect(res.status).toBe(403);
+    expect(await err(res)).toBe('MEMBERS_ONLY');
+  });
+  it('E and D stay open to everyone', async () => {
+    const id = Object.keys(COOP_BOSS_CFG).find((k) => COOP_BOSS_CFG[k].rank === 'D' && (COOP_BOSS_CFG[k].partySize ?? 2) === 2 && COOP_BOSS_CFG[k].metric === 'steps' && !COOP_BOSS_CFG[k].halfEach)!;
+    const res = await handleCoopBossCreate(req({ partner_user_id: 'u2', boss_id: id }), makeEnv(makeDb({ rankTier: 'D' })), session('u1'));
+    expect(res.status).not.toBe(403);
   });
 });

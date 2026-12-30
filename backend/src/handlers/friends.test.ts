@@ -12,7 +12,7 @@
 import { describe, expect, it, vi } from 'vitest';
 
 // W1122 — guards the old rule for the day memberships return.
-vi.mock('../lib/membership', () => ({ MEMBERSHIP_OPEN: false }));
+vi.mock('../lib/membership', async (orig) => ({ ...(await orig<typeof import('../lib/membership')>()), membershipLive: async () => true }));
 
 import { handleFriendsList, handleFriendsRequest, handleFriendsRemove } from './friends';
 import type { Env } from '../env';

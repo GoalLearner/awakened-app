@@ -563,8 +563,8 @@
 ~Stats grow again|Tes stats progressent à nouveau
 ~Strength, Defense and Speed, up to level 20.|Force, Défense et Vitesse, jusqu’au niveau 20.
 ~{0} XP saved|{0} XP gardés
-~XP saved|XP gardés
-~Yours the moment you join.|À toi dès que tu t’abonnes.
+~C rank and up is for members.|À partir du rang C, c’est réservé aux membres.
+~Every hunter must be a member for this one. Meet your friend at E or D.|Ici, tous les chasseurs doivent être membres. Retrouve ton ami en E ou D.
 ~Yearly — {0}/year · SAVE 47%|Annuel — {0}/an · 47 % DE MOINS
 ~Yearly — {0}/year|Annuel — {0}/an
 ~✓ Member for life|✓ Membre à vie

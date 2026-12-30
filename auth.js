@@ -253,9 +253,8 @@
     // W644 — entitlements are PER-ACCOUNT; purge their display caches on sign-out
     // so the next account on this device can't inherit them (the class of bug
     // behind the 2.1(b) "already purchased on a new account" rejection).
-    _memberCache = null;   // W651 — membership is per-account
     _founderSeqCache = null;   // W656 — Founder marker # is per-account too
-    try { localStorage.removeItem('hb_member_owned'); localStorage.removeItem('hb_paid_member'); _paidCache = null; } catch (_) {}   // W1676
+    try { localStorage.removeItem('hb_member_owned'); localStorage.removeItem('hb_paid_member'); localStorage.removeItem('hb_mem_until'); _paidCache = null; _untilCache = null; } catch (_) {}   // W1694 (hb_mem_live stays: it is the same for everyone)
     try { localStorage.removeItem('hb_founder_seq'); } catch (_) {}   // W656 — per-account Founder marker #
     try { localStorage.removeItem('hb_founder_owned'); } catch (_) {}   // W655 — legacy key cleanup
     try { localStorage.removeItem('hb_skins_owned_cache'); } catch (_) {}
@@ -2145,6 +2144,10 @@
     catch (e) { return { ok: false, code: 'NETWORK', detail: 'Could not reach server.' }; }
     let data; try { data = await res.json(); } catch (_) { data = null; }
     if (res.status === 200 && data) {
+      if (isPaid() && !data.premium && !(Number(data.founder_seq) > 0) && iapAvailable()) {   // W1694 — it was paid a moment ago: a renewal may not have reached the server yet
+        const again = await reconcileEntitlements();
+        if (again && again.ok) return again;
+      }
       _updateMemberCache(data);              // W651/W655 — membership (active premium subscription)
       return { ok: true, skins: Array.isArray(data.skins) ? data.skins : [], premium: !!data.premium, member: !!data.member, founderSeq: founderSeq() };
     }
@@ -2245,12 +2248,8 @@
     yearly:  'com.goallearner.awakened.membership.yearly',    // $24.99/yr
   };
   let _paidCache = null;   // W1676 — '1' / '0', null = not asked yet
-  let _memberCache = null; // tri-state: null = not yet resolved this session
   let _founderSeqCache = null; // W656 — own free Founder marker # (0 = none), cached for the hunter card
   function _updateMemberCache(data) {
-    const m = !!(data && data.member);
-    _memberCache = m;
-    try { localStorage.setItem('hb_member_owned', m ? '1' : '0'); } catch (_) {}
     // W656 — cache the free Founder marker number so the OWN hunter card can show
     // it even before its public-profile fetch lands (cross-user cards read founderSeq
     // straight off the leaderboard/profile payload). Not gated by IAP — it's earned.
@@ -2258,20 +2257,39 @@
     _founderSeqCache = fs > 0 ? fs : 0;
     try { localStorage.setItem('hb_founder_seq', String(_founderSeqCache)); } catch (_) {}
     // W1676 — who climbs past D I: a paying member, an early account given Premium for life, or a Founder. Not `member`,
-    // which stays true for everyone while MEMBERSHIP_OPEN is on.
+    // which is true for everyone until membership starts.
     _paidCache = (!!(data && data.premium) || _founderSeqCache > 0) ? '1' : '0';
     try { localStorage.setItem('hb_paid_member', _paidCache); } catch (_) {}
+    // W1694 — has membership started (the server's word), and until when is it paid (0 = for life)
+    if (data && typeof data.live === 'boolean') { _liveCache = data.live ? '1' : '0'; try { localStorage.setItem('hb_mem_live', _liveCache); } catch (_) {} }
+    _untilCache = (data && Number(data.expires_at) > 0) ? Number(data.expires_at) : 0;
+    try { localStorage.setItem('hb_mem_until', String(_untilCache)); } catch (_) {}
     try { window.dispatchEvent(new Event('aw-membership')); } catch (_) {}
   }
-  // W1676 — the free climb ends at D I (lib/economy.js FREE_XP_CAP). false = nobody is capped and nothing is sold.
-  const FREE_CAP_ON = true;
+  // W1694 — membership (owner 2026-12-29, "like osrs"): free up to D I, members from C III. It starts when the server says so
+  // (50 Founders, or January 15, 2027 12:00 AM PST); a guest has no server answer, so the date alone starts it for them.
+  let _liveCache = null, _untilCache = null;
+  const MEMBERS_START_MS = Date.UTC(2027, 0, 15, 8, 0, 0), OFFLINE_SLACK_MS = 3 * 86400000;
+  function memberLive() {
+    try {
+      if (navigator.webdriver) return window.__freeCapOn === true;   // the test suite asks for it
+      if (_liveCache === null) _liveCache = localStorage.getItem('hb_mem_live');
+      if (_liveCache !== null) return _liveCache === '1';
+      return !!_stubGate(readUser()) && Date.now() >= MEMBERS_START_MS;
+    } catch (_) { return false; }
+  }
+  // A Founder for life, or paid up. The date is checked here too, so a phone kept offline does not stay a member for ever.
   function isPaid() {
     try {
       if (founderSeq() > 0) return true;
       if (_paidCache === null) _paidCache = localStorage.getItem('hb_paid_member');
-      return _paidCache === '1';
+      if (_paidCache !== '1') return false;
+      if (_untilCache === null) _untilCache = Number(localStorage.getItem('hb_mem_until')) || 0;
+      return !(_untilCache > 0) || Date.now() < _untilCache + OFFLINE_SLACK_MS;
     } catch (_) { return false; }
   }
+  // The test suite's stand-in for the server's answer (it does nothing on a phone).
+  function _memberAnswer(data) { if (navigator.webdriver) _updateMemberCache(data); }
   // The server has answered for this account (a guest has no account to ask about: free).
   function paidKnown() {
     try { return isPaid() || _paidCache !== null || !!_stubGate(readUser()); } catch (_) { return false; }
@@ -2281,18 +2299,8 @@
   // founderSeq itself) it is NOT gated by the store flag: the first-20 founders are
   // members the moment they earn it, even before the paid subscription store is live.
   // A PREMIUM-subscription member still requires IAP to be live.
-  // W1122 — no memberships for now (owner 2026-11-01): every hunter holds every perk and
-  // nothing offers the subscription. Set MEMBERSHIP_OPEN false to bring the old rule back.
-  const MEMBERSHIP_OPEN = true;
-  function isMember() {
-    try {
-      if (MEMBERSHIP_OPEN) return true;
-      if (founderSeq() > 0) return true;
-      if (!IAP_ENABLED) return false;
-      if (_memberCache === null) _memberCache = (localStorage.getItem('hb_member_owned') === '1');
-      return _memberCache === true;
-    } catch (_) { return false; }
-  }
+  // W1694 — before membership starts, everyone is one.
+  function isMember() { return !memberLive() || isPaid(); }
   // W656 — the caller's OWN free Founder marker number (0 = none). NOT IAP-gated:
   // the marker is earned, not bought, and must render regardless of the store flag.
   function founderSeq() {
@@ -2640,8 +2648,7 @@
     purchasePremium,
     getPremiumPrices,
     isMember,
-    MEMBERSHIP_OPEN,
-    FREE_CAP_ON, isPaid, paidKnown,   // W1676
+    memberLive, isPaid, paidKnown, _memberAnswer,   // W1694
     founderSeq,   // W698 — own earned Founder # (0 = none); the earned-Founder claim reads this
     PREMIUM_PRODUCTS,
     // Cloud Sync v1 (v3 Phase 1w)

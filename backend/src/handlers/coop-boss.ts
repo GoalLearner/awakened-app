@@ -33,6 +33,7 @@ import { notifyUser } from '../lib/apns';
 import { clearShares } from '../lib/raid-share';   // W1354
 import { ptDayKey } from '../lib/pact-streak';   // W1094 — the once-a-day automatic win push
 import { readEntitlements } from './iap-entitlements';
+import { isMemberRank, membershipLive } from '../lib/membership';
 
 // ── W955 — THE CO-OP HUNT CAP IS GONE (owner call 2026-09-16) ───────
 // W648 capped free hunters at 3 simultaneous co-op hunts and sold the 4th as
@@ -883,6 +884,15 @@ export async function noSleepAmong(env: Env, uids: string[], nowMs: number = Dat
 }
 const SLEEP_BOSS_NOTE = 'This boss counts sleep from Apple Health.';
 
+/** W1694 — C and up is for members once membership has started: the first of `uids` who is not one, or null. */
+async function nonMemberFor(env: Env, bossId: string, uids: readonly string[]): Promise<string | null> {
+  const cfg = COOP_BOSS_CFG[bossId];
+  if (!cfg || cfg.memberOnly || !isMemberRank(cfg.rank) || !(await membershipLive(env))) return null;   // the raid has its own check
+  for (const uid of uids) if (!(await readEntitlements(env, uid)).member) return uid;
+  return null;
+}
+const MEMBERS_TEXT = 'C rank and up is for members.';
+
 async function createCoopHunt(
   env: Env,
   session: SessionPayload,
@@ -897,6 +907,10 @@ async function createCoopHunt(
       return { deny: jsonError(403, 'NOT_FRIENDS', 'You can only co-op with an accepted friend.') };
     }
   }
+  const free = await nonMemberFor(env, bossId, [session.userId, ...allies]);   // W1694
+  if (free === session.userId) return { deny: jsonError(403, 'MEMBERS_ONLY', MEMBERS_TEXT) };
+  if (free) return { deny: jsonError(403, 'ALLY_NOT_MEMBER', 'C rank and up needs every hunter to be a member. You can meet at E and D.') };
+
   // W1339 — a half-each boss needs the app that knows it on the ally's phone: an older app shows another boss and never
   // pays the kill. The summoner picked it, so their app knows it; each ally's newest app-open is checked.
   if (cfg.halfEach) {
@@ -1350,6 +1364,8 @@ export async function handleCoopBossJoin(
       return jsonError(403, 'MEMBERS_ONLY', 'The Grinning God answers only to members.');
     }
   }
+
+  if (await nonMemberFor(env, row.boss_id, [session.userId])) return jsonError(403, 'MEMBERS_ONLY', MEMBERS_TEXT);   // W1694
 
   // 2026-12-06 — the sleep check again on the answer: a summons sent before it, or a phone that stopped tracking since.
   if (joinCfg?.metric === 'steps_sleep' && (await noSleepAmong(env, [session.userId])).length) {
@@ -2684,6 +2700,7 @@ export async function handleRaidQueueJoin(
   if (!cfg.memberOnly && (RANK_ORDER[prof?.rank_tier ?? 'E'] ?? 0) < (RANK_ORDER[cfg.rank] ?? 0)) {
     return jsonError(403, 'INSUFFICIENT_RANK', `You must reach ${cfg.rank} rank to join this raid.`);
   }
+  if (await nonMemberFor(env, bossId, [session.userId])) return jsonError(403, 'MEMBERS_ONLY', MEMBERS_TEXT);   // W1694
   // Already on a live hunt for this boss → nothing to queue (avoid double-committing).
   const inHunt = await env.DB
     .prepare(

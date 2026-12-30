@@ -13,13 +13,14 @@
  * EARNED lifetime membership (the first 50 hunters to reach 50 boss kills over 7 active days), so it is
  * the non-subscription membership source W655 anticipated. member is the one flag
  * every perk (co-op fees/cap, Ascent lives, the members raid) gates on.
- * W1122 — while MEMBERSHIP_OPEN is true, every hunter reads as a member.
+ * W1694 — until membership starts (lib/membership.ts), every hunter reads as a member. `live` says whether it has, and
+ * `expires_at` (ms) until when it is paid: the phone locks C+ by itself on that date even when it is offline.
  */
 import type { Env } from '../env';
 import type { SessionPayload } from '../session-jwt';
 import { jsonOk } from '../lib/responses';
 import { getFounderSeq } from '../lib/founder-mark';
-import { MEMBERSHIP_OPEN } from '../lib/membership';
+import { membershipLive } from '../lib/membership';
 
 /**
  * Read a user's owned entitlements from D1. Shared by GET /entitlements and the
@@ -29,7 +30,7 @@ import { MEMBERSHIP_OPEN } from '../lib/membership';
 export async function readEntitlements(
   env: Env,
   userId: string,
-): Promise<{ skins: string[]; premium: boolean; member: boolean; founder_seq: number | null }> {
+): Promise<{ skins: string[]; premium: boolean; member: boolean; founder_seq: number | null; live: boolean; expires_at: number | null }> {
   const rows = await env.DB.prepare(
     `SELECT skin_id FROM skin_entitlements WHERE user_id = ? ORDER BY acquired_at ASC`,
   )
@@ -40,6 +41,7 @@ export async function readEntitlements(
 
   // W650/W655 — active premium subscription (paid-through horizon in the future).
   let premium = false;
+  let expires_at: number | null = null;
   try {
     const sub = await env.DB.prepare(
       'SELECT expires_at_ms FROM premium_subscriptions WHERE user_id = ? LIMIT 1',
@@ -47,6 +49,7 @@ export async function readEntitlements(
       .bind(userId)
       .first<{ expires_at_ms: number }>();
     premium = !!sub && Number(sub.expires_at_ms) > Date.now();
+    if (premium) expires_at = Number(sub?.expires_at_ms);
   } catch (e) {
     // W652 — swallow ONLY the missing-table case (migration 0030 not applied
     // yet on this environment). Any OTHER D1 error must propagate as a 500:
@@ -61,7 +64,8 @@ export async function readEntitlements(
   // now an EARNED lifetime membership, so it counts toward `member`.
   const founder_seq = await getFounderSeq(env, userId);
 
-  return { skins, premium, member: MEMBERSHIP_OPEN || premium || founder_seq != null, founder_seq };
+  const live = await membershipLive(env);
+  return { skins, premium, member: !live || premium || founder_seq != null, founder_seq, live, expires_at };
 }
 
 export async function handleEntitlementsGet(

@@ -14,6 +14,8 @@ import { blockedBetween } from './board';
 import { COOP_FLOORS, coopPower, coopSanitize } from '../coop/coop-core.js';
 import { COOP_LOBBY_MS } from '../coop/coop-room';
 import { coopBestFloors, coopBond, coopGateOwned, GATE_LOOT } from '../coop/coop-tower-db';
+import { membershipLive } from '../lib/membership';
+import { readEntitlements } from './iap-entitlements';
 
 export const COOP_PUSH_GAP_MS = 10 * 60_000;      // at most one invite push per pair per 10 minutes
 const ACTIVE_FRESH_MS = 2 * 3600_000;              // a room index row this old is not offered as "rejoin"
@@ -116,6 +118,11 @@ async function findHunter(env: Env, ref: string): Promise<{ id: string; alias: s
 }
 
 // POST /v1/coop-tower/invite { friend (the friend's user id), floor, combatant } -> { ok, code, floor, view }
+// W1694 — the Co-op Gates drop S gear: once membership has started, both hunters are members.
+async function notMember(env: Env, userId: string): Promise<boolean> {
+  return (await membershipLive(env)) && !(await readEntitlements(env, userId)).member;
+}
+
 export async function handleCoopTowerInvite(request: Request, env: Env, session: SessionPayload, ctx?: ExecutionContext): Promise<Response> {
   const rl = await env.RL_PVP_WRITE.limit({ key: 'ct:' + session.userId });
   if (!rl.success) return fail(429, 'RATE_LIMITED', 'Slow down.');
@@ -125,6 +132,8 @@ export async function handleCoopTowerInvite(request: Request, env: Env, session:
   const friend = await findHunter(env, ref);
   if (!friend) return fail(404, 'NOT_FOUND', 'No hunter with that name.');
   if (friend.id === session.userId) return fail(400, 'SELF', 'Pick a friend.');
+  if (await notMember(env, session.userId)) return fail(403, 'MEMBERS_ONLY', 'Co-op Gates are for members.');
+  if (await notMember(env, friend.id)) return fail(403, 'ALLY_NOT_MEMBER', 'That hunter is not a member. Co-op Gates are for members.');
   const areFriends = await areAcceptedFriends(env, session.userId, friend.id);
   if (await blockedBetween(env, session.userId, friend.id)) return fail(403, 'BLOCKED', 'That hunter is not available.');
   await markSeen(env, session.userId);
@@ -218,6 +227,7 @@ export async function handleCoopTowerJoin(request: Request, env: Env, session: S
   const inv = await env.DB.prepare('SELECT host_id, guest_id, status FROM coop_tower_invites WHERE code = ?').bind(code).first<{ host_id: string; guest_id: string; status: string }>();
   if (!inv) return fail(404, 'NO_ROOM', 'That invite has ended.');
   if (inv.host_id === session.userId) return fail(409, 'ALREADY_IN_ROOM', 'That is your own invite.');
+  if (await notMember(env, session.userId)) return fail(403, 'MEMBERS_ONLY', 'Co-op Gates are for members.');   // W1694
   // the blocks are checked again (one may have come since the invite), then the seat. W1692 — the invite itself is the
   // permission now: the host's friendship, or their strength together, was checked when it was sent.
   if (await blockedBetween(env, session.userId, inv.host_id)) return fail(403, 'BLOCKED', 'That hunter is not available.');
