@@ -50846,7 +50846,7 @@
       kills++; _hx.dirty = true;
       const pay = Math.max(Number(evt && evt.xp) || 0, _winXpFor(id));
       const souls = evt && Number(evt.souls) >= 0 ? Number(evt.souls) : killRewardSouls((BOSSES[id] || {}).rank);
-      _hx.kept[id] = { pay: pay, souls: souls, held: _winHeld(id), gain: _winHeld(id) ? null : _hxGain(pay, (_winPaid && _winPaid.id === id && _winPaid.style) || getTraining()), ord: ord++ };
+      _hx.kept[id] = { pay: pay, souls: souls, gain: _hxGain(pay, (_winPaid && _winPaid.id === id && _winPaid.style) || getTraining()), ord: ord++ };
       const wait = rm ? 0 : Math.max(0, last + 280 - performance.now());
       if (wait) await new Promise(function (r) { setTimeout(r, wait); });
       _hxDrop(id, pay, souls);

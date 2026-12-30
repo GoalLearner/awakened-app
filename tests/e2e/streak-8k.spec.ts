@@ -122,7 +122,8 @@ test('our server is down: the days saved on the phone keep counting, and go out 
 test('the small i opens the rules; the January 10 line leaves after it', async ({ page }) => {
   await open(page, '2027-01-09T14:00:00', days([9000]));
   await page.locator('.sk8-i').click();
-  await expect(page.locator('#sk8-rules li')).toHaveCount(9);
+  await expect(page.locator('#sk8-rules li')).toHaveCount(10);
+  await expect(page.locator('#sk8-rules')).toContainText('Anyone can earn the boots. Members can wear them.');   // W1694
   await expect(page.locator('#sk8-rules')).toContainText('open Awakened before midnight');
   await expect(page.locator('#sk8-rules .sk8-end .sk8-skull')).toBeVisible();
   await expect(page.locator('#sk8-rules .sk8-end')).toHaveText('Miss one day and the streak ends. No exceptions.');
@@ -130,7 +131,7 @@ test('the small i opens the rules; the January 10 line leaves after it', async (
   await expect(page.locator('#sk8-rules')).toHaveCount(0);
   await page.clock.setFixedTime(new Date('2027-01-11T14:00:00'));
   await page.locator('.sk8-i').click();
-  await expect(page.locator('#sk8-rules li')).toHaveCount(8);
+  await expect(page.locator('#sk8-rules li')).toHaveCount(9);
   expect(await page.locator('#sk8-rules .sk8-rp').evaluate((e) => { const b = e.getBoundingClientRect(); return e.contains(document.elementFromPoint(b.left + b.width / 2, b.top + 40)) && e.scrollWidth <= e.clientWidth; })).toBe(true);
   await page.mouse.click(4, 4);
   await expect(page.locator('#sk8-rules')).toHaveCount(0);

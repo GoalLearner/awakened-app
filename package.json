@@ -4,7 +4,7 @@
   "description": "Awakened — Daily Habit Tracker PWA",
   "scripts": {
     "postinstall": "patch-package",
-    "test:unit": "node lib/economy.test.js && node lib/drops.test.js",
+    "test:unit": "node tools/undefined-names.cjs && node lib/economy.test.js && node lib/drops.test.js",
     "balance:check": "node tools/balance/extract.js --assert",
     "test:e2e": "playwright test",
     "test:e2e:headed": "playwright test --headed",

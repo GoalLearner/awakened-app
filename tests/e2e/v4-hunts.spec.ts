@@ -605,6 +605,19 @@ test.describe('the Hunts tab', () => {
     await expect(page.locator('[data-hx-strike]')).toHaveCount(0, { timeout: 8000 });
     await expect(page.locator('.s5-all')).toHaveCount(0);
   });
+  test('W1694: at the top of the free ranks a strike still lands: souls, no XP, and the others can be struck after it', async ({ page }) => {
+    const errs: string[] = []; page.on('pageerror', (e) => errs.push(e.message));
+    await page.addInitScript(() => { (window as any).__freeCapOn = true; });
+    await boot(page, { ...NOBONUS, ...V4, hb_tier_xp_v3: '0', hb_points: '1199', hb_paid_member: '0', hb_leaderboard: LB(4200) });
+    await phone(page, 4200);
+    await onTab(page);
+    await scan(page);
+    await page.locator('[data-hx-all]').dispatchEvent('click');
+    for (const id of ['the_steel_wolf', 'the_glass_strider']) await expect(page.locator('.b5[data-hl-id="' + id + '"]'), id).toHaveClass(/\bs-won\b/, { timeout: 8000 });
+    await expect(page.locator('.b5[data-hl-id="the_marathon_wraith"]')).not.toHaveClass(/\bs-won\b/);   // C is for members
+    expect(await pts(page)).toBe(1199);
+    expect(errs).toEqual([]);
+  });
   test('a fee the purse cannot meet is never waived: the road says what is missing', async ({ page }) => {
     await boot(page, { ...NOBONUS, ...V4, hb_points: '1000', hb_leaderboard: LB(4200), hb_souls: JSON.stringify({ balance: 0, totalEarned: 0, totalSpent: 0, lastDailyBonusDate: '2999-01-01' }), hb_first_hunt_free_used: '1' });
     await phone(page, 4200);
