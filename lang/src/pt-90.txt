@@ -446,3 +446,22 @@
 ~Happy New Year, hunter. Good to see you again.|Feliz Ano-Novo, caçador. É bom ver você de novo.
 ~The 8K Challenge has begun: 8,000 steps a day, every day.|O Desafio 8 Mil começou: 8.000 passos por dia, todos os dias.
 ~See the challenge|Ver o desafio
+~Welcome, member|Boas-vindas, membro
+~XP counts again. C rank is one win away.|O XP voltou a contar. O rank C está a uma vitória.
+~Every rank, boss and weapon is open.|Todos os ranks, chefes e armas estão abertos.
+~You earned these. Now wear them.|Você conquistou. Agora use.
+~You earned these. Members wear them.|Você conquistou. Membros podem usar.
+~Waiting past the gate|À espera além do portal
+~Enter the C gate|Entrar no portal C
+~You finished the free road|Você concluiu a estrada grátis
+~Your climb is paused|Sua subida está em pausa
+~Days hunted|Dias de caça
+~Yearly|Anual
+~Monthly|Mensal
+~{0} a month|{0} por mês
+~Cancel anytime|Cancele quando quiser
+~Become a member|Virar membro
+~Keep playing at {0}|Continuar jogando no {0}
+~C is the next gate|C é o próximo portal
+~{0} XP went uncounted this week|{0} XP não contaram nesta semana
+~See|Ver

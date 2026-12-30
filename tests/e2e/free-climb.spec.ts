@@ -92,22 +92,24 @@ test.describe('W1694 — free ends at D I', () => {
     await page.waitForTimeout(3500);
     expect((await state(page)).xp).toBe(1199);
     await expect(page.locator('#founder-sheet')).toBeHidden();
+    await expect(page.locator('#mb-stage')).toHaveCount(0);
   });
 
-  test('the sheet opens by itself once, with the price and the terms', async ({ page }) => {
-    await boot(page, { points: 1190 });
-    const calm = () => page.evaluate(() => document.getElementById('fa-coachmark-overlay')?.classList.add('hidden'));   // a first-days card: the sheet waits behind it
+  test('W1701: the offer comes by itself once, with what they did, both prices and the terms', async ({ page }) => {
+    await boot(page, { points: 1190, ls: { hb_bosses: { the_steel_wolf: { kill_count: 64 } } } });
+    const calm = () => page.evaluate(() => document.getElementById('fa-coachmark-overlay')?.classList.add('hidden'));   // a first-days card: the screen waits behind it
     const t = setInterval(() => { calm().catch(() => {}); }, 400);
     await win(page, 'the_cloven_titan');
-    const sh = page.locator('#founder-sheet');
-    await expect(sh).toBeVisible({ timeout: 15_000 });
-    for (const s of ['You’ve reached the top of the free ranks.', 'Every rank to S+', 'Every boss', 'Every weapon, armor and look', 'Membership is $3.99/month or $24.99/year', '$3.99/month', '$24.99/year · SAVE 47%', 'renews automatically', 'Terms of Use', 'Privacy Policy', 'Restore Purchases']) await expect(sh).toContainText(s);
-    await expect(sh).not.toContainText('saved');
-    await page.locator('#founder-close').click();
+    const st = page.locator('#mb-stage');
+    await expect(st).toBeVisible({ timeout: 15_000 });
+    for (const s of ['You finished the free road', '1,199', '64', 'Waiting past the gate', '$24.99', '$2.08 a month', '$3.99', 'Membership is $3.99/month or $24.99/year', 'renews automatically', 'Restore Purchases', 'Terms of Use', 'Privacy Policy']) await expect(st).toContainText(s);
+    await st.locator('[data-mb-close]').click();
+    await expect(st).toHaveCount(0);
     await win(page, 'the_steel_wolf');
     await page.waitForTimeout(3500);
     clearInterval(t);
-    await expect(sh).toBeHidden();
+    await expect(st).toHaveCount(0);
+    await expect(page.locator('#founder-sheet')).toBeHidden();
   });
 
   test('the rank sheet says it and leads to the membership', async ({ page }) => {
@@ -308,6 +310,135 @@ test.describe('W1694 — the screens', () => {
       expect([w, r]).toEqual([w, { out: 0, wide: false, close: true }]);
       for (const k of ['monthly', 'yearly']) { const c = page.locator('[data-premium-buy="' + k + '"]'); await c.scrollIntoViewIfNeeded(); await expect(c).toBeInViewport(); }
       await page.locator('#founder-close').click();
+    }
+  });
+});
+
+test.describe('W1701 — the offer, the welcome and the card on Hunts', () => {
+  const stage = (page: Page) => page.locator('#mb-stage');
+  const day = (n: number) => { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - n); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+  const buys = (page: Page, r: unknown) => page.evaluate((r) => { const w = window as any; w.__bought = []; w.Auth.purchasePremium = async (id: string) => { w.__bought.push(id); if ((r as any).member) w.Auth._memberAnswer({ premium: true, live: true, expires_at: Date.now() + 30 * 86400000 }); return r; }; }, r);
+
+  for (const [plan, id] of [['yearly', 'com.goallearner.awakened.premium.yearly'], ['monthly', 'com.goallearner.awakened.premium.monthly']]) {
+    test('buying ' + plan + ' takes the plan that is marked, then welcomes; Continue leads back to the hunts and XP counts', async ({ page }) => {
+      await boot(page, { points: 1199, ls: { hb_free_cap_seen: '1' } });
+      await buys(page, { ok: true, member: true });
+      await page.evaluate(() => { document.getElementById('awakened-splash')?.remove(); (window as any).__mem.offer(); });
+      await stage(page).locator('[data-mb-plan="' + plan + '"]').click();
+      await expect(stage(page).locator('[aria-checked="true"]')).toHaveCount(1);
+      await stage(page).locator('[data-mb-buy]').click();
+      await expect(stage(page)).toContainText('Welcome, member');
+      await expect(stage(page)).toContainText('XP counts again. C rank is one win away.');
+      expect(await page.evaluate(() => (window as any).__bought)).toEqual([id]);
+      await stage(page).locator('.mb-go').click();
+      await expect(stage(page)).toHaveCount(0);
+      await expect(page.locator('#tab-habits')).toHaveClass(/active/);
+      await win(page, 'the_cloven_titan');
+      expect((await state(page)).xp).toBeGreaterThanOrEqual(1200);
+    });
+  }
+
+  test('cancelling the purchase stays on the offer, ready to try again; nothing is welcomed', async ({ page }) => {
+    await boot(page, { points: 1199, ls: { hb_free_cap_seen: '1' } });
+    await buys(page, { ok: false, code: 'CANCELLED' });
+    await page.evaluate(() => { document.getElementById('awakened-splash')?.remove(); (window as any).__mem.offer(); });
+    await stage(page).locator('[data-mb-buy]').click();
+    await expect(stage(page).locator('[data-mb-buy]')).toBeEnabled();
+    await expect(stage(page)).toContainText('You finished the free road');
+  });
+
+  test('a purchase that lands later is welcomed when it lands, once', async ({ page }) => {
+    await boot(page, { points: 1199, ls: { hb_free_cap_seen: '1' } });
+    await buys(page, { ok: true, member: false });
+    await page.evaluate(() => { document.getElementById('awakened-splash')?.remove(); document.getElementById('fa-coachmark-overlay')?.remove(); (window as any).__mem.offer(); });
+    await stage(page).locator('[data-mb-buy]').click();
+    await page.waitForTimeout(800);
+    await expect(stage(page)).not.toContainText('Welcome, member');
+    await paid(page, true);
+    await expect(stage(page)).toContainText('Welcome, member', { timeout: 10_000 });
+    await stage(page).locator('.mb-go').click();
+    await expect(stage(page)).toHaveCount(0);
+    await paid(page, false);
+    await paid(page, true);
+    await page.waitForTimeout(1500);
+    await expect(stage(page)).toHaveCount(0);
+  });
+
+  test('the welcome shows C+ gear they own, never E or D; a member who came back at C or higher goes to the C gate', async ({ page }) => {
+    await boot(page, { points: 5000 });
+    await paid(page, true);
+    await page.evaluate((c) => { const w = window as any; ['the_long_pursuit', 'the_gaunt_mantle'].forEach((x) => { w.Drops.state.cards[x] = { ...c }; });
+      const e = Object.keys(w.Drops.CARDS).find((x) => w.Drops.CARDS[x].tier === 'E')!; w.Drops.state.cards[e] = { ...c }; w.__e = w.Drops.CARDS[e].name; document.getElementById('awakened-splash')?.remove(); w.__mem.welcome(); }, card());
+    await expect(stage(page)).toContainText('You earned these. Now wear them.');
+    await expect(stage(page).locator('.mb-items img')).toHaveCount(2);
+    await expect(stage(page)).not.toContainText(await page.evaluate(() => (window as any).__e));
+    await stage(page).locator('[data-mb-gate]').click();
+    await expect(stage(page)).toHaveCount(0);
+    await expect(page.locator('#tab-quests')).toHaveClass(/active/);
+  });
+
+  test('XP won at the cap is counted, a day never above 100, and the card says it: one day a week, gone with its X', async ({ page }) => {
+    await boot(page, { points: 1199, ls: { hb_free_cap_seen: '1', hb_xp_uncounted: { [day(2)]: 100, [day(9)]: 100 } } });
+    for (let i = 0; i < 9; i++) await win(page, 'the_cloven_titan');
+    expect(await page.evaluate(() => JSON.parse(localStorage.getItem('hb_xp_uncounted')!))).toEqual({ [day(2)]: 100, [day(0)]: 100 });
+    expect((await state(page)).xp).toBe(1199);
+    await page.click('#tab-habits');
+    const c = page.locator('#hunt-board .mb-card'), draw = () => page.evaluate(() => (window as any).__mem.board());
+    await draw();
+    await expect(c).toContainText('200 XP went uncounted this week');
+    await draw();
+    await expect(c).toBeVisible();                                   // the whole day
+    await page.evaluate(() => (document.querySelector('.mb-card [data-mb-x]') as HTMLElement).click());
+    await expect(c).toHaveCount(0);
+    for (const [ago, n] of [[1, 0], [6, 0], [7, 1]]) {
+      await page.evaluate((d) => { localStorage.setItem('hb_cap_card', JSON.stringify({ d, x: 1 })); }, day(ago));
+      await draw();
+      await expect(c).toHaveCount(n);
+    }
+    await page.evaluate(() => (document.querySelector('.mb-card [data-mb-see]') as HTMLElement).click());
+    await expect(stage(page)).toContainText('You finished the free road');
+  });
+
+  test('no card for a member, below the cap, before membership starts, or on the day of the full screen', async ({ page }) => {
+    const ls = { hb_free_cap_seen: '1', hb_xp_uncounted: { [day(1)]: 50 } };
+    await boot(page, { points: 1199, ls });
+    const n = () => page.evaluate(() => { (window as any).__mem.board(); return document.querySelectorAll('#hunt-board .mb-card').length; });
+    expect(await n()).toBe(1);
+    await page.evaluate((d) => localStorage.setItem('hb_cap_card', JSON.stringify({ d, x: 1 })), day(0));
+    expect(await n()).toBe(0);
+    await page.evaluate(() => { localStorage.removeItem('hb_cap_card'); (window as any).__freeCapOn = false; });
+    expect(await n()).toBe(0);
+    await page.evaluate(() => { (window as any).__freeCapOn = true; });
+    await paid(page, true);
+    expect(await n()).toBe(0);
+  });
+
+  test('a member who left sees that the climb is paused, with their own gear', async ({ page }) => {
+    await boot(page, { points: 5000, ls: { hb_free_cap_seen: '1' } });
+    await page.evaluate((c) => { const w = window as any; w.Drops.state.cards.the_long_pursuit = c; document.getElementById('awakened-splash')?.remove(); w.__mem.offer(); }, card());
+    await expect(stage(page)).toContainText('Your climb is paused');
+    await expect(stage(page)).toContainText('You earned these. Members wear them.');
+    await expect(stage(page)).not.toContainText('free road');
+  });
+
+  test('all nine languages, small and large phones: nothing runs off, every button can be reached', async ({ page }) => {
+    test.setTimeout(120_000);
+    for (const lang of ['en', 'de', 'es', 'fr', 'it', 'ja', 'ko', 'pt', 'tl']) {
+      await page.goto('about:blank');
+      const p = await page.context().newPage();
+      await boot(p, { points: 1199, lang, ls: { hb_free_cap_seen: '1' } });
+      await p.evaluate(() => document.getElementById('awakened-splash')?.remove());
+      for (const [w, h] of [[320, 568], [375, 667], [430, 932]]) {
+        await p.setViewportSize({ width: w, height: h });
+        for (const k of ['offer', 'welcome']) {
+          await p.evaluate((k) => (window as any).__mem[k](), k);
+          await p.waitForTimeout(700);
+          const out = await p.evaluate(() => [...document.querySelectorAll('#mb-stage .mb-in *')].filter((e) => { const q = e.getBoundingClientRect(); return q.width > 0 && (q.right > innerWidth + 1 || q.left < -1); }).map((e) => e.className + ' ' + e.textContent!.slice(0, 30)));
+          expect([lang, w, k, out]).toEqual([lang, w, k, []]);
+          const last = p.locator('#mb-stage button').last(); await last.scrollIntoViewIfNeeded(); await expect(last).toBeInViewport();
+        }
+      }
+      await p.close();
     }
   });
 });

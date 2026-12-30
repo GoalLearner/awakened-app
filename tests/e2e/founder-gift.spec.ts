@@ -113,6 +113,9 @@ test('the owner, a member for life, can turn the thank you over to the offer and
     await expect(page.locator('[data-premium-buy]')).toHaveCount(2);
     if (process.env.SHOT) { await page.waitForTimeout(500); await page.screenshot({ path: '.t/offer.png' }); }
     await page.locator('[data-premium-buy="yearly"]').click();
+    await expect(page.locator('#mb-stage')).toContainText('Welcome, member');   // W1701
+    await page.locator('#mb-stage .mb-go').click();
+    await page.evaluate(() => (window as any).__openFounder());
     await expect(sheet).toContainText('Member for life');   // back to the thank you
     if (process.env.SHOT) { await page.waitForTimeout(500); await page.screenshot({ path: '.t/receipt.png' }); }
     expect(await page.evaluate(() => (window as any).__bought)).toEqual(['com.goallearner.awakened.premium.yearly']);

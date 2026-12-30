@@ -2374,11 +2374,11 @@
     if (!cfg.ok) return cfg;
     try {
       const got = await _rcPlugin().getProducts({ productIdentifiers: [PREMIUM_PRODUCTS.monthly, PREMIUM_PRODUCTS.yearly] });
-      const prices = {};
+      const prices = {}, amounts = {};
       for (const p of (got && got.products) || []) {
-        if (p && p.identifier && p.priceString) prices[p.identifier] = String(p.priceString);
+        if (p && p.identifier && p.priceString) { prices[p.identifier] = String(p.priceString); if (Number(p.price) > 0 && p.currencyCode) amounts[p.identifier] = { price: Number(p.price), currency: String(p.currencyCode) }; }
       }
-      return { ok: true, prices: prices };
+      return { ok: true, prices: prices, amounts: amounts };
     } catch (e) {
       return { ok: false, code: 'ERROR', detail: String((e && e.message) || e) };
     }

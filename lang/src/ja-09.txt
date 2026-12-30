@@ -567,3 +567,22 @@
 ~Happy New Year, hunter. Good to see you again.|あけましておめでとう、ハンター。また会えてうれしい。
 ~The 8K Challenge has begun: 8,000 steps a day, every day.|8千歩チャレンジが始まった。毎日欠かさず、1日8,000歩。
 ~See the challenge|チャレンジを見る
+~Welcome, member|ようこそ、メンバー
+~XP counts again. C rank is one win away.|XPが再び貯まります。Cランクまであと1勝。
+~Every rank, boss and weapon is open.|すべてのランク、ボス、武器が解放されました。
+~You earned these. Now wear them.|あなたが勝ち取った装備です。さあ、身につけよう。
+~You earned these. Members wear them.|あなたが勝ち取った装備です。メンバーなら装備できます。
+~Waiting past the gate|ゲートの先で待つもの
+~Enter the C gate|Cゲートに入る
+~You finished the free road|無料の道を踏破しました
+~Your climb is paused|成長は一時停止中です
+~Days hunted|狩りをした日
+~Yearly|年額
+~Monthly|月額
+~{0} a month|月あたり{0}
+~Cancel anytime|いつでも解約可
+~Become a member|メンバーになる
+~Keep playing at {0}|{0}のまま続ける
+~C is the next gate|次はCゲート
+~{0} XP went uncounted this week|今週{0} XPが加算されませんでした
+~See|見る

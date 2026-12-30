@@ -157,10 +157,10 @@
   // Single source of truth for the app's marketing version. Bump this
   // when shipping a new TestFlight / App Store build (and add the
   // matching WHATS_NEW entry below).
-  const APP_VERSION = '4.0.15';   // 4.0.14 (build 839) went to review 2026-12-30
+  const APP_VERSION = '4.0.16';   // 4.0.15 (build 843) goes to review 2026-12-30
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.15-w1700';   // 4.0.11
+  const APP_BUILD_TAG = '4.0.16-w1701';   // 4.0.11
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -46242,17 +46242,151 @@
     try { if (currentTab === 'quests') renderQuestsPanel(); } catch (_) {}
     try { if (currentTab === 'habits') _renderHuntBoard(); } catch (_) {}
   }
-  // Once, when the climb first stops: the sheet that says why. After that it waits in the rank sheet and in Settings.
+  // W1701 — what a free hunter at the cap won and did not get, by day: the card on Hunts says it. Never more than a day pays.
+  const UNC_KEY = 'hb_xp_uncounted', CAP_CARD_KEY = 'hb_cap_card';
+  function _lsObj(k) { try { const m = JSON.parse(localStorage.getItem(k) || '{}'); return m && typeof m === 'object' && !Array.isArray(m) ? m : {}; } catch (_) { return {}; } }
+  function _dayAgo(n) { const d = new Date(getDeviceLocalDate() + 'T12:00:00'); d.setDate(d.getDate() - n); return _localDateKey(d); }
+  function _uncAdd(xp) {
+    if (!(xp > 0)) return;
+    try {
+      const m = _lsObj(UNC_KEY), t = getDeviceLocalDate(), from = _dayAgo(6), out = {};
+      Object.keys(m).forEach(function (d) { if (d >= from && d <= t) out[d] = Number(m[d]) || 0; });
+      out[t] = Math.min(AwakenedEconomy.WIN_XP_DAY_CAP, (out[t] || 0) + Math.floor(xp));
+      localStorage.setItem(UNC_KEY, JSON.stringify(out));
+    } catch (e) { _logSwallow('freeCap:uncounted', e); }
+  }
+  function _uncWeek() { const m = _lsObj(UNC_KEY), from = _dayAgo(6); return Object.keys(m).reduce(function (n, d) { return n + (d >= from ? Number(m[d]) || 0 : 0); }, 0); }
+  // The card on Hunts: one day a week at most, gone at once with its X, and never on the day the full screen came.
+  function _capCardOn() {
+    try {
+      if (!_atCap() || !Auth.paidKnown() || !_founderIapReady() || !localStorage.getItem(CAP_SEEN_KEY)) return 0;
+      const s = _lsObj(CAP_CARD_KEY), t = getDeviceLocalDate();
+      if (s.d === t ? s.x : (s.d && s.d > _dayAgo(7))) return 0;
+      return _uncWeek();
+    } catch (_) { return 0; }
+  }
+  function _capCardMark(closed) { try { localStorage.setItem(CAP_CARD_KEY, JSON.stringify({ d: getDeviceLocalDate(), x: closed ? 1 : 0 })); } catch (_) {} }
+  function _capCardHtml() {
+    const n = _capCardOn(); if (!n) return '';
+    return '<div class="mb-card"><span class="mb-crest" aria-hidden="true">C</span><span class="mb-card-t"><b>' + (_pastFree() ? 'Your climb is paused' : 'C is the next gate') + '</b><span>' + _hxN(n) + ' XP went uncounted this week</span></span>' +
+      '<button type="button" class="mb-see" data-mb-see>See</button><button type="button" class="mb-x" data-mb-x aria-label="Close">\u2715</button></div>';
+  }
+
+  // ── W1701 · Two full screens ── owner 2026-12-30: "Stronger welcome to membership" and "offers to membership once they maxed out
+  // their free xp account". The offer comes by itself once, when the climb stops; the welcome right after joining.
+  const MB_DUE_KEY = 'hb_mb_welcome_due', MB_SHOW = ['the_stairwalkers_treads', 'the_famished_circlet', 'ten_thousand_step_blade'];
+  function _mbOwned() {   // the best C+ gear this hunter already has, one of a slot
+    const T = ['C', 'B', 'A', 'S', 'S+'], R = ['common', 'uncommon', 'rare', 'ultra_rare', 'mythic'], slot = {}, inv = (getInventory() || {}).cards || {};
+    return Object.keys(inv).filter(function (id) { return CARDS[id] && CARDS[id].art_path && T.indexOf(CARDS[id].tier) >= 0 && (inv[id].count || 0) > 0; })
+      .sort(function (a, b) { return T.indexOf(CARDS[b].tier) - T.indexOf(CARDS[a].tier) || R.indexOf(CARDS[b].rarity) - R.indexOf(CARDS[a].rarity); })
+      .filter(function (id) { const s = CARDS[id].slot; if (slot[s]) return false; slot[s] = 1; return true; }).slice(0, 3);
+  }
+  function _mbItems(title, ids) {
+    return '<div class="mb-items"><h3>' + title + '</h3><div>' + ids.map(function (id) { return '<span><img src="' + esc(CARDS[id].art_path) + '" alt=""><b>' + esc(CARDS[id].name) + '</b></span>'; }).join('') + '</div></div>';
+  }
+  function _mbStage(kind, html) {
+    const was = document.getElementById('mb-stage'); if (was) was.remove();
+    const o = document.createElement('div'); o.id = 'mb-stage'; o.className = 'mb-' + kind; o._kind = kind;
+    o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-labelledby', 'mb-h'); o.tabIndex = -1;
+    o.innerHTML = '<div class="mb-art" aria-hidden="true"></div><div class="mb-scroll"><div class="mb-in">' + html + '</div></div>';
+    o._key = function (e) { if (e.key === 'Escape') _mbClose(); };
+    document.addEventListener('keydown', o._key);
+    o.addEventListener('click', _mbClick);
+    document.body.appendChild(o);
+    requestAnimationFrame(function () { o.classList.add('on'); try { o.focus({ preventScroll: true }); } catch (_) {} });
+    return o;
+  }
+  function _mbClose() {
+    const o = document.getElementById('mb-stage'); if (!o) return;
+    document.removeEventListener('keydown', o._key); o.id = ''; o.classList.remove('on');
+    setTimeout(function () { o.remove(); }, _rhRM() ? 0 : 260);
+  }
+  function _mbPerMonth() {
+    try {
+      const a = _iapAmounts[Auth.PREMIUM_PRODUCTS.yearly];
+      if (a && a.price > 0 && a.currency) return new Intl.NumberFormat(undefined, { style: 'currency', currency: a.currency }).format(a.price / 12);
+    } catch (_) {}
+    return _premiumPriceStr('yearly') === '$24.99' ? '$2.08' : '';
+  }
+  function _mbDivision() { try { return getRankDivisionInfo(totalPoints).fullLabel || getRank(totalPoints).id; } catch (_) { return getRank(totalPoints).id; } }
+  function _mbOfferHtml(sel) {
+    const past = _pastFree() && _capped(), mo = _premiumPriceStr('monthly'), yr = _premiumPriceStr('yearly'), pm = _mbPerMonth(), mine = _mbOwned();
+    let kills = 0; try { kills = _publicAchievementsSummary().bossesSlainTotal || 0; } catch (_) {}
+    const st = function (n, l) { return '<span><b>' + _hxN(n) + '</b>' + l + '</span>'; };
+    const plan = function (k, name, price, sub) {
+      return '<button type="button" class="mb-plan" role="radio" aria-checked="' + (sel === k) + '" data-mb-plan="' + k + '"><span>' + name + '</span><b>' + esc(price) + '</b><em>' + sub + '</em></button>';
+    };
+    return '<div class="mb-head"><h2 id="mb-h">' + (past ? 'Your climb is paused' : 'You finished the free road') + '</h2>' +
+      '<div class="mb-stats">' + st(totalPoints, 'XP') + st(kills, 'Bosses slain') + st(Object.keys(_winDays()).length, 'Days hunted') + '</div></div>' +
+      (mine.length ? _mbItems('You earned these. Members wear them.', mine) : _mbItems('Waiting past the gate', MB_SHOW)) +
+      '<div class="mb-plans" role="radiogroup" aria-label="Membership">' + plan('yearly', 'Yearly', yr, pm ? esc(pm) + ' a month' : 'Cancel anytime') + plan('monthly', 'Monthly', mo, 'Cancel anytime') + '</div>' +
+      '<button type="button" class="mb-go" data-mb-buy>Become a member</button>' +
+      '<button type="button" class="mb-later" data-mb-close>Keep playing at ' + esc(_mbDivision()) + '</button>' +
+      '<p class="mb-fine">Membership is ' + esc(mo) + '/month or ' + esc(yr) + '/year. Payment is charged to your Apple ID. It renews automatically unless cancelled at least 24 hours before the ' +
+        'end of the current period; manage or cancel anytime in Settings → Apple ID → Subscriptions.</p>' +
+      '<p class="mb-links"><button type="button" data-mb-restore>Restore Purchases</button><button type="button" data-mb-url="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use</button><button type="button" data-mb-url="' + esc(AWAKENED_PRIVACY_POLICY_URL) + '">Privacy Policy</button></p>';
+  }
+  function _mbOffer() {
+    const o = _mbStage('offer', _mbOfferHtml('yearly')); o._sel = 'yearly';
+    try { _refreshIapPrices(); } catch (_) {}
+    try { if (!Auth.isPaid() && typeof window.__funnelEmit === 'function') window.__funnelEmit('paywall_impression'); } catch (_) {}
+  }
+  function _mbRepaint() {   // the store's prices landed
+    const o = document.getElementById('mb-stage'); if (!o || o._kind !== 'offer') return;
+    o.querySelector('.mb-in').innerHTML = _mbOfferHtml(o._sel);
+  }
+  function _mbWelcome() {
+    try { localStorage.removeItem(MB_DUE_KEY); } catch (_) {}
+    try { closeFounder(); } catch (_) {}
+    const mine = _mbOwned(), near = totalPoints >= AwakenedEconomy.FREE_XP_CAP && !_pastFree(), open = isGateUnlocked('C');
+    const o = _mbStage('hello', '<div class="mb-crest" aria-hidden="true">C</div><h2 id="mb-h">Welcome, member</h2>' +
+      '<p class="mb-sub">' + (near ? 'XP counts again. C rank is one win away.' : 'Every rank, boss and weapon is open.') + '</p>' +
+      (mine.length ? _mbItems('You earned these. Now wear them.', mine) : _mbItems('Waiting past the gate', MB_SHOW)) +
+      '<button type="button" class="mb-go" data-mb-' + (open ? 'gate' : 'hunt') + '>' + (open ? 'Enter the C gate' : 'Continue') + '</button>');
+    try { playSfx('rank_fanfare'); } catch (_) {}
+    try { _hapticTick('SUCCESS'); } catch (_) {}
+    return o;
+  }
+  // The purchase can land a little later than Apple's "You're all set": the welcome waits for the server's yes.
+  function _mbWelcomeMaybe() {
+    try {
+      if (!localStorage.getItem(MB_DUE_KEY) || !Auth.isPaid()) return;
+      if (_stageDefer('mbwelcome', 12, _mbWelcomeMaybe, ['sheet', 'member'])) return;
+      _mbWelcome();
+    } catch (e) { _logSwallow('member:welcome', e); }
+  }
+  async function _mbClick(e) {
+    const t = e.target && e.target.closest ? e.target.closest('button') : null; if (!t) return;
+    const o = t.closest('.mb-offer,.mb-hello');
+    if (t.hasAttribute('data-mb-plan')) {
+      o._sel = t.getAttribute('data-mb-plan');
+      o.querySelectorAll('[data-mb-plan]').forEach(function (b) { b.setAttribute('aria-checked', String(b === t)); });
+      try { _hapticTick('SELECT'); } catch (_) {}
+    } else if (t.hasAttribute('data-mb-buy')) {
+      t.disabled = true;
+      try { await _premiumBuy(o._sel); } finally { t.disabled = false; }
+    } else if (t.hasAttribute('data-mb-restore')) _premiumRestore();
+    else if (t.hasAttribute('data-mb-url')) { try { window.open(t.getAttribute('data-mb-url'), '_blank'); } catch (_) {} }
+    else if (t.hasAttribute('data-mb-gate')) {
+      _mbClose();
+      try { currentDungeonRank = 'C'; questsGateExpanded = true; switchTab('quests'); renderQuestsPanel(); } catch (err) { _logSwallow('member:gate', err); }
+    } else if (t.hasAttribute('data-mb-hunt')) { _mbClose(); try { switchTab('habits'); } catch (_) {} }
+    else if (t.hasAttribute('data-mb-close')) _mbClose();
+  }
+
+  // Once, when the climb first stops: the screen that says why. After that it waits in the rank sheet, in Settings and, one day a
+  // week, in a card on Hunts.
   function _capMoment() {
     try {
       if (!_atCap() || !Auth.paidKnown() || !_founderIapReady() || localStorage.getItem(CAP_SEEN_KEY)) return;
       if (levelUpActive || levelUpQueue.length) { setTimeout(_capMoment, 1500); return; }
       if (_stageDefer('freecap', 25, _capMoment)) return;
       localStorage.setItem(CAP_SEEN_KEY, '1');
-      openFounder();
+      _capCardMark(true);
+      _mbOffer();
     } catch (e) { _logSwallow('freeCap:moment', e); }
   }
-  try { window.addEventListener('aw-membership', function () { try { _memberChanged(); } catch (e) { _logSwallow('member:changed', e); } setTimeout(_capMoment, 1500); }); } catch (_) {}
+  try { window.addEventListener('aw-membership', function () { try { _memberChanged(); } catch (e) { _logSwallow('member:changed', e); } setTimeout(_capMoment, 1500); setTimeout(_mbWelcomeMaybe, 400); }); } catch (_) {}
 
   function _trainFromWin(xp, style) {
     if (!(xp > 0)) return;
@@ -46306,6 +46440,7 @@
   }
   function _dayStreakXpPay(xp) {
     if (!_progHold) _progHold = _progressBefore();
+    if (_atCap()) _uncAdd(xp);   // W1701
     xp = _xpAdd(xp);   // W1694 — past the end of the free climb it is lost
     if (!(xp > 0)) return;
     _trainFromWin(xp, getTraining());
@@ -46556,6 +46691,7 @@
     if (!(raw > 0)) return 0;   // carried, with nothing done: no XP, and no day won
     if (!_progHold) _progHold = _progressBefore();
     // W1694 — a free hunter at the end of D I wins no XP: nothing is credited to the day either
+    if (_atCap()) _uncAdd(raw);   // W1701
     const xp = _xpAdd(_atCap() ? 0 : AwakenedEconomy.winXpCapped(kind) ? _winCredit(kind, id, raw, day) : raw);   // W1515 — the raid: every win (was once a month)
     if (!AwakenedEconomy.winXpCapped(kind) && xp > 0) _winTopAdd(day, xp);   // the Ledger's "on top"
     _winXpLogAdd(id, xp, !AwakenedEconomy.winXpCapped(kind), day);   // W1426 — the feed shows it beside the win's souls
@@ -50677,6 +50813,7 @@
     const open = live.filter(function (o) { return !_hx.kept[o.bossId] && BOSSES[o.bossId] && _hx.queue.indexOf(o.bossId) === -1; });
     let h = '';
     if (_hbHealthOff()) h += '<button type="button" class="hl-health" data-hb-health>Turn on Apple Health</button>';
+    else h += _capCardHtml();   // W1701
     // two or more ready: one Strike all, on the first head; one: "1 ready"
     let lead = open.length >= 2 ? '<button type="button" class="s5-all" data-hx-all' + (_hx.run ? ' hidden' : '') + '>Strike all · ' + open.length + '</button>' : open.length === 1 ? '<span class="s5-n">1 ready</span>' : '';
     const head = function (title) { const x = lead; lead = ''; return '<div class="s5"><b>' + title + '</b><i></i>' + x + '</div>'; };
@@ -50747,6 +50884,7 @@
       try { _hapticTick('LIGHT'); } catch (_) {}
       setTimeout(function () { board.querySelectorAll('.b5.wake').forEach(function (p) { p.classList.remove('wake'); }); }, 900);
     }
+    if (currentTab === 'habits' && !document.hidden && board.querySelector('.mb-card') && _lsObj(CAP_CARD_KEY).d !== getDeviceLocalDate()) _capCardMark(false);   // seen: this is the week's day
     try { _h5Replay(board); } catch (e) { _logSwallow('hunts:replay', e); }
     if (!_hx.rsz) {   // a new width (the phone turned, a split view): the roads are laid out again
       _hx.rsz = true;
@@ -50759,9 +50897,11 @@
     if (document.querySelector('#hunt-board [data-hx-end], #vows-header [data-hx-end]') && !_hx.tick) _hx.tick = setInterval(_hxClocks, 1000);
   }
   function _hxClick(e) {
-    const t = e.target && e.target.closest ? e.target.closest('[data-hx-strike],[data-hx-walk],[data-hx-all],[data-hl-focus],[data-hl-long],[data-hb-health]') : null;
+    const t = e.target && e.target.closest ? e.target.closest('[data-hx-strike],[data-hx-walk],[data-hx-all],[data-hl-focus],[data-hl-long],[data-hb-health],[data-mb-see],[data-mb-x]') : null;
     if (!t) return;
     if (t.hasAttribute('data-hb-health')) { try { requestHealthFromBoard(); } catch (_) {} return; }
+    if (t.hasAttribute('data-mb-see')) { _mbOffer(); return; }   // W1701
+    if (t.hasAttribute('data-mb-x')) { _capCardMark(true); _renderHuntBoard(); return; }
     if (t.hasAttribute('data-hx-walk')) { _woClaim(t.getAttribute('data-hx-walk')); return; }   // 4.0.2 — Walk on
     if (t.hasAttribute('data-hx-strike')) {
       if (t.disabled) return;
@@ -52712,7 +52852,7 @@
   // currency-correct — NEVER a hardcoded number. Populated by _refreshIapPrices()
   // only when IAP is live; empty while dormant (skin tiles fall back to 'BUY', the
   // Founder price falls back to FOUNDER_OFFER.price). Auto-follows any ASC price change.
-  let _iapPrices = {};
+  let _iapPrices = {}, _iapAmounts = {};   // W1701 — the amounts too: what a year is a month
   let _iapPricesInFlight = false;
   async function _refreshIapPrices() {
     if (_iapPricesInFlight) return;
@@ -52731,7 +52871,7 @@
       try {
         if (typeof Auth.getPremiumPrices === 'function') {
           const sp = await Auth.getPremiumPrices();
-          if (sp && sp.ok && sp.prices) subPrices = sp.prices;
+          if (sp && sp.ok && sp.prices) { subPrices = sp.prices; _iapAmounts = sp.amounts || {}; }
         }
       } catch (_) {}
       if ((r && r.ok && r.prices) || subPrices) {
@@ -52739,6 +52879,7 @@
         // repaint any open priced surface so it picks up the localized price
         try { const sh = document.getElementById('wd-sheet');      if (sh && !sh.classList.contains('hidden')) _renderWardrobe(); } catch (_) {}
         try { const fs = document.getElementById('founder-sheet'); if (fs && !fs.classList.contains('hidden') && typeof _renderFounder === 'function') _renderFounder(); } catch (_) {}
+        try { _mbRepaint(); } catch (_) {}
       }
     } catch (_) { /* prices are a nicety — never break the UI */ }
     finally { _iapPricesInFlight = false; }
@@ -60481,6 +60622,7 @@
     ['earn',     'flag', function () { return !!_earnPlaying; }],                 // W1098 — a skin or background earned
     ['earn',     'dom',  function () { return !!document.getElementById('earn-ce'); }],
     ['goalwon',  'dom',  function () { return !!document.getElementById('goal-won'); }],   // W1691
+    ['member',   'dom',  function () { return !!document.getElementById('mb-stage'); }],   // W1701
     ['reveal',   'flag', function () { return typeof _revealActive !== 'undefined' && !!_revealActive; }],
     ['reveal',   'dom',  function () { return _stageVis('reveal-overlay'); }],
     ['pday',     'flag', function () { return typeof _pdayPending !== 'undefined' && !!_pdayPending; }],
@@ -75182,7 +75324,7 @@
           '<div class="founder-tagline">You’re a member. Thank you.</div></div>' +
         '<div class="founder-owned">' + (Auth.founderSeq() > 0 ? '✓ Member for life' : '✓ Membership active') + '</div>' +
         (Auth.founderSeq() > 0 ? '' : '<div class="founder-fineprint">Manage or cancel anytime in Settings → Apple ID → Subscriptions.</div>') +
-        (_faOwner() && _founderIapReady() ? '<div class="founder-cta-wrap"><button type="button" class="founder-restore" data-premium-offer data-own>See the offer</button></div>' : '');
+        (_faOwner() && _founderIapReady() ? '<div class="founder-cta-wrap"><button type="button" class="founder-restore" data-premium-offer data-own>See the offer</button><button type="button" class="founder-restore" data-mb-look="offer" data-own>See the D I screen</button><button type="button" class="founder-restore" data-mb-look="hello" data-own>See the welcome</button></div>' : '');
       return;
     }
     const soon = ready ? '' : ' founder-cta--soon';
@@ -75244,13 +75386,13 @@
       }
     } catch (_) {}
     if (r && r.ok && r.member) {
-      try { if (typeof showHabitToast === 'function') showHabitToast('Welcome, member.'); } catch (_) {}
-      try { if (typeof playSfx === 'function') playSfx('boss_victory'); } catch (_) {}
       _renderFounder();
+      _mbWelcome();   // W1701
     } else if (r && r.ok) {
       // W652 — flow completed but the entitlement hasn't landed yet (webhook/
       // reconcile lag or an already-subscribed restore that found nothing).
       // Honest message, no fanfare — the launch-time refresh picks it up.
+      try { localStorage.setItem(MB_DUE_KEY, '1'); } catch (_) {}   // W1701 — the welcome comes with it
       try { if (typeof showHabitToast === 'function') showHabitToast('Purchase received — your membership will appear shortly.'); } catch (_) {}
       _renderFounder();
     } else if (r && r.code === 'CANCELLED') {
@@ -80746,7 +80888,7 @@
     return false;
   }
   try { window.isGateUnlocked = isGateUnlocked; } catch (_) {}
-  try { window.__mem = { equip: equipBuildItem, build: getHunterBuild, engage: engageBoss, look: _lookLocked, march: function () { return _shMarchIds(_shLoad()); }, bosses: function () { return Object.keys(BOSSES).map(function (id) { return { id: id, rank: BOSSES[id].rank, coop: !!BOSSES[id].coopOnly }; }); } }; } catch (_) {}   // QA (W1694)
+  try { window.__mem = { offer: _mbOffer, welcome: _mbWelcome, board: _renderHuntBoard, equip: equipBuildItem, build: getHunterBuild, engage: engageBoss, look: _lookLocked, march: function () { return _shMarchIds(_shLoad()); }, bosses: function () { return Object.keys(BOSSES).map(function (id) { return { id: id, rank: BOSSES[id].rank, coop: !!BOSSES[id].coopOnly }; }); } }; } catch (_) {}   // QA (W1694)
 
   // Returns true if any boss in the BOSSES roster has rank === rankId.
   // Used to determine if a locked gate should be walkable in preview
@@ -94289,12 +94431,13 @@
       if (fdSheet) fdSheet.addEventListener('click', function (e) {
         // W651 — the sheet now also sells the Premium subscription and carries
         // the Apple-required Terms/Privacy links (opened externally).
-        const t = e.target && e.target.closest ? e.target.closest('[data-premium-buy],[data-premium-restore],[data-premium-offer],[data-ext-url]') : null;
+        const t = e.target && e.target.closest ? e.target.closest('[data-premium-buy],[data-premium-restore],[data-premium-offer],[data-mb-look],[data-ext-url]') : null;
         if (!t) return;
         if (t.hasAttribute('data-ext-url')) { e.preventDefault(); try { window.open(t.getAttribute('data-ext-url'), '_blank'); } catch (_) {} return; }
         if (t.hasAttribute('data-premium-buy')) _premiumBuy(t.getAttribute('data-premium-buy'));
         else if (t.hasAttribute('data-premium-restore')) _premiumRestore();
         else if (t.hasAttribute('data-premium-offer')) _renderFounder(true);
+        else if (t.hasAttribute('data-mb-look')) { closeFounder(); if (t.getAttribute('data-mb-look') === 'offer') _mbOffer(); else _mbWelcome(); }   // W1701 — the owner's look
       });
       // W327 — App Store Restore Purchases (Apple requires it for non-
       // consumables). Wired to the EXISTING Auth.restorePurchases; gated

@@ -341,3 +341,22 @@
 ~Happy New Year, hunter. Good to see you again.|Manigong Bagong Taon, hunter. Masaya akong makita kang muli.
 ~The 8K Challenge has begun: 8,000 steps a day, every day.|Nagsimula na ang 8K Challenge: 8,000 hakbang bawat araw, araw-araw.
 ~See the challenge|Tingnan
+~Welcome, member|Welcome, member
+~XP counts again. C rank is one win away.|Bumibilang na ulit ang XP. Isang panalo na lang, C rank na.
+~Every rank, boss and weapon is open.|Bukas na ang lahat ng rank, boss, at sandata.
+~You earned these. Now wear them.|Pinaghirapan mo ito. Isuot mo na.
+~You earned these. Members wear them.|Pinaghirapan mo ito. Mga miyembro ang nakakasuot.
+~Waiting past the gate|Naghihintay sa kabila ng gate
+~Enter the C gate|Pumasok sa C gate
+~You finished the free road|Natapos mo ang libreng daan
+~Your climb is paused|Naka-pause ang pag-akyat mo
+~Days hunted|Mga araw ng hunt
+~Yearly|Taunan
+~Monthly|Buwanan
+~{0} a month|{0} kada buwan
+~Cancel anytime|Kanselahin kahit kailan
+~Become a member|Maging miyembro
+~Keep playing at {0}|Magpatuloy sa {0}
+~C is the next gate|C ang susunod na gate
+~{0} XP went uncounted this week|{0} XP ang hindi nabilang ngayong linggo
+~See|Tingnan
