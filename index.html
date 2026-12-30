@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-title" content="Awakened">
   <meta name="theme-color" content="#0a0a0a">
   <!-- W1588 — the hunter's language. First, so the page is never seen in the wrong one. -->
-  <script src="lang/lang.js?v=59"></script>
+  <script src="lang/lang.js?v=60"></script>
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="icon-192.png">
   <title data-own>Awakened</title>
@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=JetBrains+Mono:wght@400;500;700;800&family=Grenze+Gotisch:wght@400..900&family=Chakra+Petch:wght@500;600;700&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Sofia+Sans:wght@400;500;600;700;800&family=Sofia+Sans+Condensed:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=1063">
+  <link rel="stylesheet" href="styles.css?v=1064">
   <!-- Preload tab-bar icons so they render instantly on first paint
        instead of pop-in. Above the fold, always visible — eager load. -->
   <link rel="preload" as="image" href="assets/splash/hunter.webp">
@@ -852,6 +852,11 @@
                     data-filter="guild"
                     data-active="true"
                     aria-pressed="true">All</button>
+            <!-- W1692 — the owner's account only (the server checks; hidden for everyone else) -->
+            <button type="button" id="guildhall-filter-everyone"
+                    class="seg-btn guildhall-activity-filter-btn"
+                    data-filter="everyone" hidden
+                    aria-pressed="false">Everyone</button>
           </div>
         </div>
         <!-- W1319 — the kicker (YOUR OWN FEATS / N HUNTERS) and the GROUPED BY line are gone (owner 2026-11-25: "too much fluff") -->
@@ -2750,7 +2755,7 @@
   <script src="lib/megaForge.js?v=3"></script>
   <script src="lib/battleCamera.js?v=1"></script>
   <script src="lib/battle3d.js?v=1"></script>
-  <script src="app.js?v=2057"></script>
+  <script src="app.js?v=2058"></script>
 
   <!-- Schedule picker sheet -->
   <div id="sched-overlay" class="sched-overlay hidden"></div>
@@ -3464,6 +3469,12 @@
         </button>
         <div id="settings-board-body" class="settings-collapsible-body settings-collapsible-body--collapsed">
           <div id="settings-board-blocks" class="settings-board-blocks"><div class="settings-v2-fsub">No blocked hunters.</div></div>
+          <div id="settings-gate-row" class="settings-v2-frow hidden"><!-- W1692 -->
+            <span class="settings-v2-fname">Gate invites from any hunter</span>
+            <span class="settings-v2-fright">
+              <button id="settings-gate-toggle" class="settings-toggle" type="button" role="switch" aria-checked="true" aria-label="Gate invites from any hunter"></button>
+            </span>
+          </div>
           <button id="settings-board-rules" type="button" class="settings-legal-row" data-board-rules-open>
             <span class="settings-legal-label">Community rules</span>
             <span class="settings-legal-chevron" aria-hidden="true">›</span>

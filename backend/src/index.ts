@@ -189,6 +189,7 @@ import {
   handleCoopTowerGuest,
   handleCoopTowerMe,
   handleCoopTowerBoard,
+  handleCoopTowerPrefs,
   handleCoopTowerWs,
 } from './handlers/coop-tower';
 import { handlePreflight, withCors } from './lib/cors';
@@ -780,6 +781,8 @@ export default {
             response = await handleCoopTowerMe(request, env, session);
           } else if (path === '/v1/coop-tower/board' && method === 'GET') {
             response = await handleCoopTowerBoard(request, env, session);
+          } else if (path === '/v1/coop-tower/prefs' && method === 'POST') {
+            response = await handleCoopTowerPrefs(request, env, session);   // W1692 — gate invites from any hunter, on or off
           } else {
             response = jsonError(404, 'NOT_FOUND', `No route for ${method} ${path}.`);
           }

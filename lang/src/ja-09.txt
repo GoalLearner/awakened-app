@@ -516,3 +516,15 @@
 ~{0} has not hunted in four days.|{0}は4日間、狩りをしていません。
 ~We will stop calling now|もう呼びません
 ~{0} will keep watch until you return.|{0}は、あなたが戻るまで見張っています。
+~Friends in the app now|いまアプリにいるフレンド
+~Hunters in the app now|いまアプリにいるハンター
+~Other friends|ほかのフレンド
+~No one strong enough right now.|いま十分に強いハンターがいません。
+~That hunter only plays with friends.|このハンターはフレンドとだけ遊びます。
+~That hunter has left the app.|このハンターはアプリを閉じました。
+~Together you are not strong enough for this gate.|ふたり合わせても、このゲートには力が足りません。
+~They said not now. Try again later.|いまは無理のようです。あとでもう一度どうぞ。
+~Could not save. Check your connection and try again.|保存できませんでした。接続を確認して、もう一度お試しください。
+~Gate invites from any hunter|全ハンターからのゲート招待
+~Everyone|全員
+~Show older|もっと前を見る

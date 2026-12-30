@@ -43318,12 +43318,14 @@ html.v4 .sc-scene i{position:absolute;inset:0;display:none;background-size:cover
 html.v4 [data-mood=rest] .s-rest,html.v4 [data-mood=walk] .s-walk,html.v4 [data-mood=near] .s-near,html.v4 [data-mood=won] .s-won,html.v4 [data-mood=last] .s-last,html.v4 [data-mood=away] .s-away{display:block}
 html.v4 .sc-turn .sc-scene i{animation:sc-turn .7s ease-out}
 @keyframes sc-turn{from{opacity:0}}
-html.v4 .s-rest{background-image:linear-gradient(#0b11157a,#0b11157a),url(assets/forge/ob-hall.webp);background-position:50% 22%}
-html.v4 .s-walk{background-image:linear-gradient(#1b2f5a33,#1b2f5a33),url(assets/forge/land-steps.webp);background-position:12% 50%}
-html.v4 .s-near{background-image:linear-gradient(#5b32a822,#5b32a822),url(assets/forge/raid.webp);background-position:50% 40%}
-html.v4 .s-won{background-image:linear-gradient(#efbe5c1c,#efbe5c1c),url(assets/forge/ob-loot.webp);background-position:50% 3%}
-html.v4 .s-last{background-image:linear-gradient(#a3101066,#5a0808b0),url(assets/forge/gate.webp);background-position:50% 50%}
-html.v4 .s-away{background-image:linear-gradient(#1c4b7440,#1c4b7440),url(assets/forge/holiday.webp);background-position:50% 40%}
+/* W1692 — painted for this box (6:5): the light, the moon or the gate stands a quarter in from the left, behind the hunter */
+html.v4 .sc-scene i{background-position:0 50%}
+html.v4 .s-rest{background-image:linear-gradient(#0b111530,#0b111530),url(assets/forge/sc-rest.webp)}
+html.v4 .s-walk{background-image:url(assets/forge/sc-walk.webp)}
+html.v4 .s-near{background-image:url(assets/forge/sc-near.webp)}
+html.v4 .s-won{background-image:linear-gradient(90deg,#0b111500 44%,#0b1115b8 58%),url(assets/forge/sc-won.webp)}
+html.v4 .s-last{background-image:url(assets/forge/sc-last.webp)}
+html.v4 .s-away{background-image:url(assets/forge/sc-away.webp)}
 html.v4 .sc-scene::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b111500 42%,#0b1115a0 74%),linear-gradient(#0b111500 58%,#0b1115d9 88%)}
 html.v4 .sc-card.sc-card--profile .sc-hero{position:relative;z-index:1}
 html.v4 .sc-portrait-frame .sc-hunter-floor,html.v4 .sc-portrait-frame .sc-hunter-g{display:none}
@@ -43394,3 +43396,18 @@ html.v4 .ed-row .bars i{background:#26231d}
 html.v4 .ed-fight{height:54px;border:1px solid #ffe9a6;border-radius:9px;background:linear-gradient(#e3b04b,#bd8526);color:#20160a}
 html.v4 .ed-quiet{color:var(--fg-ink);font:600 16px/22px var(--fg-s)}
 html.v4 .er-sub{color:var(--fg-quiet);font:600 16px/22px var(--fg-s)}
+
+/* W1692 — gate invites from any hunter; the owner's Everyone tab */
+html.v4 .ct-tw .ct-fr .nm small,html.v4 .ct-inv-who small{display:block;font:500 15px/19px var(--fg-s);color:var(--fg-quiet)}
+html.v4 .ct-tw .ct-fr .nm small b,html.v4 .ct-inv-who small b{color:#c9a8ff;font-weight:700}
+html.v4 .ct-none{padding:4px 8px 12px;font:500 15px/20px var(--fg-s);color:var(--fg-quiet)}
+html.v4 .ct-inv-who{display:flex;justify-content:center;align-items:baseline;gap:10px;margin:8px 0 0;font:700 16px/21px var(--fg-s);color:var(--fg-ink)}
+html.v4 .ct-inv-who small{font-size:16px;line-height:21px}
+html.v4 .fa-owner .fa-head{display:block}
+html.v4 .fa-owner .guildhall-activity-filter.seg{display:grid;grid-template-columns:repeat(3,1fr);margin:10px 0 0}
+html.v4 .fa-owner .guildhall-activity-filter .seg-btn{height:44px;padding:0 4px;font-size:16px}
+html.v4 .guildhall-activity-filter .seg-btn[hidden]{display:none}
+@media (max-width:340px){html.v4 .ct-tw .ct-fr .nm small{font-size:12.5px}}
+@media (max-width:374px){html.v4 .fa-owner .guildhall-activity-filter .seg-btn{padding:0 2px;font-size:15px}}
+.fa-older{display:block;width:100%;min-height:48px;margin:4px 0 0;border:1px solid var(--fg-line,#8d7a55);border-radius:9px;background:#101820;color:#f3c765;font:700 16px/21px var(--fg-s,sans-serif)}
+.fa-older[disabled]{opacity:.5}

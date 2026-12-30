@@ -421,3 +421,15 @@
 ~{0} has not hunted in four days.|{0}, 나흘째 사냥이 없습니다.
 ~We will stop calling now|이제 그만 부를게요
 ~{0} will keep watch until you return.|{0}이(가) 돌아올 때까지 지키고 있겠습니다.
+~Friends in the app now|지금 앱에 있는 친구
+~Hunters in the app now|지금 앱에 있는 헌터
+~Other friends|다른 친구
+~No one strong enough right now.|지금은 충분히 강한 헌터가 없습니다.
+~That hunter only plays with friends.|이 헌터는 친구와만 플레이합니다.
+~That hunter has left the app.|이 헌터는 앱을 나갔습니다.
+~Together you are not strong enough for this gate.|둘이 합쳐도 이 게이트에는 힘이 부족합니다.
+~They said not now. Try again later.|지금은 어렵다고 합니다. 나중에 다시 시도하세요.
+~Could not save. Check your connection and try again.|저장하지 못했습니다. 연결을 확인하고 다시 시도하세요.
+~Gate invites from any hunter|모든 헌터의 게이트 초대
+~Everyone|모두
+~Show older|이전 활동 보기

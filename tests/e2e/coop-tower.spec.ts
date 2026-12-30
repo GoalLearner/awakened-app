@@ -1116,7 +1116,7 @@ test.describe('W1456 — the invite: who is on, the waiting screen, the friend p
     await page.evaluate(() => (window as any).__coopTower.picker(1));
     const rows = page.locator('#arena-body .ct-fr');
     await expect(rows).toHaveCount(2);                                   // galilea: not on in 30 days
-    await expect(page.locator('#arena-body .ct-grp')).toHaveText(['In the app now', 'Friends']);
+    await expect(page.locator('#arena-body .ct-grp')).toHaveText(['Friends in the app now', 'Other friends']);
     await expect(rows.nth(0).locator('.nm')).toHaveText('rendell');
     await expect(rows.nth(0).locator('.ct-on')).toHaveCount(1);
     await expect(rows.nth(1).locator('.nm')).toHaveText('julius');

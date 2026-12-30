@@ -13,11 +13,11 @@ import type { SessionPayload } from '../session-jwt';
 import {
   handleCoopTowerInvite, handleCoopTowerJoin, handleCoopTowerState, handleCoopTowerPick, handleCoopTowerLock,
   handleCoopTowerLeave, handleCoopTowerInvites, handleCoopTowerMe, handleCoopTowerBoard, coopCombatant,
-  handleCoopTowerGuest, ONLINE_MS, RECENT_DAYS,
+  handleCoopTowerGuest, handleCoopTowerPrefs, gatePairMin, ONLINE_MS, RECENT_DAYS,
 } from '../handlers/coop-tower';
 import { CoopRoom, type CoopRoomState } from './coop-room';
 import { persistWin, coopTowerReward, rollGateLoot, coopGateOwned, GATE_LOOT } from './coop-tower-db';
-import { coopStart, coopAutoMove, coopResolveRound, coopSanitize } from './coop-core.js';
+import { coopStart, coopAutoMove, coopResolveRound, coopSanitize, coopPower } from './coop-core.js';
 
 let db: Database.Database;
 const ok = { limit: async () => ({ success: true }) };
@@ -95,11 +95,13 @@ const count = (sql: string, ...a: unknown[]) => (db.prepare(sql).get(...(a as ne
 
 beforeEach(() => {
   db = new Database(':memory:');
-  db.exec(`CREATE TABLE users (id TEXT PRIMARY KEY, alias TEXT, token_version INTEGER NOT NULL DEFAULT 0);
+  db.exec(`CREATE TABLE users (id TEXT PRIMARY KEY, alias TEXT, apple_sub TEXT, token_version INTEGER NOT NULL DEFAULT 0);
     CREATE TABLE friends (id TEXT PRIMARY KEY, requester_user_id TEXT, recipient_user_id TEXT, status TEXT);
     CREATE TABLE board_blocks (blocker_id TEXT, blocked_id TEXT, created_at INTEGER, PRIMARY KEY (blocker_id, blocked_id));`);
   db.exec(readFileSync(new URL('../../migrations/0087_coop_tower.sql', import.meta.url), 'utf8'));
   db.exec(readFileSync(new URL('../../migrations/0088_coop_gates_presence.sql', import.meta.url), 'utf8'));
+  db.exec(readFileSync(new URL('../../migrations/0094_gate_invites_off.sql', import.meta.url), 'utf8'));
+  db.exec('CREATE TABLE public_profile_summary (user_id TEXT PRIMARY KEY, rank_tier TEXT, power INTEGER, combatant_json TEXT)');
   db.exec('CREATE TABLE app_opens (user_id TEXT NOT NULL, date_utc TEXT NOT NULL, opened_at INTEGER, build TEXT, PRIMARY KEY (user_id, date_utc))');
   for (const s of [host, guest, other, stranger]) db.prepare('INSERT INTO users (id, alias) VALUES (?, ?)').run(s.userId, s.alias);
   for (const s of [host, guest, other, stranger]) db.prepare('INSERT INTO coop_tower_seen (user_id, seen_at) VALUES (?, 1)').run(s.userId);   // their apps have Co-op Gates
@@ -111,8 +113,8 @@ beforeEach(() => {
 afterEach(() => { vi.useRealTimers(); });
 
 describe('invite gates', () => {
-  it('an accepted friend only (a pending request or a stranger is refused)', async () => {
-    expect(await invite(host, 'zed')).toMatchObject({ status: 403, error: 'NOT_FRIENDS', ok: false, code: 'NOT_FRIENDS' });
+  it('a hunter who is no friend and not in the app now is refused (a pending request is no friendship)', async () => {
+    expect(await invite(host, 'zed')).toMatchObject({ status: 409, error: 'OFFLINE', ok: false, code: 'OFFLINE' });
     expect(await invite(host, 'nobody')).toMatchObject({ status: 404, error: 'NOT_FOUND' });
     expect(await invite(host, 'ric')).toMatchObject({ status: 400, error: 'SELF' });
     const r = await invite(host, 'jul');
@@ -298,10 +300,99 @@ describe('W1456 the waiting host sees how far the friend has got; why an invite 
   });
 });
 
+// W1692 (owner 2026-12-29): "strangers can play with other strangers as long as both powers add up to be capable to defeat the
+// co-op gate ... an E-Rank trying to invite an S-Rank shouldn't be a thing"
+describe('W1692 hunters who are not friends', () => {
+  const E_BUILD = { name: 'New', weaponId: 'unarmed', weaponName: 'Bare Fists', stats: { STR: 6, VIT: 6, INT: 4, FOCUS: 4, WILL: 3, WLT: 1 } };
+  const build = (uid: string, b: unknown, tier = 'S') => db.prepare('INSERT OR REPLACE INTO public_profile_summary (user_id, rank_tier, power, combatant_json) VALUES (?, ?, ?, ?)').run(uid, tier, Math.round(coopPower(b) * 10), JSON.stringify(b));
+  const on = (uid: string, ago = 0) => db.prepare('UPDATE coop_tower_seen SET online_at = ? WHERE user_id = ?').run(Date.now() - ago, uid);
+  const me = async (s: SessionPayload) => J(await handleCoopTowerMe(get('/x'), E, s));
+  const prefs = async (s: SessionPayload, body: unknown) => J(await handleCoopTowerPrefs(post('/v1/coop-tower/prefs', body), E, s));
+  beforeEach(() => { build('ric', BUILD); build('zed', BUILD2, 'A'); build('jul', BUILD2, 'B'); on('zed'); });
+
+  it('strong enough together, in the app now: listed by alias (no id), invited, joined', async () => {
+    const m = await me(host);
+    expect(m.hunters).toEqual([{ alias: 'Zed', tier: 'A', power: Math.round(coopPower(BUILD2) * 10) }]);
+    expect(JSON.stringify(m.hunters)).not.toContain('zed');
+    expect(m.myPower).toBe(Math.round(coopPower(BUILD) * 10));
+    expect(m.friendPower).toEqual({ jul: Math.round(coopPower(BUILD2) * 10) });   // friends' power, never a stranger's id
+    expect(m.floors[0].pairMin).toBe(gatePairMin(1));
+    const r = await invite(host, 'Zed');
+    expect(r).toMatchObject({ status: 200, ok: true, pushed: true });
+    const inv = (await J(await handleCoopTowerInvites(get('/x'), E, stranger))).invites[0];
+    expect(inv).toMatchObject({ code: r.code, fromAlias: 'Richie', stranger: true, fromTier: 'S', fromPower: Math.round(coopPower(BUILD) * 10) });
+    expect(await join(stranger, r.code)).toMatchObject({ status: 200, ok: true });
+  });
+  it('a friend\'s invite says nothing about strangers', async () => {
+    await invite(host, 'jul');
+    expect((await J(await handleCoopTowerInvites(get('/x'), E, guest))).invites[0].stranger).toBeUndefined();
+  });
+  it('too weak together: not listed, refused, both ways round; the sent build counts, not a claim', async () => {
+    build('ric', E_BUILD, 'E');
+    expect((await me(host)).hunters).toEqual([]);
+    expect(await invite(host, 'zed', 1, E_BUILD)).toMatchObject({ status: 403, code: 'TOO_WEAK' });
+    build('ric', BUILD); build('zed', E_BUILD, 'E');
+    expect((await me(host)).hunters).toEqual([]);
+    expect(await invite(host, 'zed')).toMatchObject({ status: 403, code: 'TOO_WEAK' });
+    expect(await invite(host, 'jul', 1, E_BUILD)).toMatchObject({ status: 200 });   // friends are never held to it
+  });
+  it('gone from the app: not listed; refused once the picker is old', async () => {
+    on('zed', ONLINE_MS + 1000);
+    expect((await me(host)).hunters).toEqual([]);
+    on('zed', 6 * 60_000);
+    expect(await invite(host, 'zed')).toMatchObject({ status: 409, code: 'OFFLINE' });
+  });
+  it('a block either way hides and refuses', async () => {
+    db.prepare("INSERT INTO board_blocks VALUES ('zed', 'ric', 1)").run();
+    expect((await me(host)).hunters).toEqual([]);
+    expect(await invite(host, 'zed')).toMatchObject({ status: 403, code: 'BLOCKED' });
+    expect((await me(stranger)).hunters).toEqual([]);
+  });
+  it('the switch: off hides them and refuses; friends still may; on again brings them back', async () => {
+    expect((await me(stranger)).invitesOn).toBe(true);
+    expect(await prefs(stranger, { invites: 'no' })).toMatchObject({ status: 400 });
+    expect(await prefs(stranger, { invites: false })).toMatchObject({ ok: true, invitesOn: false });
+    expect((await me(stranger)).invitesOn).toBe(false);
+    expect((await me(host)).hunters).toEqual([]);
+    expect(await invite(host, 'zed')).toMatchObject({ status: 403, code: 'NOT_FRIENDS' });
+    await prefs(guest, { invites: false });
+    expect(await invite(host, 'jul')).toMatchObject({ status: 200 });
+    await prefs(stranger, { invites: true });
+    expect((await me(host)).hunters.length).toBe(1);
+  });
+  it('Not now rests that host for half an hour; one push from strangers in ten minutes', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(1_800_000_000_000); on('zed');
+    const a = await invite(host, 'zed');
+    expect(a.pushed).toBe(true);
+    await leave(stranger, a.code);
+    expect(await invite(host, 'zed')).toMatchObject({ status: 409, code: 'DECLINED' });
+    build('ann', BUILD); db.prepare("INSERT INTO users (id, alias) VALUES ('ann', 'Ann')").run();
+    expect(await invite(S('ann', 'Ann'), 'zed')).toMatchObject({ status: 200, pushed: false });
+    vi.setSystemTime(1_800_000_000_000 + 31 * 60_000); on('zed');
+    expect(await invite(host, 'zed')).toMatchObject({ status: 200 });
+  });
+  it('a test account is never offered; a hunter in a fight is not either', async () => {
+    db.prepare("UPDATE users SET apple_sub = 'sim_test_9' WHERE id = 'zed'").run();
+    expect((await me(host)).hunters).toEqual([]);
+    db.prepare("UPDATE users SET apple_sub = 'x' WHERE id = 'zed'").run();
+    db.prepare("INSERT INTO coop_tower_invites (code, host_id, guest_id, floor, status, created_at, updated_at) VALUES ('AAAAAA', 'zed', 'ren', 1, 'active', ?, ?)").run(Date.now(), Date.now());
+    expect((await me(host)).hunters).toEqual([]);
+    expect(await invite(host, 'zed')).toMatchObject({ status: 409, code: 'BUSY' });
+  });
+  it('before the migration: friends only, as it was', async () => {
+    db.exec('ALTER TABLE coop_tower_seen DROP COLUMN invites_off');
+    const m = await me(host);
+    expect(m.ok).toBe(true); expect(m.hunters).toBeUndefined(); expect(m.invitesOn).toBeUndefined();
+    expect(await invite(host, 'zed')).toMatchObject({ status: 403, code: 'NOT_FRIENDS' });
+    expect(await invite(host, 'jul')).toMatchObject({ status: 200 });
+  });
+});
+
 describe('join: only the invited friend', () => {
   it('a non-friend, a friend who was not invited, the host, an unknown code', async () => {
     const a = await invite(host, 'jul');
-    expect(await join(stranger, a.code)).toMatchObject({ status: 403, error: 'NOT_FRIENDS' });
+    expect(await join(stranger, a.code)).toMatchObject({ status: 403, error: 'ROOM_FULL' });   // W1692 — the invite is the permission, and it is not theirs
     expect(await join(other, a.code)).toMatchObject({ status: 403, error: 'ROOM_FULL' });
     expect(await join(host, a.code)).toMatchObject({ status: 409, error: 'ALREADY_IN_ROOM' });
     expect(await join(guest, 'ZZZZZZ')).toMatchObject({ status: 404, error: 'NO_ROOM' });

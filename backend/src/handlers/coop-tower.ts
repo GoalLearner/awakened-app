@@ -11,7 +11,7 @@ import { jsonError, jsonOk, readJsonObject } from '../lib/responses';
 import { notifyUser } from '../lib/apns';
 import { areAcceptedFriends } from './coop-boss';
 import { blockedBetween } from './board';
-import { COOP_FLOORS, coopSanitize } from '../coop/coop-core.js';
+import { COOP_FLOORS, coopPower, coopSanitize } from '../coop/coop-core.js';
 import { COOP_LOBBY_MS } from '../coop/coop-room';
 import { coopBestFloors, coopBond, coopGateOwned, GATE_LOOT } from '../coop/coop-tower-db';
 
@@ -84,6 +84,28 @@ export function coopCombatant(raw: unknown): ReturnType<typeof coopSanitize> | n
   return c;
 }
 
+// W1692 (owner 2026-12-29: "whoever is online and CAPABLE at full total power ... strangers can play with other strangers as
+// long as both powers add up to be capable to defeat the co-op gate") — a hunter who is no friend may be invited when they are
+// in the app now and the two builds together reach the gate's PAIR_MIN (the app's displayed power). Friends are never held to it.
+// Gate 1, real builds, 40 fights a pair with the standard bag: 19,000+ 90-100%, 15,000-17,000 about 20-80%, 14,000 13%,
+// under 10,000 none. An E or D hunter beside the strongest S+ stays under it.
+const PAIR_MIN = [15_000];
+export function gatePairMin(floor: number): number { return PAIR_MIN[floor - 1] ?? PAIR_MIN[PAIR_MIN.length - 1]; }
+const HUNTER_GRACE_MS = 5 * 60_000;                // the picker may be a few minutes old when the invite is sent
+const DECLINED_REST_MS = 30 * 60_000;              // a hunter who said Not now is left alone by the same host this long
+const HUNTERS_MAX = 20;
+/** Displayed power of a stored or sent build; 0 when there is none. */
+function shownPower(raw: unknown): number {
+  let o = raw;
+  if (typeof raw === 'string') { try { o = JSON.parse(raw); } catch { return 0; } }
+  if (!o || typeof o !== 'object' || Array.isArray(o)) return 0;
+  try { return Math.round(coopPower(o) * DISPLAY_POWER); } catch { return 0; }
+}
+async function storedPower(env: Env, userId: string): Promise<number> {
+  const r = await env.DB.prepare('SELECT combatant_json FROM public_profile_summary WHERE user_id = ? LIMIT 1').bind(userId).first<{ combatant_json: string | null }>();
+  return r ? shownPower(r.combatant_json) : 0;
+}
+
 /** A friend named by user id (what the app's picker sends); an alias is accepted as a fallback. */
 async function findHunter(env: Env, ref: string): Promise<{ id: string; alias: string } | null> {
   if (!ref) return null;
@@ -103,7 +125,7 @@ export async function handleCoopTowerInvite(request: Request, env: Env, session:
   const friend = await findHunter(env, ref);
   if (!friend) return fail(404, 'NOT_FOUND', 'No hunter with that name.');
   if (friend.id === session.userId) return fail(400, 'SELF', 'Pick a friend.');
-  if (!(await areAcceptedFriends(env, session.userId, friend.id))) return fail(403, 'NOT_FRIENDS', 'You can only climb with a friend.');
+  const areFriends = await areAcceptedFriends(env, session.userId, friend.id);
   if (await blockedBetween(env, session.userId, friend.id)) return fail(403, 'BLOCKED', 'That hunter is not available.');
   await markSeen(env, session.userId);
   // an older build has no Co-op Gates: no invite (and no push) it could not open
@@ -118,6 +140,19 @@ export async function handleCoopTowerInvite(request: Request, env: Env, session:
   if (!combatant) return fail(400, 'BAD_COMBATANT', 'Your build did not arrive.');
 
   const now = Date.now();
+  if (!areFriends) {   // W1692
+    let on: { online_at: number | null; invites_off: number } | null = null;
+    try {
+      on = await env.DB.prepare('SELECT online_at, invites_off FROM coop_tower_seen WHERE user_id = ?').bind(friend.id).first<{ online_at: number | null; invites_off: number }>();
+    } catch { /* migration 0094 not applied: friends only */ }
+    if (!on || Number(on.invites_off)) return fail(403, 'NOT_FRIENDS', 'That hunter only plays with friends.');
+    if (!(Number(on.online_at) > now - HUNTER_GRACE_MS)) return fail(409, 'OFFLINE', 'That hunter has left the app.');
+    if (shownPower(combatant) + (await storedPower(env, friend.id)) < gatePairMin(floor)) return fail(403, 'TOO_WEAK', 'Together you are not strong enough for this gate.');
+    const no = await env.DB.prepare(
+      "SELECT 1 FROM coop_tower_invites WHERE host_id = ? AND guest_id = ? AND close_reason = 'declined' AND updated_at > ? LIMIT 1",
+    ).bind(session.userId, friend.id, now - DECLINED_REST_MS).first();
+    if (no) return fail(409, 'DECLINED', 'They said not now. Try again later.');
+  }
   // one open invite per host: an expired lobby's row is closed first (the room closes its own row; this is the backstop)
   await env.DB.prepare("UPDATE coop_tower_invites SET status = 'closed', updated_at = ? WHERE host_id = ? AND status = 'open' AND created_at < ?")
     .bind(now, session.userId, now - COOP_LOBBY_MS).run();
@@ -146,9 +181,13 @@ export async function handleCoopTowerInvite(request: Request, env: Env, session:
     return fail(503, 'COOP_UNAVAILABLE', 'Could not open the gate. Try again.');
   }
   // the push: at most one per pair (either direction) per 10 minutes; a second invite inside that still shows in-app
+  // (W1692: a hunter who is no friend hears at most one push from all such hosts together in that time)
   let recent = false;
   try {
-    recent = !!(await env.DB.prepare(
+    recent = !areFriends && !!(await env.DB.prepare(
+      `SELECT 1 FROM coop_tower_invites i WHERE i.guest_id = ? AND i.pushed_at > ?
+          AND NOT EXISTS (SELECT 1 FROM friends f WHERE f.status = 'accepted' AND ((f.requester_user_id = ? AND f.recipient_user_id = i.host_id) OR (f.recipient_user_id = ? AND f.requester_user_id = i.host_id))) LIMIT 1`,
+    ).bind(friend.id, now - COOP_PUSH_GAP_MS, friend.id, friend.id).first()) || !!(await env.DB.prepare(
       `SELECT 1 FROM coop_tower_invites
         WHERE ((host_id = ? AND guest_id = ?) OR (host_id = ? AND guest_id = ?)) AND pushed_at > ? LIMIT 1`,
     ).bind(session.userId, friend.id, friend.id, session.userId, now - COOP_PUSH_GAP_MS).first());
@@ -168,8 +207,8 @@ export async function handleCoopTowerInvite(request: Request, env: Env, session:
 }
 
 // POST /v1/coop-tower/join { code, combatant } -> { ok, code, view }   (only the invited friend)
-// Codes (the app's): NO_ROOM (no such invite), ALREADY_IN_ROOM (your own invite), NOT_FRIENDS (not a friend of the
-// host), BLOCKED, ROOM_FULL (a friend of the host, but the invite is someone else's), EXPIRED (the room ended).
+// Codes (the app's): NO_ROOM (no such invite), ALREADY_IN_ROOM (your own invite), BLOCKED, ROOM_FULL (the invite is
+// someone else's), EXPIRED (the room ended).
 export async function handleCoopTowerJoin(request: Request, env: Env, session: SessionPayload): Promise<Response> {
   const rl = await env.RL_PVP_WRITE.limit({ key: 'ct:' + session.userId });
   if (!rl.success) return fail(429, 'RATE_LIMITED', 'Slow down.');
@@ -179,8 +218,8 @@ export async function handleCoopTowerJoin(request: Request, env: Env, session: S
   const inv = await env.DB.prepare('SELECT host_id, guest_id, status FROM coop_tower_invites WHERE code = ?').bind(code).first<{ host_id: string; guest_id: string; status: string }>();
   if (!inv) return fail(404, 'NO_ROOM', 'That invite has ended.');
   if (inv.host_id === session.userId) return fail(409, 'ALREADY_IN_ROOM', 'That is your own invite.');
-  // the friendship and the blocks are checked again (either may have changed since the invite), then the seat
-  if (!(await areAcceptedFriends(env, session.userId, inv.host_id))) return fail(403, 'NOT_FRIENDS', 'You can only climb with a friend.');
+  // the blocks are checked again (one may have come since the invite), then the seat. W1692 — the invite itself is the
+  // permission now: the host's friendship, or their strength together, was checked when it was sent.
   if (await blockedBetween(env, session.userId, inv.host_id)) return fail(403, 'BLOCKED', 'That hunter is not available.');
   if (inv.guest_id !== session.userId) return fail(403, 'ROOM_FULL', 'That invite is for someone else.');
   const combatant = coopCombatant(body.combatant);
@@ -214,15 +253,18 @@ export async function handleCoopTowerInvites(_request: Request, env: Env, sessio
   await touchPresence(env, session.userId);   // W1456
   const since = Date.now() - COOP_LOBBY_MS;
   const rows = await env.DB.prepare(
-    `SELECT i.code, i.floor, i.created_at, u.alias AS from_alias
-       FROM coop_tower_invites i LEFT JOIN users u ON u.id = i.host_id
+    `SELECT i.code, i.floor, i.created_at, i.host_id, u.alias AS from_alias, p.rank_tier AS from_tier, p.combatant_json AS from_build,
+            EXISTS (SELECT 1 FROM friends f WHERE f.status = 'accepted' AND ((f.requester_user_id = i.host_id AND f.recipient_user_id = i.guest_id) OR (f.requester_user_id = i.guest_id AND f.recipient_user_id = i.host_id))) AS friends
+       FROM coop_tower_invites i LEFT JOIN users u ON u.id = i.host_id LEFT JOIN public_profile_summary p ON p.user_id = i.host_id
       WHERE i.guest_id = ? AND i.status = 'open' AND i.created_at > ?
         AND NOT EXISTS (SELECT 1 FROM board_blocks b WHERE (b.blocker_id = i.guest_id AND b.blocked_id = i.host_id) OR (b.blocker_id = i.host_id AND b.blocked_id = i.guest_id))
       ORDER BY i.created_at DESC LIMIT 10`,
-  ).bind(session.userId, since).all<{ code: string; floor: number; created_at: number; from_alias: string | null }>();
+  ).bind(session.userId, since).all<{ code: string; floor: number; created_at: number; from_alias: string | null; from_tier: string | null; from_build: string | null; friends: number }>();
   const invites = (rows.results || []).map((r) => {
     const alias = String(r.from_alias || 'A friend');
-    return { code: r.code, floor: Number(r.floor), fromAlias: alias, from: { alias }, createdAt: Number(r.created_at) };
+    // W1692 — a hunter you do not know says how strong they are
+    const who = Number(r.friends) ? {} : { stranger: true, fromTier: r.from_tier || null, fromPower: shownPower(r.from_build) };
+    return { code: r.code, floor: Number(r.floor), fromAlias: alias, from: { alias }, createdAt: Number(r.created_at), ...who };
   });
   const mineRow = await env.DB.prepare(
     `SELECT i.code, i.floor, i.created_at, u.alias AS to_alias FROM coop_tower_invites i LEFT JOIN users u ON u.id = i.guest_id
@@ -313,6 +355,35 @@ export async function handleCoopTowerMe(_request: Request, env: Env, session: Se
     ).bind(uid, uid, uid, cutDay, now - RECENT_DAYS * 86_400_000).all<{ uid: string }>();
     recent = (rc.results || []).map((r) => String(r.uid));
   } catch { /* leave everyone in */ }
+  // W1692 — the other hunters: in the app now, not a friend, no block either way, not in a fight, their switch on, and strong
+  // enough together with you. Named by alias (never an id). Also your friends' power, for the pair's total beside each name.
+  let hunters: Array<{ alias: string; tier: string | null; power: number }> | undefined;
+  let friendPower: Record<string, number> | undefined;
+  let myPower = 0;
+  let invitesOn: boolean | undefined;
+  try {
+    const mySwitch = await env.DB.prepare('SELECT invites_off FROM coop_tower_seen WHERE user_id = ?').bind(uid).first<{ invites_off: number }>();
+    invitesOn = !Number(mySwitch?.invites_off ?? 0);
+    myPower = await storedPower(env, uid);
+    const rows = await env.DB.prepare(
+      `SELECT u.alias, p.rank_tier, p.combatant_json
+         FROM coop_tower_seen s JOIN users u ON u.id = s.user_id JOIN public_profile_summary p ON p.user_id = s.user_id
+        WHERE s.online_at > ? AND s.user_id <> ? AND s.invites_off = 0 AND p.combatant_json IS NOT NULL
+          AND COALESCE(u.apple_sub, '') NOT LIKE 'sim_test_%'
+          AND NOT EXISTS (SELECT 1 FROM friends f WHERE f.status = 'accepted' AND ((f.requester_user_id = ? AND f.recipient_user_id = s.user_id) OR (f.recipient_user_id = ? AND f.requester_user_id = s.user_id)))
+          AND NOT EXISTS (SELECT 1 FROM board_blocks b WHERE (b.blocker_id = ? AND b.blocked_id = s.user_id) OR (b.blocker_id = s.user_id AND b.blocked_id = ?))
+          AND NOT EXISTS (SELECT 1 FROM coop_tower_invites i WHERE (i.host_id = s.user_id OR i.guest_id = s.user_id) AND i.status = 'active' AND i.updated_at > ?)
+        ORDER BY COALESCE(p.power, 0) DESC LIMIT 100`,
+    ).bind(now - ONLINE_MS, uid, uid, uid, uid, uid, now - BUSY_FRESH_MS).all<{ alias: string | null; rank_tier: string | null; combatant_json: string }>();
+    hunters = (rows.results || [])
+      .map((r) => ({ alias: String(r.alias || ''), tier: r.rank_tier || null, power: shownPower(r.combatant_json) }))
+      .filter((h) => h.alias && h.power > 0 && myPower + h.power >= gatePairMin(1))
+      .sort((a, b) => b.power - a.power).slice(0, HUNTERS_MAX);
+    const fp = await env.DB.prepare(`SELECT x.uid, p.combatant_json FROM (${friendIds}) x JOIN public_profile_summary p ON p.user_id = x.uid WHERE p.combatant_json IS NOT NULL`)
+      .bind(uid, uid, uid).all<{ uid: string; combatant_json: string }>();
+    friendPower = {};
+    for (const r of fp.results || []) { const n = shownPower(r.combatant_json); if (n > 0) friendPower[String(r.uid)] = n; }
+  } catch { /* migration 0094 not applied: friends only, as before */ }
   return jsonOk({
     ok: true,
     bestFloor: Number(prog?.best_floor ?? 0) || 0,
@@ -320,14 +391,30 @@ export async function handleCoopTowerMe(_request: Request, env: Env, session: Se
     bonds: (bondRows.results || []).map((r) => ({ alias: String(r.alias || 'Hunter'), level: Number(r.clears) || 0, bestFloor: Number(r.best_floor) || 0, bestRounds: r.best_rounds == null ? null : Number(r.best_rounds) })),
     cleared: (cleared.results || []).map((r) => Number(r.floor)),
     // recPower in the app's displayed POWER units (raw x10, as the Ascent header); recPowerRaw = the engine's number
-    floors: COOP_FLOORS.map((f) => ({ floor: f.floor, name: f.name, twist: f.twist, tagline: f.tagline, recPower: Math.round(f.recPower * DISPLAY_POWER), recPowerRaw: f.recPower, boss: !!f.boss })),
+    floors: COOP_FLOORS.map((f) => ({ floor: f.floor, name: f.name, twist: f.twist, tagline: f.tagline, recPower: Math.round(f.recPower * DISPLAY_POWER), recPowerRaw: f.recPower, pairMin: gatePairMin(f.floor), boss: !!f.boss })),
     active: act ? { code: act.code, floor: Number(act.floor), partner: String((act.host_id === uid ? act.guest_alias : act.host_alias) || '') } : null,
     ready: (readyRows.results || []).map((r) => String(r.uid)),
     ...(online ? { online } : {}),
     ...(recent ? { recent } : {}),
+    ...(hunters ? { hunters } : {}),
+    ...(friendPower ? { friendPower, myPower } : {}),
+    ...(invitesOn === undefined ? {} : { invitesOn }),
     owned: await coopGateOwned(env, uid),
     loot: GATE_LOOT[1],
   });
+}
+
+// POST /v1/coop-tower/prefs { invites: boolean } -> { ok, invitesOn }   W1692 — may hunters who are not friends invite you
+export async function handleCoopTowerPrefs(request: Request, env: Env, session: SessionPayload): Promise<Response> {
+  const rl = await env.RL_PVP_WRITE.limit({ key: 'ctp:' + session.userId });
+  if (!rl.success) return fail(429, 'RATE_LIMITED', 'Slow down.');
+  const body: any = (await readJsonObject(request)) ?? {};
+  if (typeof body.invites !== 'boolean') return fail(400, 'BAD_PREF', 'invites must be true or false');
+  await env.DB.prepare(
+    `INSERT INTO coop_tower_seen (user_id, seen_at, invites_off) VALUES (?, ?, ?)
+       ON CONFLICT(user_id) DO UPDATE SET invites_off = excluded.invites_off`,
+  ).bind(session.userId, Date.now(), body.invites ? 0 : 1).run();
+  return jsonOk({ ok: true, invitesOn: body.invites });
 }
 
 // GET /v1/coop-tower/board?limit=50 -> { ok, pairs: [{ rank, aliases: [a, b], bestFloor, rounds, me }] }  (aliases only)

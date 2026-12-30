@@ -546,3 +546,15 @@
 ~{0} has not hunted in four days.|{0} hat seit vier Tagen nicht gejagt.
 ~We will stop calling now|Wir rufen dich jetzt nicht mehr
 ~{0} will keep watch until you return.|{0} hält Wache, bis du zurückkommst.
+~Friends in the app now|Freunde gerade in der App
+~Hunters in the app now|Jäger gerade in der App
+~Other friends|Andere Freunde
+~No one strong enough right now.|Gerade ist niemand stark genug.
+~That hunter only plays with friends.|Dieser Jäger spielt nur mit Freunden.
+~That hunter has left the app.|Dieser Jäger hat die App verlassen.
+~Together you are not strong enough for this gate.|Zusammen seid ihr nicht stark genug für dieses Tor.
+~They said not now. Try again later.|Gerade nicht, war die Antwort. Versuch es später noch einmal.
+~Could not save. Check your connection and try again.|Nicht gespeichert. Prüf deine Verbindung und versuch es noch einmal.
+~Gate invites from any hunter|Tor-Einladungen von allen Jägern
+~Everyone|Alle
+~Show older|Ältere zeigen

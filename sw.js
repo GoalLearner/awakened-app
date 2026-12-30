@@ -1,6 +1,6 @@
 // ─────────────────────────────────────────────────────────────
 // INCREMENT THIS VERSION NUMBER WITH EVERY NETLIFY DEPLOYMENT
-const CACHE_VERSION = 'v7.260';
+const CACHE_VERSION = 'v7.261';
 // ─────────────────────────────────────────────────────────────
 
 const CACHE_NAME = 'awakened-cache-' + CACHE_VERSION;
@@ -249,6 +249,12 @@ const PRECACHE_ASSETS = [
   '/assets/forge/gem-g.webp',
   '/assets/forge/gem-r.webp',
   '/assets/forge/holiday.webp',
+  '/assets/forge/sc-rest.webp',
+  '/assets/forge/sc-walk.webp',
+  '/assets/forge/sc-near.webp',
+  '/assets/forge/sc-won.webp',
+  '/assets/forge/sc-last.webp',
+  '/assets/forge/sc-away.webp',
   '/assets/forge/land-flights.webp',
   '/assets/forge/land-kcal.webp',
   '/assets/forge/land-sleep.webp',

@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.14';   // 4.0.13 (build 834) went to review 2026-12-29
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.14-w1691';   // 4.0.11
+  const APP_BUILD_TAG = '4.0.14-w1692';   // 4.0.11
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -12894,7 +12894,7 @@
   let _guildActivityFilter = 'guild';
 
   function setGuildActivityFilter(mode) {
-    const next = (mode === 'hunter') ? 'hunter' : 'guild';
+    const next = mode === 'hunter' ? 'hunter' : mode === 'everyone' && _faOwner() ? 'everyone' : 'guild';
     if (_guildActivityFilter === next) return;
     _guildActivityFilter = next;
     // v3 Phase 1z.182 — reset the expanded date group so switching
@@ -12912,16 +12912,11 @@
     // (e.g. from tests). Active button carries data-active="true" +
     // aria-pressed="true"; CSS keys off the data attr.
     try {
-      const hunterBtn = document.getElementById('guildhall-filter-hunter');
-      const guildBtn  = document.getElementById('guildhall-filter-guild');
-      if (hunterBtn) {
-        if (next === 'hunter') { hunterBtn.setAttribute('data-active', 'true');  hunterBtn.setAttribute('aria-pressed', 'true'); }
-        else                   { hunterBtn.removeAttribute('data-active');       hunterBtn.setAttribute('aria-pressed', 'false'); }
-      }
-      if (guildBtn) {
-        if (next === 'guild')  { guildBtn.setAttribute('data-active', 'true');   guildBtn.setAttribute('aria-pressed', 'true'); }
-        else                   { guildBtn.removeAttribute('data-active');        guildBtn.setAttribute('aria-pressed', 'false'); }
-      }
+      document.querySelectorAll('.guildhall-activity-filter [data-filter]').forEach(function (b) {
+        const on = b.getAttribute('data-filter') === next;
+        if (on) b.setAttribute('data-active', 'true'); else b.removeAttribute('data-active');
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
     } catch (_) {}
     try { const seg = document.querySelector('.guildhall-activity-filter'); if (seg) seg.setAttribute('data-mode', next); } catch (_) {}   // W922 — the shared switch keys its thumb off data-mode
     try { renderGuildActivity(); } catch (_) {}
@@ -13682,6 +13677,7 @@
   function _faInitial(alias) { return (String(alias || '?').trim().charAt(0) || '?').toUpperCase(); }
   function _faColor(rankLabel) { return _boardColor(_boardTier(rankLabel)); }
   function _faLikeHtml(ev) {
+    if (_guildActivityFilter === 'everyone') return '';   // W1692 — looking only: a like would tell a stranger
     const n = Number(ev.likes) || 0; const on = !!ev.liked;
     const likers = Array.isArray(ev.likers) ? ev.likers : [];
     // W921 — a count, not a pile of initials (owner: "just the number 2 would be sufficient").
@@ -13862,8 +13858,8 @@
     return drop.size ? events.filter(function (ev) { return !drop.has(ev); }) : events;
   }
   try { window.__faTopBuckets = _faTopBuckets; } catch (_) {}   // QA
-  function _faGroupedHtml(events) {
-    events = _faTopBuckets(events);
+  function _faGroupedHtml(events, bucket) {   // bucket: how a time names its day (W1692: Everyone names each one)
+    events = _faTopBuckets(events); bucket = bucket || _faDayBucket;
     const days = {};
     const addTo = function (day, ev, ts) {
       const alias = String(ev.alias || 'a hunter'); const hk = alias.toLowerCase();
@@ -13871,7 +13867,7 @@
       h.evs.push(ev); if (ts > h.latest) h.latest = ts;
     };
     events.forEach(function (ev) {
-      const ts = _faTs(ev); const b = _faDayBucket(ts);
+      const ts = _faTs(ev); const b = bucket(ts);
       let day = days[b.key]; if (!day) day = days[b.key] = { key: b.key, label: b.label, order: b.order, hunters: {}, shadows: [], mythics: [], people: {}, n: 0 };
       day.n++; day.people[String(ev.alias || 'a hunter').toLowerCase()] = 1;
       if (ev.eventType === 'mythic_drop' || ev.eventType === 'raid_won') { day.mythics.push(ev); return; }   // W1229 — every mythic is its own row · W1241 every raid win too
@@ -13902,7 +13898,7 @@
       }).join('');
       return '<div class="fa-day' + (open ? ' fa-day--open' : '') + '">' +
         '<button type="button" class="fa-dh" data-fa-day="' + esc(day.key) + '" aria-expanded="' + (open ? 'true' : 'false') + '">' +
-          '<h3 class="fa-dh-h' + (day.order ? ' fa-dh-h--dim' : '') + '">' + day.label + '</h3>' +
+          '<h3 class="fa-dh-h' + (day.order ? ' fa-dh-h--dim' : '') + '">' + esc(day.label) + '</h3>' +
           '<span class="fa-sum"><span class="fa-stack">' + stack + '</span><span class="fa-cnt2">' + day.n + ' · ' + people + (people === 1 ? ' hunter' : ' hunters') + '</span>' + _FA_CAR + '</span>' +
         '</button>' +
         '<div class="fa-dbody"' + (open ? '' : ' hidden') + '>' + hunters.map(function (h) {
@@ -13923,6 +13919,52 @@
         }).join('') + '</div>' +
       '</div>';
     }).join('');
+  }
+  // W1692 (owner 2026-12-29: "since I am the developer I want to see the userbase", "ONLY to me") — Everyone: every hunter's
+  // activity, two whole days at a time. The server answers the owner's account only; the tab is just hidden for the rest.
+  // Kept in memory, never on the phone's disk.
+  const _FA_DAY = 86400000, _FA_ALL_FRESH_MS = 60000;
+  let _faAll = { evs: null, from: 0, more: false, at: 0, busy: false, err: '' };
+  function _faOwner() {
+    let me = ''; try { me = _faSelfAliasLower(); } catch (_) {}
+    return !!((_boardMe && _boardMe.role === 'owner') || (me && _crownRosterMap()[me] === 'owner'));
+  }
+  function _faMidnight(back) { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate() - back).getTime(); }
+  function _faAllBucket(ts) {
+    const b = _faDayBucket(ts); if (b.order < 2) return b;
+    const d = new Date(ts), n = Math.round((_faMidnight(0) - new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime()) / _FA_DAY);
+    return { key: 'd' + n, label: d.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' }), order: n };
+  }
+  async function _faAllLoad(older) {
+    if (_faAll.busy || !(window.Auth && Auth.fetchEveryonesActivity)) return;
+    const s = _faAll, first = !older || !s.evs, today = _faMidnight(0);
+    const back = first ? 1 : Math.round((today - s.from) / _FA_DAY) + 2;
+    const from = _faMidnight(back), to = first ? Date.now() + 60000 : s.from;
+    s.busy = true; s.err = '';
+    let r = null; try { r = await Auth.fetchEveryonesActivity(from, to); } catch (_) {}
+    s.busy = false;
+    if (!r || !r.ok || !Array.isArray(r.events)) { s.err = (r && (r.code || r.error)) || 'NETWORK'; s.at = Date.now(); }
+    else {
+      if (first) {   // a refresh keeps the older days already on screen
+        const old = (s.evs || []).filter(function (e) { return _faTs(e) < from; });
+        s.evs = r.events.concat(old); if (!old.length) { s.from = from; s.more = !!r.more; }
+        s.at = Date.now();
+      } else { s.evs = s.evs.concat(r.events); s.from = from; s.more = !!r.more; }
+    }
+    if (_guildActivityFilter === 'everyone') { try { renderGuildActivity(); } catch (_) {} }
+  }
+  function _faAllHtml() {
+    const s = _faAll;
+    if (Date.now() - s.at > _FA_ALL_FRESH_MS) _faAllLoad(false);
+    if (!s.evs) return s.err && !s.busy ? _failHtml('everyone', s.err) : _skelHtml('rows', 5);
+    return (s.evs.length ? _faGroupedHtml(s.evs.slice().sort(function (a, b) { return _faTs(b) - _faTs(a); }), _faAllBucket) : '<div class="guildhall-activity-empty">Nothing yet.</div>') +
+      (s.more ? '<button type="button" class="fa-older" data-fa-older' + (s.busy ? ' disabled' : '') + '>Show older</button>' : '');
+  }
+  function _faOwnerTab() {   // three tabs for the owner, two for everyone else
+    const own = _faOwner(), b = document.getElementById('guildhall-filter-everyone'), sec = document.getElementById('guildhall-activity-section'), all = document.getElementById('guildhall-filter-guild');
+    if (!b || !sec || b.hidden === !own) return;
+    b.hidden = !own; sec.classList.toggle('fa-owner', own); if (all) all.textContent = _txt(own ? 'Friends' : 'All');
+    if (!own && _guildActivityFilter === 'everyone') setGuildActivityFilter('guild');
   }
   function _faSetBadge(n) {
     const badge = document.getElementById('cm-friends-badge'); if (!badge) return;
@@ -13960,7 +14002,7 @@
     _faAutoSeenTimer = setTimeout(function () {
       _faAutoSeenTimer = null;
       let onScreen = false;
-      try { onScreen = document.visibilityState !== 'hidden' && typeof currentTab !== 'undefined' && currentTab === 'social' && _cmPane === 'friends' && _guildActivityFilter !== 'hunter'; } catch (_) { onScreen = false; }
+      try { onScreen = document.visibilityState !== 'hidden' && typeof currentTab !== 'undefined' && currentTab === 'social' && _cmPane === 'friends' && _guildActivityFilter === 'guild'; } catch (_) { onScreen = false; }
       if (!onScreen) return;   // they left before it counted — next visit shows it again
       _faSeenTs = Date.now(); try { localStorage.setItem('hb_fa_seen_ts', String(_faSeenTs)); } catch (_) {}
       try { _faSyncHeader(_faLastEvents); } catch (_) {}
@@ -14085,6 +14127,7 @@
         try { localStorage.setItem('hb_fa_likes_open', _faLikesOpen ? '1' : '0'); } catch (_) {}
         return;
       }
+      if ((el = t.closest('[data-fa-older]'))) { e.preventDefault(); el.disabled = true; _faAllLoad(true); return; }   // W1692
       if ((el = t.closest('[data-fa-day]'))) {
         e.preventDefault();
         const k = el.getAttribute('data-fa-day'); const card = el.closest('.fa-day'); const body = card && card.querySelector('.fa-dbody');
@@ -14424,6 +14467,11 @@
     try { renderGuildhallSummary(); } catch (_) {}
     const body = document.getElementById('guildhall-activity-body');
     if (!body) return;
+    try { _faOwnerTab(); } catch (e) { _logSwallow('activity:owner', e); }
+    if (_guildActivityFilter === 'everyone') {   // W1692
+      const sec = document.getElementById('guildhall-activity-section'); if (sec) sec.classList.add('fa-mode-all');
+      body.innerHTML = _faAllHtml(); return;
+    }
     let entries = [];
     try { _migrateShadowRowsW1093(); } catch (_) {}   // W1093b — once, before the rows are read
     try { entries = _guildhallReadStore(); } catch (_) { entries = []; }
@@ -14659,7 +14707,7 @@
       const btn = e.target && e.target.closest && e.target.closest('[data-filter]');
       if (!btn) return;
       const mode = btn.getAttribute('data-filter');
-      if (mode === 'hunter' || mode === 'guild') setGuildActivityFilter(mode);
+      if (mode === 'hunter' || mode === 'guild' || mode === 'everyone') setGuildActivityFilter(mode);
     });
   }
   try { window.setupGuildActivityFilter = setupGuildActivityFilter; } catch (_) {}
@@ -27683,6 +27731,7 @@
       decline(c) { return http('POST', '/v1/coop-tower/leave', { code: String(c || '') }); },   // the invited friend's Not now (never seated)
       guest(c, status) { return http('POST', '/v1/coop-tower/guest', { code: String(c || ''), status: status }); },   // W1456 — seen | packing | unpacked, for the waiting host
       me() { return http('GET', '/v1/coop-tower/me'); },
+      prefs(on) { return http('POST', '/v1/coop-tower/prefs', { invites: !!on }); },   // W1692 — may hunters who are not friends invite you
       board() { return http('GET', '/v1/coop-tower/board'); },
       close() {
         closed = true; mock = null; stopPoll(); stopPing();
@@ -27763,6 +27812,7 @@
       else if (a === 'storeback') _ctStoreBack();
       else if (a === 'buy') _ctBuy(el.getAttribute('data-id'));
       else if (a === 'friend') _ctInvite(el.getAttribute('data-uid'), el.getAttribute('data-alias'));
+      else if (a === 'hunter') _ctInvite(el.getAttribute('data-alias'), el.getAttribute('data-alias'), true);   // W1692
       else if (a === 'cancel') _ctCancel();
       else if (a === 'rejoin') _ctRejoin();
       else if (a === 'mv') _ctPick(el.getAttribute('data-mv'));
@@ -27807,7 +27857,7 @@
       (act && act.code ? '' : _ctUnderHtml(_ctUnder(f))) +   // W1452
       (act && act.code
         ? '<button class="tw-fight" data-ct="rejoin" type="button">Rejoin the fight ' + TW_I.play + '</button>'
-        : '<button class="tw-fight" data-ct="invite" type="button">Invite a friend ' + TW_I.play + '</button>') +
+        : '<button class="tw-fight" data-ct="invite" type="button">Invite a hunter ' + TW_I.play + '</button>') +
     '</section>';
   }
   // the supply store, in plain sight under the boss (owner 2026-12-03: "make sure the store is well known to the user
@@ -27868,6 +27918,10 @@
       ready: Array.isArray(r.ready) ? r.ready.map(String) : null,   // the friends whose app has Co-op Gates
       online: Array.isArray(r.online) ? r.online.map(String) : null,   // W1456 — in the app now
       recent: Array.isArray(r.recent) ? r.recent.map(String) : null,   // W1456 — opened the app in the last 30 days
+      // W1692 — hunters who are not friends: in the app now and strong enough together with you (the server's rule)
+      hunters: Array.isArray(r.hunters) ? r.hunters.filter((h) => h && h.alias).map((h) => ({ alias: String(h.alias), tier: h.tier || '', power: Number(h.power) || 0 })) : null,
+      friendPower: (r.friendPower && typeof r.friendPower === 'object') ? r.friendPower : null,
+      myPower: Number(r.myPower) || 0, invitesOn: typeof r.invitesOn === 'boolean' ? r.invitesOn : null,
       loot: (r.loot && typeof r.loot === 'object') ? r.loot : null });   // W1435 — the server's drop table
     try {   // W1435 — a title crossed while away, and the once-ever drops a lost save dropped
       const t = ARENA_TITLES.find((x) => x.kind === 'gate');
@@ -27897,6 +27951,16 @@
     if (!Array.isArray(m.recent)) return true;
     return m.recent.indexOf(id) !== -1 || (Array.isArray(m.online) && m.online.indexOf(id) !== -1);
   }
+  // W1692 (owner 2026-12-29: "Co-op gates should be not only with friends but with whoever is online and CAPABLE") — null: an
+  // older server, or the list is not in yet
+  function _ctCrowd() {
+    const m = _ctMe();
+    return Array.isArray(m.hunters) && Date.now() - (Number(m.at) || 0) < 3 * 60000 ? m.hunters : null;
+  }
+  function _ctTogether(power) {   // your power and theirs, as the gate will seat you
+    const mine = Number(_ctMe().myPower) || 0, p = Number(power) || 0;
+    return mine > 0 && p > 0 ? '<small>Together <b>' + Math.round(mine + p).toLocaleString('en-US') + '</b> PWR</small>' : '';
+  }
   // a friend whose app has no Co-op Gates yet (the server's list, fresh; or a NEEDS_UPDATE this session) cannot be invited
   function _ctNeedsUpdate(f) {
     const id = String(f.user_id);
@@ -27905,30 +27969,32 @@
     return Array.isArray(m.ready) && Date.now() - (Number(m.at) || 0) < 10 * 60000 && m.ready.indexOf(id) === -1;
   }
   function _ctPickPaint(friends, err) {
-    const fl = _ctFloor(_ct.sel || _ctNext());
+    const fl = _ctFloor(_ct.sel || _ctNext()), head = (t) => '<div class="ct-grp">' + t + '</div>';
+    const row = (uid, al, tier, old, on, power) =>
+      '<button class="ct-fr' + (old ? ' off' : '') + '" type="button"' + (old ? ' disabled' : ' data-ct="' + (uid ? 'friend' : 'hunter') + '"') + ' data-uid="' + esc(uid) + '" data-alias="' + esc(al) + '">' +
+        '<span class="ct-av">' + esc((_ctAlias(al)[0] || '?').toUpperCase()) + (on ? '<i class="ct-on" aria-label="Online"></i>' : '') + '</span>' +
+        '<span class="nm">' + _ownName(esc(_ctAlias(al))) + (old ? '' : _ctTogether(power)) + '</span>' +
+        (old ? '<span class="ct-upd">Needs the update</span>' : (tier ? '<span class="ct-rk" data-r="' + esc(tier) + '">' + esc(tier) + '</span>' : '') + '<span class="go">' + TW_I.chevR + '</span>') + '</button>';
+    const others = friends === null ? null : _ctCrowd();   // W1692 — hunters who are not friends
+    const crowd = !others ? '' : head('Hunters in the app now') + (others.length ? others.map((h) => row('', h.alias, h.tier, false, true, h.power)).join('')
+      : '<div class="ct-none">No one strong enough right now.</div>');
     let body;
     if (friends === null) body = (typeof _skelHtml === 'function') ? _skelHtml('rows', 4) : '';
-    else if (!friends.length) body = '<div class="ct-note">No friends yet.</div>';
+    else if (!friends.length) body = crowd || '<div class="ct-note">No friends yet.</div>';
     else {
       // W1456 — in the app now first, then the rest; a friend without Co-op Gates last; a friend away 30+ days not at all
-      const row = (f, old, on) => {
-        const al = String(f.alias), tier = (typeof f.rankTier === 'string' && f.rankTier) ? f.rankTier : '';
-        return '<button class="ct-fr' + (old ? ' off' : '') + '" type="button"' + (old ? ' disabled' : ' data-ct="friend"') + ' data-uid="' + esc(f.user_id) + '" data-alias="' + esc(al) + '">' +
-          '<span class="ct-av">' + esc((_ctAlias(al)[0] || '?').toUpperCase()) + (on ? '<i class="ct-on" aria-label="Online"></i>' : '') + '</span>' +
-          '<span class="nm">' + esc(_ctAlias(al)) + '</span>' +
-          (old ? '<span class="ct-upd">Needs the update</span>' : (tier ? '<span class="ct-rk" data-r="' + esc(tier) + '">' + esc(tier) + '</span>' : '') + '<span class="go">' + TW_I.chevR + '</span>') + '</button>';
-      };
       const rows = friends.filter(_ctRecent).map((f) => { const old = _ctNeedsUpdate(f); return { f: f, old: old, on: !old && _ctOnline(f) }; });
       const on = rows.filter((r) => r.on), rest = rows.filter((r) => !r.on);
       rest.sort((a, b) => a.old - b.old);
-      const head = (t) => '<div class="ct-grp">' + t + '</div>';
-      body = !rows.length ? '<div class="ct-note">None of your friends have been on lately.</div>'
-        : (on.length ? head('In the app now') + on.map((r) => row(r.f, false, true)).join('') + (rest.length ? head('Friends') : '') : '') +
-          rest.map((r) => row(r.f, r.old, false)).join('');
+      const fp = _ctMe().friendPower || {};
+      const line = (r) => row(String(r.f.user_id), String(r.f.alias), typeof r.f.rankTier === 'string' ? r.f.rankTier : '', r.old, r.on, fp[String(r.f.user_id)]);
+      body = !rows.length ? crowd || '<div class="ct-note">None of your friends have been on lately.</div>'
+        : (on.length ? head('Friends in the app now') + on.map(line).join('') : '') + crowd +
+          (rest.length && (on.length || crowd) ? head('Other friends') : '') + rest.map(line).join('');
     }
     _arSet(_ctShell(
       '<section class="ct-sec ct-pick">' +
-        '<div class="tw-hl"><span class="hf">Gate ' + fl.f + '</span> · Invite a friend</div>' +
+        '<div class="tw-hl"><span class="hf">Gate ' + fl.f + '</span> · <span>Invite a hunter</span></div>' +
         (err ? '<div class="ct-err">' + esc(err) + '</div>' : '') +
         '<div class="ct-list">' + body + '</div>' +
       '</section>' +
@@ -27957,19 +28023,20 @@
   function _ctErrText(r) {
     const c = (r && (r.code || r.error)) || '';
     const M = {
-      NOT_FRIENDS: 'You can only enter with a friend.', BLOCKED: 'That hunter is not available.', FLOOR_LOCKED: 'One of you has not reached this gate yet.',
+      NOT_FRIENDS: 'That hunter only plays with friends.', OFFLINE: 'That hunter has left the app.', TOO_WEAK: 'Together you are not strong enough for this gate.',
+      DECLINED: 'They said not now. Try again later.', BLOCKED: 'That hunter is not available.', FLOOR_LOCKED: 'One of you has not reached this gate yet.',
       BUSY: 'That hunter is already in a fight.', NEEDS_UPDATE: 'They need the latest update first.', ALREADY_IN_ROOM: 'You are already in a fight.', RATE_LIMITED: 'Slow down a moment, then try again.',
       NOT_SIGNED_IN: 'Sign in to fight with a friend.', NO_ROOM: 'That invite has ended.', ROOM_FULL: 'That fight is already full.', EXPIRED: 'That invite has ended.',
     };
     return M[c] || 'Could not reach the gate. Check your connection and try again.';
   }
-  async function _ctInvite(uid, alias) {
+  async function _ctInvite(uid, alias, hunter) {   // hunter: not a friend, named by alias (W1692)
     if (!uid || _ct.busy) return;
     const floor = _ct.sel || _ctNext();
     _ctTeardown();
     _ct.busy = true;
     _ct.friend = { user_id: uid, alias: alias || '' };
-    _ct.friendOnline = _ctOnline({ user_id: uid });   // W1456 — the waiting screen says whether they are in the app
+    _ct.friendOnline = !!hunter || _ctOnline({ user_id: uid });   // W1456 — the waiting screen says whether they are in the app
     _ct.lobbyFloor = floor; _ct.sel = floor;
     CoopNet.onMessage(_ctOnMessage);
     _ctRenderLobby('sending');
@@ -28104,6 +28171,7 @@
       '<div class="ct-inv-art">' + _ctImg(fl.art[0]) + '</div>' +
       '<div class="notice-card-title">' + esc(from) + ' invites you</div>' +
       '<div class="ct-inv-sub">Gate ' + fl.f + ' · ' + esc(fl.name) + '</div>' +
+      (inv.stranger ? '<div class="ct-inv-who">' + (inv.fromTier ? '<span>' + esc(inv.fromTier) + '-Rank</span>' : '') + _ctTogether(inv.fromPower) + '</div>' : '') +   // W1692
       '<div class="ct-inv-acts"><button type="button" class="ct-inv-join" data-ctinv="join">Join</button>' +
         '<button type="button" class="ct-inv-later" data-ctinv="later">Not now</button></div></div>';
     document.body.appendChild(wrap);
@@ -29613,6 +29681,7 @@
       message: function (m) { _ctOnMessage(m); },   // W1457 — a room message as if it arrived (an error, a partner's pick)
       mockRoom: _ctMockRoom,
       invite: function (inv) { _ctShowInvite(inv || { code: 'MOCKINV', from: { alias: 'julius' }, floor: 1 }, true); },
+      prefPaint: function () { _ctPrefPaint(); },   // W1692
       picker: function (floor) { _ctOpen(true); _ctTeardown(); if (floor) _ct.sel = floor | 0; _ctRenderPick(); },
       // W1456 — invite: the room's lobby view's invite ({ createdAt, expiresAt, deliveredAt, seenAt, packingAt }); online: they're in the app
       lobby: function (alias, floor, invite, online) {
@@ -68486,6 +68555,24 @@
     if (action.indexOf('mute') === 0) { _boardToast('Muted ' + alias + ' until ' + _boardDate(res.until) + '.'); }
   }
 
+  // W1692 — Settings, Community: may hunters who are not friends invite you to a gate. The server keeps it.
+  function _ctPrefPaint() {
+    const row = document.getElementById('settings-gate-row'), b = document.getElementById('settings-gate-toggle'); if (!row || !b) return;
+    const on = _ctOn() ? _ctMe().invitesOn : null;
+    row.classList.toggle('hidden', typeof on !== 'boolean');
+    b.setAttribute('aria-checked', on === false ? 'false' : 'true');
+  }
+  document.addEventListener('click', async function (e) {
+    const b = e.target && e.target.closest ? e.target.closest('#settings-gate-toggle') : null; if (!b || b.disabled) return;
+    const want = b.getAttribute('aria-checked') !== 'true';
+    b.disabled = true; b.setAttribute('aria-checked', String(want)); try { _hapticTick('LIGHT'); } catch (_) {}
+    let r = null; try { r = await CoopNet.prefs(want); } catch (_) {}
+    b.disabled = false;
+    if (r && r.ok) _ctMeSave(Object.assign({}, _ctMe(), { invitesOn: want }));
+    else { try { showHabitToast('Could not save. Check your connection and try again.'); } catch (_) {} }
+    _ctPrefPaint();
+  });
+
   // ── Settings: blocked hunters ───────────────────────────────────────────
   async function renderBoardBlocksSettings() {
     const host = document.getElementById('settings-board-blocks'); if (!host) return;
@@ -69564,6 +69651,7 @@
     },
     friends: function () { _friendsCache = null; renderFriendsSection(); },
     board: function () { renderBoardSection(); },
+    everyone: function () { _faAll.at = 0; _faAll.err = ''; renderGuildActivity(); },
     pc: function () { if (_pcOpenAlias) _openProfileCard(_pcOpenAlias); },
   };
   document.addEventListener('click', function (e) {
@@ -83868,6 +83956,7 @@
     sheet.classList.remove('hidden');
     requestAnimationFrame(() => sheet.classList.add('ss-open'));
     try { _syncFounderEntry(); } catch (_) {}   // W441 — gate the Founder entry on live IAP (App Store 2.1)
+    try { _ctPrefPaint(); if (_ctOn()) _ctRefreshMe().then(_ctPrefPaint, function () {}); } catch (_) {}   // W1692
     try { renderBoardBlocksSettings(); } catch (_) {}   // W907 — the Community board's blocked-hunters list
     try { syncTestHunterRow(); } catch (_) {}           // W938 — owner-only, and never inside a test
     // v3 Phase 1m — render the notification VOICE PREVIEW with live

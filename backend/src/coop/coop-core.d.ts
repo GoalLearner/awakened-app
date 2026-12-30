@@ -199,6 +199,7 @@ export interface CoopStartOpts { bond?: number; draft?: Partial<CoopFloor> & { f
 
 /** Throws COOP_BAD_FLOOR / COOP_BAD_HUNTERS on bad input (the room validates first). */
 /** The build a co-op fight takes: own-key weapon, stats rounded and bounded (300 a stat, 1,500 in all), army / ultimate bounded. */
+export function coopPower(raw: unknown): number;
 export function coopSanitize(raw: unknown): CoopHunterInput & { name: string; weaponId: string; weaponName: string; avatar: string;
   stats: Record<'STR' | 'VIT' | 'INT' | 'FOCUS' | 'WILL' | 'WLT', number> };
 export function coopStart(floor: number, hunters: [CoopHunterInput, CoopHunterInput], seed: number, opts?: CoopStartOpts): CoopSession;

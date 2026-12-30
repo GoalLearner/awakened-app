@@ -1786,6 +1786,9 @@
     });
   }
 
+  // W1692 — every hunter's activity between two times (the owner's account only; the server refuses anyone else). Not cached.
+  function fetchEveryonesActivity(from, to) { return _authedFetch('GET', '/v1/friends/activity?scope=all&from=' + Math.floor(from) + '&to=' + Math.floor(to)); }
+
   // W270 — The Hall of the Awakened. submitHallFinish records the caller
   // as a finisher of all 100 Ascent floors; the server assigns the eternal
   // global ordinal (once-ever — re-submits return the same ordinal).
@@ -2631,6 +2634,7 @@
     // batch submit + friend-scoped feed read.
     submitPublicAchievementEvents,
     fetchFriendsActivity,
+    fetchEveryonesActivity,
     // The Hall of the Awakened (W270) — finish submit + roll read.
     submitHallFinish,
     fetchHall,

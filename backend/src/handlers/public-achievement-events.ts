@@ -8,6 +8,9 @@
  *       regex. Duplicates collapse via UNIQUE (user_id,
  *       client_event_id) + ON CONFLICT DO NOTHING.
  *
+ *   GET /v1/friends/activity?scope=all&from=<ms>&to=<ms>   (W1692: THE OWNER ONLY, checked here against
+ *     board_moderators; every hunter's events of up to three days, for the Everyone tab)
+ *
  *   GET /v1/friends/activity?limit=30   (W1306: every event of the last 24 hours, plus the newest `limit` before that)
  *     - Authenticated. Returns newest events across accepted
  *       friends + the viewer themselves, joined to alias +
@@ -1148,6 +1151,65 @@ interface FeedRow {
   floor_best: number | null;
 }
 
+/** The feed's public shape: nothing that names an account (no user_id, no client_event_id). */
+function toEvents(rows: FeedRow[], strangerIds: Set<string>) {
+  return rows
+    // W389 — drop floor-contradicting 'earned the title' orphans: a write-once
+    // arena_title_earned event whose required Ascent floor exceeds the hunter's
+    // current floor_best (e.g. a reinstall / multi-device desync — the exact
+    // case where a floor-2 hunter's feed claimed "earned the title Contender",
+    // floor 5). Keeps the guild feed consistent with the profile's BEST FLOOR.
+    // Only the current rt_* ladder is gated; unknown/legacy ids fail open.
+    .filter((r) => {
+      if (r.event_type !== 'arena_title_earned') return true;
+      const need = ARENA_TITLE_FLOORS[r.event_key];
+      if (need === undefined) return true;
+      return Number(r.floor_best ?? 0) >= need;
+    })
+    .map(r => ({
+    id:          r.id,
+    // user_id is INTENTIONALLY omitted from the response. The
+    // viewer already knows their friends; surfacing user_id adds
+    // no UI signal and creates a needless identity-disclosure
+    // vector. If a future product surface needs cross-event
+    // grouping per-user, derive a per-user cohort here.
+    alias:       r.alias,
+    rankLabel:   r.rank_label ?? null,
+    eventType:   r.event_type,
+    eventKey:    r.event_key,
+    eventLabel:  r.event_label,
+    eventValue:  r.event_value,
+    rarity:      r.rarity,
+    createdAt:   new Date(r.server_created_at).toISOString(),
+    ...(strangerIds.has(r.id) ? { stranger: true } : {}),   // W1220
+  }));
+}
+
+// W1692 (owner 2026-12-29: "since I am the developer I want to see the userbase and I want to have access to all user activity
+// in my feed", then "add that everyone's activity ONLY to me") — the Everyone tab. The owner row of board_moderators is the
+// only key: a moderator, a friend or a changed app gets 403. Read only; the phone asks for whole days of its own clock, so a
+// day's count is the whole day. `more` says an older day exists.
+const ALL_WINDOW_MAX_MS = 3 * FEED_DAY_MS;
+const ALL_ROWS_MAX = 2000;
+async function everyonesActivity(url: URL, env: Env, session: SessionPayload): Promise<Response> {
+  const me = await env.DB.prepare("SELECT 1 AS ok FROM board_moderators WHERE user_id = ? AND role = 'owner' LIMIT 1").bind(session.userId).first();
+  if (!me) return jsonError(403, 'NOT_OWNER', 'Not available.');
+  const from = Number(url.searchParams.get('from')), to = Number(url.searchParams.get('to'));
+  if (!Number.isInteger(from) || !Number.isInteger(to) || from <= 0 || to <= from || to - from > ALL_WINDOW_MAX_MS) {
+    return jsonError(400, 'INVALID_WINDOW', 'from and to must be milliseconds, at most three days apart.');
+  }
+  const rows = await env.DB.prepare(
+    `${FEED_SELECT}
+      WHERE e.server_created_at >= ? AND e.server_created_at < ?
+        AND u.apple_sub NOT LIKE 'sim_test_%'
+        AND NOT (e.client_event_id = 'step_100k_club' AND e.server_created_at >= ${FAME_FROM_MS})
+      ORDER BY e.server_created_at DESC
+      LIMIT ?`,
+  ).bind(from, to, ALL_ROWS_MAX).all<FeedRow>();
+  const older = await env.DB.prepare('SELECT 1 AS ok FROM public_achievement_events WHERE server_created_at < ? LIMIT 1').bind(from).first();
+  return jsonOk({ ok: true, events: toEvents(rows.results ?? [], new Set()), more: !!older });
+}
+
 export async function handleFriendsActivityGet(
   request: Request,
   env: Env,
@@ -1159,6 +1221,7 @@ export async function handleFriendsActivityGet(
   }
 
   const url = new URL(request.url);
+  if (url.searchParams.get('scope') === 'all') return everyonesActivity(url, env, session);   // W1692
   const rawLimit = url.searchParams.get('limit');
   let limit = FEED_DEFAULT_LIMIT;
   if (rawLimit !== null) {
@@ -1276,36 +1339,7 @@ export async function handleFriendsActivityGet(
   const rows = friendRows
     .concat(publicOnly)
     .sort((a, b) => b.server_created_at - a.server_created_at);
-  const events = rows
-    // W389 — drop floor-contradicting 'earned the title' orphans: a write-once
-    // arena_title_earned event whose required Ascent floor exceeds the hunter's
-    // current floor_best (e.g. a reinstall / multi-device desync — the exact
-    // case where a floor-2 hunter's feed claimed "earned the title Contender",
-    // floor 5). Keeps the guild feed consistent with the profile's BEST FLOOR.
-    // Only the current rt_* ladder is gated; unknown/legacy ids fail open.
-    .filter((r) => {
-      if (r.event_type !== 'arena_title_earned') return true;
-      const need = ARENA_TITLE_FLOORS[r.event_key];
-      if (need === undefined) return true;
-      return Number(r.floor_best ?? 0) >= need;
-    })
-    .map(r => ({
-    id:          r.id,
-    // user_id is INTENTIONALLY omitted from the response. The
-    // viewer already knows their friends; surfacing user_id adds
-    // no UI signal and creates a needless identity-disclosure
-    // vector. If a future product surface needs cross-event
-    // grouping per-user, derive a per-user cohort here.
-    alias:       r.alias,
-    rankLabel:   r.rank_label ?? null,
-    eventType:   r.event_type,
-    eventKey:    r.event_key,
-    eventLabel:  r.event_label,
-    eventValue:  r.event_value,
-    rarity:      r.rarity,
-    createdAt:   new Date(r.server_created_at).toISOString(),
-    ...(strangerIds.has(r.id) ? { stranger: true } : {}),   // W1220
-  }));
+  const events = toEvents(rows, strangerIds);
 
   // W913 — LIKES: count, whether the caller liked it, and the first likers'
   // aliases (oldest first) so "multiple people like a person's achievement"

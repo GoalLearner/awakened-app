@@ -129,6 +129,8 @@ function _sanitize(raw) {
 // Full Revival), so a pair can lift each other at most twice a fight (four lifts made a wipe rare: measured in the sim).
 // The build a co-op fight takes (the room and the invite handler clean every build with this, not PvP's clamps).
 export function coopSanitize(raw) { return _sanitize(raw); }
+/** The fighting power of a build (raw; the app shows x10), weapon, army and all, as the gate itself would seat it. */
+export function coopPower(raw) { const p = Number(buildCombatant(_sanitize(raw)).power); return Number.isFinite(p) && p > 0 ? p : 0; }
 function _sanitizeBag(list) {
   const bag = [], per = {};
   let lifts = 0;
