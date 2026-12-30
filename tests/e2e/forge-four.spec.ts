@@ -111,7 +111,8 @@ test('Settings: every row opens and closes, the switches switch, the volume move
 test('Settings: the language list is whole and picks a language', async ({ page }) => {
   await boot(page, 375, 667); await settings(page);
   await page.locator('#settings-sheet .aw-lang-btn').click();
-  const m = page.locator('#settings-sheet .aw-lang-menu'); await expect(m).toBeVisible(); await expect(m.locator('button')).toHaveCount(7);
+  const m = page.locator('#settings-sheet .aw-lang-menu'); await expect(m).toBeVisible(); await expect(m.locator('button')).toHaveCount(9);
+  await m.locator('[data-lang="tl"]').scrollIntoViewIfNeeded(); await expect(m.locator('[data-lang="tl"]')).toBeInViewport({ ratio: 1 });
   await m.locator('[data-lang="de"]').scrollIntoViewIfNeeded(); await m.locator('[data-lang="de"]').click();
   await page.waitForFunction(() => document.documentElement.lang === 'de' && !!(window as any).__tb); await page.waitForTimeout(500);
   await settings(page); await expect(page.locator('#settings-sheet')).toContainText('Hilfe und Infos');
@@ -145,12 +146,12 @@ for (const [lang, w, h] of [['en', 375, 812], ['de', 375, 812], ['es', 375, 812]
   test(`all four pages in ${lang} at ${w}: in that language, nothing cut off, nothing sideways`, async ({ page }) => {
     await boot(page, w, h, { hb_points: '330', hb_lang: lang });
     await rank(page); expect(await cut(page, '#rank-popup')).toEqual([]); if (lang !== 'en') await expect(page.locator('#rank-popup')).not.toContainText(/Last 7 days|A day|XP to\b/); await page.locator('#rank-popup-close').click();
-    await page.evaluate(() => (window as any).openSoulsInfoModal()); await page.waitForTimeout(300); expect(await cut(page, '#souls-info-modal')).toEqual([]); if (lang !== 'en') await expect(page.locator('#souls-info-modal')).not.toContainText(/Souls|Kill earns|Engage cost|View transactions/); await page.locator('#souls-info-close').click();
+    await page.evaluate(() => (window as any).openSoulsInfoModal()); await page.waitForTimeout(300); expect(await cut(page, '#souls-info-modal')).toEqual([]); if (lang !== 'en') await expect(page.locator('#souls-info-modal')).not.toContainText(lang === 'tl' ? /Kill earns|Engage cost|View transactions/ : /Souls|Kill earns|Engage cost|View transactions/); await page.locator('#souls-info-close').click();
     await settings(page); expect(await cut(page, '#settings-sheet')).toEqual([]);
     expect(await page.locator('#settings-sheet').evaluate((e) => e.scrollWidth - e.clientWidth)).toBeLessThanOrEqual(0);
     if (lang !== 'en') await expect(page.locator('#settings-sheet')).not.toContainText(/Help & About|Danger zone/);
     await page.locator('#settings-close').click(); await page.waitForTimeout(500);
     await brief(page); expect(await cut(page, '#tb-root')).toEqual([]);
     expect(await page.locator('#tb-root .tb-sheet').evaluate((s) => s.scrollHeight - s.clientHeight)).toBeLessThanOrEqual(0);
-    if (lang !== 'en') { await expect(page.locator('#tb-root')).not.toContainText(/Pact flames|Last week|Write a review|Sleep|Hold to/); await expect(page.locator('#tb-root .tb-date')).toHaveText(({ de: 'So, 27.\u00a0Dez.', es: 'dom 27 dic', fr: 'dim. 27 déc.', ja: '12月27日(日)', ko: '12월 27일(일)', pt: 'dom, 27 dez', tl: 'Lin, Dis 27', it: 'dom 27 dic' } as Record<string, string>)[lang]); }
+    if (lang !== 'en') { await expect(page.locator('#tb-root')).not.toContainText(lang === 'tl' ? /Last week|Write a review|Sleep|Hold to/ : /Pact flames|Last week|Write a review|Sleep|Hold to/); await expect(page.locator('#tb-root .tb-date')).toHaveText(({ de: 'So, 27.\u00a0Dez.', es: 'dom 27 dic', fr: 'dim. 27 déc.', ja: '12月27日(日)', ko: '12월 27일(일)', pt: 'dom, 27 dez', tl: 'Lin, Dis 27', it: 'dom 27 dic' } as Record<string, string>)[lang]); }
   });

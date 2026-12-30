@@ -149,7 +149,7 @@
 ~A day|Kada araw
 ~Kill earns|Kita sa kill
 ~Engage cost|Bayad sa laban
-~View transactions|Tingnan ang mga transaksiyon
+~View transactions|Mga transaksiyon
 ~Account|Account
 ~Sound|Tunog
 ~Help & About|Tulong at Tungkol
@@ -300,7 +300,7 @@
 ~Floor {0} · Cleared|Floor {0} · Na-clear
 ~Floor {0} · Won|Floor {0} · Panalo
 ~Gate {0} · Cleared|Gate {0} · Na-clear
-~Exit|Lumabas
+~Exit|Exit
 ~Rec. {0}|Rek. {0}
 ~New|Bago
 ~The game is redrawn in carved metal and stone. Your rank stays at the top, and the tabs are now at the bottom.|Bagong guhit ang laro sa inukit na bakal at bato. Nasa itaas pa rin ang rank mo, at nasa ibaba na ang mga tab.
