@@ -40458,6 +40458,14 @@
     // step graph (W1600-W1603, first numbered 4.0.12) lead, then the guides (W1579), the locked next rank and the tower's songs.
     // W1605 — 4.0.12: the owner's redesign leads; 4.0.11 never went out, so its lines ride here.
     // W1655 — 4.0.13: onboarding in the new look, and the Collection's ten weekly bosses (W1654).
+    '4.0.14': {
+      subtitle: 'Members climb past D rank.',
+      items: [
+        { emoji: '', title: 'Membership', description: "E and D rank are free. Members climb past D rank, with every boss, weapon and look from C rank up." },
+        { emoji: '', title: 'More hunters for Co-op Gates', description: "No friend in the app? Invite any hunter who is online and strong enough for the gate." },
+        { emoji: '', title: 'Your hunter comes alive', description: "Your hunter now moves on Status, in front of new scenes." },
+      ],
+    },
     '4.0.13': {
       subtitle: 'A new beginning.',
       items: [

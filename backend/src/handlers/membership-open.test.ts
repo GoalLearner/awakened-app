@@ -29,8 +29,8 @@ describe('W1694 — when membership starts', () => {
     expect(MEMBERS_READY).toBe(false);
     expect(await membershipLive(makeEnv({ founders: fifty }), MEMBERS_START_MS + 1)).toBe(false);
   });
-  it('ready: January 15, 2027 at midnight PST, not a second before', async () => {
-    expect(new Date(MEMBERS_START_MS).toLocaleString('en-US', { timeZone: 'America/Los_Angeles' })).toBe('1/15/2027, 12:00:00 AM');
+  it('ready: January 1, 2027 at midnight PST, not a second before', async () => {
+    expect(new Date(MEMBERS_START_MS).toLocaleString('en-US', { timeZone: 'America/Los_Angeles' })).toBe('1/1/2027, 12:00:00 AM');
     expect(await membershipLive(makeEnv(), MEMBERS_START_MS - 1000, true)).toBe(false);
     expect(await membershipLive(makeEnv(), MEMBERS_START_MS, true)).toBe(true);
   });

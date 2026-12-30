@@ -435,3 +435,9 @@
 ~More longer hunts for members|Mais caçadas longas para membros
 ~You are a Founder|Você é um Fundador
 ~You are a member for life.|Você é membro vitalício.
+~Members climb past D rank.|Membros sobem além do rank D.
+~E and D rank are free. Members climb past D rank, with every boss, weapon and look from C rank up.|Os ranks E e D são grátis. Membros sobem além do rank D, com todos os chefes, armas e visuais a partir do rank C.
+~More hunters for Co-op Gates|Mais caçadores para os Portais co-op
+~No friend in the app? Invite any hunter who is online and strong enough for the gate.|Nenhum amigo no app? Convide qualquer caçador online e forte o bastante para o portal.
+~Your hunter comes alive|Seu caçador ganha vida
+~Your hunter now moves on Status, in front of new scenes.|Seu caçador agora se move em Status, diante de novos cenários.

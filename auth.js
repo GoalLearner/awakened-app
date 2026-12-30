@@ -2246,8 +2246,8 @@
   // RevenueCat-webhook-maintained paid-through horizon; the client caches the
   // member flag for offline gating.
   const PREMIUM_PRODUCTS = {
-    monthly: 'com.goallearner.awakened.membership.monthly',   // W1676 — $3.99/mo (the 4.99 / 39.99 products came off sale 12/19)
-    yearly:  'com.goallearner.awakened.membership.yearly',    // $24.99/yr
+    monthly: 'com.goallearner.awakened.premium.monthly',   // W1694 — the two products Apple approved long ago, at $3.99/mo now
+    yearly:  'com.goallearner.awakened.premium.yearly',    // and $24.99/yr (the membership.* ones were never made)
   };
   let _paidCache = null;   // W1676 — '1' / '0', null = not asked yet
   let _founderSeqCache = null; // W656 — own free Founder marker # (0 = none), cached for the hunter card
@@ -2269,9 +2269,9 @@
     try { window.dispatchEvent(new Event('aw-membership')); } catch (_) {}
   }
   // W1694 — membership (owner 2026-12-29, "like osrs"): free up to D I, members from C III. It starts when the server says so
-  // (50 Founders, or January 15, 2027 12:00 AM PST); a guest has no server answer, so the date alone starts it for them.
+  // (the moment the version that sells it is live); a guest has no server answer, so the date alone starts it for them.
   let _liveCache = null, _untilCache = null;
-  const MEMBERS_START_MS = Date.UTC(2027, 0, 15, 8, 0, 0), OFFLINE_SLACK_MS = 3 * 86400000;
+  const MEMBERS_START_MS = Date.UTC(2027, 0, 1, 8, 0, 0), OFFLINE_SLACK_MS = 3 * 86400000;
   function memberLive() {
     try {
       if (navigator.webdriver) return window.__freeCapOn === true;   // the test suite asks for it

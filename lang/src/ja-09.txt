@@ -556,3 +556,9 @@
 ~More longer hunts for members|さらに長い狩りはメンバー専用
 ~You are a Founder|創設者になりました
 ~You are a member for life.|あなたは永久メンバーです。
+~Members climb past D rank.|メンバーはDランクの先へ。
+~E and D rank are free. Members climb past D rank, with every boss, weapon and look from C rank up.|EランクとDランクは無料です。メンバーはDランクの先へ進み、Cランク以上のボス、武器、見た目がすべて使えます。
+~More hunters for Co-op Gates|共闘ゲートの仲間が増えました
+~No friend in the app? Invite any hunter who is online and strong enough for the gate.|フレンドがいないときは、オンラインでゲートに挑める強さのハンターを招待できます。
+~Your hunter comes alive|ハンターが動き出す
+~Your hunter now moves on Status, in front of new scenes.|ステータスのハンターが動くようになり、背景も新しくなりました。

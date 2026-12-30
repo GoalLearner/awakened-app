@@ -2,14 +2,14 @@
  * membership.ts — W1694 (owner 2026-12-29, "like osrs"): free hunters have E and D rank, up to the end of D I; members
  * have everything from C up. It replaces W1122's fixed "everyone is a member".
  *
- * It starts when MEMBERS_READY is true AND either January 15, 2027 12:00 AM PST has come or all 50 Founder spots are
- * taken. Until then every hunter reads as a member. MEMBERS_READY goes true (one deploy) only once the app version that
+ * It starts when MEMBERS_READY is true AND either January 1, 2027 12:00 AM PST has come or all 50 Founder spots are
+ * taken (owner 2026-12-29: "I want to move it to as soon as possible"; it was January 15). Until then every hunter reads as a member. MEMBERS_READY goes true (one deploy) only once the app version that
  * sells the membership is live in the App Store, and only on the owner's word.
  */
 import type { Env } from '../env';
 
 export const MEMBERS_READY = false;
-export const MEMBERS_START_MS = Date.UTC(2027, 0, 15, 8, 0, 0);   // midnight in Los Angeles (PST, UTC-8)
+export const MEMBERS_START_MS = Date.UTC(2027, 0, 1, 8, 0, 0);   // midnight in Los Angeles (PST, UTC-8)
 export const FOUNDER_SPOTS = 50;
 export const GIFT_SEQ_FROM = 1001;   // Founder numbers from here up are the owner's gifts: they never count toward the 50
 

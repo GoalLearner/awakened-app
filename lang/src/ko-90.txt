@@ -461,3 +461,9 @@
 ~More longer hunts for members|더 긴 사냥은 멤버 전용
 ~You are a Founder|창립자가 되었습니다
 ~You are a member for life.|이제 평생 멤버입니다.
+~Members climb past D rank.|멤버는 D 랭크 너머로 올라갑니다.
+~E and D rank are free. Members climb past D rank, with every boss, weapon and look from C rank up.|E 랭크와 D 랭크는 무료입니다. 멤버는 D 랭크를 넘어 C 랭크 이상의 모든 보스, 무기, 외형을 이용할 수 있습니다.
+~More hunters for Co-op Gates|협동 게이트에 더 많은 헌터
+~No friend in the app? Invite any hunter who is online and strong enough for the gate.|앱에 친구가 없나요? 온라인 상태이고 게이트에 맞는 힘을 가진 헌터를 초대하세요.
+~Your hunter comes alive|살아 움직이는 헌터
+~Your hunter now moves on Status, in front of new scenes.|이제 상태 화면에서 헌터가 새로운 배경 앞에서 움직입니다.
