@@ -441,3 +441,4 @@
 ~No friend in the app? Invite any hunter who is online and strong enough for the gate.|Nenhum amigo no app? Convide qualquer caçador online e forte o bastante para o portal.
 ~Your hunter comes alive|Seu caçador ganha vida
 ~Your hunter now moves on Status, in front of new scenes.|Seu caçador agora se move em Status, diante de novos cenários.
+~C rank and up will be for members.|Do rank C em diante será para membros.

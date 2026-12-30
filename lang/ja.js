@@ -827,6 +827,7 @@ window.AW_PHRASES = {"\"A rare relic has awakened.\"":"「レアな遺物が目�
 "By email":"メールで",
 "C Rank":"Cランク",
 "C rank and up is for members.":"Cランクからはメンバー専用です。",
+"C rank and up will be for members.":"Cランクからはメンバー専用になります。",
 "C rank reached":"Cランクに到達",
 "C, B, A and S gates, co-op and the raid.":"C・B・A・Sゲート、協力、レイド。",
 "C-RANK DUNGEON":"Cランクダンジョン",

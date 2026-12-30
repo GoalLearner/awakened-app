@@ -831,6 +831,7 @@ window.AW_PHRASES = {"\"A rare relic has awakened.\"":"« Une relique rare s’
 "By email":"Par e-mail",
 "C Rank":"Rang C",
 "C rank and up is for members.":"À partir du rang C, c’est réservé aux membres.",
+"C rank and up will be for members.":"À partir du rang C, ce sera réservé aux membres.",
 "C rank reached":"Rang C atteint",
 "C, B, A and S gates, co-op and the raid.":"Portails C, B, A et S, coop et raid.",
 "C-RANK DUNGEON":"DONJON DE RANG C",

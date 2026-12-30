@@ -75111,17 +75111,8 @@
   // Dormant while IAP is off: _founderIapReady() is false until the owner flips
   // IAP_ENABLED, so this returns false and nothing renders. Presentation-only.
   let _founderPromptsThisSession = 0;
-  const FOUNDER_PROMPT_MIN_INTERVAL_MS = 3600000; // 1h minimum between any two prompts
-  function _canShowFounderPrompt() {
-    try {
-      if (_founderOwned()) return false;              // already a member — nothing to pitch
-      if (!_founderIapReady()) return false;
-      if (_founderPromptsThisSession >= 1) return false;
-      const last = parseInt(localStorage.getItem('hb_founder_last_prompt_ms') || '0', 10) || 0;
-      if (Date.now() - last < FOUNDER_PROMPT_MIN_INTERVAL_MS) return false;
-      return true;
-    } catch (_) { return false; }
-  }
+  // W1694 — owner's plan (2026-12-29): the end of D I is the ONE moment membership is offered by itself; no other pop-ups.
+  function _canShowFounderPrompt() { return false; }
   function _recordFounderPrompt() {
     try { localStorage.setItem('hb_founder_last_prompt_ms', String(Date.now())); } catch (_) {}
     _founderPromptsThisSession++;
@@ -75139,19 +75130,20 @@
   // to disclose price+period, auto-renewal, and carry working Terms of Use +
   // Privacy Policy links + a Restore control — that's the fineprint/restore
   // block at the bottom; don't trim it.
-  function _renderFounder() {
+  function _renderFounder(offer) {   // offer: the owner, a member for life, looking at what others see
     const body = document.getElementById('founder-body');
     if (!body) return;
     const mo = _premiumPriceStr('monthly'), yr = _premiumPriceStr('yearly');
     const ready = _founderIapReady();
     // Active member -> receipt, no pitch.
-    if (Auth.isPaid()) {
+    if (Auth.isPaid() && !(offer === true && _faOwner())) {
       body.innerHTML =
         '<div class="founder-hero"><div class="mb-crest mb-crest--in" aria-hidden="true"></div>' +
           '<div class="founder-title">Membership</div>' +
           '<div class="founder-tagline">You’re a member. Thank you.</div></div>' +
         '<div class="founder-owned">' + (Auth.founderSeq() > 0 ? '✓ Member for life' : '✓ Membership active') + '</div>' +
-        (Auth.founderSeq() > 0 ? '' : '<div class="founder-fineprint">Manage or cancel anytime in Settings → Apple ID → Subscriptions.</div>');
+        (Auth.founderSeq() > 0 ? '' : '<div class="founder-fineprint">Manage or cancel anytime in Settings → Apple ID → Subscriptions.</div>') +
+        (_faOwner() && _founderIapReady() ? '<div class="founder-cta-wrap"><button type="button" class="founder-restore" data-premium-offer data-own>See the offer</button></div>' : '');
       return;
     }
     const soon = ready ? '' : ' founder-cta--soon';
@@ -75164,7 +75156,7 @@
       '<div class="founder-hero">' +
         '<div class="mb-crest" aria-hidden="true">C</div>' +
         '<div class="founder-title">Membership</div>' +
-        '<div class="founder-tagline">' + (_atCap() && !_pastFree() ? 'You’ve reached the top of the free ranks.' : 'C rank and up is for members.') + '</div>' +
+        '<div class="founder-tagline">' + (_atCap() && !_pastFree() ? 'You’ve reached the top of the free ranks.' : _freeCapLive() ? 'C rank and up is for members.' : 'C rank and up will be for members.') + '</div>' +
       '</div>' +
       '<div class="founder-benefits">' +
         benefit('Every rank to S+', 'XP and stats climb again.') +   // W1694
@@ -75243,11 +75235,11 @@
   function _syncFounderEntry() {
     try {
       const row = document.getElementById('settings-founder-row');
-      if (row) row.style.display = (_freeCapLive() && (_founderIapReady() || Auth.isPaid())) ? '' : 'none';
+      if (row) row.style.display = (_founderIapReady() || Auth.isPaid()) ? '' : 'none';
     } catch (_) {}
   }
   function openFounder() {
-    if (!_freeCapLive()) return;   // W1676 (W1122 — nothing is sold while the free climb has no end)
+    // W1694 — it opens before membership has started too: Apple's reviewer has to find what the version sells, and buy it.
     // App Store 2.1 — never present the priced paywall unless IAP is live; a
     // member may still open it to see their receipt. Re-checked on every open.
     if (!_founderIapReady() && !Auth.isPaid()) return;
@@ -94253,11 +94245,12 @@
       if (fdSheet) fdSheet.addEventListener('click', function (e) {
         // W651 — the sheet now also sells the Premium subscription and carries
         // the Apple-required Terms/Privacy links (opened externally).
-        const t = e.target && e.target.closest ? e.target.closest('[data-premium-buy],[data-premium-restore],[data-ext-url]') : null;
+        const t = e.target && e.target.closest ? e.target.closest('[data-premium-buy],[data-premium-restore],[data-premium-offer],[data-ext-url]') : null;
         if (!t) return;
         if (t.hasAttribute('data-ext-url')) { e.preventDefault(); try { window.open(t.getAttribute('data-ext-url'), '_blank'); } catch (_) {} return; }
         if (t.hasAttribute('data-premium-buy')) _premiumBuy(t.getAttribute('data-premium-buy'));
         else if (t.hasAttribute('data-premium-restore')) _premiumRestore();
+        else if (t.hasAttribute('data-premium-offer')) _renderFounder(true);
       });
       // W327 — App Store Restore Purchases (Apple requires it for non-
       // consumables). Wired to the EXISTING Auth.restorePurchases; gated

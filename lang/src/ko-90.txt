@@ -467,3 +467,4 @@
 ~No friend in the app? Invite any hunter who is online and strong enough for the gate.|앱에 친구가 없나요? 온라인 상태이고 게이트에 맞는 힘을 가진 헌터를 초대하세요.
 ~Your hunter comes alive|살아 움직이는 헌터
 ~Your hunter now moves on Status, in front of new scenes.|이제 상태 화면에서 헌터가 새로운 배경 앞에서 움직입니다.
+~C rank and up will be for members.|C랭크부터는 멤버 전용이 됩니다.

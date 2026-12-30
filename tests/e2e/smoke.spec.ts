@@ -4408,7 +4408,7 @@ test.describe('AH · One rank-up screen (W941)', () => {
     expect(r.soulsLine).toContain('+100 souls');
     expect(r.classLine).toBeNull();          // W1667 — classes are gone
     expect(r.share).toBe(true);
-    expect(r.premium).toBe(true);
+    expect(r.premium).toBe(false);          // W1694: membership is offered by itself once, at the end of D I, never on a rank up
     expect(r.report).toBe(false);            // offered = the button was shown; nothing opened itself
     expect(r.offeredC).toBe('1');
 

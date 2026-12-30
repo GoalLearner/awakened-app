@@ -562,3 +562,4 @@
 ~No friend in the app? Invite any hunter who is online and strong enough for the gate.|フレンドがいないときは、オンラインでゲートに挑める強さのハンターを招待できます。
 ~Your hunter comes alive|ハンターが動き出す
 ~Your hunter now moves on Status, in front of new scenes.|ステータスのハンターが動くようになり、背景も新しくなりました。
+~C rank and up will be for members.|Cランクからはメンバー専用になります。

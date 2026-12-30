@@ -832,6 +832,7 @@ window.AW_PHRASES = {"\"A rare relic has awakened.\"":"“희귀한 유물이 �
 "By email":"이메일로",
 "C Rank":"C랭크",
 "C rank and up is for members.":"C랭크부터는 멤버 전용입니다.",
+"C rank and up will be for members.":"C랭크부터는 멤버 전용이 됩니다.",
 "C rank reached":"C랭크 도달",
 "C, B, A and S gates, co-op and the raid.":"C, B, A, S 게이트와 협동, 레이드.",
 "C-RANK DUNGEON":"C랭크 던전",

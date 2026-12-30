@@ -96,3 +96,25 @@ test('the row fits and is a full tap high at 320 and 430', async ({ page }) => {
     if (process.env.GIFT_SHOTS) { await row(page).scrollIntoViewIfNeeded(); await page.waitForTimeout(500); await page.screenshot({ path: process.env.GIFT_SHOTS + '/gift-' + w + '.png' }); }
   }
 });
+
+test('the owner, a member for life, can turn the thank you over to the offer and try a purchase; nobody else can', async ({ page }) => {
+  for (const me of ['Richie', 'modder']) {
+    await boot(page, { me });
+    await page.evaluate(() => {
+      const w = window as any, A = w.Auth; w.__bought = [];
+      A.iapAvailable = () => true; A.isPaid = () => true; A.founderSeq = () => 1; A.getPremiumPrices = async () => ({ ok: false });
+      A.purchasePremium = async (id: string) => { w.__bought.push(id); return { ok: true, member: true }; };
+      w.__openFounder();
+    });
+    const sheet = page.locator('#founder-sheet'), offer = page.locator('[data-premium-offer]');
+    await expect(sheet).toContainText('Member for life');
+    if (me === 'modder') { await expect(offer).toHaveCount(0); continue; }
+    await offer.click();
+    await expect(page.locator('[data-premium-buy]')).toHaveCount(2);
+    if (process.env.SHOT) { await page.waitForTimeout(500); await page.screenshot({ path: '.t/offer.png' }); }
+    await page.locator('[data-premium-buy="yearly"]').click();
+    await expect(sheet).toContainText('Member for life');   // back to the thank you
+    if (process.env.SHOT) { await page.waitForTimeout(500); await page.screenshot({ path: '.t/receipt.png' }); }
+    expect(await page.evaluate(() => (window as any).__bought)).toEqual(['com.goallearner.awakened.premium.yearly']);
+  }
+});

@@ -254,6 +254,26 @@ test.describe('W1694 — the screens', () => {
     await expect(page.locator('.gate-cell--mem')).toHaveCount(0);
   });
 
+  test('the page opens from Settings before it starts too, so what is sold can be found and bought', async ({ page }) => {
+    await boot(page, { on: false, points: 300 });
+    await page.evaluate(() => { document.getElementById('awakened-splash')?.remove(); (document.getElementById('settings-btn') as HTMLElement).click(); });
+    const row = page.locator('#settings-founder-row');
+    await row.scrollIntoViewIfNeeded();
+    await row.click();
+    await expect(sheet(page)).toBeVisible();
+    await expect(sheet(page)).toContainText('C rank and up will be for members.');
+    await expect(page.locator('[data-premium-buy]')).toHaveCount(2);
+    expect(await page.evaluate(() => (window as any).isGateUnlocked('E') && (window as any).Auth.isMember())).toBe(true);
+  });
+
+  test('a Founder sees the thank you; no prices', async ({ page }) => {
+    await boot(page, { points: 5000, founder: 1 });
+    await page.evaluate(() => { document.getElementById('awakened-splash')?.remove(); (window as any).__openFounder(); });
+    await expect(sheet(page)).toContainText('Member for life');
+    await expect(page.locator('[data-premium-offer]')).toHaveCount(0);
+    await expect(page.locator('[data-premium-buy]')).toHaveCount(0);
+  });
+
   test('a member who left: the page and the rank sheet do not call it the top of the free ranks', async ({ page }) => {
     await boot(page, { points: 5000, ls: { hb_free_cap_seen: '1' } });
     await page.evaluate(() => (window as any).__openFounder());
