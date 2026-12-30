@@ -337,3 +337,7 @@
 ~preview|preview
 ~Falters|Nanghihina
 ~Breaks|Nababasag
+~Happy New Year, hunter. Welcome to Awakened.|Manigong Bagong Taon, hunter. Maligayang pagdating sa Awakened.
+~Happy New Year, hunter. Good to see you again.|Manigong Bagong Taon, hunter. Masaya akong makita kang muli.
+~The 8K Challenge has begun: 8,000 steps a day, every day.|Nagsimula na ang 8K Challenge: 8,000 hakbang bawat araw, araw-araw.
+~See the challenge|Tingnan

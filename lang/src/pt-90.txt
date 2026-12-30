@@ -442,3 +442,7 @@
 ~Your hunter comes alive|Seu caçador ganha vida
 ~Your hunter now moves on Status, in front of new scenes.|Seu caçador agora se move em Status, diante de novos cenários.
 ~C rank and up will be for members.|Do rank C em diante será para membros.
+~Happy New Year, hunter. Welcome to Awakened.|Feliz Ano-Novo, caçador. Boas-vindas ao Awakened.
+~Happy New Year, hunter. Good to see you again.|Feliz Ano-Novo, caçador. É bom ver você de novo.
+~The 8K Challenge has begun: 8,000 steps a day, every day.|O Desafio 8 Mil começou: 8.000 passos por dia, todos os dias.
+~See the challenge|Ver o desafio

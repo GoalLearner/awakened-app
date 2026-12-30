@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.15';   // 4.0.14 (build 839) went to review 2026-12-30
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.15-w1697';   // 4.0.11
+  const APP_BUILD_TAG = '4.0.15-w1698';   // 4.0.11
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -21807,6 +21807,7 @@
           // self-throttled + stub-gated inside Auth.reportAppOpen, fire-and-forget.
           // W1127 — { open: true }: a return to the app is an open, and the server counts each one.
           try { if (window.Auth && Auth.reportAppOpen) Auth.reportAppOpen({ open: true }); } catch (_) {}
+          setTimeout(() => { try { _maybeSk8Hello(); } catch (_) {} }, 1200);   // W1698 — an app left open over New Year
           // W833 — step backfill on resume too, not just the cold-boot +5s
           // timer: an iOS warm resume re-enters here without ever re-running
           // boot, and a user who opens the app for <5s can kill the timer
@@ -49058,7 +49059,7 @@
           let kind = '';
           try { kind = (event && event.notification && event.notification.extra && event.notification.extra.kind) || ''; } catch (_) {}
           if (kind === 'streak8k') {   // W1635 — straight to the 8K Streak
-            Promise.resolve(openLeaderboardRanking('step_total')).then(() => { const t = document.querySelector('[data-lb-tab="streak-8k"]'); if (t) t.click(); }).catch(() => {});
+            _sk8Open();
           } else if (kind === 'weekly' && typeof openLeaderboardRanking === 'function') {
             openLeaderboardRanking('step_total');
           } else if (kind === 'hunt' && _notifOpenHunt(event.notification.extra.bossId)) {
@@ -59795,12 +59796,16 @@
     function renderFooter(mode, ctaLabel) {
       if (mode === 'cta') {
         footer.innerHTML = '<button id="fa-coach-cta" class="fa-coach-cta" type="button">' +
-          (ctaLabel || 'Continue').replace(/[<>&]/g, '') + '</button>';
+          (ctaLabel || 'Continue').replace(/[<>&]/g, '') + '</button>' +
+          (spec.later ? '<button id="fa-coach-later" class="fa-coach-later" type="button">' + esc(spec.later) + '</button>' : '');   // W1698
         const btn = document.getElementById('fa-coach-cta');
         if (btn) btn.addEventListener('click', function (e) {
           e.stopPropagation();
           dismiss();
+          if (typeof spec.onCta === 'function') { try { spec.onCta(); } catch (_) {} }
         });
+        const later = document.getElementById('fa-coach-later');
+        if (later) later.addEventListener('click', function (e) { e.stopPropagation(); dismiss(); });
       } else { // 'next'
         footer.innerHTML = '<span class="fa-coach-hint">Tap to continue ' +
           '<svg width="16" height="9" viewBox="0 0 16 9" aria-hidden="true">' +
@@ -59810,7 +59815,8 @@
 
     function linesHtml(beat) {
       const lines = (beat && Array.isArray(beat.lines)) ? beat.lines : [];
-      return lines.map(function (l) { return '<p class="fa-coach-line">' + esc(l) + '</p>'; }).join('');
+      return (beat && beat.art ? '<img class="fa-coach-art" src="' + esc(beat.art) + '" alt="" decoding="async">' : '') +
+        lines.map(function (l) { return '<p class="fa-coach-line">' + esc(l) + '</p>'; }).join('');
     }
 
     function renderBeat() {
@@ -59900,6 +59906,36 @@
     renderBeat();
     return true;
   }
+
+  // W1698 (owner 2026-12-30: "on January 1-January 10 -- there should be a welcome to new users and old users to the new year 8K
+  // challenge maybe said by the first awakened"): once per hunter, on an open between those days. It waits its turn like the rest.
+  const SK8_HELLO_KEY = 'hb_sk8_hello_2027';
+  function _sk8HelloDue() {
+    try {
+      if (navigator.webdriver && window.__sk8HelloOn !== true) return false;   // the suites that run on today's date never meet it
+      const today = getDeviceLocalDate();
+      if (today < SK8_FROM || today > SK8_GRACE || localStorage.getItem(SK8_HELLO_KEY)) return false;
+      return !needsWelcome && !needsOnboarding && localStorage.getItem('hb_onboarding_seen_v2') === '1';
+    } catch (_) { return false; }
+  }
+  function _maybeSk8Hello() {
+    if (!_sk8HelloDue() || _stageDefer('sk8hello', 45, _maybeSk8Hello)) return;
+    let joined = ''; try { joined = localStorage.getItem('hb_onboarding_first_xp_date') || ''; } catch (_) {}
+    const fresh = joined >= SK8_FROM;
+    const first = [fresh ? 'Happy New Year, hunter. Welcome to Awakened.' : 'Happy New Year, hunter. Good to see you again.',
+      'The 8K Challenge has begun: 8,000 steps a day, every day.'];
+    if (!fresh && getDeviceLocalDate() > SK8_FROM) first.push('Late start? Open the app by January 10 and your days since January 1 count.');
+    _faRunCoachmark({
+      context: 'sk8hello', storageKey: SK8_HELLO_KEY, cta: 'See the challenge', later: 'Later', onCta: _sk8Open,
+      beats: [{ pose: 'speaking', lines: first },
+        { pose: 'idle', art: CARDS[SK8_PRIZE].art_path, lines: ['Reach 8,000 and open Awakened before midnight, or the day is lost.',
+          '60 days in one streak earns the Boots of the Sixty-Day March.', 'Anyone can earn the boots. Members can wear them.'] }],
+    });
+  }
+  function _sk8Open() {   // straight to the 8K Challenge board
+    return Promise.resolve(openLeaderboardRanking('step_total')).then(() => { const t = document.querySelector('[data-lb-tab="streak-8k"]'); if (t) t.click(); }).catch(() => {});
+  }
+  try { window.__sk8Hello = { due: _sk8HelloDue, show: _maybeSk8Hello }; } catch (_) {}
 
   function showQuestsCoachmark() {
     if (localStorage.getItem('hb_tour_quests_v1') === '1') return;
@@ -88048,6 +88084,7 @@
     // first boot so nobody already playing inherits a daily engagement they
     // never asked for. Cleared by nothing — owning the boots ends the trail.
     try { localStorage.setItem(WOLF_TRAIL_KEY, '1'); } catch (_) {}
+    setTimeout(() => { try { _maybeSk8Hello(); } catch (_) {} }, 2500);   // W1698 — a hunter who joins in those days
 
     save();
     needsOnboarding = false;
@@ -94450,6 +94487,7 @@
         setupFridayBanner();
         maybeAutoShowWhatsNew();
         setTimeout(() => { try { _maybeHolidayWelcome(); } catch (_) {} }, 900);   // W1480 — the Holiday Gate, once
+        setTimeout(() => { try { _maybeSk8Hello(); } catch (_) {} }, 1200);   // W1698
         // W679 — Monday update-reminder banner (existing users only; a brand-new
         // installer just got the newest build). Slim top strip; coexists with any
         // modal above it. Deferred so the render settles + What's New lands first.

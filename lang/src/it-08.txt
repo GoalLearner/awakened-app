@@ -763,3 +763,7 @@
 ~▼ DOWN {0} SPOTS|▼ GIÙ DI {0} POSTI
 ~⚔ Special attack unlocked:|⚔ Attacco speciale sbloccato:
 ~Ideas|Idee
+~Happy New Year, hunter. Welcome to Awakened.|Buon anno, cacciatore. Ti do il benvenuto in Awakened.
+~Happy New Year, hunter. Good to see you again.|Buon anno, cacciatore. È bello rivederti.
+~The 8K Challenge has begun: 8,000 steps a day, every day.|La Sfida 8K è iniziata: 8.000 passi al giorno, tutti i giorni.
+~See the challenge|Guarda la sfida

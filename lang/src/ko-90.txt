@@ -468,3 +468,7 @@
 ~Your hunter comes alive|살아 움직이는 헌터
 ~Your hunter now moves on Status, in front of new scenes.|이제 상태 화면에서 헌터가 새로운 배경 앞에서 움직입니다.
 ~C rank and up will be for members.|C랭크부터는 멤버 전용이 됩니다.
+~Happy New Year, hunter. Welcome to Awakened.|새해 복 많이 받으세요, 헌터. Awakened에 오신 것을 환영합니다.
+~Happy New Year, hunter. Good to see you again.|새해 복 많이 받으세요, 헌터. 다시 만나서 반갑습니다.
+~The 8K Challenge has begun: 8,000 steps a day, every day.|8K 챌린지가 시작되었습니다. 하루 8,000걸음, 매일입니다.
+~See the challenge|챌린지 보기
