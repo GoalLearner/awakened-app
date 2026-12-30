@@ -48,6 +48,16 @@ test.describe('the hunter\'s scene', () => {
     await expect(page.locator('#sc-go')).toContainText('3 days');
   });
 
+  // W1693 (owner 2026-12-29: "Also what's the streak?") — one day off a week is free, so the red countdown waits until it is used
+  for (const [name, off, red] of [['this week still has its day off: no countdown', [], false], ['the day off is used: the countdown shows', [2], true]] as const) test(name, async ({ page }) => {
+    await page.clock.install({ time: new Date('2026-12-30T03:00:00Z') });   // Tuesday, 7 PM PST; the week began Sunday the 27th
+    const wins: Record<string, number> = {};
+    for (let i = 1; i <= 12; i++) if (!(off as readonly number[]).includes(i)) wins[new Date(Date.UTC(2026, 11, 29 - i, 12)).toISOString().slice(0, 10)] = 1;
+    await boot(page, { hb_win_days: JSON.stringify(wins) });
+    if (red) await expect(frame(page)).toHaveAttribute('data-mood', 'last'); else await expect(frame(page)).toHaveAttribute('data-mood', /rest|walk|near/);
+    await expect(page.locator('#sc-go')).toContainText(red ? 'save your streak' : 'steps to');
+  });
+
   // W1693 (owner 2026-12-29: "Avatars just look huge?")
   test('the hunter stays the same size and in their own colours in the last hours', async ({ page }) => {
     await boot(page);

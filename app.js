@@ -20009,7 +20009,7 @@
     if (hr >= 18) {
       let sk = 0; try { const k = _sk8Kept(); sk = now >= SK8_FROM ? _sk8Now(k && k.me, now) : 0; } catch (_) {}
       if (sk > 0 && steps < SK8_GOAL) return { m: 'last', v: '', t: n(SK8_GOAL - steps) + ' steps save your 8K Streak' };
-      if (s.count >= 2 && !s.today && !ready && own[0] && own[0].at > steps) return { m: 'last', v: '', t: n(own[0].at - steps) + ' steps save your streak' };
+      if (s.count >= 2 && s.risk && !ready && own[0] && own[0].at > steps) return { m: 'last', v: '', t: n(own[0].at - steps) + ' steps save your streak' };
     }
     if (ready) return { m: 'near', v: 'Ready', t: ready.cfg.name };
     if (next) return { m: next.at - steps <= SC_NEAR && steps > 0 ? 'near' : steps >= 500 ? 'walk' : 'rest', v: n(next.at - steps), t: 'steps to ' + next.cfg.name };
@@ -46195,20 +46195,25 @@
   }
   function _daySeed() { try { const s = JSON.parse(localStorage.getItem(DAY_SEED_KEY) || 'null'); return (s && _DAY_RE.test(s.last || '') && Number(s.count) > 0) ? { last: s.last, count: Math.floor(Number(s.count)) } : null; } catch (_) { return null; } }
   function dayStreak() {
-    const days = _winDays(), seed = _daySeed(), rest = {};
-    let d = getDeviceLocalDate(), n = 0;
-    const wonToday = !!days[d];
-    if (!wonToday && !(seed && seed.last === d)) d = _dayBefore(d);   // today is still to play for
-    for (let i = 0; i < 3000; i++) {
-      if (seed && d === seed.last) { n += seed.count; break; }
-      if (days[d]) { n++; d = _dayBefore(d); continue; }
-      const wk = _dayWeekKey(d);
-      if (rest[wk]) break;
-      rest[wk] = 1; d = _dayBefore(d);
-    }
+    const days = _winDays(), seed = _daySeed(), now = getDeviceLocalDate();
+    const wonToday = !!days[now], open = !wonToday && !(seed && seed.last === now);   // today is still to play for
+    const run = function (rest) {
+      let d = open ? _dayBefore(now) : now, n = 0;
+      for (let i = 0; i < 3000; i++) {
+        if (seed && d === seed.last) { n += seed.count; break; }
+        if (days[d]) { n++; d = _dayBefore(d); continue; }
+        const wk = _dayWeekKey(d);
+        if (rest[wk]) break;
+        rest[wk] = 1; d = _dayBefore(d);
+      }
+      return n;
+    };
+    const n = run({});
+    // W1693 — it ends tonight only when this week's day off is already used: with today as the day off, the run is shorter
+    const risk = open && n > 0 && run({ [_dayWeekKey(now)]: 1 }) < n;
     let best = 0;
     try { best = parseInt(localStorage.getItem(DAY_BEST_KEY), 10) || 0; } catch (_) {}
-    return { count: n, best: Math.max(best, n), today: wonToday };
+    return { count: n, best: Math.max(best, n), today: wonToday, risk: risk };
   }
   function _dayStreakSettle() {
     const s = dayStreak();
