@@ -132,14 +132,17 @@ test.describe('The Holiday Gate (Christmas 2026)', () => {
     expect(await page.evaluate(() => (window as any).__holiday.tick())).toBe(0);
     expect(await killCount(page, 'the_sleigh_wraith')).toBe(0);
     await page.locator('#tab-quests').click();
-    // W1693 (owner 2026-12-29: "The gate and the bosses leave the timeline") — gone, not closed; the Raid has the row
-    await expect(page.locator('.gate-cell--holiday')).toBeHidden();
-    await expect(page.locator('.gate-cell--members')).toBeVisible();
-    expect(await page.evaluate(() => { const g = document.getElementById('quests-gate-special')!, m = g.querySelector('.gate-cell--members')!; return Math.round(g.getBoundingClientRect().width - m.getBoundingClientRect().width); })).toBeLessThanOrEqual(2);
+    // W1693 (owner 2026-12-29: "I want the holiday gate still there but just closed until next event")
+    await expect(page.locator('.gate-cell--holiday')).toBeVisible();
+    await expect(page.locator('.gate-cell--holiday')).not.toHaveClass(/gate-cell--open/);
+    await expect(page.locator('.gate-cell--holiday .gate-cell-lock-label')).toHaveText('Opens during holidays');
     await expect(page.locator('.gate-cell-lock-icon')).toHaveCount(0);
+    await openGate(page);
+    await expect(page.locator('.notice-card-title')).toHaveText('Holiday Gate');
+    await expect(page.locator('#dungeon-header-text')).not.toHaveText('HOLIDAY GATE');
   });
 
-  test('left open over midnight, Jan 1 to 2 Pacific: the gate and both bosses leave by themselves', async ({ page }) => {
+  test('left open over midnight, Jan 1 to 2 Pacific: the gate closes and both bosses leave by themselves', async ({ page }) => {
     await boot(page, new Date('2027-01-02T07:58:00Z'), 100, 0);   // Jan 1, 11:58 PM PST
     await page.locator('#tab-quests').click();
     await expect(page.locator('.gate-cell--holiday')).toBeVisible();
@@ -151,7 +154,8 @@ test.describe('The Holiday Gate (Christmas 2026)', () => {
     await page.clock.setSystemTime(new Date('2027-01-02T08:01:00Z'));
     await page.evaluate(() => (window as any).__holiday.tick());   // the app's own beat
     await expect(page.locator('#quests-dungeon-view')).toBeHidden();
-    await expect(page.locator('.gate-cell--holiday')).toBeHidden();
+    await expect(page.locator('.gate-cell--holiday')).toBeVisible();
+    await expect(page.locator('.gate-cell--holiday')).not.toHaveClass(/gate-cell--open/);
     await page.locator('#tab-habits').click();
     await expect.poll(onRoads).toBe(0);
   });

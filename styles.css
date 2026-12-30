@@ -43396,11 +43396,10 @@ html.v4 .guildhall-activity-filter .seg-btn[hidden]{display:none}
 .fa-older{display:block;width:100%;min-height:48px;margin:4px 0 0;border:1px solid var(--fg-line,#8d7a55);border-radius:9px;background:#101820;color:#f3c765;font:700 16px/21px var(--fg-s,sans-serif)}
 .fa-older[disabled]{opacity:.5}
 
-/* W1693 — an item's price: the soul and the number, nothing else; the Raid alone in its row once the Holiday Gate has left */
+/* W1693 — an item's price: the soul and the number, nothing else */
 html.v4 .pokedex-cell .market-trade{display:flex;align-items:center;justify-content:center;min-height:44px}
 html.v4 .pokedex-cell .market-trade--buy .market-trade-amt{display:inline-flex;align-items:center;gap:5px;font:700 17px/22px var(--fg-s);color:#f3c765}
 html.v4 .pokedex-cell .market-trade--buy .mk-soul{width:auto;height:20px;margin:0}
 html.v4 .pokedex-cell .market-trade--buy.is-disabled .market-trade-amt{color:#9a9488}
 html.v4 .pokedex-cell .market-trade--buy.is-disabled .mk-soul{opacity:.55}
-html.v4 .gate-grid-special--one{grid-template-columns:minmax(0,1fr)}
 @media (max-width:400px){html.v4 .pokedex-cell .market-trade--buy .market-trade-amt{font-size:15px;gap:4px}html.v4 .pokedex-cell .market-trade--buy .mk-soul{height:17px}}

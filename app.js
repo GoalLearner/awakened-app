@@ -2192,7 +2192,7 @@
   }
   let _holBusy = false;
   async function _holidayTick() {
-    if (!_holidayLive()) {   // W1693 — the event ended with the app open: its gate and its two bosses leave the screen now
+    if (!_holidayLive()) {   // W1693 — the event ended with the app open: its gate closes and its two bosses leave the roads now
       if (document.querySelector('.gate-cell--holiday.gate-cell--open')) {
         if (currentDungeonRank === 'H') questsGateExpanded = false;
         try { renderQuestsPanel(); } catch (_) {}
@@ -80552,9 +80552,9 @@
       if (holiday) {
         const hOpen = _holidayLive();
         holiday.classList.toggle('gate-cell--open', hOpen);
-        // W1693 (owner 2026-12-29: "The gate and the bosses leave the timeline") — after Jan 1 the gate is gone, and the Raid has the row
-        holiday.classList.toggle('hidden', !hOpen);
-        holiday.parentElement.classList.toggle('gate-grid-special--one', !hOpen);
+        // (W1693, owner 2026-12-29: "I want the holiday gate still there but just closed until next event")
+        const lbl = holiday.querySelector('.gate-cell-lock-label');
+        if (lbl) lbl.textContent = 'Opens during holidays';
         holiday.setAttribute('aria-label', hOpen ? 'Enter the Holiday Gate' : 'Holiday gate — opens during seasonal events');
       }
       const members = gateView.querySelector('.gate-cell--members');
@@ -80696,7 +80696,11 @@
         if (!cell || !specialGrid.contains(cell)) return;
         const kind = cell.getAttribute('data-gate-special');
         if (kind === 'holiday') {
-          if (!_holidayLive()) { renderQuestsPanel(); return; }   // W1693 — it ended a moment ago: the gate leaves
+          if (!_holidayLive()) {   // W701 — a centered card: a bottom toast was cut off at both sides
+            renderQuestsPanel();
+            showNoticeCard({ title: 'Holiday Gate', body: 'This gate opens only during seasonal events — check back around the holidays.' });
+            return;
+          }
           // Christmas 2026: the gate opens its two bosses (rank 'H'), through the rank dungeon's own view
           currentDungeonRank = 'H';
           questsGateExpanded = true;
