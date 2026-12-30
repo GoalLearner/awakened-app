@@ -307,7 +307,7 @@ test.describe('W1143 — Frames, Inks and Auras', () => {
     expect(await run(3120, 0)).toBe(3120);            // Health since Nov 1
     expect(await run(10, 0)).toBe(3120);              // never lower
     expect(await run(5000, Date.now())).toBe(3120);   // asked within 6 hours: not again
-    expect(await run(99999999, 0)).toBeLessThanOrEqual(1000 * 60);   // a day is at most 1,000 flights
+    expect(await run(99999999, 0)).toBeLessThanOrEqual(1000 * (Math.round((Date.now() - new Date('2026-11-01T00:00:00').getTime()) / 86_400_000) + 1));   // a day is at most 1,000 flights
     expect(await page.evaluate(() => (window as any).__wx.stats().flightsLife)).toBeGreaterThan(3120);
   });
 
