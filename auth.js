@@ -1600,7 +1600,7 @@
     };
   }
 
-  async function uploadCloudState(payload) {
+  async function uploadCloudState(payload, opts) {
     const u = readUser();
     const gate = _stubGate(u);
     if (gate) return gate;
@@ -1625,10 +1625,23 @@
       } catch (_) { body = json; }
     }
     let res;
+    // W1700 — an answer within 30 s or none (an upload iOS froze used to hang and block the next); on the way out of the
+    // app the request may outlive the page (keepalive, which takes 64 KB at most).
+    const ctl = typeof AbortController === 'function' ? new AbortController() : null;
+    const cut = ctl ? setTimeout(function () { try { ctl.abort(); } catch (_) {} }, 30 * 1000) : 0;
+    const init = { method: 'POST', headers: headers, body: body };
+    if (ctl) init.signal = ctl.signal;
+    const size = body.byteLength || new Blob([body]).size;
     try {
-      res = await fetch(BACKEND_URL + '/v1/users/me/state', { method: 'POST', headers: headers, body: body });
+      if (opts && opts.leaving && size < 60 * 1024) {
+        try { res = await fetch(BACKEND_URL + '/v1/users/me/state', Object.assign({ keepalive: true }, init)); }
+        catch (e) { if (ctl && ctl.signal.aborted) throw e; res = null; }
+      }
+      if (!res) res = await fetch(BACKEND_URL + '/v1/users/me/state', init);
     } catch (e) {
       return { ok: false, code: 'NETWORK', detail: 'Could not reach server.' };
+    } finally {
+      if (cut) clearTimeout(cut);
     }
     let data;
     try { data = await res.json(); } catch (_) { data = null; }

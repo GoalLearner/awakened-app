@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.15';   // 4.0.14 (build 839) went to review 2026-12-30
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.15-w1698';   // 4.0.11
+  const APP_BUILD_TAG = '4.0.15-w1700';   // 4.0.11
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -92687,8 +92687,9 @@
   //     Existing local state → kick off a debounced push.
   //   - Persist sites (save / saveBosses / persistInventory /
   //     persistSouls / saveHunterBuild) call markLocalStateChanged.
-  //     Cloud upload is debounced 30s after the last change.
-  //   - visibilitychange → hidden → one final flush if dirty.
+  //     Cloud upload waits 10s after the last change, 30s at most (W1700).
+  //   - visibilitychange → hidden → one final flush if dirty; → visible → whatever
+  //     iOS cut off is sent again (W1700).
   //
   // Conflict policy (v1, deliberately simple):
   //   1. Fresh install (no meaningful local state) + cloud exists →
@@ -92703,7 +92704,12 @@
   // ═══════════════════════════════════════════════════════════════
   const CloudSync = (() => {
     const CLOUD_STATE_VERSION = 1;
-    const DEBOUNCE_MS         = 30 * 1000; // 30s after last local change
+    // W1700 — was 30 s after the LAST change, so a short visit (or a busy one) left before any upload, the flush on
+    // leaving was cut off by iOS, and nothing sent it again: 5 of 32 backups were missing kills and drops on 2026-12-30.
+    const DEBOUNCE_MS         = 10 * 1000; // after the last local change
+    const MAX_WAIT_MS         = 30 * 1000; // changes that keep coming never hold a backup back longer than this
+    const MIN_GAP_MS          = 20 * 1000; // between two timed uploads (the server takes 4 a minute)
+    const INFLIGHT_DEAD_MS    = 45 * 1000; // an upload iOS froze mid-way no longer blocks the next one
     const LS_KEY_LAST_BACKUP  = 'hb_cloud_last_backup_at';
     const LS_KEY_LAST_RESTORE = 'hb_cloud_last_restore_at';
     const LS_KEY_LAST_CHANGE  = 'hb_cloud_last_local_change_at';
@@ -92712,6 +92718,7 @@
     // and the mark Reset all progress leaves so its fresh start is allowed to replace the backup.
     const LS_KEY_RICHER_ASKED = 'hb_cloud_richer_asked_at';
     const LS_KEY_FRESH_START  = 'hb_cloud_fresh_start_v1';
+    const LS_KEY_LAST_PUSH_AT = 'hb_cloud_last_push_at';   // W1700 — the time stamp inside this phone's last upload that landed
 
     // Allowlist of localStorage keys that get included in the cloud
     // snapshot. Add new keys as new persistent state surfaces ship.
@@ -92916,8 +92923,14 @@
 
     // ── State ──
     let _debounceTimer = null;
-    let _inFlight = false;
+    let _inFlight = null;       // W1700 — { at } of the upload under way
     let _initialized = false;
+    // W1700 — what still has to reach the cloud: every change counts up, an upload that lands settles the count it carried
+    let _changeSeq = 0, _savedSeq = 0, _refusedSeq = -1;
+    let _dirtySince = 0, _lastPushAt = 0, _fails = 0;
+    let _settled = false;       // the launch read has been answered: only then may leaving or returning upload by itself
+    let _changedBeforeInit = false;
+    function _owesBackup() { return _changeSeq > _savedSeq && _changeSeq !== _refusedSeq; }
 
     function isAvailable() {
       try {
@@ -93071,18 +93084,43 @@
     }
 
     function markLocalStateChanged(reason) {
-      if (!_initialized) return;
+      if (!_initialized) { _changedBeforeInit = true; return; }
       try { localStorage.setItem(LS_KEY_LAST_CHANGE, new Date().toISOString()); } catch (e) { _logSwallow('cloud_last_change:persist', e); }
       scheduleDebouncedPush(reason || 'unknown');
     }
 
     function scheduleDebouncedPush(reason) {
       if (!isAvailable()) return;
+      _changeSeq++;
+      const now = Date.now();
+      if (!_dirtySince) _dirtySince = now;
+      let wait = Math.min(DEBOUNCE_MS, Math.max(0, _dirtySince + MAX_WAIT_MS - now));
+      wait = Math.max(wait, _lastPushAt + MIN_GAP_MS - now);
+      if (document.visibilityState === 'hidden') wait = Math.min(wait, 1500);   // an Apple Health wake: iOS gives it seconds
+      _armPush(reason, wait);
+    }
+    function _armPush(reason, wait) {
       if (_debounceTimer) clearTimeout(_debounceTimer);
       _debounceTimer = setTimeout(() => {
         _debounceTimer = null;
-        pushNow(reason);
-      }, DEBOUNCE_MS);
+        if (!_settled) { _armPush(reason, 5000); return; }   // the launch read is still out: never upload past it
+        pushNow(reason).catch(function () {});
+      }, Math.max(0, wait));
+    }
+    // W1700 — a backup that did not land is tried again: 30 s, 1 min, 2 min, then every 5 min while the app is open.
+    function _afterPush(res, seq) {
+      _lastPushAt = Date.now();   // tried, landed or not: the gap and the longest wait both start here
+      _dirtySince = 0;
+      if (res && res.ok) {
+        _savedSeq = Math.max(_savedSeq, seq); _fails = 0;
+        _dirtySince = _owesBackup() ? Date.now() : 0;
+        if (_owesBackup() && !_debounceTimer) _armPush('more', MIN_GAP_MS);
+        return;
+      }
+      const code = res && res.code;
+      if (code === 'CLOUD_RICHER' || code === 'PAYLOAD_TOO_LARGE' || code === 'EXPIRED' || code === 'GUEST_SKIP' || code === 'LOCAL_DEV_SKIP') { _refusedSeq = seq; return; }   // trying the same save again changes nothing
+      _fails++;
+      if (_owesBackup() && !_debounceTimer) _armPush('retry', code === 'RATE_LIMITED' ? 60 * 1000 : Math.min(5 * 60 * 1000, 30 * 1000 * Math.pow(2, _fails - 1)));
     }
 
     // W1077 — a fingerprint of the save. The server keeps the last one it stored and answers an
@@ -93142,9 +93180,17 @@
 
     async function pushNow(reason) {
       if (!isAvailable()) return { ok: false, code: 'NOT_SIGNED_IN' };
-      if (_inFlight) return { ok: false, code: 'IN_FLIGHT' };
-      _inFlight = true;
+      if (_inFlight && Date.now() - _inFlight.at < INFLIGHT_DEAD_MS) return { ok: false, code: 'IN_FLIGHT' };   // the one under way arms the next when it ends
+      const mine = _inFlight = { at: Date.now() };
+      let seq = _changeSeq, out = null;
       try {
+        return (out = await _push(reason, function () { seq = _changeSeq; }));
+      } finally {
+        if (_inFlight === mine) _inFlight = null;
+        _afterPush(out, seq);
+      }
+    }
+    async function _push(reason, taken) {
         let unanswered = false;
         try { unanswered = localStorage.getItem(LS_KEY_CLOUD_UNANSWERED) === '1'; } catch (_) {}
         if (unanswered) {
@@ -93162,6 +93208,7 @@
           }
         }
         const snap = collectState();
+        taken();   // W1700 — changes after this line are not in this upload
         const payload = {
           state_version:     snap.version,
           app_version:       snap.appVersion,
@@ -93181,8 +93228,9 @@
             return { ok: true, skipped: true };
           }
         }
-        const res = await window.Auth.uploadCloudState(payload);
+        const res = await window.Auth.uploadCloudState(payload, { leaving: reason === 'visibility_hidden' });
         if (res && res.ok) {
+          try { localStorage.setItem(LS_KEY_LAST_PUSH_AT, snap.createdAt); } catch (_) {}
           try { localStorage.setItem(LS_KEY_LAST_BACKUP, new Date().toISOString()); } catch (e) { _logSwallow('cloud_last_backup:persist', e); }
           if (checksum) { try { localStorage.setItem(LS_KEY_LAST_PUSH_HASH, checksum); } catch (_) {} }
           if (fresh) { try { localStorage.removeItem(LS_KEY_FRESH_START); } catch (_) {} }
@@ -93204,9 +93252,6 @@
           }
         }
         return res;
-      } finally {
-        _inFlight = false;
-      }
     }
 
     async function pullNow() {
@@ -93218,6 +93263,9 @@
     // Called from init() once auth + load() have completed.
     async function maybeSyncOnInit() {
       _initialized = true;
+      try { return await _syncOnInit(); } finally { _settled = true; }
+    }
+    async function _syncOnInit() {
       if (!isAvailable()) return;
       const haveLocal = hasMeaningfulLocalState();
       let cloud;
@@ -93262,6 +93310,9 @@
           const cloudTs = cloud.client_updated_at ? Date.parse(cloud.client_updated_at) : NaN;
           const localTs = localChangeRaw ? Date.parse(localChangeRaw) : NaN;
           if (!isNaN(cloudTs) && !isNaN(localTs) && localTs < cloudTs) localStale = true;
+          // W1700 — the cloud copy is this phone's own last upload: nothing newer is there to lose, and what the
+          // launch itself just won (before this ran, so without a time stamp) belongs in the backup.
+          if (localStale && _changedBeforeInit && cloud.client_updated_at && cloud.client_updated_at === localStorage.getItem(LS_KEY_LAST_PUSH_AT)) localStale = false;
         } catch (_) {}
         if (!localStale) {
           scheduleDebouncedPush('init_local_exists');
@@ -93323,13 +93374,12 @@
     function setupVisibilityFlush() {
       try {
         document.addEventListener('visibilitychange', () => {
+          if (!_settled || !_owesBackup()) return;
           if (document.visibilityState === 'hidden') {
-            // Force-flush any pending debounce.
-            if (_debounceTimer) {
-              clearTimeout(_debounceTimer);
-              _debounceTimer = null;
-              pushNow('visibility_hidden');
-            }
+            if (_debounceTimer) { clearTimeout(_debounceTimer); _debounceTimer = null; }
+            pushNow('visibility_hidden').catch(function () {});
+          } else {
+            _armPush('returned', 2000);   // W1700 — iOS cut the last one off: send it now, not at the next change
           }
         });
       } catch (_) {}
