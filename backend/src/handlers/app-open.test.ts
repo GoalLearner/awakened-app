@@ -109,7 +109,7 @@ describe('POST /v1/users/me/app-open (W834)', () => {
       if (l !== 'en') for (const k of ['Share', 'Update']) expect(words).toMatch(new RegExp(`^NSHealth${k}UsageDescription = "[^"]{40,}";\\r?$`, 'm'));
       expect(proj).toMatch(new RegExp(`path = "?${l}\\.lproj/InfoPlist\\.strings`));   // Xcode quotes a name with a hyphen
     }
-    for (const v of ['it', 'EN', 'en-US', '', 7, null, undefined, {}]) expect(readLang(v)).toBeNull();
+    for (const v of ['nl', 'EN', 'en-US', '', 7, null, undefined, {}]) expect(readLang(v)).toBeNull();
   });
   it('W1195: anything but a number from 0 to 200 is dropped', () => {
     expect(readFlightsAvg(0)).toBe(0);

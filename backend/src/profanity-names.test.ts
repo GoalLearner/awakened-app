@@ -17,6 +17,9 @@ describe('W1595 — usernames in every language the app speaks', () => {
   it.each(['caralho', 'C4ralho', 'buceta', 'Piroca', 'punheta', 'arrombado', 'cuzao', 'vai se foder', 'VaiSeFuder', 'filho da puta', 'porra', 'viado', 'VTNC', 'pqp', 'fodase', 'estuprador'])
     ('refuses Portuguese %s', (n) => expect(isProfane(n)).toBe(true));
 
+  it.each(['cazzo', 'C4zzo', 'vaffanculo', 'stronzo', 'Str0nza', 'coglione', 'puttana', 'figlio di puttana', 'minchia', 'porco dio', 'PorcoDio', 'dio cane', 'frocio', 'troia', 'merda', 'pompino', 'sborra', 'mignotta', 'terrone'])
+    ('refuses Italian %s', (n) => expect(isProfane(n)).toBe(true));
+
   // names, places and ordinary words of every one of these languages
   it.each([
     // Spanish and Latin American
@@ -31,6 +34,8 @@ describe('W1595 — usernames in every language the app speaks', () => {
     'Sibala', 'Minjun', 'Seoyeon', 'Jihoon', 'Byungho', 'Byunghun', 'Haneul', 'Jonna', 'Boji', 'Sibling', 'Saebyeok', 'Horangi', 'Gaeul', 'Jirisan',
     // Portuguese
     'Joao', 'Thiago', 'Vinicius', 'Cuca', 'Cuiaba', 'Curitiba', 'Cunha', 'Bostelmann', 'Pinto', 'Paulo', 'Rolando', 'Xavier', 'Vitoria', 'Cacula', 'Cornelio', 'Corneta', 'Porrada', 'Caramba', 'Cacador', 'Mestre', 'Raposa', 'Veado Real', 'Bocejo', 'Estudante',
+    // Italian
+    'Giovanni', 'Francesca', 'Cazzola', 'Negri', 'Palazzo', 'Ragazzo', 'Pazzo', 'Cacciatore', 'Lupo Solitario', 'Finocchio', 'Figaro', 'Vinculum', 'Merdan', 'Terrore', 'Colosseo', 'Pisello', 'Ferocia', 'Dio Ghignante', 'Porcospino', 'Diomede', 'Stupore', 'Peperoncino', 'Analisi', 'Scopello',
     // the app
     'Nightwatcher', 'Wrapped', 'Rappel', 'Frappe', 'Attrape', 'Koenigreich', 'Hunter 12', 'Schattenjaeger', 'Cazador', 'Chasseur', 'Aufstieg', 'Steel Wolf', 'Juggernaut', 'Computer', 'Marathon Man', 'Verdun', 'Iconic', 'Second Wind', 'Analyst', 'Assassin'])
     ('lets %s through', (n) => expect(isProfane(n)).toBe(false));

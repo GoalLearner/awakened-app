@@ -1,0 +1,911 @@
+446|Forgiata dall’eclissi stessa, la sua lama cade due volte: una attraverso la luce, una attraverso l’ombra che segue. L’unica lama Mitica esistente. La migliore del suo slot, e oltre.
+447|Eclissi: il tuo colpo distintivo va a segno due volte.
+448|Fantasticheria, Bastone della Corte Sognante
+449|Ricavato dal letto del trono che la Corona non usò mai. Lancia con il peso di ogni sogno che rifiutò, e sono una legione. Il primo focus Mitico esistente.
+450|Calasogno: il tuo incantesimo distintivo va a segno due volte.
+451|Veglia, Arco della Guardia Insonne
+452|Incordato con l’ultimo filo della guardia mai finita. Non si stanca, non batte ciglio, e nell’ora in cui finalmente riposi, veglia lui. Il primo arco Mitico esistente.
+453|Tiro Gemello: la tua freccia distintiva va a segno due volte.
+454|Carapace del Guardiano
+455|Lamelle stagionate sulle mura in mille notti oneste. Armatura da raid per il ranger che monta la guardia.
+456|Prese della Terza Notte
+457|La prima notte le mani tremano. La seconda si fermano. La terza non sbagliano. Forgiate per il tiro del ranger.
+458|Calzari della Marcia Vigile
+459|Stivali che hanno imparato la differenza tra marciare per disciplina e marciare per follia. Fatti per il passo del ranger.
+460|Cerchietto del Sonno Lucido
+461|Portato a letto dai magi di corte che sognavano di proposito. Sette ore con questo valgono una biblioteca. Il migliore del suo slot per il mago.
+462|Sudario della Corte Sognante
+463|La corte dormiva a turni perché il regno non dovesse mai farlo. Questo è il panno sotto cui dormivano. Il migliore del suo slot per il mago.
+464|Pendente della Settima Ora
+465|Suona una volta, piano, alla settima ora di vero sonno: l’ora che la Corona non raggiunse mai. Il migliore del suo slot per il mago.
+466|Corona della Notte Eterna
+467|La corona del Sovrano delle Ombre, con una gemma che beve l’alba. La migliore del suo slot.
+468|Manto del Sovrano delle Ombre
+469|Un manto regale di piastre d’ossidiana e ombra strappata, portato solo da chi regna sulla cima. Il migliore del suo slot.
+470|Schinieri del Trono Umbro
+471|Schinieri ricavati dal trono del crepuscolo eterno, venati d’oro e avvolti d’ombra. I migliori del loro slot.
+472|Calzari della Strada Senza Marea
+473|Stivali che sono durati più di ogni strada. I migliori del loro slot: portano più lontano chi ha riposato.
+474|Manto della Lunga Veglia
+475|Un mantello da viaggio consumato dalla distanza e dal riposo profondo. Il migliore del suo slot.
+476|Fascia del Custode della Strada
+477|Una fascia semplice data a chi tiene la lunga strada e la lunga notte.
+478|Gambali di Riposo del Vagabondo
+479|Gambali abbastanza leggeri per camminare tutto il giorno, abbastanza caldi per riposare tutta la notte.
+480|Amuleto della Scala Senza Fine
+481|Un pendente a forma di scala senza cima. Il migliore del suo slot: sale mentre riposi.
+482|Anello della Veglia Celeste
+483|Un anello per chi sale verso l’alba e riesce ancora a dormire prima. Il migliore del suo slot.
+484|Corona Notturna della Salita
+485|Un cerchietto per lo scalatore insonne, secondo solo alla Corona della Notte Eterna.
+486|Mantello Consumato dall’Ascesa
+487|Un mantello sfilacciato da mille scale e ripiegato per mille notti.
+488|Forgiavespro, Verdetto dell’Incudine
+489|Uno spadone forgiato tanto dalla fatica quanto dal riposo. La seconda arma più forte del mondo, e l’unica che rivaleggia con Calanotte.
+490|Un filo implacabile: Squarcio / Colpo del Giuramento / Immolazione.
+491|Guglia d’Etere, il Condotto
+492|Un grande bastone coronato di luce stellare in gabbia. Non taglia: disfa. La risposta dell’arcanista alla lama.
+493|Maestria arcana: Dardo Arcano / Onda di Forza / Maledizione Frantumante / Risucchio.
+494|Vento Spettrale, la Caccia Lontana
+495|Un arco ricurvo incordato con vento catturato. Le sue frecce trovano il varco che nessuna armatura chiude. Morte, a distanza.
+496|La raffica di un ranger: Raffica di Frecce / Tiro Rapido / Freccia di Fuoco / Capriola.
+497|Sigillo del Secondo Risvegliato
+498|Preso dalla mano del Primo Risvegliato. Ne stava aspettando un secondo.
+499|L’Elmo del Custode del Portale
+500|Il Custode del Portale
+501|Il grande elmo del cavaliere che sorveglia il primo portale. Due luci rosse ardono ancora dietro la visiera.
+502|Guanti del Custode della Forgia
+503|Guanti che di giorno stringono il martello e di notte riposano aperti. I migliori del loro slot.
+504|Corazza del Riposo dell’Incudine
+505|Piastre pesanti fatte per il lavoro e foderate per il riposo che segue, seconde solo al Manto del Sovrano.
+506|Amuleto del Custode delle Braci
+507|Una brace calda tenuta vicina: per la voglia di allenarsi e la calma di dormire.
+508|Insegne del Sovrano
+509|Veglia Desta
+510|Coro Spezzato
+511|La Guardia Insonne
+512|La Corte Sognante
+513|Comune
+514|Raro
+515|Ultra-Raro
+516|Mega-Raro
+517|Una caccia
+518|Duello vinto contro {0}
+519|Duello perso contro {0}
+520|Duello vinto
+521|Duello perso
+522|Premio di duello verificato
+523|Posta di duello verificata
+524|Serie di giorni
+525|Concessione dello sviluppatore
+526|Piano {0} riconquistato
+527|Taglia dell’Ascesa
+528|Dono del Primo Risvegliato
+529|Reliquia acquistata
+530|Doppioni venduti
+531|Reliquia venduta
+532|Potenziamento rimborsato
+533|Reliquia potenziata
+534|Dono del Fondatore
+535|Grazie per aver provato Awakened
+536|Bonus del mercante
+537|{0}: sconfitto
+538|Boss ucciso
+539|Caccia avviata: {0}
+540|Caccia al boss avviata
+541|Accesso giornaliero
+542|Bonus giornaliero
+543|Anime iniziali
+544|Dono della prima installazione
+545|Costo co-op restituito
+546|Costo d’ingresso co-op
+547|Caccia co-op
+548|Completato: {0}
+549|Dungeon co-op completato
+550|Dungeon co-op
+551|Anime guadagnate
+552|Anime spese
+553|Ancora nessun movimento di anime.
+554|Guadagna o spendi anime e appariranno qui.
+555|Saldo: {0}
+556|{0}{1} anime
+557|Mostra {0} movimenti di anime precedenti
+558|Mostra precedenti · {0}
+559|Oggi
+560|Ieri
+561|RELIQUIA
+562|Venduta: +{0} anime
+563|Limite raggiunto
+564|Doppione
+565|Nuova reliquia
+566|Co-op
+567|Solo
+568|Una reliquia
+569|Non ancora vista
+570|Ancora nessuna reliquia ottenuta.
+571|{0} drop
+572|Mostra {0} drop precedenti
+573|CACCIA IN TRIO
+574|CACCIA IN DUO
+575|CACCIA IN SOLITARIA
+576|LA FAME
+577|Questa settimana
+578|ha fame: 2× anime · +1% fortuna reliquie.
+579|PORTALE DI RANGO {0}
+580|VAI ›
+581|LA STRADA
+582|passi · media giornaliera
+583|LA SCALA
+584|rampe · media giornaliera
+585|LA QUIETE
+586|notti da 7h+ · a settimana
+587|IL FERRO
+588|giorni di allenamento · a settimana
+589|NON MISURATO
+590|SU DI GIRI
+591|IN RISERVA
+592|STABILE
+593|Finestra di Stato
+594|Forgia lo sfondo della tua Licenza
+595|Chiudi
+596|FINESTRA DI STATO
+597|RANGO DEL PORTALE
+598|LATENTE
+599|CONDIZIONE · {0}
+600|MISURATO SU 30 GIORNI DI DATI VERIFICATI.
+601|QUI I DATI SCRITTI A MANO NON ESISTONO.
+602|FORGIA LICENZA: SFONDO PER LA SCHERMATA DI BLOCCO
+603|CHIUDI FINESTRA
+604|FORGIATURA…
+605|Licenza forgiata. Salvala e impostala come schermata di blocco.
+606|{0} · RANGO {1}
+607|RISVEGLIATO
+608|SCALA
+609|QUIETE
+610|XP TOTALI
+611|SERIE MIGLIORE
+612|PIANO PIÙ ALTO
+613|BOSS ABBATTUTI
+614|VERIFICATO DAL SISTEMA · FORGIATO {0}
+615|LA SALITA È LA PROVA
+616|LA PIETRA DELLA MISURA
+617|ACCETTA LA MISURA
+618|ERRORE DI MISURA
+619|Il tuo corpo segna {0}. Il tuo rango del portale dice {1}.
+620|La pietra non è fatta per cacciatori che superano le proprie carte.
+621|IL SISTEMA SALDA IL SUO DEBITO: LA TUA PROSSIMA CACCIA È GRATIS.
+622|LATENTE · {0}
+623|La pietra ti ha misurato di nuovo. È soddisfatta, per ora.
+624|MEDIA
+625|Una richiesta, che ho fatto a nove cacciatori in nove secoli: percorri una strada per me. Non per le anime, non per le classifiche. Prima che io attraversi di nuovo: un solo giorno da 10 rampe, salite in un giro di sole. Fallo e ti dirò cos’ero prima di essere grigio. — G.P.
+626|PAGINA DI STORIA I, COS’ERA: fu il primo architetto della Torre, colui che costruì i cento piani, e l’unico che non li salì mai.
+627|Una lettera è scivolata sotto la tua porta.
+628|Il Pellegrino ha mantenuto la parola. Una pagina di storia ti attende nella Corrispondenza.
+629|LETTERA {0}{1} · {2}{3}
+630|· L’ATTRAVERSAMENTO È RIUSCITO
+631|La Corrispondenza
+632|LA CORRISPONDENZA
+633|CHIUDI IL CASSETTO
+634|Ancora nessuna lettera. Affronta il Pellegrino Grigio: che tu vinca o perda, lui scrive. Scrive sempre.
+635|PRIMO COMANDAMENTO: CAMMINA. 4.000 passi verificati prima di mezzanotte.
+636|SALI
+637|SECONDO COMANDAMENTO: SALI. 5 rampe verificate prima di mezzanotte.
+638|RESISTI
+639|TERZO COMANDAMENTO: RESISTI. 6.000 passi verificati prima di mezzanotte.
+640|SECONDO COMANDAMENTO: LA SCALA TI È PRECLUSA. CAMMINA per 8.000 passi verificati prima di mezzanotte.
+641|Un portale nascosto si è aperto nel tuo primo dungeon.
+642|Tre statue. Tre comandamenti. Uno al giorno.
+643|Rispettalo e il primo sguardo si spegne. Infrangilo e il giorno si ripete. Il portale è paziente.
+644|AFFRONTA LE STATUE
+645|Lo sguardo {0} si spegne. Il comandamento {1} è stato rispettato.
+646|IL DOPPIO DUNGEON
+647|LA SCALA È PRECLUSA
+648|Nessuna scala ti risponde. Il portale non punisce ciò che non può offrire.
+649|Gli occhi della statua si accendono. Il giorno si ripete: il portale è paziente.
+650|RIUSCITO
+651|Lo sguardo {0} si spegne. Il comandamento {1} è rispettato.
+652|Tre sguardi, spenti. L’altare ti accetta.
+653|RISVEGLIATO ALL’ALTARE: pochi lo sono mai stati.
+654|Oltre l’altare ti attende la tua prima vera caccia. È già pagata.
+655|Ti ci porto io.
+656|ENTRA NEL PRIMO PORTALE
+657|IL DOPPIO DUNGEON · GIORNO {0} DI 3{1}
+658|· IL GIORNO SI RIPETE
+659|Apple Salute scollegata · Ricollega
+660|Questo sguardo è già spento. Conserva ciò che hai fino a mezzanotte.
+661|{0} di {1} finora. Il portale è paziente.
+662|HO CAPITO
+663|VENDICATO
+664|{0} ha abbattuto il Piano {1}
+665|In tuo nome.
+666|⚔ Hai vendicato {0} al Piano {1}: +{2} anime.
+667|Il Guardiano di Cenere
+668|Il Sovrano Vuoto
+669|Il Colosso Pallido
+670|Il Tiranno della Tomba
+671|Il Leviatano di Sale
+672|Il Re di Boscospino
+673|La Matriarca di Brace
+674|L’Abate Annegato
+675|Il Portale del Mondo
+676|Il Portale del Mondo ha lasciato {0}{1}
+677|. Ne avevi già il massimo, quindi è stato venduto per {0} anime.
+678|Dom
+679|Lun
+680|Mar
+681|Mer
+682|Gio
+683|Ven
+684|Sab
+685|gen
+686|feb
+687|mar
+688|apr
+689|mag
+690|giu
+691|lug
+692|ago
+693|set
+694|ott
+695|nov
+696|dic
+697|MVP del Portale del Mondo, {0}
+698|Tu
+699|anime
+700|Il tuo danno ·
+701|I tuoi colpi ·
+702|{0}Taglia ·
+703|Il Portale del Mondo è caduto
+704|cacciatori ·
+705|passi
+706|Un mostro · tutti noi
+707|Abbattuto
+708|MVP del Portale del Mondo ·
+709|Battaglie di Squadra
+710|NUOVO
+711|Dom {0} {1}
+712|· domani
+713|· tra {0} giorni
+714|Prossimo boss
+715|Un nuovo boss ogni domenica
+716|Ultimo giorno
+717|Nuovo boss
+718|{0}Fatto
+719|Passi
+720|Rampe
+721|Sonno
+722|PV rimasti
+723|Altri
+724|F {0}
+725|La tua gilda
+726|{0} passi · {1} rampe · {2} di sonno
+727|Conta dopo {0} giorni nell’app.
+728|{0} di {1}{2}
+729|· {0} in attesa
+730|Sul Muro dei Vincitori.
+731|Premio riscosso.
+732|Premio in arrivo.
+733|Il Muro dei Vincitori richiedeva
+734|Raggiungi
+735|per il Muro dei Vincitori.
+736|{0}Finale
+737|Conta dal giorno {0}
+738|Attacco in corso…
+739|{0}Colpisci con {1} passi
+740|Danno
+741|· {0} passi in attesa
+742|passi.
+743|Cammina per
+744|in più per il Muro dei Vincitori.
+745|I passi contano dal giorno {0}
+746|Colpi
+747|Ancora nessun colpo.
+748|Muro dei Vincitori
+749|Ancora nessun nome.
+750|Abbattuto
+751|MVP
+752|Il Muro dei Vincitori
+753|{0}% del danno entro domenica.
+754|La taglia
+755|{0} anime a testa
+756|{0} reliquie di rango S · {1} arma mitica
+757|I primi 3 per danno.
+758|{0} passi entro domenica.
+759|I primi 3 per passi.
+760|Colpi recenti
+761|Migliori cacciatori
+762|L’uccisione
+763|Come un passo diventa un colpo
+764|Condividi i progressi
+765|Fase {0} di 4
+766|rampe
+767|e
+768|sonno
+769|di ogni cacciatore lo colpiscono.
+770|Ogni
+771|passo verificato
+772|di ogni cacciatore lo colpisce.
+773|{0}Cammina
+774|Passi da Apple Salute
+775|{0}Sali
+776|Rampe, fino a 50 al giorno
+777|{0}Dormi
+778|Da un tracker, fino a 9h a notte
+779|I passi contano dal tuo telefono
+780|{0}Verifica
+781|La sincronizzazione con Salute li conferma
+782|{0}Colpisci
+783|1 passo = 1 PV in meno al portale
+784|Gilda chiamata oggi
+785|Chiama a raccolta la gilda
+786|La tua squadra
+787|{0}Passi
+788|{0}Rampe
+789|In linea
+790|In ritardo
+791|{0}MVP
+792|{0}Assente
+793|{0}Sostituto
+794|Cacciatori
+795|Da cacciatori usciti:
+796|In attesa
+797|Tempo fermo · {0}h rimaste
+798|Servono altri cacciatori.
+799|{0}h rimaste
+800|Finisce {0}
+801|Membri
+802|: squadra
+803|La prossima estrazione
+804|di {0} apre
+805|Sei nella prossima estrazione.
+806|Libero
+807|Nuovo record
+808|In mano da {0}{1}
+809|{0}Il Trono
+810|Nessuna squadra ha battuto il Dio Ghignante. Chi lo batte più in fretta entro {0} ore si prende il trono.
+811|Ha preso il trono a
+812|La prima a batterlo. Batti
+813|per prenderti il trono.
+814|Albo d’Onore
+815|Ancora nessuna vittoria
+816|Rango S
+817|6 cacciatori ·
+818|{0} passi
+819|{0} rampe
+820|cacciatori nei raid
+821|Nessun raid
+822|Impossibile caricare i raid.
+823|Caricamento…
+824|Altre squadre
+825|Raid in corso
+826|Il prossimo raid parte con 6 cacciatori liberi.
+827|Finiti da poco
+828|{0}Vinto
+829|Tempo scaduto
+830|Vinto
+831|Portale del Mondo
+832|Raid
+833|{0} in corso
+834|0 in corso
+835|Il portale si sta ancora caricando. Riprova tra un momento.
+836|Già contato.
+837|Accedi con Apple per chiamare la tua gilda.
+838|Impossibile suonare il corno ora.
+839|Hai già chiamato la tua gilda oggi.
+840|Corno di raccolta inviato a {0}{1}
+841|Ancora nessuna gilda da chiamare: aggiungi prima un cacciatore.
+842|Il Portale del Mondo è ABBATTUTO: tutto il server di Awakened ha sconfitto {0} questa settimana.
+843|Il Portale del Mondo ({0}) è abbattuto al {1}% su Awakened.
+844|Ho inflitto {0} del danno. Ogni passo, rampa e ora di sonno conta.
+845|Ci sono anche i miei {0} colpi. Ogni passo verificato conta.
+846|Progressi copiati: incollali per inviarli
+847|La condivisione non è supportata su questo dispositivo
+848|IL GIORNO LUNGO
+849|Ventimila passi verificati in un solo giorno. La strada se n’è accorta.
+850|LA GUARDIA DELL’ALBA
+851|Cinque albe in sette giorni, sveglio prima del sole. Anche il Sistema tiene quelle ore.
+852|IL SIGILLO TARDIVO
+853|Ogni voto mantenuto, sigillato nell’ultima ora del giorno. La disciplina non va a letto presto.
+854|IL GIURAMENTO DEL LUNEDÌ
+855|Quattro lunedì di fila, ferro in mano. I più si arrendono al primo.
+856|LA TRIPLA CACCIA
+857|Tre portali affrontati insieme. Avidità, o coraggio. Il registro non fa distinzioni.
+858|LA SCALA DEL SECOLO
+859|Cento rampe verificate in una settimana. Il Pellegrino ha rallentato per guardare.
+860|SETTE NOTTI QUIETE
+861|Sette notti di vero riposo, senza interruzioni. L’Insonne non riesce a guardarti.
+862|DIECI DA DIECIMILA
+863|Diecimila passi, dieci giorni di fila. È questo che gli antichi testi intendevano con percorrere il cammino.
+864|IL TESORO
+865|Cinquemila anime, mai spese. Il Mercato sussurra il tuo nome.
+866|LA BORSA VUOTA
+867|Una fortuna guadagnata, e niente messo da parte. Il Sistema rispetta chi spende.
+868|IL TREDICESIMO
+869|Piano tredici, il giorno tredici. La Torre ha senso dell’umorismo. Non è gentile.
+870|L’UCCISIONE SENZA ALBA
+871|Un boss abbattuto prima delle sette. Non ha mai visto il mattino. Neanche tu.
+872|IL VIANDANTE DEGLI ECHI
+873|Un amico vendicato nella Torre. Non è più in ginocchio, perché tu non l’hai permesso.
+874|LA LEGIONE
+875|Due ombre marciano dietro di te. Non è più una scorta. È l’inizio di una processione.
+876|MEZZA CAMERA DEL TESORO
+877|Venticinque reliquie possedute insieme. Il Registro della Collezione ora gira le pagine per te.
+878|LE DUE SETTIMANE PERFETTE
+879|Quattordici giorni perfetti, di fila. Il Sistema ha controllato due volte i propri registri.
+880|IL CORRISPONDENTE
+881|Quattro lettere conservate. Lui nota i cacciatori che tengono le sue lettere.
+882|IL MESE D’ACCIAIO
+883|Trenta giorni di cammino, nessuno sotto gli ottomila. La strada ha iniziato a camminare con te.
+884|IL FANTASMA DELLA MARATONA
+885|Venticinquemila passi in un giro di sole. Lo Spettro ha presentato reclamo.
+886|DODICI PORTALI SPENTI
+887|Dodici boss diversi abbattuti. Il dungeon sta finendo le stanze in cui nascondersi.
+888|RIPOSO E FERRO
+889|Allenamento duro e sette ore di sonno, cinque giorni di fila. L’Ascesa Insonne ti manda i suoi saluti.
+890|IL GIORNO VERSO IL CIELO
+891|Cinquanta rampe in un solo giorno. La Spina del Mondo ha sentito dei passi sulla schiena.
+892|IL QUARANTESIMO LUCCHETTO
+893|Quaranta piani della Torre, aperti. Restano sessanta lucchetti. L’architetto conta con te.
+894|IL PATTO INTATTO
+895|Una fiamma di trenta giorni con un solo cacciatore. Molti matrimoni reggono meno.
+896|IL CUSCINO DEL DRAGO
+897|Ventimila anime possedute insieme. Le cose con le ali se ne sono accorte.
+898|MISSIONE NASCOSTA COMPLETATA: {0}
+899|+{0} anime. Questa missione non appare in nessun elenco. Non c’è mai stata.{1}
+900|◈ FRAMMENTI RECUPERATI
+901|Anomalie
+902|ANOMALIE
+903|CHIUDI
+904|Niente di registrato. Eppure lo scaffale esiste.
+905|MISSIONI NON DOCUMENTATE ANCORA DA TROVARE: {0}
+906|Ogni boss che sconfiggi ha 1 possibilità su {0} di lasciare la sua ombra.
+907|Le tue ombre si rialzano. L’esercito marcia di nuovo.
+908|Le tue ombre si inginocchiano, affamate. Aspettano: non se ne vanno.
+909|Ombra di {0}
+910|l’Abbattuto
+911|SORGI: {0} si unisce al tuo esercito.
+912|TOCCA PER SIGILLARE IL PATTO
+913|SORGI.
+914|Un’ombra mitica. Marcia in uno slot tutto suo. +{0}% di potenza.
+915|Marcia con te nell’Ascesa. +{0}% di potenza.
+916|I tuoi slot sono pieni. Fai riposare un’ombra nell’Esercito delle Ombre per farla marciare.
+917|Tutti e {0} gli slot marciano già. Falne riposare una prima.
+918|OMBRA MITICA
+919|OMBRA DI RANGO {0}
+920|· IN GINOCCHIO
+921|IN MARCIA
+922|Ancora nessuna ombra. {0}
+923|Esercito delle Ombre
+924|ESERCITO DELLE OMBRE
+925|{0}{1} IN MARCIA · {2} SLOT AL TUO RANGO{4}
+926|· L’ESERCITO SI INGINOCCHIA (a digiuno da {0} giorni)
+927|ESERCITO DELLE OMBRE · {0} ›
+928|{0} · IN GINOCCHIO
+929|Ombra di
+930|+{0}% in ogni lotta dell’Ascesa · marcia con te
+931|una serie Perfetta di {0} giorni
+932|n. {0} nella classifica dei Passi
+933|i primi 10 nella classifica dei Passi
+934|si è unito alla tua Gilda
+935|CACCIATORE
+936|BOSS
+937|Aggiungi cacciatori per confrontare i progressi della gilda.
+938|SCONOSCIUTO
+939|Nessuna impresa nelle ultime 24 ore.
+940|Patto con {0}
+941|Entra in una caccia co-op con {0} per iniziare una serie di Patto: fate squadra ogni giorno, che vinciate o perdiate, per tenere viva la fiamma.
+942|🔥 Serie di {0} giorni
+943|: fate squadra anche oggi per tenerla accesa.
+944|Serie interrotta
+945|: un dungeon co-op insieme oggi accende una nuova fiamma.
+946|Record assoluto:
+947|giorni di fila.
+948|Legame:
+949|{0} co-op sconfitti insieme.
+950|Ultima caccia: {0}{1}.
+951|ETERNA
+952|INFERNO
+953|VAMPA
+954|FIAMMA
+955|ESCA
+956|SCINTILLA
+957|Rimuovi cacciatore
+958|Annulla
+959|Rimuovi
+960|{0}, ancora nessun legame
+961|ancora nessun legame
+962|{0}Al sicuro
+963|rimaste
+964|{0}, fiamma di {1} giorni
+965|Legame: {0} {1}
+966|Ancora nessuna fiamma
+967|La vostra prima caccia insieme la accende.
+968|La vostra fiamma si sta spegnendo
+969|Entra in una caccia con {0} prima di mezzanotte: vincere o perdere non importa, basta esserci per tenerla accesa.
+970|Rimaste
+971|Al sicuro per oggi
+972|Avete risposto insieme alla chiamata: {0} vi attende, e la fiamma continua ad ardere.
+973|La fiamma si è spenta
+974|Iniziate una caccia insieme per accendere una nuova serie.
+975|Prossimo livello
+976|Ancora {0} giorni
+977|insieme per accendere il livello {0}{1}.
+978|Legame più alto
+979|La fiamma eterna: nessun legame arde di più.
+980|Patto forgiato {0} ·
+981|Rango {0}
+982|Giorni di Fiamma
+983|Giorni
+984|Insieme
+985|Record
+986|Fiamma Migliore
+987|Boss
+988|Sconfitti
+989|La Catena
+990|Ultimi 14 giorni
+991|Cacciato insieme
+992|Picco assoluto
+993|Oggi: non ancora
+994|Entrate Insieme nel Dungeon
+995|Riaccendi la Fiamma
+996|Cacciate Insieme
+997|Cacciate Ancora
+998|Le cacce giornaliere con {0} sono disattivate
+999|Cacci con {0} ogni giorno
+1000|RIPRENDI
+1001|Impossibile raggiungere il server. Riprova.
+1002|legami accesi
+1003|{0} il più caldo
+1004|Cacce giornaliere con gli amici disattivate ·
+1005|ATTIVA
+1006|Cacce giornaliere con gli amici attive ·
+1007|DISATTIVA
+1008|Ancora nessun patto.
+1009|Entra in una caccia co-op con un amico per accendere la prima fiamma: vincere o perdere non importa, basta esserci insieme per tenerla accesa.
+1010|cerca un cacciatore…
+1011|Cerca un cacciatore
+1012|Indietro
+1013|Co-op · Serie di Dungeon
+1014|Fiamme dei Patti
+1015|Tocca una fiamma per vedere il vostro legame
+1016|Aggiungi Amico
+1017|Invita un Cacciatore
+1018|Ricevete entrambi 500 anime
+1019|Inserisci il nome di un cacciatore.
+1020|Accedi per aggiungere amici.
+1021|Impossibile inviare la richiesta.
+1022|Ora siete amici.
+1023|Siete già amici.
+1024|Richiesta già in attesa.
+1025|Richiesta di amicizia inviata.
+1026|Errore di rete
+1027|{0} ABBATTUTI
+1028|Raid
+1029|Feste
+1030|Rango {0}
+1031|CO-OP
+1032|ABBATTUTI
+1033|Ancora nessun boss abbattuto.
+1034|Ancora nessuna caccia co-op registrata: chiama un alleato dai Patti.
+1035|Ancora nessuna caccia registrata. D’ora in poi ogni uccisione appare qui nel momento in cui accade.
+1036|con {0}
+1037|SCONFITTA
+1038|+{0} anime
+1039|ha sconfitto
+1040|ha completato
+1041|Sconosciuto
+1042|Ombre
+1043|Traguardi
+1044|Drop
+1045|Anime
+1046|Salute
+1047|Gilda
+1048|Imprese
+1049|Vedi altri {0}
+1050|ha battuto il Piano {0} e ottenuto il titolo
+1051|Club dei 100K Passi
+1052|Albo d’Onore dei Passi
+1053|{0} boss
+1054|OGGI
+1055|IERI
+1056|QUESTA SETTIMANA
+1057|PRIMA
+1058|· venduto per {0} anime
+1059|Ti piace
+1060|Mi piace
+1061|Ha dormito
+1062|+{0}% in ogni lotta dell’Ascesa
+1063|Ombre evocate
+1064|Il boss del raid
+1065|Raid completato
+1066|Drop mitico
+1067|CACCIATORI
+1068|Questa impresa non è più nelle tue attività.
+1069|Puoi mettere mi piace a un massimo di 12 imprese al minuto. Riprova tra un momento.
+1070|Impossibile mettere mi piace ora.
+1071|♥ MI PIACE ALLE TUE IMPRESE
+1072|{0} NUOVI
+1073|MI PIACE
+1074|· +{0} anime
+1075|Ancora niente.
+1076|Un’uccisione ripaga sempre
+1077|2× la sua posta
+1078|Un’uccisione ripaga
+1079|: ogni rango tranne {0}.
+1080|L’Usurpatore
+1081|La corona ora è solo mia.
+1082|Anche rubata, pesava.
+1083|Il Pretendente
+1084|Un trono. Un pretendente. Io.
+1085|Ho portato la maschera troppo a lungo.
+1086|Testa di Zanne
+1087|Non lascerai questa torre.
+1088|Mordi… la mano…
+1089|Testa di Fuoco
+1090|Bruciate. Tutti voi, bruciate.
+1091|Il fuoco… continua senza di me.
+1092|Testa di Fumo
+1093|Non puoi colpire ciò che non vedi.
+1094|Solo fumo… dopotutto.
+1095|Tre Teste
+1096|Forma Dormiente
+1097|Forma Risvegliata
+1098|Il primo sigillo si spezza.
+1099|Forma Berserker
+1100|Il secondo sigillo si spezza.
+1101|Evoluzione Suprema
+1102|Forma Suprema
+1103|L’ultimo sigillo si spezza.
+1104|L’Alchimista
+1105|Il Picchiatore
+1106|Lo Scudo
+1107|Forma del Veleno
+1108|Atto II · La Prima Fiala
+1109|Forma dalle Molte Braccia
+1110|La Seconda Fiala
+1111|Forma dell’Ultima Fiala
+1112|Atto III · L’Ultima Fiala
+1113|Ogni bestia di questi piani è uscita dalle mie fiale.
+1114|Dunque sei tu che rompi le mie opere.
+1115|L’Architetto ha costruito questa torre. Io l’ho riempita.
+1116|Ecco i miei migliori. Erano uomini, un tempo.
+1117|Vorresti colpire il creatore? Audace.
+1118|Che spreco. Ne farò un altro.
+1119|Bene. Lo farò da solo.
+1120|Facciamo un esperimento. Scegline una.
+1121|Ancora.
+1122|Ultima possibilità. Scegli bene.
+1123|Una cura. Due maledicono.
+1124|Hm. Che fortuna.
+1125|Ah. Quella brucia.
+1126|Senti la forza che ti lascia?
+1127|Non ancora. Ne ho tenute tre per me.
+1128|Oh... così va meglio.
+1129|Ancora. Me ne serve ancora.
+1130|Sei mani. Sei volte il lavoro.
+1131|Pensavi che ne avrei lasciata una inutilizzata?
+1132|Questa l’ho fatta per te.
+1133|Bevila tutta.
+1134|L’Architetto... non sarà così gentile.
+1135|Un ottimo esemplare. Terrò ciò che ne resta.
+1136|Di ritorno per un’altra dose?
+1137|Atto I · Il Creatore
+1138|Abbatti prima i suoi Bruti. Finché stanno in piedi, è intoccabile.
+1139|La sua salute è di nuovo piena. La tua no.
+1140|PIANO 104 · TRE FIALE
+1141|L’Alchimista Resiste
+1142|Piano 104 Conquistato
+1143|Creatore + Bruti
+1144|L’Architetto
+1145|La Fonderia
+1146|Costrutto
+1147|Corona d’Assedio
+1148|Corona del Caveau
+1149|Corona dell’Oracolo
+1150|Corona del Reliquiario
+1151|Il Telaio
+1152|In Fiamme
+1153|Ho disegnato ogni piano di questa torre. Tu sei l’ultima linea che cancellerò.
+1154|Dunque. Chi ha scalato la mia torre.
+1155|Ho disegnato ogni scala su cui hai sanguinato. A ogni bestia che hai ucciso ho dato una stanza.
+1156|L’Alchimista l’ha riempita. Io l’ho costruita. E ciò che costruisco, posso disfarlo.
+1157|Vieni. Ti mostro come si fa una torre.
+1158|Di nuovo qui. Ho ridisegnato i progetti.
+1159|Graffi la pietra. La pietra non se ne accorge.
+1160|Dallo stampo. Fuso, raffreddato, inviato.
+1161|Un altro.
+1162|La Fonderia non si stanca mai.
+1163|Macerie. Ne ho altri.
+1164|Hai distrutto la mia Fonderia? Allora costruirò con le mie mani.
+1165|Basta.
+1166|Vuoi vedere cosa regge questa torre? Guarda giù.
+1167|Ecco cosa sono. Ogni sua pietra si ricorda di te.
+1168|Assedio. Resisti, se ci riesci.
+1169|Caveau. Niente di ciò che fai conterà.
+1170|Oracolo. Vedo la tua prossima mossa prima di te.
+1171|Reliquiario. Aprilo. Ti sfido.
+1172|Il mio telaio... non importa. La corona regge.
+1173|Il telaio è di nuovo in piedi. E brucia.
+1174|Rovina.
+1175|Veleno. Che cosa adatta.
+1176|La tua forza? Me la riprendo.
+1177|La tua armatura è sempre stata mia.
+1178|Un dono. Anch’io sbaglio una linea.
+1179|Hai spezzato ogni forma che ho disegnato.
+1180|Allora brucerò i progetti. E te con loro.
+1181|La torre... è tua.
+1182|Costruisci qualcosa di meglio.
+1183|Cancellato. Come deve essere ogni linea.
+1184|Atto I · La Fonderia
+1185|Atto II · La Vera Forma
+1186|Atto III · In Fiamme
+1187|Distruggi la Fonderia e i Costrutti si fermano. Oppure ignorala e abbatti lui.
+1188|La Corona cambia forma ogni 3 turni. Abbatti il Telaio per bloccarla.
+1189|Diventa più forte a ogni turno. Finiscilo.
+1190|PIANO 105 · IL PIANO FINALE
+1191|L’Architetto Resiste
+1192|La Torre È Tua
+1193|Architetto + Fonderia
+1194|La Soglia
+1195|La Cripta
+1196|La Salita di Cenere
+1197|La Distesa Vuota
+1198|Il Livello Dorato
+1199|Il Ponte Spaccato
+1200|La Corona di Tempesta
+1201|La Distesa Pallida
+1202|I Gradini del Sovrano
+1203|La Cima
+1204|Oltre la Cima
+1205|Misto
+1206|Forza
+1207|Difesa
+1208|Velocità
+1209|Tutta Forza
+1210|Tutta Difesa
+1211|Il Fante Vuoto
+1212|Hai salito dieci piani. La torre ne ha diecimila.
+1213|La Sentinella Pallida
+1214|Nessuno passa finché sto in piedi.
+1215|Il Redivivo di Ferro
+1216|Io mi sono spezzato molto tempo fa. Ti mostro come.
+1217|Lo Spettro Reietto
+1218|Non vedrai il colpo che ti finirà.
+1219|Il Predone di Cenere
+1220|A metà strada. Qui i deboli tornano indietro.
+1221|Il Mangiavoti
+1222|Ogni promessa che hai infranto: le ho mangiate tutte.
+1223|Il Tiranno Dorato
+1224|Inginocchiati, e forse ti lascerò il titolo.
+1225|Il Guardiano Silenzioso
+1226|L’Araldo del Terrore
+1227|La cima conosce il tuo nome. Non ne è colpita.
+1228|Il Primo Risvegliato
+1229|Fui il primo a salire. Nessuno mi ha più raggiunto.
+1230|I Due Pretendenti
+1231|Un trono. Due di noi. Inginocchiati a entrambi, o cadi davanti a entrambi.
+1232|Re Drago Nero
+1233|Tre teste. Un fuoco. Non si è mai spento.
+1234|Il Colosso Eterno
+1235|Tre sigilli mi trattengono. Spezzali, e guarda cosa hai liberato.
+1236|Truce
+1237|Pallido
+1238|Cinereo
+1239|Vuoto
+1240|di Ferro
+1241|Temibile
+1242|Nero
+1243|Scarno
+1244|Spaccato
+1245|Spettrale
+1246|di Brace
+1247|Dolente
+1248|Cupo
+1249|Vile
+1250|Austero
+1251|Umbro
+1252|Guardiano
+1253|Predatore
+1254|Redivivo
+1255|Guscio
+1256|Vigilante
+1257|Predone
+1258|Pellegrino
+1259|Reietto
+1260|Fantasma
+1261|Razziatore
+1262|Accolito
+1263|Vagabondo
+1264|Araldo
+1265|Errante
+1266|Penitente
+1267|Spergiuro
+1268|Contendente
+1269|Rissoso
+1270|Duellante
+1271|Spadaccino
+1272|Élite
+1273|Signore della Guerra
+1274|Sovrano
+1275|Apice
+1276|Monarca
+1277|Maestro
+1278|Hai raggiunto il piano {0} dell’Ascesa.
+1279|Gran Maestro
+1280|Hai salito tutti i 100 piani e battuto il Primo Risvegliato.
+1281|DIVINITÀ
+1282|Batti i Due Pretendenti al piano 101.
+1283|Ammazzadraghi
+1284|Batti il Re Drago Nero al piano 102.
+1285|Il Re
+1286|Batti il Colosso Eterno al piano 103.
+1287|Regina
+1288|LUI.
+1289|Batti l’Alchimista al piano 104.
+1290|LEI.
+1291|Boss Finale
+1292|Batti l’Architetto al piano 105, la cima della torre.
+1293|Batti il Custode del Portale 50 volte, o trovalo: 1% da qualsiasi boss di livello S.
+1294|SCONTRO ALLA PARI
+1295|SUPEREFFICACE
+1296|FAVORITO
+1297|POCO EFFICACE
+1298|RESISTITO
+1299|SANGUE ANCORA CALDO
+1300|Ti sei allenato, e il calore non ti ha lasciato.
+1301|Per trenta minuti la torre cede terreno: +10% di potenza.
+1302|SANGUE CALDO · {0}m
+1303|Jab
+1304|Veloce, affidabile.
+1305|Gancio
+1306|Pugno pesante.
+1307|Fendente
+1308|Un taglio netto.
+1309|Affondo
+1310|Una stoccata decisa.
+1311|Squarcio
+1312|Colpo ampio e pesante.
+1313|Schianto
+1314|Un colpo spaccaossa.
+1315|Colpo del Giuramento
+1316|Un voto fatto acciaio.
+1317|Eclissi
+1318|Colpisce due volte: una nella luce, una nell’ombra.
+1319|Calasogno
+1320|Cade due volte: una da sveglio, una in sogno.
+1321|Tiro Gemello
+1322|Due frecce, a un respiro di distanza.
+1323|Raffica
+1324|Tre tagli veloci.
+1325|Passo Rapido
+1326|Colpisce sempre per primo.
+1327|Mille Tagli
+1328|Una tempesta di lame.
+1329|Brace
+1330|Apre una ferita sanguinante.
+1331|Taglio Rovente
+1332|Un taglio che cova sotto la cenere.
+1333|Immolazione
+1334|Avvolge nelle fiamme.
+1335|Spaccatura
+1336|Riduce l’armatura del 25% (3t).
+1337|Barcollamento
+1338|Stordisce: il nemico salta un turno.
+1339|Terremoto
+1340|Riduce l’armatura del 20% (2t).
+1341|Spezzavolontà
+1342|Il nemico colpisce il 25% più piano.
+1343|Colpo Protettivo
+1344|Colpisce e cura.
+1345|Guardia
+1346|Tieni duro: subisci il 40% in meno per 3 turni.
+1347|Riparo
+1348|Subisci il 35% in meno per 2 turni.
+1349|Concentrazione
+1350|I tuoi colpi fanno il 40% in più.
+1351|Tempra
+1352|Alimenta la tua furia (+40%).
+1353|Schivata
+1354|Rifiuto
+1355|Ti proteggi e ti liberi dalle afflizioni.
+1356|Baluardo

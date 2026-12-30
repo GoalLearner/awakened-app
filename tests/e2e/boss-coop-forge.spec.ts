@@ -101,7 +101,7 @@ const party = (n: number) => {
 };
 const openCoop = async (page: Page) => { await page.evaluate(() => (window as any).__coopOpenDashboard()); await page.locator('[data-coop-hunt="h1"]').dispatchEvent('click'); await expect(page.locator('.chd-battle')).toBeVisible({ timeout: 10_000 }); };
 
-for (const [lang, w, h] of [['en', 430, 932], ['de', 375, 667], ['fr', 375, 667], ['es', 320, 568], ['ja', 375, 667], ['ko', 320, 568], ['pt', 320, 568]] as const) {
+for (const [lang, w, h] of [['en', 430, 932], ['de', 375, 667], ['fr', 375, 667], ['es', 320, 568], ['ja', 375, 667], ['ko', 320, 568], ['pt', 320, 568], ['it', 320, 568]] as const) {
   test(`both pages fit: ${lang} at ${w}x${h}`, async ({ page }) => {
     test.slow();
     await boot(page, { w, h, lang, bosses: { ...hunting(), the_carouser: { engaged: false, kill_count: 1, streak: 0, last_defeated_at: new Date(Date.now() - 50 * H).toISOString() } }, hunt: party(3) });
@@ -257,7 +257,7 @@ test('the raid queue: how many of how many, and the way out', async ({ page }) =
   await expect(b.locator('[data-coop-action="find-cancel"]')).toHaveText('Leave queue');
 });
 
-for (const [lang, w, h] of [['en', 430, 932], ['de', 375, 667], ['fr', 375, 667], ['es', 320, 568], ['ja', 375, 667], ['ko', 320, 568], ['pt', 320, 568]] as const) for (const k of Object.keys(PRE)) {
+for (const [lang, w, h] of [['en', 430, 932], ['de', 375, 667], ['fr', 375, 667], ['es', 320, 568], ['ja', 375, 667], ['ko', 320, 568], ['pt', 320, 568], ['it', 320, 568]] as const) for (const k of Object.keys(PRE)) {
   test(`before a hunt fits: ${k}, ${lang} at ${w}x${h}`, async ({ page }) => { await pre(page, k, { w, h, lang }); expect(await wrong(page, '#coop-fs-overlay')).toEqual([]);
     if (lang !== 'en') expect(await page.locator('#coop-fs-body').innerText()).not.toMatch(/\b(hunters?|souls|every|together|summons?|seat|waiting|party|you|hours|chase|recruit|queue)\b/i); });
 }

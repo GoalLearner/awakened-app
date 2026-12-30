@@ -1,0 +1,446 @@
+0|Cacciatore
+1|L’accesso con Apple è disponibile solo nell’app per iOS.
+2|Accesso non riuscito. Riprova.
+3|Accedi con Apple
+4|Facile
+5|Medio
+6|Difficile
+7|Leggendario
+8|Nuovo su Awakened? Inserisci il codice {0} in Community e riceviamo entrambi 500 anime.
+9|Questo codice non sembra corretto.
+10|La chiamata, accolta
+11|Sei entrato dal Portale di {0}: +{1} anime. La tua richiesta di gilda attende risposta.
+12|+{0} anime: hai risposto alla chiamata.
+13|I premi per gli inviti sono per chi è nuovo al Portale.
+14|Entrare dal Portale di questo cacciatore? Gli invierai una richiesta di gilda e riceverai le tue anime di benvenuto.
+15|La tua chiamata ha avuto risposta
+16|{0} è entrato dal tuo Portale. +{1} anime.
+17|Un cacciatore
+18|FORZA
+19|DIFESA
+20|VELOCITÀ
+21|Trasforma i tuoi passi e il tuo sonno in un RPG.
+22|L’Insonne
+23|Una creatura nata dalle notti agitate.
+24|Una creatura nata dalle notti agitate. Si nutre delle ore in cui avresti dovuto dormire.
+25|Dormi almeno 6,5 ore in una sola notte
+26|Dormi almeno 6,5 ore in una sola notte. Ogni notte in cui raggiungi questa soglia sconfigge il boss per quella caccia.
+27|Il Lupo d’Acciaio
+28|Un lupo forgiato dai chilometri.
+29|Percorre i confini di ogni distanza che hai mai camminato. Muoviti abbastanza e gli cammini accanto. Fermati e resti indietro.
+30|Le Fauci Gemelle
+31|La Marcia Senza Riposo
+32|Il Terrore in Corsa
+33|Il Monarca Vuoto
+34|I Guardiani Scarni
+35|Il Coro Spezzato
+36|Il Titano Spaccato
+37|La Triplice Corte
+38|Il Segugio del Crocevia
+39|La Sentinella Trina
+40|Il Colosso Trinità
+41|Il Re Mirmidone
+42|I Viandanti Aggiogati
+43|Gli Ascesi in Catene
+44|I Re Vincolati
+45|Il Serafino Dimezzato
+46|Il Dio Ghignante
+47|Lo Spettro della Slitta
+48|Le sue campane suonano su strade che nessuno percorre più.
+49|Attraversa la tempesta su una slitta rotta e raccoglie le strade che la gente ha smesso di percorrere. Fai cinquemila passi oggi e le campane tacciono.
+50|Fai almeno 5.000 passi oggi
+51|Fai almeno 5.000 passi oggi (Apple Salute). Cade da solo: non c’è nessuna caccia da avviare.
+52|La tempesta si è tenuta la strada.
+53|Il Guardiano del Camino
+54|Sorveglia ogni scala che porta in alto e fuori.
+55|Si avvolge intorno al camino più alto della città e tiene le scale al buio. Sali quattro rampe oggi e la sua lanterna si spegne.
+56|Sali almeno 4 rampe oggi
+57|Sali almeno 4 rampe di scale oggi (Apple Salute). Cade da solo: non c’è nessuna caccia da avviare.
+58|Le scale sono rimaste al buio.
+59|Il Gozzovigliatore
+60|Tiene una lunga tavolata, e i suoi ospiti se ne vanno di rado.
+61|Tiene corte in fondo a ogni tromba di scale e versa scuse per salire comodi. Supera lui in salita, quattro rampe in un giorno qualsiasi, e la tavola resta vuota.
+62|Sali almeno 4 rampe verificate oggi
+63|Ha vinto la tavola. Le scale sono rimaste da salire.
+64|Il Guardiano di Ferro
+65|L’acciaio ricorda ciò che la carne dimentica.
+66|Sta sulla soglia della forgia, e il prezzo del passaggio è il ferro sollevato. Salta il lavoro e il portale si chiude. Guadagnatelo e la via si apre, per oggi.
+67|Allenamento verificato (almeno 10 min) oggi
+68|Completa almeno 10 minuti di allenamento verificato da Apple Salute oggi. Ogni allenamento valido conta per sconfiggere il boss di quel giorno.
+69|Il Viandante di Vetro
+70|A ogni passo che fa, te ne chiede uno in più.
+71|Una cosa dalle lunghe gambe di vetro pallido che cammina davanti a te. Tieni il suo passo oggi e ti lascia passare. Resta indietro e prosegue senza di te.
+72|Raggiungi almeno 3.000 passi oggi (verificati da Apple Salute). Ogni giorno in cui raggiungi la soglia sconfigge il boss per quel giorno.
+73|Il Tiranno dei Sogni
+74|Regna sulle ore che gli concedi. Concedigliene meno e regnerà meno.
+75|Una figura incoronata che riscuote ogni notte a cui rinunci. Il prezzo della sua ritirata è il riposo profondo che dovevi a te stesso: almeno sette ore e un quarto.
+76|Dormi almeno 7 ore e 15 minuti in una sola notte (verificato da Apple Salute). Ogni notte in cui superi la soglia sconfigge il boss per quella notte.
+77|Lo Spettro della Maratona
+78|Un fantasma che segue ogni strada che non hai finito.
+79|Un fantasma che segue ogni strada che non hai finito. Svanisce solo quando i tuoi passi durano più della sua ombra.
+80|La strada è svanita prima che la distanza fosse tua.
+81|Il Corriere di Cenere
+82|Porta una lettera che non consegnerà mai.
+83|Un corriere bruciato fino al grigio da una strada senza fine, che porta ancora una lettera che nessuno leggerà. Non ha mai smesso di camminare. Cammina più di lui in un solo giorno e la lettera viene finalmente posata.
+84|Il corriere ha proseguito. La lettera è ancora sigillata.
+85|Il Cavaliere Pallido
+86|Precede ogni strada e ti aspetta dove ti fermi.
+87|Un cavaliere senza volto su un cavallo senza respiro. Precede ogni viaggiatore e lo attende nel punto in cui si arrende, contando. Superalo per un giorno e non avrà più dove aspettare.
+88|Il cavaliere ti ha atteso nel punto in cui ti sei fermato.
+89|Il Divoratore d’Orizzonte
+90|Cammina fino al bordo del mondo e lo inghiotte.
+91|Qualcosa di immenso che cammina verso l’orizzonte e lo divora, chilometro dopo chilometro, così che nessun altro possa raggiungerlo. Solo chi in un giorno cammina più di quanto lui possa inghiottire si riprende l’orizzonte.
+92|L’orizzonte è stato divorato prima del tuo arrivo.
+93|Il Cavaliere della Fornace
+94|Un cavaliere sigillato dentro una forgia viva.
+95|Un cavaliere sigillato dentro una forgia viva. Cede solo a chi solleva sotto il fuoco e brucia fino in fondo alla prova.
+96|Allenamento di forza verificato E almeno 150 kcal attive prima che scada la caccia
+97|Completa un allenamento di forza verificato e brucia almeno 150 kcal di energia attiva nelle 24 ore di caccia. Servono entrambe le condizioni.
+98|La forgia si è raffreddata prima della fine della prova.
+99|Il Folletto del Sudore
+100|Fugge appena inizi a sudare.
+101|Una piccola cosa maligna che vive delle calorie che non bruci mai. Non sopporta il caldo: fatti una bella sudata e si disperde come scintille.
+102|Il folletto è durato più del giorno, grasso di fuoco mai bruciato.
+103|L’Ingordo di Brace
+104|Ingrassa con ogni caloria che lasci da bruciare.
+105|Una bestia ingobbita che inghiotte il fuoco che non consumi. Ogni ora di ozio la nutre. Brucia abbastanza in un giorno e il suo ventre si raffredda.
+106|L’ingordo ha mangiato tutto il giorno e non ha mai avuto fame.
+107|Il Guardiano dell’Arsura
+108|Sorveglia il confine tra riposo e sforzo.
+109|Un guardiano di ferro con una fornace al posto del cuore. Non lascia passare chi non ha speso vera fatica, e si fa da parte solo per chi brucia fino in fondo alla prova.
+110|Il guardiano ha tenuto il portale. Il fuoco non è bastato.
+111|L’Idra della Fornace
+112|Ogni caloria che bruci le toglie una testa.
+113|Un serpente di tubi di ferro e bocche di fornace, avvolto a una fonderia in fiamme. Ogni testa soffia il fuoco che non hai speso. Brucia abbastanza in un giorno e ogni testa si spegne.
+114|All’idra sono ricresciute le teste prima della fine del giorno.
+115|Il Divoratore d’Inferno
+116|Mangia il fuoco. Devi bruciare di più.
+117|Un demone affamato che ingoia le fiamme intere. Niente di ordinario lo sazia. Solo un giorno di vero fuoco, bruciato da te, è troppo caldo per lui.
+118|Il divoratore ha ingoiato il giorno e aveva ancora fame.
+119|Il Colosso Calorico
+120|Una montagna fatta di ogni pasto mai consumato.
+121|Un titano di roccia fusa con un sole che gli arde nel petto, fatto di ogni caloria che il mondo ha lasciato inutilizzata. Non cade in una buona giornata. Cade in una grande.
+122|Il colosso è rimasto in piedi. Milleduecento erano troppe oggi.
+123|Il Colosso Asceso
+124|Un gigante incatenato sopra la scala tra terra e cielo.
+125|Un gigante incatenato sopra la scala tra terra e cielo. Si indebolisce solo quando sali.
+126|La torre si è sigillata prima che raggiungessi la cima.
+127|Il Pellegrino Grigio
+128|Attraversa il mondo in sette giorni. Sali a incontrarlo prima che passi.
+129|Di tanto in tanto una figura grigia attraversa l’orizzonte, e tutto ciò che sfiora si fa silenzioso. Non si può battere in corsa né affrettare: si può solo incontrare, gradino dopo gradino, per tutta la sua traversata. Chi sale abbastanza prima del settimo giorno ottiene ciò che il Pellegrino porta: non se ne va mai a mani vuote, e non premia mai chi resta fermo.
+130|Sali almeno 42 rampe di scale verificate (Apple Salute) in sette giorni di fila. Si sommano: ogni rampa conta. Cade da solo appena i tuoi sette giorni ci arrivano. Il Pellegrino lascia sempre qualcosa: ogni uccisione vale una reliquia.
+131|Il Pellegrino ha attraversato l’orizzonte, e la settimana con lui.
+132|La Forgia dei Diecimila Giorni
+133|Una forgia divina che si apre solo per il martello che non si ferma mai.
+134|Completa 40 minuti di allenamento verificato in totale in due giorni di fila, divisi come vuoi. Vale ogni tipo di allenamento di Apple Salute. Falli tutti in un giorno e cade quel giorno.
+135|Il martello ha taciuto. La forgia si è sigillata.
+136|Il Custode del Voto
+137|Veglia sulle ore che hai giurato di concederti.
+138|Una figura silenziosa coronata di candele mai accese. Pesa le notti in cui hai dormito contro quelle in cui non l’hai fatto. Cede solo quando il conto pende dalla tua parte.
+139|Dormi almeno 7 ore e 15 minuti, verificati, per due notti di fila. Cade da solo la mattina in cui arriva la seconda notte.
+140|Il voto non è stato mantenuto. Il custode si è voltato.
+141|La Fiamma Paziente
+142|Una fiamma quieta che attende una disciplina misurata in passi.
+143|Non arde forte. Non insegue. Aspetta, e pesa la strada che copri in due giorni. Raggiungi la sua distanza, divisa come vuoi, e ti scalda la mano.
+144|La fiamma ha atteso più a lungo di quanto tu abbia resistito.
+145|CONCENTRAZIONE
+146|Il Marciatore Senza Marea
+147|Non ha smesso di camminare da quando il mondo era giovane.
+148|Una figura in moto perpetuo, legata alla strada stessa. Non si stanca e non rallenta: per eguagliarla devi coprire terreno in piano e in salita in due giorni. Se un giorno resti indietro, puoi ancora raggiungerla il giorno dopo.
+149|Raggiungi ENTRAMBI: 14.000 passi verificati e 8 rampe di scale in totale in due giorni di fila, divisi come vuoi. Fai tutto in un giorno e cade quel giorno.
+150|Sei rimasto indietro. La marcia è andata avanti senza di te.
+151|L’Ascesa Insonne
+152|Ti chiede di spenderti di giorno e di ricomporti di notte.
+153|Un’ascesa infinita che mette alla prova non solo lo sforzo ma anche il recupero: nessuno raggiunge la cima a vuoto. Allenati per due giorni e dormi a fondo entrambe le notti, e la via si apre. È l’unica prova che chiede una notte di sonno registrata.
+154|La scala si è fatta buia. Sforzo senza riposo, o riposo senza sforzo: la salita li vuole entrambi.
+155|L’Incudine Intatta
+156|Si muove solo per chi sale a raggiungerla.
+157|Un’incudine che ha assorbito diecimila colpi senza mai incrinarsi. Sta in cima a una lunga salita e risponde solo a chi sale sul serio: otto rampe di scale in un solo giorno, non una di meno.
+158|Sali almeno 8 rampe di scale verificate in un solo giorno durante la caccia. Un giorno onesto di salita e l’incudine cede.
+159|La salita non è bastata. L’incudine è rimasta sigillata.
+160|Erebo, il Sovrano delle Ombre
+161|Il buio incoronato che attende in cima alla salita.
+162|Un sovrano avvolto d’ombra viva, in trono sopra ogni terrore minore del dungeon. Non mette alla prova una virtù ma due insieme: la strada e la salita. Paga il suo pedaggio di terreno e scale in tre giorni, e l’ombra concede ciò che nient’altro concederà: le insegne del Sovrano in persona.
+163|Raggiungi ENTRAMBI: 25.500 passi verificati e 12 rampe di scale in totale in tre giorni di fila, divisi come vuoi. Fai tutto in un giorno e cade quel giorno. È la cima del dungeon e l’unica fonte della lama Mitica Calanotte.
+164|Un giorno non è bastato, e con lui l’intera salita. L’ombra si tiene la corona.
+165|La Sentinella Affamata
+166|Monta la lunga guardia da secoli e brama chi non ci riesce.
+167|La prima consorte del Sovrano monta la guardia che lui è troppo orgoglioso per montare, notte dopo notte, strada dopo strada. Rispetta chi si ristora nel buio, ogni notte della veglia. Dormi per le sue tre notti e percorri la sua strada, e aprirà le mani.
+168|La veglia si è interrotta e la Sentinella si è tenuta le sue insegne.
+169|La Spina del Mondo
+170|La montagna che cammina. Attraversala in tre giorni, al ritmo che vuoi.
+171|La seconda consorte del Sovrano non è una creatura ma un peso: una montagna intera di terreno, messo in fila. Coprilo in tre giorni, al ritmo che vuoi, e cede.
+172|Fai 25.500 passi verificati in totale in tre giorni di fila, divisi come vuoi. Basta l’iPhone: non serve nessun orologio. Fai tutto in un giorno e cade quel giorno.
+173|Un giorno si è fatto silenzioso, e la montagna ha atteso che ripartissi.
+174|L’Araldo dai Piedi Stanchi
+175|Porta un solo messaggio per tutta la settimana e non si ferma mai a riposare.
+176|Un messaggero con gli stivali consumati e una lettera che nessuno ha letto. Non corre. Continua a camminare, giorno dopo giorno, finché il sabato finisce. Eguaglia la sua strada entro allora e la lettera è tua.
+177|La settimana è finita prima.
+178|Il Segugio delle Pietre Miliari
+179|Conta ogni pietra che superi, per tutta la settimana.
+180|Un segugio magro che corre lungo le pietre della strada da domenica a sabato. Nessun giorno da solo lo batte. Continua a superare le pietre tutta la settimana e si sdraia ai tuoi piedi.
+181|Il Cavaliere Viandante
+182|Un cavaliere senza cavallo, che ha giurato di attraversare il regno a piedi ogni settimana.
+183|La sua armatura è polvere di strada e il suo giuramento è la distanza. Ti cammina accanto dalla domenica e chiede solo che tu tenga il passo. Tienilo fino a sabato e ti cede la spada.
+184|Il Predatore delle Sette Leghe
+185|Ogni sua falcata copre una lega. Hai sette giorni per stargli dietro.
+186|Porta gli stivali della vecchia fiaba e non sembra mai avere fretta, eppure è sempre davanti. Nessuno scatto colma la distanza. Ci riesce solo una settimana di cammino onesto.
+187|La Strada Infinita
+188|Non una creatura ma la strada stessa, che si alza per mettere alla prova chi la percorre.
+189|Comincia alla tua porta la domenica e non finisce fino a sabato notte. Percorrila abbastanza e la strada finalmente smette di muoversi.
+190|Il Settemplice Colosso
+191|Un gigante fatto di sette giorni di distanza. Si sveglia ogni domenica.
+192|Sette soli sorgono e tramontano sulle sue spalle. Non si batte in un giorno né con la fortuna, solo con settemila passi al giorno per una settimana intera. Porta la settimana e si inginocchia.
+193|Lo Spettro della Ninnananna
+194|Canticchia finché il villaggio dorme, e si tiene chi ascolta.
+195|Il Custode del Pozzo Lunare
+196|Sorveglia il pozzo dove la luna va a riposare.
+197|Ogni notte la luna si cala nel vecchio pozzo e il Custode gira la chiave. Lo apre solo a chi riposa a fondo quanto la luna, quattro notti in una sola settimana.
+198|L’Oracolo delle Ore Profonde
+199|Conta le ore in cui dormi e vi legge i tuoi giorni.
+200|Sopra un mare di nubi notturne l’Oracolo gira la sua clessidra. Ogni ora di vero sonno è un granello che sa leggere. Portagli cinque notti piene in una settimana e ti dirà ciò che il mondo sveglio non poteva.
+201|La Settima Notte
+202|Un titano che si sveglia solo per chi ha riposato ogni notte della settimana.
+203|Sette lune attraversano le sue spalle, una per notte. Dorme finché un cacciatore non ha dormito una notte piena sotto ognuna. Poi apre gli occhi e si inginocchia.
+204|AGGRESSORE
+205|SOSTENITORE
+206|INCANTATORE
+207|Sconfitto questa settimana. Risorge domenica.
+208|SCONFITTO QUESTA SETTIMANA
+209|Risorge domenica.
+210|Nessuna caccia da avviare. Cade quando la tua settimana arriva a {0}.
+211|NESSUNA CACCIA NECESSARIA
+212|Cade da solo quando la tua settimana arriva a {0}.
+213|Sconfitto oggi. Risorge a mezzanotte.
+214|SCONFITTO OGGI
+215|Risorge a mezzanotte.
+216|Nessuna caccia da avviare. Cade quando la giornata arriva a {0}.
+217|Cade da solo quando la giornata arriva a {0}.
+218|Caccia giornaliera già completata. Si azzera a mezzanotte.
+219|DISPONIBILE DOMANI
+220|Le cacce giornaliere si azzerano a mezzanotte.
+221|Il Cacciatore di Yule
+222|Skin
+223|La Cacciatrice di Yule
+224|Notte Silenziosa
+225|Sfondo
+226|Tempo di Yule
+227|Inchiostro del nome
+228|Il Portale delle Feste è aperto
+229|Buone Feste{0}
+230|Fino al 1º gennaio due boss delle feste sorgono per ogni cacciatore, ogni giorno. Fai
+231|5.000 passi
+232|per abbattere lo Spettro della Slitta. Sali
+233|4 rampe
+234|per abbattere il Guardiano del Camino.
+235|Cacciatore di Yule
+236|Cacciatrice di Yule
+237|Inchiostro di Yule
+238|Ogni uccisione lascia un dono che non hai ancora. Restano tuoi anche dopo la chiusura del portale.
+239|Entra nel Portale delle Feste
+240|Più tardi
+241|Inchiostro
+242|Drop delle Feste
+243|· Inchiostro del nome
+244|Puoi indossarlo dal Guardaroba.
+245|Tocca per continuare
+246|OTTENUTO
+247|Drop delle feste
+248|Finisce il 1º gen
+249|Ogni uccisione ne lascia uno che non hai ancora. Esclusivi del Portale delle Feste, e restano tuoi dopo la chiusura.
+250|Nessuna caccia da avviare. Cade da solo quando Apple Salute mostra la corsa.
+251|Cade da solo quando Apple Salute mostra la corsa. Il costo viene tolto dalla vincita.
+252|BIBLIOTECA
+253|Una caccia è pronta
+254|Un tocco le prende entrambe.
+255|Un tocco le prende tutte e {0}.
+256|Le notifiche arrivano solo sul telefono.
+257|Arriva tra 8 secondi. Esci dall’app per vederla.
+258|Scaduta
+259|LEGGERA
+260|La pista del Lupo: lo cacci gratis ogni giorno finché gli Stivali Consumati dal Sentiero non sono tuoi.
+261|GRATIS: LA PISTA DEL LUPO
+262|PRIMA CACCIA GRATIS
+263|GRATIS: IL DEBITO DELLA PIETRA
+264|GRATIS: IL DONO DELL’ALTARE
+265|Raggiungi il rango {0} per affrontare {1}.
+266|Puoi cacciare solo 3 boss alla volta. Abbandonane uno prima.
+267|La prima caccia la offre la casa.
+268|Il debito della pietra è pagato: questa caccia è gratis.
+269|L’altare ha già pagato questa caccia.
+270|Servono {0} anime. Ne hai {1}.
+271|PESANTE
+272|PORTALE ROSSO
+273|Il portale si chiude alle tue spalle. Da questo non si torna indietro: completalo e i premi raddoppiano, oppure lascia scadere il tempo e ti libera. Non si chiede altro. Non si accetta di meno.
+274|Ora cacci {0}.{1}
+275|Il portale è sigillato dall’esterno. Completalo, o lascia scadere il tempo.
+276|Hai smesso di cacciare {0}. La pista riprende domani.
+277|Hai smesso di cacciare {0}.
+278|Cappuccio Tessuto di Sogni
+279|Un cappuccio filato dal sonno indisturbato.
+280|Mantello del Sonnambulo
+281|Indossato da chi cammina sul confine tra i sogni e l’alba.
+282|Pendente del Vigile
+283|Pesa di notti riposate. Il migliore del suo slot, finché qualcosa di più antico non si spezza.
+284|Anello del Voto
+285|Indossato da chi ha scelto di andarsene prima di mezzanotte.
+286|Calice del Rifiuto
+287|Un calice portato ma mai sollevato.
+288|Guanti del Re Sobrio
+289|Mani ferme. Coppa vuota. I migliori del loro slot: disciplina fatta materia.
+290|Mannaia Zanna Gemella
+291|Strappata alla bestia che morde in due direzioni. Un filo per la strada davanti, uno per quella alle spalle.
+292|Una lama da duellante: Fendente / Squarcio / Schianto / Affondo.
+293|Lo Sguardo Duplice
+294|Un focus fatto con entrambi gli occhi della bestia. Guarda insieme la via da cui vieni e quella dove vai.
+295|Focus arcano: Dardo Arcano / Immolazione / Cataclisma / Risucchio.
+296|Doppiavista, la Lunga Caccia
+297|Incordato con i tendini della bestia. Nessun viaggiatore sfugge a un arco che guarda entrambe le strade. Il migliore del suo slot, finché non si apre un occhio più acuto.
+298|La raffica di un ranger: Raffica di Frecce / Tiro Rapido / Freccia di Fuoco / Capriola.
+299|Arco Ricurvo Zanna di Segugio
+300|Ricavato dalla bestia che non ha mai rotto il passo. Scocca veloce in movimento: il tiro che finalmente ha battuto l’inseguimento.
+301|Richiamo del Segugio
+302|Un focus che vibra del grido del branco. Ciò che nomini come preda, non lo lascia più andare.
+303|Il Lungo Inseguimento
+304|Incordato per la caccia che non ha fine. Non scocca più in fretta: semplicemente non si stanca mai, e nemmeno tu.
+305|L’Editto del Monarca
+306|Un decreto che il re vuoto non ha mai revocato. Pronuncialo, e l’aria stessa risponde al trono.
+307|Perforacorone
+308|Una lunga balestra che abbatte chi non si inginocchia. Un dardo, un trono: ha disfatto re dai piedi della scala.
+309|La Corona Vuota
+310|La corona si stacca fredda e senza peso: tutto il gelido pensiero che la riempiva ora affila il tuo. La migliore del suo slot, finché non cade un trono di rango A.
+311|Veglia del Guardiano
+312|Piastre assottigliate da una guardia mai finita. Tengono ancora d’occhio la lunga strada e l’alta scala.
+313|Suole dello Scalatore
+314|Suole consumate da mille rampe. Non si sono mai voltate indietro a un pianerottolo.
+315|Cerchietto Famelico
+316|Manto Scarno
+317|Logoro e stellato, copre le spalle di chi cammina lontano e sale ancora di più.
+318|Paramento del Maestro del Coro
+319|Cucito con il silenzio tra due voci. Finché lo indossi, il canto si piega al tuo pensiero. Il migliore del suo slot, finché non cade un inno di rango A.
+320|Corona Discordante
+321|Due note che non dovrebbero mai suonare insieme, fuse in un solo freddo accordo. Schiarisce la mente coprendo tutto il resto.
+322|Prese Spezzate
+323|Guanti che hanno imparato a incoccare e scoccare a un ritmo che solo il Coro teneva. Ora la tua mira va a tempo.
+324|Calzari dell’Antifona
+325|Uno stivale tiene il piano buio, l’altro la scala che sale: chiamata e risposta, passo dopo passo, finché il canto finisce.
+326|Paramenti del Verdetto Finale
+327|Vesti del seggio che parla per ultimo. Tre corti possono discutere: il verdetto è già cucito nell’orlo.
+328|Prese del Cacciatore di Corti
+329|Sigillo della Triplice Corte
+330|Un sigillo di giada diviso in tre e ricomposto. Nessuna mano può reggere un verdetto da sola, ma tre insieme possono reggere tutto.
+331|Bardatura del Guardastrada
+332|Strappata alla colonna che non riposa mai. Porta il peso perché chi cammina possa continuare, chilometro dopo chilometro dopo chilometro.
+333|Cappuccio della Pietra Miliare
+334|Un cappuccio grigio strada che tiene gli occhi sulla prossima pietra, mai sui chilometri alle spalle.
+335|Prese della Lunga Strada
+336|Ammorbidite da due giorni di marcia. Le mani smettono di chiedere quando finisce la strada.
+337|Schinieri del Capobranco
+338|Il lupo non si ferma.
+339|Manto dell’Alfa
+340|Manto di chi guida la caccia.
+341|Stivali Consumati dal Sentiero
+342|Ogni passo conta. Questi ne hanno contati migliaia. I migliori del loro slot, finché il sentiero non va oltre.
+343|Giaciglio Agitato
+344|Avvolto stretto da chi teme le ore buie. Sottile, ma ti tiene in piedi quando il sonno non vuole venire.
+345|Anello del Dormiveglia
+346|Un semplice anello inciso con la mezzaluna. Lo porta chi sta ancora imparando quando riposare.
+347|Gettone di Sobrietà
+348|Un medaglione consumato, passato di mano in mano nei circoli della temperanza. Porta incise le parole UN GIORNO ALLA VOLTA.
+349|Passi Saldi
+350|Scarponi di cuoio screpolato, con le suole ammorbidite da mille notti sobrie verso casa.
+351|Cappuccio del Cucciolo
+352|Il cappuccio malconcio di un giovane cacciatore che cerca ancora il suo posto nel branco. Il pelo è rado ma lo spirito è feroce.
+353|Mantella del Battitore
+354|Un mantello segnato dal tempo, guadagnato da chi segue la pista prima di unirsi alla caccia dell’alfa.
+355|Fasce Presa di Ferro
+356|Fasce di cuoio indurite dalla polvere di ferro e dallo sforzo ripetuto.
+357|Cintura di Catena del Guardiano
+358|Un pezzo di catena da prigione, portato da chi ha smesso di sfuggire al lavoro.
+359|Lama da Allenamento Arrugginita
+360|Una lama smussata che si fa più pesante quando tornano le scuse.
+361|Corazza del Guardiano
+362|Un pettorale pesante, segnato dal peso delle serie completate.
+363|Lama del Giuramento del Titano
+364|Una lama che si fa più pesante quando si infrange il giuramento. La migliore del suo slot per la build disciplina FOR/VOL.
+365|Lacci del Camminatore
+366|Intrecciati con il ritmo quieto delle lunghe strade.
+367|Fascia Passo di Vetro
+368|Una fascia trasparente che si stringe ogni volta che si ignora il sentiero.
+369|Mantella del Camminaschegge
+370|Una mantella strappata che luccica di frammenti di strade già attraversate.
+371|Stivali del Sentiero di Vetro
+372|Stivali che non lasciano tracce, solo distanza.
+373|Anello del Passo d’Orizzonte
+374|Un anello che indica il prossimo passo prima che la mente resista. Il migliore del suo slot per la build movimento VIT/CONC.
+375|Filo Quieto
+376|Un filo sottile tirato dal bordo del sonno.
+377|Lente Lunare
+378|Una lente pallida che attenua il rumore del mondo sveglio.
+379|Mantello della Notte Muta
+380|Un mantello morbido che si fa più pesante quando il riposo tarda.
+381|Maschera del Sonno del Tiranno
+382|Una maschera scura che zittisce il mondo prima che inizi il recupero.
+383|Corona del Riposo Profondo
+384|Una corona portata solo da chi ha imparato che recuperare non è debolezza. La migliore del suo slot per la build recupero VIT/CONC.
+385|Suole della Vetta
+386|Stivali di chi sale finché l’aria si fa sottile.
+387|Schinieri della Scala
+388|Schinieri rinforzati di pietra che ricordano ogni passo verso l’alto.
+389|Fascia del Portale Superiore
+390|Un anello sottile inciso con il giuramento di chi rifiuta di scendere.
+391|Pendente della Chiave di Volta
+392|Un pendente ricavato dalla prima pietra del portale più alto della torre.
+393|Manto Consumato dalla Strada
+394|Un manto segnato dai viaggi, portato da chi non ha voluto fermarsi.
+395|Fasce del Miglio Fantasma
+396|Fasce per le mani lasciate da corridori che hanno attraversato strade che nessuna mappa ricorda.
+397|Anello del Viandante
+398|Un anello portato da viaggiatori che misuravano la disciplina in chilometri, non in momenti.
+399|Lama dei Diecimila Passi
+400|Una lama che si affila solo dopo che chi la porta si è guadagnato la strada.
+401|Schinieri della Strada Senza Fine
+402|Armatura per le gambe dei pochi che hanno camminato finché l’orizzonte non si è inchinato. I migliori del loro slot per la build resistenza VIT/FOR/CONC.
+403|Guanti Presa di Brace
+404|Guanti anneriti dal fumo della forgia, fatti per tenere la linea quando il calore sale.
+405|Gambali del Passo di Fornace
+406|Gambali temprati da ogni passo sul pavimento della fornace.
+407|Bardatura di Cenere
+408|Una bardatura bruciacchiata, portata dagli sfidanti che non hanno voluto lasciare la forgia.
+409|Lama da Guerra di Fornace
+410|Una lama estratta dalla fornace prima che il metallo avesse finito di urlare.
+411|Mantello del Monarca di Cenere
+412|Un manto reale tessuto di cenere fredda e della volontà di resistere alla fiamma. Il migliore del suo slot per la build forgia FOR/CONC.
+413|Corona dell’Asceso
+414|Una corona data solo a chi ha raggiunto la cima mentre altri tornavano indietro. La migliore del suo slot per la build ascesa FOR/VIT.
+415|Fasce Annerite dalla Forgia
+416|Fasce impregnate della fuliggine di mille colpi silenziosi. Il cuoio ricorda il ritmo.
+417|Cerchietto dell’Incudine di Brace
+418|Una fascia d’acciaio scuro ancora calda d’incudine. Si stringe a ogni colpo senza risposta.
+419|Anello Passo di Carbone
+420|Un semplice anello di ferro segnato dalla fuliggine di diecimila giorni. Il fabbro che lo portava non mancò mai un giorno.
+421|Maglio Cadimartello
+422|Un maglio a due mani la cui testa è l’incudine rotta di una forgia durata una generazione. Ogni colpo è un voto.
+423|Guanti dei Diecimila Giorni
+424|Forgiati nella vita intera di un fabbro che non mancò mai un giorno al mantice. I migliori del loro slot: disciplina fatta acciaio.
+425|Amuleto del Custode delle Candele
+426|Un piccolo pendente con al centro uno stoppino mai acceso. Vibra piano nelle notti in cui mantieni la parola.
+427|Guanti del Guardiano Notturno
+428|Guanti morbidi cuciti per chi conta le ore buie e resta comunque.
+429|Manto delle Ore Mantenute
+430|Un mantello pesante tessuto nel grigio delle notti ininterrotte. Si fa più caldo quanto più a lungo tieni il conto.
+431|Anello del Voto Intatto
+432|Una fascia d’argento incisa con i sette segni di una settimana mantenuta. Il metallo non si annerisce per chi non spezza la catena.
+433|Amuleto della Parola Data
+434|Un pendente intagliato in un solo pezzo di pietra scura, con il sigillo del custode. Il migliore del suo slot: dato solo a chi ha contato più a lungo di chi vegliava.
+435|Stivali Passo di Brace
+436|Suole consumate da un pellegrino che ha camminato verso qualcosa di quieto per diecimila giorni.
+437|Anello della Fiamma in Attesa
+438|Un anello con una piccola pietra che si scalda quando chi lo porta è vicino al conto, e si raffredda quando non lo è.
+439|Fasce di Carbone del Pellegrino
+440|Fasce scurite dal carbone portato ogni sera per un ultimo fuoco. Le mani sotto hanno imparato ad aspettare.
+441|Stivali della Lunga Strada
+442|Pesanti stivali da viaggio di una pellegrina che arrivò in fondo a ogni strada che intraprese. Non misurano la fretta, solo il ritorno.
+443|Registro di Brace della Fiamma Paziente
+444|Una piccola brace in una cornice di ossidiana, incisa con ogni giorno in cui chi la porta ha raggiunto il conto. La migliore del suo slot: la fiamma tiene il registro al posto tuo.
+445|Calanotte, Lama del Sovrano delle Ombre

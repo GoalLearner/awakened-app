@@ -82,7 +82,7 @@ test('the ⋯ of a post without the button has Translate; one already in the lan
   await expect(btn(page, 1)).toHaveCount(0);
 });
 
-for (const [lang, word, back] of [['es', 'Traducir', 'Ver original'], ['fr', 'Traduire', 'Voir l’original'], ['de', 'Übersetzen', 'Original zeigen'], ['ja', '翻訳', '原文を表示'], ['ko', '번역', '원문 보기'], ['pt', 'Traduzir', 'Ver original']]) {
+for (const [lang, word, back] of [['es', 'Traducir', 'Ver original'], ['fr', 'Traduire', 'Voir l’original'], ['de', 'Übersetzen', 'Original zeigen'], ['ja', '翻訳', '原文を表示'], ['ko', '번역', '원문 보기'], ['pt', 'Traduzir', 'Ver original'], ['it', 'Traduci', 'Mostra originale']]) {
   test('in ' + lang + ': the button speaks it, asks for it, and the translation is left as it came', async ({ page }) => {
     await boot(page, lang);
     await expect(btn(page, 1)).toHaveText(word);   // English is the other language now
@@ -196,7 +196,7 @@ test('auto-translate: no switch on a phone that cannot, and the votes column kee
   expect(await page.locator('.board-sheet .board-topic .board-tr').first().evaluate((e) => getComputedStyle(e).marginLeft)).toBe('0px');
 });
 
-for (const l of ['en', 'es', 'fr', 'de', 'ja', 'ko', 'pt']) test('auto-translate fits a small phone: ' + l, async ({ page }) => {
+for (const l of ['en', 'es', 'fr', 'de', 'ja', 'ko', 'pt', 'it']) test('auto-translate fits a small phone: ' + l, async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 667 });
   await bootList(page, l);
   const r = await page.locator('.board-sheet [data-board-sortrow]').evaluate((e) => ({ over: e.scrollWidth - e.clientWidth, right: innerWidth - e.querySelector('.board-autotr')!.getBoundingClientRect().right, gap: e.querySelector('.board-autotr')!.getBoundingClientRect().left - e.querySelector('.board-sortseg')!.getBoundingClientRect().right }));

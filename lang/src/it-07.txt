@@ -1,0 +1,947 @@
+4796|La caffeina presa 6 ore prima di dormire ha ridotto il sonno totale di circa un’ora.
+4797|A chi fuma servono 35 mg in più di vitamina C al giorno.
+4798|Il fumo consuma la vitamina C. Un’arancia media ne ha circa 70 mg.
+4799|Gli adulti dovrebbero allenare la forza almeno 2 giorni a settimana.
+4800|Allena tutti i grandi gruppi muscolari: gambe, fianchi, schiena, petto, spalle, braccia e addome.
+4801|L’acido folico prima della gravidanza aiuta a prevenire difetti congeniti.
+4802|Il fumo passivo aumenta il rischio di malattie cardiache del 25–30%.
+4803|Vale per i non fumatori che lo respirano a casa o al lavoro. Non esiste un livello sicuro.
+4804|Il limite di vitamina D per gli adulti è 4.000 UI al giorno.
+4805|Superarlo a lungo può far salire troppo il calcio. Controlla i tuoi valori prima di prendere dosi alte.
+4806|Nelle donne, un infarto può portare anche nausea o mal di schiena.
+4807|Il dolore al petto resta il segno più comune anche nelle donne. Possono accompagnarlo fiato corto o stanchezza insolita.
+4808|Camminare svelti 3 ore a settimana: 35% di eventi cardiaci in meno.
+4809|In 72.488 donne, camminare svelte 3 o più ore a settimana è associato al 35% in meno rispetto a chi camminava di rado.
+4810|Sei notti corte hanno reso uomini sani più lenti del 40% nel gestire gli zuccheri.
+4811|Dopo sei notti da 4 ore, giovani uomini sani gestivano gli zuccheri come anziani con ridotta tolleranza al glucosio.
+4812|La vitamina B12 si trova naturalmente solo nei cibi di origine animale.
+4813|Ai vegani servono cibi arricchiti o un integratore. Senza B12 possono arrivare anemia e danni ai nervi.
+4814|Lo sapevi?
+4815|Grazie.
+4816|Ogni recensione aiuta un altro cacciatore a trovare Awakened.
+4817|Aiuta altri cacciatori a trovare Awakened.
+4818|Apri le Fiamme dei Patti
+4819|Leggi la curiosità di oggi
+4820|Apri la classifica dei passi
+4821|Scrivi una recensione sull’App Store
+4822|Apri le tue cacce
+4823|Collega Apple Salute
+4824|calorie
+4825|Le statistiche di ieri
+4826|Tieni premuto per iniziare il giorno
+4827|Tieni premuto per iniziare
+4828|La giornata è tua.
+4829|La serie inizia oggi
+4830|Manto del Giuramento
+4831|Ultra raro
+4832|Corona Vuota
+4833|I promemoria sono disattivati. Attivali quando vuoi in Impostazioni iOS → Awakened.
+4834|Resta in Rotta
+4835|Solo il Briefing del Mattino.
+4836|Il resto sta a te.
+4837|Altri {0} {1}
+4838|e il Lupo d’Acciaio è tuo. Ti avviseremo in quel momento, quando un amico caccia con te e quando la tua serie sta per finire stasera.
+4839|Salta
+4840|Livello {0}{1}
+4841|· Max
+4842|· MAX 👑
+4843|AL MASSIMO
+4844|{0} XP al Livello {1}{2}
+4845|Oltre il massimo
+4846|XP attuali
+4847|Quanto colpisci forte.
+4848|Quanto puoi incassare.
+4849|Chi colpisce per primo, quanto spesso vai a segno e fai critico.
+4850|{0} Ogni livello aggiunge anche il 2% a {1} delle tue reliquie.
+4851|Allena
+4852|BRIEFING DEL MATTINO
+4853|Nuovo giorno. Diamoci dentro.
+4854|CONTROLLO DELLO SLANCIO
+4855|Mantieni lo slancio.
+4856|CHIUSURA DELLA SERA
+4857|Chiudi forte stasera.
+4858|Controllo...
+4859|Aggiornamento trovato! Ricarico...
+4860|Sei aggiornato ✓
+4861|Cerca Aggiornamenti
+4862|· BUILD {0}
+4863|Membro dal {0}
+4864|Disconnesso
+4865|Recupera stato precedente
+4866|Tocca di nuovo per sostituire i progressi attuali
+4867|Recupero…
+4868|Da quella copia non si è potuto recuperare nulla.
+4869|Backup creato: scegli dove salvarlo
+4870|Backup salvato in Download
+4871|Backup non riuscito: riprova
+4872|Accedi per attivare il backup su cloud.
+4873|Ultimo backup {0}
+4874|Nessun backup
+4875|Backup in corso…
+4876|Backup su cloud completato
+4877|Il backup su cloud richiede un account: accedi con Apple per attivarlo
+4878|Backup non fatto: quello salvato ha più progressi
+4879|Backup non riuscito: {0}
+4880|Elimina per Sempre
+4881|Eliminazione…
+4882|La tua sessione è scaduta. Accedi di nuovo.
+4883|Impossibile eliminare l’account. Riprova.
+4884|Questo file non è un backup valido di Awakened.
+4885|Backup del {0} (versione dell’app {1}).
+4886|Impossibile leggere quel file.
+4887|Concesso ✓
+4888|Negato
+4889|Non supportato qui
+4890|Non impostato
+4891|In pausa fino a {0}
+4892|In pausa
+4893|Autorizzazione negata. Attivala in Impostazioni iOS → Awakened.
+4894|Promemoria del mattino disattivato
+4895|Collegato
+4896|Non collegato
+4897|senza nome
+4898|Licenza di cacciatore
+4899|Inviamo il tuo nome da cacciatore e i totali verificati per le classifiche, e teniamo un backup privato perché i tuoi progressi ti seguano.
+4900|Prosegui
+4901|Tocca il segno
+4902|Bentornato, {0}
+4903|Il Portale è aperto.
+4904|La tua sessione è scaduta mentre eri via. Accedi per ricollegarti. Non è andato perso nulla.
+4905|Solo chi ha un nome può passare.
+4906|L’apertura non è disponibile in questa versione.
+4907|Nome utente
+4908|Scegli il tuo aspetto
+4909|Scegli il tuo nome utente
+4910|Conferma
+4911|Solo lettere, numeri, spazi, _ e -.
+4912|Già preso. Il Sistema conosce un altro {0}.
+4913|Il Sistema rifiuta questo nome utente.
+4914|Accesso scaduto. Chiudi l’app e accedi di nuovo.
+4915|Impossibile prendere questo nome utente.
+4916|Sono il Primo Risvegliato. Il Sistema legge solo ciò che il corpo ha fatto. Passi. Sonno. Allenamenti.
+4917|Li legge da Apple Salute. Solo i tuoi totali giornalieri lasciano il telefono.
+4918|Il Sistema legge i tuoi passi.
+4919|Sistema
+4920|Allora non può vederti. La porta resta aperta.
+4921|Ultimi 7 giorni · Apple Salute
+4922|Colpiscine uno
+4923|Salute non ha ancora passi. Porta il telefono con te.
+4924|Non ancora un Lupo d’Acciaio. Stasera cambia.
+4925|Sono {0} {1} d’Acciaio.
+4926|Lupo
+4927|Lupi
+4928|Colpisci il Lupo d’Acciaio
+4929|passi oggi
+4930|Tocca per colpire
+4931|· anteprima
+4932|· tuo
+4933|anime.
+4934|L’uccisione di oggi è già riscossa.
+4935|Torna domani.
+4936|Sanguina
+4937|in più oggi e stasera è sconfitto.
+4938|Immobile
+4939|Nessun colpo a segno.
+4940|Cammina, poi torna.
+4941|di {0} · sconfitto oggi
+4942|passi rimasti oggi
+4943|passi in un giorno
+4944|Non può vederti. Apri Salute, poi colpisci.
+4945|Passi settimanali
+4946|Ogni posto qui è stato conquistato camminando.
+4947|Nessuno sopra di te questa settimana.
+4948|Alla pari con {0}.
+4949|Apri Salute per prendere il tuo posto
+4950|Prendi il tuo posto
+4951|Gira la reliquia {0}{1}
+4952|Rango {0} · Duo
+4953|passi insieme. La reliquia cade per entrambi.
+4954|Gira le reliquie
+4955|Sei abbinato con
+4956|Il tuo primo boss co-op
+4957|passi insieme oggi. La reliquia cade per entrambi.
+4958|di 100
+4959|Ogni piano è una lotta.
+4960|Piano 100 · La Sala dei Risvegliati
+4961|Trascina in su
+4962|Forza di tutto il corpo
+4963|Come hai trovato Awakened?
+4964|Dove?
+4965|Dove hai trovato Awakened?
+4966|Come hai trovato il Portale?
+4967|Altro
+4968|Ricerca App Store
+4969|Consiglio dell’App Store
+4970|Un amico
+4971|Reddit o social media
+4972|⬆ Aggiornamento disponibile
+4973|Aggiorna
+4974|Costruisci il corpo. Guadagna la potenza.
+4975|Il recupero fa parte del lavoro.
+4976|La comodità può aspettare.
+4977|Un’azione tiene in moto il sistema.
+4978|Giorno di riposo, {0}
+4979|Oggi niente in programma. Recupera con intenzione: te lo sei guadagnato.
+4980|Buongiorno, {0}
+4981|I tuoi passi e il tuo sonno
+4982|I tuoi passi
+4983|{0} restano sul tuo dispositivo. Awakened non li vede mai lasciare il telefono.
+4984|Backup non riuscito: il salvataggio è troppo grande da caricare
+4985|Ripristinare il tuo cacciatore? È stato trovato un backup su cloud per questo account Apple (salvato {0}). {1}
+4986|Ripristinare i tuoi progressi su questo dispositivo?
+4987|Nessun backup su cloud trovato per questo account.
+4988|Sostituire lo stato di questo dispositivo con il backup su cloud del {0}? I progressi locali attuali saranno sovrascritti.
+4989|Ripristino…
+4990|È disponibile una nuova versione di Awakened. Tocca per aggiornare nell’App Store.
+4991|Nascondi per la settimana
+4992|Aggiornamento del Sistema
+4993|Una nuova versione è
+4994|L’App Store non si aggiorna da solo
+4995|Aggiorna
+4996|Inserisci il tuo nome da cacciatore...
+4997|Saldo anime: tocca per info
+4998|Impostazioni
+4999|Apri le Classifiche Globali
+5000|Apri il Registro delle Uccisioni
+5001|Weekend con doppi XP attivo: tocca per i dettagli
+5002|Apri Battaglie a Squadre
+5003|Principale
+5004|Stato
+5005|Community
+5006|Dungeon di rango E
+5007|Dungeon di rango D
+5008|Dungeon di rango C
+5009|Dungeon di rango B
+5010|Dungeon di rango A
+5011|Dungeon di rango S
+5012|Portale raid
+5013|I Patti: cacce co-op. Tocca per aprire.
+5014|Esci dal dungeon, torna alla scelta del portale
+5015|Sezioni della community
+5016|Filtro attività degli amici
+5017|codice invito
+5018|Il briefing di oggi
+5019|Torna al dungeon
+5020|Storico delle cacce co-op
+5021|Risultato della caccia
+5022|Chiudi le classifiche globali
+5023|Profilo del cacciatore
+5024|Il Guardaroba
+5025|Come si calcola la Potenza dell’Equipaggiamento
+5026|Forza, Difesa, Velocità
+5027|Viste del registro delle uccisioni
+5028|Filtra cacce
+5029|Scegli emoji
+5030|Momento della giornata
+5031|Scambio di reliquie
+5032|Esci dall’Arena
+5033|Chiudi il Rapporto del Cacciatore
+5034|Anteprima della scheda del Rapporto del Cacciatore
+5035|Ora del Briefing del Mattino
+5036|Ora
+5037|Minuto
+5038|Divisioni del rango
+5039|Rimuovi promemoria
+5040|Divisione superiore
+5041|Ore di silenzio
+5042|Disattiva tutti i promemoria
+5043|Effetti sonori
+5044|Musica di battaglia
+5045|Volume della musica
+5046|Volume degli effetti sonori
+5047|Scrivi RESET qui
+5048|La disciplina diventa potenza
+5049|Preparo il tuo sistema…
+5050|Salva i tuoi progressi
+5051|Accedi per tenere il tuo cacciatore per sempre, salire nelle classifiche e fare backup su tutti i dispositivi. Tutto ciò che hai costruito viene con te.
+5052|3–20 caratteri · solo lettere, numeri, spazi, _ e -
+5053|Un nuovo cacciatore si risveglia...
+5054|I tuoi passi battono i boss.
+5055|CONTINUA →
+5056|RANGO
+5057|0 pt
+5058|500 a D
+5059|STATO
+5060|Raggiungi il rango E
+5061|Raggiungi il rango D
+5062|Raggiungi il rango B
+5063|✦ RAID
+5064|I Patti
+5065|Esci dal Dungeon
+5066|ARCHIVIO
+5067|COLLEZIONE
+5068|0 NUOVI
+5069|ARMERIA
+5070|Apri la tua build
+5071|DOPPIONI
+5072|REGISTRO DELLA COLLEZIONE
+5073|Reliquie Registrate
+5074|NUOVA DISCUSSIONE
+5075|VEDI TUTTE LE DISCUSSIONI ›
+5076|Attività dei Cacciatori
+5077|＋ AGGIUNGI AMICO
+5078|RISPONDI
+5079|Il Tuo Primo Segno
+5080|Il sistema conta solo ciò che fai.
+5081|Hai iniziato.
+5082|Giorno 1
+5083|AVANTI
+5084|GIORNO 2 DELLA TUA ASCESA
+5085|Bentornato
+5086|La catena regge.
+5087|Oggi è tuo da conquistare.
+5088|ANDIAMO
+5089|Nuovo nel Sistema?
+5090|Rango, XP, l’Effetto Composto, le tue statistiche:
+5091|il manuale spiega tutto, in modo chiaro.
+5092|LEGGI IL MANUALE
+5093|Forse più tardi
+5094|Aggiungi Nota
+5095|Programma
+5096|Tutte le Serie
+5097|Attuale
+5098|Migliore
+5099|PROMEMORIA
+5100|PROGRAMMA
+5101|Chiamate Ricevute
+5102|RANGO E
+5103|Caccia Co-op
+5104|Storico
+5105|Nessuna Caccia Attiva
+5106|Chiama un alleato
+5107|Accetta Tutte
+5108|Storico delle Cacce
+5109|Ancora Nessuna Caccia
+5110|CACCIA COMPLETATA
+5111|Rango E · Sconfitto
+5112|ULTIMO DROP
+5113|STORICO DELLE CACCE
+5114|BOSS DI RANGO E
+5115|STATISTICA
+5116|FREQUENZA
+5117|CONDIZIONE DI UCCISIONE
+5118|CACCIA
+5119|IN CACCIA DAL —
+5120|Smetti di Cacciare
+5121|Conta solo durante la caccia · 3 alla volta
+5122|Raggiungi il rango D per la caccia
+5123|PROGRESSI ATTUALI
+5124|PIETÀ RELIQUIE
+5125|Cresce a ogni uccisione
+5126|CLUB DEI 100K PASSI
+5127|Questo cacciatore ha registrato oltre 100.000 passi verificati in una sola settimana.
+5128|Ingresso
+5129|Settimane qualificate
+5130|Ultima qualificazione
+5131|Apple Salute verifica ogni passo in classifica. Il Club è permanente: una volta conquistato, è tuo per sempre.
+5132|GLOBALE · CLASSIFICA
+5133|Classifiche Globali
+5134|Dai tuoi dati di Apple Salute. Classifiche in tempo reale contro ogni cacciatore.
+5135|Si classificano solo le statistiche verificabili da Apple Salute.
+5136|Piano più Alto
+5137|Collezione
+5138|Questa Settimana
+5139|Club dei 100K
+5140|Amici
+5141|CACCIATORE · PROFILO
+5142|SCORRI PER CHIUDERE
+5143|AWAKENED · FONDATORE
+5144|Potenza dell’Equipaggiamento
+5145|Build dell’Equipaggiamento
+5146|/ 8 Equipaggiati
+5147|Bonus dell’Equipaggiamento
+5148|Bonus dei Set
+5149|Nessun set attivo
+5150|SCEGLI RELIQUIA
+5151|Tocca una reliquia scoperta per equipaggiarla nella tua build.
+5152|Ancora nessuna reliquia scoperta. Sconfiggi i boss per ottenere la prima.
+5153|Rarità
+5154|Origine
+5155|CACCIA IL BOSS
+5156|LE TRE STATISTICHE
+5157|Ogni vittoria allena tutte e tre. Quella che scegli si allena di più.
+5158|: quanto colpisci forte
+5159|: quanto puoi incassare
+5160|: chi colpisce per primo, quanto spesso vai a segno e fai critico
+5161|Ogni livello aggiunge anche il 2% a ciò che le reliquie danno a quella statistica, fino al 40% al livello 20.
+5162|Modi per guadagnare
+5163|Economia dei boss · per rango
+5164|L’UCCISIONE PAGA
+5165|COSTO DELLA CACCIA
+5166|Modi per spendere
+5167|Il Mercato
+5168|Compra e vendi reliquie
+5169|Le puntate non sono rimborsabili
+5170|Se smetti prima, il costo è perso.
+5171|VEDI TRANSAZIONI
+5172|REGISTRO DELLE ANIME
+5173|Transazioni
+5174|Storico dei Drop
+5175|Elenco
+5176|La tua gilda e le imprese che ha compiuto.
+5177|IMPRESE · ULTIME 24H
+5178|Le Imprese di Oggi
+5179|Vittorie e traguardi registrati da mezzanotte.
+5180|✦ PORTALE RAID
+5181|La Corte Interna
+5182|Registro delle Uccisioni
+5183|UCCISIONI TOTALI
+5184|RANGO MASSIMO
+5185|CACCE · 7G
+5186|% VITTORIE
+5187|ANIME · 7G
+5188|Tocca per scegliere un’emoji
+5189|MOMENTO DELLA GIORNATA
+5190|SERA
+5191|Obiettivo
+5192|3.000 passi
+5193|7 ore
+5194|6 ore
+5195|7 ore
+5196|8 ore
+5197|9 ore
+5198|📅 PROMEMORIA
+5199|✕ Rimuovi emoji
+5200|Inizio rapido
+5201|CANCELLA
+5202|AVVISO DEL SISTEMA
+5203|Non Ora
+5204|ESCI
+5205|ORDINA
+5206|IL TUO MOMENTO È PRONTO
+5207|Condividi il tuo Rapporto del Cacciatore
+5208|CONDIVIDI QUESTO MOMENTO
+5209|Si vedono solo il tuo alias e i totali.
+5210|Il Sistema
+5211|Lascia che il sistema
+5212|ti richiami
+5213|Notifiche
+5214|Awakened invia promemoria tattici per aiutarti a iniziare la giornata, proteggere lo slancio e chiudere il cerchio.
+5215|Quando una caccia è pronta, quando un amico caccia con te e quando la tua serie sta per finire stasera.
+5216|Rivedi gli obiettivi di oggi.
+5217|ORA
+5218|MINUTO
+5219|Controllo dello Slancio
+5220|Proteggi la catena prima che il giorno sfugga.
+5221|Chiusura della Sera
+5222|Finisci ciò che resta. Sigilla la giornata.
+5223|Niente spam. Il controllo è tuo.
+5224|Offerta del Sistema
+5225|Scegli quando il sistema ti richiama
+5226|Usa invece un’emoji
+5227|CLASSE CAMBIATA
+5228|BENTORNATO
+5229|Ieri ha vinto la via dei non risvegliati.
+5230|Oggi hai scelto diversamente.
+5231|Tocca ovunque per chiudere
+5232|IL SISTEMA TI RICONOSCE
+5233|Ti sei mosso nel mondo reale.
+5234|Il sistema l’ha visto, e ha risposto.
+5235|📜 L’INIZIO
+5236|⚔️ LA VIA TI ASPETTA
+5237|Scegli la Tua Via
+5238|Hai dimostrato maestria in più discipline.
+5239|Record Personali
+5240|🏆 NUOVO RECORD
+5241|RECORD PERSONALE
+5242|PERDONO DELLA SERIE
+5243|XP di Resilienza
+5244|Quando una serie si spezza davvero e tu torni, guadagni XP bonus in base al tempo lontano:
+5245|(1-3 / 4-7 / 8-30 / 30+ giorni).
+5246|GIORNO PERFETTO
+5247|· PERFETTO
+5248|Oggi ·
+5249|XP guadagnati
+5250|TOCCA OVUNQUE PER CONTINUARE
+5251|Ogni giorno
+5252|Giorni feriali
+5253|Weekend
+5254|Una sola notifica all’ora che scegli. Arriva solo nei giorni programmati.
+5255|XP Totali
+5256|CONDIVIDI IL TUO RAPPORTO DEL CACCIATORE
+5257|DIVISIONE SUPERIORE
+5258|Novità
+5259|ABBONAMENTO
+5260|✦ NESSUN COSTO D’INGRESSO · STATO DI MEMBRO
+5261|Accedi e salva i tuoi progressi
+5262|Stai giocando come ospite. Tieni il tuo cacciatore per sempre.
+5263|ACCOUNT
+5264|Backup su cloud
+5265|Controllo…
+5266|Esegui backup ora
+5267|Esci
+5268|Ripristina acquisti
+5269|Una copia precedente dei progressi di questo dispositivo (prima dell’ultimo cambio di account,
+5270|) resta salvata per 7 giorni. Recuperarla sostituisce ciò che c’è ora sul dispositivo.
+5271|NOTIFICHE
+5272|0 attive
+5273|Autorizzazione di sistema
+5274|Configura notifiche
+5275|I promemoria richiedono l’app iOS.
+5276|Avvisi giornalieri del sistema
+5277|Avviso della serie
+5278|Da
+5279|Metti in pausa le notifiche
+5280|24 ore
+5281|7 giorni
+5282|Al momento: Attive
+5283|Annulla pausa
+5284|APPLE SALUTE
+5285|Apple Salute richiede l’app iOS.
+5286|Passi, sonno e allenamenti
+5287|La verifica automatica è in pausa.
+5288|Contano solo i dati registrati dal tuo iPhone o Apple Watch. I valori inseriti a mano in Salute vengono ignorati.
+5289|Gestisci accesso ai dati
+5290|Passi, sonno, allenamenti e rampe alimentano le cacce, il Portale del Mondo e le classifiche. I dati restano sul tuo dispositivo; si inviano solo i totali con cui scegli di classificarti.
+5291|Se prima hai rifiutato, attiva l’accesso ai Passi in Impostazioni iPhone → Privacy e sicurezza → Salute → Awakened.
+5292|SUONO
+5293|Livelli
+5294|Vol. musica
+5295|Vol. effetti
+5296|ASPETTO
+5297|AIUTO E INFO
+5298|Manuale da Campo
+5299|Segnala un problema
+5300|Via email
+5301|Crediti e licenze
+5302|Rivedi il risveglio
+5303|Non viene salvato nulla
+5304|Record che non dovrebbero esistere
+5305|Valuta Awakened
+5306|Versione
+5307|COMMUNITY
+5308|NOTE LEGALI
+5309|Zona pericolosa
+5310|Azzera tutti i progressi
+5311|Elimina account
+5312|Disconnessione…
+5313|Andiamo
+5314|Sei sicuro?
+5315|Tutti i tuoi progressi saranno eliminati per sempre: rango, XP, statistiche, serie, equipaggiamento e traguardi.
+5316|Ultimo Avviso
+5317|Scrivi
+5318|qui sotto per eliminare per sempre tutti i dati.
+5319|Elimina Tutto
+5320|Eliminare il tuo account?
+5321|Questo elimina per sempre il tuo account, il tuo posto in classifica e la tua identità globale. Drop, anime e statistiche su questo dispositivo restano, ma perderai il nome da cacciatore e il rango.
+5322|Non si può annullare.
+5323|qui sotto per confermare:
+5324|Ripristinare dal backup?
+5325|Questo
+5326|SOVRASCRIVERÀ
+5327|tutti i tuoi dati attuali: drop, anime, XP e progressi. Dopo il ripristino dovrai accedere di nuovo.
+5328|Prima di continuare, assicurati di avere un backup recente del tuo stato attuale. Non si può annullare.
+5329|Scegli File
+5330|Ripristinare questo backup?
+5331|I tuoi dati attuali saranno sovrascritti. Verrai disconnesso e dovrai accedere di nuovo.
+5332|Ripristina ora
+5333|File di backup non valido
+5334|Questo file non è un backup valido di Awakened. Scegli un altro file.
+5335|+{0} rampa
+5336|+{0} anime (bonus giornaliero)
+5337|+{0} passo
+5338|+{0}% attacco, {1} round
+5339|, molto sotto i {0} per cui è fatto questo boss. Le coppie così sotto non vincono quasi mai.
+5340|, sotto i {0} per cui è fatto questo boss.
+5341|/ {0} rampe oggi
+5342|/ {0} notti
+5343|/ {0} notti da {1}
+5344|1 su {0}
+5345|8.000 passi al giorno: metà del rischio di morte rispetto a 4.000.
+5346|Uno spettro alla deriva che canta sui tetti al crepuscolo. Non spaventa chi non trova pace: lo aspetta. Dagli tre vere notti di riposo in una settimana e il suo canto diventa silenzio.
+5347|APICE
+5348|Atto I
+5349|Atto II
+5350|Atto III
+5351|Dopo l’uccisione.
+5352|Di nuovo. {0} Scegline una.
+5353|Classe Apice
+5354|Aure
+5355|Notizie automatiche
+5356|Awakened non si è avviato
+5357|LEGAME
+5358|BOSS
+5359|BUG
+5360|BUG
+5361|Brucia almeno {0} calorie attive (Energia attiva di Apple Salute) durante la caccia. Conta ogni movimento: una camminata, un allenamento, una giornata piena. Le calorie inserite a mano in Apple Salute non contano.
+5362|Brucia {0} calorie attive in un giorno
+5363|MANTELLO
+5364|COMPLETATO: PIANO {0}
+5365|BACHECA
+5366|CRITICO!
+5367|Sali almeno {0} rampe di scale verificate (Apple Salute) nelle 24 ore della caccia. Si sommano: conta ogni rampa.
+5368|Sali {0}+ rampe verificate prima che la caccia scada
+5369|Cremisi
+5370|SCONFITTO: {0}
+5371|DUELLO
+5372|Il giorno {0} il sonno non è bastato. La serie è finita in anticipo.
+5373|Sconfitto {0} fa
+5374|Livello di difesa
+5375|Lasciato da {0} e da ogni boss settimanale
+5376|Drop da {0} +{1}
+5377|Drop da {0} e da ogni boss settimanale
+5378|ELISIR
+5379|ENTRA NEL PORTALE
+5380|PARI
+5381|Pari dopo {0} turni
+5382|Ogni cacciatore guadagna {0} anime e una reliquia quando cade.
+5383|FUOCO
+5384|PRIMO PORTATORE: {0}
+5385|PIANO 105 · L’ULTIMO PIANO
+5386|PIANO {0} · IL PIANO FINALE
+5387|PIENO
+5388|Banchetto
+5389|Costo {0} anime · ne hai {1}. Ogni vittoria paga la successiva.
+5390|Trovato la prima volta {0}
+5391|Prima uccisione · {1} · {2}
+5392|Prima uccisione · {1} · {2} · doppione
+5393|Prima uccisione · {1} · {2} · il prossimo da svelare
+5394|Prima uccisione · {1} · {2} · venduto per {3} anime
+5395|Prima di’ a te stesso cosa vorresti essere; poi fai ciò che devi fare.
+5396|Piani {0}–{1} · prossimo: {2}
+5397|Forma
+5398|ELMO
+5399|LUI. o LEI.
+5400|POPOLARI
+5401|Chi vince gli altri è forte; chi vince se stesso è potente.
+5402|Aspetta.
+5403|Popolari
+5404|IDEA
+5405|IN UN GIORNO
+5406|INVITA UN AMICO
+5407|Se non è giusto, non farlo; se non è vero, non dirlo.
+5408|È il primo nella lista di oggi.
+5409|Jab o Gancio
+5410|Sapere non basta; bisogna applicare. Volere non basta; bisogna fare.
+5411|Lingua
+5412|Ultima occasione. Scegli bene. {0} Scegline una.
+5413|La settimana scorsa è stata tranquilla. Questa riparte da zero oggi.
+5414|Lasciato aperto
+5415|Facciamo un esperimento.
+5416|Bloccato: {0} su di te
+5417|Bloccato: {0} su {1}
+5418|Perso in {0} turno
+5419|Perso in {0} turni
+5420|MEGA
+5421|MANCATO
+5422|Prima i boss nuovi, poi i drop mancanti. Il tuo bersaglio resta salvato.
+5423|Prima i boss nuovi, poi i drop mancanti. I tuoi {0} bersagli restano salvati.
+5424|Conta il giorno dopo
+5425|Prossimo: {0} · ne servono altre {1}
+5426|Né tuoi, né di altri. Niente numeri di telefono, indirizzi o nomi reali che le persone non hanno condiviso da sole.
+5427|UN SEGNO A {0}
+5428|Per aprire una discussione serve il rango {0}; per rispondere il rango {1}. Tutti possono leggere. Prima caccia, poi parla.
+5429|PUBBLICA
+5430|POT
+5431|Già pagato
+5432|RIPOSO
+5433|ANELLO
+5434|PUTREDINE
+5435|Oggetto raro
+5436|Riflesso: {0} non trova nulla.
+5437|Riflesso: {0} torna indietro.
+5438|Rifiuto la para: nessun danno, e contrattacchi. Oppure spendi due segmenti di Furia per parare.
+5439|Rifiuto riflette la maledizione sul nemico.
+5440|Corri quando puoi, cammina se devi, striscia se è necessario; ma non arrenderti mai.
+5441|VISTO
+5442|SCEGLI ARMA
+5443|SCEGLI {0}
+5444|INVIATO
+5445|COMPRA PROVVISTE
+5446|SIGILLO
+5447|SLOT
+5448|SCAMBIA {0}
+5449|L’Ombra di {0} si è unita al tuo esercito.
+5450|Dormi {0}+ ore
+5451|Livello di velocità
+5452|Bastone della Corte Sognante
+5453|Ancora qui.
+5454|Tempesta di
+5455|Livello di forza
+5456|Evocazione dell’Eco di {0}
+5457|Spezzante
+5458|PARLA
+5459|LA CIMA
+5460|CIMA
+5461|TURNO
+5462|DUE SEGNI A {0}
+5463|Racconta al prossimo cacciatore come l’hai abbattuto; nessuno crede che una camminata possa uccidere un boss finché non lo legge da chi l’ha fatto.
+5464|Raccontaci cos’è successo
+5495|Il Bruto
+5496|I Bruti
+5529|La Prima Fiala
+5530|Il Custode del Portale è spezzato
+5531|Il Custode del Portale è abbattuto.
+5532|Il Custode del Portale vacilla.
+5595|Il Re o la Regina
+5596|Il Creatore
+5613|L’Oracolo
+5629|Il Reliquiario
+5630|La Bestia Ritirata
+5663|L’Assedio
+5680|Il Trono
+5681|La Vera Forma
+5729|Allena una statistica fino al Lv5 per risvegliare la tua via.
+5730|Riprova. Se continua, diccelo e lo sistemiamo.
+5731|SUPREMA · {0}
+5732|Oggetto ultra-raro
+5733|Senza Sbarre
+5734|Verdetto
+5735|Allenamento verificato ✓
+5736|BARRIERA
+5737|INDOSSATO DA {0}
+5738|Fai almeno {0} passi verificati da Apple Salute nelle 24 ore della caccia. Qualsiasi giorno in quel periodo che raggiunge la soglia sconfigge il boss.
+5739|Fai almeno {0} passi in un solo giorno. Qualsiasi giorno in cui raggiungi la soglia sconfigge il boss per quella caccia.
+5740|Fai {0} passi verificati tra domenica e sabato (la settimana si azzera domenica alle 0:00, ora del Pacifico). Non c’è una caccia da avviare: cade da solo appena la tua settimana ci arriva, una volta a settimana.
+5741|Fai {0} passi verificati in totale in due giorni di fila, divisi come vuoi. Se li fai tutti in un giorno, cade quel giorno.
+5742|Fai {0}+ passi in un solo giorno
+5465|L’Accolito di Cenere
+5466|L’Errante di Cenere
+5467|Lo Spergiuro di Cenere
+5468|L’Araldo di Cenere
+5469|Il Guscio di Cenere
+5470|Il Razziatore di Cenere
+5471|Il Reietto di Cenere
+5472|Il Penitente di Cenere
+5473|Il Pellegrino di Cenere
+5474|Il Redivivo di Cenere
+5475|La Sentinella di Cenere
+5476|L’Ombra di Cenere
+5477|Il Predatore di Cenere
+5478|Il Vagabondo di Cenere
+5479|L’Accolito Cupo
+5480|L’Errante Cupo
+5481|Lo Spergiuro Cupo
+5482|L’Araldo Cupo
+5483|Il Guscio Cupo
+5484|Il Razziatore Cupo
+5485|Il Reietto Cupo
+5486|Il Penitente Cupo
+5487|Il Pellegrino Cupo
+5488|Il Predone Cupo
+5489|Il Redivivo Cupo
+5490|La Sentinella Cupa
+5491|L’Ombra Cupa
+5492|Il Predatore Cupo
+5493|Il Vagabondo Cupo
+5494|Il Guardiano Cupo
+5497|L’Accolito di Brace
+5498|L’Errante di Brace
+5499|Lo Spergiuro di Brace
+5500|L’Araldo di Brace
+5501|Il Guscio di Brace
+5502|Il Razziatore di Brace
+5503|Il Reietto di Brace
+5504|Il Penitente di Brace
+5505|Il Pellegrino di Brace
+5506|Il Predone di Brace
+5507|Il Redivivo di Brace
+5508|La Sentinella di Brace
+5509|L’Ombra di Brace
+5510|Il Predatore di Brace
+5511|Il Vagabondo di Brace
+5512|Il Guardiano di Brace
+5513|L’Accolito Temibile
+5514|L’Errante Temibile
+5515|Lo Spergiuro Temibile
+5516|L’Araldo Temibile
+5517|Il Guscio Temibile
+5518|Il Razziatore Temibile
+5519|Il Reietto Temibile
+5520|Il Penitente Temibile
+5521|Il Pellegrino Temibile
+5522|Il Predone Temibile
+5523|Il Redivivo Temibile
+5524|La Sentinella Temibile
+5525|L’Ombra Temibile
+5526|Il Predatore Temibile
+5527|Il Vagabondo Temibile
+5528|Il Guardiano Temibile
+5533|L’Accolito Scarno
+5534|L’Errante Scarno
+5535|Lo Spergiuro Scarno
+5536|L’Araldo Scarno
+5537|Il Guscio Scarno
+5538|Il Razziatore Scarno
+5539|Il Reietto Scarno
+5540|Il Penitente Scarno
+5541|Il Pellegrino Scarno
+5542|Il Predone Scarno
+5543|Il Redivivo Scarno
+5544|La Sentinella Scarna
+5545|L’Ombra Scarna
+5546|Il Predatore Scarno
+5547|Il Vagabondo Scarno
+5548|Il Guardiano Scarno
+5549|L’Accolito Truce
+5550|L’Errante Truce
+5551|Lo Spergiuro Truce
+5552|L’Araldo Truce
+5553|Il Guscio Truce
+5554|Il Razziatore Truce
+5555|Il Reietto Truce
+5556|Il Penitente Truce
+5557|Il Pellegrino Truce
+5558|Il Predone Truce
+5559|Il Redivivo Truce
+5560|La Sentinella Truce
+5561|L’Ombra Truce
+5562|Il Predatore Truce
+5563|Il Vagabondo Truce
+5564|Il Guardiano Truce
+5565|L’Accolito Vuoto
+5566|L’Errante Vuoto
+5567|Lo Spergiuro Vuoto
+5568|L’Araldo Vuoto
+5569|Il Guscio Vuoto
+5570|Il Razziatore Vuoto
+5571|Il Reietto Vuoto
+5572|Il Penitente Vuoto
+5573|Il Pellegrino Vuoto
+5574|Il Predone Vuoto
+5575|Il Redivivo Vuoto
+5576|La Sentinella Vuota
+5577|L’Ombra Vuota
+5578|Il Predatore Vuoto
+5579|Il Vagabondo Vuoto
+5580|Il Guardiano Vuoto
+5581|L’Accolito di Ferro
+5582|L’Errante di Ferro
+5583|Lo Spergiuro di Ferro
+5584|L’Araldo di Ferro
+5585|Il Guscio di Ferro
+5586|Il Razziatore di Ferro
+5587|Il Reietto di Ferro
+5588|Il Penitente di Ferro
+5589|Il Pellegrino di Ferro
+5590|Il Predone di Ferro
+5591|La Sentinella di Ferro
+5592|L’Ombra di Ferro
+5593|Il Predatore di Ferro
+5594|Il Vagabondo di Ferro
+5597|L’Accolito Dolente
+5598|L’Errante Dolente
+5599|Lo Spergiuro Dolente
+5600|L’Araldo Dolente
+5601|Il Guscio Dolente
+5602|Il Razziatore Dolente
+5603|Il Reietto Dolente
+5604|Il Penitente Dolente
+5605|Il Pellegrino Dolente
+5606|Il Predone Dolente
+5607|Il Redivivo Dolente
+5608|La Sentinella Dolente
+5609|L’Ombra Dolente
+5610|Il Predatore Dolente
+5611|Il Vagabondo Dolente
+5612|Il Guardiano Dolente
+5614|L’Accolito Pallido
+5615|L’Errante Pallido
+5616|Lo Spergiuro Pallido
+5617|L’Araldo Pallido
+5618|Il Guscio Pallido
+5619|Il Razziatore Pallido
+5620|Il Reietto Pallido
+5621|Il Penitente Pallido
+5622|Il Pellegrino Pallido
+5623|Il Predone Pallido
+5624|Il Redivivo Pallido
+5625|L’Ombra Pallida
+5626|Il Predatore Pallido
+5627|Il Vagabondo Pallido
+5628|Il Guardiano Pallido
+5631|L’Accolito Spaccato
+5632|L’Errante Spaccato
+5633|Lo Spergiuro Spaccato
+5634|L’Araldo Spaccato
+5635|Il Guscio Spaccato
+5636|Il Razziatore Spaccato
+5637|Il Reietto Spaccato
+5638|Il Penitente Spaccato
+5639|Il Pellegrino Spaccato
+5640|Il Predone Spaccato
+5641|Il Redivivo Spaccato
+5642|La Sentinella Spaccata
+5643|L’Ombra Spaccata
+5644|Il Predatore Spaccato
+5645|Il Vagabondo Spaccato
+5646|Il Guardiano Spaccato
+5647|L’Accolito Nero
+5648|L’Errante Nero
+5649|Lo Spergiuro Nero
+5650|L’Araldo Nero
+5651|Il Guscio Nero
+5652|Il Razziatore Nero
+5653|Il Reietto Nero
+5654|Il Penitente Nero
+5655|Il Pellegrino Nero
+5656|Il Predone Nero
+5657|Il Redivivo Nero
+5658|La Sentinella Nera
+5659|L’Ombra Nera
+5660|Il Predatore Nero
+5661|Il Vagabondo Nero
+5662|Il Guardiano Nero
+5664|L’Accolito Austero
+5665|L’Errante Austero
+5666|Lo Spergiuro Austero
+5667|L’Araldo Austero
+5668|Il Guscio Austero
+5669|Il Razziatore Austero
+5670|Il Reietto Austero
+5671|Il Penitente Austero
+5672|Il Pellegrino Austero
+5673|Il Predone Austero
+5674|Il Redivivo Austero
+5675|La Sentinella Austera
+5676|L’Ombra Austera
+5677|Il Predatore Austero
+5678|Il Vagabondo Austero
+5679|Il Guardiano Austero
+5682|L’Accolito Umbro
+5683|L’Errante Umbro
+5684|Lo Spergiuro Umbro
+5685|L’Araldo Umbro
+5686|Il Guscio Umbro
+5687|Il Razziatore Umbro
+5688|Il Reietto Umbro
+5689|Il Penitente Umbro
+5690|Il Pellegrino Umbro
+5691|Il Predone Umbro
+5692|Il Redivivo Umbro
+5693|La Sentinella Umbra
+5694|L’Ombra Umbra
+5695|Il Predatore Umbro
+5696|Il Vagabondo Umbro
+5697|Il Guardiano Umbro
+5698|L’Accolito Vile
+5699|L’Errante Vile
+5700|Lo Spergiuro Vile
+5701|L’Araldo Vile
+5702|Il Guscio Vile
+5703|Il Razziatore Vile
+5704|Il Reietto Vile
+5705|Il Penitente Vile
+5706|Il Pellegrino Vile
+5707|Il Predone Vile
+5708|Il Redivivo Vile
+5709|La Sentinella Vile
+5710|L’Ombra Vile
+5711|Il Predatore Vile
+5712|Il Vagabondo Vile
+5713|Il Guardiano Vile
+5714|L’Accolito Spettrale
+5715|L’Errante Spettrale
+5716|Lo Spergiuro Spettrale
+5717|L’Araldo Spettrale
+5718|Il Guscio Spettrale
+5719|Il Razziatore Spettrale
+5720|Il Penitente Spettrale
+5721|Il Pellegrino Spettrale
+5722|Il Predone Spettrale
+5723|Il Redivivo Spettrale
+5724|La Sentinella Spettrale
+5725|L’Ombra Spettrale
+5726|Il Predatore Spettrale
+5727|Il Vagabondo Spettrale
+5728|Il Guardiano Spettrale

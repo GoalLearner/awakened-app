@@ -212,7 +212,7 @@ test.describe('W1694 — C and up is for members', () => {
   });
 
   test('every language has the sheet', async ({ page }) => {
-    for (const [lang, w] of [['ko', '무료 랭크의 정상에 도달했습니다.'], ['pt', 'Você chegou ao topo dos ranks grátis.'], ['es', 'Llegaste a lo más alto de los rangos gratis.'], ['ja', '無料ランクの頂点に到達しました。'], ['fr', 'Tu as atteint le sommet des rangs gratuits.'], ['de', 'Du hast die Spitze der freien Ränge erreicht.']]) {
+    for (const [lang, w] of [['ko', '무료 랭크의 정상에 도달했습니다.'], ['pt', 'Você chegou ao topo dos ranks grátis.'], ['it', 'Hai raggiunto la cima dei ranghi gratuiti.'], ['es', 'Llegaste a lo más alto de los rangos gratis.'], ['ja', '無料ランクの頂点に到達しました。'], ['fr', 'Tu as atteint le sommet des rangs gratuits.'], ['de', 'Du hast die Spitze der freien Ränge erreicht.']]) {
       const p = await page.context().newPage();
       await p.addInitScript(() => sessionStorage.clear());
       await boot(p, { points: 1199, lang });

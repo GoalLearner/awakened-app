@@ -22,6 +22,8 @@ export const NAMES_LONG: ReadonlyArray<string> = [
   'chinpo', 'chimpo', 'ochinchin', 'yariman', 'yarichin', 'paizuri', 'oppai', 'kintama', 'kusogaki', 'kusoyaro', 'kichigai', 'shinajin', 'burakumin', 'sekkusu', 'sekusu', 'lolicon', 'lolikon', 'rorikon', 'shotacon', 'shotakon', 'ferachio', 'reipu', 'shinekasu',
   // Portuguese
   'caralho', 'karalho', 'buceta', 'boceta', 'piroca', 'punheta', 'arrombad', 'cuzao', 'cuzinho', 'vaisefud', 'vaisefod', 'tomanocu', 'tomarnocu', 'filhadaput', 'filhodaput', 'filhodeput', 'putaquepariu', 'xoxota', 'xereca', 'viadinho', 'viadao', 'boiola', 'baitola', 'estuprador', 'estupro', 'pedofil', 'siririca', 'boqueteira', 'fodase', 'vagabunda',
+  // Italian
+  'cazzo', 'vaffancul', 'fanculo', 'stronz', 'coglion', 'puttana', 'puttane', 'puttanier', 'minchia', 'porcodio', 'porcoddio', 'diocane', 'dioporco', 'porcamadonna', 'pompino', 'pompinar', 'bocchinar', 'frocio', 'ricchione', 'recchione', 'sborra', 'mignotta', 'baldracca', 'sgualdrin', 'culattone', 'stuprator', 'figliodiputt', 'figliaditroia', 'figlioditroia', 'pezzodimerd', 'facciadimerd', 'testadicazz', 'succhiacazz', 'suicidati',
   // Korean in Latin letters
   'ssibal', 'sshibal', 'sibalnom', 'shibalnom', 'sibalnyeon', 'shibalnyeon', 'sibalnyon', 'shibalnyon', 'sibalsaekki', 'shibalsaekki', 'gaesaekki', 'gaesaeki', 'gaeseki', 'gaesekki', 'gaesaki', 'jotgat', 'jjokbari', 'jjangkkae', 'kkamdungi', 'changnyeo', 'ssangnyeon', 'neugeumma', 'nigeumma', 'nimireol',
 ];
@@ -31,11 +33,12 @@ export const NAMES_SHORT: ReadonlyArray<string> = [
   'arsch', 'hure', 'huren', 'huso', 'fotz', 'wichs', 'wichse', 'wixer', 'fick', 'fickt', 'ficken', 'ficker', 'ficke', 'nutte', 'nutten', 'schwanz', 'spast', 'spasti', 'spasten', 'neger', 'negern', 'negerin', 'kanake', 'kanaken', 'kanacke', 'kanacken', 'polacke', 'itaker', 'bumsen', 'behindert', 'behinderter', 'saujude',
   'manko', 'omanko', 'kuso', 'chinchin', 'onani', 'gaiji',
   'porra', 'bosta', 'foder', 'fodido', 'fodida', 'fudido', 'viado', 'viados', 'pqp', 'vsf', 'vtnc', 'corno', 'cornos', 'cuzudo', 'tesao', 'traveco', 'sapatao',
+  'merda', 'merdoso', 'cazzi', 'troia', 'troie', 'troione', 'figa', 'fighe', 'zoccola', 'zoccole', 'froci', 'inculato', 'inculata', 'inculare', 'fottiti', 'fottuto', 'terrone', 'terroni', 'polentone', 'stupro', 'suca', 'fregna', 'ammazzati',
   'sibal', 'shibal', 'byungsin', 'byungshin', 'byeongsin', 'byeongshin', 'jiral', 'jaji',
 ];
 /** Real names, places and everyday words the lists (English ones too) would refuse. */
 export const NAMES_BENIGN: ReadonlyArray<string> = [
-  'merdeka', 'kintamani', 'lacono',
+  'merdeka', 'kintamani', 'lacono', 'cazzola',
   // English stems inside German, French, Spanish, Turkish and Japanese names and words
   'weniger', 'einiger', 'sonniger', 'koeniger', 'schoeniger', 'klang', 'tolgay', 'gayatri', 'nagaya', 'jewgeni', 'jewhen', 'therapeut', 'terapeut', 'pissarro', 'vandyke', 'japon', 'niigata', 'nigata', 'onigashima', 'hospici', 'perspicaz', 'suspicaz', 'kuntz', 'kunterbunt', 'slutsky', 'nightwatch', 'wrapped', 'rappel', 'frapp', 'attrap', 'konigreich', 'koenigreich', 'schwanken', 'dickmann', 'dickman', 'dickel', 'spickzettel',
 ];

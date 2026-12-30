@@ -6,7 +6,7 @@
    lang/xx.js holds a language's phrases: { "Floor {0}": "Piso {0}" }. A {0} is a moving part; it is looked up in turn. */
 (function () {
   'use strict';
-  var KEY = 'hb_lang', LANGS = { en: 'English', es: 'Español', fr: 'Français', de: 'Deutsch', ja: '日本語', ko: '한국어', pt: 'Português' };
+  var KEY = 'hb_lang', LANGS = { en: 'English', es: 'Español', fr: 'Français', de: 'Deutsch', ja: '日本語', ko: '한국어', pt: 'Português', it: 'Italiano' };
   function pick() {
     var v = null; try { v = localStorage.getItem(KEY); } catch (_) {}
     return v && LANGS[v] ? v : phone();
@@ -121,6 +121,26 @@
         return t.replace(/(^|[^A-Za-zÀ-ÿ])([Dd]e|[Ee]m|[Aa]|[Pp]or) (O|A|Os|As) (?=[A-ZÀ-Þ][a-zà-ÿ])/g, function (_, p, w, a) { var j = join(w, a); return p + (/^[A-Z]/.test(w) ? j.charAt(0).toUpperCase() + j.slice(1) : j) + ' '; })
           .replace(/(^|[^A-Za-zÀ-ÿ])(DE|EM|POR) (O|A|O[Ss]|A[Ss]) (?=[A-ZÀ-Þ][A-Za-zÀ-ÿ])/g, function (_, p, w, a) { return p + join(w, a).toUpperCase() + ' '; })
           .replace(/([A-Za-zÀ-ÿ]*[a-zà-ÿ],? )(O|A|Os|As)(?= [A-ZÀ-Þ][a-zà-ÿ])/g, function (_, p, a) { return p + (/rank $/i.test(p) ? a : a.toLowerCase()); });
+      }
+    },
+    it: {
+      num: function (t) { return RULES.de.num(t); },   // 2.000 and 1,25, as in German
+      word: 'Lingua', week: 'DLMMGVS', comma: ', ',
+      mon: ['gen', 'feb', 'mar', 'apr', 'mag', 'giu', 'lug', 'ago', 'set', 'ott', 'nov', 'dic'], dow: ['dom', 'lun', 'mar', 'mer', 'gio', 'ven', 'sab'],
+      date: function (mo, d, y) { return (+d === 1 ? '1º' : +d) + ' ' + this.mon[mo] + (y ? ' ' + y : ''); },
+      span: function (mo, a, b, dash) { return (+a === 1 ? '1º' : a) + dash + b + ' ' + this.mon[mo]; },
+      dur: function (d, h, m, s) { return [d && d + 'g', h && h + 'h', m && +m + 'min', s && +s + 's'].filter(Boolean).join(' '); },
+      time: function (h, m, pm) { return (h % 12 + (pm ? 12 : 0)) + ':' + m; },
+      day: function (w, rest) { return this.dow[w] + ' ' + rest; },
+      // "di Il Lupo d’Acciaio" is "del Lupo d’Acciaio", "a L’Ascesa" is "all’Ascesa", and a name's "Il" is small inside a sentence
+      fix: function (t) {
+        var W = { di: 'de', a: 'a', da: 'da', 'in': 'ne', su: 'su' }, A = { il: 'l', lo: 'llo', la: 'lla', 'l’': 'll’', i: 'i', gli: 'gli', le: 'lle' };
+        function join(w, a) { return W[w.toLowerCase()] + A[a.toLowerCase().trim()] + (/’$/.test(a) ? '' : ' '); }
+        return t.replace(/(^|[^A-Za-zÀ-ÿ])([Dd]i|[Dd]a|[Ii]n|[Ss]u|[Aa]) (Il |Lo |La |L’|I |Gli |Le )(?=[A-ZÀ-Þ][a-zà-ÿ])/g, function (_, p, w, a) { var j = join(w, a); return p + (/^[A-Z]/.test(w) ? j.charAt(0).toUpperCase() + j.slice(1) : j); })
+          .replace(/(^|[^A-Za-zÀ-ÿ])(DI|DA|IN|SU|A) (IL |LO |LA |L’|I |GLI |LE )(?=[A-ZÀ-Þ]{2})/g, function (_, p, w, a) { return p + join(w, a).toUpperCase(); })
+          .replace(/(^|[^A-Za-zÀ-ÿ])(DI|DA|IN|SU|A) (Il |Lo |La |L’|I |Gli |Le )(?=[A-ZÀ-Þ][a-zà-ÿ])/g, function (_, p, w, a) { return p + join(w, a).toUpperCase(); })
+          .replace(/([a-zà-ÿ],? )(Il |Lo |La |L’|I |Gli |Le )(?=[A-ZÀ-Þ][a-zà-ÿ])/g, function (_, p, a) { return p + a.toLowerCase(); })
+          .replace(/(^|[^A-Za-zÀ-ÿ])e (?=E[a-zà-ÿ])/g, '$1ed ');
       }
     }
   };

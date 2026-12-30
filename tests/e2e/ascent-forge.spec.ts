@@ -27,7 +27,7 @@ async function tower(page: Page, w: number, h: number, st: { hc: number; bc: num
 }
 const T = '#arena-body .tw--forge ';
 
-for (const [w, h, lang] of [[320, 568, 'en'], [375, 667, 'de'], [393, 852, 'fr'], [393, 852, 'ja'], [375, 667, 'ko'], [320, 568, 'pt'], [440, 956, 'es']] as [number, number, string][])
+for (const [w, h, lang] of [[320, 568, 'en'], [375, 667, 'de'], [393, 852, 'fr'], [393, 852, 'ja'], [375, 667, 'ko'], [320, 568, 'pt'], [320, 568, 'it'], [440, 956, 'es']] as [number, number, string][])
   test(`${lang} at ${w}x${h}: everything fits; nothing covers the tower or the top bar; FIGHT is on the first screen`, async ({ page }) => {
     await tower(page, w, h, { hc: 100, bc: 105, lang, title: 'beyond_architect' });
     const m = await page.evaluate(() => {
@@ -94,7 +94,7 @@ async function matchup(page: Page, w: number, h: number, st: { hc: number; bc: n
   await page.waitForTimeout(900);
 }
 
-for (const [w, h, lang, hc, bc] of [[320, 568, 'en', 100, 104], [375, 667, 'de', 100, 100], [393, 852, 'fr', 100, 102], [393, 852, 'ja', 59, 0], [375, 667, 'ko', 100, 104], [320, 568, 'pt', 100, 104], [440, 956, 'es', 37, 0], [430, 932, 'en', 100, 105], [430, 932, 'en', 100, 103], [440, 956, 'en', 100, 105]] as [number, number, string, number, number][])
+for (const [w, h, lang, hc, bc] of [[320, 568, 'en', 100, 104], [375, 667, 'de', 100, 100], [393, 852, 'fr', 100, 102], [393, 852, 'ja', 59, 0], [375, 667, 'ko', 100, 104], [320, 568, 'pt', 100, 104], [320, 568, 'it', 100, 104], [440, 956, 'es', 37, 0], [430, 932, 'en', 100, 105], [430, 932, 'en', 100, 103], [440, 956, 'en', 100, 105]] as [number, number, string, number, number][])
   test(`matchup, ${lang} at ${w}x${h}, floor ${bc ? Math.min(105, bc + 1) : hc + 1}: nothing is cut or covered, and the big button is on the first screen`, async ({ page }) => {
     await matchup(page, w, h, { hc, bc, lang });
     const m = await page.evaluate(() => {

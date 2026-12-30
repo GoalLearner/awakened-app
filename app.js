@@ -68167,6 +68167,7 @@
     fr: 'le la les des du de et est un une pour avec que qui pas je tu il elle on nous vous mon ma mes ce cette ça ca sur dans merci bonjour salut cest jai mais très tres plus en ne se si au aux jeu bien tout tous aujourdhui oui non jour pas quand comment suis sont faire',
     de: 'der die das den dem und ist ein eine einen ich du er sie wir ihr nicht mit für fur auf zu im in es von mein meine aber auch danke hallo sehr wie was wenn kann habe hat bin sind so noch nur schon mehr heute spiel gut ja nein beim zum vom als oder man mir mich dich',
     pt: 'o a os as de do da dos das que e é um uma por para com não nao meu minha meus se em no na nos nas como mas mais muito muita obrigado obrigada oi olá me te você voce vocês vcs vc eu já ja sim está estou foi tem tenho isso esse essa este esta aqui agora ainda também quando porque quero pode posso todo todos bem bom boa hoje dia dias jogo chefe passos ao pelo pela até só galera alguém',
+    it: 'il lo la i gli le di del della dei delle che è un una uno per con non mi mio mia miei si in al alla nel nella da dal come ma più molto grazie ciao ti tu io sì sono sei ho hai ha abbiamo anche questo questa quando perché tutto tutti bene bel bello gioco passi oggi ieri giorno giorni ancora già adesso ora qualcuno voglio posso fatto ragazzi',
   };
   Object.keys(_BOARD_LANG_WORDS).forEach(function (k) { _BOARD_LANG_WORDS[k] = new Set(_BOARD_LANG_WORDS[k].split(' ')); });
   function _boardMyLang() { try { return (window.AWLang && AWLang.lang) || 'en'; } catch (_) { return 'en'; } }

@@ -1,0 +1,853 @@
+2479|Uccisione: {0}
+2480|Condizione raggiunta
+2481|Battuti insieme
+2482|Fatto in
+2483|MVP della caccia
+2484|{0} ha trainato la caccia
+2485|+{0}% anime e fortuna reliquie
+2486|La fame è placata · 2× anime
+2487|Patto con {0} · {1} giorni
+2488|Portale delle Feste
+2489|Caccia: {0} · Rango {1}
+2490|Il giorno {0} non è bastato{1}. La serie è finita in anticipo.
+2491|Fuggito
+2492|Condizione di uccisione{0}
+2493|Il tempo è scaduto
+2494|della condizione
+2495|Sopravvive
+2496|Ora non serve una caccia: cade da solo quando finisci una corsa.
+2497|Caccia di nuovo, e oggi conta.
+2498|Caccia di nuovo
+2499|Chiama di nuovo
+2500|Uno
+2501|Due
+2502|Tre
+2503|Quattro
+2504|Cinque
+2505|Sei
+2506|Sette
+2507|Otto
+2508|Nove
+2509|Dieci
+2510|Solo anime
+2511|Con {0}
+2512|Insieme
+2513|1 sigillata · la prossima da svelare
+2514|{0} sigillate · le prossime da svelare
+2515|Venduto
+2516|Tutto venduto
+2517|{0} · {1} abbattuti
+2518|{0} boss abbattuti
+2519|Cacce in solitaria
+2520|Cacce co-op
+2521|{0} boss abbattuti.
+2522|Ora sali.
+2523|Lotta piano dopo piano, turno dopo turno, con le tue mosse.
+2524|Entra nell’Ascesa
+2525|Boss sconfitto
+2526|Primo boss sconfitto
+2527|è caduto.
+2528|· boss di rango{0}
+2529|· prima uccisione
+2530|Ogni colpo era un passo che hai fatto.
+2531|Rango superiore
+2532|Sei salito
+2533|a
+2534|punti rango
+2535|Nessuno sale per caso.
+2536|Scrivi da dove sei partito e dove sei ora: è la cosa che un nuovo cacciatore non riesce a immaginare.
+2537|Vittoria co-op
+2538|Prima vittoria co-op
+2539|è completato.
+2540|Il dungeon
+2541|Gruppo di
+2542|· primo dungeon co-op completato
+2543|Certe porte non si aprono per uno solo.
+2544|Racconta com’è cacciare con qualcuno al tuo fianco: è la parte che nessuno screenshot mostra.
+2545|Scrivi una recensione
+2546|Apre l’App Store
+2547|Da: {0}
+2548|EQUIPAGGIA · +{0}
+2549|TIENI {0}
+2550|EQUIPAGGIA LO STESSO
+2551|equipaggiato al posto di {0}.
+2552|Questa reliquia è già equipaggiata.
+2553|Impossibile equipaggiare qui questa reliquia.
+2554|Ogni boss settimanale
+2555|Piano {0} dell’Ascesa
+2556|Potenza Equipaggiamento {0} · {1} / {2} Equipaggiati
+2557|MAX
+2558|vendi tutto +{0}
+2559|ULTRA
+2560|LEGGENDARIO
+2561|Portale {0}
+2562|Sigillato
+2563|Non scoperto
+2564|Primo · {0}
+2565|Ottenuto
+2566|{0}Completato al 100%
+2567|{0}Serve il rango {1}
+2568|{0}Portale Completato
+2569|Portale Attuale
+2570|Portale sigillato: raggiungi il Rango {0} per entrare
+2571|Portale di Rango {0}
+2572|Portali Completati
+2573|Boss Dominati
+2574|Reliquie Ultra
+2575|COMUNE
+2576|EQUIPAGGIATO
+2577|Appena ottenuto
+2578|{0} in tuo possesso
+2579|Batti {0}
+2580|Ancora nessun oggetto in questo livello.
+2581|RELIQUIA SCONOSCIUTA
+2582|LIVELLO MASSIMO
+2583|POTENZIA
+2584|Prossimo: {0}{1}
+2585|· ne servono altre {0}
+2586|LIVELLO RELIQUIA
+2587|{0} dai potenziamenti
+2588|⚔ ATTACCO SPECIALE SBLOCCATO:
+2589|⚔ Il livello massimo sblocca
+2590|(×{0} sotto il {1}%)
+2591|{0}. Non si può comprare né vendere.
+2592|Lasciato da {0}
+2593|Set · indossane {0} per il bonus completo
+2594|Ottenuto
+2595|Prima scoperta
+2596|Ne hai {0}
+2597|TOGLI
+2598|EQUIPAGGIA NELLA BUILD
+2599|EQUIPAGGIA IN {0}
+2600|SOSTITUISCI {0}
+2601|{0} non si può equipaggiare: manca il tipo di slot.
+2602|{0} equipaggiato al posto di {1}.
+2603|{0} potenziato: LV {1}, {2}
+2604|Non hai abbastanza anime per potenziare questa reliquia.
+2605|Allenamento
+2606|Allenamento di forza
+2607|⚔ La Torre ricorda: la tua salita è stata ripristinata al Piano {0}
+2608|Ti serve un dispositivo indossabile o un’app per allenarti.
+2609|Apple Salute registra un allenamento solo quando lo fa un Apple Watch, Oura, Whoop o un’app di fitness come Strava o Nike Run Club. L’iPhone da solo non crea allenamenti. Se ti alleni senza dispositivo indossabile, registra la sessione in un’app che scrive su Apple Salute, così Awakened può verificarla.
+2610|Ti serve un dispositivo o un’app che registri il sonno.
+2611|Apple Salute registra il sonno quando lo fa un Apple Watch, un anello Oura o un’app compatibile. L’iPhone da solo non crea dati completi sul sonno. Assicurati che il dispositivo o l’app si sincronizzi con Apple Salute, così Awakened può verificarlo.
+2612|Richiede dati sul sonno da Apple Watch, Oura o un’app sincronizzata con Apple Salute.
+2613|Richiede un allenamento registrato e calorie attive da Apple Salute.
+2614|Richiede un allenamento registrato da Apple Watch, Oura, Whoop o un’app di fitness sincronizzata con Apple Salute.
+2615|Il tuo iPhone conta le calorie della camminata. Un Apple Watch le conta tutte.
+2616|I nuovi cacciatori iniziano con un compagno.
+2617|Caccia accanto a un nuovo cacciatore
+2618|I nuovi cacciatori ora iniziano con un compagno attivo e un boss co-op. Gioca quasi ogni giorno e quel compagno potresti essere tu. Puoi disattivarlo in Cacce Auto.
+2619|Guarda cosa viene dopo
+2620|La tua pagina Cacce ora mostra i boss del prossimo rango con un lucchetto. Toccane uno per vedere quanti XP servono per sbloccarlo.
+2621|Il Registro è aperto
+2622|Il tuo storico di vittorie, XP e passi è lì dal primo giorno.
+2623|Nuova musica nella torre
+2624|L’Ascesa ha tre nuove canzoni. Ne senti una diversa ogni volta che arrivi.
+2625|Siamo ciò che facciamo ripetutamente. L’eccellenza non è un atto, ma un’abitudine.
+2626|— Aristotele
+2627|Il segreto del tuo futuro è nascosto nella tua routine quotidiana.
+2628|Piccole discipline ripetute con costanza ogni giorno portano a grandi risultati.
+2629|Non ti elevi al livello dei tuoi obiettivi. Cadi al livello dei tuoi sistemi.
+2630|Ogni azione che compi è un voto per la persona che vuoi diventare.
+2631|Le catene dell’abitudine sono troppo leggere per essere sentite finché non sono troppo forti per essere spezzate.
+2632|Vinci il mattino, vinci la giornata.
+2633|La motivazione ti fa partire. L’abitudine ti fa continuare.
+2634|Un grammo di pratica vale più di una tonnellata di teoria.
+2635|La differenza tra chi sei e chi vuoi essere è ciò che fai.
+2636|— Anonimo
+2637|Il successo è la somma di piccoli sforzi ripetuti giorno dopo giorno.
+2638|La disciplina è il ponte tra gli obiettivi e i risultati.
+2639|Non è che abbiamo poco tempo da vivere, è che ne sprechiamo molto.
+2640|— Seneca
+2641|Tra un anno vorrai aver iniziato oggi.
+2642|Presentati ogni giorno. Già questo ti mette davanti a quasi tutti.
+2643|Non perdere altro tempo a discutere su come dev’essere un uomo buono. Siilo.
+2644|— Marco Aurelio
+2645|Hai potere sulla tua mente, non sugli eventi esterni. Renditene conto e troverai la forza.
+2646|L’ostacolo all’azione fa avanzare l’azione. Ciò che sbarra la via diventa la via.
+2647|Limitati al presente.
+2648|— Epitteto
+2649|Non conta ciò che ti accade, ma come reagisci.
+2650|Nessun uomo è libero se non è padrone di sé.
+2651|Mentre aspettiamo di vivere, la vita passa.
+2652|Le difficoltà rafforzano la mente, come la fatica fa con il corpo.
+2653|La fortuna è ciò che accade quando la preparazione incontra l’occasione.
+2654|L’eccellenza non è mai un caso. È il frutto di intenzioni alte e di un’esecuzione intelligente.
+2655|Le abitudini sono l’interesse composto del miglioramento personale.
+2656|Dovresti preoccuparti molto più della tua traiettoria attuale che dei tuoi risultati attuali.
+2657|Migliora dell’1% ogni giorno.
+2658|Disciplina è libertà.
+2659|Quando le cose vanno male, non andare giù con loro.
+2660|La chiarezza su ciò che conta dà chiarezza su ciò che non conta.
+2661|Gli esseri umani danno il meglio quando sono immersi a fondo in qualcosa di impegnativo.
+2662|Tutto ciò che la mente può concepire e credere, può realizzarlo.
+2663|Pazienza, perseveranza e sudore sono una combinazione imbattibile per il successo.
+2664|La chiave non è dare priorità a ciò che è in agenda, ma mettere in agenda le tue priorità.
+2665|Inizia con la fine in mente.
+2666|Quasi tutti si fermano al 40% della loro vera capacità.
+2667|Non fermarti quando sei stanco. Fermati quando hai finito.
+2668|Resta duro.
+2669|I migliori trader pensano per probabilità.
+2670|Non devi sapere cosa accadrà dopo per guadagnare.
+2671|Gioca partite a lungo termine con persone a lungo termine.
+2672|Guadagna con la mente, non con il tempo.
+2673|Leggi ciò che ami finché non ami leggere.
+2674|L’abilità più importante per diventare ricchi è non smettere mai di imparare.
+2675|Le grandi cose nascono da lavoro duro e perseveranza. Niente scuse.
+2676|Riposa alla fine, non a metà.
+2677|Ho fallito tante e tante volte nella mia vita. Ecco perché ho successo.
+2678|Alcuni vogliono che accada, altri sperano che accada, altri lo fanno accadere.
+2679|Sii acqua, amico mio.
+2680|L’arte suprema della guerra è sottomettere il nemico senza combattere.
+2681|In mezzo al caos c’è anche l’opportunità.
+2682|L’impegno è l’unica moneta che crea un cambiamento duraturo.
+2683|Più lungo è l’orizzonte, minore è la concorrenza.
+2684|Il lavoro duro batte il talento quando il talento non lavora duro.
+2685|Concentrati sull’essere produttivo, non occupato.
+2686|Ciò che più temiamo di fare è di solito ciò che più dobbiamo fare.
+2687|Non importa quanto vai piano, purché non ti fermi.
+2688|— Confucio
+2689|Un viaggio di mille miglia comincia con un solo passo.
+2690|— Lao Tzu
+2691|Mi pare che, appena le mie gambe cominciano a muoversi, i miei pensieri comincino a scorrere.
+2692|Soprattutto, non perdere la voglia di camminare.
+2693|Tutti i pensieri davvero grandi nascono camminando.
+2694|A poco a poco si va lontano.
+2695|— Proverbio spagnolo
+2696|Non c’è ascensore per il successo. Devi prendere le scale.
+2697|Se non puoi volare, corri. Se non puoi correre, cammina. Se non puoi camminare, striscia. Ma continua a muoverti.
+2698|Il miracolo non è che ho finito. Il miracolo è che ho avuto il coraggio di iniziare.
+2699|Non conquistiamo la montagna, ma noi stessi.
+2700|Prenditi cura del tuo corpo. È l’unico posto in cui devi vivere.
+2701|Chi pensa di non avere tempo per l’esercizio fisico prima o poi dovrà trovare il tempo per la malattia.
+2702|La forza non viene dalle vittorie. Sono le tue lotte a svilupparla.
+2703|Sono le ultime tre o quattro ripetizioni a far crescere il muscolo.
+2704|Ho odiato ogni minuto di allenamento, ma mi dicevo: “Non mollare. Soffri adesso e vivi il resto della tua vita da campione.”
+2705|Non contare i giorni. Fai in modo che i giorni contino.
+2706|L’unico giorno facile era ieri.
+2707|Scelte difficili, vita facile. Scelte facili, vita difficile.
+2708|Il successo non è sempre questione di grandezza. È questione di costanza.
+2709|I campioni continuano a giocare finché non ci riescono.
+2710|Tutti dobbiamo soffrire una di due cose: il dolore della disciplina o il dolore del rimpianto.
+2711|Non desiderare che sia più facile. Desidera di essere migliore.
+2712|I dilettanti aspettano l’ispirazione. Noi altri ci alziamo e andiamo al lavoro.
+2713|Il talento costa meno del sale da cucina. Ciò che separa chi ha talento da chi ha successo è tanto lavoro duro.
+2714|Il genio è uno per cento ispirazione e novantanove per cento sudore.
+2715|Non ci sono scorciatoie per i posti in cui vale la pena andare.
+2716|Ben fatto è meglio di ben detto.
+2717|Il tempo perso non si ritrova mai.
+2718|L’abitudine è il migliore dei servi o il peggiore dei padroni.
+2719|Sii così bravo che non possano ignorarti.
+2720|Chi ha un perché per vivere può sopportare quasi ogni come.
+2721|Soffriamo più spesso nell’immaginazione che nella realtà.
+2722|Cadi sette volte, rialzati otto.
+2723|— Proverbio giapponese
+2724|La via d’uscita migliore è sempre attraverso.
+2725|Non arrenderti mai. Mai, mai, mai, mai.
+2726|Più duro è il conflitto, più glorioso è il trionfo.
+2727|Fai quello che puoi, con quello che hai, dove sei.
+2728|Alzati, svegliati e non fermarti finché non hai raggiunto la meta.
+2729|Rango E
+2730|Appena agli inizi
+2731|Rango D
+2732|Cresce la consapevolezza
+2733|Rango C
+2734|La costanza prende forma
+2735|Rango B
+2736|Disciplina sopra la media. La maggior parte non arriva mai qui.
+2737|Rango A
+2738|Vera eccellenza. È raro.
+2739|Rango S
+2740|Élite. Sei diventato l’abitudine.
+2741|Rango S+
+2742|Leggendario. Meno dell’1% degli umani opera a questo livello.
+2743|XP in un giorno
+2744|I massimi XP guadagnati in un solo giorno.
+2745|Ogni ripetizione conta. Il numero può solo salire.
+2746|XP totali
+2747|XP totali guadagnati, bonus compresi.
+2748|Ci sei già stato. Non dimenticare di cosa sei capace.
+2749|Il rango più alto che hai mai raggiunto.
+2750|Guerriero della Settimana
+2751|Cacciatore di Serie
+2752|Volontà di Ferro
+2753|I 200
+2754|I 365
+2755|Due Anni Dentro
+2756|Primo Passo
+2757|Centurione
+2758|Guadagna 500 punti in totale
+2759|La Fatica
+2760|Raggiungi il Rango C (1.200 pt)
+2761|Raggiungi il Rango A (9.000 pt)
+2762|Monarca delle Ombre
+2763|Raggiungi il Rango S (16.000 pt)
+2764|L’Unico
+2765|Raggiungi il Rango S+ (48.000 pt)
+2766|Ora d’Oro
+2767|Guadagna 7.500 XP totali
+2768|Primo Risveglio
+2769|Ottieni la tua prima classe (una qualsiasi delle 7)
+2770|Specialista
+2771|Raggiungi il Lv10 in una statistica
+2772|Raggiungi il Lv20 (MAX) in una statistica
+2773|Poliedrico
+2774|Raggiungi il Lv5 in almeno 3 statistiche
+2775|Il Saggio
+2776|Ottieni la classe Saggio (tutte e 6 le statistiche a Lv5+, equilibrate)
+2777|Pienamente Risvegliato
+2778|Porta al massimo tutte e 6 le statistiche: Livello Totale 120 (+2.000 XP bonus)
+2779|Cacciatore Leggendario
+2780|Anima Fredda
+2781|Corpo di Ferro
+2782|Stoico
+2783|Un Anno di Sudore
+2784|Prova di Disciplina
+2785|Settimana Perfetta
+2786|Mese Perfetto
+2787|Record Personale
+2788|Batti un Record Personale per la prima volta
+2789|Vinci la tua prima caccia
+2790|Guadagna 500 XP
+2791|Raggiungi il rango C
+2792|Raggiungi il rango A
+2793|Raggiungi il rango S
+2794|Raggiungi il rango S+
+2795|Guadagna 7.500 XP
+2796|Risveglia una classe
+2797|Livello 10 in una statistica
+2798|Livello 20 in una statistica
+2799|Livello 5 in tutte e tre le statistiche
+2800|Risvegliati come Saggio
+2801|Livello 20 in tutte e tre le statistiche (+2.000 XP)
+2802|Venticinque Abbattuti
+2803|Vinci 25 cacce
+2804|Cento Abbattuti
+2805|Vinci 100 cacce
+2806|Cinquecento Abbattuti
+2807|Vinci 500 cacce
+2808|Mille Abbattuti
+2809|Vinci 1.000 cacce
+2810|Cinque in un Giorno
+2811|Vinci 5 cacce in un giorno
+2812|Dieci in un Giorno
+2813|Vinci 10 cacce in un giorno
+2814|Ogni Portale
+2815|Vinci una caccia in tutti e sei i portali
+2816|Mai da Solo
+2817|Vinci 50 cacce con altri cacciatori
+2818|Un Milione di Passi
+2819|Fai 1.000.000 di passi
+2820|Cinque Milioni di Passi
+2821|Fai 5.000.000 di passi
+2822|Mille Rampe
+2823|Sali 1.000 rampe
+2824|Trenta Notti
+2825|Dormi 7 ore per 30 notti
+2826|Cinquanta Sessioni
+2827|Allenati per 50 giorni
+2828|Allenamento cardio
+2829|Camminata quotidiana
+2830|Vitalità
+2831|Intelligenza
+2832|Volontà
+2833|Ricchezza
+2834|RECUPERO
+2835|PRESENZA
+2836|DISCIPLINA
+2837|RICCHEZZA
+2838|CLASSE
+2839|TENDENZA
+2840|TENDENZA {0}
+2841|{0} DOMINANTE
+2842|CIVILE
+2843|Non ti sei ancora risvegliato.
+2844|Allena una statistica fino al Lv5 per trovare la tua via.
+2845|{0} Lv{1}
+2846|RISVEGLIO a {0} Lv{1}
+2847|Lv.{0}
+2848|PRONTO
+2849|Il viaggio non finisce mai. Neanche tu.
+2850|Il tuo corpo si rafforza.
+2851|La tua resistenza aumenta.
+2852|La tua mente si affila.
+2853|La tua concentrazione si fa più profonda.
+2854|La tua determinazione si tempra.
+2855|La tua ricchezza cresce.
+2856|Potenza · colpisce per prima
+2857|Resistenza · dura più della caccia
+2858|Tattica · vede lo schema
+2859|Precisione · affila ogni classe
+2860|Tenacia · sostiene ogni classe
+2861|Economia · nessun effetto in lotta
+2862|Tank
+2863|Civile
+2864|Raggiungi il livello 5 in una statistica per risvegliare la tua classe.
+2865|Guerriero
+2866|Colpisci più forte di tutti.
+2867|Ranger
+2868|Colpisci per primo, e da lontano.
+2869|Mago
+2870|Duri più di ciò che combatti.
+2871|Assassino
+2872|Colpisci per primo.
+2873|Incassi il colpo e resti in piedi.
+2874|Mercante
+2875|Ogni caccia è un investimento.
+2876|Saggio
+2877|Nessuna statistica da sola ti definisce.
+2878|· settimana perfetta
+2879|· serve oggi
+2880|Ma
+2881|Gi
+2882|Sa
+2883|Do
+2884|Sa-Do
+2885|Lunedì
+2886|Martedì
+2887|Mercoledì
+2888|Giovedì
+2889|Venerdì
+2890|Sabato
+2891|Domenica
+2892|✓ Completato
+2893|✗ Mancato
+2894|○ In sospeso
+2895|— Futuro
+2896|Fisico
+2897|Mente
+2898|Disciplina
+2899|Apprendimento
+2900|Benessere
+2901|Qualcuno sta raggiungendo il tuo rango
+2902|Non lasciare che sia stasera a interromperla. Chiudi bene la giornata.
+2903|È ancora viva, ma solo se finisci oggi. Non mollare adesso.
+2904|Hai lasciato 15 anime sul tavolo
+2905|Il bonus di oggi è ancora disponibile. Passa a ritirarlo.
+2906|15 anime, ancora da ritirare 👀
+2907|Sono lì da stamattina. Vieni a prenderle o no?
+2908|Ritira le tue 15 prima di mezzanotte
+2909|Il bonus giornaliero si azzera stanotte. Bastano due tocchi: vai a prenderlo.
+2910|Le 15 anime più facili della giornata
+2911|Il bonus è attivo e ti aspetta. Ritiralo ora, ti ringrazierai dopo.
+2912|Hai dimenticato qualcosa (+15)
+2913|Il tuo bonus giornaliero di anime è intatto. Un tocco veloce ed è tuo.
+2914|Non perderti 15 anime gratis
+2915|Ancora da ritirare, e il tempo corre. Prendile prima che finisca il giorno.
+2916|Il bonus di oggi è ancora lì. Passa a prenderlo.
+2917|Quel distacco non si chiude da solo. Esci e accorcialo.
+2918|Oggi sei in linea
+2919|Niente di urgente, niente in ritardo. Fai una camminata e allunga il vantaggio. 🔥
+2920|Un vantaggio silenzioso è pur sempre un vantaggio
+2921|Proprio dove vuoi essere
+2922|Serie al sicuro, classifica favorevole. Il momento perfetto per aumentare i tuoi numeri.
+2923|Hai un po’ di respiro
+2924|Nessun rivale ti sta ancora addosso. Continua così: vai a fare passi.
+2925|La giornata va come vuoi. Non rallentare: accumula vantaggio finché è facile.
+2926|Tutto tranquillo, quindi accumula
+2927|Niente di urgente, ed è proprio allora che si costruiscono i vantaggi. Vai ad aumentarlo.
+2928|Lo slancio è dalla tua parte
+2929|Serie vive, posizione solida. Tieni tutto in moto con una camminata veloce.
+2930|Tutto completato
+2931|Sei a metà. Continua.
+2932|La giornata non è finita
+2933|Tieni viva la serie
+2934|La sera è ancora tua
+2935|Non rilassarti adesso
+2936|Bene, ma c’è di più
+2937|La giornata non è persa
+2938|Scegline una e vai
+2939|C’è ancora tempo per ribaltarla
+2940|Rientra in gioco
+2941|Non lasciar scorrere la giornata
+2942|Ti restano ore
+2943|C’è ancora tempo per una
+2944|Ancora niente di registrato
+2945|Il branco si muove
+2946|La tua serie è ancora viva
+2947|Stasera inizia in piccolo
+2948|Una veloce prima di dormire?
+2949|Finisci forte
+2950|Ne resta una stasera
+2951|Ci sei quasi
+2952|La classifica si azzera domani
+2953|Avviso di azzeramento 📉
+2954|Ultimo sforzo prima di domenica
+2955|Il branco si muove ancora
+2956|Ti siamo mancati?
+2957|Presto, prima di domenica
+2958|Quattro giorni di passi loro mentre tu eri via. Ora il distacco è reale, ma non impossibile.
+2959|Quattro giorni di assenza hanno un costo. I rivali sono saliti, tu sei sceso. Una buona sessione inizia la risalita.
+2960|Il tuo posto c’è ancora
+2961|Il branco si allontana
+2962|Una settimana fuori fa questo effetto. Una sessione dice il contrario. Presentati e chiudi la questione.
+2963|Abbiamo lasciato la luce accesa
+2964|Dopo una settimana via, tutto il branco ti ha superato. C’è da risalire, ma hai fatto cose più dure. Inizia ora.
+2965|È passata una settimana. Il tuo posto ti aspetta. Una caccia e sei di nuovo dentro.
+2966|C’è ancora tempo per rispondere
+2967|Una settimana intera di vantaggio. È tanto, ma non è un muro. Rientra e inizia a recuperare stasera.
+2968|Ultimo giorno per salire
+2969|La classifica settimanale dei passi si azzera domenica: fai una camminata e blocca il tuo posto.
+2970|Sei in pari. Mantieni il vantaggio.
+2971|Strada lunga. Stessa meta. Bentornato a casa, cacciatore.
+2972|Sei sparito. Sei tornato. È l’unica cosa che conta.
+2973|Una settimana lontano. Il sentiero ha aspettato.
+2974|Il cacciatore che ritorna è più forte di quello che non è mai inciampato.
+2975|Spazio esaurito
+2976|I progressi recenti potrebbero non essere salvati. Libera spazio, o accedi per salvare una copia nel cloud.
+2977|Impossibile salvare i progressi sul dispositivo.
+2978|Sei il Fondatore n. {0}
+2979|Cinquanta boss abbattuti: sei uno dei primi 20 Fondatori.
+2980|✦ Sei il Fondatore n. {0}
+2981|ha sigillato una serie Perfetta di {0} giorni
+2982|è entrato nel Club dei 100K Passi
+2983|SERIE DI GIORNI
+2984|Awakened sta cambiando
+2985|D’ora in poi il tuo rango e le tue statistiche crescono quando sconfiggi i boss. Le abitudini non ci sono più.
+2986|Molti di voi giocano per i boss, e i boss si basano su ciò che fai davvero: passi, scale, calorie, allenamenti e sonno. Ora vale per tutto il gioco.
+2987|Conservi tutto. Rango, livelli, anime, equipaggiamento, uccisioni e serie sono tutti qui, e lo storico delle abitudini è salvato.
+2988|Caccia
+2989|I tuoi ultimi 14 giorni sono già contati: {0}{1}{2} XP.
+2990|Il Lupo d’Acciaio richiede 2.000 passi.
+2991|Il Lupo d’Acciaio richiede {0} passi.
+2992|Il Lupo d’Acciaio è a {0} passi.
+2993|Hai camminato abbastanza per vincere una caccia oggi.
+2994|Mantieni la tua serie di {0} giorni
+2995|OBIETTIVO
+2996|Tocca per saltare · o aspetta
+2997|Scegli {0}
+2998|SEI STATO RICONOSCIUTO.
+2999|IL SISTEMA SI INCHINA. PRESTIGIO {0}.
+3000|✦ PRESTIGIO
+3001|IL RISVEGLIATO
+3002|NUOVO RANGO
+3003|Prestigio {0}
+3004|CLASSE SBLOCCATA: {0}
+3005|{0} XP Totali
+3006|{0} Giorni Attivi
+3007|+{0} ANIME · IL DONO DEL PRIMO RISVEGLIATO
+3008|✦ Passa a Premium: sostieni la salita
+3009|CACCE CO-OP GRATIS · STATO DI MEMBRO
+3010|STATISTICA AL MASSIMO
+3011|NUOVO LIVELLO
+3012|{0} AL MASSIMO
+3013|LIVELLO 20: MAX
+3014|LIVELLO {0}
+3015|BONUS MASSIMO: +{0} XP
+3016|BONUS: +{0} XP
+3017|Divisione {0}
+3018|GIORNO {0} DELLA TUA ASCESA
+3019|OBIETTIVO SBLOCCATO
+3020|Tocca per vedere i tuoi traguardi
+3021|Tocca per chiudere
+3022|Gennaio
+3023|Febbraio
+3024|Marzo
+3025|Aprile
+3026|Giugno
+3027|Luglio
+3028|Agosto
+3029|Settembre
+3030|Ottobre
+3031|Novembre
+3032|Dicembre
+3033|Calorie
+3034|Prima
+3035|Un boss
+3036|Cacce vinte
+3037|{0} XP
+3038|Una vittoria
+3039|Finora
+3040|{0} vinte ·
+3041|Giorni a {0} XP
+3042|{0} a {1} ·
+3043|XP quest’anno
+3044|Traguardi
+3045|di {0} ottenuti
+3046|Settimana
+3047|Mese
+3048|Anno
+3049|Settimana precedente
+3050|Settimana successiva
+3051|Settimana {0} · {1}
+3052|Il Registro
+3053|Più informazioni su {0}
+3054|{0}/{1} QUESTA SETTIMANA
+3055|Verificato in automatico con Apple Salute
+3056|AUTO
+3057|PERFETTO
+3058|Mancato
+3059|Giorno libero
+3060|Sincronizzazione automatica
+3061|Migliore:
+3062|· {0} di {1}
+3063|Giorno Migliore
+3064|Totale Fatto
+3065|Serie Migliore
+3066|Obiettivi Sbloccati
+3067|INARRESTABILE: Giorno {0}
+3068|Vedi tutte le serie
+3069|Prossimo:
+3070|giorni
+3071|Migliore: {0} giorni
+3072|Via:
+3073|Ancora nessuna serie.
+3074|NON RISVEGLIATO
+3075|Raggiungi il livello 5 in una statistica.
+3076|TUTTE E TRE LE STATISTICHE
+3077|⚔️ IL RISVEGLIO
+3078|+{0} XP Bonus Assegnati
+3079|Registrato in automatico con Apple Salute
+3080|Collega Apple Salute per registrare
+3081|Sincronizzazione da Apple Salute…
+3082|{0} / {1} giorni ·
+3083|{0} allenamento · {1} / {2} kcal
+3084|La tua metà {0} / {1} {2}{3}
+3085|· la sua è fatta
+3086|La tua parte è fatta · mancano {0} {1}
+3087|{0} / {1} passi · {2} / {3} rampe
+3088|Attiva Apple Salute
+3089|Apri l’app Salute, tocca la tua foto, poi App, poi Awakened, e attiva tutto.
+3090|Allenamento di forza
+3091|Un allenamento di forza
+3092|Un allenamento di {0} min
+3093|Rango {0}
+3094|Cacce
+3095|Registro
+3096|XP oggi
+3097|giorni di fila
+3098|Il briefing di oggi
+3099|Gli XP di oggi
+3100|Bonus serie
+3101|Oltre l’obiettivo
+3102|Torre Co-op, piano {0}
+3103|Bonus ogni 30 giorni
+3104|Bonus ogni 7 giorni
+3105|Dungeon
+3106|Boss settimanale
+3107|Boss di più giorni
+3108|Oggi, prima
+3109|Cacce giornaliere
+3110|Extra
+3111|Ancora nessun XP oggi.
+3112|Le cacce giornaliere si fermano a {0} al giorno. Tutto il resto conta sempre.
+3113|{0} XP rimasti dalle cacce giornaliere di oggi.
+3114|Continua a camminare
+3115|Continua a salire
+3116|Ben riposato
+3117|Passi di questa settimana
+3118|Notti da {0} questa settimana
+3119|di sonno
+3120|min di allenamento
+3121|al traguardo
+3122|si apre al
+3123|rango {0}
+3124|· mancano {0} XP
+3125|raggiunto · i 100 XP di oggi sono al completo
+3126|sconfitti{0}
+3127|· +{0} XP
+3128|pronte
+3129|è pronto ·
+3130|Servono {0} anime
+3131|pronte ·
+3132|Tutti sconfitti {0}{1}
+3133|· i 100 XP di oggi sono al completo
+3134|altre si aprono al
+3135|Notti di fila
+3136|{0}Altre cacce lunghe al
+3137|{0} anime
+3138|Caccia lunga
+3139|Colpisci tutti · {0}
+3140|1 pronta
+3141|Le strade di oggi
+3142|Pronto
+3143|Dà ancora XP oggi
+3144|Cacce lunghe
+3145|Non hai abbastanza anime per il costo d’ingresso.
+3146|Apple Salute non lo ha ancora confermato. Riprova tra un momento.
+3147|La tua caccia
+3148|Sconfitto · Riscuoti
+3149|FESTE
+3150|Nessuna caccia in corso ·
+3151|Cacce Auto
+3152|{0} cacce sono pronte
+3153|{0} è pronto
+3154|La tua prima caccia è gratis
+3155|Gratis: il debito della pietra
+3156|Gratis: il dono dell’altare
+3157|Costa {0} · ne hai {1}.{2}
+3158|Costa {0} anime · ne hai {1}
+3159|Hai {0} anime.{1}
+3160|Costo {0} anime · ne hai {1}{2}
+3161|. Ogni vittoria paga la successiva.
+3162|Anime insufficienti
+3163|Anteprima · non viene salvato nulla
+3164|Colpisci
+3165|Servono altre {0} anime
+3166|Colpisci tutti
+3167|Colpo {0} di {1}
+3168|Raro · il prossimo da svelare
+3169|Comune · doppione
+3170|Cappuccio del Cucciolo
+3171|{0} ANIME
+3172|CACCIA {0}
+3173|Le tue cacce
+3174|LE TUE CACCE
+3175|Insegui {0}
+3176|Insegui
+3177|Qualsiasi drop che ti manca · {0} rimasti
+3178|Lo cacci di nuovo · tutti i drop ottenuti
+3179|Hai tutti i drop di {0}. Non è più tra i tuoi bersagli.
+3180|Nessun compagno può farla
+3181|in questo momento
+3182|Correggi
+3183|Cacce auto:
+3184|Sorprendimi
+3185|Gestisci
+3186|Bersagli:
+3187|nessuno scelto
+3188|Aggiungi
+3189|Insegui:
+3190|Cambia
+3191|Auto
+3192|Il tuo bersaglio · lo vuole anche {0}
+3193|Tocca a {0}: il suo bersaglio
+3194|Il tuo bersaglio · tocca a te
+3195|Il tuo bersaglio
+3196|Bersaglio di {0}
+3197|Il tuo bersaglio · trio
+3198|Cacciatore abbinato
+3199|Squadra raid
+3200|Estrazione raid · squadre da sei
+3201|{0} passi
+3202|{0} Rampe
+3203|{0} Sonno
+3204|· {0} giorni
+3205|Rimuovi {0}
+3206|Possibile con: {0}
+3207|{0}Nessun compagno può farla in questo momento
+3208|Le sue cacce tornano su Auto.
+3209|Bersagli
+3210|Disattivato
+3211|Prima i boss nuovi, poi i drop mancanti.{0}
+3212|I tuoi {0} bersagli restano salvati.
+3213|{0} di {1}
+3214|{0}Aggiungi un bersaglio
+3215|Disattivato: nessuna caccia giornaliera insieme
+3216|Disattivato dall’altra parte
+3217|Non cammina questa settimana
+3218|Cacce giornaliere con {0}
+3219|Nessuna caccia automatica domani.
+3220|Domani · {0} cacce
+3221|Insegui qualsiasi drop mi manchi
+3222|Insegui qualsiasi drop mancante
+3223|Caccialo di nuovo
+3224|Lo cacci di nuovo
+3225|Mitico
+3226|Ultra Raro
+3227|· Ottenuto
+3228|{0}Insegui
+3229|Rango {0} · {1}{2}
+3230|· Tutti i drop ottenuti
+3231|Richiede il sonno registrato in Apple Salute
+3232|Nessun compagno attuale può ancora farla
+3233|Aggiungi un bersaglio
+3234|Boss in duo
+3235|Boss in trio
+3236|Fino a {0}
+3237|Compagni
+3238|Altri cacciatori
+3239|Le cacce di domani
+3240|Le modifiche iniziano a mezzanotte PST.
+3241|Aggiungi un amico e cacciate insieme ogni giorno.
+3242|Caricamento dei compagni…
+3243|Abbinami a nuovi cacciatori
+3244|Partecipa all’estrazione raid
+3245|Il Dio Ghignante · squadre da sei
+3246|Tre bersagli impostati
+3247|Scegline uno a cui rinunciare per
+3248|Tieni i miei bersagli
+3249|Scambia
+3250|Ferma
+3251|Da mezzanotte PST
+3252|{0} di {1} bersagli impostati.
+3253|{0}Scambia un bersaglio con: {1}
+3254|{0}Insegui: {1}
+3255|Ottenuto.
+3256|Lasciato da
+3257|in co-op
+3258|{0}Il tuo bersaglio
+3259|A {0} serve questo drop
+3260|Il tuo compagno
+3261|{0}{1} XP a ✦{2}{3}
+3262|✦ Prestigio {0} ·
+3263|Cacciatore Apprendista
+3264|Cacciatore d’Élite
+3265|Il Risvegliato
+3266|La Tua Classe
+3267|Vagabondo
+3268|Luna di Sangue
+3269|Tempesta
+3270|Tessigelo
+3271|Sovrano della Polvere di Stelle
+3272|Indossa il cielo notturno come un mantello.
+3273|Portatore d’Alba
+3274|La prima luce, con un corpo.
+3275|Protocollo Nullo
+3276|Un cacciatore che il sistema non è riuscito a disegnare.
+3277|Protocollo Nullo II
+3278|Un glitch che il sistema non è riuscito a contenere.
+3279|Forgiato nella Brace
+3280|Forgiato nel cuore della montagna, mai raffreddato.
+3281|Il Toccato dal Vuoto
+3282|Qualcosa ha risposto al tocco.
+3283|L’Oracolo Verdeggiante
+3284|La foresta la indossa come una corona.
+3285|Il Nato dall’Ombra
+3286|Il suo esercito è ogni boss che ha mai battuto.
+3287|L’Avanguardia
+3288|Il primo a varcare il portale, l’ultimo a lasciarlo.
+3289|L’Ascesa Vivente
+3290|È a metà strada, e i gradini salgono ancora per incontrarla.
+3291|Camminafalcate
+3292|La strada finisce prima di lui.
+3293|La Terza Lama
+3294|Due amici al suo fianco, una terza lama che gira sempre intorno.
+3295|Spaccaportali
+3296|Il Portale del Mondo ricorda chi l’ha colpito più forte.
+3297|Imperatrice delle Ombre
+3298|Erebo ha tenuto il suo nome fuori da ogni canto.
+3299|Capitano Annegato
+3300|È affondato con la nave, poi è tornato a casa a piedi.
+3301|Strega dei Corvi
+3302|Gli uccelli le dicono chi cadrà dopo.
+3303|Sangue di Drago
+3304|Le squame gli sono cresciute da qualche parte oltre il piano 90.
+3305|Ronin della Lanterna
+3306|Mezzo milione di passi, e la lanterna non si è mai spenta.
+3307|Monaco della Fenice
+3308|Bruciato cinquanta volte. Rialzato cinquantuno.
+3309|Giudice delle Stelle
+3310|Pesa il giorno mentre dormi.
+3311|La Regina Viola
+3312|Incoronata di spine, avvolta in fuoco viola.
+3313|Cappotto rosso, sciarpa calda e nessuna intenzione di smettere di camminare.
+3314|La prima neve, e una lama al suo fianco.
+3315|{0}: attiva. Cambiala quando vuoi nel guardaroba.
+3316|Contatto l’App Store…
+3317|Sblocco della tua skin…
+3318|Acquisto ricevuto. Se la tua skin non appare, tocca Ripristina Acquisti in Impostazioni.
+3319|L’App Store ci sta mettendo troppo. Controlla la connessione e riprova.
+3320|Acquisto non riuscito. Riprova.
+3321|Benvenuto nel Club dei 100K Passi.
+3322|Settimana del {1} {0} {2}
+3323|In allenamento
+3324|Alleni {0}
+3325|Allena {0}
+3326|Dettagli della classe
+3327|Apri il tuo Esercito delle Ombre
+3328|RANGO {0}{1}
+3329|{0}CONDIVIDI SCHEDA
+3330|Membro di Rango {0} del Club dei 100K Passi. Tocca per i dettagli.
+3331|CLUB
