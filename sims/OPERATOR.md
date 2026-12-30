@@ -25,7 +25,7 @@ Confirm wrangler auth + repo state:
 ```powershell
 cd backend
 wrangler whoami
-# expected: logged in as richmondcampano93@gmail.com
+# expected: logged in as the owner's Cloudflare account
 wrangler d1 list
 # expected: row for awakened-db with UUID b9c67e10-...
 ```

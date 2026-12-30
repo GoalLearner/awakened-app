@@ -59,7 +59,7 @@ In italiano, inglese, spagnolo, francese, tedesco, portoghese, filippino, giappo
 ABBONAMENTO
 Mensile o annuale. Si rinnova da solo finché non lo annulli, almeno 24 ore prima del rinnovo, nelle impostazioni del tuo account Apple.
 Termini: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
-Privacy: https://heartfelt-froyo-54ffa1.netlify.app/""")
+Privacy: https://awakenedrpg.com/privacy/""")
 for k, n in (('name', 30), ('subtitle', 30), ('keywords', 100), ('promo', 170), ('new', 4000), ('description', 4000)):
     assert len(IT[k]) <= n, (k, len(IT[k]))
     print(k, len(IT[k]), '/', n)

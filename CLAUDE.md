@@ -13601,7 +13601,7 @@ Apple may take up to 24h to flip the build from "Ready for Distribution" to publ
 |---|---|
 | **Support URL** | `https://goallearner.github.io/awakened-app/support.html` (GitHub Pages from `docs/` folder) |
 | **Marketing URL** | `https://luminous-sorbet-1e5987.netlify.app/` (live PWA — acceptable, polish later) |
-| **Privacy Policy URL** | `https://heartfelt-froyo-54ffa1.netlify.app/` (Netlify-hosted privacy page, ~75 lines, covers on-device vs. backend data) |
+| **Privacy Policy URL** | `https://awakenedrpg.com/privacy/` (until 4.0.14: `https://heartfelt-froyo-54ffa1.netlify.app/`) (Netlify-hosted privacy page, ~75 lines, covers on-device vs. backend data) |
 | **Version** | 2.2.1 |
 | **Copyright** | © 2026 Richmond Campano |
 | **App Privacy** (Apple App Privacy form) | Set per the rejection cycle — all categories aligned with the Netlify privacy policy |
@@ -15294,7 +15294,7 @@ The `data-boss-art-id` attribute on the boss-card img is the only new DOM contra
 **Resolves the remaining half of the App Review rejection** (Guideline 1.5 Safety: Developer Information). Apple flagged the App Store Connect Support URL — currently `https://github.com/GoalLearner/awakened-app` — as non-functional. This phase ships a clean static support page at `docs/support.html` plus a `docs/index.html` landing card, ready for GitHub Pages.
 
 **Files created (docs only — no app code changes):**
-- `docs/support.html` — full support page. Sections: Contact (email `richmondcampano93@gmail.com`), Privacy reference, Apple Health data explanation (mentions steps / sleep / workouts / flights climbed / active energy + how to manage permissions in iOS Settings or the Apple Health app), Account & Data Requests (subject-line guidance), FAQ (5 entries).
+- `docs/support.html` — full support page. Sections: Contact (email `support@awakenedrpg.com`), Privacy reference, Apple Health data explanation (mentions steps / sleep / workouts / flights climbed / active energy + how to manage permissions in iOS Settings or the Apple Health app), Account & Data Requests (subject-line guidance), FAQ (5 entries).
 - `docs/index.html` — minimal landing page. Title + tagline + a single Support card linking to `support.html`. So GitHub Pages site root resolves to something legible if a reviewer hits the bare URL.
 
 Both pages are pure static HTML/CSS — no external scripts, no analytics, no tracking, no forms requiring a backend. Self-contained styling (dark bg + gold accents matching the app's brand). Mobile-responsive.
