@@ -110,7 +110,7 @@
 2509|Sampu
 2510|Souls lang
 2511|Kasama si {0}
-2512|Magkasama
+2512|Sabay
 2513|1 nakasara · susunod na ihahayag
 2514|{0} nakasara · susunod na ihahayag
 2515|Nabenta

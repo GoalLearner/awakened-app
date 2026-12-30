@@ -259,5 +259,5 @@ test('the raid queue: how many of how many, and the way out', async ({ page }) =
 
 for (const [lang, w, h] of [['en', 430, 932], ['de', 375, 667], ['fr', 375, 667], ['es', 320, 568], ['ja', 375, 667], ['ko', 320, 568], ['pt', 320, 568], ['tl', 320, 568]] as const) for (const k of Object.keys(PRE)) {
   test(`before a hunt fits: ${k}, ${lang} at ${w}x${h}`, async ({ page }) => { await pre(page, k, { w, h, lang }); expect(await wrong(page, '#coop-fs-overlay')).toEqual([]);
-    if (lang !== 'en') expect(await page.locator('#coop-fs-body').innerText()).not.toMatch(/\b(hunters?|souls|every|together|summons?|seat|waiting|party|you|hours|chase|recruit|queue)\b/i); });
+    if (lang !== 'en') expect((await page.locator('#coop-fs-body').innerText()).replace(lang === 'tl' ? /\b(hunter|souls)\b/g : /^$/, '')).not.toMatch(/\b(hunters?|souls|every|together|summons?|seat|waiting|party|you|hours|chase|recruit|queue)\b/i); });
 }

@@ -15,7 +15,7 @@
 4814|Alam mo ba?
 4815|Salamat.
 4816|Bawat review ay tumutulong sa ibang hunter na mahanap ang Awakened.
-4817|Nakatutulong ito sa ibang hunter na mahanap ang Awakened.
+4817|Para mahanap ng iba ang Awakened.
 4818|Buksan ang Pact Flames
 4819|Basahin ang kaalaman ngayon
 4820|Buksan ang steps board
@@ -25,7 +25,7 @@
 4824|calories
 4825|Stats kahapon
 4826|Pindutin nang matagal para simulan ang araw
-4827|Pindutin nang matagal para magsimula
+4827|Diinan para magsimula
 4828|Sa iyo ang araw na ito.
 4829|Ngayon magsisimula ang streak
 4830|Oathbound Mantle
@@ -402,7 +402,7 @@
 5201|I-CLEAR
 5202|PAUNAWA NG SYSTEM
 5203|Hindi Muna
-5204|LUMABAS
+5204|EXIT
 5205|AYUSIN
 5206|HANDA NA ANG SANDALI MO
 5207|I-share ang Hunter Report mo
