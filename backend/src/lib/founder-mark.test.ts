@@ -3,9 +3,10 @@
  * is atomically capped at 50, and a Founder mark is a lifetime membership. Hand-rolled
  * substring-routed D1 mock (same pattern as the other handler tests).
  */
-import { describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { isFounderMarkEligible, maybeGrantFounderMark, FOUNDER_MARK_CAP, FOUNDER_KILL_THRESHOLD } from './founder-mark';
 import type { Env } from '../env';
+import { MEMBERS_START_MS } from './membership';
 
 /** opts: bossesSlain (public_profile_summary total; undefined = no row = sim),
  *  existingSeq (already-marked), markCount (current founder_marks count),
@@ -92,6 +93,8 @@ describe('W1694 — 50 spots, 7 active days', () => {
 });
 
 describe('maybeGrantFounderMark (cap 50)', () => {
+  beforeEach(() => { vi.useFakeTimers({ now: MEMBERS_START_MS - 86_400_000, toFake: ['Date'] }); });   // the spots close when membership starts
+  afterEach(() => { vi.useRealTimers(); });
   it('grants an eligible newcomer and returns the next seq', async () => {
     const { env, inserted } = makeEnv({ bossesSlain: 60, markCount: 4 });
     const seq = await maybeGrantFounderMark(env, 'u1');

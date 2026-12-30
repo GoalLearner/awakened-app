@@ -894,7 +894,7 @@ describe('PUT /v1/users/me/public-profile-summary — card background (W706)', (
     // the skin/premium probes, all BEFORE the upsert).
     expect(calls.some((c) => /skin_entitlements|premium_subscriptions/.test(c.sql))).toBe(false);
     expect(calls[0]?.sql).toMatch(/INSERT INTO public_profile_summary/);
-    expect(calls.filter((c) => /FROM founder_marks/.test(c.sql)).length).toBe(1);
+    expect(calls.filter((c) => /FROM founder_marks WHERE user_id/.test(c.sql)).length).toBe(1);   // the spots-left count is not one
   });
 
   it('rejects an unknown background id with 400 INVALID_CARD_BG', async () => {

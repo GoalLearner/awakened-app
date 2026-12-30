@@ -8,6 +8,8 @@
 import { readFileSync } from 'node:fs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import Database from 'better-sqlite3';
+const mem = vi.hoisted(() => ({ live: false }));   // the Gate's own rules first; W1699 turns membership on
+vi.mock('../lib/membership', async (orig) => ({ ...(await orig<typeof import('../lib/membership')>()), membershipLive: async () => mem.live }));
 import type { Env } from '../env';
 import type { SessionPayload } from '../session-jwt';
 import {
@@ -111,6 +113,26 @@ beforeEach(() => {
   E = makeEnv();
 });
 afterEach(() => { vi.useRealTimers(); });
+
+describe('W1699 — once membership has started, a Gate takes two members', () => {
+  beforeEach(() => {
+    mem.live = true;
+    db.exec('CREATE TABLE founder_marks (user_id TEXT PRIMARY KEY, seq INTEGER); CREATE TABLE skin_entitlements (user_id TEXT, skin_id TEXT, acquired_at TEXT); CREATE TABLE premium_subscriptions (user_id TEXT PRIMARY KEY, expires_at_ms INTEGER)');
+  });
+  afterEach(() => { mem.live = false; });
+  it('a free host, a free friend and a lapsed guest are refused; a Founder and a paid member go in', async () => {
+    expect(await invite(host, 'jul')).toMatchObject({ status: 403, error: 'MEMBERS_ONLY' });
+    db.prepare("INSERT INTO founder_marks VALUES ('ric', 1)").run();
+    expect(await invite(host, 'jul')).toMatchObject({ status: 403, error: 'ALLY_NOT_MEMBER' });
+    db.prepare("INSERT INTO premium_subscriptions VALUES ('jul', ?)").run(Date.now() + 86_400_000);
+    const r = await invite(host, 'jul');
+    expect(r).toMatchObject({ status: 200, ok: true });
+    db.prepare("UPDATE premium_subscriptions SET expires_at_ms = ? WHERE user_id = 'jul'").run(Date.now() - 1000);
+    expect(await join(guest, r.code)).toMatchObject({ status: 403, error: 'MEMBERS_ONLY' });
+    db.prepare("UPDATE premium_subscriptions SET expires_at_ms = ? WHERE user_id = 'jul'").run(Date.now() + 86_400_000);
+    expect(await join(guest, r.code)).toMatchObject({ status: 200, ok: true });
+  });
+});
 
 describe('invite gates', () => {
   it('a hunter who is no friend and not in the app now is refused (a pending request is no friendship)', async () => {

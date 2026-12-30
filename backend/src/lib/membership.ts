@@ -8,7 +8,7 @@
  */
 import type { Env } from '../env';
 
-export const MEMBERS_READY = false;
+export const MEMBERS_READY = true;   // owner 2026-12-30: "I want to start the membership for that build" (842); 4.0.14, which sells it, went live that day
 export const MEMBERS_START_MS = Date.UTC(2027, 0, 1, 8, 0, 0);   // midnight in Los Angeles (PST, UTC-8)
 export const FOUNDER_SPOTS = 50;
 export const GIFT_SEQ_FROM = 1001;   // Founder numbers from here up are the owner's gifts: they never count toward the 50

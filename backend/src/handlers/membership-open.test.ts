@@ -2,7 +2,7 @@
  * membership-open.test.ts — W1694: when membership starts, and what the server lets a hunter without one do.
  * Before the start every hunter reads as a member, while `premium` keeps telling the truth about who pays.
  */
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { MEMBERS_READY, MEMBERS_START_MS, isMemberRank, membershipLive } from '../lib/membership';
 import type { Env } from '../env';
 
@@ -25,9 +25,9 @@ function makeEnv(o: { premiumUntil?: number; founders?: string[]; premium?: stri
 const fifty = Array.from({ length: 50 }, (_, i) => 'f' + i);
 
 describe('W1694 — when membership starts', () => {
-  it('is off until the owner says the app is ready, whatever the date', async () => {
-    expect(MEMBERS_READY).toBe(false);
-    expect(await membershipLive(makeEnv({ founders: fifty }), MEMBERS_START_MS + 1)).toBe(false);
+  it('is on since the owner\'s word of 2026-12-30; switched off, no date or count starts it', async () => {
+    expect(MEMBERS_READY).toBe(true);
+    expect(await membershipLive(makeEnv({ founders: fifty }), MEMBERS_START_MS + 1, false)).toBe(false);
   });
   it('ready: January 1, 2027 at midnight PST, not a second before', async () => {
     expect(new Date(MEMBERS_START_MS).toLocaleString('en-US', { timeZone: 'America/Los_Angeles' })).toBe('1/1/2027, 12:00:00 AM');
@@ -44,6 +44,8 @@ describe('W1694 — when membership starts', () => {
 });
 
 describe('W1694 — before it starts', () => {
+  beforeEach(() => { vi.useFakeTimers({ now: MEMBERS_START_MS - 86_400_000, toFake: ['Date'] }); });
+  afterEach(() => { vi.useRealTimers(); });
   it('everyone is a member, and premium still tells the truth', async () => {
     const { readEntitlements } = await import('./iap-entitlements');
     expect(await readEntitlements(makeEnv(), 'free')).toMatchObject({ live: false, member: true, premium: false, expires_at: null });

@@ -1,5 +1,5 @@
 /** W1694 (owner 2026-12-29: friends he knows become Founders for life) — POST /v1/founders/gift and /remove, on real SQL. */
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 import Database from 'better-sqlite3';
 import type { Env } from '../env';
 import { handleFounderGift } from './founder-gift';
@@ -56,6 +56,8 @@ describe('W1694 — a Founder for life, as the owner’s gift', () => {
     expect(marks()).toEqual([{ user_id: 'fr2', seq: 7 }, { user_id: 'fr', seq: 1001 }]);
   });
   it('gifts take none of the 50 spots and do not start membership early', async () => {
+    vi.useFakeTimers({ now: MEMBERS_START_MS - 86_400_000, toFake: ['Date'] });   // the spots close when membership starts
+    onTestFinished(() => { vi.useRealTimers(); });
     earned(49);
     await call('own', 'Close Friend'); await call('own', 'Second');
     const before = MEMBERS_START_MS - 1e9;
