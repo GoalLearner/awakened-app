@@ -26,7 +26,7 @@ async function boot(page: Page, w: number, h: number, st: number, sb: number, ls
 const coop = async (page: Page) => { await page.evaluate(() => document.getElementById('tab-quests')!.click()); await page.waitForTimeout(400); };
 
 const PHONES: [string, number, number, number, number][] = [['SE', 375, 667, 20, 0], ['13 mini', 375, 812, 50, 34], ['16', 393, 852, 59, 34], ['16 Pro Max', 440, 956, 62, 34]];
-for (const [name, w, h, st, sb] of PHONES) for (const lang of ['en', 'de', 'ja', 'ko', 'pt']) test(`iPhone ${name}, ${lang}: every gate, Holiday, Raid and The Pacts stand on one screen`, async ({ page }) => {
+for (const [name, w, h, st, sb] of PHONES) for (const lang of ['en', 'de', 'ja', 'ko', 'pt', 'tl']) test(`iPhone ${name}, ${lang}: every gate, Holiday, Raid and The Pacts stand on one screen`, async ({ page }) => {
   await boot(page, w, h, st, sb, { hb_lang: lang });
   await page.evaluate(() => {   // the world boss's bar shows for most hunters, and it takes room
     const p = document.getElementById('wg-pulse')!; if (p.classList.contains('hidden')) { p.innerHTML = '<span class="wg-pulse-live"><i></i></span><span class="wg-pulse-name">Team Battles</span>'; p.classList.remove('hidden'); }

@@ -1,0 +1,800 @@
+1600|Bumubuwelo ito, tapos humahampas para pumatay.
+1601|Binabasag nito ang armor mo, tapos ang mga buto mo.
+1602|Matiyaga. Nag-iipon ito, umaatake, at naghihintay.
+1603|Sumasangga ito, tumitira, umiiwas, kumakain.
+1604|Mabilis, nagliliyab, wala na. Tapos ang ulan.
+1605|Parry
+1606|Gumastos ng Surge para pigilan ang hampas.
+1607|Riposte
+1608|Naputol — nabasag ang charge.
+1609|Nasunog ka ng dragonfire. Walang makapapatay nito.
+1610|{0} ang damage mo mula sa dragonfire.
+1611|MATIBAY
+1612|Sa Iyo na ang Tore
+1613|THE ASCENT
+1614|FLOORS
+1615|TUKTOK
+1616|The Ascent - akyatin ang tore
+1617|The Ascent
+1618|Gates
+1619|Co-op Gates - labanan ang mga boss kasama ang kaibigan
+1620|Co-op Gates - labanan ang mga boss kasama ang kaibigan. Nakasara muna sa ngayon.
+1621|BUKAS
+1622|{0}NAKASARA
+1623|THE ARENA
+1624|“Ako ang unang umakyat.
+1625|Wala nang nakaabot sa akin mula noon.”
+1626|— THE FIRST AWAKENED
+1627|TATALUNIN
+1628|SIMULAN ANG ASCENT ▸
+1629|Stats
+1630|Relics
+1631|· gear
+1632|POWER MO · {0}
+1633|Sulong
+1634|ULTIMATE
+1635|Ang ultimate mo. I-tap para palitan
+1636|Ano ang bumubuo sa power mo
+1637|Lakas, Depensa at Bilis
+1638|POWER {0}
+1639|BUHAY
+1640|TITLES
+1641|Mga pabor
+1642|LAMPAS SA TUKTOK
+1643|· FLOOR {0}{1}
+1644|· TAPOS NA
+1645|ANG TUKTOK
+1646|· FLOOR 100 · FINAL BOSS
+1647|MILESTONE
+1648|· FLOOR {0} · {1}
+1649|· {0}-CLASS
+1650|LABANAN ANG {0}
+1651|{0} ITUTULOY BUKAS ANG PAG-AKYAT
+1652|LABAN
+1653|{0} SA {1}
+1654|{0} SA 10
+1655|PUMASOK SA HALL {0}
+1656|LABANAN ANG KAHIT ANONG BOSS
+1657|AMULET
+1658|WEAPON
+1659|ARMOR
+1660|GLOVES
+1661|BOOTS
+1662|Test build. Walang bilang.
+1663|I-clear muna ang Floor {0}
+1664|Walang taya
+1665|Panalo: ang title na {0}
+1666|Panalo: ang tuktok ng tore
+1667|Panalo: ang tuktok
+1668|Panalo: Floor {0}{1}
+1669|Isang buhay ang bawas sa bawat talo
+1670|· {0} na lang
+1671|Bawiin · +{0} souls
+1672|Nakuha na ngayon
+1673|Naabot na ang limit sa pagbawi
+1674|{0}NAGPAPAHINGA
+1675|Mga boost mo
+1676|LISTAHAN NG SHADOW ARMY →
+1677|NAGPAPAHINGA
+1678|{0} SA {1}{2} NAGMAMARTSA · +{3}%
+1679|Mainit Pa ang Dugo
+1680|· {0} MIN NA LANG
+1681|Bandila ni {0}
+1682|1% · NGAYONG LINGGO
+1683|Power mo
+1684|POWER MO · FLOOR {0}
+1685|Base power
+1686|POWER SA LABAN
+1687|PAGKUKUMPARA
+1688|Walang laman
+1689|Relic
+1690|ANG LOADOUT MO
+1691|AYUSIN SA ARMORY →
+1692|RELICS
+1693|WALANG RELIC
+1694|KABUUANG BONUS NG GEAR {0}
+1695|{0} ang natalo rito ngayong linggo
+1696|Hindi ka dapat umakyat nang ganito kataas.
+1697|FLOOR {0} · {1}
+1698|ANG HULING FLOOR
+1699|TATLONG VIAL
+1700|TATLONG ULO
+1701|APAT NA ANYO
+1702|DALAWA NANG SABAY
+1703|VS
+1704|POWER MO
+1705|PANALO
+1706|FLOOR {0}{1}
+1707|POWER NG BOSS
+1708|POWER NG FLOOR
+1709|HAMUNIN
+1710|HAMUNIN ANG DALAWA
+1711|HAMUNIN ANG BOSS
+1712|· ANG RUROK
+1713|· ANG TUKTOK
+1714|· MILESTONE
+1715|SYSTEM
+1716|Bumagsak ang First Awakened…
+1717|…hindi.
+1718|Maskara lang ang nakilala mo.
+1719|The First Awakened,
+1720|Unbound
+1721|“Ngayon, umakyat laban sa
+1722|ginawa sa akin ng system.”
+1723|PHASE II · FLOOR 100 · UNSEALED
+1724|Intro
+1725|BLEED
+1726|HELLFIRE
+1727|ATK{0}{1}
+1728|DEF{0}{1}
+1729|ARMOR−{0}
+1730|NAGSARA ANG SUGAT{0}
+1731|EVA{0}
+1732|SMOKE{0}
+1733|VENOM{0}
+1734|DRAGONFIRE
+1735|STUN
+1736|SUPPORT
+1737|MAGPATULOY ▸
+1738|UNA
+1739|TURNS
+1740|Napili
+1741|PARRY
+1742|SIDESTEP
+1743|REFLECT
+1744|INTERRUPT
+1745|NAGLIYAB
+1746|CLEANSE
+1747|Susunod na turn: {0}
+1748|May mabigat na hampas na darating, mas malakas pa sa karaniwang atake.
+1749|May dalang sumpa ang susunod na hampas: sunog, pagdurugo, stun o panghihina.
+1750|Nag-iipon ng lakas ang kalaban. Mas malakas ang mga susunod nitong atake.
+1751|Sumasangga ang kalaban. Mas mahina ang karaniwang atake sa turn na ito.
+1752|Karaniwang atake.
+1753|Naka-stun ang kalaban at hindi makakikilos sa turn na ito.
+1754|Hindi ito gagalaw sa turn na ito.
+1755|Naka-stun ka: wala kang maisasagot sa turn na ito.
+1756|O gumastos ng dalawang bahagi ng Surge para mag-parry.
+1757|Wala kang pang-parry sa turn na ito. Mag-ipon ng Surge para sa susunod.
+1758|Wala kang pangsagot sa turn na ito: tatama ang sumpa.
+1759|Kahit anong tama ay makapuputol dito: {0}.
+1760|Mapuputol sana ito ng isang tama, pero wala kang handang atake.
+1761|Libreng turn para mag-buff, magpagaling o mag-cleanse. Sayang ang atake rito.
+1762|Walang babasahin. Gumanti ka.
+1763|Libreng tama. Gamitin ang pinakamalakas mo.
+1764|Ang halimaw na tinatamaan mo lang ang puwedeng putulin. Binabantayan siya ng mga Brute niya: unahin silang pabagsakin.
+1765|Ang halimaw na tinatamaan mo lang ang puwedeng putulin. I-tap ito para gawing target.
+1766|Pakawalan ang ultimate mo
+1767|I-parry ang mabigat na hampas para sa {0}% Surge
+1768|Surge {0}%
+1769|PERFECT READ +{0}%
+1770|{0}ULTIMATE{1}
+1771|TAP
+1772|· ANG HULING FLOOR
+1773|· TATLONG VIAL
+1774|· TATLONG ULO
+1775|· APAT NA ANYO
+1776|· DALAWA NANG SABAY
+1777|· BOSS
+1778|ANG RITMO NITO
+1779|Sampung floor mo na iyan. Babawi ako ng isa.
+1780|Sinabi kong walang makadadaan. Totoo iyon.
+1781|Wasakin mo ulit ako. Sanay na ako.
+1782|Nakikita mo na ako. Iyon na ang awa.
+1783|Kalahati na, nakatayo ka pa rin? Kung gayon, masunog ka.
+1784|Akin din ang susunod mong pangako.
+1785|Tapos na ang pagluhod. Gumapang ka na.
+1786|…Tama na.
+1787|Nanonood ang tuktok. Biguin mo ito.
+1788|PHASE II
+1789|Binabantayan siya ng mga Brute niya. Unahin silang pabagsakin.
+1790|ENRAGED
+1791|Ako na lang ngayon.
+1792|UMIIKOT ANG CROWN
+1793|FLOOR 105 · ANG TUKTOK NG TORE
+1794|Bawat floor nito, naakyat na.
+1795|Nabasag ang Crown.
+1796|Bumagsak ang Architect.
+1797|Bumagsak ang Alchemist.
+1798|Nabasag ang Crown. Kasama nitong bumagsak ang Frame.
+1799|Bumagsak ang Architect. Namatay ang apoy ng Foundry niya.
+1800|Bumagsak ang Alchemist. Kasama niyang natumba ang mga Brute.
+1801|Puno na ang Surge mo. Pakawalan mo na!
+1802|Ano ang gagawin mo?
+1803|Nabawi ang {0}% na buhay · {1}% mas malakas ang tama mo sa loob ng {2} turn
+1804|Lason sa loob ng {0} turn · Hindi ito maki-cleanse
+1805|{0}% mas mahina ang tama mo sa loob ng {1} turn
+1806|Vial {0}{1}
+1807|+{0}% BILIS · +{1}% ATTACK
+1808|ETERNAL FORM
+1809|Nagsara ang bawat sugat.
+1810|IKAW
+1811|Ang ritmo nito
+1812|Surge 0%
+1813|SURGE
+1814|HANDA NA ANG SURGE
+1815|PAKAWALAN
+1816|Pabilisin
+1817|Musika
+1818|Kalaban
+1819|Training Shade
+1820|Preview: {0}
+1821|PREVIEW · {0}
+1822|ULITIN
+1823|Sumusuray si {0} — isang malinis na tama at tapos na ito!
+1824|Tumatag ka — isa pang sugat at tapos na.
+1825|Bumagsak si {0}!
+1826|Naging Eternal Form si {0}. Nagsara ang bawat sugat.
+1827|Challenger
+1828|FLOOR {0} — {1}
+1829|Nakaganti ka!
+1830|Ginamit mo ang
+1831|CRITICAL HIT!
+1832|SUPER EFFECTIVE!
+1833|HINDI GAANONG EPEKTIBO…
+1834|Ginamit ni {0} ang {1}!
+1835|PARRY!
+1836|SIDESTEP!
+1837|WARDED!
+1838|REFLECTED!
+1839|INTERRUPTED!
+1840|NAKAILAG!
+1841|NAGSARA NA ANG SUGAT — WALANG EPEKTO
+1842|Parehong bumagsak — tabla.
+1843|Bagsak si {0}!
+1844|Ang kalaban mo
+1845|Bumagsak ka…
+1846|Bumagsak ang {0}!
+1847|Bumagsak ang dalawang Claimant!
+1848|NAPATAY ANG BOSS
+1849|NA-CLEAR ANG FLOOR
+1850|TAGUMPAY
+1851|Piliin ang unang galaw mo.
+1852|MAHINA SA IYO
+1853|MATIBAY SA IYO
+1854|Ang {0} na nagising
+1855|Kagigising lang
+1856|SYSTEM · PAGLAYA
+1857|“Nanginig ang Unbound…”
+1858|…at
+1859|naalala ang sarili nito.
+1860|“Wala nang nakaabot sa akin mula noon.”
+1861|“Kung gayon, tapos na.
+1862|Lampasan mo ako.”
+1863|Ang Ikalawa
+1864|na nagising
+1865|Ikaw ang {0} na nagising.
+1866|Itinatala na ang puwesto mo.
+1867|ITALA NA ITO
+1868|THE SECOND AWAKENED
+1869|Ang mga Nauna
+1870|THE ASCENT · TAPOS NA
+1871|The Second Awakened
+1872|NATALO
+1873|TAGAL PAPUNTA SA TUKTOK
+1874|THE HALL OF THE AWAKENED
+1875|♪ FINALE
+1876|SWELLS
+1877|The Ascension — Tapos na ang Floor {0}. The Second Awakened.
+1878|I-tap para magpatuloy ▸
+1879|{0}I-share ang tuktok mo
+1880|Pumasok sa Hall ▸
+1881|Sampung floor. Magbilang ka pa.
+1882|Kung gayon, dumaan ka.
+1883|Ayan. Ganoon iyon.
+1884|Ako rin, hindi.
+1885|Hindi ka umatras.
+1886|Bawiin mo sila. Tuparin mo na ngayon.
+1887|Sa iyo na ang title mo. Pinturang ginto lang ang sa akin.
+1888|Sasabihin kong parating ka na.
+1889|Floor {0} · Milestone
+1890|Napatay ang boss
+1891|Floor {0}–{1}{2}
+1892|Nasakop
+1893|Ang power nito
+1894|Wala itong sinabi.
+1895|· susunod: {0}
+1896|Walang galos
+1897|Floor 100 — The First Awakened
+1898|, Unbound
+1899|Nanginig ang Unbound…
+1900|Ang Tuktok · Floor 100
+1901|— The First Awakened
+1902|Araw {0}
+1903|The Ascent · 100 sa 100
+1904|Floor
+1905|Tagal papunta sa tuktok · {0}
+1906|{0} papunta sa tuktok
+1907|Floors
+1908|Araw
+1909|Ang Tuktok · Sa Iyo Na
+1910|The Ascent · Tapos na
+1911|The Hall of the Awakened
+1912|PUMASOK SA HALL
+1913|· ang {0} na nagising
+1914|↗ I-share ang tuktok
+1915|Una
+1916|Ikalawa
+1917|Ikatlo
+1918|Ikaapat
+1919|Ikalima
+1920|Ikaanim
+1921|Ikapito
+1922|Ikawalo
+1923|Ikasiyam
+1924|Ikasampu
+1925|Ikalabing-isa
+1926|Ikalabindalawa
+1927|Ikalabintatlo
+1928|Ikalabing-apat
+1929|Ikalabinlima
+1930|Ikalabing-anim
+1931|Ikalabimpito
+1932|Ikalabingwalo
+1933|Ikalabinsiyam
+1934|Ikadalawampu
+1935|Wala pang hunter na nakagawa nito.
+1936|{0} hunter pa lang ang nakagawa nito.
+1937|Ang {0} Awakened
+1938|ang {0} Awakened
+1939|Na-clear ang floor 100 ng Ascent. {0}
+1940|Magpatuloy
+1941|UNA
+1942|PUWESTO MO
+1943|I-clear ang Floor {0} para makapasok.
+1944|BUMALIK SA TORE
+1945|Ang floor
+1946|WALANG GALOS
+1947|{0}{1} NA LANG NGAYON
+1948|UMAKYAT
+1949|Sa iyo na ang tuktok
+1950|Bukas na ang Floor {0}{1}
+1951|BAGONG TITLE
+1952|BAGONG ULTIMATE
+1953|NABAWING SOULS
+1954|{0} NA LANG NGAYON
+1955|Walang bilang
+1956|EXHIBITION
+1957|LAKAS ANG SINASAGOT NG TORE
+1958|May binabantayang espada ang Iron Warden.
+1959|ANG TUMALO SA IYO
+1960|damage, turn {0}
+1961|SUSUNOD NA FLOOR · {0}
+1962|UMALIS SA ASCENT
+1963|SUBUKAN ULIT
+1964|{0}I-share ang panalong ito
+1965|TAPOS NA
+1966|Kulay ng title
+1967|KULAY NG TITLE
+1968|Apoy{0}
+1969|SUOT
+1970|FLOOR {0} / {1}
+1971|KILLS {0} / {1}
+1972|Titles
+1973|‹ Bumalik sa card mo
+1974|‹ Bumalik sa Tore
+1975|Isuko ang labang ito? Bilang itong talo.
+1976|Talunin ang floor {0} para mabuksan ang Apoy.
+1977|Mabubuksan sa floor {0}.
+1978|Nakasara ang Arena
+1979|Magbubukas ang ranked duels kapag sapat na ang karibal na
+1980|nagising
+1981|— nag-iipon pa ng hunter ang Arena.
+1982|Hanggang doon, sa Tore nagsasanay ang mga alamat:
+1983|umakyat sa Ascent
+1984|TARGET CALLS
+1985|Tinatawag nito ang target. Lampas sa kalahati, mas mabilis dumating ang mabibigat na hampas.
+1986|SUMASANGGA
+1987|DODGE
+1988|COVER
+1989|SHRED
+1990|BLIND
+1991|TETHER
+1992|BASAG
+1993|ENRAGE
+1994|STAGGER
+1995|MAG-ISA
+1996|TONIC
+1997|Pagkain
+1998|Ibalik ang 15%
+1999|Healing Potion
+2000|Ibalik ang 35%
+2001|Potion
+2002|Attack Tonic
+2003|Tonic
+2004|Guard Tonic
+2005|Revive
+2006|Ibangon ang kakampi sa 30%
+2007|Full Restore
+2008|Ibalik ang buong buhay
+2009|Restore
+2010|Full Revival
+2011|Ibangon ang kakampi nang puno
+2012|Revival
+2013|{0} ang power mo. {1}
+2014|SOBRANG LAKAS PARA SA IYO
+2015|MABABA SA REKOMENDADO
+2016|Halos hindi nananalo ang mga pares na ganito kababa sa {0}.
+2017|Kapag mababa sa {0}, natatalo ang karamihan kung walang Full Restore at Full Revival.
+2018|Bumili ng {0}, {1} souls
+2019|STORE
+2020|· SUPPLIES
+2021|‹ Bumalik
+2022|Ilabas ang {0}
+2023|Ilagay ang {0}
+2024|GATE {0}
+2025|BUMILI NG SUPPLIES {0}
+2026|Bayad sa pagpasok: {0} souls
+2027|, manalo o matalo.
+2028|Kapag pareho kayong bumagsak, mawawala ang lahat ng laman ng bag mo.
+2029|Manalo at maiuuwi ang mga hindi nagamit.
+2030|PUMASOK SA GATE {0}
+2031|Naghihintay si {0} ·
+2032|Wala pang supplies.
+2033|{0} ang power mo
+2034|, {0} sa {1} na kailangan sa boss na ito.{2}
+2035|Halos hindi nananalo ang mga pares na ganoon kababa.
+2036|Kailangan mo ng {0} souls para makapasok.
+2037|CO-OP GATES
+2038|BOARD{0}
+2039|POWER
+2040|KILLS
+2041|REC {0}
+2042|BUMALIK SA LABAN {0}
+2043|IMBITAHIN ANG KAIBIGAN {0}
+2044|SUPPLY STORE
+2045|SUSUNOD
+2046|Wala pang kaibigan.
+2047|Online
+2048|Kailangan ng update
+2049|Wala sa mga kaibigan mo ang nag-online kamakailan.
+2050|NASA APP NGAYON
+2051|FRIENDS
+2052|· IMBITAHIN ANG KAIBIGAN
+2053|Kasama lang ang kaibigan makakapasok.
+2054|Hindi available ang hunter na iyan.
+2055|May isa sa inyo na hindi pa nakakaabot sa gate na ito.
+2056|Nasa laban na ang hunter na iyan.
+2057|Kailangan muna nila ang pinakabagong update.
+2058|Nasa laban ka na.
+2059|Dahan-dahan muna, tapos subukan ulit.
+2060|Mag-sign in para lumaban kasama ang kaibigan.
+2061|Tapos na ang imbitasyong iyan.
+2062|Puno na ang labang iyan.
+2063|Hindi maabot ang gate. Tingnan ang koneksiyon mo at subukan ulit.
+2064|Sila
+2065|· LOBBY
+2066|KANSELAHIN
+2067|KANSELAHIN ANG IMBITASYON
+2068|Sumasali kay {0}…
+2069|Ipinadadala ang imbitasyon mo…
+2070|Magsisimula ang laban pagpasok nila sa gate.
+2071|Naipadala ang imbitasyon kay {0}
+2072|NAG-IIMPAKE
+2073|Bukas ang imbitasyon
+2074|Ang kaibigan mo
+2075|Iniwan ang laban.
+2076|Tapos na ang imbitasyon.
+2077|Isang kaibigan
+2078|Iniimbitahan ka ni {0} sa Gate {1}
+2079|Iniimbitahan ka ni {0}
+2080|GATE {0} · {1}
+2081|SUMALI
+2082|Hindi muna
+2083|Naubusan ng oras ang imbitasyon.
+2084|Hindi ma-load ang board.
+2085|Wala pang pares.
+2086|PAIR
+2087|GATE
+2088|ROUNDS
+2089|BOARD
+2090|· PINAKAMATAAS NA GATE, PINAKAKAUNTING ROUND
+2091|Ally
+2092|Spawn
+2093|Kayong dalawa
+2094|BAGSAK {0}
+2095|TARGET
+2096|Link
+2097|LINK
+2098|Phase
+2099|Pakawalan ang {0}
+2100|STAGGERED
+2101|Cover
+2102|Hold
+2103|Link Strike
+2104|Labas
+2105|Bagsak · {0}{1} para ibangon
+2106|Wala · AI ang naglalaro
+2107|Naka-lock: {0}
+2108|Pinili ang {0}
+2109|Pumipili…
+2110|GATE {0} · ROUND {1}
+2111|Item
+2112|Bag
+2113|Para kay {0}
+2114|Akitin ang boss
+2115|Pareho ninyong piliin. Isang atake.
+2116|Puno na ang Surge mo.
+2117|Mula sa bag
+2118|Gamitin kay
+2119|USE ON
+2120|Target
+2121|‹ Mga galaw
+2122|NAKA-LOCK
+2123|Naka-lock na pareho.
+2124|Naka-lock. Hinihintay si {0}…
+2125|Wala ka na sa laban.
+2126|Bagsak ka. Maibabangon ka ni {0}.
+2127|Ibangon sila mula sa bag mo.
+2128|Mag-isa ka na.
+2129|Puno na ang Link. Umatake nang magkasama.
+2130|Puno na ang Surge mo. Pakawalan ang {0}.
+2131|NAKAILAG
+2132|Puno na ang Link.
+2133|Link {0}{1}.
+2134|LINK STRIKE
+2135|Link Strike: {0}
+2136|{0}{1} para sa Link Strike.
+2137|Inakit mo
+2138|TUMAAS ANG ATTACK
+2139|TUMAAS ANG SANGGA
+2140|Gumamit ka ng
+2141|NAIBANGON
+2142|Ibinangon mo
+2143|NASIRA ANG ARMOR
+2144|MAY ARMOR
+2145|Nabasag ang armor{0}
+2146|SPAWN
+2147|Tumawag si {0} ng Spawn.
+2148|Tumama ang Doom kay {0}{1}.
+2149|NAPIGILAN ANG DOOM
+2150|Pinigilan ni {0} ang Doom.
+2151|Naglaho ang Doom.
+2152|Tatama ito sa {0}.
+2153|PHASE {0}
+2154|NAIBALIK
+2155|STORM
+2156|Ang bagyo
+2157|NASALAMIN
+2158|Ang tether: nakikihati si {0}{1}.
+2159|Ibangon sila.
+2160|Hindi bumigay ang gate.
+2161|MYTHIC
+2162|S · ULTRA RARE
+2163|MYTHIC SHADOW · +{0}%
+2164|BACKGROUND NG CARD
+2165|NAKUHA ANG TITLE
+2166|DROPS
+2167|KILL {0}
+2168|Walang drop sa kill na ito.
+2169|{0}{1} BAWAT KILL
+2170|Helm
+2171|Shadow niya · +{0}%
+2172|Isang S relic
+2173|Background ng card niya
+2174|Title: {0}
+2175|NAKUHA
+2176|{0} / {1} KILLS
+2177|MAGPATULOY {0}
+2178|Hindi bumigay ang gate
+2179|SOULS
+2180|Naiuwi mo:
+2181|Naiwan sa gate:
+2182|Bumagsak ang Gate
+2183|Warden's Thrust
+2184|Gate Slam
+2185|Tinatawag ang target
+2186|Diamond
+2187|Platinum
+2188|Gold
+2189|Silver
+2190|Bronze
+2191|Emblem ng Bronze rank
+2192|Emblem ng Silver rank
+2193|Emblem ng Gold rank
+2194|Emblem ng Platinum rank
+2195|Emblem ng Diamond rank
+2196|Emblem ng Master rank
+2197|Emblem ng Awakened rank
+2198|Hindi nakita ang duel code na iyan.
+2199|Puno na ang duel na iyan.
+2200|Tapos na ang duel na iyan.
+2201|Hindi mo puwedeng i-duel ang sarili mo.
+2202|Mag-sign in para mag-duel.
+2203|Subukang gumawa ulit.
+2204|Hindi maabot ang duel. Tingnan ang koneksiyon mo at subukan ulit.
+2205|Mag-sign in para i-duel ang kaibigan.
+2206|Malapit nang magising ang ranked
+2207|may rating
+2208|na laban kontra sa AI hunter na kapantay ng rank mo, kaya gumagalaw pa rin ang ELO mo.
+2209|{0}Mag-spar na lang sa isang Echo
+2210|Sige
+2211|Huling araw
+2212|Season {0}
+2213|{0} Streak
+2214|Mga Huling Laban
+2215|Rekord
+2216|Mag-spar sa Echo
+2217|Rated
+2218|Pumasok
+2219|Maghanap ng Kalaban
+2220|{0} Malapit Na
+2221|Unrated
+2222|Ladder
+2223|Mga Nakaraang Laban
+2224|THE
+2225|ARENA
+2226|Hindi ma-load ang puwesto mo.
+2227|I-tap para subukan ulit
+2228|Unranked
+2229|Patunayan ang puwesto mo
+2230|Placement {0} / {1}
+2231|Ipanalo ang mga placement mo para makakuha ng rank.
+2232|Nakatago ang rank mo hanggang matapos ang placement.
+2233|Peak ELO
+2234|Global Rank
+2235|Current ELO
+2236|{0} pa sa
+2237|Global
+2238|RANKED PvP
+2239|The Arena
+2240|Real-time, server ang humahatol.
+2241|ECHO BATTLE
+2242|RATED DUEL
+2243|Tumatawag ng Echo
+2244|bilang sa rank mo
+2245|I-DUEL ANG KAIBIGAN
+2246|Friendly Duel
+2247|I-tap para kopyahin
+2248|I-SHARE ANG CODE NA ITO
+2249|Kopyahin ang code
+2250|Hinihintay na sumali ang kalaban mo…
+2251|ILAGAY ANG CODE
+2252|Gumawa ng code
+2253|I-share ito — ang unang sasali ang kalaban mo
+2254|O MAGLAGAY NG CODE
+2255|Sumali
+2256|Placement {0}/{1}
+2257|Kunin ang rank mo
+2258|Bumalik sa Arena
+2259|The Ladder
+2260|Naghihintay ang Ladder
+2261|Kunin ang tuktok
+2262|Wala pang ranked na hunter. Ipanalo ang mga placement mo, at sa iyo ang mga puwesto.
+2263|Wala pang duel. Maghanap ng kalaban para simulan ang rekord mo.
+2264|BOT
+2265|Ranked
+2266|Friendly
+2267|Panalo
+2268|Tabla
+2269|Talo
+2270|ANG REKORD MO
+2271|Mga huling duel mo.
+2272|Mag-sign in muna
+2273|Walang Echo ngayon
+2274|Echo lang ng tinanggap na kaibigan ang puwede mong maka-spar.
+2275|Kailangan munang buksan ng hunter na ito ang pinakabagong bersyon ng app.
+2276|Hindi nakita ang hunter na iyan.
+2277|Hindi maabot ang Echo. Tingnan ang koneksiyon mo at subukan ulit.
+2278|Wala pang kaibigan
+2279|walang rating
+2280|FRIENDLY ECHO
+2281|Ilagay ang code na ibinigay ng kaibigan mo.
+2282|Nakopya!
+2283|+{0} shadows
+2284|Unang tumatama
+2285|Sandata
+2286|Special
+2287|RANKED DUEL
+2288|RANKED
+2289|Simula na ng duel. Piliin ang galaw mo.
+2290|Galaw mo
+2291|Bumaba ka sa
+2292|Kasama ka na sa
+2293|Umakyat ka sa
+2294|“Sinusubok ng ladder ang lahat ng umaakyat. Manatiling matatag — at umakyat ulit.”
+2295|“Nasa tuktok ka ng ladder. Iilang hunter lang ang tinatawag na Awakened.”
+2296|“Mas mataas ang naaakyat ng napatunayan na. Yumuyuko ang ladder sa kagustuhan mo.”
+2297|Bagong ELO
+2298|Bumaba
+2299|Umakyat
+2300|Natalo
+2301|Mag-tap kahit saan para magpatuloy
+2302|Kunin ang puwesto mo
+2303|Huli
+2304|Rating mo
+2305|mula {0}
+2306|Naabot na ang rurok
+2307|Win Streak
+2308|Masyado kang matagal na nawala
+2309|Umalis ka sa laban
+2310|Lamang
+2311|Pantay pagkatapos ng
+2312|Nanalo sa
+2313|Natalo sa
+2314|Echo
+2315|MAG-SPAR ULIT
+2316|Tapos na
+2317|DAMAGE NA NAGAWA
+2318|PINAKAMALAKAS NA TAMA
+2319|NATIRANG BUHAY
+2320|TABLA
+2321|Pantay na pantay hanggang tumunog ang kampana.
+2322|Isinuko mo ang duel.
+2323|Nawalan ka ng koneksiyon.
+2324|Dikit ang laban pero natalo mo si {0}.
+2325|Natalo mo si {0}. Pinaghirapan, hindi ibinigay.
+2326|Natalo ka ni {0}. Bumalik nang mas matalas.
+2327|Arena
+2328|Kunin ang Rank Mo
+2329|Ranked Duel
+2330|Friendly Echo
+2331|Friendly duel
+2332|Bumalik sa Arena
+2333|Mag-spar Ulit
+2334|New Match
+2335|Rematch
+2336|Gusto ni {0} ng rematch!
+2337|Tanggihan
+2338|Nag-expire na ang alok na rematch.
+2339|Umalis sa labang ito?
+2340|Umalis sa laban? Bilang itong pagsuko.
+2341|{0} ELO{1}
+2342|Nakasara — nag-iipon ng hunter. Umakyat sa Ascent.
+2343|Ranked PvP
+2344|Pumasok sa Arena
+2345|Rival
+2346|DOBLE
+2347|{0}-rank
+2348|{0}-RANK
+2349|Relic level {0}
+2350|LV {0}
+2351|Set bonus
+2352|Kabuuan
+2353|Magsuot ng mga relic para mabuo ang Gear Power mo.
+2354|Tinimbang na sukat ng lakas ng build mo sa laban — ito mismo ang stats na dala ng hunter mo sa Ascent at PvP.
+2355|Bilang ang stats ng bawat relic ayon sa papel nito sa laban:
+2356|Tumataas ito kapag nag-upgrade ng relic at nakabuo ng set.
+2357|Paano gumagana ang Gear Power
+2358|I-tap para isara
+2359|★ Pinakamaganda
+2360|▲ +{0} kumpara sa suot
+2361|▼ {0} kumpara sa suot
+2362|= Pantay sa suot
+2363|{0} · SUOT
+2364|· BAKANTE ANG SLOT
+2365|SUOT
+2366|Lahat
+2367|Buksan ang listahan ng mga drop
+2368|Rewards
+2369|PWR {0}
+2370|Buong upgraded na ang mga Mythic relic. Ibinalik ang {0} souls.
+2371|Hindi na naa-upgrade ang mga Rare relic. Ibinalik ang {0} souls.
+2372|Mas mura na ang upgrade ng mga E hanggang B relic. Ibinalik ang {0} souls.
+2373|Drop mula kay {0} sa Co-op Gate {1}{2}
+2374|Talunin ang floor {0} ng Ascent
+2375|HINDI NAIBEBENTA
+2376|TROPHY
+2377|IBENTA
+2378|BILHIN
+2379|Kulang ng {0}
+2380|ULTRA-RARE
+2381|Drop mula kay {0}
+2382|Presyo
+2383|Balanse mo
+2384|Pagkatapos bumili
+2385|Kailangan mo pa ng
+2386|{0} souls
+2387|Kumpirmahin ang Pagbili
+2388|Ibenta sa halagang
+2389|Pagkatapos ibenta
+2390|Suot — huling kopya na.
+2391|Hubarin muna ang relic na ito bago ibenta.
+2392|Kumpirmahin ang Pagbebenta
+2393|Sa {0}{1}
+2394|Magbenta ng {0}{1}
+2395|Matitirhan ka ng isa sa bawat relic. Hindi kailanman ibinebenta ang Mythic.
+2396|Ibenta Lahat
+2397|Nabili ang {0} −{1} souls
+2398|✦ {0} drop!
+2399|Nagising ang awa:

@@ -1,0 +1,800 @@
+2400|Sumagot ang tadhana:
+2401|Nakuha:
+2402|Dobleng {0} ({1}{2}
+2403|). Naabot ang limit, nabenta sa {0} souls.
+2404|). Naabot ang limit ({0}).
+2405|Dobleng {0} ({1}). May {2} ka na.
+2406|{0}{1} (Common).
+2407|Sumagot ang tadhana.
+2408|Tingnan
+2409|SYSTEM RESULT · DROP
+2410|ULTRA RARE
+2411|"Nagising ang isang relic ng Hollow King."
+2412|"Nagising ang isang bihirang relic."
+2413|Co-op Gate {0}
+2414|Nightfall
+2415|MYTHIC · {0}
+2416|MEGA-RARE
+2417|◆ MYTHIC · {0}
+2418|I-TAP PARA KUNIN ANG ALAMAT MO
+2419|TINALO
+2420|TINALO ANG S-RANK BOSS
+2421|NABASAG ANG GATE {0}
+2422|NA-CLEAR ANG TUKTOK
+2423|TINALO ANG S-RANK {0}
+2424|SOVEREIGN
+2425|CROWN
+2426|Sumasagot ang eklipse.
+2427|Tapos na ang mahabang tanod.
+2428|PINAGHIRAPAN, HINDI BINILI
+2429|TSANSA NG DROP
+2430|MYTHIC BLADE, PINAGHIRAPAN HINDI BINILI
+2431|MYTHIC FOCUS, PINAGHIRAPAN HINDI BINILI
+2432|MYTHIC BOW, PINAGHIRAPAN HINDI BINILI
+2433|ISANG MYTHIC NG KAHARIAN
+2434|TROPEO NG HUNT
+2435|NA-CLEAR:
+2436|TINALO:
+2437|ECLIPSE
+2438|DREAMFALL
+2439|TWIN SHOT
+2440|{0} · DALAWANG BESES ANG TAMA (×2)
+2441|S-RANK BOSS
+2442|CO-OP GATE {0}
+2443|HALL OF THE FIRST WIELDER
+2444|SUOT NI
+2445|UNANG MAY HAWAK:
+2446|S RANK
+2447|Kinuha mula kay {0}.
+2448|Kinuha mula sa gate, kasama ang kakampi mo.
+2449|Nakasulat na ang pangalan mo sa Ascent.
+2450|Naabot ang goal sa tulog: 6.5+ oras
+2451|Verified ang workout (10+ min)
+2452|Ang boss
+2453|Ang {0}
+2454|Pinakamagandang araw
+2455|Pinakamagandang gabi
+2456|Pinakamagandang session
+2457|Pinakamagandang {0} araw
+2458|Isang nakasarang relic
+2459|{0} · susunod na ihahayag
+2460|· doble
+2461|IBENTA ANG {0}{1}
+2462|MGA DOBLE
+2463|Idagdag si {0} bilang kaibigan
+2464|Hindi naipadala · i-tap para subukan ulit
+2465|Magkaibigan na
+2466|Naipadala ang request
+2467|Kailangan para sa kill
+2468|Holiday drop
+2469|Kumpleto na ang set
+2470|Isang wala ka pa
+2471|Susunod na ihahayag
+2472|Wala ngayon
+2473|kulang ng {0}
+2474|/ {0} hagdan
+2475|Talo na
+2476|Kailangan para sa kill ·
+2477|naabot
+2478|Unang kill
+2479|{0} kill
+2480|Naabot ang kailangan
+2481|Tinalo nang magkasama
+2482|Natapos sa
+2483|MVP ng Hunt
+2484|Si {0} ang nagbuhat sa hunt
+2485|+{0}% souls at swerte sa relic
+2486|Busog na ang hunger · 2× souls
+2487|Pact kay {0} · {1} araw
+2488|Holiday Gate
+2489|{0} hunt · Rank {1}
+2490|Kinulang ang araw {0}{1}. Maagang natapos ang takbo.
+2491|Nakatakas
+2492|Kailangan para sa kill{0}
+2493|Naubos ang oras
+2494|ng kailangan
+2495|Buhay pa
+2496|Hindi na kailangan ng hunt: kusa itong matatalo kapag natapos mo ang isang takbo.
+2497|Mag-hunt ulit, at bilang ang araw na ito.
+2498|Mag-hunt ulit
+2499|Tumawag ulit
+2500|Isa
+2501|Dalawa
+2502|Tatlo
+2503|Apat
+2504|Lima
+2505|Anim
+2506|Pito
+2507|Walo
+2508|Siyam
+2509|Sampu
+2510|Souls lang
+2511|Kasama si {0}
+2512|Magkasama
+2513|1 nakasara · susunod na ihahayag
+2514|{0} nakasara · susunod na ihahayag
+2515|Nabenta
+2516|Nabenta lahat
+2517|{0} · {1} bagsak
+2518|{0} boss ang bagsak
+2519|Solo hunts
+2520|Co-op hunts
+2521|{0} boss ang bagsak.
+2522|Umakyat ka na ngayon.
+2523|Lumaban floor kada floor, turn kada turn, gamit ang sarili mong galaw.
+2524|Pumasok sa Ascent
+2525|Natalo ang boss
+2526|Unang boss na natalo
+2527|ay bumagsak na.
+2528|-rank boss{0}
+2529|· unang kill
+2530|Bawat hampas ay hakbang na nilakad mo.
+2531|Tumaas ang rank
+2532|Umakyat ka
+2533|hanggang
+2534|rank points
+2535|Walang umaakyat nang tsamba.
+2536|Isulat kung saan ka nagsimula at nasaan ka na — iyon ang hindi maisip ng isang bagong hunter.
+2537|Panalo sa co-op
+2538|Unang panalo sa co-op
+2539|ay na-clear na.
+2540|Ang dungeon
+2541|Grupo ng
+2542|· unang co-op clear
+2543|May mga pintong hindi bumubukas para sa isa.
+2544|Ikuwento kung paano mag-hunt nang may kasama — iyon ang hindi naipapakita ng screenshot.
+2545|Sumulat ng review
+2546|Bubuksan ang App Store
+2547|Mula kay: {0}
+2548|ISUOT · +{0}
+2549|ITIRA ANG {0}
+2550|ISUOT PA RIN
+2551|ay suot na — pinalitan ang {0}.
+2552|Suot mo na ang relic na iyan.
+2553|Hindi maisuot ang relic na iyan dito.
+2554|Bawat weekly boss
+2555|Floor {0} ng Ascent
+2556|Gear Power {0} · {1} / {2} Suot
+2557|MAX
+2558|ibenta lahat +{0}
+2559|ULTRA
+2560|LEGENDARY
+2561|Gate {0}
+2562|Nakasara
+2563|Hindi pa natutuklasan
+2564|Una · {0}
+2565|Nasa iyo na
+2566|{0}Full Clear
+2567|{0}Kailangan ng Rank {1}
+2568|{0}Na-clear ang Gate
+2569|Kasalukuyang Gate
+2570|Nakasara ang gate — umabot sa Rank {0} para makapasok
+2571|{0}-Rank Gate
+2572|Mga Gate na Na-clear
+2573|Mga Boss na Master Na
+2574|Ultra Relics
+2575|COMMON
+2576|SUOT
+2577|Bagong kuha
+2578|{0} ang nasa iyo
+2579|Talunin ang {0}
+2580|Wala pang item sa tier na ito.
+2581|HINDI KILALANG RELIC
+2582|MAX LEVEL
+2583|I-UPGRADE
+2584|Susunod: {0}{1}
+2585|· kulang ng {0}
+2586|LEVEL NG RELIC
+2587|{0} mula sa upgrades
+2588|⚔ NABUKSAN ANG SPECIAL ATTACK —
+2589|⚔ Binubuksan ng max level ang
+2590|(×{0} kapag mababa sa {1}%)
+2591|{0}. Hindi nabibili o naibebenta.
+2592|Drop mula kay {0}
+2593|Set · magsuot ng {0} para sa buong bonus
+2594|Nakuha
+2595|Unang nakita
+2596|May {0} ka
+2597|HUBARIN
+2598|ISUOT SA BUILD
+2599|ISUOT SA {0}
+2600|PALITAN ANG {0}
+2601|Hindi maisuot ang {0} — walang uri ng slot.
+2602|Suot na ang {0} — pinalitan ang {1}.
+2603|Na-upgrade ang {0} — LV {1}, {2}
+2604|Kulang ang souls para i-upgrade ang relic na ito.
+2605|Workout
+2606|Strength training
+2607|⚔ Natatandaan ng Tore — naibalik sa Floor {0} ang pag-akyat mo
+2608|Kailangan mo ng wearable o workout app.
+2609|Naitatala lang ng Apple Health ang workout kapag na-log ito ng Apple Watch, Oura, Whoop, o fitness app gaya ng Strava o Nike Run Club. Hindi gumagawa ng workout ang iPhone lang. Kung nagte-train ka nang walang wearable, i-log ang session sa workout app na sumusulat sa Apple Health para ma-verify ng Awakened.
+2610|Kailangan mo ng device o app na sumusubaybay sa tulog.
+2611|Naitatala ng Apple Health ang tulog kapag na-log ito ng Apple Watch, Oura ring, o sleep app. Hindi buo ang tala ng tulog ng iPhone lang. Siguraduhing naka-sync sa Apple Health ang device o sleep app mo para ma-verify ng Awakened.
+2612|Kailangan ng sleep data mula sa Apple Watch, Oura, o sleep app na naka-sync sa Apple Health.
+2613|Kailangan ng naka-log na workout at active calories mula sa Apple Health.
+2614|Kailangan ng workout na na-log ng Apple Watch, Oura, Whoop, o fitness app na naka-sync sa Apple Health.
+2615|Binibilang ng iPhone mo ang calories sa paglalakad. Lahat ay binibilang ng Apple Watch.
+2616|May kasama na agad ang mga bagong hunter.
+2617|Mag-hunt kasama ang bagong hunter
+2618|May aktibong partner at co-op boss na agad ang mga bagong hunter. Maglaro nang madalas at puwedeng ikaw ang partner na iyon. Puwede mo itong i-off sa Auto Hunts.
+2619|Tingnan kung ano ang susunod
+2620|Makikita na sa Hunts board mo ang mga boss ng susunod na rank. Mag-tap ng isa para makita kung ilang XP ang kailangan.
+2621|Bukas na ang Ledger
+2622|Naroon na mula sa unang araw ang tala ng mga panalo, XP at hakbang mo.
+2623|Bagong musika sa tore
+2624|May tatlong bagong kanta ang Ascent. Iba ang tumutugtog tuwing dadating ka.
+2625|Tayo ang paulit-ulit nating ginagawa. Ang kahusayan ay hindi iisang gawa, kundi gawi.
+2626|— Aristotle
+2627|Nakatago sa araw-araw mong gawain ang sikreto ng kinabukasan mo.
+2628|Ang maliliit na disiplinang inuulit araw-araw ay humahantong sa malalaking tagumpay.
+2629|Hindi ka umaangat sa antas ng mga goal mo. Bumababa ka sa antas ng mga sistema mo.
+2630|Bawat kilos mo ay boto para sa uri ng taong gusto mong maging.
+2631|Masyadong mahina ang tanikala ng gawi para maramdaman, hanggang masyado na itong malakas para maputol.
+2632|Ipanalo ang umaga, panalo ang araw.
+2633|Motibasyon ang nagpapasimula sa iyo. Gawi ang nagpapatuloy sa iyo.
+2634|Mas mahalaga ang isang dakot na gawa kaysa isang sakong teorya.
+2635|Ang pagkakaiba ng kung sino ka at kung sino ang gusto mong maging ay ang ginagawa mo.
+2636|— Anonymous
+2637|Ang tagumpay ay kabuuan ng maliliit na pagsisikap na inuulit araw-araw.
+2638|Disiplina ang tulay sa pagitan ng mga goal at ng tagumpay.
+2639|Hindi sa maikli ang buhay natin, kundi marami tayong nasasayang nito.
+2640|— Seneca
+2641|Isang taon mula ngayon, hihilingin mong nagsimula ka na sana ngayon.
+2642|Sumipot araw-araw. Iyon pa lang, lamang ka na sa karamihan.
+2643|Huwag nang magsayang ng oras sa pagtatalo kung ano ang mabuting tao. Maging isa.
+2644|— Marcus Aurelius
+2645|Hawak mo ang isip mo — hindi ang mga nangyayari sa labas. Unawain mo ito, at makakakita ka ng lakas.
+2646|Ang hadlang sa kilos ang nagpapasulong sa kilos. Ang nakaharang sa daan ang nagiging daan.
+2647|Manatili ka sa kasalukuyan.
+2648|— Epictetus
+2649|Hindi ang nangyayari sa iyo ang mahalaga, kundi kung paano ka tumugon dito.
+2650|Walang malayang taong hindi panginoon ng sarili niya.
+2651|Habang hinihintay natin ang buhay, lumilipas ang buhay.
+2652|Pinalalakas ng hirap ang isip, gaya ng trabaho sa katawan.
+2653|Suwerte ang nangyayari kapag nagtagpo ang paghahanda at pagkakataon.
+2654|Hindi kailanman aksidente ang kahusayan. Bunga ito ng mataas na layunin at matalinong pagsasagawa.
+2655|Ang mga gawi ang compound interest ng pagpapabuti sa sarili.
+2656|Mas alalahanin ang direksiyon mo ngayon kaysa sa resulta mo ngayon.
+2657|Maging 1% mas magaling araw-araw.
+2658|Disiplina ay kalayaan.
+2659|Kapag masama ang takbo ng mga bagay, huwag kang sumama sa kanila.
+2660|Kapag malinaw kung ano ang mahalaga, malinaw din kung ano ang hindi.
+2661|Pinakamagaling ang tao kapag lubog na lubog sa isang mahirap na hamon.
+2662|Anuman ang kayang isipin at paniwalaan ng isip, kaya nitong abutin.
+2663|Tiyaga, sipag, at pawis ang walang talong kumbinasyon para sa tagumpay.
+2664|Hindi susi ang unahin ang nasa iskedyul mo, kundi ang i-iskedyul ang mga prayoridad mo.
+2665|Magsimula nang nasa isip ang katapusan.
+2666|Humihinto ang karamihan sa 40% ng tunay nilang kakayahan.
+2667|Huwag huminto kapag pagod ka na. Huminto kapag tapos ka na.
+2668|Manatiling matibay.
+2669|Probabilidad ang iniisip ng pinakamagagaling na trader.
+2670|Hindi mo kailangang malaman ang susunod na mangyayari para kumita.
+2671|Maglaro ng pangmatagalang laro kasama ang mga taong pangmatagalan.
+2672|Kumita gamit ang isip, hindi ang oras.
+2673|Basahin ang mahal mo hanggang mahalin mo ang pagbabasa.
+2674|Ang pinakamahalagang kakayahan para yumaman ay ang walang tigil na pag-aaral.
+2675|Galing sa sipag at tiyaga ang magagandang bagay. Walang palusot.
+2676|Magpahinga sa dulo, hindi sa gitna.
+2677|Paulit-ulit akong nabigo sa buhay ko. Kaya ako nagtatagumpay.
+2678|May gustong mangyari ito, may humihiling na mangyari ito, at may gumagawa para mangyari ito.
+2679|Maging tubig, kaibigan ko.
+2680|Ang pinakamataas na sining ng digmaan ay ang talunin ang kalaban nang hindi lumalaban.
+2681|Sa gitna ng gulo, may pagkakataon din.
+2682|Pagsisikap ang tanging pera na lumilikha ng pangmatagalang pagbabago.
+2683|Habang mas mahaba ang tanaw, mas kaunti ang kalaban.
+2684|Tinatalo ng sipag ang talento kapag hindi masipag ang talento.
+2685|Tumutok sa pagiging produktibo, hindi sa pagiging abala.
+2686|Ang pinakakinatatakutan nating gawin ay madalas na siyang pinakakailangan nating gawin.
+2687|Hindi mahalaga kung gaano ka kabagal, basta hindi ka humihinto.
+2688|— Confucius
+2689|Nagsisimula sa isang hakbang ang paglalakbay na isang libong milya.
+2690|— Lao Tzu
+2691|Sa sandaling gumalaw ang mga binti ko, nagsisimulang dumaloy ang isip ko.
+2692|Higit sa lahat, huwag mawalan ng ganang maglakad.
+2693|Isinilang sa paglalakad ang lahat ng tunay na dakilang kaisipan.
+2694|Unti-unti, nakalalayo ang tao.
+2695|— Kasabihang Espanyol
+2696|Walang elevator papunta sa tagumpay. Kailangan mong maghagdan.
+2697|Kung hindi ka makalipad, tumakbo. Kung hindi makatakbo, maglakad. Kung hindi makalakad, gumapang. Pero anuman ang mangyari, magpatuloy.
+2698|Hindi himala na nakatapos ako. Ang himala ay nagkaroon ako ng tapang na magsimula.
+2699|Hindi ang bundok ang nasasakop natin, kundi ang sarili natin.
+2700|Alagaan ang katawan mo. Ito lang ang matitirhan mo.
+2701|Ang mga nagsasabing wala silang oras mag-ehersisyo ay darating din sa oras na kailangan nilang harapin ang sakit.
+2702|Hindi sa panalo nanggagaling ang lakas. Ang mga pagsubok ang humuhubog dito.
+2703|Ang huling tatlo o apat na rep ang nagpapalaki ng kalamnan.
+2704|Kinamuhian ko ang bawat minuto ng training, pero sinabi ko, 'Huwag kang sumuko. Magtiis ngayon at mabuhay bilang kampeon habambuhay.'
+2705|Huwag bilangin ang mga araw. Gawing may bilang ang mga araw.
+2706|Kahapon lang ang madaling araw.
+2707|Mahirap na pasya, madaling buhay. Madaling pasya, mahirap na buhay.
+2708|Hindi laging kadakilaan ang tagumpay. Tuloy-tuloy na gawa ito.
+2709|Patuloy na naglalaro ang mga kampeon hanggang makuha nila ito nang tama.
+2710|Isa sa dalawa ang titiisin natin: ang hapdi ng disiplina o ang hapdi ng pagsisisi.
+2711|Huwag hilinging mas madali. Hilinging mas magaling ka.
+2712|Nakaupo at naghihintay ng inspirasyon ang mga baguhan. Tayong iba, bumabangon at nagtatrabaho.
+2713|Mas mura pa sa asin ang talento. Maraming sipag ang naghihiwalay sa may talento at sa nagtatagumpay.
+2714|Isang porsiyentong inspirasyon at siyamnapu't siyam na porsiyentong pawis ang henyo.
+2715|Walang shortcut papunta sa mga lugar na sulit puntahan.
+2716|Mas mabuti ang mahusay na gawa kaysa mahusay na salita.
+2717|Hindi na kailanman nababawi ang nawalang oras.
+2718|Ang gawi ay pinakamabuting alipin o pinakamasamang panginoon.
+2719|Maging sobrang galing para hindi ka nila mabalewala.
+2720|Ang may dahilan para mabuhay ay kayang tiisin ang halos kahit ano.
+2721|Mas madalas tayong nagdurusa sa isip kaysa sa katotohanan.
+2722|Matumba nang pitong beses, bumangon nang walo.
+2723|— Kasabihang Hapon
+2724|Ang pinakamagandang paraan palabas ay laging dumaan sa gitna.
+2725|Huwag susuko. Huwag, huwag, huwag, huwag kailanman.
+2726|Habang mas mahirap ang laban, mas maluwalhati ang tagumpay.
+2727|Gawin ang kaya mo, gamit ang mayroon ka, kung nasaan ka.
+2728|Bumangon, gumising, at huwag huminto hanggang maabot ang layunin.
+2729|E Rank
+2730|Nagsisimula pa lang
+2731|D Rank
+2732|Lumilinaw ang kamalayan
+2733|C Rank
+2734|Nabubuo ang pagiging tuloy-tuloy
+2735|B Rank
+2736|Higit sa karaniwang disiplina. Hindi nakakarating dito ang karamihan.
+2737|A Rank
+2738|Tunay na kahusayan. Bihira ito.
+2739|S Rank
+2740|Elite. Ikaw na mismo ang gawi.
+2741|S+ Rank
+2742|Legendary. Wala pang 1% ng tao ang nasa antas na ito.
+2743|XP sa isang araw
+2744|Pinakamataas na XP na nakuha sa isang araw.
+2745|Bawat rep ay bilang. Pataas lang ang numero.
+2746|XP mula noon
+2747|Kabuuang XP na nakuha kasama ang lahat ng bonus.
+2748|Nakarating ka na rito dati. Huwag kalimutan ang kaya mong gawin.
+2749|Pinakamataas na rank na naabot mo.
+2750|Week Warrior
+2751|Streak Hunter
+2752|Iron Will
+2753|The 200
+2754|The 365
+2755|Two Years In
+2756|First Step
+2757|Centurion
+2758|Kumuha ng 500 kabuuang puntos
+2759|The Grind
+2760|Umabot sa C Rank (1,200 pts)
+2761|Umabot sa A Rank (9,000 pts)
+2762|Shadow Monarch
+2763|Umabot sa S Rank (16,000 pts)
+2764|The One
+2765|Umabot sa S+ Rank (48,000 pts)
+2766|Golden Hour
+2767|Kumuha ng 7,500 kabuuang XP
+2768|First Awakening
+2769|Kunin ang una mong class (alinman sa 7)
+2770|Specialist
+2771|Umabot sa Lv10 sa kahit anong stat
+2772|Umabot sa Lv20 (MAX) sa kahit anong stat
+2773|Polymath
+2774|Umabot sa Lv5 sa 3 o higit pang stat
+2775|The Sage
+2776|Kunin ang Sage class (lahat ng 6 na stat Lv5+, balanse)
+2777|Fully Awakened
+2778|I-max ang lahat ng 6 na stat — Kabuuang Level 120 (+2,000 bonus XP)
+2779|Legendary Hunter
+2780|Cold Soul
+2781|Iron Body
+2782|Stoic
+2783|Year of Sweat
+2784|Discipline Test
+2785|Perfect Week
+2786|Perfect Month
+2787|Personal Best
+2788|Lampasan ang kahit anong Personal Record sa unang pagkakataon
+2789|Ipanalo ang una mong hunt
+2790|Kumuha ng 500 XP
+2791|Umabot sa C rank
+2792|Umabot sa A rank
+2793|Umabot sa S rank
+2794|Umabot sa S+ rank
+2795|Kumuha ng 7,500 XP
+2796|Gisingin ang isang class
+2797|Level 10 sa isang stat
+2798|Level 20 sa isang stat
+2799|Level 5 sa lahat ng tatlong stat
+2800|Magising bilang Sage
+2801|Level 20 sa lahat ng tatlong stat (+2,000 XP)
+2802|Twenty-Five Down
+2803|Manalo ng 25 hunt
+2804|A Hundred Down
+2805|Manalo ng 100 hunt
+2806|Five Hundred Down
+2807|Manalo ng 500 hunt
+2808|A Thousand Down
+2809|Manalo ng 1,000 hunt
+2810|Lima sa Isang Araw
+2811|Manalo ng 5 hunt sa isang araw
+2812|Sampu sa Isang Araw
+2813|Manalo ng 10 hunt sa isang araw
+2814|Bawat Gate
+2815|Manalo ng hunt sa lahat ng anim na gate
+2816|Hindi Nag-iisa
+2817|Manalo ng 50 hunt kasama ang ibang hunter
+2818|Isang Milyong Hakbang
+2819|Maglakad ng 1,000,000 hakbang
+2820|Limang Milyong Hakbang
+2821|Maglakad ng 5,000,000 hakbang
+2822|Isang Libong Hagdan
+2823|Umakyat ng 1,000 hagdan
+2824|Tatlumpung Gabi
+2825|Matulog nang 7 oras sa 30 gabi
+2826|Limampung Session
+2827|Mag-train sa 50 araw
+2828|Cardio workout
+2829|Araw-araw na lakad
+2830|Vitality
+2831|Intelligence
+2832|Willpower
+2833|Wealth
+2834|RECOVERY
+2835|PRESENCE
+2836|DISCIPLINE
+2837|WEALTH
+2838|CLASS
+2839|PAPUNTA SA
+2840|PAPUNTANG {0}
+2841|{0} ANG NANGINGIBABAW
+2842|CIVILIAN
+2843|Hindi ka pa nagigising.
+2844|I-train ang kahit anong stat hanggang Lv5 para mahanap ang landas mo.
+2845|{0} Lv{1}
+2846|GUMISING sa {0} Lv{1}
+2847|Lv.{0}
+2848|HANDA NA
+2849|Hindi natatapos ang paglalakbay. Ikaw rin.
+2850|Lumalakas ang katawan mo.
+2851|Tumataas ang tibay mo.
+2852|Tumatalas ang isip mo.
+2853|Lumalalim ang pagtutok mo.
+2854|Tumitibay ang loob mo.
+2855|Lumalago ang yaman mo.
+2856|Lakas · unang umaatake
+2857|Tibay · mas tumatagal sa hunt
+2858|Taktika · nakikita ang pattern
+2859|Asinta · pinatatalas ang bawat class
+2860|Tatag · sandigan ng bawat class
+2861|Ekonomiya · walang epekto sa laban
+2862|Tank
+2863|Civilian
+2864|Umabot sa level 5 sa isang stat para magising ang class mo.
+2865|Warrior
+2866|Ikaw ang pinakamalakas tumama.
+2867|Ranger
+2868|Ikaw ang unang umaatake, at mula sa malayo.
+2869|Mage
+2870|Mas matagal ka kaysa sa kalaban mo.
+2871|Assassin
+2872|Ikaw ang unang umaatake.
+2873|Sinasalo mo ang hampas at nananatiling nakatayo.
+2874|Merchant
+2875|Bawat hunt ay puhunan.
+2876|Sage
+2877|Walang iisang stat ang naglalarawan sa iyo.
+2878|· perpektong linggo
+2879|· kailangan ngayon
+2880|Ma
+2881|Hu
+2882|Sa
+2883|Li
+2884|Sab-Lin
+2885|Lunes
+2886|Martes
+2887|Miyerkules
+2888|Huwebes
+2889|Biyernes
+2890|Sabado
+2891|Linggo
+2892|✓ Tapos na
+2893|✗ Hindi nagawa
+2894|○ Hindi pa
+2895|— Darating pa
+2896|Katawan
+2897|Isip
+2898|Disiplina
+2899|Pag-aaral
+2900|Kalusugan
+2901|May humahabol na sa rank mo
+2902|Huwag hayaang ngayong gabi ito maputol. Tapusin nang malinis ang araw.
+2903|Tuloy pa ito — pero kung tatapusin mo ang araw na ito. Huwag kang kukurap.
+2904|May naiwan kang 15 souls
+2905|Puwede pang makuha ang bonus ngayon. Pumasok at kunin.
+2906|15 souls, hindi pa nakukuha 👀
+2907|Kanina pa umaga naghihintay ang mga iyan. Kukunin mo ba o ano?
+2908|Kunin ang 15 mo bago maghatinggabi
+2909|Magre-reset ang daily bonus ngayong gabi. Dalawang tap lang — kunin mo na.
+2910|Pinakamadaling 15 souls ng araw mo
+2911|Handa na ang bonus at naghihintay. Kunin mo na, magpapasalamat ka mamaya.
+2912|May nakalimutan ka (+15)
+2913|Hindi pa nagagalaw ang daily souls bonus mo. Isang tap lang at sa iyo na.
+2914|Huwag palampasin ang 15 libreng souls
+2915|Hindi pa nakukuha at tumatakbo ang oras. Kunin bago matapos ang araw.
+2916|Hindi pa nagagalaw ang bonus ngayon. Dumaan at kunin.
+2917|Hindi kusang liliit ang agwat na iyan. Lumabas at bawasan mo.
+2918|Nasa tamang takbo ka ngayon
+2919|Walang problema, walang nahuhuli. Maglakad at palakihin ang lamang. 🔥
+2920|Lamang pa rin ang tahimik na lamang
+2921|Nasa tamang lugar ka
+2922|Ligtas ang streak, mabait ang board. Magandang oras para magdagdag.
+2923|May luwag ka pa
+2924|Wala pang karibal na nakadikit. Panatilihin — mag-ipon ng hakbang.
+2925|Maganda ang takbo ng araw. Huwag bumagal — magpalamang habang madali.
+2926|Tahimik ang lahat — kaya magpalamang
+2927|Walang nagmamadali, at diyan nabubuo ang lamang. Dagdagan mo.
+2928|Nasa iyo ang momentum
+2929|Buhay ang streak, matatag ang puwesto. Panatilihin ang takbo sa isang mabilis na lakad.
+2930|Full clear
+2931|Kalahati na. Tuloy lang.
+2932|Hindi pa tapos ang araw
+2933|Panatilihing buhay ang takbo
+2934|Sa iyo pa ang gabi
+2935|Huwag magpabaya ngayon
+2936|Ayos, pero may ilalabas ka pa
+2937|Hindi pa sayang ang araw
+2938|Pumili ng isa at simulan na
+2939|May oras pa para bumawi
+2940|Bumalik sa laban
+2941|Huwag hayaang lumipas ang araw
+2942|May ilang oras ka pa
+2943|May oras pa para sa isa
+2944|Wala pang naka-log
+2945|Umaandar na ang iba
+2946|Buhay pa ang streak mo
+2947|Magsimula sa maliit ngayong gabi
+2948|Isang mabilis bago matulog?
+2949|Tapusin nang malakas
+2950|Isa na lang ngayong gabi
+2951|Malapit na
+2952|Magre-reset ang board bukas
+2953|Babala sa reset 📉
+2954|Huling bugso bago mag-Linggo
+2955|Umaandar pa rin ang iba
+2956|Na-miss mo na ba kami?
+2957|Dali — bago mag-Linggo
+2958|Apat na araw silang naglakad habang wala ka. Totoo na ang agwat — pero kaya pang habulin.
+2959|May kapalit ang apat na araw na pagkawala. Umakyat ang mga karibal, bumaba ka. Isang magandang session ang simula ng pagbawi.
+2960|May puwesto ka pa rin dito
+2961|Lumalayo na ang iba
+2962|Ganyan ang epekto ng isang linggo. Isang session ang sagot. Sumipot at tapusin iyan.
+2963|Iniwan naming bukas ang ilaw
+2964|Nalampasan ka ng lahat sa isang linggong pagkawala. Paakyat ang pagbawi — pero mas mahirap pa ang nagawa mo na. Simulan na.
+2965|Isang linggo na. Naghihintay ang puwesto mo. Isang hunt at balik ka na.
+2966|May oras pa para sumagot
+2967|Isang buong linggong lamang. Malaking agwat, hindi pader. Bumalik at simulang paliitin ito ngayong gabi.
+2968|Huling araw para umakyat
+2969|Magre-reset ang weekly steps board sa Linggo — maglakad at siguruhin ang rank mo.
+2970|Nakahabol ka na. Panatilihin ang lamang.
+2971|Mahabang daan. Iisang patutunguhan. Maligayang pag-uwi, hunter.
+2972|Nawala ka. Bumalik ka. Iyon lang ang mahalaga.
+2973|Isang linggong nawala. Naghintay ang landas.
+2974|Mas malakas ang hunter na bumabalik kaysa sa hindi kailanman nadapa.
+2975|Puno na ang storage
+2976|Baka hindi ma-save ang mga bagong progress. Magbakante ng space, o mag-sign in para mag-back up sa cloud.
+2977|Hindi na-save ang progress sa phone.
+2978|Ikaw si Founder #{0}
+2979|Limampung boss ang bagsak — isa ka sa unang 20 Founder.
+2980|✦ Ikaw si Founder #{0}
+2981|nakabuo ng {0}-day Perfect streak
+2982|sumali sa 100K Step Club
+2983|DAY STREAK
+2984|Nagbabago ang Awakened
+2985|Mula ngayon, tumataas ang rank at stats mo kapag tinatalo mo ang mga boss. Wala na ang habits.
+2986|Karamihan sa inyo ay naglalaro para sa mga boss, at tumatakbo ang mga boss sa totoong ginagawa mo: hakbang, hagdan, calories, workout at tulog. Kaya iyon na rin ang buong laro.
+2987|Nasa iyo pa rin ang lahat. Narito ang rank, levels, souls, gear, kills at streak mo, at naka-save ang kasaysayan mo.
+2988|Mag-hunt
+2989|Nabilang na ang huling 14 araw mo: {0}{1}{2} XP.
+2990|2,000 hakbang ang kailangan ng Steel Wolf.
+2991|{0} hakbang ang kailangan ng Steel Wolf.
+2992|{0} hakbang na lang ang layo ng Steel Wolf.
+2993|Sapat na ang nalakad mo para manalo ng hunt ngayon.
+2994|Panatilihin ang {0} day streak mo
+2995|ACHIEVEMENT
+2996|I-tap para laktawan · o maghintay
+2997|Pumili ng {0}
+2998|KINILALA KA NA.
+2999|YUMUYUKO ANG SYSTEM. PRESTIGE {0}.
+3000|✦ PRESTIGE
+3001|THE AWAKENED ONE
+3002|TUMAAS ANG RANK
+3003|Prestige {0}
+3004|NABUKSAN ANG CLASS: {0}
+3005|{0} Kabuuang XP
+3006|{0} Araw na Aktibo
+3007|+{0} SOULS · REGALO NG FIRST AWAKENED
+3008|✦ Mag-Premium — suportahan ang pag-akyat
+3009|LIBRENG CO-OP HUNTS · MEMBER STATUS
+3010|STAT MASTERED
+3011|LEVEL UP
+3012|{0} MASTERED
+3013|LEVEL 20 — MAX
+3014|LEVEL {0}
+3015|MAX BONUS +{0} XP
+3016|BONUS +{0} XP
+3017|Division {0}
+3018|ARAW {0} NG ASCENT MO
+3019|NABUKSAN ANG ACHIEVEMENT
+3020|I-tap para makita ang mga marka mo
+3021|I-tap para isara
+3022|Enero
+3023|Pebrero
+3024|Marso
+3025|Abril
+3026|Hunyo
+3027|Hulyo
+3028|Agosto
+3029|Setyembre
+3030|Oktubre
+3031|Nobyembre
+3032|Disyembre
+3033|Calories
+3034|Mas nauna
+3035|Isang boss
+3036|Mga hunt na napanalunan
+3037|{0} XP
+3038|Isang panalo
+3039|Hanggang ngayon
+3040|{0} panalo ·
+3041|Mga araw na {0} XP
+3042|{0} sa {1} ·
+3043|XP ngayong taon
+3044|Mga marka
+3045|sa {0} nakuha
+3046|Linggo
+3047|Buwan
+3048|Taon
+3049|Nakaraang linggo
+3050|Susunod na linggo
+3051|Linggo {0} · {1}
+3052|Ledger
+3053|Higit pa tungkol sa {0}
+3054|{0}/{1} NGAYONG LINGGO
+3055|Awtomatikong na-verify ng Apple Health
+3056|AUTO
+3057|PERFECT
+3058|Hindi nagawa
+3059|Pahinga
+3060|Auto-sync
+3061|Pinakamataas:
+3062|· {0} sa {1}
+3063|Pinakamagandang Araw
+3064|Kabuuang Nagawa
+3065|Pinakamahabang Streak
+3066|Mga Nabuksang Achievement
+3067|WALANG MAKAPIPIGIL — Araw {0}
+3068|Tingnan lahat ng streak
+3069|Susunod:
+3070|araw{0}
+3071|Pinakamahaba: {0} araw
+3072|Landas:
+3073|Wala pang streak.
+3074|HINDI PA GISING
+3075|Umabot sa level 5 sa isang stat.
+3076|LAHAT NG TATLONG STAT
+3077|⚔️ THE AWAKENING
+3078|+{0} XP Bonus
+3079|Awtomatikong sinusubaybayan ng Apple Health
+3080|Ikonekta ang Apple Health para masubaybayan
+3081|Nagsi-sync mula sa Apple Health…
+3082|{0} / {1} araw ·
+3083|{0} workout · {1} / {2} kcal
+3084|Kalahati mo {0} / {1} {2}{3}
+3085|· tapos na ang sa kanila
+3086|Tapos na ang parte mo · {0} {1} pa
+3087|{0} / {1} hakbang · {2} / {3} hagdan
+3088|I-on ang Apple Health
+3089|Buksan ang Health app, i-tap ang larawan mo, tapos Apps, tapos Awakened, at i-on ang lahat.
+3090|Strength workout
+3091|Isang strength workout
+3092|Isang {0} min na workout
+3093|Rank {0}
+3094|Hunts
+3095|Ledger
+3096|XP ngayon
+3097|day streak
+3098|Briefing ngayon
+3099|XP ngayon
+3100|Streak bonus
+3101|Lampas sa goal
+3102|Co-op Tower, floor {0}
+3103|Bonus kada ika-30 araw
+3104|Bonus kada ika-7 araw
+3105|Dungeon
+3106|Weekly boss
+3107|Multi-day boss
+3108|Kanina
+3109|Daily hunts
+3110|Dagdag
+3111|Wala pang XP ngayon.
+3112|Hanggang {0} kada araw ang daily hunts. Laging bilang ang lahat ng iba.
+3113|{0} XP pa mula sa daily hunts ngayon.
+3114|Lakad pa
+3115|Akyat pa
+3116|Sapat ang tulog
+3117|Hakbang ngayong linggo
+3118|Mga gabing {0} ngayong linggo
+3119|na tulog
+3120|min ng workout
+3121|na lang
+3122|bubukas sa
+3123|{0} rank
+3124|· {0} XP na lang
+3125|naabot na · puno na ang 100 XP ngayon
+3126|natalo na{0}
+3127|· +{0} XP
+3128|handa na
+3129|ay handa na ·
+3130|Kailangan ng {0} souls
+3131|handa na ·
+3132|Natalo nang lahat {0}{1}
+3133|· puno na ang 100 XP ngayon
+3134|may bubukas pa sa
+3135|Magkakasunod na gabi
+3136|{0}May mas mahahabang hunt na bubukas sa
+3137|{0} souls
+3138|Mas mahabang hunt
+3139|Atakihin lahat · {0}
+3140|1 handa na
+3141|Mga daan ngayon
+3142|Handa na
+3143|May XP pa ngayon
+3144|Mas mahahabang hunt
+3145|Kulang ang souls para sa entrance fee.
+3146|Hindi pa ito nakukumpirma ng Apple Health. Subukan ulit mamaya.
+3147|Ang hunt mo
+3148|Natalo na · Kunin
+3149|HOLIDAY
+3150|Walang hunt ngayon ·
+3151|Auto Hunts
+3152|{0} hunt ang handa na
+3153|Handa na si {0}
+3154|Libre ang una mong hunt
+3155|Libre: utang ng bato
+3156|Libre: regalo ng dambana
+3157|{0} ang bayad · may {1} ka.{2}
+3158|{0} souls ang bayad · may {1} ka
+3159|May {0} souls ka.{1}
+3160|Bayad: {0} souls · may {1} ka{2}
+3161|. Bawat panalo ang nagbabayad sa susunod.
+3162|Kulang ang souls
+3163|Preview · walang mase-save
+3164|Umatake
+3165|Kulang ng {0} souls
+3166|Atakihin lahat
+3167|Atake {0} sa {1}
+3168|Rare · susunod na ihahayag
+3169|Common · doble
+3170|Pup’s Hood
+3171|{0} SOULS
+3172|HUNT {0}
+3173|Mga hunt mo
+3174|MGA HUNT MO
+3175|Hinahabol ang {0}
+3176|Hinahabol
+3177|Kahit anong drop na wala ka pa · {0} na lang
+3178|Hinahanap ulit · nasa iyo na ang lahat ng drop
+3179|Nasa iyo na ang bawat drop ni {0}. Tinanggal na ito sa mga target mo.
+3180|Walang partner na makakalaban kay
+3181|ngayon
+3182|Ayusin
+3183|Auto hunts:
+3184|Bahala na
+3185|I-manage
+3186|Mga target:
+3187|wala pang napili
+3188|Magdagdag
+3189|Hinahabol:
+3190|Palitan
+3191|Auto
+3192|Target mo · gusto rin ni {0}
+3193|Turn ni {0}: target nila
+3194|Target mo · turn mo
+3195|Target mo
+3196|Target ni {0}
+3197|Target mo · trio
+3198|Itinugmang hunter
+3199|Raid team

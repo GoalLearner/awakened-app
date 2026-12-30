@@ -39,7 +39,7 @@ const wrong = (page: Page) => page.evaluate(() => {
   return out;
 });
 
-for (const [lang, w, h] of [['en', 430, 932], ['de', 393, 852], ['fr', 375, 667], ['es', 320, 568], ['ja', 375, 667], ['ko', 320, 568], ['pt', 320, 568]] as const) {
+for (const [lang, w, h] of [['en', 430, 932], ['de', 393, 852], ['fr', 375, 667], ['es', 320, 568], ['ja', 375, 667], ['ko', 320, 568], ['pt', 320, 568], ['tl', 320, 568]] as const) {
   test(`every screen fits: ${lang} at ${w}x${h}`, async ({ page }) => {
     test.slow();
     await open(page, w, h, lang);

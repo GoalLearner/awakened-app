@@ -1,0 +1,568 @@
+5600|The Mourn Herald
+5601|The Mourn Husk
+5602|The Mourn Marauder
+5603|The Mourn Outcast
+5604|The Mourn Penitent
+5605|The Mourn Pilgrim
+5606|The Mourn Reaver
+5607|The Mourn Revenant
+5608|The Mourn Sentinel
+5609|The Mourn Shade
+5610|The Mourn Stalker
+5611|The Mourn Vagrant
+5612|The Mourn Warden
+5613|The Oracle
+5614|The Pale Acolyte
+5615|The Pale Drifter
+5616|The Pale Forsworn
+5617|The Pale Herald
+5618|The Pale Husk
+5619|The Pale Marauder
+5620|The Pale Outcast
+5621|The Pale Penitent
+5622|The Pale Pilgrim
+5623|The Pale Reaver
+5624|The Pale Revenant
+5625|The Pale Shade
+5626|The Pale Stalker
+5627|The Pale Vagrant
+5628|The Pale Warden
+5629|The Reliquary
+5630|The Retired Beast
+5631|The Riven Acolyte
+5632|The Riven Drifter
+5633|The Riven Forsworn
+5634|The Riven Herald
+5635|The Riven Husk
+5636|The Riven Marauder
+5637|The Riven Outcast
+5638|The Riven Penitent
+5639|The Riven Pilgrim
+5640|The Riven Reaver
+5641|The Riven Revenant
+5642|The Riven Sentinel
+5643|The Riven Shade
+5644|The Riven Stalker
+5645|The Riven Vagrant
+5646|The Riven Warden
+5647|The Sable Acolyte
+5648|The Sable Drifter
+5649|The Sable Forsworn
+5650|The Sable Herald
+5651|The Sable Husk
+5652|The Sable Marauder
+5653|The Sable Outcast
+5654|The Sable Penitent
+5655|The Sable Pilgrim
+5656|The Sable Reaver
+5657|The Sable Revenant
+5658|The Sable Sentinel
+5659|The Sable Shade
+5660|The Sable Stalker
+5661|The Sable Vagrant
+5662|The Sable Warden
+5663|The Siege
+5664|The Stark Acolyte
+5665|The Stark Drifter
+5666|The Stark Forsworn
+5667|The Stark Herald
+5668|The Stark Husk
+5669|The Stark Marauder
+5670|The Stark Outcast
+5671|The Stark Penitent
+5672|The Stark Pilgrim
+5673|The Stark Reaver
+5674|The Stark Revenant
+5675|The Stark Sentinel
+5676|The Stark Shade
+5677|The Stark Stalker
+5678|The Stark Vagrant
+5679|The Stark Warden
+5680|The Throne
+5681|The True Form
+5682|The Umbral Acolyte
+5683|The Umbral Drifter
+5684|The Umbral Forsworn
+5685|The Umbral Herald
+5686|The Umbral Husk
+5687|The Umbral Marauder
+5688|The Umbral Outcast
+5689|The Umbral Penitent
+5690|The Umbral Pilgrim
+5691|The Umbral Reaver
+5692|The Umbral Revenant
+5693|The Umbral Sentinel
+5694|The Umbral Shade
+5695|The Umbral Stalker
+5696|The Umbral Vagrant
+5697|The Umbral Warden
+5698|The Vile Acolyte
+5699|The Vile Drifter
+5700|The Vile Forsworn
+5701|The Vile Herald
+5702|The Vile Husk
+5703|The Vile Marauder
+5704|The Vile Outcast
+5705|The Vile Penitent
+5706|The Vile Pilgrim
+5707|The Vile Reaver
+5708|The Vile Revenant
+5709|The Vile Sentinel
+5710|The Vile Shade
+5711|The Vile Stalker
+5712|The Vile Vagrant
+5713|The Vile Warden
+5714|The Wraith Acolyte
+5715|The Wraith Drifter
+5716|The Wraith Forsworn
+5717|The Wraith Herald
+5718|The Wraith Husk
+5719|The Wraith Marauder
+5720|The Wraith Penitent
+5721|The Wraith Pilgrim
+5722|The Wraith Reaver
+5723|The Wraith Revenant
+5724|The Wraith Sentinel
+5725|The Wraith Shade
+5726|The Wraith Stalker
+5727|The Wraith Vagrant
+5728|The Wraith Warden
+5729|I-train ang kahit anong stat hanggang Lv5 para magising ang landas mo.
+5730|Subukan ulit. Kung paulit-ulit itong mangyari, sabihin sa amin at aayusin namin.
+5731|ULTIMATE · {0}
+5732|Ultra-rare na item
+5733|Unbarred
+5734|Verdict
+5735|Verified ang workout ✓
+5736|WARD
+5737|SUOT NI {0}
+5738|Maglakad ng hindi bababa sa {0} hakbang na verified ng Apple Health sa loob ng 24-oras na hunt. Kahit anong araw sa loob nito na umabot sa bilang ay tatalo sa boss.
+5739|Maglakad ng hindi bababa sa {0} hakbang sa isang araw. Kahit anong araw na maabot mo ang bilang ay tatalo sa boss para sa hunt na iyon.
+5740|Maglakad ng {0} verified na hakbang mula Linggo hanggang Sabado (nagre-reset ang linggo sa Linggo 12:00 AM Pacific). Walang hunt na sisimulan: kusa itong matatalo sa sandaling maabot ng linggo mo, isang beses kada linggo.
+5741|Maglakad ng kabuuang {0} verified na hakbang sa dalawang magkasunod na araw, hatiin kung paano mo gusto. Gawin lahat sa isang araw at matatalo ito sa araw na iyon.
+5742|Maglakad ng {0}+ hakbang sa isang araw
+5743|Maglakad ng {0}+ verified na hakbang bago maubos ang oras
+5744|Nanalo sa loob ng {0} turn
+5745|Nanalo sa loob ng {0} turn
+5746|Sabay ninyong sinagot ang tawag — naghihintay ang isang co-op boss, at patuloy ang pagliyab ng apoy.
+5747|Sumusuray ka na.
+5748|Dumudugo ka.
+5749|Nasusunog ka.
+5750|Bagsak ka.
+5751|Na-stun ka.
+5752|Nababalot ka ng hellfire.
+5753|Pinoprotektahan mo si {0}.
+5754|Inaakit mo ang boss.
+5755|Sobra na ang mga request mong naghihintay.
+5756|Ibinabangon mo si {0}.
+5757|Nabasa mo ito.
+5758|Sinalo mo ang hampas para kay {0}.
+5759|{0} ang damage mo mula sa pagdurugo.
+5760|{0} ang damage mo mula sa sunog.
+5761|Ang na-tap mo
+5762|Ginamit mo ang {0} kay {1}.
+5763|Ginamit mo ang {0}.
+5764|Nabilang na ang huling 14 araw mo: {0} panalo, {1} XP.
+5765|kada gabi
+5766|nagre-reset sa kahit anong relic
+5767|ang kasama mong nagha-hunt
+5768|{0} ngayong gabi
+5769|pagdurugo
+5770|sunog
+5771|tinitingnan
+5772|nakuha ang
+5773|naakyat
+5774|pinagsama
+5775|sumpa
+5776|dragonfire
+5777|bawat isa
+5778|nakita
+5779|hellfire
+5780|pinakamainit
+5781|ang kasama mong nagha-hunt
+5782|ngayon lang
+5783|nakuha
+5784|gabing {0}
+5785|gabing {0}
+5786|ng Second Awakened
+5787|ng goal
+5788|ng goal sa tulog
+5789|lampas {0} oras ✓
+5790|naabot
+5791|relic na naipon
+5792|shred
+5793|usok
+5794|nabenta sa {0} souls
+5795|stun
+5796|the Shadow Sovereign
+5797|lason
+5798|{0} +{1}
+5799|{0} / {1} hagdan ngayon
+5800|{0} / {1} hagdan na magkasama
+5801|{0} / {1} gabi
+5802|{0} / {1} gabi
+5803|{0} TURN
+5804|{0} TURN
+5805|{0} aktibong set
+5806|{0} aktibong set
+5807|{0} aktibidad
+5808|{0} aktibidad
+5809|{0} at {1}
+5810|{0} background
+5811|Naghahanda si {0}.
+5812|Nabasag si {0}.
+5813|Lalong nagliyab si {0}.
+5814|{0} clear
+5815|{0} clear
+5816|Bumagsak si {0}.
+5817|Pinoprotektahan ka ni {0}
+5818|Pinoprotektahan ka ni {0}.
+5819|{0} araw na lang
+5820|{0} araw na lang
+5821|Hindi gumagalaw si {0}.
+5822|Inaakit ni {0} ang boss.
+5823|Bumagsak ang {0}
+5824|Bumagsak si {0}
+5825|{0} hagdan ngayon
+5826|{0} hagdan ngayon ·
+5827|Aabisuhan si {0}.
+5828|Sumasangga si {0}.
+5829|{1} ang tama sa iyo ni {0}
+5830|{1} ang tama sa iyo ni {0}, nasangga
+5831|{1} ang tama sa iyo ni {0}, may cover
+5832|{1} ang tama ni {0} kay {2}
+5833|{1} ang tama ni {0} kay {2}, nasangga
+5834|{1} ang tama ni {0} kay {2}, may cover
+5835|Matatag si {0}
+5836|{0} oras ng tulog
+5837|Binabantayan ka na ni {0}.
+5838|Sumusuray na si {0}.
+5839|Dumudugo si {0}.
+5840|Nasusunog si {0}.
+5841|Bagsak si {0}. Ibangon mula sa bag mo.
+5842|Bagsak si {0}. Mag-isa ka na.
+5843|Galit na galit si {0}.
+5844|Natumba si {0}.
+5845|Tinitingnan ni {0} ang imbitasyon mo
+5846|Wala na sa laban si {0}.
+5847|Nag-iimpake ng supplies si {0}
+5848|Napatay si {0}.
+5849|Sumuray si {0}.
+5850|Na-stun si {0}.
+5851|Nababalot ng hellfire si {0}.
+5852|{0} na ang ultimate mo.
+5853|{0} kill · {1} · {2}
+5854|{0} kill · {1} · {2} · doble
+5855|{0} kill · {1} · {2} · nabenta sa {3} souls
+5856|{0} na lang
+5857|Ibinangon ka ni {0}.
+5858|{0} skin
+5859|{0} min ng tulog
+5860|{0} pa
+5861|Kailangan muna ni {0} ang pinakabagong update.
+5862|{0} gabi
+5863|{0} gabi
+5864|{0} na tulog, {1} gabing magkasunod
+5865|{0} sa {1} team
+5866|{0} sa {1} ngayong linggo
+5867|{0} sa {1} ngayong linggo · kailangan ngayon
+5868|{0} sa {1} · {2} hakbang, {3} hagdan, {4} tulog ang naghihintay
+5869|{0} sa mga target mo
+5870|{0} bukas ng app sa {1} araw at kasama ka sa draw.
+5871|{0} o {1}
+5872|Mas tumagal si {0} kaysa sa iyo.
+5873|{0} rare na item
+5874|{0} rare na item
+5875|Nabasa ito ni {0}.
+5876|{0} round para ibangon
+5877|{0} round para ibangon
+5878|{0} na
+5879|{0} souls kada hunt
+5880|{0} sobrang kopya ·
+5881|{0} sobrang kopya ·
+5882|{0} hakbang + {1} hagdan sa {2} araw
+5883|{0} hakbang sa isang linggo
+5884|{0} hakbang sa {1} araw
+5885|{0} hakbang sa {1} araw + {2} tulog bawat gabi
+5886|{0} hakbang para malampasan si {1}.
+5887|{0} hakbang na magkasama
+5888|{0} hakbang ang nalakad
+5889|{0} supplies
+5890|{0} supply
+5891|Sinalo ni {0} ang hampas para sa iyo.
+5892|{1} ang damage ni {0} mula sa {2}.
+5893|{0} beses
+5894|{0} beses
+5895|{0} hanggang {1} letra, numero, espasyo, _ o -.
+5896|{0} ultra-rare na item
+5897|{0} upgrade ang handa na
+5898|{0} upgrade ang handa na
+5899|{0} verified na hagdan sa loob ng {1} araw na hunt
+5900|{0} min ng workout sa {1} araw + {2} tulog sa dalawang gabi
+5901|{0} min ng workout sa {1} araw
+5902|Nagbago ang {0} {1}: {2}.
+5903|{0} · BUILD {1}
+5904|{0} · ULTIMATE · {1}
+5905|{0} · Weekly boss
+5906|{0} · nabenta sa {1} souls
+5907|{0} · sa iyo na
+5908|{0} · {1} MIN NA LANG
+5909|{0} ×{1}
+5910|{0} — NATALO
+5911|{0} — nagsara ang sugat; walang epekto ang {1}.
+5912|{0} — {1}, {2} damage
+5913|{0} — {1}, {2} damage (CRIT!).
+5914|{0}% bawas sa damage, {1} round
+5915|Nasa app na ni {0} ang imbitasyon mo
+5916|Team ni {0}
+5917|{0}-CLASS
+5918|{0}. Nagliliyab si {1}.
+5919|{0}. Uminom si {1}: {2}.
+5920|{0}. Bumangon si {1}: {2}.
+5921|{0}: kulang ng {1} hagdan
+5922|{0}: kulang ng {1} hakbang
+5923|Ika-{0} kill · {1} · {2}
+5924|Ika-{0} kill · {1} · {2} · doble
+5925|Ika-{0} kill · {1} · {2} · susunod na ihahayag
+5926|Ika-{0} kill · {1} · {2} · nabenta sa {3} souls
+5927|Ika-{0} kill · {1} · {2}
+5928|Ika-{0} kill · {1} · {2} · doble
+5929|Ika-{0} kill · {1} · {2} · susunod na ihahayag
+5930|Ika-{0} kill · {1} · {2} · nabenta sa {3} souls
+5931|Ika-{0} kill · {1} · {2}
+5932|Ika-{0} kill · {1} · {2} · doble
+5933|Ika-{0} kill · {1} · {2} · susunod na ihahayag
+5934|Ika-{0} kill · {1} · {2} · nabenta sa {3} souls
+5935|Ika-{0} kill · {1} · {2}
+5936|Ika-{0} kill · {1} · {2} · doble
+5937|Ika-{0} kill · {1} · {2} · susunod na ihahayag
+5938|Ika-{0} kill · {1} · {2} · nabenta sa {3} souls
+5939|Ginamit ni {1} ang {0} sa iyo.
+5940|Ginamit ni {1} ang {0}.
+5941|· pinili noong hatinggabi
+5942|· nakuha ni {0}
+5943|— MYTHIC BOW, PINAGHIRAPAN HINDI BINILI
+5944|“Hindi sa maikli ang buhay natin, kundi marami tayong nasasayang nito.”
+5945|→ PAREHO
+5946|◆ {0} background · {1}
+5947|◆ {0} skin · {1}
+5948|Ako ang First Awakened. Ang ginawa lang ng katawan ang binabasa ng System.
+5949|Mga workout
+5950|Hakbang ngayon
+5951|Bagong simula
+5952|Bagong guhit ang mga unang screen ng laro, mula Gate hanggang Tore.
+5953|Bawat weekly boss sa Collection mo
+5954|Nakalista na ang lahat ng sampung weekly boss, kasama ang mga relic na drop nila.
+5955|Ang hunt
+5956|Mga rare drop
+5957|Ang shadow nito, +{0}% Ascent
+5958|Isang Sovereign relic, o mythic
+5959|Matatapos sa {0}
+5960|Natalo {0}
+5961|I-hunt ang boss na ito
+5962|I-hunt ang boss na ito · {0} souls
+5963|Mag-hunt ulit · {0} souls
+5964|Umabot sa {0} rank para i-hunt ito
+5965|Holiday Gate · hanggang Ene 1
+5966|libre sa bakas ng Lobo
+5967|libre ang unang hunt
+5968|libre dahil sa utang ng Bato
+5969|libre dahil sa regalo ng Altar
+5970|{0}-rank boss
+5971|hakbang na magkasama
+5972|hagdan na magkasama
+5973|hakbang bawat isa
+5974|hagdan bawat isa
+5975|Dalawang hunter
+5976|{0} hunter
+5977|{0} hanggang {1} hunter
+5978|{0} oras
+5979|Kapag kulang sa buong grupo ng {0}, wala itong awa. Hindi lumiliit ang goal.
+5980|Umabot sa {0} rank para tumawag
+5981|Walang buong grupo? Pumila at itutugma ka sa ibang hunter.
+5982|hunter ang nakapila
+5983|hunter ang nakapila
+5984|Nasa grupo
+5985|Grupo {0}/{1}
+5986|{0} bakanteng puwesto
+5987|{0} bakanteng puwesto
+5988|Naghahanap…
+5989|Magsisimula ang raid finder kapag sumagot na ang lahat ng inimbitahan mo.
+5990|Magsisimula ang hunt sa {0}, o kapag sinimulan mo.
+5991|Magsisimula ang hunt sa {0}, o kapag sinimulan ng leader mo.
+5992|Magsimula na may {0}
+5993|“Samahan mo ako laban kay {0}.”
+5994|Ikaw at si {0}
+5995|{0} oras mula sa pagsali mo
+5996|{0} oras kapag sumagot na ang buong grupo
+5997|Piliin ang kakampi mo
+5998|Piliin ang mga kakampi mo · {0}/{1}
+5999|Tumawag ng {0} hunter
+6000|Tumawag at punuin ang natitira
+6001|Ang raid finder ang pupuno sa {0} pang puwesto.
+6002|Ang raid finder ang pupuno sa {0} pang puwesto.
+6003|Bayad: {0} souls bawat isa
+6004|{0} souls at tsansa sa mga relic nito ang makukuha ng bawat hunter kapag bumagsak ito.
+6005|Habulin ang boss na ito
+6006|Habulin ang drop na ito
+6007|Pandayan ng diyos na nakasara mula pa sa ikalawang panahon. Binibilang nito ang bawat minutong nagte-train ka sa loob ng dalawang araw, at bumubukas ang mga pinto nito kapag nabuo ang bilang. Puwedeng bawiin sa susunod ang mabagal na araw; walang pakialam ang bakal kung aling palo ang tatapos dito.
+6008|Sa likod ng huling selyo naghihintay ang isang nilalang na sinamba bago pa kinatakutan — monarko ng pinakamalalim na mga floor na may malapad at matiyagang ngiti, siguradong wala pang grupo ng hunter ang naging sapat. Hindi ito nagagalit. Hindi ito nagmamadali. Tumatagal lang ito. Buong grupo, walumpung oras, at bundok ng layong nilakad nang magkakasama ang tanging hindi inasahan ng ngisi nito. Dalhin ang lahat; walang ititira.
+6009|Gutom ito sa isip gaya ng gutom ng Wardens sa pahinga. Pakainin ito; linaw ang ibabayad nito sa iyo.
+6010|Katad para sa kamay na sumasagot sa tawag. Ang Court ang pumipili ng target; tinitiyak ng mga ito na darating ang palaso.
+6011|Sa dalawang magkasunod na araw, kumpletuhin ang kabuuang 60 minuto ng workout at matulog nang 7 oras 15 minuto bawat gabi. Bilang ang kahit anong uri ng workout sa Apple Health. Hatiin ang mga minuto kung paano mo gusto; kailangan pa rin ng bawat gabi ang 7 oras 15 minuto. Paalala: kailangan ng wearable para masubaybayan ang workout at tulog — ito ang elite ng dungeon na para sa may wearable.
+6012|Sa tatlong magkasunod na araw, maglakad ng kabuuang 25,500 verified na hakbang at matulog nang 7 oras 15 minuto, verified, bawat gabi. Hatiin ang mga hakbang kung paano mo gusto; kailangan pa rin ng bawat gabi ang mga oras nito. Kailangan ng wearable para sa tulog — para sa mga elite na may wearable ang pagsubok na ito.
+6013|Matulog nang 7 oras 15 minuto, verified, sa kahit anong {0} gabi mula Linggo hanggang Sabado (bilang ang gabi sa umagang gumising ka; nagre-reset ang linggo sa Linggo 12:00 AM Pacific). Walang hunt na sisimulan: kusa itong matatalo sa sandaling maabot ng linggo mo, isang beses kada linggo.
+6014|Matulog nang 7 oras 15 minuto, verified, sa lahat ng 7 gabi mula Linggo hanggang Sabado (bilang ang gabi sa umagang gumising ka; nagre-reset ang linggo sa Linggo 12:00 AM Pacific). Walang hunt na sisimulan: kusa itong matatalo sa sandaling maabot ng linggo mo, isang beses kada linggo.
+6015|Sumama sa kapwa hunter. Sa loob ng 24 oras pagsali ng kakampi mo, umakyat ng 14 na verified na hagdan na pinagsama — mga sampung baitang ang bawat hagdan. Umakyat sa trono nang magkasama; parehong bibigyan ng kill ang dalawang hunter.
+6016|7h 15m+ na tulog kagabi
+6017|8 hagdan sa isang araw
+6018|7h 15m na tulog, {0} gabi ngayong linggo
+6019|4 hanggang 6 na hunter: 200,000 hakbang + 200 hagdan sa 80h
+6020|Karamihan ng weekly boss
+6021|Drop mula kay {0} at sa karamihan ng weekly boss
+6022|Drop mula kay {0} at sa karamihan ng weekly boss
+6023|Mga bagong S-Rank drop
+6024|Kung paano mo tinalo ang S-Rank boss ang magpapasya na ngayon sa drop: isang set para sa lakas, isa para sa paglalakad, isa para sa tulog.
+6025|Pitong araw ang sumisikat at lumulubog sa mga balikat nito. Hindi ito matatalo sa isang araw o sa suwerte, kundi sa walong libo at limang daang hakbang kada araw sa loob ng isang buong linggo. Dalhin ang buong linggo at luluhod ito.
+6026|Hindi kilalang relic
+6027|Lingguhan
+6028|Co-op Gate
+6029|{0} hakbang sa isang araw
+6030|{0} hagdan sa isang araw
+6031|Bagong Collection
+6032|Nakaayos na ang bawat gate sa Solo, Weekly, Co-op at Earned, at ipinakikita ng bawat boss ang goal at tsansa ng drop nito.
+6033|Strength workout + {0} active calories sa isang araw
+6034|Community sa wika mo
+6035|Kusa nang isinasalin ang mga post sa ibang wika. Puwede mo itong i-off sa itaas ng board.
+6036|Mula Enero 1, maglakad ng 8,000 hakbang araw-araw.
+6037|Tumaas ang level
+6038|Master na ang stat
+6039|Bonus +{0} XP
+6040|Max level
+6041|Araw {0} ng ascent mo
+6042|Tara na
+6043|Buksan ang raid
+6044|Bine-verify ng Apple Health ang bawat hakbang sa leaderboard. Permanente ang Club. Kapag nakuha, sa iyo na habambuhay.
+6045|Pinili ni {0} ang landas ng Warrior.
+6046|Pinili ni {0} ang landas ng Assassin.
+6047|Pinili ni {0} ang landas ng Tank.
+6048|Nilakad ni {0} ang bawat landas.
+6049|Hindi dahil likas ang lakas. Dahil hindi na matiis ang kahinaan.
+6050|Hindi dahil madali ang pagtutok. Dahil masyado nang mahal ang pagkalibang.
+6051|Hindi dahil walang sumubok dito. Dahil hindi na puwedeng mabasag.
+6052|Hindi dahil sa suwerte. Dahil hindi kailanman sapat ang isang landas.
+6053|Nagsimula na ang Paggising.
+6054|Body
+6055|Boots
+6056|Gloves
+6057|Amulet
+6058|Cape
+6059|Ring
+6060|Level {0} · Max
+6061|Level {0}
+6062|Level {0} sa isang stat
+6063|Level {0} sa lahat ng tatlong stat, pantay-pantay
+6064|Ang hunter mo. I-tap para palitan ang itsura
+6065|Ikaw ang pumipili kung ano ang ite-train ng panalo: Lakas, Depensa, Bilis, o pantay sa tatlo. Napupunta rin sa stats mo ang lahat ng XP ng panalo, at karamihan sa pinili mo. Level 20 ang pinakamataas.
+6066|I-tap para selyuhan ang pact
+6067|Tuktok
+6068|Tatalunin
+6069|Simulan ang Ascent
+6070|Pumasok sa bagong linggo
+6071|Simulan ang linggo
+6072|Tapos ang linggo
+6073|Kampeon · tapos ang linggo
+6074|{0} hakbang — ang pinakamaganda mong linggo.
+6075|{0} hakbang — ang ikalawa mong pinakamagandang linggo.
+6076|{0} hakbang — ang ikatlo mong pinakamagandang linggo.
+6077|{0}-rank boss · unang kill
+6078|Binabasa ng Awakened ang mga hakbang, tulog at workout mo mula sa Apple Health. Ang mga ito ang nagpapaandar sa boss hunts, sa Worldgate at sa boards.
+6079|Unang kill · Souls lang
+6080|Ika-{0} kill · Souls lang
+6081|Ika-{0} kill · Souls lang
+6082|Ika-{0} kill · Souls lang
+6083|Ika-{0} kill · Souls lang
+6084|{0} h {1} m kagabi
+6085|{0} h kagabi
+6086|Ultra-Rare drop mula kay {0}
+6087|Mega-Rare drop mula kay {0}
+6088|Ultra-Rare drop
+6089|Mega-Rare drop
+6090|Walang koneksiyon
+6091|Subukan ulit
+6092|Tapusin ang draft mo
+6093|Burahin ang draft
+6094|Papasok na si {0}
+6095|na lang. Naghihintay si {0}.
+6096|hakbang pa sa {0}
+6097|{0} hakbang para maligtas ang streak mo
+6098|{0} hakbang para maligtas ang 8K Streak mo
+6099|Sumali ulit
+6100|Online si {0}
+6101|Naabot ang goal
+6102|Kunin
+6103|Ibenta
+6104|Nasa gate mo na ang Steel Wolf
+6105|Buksan ang Awakened bago maghatinggabi para mapanatili ang {0} araw na streak mo.
+6106|Malapit na ang Steel Wolf
+6107|Hindi pa naka-save ang araw {0}
+6108|Maglakad sandali, tapos buksan ang Awakened bago maghatinggabi.
+6109|Lamang si {0} ng {1} hakbang
+6110|Magsasara ang board ngayong weekend.
+6111|#{0} ka ngayong linggo
+6112|Magsasara ang board ngayong weekend. Bilang pa rin ang bawat hakbang.
+6113|Naghihintay si {0} sa gate
+6114|Dalawang araw nang walang hunt. 2,000 hakbang ang kailangan ng Steel Wolf.
+6115|Nandoon pa rin ang Steel Wolf
+6116|Talo ito sa 2,000 hakbang. Isang maikling lakad.
+6117|Nagyeyelo na ang gate
+6118|Apat na araw nang hindi nagha-hunt si {0}.
+6119|Titigil na kami sa pagtawag
+6120|Magbabantay si {0} hanggang bumalik ka.
+6121|Mga kaibigang nasa app ngayon
+6122|Mga hunter na nasa app ngayon
+6123|Iba pang kaibigan
+6124|Wala pang sapat ang lakas ngayon.
+6125|Kasama lang ang mga kaibigan naglalaro ang hunter na iyan.
+6126|Umalis na sa app ang hunter na iyan.
+6127|Hindi pa sapat ang lakas ninyong dalawa para sa gate na ito.
+6128|Hindi muna raw. Subukan ulit mamaya.
+6129|Hindi ma-save. Tingnan ang koneksiyon mo at subukan ulit.
+6130|Imbitasyon sa gate mula sa kahit sinong hunter
+6131|Lahat
+6132|Ipakita ang mas luma
+6133|Bilhin sa {0} souls
+6134|Tapos na ang libreng rank
+6135|Libre hanggang sa dulo ng D I.
+6136|Narating mo na ang tuktok ng mga libreng rank.
+6137|✦ C III AT PATAAS
+6138|Bawat rank hanggang S+
+6139|Tumataas ulit ang XP at stats.
+6140|Bawat boss
+6141|Mga C, B, A at S gate, co-op at ang raid.
+6142|Bawat sandata, armor at skin
+6143|Para sa mga miyembro ang C rank pataas.
+6144|Dapat miyembro ang bawat hunter dito. Magkita kayo ng kaibigan mo sa E o D.
+6145|Taunan — {0}/taon · TIPID NG 47%
+6146|Taunan — {0}/taon
+6147|✓ Miyembro habambuhay
+6148|Limampung boss at pitong aktibong araw. Miyembro ka na habambuhay.
+6149|{0}/buwan o {1}/taon ang membership. Sisingilin ang bayad sa Apple ID mo. Kusa itong nagre-renew maliban kung kakanselahin nang hindi bababa sa 24 oras bago matapos ang kasalukuyang panahon; i-manage o kanselahin kahit kailan sa Settings → Apple ID → Subscriptions.
+6150|Founder — 50 lang ang mayroon
+6151|Para sa Founders lang · 50 ang mayroon
+6152|Isa sa unang limampu
+6153|Makukuha ng kahit sino ang boots. Mga miyembro ang makapagsusuot nito.
+6154|Isuot ang lahat ng nakukuha mo.
+6155|Membership
+6156|Welcome, member.
+6157|Naka-pause ang XP
+6158|Mas marami pang mahahabang hunt para sa mga miyembro
+6159|Founder ka na
+6160|Miyembro ka na habambuhay.
+6161|Umaakyat ang mga miyembro lampas sa D rank.
+6162|Libre ang E at D rank. Umaakyat ang mga miyembro lampas sa D rank, kasama ang bawat boss, sandata at skin mula C rank pataas.
+6163|Mas maraming hunter para sa Co-op Gates
+6164|Walang kaibigan sa app? Imbitahin ang kahit sinong hunter na online at sapat ang lakas para sa gate.
+6165|Nabubuhay ang hunter mo
+6166|Gumagalaw na ang hunter mo sa Status, sa harap ng mga bagong tanawin.
+6167|Magiging para sa mga miyembro ang C rank pataas.

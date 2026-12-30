@@ -1,0 +1,800 @@
+800|Hanggang {0}
+801|Members
+802|: team nila
+803|Magbubukas ang susunod na bunutan ng
+804|para sa {0}
+805|Kasama ka sa susunod na bunutan.
+806|Wala pang nakakuha
+807|Bagong record
+808|Hawak nang {0}{1}
+809|{0}Ang Trono
+810|Wala pang team na nakatalo sa Grinning God. Ang pinakamabilis na clear sa loob ng {0} oras ang kukuha ng trono.
+811|Inagaw ang trono kay
+812|Unang nakatapos. Talunin ang
+813|para makuha ang trono.
+814|Hall of Fame
+815|Wala pang clear
+816|S-rank
+817|6 hunter ·
+818|{0} hakbang
+819|{0} hagdan
+820|hunter sa mga raid
+821|Walang raid
+822|Hindi ma-load ang mga raid.
+823|Naglo-load…
+824|Ibang team
+825|Mga raid ngayon
+826|Mabubuo ang susunod na raid kapag may 6 na libreng hunter.
+827|Kakatapos lang
+828|{0}Panalo
+829|Naubos ang oras
+830|Panalo
+831|Worldgate
+832|Raids
+833|{0} live
+834|0 live
+835|Naglo-load pa ang gate — subukan ulit mamaya.
+836|Nabilang na.
+837|Mag-sign in gamit ang Apple para tawagin ang guild mo.
+838|Hindi matunog ang tambuli ngayon.
+839|Natawag mo na ang guild mo ngayon.
+840|Naipadala ang tawag sa {0}{1}
+841|Wala ka pang guild na matatawag — magdagdag muna ng hunter.
+842|BAGSAK na ang Worldgate — pinatumba ng buong Awakened server si {0} ngayong linggo.
+843|Ang Worldgate — {0} — ay {1}% nang bawas sa Awakened.
+844|{0} ang damage ko. Bilang ang bawat hakbang, hagdan at oras ng tulog.
+845|Kasama rito ang {0} strike ko. Bilang ang bawat verified na hakbang.
+846|Nakopya ang progress — i-paste para ipadala
+847|Hindi puwedeng mag-share sa device na ito
+848|THE LONG DAY
+849|Dalawampung libong verified na hakbang sa isang araw. Napansin ng daan.
+850|THE DAWN WATCH
+851|Limang bukang-liwayway sa pitong araw, gising bago ang araw. Binabantayan din ng System ang mga oras na iyon.
+852|THE LATE SEAL
+853|Natupad ang bawat panata, naselyuhan sa huling oras ng araw. Hindi maagang natutulog ang disiplina.
+854|THE MONDAY OATH
+855|Apat na sunod-sunod na Lunes, may bakal sa kamay. Karamihan ay sumusuko sa una.
+856|THE TRIPLE HUNT
+857|Tatlong gate nang sabay. Kasakiman — o tapang. Walang pinagkaiba sa talaan.
+858|THE CENTURY STAIR
+859|Isang daang verified na hagdan sa isang linggo. Bumagal ang Pilgrim para manood.
+860|SEVEN QUIET NIGHTS
+861|Pitong gabi ng totoong pahinga, walang putol. Hindi ka matingnan ng Insomniac.
+862|TEN OF TEN THOUSAND
+863|Sampung libong hakbang, sampung araw na walang putol. Ito ang ibig sabihin ng mga lumang aklat sa paglakad sa landas.
+864|THE HOARD
+865|Limang libong souls, hindi ginagastos. Ibinubulong ng Marketplace ang pangalan mo.
+866|THE EMPTY PURSE
+867|Isang yamang kinita, at walang itinira. Iginagalang ng System ang gumagastos.
+868|THE THIRTEENTH
+869|Floor labintatlo, sa ikalabintatlo. Marunong magbiro ang Tore. Hindi ito mabait na biro.
+870|THE DAWNLESS KILL
+871|Boss na pinabagsak bago mag-alas siyete. Hindi na nito nakita ang umaga. Ikaw rin.
+872|THE ECHO WALKER
+873|Isang kaibigang naipaghiganti sa Tore. Hindi na sila nakaluhod, dahil hindi mo hinayaan.
+874|THE LEGION
+875|Dalawang anino ang nagmamartsa sa likod mo. Hindi na iyan bantay. Simula na iyan ng prusisyon.
+876|HALF THE VAULT
+877|Dalawampu't limang relic nang sabay. Ang Collection Log na mismo ang naglilipat ng pahina para sa iyo.
+878|THE FLAWLESS FORTNIGHT
+879|Labing-apat na perpektong araw, walang putol. Dalawang beses tiningnan ng System ang sarili nitong tala.
+880|THE CORRESPONDENT
+881|Apat na liham ang itinago. Napapansin niya ang mga hunter na nagtatago ng mga liham niya.
+882|THE STEEL MONTH
+883|Tatlumpung araw ng paglalakad, walang bababa sa walong libo. Sumasabay na sa iyo ang daan.
+884|THE MARATHON GHOST
+885|Dalawampu't limang libong hakbang sa iisang ikot ng araw. Nagreklamo ang Wraith.
+886|TWELVE GATES DARK
+887|Labindalawang iba't ibang boss ang bumagsak. Nauubusan na ng mapagtataguan ang dungeon.
+888|REST AND IRON
+889|Nag-train nang husto at natulog nang pito, limang araw na sunod-sunod. Kinukumusta ka ng Sleepless Ascent.
+890|THE SKYWARD DAY
+891|Limampung hagdan sa isang araw. May naramdamang yabag ang Worldspine sa likod nito.
+892|THE FORTIETH LOCK
+893|Apatnapung floor ng Tore, nabuksan. Animnapu pang kandado ang natitira. Nagbibilang ang arkitekto kasama mo.
+894|THE UNBROKEN PACT
+895|Tatlumpung araw na apoy kasama ang isang hunter. Mas maikli pa rito ang ibang kasal.
+896|THE DRAGON’S PILLOW
+897|Dalawampung libong souls nang sabay. Napansin ito ng mga nilalang na may pakpak.
+898|TAPOS ANG NAKATAGONG QUEST — {0}
+899|+{0} souls. Wala sa anumang listahan ang quest na ito. Hindi kailanman.{1}
+900|◈ NABAWING MGA PIRASO
+901|Mga anomalya
+902|MGA ANOMALYA
+903|ISARA
+904|Walang nakatala. Pero naroon ang istante.
+905|{0} QUEST NA WALA SA TALA ANG HINDI PA NAHAHANAP
+906|May 1 sa {0} tsansang iwan ng bawat boss na matalo mo ang anino nito.
+907|Bumangon ang mga anino mo mula sa pagkakaluhod. Nagmamartsa ulit ang hukbo.
+908|Nakaluhod ang mga anino mo, hindi napakain. Naghihintay sila — hindi sila umaalis.
+909|Shadow ni {0}
+910|ang Napaslang
+911|ARISE — sumali si {0} sa hukbo mo.
+912|I-TAP PARA SELYUHAN ANG KASUNDUAN
+913|ARISE.
+914|Isang mythic shadow. May sarili itong slot sa martsa. +{0}% power.
+915|Kasama mo itong magmamartsa sa Ascent. +{0}% power.
+916|Puno na ang mga slot mo. Magpahinga ng isang shadow sa Shadow Army mo para makasama ito.
+917|Nagmamartsa na ang lahat ng {0} slot. Magpahinga muna ng isa.
+918|MYTHIC SHADOW
+919|{0}-RANK SHADOW
+920|· NAKALUHOD
+921|NAGMAMARTSA
+922|Wala pang shadow. {0}
+923|Shadow Army
+924|SHADOW ARMY
+925|{0}{1} NAGMAMARTSA · {2} SLOT SA RANK MO{4}
+926|· NAKALUHOD ANG HUKBO (hindi napakain nang {0} araw)
+927|SHADOW ARMY · {0} ›
+928|{0} · NAKALUHOD
+929|Shadow ng
+930|+{0}% sa bawat laban sa Ascent · kasama mo itong nagmamartsa
+931|{0}-day Perfect streak
+932|#{0} sa Steps leaderboard
+933|top 10 sa Steps leaderboard
+934|sumali sa Guild mo
+935|HUNTER
+936|BOSSES
+937|Magdagdag ng mga hunter para ikumpara ang progress ng guild.
+938|HINDI KILALA
+939|Walang natapos na feat sa nakaraang 24 oras.
+940|Pact kay {0}
+941|Pumasok sa co-op hunt kasama si {0} para magsimula ng daily Pact streak — magsama araw-araw, manalo o matalo, para manatiling buhay ang apoy.
+942|🔥 {0}-day streak
+943|— magsama ulit ngayon para hindi mamatay.
+944|Naputol ang streak
+945|— isang co-op dungeon na magkasama ngayon ang magsisindi ng bagong apoy.
+946|Pinakamahaba:
+947|-day streak.
+948|Samahan:
+949|{0} co-op na natalo nang magkasama.
+950|Huling hunt: {0}{1}.
+951|ETERNAL
+952|INFERNO
+953|BLAZE
+954|FLAME
+955|KINDLING
+956|SPARK
+957|Alisin ang hunter
+958|Kanselahin
+959|Alisin
+960|{0}, wala pang samahan
+961|wala pang samahan
+962|{0}Ligtas na
+963|natitira
+964|{0}, {1} araw na apoy
+965|Samahan: {0} {1}
+966|Wala pang apoy
+967|Ang una ninyong hunt na magkasama ang magsisindi nito.
+968|Namamatay na ang apoy ninyo
+969|Pumasok sa isang hunt kasama si {0} bago maghatinggabi — manalo o matalo, ang pagsipot ang nagpapanatili ng apoy.
+970|Natitira
+971|Ligtas na ngayong araw
+972|Sabay ninyong sinagot ang tawag — naghihintay ang {0}, at tuloy ang liyab ng apoy.
+973|Lumamig ang apoy
+974|Magsimula ng isang hunt na magkasama para sa bagong streak.
+975|Susunod na antas
+976|{0} araw pa
+977|na magkasama para masindihan ang antas na {0}{1}.
+978|Pinakamataas na samahan
+979|Ang walang hanggang apoy — wala nang mas mainit pang samahan.
+980|Nagsimula ang Pact {0} ·
+981|{0}-Rank
+982|Araw na Apoy
+983|Araw
+984|Magkasama
+985|Lahat
+986|Pinakamahabang Apoy
+987|Bosses
+988|Natalo
+989|Ang Tanikala
+990|Nakaraang 14 araw
+991|Nag-hunt nang magkasama
+992|Pinakamataas
+993|Ngayon — hindi pa
+994|Pumasok sa Dungeon nang Magkasama
+995|Sindihan Ulit ang Apoy
+996|Mag-hunt nang Magkasama
+997|Mag-hunt Ulit
+998|Naka-off ang daily hunts kasama si {0}
+999|Araw-araw ang hunt kasama si {0}
+1000|IPAGPATULOY
+1001|Hindi maabot ang server. Subukan ulit.
+1002|samahang nagliliyab
+1003|{0} pinakamainit
+1004|Naka-off ang daily friend hunts ·
+1005|I-ON
+1006|Naka-on ang daily friend hunts ·
+1007|I-OFF
+1008|Wala pang pact.
+1009|Pumasok sa co-op hunt kasama ang kaibigan para sindihan ang una mong apoy — manalo o matalo, ang sabay na pagsipot ang nagpapanatili nito.
+1010|maghanap ng hunter…
+1011|Maghanap ng hunter
+1012|Bumalik
+1013|Co-op · Dungeon Streaks
+1014|Pact Flames
+1015|Mag-tap ng apoy para makita ang buong samahan ninyo
+1016|Magdagdag ng Kaibigan
+1017|Mag-imbita ng Hunter
+1018|Pareho kayong makakakuha ng 500 souls
+1019|Ilagay ang alias ng hunter.
+1020|Mag-sign in para magdagdag ng kaibigan.
+1021|Hindi naipadala ang request.
+1022|Magkaibigan na kayo.
+1023|Magkaibigan na.
+1024|May naghihintay nang request.
+1025|Naipadala ang friend request.
+1026|May error sa network
+1027|{0} NAPATAY
+1028|Raid
+1029|Holiday
+1030|{0} Rank
+1031|CO-OP
+1032|NAPATAY
+1033|Wala pang napatay na boss.
+1034|Wala pang co-op hunt — tumawag ng kakampi mula sa The Pacts.
+1035|Wala pang hunt. Mula ngayon, lalabas dito agad ang bawat kill.
+1036|kasama si {0}
+1037|TALO
+1038|+{0} souls
+1039|natalo
+1040|na-clear
+1041|Hindi kilala
+1042|Shadows
+1043|Milestones
+1044|Drops
+1045|Souls
+1046|Health
+1047|Guild
+1048|Feats
+1049|Tingnan ang {0} pa
+1050|tinalo ang Floor {0} at nakuha ang title na
+1051|100K Step Club
+1052|Steps Hall of Fame
+1053|{0} boss
+1054|NGAYON
+1055|KAHAPON
+1056|NGAYONG LINGGO
+1057|MAS NAUNA
+1058|· nabenta sa {0} souls
+1059|Na-like
+1060|Like
+1061|Natulog
+1062|+{0}% sa bawat laban sa Ascent
+1063|Mga shadow na bumangon
+1064|Ang raid boss
+1065|Na-clear ang raid
+1066|Mythic drop
+1067|HUNTERS
+1068|Wala na sa feed mo ang feat na iyan.
+1069|Hanggang 12 feat kada minuto lang ang puwedeng i-like. Subukan ulit mamaya.
+1070|Hindi ma-like iyan ngayon.
+1071|♥ MGA LIKE SA FEATS MO
+1072|{0} BAGO
+1073|MGA LIKE
+1074|· +{0} souls
+1075|Wala pa.
+1076|Laging may balik ang isang kill
+1077|2× ng taya nito
+1078|May balik ang isang kill
+1079|— bawat rank maliban sa {0}.
+1080|The Usurper
+1081|Akin lang ang korona ngayon.
+1082|Kahit ninakaw, mabigat pa rin.
+1083|The Pretender
+1084|Isang trono. Isang may karapatan. Ako.
+1085|Masyado kong tinagalan ang maskara.
+1086|Fang Head
+1087|Hindi ka na lalabas sa toreng ito.
+1088|Kagatin… ang kamay…
+1089|Fire Head
+1090|Masunog kayo. Masunog kayong lahat.
+1091|Tuloy ang apoy… kahit wala na ako.
+1092|Smoke Head
+1093|Hindi mo matatamaan ang hindi mo nakikita.
+1094|Usok lang… pala.
+1095|Three Heads
+1096|Dormant Form
+1097|Awakened Form
+1098|Nabasag ang unang selyo.
+1099|Berserker Form
+1100|Nabasag ang ikalawang selyo.
+1101|Ultimate Evolution
+1102|Ultimate Form
+1103|Nabasag ang huling selyo.
+1104|The Alchemist
+1105|The Hitter
+1106|The Shield
+1107|Venom Form
+1108|Yugto II · Ang Unang Vial
+1109|Many-Armed Form
+1110|Ang Ikalawang Vial
+1111|Last Vial Form
+1112|Yugto III · Ang Huling Vial
+1113|Galing sa mga vial ko ang bawat halimaw sa mga floor na ito.
+1114|Ikaw pala ang sumisira sa gawa ko.
+1115|Ang Architect ang nagtayo ng toreng ito. Ako ang nagpuno.
+1116|Kilalanin ang pinakamagagaling ko. Mga tao sila noon.
+1117|Sasaktan mo ang gumawa? Matapang.
+1118|Sayang. Gagawa ako ng isa pa.
+1119|Sige. Ako na mismo ang gagawa.
+1120|Mag-eksperimento tayo. Pumili ng isa.
+1121|Isa pa.
+1122|Huling pagkakataon. Pumili nang mabuti.
+1123|Isa ang lunas. Dalawa ang sumpa.
+1124|Hm. Masuwerte.
+1125|Ah. Nakakapaso iyan.
+1126|Ramdam mo bang nauubos ang lakas mo?
+1127|Hindi pa. Nagtabi ako ng tatlo para sa sarili ko.
+1128|Ah... mas mabuti na.
+1129|Dagdag pa. Kailangan ko pa.
+1130|Anim na kamay. Anim na beses na trabaho.
+1131|Akala mo may ititira akong hindi gamit?
+1132|Ito, ginawa ko para sa iyo.
+1133|Inumin mo.
+1134|Ang Architect... hindi magiging ganito kabait.
+1135|Magandang ispesimen. Itatago ko ang matitira.
+1136|Bumalik ka para sa isa pang dosis?
+1137|Yugto I · Ang Gumawa
+1138|Unahing pabagsakin ang mga Brute niya. Habang nakatayo sila, hindi siya matatamaan.
+1139|Puno na ulit ang buhay niya. Ang sa iyo, hindi.
+1140|FLOOR 104 · TATLONG VIAL
+1141|The Alchemist Endures
+1142|Nasakop ang Floor 104
+1143|Gumawa + Mga Brute
+1144|The Architect
+1145|The Foundry
+1146|Construct
+1147|Siege Crown
+1148|Vault Crown
+1149|Oracle Crown
+1150|Reliquary Crown
+1151|The Frame
+1152|Burning
+1153|Ako ang gumuhit ng bawat floor ng toreng ito. Ikaw ang huling guhit na buburahin ko.
+1154|Kaya pala. Ang umakyat sa tore ko.
+1155|Iginuhit ko ang bawat hagdang dinuguan mo. Ang bawat halimaw na pinatay mo, binigyan ko ng silid.
+1156|Ang Alchemist ang nagpuno. Ako ang nagtayo. At ang itinayo ko, kaya kong gibain.
+1157|Halika. Ipapakita ko kung paano gumawa ng tore.
+1158|Bumalik ka. Iginuhit ko ulit ang plano.
+1159|Kinakalmot mo ang bato. Hindi ito napapansin ng bato.
+1160|Mula sa hulmahan. Hinulma, pinalamig, ipinadala.
+1161|Isa pa.
+1162|Hindi napapagod ang Foundry.
+1163|Durog na bato. Marami pa ako.
+1164|Sinira mo ang Foundry ko? Sariling kamay ko na ang gagamitin.
+1165|Tama na.
+1166|Gusto mong makita kung ano ang humahawak sa toreng ito? Tumingin ka sa ibaba.
+1167|Ito ako. Natatandaan ka ng bawat bato nito.
+1168|Siege. Manindigan ka, kung kaya mo.
+1169|Vault. Walang silbi ang anumang gagawin mo.
+1170|Oracle. Nakikita ko ang susunod mong galaw bago mo pa gawin.
+1171|Reliquary. Buksan mo. Kung may lakas ka ng loob.
+1172|Ang Frame ko... bahala na. Matibay pa ang korona.
+1173|Nakatayo na ulit ang Frame. Nagliliyab.
+1174|Pagkawasak.
+1175|Lason. Bagay na bagay.
+1176|Ang lakas mo? Babawiin ko iyan.
+1177|Akin naman talaga ang baluti mo.
+1178|Isang regalo. Kahit ako, nagkakamali ng guhit.
+1179|Sinira mo ang bawat anyong iginuhit ko.
+1180|Kung gayon, susunugin ko ang mga plano. At kasama ka.
+1181|Ang tore... ay sa iyo na.
+1182|Magtayo ka ng mas maganda.
+1183|Nabura. Gaya ng dapat sa bawat guhit.
+1184|Yugto I · Ang Foundry
+1185|Yugto II · Ang Tunay na Anyo
+1186|Yugto III · Nagliliyab
+1187|Sirain ang Foundry at titigil ang mga Construct. O pabayaan ito at siya ang pabagsakin.
+1188|Nagbabago ng anyo ang Crown kada 3 turn. Patumbahin ang Frame para ma-lock ito.
+1189|Lumalakas siya bawat turn. Tapusin mo na.
+1190|FLOOR 105 · ANG HULING FLOOR
+1191|The Architect Endures
+1192|Sa Iyo na ang Tore
+1193|Architect + Foundry
+1194|The Threshold
+1195|The Undercroft
+1196|The Ashen Climb
+1197|The Hollow Reach
+1198|The Gilded Tier
+1199|The Riven Span
+1200|The Stormcrown
+1201|The Pale Expanse
+1202|The Sovereign Steps
+1203|The Summit
+1204|Beyond the Summit
+1205|Balanse
+1206|Lakas
+1207|Depensa
+1208|Bilis
+1209|Puro Lakas
+1210|Puro Depensa
+1211|The Hollow Footman
+1212|Sampung floor ang naakyat mo. Sampung libo ang nasa tore.
+1213|The Pale Sentinel
+1214|Walang makadadaan habang nakatayo pa ako.
+1215|The Iron Revenant
+1216|Matagal na akong nasira. Hayaan mong ipakita ko kung paano.
+1217|The Wraith Outcast
+1218|Hindi mo makikita ang hampas na tatapos sa iyo.
+1219|The Ashen Reaver
+1220|Kalahati na. Dito umaatras ang mahihina.
+1221|The Vow-Eater
+1222|Bawat pangakong sinira mo — kinain ko silang lahat.
+1223|The Gilded Tyrant
+1224|Lumuhod ka, at baka hayaan kong panatilihin mo ang title mo.
+1225|The Silent Warden
+1226|The Dread Harbinger
+1227|Alam ng tuktok ang pangalan mo. Hindi ito humahanga.
+1228|The First Awakened
+1229|Ako ang unang umakyat. Wala nang nakaabot sa akin mula noon.
+1230|The Two Claimants
+1231|Isang trono. Dalawa kami. Lumuhod sa pareho, o bumagsak sa pareho.
+1232|King Black Dragon
+1233|Tatlong ulo. Isang apoy. Hindi pa ito kailanman namatay.
+1234|The Eternal Juggernaut
+1235|Tatlong selyo ang pumipigil sa akin. Basagin mo, at tingnan kung ano ang pinakawalan mo.
+1236|Grim
+1237|Pale
+1238|Ashen
+1239|Hollow
+1240|Iron
+1241|Dread
+1242|Sable
+1243|Gaunt
+1244|Riven
+1245|Wraith
+1246|Cinder
+1247|Mourn
+1248|Bleak
+1249|Vile
+1250|Stark
+1251|Umbral
+1252|Warden
+1253|Stalker
+1254|Revenant
+1255|Husk
+1256|Sentinel
+1257|Reaver
+1258|Pilgrim
+1259|Outcast
+1260|Shade
+1261|Marauder
+1262|Acolyte
+1263|Vagrant
+1264|Herald
+1265|Drifter
+1266|Penitent
+1267|Forsworn
+1268|Contender
+1269|Brawler
+1270|Duelist
+1271|Blade
+1272|Elite
+1273|Warbringer
+1274|Sovereign
+1275|Apex
+1276|Monarch
+1277|Master
+1278|Nakaabot sa floor {0} ng Ascent.
+1279|Grandmaster
+1280|Naakyat ang lahat ng 100 floor at natalo ang First Awakened.
+1281|DEITY
+1282|Talunin ang Two Claimants sa floor 101.
+1283|Dragon Slayer
+1284|Talunin ang King Black Dragon sa floor 102.
+1285|The King
+1286|Talunin ang Eternal Juggernaut sa floor 103.
+1287|Queen
+1288|HIM.
+1289|Talunin ang Alchemist sa floor 104.
+1290|HER.
+1291|Final Boss
+1292|Talunin ang Architect sa floor 105, ang tuktok ng tore.
+1293|Talunin ang The Gatewarden nang 50 beses, o hanapin ito: 1% mula sa kahit anong S-tier boss.
+1294|PANTAY ANG LABAN
+1295|SUPER EFFECTIVE
+1296|LAMANG KA
+1297|HINDI GAANONG EPEKTIBO
+1298|NILABANAN
+1299|MAINIT PA ANG DUGO
+1300|Nag-train ka, at hindi pa nawawala ang init.
+1301|Sa loob ng tatlumpung minuto, bibigay ang tore — +10% power.
+1302|MAINIT ANG DUGO · {0}m
+1303|Jab
+1304|Mabilis, maaasahan.
+1305|Hook
+1306|Mabigat na kamao.
+1307|Slash
+1308|Malinis na hiwa.
+1309|Lunge
+1310|Buong-loob na saksak.
+1311|Cleave
+1312|Malawak at mabigat na hataw.
+1313|Crush
+1314|Hampas na bumabali ng buto.
+1315|Oathstrike
+1316|Panatang naging asero.
+1317|Eclipse
+1318|Dalawang tama — isa sa liwanag, isa sa anino.
+1319|Dreamfall
+1320|Dalawang bagsak — isa gising, isa nananaginip.
+1321|Twin Shot
+1322|Dalawang palaso, isang hinga ang pagitan.
+1323|Flurry
+1324|Tatlong mabilis na hiwa.
+1325|Quickstep
+1326|Laging unang tumatama.
+1327|Thousand Cuts
+1328|Bagyo ng mga talim.
+1329|Ember
+1330|Nagbubukas ng dumudugong sugat.
+1331|Searing Cut
+1332|Hiwang nagbabaga.
+1333|Immolate
+1334|Balutin ng apoy.
+1335|Sunder
+1336|Binabawasan ang armor −25% (3t).
+1337|Stagger
+1338|Stun — lalaktaw ng turn ang kalaban.
+1339|Quake
+1340|Binabawasan ang armor −20% (2t).
+1341|Willbreak
+1342|25% mas mahina ang tama ng kalaban.
+1343|Ward Strike
+1344|Umatake at maghilom.
+1345|Guard
+1346|Sumangga — 40% bawas sa damage sa loob ng 3 turn.
+1347|Brace
+1348|35% bawas sa damage sa loob ng 2 turn.
+1349|Focus
+1350|40% mas malakas ang tama mo.
+1351|Temper
+1352|Painitin ang galit mo (+40%).
+1353|Evade
+1354|Refuse
+1355|Sumangga at tanggalin ang mga sumpa.
+1356|Bulwark
+1357|Sumangga, lumakas at luminis — 3 turn.
+1358|Last Vow
+1359|Ibalik ang 40% ng buhay mo.
+1360|Arcane Bolt
+1361|Tirang gawa sa purong mana.
+1362|Force Wave
+1363|Dumudurog na alon ng lakas.
+1364|Mana Ward
+1365|Pinahihina ng mga glyph ang tama — 35% bawas sa damage (2t).
+1366|Dispel
+1367|Tanggalin ang mga sumpa at magpalakas ng sangga.
+1368|Siphon
+1369|Sipsipin ang sigla — umatake at maghilom.
+1370|Shatter Hex
+1371|Sumpang bumabasag ng armor −20% (2t).
+1372|Arrow Volley
+1373|Tatlong palaso sa isang hinga.
+1374|Snap Shot
+1375|Unang pumapana — laging unang tumatama.
+1376|Tumble
+1377|Gumulong pagilid — 40% dodge (2t).
+1378|Flame Arrow
+1379|Palasong binalot ng apoy.
+1380|Quick Shot
+1381|Malinis na tira.
+1382|Cataclysm
+1383|Sumasagot ang langit.
+1384|Heartseeker
+1385|Isang palaso. Isang puso.
+1386|Reckoning
+1387|Tinatapos ang nasimulan ng laban — malupit kapag mababa sa 30%.
+1388|Ruin
+1389|Ang basag, mababasag pa — malupit kapag mababa sa 30%.
+1390|Piercing Shot
+1391|Diretso sa bitak ng armor — malupit kapag mababa sa 30%.
+1392|Rend
+1393|Gutay na sugat na patuloy sa pagdugo.
+1394|Pinning Shot
+1395|Naipapako ang kalaban — lalaktaw sila ng turn.
+1396|Maul
+1397|Mga pangang sumasara na parang gate.
+1398|Gnash
+1399|Mga ngiping pumupunit nang pumupunit.
+1400|Snap
+1401|Mabilis na kagat.
+1402|Bellow
+1403|Ungol na yumayanig sa tore (+40%).
+1404|Fire Breath
+1405|Mahabang buga ng apoy. Walang sanggang makapipigil.
+1406|Inferno
+1407|Nasusunog ang buong floor. Walang sanggang makapipigil.
+1408|Scorch
+1409|Dampi ng apoy. Walang sanggang makapipigil.
+1410|Kindle
+1411|Pinalalakas ang apoy sa lalamunan nito (+40%).
+1412|Smoke Cloud
+1413|Nakasasakal na usok: mas madalas kang sumablay (2t).
+1414|Ash Gust
+1415|Cinder Spit
+1416|Kimpal ng nagbabagang abo.
+1417|Shroud
+1418|Nagtatago sa sarili nitong usok (40% dodge, 2t).
+1419|Shackle Bash
+1420|Kamaong nakagapos sa bakal.
+1421|Harden
+1422|Tumitigas ang gintong balat nito: 40% bawas sa damage (2t).
+1423|Chain Lash
+1424|Pinupunit ng kadena ang armor mo −25% (3t).
+1425|Earthbreaker
+1426|Dalawang kamao, buong bigat nito.
+1427|Chain Storm
+1428|Ang mga putol na kadena, inihahampas na parang bagyo.
+1429|Worldbreaker
+1430|Lahat ng lakas nito, sa isang hampas.
+1431|Acid Flask
+1432|Bote ng asido. Nakakapaso.
+1433|Blinding Powder
+1434|Pulbos sa mata mo: mas madalas kang sumablay (2t).
+1435|Stimulant
+1436|Umiinom siya ng pampalakas (+35%).
+1437|Venom Claw
+1438|Kukong tumutulo ang lason.
+1439|Spit
+1440|Lason sa mata mo: mas madalas kang sumablay (2t).
+1441|Tumitigas ang balat niya: 40% bawas sa damage (2t).
+1442|Apat na kamay nang sabay.
+1443|The Last Vial
+1444|Lahat ng ginawa niya, sa isang hampas.
+1445|Ruin Shot
+1446|Lahat ng itinayo niya, ipinutok sa iyo.
+1447|Stoke
+1448|Pinalalakas ng Foundry ang apoy nito.
+1449|Unmake
+1450|Nabubuwag ang armor mo (2t).
+1451|Tahimik
+1452|Hindi ito gumagalaw.
+1453|Chain Flail
+1454|Putol na kadena, inihahampas pagkatapos ng bawat tira.
+1455|Bare Fists
+1456|The First Awakened, Unbound
+1457|Maskara lang ang nakilala mo. Ngayon, umakyat laban sa ginawa sa akin ng system.
+1458|Pagpupumiglas
+1459|Desperadong hampas.
+1460|Tunaw na lason. Walang makapaghuhugas nito.
+1461|{0} ang damage mo mula sa lason.
+1462|Flail of Arms
+1463|Libreng hampas pagkatapos ng bawat galaw.
+1464|Naka-lock ang Crown sa anyo nito.
+1465|{0}. Gumuho ang sahig.
+1466|May elixir sa kahon: {0} ang nabawi mong buhay at mas malakas ang tama mo.
+1467|Nabuhusan ka ng lason mula sa kahon. Walang makapaghuhugas nito.
+1468|Pagkabulok: nauubos ang lakas mo.
+1469|Isang sumpa: mas malakas ang tama sa iyo ng bawat hampas.
+1470|Binubura ng Vault ang mga proteksiyon mo.
+1471|Sinasara ng Vault ang sarili nito.
+1472|Humulma ang Foundry ng isang Construct.
+1473|Nakatayo na ulit ang Frame, nagliliyab.
+1474|Puwede na ulit magbago ang Crown.
+1475|Naghilom ang Vault ng {0}.
+1476|Umiikot ang Crown: {0}.
+1477|Ang Elixir: {0} ang nabawi mong buhay at mas malakas ang tama mo.
+1478|Lason: nakakapaso, at walang makapaghuhugas nito.
+1479|INSTINCT
+1480|TACTICIAN
+1481|STRATEGIST
+1482|{0} — na-stun, hindi makagalaw.
+1483|Na-parry
+1484|Nakailag
+1485|Nasangga
+1486|{0} — walang tinamaan ang {1}.
+1487|{0} — {1}{2}, {3} damage{4}.
+1488|(CRIT!)
+1489|Nailagan ni {0} ang {1}!
+1490|{0} — sumablay ang {1}!
+1491|Bumalik — ang {0}{1}
+1492|{0} — tumaas ang attack.
+1493|{0} — bumaba ang attack.
+1494|{0} — nawala sa usok.
+1495|{0} — handa na.
+1496|{0} — nasira ang armor.
+1497|{0} — mailap.
+1498|Tumanggi si {0} — nawala ang mga sumpa, nagsara ang mga sugat.
+1499|Nagtayo si {0} ng bulwark — may proteksiyon, nakatutok, nawala ang mga sumpa.
+1500|Naging Eternal Form ka. Nagsara ang bawat sugat.
+1501|{0} — nabawi ang {1} HP.
+1502|Tinamaan ka ng
+1503|Sundering Verdict
+1504|MELEE
+1505|Lahat ng itinuro sa iyo ng pag-akyat, sa isang hampas.
+1506|Starfall
+1507|MAGIC
+1508|Bumabagsak ang langit sa isang kalaban.
+1509|Heartpiercer Rain
+1510|RANGED
+1511|Isang daang palaso, isang tibok ng puso.
+1512|Crimson Feast
+1513|DRAIN
+1514|Umaatake, at kapag tumama, bumabalik ang 13% ng buhay mo.
+1515|Itabi para kapag natatalo ka na.
+1516|Pinakamainam sa
+1517|Mahahabang laban sa itaas
+1518|Quicksilver
+1519|SWIFT
+1520|Laging unang tumatama, tapos mailap ka sa loob ng 2 turn.
+1521|Walang nauuna rito, at sumasablay ang malalaki nilang hampas.
+1522|Pinakamainam laban sa
+1523|Mga kalabang Strength
+1524|Hellfire
+1525|Umaatake at nagsisindi ng sarili nitong apoy: 14% ng buhay ng kalaban kada turn sa loob ng 4 turn.
+1526|Habang mas marami ang buhay ng kalaban, mas malakas ang sunog. Napapatay ito ng kalabang nagke-cleanse.
+1527|Mga milestone boss
+1528|Storm of Blades
+1529|BLADES
+1530|Bagyo ng mga hiwa na hindi napipigilan ng sangga, proteksiyon o dodge.
+1531|Walang nakakailag dito.
+1532|Mga kalabang Speed
+1533|QUAKE
+1534|Umaatake, at 40% ang nababasag sa armor ng kalaban sa loob ng 3 turn.
+1535|Nawawalan ng silbi ang proteksiyon at armor nila.
+1536|Mga kalabang Defense
+1537|Reaper's Due
+1538|EXECUTE
+1539|Magaan na atake na halos tatlong beses ang lakas kapag wala nang 35% ang buhay ng kalaban. Kapag naubos nito ang isa sa mga buhay ng kalaban, mapupuno ulit ang Surge mo.
+1540|Gaya ng Juggernaut sa floor 103. Itabi para sa huli.
+1541|Mga kalabang bumabangon ulit
+1542|Arise
+1543|SHADOWS
+1544|Umaatake ang mga shadow mo kasama mo: mas malakas sa bawat shadow na nagmamartsa, hanggang 12.
+1545|Mahina kapag kaunti ang shadow, pinakamalakas kapag marami.
+1546|Pinakamainam kasama ang
+1547|Malaking shadow army
+1548|Dawnbreaker
+1549|Tinatamaan ang lahat ng kalaban nang sabay, tapos may proteksiyon sa loob ng 2 turn: 30% bawas sa damage, 25% mas malakas na tama.
+1550|Tinatamaan ang bawat kalaban.
+1551|Higit sa isang kalaban
+1552|Eternal Form
+1553|REBIRTH
+1554|Ibinabalik ang lahat ng buhay mo. Sa natitirang laban, 25% kang mas mabilis at 10% mas malakas, na may mas maraming crit at dodge.
+1555|Isang beses kada laban. Itabi hanggang malapit ka nang matalo.
+1556|Bawat laban
+1557|Sa iyo na mula sa simula
+1558|Talunin ang Eternal Juggernaut sa floor {0}
+1559|Drop mula sa kahit anong boss na matalo mo: 1 kill sa {0}
+1560|FLOOR {0}
+1561|DROP LANG
+1562|May drop na title: {0}
+1563|May drop na title
+1564|Mega-Rare · {0}%
+1565|Isuot
+1566|🐐 Title: {0} · {1}
+1567|May drop na ultimate: {0}
+1568|May drop na ultimate
+1569|Ultimate · {0}
+1570|Gamitin
+1571|Tingnan
+1572|Ultimate na hindi pa nahahanap
+1573|Ultimate
+1574|Drop mula sa kahit anong boss
+1575|Gamit na
+1576|Signature
+1577|Reward sa Floor {0}
+1578|Floor {0}
+1579|ULTIMATES
+1580|Puwedeng i-drop ng kahit anong boss · 1 sa {0}
+1581|Isang napakalakas na hampas.
+1582|Nagbabago depende sa sandata mo.
+1583|Mainam sa
+1584|Kahit anong laban
+1585|{0}GAMIT NA
+1586|GAMITIN
+1587|PREVIEW
+1588|Nakaraang ultimate
+1589|Susunod na ultimate
+1590|TAHIMIK
+1591|CHARGE
+1592|SANGGA
+1593|SUMPA
+1594|ATAKE
+1595|NA-STUN
+1596|Dalawang atake, tapos ang malaking hampas.
+1597|Isang tira, isang iwas, isang tira, tapos kumakain ito.
+1598|Isang sumpa, tapos ang martilyo, tapos isang hinga.
+1599|Apoy muna. Tapos sasayaw ito.

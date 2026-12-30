@@ -9,7 +9,7 @@ import { winBackCopy } from './win-back';
 import { COOP_BOSS_NAMES } from '../handlers/coop-boss';
 import { COOP_FLOORS } from '../coop/coop-core.js';
 
-const LANGS: PushLang[] = ['es', 'fr', 'de', 'ja', 'ko', 'pt'];
+const LANGS: PushLang[] = ['es', 'fr', 'de', 'ja', 'ko', 'pt', 'tl'];
 const SRC = join(__dirname, '..');
 const files = (readdirSync(SRC, { recursive: true }) as string[]).map((f) => f.replace(/\\/g, '/'))
   .filter((f) => f.endsWith('.ts') && !f.endsWith('.test.ts') && !f.endsWith('/push-lang.ts') && !f.endsWith('/apns.ts'));
@@ -57,16 +57,16 @@ describe('every message the server sends', () => {
     expect(stale).toEqual([]);
   });
 
-  it('is complete in all six languages, with the same moving parts', () => {
+  it('is complete in all seven languages, with the same moving parts', () => {
     const slots = (s: string) => (s.match(/\{\w+\}/g) ?? []).sort().join();
     for (const [type, rows] of Object.entries(PUSH_ROWS)) for (const r of rows) {
-      expect(r.length, type).toBe(7);
+      expect(r.length, type).toBe(8);
       for (const v of r.slice(1)) { expect(v.trim(), r[0]).not.toBe(''); expect(slots(v), r[0] + ' => ' + v).toBe(slots(r[0])); }
     }
   });
 
   it('calls every boss and Co-op Gate by the name the app uses', () => {
-    for (const n of [...Object.values(COOP_BOSS_NAMES), ...COOP_FLOORS.map((f: { name: string }) => f.name)]) expect(PUSH_NAMES[n], n).toHaveLength(6);
+    for (const n of [...Object.values(COOP_BOSS_NAMES), ...COOP_FLOORS.map((f: { name: string }) => f.name)]) expect(PUSH_NAMES[n], n).toHaveLength(7);
     LANGS.forEach((l, i) => {
       const win: { AW_PHRASES?: Record<string, string> } = {};
       new Function('window', readFileSync(join(SRC, '../../lang', l + '.js'), 'utf8'))(win);
@@ -85,6 +85,7 @@ describe('pushInLang', () => {
     expect(pushInLang(n, 'ja').body).toContain('40,000歩と50階分');
     expect(pushInLang(n, 'ko').body).toBe('웃는 신: 당신과 헌터 3명이 48시간 안에 함께 40,000걸음과 50층을 채워야 합니다.');
     expect(pushInLang(n, 'pt').body).toBe('O Deus Sorridente: você e 3 caçadores têm 48 horas para somar 40.000 passos e 50 lances juntos.');
+    expect(pushInLang(n, 'tl').body).toBe('The Grinning God: ikaw at 3 hunter, may 48 oras kayo para sa 40,000 hakbang at 50 hagdan nang magkakasama.');
     const gate = (g: number) => pushInLang({ title: 'Co-op Gates', body: `Kai invites you to Gate ${g} · The Gatewarden`, type: 'coop_tower_invite' }, 'ko').body;
     expect([gate(1), gate(2), gate(3), gate(10)].map((x) => /게이트 \d+(?:으로|로) /.exec(x)?.[0])).toEqual(['게이트 1로 ', '게이트 2로 ', '게이트 3으로 ', '게이트 10으로 ']);
   });

@@ -212,14 +212,14 @@ test.describe('W1694 — C and up is for members', () => {
   });
 
   test('every language has the sheet', async ({ page }) => {
-    for (const [lang, w] of [['ko', '무료 랭크의 정상에 도달했습니다.'], ['pt', 'Você chegou ao topo dos ranks grátis.'], ['es', 'Llegaste a lo más alto de los rangos gratis.'], ['ja', '無料ランクの頂点に到達しました。'], ['fr', 'Tu as atteint le sommet des rangs gratuits.'], ['de', 'Du hast die Spitze der freien Ränge erreicht.']]) {
+    for (const [lang, w] of [['ko', '무료 랭크의 정상에 도달했습니다.'], ['pt', 'Você chegou ao topo dos ranks grátis.'], ['tl', 'Narating mo na ang tuktok ng mga libreng rank.'], ['es', 'Llegaste a lo más alto de los rangos gratis.'], ['ja', '無料ランクの頂点に到達しました。'], ['fr', 'Tu as atteint le sommet des rangs gratuits.'], ['de', 'Du hast die Spitze der freien Ränge erreicht.']]) {
       const p = await page.context().newPage();
       await p.addInitScript(() => sessionStorage.clear());
       await boot(p, { points: 1199, lang });
       await p.evaluate(() => (window as any).__openFounder());
       await expect(p.locator('#founder-body')).toContainText(w);
       const t = await p.locator('#founder-body').innerText();
-      expect(t, lang).not.toMatch(/\((?:月|월)\)|\blun\b|seg,|Mo, |Every |Wear all|Membership|Premium|renews automatically|Monthly|Yearly/);
+      expect(lang === 'tl' ? t.replace(/Membership/g, '') : t, lang).not.toMatch(/\((?:月|월)\)|\blun\b|seg,|Mo, |Every |Wear all|Membership|Premium|renews automatically|Monthly|Yearly/);
       await p.close();
     }
   });

@@ -1,0 +1,339 @@
+~To go|Na lang
+~{0}-RANK SHADOW · +{1}%|{0}-RANK SHADOW · +{1}%
+~{0}-RANK SHADOW · +{1}% · KNEELING|{0}-RANK SHADOW · +{1}% · NAKALUHOD
+~{0} steps · daily mean|{0} hakbang · average kada araw
+~{0} flights · daily mean|{0} hagdan · average kada araw
+~{0} 7h+ nights · per week|{0} gabing 7h+ · kada linggo
+~{0} training days · per week|{0} araw ng training · kada linggo
+~{0} days|{0} araw
+~{0} day|{0} araw
+~{0} hour|{0} oras
+~{0} minutes|{0} minuto
+~{0} weeks|{0} linggo
+~{0} SHADOWS|{0} SHADOWS
+~{0} SPOTS|{0} PUWESTO
+~{0} SPOT|{0} PUWESTO
+~▲ UP {0} SPOTS|▲ UMAKYAT NG {0} PUWESTO
+~▲ UP {0} SPOT|▲ UMAKYAT NG {0} PUWESTO
+~▼ DOWN {0} SPOTS|▼ BUMABA NG {0} PUWESTO
+~▼ DOWN {0} SPOT|▼ BUMABA NG {0} PUWESTO
+~{0} letters|{0} liham
+~{0} kills|{0} kill
+~{0} wins|{0} panalo
+~{0} hunter|{0} hunter
+~{0} friends|{0} kaibigan
+~{0} friend|{0} kaibigan
+~{0} relics|{0} relic
+~{0} hunts|{0} hunt
+~{0} rounds|{0} round
+~{0} replies|{0} reply
+~{0} reply|{0} reply
+~{0} floors|{0} floor
+~{0} weeks left|{0} linggo na lang
+~{0}d {1}h left|{0}d {1}h na lang
+~· {0} spots|· {0} puwesto
+~· {0} spot|· {0} puwesto
+~sent to {0} hunter|ipinadala sa {0} hunter
+~{0}s ago|{0}s ang nakalipas
+~{0}m ago|{0}m ang nakalipas
+~{0}h ago|{0}h ang nakalipas
+~{0}d ago|{0}d ang nakalipas
+~{0}w ago|{0}w ang nakalipas
+~{0} days ago|{0} araw ang nakalipas
+~{0} weeks ago|{0} linggo ang nakalipas
+~{0} min ago|{0} min ang nakalipas
+~{0} hr ago|{0} oras ang nakalipas
+~a week ago|isang linggo ang nakalipas
+~a while ago|matagal na
+~yesterday|kahapon
+~today|ngayon
+~{0} minutes ago|{0} minuto ang nakalipas
+~{0} hours ago|{0} oras ang nakalipas
+~{0} hour ago|{0} oras ang nakalipas
+~{0} minute ago|{0} minuto ang nakalipas
+~{0} day ago|{0} araw ang nakalipas
+~Rally horn sent to {0} hunter{1}|Naipadala ang tambuli sa {0} hunter
+~{0} cancelled the invite.|Kinansela ni {0} ang imbitasyon.
+~Say a little more — at least 8 characters.|Magsulat pa ng kaunti — hindi bababa sa 8 character.
+~+{0} STRENGTH +{1} DEFENSE|+{0} LAKAS +{1} DEPENSA
+~+{0} STRENGTH +{1} SPEED|+{0} LAKAS +{1} BILIS
+~+{0} DEFENSE +{1} SPEED|+{0} DEPENSA +{1} BILIS
+~+{0} STRENGTH +{1} DEFENSE +{2} SPEED|+{0} LAKAS +{1} DEPENSA +{2} BILIS
+~FALTERS|NANGHIHINA
+~BREAKS|NABABASAG
+~{0}-Day Streak|{0}-Day Streak
+~{0} Day Streak|{0} Day Streak
+~{0} day streak|{0} day streak
+~{0}-day streak|{0}-day streak
+~TRANSLATE|ISALIN
+~TRANSLATING…|ISINASALIN…
+~SHOW ORIGINAL|IPAKITA ANG ORIHINAL
+~⇄ Translate|⇄ Isalin
+~This post is already in your language.|Nasa wika mo na ang post na ito.
+~Could not translate. Check that Apple’s Translate app is installed.|Hindi maisalin. Tingnan kung naka-install ang Translate app ng Apple.
+~This post cannot be translated.|Hindi maisasalin ang post na ito.
+~Could not translate. Try again.|Hindi maisalin. Subukan ulit.
+~AUTO-TRANSLATE|AUTO-TRANSLATE
+~Auto-translate turned off.|Naka-off na ang auto-translate.
+~Daily Goal|Daily Goal
+~steps a day|hakbang kada araw
+~{0}% up|{0}% taas
+~{0}% down|{0}% baba
+~Goal {0}|Goal {0}
+~Set a goal|Magtakda ng goal
+~{0} from tomorrow|{0} mula bukas
+~You usually walk {0} steps|Karaniwang {0} hakbang ang nalalakad mo
+~Your new goal starts tomorrow|Magsisimula bukas ang bago mong goal
+~Set goal|Itakda ang goal
+~Remove goal|Alisin ang goal
+~Lower|Babaan
+~Higher|Taasan
+~SEEN BY {0}|NAKITA NG {0}
+~Set your own daily goal.|Itakda ang sarili mong daily goal.
+~Your daily goal|Ang daily goal mo
+~Pick your number of steps in Today’s Briefing or the Ledger. It stands on your Steps line as a flag, and reaching it pays 10 XP on top of the day's 100.|Piliin ang bilang ng hakbang mo sa Briefing ngayon o sa Ledger. Nakatayo ito na parang bandila sa linya ng Hakbang mo, at may 10 XP kapag naabot, dagdag sa 100 ng araw.
+~Your steps, day by day|Ang mga hakbang mo, araw-araw
+~The Ledger draws your steps for every week, and Today’s Briefing shows this one. The days you reached your goal are gold.|Iginuguhit ng Ledger ang mga hakbang mo sa bawat linggo, at ang Briefing ngayon ang sa linggong ito. Ginto ang mga araw na naabot mo ang goal.
+~Your step goal for {0}|Ang goal mo sa hakbang para sa {0}
+~Active calories|Active calories
+~No steps yet this week.|Wala pang hakbang ngayong linggo.
+~Connect Apple Health to see your steps.|Ikonekta ang Apple Health para makita ang mga hakbang mo.
+~Rank|Rank
+~Share card|I-share ang card
+~Needs this drop|Kailangan ang drop na ito
+~A new look|Bagong itsura
+~Status, Hunts, Co-op, Team Battles and Your Hunts are redrawn in carved metal and stone. Your rank stays at the top, and the tabs are now at the bottom.|Bagong guhit sa inukit na bakal at bato ang Status, Hunts, Co-op, Team Battles at Mga Hunt Mo. Nasa itaas pa rin ang rank mo, at nasa ibaba na ang mga tab.
+~1 hunt|1 hunt
+~Step done. Claim +{0} souls|Tapos ang hakbang. Kunin ang +{0} souls
+~{0} hunts live|{0} hunt ang tumatakbo
+~1 hunt live|1 hunt ang tumatakbo
+~Everything else always counts.|Laging bilang ang lahat ng iba.
+~the day was full|puno na ang araw
+~already paid today|nabayaran na ngayon
+~{0} steps today. {1} is yours.|{0} hakbang ngayon. Sa iyo na ang {1}.
+~{0} steps today. One tap takes both.|{0} hakbang ngayon. Isang tap, kuha ang dalawa.
+~{0} steps today. One tap takes all {1}.|{0} hakbang ngayon. Isang tap, kuha lahat ng {1}.
+~{0} flights today. {1} is yours.|{0} hagdan ngayon. Sa iyo na ang {1}.
+~{0} flights today. One tap takes both.|{0} hagdan ngayon. Isang tap, kuha ang dalawa.
+~{0} flights today. One tap takes all {1}.|{0} hagdan ngayon. Isang tap, kuha lahat ng {1}.
+~{0} workout minutes today. {1} is yours.|{0} minuto ng workout ngayon. Sa iyo na ang {1}.
+~{0} workout minutes today. One tap takes both.|{0} minuto ng workout ngayon. Isang tap, kuha ang dalawa.
+~{0} workout minutes today. One tap takes all {1}.|{0} minuto ng workout ngayon. Isang tap, kuha lahat ng {1}.
+~{0} h {1} m last night. {2} is yours.|{0} h {1} m kagabi. Sa iyo na ang {2}.
+~{0} h {1} m last night. One tap takes both.|{0} h {1} m kagabi. Isang tap, kuha ang dalawa.
+~{0} h {1} m last night. One tap takes all {2}.|{0} h {1} m kagabi. Isang tap, kuha lahat ng {2}.
+~{0} h last night. {1} is yours.|{0} h kagabi. Sa iyo na ang {1}.
+~{0} h last night. One tap takes both.|{0} h kagabi. Isang tap, kuha ang dalawa.
+~{0} h last night. One tap takes all {1}.|{0} h kagabi. Isang tap, kuha lahat ng {1}.
+~Odds|Tsansa
+~Tactician-class|Tactician-class
+~Strategist-class|Strategist-class
+~Final boss|Final boss
+~The climb resumes tomorrow|Itutuloy bukas ang pag-akyat
+~Test build|Test build
+~Fight any boss|Labanan ang kahit anong boss
+~Lives|Mga buhay
+~Total gear bonus|Kabuuang bonus ng gear
+~Adjust in Armory ›|Ayusin sa Armory ›
+~{0} of {1} marching · +{2}%|{0} sa {1} nagmamartsa · +{2}%
+~Marching|Nagmamartsa
+~At rest|Nagpapahinga
+~Shadow Army roster ›|Listahan ng Shadow Army ›
+~Tough|Matibay
+~Boss|Boss
+~1% · this week|1% · ngayong linggo
+~{0} min left|{0} min na lang
+~No relics|Walang relic
+~Max rank reached|Naabot na ang max rank
+~Last 7 days|Nakaraang 7 araw
+~A day|Kada araw
+~Kill earns|Kita sa kill
+~Engage cost|Bayad sa laban
+~View transactions|Tingnan ang mga transaksiyon
+~Account|Account
+~Sound|Tunog
+~Help & About|Tulong at Tungkol
+~Legal|Legal
+~1-day streak|1-day streak
+~Power|Power
+~8K Challenge|8K Challenge
+~Starts tomorrow|Magsisimula bukas
+~Starts in {0} days|Magsisimula sa loob ng {0} araw
+~From January 1, walk 8,000 steps every day. How long can you go?|Mula Enero 1, maglakad ng 8,000 hakbang araw-araw. Hanggang saan ang kaya mo?
+~1 day in a row|1 araw na sunod-sunod
+~{0} days in a row|{0} araw na sunod-sunod
+~Still alive|Buhay pa
+~Walk 8,000 steps today to start|Maglakad ng 8,000 hakbang ngayon para magsimula
+~{0} / 8,000|{0} / 8,000
+~Done today|Tapos na ngayon
+~{0} to go|{0} na lang
+~Name|Pangalan
+~No streaks yet|Wala pang streak
+~On the way|Papunta na
+~{0} to the 100K Club|{0} pa sa 100K Club
+~Streak ended|Natapos ang streak
+~From January 1, walk 8,000 steps every day and climb a new board. Miss a day and your row gets a skull until you beat your old streak.|Mula Enero 1, maglakad ng 8,000 hakbang araw-araw at umakyat sa bagong board. Kapag may pumalyang araw, magkakabungo ang hanay mo hanggang malampasan mo ang dati mong streak.
+~TAP TO REVEAL|I-TAP PARA IHAYAG
+~Boots of the Sixty-Day March|Boots of the Sixty-Day March
+~of the Sixty-Day March|of the Sixty-Day March
+~Sixty days on the road. Not one missed.|Animnapung araw sa daan. Walang pumalya kahit isa.
+~Walk 8,000 steps a day, 60 days in a row|Maglakad ng 8,000 hakbang kada araw, 60 araw na sunod-sunod
+~Walk 8,000 steps a day, 60 days in a row. Can’t be bought or sold.|Maglakad ng 8,000 hakbang kada araw, 60 araw na sunod-sunod. Hindi nabibili o naibebenta.
+~60 days of 8,000 steps|60 araw ng 8,000 hakbang
+~8,000 steps a day, 60 days in a row|8,000 hakbang kada araw, 60 araw na sunod-sunod
+~8,000 STEPS A DAY|8,000 HAKBANG KADA ARAW
+~60 DAYS IN A ROW|60 ARAW NA SUNOD-SUNOD
+~8K CHALLENGE|8K CHALLENGE
+~The march is yours.|Sa iyo ang martsa.
+~Yours to keep, even when the streak ends.|Sa iyo na ito, kahit matapos ang streak.
+~{0} / {1} days|{0} / {1} araw
+~Walk 8,000 steps a day for 60 days in a row and earn a Mega-Rare pair of boots. Nobody can buy them.|Maglakad ng 8,000 hakbang kada araw sa loob ng 60 araw na sunod-sunod at makakuha ng Mega-Rare na boots. Walang makabibili nito.
+~Start a new streak|Magsimula ng bagong streak
+~Best: 1 day|Pinakamahaba: 1 araw
+~Best: {0} days|Pinakamahaba: {0} araw
+~Today is saved|Naka-save na ang araw na ito
+~Miss one day and your streak ends. From 7 days up it stays on the board, crossed out.|Isang araw lang na pumalya at tapos na ang streak mo. Mula 7 araw pataas, mananatili ito sa board, may guhit.
+~From January 1, reach 8,000 steps every day and open the app before midnight to save it. Miss one day and the streak ends, but its row stays on the board, crossed out.|Mula Enero 1, abutin ang 8,000 hakbang araw-araw at buksan ang app bago maghatinggabi para ma-save. Isang araw lang na pumalya at tapos na ang streak, pero mananatili ang hanay nito sa board, may guhit.
+~8K Challenge rules|Mga tuntunin ng 8K Challenge
+~Walk 8,000 steps every day, starting January 1, 2027.|Maglakad ng 8,000 hakbang araw-araw, simula Enero 1, 2027.
+~Reach 8,000 and open Awakened before midnight, or the day is lost.|Umabot sa 8,000 at buksan ang Awakened bago maghatinggabi, kung hindi, wala na ang araw.
+~Miss one day and the streak ends. No exceptions.|Isang araw lang na pumalya at tapos na ang streak. Walang eksepsiyon.
+~Ended streaks of 7 days or more stay on the board, crossed out.|Mananatili sa board, may guhit, ang mga natapos na streak na 7 araw o higit pa.
+~Start again any time. Each streak gets its own row.|Magsimula ulit kahit kailan. May sariling hanay ang bawat streak.
+~Most days ranks first. Ties go to more steps.|Una ang may pinakamaraming araw. Kapag tabla, ang mas maraming hakbang.
+~Steps typed into Apple Health don’t count.|Hindi bilang ang mga hakbang na inilagay nang mano-mano sa Apple Health.
+~60 days in one streak earns the Boots of the Sixty-Day March.|Makukuha sa 60 araw sa isang streak ang Boots of the Sixty-Day March.
+~Late start? Open the app by January 10 and your days since January 1 count.|Nahuli ng simula? Buksan ang app hanggang Enero 10 at bilang ang mga araw mo mula Enero 1.
+~Your {0}-day streak|Ang {0}-day streak mo
+~Reach 8,000 steps and open Awakened before midnight.|Umabot sa 8,000 hakbang at buksan ang Awakened bago maghatinggabi.
+~Board|Board
+~{0} · {1} hunters|{0} · {1} hunter
+~{0} · {1} hunter|{0} · {1} hunter
+~Replace {0}|Palitan ang {0}
+~Mega-rare drop|Mega-rare drop
+~⚔ Special attack unlocked:|⚔ Nabuksan ang special attack:
+~Slot empty|Walang laman ang slot
+~+{0} Strength +{1} Defense +{2} Speed|+{0} Lakas +{1} Depensa +{2} Bilis
+~+{0} Strength +{1} Defense|+{0} Lakas +{1} Depensa
+~+{0} Strength +{1} Speed|+{0} Lakas +{1} Bilis
+~+{0} Defense +{1} Speed|+{0} Depensa +{1} Bilis
+~Earned {0}|Nakuha {0}
+~{0} new|{0} bago
+~1 new|1 bago
+~· seen by {0}|· nakita ng {0}
+~{0} replies · seen by {1}|{0} reply · nakita ng {1}
+~{0} reply · seen by {1}|{0} reply · nakita ng {1}
+~Replying takes {0} rank · you are {1}|{0} rank ang kailangan para mag-reply · {1} ka
+~Beat Ascent floor {0}|Talunin ang floor {0} ng Ascent
+~Beat Co-op Gate {0}|Talunin ang Co-op Gate {0}
+~every weekly boss|bawat weekly boss
+~Preview a Mega-Rare drop|I-preview ang isang Mega-Rare drop
+~All six mythics, one after another · nothing is saved|Lahat ng anim na mythic, sunod-sunod · walang mase-save
+~Drops from {0} in Co-op Gate {1} and from {2}|Drop mula kay {0} sa Co-op Gate {1} at mula kay {2}
+~one day streak|day streak
+~Swap {0}|Palitan ang {0}
+~Select {0}|Pumili ng {0}
+~Back to training|Bumalik sa training
+~Any {0}|Kahit anong {0}
+~All {0}|Lahat ng {0}
+~Mega|Mega
+~Reach S+|Umabot sa S+
+~Reach S|Umabot sa S
+~Reach A|Umabot sa A
+~Reach C|Umabot sa C
+~100K Step Club, or Founder|100K Step Club, o Founder
+~1 shadow|1 shadow
+~Avg steps a day|Average na hakbang kada araw
+~100K club|100K club
+~100K club ×{0}|100K club ×{0}
+~200K week|200K week
+~300K week|300K week
+~20K day|20K day
+~{0} anomalies|{0} anomalies
+~{0} mythics|{0} mythics
+~Weekly #1 ×{0}|Lingguhang #1 ×{0}
+~Weekly #1|Lingguhang #1
+~{0} in a day|{0} sa isang araw
+~{0} shadows|{0} shadows
+~Resting|Nagpapahinga
+~Kneeling|Nakaluhod
+~No shadows yet|Wala pang shadow
+~{0} of {1} slots marching|{0} sa {1} slot ang nagmamartsa
+~{0} of {1} slot marching|{0} sa {1} slot ang nagmamartsa
+~{0} slots at your rank|{0} slot sa rank mo
+~{0} slot at your rank|{0} slot sa rank mo
+~The army kneels, unfed {0} days|Nakaluhod ang army, {0} araw nang gutom
+~wants to join your guild|ay gustong sumali sa guild mo
+~Rejoin the fight|Bumalik sa laban
+~Lobby|Lobby
+~Best gate, fewest rounds|Pinakamataas na gate, pinakakaunting round
+~· Best gate, fewest rounds|· Pinakamataas na gate, pinakakaunting round
+~Kill {0}|Patayin si {0}
+~every kill|bawat kill
+~{0} every kill|{0} bawat kill
+~Round {0}|Round {0}
+~Gate {0} · Round {1}|Gate {0} · Round {1}
+~Fight Floor {0}|Labanan ang Floor {0}
+~New class: {0}|Bagong class: {0}
+~Two marks to {0}|Dalawang marka pa sa {0}
+~One mark to {0}|Isang marka pa sa {0}
+~total XP|kabuuang XP
+~days active|araw na aktibo
+~day active|araw na aktibo
+~souls, a gift from the First Awakened|souls, regalo ng First Awakened
+~Hunter Report|Hunter Report
+~{0} lives left today|{0} buhay na lang ngayon
+~{0} life left today|{0} buhay na lang ngayon
+~{0} left today|{0} na lang ngayon
+~Pair|Pares
+~Bond|Bond
+~Surge|Surge
+~Seen|Nakita
+~Sent|Naipadala
+~Packing|Nag-iimpake
+~Gate|Gate
+~Both|Pareho
+~Full|Puno
+~Supplies|Supplies
+~Champion|Kampeon
+~Turn your steps into an RPG|Gawing RPG ang mga hakbang mo
+~Floor {0} · Cleared|Floor {0} · Na-clear
+~Floor {0} · Won|Floor {0} · Panalo
+~Gate {0} · Cleared|Gate {0} · Na-clear
+~Exit|Lumabas
+~Rec. {0}|Rek. {0}
+~New|Bago
+~The game is redrawn in carved metal and stone. Your rank stays at the top, and the tabs are now at the bottom.|Bagong guhit ang laro sa inukit na bakal at bato. Nasa itaas pa rin ang rank mo, at nasa ibaba na ang mga tab.
+~E-Rank|E-Rank
+~D-Rank|D-Rank
+~C-Rank|C-Rank
+~B-Rank|B-Rank
+~A-Rank|A-Rank
+~S-Rank|S-Rank
+~S+-Rank|S+-Rank
+~The climb is not granted. It is recorded.|Hindi ibinibigay ang pag-akyat. Itinatala ito.
+~A rank is not given. It is witnessed.|Hindi ibinibigay ang rank. Sinasaksihan ito.
+~What you repeated, you became.|Kung ano ang inulit mo, iyon ang naging ikaw.
+~The hunt became record.|Naging tala ang hunt.
+~The threshold remains. So do you.|Nananatili ang hangganan. Ikaw rin.
+~You have been acknowledged.|Kinilala ka na.
+~Eligible with: all {0} partners|Puwede kasama ang: lahat ng {0} partner
+~{0}% from {1} or {2}|{0}% mula kay {1} o {2}
+~Erebus|Erebus
+~Reach {0} rank|Umabot sa {0} rank
+~REWARDS|MGA REWARD
+~You used {0}!|Ginamit mo ang {0}!
+~Top|Top
+~Idea|Ideya
+~Bug|Bug
+~Bugs|Mga bug
+~Bond: {0} bosses|Bond: {0} boss
+~Bond: {0} boss|Bond: {0} boss
+~weapon|sandata
+~cape|cape
+~helm|helm
+~ring|ring
+~amulet|amulet
+~preview|preview
+~Falters|Nanghihina
+~Breaks|Nababasag

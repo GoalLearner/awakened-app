@@ -102,7 +102,7 @@ describe('POST /v1/users/me/app-open (W834)', () => {
     const ios = '../../../ios/App/';
     const proj = readFileSync(new URL(ios + 'App.xcodeproj/project.pbxproj', import.meta.url), 'utf8');
     for (const lang of langs) {
-      const l = lang === 'pt' ? 'pt-BR' : lang;   // Apple's name for Brazilian Portuguese
+      const l = lang === 'pt' ? 'pt-BR' : lang === 'tl' ? 'fil' : lang;   // Apple's names for Brazilian Portuguese and Filipino
       const words = readFileSync(new URL(`${ios}App/${l}.lproj/InfoPlist.strings`, import.meta.url), 'utf8');
       expect(words).toContain('CFBundleDisplayName = "Awakened";');
       // W1617 — the Apple Health pop-up speaks it too (English lives in Info.plist)

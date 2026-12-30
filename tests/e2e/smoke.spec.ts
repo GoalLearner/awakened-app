@@ -2278,7 +2278,7 @@ test.describe('W · Sign-in gate (W930)', () => {
     });
     // Three controls on the whole screen: the mark, Apple's button, and the language with its list (W1589). (The music
     // note in the list is the engine's own, shown once the mark is struck: W1661.)
-    expect(r.buttons).toEqual(['Music', 'Tap the mark', 'Sign in with Apple', 'Language: English', 'English', 'Español', 'Français', 'Deutsch', '日本語', '한국어', 'Português']);
+    expect(r.buttons).toEqual(['Music', 'Tap the mark', 'Sign in with Apple', 'Language: English', 'English', 'Español', 'Français', 'Deutsch', '日本語', '한국어', 'Português', 'Filipino']);
     expect(r.screens).toEqual(['gate']);
     expect(r.text).not.toMatch(/try it first|guest|not now|maybe later/i);
 

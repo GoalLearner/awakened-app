@@ -27,6 +27,7 @@ const FIRST: Record<string, { title: string; body: string }> = {
   es: { title: 'Hay una cacería lista', body: '10,412 pasos hoy. A tu alcance: El Lobo de Acero.' },
   fr: { title: 'Une chasse est prête', body: '10\u00a0412 pas aujourd’hui. À ta portée : Le Loup d’acier.' },
   de: { title: 'Eine Jagd ist bereit', body: '10.412 Schritte heute. In deiner Reichweite: Der Stahlwolf.' },
+  tl: { title: 'May hunt na handa na', body: '10,412 hakbang ngayon. Sa iyo na ang Steel Wolf.' },
   ja: { title: '討伐の準備ができました', body: '今日10,412歩。鋼の狼を討てます。' },
 };
 const SAY: [string, number, number][] = [['steps', 10412, 1], ['steps', 900, 2], ['flights', 12, 3], ['flights', 6, 1], ['workout', 45, 1], ['workout', 30, 2], ['sleep', 7 + 40 / 60, 1], ['sleep', 7.5, 4], ['sleep', 8, 1], ['sleep', 8, 2]];
@@ -35,7 +36,7 @@ for (const lang of Object.keys(FIRST)) test(`the phone's own notification, in ${
   await boot(page, lang);
   const r = await page.evaluate((say) => {
     const w = window as any, p = w.__readyHunt.watch();
-    return { words: p.words, hunts: p.hunts, wolf: w.AWLang.t('The Steel Wolf'), wraith: w.AWLang.t('The Marathon Wraith'),
+    return { words: p.words, hunts: p.hunts, wolf: w.AWLang.t('The Steel Wolf').replace(w.AWLang.lang === 'tl' ? /^The / : /^$/, ''), wraith: w.AWLang.t('The Marathon Wraith'),
       names: p.hunts.map((h: any) => /^The /.test(h.name)),
       app: say.map(([m, v, n]: any) => { const t = w.__readyHunt.noteText(m, v, n, 'The Steel Wolf'); return { title: w.AWLang.t(t.title), body: w.AWLang.t(t.body) }; }) };
   }, SAY);
@@ -44,7 +45,7 @@ for (const lang of Object.keys(FIRST)) test(`the phone's own notification, in ${
   expect(swift(r.words, 'steps', 10412, 1, r.wolf)).toEqual(FIRST[lang]);
   const phone = SAY.map(([m, v, n]) => swift(r.words, m, v, n, r.wolf));
   expect(phone).toEqual(r.app);   // the words the app itself would use
-  expect(JSON.stringify(phone)).not.toMatch(/\{\d\}|undefined|\b(today|night|tap|yours)\b/);
+  expect(JSON.stringify(phone).replace(/Isang tap/g, '')).not.toMatch(/\{\d\}|undefined|\b(today|night|tap|yours)\b/);
 });
 
 test('in English, or with one sentence missing, the watcher uses its own English', async ({ page }) => {

@@ -1,0 +1,800 @@
+0|Hunter
+1|Sa iOS app lang puwedeng gamitin ang Sign in with Apple.
+2|Hindi nakapag-sign in. Pakisubukan ulit.
+3|Sign in with Apple
+4|Madali
+5|Katamtaman
+6|Mahirap
+7|Legendary
+8|Bago ka sa Awakened? Ilagay ang code na {0} sa Community at pareho tayong makakakuha ng 500 souls.
+9|Mukhang mali ang code na iyan.
+10|Sinagot ang tawag
+11|Pumasok ka sa Gate ni {0} — +{1} souls. Naghihintay ng sagot ang guild request mo.
+12|+{0} souls — sinagot mo ang tawag.
+13|Para lang sa mga bagong hunter sa Gate ang invite rewards.
+14|Papasok ka ba sa Gate ng hunter na ito? Padadalhan mo sila ng guild request at makukuha mo ang welcome souls mo.
+15|May sumagot sa tawag mo
+16|Pumasok si {0} sa Gate mo. +{1} souls.
+17|Isang hunter
+18|STRENGTH
+19|DEFENSE
+20|SPEED
+21|Gawing RPG ang mga hakbang at tulog mo.
+22|The Insomniac
+23|Nilalang na isinilang sa mga gabing walang tulog.
+24|Nilalang na isinilang sa mga gabing walang tulog. Kinakain nito ang mga oras na dapat sana ay itinulog mo.
+25|Matulog nang 6.5+ oras sa isang gabi
+26|Matulog nang hindi bababa sa 6.5 oras sa isang gabi. Kahit anong gabi mo ito maabot, talo ang boss sa hunt na iyon.
+27|The Steel Wolf
+28|Lobong pinanday ng milya-milyang lakad.
+29|Naglalakad ito sa hangganan ng bawat layong nalakad mo na. Gumalaw nang sapat at makakasabay mo ito. Huminto at maiiwan ka.
+30|The Twin Maw
+31|The Unresting March
+32|The Coursing Dread
+33|The Hollow Monarch
+34|The Gaunt Wardens
+35|The Sundered Choir
+36|The Cloven Titan
+37|The Threefold Court
+38|The Crossroads Hound
+39|The Triune Sentinel
+40|The Trinity Colossus
+41|The Myrmidon King
+42|The Yoked Wanderers
+43|The Chained Ascendants
+44|The Bound Kings
+45|The Halved Seraph
+46|The Grinning God
+47|The Sleigh Wraith
+48|Tumutunog ang mga kampana nito sa mga daang wala nang naglalakad.
+49|Sakay ng sirang paragos sa gitna ng bagyo, iniipon nito ang mga daang tinigilan nang lakarin ng mga tao. Maglakad ng limang libong hakbang ngayon at tatahimik ang mga kampana.
+50|Maglakad ng 5,000+ hakbang ngayon
+51|Maglakad ng hindi bababa sa 5,000 hakbang ngayon (Apple Health). Kusa itong matatalo: walang hunt na sisimulan.
+52|Naiwan sa bagyo ang daan.
+53|The Chimney Warden
+54|Binabantayan nito ang bawat hagdang paakyat at palabas.
+55|Nakapulupot ito sa pinakamataas na tsimenea sa bayan at pinananatiling madilim ang mga hagdan. Umakyat ng apat na hagdan ngayon at mamamatay ang parol nito.
+56|Umakyat ng 4+ hagdan ngayon
+57|Umakyat ng hindi bababa sa 4 na hagdan ngayon (Apple Health). Kusa itong matatalo: walang hunt na sisimulan.
+58|Nanatiling madilim ang mga hagdan.
+59|The Carouser
+60|Mahaba ang mesa niya, at bihirang umalis ang mga bisita.
+61|Naghahari siya sa ibaba ng bawat hagdanan, nagbubuhos ng dahilan para piliin mo ang madaling daan. Lampasan mo siya paakyat — apat na hagdan, kahit anong araw — at mawawalan ng laman ang mesa.
+62|Umakyat ng 4+ verified na hagdan ngayon
+63|Nanalo ang mesa. Hindi naakyat ang hagdan.
+64|The Iron Warden
+65|Natatandaan ng bakal ang nalilimutan ng laman.
+66|Nakatayo siya sa bungad ng pandayan, at bakal na binuhat ang bayad sa pagdaan. Laktawan mo ang trabaho at magsasara ang gate. Paghirapan mo at magbubukas ang daan — para sa araw na ito.
+67|Verified workout (10+ min) ngayon
+68|Tapusin ang hindi bababa sa 10 minutong workout na verified ng Apple Health ngayon. Kahit anong pasok na workout ay bilang para matalo ang boss sa araw na iyon.
+69|The Glass Strider
+70|Sa bawat hakbang nito, humihingi ito ng isa pa sa iyo.
+71|Mahabang binting nilalang na gawa sa maputlang salamin, naglalakad sa daang nasa unahan mo. Sabayan mo ang bilis nito ngayon at padadaanin ka. Kapag kinulang ka, iiwan ka nito.
+72|Umabot ng hindi bababa sa 3,000 hakbang ngayon (verified ng Apple Health). Kahit anong araw mo ito maabot, talo ang boss sa araw na iyon.
+73|The Dream Tyrant
+74|Hawak niya ang mga oras na ibinibigay mo. Bawasan mo ang bigay at hihina ang hawak niya.
+75|Isang nakokoronahang anyo na kumukuha ng bawat gabing isinusuko mo. Ang kapalit ng pag-atras niya ay ang malalim na pahingang utang mo sa sarili — hindi bababa sa pitong oras at labinlimang minuto.
+76|Matulog nang hindi bababa sa 7 oras at 15 minuto sa isang gabi (verified ng Apple Health). Kahit anong gabi mo ito malampasan, talo ang boss sa gabing iyon.
+77|The Marathon Wraith
+78|Multong sumusunod sa bawat daang hindi mo natapos.
+79|Multong sumusunod sa bawat daang hindi mo natapos. Naglalaho lang ito kapag mas tumagal ang mga hakbang mo kaysa sa anino nito.
+80|Naglaho ang daan bago mo nakuha ang layo.
+81|The Ashen Courier
+82|May dala itong liham na hindi kailanman maihahatid.
+83|Isang mensaherong naging abo sa daang walang dulo, dala pa rin ang liham na wala nang babasa. Kahit minsan ay hindi ito huminto sa paglalakad. Maglakad nang mas malayo kaysa rito sa isang araw at sa wakas ay maibababa na ang liham.
+84|Nagpatuloy sa paglalakad ang mensahero. Nakasara pa rin ang liham.
+85|The Pale Outrider
+86|Nauuna ito sa bawat daan at naghihintay kung saan ka titigil.
+87|Isang mangangabayong walang mukha, sakay ng kabayong walang hininga. Nauuna ito sa bawat manlalakbay at naghihintay sa lugar kung saan sila sumuko, nagbibilang. Lampasan mo ito kahit isang araw at wala na itong mapaghihintayan.
+88|Naghintay ito sa lugar kung saan ka tumigil.
+89|The Horizon Eater
+90|Naglalakad ito hanggang sa dulo ng mundo at nilulunok ito.
+91|Isang napakalaking bagay na naglalakad patungo sa abot-tanaw at kinakain ito, milya kada milya, para wala nang ibang makarating. Ang hunter lang na mas malayo ang lakad sa isang araw kaysa sa kaya nitong lunukin ang makababawi sa abot-tanaw.
+92|Naubos ang abot-tanaw bago ka nakarating.
+93|The Furnace Knight
+94|Kabalyerong nakakulong sa loob ng buhay na pandayan.
+95|Kabalyerong nakakulong sa loob ng buhay na pandayan. Sumusuko lang ito sa mga bumubuhat sa ilalim ng apoy at tumatapos sa pagsubok.
+96|Verified strength workout AT 150+ active kcal bago matapos ang hunt
+97|Tapusin ang isang verified na Strength Training workout at magsunog ng hindi bababa sa 150 Active Energy kcal sa loob ng 24 oras na hunt. Kailangang magawa ang dalawa.
+98|Lumamig ang pandayan bago natapos ang pagsubok.
+99|The Sweat Imp
+100|Tumatakas ito sa sandaling pagpawisan ka.
+101|Maliit at pilyong nilalang na nabubuhay sa mga calorie na hindi mo nasunog. Hindi nito kaya ang init: magpapawis ka at magkakalat ito na parang mga tilamsik ng apoy.
+102|Nagtagal ang imp hanggang matapos ang araw, busog sa apoy na hindi nasunog.
+103|The Ember Glutton
+104|Tumataba ito sa bawat calorie na hindi mo nasusunog.
+105|Isang kubang halimaw na nilulunok ang apoy na hindi mo ginagamit. Bawat oras na walang ginagawa ay pagkain nito. Magsunog nang sapat sa isang araw at lalamig ang tiyan nito.
+106|Buong araw kumain ang glutton at hindi kailanman nagutom.
+107|The Burn Warden
+108|Binabantayan nito ang guhit sa pagitan ng pahinga at pagod.
+109|Bantay na bakal na pugon ang puso. Hindi nito pinadadaan ang walang tunay na pagod, at tumatabi lang ito sa mga tumatapos sa buong pagsubok.
+110|Hindi bumigay ang bantay. Kinulang ang nasunog mo.
+111|The Furnace Hydra
+112|Bawat calorie na masunog mo ay isang ulong natatanggal.
+113|Ahas na gawa sa mga tubong bakal at bunganga ng pugon, nakapulupot sa nasusunog na pandayan. Ibinubuga ng bawat ulo ang apoy na hindi mo pa nagagamit. Magsunog nang husto sa isang araw at mamamatay ang apoy ng bawat ulo.
+114|Tumubo ulit ang mga ulo ng hydra bago natapos ang araw.
+115|The Inferno Devourer
+116|Kumakain ito ng apoy. Kailangan mong mag-init nang higit pa.
+117|Gutom na demonyong lumulunok ng buong apoy. Walang ordinaryong nakabubusog dito. Isang araw lang ng totoong apoy na ikaw ang nagsunog ang sobrang init para kainin nito.
+118|Nilunok ng devourer ang araw at gutom pa rin.
+119|The Calorie Colossus
+120|Bundok na gawa sa lahat ng pagkaing kinain na.
+121|Titan ng tunaw na bato na may araw na nagliliyab sa dibdib, binuo mula sa bawat calorie na hindi nagamit ng mundo. Hindi ito natatalo ng magandang araw. Natatalo ito ng napakagandang araw.
+122|Nakatayo pa rin ang colossus. Malayo pa ang 1,200 ngayon.
+123|The Ascendant Colossus
+124|Higanteng nakakadena sa itaas ng hagdanan sa pagitan ng lupa at langit.
+125|Higanteng nakakadena sa itaas ng hagdanan sa pagitan ng lupa at langit. Humihina lang ito kapag umaakyat ka.
+126|Nagsara ang tore bago mo narating ang tuktok.
+127|The Gray Pilgrim
+128|Tinatawid nito ang mundo sa pitong araw. Umakyat para salubungin ito bago lumampas.
+129|Paminsan-minsan, may kulay-abong anyong tumatawid sa abot-tanaw, at tumatahimik ang lahat ng nadaraanan nito. Hindi ito matatakbuhan at hindi mamadaliin — sinasalubong lang ito, hagdan kada hagdan, sa buong pagtawid nito. Ang mga umaakyat nang sapat bago ang ikapitong araw ay nakakukuha ng dala ng Pilgrim: hindi ito umaalis nang walang iniiwan, at hindi nito ginagantimpalaan ang tamad.
+130|Umakyat ng hindi bababa sa 42 verified na hagdan (Apple Health) sa pitong magkakasunod na araw. Pinagsasama-sama — bawat hagdan ay bilang. Kusa itong matatalo sa sandaling maabot mo iyon. Laging may drop ang Pilgrim: may relic sa bawat kill.
+131|Tumawid ang Pilgrim sa abot-tanaw, at kasama nitong nawala ang linggo.
+132|The Forge of Ten Thousand Days
+133|Pandayan ng mga diyos na bumubukas lang sa martilyong hindi tumitigil.
+134|Tapusin ang kabuuang 40 minutong verified workout sa dalawang magkasunod na araw, hatiin mo kung paano mo gusto. Bilang ang kahit anong workout sa Apple Health. Gawin lahat sa isang araw at matatalo ito sa araw na iyon.
+135|Tumahimik ang martilyo. Nagsara ang pandayan.
+136|The Vow Keeper
+137|Binabantayan niya ang mga oras na ipinangako mo sa sarili.
+138|Tahimik na anyong nakokoronahan ng mga kandilang hindi nasindihan. Tinitimbang niya ang mga gabing natulog ka laban sa mga gabing hindi. Sumusuko lang siya kapag pumabor na sa iyo ang bilang.
+139|Matulog nang hindi bababa sa 7 oras at 15 minuto, verified, sa dalawang magkasunod na gabi. Kusa itong matatalo sa umagang pumasok ang ikalawang gabi.
+140|Hindi natupad ang panata. Tumalikod ang bantay.
+141|The Patient Flame
+142|Tahimik na apoy na naghihintay ng disiplinang sinusukat sa hakbang.
+143|Hindi ito maingay magliyab. Hindi ito humahabol. Naghihintay ito at tinitimbang ang nalalakad mo sa loob ng dalawang araw. Abutin ang layo nito, paano mo man hatiin, at iinitin nito ang kamay mo.
+144|Mas matagal naghintay ang apoy kaysa sa kinaya mo.
+145|FOCUS
+146|The Tideless Marcher
+147|Hindi pa siya humihinto sa paglalakad mula noong bata pa ang mundo.
+148|Anyong walang tigil ang galaw, nakatali sa mismong daan. Hindi siya napapagod at hindi bumabagal — para sabayan siya, kailangan mong lakarin ang patag at paakyat sa loob ng dalawang araw. Mahuli ka man ng isang araw, kaya mo pa siyang habulin sa susunod.
+149|Abutin ang PAREHONG 14,000 verified na hakbang at 8 hagdan sa kabuuan ng dalawang magkasunod na araw, hatiin mo kung paano mo gusto. Gawin ang dalawa sa isang araw at matatalo ito sa araw na iyon.
+150|Nahuli ka. Nagpatuloy ang martsa nang wala ka.
+151|The Sleepless Ascent
+152|Hinihingi nitong ibuhos mo ang lakas sa araw at bawiin ito sa gabi.
+153|Walang katapusang pag-akyat na sumusubok hindi lang sa pagod kundi sa pahinga — dahil walang nakararating sa tuktok nang ubos na. Mag-train sa dalawang araw at matulog nang mahimbing sa parehong gabi, at bubukas ang daan. Ito lang ang pagsubok na humihingi ng naitalang tulog.
+154|Dumilim ang hagdan. Pagod na walang pahinga, o pahinga na walang pagod — parehong hinihingi ng pag-akyat.
+155|The Unbroken Anvil
+156|Naigagalaw lang ito ng mga umaakyat para marating ito.
+157|Palihang nakalunok na ng sampung libong hampas at hindi kailanman nabiyak. Nasa tuktok ito ng mahabang akyatin, at sumasagot lang sa mga umaakyat nang totohanan — walong hagdan sa isang araw, walang kulang.
+158|Umakyat ng hindi bababa sa 8 verified na hagdan sa isang araw habang bukas ang hunt. Isang tapat na araw ng pag-akyat at susuko ang palihan.
+159|Kinulang ang pag-akyat. Nanatiling nakasara ang palihan.
+160|Erebus, the Shadow Sovereign
+161|Ang nakokoronahang dilim na naghihintay sa tuktok ng pag-akyat.
+162|Haring nababalot ng buhay na anino, nakaluklok sa itaas ng bawat mas mababang lagim sa dungeon. Hindi isa kundi dalawang galing ang sinusubok niya nang sabay — ang daan at ang akyat. Bayaran mo ang singil niyang lupa at hagdan sa loob ng tatlong araw, at ibibigay ng anino ang hindi ibibigay ng iba: ang kasuotan ng Sovereign mismo.
+163|Abutin ang PAREHONG 25,500 verified na hakbang at 12 hagdan sa kabuuan ng tatlong magkakasunod na araw, hatiin mo kung paano mo gusto. Gawin ang dalawa sa isang araw at matatalo ito sa araw na iyon. Ang tuktok ng dungeon, at ang tanging pinagkukunan ng Mythic blade na Nightfall.
+164|Kinulang ang isang araw, at kasama nito ang buong pag-akyat. Nasa anino pa rin ang korona.
+165|The Starved Sentinel
+166|Ilang siglo na itong nagbabantay, at gutom ito para sa mga hindi kaya.
+167|Binabantayan ng unang asawa ng Sovereign ang tanod na masyado siyang mapagmataas para gawin — gabi-gabi, daan-daan. Iginagalang nito ang mga nagpapahinga sa dilim, bawat gabi ng tanod. Matulog sa tatlong gabi nito at lakarin ang daan nito, at bubuksan nito ang mga kamay.
+168|Naputol ang tanod, at hindi ibinigay ng Sentinel ang kasuotan nito.
+169|The Worldspine
+170|Ang bundok na naglalakad. Tawirin ito sa tatlong araw, sa bilis na gusto mo.
+171|Ang ikalawang asawa ng Sovereign ay hindi nilalang kundi pasanin — sinlawak ng bundok na lupang inilatag nang dugtong-dugtong. Tawirin ito sa tatlong araw, sa bilis na gusto mo, at susuko ito.
+172|Maglakad ng kabuuang 25,500 verified na hakbang sa tatlong magkakasunod na araw, hatiin mo kung paano mo gusto. iPhone lang ang kailangan — walang relo o wearable. Gawin lahat sa isang araw at matatalo ito sa araw na iyon.
+173|May araw na tumahimik, at hinintay ng bundok na magsimula ka ulit.
+174|The Footsore Herald
+175|Isang mensahe ang dala nito sa buong linggo, at hindi ito humihinto para magpahinga.
+176|Mensaherong may sirang bota at liham na walang nakabasa. Hindi ito nakikipag-unahan. Lakad lang ito nang lakad, araw-araw, hanggang maubos ang Sabado. Sabayan mo ang daan nito bago iyon at sa iyo na ang liham.
+177|Naunang natapos ang linggo.
+178|The Milestone Hound
+179|Binibilang nito ang bawat palatandaang madaanan mo, buong linggo.
+180|Payat na asong tumatakbo sa mga bato sa tabing-daan mula Linggo hanggang Sabado. Walang iisang araw na makatatalo rito. Patuloy na lampasan ang mga palatandaan buong linggo at hihiga ito sa paanan mo.
+181|The Wayfarer Knight
+182|Kabalyerong walang kabayo, nanumpang tatawirin ang kaharian nang naglalakad linggo-linggo.
+183|Alikabok ng daan ang baluti nito at layo ang panata. Kasabay mo itong naglalakad mula Linggo at isa lang ang hiling: sabayan mo. Panatilihin ang bilis hanggang Sabado at isusuko nito ang espada.
+184|The Seven-League Stalker
+185|Isang liga ang bawat hakbang nito. May pitong araw ka para sumabay.
+186|Suot nito ang bota ng lumang kuwento at parang hindi nagmamadali, pero lagi itong nauuna. Walang biglang takbong makahahabol. Isang linggong tapat na lakad lang ang makagagawa.
+187|The Unending Road
+188|Hindi nilalang kundi ang daan mismo, bumabangon para subukin ang sinumang lumalakad dito.
+189|Nagsisimula ito sa pintuan mo sa Linggo at hindi natatapos hanggang Sabado ng gabi. Lakarin mo nang sapat na layo at sa wakas ay titigil sa paggalaw ang daan.
+190|The Sevenfold Colossus
+191|Higanteng gawa sa pitong araw ng layo. Gumigising ito tuwing Linggo.
+192|Pitong araw ang sumisikat at lumulubog sa mga balikat nito. Hindi ito matatalo sa isang araw o sa swerte, kundi sa pitong libong hakbang kada araw sa buong linggo. Dalhin mo ang linggo at luluhod ito.
+193|The Lullaby Wraith
+194|Inaawitan nito ang nayon hanggang makatulog, at hindi na pinakakawalan ang mga nakikinig.
+195|The Moonwell Keeper
+196|Binabantayan nito ang balong pinagpapahingahan ng buwan.
+197|Gabi-gabi, bumababa ang buwan sa lumang balon at pinipihit ng Keeper ang susi. Binubuksan lang nito ang balon sa mga nagpapahinga nang kasinlalim ng buwan, apat na gabi sa isang linggo.
+198|The Oracle of Deep Hours
+199|Binibilang nito ang mga oras ng tulog mo, at doon binabasa ang mga araw mo.
+200|Sa ibabaw ng dagat ng ulap sa gabi, pinaiikot ng Oracle ang orasan nito. Bawat oras ng totoong tulog ay butil na kaya nitong basahin. Magdala ng limang buong gabi sa isang linggo at sasabihin nito ang hindi kayang sabihin ng gising na mundo.
+201|The Seventh Night
+202|Titan na gumigising lang para sa mga nagpahinga sa bawat gabi ng linggo.
+203|Pitong buwan ang tumatawid sa mga balikat nito, isa sa bawat gabi. Tulog ito hanggang may hunter na buong nakatulog sa lahat ng pitong gabi. Saka nito ididilat ang mga mata, at luluhod.
+204|AGGRESSOR
+205|SUSTAINER
+206|CASTER
+207|Talo na ngayong linggo. Babangon ulit sa Linggo.
+208|TALO NA NGAYONG LINGGO
+209|Babangon ulit sa Linggo.
+210|Walang hunt na sisimulan. Matatalo ito kapag umabot ng {0} ang linggo mo.
+211|HINDI KAILANGAN NG HUNT
+212|Kusa itong matatalo kapag umabot ng {0} ang linggo mo.
+213|Talo na ngayong araw. Babangon ulit sa hatinggabi.
+214|TALO NA NGAYON
+215|Babangon ulit sa hatinggabi.
+216|Walang hunt na sisimulan. Matatalo ito kapag umabot ng {0} ang araw na ito.
+217|Kusa itong matatalo kapag umabot ng {0} ang araw na ito.
+218|Tapos na ang daily hunt. Magre-reset sa hatinggabi.
+219|PUWEDE NA BUKAS
+220|Nagre-reset ang daily hunts sa hatinggabi.
+221|The Yule Hunter
+222|Skin
+223|The Yule Huntress
+224|Silent Night
+225|Background
+226|Yuletide
+227|Name ink
+228|Bukas na ang Holiday Gate
+229|Maligayang Pasko{0}
+230|Hanggang Enero 1, dalawang holiday boss ang bumabangon para sa bawat hunter, araw-araw. Maglakad ng
+231|5,000 hakbang
+232|para matalo ang Sleigh Wraith. Umakyat ng
+233|4 na hagdan
+234|para matalo ang Chimney Warden.
+235|Yule Hunter
+236|Yule Huntress
+237|Yuletide ink
+238|Bawat kill ay may drop na regalong wala ka pa. Sa iyo na ang mga ito kahit magsara ang gate.
+239|Pumasok sa Holiday Gate
+240|Mamaya
+241|Tinta
+242|Holiday Drop
+243|· Name ink
+244|Puwede mo nang isuot sa Wardrobe.
+245|I-tap para magpatuloy
+246|NASA IYO NA
+247|Holiday drops
+248|Hanggang Ene 1
+249|Bawat kill ay may drop na wala ka pa. Sa Holiday Gate lang makukuha, at sa iyo na kahit magsara ito.
+250|Walang hunt na sisimulan. Kusa itong matatalo kapag nakita sa Apple Health ang takbo.
+251|Kusa itong matatalo kapag nakita sa Apple Health ang takbo. Ibabawas sa panalo ang bayad nito.
+252|LIBRARY
+253|May hunt na handa na
+254|Isang tap, kuha ang dalawa.
+255|Isang tap, kuha ang lahat ng {0}.
+256|Sa phone lang dumarating ang notifications.
+257|Darating ito sa loob ng 8 segundo. Lumabas sa app para makita.
+258|Nag-expire na
+259|LIGHT
+260|Ang bakas ng Lobo: libre ang hunt na ito araw-araw hanggang makuha mo ang Trail-Worn Boots.
+261|LIBRE — BAKAS NG LOBO
+262|LIBRE ANG UNANG HUNT
+263|LIBRE — UTANG NG BATO
+264|LIBRE — REGALO NG DAMBANA
+265|Kailangan ng {0} rank para labanan ang {1}.
+266|3 boss lang ang puwede mong i-hunt nang sabay. Bitawan muna ang isa.
+267|Libre ang una mong hunt.
+268|Bayad na ang utang ng bato — libre ang hunt na ito.
+269|Binayaran na ng dambana ang hunt na ito.
+270|Kailangan ng {0} souls. May {1} ka.
+271|HEAVY
+272|RED GATE
+273|Nagsara ang gate sa likod mo. Walang aatras dito — tapusin mo at doble ang rewards, o hintaying maubos ang oras at pakakawalan ka nito. Wala nang ibang hinihingi. Wala ring tatanggaping kulang.
+274|Hinahabol na ang {0}.{1}
+275|Nakasara ang gate mula sa labas. Tapusin ito — o hintaying maubos ang oras.
+276|Itinigil ang hunt kay {0}. Itutuloy ang bakas bukas.
+277|Itinigil ang hunt kay {0}.
+278|Dream-Woven Hood
+279|Talukbong na hinabi mula sa tulog na walang istorbo.
+280|Sleepwalker's Cloak
+281|Suot ng mga naglalakad sa pagitan ng panaginip at bukang-liwayway.
+282|Pendant of the Wakeful
+283|Mabigat sa dala nitong mga gabing mahimbing. Best in slot — hanggang may masira na mas matanda pa.
+284|Vow Ring
+285|Suot ng mga piniling umalis bago maghatinggabi.
+286|Vessel of Refusal
+287|Kopang dala-dala pero hindi kailanman ininuman.
+288|Sober King's Gloves
+289|Matatag na kamay. Walang lamang tasa. Best in slot — disiplinang nagkaanyo.
+290|Twin-Fang Cleaver
+291|Inagaw sa halimaw na kumakagat sa dalawang panig. Isang talim para sa daan sa unahan, isa para sa daan sa likuran.
+292|Talim ng duelist — Slash / Cleave / Crush / Lunge kit.
+293|The Twofold Gaze
+294|Focus na nilagyan ng parehong mata ng halimaw. Sabay nitong tinatanaw ang pinanggalingan mo at ang pupuntahan mo.
+295|Arcane focus — Arcane Bolt / Immolate / Cataclysm / Siphon kit.
+296|Bothsight, the Long Hunt
+297|Ang bagting ay mula sa litid mismo ng halimaw. Walang manlalakbay na makatatakas sa panang nagbabantay sa dalawang daan. Best in slot — hanggang may dumilat na mas matalas na mata.
+298|Ulan ng palaso ng ranger — Arrow Volley / Snap Shot / Flame Arrow / Tumble kit.
+299|Houndsfang Recurve
+300|Hinango sa halimaw na hindi kailanman nawala sa takbo. Mabilis pumana habang gumagalaw — ang tirang sa wakas ay nakahabol sa habulan.
+301|Coursing Houndcall
+302|Focus na umuugong ng tahol ng kawan. Anuman ang tawagin mong biktima, hindi na nito bibitawan.
+303|The Long Pursuit
+304|Binagtingan para sa pangangasong walang katapusan. Hindi ito mas mabilis pumana — hindi lang talaga ito napapagod, at ikaw rin.
+305|The Monarch's Writ
+306|Kautusang hindi kailanman binawi ng hungkag na hari. Bigkasin mo at mismong hangin ang susunod sa trono.
+307|Crownpiercer
+308|Mahabang crossbow na nagpapabagsak sa ayaw lumuhod. Isang palaso, isang trono — nakapagpababa na ito ng mga hari mula sa paanan ng hagdan.
+309|The Hollow Crown
+310|Malamig at walang bigat ang korona — ang lamig ng isip na minsang laman nito ang nagpapatalas ngayon sa iyo. Best in slot, hanggang may bumagsak na tronong A-rank.
+311|Warden's Vigil
+312|Baluting numipis sa tanod na hindi natapos. Tanaw pa rin nito ang mahabang daan at ang mataas na hagdan.
+313|Stairwalker's Treads
+314|Swelas na pinudpod ng isang libong hagdan. Hindi kailanman umatras sa gitna ng akyatin.
+315|Famished Circlet
+316|Gaunt Mantle
+317|Gutay at puno ng bituin, nakasampay ito sa balikat ng mga malayo ang lakad at mas malayo pa ang akyat.
+318|Choirmaster's Vestment
+319|Tinahi mula sa katahimikan sa pagitan ng dalawang tinig. Habang suot mo ito, sa isip mo sumusunod ang awit. Best in slot, hanggang may bumagsak na himnong A-rank.
+320|Discordant Crown
+321|Dalawang notang hindi dapat magsabay, pinagsama sa iisang malamig na tunog. Nililinaw nito ang isip sa paglunod sa lahat ng iba pa.
+322|Sundered Grips
+323|Guwantes na natutong maghanda at pumana sa ritmong ang Choir lang ang may alam. May kumpas na ngayon ang asinta mo.
+324|Antiphon Striders
+325|Isang bota ang sa patag na dilim, ang isa sa paakyat na hagdan — tawag at sagot, hakbang sa hakbang, hanggang maubos ang awit.
+326|Vestments of the Final Verdict
+327|Kasuotan ng upuang huling nagsasalita. Magtalo man ang tatlong korte — nakatahi na sa laylayan ang hatol.
+328|Courthunter's Grips
+329|Seal of the Threefold Court
+330|Sagisag na jade na hinati sa tatlo at muling pinagdugtong. Walang iisang kamay ang puwedeng magdala ng hatol — pero kayang dalhin ng tatlo ang kahit ano.
+331|Roadwarden's Harness
+332|Kinuha mula sa hanay na hindi nagpapahinga. Ito ang bumubuhat ng bigat para makapagpatuloy ang naglalakad — milya kada milya kada milya.
+333|Milestone Cowl
+334|Talukbong na kulay-daan na pinananatili ang tingin sa susunod na palatandaan, hindi sa mga milyang nakaraan.
+335|Longroad Grips
+336|Lumambot sa dalawang araw ng martsa. Hindi na nagtatanong ang mga kamay kung kailan matatapos ang daan.
+337|Pack Leader's Greaves
+338|Hindi humihinto ang lobo.
+339|Alpha's Mantle
+340|Balabal ng nangunguna sa hunt.
+341|Trail-Worn Boots
+342|Bawat hakbang ay bilang. Libo-libo na ang nabilang ng mga ito. Best in slot — hanggang humaba pa ang bakas.
+343|Tossing Bedroll
+344|Mahigpit na ibinabalot ng mga takot sa madidilim na oras. Manipis, pero pinananatili kang nakatayo kapag ayaw dumating ng antok.
+345|Drowsy Signet
+346|Simpleng singsing na may ukit na kalahating buwan. Suot ng mga nag-aaral pa kung kailan magpapahinga.
+347|Sobriety Token
+348|Lumang medalyong ipinasa-pasa ng mga nagpipigil. Nakaukit dito ang ONE DAY AT A TIME.
+349|Steady Steps
+350|Bitak-bitak na botang katad, pinalambot ang swelas ng isang libong gabing lakad pauwi.
+351|Pup's Hood
+352|Gulanit na talukbong ng batang hunter na hinahanap pa ang lugar niya sa kawan. Tagpi-tagpi ang balahibo pero mabagsik ang loob.
+353|Tracker's Wrap
+354|Balabal na niluma ng panahon, para sa mga sumunod sa bakas bago sumali sa kill ng alpha.
+355|Iron Grip Wraps
+356|Pambalot na katad na pinatigas ng alikabok ng bakal at paulit-ulit na pagod.
+357|Warden's Chain Belt
+358|Maikling kadena ng bilangguan, suot ng mga tumigil nang takasan ang trabaho.
+359|Rusted Training Blade
+360|Mapurol na talim na bumibigat kapag bumabalik ang mga palusot.
+361|Warden's Plate
+362|Mabigat na baluti sa dibdib na may marka ng mga natapos na set.
+363|Titan's Oathblade
+364|Talim na bumibigat kapag nasira ang panata. Best in slot para sa STR/WILL discipline build.
+365|Strider's Laces
+366|Hinabi sa tahimik na ritmo ng mahahabang daan.
+367|Glassstep Band
+368|Malinaw na singsing na humihigpit kapag hindi pinapansin ang landas.
+369|Shardwalker Wrap
+370|Punit na pambalot na kumikinang sa mga pira-piraso ng daang natawid na.
+371|Glass Path Boots
+372|Botang walang iniiwang bakas kundi layo.
+373|Horizon Step Ring
+374|Singsing na nakaturo sa susunod na hakbang bago pa tumanggi ang isip. Best in slot para sa VIT/FOCUS movement build.
+375|Quiet Thread
+376|Manipis na hiblang hinila mula sa gilid ng antok.
+377|Moonlit Lens
+378|Maputlang lente na pinahihina ang ingay ng gising na mundo.
+379|Hushed Night Cloak
+380|Malambot na balabal na bumibigat kapag ipinagpapaliban ang pahinga.
+381|Tyrant's Sleep Mask
+382|Madilim na maskarang nagpapatahimik sa mundo bago magsimula ang pagbawi ng lakas.
+383|Crown of Deep Rest
+384|Koronang suot lang ng mga natutong hindi kahinaan ang pagpapahinga. Best in slot para sa VIT/FOCUS recovery build.
+385|Summit Treads
+386|Bota ng mga umaakyat hanggang numipis ang hangin.
+387|Stairbound Greaves
+388|Baluti sa binti na may suportang bato, natatandaan ang bawat hakbang paakyat.
+389|Upper Gate Band
+390|Makitid na singsing na may ukit na panata ng mga ayaw bumaba.
+391|Keystone Pendant
+392|Palawit na tinabas mula sa unang bato ng pinakamataas na gate ng tore.
+393|Roadworn Mantle
+394|Balabal na luma na sa biyahe, dala ng mga ayaw huminto sa paggalaw.
+395|Phantom Mile Wraps
+396|Pambalot sa kamay na naiwan ng mga mananakbong tumawid sa mga daang wala sa mapa.
+397|Wayfarer's Signet
+398|Singsing ng mga manlalakbay na sumusukat ng disiplina sa milya, hindi sa sandali.
+399|Ten-Thousand Step Blade
+400|Talim na tumatalas lang kapag napaghirapan na ng may dala ang daan.
+401|Greaves of the Endless Road
+402|Baluti sa binti na suot ng iilang naglakad hanggang yumuko sa wakas ang abot-tanaw. Best in slot para sa VIT/STR/FOCUS endurance build.
+403|Embergrip Gauntlets
+404|Guwantes na nangitim sa usok ng pandayan, gawa para manindigan kapag tumitindi ang init.
+405|Furnacewalk Legplates
+406|Baluti sa binti na pinatibay ng bawat hakbang sa sahig ng pugon.
+407|Cinderplate Harness
+408|Sunog na baluting suot ng mga hamong ayaw umalis sa pandayan.
+409|Kilnforged Warblade
+410|Talim na hinugot sa hurno bago pa tumigil sa pagsigaw ang metal.
+411|Ashen Monarch's Cape
+412|Maharlikang balabal na hinabi sa malamig na abo at tibay ng loob laban sa apoy. Best in slot para sa STR/FOCUS forge build.
+413|Crown of the Ascendant
+414|Koronang para lang sa mga nakarating sa tuktok habang umatras ang iba. Best in slot para sa STR/VIT ascension build.
+415|Forge-Blackened Handwraps
+416|Pambalot na babad sa uling ng isang libong tahimik na hampas. Natatandaan ng katad ang ritmo.
+417|Ember-Anvil Circlet
+418|Bigkis ng maitim na asero na mainit pa mula sa palihan. Humihigpit ito sa bawat hampas na walang sagot.
+419|Coalstep Band
+420|Simpleng singsing na bakal na may uling ng sampung libong araw. Hindi kailanman lumiban ang pandayang may suot nito.
+421|Hammerfall Warmaul
+422|Malaking martilyong pandalawang kamay na ang ulo ay ang basag na palihan ng pandayang tumagal nang isang henerasyon. Bawat hampas ay panata.
+423|Gauntlets of Ten Thousand Days
+424|Pinanday sa buong buhay ng iisang pandayang hindi lumiban kahit isang araw. Best in slot — disiplinang naging asero.
+425|Candlekeeper's Charm
+426|Maliit na palawit na may iisang mitsang hindi pa nasisindihan. Mahina itong umuugong sa mga gabing tinutupad mo ang salita mo.
+427|Nightwatcher's Gloves
+428|Malambot na guwantes para sa mga nagbibilang ng madidilim na oras at nananatili pa rin.
+429|Mantle of Kept Hours
+430|Mabigat na kapang hinabi sa abo ng mga gabing walang putol. Lalo itong umiinit habang tumatagal ang bilang.
+431|Ring of the Unbroken Vow
+432|Singsing na pilak na may pitong marka ng linggong natupad. Hindi nangingitim ang metal para sa mga hindi pumuputol ng tanikala.
+433|Amulet of the Kept Word
+434|Palawit na inukit sa iisang maitim na bato, may sariling sagisag ng bantay. Best in slot — para lang sa mga mas tumagal ang bilang kaysa sa nagbabantay.
+435|Emberstep Boots
+436|Swelas ng manlalakbay na sampung libong araw naglakad patungo sa isang tahimik na bagay.
+437|Waiting Flame Signet
+438|Singsing na may maliit na batong umiinit kapag malapit na sa bilang ang may suot, at lumalamig kapag hindi.
+439|Pilgrim's Coal Wraps
+440|Pambalot na pinaitim ng uling na dala para sa huling apoy tuwing gabi. Natuto nang maghintay ang mga kamay sa ilalim nito.
+441|Boots of the Long Road
+442|Mabigat na botang panlakbay ng isang manlalakbay na narating ang dulo ng bawat daang sinimulan niya. Hindi bilis ang sukat nito, kundi pagbabalik.
+443|Ember Ledger of the Patient Flame
+444|Maliit na baga sa loob ng kuwadrong obsidian, nakaukit ang bawat araw na naabot ng may suot ang bilang. Best in slot — ang apoy na ang nagtatala para hindi mo na kailangan.
+445|Nightfall, Blade of the Shadow Sovereign
+446|Pinanday mula mismo sa eklipse, dalawang beses bumabagsak ang talim — minsan sa liwanag, at minsan sa aninong kasunod. Ang tanging Mythic blade sa mundo. Best in slot, at higit pa.
+447|Eclipse: dalawang beses tumatama ang signature strike mo.
+448|Reverie, Staff of the Dreaming Court
+449|Tinabas mula sa poste ng kama ng tronong hindi ginamit ng Crown. Nasa bawat spell nito ang bigat ng lahat ng panaginip na tinanggihan niya — at hindi mabilang ang mga iyon. Ang unang Mythic focus sa mundo.
+450|Dreamfall: dalawang beses tumatama ang signature spell mo.
+451|Vigil, Bow of the Sleepless Watch
+452|Ang bagting ay ang huling hibla ng tanod na hindi natapos. Hindi ito napapagod, hindi kumukurap, at sa oras na magpahinga ka na — ito ang nagbabantay. Ang unang Mythic bow sa mundo.
+453|Twin Shot: dalawang beses tumatama ang signature arrow mo.
+454|Watchkeeper's Carapace
+455|Baluting tumibay sa mga pader sa loob ng isang libong tapat na gabi. Raid armor para sa ranger na nagbabantay.
+456|Grips of the Third Night
+457|Sa unang gabi, nanginginig ang mga kamay. Sa ikalawa, tumatatag. Sa ikatlo, hindi na sumasablay. Pinanday para sa ranger.
+458|Striders of the Waking March
+459|Botang natutunan ang pagkakaiba ng martsang disiplina at martsang kabaliwan. Gawa para sa hakbang ng ranger.
+460|Circlet of Lucid Sleep
+461|Suot sa pagtulog ng mga salamangkerong sadyang nananaginip. Katumbas ng isang aklatan ang pitong oras sa ilalim nito. Best in slot para sa mage.
+462|Shroud of the Dreaming Court
+463|Salitan matulog ang korte para hindi na kailanganin ng kaharian. Ito ang telang pinagtulugan nila. Best in slot para sa mage.
+464|Pendant of the Seventh Hour
+465|Tumutunog ito nang isang beses, mahina, sa ikapitong oras ng totoong tulog — ang oras na hindi kailanman naabot ng Crown. Best in slot para sa mage.
+466|Crown of Eternal Night
+467|Ang korona ng Shadow Sovereign, may hiyas na umiinom ng bukang-liwayway. Best in slot.
+468|Mantle of the Shadow Sovereign
+469|Maharlikang balabal ng obsidian at punit na anino, suot lang ng namumuno sa tuktok. Best in slot.
+470|Greaves of the Umbral Throne
+471|Baluti sa binti na tinabas mula sa trono ng walang katapusang takipsilim, may ugat na ginto at nababalot ng anino. Best in slot.
+472|Striders of the Tideless Road
+473|Botang mas tumagal kaysa sa bawat daan. Best in slot — ang nakapagpahinga ang pinakamalayong nadadala nito.
+474|Mantle of the Long Vigil
+475|Balabal na panlakbay na pinanipis ng layo at ng malalim na pahinga. Best in slot.
+476|Band of the Roadkeeper
+477|Payak na singsing para sa mga nagbabantay sa mahabang daan at mahabang gabi.
+478|Restplate of the Wanderer
+479|Baluti sa binti na magaan para sa buong araw na lakad, mainit para sa buong gabing pahinga.
+480|Amulet of the Endless Stair
+481|Palawit na hugis hagdang walang tuktok. Best in slot — umaakyat ito habang nagpapahinga ka.
+482|Skyward Vigil Ring
+483|Singsing para sa mga umaakyat patungo sa bukang-liwayway at nakakatulog pa rin bago ito dumating. Best in slot.
+484|Nightcrown of the Climb
+485|Bigkis sa ulo para sa umaakyat na walang tulog — Crown of Eternal Night lang ang nakahihigit.
+486|Ascent-Worn Cloak
+487|Balabal na nagutay sa isang libong hagdan at tiniklop sa isang libong gabi.
+488|Duskforge, Verdict of the Anvil
+489|Malaking espadang pinanday sa pantay na pagod at pahinga. Ang ikalawang pinakamalakas na sandata sa mundo — at ang tanging nakatatapat sa Nightfall.
+490|Isang talim na walang tigil — Cleave / Oathstrike / Immolate kit.
+491|Aetherspire, the Conduit
+492|Malaking tungkod na nakokoronahan ng nakakulong na liwanag ng bituin. Hindi ito humihiwa — binubura nito. Ang sagot ng arcanist sa espada.
+493|Arcane mastery — Arcane Bolt / Force Wave / Shatter Hex / Siphon kit.
+494|Wraithwind, the Far Hunt
+495|Panang ang bagting ay nahuling hangin. Nahahanap ng mga palaso nito ang puwang na walang baluting nakatatakip. Kamatayan, mula sa malayo.
+496|Ulan ng palaso ng ranger — Arrow Volley / Snap Shot / Flame Arrow / Tumble kit.
+497|Signet of the Second Awakened
+498|Kinuha sa kamay ng First Awakened. Matagal na itong naghihintay ng pangalawa.
+499|The Gatewarden’s Helm
+500|The Gatewarden
+501|Ang malaking helmet ng kabalyerong nagbabantay sa unang gate. Dalawang pulang ilaw pa rin ang nagliliyab sa likod ng visor.
+502|Forgewarden Gauntlets
+503|Guwantes na humahawak ng martilyo sa araw at nagpapahingang bukas sa gabi. Best in slot.
+504|Anvilrest Cuirass
+505|Mabigat na baluting gawa para sa trabaho, may lambot para sa pahinga pagkatapos — pangalawa sa Sovereign Mantle.
+506|Charm of the Emberkeeper
+507|Mainit na uling na laging malapit — para sa lakas ng loob mag-train at kapayapaang matulog.
+508|Sovereign's Regalia
+509|Wakeful Vigil
+510|Sundered Choir
+511|The Sleepless Watch
+512|The Dreaming Court
+513|Common
+514|Rare
+515|Ultra-Rare
+516|Mega-Rare
+517|Isang hunt
+518|Panalo sa duel laban kay {0}
+519|Talo sa duel laban kay {0}
+520|Panalo sa duel
+521|Talo sa duel
+522|Reward sa verified duel
+523|Taya sa verified duel
+524|Day streak
+525|Bigay ng developer
+526|Nabawi ang Floor {0}
+527|Bounty sa Ascent
+528|Regalo ng First Awakened
+529|Bumili ng relic
+530|Nagbenta ng sobra
+531|Nagbenta ng relic
+532|Ibinalik ang bayad sa upgrade
+533|Na-upgrade ang relic
+534|Regalo ng Founder
+535|Salamat sa pag-test ng Awakened
+536|Bonus ng merchant
+537|Natalo si {0}
+538|Boss kill
+539|Nilabanan si {0}
+540|Paglaban sa boss
+541|Daily login
+542|Daily bonus
+543|Panimulang souls
+544|Regalo sa unang install
+545|Ibinalik ang co-op fee
+546|Bayad sa co-op
+547|Co-op hunt
+548|Na-clear ang {0}
+549|Na-clear ang co-op dungeon
+550|Co-op dungeon
+551|Nakuhang souls
+552|Nagastos na souls
+553|Wala pang galaw ang souls mo.
+554|Kumita o gumastos ng souls at makikita mo rito.
+555|Balanse: {0}
+556|{0}{1} souls
+557|Ipakita ang {0} mas lumang galaw ng souls
+558|Ipakita ang mas luma · {0}
+559|Ngayon
+560|Kahapon
+561|RELIC
+562|Nabenta +{0} souls
+563|Naabot na ang limit
+564|Doble
+565|Bagong relic
+566|Co-op
+567|Solo
+568|Isang relic
+569|Hindi pa nakikita
+570|Wala ka pang relic.
+571|{0} drop
+572|Ipakita ang {0} mas lumang drop
+573|TRIO HUNT
+574|DUO HUNT
+575|SOLO HUNT
+576|THE HUNGER
+577|Ngayong linggo
+578|gutom — 2× souls · +1% swerte sa relic.
+579|{0}-RANK GATE
+580|PUNTA ›
+581|ANG DAAN
+582|hakbang · average kada araw
+583|ANG HAGDAN
+584|hagdan · average kada araw
+585|ANG TAHIMIK
+586|7h+ na gabi · kada linggo
+587|ANG BAKAL
+588|araw ng training · kada linggo
+589|HINDI PA NASUKAT
+590|UMIINIT
+591|HUMUHUPA
+592|MATATAG
+593|Status Window
+594|Gumawa ng License wallpaper
+595|Isara
+596|STATUS WINDOW
+597|GATE RANK
+598|NAKATAGO
+599|KALAGAYAN · {0}
+600|SINUKAT MULA SA 30 ARAW NG VERIFIED NA TALA.
+601|WALANG MANO-MANONG ENTRY DITO.
+602|GUMAWA NG LICENSE — WALLPAPER SA LOCK SCREEN
+603|ISARA ANG WINDOW
+604|GINAGAWA…
+605|Gawa na ang License. I-save ito, tapos itakda sa Lock Screen mo.
+606|{0} · {1} RANK
+607|AWAKENED
+608|HAGDAN
+609|TAHIMIK
+610|KABUUANG XP
+611|PINAKAMAHABANG STREAK
+612|PINAKAMATAAS NA FLOOR
+613|NATALONG BOSS
+614|VERIFIED NG SYSTEM · GINAWA {0}
+615|ANG PAG-AKYAT ANG PATUNAY
+616|ANG BATONG PANUKAT
+617|TANGGAPIN ANG SUKAT
+618|MALI ANG SUKAT
+619|{0} ang basa sa katawan mo. {1} ang sabi ng gate rank mo.
+620|Hindi ginawa ang bato para sa mga hunter na lumalampas sa papeles nila.
+621|BINABAYARAN NG SYSTEM ANG UTANG NITO — LIBRE ANG SUSUNOD MONG LABAN.
+622|NAKATAGO · {0}
+623|Sinukat ka ulit ng bato. Kuntento na ito — sa ngayon.
+624|KATAMTAMAN
+625|Isang hiling, na siyam na hunter na ang pinagsabihan ko sa siyam na siglo: lakarin mo ang isang daan para sa akin. Hindi para sa souls, hindi para sa boards. Bago ako tumawid ulit — isang araw na may 10 hagdan, inakyat sa iisang ikot ng araw. Gawin mo ito at sasabihin ko kung ano ako bago ako naging abo. — G.P.
+626|PAHINA NG KUWENTO I — KUNG ANO SIYA DATI: Siya ang unang arkitekto ng Tore — ang nagtayo ng isang daang floor, at ang tanging hindi kailanman umakyat sa mga ito.
+627|May liham na isinuksok sa ilalim ng pinto mo.
+628|Tinupad ng Pilgrim ang salita niya. May pahina ng kuwentong naghihintay sa Correspondence.
+629|LIHAM {0}{1} · {2}{3}
+630|· NASALUBONG ANG PAGTAWID
+631|The Correspondence
+632|THE CORRESPONDENCE
+633|ISARA ANG DRAWER
+634|Wala pang liham. Labanan ang Gray Pilgrim — manalo o matalo, sumusulat siya. Lagi siyang sumusulat.
+635|UNANG UTOS: MAGLAKAD — 4,000 verified na hakbang bago maghatinggabi.
+636|UMAKYAT
+637|IKALAWANG UTOS: UMAKYAT — 5 verified na hagdan bago maghatinggabi.
+638|MAGTIIS
+639|IKATLONG UTOS: MAGTIIS — 6,000 verified na hakbang bago maghatinggabi.
+640|IKALAWANG UTOS — SARADO SA IYO ANG HAGDAN: MAGLAKAD ng 8,000 verified na hakbang bago maghatinggabi.
+641|May nakatagong gate na nagbukas sa loob ng una mong dungeon.
+642|Tatlong estatwa. Tatlong utos. Isa kada araw.
+643|Tuparin mo at mamamatay ang unang titig. Suwayin mo at uulit ang araw. Matiyaga ang gate.
+644|HARAPIN ANG MGA ESTATWA
+645|Namatay ang {0} titig. Natupad ang utos {1}.
+646|THE DOUBLE DUNGEON
+647|SARADO ANG HAGDAN
+648|Walang hagdang sumasagot sa iyo. Hindi pinarurusahan ng gate ang hindi nito maibigay.
+649|Nagliyab ang mga mata ng estatwa. Uulit ang araw — matiyaga ang gate.
+650|TAGUMPAY
+651|Namatay ang {0} titig. Natupad ang utos {1}.
+652|Tatlong titig, patay na. Tinatanggap ka ng dambana.
+653|NAGISING SA DAMBANA — iilan lang ang gaya mo.
+654|Sa kabila ng dambana ay naghihintay ang una mong totoong hunt. Bayad na ito.
+655|Dadalhin kita roon.
+656|ENTER THE FIRST GATE
+657|THE DOUBLE DUNGEON · ARAW {0} NG 3{1}
+658|· UULIT ANG ARAW
+659|Naputol ang Apple Health · Ikonekta ulit
+660|Patay na ang titig na ito. Panatilihin ang nakuha mo hanggang hatinggabi.
+661|{0} sa {1} na. Matiyaga ang gate.
+662|NAIINTINDIHAN
+663|NAIPAGHIGANTI
+664|Pinabagsak ni {0} ang Floor {1}
+665|Sa pangalan mo.
+666|⚔ Naipaghiganti mo si {0} sa Floor {1} — +{2} souls.
+667|The Ashen Warden
+668|The Hollow Sovereign
+669|The Pale Colossus
+670|The Grave Tyrant
+671|The Salt Leviathan
+672|The Thornwood King
+673|The Cinder Matriarch
+674|The Drowned Abbot
+675|The Worldgate
+676|May drop ang Worldgate na {0}{1}
+677|. Puno na ang kaya mong hawakan, kaya nabenta ito sa {0} souls.
+678|Lin
+679|Lun
+680|Mar
+681|Miy
+682|Huw
+683|Biy
+684|Sab
+685|Ene
+686|Peb
+687|Mar
+688|Abr
+689|May
+690|Hun
+691|Hul
+692|Ago
+693|Set
+694|Okt
+695|Nob
+696|Dis
+697|Worldgate MVP, {0}
+698|Ikaw
+699|souls
+700|Damage mo ·
+701|Mga strike mo ·
+702|{0}Bounty ·
+703|Bumagsak ang Worldgate
+704|hunters ·
+705|hakbang
+706|Isang halimaw · tayong lahat
+707|Nabasag
+708|Worldgate MVP ·
+709|Team Battles
+710|BAGO
+711|{0} {1}, Lin
+712|· bukas
+713|· sa {0} araw
+714|Susunod na boss
+715|May bagong boss tuwing Linggo
+716|Huling araw
+717|Bagong boss
+718|{0}Tapos na
+719|Hakbang
+720|Hagdan
+721|Tulog
+722|HP na lang
+723|Others
+724|PH {0}
+725|Guild mo
+726|{0} hakbang · {1} hagdan · {2} tulog
+727|Bibilangin pagkalipas ng {0} araw sa app.
+728|{0} sa {1}{2}
+729|· {0} naghihintay
+730|Nasa Kill Wall.
+731|Nakuha na ang reward.
+732|Parating na ang reward.
+733|Kailangan ng Kill Wall ang
+734|Umabot ng
+735|para sa Kill Wall.
+736|{0}Huli
+737|Bibilangin mula araw {0}
+738|Umaatake…
+739|{0}Strike {1} hakbang
+740|Damage
+741|· {0} hakbang ang naghihintay
+742|hakbang.
+743|Maglakad pa ng
+744|para sa Kill Wall.
+745|Bibilangin ang hakbang mula araw {0}
+746|Mga strike
+747|Wala pang strike.
+748|Kill Wall
+749|Wala pang pangalan.
+750|Bagsak
+751|MVPs
+752|The Kill Wall
+753|{0}% ng damage bago matapos ang Linggo.
+754|Ang bounty
+755|{0} souls bawat isa
+756|{0} S-rank relic · {1} mythic weapon
+757|Top 3 sa damage.
+758|{0} hakbang bago matapos ang Linggo.
+759|Top 3 sa hakbang.
+760|Mga bagong strike
+761|Nangungunang hunter
+762|Ang kill
+763|Paano nagiging strike ang hakbang
+764|I-share ang progress
+765|Yugto {0} ng 4
+766|hagdan
+767|at
+768|tulog
+769|ng bawat hunter ang tumatama rito.
+770|Bawat
+771|verified na hakbang
+772|ng bawat hunter ay tumatama rito.
+773|{0}Maglakad
+774|Hakbang mula sa Apple Health
+775|{0}Umakyat
+776|Hagdan, hanggang 50 kada araw
+777|{0}Matulog
+778|Mula sa tracker, hanggang 9h kada gabi
+779|Bilang ang hakbang mula sa phone mo
+780|{0}I-verify
+781|Kinukumpirma ng Health sync
+782|{0}Umatake
+783|1 hakbang = 1 HP na bawas sa gate
+784|Natawag na ngayon
+785|Tawagin ang guild mo
+786|Team mo
+787|{0}Hakbang
+788|{0}Hagdan
+789|Nasa oras
+790|Nahuhuli
+791|{0}MVP
+792|{0}Wala
+793|{0}Kapalit
+794|Mga hunter
+795|Mula sa mga hunter na umalis:
+796|Naghihintay
+797|Huminto ang oras · {0}h na lang
+798|Kailangan pa ng mga hunter.
+799|{0}h na lang

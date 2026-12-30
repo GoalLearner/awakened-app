@@ -1,0 +1,800 @@
+4800|Sanayin ang bawat malaking kalamnan: binti, balakang, likod, dibdib, balikat, braso at tiyan.
+4801|Nakatutulong ang folic acid bago magbuntis para maiwasan ang birth defects.
+4802|Itinataas nang 25–30% ng usok ng iba ang panganib ng sakit sa puso.
+4803|Para iyan sa mga hindi naninigarilyo na nakalalanghap nito sa bahay o trabaho. Walang ligtas na dami nito.
+4804|4,000 IU kada araw ang limit ng vitamin D sa nasa hustong gulang.
+4805|Kapag matagal na lampas dito, puwedeng sumobra ang calcium. Ipasuri muna ang antas mo bago uminom ng malaking dosis.
+4806|Sa babae, puwede ring may kasamang pagduduwal o sakit ng likod ang atake sa puso.
+4807|Pananakit ng dibdib pa rin ang pinakakaraniwang senyales sa babae. Puwedeng may kasamang hingal o kakaibang pagod.
+4808|Mabilis na lakad nang 3 oras kada linggo: 35% mas kaunting problema sa puso.
+4809|Sa 72,488 babae, 35% mas kaunti ang problema sa puso ng mabilis maglakad nang 3 oras o higit pa kada linggo kaysa sa mga bihirang maglakad.
+4810|Dahil sa anim na maikling gabi, 40% mas mabagal ang pagproseso ng asukal ng malulusog na lalaki.
+4811|Pagkatapos ng anim na gabing 4 na oras, parang sa nakatatandang may problema sa asukal ang pagproseso ng malulusog na batang lalaki.
+4812|Sa pagkaing galing sa hayop lang natural na nakukuha ang vitamin B12.
+4813|Kailangan ng mga vegan ng fortified na pagkain o supplement. Kapag walang B12, puwedeng magka-anemia at masira ang nerves.
+4814|Alam mo ba?
+4815|Salamat.
+4816|Bawat review ay tumutulong sa ibang hunter na mahanap ang Awakened.
+4817|Nakatutulong ito sa ibang hunter na mahanap ang Awakened.
+4818|Buksan ang Pact Flames
+4819|Basahin ang kaalaman ngayon
+4820|Buksan ang steps board
+4821|Sumulat ng review sa App Store
+4822|Buksan ang mga hunt mo
+4823|Ikonekta ang Apple Health
+4824|calories
+4825|Stats kahapon
+4826|Pindutin nang matagal para simulan ang araw
+4827|Pindutin nang matagal para magsimula
+4828|Sa iyo ang araw na ito.
+4829|Ngayon magsisimula ang streak
+4830|Oathbound Mantle
+4831|Ultra rare
+4832|Hollow Crown
+4833|Naka-off ang mga paalala. I-on kahit kailan sa iOS Settings → Awakened.
+4834|Manatili sa Tamang Landas
+4835|Ang Morning Briefing lang.
+4836|Ikaw na ang bahala sa iba.
+4837|{0} pang {1}
+4838|at sa iyo na ang Steel Wolf. Sasabihan ka namin pagdating noon, kapag may kaibigang nag-hunt kasama mo, at kapag matatapos na ang streak mo ngayong gabi.
+4839|Laktawan
+4840|Level {0}{1}
+4841|· Max
+4842|· MAX 👑
+4843|MAXED
+4844|{0} XP pa sa Level {1}{2}
+4845|Lampas sa max
+4846|Kasalukuyang XP
+4847|Gaano kalakas ang tama mo.
+4848|Gaano karami ang kaya mong saluhin.
+4849|Sino ang unang aatake, at gaano kadalas kang tumama at mag-crit.
+4850|{0} Nagdadagdag din ang bawat level ng 2% sa {1} mula sa mga relic mo.
+4851|I-train
+4852|MORNING BRIEFING
+4853|Bagong araw. Simulan na natin.
+4854|MOMENTUM CHECK
+4855|Ituloy ang momentum.
+4856|EVENING CLOSEOUT
+4857|Tapusin nang malakas ngayong gabi.
+4858|Tinitingnan...
+4859|May nahanap na update! Nire-reload...
+4860|Pinakabago na ang app mo ✓
+4861|Tingnan kung May Update
+4862|· BUILD {0}
+4863|Miyembro mula {0}
+4864|Naka-sign out na
+4865|Ibalik ang dating estado
+4866|I-tap ulit para palitan ang kasalukuyang progress
+4867|Ibinabalik…
+4868|Walang maibalik mula sa snapshot na iyan.
+4869|Nagawa ang backup — piliin kung saan ise-save
+4870|Na-save ang backup sa Downloads
+4871|Hindi natuloy ang backup — pakisubukan ulit
+4872|Mag-sign in para ma-on ang cloud backup.
+4873|Huling na-back up {0}
+4874|Hindi pa naba-back up
+4875|Bina-back up…
+4876|Tapos na ang cloud backup
+4877|Kailangan ng account para sa cloud backup — mag-sign in gamit ang Apple para ma-on
+4878|Hindi na-back up: mas marami ang progress ng naka-save mong backup
+4879|Hindi natuloy ang backup: {0}
+4880|Burahin Habambuhay
+4881|Binubura…
+4882|Nag-expire ang session mo. Mag-sign in ulit.
+4883|Hindi mabura ang account. Subukan ulit.
+4884|Hindi valid na Awakened backup ang file na ito.
+4885|Backup mula {0} (app version {1}).
+4886|Hindi mabasa ang file na iyan.
+4887|Pinayagan ✓
+4888|Tinanggihan
+4889|Hindi puwede rito
+4890|Hindi nakatakda
+4891|Naka-pause hanggang {0}
+4892|Naka-pause
+4893|Walang pahintulot. I-on sa iOS Settings → Awakened.
+4894|Naka-off na ang paalala sa umaga
+4895|Nakakonekta
+4896|Hindi nakakonekta
+4897|walang pangalan
+4898|Lisensiya ng hunter
+4899|Ipinadadala namin ang hunter name at mga verified na kabuuan mo para sa boards, at may pribadong backup para sumunod sa iyo ang progress mo.
+4900|Magpatuloy
+4901|I-tap ang marka
+4902|Maligayang pagbabalik, {0}
+4903|Bukas ang Gate.
+4904|Nag-expire ang session mo habang wala ka. Mag-sign in para kumonekta ulit. Walang nawala.
+4905|Ang may pangalan lang ang makatatawid.
+4906|Hindi available ang panimula sa build na ito.
+4907|Username
+4908|Piliin ang itsura mo
+4909|Piliin ang username mo
+4910|Kumpirmahin
+4911|Letra, numero, espasyo, _ at - lang.
+4912|May gumagamit na. May ibang {0} na kilala ang System.
+4913|Tinanggihan ng System ang username na iyan.
+4914|Nag-expire ang sign-in. Isara ang app at mag-sign in ulit.
+4915|Hindi makuha ang username na iyan.
+4916|Ako ang First Awakened. Ang ginawa lang ng katawan ang binabasa ng System. Hakbang. Tulog. Workout.
+4917|Binabasa nito ang mga iyon mula sa Apple Health. Ang kabuuan mo lang kada araw ang lumalabas sa phone mo.
+4918|Binabasa ng System ang mga hakbang mo.
+4919|System
+4920|Kung gayon, hindi ka nito nakikita. Mananatiling bukas ang pinto.
+4921|Nakaraang 7 araw · Apple Health
+4922|Umatake ng isa
+4923|Wala pang hakbang sa Health. Dalhin ang phone mo.
+4924|Wala pang isang Steel Wolf. Magbabago iyan ngayong gabi.
+4925|Katumbas iyan ng {0} Steel {1}.
+4926|Wolf
+4927|Wolf
+4928|Atakihin ang Steel Wolf
+4929|hakbang ngayon
+4930|I-tap para umatake
+4931|· preview
+4932|· sa iyo na
+4933|souls.
+4934|Nakuha mo na ang kill ngayon.
+4935|Babalik ito bukas.
+4936|Dumudugo ito
+4937|pa ngayon at talo na ito ngayong gabi.
+4938|Hindi natinag
+4939|Walang tumama.
+4940|Maglakad, tapos bumalik.
+4941|sa {0} · talo na ngayon
+4942|hakbang na lang ngayon
+4943|hakbang sa isang araw
+4944|Hindi ka nito nakikita. Buksan ang Health, tapos umatake.
+4945|Hakbang kada linggo
+4946|Bawat rank dito, nilakad.
+4947|Walang nasa itaas mo ngayong linggo.
+4948|Kapantay mo si {0}.
+4949|Buksan ang Health para kunin ang puwesto mo
+4950|Kunin ang puwesto mo
+4951|Baligtarin ang relic {0}{1}
+4952|{0}-rank · Duo
+4953|hakbang na pinagsama. May drop na relic para sa dalawa.
+4954|Baligtarin ang mga relic
+4955|Itinugma ka kay
+4956|Una mong co-op boss
+4957|hakbang na magkasama ngayon. May drop na relic para sa dalawa.
+4958|sa 100
+4959|Bawat floor ay laban.
+4960|Floor 100 · The Hall of the Awakened
+4961|I-drag pataas
+4962|Lakas ng buong katawan
+4963|Paano mo nahanap ang Awakened?
+4964|Saan?
+4965|Saan mo nahanap ang Awakened?
+4966|Paano mo nahanap ang Gate?
+4967|Iba pa
+4968|Paghahanap sa App Store
+4969|Rekomendasyon ng App Store
+4970|Sabi ng Kaibigan
+4971|Reddit o Social Media
+4972|⬆ May update na
+4973|I-refresh
+4974|Buuin ang katawan. Paghirapan ang lakas.
+4975|Bahagi ng gawain ang pahinga.
+4976|Makapaghihintay ang ginhawa.
+4977|Isang kilos lang, umaandar na ang system.
+4978|Araw ng pahinga, {0}
+4979|Walang nakatakda ngayon. Sadyain ang pahinga — pinaghirapan mo iyan.
+4980|Magandang umaga, {0}
+4981|Ang mga hakbang at tulog mo
+4982|Ang mga hakbang mo
+4983|{0} ay nananatili sa device mo. Hindi kailanman nakikita ng Awakened na lumabas ang mga ito sa phone mo.
+4984|Hindi natuloy ang backup: masyadong malaki ang save mo para i-upload
+4985|Ibalik ang hunter mo? May nahanap na cloud backup para sa Apple account na ito (na-save {0}). {1}
+4986|Ibalik ang progress mo sa device na ito?
+4987|Walang cloud backup para sa account na ito.
+4988|Palitan ang nasa device na ito ng cloud backup mula {0}? Mapapatungan ang kasalukuyang progress mo rito.
+4989|Ibinabalik…
+4990|May bagong bersyon ng Awakened. I-tap para mag-update sa App Store.
+4991|Isara hanggang sa susunod na linggo
+4992|System Update
+4993|Dumating na ang
+4994|Hindi kusang mag-a-update ang App Store
+4995|I-update
+4996|Ilagay ang hunter name mo...
+4997|Balanse ng souls — i-tap para sa detalye
+4998|Settings
+4999|Buksan ang Global Rankings
+5000|Buksan ang Kill Log
+5001|Double XP weekend ngayon — i-tap para sa detalye
+5002|Buksan ang Team Battles
+5003|Pangunahin
+5004|Status
+5005|Community
+5006|E-rank dungeon
+5007|D-rank dungeon
+5008|C-rank dungeon
+5009|B-rank dungeon
+5010|A-rank dungeon
+5011|S-rank dungeon
+5012|Raid gate
+5013|The Pacts — mga co-op hunt. I-tap para buksan.
+5014|Lumabas sa dungeon, bumalik sa pagpili ng gate
+5015|Mga bahagi ng Community
+5016|Filter ng aktibidad ng kaibigan
+5017|invite code
+5018|Briefing ngayon
+5019|Bumalik sa dungeon
+5020|Kasaysayan ng co-op hunts
+5021|Resulta ng hunt
+5022|Isara ang global rankings
+5023|Profile ng hunter
+5024|The Wardrobe
+5025|Paano kinukuwenta ang Gear Power
+5026|Lakas, Depensa, Bilis
+5027|Mga view ng Kill Log
+5028|Salain ang mga hunt
+5029|Pumili ng emoji
+5030|Oras ng araw
+5031|Palitan ng relic
+5032|Lumabas sa Arena
+5033|Isara ang Hunter Report
+5034|Preview ng Hunter Report card
+5035|Oras ng Morning Briefing
+5036|Oras
+5037|Minuto
+5038|Mga division ng rank
+5039|Alisin ang paalala
+5040|Tumaas ang division
+5041|Tahimik na oras
+5042|I-off lahat ng paalala
+5043|Sound effects
+5044|Musika sa laban
+5045|Lakas ng musika
+5046|Lakas ng sound effects
+5047|I-type ang RESET dito
+5048|Nagiging lakas ang disiplina
+5049|Inihahanda ang system mo…
+5050|I-save ang progress mo
+5051|Mag-sign in para mapanatili ang hunter mo habambuhay, umakyat sa leaderboards, at mag-back up sa lahat ng device. Kasama mo ang lahat ng nabuo mo.
+5052|3–20 character · letra, numero, espasyo, _ at - lang
+5053|May bagong hunter na nagigising...
+5054|Tinatalo ng mga hakbang mo ang mga boss.
+5055|MAGPATULOY →
+5056|RANK
+5057|0 pts
+5058|500 pa sa D
+5059|STATUS
+5060|Umabot sa E rank
+5061|Umabot sa D rank
+5062|Umabot sa B rank
+5063|✦ RAID
+5064|The Pacts
+5065|Lumabas sa Dungeon
+5066|ARCHIVE
+5067|COLLECTION
+5068|0 BAGO
+5069|ARMORY
+5070|Buksan ang build mo
+5071|MGA SOBRA
+5072|COLLECTION LOG
+5073|Mga Relic na Naitala
+5074|BAGONG TOPIC
+5075|TINGNAN LAHAT NG TOPICS ›
+5076|Hunter Activity
+5077|＋ MAGDAGDAG NG KAIBIGAN
+5078|SAGUTIN
+5079|Una Mong Marka
+5080|Ang ginagawa mo lang ang binibilang ng system.
+5081|Nagsimula ka na.
+5082|Araw 1
+5083|SULONG
+5084|ARAW 2 NG ASCENT MO
+5085|Maligayang Pagbabalik
+5086|Buo pa ang tanikala.
+5087|Kunin ang araw na ito.
+5088|TARA NA
+5089|Bago sa System?
+5090|Rank, XP, ang Compound Effect, ang stats mo —
+5091|ipinaliliwanag lahat ng manual, nang malinaw.
+5092|BASAHIN ANG MANUAL
+5093|Baka mamaya
+5094|Magdagdag ng Tala
+5095|Iskedyul
+5096|Lahat ng Streak
+5097|Kasalukuyan
+5098|Pinakamahaba
+5099|PAALALA
+5100|ISKEDYUL
+5101|May Tumatawag
+5102|E-RANK
+5103|Co-op Hunt
+5104|Kasaysayan
+5105|Walang Aktibong Hunt
+5106|Tumawag ng kakampi
+5107|Tanggapin Lahat
+5108|Kasaysayan ng Hunts
+5109|Wala Pang Hunt
+5110|TAPOS ANG HUNT
+5111|E-Rank · Defeated
+5112|HULING DROP
+5113|KASAYSAYAN NG HUNTS
+5114|E-RANK BOSS
+5115|URI NG STAT
+5116|DALAS
+5117|KAILANGAN PARA SA KILL
+5118|HUNT
+5119|HINAHABOL MULA —
+5120|Itigil ang Hunt
+5121|Bilang lang habang hinahabol · 3 nang sabay
+5122|Umabot sa D rank para lumaban
+5123|KASALUKUYANG PROGRESS
+5124|AWA SA RELIC
+5125|Lumalaki sa bawat kill
+5126|100K STEP CLUB
+5127|Nakapagtala ang hunter na ito ng 100,000+ verified na hakbang sa isang linggo.
+5128|Sumali
+5129|Mga linggong nakapasok
+5130|Huling nakapasok
+5131|Bine-verify ng Apple Health ang bawat hakbang sa leaderboard. Permanente ang Club — kapag nakuha, sa iyo na habambuhay.
+5132|GLOBAL · RANKING
+5133|Global Rankings
+5134|Mula sa Apple Health data mo. Real-time na ranking laban sa bawat hunter sa leaderboard.
+5135|Stats lang na nabe-verify ng Apple Health ang may ranking.
+5136|Pinakamataas na Floor
+5137|Collection
+5138|Ngayong Linggo
+5139|100K Club
+5140|Mga Kaibigan
+5141|HUNTER · PROFILE
+5142|MAG-SWIPE PARA ISARA
+5143|AWAKENED · FOUNDER
+5144|Gear Power
+5145|Equipment Build
+5146|/ 8 Suot
+5147|Mga Bonus ng Equipment
+5148|Mga Bonus ng Set
+5149|Walang aktibong set
+5150|PUMILI NG RELIC
+5151|Mag-tap ng natuklasang relic para isuot sa build mo.
+5152|Wala pang natutuklasang relic. Tumalo ng mga boss para sa una mong relic.
+5153|Rarity
+5154|Pinagmulan
+5155|I-HUNT ANG BOSS
+5156|ANG TATLONG STAT
+5157|Bawat panalo ay nagte-train sa tatlo. Pinakamalaki ang sa pinili mo.
+5158|: gaano kalakas ang tama mo
+5159|: gaano karami ang kaya mong saluhin
+5160|: sino ang unang aatake, at gaano kadalas kang tumama at mag-crit
+5161|Nagdadagdag din ang bawat level ng 2% sa ibinibigay ng mga relic mo sa stat na iyon, hanggang 40% sa level 20.
+5162|Mga paraan para kumita
+5163|Ekonomiya ng boss · kada rank
+5164|KITA SA KILL
+5165|BAYAD SA LABAN
+5166|Mga paraan para gumastos
+5167|The Marketplace
+5168|Bumili at magbenta ng relics
+5169|Hindi naibabalik ang mga taya
+5170|Kapag huminto nang maaga, wala na ang bayad.
+5171|TINGNAN ANG MGA TRANSAKSIYON
+5172|SOULS LEDGER
+5173|Mga Transaksiyon
+5174|Drop History
+5175|Listahan
+5176|Ang guild mo at ang mga feat na naitala nila.
+5177|FEATS · HULING 24H
+5178|Mga Feat Ngayon
+5179|Mga panalo at milestone na naitala mula hatinggabi.
+5180|✦ RAID GATE
+5181|The Inner Court
+5182|Kill Log
+5183|KABUUANG KILLS
+5184|PINAKAMATAAS NA RANK
+5185|HUNTS · 7D
+5186|PORSIYENTO NG PANALO
+5187|SOULS · 7D
+5188|I-tap para pumili ng emoji
+5189|ORAS NG ARAW
+5190|GABI
+5191|Goal
+5192|3,000 hakbang
+5193|7 oras
+5194|6 hrs
+5195|7 hrs
+5196|8 hrs
+5197|9 hrs
+5198|📅 PAALALA
+5199|✕ Alisin ang emoji
+5200|Magsimula nang mabilis
+5201|I-CLEAR
+5202|PAUNAWA NG SYSTEM
+5203|Hindi Muna
+5204|LUMABAS
+5205|AYUSIN
+5206|HANDA NA ANG SANDALI MO
+5207|I-share ang Hunter Report mo
+5208|I-SHARE ANG SANDALING ITO
+5209|Alias at mga kabuuan mo lang ang makikita.
+5210|Ang System
+5211|Hayaang tawagin ka
+5212|pabalik ng system
+5213|Mga Notification
+5214|Nagpapadala ang Awakened ng mga paalala para tulungan kang simulan ang araw, bantayan ang momentum, at tapusin nang maayos.
+5215|Kapag handa na ang hunt, kapag may kaibigang nag-hunt kasama mo, at kapag matatapos na ang streak mo ngayong gabi.
+5216|Tingnan ang mga layunin ngayon.
+5217|ORAS
+5218|MINUTO
+5219|Momentum Check
+5220|Bantayan ang tanikala bago lumipas ang araw.
+5221|Evening Closeout
+5222|Tapusin ang natitira. Isara ang araw.
+5223|Walang spam. Ikaw ang may kontrol.
+5224|Alok ng System
+5225|Piliin kung kailan ka tatawagin pabalik ng system
+5226|Gumamit na lang ng emoji
+5227|NAGBAGO ANG CLASS
+5228|MALIGAYANG PAGBABALIK
+5229|Kahapon, nanalo ang landas ng hindi nagising.
+5230|Ngayon, iba ang pinili mo.
+5231|Mag-tap kahit saan para isara
+5232|KINIKILALA KA NG SYSTEM
+5233|Gumalaw ka sa totoong mundo.
+5234|Nakita ito ng system — at sumagot.
+5235|📜 ANG SIMULA
+5236|⚔️ NAGHIHINTAY ANG LANDAS
+5237|Piliin ang Landas Mo
+5238|Napatunayan mo ang husay mo sa maraming disiplina.
+5239|Personal Records
+5240|🏆 BAGONG RECORD
+5241|PERSONAL BEST
+5242|PATAWAD SA STREAK
+5243|Resilience XP
+5244|Kapag talagang naputol ang streak at bumalik ka, may bonus XP ayon sa tagal ng pagkawala:
+5245|(1-3 / 4-7 / 8-30 / 30+ araw).
+5246|PERPEKTONG ARAW
+5247|· PERPEKTO
+5248|Ngayon ·
+5249|XP na nakuha
+5250|MAG-TAP KAHIT SAAN PARA MAGPATULOY
+5251|Araw-araw
+5252|Lunes hanggang Biyernes
+5253|Sabado at Linggo
+5254|Isang notification sa oras na pinili mo. Sa mga nakaiskedyul na araw lang.
+5255|Kabuuang XP
+5256|I-SHARE ANG HUNTER REPORT MO
+5257|TUMAAS ANG DIVISION
+5258|Ano ang Bago
+5259|MEMBERSHIP
+5260|✦ WALANG ENTRANCE FEE · MEMBER STATUS
+5261|Mag-sign in at i-save ang progress mo
+5262|Naglalaro ka bilang guest. Panatilihin ang hunter mo habambuhay.
+5263|ACCOUNT
+5264|Cloud backup
+5265|Tinitingnan…
+5266|Mag-back up ngayon
+5267|Mag-sign out
+5268|Ibalik ang mga binili
+5269|May mas naunang kopya ng progress ng device na ito (bago ang huling pagpapalit ng account,
+5270|) na itinatago nang 7 araw. Kapag ibinalik, papalitan nito ang nasa device ngayon.
+5271|MGA NOTIFICATION
+5272|0 aktibo
+5273|Pahintulot ng system
+5274|I-set up ang notifications
+5275|Kailangan ng iOS app para sa mga paalala.
+5276|Araw-araw na paalala ng system
+5277|Paalala sa streak
+5278|Mula
+5279|I-pause ang notifications
+5280|24 oras
+5281|7 araw
+5282|Kasalukuyan: Aktibo
+5283|Kanselahin ang pause
+5284|APPLE HEALTH
+5285|Kailangan ng iOS app para sa Apple Health.
+5286|Hakbang, tulog at workout
+5287|Naka-pause ang auto-verify.
+5288|Bilang lang ang data na naitala ng iPhone o Apple Watch mo. Hindi bilang ang mga mano-manong inilagay sa Health.
+5289|I-manage ang access sa data
+5290|Pinaaandar ng mga hakbang, tulog, workout at hagdan mo ang mga hunt, ang Worldgate at ang boards. Nananatili sa device mo ang data mo; ipinadadala lang ang mga kabuuang pinili mong isali sa ranking.
+5291|Kung tinanggihan mo dati, kailangan mong i-on ang Steps sa iPhone Settings → Privacy & Security → Health → Awakened.
+5292|TUNOG
+5293|Lakas ng tunog
+5294|Lakas ng musika
+5295|Lakas ng SFX
+5296|ITSURA
+5297|TULONG AT TUNGKOL
+5298|Field Manual
+5299|Mag-report ng problema
+5300|Sa email
+5301|Credits at mga lisensiya
+5302|Panoorin ulit ang paggising
+5303|Walang mase-save
+5304|Mga talang hindi dapat umiral
+5305|I-rate ang Awakened
+5306|Bersyon
+5307|COMMUNITY
+5308|LEGAL
+5309|Mapanganib na bahagi
+5310|I-reset ang lahat ng progress
+5311|Burahin ang account
+5312|Nagsa-sign out…
+5313|Tara Na
+5314|Sigurado ka ba?
+5315|Mabubura habambuhay ang lahat ng progress mo: rank, XP, stats, streaks, gear at achievements.
+5316|Huling Babala
+5317|I-type ang
+5318|sa ibaba para burahin habambuhay ang lahat ng data.
+5319|Burahin Lahat
+5320|Burahin ang account mo?
+5321|Buburahin nito habambuhay ang account mo, ang rank mo sa leaderboard, at ang global identity mo. Mananatili sa device na ito ang mga drop, souls at stats mo, pero mawawala ang hunter name at rank mo.
+5322|Hindi na ito mababawi.
+5323|sa ibaba para kumpirmahin:
+5324|Ibalik mula sa backup?
+5325|Ito ay
+5326|PAPATONG
+5327|sa lahat ng kasalukuyang data mo: drops, souls, XP at progress. Kailangan mong mag-sign in ulit pagkatapos.
+5328|Siguraduhing may bagong backup ka ng kasalukuyang estado bago magpatuloy. Hindi na ito mababawi.
+5329|Pumili ng File
+5330|Ibalik ang backup na ito?
+5331|Mapapatungan ang kasalukuyang data mo. Isa-sign out ka at kailangan mong mag-sign in ulit.
+5332|Ibalik ngayon
+5333|Hindi valid ang backup file
+5334|Hindi valid na Awakened backup ang file na ito. Pumili ng ibang file.
+5335|+{0} hagdan
+5336|+{0} souls (daily bonus)
+5337|+{0} hakbang
+5338|+{0}% attack, {1} round
+5339|, malayong mas mababa sa {0} na kailangan sa boss na ito. Halos hindi nananalo ang mga pares na ganoon kababa.
+5340|, mas mababa sa {0} na kailangan sa boss na ito.
+5341|/ {0} hagdan ngayon
+5342|/ {0} gabi
+5343|/ {0} gabing {1}
+5344|1 sa {0}
+5345|8,000 hakbang kada araw: kalahati ng panganib ng kamatayan kumpara sa 4,000.
+5346|Isang lumulutang na multo na umaawit sa mga bubungan pagdapit-hapon. Hindi nito tinatakot ang mga hindi mapakali; hinihintay nito sila. Bigyan ito ng tatlong tunay na gabi ng pahinga sa isang linggo at magiging katahimikan ang awit nito.
+5347|APEX
+5348|Yugto I
+5349|Yugto II
+5350|Yugto III
+5351|Pagkatapos ng kill.
+5352|Ulit. {0} Pumili ng isa.
+5353|Apex-class
+5354|Auras
+5355|Awtomatikong balita
+5356|Hindi nagsimula ang Awakened
+5357|BOND
+5358|BOSS
+5359|BUG
+5360|BUGS
+5361|Magsunog ng hindi bababa sa {0} active calories (Apple Health Active Energy) sa hunt. Bilang ang kahit anong galaw: lakad, workout, abalang araw. Hindi bilang ang calories na mano-manong inilagay sa Apple Health.
+5362|Magsunog ng {0} active calories sa isang araw
+5363|CAPE
+5364|NA-CLEAR: FLOOR {0}
+5365|COMMUNITY BOARD
+5366|CRIT!
+5367|Umakyat ng hindi bababa sa {0} verified na hagdan (Apple Health) sa loob ng 24-oras na hunt. Pinagsasama — bilang ang bawat hagdan.
+5368|Umakyat ng {0}+ verified na hagdan bago maubos ang oras
+5369|Crimson
+5370|TINALO: {0}
+5371|DUEL
+5372|Kinulang sa tulog ang araw {0}. Maagang natapos ang takbo.
+5373|Natalo {0} ang nakalipas
+5374|Level ng Depensa
+5375|Drop mula kay {0} at sa bawat weekly boss
+5376|Drop mula kay {0} +{1}
+5377|Drop mula kay {0} at sa bawat weekly boss
+5378|ELIXIR
+5379|PUMASOK SA GATE
+5380|PANTAY
+5381|Tabla pagkatapos ng {0} turn
+5382|{0} souls at isang relic ang makukuha ng bawat hunter kapag bumagsak ito.
+5383|APOY
+5384|UNANG MAY HAWAK: {0}
+5385|FLOOR 105 · ANG HULING FLOOR
+5386|FLOOR {0} · ANG HULING FLOOR
+5387|PUNO
+5388|Piging
+5389|Bayad: {0} souls · may {1} ka. Bawat panalo ang nagbabayad sa susunod.
+5390|Unang nakita {0}
+5391|Unang kill · {1} · {2}
+5392|Unang kill · {1} · {2} · doble
+5393|Unang kill · {1} · {2} · susunod na ihahayag
+5394|Unang kill · {1} · {2} · nabenta sa {3} souls
+5395|Sabihin muna sa sarili kung ano ang gusto mong maging; tapos gawin ang kailangan mong gawin.
+5396|Floor {0}–{1} · susunod: {2}
+5397|Anyo
+5398|HELM
+5399|SIYA. o SIYA.
+5400|MAINIT
+5401|Malakas ang nananaig sa iba; makapangyarihan ang nananaig sa sarili.
+5402|Kumapit ka.
+5403|Mainit
+5404|IDEYA
+5405|SA ISANG ARAW
+5406|MAG-IMBITA NG KAIBIGAN
+5407|Kung hindi tama, huwag gawin; kung hindi totoo, huwag sabihin.
+5408|Ito ang una sa listahan ngayon.
+5409|Jab o Hook
+5410|Hindi sapat ang alam; kailangang gamitin. Hindi sapat ang gusto; kailangang gawin.
+5411|Wika
+5412|Huling pagkakataon. Pumili nang mabuti. {0} Pumili ng isa.
+5413|Tahimik ang nakaraang linggo. Bagong simula ang linggong ito ngayon.
+5414|Naiwang bukas
+5415|Subukan natin ang isang eksperimento.
+5416|Naka-lock: {0} sa iyo
+5417|Naka-lock: {0} kay {1}
+5418|Natalo sa loob ng {0} turn
+5419|Natalo sa loob ng {0} turn
+5420|MEGA
+5421|SABLAY
+5422|Bagong boss muna, tapos mga kulang na drop. Naitira ang target mo.
+5423|Bagong boss muna, tapos mga kulang na drop. Naitira ang {0} target mo.
+5424|Bilang ang susunod na araw
+5425|Susunod: {0} · kailangan pa ng {1}
+5426|Hindi sa iyo, hindi sa iba. Walang phone number, address, o totoong pangalan na hindi mismo ibinahagi ng may-ari.
+5427|ISANG MARKA PA SA {0}
+5428|{0} rank ang kailangan para magbukas ng topic; {1} rank para mag-reply. Puwedeng magbasa ang lahat. Mag-hunt muna, tapos magsalita.
+5429|I-POST
+5430|PWR
+5431|Bayad na dati
+5432|PAHINGA
+5433|RING
+5434|PAGKABULOK
+5435|Rare na item
+5436|Nasalamin — walang tinamaan ang {0}.
+5437|Nasalamin — bumalik ang {0}.
+5438|Pina-parry ito ng Refuse: walang damage, at gaganti ka. O gumastos ng dalawang bahagi ng Surge para mag-parry.
+5439|Ibinabalik ng Refuse ang sumpa sa kalaban.
+5440|Tumakbo kapag kaya, maglakad kung kailangan, gumapang kung talagang kailangan; basta huwag sumuko.
+5441|NAKITA
+5442|PUMILI NG SANDATA
+5443|PUMILI NG {0}
+5444|NAIPADALA
+5445|BUMILI NG SUPPLIES
+5446|SIGNET
+5447|SLOT
+5448|PALITAN ANG {0}
+5449|Sumali sa army mo ang shadow ni {0}.
+5450|Matulog nang {0}+ oras
+5451|Level ng Bilis
+5452|Staff of the Dreaming Court
+5453|Nandito pa rin.
+5454|Bagyo ng
+5455|Level ng Lakas
+5456|Tinatawag ang Echo ni {0}
+5457|Sundering
+5458|USAPAN
+5459|ANG TUKTOK
+5460|TOP
+5461|TURN
+5462|DALAWANG MARKA PA SA {0}
+5463|Ikuwento sa susunod na hunter kung paano mo ito pinabagsak; walang maniniwalang nakapapatay ng boss ang paglalakad hangga't hindi nababasa mula sa nakagawa nito.
+5464|Sabihin sa amin ang nangyari
+5465|The Ashen Acolyte
+5466|The Ashen Drifter
+5467|The Ashen Forsworn
+5468|The Ashen Herald
+5469|The Ashen Husk
+5470|The Ashen Marauder
+5471|The Ashen Outcast
+5472|The Ashen Penitent
+5473|The Ashen Pilgrim
+5474|The Ashen Revenant
+5475|The Ashen Sentinel
+5476|The Ashen Shade
+5477|The Ashen Stalker
+5478|The Ashen Vagrant
+5479|The Bleak Acolyte
+5480|The Bleak Drifter
+5481|The Bleak Forsworn
+5482|The Bleak Herald
+5483|The Bleak Husk
+5484|The Bleak Marauder
+5485|The Bleak Outcast
+5486|The Bleak Penitent
+5487|The Bleak Pilgrim
+5488|The Bleak Reaver
+5489|The Bleak Revenant
+5490|The Bleak Sentinel
+5491|The Bleak Shade
+5492|The Bleak Stalker
+5493|The Bleak Vagrant
+5494|The Bleak Warden
+5495|The Brute
+5496|The Brutes
+5497|The Cinder Acolyte
+5498|The Cinder Drifter
+5499|The Cinder Forsworn
+5500|The Cinder Herald
+5501|The Cinder Husk
+5502|The Cinder Marauder
+5503|The Cinder Outcast
+5504|The Cinder Penitent
+5505|The Cinder Pilgrim
+5506|The Cinder Reaver
+5507|The Cinder Revenant
+5508|The Cinder Sentinel
+5509|The Cinder Shade
+5510|The Cinder Stalker
+5511|The Cinder Vagrant
+5512|The Cinder Warden
+5513|The Dread Acolyte
+5514|The Dread Drifter
+5515|The Dread Forsworn
+5516|The Dread Herald
+5517|The Dread Husk
+5518|The Dread Marauder
+5519|The Dread Outcast
+5520|The Dread Penitent
+5521|The Dread Pilgrim
+5522|The Dread Reaver
+5523|The Dread Revenant
+5524|The Dread Sentinel
+5525|The Dread Shade
+5526|The Dread Stalker
+5527|The Dread Vagrant
+5528|The Dread Warden
+5529|The First Vial
+5530|Nabasag ang Gatewarden
+5531|Napatay ang Gatewarden.
+5532|Sumuray ang Gatewarden.
+5533|The Gaunt Acolyte
+5534|The Gaunt Drifter
+5535|The Gaunt Forsworn
+5536|The Gaunt Herald
+5537|The Gaunt Husk
+5538|The Gaunt Marauder
+5539|The Gaunt Outcast
+5540|The Gaunt Penitent
+5541|The Gaunt Pilgrim
+5542|The Gaunt Reaver
+5543|The Gaunt Revenant
+5544|The Gaunt Sentinel
+5545|The Gaunt Shade
+5546|The Gaunt Stalker
+5547|The Gaunt Vagrant
+5548|The Gaunt Warden
+5549|The Grim Acolyte
+5550|The Grim Drifter
+5551|The Grim Forsworn
+5552|The Grim Herald
+5553|The Grim Husk
+5554|The Grim Marauder
+5555|The Grim Outcast
+5556|The Grim Penitent
+5557|The Grim Pilgrim
+5558|The Grim Reaver
+5559|The Grim Revenant
+5560|The Grim Sentinel
+5561|The Grim Shade
+5562|The Grim Stalker
+5563|The Grim Vagrant
+5564|The Grim Warden
+5565|The Hollow Acolyte
+5566|The Hollow Drifter
+5567|The Hollow Forsworn
+5568|The Hollow Herald
+5569|The Hollow Husk
+5570|The Hollow Marauder
+5571|The Hollow Outcast
+5572|The Hollow Penitent
+5573|The Hollow Pilgrim
+5574|The Hollow Reaver
+5575|The Hollow Revenant
+5576|The Hollow Sentinel
+5577|The Hollow Shade
+5578|The Hollow Stalker
+5579|The Hollow Vagrant
+5580|The Hollow Warden
+5581|The Iron Acolyte
+5582|The Iron Drifter
+5583|The Iron Forsworn
+5584|The Iron Herald
+5585|The Iron Husk
+5586|The Iron Marauder
+5587|The Iron Outcast
+5588|The Iron Penitent
+5589|The Iron Pilgrim
+5590|The Iron Reaver
+5591|The Iron Sentinel
+5592|The Iron Shade
+5593|The Iron Stalker
+5594|The Iron Vagrant
+5595|Ang Hari o Reyna
+5596|The Maker
+5597|The Mourn Acolyte
+5598|The Mourn Drifter
+5599|The Mourn Forsworn

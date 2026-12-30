@@ -1,0 +1,800 @@
+4000|Hindi naipadala ang request.
+4001|GLOBAL
+4002|{0} PA SA {1}
+4003|PINAKAMATAAS NA TIER
+4004|ARENA RATING · SEASON 1
+4005|Tier {0}
+4006|Tumatawag…
+4007|Epic
+4008|One of One
+4009|Naabot ang S+ rank
+4010|Panatilihin ang pact flame sa isang kaibigan nang 30 araw
+4011|Pinakamahabang flame
+4012|Tatlumpung araw · isang pact flame
+4013|Pact flame na umabot ng 30 araw
+4014|Magpabangon ng 10 shadow
+4015|Sampung shadow ang bumangon
+4016|Buksan ang app nang 30 araw na sunod-sunod
+4017|Sunod-sunod
+4018|Tatlumpung araw na sunod-sunod
+4019|I-clear ang Floor 90 ng Ascent
+4020|Na-clear ang Floor 90
+4021|Pumatay ng 200 boss
+4022|Boss kills
+4023|Dalawang daang boss ang napatay
+4024|Naabot ang S rank
+4025|Hakbang mula noon
+4026|Pumatay ng 50 boss at mag-workout sa 10 araw
+4027|Limampung boss, sampung workout
+4028|Pumatay ng 50 boss
+4029|Mga araw ng workout
+4030|Mag-workout nang 30 minuto sa 10 araw
+4031|Naabot ang A rank
+4032|I-clear ang Floor 50 ng Ascent
+4033|Na-clear ang Floor 50
+4034|Maglakad ng 15,000 hakbang sa isang araw
+4035|I-clear ang Floor 100 ng Ascent
+4036|Na-clear ang Floor 100
+4037|Manalo ng 10 hunt kasama ang kaibigan at maglakad ng 500,000 hakbang
+4038|Sampung panalong hunt, 500,000 hakbang
+4039|Manalo ng 10 hunt kasama ang kaibigan
+4040|Maglakad ng 500,000 hakbang
+4041|Manalo ng 25 trio hunt
+4042|Mga panalong trio
+4043|Dalawampu't limang panalong trio
+4044|Manalo ng trio sa bawat rank at matulog nang 7 oras sa 30 gabi
+4045|Bawat trio rank, tatlumpung magandang gabi
+4046|Mga rank na napanalunan
+4047|Manalo ng trio hunt sa bawat rank, D hanggang A
+4048|Magandang gabi ng tulog
+4049|Matulog nang 7 oras o higit pa sa 30 gabi
+4050|Matapos sa top 3 ng Worldgate
+4051|Mga podium
+4052|Isang podium sa Worldgate
+4053|Drop mula kay Erebus, 1 sa 25
+4054|Kinuha mula kay Erebus
+4055|Drop mula sa kahit anong B-rank boss, 1 sa 100
+4056|Drop mula sa B-rank boss
+4057|Drop mula sa kahit anong C-rank boss, 1 sa 200
+4058|Drop mula sa C-rank boss
+4059|Ginawa para sa isang hunter
+4060|Ginawa para kay Galilea
+4061|Ang Pag-akyat
+4062|Ang Hunt
+4063|Ang mga Gate
+4064|Ang Daan
+4065|Ang Kayamanan
+4066|Founders
+4067|I-clear ang Floor 101 ng Ascent
+4068|Na-clear ang Floor 101
+4069|I-clear ang Floor 102 ng Ascent
+4070|Na-clear ang Floor 102
+4071|I-clear ang Floor 103 ng Ascent
+4072|Na-clear ang Floor 103
+4073|I-clear ang Floor 104 ng Ascent
+4074|Na-clear ang Floor 104
+4075|I-clear ang Floor 105, ang tuktok ng tore
+4076|Na-clear ang Floor 105
+4077|S+ prestige
+4078|Umabot sa S+ prestige
+4079|Awakened Arena tier
+4080|Umabot sa Awakened tier ng Arena
+4081|Awakened arena tier
+4082|Pumatay ng 500 boss
+4083|Limang daang boss ang napatay
+4084|Talunin ang Grinning God
+4085|The Grinning God, natalo
+4086|The Gatewarden, 1 sa 50
+4087|Drop mula sa The Gatewarden sa Co-op Gate 1
+4088|Drop ng The Gatewarden
+4089|Mga D-rank boss, 1 sa 100
+4090|Drop mula sa kahit anong D-rank boss, 1 sa 100
+4091|Drop mula sa D-rank boss
+4092|Mga C-rank boss, 1 sa 100
+4093|Drop mula sa kahit anong C-rank boss, 1 sa 100
+4094|Mga B-rank boss, 1 sa 50
+4095|Drop mula sa kahit anong B-rank boss, 1 sa 50
+4096|Kahit anong boss, 1 sa 200
+4097|Drop mula sa kahit anong boss, 1 sa 200
+4098|Drop mula sa boss
+4099|Maglakad ng 100,000 hakbang sa isang linggo
+4100|Pinakamagandang linggo
+4101|Panatilihin ang streak sa lakad o tulog nang 30 araw
+4102|Pinakamahabang streak
+4103|Tatlumpung araw, ipinangako at tinupad
+4104|Panatilihin ang streak nang 365 araw
+4105|365-araw na streak
+4106|Mga relic na naitala
+4107|Ang Collection Log, kumpleto
+4108|Magkaroon ng isang mega-rare
+4109|Mga mega-rare
+4110|Isang mega-rare, sa iyo na
+4111|Kunin ang lahat ng 3 mega-rare
+4112|Lahat ng tatlong mega-rare
+4113|Para sa Founders lang · 20 ang mayroon
+4114|Para sa Founders lang
+4115|Isa sa unang dalawampu
+4116|Drop sa Holiday Gate
+4117|Drop mula sa Holiday Gate
+4118|I-clear ang bawat {0}-rank boss
+4119|Na-clear ang bawat {0}-rank boss
+4120|Gilded
+4121|Rank-forged
+4122|Naabot ang C rank
+4123|Obsidian
+4124|Pumatay ng 100 boss
+4125|Isang daang boss ang napatay
+4126|Runebound
+4127|Ivory
+4128|Sumali sa 100K Step Club, o maging Founder
+4129|Ang 100K Step Club, o Founder
+4130|Violet
+4131|Teal
+4132|Panatilihin ang streak nang 30 araw
+4133|30-araw na streak
+4134|Rose
+4135|Frost
+4136|I-clear ang Floor 40 ng Ascent
+4137|Na-clear ang Floor 40
+4138|Dawn
+4139|Void
+4140|Stardust
+4141|Gold Motes
+4142|I-clear ang Floor 25 ng Ascent
+4143|Na-clear ang Floor 25
+4144|Embers
+4145|Stormlight
+4146|I-clear ang Floor 75 ng Ascent
+4147|Na-clear ang Floor 75
+4148|Void Wisps
+4149|Mythics
+4150|Mga mythic weapon
+4151|Humanap ng mythic weapon
+4152|May nahanap na mythic weapon
+4153|LAHAT NG 3 MYTHIC
+4154|{0} MYTHICS
+4155|God Slayer
+4156|Napatay ang Grinning God
+4157|Manalo sa raid laban sa The Grinning God
+4158|Napatay ang The Grinning God
+4159|GOD SLAYER ×{0}
+4160|GOD SLAYER
+4161|Weekly Champion
+4162|Mga linggo sa #1
+4163|Tapusin ang linggo na #1 sa Steps board
+4164|Isang linggo sa #1
+4165|LINGGUHANG #1 ×{0}
+4166|LINGGUHANG #1
+4167|Anomaly Hunter
+4168|Mga nakatagong quest na nahanap
+4169|Humanap ng 5 nakatagong quest
+4170|Limang nakatagong quest ang nahanap
+4171|{0} ANOMALIES
+4172|Everest
+4173|Mga hagdang naakyat
+4174|Umakyat ng 2,903 hagdan, kasintaas ng Everest
+4175|Naakyat ang Everest
+4176|EVEREST ×{0}
+4177|NAAKYAT ANG EVEREST
+4178|Million Steps
+4179|Isang milyong hakbang ang nalakad
+4180|1,000,000 HAKBANG
+4181|100K weeks
+4182|Isang linggong 100,000 hakbang
+4183|100K CLUB{0}
+4184|200K Week
+4185|Maglakad ng 200,000 hakbang sa isang linggo
+4186|Isang linggong 200,000 hakbang
+4187|200K WEEK
+4188|300K Week
+4189|Maglakad ng 300,000 hakbang sa isang linggo
+4190|Isang linggong 300,000 hakbang
+4191|300K WEEK
+4192|Prestige
+4193|Umakyat lampas sa S+ rank
+4194|Prestige lampas sa S+
+4195|PRESTIGE {0}
+4196|Magpabangon ng shadow
+4197|May shadow na bumangon
+4198|{0} SHADOW{1}
+4199|Worldgate MVP
+4200|Mga podium sa Worldgate
+4201|Manguna sa damage sa isang Worldgate
+4202|{0}WORLDGATE MVP
+4203|Isang araw na 15,000 hakbang
+4204|{0} SA ISANG ARAW
+4205|20K Day
+4206|Maglakad ng 20,000 hakbang sa isang araw
+4207|Isang araw na 20,000 hakbang
+4208|20K DAY
+4209|THE WARDROBE
+4210|{0}Skins
+4211|{0}Backgrounds
+4212|{0}Tinta
+4213|{0}Auras
+4214|{0}Pins
+4215|{0}Frames
+4216|{0}Ultimates
+4217|Binili{0}
+4218|Nakuha · {0}{1}
+4219|DROP SA GATE
+4220|1 SA {0}
+4221|The Elite Eight
+4222|The Rising
+4223|The Outsiders
+4224|Mga Skin Mo
+4225|Sa Iyo Lang
+4226|Rank {0} · {1}
+4227|DEFAULT
+4228|Basic
+4229|Nakuha · {0}
+4230|RANK {0} / {1}
+4231|Alisin ang {0}
+4232|Pins · {0} sa {1}
+4233|WALANG PINS
+4234|Default
+4235|The Smithy
+4236|The Inkwell
+4237|The Elements
+4238|The Pins
+4239|The Ultimates
+4240|Ang rank mo
+4241|Ang tier mo
+4242|/ Awakened
+4243|Mga boss na na-clear
+4244|ang mayroon
+4245|Matatapos
+4246|Ene 1
+4247|{0}{1} sa {2}
+4248|Nakaraan
+4249|Susunod
+4250|RANK {0} · {1}
+4251|HOLIDAY DROP
+4252|GINAWA PARA SA IYO
+4253|ITAKDA SA CARD
+4254|ISUOT ANG DALAWA
+4255|Hindi mo pa puwedeng isuot ang skin na iyan.
+4256|Awakened Premium
+4257|Miyembro ka na. Salamat.
+4258|✓ Aktibo ang membership
+4259|I-manage o kanselahin kahit kailan sa Settings → Apple ID → Subscriptions.
+4260|Ang buong membership. Kanselahin kahit kailan.
+4261|Buwanan — {0}/buwan
+4262|Taunan — {0}/taon · TIPID NG 33%
+4263|Restore Purchases
+4264|Terms of Use
+4265|Privacy Policy
+4266|Libreng co-op hunts
+4267|Tumawag at sumagot nang walang entrance fee.
+4268|Member status
+4269|Bawat bagong benepisyo ng membership, sa sandaling lumabas ito.
+4270|Malapit nang magbukas ang Premium — salamat sa suporta.
+4271|✦ Welcome sa Awakened Premium.
+4272|Natanggap ang bayad — lalabas ang membership mo maya-maya.
+4273|Mag-sign in muna gamit ang Apple — hindi puwedeng magkaroon ng membership ang guest
+4274|Magagamit ang Restore kapag bukas na ang pagbili.
+4275|Naibalik ang mga binili.
+4276|Walang maibabalik.
+4277|Subukan ang isa rito:
+4278|3–20 character · letra, numero, espasyo, _ at - lang.
+4279|May gumagamit na ng pangalang iyan — pumili ng iba.
+4280|Nag-expire ang sign-in. I-tap ulit ang Sign in with Apple.
+4281|Hindi makapag-sign in. Subukan ulit.
+4282|Hindi natuloy ang sign in — pakisubukan ulit.
+4283|HINAHABOL
+4284|GUTOM · 2×
+4285|Natalo ×{0}
+4286|Tingnan ang detalye ng {0}
+4287|Talo na ngayon
+4288|Talo na ngayong linggo
+4289|{0} strength · {1} / {2} kcal
+4290|{0} / {1} {2} · magkasunod
+4291|Wala pang boss na naghihintay. Bumalik kapag marami nang dungeon.
+4292|HOLIDAY GATE · HANGGANG ENE 1
+4293|{0}-RANK BOSS
+4294|🐾 BAKAS NG LOBO — libre araw-araw hanggang makuha mo ang Trail-Worn Boots.{0}
+4295|◈ SHADOW BOUND — kasama mong nagmamartsa si {0}.
+4296|◈ BUKAS ANG EXTRACTION — {0} sa loob ng {1}h, at babangon ito.
+4297|◈ Shadow 1 sa {0} · +{1}% Ascent
+4298|◆ S JACKPOT · {0}% kada kill: isang Sovereign relic, o mythic.
+4299|✉ THE CORRESPONDENCE · {0} liham{2} ›
+4300|{0}Strength workout{1}
+4301|{0} / {1} active kcal
+4302|sa loob ng {0} magkakasunod na araw{1}
+4303|· {0} na
+4304|{0} / {1} {2} — magkasunod
+4305|{0} / {1} hakbang
+4306|Umabot sa {0} rank para harapin ito
+4307|Umabot sa {0} rank para lumaban
+4308|HINAHABOL MULA {0}
+4309|NAUBOS ANG ORAS NG HUNT
+4310|MATATAPOS ANG HUNT SA {0}
+4311|MAG-HUNT ULIT
+4312|LABANAN ANG BOSS
+4313|{0} — {1} SOULS
+4314|Kailangan pa ng souls — paano kumita ›
+4315|Bayad na ang hunt na ito
+4316|Souls na magagamit
+4317|Bilang lang ang progress sa boss na ito habang hinahabol mo ito. Hanggang 3 boss ang puwede mong i-hunt nang sabay.
+4318|HINDI PUWEDE
+4319|Siguradong relic
+4320|Awa sa Rare
+4321|Nagre-reset sa Rare o Ultra
+4322|Awa sa Ultra
+4323|Ultra lang ang nagre-reset
+4324|Holiday Gate · Talo na
+4325|{0}-Rank · Natalo
+4326|MAG-HUNT ULIT — {0} SOULS
+4327|{0}I-share ang kill na ito
+4328|Itigil ang hunt kay {0}? Magre-reset ang kasalukuyan mong streak.
+4329|Halimaw na may dalawang ulo, at walang bulag na panig.
+4330|Nakapulupot ito sa lumang daan sa hangganan, isang ulo ang nakatanaw sa unahan, ang isa sa likuran. Walang nag-iisang manlalakbay ang nakalulusot sa dalawa. I-hunt ito kasama ang kakampi, at paghatian ang titig nito.
+4331|Dalawang hunter: 4,000 hakbang na pinagsama sa 24h
+4332|Sumama sa kapwa hunter. Sa loob ng 24 oras pagsali ng kakampi mo, maglakad kayo ng 4,000 verified na hakbang na pinagsama, isang daan para sa bawat ulo. Parehong bibigyan ng kill ang dalawang hunter.
+4333|BUMAGSAK ANG DALAWANG ULO
+4334|GUTOM PA RIN ANG MAW
+4335|Hindi ito humihinto para matulog. Ikaw rin.
+4336|Hanay ng mga nakabaluting anino na naglalakad sa daan sa hangganan mula nang matapos ang lumang digmaan — hindi nagpapahinga, hindi nakararating. Hindi ito mapapagod sa isang araw. Magdala ng kakampi, at pagurin ito sa loob ng dalawa.
+4337|Dalawang hunter: 12,000 hakbang na pinagsama sa 48h
+4338|Sumama sa kapwa hunter. Sa loob ng 48 oras pagsali ng kakampi mo, maglakad kayo ng 12,000 verified na hakbang na pinagsama — tagalan ang hanay na hindi nagpapahinga. Parehong bibigyan ng kill ang dalawang hunter.
+4339|HUMINTO ANG MARTSA
+4340|TULOY ANG MARTSA NG HANAY
+4341|Tatlong daan ang nagtatagpo kung saan ito naghihintay. Tig-iisa kayo.
+4342|Natutulog ito kung saan nagtatagpo ang tatlong daan at gumigising sa sandaling may tumapak sa isa. Alinmang daan ang piliin mo, tinatakbo nito ang dalawa pa. Magdala ng dalawang kakampi, tig-iisang daan, at wala na itong matatakbuhan.
+4343|Tatlong hunter: 9,000 hakbang na pinagsama sa 24h
+4344|Tumawag ng DALAWANG kakampi. Sa loob ng 24 oras mula nang mabuo ang grupo, maglakad kayong tatlo ng 9,000 verified na hakbang na pinagsama. Bibigyan ng kill ang lahat ng tatlong hunter.
+4345|MALAYA NA ANG SANGANDAAN
+4346|NANGANGASO PA RIN ANG HOUND
+4347|Hinahabol nito ang anumang tumatakbo. Kaya huwag tumakbo — at unahan ito nang magkasama.
+4348|Mahaba at mababang nilalang na nabubuhay para sa habulan: hindi ito kumakaripas, hindi napapagod, lapit lang nang lapit hanggang bumagsak ang biktima. Nauubos nito ang isang hunter. Dalawa, na nagpapalitan ng una at hindi humihinto, ang makauubos dito.
+4349|Dalawang hunter: 8,000 hakbang na pinagsama sa 24h
+4350|Sumama sa kapwa hunter. Sa loob ng 24 oras pagsali ng kakampi mo, maglakad kayo ng 8,000 verified na hakbang na pinagsama — patuloy na gumalaw, manatiling nauuna, at pagurin ang Dread. Parehong bibigyan ng kill ang dalawang hunter.
+4351|NAUBOS ANG LAKAS NG DREAD
+4352|TUMATAKBO PA RIN ANG DREAD
+4353|May koronang naghihintay sa itaas ng huling hagdan. Umakyat para kunin.
+4354|Hindi ito bumababa. Kahit minsan, hindi pa. Nasa dulo ng walang katapusang hagdan ang trono ng Hollow Monarch, at hinahayaan nitong ang akyatin ang magtanggal sa sinumang gustong makarating. Umakyat nang magkasama — hagdan kada hagdan — hanggang kapantay na ninyo ang korona, at hilahin ito pababa.
+4355|Dalawang hunter: 14 na hagdan na pinagsama sa 24h
+4356|NAKUHA ANG TRONO
+4357|NASA TRONO PA RIN ANG HARI
+4358|Dalawang bantay, dalawang daan. Higitan sila sa lakad AT sa akyat — nang magkasama.
+4359|Itinalaga silang magbantay sa mababang daan at sa mataas na hagdan, at nagutom sila sa puwesto hanggang pagbabantay na lang ang natira. Hindi sapat ang isang paraan: kailangang lakarin ang lupa AT akyatin ang hagdan. Dalawang hunter na naghahati sa layo at akyat ang mag-iiwan sa Gaunt Wardens nang walang binabantayan.
+4360|Dalawang hunter: 8,000 hakbang AT 6 na hagdan sa 24h
+4361|Sumama sa kapwa hunter. Sa loob ng 24 oras pagsali ng kakampi mo, maglakad ng 8,000 verified na hakbang AT umakyat ng 6 na verified na hagdan na pinagsama. PAREHONG kailangang maabot para matalo ang Wardens — paghatian ninyo kung paano ninyo gusto. Parehong bibigyan ng kill ang dalawang hunter.
+4362|BUMAGSAK ANG MGA WARDEN
+4363|NAKATAYO PA RIN ANG MGA WARDEN
+4364|Isang tinig ang naglalakad, isang tinig ang umaakyat. Patahimikin ang dalawa para matapos ang awit.
+4365|Umaawit ito sa dalawang tinig na hindi nagtatagpo — isang naglalakad sa mahabang patag na dilim, isang umiikot sa walang katapusang hagdan. Sagutin lang ang isa at lalakas ang isa pa. Lakarin ang una AT akyatin ang ikalawa, nang magkasama, at tatahimik na sa wakas ang Sundered Choir.
+4366|Dalawang hunter: 11,000 hakbang AT 8 hagdan sa 24h
+4367|Sumama sa kapwa hunter. Sa loob ng 24 oras pagsali ng kakampi mo, maglakad ng 11,000 verified na hakbang AT umakyat ng 8 verified na hagdan na pinagsama. PAREHONG kailangang maabot. Parehong bibigyan ng kill ang dalawang hunter.
+4368|NAPATAHIMIK ANG CHOIR
+4369|HINDI BUMIBIGAY ANG CHOIR
+4370|Tatlong gate, isang bantay. Hindi nito kayang hawakan lahat nang sabay.
+4371|Nakatayo ito kung saan tatlong gate ang bumubukas sa iisang dilim, at wala pang nakalampas, dahil isang gate lang ang binabantayan nito sa bawat pagkakataon. Tatlong hunter, tatlong gate, sabay-sabay, at kailangang pumili ang Sentinel.
+4372|Tatlong hunter: 16,500 hakbang na pinagsama sa 24h
+4373|Tumawag ng DALAWANG kakampi. Sa loob ng 24 oras mula nang mabuo ang grupo, maglakad kayong tatlo ng 16,500 verified na hakbang na pinagsama. Bibigyan ng kill ang lahat ng tatlong hunter.
+4374|NABULAG ANG SENTINEL
+4375|NAGBABANTAY PA RIN ANG SENTINEL
+4376|Isang titan, nahati sa dalawa. Magkaibang abot-tanaw ang nilalakad ng bawat kalahati.
+4377|Bago pa bumukas ang mga gate, may humati sa isang titan sa gitna — at nagpatuloy sa paglalakad ang dalawang kalahati. Magkahiwalay sila, isa ang umuubos sa mga daan, isa ang umuubos sa mga hagdan, at hindi kailanman naghihilom ang lupa sa pagitan. Walang hunter na makapagpapabagsak ng kalahating titan. Magdala ng partner, tig-iisang abot-tanaw, at isara ang sugat sa loob ng dalawang araw.
+4378|Dalawang hunter: 28,000 hakbang AT 16 na hagdan sa 48h
+4379|Sumama sa kapwa hunter. Sa loob ng 48 oras pagsali ng kakampi mo, maglakad ng 28,000 verified na hakbang AT umakyat ng 16 na verified na hagdan na pinagsama. PAREHONG kailangang maabot. Parehong bibigyan ng kill ang dalawang hunter.
+4380|NAGSARA ANG SUGAT
+4381|NAGLALAKAD PA RIN ANG MGA KALAHATI
+4382|Tatlong higante, isang katawan. Sabayan ang tatlo.
+4383|Tatlong higante ang iginapos sa iisang katawan para panatilihing sarado ang huling gate. May sariling lakad pa rin ang bawat isa sa loob nito, at walang nag-iisang hunter ang makasasabay sa tatlo. Magdala ng dalawang kakampi, sabayan ito hakbang sa hakbang, at mabubuwag ito.
+4384|Tatlong hunter: 21,000 hakbang na pinagsama sa 24h
+4385|Tumawag ng DALAWANG kakampi. Sa loob ng 24 oras mula nang mabuo ang grupo, maglakad kayong tatlo ng 21,000 verified na hakbang na pinagsama. Bibigyan ng kill ang lahat ng tatlong hunter.
+4386|NABUWAG ANG COLOSSUS
+4387|NAKATAYO PA RIN ANG COLOSSUS
+4388|Dalawang higante sa iisang pamatok. Walang gagalaw kung hindi lalakad ang dalawa.
+4389|Dalawang higante ang magkasalo sa iisang pamatok na bakal. May sariling daan ang bawat isa, at walang gagalaw kung hindi lalakad ang dalawa.
+4390|Dalawang hunter: tig-7,000 hakbang sa 24h
+4391|Bawat isa sa inyo ay maglalakad ng 7,000 verified na hakbang sa loob ng 24 oras. Hindi bilang sa isa ang sobrang hakbang ng isa. Parehong bibigyan ng kill ang dalawang hunter.
+4392|NABALI ANG PAMATOK
+4393|MATIBAY PA ANG PAMATOK
+4394|Dalawang umaakyat sa iisang kadena. Walang aangat nang mag-isa.
+4395|Dalawang may-pakpak na umaakyat ang magkasalo sa iisang kadena. May sariling hagdan ang bawat isa, at walang aangat kung hindi aangat ang dalawa.
+4396|Dalawang hunter: tig-8 hagdan sa 24h
+4397|Bawat isa sa inyo ay aakyat ng 8 verified na hagdan sa loob ng 24 oras. Hindi bilang sa isa ang sobrang hagdan ng isa. Parehong bibigyan ng kill ang dalawang hunter.
+4398|NAPUTOL ANG KADENA
+4399|MATIBAY PA ANG KADENA
+4400|Tatlong trono, isang gutom. Tatlong hunter ang kailangan para gutumin ito.
+4401|Tatlong nakokoronahang anino ang naghahari sa kailaliman, at iisa ang gutom nila: alinmang daan ang piliin ng isang hunter, dalawang trono pa ang nakatingin sa iba. Wala pang pares na nakapagpababa sa kanila. Magdala ng ikatlo — hatiin sa tatlo ang titig ng korte — at agawin ang kaharian sa ilalim nito.
+4402|Tatlong hunter: 12,000 hakbang na pinagsama sa 24h
+4403|Tumawag ng DALAWANG kakampi. Sa loob ng 24 oras mula nang mabuo ang grupo, maglakad kayong tatlo ng 12,000 verified na hakbang na pinagsama. Bibigyan ng kill ang lahat ng tatlong hunter.
+4404|IBINAGSAK ANG KORTE
+4405|NAGHAHARI PA RIN ANG KORTE
+4406|Hindi kailanman natulog ang kolonya. Hindi kailanman bumagsak ang hari nito.
+4407|Sa kailaliman ng gate, walang tigil na gumagawa ang kolonya — isang milyong paa, walang umaga, walang pahinga, at sa trono nito ay isang haring lila ang balat na hindi kailanman pumikit. Hindi matatalo sa dami ang kuyog niya at hindi matatalo sa sipag ang korte niya. Dalawang hunter ang tanging bulag niyang panig: higitan ang martsa ng kolonya sa araw, tapos gawin ang hindi kaya ng Hari — matulog, nang totoo, at gumising nang mas malakas kaysa sa kuyog.
+4408|Dalawang hunter: 51,000 hakbang + 43.5h tulog sa 72h
+4409|Sumama sa kapwa hunter. Sa loob ng 72 oras pagsali ng kakampi mo, maglakad ng 51,000 verified na hakbang AT mag-ipon ng 43.5 oras ng verified na tulog na pinagsama — 8,500 hakbang iyon at 7h 15m na tulog mula sa bawat isa, araw-araw sa loob ng tatlong araw. Parehong bibigyan ng kill ang dalawang hunter.
+4410|LUMUHOD ANG KOLONYA
+4411|HINDI NATUTULOG ANG HARI
+4412|Dalawang haring magkakadena ang pulso. Hindi mahihila ng isa ang isa.
+4413|Dalawang hari ang ikinadena sa pulso para sa digmaang ayaw ipatalo ng kahit sino. Hindi mahihila ng isa ang isa pababa. Tig-isa kayong pabagsakin.
+4414|Dalawang hunter: tig-8,500 hakbang sa 24h
+4415|Bawat isa sa inyo ay maglalakad ng 8,500 verified na hakbang sa loob ng 24 oras. Hindi bilang sa isa ang sobrang hakbang ng isa. Parehong bibigyan ng kill ang dalawang hunter.
+4416|BUMAGSAK ANG DALAWANG KORONA
+4417|NAKATAYO PA RIN ANG MGA HARI
+4418|Nahati sa gitna. Umaangat ang bawat kalahati sa sarili nitong pakpak.
+4419|May humati rito sa gitna, at umaangat pa rin ang bawat kalahati sa sarili nitong pakpak. Tig-isang kalahati kayong abutin at pabagsakin.
+4420|Dalawang hunter: tig-10 hagdan sa 24h
+4421|Bawat isa sa inyo ay aakyat ng 10 verified na hagdan sa loob ng 24 oras. Hindi bilang sa isa ang sobrang hagdan ng isa. Parehong bibigyan ng kill ang dalawang hunter.
+4422|BUMAGSAK ANG DALAWANG KALAHATI
+4423|UMAANGAT PA RIN ITO
+4424|Diyos na nakangisi dahil nabilang ka na nito.
+4425|Bumuo ng grupo ng apat hanggang anim na hunter. Sa loob ng 80 oras mula nang mabuo ang grupo, maglakad ng 200,000 verified na hakbang AT umakyat ng 200 verified na hagdan na pinagsama — hindi lumiliit ang goal, kaya mas mabigat ang parte ng bawat isa sa maliit na grupo. Bibigyan ng kill ang bawat hunter na naroon hanggang dulo, at puwedeng i-drop ng God ang isa sa tatlo nitong mythic weapon.
+4426|NAWALA ANG NGISI
+4427|KANINA PA ITO NAKANGITI
+4428|Hindi nagsimula ang hunt — ibinalik ang {0} souls.
+4429|RAID · {0}–{1} HUNTERS
+4430|TRIO · 3 HUNTERS
+4431|CO-OP · 2 HUNTERS
+4432|May grupo na — simula na ang hunt.
+4433|Sapat na ang mga hunter sa pila — mabubuo na ang grupo mo anumang oras.
+4434|Ikaw ang una sa pila. Sa sandaling may pumila pang hunter, magkasama na kayo.
+4435|{0} hunter ang nakapila · {1} ang kailangan para mabuo.
+4436|NASA PILA NG RAID
+4437|nasa pila
+4438|Puwede mong isara ang app — aabisuhan ka namin sa sandaling mabuo ang grupo mo.
+4439|UMALIS SA PILA
+4440|Bumagsak na si {0}!
+4441|Panalo ang co-op hunt mo{0}
+4442|— +{0} souls{1}
+4443|Natalo ni {0}
+4444|Kinulang ang co-op hunt mo. Tawagin ulit ang kakampi mo at subukan ulit.
+4445|Naipadala ang tawag sa {0} hunter{2}.
+4446|· {0} ang hindi natawag
+4447|Hanggang {0}{1} lang — mag-tap ng isa para palitan.
+4448|Magsimula na may {0} sa {1} hunter? Hindi lumiliit ang goal — mas mabigat ang parte ng maliit na grupo.
+4449|Ikaw: {0}
+4450|Umalis sa hunt na ito? Matatapos ito para kay {0} at mawawala ang progress.
+4451|Umalis ka sa grupo. Tuloy ang hunt nang wala ka.
+4452|Co-op, {0}{1} ang naghihintay ng sagot mo
+4453|Ubos na ang oras
+4454|Kasama lang ang tinanggap na kaibigan puwedeng mag-co-op.
+4455|May hunt ka na kasama ang hunter na iyan.
+4456|Pumili ng kaibigang hindi ang sarili mo.
+4457|Mababa pa ang rank ng hunter na iyan para sa hunt na ito{0}
+4458|Kailangan mo ng {0} para tawagin ang hunt na ito.
+4459|Hindi maabot ang server. Tingnan ang koneksiyon mo.
+4460|Nag-expire ang session mo. Mag-sign in ulit.
+4461|Masyadong mabilis, subukan ulit mamaya.
+4462|Kulang ang souls — {0} ang entrance fee ng hunt na ito.
+4463|Sa mga miyembro lang sumasagot ang The Grinning God.
+4464|Dapat miyembro ang bawat hunter sa raid na ito — pumili ng kakamping miyembro.
+4465|Nasa raid ka na. Isang raid lang sa bawat pagkakataon.
+4466|Kailangan ng hunter na iyan ang pinakabagong update para sa boss na ito.
+4467|Nasa raid na ang isa sa mga hunter na iyan.
+4468|Walang tulog sa Apple Health ng phone mo mula sa huling 7 gabi. Bilang ang tulog sa boss na ito.
+4469|Walang tulog sa Apple Health ang hunter na iyan mula sa huling 7 gabi. Bilang ang tulog sa boss na ito.
+4470|May nangyaring mali. Subukan ulit.
+4471|LIVE
+4472|NAGHIHINTAY
+4473|Mga hunt mo sa boss na ito
+4474|Kinulang ang hunt noong huli — hindi naabot ang goal bago maubos ang oras. Tumawag ulit.
+4475|Natapos ang hunt na iyan bago nagsimula. Magpadala ng bagong tawag.
+4476|Kinansela ang hunt na iyan. Magpadala ng bagong tawag para subukan ulit.
+4477|Kapag kulang sa buong grupo ng {0}, walang awa ang The Grinning God — kunin ang lahat ng {1} kakampi kung kaya. Hindi lumiliit ang goal.
+4478|Bayad: {0} souls bawat isa · {1} souls ang makukuha ng bawat hunter {2}.
+4479|{0} souls ang makukuha ng bawat hunter {1}.
+4480|UMABOT SA {0} RANK PARA TUMAWAG
+4481|Kailangan ng {0} rank para tawagin ang hunt na ito. Umakyat pa.
+4482|KULANG NG {0} SOULS
+4483|BUUIN ANG GRUPO MO
+4484|KUMUHA NG DALAWANG HUNTER
+4485|KUMUHA NG HUNTER
+4486|MAGHANAP NG GRUPO
+4487|Walang buong grupo? Pumila at itutugma ka sa ibang hunter na naghahanap.
+4488|{0} bawat isa · {1}h · {2}
+4489|hakbang + {0} hagdan · pinagsama · {1}h · {2}
+4490|hakbang + {0} tulog · pinagsama · {1}h · {2}
+4491|pinagsamang {0} · {1}h · {2}
+4492|Nasa grupo na si {0}
+4493|Hinihintay na tumanggap si {0}
+4494|Nasa grupo ka na
+4495|Naghahanap ng {0} pang hunter…
+4496|KANSELAHIN ANG TAWAG
+4497|MAGSIMULA NA MAY {0}
+4498|UMALIS SA GRUPO
+4499|Hinihintay na sumagot ang mga inimbitahan mo{0} — magsisimulang punuin ng raid finder ang grupo kapag sumagot na ang lahat.
+4500|Pinupuno ng raid finder ang grupo mo. Magsisimula ang hunt sa {0}{1}
+4501|— o kapag sinimulan mo.
+4502|Puno na ang grupo — magsisimula ang hunt sa sandaling sumagot ang lahat.
+4503|GRUPO {0}/{1}
+4504|Sumagot na si {0}
+4505|Sinagot mo ang tawag
+4506|Magsisimula ang {0} oras na hunt sa sandaling sumali ang buong grupo.
+4507|Magsisimula ang {0} oras na hunt sa sandaling sumali si {1}.
+4508|May tawag sa co-op hunt mula kay {0}: {1}, rank {2}.
+4509|Tinatawag ka ni {0}
+4510|Kakampi sa Guild
+4511|Samahan mo ako laban sa
+4512|The Pact
+4513|h kapag sumagot na ang buong grupo
+4514|h mula sa pagsali mo
+4515|Kailangan mo pa ng {0} souls para sumagot — {1} ang entrance fee.
+4516|Magsisimula ang {0} oras na hunt kapag sumagot na ang buong grupo.
+4517|Magsisimula ang {0} oras na hunt sa sandaling tanggapin mo.
+4518|Entrance fee: {0} souls.
+4519|Sumali sa Hunt
+4520|Sumama sa akin
+4521|Sulong pa
+4522|Tapusin na
+4523|I-update ang app mo
+4524|Good game
+4525|Good luck
+4526|{0} ang kasama mong nagha-hunt
+4527|Ang grupo mo
+4528|tumama ng
+4529|RAID · {0}-RANK
+4530|CO-OP HUNT · {0}-RANK GATE
+4531|Wala pang naiipon
+4532|Nababasag Na — Tapusin
+4533|Nanghihina Na
+4534|Hinahabol
+4535|/ {0} hagdang pinagsama{1}
+4536|✓ TAPOS NA
+4537|/ {0} tulog na pinagsama{1}
+4538|Pact streak
+4539|Nagha-hunt ngayon
+4540|{0}% · max
+4541|{0} natulog
+4542|Bilang ang bawat hunter hanggang
+4543|{0} naipon
+4544|Kusang nagsi-sync ang {0} mo habang bukas ito. I-tap ang STRIKE para ikaw mismo ang magpatama ng naipon mong {1}.
+4545|✦ Tawagin
+4546|I-update ang app
+4547|UMALIS SA HUNT
+4548|Naghihintay sa iyo ang pact ni {0}. Sagutin sa The Pacts.
+4549|Hinihintay na tumanggap si {0}.
+4550|May ganitong hunt ka na kasama si {0}.
+4551|Wala pang hunter. Magdagdag muna ng kaibigan mula sa Friends tab.
+4552|Member
+4553|Members lang
+4554|Kailangan ng {0}
+4555|May kani-kaniyang tawag ang bawat hunter na pipiliin mo. Magsisimula ng hunt kasama ka ang bawat sasagot.
+4556|Pumili ng hindi bababa sa {0} para tumawag.
+4557|Mas ligtas ang buong grupo ng {0}{1} — {2} puwesto pa ang bakante.
+4558|TUMAWAG NG {0} HUNTER
+4559|TAWAGIN ANG HUNT
+4560|TAWAGIN ANG GRUPO
+4561|TUMAWAG AT PUNUIN ANG NATITIRA
+4562|Ang {0}{1} mo ang sisimula ng grupo — ang raid finder ang pupuno sa {2} pang puwesto.
+4563|Raid para sa members lang — miyembro lang ng Awakened ang puwedeng sumagot. Hindi pa miyembro ang mga hunter na malabo at kailangan nilang mag-subscribe para sumali.
+4564|BUMALIK
+4565|Hinihintay si {0}
+4566|susunod na matatapos {0}
+4567|Walang aktibong pact
+4568|Sumasali…
+4569|Sumasali {0}{1}/{2}…
+4570|Tinanggap ang hunt — sa iyo na ang grupo.
+4571|Tinanggap ang {0} hunt — sa iyo na ang mga grupo.
+4572|Tinanggap ang {0} — kulang ang souls para sa iba.
+4573|Tinanggap ang {0} sa {1}{2}{3}
+4574|— masyadong mabilis para sa iba, subukan ulit mamaya.
+4575|Hindi makasali sa mga hunt na iyan. Subukan ulit.
+4576|Ang kakampi mo
+4577|Tinatawag ka ni {0} sa co-op hunt laban kay {1}. I-tap para sumagot.
+4578|Isara
+4579|Co-op Summons
+4580|ay tinatawag ka sa hunt
+4581|Tanggapin lahat ng {0}
+4582|Sagutin
+4583|Tinatanggap…
+4584|Tinatanggap {0}{1}/{2}…
+4585|Tinanggap ang {0} sa {1}{2} — hindi naabot ang iba.
+4586|Hindi matanggap ngayon. Subukan ulit mula sa Friends tab.
+4587|Gustong sumali ni {0} sa guild mo. I-tap para makita ang request.
+4588|Guild Request
+4589|Tanggapin para mag-hunt nang magkasama
+4590|+ {0} pa
+4591|gustong sumali
+4592|Tapos na
+4593|AUTO RAID
+4594|AUTO · {0} ARAW
+4595|{0} at {1} pa
+4596|Co-op Boss
+4597|Pinagsamang Hagdan
+4598|Pinagsamang Tulog
+4599|{0}, aktibong co-op hunt laban kay {1}. I-tap para buksan.
+4600|{0}{1}{2} · {3}h
+4601|Tanggapin ang Pact
+4602|Hinihintay si
+4603|na tumanggap
+4604|Naipadala ang Pact
+4605|Naipadala ang pact, hinihintay na tumanggap si {0}.
+4606|Aktibo
+4607|{0} Aktibo
+4608|{0} Naghihintay
+4609|Sumasagot…
+4610|Sumasagot {0}{1}/{2}…
+4611|Masyadong mabilis. Subukan ulit mamaya.
+4612|Kulang ang souls. {0} ang entrance fee ng hunt na ito.
+4613|May ganitong hunt ka na kasama ang isa sa mga hunter na ito.
+4614|Nasa raid ka na. Isang raid lang sa bawat pagkakataon.
+4615|Tinanggap mo na. Hinihintay ang iba pa sa grupo.
+4616|Tapos na ang pact na iyan.
+4617|Walang koneksiyon. Subukan ulit.
+4618|Hindi makasali sa hunt na iyan. Subukan ulit.
+4619|Wala pang hunt
+4620|panalo
+4621|{0} talo
+4622|Ang MVP ang
+4623|may pinakamalaking ambag sa hunt
+4624|Manalo bilang MVP at bawat hunter na binuhat mo ay katumbas ng
+4625|+1% souls
+4626|+1% swerte sa relic drop
+4627|— buhatin ang apat sa 5-hunter raid at kunin ang
+4628|Hindi ma-load
+4629|Hindi maabot ang hunt board. Tingnan ang koneksiyon mo — sinusubukan ulit…
+4630|Subukan ulit ngayon
+4631|{0}–{1} hunter
+4632|{0} · {1} ang oras
+4633|{0} — buksan ang raid
+4634|Walang laman ang korte. Inihahanda ang mga bagong raid.
+4635|E-RANK DUNGEON
+4636|D-RANK DUNGEON
+4637|C-RANK DUNGEON
+4638|B-RANK DUNGEON
+4639|A-RANK DUNGEON
+4640|S-RANK DUNGEON
+4641|HOLIDAY GATE
+4642|Bukas tuwing holidays
+4643|Holiday gate — bukas tuwing seasonal events
+4644|Pumasok sa raid — The Grinning God
+4645|Malapit na
+4646|The Grinning God raid — malapit na
+4647|Raid para sa members lang — i-tap para mag-Premium
+4648|Pumasok sa {0}-rank dungeon — na-clear na ang lahat ng boss ngayon
+4649|Pumasok sa {0}-rank dungeon
+4650|{0}-rank dungeon, nakasara. Umabot sa {1} rank para mabuksan.
+4651|Pumunta kay {0} sa {1}-rank gate
+4652|{0}-Rank Gate — Nakasara
+4653|Umabot sa {0} rank para mabuksan.
+4654|Umabot sa {0} rank para mabuksan
+4655|Bukas lang ang gate na ito tuwing seasonal events — bumalik pagdating ng holidays.
+4656|Bukas lang ang Holiday Gate tuwing seasonal events — bumalik pagdating ng holidays.
+4657|Gumagalaw ito sa likod ng selyo — malapit na ang raid na ito.
+4658|Gumagalaw ang The Grinning God sa likod ng selyo — malapit na ang raid na ito.
+4659|Kusang nagsara ang “{0}” — verified ng Apple Health.
+4660|Walang pag-tap. Ginawa mo ito sa totoong mundo, at sumagot ang system.
+4661|Mag-Premium — panatilihin ang Awakened habambuhay
+4662|Araw {0} {1}
+4663|nakuha ngayon
+4664|NA LANG NGAYON
+4665|Tumaas ang stat
+4666|BONUS +{0} XP
+4667|Tingnan ang record ng {0}
+4668|{0} · +{1} XP
+4669|Version {0}
+4670|Nakaraang linggo
+4671|Una sa umaga
+4672|Una sa araw
+4673|Naitugma
+4674|Pact flames
+4675|nagliliyab
+4676|Ang itinugma mong partner sa hunt.
+4677|Kapares mo si {0}.
+4678|Maglakad kayong dalawa ngayon at magsisindi ang apoy ninyo.
+4679|Magdagdag ng kaibigan.
+4680|O magpatuloy sa pag-hunt ng mga boss. Nagkakaroon ng partner ang mga aktibong hunter.
+4681|Maglakad ngayon. Kapag may kaibigang naglakad din, magsisindi ulit ng isa.
+4682|Malamig na ang apoy mo.
+4683|Malamig na ang lahat ng {0} apoy.
+4684|Malamig na ang {0} mo pang apoy.
+4685|+{0} pa
+4686|Laging nakaupo
+4687|Malusog
+4688|Mundo {0}
+4689|Hakbang laban sa mundo
+4690|Ikonekta ang Apple Health para makita kung nasaan ka.
+4691|{0} sa 3 araw
+4692|Lalabas ang average mo pagkatapos ng 3 araw ng hakbang.
+4693|kada araw
+4694|ay aabot sa average ng mundo.
+4695|ang average ng mundo
+4696|Karamihan ng growth hormone ay inilalabas sa malalim na tulog.
+4697|Maaga sa gabi dumarating ang malalim na tulog. Kapag pinaikli mo ang gabi, pinaikli mo rin ang pangunahing oras ng pagkukumpuni ng katawan.
+4698|Nutrients
+4699|Binawasan ng 25% ng resetang omega-3 ang mga atake sa puso sa mga taong may mataas na panganib.
+4700|Sa 8,179 taong may mataas na panganib na umiinom ng statins, 25% ang nabawas ng 4 g kada araw na purified EPA sa malalang problema sa puso.
+4701|Paglalakad
+4702|Bawat dagdag na 1,000 hakbang kada araw: 15% mas mababang panganib ng kamatayan.
+4703|Sa pag-aaral ng mahigit 226,000 tao, nagsimula ang benepisyo sa halos 4,000 hakbang kada araw.
+4704|Puso
+4705|Isang Amerikano ang namamatay sa sakit sa puso at stroke bawat 34 segundo.
+4706|Sakit sa puso ang pangunahing sanhi ng kamatayan ng mga lalaki at babae sa US.
+4707|Paninigarilyo
+4708|Hindi bababa sa 10 taon ng buhay ang nawawala sa mga naninigarilyo, sa average.
+4709|Naiiwasan ng pagtigil bago mag-40 ang halos 90% ng dagdag na panganib na iyon. May nadadagdag pa ring taon kahit anong edad tumigil.
+4710|Vitamin D
+4711|Mga 4 sa 10 nasa hustong gulang sa US ang mababa sa vitamin D.
+4712|Mas mataas ito sa mga may mas maitim na balat at sa mga bihirang lumabas.
+4713|Pagkalampas ng 30, 3–8% ng kalamnan ang nawawala kada sampung taon.
+4714|Pagbubuhat ang pinakadirektang paraan para mapanatili ito, sa kahit anong edad.
+4715|Kababaihan
+4716|Mahigit doble ng iron ng lalaki ang kailangan ng babae.
+4717|18 mg kada araw mula 19 hanggang 50, kumpara sa 8 mg sa lalaki. Umaakyat ito sa 27 mg kapag buntis.
+4718|Binabawasan ng 10–15% ng limang oras na tulog ang testosterone sa loob ng isang linggo.
+4719|Natulog nang 5 oras kada gabi ang mga batang lalaki sa loob ng isang linggo. Bumaba nang 10 hanggang 15% ang testosterone nila sa araw.
+4720|Kayang pababain ng 4 g na omega-3 kada araw ang triglycerides nang 20–30%.
+4721|Iyan ang resetang dosis para sa mataas na triglycerides, at mas malaki kapag sobrang taas. Magtanong muna sa doktor.
+4722|Humihinto ang dagdag na benepisyo ng hakbang sa mga 8,000–10,000.
+4723|Para iyan sa mga wala pang 60. Lampas 60, humihinto ito sa mga 6,000 hanggang 8,000 kada araw.
+4724|Halos kalahati ng nasa hustong gulang sa US ay may altapresyon.
+4725|Wala pang 1 sa 4 sa kanila ang kontrolado ito, at marami ang hindi alam na mayroon sila.
+4726|Binawasan ng 18% ng isang gabing walang tulog ang pagbuo ng kalamnan.
+4727|Pagkatapos ng isang gabing walang tulog, bumaba nang 18% ang muscle protein synthesis at tumaas nang 21% ang cortisol.
+4728|Mga 9 sa 10 Amerikano ang kulang sa kinakaing seafood kaysa sa payo.
+4729|8 ounces kada linggo ang payo, mga dalawang kainan, para sa omega-3. Pinakamayaman ang salmon, sardinas at trout.
+4730|May halos kalahati ng panganib sa puso ng 20 ang isang sigarilyo kada araw.
+4731|46% ng dagdag na panganib sa puso ng isang kaha kada araw ang nasa mga lalaking isa lang ang hinihithit. Hindi pagtigil ang pagbabawas.
+4732|Sa taglamig, halos walang vitamin D mula sa araw sa hilaga.
+4733|Sa Boston, walang nagawang vitamin D ang balat mula Nobyembre hanggang Pebrero. Pagkain o supplement ang pumupuno sa kulang.
+4734|6+ hagdan kada araw: 16–23% mas kaunting sakit sa puso.
+4735|Sa 458,860 na nasa hustong gulang, mas kaunti ang sakit sa puso at stroke ng mga araw-araw umaakyat ng hagdan kaysa sa mga hindi.
+4736|Iniuugnay sa mas mahabang buhay ang isang oras ng pagbubuhat kada linggo.
+4737|Kasabay ng 30 hanggang 60 minutong strength training kada linggo ang 10–20% mas mababang panganib ng kamatayan.
+4738|Halos 1 sa 3 babaeng edad 15–49 ang may anemia.
+4739|Sa buong mundo. Kakulangan sa iron ang pangunahing sanhi: pagod, panghihina at hingal.
+4740|Kulang sa 6 na oras na tulog: 4× mas madaling sipunin.
+4741|Mas madalas sipunin ang mga taong binigyan ng cold virus kapag kulang sa 6 na oras ang tulog nila kada gabi.
+4742|Puwedeng paikliin nang 2 araw ng zinc ang sipon kapag ininom sa simula.
+4743|Mahina ang ebidensiya, kaya iba-iba ang resulta. Hindi nakapigil ng sipon ang zinc, at puwede nitong pasamain ang tiyan.
+4744|Mas iniugnay sa panganib ng kamatayan ang pagiging hindi fit kaysa sa paninigarilyo.
+4745|Sa 122,007 treadmill test, 5 beses ang panganib ng kamatayan ng pinakahindi fit na sangkapat kumpara sa mga elite.
+4746|Pinabababa ng maiikling lakad kada 20–30 minuto ang blood sugar.
+4747|Pinababa ng 2 hanggang 5 minutong magaan na lakad sa pagitan ng pag-upo ang blood sugar at insulin pagkatapos kumain.
+4748|Ginagawa ng paninigarilyo na 2–4 na beses mas malamang ang sakit sa puso at stroke.
+4749|Sinisira nito ang loob ng mga ugat, pinadadali ang pamumuo ng dugo at pinatataas ang presyon.
+4750|Mas kaunting vitamin D ang nagagawa ng mas maitim na balat mula sa parehong araw.
+4751|Pinoprotektahan ng melanin ang balat, kaya mas matagal na araw ang kailangan para sa parehong dami.
+4752|Itinaas nang 28% ng dalawang maikling gabi ang hormone ng gutom.
+4753|Pagkatapos ng dalawang gabing 4 na oras, tumaas nang 28% ang ghrelin, bumaba nang 18% ang leptin at tumaas nang 24% ang gutom.
+4754|Mga 1 sa 6 na tao sa mundo ang kulang sa zinc.
+4755|Kailangan ang zinc sa immune system, paghilom ng sugat, panlasa at pang-amoy. Mayaman dito ang talaba, baka, alimango at beans.
+4756|Mabilis na lakad: 24% mas mababang panganib ng maagang kamatayan.
+4757|Kumpara sa mabagal maglakad, 20% mas mababa ang panganib sa karaniwang bilis at 24% sa mabilis.
+4758|Kasabay ng triple na panganib ng kamatayan ang resting pulse na lampas 90.
+4759|Sa loob ng 16 na taon, 3 beses ang panganib ng kamatayan ng mga lalaking lampas 90 ang resting heart rate kumpara sa mga nasa 50 pababa.
+4760|Malakas na palatandaan ng haba ng buhay ang higpit ng kapit.
+4761|Bawat 5 kg na bawas sa lakas ng kapit ay kasabay ng 16% mas mataas na panganib ng kamatayan.
+4762|Puwedeng mawalan ang babae ng hanggang 20% ng bone density pagkatapos ng menopause.
+4763|Karamihan ay nawawala sa unang 5 hanggang 7 taon. Pinababagal ito ng pagbubuhat, calcium at vitamin D.
+4764|Kadalasang habang tulog ka nililinis ng utak ang dumi nito.
+4765|Kapag tulog, lumalawak nang mga 60% ang pagitan ng mga brain cell at mas mabilis lumalabas ang dumi.
+4766|Hindi mas mabuti ang mas maraming zinc: 40 mg kada araw ang limit ng nasa hustong gulang.
+4767|Puwedeng magdulot ng kakulangan sa copper ang sobra sa loob ng ilang linggo. 8 mg (babae) hanggang 11 mg (lalaki) ang kailangan.
+4768|1–2 taon pagkatapos tumigil manigarilyo, malaki ang ibinababa ng panganib ng atake sa puso.
+4769|Sa loob ng 3 hanggang 6 na taon, nangangalahati ang dagdag na panganib ng sakit sa puso.
+4770|Tinutulungan ng vitamin D ang katawan mong sumipsip ng calcium.
+4771|Kapag kulang, puwedeng lumambot ang buto. 600 IU kada araw ang kailangan, at 800 IU pagkalampas ng 70.
+4772|Sa 4,840 na nasa hustong gulang sa US, 51% mas mababa ang panganib sa 8,000 hakbang kada araw kaysa sa 4,000, at 65% sa 12,000.
+4773|27% ang nababawas sa panganib ng stroke sa 10 puntos na baba ng presyon.
+4774|Sa 123 pagsubok at 613,815 tao, 20% ang nabawas sa malalang problema sa puso sa bawat 10 mmHg na baba ng mas mataas na numero.
+4775|Hindi bababa sa 7 oras na tulog kada gabi ang kailangan ng nasa hustong gulang.
+4776|Mga 1 sa 3 sa US ang kulang dito. Iniuugnay ang maikling tulog sa pagtaba, diabetes at sakit sa puso.
+4777|Maraming nakatatanda ang kulang sa vitamin B12.
+4778|Depende sa pagsukat, 3% hanggang 43% ng nakatatanda ang mababa. Mas humihirap sumipsip ng B12 habang tumatanda.
+4779|Buto rin ang napatitibay ng pagbubuhat, hindi lang kalamnan.
+4780|Pinataas ng mabigat at may gabay na pagbubuhat ang bone density ng mga babaeng mababa ang bone mass.
+4781|1,200 mg ng calcium kada araw ang kailangan ng babaeng lampas 50.
+4782|200 mg iyan na higit kaysa bago mag-50, para protektahan ang buto habang bumababa ang estrogen.
+4783|Kumpara sa walang ehersisyo. Kahit kalahati ng dami na iyon ay kasabay ng 18% mas mababang panganib.
+4784|Apat na beses ang panganib ng aksidente sa daan kapag 4–5 oras lang ang tulog.
+4785|Mahigit 4 na beses mas madalas maaksidente ang mga drayber na natulog nang 4 hanggang 5 oras kaysa sa mga natulog nang 7 o higit pa.
+4786|Mga kalahati ng Amerikano ang kulang sa magnesium mula sa pagkain.
+4787|48% sa isang pambansang survey (2005–2006). Mayaman dito ang mani, buto, beans, madahong gulay at whole grains.
+4788|Iniuugnay sa paninigarilyo ang mga 80% ng pagkamatay sa lung cancer.
+4789|Binawasan ng araw-araw na vitamin D ang tsansa ng sipon at impeksiyon sa baga.
+4790|Sa 43 pagsubok at 48,000 tao, mga 22% ang nabawas ng araw-araw na dosis. Kaunti ang nagawa ng malalaking buwanang dosis.
+4791|Mga 50% na mas maraming asin ang kinakain ng mga Amerikano kaysa sa limit kada araw.
+4792|Mga 3,400 mg ng sodium kada araw laban sa limit na 2,300. Mahigit 70% ay mula sa nakapakete at lutong pagkain.
+4793|Nagiging mas malikhain ang karamihan kapag naglalakad.
+4794|Sa mga pagsubok, 81% ng tao ang nakaisip ng mas malikhaing ideya habang naglalakad kaysa nakaupo.
+4795|Nakababawas pa rin ng tulog ang kape 6 na oras bago matulog.
+4796|Halos isang oras ang nabawas sa kabuuang tulog ng caffeine na ininom 6 na oras bago matulog.
+4797|35 mg na dagdag na vitamin C kada araw ang kailangan ng naninigarilyo.
+4798|Inuubos ng paninigarilyo ang vitamin C. Mga 70 mg ang nasa isang katamtamang dalandan.
+4799|Dapat mag-strength training ang nasa hustong gulang nang hindi bababa sa 2 araw kada linggo.

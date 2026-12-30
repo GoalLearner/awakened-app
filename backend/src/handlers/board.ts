@@ -33,6 +33,7 @@ import { isProfaneWord } from '../profanity';
 import { isProfaneJa } from '../profanity-ja';
 import { isProfaneKo } from '../profanity-ko';
 import { isProfanePt } from '../profanity-pt';
+import { isProfaneTl } from '../profanity-tl';
 import { isProfaneEs, isProfaneEsWord } from '../profanity-es';
 import { isProfaneFr, frLate } from '../profanity-fr';
 import { isProfaneDe, isProfaneDeWord, deEveryday } from '../profanity-de';
@@ -188,7 +189,7 @@ function clampText(v: unknown, max: number): string | null {
 
 /** Per-word profanity (W914: word-aware — "second", "Japan", "grape" are words, not slurs): true when the text is clean. */
 export function textIsClean(text: string): boolean {
-  if (isProfaneJa(text) || isProfaneKo(text) || isProfanePt(text) || isProfaneEs(text) || isProfaneFr(text) || isProfaneDe(text)) return false;   // W1592-W1595
+  if (isProfaneJa(text) || isProfaneKo(text) || isProfanePt(text) || isProfaneTl(text) || isProfaneEs(text) || isProfaneFr(text) || isProfaneDe(text)) return false;   // W1592-W1595
   text = deEveryday(frLate(text)).normalize('NFKC').normalize('NFD').replace(/[\u0300-\u036f]/g, '');   // full-width letters are letters, and so is á ("cuántos" lost it and read as a slur)
   const toks = text.split(/\s+/).filter(Boolean);
   for (const tok of toks) { if (isProfaneWord(tok) || (/^(?:[a-z][^a-z0-9]+){2,}[a-z]$/i.test(tok) && (isProfaneEsWord(tok) || isProfaneDeWord(tok)))) return false; }   // "p.u.t.a"

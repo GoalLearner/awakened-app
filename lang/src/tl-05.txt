@@ -1,0 +1,800 @@
+3200|Raid draw · mga team ng anim
+3201|{0} Hakbang
+3202|{0} Hagdan
+3203|{0} Tulog
+3204|· {0} araw
+3205|Alisin ang {0}
+3206|Puwede kasama si: {0}
+3207|{0}Walang partner na makakalaban nito ngayon
+3208|Babalik sa Auto ang mga hunt nito.
+3209|Mga target
+3210|Off
+3211|Bagong boss muna, tapos mga kulang na drop.{0}
+3212|Naitira ang {0} target mo.
+3213|{0} sa {1}
+3214|{0}Magdagdag ng target
+3215|Off: walang daily hunt na magkasama
+3216|Naka-off sa kanila
+3217|Hindi naglalakad ngayong linggo
+3218|Daily hunts kasama si {0}
+3219|Walang auto hunt bukas.
+3220|Bukas · {0} hunt
+3221|Habulin ang kahit anong drop na wala pa ako
+3222|Hinahabol ang kahit anong kulang na drop
+3223|I-hunt ulit
+3224|Hinahabol ulit
+3225|Mythic
+3226|Ultra Rare
+3227|· Nasa iyo na
+3228|{0}Hinahabol
+3229|{0}-Rank · {1}{2}
+3230|· Nasa iyo na ang lahat ng drop
+3231|Kailangan ng tulog na naka-track sa Apple Health
+3232|Wala pang partner na makakalaban nito
+3233|Magdagdag ng target
+3234|Mga duo boss
+3235|Mga trio boss
+3236|Hanggang {0}
+3237|Mga partner
+3238|Iba pang hunter
+3239|Mga hunt bukas
+3240|Magsisimula ang mga pagbabago sa hatinggabi PST.
+3241|Magdagdag ng kaibigan at magha-hunt kayo araw-araw.
+3242|Nilo-load ang mga partner mo…
+3243|Itugma ako sa mga bagong hunter
+3244|Sumali sa raid draw
+3245|The Grinning God · mga team ng anim
+3246|Tatlong target na ang nakatakda
+3247|Pumili ng isang bibitawan para sa
+3248|Panatilihin ang mga target ko
+3249|Ipalit
+3250|Itigil
+3251|Mula hatinggabi PST
+3252|{0} sa {1} target ang nakatakda.
+3253|{0}Ipalit ang isang target para sa {1} na ito
+3254|{0}Habulin ang {1} na ito
+3255|Nasa iyo na.
+3256|Drop mula sa
+3257|sa co-op
+3258|{0}Target mo
+3259|Kailangan ni {0} ang drop na ito
+3260|Ang partner mo
+3261|{0}{1} XP pa sa ✦{2}{3}
+3262|✦ Prestige {0} ·
+3263|Apprentice Hunter
+3264|Elite Hunter
+3265|The Awakened One
+3266|Class Mo
+3267|Wanderer
+3268|Bloodmoon
+3269|Tempest
+3270|Frostweaver
+3271|Stardust Sovereign
+3272|Suot nila ang langit ng gabi na parang balabal.
+3273|Dawnbringer
+3274|Ang unang liwanag, binigyan ng katawan.
+3275|Null Protocol
+3276|Hunter na hindi kayang iguhit ng system.
+3277|Null Protocol II
+3278|Glitch na hindi napigilan ng system.
+3279|Emberforged
+3280|Pinanday sa puso ng bundok, hindi kailanman lumamig.
+3281|The Void-Touched
+3282|May humawak pabalik.
+3283|The Verdant Oracle
+3284|Suot siya ng gubat na parang korona.
+3285|The Shadowborn
+3286|Ang hukbo niya ay bawat boss na natalo niya.
+3287|The Vanguard
+3288|Unang pumapasok sa gate, huling lumalabas.
+3289|The Ascendant
+3290|Kalahati na ng akyat, at sumasalubong pa rin sa kanya ang mga hagdan.
+3291|Stridewalker
+3292|Nauunang matapos ang daan kaysa sa kanya.
+3293|The Third Blade
+3294|Dalawang kaibigan sa tabi niya, at ikatlong talim na laging umiikot.
+3295|Gatebreaker
+3296|Natatandaan ng Worldgate kung sino ang pinakamalakas tumama.
+3297|Shadow Empress
+3298|Itinago ni Erebus ang pangalan niya sa bawat awit.
+3299|Drowned Captain
+3300|Lumubog siya kasama ang barko, tapos naglakad pauwi.
+3301|Raven Witch
+3302|Ang mga ibon ang nagsasabi kung sino ang susunod na babagsak.
+3303|Dragonblood
+3304|Tumubo ang mga kaliskis pagkalampas ng floor 90.
+3305|Lantern Ronin
+3306|Kalahating milyong hakbang, at hindi namatay ang parol.
+3307|Phoenix Monk
+3308|Limampung beses nasunog. Limampu't isang beses bumangon.
+3309|Star Judge
+3310|Tinitimbang niya ang araw habang tulog ka.
+3311|The Violet Queen
+3312|Nakokoronahan ng tinik, nababalot ng lilang apoy.
+3313|Pulang amerikana, mainit na bandana, at walang balak huminto sa paglalakad.
+3314|Ang unang niyebe, at talim sa tabi niya.
+3315|Suot na ang {0}. Palitan kahit kailan sa wardrobe mo.
+3316|Kinokontak ang App Store…
+3317|Binubuksan ang skin mo…
+3318|Natanggap ang bayad. Kung hindi lumabas ang skin mo, i-tap ang Restore Purchases sa Settings.
+3319|Masyadong matagal ang App Store. Tingnan ang koneksiyon mo at subukan ulit.
+3320|Hindi natuloy ang pagbili. Pakisubukan ulit.
+3321|Welcome sa 100K Step Club.
+3322|Linggo ng {0} {1}, {2}
+3323|Training
+3324|Training {0}
+3325|I-train ang {0}
+3326|Detalye ng class
+3327|Buksan ang Shadow Army mo
+3328|{0} RANK{1}
+3329|{0}I-SHARE ANG CARD
+3330|{0} Miyembro ng Rank 100K Step Club. I-tap para sa detalye.
+3331|CLUB
+3332|I-edit ang pangalan
+3333|Nagbabago ang class
+3334|Avatar na {0} — i-tap para palitan ang itsura mo
+3335|Day Streak
+3336|Araw na Aktibo
+3337|Pinakamahabang streak {0} araw — i-tap para sa lahat ng streak
+3338|Pinakamahabang Streak ›
+3339|May gumagamit na ng pangalang iyan.
+3340|Radar chart ng stats
+3341|+{0} XP{1}
+3342|I-edit
+3343|Apple Health
+3344|Linggo {0}
+3345|PACT FLAME
+3346|WARDROBE
+3347|STATUS HUNTER
+3348|XP BAR
+3349|I-TAP PARA MAGPATULOY
+3350|Tumaas ang Stat
+3351|Naabot na ng {0} ang
+3352|✦ SYSTEM
+3353|{0}-DAY STREAK
+3354|MGA SALITANG GABAY
+3355|Pumili ng kasabihan
+3356|{0} Kasabihan
+3357|Walang kasabihan
+3358|Tingnan lahat ng kasabihan
+3359|{0} XP lahat
+3360|Naabot na ang MAX RANK 👑
+3361|{0} XP pa sa {1} Rank
+3362|{0} XP pa sa {1}
+3363|Nakaraang 7 araw:
+3364|· ~{0}/araw
+3365|Sa bilis na ito: {0}
+3366|tataas ang rank bukas!
+3367|Ikaw ang pinakamagaling sa pinakamagagaling.
+3368|Tumalo ng boss para malaman ang bilis mo.
+3369|KINDLED
+3370|TEMPERED
+3371|ASCENDANT
+3372|SEAL OF MASTERY · ETERNAL
+3373|SEAL OF MASTERY
+3374|⚡+{0} XP{1}
+3375|WORLD RANK
+3376|HAKBANG
+3377|Ikonekta ang Health
+3378|iPhone lang
+3379|Buksan ang Steps leaderboard
+3380|Palawakin ang header
+3381|Paliitin ang header
+3382|SLOT {0}{1}
+3383|{0} — {1}, {2} power
+3384|{0} — walang laman, i-tap para magsuot
+3385|/ {0} Suot
+3386|Walang sinasagot ang korona.
+3387|Disiplina ang pagtulog, hindi pagsuko.
+3388|Dalawang tinig, iisang disiplina.
+3389|Hawak nila ang pader na hindi kailanman bumabagsak.
+3390|Mula kay {0}
+3391|Hindi pa nahahanap
+3392|Wala pang suot na piraso ng set.
+3393|Kahit ano
+3394|Suot
+3395|Ipakita ang mas kaunti
+3396|Ipakita ang {0} pang relic
+3397|Magsuot ng gear para makita ang mga bonus mo.
+3398|Walang aktibong set
+3399|PILIIN
+3400|Suot ang {0} · {1} PWR. Mag-tap ng ibang relic para ipalit.
+3401|Piliin ang {0} mo mula sa koleksiyon.
+3402|Wala pang natutuklasang {0} relic. Tumalo ng mga boss para makahanap.
+3403|Piliin ang ite-train
+3404|Pumasok sa E-Rank Gate
+3405|Manalo sa laban sa Ascent
+3406|Magdagdag ng kaibigan
+3407|Magsimula ng co-op hunt
+3408|Nabuksan ang milestone. Nasa Ledger mo ito.
+3409|Bukas na ang Ledger mo.
+3410|Ngayon, To-do o ang Ledger
+3411|HUNTS
+3412|TO-DO
+3413|LEDGER {0}
+3414|Planuhin ang linggo
+3415|Bubukas ang ledger mo pagkatapos ng {0} aktibong araw.
+3416|· {0} SA {1}
+3417|· KAHIT ANONG ARAW
+3418|Perpektong linggo · {0}, {1} sa {2}.
+3419|LINGGO
+3420|LUNES
+3421|MARTES
+3422|MIYERKULES
+3423|HUWEBES
+3424|BIYERNES
+3425|SABADO
+3426|WALANG ARAW
+3427|LINGGUHAN
+3428|BAWAT {0}
+3429|BUWANAN
+3430|Magdagdag ng to-do
+3431|Oras ng paalala
+3432|Ulitin
+3433|Prayoridad
+3434|Tala
+3435|Gatas, itlog, tinapay…
+3436|Ibang oras
+3437|Pumili ng oras
+3438|Mas kaunting araw
+3439|Mas maraming araw
+3440|IDAGDAG
+3441|PAALALA
+3442|ULITIN
+3443|PRAYORIDAD
+3444|TALA
+3445|OFF
+3446|PAGKATAPOS
+3447|3 ARAW PAGKATAPOS
+3448|BUKAS
+3449|SUSUNOD NA LINGGO {0}
+3450|{0} NGAYONG LINGGO
+3451|ARAW PAGKATAPOS
+3452|ARAW PAGKATAPOS
+3453|{0} ARAW
+3454|LAMPAS NA
+3455|Burahin
+3456|I-drag sa ibang araw
+3457|I-edit ang {0}
+3458|{0}BURAHIN
+3459|Ilipat sa {0}
+3460|I-undo
+3461|Tapusin
+3462|· LIBRE
+3463|· {0} NA LANG
+3464|Walang naghihintay.
+3465|SUSUNOD NA LINGGO
+3466|MAMAYA
+3467|WALANG ISKEDYUL
+3468|LINGGO {0} · {1}
+3469|Idinagdag sa {0}
+3470|Nakaplano sa {0}
+3471|MAGDAGDAG NG TALA
+3472|Idinagdag · wala pang araw
+3473|Umuulit · susunod {0}
+3474|Nabura na
+3475|Inilipat sa {0}
+3476|I-edit ang to-do
+3477|Gawain
+3478|May dapat tandaan?
+3479|Mga tala
+3480|I-SAVE
+3481|GAWAIN
+3482|WALA PANG ARAW
+3483|3 ARAW PAGKATAPOS GAWIN
+3484|MGA TALA
+3485|BURAHIN ANG TO-DO
+3486|LINGGO {0}
+3487|ARAW PAGKATAPOS GAWIN
+3488|ARAW PAGKATAPOS GAWIN
+3489|Libre ang unang hunt
+3490|TAPOS NA
+3491|KUNIN +{0}
+3492|Ipakita ang First Steps
+3493|FIRST STEPS
+3494|Isara ang First Steps
+3495|+{0} souls — {1}
+3496|Ito ang Co-op tab. Nasa Hunts tab ang daily hunts mo.
+3497|Ang mga Gate ay mga solo boss, mula E hanggang S. Ang mga Pact sa ibaba ay mga hunt kasama ang kaibigan.
+3498|Ang boss ay isang totoong goal — hakbang, workout, tulog — sa loob ng takdang oras. Abutin mo at babagsak ang boss.
+3499|Mag-tap ng kahit anong gate para mabasa kung ano ang kailangan.
+3500|May bayad na Souls ang pagsisimula ng hunt. Kapag nanalo ka, babalik ang mga ito, may kasama pang relic. Kapag naubusan ng oras, ang bayad lang ang mawawala.
+3501|Pumili ng gate sa rank mo at magsimula.
+3502|Ito ang Items tab. Dito napupunta ang mga relic na napanalunan mo sa mga boss.
+3503|Buksan ang Archive para makita ang mga ito. Magsuot ng relic at palalakasin ka ng stats nito sa laban.
+3504|Nagbebenta ang Marketplace ng mga relic na hindi mo pa napapanalunan, kapalit ng Souls.
+3505|Isuot ang napaghirapan mo. Walang silbi ang relic na nakatago lang.
+3506|Sige, lakad na.
+3507|Maligayang pagbabalik, hunter. Walang nawala.
+3508|Ituturo ko ang mga bago habang naglalaro ka.
+3509|Nalampasan ang unang hangganan. Binubuksan ng souls na ito ang D gate — mag-hunt ka na.
+3510|Hindi ka na basta hunter lang. Labanan ang boss sa rank mo.
+3511|Kaunti na lang ang nakatayo sa mga sumabay sa iyo. Lumalalim ang hunt.
+3512|Kaunti ang nakararating dito. Mas kaunti ang nagpapatuloy. Naghihintay ang susunod na hunt.
+3513|Nakatayo ka kung saan hindi makararating ang karamihan. Labanan ang boss.
+3514|Nakatayo ka kung saan ako minsang nag-iisa. Ngayon, magkapantay na tayong mag-hunt.
+3515|May totoong hinihingi ang bawat boss: hakbang, hagdan, calories, workout, isang gabing tulog. Abutin ang numero nito at talo na. May isang araw lang, may dalawa o tatlo, at may buong linggo.
+3516|Ipinakikita ng Hunts tab kung gaano ka pa kalayo sa bawat isa.
+3517|RANK · XP
+3518|Mag-hunt sa sarili mong rank.
+3519|TRAINING
+3520|Ikaw ang pumipili kung ano ang ite-train ng panalo: Lakas, Depensa, Bilis, o pantay sa tatlo. Napupunta rin sa stats mo ang lahat ng XP ng panalo, at karamihan sa pinili mo. Sa level 5, magigising ang class mo, at level 20 ang pinakamataas.
+3521|Palitan ito sa Status kahit kailan mo gusto.
+3522|ANG STREAK
+3523|Bilang ang araw kapag nanalo ka ng hunt. Hindi ito mapuputol ng isang pahinga kada linggo. May souls sa ika-30, ika-90 at ika-365 araw.
+3524|STATS · CLASS
+3525|BOSSES · SOULS
+3526|Ang boss ay hamong naging totoo — gawang ginawa sa mundo, tapos pinatunayan sa system. Souls ang perang hinihingi nito para makalaban. Manalo sa loob ng oras ng hunt at babalik ang mga ito, kasama ang relic na binabantayan ng boss. Kapag kinulang, ang bayad lang ang mawawala.
+3527|Basahin ang kailangan bago lumaban. Hindi nagbabasa ng palusot ang system.
+3528|RELICS · ARMORY
+3529|Ang binabantayan ng boss, isinusuko nito kapag natalo. Nag-iipon ang mga relic sa armory mo, bawat isa may marka ng rarity — at inaarmasan ka: magsuot ng walo, at dala mo ang power at set bonus nila sa bawat laban. May mga mabibili gamit ang souls sa Marketplace. Hindi kailanman ang pinakabihira.
+3530|Hindi kailanman ibinebenta ang pinakabihirang mga relic. Ang paghahabol ang punto.
+3531|Isang daang floor ang nasa pagitan mo at ng tuktok, {0} Kapag natalo, umakyat ulit agad: pinananatili ng tore ang na-clear mo, at itutuloy ang pag-akyat kung saan ka huminto.
+3532|Hindi suwerte ang sinusubok ng tore. Sinusubok nito ang nabuo ng mga araw mo.
+3533|CO-OP · THE PACTS
+3534|May mga halimaw na sobrang laki para sa isang hunter. Tumawag ng mga kakampi, pagsamahin ang verified na hakbang, hagdan, at tulog ninyo, at pabagsakin ang halimaw sa loob ng oras nito. Pumasok sa hunt kasama ang parehong kakampi araw-araw — manalo o matalo — at magliliyab ang Pact Flame sa pagitan ninyo.
+3535|Ginagantimpalaan ng apoy ang pagsipot. Kills ang binibilang ng Bond.
+3536|Magpakita ka. Hindi pagkukumpara ang tunay na gawain.
+3537|ANG DULO NG ARAW
+3538|Nagpapalit ang araw mo sa sarili mong hatinggabi. Ang linggo, para sa bawat hunter sa mundo, ay nagpapalit tuwing Linggo ng hatinggabi PST.
+3539|Natatapos ang linggo ng board sa Linggo, hatinggabi Pacific. Sulitin ang huling araw.
+3540|ANG TUNTUNIN NG SYSTEM
+3541|Gawin mo. Wala nang ibang pinaniniwalaan ang system.
+3542|THE FIRST AWAKENED
+3543|The First Awakened — {0} pose
+3544|MAGPATULOY
+3545|HANDA NA AKO
+3546|Tatlong araw, at nagha-hunt ka pa rin.
+3547|Magpatuloy.
+3548|Pitong araw. Iba na ang bilang sa iyo ng system.
+3549|Hindi pa ito ang dulo. Ito ang gate.
+3550|Naputol ang streak. Hindi ang disiplina.
+3551|Libre ang una mong boss hunt.
+3552|Bilang na ang mga hakbang at tulog mo. Dadalhin kita sa gate.
+3553|DALHIN MO AKO SA GATE
+3554|BUMALIK
+3555|GUMIGISING
+3556|NAPATUNAYAN
+3557|ELITE
+3558|MONARCH
+3559|AWAKENED · ULAT NG HUNTER
+3560|RANK {0}
+3561|DIV {0}
+3562|{0}× KAMPEON
+3563|GAWING RPG ANG MGA HAKBANG MO
+3564|Floor {0} ng Ascent
+3565|Rank {0} {1} ako sa Awakened{2}. {3}{4}{5}
+3566|I-add ako: {0}.
+3567|Nakopya ang link
+3568|Hindi puwedeng mag-share sa device na ito
+3569|THE ASCENT · ANG TUKTOK
+3570|LAMPAS SA TUKTOK · FLOOR {0}
+3571|THE ASCENT · FLOOR {0}
+3572|Floor {0} — natalo ang First Awakened
+3573|Floor 102 — King Black Dragon, lahat ng tatlong ulo
+3574|Floor {0} — dalawang boss nang sabay, parehong talo
+3575|Na-clear ang Floor {0}, tuloy ang pag-akyat
+3576|Ang Boss
+3577|{0}-RANK · {1}
+3578|CO-OP HUNT
+3579|DUNGEON HUNT
+3580|KILL #{0}
+3581|AWAKENED · GAWING RPG ANG MGA HAKBANG MO
+3582|Kakatalo ko lang kay {0} sa Floor {1} ng Awakened.
+3583|Kakatalo ko lang sa Floor {0} ng Awakened, dalawang boss nang sabay.
+3584|Tumatakbo ang buong laro sa totoong hakbang, hagdan at tulog.
+3585|Nakaabot ako sa Floor {0} ng Awakened at natalo ko ang First Awakened. {1}
+3586|Na-clear ko ang Floor {0} ng Ascent sa Awakened — pinaaandar ng totoong galaw. {1}
+3587|Kakatalo ko lang kay {0} sa Awakened — dito, totoong workout at hakbang lang ang nakapapatay ng boss.{1}
+3588|Nakopya — i-paste para i-share
+3589|STREAK SA LAKAD
+3590|STREAK SA TULOG
+3591|AVERAGE KADA ARAW
+3592|AVERAGE KADA GABI
+3593|FITNESS WALKING RPG
+3594|Nakopya. I-paste para i-share
+3595|I-share
+3596|Natalo si {0}{1}{2}
+3597|· +{0} ELO
+3598|RANKED DUEL · {0}
+3599|Bumalik sa listahan ng manual
+3600|Isara ang Field Manual
+3601|LISTAHAN
+3602|THE FIELD MANUAL
+3603|Ang system, sa malinaw na salita.
+3604|“Wala akong itinatagong lihim dito.
+3605|May mga tuntunin ang system.
+3606|Mas matagal ko lang nabasa ang mga ito kaysa sa iyo.”
+3607|Talang iningatan ng unang nakatapos.
+3608|BUKSAN ANG MANUAL
+3609|Basahin ang bahagi {0}{1}: {2}
+3610|Ang Manual
+3611|Pitong sistema. Basahin kahit anong ayos.
+3612|Nakaraang bahagi
+3613|Susunod na bahagi
+3614|PREV
+3615|Naka-off ang mga paalala. I-on sa iOS Settings → Awakened para matanggap.
+3616|Debug Info — pindutin nang matagal sa loob, Select All, tapos Copy
+3617|Piliin Lahat
+3618|Hindi magawa ang debug info.
+3619|Nakopya ang debug info — i-paste sa chat.
+3620|Nabuksan ang diagnostics.
+3621|Kopyahin ang Debug Info
+3622|Diagnostic snapshot na nasa phone lang. I-paste sa chat para makatulong sa pag-aayos.
+3623|I-save
+3624|+{0} Souls · Milestone Reward
+3625|Araw {0} na sunod-sunod 🔥
+3626|Co-op Gates
+3627|Sampung boss, nilalabanan kasama ang kaibigan. Nakasara muna sa ngayon.
+3628|Umabot sa {0} rank para basagin ito.
+3629|Naabot na ang max rank — wala nang tatalunin.
+3630|Talunin: {0}
+3631|· itinakda {0}
+3632|Itinakda {0}
+3633|Hindi pa nakatakda
+3634|Nakaraan: {0}
+3635|Una mong record. Itakda ang batayan.
+3636|{0} RANK
+3637|iOS lang
+3638|Galing sa Apple Health sa iOS app ang stats na ito. Ipinakikita ng mga card sa ibaba ang kasalukuyang bilang mo (zero sa web).
+3639|Hindi nakakonekta ang Apple Health
+3640|Bigyan ng pahintulot ang HealthKit para masubaybayan ang stats na ito. Buksan ang Hunts tab, o i-on sa iOS Settings → Privacy → Health → Awakened.
+3641|hakbang ngayong linggo
+3642|Pinakamagandang linggo:
+3643|Pinakamagandang linggo: — (maglakad para umakyat sa leaderboard)
+3644|streak sa tulog · 7+ hr
+3645|streak sa workout · 30+ min
+3646|Iba pang ranking · Mga hagdang naakyat ›
+3647|Magpadala ng Request
+3648|Mag-imbita ng hunter
+3649|Nilo-load ang mga kaibigan…
+3650|Ano ang nangyari: - Hunter: {0} App: {1} iOS: {2}
+3651|Awakened: may problema
+3652|UPDATE
+3653|LATEST
+3654|WALANG SAGOT
+3655|Panghaharas
+3656|Spam
+3657|Nakakasakit
+3658|Iba pa
+3659|Mag-sign in muna gamit ang Apple.
+3660|Dahan-dahan muna.
+3661|Para sa moderators lang.
+3662|Ang owner lang ang makagagawa niyan.
+3663|Hindi puwedeng i-mute ang moderators.
+3664|Mababa pa ang rank mo para diyan.
+3665|Hindi maabot ang Hall.
+3666|Hindi iyon natuloy.
+3667|Developer
+3668|Moderator
+3669|Founder
+3670|Wala pang reply
+3671|nag-reply · {0}
+3672|Upvote
+3673|Nakita ng {0} hunter
+3674|{0} SEEN
+3675|NALUTAS
+3676|NAKA-PIN
+3677|NAKATAGO
+3678|UPDATES
+3679|IDEAS
+3680|Bagong update
+3681|Ayusin ang mga topic
+3682|Wala pang laman.
+3683|Wala pang topic.
+3684|TINGNAN LAHAT ›
+3685|Naka-mute hanggang {0}.
+3686|{0}Topics sa {1} rank
+3687|Replies sa {0} rank ·
+3688|Mag-sign in gamit ang Apple para mabasa ang board.
+3689|Hindi ma-load ang board: {0}
+3690|I-LOAD ANG MAS LUMANG TOPICS
+3691|Community Board
+3692|+ BAGO
+3693|Hindi makapag-load pa.
+3694|Hindi puwedeng bumoto ang simulated hunters.
+3695|Mga tuntunin sa Community
+3696|Sumang-ayon bago ang una mong post.
+3697|Maging maayos.
+3698|Bawal ang panghaharas, poot, banta, o panlalait, kahit kanino.
+3699|Bawal ang personal na impormasyon.
+3700|Bawal ang malaswa.
+3701|Walang palalampasing mapang-abuso, sekswal, o ilegal na content. Sinasala ang mga post, at tinatanggal ng moderators ang nakalulusot.
+3702|Paghirapan ang boses mo.
+3703|Bawal ang spam.
+3704|Ilang topic lang kada araw, may pahinga sa pagitan ng mga post, walang link, walang ulit. Bilang na strike ang mga tinanggihang post, at nauuwi ang strikes sa mute.
+3705|I-report ang nakikita mo.
+3706|May Report at Block ang bawat post. Nakararating agad sa moderators ang mga report at sinusuri sa loob ng 24 oras.
+3707|Moderators ang nagpapasya.
+3708|Puwede silang magtanggal ng post at mag-mute ng hunter. Nawawalan ng board ang mga paulit-ulit na lumalabag.
+3709|Mga tanong, o report na hindi kayang ipahayag ng app:
+3710|SUMASANG-AYON AKO
+3711|Isang bagay na dapat gawin ng Awakened
+3712|May nasira
+3713|Kahit ano para sa Hall
+3714|Ngayong linggo sa Awakened
+3715|Ine-edit ang reply mo sa
+3716|Ine-edit ang topic
+3717|Nagre-reply kay
+3718|Tag ng topic
+3719|Pamagat
+3720|Magkuwento pa…
+3721|Sumali sa usapan…
+3722|REPLY
+3723|Magsulat pa ng kaunti — hindi bababa sa {0} character.
+3724|Bawal ang email sa board.
+3725|Bawal ang link sa board.
+3726|Bawal ang phone number sa board.
+3727|Susunod na topic pagkalipas ng {0}.
+3728|Puwede ka ulit mag-reply pagkalipas ng {0}.
+3729|{0} topic kada araw ang limit. Susunod pagkalipas ng {1}.
+3730|{0} reply kada araw ang limit. Puwede ulit pagkalipas ng {1}.
+3731|{0} reply kada oras sa isang topic — pagsalitain din ang iba. Ulit pagkalipas ng {1}.
+3732|Dahan-dahan.
+3733|COOLDOWN
+3734|Nai-post mo na ito.
+3735|Naka-mute ka hanggang {0}.
+3736|{0}{1} rank. {2} ka pa — mag-hunt pa.
+3737|Para magbukas ng topic, kailangan ng
+3738|Para mag-reply, kailangan ng
+3739|Bagong topic
+3740|I-edit ang reply
+3741|I-edit ang topic
+3742|Reply
+3743|Lagyan ng pamagat ang topic.
+3744|Magsulat muna ng kahit ano.
+3745|Naka-mute ka ngayon. Puwede mo pa ring basahin ang board.
+3746|May mga salitang hindi pinapayagan ng board diyan.
+3747|Hindi iyan pinapayagan ng board.
+3748|Naka-lock ang topic na ito.
+3749|Dahan-dahan — sapat na ang ilang post kada minuto.
+3750|Wala na ang reply na iyan. Sa topic ka na lang mag-post.
+3751|Hindi sa iyo ang post na iyan.
+3752|Na-update ang reply · may markang EDITED.
+3753|Na-update ang topic · may markang EDITED.
+3754|Nai-post na.
+3755|OP
+3756|Mga opsiyon sa post
+3757|· EDITED
+3758|✎ I-edit
+3759|🗑 Burahin
+3760|⧉ Kopyahin ang text
+3761|◌ I-block si {0}
+3762|⚑ I-report
+3763|Ipakita ulit
+3764|Itago
+3765|I-unpin
+3766|I-pin
+3767|I-unlock
+3768|I-lock
+3769|Buksan ulit
+3770|Lutasin
+3771|Tanggalin 24h
+3772|I-mute 1d
+3773|I-mute 7d
+3774|I-mute 30d
+3775|MOD
+3776|{0}REPLY
+3777|I-SHARE
+3778|NAKATAGO · moderators lang
+3779|MGA REPLY
+3780|I-upvote ang reply
+3781|· NAKITA NG {0}
+3782|WALA PANG REPLY
+3783|Ayusin ang mga reply
+3784|PINAKABAGO
+3785|PINAKALUMA
+3786|MAG-LOAD PA NG REPLIES
+3787|{0} RANK ANG KAILANGAN PARA MAG-REPLY · {1} KA
+3788|Topic
+3789|Sundan ang topic na ito
+3790|Wala na ang topic na ito.
+3791|Sinusundan mo na · aabisuhan ka sa mga bagong reply.
+3792|Hindi mo na sinusundan.
+3793|Nakopya.
+3794|Hindi makopya.
+3795|{0} {1} Sa Community board ng Awakened.
+3796|Isang topic
+3797|Nakopya ang topic.
+3798|Nai-report. Nakatago habang sinusuri.
+3799|Nai-report mo na ito.
+3800|Nai-report. Susuriin ito ng moderators.
+3801|Na-block si {0}. Hindi na kayo magkikita sa board.
+3802|Tinanggal na.
+3803|Itinago ang topic sa mga hunter.
+3804|Nakikita na ulit ang topic.
+3805|Naka-lock na ang topic. Wala nang reply.
+3806|Na-unlock ang topic.
+3807|Minarkahang nalutas. Nasa RESOLVED na ito.
+3808|Binuksan ulit.
+3809|Tinanggal ang {0} topic at {1} reply ni {2}.
+3810|Naka-pin sa itaas ng Hall.
+3811|Na-unpin.
+3812|Naka-mute si {0} hanggang {1}.
+3813|Mag-sign in para i-manage ang mga na-block na hunter.
+3814|Walang na-block na hunter.
+3815|Na-block sa Community board
+3816|I-unblock
+3817|Na-unblock.
+3818|Device · bersyon ng app Ano ang nangyari Mga hakbang para maulit
+3819|Ano ang nagbago ngayong linggo, sa simpleng salita…
+3820|Linggo ng {0}
+3821|I-tap ulit para burahin
+3822|I-tap ulit para i-block
+3823|I-tap ulit
+3824|Hindi maabot ang server.
+3825|Mag-sign in gamit ang Apple para magdagdag ng kaibigan.
+3826|Hindi ma-load ang mga kaibigan: {0}
+3827|Mga dumating na request
+3828|Tanggapin
+3829|Mga ipinadala
+3830|Naghihintay
+3831|Wala ka pang naidadagdag na hunter.
+3832|Magdagdag ng hunter gamit ang pangalan — o mag-imbita ng sasama sa iyo.
+3833|Mag-hunt tayo sa Awakened, hunter. I-add ako gamit ang pangalan ko: {0}. {1}
+3834|Tinatalo ng mga hakbang, hagdan, workout at tulog mo ang mga boss.
+3835|Mag-hunt tayo sa Awakened. Tinatalo ng mga hakbang, hagdan, workout at tulog mo ang mga boss.
+3836|Nakopya ang imbitasyon — i-paste para ipadala
+3837|Alisin ang kaibigang ito?
+3838|Hindi natuloy.
+3839|Naidagdag ang kaibigan.
+3840|Tinanggihan ang request.
+3841|Naalis ang kaibigan.
+3842|Hakbang · ngayong linggo
+3843|Pinakamataas na floor
+3844|Collection Log
+3845|Mga hunter sa rank mo
+3846|Linggo ng {0} {1}–{2} {3}
+3847|The Hundred-K City
+3848|I-clear ang Floor 100
+3849|The Storm Isle
+3850|I-clear ang Floor 101
+3851|The Dragon's Lair
+3852|I-clear ang Floor 102
+3853|The Eclipse Throne
+3854|I-clear ang Floor 103
+3855|The Alchemist's Vial
+3856|I-clear ang Floor 104
+3857|The Last Tower
+3858|I-clear ang Floor 105
+3859|The Ember Dragon
+3860|Drop mula sa kahit anong boss
+3861|Cherry Blossom
+3862|Drop mula sa mga D-rank boss
+3863|Blood Moon
+3864|Drop mula sa mga C-rank boss
+3865|Sunken Temple
+3866|Drop mula sa mga B-rank boss
+3867|The Frozen Gate
+3868|Star Palace
+3869|Stormbreaker
+3870|Umabot sa S Rank
+3871|Beyond the Peak
+3872|S+ Prestige
+3873|The Boneyard
+3874|500 Boss Kills
+3875|Champion's Ring
+3876|Awakened Arena Tier
+3877|The Vault
+3878|Magkaroon ng isang Mega-Rare
+3879|The Eternal Flame
+3880|365-Day Streak
+3881|The Grinning Dark
+3882|Talunin ang The Grinning God
+3883|The E-Gate
+3884|I-clear ang bawat E-rank boss
+3885|The D-Gate
+3886|I-clear ang bawat D-rank boss
+3887|The C-Gate
+3888|I-clear ang bawat C-rank boss
+3889|The B-Gate
+3890|I-clear ang bawat B-rank boss
+3891|The A-Gate
+3892|I-clear ang bawat A-rank boss
+3893|The S-Gate
+3894|I-clear ang bawat S-rank boss
+3895|The Full Vault
+3896|Kunin ang lahat ng 3 Mega-Rare
+3897|The Complete Log
+3898|Kumpletuhin ang Collection Log
+3899|Thirty Days Sworn
+3900|30-Day na Streak sa Lakad o Tulog
+3901|Founder's Dawn
+3902|Founder — 20 lang ang mayroon
+3903|The Warden's Galaxy
+3904|Drop mula sa The Gatewarden
+3905|Drop sa Holiday Gate
+3906|Founder #{0}
+3907|Wala pang hunter.
+3908|· ipinapadala…
+3909|· HULI
+3910|· NGAYONG LINGGO
+3911|· MGA KAIBIGAN
+3912|· ALL-TIME
+3913|300K: 300,000 hakbang sa isang linggo
+3914|200K: 200,000 hakbang sa isang linggo
+3915|Miyembro ng 100K Step Club
+3916|Kumpleto ang koleksiyon — nakatala ang bawat relic
+3917|Kumpleto ang koleksiyon
+3918|Founder number {0}
+3919|★ NANGUNGUNA · IKAW
+3920|★ NANGUNGUNA
+3921|Wala pang record
+3922|Wala pang record
+3923|Pinakamaganda mo
+3924|#{0} · {1} hakbang{2}
+3925|Wala pang hunter sa 100K Club.
+3926|Nakapasok sa {0} magkaibang linggo
+3927|Wala pa rito · 100,000 hakbang sa isang linggo
+3928|#{0} · {1} hakbang{2}{3}
+3929|Mag-sign in para makita ang ranking.
+3930|Hindi ma-load ang ranking.
+3931|HULING ARAW
+3932|{0} ARAW NA LANG
+3933|Tingnan ang mga nakaraang linggo
+3934|Mas naunang linggo
+3935|HULI
+3936|Nanalo rin noong nakaraang linggo ·
+3937|Pinal na ranking · Bagong board sa 12:00 PM Pacific
+3938|Magre-reset sa Linggo 12 AM PST
+3939|Huling na-update {0}
+3940|TAPOS NA
+3941|Rank {0} Cohort
+3942|Wala pang kaibigan sa board.
+3943|PUMASOK SA BAGONG LINGGO
+3944|Wala ka sa board noong nakaraang linggo. Lahat ay nagsisimula sa zero ngayon — isang lakad lang at nasa board ka na ulit.
+3945|SIMULAN ANG LINGGO
+3946|— ang pinakamaganda mong linggo.
+3947|— ang ikalawa mong pinakamagandang linggo.
+3948|— ang ikatlo mong pinakamagandang linggo.
+3949|Pinakamagandang araw: {0} — {1}{2}
+3950|· pinakamalaking araw mo ngayong buwan
+3951|Sa iyo ang linggo.{0} Ipagtanggol mo.
+3952|Step Crown ×{0}.
+3953|{0} hakbang ang agwat mo sa #{1} ({2}).
+3954|Nalampasan mo si {0}{1}
+3955|— lamang sila ng {0} noong nakaraang linggo.
+3956|▲ UMAKYAT NG {0}{1}
+3957|PUWESTO
+3958|▼ BUMABA NG {0}{1}
+3959|WALANG GALAW
+3960|BAGO SA BOARD
+3961|KAMPEON · TAPOS ANG LINGGO
+3962|TAPOS ANG LINGGO
+3963|Buod ng linggo
+3964|Mas huling linggo
+3965|Walang pinal na board sa linggong ito.
+3966|Mag-tap ng hunter para makita ang card nila
+3967|Wala na ang board na iyan.
+3968|Leaderboard
+3969|Sumali sa leaderboard
+3970|Pinakamagandang linggo: —
+3971|Lampas sa tuktok:
+3972|Narating ang tuktok —
+3973|Floor 100
+3974|Ang pag-akyat mo:
+3975|Log:
+3976|Ang rank mo:
+3977|Ang cohort mo
+3978|Sumali sa ranking
+3979|Mag-sign in para makipagkumpitensya sa global leaderboards.
+3980|Default na skin
+3981|Hindi makita ang profile — subukan ulit.
+3982|Pumili ng title
+3983|NET WORTH
+3984|Lahat ng nasa account, binilang sa souls
+3985|hawak ngayon
+3986|Items
+3987|bawat relic, sa presyo nito sa shop
+3988|Upgrades
+3989|souls na ginamit sa pag-upgrade
+3990|supplies na hawak
+3991|Palitan ang itsura
+3992|Maka-spar ang Echo nila
+3993|PINAKAMATAAS NA FLOOR
+3994|BOSS KILLS
+3995|AVG NA HAKBANG / ARAW
+3996|Magdagdag ng kasabihan
+3997|Palitan ang kasabihan mo
+3998|Tanggapin ang friend request
+3999|I-add bilang kaibigan

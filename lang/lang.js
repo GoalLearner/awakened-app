@@ -6,7 +6,7 @@
    lang/xx.js holds a language's phrases: { "Floor {0}": "Piso {0}" }. A {0} is a moving part; it is looked up in turn. */
 (function () {
   'use strict';
-  var KEY = 'hb_lang', LANGS = { en: 'English', es: 'Español', fr: 'Français', de: 'Deutsch', ja: '日本語', ko: '한국어', pt: 'Português' };
+  var KEY = 'hb_lang', LANGS = { en: 'English', es: 'Español', fr: 'Français', de: 'Deutsch', ja: '日本語', ko: '한국어', pt: 'Português', tl: 'Filipino' };
   function pick() {
     var v = null; try { v = localStorage.getItem(KEY); } catch (_) {}
     return v && LANGS[v] ? v : phone();
@@ -14,6 +14,7 @@
   // the phone's own language; one the app does not speak yet opens in English (owner 2026-12-23: "like japanese then the default will be english")
   function phone() {
     var c = String((navigator.languages && navigator.languages[0]) || navigator.language || 'en').toLowerCase().split('-')[0];
+    if (c === 'fil') c = 'tl';   // iPhones say "fil" for Filipino
     return LANGS[c] ? c : 'en';
   }
   // what each language does its own way: dates, the week's letters, and any last touch to a finished line. mo is 0-11, dow 0 = Sunday.
@@ -122,6 +123,19 @@
           .replace(/(^|[^A-Za-zÀ-ÿ])(DE|EM|POR) (O|A|O[Ss]|A[Ss]) (?=[A-ZÀ-Þ][A-Za-zÀ-ÿ])/g, function (_, p, w, a) { return p + join(w, a).toUpperCase() + ' '; })
           .replace(/([A-Za-zÀ-ÿ]*[a-zà-ÿ],? )(O|A|Os|As)(?= [A-ZÀ-Þ][a-zà-ÿ])/g, function (_, p, a) { return p + (/rank $/i.test(p) ? a : a.toLowerCase()); });
       }
+    },
+    tl: {
+      kept: true,   // bosses, items and moves keep their English names: a name that is a phrase of its own is not a line left in English
+      word: 'Wika', week: 'LLMMHBS', comma: ', ',
+      mon: ['Ene', 'Peb', 'Mar', 'Abr', 'May', 'Hun', 'Hul', 'Ago', 'Set', 'Okt', 'Nob', 'Dis'], dow: ['Lin', 'Lun', 'Mar', 'Miy', 'Huw', 'Biy', 'Sab'],
+      date: function (mo, d, y) { return this.mon[mo] + ' ' + +d + (y ? ', ' + y : ''); },
+      span: function (mo, a, b, dash) { return this.mon[mo] + ' ' + +a + dash + +b; },
+      day: function (w, rest) { return this.dow[w] + ', ' + rest; },
+      // "ang The Steel Wolf" is "ang Steel Wolf". Kay, ni and si are for a person's name: "sa Steel Wolf", "sa bawat boss", but "kay Erebus"
+      fix: function (t) {
+        return t.replace(/(^|[^A-Za-z])(ang|ng|sa|mga) the (?=[A-Z0-9])/gi, '$1$2 ')
+          .replace(/(^|[^A-Za-z])(kay|ni|si) (?:the (?=[A-Z0-9])|(?=(?:kahit|bawat|karamihan|isang|mga|lahat)(?![A-Za-z])))/gi, function (_, p, w) { var o = { kay: 'sa', ni: 'ng', si: 'ang' }[w.toLowerCase()]; return p + (w === w.toUpperCase() ? o.toUpperCase() : /^[A-Z]/.test(w) ? o.charAt(0).toUpperCase() + o.slice(1) : o) + ' '; });
+      }
     }
   };
   var lang = pick();
@@ -167,7 +181,7 @@
       var words = k.replace(/\{\d+\}/g, ' ').match(WORD) || []; if (!words.length) return;
       var w = words.reduce(function (a, b) { return b.length > a.length ? b : a; }).toLowerCase();
       var order = [], re = k.replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace(/\{(\d+)\}(?=(\{)?)/g, function (_, n, next, i, all) { order.push(+n); return next ? '(' + (/[a-z]/i.test(all.charAt(i - 1)) ? 'e?s(?![a-z])|' : '') + '\\d[\\d,.]*|.*?(?=,? [·—(]|$)|.*?)' : '(.*?)'; });   // two parts side by side: the first is the plural s, the number, or the name up to a mark
-      var bare = k.replace(/\{\d+\}/g, ''), p = { loud: shout(bare), re: new RegExp('^' + re + '$', 'i'), order: order, v: v, lit: k.replace(/\{\d+\}/g, '').length, drop: order.map(function (n, i) { return v.indexOf('{' + n + '}') < 0 ? i + 1 : 0; }).filter(Boolean) };
+      var bare = k.replace(/\{\d+\}/g, ''), p = { loud: shout(bare), as: R.kept && new RegExp('^' + re + '$'), re: new RegExp('^' + re + '$', 'i'), order: order, v: v, lit: k.replace(/\{\d+\}/g, '').length, drop: order.map(function (n, i) { return v.indexOf('{' + n + '}') < 0 ? i + 1 : 0; }).filter(Boolean) };
       if (!byWord.has(w)) byWord.set(w, []); byWord.get(w).push(p);
     });
     if (R.nouns) Object.keys(src).forEach(function (k) { if (!shout(src[k])) (src[k].match(/[a-zäöüß,] (?:[A-ZÄÖÜ][a-zäöüß]+)/g) || []).forEach(function (w) { w = w.slice(2); nouns.set(w.toLowerCase(), w); }); });
@@ -180,14 +194,21 @@
     if (shout(from)) return to.toUpperCase();
     if (!shout(to) || to.length < 5) return to;   // "CURSE" is a label; "the curse" is not
     var l = to.toLowerCase(); if (R.nouns) l = l.replace(/[a-zäöüß]{2,}/g, function (w) { return nouns.get(w) || w; }).replace(/(rang )([a-es])(?![a-zäöüß])/gi, function (_, a, b) { return a + b.toUpperCase(); }).replace(/(^|[^A-Za-zÄÖÜäöüß])([a-zäöüß]{3,}(?:ung|heit|keit|schaft))(?![a-zäöüß])/g, function (_, b, w) { return b + w.charAt(0).toUpperCase() + w.slice(1); });
-    else l = l.replace(/((?:rango?|rank) )([a-es])(?=$|\+| ·|,)/g, function (_, a, b) { return a + b.toUpperCase(); });   // W1655 — "Rango E", not "Rango e"
+    else l = l.replace(/((?:rango?|rank) )([a-es])(?=$|\+| ·|,)/g, function (_, a, b) { return a + b.toUpperCase(); }).replace(/(^|[^a-z])([a-es])(?=[ -]rank(?![a-z]))/g, function (m, a, b) { return R.kept ? a + b.toUpperCase() : m; });   // W1655 — "Rango E", not "Rango e"
     return /^[A-Z]/.test(from) ? l.charAt(0).toUpperCase() + l.slice(1) : l;
   }
   var names = new Set();   // hunters' names, as the app shows them (_dn)
   // a very short phrase ("The {0}") only when the rest of it is known too: never "El Frozen Gate"
   function knows(r) { for (var i = 1; i < r.length; i++) if (/[A-Za-z]{2}/.test(r[i]) && !names.has(r[i]) && !exact.has(r[i]) && !lower.has(r[i].toLowerCase())) return false; return true; }
   // whole or not at all: a phrase never swallows a run of English it cannot say
-  function prose(r) { for (var i = 1; i < r.length; i++) if ((r[i].match(/[A-Za-z']+/g) || []).length > 3 && !names.has(r[i]) && tr(r[i], 2) === r[i]) return true; return false; }
+  function prose(r) { for (var i = 1; i < r.length; i++) if ((r[i].match(/[A-Za-z']+/g) || []).length > 3 && !names.has(r[i]) && !said(r[i]) && tr(r[i], 2) === r[i]) return true; return false; }
+  function kept(s) { return !!R.kept && (exact.has(s) || lower.has(s.toLowerCase())); }
+  function said(q) { return !!R.kept && (kept(q) || q.split(/, (?!the [A-Z])| · | and (?:the )?/).every(function (x) { return kept(x) || names.has(x); })); }   // a name, or a list of them
+  // W1695 — is a run of English left inside? Where names stay English, only the moving parts can be: each was said, or is a name
+  function half(made, parts) {
+    if (!R.kept) return HALF.test(made);
+    return Object.keys(parts).some(function (n) { var q = parts[n]; return q && HALF.test(q) && !names.has(q) && !said(q) && tr(q, 2) === q; });
+  }
   var HALF = /\b(the|and|is|are|you|your|with|from|sold|joined|have)\b/i;
   function look(s, depth) {
     if (names.has(s) && (depth > 0 || !exact.has(s))) return s;
@@ -218,14 +239,18 @@
       for (var j = 0; j < a.length; j++) {
         if (best && a[j].lit <= best.lit) break;
         if (a[j].loud && !shout(s) && !/^[A-Z][A-Z :·]{6,}/.test(s)) continue;   // a label in capitals is not a sentence
-        var r = a[j].re.exec(s); if (r && !a[j].drop.some(function (n) { return !/^[a-z]{0,3}$/i.test(r[n]); }) && (a[j].lit > 4 ? !prose(r) : knows(r))) { best = a[j]; bm = r; break; }
+        var r = a[j].re.exec(s); if (r && !a[j].drop.some(function (n) { return !/^[a-z]{0,3}$/i.test(r[n]); }) && (a[j].lit > 4 ? !prose(r) : knows(r))) {
+          best = a[j]; bm = r;
+          if (R.kept && !best.as.test(s)) for (var c = j + 1; c < a.length && a[c].lit === best.lit; c++) if (a[c].as.test(s)) { best = a[c]; bm = best.as.exec(s); break; }   // "{0} day streak" before "{0} Day Streak"
+          break;
+        }
       }
     }
     if (best) {
       var parts = {}; best.order.forEach(function (n, k) { parts[n] = bm[k + 1]; });
       var made = like(s, best.v.replace(/\{(\d+)\}/g, function (_, n) { var q = parts[n]; return q === undefined ? '' : (depth < 3 ? tr(q, depth + 1) : q); }));
       made = R.fix(made);
-      if (shout(s) || !HALF.test(made)) return made;
+      if (shout(s) || !half(made, parts)) return made;
     }
     // a line of parts: "C-RANK SHADOW · +1.25%"
     var sep = [' · ', ' — ', ', '];
