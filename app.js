@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.15';   // 4.0.14 (build 839) went to review 2026-12-30
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.15-w1696';   // 4.0.11
+  const APP_BUILD_TAG = '4.0.15-w1697';   // 4.0.11
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -621,7 +621,7 @@
   // v2.1 Phase E — single point of update when Richie publishes a new
   // privacy policy URL. All references in code must go through the
   // constant so swapping the URL is a one-line change.
-  const AWAKENED_PRIVACY_POLICY_URL = 'https://heartfelt-froyo-54ffa1.netlify.app/';
+  const AWAKENED_PRIVACY_POLICY_URL = 'https://awakenedrpg.com/privacy/';
 
   // ── HealthKit auto-verification thresholds ───────────────
   // v1.1.5: Daily walk auto-verifies via Apple Health when steps
@@ -21807,7 +21807,6 @@
           // self-throttled + stub-gated inside Auth.reportAppOpen, fire-and-forget.
           // W1127 — { open: true }: a return to the app is an open, and the server counts each one.
           try { if (window.Auth && Auth.reportAppOpen) Auth.reportAppOpen({ open: true }); } catch (_) {}
-          try { if (typeof _tbRecapPrefetch === 'function') _tbRecapPrefetch(); } catch (_) {}   // W1015 — the Monday recap words
           // W833 — step backfill on resume too, not just the cold-boot +5s
           // timer: an iOS warm resume re-enters here without ever re-running
           // boot, and a user who opens the app for <5s can kill the timer
@@ -21819,7 +21818,6 @@
       // W526 — retention ping on initial launch (deferred ~1.5s so the session is
       // restored from storage and Auth is ready). No-op if not signed in. W1127 — a launch is an open.
       try { setTimeout(function () { try { if (window.Auth && Auth.reportAppOpen) Auth.reportAppOpen({ open: true }); } catch (_) {} }, 1500); } catch (_) {}
-      try { setTimeout(function () { try { if (typeof _tbRecapPrefetch === 'function') _tbRecapPrefetch(); } catch (_) {} }, 600); } catch (_) {}   // W1015
     } catch (_) {}
   })();
 
@@ -67231,7 +67229,7 @@
   // bottom-anchored composer would hide under the iOS keyboard.
   // ═══════════════════════════════════════════════════════════════════════
   const BOARD_RULES_VERSION = 1;
-  const BOARD_SUPPORT_EMAIL = 'richmondcampano93@gmail.com';
+  const BOARD_SUPPORT_EMAIL = 'support@awakenedrpg.com';
   // W1177 — owner 2026-11-09: "there's no way to ... tell me". The Settings row (Help & About > Report a problem) opens
   // this email; the hunter writes what happened above the line, the rest is filled in.
   function _reportProblemMail() {
@@ -81951,7 +81949,7 @@
       });
     }
     const lines = [];
-    let tone = 'plain', lead = null, suggestion = null;
+    let tone = 'plain', lead = null;
     const active = w.any.filter(Boolean).length;
     if (!w.K) lines.push('Last week was quiet. This week starts fresh today.');
     else if (allPerfect) { lines.push('A perfect week: every vow, all 7 days.'); tone = 'gold'; }
@@ -81962,21 +81960,15 @@
         const h = weak.x.h;
         lines.push(_tbVowName(h) + ' was your hardest vow: ' + weak.x.k + ' of ' + weak.x.s + (_isWeeklyVow(h) ? ' times.' : ' days.'));
         let listed = false; try { listed = _isListedToday(h) && !_sealedOn(h, today); } catch (_) {}
-        if (!_isWeeklyVow(h) && weak.x.s >= 6 && weak.r <= 0.3) { lines.push('If every day is too much, make it 3 times a week.'); suggestion = 'weekly_goal'; }
-        else if (listed) { lines.push('It’s first on today’s list.'); lead = h.id; suggestion = 'first_today'; }
+        if (!_isWeeklyVow(h) && weak.x.s >= 6 && weak.r <= 0.3) { lines.push('If every day is too much, make it 3 times a week.'); }
+        else if (listed) { lines.push('It’s first on today’s list.'); lead = h.id; }
       }
       else if (perfect) lines.push(perfect === 1 ? 'One perfect day.' : perfect + ' perfect days.');
       if (!lines.length) lines.push(active === 7 ? 'You sealed vows all 7 days.' : 'You sealed vows on ' + active + ' of 7 days.');
     }
-    // the facts DeepSeek may use (W1015): never the streak (W1017), the week before or a "strongest vow" (W1019)
-    const facts = {
-      kept: w.K, total: w.S, best: !!best, perfect_week: allPerfect, perfect_days: perfect, days_active: active,
-      weak: weak ? { name: _tbVowName(weak.x.h), kept: weak.x.k, of: weak.x.s, weekly: _isWeeklyVow(weak.x.h) } : null,
-      missed: missed, suggestion: weak ? suggestion : null,
-    };
     const a = new Date(w.days[0] + 'T12:00:00'), b = new Date(w.days[6] + 'T12:00:00');
     return {
-      ws: thisWs, K: w.K, S: w.S, lines: lines.slice(0, 3), tone: tone, lead: lead, facts: facts,
+      ws: thisWs, K: w.K, S: w.S, lines: lines.slice(0, 3), tone: tone, lead: lead,
       range: _TB_MON[a.getMonth()] + ' ' + a.getDate() + ' – ' + (a.getMonth() === b.getMonth() ? '' : _TB_MON[b.getMonth()] + ' ') + b.getDate(),
       dots: w.dayS.map(function (s, i) { return s && w.dayK[i] === s ? 'p' : (w.dayK[i] || w.any[i]) ? 'k' : ''; }),
     };
@@ -81990,31 +81982,8 @@
       '<div class="tb-wkh tb-mono"><span>Last week</span><span>' + esc(r.range) + '</span></div>' +
       '<div class="tb-wkm"><div class="tb-wkn"><b data-tb-wkn>0</b><span class="tb-mono">of ' + r.S + ' vows</span></div>' +
         '<div class="tb-wkd" aria-hidden="true">' + _wkLetters(['M', 'T', 'W', 'T', 'F', 'S', 'S']).map(function (l, i) { return '<span class="tb-wkdd' + (r.dots[i] ? ' tb-wkdd--' + r.dots[i] : '') + '" style="--i:' + i + '"><i></i><em>' + l + '</em></span>'; }).join('') + '</div></div>' +
-      (r.pending ? '<div class="tb-wkt tb-wkt--wait" data-tb-wkt aria-busy="true"><i></i><i></i></div>'
-                 : '<div class="tb-wkt" data-tb-wkt>' + r.lines.map(function (l) { return '<p>' + esc(l) + '</p>'; }).join('') + '</div>') +
+      '<div class="tb-wkt" data-tb-wkt>' + r.lines.map(function (l) { return '<p>' + esc(l) + '</p>'; }).join('') + '</div>' +
       '</div>';
-  }
-  // W1015 — this week's words from DeepSeek (server-checked, stored once per hunter per week).
-  // Asked for at launch and on resume, so they are usually ready before the briefing opens.
-  const TB_RECAP_AI_KEY = 'hb_recap_ai';   // { v, ws, lines }
-  const TB_RECAP_AI_V = 2;                  // W1019 — matches the server's RECAP_VERSION
-  let _tbRecapInflight = null;
-  function _tbRecapAi(ws) {
-    try { const o = JSON.parse(localStorage.getItem(TB_RECAP_AI_KEY) || 'null'); return (o && o.v === TB_RECAP_AI_V && o.ws === ws && Array.isArray(o.lines) && o.lines.length) ? o.lines : null; } catch (_) { return null; }
-  }
-  function _tbRecapPrefetch(force) {
-    try {
-      if (_tbRecapInflight) return _tbRecapInflight;
-      if (!(window.Auth && typeof Auth.fetchRecapText === 'function')) return null;
-      const r = _tbRecap({ force: !!force }); if (!r || !r.facts || !r.ws) return null;
-      if (_tbRecapAi(r.ws)) return null;
-      _tbRecapInflight = Promise.resolve(Auth.fetchRecapText(r.ws, r.facts)).then(function (res) {
-        if (res && res.ok && Array.isArray(res.text) && res.text.length) {
-          try { localStorage.setItem(TB_RECAP_AI_KEY, JSON.stringify({ v: TB_RECAP_AI_V, ws: r.ws, lines: res.text.slice(0, 3).map(String) })); } catch (_) {}
-        }
-      }).catch(function () {}).then(function () { _tbRecapInflight = null; });
-      return _tbRecapInflight;
-    } catch (_) { return null; }
   }
   function _tbData() {
     const active = (Array.isArray(habits) ? habits.filter(_isActiveHabit) : []);
@@ -82390,13 +82359,6 @@
     // title even once he has opened it, or a sample when there is none yet.
     if (opts.preview && !d.recap) { try { d.recap = _tbRecap({ force: true }); } catch (_) {} }
     if (opts.preview && !d.recap) d.recap = { ws: '', K: 38, S: 43, tone: 'plain', lead: null, range: 'SEP 28 – OCT 4', dots: ['p', 'k', 'p', 'k', 'p', 'p', 'k'], lines: ['Sleep was your hardest vow: 2 of 7 days.', 'It’s first on today’s list.'] };
-    let wkWait = null;   // W1015
-    if (d.recap && d.recap.ws) {
-      d.recap.rules = d.recap.lines;
-      const ai = _tbRecapAi(d.recap.ws);
-      if (ai) d.recap.lines = ai;
-      else { const p = _tbRecapPrefetch(!!opts.preview); if (p) { d.recap.pending = true; wkWait = p; } }
-    }
     if (!opts.preview && d.recap && d.recap.lead) { try { localStorage.setItem(TB_LEAD_KEY, JSON.stringify({ date: today, id: d.recap.lead })); } catch (_) {} }
     let RM = false; try { RM = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (_) {}
     root.className = 'tb-frame';
@@ -82408,16 +82370,6 @@
     const seal = root.querySelector('.tb-seal');
     void root.offsetWidth; root.classList.add('tb-enter');
     at(1750, function () { root.classList.add('tb-breathe'); });
-    // W1015 — the words land when DeepSeek answers (or the rules sentence after a short wait)
-    if (wkWait) {
-      Promise.race([wkWait, new Promise(function (res) { setTimeout(res, opts.preview ? 4000 : 1500); })]).then(function () {
-        if (dead) return;
-        const box = root.querySelector('[data-tb-wkt]'); if (!box || !box.classList.contains('tb-wkt--wait')) return;
-        const lines = _tbRecapAi(d.recap.ws) || d.recap.rules;
-        box.classList.remove('tb-wkt--wait'); box.removeAttribute('aria-busy'); box.classList.add('tb-wkt--in');
-        box.innerHTML = lines.map(function (l) { return '<p>' + esc(l) + '</p>'; }).join('');
-      });
-    }
     // W1014 — the recap: the number counts up, the seven days fill in, a best / perfect week shimmers
     const wk = root.querySelector('.tb-wk');
     if (wk && d.recap) {
@@ -82638,7 +82590,7 @@
     step(0);
   }
   try { window.__previewHuntResults = previewHuntResults; window.__hr = { data: _hrData, coop: _hrCoopData, show: _hrShow, tally: _hrTallyShow, sheet: function (inst) { _coopOpenHuntDetail(inst, false); }, sheetNow: function (id) { return _coopSheetResult(id); } }; } catch (_) {}   // QA
-  try { window.__previewTodaysBriefing = previewTodaysBriefing; window.__tb = { data: _tbData, show: _tbShow, reopen: reopenTodaysBriefing, canReopen: _tbCanReopen, leadFirst: _tbLeadFirst, recap: _tbRecap, recapPrefetch: _tbRecapPrefetch, steps: _tb4Steps, fact: _tb4Fact, facts: function () { return TB4_FACTS.slice(); }, pact: _tb4Pact }; } catch (_) {}   // QA
+  try { window.__previewTodaysBriefing = previewTodaysBriefing; window.__tb = { data: _tbData, show: _tbShow, reopen: reopenTodaysBriefing, canReopen: _tbCanReopen, leadFirst: _tbLeadFirst, recap: _tbRecap, steps: _tb4Steps, fact: _tb4Fact, facts: function () { return TB4_FACTS.slice(); }, pact: _tb4Pact }; } catch (_) {}   // QA
 
   // ── EDIT MODAL ───────────────────────────────────────────
   let editGoalValue = 0;

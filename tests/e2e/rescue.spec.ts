@@ -53,3 +53,11 @@ test.describe('W1177 · a way out when the app cannot start', () => {
     expect(mail).toContain('Hunter: ');
   });
 });
+
+test('W1697: privacy opens on awakenedrpg.com and mail goes to the support address, never a personal one', async ({ page, request }) => {
+  await page.addInitScript(() => { (window as any).__opened = []; window.open = ((u: string) => { (window as any).__opened.push(u); return null; }) as any; });
+  await page.goto('/'); await page.waitForFunction(() => !!(window as any).__tb);
+  await page.evaluate(() => document.getElementById('settings-privacy-policy-link')!.click());
+  expect(await page.evaluate(() => (window as any).__opened)).toEqual(['https://awakenedrpg.com/privacy/']);
+  for (const f of ['/app.js', '/index.html', '/auth.js']) expect(await (await request.get(f)).text(), f).not.toMatch(/@gmail\.com|heartfelt-froyo/);
+});

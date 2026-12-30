@@ -555,7 +555,7 @@ export default {
           } else if (path === '/v1/tower/avenge' && method === 'POST') {
             response = await handleTowerAvengePost(request, env, session);
           } else if (path === '/v1/recap/text' && method === 'POST') {
-            response = await handleRecapText(request, env, session);   // W1015 — the Monday recap
+            response = await handleRecapText();   // W1697 — old app versions still ask
           } else if (path === '/v1/worldgate' && method === 'GET') {
             // W871 — one server, one monster.
             response = await handleWorldgateGet(request, env, session);
