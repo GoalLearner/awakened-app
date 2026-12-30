@@ -1,0 +1,1122 @@
+1357|Difesa, potenza e purificazione per 3 turni.
+1358|Ultimo Voto
+1359|Recupera il 40% della salute.
+1360|Dardo Arcano
+1361|Un dardo di mana puro.
+1362|Onda di Forza
+1363|Un’onda di forza schiacciante.
+1364|Barriera di Mana
+1365|I glifi smorzano i colpi: subisci il 35% in meno (2t).
+1366|Dissolvi
+1367|Scioglie le afflizioni e protegge.
+1368|Risucchio
+1369|Assorbe vitalità: colpisce e cura.
+1370|Maledizione Frantumante
+1371|Una maledizione che incrina l’armatura del 20% (2t).
+1372|Raffica di Frecce
+1373|Tre frecce in un respiro.
+1374|Tiro Rapido
+1375|Scocca per primo: colpisce sempre per primo.
+1376|Capriola
+1377|Rotoli di lato: 40% di schivata (2t).
+1378|Freccia di Fuoco
+1379|Un’asta avvolta nel fuoco.
+1380|Tiro Veloce
+1381|Un tiro pulito.
+1382|Cataclisma
+1383|I cieli rispondono.
+1384|Cercacuori
+1385|Una freccia. Un cuore.
+1386|Resa dei Conti
+1387|Finisce ciò che la lotta ha iniziato: brutale sotto il 30%.
+1388|Rovina
+1389|Ciò che è rotto si spezza: brutale sotto il 30%.
+1390|Tiro Perforante
+1391|Attraverso la crepa nell’armatura: brutale sotto il 30%.
+1392|Lacerazione
+1393|Uno strappo che continua a sanguinare.
+1394|Tiro Immobilizzante
+1395|Inchioda il nemico, che salta un turno.
+1396|Sbranamento
+1397|Fauci che si chiudono come un cancello.
+1398|Dilanio
+1399|Denti che strappano e continuano a strappare.
+1400|Azzanno
+1401|Un morso veloce.
+1402|Ruggito
+1403|Un ruggito che scuote la torre (+40%).
+1404|Soffio di Fuoco
+1405|Un lungo soffio di fuoco. Nessuna guardia lo ferma.
+1406|Inferno
+1407|Brucia l’intero piano. Nessuna guardia lo ferma.
+1408|Scottatura
+1409|Una lingua di fuoco. Nessuna guardia la ferma.
+1410|Attizzare
+1411|Alimenta il fuoco nella sua gola (+40%).
+1412|Nube di Fumo
+1413|Fumo soffocante: i tuoi attacchi mancano più spesso (2t).
+1414|Raffica di Cenere
+1415|Sputo di Brace
+1416|Un grumo di cenere ardente.
+1417|Velo
+1418|Si nasconde nel proprio fumo (40% di schivata, 2t).
+1419|Colpo di Ceppi
+1420|Un pugno stretto nel ferro.
+1421|Indurimento
+1422|La sua pelle d’oro si indurisce: subisce il 40% in meno (2t).
+1423|Frustata di Catena
+1424|La catena ti strappa il 25% dell’armatura (3t).
+1425|Spaccaterra
+1426|Entrambi i pugni, con tutto il peso.
+1427|Tempesta di Catene
+1428|Le catene spezzate, roteate in tempesta.
+1429|Spaccamondi
+1430|Tutto ciò che è, in un solo colpo.
+1431|Fiasca d’Acido
+1432|Una fiasca d’acido. Brucia.
+1433|Polvere Accecante
+1434|Polvere negli occhi: manchi più spesso (2t).
+1435|Stimolante
+1436|Beve uno stimolante (+35%).
+1437|Artiglio Velenoso
+1438|Un artiglio che gocciola.
+1439|Sputo
+1440|Veleno negli occhi: manchi più spesso (2t).
+1441|La sua pelle si indurisce: subisce il 40% in meno (2t).
+1442|Quattro mani insieme.
+1443|L’Ultima Fiala
+1444|Tutto ciò che ha creato, in un solo colpo.
+1445|Colpo della Rovina
+1446|Tutto ciò che ha costruito, sparato contro di te.
+1447|Alimentare
+1448|La Fonderia alimenta il suo fuoco.
+1449|Disfare
+1450|La tua armatura cade a pezzi (2t).
+1451|Immobile
+1452|Non si muove.
+1453|Flagello di Catena
+1454|Una catena spezzata, roteata dopo ogni colpo.
+1455|Pugni Nudi
+1456|Il Primo Risvegliato, Liberato
+1457|Hai incontrato solo la maschera. Ora sali contro ciò che il sistema ha fatto di me.
+1458|Dimenarsi
+1459|Un colpo disperato.
+1460|Veleno fuso. Niente lo lava via.
+1461|Subisci {0} dal veleno.
+1462|Turbine di Braccia
+1463|Un colpo gratuito dopo ogni mossa.
+1464|La Corona è bloccata nella sua forma.
+1465|{0}. Il pavimento cede.
+1466|La scatola contiene un elisir: recuperi {0} e colpisci più forte.
+1467|La scatola ti rovescia addosso del veleno. Niente lo lava via.
+1468|Marciume: la tua forza si consuma.
+1469|Una maledizione: subisci di più a ogni colpo.
+1470|Il Caveau disfa le tue barriere.
+1471|Il Caveau si sigilla.
+1472|La Fonderia forgia un Costrutto.
+1473|Il Telaio è di nuovo in piedi, in fiamme.
+1474|La Corona è libera di cambiare.
+1475|Il Caveau si ripara di {0}.
+1476|La Corona cambia: {0}.
+1477|L’Elisir: recuperi {0} e colpisci più forte.
+1478|Veleno: brucia, e niente lo lava via.
+1479|ISTINTO
+1480|TATTICO
+1481|STRATEGA
+1482|{0}: stordimento, non può muoversi.
+1483|Parato
+1484|Scansato
+1485|Protetto
+1486|{0}: {1} va a vuoto.
+1487|{0}: {1}{2}, {3}{4} danni.
+1488|(CRITICO!)
+1489|{0} schiva {1}!
+1490|{0}: {1} manca il bersaglio!
+1491|Riflesso: {0}{1}
+1492|{0}: attacco aumentato.
+1493|{0}: attacco ridotto.
+1494|{0}: si perde nel fumo.
+1495|{0}: in guardia.
+1496|{0}: armatura a pezzi.
+1497|{0}: elusivo.
+1498|{0} rifiuta: via le afflizioni, ferite cauterizzate.
+1499|{0} alza un baluardo: protezione, concentrazione, afflizioni cauterizzate.
+1500|Assumi la tua Forma Eterna. Ogni ferita si chiude.
+1501|{0}: recupera {1} PV.
+1502|Subisci
+1503|Verdetto Spezzante
+1504|MISCHIA
+1505|Tutto ciò che la salita ti ha insegnato, in un solo colpo.
+1506|Pioggia di Stelle
+1507|MAGIA
+1508|Il cielo crolla su un nemico.
+1509|Pioggia Trafiggicuori
+1510|A DISTANZA
+1511|Cento frecce, un battito.
+1512|Banchetto Cremisi
+1513|ASSORBIMENTO
+1514|Colpisce e, se va a segno, cura il 13% della tua salute.
+1515|Tienila per quando stai perdendo.
+1516|Ideale in
+1517|Le lunghe lotte in cima
+1518|Argento Vivo
+1519|RAPIDITÀ
+1520|Colpisce sempre per primo, poi sei elusivo per 2 turni.
+1521|Niente attacca prima, e i loro colpi forti vanno a vuoto.
+1522|Ideale contro
+1523|Nemici di Forza
+1524|Fuoco Infernale
+1525|Colpisce e appicca un fuoco tutto suo: 14% della salute del nemico a turno per 4 turni.
+1526|Più salute ha un nemico, più brucia. Un nemico che si purifica lo spegne.
+1527|Boss delle tappe
+1528|Tempesta di Lame
+1529|LAME
+1530|Una tempesta di tagli che ignora guardie, ripari, barriere e schivate.
+1531|Niente la schiva.
+1532|Nemici di Velocità
+1533|TERREMOTO
+1534|Colpisce, e l’armatura del nemico si rompe del 40% per 3 turni.
+1535|Le loro barriere e armature smettono di contare.
+1536|Nemici di Difesa
+1537|Il Tributo del Mietitore
+1538|ESECUZIONE
+1539|Un colpo leggero che fa quasi il triplo quando il nemico è sotto il 35%. Se pone fine a una delle vite del nemico, la tua Furia si ricarica.
+1540|Come il Colosso Eterno al piano 103. Tienila per il finale.
+1541|Nemici che risorgono
+1542|Sorgi
+1543|OMBRE
+1544|Le tue ombre colpiscono con te: più forte per ogni ombra in marcia, fino a 12.
+1545|Debole con poche ombre, la più forte di tutte con molte.
+1546|Ideale con
+1547|Un grande esercito di ombre
+1548|Spezzalba
+1549|Colpisce tutti i nemici insieme, poi una barriera d’alba per 2 turni: 30% di danni subiti in meno, colpi più forti del 25%.
+1550|Ogni nemico subisce il colpo.
+1551|Più di un nemico
+1552|Forma Eterna
+1553|RINASCITA
+1554|Recupera tutta la tua salute. Per il resto della lotta sei il 25% più veloce e il 10% più forte, con più critici e più schivate.
+1555|Una volta per lotta. Tienila finché non sei quasi sconfitto.
+1556|Ogni lotta
+1557|Tua dall’inizio
+1558|Batti il Colosso Eterno al piano {0}
+1559|Drop da qualsiasi boss che sconfiggi: 1 uccisione su {0}
+1560|PIANO {0}
+1561|SOLO DROP
+1562|È uscito un titolo: {0}
+1563|È uscito un titolo
+1564|Mega-Raro · {0}%
+1565|Indossalo
+1566|🐐 Titolo: {0} · {1}
+1567|È uscita una suprema: {0}
+1568|È uscita una suprema
+1569|Suprema · {0}
+1570|Equipaggiala
+1571|Guardala
+1572|Una suprema non ancora trovata
+1573|Suprema
+1574|Drop da qualsiasi boss
+1575|Equipaggiato
+1576|Distintivo
+1577|Premio del Piano {0}
+1578|Piano {0}
+1579|SUPREME
+1580|Ogni boss può lasciarne una · 1 su {0}
+1581|Un solo colpo enorme.
+1582|Cambia con la tua arma.
+1583|Buona in
+1584|Qualsiasi lotta
+1585|{0}EQUIPAGGIATA
+1586|EQUIPAGGIA
+1587|ANTEPRIMA
+1588|Suprema precedente
+1589|Suprema successiva
+1590|IMMOBILE
+1591|CARICA
+1592|GUARDIA
+1593|MALEDIZIONE
+1594|COLPO
+1595|STORDITO
+1596|Due colpi, poi quello grosso.
+1597|Un dardo, si scuote, un dardo, poi si nutre.
+1598|Una maledizione, poi il martello, poi un respiro.
+1599|Prima il fuoco. Poi danza.
+1600|Prende la rincorsa, poi colpisce per uccidere.
+1601|Ti rompe l’armatura, poi le ossa.
+1602|Paziente. Accumula, colpisce e aspetta.
+1603|Si protegge, scaglia, si scuote, si nutre.
+1604|Veloce, ardente, sparito. Poi la pioggia.
+1605|Parata
+1606|Spendi Furia per fermare il colpo.
+1607|Risposta
+1608|Interrotto: la carica si spezza.
+1609|Prendi il fuoco di drago. Niente lo spegne.
+1610|Subisci {0} dal fuoco di drago.
+1611|DURO
+1612|La Torre è Tua
+1613|L’ASCESA
+1614|PIANI
+1615|CIMA
+1616|L’Ascesa: scala la torre
+1617|L’Ascesa
+1618|Portali
+1619|Portali Co-op: affronta i boss con un amico
+1620|Portali Co-op: affronta i boss con un amico. Per ora sigillati.
+1621|APERTO
+1622|{0}SIGILLATO
+1623|L’ARENA
+1624|“Fui il primo a salire.
+1625|Nessuno mi ha più raggiunto.”
+1626|— IL PRIMO RISVEGLIATO
+1627|DA BATTERE
+1628|INIZIA L’ASCESA ▸
+1629|Statistiche
+1630|Reliquie
+1631|· equipaggiamento
+1632|LA TUA POTENZA · {0}
+1633|Avanti
+1634|SUPREMA
+1635|La tua suprema. Tocca per cambiarla
+1636|Da cosa è fatta la tua potenza
+1637|Forza, Difesa e Velocità
+1638|POTENZA {0}
+1639|VITE
+1640|TITOLI
+1641|Favori
+1642|OLTRE LA CIMA
+1643|· PIANO {0}{1}
+1644|· COMPLETATO
+1645|LA CIMA
+1646|· PIANO 100 · BOSS FINALE
+1647|TAPPA
+1648|· PIANO {0} · {1}
+1649|· CLASSE {0}
+1650|LOTTA {0}
+1651|{0} LA SALITA RIPRENDE DOMANI
+1652|LOTTA
+1653|{0} DI {1}
+1654|{0} DI 10
+1655|ENTRA NELLA SALA {0}
+1656|AFFRONTA QUALSIASI BOSS
+1657|AMULETO
+1658|ARMA
+1659|ARMATURA
+1660|GUANTI
+1661|STIVALI
+1662|Versione di prova. Niente conta.
+1663|Completa prima il Piano {0}
+1664|Nessuna posta in gioco
+1665|Vittoria: il titolo {0}
+1666|Vittoria: la cima della torre
+1667|Vittoria: la cima
+1668|Vittoria: Piano {0}{1}
+1669|Una sconfitta costa una vita
+1670|· {0} rimaste
+1671|Riconquista · +{0} anime
+1672|Riscosso oggi
+1673|Limite di riconquista raggiunto
+1674|{0}A RIPOSO
+1675|I tuoi potenziamenti
+1676|ELENCO DELL’ESERCITO DELLE OMBRE →
+1677|A RIPOSO
+1678|{0} DI {1}{2} IN MARCIA · +{3}%
+1679|Sangue Ancora Caldo
+1680|· {0} MIN RIMASTI
+1681|Vessillo di {0}
+1682|1% · QUESTA SETTIMANA
+1683|La tua potenza
+1684|LA TUA POTENZA · PIANO {0}
+1685|Potenza base
+1686|POTENZA DI LOTTA
+1687|CONFRONTO
+1688|Vuoto
+1689|Reliquia
+1690|IL TUO SET
+1691|MODIFICA IN ARMERIA →
+1692|RELIQUIE
+1693|NESSUNA RELIQUIA
+1694|BONUS EQUIPAGGIAMENTO TOTALE {0}
+1695|{0} hanno perso qui questa settimana
+1696|Non avresti dovuto salire così in alto.
+1697|PIANO {0} · {1}
+1698|IL PIANO FINALE
+1699|TRE FIALE
+1700|TRE TESTE
+1701|QUATTRO FORME
+1702|DUE INSIEME
+1703|VS
+1704|LA TUA POTENZA
+1705|VITTORIA
+1706|PIANO {0}{1}
+1707|POTENZA DEL BOSS
+1708|POTENZA DEL PIANO
+1709|SFIDA
+1710|SFIDA ENTRAMBI
+1711|SFIDA IL BOSS
+1712|· LA CIMA
+1713|· LA VETTA
+1714|· TAPPA
+1715|SISTEMA
+1716|Il Primo Risvegliato cade…
+1717|…no.
+1718|Hai incontrato solo la maschera.
+1719|Il Primo Risvegliato,
+1720|Liberato
+1721|“Ora sali contro ciò che
+1722|il sistema ha fatto di me.”
+1723|FASE II · PIANO 100 · DISSIGILLATO
+1724|Introduzione
+1725|SANGUE
+1726|FUOCO INFERNALE
+1727|ATT{0}{1}
+1728|DIF{0}{1}
+1729|ARMATURA−{0}
+1730|CAUTERIZZATO{0}
+1731|ELU{0}
+1732|FUMO{0}
+1733|VELENO{0}
+1734|FUOCO DI DRAGO
+1735|STORDITO
+1736|SUPPORTO
+1737|CONTINUA ▸
+1738|1º
+1739|TURNI
+1740|Selezionato
+1741|PARATA
+1742|SCANSO
+1743|RIFLESSO
+1744|INTERROMPI
+1745|IN FIAMME
+1746|PURIFICA
+1747|Prossimo turno: {0}
+1748|Arriva un colpo pesante, molto più forte di uno normale.
+1749|Il prossimo colpo porta una maledizione: ustione, sanguinamento, stordimento o indebolimento.
+1750|Il nemico accumula potenza. I suoi prossimi colpi saranno più forti.
+1751|Il nemico si ripara. Un attacco normale fa meno in questo turno.
+1752|Un colpo normale.
+1753|Il nemico è stordito e non può agire in questo turno.
+1754|Non si muove in questo turno.
+1755|Sei stordito: niente può rispondere in questo turno.
+1756|Oppure spendi due segmenti di Furia per parare.
+1757|Nessuna tua mossa lo para in questo turno. Accumula Furia per il prossimo.
+1758|Nessuna tua mossa risponde in questo turno: la maledizione andrà a segno.
+1759|Qualsiasi colpo lo interrompe: {0}.
+1760|Un colpo lo interromperebbe, ma nessuno dei tuoi è pronto.
+1761|Un potenziamento, una cura o una purificazione sono un turno gratis. Un attacco sarebbe sprecato.
+1762|Niente da leggere. Rispondi al colpo.
+1763|Un colpo gratis. Usa il più forte.
+1764|Si può interrompere solo il mostro che colpisci. I suoi Bruti lo proteggono: abbattili prima.
+1765|Si può interrompere solo il mostro che colpisci. Toccalo per farne il tuo bersaglio.
+1766|Scatena la tua suprema
+1767|Para il colpo pesante per {0}% di Furia
+1768|Furia {0}%
+1769|LETTURA PERFETTA +{0}%
+1770|{0}SUPREMA{1}
+1771|TOCCA
+1772|· IL PIANO FINALE
+1773|· TRE FIALE
+1774|· TRE TESTE
+1775|· QUATTRO FORME
+1776|· DUE INSIEME
+1777|· BOSS
+1778|IL SUO RITMO
+1779|Dieci piani di te. Fammene riprendere uno.
+1780|Ho detto che nessuno passa. Dicevo sul serio.
+1781|Spezzami ancora. Ho fatto pratica.
+1782|Ora mi vedi. Quella era la pietà.
+1783|A metà strada, e ancora in piedi? Allora brucia.
+1784|Anche la tua prossima promessa è mia.
+1785|Basta inginocchiarsi. Ora striscia.
+1786|…Basta.
+1787|La cima ti guarda. Deludila.
+1788|FASE II
+1789|I suoi Bruti lo proteggono. Abbattili prima.
+1790|INFURIATO
+1791|Ora ci sono solo io.
+1792|LA CORONA CAMBIA
+1793|PIANO 105 · LA CIMA DELLA TORRE
+1794|Ogni suo piano, scalato.
+1795|La Corona si spezza.
+1796|L’Architetto cade.
+1797|L’Alchimista cade.
+1798|La Corona si spezza. Il Telaio cade con lei.
+1799|L’Architetto cade. La sua Fonderia si spegne.
+1800|L’Alchimista cade. I suoi Bruti crollano con lui.
+1801|La tua Furia è piena. Scatenala!
+1802|Cosa farai?
+1803|Recuperi il {0}% · I tuoi colpi fanno il {1}% in più per {2} turni
+1804|Veleno per {0} turni · Non si può purificare
+1805|I tuoi colpi fanno il {0}% in meno per {1} turni
+1806|Fiala {0}{1}
+1807|+{0}% VELOCITÀ · +{1}% ATTACCO
+1808|FORMA ETERNA
+1809|Ogni ferita si chiude.
+1810|TU
+1811|Il suo ritmo
+1812|Furia 0%
+1813|FURIA
+1814|FURIA PRONTA
+1815|SCATENA
+1816|Avanti veloce
+1817|Musica
+1818|Nemico
+1819|Ombra da Allenamento
+1820|Anteprima: {0}
+1821|ANTEPRIMA · {0}
+1822|RIVEDI
+1823|{0} barcolla: un colpo pulito e finisce!
+1824|Ti rimetti in equilibrio: un’altra ferita e finisce.
+1825|{0} cade!
+1826|{0} assume la Forma Eterna. Ogni ferita si chiude.
+1827|Sfidante
+1828|PIANO {0}: {1}
+1829|Rispondi al colpo!
+1830|Hai usato
+1831|COLPO CRITICO!
+1832|SUPEREFFICACE!
+1833|POCO EFFICACE…
+1834|{0} usa {1}!
+1835|PARATO!
+1836|SCANSATO!
+1837|PROTETTO!
+1838|RIFLESSO!
+1839|INTERROTTO!
+1840|SCHIVATO!
+1841|CAUTERIZZATO: NESSUN EFFETTO
+1842|Entrambi i lottatori cadono: pareggio.
+1843|{0} è a terra!
+1844|Il tuo nemico
+1845|Cadi…
+1846|{0} cade!
+1847|Cadono entrambi i pretendenti!
+1848|BOSS ABBATTUTO
+1849|PIANO COMPLETATO
+1850|VITTORIA
+1851|Scegli la mossa d’apertura.
+1852|DEBOLE CONTRO DI TE
+1853|TI RESISTE
+1854|Il {0} a risvegliarsi
+1855|Appena risvegliato
+1856|SISTEMA · RILASCIO
+1857|“Il Liberato trema…”
+1858|…e
+1859|ricorda se stesso.
+1860|“Nessuno mi ha più raggiunto.”
+1861|“Allora è fatta.
+1862|Sali oltre me.”
+1863|Il Secondo
+1864|a risvegliarsi
+1865|Sei il {0} a risvegliarti.
+1866|Il tuo posto viene registrato.
+1867|SIA MESSO AGLI ATTI
+1868|IL SECONDO RISVEGLIATO
+1869|Chi È Venuto Prima
+1870|L’ASCESA · COMPLETA
+1871|Il Secondo Risvegliato
+1872|BATTUTO
+1873|TEMPO PER LA CIMA
+1874|LA SALA DEI RISVEGLIATI
+1875|♪ FINALE
+1876|CRESCE
+1877|L’Ascensione: Piano {0} completato. Il Secondo Risvegliato.
+1878|Tocca per continuare ▸
+1879|{0}Condividi la tua cima
+1880|Entra nella Sala ▸
+1881|Dieci piani. Continua a contare.
+1882|Allora passa.
+1883|Ecco. È così che si fa.
+1884|Neanch’io.
+1885|Non ti sei voltato.
+1886|Riprendile. Questa volta mantienile.
+1887|Tieni il tuo titolo. Il mio era solo doratura.
+1888|Gli dirò che stai arrivando.
+1889|Piano {0} · Tappa
+1890|Boss abbattuto
+1891|Piani {0}–{1}{2}
+1892|Conquistati
+1893|La sua potenza
+1894|Non ha detto nulla.
+1895|· prossimo: {0}
+1896|Impeccabile
+1897|Piano 100: Il Primo Risvegliato
+1898|, Liberato
+1899|Il Liberato trema…
+1900|La Cima · Piano 100
+1901|— Il Primo Risvegliato
+1902|Giorno {0}
+1903|L’Ascesa · 100 di 100
+1904|Piano
+1905|Tempo per la cima · {0}
+1906|{0} per la cima
+1907|Piani
+1908|Giorno
+1909|La Cima · Tua
+1910|L’Ascesa · Completa
+1911|La Sala dei Risvegliati
+1912|ENTRA NELLA SALA
+1913|· il {0} a risvegliarsi
+1914|↗ Condividi la cima
+1915|Primo
+1916|Secondo
+1917|Terzo
+1918|Quarto
+1919|Quinto
+1920|Sesto
+1921|Settimo
+1922|Ottavo
+1923|Nono
+1924|Decimo
+1925|Undicesimo
+1926|Dodicesimo
+1927|Tredicesimo
+1928|Quattordicesimo
+1929|Quindicesimo
+1930|Sedicesimo
+1931|Diciassettesimo
+1932|Diciottesimo
+1933|Diciannovesimo
+1934|Ventesimo
+1935|Nessun cacciatore c’era mai riuscito.
+1936|Solo {0} cacciatori ci sono riusciti.
+1937|Il {0} Risvegliato
+1938|è il {0} Risvegliato
+1939|Ha completato il piano 100 dell’Ascesa. {0}
+1940|Continua
+1941|PRIMO
+1942|IL TUO POSTO
+1943|Completa il Piano {0} per entrare.
+1944|TORNA ALLA TORRE
+1945|Il piano
+1946|IMPECCABILE
+1947|{0}{1} RIMASTE OGGI
+1948|ASCESO
+1949|La cima è tua
+1950|Il Piano {0}{1} è aperto
+1951|NUOVO TITOLO
+1952|NUOVA SUPREMA
+1953|ANIME RICONQUISTATE
+1954|{0} RIMASTE OGGI
+1955|Niente conta
+1956|ESIBIZIONE
+1957|LA TORRE RISPONDE ALLA FORZA
+1958|Il Guardiano di Ferro custodisce una lama.
+1959|COSA TI HA BATTUTO
+1960|danni, turno {0}
+1961|PIANO SUCCESSIVO · {0}
+1962|LASCIA L’ASCESA
+1963|RIPROVA
+1964|{0}Condividi questa vittoria
+1965|COMPLETATO
+1966|Colore del titolo
+1967|COLORE DEL TITOLO
+1968|Fiamme{0}
+1969|INDOSSATO
+1970|PIANO {0} / {1}
+1971|UCCISIONI {0} / {1}
+1972|Titoli
+1973|‹ Torna alla tua scheda
+1974|‹ Torna alla Torre
+1975|Abbandonare questa lotta? Conta come sconfitta.
+1976|Batti il piano {0} per sbloccare le Fiamme.
+1977|Si sblocca al piano {0}.
+1978|L’Arena È Sigillata
+1979|I duelli classificati aprono quando abbastanza rivali si saranno
+1980|risvegliati
+1981|: l’Arena sta ancora radunando cacciatori.
+1982|Fino ad allora, è nella Torre che si allenano le leggende:
+1983|sali l’Ascesa
+1984|CHIAMA IL BERSAGLIO
+1985|Chiama il suo bersaglio. Oltre metà, i colpi pesanti arrivano più in fretta.
+1986|RIPARATO
+1987|SCHIVATA
+1988|COPERTURA
+1989|SFREGIO
+1990|CECITÀ
+1991|VINCOLO
+1992|ROTTA
+1993|IRA
+1994|BARCOLLA
+1995|DA SOLO
+1996|TONICO
+1997|Cibo
+1998|Cura il 15%
+1999|Pozione Curativa
+2000|Cura il 35%
+2001|Pozione
+2002|Tonico d’Attacco
+2003|Tonico
+2004|Tonico di Guardia
+2005|Rianimazione
+2006|Rialza il tuo alleato al 30%
+2007|Ristoro Completo
+2008|Cura completamente
+2009|Ristoro
+2010|Rinascita Completa
+2011|Rialza il tuo alleato al massimo
+2012|Rinascita
+2013|La tua potenza è {0}. {1}
+2014|TROPPO FORTE PER TE
+2015|SOTTO IL CONSIGLIATO
+2016|Le coppie così sotto {0} non vincono quasi mai.
+2017|Sotto {0}, quasi tutte le coppie perdono senza Ristoro Completo e Rinascita Completa.
+2018|Compra {0}, {1} anime
+2019|NEGOZIO
+2020|· PROVVISTE
+2021|‹ Indietro
+2022|Togli {0}
+2023|Prendi {0}
+2024|PORTALE {0}
+2025|COMPRA PROVVISTE {0}
+2026|Pedaggio: {0} anime
+2027|, spese che tu vinca o perda.
+2028|Se siete entrambi a terra, tutto ciò che resta nella borsa è perso.
+2029|Vincete, e gli oggetti non usati tornano a casa.
+2030|ENTRA NEL PORTALE {0}
+2031|{0} ti aspetta ·
+2032|Ancora nessuna provvista.
+2033|La tua potenza è {0}
+2034|, {0} rispetto ai {1} per cui è fatto questo boss.{2}
+2035|Le coppie così sotto non vincono quasi mai.
+2036|Ti servono {0} anime per il pedaggio.
+2037|PORTALI CO-OP
+2038|CLASSIFICA{0}
+2039|POTENZA
+2040|UCCISIONI
+2041|CONS {0}
+2042|RIENTRA NELLA LOTTA {0}
+2043|INVITA UN AMICO {0}
+2044|NEGOZIO DI PROVVISTE
+2045|SEGUENTE
+2046|Ancora nessun amico.
+2047|Online
+2048|Deve aggiornare l’app
+2049|Nessuno dei tuoi amici si è collegato di recente.
+2050|ORA NELL’APP
+2051|AMICI
+2052|· INVITA UN AMICO
+2053|Puoi entrare solo con un amico.
+2054|Questo cacciatore non è disponibile.
+2055|Uno di voi non ha ancora raggiunto questo portale.
+2056|Questo cacciatore è già in una lotta.
+2057|Prima deve installare l’ultimo aggiornamento.
+2058|Sei già in una lotta.
+2059|Rallenta un attimo, poi riprova.
+2060|Accedi per lottare con un amico.
+2061|Questo invito è finito.
+2062|Questa lotta è già al completo.
+2063|Impossibile raggiungere il portale. Controlla la connessione e riprova.
+2064|Loro
+2065|· SALA D’ATTESA
+2066|ANNULLA
+2067|ANNULLA INVITO
+2068|Ingresso da {0}…
+2069|Invio dell’invito…
+2070|La lotta inizia quando entra nel portale.
+2071|Invito inviato a {0}
+2072|SI PREPARA
+2073|Invito aperto
+2074|Il tuo amico
+2075|La lotta è stata abbandonata.
+2076|L’invito è finito.
+2077|Un amico
+2078|{0} ti invita al Portale {1}
+2079|{0} ti invita
+2080|PORTALE {0} · {1}
+2081|UNISCITI
+2082|Non ora
+2083|Il tempo dell’invito è scaduto.
+2084|Impossibile caricare la classifica.
+2085|Ancora nessuna coppia.
+2086|COPPIA
+2087|PORTALE
+2088|ROUND
+2089|BACHECA
+2090|· PORTALE MIGLIORE, MENO ROUND
+2091|Alleato
+2092|Progenie
+2093|Entrambi
+2094|A TERRA {0}
+2095|BERSAGLIO
+2096|Legame
+2097|LEGAME
+2098|Fase
+2099|Scatena {0}
+2100|BARCOLLANTE
+2101|Copertura
+2102|Attesa
+2103|Colpo Congiunto
+2104|Fuori
+2105|A terra · {0}{1} per rialzarlo
+2106|Assente · gioca l’IA
+2107|Bloccato: {0}
+2108|Scelto: {0}
+2109|Sta scegliendo…
+2110|PORTALE {0} · ROUND {1}
+2111|Oggetto
+2112|Borsa
+2113|Per {0}
+2114|Attira il boss
+2115|La scegliete entrambi. Un solo colpo.
+2116|La tua Furia è piena.
+2117|Dalla borsa
+2118|Usa su
+2119|USA SU
+2120|Bersaglio
+2121|‹ Mosse
+2122|BLOCCATO
+2123|Entrambi pronti.
+2124|Pronto. In attesa di {0}…
+2125|Sei fuori.
+2126|Sei a terra. {0} può rialzarti.
+2127|Rialzalo con la tua borsa.
+2128|Sei da solo.
+2129|Il Legame è pieno. Colpite insieme.
+2130|La tua Furia è piena. Scatena {0}.
+2131|SCHIVATO
+2132|Il Legame è pieno.
+2133|Legame {0}{1}.
+2134|COLPO CONGIUNTO
+2135|Colpo Congiunto per {0}
+2136|{0}{1} al Colpo Congiunto.
+2137|Attiri
+2138|ATTACCO AUMENTATO
+2139|DIFESA AUMENTATA
+2140|Usi
+2141|RIALZATO
+2142|Rialzi
+2143|ARMATURA ROTTA
+2144|CORAZZATO
+2145|L’armatura si rompe{0}
+2146|PROGENIE
+2147|{0} chiama una Progenie.
+2148|La Condanna cade su {0}{1}.
+2149|CONDANNA BLOCCATA
+2150|{0} ferma la Condanna.
+2151|La Condanna svanisce.
+2152|Cade tra {0}.
+2153|FASE {0}
+2154|RESPINTO
+2155|TEMPESTA
+2156|La tempesta
+2157|SPECCHIATO
+2158|Il vincolo: {0} condivide{1}.
+2159|Rialzalo.
+2160|Il portale resiste.
+2161|MITICO
+2162|S · ULTRA RARO
+2163|OMBRA MITICA · +{0}%
+2164|SFONDO DELLA SCHEDA
+2165|TITOLO OTTENUTO
+2166|DROP
+2167|UCCISIONE {0}
+2168|Nessun drop questa volta.
+2169|{0}{1} A OGNI UCCISIONE
+2170|Elmo
+2171|La sua ombra · +{0}%
+2172|Una reliquia S
+2173|Lo sfondo della sua scheda
+2174|Titolo: {0}
+2175|OTTENUTO
+2176|{0} / {1} UCCISIONI
+2177|CONTINUA {0}
+2178|Il portale resiste
+2179|ANIME
+2180|A casa con te:
+2181|Persi nel portale:
+2182|Il Portale Cade
+2183|Affondo del Custode
+2184|Schianto del Portale
+2185|Chiama il bersaglio
+2186|Diamante
+2187|Platino
+2188|Oro
+2189|Argento
+2190|Bronzo
+2191|Emblema del rango Bronzo
+2192|Emblema del rango Argento
+2193|Emblema del rango Oro
+2194|Emblema del rango Platino
+2195|Emblema del rango Diamante
+2196|Emblema del rango Maestro
+2197|Emblema del rango Risvegliato
+2198|Codice del duello non trovato.
+2199|Questo duello è già al completo.
+2200|Questo duello è già finito.
+2201|Non puoi sfidare te stesso a duello.
+2202|Accedi per duellare.
+2203|Prova a crearlo di nuovo.
+2204|Impossibile raggiungere il duello. Controlla la connessione e riprova.
+2205|Accedi per sfidare un amico a duello.
+2206|La classificata si risveglia presto
+2207|classificati
+2208|contro un cacciatore IA del tuo rango, così il tuo ELO si muove lo stesso.
+2209|{0}Sfida un’Eco invece
+2210|Capito
+2211|Ultimo giorno
+2212|Stagione {0}
+2213|Serie: {0}
+2214|Forma Recente
+2215|Bilancio
+2216|Sfida un’Eco
+2217|Classificata
+2218|Entra
+2219|Trova Partita
+2220|{0} Presto
+2221|Non classificata
+2222|Classifica
+2223|Storico Partite
+2224|L’
+2225|ARENA
+2226|Impossibile caricare la tua posizione.
+2227|Tocca per riprovare
+2228|Senza rango
+2229|Dimostra il tuo valore
+2230|Piazzamento {0} / {1}
+2231|Vinci i piazzamenti per ottenere un rango.
+2232|Il tuo rango resta nascosto finché non sei piazzato.
+2233|ELO massimo
+2234|Rango Globale
+2235|ELO attuale
+2236|{0} per
+2237|Globale
+2238|PvP CLASSIFICATO
+2239|L’Arena
+2240|In tempo reale, giudicata dal server.
+2241|BATTAGLIA CON L’ECO
+2242|DUELLO CLASSIFICATO
+2243|Evocazione di un’Eco
+2244|conta per il tuo rango
+2245|SFIDA UN AMICO
+2246|Duello Amichevole
+2247|Tocca per copiare
+2248|CONDIVIDI QUESTO CODICE
+2249|Copia codice
+2250|In attesa del tuo sfidante…
+2251|INSERISCI CODICE
+2252|Crea un codice
+2253|Condividilo: il primo a entrare è il tuo sfidante
+2254|O INSERISCI UN CODICE
+2255|Unisciti
+2256|Piazzamento {0}/{1}
+2257|Guadagnati il rango
+2258|Torna all’Arena
+2259|La Classifica
+2260|La Classifica Ti Attende
+2261|Conquista la cima
+2262|Nessun cacciatore ha ancora un rango. Vinci i piazzamenti, e i posti sono tuoi.
+2263|Ancora nessun duello. Trova una partita per iniziare il tuo bilancio.
+2264|BOT
+2265|Classificato
+2266|Amichevole
+2267|Vittoria
+2268|Pareggio
+2269|Sconfitta
+2270|IL TUO BILANCIO
+2271|I tuoi duelli recenti.
+2272|Prima accedi
+2273|Nessuna Eco al momento
+2274|Puoi sfidare solo l’Eco di un amico accettato.
+2275|Questo cacciatore deve prima aprire l’ultima versione dell’app.
+2276|Cacciatore non trovato.
+2277|Impossibile raggiungere l’Eco. Controlla la connessione e riprova.
+2278|Ancora nessun amico
+2279|non classificata
+2280|ECO AMICHEVOLE
+2281|Inserisci il codice condiviso dal tuo amico.
+2282|Copiato!
+2283|+{0} ombre
+2284|Colpisce per primo
+2285|Arma
+2286|Speciale
+2287|DUELLO CLASSIFICATO
+2288|CLASSIFICATO
+2289|Il duello inizia. Scegli la tua mossa.
+2290|La tua mossa
+2291|Scivoli a
+2292|Ti unisci a
+2293|Sali a
+2294|“La classifica mette alla prova chiunque sale. Resta saldo, e risali.”
+2295|“Sei in cima alla classifica. Pochi cacciatori vengono mai nominati tra i Risvegliati.”
+2296|“Chi si dimostra sale più in alto. La classifica si piega alla tua volontà.”
+2297|Nuovo ELO
+2298|Scivolata
+2299|Sali
+2300|Battuto
+2301|Tocca ovunque per continuare
+2302|Prendi il tuo posto
+2303|Finale
+2304|Il Tuo Punteggio
+2305|da {0}
+2306|Apice raggiunto
+2307|Serie di Vittorie
+2308|Sei stato via troppo a lungo
+2309|Hai lasciato la lotta
+2310|In vantaggio
+2311|Pari dopo
+2312|Vinto in
+2313|Perso in
+2314|Eco
+2315|SFIDA DI NUOVO
+2316|Fatto
+2317|DANNI INFLITTI
+2318|COLPO MASSIMO
+2319|SALUTE RIMASTA
+2320|STALLO
+2321|Perfettamente pari al suono della campana.
+2322|Hai abbandonato il duello.
+2323|Hai perso la connessione.
+2324|Hai superato {0} sul filo di lana.
+2325|Hai battuto {0}. Guadagnato, non regalato.
+2326|{0} ti ha battuto. Torna più affilato.
+2327|Arena
+2328|Prendi il Tuo Rango
+2329|Duello Classificato
+2330|Eco Amichevole
+2331|Duello amichevole
+2332|Torna all’Arena
+2333|Sfida di Nuovo
+2334|Nuova Partita
+2335|Rivincita
+2336|{0} vuole la rivincita!
+2337|Rifiuta
+2338|Offerta di rivincita scaduta.
+2339|Lasciare questa lotta?
+2340|Lasciare la partita? Conta come abbandono.
+2341|{0} ELO{1}
+2342|Sigillata: raduna cacciatori. Sali l’Ascesa.
+2343|PvP Classificato
+2344|Entra nell’Arena
+2345|Rivale
+2346|DOPPIONE
+2347|rango {0}
+2348|RANGO {0}
+2349|Reliquia di livello {0}
+2350|LV {0}
+2351|Bonus del set
+2352|Totale
+2353|Equipaggia reliquie per aumentare la Potenza dell’Equipaggiamento.
+2354|Una misura ponderata della forza della tua build: le stesse statistiche che il tuo cacciatore porta nell’Ascesa e nel PvP.
+2355|Le statistiche di ogni reliquia contano secondo il ruolo in lotta:
+2356|Potenziare reliquie e completare set la aumenta.
+2357|Come funziona la Potenza dell’Equipaggiamento
+2358|Tocca per chiudere
+2359|★ Migliore
+2360|▲ +{0} rispetto all’equipaggiato
+2361|▼ {0} rispetto all’equipaggiato
+2362|= Pari all’equipaggiato
+2363|{0} · EQUIPAGGIATO
+2364|· SLOT VUOTO
+2365|INDOSSI
+2366|Tutto
+2367|Apri lo storico dei premi
+2368|Premi
+2369|POT {0}
+2370|Le reliquie mitiche ora arrivano già potenziate al massimo. {0} anime rimborsate.
+2371|Le reliquie rare non si potenziano più. {0} anime rimborsate.
+2372|Potenziare le reliquie da E a B ora costa meno. {0} anime rimborsate.
+2373|Drop da {0} nel Portale Co-op {1}{2}
+2374|Batti il piano {0} dell’Ascesa
+2375|NON VENDIBILE
+2376|TROFEO
+2377|VENDI
+2378|COMPRA
+2379|Ne servono altre {0}
+2380|ULTRA-RARO
+2381|Drop da {0}
+2382|Prezzo
+2383|Il tuo saldo
+2384|Dopo l’acquisto
+2385|Ti servono
+2386|altre {0} anime
+2387|Conferma Acquisto
+2388|Vendi per
+2389|Dopo la vendita
+2390|Equipaggiata: ultima copia.
+2391|Togli questa reliquia prima di venderla.
+2392|Conferma Vendita
+2393|Tra {0}{1}
+2394|Vendi {0}{1}
+2395|Tieni una copia di ogni reliquia. Le mitiche non si vendono mai.
+2396|Vendi Tutto
+2397|{0} acquistato −{1} anime
+2398|✦ Drop: {0}!
+2399|La pietà si è risvegliata:
+2400|Il destino ha risposto:
+2401|Estratto:
+2402|Doppione {0} ({1}{2}
+2403|). Limite raggiunto, venduto per {0} anime.
+2404|). Limite raggiunto ({0}).
+2405|Doppione {0} ({1}). Ne hai {2}.
+2406|{0}{1} (Comune).
+2407|Il destino ha risposto.
+2408|Vedi
+2409|RISULTATO DEL SISTEMA · DROP
+2410|ULTRA RARO
+2411|"Una reliquia del Re Vuoto si è risvegliata."
+2412|"Una reliquia rara si è risvegliata."
+2413|Portale Co-op {0}
+2414|Calanotte
+2415|MITICO · {0}
+2416|MEGA-RARO
+2417|◆ MITICO · {0}
+2418|TOCCA PER OTTENERE LA TUA LEGGENDA
+2419|SCONFITTO
+2420|BOSS DI RANGO S SCONFITTO
+2421|PORTALE {0} ABBATTUTO
+2422|LA CIMA CONQUISTATA
+2423|{0} DI RANGO S SCONFITTO
+2424|SOVRANO
+2425|CORONA
+2426|L’eclissi risponde.
+2427|La lunga veglia finisce.
+2428|GUADAGNATO, NON COMPRATO
+2429|PROBABILITÀ DI DROP
+2430|UNA LAMA MITICA, GUADAGNATA E NON COMPRATA
+2431|UN FOCUS MITICO, GUADAGNATO E NON COMPRATO
+2432|UN ARCO MITICO, GUADAGNATO E NON COMPRATO
+2433|UN MITICO DEL REGNO
+2434|TROFEO DELLA CACCIA
+2435|COMPLETATO:
+2436|SCONFITTO:
+2437|ECLISSI
+2438|CALASOGNO
+2439|TIRO GEMELLO
+2440|{0} · IL COLPO VA A SEGNO DUE VOLTE (×2)
+2441|BOSS DI RANGO S
+2442|PORTALE CO-OP {0}
+2443|SALA DEL PRIMO PORTATORE
+2444|INDOSSATO DA
+2445|PRIMO PORTATORE:
+2446|RANGO S
+2447|Preso da {0}.
+2448|Preso dal portale, con il tuo alleato.
+2449|Il tuo nome ora è scritto nell’Ascesa.
+2450|Obiettivo di sonno raggiunto: almeno 6,5 ore
+2451|Allenamento verificato (almeno 10 min)
+2452|Il boss
+2453|Il {0}
+2454|Giorno migliore
+2455|Notte migliore
+2456|Sessione migliore
+2457|I {0} giorni migliori
+2458|Una reliquia sigillata
+2459|{0} · la prossima da svelare
+2460|· doppione
+2461|VENDI {0}{1}
+2462|DOPPIONI
+2463|Aggiungi {0} agli amici
+2464|Invio non riuscito · tocca per riprovare
+2465|Ora siete amici
+2466|Richiesta inviata
+2467|Condizione di uccisione
+2468|Drop delle feste
+2469|Set completo
+2470|Uno che non hai
+2471|Il prossimo da svelare
+2472|Niente questa volta
+2473|{0} in meno
+2474|/ {0} rampe
+2475|Sconfitto
+2476|Condizione di uccisione ·
+2477|raggiunta
+2478|Prima uccisione

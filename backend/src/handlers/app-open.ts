@@ -201,7 +201,7 @@ export async function handleAppOpenPost(
 }
 
 /** W1615 — a language the app speaks (LANGS in lang/lang.js; a new one there needs adding here), or null. */
-const APP_LANGS = new Set(['en', 'es', 'fr', 'de', 'ja', 'ko', 'pt', 'tl']);
+const APP_LANGS = new Set(['en', 'es', 'fr', 'de', 'ja', 'ko', 'pt', 'tl', 'it']);
 export function readLang(v: unknown): string | null {
   return typeof v === 'string' && APP_LANGS.has(v) ? v : null;
 }

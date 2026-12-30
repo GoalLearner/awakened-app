@@ -1,0 +1,497 @@
+4299|✉ LA CORRISPONDENZA · lettere: {0}{2} ›
+4300|{0}Allenamento di forza{1}
+4301|{0} / {1} kcal attive
+4302|in {0} giorni di fila{1}
+4303|· {0} finora
+4304|{0} / {1} {2}, di fila
+4305|{0} / {1} passi
+4306|Raggiungi il rango {0} per affrontarlo
+4307|Raggiungi il rango {0} per la caccia
+4308|IN CACCIA DAL {0}
+4309|CACCIA SCADUTA
+4310|LA CACCIA FINISCE TRA {0}
+4311|CACCIA DI NUOVO
+4312|AFFRONTA IL BOSS
+4313|{0}: {1} ANIME
+4314|Servono altre anime: come guadagnarle ›
+4315|Questa caccia è già pagata
+4316|Anime disponibili
+4317|Questo boss conta i progressi solo mentre lo stai cacciando. Puoi cacciare fino a 3 boss alla volta.
+4318|NON DISPONIBILE
+4319|Reliquia garantita
+4320|Pietà rara
+4321|Un raro o ultra la azzera
+4322|Pietà ultra
+4323|solo un ultra la azzera
+4324|Portale delle Feste · Sconfitto
+4325|Rango {0} · Sconfitto
+4326|CACCIA DI NUOVO: {0} ANIME
+4327|{0}Condividi questa uccisione
+4328|Smettere di cacciare {0}? La serie attuale si azzera.
+4329|Una bestia con due teste, e nessun lato cieco.
+4330|Si avvolge sulla vecchia strada di confine, una testa a guardare avanti, l’altra indietro. Nessun viaggiatore solitario sfugge a entrambe. Cacciala con un alleato, e dividete il suo sguardo.
+4331|Due cacciatori: 4.000 passi insieme in 24h
+4332|Fai squadra con un altro cacciatore. Entro 24 ore dall’arrivo del tuo alleato, fate 4.000 passi verificati in due, una strada per testa. L’uccisione vale per entrambi.
+4333|ENTRAMBE LE TESTE CADONO
+4334|LE FAUCI HANNO ANCORA FAME
+4335|Non si ferma a dormire. Nemmeno tu.
+4336|Una colonna di ombre in armatura che percorre la strada di confine dalla fine della vecchia guerra, senza mai riposare, senza mai arrivare. Non si può sfiancare in un solo giorno. Porta un alleato, e consumatela a passi in due.
+4337|Due cacciatori: 12.000 passi insieme in 48h
+4338|Fai squadra con un altro cacciatore. Entro 48 ore dall’arrivo del tuo alleato, fate 12.000 passi verificati in due: durate più della colonna che non riposa mai. L’uccisione vale per entrambi.
+4339|LA MARCIA SI FERMA
+4340|LA COLONNA MARCIA ANCORA
+4341|Tre strade si incontrano dove lui attende. Prendetene una a testa.
+4342|Dorme dove si incontrano tre strade e si sveglia appena qualcuno ne calpesta una. Qualunque strada tu prenda, corre sulle altre due. Vieni con due alleati, prendete una strada a testa, e non lasciategli dove correre.
+4343|Tre cacciatori: 9.000 passi insieme in 24h
+4344|Chiama DUE alleati. Entro 24 ore da quando il gruppo è completo, fate 9.000 passi verificati in tre. L’uccisione vale per tutti e tre.
+4345|IL CROCEVIA È LIBERO
+4346|IL SEGUGIO CACCIA ANCORA
+4347|Insegue tutto ciò che scappa. Allora smetti di scappare, e superatelo insieme.
+4348|Una cosa lunga e bassa che vive per l’inseguimento: non scatta mai, non si stanca mai, continua solo ad avanzare finché la preda cade. Un cacciatore solo lo sfinisce. Due, che si alternano in testa senza mai rompere il passo, sfiniscono lui.
+4349|Due cacciatori: 8.000 passi insieme in 24h
+4350|Fai squadra con un altro cacciatore. Entro 24 ore dall’arrivo del tuo alleato, fate 8.000 passi verificati in due: continuate a muovervi, restate davanti e sfinite il Terrore. L’uccisione vale per entrambi.
+4351|IL TERRORE È SFINITO
+4352|IL TERRORE CORRE ANCORA
+4353|Una corona attende in cima all’ultima scala. Sali a prenderla.
+4354|Non scende. Non è mai sceso. Il Monarca Vuoto tiene il suo trono in cima a una scala infinita e lascia che la salita elimini chi vorrebbe raggiungerlo. Salite insieme, rampa dopo rampa, finché non siete all’altezza della corona, e tiratela giù.
+4355|Due cacciatori: 14 rampe di scale insieme in 24h
+4356|IL TRONO È PRESO
+4357|IL TRONO TIENE IL SUO RE
+4358|Due guardiani, due strade. Camminate E salite più di loro, insieme.
+4359|Furono messi a guardia della strada bassa e dell’alta scala, e rimasero senza cibo ai loro posti finché non restò che lo sguardo. Una sola via per superarli non basta mai: bisogna coprire il terreno E salire le scale. Due cacciatori che si dividono distanza e salita non lasciano ai Guardiani Scarni più nulla da sorvegliare.
+4360|Due cacciatori: 8.000 passi E 6 rampe in 24h
+4361|Fai squadra con un altro cacciatore. Entro 24 ore dall’arrivo del tuo alleato, fate 8.000 passi verificati E salite 6 rampe di scale verificate in due. Servono ENTRAMBI per sconfiggere i Guardiani: dividetevi strada e salita come volete. L’uccisione vale per entrambi.
+4362|I GUARDIANI CADONO
+4363|I GUARDIANI SONO ANCORA IN PIEDI
+4364|Una voce cammina, una voce sale. Zittiscile entrambe per finire il canto.
+4365|Canta con due voci che non si incontrano mai: una percorre il lungo piano buio, l’altra gira sulla scala infinita. Rispondi a una sola e l’altra canta più forte. Camminate più della prima E salite più della seconda, insieme, e il Coro Spezzato finalmente tace.
+4366|Due cacciatori: 11.000 passi E 8 rampe in 24h
+4367|Fai squadra con un altro cacciatore. Entro 24 ore dall’arrivo del tuo alleato, fate 11.000 passi verificati E salite 8 rampe di scale verificate in due. Servono ENTRAMBI gli obiettivi. L’uccisione vale per entrambi.
+4368|IL CORO TACE
+4369|IL CORO RESISTE
+4370|Tre portali, una guardia. Non può tenerli tutti insieme.
+4371|Sta dove tre portali si aprono sullo stesso buio, e nessuno l’ha mai superata, perché ha sempre dovuto sorvegliarne uno alla volta. Tre cacciatori, tre portali, tutti insieme, e la Sentinella deve scegliere.
+4372|Tre cacciatori: 16.500 passi insieme in 24h
+4373|Chiama DUE alleati. Entro 24 ore da quando il gruppo è completo, fate 16.500 passi verificati in tre. L’uccisione vale per tutti e tre.
+4374|LA SENTINELLA È ACCECATA
+4375|LA SENTINELLA VEGLIA ANCORA
+4376|Un titano, spaccato in due. Ogni metà percorre un orizzonte diverso.
+4377|Molto prima che i portali si aprissero, qualcosa spaccò un titano esattamente a metà, ed entrambe le metà continuarono a camminare. Avanzano separate, una consuma le strade, l’altra le scale, e il terreno tra loro non guarisce mai. Nessun cacciatore abbatte mezzo titano. Porta un compagno, prendete un orizzonte a testa, e chiudete la ferita in due giorni.
+4378|Due cacciatori: 28.000 passi E 16 rampe in 48h
+4379|Fai squadra con un altro cacciatore. Entro 48 ore dall’arrivo del tuo alleato, fate 28.000 passi verificati E salite 16 rampe di scale verificate in due. Servono ENTRAMBI gli obiettivi. L’uccisione vale per entrambi.
+4380|LA FERITA È CHIUSA
+4381|LE METÀ CAMMINANO ANCORA
+4382|Tre giganti, un corpo. Tenete il passo di tutti e tre.
+4383|Tre giganti furono legati in un solo corpo per tenere chiuso l’ultimo portale. Ognuno al suo interno cammina ancora per conto suo, e nessun cacciatore da solo può tenere il passo di tutti e tre. Porta due alleati, eguagliatelo falcata per falcata, e si disfa.
+4384|Tre cacciatori: 21.000 passi insieme in 24h
+4385|Chiama DUE alleati. Entro 24 ore da quando il gruppo è completo, fate 21.000 passi verificati in tre. L’uccisione vale per tutti e tre.
+4386|IL COLOSSO SI DISFA
+4387|IL COLOSSO È ANCORA IN PIEDI
+4388|Due giganti sotto un solo giogo. Nessuno si muove se non camminano entrambi.
+4389|Due giganti dividono un solo giogo di ferro. Ognuno percorre la sua strada, e nessuno si muove se non lo fanno entrambi.
+4390|Due cacciatori: 7.000 passi a testa in 24h
+4391|Ognuno di voi fa 7.000 passi verificati entro 24 ore. I passi in più di uno non contano per l’altro. L’uccisione vale per entrambi.
+4392|IL GIOGO SI SPEZZA
+4393|IL GIOGO RESISTE
+4394|Due scalatori a una sola catena. Nessuno sale da solo.
+4395|Due scalatori alati dividono una sola catena. Ognuno sale la sua scala, e nessuno si alza se non lo fanno entrambi.
+4396|Due cacciatori: 8 rampe a testa in 24h
+4397|Ognuno di voi sale 8 rampe di scale verificate entro 24 ore. Le rampe in più di uno non contano per l’altro. L’uccisione vale per entrambi.
+4398|LA CATENA SI SPEZZA
+4399|LA CATENA RESISTE
+4400|Tre troni, una fame. Servono tre cacciatori per affamarla.
+4401|Tre ombre incoronate tengono corte nel profondo, e la loro fame è trina: qualunque strada prenda un cacciatore, due troni sorvegliano ancora gli altri. Nessuna coppia le ha mai spodestate. Portate un terzo, dividete in tre lo sguardo della corte, e toglietele il regno da sotto i piedi.
+4402|Tre cacciatori: 12.000 passi insieme in 24h
+4403|Chiama DUE alleati. Entro 24 ore da quando il gruppo è completo, fate 12.000 passi verificati in tre. L’uccisione vale per tutti e tre.
+4404|LA CORTE È ROVESCIATA
+4405|LA CORTE REGNA ANCORA
+4406|La colonia non ha mai dormito. Il suo re non è mai caduto.
+4407|Nel profondo sotto il portale la colonia lavora senza fine: un milione di zampe, nessuna alba, nessun riposo, e sul trono un re di chitina viola che non ha mai chiuso gli occhi. Il suo sciame non si può superare di numero e la sua corte non si può superare in lavoro. Due cacciatori restano il suo unico punto cieco: marciate più della colonia di giorno, poi fate l’unica cosa che il Re non può: dormite, davvero, e svegliatevi più forti dello sciame.
+4408|Due cacciatori: 51.000 passi + 43,5h di sonno in 72h
+4409|Fai squadra con un altro cacciatore. Entro 72 ore dall’arrivo del tuo alleato, fate 51.000 passi verificati E accumulate 43,5 ore di sonno verificato in due: cioè 8.500 passi e una notte da 7h 15min a testa, ogni giorno per tre giorni. L’uccisione vale per entrambi.
+4410|LA COLONIA SI INGINOCCHIA
+4411|IL RE NON DORME MAI
+4412|Due re incatenati polso a polso. Uno non può trascinare l’altro.
+4413|Due re furono incatenati polso a polso per una guerra che nessuno voleva perdere. Uno non può trascinare giù l’altro. Ognuno di voi abbatte il proprio.
+4414|Due cacciatori: 8.500 passi a testa in 24h
+4415|Ognuno di voi fa 8.500 passi verificati entro 24 ore. I passi in più di uno non contano per l’altro. L’uccisione vale per entrambi.
+4416|ENTRAMBE LE CORONE CADONO
+4417|I RE SONO ANCORA IN PIEDI
+4418|Spaccato a metà. Ogni metà si alza sulle proprie ali.
+4419|Qualcosa lo ha spaccato a metà, e ogni metà si alza ancora sulle proprie ali. Ognuno di voi ne abbatte una salendo.
+4420|Due cacciatori: 10 rampe a testa in 24h
+4421|Ognuno di voi sale 10 rampe di scale verificate entro 24 ore. Le rampe in più di uno non contano per l’altro. L’uccisione vale per entrambi.
+4422|ENTRAMBE LE METÀ CADONO
+4423|SI ALZA ANCORA
+4424|Un dio che ghigna perché ti ha già contato.
+4425|Riunisci un gruppo da quattro a sei cacciatori. Entro 80 ore dalla formazione del gruppo, fate 200.000 passi verificati E salite 200 rampe verificate insieme: l’obiettivo non cala mai, quindi in un gruppo più piccolo ognuno porta una parte più pesante. L’uccisione vale per ogni cacciatore presente, e il Dio può cedere una delle sue tre armi mitiche.
+4426|IL GHIGNO CADE
+4427|HA SEMPRE SORRISO
+4428|La caccia non è mai iniziata: {0} anime restituite.
+4429|RAID · {0}–{1} CACCIATORI
+4430|TRIO · 3 CACCIATORI
+4431|CO-OP · 2 CACCIATORI
+4432|Gruppo trovato: la caccia è aperta.
+4433|Ci sono abbastanza cacciatori in coda: il tuo gruppo si forma a momenti.
+4434|Sei il primo in coda. Appena si aggiunge un altro cacciatore, sarete abbinati.
+4435|{0} cacciatori in coda · ne servono {1}.
+4436|IN CODA PER IL RAID
+4437|in coda
+4438|Puoi chiudere l’app: ti avvisiamo appena il gruppo è formato.
+4439|LASCIA LA CODA
+4440|{0} è caduto!
+4441|La tua caccia co-op è vinta{0}
+4442|: +{0} anime{1}
+4443|Sconfitto da {0}
+4444|La vostra caccia co-op non è bastata. Raduna il tuo alleato e chiama di nuovo.
+4445|Chiamata inviata a {0} cacciatori{2}.
+4446|· impossibile chiamare {0}
+4447|{0}{1} al massimo: toccane uno per sostituirlo.
+4448|Iniziare con {0} cacciatori su {1}? L’obiettivo non cala mai: un gruppo più piccolo porta una parte più pesante.
+4449|Tu: {0}
+4450|Lasciare questa caccia? Finisce per {0} e i progressi fatti vanno persi.
+4451|Hai lasciato il gruppo. La caccia continua senza di te.
+4452|Co-op, {0}{1} per rispondere
+4453|Il tempo è scaduto
+4454|Puoi fare co-op solo con un amico accettato.
+4455|Hai già una caccia in corso con questo cacciatore.
+4456|Scegli un amico che non sia te stesso.
+4457|Questo cacciatore non ha il rango per questa caccia{0}
+4458|Ti serve {0} per avviare questa caccia.
+4459|Impossibile raggiungere il server. Controlla la connessione.
+4460|La tua sessione è scaduta. Accedi di nuovo.
+4461|Troppo veloce, riprova tra un momento.
+4462|Anime insufficienti: il costo d’ingresso di questa caccia è {0}.
+4463|Il Dio Ghignante risponde solo ai membri.
+4464|Ogni cacciatore di questo raid deve essere un membro: scegli un alleato membro.
+4465|Sei già in un raid. Uno alla volta.
+4466|Questo cacciatore deve aggiornare l’app per questo boss.
+4467|Uno di questi cacciatori è già in un raid.
+4468|Il tuo telefono non ha dati sul sonno in Apple Salute nelle ultime 7 notti. Questo boss conta il sonno.
+4469|Questo cacciatore non ha dati sul sonno in Apple Salute nelle ultime 7 notti. Questo boss conta il sonno.
+4470|Qualcosa è andato storto. Riprova.
+4471|IN CORSO
+4472|IN ATTESA
+4473|Le tue cacce a questo boss
+4474|L’ultima caccia non è bastata: l’obiettivo non è stato raggiunto in tempo. Chiama di nuovo.
+4475|Quella caccia è finita prima di iniziare. Invia una nuova chiamata.
+4476|Quella caccia è stata annullata. Invia una nuova chiamata per riprovare.
+4477|Con meno di un gruppo completo di {0}, il Dio Ghignante è spietato: se puoi, recluta tutti e {1} gli alleati. L’obiettivo non cala mai.
+4478|Ingresso: {0} anime a testa · ogni cacciatore guadagna {1} anime {2}.
+4479|Ogni cacciatore guadagna {0} anime {1}.
+4480|RAGGIUNGI IL RANGO {0} PER CHIAMARE
+4481|Questa caccia richiede il rango {0}. Continua a salire.
+4482|SERVONO ALTRE {0} ANIME
+4483|RECLUTA IL TUO GRUPPO
+4484|RECLUTA DUE CACCIATORI
+4485|RECLUTA UN CACCIATORE
+4486|TROVA UN GRUPPO
+4487|Il gruppo non è completo? Mettiti in coda e sarai abbinato ad altri cacciatori.
+4488|{0} a testa · {1}h · {2}
+4489|passi + {0} rampe · insieme · {1}h · {2}
+4490|passi + {0} di sonno · insieme · {1}h · {2}
+4491|{0} insieme · {1}h · {2}
+4492|{0} è nel gruppo
+4493|In attesa che {0} accetti
+4494|Sei nel gruppo
+4495|Ricerca di altri {0} cacciatori…
+4496|ANNULLA CHIAMATA
+4497|INIZIA CON {0}
+4498|LASCIA IL GRUPPO
+4499|In attesa delle risposte degli alleati invitati{0}: la ricerca raid inizia quando tutti hanno risposto.
+4500|La ricerca raid sta completando il gruppo. La caccia inizia alle {0}{1}
+4501|, o quando la avvii tu.
+4502|Il gruppo è al completo: la caccia inizia appena tutti hanno risposto.
+4503|GRUPPO {0}/{1}
+4504|{0} ha risposto
+4505|Hai risposto alla chiamata
+4506|La caccia di {0} ore inizia appena il gruppo è completo.
+4507|La caccia di {0} ore inizia appena {1} si unisce.
+4508|Chiamata co-op da {0}: {1}, rango {2}.
+4509|{0} ti chiama
+4510|Alleato di Gilda
+4511|Combatti con me contro
+4512|Il Patto
+4513|h da quando tutto il gruppo risponde
+4514|h da quando ti unisci
+4515|Ti servono altre {0} anime per rispondere: il costo d’ingresso è {1}.
+4516|La caccia di {0} ore inizia quando tutto il gruppo ha risposto.
+4517|La caccia di {0} ore inizia appena accetti.
+4518|Costo d’ingresso: {0} anime.
+4519|Unisciti alla Caccia
+4520|A me!
+4521|Avanti
+4522|Finiscilo
+4523|Aggiorna l’app
+4524|Bella partita
+4525|Buona fortuna
+4526|{0} a caccia con te
+4527|Il tuo gruppo
+4528|ha colpito per
+4529|RAID · RANGO {0}
+4530|CACCIA CO-OP · PORTALE DI RANGO {0}
+4531|Ancora niente accumulato
+4532|Sta per Cadere: Finiscilo
+4533|Vacilla
+4534|In caccia
+4535|/ {0} rampe insieme{1}
+4536|✓ COMPLETATO
+4537|/ {0} di sonno insieme{1}
+4538|Serie del patto
+4539|In caccia ora
+4540|{0}% · max
+4541|{0} di sonno
+4542|Ogni cacciatore conta fino a
+4543|{0} accumulati
+4544|I tuoi {0} si sincronizzano da soli finché questa pagina è aperta. Tocca COLPISCI per scagliare contro la bestia i tuoi {1} accumulati.
+4545|✦ A raccolta
+4546|Aggiorna app
+4547|LASCIA LA CACCIA
+4548|Il patto di {0} ti aspetta. Rispondi nei Patti.
+4549|In attesa che {0} accetti.
+4550|Hai già questa caccia con {0}.
+4551|Ancora nessun cacciatore. Prima aggiungi un amico dalla scheda Amici.
+4552|Membro
+4553|Solo membri
+4554|Serve {0}
+4555|Ogni cacciatore che scegli riceve la propria chiamata. Chi risponde inizia una caccia con te.
+4556|Scegline almeno {0} da chiamare.
+4557|Un gruppo completo di {0}{1} è molto più sicuro: {2} posti ancora liberi.
+4558|CHIAMA {0} CACCIATORI
+4559|CHIAMA ALLA CACCIA
+4560|CHIAMA IL GRUPPO
+4561|CHIAMA E COMPLETA IL RESTO
+4562|{0}{1}: il gruppo inizia con loro, e la ricerca raid riempie gli altri {2} posti.
+4563|Raid solo per membri: solo i membri di Awakened possono rispondere. I cacciatori in grigio non lo sono ancora e devono abbonarsi per unirsi.
+4564|INDIETRO
+4565|In attesa di {0}
+4566|il prossimo finisce {0}
+4567|Nessun patto attivo
+4568|Ingresso…
+4569|Ingresso {0}{1}/{2}…
+4570|Caccia accettata: il branco è tuo.
+4571|Accettate {0} cacce: i branchi sono tuoi.
+4572|Accettate {0}: anime insufficienti per le altre.
+4573|Accettate {0} di {1}{2}{3}
+4574|: troppo veloce per le altre, riprova tra un momento.
+4575|Impossibile unirsi a queste cacce. Riprova.
+4576|Il tuo alleato
+4577|{0} ti chiama a una caccia co-op contro {1}. Tocca per rispondere.
+4578|Chiudi
+4579|Chiamate Co-op
+4580|ti chiama alla caccia
+4581|Accetta tutte e {0}
+4582|Rispondi
+4583|Accettazione…
+4584|Accettazione {0}{1}/{2}…
+4585|Accettate {0} di {1}{2}: impossibile raggiungere le altre.
+4586|Impossibile accettare ora. Riprova dalla scheda Amici.
+4587|{0} vuole entrare nella tua gilda. Tocca per vedere la richiesta.
+4588|Richiesta di Gilda
+4589|Accetta per cacciare insieme
+4590|+ altri {0}
+4591|vogliono entrare
+4592|Finita
+4593|RAID AUTOMATICO
+4594|AUTO · {0} GIORNI
+4595|{0} e altri {1}
+4596|Boss Co-op
+4597|Rampe Insieme
+4598|Sonno Insieme
+4599|{0}, caccia co-op attiva contro {1}. Tocca per aprire.
+4600|{0}{1}{2} · {3}h di tempo
+4601|Accetta il Patto
+4602|In attesa che
+4603|accetti
+4604|Patto Inviato
+4605|Patto inviato, in attesa che {0} accetti.
+4606|Attivo
+4607|{0} Attivi
+4608|{0} In attesa
+4609|Risposta…
+4610|Risposta {0}{1}/{2}…
+4611|Troppo veloce. Riprova tra un momento.
+4612|Anime insufficienti. Il costo d’ingresso di questa caccia è {0}.
+4613|Hai già questa caccia con uno di questi cacciatori.
+4614|Sei già in un raid. Uno alla volta.
+4615|Hai già accettato. In attesa del resto del gruppo.
+4616|Questo patto è finito.
+4617|Nessuna connessione. Riprova.
+4618|Impossibile unirsi a questa caccia. Riprova.
+4619|Ancora nessuna caccia
+4620|vinta
+4621|{0} perse
+4622|L’MVP è chi nella caccia
+4623|contribuisce di più
+4624|Vinci come MVP e ogni cacciatore che hai trainato vale
+4625|+1% anime
+4626|+1% fortuna nei drop
+4627|: trainane quattro in un raid da 5 cacciatori e ottieni
+4628|Impossibile caricare
+4629|Impossibile raggiungere la pagina delle cacce. Controlla la connessione: nuovo tentativo…
+4630|Riprova ora
+4631|{0}–{1} cacciatori
+4632|{0} · {1} di tempo
+4633|{0}: apri il raid
+4634|La corte è vuota. Nuovi raid sono in preparazione.
+4635|DUNGEON DI RANGO E
+4636|DUNGEON DI RANGO D
+4637|DUNGEON DI RANGO C
+4638|DUNGEON DI RANGO B
+4639|DUNGEON DI RANGO A
+4640|DUNGEON DI RANGO S
+4641|PORTALE DELLE FESTE
+4642|Apre durante le feste
+4643|Portale delle feste: apre durante gli eventi stagionali
+4644|Entra nel raid: Il Dio Ghignante
+4645|In arrivo
+4646|Il raid del Dio Ghignante: in arrivo
+4647|Raid solo per membri: tocca per passare a Premium
+4648|Entra nel dungeon di rango {0}: tutti i boss completati per oggi
+4649|Entra nel dungeon di rango {0}
+4650|Dungeon di rango {0}, bloccato. Raggiungi il rango {1} per sbloccarlo.
+4651|Vai a {0} nel portale di rango {1}
+4652|Portale di Rango {0}: Bloccato
+4653|Si apre al rango {0}.
+4654|Raggiungi il rango {0} per sbloccare
+4655|Questo portale apre solo durante gli eventi stagionali: torna nel periodo delle feste.
+4656|Il Portale delle Feste apre solo durante gli eventi stagionali: torna nel periodo delle feste.
+4657|Si muove dietro il sigillo: questo raid arriva presto.
+4658|Il Dio Ghignante si muove dietro il sigillo: questo raid arriva presto.
+4659|“{0}” si è sigillato da solo, verificato da Apple Salute.
+4660|Nessun tocco. L’hai fatto nel mondo reale, e il sistema ha risposto.
+4661|Passa a Premium: tieni Awakened per sempre
+4662|Giorno {0} {1}
+4663|guadagnati oggi
+4664|RIMASTI OGGI
+4665|Statistica aumentata
+4666|BONUS +{0} XP
+4667|Vedi il record: {0}
+4668|{0} · +{1} XP
+4669|Versione {0}
+4670|Settimana scorsa
+4671|Primo del mattino
+4672|Primo del giorno
+4673|Abbinati
+4674|Fiamme dei patti
+4675|accese
+4676|Il tuo compagno di caccia abbinato.
+4677|In coppia con {0}.
+4678|Camminate entrambi oggi e la vostra fiamma si accende.
+4679|Aggiungi un amico.
+4680|O continua a cacciare boss. I cacciatori attivi ricevono un compagno.
+4681|Cammina oggi. Se cammina anche un amico, una fiamma si riaccende.
+4682|La tua fiamma è spenta.
+4683|Tutte e {0} le fiamme sono spente.
+4684|Le tue altre {0} fiamme: spente.
+4685|+{0} altri
+4686|Sedentario
+4687|In salute
+4688|Mondo {0}
+4689|I tuoi passi e il mondo
+4690|Collega Apple Salute per vedere a che punto sei.
+4691|{0} di 3 giorni
+4692|La tua media appare dopo 3 giorni di passi.
+4693|al giorno
+4694|raggiunge la media mondiale.
+4695|la media mondiale
+4696|La maggior parte dell’ormone della crescita viene rilasciata nel sonno profondo.
+4697|Il sonno profondo arriva presto nella notte. Se la accorci, accorci anche il principale momento di riparazione del corpo.
+4698|Nutrienti
+4699|Gli omega-3 su prescrizione hanno ridotto del 25% gli eventi cardiaci nelle persone a rischio.
+4700|In 8.179 persone ad alto rischio in cura con statine, 4 g al giorno di EPA purificato hanno ridotto del 25% gli eventi cardiaci gravi.
+4701|Camminata
+4702|Ogni 1.000 passi in più al giorno: 15% di rischio di morte in meno.
+4703|In uno studio su oltre 226.000 persone, il beneficio iniziava a circa 4.000 passi al giorno.
+4704|Cuore
+4705|Malattie cardiache e ictus uccidono un americano ogni 34 secondi.
+4706|Le malattie cardiache sono la prima causa di morte per uomini e donne negli Stati Uniti.
+4707|Fumo
+4708|Chi fuma perde in media almeno 10 anni di vita.
+4709|Smettere prima dei 40 evita circa il 90% di quel rischio di morte in più. Smettere a qualsiasi età fa comunque guadagnare anni.
+4710|Vitamina D
+4711|Circa 4 adulti su 10 negli Stati Uniti hanno poca vitamina D.
+4712|I valori bassi sono più comuni in chi ha la pelle più scura e in chi passa poco tempo all’aperto.
+4713|Dopo i 30, gli adulti perdono il 3–8% dei muscoli ogni decennio.
+4714|Sollevare pesi è il modo più diretto per conservarli, a qualsiasi età.
+4715|Donne
+4716|Alle donne serve più del doppio del ferro degli uomini.
+4717|18 mg al giorno dai 19 ai 50 anni, contro gli 8 mg degli uomini. In gravidanza si sale a 27 mg.
+4718|Notti da cinque ore riducono il testosterone del 10–15% in una settimana.
+4719|Giovani uomini hanno dormito 5 ore a notte per una settimana. Il loro testosterone diurno è sceso del 10–15%.
+4720|4 g di omega-3 al giorno possono abbassare i trigliceridi del 20–30%.
+4721|È la dose su prescrizione per i trigliceridi alti, e l’effetto è maggiore quando sono molto alti. Chiedi prima a un medico.
+4722|Il beneficio dei passi si stabilizza intorno a 8.000–10.000.
+4723|Vale per gli adulti sotto i 60 anni. Oltre i 60 si stabilizza intorno a 6.000–8.000 al giorno.
+4724|Quasi metà degli adulti negli Stati Uniti ha la pressione alta.
+4725|Meno di 1 su 4 la tiene sotto controllo, e molti non sanno di averla.
+4726|Una notte insonne ha ridotto del 18% la costruzione muscolare.
+4727|Dopo una notte senza dormire, la sintesi proteica muscolare è scesa del 18% e il cortisolo è salito del 21%.
+4728|Circa 9 americani su 10 mangiano meno pesce del consigliato.
+4729|Il consiglio è circa 230 g a settimana, due porzioni, per gli omega-3. Salmone, sardine e trota ne sono i più ricchi.
+4730|Una sigaretta al giorno comporta circa metà del rischio cardiaco di 20.
+4731|Gli uomini che ne fumavano una al giorno avevano il 46% del rischio cardiaco in più di un pacchetto al giorno. Ridurre non è smettere.
+4732|In inverno, il sole del nord non fa produrre quasi vitamina D.
+4733|A Boston la pelle non ha prodotto vitamina D da novembre a febbraio. Il cibo o un integratore colmano la mancanza.
+4734|6 o più rampe di scale al giorno: 16–23% di malattie cardiache in meno.
+4735|Su 458.860 adulti, chi saliva le scale ogni giorno aveva meno malattie cardiache e ictus di chi non ne saliva.
+4736|Un’ora di pesi a settimana è associata a una vita più lunga.
+4737|Da 30 a 60 minuti di allenamento di forza a settimana sono associati a un rischio di morte inferiore del 10–20%.
+4738|Quasi 1 donna su 3 tra i 15 e i 49 anni ha l’anemia.
+4739|In tutto il mondo. La carenza di ferro è la causa principale: stanchezza, debolezza e fiato corto.
+4740|Meno di 6 ore di sonno: 4× più probabilità di prendere un raffreddore.
+4741|Tra le persone esposte a un virus del raffreddore, lo prendeva molto più spesso chi dormiva meno di 6 ore a notte.
+4742|Lo zinco preso all’inizio di un raffreddore può accorciarlo di 2 giorni.
+4743|Le prove sono deboli, quindi i risultati variano. Lo zinco non ha prevenuto i raffreddori, e può dare fastidio allo stomaco.
+4744|Essere fuori forma è risultato associato a più rischio di morte del fumo.
+4745|In 122.007 test sul tapis roulant, il quarto meno in forma aveva 5 volte il rischio di morte degli atleti migliori.
+4746|Brevi camminate ogni 20–30 minuti abbassano la glicemia.
+4747|Interrompere lo stare seduti con 2–5 minuti di camminata leggera ha abbassato glicemia e insulina dopo i pasti.
+4748|Il fumo rende malattie cardiache e ictus da 2 a 4 volte più probabili.
+4749|Danneggia il rivestimento dei vasi sanguigni, fa coagulare il sangue più facilmente e alza la pressione.
+4750|La pelle più scura produce meno vitamina D con lo stesso sole.
+4751|La melanina scherma la pelle, che quindi ha bisogno di più tempo al sole per produrne la stessa quantità.
+4752|Due notti corte hanno alzato l’ormone della fame del 28%.
+4753|Dopo due notti da 4 ore, la grelina è salita del 28%, la leptina è scesa del 18% e la fame è aumentata del 24%.
+4754|Circa 1 persona su 6 nel mondo assume troppo poco zinco.
+4755|Lo zinco serve a difese immunitarie, guarigione delle ferite, gusto e olfatto. Ne sono ricchi ostriche, manzo, granchio e legumi.
+4756|Passo svelto: 24% di rischio di morte precoce in meno.
+4757|Rispetto a chi cammina piano, un passo medio è associato al 20% di rischio in meno e un passo svelto al 24%.
+4758|Un battito a riposo oltre 90 è associato al triplo del rischio di morte.
+4759|Gli uomini con battito a riposo oltre 90 avevano 3 volte il rischio di morte di quelli a 50 o meno, in 16 anni.
+4760|La forza della presa è un forte indicatore della durata della vita.
+4761|Ogni 5 kg in meno nella forza della presa sono associati a un rischio di morte più alto del 16%.
+4762|Le donne possono perdere fino al 20% della densità ossea dopo la menopausa.
+4763|La maggior parte si perde nei primi 5–7 anni. Pesi, calcio e vitamina D rallentano la perdita.
+4764|Il tuo cervello elimina le scorie soprattutto mentre dormi.
+4765|Nel sonno lo spazio tra le cellule cerebrali si allarga di circa il 60% e le scorie defluiscono più in fretta.
+4766|Più zinco non è meglio: il limite per gli adulti è 40 mg al giorno.
+4767|Troppo per settimane può causare carenza di rame. Agli adulti servono da 8 mg (donne) a 11 mg (uomini).
+4768|1–2 anni dopo aver smesso, il rischio di infarto cala nettamente.
+4769|Entro 3–6 anni, il rischio in più di malattie cardiache si dimezza.
+4770|La vitamina D permette al corpo di assorbire il calcio.
+4771|Senza abbastanza, le ossa possono indebolirsi. Agli adulti servono 600 UI al giorno, e 800 UI dopo i 70.
+4772|In 4.840 adulti negli Stati Uniti, 8.000 passi al giorno sono associati al 51% di rischio in meno rispetto a 4.000, e 12.000 al 65% in meno.
+4773|Un calo di 10 punti nella pressione riduce il rischio di ictus del 27%.
+4774|In 123 studi e 613.815 persone, ogni 10 mmHg in meno sulla massima ha ridotto del 20% gli eventi cardiaci gravi.
+4775|Agli adulti servono almeno 7 ore di sonno a notte.
+4776|Circa 1 adulto su 3 negli Stati Uniti dorme meno. Il sonno breve è associato ad aumento di peso, diabete e malattie cardiache.
+4777|Molti anziani hanno poca vitamina B12.
+4778|A seconda di come si misura, dal 3% al 43% degli anziani ne ha poca. Con l’età assorbire la B12 diventa più difficile.
+4779|I pesi costruiscono ossa, non solo muscoli.
+4780|Pesi impegnativi, con supervisione, hanno aumentato la densità ossea in donne con massa ossea bassa.
+4781|Alle donne oltre i 50 anni servono 1.200 mg di calcio al giorno.
+4782|Sono 200 mg in più rispetto a prima dei 50, per proteggere le ossa quando calano gli estrogeni.
+4783|Rispetto a nessuna attività. Anche metà di quella quantità è associata a un rischio inferiore del 18%.
+4784|Dormire 4–5 ore quadruplica il rischio di incidente.
+4785|Chi guidava dopo 4–5 ore di sonno faceva incidenti oltre 4 volte più spesso di chi ne aveva dormite 7 o più.
+4786|Circa metà degli americani assumeva troppo poco magnesio dal cibo.
+4787|Il 48% in un’indagine nazionale (2005–2006). Ne sono ricchi frutta secca, semi, legumi, verdure a foglia e cereali integrali.
+4788|Il fumo è associato a circa l’80% delle morti per cancro ai polmoni.
+4789|La vitamina D ogni giorno ha ridotto le probabilità di raffreddori e infezioni respiratorie.
+4790|In 43 studi e 48.000 persone, le dosi giornaliere hanno ridotto le probabilità di circa il 22%. Le grandi dosi mensili hanno fatto poco.
+4791|Gli americani mangiano circa il 50% di sale in più del limite giornaliero.
+4792|Circa 3.400 mg di sodio al giorno contro un limite di 2.300. Oltre il 70% viene da cibi confezionati e pronti.
+4793|Camminare rende più creativa la maggior parte delle persone.
+4794|Nei test di laboratorio, l’81% delle persone ha avuto più idee creative camminando che da seduto.
+4795|Il caffè 6 ore prima di dormire toglie comunque sonno.

@@ -33,5 +33,5 @@ test('a picture iOS refuses, or one that is missing, never costs the words', asy
   let n = await send(page, CROWN, 'The Dream Tyrant'); expect(n.title).toBe('Crown of Deep Rest'); expect(n.attachments).toBeUndefined();
   n = await send(page, { ...CROWN, art_path: 'assets/items/nope.webp' }); expect(n.body).toBe('Ultra-Rare drop'); expect(n.attachments).toBeUndefined();
 });
-for (const [l, body] of [['de', 'Ultraseltener Drop · Der Traumtyrann'], ['es', 'Botín ultrarraro del Tirano de los Sueños'], ['fr', 'Butin ultra-rare du Tyran des rêves'], ['ja', '夢の暴君のウルトラレアドロップ'], ['ko', '꿈의 폭군의 초희귀 드롭'], ['pt', 'Drop Ultrarraro do Tirano dos Sonhos'], ['tl', 'Ultra-Rare drop mula sa Dream Tyrant']])
+for (const [l, body] of [['de', 'Ultraseltener Drop · Der Traumtyrann'], ['es', 'Botín ultrarraro del Tirano de los Sueños'], ['fr', 'Butin ultra-rare du Tyran des rêves'], ['ja', '夢の暴君のウルトラレアドロップ'], ['ko', '꿈의 폭군의 초희귀 드롭'], ['pt', 'Drop Ultrarraro do Tirano dos Sonhos'], ['tl', 'Ultra-Rare drop mula sa Dream Tyrant'], ['it', 'Drop Ultra-Raro dal Tiranno dei Sogni']])
   test('in ' + l, async ({ page }) => { await open(page, l); await page.waitForFunction((x) => document.documentElement.lang === x, l); expect((await send(page, CROWN, 'The Dream Tyrant')).body).toBe(body); });

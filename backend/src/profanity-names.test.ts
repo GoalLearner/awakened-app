@@ -17,6 +17,9 @@ describe('W1595 — usernames in every language the app speaks', () => {
   it.each(['caralho', 'C4ralho', 'buceta', 'Piroca', 'punheta', 'arrombado', 'cuzao', 'vai se foder', 'VaiSeFuder', 'filho da puta', 'porra', 'viado', 'VTNC', 'pqp', 'fodase', 'estuprador'])
     ('refuses Portuguese %s', (n) => expect(isProfane(n)).toBe(true));
 
+  it.each(['cazzo', 'C4zzo', 'vaffanculo', 'stronzo', 'Str0nza', 'coglione', 'puttana', 'figlio di puttana', 'minchia', 'porco dio', 'PorcoDio', 'dio cane', 'frocio', 'troia', 'merda', 'pompino', 'sborra', 'mignotta', 'terrone'])
+    ('refuses Italian %s', (n) => expect(isProfane(n)).toBe(true));
+
   it.each(['putangina', 'Tangina Mo', 'P0tangina', 'gago', 'G4go', 'ulol', 'tarantado', 'kantot', 'Pokpok', 'pekpek', 'burat', 'kupal', 'pakyu', 'punyeta'])
     ('refuses Filipino %s', (n) => expect(isProfane(n)).toBe(true));
 
@@ -34,6 +37,8 @@ describe('W1595 — usernames in every language the app speaks', () => {
     'Sibala', 'Minjun', 'Seoyeon', 'Jihoon', 'Byungho', 'Byunghun', 'Haneul', 'Jonna', 'Boji', 'Sibling', 'Saebyeok', 'Horangi', 'Gaeul', 'Jirisan',
     // Portuguese
     'Joao', 'Thiago', 'Vinicius', 'Cuca', 'Cuiaba', 'Curitiba', 'Cunha', 'Bostelmann', 'Pinto', 'Paulo', 'Rolando', 'Xavier', 'Vitoria', 'Cacula', 'Cornelio', 'Corneta', 'Porrada', 'Caramba', 'Cacador', 'Mestre', 'Raposa', 'Veado Real', 'Bocejo', 'Estudante',
+    // Italian
+    'Giovanni', 'Francesca', 'Cazzola', 'Negri', 'Palazzo', 'Ragazzo', 'Pazzo', 'Cacciatore', 'Lupo Solitario', 'Finocchio', 'Figaro', 'Vinculum', 'Merdan', 'Terrore', 'Colosseo', 'Pisello', 'Ferocia', 'Dio Ghignante', 'Porcospino', 'Diomede', 'Stupore', 'Peperoncino', 'Analisi', 'Scopello',
     // Filipino
     'Bayani', 'Dalisay', 'Magsaysay', 'Makisig', 'Tala', 'Ligaya', 'Mayumi', 'Putik', 'Puting Lobo', 'Kanto', 'Dimagiba', 'Bagong Buhay', 'Tanggol', 'Bughaw', 'Titan', 'Agila', 'Kidlat', 'Bagyo', 'Pilipinas', 'Pinoy Hunter', 'Manila', 'Cebu', 'Cagayan', 'Maganda', 'Gagamba',
     // the app

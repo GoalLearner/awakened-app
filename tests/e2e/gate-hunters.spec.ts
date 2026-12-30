@@ -56,7 +56,7 @@ test('no one strong enough: it says so; an older server shows friends only', asy
   await expect(page.locator('#arena-body .ct-grp')).toHaveText(['Friends in the app now', 'Other friends']);
   await expect(page.locator('#arena-body .ct-fr small')).toHaveCount(0);
 });
-for (const [w, h, lang] of [[375, 667, 'en'], [320, 640, 'de'], [320, 640, 'ja'], [430, 932, 'es'], [375, 812, 'fr'], [375, 812, 'pt'], [320, 640, 'tl'], [375, 812, 'ko']] as const)
+for (const [w, h, lang] of [[375, 667, 'en'], [320, 640, 'de'], [320, 640, 'ja'], [430, 932, 'es'], [375, 812, 'fr'], [375, 812, 'pt'], [320, 640, 'tl'], [320, 640, 'it'], [375, 812, 'ko']] as const)
   test(`the picker fits ${w} in ${lang}`, async ({ page }) => {
     await boot(page, { w, h, lang }); await picker(page);
     await expect(page.locator('#arena-body .ct-fr')).toHaveCount(4);

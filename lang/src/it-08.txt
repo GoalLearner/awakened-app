@@ -1,0 +1,765 @@
+5743|Fai {0}+ passi verificati prima che la caccia scada
+5744|Vinto in {0} turno
+5745|Vinto in {0} turni
+5746|Avete risposto insieme alla chiamata: un boss co-op vi aspetta, e la fiamma arde ancora.
+5747|Stai già barcollando.
+5748|Stai sanguinando.
+5749|Stai bruciando.
+5750|Sei a terra.
+5751|Sei stordito.
+5752|Sei avvolto dal fuoco infernale.
+5753|Copri {0}.
+5754|Attiri il boss.
+5755|Hai troppe richieste in attesa.
+5756|Rialzi {0}.
+5757|Lo leggi.
+5758|Prendi il colpo al posto di {0}.
+5759|Subisci {0} dal sanguinamento.
+5760|Subisci {0} dalla bruciatura.
+5761|Hai toccato
+5762|Usi {0} su {1}.
+5763|Usi {0}.
+5764|I tuoi ultimi 14 giorni sono già contati: {0} vittorie, {1} XP.
+5765|a notte
+5766|qualsiasi reliquia la azzera
+5767|cacciano con te
+5768|alle {0} di stasera
+5769|sanguinamento
+5770|bruciatura
+5771|controllo
+5772|ha ottenuto
+5773|ha salito
+5774|insieme
+5775|maledizione
+5776|fuoco di drago
+5777|a testa
+5778|trovato
+5779|fuoco infernale
+5780|più caldo
+5781|caccia con te
+5782|proprio ora
+5783|ha preso
+5784|notte da {0}
+5785|notti da {0}
+5786|del Secondo Risvegliato
+5787|dell’obiettivo
+5788|dell’obiettivo di sonno
+5789|oltre {0} ore ✓
+5790|ha raggiunto
+5791|reliquie raccolte
+5792|lacerazione
+5793|fumo
+5794|venduto per {0} anime
+5795|stordimento
+5796|il Sovrano delle Ombre
+5797|veleno
+5798|{0} +{1}
+5799|{0} / {1} rampe oggi
+5800|{0} / {1} rampe insieme
+5801|{0} / {1} notte
+5802|{0} / {1} notti
+5803|{0} TURNO
+5804|{0} TURNI
+5805|{0} set attivo
+5806|{0} set attivi
+5807|{0} attività
+5808|{0} attività
+5809|{0} e {1}
+5810|Sfondo {0}
+5811|{0} si mette in guardia.
+5812|{0} si spezza.
+5813|{0} brucia più forte.
+5814|{0} vittoria
+5815|{0} vittorie
+5816|{0} crolla.
+5817|{0} ti copre
+5818|{0} ti copre.
+5819|{0} giorno rimasto
+5820|{0} giorni rimasti
+5821|{0} non si muove.
+5822|{0} attira il boss.
+5823|{0} cadono
+5824|{0} cade
+5825|{0} rampe oggi
+5826|{0} rampe oggi ·
+5827|{0} riceve una notifica.
+5828|{0} si difende.
+5829|{0} ti colpisce per {1}
+5830|{0} ti colpisce per {1}, in guardia
+5831|{0} ti colpisce per {1}, sei coperto
+5832|{0} colpisce {2} per {1}
+5833|{0} colpisce {2} per {1}, in guardia
+5834|{0} colpisce {2} per {1}, al coperto
+5835|{0} resiste
+5836|{0} ore di sonno
+5837|{0} ti sta già proteggendo.
+5838|{0} barcolla già.
+5839|{0} sanguina.
+5840|{0} brucia.
+5841|{0} è a terra. Usa la borsa per rialzarlo.
+5842|{0} è a terra. Sei da solo.
+5843|{0} è in furia.
+5844|{0} finisce a terra.
+5845|{0} sta guardando il tuo invito
+5846|{0} è fuori.
+5847|{0} prepara le provviste
+5848|{0}: abbattuto.
+5849|{0} vacilla.
+5850|{0}: stordito.
+5851|{0} arde nel fuoco infernale.
+5852|{0} è ora la tua suprema.
+5853|Uccisione {0} · {1} · {2}
+5854|Uccisione {0} · {1} · {2} · doppione
+5855|Uccisione {0} · {1} · {2} · venduto per {3} anime
+5856|{0} rimasti
+5857|{0} ti rialza.
+5858|Aspetto {0}
+5859|{0} min di sonno
+5860|Altri {0}
+5861|{0} deve prima aggiornare l’app.
+5862|{0} notte
+5863|{0} notti
+5864|{0} di sonno, {1} notti di fila
+5865|{0} di {1} squadre
+5866|{0} di {1} questa settimana
+5867|{0} di {1} questa settimana · serve oggi
+5868|{0} di {1} · {2} passi, {3} rampe, {4} di sonno in attesa
+5869|{0} sui tuoi bersagli
+5870|{0} aperture in {1} giorni ti fanno entrare nell’estrazione.
+5871|{0} o {1}
+5872|{0} dura più di te.
+5873|{0} oggetto raro
+5874|{0} oggetti rari
+5875|{0} lo legge.
+5876|{0} round per essere rialzato
+5877|{0} round per essere rialzato
+5878|{0} finora
+5879|{0} anime a caccia
+5880|{0} doppioni ·
+5881|{0} doppione ·
+5882|{0} passi + {1} rampe in {2} giorni
+5883|{0} passi in una settimana
+5884|{0} passi in {1} giorni
+5885|{0} passi in {1} giorni + {2} di sonno ogni notte
+5886|{0} passi per superare {1}.
+5887|{0} passi insieme
+5888|{0} passi fatti
+5889|{0} provviste
+5890|{0} provvista
+5891|{0} prende il colpo per te.
+5892|{0} subisce {1} da {2}.
+5893|{0} volta
+5894|{0} volte
+5895|Da {0} a {1} lettere, numeri, spazi, _ o -.
+5896|{0} oggetti ultra-rari
+5897|{0} potenziamento pronto
+5898|{0} potenziamenti pronti
+5899|{0} rampe verificate nei {1} giorni di caccia
+5900|{0} min di allenamento in {1} giorni + {2} di sonno entrambe le notti
+5901|{0} minuti di allenamento in {1} giorni
+5902|{0} {1} si evolve: {2}.
+5903|{0} · BUILD {1}
+5904|{0} · SUPREMA · {1}
+5905|{0} · Boss settimanale
+5906|{0} · venduto per {1} anime
+5907|{0} · tuo
+5908|{0} · {1} MIN RIMASTI
+5909|{0} ×{1}
+5910|{0}: SCONFITTO
+5911|{0}: cauterizzato; {1} non ha effetto.
+5912|{0}: {1} per {2}
+5913|{0}: {1} per {2} (CRITICO!).
+5914|{0}% di danno in meno, {1} round
+5915|L’app di {0} ha il tuo invito
+5916|Squadra di {0}
+5917|CLASSE {0}
+5918|{0}. {1} brucia.
+5919|{0}. {1} beve: {2}.
+5920|{0}. {1} si rialza: {2}.
+5921|{0}: mancano {1} rampe
+5922|{0}: mancano {1} passi
+5923|{0}ª uccisione · {1} · {2}
+5924|{0}ª uccisione · {1} · {2} · doppione
+5925|{0}ª uccisione · {1} · {2} · il prossimo da svelare
+5926|{0}ª uccisione · {1} · {2} · venduto per {3} anime
+5927|{0}ª uccisione · {1} · {2}
+5928|{0}ª uccisione · {1} · {2} · doppione
+5929|{0}ª uccisione · {1} · {2} · il prossimo da svelare
+5930|{0}ª uccisione · {1} · {2} · venduto per {3} anime
+5931|{0}ª uccisione · {1} · {2}
+5932|{0}ª uccisione · {1} · {2} · doppione
+5933|{0}ª uccisione · {1} · {2} · il prossimo da svelare
+5934|{0}ª uccisione · {1} · {2} · venduto per {3} anime
+5935|{0}ª uccisione · {1} · {2}
+5936|{0}ª uccisione · {1} · {2} · doppione
+5937|{0}ª uccisione · {1} · {2} · il prossimo da svelare
+5938|{0}ª uccisione · {1} · {2} · venduto per {3} anime
+5939|{1} usa {0} su di te.
+5940|{1} usa {0}.
+5941|· scelto a mezzanotte
+5942|· {0} ottiene
+5943|UN ARCO MITICO, GUADAGNATO E NON COMPRATO
+5944|“Non è che abbiamo poco tempo da vivere, è che ne sprechiamo molto.”
+5945|→ ENTRAMBI
+5946|◆ Sfondo {0} · {1}
+5947|◆ Aspetto {0} · {1}
+5948|Sono il Primo Risvegliato. Il Sistema legge solo ciò che il corpo ha fatto.
+5949|Allenamenti
+5950|Passi oggi
+5951|Un nuovo inizio
+5952|Le prime schermate del gioco sono ridisegnate, dal Portale alla Torre.
+5953|Ogni boss settimanale nella tua Collezione
+5954|Ora ci sono tutti e dieci i boss settimanali, con le reliquie che lasciano.
+5955|La caccia
+5956|Drop rari
+5957|La sua ombra, +{0}% Ascesa
+5958|Una reliquia del Sovrano, o un mitico
+5959|Finisce tra {0}
+5960|Sconfitto {0}
+5961|Caccia questo boss
+5962|Caccia questo boss · {0} anime
+5963|Caccia di nuovo · {0} anime
+5964|Raggiungi il rango {0} per cacciarlo
+5965|Portale delle Feste · finisce il 1º gen
+5966|gratis sulla pista del Lupo
+5967|prima caccia gratis
+5968|gratis per il debito della Pietra
+5969|gratis per il dono dell’Altare
+5970|Boss di rango {0}
+5971|passi insieme
+5972|rampe insieme
+5973|passi a testa
+5974|rampe a testa
+5975|Due cacciatori
+5976|{0} cacciatori
+5977|Da {0} a {1} cacciatori
+5978|{0} ore
+5979|Sotto un gruppo completo di {0} è spietato. L’obiettivo non cala mai.
+5980|Raggiungi il rango {0} per chiamare
+5981|Il gruppo non è completo? Mettiti in coda e sarai abbinato ad altri cacciatori.
+5982|cacciatori in coda
+5983|cacciatore in coda
+5984|Nel gruppo
+5985|Gruppo {0}/{1}
+5986|{0} posto libero
+5987|{0} posti liberi
+5988|Ricerca…
+5989|La ricerca raid inizia quando tutti quelli che hai invitato hanno risposto.
+5990|La caccia inizia alle {0}, o quando la avvii tu.
+5991|La caccia inizia alle {0}, o quando la avvia chi guida il gruppo.
+5992|Inizia con {0}
+5993|“Combatti con me contro {0}.”
+5994|Tu e {0}
+5995|{0} ore da quando ti unisci
+5996|{0} ore da quando tutto il gruppo risponde
+5997|Scegli il tuo alleato
+5998|Scegli i tuoi alleati · {0}/{1}
+5999|Chiama {0} cacciatori
+6000|Chiama e completa il resto
+6001|La ricerca raid riempie l’altro posto ({0}).
+6002|La ricerca raid riempie gli altri {0} posti.
+6003|Ingresso: {0} anime a testa
+6004|Quando cade, ogni cacciatore guadagna {0} anime e una possibilità di avere le sue reliquie.
+6005|Insegui questo boss
+6006|Insegui questo drop
+6007|Una forgia divina sigillata dalla seconda era. Conta ogni minuto di allenamento in due giorni, e le sue porte si aprono quando il conto è saldato. Un giorno lento si recupera il giorno dopo; all’acciaio non importa quale colpo lo finisce.
+6008|Dietro l’ultimo sigillo attende qualcosa che fu adorato molto prima di essere temuto: un monarca dei piani più profondi dal sorriso largo e paziente, certo che nessun gruppo di cacciatori sia mai stato abbastanza. Non si infuria. Non ha fretta. Semplicemente dura di più. Un gruppo completo, ottanta ore e una montagna di strada fatta insieme sono l’unica cosa che il suo ghigno non ha mai previsto. Porta tutti; non risparmiare nulla.
+6009|Ha fame di pensiero come i Guardiani avevano fame di riposo. Nutrila; ti ripaga in lucidità.
+6010|Cuoio teso per la mano che serve la chiamata. La Corte nomina la preda; questi fanno sì che la freccia arrivi.
+6011|In due giorni di fila, completa 60 minuti di allenamento in totale e dormi 7 ore e 15 minuti ogni notte. Vale qualsiasi tipo di allenamento di Apple Salute. I minuti si possono dividere come vuoi; ogni notte servono comunque le 7 ore e 15 minuti. Nota: per registrare allenamento e sonno serve un dispositivo indossabile. È l’élite del dungeon, riservata a chi ne ha uno.
+6012|In tre giorni di fila, fai 25.500 passi verificati in totale e dormi 7 ore e 15 minuti verificati ogni notte. I passi si possono dividere come vuoi; ogni notte servono comunque le sue ore. Per registrare il sonno serve un dispositivo indossabile: questa prova è per chi ne ha uno.
+6013|Dormi 7 ore e 15 minuti verificati per {0} notti qualsiasi tra domenica e sabato (una notte conta per il mattino in cui ti svegli; la settimana si azzera domenica alle 0:00, ora del Pacifico). Non c’è una caccia da avviare: cade da solo appena la tua settimana ci arriva, una volta a settimana.
+6014|Dormi 7 ore e 15 minuti verificati in tutte e 7 le notti tra domenica e sabato (una notte conta per il mattino in cui ti svegli; la settimana si azzera domenica alle 0:00, ora del Pacifico). Non c’è una caccia da avviare: cade da solo appena la tua settimana ci arriva, una volta a settimana.
+6015|Fai squadra con un altro cacciatore. Entro 24 ore dall’arrivo del tuo alleato, salite 14 rampe di scale verificate in due: ogni rampa è circa dieci gradini. Salite al trono insieme; l’uccisione vale per entrambi.
+6016|7h 15min+ di sonno stanotte
+6017|8 rampe di scale in un giorno
+6018|7h 15min di sonno, {0} notti questa settimana
+6019|Da 4 a 6 cacciatori: 200.000 passi + 200 rampe in 80h
+6020|Quasi tutti i boss settimanali
+6021|Lasciato da {0} e da quasi tutti i boss settimanali
+6022|Drop da {0} e da quasi tutti i boss settimanali
+6023|Nuovi drop di Rango S
+6024|Il modo in cui batti un boss di Rango S ora decide cosa lascia: un set per la potenza, uno per il cammino, uno per il sonno.
+6025|Sette soli sorgono e tramontano sulle sue spalle. Non si batte in un giorno né per fortuna, solo con ottomilacinquecento passi al giorno per una settimana intera. Porta la settimana e si inginocchia.
+6026|Reliquia sconosciuta
+6027|Settimanale
+6028|Portale Co-op
+6029|{0} passi in un giorno
+6030|{0} rampe in un giorno
+6031|Una nuova Collezione
+6032|Ogni portale è diviso in Solo, Settimanali, Co-op e Ottenuti, e ogni boss mostra il suo obiettivo e le probabilità dei drop.
+6033|Allenamento di forza + {0} calorie attive in un giorno
+6034|La community nella tua lingua
+6035|I post in altre lingue ora si traducono da soli. Puoi disattivarlo in cima alla bacheca.
+6036|Dal 1º gennaio, fai 8.000 passi ogni giorno.
+6037|Nuovo livello
+6038|Statistica al massimo
+6039|Bonus +{0} XP
+6040|Livello massimo
+6041|Giorno {0} della tua ascesa
+6042|Andiamo
+6043|Apri il raid
+6044|Apple Salute verifica ogni passo in classifica. Il Club è permanente. Una volta conquistato, è tuo per sempre.
+6045|{0} ha scelto la via del Guerriero.
+6046|{0} ha scelto la via dell’Assassino.
+6047|{0} ha scelto la via del Tank.
+6048|{0} ha percorso ogni via.
+6049|Non perché la forza venisse naturale. Perché la debolezza era diventata insopportabile.
+6050|Non perché la concentrazione venisse facile. Perché la distrazione era costata troppo.
+6051|Non perché nulla l’avesse messa alla prova. Perché spezzarsi non era più un’opzione.
+6052|Non per fortuna. Perché una sola via non è mai bastata.
+6053|Il Risveglio era iniziato.
+6054|Corpo
+6055|Stivali
+6056|Guanti
+6057|Amuleto
+6058|Mantello
+6059|Anello
+6060|Livello {0} · Max
+6061|Livello {0}
+6062|Livello {0} in una statistica
+6063|Livello {0} in tutte e tre le statistiche, in equilibrio
+6064|Il tuo cacciatore. Tocca per cambiare aspetto
+6065|Scegli tu cosa allena una vittoria: Forza, Difesa, Velocità, o tutte e tre in parti uguali. Tutti gli XP di una vittoria vanno anche nelle tue statistiche, la maggior parte in quella scelta. Il livello 20 è il massimo.
+6066|Tocca per sigillare il patto
+6067|Cima
+6068|Da battere
+6069|Inizia l’Ascesa
+6070|Entra nella nuova settimana
+6071|Inizia la settimana
+6072|Settimana completata
+6073|Campione · settimana completata
+6074|{0} passi: la tua settimana migliore finora.
+6075|{0} passi: la tua seconda settimana migliore.
+6076|{0} passi: la tua terza settimana migliore.
+6077|Boss di rango {0} · prima uccisione
+6078|Awakened legge passi, sonno e allenamenti da Apple Salute. Muovono le tue cacce ai boss, il Portale del Mondo e le classifiche.
+6079|Prima uccisione · Solo anime
+6080|{0}ª uccisione · Solo anime
+6081|{0}ª uccisione · Solo anime
+6082|{0}ª uccisione · Solo anime
+6083|{0}ª uccisione · Solo anime
+6084|{0} h {1} min stanotte
+6085|{0} h stanotte
+6086|Drop Ultra-Raro da {0}
+6087|Drop Mega-Raro da {0}
+6088|Drop Ultra-Raro
+6089|Drop Mega-Raro
+6090|Nessuna connessione
+6091|Riprova
+6092|Finisci la bozza
+6093|Elimina bozza
+6094|{0} sta entrando
+6095|di distanza. {0} aspetta.
+6096|passi a {0}
+6097|{0} passi salvano la tua serie
+6098|{0} passi salvano la tua Serie 8K
+6099|Rientra
+6100|{0} è online
+6101|Obiettivo raggiunto
+6102|Riscuoti
+6103|Vendi
+6104|Il Lupo d’Acciaio è al tuo portale
+6105|Apri Awakened prima di mezzanotte per mantenere la tua serie di {0} giorni.
+6106|Il Lupo d’Acciaio è vicino
+6107|Il giorno {0} non è ancora salvato
+6108|Fai una breve camminata, poi apri Awakened prima di mezzanotte.
+6109|{0} è avanti di {1} passi
+6110|La classifica chiude questo weekend.
+6111|Sei al n. {0} questa settimana
+6112|La classifica chiude questo weekend. Ogni passo conta ancora.
+6113|{0} ti aspetta al portale
+6114|Due giorni senza una caccia. Il Lupo d’Acciaio richiede 2.000 passi.
+6115|Il Lupo d’Acciaio è ancora là fuori
+6116|Bastano 2.000 passi. Una breve camminata.
+6117|Il portale si sta congelando
+6118|{0} non caccia da quattro giorni.
+6119|Ora smettiamo di chiamarti
+6120|{0} farà la guardia finché non torni.
+6121|Amici nell’app ora
+6122|Cacciatori nell’app ora
+6123|Altri amici
+6124|Al momento nessuno è abbastanza forte.
+6125|Questo cacciatore gioca solo con gli amici.
+6126|Questo cacciatore è uscito dall’app.
+6127|Insieme non siete abbastanza forti per questo portale.
+6128|Ha risposto non ora. Riprova più tardi.
+6129|Impossibile salvare. Controlla la connessione e riprova.
+6130|Inviti ai portali da qualsiasi cacciatore
+6131|Tutti
+6132|Mostra precedenti
+6133|Compra per {0} anime
+6134|Rango gratuito completato
+6135|Gratis fino alla fine di D I.
+6136|Hai raggiunto la cima dei ranghi gratuiti.
+6137|✦ C III E OLTRE
+6138|Ogni rango fino a S+
+6139|XP e statistiche tornano a salire.
+6140|Ogni boss
+6141|Portali C, B, A e S, co-op e il raid.
+6142|Ogni arma, armatura e aspetto
+6143|Dal rango C in su è per i membri.
+6144|Per questa ogni cacciatore dev’essere un membro. Incontra il tuo amico a E o D.
+6145|Annuale — {0}/anno · RISPARMI IL 47%
+6146|Annuale — {0}/anno
+6147|✓ Membro a vita
+6148|Cinquanta boss e sette giorni attivi. Sei un membro a vita.
+6149|L’abbonamento costa {0}/mese o {1}/anno. Il pagamento viene addebitato sul tuo ID Apple. Si rinnova automaticamente se non viene annullato almeno 24 ore prima della fine del periodo in corso; gestisci o annulla quando vuoi in Impostazioni → ID Apple → Abbonamenti.
+6150|Fondatore: ne esistono solo 50
+6151|Solo Fondatori · ne esistono 50
+6152|Uno dei primi cinquanta
+6153|Chiunque può ottenere gli stivali. I membri possono indossarli.
+6154|Indossa tutto ciò che guadagni.
+6155|Abbonamento
+6156|Benvenuto, membro.
+6157|Gli XP sono in pausa
+6158|Altre cacce lunghe per i membri
+6159|Sei un Fondatore
+6160|Sei un membro a vita.
+6161|I membri salgono oltre il rango D.
+6162|I ranghi E e D sono gratuiti. I membri salgono oltre il rango D, con ogni boss, arma e aspetto dal rango C in su.
+6163|Più cacciatori per i Portali Co-op
+6164|Nessun amico nell’app? Invita qualsiasi cacciatore online abbastanza forte per il portale.
+6165|Il tuo cacciatore prende vita
+6166|Il tuo cacciatore ora si muove in Stato, davanti a nuovi scenari.
+6167|Dal rango C in su sarà per i membri.
+~+{0} DEFENSE +{1} SPEED|+{0} DIFESA +{1} VELOCITÀ
+~+{0} Defense +{1} Speed|+{0} Difesa +{1} Velocità
+~+{0} STRENGTH +{1} DEFENSE|+{0} FORZA +{1} DIFESA
+~+{0} STRENGTH +{1} DEFENSE +{2} SPEED|+{0} FORZA +{1} DIFESA +{2} VELOCITÀ
+~+{0} STRENGTH +{1} SPEED|+{0} FORZA +{1} VELOCITÀ
+~+{0} Strength +{1} Defense|+{0} Forza +{1} Difesa
+~+{0} Strength +{1} Defense +{2} Speed|+{0} Forza +{1} Difesa +{2} Velocità
+~+{0} Strength +{1} Speed|+{0} Forza +{1} Velocità
+~1 day in a row|1 giorno di fila
+~1 hunt|1 caccia
+~1 hunt live|1 caccia in corso
+~1 new|1 nuovo
+~1 shadow|1 ombra
+~1% · this week|1% · questa settimana
+~1-day streak|Serie di 1 giorno
+~100K Step Club, or Founder|Club dei 100K Passi, o Fondatore
+~100K club|Club dei 100K
+~100K club ×{0}|Club dei 100K ×{0}
+~200K week|Settimana da 200K
+~20K day|Giorno da 20K
+~300K week|Settimana da 300K
+~60 DAYS IN A ROW|60 GIORNI DI FILA
+~60 days in one streak earns the Boots of the Sixty-Day March.|60 giorni in una sola serie valgono gli Stivali della Marcia dei Sessanta Giorni.
+~60 days of 8,000 steps|60 giorni da 8.000 passi
+~8,000 STEPS A DAY|8.000 PASSI AL GIORNO
+~8,000 steps a day, 60 days in a row|8.000 passi al giorno, 60 giorni di fila
+~8K CHALLENGE|SFIDA 8K
+~8K Challenge|Sfida 8K
+~8K Challenge rules|Regole della Sfida 8K
+~A day|Al giorno
+~A new look|Un nuovo aspetto
+~A rank is not given. It is witnessed.|Un rango non si regala. Si testimonia.
+~A-Rank|Rango A
+~AUTO-TRANSLATE|TRADUZIONE AUTOMATICA
+~Account|Account
+~Active calories|Calorie attive
+~Adjust in Armory ›|Modifica in Armeria ›
+~All six mythics, one after another · nothing is saved|Tutti e sei i mitici, uno dopo l’altro · non viene salvato nulla
+~All {0}|Tutti: {0}
+~Any {0}|Qualsiasi {0}
+~At rest|A riposo
+~Auto-translate turned off.|Traduzione automatica disattivata.
+~Avg steps a day|Passi medi al giorno
+~B-Rank|Rango B
+~BREAKS|SI SPEZZA
+~Back to training|Torna all’allenamento
+~Beat Ascent floor {0}|Batti il piano {0} dell’Ascesa
+~Beat Co-op Gate {0}|Batti il Portale Co-op {0}
+~Best gate, fewest rounds|Miglior portale, meno round
+~Best: 1 day|Migliore: 1 giorno
+~Best: {0} days|Migliore: {0} giorni
+~Board|Bacheca
+~Bond|Legame
+~Bond: {0} boss|Legame: {0} boss
+~Bond: {0} bosses|Legame: {0} boss
+~Boots of the Sixty-Day March|Stivali della Marcia dei Sessanta Giorni
+~Boss|Boss
+~Both|Entrambi
+~Breaks|Si spezza
+~Bug|Bug
+~Bugs|Bug
+~C-Rank|Rango C
+~Champion|Campione
+~Connect Apple Health to see your steps.|Collega Apple Salute per vedere i tuoi passi.
+~Could not translate. Check that Apple’s Translate app is installed.|Impossibile tradurre. Controlla che l’app Traduci di Apple sia installata.
+~Could not translate. Try again.|Impossibile tradurre. Riprova.
+~D-Rank|Rango D
+~Daily Goal|Obiettivo Giornaliero
+~Done today|Fatto oggi
+~Drops from {0} in Co-op Gate {1} and from {2}|Drop da {0} nel Portale Co-op {1} e da {2}
+~E-Rank|Rango E
+~Earned {0}|Ottenuto {0}
+~Eligible with: all {0} partners|Possibile con: tutti e {0} i compagni
+~Ended streaks of 7 days or more stay on the board, crossed out.|Le serie finite di almeno 7 giorni restano in classifica, barrate.
+~Engage cost|Costo della caccia
+~Erebus|Erebo
+~Everything else always counts.|Tutto il resto conta sempre.
+~Exit|Esci
+~FALTERS|VACILLA
+~Falters|Vacilla
+~Fight Floor {0}|Affronta il Piano {0}
+~Fight any boss|Affronta un boss qualsiasi
+~Final boss|Boss finale
+~Floor {0} · Cleared|Piano {0} · Completato
+~Floor {0} · Won|Piano {0} · Vinto
+~From January 1, reach 8,000 steps every day and open the app before midnight to save it. Miss one day and the streak ends, but its row stays on the board, crossed out.|Dal 1º gennaio, raggiungi 8.000 passi ogni giorno e apri l’app prima di mezzanotte per salvarli. Se salti un giorno la serie finisce, ma la sua riga resta in classifica, barrata.
+~From January 1, walk 8,000 steps every day and climb a new board. Miss a day and your row gets a skull until you beat your old streak.|Dal 1º gennaio, fai 8.000 passi ogni giorno e scala una nuova classifica. Se salti un giorno, la tua riga prende un teschio finché non batti la tua vecchia serie.
+~From January 1, walk 8,000 steps every day. How long can you go?|Dal 1º gennaio, fai 8.000 passi ogni giorno. Quanto puoi durare?
+~Full|Pieno
+~Gate|Portale
+~Gate {0} · Cleared|Portale {0} · Completato
+~Gate {0} · Round {1}|Portale {0} · Round {1}
+~Goal {0}|Obiettivo {0}
+~Help & About|Aiuto e Info
+~Higher|Aumenta
+~Hunter Report|Rapporto del Cacciatore
+~Idea|Idea
+~Kill earns|L’uccisione paga
+~Kill {0}|Uccisione {0}
+~Kneeling|In ginocchio
+~Last 7 days|Ultimi 7 giorni
+~Late start? Open the app by January 10 and your days since January 1 count.|Inizi tardi? Apri l’app entro il 10 gennaio e contano i tuoi giorni dal 1º gennaio.
+~Legal|Note legali
+~Lives|Vite
+~Lobby|Lobby
+~Lower|Diminuisci
+~Marching|In marcia
+~Max rank reached|Rango massimo raggiunto
+~Mega|Mega
+~Mega-rare drop|Drop mega-raro
+~Miss one day and the streak ends. No exceptions.|Salta un giorno e la serie finisce. Nessuna eccezione.
+~Miss one day and your streak ends. From 7 days up it stays on the board, crossed out.|Salta un giorno e la tua serie finisce. Da 7 giorni in su resta in classifica, barrata.
+~Most days ranks first. Ties go to more steps.|Vince chi ha più giorni. A parità, chi ha più passi.
+~Name|Nome
+~Needs this drop|Gli serve questo drop
+~New|Nuovo
+~New class: {0}|Nuova classe: {0}
+~No relics|Nessuna reliquia
+~No shadows yet|Ancora nessuna ombra
+~No steps yet this week.|Ancora nessun passo questa settimana.
+~No streaks yet|Ancora nessuna serie
+~Odds|Probabilità
+~On the way|In arrivo
+~One mark to {0}|Un segno a {0}
+~Packing|Si prepara
+~Pair|Coppia
+~Pick your number of steps in Today’s Briefing or the Ledger. It stands on your Steps line as a flag, and reaching it pays 10 XP on top of the day's 100.|Scegli il tuo numero di passi nel Briefing di oggi o nel Registro. Appare come una bandiera sulla linea dei Passi, e raggiungerlo paga 10 XP oltre ai 100 del giorno.
+~Power|Potenza
+~Preview a Mega-Rare drop|Anteprima di un drop Mega-Raro
+~REWARDS|PREMI
+~Rally horn sent to {0} hunter{1}|Corno di raccolta inviato a {0} cacciatori
+~Rank|Rango
+~Reach 8,000 and open Awakened before midnight, or the day is lost.|Raggiungi 8.000 e apri Awakened prima di mezzanotte, o il giorno è perso.
+~Reach 8,000 steps and open Awakened before midnight.|Raggiungi 8.000 passi e apri Awakened prima di mezzanotte.
+~Reach A|Raggiungi A
+~Reach C|Raggiungi C
+~Reach S|Raggiungi S
+~Reach S+|Raggiungi S+
+~Reach {0} rank|Raggiungi il rango {0}
+~Rec. {0}|Cons. {0}
+~Rejoin the fight|Rientra nella lotta
+~Remove goal|Rimuovi obiettivo
+~Replace {0}|Sostituisci {0}
+~Replying takes {0} rank · you are {1}|Per rispondere serve il rango {0} · tu sei {1}
+~Resting|A riposo
+~Round {0}|Round {0}
+~S+-Rank|Rango S+
+~S-Rank|Rango S
+~SEEN BY {0}|VISTO DA {0}
+~SHOW ORIGINAL|MOSTRA ORIGINALE
+~Say a little more — at least 8 characters.|Scrivi un po’ di più: almeno 8 caratteri.
+~Seen|Visto
+~Select {0}|Scegli {0}
+~Sent|Inviato
+~Set a goal|Imposta un obiettivo
+~Set goal|Imposta obiettivo
+~Set your own daily goal.|Imposta il tuo obiettivo giornaliero.
+~Shadow Army roster ›|Elenco dell’Esercito delle Ombre ›
+~Share card|Condividi scheda
+~Sixty days on the road. Not one missed.|Sessanta giorni sulla strada. Nemmeno uno saltato.
+~Slot empty|Slot vuoto
+~Sound|Suono
+~Start a new streak|Inizia una nuova serie
+~Start again any time. Each streak gets its own row.|Ricomincia quando vuoi. Ogni serie ha la sua riga.
+~Starts in {0} days|Inizia tra {0} giorni
+~Starts tomorrow|Inizia domani
+~Status, Hunts, Co-op, Team Battles and Your Hunts are redrawn in carved metal and stone. Your rank stays at the top, and the tabs are now at the bottom.|Stato, Cacce, Co-op, Battaglie a Squadre e Le tue cacce sono ridisegnati in metallo e pietra scolpiti. Il rango resta in alto, e le schede ora sono in basso.
+~Step done. Claim +{0} souls|Passaggio fatto. Riscuoti +{0} anime
+~Steps typed into Apple Health don’t count.|I passi inseriti a mano in Apple Salute non contano.
+~Still alive|Ancora viva
+~Strategist-class|Classe Stratega
+~Streak ended|Serie finita
+~Supplies|Provviste
+~Surge|Furia
+~Swap {0}|Scambia {0}
+~TAP TO REVEAL|TOCCA PER SVELARE
+~TRANSLATE|TRADUCI
+~TRANSLATING…|TRADUZIONE…
+~Tactician-class|Classe Tattico
+~Test build|Prova build
+~The Ledger draws your steps for every week, and Today’s Briefing shows this one. The days you reached your goal are gold.|Il Registro disegna i tuoi passi di ogni settimana, e il Briefing di oggi mostra questa. I giorni in cui hai raggiunto l’obiettivo sono d’oro.
+~The army kneels, unfed {0} days|L’esercito si inginocchia, digiuno da {0} giorni
+~The climb is not granted. It is recorded.|La salita non si concede. Si registra.
+~The climb resumes tomorrow|La salita riprende domani
+~The game is redrawn in carved metal and stone. Your rank stays at the top, and the tabs are now at the bottom.|Il gioco è ridisegnato in metallo e pietra scolpiti. Il rango resta in alto, e le schede ora sono in basso.
+~The hunt became record.|La caccia è diventata storia.
+~The march is yours.|La marcia è tua.
+~The threshold remains. So do you.|La soglia resta. Anche tu.
+~This post cannot be translated.|Questo post non si può tradurre.
+~This post is already in your language.|Questo post è già nella tua lingua.
+~To go|Mancano
+~Today is saved|Oggi è salvo
+~Top|Cima
+~Total gear bonus|Bonus totale dell’equipaggiamento
+~Tough|Difficile
+~Turn your steps into an RPG|Trasforma i tuoi passi in un RPG
+~Two marks to {0}|Due segni a {0}
+~View transactions|Vedi transazioni
+~Walk 8,000 steps a day for 60 days in a row and earn a Mega-Rare pair of boots. Nobody can buy them.|Fai 8.000 passi al giorno per 60 giorni di fila e ottieni un paio di stivali Mega-Rari. Nessuno può comprarli.
+~Walk 8,000 steps a day, 60 days in a row|Fai 8.000 passi al giorno, 60 giorni di fila
+~Walk 8,000 steps a day, 60 days in a row. Can’t be bought or sold.|Fai 8.000 passi al giorno, 60 giorni di fila. Non si possono comprare né vendere.
+~Walk 8,000 steps every day, starting January 1, 2027.|Fai 8.000 passi ogni giorno, dal 1º gennaio 2027.
+~Walk 8,000 steps today to start|Fai 8.000 passi oggi per iniziare
+~Weekly #1|N. 1 della settimana
+~Weekly #1 ×{0}|N. 1 della settimana ×{0}
+~What you repeated, you became.|Ciò che hai ripetuto, lo sei diventato.
+~You have been acknowledged.|Sei stato riconosciuto.
+~You used {0}!|Hai usato {0}!
+~You usually walk {0} steps|Di solito fai {0} passi
+~Your daily goal|Il tuo obiettivo giornaliero
+~Your new goal starts tomorrow|Il tuo nuovo obiettivo inizia domani
+~Your step goal for {0}|Il tuo obiettivo di passi per {0}
+~Your steps, day by day|I tuoi passi, giorno per giorno
+~Your {0}-day streak|La tua serie di {0} giorni
+~Yours to keep, even when the streak ends.|Tuoi per sempre, anche quando la serie finisce.
+~a week ago|una settimana fa
+~a while ago|un po’ di tempo fa
+~already paid today|già pagato oggi
+~amulet|amuleto
+~cape|mantello
+~day active|giorno attivo
+~days active|giorni attivi
+~every kill|a ogni uccisione
+~every weekly boss|ogni boss settimanale
+~helm|elmo
+~of the Sixty-Day March|della Marcia dei Sessanta Giorni
+~one day streak|giorno di fila
+~preview|anteprima
+~ring|anello
+~sent to {0} hunter|inviato a {0} cacciatore
+~souls, a gift from the First Awakened|anime, un dono del Primo Risvegliato
+~steps a day|passi al giorno
+~the day was full|il giorno era al completo
+~today|oggi
+~total XP|XP totali
+~wants to join your guild|vuole entrare nella tua gilda
+~weapon|arma
+~yesterday|ieri
+~{0} / 8,000|{0} / 8.000
+~{0} / {1} days|{0} / {1} giorni
+~{0} 7h+ nights · per week|{0} notti da 7h+ · a settimana
+~{0} Day Streak|Serie di {0} Giorni
+~{0} SHADOWS|{0} OMBRE
+~{0} SPOT|{0} POSTO
+~{0} SPOTS|{0} POSTI
+~{0} anomalies|{0} anomalie
+~{0} cancelled the invite.|{0} ha annullato l’invito.
+~{0} day|{0} giorno
+~{0} day ago|{0} giorno fa
+~{0} day streak|Serie di {0} giorni
+~{0} days|{0} giorni
+~{0} days ago|{0} giorni fa
+~{0} days in a row|{0} giorni di fila
+~{0} every kill|{0} a ogni uccisione
+~{0} flights today. One tap takes all {1}.|{0} rampe oggi. Un tocco le prende tutte e {1}.
+~{0} flights today. One tap takes both.|{0} rampe oggi. Un tocco le prende entrambe.
+~{0} flights today. {1} is yours.|{0} rampe oggi. {1} è tuo.
+~{0} flights · daily mean|{0} rampe · media giornaliera
+~{0} floors|{0} piani
+~{0} friend|{0} amico
+~{0} friends|{0} amici
+~{0} from tomorrow|{0} da domani
+~{0} h last night. One tap takes all {1}.|{0} h stanotte. Un tocco le prende tutte e {1}.
+~{0} h last night. One tap takes both.|{0} h stanotte. Un tocco le prende entrambe.
+~{0} h last night. {1} is yours.|{0} h stanotte. {1} è tuo.
+~{0} h {1} m last night. One tap takes all {2}.|{0} h {1} min stanotte. Un tocco le prende tutte e {2}.
+~{0} h {1} m last night. One tap takes both.|{0} h {1} min stanotte. Un tocco le prende entrambe.
+~{0} h {1} m last night. {2} is yours.|{0} h {1} min stanotte. {2} è tuo.
+~{0} hour|{0} ora
+~{0} hour ago|{0} ora fa
+~{0} hours ago|{0} ore fa
+~{0} hr ago|{0} ore fa
+~{0} hunter|{0} cacciatore
+~{0} hunts|{0} cacce
+~{0} hunts live|{0} cacce in corso
+~{0} in a day|{0} in un giorno
+~{0} kills|{0} uccisioni
+~{0} left today|{0} rimasti oggi
+~{0} letters|{0} lettere
+~{0} life left today|{0} vita rimasta oggi
+~{0} lives left today|{0} vite rimaste oggi
+~{0} min ago|{0} min fa
+~{0} min left|{0} min rimasti
+~{0} minute ago|{0} minuto fa
+~{0} minutes|{0} minuti
+~{0} minutes ago|{0} minuti fa
+~{0} mythics|{0} mitici
+~{0} new|{0} nuovi
+~{0} of {1} marching · +{2}%|{0} di {1} in marcia · +{2}%
+~{0} of {1} slot marching|{0} di {1} posto in marcia
+~{0} of {1} slots marching|{0} di {1} posti in marcia
+~{0} relics|{0} reliquie
+~{0} replies|{0} risposte
+~{0} replies · seen by {1}|{0} risposte · visto da {1}
+~{0} reply|{0} risposta
+~{0} reply · seen by {1}|{0} risposta · visto da {1}
+~{0} rounds|{0} round
+~{0} shadows|{0} ombre
+~{0} slot at your rank|{0} posto al tuo rango
+~{0} slots at your rank|{0} posti al tuo rango
+~{0} steps today. One tap takes all {1}.|{0} passi oggi. Un tocco le prende tutte e {1}.
+~{0} steps today. One tap takes both.|{0} passi oggi. Un tocco le prende entrambe.
+~{0} steps today. {1} is yours.|{0} passi oggi. {1} è tuo.
+~{0} steps · daily mean|{0} passi · media giornaliera
+~{0} to go|Mancano {0}
+~{0} to the 100K Club|{0} al Club dei 100K
+~{0} training days · per week|{0} giorni di allenamento · a settimana
+~{0} weeks|{0} settimane
+~{0} weeks ago|{0} settimane fa
+~{0} weeks left|{0} settimane rimaste
+~{0} wins|{0} vittorie
+~{0} workout minutes today. One tap takes all {1}.|{0} minuti di allenamento oggi. Un tocco le prende tutte e {1}.
+~{0} workout minutes today. One tap takes both.|{0} minuti di allenamento oggi. Un tocco le prende entrambe.
+~{0} workout minutes today. {1} is yours.|{0} minuti di allenamento oggi. {1} è tuo.
+~{0} · {1} hunter|{0} · {1} cacciatore
+~{0} · {1} hunters|{0} · {1} cacciatori
+~{0}% down|{0}% in meno
+~{0}% from {1} or {2}|{0}% da {1} o {2}
+~{0}% up|{0}% in più
+~{0}-Day Streak|Serie di {0} Giorni
+~{0}-RANK SHADOW · +{1}%|OMBRA DI RANGO {0} · +{1}%
+~{0}-RANK SHADOW · +{1}% · KNEELING|OMBRA DI RANGO {0} · +{1}% · IN GINOCCHIO
+~{0}-day streak|Serie di {0} giorni
+~{0}d ago|{0}g fa
+~{0}d {1}h left|{0}g {1}h rimasti
+~{0}h ago|{0}h fa
+~{0}m ago|{0}min fa
+~{0}s ago|{0}s fa
+~{0}w ago|{0}sett fa
+~· Best gate, fewest rounds|· Miglior portale, meno round
+~· seen by {0}|· visto da {0}
+~· {0} spot|· {0} posto
+~· {0} spots|· {0} posti
+~⇄ Translate|⇄ Traduci
+~▲ UP {0} SPOT|▲ SU DI {0} POSTO
+~▲ UP {0} SPOTS|▲ SU DI {0} POSTI
+~▼ DOWN {0} SPOT|▼ GIÙ DI {0} POSTO
+~▼ DOWN {0} SPOTS|▼ GIÙ DI {0} POSTI
+~⚔ Special attack unlocked:|⚔ Attacco speciale sbloccato:
+~Ideas|Idee

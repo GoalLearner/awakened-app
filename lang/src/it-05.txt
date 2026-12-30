@@ -1,0 +1,967 @@
+3332|Modifica nome
+3333|Classe in cambiamento
+3334|Avatar {0}: tocca per cambiare aspetto
+3335|Serie di Giorni
+3336|Giorni Attivi
+3337|Serie migliore {0} giorni: tocca per tutte le serie
+3338|Serie Migliore ›
+3339|Nome del cacciatore già in uso.
+3340|Grafico radar delle statistiche
+3341|+{0} XP{1}
+3342|Modifica
+3343|Apple Salute
+3344|Settimana {0}
+3345|FIAMMA DEL PATTO
+3346|GUARDAROBA
+3347|CACCIATORE DI STATO
+3348|BARRA XP
+3349|TOCCA PER CONTINUARE
+3350|Statistica Aumentata
+3351|{0} ha raggiunto
+3352|✦ SISTEMA
+3353|SERIE DI {0} GIORNI
+3354|PAROLE PER VIVERE
+3355|Scegli una citazione
+3356|Citazioni: {0}
+3357|Nessuna citazione
+3358|Vedi tutte le citazioni
+3359|{0} XP in totale
+3360|RANGO MASSIMO raggiunto 👑
+3361|{0} XP al Rango {1}
+3362|{0} XP a {1}
+3363|Ultimi 7 giorni:
+3364|· ~{0}/giorno
+3365|A questo ritmo: {0}
+3366|sali di rango domani!
+3367|Sei il migliore dei migliori.
+3368|Batti un boss per stabilire il tuo ritmo.
+3369|ACCESO
+3370|TEMPRATO
+3371|ASCENDENTE
+3372|SIGILLO DI MAESTRIA · ETERNO
+3373|SIGILLO DI MAESTRIA
+3374|⚡+{0} XP{1}
+3375|RANGO MONDIALE
+3376|PASSI
+3377|Collega Salute
+3378|Solo iPhone
+3379|Apri la classifica dei Passi
+3380|Espandi intestazione
+3381|Riduci intestazione
+3382|SLOT {0}{1}
+3383|{0}: {1}, potenza {2}
+3384|{0}: vuoto, tocca per equipaggiare
+3385|/ {0} Equipaggiati
+3386|La corona non risponde a nessuno.
+3387|Il sonno è una disciplina, non una resa.
+3388|Due voci, una disciplina.
+3389|Tengono il muro che non cade mai.
+3390|Da {0}
+3391|Non trovato
+3392|Nessun pezzo del set ancora equipaggiato.
+3393|Qualsiasi
+3394|Indossato
+3395|Mostra meno
+3396|Mostra altre {0} reliquie
+3397|Equipaggia oggetti per scoprire i tuoi bonus.
+3398|Nessun set attivo
+3399|SELEZIONA
+3400|Indossi {0} · {1} POT. Tocca un’altra reliquia per scambiarla.
+3401|Scegli dalla tua collezione: {0}.
+3402|{0}: ancora nessuna reliquia scoperta. Sconfiggi i boss per trovarne una.
+3403|Scegli cosa allenare
+3404|Entra nel Portale di Rango E
+3405|Vinci una battaglia dell’Ascesa
+3406|Aggiungi un amico
+3407|Inizia una caccia co-op
+3408|Traguardo sbloccato. È nel tuo Registro.
+3409|Il tuo Registro è aperto.
+3410|Oggi, Da fare o il Registro
+3411|CACCE
+3412|DA FARE
+3413|REGISTRO {0}
+3414|Pianifica la settimana
+3415|Il tuo registro si apre dopo {0} giorni attivi.
+3416|· {0} DI {1}
+3417|· QUALSIASI GIORNO
+3418|Settimana perfetta · {0}, {1} di {2}.
+3419|DOMENICA
+3420|LUNEDÌ
+3421|MARTEDÌ
+3422|MERCOLEDÌ
+3423|GIOVEDÌ
+3424|VENERDÌ
+3425|SABATO
+3426|NESSUN GIORNO
+3427|SETTIMANALE
+3428|OGNI {0}
+3429|MENSILE
+3430|Aggiungi una cosa da fare
+3431|Ora del promemoria
+3432|Ripeti
+3433|Priorità
+3434|Nota
+3435|Latte, uova, pane…
+3436|Un altro orario
+3437|Scegli un orario
+3438|Meno giorni
+3439|Più giorni
+3440|AGGIUNGI
+3441|RICORDA
+3442|RIPETI
+3443|PRIORITÀ
+3444|NOTA
+3445|NO
+3446|DOPO FATTO
+3447|DOPO 3 GIORNI
+3448|DOMANI
+3449|PROSSIMA SETTIMANA {0}
+3450|{0} QUESTA SETTIMANA
+3451|GIORNO DOPO
+3452|GIORNI DOPO
+3453|{0} GIORNI
+3454|SCADUTO
+3455|Elimina
+3456|Trascina su un altro giorno
+3457|Modifica {0}
+3458|{0}ELIMINA
+3459|Sposta a {0}
+3460|Annulla
+3461|Completa
+3462|· LIBERO
+3463|· {0} RIMASTE
+3464|Niente in attesa.
+3465|PROSSIMA SETTIMANA
+3466|PIÙ TARDI
+3467|SENZA DATA
+3468|SETTIMANA {0} · {1}
+3469|Aggiunto per {0}
+3470|Pianificato per {0}
+3471|AGGIUNGI UNA NOTA
+3472|Aggiunto · ancora nessun giorno
+3473|Si ripete · prossimo {0}
+3474|Eliminato
+3475|Spostato a {0}
+3476|Modifica cosa da fare
+3477|Attività
+3478|Qualcosa da ricordare?
+3479|Note
+3480|SALVA
+3481|ATTIVITÀ
+3482|ANCORA NESSUN GIORNO
+3483|3 GIORNI DOPO FATTO
+3484|NOTE
+3485|ELIMINA COSA DA FARE
+3486|SETT {0}
+3487|GIORNO DOPO FATTO
+3488|GIORNI DOPO FATTO
+3489|Prima caccia gratis
+3490|FATTO
+3491|RISCUOTI +{0}
+3492|Mostra Primi Passi
+3493|PRIMI PASSI
+3494|Chiudi Primi Passi
+3495|+{0} anime: {1}
+3496|Questa è la scheda Co-op. Le tue cacce giornaliere sono nella scheda Cacce.
+3497|I Portali sono boss da affrontare da solo, di rango da E a S. I Patti in basso sono cacce con gli amici.
+3498|Un boss è un obiettivo reale (passi, allenamenti, sonno) entro un tempo limite. Raggiungilo e il boss cade.
+3499|Tocca un portale qualsiasi per leggere cosa richiede.
+3500|Iniziare una caccia costa Anime. Vinci e tornano, più una reliquia. Se il tempo scade perdi solo il costo.
+3501|Scegli un portale del tuo rango e inizia.
+3502|Questa è la scheda Oggetti. Le reliquie che vinci dai boss arrivano qui.
+3503|Apri l’Archivio per vederle. Equipaggia una reliquia e le sue statistiche ti rafforzano nelle battaglie.
+3504|Il Mercato vende per Anime le reliquie che non hai ancora vinto.
+3505|Equipaggia ciò che guadagni. Una reliquia in deposito non fa nulla.
+3506|Ora vai.
+3507|Bentornato, cacciatore. Non è andato perso nulla.
+3508|Ti mostrerò le novità man mano.
+3509|Prima soglia superata. Queste anime aprono il portale D: vai a caccia.
+3510|Il cacciatore occasionale è alle tue spalle. Affronta il boss del tuo rango.
+3511|Pochi di chi ha iniziato con te sono ancora in piedi. La caccia si fa più profonda.
+3512|Pochi arrivano qui. Ancora meno proseguono. La prossima caccia ti aspetta.
+3513|Sei dove quasi nessuno arriverà mai. Affronta il boss.
+3514|Sei dove un tempo stavo da solo. Ora cacciamo da pari.
+3515|Ogni boss chiede qualcosa di reale: passi, rampe, calorie, un allenamento, una notte di sonno. Raggiungi il suo numero ed è sconfitto. Alcuni richiedono un giorno, altri due o tre, altri una settimana intera.
+3516|La scheda Cacce mostra quanto ti manca per ognuno.
+3517|RANGO · XP
+3518|Caccia al tuo rango.
+3519|ALLENAMENTO
+3520|Scegli tu cosa allena una vittoria: Forza, Difesa, Velocità, o tutte e tre in parti uguali. Tutti gli XP di una vittoria vanno anche nelle tue statistiche, la maggior parte in quella scelta. Al livello 5 una statistica risveglia la tua classe, e il livello 20 è il massimo.
+3521|Cambiala in Stato quando vuoi.
+3522|LA SERIE
+3523|Un giorno conta quando vinci una caccia. Un giorno libero a settimana non la interrompe. A 30, 90 e 365 giorni paga anime.
+3524|STATISTICHE · CLASSE
+3525|BOSS · ANIME
+3526|Un boss è una sfida resa reale: un’impresa compiuta nel mondo, poi dimostrata al sistema. Le anime sono la moneta che chiede per affrontarlo. Vinci entro il tempo della caccia e tornano, con la reliquia che il boss custodiva. Se il tempo scade perdi solo il costo.
+3527|Leggi la condizione prima di affrontarlo. Il sistema non legge scuse.
+3528|RELIQUIE · ARMERIA
+3529|Ciò che un boss custodisce, lo cede quando cade. Le reliquie si raccolgono nella tua armeria, ognuna segnata dalla sua rarità, e ti armano: equipaggiane otto, e la loro potenza e i legami dei set ti accompagnano in ogni lotta. Alcune si possono comprare con le anime nel Mercato. Le più rare mai.
+3530|Le reliquie più rare non sono mai in vendita. Il bello è inseguirle.
+3531|Cento piani separano te e la cima, {0} Se perdi, risali subito: la torre conserva ciò che hai completato, e la salita riprende da dove il coraggio è mancato.
+3532|La torre non mette alla prova la fortuna. Mette alla prova ciò che i tuoi giorni hanno costruito.
+3533|CO-OP · I PATTI
+3534|Certe bestie sono troppo grandi per un solo cacciatore. Chiama alleati, unite passi, rampe e sonno verificati, e abbattete la bestia entro il suo tempo. Entra in una caccia con lo stesso alleato ogni giorno, che vinciate o perdiate, e una Fiamma del Patto arde tra voi.
+3535|La fiamma premia chi si presenta. Il Legame conta le uccisioni.
+3536|Fatti vedere. Il confronto non è mai stato lo scopo.
+3537|IL CONFINE DEL GIORNO
+3538|Il tuo giorno cambia alla tua mezzanotte. La settimana, per ogni cacciatore del mondo, cambia la domenica a mezzanotte PST.
+3539|La settimana della classifica finisce domenica a mezzanotte, ora del Pacifico. Usa bene l’ultimo giorno.
+3540|LA REGOLA DEL SISTEMA
+3541|Fallo e basta. Il sistema non crede ad altro.
+3542|IL PRIMO RISVEGLIATO
+3543|Il Primo Risvegliato: posa {0}
+3544|CONTINUA
+3545|SONO PRONTO
+3546|Tre giorni, e sei ancora a caccia.
+3547|Continua così.
+3548|Sette giorni. Il sistema ora ti conta in modo diverso.
+3549|Questo non è l’arrivo. È il portale.
+3550|La serie si è spezzata. La disciplina no.
+3551|La tua prima caccia a un boss è gratis.
+3552|I tuoi passi e il tuo sonno contano già. Ti porto al portale.
+3553|PORTAMI AL PORTALE
+3554|TORNA
+3555|RISVEGLIO
+3556|PROVATO
+3557|ÉLITE
+3558|MONARCA
+3559|AWAKENED · RAPPORTO DEL CACCIATORE
+3560|RANGO {0}
+3561|DIV {0}
+3562|{0}× CAMPIONE
+3563|TRASFORMA I TUOI PASSI IN UN RPG
+3564|Piano {0} dell’Ascesa
+3565|Sono {1} di Rango {0} su Awakened{2}. {3}{4}{5}
+3566|Aggiungimi: {0}.
+3567|Link copiato
+3568|Condivisione non supportata su questo dispositivo
+3569|L’ASCESA · LA CIMA
+3570|OLTRE LA CIMA · PIANO {0}
+3571|L’ASCESA · PIANO {0}
+3572|Piano {0}: il Primo Risvegliato, battuto
+3573|Piano 102: il Re Drago Nero, tutte e tre le teste
+3574|Piano {0}: due boss insieme, entrambi battuti
+3575|Piano {0} completato, la salita continua
+3576|Il Boss
+3577|RANGO {0} · {1}
+3578|CACCIA CO-OP
+3579|CACCIA NEL DUNGEON
+3580|UCCISIONE N. {0}
+3581|AWAKENED · TRASFORMA I TUOI PASSI IN UN RPG
+3582|Ho appena battuto {0} al Piano {1} su Awakened.
+3583|Ho appena battuto il Piano {0} su Awakened, due boss insieme.
+3584|Tutto il gioco funziona con passi, scale e sonno reali.
+3585|Ho appena raggiunto il Piano {0} su Awakened e battuto il Primo Risvegliato. {1}
+3586|Ho appena completato il Piano {0} dell’Ascesa su Awakened, con il movimento del mondo reale. {1}
+3587|Ho appena battuto {0} su Awakened: qui i boss si uccidono solo raggiungendo obiettivi reali di allenamento e passi.{1}
+3588|Copiato: incolla per condividere
+3589|SERIE DI CAMMINO
+3590|SERIE DI SONNO
+3591|MEDIA GIORNALIERA
+3592|MEDIA NOTTURNA
+3593|RPG FITNESS DI CAMMINATA
+3594|Copiato. Incolla per condividere
+3595|Condividi
+3596|Battuto {0}{1}{2}
+3597|· +{0} ELO
+3598|DUELLO CLASSIFICATO · {0}
+3599|Torna all’indice del manuale
+3600|Chiudi Manuale da Campo
+3601|INDICE
+3602|IL MANUALE DA CAMPO
+3603|Il sistema, detto chiaramente.
+3604|“Qui non tengo segreti.
+3605|Il sistema ha delle regole.
+3606|Le ho solo lette da più tempo di te.”
+3607|Un registro tenuto dal primo che arrivò in fondo.
+3608|APRI IL MANUALE
+3609|Leggi la sezione {0}{1}: {2}
+3610|Il Manuale
+3611|Sette sistemi. Leggili in qualsiasi ordine.
+3612|Sezione precedente
+3613|Sezione successiva
+3614|PREC
+3615|I promemoria sono disattivati. Attivali in Impostazioni iOS → Awakened per riceverli.
+3616|Info di Debug: tieni premuto qui dentro per Seleziona Tutto, poi Copia
+3617|Seleziona Tutto
+3618|Impossibile creare le info di debug.
+3619|Info di debug copiate: incollale nella chat.
+3620|Diagnostica sbloccata.
+3621|Copia Info di Debug
+3622|Istantanea diagnostica solo locale. Incollala nella chat per aiutare a trovare il problema.
+3623|Salva
+3624|+{0} Anime · Premio del Traguardo
+3625|{0} giorni di fila 🔥
+3626|Portali Co-op
+3627|Dieci boss, da affrontare con un amico. Per ora sigillati.
+3628|Raggiungi il rango {0} per romperlo.
+3629|Rango massimo raggiunto: non resta nulla da battere.
+3630|Da battere: {0}
+3631|· stabilito {0}
+3632|Stabilito {0}
+3633|Non ancora stabilito
+3634|Precedente: {0}
+3635|Il tuo primo record. Fissa l’asticella.
+3636|RANGO {0}
+3637|Solo iOS
+3638|Queste statistiche arrivano da Apple Salute nell’app iOS. Le schede qui sotto mostrano i tuoi valori attuali (zero sul web).
+3639|Apple Salute non collegata
+3640|Concedi l’autorizzazione a HealthKit per iniziare a registrare queste statistiche. Apri la scheda Cacce, o attivala in Impostazioni iOS → Privacy → Salute → Awakened.
+3641|passi questa settimana
+3642|Settimana migliore:
+3643|Settimana migliore: — (inizia a camminare per salire in classifica)
+3644|serie di sonno · 7+ h
+3645|serie di allenamento · 30+ min
+3646|Altre classifiche · Rampe salite ›
+3647|Invia Richiesta
+3648|Invita un cacciatore
+3649|Caricamento amici…
+3650|Cos’è successo: - Cacciatore: {0} App: {1} iOS: {2}
+3651|Awakened: un problema
+3652|AGGIORNAMENTO
+3653|PIÙ RECENTI
+3654|SENZA RISPOSTA
+3655|Molestie
+3656|Spam
+3657|Offensivo
+3658|Altro
+3659|Prima accedi con Apple.
+3660|Rallenta un po’.
+3661|Solo moderatori.
+3662|Può farlo solo il proprietario.
+3663|I moderatori non si possono silenziare.
+3664|Il tuo rango è troppo basso per questo.
+3665|Impossibile raggiungere la Sala.
+3666|Non è andato a buon fine.
+3667|Sviluppatore
+3668|Moderatore
+3669|Fondatore
+3670|Ancora nessuna risposta
+3671|ha risposto · {0}
+3672|Voto positivo
+3673|Visto da {0} cacciatori
+3674|{0} VISTI
+3675|RISOLTO
+3676|FISSATO
+3677|NASCOSTO
+3678|AGGIORNAMENTI
+3679|IDEE
+3680|Nuovo aggiornamento
+3681|Ordina discussioni
+3682|Ancora niente qui.
+3683|Ancora nessuna discussione.
+3684|VEDI TUTTO ›
+3685|Silenziato fino a {0}.
+3686|{0}Discussioni dal rango {1}
+3687|Risposte dal rango {0} ·
+3688|Accedi con Apple per leggere la bacheca.
+3689|Impossibile caricare la bacheca: {0}
+3690|CARICA DISCUSSIONI PRECEDENTI
+3691|Bacheca
+3692|+ NUOVA
+3693|Impossibile caricare altro.
+3694|I cacciatori simulati non possono votare.
+3695|Regole della community
+3696|Accettale prima del tuo primo post.
+3697|Sii civile.
+3698|Niente molestie, odio, minacce o insulti, verso nessuno.
+3699|Nessun dato personale.
+3700|Niente di riprovevole.
+3701|Tolleranza zero per contenuti offensivi, sessuali o illegali. I post vengono filtrati, e i moderatori rimuovono ciò che sfugge.
+3702|Guadagnati la parola.
+3703|Niente spam.
+3704|Qualche discussione al giorno, una pausa tra i post, niente link, niente ripetizioni. I post rifiutati contano come ammonizioni, e le ammonizioni portano al silenzio.
+3705|Segnala ciò che vedi.
+3706|Ogni post ha Segnala e Blocca. Le segnalazioni arrivano subito ai moderatori e vengono esaminate entro 24 ore.
+3707|Decidono i moderatori.
+3708|Possono rimuovere post e silenziare cacciatori. I recidivi perdono la bacheca.
+3709|Domande, o una segnalazione che l’app non riesce a esprimere:
+3710|ACCETTO
+3711|Qualcosa che Awakened dovrebbe fare
+3712|Qualcosa si è rotto
+3713|Qualsiasi cosa per la Sala
+3714|Questa settimana su Awakened
+3715|Modifica della tua risposta a
+3716|Modifica della discussione
+3717|Risposta a
+3718|Etichetta della discussione
+3719|Titolo
+3720|Racconta di più…
+3721|Partecipa alla discussione…
+3722|RISPONDI
+3723|Scrivi un po’ di più: almeno {0} caratteri.
+3724|Le email non sono ammesse in bacheca.
+3725|I link non sono ammessi in bacheca.
+3726|I numeri di telefono non sono ammessi in bacheca.
+3727|Prossima discussione tra {0}.
+3728|Puoi rispondere di nuovo tra {0}.
+3729|Il limite è {0} discussioni al giorno. La prossima tra {1}.
+3730|Il limite è {0} risposte al giorno. Altre tra {1}.
+3731|{0} risposte all’ora in una discussione: lascia parlare gli altri. Di nuovo tra {1}.
+3732|Rallenta.
+3733|ATTESA
+3734|Lo hai già pubblicato.
+3735|Sei silenziato fino a {0}.
+3736|{0}Rango {1}. Tu sei {2}: continua a cacciare.
+3737|Per aprire una discussione serve
+3738|Per rispondere serve
+3739|Nuova discussione
+3740|Modifica risposta
+3741|Modifica discussione
+3742|Rispondi
+3743|Dai un titolo alla discussione.
+3744|Prima scrivi qualcosa.
+3745|Al momento sei silenziato. Puoi comunque leggere la bacheca.
+3746|Contiene un linguaggio che la bacheca non ammette.
+3747|La bacheca non lo permette.
+3748|Questa discussione è bloccata.
+3749|Rallenta: qualche post al minuto basta.
+3750|Quella risposta non c’è più. Pubblica la tua nella discussione.
+3751|Quel post non è tuo da modificare.
+3752|Risposta aggiornata · segnata MODIFICATA.
+3753|Discussione aggiornata · segnata MODIFICATA.
+3754|Pubblicato.
+3755|OP
+3756|Opzioni del post
+3757|· MODIFICATO
+3758|✎ Modifica
+3759|🗑 Elimina
+3760|⧉ Copia testo
+3761|◌ Blocca {0}
+3762|⚑ Segnala
+3763|Mostra
+3764|Nascondi
+3765|Non fissare più
+3766|Fissa
+3767|Sblocca
+3768|Blocca
+3769|Riapri
+3770|Risolvi
+3771|Rimuovi 24h
+3772|Silenzia 1g
+3773|Silenzia 7g
+3774|Silenzia 30g
+3775|MOD
+3776|{0}RISPONDI
+3777|CONDIVIDI
+3778|NASCOSTO · solo moderatori
+3779|RISPOSTE
+3780|Vota la risposta
+3781|· VISTO DA {0}
+3782|ANCORA NESSUNA RISPOSTA
+3783|Ordina risposte
+3784|PIÙ RECENTI
+3785|PIÙ VECCHIE
+3786|CARICA ALTRE RISPOSTE
+3787|PER RISPONDERE SERVE IL RANGO {0} · TU SEI {1}
+3788|Discussione
+3789|Segui questa discussione
+3790|Questa discussione non c’è più.
+3791|La segui · ti avviseremo delle nuove risposte.
+3792|Non la segui più.
+3793|Copiato.
+3794|Impossibile copiare.
+3795|{0} {1} Sulla bacheca della Community di Awakened.
+3796|Una discussione
+3797|Discussione copiata.
+3798|Segnalato. Nascosto in attesa di verifica.
+3799|Lo hai già segnalato.
+3800|Segnalato. I moderatori lo esamineranno.
+3801|Hai bloccato {0}. Non vi vedrete più in bacheca.
+3802|Rimosso.
+3803|Discussione nascosta ai cacciatori.
+3804|Discussione di nuovo visibile.
+3805|Discussione bloccata. Niente più risposte.
+3806|Discussione sbloccata.
+3807|Segnato come risolto. Ora si trova in RISOLTO.
+3808|Riaperto.
+3809|Rimosse {0} discussioni e {1} risposte di {2}.
+3810|Fissato in cima alla Sala.
+3811|Non più fissato.
+3812|{0}: silenziato fino a {1}.
+3813|Accedi per gestire i cacciatori bloccati.
+3814|Nessun cacciatore bloccato.
+3815|Bloccati sulla bacheca della Community
+3816|Sblocca
+3817|Sbloccato.
+3818|Dispositivo · versione dell’app Cos’è successo Come riprodurlo
+3819|Cosa è cambiato questa settimana, in parole semplici…
+3820|Settimana del {0}
+3821|Tocca di nuovo per eliminare
+3822|Tocca di nuovo per bloccare
+3823|Tocca di nuovo
+3824|Impossibile raggiungere il server.
+3825|Accedi con Apple per aggiungere amici.
+3826|Impossibile caricare gli amici: {0}
+3827|Richieste ricevute
+3828|Accetta
+3829|Inviate
+3830|In attesa
+3831|Ancora nessun cacciatore aggiunto.
+3832|Aggiungi un cacciatore per nome, o invitane uno a unirsi a te.
+3833|Vieni a caccia con me su Awakened, cacciatore. Aggiungimi con il mio nome: {0}. {1}
+3834|I tuoi passi, le scale, gli allenamenti e il sonno battono i boss.
+3835|Vieni a caccia con me su Awakened. I tuoi passi, le scale, gli allenamenti e il sonno battono i boss.
+3836|Invito copiato: incollalo per inviarlo
+3837|Rimuovere questo amico?
+3838|Azione non riuscita.
+3839|Amico aggiunto.
+3840|Richiesta rifiutata.
+3841|Amico rimosso.
+3842|Passi · questa settimana
+3843|Piano più alto
+3844|Registro della Collezione
+3845|Cacciatori nel tuo rango
+3846|Settimana {1}–{2} {0} {3}
+3847|La Città dei Centomila
+3848|Completa il Piano 100
+3849|L’Isola della Tempesta
+3850|Completa il Piano 101
+3851|La Tana del Drago
+3852|Completa il Piano 102
+3853|Il Trono dell’Eclissi
+3854|Completa il Piano 103
+3855|La Fiala dell’Alchimista
+3856|Completa il Piano 104
+3857|L’Ultima Torre
+3858|Completa il Piano 105
+3859|Il Drago di Brace
+3860|Un drop da qualsiasi boss
+3861|Fiori di Ciliegio
+3862|Un drop dai boss di rango D
+3863|Luna di Sangue
+3864|Un drop dai boss di rango C
+3865|Tempio Sommerso
+3866|Un drop dai boss di rango B
+3867|Il Portale Ghiacciato
+3868|Palazzo delle Stelle
+3869|Spezzatempeste
+3870|Raggiungi il Rango S
+3871|Oltre la Vetta
+3872|Prestigio S+
+3873|L’Ossario
+3874|500 Boss Uccisi
+3875|Anello del Campione
+3876|Livello Risvegliato dell’Arena
+3877|La Camera del Tesoro
+3878|Possiedi un Mega-Raro
+3879|La Fiamma Eterna
+3880|Serie di 365 Giorni
+3881|Il Buio Ghignante
+3882|Sconfiggi il Dio Ghignante
+3883|Il Portale E
+3884|Completa ogni boss di rango E
+3885|Il Portale D
+3886|Completa ogni boss di rango D
+3887|Il Portale C
+3888|Completa ogni boss di rango C
+3889|Il Portale B
+3890|Completa ogni boss di rango B
+3891|Il Portale A
+3892|Completa ogni boss di rango A
+3893|Il Portale S
+3894|Completa ogni boss di rango S
+3895|La Camera del Tesoro Piena
+3896|Possiedi tutti e 3 i Mega-Rari
+3897|Il Registro Completo
+3898|Completa il Registro della Collezione
+3899|Trenta Giorni Giurati
+3900|Serie di 30 Giorni di Cammino o Sonno
+3901|Alba del Fondatore
+3902|Fondatore: ne esistono solo 20
+3903|La Galassia del Custode
+3904|Un drop dal Custode del Portale
+3905|Un drop del Portale delle Feste
+3906|Fondatore n. {0}
+3907|Ancora nessun cacciatore.
+3908|· invio…
+3909|· FINALE
+3910|· QUESTA SETTIMANA
+3911|· AMICI
+3912|· DI SEMPRE
+3913|300K: 300.000 passi in una settimana
+3914|200K: 200.000 passi in una settimana
+3915|Membro del Club dei 100K Passi
+3916|Collezione completa: ogni reliquia registrata
+3917|Collezione completa
+3918|Fondatore numero {0}
+3919|★ IN TESTA · TU
+3920|★ IN TESTA
+3921|Ancora nessun record
+3922|Ancora nessun record
+3923|Il tuo record
+3924|N. {0} · {1} passi{2}
+3925|Ancora nessun cacciatore nel Club dei 100K.
+3926|Qualificato in {0} settimane diverse
+3927|Non ancora dentro · 100.000 passi in una settimana
+3928|N. {0} · {1} passi{2}{3}
+3929|Accedi per vedere le classifiche.
+3930|Impossibile caricare le classifiche.
+3931|ULTIMO GIORNO
+3932|{0}G RIMASTI
+3933|Vedi le settimane passate
+3934|Settimana precedente
+3935|FINALE
+3936|Ha vinto anche la settimana scorsa ·
+3937|Classifica finale · Nuova alle 12:00 ora del Pacifico
+3938|Si azzera domenica a mezzanotte PST
+3939|Ultimo aggiornamento {0}
+3940|SCADUTO
+3941|Gruppo di Rango {0}
+3942|Ancora nessun amico in classifica.
+3943|ENTRA NELLA NUOVA SETTIMANA
+3944|La settimana scorsa non eri in classifica. Oggi tutti ripartono da zero: basta una camminata per rientrarci.
+3945|INIZIA LA SETTIMANA
+3946|: la tua settimana migliore finora.
+3947|: la tua seconda settimana migliore.
+3948|: la tua terza settimana migliore.
+3949|Giorno migliore: {0}, {1}{2}
+3950|· il tuo giorno più grande del mese
+3951|Hai vinto la settimana.{0} Difendila.
+3952|Corona dei Passi ×{0}.
+3953|Hai finito {0} passi dietro al n. {1} ({2}).
+3954|Hai superato {0}{1}
+3955|: la settimana scorsa ti precedeva di {0}.
+3956|▲ SU DI {0}{1}
+3957|POSTI
+3958|▼ GIÙ DI {0}{1}
+3959|STABILE
+3960|NUOVO IN CLASSIFICA
+3961|CAMPIONE · SETTIMANA COMPLETATA
+3962|SETTIMANA COMPLETATA
+3963|Riepilogo della settimana
+3964|Settimana successiva
+3965|Nessuna classifica finale per questa settimana.
+3966|Tocca un cacciatore per vedere la sua scheda
+3967|Questa classifica è stata ritirata.
+3968|Classifica
+3969|Entra in classifica
+3970|Settimana migliore: —
+3971|Oltre la cima:
+3972|Cima raggiunta:
+3973|Piano 100
+3974|La tua salita:
+3975|Registro:
+3976|Il tuo rango:
+3977|Il tuo gruppo
+3978|Entra nelle classifiche
+3979|Accedi per competere nelle classifiche globali.
+3980|Skin predefinita
+3981|Profilo non disponibile: riprova.
+3982|Scegli un titolo
+3983|PATRIMONIO
+3984|Tutto ciò che c’è sull’account, contato in anime
+3985|in tuo possesso ora
+3986|Oggetti
+3987|ogni reliquia, al prezzo del negozio
+3988|Potenziamenti
+3989|anime spese per potenziarle
+3990|provviste a disposizione
+3991|Cambia aspetto
+3992|Sfida la sua Eco
+3993|PIANO MIGLIORE
+3994|BOSS UCCISI
+3995|PASSI MEDI / GIORNO
+3996|Aggiungi una citazione
+3997|Cambia la tua citazione
+3998|Accetta richiesta di amicizia
+3999|Aggiungi amico
+4000|Impossibile inviare la richiesta.
+4001|GLOBALE
+4002|{0} A {1}
+4003|LIVELLO MASSIMO
+4004|PUNTEGGIO ARENA · STAGIONE 1
+4005|Livello {0}
+4006|Evocazione…
+4007|Epico
+4008|Pezzo Unico
+4009|Rango S+ raggiunto
+4010|Tieni accesa una fiamma del patto con un amico per 30 giorni
+4011|Fiamma migliore
+4012|Trenta giorni · una fiamma del patto
+4013|Una fiamma del patto tenuta 30 giorni
+4014|Evoca 10 ombre
+4015|Dieci ombre evocate
+4016|Apri l’app 30 giorni di fila
+4017|Di fila
+4018|Trenta giorni di fila
+4019|Completa il Piano 90 dell’Ascesa
+4020|Piano 90 completato
+4021|Abbatti 200 boss
+4022|Boss abbattuti
+4023|Duecento boss abbattuti
+4024|Rango S raggiunto
+4025|Passi totali
+4026|Abbatti 50 boss e allenati per 10 giorni
+4027|Cinquanta boss, dieci allenamenti
+4028|Abbatti 50 boss
+4029|Giorni di allenamento
+4030|Allenati per 30 minuti in 10 giorni
+4031|Rango A raggiunto
+4032|Completa il Piano 50 dell’Ascesa
+4033|Piano 50 completato
+4034|Fai 15.000 passi in un giorno
+4035|Completa il Piano 100 dell’Ascesa
+4036|Piano 100 completato
+4037|Vinci 10 cacce con gli amici e fai 500.000 passi
+4038|Dieci cacce vinte, 500.000 passi
+4039|Vinci 10 cacce con gli amici
+4040|Fai 500.000 passi
+4041|Vinci 25 cacce in trio
+4042|Trii vinti
+4043|Venticinque trii vinti
+4044|Vinci un trio a ogni rango e dormi 7 ore per 30 notti
+4045|Ogni rango in trio, trenta buone notti
+4046|Ranghi vinti
+4047|Vinci una caccia in trio a ogni rango, da D ad A
+4048|Buone notti
+4049|Dormi almeno 7 ore per 30 notti
+4050|Arriva tra i primi 3 in un Portale del Mondo
+4051|Podi
+4052|Un podio nel Portale del Mondo
+4053|Un drop da Erebo, 1 su 25
+4054|Preso a Erebo
+4055|Un drop da qualsiasi boss di rango B, 1 su 100
+4056|Un drop da un boss di rango B
+4057|Un drop da qualsiasi boss di rango C, 1 su 200
+4058|Un drop da un boss di rango C
+4059|Fatto per un solo cacciatore
+4060|Fatto per Galilea
+4061|La Salita
+4062|La Caccia
+4063|I Portali
+4064|La Strada
+4065|Il Tesoro
+4066|Fondatori
+4067|Completa il Piano 101 dell’Ascesa
+4068|Piano 101 completato
+4069|Completa il Piano 102 dell’Ascesa
+4070|Piano 102 completato
+4071|Completa il Piano 103 dell’Ascesa
+4072|Piano 103 completato
+4073|Completa il Piano 104 dell’Ascesa
+4074|Piano 104 completato
+4075|Completa il Piano 105, la cima della torre
+4076|Piano 105 completato
+4077|Prestigio S+
+4078|Raggiungi il prestigio S+
+4079|Livello Risvegliato dell’Arena
+4080|Raggiungi il livello Risvegliato dell’Arena
+4081|Livello Risvegliato dell’Arena
+4082|Abbatti 500 boss
+4083|Cinquecento boss abbattuti
+4084|Sconfiggi il Dio Ghignante
+4085|Il Dio Ghignante, sconfitto
+4086|Il Custode del Portale, 1 su 50
+4087|Un drop dal Custode del Portale nel Portale Co-op 1
+4088|Il drop del Custode del Portale
+4089|Boss di rango D, 1 su 100
+4090|Un drop da qualsiasi boss di rango D, 1 su 100
+4091|Un drop da un boss di rango D
+4092|Boss di rango C, 1 su 100
+4093|Un drop da qualsiasi boss di rango C, 1 su 100
+4094|Boss di rango B, 1 su 50
+4095|Un drop da qualsiasi boss di rango B, 1 su 50
+4096|Qualsiasi boss, 1 su 200
+4097|Un drop da qualsiasi boss, 1 su 200
+4098|Un drop da un boss
+4099|Fai 100.000 passi in una settimana
+4100|Settimana migliore
+4101|Mantieni una serie di cammino o sonno per 30 giorni
+4102|Serie migliore
+4103|Trenta giorni, giurati e mantenuti
+4104|Mantieni una serie per 365 giorni
+4105|Una serie di 365 giorni
+4106|Reliquie registrate
+4107|Il Registro della Collezione, completo
+4108|Possiedi un mega-raro
+4109|Mega-rari
+4110|Un mega-raro, tuo
+4111|Possiedi tutti e 3 i mega-rari
+4112|Tutti e tre i mega-rari
+4113|Solo Fondatori · ne esistono 20
+4114|Solo Fondatori
+4115|Uno dei primi venti
+4116|Drop del Portale delle Feste
+4117|Un drop dal Portale delle Feste
+4118|Completa ogni boss di rango {0}
+4119|Ogni boss di rango {0} completato
+4120|Dorato
+4121|Forgiato dal rango
+4122|Rango C raggiunto
+4123|Ossidiana
+4124|Abbatti 100 boss
+4125|Cento boss abbattuti
+4126|Runico
+4127|Avorio
+4128|Entra nel Club dei 100K Passi, o sii un Fondatore
+4129|Il Club dei 100K Passi, o un Fondatore
+4130|Viola
+4131|Ottanio
+4132|Mantieni una serie per 30 giorni
+4133|Una serie di 30 giorni
+4134|Rosa
+4135|Gelo
+4136|Completa il Piano 40 dell’Ascesa
+4137|Piano 40 completato
+4138|Alba
+4139|Vuoto Eterno
+4140|Polvere di Stelle
+4141|Pulviscolo d’Oro
+4142|Completa il Piano 25 dell’Ascesa
+4143|Piano 25 completato
+4144|Braci
+4145|Luce di Tempesta
+4146|Completa il Piano 75 dell’Ascesa
+4147|Piano 75 completato
+4148|Fuochi del Vuoto
+4149|Mitici
+4150|Armi mitiche
+4151|Trova un’arma mitica
+4152|Un’arma mitica trovata
+4153|TUTTI E 3 I MITICI
+4154|{0} MITICI
+4155|Sterminatore di Dei
+4156|Dio Ghignante abbattuto
+4157|Vinci un raid contro il Dio Ghignante
+4158|Il Dio Ghignante abbattuto
+4159|STERMINATORE DI DEI ×{0}
+4160|STERMINATORE DI DEI
+4161|Campione della Settimana
+4162|Settimane al n. 1
+4163|Chiudi una settimana al n. 1 nella classifica dei Passi
+4164|Una settimana al n. 1
+4165|N. 1 DELLA SETTIMANA ×{0}
+4166|N. 1 DELLA SETTIMANA
+4167|Cacciatore di Anomalie
+4168|Missioni nascoste trovate
+4169|Trova 5 missioni nascoste
+4170|Cinque missioni nascoste trovate
+4171|{0} ANOMALIE
+4172|Everest
+4173|Rampe salite
+4174|Sali 2.903 rampe, l’altezza dell’Everest
+4175|Everest scalato
+4176|EVEREST ×{0}
+4177|EVEREST SCALATO
+4178|Un Milione di Passi
+4179|Un milione di passi fatti
+4180|1.000.000 DI PASSI
+4181|Settimane da 100K
+4182|Una settimana da 100.000 passi
+4183|CLUB DEI 100K{0}
+4184|Settimana da 200K
+4185|Fai 200.000 passi in una settimana
+4186|Una settimana da 200.000 passi
+4187|SETTIMANA DA 200K
+4188|Settimana da 300K
+4189|Fai 300.000 passi in una settimana
+4190|Una settimana da 300.000 passi
+4191|SETTIMANA DA 300K
+4192|Prestigio
+4193|Sali oltre il rango S+
+4194|Prestigio oltre S+
+4195|PRESTIGIO {0}
+4196|Evoca un’ombra
+4197|Un’ombra evocata
+4198|{0} OMBRE
+4199|MVP del Portale del Mondo
+4200|Podi nel Portale del Mondo
+4201|Sii il primo per danno in un Portale del Mondo
+4202|{0}MVP DEL PORTALE DEL MONDO
+4203|Un giorno da 15.000 passi
+4204|{0} IN UN GIORNO
+4205|Giorno da 20K
+4206|Fai 20.000 passi in un giorno
+4207|Un giorno da 20.000 passi
+4208|GIORNO DA 20K
+4209|IL GUARDAROBA
+4210|{0}Aspetti
+4211|{0}Sfondi
+4212|{0}Inchiostri
+4213|{0}Aure
+4214|{0}Spille
+4215|{0}Cornici
+4216|{0}Supreme
+4217|Comprato{0}
+4218|Ottenuto · {0}{1}
+4219|DROP DEL PORTALE
+4220|1 SU {0}
+4221|Gli Otto d’Élite
+4222|L’Ascendente
+4223|Gli Outsider
+4224|I Tuoi Aspetti
+4225|Solo Tuo
+4226|Rango {0} · {1}
+4227|PREDEFINITO
+4228|Base
+4229|Ottenuto · {0}
+4230|RANGO {0} / {1}
+4231|Togli {0}
+4232|Spille · {0} di {1}
+4233|NESSUNA SPILLA
+4234|Predefinito
+4235|La Fucina
+4236|Il Calamaio
+4237|Gli Elementi
+4238|Le Spille
+4239|Le Supreme
+4240|Il tuo rango
+4241|Il tuo livello
+4242|/ Risvegliato
+4243|Boss completati
+4244|esistono
+4245|Finisce
+4246|1º gen
+4247|{0}{1} di {2}
+4248|Precedente
+4249|Avanti
+4250|RANGO {0} · {1}
+4251|DROP DELLE FESTE
+4252|FATTO PER TE
+4253|IMPOSTA COME SCHEDA
+4254|EQUIPAGGIA ENTRAMBI
+4255|Non puoi ancora indossare questa skin.
+4256|Awakened Premium
+4257|Sei un membro. Grazie.
+4258|✓ Abbonamento attivo
+4259|Gestisci o annulla quando vuoi in Impostazioni → ID Apple → Abbonamenti.
+4260|L’abbonamento completo. Annulla quando vuoi.
+4261|Mensile — {0}/mese
+4262|Annuale — {0}/anno · RISPARMI IL 33%
+4263|Ripristina Acquisti
+4264|Condizioni d’Uso
+4265|Informativa sulla Privacy
+4266|Cacce co-op gratis
+4267|Chiama e rispondi senza pagare il costo d’ingresso.
+4268|Stato di membro
+4269|Ogni futuro vantaggio dell’abbonamento, appena esce.
+4270|Premium si sblocca presto: grazie per il sostegno.
+4271|✦ Benvenuto in Awakened Premium.
+4272|Acquisto ricevuto: il tuo abbonamento apparirà a breve.
+4273|Prima accedi con Apple: una sessione ospite non può avere un abbonamento
+4274|Il ripristino sarà disponibile quando gli acquisti saranno attivi.
+4275|Acquisti ripristinati.
+4276|Niente da ripristinare.
+4277|Prova uno di questi:
+4278|3–20 caratteri · solo lettere, numeri, spazi, _ e -.
+4279|Questo nome è già preso: scegline un altro.
+4280|Accesso scaduto. Tocca di nuovo Accedi con Apple.
+4281|Impossibile accedere. Riprova.
+4282|Accesso non riuscito: riprova.
+4283|IN CACCIA
+4284|HA FAME · 2×
+4285|Sconfitto ×{0}
+4286|Vedi i dettagli di {0}
+4287|Sconfitto oggi
+4288|Sconfitto questa settimana
+4289|{0} forza · {1} / {2} kcal
+4290|{0} / {1} {2} · di fila
+4291|Ancora nessun boss in attesa. Torna quando si riempiranno altri dungeon.
+4292|PORTALE DELLE FESTE · FINISCE IL 1º GEN
+4293|BOSS DI RANGO {0}
+4294|🐾 LA PISTA DEL LUPO: gratis ogni giorno finché gli Stivali Consumati dal Sentiero non sono tuoi.{0}
+4295|◈ OMBRA VINCOLATA: {0} marcia con te.
+4296|◈ ESTRAZIONE APERTA: {0} entro {1}h, e risorge.
+4297|◈ Ombra 1 su {0} · +{1}% Ascesa
+4298|◆ JACKPOT S · {0}% a uccisione: una reliquia del Sovrano, o un mitico.

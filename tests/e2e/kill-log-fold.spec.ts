@@ -73,7 +73,7 @@ test('every boss has its painting, and it loads', async ({ page }) => {
   expect(bad).toEqual([]);
 });
 
-for (const [lang, width] of [['en', 320], ['en', 430], ['de', 320], ['fr', 320], ['es', 320], ['ja', 320], ['ko', 320], ['pt', 320], ['tl', 320]] as [string, number][]) {
+for (const [lang, width] of [['en', 320], ['en', 430], ['de', 320], ['fr', 320], ['es', 320], ['ja', 320], ['ko', 320], ['pt', 320], ['tl', 320], ['it', 320]] as [string, number][]) {
   test(`no name or count spills out of its row (${lang}, ${width})`, async ({ page }) => {
     await open(page, width, lang);
     const spill = () => page.evaluate(() => {

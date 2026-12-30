@@ -727,7 +727,7 @@ test.describe('the Ledger, in boxes', () => {
     expect(await totals(page)).toEqual(['XP100', 'Hunts won3', 'Days at 100 XP1']);
     await expect(page.locator('[data-hx-nav="yr:-1"]')).toBeDisabled();
   });
-  for (const w of [375, 430]) for (const lang of ['', 'de', 'ja', 'ko', 'pt', 'tl']) test('the forge Ledger fits a ' + w + ' phone' + (lang ? ' in ' + lang : ''), async ({ page }) => {
+  for (const w of [375, 430]) for (const lang of ['', 'de', 'ja', 'ko', 'pt', 'tl', 'it']) test('the forge Ledger fits a ' + w + ' phone' + (lang ? ' in ' + lang : ''), async ({ page }) => {
     await page.setViewportSize({ width: w, height: 844 });
     await boot(page, { ...LEDGER, ...(lang ? { hb_lang: lang } : {}), hb_step_goal: JSON.stringify([{ d: '2026-01-01', g: 12000 }]), hb_hunt_history: JSON.stringify([row('the_crossroads_hound', 0), row('the_marathon_wraith', 0)]) });
     for (const i of [0, 1, 2, 3]) {
