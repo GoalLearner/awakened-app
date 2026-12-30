@@ -1,6 +1,6 @@
 /**
  * founder-mark.test.ts — W698 earned Founder: eligibility is 50 boss kills, the promo
- * is atomically capped at 20, and a Founder mark is a lifetime membership. Hand-rolled
+ * is atomically capped at 50, and a Founder mark is a lifetime membership. Hand-rolled
  * substring-routed D1 mock (same pattern as the other handler tests).
  */
 import { describe, expect, it } from 'vitest';
@@ -83,7 +83,15 @@ describe('isFounderMarkEligible (50 boss kills)', () => {
   });
 });
 
-describe('maybeGrantFounderMark (cap 20)', () => {
+describe('W1694 — 50 spots, 7 active days', () => {
+  it('6 active days → NOT eligible; 7 → eligible', async () => {
+    expect(await isFounderMarkEligible(makeEnv({ bossesSlain: 80, activeDays: 6 }).env, 'u1')).toBe(false);
+    expect(await isFounderMarkEligible(makeEnv({ bossesSlain: 80, activeDays: 7 }).env, 'u1')).toBe(true);
+  });
+  it('there are 50 spots', () => { expect(FOUNDER_MARK_CAP).toBe(50); });
+});
+
+describe('maybeGrantFounderMark (cap 50)', () => {
   it('grants an eligible newcomer and returns the next seq', async () => {
     const { env, inserted } = makeEnv({ bossesSlain: 60, markCount: 4 });
     const seq = await maybeGrantFounderMark(env, 'u1');
@@ -95,7 +103,7 @@ describe('maybeGrantFounderMark (cap 20)', () => {
     expect(await maybeGrantFounderMark(env, 'u1')).toBe(7);
     expect(inserted()).toBe(false);
   });
-  it('at the cap (20) does not mint a 21st', async () => {
+  it('at the cap does not mint one more', async () => {
     const { env, inserted } = makeEnv({ bossesSlain: 200, markCount: FOUNDER_MARK_CAP });
     const seq = await maybeGrantFounderMark(env, 'u1');
     expect(inserted()).toBe(false);   // guard blocks the insert

@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.14';   // 4.0.13 (build 834) went to review 2026-12-29
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.14-w1693';   // 4.0.11
+  const APP_BUILD_TAG = '4.0.14-w1694';   // 4.0.11
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -34860,6 +34860,7 @@
     const artId = coop ? ((typeof COOP_BOSSES !== 'undefined' && COOP_BOSSES[evt.bossId] && COOP_BOSSES[evt.bossId].artId) || evt.bossId) : evt.bossId;
     const d = { kind: failed ? 'defeat' : 'victory', solo: !coop, boss: evt.bossName || 'The boss', rank: String(evt.rank || 'E').toUpperCase(), art: getBossArtPath(artId), short: _hrShort(evt.bossName) };
     d.xp = Number(evt.xp) || 0;   // 4.0
+    d.held = _winHeld(evt.bossId);   // W1676
     if (coop) { Object.assign(d, coop); d.souls = evt.souls; d.relic = _hrRelic(evt.drop); return d; }
     d.cond = evt.conditionLabel || (cfg && (cfg.killCondShort || cfg.killCondLong)) || 'Kill condition';
     const m = _hrSoloMetric(cfg);
@@ -34919,7 +34920,7 @@
     } catch (e) { _logSwallow('hr:rive', e); }
   }
   function _hrCnt(n, fmt) { return '<b class="hr-cnt" data-to="' + (Number(n) || 0) + '"' + (fmt === 'hm' ? ' data-fmt="hm"' : '') + '>' + (fmt === 'hm' ? '0h 00m' : '0') + '</b>'; }
-  function _hrXpCell(xp) { return '<div class="hr-rc hr-xp hr-rv"><span class="hr-lab">XP</span><b class="hr-big">+<span class="hr-cnt" data-to="' + (xp | 0) + '">0</span></b></div>'; }
+  function _hrXpCell(xp, held) { return '<div class="hr-rc hr-xp hr-rv"><span class="hr-lab">' + (held ? 'XP saved' : 'XP') + '</span><b class="hr-big">+<span class="hr-cnt" data-to="' + (xp | 0) + '">0</span></b></div>'; }
   function _hrRewardHtml(d) {
     const _sv = _hrSoulsOf(d);   // W1512 — with a drop sold past its cap
     const souls = _sv > 0 ? '<div class="hr-rc hr-souls hr-rv"><span class="hr-lab">Souls</span><b class="hr-big">+<span class="hr-cnt" data-to="' + _sv + '">0</span></b></div>' : '';
@@ -34928,7 +34929,7 @@
       : d.relic === false ? ''   // W981 — not known on this device: say nothing rather than guess
       : d.relic ? '<div class="hr-rc hr-relic hr-rv"><span class="hr-lab">Relic</span><span class="hr-rn">' + esc(d.relic.n) + '</span><span class="hr-rr">' + esc(d.relic.r) + '</span>' + _hrSellBtnHtml(_hrSellable([d.relic]), false) + '</div>'   // W1427
       : '<div class="hr-rc hr-none hr-rv"><span class="hr-lab">Relic</span><span class="hr-rn">' + (HABITS_ON ? 'Souls only this time' : 'None this time') + '</span></div>';
-    const xp = d.xp > 0 ? _hrXpCell(d.xp) : '';   // 4.0
+    const xp = d.xp > 0 ? _hrXpCell(d.xp, d.held) : '';   // 4.0
     return '<div class="hr-reward' + (xp ? ((souls && relic) ? ' hr-three' : '') : ((souls && relic) ? '' : ' hr-one')) + '">' + xp + souls + relic + '</div>';
   }
   function _hrRowsHtml(d, cols) {
@@ -44090,7 +44091,7 @@
 
     const tier = COMEBACK_TIERS.find(t => daysAway >= t.minDays) || COMEBACK_TIERS[COMEBACK_TIERS.length - 1];
     totalComebacks += 1;
-    totalPoints    += tier.xp;
+    _xpAdd(tier.xp);   // W1676
     pendingComeback = null;
     save();
     levelUpQueue.unshift({ type: 'comeback', daysAway, xp: tier.xp, msg: tier.msg });
@@ -44957,7 +44958,7 @@
         showNoticeCard({
           icon: '✦',
           title: 'You are Founder #' + seq,
-          body: 'Fifty bosses down — you are one of the first 20 Founders.',
+          body: 'Fifty bosses and seven active days. You are a member for life.',
           tone: 'success',
         });
       } else if (typeof showHabitToast === 'function') {
@@ -46122,7 +46123,58 @@
   }
   // All of a win's XP trains (W1575, was half): the style picked takes the most. Levels are whole points, so the part of a
   // point left over waits in hb_train_carry for the next win.
+  // ── W1676 · The free climb ── owner 2026-12-28: free hunters have everything up to the end of D I; XP and stats stop there and
+  // the app stays open to them every day. What they win past it is not lost: hb_xp_bank = { xp, tr: { style: xp } } holds it,
+  // and it is paid the moment they join. XP already earned is never taken back (a hunter past D I stays where they are).
+  const XP_BANK_KEY = 'hb_xp_bank', CAP_SEEN_KEY = 'hb_free_cap_seen';
+  function _freeCapLive() {
+    try { if (navigator.webdriver && window.__freeCapOn !== true) return false; return !!(window.Auth && Auth.FREE_CAP_ON && typeof Auth.isPaid === 'function'); } catch (_) { return false; }
+  }
+  function _capped() { return _freeCapLive() && !Auth.isPaid(); }
+  function _atCap() { return _capped() && totalPoints >= AwakenedEconomy.FREE_XP_CAP; }
+  function _xpBank() { try { const b = JSON.parse(localStorage.getItem(XP_BANK_KEY) || 'null'); return (b && Number(b.xp) > 0) ? b : { xp: 0, tr: {} }; } catch (_) { return { xp: 0, tr: {} }; } }
+  // Adds rank XP and says how much of it counted. `style` = what it would train.
+  function _xpAdd(xp, style) {
+    const s = AwakenedEconomy.capSplit(totalPoints, xp, _capped());
+    totalPoints += s.now;
+    if (s.held > 0) {
+      const b = _xpBank();
+      b.xp = Number(b.xp) + s.held;
+      if (style) { b.tr = b.tr || {}; b.tr[style] = (Number(b.tr[style]) || 0) + s.held; }
+      try { localStorage.setItem(XP_BANK_KEY, JSON.stringify(b)); } catch (e) { _logSwallow('xpBank:persist', e); }
+    }
+    return s.now;
+  }
+  function _xpBankPay() {
+    if (_capped() || (typeof needsOnboarding !== 'undefined' && needsOnboarding)) return 0;
+    const b = _xpBank();
+    if (!(b.xp > 0)) return 0;
+    try { localStorage.removeItem(XP_BANK_KEY); } catch (_) { return 0; }
+    if (!_progHold) _progHold = _progressBefore();
+    totalPoints += b.xp;
+    Object.keys(b.tr || {}).forEach(function (st) { _trainFromWin(Number(b.tr[st]) || 0, st); });
+    save(); try { saveFlush(); } catch (_) {}
+    try { checkAchievements(); } catch (_) {}
+    try { checkStatBonuses(); } catch (_) {}
+    try { renderRank(); } catch (_) {}
+    try { updateProgress(); } catch (_) {}
+    clearTimeout(_progTimer); _progTimer = setTimeout(_progressSettle, 900);
+    return b.xp;
+  }
+  // Once, when the climb first stops: the sheet that says why. After that it waits in the rank sheet and in Settings.
+  function _capMoment() {
+    try {
+      if (!_atCap() || !Auth.paidKnown() || !_founderIapReady() || localStorage.getItem(CAP_SEEN_KEY)) return;
+      if (levelUpActive || levelUpQueue.length) { setTimeout(_capMoment, 1500); return; }
+      if (_stageDefer('freecap', 25, _capMoment)) return;
+      localStorage.setItem(CAP_SEEN_KEY, '1');
+      openFounder();
+    } catch (e) { _logSwallow('freeCap:moment', e); }
+  }
+  try { window.addEventListener('aw-membership', function () { try { _xpBankPay(); } catch (e) { _logSwallow('xpBank:pay', e); } setTimeout(_capMoment, 1500); }); } catch (_) {}
+
   function _trainFromWin(xp, style) {
+    if (!(xp > 0)) return;
     // A style whose every part is at level 20 takes nothing; its share goes to the styles still growing (trainSplit).
     const capPts = AwakenedEconomy.xpForLevel(20);
     const isFull = function (ids) { return ids.every(function (id) { return ((stats[id] && stats[id].pts) || 0) >= capPts; }); };
@@ -46173,8 +46225,7 @@
   }
   function _dayStreakXpPay(xp) {
     if (!_progHold) _progHold = _progressBefore();
-    totalPoints += xp;
-    _trainFromWin(xp, getTraining());
+    _trainFromWin(_xpAdd(xp, getTraining()), getTraining());   // W1676
     _winTopAdd('', xp);   // today's, on top of the day's 100 (the Ledger shows it there)
     let n = 0; try { n = dayStreak().count; } catch (_) {}
     _winXpLogAdd('streak', xp, true, '', n);   // the header's list of today's XP names it
@@ -46282,6 +46333,7 @@
     _progWaits = 0;
     const b = _progHold; _progHold = null;
     if (!b) return;
+    setTimeout(_capMoment, 1200);   // W1676
     const now = getRank(totalPoints), major = now.id !== b.rank.id;
     if (major) { levelUpQueue.push({ type: 'rank', rank: now, oldRankId: b.rank.id }); _rrWarm(); }
     try { const p = getPrestigeLevel(totalPoints); if (b.prestige != null && p > b.prestige) levelUpQueue.push({ type: 'prestige', level: p }); } catch (_) {}
@@ -46424,10 +46476,10 @@
     if (!AwakenedEconomy.winXpCapped(kind)) _winTopAdd(day, xp);   // the Ledger's "on top"
     _winXpLogAdd(id, xp, !AwakenedEconomy.winXpCapped(kind), day);   // W1426 — the feed shows it beside the win's souls
     const style = getTraining();
-    totalPoints += xp;
-    _trainFromWin(xp, style);
+    const counted = _xpAdd(xp, style);   // W1676 — what a free hunter at the end of D I wins is held
+    _trainFromWin(counted, style);
     if (!_wo) _winDayAdd(day);   // 4.0.2 — a Walk on mark wins no hunt (Five in a Day, the Ledger's wins); its boss already made the day
-    _winPaid = { id: id, xp: xp, style: style, at: Date.now() };
+    _winPaid = { id: id, xp: xp, style: style, at: Date.now(), held: xp > 0 && counted === 0 };
     try { prUpdate('total_xp_lifetime', getPR('total_xp_lifetime').value + xp); } catch (_) {}
     try { lastActiveDate = today; } catch (_) {}
     if (!(typeof needsOnboarding !== 'undefined' && needsOnboarding)) {   // the onboarding's Wolf is saved when it finishes: a save before then would end it
@@ -46467,6 +46519,7 @@
     return { title: 'Keep your ' + s.count.toLocaleString('en-US') + ' day streak', body: body, at: at };
   }
   // The last win's XP, for the results screen that shows it.
+  function _winHeld(id) { return !!(_winPaid && _winPaid.id === id && _winPaid.held && Date.now() - _winPaid.at < 15000); }   // W1676
   function _winXpFor(id) { return (_winPaid && _winPaid.id === id && Date.now() - _winPaid.at < 15000) ? _winPaid.xp : 0; }
 
   // ── The switch ── once per hunter, the first 4.0 boot that has a hunter in it: the streak is seeded from Perfect Days,
@@ -46533,7 +46586,7 @@
         let xp = raw;
         if (AwakenedEconomy.winXpCapped(r.kind)) xp = _winCreditIn(L, r.kind, r.id, raw, r.day);   // W1515 — a raid pays each win
         xp = Math.min(xp, V4_CATCHUP_MAX - rec.xp);
-        totalPoints += xp; _trainFromWin(xp, 'balanced'); if (r.winDay) _winDayAdd(r.winDay);
+        _trainFromWin(_xpAdd(xp, 'balanced'), 'balanced'); if (r.winDay) _winDayAdd(r.winDay);
         rec.wins++; rec.xp += xp;
       });
       _winLedgerSave(L);
@@ -46664,7 +46717,7 @@
     if (newlyUnlocked.length) {
       // FULLY AWAKENED grants a one-time +2,000 rank XP bonus (preserved)
       if (newlyUnlocked.find(a => a && a.id === 'fully_awakened')) {
-        totalPoints += 2000;
+        _xpAdd(2000);   // W1676
       }
       save();
       // W848 (V1e) — the four streak CAPSTONES (100/200/365/730 days) outgrew
@@ -46734,7 +46787,7 @@
         const key = st.id + '_' + thr.level;
         if (level >= thr.level && !statBonuses.has(key)) {
           statBonuses.add(key);
-          totalPoints += thr.pts;
+          _xpAdd(thr.pts);   // W1676
           bonusAwarded = true;
           if (!HABITS_ON) return;   // 4.0 — the LEVEL UP screen says the bonus, by style
           achQueue.push({
@@ -49701,7 +49754,7 @@
     return '<span class="hx-gn" style="color:' + s.c + '"><img src="' + s.i + '" alt=""><span>+' + g[k] + ' ' + s.n + '</span></span>';
   }
   function _hxResultHtml(k) {
-    return k.pay > 0 ? '<div class="hx-res"><b>+' + k.pay + ' XP</b>' + _hxGainHtml(k.gain) + '</div>'
+    return k.pay > 0 ? '<div class="hx-res"><b>+' + k.pay + (k.held ? ' XP saved' : ' XP') + '</b>' + _hxGainHtml(k.gain) + '</div>'
       : '<div class="hx-res"><b class="zero">+0 XP</b><span class="hx-gn souls">+' + _hxN(k.souls) + ' souls</span></div>';
   }
 
@@ -50137,7 +50190,8 @@
     delete _hx.focus[road];
     let xp = 0;
     try { xp = (dg ? payWin('goal', DG_ID, _woRank(), getDeviceLocalDate()) : payWin('daily', 'walk_on_' + road, _woRank(), getDeviceLocalDate())) || 0; } catch (e) { _logSwallow('walkOn:pay', e); }
-    _hx.kept[id] = { pay: xp, souls: 0, gain: _hxGain(xp, (_winPaid && _winPaid.style) || getTraining()), ord: Object.keys(_hx.kept).length };
+    const _hw = _winHeld(dg ? DG_ID : 'walk_on_' + road);   // W1676
+    _hx.kept[id] = { pay: xp, souls: 0, held: _hw, gain: _hw ? null : _hxGain(xp, (_winPaid && _winPaid.style) || getTraining()), ord: Object.keys(_hx.kept).length };
     _hxDrop(id, xp, 0);
     setTimeout(function () {
       if (_hx.loop) return;   // a strike began meanwhile: it lets go when it is done
@@ -50500,7 +50554,7 @@
   function _hlMoreLong(locked) {
     const nx = _hxNextRank(locked); if (!nx) return '';
     const n = _hxRankToGo(nx);
-    return '<div class="hl-more"><span class="hl-lock">' + HX_LOCK + 'More longer hunts open at <b>' + esc(nx) + ' rank</b>' + (n > 0 ? ' · ' + _hxN(n) + ' XP to go' : '') + '</span></div>';
+    return '<div class="hl-more"><span class="hl-lock">' + HX_LOCK + 'More longer hunts open at <b>' + esc(nx) + ' rank</b>' + (n > 0 && !_atCap() ? ' · ' + _hxN(n) + ' XP to go' : '') + '</span></div>';
   }
   function _hlLongRow(l, ready) {
     const k = _hx.kept[l.id], busy = _hx.queue.indexOf(l.id) !== -1, open = !!(_hx.open && _hx.open.k === 'long' && _hx.open.id === l.id);
@@ -50707,7 +50761,7 @@
       kills++; _hx.dirty = true;
       const pay = Math.max(Number(evt && evt.xp) || 0, _winXpFor(id));
       const souls = evt && Number(evt.souls) >= 0 ? Number(evt.souls) : killRewardSouls((BOSSES[id] || {}).rank);
-      _hx.kept[id] = { pay: pay, souls: souls, gain: _hxGain(pay, (_winPaid && _winPaid.id === id && _winPaid.style) || getTraining()), ord: ord++ };
+      _hx.kept[id] = { pay: pay, souls: souls, held: _winHeld(id), gain: _winHeld(id) ? null : _hxGain(pay, (_winPaid && _winPaid.id === id && _winPaid.style) || getTraining()), ord: ord++ };
       const wait = rm ? 0 : Math.max(0, last + 280 - performance.now());
       if (wait) await new Promise(function (r) { setTimeout(r, wait); });
       _hxDrop(id, pay, souls);
@@ -52360,6 +52414,7 @@
         next.textContent = (rank.next - totalPoints) + ' to ' + RANKS[RANKS.indexOf(rank) + 1].id;
       }
       next.className = 'rank-next';
+      if (_atCap()) { next.textContent = 'Free ends at D I'; bar.style.width = '100%'; }   // W1676
     }
     // v2.1.0 — refresh the redesigned header's dependent cards.
     try { updateHeaderMetrics(); } catch (_) {}
@@ -55615,11 +55670,21 @@
       }
     }
 
+    const capped = _atCap();   // W1676
+    if (capped) {
+      tonextEl.textContent = 'Free ends at D I';
+      if (divNextEl) { const held = Math.floor(_xpBank().xp); divNextEl.textContent = held.toLocaleString() + ' XP saved'; divNextEl.classList.toggle('hidden', !(held > 0)); }
+    }
+
     const avgEl = document.getElementById('rp-avg');
     avgEl.innerHTML = '<div><b>' + sevenDayXP.toLocaleString() + ' XP</b><span>Last 7 days</span></div><div><b>~' + dailyAvg.toLocaleString() + ' XP</b><span>A day</span></div>';
 
     const etaEl = document.getElementById('rp-eta');
-    if (!isMax && dailyAvg > 0) {
+    if (capped) {
+      etaEl.innerHTML = _founderIapReady() ? '<button type="button" class="founder-cta rp-join">Climb on</button>' : '';
+      const jb = etaEl.querySelector('.rp-join');
+      if (jb) jb.onclick = function () { closeRankPopup(); openFounder(); };
+    } else if (!isMax && dailyAvg > 0) {
       const daysLeft = Math.ceil(toNext / dailyAvg);
       etaEl.textContent = 'At this pace: ' + (daysLeft === 1 ? 'rank up tomorrow!' : daysLeft + ' days to next rank');
     } else if (isMax) {
@@ -60309,7 +60374,7 @@
     ['onboarding', 'dom', function () { return _stageVis('cin-onboarding'); }],
     // Surfaces the hunter opened. Nothing automatic lands on top of them either.
     ['sheet',    'dom',  function () {
-      return ['fa-manual-overlay', 'mv-overlay', 'system-full-overlay', 'arena-overlay', 'boss-fs-overlay'].some(_stageVis)
+      return ['fa-manual-overlay', 'mv-overlay', 'system-full-overlay', 'arena-overlay', 'boss-fs-overlay', 'founder-overlay'].some(_stageVis)
         || _stageOn('#hunt-list-overlay') || _stageOn('.jump-sh--on')   // W1021 — the jump start-day sheet
         || _stageOn('.rh-sheet--on')   // W1034 — the ready hunt
         || _stageOn('#goal-sheet');   // W1603 — the goal picker
@@ -69726,7 +69791,7 @@
     { id: 'bg-allmega',   name: 'The Full Vault',     need: 'Own all 3 Mega-Rares' },
     { id: 'bg-collog',    name: 'The Complete Log',   need: 'Complete the Collection Log' },
     { id: 'bg-streak30',  name: 'Thirty Days Sworn',  need: '30-Day Walk or Sleep Streak' },
-    { id: 'bg-founder',   name: "Founder's Dawn",     need: 'Founder — only 20 exist' },
+    { id: 'bg-founder',   name: "Founder's Dawn",     need: 'Founder — only 50 exist' },
     // W1435 — The Gatewarden's card background: Co-op Gate 1, 1 in 50 a kill (W1439), once (the server rolls it).
     { id: 'bg-gatewarden', name: "The Warden's Galaxy", need: 'A drop from The Gatewarden' },
     { id: 'bg-yuletide',   name: 'Silent Night',        need: 'A Holiday Gate drop' },   // Christmas 2026 (the server rolls it)   // W1436 — a galaxy that sparkles (an animated webp)
@@ -71735,7 +71800,7 @@
     const el = document.createElement('div'); el.id = 'sk8-rules'; el.className = 'sk8-rules';
     const list = ['Walk 8,000 steps every day, starting January 1, 2027.', 'Reach 8,000 and open Awakened before midnight, or the day is lost.', 'Miss one day and the streak ends. No exceptions.',
       'Ended streaks of 7 days or more stay on the board, crossed out.', 'Start again any time. Each streak gets its own row.', 'Most days ranks first. Ties go to more steps.',
-      'Steps typed into Apple Health don\u2019t count.', '60 days in one streak earns the Boots of the Sixty-Day March.'];
+      'Steps typed into Apple Health don\u2019t count.', '60 days in one streak earns the Boots of the Sixty-Day March.', 'Anyone can earn the boots. Members can wear them.'];
     if (getDeviceLocalDate() <= SK8_GRACE) list.push('Late start? Open the app by January 10 and your days since January 1 count.');
     el.innerHTML = '<div class="sk8-rp" role="dialog" aria-modal="true" aria-label="8K Challenge rules"><button type="button" class="sk8-rx" aria-label="Close">\u2715</button><h3>8K Challenge rules</h3><ul>' +
       list.map((t, i) => i === 2 ? '<li class="sk8-end"><i class="sk8-skull"></i><span>' + esc(t) + '</span></li>' : '<li>' + esc(t) + '</li>').join('') + '</ul></div>';   // W1664 — the skull sits here, not on the board (owner)
@@ -73292,7 +73357,7 @@
     { id: 'bg-collog',    g: 'hoard', w: 1, req: 'Complete the Collection Log', cond: 'Complete the Collection Log',           k: 'num',  stat: 'log',    goal: 'logTotal', lab: 'Relics logged', pos: '50% 50%', line: 'The Collection Log, complete' },
     { id: 'bg-mega',      g: 'hoard',       req: 'Own a mega-rare',            cond: 'Own a mega-rare',                        k: 'pips', stat: 'mega',   goal: 1,    lab: 'Mega-rares',    pos: '50% 50%', line: 'A mega-rare, owned' },
     { id: 'bg-allmega',   g: 'hoard',       req: 'Own all 3 mega-rares',       cond: 'Own all 3 mega-rares',                   k: 'pips', stat: 'mega',   goal: 3,    lab: 'Mega-rares',    pos: '50% 50%', line: 'All three mega-rares' },
-    { id: 'bg-founder',   g: 'founders', w: 1, req: 'Founders only · 20 exist', cond: 'Founders only',                         k: 'founder',                                            pos: '62% 50%', line: 'One of the first twenty' },
+    { id: 'bg-founder',   g: 'founders', w: 1, req: 'Founders only · 50 exist', cond: 'Founders only',                         k: 'founder',                                            pos: '62% 50%', line: 'One of the first fifty' },
     { id: 'bg-yuletide',  g: 'holiday', hol: 1, item: 'bg', req: 'Holiday Gate drop', cond: 'A drop from the Holiday Gate',    k: 'hol',                                                pos: '50% 50%', line: 'Holiday Gate' },
   ];
   WX_BGS.forEach(function (b) {
@@ -74924,8 +74989,8 @@
   function _premiumPriceStr(tier) {
     try {
       const pid = Auth.PREMIUM_PRODUCTS[tier];
-      return _iapPrices[pid] || (tier === 'yearly' ? '$39.99' : '$4.99');
-    } catch (_) { return tier === 'yearly' ? '$39.99' : '$4.99'; }
+      return _iapPrices[pid] || (tier === 'yearly' ? '$24.99' : '$3.99');
+    } catch (_) { return tier === 'yearly' ? '$24.99' : '$3.99'; }
   }
   // W651/W655 — the "founder" sheet is now the Awakened Premium paywall (the
   // only paid tier). One clean paywall: active members see a receipt; everyone
@@ -74939,36 +75004,37 @@
     const mo = _premiumPriceStr('monthly'), yr = _premiumPriceStr('yearly');
     const ready = _founderIapReady();
     // Active member -> receipt, no pitch.
-    if (_founderOwned()) {
+    if (Auth.isPaid()) {
       body.innerHTML =
-        '<div class="founder-hero"><div class="founder-crest" aria-hidden="true"><span class="founder-crest-spark">✦</span></div>' +
+        '<div class="founder-hero"><div class="mb-crest mb-crest--in" aria-hidden="true"></div>' +
           '<div class="founder-title">Awakened Premium</div>' +
           '<div class="founder-tagline">You’re a member. Thank you.</div></div>' +
-        '<div class="founder-owned">✓ Membership active</div>' +
-        '<div class="founder-fineprint">Manage or cancel anytime in Settings → Apple ID → Subscriptions.</div>';
+        '<div class="founder-owned">' + (Auth.founderSeq() > 0 ? '✓ Member for life' : '✓ Membership active') + '</div>' +
+        (Auth.founderSeq() > 0 ? '' : '<div class="founder-fineprint">Manage or cancel anytime in Settings → Apple ID → Subscriptions.</div>');
       return;
     }
-    const soon = ready ? '' : ' founder-cta--soon';
-    const benefit = function (glyph, title, bodyTxt) {
-      return '<div class="founder-benefit"><span class="founder-benefit-glyph" aria-hidden="true">' + glyph + '</span>' +
+    const soon = ready ? '' : ' founder-cta--soon', held = Math.floor(_xpBank().xp);
+    const benefit = function (title, bodyTxt) {
+      return '<div class="founder-benefit">' +
         '<span class="founder-benefit-text"><span class="founder-benefit-title">' + esc(title) + '</span>' +
         '<span class="founder-benefit-body">' + esc(bodyTxt) + '</span></span></div>';
     };
     body.innerHTML =
       '<div class="founder-hero">' +
-        '<div class="founder-crest" aria-hidden="true"><span class="founder-crest-spark">✦</span></div>' +
+        '<div class="mb-crest" aria-hidden="true">C</div>' +
         '<div class="founder-title">Awakened Premium</div>' +
-        '<div class="founder-tagline">The full membership. Cancel anytime.</div>' +
+        '<div class="founder-tagline">' + (_atCap() ? 'You reached the end of D I.' : 'Free up to the end of D I.') + '</div>' +
       '</div>' +
       '<div class="founder-benefits">' +
-        benefit('⚔', 'Free co-op hunts', 'Summon and answer without paying the entrance fee.') +   // W955 — the 3-hunt limit is gone for EVERYONE; never sell it again
-        benefit('✦', 'Member status', 'Every future membership perk, the moment it ships.') +
+        benefit('C III and beyond', 'Your rank climbs all the way to S+.') +   // W1676
+        benefit('Stats grow again', 'Strength, Defense and Speed, up to level 20.') +
+        (held > 0 ? benefit(held.toLocaleString() + ' XP saved', 'Yours the moment you join.') : '') +
       '</div>' +
       '<div class="founder-cta-wrap">' +
         '<button type="button" class="founder-cta' + soon + '" data-premium-buy="monthly">' +
-          '<span class="founder-cta-spark" aria-hidden="true">✦</span>Monthly — ' + esc(mo) + '/month</button>' +
-        '<button type="button" class="founder-cta' + soon + '" data-premium-buy="yearly" style="margin-top:10px">' +
-          '<span class="founder-cta-spark" aria-hidden="true">✦</span>Yearly — ' + esc(yr) + '/year · SAVE 33%</button>' +
+          'Monthly — ' + esc(mo) + '/month</button>' +
+        '<button type="button" class="founder-cta' + soon + '" data-premium-buy="yearly">' +
+          'Yearly — ' + esc(yr) + (yr === '$24.99' && mo === '$3.99' ? '/year · SAVE 47%' : '/year') + '</button>' +
         '<button type="button" class="founder-restore" data-premium-restore>Restore Purchases</button>' +
       '</div>' +
       '<div class="founder-fineprint" style="margin-top:12px">Awakened Premium is ' + esc(mo) + '/month or ' + esc(yr) + '/year. ' +
@@ -75036,14 +75102,14 @@
   function _syncFounderEntry() {
     try {
       const row = document.getElementById('settings-founder-row');
-      if (row) row.style.display = (!_membershipOpen() && (_founderIapReady() || _founderOwned())) ? '' : 'none';
+      if (row) row.style.display = (_freeCapLive() && (_founderIapReady() || Auth.isPaid())) ? '' : 'none';
     } catch (_) {}
   }
   function openFounder() {
-    if (_membershipOpen()) return;   // W1122 — no memberships for now, so no paywall and no receipt
+    if (!_freeCapLive()) return;   // W1676 (W1122 — nothing is sold while the free climb has no end)
     // App Store 2.1 — never present the priced paywall unless IAP is live; a
     // member may still open it to see their receipt. Re-checked on every open.
-    if (!_founderIapReady() && !_founderOwned()) return;
+    if (!_founderIapReady() && !Auth.isPaid()) return;
     const ov = document.getElementById('founder-overlay'), sh = document.getElementById('founder-sheet');
     if (!ov || !sh) return;
     _renderFounder();
@@ -75051,7 +75117,7 @@
     try { _refreshIapPrices(); } catch (_) {}   // localize the prices (repaints on land)
     // W839 (G4) — a non-member seeing the priced offer is a paywall
     // impression; a member opening their receipt is not.
-    try { if (!_founderOwned() && typeof window.__funnelEmit === 'function') window.__funnelEmit('paywall_impression'); } catch (_) {}
+    try { if (!Auth.isPaid() && typeof window.__funnelEmit === 'function') window.__funnelEmit('paywall_impression'); } catch (_) {}
   }
   function closeFounder() {
     const ov = document.getElementById('founder-overlay'), sh = document.getElementById('founder-sheet');
@@ -92557,6 +92623,7 @@
       'hb_day_streak_seed', 'hb_day_streak_best', 'hb_day_streak_paid', 'hb_day_streak_xp',   // 4.0
       'hb_v4', 'hb_v4_letter',                  // 4.0 — the switch happened (its catch-up must never pay twice), the letter was read
       'hb_streaks',
+      'hb_xp_bank', 'hb_free_cap_seen',         // W1676 — XP held past the free climb
       'hb_points', 'hb_tier_xp_v3',             // W1575 — and that it has moved to the new tiers
       'hb_achievements',
       'hb_ach_dates',
@@ -92783,6 +92850,8 @@
         });
         // W1575 — a backup from before the new tiers brings back XP that has not moved yet: the next boot moves it.
         if (Object.prototype.hasOwnProperty.call(snapshot.keys, 'hb_points') && !Object.prototype.hasOwnProperty.call(snapshot.keys, 'hb_tier_xp_v3')) { try { localStorage.removeItem('hb_tier_xp_v3'); } catch (_) {} }
+        // W1676 — XP held on this phone belongs to the progress the backup replaces
+        if (Object.prototype.hasOwnProperty.call(snapshot.keys, 'hb_points') && !Object.prototype.hasOwnProperty.call(snapshot.keys, 'hb_xp_bank')) { try { localStorage.removeItem('hb_xp_bank'); } catch (_) {} }
         // 4.0 — a backup made before the switch has none of these: what this phone wrote (a new hunter's onboarding) must not
         // stand in for them, or the switch never runs for the hunter who came back.
         if (!Object.prototype.hasOwnProperty.call(snapshot.keys, 'hb_v4')) ['hb_v4', 'hb_v4_letter', 'hb_win_days', 'hb_win_ledger', 'hb_training', 'hb_train_carry', 'hb_day_streak_seed', 'hb_day_streak_best', 'hb_day_streak_paid', 'hb_day_streak_xp'].forEach(k => { try { localStorage.removeItem(k); } catch (_) {} });
@@ -93552,6 +93621,7 @@
     try { tryGrantDailyLoginBonus(); } catch (_) {}
     try { refreshSoulsDisplay(); } catch (_) {}
     try { _v4Switch(); setTimeout(function () { try { _v4LetterShow(false); } catch (_) {} }, 1200); } catch (e) { _logSwallow('v4:switch', e); }
+    try { _xpBankPay(); } catch (_) {}   // W1676
     try { _dayXpBaseline(); } catch (_) {}   // 4.0 — the streak's XP marks count from here   // 4.0 — after the souls are loaded (a streak reward can pay)
     try { checkMissedNightForInsomniac(); } catch (_) {}
     try { checkMissedDayForSteelWolf(); } catch (_) {}

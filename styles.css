@@ -43403,3 +43403,20 @@ html.v4 .pokedex-cell .market-trade--buy.is-disabled .market-trade-amt{color:#9a
 html.v4 .pokedex-cell .market-trade--buy.is-disabled .mk-soul{opacity:.55}
 @media (max-width:400px){html.v4 .pokedex-cell .market-trade--buy .market-trade-amt{font-size:15px;gap:4px}html.v4 .pokedex-cell .market-trade--buy .mk-soul{height:17px}}
 html.v4 .fa-joined{margin-left:8px;font:500 14px/20px var(--fg-s);color:var(--fg-quiet);white-space:nowrap}
+
+/* W1676 — the free climb ends at D I: the way on, in the rank sheet */
+.rp-eta .rp-join{width:100%;font:600 17px/22px var(--fg-s);letter-spacing:0}
+html.v4 #founder-sheet{border:0;border-top:2px solid #8d7a55;border-radius:0;background:linear-gradient(#141c25,#0b1115 40%)}
+html.v4 #founder-sheet .pc-eyebrow{font:700 16px/20px var(--fg-c);letter-spacing:.01em;text-transform:none;color:var(--fg-gold)}
+html.v4 #founder-sheet .vn-close-btn{display:grid;place-items:center;width:44px;height:44px;box-sizing:border-box;padding:0;border:solid transparent;border-width:8px;border-radius:0;border-image:url(assets/forge/plate.webp) 28 32 fill/9px 10px stretch;background:none;color:#d9c08a}
+html.v4 .mb-crest{display:grid;place-items:center;width:92px;height:92px;margin:0 auto 6px;background:url(assets/forge/crest-c.webp) center/contain no-repeat;font:700 34px/1 var(--fg-c);color:#f4ecd8;text-shadow:0 2px 3px #000}html.v4 .mb-crest--in{background-image:url(assets/forge/crest-sp.webp)}
+html.v4 .founder-hero{padding:0 0 12px}
+html.v4 .founder-title{font:700 26px/33px var(--fg-c);letter-spacing:.01em;color:var(--fg-gold)}
+html.v4 .founder-tagline{margin-top:2px;font:500 18px/24px var(--fg-s);color:#f1ebdd}
+html.v4 .founder-benefits{gap:10px;margin:0 0 16px;padding:4px 4px;border:solid transparent;border-width:12px;border-image:url(assets/forge/big.webp) 48 52 fill/14px 15px stretch}
+html.v4 .founder-benefit-title{font:700 18px/23px var(--fg-c);color:#f3c765}
+html.v4 .founder-benefit-body{font:500 16px/21px var(--fg-s);color:#d9d1bf}
+html.v4 #founder-sheet .founder-cta,html.v4 .rp-eta .rp-join{min-height:54px;padding:4px 8px;border:1px solid #ffe9a6;border-radius:6px;background:linear-gradient(#efc65f,#b98327);box-shadow:inset 0 0 0 1px #7a5213,0 3px 8px #0009;font:700 18px/1.2 var(--fg-s);letter-spacing:0;color:#231603}
+html.v4 #founder-sheet .founder-owned{border:solid transparent;border-width:9px 11px;border-radius:0;border-image:url(assets/forge/plate.webp) 28 32 fill/9px 11px stretch;background:none;font:600 18px/22px var(--fg-s);color:#f3c765}
+html.v4 #founder-sheet .founder-restore{min-height:44px;font:600 16px/20px var(--fg-s);color:#d9c08a}
+html.v4 #founder-sheet .founder-fineprint{font:500 13px/18px var(--fg-s);letter-spacing:0;color:#a89f8c}

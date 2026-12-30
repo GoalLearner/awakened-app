@@ -255,7 +255,7 @@
     // behind the 2.1(b) "already purchased on a new account" rejection).
     _memberCache = null;   // W651 — membership is per-account
     _founderSeqCache = null;   // W656 — Founder marker # is per-account too
-    try { localStorage.removeItem('hb_member_owned'); } catch (_) {}
+    try { localStorage.removeItem('hb_member_owned'); localStorage.removeItem('hb_paid_member'); _paidCache = null; } catch (_) {}   // W1676
     try { localStorage.removeItem('hb_founder_seq'); } catch (_) {}   // W656 — per-account Founder marker #
     try { localStorage.removeItem('hb_founder_owned'); } catch (_) {}   // W655 — legacy key cleanup
     try { localStorage.removeItem('hb_skins_owned_cache'); } catch (_) {}
@@ -2241,9 +2241,10 @@
   // RevenueCat-webhook-maintained paid-through horizon; the client caches the
   // member flag for offline gating.
   const PREMIUM_PRODUCTS = {
-    monthly: 'com.goallearner.awakened.premium.monthly',   // $4.99/mo
-    yearly:  'com.goallearner.awakened.premium.yearly',    // $39.99/yr
+    monthly: 'com.goallearner.awakened.membership.monthly',   // W1676 — $3.99/mo (the 4.99 / 39.99 products came off sale 12/19)
+    yearly:  'com.goallearner.awakened.membership.yearly',    // $24.99/yr
   };
+  let _paidCache = null;   // W1676 — '1' / '0', null = not asked yet
   let _memberCache = null; // tri-state: null = not yet resolved this session
   let _founderSeqCache = null; // W656 — own free Founder marker # (0 = none), cached for the hunter card
   function _updateMemberCache(data) {
@@ -2256,6 +2257,24 @@
     const fs = (data && data.founder_seq != null) ? (data.founder_seq | 0) : 0;
     _founderSeqCache = fs > 0 ? fs : 0;
     try { localStorage.setItem('hb_founder_seq', String(_founderSeqCache)); } catch (_) {}
+    // W1676 — who climbs past D I: a paying member, an early account given Premium for life, or a Founder. Not `member`,
+    // which stays true for everyone while MEMBERSHIP_OPEN is on.
+    _paidCache = (!!(data && data.premium) || _founderSeqCache > 0) ? '1' : '0';
+    try { localStorage.setItem('hb_paid_member', _paidCache); } catch (_) {}
+    try { window.dispatchEvent(new Event('aw-membership')); } catch (_) {}
+  }
+  // W1676 — the free climb ends at D I (lib/economy.js FREE_XP_CAP). false = nobody is capped and nothing is sold.
+  const FREE_CAP_ON = true;
+  function isPaid() {
+    try {
+      if (founderSeq() > 0) return true;
+      if (_paidCache === null) _paidCache = localStorage.getItem('hb_paid_member');
+      return _paidCache === '1';
+    } catch (_) { return false; }
+  }
+  // The server has answered for this account (a guest has no account to ask about: free).
+  function paidKnown() {
+    try { return isPaid() || _paidCache !== null || !!_stubGate(readUser()); } catch (_) { return false; }
   }
   // The ONE flag every membership perk gates on (co-op fees/cap, Ascent lives, the
   // members raid). W698 — a FOUNDER mark is an EARNED lifetime membership, so (like
@@ -2316,13 +2335,13 @@
     }
     try {
       await reconcileEntitlements();
-      if (!isMember()) { await new Promise((res) => setTimeout(res, 1500)); await reconcileEntitlements(); }
+      if (!isPaid()) { await new Promise((res) => setTimeout(res, 1500)); await reconcileEntitlements(); }
     } catch (_) {}
     // W652 — HONEST result: ok = the flow completed, member = the entitlement
     // actually landed. The already-subscribed fallthrough can complete without
     // membership materializing (restore found nothing / reconcile offline) —
     // the caller must not celebrate on ok alone.
-    return { ok: true, member: isMember() };
+    return { ok: true, member: isPaid() };
   }
   // Localized subscription prices for the membership sheet. Separate from
   // getProductPrices because subscriptions must NOT pass NON_SUBSCRIPTION.
@@ -2622,6 +2641,7 @@
     getPremiumPrices,
     isMember,
     MEMBERSHIP_OPEN,
+    FREE_CAP_ON, isPaid, paidKnown,   // W1676
     founderSeq,   // W698 — own earned Founder # (0 = none); the earned-Founder claim reads this
     PREMIUM_PRODUCTS,
     // Cloud Sync v1 (v3 Phase 1w)

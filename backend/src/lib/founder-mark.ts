@@ -1,6 +1,9 @@
 /**
  * founder-mark.ts — the earned "Founder" tier.
  *
+ * W1676 (owner 2026-12-28): 50 spots now, for 50 boss kills and 7 active days (owner 2026-12-29: "50 bosses + 7 active days"). The notes below
+ * are how it began.
+ *
  * W656 shipped this as a free prestige marker (capped 100, granted to early users).
  * W698 (owner) repurposed it: the Founder requirement is now simply 50 boss kills,
  * the FIRST 20 hunters to reach it are granted a Founder mark, and — the new part —
@@ -20,8 +23,8 @@
  */
 import type { Env } from '../env';
 
-// W698 — the promo is capped at 20 lifetime Founders (was 100 for the W656 prestige badge).
-export const FOUNDER_MARK_CAP = 20;
+// W1676 — 50 lifetime Founders (owner 2026-12-28: "Let's make it 50 founders -- get a free lifetime membership"; was 20).
+export const FOUNDER_MARK_CAP = 50;
 // W698 — the Founder requirement: 50 boss kills (solo + co-op), read from the
 // client-reported public-profile total.
 export const FOUNDER_KILL_THRESHOLD = 50;
@@ -36,7 +39,7 @@ export const FOUNDER_KILL_THRESHOLD = 50;
 // kills legitimately span well over a week, so a genuine grinder always clears this bar;
 // an instant forge (new account, one request) does not. Tunable.
 export const FOUNDER_MIN_ACCOUNT_AGE_DAYS = 7;
-export const FOUNDER_MIN_ACTIVE_DAYS = 5;
+export const FOUNDER_MIN_ACTIVE_DAYS = 7;   // was 5 (owner 2026-12-29)
 
 /** W698 — eligible = the caller's reported cumulative boss-kill total is >= 50.
  *  Sims/unknowns have no public_profile_summary row → total treated as 0 → ineligible.

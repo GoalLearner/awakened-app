@@ -10,7 +10,7 @@
  * (premium_subscriptions.expires_at_ms > now): a lapsed subscription revokes itself.
  *
  * W698 — `member` = premium OR Founder. The Founder mark (founder-mark.ts) is now an
- * EARNED lifetime membership (the first 20 hunters to reach 50 boss kills), so it is
+ * EARNED lifetime membership (the first 50 hunters to reach 50 boss kills over 7 active days), so it is
  * the non-subscription membership source W655 anticipated. member is the one flag
  * every perk (co-op fees/cap, Ascent lives, the members raid) gates on.
  * W1122 — while MEMBERSHIP_OPEN is true, every hunter reads as a member.

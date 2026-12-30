@@ -529,3 +529,23 @@
 ~Everyone|全員
 ~Show older|もっと前を見る
 ~Buy for {0} souls|{0}ソウルで購入
+~Free ends at D I|無料はD Iまで
+~Free up to the end of D I.|D Iの終わりまで無料。
+~You reached the end of D I.|D Iの終わりに到達しました。
+~✦ C III AND BEYOND|✦ C IIIのその先へ
+~C III and beyond|C IIIのその先へ
+~Your rank climbs all the way to S+.|ランクはS+まで上がります。
+~Stats grow again|ステータスが再び成長
+~Strength, Defense and Speed, up to level 20.|力・防御・速さをレベル20まで。
+~{0} XP saved|{0} XPを保管中
+~XP saved|保管XP
+~Yours the moment you join.|メンバーになった瞬間に受け取れます。
+~Yearly — {0}/year · SAVE 47%|年額 — {0}／年 · 47%お得
+~Yearly — {0}/year|年額 — {0}／年
+~✓ Member for life|✓ 永久メンバー
+~Fifty bosses and seven active days. You are a member for life.|ボス50体、活動7日。あなたは永久メンバーです。
+~Awakened Premium is {0}/month or {1}/year. Payment is charged to your Apple ID. It renews automatically unless cancelled at least 24 hours before the end of the current period; manage or cancel anytime in Settings → Apple ID → Subscriptions.|Awakened Premiumは月額{0}または年額{1}です。料金はApple IDに請求されます。現在の期間が終わる24時間前までに解約しない限り、自動的に更新されます。設定 → Apple ID → サブスクリプションでいつでも管理・解約できます。
+~Founder — only 50 exist|創設者 — 50人限定
+~Founders only · 50 exist|創設者限定 ・ 50人のみ
+~One of the first fifty|最初の50人のひとり
+~Anyone can earn the boots. Members can wear them.|ブーツは誰でも獲得できる。装備できるのはメンバー。

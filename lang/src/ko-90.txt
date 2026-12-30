@@ -434,3 +434,23 @@
 ~Everyone|모두
 ~Show older|이전 활동 보기
 ~Buy for {0} souls|영혼 {0}개로 구매
+~Free ends at D I|무료는 D I까지
+~Free up to the end of D I.|D I 끝까지 무료입니다.
+~You reached the end of D I.|D I의 끝에 도달했습니다.
+~✦ C III AND BEYOND|✦ C III 그 너머
+~C III and beyond|C III 그 너머
+~Your rank climbs all the way to S+.|랭크가 S+까지 올라갑니다.
+~Stats grow again|능력치가 다시 성장
+~Strength, Defense and Speed, up to level 20.|힘, 방어, 속도를 레벨 20까지.
+~{0} XP saved|{0} XP 보관 중
+~XP saved|보관된 XP
+~Yours the moment you join.|가입하는 즉시 받습니다.
+~Yearly — {0}/year · SAVE 47%|연간 — 연 {0} · 47% 절약
+~Yearly — {0}/year|연간 — 연 {0}
+~✓ Member for life|✓ 평생 멤버
+~Fifty bosses and seven active days. You are a member for life.|보스 50마리, 활동 7일. 이제 평생 멤버입니다.
+~Awakened Premium is {0}/month or {1}/year. Payment is charged to your Apple ID. It renews automatically unless cancelled at least 24 hours before the end of the current period; manage or cancel anytime in Settings → Apple ID → Subscriptions.|Awakened Premium은 월 {0} 또는 연 {1}입니다. 요금은 Apple ID로 청구됩니다. 현재 기간이 끝나기 24시간 전까지 취소하지 않으면 자동으로 갱신됩니다. 설정 → Apple ID → 구독에서 언제든지 관리하거나 취소할 수 있습니다.
+~Founder — only 50 exist|창립자 — 단 50명
+~Founders only · 50 exist|창립자 전용 · 50명뿐
+~One of the first fifty|첫 쉰 명 중 하나
+~Anyone can earn the boots. Members can wear them.|장화는 누구나 얻을 수 있습니다. 착용은 멤버만 할 수 있습니다.

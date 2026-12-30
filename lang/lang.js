@@ -207,7 +207,7 @@
       var d1 = tr(m[1] + ' ' + m[2], depth + 1);
       if (d1 !== m[1] + ' ' + m[2]) return m[4] ? d1 + m[3] + tr(m[4], depth + 1) : R.span(at(MON, m[1]), m[2], m[5], m[3]);
     }
-    m = /^(Sun|Mon|Tue|Wed|Thu|Fri|Sat)[a-z]*,? (?:· )?(.+)$/i.exec(s);   // "Sat · Dec 26" too: a dot is not how the others part a day from its date
+    m = /^(Sun|Mon(?!thly)|Tue|Wed|Thu|Fri|Sat)[a-z]*,? (?:· )?(.+)$/i.exec(s);   // "Sat · Dec 26" too: a dot is not how the others part a day from its date
     if (m && depth < 3) { var dd = tr(m[2], depth + 1); if (dd !== m[2]) return like(s, R.day(at(DOW, m[1]), dd)); }
     m = R.nocase && depth === 0 && !/ in Co-op Gate /.test(s) && /^((?:Dropped|Drops) from )(.+, .+) and (.+)$/.exec(s);
     if (m) return tr(m[1] + 'X', 1).replace('X', m[2].replace(/, the (?=[A-Z])/g, '\u0001 the ').split(', ').map(function (x) { return tr(x.replace('\u0001', ','), 1); }).join(R.comma) + (R.and || R.comma) + tr(m[3], 1));

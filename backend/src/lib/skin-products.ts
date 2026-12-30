@@ -60,7 +60,9 @@ export function skinForProduct(productId: string): string | null {
 // created a permanent liability). AUTO-RENEWABLE — they expire, so they ride the
 // premium_subscriptions table (expiry-derived), NEVER skin_entitlements.
 export const PREMIUM_PRODUCT_IDS: ReadonlySet<string> = new Set([
-  'com.goallearner.awakened.premium.monthly',   // $4.99/mo
+  'com.goallearner.awakened.membership.monthly',   // W1676 — $3.99/mo
+  'com.goallearner.awakened.membership.yearly',    // $24.99/yr
+  'com.goallearner.awakened.premium.monthly',   // $4.99/mo (off sale 12/19/2026)
   'com.goallearner.awakened.premium.yearly',    // $39.99/yr
 ]);
 export function isPremiumProduct(productId: string): boolean {

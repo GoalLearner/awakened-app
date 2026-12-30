@@ -408,3 +408,23 @@
 ~Everyone|Todos
 ~Show older|Ver mais antigas
 ~Buy for {0} souls|Comprar por {0} almas
+~Free ends at D I|Grátis até D I
+~Free up to the end of D I.|Grátis até o fim de D I.
+~You reached the end of D I.|Você chegou ao fim de D I.
+~✦ C III AND BEYOND|✦ C III E ALÉM
+~C III and beyond|C III e além
+~Your rank climbs all the way to S+.|Seu rank sobe até S+.
+~Stats grow again|Seus atributos voltam a crescer
+~Strength, Defense and Speed, up to level 20.|Força, Defesa e Velocidade, até o nível 20.
+~{0} XP saved|{0} XP guardados
+~XP saved|XP guardados
+~Yours the moment you join.|Seus assim que você assinar.
+~Yearly — {0}/year · SAVE 47%|Anual — {0}/ano · ECONOMIZE 47%
+~Yearly — {0}/year|Anual — {0}/ano
+~✓ Member for life|✓ Membro vitalício
+~Fifty bosses and seven active days. You are a member for life.|Cinquenta chefes e sete dias ativos. Você é membro vitalício.
+~Awakened Premium is {0}/month or {1}/year. Payment is charged to your Apple ID. It renews automatically unless cancelled at least 24 hours before the end of the current period; manage or cancel anytime in Settings → Apple ID → Subscriptions.|O Awakened Premium custa {0}/mês ou {1}/ano. O pagamento é cobrado no seu Apple ID. A renovação é automática, a menos que você cancele pelo menos 24 horas antes do fim do período atual; gerencie ou cancele quando quiser em Ajustes → Apple ID → Assinaturas.
+~Founder — only 50 exist|Fundador — só existem 50
+~Founders only · 50 exist|Só para Fundadores · existem 50
+~One of the first fifty|Um dos cinquenta primeiros
+~Anyone can earn the boots. Members can wear them.|Qualquer um pode ganhar as botas. Membros podem usá-las.

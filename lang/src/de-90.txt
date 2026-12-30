@@ -559,3 +559,23 @@
 ~Everyone|Alle
 ~Show older|Ältere zeigen
 ~Buy for {0} souls|Für {0} Seelen kaufen
+~Free ends at D I|Kostenlos bis D I
+~Free up to the end of D I.|Kostenlos bis zum Ende von D I.
+~You reached the end of D I.|Du hast das Ende von D I erreicht.
+~✦ C III AND BEYOND|✦ C III UND WEITER
+~C III and beyond|C III und weiter
+~Your rank climbs all the way to S+.|Dein Rang steigt bis hinauf zu S+.
+~Stats grow again|Deine Werte wachsen wieder
+~Strength, Defense and Speed, up to level 20.|Stärke, Abwehr und Tempo, bis Stufe 20.
+~{0} XP saved|{0} XP aufgehoben
+~XP saved|XP aufgehoben
+~Yours the moment you join.|Sie gehören dir, sobald du Mitglied wirst.
+~Yearly — {0}/year · SAVE 47%|Jährlich – {0}/Jahr · SPARE 47 %
+~Yearly — {0}/year|Jährlich – {0}/Jahr
+~✓ Member for life|✓ Mitglied auf Lebenszeit
+~Fifty bosses and seven active days. You are a member for life.|Fünfzig Bosse und sieben aktive Tage. Du bist Mitglied auf Lebenszeit.
+~Awakened Premium is {0}/month or {1}/year. Payment is charged to your Apple ID. It renews automatically unless cancelled at least 24 hours before the end of the current period; manage or cancel anytime in Settings → Apple ID → Subscriptions.|Awakened Premium kostet {0}/Monat oder {1}/Jahr. Die Zahlung wird deiner Apple-ID belastet. Das Abo verlängert sich automatisch, wenn es nicht mindestens 24 Stunden vor Ende des laufenden Zeitraums gekündigt wird; verwalte oder kündige es jederzeit unter Einstellungen → Apple-ID → Abonnements.
+~Founder — only 50 exist|Gründer – es gibt nur 50
+~Founders only · 50 exist|Nur für Gründer · es gibt 50
+~One of the first fifty|Einer der ersten fünfzig
+~Anyone can earn the boots. Members can wear them.|Jeder kann die Stiefel verdienen. Mitglieder können sie tragen.
