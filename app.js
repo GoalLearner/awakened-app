@@ -13942,7 +13942,7 @@
   const _FA_DAY = 86400000, _FA_ALL_FRESH_MS = 60000;
   let _faAll = { joined: {}, evs: null, from: 0, more: false, at: 0, busy: false, err: '' };
   function _faOwner() {
-    let me = ''; try { me = _faSelfAliasLower(); } catch (_) {}
+    let me = ''; try { me = _faSelfAliasLower().toLowerCase(); } catch (_) {}   // W1694 — the display rule writes the owner's own name with a capital
     return !!((_boardMe && _boardMe.role === 'owner') || (me && _crownRosterMap()[me] === 'owner'));
   }
   function _faMidnight(back) { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate() - back).getTime(); }
@@ -44975,6 +44975,17 @@
   // entitlements to pick up the fresh seq + membership, and celebrate it once.
   // One attempt per session: if the promo is full (no grant) we don't re-fetch on
   // every subsequent heartbeat.
+  const _GIFT_SEQ = 1001;   // W1694 — Founder numbers from here up are the owner's gifts: no number is shown for them
+  // A friend the owner made a Founder hears of it once, the next time the app asks the server what it owns.
+  function _founderGiftHello() {
+    try {
+      if (!(window.Auth && Auth.founderSeq && Auth.founderSeq() >= _GIFT_SEQ)) return;
+      if (localStorage.getItem('hb_founder_celebrated') === '1') return;
+      if (localStorage.getItem('hb_onboarding_seen_v2') !== '1') return;   // a brand-new friend finishes the first screens first
+      localStorage.setItem('hb_founder_celebrated', '1');
+      _celebrateFounder(Auth.founderSeq());
+    } catch (e) { _logSwallow('founder:gift', e); }
+  }
   let _founderClaimChecked = false;
   async function _maybeClaimFounder(bossesSlain) {
     try {
@@ -45002,12 +45013,12 @@
       if (typeof showNoticeCard === 'function') {
         showNoticeCard({
           icon: '✦',
-          title: 'You are Founder #' + seq,
-          body: 'Fifty bosses and seven active days. You are a member for life.',
+          title: seq >= _GIFT_SEQ ? 'You are a Founder' : 'You are Founder #' + seq,
+          body: seq >= _GIFT_SEQ ? 'You are a member for life.' : 'Fifty bosses and seven active days. You are a member for life.',
           tone: 'success',
         });
       } else if (typeof showHabitToast === 'function') {
-        showHabitToast('✦ You are Founder #' + seq);
+        showHabitToast(seq >= _GIFT_SEQ ? 'You are a Founder' : '✦ You are Founder #' + seq);
       }
     } catch (_) {}
     // Repaint member-gated surfaces so the newly-unlocked perks light up now
@@ -52767,6 +52778,7 @@
         _equipUnwornPurchase(r.skins);   // W1032 — a bought skin never worn goes on now
         try { _renderWardrobe(); } catch (_) {}
         try { _earnTick(false); } catch (_) {}   // W1098 — anything earned since the last look
+        _founderGiftHello();   // W1694
       } else if (r && !r.ok) {
         // W821 (C2 finding "silent catch") — a failed fetch is no longer
         // invisible: log it (surfaced under hb_debug) so ownership staleness
@@ -69872,7 +69884,7 @@
     { id: 'bg-allmega',   name: 'The Full Vault',     need: 'Own all 3 Mega-Rares' },
     { id: 'bg-collog',    name: 'The Complete Log',   need: 'Complete the Collection Log' },
     { id: 'bg-streak30',  name: 'Thirty Days Sworn',  need: '30-Day Walk or Sleep Streak' },
-    { id: 'bg-founder',   name: "Founder's Dawn",     need: 'Founder — only 50 exist' },
+    { id: 'bg-founder',   name: "Founder's Dawn",     need: 'Founders only' },
     // W1435 — The Gatewarden's card background: Co-op Gate 1, 1 in 50 a kill (W1439), once (the server rolls it).
     { id: 'bg-gatewarden', name: "The Warden's Galaxy", need: 'A drop from The Gatewarden' },
     { id: 'bg-yuletide',   name: 'Silent Night',        need: 'A Holiday Gate drop' },   // Christmas 2026 (the server rolls it)   // W1436 — a galaxy that sparkles (an animated webp)
@@ -70103,7 +70115,7 @@
       ? '<span class="lb-crest-star" aria-hidden="true">✦</span>' : '';
     // W707 — Founder mark is now the ✦ STAR coin (owner preferred the star over the 'F').
     const fMark = (o.founderSeq | 0) > 0
-      ? '<span class="lb-crest-founder" title="Founder #' + (o.founderSeq | 0) + '">✦</span>' : '';
+      ? '<span class="lb-crest-founder" title="Founder' + ((o.founderSeq | 0) < _GIFT_SEQ ? ' #' + (o.founderSeq | 0) : '') + '">✦</span>' : '';
     // W707 — CIRCLE bust crest (reverted the W705 rotated diamond, which framed the
     // torso — the full-body avatar art has the head in the top ~15%, so the diamond
     // center-crop never showed a face). The portrait is a background layer zoomed to
@@ -70342,7 +70354,7 @@
       // the board carries founderSeq from public_profile_summary). ✦ + the number.
       const _fSeq = (row.founderSeq | 0);
       const _founderChip = _fSeq > 0
-        ? '<span class="lb-rank-founder" title="Founder #' + _fSeq + '" aria-label="Founder number ' + _fSeq + '">✦</span>' : '';
+        ? '<span class="lb-rank-founder" title="Founder' + (_fSeq < _GIFT_SEQ ? ' #' + _fSeq : '') + '" aria-label="Founder' + (_fSeq < _GIFT_SEQ ? ' number ' + _fSeq : '') + '">✦</span>' : '';
       const _nameDisp = esc(displayAliases[i] || '—');
       // W706 — handoff-21 anatomy: rank-mapped ring color (me=gold, medals
       // silver/bronze), prestige ✦ + Founder mark ride ON the crest, and a
@@ -73112,7 +73124,7 @@
         '<div class="pcc-floor"><div class="pcc-fl"><span class="pcc-lbl">Best floor</span><span class="pcc-fv"><b>' + floor + '</b> / ' + ascentFloorTop(floor) + '</span></div>' +
         '<div class="pcc-bar"><i style="width:' + Math.round(Math.min(1, floor / ascentFloorTop(floor)) * 100) + '%"></i></div></div>' +   // W1344
       '</div>' +
-      '<div class="pcc-actions">' + act + '</div>';
+      '<div class="pcc-actions">' + act + _pcGiftRowHtml(data, isOwn) + '</div>';
     _pcAuraPlay(wAura);
   }
   // W1362 — THE QUOTE (owner 2026-11-30: "An ability to add a quote to your player card", then "Instead of putting your own
@@ -73227,6 +73239,42 @@
     if (st === 'sent') return '<button type="button" class="pcc-friend pcc-friend--done" data-pcfriend="sent" disabled>' + _PCC_OK + '<span class="pcc-frt">Request sent</span></button>';
     return '<button type="button" class="pcc-friend" data-pcfriend="' + st + '" data-pcfriend-alias="' + esc(data.alias) + '">' +
       _PCC_ADD + '<span class="pcc-frt">' + (st === 'asked' ? 'Accept friend request' : 'Add friend') + '</span></button>';
+  }
+  // W1694 (owner 2026-12-29: friends he knows get "access to founders for life") — on another hunter's card, for the owner's
+  // account only: one row that makes them a Founder, or takes a gift back. A Founder who earned it has no row. Two taps, so a
+  // slip gives nothing. The server checks the owner again. English on purpose: nobody else ever sees it.
+  let _pcGiftData = null, _pcGiftTimer = 0;
+  function _pcGiftRowHtml(data, isOwn) {
+    _pcGiftData = null;
+    if (isOwn || !data || data._sim || !data.alias || !_faOwner()) return '';
+    const seq = data.founderSeq | 0;
+    if (seq > 0 && seq < _GIFT_SEQ) return '';
+    _pcGiftData = data;
+    return '<button type="button" class="pcc-friend pcc-gift" data-pcgift="' + (seq ? 'on' : 'off') + '" data-own>' + (seq ? _PCC_OK : '') +
+      '<span class="pcc-frt">' + (seq ? 'Founder for life' : 'Make Founder') + '</span></button>';
+  }
+  function _pcGiftFounder(btn) {
+    const data = _pcGiftData, lab = btn && btn.querySelector('.pcc-frt');
+    if (!data || !lab || btn.disabled) return;
+    const on = btn.getAttribute('data-pcgift') === 'on';
+    clearTimeout(_pcGiftTimer);
+    if (!btn.classList.contains('pcc-gift--sure')) {
+      btn.classList.add('pcc-gift--sure');
+      lab.textContent = on ? 'Tap again to take it back' : 'Tap again: member for life';
+      _pcGiftTimer = setTimeout(function () { if (btn.isConnected && !btn.disabled) _pcGiftPaint(btn, data); }, 4000);
+      return;
+    }
+    btn.disabled = true; btn.classList.add('pcc-friend--busy');
+    Promise.resolve().then(function () { return Auth.giftFounder(data.alias, on); }).then(function (res) {
+      if (!res || !res.ok) { showHabitToast((res && res.detail) || 'Could not reach server.'); return; }
+      data.founderSeq = on ? (res.removed ? 0 : data.founderSeq) : (res.founder_seq | 0);
+      try { _hapticTick('SUCCESS'); } catch (_) {}
+    }).catch(function () { showHabitToast('Could not reach server.'); }).then(function () { _pcGiftPaint(btn, data); });
+  }
+  function _pcGiftPaint(btn, data) {
+    if (!btn.isConnected) return;
+    const h = _pcGiftRowHtml(data, false);
+    if (h) btn.outerHTML = h; else btn.remove();
   }
   // The friends list came in after the card was drawn: put the row in place without drawing the card again.
   function _pcFriendRowRefresh(data) {
@@ -73439,7 +73487,7 @@
     { id: 'bg-collog',    g: 'hoard', w: 1, req: 'Complete the Collection Log', cond: 'Complete the Collection Log',           k: 'num',  stat: 'log',    goal: 'logTotal', lab: 'Relics logged', pos: '50% 50%', line: 'The Collection Log, complete' },
     { id: 'bg-mega',      g: 'hoard',       req: 'Own a mega-rare',            cond: 'Own a mega-rare',                        k: 'pips', stat: 'mega',   goal: 1,    lab: 'Mega-rares',    pos: '50% 50%', line: 'A mega-rare, owned' },
     { id: 'bg-allmega',   g: 'hoard',       req: 'Own all 3 mega-rares',       cond: 'Own all 3 mega-rares',                   k: 'pips', stat: 'mega',   goal: 3,    lab: 'Mega-rares',    pos: '50% 50%', line: 'All three mega-rares' },
-    { id: 'bg-founder',   g: 'founders', w: 1, req: 'Founders only · 50 exist', cond: 'Founders only',                         k: 'founder',                                            pos: '62% 50%', line: 'One of the first fifty' },
+    { id: 'bg-founder',   g: 'founders', w: 1, req: 'Founders only', cond: 'Founders only',                         k: 'founder',                                            pos: '62% 50%', line: 'One of the first fifty' },
     { id: 'bg-yuletide',  g: 'holiday', hol: 1, item: 'bg', req: 'Holiday Gate drop', cond: 'A drop from the Holiday Gate',    k: 'hol',                                                pos: '50% 50%', line: 'Holiday Gate' },
   ];
   WX_BGS.forEach(function (b) {
@@ -75479,6 +75527,8 @@
         }
         const addf = e.target && e.target.closest && e.target.closest('[data-pcfriend-alias]');   // W1520
         if (addf) { try { _audCue('ui_tap'); } catch (_) {} _pcSendFriend(addf); return; }
+        const gift = e.target && e.target.closest && e.target.closest('[data-pcgift]');   // W1694
+        if (gift) { try { _audCue('ui_tap'); } catch (_) {} _pcGiftFounder(gift); return; }
         const echo = e.target && e.target.closest && e.target.closest('[data-pcecho]');
         if (echo) {
           const al = echo.getAttribute('data-pcecho-alias') || '';

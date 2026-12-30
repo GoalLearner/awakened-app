@@ -11,6 +11,7 @@ import type { Env } from '../env';
 export const MEMBERS_READY = false;
 export const MEMBERS_START_MS = Date.UTC(2027, 0, 15, 8, 0, 0);   // midnight in Los Angeles (PST, UTC-8)
 export const FOUNDER_SPOTS = 50;
+export const GIFT_SEQ_FROM = 1001;   // Founder numbers from here up are the owner's gifts: they never count toward the 50
 
 const FREE_RANKS = new Set(['E', 'D']);
 /** Is a boss of this rank for members only (once membership has started)? */
@@ -19,7 +20,7 @@ export function isMemberRank(rank: string | null | undefined): boolean { return 
 export async function membershipLive(env: Env, nowMs: number = Date.now(), ready: boolean = MEMBERS_READY): Promise<boolean> {
   if (!ready) return false;
   if (nowMs >= MEMBERS_START_MS) return true;
-  const row = await env.DB.prepare('SELECT COUNT(*) AS n FROM founder_marks').first<{ n: number }>();
+  const row = await env.DB.prepare('SELECT COUNT(*) AS n FROM founder_marks WHERE seq < ?').bind(GIFT_SEQ_FROM).first<{ n: number }>();
   return Number(row?.n ?? 0) >= FOUNDER_SPOTS;
 }
 

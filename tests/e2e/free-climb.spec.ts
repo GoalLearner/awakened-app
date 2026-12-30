@@ -278,12 +278,12 @@ test.describe('W1694 — the screens', () => {
       await page.setViewportSize({ width: w, height: h });
       await page.evaluate(() => (window as any).__openFounder());
       await page.waitForTimeout(600);   // the sheet slides in
-      await page.evaluate(() => document.getElementById('fa-coachmark-overlay')?.classList.add('hidden'));   // a first-days card
+      await page.evaluate(() => document.getElementById('awakened-splash')?.remove());   // the loading screen, still up this early in a test
       const r = await page.evaluate(() => {
         const s = document.getElementById('founder-sheet')!, b = document.getElementById('founder-body')!, W = innerWidth;
         const out = [...s.querySelectorAll('*')].filter((e) => { const q = e.getBoundingClientRect(); return q.width > 0 && (q.right > W + 1 || q.left < -1); }).length;
         const c = document.getElementById('founder-close')!.getBoundingClientRect(), top = document.elementFromPoint(c.left + c.width / 2, c.top + c.height / 2);
-        return { out, wide: b.scrollWidth > b.clientWidth + 1, close: !!top && !!top.closest('#founder-close') };
+        return { out, wide: b.scrollWidth > b.clientWidth + 1, close: top && top.closest('#founder-close') ? true : (top ? top.id + '.' + top.className + ' in ' + (top.closest('[id]') || {}).id : 'none') };
       });
       expect([w, r]).toEqual([w, { out: 0, wide: false, close: true }]);
       for (const k of ['monthly', 'yearly']) { const c = page.locator('[data-premium-buy="' + k + '"]'); await c.scrollIntoViewIfNeeded(); await expect(c).toBeInViewport(); }

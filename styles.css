@@ -43430,3 +43430,5 @@ html.v4 #boss-fs-overlay .bfs-engage-preview--mem .bfs-engage-preview-label{colo
 .hl-mem{border:0;background:none;padding:10px 4px;font:600 14px/18px var(--fg-s,inherit);color:#f3c765;cursor:pointer}b.hl-mem{padding:6px 4px}
 html.v4 #wd-sheet.wx .is-mem :is(.wx-sk-st,.wx-bt-st,.wx-gt-st){color:#f3c765!important}
 #founder-overlay{z-index:12500}#founder-sheet{z-index:12501}
+/* W1694 — the owner's own row on a hunter's card; asking once more, it lights up */
+html.v4 .pcc-actions .pcc-gift--sure{border-color:#e2ae4d;background:#3a2c10;color:#ffe3a0}

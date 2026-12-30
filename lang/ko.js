@@ -5359,6 +5359,8 @@ window.AW_PHRASES = {"\"A rare relic has awakened.\"":"“희귀한 유물이 �
 "You answered the summons":"소환에 응답했습니다",
 "You are #{0} this week":"이번 주 {0}위입니다",
 "You are Founder #{0}":"당신은 창립자 #{0}입니다",
+"You are a Founder":"창립자가 되었습니다",
+"You are a member for life.":"이제 평생 멤버입니다.",
 "You are alone.":"혼자 남았습니다.",
 "You are already in a fight.":"이미 전투 중입니다.",
 "You are already in a raid. One raid at a time.":"이미 레이드 중입니다. 레이드는 한 번에 하나만 가능합니다.",

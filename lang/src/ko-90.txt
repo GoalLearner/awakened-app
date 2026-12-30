@@ -459,3 +459,5 @@
 ~Welcome, member.|환영합니다, 멤버님.
 ~XP is paused|XP 일시 정지
 ~More longer hunts for members|더 긴 사냥은 멤버 전용
+~You are a Founder|창립자가 되었습니다
+~You are a member for life.|이제 평생 멤버입니다.

@@ -5348,6 +5348,8 @@ window.AW_PHRASES = {"\"A rare relic has awakened.\"":"「レアな遺物が目�
 "You answered the summons":"呼びかけに応じました",
 "You are #{0} this week":"今週は{0}位です",
 "You are Founder #{0}":"あなたは創設者#{0}です",
+"You are a Founder":"創設者になりました",
+"You are a member for life.":"あなたは永久メンバーです。",
 "You are alone.":"あなたひとりです。",
 "You are already in a fight.":"すでに戦闘中です。",
 "You are already in a raid. One raid at a time.":"すでにレイドに参加中です。レイドは一度にひとつまでです。",

@@ -5359,6 +5359,8 @@ window.AW_PHRASES = {"\"A rare relic has awakened.\"":"\"Uma relíquia rara desp
 "You answered the summons":"Você atendeu ao chamado",
 "You are #{0} this week":"Você é o nº {0} nesta semana",
 "You are Founder #{0}":"Você é o Fundador nº {0}",
+"You are a Founder":"Você é um Fundador",
+"You are a member for life.":"Você é membro vitalício.",
 "You are alone.":"Você está só.",
 "You are already in a fight.":"Você já está em uma luta.",
 "You are already in a raid. One raid at a time.":"Você já está em uma raid. Uma raid por vez.",

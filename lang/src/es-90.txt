@@ -524,3 +524,5 @@
 ~Welcome, member.|Bienvenido, miembro.
 ~XP is paused|XP en pausa
 ~More longer hunts for members|Más cacerías largas para miembros
+~You are a Founder|Eres Fundador
+~You are a member for life.|Eres miembro de por vida.

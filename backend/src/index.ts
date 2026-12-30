@@ -24,6 +24,7 @@
 import type { Env } from './env';
 import { verifySessionJwt, sessionLiveness } from './session-jwt';
 import { handleAuthSignOut } from './handlers/auth-sign-out';
+import { handleFounderGift } from './handlers/founder-gift';
 import { handleAuthVerify } from './handlers/auth-verify';
 import { handleAuthRefresh } from './handlers/auth-refresh';
 import { handleLeaderboardSubmit } from './handlers/leaderboard-submit';
@@ -509,6 +510,10 @@ export default {
             response = await handleBoardReportsGet(request, env, session);
           } else if (path === '/v1/board/reports/resolve' && method === 'POST') {
             response = await handleBoardReportsResolve(request, env, session);
+          } else if (path === '/v1/founders/gift' && method === 'POST') {
+            response = await handleFounderGift(request, env, session, false);   // W1694 — the owner only
+          } else if (path === '/v1/founders/gift/remove' && method === 'POST') {
+            response = await handleFounderGift(request, env, session, true);
           } else if (path === '/v1/board/moderators' && method === 'GET') {
             response = await handleBoardModeratorsGet(request, env, session);
           } else if (path === '/v1/board/moderators' && method === 'POST') {

@@ -554,3 +554,5 @@
 ~Welcome, member.|ようこそ、メンバー。
 ~XP is paused|XPは一時停止中
 ~More longer hunts for members|さらに長い狩りはメンバー専用
+~You are a Founder|創設者になりました
+~You are a member for life.|あなたは永久メンバーです。

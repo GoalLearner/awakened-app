@@ -22,10 +22,11 @@
  * total can't be forged into an instant free membership. The cap of 20 remains the belt.
  */
 import type { Env } from '../env';
-import { FOUNDER_SPOTS, membershipLive } from './membership';
+import { FOUNDER_SPOTS, GIFT_SEQ_FROM, membershipLive } from './membership';
 
 // W1676 — 50 lifetime Founders (owner 2026-12-28: "Let's make it 50 founders -- get a free lifetime membership"; was 20).
 export const FOUNDER_MARK_CAP = FOUNDER_SPOTS;
+export { GIFT_SEQ_FROM } from './membership';
 // W698 — the Founder requirement: 50 boss kills (solo + co-op), read from the
 // client-reported public-profile total.
 export const FOUNDER_KILL_THRESHOLD = 50;
@@ -93,8 +94,8 @@ export async function maybeGrantFounderMark(env: Env, userId: string): Promise<n
       // taken — the UNIQUE index threw on every grant after that, for everyone, for ever.
       await env.DB.prepare(
         `INSERT INTO founder_marks (user_id, seq)
-         SELECT ?1, COALESCE((SELECT MAX(seq) FROM founder_marks), 0) + 1
-          WHERE (SELECT COUNT(*) FROM founder_marks) < ${FOUNDER_MARK_CAP}
+         SELECT ?1, COALESCE((SELECT MAX(seq) FROM founder_marks WHERE seq < ${GIFT_SEQ_FROM}), 0) + 1
+          WHERE (SELECT COUNT(*) FROM founder_marks WHERE seq < ${GIFT_SEQ_FROM}) < ${FOUNDER_MARK_CAP}
             AND NOT EXISTS (SELECT 1 FROM founder_marks WHERE user_id = ?1)`,
       )
         .bind(userId)
@@ -121,6 +122,29 @@ export async function maybeGrantFounderMark(env: Env, userId: string): Promise<n
     console.error('[founder-mark] grant failed', JSON.stringify({ user: userId.slice(0, 8), error: e instanceof Error ? e.message : String(e) }));
     return null;
   }
+}
+
+/** W1694 — a Founder for life as the owner's gift (owner 2026-12-29: "if a close friend wants to play I can just give them ... access
+ *  to founders for life"). Its number is from GIFT_SEQ_FROM up, so it takes none of the 50 spots and never starts membership early.
+ *  A hunter who is a Founder already keeps the number they have. */
+export async function giftFounderMark(env: Env, userId: string): Promise<number | null> {
+  await env.DB.prepare(
+    `INSERT INTO founder_marks (user_id, seq)
+     SELECT ?, COALESCE((SELECT MAX(seq) FROM founder_marks WHERE seq >= ${GIFT_SEQ_FROM}), ${GIFT_SEQ_FROM - 1}) + 1
+      WHERE NOT EXISTS (SELECT 1 FROM founder_marks WHERE user_id = ?)`,
+  ).bind(userId, userId).run();
+  const seq = await getFounderSeq(env, userId);
+  if (seq != null) await env.DB.prepare('UPDATE public_profile_summary SET founder_seq = ? WHERE user_id = ?').bind(seq, userId).run();
+  return seq;
+}
+
+/** Takes a GIFTED mark back. An earned one can't be taken. False = there was no gift. */
+export async function removeGiftedMark(env: Env, userId: string): Promise<boolean> {
+  const seq = await getFounderSeq(env, userId);
+  if (seq == null || seq < GIFT_SEQ_FROM) return false;
+  await env.DB.prepare(`DELETE FROM founder_marks WHERE user_id = ? AND seq >= ${GIFT_SEQ_FROM}`).bind(userId).run();
+  await env.DB.prepare(`UPDATE public_profile_summary SET founder_seq = NULL WHERE user_id = ? AND founder_seq >= ${GIFT_SEQ_FROM}`).bind(userId).run();
+  return true;
 }
 
 /** Read a user's Founder number (or null). */

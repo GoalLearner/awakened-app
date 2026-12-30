@@ -1875,6 +1875,8 @@
   function boardModUnmute(userId)                { return _authedFetch('POST', '/v1/board/unmute', { user_id: userId }); }
   function boardReports()                        { return _authedFetch('GET', '/v1/board/reports'); }
   function boardResolveReports(kind, id)         { return _authedFetch('POST', '/v1/board/reports/resolve', { kind: kind, id: id }); }
+  // W1694 — the owner makes a friend a Founder for life, or takes that gift back. The server answers the owner only.
+  function giftFounder(alias, remove)            { return _authedFetch('POST', remove ? '/v1/founders/gift/remove' : '/v1/founders/gift', { alias: alias }, { timeoutMs: 15000 }); }
   function boardModerators()                     { return _authedFetch('GET', '/v1/board/moderators'); }
   function boardGrantModerator(alias, remove)    { return _authedFetch('POST', remove ? '/v1/board/moderators/remove' : '/v1/board/moderators', { alias: alias }); }
 
@@ -2677,7 +2679,7 @@
     boardTopics, boardTopic, boardPostTopic, boardReply, boardReport,
     boardBlock, boardUnblock, boardBlocks, boardConsent,
     boardModDeleteTopic, boardModDeleteReply, boardModHideTopic, boardModMute, boardModUnmute,
-    boardReports, boardResolveReports, boardModerators, boardGrantModerator,
+    boardReports, boardResolveReports, boardModerators, boardGrantModerator, giftFounder,
     boardVote, boardModPinTopic, feedLike,   // W913
     boardModLockTopic, boardModResolveTopic, boardModPurge,        // W914
     communityUnseen,                         // W921

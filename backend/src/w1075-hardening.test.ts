@@ -540,6 +540,6 @@ describe('W1076 · source guards', () => {
     expect(src('./handlers/tower.ts')).toMatch(/LIMIT 90`/);
   });
   it('the Founder sequence survives a deleted founder', () => {
-    expect(src('./lib/founder-mark.ts')).toMatch(/COALESCE\(\(SELECT MAX\(seq\) FROM founder_marks\), 0\) \+ 1/);
+    expect(src('./lib/founder-mark.ts')).toMatch(/COALESCE\(\(SELECT MAX\(seq\) FROM founder_marks WHERE seq < \$\{GIFT_SEQ_FROM\}\), 0\) \+ 1/);
   });
 });
