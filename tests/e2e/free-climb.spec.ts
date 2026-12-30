@@ -382,7 +382,7 @@ test.describe('W1701 — the offer, the welcome and the card on Hunts', () => {
     for (let i = 0; i < 9; i++) await win(page, 'the_cloven_titan');
     expect(await page.evaluate(() => JSON.parse(localStorage.getItem('hb_xp_uncounted')!))).toEqual({ [day(2)]: 100, [day(0)]: 100 });
     expect((await state(page)).xp).toBe(1199);
-    await page.click('#tab-habits');
+    await page.evaluate(() => document.getElementById('tab-habits')!.click());   // a first-days card may stand in front of the tabs
     const c = page.locator('#hunt-board .mb-card'), draw = () => page.evaluate(() => (window as any).__mem.board());
     await draw();
     await expect(c).toContainText('200 XP went uncounted this week');
