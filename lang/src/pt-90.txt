@@ -407,3 +407,4 @@
 ~Gate invites from any hunter|Convites de qualquer caçador
 ~Everyone|Todos
 ~Show older|Ver mais antigas
+~Buy for {0} souls|Comprar por {0} almas

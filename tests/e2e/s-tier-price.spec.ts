@@ -81,4 +81,20 @@ test.describe('W1636 — S-tier relics cost 100,000 souls', () => {
     await page.waitForTimeout(500);
     await page.screenshot({ path: test.info().outputPath('sheet-' + w + '.png') });
   });
+
+  // W1693 (owner 2026-12-29: "curious if buy is fine" -> "Looks good. Build those")
+  for (const [souls, short] of [[250000, false], [40, true]] as const) test('a price is the soul and the number: ' + (short ? 'grey, and the sheet says how many more' : 'gold when you can pay'), async ({ page }) => {
+    await boot(page, { cleared: 0, souls });
+    await page.evaluate(() => document.getElementById('tab-items')!.click());
+    const chip = page.locator('#pokedex-sections .pokedex-cell', { has: page.locator('[data-card-id="' + CROWN + '"]') }).locator('.market-trade--buy');
+    await chip.scrollIntoViewIfNeeded();
+    expect((await chip.innerText()).trim()).toBe('100,000');
+    await expect(chip.locator('img.mk-soul')).toBeVisible();
+    await expect(chip).toHaveAttribute('aria-label', 'Buy for 100,000 souls');
+    expect((await chip.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+    expect(await chip.locator('.market-trade-amt').evaluate((e) => getComputedStyle(e).color)).toBe(short ? 'rgb(154, 148, 136)' : 'rgb(243, 199, 101)');
+    await chip.dispatchEvent('click');
+    await expect(page.locator('.market-ledger')).toContainText('100,000');
+    if (short) await expect(page.locator('.market-warn')).toContainText('more souls');
+  });
 });

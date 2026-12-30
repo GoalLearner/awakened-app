@@ -433,3 +433,4 @@
 ~Gate invites from any hunter|모든 헌터의 게이트 초대
 ~Everyone|모두
 ~Show older|이전 활동 보기
+~Buy for {0} souls|영혼 {0}개로 구매

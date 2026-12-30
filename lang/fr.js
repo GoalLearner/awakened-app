@@ -825,6 +825,7 @@ window.AW_PHRASES = {"\"A rare relic has awakened.\"":"« Une relique rare s’
 "Burned down fifty times. Stood up fifty-one.":"Réduit en cendres cinquante fois. Relevé cinquante et une.",
 "Burning":"En flammes",
 "Buy & sell relics":"Achète et vends des reliques",
+"Buy for {0} souls":"Acheter pour {0} âmes",
 "Buy {0}, {1} souls":"Acheter {0}, {1} âmes",
 "By email":"Par e-mail",
 "C Rank":"Rang C",

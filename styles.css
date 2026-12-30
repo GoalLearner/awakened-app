@@ -13214,7 +13214,6 @@ footer {
 }
 /* W701 — the OPEN members cell has no status overlay, so re-center its emblem + pill. */
 .gate-cell--special.gate-cell--open { justify-content: center; padding-top: 0; }
-.gate-cell--special .gate-special-closed .gate-cell-lock-icon { font-size: 11px; }
 .gate-cell--special .gate-special-closed .gate-cell-lock-label {
   font-family: 'JetBrains Mono', ui-monospace, monospace;
   font-size: 8px; font-weight: 700; letter-spacing: 0.6px; color: #b9b9cc; text-align: center;
@@ -13241,11 +13240,6 @@ footer {
 }
 .gate-cell--locked .gate-cell-lock-overlay {
   display: flex;
-}
-.gate-cell-lock-icon {
-  font-size: 26px;
-  line-height: 1;
-  filter: drop-shadow(0 0 4px rgba(0, 0, 0, 0.85));
 }
 .gate-cell-lock-label {
   font-size: 12px;
@@ -15212,8 +15206,6 @@ body.bfs-locked { overflow: hidden; }
 }
 .market-trade:active { transform: scale(0.97); }
 .market-trade-amt { display: inline-flex; align-items: center; gap: 4px; }
-.market-souls { width: 11px; height: 11px; flex: none; display: block; }
-.market-souls--big { width: 16px; height: 16px; }
 
 /* BUY — affordable (gold, active) */
 .market-trade--buy {
@@ -15236,21 +15228,14 @@ body.bfs-locked { overflow: hidden; }
   color: #9090a8;
 }
 .market-trade--sell .market-trade-amt { color: #f5b842; }
-.market-trade-need {
-  font-family: "JetBrains Mono", ui-monospace, monospace;
-  font-size: 8.5px; font-weight: 600; letter-spacing: 0.03em;
-  color: #f5b842; opacity: 0.62; text-align: center; margin-top: 3px;
-}
 /* W1113 — in the Items grid the trade control is the card's own footer, not a second box */
 .pokedex-cell .market-trade { height: auto; margin-top: auto; padding: 8px; gap: 6px; border: 0; border-top: 1px solid rgba(255,255,255,0.06); border-radius: 0;
   background: rgba(0,0,0,0.18); box-shadow: none; font-size: 8px; font-weight: 800; letter-spacing: 0.1em; color: #8d8ba8; }
 .pokedex-cell .market-trade:active { transform: none; background: rgba(255,255,255,0.05); }
 .pokedex-cell .market-trade-amt { gap: 4px; font-size: 10.5px; font-weight: 800; letter-spacing: 0; color: #f5b842; }
-.pokedex-cell .market-souls { width: 12px; height: 12px; }
 .pokedex-cell .market-trade--buy { color: #f5b842; background: rgba(245,184,66,0.08); }
 .pokedex-cell .market-trade.is-disabled { color: #6b6b86; background: rgba(0,0,0,0.18); }
 .pokedex-cell .market-trade.is-disabled .market-trade-amt { color: #6b6b86; }
-.pokedex-cell .market-trade-need { margin: 0; padding: 0 8px 7px; background: rgba(0,0,0,0.18); text-align: left; }
 
 /* ── Overlay + bottom sheet ─────────────────────────────────────────── */
 .market-overlay {
@@ -40546,8 +40531,7 @@ html.v4 .gate-cell-img{position:absolute;inset:5px;width:calc(100% - 10px);heigh
 html.v4 :is(.gate-cell-rank-pill,.gate-special-pill){position:absolute;z-index:2;top:auto;right:auto;left:50%;bottom:-3px;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;width:auto;min-width:58px;height:28px;padding:0 3px;box-sizing:border-box;border:solid transparent;border-width:7px 8px;border-radius:0;border-image:url(assets/forge/plate.webp) 28 32 fill/7px 8px stretch;background:none;box-shadow:none;font:700 16px/14px var(--fg-c);letter-spacing:0;text-transform:none;white-space:nowrap}
 html.v4 .gate-cell-rank-pill{color:var(--rank-color);text-shadow:0 0 9px var(--rank-color-shadow),0 1px 2px #000}
 html.v4 .gate-cell--locked .gate-cell-lock-overlay{top:9px;bottom:26px;justify-content:center;gap:3px;padding:0 9px}
-html.v4 .gate-cell-lock-icon{font-size:20px}
-html.v4 .gate-cell-lock-label{font:600 13px/15px var(--fg-s);letter-spacing:0;text-transform:none;color:#e6decb;text-shadow:0 1px 3px #000,0 0 5px #000}
+html.v4 .gate-cell-lock-label{font:600 15px/19px var(--fg-s);letter-spacing:0;text-transform:none;color:#e6decb;text-shadow:0 1px 3px #000,0 0 5px #000}
 html.v4 .gate-cell--cleared::after{right:9px;top:9px;bottom:auto}
 html.v4 .gate-grid-special{flex:.95 1 0;min-height:0;max-height:152px;width:calc(100% - 16px);max-width:600px;grid-template-rows:minmax(0,1fr);gap:7px;margin:7px auto 0}
 html.v4 .gate-cell--special{padding:0;border:0;overflow:visible}
@@ -41846,7 +41830,7 @@ html.v4 .archive-mystery-rarity{margin:0;padding:7px 8px 0;font:600 12.5px/16px 
 html.v4 .pokedex-card-mystery{font:700 34px/1 var(--fg-c);color:#4d5560}
 html.v4 .market-trade{min-height:34px;margin-top:7px;padding:0 8px;border:0;border-top:1px solid #3b352a;border-radius:0;background:#0c1218;box-shadow:none}
 html.v4 .market-trade-label{font:600 13.5px/18px var(--fg-s);letter-spacing:0;text-transform:none;color:#f3d48c}html.v4 .market-trade-amt{font:700 13.5px/18px var(--fg-s);letter-spacing:0;color:#f3c765}
-html.v4 .market-trade.is-disabled .market-trade-label{color:#8d877b}html.v4 .market-trade-need{padding:0 8px 6px;font:500 12.5px/16px var(--fg-s);letter-spacing:0;text-transform:none;background:#0c1218}
+html.v4 .market-trade.is-disabled .market-trade-label{color:#8d877b}
 html.v4 .ua-card{border:0;border-radius:0;background:none;box-shadow:none}html.v4 .ua-nm{font:700 14px/17px var(--fg-s);letter-spacing:0;color:#f4eee1}html.v4 .ua-kd{font:500 12.5px/16px var(--fg-s);letter-spacing:0;text-transform:none;color:var(--fg-quiet)}
 /* the Collection */
 html.v4 #items-collection{padding:0 12px}
@@ -43411,3 +43395,12 @@ html.v4 .guildhall-activity-filter .seg-btn[hidden]{display:none}
 @media (max-width:374px){html.v4 .fa-owner .guildhall-activity-filter .seg-btn{padding:0 2px;font-size:15px}}
 .fa-older{display:block;width:100%;min-height:48px;margin:4px 0 0;border:1px solid var(--fg-line,#8d7a55);border-radius:9px;background:#101820;color:#f3c765;font:700 16px/21px var(--fg-s,sans-serif)}
 .fa-older[disabled]{opacity:.5}
+
+/* W1693 — an item's price: the soul and the number, nothing else; the Raid alone in its row once the Holiday Gate has left */
+html.v4 .pokedex-cell .market-trade{display:flex;align-items:center;justify-content:center;min-height:44px}
+html.v4 .pokedex-cell .market-trade--buy .market-trade-amt{display:inline-flex;align-items:center;gap:5px;font:700 17px/22px var(--fg-s);color:#f3c765}
+html.v4 .pokedex-cell .market-trade--buy .mk-soul{width:auto;height:20px;margin:0}
+html.v4 .pokedex-cell .market-trade--buy.is-disabled .market-trade-amt{color:#9a9488}
+html.v4 .pokedex-cell .market-trade--buy.is-disabled .mk-soul{opacity:.55}
+html.v4 .gate-grid-special--one{grid-template-columns:minmax(0,1fr)}
+@media (max-width:400px){html.v4 .pokedex-cell .market-trade--buy .market-trade-amt{font-size:15px;gap:4px}html.v4 .pokedex-cell .market-trade--buy .mk-soul{height:17px}}

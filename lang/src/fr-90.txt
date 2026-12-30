@@ -553,3 +553,4 @@
 ~Gate invites from any hunter|Invitations de tous les chasseurs
 ~Everyone|Tout le monde
 ~Show older|Voir plus ancien
+~Buy for {0} souls|Acheter pour {0} âmes

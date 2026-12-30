@@ -498,3 +498,4 @@
 ~Gate invites from any hunter|Invitaciones de cualquier cazador
 ~Everyone|Todos
 ~Show older|Ver anteriores
+~Buy for {0} souls|Comprar por {0} almas

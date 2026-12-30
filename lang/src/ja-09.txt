@@ -528,3 +528,4 @@
 ~Gate invites from any hunter|全ハンターからのゲート招待
 ~Everyone|全員
 ~Show older|もっと前を見る
+~Buy for {0} souls|{0}ソウルで購入

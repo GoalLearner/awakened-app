@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.14';   // 4.0.13 (build 834) went to review 2026-12-29
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.14-w1692';   // 4.0.11
+  const APP_BUILD_TAG = '4.0.14-w1693';   // 4.0.11
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -2192,7 +2192,15 @@
   }
   let _holBusy = false;
   async function _holidayTick() {
-    if (_holBusy || !_holidayLive()) return 0;
+    if (!_holidayLive()) {   // W1693 — the event ended with the app open: its gate and its two bosses leave the screen now
+      if (document.querySelector('.gate-cell--holiday.gate-cell--open')) {
+        if (currentDungeonRank === 'H') questsGateExpanded = false;
+        try { renderQuestsPanel(); } catch (_) {}
+        try { if (!HABITS_ON) _renderHuntBoard(); } catch (_) {}
+      }
+      return 0;
+    }
+    if (_holBusy) return 0;
     if (typeof needsOnboarding !== 'undefined' && needsOnboarding === true) return 0;   // the onboarding's own Wolf first
     try { if (typeof _stageVis === 'function' && _stageVis('cin-onboarding')) return 0; } catch (_) {}   // a replay on screen touches nothing
     _holBusy = true;
@@ -32652,12 +32660,6 @@
   } catch (_) {}
 
   // ── Marketplace UI (Layer B) — inline card affordance + confirm sheets ──
-  // Souls sigil (matches the header badge): ring + inner dot.
-  function _marketSoulsSvg(cls) {
-    return '<svg class="' + (cls || 'market-souls') + '" viewBox="0 0 12 12" aria-hidden="true">' +
-      '<circle cx="6" cy="6" r="4.4" fill="none" stroke="currentColor" stroke-width="1.3" opacity="0.9"/>' +
-      '<circle cx="6" cy="6" r="1.5" fill="currentColor"/></svg>';
-  }
   // Per-card trade affordance. Owned tradeable → SELL; un-owned tradeable
   // → BUY (affordable / insufficient). Commons → '' (no control).
   function _marketAffordanceHtml(card, entry) {
@@ -32679,19 +32681,19 @@
       '</button>';
     }
     const affordable = chk.ok;
-    const need = (chk.reason === 'insufficient') ? chk.shortBy : 0;
+    // W1693 (owner 2026-12-29: "curious if buy is fine" -> "Looks good. Build those") — the soul and the price only: gold when you
+    // can pay, grey when not. The sheet it opens says how many more you need.
     return '<button class="market-trade market-trade--buy' + (affordable ? '' : ' is-disabled') + '" ' +
-      'type="button" data-market-action="buy" data-card-id="' + esc(card.id) + '">' +
-      '<span class="market-trade-label">Buy</span>' +
-      '<span class="market-trade-amt">−' + buy.toLocaleString('en-US') + _marketSoulsSvg() + '</span>' +
-    '</button>' +
-    (need > 0 ? '<div class="market-trade-need">Need ' + need + ' more</div>' : '');
+      'type="button" data-market-action="buy" data-card-id="' + esc(card.id) + '" aria-label="' + esc(_txt('Buy for ' + buy.toLocaleString('en-US') + ' souls')) + '">' +
+      '<span class="market-trade-amt">' + _MK_SOUL + buy.toLocaleString('en-US') + '</span>' +
+    '</button>';
   }
 
   // ── Confirm-sheet engine ────────────────────────────────────────────
   let _marketSheetCardId = null;
   let _marketSheetAction = null; // 'buy' | 'sell'
 
+  function _mkSoul(cls) { return _MK_SOUL.replace('mk-soul', 'mk-soul ' + cls); }   // W1693 — the painted soul everywhere, no drawn sigil
   const _MK_SOUL = '<img class="mk-soul" src="assets/icons/souls-icon.png" alt="" draggable="false">';   // W1646 — the painted soul, as in the header
   function _marketSheetHtml(action, cardId) {
     const card = CARDS[cardId];
@@ -34700,7 +34702,7 @@
     if (!list.length) return '';
     const sum = list.reduce(function (a, x) { return a + x.price; }, 0);
     return '<button type="button" class="hr-sell" data-hr-sell>' + (many ? 'SELL ' + list.length + (list.length === 1 ? ' DUPLICATE' : ' DUPLICATES') + ' ' : 'SELL ') +
-      '+' + sum.toLocaleString('en-US') + _marketSoulsSvg('hr-sell-souls') + '</button>';
+      '+' + sum.toLocaleString('en-US') + _mkSoul('hr-sell-souls') + '</button>';
   }
   // Sells them (each re-checked), then the screen says so and the souls cell counts the gain in.
   function _hrDoSell(el, relics, many) {
@@ -37800,7 +37802,7 @@
       const afford = bal >= cost;
       btnHtml = '<button id="' + btnId + '" class="cdu-btn' + (afford ? '' : ' cdu-btn--short') + '" type="button"' + (afford ? '' : ' disabled') + '>' +
           '<span class="cdu-btn-main">Upgrade</span>' +
-          '<span class="cdu-btn-cost">−' + cost.toLocaleString('en-US') + _marketSoulsSvg('cdu-souls') + '</span>' +
+          '<span class="cdu-btn-cost">−' + cost.toLocaleString('en-US') + _mkSoul('cdu-souls') + '</span>' +
         '</button>' +
         '<div class="cdu-gain">Next: ' + relicUpgradeGainText(card, level, level + 1) + (afford ? '' : ' · need ' + (cost - bal).toLocaleString('en-US') + ' more') + '</div>';
     }
@@ -37827,7 +37829,7 @@
   function _cdSellHtml(card, entry) {
     if (!card || card.earned || !(entry && entry.count > 0) || !_relicIsTradeable(card.id) || _relicIsTrophy(card.id)) return '';
     return '<button class="market-trade market-trade--sell" type="button" data-market-action="sell" data-card-id="' + esc(card.id) + '">' +
-      '<span class="market-trade-label">Sell</span><span class="market-trade-amt">+' + relicSellPrice(card.id).toLocaleString('en-US') + _marketSoulsSvg() + '</span></button>';
+      '<span class="market-trade-label">Sell</span><span class="market-trade-amt">+' + relicSellPrice(card.id).toLocaleString('en-US') + _MK_SOUL + '</span></button>';
   }
 
   function openCardDetailModal(card, entry) {
@@ -56993,7 +56995,7 @@
     const chk = canBuyRelic(cardId);
     if (!chk.ok && chk.reason !== 'insufficient') return '';
     const price = relicBuyPrice(cardId); if (!(price > 0)) return '';
-    return '<span class="set-relic__buy' + (chk.ok ? '' : ' is-short') + '" data-set-buy="' + esc(cardId) + '"><span>Buy</span> <span class="set-relic__price">' + price.toLocaleString('en-US') + _marketSoulsSvg('set-relic__souls') + '</span></span>';
+    return '<span class="set-relic__buy' + (chk.ok ? '' : ' is-short') + '" data-set-buy="' + esc(cardId) + '"><span>Buy</span> <span class="set-relic__price">' + price.toLocaleString('en-US') + _mkSoul('set-relic__souls') + '</span></span>';
   }
   function _setBonusPanelHtml() {
     let info;
@@ -80550,8 +80552,9 @@
       if (holiday) {
         const hOpen = _holidayLive();
         holiday.classList.toggle('gate-cell--open', hOpen);
-        const lbl = holiday.querySelector('.gate-cell-lock-label');
-        if (lbl) lbl.textContent = 'Opens during holidays';
+        // W1693 (owner 2026-12-29: "The gate and the bosses leave the timeline") — after Jan 1 the gate is gone, and the Raid has the row
+        holiday.classList.toggle('hidden', !hOpen);
+        holiday.parentElement.classList.toggle('gate-grid-special--one', !hOpen);
         holiday.setAttribute('aria-label', hOpen ? 'Enter the Holiday Gate' : 'Holiday gate — opens during seasonal events');
       }
       const members = gateView.querySelector('.gate-cell--members');
@@ -80693,23 +80696,13 @@
         if (!cell || !specialGrid.contains(cell)) return;
         const kind = cell.getAttribute('data-gate-special');
         if (kind === 'holiday') {
-          // W701 — a bottom toast clipped off both screen edges here (owner couldn't read
-          // it); use the centered tap-to-continue notice card so the message is fully visible.
-          if (!_holidayLive()) {
-            if (typeof showNoticeCard === 'function') {
-              showNoticeCard({ title: 'Holiday Gate', body: 'This gate opens only during seasonal events — check back around the holidays.' });
-            } else if (typeof showHabitToast === 'function') {
-              showHabitToast('The Holiday Gate opens only during seasonal events — check back around the holidays.');
-            }
-          }
+          if (!_holidayLive()) { renderQuestsPanel(); return; }   // W1693 — it ended a moment ago: the gate leaves
           // Christmas 2026: the gate opens its two bosses (rank 'H'), through the rank dungeon's own view
-          else {
-            currentDungeonRank = 'H';
-            questsGateExpanded = true;
-            renderQuestsPanel();
-            try { _holidayTick(); } catch (_) {}
-            _holRefresh().then(function () { try { if (currentDungeonRank === 'H') renderBossesPanel('H'); } catch (_) {} });
-          }
+          currentDungeonRank = 'H';
+          questsGateExpanded = true;
+          renderQuestsPanel();
+          try { _holidayTick(); } catch (_) {}
+          _holRefresh().then(function () { try { if (currentDungeonRank === 'H') renderBossesPanel('H'); } catch (_) {} });
           return;
         }
         if (kind === 'members') {

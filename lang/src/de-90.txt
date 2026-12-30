@@ -558,3 +558,4 @@
 ~Gate invites from any hunter|Tor-Einladungen von allen Jägern
 ~Everyone|Alle
 ~Show older|Ältere zeigen
+~Buy for {0} souls|Für {0} Seelen kaufen

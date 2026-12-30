@@ -821,6 +821,7 @@ window.AW_PHRASES = {"\"A rare relic has awakened.\"":"「レアな遺物が目�
 "Burned down fifty times. Stood up fifty-one.":"五十度燃え尽き、五十一度立ち上がった。",
 "Burning":"炎上",
 "Buy & sell relics":"遺物の売買",
+"Buy for {0} souls":"{0}ソウルで購入",
 "Buy {0}, {1} souls":"{0}を{1}ソウルで購入",
 "By email":"メールで",
 "C Rank":"Cランク",
