@@ -43320,11 +43320,10 @@ html.v4 .sc-portrait-frame[data-mood=walk] .sc-hunter-fig{filter:brightness(1.05
 html.v4 .sc-portrait-frame[data-mood=near] .sc-hunter-fig{filter:drop-shadow(0 0 13px #9a5cff) brightness(1.08)}
 html.v4 .sc-portrait-frame[data-mood=won] .sc-hunter-fig{filter:drop-shadow(0 0 15px #efbe5c) brightness(1.15)}
 html.v4 .sc-portrait-frame[data-mood=away] .sc-hunter-fig{filter:grayscale(.8) sepia(.4) hue-rotate(165deg) saturate(1.5) brightness(.8)}
-html.v4 .sc-portrait-frame[data-mood=last] .sc-hunter-fig{filter:grayscale(.75) sepia(.75) hue-rotate(-42deg) saturate(2.6) brightness(.82) contrast(1.15) drop-shadow(0 0 14px #ff2d2d)}
+html.v4 .sc-portrait-frame[data-mood=last] .sc-hunter-fig{filter:drop-shadow(0 0 13px #ff3b30)}
 html.v4 .sc-portrait-frame[data-mood=near] .sc-hunter-fig{transform:scale(1.05)}
 html.v4 .sc-portrait-frame[data-mood=won] .sc-hunter-fig{transform:scale(1.07)}
-html.v4 .sc-card.sc-card--profile .sc-portrait-frame[data-mood=last] .sc-portrait-row{margin:0 -14px;padding-left:24px;padding-right:24px;clip-path:inset(0);-webkit-mask:linear-gradient(#000 74%,transparent 98%);mask:linear-gradient(#000 74%,transparent 98%)}
-html.v4 .sc-portrait-frame[data-mood=last] .sc-hunter-fig{transform:scale(1.7)}
+/* (W1693, owner 2026-12-29: "Avatars just look huge?": the last hours no longer enlarge the hunter or turn them red) */
 html.v4 .sc-card.sc-card--profile .sc-portrait-row .sc-avatar-row.sc-hunter{z-index:0}
 html.v4 .sc-card.sc-card--profile .sc-radar-wrap{position:relative;z-index:1;align-items:flex-start;padding:4px 0 0}
 html.v4 .sc-go{position:absolute;right:6px;bottom:0;z-index:2;max-width:56%;min-height:48px;padding:0 6px;border:0;background:none;text-align:right;color:var(--fg-ink);text-shadow:0 1px 6px #000,0 0 2px #000}

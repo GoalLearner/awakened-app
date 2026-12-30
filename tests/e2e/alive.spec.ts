@@ -47,6 +47,18 @@ test.describe('the hunter\'s scene', () => {
     await expect(frame(page)).toHaveAttribute('data-mood', 'away');
     await expect(page.locator('#sc-go')).toContainText('3 days');
   });
+
+  // W1693 (owner 2026-12-29: "Avatars just look huge?")
+  test('the hunter stays the same size and in their own colours in the last hours', async ({ page }) => {
+    await boot(page);
+    const at = (m: string) => page.evaluate(async (m) => {
+      const f = document.querySelector<HTMLElement>('.sc-portrait-frame')!, g = f.querySelector<HTMLElement>('.sc-hunter-fig')!; f.dataset.mood = m;
+      await new Promise((r) => setTimeout(r, 1000)); const s = getComputedStyle(g);
+      return { h: Math.round(g.getBoundingClientRect().height), tint: /sepia|grayscale/.test(s.filter), clip: getComputedStyle(f.querySelector('.sc-portrait-row')!).clipPath };
+    }, m);
+    const rest = await at('rest'), last = await at('last');
+    expect(last).toEqual({ h: rest.h, tint: false, clip: 'none' });
+  });
   for (const w of [320, 375]) test('nothing is wider than the screen at ' + w, async ({ page }) => {
     await page.setViewportSize({ width: w, height: 667 });
     await boot(page, { hb_leaderboard: LB(1700) });
