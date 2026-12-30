@@ -97,7 +97,7 @@ test.describe('W1360 — the Collection Log adds up', () => {
     expect(relics).toBeGreaterThanOrEqual(76);
     expect(gates.reduce((t, g) => t + g.total, 0), 'the gates add up to every relic').toBe(relics);
     const s = gates.find((g) => g.gate === 'S-Rank Gate')!;
-    for (const [boss, relic] of [['The First Awakened', 'Signet of the Second Awakened'], ['The Gatewarden', 'The Gatewarden’s Helm'], ['8K Streak', 'Boots of the Sixty-Day March']]) {
+    for (const [boss, relic] of [['The First Awakened', 'Signet of the Second Awakened'], ['The Gatewarden', 'The Gatewarden’s Helm'], ['8K Challenge', 'Boots of the Sixty-Day March']]) {
       const b = s.bosses.find((x: any) => x.name === boss);
       expect(b, boss + ' is in the S-Rank Gate').toBeTruthy();
       expect(b.tiles.map((t: any) => t.name)).toEqual([relic]);
@@ -144,7 +144,7 @@ test.describe('W1360 — the Collection Log adds up', () => {
       ['Solo', 'Erebus, the Shadow Sovereign'], ['Solo', 'The Calorie Colossus'], ['Solo', 'The Horizon Eater'], ['Solo', 'The Worldspine'], ['Solo', 'The Starved Sentinel'],
       ['Weekly', 'The Sevenfold Colossus'], ['Weekly', 'The Seventh Night'],
       ['Co-op', 'The Bound Kings'], ['Co-op', 'The Halved Seraph'], ['Co-op', 'The Myrmidon King'], ['Co-op', 'The Grinning God'], ['Co-op', 'The Gatewarden'],
-      ['Earned', '8K Streak'], ['Earned', 'The First Awakened'],
+      ['Earned', '8K Challenge'], ['Earned', 'The First Awakened'],
     ]);
     const odds = (n: string) => s.bosses.find((b: any) => b.name === n).odds;
     expect(odds('Erebus, the Shadow Sovereign')).toEqual(['30%:3', '1%:1']);

@@ -48,14 +48,15 @@ test.describe('the hunter\'s scene', () => {
     await expect(page.locator('#sc-go')).toContainText('3 days');
   });
 
-  // W1693 (owner 2026-12-29: "Also what's the streak?") — one day off a week is free, so the red countdown waits until it is used
-  for (const [name, off, red] of [['this week still has its day off: no countdown', [], false], ['the day off is used: the countdown shows', [2], true]] as const) test(name, async ({ page }) => {
-    await page.clock.install({ time: new Date('2026-12-30T03:00:00Z') });   // Tuesday, 7 PM PST; the week began Sunday the 27th
-    const wins: Record<string, number> = {};
-    for (let i = 1; i <= 12; i++) if (!(off as readonly number[]).includes(i)) wins[new Date(Date.UTC(2026, 11, 29 - i, 12)).toISOString().slice(0, 10)] = 1;
-    await boot(page, { hb_win_days: JSON.stringify(wins) });
-    if (red) await expect(frame(page)).toHaveAttribute('data-mood', 'last'); else await expect(frame(page)).toHaveAttribute('data-mood', /rest|walk|near/);
-    await expect(page.locator('#sc-go')).toContainText(red ? 'save your streak' : 'steps to');
+  // W1693 (owner 2026-12-29: "8K streak would be better but timer wouldnt start showing until they've at least are at 3-day+ streak")
+  for (const [n, red] of [[0, false], [2, false], [3, true]] as const) test('the countdown: an 8K Streak of ' + n + ' days ' + (red ? 'shows it' : 'does not'), async ({ page }) => {
+    await page.clock.install({ time: new Date(2027, 0, 1 + n, 19, 0, 0) });   // 7 PM, that many days saved, today not yet
+    const d: Record<string, number> = {}, w: Record<string, number> = {};
+    for (let i = 0; i < 12; i++) { const k = new Date(Date.UTC(2027, 0, n - i, 12)).toISOString().slice(0, 10); if (i !== 1) w[k] = 1; if (i < n) d[k] = 9000; }
+    await boot(page, { hb_win_days: JSON.stringify(w) });
+    await page.evaluate((d) => { localStorage.setItem('hb_streak_8k_saved', JSON.stringify({ u: ((window as any).Auth.getCurrentUser() || {}).sub || '', first: '2027-01-01', d, h: {} })); document.getElementById('tab-items')!.click(); document.getElementById('tab-profile')!.click(); }, d);
+    if (red) { await expect(frame(page)).toHaveAttribute('data-mood', 'last'); await expect(page.locator('#sc-go')).toContainText('save your 8K Streak'); }
+    else { await expect(frame(page)).not.toHaveAttribute('data-mood', 'last'); await expect(page.locator('#sc-go [data-sc-clock]')).toHaveCount(0); }
   });
 
   // W1693 (owner 2026-12-29: "Avatars just look huge?")

@@ -20,12 +20,12 @@ const ev = (id: string, uid: string, at: number, type = 'boss_kill') => db.prepa
 
 beforeEach(() => {
   db = new Database(':memory:');
-  db.exec(`CREATE TABLE users (id TEXT PRIMARY KEY, alias TEXT, apple_sub TEXT);
+  db.exec(`CREATE TABLE users (id TEXT PRIMARY KEY, alias TEXT, apple_sub TEXT, created_at INTEGER);
     CREATE TABLE board_moderators (user_id TEXT PRIMARY KEY, role TEXT);
     CREATE TABLE public_profile_summary (user_id TEXT PRIMARY KEY, rank_label TEXT);
     CREATE TABLE leaderboard_snapshots (user_id TEXT, metric TEXT, best_value INTEGER);
     CREATE TABLE public_achievement_events (id TEXT, user_id TEXT, event_type TEXT, event_key TEXT, event_label TEXT, event_value INTEGER, rarity TEXT, server_created_at INTEGER, client_event_id TEXT);
-    INSERT INTO users VALUES ('own', 'Richie', 'a'), ('mod', 'Mod', 'b'), ('st', 'Stranger', 'c'), ('sim', 'Sim', 'sim_test_1');
+    INSERT INTO users VALUES ('own', 'Richie', 'a', 100), ('mod', 'Mod', 'b', 200), ('st', 'Stranger', 'c', 300), ('sim', 'Sim', 'sim_test_1', 400);
     INSERT INTO board_moderators VALUES ('own', 'owner'), ('mod', 'mod');`);
   ev('1', 'st', NOW - 1000); ev('2', 'own', NOW - 2000); ev('3', 'sim', NOW - 3000); ev('4', 'st', NOW - 5 * DAY);
 });
@@ -35,10 +35,11 @@ describe('W1692 the Everyone feed', () => {
     const r = await ask('own');
     expect(r).toMatchObject({ status: 200, ok: true, more: true });
     expect(r.events.map((e: any) => e.alias)).toEqual(['Stranger', 'Richie']);
+    expect(r.joined).toMatchObject({ richie: 100, stranger: 300 }); expect(r.joined.mod).toBeUndefined();   // W1693 — only who is in the window
     for (const e of r.events) { expect(e.user_id).toBeUndefined(); expect(e.stranger).toBeUndefined(); }
   });
   it('nobody else: a moderator, a hunter, a made-up id', async () => {
-    for (const u of ['mod', 'st', 'nobody']) { const r = await ask(u); expect(r.status).toBe(403); expect(r.events).toBeUndefined(); }
+    for (const u of ['mod', 'st', 'nobody']) { const r = await ask(u); expect(r.status).toBe(403); expect(r.events).toBeUndefined(); expect(r.joined).toBeUndefined(); }
   });
   it('an older window, and its end', async () => {
     const r = await ask('own', `scope=all&from=${NOW - 6 * DAY}&to=${NOW - 4 * DAY}`);

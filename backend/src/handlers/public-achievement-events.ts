@@ -1207,7 +1207,13 @@ async function everyonesActivity(url: URL, env: Env, session: SessionPayload): P
       LIMIT ?`,
   ).bind(from, to, ALL_ROWS_MAX).all<FeedRow>();
   const older = await env.DB.prepare('SELECT 1 AS ok FROM public_achievement_events WHERE server_created_at < ? LIMIT 1').bind(from).first();
-  return jsonOk({ ok: true, events: toEvents(rows.results ?? [], new Set()), more: !!older });
+  // W1693 (owner 2026-12-29) — the day each of these hunters made their account, by name. In this answer only.
+  const made = await env.DB.prepare(
+    'SELECT alias, created_at FROM users WHERE id IN (SELECT user_id FROM public_achievement_events WHERE server_created_at >= ? AND server_created_at < ?)',
+  ).bind(from, to).all<{ alias: string | null; created_at: number }>();
+  const joined: Record<string, number> = {};
+  for (const u of made.results ?? []) if (u.alias) joined[u.alias.toLowerCase()] = u.created_at;
+  return jsonOk({ ok: true, events: toEvents(rows.results ?? [], new Set()), joined, more: !!older });
 }
 
 export async function handleFriendsActivityGet(

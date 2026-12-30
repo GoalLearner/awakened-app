@@ -169,7 +169,7 @@
 ~1-day streak|1日連続
 ~Power|威力
 ~Foe|敵
-~8K Streak|8千歩連続
+~8K Challenge|8千歩チャレンジ
 ~Starts tomorrow|明日スタート
 ~Starts in {0} days|あと{0}日でスタート
 ~From January 1, walk 8,000 steps every day. How long can you go?|1月1日から毎日8,000歩。何日続けられる？
@@ -196,7 +196,7 @@
 ~8,000 steps a day, 60 days in a row|1日8,000歩、60日連続
 ~8,000 STEPS A DAY|1日8,000歩
 ~60 DAYS IN A ROW|60日連続
-~8K STREAK|8千歩連続
+~8K CHALLENGE|8千歩チャレンジ
 ~The march is yours.|この行軍はお前のものだ。
 ~Yours to keep, even when the streak ends.|連続が途切れても、ずっとあなたのもの。
 ~{0} / {1} days|{0} / {1}日
@@ -207,7 +207,7 @@
 ~Today is saved|今日の分は保存済み
 ~Miss one day and your streak ends. From 7 days up it stays on the board, crossed out.|1日でも逃すと連続は終わり。7日以上の記録は、線を引かれて残る。
 ~From January 1, reach 8,000 steps every day and open the app before midnight to save it. Miss one day and the streak ends, but its row stays on the board, crossed out.|1月1日から毎日8,000歩を歩き、夜12時までにアプリを開いて保存しよう。1日逃すと連続は終わるが、記録は線を引かれてランキングに残る。
-~8K Streak rules|8千歩連続のルール
+~8K Challenge rules|8千歩チャレンジのルール
 ~Walk 8,000 steps every day, starting January 1, 2027.|2027年1月1日から毎日8,000歩を歩く。
 ~Reach 8,000 and open Awakened before midnight, or the day is lost.|8,000歩を達成し、夜12時までにAwakenedを開く。開かないとその日は無効。
 ~Miss one day and the streak ends. No exceptions.|1日でも逃すと連続は終わり。例外なし。

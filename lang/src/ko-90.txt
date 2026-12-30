@@ -158,7 +158,7 @@
 ~Legal|법적 고지
 ~1-day streak|1일 연속
 ~Power|전투력
-~8K Streak|8K 연속 기록
+~8K Challenge|8K 챌린지
 ~Starts tomorrow|내일 시작
 ~Starts in {0} days|{0}일 후 시작
 ~From January 1, walk 8,000 steps every day. How long can you go?|1월 1일부터 매일 8,000걸음을 걸으세요. 얼마나 오래 이어 갈 수 있나요?
@@ -185,7 +185,7 @@
 ~8,000 steps a day, 60 days in a row|60일 연속 하루 8,000걸음
 ~8,000 STEPS A DAY|하루 8,000걸음
 ~60 DAYS IN A ROW|60일 연속
-~8K STREAK|8K 연속 기록
+~8K CHALLENGE|8K 챌린지
 ~The march is yours.|이 행군은 당신의 것입니다.
 ~Yours to keep, even when the streak ends.|연속 기록이 끝나도 계속 당신 것입니다.
 ~{0} / {1} days|{0} / {1}일
@@ -196,7 +196,7 @@
 ~Today is saved|오늘은 저장되었습니다
 ~Miss one day and your streak ends. From 7 days up it stays on the board, crossed out.|하루를 놓치면 연속 기록이 끝납니다. 7일 이상이면 줄이 그어진 채 순위표에 남습니다.
 ~From January 1, reach 8,000 steps every day and open the app before midnight to save it. Miss one day and the streak ends, but its row stays on the board, crossed out.|1월 1일부터 매일 8,000걸음을 채우고 자정 전에 앱을 열어 저장하세요. 하루를 놓치면 연속 기록은 끝나지만, 줄이 그어진 채 순위표에 남습니다.
-~8K Streak rules|8K 연속 기록 규칙
+~8K Challenge rules|8K 챌린지 규칙
 ~Walk 8,000 steps every day, starting January 1, 2027.|2027년 1월 1일부터 매일 8,000걸음을 걸으세요.
 ~Reach 8,000 and open Awakened before midnight, or the day is lost.|8,000걸음을 채우고 자정 전에 Awakened를 여세요. 그러지 않으면 그날은 사라집니다.
 ~Miss one day and the streak ends. No exceptions.|하루를 놓치면 연속 기록이 끝납니다. 예외는 없습니다.

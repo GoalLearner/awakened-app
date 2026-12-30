@@ -13866,7 +13866,7 @@
     return drop.size ? events.filter(function (ev) { return !drop.has(ev); }) : events;
   }
   try { window.__faTopBuckets = _faTopBuckets; } catch (_) {}   // QA
-  function _faGroupedHtml(events, bucket) {   // bucket: how a time names its day (W1692: Everyone names each one)
+  function _faGroupedHtml(events, bucket, joined) {   // bucket: how a time names its day (W1692: Everyone names each one); joined: name -> the day the account was made (the owner's tab only)
     events = _faTopBuckets(events); bucket = bucket || _faDayBucket;
     const days = {};
     const addTo = function (day, ev, ts) {
@@ -13919,7 +13919,7 @@
           return '<div class="fa-hunter' + (hopen ? ' fa-hunter--open' : '') + '">' +
             '<div class="fa-hh" role="button" tabindex="0" data-fa-hunter="' + esc(hkey) + '" aria-expanded="' + (hopen ? 'true' : 'false') + '">' +
               '<span class="board-av" style="--bc:' + col + '">' + esc(_faInitial(h.alias)) + '</span>' +
-              '<div class="fa-hmain"><button type="button" class="fa-hn" data-board-profile="' + esc(h.alias) + '" style="--bc:' + col + '">' + esc(_dn(h.alias)) + _crownFor(h.alias) + '</button><div class="fa-hs">' + _faHunterChips(sorted) + '</div></div>' +
+              '<div class="fa-hmain"><button type="button" class="fa-hn" data-board-profile="' + esc(h.alias) + '" style="--bc:' + col + '">' + esc(_dn(h.alias)) + _crownFor(h.alias) + '</button>' + (joined && joined[h.alias.toLowerCase()] ? '<span class="fa-joined" data-own>' + esc(_faJoined(joined[h.alias.toLowerCase()])) + '</span>' : '') + '<div class="fa-hs">' + _faHunterChips(sorted) + '</div></div>' +
               '<div class="fa-hr2"><span class="fa-ago">' + esc(_guildhallFormatRelativeTs(h.latest)) + '</span><span class="fa-num">' + sorted.length + ' ' + _FA_CAR + '</span></div>' +
             '</div>' +
             '<div class="fa-acts"' + (hopen ? '' : ' hidden') + '>' + _faHunterBodyHtml(sorted) + '</div>' +   // W1321 — in groups
@@ -13932,7 +13932,7 @@
   // activity, two whole days at a time. The server answers the owner's account only; the tab is just hidden for the rest.
   // Kept in memory, never on the phone's disk.
   const _FA_DAY = 86400000, _FA_ALL_FRESH_MS = 60000;
-  let _faAll = { evs: null, from: 0, more: false, at: 0, busy: false, err: '' };
+  let _faAll = { joined: {}, evs: null, from: 0, more: false, at: 0, busy: false, err: '' };
   function _faOwner() {
     let me = ''; try { me = _faSelfAliasLower(); } catch (_) {}
     return !!((_boardMe && _boardMe.role === 'owner') || (me && _crownRosterMap()[me] === 'owner'));
@@ -13943,6 +13943,8 @@
     const d = new Date(ts), n = Math.round((_faMidnight(0) - new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime()) / _FA_DAY);
     return { key: 'd' + n, label: d.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' }), order: n };
   }
+  // W1693 (owner 2026-12-29: "next to their name it shows when they first downloaded the app ... just the date ... that only I can see")
+  function _faJoined(ms) { return new Date(ms).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }); }
   async function _faAllLoad(older) {
     if (_faAll.busy || !(window.Auth && Auth.fetchEveryonesActivity)) return;
     const s = _faAll, first = !older || !s.evs, today = _faMidnight(0);
@@ -13953,6 +13955,7 @@
     s.busy = false;
     if (!r || !r.ok || !Array.isArray(r.events)) { s.err = (r && (r.code || r.error)) || 'NETWORK'; s.at = Date.now(); }
     else {
+      Object.assign(s.joined, r.joined || {});
       if (first) {   // a refresh keeps the older days already on screen
         const old = (s.evs || []).filter(function (e) { return _faTs(e) < from; });
         s.evs = r.events.concat(old); if (!old.length) { s.from = from; s.more = !!r.more; }
@@ -13965,7 +13968,7 @@
     const s = _faAll;
     if (Date.now() - s.at > _FA_ALL_FRESH_MS) _faAllLoad(false);
     if (!s.evs) return s.err && !s.busy ? _failHtml('everyone', s.err) : _skelHtml('rows', 5);
-    return (s.evs.length ? _faGroupedHtml(s.evs.slice().sort(function (a, b) { return _faTs(b) - _faTs(a); }), _faAllBucket) : '<div class="guildhall-activity-empty">Nothing yet.</div>') +
+    return (s.evs.length ? _faGroupedHtml(s.evs.slice().sort(function (a, b) { return _faTs(b) - _faTs(a); }), _faAllBucket, s.joined) : '<div class="guildhall-activity-empty">Nothing yet.</div>') +
       (s.more ? '<button type="button" class="fa-older" data-fa-older' + (s.busy ? ' disabled' : '') + '>Show older</button>' : '');
   }
   function _faOwnerTab() {   // three tabs for the owner, two for everyone else
@@ -19989,9 +19992,9 @@
   // either tile bubbles to closest('#…'). The tower stays floor-accurate via
   // _aoTowerHtml (the static mock hardcoded 7 lit segments; we read live state).
   // W1691 (owner 2026-12-29, idea 10) — the hunter's place on Status follows the day. One of six: 'rest' before the walk, 'walk'
-  // on the road, 'near' with a boss close or ready, 'won' with the goal reached, 'last' when a streak ends tonight, 'away' after
+  // on the road, 'near' with a boss close or ready, 'won' with the goal reached, 'last' when an 8K Streak ends tonight, 'away' after
   // days without the app. The number beside it is always the next thing worth walking to.
-  const SC_NEAR = 1200, SC_AWAY = 3, SC_DAY_KEY = 'hb_scene_day';
+  const SC_NEAR = 1200, SC_AWAY = 3, SC_LAST_FROM = 3, SC_DAY_KEY = 'hb_scene_day';
   function _scAwayDays() {   // days between this visit's day and the one before it
     const now = getDeviceLocalDate(); let m = null;
     try { m = JSON.parse(localStorage.getItem(SC_DAY_KEY) || 'null'); } catch (_) {}
@@ -20008,8 +20011,8 @@
     if (goal && steps >= goal) return { m: 'won', v: n(steps), t: 'steps today' };
     if (hr >= 18) {
       let sk = 0; try { const k = _sk8Kept(); sk = now >= SK8_FROM ? _sk8Now(k && k.me, now) : 0; } catch (_) {}
-      if (sk > 0 && steps < SK8_GOAL) return { m: 'last', v: '', t: n(SK8_GOAL - steps) + ' steps save your 8K Streak' };
-      if (s.count >= 2 && s.risk && !ready && own[0] && own[0].at > steps) return { m: 'last', v: '', t: n(own[0].at - steps) + ' steps save your streak' };
+      // W1693 (owner 2026-12-29): the countdown guards the 8K Streak alone, from its third day on. The day streak has a day off a week.
+      if (sk >= SC_LAST_FROM && steps < SK8_GOAL) return { m: 'last', v: '', t: n(SK8_GOAL - steps) + ' steps save your 8K Streak' };
     }
     if (ready) return { m: 'near', v: 'Ready', t: ready.cfg.name };
     if (next) return { m: next.at - steps <= SC_NEAR && steps > 0 ? 'near' : steps >= 500 ? 'walk' : 'rest', v: n(next.at - steps), t: 'steps to ' + next.cfg.name };
@@ -34150,7 +34153,7 @@
           '<div class="rc-flavor">' + esc(flavor) + '</div>' +
         '</div>' +
         '<div class="forever-mark">' +
-          '<div class="fm-label">' + (earned ? (fromSolo ? 'S-RANK BOSS' : gateN ? 'CO-OP GATE ' + gateN : stN ? '8K STREAK' : 'THE SUMMIT') : 'HALL OF THE FIRST WIELDER') + '</div>' +
+          '<div class="fm-label">' + (earned ? (fromSolo ? 'S-RANK BOSS' : gateN ? 'CO-OP GATE ' + gateN : stN ? '8K CHALLENGE' : 'THE SUMMIT') : 'HALL OF THE FIRST WIELDER') + '</div>' +
           '<div class="fm-name">' + (earned ? 'WORN BY ' : 'FIRST WIELDER: ') + esc(wielder) + '</div>' +
           '<div class="fm-stamp">' + (earned ? (fromSolo ? 'S RANK' : gateN ? 'GATE ' + gateN : stN ? stN + ' DAYS' : 'FLOOR ' + earned.floor) : 'ECLIPSE') + ' \u00b7 ' + esc(dateStamp) + '</div>' +
           '<div class="fm-copy">' + (fromSolo ? 'Taken from ' + esc(bossName) + '.' : gateN ? 'Taken from the gate, with your ally.' : stN ? 'Yours to keep, even when the streak ends.' : 'Your name is now written into the Ascent.') + '</div>' +
@@ -37032,7 +37035,7 @@
   // Signet under floor 100's First Awakened, the Gatewarden's Helm under The Gatewarden (co-op), both at the relic's tier.
   function _clEarnedNode(c) {
     const e = c && c.earned; if (!e) return null;
-    if (e.streak) return { nodeId: 'streak_' + e.streak, name: '8K Streak', rank: c.tier || 'S' };   // W1634
+    if (e.streak) return { nodeId: 'streak_' + e.streak, name: '8K Challenge', rank: c.tier || 'S' };   // W1634
     if (e.gate) return { nodeId: 'gate_' + e.gate, name: e.boss || ('Gate ' + e.gate), rank: c.tier || 'S', coopOnly: true };
     if (e.floor) { let n = ''; try { n = (ASCENT_BOSSES[e.floor] || {}).name || ''; } catch (_) {} return { nodeId: 'floor_' + e.floor, name: n || ('Floor ' + e.floor), rank: c.tier || 'S' }; }
     return null;
@@ -40422,7 +40425,7 @@
       subtitle: 'A new look.',
       items: [
         { emoji: '', title: 'A new look', description: "The game is redrawn in carved metal and stone. Your rank stays at the top, and the tabs are now at the bottom." },
-        { emoji: '', title: '8K Streak', description: "From January 1, reach 8,000 steps every day and open the app before midnight to save it. Miss one day and the streak ends, but its row stays on the board, crossed out." },   // W1632, W1635
+        { emoji: '', title: '8K Challenge', description: "From January 1, reach 8,000 steps every day and open the app before midnight to save it. Miss one day and the streak ends, but its row stays on the board, crossed out." },   // W1632, W1635
         { emoji: '', title: 'Boots of the Sixty-Day March', description: "Walk 8,000 steps a day for 60 days in a row and earn a Mega-Rare pair of boots. Nobody can buy them." },   // W1634
         { emoji: '', title: 'Your daily goal', description: "Pick your number of steps in Today’s Briefing or the Ledger. It stands on your Steps line as a flag, and reaching it pays 10 XP on top of the day's 100." },
         { emoji: '', title: 'Your steps, day by day', description: "The Ledger draws your steps for every week, and Today’s Briefing shows this one. The days you reached your goal are gold." },
@@ -46195,25 +46198,20 @@
   }
   function _daySeed() { try { const s = JSON.parse(localStorage.getItem(DAY_SEED_KEY) || 'null'); return (s && _DAY_RE.test(s.last || '') && Number(s.count) > 0) ? { last: s.last, count: Math.floor(Number(s.count)) } : null; } catch (_) { return null; } }
   function dayStreak() {
-    const days = _winDays(), seed = _daySeed(), now = getDeviceLocalDate();
-    const wonToday = !!days[now], open = !wonToday && !(seed && seed.last === now);   // today is still to play for
-    const run = function (rest) {
-      let d = open ? _dayBefore(now) : now, n = 0;
-      for (let i = 0; i < 3000; i++) {
-        if (seed && d === seed.last) { n += seed.count; break; }
-        if (days[d]) { n++; d = _dayBefore(d); continue; }
-        const wk = _dayWeekKey(d);
-        if (rest[wk]) break;
-        rest[wk] = 1; d = _dayBefore(d);
-      }
-      return n;
-    };
-    const n = run({});
-    // W1693 — it ends tonight only when this week's day off is already used: with today as the day off, the run is shorter
-    const risk = open && n > 0 && run({ [_dayWeekKey(now)]: 1 }) < n;
+    const days = _winDays(), seed = _daySeed(), rest = {};
+    let d = getDeviceLocalDate(), n = 0;
+    const wonToday = !!days[d];
+    if (!wonToday && !(seed && seed.last === d)) d = _dayBefore(d);   // today is still to play for
+    for (let i = 0; i < 3000; i++) {
+      if (seed && d === seed.last) { n += seed.count; break; }
+      if (days[d]) { n++; d = _dayBefore(d); continue; }
+      const wk = _dayWeekKey(d);
+      if (rest[wk]) break;
+      rest[wk] = 1; d = _dayBefore(d);
+    }
     let best = 0;
     try { best = parseInt(localStorage.getItem(DAY_BEST_KEY), 10) || 0; } catch (_) {}
-    return { count: n, best: Math.max(best, n), today: wonToday, risk: risk };
+    return { count: n, best: Math.max(best, n), today: wonToday };
   }
   function _dayStreakSettle() {
     const s = dayStreak();
@@ -71633,7 +71631,7 @@
     } catch (_) {}
   }
 
-  // ── W1632/W1635 — the 8K Streak (owner 2026-12-27) ───────────────────────────────────────────────────────────────────
+  // ── W1632/W1635 — the 8K Challenge, days in a row with 8,000 steps (owner 2026-12-27; named 2026-12-29) ───────────────────────────────────────────────────────────────────
   // "Steps challenge for 2027: How many consecutive days you can walk 8,000 steps in the high scores", "like the Ironman high
   // scores on osrs". His rules, the same day: a day is saved by having its 8,000 steps in the app before midnight ("forgetting to
   // open the app will kill a streak"); an ended streak keeps its own row, crossed out, from 7 days up; the next try is a new row;
@@ -71739,7 +71737,7 @@
       'Ended streaks of 7 days or more stay on the board, crossed out.', 'Start again any time. Each streak gets its own row.', 'Most days ranks first. Ties go to more steps.',
       'Steps typed into Apple Health don\u2019t count.', '60 days in one streak earns the Boots of the Sixty-Day March.'];
     if (getDeviceLocalDate() <= SK8_GRACE) list.push('Late start? Open the app by January 10 and your days since January 1 count.');
-    el.innerHTML = '<div class="sk8-rp" role="dialog" aria-modal="true" aria-label="8K Streak rules"><button type="button" class="sk8-rx" aria-label="Close">\u2715</button><h3>8K Streak rules</h3><ul>' +
+    el.innerHTML = '<div class="sk8-rp" role="dialog" aria-modal="true" aria-label="8K Challenge rules"><button type="button" class="sk8-rx" aria-label="Close">\u2715</button><h3>8K Challenge rules</h3><ul>' +
       list.map((t, i) => i === 2 ? '<li class="sk8-end"><i class="sk8-skull"></i><span>' + esc(t) + '</span></li>' : '<li>' + esc(t) + '</li>').join('') + '</ul></div>';   // W1664 — the skull sits here, not on the board (owner)
     el.addEventListener('click', e => { if (e.target === el || e.target.closest('.sk8-rx')) el.remove(); });
     document.body.appendChild(el);
@@ -71758,7 +71756,7 @@
       (own ? '<span>Earned</span>' : n < goal ? '<span>' + (goal - n) + ' to go</span>' : '') + '</span></span></button>';
   }
   function _sk8Card(me) {
-    const today = getDeviceLocalDate(), box = '<button type="button" class="sk8-i" aria-label="8K Streak rules"><i>i</i></button><div class="sk8-top">';
+    const today = getDeviceLocalDate(), box = '<button type="button" class="sk8-i" aria-label="8K Challenge rules"><i>i</i></button><div class="sk8-top">';
     if (today < SK8_FROM) {
       const left = Math.round((Date.parse(SK8_FROM + 'T00:00:00Z') - Date.parse(today + 'T00:00:00Z')) / 86400000);
       return box + '<span class="sk8-ring is-off"><b>0</b></span><div class="sk8-t"><h3>' + (left === 1 ? 'Starts tomorrow' : 'Starts in ' + left + ' days') +

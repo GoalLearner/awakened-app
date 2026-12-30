@@ -101,7 +101,7 @@ async function feed(page: Page, o: any = {}) {
       (window as any).__asked.push([from, to]);
       if ((window as any).__fail) return { ok: false, code: 'NETWORK' };
       const n = (window as any).__asked.length, mk = (i: number, alias: string, at: number) => ({ id: 'e' + n + '-' + i, alias, rankLabel: 'B-Rank', eventType: 'boss_kill', eventKey: 'steel_wolf', eventLabel: 'defeated The Steel Wolf', eventValue: 1, rarity: 'E', createdAt: new Date(at).toISOString() });
-      return { ok: true, more: n < 2, events: [mk(1, 'stranger1', to - 61_000), mk(2, 'stranger2', to - 61_500), mk(3, 'stranger3', from + 1000)] };
+      return { ok: true, more: n < 2, joined: { stranger1: new Date(2026, 6, 21, 12).getTime() }, events: [mk(1, 'stranger1', to - 61_000), mk(2, 'stranger2', to - 61_500), mk(3, 'stranger3', from + 1000)] };
     };
     document.getElementById('tab-social')!.click(); (document.querySelector('[data-cm-pane="friends"]') as HTMLElement).click(); (window as any).renderGuildActivity();
   }, day);
@@ -117,6 +117,7 @@ test('Everyone: the owner has three tabs; every hunter by day, no likes; Show ol
   await expect(body.locator('[data-fa-like]')).toHaveCount(0);
   await page.locator('#guildhall-activity-section').scrollIntoViewIfNeeded();
   await body.locator('[data-fa-day]').first().click();
+  await expect(body.locator('.fa-joined').first()).toHaveText('Jul 21, 2026');   // W1693
   await page.screenshot({ path: '.t/pics/gh-everyone.png' });
   await page.locator('[data-fa-older]').click();
   await expect(body.locator('.fa-day')).toHaveCount(4);

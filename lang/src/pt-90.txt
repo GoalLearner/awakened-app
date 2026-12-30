@@ -156,7 +156,7 @@
 ~Legal|Legal
 ~1-day streak|Sequência de 1 dia
 ~Power|Poder
-~8K Streak|Sequência 8 Mil
+~8K Challenge|Desafio 8 Mil
 ~Starts tomorrow|Começa amanhã
 ~Starts in {0} days|Começa em {0} dias
 ~From January 1, walk 8,000 steps every day. How long can you go?|A partir de 1º de janeiro, dê 8.000 passos todo dia. Até onde você vai?
@@ -183,7 +183,7 @@
 ~8,000 steps a day, 60 days in a row|8.000 passos por dia, 60 dias seguidos
 ~8,000 STEPS A DAY|8.000 PASSOS POR DIA
 ~60 DAYS IN A ROW|60 DIAS SEGUIDOS
-~8K STREAK|SEQUÊNCIA 8 MIL
+~8K CHALLENGE|DESAFIO 8 MIL
 ~The march is yours.|A marcha é sua.
 ~Yours to keep, even when the streak ends.|É sua para sempre, mesmo quando a sequência acabar.
 ~{0} / {1} days|{0} / {1} dias
@@ -194,7 +194,7 @@
 ~Today is saved|O dia de hoje está salvo
 ~Miss one day and your streak ends. From 7 days up it stays on the board, crossed out.|Perca um dia e sua sequência acaba. A partir de 7 dias, ela fica no placar, riscada.
 ~From January 1, reach 8,000 steps every day and open the app before midnight to save it. Miss one day and the streak ends, but its row stays on the board, crossed out.|A partir de 1º de janeiro, chegue a 8.000 passos todo dia e abra o app antes da meia-noite para salvar. Perca um dia e a sequência acaba, mas sua linha fica no placar, riscada.
-~8K Streak rules|Regras da Sequência 8 Mil
+~8K Challenge rules|Regras do Desafio 8 Mil
 ~Walk 8,000 steps every day, starting January 1, 2027.|Dê 8.000 passos todo dia, a partir de 1º de janeiro de 2027.
 ~Reach 8,000 and open Awakened before midnight, or the day is lost.|Chegue a 8.000 e abra o Awakened antes da meia-noite, ou o dia se perde.
 ~Miss one day and the streak ends. No exceptions.|Perca um dia e a sequência acaba. Sem exceções.
