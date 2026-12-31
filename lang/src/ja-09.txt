@@ -628,3 +628,24 @@
 ~Join and climb on|参加して成長を続ける
 ~Join and climb to C|参加してCランクへ
 ~Cancel anytime. You keep your level and all you earned. C+ gear rests until you return.|いつでも解約できます。レベルも手に入れたものもそのまま残ります。Cランク以上の装備は、戻るまでお休みです。
+~Sunbreaker, Mantle of the Myrmidon King|蟻人の王の外套、サンブレイカー
+~Sunbreaker|サンブレイカー
+~He marched on the sun, and wore what was left of it home.|王は太陽へ進軍し、その残り火をまとって帰還した。
+~A MYTHIC MANTLE, EARNED NOT BOUGHT|買うのではなく勝ち取った、ミシックの外套
+~Mythic items|ミシックアイテム
+~Find a mythic item|ミシックアイテムを見つける
+~A mythic item found|ミシックアイテムを発見
+~{0} S-rank relic · {1} mythic item|Sランク遺物{0}個 · ミシックアイテム{1}個
+~Every boss you beat can leave its shadow: 1 in 5 from E to C, 1 in 10 at B and A, 1 in 15 at S.|倒したボスは影を残すことがあります。E〜Cは5分の1、BとAは10分の1、Sは15分の1の確率です。
+~Assemble a party of four to six hunters. Within 80 hours of the party forming, cover 200,000 verified steps AND climb 200 verified flights between you — the goal never shrinks, so a smaller party each carries a heavier share. Every hunter standing at the kill is credited, and the God may yield one of its three mythic items.|4〜6人のパーティを組みましょう。結成から80時間以内に、全員で合計200,000歩と階段200階分を達成します（要確認）。目標は人数が減っても変わらないため、少人数ほど1人の負担が増えます。最後まで残ったハンター全員に撃破が記録され、3種のミシックアイテムのどれかが落ちることがあります。
+~Any boss, 1 in 750|すべてのボス、750分の1
+~A drop from any boss, 1 in 750|すべてのボスからドロップ、750分の1
+~The Broken Crown|砕けた王冠
+~Lifetime|永久
+~Pay once|1回払い
+~One payment. It never renews.|お支払いは1回だけ。更新はありません。
+~Lifetime — {0} once|永久 — {0}（1回払い）
+~Yearly — {0}/year · SAVE {1}%|年額 — {0}／年 · {1}%お得
+~One payment. It never renews. Cancel your current plan after.|お支払いは1回だけ。更新はありません。購入後、現在のプランを解約してください。
+~If your monthly or yearly plan is still on, cancel it in Settings → Apple ID → Subscriptions.|月額または年額プランがまだ続いている場合は、「設定」→「Apple ID」→「サブスクリプション」で解約してください。
+~Membership is {0}/month, {1}/year or {2} once. Payment is charged to your Apple ID. Monthly and yearly renew automatically unless cancelled at least 24 hours before the end of the current period; manage or cancel anytime in Settings → Apple ID → Subscriptions.|メンバーシップは月額{0}、年額{1}、または1回払い{2}です。料金はApple IDに請求されます。月額と年額は、現在の期間が終わる24時間前までに解約しない限り、自動的に更新されます。設定 → Apple ID → サブスクリプションでいつでも管理・解約できます。

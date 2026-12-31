@@ -23,7 +23,7 @@ const NEW = [
     pool: ['striders_of_the_tideless_road', 'mantle_of_the_long_vigil', 'wraithwind_bow', 'band_of_the_roadkeeper', 'restplate_of_the_wanderer'] },
   { id: 'the_horizon_eater', name: 'The Horizon Eater', rank: 'S', bar: 8500, pct: 2,
     pool: ['watchkeepers_carapace', 'grips_of_the_third_night', 'striders_of_the_waking_march', 'circlet_of_lucid_sleep', 'shroud_of_the_dreaming_court', 'pendant_of_the_seventh_hour',
-      'nightfall_blade', 'reverie_staff', 'vigil_bow'] },   // owner: "S can also drop a mythic as well"
+      'nightfall_blade', 'sunbreaker_mantle', 'vigil_bow'] },   // owner: "S can also drop a mythic as well"
 ];
 
 async function boot(page: Page, ls: Record<string, string> = {}) {

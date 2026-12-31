@@ -828,3 +828,24 @@
 ~Join and climb on|Unisciti e continua a salire
 ~Join and climb to C|Unisciti e sali al rango C
 ~Cancel anytime. You keep your level and all you earned. C+ gear rests until you return.|Annulla quando vuoi. Il livello e tutto ciò che hai guadagnato restano tuoi. L’equipaggiamento C+ riposa finché non torni.
+~Sunbreaker, Mantle of the Myrmidon King|Spezzasole, Manto del Re Mirmidone
+~Sunbreaker|Spezzasole
+~He marched on the sun, and wore what was left of it home.|Marciò contro il sole e tornò a casa indossando ciò che ne restava.
+~A MYTHIC MANTLE, EARNED NOT BOUGHT|UN MANTO MITICO, GUADAGNATO E NON COMPRATO
+~Mythic items|Oggetti mitici
+~Find a mythic item|Trova un oggetto mitico
+~A mythic item found|Un oggetto mitico trovato
+~{0} S-rank relic · {1} mythic item|{0} reliquie di rango S · {1} oggetto mitico
+~Every boss you beat can leave its shadow: 1 in 5 from E to C, 1 in 10 at B and A, 1 in 15 at S.|Ogni boss che sconfiggi può lasciare la sua ombra: 1 su 5 da E a C, 1 su 10 per B e A, 1 su 15 per S.
+~Assemble a party of four to six hunters. Within 80 hours of the party forming, cover 200,000 verified steps AND climb 200 verified flights between you — the goal never shrinks, so a smaller party each carries a heavier share. Every hunter standing at the kill is credited, and the God may yield one of its three mythic items.|Riunisci un gruppo da quattro a sei cacciatori. Entro 80 ore dalla formazione del gruppo, fate 200.000 passi verificati E salite 200 rampe verificate insieme: l’obiettivo non cala mai, quindi in un gruppo più piccolo ognuno porta una parte più pesante. L’uccisione vale per ogni cacciatore presente, e il Dio può cedere uno dei suoi tre oggetti mitici.
+~Any boss, 1 in 750|Qualsiasi boss, 1 su 750
+~A drop from any boss, 1 in 750|Un drop da qualsiasi boss, 1 su 750
+~The Broken Crown|La Corona Spezzata
+~Lifetime|A vita
+~Pay once|Paghi una volta
+~One payment. It never renews.|Un solo pagamento. Non si rinnova mai.
+~Lifetime — {0} once|A vita — {0}, un solo pagamento
+~Yearly — {0}/year · SAVE {1}%|Annuale — {0}/anno · RISPARMI {1}%
+~One payment. It never renews. Cancel your current plan after.|Un solo pagamento. Non si rinnova mai. Poi annulla il piano attuale.
+~If your monthly or yearly plan is still on, cancel it in Settings → Apple ID → Subscriptions.|Se il tuo piano mensile o annuale è ancora attivo, annullalo in Impostazioni → ID Apple → Abbonamenti.
+~Membership is {0}/month, {1}/year or {2} once. Payment is charged to your Apple ID. Monthly and yearly renew automatically unless cancelled at least 24 hours before the end of the current period; manage or cancel anytime in Settings → Apple ID → Subscriptions.|L’abbonamento costa {0}/mese, {1}/anno o {2} in un solo pagamento. Il pagamento viene addebitato sul tuo ID Apple. I piani mensile e annuale si rinnovano automaticamente se non vengono annullati almeno 24 ore prima della fine del periodo in corso; gestiscili o annullali quando vuoi in Impostazioni → ID Apple → Abbonamenti.

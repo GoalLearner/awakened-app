@@ -50,10 +50,10 @@ test.describe('W1361 — set bonuses', () => {
   test('the relics listed are exactly the relics the bonus counts, and the rest of a long set unfolds', async ({ page }) => {
     await open(page, OWNER);
     const all = await page.evaluate(() => { const C = (window as any).Drops.CARDS; return Object.keys(C).filter((id) => C[id].set_id === 'wakeful_vigil').sort(); });
-    expect(all).toHaveLength(13);
+    expect(all).toHaveLength(14);
     expect(await ids(page, 'wakeful_vigil')).toEqual(['nightcrown_of_the_climb', 'amulet_of_the_endless_stair', 'forgewarden_gauntlets', 'signet_of_the_second_awakened']);
     const more = panel(page, 'wakeful_vigil').locator('.set-more');
-    await expect(more).toHaveText('Show 9 more relics');
+    await expect(more).toHaveText('Show 10 more relics');
     await more.click();
     expect((await ids(page, 'wakeful_vigil')).sort()).toEqual(all);
     await more.click();

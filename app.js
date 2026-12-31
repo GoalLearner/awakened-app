@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.17';   // 4.0.16 (build 844) went live 2026-12-31; 845 never shipped, 846 holds it
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.17-w1704';   // 4.0.11
+  const APP_BUILD_TAG = '4.0.17-w1705';   // 4.0.11
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -1016,7 +1016,7 @@
       dropTable:  { mythic: 0.01, ultra_rare: 0.45 },   // W1659 — three days paid the one-day duos' 32%; and every S ultra, the Sovereign's too (no co-op boss had them)
       pool: {
         ultra_rare: ['watchkeepers_carapace', 'grips_of_the_third_night', 'striders_of_the_waking_march', 'circlet_of_lucid_sleep', 'shroud_of_the_dreaming_court', 'pendant_of_the_seventh_hour', 'crown_of_eternal_night', 'mantle_of_the_sovereign', 'greaves_of_the_umbral_throne'],
-        mythic:     ['nightfall_blade', 'reverie_staff', 'vigil_bow'],
+        mythic:     ['nightfall_blade', 'sunbreaker_mantle', 'vigil_bow'],
       },
     },
     // W1340 — the HALF-EACH duos (owner 2026-11-26: "one player can't carry the load"). Drops are their rank's
@@ -1072,7 +1072,7 @@
       dropTable:  { mythic: 0.01, ultra_rare: 0.32 },
       pool: {
         ultra_rare: ['circlet_of_lucid_sleep', 'shroud_of_the_dreaming_court', 'pendant_of_the_seventh_hour'],
-        mythic:     ['reverie_staff'],
+        mythic:     ['sunbreaker_mantle'],
       },
     },
     // W693/W703 — THE GRINNING GOD: the members-only apex raid drop source. A MYTHIC-ONLY
@@ -1090,7 +1090,7 @@
       statDomain: 'VIT',
       dropTable:  { mythic: 0.01 },   // W1659 — owner 2026-12-28: "bring it back down to 1% ... 2% for the MVP"; no ultras. W1200 — owner 2026-11-13: "the rarest of the rarest of weapons ... maybe 2%" (W703 1%)
       mvpDropTable: { mythic: 0.02 }, // W1659 (was 4%) · W1201 — owner 2026-11-13: "Also the mvp gets 4% odds" (the kill's strict-top MVP, flat)
-      pool:       { mythic: ['nightfall_blade', 'reverie_staff', 'vigil_bow'] },
+      pool:       { mythic: ['nightfall_blade', 'sunbreaker_mantle', 'vigil_bow'] },
     },
     // The Holiday Gate (Christmas 2026; owner 2026-12-06: "Steps and flights climbed bosses that everyone is automatically
     // assigned for xp and an exclusive holiday reward"). Every hunter gets both each day while the gate is open, on top of
@@ -1304,7 +1304,7 @@
       statDomain:       'VIT',
       lateAdd:          true,   // kept out of the gate backgrounds, the wardrobe gate goals, the Hunger and the weekly pools
       dropTable:        { mythic: 0.01, ultra_rare: 0.07 },
-      pool:             { mythic: ['nightfall_blade', 'reverie_staff', 'vigil_bow'], ultra_rare: ['watchkeepers_carapace', 'grips_of_the_third_night', 'striders_of_the_waking_march', 'circlet_of_lucid_sleep', 'shroud_of_the_dreaming_court', 'pendant_of_the_seventh_hour'] },
+      pool:             { mythic: ['nightfall_blade', 'sunbreaker_mantle', 'vigil_bow'], ultra_rare: ['watchkeepers_carapace', 'grips_of_the_third_night', 'striders_of_the_waking_march', 'circlet_of_lucid_sleep', 'shroud_of_the_dreaming_court', 'pendant_of_the_seventh_hour'] },
     },
 
     // v3 Phase 1z.67 — first dual-condition C-rank boss. Requires
@@ -1691,7 +1691,7 @@
     // art-less gracefully if one ever goes missing).
     // Single-key dropTable follows the Grinning God precedent.
     // W1659 — owner 2026-12-28 on the S gate's drops: "it just seems like a low effort job". How a boss is beaten decides what it drops:
-    // power (calories, Erebus) the Sovereign's set and Nightfall, walking the Watch's set and Vigil, sleep the Dreaming Court's and Reverie.
+    // power (calories, Erebus) the Sovereign's set and Nightfall, walking the Watch's set and Vigil, sleep the Dreaming Court's and Sunbreaker.
     // The Horizon Eater keeps both sets and every mythic: the only solo way to the sleep set without a watch.
     the_starved_sentinel: {
       id:               'the_starved_sentinel',
@@ -1945,7 +1945,7 @@
       poolOfRank:       true,
       weekJackpot:      0.10,   // W1073 — the S jackpot, rank S
       pool:             { ultra_rare: ['circlet_of_lucid_sleep', 'shroud_of_the_dreaming_court', 'pendant_of_the_seventh_hour'] },   // W1659
-      jackpotMythic:    ['reverie_staff'],
+      jackpotMythic:    ['sunbreaker_mantle'],
       statDomain:       'WILL',
     },
   };
@@ -3354,7 +3354,7 @@
   const WEEK_JACKPOT = {
     mythicShare: 0.1,
     regalia: ['crown_of_eternal_night', 'mantle_of_the_sovereign', 'greaves_of_the_umbral_throne'],
-    mythic:  ['nightfall_blade', 'reverie_staff', 'vigil_bow'],
+    mythic:  ['nightfall_blade', 'sunbreaker_mantle', 'vigil_bow'],
   };
   function _weekBossIds() { return Object.keys(BOSSES).filter(function (id) { return _isWeekBoss(BOSSES[id]); }); }
   function _weekBossKey(nowMs) { try { return lbGetCurrentWeekStartPT(nowMs); } catch (_) { return null; } }
@@ -6044,19 +6044,23 @@
     // engine power 1.15×(42+4)=52.9, EXACTLY Duskforge, a gap the F100 sim
     // already certifies as converged vs Nightfall (parity at Σ42 would need
     // STR 14, which is not a caster). Ultras sit on the S band (Σ36-37).
-    reverie_staff: {
-      id: 'reverie_staff',
-      name: 'Reverie, Staff of the Dreaming Court',
-      slot: 'weapon',
+    // W1705 — SUNBREAKER (owner 2026-12-31: "replace this item with either a mythic amulet or mythic cape ... stronger than the
+    // current fully upgraded Best in Slot item by at least 10+ power and more strength", "it should be considered a strength item",
+    // "Same bosses will drop it as well", "Yes, Sunbreaker is good"). It takes Reverie's place everywhere it dropped; nobody owned
+    // Reverie (loadInventory turns one found on an older version into this). Full power 17 / 17 / 17 = 78 PWR; the best cape was the
+    // Shroud, 5 STR and 63. It counts toward Wakeful Vigil, as the mantle it replaces does, so nobody loses that set.
+    sunbreaker_mantle: {
+      id: 'sunbreaker_mantle',
+      name: 'Sunbreaker, Mantle of the Myrmidon King',
+      slot: 'cape',
       source_boss: 'the_sleepless_crown',
       rarity: 'mythic',
       tier: 'S',
-      flavor: 'Cut from the bedpost of the throne the Crown never used. It casts with the weight of every dream he refused — and they are legion. The first Mythic focus in existence.',
-      art_path: 'assets/items/reverie_staff.webp',
-      // W1509 (owner 2026-12-10: Reverie and Vigil "have to be on [Nightfall's] level" — the twin strike, and "mythics are fully upgraded upon drop ... make sure they are all the same power level"): Nightfall's PWR at max level (71: STR 17×2.3 + 28×1.15) — STR 4 + 51 other stats (+3 INT at max) = 71
-      bonuses:       { str: 4, vit: 16, int: 19, focus: 8, will: 8, wlt: 0 },
-      bonus_ranges:  { str: [2,6], vit: [13,19], int: [16,22], focus: [6,10], will: [6,10], wlt: [0,0] },
-      set_id: null, required_level: null, special_effect: 'Dreamfall: your signature spell lands twice.',
+      flavor: 'He marched on the sun, and wore what was left of it home.',
+      art_path: 'assets/items/sunbreaker_mantle.webp',
+      bonuses:       { str: 13, vit: 10, int: 3, focus: 7, will: 6, wlt: 0 },
+      bonus_ranges:  { str: [13,13], vit: [10,10], int: [3,3], focus: [7,7], will: [6,6], wlt: [0,0] },
+      set_id: 'wakeful_vigil', required_level: null, special_effect: null,
       on_equip: null, cooldown_seconds: null,
     },
     vigil_bow: {
@@ -8489,7 +8493,7 @@
   // `bars` (steps, flights, sleep in minutes), the gate's damage (pct) and yours (my_pct), and asks the phone for its
   // flights and sleep per day of the week (POST /v1/worldgate/effort; the server caps each day and never lowers a total).
   const WG_EFFORT_KEY = 'hb_wg_effort_sent';   // the last day lists this phone sent (week|flights|sleep)
-  const WG_MYTHICS = ['nightfall_blade', 'reverie_staff', 'vigil_bow'];
+  const WG_MYTHICS = ['nightfall_blade', 'sunbreaker_mantle', 'vigil_bow'];
   let _wgEffortBusy = false;
   function _wgThree(c) { return !!(c && c.bars && c.bars.steps && c.bars.flights && c.bars.sleep); }
   function _wgHrs(min) { const h = Math.max(0, Number(min) || 0) / 60; return (h >= 100 ? Math.round(h) : Math.round(h * 10) / 10).toLocaleString('en-US') + 'h'; }
@@ -9142,7 +9146,7 @@
         }).join('') + '</div>' + wallHtml + '</div>'
       : three
       ? '<div class="mu-kill"><div class="mu-kb"><p class="mu-kl">The Kill Wall</p><p>' + wl + '% of the damage by Sunday.</p></div>' +
-        '<div class="mu-kb"><p class="mu-kl">The bounty<b>' + _wgFmt(c.souls || 200) + ' souls each</b></p><p>' + oddTxt(odds.s_tier) + ' S-rank relic · ' + oddTxt(odds.mythic) + ' mythic weapon</p></div>' +
+        '<div class="mu-kb"><p class="mu-kl">The bounty<b>' + _wgFmt(c.souls || 200) + ' souls each</b></p><p>' + oddTxt(odds.s_tier) + ' S-rank relic · ' + oddTxt(odds.mythic) + ' mythic item</p></div>' +
         '<div class="mu-kb"><p class="mu-kl">MVPs</p><p>Top 3 by damage.</p></div>' + wallHtml + '</div>'
       : '<div class="mu-kill"><div class="mu-kb"><p class="mu-kl">The Kill Wall</p><p>' + _wgFmt(floor) + ' steps by Sunday.</p></div>' +
         '<div class="mu-kb"><p class="mu-kl">The bounty<b>' + _wgFmt(c.souls || 200) + ' souls each</b></p></div>' +
@@ -9787,7 +9791,7 @@
   //
   // W1047 (owner 2026-10-12: "random events like getting pet drops in RPGs") — A SHADOW IS A
   // DROP NOW, NOT A TASK. The extraction window above is retired: every solo kill ROLLS for
-  // that boss's shadow, 1 in SHADOW_DROP_ONE_IN, the same on every boss, and it is pure luck
+  // that boss's shadow, by the boss's rank (SHADOW_ONE_IN, W1705), and it is pure luck
   // (owner's three calls: random only, 1 in 20, no bad-luck protection; W1065 made it 1 in 10, W1111 1 in 5). A hit plays the ARISE
   // ceremony after the kill's own result screen. Nothing is said on a miss.
   //   - Still one shadow per boss, forever; slots, power, loyalty: all unchanged.
@@ -9844,16 +9848,19 @@
   function _shSlotsFor(rankId) { return (rankId === 'S' || rankId === 'S+') ? _shSoloCount() : (SHADOW_SLOTS[rankId] || 1); }
   const SHADOW_WINDOW_MS = 48 * 3600 * 1000;   // legacy windows only (W1047)
   const SHADOW_DORMANT_DAYS = 3;
-  const SHADOW_DROP_ONE_IN = 5;                // W1111 (owner 2026-10-29: "they should be better odds", picked 1 in 5); W1065 was 10, W1047 20
+  // W1705 (owner 2026-12-31: "That's a good drop rate proposal") — by the boss's rank: E to C keep W1111's 1 in 5 (his "they should
+  // be better odds"), B and A 1 in 10, S 1 in 15. It was 1 in 5 on every boss; W1065 10, W1047 20.
+  const SHADOW_ONE_IN = { E: 5, D: 5, C: 5, B: 10, A: 10, S: 15 };
+  function _shOneIn(bossId) { return SHADOW_ONE_IN[String((BOSSES[bossId] || {}).rank || 'E').charAt(0)] || 5; }
   // The dice. window.__shadowDice stands in for them in the test suite, which pins them to
   // "never" so a kill in some other spec cannot raise a ceremony by chance.
-  function _shadowRolls() {
+  function _shadowRolls(bossId) {
     try {
       const dice = (typeof window.__shadowDice === 'function') ? window.__shadowDice : Math.random;
-      return dice() < 1 / SHADOW_DROP_ONE_IN;
+      return dice() < 1 / _shOneIn(bossId);
     } catch (_) { return false; }
   }
-  const SHADOW_HOW = 'Every boss you beat has a 1 in ' + SHADOW_DROP_ONE_IN + ' chance to leave its shadow.';
+  const SHADOW_HOW = 'Every boss you beat can leave its shadow: 1 in 5 from E to C, 1 in 10 at B and A, 1 in 15 at S.';
   function _shLoad() {
     try {
       const s = JSON.parse(localStorage.getItem(SHADOWS_KEY) || 'null') || {};
@@ -9919,7 +9926,7 @@
       const s = _shLoad();
       if (s.extracted[bossId] || s.pending[bossId]) return;   // one shadow per boss, forever
       if (_newHunterQuiet()) return;                          // W940 — day one stays quiet: no roll
-      if (!_shadowRolls()) return;                            // nothing is said on a miss
+      if (!_shadowRolls(bossId)) return;                            // nothing is said on a miss
       // Won. Kept as `pending` until its ceremony has played, so a closed app cannot lose it.
       s.pending[bossId] = Date.now();
       delete s.windows[bossId];                               // a window left from the old rule is moot
@@ -17914,8 +17921,8 @@
     { id: 'bg-sunken',                  rank: 'B', one: 50 },
     { id: 'avatar-skin-drowned.png',    rank: 'B', one: 100 },
     { id: 'avatar-skin-empress.png',    boss: 'erebus_the_shadow_sovereign', one: 25 },
-    // W1568 — owner 2026-12-20: four premium backgrounds, from any boss at all, 1 in 200 each
-    { id: 'bg-army', any: 1, one: 200 }, { id: 'bg-frostgate', any: 1, one: 200 }, { id: 'bg-dragon', any: 1, one: 200 }, { id: 'bg-palace', any: 1, one: 200 },
+    // W1568 — owner 2026-12-20: four premium backgrounds, from any boss at all; 1 in 750 each since W1705 (owner 2026-12-31; was 1 in 200)
+    { id: 'bg-army', any: 1, one: 750 }, { id: 'bg-frostgate', any: 1, one: 750 }, { id: 'bg-dragon', any: 1, one: 750 }, { id: 'bg-palace', any: 1, one: 750 },
   ];
   const LOOK_DROPS_KEY = 'hb_look_drops_v1';   // ids found (in the cloud save)
   function _looksFound() { try { const a = JSON.parse(localStorage.getItem(LOOK_DROPS_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (_) { return []; } }
@@ -32100,6 +32107,10 @@
             : {},
           reveal_queue:         Array.isArray(parsed.reveal_queue) ? parsed.reveal_queue : [],
         };
+        // W1705 — a Reverie found on an older version is a Sunbreaker now
+        const _rev = _inventory.cards.reverie_staff, _sb = _inventory.cards.sunbreaker_mantle;
+        if (_rev && _rev.count > 0 && !(_sb && _sb.count > 0)) _inventory.cards.sunbreaker_mantle = _rev;
+        delete _inventory.cards.reverie_staff;
         // Backfill stub entries for any cards in CARDS that aren't in
         // saved state — happens when new cards are added in a release
         // post-deploy. Existing card entries are preserved as-is.
@@ -32359,7 +32370,7 @@
     return best;
   }
   // W1427 — owner 2026-12-03: "I also want to have the mythic weapons already fully upgraded with their special attack
-  // already locked in...instead of having to pay for upgrades on those weapons". A mythic weapon (Nightfall, Reverie,
+  // already locked in...instead of having to pay for upgrades on those weapons". A mythic item (Nightfall, Sunbreaker,
   // Vigil, and any future one) is always at the top level, so its special attack is always on.
   // W1435 — owner the same day: "mythic items are already fully upgraded - no matter what". EVERY mythic now: the Signet
   // and the Gatewarden's Helm too. Levels already paid on the Signet come back once (_mythicWeaponMax).
@@ -32531,7 +32542,7 @@
     // W686 — the mythic caster weapons price at Nightfall's hand-set base (the
     // RELIC_GRIND_BASE table has no mythic row; an unpriced mythic would fall
     // through to base=null → a null-priced buyable, the W685 audit footgun).
-    if (card.id === 'reverie_staff' || card.id === 'vigil_bow') return 88000;
+    if (card.id === 'sunbreaker_mantle' || card.id === 'vigil_bow') return 88000;
     const tierTbl = RELIC_GRIND_BASE[card.tier] || RELIC_GRIND_BASE.C;
     const base = (tierTbl[card.rarity] != null) ? tierTbl[card.rarity] : null;
     if (base == null) return null; // only rare/ultra are priced (commons untradeable)
@@ -32593,7 +32604,7 @@
   // of 5.8k+ per ultra dupe) now banks 88k in weeks — first player bought it
   // outright 2026-07-11 off ~90k of dupe sales, skipping the endgame hunt with
   // a tap. Buying is closed; the 1% drop and selling an owned copy are untouched.
-  const DROP_ONLY_RELICS = { nightfall_blade: true, reverie_staff: true, vigil_bow: true };   // W686 — mythics are never buyable (W645 dupe-sell lesson)
+  const DROP_ONLY_RELICS = { nightfall_blade: true, sunbreaker_mantle: true, vigil_bow: true };   // W686 — mythics are never buyable (W645 dupe-sell lesson)
   // W693 — mythic weapons are TROPHY-ONLY: earned, equippable, and upgradable, but NEVER
   // sellable (owner: "trophy and equipable"). Distinct from DROP_ONLY (which blocks BUY):
   // trophy blocks SELL. Keyed on rarity so every mythic — the three uncapped raid weapons
@@ -34211,7 +34222,7 @@
           '</div></div>' +
         '</div>' +
         '<div class="rc-beats">' +
-          '<div class="rc-flex">' + (earned ? 'EARNED, NOT BOUGHT</div>' : 'DROP RATE <span class="odo" id="megaOdo">1%</span>\u00a0 \u2014 \u00a0' + (card && card.id === 'nightfall_blade' ? 'A MYTHIC BLADE, EARNED NOT BOUGHT' : card && card.id === 'reverie_staff' ? 'A MYTHIC FOCUS, EARNED NOT BOUGHT' : card && card.id === 'vigil_bow' ? 'A MYTHIC BOW, EARNED NOT BOUGHT' : 'A MYTHIC OF THE REALM') + '</div>') +   // W693 \u2014 mythics are uncapped now; no "1 of 1"/"only in existence" claims
+          '<div class="rc-flex">' + (earned ? 'EARNED, NOT BOUGHT</div>' : 'DROP RATE <span class="odo" id="megaOdo">1%</span>\u00a0 \u2014 \u00a0' + (card && card.id === 'nightfall_blade' ? 'A MYTHIC BLADE, EARNED NOT BOUGHT' : card && card.id === 'sunbreaker_mantle' ? 'A MYTHIC MANTLE, EARNED NOT BOUGHT' : card && card.id === 'vigil_bow' ? 'A MYTHIC BOW, EARNED NOT BOUGHT' : 'A MYTHIC OF THE REALM') + '</div>') +   // W693 \u2014 mythics are uncapped now; no "1 of 1"/"only in existence" claims
           '<div class="rc-onlypill">\u25c6 MYTHIC \u00b7 ' + (earned ? 'UNTRADEABLE' : 'TROPHY OF THE HUNT') + '</div>' +
           '<div class="rc-source">' + (stN ? '' : earned && !gateN ? 'CLEARED: ' : 'DEFEATED: ') + esc(bossUpper) + '</div>' +
           '<div class="rc-stats">' + _megaStatBadges(card) + (function () {   // W1509 — each mythic's twin strike: Eclipse, Dreamfall, Twin Shot
@@ -36437,7 +36448,7 @@
     // nothing else is sent: one refused event would sink the whole batch beside it (W1117).
     if (!_pv) try {
       const _myCard = card && card.rarity === 'mythic' ? ((typeof CARDS !== 'undefined' && CARDS[card.id]) || card) : null;
-      if (_myCard && ['nightfall_blade', 'reverie_staff', 'vigil_bow'].indexOf(_myCard.id) !== -1
+      if (_myCard && ['nightfall_blade', 'sunbreaker_mantle', 'vigil_bow'].indexOf(_myCard.id) !== -1
           && typeof _queuePublicAchievementEvent === 'function') {
         _queuePublicAchievementEvent({
           eventType:       'mythic_drop',
@@ -37164,7 +37175,7 @@
     // W697 — pool-driven boss nodes (the Grinning God). Its drop pool is the THREE
     // EXISTING mythics whose CARDS.source_boss point at their canonical bosses, so the
     // loop above never makes a node for it. Emit a display-only `shared` node so the
-    // members raid shows its drop table (Nightfall/Reverie/Vigil). It is EXCLUDED from
+    // members raid shows its drop table (Nightfall/Sunbreaker/Vigil). It is EXCLUDED from
     // the rank + overview aggregates so those same mythics aren't double-counted (they
     // already tally under Erebus / The Sleepless Crown).
     const _poolBossIds = {};
@@ -37725,7 +37736,7 @@
   // W1471 — the mythics' 3D relics (Blender turns of a model built from each painting).
   // 'sm' = 300px loop for the Items tiles, '' = 600px loop for the preview; reduced
   // motion gets the still. Owned mythics keep their painted art.
-  const RELIC_3D = { nightfall_blade: 1, reverie_staff: 1, vigil_bow: 1, signet_of_the_second_awakened: 1, gatewarden_helm: 1, boots_of_the_sixty_day_march: 1 };
+  const RELIC_3D = { nightfall_blade: 1, sunbreaker_mantle: 1, vigil_bow: 1, signet_of_the_second_awakened: 1, gatewarden_helm: 1, boots_of_the_sixty_day_march: 1 };
   function _relic3d(id) { return !!(id && RELIC_3D[id]); }
   function _relic3dHtml(id, size, cls) {
     const base = 'assets/relics3d/' + id;
@@ -45649,7 +45660,7 @@
         eventType: 'ultra_rare_drop', eventKey: 'ultra_rare', eventLabel: 'looted an ultra-rare item',
         eventValue: null, rarity: null, clientEventId: 'ultra_rare:' + fresh, clientCreatedAt: at,
       });
-    } else if (card.rarity === 'mythic' && ['nightfall_blade', 'reverie_staff', 'vigil_bow'].indexOf(card.id) !== -1) {
+    } else if (card.rarity === 'mythic' && ['nightfall_blade', 'sunbreaker_mantle', 'vigil_bow'].indexOf(card.id) !== -1) {
       const c = (typeof CARDS !== 'undefined' && CARDS[card.id]) || card;   // the server takes the catalog name only (W1229)
       _queuePublicAchievementEvent({
         eventType: 'mythic_drop', eventKey: c.id, eventLabel: 'found ' + c.name,
@@ -46365,7 +46376,14 @@
       const y = _iapAmounts[Auth.PREMIUM_PRODUCTS.yearly], m = _iapAmounts[Auth.PREMIUM_PRODUCTS.monthly];
       if (y && m && y.price > 0 && m.price > 0) return y.currency === m.currency ? Math.floor(100 - y.price / m.price / 12 * 100) : 0;
     } catch (_) {}
-    return _premiumPriceStr('yearly') === '$24.99' && _premiumPriceStr('monthly') === '$3.99' ? 47 : 0;
+    return _premiumPriceStr('yearly') === '$24.99' && _premiumPriceStr('monthly') === '$4.99' ? 58 : 0;
+  }
+  // W1705 (owner 2026-12-31): three plans, Lifetime first. It shows only when the store has it and the server knows it.
+  function _mbLife() { try { return Auth.sellsLifetime() ? _iapPrices[Auth.PREMIUM_PRODUCTS.lifetime] || '' : ''; } catch (_) { return ''; } }
+  function _mbSafe(sel) { return sel === 'lifetime' ? 'One payment. It never renews.' : 'Cancel anytime. You keep your level and all you earned. C+ gear rests until you return.'; }
+  function _mbTerms(mo, yr, life) {   // what Apple asks a paywall to say
+    return 'Membership is ' + esc(mo) + (life ? '/month, ' + esc(yr) + '/year or ' + esc(life) + ' once. Payment is charged to your Apple ID. Monthly and yearly renew' : '/month or ' + esc(yr) + '/year. Payment is charged to your Apple ID. It renews') +
+      ' automatically unless cancelled at least 24 hours before the end of the current period; manage or cancel anytime in Settings → Apple ID → Subscriptions.';
   }
   function _mbRoad(past, mine) {   // what joining brings: today, at the next win, this week
     const r = past ? getRank(totalPoints).id : 'C', b = MB_HUNT[r] || MB_HUNT.C, crest = function (x) { return 'assets/forge/crest-' + (x === 'S+' ? 'sp' : x.toLowerCase()) + '.webp'; };
@@ -46377,23 +46395,22 @@
       row(getBossArtPath(b), 'This week', 'Hunt ' + esc(BOSSES[b].name), 'is-pic') + '</div>';
   }
   function _mbOfferHtml(sel, what) {
-    const past = _pastFree() && _capped(), mo = _premiumPriceStr('monthly'), yr = _premiumPriceStr('yearly'), pm = _mbPerMonth(), save = _mbSave(), it = what && _mbItem(what);
+    const past = _pastFree() && _capped(), mo = _premiumPriceStr('monthly'), yr = _premiumPriceStr('yearly'), pm = _mbPerMonth(), save = _mbSave(), life = _mbLife(), it = what && _mbItem(what);
     let kills = 0; try { kills = _publicAchievementsSummary().bossesSlainTotal || 0; } catch (_) {}
     const st = function (n, l) { return '<span><b>' + _hxN(n) + '</b> ' + l + '</span>'; };
     const plan = function (k, name, price, sub, tag) {
-      return '<button type="button" class="mb-plan" role="radio" aria-checked="' + (sel === k) + '" data-mb-plan="' + k + '"><i aria-hidden="true"></i><span>' + name + (sub ? '<em>' + sub + '</em>' : '') + '</span><b>' + esc(price) + '</b>' + (tag ? '<u>' + tag + '</u>' : '') + '</button>';
+      return '<button type="button" class="mb-plan' + (tag ? ' is-tag' : '') + '" role="radio" aria-checked="' + (sel === k) + '" data-mb-plan="' + k + '"><i aria-hidden="true"></i><span>' + name + (sub ? '<em>' + sub + '</em>' : '') + '</span><b>' + esc(price) + '</b>' + (tag ? '<u>' + tag + '</u>' : '') + '</button>';
     };
     return (it ? '<div class="mb-head"><h2 id="mb-h">' + esc(it.n) + '</h2><p class="mb-sub">You earned it. Members wear it.</p></div>' :
       '<div class="mb-me" aria-hidden="true"><img src="' + esc(getAvatarSrc()) + '" alt=""></div>' +
       '<div class="mb-head"><h2 id="mb-h">' + (past ? 'Your climb is paused' : 'C rank is one win away') + '</h2>' +
       '<div class="mb-stats">' + st(totalPoints, 'XP') + st(kills, 'Bosses slain') + st(Object.keys(_winDays()).length, 'Days hunted') + '</div></div>' +
       _mbRoad(past, (_mbOwned())[0])) +
-      '<div class="mb-plans" role="radiogroup" aria-label="Membership">' + plan('yearly', 'Yearly', yr, pm ? esc(pm) + ' a month' : '', save >= 5 ? 'Save ' + save + '%' : '') + plan('monthly', 'Monthly', mo) + '</div>' +
+      '<div class="mb-plans" role="radiogroup" aria-label="Membership">' + (life ? plan('lifetime', 'Lifetime', life, 'Pay once') : '') + plan('yearly', 'Yearly', yr, pm ? esc(pm) + ' a month' : '', save >= 5 ? 'Save ' + save + '%' : '') + plan('monthly', 'Monthly', mo) + '</div>' +
       '<button type="button" class="mb-go" data-mb-buy>' + (it ? 'Join and wear it' : past ? 'Join and climb on' : 'Join and climb to C') + '</button>' +
-      '<p class="mb-safe">Cancel anytime. You keep your level and all you earned. C+ gear rests until you return.</p>' +
+      '<p class="mb-safe">' + _mbSafe(sel) + '</p>' +
       '<button type="button" class="mb-later" data-mb-close>Keep playing at ' + esc(_mbDivision()) + '</button>' +
-      '<p class="mb-fine">Membership is ' + esc(mo) + '/month or ' + esc(yr) + '/year. Payment is charged to your Apple ID. It renews automatically unless cancelled at least 24 hours before the ' +
-        'end of the current period; manage or cancel anytime in Settings → Apple ID → Subscriptions.</p>' +
+      '<p class="mb-fine">' + _mbTerms(mo, yr, life) + '</p>' +
       '<p class="mb-links"><button type="button" data-mb-restore>Restore Purchases</button><button type="button" data-mb-url="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use</button><button type="button" data-mb-url="' + esc(AWAKENED_PRIVACY_POLICY_URL) + '">Privacy Policy</button></p>';
   }
   function _mbOffer(what) {
@@ -46436,6 +46453,7 @@
     if (t.hasAttribute('data-mb-plan')) {
       o._sel = t.getAttribute('data-mb-plan');
       o.querySelectorAll('[data-mb-plan]').forEach(function (b) { b.setAttribute('aria-checked', String(b === t)); });
+      o.querySelector('.mb-safe').textContent = _txt(_mbSafe(o._sel));
       try { _hapticTick('SELECT'); } catch (_) {}
     } else if (t.hasAttribute('data-mb-buy')) {
       t.disabled = true;
@@ -54699,7 +54717,7 @@
   // screen as a real drop in its preview form: nothing is granted, saved or announced.
   function previewMegaRare() {
     if (_revealActive) return;
-    const ids = ['nightfall_blade', 'reverie_staff', 'vigil_bow', 'signet_of_the_second_awakened', 'gatewarden_helm', 'boots_of_the_sixty_day_march'];
+    const ids = ['nightfall_blade', 'sunbreaker_mantle', 'vigil_bow', 'signet_of_the_second_awakened', 'gatewarden_helm', 'boots_of_the_sixty_day_march'];
     let i = 0;
     const next = function () {
       const c = CARDS[ids[i++]];
@@ -70383,7 +70401,7 @@
     // fx = where the hunter card looks across the art (0-100, absent = the middle): the subject lands beside the hunter
     // W1565 — the five floors past it, the boss drops (LOOK_DROPS) and three more milestones
     { id: 'bg-floor101',  name: 'The Storm Isle',     need: 'Clear Floor 101', fx: 62 },
-    { id: 'bg-floor102',  name: "The Dragon's Lair",  need: 'Clear Floor 102', fx: 54 },
+    { id: 'bg-floor102',  name: 'The Broken Crown',   need: 'Clear Floor 102', fx: 66 },   // W1705 — owner: "we already have a dragon background"; the King Black Dragon's empty throne
     { id: 'bg-floor103',  name: 'The Eclipse Throne', need: 'Clear Floor 103', fx: 41 },
     { id: 'bg-floor104',  name: "The Alchemist's Vial", need: 'Clear Floor 104' },
     { id: 'bg-floor105',  name: 'The Last Tower',     need: 'Clear Floor 105', fx: 10 },   // W1573 — owner: the tower centred on the card
@@ -70507,7 +70525,7 @@
         case 'bg-founder':   return !!(window.Auth && typeof Auth.founderSeq === 'function' && Auth.founderSeq() > 0);
         // W714 — own ALL mega-rares (vs bg-mega = own ANY one). Rarity-driven so it
         // becomes "all N" automatically if a 4th mythic is ever added. Today: exactly 3
-        // (nightfall_blade, reverie_staff, vigil_bow).
+        // (nightfall_blade, sunbreaker_mantle, vigil_bow).
         case 'bg-allmega': {
           if (typeof getInventory !== 'function') return false;
           const inv = getInventory().cards || {};
@@ -73985,7 +74003,7 @@
     { id: 'bg-floor100',  g: 'climb', w: 1, req: 'Clear Floor 100',            cond: 'Clear Floor 100 of the Ascent',          k: 'num',  stat: 'floor',  goal: 100,  lab: 'Highest floor', pos: '50% 45%', line: 'Floor 100 cleared' },
     // W1565 — one a floor past the summit
     { id: 'bg-floor101',  g: 'climb',       req: 'Clear Floor 101',            cond: 'Clear Floor 101 of the Ascent',          k: 'num',  stat: 'top',    goal: 101,  lab: 'Highest floor', pos: '78% 40%', line: 'Floor 101 cleared' },
-    { id: 'bg-floor102',  g: 'climb',       req: 'Clear Floor 102',            cond: 'Clear Floor 102 of the Ascent',          k: 'num',  stat: 'top',    goal: 102,  lab: 'Highest floor', pos: '45% 35%', line: 'Floor 102 cleared' },
+    { id: 'bg-floor102',  g: 'climb',       req: 'Clear Floor 102',            cond: 'Clear Floor 102 of the Ascent',          k: 'num',  stat: 'top',    goal: 102,  lab: 'Highest floor', pos: '78% 30%', line: 'Floor 102 cleared' },
     { id: 'bg-floor103',  g: 'climb',       req: 'Clear Floor 103',            cond: 'Clear Floor 103 of the Ascent',          k: 'num',  stat: 'top',    goal: 103,  lab: 'Highest floor', pos: '54% 30%', line: 'Floor 103 cleared' },
     { id: 'bg-floor104',  g: 'climb',       req: 'Clear Floor 104',            cond: 'Clear Floor 104 of the Ascent',          k: 'num',  stat: 'top',    goal: 104,  lab: 'Highest floor', pos: '62% 40%', line: 'Floor 104 cleared' },
     { id: 'bg-floor105',  g: 'climb', w: 1, req: 'Clear Floor 105',            cond: 'Clear Floor 105, the top of the tower',  k: 'num',  stat: 'top',    goal: 105,  lab: 'Highest floor', pos: '50% 35%', line: 'Floor 105 cleared' },
@@ -73999,11 +74017,11 @@
     { id: 'bg-cherry',    g: 'hunt',        req: 'D-rank bosses, 1 in 100',    cond: 'A drop from any D-rank boss, 1 in 100',  k: 'drop', one: 100,                                     pos: '48% 40%', line: 'A D-rank boss drop' },
     { id: 'bg-bloodmoon', g: 'hunt',        req: 'C-rank bosses, 1 in 100',    cond: 'A drop from any C-rank boss, 1 in 100',  k: 'drop', one: 100,                                     pos: '74% 45%', line: 'A C-rank boss drop' },
     { id: 'bg-sunken',    g: 'hunt',        req: 'B-rank bosses, 1 in 50',     cond: 'A drop from any B-rank boss, 1 in 50',   k: 'drop', one: 50,                                      pos: '72% 70%', line: 'A B-rank boss drop' },
-    // W1568 — owner 2026-12-20: these four are premium, a drop from any boss, 1 in 200 each
-    { id: 'bg-army',       g: 'hunt',        req: 'Any boss, 1 in 200',         cond: 'A drop from any boss, 1 in 200',         k: 'drop', one: 200,                                     pos: '52% 45%', line: 'A boss drop' },   // W1568
-    { id: 'bg-frostgate',  g: 'hunt',        req: 'Any boss, 1 in 200',         cond: 'A drop from any boss, 1 in 200',         k: 'drop', one: 200,                                     pos: '70% 45%', line: 'A boss drop' },   // W1568
-    { id: 'bg-dragon',     g: 'hunt',        req: 'Any boss, 1 in 200',         cond: 'A drop from any boss, 1 in 200',         k: 'drop', one: 200,                                     pos: '50% 30%', line: 'A boss drop' },   // W1568
-    { id: 'bg-palace',     g: 'hunt',        req: 'Any boss, 1 in 200',         cond: 'A drop from any boss, 1 in 200',         k: 'drop', one: 200,                                     pos: '62% 40%', line: 'A boss drop' },   // W1568
+    // W1568 — owner 2026-12-20: these four are premium, a drop from any boss, 1 in 750 each (W1705, was 1 in 200)
+    { id: 'bg-army',       g: 'hunt',        req: 'Any boss, 1 in 750',         cond: 'A drop from any boss, 1 in 750',         k: 'drop', one: 750,                                     pos: '52% 45%', line: 'A boss drop' },   // W1568
+    { id: 'bg-frostgate',  g: 'hunt',        req: 'Any boss, 1 in 750',         cond: 'A drop from any boss, 1 in 750',         k: 'drop', one: 750,                                     pos: '70% 45%', line: 'A boss drop' },   // W1568
+    { id: 'bg-dragon',     g: 'hunt',        req: 'Any boss, 1 in 750',         cond: 'A drop from any boss, 1 in 750',         k: 'drop', one: 750,                                     pos: '50% 30%', line: 'A boss drop' },   // W1568
+    { id: 'bg-palace',     g: 'hunt',        req: 'Any boss, 1 in 750',         cond: 'A drop from any boss, 1 in 750',         k: 'drop', one: 750,                                     pos: '62% 40%', line: 'A boss drop' },   // W1568
     { id: 'bg-egate', g: 'gates', rk: 'E', k: 'gate', pos: '78% 50%' },
     { id: 'bg-dgate', g: 'gates', rk: 'D', k: 'gate', pos: '62% 55%' },
     { id: 'bg-cgate', g: 'gates', rk: 'C', k: 'gate', pos: '56% 50%' },
@@ -74075,10 +74093,10 @@
   // and its number is WHICH (`mythics`, one bit a weapon, below) so another hunter's card names the right one. Weapons
   // only: some mythic looks can be bought, and a status pin is earned. Mythics are never sold (no cap), so owned = found.
   const EVEREST_FLIGHTS = 2903;   // W1313 — 29,032 ft; Apple Health counts a flight as about 10 ft
-  const MYTHIC_PIN_SLOTS = [{ id: 'nightfall_blade', short: 'NIGHTFALL' }, { id: 'reverie_staff', short: 'REVERIE' }, { id: 'vigil_bow', short: 'VIGIL' }];
+  const MYTHIC_PIN_SLOTS = [{ id: 'nightfall_blade', short: 'NIGHTFALL' }, { id: 'sunbreaker_mantle', short: 'SUNBREAKER' }, { id: 'vigil_bow', short: 'VIGIL' }];
   function _mythicPinCount(v) { let n = 0; for (let i = 0; i < MYTHIC_PIN_SLOTS.length; i++) if ((v | 0) & (1 << i)) n++; return n; }
   const WX_PINS = [
-    { id: 'mythics', n: 'Mythics', r: 'M', c: '#c084fc', k: 'num', stat: 'mega', vstat: 'mythics', goal: 1, lab: 'Mythic weapons', cond: 'Find a mythic weapon', line: 'A mythic weapon found',
+    { id: 'mythics', n: 'Mythics', r: 'M', c: '#c084fc', k: 'num', stat: 'mega', vstat: 'mythics', goal: 1, lab: 'Mythic items', cond: 'Find a mythic item', line: 'A mythic item found',
       label: function (v) { const n = _mythicPinCount(v); if (n === 1) { const s = MYTHIC_PIN_SLOTS.find(function (x, i) { return ((v | 0) & (1 << i)); }); return s ? s.short : 'MYTHIC'; } return n >= MYTHIC_PIN_SLOTS.length ? 'ALL 3 MYTHICS' : n + ' MYTHICS'; },
       preview: function (v) { return (v | 0) || 7; } },   // a locked tile shows the whole set
     // W1313 — four more status pins (owner 2026-11-24: "Do all of them build"; badges from the fal mockup's first take).
@@ -75642,8 +75660,8 @@
   function _premiumPriceStr(tier) {
     try {
       const pid = Auth.PREMIUM_PRODUCTS[tier];
-      return _iapPrices[pid] || (tier === 'yearly' ? '$24.99' : '$3.99');
-    } catch (_) { return tier === 'yearly' ? '$24.99' : '$3.99'; }
+      return _iapPrices[pid] || (tier === 'yearly' ? '$24.99' : '$4.99');
+    } catch (_) { return tier === 'yearly' ? '$24.99' : '$4.99'; }
   }
   // W651/W655 — the "founder" sheet is now the Awakened Premium paywall (the
   // only paid tier). One clean paywall: active members see a receipt; everyone
@@ -75654,16 +75672,19 @@
   function _renderFounder(offer) {   // offer: the owner, a member for life, looking at what others see
     const body = document.getElementById('founder-body');
     if (!body) return;
-    const mo = _premiumPriceStr('monthly'), yr = _premiumPriceStr('yearly');
+    const mo = _premiumPriceStr('monthly'), yr = _premiumPriceStr('yearly'), life = _mbLife(), save = _mbSave();
     const ready = _founderIapReady();
     // Active member -> receipt, no pitch.
     if (Auth.isPaid() && !(offer === true && _faOwner())) {
+      const forLife = Auth.founderSeq() > 0 || Auth.paidForLife();
       body.innerHTML =
         '<div class="founder-hero"><div class="mb-crest mb-crest--in" aria-hidden="true"></div>' +
           '<div class="founder-title">Membership</div>' +
           '<div class="founder-tagline">You’re a member. Thank you.</div></div>' +
-        '<div class="founder-owned">' + (Auth.founderSeq() > 0 ? '✓ Member for life' : '✓ Membership active') + '</div>' +
-        (Auth.founderSeq() > 0 ? '' : '<div class="founder-fineprint">Manage or cancel anytime in Settings → Apple ID → Subscriptions.</div>') +
+        '<div class="founder-owned">' + (forLife ? '✓ Member for life' : '✓ Membership active') + '</div>' +
+        (!forLife ? '<div class="founder-fineprint">Manage or cancel anytime in Settings → Apple ID → Subscriptions.</div>' +
+            (life && ready ? '<div class="founder-cta-wrap" style="margin:14px 0 10px"><button type="button" class="founder-cta" data-premium-buy="lifetime">Lifetime — ' + esc(life) + ' once</button></div><div class="founder-fineprint">One payment. It never renews. Cancel your current plan after.</div>' : '') :
+          localStorage.getItem(MB_OLD_PLAN_KEY) ? '<div class="founder-fineprint">If your monthly or yearly plan is still on, cancel it in Settings → Apple ID → Subscriptions.</div>' : '') +
         (_faOwner() && _founderIapReady() ? '<div class="founder-cta-wrap"><button type="button" class="founder-restore" data-premium-offer data-own>See the offer</button><button type="button" class="founder-restore" data-mb-look="offer" data-own>See the D I screen</button><button type="button" class="founder-restore" data-mb-look="item" data-own>See the earned gear screen</button><button type="button" class="founder-restore" data-mb-look="hello" data-own>See the welcome</button></div>' : '');
       return;
     }
@@ -75685,15 +75706,14 @@
         benefit('Every weapon, armor and look', 'Wear all you earn.') +
       '</div>' +
       '<div class="founder-cta-wrap">' +
+        (life ? '<button type="button" class="founder-cta' + soon + '" data-premium-buy="lifetime">Lifetime — ' + esc(life) + ' once</button>' : '') +
+        '<button type="button" class="founder-cta' + soon + '" data-premium-buy="yearly">' +
+          'Yearly — ' + esc(yr) + '/year' + (save >= 5 ? ' · SAVE ' + save + '%' : '') + '</button>' +
         '<button type="button" class="founder-cta' + soon + '" data-premium-buy="monthly">' +
           'Monthly — ' + esc(mo) + '/month</button>' +
-        '<button type="button" class="founder-cta' + soon + '" data-premium-buy="yearly">' +
-          'Yearly — ' + esc(yr) + (yr === '$24.99' && mo === '$3.99' ? '/year · SAVE 47%' : '/year') + '</button>' +
         '<button type="button" class="founder-restore" data-premium-restore>Restore Purchases</button>' +
       '</div>' +
-      '<div class="founder-fineprint" style="margin-top:12px">Membership is ' + esc(mo) + '/month or ' + esc(yr) + '/year. ' +
-        'Payment is charged to your Apple ID. It renews automatically unless cancelled at least 24 hours before the ' +
-        'end of the current period; manage or cancel anytime in Settings → Apple ID → Subscriptions.</div>' +
+      '<div class="founder-fineprint" style="margin-top:12px">' + _mbTerms(mo, yr, life) + '</div>' +
       '<div class="founder-fineprint" style="margin-top:8px">' +
         '<a href="#" data-ext-url="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" style="color:inherit;text-decoration:underline">Terms of Use</a>' +
         ' · ' +
@@ -75703,6 +75723,7 @@
 
   // W651 — buy a premium subscription from the membership sheet.
   let _premiumBuyBusy = false;
+  const MB_OLD_PLAN_KEY = 'hb_mb_old_plan';   // W1705 — bought Lifetime while a monthly or yearly plan was running: Apple keeps charging that one until they cancel it
   async function _premiumBuy(tier) {
     if (_premiumBuyBusy) return;
     if (!(window.Auth && typeof Auth.purchasePremium === 'function' && Auth.iapAvailable && Auth.iapAvailable())) {
@@ -75713,6 +75734,7 @@
     const btn = document.querySelector('[data-premium-buy="' + tier + '"]');
     if (btn) { btn.disabled = true; btn.style.opacity = '0.6'; }
     try { if (typeof window.__funnelEmit === 'function') window.__funnelEmit('purchase_attempt', tier); } catch (_) {}   // W839 (G4)
+    const had = tier === 'lifetime' && Auth.isPaid() && !Auth.paidForLife();   // a monthly or yearly member going Lifetime
     let r;
     try { r = await Auth.purchasePremium(Auth.PREMIUM_PRODUCTS[tier]); } catch (_) { r = { ok: false, code: 'ERROR' }; }
     _premiumBuyBusy = false;
@@ -75725,7 +75747,11 @@
         else if (r && r.code === 'CANCELLED') window.__funnelEmit('purchase_cancelled', tier);
       }
     } catch (_) {}
-    if (r && r.ok && r.member) {
+    if (r && r.ok && had) { try { localStorage.setItem(MB_OLD_PLAN_KEY, '1'); } catch (_) {} }
+    if (r && r.ok && r.member && had) {   // W1705 — a member already: the page says it, no second welcome
+      _renderFounder();
+      try { _hapticTick('SUCCESS'); } catch (_) {}
+    } else if (r && r.ok && r.member) {
       _renderFounder();
       _mbWelcome();   // W1701
     } else if (r && r.ok) {
@@ -76513,7 +76539,7 @@
           shl.classList.remove('hidden');
         } else if (!cfg.coopOnly && !cfg.holiday) {   // (a holiday boss leaves no shadow)
           // W1047 — the one place a hunter with no shadows learns they exist: every solo boss says it.
-          shl.innerHTML = '<span>Its shadow, +' + _shPctText(_shPct(id)) + '% Ascent</span><b>1 in ' + SHADOW_DROP_ONE_IN + '</b>';   // W1057 · W1331
+          shl.innerHTML = '<span>Its shadow, +' + _shPctText(_shPct(id)) + '% Ascent</span><b>1 in ' + _shOneIn(id) + '</b>';   // W1057 · W1331
           shl.classList.remove('hidden');
         } else {
           shl.classList.add('hidden');
@@ -77613,7 +77639,7 @@
     // shrinks. W1234 (owner 2026-11-17, "we have some crazy walkers now" → "Raise the goal"): 200,000 steps + 200 flights
     // in 80h, about 15,000 steps and 15 flights a day each for 4, 10,000 and 10 for 6.
     // W1200 (owner 2026-11-13): 135,000 steps + 150 flights in 80h, about 10,100 steps and 11 flights a day
-    // each for 4, 6,750 and 7.5 for 6. Drops the three mythics (Nightfall/Reverie/Vigil): a 1% chance of one per kill. `special:true` keeps it OUT of the rank-dungeon card list — it is summoned
+    // each for 4, 6,750 and 7.5 for 6. Drops the three mythics (Nightfall/Sunbreaker/Vigil): a 1% chance of one per kill. `special:true` keeps it OUT of the rank-dungeon card list — it is summoned
     // ONLY from the members gate (_openMembersRaid). Mirrors the server COOP_BOSS_CFG.
     the_grinning_god: {
       id:              'the_grinning_god',
@@ -77637,7 +77663,7 @@
       flavorShort:     'A god that grins because it has already counted you.',
       flavorLong:      'Behind the last seal waits a thing that was worshipped long before it was feared — a monarch of the deepest floors wearing a wide, patient smile, certain no party of hunters has ever been enough. It does not rage. It does not hurry. It simply outlasts. A full party, eighty hours, and a mountain of ground covered together is the one thing its grin has never accounted for. Bring everyone; leave nothing in reserve.',
       killCondShort:   '4 to 6 hunters: 200,000 steps + 200 flights in 80h',
-      killCondLong:    'Assemble a party of four to six hunters. Within 80 hours of the party forming, cover 200,000 verified steps AND climb 200 verified flights between you — the goal never shrinks, so a smaller party each carries a heavier share. Every hunter standing at the kill is credited, and the God may yield one of its three mythic weapons.',
+      killCondLong:    'Assemble a party of four to six hunters. Within 80 hours of the party forming, cover 200,000 verified steps AND climb 200 verified flights between you — the goal never shrinks, so a smaller party each carries a heavier share. Every hunter standing at the kill is credited, and the God may yield one of its three mythic items.',
       coopVictoryTitle:'THE GRIN FALLS',
       coopDefeatTitle: 'IT WAS ALWAYS SMILING',
     },

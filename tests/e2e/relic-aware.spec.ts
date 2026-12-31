@@ -44,20 +44,20 @@ const ledger = (page: Page, ref: string) => page.evaluate((r) => (JSON.parse(loc
 
 test.describe('W1427 — mythic weapons come fully upgraded', () => {
   test('a mythic weapon is at max with its special attack on; paid levels come back once; the Signet too (W1435)', async ({ page }) => {
-    await boot(page, { cards: { nightfall_blade: own(1, 2), reverie_staff: own(1, 0), signet_of_the_second_awakened: own(1, 1) }, souls: 500 });
+    await boot(page, { cards: { nightfall_blade: own(1, 2), sunbreaker_mantle: own(1, 0), signet_of_the_second_awakened: own(1, 1) }, souls: 500 });
     await page.waitForFunction(() => { const c = (JSON.parse(localStorage.getItem('hb_inventory') || '{}').cards || {}).nightfall_blade; return !!c && c.mythic_max === 1; }, null, { timeout: 15_000 });   // the boot pass runs after load (as W1174's)
     const c = await inv(page);
     expect(c.nightfall_blade.upgrade_level).toBe(3);
     expect(c.nightfall_blade.mythic_max).toBe(1);
-    expect(c.reverie_staff.upgrade_level).toBe(3);
-    const r = await page.evaluate(() => { const w = window as any; return { nf: w.canUpgradeRelic('nightfall_blade'), rv: w.canUpgradeRelic('reverie_staff'), vb: w.canUpgradeRelic('vigil_bow'), sig: w.canUpgradeRelic('signet_of_the_second_awakened') }; });
+    expect(c.sunbreaker_mantle.upgrade_level).toBe(3);
+    const r = await page.evaluate(() => { const w = window as any; return { nf: w.canUpgradeRelic('nightfall_blade'), rv: w.canUpgradeRelic('sunbreaker_mantle'), vb: w.canUpgradeRelic('vigil_bow'), sig: w.canUpgradeRelic('signet_of_the_second_awakened') }; });
     expect(r.nf.reason).toBe('maxed');
     expect(r.rv.reason).toBe('maxed');
     expect(r.sig.reason).toBe('maxed');   // W1435: every mythic comes fully upgraded, the Signet too
     expect(c.signet_of_the_second_awakened.upgrade_level).toBe(3);
-    // Nightfall's two paid levels (S: 3,200 + 6,400) come back; Reverie had none.
+    // Nightfall's two paid levels (S: 3,200 + 6,400) come back; Sunbreaker had none.
     expect(await ledger(page, 'nightfall_blade')).toBe(9600);
-    expect(await ledger(page, 'reverie_staff')).toBe(0);
+    expect(await ledger(page, 'sunbreaker_mantle')).toBe(0);
     expect(await ledger(page, 'signet_of_the_second_awakened')).toBe(3200);   // its one paid level (S: 3,200) comes back
     // Running it again pays nothing.
     const before = await souls(page);

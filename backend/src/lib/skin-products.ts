@@ -69,6 +69,19 @@ export function isPremiumProduct(productId: string): boolean {
   return PREMIUM_PRODUCT_IDS.has(productId);
 }
 
+// W1705 (owner 2026-12-31) — the membership bought once, for good ($79.99, a non-consumable). It sits in the same
+// premium_subscriptions row with a paid-through date that never comes. Three rules keep it honest:
+//  - a renewal or an end of an older monthly/yearly plan never replaces a Lifetime that still runs (KEEP_LIFETIME);
+//  - a refund ends it, and reconcile never brings the refunded purchase back (it is ordered by the purchase's own date);
+//  - a move to another account ends it on the old one ('transferred'), so a move back can bring it back.
+export const LIFETIME_PRODUCT_ID = 'com.goallearner.awakened.premium.lifetime';
+export const LIFETIME_UNTIL_MS = Date.UTC(2100, 0, 1);
+export function isLifetimeProduct(productId: string): boolean {
+  return productId === LIFETIME_PRODUCT_ID;
+}
+export const KEEP_LIFETIME =
+  `NOT (premium_subscriptions.product_id = '${LIFETIME_PRODUCT_ID}' AND premium_subscriptions.expires_at_ms >= ${LIFETIME_UNTIL_MS})`;
+
 /**
  * Resolve a store product id to the skin catalog id to persist, or null if
  * unknown. Used by the webhook + reconcile skin-grant path. (Premium products

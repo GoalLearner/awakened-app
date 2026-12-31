@@ -43470,11 +43470,12 @@ html.v4 .mb-in>.mb-crest{flex:none;width:104px;height:104px;margin:0 auto 4px;fo
 .mb-items>div{display:flex;justify-content:center;gap:6px}.mb-items span{flex:1 1 0;min-width:0;max-width:130px}
 .mb-items img{display:block;width:76px;height:76px;margin:0 auto 4px;object-fit:contain}
 .mb-items b{display:block;font:600 15px/18px var(--fg-s);color:#f1ebdd;overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
-.mb-plans{display:grid;gap:8px;margin:14px 2px 10px}
+.mb-plans{display:grid;gap:7px;margin:15px 2px 9px}
 .mb-plan{position:relative;display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;min-height:52px;padding:3px 8px;border:solid transparent;border-width:9px 8px;border-image:url(assets/forge/plate.webp) 28 32 fill/9px 11px stretch;background:none;color:#f1ebdd;text-align:left}
+.mb-plan+.is-tag{margin-top:9px}
 .mb-plan>i{flex:none;width:20px;height:20px;box-sizing:border-box;border:2px solid #8d7a55;border-radius:50%}.mb-plan[aria-checked=true]>i{border:6px solid #efbe5c}
 .mb-plan span{flex:1;min-width:0;font:700 18px/22px var(--fg-s)}.mb-plan em{display:block;font:500 15px/18px var(--fg-s);color:#cfc6b2}
-.mb-plan b{flex:none;max-width:60%;font:700 23px/28px var(--fg-c);color:var(--fg-gold);overflow-wrap:anywhere}
+.mb-plan b{flex:none;max-width:60%;font:700 21px/28px var(--fg-c);color:var(--fg-gold);overflow-wrap:anywhere}.mb-plan[aria-checked=true] b{font-size:23px}
 .mb-plan u{position:absolute;right:12px;top:-19px;z-index:2;padding:1px 9px 2px;border-radius:3px;background:linear-gradient(#efc65f,#b98327);font:700 14px/19px var(--fg-s);color:#231603;text-decoration:none}
 .mb-plan[aria-checked=true]::after{content:"";position:absolute;inset:-6px -5px;border:2px solid #efbe5c;border-radius:3px;pointer-events:none}
 .mb-go{flex:none;width:100%;min-height:56px;padding:4px 8px;border:1px solid #ffe9a6;border-radius:6px;background:linear-gradient(#efc65f,#b98327);box-shadow:inset 0 0 0 1px #7a5213,0 3px 8px #0009;font:700 19px/1.2 var(--fg-s);color:#231603}

@@ -402,3 +402,24 @@
 ~Join and climb on|Sumali at magpatuloy
 ~Join and climb to C|Sumali at umakyat sa C
 ~Cancel anytime. You keep your level and all you earned. C+ gear rests until you return.|Kanselahin kahit kailan. Sa iyo pa rin ang level at lahat ng nakuha mo. Magpapahinga ang C+ gear hanggang bumalik ka.
+~Sunbreaker, Mantle of the Myrmidon King|Sunbreaker, Mantle of the Myrmidon King
+~Sunbreaker|Sunbreaker
+~He marched on the sun, and wore what was left of it home.|Nilusob niya ang araw, at isinuot pauwi ang natira rito.
+~A MYTHIC MANTLE, EARNED NOT BOUGHT|MYTHIC MANTLE, PINAGHIRAPAN HINDI BINILI
+~Mythic items|Mga mythic item
+~Find a mythic item|Humanap ng mythic item
+~A mythic item found|May nahanap na mythic item
+~{0} S-rank relic · {1} mythic item|{0} S-rank relic · {1} mythic item
+~Every boss you beat can leave its shadow: 1 in 5 from E to C, 1 in 10 at B and A, 1 in 15 at S.|Puwedeng iwan ng bawat boss na matalo mo ang anino nito: 1 sa 5 mula E hanggang C, 1 sa 10 sa B at A, 1 sa 15 sa S.
+~Assemble a party of four to six hunters. Within 80 hours of the party forming, cover 200,000 verified steps AND climb 200 verified flights between you — the goal never shrinks, so a smaller party each carries a heavier share. Every hunter standing at the kill is credited, and the God may yield one of its three mythic items.|Bumuo ng grupo ng apat hanggang anim na hunter. Sa loob ng 80 oras mula nang mabuo ang grupo, maglakad ng 200,000 verified na hakbang AT umakyat ng 200 verified na hagdan na pinagsama — hindi lumiliit ang goal, kaya mas mabigat ang parte ng bawat isa sa maliit na grupo. Bibigyan ng kill ang bawat hunter na naroon hanggang dulo, at puwedeng i-drop ng God ang isa sa tatlo nitong mythic item.
+~Any boss, 1 in 750|Kahit anong boss, 1 sa 750
+~A drop from any boss, 1 in 750|Drop mula sa kahit anong boss, 1 sa 750
+~The Broken Crown|The Broken Crown
+~Lifetime|Panghabambuhay
+~Pay once|Isang bayad lang
+~One payment. It never renews.|Isang bayad lang. Hindi ito nagre-renew.
+~Lifetime — {0} once|Panghabambuhay — {0}, isang bayad lang
+~Yearly — {0}/year · SAVE {1}%|Taunan — {0}/taon · MAKATIPID NG {1}%
+~One payment. It never renews. Cancel your current plan after.|Isang bayad lang. Hindi ito nagre-renew. Kanselahin ang kasalukuyan mong plan pagkatapos.
+~If your monthly or yearly plan is still on, cancel it in Settings → Apple ID → Subscriptions.|Kung aktibo pa ang buwanan o taunang plan mo, kanselahin ito sa Settings → Apple ID → Subscriptions.
+~Membership is {0}/month, {1}/year or {2} once. Payment is charged to your Apple ID. Monthly and yearly renew automatically unless cancelled at least 24 hours before the end of the current period; manage or cancel anytime in Settings → Apple ID → Subscriptions.|{0}/buwan, {1}/taon o {2} na isang bayad ang membership. Sisingilin ang bayad sa Apple ID mo. Kusang nagre-renew ang buwanan at taunan maliban kung kakanselahin nang hindi bababa sa 24 oras bago matapos ang kasalukuyang panahon; i-manage o kanselahin kahit kailan sa Settings → Apple ID → Subscriptions.

@@ -42,7 +42,7 @@ SPECS = {
   'streak365': dict(mode='fit',  box=(640, 15, 1400, 594), cx=0.63, back=200, zoom=1.35, cy=0.2, tone=(1.2, 1.05, 1.05)),
   # W1565 — the owner's Midjourney set: floors 101-105, the drops and the earned ones
   'floor101':   dict(mode='fit',  box=(680, 60, 1240, 540), cx=0.63, back=60,  zoom=1.3,  cy=0.25, tone=(1.15, 1.05, 1.05)),
-  'floor102':   dict(mode='fit', empty=(0, 270, 60), blur=9,  box=(280, 50, 1000, 480), cx=0.60, back=170, zoom=1.15, cy=0.2,  tone=(1.1, 1.05, 1.0)),
+  'floor102':   dict(mode='band', y=132, tone=(1.15, 1.05, 1.05)),   # W1705 owner's MJ remake: the empty throne, its broken crown, the last of three fires
   'floor103':   dict(mode='fit', empty=(0, 560, 170), blur=5,  box=(540, 60, 1060, 400), cx=0.63, back=110, tone=(1.15, 1.05, 1.0)),
   'floor104':   dict(mode='fit',  box=(560, 10, 1120, 560), cx=0.63, back=170, zoom=1.4,  cy=0.3,  tone=(1.1, 1.05, 1.0)),
   'floor105':   dict(mode='fit',  box=(160, 60, 760, 520), cx=0.62, back=120, empty=(820, 1400, 60), tone=(1.1, 1.05, 1.05)),   # W1573 owner's MJ remake; the card art is kept at its full 1680 wide, so cut from a 1400 copy

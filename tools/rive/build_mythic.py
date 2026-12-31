@@ -25,7 +25,7 @@ WHITE = 'FFFFFFFF'
 # (main, pale core) per relic: the colour of its glow in the 3D turn
 TINT = {
     'nightfall_blade': ('FF9B5CFF', 'FFE9DDFF'),
-    'reverie_staff': ('FFB8C4F0', 'FFF4F6FF'),
+    'sunbreaker_mantle': ('FFFF9A26', 'FFFFE6A6'),
     'vigil_bow': ('FF6F9BFF', 'FFE2ECFF'),
     'signet_of_the_second_awakened': ('FFF5B842', 'FFFFF1C4'),
     'gatewarden_helm': ('FFFF4A3D', 'FFFFD9D2'),

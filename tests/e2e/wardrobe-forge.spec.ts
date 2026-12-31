@@ -182,17 +182,17 @@ test.describe('W1143 — Frames, Inks and Auras', () => {
     await expect(pane.locator('.wx-sl').first()).toHaveAttribute('data-id', 'mythics');   // the rarest leads the shelf
     const t = tile(page, 'pin', 'mythics');
     await expect(t).toHaveClass(/is-earned/);
-    await expect(t.locator('.pc-pin--mythics')).toHaveText('Reverie');
+    await expect(t.locator('.pc-pin--mythics')).toHaveText('Sunbreaker');
     await expect(t.locator('.pmy-off')).toHaveCount(2);   // the blade and the bow still dark
     await t.click();
     expect(await page.evaluate(() => (window as any).__wx.state().pins)).toEqual(['mythics']);
-    await expect(pane.locator('.wx-hl .pc-pins .pc-pin')).toHaveText(['Reverie']);
+    await expect(pane.locator('.wx-hl .pc-pins .pc-pin')).toHaveText(['Sunbreaker']);
     await shot(page, 'forge-07-mythics');
     // the own card wears it as a seal; a visitor's card names the right weapon from the published number
     await page.evaluate(() => document.getElementById('wd-overlay')!.click());
     await page.evaluate((d) => (window as any).__pcRender(d, true), CARD);
     const body = page.locator('#pc-body');
-    await expect(body.locator('.pcc-seals--own .pcc-seal--pin')).toHaveText(['Reverie']);
+    await expect(body.locator('.pcc-seals--own .pcc-seal--pin')).toHaveText(['Sunbreaker']);
     await expect(body.locator('.pcc-seal--mythics .pmy img')).toHaveAttribute('src', 'assets/badges/pin-mythics.webp');
     await expect.poll(() => body.locator('.pcc-seal--mythics .pmy img').evaluate((el) => (el as HTMLImageElement).complete && (el as HTMLImageElement).naturalWidth > 0)).toBe(true);
     for (const [v, txt, off] of [[1, 'Nightfall', 2], [4, 'Vigil', 2], [5, '2 mythics', 1], [7, 'All 3 mythics', 0]] as [number, string, number][]) {

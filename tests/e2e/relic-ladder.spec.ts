@@ -82,7 +82,23 @@ test.describe('Relic power follows boss rank (W1112)', () => {
     expect(bad).toEqual([]);
     // No upgrades here, so no level tags, except the mythics: always at max (W1427 weapons; W1435 every mythic).
     expect(await page.locator('.pokedex-card .relic-lv').evaluateAll((l) => l.map((x) => x.closest('[data-card-id]')!.getAttribute('data-card-id') + ' ' + x.textContent).sort()))
-      .toEqual(['boots_of_the_sixty_day_march LV 3', 'gatewarden_helm LV 3', 'nightfall_blade LV 3', 'reverie_staff LV 3', 'signet_of_the_second_awakened LV 3', 'vigil_bow LV 3']);
+      .toEqual(['boots_of_the_sixty_day_march LV 3', 'gatewarden_helm LV 3', 'nightfall_blade LV 3', 'signet_of_the_second_awakened LV 3', 'sunbreaker_mantle LV 3', 'vigil_bow LV 3']);
+  });
+
+  // W1705 — owner 2026-12-31: "stronger than the current fully upgraded Best in Slot item by at least 10+ power and more strength",
+  // "it should be considered a strength item". A Reverie found on an older version comes back as one.
+  test('Sunbreaker: the best cape by more than 10 PWR at full power, a Strength item, and what a Reverie turns into', async ({ page }) => {
+    await boot(page, { reverie_staff: owned(), shroud_of_the_dreaming_court: owned(3), mantle_of_the_long_vigil: owned(3) });
+    await page.evaluate(() => document.getElementById('tab-items')!.click());
+    const pwr = async (id: string) => +(await page.locator(`.pokedex-card[data-card-id="${id}"] .pdx-pwr .pn`).textContent() || 0);
+    await expect(page.locator('.pokedex-card[data-card-id="sunbreaker_mantle"] .pdx-pwr .pn')).toHaveText('78', { timeout: 10_000 });
+    expect(await pwr('sunbreaker_mantle')).toBeGreaterThanOrEqual(Math.max(await pwr('shroud_of_the_dreaming_court'), await pwr('mantle_of_the_long_vigil')) + 10);
+    const r = await page.evaluate(() => {
+      const C = (window as any).Drops.CARDS, b = C.sunbreaker_mantle.bonuses, cards = (window as any).Drops.state.cards;
+      return { old: !!C.reverie_staff || !!cards.reverie_staff, own: cards.sunbreaker_mantle.count, slot: C.sunbreaker_mantle.slot,
+        strong: b.str * 2 > Math.max(b.focus + b.will, b.int + b.vit), str: Object.values(C).every((c: any) => c.slot !== 'cape' || c.id === 'sunbreaker_mantle' || c.bonuses.str < b.str) };
+    });
+    expect(r).toEqual({ old: false, own: 1, slot: 'cape', strong: true, str: true });
   });
 
   test("the owner's amulet sheet: rank order, the upgraded ones marked", async ({ page }) => {

@@ -62,7 +62,7 @@ async function boot(page: Page, extra: Record<string, string> = {}, instances: u
 }
 /** One kill with the dice set: returns what it left behind. */
 // W1568 — four backgrounds drop from every boss, so every boss page names them first
-const ANY4 = ['◆ Shadow Army background · 1 in 200', '◆ The Frozen Gate background · 1 in 200', '◆ The Ember Dragon background · 1 in 200', '◆ Star Palace background · 1 in 200'];
+const ANY4 = ['◆ Shadow Army background · 1 in 750', '◆ The Frozen Gate background · 1 in 750', '◆ The Ember Dragon background · 1 in 750', '◆ Star Palace background · 1 in 750'];
 const roll = (page: Page, boss: string, dice: { helm: number; title: number }, rank?: string) => page.evaluate(([b, d, r]: any) => {
   (window as any).__sDropDice = (k: string) => d[k];
   (window as any).__sDrops.roll(b, r);

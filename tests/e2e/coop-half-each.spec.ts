@@ -187,7 +187,7 @@ test.describe('Half-each duo bosses (W1340)', () => {
     expect(r.boots).toContain('The Bound Kings');
     expect(r.boots).not.toContain('The Halved Seraph');
     expect(r.pendant).toContain('The Halved Seraph');
-    expect(r.night).not.toContain('The Bound Kings'); expect(r.night).not.toContain('The Halved Seraph');   // W1659 — they pay Vigil and Reverie
+    expect(r.night).not.toContain('The Bound Kings'); expect(r.night).not.toContain('The Halved Seraph');   // W1659 — they pay Vigil and Sunbreaker
     expect(r.dusk).not.toContain('The Yoked Wanderers');   // the easy A piece stays where it is
   });
 });

@@ -10689,7 +10689,7 @@ test.describe('CB · The ready hunt (W1034 · W1039)', () => {
 // W1035 · W1047 — the Shadow Army. A shadow used to be earned in a 48-hour window after the kill;
 // since W1047 it DROPS: every solo kill rolls for that boss's shadow, pure luck (1 in 5 since W1111).
 test.describe('CC · The Shadow Army drops like a pet (W1035 · W1047)', () => {
-  const HIT = 0.199, MISS = 0.2;   // the roll is `random < 1/5` (W1111; W1065 1/10, W1047 1/20)
+  const HIT = 0.199, MISS = 0.2;   // the roll is `random < 1/5` on an E to C boss (W1111; by rank since W1705; W1065 1/10, W1047 1/20)
   const luck = (page: Page, v: number) => page.evaluate((v) => { const w = window as any; w.__rolls = 0; w.__shadowLuck(() => { w.__rolls++; return v; }); }, v);
   const kill = (page: Page, id: string) => page.evaluate((id) => { const s = (window as any).__shadowKill(id); return { pending: Object.keys(s.pending), owned: Object.keys(s.extracted), windows: Object.keys(s.windows), rolls: (window as any).__rolls }; }, id);
   const seal = async (page: Page) => { await expect(page.locator('.arise-does.show')).toBeVisible({ timeout: 8000 }); await page.waitForTimeout(400); await page.locator('.arise-overlay').click(); };
@@ -10709,7 +10709,7 @@ test.describe('CC · The Shadow Army drops like a pet (W1035 · W1047)', () => {
     await page.locator('.arise-overlay').click();
     // the roster
     await page.evaluate(() => { document.getElementById('tab-profile')!.click(); (document.querySelector('[data-open-shadows]') as HTMLElement).click(); });   // W1119 — the strip lives on Status
-    await expect(page.locator('#shadow-roster .shr-how')).toHaveText('Every boss you beat has a 1 in 5 chance to leave its shadow.');
+    await expect(page.locator('#shadow-roster .shr-how')).toHaveText('Every boss you beat can leave its shadow: 1 in 5 from E to C, 1 in 10 at B and A, 1 in 15 at S.');
     await expect(page.locator('#shadow-roster .shr-row')).toHaveCount(2);
     const words = await page.evaluate(() => (document.getElementById('shadow-roster') as HTMLElement).textContent || '');
     expect(words).not.toMatch(/48 hours|extraction|half|!|\bfell(ed)?\b/i);
@@ -10741,17 +10741,21 @@ test.describe('CC · The Shadow Army drops like a pet (W1035 · W1047)', () => {
     expect((await kill(page, 'the_carouser')).rolls).toBe(0);
   });
 
-  test('1 in 5: the edge of the roll, and twenty thousand real ones', async ({ page }) => {
+  test('W1705 — the odds go by the boss\'s rank: 1 in 5 from E to C, 1 in 10 at B and A, 1 in 15 at S', async ({ page }) => {
     await freshApp(page);
     const r = await page.evaluate(() => {
       const w = window as any;
-      const at = (v: number) => { w.__shadowLuck(() => v); return w.__shadowRoll(); };
+      const at = (v: number, id = 'the_carouser') => { w.__shadowLuck(() => v); return w.__shadowRoll(id); };
       const edge = [at(0), at(0.1999), at(0.2), at(0.999)];
       w.__shadowLuck(null);                                   // the real dice
-      let hits = 0; for (let i = 0; i < 20000; i++) if (w.__shadowRoll()) hits++;
-      return { edge, hits };
+      let hits = 0; for (let i = 0; i < 20000; i++) if (w.__shadowRoll('the_carouser')) hits++;
+      // the last value that wins, one boss a rank, E to S
+      const odds = ['the_carouser', 'the_glass_strider', 'the_marathon_wraith', 'the_patient_flame', 'the_unbroken_anvil', 'the_worldspine']
+        .map((id) => [5, 10, 15].filter((n) => at(1 / n - 1e-6, id) && !at(1 / n, id))[0]);
+      return { edge, hits, odds };
     });
     expect(r.edge).toEqual([true, true, false, false]);
+    expect(r.odds).toEqual([5, 5, 5, 10, 10, 15]);
     expect(r.hits).toBeGreaterThan(3600);                     // 4,000 expected; far outside chance either way
     expect(r.hits).toBeLessThan(4400);
   });
@@ -11763,9 +11767,9 @@ test.describe('CF · Weekly step bosses (W1070)', () => {
     expect(r.sizes).toEqual([15, 15, 14, 3]);
     expect(r.mythic).toBe('nightfall_blade');
     expect(r.regalia).toBe('greaves_of_the_umbral_throne');
-    expect(['crown_of_eternal_night', 'mantle_of_the_sovereign', 'greaves_of_the_umbral_throne', 'nightfall_blade', 'reverie_staff', 'vigil_bow']).not.toContain(r.missE);
+    expect(['crown_of_eternal_night', 'mantle_of_the_sovereign', 'greaves_of_the_umbral_throne', 'nightfall_blade', 'sunbreaker_mantle', 'vigil_bow']).not.toContain(r.missE);
     expect(r.hitS).toBe('crown_of_eternal_night');
-    expect([r.nightM, r.foldM]).toEqual(['reverie_staff', 'vigil_bow']);
+    expect([r.nightM, r.foldM]).toEqual(['sunbreaker_mantle', 'vigil_bow']);
     expect(r.nightP).toEqual(['circlet_of_lucid_sleep', 'pendant_of_the_seventh_hour', 'shroud_of_the_dreaming_court']);
     expect(r.foldP).toEqual(['grips_of_the_third_night', 'striders_of_the_waking_march', 'watchkeepers_carapace']);
   });

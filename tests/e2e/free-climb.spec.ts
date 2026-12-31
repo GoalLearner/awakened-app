@@ -102,7 +102,7 @@ test.describe('W1694 — free ends at D I', () => {
     await win(page, 'the_cloven_titan');
     const st = page.locator('#mb-stage');
     await expect(st).toBeVisible({ timeout: 15_000 });
-    for (const s of ['C rank is one win away', '1,199', '64', 'XP and stats climb again', 'You reach C rank', 'Hunt The Marathon Wraith', 'Save 47%', '$24.99', '$2.08 a month', '$3.99', 'Membership is $3.99/month or $24.99/year', 'renews automatically', 'Restore Purchases', 'Terms of Use', 'Privacy Policy']) await expect(st).toContainText(s);
+    for (const s of ['C rank is one win away', '1,199', '64', 'XP and stats climb again', 'You reach C rank', 'Hunt The Marathon Wraith', 'Save 58%', '$24.99', '$2.08 a month', '$4.99', 'Membership is $4.99/month or $24.99/year', 'renews automatically', 'Restore Purchases', 'Terms of Use', 'Privacy Policy']) await expect(st).toContainText(s);
     await st.locator('[data-mb-close]').click();
     await expect(st).toHaveCount(0);
     await win(page, 'the_steel_wolf');
@@ -456,7 +456,7 @@ test.describe('W1704 — a tap on what they earned shows that very thing, and jo
     await boot(page, { points: 1199, ls }); await calm(page); await own(page);
     await buys(page, { ok: true, member: true });
     await page.evaluate((id) => (window as any).__mem.ask({ k: 'card', id }), BLADE);
-    for (const s of ['Ten-Thousand Step Blade', 'You earned it. Members wear it.', '$24.99', '$3.99', 'renews automatically', 'Restore Purchases']) await expect(stage(page)).toContainText(s);
+    for (const s of ['Ten-Thousand Step Blade', 'You earned it. Members wear it.', '$24.99', '$4.99', 'renews automatically', 'Restore Purchases']) await expect(stage(page)).toContainText(s);
     await expect(page.locator('#founder-sheet')).toBeHidden();
     expect(await worn(page)).toBe(false);
     await stage(page).locator('[data-mb-buy]').click();
@@ -522,5 +522,84 @@ test.describe('W1704 — a tap on what they earned shows that very thing, and jo
     await at(59.88, 4.99);
     await expect(stage(page)).toContainText('€59.88');
     await expect(stage(page)).not.toContainText('Save');
+  });
+});
+
+test.describe('W1705 — three plans: Lifetime, Yearly, Monthly', () => {
+  const stage = (page: Page) => page.locator('#mb-stage'), sheet = (page: Page) => page.locator('#founder-sheet');
+  const LIFE = 'com.goallearner.awakened.premium.lifetime', ls = { hb_free_cap_seen: '1' };
+  // the store has all three; `knows`: the server knows the Lifetime product
+  const store = (page: Page, knows: boolean, o: { life?: boolean; paid?: number | null } = {}) => page.evaluate(([knows, life, paid]) => {
+    const w = window as any, A = w.Auth, P = A.PREMIUM_PRODUCTS; w.__bought = [];
+    document.getElementById('awakened-splash')?.remove(); document.getElementById('fa-coachmark-overlay')?.remove();
+    A.getProductPrices = async () => ({ ok: false });
+    A.getPremiumPrices = async () => ({ ok: true, prices: { [P.yearly]: '$24.99', [P.monthly]: '$4.99', ...(life ? { [P.lifetime]: '$79.99' } : {}) },
+      amounts: { [P.yearly]: { price: 24.99, currency: 'USD' }, [P.monthly]: { price: 4.99, currency: 'USD' } } });
+    A.purchasePremium = async (id: string) => { w.__bought.push(id); A._memberAnswer({ premium: true, live: true, expires_at: null, lifetime: true }); return { ok: true, member: true }; };
+    A._memberAnswer({ premium: paid !== null, live: true, expires_at: paid, lifetime: knows });
+  }, [knows, o.life !== false, o.paid ?? null] as const);
+  const offer = (page: Page) => page.evaluate(() => (window as any).__mem.offer());
+
+  test('Lifetime is first, Yearly is picked; picking Lifetime says it never renews, and buys that one', async ({ page }) => {
+    await boot(page, { points: 1199, ls });
+    await store(page, true); await offer(page);
+    await expect(stage(page).locator('.mb-plan')).toHaveCount(3);
+    expect(await stage(page).locator('.mb-plan').evaluateAll((e) => e.map((x) => x.getAttribute('data-mb-plan')))).toEqual(['lifetime', 'yearly', 'monthly']);
+    await expect(stage(page).locator('[aria-checked="true"]')).toHaveAttribute('data-mb-plan', 'yearly');
+    for (const s of ['$79.99', 'Pay once', 'Save 58%', 'Cancel anytime.', 'Membership is $4.99/month, $24.99/year or $79.99 once.', 'Monthly and yearly renew automatically']) await expect(stage(page)).toContainText(s);
+    await stage(page).locator('[data-mb-plan="lifetime"]').click();
+    await expect(stage(page).locator('.mb-safe')).toHaveText('One payment. It never renews.');
+    await stage(page).locator('[data-mb-plan="monthly"]').click();
+    await expect(stage(page).locator('.mb-safe')).toContainText('Cancel anytime.');
+    await stage(page).locator('[data-mb-plan="lifetime"]').click();
+    await stage(page).locator('[data-mb-buy]').click();
+    await expect(stage(page)).toContainText('Welcome, member');
+    expect(await page.evaluate(() => (window as any).__bought)).toEqual([LIFE]);
+    await page.evaluate(() => (window as any).__openFounder());
+    await expect(sheet(page)).toContainText('Member for life');
+    await expect(sheet(page)).not.toContainText('cancel');   // no older plan, nothing to cancel
+  });
+
+  for (const [why, knows, life] of [['the server does not know it yet', false, true], ['the store does not have it yet', true, false]] as const) {
+    test('no Lifetime plan while ' + why, async ({ page }) => {
+      await boot(page, { points: 1199, ls });
+      await store(page, knows, { life }); await offer(page);
+      await expect(stage(page)).toContainText('Save 58%');
+      await expect(stage(page).locator('.mb-plan')).toHaveCount(2);
+      await expect(stage(page)).toContainText('Membership is $4.99/month or $24.99/year.');
+      await page.evaluate(() => (window as any).__openFounder());
+      await expect(page.locator('[data-premium-buy]')).toHaveCount(2);
+    });
+  }
+
+  test('a monthly member can go Lifetime, and is told to cancel the plan Apple still charges', async ({ page }) => {
+    await boot(page, { points: 5000, ls });
+    await store(page, true, { paid: Date.now() + 20 * 86400000 });
+    await page.evaluate(() => (window as any).__openFounder());
+    await expect(sheet(page)).toContainText('Membership active');
+    const b = page.locator('[data-premium-buy="lifetime"]');
+    await expect(b).toHaveText('Lifetime — $79.99 once');
+    await expect(sheet(page)).toContainText('Cancel your current plan after.');
+    await b.click();
+    await expect(sheet(page)).toContainText('Member for life');
+    await expect(sheet(page)).toContainText('If your monthly or yearly plan is still on, cancel it in Settings');
+    await expect(stage(page)).toHaveCount(0);
+  });
+
+  test('it fits: 320, 375 and 430 wide, English and German; the button is on the first screen at 375 and up', async ({ page }) => {
+    await boot(page, { points: 1199, ls });
+    for (const lang of ['en', 'de']) {
+      if (lang === 'de') { await page.evaluate(() => localStorage.setItem('hb_lang', 'de')); await page.reload(); await expect(page.locator('#tab-profile')).toBeVisible({ timeout: 15_000 }); await page.evaluate(() => { (window as any).Auth.iapAvailable = () => true; }); }
+      await store(page, true);
+      for (const [w, h] of [[320, 568], [375, 667], [430, 932]]) {
+        await page.setViewportSize({ width: w, height: h });
+        await offer(page);
+        await expect(stage(page).locator('.mb-plan')).toHaveCount(3);
+        await page.waitForTimeout(500);
+        const r = await stage(page).evaluate((s) => ({ out: [...s.querySelectorAll('button,p,h2,b,u,em')].filter((e) => { const q = e.getBoundingClientRect(); return q.width > 0 && (q.right > innerWidth + 1 || q.left < -1); }).length,
+          go: s.querySelector('.mb-go')!.getBoundingClientRect().bottom <= innerHeight }));
+        expect([lang, w, r.out, w < 375 || r.go]).toEqual([lang, w, 0, true]);
+      }
+    }
   });
 });

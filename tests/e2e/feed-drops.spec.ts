@@ -72,7 +72,7 @@ test.describe('Mythic drops in Hunter Activity (W1229 · W1230)', () => {
     expect(cat.map((c) => c.id).sort()).toEqual(Object.keys(SERVER_MYTHICS).sort());   // the two lists cannot drift
     for (const c of cat) expect(c.name, c.id).toBe(SERVER_MYTHICS[c.id]);
     await catchPosts(page);
-    for (const id of ['nightfall_blade', 'reverie_staff', 'vigil_bow', 'signet_of_the_second_awakened', 'crown_of_eternal_night']) {
+    for (const id of ['nightfall_blade', 'sunbreaker_mantle', 'vigil_bow', 'signet_of_the_second_awakened', 'crown_of_eternal_night']) {
       await page.evaluate((id) => (window as any).__openCardReveal(id), id);
       await page.evaluate(() => { const o = document.getElementById('reveal-overlay'); if (o) o.classList.add('hidden'); });
     }
@@ -83,7 +83,7 @@ test.describe('Mythic drops in Hunter Activity (W1229 · W1230)', () => {
       expect(e.clientEventId).toMatch(/^mythic:[A-Za-z0-9_\-]{4,64}$/);
       expect([e.eventValue, e.rarity]).toEqual([null, null]);
     }
-    expect(my.map((e) => e.eventKey).sort()).toEqual(['nightfall_blade', 'reverie_staff', 'vigil_bow']);
+    expect(my.map((e) => e.eventKey).sort()).toEqual(['nightfall_blade', 'sunbreaker_mantle', 'vigil_bow']);
     // the ultra-rare still posts its own fixed, nameless event
     const ultra = (await page.evaluate(() => (window as any).__posted as any[])).filter((e) => e.eventType === 'ultra_rare_drop');
     expect(ultra.map((e) => e.eventLabel)).toEqual(['looted an ultra-rare item']);
@@ -219,7 +219,7 @@ test.describe('Repeat drops in Hunter Activity (W1307)', () => {
         const ultra = D.rollBossDrop(boss, { dropTable: { ultra_rare: 1 } });
         const common = Object.keys(C).find((id) => C[id].rarity === 'common');
         w.__postRepeatDrop(C[common!], 120);
-        for (const id of ['nightfall_blade', 'reverie_staff', 'vigil_bow']) { w.__postRepeatDrop(C[id], 0); w.__postRepeatDrop(C[id], 0); }
+        for (const id of ['nightfall_blade', 'sunbreaker_mantle', 'vigil_bow']) { w.__postRepeatDrop(C[id], 0); w.__postRepeatDrop(C[id], 0); }
         return { first: first.wasFirst, firstPosts, sold: [sold.wasCapped, sold.soldFor], kept: [kept.wasCapped, kept.wasFirst], ultra: [ultra.card.rarity, ultra.wasFirst] };
       }
       return null;

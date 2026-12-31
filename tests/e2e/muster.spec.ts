@@ -530,8 +530,8 @@ test.describe('W1283 — the three-bar Worldgate', () => {
     expect(r.night).toBe(7 * 60);
     expect(r.clipped).toBe(2 * 60);
     expect(r.pool.length).toBeGreaterThan(5);
-    for (const id of ['nightfall_blade', 'reverie_staff', 'vigil_bow']) expect(r.pool).not.toContain(id);
-    expect(['nightfall_blade', 'reverie_staff', 'vigil_bow']).toContain(r.got);
+    for (const id of ['nightfall_blade', 'sunbreaker_mantle', 'vigil_bow']) expect(r.pool).not.toContain(id);
+    expect(['nightfall_blade', 'sunbreaker_mantle', 'vigil_bow']).toContain(r.got);
     expect(r.rarity).toBe('mythic');
     expect(r.pool).toContain(r.s1);
     expect(['rare', 'ultra_rare']).toContain(r.s1r);

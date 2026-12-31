@@ -623,7 +623,7 @@ test.describe('The mythics in 3D (W1471)', () => {
   test('the manifest lists the six auras and the seal, and both moments are on', async ({ page }) => {
     await seed(page, MYTH); await standIn(page); await boot(page);
     const ids = await page.evaluate(() => fetch('assets/rive/manifest.json').then((r) => r.json()).then((m) => m.rewards));
-    for (const id of ['mythic_aura_nightfall_blade', 'mythic_aura_reverie_staff', 'mythic_aura_vigil_bow', 'mythic_aura_signet_of_the_second_awakened', 'mythic_aura_gatewarden_helm', 'mythic_aura_boots_of_the_sixty_day_march', 'mythic_seal']) expect(ids).toContain(id);
+    for (const id of ['mythic_aura_nightfall_blade', 'mythic_aura_sunbreaker_mantle', 'mythic_aura_vigil_bow', 'mythic_aura_signet_of_the_second_awakened', 'mythic_aura_gatewarden_helm', 'mythic_aura_boots_of_the_sixty_day_march', 'mythic_seal']) expect(ids).toContain(id);
     expect(await page.evaluate(() => [(window as any).RewardRive.momentOn('mythicAura'), (window as any).RewardRive.momentOn('mythicSeal')])).toEqual([true, true]);
   });
 

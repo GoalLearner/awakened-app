@@ -5,7 +5,7 @@ from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 D = 'assets/relics3d/'
-IDS = ['nightfall_blade', 'reverie_staff', 'vigil_bow', 'signet_of_the_second_awakened', 'gatewarden_helm', 'boots_of_the_sixty_day_march']
+IDS = ['nightfall_blade', 'sunbreaker_mantle', 'vigil_bow', 'signet_of_the_second_awakened', 'gatewarden_helm', 'boots_of_the_sixty_day_march']
 PAIR = {'boots_of_the_sixty_day_march'}   # two pieces of dark leather: no holes in the metal, a pour for each
 def one(i):
     lo, hi = 600, 0

@@ -533,3 +533,24 @@
 ~Join and climb on|가입하고 계속 성장하기
 ~Join and climb to C|가입하고 C랭크로
 ~Cancel anytime. You keep your level and all you earned. C+ gear rests until you return.|언제든 취소할 수 있습니다. 레벨과 얻은 것은 모두 그대로 남습니다. C랭크 이상 장비는 돌아올 때까지 쉽니다.
+~Sunbreaker, Mantle of the Myrmidon King|선브레이커, 미르미돈의 왕의 망토
+~Sunbreaker|선브레이커
+~He marched on the sun, and wore what was left of it home.|그는 태양을 향해 진군했고, 태양의 남은 불길을 두르고 돌아왔다.
+~A MYTHIC MANTLE, EARNED NOT BOUGHT|산 것이 아니라 얻어 낸 신화 망토
+~Mythic items|신화 아이템
+~Find a mythic item|신화 아이템 찾기
+~A mythic item found|신화 아이템 발견
+~{0} S-rank relic · {1} mythic item|S랭크 유물 {0}개 · 신화 아이템 {1}개
+~Every boss you beat can leave its shadow: 1 in 5 from E to C, 1 in 10 at B and A, 1 in 15 at S.|쓰러뜨린 보스는 그림자를 남길 수 있습니다. E~C는 5분의 1, B와 A는 10분의 1, S는 15분의 1 확률입니다.
+~Assemble a party of four to six hunters. Within 80 hours of the party forming, cover 200,000 verified steps AND climb 200 verified flights between you — the goal never shrinks, so a smaller party each carries a heavier share. Every hunter standing at the kill is credited, and the God may yield one of its three mythic items.|헌터 넷에서 여섯으로 파티를 꾸리세요. 파티가 모인 뒤 80시간 안에 모두 합쳐 인증된 200,000걸음을 걷고, 인증된 계단 200층도 오르세요. 목표는 줄지 않으므로 파티가 작을수록 각자의 몫이 커집니다. 처치 순간에 함께한 모든 헌터가 인정되며, 웃는 신은 신화 아이템 셋 중 하나를 내놓을 수도 있습니다.
+~Any boss, 1 in 750|모든 보스, 750분의 1
+~A drop from any boss, 1 in 750|모든 보스에게서 드롭, 750분의 1
+~The Broken Crown|부서진 왕관
+~Lifetime|평생
+~Pay once|한 번만 결제
+~One payment. It never renews.|한 번만 결제합니다. 갱신되지 않습니다.
+~Lifetime — {0} once|평생 — {0} 한 번 결제
+~Yearly — {0}/year · SAVE {1}%|연간 — {0}/년 · {1}% 할인
+~One payment. It never renews. Cancel your current plan after.|한 번만 결제합니다. 갱신되지 않습니다. 구매 후 현재 요금제를 취소하세요.
+~If your monthly or yearly plan is still on, cancel it in Settings → Apple ID → Subscriptions.|월간 또는 연간 요금제가 아직 이용 중이라면 설정 → Apple ID → 구독에서 취소하세요.
+~Membership is {0}/month, {1}/year or {2} once. Payment is charged to your Apple ID. Monthly and yearly renew automatically unless cancelled at least 24 hours before the end of the current period; manage or cancel anytime in Settings → Apple ID → Subscriptions.|멤버십은 월 {0}, 연 {1} 또는 한 번 결제 {2}입니다. 요금은 Apple ID로 청구됩니다. 월간과 연간은 현재 기간이 끝나기 24시간 전까지 취소하지 않으면 자동으로 갱신됩니다. 설정 → Apple ID → 구독에서 언제든지 관리하거나 취소할 수 있습니다.

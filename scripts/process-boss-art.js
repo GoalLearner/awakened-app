@@ -42,7 +42,6 @@ const JOBS = [
   // (renamed W687 — the raid is now The Myrmidon King; artId the_myrmidon_king)
   { src: 'the-myrmidon-king.png',            dst: 'assets/bosses/the-myrmidon-king.png',            kind: 'boss' },
   { src: 'the-myrmidon-king-summons.png',    dst: 'assets/bosses/the-myrmidon-king-summons.png',    kind: 'boss' },
-  { src: 'reverie_staff.png',                dst: 'assets/items/reverie_staff.png',                 kind: 'item' },
   { src: 'vigil_bow.png',                    dst: 'assets/items/vigil_bow.png',                     kind: 'item' },
   { src: 'watchkeepers_carapace.png',        dst: 'assets/items/watchkeepers_carapace.png',         kind: 'item' },
   { src: 'grips_of_the_third_night.png',     dst: 'assets/items/grips_of_the_third_night.png',      kind: 'item' },

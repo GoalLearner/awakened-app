@@ -187,7 +187,8 @@ export const SHADOW_BOSS_NAMES: Readonly<Record<string, string>> = {
 // tests/e2e/feed-drops.spec.ts fails if the two lists drift.
 export const MYTHIC_DROP_NAMES: Readonly<Record<string, string>> = {
   nightfall_blade: "Nightfall, Blade of the Shadow Sovereign",
-  reverie_staff: "Reverie, Staff of the Dreaming Court",
+  reverie_staff: "Reverie, Staff of the Dreaming Court",   // W1705 — retired: only a version older than 4.0.17 can still find it
+  sunbreaker_mantle: "Sunbreaker, Mantle of the Myrmidon King",
   vigil_bow: "Vigil, Bow of the Sleepless Watch",
 };
 const RE_MYTHIC_DROP_CID = /^mythic:[A-Za-z0-9_\-]{4,64}$/;

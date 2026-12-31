@@ -23,7 +23,7 @@
 import type { Env } from '../env';
 import type { SessionPayload } from '../session-jwt';
 import { jsonOk, jsonError } from '../lib/responses';
-import { entitlementForProduct, isPremiumProduct } from '../lib/skin-products';
+import { KEEP_LIFETIME, LIFETIME_UNTIL_MS, entitlementForProduct, isLifetimeProduct, isPremiumProduct } from '../lib/skin-products';
 import { readEntitlements } from './iap-entitlements';
 
 // RevenueCat PUBLIC SDK key — the SAME value the client uses (auth.js
@@ -34,6 +34,8 @@ import { readEntitlements } from './iap-entitlements';
 const RC_PUBLIC_KEY_FALLBACK = 'appl_phiMKPUJwIaixRkGliIxAfwOQVF';
 
 interface RcNonSubRecord {
+  purchase_date?: string | null;   // W1705 — ISO-8601
+  refunded_at?: string | null;
   store_transaction_id?: string;
   id?: string;
 }
@@ -90,6 +92,27 @@ export async function handleEntitlementsReconcile(
       const productIds = Object.keys(nonSubs);
       seen = productIds.length;
       for (const pid of productIds) {
+        if (isLifetimeProduct(pid)) {
+          // W1705 — a Lifetime whose webhook never came. Ordered by the day it was bought, so one that was refunded since stays ended.
+          const bought = (Array.isArray(nonSubs[pid]) ? nonSubs[pid] : []).filter((x) => x && !x.refunded_at)
+            .reduce((m, x) => Math.max(m, x.purchase_date ? Date.parse(String(x.purchase_date)) || 0 : 0), 0);
+          if (!(bought > 0)) continue;
+          await env.DB.prepare(
+            `INSERT INTO premium_subscriptions (user_id, product_id, expires_at_ms, last_event_ms, updated_at)
+             VALUES (?, ?, ?, ?, datetime('now'))
+             ON CONFLICT(user_id) DO UPDATE SET
+               product_id    = excluded.product_id,
+               expires_at_ms = excluded.expires_at_ms,
+               last_event_ms = excluded.last_event_ms,
+               updated_at    = excluded.updated_at
+             WHERE premium_subscriptions.product_id <> excluded.product_id
+                OR excluded.last_event_ms > premium_subscriptions.last_event_ms`,
+          )
+            .bind(userId, pid, LIFETIME_UNTIL_MS, bought)
+            .run();
+          premiumSwept = LIFETIME_UNTIL_MS;
+          continue;
+        }
         const grantId = entitlementForProduct(pid);
         if (!grantId) continue; // unknown product — ignore (e.g. a test SKU)
         const recs = Array.isArray(nonSubs[pid]) ? nonSubs[pid] : [];
@@ -155,7 +178,8 @@ export async function handleEntitlementsReconcile(
              expires_at_ms = excluded.expires_at_ms,
              last_event_ms = excluded.last_event_ms,
              updated_at    = excluded.updated_at
-           WHERE excluded.last_event_ms > premium_subscriptions.last_event_ms`,
+           WHERE excluded.last_event_ms > premium_subscriptions.last_event_ms
+             AND ${KEEP_LIFETIME}`,
         )
           .bind(userId, pid, horizon, Date.now())
           .run();

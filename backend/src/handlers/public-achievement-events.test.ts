@@ -758,14 +758,15 @@ describe('POST /v1/users/me/public-achievement-events — validation (1z.200)', 
       VALID_MYTHIC_DROP,
       { ...VALID_MYTHIC_DROP, eventKey: 'reverie_staff', eventLabel: 'found Reverie, Staff of the Dreaming Court', clientEventId: 'mythic:x1y2z3' },
       { ...VALID_MYTHIC_DROP, eventKey: 'vigil_bow', eventLabel: 'found Vigil, Bow of the Sleepless Watch', clientEventId: 'mythic:q9w8e7' },
+      { ...VALID_MYTHIC_DROP, eventKey: 'sunbreaker_mantle', eventLabel: 'found Sunbreaker, Mantle of the Myrmidon King', clientEventId: 'mythic:s1u2n3' },   // W1705
     ];
-    const db = makeDb({ perInsertChanges: [1, 1, 1] });
+    const db = makeDb({ perInsertChanges: [1, 1, 1, 1] });
     const res = await handlePublicAchievementEventsPost(makeReq({ events: all }), makeEnv(db), session);
     expect(res.status).toBe(200);
     const ins = db._calls().filter((c) => /INSERT INTO public_achievement_events/.test(c.sql));
-    expect(ins.map((c) => c.binds[3])).toEqual(['nightfall_blade', 'reverie_staff', 'vigil_bow']);
-    expect(ins.map((c) => c.binds[5])).toEqual([null, null, null]);
-    expect(ins.map((c) => c.binds[6])).toEqual([null, null, null]);
+    expect(ins.map((c) => c.binds[3])).toEqual(['nightfall_blade', 'reverie_staff', 'vigil_bow', 'sunbreaker_mantle']);
+    expect(ins.map((c) => c.binds[5])).toEqual([null, null, null, null]);
+    expect(ins.map((c) => c.binds[6])).toEqual([null, null, null, null]);
   });
   it('W1229 — rejects a mythic_drop that names another item, a made-up id, free words or an unpinned clientEventId', async () => {
     const bad = [

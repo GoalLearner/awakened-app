@@ -30,13 +30,13 @@ test('the row plays all six reveals in turn and saves nothing', async ({ page })
   await page.screenshot({ path: test.info().outputPath('row.png') });
   await row.click();
   const ov = page.locator('#reveal-overlay');
-  const names = await page.evaluate(() => ['nightfall_blade', 'reverie_staff', 'vigil_bow', 'signet_of_the_second_awakened', 'gatewarden_helm', 'boots_of_the_sixty_day_march'].map((id) => (window as any).Drops.CARDS[id].name));
+  const names = await page.evaluate(() => ['nightfall_blade', 'sunbreaker_mantle', 'vigil_bow', 'signet_of_the_second_awakened', 'gatewarden_helm', 'boots_of_the_sixty_day_march'].map((id) => (window as any).Drops.CARDS[id].name));
   for (let i = 0; i < 6; i++) {
     await expect(page.locator('#reveal-card-name')).toHaveText(names[i], { timeout: 8000 });
     await expect(ov).toHaveClass(/reveal-overlay--mythic/);
     await page.waitForTimeout(13_500);   // each plays through: nothing skips it (W1635)
     await page.screenshot({ path: test.info().outputPath('drop' + i + '.png') });
-    await ov.click({ position: { x: 200, y: 700 } });
+    await ov.click({ position: { x: 200, y: 820 } });
   }
   await page.waitForTimeout(1200);
   await expect(ov).toHaveClass(/hidden/);
@@ -66,7 +66,7 @@ test('the song keeps time with the reveal, with the app sound off too, and ends 
   expect(Math.abs(await atStrike(page) - 6.42)).toBeLessThan(0.2);
   await page.waitForTimeout(6500);
   expect((await score(page)).len).toBeGreaterThan(40);   // it plays on while the card is read
-  await page.locator('#reveal-overlay').click({ position: { x: 200, y: 700 } });
+  await page.locator('#reveal-overlay').click({ position: { x: 200, y: 820 } });
   await expect.poll(async () => { const s = await score(page); return !s || s.at < 5; }).toBe(true);   // gone, or the next weapon's own has begun
 });
 
@@ -83,7 +83,7 @@ test('a phone that wants a touch before sound is asked for one, and the reveal w
   await expect(ask).toBeVisible();
   await expect(page.locator('#sigil-bloom-stage')).not.toHaveClass(/is-mega-phase/);
   await page.screenshot({ path: test.info().outputPath('ask.png') });
-  await page.locator('#reveal-overlay').click({ position: { x: 200, y: 700 } });
+  await page.locator('#reveal-overlay').click({ position: { x: 200, y: 820 } });
   await expect(ask).toHaveCount(0);
   expect(Math.abs(await atStrike(page) - 6.42)).toBeLessThan(0.2);
 });
@@ -97,7 +97,7 @@ test('no song file: the reveal still plays, and still ends', async ({ page }) =>
 });
 
 /* W1636 — the forging: each mythic is made in its own shape between 4.2 s and 8.3 s, over the plain one. */
-const MYTHICS = ['nightfall_blade', 'reverie_staff', 'vigil_bow', 'signet_of_the_second_awakened', 'gatewarden_helm', 'boots_of_the_sixty_day_march'];
+const MYTHICS = ['nightfall_blade', 'sunbreaker_mantle', 'vigil_bow', 'signet_of_the_second_awakened', 'gatewarden_helm', 'boots_of_the_sixty_day_march'];
 const reveal = (page: Page, id: string) => page.evaluate((i) => (window as any).__openCardReveal(i), id);
 test('every mythic is forged in its own shape, then its card is there and the forging is gone', async ({ page }) => {
   test.setTimeout(180_000);
@@ -113,7 +113,7 @@ test('every mythic is forged in its own shape, then its card is there and the fo
     await expect(page.locator('.mega-forge')).toHaveCount(0, { timeout: 6000 });
     await expect(page.locator('#megaBladeArt')).toBeVisible();
     await page.waitForTimeout(5200);
-    await page.locator('#reveal-overlay').click({ position: { x: 200, y: 700 } });
+    await page.locator('#reveal-overlay').click({ position: { x: 200, y: 820 } });
     await expect(page.locator('#reveal-overlay')).toHaveClass(/hidden/, { timeout: 6000 });
   }
 });

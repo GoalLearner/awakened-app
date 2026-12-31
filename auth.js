@@ -2261,6 +2261,7 @@
   const PREMIUM_PRODUCTS = {
     monthly: 'com.goallearner.awakened.premium.monthly',   // W1694 — the two products Apple approved long ago, at $3.99/mo now
     yearly:  'com.goallearner.awakened.premium.yearly',    // and $24.99/yr (the membership.* ones were never made)
+    lifetime: 'com.goallearner.awakened.premium.lifetime', // W1705 — bought once, never renews
   };
   let _paidCache = null;   // W1676 — '1' / '0', null = not asked yet
   let _founderSeqCache = null; // W656 — own free Founder marker # (0 = none), cached for the hunter card
@@ -2279,6 +2280,7 @@
     if (data && typeof data.live === 'boolean') { _liveCache = data.live ? '1' : '0'; try { localStorage.setItem('hb_mem_live', _liveCache); } catch (_) {} }
     _untilCache = (data && Number(data.expires_at) > 0) ? Number(data.expires_at) : 0;
     try { localStorage.setItem('hb_mem_until', String(_untilCache)); } catch (_) {}
+    _sellsLifeCache = !!(data && data.lifetime === true);   // W1705 — a server that would not know the purchase never sells it
     try { window.dispatchEvent(new Event('aw-membership')); } catch (_) {}
   }
   // W1694 — membership (owner 2026-12-29, "like osrs"): free up to D I, members from C III. It starts when the server says so
@@ -2303,6 +2305,10 @@
       return !(_untilCache > 0) || Date.now() < _untilCache + OFFLINE_SLACK_MS;
     } catch (_) { return false; }
   }
+  // W1705 — for life: a Founder, or a membership with no end date. And: may the Lifetime plan be sold right now?
+  let _sellsLifeCache = false;
+  function paidForLife() { return isPaid() && (founderSeq() > 0 || !(_untilCache > 0)); }
+  function sellsLifetime() { return _sellsLifeCache; }
   // The test suite's stand-in for the server's answer (it does nothing on a phone).
   function _memberAnswer(data) { if (navigator.webdriver) _updateMemberCache(data); }
   // The server has answered for this account (a guest has no account to ask about: free).
@@ -2331,6 +2337,7 @@
   // REST record (subscriptions sweep, W650).
   async function purchasePremium(productId) {
     const pid = productId || PREMIUM_PRODUCTS.monthly;
+    const landed = pid === PREMIUM_PRODUCTS.lifetime ? paidForLife : isPaid;   // W1705 — a monthly member buying Lifetime is paid already
     // W652 — the W643 lesson applies here too: timeout the PREP leg only
     // (configure/getProducts can hang on a flaky StoreKit fetch and would
     // latch the caller's busy guard forever); the purchase sheet itself is
@@ -2358,13 +2365,13 @@
     }
     try {
       await reconcileEntitlements();
-      if (!isPaid()) { await new Promise((res) => setTimeout(res, 1500)); await reconcileEntitlements(); }
+      if (!landed()) { await new Promise((res) => setTimeout(res, 1500)); await reconcileEntitlements(); }
     } catch (_) {}
     // W652 — HONEST result: ok = the flow completed, member = the entitlement
     // actually landed. The already-subscribed fallthrough can complete without
     // membership materializing (restore found nothing / reconcile offline) —
     // the caller must not celebrate on ok alone.
-    return { ok: true, member: isPaid() };
+    return { ok: true, member: landed() };
   }
   // Localized subscription prices for the membership sheet. Separate from
   // getProductPrices because subscriptions must NOT pass NON_SUBSCRIPTION.
@@ -2373,7 +2380,7 @@
     const cfg = await configurePurchases();
     if (!cfg.ok) return cfg;
     try {
-      const got = await _rcPlugin().getProducts({ productIdentifiers: [PREMIUM_PRODUCTS.monthly, PREMIUM_PRODUCTS.yearly] });
+      const got = await _rcPlugin().getProducts({ productIdentifiers: [PREMIUM_PRODUCTS.monthly, PREMIUM_PRODUCTS.yearly, PREMIUM_PRODUCTS.lifetime] });
       const prices = {}, amounts = {};
       for (const p of (got && got.products) || []) {
         if (p && p.identifier && p.priceString) { prices[p.identifier] = String(p.priceString); if (Number(p.price) > 0 && p.currencyCode) amounts[p.identifier] = { price: Number(p.price), currency: String(p.currencyCode) }; }
@@ -2657,6 +2664,7 @@
     getPremiumPrices,
     isMember,
     memberLive, isPaid, paidKnown, _memberAnswer,   // W1694
+    paidForLife, sellsLifetime,   // W1705
     founderSeq,   // W698 — own earned Founder # (0 = none); the earned-Founder claim reads this
     PREMIUM_PRODUCTS,
     // Cloud Sync v1 (v3 Phase 1w)

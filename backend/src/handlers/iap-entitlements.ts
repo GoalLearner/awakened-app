@@ -21,6 +21,7 @@ import type { SessionPayload } from '../session-jwt';
 import { jsonOk } from '../lib/responses';
 import { getFounderSeq } from '../lib/founder-mark';
 import { membershipLive } from '../lib/membership';
+import { LIFETIME_UNTIL_MS } from '../lib/skin-products';
 
 /**
  * Read a user's owned entitlements from D1. Shared by GET /entitlements and the
@@ -30,7 +31,7 @@ import { membershipLive } from '../lib/membership';
 export async function readEntitlements(
   env: Env,
   userId: string,
-): Promise<{ skins: string[]; premium: boolean; member: boolean; founder_seq: number | null; live: boolean; expires_at: number | null }> {
+): Promise<{ skins: string[]; premium: boolean; member: boolean; founder_seq: number | null; live: boolean; expires_at: number | null; lifetime: boolean }> {
   const rows = await env.DB.prepare(
     `SELECT skin_id FROM skin_entitlements WHERE user_id = ? ORDER BY acquired_at ASC`,
   )
@@ -49,7 +50,7 @@ export async function readEntitlements(
       .bind(userId)
       .first<{ expires_at_ms: number }>();
     premium = !!sub && Number(sub.expires_at_ms) > Date.now();
-    if (premium) expires_at = Number(sub?.expires_at_ms);
+    if (premium && Number(sub?.expires_at_ms) < LIFETIME_UNTIL_MS) expires_at = Number(sub?.expires_at_ms);   // W1705 — null = for life
   } catch (e) {
     // W652 — swallow ONLY the missing-table case (migration 0030 not applied
     // yet on this environment). Any OTHER D1 error must propagate as a 500:
@@ -65,7 +66,7 @@ export async function readEntitlements(
   const founder_seq = await getFounderSeq(env, userId);
 
   const live = await membershipLive(env);
-  return { skins, premium, member: !live || premium || founder_seq != null, founder_seq, live, expires_at };
+  return { skins, premium, member: !live || premium || founder_seq != null, founder_seq, live, expires_at, lifetime: true };   // W1705 — lifetime: this server knows the Lifetime product, so the app may sell it
 }
 
 export async function handleEntitlementsGet(

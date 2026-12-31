@@ -5,7 +5,7 @@ import { test, expect, Page } from '@playwright/test';
 const POWER = ['crown_of_eternal_night', 'mantle_of_the_sovereign', 'greaves_of_the_umbral_throne'];
 const WALK = ['watchkeepers_carapace', 'grips_of_the_third_night', 'striders_of_the_waking_march'];
 const SLEEP = ['circlet_of_lucid_sleep', 'shroud_of_the_dreaming_court', 'pendant_of_the_seventh_hour'];
-const MYTHIC = ['nightfall_blade', 'reverie_staff', 'vigil_bow'];
+const MYTHIC = ['nightfall_blade', 'sunbreaker_mantle', 'vigil_bow'];
 // boss: [its relics, ultra odds, mythic odds, phone only, co-op, jackpot mythic]
 const PLAN: Record<string, [string[], number, number, boolean, boolean, string?]> = {
   erebus_the_shadow_sovereign: [[...POWER, 'nightfall_blade'], 0.30, 0.01, true, false],
@@ -14,9 +14,9 @@ const PLAN: Record<string, [string[], number, number, boolean, boolean, string?]
   the_worldspine: [WALK, 0.20, 0, true, false],
   the_starved_sentinel: [SLEEP, 0.20, 0, false, false],
   the_sevenfold_colossus: [WALK, 0.30, 0, true, false, 'vigil_bow'],
-  the_seventh_night: [SLEEP, 0.30, 0, false, false, 'reverie_staff'],
+  the_seventh_night: [SLEEP, 0.30, 0, false, false, 'sunbreaker_mantle'],
   the_bound_kings: [[...WALK, 'vigil_bow'], 0.32, 0.01, true, true],
-  the_halved_seraph: [[...SLEEP, 'reverie_staff'], 0.32, 0.01, true, true],
+  the_halved_seraph: [[...SLEEP, 'sunbreaker_mantle'], 0.32, 0.01, true, true],
   the_sleepless_crown: [[...POWER, ...WALK, ...SLEEP, ...MYTHIC], 0.45, 0.01, false, true],
   the_grinning_god: [MYTHIC, 0, 0.01, true, true],
 };

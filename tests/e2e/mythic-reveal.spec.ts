@@ -7,7 +7,7 @@
  */
 import { test, expect, Page } from '@playwright/test';
 
-const MYTHICS = ['signet_of_the_second_awakened', 'nightfall_blade', 'reverie_staff', 'vigil_bow'];
+const MYTHICS = ['signet_of_the_second_awakened', 'nightfall_blade', 'sunbreaker_mantle', 'vigil_bow'];
 // the iPhone app lets sound start without a touch; the browser is told to as well
 test.use({ viewport: { width: 393, height: 852 }, deviceScaleFactor: 1, launchOptions: { args: ['--autoplay-policy=no-user-gesture-required'] } });
 

@@ -17,9 +17,9 @@ const SHOTS = process.env.OUT_SHOTS || '';
 test.use({ viewport: { width: 393, height: 852 }, deviceScaleFactor: SHOTS ? 2 : 1, timezoneId: 'America/Los_Angeles' });
 
 const LOOKS = ['empress', 'drowned', 'raven'];   // W1566 — the four milestones moved into the Rising
-// W1568 — four premium backgrounds drop from any boss, 1 in 200 each (table order)
+// W1568 — four premium backgrounds drop from any boss, 1 in 750 each since W1705 (table order)
 const ANY4 = ['bg-army', 'bg-frostgate', 'bg-dragon', 'bg-palace'];
-const ANY4_LINES = ['◆ Shadow Army background · 1 in 200', '◆ The Frozen Gate background · 1 in 200', '◆ The Ember Dragon background · 1 in 200', '◆ Star Palace background · 1 in 200'];
+const ANY4_LINES = ['◆ Shadow Army background · 1 in 750', '◆ The Frozen Gate background · 1 in 750', '◆ The Ember Dragon background · 1 in 750', '◆ Star Palace background · 1 in 750'];
 const NEW7 = ['empress', 'drowned', 'raven', 'dragonblood', 'ronin', 'phoenixmonk', 'starjudge'];
 const BGS = ['floor101', 'floor102', 'floor103', 'floor104', 'floor105', 'cherry', 'bloodmoon', 'sunken', 'army', 'palace', 'dragon', 'frostgate'];
 const skin = (k: string) => 'avatar-skin-' + k + '.png';
@@ -142,7 +142,7 @@ test.describe('the Outsiders and the look drops (W1565)', () => {
     expect(r.from['bg-cherry']).toBeGreaterThan(1);
     expect(r.twice).toEqual(['bg-cherry', ...ANY4]);
     expect(r.coop).toEqual(['bg-sunken', 'avatar-skin-drowned.png', ...ANY4]);
-    expect(Object.fromEntries(r.odds)).toEqual({ 'bg-cherry': 100, 'bg-bloodmoon': 100, 'avatar-skin-raven.png': 200, 'bg-sunken': 50, 'avatar-skin-drowned.png': 100, 'avatar-skin-empress.png': 25, 'bg-army': 200, 'bg-frostgate': 200, 'bg-dragon': 200, 'bg-palace': 200 });
+    expect(Object.fromEntries(r.odds)).toEqual({ 'bg-cherry': 100, 'bg-bloodmoon': 100, 'avatar-skin-raven.png': 200, 'bg-sunken': 50, 'avatar-skin-drowned.png': 100, 'avatar-skin-empress.png': 25, 'bg-army': 750, 'bg-frostgate': 750, 'bg-dragon': 750, 'bg-palace': 750 });
   });
 
   test('nothing drops by chance in a spec; E, A and the other S bosses drop only the any-boss four', async ({ page }) => {

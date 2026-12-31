@@ -1,6 +1,6 @@
 // ─────────────────────────────────────────────────────────────
 // INCREMENT THIS VERSION NUMBER WITH EVERY NETLIFY DEPLOYMENT
-const CACHE_VERSION = 'v7.271';
+const CACHE_VERSION = 'v7.272';
 // ─────────────────────────────────────────────────────────────
 
 const CACHE_NAME = 'awakened-cache-' + CACHE_VERSION;
@@ -731,7 +731,7 @@ const PRECACHE_ASSETS = [
   '/assets/items/milestone_cowl.webp',
   '/assets/items/longroad_grips.webp',
   // W688 — The Myrmidon King raid pool (2 mythics + 6 S ultras).
-  '/assets/items/reverie_staff.webp',
+  '/assets/items/sunbreaker_mantle.webp',
   '/assets/items/vigil_bow.webp',
   '/assets/items/watchkeepers_carapace.webp',
   '/assets/items/grips_of_the_third_night.webp',

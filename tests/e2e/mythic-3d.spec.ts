@@ -13,7 +13,7 @@ import * as fs from 'fs';
 import * as path from 'path';
 import { test, expect, Page } from '@playwright/test';
 
-const MYTHICS = ['nightfall_blade', 'reverie_staff', 'vigil_bow', 'signet_of_the_second_awakened', 'gatewarden_helm', 'boots_of_the_sixty_day_march'];
+const MYTHICS = ['nightfall_blade', 'sunbreaker_mantle', 'vigil_bow', 'signet_of_the_second_awakened', 'gatewarden_helm', 'boots_of_the_sixty_day_march'];
 
 async function boot(page: Page, cleared: number) {
   await page.addInitScript((c: number) => {

@@ -19,7 +19,7 @@
  */
 import type { Env } from '../env';
 import { jsonOk, jsonError } from '../lib/responses';
-import { entitlementForProduct, isPremiumProduct } from '../lib/skin-products';
+import { KEEP_LIFETIME, LIFETIME_PRODUCT_ID, LIFETIME_UNTIL_MS, entitlementForProduct, isLifetimeProduct, isPremiumProduct } from '../lib/skin-products';
 import { timingSafeEqual } from '../lib/timing-safe';
 
 // Non-consumable skins arrive as one of these RevenueCat event types.
@@ -102,6 +102,39 @@ export async function handleRevenueCatWebhook(request: Request, env: Env): Promi
   const isPremiumUpsert = premiumHorizon != null;
   const eventMs = Number(ev.event_timestamp_ms) || Date.now();
 
+  // W1705 — the Lifetime membership: a purchase opens it for good, a refund ends it.
+  if (isLifetimeProduct(productId) && appUserId) {
+    const bought = GRANT_EVENT_TYPES.has(type) || type === 'REFUND_REVERSED';
+    const refunded = (type === 'CANCELLATION' && String(ev.cancel_reason ?? '') === 'CUSTOMER_SUPPORT') || type === 'REFUND';
+    console.log('[iap-webhook]', JSON.stringify({ type, product: productId, user: appUserId.slice(0, 8), reason: bought ? 'lifetime' : refunded ? 'lifetime_refunded' : 'ignored_event' }));
+    if (!bought && !refunded) return jsonOk({ ok: true, granted: null, reason: 'ignored' });
+    try {
+      if (bought) {
+        // Any plan row gives way to it; a Lifetime row only to a newer event (an old purchase told again after a refund does not count).
+        await env.DB.prepare(
+          `INSERT INTO premium_subscriptions (user_id, product_id, expires_at_ms, last_event_ms, updated_at)
+           VALUES (?, ?, ?, ?, datetime('now'))
+           ON CONFLICT(user_id) DO UPDATE SET
+             product_id    = excluded.product_id,
+             expires_at_ms = excluded.expires_at_ms,
+             last_event_ms = excluded.last_event_ms,
+             updated_at    = excluded.updated_at
+           WHERE premium_subscriptions.product_id <> excluded.product_id
+              OR excluded.last_event_ms > premium_subscriptions.last_event_ms`,
+        ).bind(appUserId, productId, LIFETIME_UNTIL_MS, eventMs).run();
+      } else {
+        await env.DB.prepare(
+          `UPDATE premium_subscriptions SET expires_at_ms = ?, last_event_ms = ?, updated_at = datetime('now')
+            WHERE user_id = ? AND product_id = ? AND last_event_ms <= ?`,
+        ).bind(eventMs, eventMs, appUserId, productId, eventMs).run();
+      }
+    } catch (e) {
+      console.error('[iap-webhook] lifetime write failed', JSON.stringify({ error: e instanceof Error ? e.message : String(e) }));
+      throw e;   // RevenueCat tries again
+    }
+    return jsonOk({ ok: true, premium: bought, lifetime: bought });
+  }
+
   // W636 — decide grant eligibility UP FRONT so a single structured log line can
   // cover EVERY webhook, including the ignored/test events that were silent during
   // the auth-mismatch hunt. isGrantEvent = a purchase event carrying the ids we need.
@@ -144,7 +177,8 @@ export async function handleRevenueCatWebhook(request: Request, env: Env): Promi
            expires_at_ms = excluded.expires_at_ms,
            last_event_ms = excluded.last_event_ms,
            updated_at    = excluded.updated_at
-         WHERE excluded.last_event_ms > premium_subscriptions.last_event_ms`,
+         WHERE excluded.last_event_ms > premium_subscriptions.last_event_ms
+           AND ${KEEP_LIFETIME}`,
       )
         .bind(appUserId, productId, premiumHorizon, eventMs)
         .run();
@@ -170,7 +204,8 @@ export async function handleRevenueCatWebhook(request: Request, env: Env): Promi
       if (!uid) continue;
       try {
         const r = await env.DB.prepare(
-          `UPDATE premium_subscriptions SET expires_at_ms = ?, last_event_ms = ?, updated_at = datetime('now')
+          `UPDATE premium_subscriptions SET expires_at_ms = ?, last_event_ms = ?, updated_at = datetime('now'),
+                  product_id = CASE WHEN product_id = '${LIFETIME_PRODUCT_ID}' THEN 'transferred' ELSE product_id END
             WHERE user_id = ? AND expires_at_ms > ? AND last_event_ms < ?`,
         ).bind(eventMs, eventMs, uid, eventMs, eventMs).run();
         ended += Number(r.meta?.changes ?? 0);
