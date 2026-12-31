@@ -611,3 +611,31 @@
 ~C is the next gate|C est le prochain portail
 ~{0} XP went uncounted this week|{0} XP n’ont pas compté cette semaine
 ~See|Voir
+~Floor 105 · The Architect beaten|Étage 105 · L’Architecte est vaincu
+~{0} is the {1}st hunter to finish it|{0} est le chasseur n° {1} à la terminer
+~{0} is the {1}nd hunter to finish it|{0} est le chasseur n° {1} à la terminer
+~{0} is the {1}rd hunter to finish it|{0} est le chasseur n° {1} à la terminer
+~{0} is the {1}th hunter to finish it|{0} est le chasseur n° {1} à la terminer
+~Every floor is behind you|Tous les étages sont derrière toi
+~New title|Nouveau titre
+~New background|Nouveau décor
+~Only {0} hunters stand here|Seuls {0} chasseurs sont ici
+~You stand here alone|Personne d’autre n’est ici
+~The last gate knows your name|Le dernier portail connaît ton nom
+~S-Rank Gate|Portail de rang S
+~Now open|Désormais ouvert
+~100K Week|Semaine 100K
+~For life|À vie
+~Your name stays here. You are a member for life.|Ton nom reste ici. Tu es membre à vie.
+~The Tower Is Mine|La Tour est à moi
+~Floor 105 of 105|Étage 105 sur 105
+~{0} walked {1} steps to get here|{0} a fait {1} pas pour arriver ici
+~{0} walked {1} steps to find it|{0} a fait {1} pas pour le trouver
+~The last gate is open|Le dernier portail est ouvert
+~One week|Une semaine
+~Member for life|Membre à vie
+~8,000 steps a day|8 000 pas par jour
+~60 Days in a Row|60 jours d’affilée
+~{0} earned the Boots of the Sixty-Day March|{0} a gagné les Bottes de la Marche des soixante jours
+~Mega-Rare title|Titre méga-rare
+~Fitness Walking RPG|RPG de marche et de fitness

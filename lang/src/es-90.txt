@@ -556,3 +556,31 @@
 ~C is the next gate|C es el próximo portal
 ~{0} XP went uncounted this week|{0} XP no contaron esta semana
 ~See|Ver
+~Floor 105 · The Architect beaten|Piso 105 · El Arquitecto, vencido
+~{0} is the {1}st hunter to finish it|{0} es el cazador n.º {1} en completarla
+~{0} is the {1}nd hunter to finish it|{0} es el cazador n.º {1} en completarla
+~{0} is the {1}rd hunter to finish it|{0} es el cazador n.º {1} en completarla
+~{0} is the {1}th hunter to finish it|{0} es el cazador n.º {1} en completarla
+~Every floor is behind you|Todos los pisos quedaron atrás
+~New title|Título nuevo
+~New background|Fondo nuevo
+~Only {0} hunters stand here|Solo {0} cazadores están aquí
+~You stand here alone|Nadie más ha llegado aquí
+~The last gate knows your name|El último portal conoce tu nombre
+~S-Rank Gate|Portal de rango S
+~Now open|Ya está abierto
+~100K Week|Semana 100K
+~For life|De por vida
+~Your name stays here. You are a member for life.|Tu nombre se queda aquí. Eres miembro de por vida.
+~The Tower Is Mine|La Torre Es Mía
+~Floor 105 of 105|Piso 105 de 105
+~{0} walked {1} steps to get here|{0} caminó {1} pasos para llegar aquí
+~{0} walked {1} steps to find it|{0} caminó {1} pasos para encontrarlo
+~The last gate is open|El último portal está abierto
+~One week|Una semana
+~Member for life|Miembro de por vida
+~8,000 steps a day|8,000 pasos al día
+~60 Days in a Row|60 Días Seguidos
+~{0} earned the Boots of the Sixty-Day March|{0} ganó las Botas de la Marcha de Sesenta Días
+~Mega-Rare title|Título megarraro
+~Fitness Walking RPG|RPG para caminar

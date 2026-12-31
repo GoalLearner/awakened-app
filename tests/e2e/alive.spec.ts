@@ -54,7 +54,8 @@ test.describe('the hunter\'s scene', () => {
     await run8k(page, n, today, 14);
     const go = page.locator('#sc-go');
     if (!says) { await expect(go).toBeHidden(); return; }
-    await expect(go).toContainText((today >= 8000 ? n + 1 : n) + ' days');
+    await expect(go.locator('b')).toHaveText(String(today >= 8000 ? n + 1 : n));   // W1703 — the days in gold, their flame, a bar for today
+    await expect(go.locator('.sg-bar i')).toHaveAttribute('style', 'width:' + (today >= 8000 ? 100 : 38) + '%');
     await expect(go).toContainText('8K Challenge'); await expect(go).toContainText(says);
     if (process.env.SHOTS) await page.screenshot({ path: process.env.SHOTS + '/status-' + n + '-' + today + '.png' });
     await go.click();

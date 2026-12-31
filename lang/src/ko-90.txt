@@ -491,3 +491,31 @@
 ~C is the next gate|다음은 C 게이트
 ~{0} XP went uncounted this week|이번 주 {0} XP가 쌓이지 않았습니다
 ~See|보기
+~Floor 105 · The Architect beaten|105층 · 설계자 격파
+~{0} is the {1}st hunter to finish it|{0}, {1}번째로 완주한 헌터
+~{0} is the {1}nd hunter to finish it|{0}, {1}번째로 완주한 헌터
+~{0} is the {1}rd hunter to finish it|{0}, {1}번째로 완주한 헌터
+~{0} is the {1}th hunter to finish it|{0}, {1}번째로 완주한 헌터
+~Every floor is behind you|모든 층을 넘었습니다
+~New title|새 칭호
+~New background|새 배경
+~Only {0} hunters stand here|이곳에 선 헌터는 단 {0}명
+~You stand here alone|이곳에는 당신뿐입니다
+~The last gate knows your name|마지막 게이트가 당신의 이름을 압니다
+~S-Rank Gate|S랭크 게이트
+~Now open|이제 열렸습니다
+~100K Week|10만 걸음 주간
+~For life|평생
+~Your name stays here. You are a member for life.|당신의 이름은 이곳에 남습니다. 이제 평생 멤버입니다.
+~The Tower Is Mine|탑은 나의 것
+~Floor 105 of 105|전체 105층 중 105층
+~{0} walked {1} steps to get here|{0}, {1}걸음을 걸어 도착
+~{0} walked {1} steps to find it|{0}, {1}걸음을 걸어 발견
+~The last gate is open|마지막 게이트가 열렸습니다
+~One week|일주일
+~Member for life|평생 멤버
+~8,000 steps a day|하루 8,000걸음
+~60 Days in a Row|60일 연속
+~{0} earned the Boots of the Sixty-Day March|{0}, 예순 날 행군의 장화 획득
+~Mega-Rare title|메가 희귀 칭호
+~Fitness Walking RPG|걷기 피트니스 RPG

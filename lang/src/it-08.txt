@@ -786,3 +786,31 @@
 ~C is the next gate|C è il prossimo portale
 ~{0} XP went uncounted this week|{0} XP non contati questa settimana
 ~See|Vedi
+~Floor 105 · The Architect beaten|Piano 105 · L’Architetto è sconfitto
+~{0} is the {1}st hunter to finish it|{0} è il cacciatore n. {1} a completarla
+~{0} is the {1}nd hunter to finish it|{0} è il cacciatore n. {1} a completarla
+~{0} is the {1}rd hunter to finish it|{0} è il cacciatore n. {1} a completarla
+~{0} is the {1}th hunter to finish it|{0} è il cacciatore n. {1} a completarla
+~Every floor is behind you|Ogni piano è alle tue spalle
+~New title|Nuovo titolo
+~New background|Nuovo sfondo
+~Only {0} hunters stand here|Solo {0} cacciatori sono qui
+~You stand here alone|Nessun altro è arrivato qui
+~The last gate knows your name|L’ultimo portale conosce il tuo nome
+~S-Rank Gate|Portale di rango S
+~Now open|Ora aperto
+~100K Week|Settimana 100K
+~For life|A vita
+~Your name stays here. You are a member for life.|Il tuo nome resta qui. Sei un membro a vita.
+~The Tower Is Mine|La Torre È Mia
+~Floor 105 of 105|Piano 105 di 105
+~{0} walked {1} steps to get here|{0} ha fatto {1} passi per arrivare qui
+~{0} walked {1} steps to find it|{0} ha fatto {1} passi per trovarlo
+~The last gate is open|L’ultimo portale è aperto
+~One week|Una settimana
+~Member for life|Membro a vita
+~8,000 steps a day|8.000 passi al giorno
+~60 Days in a Row|60 Giorni di Fila
+~{0} earned the Boots of the Sixty-Day March|{0} ha ottenuto gli Stivali della Marcia dei Sessanta Giorni
+~Mega-Rare title|Titolo Mega-Raro
+~Fitness Walking RPG|RPG fitness di camminata

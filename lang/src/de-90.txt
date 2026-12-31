@@ -616,3 +616,31 @@
 ~C is the next gate|C ist das nächste Tor
 ~{0} XP went uncounted this week|{0} XP zählten diese Woche nicht
 ~See|Ansehen
+~Floor 105 · The Architect beaten|Etage 105 · Der Architekt ist besiegt
+~{0} is the {1}st hunter to finish it|{0} hat ihn als {1}. Jäger bezwungen
+~{0} is the {1}nd hunter to finish it|{0} hat ihn als {1}. Jäger bezwungen
+~{0} is the {1}rd hunter to finish it|{0} hat ihn als {1}. Jäger bezwungen
+~{0} is the {1}th hunter to finish it|{0} hat ihn als {1}. Jäger bezwungen
+~Every floor is behind you|Jede Etage liegt hinter dir
+~New title|Neuer Titel
+~New background|Neuer Hintergrund
+~Only {0} hunters stand here|Nur {0} Jäger stehen hier
+~You stand here alone|Du stehst hier allein
+~The last gate knows your name|Das letzte Tor kennt deinen Namen
+~S-Rank Gate|Rang-S-Tor
+~Now open|Jetzt offen
+~100K Week|100K-Woche
+~For life|Für immer
+~Your name stays here. You are a member for life.|Dein Name bleibt hier. Du bist Mitglied auf Lebenszeit.
+~The Tower Is Mine|Der Turm gehört mir
+~Floor 105 of 105|Etage 105 von 105
+~{0} walked {1} steps to get here|{0} ging {1} Schritte bis hierher
+~{0} walked {1} steps to find it|{0} ging {1} Schritte, bis es so weit war
+~The last gate is open|Das letzte Tor ist offen
+~One week|Eine Woche
+~Member for life|Mitglied auf Lebenszeit
+~8,000 steps a day|8.000 Schritte am Tag
+~60 Days in a Row|60 Tage am Stück
+~{0} earned the Boots of the Sixty-Day March|{0} hat die Stiefel des Sechzig-Tage-Marsches verdient
+~Mega-Rare title|Megaseltener Titel
+~Fitness Walking RPG|Fitness-RPG zum Gehen

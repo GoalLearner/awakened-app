@@ -8738,7 +8738,7 @@
       '<p class="wgm-coll wgm-rv"><b data-k="h" data-to="' + d.hunters + '">0</b> hunters · <b class="wgm-g" data-k="s" data-to="' + d.pool + '">0</b> steps</p>' +
       (d.fell ? '<p class="wgm-fell wgm-rv">Broken <b>' + esc(d.fell) + '</b></p>' : '') +
       '<div class="wgm-bar"><div class="wgm-track"><div class="wgm-fill">' + segs + '</div></div><div class="wgm-bl"><span>One monster · all of us</span><span class="wgm-pct" data-to="100" data-suf="%">0%</span></div></div>' +
-      '<div class="wgm-podium">' + [1, 0, 2].map(col).join('') + '</div>' + mine + bounty + '<p class="wgm-tap">Tap to continue</p></div>';
+      '<div class="wgm-podium">' + [1, 0, 2].map(col).join('') + '</div>' + mine + bounty + (d.you === 1 ? '<button type="button" class="mega-share wgm-share wgm-rv">Share</button>' : '') + '<p class="wgm-tap">Tap to continue</p></div>';   // W1703 — first place has its own picture
   }
 
   /** Render the card. opts.preview: the owner's Settings row (records nothing);
@@ -8749,7 +8749,7 @@
     const old = document.getElementById('wgmvp-screen'); if (old) old.remove();
     let RM = false; try { RM = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (_) {}
     const screen = document.createElement('div');
-    screen.id = 'wgmvp-screen'; screen.className = 'wgm-screen wg-scope';
+    screen.id = 'wgmvp-screen'; screen.className = 'wgm-screen wg-scope' + (d.you === 1 ? ' wgm-one' : '');
     screen.setAttribute('role', 'dialog'); screen.setAttribute('aria-label', 'The Worldgate has fallen');
     screen.innerHTML = _wgmCardHtml(d);
     document.body.appendChild(screen);
@@ -8796,7 +8796,7 @@
     const lines = [].slice.call(screen.querySelectorAll('.wgm-mine'));
     lines.forEach(function (el, i) { at(tMine + i * 300, function () { el.classList.add('wgm-on'); count(el.querySelector('b'), 600); }); });
     const tTap = tMine + Math.max(0, lines.length - 1) * 300 + 700;
-    at(tTap, function () { q('.wgm-tap').classList.add('wgm-on'); done = true; });
+    at(tTap, function () { q('.wgm-tap').classList.add('wgm-on'); const b = q('.wgm-share'); if (b) b.classList.add('wgm-on'); done = true; });
 
     const close = function (instant) {
       if (dead) return; dead = true; _wgmLive = null;
@@ -8825,7 +8825,11 @@
       a.onfinish = function () { close(false); };
     };
     let leaving = false;
-    screen.addEventListener('click', function () { if (leaving || dead) return; if (done) { leaving = true; exit(); } else skip(); });
+    screen.addEventListener('click', function (e) {
+      if (leaving || dead) return;
+      const sb = e.target.closest && e.target.closest('.wgm-share');
+      if (sb && done) { if (!sb.disabled) { sb.disabled = true; _bwShare(_bwPicGate(d)).then(function () { sb.disabled = false; }, function () { sb.disabled = false; }); } return; }
+      if (done) { leaving = true; exit(); } else skip(); });
     return true;
   }
 
@@ -10317,7 +10321,20 @@
     host.innerHTML = '<span class="shs-l">Shadow Army</span> <b>' + (s.dormant || marching === n ? n : marching + ' / ' + n) + '</b> <span class="shs-p">' +
       (s.dormant ? 'Kneeling' : '+' + _shPctText(_shadowPowerPct()) + '%') + ' ›</span>';
     host.classList.remove('hidden');
+    _shStripFit(); requestAnimationFrame(function () { requestAnimationFrame(_shStripFit); });   // once more after the phone's language is in
   }
+  // W1703 — owner 2026-12-31: "not a fan of this...shadow army going down". The plate keeps to the title's row: first its percent goes,
+  // then the row's words get a size smaller. Only a row too full even so still wraps.
+  function _shStripFit() {
+    try {
+      const s = document.getElementById('shadow-strip'), row = s && s.closest('.sc-identity-strip'), r = row && row.querySelector('.sc-identity-rank'); if (!r) return;
+      row.classList.remove('shs-fit1', 'shs-fit2');
+      const down = function () { return s.offsetWidth > 0 && s.getBoundingClientRect().top > r.getBoundingClientRect().bottom - 2; };
+      if (down()) row.classList.add('shs-fit1');
+      if (down()) row.classList.add('shs-fit2');
+    } catch (_) {}
+  }
+  try { window.addEventListener('resize', _shStripFit); document.fonts.ready.then(_shStripFit); } catch (_) {}
   try {
     document.addEventListener('click', function (e) {
       const t = e.target && e.target.closest && e.target.closest('[data-open-shadows]');
@@ -17965,7 +17982,7 @@
       '<div class="ud-card"><div class="ud-eyebrow">A title dropped</div><div class="ud-em ud-em--goat" aria-hidden="true"></div>' +
         '<div class="ud-name">' + esc(t.name) + '</div><div class="ud-kind">Mega-Rare · ' + S_DROPS.title.pct + '%</div>' +
         '<div class="ud-btns"><button type="button" class="ud-btn ud-btn--main" data-ud="wear">Wear it</button></div>' +
-        '<button type="button" class="ud-later" data-ud="later">Later</button></div>';
+        '<button type="button" class="ud-later" data-ud="share">Share</button><button type="button" class="ud-later" data-ud="later">Later</button></div>';
     document.body.appendChild(ov);
     requestAnimationFrame(function () { requestAnimationFrame(function () { ov.classList.add('ud-on'); }); });
     try { _hapticTick('HEAVY'); } catch (_) {}
@@ -17973,6 +17990,7 @@
     let done = false;
     ov.addEventListener('click', function (e) {
       const b = e.target.closest ? e.target.closest('[data-ud]') : null; if (!b || done) return;
+      if (b.getAttribute('data-ud') === 'share') { b.disabled = true; _bwShare(_bwPicTitle(t)).then(function () { b.disabled = false; }, function () { b.disabled = false; }); return; }   // W1703
       done = true;
       try { localStorage.removeItem(TITLE_DROP_PENDING_KEY); } catch (_) {}
       if (b.getAttribute('data-ud') === 'wear') {
@@ -20018,8 +20036,9 @@
     // W1702 (owner 2026-12-31: "only if the user is participating with 2+ days of 8K days then put it on the status page, but other
     // than that keep that side clear"): beside the hunter stands the 8K Challenge, from its second day in a row, and nothing else.
     let sk = 0; try { const k = _sk8Kept(); sk = now >= SK8_FROM ? _sk8Now(k && k.me, now) : 0; } catch (_) {}
-    const run = sk >= SC_RUN_FROM ? { v: n(sk) + ' days', t: '8K Challenge', u: steps >= SK8_GOAL || _sk8Mine().d[now] >= SK8_GOAL ? 'Today is saved' : n(SK8_GOAL - steps) + ' to go' } : { v: '', t: '', u: '' };
-    const as = function (mood) { return { m: mood, v: run.v, t: run.t, u: run.u }; };
+    const on = steps >= SK8_GOAL || _sk8Mine().d[now] >= SK8_GOAL;
+    const run = sk >= SC_RUN_FROM ? { v: n(sk), t: '8K Challenge', u: on ? 'Today is saved' : n(SK8_GOAL - steps) + ' to go', p: on ? 100 : Math.max(0, Math.min(99, Math.round(steps / SK8_GOAL * 100))), on: on, d: sk } : { v: '', t: '', u: '' };
+    const as = function (mood) { return Object.assign({ m: mood }, run); };
     if (away >= SC_AWAY && !s.today && next) return as('away');
     if (goal && steps >= goal) return as('won');
     if (hr >= 18) {
@@ -20040,8 +20059,11 @@
     const f = document.querySelector('.sc-portrait-frame'), go = document.getElementById('sc-go'); if (!f || !go || HABITS_ON) return;
     let m; try { m = _scMood(); } catch (e) { _logSwallow('status:scene', e); return; }
     if (f.getAttribute('data-mood') !== m.m) { f.classList.toggle('sc-turn', !!_scWas && _scWas !== m.m); f.setAttribute('data-mood', m.m); _scWas = m.m; }
-    const clock = m.m === 'last', h = m.t ? '<b' + (clock ? ' data-sc-clock data-own' : '') + '>' + (clock ? _scClock() : esc(m.v)) + '</b><span>' + esc(m.t) + '</span>' + (m.u ? '<span class="sc-go-u">' + esc(m.u) + '</span>' : '') : '';
-    if (go._h !== (clock ? m.t : h)) { go._h = clock ? m.t : h; go.innerHTML = h; go.classList.toggle('hidden', !h); }
+    const clock = m.m === 'last', big = !clock && m.d > 0;
+    // W1703 — owner 2026-12-31, on three looks: "I think A looks coolest": the days in gold with their flame, a crystal bar for today
+    const h = big ? '<span class="sg-r"><span class="sg-t"><em>' + esc(m.t) + '</em><span>' + esc(m.u) + '</span></span><b data-own>' + m.v + '</b><img src="' + STREAK_ICON_PATH + '" alt=""></span><span class="sg-bar" aria-hidden="true"><i style="width:' + m.p + '%"></i></span>'
+      : m.t ? '<b' + (clock ? ' data-sc-clock data-own' : '') + '>' + (clock ? _scClock() : esc(m.v)) + '</b><span>' + esc(m.t) + '</span>' + (m.u ? '<span class="sc-go-u">' + esc(m.u) + '</span>' : '') : '';
+    if (go._h !== (clock ? m.t : h)) { go._h = clock ? m.t : h; go.innerHTML = h; go.className = 'sc-go' + (big ? ' sc-go--8k' + (m.on ? ' sg-on' : '') + (m.d > 99 ? ' sg-3' : '') : '') + (h ? '' : ' hidden'); }
     clearInterval(_scTick); _scTick = 0;
     if (clock) _scTick = setInterval(function () {
       const c = document.querySelector('#sc-go [data-sc-clock]'); if (!c) { clearInterval(_scTick); _scTick = 0; return; }
@@ -26820,6 +26842,8 @@
     // sound + haptics (W280 — rating count-up + rating sfx removed with rating)
     try { playSfx(won ? (f.bossCleared ? 'boss_victory' : 'ar_win') : 'ar_lose'); } catch (_) {}
     try { if (won) _hapticTick(f.bossCleared ? 'MEDIUM' : 'LIGHT'); } catch (_) {}   // W848 — was raw vibrate (iOS no-op)
+    // W1703 — the first time the Architect is beaten: the end of the game, over this sheet; Continue goes back to the tower
+    if (won && f.beyondFirst && floor === ASCENT_TOP && !m.test && !f._bigWin) { f._bigWin = true; _bwShow('floor105', {}, { onClose: function () { if (_arView === 'result') _arRenderTower(); } }); }
   }
 
   // ── titles ────────────────────────────────────────────────────────
@@ -34203,7 +34227,7 @@
           '<div class="fm-stamp">' + (earned ? (fromSolo ? 'S RANK' : gateN ? 'GATE ' + gateN : stN ? stN + ' DAYS' : 'FLOOR ' + earned.floor) : 'ECLIPSE') + ' \u00b7 ' + esc(dateStamp) + '</div>' +
           '<div class="fm-copy">' + (fromSolo ? 'Taken from ' + esc(bossName) + '.' : gateN ? 'Taken from the gate, with your ally.' : stN ? 'Yours to keep, even when the streak ends.' : 'Your name is now written into the Ascent.') + '</div>' +
         '</div>' +
-        '<div class="aftermath-actions"><div class="mega-continue-hint">TAP TO CLAIM YOUR LEGEND</div></div>' +
+        '<div class="aftermath-actions"><button type="button" class="mega-share" data-mega-share="' + esc((card && card.id) || '') + '">Share</button><div class="mega-continue-hint">TAP TO CLAIM YOUR LEGEND</div></div>' +
       '</div>';
   }
   function _megaSetPhase(cls) {
@@ -36583,6 +36607,11 @@
     //   on first tap as before.
     overlay.addEventListener('click', (e) => {
       if (e && e.target && e.target.closest && e.target.closest('.reveal-actions')) return;   // W927 — the buttons never fall through to dismiss
+      const sb = e.target.closest && e.target.closest('[data-mega-share]');   // W1703 — the Mega-Rare's own picture
+      if (sb && _megaState === 'settled') {
+        const c = CARDS[sb.getAttribute('data-mega-share')]; if (!c || sb.disabled) return;
+        sb.disabled = true; _bwShare(_bwPicRelic(c)).then(function () { sb.disabled = false; }, function () { sb.disabled = false; }); return;
+      }
       if (!overlay.classList.contains('reveal-overlay--showing')) return;
       if (overlay.classList.contains('reveal-overlay--rive') && !overlay.classList.contains('is-card-revealed')) {   // the rig: a tap skips to the settled card
         if (_revealRiveH) { try { _revealRiveH.skip(); } catch (_) { overlay.classList.add('is-card-revealed'); } } else overlay.classList.add('is-card-revealed');
@@ -45020,18 +45049,7 @@
     } catch (_) {}
   }
   function _celebrateFounder(seq) {
-    try {
-      if (typeof showNoticeCard === 'function') {
-        showNoticeCard({
-          icon: '✦',
-          title: seq >= _GIFT_SEQ ? 'You are a Founder' : 'You are Founder #' + seq,
-          body: seq >= _GIFT_SEQ ? 'You are a member for life.' : 'Fifty bosses and seven active days. You are a member for life.',
-          tone: 'success',
-        });
-      } else if (typeof showHabitToast === 'function') {
-        showHabitToast(seq >= _GIFT_SEQ ? 'You are a Founder' : '✦ You are Founder #' + seq);
-      }
-    } catch (_) {}
+    _bwQueue('founder', { seq: seq });   // W1703 — was a small notice
     // Repaint member-gated surfaces so the newly-unlocked perks light up now
     // (the members-raid gate, waived co-op fees) without a reload. renderQuestsPanel()
     // owns the gate-vs-dungeon visibility.
@@ -47324,6 +47342,12 @@
     // W941 — the souls gift is granted on the FIRST entry, before the prelude,
     // so a kill mid-prelude cannot lose it (the seen-set is written eagerly).
     if (!isPrestige && ctx.gifted == null) ctx.gifted = _grantRankUpSouls(rank.id);
+    // W1703 — S rank is one of the big wins: its own screen, instead of the prelude and the fanfare
+    if (!isPrestige && rank.id === 'S') {
+      const done = function () { levelUpActive = false; if (ctx.preview && typeof ctx.onClose === 'function') { try { ctx.onClose(); } catch (_) {} } drainLevelUpQueue(); };
+      if (!ctx.preview) { try { const dv = getRankDivisionInfo(totalPoints); _reviewArm('rank', { rankLabel: (dv && dv.fullLabel) || 'S', points: totalPoints }); } catch (_) {} }
+      if (_bwShow('srank', { souls: ctx.gifted || 0 }, { preview: !!ctx.preview, onClose: done })) return;
+    }
     // W855 — ACKNOWLEDGED prelude runs once per rank-up, then hands off to
     // the fireworks below. Guarded so the recursive re-entry skips it.
     if (!showRankUpScreen._ackDone) {
@@ -53140,9 +53164,8 @@
     if (seenAt && seenAt >= unlockedAt) return;  // already celebrated
     try { localStorage.setItem(STEP_100K_SEEN_KEY, String(Date.now())); } catch (e) { _logSwallow('step100k_seen:persist', e); }
     try {
-      if (typeof showHabitToast === 'function') {
-        showHabitToast('Welcome to the 100K Step Club.');
-      }
+      // W1703 — the first 100,000-step week fills the screen; one already weeks old (a new phone) is no news
+      if (!unlockedAt || Date.now() - unlockedAt < 14 * 86400000) _bwQueue('week100k', _bwWeek(a));
     } catch (_) {}
     // v3 Phase 1z.226C — public Guild Notification submit for the
     // first 100K Step Club unlock. Fires exactly once per device
@@ -54651,6 +54674,8 @@
     if (rhRow) rhRow.classList.toggle('hidden', !_previewAllowed());
     const rhnRow = document.getElementById('settings-preview-readyhunt-note');   // W1046 — same owner gate
     if (rhnRow) rhnRow.classList.toggle('hidden', !_previewAllowed());
+    const bwRow = document.getElementById('settings-preview-bigwins');   // W1703 — same owner gate
+    if (bwRow) bwRow.classList.toggle('hidden', !_previewAllowed());
     const skRow = document.getElementById('settings-preview-streaks');   // W1504 — same owner gate
     if (skRow) skRow.classList.toggle('hidden', !_previewAllowed());
   }
@@ -60627,6 +60652,7 @@
     ['earn',     'dom',  function () { return !!document.getElementById('earn-ce'); }],
     ['goalwon',  'dom',  function () { return !!document.getElementById('goal-won'); }],   // W1691
     ['member',   'dom',  function () { return !!document.getElementById('mb-stage'); }],   // W1701
+    ['bigwin',   'dom',  function () { return !!_bwLive; }],   // W1703
     ['reveal',   'flag', function () { return typeof _revealActive !== 'undefined' && !!_revealActive; }],
     ['reveal',   'dom',  function () { return _stageVis('reveal-overlay'); }],
     ['pday',     'flag', function () { return typeof _pdayPending !== 'undefined' && !!_pdayPending; }],
@@ -61755,6 +61781,7 @@
   }
 
   async function shareAscentClear(floor, bossName, bossId) {
+    if (floor === ASCENT_TOP) { await _bwShare(_bwPic('floor105', {})); return; }   // W1703
     let d = null;
     try {
       d = _bksCollectData({ source: 'ascent', floor: floor, bossName: bossName, bossId: bossId });
@@ -61764,6 +61791,260 @@
       try { await _bksShareText(d || { source: 'ascent' }); } catch (_) {}
     }
   }
+
+  // ════════════════════════════════════════════════════════════════
+  // W1703 — THE BIG WINS (owner 2026-12-31: "There should be celebration categories from small, to really rare celebrations",
+  // "all five celebration designs look nice...build them all"). Four full screens, each with its own scene, song and burst
+  // (assets/rive/bigwin.riv): floor 105 beaten for the first time, S rank, the first 100,000-step week, a Founder. No tap skips
+  // them: Share and Continue come in once the scene has played. And one Share picture (_bwPicture) for every big win.
+  // ════════════════════════════════════════════════════════════════
+  let _bwLive = null;
+  function _bwName() { let n = ''; try { n = (lbGetMyAlias() || localStorage.getItem('hb_name') || '').trim(); } catch (_) {} return n || 'Hunter'; }
+  function _bwSteps() { try { return Math.max(0, Math.round(Number(loadLeaderboardState().lifetime_steps_total) || 0)); } catch (_) { return 0; } }
+  function _bwOrd(n) { const t = n % 100, o = n % 10; return n + (t > 10 && t < 14 ? 'th' : o === 1 ? 'st' : o === 2 ? 'nd' : o === 3 ? 'rd' : 'th'); }
+  const BW_BG = 'assets/backgrounds/lb-', BW_FG = 'assets/forge/';
+  // at: when the hunter stands there (s) · hit: when the burst lands (ms) · y: the burst's height on the screen (%) · btn: when Share and Continue come (ms)
+  const BW = {
+    floor105: { at: 1.1, hit: 1100, y: 30, btn: 3400, song: null, bg: 'bg-floor105', fx: '27% 0', title: 'The Tower Is Yours', sfx: [[60, 'sfx_seal_break']],
+      tiles: [[BW_FG + 'tower.webp', 'Final Boss', 'New title'], [BW_BG + 'bg-floor105.webp', 'The Last Tower', 'New background', '28% 40%']], owns: ['bg-floor105'] },
+    srank: { at: 0.5, hit: 500, y: 28, tone: 1, btn: 3300, song: 'big_srank', songAt: 450, bg: 'bg-srank', fx: '34% 0', title: 'S Rank', sfx: [[1550, 'sfx_stamp']],
+      tiles: [[BW_BG + 'bg-sgate.webp', 'S-Rank Gate', 'Now open'], [BW_BG + 'bg-srank.webp', 'Stormbreaker', 'New background']], owns: ['bg-srank'] },
+    week100k: { at: 0.3, hit: 1900, y: 13, btn: 3600, song: 'big_100k', songAt: 0, bg: '', title: '100K Week', sfx: [],
+      tiles: [[BW_BG + 'bg-100k.webp', 'The Hundred-K City', 'New background']], owns: ['bg-100k'] },
+    founder: { at: 0.6, hit: 500, y: 34, btn: 3200, song: 'big_founder', songAt: 450, bg: '', title: 'Founder', sfx: [[1350, 'sfx_stamp']],
+      tiles: [[BW_BG + 'bg-founder.webp', "Founder's Dawn", 'New background']], owns: ['bg-founder'] },
+  };
+  // The line under the title. The server's count comes a moment later when the phone is online; without it the line stands alone.
+  function _bwLine(kind, n) {
+    if (kind === 'srank') return n > 1 ? 'Only ' + n + ' hunters stand here' : n === 1 ? 'You stand here alone' : 'The last gate knows your name';
+    return n > 0 ? _ownName(_bwName()) + ' is the ' + _bwOrd(n) + ' hunter to finish it' : 'Every floor is behind you';
+  }
+  function _bwCount(kind) {
+    if (!window.Auth) return Promise.resolve(0);
+    if (kind === 'srank') return Auth.fetchRankBand(1).then(function (r) { return r && r.ok && r.tier === 'S' ? Number(r.total) || 0 : 0; });
+    return Auth.fetchLeaderboardTop('floor_best', 100).then(function (r) {
+      if (!r || !r.ok) return 0;
+      const me = _bwName().toLowerCase();
+      return r.top.filter(function (x) { return Number(x.current_value) >= ASCENT_TOP && !x.you && String(x.alias || '').toLowerCase() !== me; }).length + 1;
+    });
+  }
+  function _bwEmbers(c) {
+    let h = ''; for (let i = 0; i < 22; i++) h += '<i style="left:' + (i * 47) % 100 + '%;--x:' + ((i * 29) % 70 - 35) + 'px;--d:' + (3 + (i * 13) % 30 / 10) + 's;--w:' + (1 + (i * 7) % 30 / 10) + 's"></i>';
+    return '<div class="bw-em" style="--e:' + c + '">' + h + '</div>';
+  }
+  function _bwHtml(kind, d) {
+    const c = BW[kind], me = '<img class="bw-me" src="' + esc(getAvatarSrc()) + '" alt="">';
+    const art = '<div class="bw-bg"' + (c.bg ? ' style="background-image:url(' + BW_BG + c.bg + '.webp);background-position:' + c.fx + '"' : '') + '></div>' + (kind === 'srank' ? '<div class="bw-bolt"></div>' : '') + '<div class="bw-rive"></div>' +
+      (kind === 'floor105' ? '<img class="bw-foe" src="assets/arena/boss_105_burning.webp" alt="">' : '') + (kind === 'floor105' || kind === 'srank' ? me : '') + '<div class="bw-shade"></div>' + _bwEmbers(kind === 'srank' ? '#e79bff' : '#ffc65c');
+    const k = function (i) { return ' style="--i:' + i + '"'; };
+    const h = function (i) { return '<h2 id="bw-h"' + k(i) + '>' + c.title + '</h2>'; };
+    const tiles = function (i) {
+      return '<div class="bw-rw bw-rw' + c.tiles.length + '"' + k(i) + '>' + c.tiles.map(function (t) {
+        return '<div><i style="background-image:url(' + t[0] + ')' + (t[3] ? ';background-position:' + t[3] : '') + '"></i><span><b>' + t[1] + '</b><small>' + t[2] + '</small></span></div>';
+      }).join('') + '</div>';
+    };
+    let b = '';
+    if (kind === 'floor105') b = '<p class="bw-k"' + k(0) + '>Floor 105 · The Architect beaten</p>' + h(0) + '<p class="bw-s" data-bw-line' + k(2) + '>' + _bwLine(kind, 0) + '</p>' + tiles(3);
+    else if (kind === 'srank') b = '<div class="bw-crest" aria-hidden="true">S</div>' + h(3) + '<p class="bw-s" data-bw-line' + k(4) + '>' + _bwLine(kind, 0) + '</p>' +
+      (d.souls > 0 ? '<p class="bw-k"' + k(4) + '>+' + d.souls.toLocaleString('en-US') + ' souls</p>' : '') + tiles(5);
+    else if (kind === 'week100k') {
+      const top = Math.max.apply(null, [1].concat(d.days || []));
+      b = '<div class="bw-num"' + k(0) + ' data-to="' + d.total + '" data-own>' + d.total.toLocaleString('en-US') + '</div><p class="bw-k"' + k(1) + '>steps this week</p>' + h(6) +
+        (d.days ? '<div class="bw-wk" aria-hidden="true">' + _wkLetters(['S', 'M', 'T', 'W', 'T', 'F', 'S']).map(function (l, i) { return '<span><i style="height:' + Math.round(4 + 72 * d.days[i] / top) + 'px;--n:' + i + '"></i><em data-own>' + l + '</em></span>'; }).join('') + '</div>' : '') + tiles(7);
+    } else b = '<div class="bw-card"><div class="bw-pic">' + me + '</div><b class="bw-no">' + (d.seq < _GIFT_SEQ ? d.seq + ' of 50' : 'For life') + '</b></div>' + h(3) +
+      '<p class="bw-s"' + k(4) + '>Your name stays here. You are a member for life.</p>' + tiles(5);
+    return '<div class="bw-art" aria-hidden="true">' + art + '</div><div class="bw-fl" aria-hidden="true"></div><div class="bw-scroll"><div class="bw-in">' + b +
+      '<div class="bw-btns"><button type="button" class="bw-go" data-bw-share>Share</button><button type="button" class="bw-no2" data-bw-on>Continue</button></div></div></div>';
+  }
+  // The song: decoded for this screen alone and let go when it closes. The sounds switch silences it; the phone's Silent switch
+  // does too. A phone that wants a touch first gets it with the first one, at the place the song would be.
+  function _bwSong(live, name) {
+    if (!name || !soundEnabled) return;
+    const due = performance.now(), path = 'assets/audio/' + name + '.m4a';
+    const load = function () { return fetch(path).then(function (r) { if (!r.ok && r.status !== 0) throw new Error('song ' + r.status); return r.arrayBuffer(); }).then(function (b) { return new Promise(function (y, n) { _megaCtx().decodeAudioData(b, y, function (e) { n(e || new Error('song decode')); }); }); }); };
+    const start = function (buf) {
+      const ctx = _megaCtx(), at = Math.max(0, (performance.now() - due - (BW[live.kind].songAt || 0)) / 1000);
+      if (live.dead || live.song || at > buf.duration - 1) return;
+      const src = ctx.createBufferSource(), g = ctx.createGain(); src.buffer = buf; g.gain.value = 0.85; src.connect(g); g.connect(ctx.destination);
+      src.start(ctx.currentTime + Math.max(0, ((BW[live.kind].songAt || 0) - (performance.now() - due)) / 1000), at);
+      live.song = { src: src, g: g }; _AUD.status[name] = 'm4a playing';
+    };
+    try { _audKick(true); } catch (_) {}
+    let p; try { p = load().catch(load); } catch (e) { _logSwallow('bigwin:song', e); return; }
+    p.then(function (buf) {
+      return _megaWake(600).then(function (on) {
+        if (live.dead) return;
+        if (on) { start(buf); return; }
+        live.el.addEventListener('pointerdown', function () { _megaWake(600).then(function (y) { if (y) start(buf); }); }, { once: true });
+      });
+    }).catch(function (e) { _AUD.status[name] = 'absent (' + ((e && e.message) || e) + ')'; _logSwallow('bigwin:song', e); });
+  }
+  /** kind: a key of BW. d: { souls | total, days | seq }. o: { preview, onClose }. False when one is already up. */
+  function _bwShow(kind, d, o) {
+    const c = BW[kind]; o = o || {}; d = d || {};
+    if (!c || _bwLive) return false;
+    const rm = _rhRM(), el = document.createElement('div');
+    el.id = 'big-win'; el.className = 'bw-' + kind + (rm ? ' bw-rm' : ''); el.tabIndex = -1;
+    el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-labelledby', 'bw-h');
+    el.style.setProperty('--at', c.at + 's'); el.style.setProperty('--ft', c.hit / 1000 + 's'); el.style.setProperty('--fy', c.y + '%');
+    el.innerHTML = _bwHtml(kind, d);
+    const live = _bwLive = { kind: kind, el: el, dead: false, timers: [], song: null, rive: null };
+    const at = function (ms, f) { live.timers.push(setTimeout(function () { if (!live.dead) { try { f(); } catch (e) { _logSwallow('bigwin:beat', e); } } }, rm ? 0 : ms)); };
+    const close = live.close = function () {
+      if (live.dead || !el.classList.contains('bw-done')) return;
+      live.dead = true; _bwLive = null;
+      live.timers.forEach(clearTimeout); document.removeEventListener('keydown', key);
+      if (live.song) _megaFadeScore(live.song, 0.8);
+      try { if (live.rive) live.rive.stop(200); } catch (_) {}
+      el.id = ''; el.classList.remove('on');
+      setTimeout(function () { el.remove(); }, rm ? 0 : 280);
+      if (o.onClose) setTimeout(o.onClose, rm ? 0 : 280);
+    };
+    const key = function (e) { if (e.key === 'Escape') close(); };
+    document.addEventListener('keydown', key);
+    el.addEventListener('click', function (e) {
+      const b = e.target.closest('button'); if (!b) return;
+      if (b.hasAttribute('data-bw-on')) { close(); return; }
+      b.disabled = true; _bwShare(_bwPic(kind, d)).then(function () { b.disabled = false; }, function () { b.disabled = false; });
+    });
+    if (!o.preview) {
+      _stageBigMoment = true;
+      // this screen is the news of its own background: the Wardrobe's reveal would only say it again
+      try { _earnBackgrounds(); _earnPendingWrite(_earnPendingRead().filter(function (x) { return x.t !== 'bg' || c.owns.indexOf(x.id) < 0; })); } catch (e) { _logSwallow('bigwin:earn', e); }
+    }
+    document.body.appendChild(el);
+    if (kind === 'floor105') at(rm ? 0 : 1050, function () { _audPlayOutcome('f105_win', 'boss_victory_sting'); }); else _bwSong(live, c.song);
+    c.sfx.forEach(function (s) { at(s[0], function () { _audFileCue(s[1], 0.8); }); });
+    at(c.hit, function () { _hapticTick('HEAVY'); });
+    at(c.btn, function () { el.classList.add('bw-done'); });
+    try {
+      if (window.RewardRive && RewardRive.momentOn('bigWin')) live.rive = RewardRive.playBigWin({ host: el.querySelector('.bw-rive'), y: c.y / 100, tone: c.tone || 0, at: Math.max(0, c.hit - 300) });
+    } catch (e) { _logSwallow('bigwin:rive', e); }
+    if (kind === 'floor105' || kind === 'srank') {
+      Promise.resolve().then(function () { return _bwCount(kind); }).then(function (n) { const l = el.querySelector('[data-bw-line]'); if (n > 0 && l) l.textContent = _bwLine(kind, n); }).catch(function () {});
+    }
+    // the hunter stands from the top down to the first words, on any phone
+    try { const w = el.querySelector(kind === 'floor105' ? '.bw-k' : 'h2'), y = w.getBoundingClientRect().top; if (y > 120) el.style.setProperty('--zone', Math.round(y) + 'px'); } catch (_) {}
+    requestAnimationFrame(function () { el.classList.add('on'); try { el.focus({ preventScroll: true }); } catch (_) {} });
+    const num = el.querySelector('.bw-num');
+    if (num && !rm) {
+      const t0 = performance.now() + 150; num.textContent = '0';
+      const roll = function (t) { const k = Math.min(1, Math.max(0, (t - t0) / 1750)); num.textContent = Math.round(d.total * (1 - Math.pow(1 - k, 3))).toLocaleString('en-US'); if (k < 1 && num.isConnected) requestAnimationFrame(roll); };
+      requestAnimationFrame(roll);
+    }
+    return true;
+  }
+  // a big win that must wait for the screen to clear
+  function _bwQueue(kind, d) {
+    const run = function () { if (_stageDefer('bigwin:' + kind, 18, run)) return; _bwShow(kind, d); };
+    run();
+  }
+  // The 100K week's seven days, Sunday first, from this phone's own readings; null when it does not have them.
+  function _bwWeek(a) {
+    const total = Math.round(Number(a && a.best_value) || 0), from = String((a && a.unlock_week_start) || '').slice(0, 10);
+    let days = null;
+    try {
+      const m = loadLeaderboardState().steps_daily || {}, d0 = new Date(from + 'T12:00:00'), v = [];
+      for (let i = 0; i < 7; i++) { const x = new Date(d0); x.setDate(x.getDate() + i); v.push(Number(m[_localDateKey(x)]) || 0); }
+      if (v.reduce(function (p, q) { return p + q; }, 0) >= total * 0.9) days = v;
+    } catch (_) {}
+    return { total: total, days: days };
+  }
+
+  // ── The Share picture, 1080 x 1920: the game's name, the scene, what was won, and the walking behind it ──
+  /** p: { bg, fx, glow, art, artH (share of the height), artY, artW, up, title, under, line, file } */
+  function _bwPic(kind, d) {
+    const steps = _bwSteps(), name = _ownName(_bwName()), walked = steps > 0 ? name + ' walked ' + steps.toLocaleString('en-US') + ' steps to get here' : '';
+    if (kind === 'floor105') return { bg: BW_BG + 'bg-floor105.webp', fx: 0.27, art: getAvatarSrc(), title: 'The Tower Is Mine', under: 'Floor 105 of 105', line: walked };
+    if (kind === 'srank') return { bg: BW_BG + 'bg-srank.webp', fx: 0.34, art: getAvatarSrc(), title: 'S Rank', under: 'The last gate is open', line: walked };
+    if (kind === 'week100k') return { bg: BW_FG + 'ob-road.webp', fx: 0.5, art: getAvatarSrc(), up: 'One week', title: d.total.toLocaleString('en-US') + ' Steps', under: '100K Week', line: walked };
+    return { bg: BW_BG + 'bg-founder.webp', fx: 0.58, art: getAvatarSrc(), title: 'Founder', under: d.seq < _GIFT_SEQ ? d.seq + ' of 50' : 'Member for life', line: walked };
+  }
+  function _bwPicRelic(card) {
+    const steps = _bwSteps(), name = _ownName(_bwName());
+    if (card.id === 'boots_of_the_sixty_day_march') return { glow: '#4a2f0c', art: card.art_path, artW: 1.06, dark: true, up: '8,000 steps a day', title: '60 Days in a Row', line: name + ' earned the ' + card.name };
+    return { glow: '#3b1a63', art: card.art_path, artW: 1.06, dark: true, up: 'Mega-Rare', title: card.name.split(',')[0], line: steps > 0 ? name + ' walked ' + steps.toLocaleString('en-US') + ' steps to find it' : name };
+  }
+  function _bwPicGate(d) {
+    const steps = _bwSteps(), name = _ownName(_bwName());
+    return { bg: WG_ART[d.boss] || BW_BG + 'bg-sgate.webp', fx: 0.5, art: getAvatarSrc(), up: d.boss, title: 'Worldgate MVP', under: '#1', line: steps > 0 ? name + ' walked ' + steps.toLocaleString('en-US') + ' steps to get here' : name };
+  }
+  function _bwPicTitle(t) {
+    const steps = _bwSteps(), name = _ownName(_bwName());
+    return { bg: BW_BG + 'bg-god.webp', fx: 0.5, art: getAvatarSrc(), up: 'Mega-Rare title', title: t.name, line: steps > 0 ? name + ' walked ' + steps.toLocaleString('en-US') + ' steps to find it' : name };
+  }
+  async function _bwPicture(p) {
+    const W = 1080, H = 1920, cv = document.createElement('canvas'), x = cv.getContext('2d'); cv.width = W; cv.height = H;
+    try { await Promise.all(['800 124px "Cinzel"', '700 72px "Cinzel"', '600 54px "Sofia Sans"'].map(function (f) { return document.fonts.load(f).catch(function () {}); })); } catch (_) {}
+    const img = async function (src) { try { const i = new Image(); i.src = src; await i.decode(); return i; } catch (_) { return null; } };
+    const got = await Promise.all([p.bg ? img(p.bg) : null, p.art ? img(p.art) : null]), bg = got[0]; let art = got[1];
+    if (art && p.dark) {   // a relic's picture has its own dark ground: its edges are faded out, so no box shows
+      const c = document.createElement('canvas'), y = c.getContext('2d'), w = c.width = art.width, h = c.height = art.height;
+      y.drawImage(art, 0, 0); y.globalCompositeOperation = 'destination-in';
+      [[w, 0], [0, h]].forEach(function (e) { const g = y.createLinearGradient(0, 0, e[0], e[1]); [[0, 0], [0.16, 1], [0.84, 1], [1, 0]].forEach(function (s) { g.addColorStop(s[0], 'rgba(0,0,0,' + s[1] + ')'); }); y.fillStyle = g; y.fillRect(0, 0, w, h); });
+      art = c;
+    }
+    x.fillStyle = '#07070d'; x.fillRect(0, 0, W, H);
+    if (bg) { const s = Math.max(W / bg.width, H / bg.height); x.drawImage(bg, (W - bg.width * s) * p.fx, (H - bg.height * s) / 2, bg.width * s, bg.height * s); }
+    const wash = function (a, b, stops) { const g = x.createLinearGradient(0, a, 0, b); stops.forEach(function (s) { g.addColorStop(s[0], s[1]); }); x.fillStyle = g; x.fillRect(0, 0, W, H); };
+    if (p.glow) { const g = x.createRadialGradient(W / 2, H * 0.4, 0, W / 2, H * 0.4, W * 0.85); g.addColorStop(0, p.glow); g.addColorStop(1, 'rgba(7,7,13,0)'); x.fillStyle = g; x.fillRect(0, 0, W, H); }
+    if (art) {
+      const s = p.artW ? Math.min(W * p.artW / art.width, H * 0.5 / art.height) : Math.min(H * 0.64 / art.height, W * 0.98 / art.width), w = art.width * s, h = art.height * s;
+      x.save(); if (!p.artW) { x.shadowColor = 'rgba(255,177,77,.55)'; x.shadowBlur = 46; }
+      x.drawImage(art, (W - w) / 2, p.artW ? H * 0.42 - h / 2 : H * 0.17, w, h); x.restore();
+    }
+    wash(0, H, [[0, 'rgba(5,7,11,.8)'], [0.24, 'rgba(5,7,11,0)'], [0.46, 'rgba(5,7,11,0)'], [0.7, 'rgba(5,7,11,.85)'], [1, '#05070b']]);
+    x.textAlign = 'center';
+    // each line is written whole, in the phone's language, on one line or two
+    const lines = function (s, font, size, min, max) {
+      const t0 = _txt(String(s)), cjk = !/ /.test(t0) && /[\u3040-\u30ff\u4e00-\u9fff]/.test(t0), sep = cjk ? '' : ' ', words = cjk ? t0.match(/[\w.,]+|[\u30a0-\u30ff]+|.[、。]*/g) : t0.split(' ');   // Japanese has no spaces to break at
+      for (let z = size; z >= min; z -= 4) {
+        x.font = font.replace('$', z); const out = []; let cur = '';
+        words.forEach(function (w) { const t = cur ? cur + sep + w : w; if (cur && x.measureText(t).width > W - 110) { out.push(cur); cur = w; } else cur = t; }); out.push(cur);
+        if (out.length === 2 && words.length > 2) {   // two even lines, never a lone last word
+          let best = null; for (let i = 1; i < words.length; i++) { const a = words.slice(0, i).join(sep), b = words.slice(i).join(sep), m = Math.max(x.measureText(a).width, x.measureText(b).width); if (!best || m < best.m) best = { m: m, l: [a, b] }; }
+          if (best.m <= W - 110) { out[0] = best.l[0]; out[1] = best.l[1]; }
+        }
+        if ((out.length <= max && out.every(function (l) { return x.measureText(l).width <= W - 90; })) || z - 4 < min) return { l: out, z: z };
+      }
+    };
+    const put = [];
+    if (p.up) put.push([lines(p.up, '600 $px "Sofia Sans"', 56, 40, 1), '#ffffff', 1.34]);
+    put.push([lines(p.title, '800 $px "Cinzel"', 124, 64, 2), 'gold', 1.06]);
+    if (p.under) put.push([lines(p.under, '600 $px "Sofia Sans"', 56, 40, 1), '#ffffff', 1.4]);
+    if (p.line) put.push([lines(p.line, '600 $px "Sofia Sans"', 52, 38, 2), '#d8cfbb', 1.34, 26]);
+    let y = H - 84 - put.reduce(function (n, q) { return n + (q[3] || 0) + q[0].l.length * q[0].z * q[2]; }, 0);
+    x.shadowColor = '#000'; x.shadowBlur = 18;
+    put.forEach(function (q, i) {
+      y += q[3] || 0; x.font = (q[1] === 'gold' ? '800 ' : '600 ') + q[0].z + (q[1] === 'gold' ? 'px "Cinzel"' : 'px "Sofia Sans"');
+      q[0].l.forEach(function (l) {
+        y += q[0].z * q[2];
+        if (q[1] === 'gold') { const g = x.createLinearGradient(0, y - q[0].z, 0, y); g.addColorStop(0, '#fff4cc'); g.addColorStop(0.5, '#f4c867'); g.addColorStop(1, '#c58a2c'); x.fillStyle = g; } else x.fillStyle = q[1];
+        x.fillText(l, W / 2, y - q[0].z * 0.18);
+      });
+    });
+    x.font = '700 72px "Cinzel"'; x.fillStyle = '#ffffff'; x.fillText('Awakened', W / 2, 118);
+    x.font = '600 44px "Sofia Sans"'; x.fillStyle = '#e8dfca'; x.fillText('Fitness Walking RPG', W / 2, 176);
+    return cv;
+  }
+  async function _bwShare(p) {
+    const TEXT = [p.up, p.title, p.under, p.line].filter(Boolean).map(function (s) { return _txt(s); }).join('. ') + '. ' + _txt(SHARE_LINE) + _inviteCodeSuffix(), URL_ = _inviteShareUrl();
+    try {
+      const file = await _bksCanvasToFile(await _bwPicture(p), 'awakened.png');
+      if (navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) { try { await navigator.share({ files: [file], text: TEXT, url: URL_ }); return 'file'; } catch (_) { return 'cancel'; } }
+    } catch (e) { _logSwallow('bigwin:share', e); }
+    if (navigator.share) { try { await navigator.share({ text: TEXT, url: URL_ }); return 'text'; } catch (_) { return 'cancel'; } }
+    try { await navigator.clipboard.writeText(TEXT + '\n' + URL_); showHabitToast('Copied. Paste it to share'); return 'clipboard'; } catch (_) {}
+    try { showHabitToast('Sharing is not supported on this device'); } catch (_) {}
+    return 'none';
+  }
+  // owner-only Settings row: the four screens, one after another. Records nothing.
+  function previewBigWins() {
+    const wk = [14000, 11200, 17300, 9100, 16400, 20600, 15600], list = [['floor105', {}], ['srank', { souls: 5000 }], ['week100k', { total: 104200, days: wk }], ['founder', { seq: 23 }]];
+    let i = 0; const next = function () { const s = list[i++]; if (s) _bwShow(s[0], s[1], { preview: true, onClose: function () { setTimeout(next, 250); } }); };
+    if (!_bwLive) next();
+  }
+  try { window.__bigWin = { show: _bwShow, queue: _bwQueue, live: function () { return _bwLive; }, week: _bwWeek, pic: _bwPic, relic: _bwPicRelic, gate: _bwPicGate, paint: _bwPicture, share: _bwShare, line: _bwLine, preview: previewBigWins }; } catch (_) {}
 
   // ═══ W1503 — STREAK CARDS (owner 2026-12-09) ═════════════════════════════════════════════════════════════════════
   // "the goal is to pop up these to users that they are consistently hitting these numbers/streaks so they can see the
@@ -94377,6 +94658,13 @@
         if (!_previewAllowed()) return;
         try { closeSettings(); } catch (_) {}
         try { previewReadyHuntNote(); } catch (_) {}
+      });
+      // W1703 — owner-only: the four big-win screens, one after another; saves nothing.
+      const bwPreviewRow = document.getElementById('settings-preview-bigwins');
+      if (bwPreviewRow) bwPreviewRow.addEventListener('click', function () {
+        if (!_previewAllowed()) return;
+        try { closeSettings(); } catch (_) {}
+        setTimeout(function () { try { previewBigWins(); } catch (_) {} }, 280);
       });
       // W1504 — owner-only: every streak card, one after another; saves nothing.
       const skPreviewRow = document.getElementById('settings-preview-streaks');

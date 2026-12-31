@@ -586,3 +586,31 @@
 ~C is the next gate|次はCゲート
 ~{0} XP went uncounted this week|今週{0} XPが加算されませんでした
 ~See|見る
+~Floor 105 · The Architect beaten|105階 · 設計者を撃破
+~{0} is the {1}st hunter to finish it|{0}は{1}人目の踏破者です
+~{0} is the {1}nd hunter to finish it|{0}は{1}人目の踏破者です
+~{0} is the {1}rd hunter to finish it|{0}は{1}人目の踏破者です
+~{0} is the {1}th hunter to finish it|{0}は{1}人目の踏破者です
+~Every floor is behind you|すべての階を越えました
+~New title|新しい称号
+~New background|新しい背景
+~Only {0} hunters stand here|ここに立つハンターは{0}人だけ
+~You stand here alone|ここに立つのはあなただけ
+~The last gate knows your name|最後のゲートはあなたの名を知っている
+~S-Rank Gate|Sランクゲート
+~Now open|解放されました
+~100K Week|10万歩の週
+~For life|永久
+~Your name stays here. You are a member for life.|あなたの名はここに残ります。 あなたは永久メンバーです。
+~The Tower Is Mine|塔は私のもの
+~Floor 105 of 105|105階／全105階
+~{0} walked {1} steps to get here|{0}は{1}歩を歩いてここに来ました
+~{0} walked {1} steps to find it|{0}は{1}歩を歩いて手に入れました
+~The last gate is open|最後のゲートが開いた
+~One week|1週間
+~Member for life|永久メンバー
+~8,000 steps a day|1日8,000歩
+~60 Days in a Row|60日連続
+~{0} earned the Boots of the Sixty-Day March|{0}は六十日行軍のブーツを獲得しました
+~Mega-Rare title|メガレア称号
+~Fitness Walking RPG|歩いて進むフィットネスRPG

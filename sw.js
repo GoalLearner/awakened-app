@@ -393,6 +393,9 @@ const PRECACHE_ASSETS = [
   '/assets/audio/sfx_status_stun.m4a',
   '/assets/audio/sfx_cauterize.m4a',
   '/assets/audio/mythic_score.m4a',
+  '/assets/audio/big_srank.m4a',
+  '/assets/audio/big_100k.m4a',
+  '/assets/audio/big_founder.m4a',
   '/assets/audio/sfx_phase_shift.m4a',   // W1431
   '/assets/audio/sfx_seal_break.m4a',
   '/assets/audio/sfx_surge_full.m4a',

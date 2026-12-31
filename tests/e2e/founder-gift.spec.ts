@@ -68,7 +68,7 @@ test('nobody else has the row: a moderator, a hunter; nor the own card, nor a Fo
   }
 });
 
-for (const [lang, title, body] of [['', 'You are a Founder', 'You are a member for life.'], ['es', 'Eres Fundador', 'Eres miembro de por vida.']]) {
+for (const [lang, title, body] of [['', 'Founder', 'You are a member for life.'], ['es', 'Fundador', 'Eres miembro de por vida.']]) {
   test('the friend hears of it once, and C rank and up is open' + (lang ? ' (' + lang + ')' : ''), async ({ page }) => {
     await boot(page, { me: 'Close Friend', lang });
     const ask = () => page.evaluate(async () => {
@@ -78,11 +78,11 @@ for (const [lang, title, body] of [['', 'You are a Founder', 'You are a member f
     });
     await page.mouse.click(5, 5);
     await ask();
-    const c = page.locator('.notice-card-wrap').filter({ hasText: title });
+    const c = page.locator('#big-win').filter({ hasText: title });   // W1703 — a full screen, was a small card
     await expect(c).toHaveCount(1); await expect(c).toContainText(body); await expect(c).not.toContainText('1001');
     expect(await page.evaluate(() => (window as any).Auth.isMember())).toBe(true);
-    await page.waitForTimeout(450);   // a card ignores taps in its first 350 ms
-    await c.click(); await expect(c).toHaveCount(0);
+    await expect(c).toHaveClass(/bw-done/, { timeout: 8000 });
+    await c.locator('[data-bw-on]').click(); await expect(c).toHaveCount(0);
     await ask(); await page.waitForTimeout(700);
     await expect(c).toHaveCount(0);
   });

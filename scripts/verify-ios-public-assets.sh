@@ -365,6 +365,10 @@ REQUIRED_AUDIO=(
   "assets/audio/battle_loop.m4a"
   "assets/audio/boss_loop.m4a"
   "assets/audio/arena_menu.m4a"
+  "assets/audio/big_srank.m4a"   # W1703 — the big wins
+  "assets/audio/big_100k.m4a"
+  "assets/audio/big_founder.m4a"
+  "assets/rive/bigwin.riv"
   "assets/audio/onb_gate.m4a"   # W1662 — the onboarding's three songs
   "assets/audio/onb_wolf.m4a"
   "assets/audio/onb_tower.m4a"

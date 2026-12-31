@@ -344,6 +344,10 @@ test('W1545 — floor 105 on the screen: his lines, the Construct cast, the floo
   const st = await page.evaluate(() => JSON.parse(localStorage.getItem('hb_arena_v2') || '{}').beyondCleared);
   expect(st).toBe(105);
   expect(await sess(page, 'Arena.unlockedTitles().map((t) => t.id || t).indexOf("beyond_architect") !== -1')).toBe(true);
+  // W1703 — the first time, the end of the game fills the screen over the result; Continue goes back to the tower
+  const win = page.locator('#big-win'); await expect(win).toHaveClass(/bw-floor105/); await expect(win).toHaveClass(/bw-done/, { timeout: 10_000 });
+  await win.locator('[data-bw-on]').click(); await expect(win).toHaveCount(0);
+  await expect(page.locator(B + ' #tw-hero')).toBeVisible({ timeout: 10_000 });
   expect(await sess(page, 'Arena._live.cine().nodes')).toBe(0);
   expect(errs).toEqual([]);
 });
