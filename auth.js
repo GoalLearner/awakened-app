@@ -2344,7 +2344,7 @@
   // products, which is getProducts' default type. On success the webhook sets
   // the paid-through horizon; reconcile self-heals a lost delivery from RC's
   // REST record (subscriptions sweep, W650).
-  async function purchasePremium(productId) {
+  async function purchasePremium(productId, trying) {
     const pid = productId || PREMIUM_PRODUCTS.monthly;
     // W1705 — a monthly member buying Lifetime is paid already (W1706: or moving to yearly, when the server names plans)
     const was = memberPlan();
@@ -2359,7 +2359,7 @@
     if (!cfg.ok) return cfg;
     // W1706 — never sell what they already have: this phone may not know yet of a plan bought on another one, or of a gift.
     try { const now = await _rcWithTimeout(fetchEntitlements(), 6000); if (now && now.code === 'EXPIRED') return { ok: false, code: 'NOT_SIGNED_IN' }; } catch (_) {}
-    if (paidForLife() || (memberPlan() && PREMIUM_PRODUCTS[memberPlan()] === pid)) return { ok: true, member: true, had: true };
+    if (!trying && (paidForLife() || (memberPlan() && PREMIUM_PRODUCTS[memberPlan()] === pid))) return { ok: true, member: true, had: true };
     const rc = _rcPlugin();
     try {
       const got = await _rcWithTimeout(rc.getProducts({ productIdentifiers: [pid] }), 25000);

@@ -644,12 +644,13 @@ test.describe('W1705 — three plans: Lifetime, Yearly, Monthly', () => {
       await w.__serverSays(base);
       out.avail = A.iapAvailable();
       out.life = await A.purchasePremium(P.monthly); out.s1 = sheets.length;            // for life, on a phone that did not know
+      await A.purchasePremium(P.monthly, true); out.s1t = sheets.length;                   // the owner's own test purchase still opens Apple's sheet
       await w.__serverSays({ ...base, plan: 'monthly', expires_at: Date.now() + 9e8 }); out.same = await A.purchasePremium(P.monthly); out.s2 = sheets.length;
       await w.__serverSays({ ...base, premium: false, plan: null }); code = '20'; out.ask = await A.purchasePremium(P.yearly); out.s3 = sheets.length;
       code = '1'; out.cancel = await A.purchasePremium(P.yearly).then((x: any) => x.ok);
       return out;
     });
-    expect(r).toMatchObject({ life: { ok: true, member: true, had: true }, s1: 0, same: { ok: true, had: true }, s2: 0, ask: { ok: false, code: 'PENDING' }, s3: 1, cancel: false });
+    expect(r).toMatchObject({ life: { ok: true, member: true, had: true }, s1: 0, s1t: 1, same: { ok: true, had: true }, s2: 1, ask: { ok: false, code: 'PENDING' }, s3: 2, cancel: false });
   });
 
   test('it fits: 320, 375 and 430 wide, English and German; the button is on the first screen at 375 and up', async ({ page }) => {

@@ -104,7 +104,7 @@ test('the owner, a member for life, can turn the thank you over to the offer and
     await page.evaluate(() => {
       const w = window as any, A = w.Auth; w.__bought = [];
       A.iapAvailable = () => true; A.isPaid = () => true; A.founderSeq = () => 1; A.getPremiumPrices = async () => ({ ok: false });
-      A.purchasePremium = async (id: string) => { w.__bought.push(id); return { ok: true, member: true }; };
+      A.purchasePremium = async (id: string, trying?: boolean) => { w.__bought.push(id + (trying ? ' try' : '')); return { ok: true, member: true }; };
       w.__openFounder();
     });
     const sheet = page.locator('#founder-sheet'), offer = page.locator('[data-premium-offer]');
@@ -119,6 +119,6 @@ test('the owner, a member for life, can turn the thank you over to the offer and
     await page.evaluate(() => (window as any).__openFounder());
     await expect(sheet).toContainText('Member for life');   // back to the thank you
     if (process.env.SHOT) { await page.waitForTimeout(500); await page.screenshot({ path: '.t/receipt.png' }); }
-    expect(await page.evaluate(() => (window as any).__bought)).toEqual(['com.goallearner.awakened.premium.yearly']);
+    expect(await page.evaluate(() => (window as any).__bought)).toEqual(['com.goallearner.awakened.premium.yearly try']);
   }
 });

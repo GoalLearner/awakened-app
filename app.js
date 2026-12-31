@@ -75524,9 +75524,11 @@
     const btn = document.querySelector('[data-premium-buy="' + tier + '"]');
     if (btn) { btn.disabled = true; btn.style.opacity = '0.6'; }
     try { if (typeof window.__funnelEmit === 'function') window.__funnelEmit('purchase_attempt', tier); } catch (_) {}   // W839 (G4)
-    const had = Auth.isPaid() && !Auth.paidForLife();   // a monthly or yearly member changing plan
+    const forLife = Auth.founderSeq() > 0 || Auth.paidForLife();
+    const trying = forLife && _faOwner();   // the owner, a member for life, trying a purchase from "See the offer"
+    const had = Auth.isPaid() && !forLife;   // a monthly or yearly member changing plan
     let r;
-    try { r = await Auth.purchasePremium(Auth.PREMIUM_PRODUCTS[tier]); } catch (_) { r = { ok: false, code: 'ERROR' }; }
+    try { r = await Auth.purchasePremium(Auth.PREMIUM_PRODUCTS[tier], trying); } catch (_) { r = { ok: false, code: 'ERROR' }; }
     _premiumBuyBusy = false;
     // W839 (G4) — funnel outcome: completed / received-pending / cancelled.
     // Failures aren't emitted (client_errors already captures real breakage).
