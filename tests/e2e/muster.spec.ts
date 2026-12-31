@@ -438,7 +438,7 @@ test.describe('W1283 — the three-bar Worldgate', () => {
     await expect(wg.locator('.mu-hrow').first().locator('.a')).toHaveText('9.4%');
     await page.locator('[data-wg-tab="kill"]').click();
     await expect(wg.locator('.mu-kill')).toContainText('0.5% of the damage by Sunday.');
-    await expect(wg.locator('.mu-kill')).toContainText('1% S-rank relic · 0.5% mythic weapon');
+    await expect(wg.locator('.mu-kill')).toContainText('1% S-rank relic · 0.5% mythic item');
     await expect(wg.locator('.mu-kill')).toContainText('Top 3 by damage.');
     // W1325 — owner 2026-11-26: "delete a lot of over explained text and just keep the important information in"
     const sheet = page.locator('.mu-frame');
