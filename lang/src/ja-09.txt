@@ -614,3 +614,17 @@
 ~{0} earned the Boots of the Sixty-Day March|{0}は六十日行軍のブーツを獲得しました
 ~Mega-Rare title|メガレア称号
 ~Fitness Walking RPG|歩いて進むフィットネスRPG
+~C rank is one win away|Cランクまであと1勝
+~You earned it. Members wear it.|あなたが勝ち取ったもの。メンバーなら装備できます。
+~XP and stats climb again|XPとステータスが再び伸びます
+~Your gates open again|ゲートが再び開きます
+~Your next win|次の勝利
+~You reach C rank|Cランクに到達
+~Hunt {0}|{0}を狩る
+~Wear {0}|{0}を装備
+~Now worn|装備しました
+~Save {0}%|{0}%お得
+~Join and wear it|参加して装備する
+~Join and climb on|参加して成長を続ける
+~Join and climb to C|参加してCランクへ
+~Cancel anytime. You keep your level and all you earned. C+ gear rests until you return.|いつでも解約できます。レベルも手に入れたものもそのまま残ります。Cランク以上の装備は、戻るまでお休みです。

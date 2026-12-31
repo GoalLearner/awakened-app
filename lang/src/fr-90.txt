@@ -639,3 +639,17 @@
 ~{0} earned the Boots of the Sixty-Day March|{0} a gagné les Bottes de la Marche des soixante jours
 ~Mega-Rare title|Titre méga-rare
 ~Fitness Walking RPG|RPG de marche et de fitness
+~C rank is one win away|Le rang C est à une victoire
+~You earned it. Members wear it.|Tu l’as gagné. Les membres le portent.
+~XP and stats climb again|L’XP et les stats remontent
+~Your gates open again|Tes portails s’ouvrent à nouveau
+~Your next win|Ta prochaine victoire
+~You reach C rank|Tu atteins le rang C
+~Hunt {0}|Chasse : {0}
+~Wear {0}|À porter : {0}
+~Now worn|Équipé
+~Save {0}%|Économise {0} %
+~Join and wear it|Rejoindre et l’équiper
+~Join and climb on|Rejoindre et continuer
+~Join and climb to C|Rejoindre et monter au rang C
+~Cancel anytime. You keep your level and all you earned. C+ gear rests until you return.|Annule quand tu veux. Tu gardes ton niveau et tout ce que tu as gagné. L’équipement C+ t’attend jusqu’à ton retour.

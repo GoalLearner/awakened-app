@@ -644,3 +644,17 @@
 ~{0} earned the Boots of the Sixty-Day March|{0} hat die Stiefel des Sechzig-Tage-Marsches verdient
 ~Mega-Rare title|Megaseltener Titel
 ~Fitness Walking RPG|Fitness-RPG zum Gehen
+~C rank is one win away|Rang C ist einen Sieg entfernt
+~You earned it. Members wear it.|Du hast es verdient. Mitglieder tragen es.
+~XP and stats climb again|XP und Werte steigen wieder
+~Your gates open again|Deine Tore öffnen sich wieder
+~Your next win|Dein nächster Sieg
+~You reach C rank|Du erreichst Rang C
+~Hunt {0}|Jagd: {0}
+~Wear {0}|Anlegen: {0}
+~Now worn|Jetzt angelegt
+~Save {0}%|{0} % sparen
+~Join and wear it|Beitreten und anlegen
+~Join and climb on|Beitreten und weiter aufsteigen
+~Join and climb to C|Beitreten und zu C aufsteigen
+~Cancel anytime. You keep your level and all you earned. C+ gear rests until you return.|Jederzeit kündbar. Dein Level und alles Verdiente bleiben dir. C+-Ausrüstung ruht, bis du zurückkommst.

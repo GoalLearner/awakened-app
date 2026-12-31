@@ -519,3 +519,17 @@
 ~{0} earned the Boots of the Sixty-Day March|{0}, 예순 날 행군의 장화 획득
 ~Mega-Rare title|메가 희귀 칭호
 ~Fitness Walking RPG|걷기 피트니스 RPG
+~C rank is one win away|C랭크까지 1승
+~You earned it. Members wear it.|직접 얻은 보상입니다. 멤버만 착용할 수 있습니다.
+~XP and stats climb again|XP와 능력치가 다시 오릅니다
+~Your gates open again|게이트가 다시 열립니다
+~Your next win|다음 승리
+~You reach C rank|C랭크 달성
+~Hunt {0}|사냥: {0}
+~Wear {0}|착용: {0}
+~Now worn|착용 완료
+~Save {0}%|{0}% 할인
+~Join and wear it|가입하고 착용하기
+~Join and climb on|가입하고 계속 성장하기
+~Join and climb to C|가입하고 C랭크로
+~Cancel anytime. You keep your level and all you earned. C+ gear rests until you return.|언제든 취소할 수 있습니다. 레벨과 얻은 것은 모두 그대로 남습니다. C랭크 이상 장비는 돌아올 때까지 쉽니다.

@@ -388,3 +388,17 @@
 ~{0} earned the Boots of the Sixty-Day March|Nakuha ni {0} ang Boots of the Sixty-Day March
 ~Mega-Rare title|Mega-Rare na title
 ~Fitness Walking RPG|Fitness Walking RPG
+~C rank is one win away|Isang panalo na lang, C rank na
+~You earned it. Members wear it.|Pinaghirapan mo ito. Mga miyembro ang nakakasuot.
+~XP and stats climb again|Aakyat ulit ang XP at stats
+~Your gates open again|Bubukas ulit ang mga gate mo
+~Your next win|Susunod mong panalo
+~You reach C rank|Aabot ka sa C rank
+~Hunt {0}|Hunt: {0}
+~Wear {0}|Isuot: {0}
+~Now worn|Suot mo na
+~Save {0}%|Makatipid ng {0}%
+~Join and wear it|Sumali at isuot
+~Join and climb on|Sumali at magpatuloy
+~Join and climb to C|Sumali at umakyat sa C
+~Cancel anytime. You keep your level and all you earned. C+ gear rests until you return.|Kanselahin kahit kailan. Sa iyo pa rin ang level at lahat ng nakuha mo. Magpapahinga ang C+ gear hanggang bumalik ka.

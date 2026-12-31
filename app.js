@@ -157,10 +157,10 @@
   // Single source of truth for the app's marketing version. Bump this
   // when shipping a new TestFlight / App Store build (and add the
   // matching WHATS_NEW entry below).
-  const APP_VERSION = '4.0.17';   // 4.0.16 (build 844) went live 2026-12-31
+  const APP_VERSION = '4.0.17';   // 4.0.16 (build 844) went live 2026-12-31; 845 never shipped, 846 holds it
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.17-w1702';   // 4.0.11
+  const APP_BUILD_TAG = '4.0.17-w1704';   // 4.0.11
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -36653,7 +36653,7 @@
     if (!card) { closeCardRevealModal(); return; }
     let cmp; try { cmp = relicCompare(card); } catch (_) { cmp = null; }
     if (!cmp || cmp.slotIndex < 0) { closeCardRevealModal(); return; }
-    if (_cardLocked(card.id)) { closeCardRevealModal(); _membersAsk(); return; }   // W1694
+    if (_cardLocked(card.id)) { closeCardRevealModal(); _membersAsk({ k: 'card', id: card.id }); return; }   // W1694
     const res = equipBuildItem(cmp.slotIndex, card.id);
     if (res && res.ok) {
       const prev = res.prevCardId && CARDS[res.prevCardId];
@@ -38036,7 +38036,7 @@
         // build, unequip from its slot. Otherwise route to the
         // card's matching typed slot (helm card → HELM slot etc).
         const currentSlot = (typeof getBuildSlotIndexForCard === 'function') ? getBuildSlotIndexForCard(cardId) : -1;
-        if (currentSlot < 0 && _cardLocked(cardId)) { closeCardDetailModal(); _membersAsk(); return; }   // W1694
+        if (currentSlot < 0 && _cardLocked(cardId)) { closeCardDetailModal(); _membersAsk({ k: 'card', id: cardId }); return; }   // W1694
         if (currentSlot >= 0) {
           unequipBuildItem(currentSlot);
           try { showHabitToast(card.name + ' unequipped.'); } catch (_) {}
@@ -46227,8 +46227,8 @@
   // THE lock: is something of this rank (a boss, a gate, an item) for members, and this hunter is not one?
   function _memLocked(rank) { return !!rank && rank !== 'E' && rank !== 'D' && rank !== 'H' && _capped(); }
   function _cardLocked(cardId) { const c = CARDS[cardId]; return !!c && _memLocked(c.tier); }
-  function _membersAsk() {
-    try { if (_founderIapReady()) { openFounder(); return; } } catch (_) {}
+  function _membersAsk(what) {   // what: gear or a look this hunter earned, {k,id} (W1704)
+    try { if (_founderIapReady()) { if (what && _mbItem(what)) _mbOffer(what); else openFounder(); return; } } catch (_) {}
     try { showNoticeCard({ title: 'Members only', body: 'C rank and up is for members.' }); } catch (_) {}
   }
   // A C+ solo hunt still running when the membership ends stops there: it can't be won.
@@ -46331,39 +46331,92 @@
     return _premiumPriceStr('yearly') === '$24.99' ? '$2.08' : '';
   }
   function _mbDivision() { try { return getRankDivisionInfo(totalPoints).fullLabel || getRank(totalPoints).id; } catch (_) { return getRank(totalPoints).id; } }
-  function _mbOfferHtml(sel) {
-    const past = _pastFree() && _capped(), mo = _premiumPriceStr('monthly'), yr = _premiumPriceStr('yearly'), pm = _mbPerMonth(), mine = _mbOwned();
+  // W1704 (owner 2026-12-31: "build both membership screens"): the offer sells the next step on this hunter's own road, not a list;
+  // and a tap on gear or a look they earned shows that very thing.
+  const MB_WEAR_KEY = 'hb_mb_wear', MB_HUNT = { C: 'the_marathon_wraith', B: 'the_ashen_courier', A: 'the_pale_outrider', S: 'the_horizon_eater', 'S+': 'the_horizon_eater' };
+  function _mbItem(w) {   // its name and picture; null when it is not theirs
+    try {
+      if (w.k === 'card') { const c = CARDS[w.id], e = ((getInventory() || {}).cards || {})[w.id]; return c && c.art_path && (w.look || (e && e.count > 0)) ? { n: c.name, art: c.art_path } : null; }
+      if (w.k === 'skin') return { n: WX_SKIN[w.id].n, art: _wxArtUrl(WX_SKIN[w.id].file) };
+      if (w.k === 'bg') return { n: WX_BG[w.id].n, art: 'assets/backgrounds/lb-' + w.id + '.webp' };
+    } catch (_) {}
+    return null;
+  }
+  // They joined to wear it: it goes on.
+  function _mbWearNow() {
+    let w = null; try { w = JSON.parse(localStorage.getItem(MB_WEAR_KEY) || 'null'); localStorage.removeItem(MB_WEAR_KEY); } catch (_) {}
+    const it = w && _mbItem(w); if (!it) return null;
+    try {
+      if (w.k === 'card') {
+        const r = equipBuildItem(EQUIPMENT_SLOT_INDEX[getCardEquipmentSlot(CARDS[w.id])], w.id);
+        if (!r.ok && r.code !== 'DUPLICATE') return null;
+        refreshEquipmentModalIfOpen(); if (currentTab === 'items') renderPokedex();
+      } else {
+        if (_lookLocked(w.k, w.k === 'skin' ? WX_SKIN[w.id].file : w.id)) return null;
+        if (w.k === 'skin') { _equipSkin(WX_SKIN[w.id].file, true); if (getAvatarSrc().indexOf(WX_SKIN[w.id].file) < 0) return null; }
+        else { _cardBgEquip(w.id); if (_cardBgEquipped() !== w.id) return null; }
+        closeWardrobe();
+      }
+    } catch (e) { _logSwallow('member:wear', e); return null; }
+    return it;
+  }
+  function _mbSave() {   // a year against twelve months, in the store's own prices
+    try {
+      const y = _iapAmounts[Auth.PREMIUM_PRODUCTS.yearly], m = _iapAmounts[Auth.PREMIUM_PRODUCTS.monthly];
+      if (y && m && y.price > 0 && m.price > 0) return y.currency === m.currency ? Math.floor(100 - y.price / m.price / 12 * 100) : 0;
+    } catch (_) {}
+    return _premiumPriceStr('yearly') === '$24.99' && _premiumPriceStr('monthly') === '$3.99' ? 47 : 0;
+  }
+  function _mbRoad(past, mine) {   // what joining brings: today, at the next win, this week
+    const r = past ? getRank(totalPoints).id : 'C', b = MB_HUNT[r] || MB_HUNT.C, crest = function (x) { return 'assets/forge/crest-' + (x === 'S+' ? 'sp' : x.toLowerCase()) + '.webp'; };
+    const row = function (img, when, what, cls) { return '<div><i' + (cls ? ' class="' + cls + '"' : '') + ' style="background-image:url(\'' + esc(img) + '\')"></i><span><em>' + when + '</em><b>' + what + '</b></span></div>'; };
+    const back = 'XP and stats climb again';
+    return '<div class="mb-road">' +
+      (mine ? row(CARDS[mine].art_path, 'Today', 'Wear ' + esc(CARDS[mine].name)) : past ? row('assets/forge/gate.webp', 'Today', 'Your gates open again', 'is-pic') : row(crest('D'), 'Today', back)) +
+      row(crest(r), 'Your next win', past ? back : 'You reach C rank') +
+      row(getBossArtPath(b), 'This week', 'Hunt ' + esc(BOSSES[b].name), 'is-pic') + '</div>';
+  }
+  function _mbOfferHtml(sel, what) {
+    const past = _pastFree() && _capped(), mo = _premiumPriceStr('monthly'), yr = _premiumPriceStr('yearly'), pm = _mbPerMonth(), save = _mbSave(), it = what && _mbItem(what);
     let kills = 0; try { kills = _publicAchievementsSummary().bossesSlainTotal || 0; } catch (_) {}
-    const st = function (n, l) { return '<span><b>' + _hxN(n) + '</b>' + l + '</span>'; };
-    const plan = function (k, name, price, sub) {
-      return '<button type="button" class="mb-plan" role="radio" aria-checked="' + (sel === k) + '" data-mb-plan="' + k + '"><span>' + name + '</span><b>' + esc(price) + '</b><em>' + sub + '</em></button>';
+    const st = function (n, l) { return '<span><b>' + _hxN(n) + '</b> ' + l + '</span>'; };
+    const plan = function (k, name, price, sub, tag) {
+      return '<button type="button" class="mb-plan" role="radio" aria-checked="' + (sel === k) + '" data-mb-plan="' + k + '"><i aria-hidden="true"></i><span>' + name + (sub ? '<em>' + sub + '</em>' : '') + '</span><b>' + esc(price) + '</b>' + (tag ? '<u>' + tag + '</u>' : '') + '</button>';
     };
-    return '<div class="mb-head"><h2 id="mb-h">' + (past ? 'Your climb is paused' : 'You finished the free road') + '</h2>' +
+    return (it ? '<div class="mb-head"><h2 id="mb-h">' + esc(it.n) + '</h2><p class="mb-sub">You earned it. Members wear it.</p></div>' :
+      '<div class="mb-me" aria-hidden="true"><img src="' + esc(getAvatarSrc()) + '" alt=""></div>' +
+      '<div class="mb-head"><h2 id="mb-h">' + (past ? 'Your climb is paused' : 'C rank is one win away') + '</h2>' +
       '<div class="mb-stats">' + st(totalPoints, 'XP') + st(kills, 'Bosses slain') + st(Object.keys(_winDays()).length, 'Days hunted') + '</div></div>' +
-      (mine.length ? _mbItems('You earned these. Members wear them.', mine) : _mbItems('Waiting past the gate', MB_SHOW)) +
-      '<div class="mb-plans" role="radiogroup" aria-label="Membership">' + plan('yearly', 'Yearly', yr, pm ? esc(pm) + ' a month' : 'Cancel anytime') + plan('monthly', 'Monthly', mo, 'Cancel anytime') + '</div>' +
-      '<button type="button" class="mb-go" data-mb-buy>Become a member</button>' +
+      _mbRoad(past, (_mbOwned())[0])) +
+      '<div class="mb-plans" role="radiogroup" aria-label="Membership">' + plan('yearly', 'Yearly', yr, pm ? esc(pm) + ' a month' : '', save >= 5 ? 'Save ' + save + '%' : '') + plan('monthly', 'Monthly', mo) + '</div>' +
+      '<button type="button" class="mb-go" data-mb-buy>' + (it ? 'Join and wear it' : past ? 'Join and climb on' : 'Join and climb to C') + '</button>' +
+      '<p class="mb-safe">Cancel anytime. You keep your level and all you earned. C+ gear rests until you return.</p>' +
       '<button type="button" class="mb-later" data-mb-close>Keep playing at ' + esc(_mbDivision()) + '</button>' +
       '<p class="mb-fine">Membership is ' + esc(mo) + '/month or ' + esc(yr) + '/year. Payment is charged to your Apple ID. It renews automatically unless cancelled at least 24 hours before the ' +
         'end of the current period; manage or cancel anytime in Settings → Apple ID → Subscriptions.</p>' +
       '<p class="mb-links"><button type="button" data-mb-restore>Restore Purchases</button><button type="button" data-mb-url="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use</button><button type="button" data-mb-url="' + esc(AWAKENED_PRIVACY_POLICY_URL) + '">Privacy Policy</button></p>';
   }
-  function _mbOffer() {
-    const o = _mbStage('offer', _mbOfferHtml('yearly')); o._sel = 'yearly';
+  function _mbOffer(what) {
+    const it = what && _mbItem(what), o = _mbStage('offer', _mbOfferHtml('yearly', what)); o._sel = 'yearly'; o._what = it ? what : null;
+    if (it) {
+      o.classList.add('mb-one'); const art = o.querySelector('.mb-art');
+      if (what.k === 'bg') { art.classList.add('is-bg'); art.style.backgroundImage = 'url("' + it.art + '")'; }
+      else art.innerHTML = '<img class="' + (what.k === 'skin' ? 'is-skin' : '') + '" src="' + esc(it.art) + '" alt="">';
+    }
     try { _refreshIapPrices(); } catch (_) {}
-    try { if (!Auth.isPaid() && typeof window.__funnelEmit === 'function') window.__funnelEmit('paywall_impression'); } catch (_) {}
+    try { if (!Auth.isPaid() && typeof window.__funnelEmit === 'function') window.__funnelEmit('paywall_impression', it ? 'earned_' + what.k : 'free_road'); } catch (_) {}
   }
   function _mbRepaint() {   // the store's prices landed
     const o = document.getElementById('mb-stage'); if (!o || o._kind !== 'offer') return;
-    o.querySelector('.mb-in').innerHTML = _mbOfferHtml(o._sel);
+    o.querySelector('.mb-in').innerHTML = _mbOfferHtml(o._sel, o._what);
   }
   function _mbWelcome() {
     try { localStorage.removeItem(MB_DUE_KEY); } catch (_) {}
     try { closeFounder(); } catch (_) {}
-    const mine = _mbOwned(), near = totalPoints >= AwakenedEconomy.FREE_XP_CAP && !_pastFree(), open = isGateUnlocked('C');
+    const worn = _mbWearNow(), mine = _mbOwned(), near = totalPoints >= AwakenedEconomy.FREE_XP_CAP && !_pastFree(), open = isGateUnlocked('C');
     const o = _mbStage('hello', '<div class="mb-crest" aria-hidden="true">C</div><h2 id="mb-h">Welcome, member</h2>' +
       '<p class="mb-sub">' + (near ? 'XP counts again. C rank is one win away.' : 'Every rank, boss and weapon is open.') + '</p>' +
-      (mine.length ? _mbItems('You earned these. Now wear them.', mine) : _mbItems('Waiting past the gate', MB_SHOW)) +
+      (worn ? '<div class="mb-items mb-items--one"><h3>Now worn</h3><div><span><img src="' + esc(worn.art) + '" alt=""><b>' + esc(worn.n) + '</b></span></div></div>' : mine.length ? _mbItems('You earned these. Now wear them.', mine) : _mbItems('Waiting past the gate', MB_SHOW)) +
       '<button type="button" class="mb-go" data-mb-' + (open ? 'gate' : 'hunt') + '>' + (open ? 'Enter the C gate' : 'Continue') + '</button>');
     try { playSfx('rank_fanfare'); } catch (_) {}
     try { _hapticTick('SUCCESS'); } catch (_) {}
@@ -46386,7 +46439,9 @@
       try { _hapticTick('SELECT'); } catch (_) {}
     } else if (t.hasAttribute('data-mb-buy')) {
       t.disabled = true;
+      try { if (o._what && !o._what.look) localStorage.setItem(MB_WEAR_KEY, JSON.stringify(o._what)); else localStorage.removeItem(MB_WEAR_KEY); } catch (_) {}   // W1704
       try { await _premiumBuy(o._sel); } finally { t.disabled = false; }
+      try { if (!Auth.isPaid() && !localStorage.getItem(MB_DUE_KEY)) localStorage.removeItem(MB_WEAR_KEY); } catch (_) {}
     } else if (t.hasAttribute('data-mb-restore')) _premiumRestore();
     else if (t.hasAttribute('data-mb-url')) { try { window.open(t.getAttribute('data-mb-url'), '_blank'); } catch (_) {} }
     else if (t.hasAttribute('data-mb-gate')) {
@@ -57719,7 +57774,7 @@
           renderHunterBuildSummary();
           if (currentTab === 'items') renderPokedex();
         } else if (res.code === 'MEMBERS') {   // W1694
-          closeBuildPicker(); _membersAsk();
+          closeBuildPicker(); _membersAsk({ k: 'card', id: cardId });
         } else if (res.code === 'DUPLICATE') {
           try { showHabitToast(card.name + ' is already equipped in slot ' + (res.existingSlot + 1) + '.'); } catch (_) {}
         } else if (res.code === 'WRONG_SLOT') {
@@ -74861,8 +74916,8 @@
       S.bg = id; renderBgTiles(); swapCard(); updatePeek(true); flashTile($(pB, '.wx-bg-list [data-bg="' + id + '"]')); doneR.inks = 0;   // W1143
       try { _hapticTick('MEDIUM'); } catch (_) {}
     }
-    const onSkin = function (key) { const s = WX_SKIN[key]; if (!s) return; if (isSkinOwned(s.id) && _lookLocked('skin', s.file)) { _membersAsk(); return; } if (skState(s) === 'locked') openDetail('sk', key); else wearLook(s.file); };
-    const onBg = function (id) { if (bgState(id) === 'earned' && _lookLocked('bg', id)) { _membersAsk(); return; } if (bgState(id) === 'locked') openDetail('bg', id); else wearBg(id); };
+    const onSkin = function (key) { const s = WX_SKIN[key]; if (!s) return; if (isSkinOwned(s.id) && _lookLocked('skin', s.file)) { _membersAsk({ k: 'skin', id: key }); return; } if (skState(s) === 'locked') openDetail('sk', key); else wearLook(s.file); };
+    const onBg = function (id) { if (bgState(id) === 'earned' && _lookLocked('bg', id)) { _membersAsk({ k: 'bg', id: id }); return; } if (bgState(id) === 'locked') openDetail('bg', id); else wearBg(id); };
 
     /* ---------- peek ---------- */
     function updatePeek(b) {
@@ -75609,7 +75664,7 @@
           '<div class="founder-tagline">You’re a member. Thank you.</div></div>' +
         '<div class="founder-owned">' + (Auth.founderSeq() > 0 ? '✓ Member for life' : '✓ Membership active') + '</div>' +
         (Auth.founderSeq() > 0 ? '' : '<div class="founder-fineprint">Manage or cancel anytime in Settings → Apple ID → Subscriptions.</div>') +
-        (_faOwner() && _founderIapReady() ? '<div class="founder-cta-wrap"><button type="button" class="founder-restore" data-premium-offer data-own>See the offer</button><button type="button" class="founder-restore" data-mb-look="offer" data-own>See the D I screen</button><button type="button" class="founder-restore" data-mb-look="hello" data-own>See the welcome</button></div>' : '');
+        (_faOwner() && _founderIapReady() ? '<div class="founder-cta-wrap"><button type="button" class="founder-restore" data-premium-offer data-own>See the offer</button><button type="button" class="founder-restore" data-mb-look="offer" data-own>See the D I screen</button><button type="button" class="founder-restore" data-mb-look="item" data-own>See the earned gear screen</button><button type="button" class="founder-restore" data-mb-look="hello" data-own>See the welcome</button></div>' : '');
       return;
     }
     const soon = ready ? '' : ' founder-cta--soon';
@@ -81173,7 +81228,7 @@
     return false;
   }
   try { window.isGateUnlocked = isGateUnlocked; } catch (_) {}
-  try { window.__mem = { offer: _mbOffer, welcome: _mbWelcome, board: _renderHuntBoard, equip: equipBuildItem, build: getHunterBuild, engage: engageBoss, look: _lookLocked, march: function () { return _shMarchIds(_shLoad()); }, bosses: function () { return Object.keys(BOSSES).map(function (id) { return { id: id, rank: BOSSES[id].rank, coop: !!BOSSES[id].coopOnly }; }); } }; } catch (_) {}   // QA (W1694)
+  try { window.__mem = { ask: _membersAsk, offer: _mbOffer, welcome: _mbWelcome, board: _renderHuntBoard, equip: equipBuildItem, build: getHunterBuild, engage: engageBoss, look: _lookLocked, march: function () { return _shMarchIds(_shLoad()); }, bosses: function () { return Object.keys(BOSSES).map(function (id) { return { id: id, rank: BOSSES[id].rank, coop: !!BOSSES[id].coopOnly }; }); } }; } catch (_) {}   // QA (W1694)
 
   // Returns true if any boss in the BOSSES roster has rank === rankId.
   // Used to determine if a locked gate should be walkable in preview
@@ -94729,7 +94784,7 @@
         if (t.hasAttribute('data-premium-buy')) _premiumBuy(t.getAttribute('data-premium-buy'));
         else if (t.hasAttribute('data-premium-restore')) _premiumRestore();
         else if (t.hasAttribute('data-premium-offer')) _renderFounder(true);
-        else if (t.hasAttribute('data-mb-look')) { closeFounder(); if (t.getAttribute('data-mb-look') === 'offer') _mbOffer(); else _mbWelcome(); }   // W1701 — the owner's look
+        else if (t.hasAttribute('data-mb-look')) { closeFounder(); const k = t.getAttribute('data-mb-look'); if (k === 'offer') _mbOffer(); else if (k === 'item') _mbOffer({ k: 'card', id: _mbOwned()[0] || MB_SHOW[2], look: 1 }); else _mbWelcome(); }   // W1701 — the owner's look
       });
       // W327 — App Store Restore Purchases (Apple requires it for non-
       // consumables). Wired to the EXISTING Auth.restorePurchases; gated

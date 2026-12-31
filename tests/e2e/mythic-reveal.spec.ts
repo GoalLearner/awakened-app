@@ -79,7 +79,7 @@ test.describe('W1359 — the mythic reveal', () => {
     }
     await at(page, 13_500);
     expect(await cardShown(page)).toBe(true);
-    await page.mouse.click(200, 700);
+    await page.mouse.click(200, 90);   // beside the card: Share (W1703) sits at the bottom
     await expect(overlay(page)).toHaveClass(/hidden/);
     expect(await page.evaluate(() => JSON.parse(localStorage.getItem('hb_inventory')!).reveal_queue)).toEqual([]);
   });
@@ -91,7 +91,13 @@ test.describe('W1359 — the mythic reveal', () => {
     await expect(stage(page)).not.toHaveClass(/is-revealed/);
     await at(page, 13_500);
     expect(await cardShown(page)).toBe(true);
-    await page.mouse.click(200, 700);
+    const share = page.locator('[data-mega-share]');
+    await expect(share).toBeInViewport();
+    await page.evaluate(() => { (navigator as any).share = async () => {}; (navigator as any).canShare = () => true; });
+    await share.click();
+    await page.waitForTimeout(800);
+    await expect(overlay(page)).toHaveClass(/reveal-overlay--showing/);   // sharing keeps the card up
+    await page.mouse.click(200, 90);
     await expect(overlay(page)).toHaveClass(/hidden/);
   });
 
@@ -99,7 +105,7 @@ test.describe('W1359 — the mythic reveal', () => {
     await open(page, MYTHICS[0]);
     await page.evaluate(() => (window as any).__megaReveal.teardown());   // what a thrown error leaves: the overlay up, nothing running
     await expect(overlay(page)).toHaveClass(/reveal-overlay--showing/);
-    await page.mouse.click(200, 700);
+    await page.mouse.click(200, 90);   // beside the card: Share (W1703) sits at the bottom
     await expect(overlay(page)).toHaveClass(/hidden/);
   });
 });

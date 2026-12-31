@@ -43446,16 +43446,36 @@ html.v4 #wd-sheet.wx .is-mem :is(.wx-sk-st,.wx-bt-st,.wx-gt-st){color:#f3c765!im
 .mb-head{border-radius:30px;background:#0b111599;box-shadow:0 0 24px 18px #0b111599}
 html.v4 .mb-in>.mb-crest{flex:none;width:104px;height:104px;margin:0 auto 4px;font-size:38px;animation:mb-pop .6s .35s cubic-bezier(.2,1.5,.4,1) both}
 .mb-sub{margin:4px 0 14px;font:500 19px/25px var(--fg-s);color:#f1ebdd}
-.mb-stats{display:flex;margin:12px 0}.mb-stats span{flex:1;min-width:0;font:500 15px/19px var(--fg-s);color:#d9d1bf}
-.mb-stats b{display:block;font:700 25px/30px var(--fg-c);color:#f3c765}
+.mb-stats{display:flex;flex-wrap:wrap;justify-content:center;gap:0 12px;margin:5px 0 11px}.mb-stats span{font:600 16px/22px var(--fg-s);color:#e8dfca;text-shadow:0 1px 5px #000}.mb-stats b{color:#f3c765}
+/* W1704 — the hunter before the C gate, then what joining brings; or the very thing they earned and tapped */
+.mb-offer{z-index:12402;--mb-h:clamp(88px,calc(100vh - 652px),236px);--mb-i:min(270px,34vh)}
+.mb-offer .mb-art{background-image:url(assets/forge/ob-gate.webp);background-position:50% 14%}
+.mb-offer .mb-art::after{background:linear-gradient(#0b111500 30%,#0b1115c9 66%,#0b1115 94%)}
+.mb-offer .mb-in{justify-content:flex-start;padding-top:calc(12px + env(safe-area-inset-top))}
+.mb-me{flex:none;height:var(--mb-h);margin-bottom:-8px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 72%,#0000);mask-image:linear-gradient(#000 72%,#0000)}
+.mb-me img{display:block;height:100%;min-height:190px;margin:0 auto;object-fit:contain;-webkit-mask-image:linear-gradient(90deg,#0000,#000 12%,#000 88%,#0000);mask-image:linear-gradient(90deg,#0000,#000 12%,#000 88%,#0000)}
+.mb-one .mb-in{padding-top:calc(24px + env(safe-area-inset-top) + var(--mb-i))}
+.mb-one .mb-art img{position:absolute;left:50%;top:calc(14px + env(safe-area-inset-top));width:var(--mb-i);height:var(--mb-i);margin-left:calc(var(--mb-i) / -2);object-fit:contain;-webkit-mask-image:radial-gradient(closest-side,#000 68%,#0000);mask-image:radial-gradient(closest-side,#000 68%,#0000)}
+.mb-one .mb-art img.is-skin{-webkit-mask-image:linear-gradient(90deg,#0000,#000 18%,#000 82%,#0000),linear-gradient(#0000,#000 5%,#000 78%,#0000);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,#0000,#000 18%,#000 82%,#0000),linear-gradient(#0000,#000 5%,#000 78%,#0000);mask-composite:intersect}
+.mb-one .mb-art.is-bg{background-position:50% 30%}
+.mb-road{box-sizing:border-box;border:solid transparent;border-width:12px 10px;border-image:url(assets/forge/big.webp) 48 52 fill/14px 15px stretch;text-align:left}
+.mb-road>div{display:flex;align-items:center;gap:11px;padding:3px 0}.mb-road>div+div{border-top:1px solid #ffffff14}
+.mb-road i{flex:none;width:42px;height:42px;background:50%/contain no-repeat}.mb-road i.is-pic{border-radius:4px;background-size:cover;background-position:50% 12%}
+.mb-road span{flex:1;min-width:0}.mb-road em{display:block;font:600 14px/17px var(--fg-s);color:#c39bff}.mb-road b{display:block;font:700 17px/21px var(--fg-s);color:#f6f0e2;overflow-wrap:break-word}
+.mb-safe{margin:7px 0 0;font:500 15px/20px var(--fg-s);color:#d9d1bf;text-wrap:balance}
+.mb-items--one img{width:120px;height:120px}.mb-items--one span{max-width:none!important}
+@media (max-height:600px){.mb-offer{--mb-h:58px;--mb-i:24vh}.mb-offer .mb-stats{display:none}.mb-offer .mb-head{margin-bottom:10px}.mb-plans{margin-top:12px}}
 .mb-items{box-sizing:border-box;padding:2px 0 4px;border:solid transparent;border-width:12px 8px;border-image:url(assets/forge/big.webp) 48 52 fill/14px 15px stretch}
 .mb-items h3{margin:0 0 8px;text-wrap:balance;font:700 17px/22px var(--fg-c);color:var(--fg-gold)}
 .mb-items>div{display:flex;justify-content:center;gap:6px}.mb-items span{flex:1 1 0;min-width:0;max-width:130px}
 .mb-items img{display:block;width:76px;height:76px;margin:0 auto 4px;object-fit:contain}
 .mb-items b{display:block;font:600 15px/18px var(--fg-s);color:#f1ebdd;overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
-.mb-plans{display:flex;gap:10px;margin:14px 0 12px}
-.mb-plan{position:relative;flex:1 1 0;min-width:0;box-sizing:border-box;padding:6px 2px;border:solid transparent;border-width:9px 8px;border-image:url(assets/forge/plate.webp) 28 32 fill/9px 11px stretch;background:none;color:#f1ebdd;text-align:center}
-.mb-plan span{display:block;font:600 16px/20px var(--fg-s)}.mb-plan b{display:block;font:700 23px/30px var(--fg-c);color:var(--fg-gold);overflow-wrap:anywhere}.mb-plan em{display:block;font:500 15px/19px var(--fg-s);color:#cfc6b2}
+.mb-plans{display:grid;gap:8px;margin:14px 2px 10px}
+.mb-plan{position:relative;display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;min-height:52px;padding:3px 8px;border:solid transparent;border-width:9px 8px;border-image:url(assets/forge/plate.webp) 28 32 fill/9px 11px stretch;background:none;color:#f1ebdd;text-align:left}
+.mb-plan>i{flex:none;width:20px;height:20px;box-sizing:border-box;border:2px solid #8d7a55;border-radius:50%}.mb-plan[aria-checked=true]>i{border:6px solid #efbe5c}
+.mb-plan span{flex:1;min-width:0;font:700 18px/22px var(--fg-s)}.mb-plan em{display:block;font:500 15px/18px var(--fg-s);color:#cfc6b2}
+.mb-plan b{flex:none;max-width:60%;font:700 23px/28px var(--fg-c);color:var(--fg-gold);overflow-wrap:anywhere}
+.mb-plan u{position:absolute;right:12px;top:-19px;z-index:2;padding:1px 9px 2px;border-radius:3px;background:linear-gradient(#efc65f,#b98327);font:700 14px/19px var(--fg-s);color:#231603;text-decoration:none}
 .mb-plan[aria-checked=true]::after{content:"";position:absolute;inset:-6px -5px;border:2px solid #efbe5c;border-radius:3px;pointer-events:none}
 .mb-go{flex:none;width:100%;min-height:56px;padding:4px 8px;border:1px solid #ffe9a6;border-radius:6px;background:linear-gradient(#efc65f,#b98327);box-shadow:inset 0 0 0 1px #7a5213,0 3px 8px #0009;font:700 19px/1.2 var(--fg-s);color:#231603}
 .mb-hello .mb-go{margin-top:16px}.mb-go:disabled{opacity:.6}

@@ -102,7 +102,7 @@ test.describe('W1694 — free ends at D I', () => {
     await win(page, 'the_cloven_titan');
     const st = page.locator('#mb-stage');
     await expect(st).toBeVisible({ timeout: 15_000 });
-    for (const s of ['You finished the free road', '1,199', '64', 'Waiting past the gate', '$24.99', '$2.08 a month', '$3.99', 'Membership is $3.99/month or $24.99/year', 'renews automatically', 'Restore Purchases', 'Terms of Use', 'Privacy Policy']) await expect(st).toContainText(s);
+    for (const s of ['C rank is one win away', '1,199', '64', 'XP and stats climb again', 'You reach C rank', 'Hunt The Marathon Wraith', 'Save 47%', '$24.99', '$2.08 a month', '$3.99', 'Membership is $3.99/month or $24.99/year', 'renews automatically', 'Restore Purchases', 'Terms of Use', 'Privacy Policy']) await expect(st).toContainText(s);
     await st.locator('[data-mb-close]').click();
     await expect(st).toHaveCount(0);
     await win(page, 'the_steel_wolf');
@@ -344,7 +344,7 @@ test.describe('W1701 — the offer, the welcome and the card on Hunts', () => {
     await page.evaluate(() => { document.getElementById('awakened-splash')?.remove(); (window as any).__mem.offer(); });
     await stage(page).locator('[data-mb-buy]').click();
     await expect(stage(page).locator('[data-mb-buy]')).toBeEnabled();
-    await expect(stage(page)).toContainText('You finished the free road');
+    await expect(stage(page)).toContainText('C rank is one win away');
   });
 
   test('a purchase that lands later is welcomed when it lands, once', async ({ page }) => {
@@ -396,7 +396,7 @@ test.describe('W1701 — the offer, the welcome and the card on Hunts', () => {
       await expect(c).toHaveCount(n);
     }
     await page.evaluate(() => (document.querySelector('.mb-card [data-mb-see]') as HTMLElement).click());
-    await expect(stage(page)).toContainText('You finished the free road');
+    await expect(stage(page)).toContainText('C rank is one win away');
   });
 
   test('no card for a member, below the cap, before membership starts, or on the day of the full screen', async ({ page }) => {
@@ -417,8 +417,8 @@ test.describe('W1701 — the offer, the welcome and the card on Hunts', () => {
     await boot(page, { points: 5000, ls: { hb_free_cap_seen: '1' } });
     await page.evaluate((c) => { const w = window as any; w.Drops.state.cards.the_long_pursuit = c; document.getElementById('awakened-splash')?.remove(); w.__mem.offer(); }, card());
     await expect(stage(page)).toContainText('Your climb is paused');
-    await expect(stage(page)).toContainText('You earned these. Members wear them.');
-    await expect(stage(page)).not.toContainText('free road');
+    for (const s of ['Wear The Long Pursuit', 'XP and stats climb again', 'Hunt The Ashen Courier', 'Join and climb on']) await expect(stage(page)).toContainText(s);
+    await expect(stage(page)).not.toContainText('one win away');
   });
 
   test('all nine languages, small and large phones: nothing runs off, every button can be reached', async ({ page }) => {
@@ -430,8 +430,8 @@ test.describe('W1701 — the offer, the welcome and the card on Hunts', () => {
       await p.evaluate(() => document.getElementById('awakened-splash')?.remove());
       for (const [w, h] of [[320, 568], [375, 667], [430, 932]]) {
         await p.setViewportSize({ width: w, height: h });
-        for (const k of ['offer', 'welcome']) {
-          await p.evaluate((k) => (window as any).__mem[k](), k);
+        for (const k of ['offer', 'item', 'welcome']) {
+          await p.evaluate((k) => { const m = (window as any).__mem; if (k === 'item') m.offer({ k: 'card', id: 'ten_thousand_step_blade', look: 1 }); else m[k](); }, k);
           await p.waitForTimeout(700);
           const out = await p.evaluate(() => [...document.querySelectorAll('#mb-stage .mb-in *')].filter((e) => { const q = e.getBoundingClientRect(); return q.width > 0 && (q.right > innerWidth + 1 || q.left < -1); }).map((e) => e.className + ' ' + e.textContent!.slice(0, 30)));
           expect([lang, w, k, out]).toEqual([lang, w, k, []]);
@@ -440,5 +440,87 @@ test.describe('W1701 — the offer, the welcome and the card on Hunts', () => {
       }
       await p.close();
     }
+  });
+});
+
+test.describe('W1704 — a tap on what they earned shows that very thing, and joining puts it on', () => {
+  const stage = (page: Page) => page.locator('#mb-stage');
+  const BLADE = 'ten_thousand_step_blade', RONIN = 'avatar-skin-ronin.png';
+  const ls = { hb_free_cap_seen: '1', hb_inventory: { cards: { [BLADE]: card() } } };
+  const buys = (page: Page, r: any) => page.evaluate((r) => { const w = window as any; w.Auth.purchasePremium = async () => { if (r.member) w.Auth._memberAnswer({ premium: true, live: true, expires_at: Date.now() + 30 * 86400000 }); return r; }; }, r);
+  const calm = (page: Page) => page.evaluate(() => { document.getElementById('awakened-splash')?.remove(); document.getElementById('fa-coachmark-overlay')?.remove(); });
+  const own = (page: Page) => page.evaluate(([id, c]) => { (window as any).Drops.state.cards[id as string] = c; }, [BLADE, card()] as const);
+  const worn = (page: Page) => page.evaluate((id) => (window as any).__mem.build().slots.includes(id), BLADE);
+
+  test('gear: the item is on the screen, buying wears it and the welcome says so', async ({ page }) => {
+    await boot(page, { points: 1199, ls }); await calm(page); await own(page);
+    await buys(page, { ok: true, member: true });
+    await page.evaluate((id) => (window as any).__mem.ask({ k: 'card', id }), BLADE);
+    for (const s of ['Ten-Thousand Step Blade', 'You earned it. Members wear it.', '$24.99', '$3.99', 'renews automatically', 'Restore Purchases']) await expect(stage(page)).toContainText(s);
+    await expect(page.locator('#founder-sheet')).toBeHidden();
+    expect(await worn(page)).toBe(false);
+    await stage(page).locator('[data-mb-buy]').click();
+    await expect(stage(page)).toContainText('Now worn');
+    expect(await worn(page)).toBe(true);
+  });
+
+  test('cancelled: nothing is worn, and a later purchase from the other screen wears nothing', async ({ page }) => {
+    await boot(page, { points: 1199, ls }); await calm(page); await own(page);
+    await buys(page, { ok: false, code: 'CANCELLED' });
+    await page.evaluate((id) => (window as any).__mem.ask({ k: 'card', id }), BLADE);
+    await stage(page).locator('[data-mb-buy]').click();
+    await expect(stage(page).locator('[data-mb-buy]')).toBeEnabled();
+    await expect.poll(() => page.evaluate(() => localStorage.getItem('hb_mb_wear'))).toBeNull();
+    await buys(page, { ok: true, member: true });
+    await page.evaluate(() => (window as any).__mem.offer());
+    await stage(page).locator('[data-mb-buy]').click();
+    await expect(stage(page)).toContainText('Welcome, member');
+    await expect(stage(page)).not.toContainText('Now worn');
+    expect(await worn(page)).toBe(false);
+  });
+
+  test('a purchase that lands later still wears it', async ({ page }) => {
+    await boot(page, { points: 1199, ls }); await calm(page); await own(page);
+    await buys(page, { ok: true, member: false });
+    await page.evaluate((id) => (window as any).__mem.ask({ k: 'card', id }), BLADE);
+    await stage(page).locator('[data-mb-buy]').click();
+    await page.waitForTimeout(600);
+    expect(await worn(page)).toBe(false);
+    await paid(page, true);
+    await expect(stage(page)).toContainText('Now worn', { timeout: 10_000 });
+    expect(await worn(page)).toBe(true);
+  });
+
+  test('a skin in the Wardrobe: a real tap opens it, joining puts it on', async ({ page }) => {
+    await boot(page, { points: 1199, ls: { ...ls, hb_skins_owned_cache: { skins: [RONIN] } } }); await calm(page);
+    await buys(page, { ok: true, member: true });
+    await page.evaluate(() => (window as any).__openWardrobe());
+    await page.locator('#wd-sheet [data-sk="ronin"]').first().evaluate((e: HTMLElement) => e.click());
+    await expect(stage(page)).toContainText('You earned it. Members wear it.');
+    await expect(stage(page).locator('.mb-art img')).toHaveAttribute('src', /ronin/);
+    await stage(page).locator('[data-mb-buy]').click();
+    await expect(stage(page)).toContainText('Now worn');
+    expect(await page.evaluate(() => localStorage.getItem('hb_avatar_skin'))).toBe(RONIN);
+    await expect(page.locator('#wd-sheet')).toBeHidden();
+  });
+
+  test('something they do not own opens the membership page, never "You earned it"', async ({ page }) => {
+    await boot(page, { points: 1199, ls: { hb_free_cap_seen: '1' } }); await calm(page);
+    await page.evaluate(() => (window as any).__mem.ask({ k: 'card', id: 'crown_of_eternal_night' }));
+    await expect(page.locator('#founder-sheet')).toBeVisible();
+    await expect(stage(page)).toHaveCount(0);
+  });
+
+  test('the saving is worked out from the store\'s own prices, and left out when there is none', async ({ page }) => {
+    await boot(page, { points: 1199, ls }); await calm(page);
+    const at = (y: number, m: number) => page.evaluate(([y, m]) => { const w = window as any, P = w.Auth.PREMIUM_PRODUCTS;
+      w.Auth.getProductPrices = async () => ({ ok: false });
+      w.Auth.getPremiumPrices = async () => ({ ok: true, prices: { [P.yearly]: '€' + y, [P.monthly]: '€' + m }, amounts: { [P.yearly]: { price: y, currency: 'EUR' }, [P.monthly]: { price: m, currency: 'EUR' } } }); w.__mem.offer(); }, [y, m]);
+    await at(29.99, 4.99);
+    await expect(stage(page)).toContainText('€29.99');
+    await expect(stage(page)).toContainText('Save 49%');
+    await at(59.88, 4.99);
+    await expect(stage(page)).toContainText('€59.88');
+    await expect(stage(page)).not.toContainText('Save');
   });
 });
