@@ -43334,6 +43334,7 @@ html.v4 .sc-go{position:absolute;right:6px;bottom:0;z-index:2;max-width:56%;min-
 html.v4 .sc-go.hidden{display:none}
 html.v4 .sc-go b{display:block;font:800 32px/33px var(--fg-s);font-variant-numeric:tabular-nums}
 html.v4 .sc-go span{display:block;font:600 16px/19px var(--fg-s)}
+html.v4 .sc-go .sc-go-u{font-weight:500;color:var(--fg-quiet)}
 html.v4 .sc-portrait-frame[data-mood=last] .sc-go b{color:#ffb3a8}
 @media (max-width:374px){html.v4 .sc-card.sc-card--profile .sc-portrait-frame{height:256px}html.v4 .sc-go b{font-size:27px;line-height:28px}html.v4 .sc-go span{font-size:15px;line-height:18px}}
 /* the Arena's two doors */

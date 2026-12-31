@@ -157,10 +157,10 @@
   // Single source of truth for the app's marketing version. Bump this
   // when shipping a new TestFlight / App Store build (and add the
   // matching WHATS_NEW entry below).
-  const APP_VERSION = '4.0.16';   // 4.0.15 (build 843) goes to review 2026-12-30
+  const APP_VERSION = '4.0.17';   // 4.0.16 (build 844) went live 2026-12-31
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.16-w1701';   // 4.0.11
+  const APP_BUILD_TAG = '4.0.17-w1702';   // 4.0.11
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -20001,8 +20001,8 @@
   // _aoTowerHtml (the static mock hardcoded 7 lit segments; we read live state).
   // W1691 (owner 2026-12-29, idea 10) — the hunter's place on Status follows the day. One of six: 'rest' before the walk, 'walk'
   // on the road, 'near' with a boss close or ready, 'won' with the goal reached, 'last' when an 8K Streak ends tonight, 'away' after
-  // days without the app. The number beside it is always the next thing worth walking to.
-  const SC_NEAR = 1200, SC_AWAY = 3, SC_LAST_FROM = 3, SC_DAY_KEY = 'hb_scene_day';
+  // days without the app.
+  const SC_NEAR = 1200, SC_AWAY = 3, SC_LAST_FROM = 3, SC_RUN_FROM = 2, SC_DAY_KEY = 'hb_scene_day';
   function _scAwayDays() {   // days between this visit's day and the one before it
     const now = getDeviceLocalDate(); let m = null;
     try { m = JSON.parse(localStorage.getItem(SC_DAY_KEY) || 'null'); } catch (_) {}
@@ -20015,16 +20015,20 @@
     const own = road ? road.list.filter(function (b) { return !b.lock && !b.wo; }) : [];
     const ready = own.filter(function (b) { return b.st === 'ready' && !_hx.kept[b.id]; })[0], next = own.filter(function (b) { return b.at > steps; })[0];
     const goal = _dgOn(now), away = _scAwayDays();
-    if (away >= SC_AWAY && !s.today && next) return { m: 'away', v: n(away) + ' days', t: 'away. ' + next.cfg.name + ' waits.' };
-    if (goal && steps >= goal) return { m: 'won', v: n(steps), t: 'steps today' };
+    // W1702 (owner 2026-12-31: "only if the user is participating with 2+ days of 8K days then put it on the status page, but other
+    // than that keep that side clear"): beside the hunter stands the 8K Challenge, from its second day in a row, and nothing else.
+    let sk = 0; try { const k = _sk8Kept(); sk = now >= SK8_FROM ? _sk8Now(k && k.me, now) : 0; } catch (_) {}
+    const run = sk >= SC_RUN_FROM ? { v: n(sk) + ' days', t: '8K Challenge', u: steps >= SK8_GOAL || _sk8Mine().d[now] >= SK8_GOAL ? 'Today is saved' : n(SK8_GOAL - steps) + ' to go' } : { v: '', t: '', u: '' };
+    const as = function (mood) { return { m: mood, v: run.v, t: run.t, u: run.u }; };
+    if (away >= SC_AWAY && !s.today && next) return as('away');
+    if (goal && steps >= goal) return as('won');
     if (hr >= 18) {
-      let sk = 0; try { const k = _sk8Kept(); sk = now >= SK8_FROM ? _sk8Now(k && k.me, now) : 0; } catch (_) {}
       // W1693 (owner 2026-12-29): the countdown guards the 8K Streak alone, from its third day on. The day streak has a day off a week.
       if (sk >= SC_LAST_FROM && steps < SK8_GOAL) return { m: 'last', v: '', t: n(SK8_GOAL - steps) + ' steps save your 8K Streak' };
     }
-    if (ready) return { m: 'near', v: 'Ready', t: ready.cfg.name };
-    if (next) return { m: next.at - steps <= SC_NEAR && steps > 0 ? 'near' : steps >= 500 ? 'walk' : 'rest', v: n(next.at - steps), t: 'steps to ' + next.cfg.name };
-    return steps > 0 && own.length ? { m: 'won', v: n(steps), t: 'steps today' } : { m: 'rest', v: '', t: '' };
+    if (ready) return as('near');
+    if (next) return as(next.at - steps <= SC_NEAR && steps > 0 ? 'near' : steps >= 500 ? 'walk' : 'rest');
+    return as(steps > 0 && own.length ? 'won' : 'rest');
   }
   function _scClock() {   // to midnight on the phone
     const e = new Date(); e.setHours(24, 0, 0, 0);
@@ -20036,7 +20040,7 @@
     const f = document.querySelector('.sc-portrait-frame'), go = document.getElementById('sc-go'); if (!f || !go || HABITS_ON) return;
     let m; try { m = _scMood(); } catch (e) { _logSwallow('status:scene', e); return; }
     if (f.getAttribute('data-mood') !== m.m) { f.classList.toggle('sc-turn', !!_scWas && _scWas !== m.m); f.setAttribute('data-mood', m.m); _scWas = m.m; }
-    const clock = m.m === 'last', h = m.t ? '<b' + (clock ? ' data-sc-clock data-own' : '') + '>' + (clock ? _scClock() : esc(m.v)) + '</b><span>' + esc(m.t) + '</span>' : '';
+    const clock = m.m === 'last', h = m.t ? '<b' + (clock ? ' data-sc-clock data-own' : '') + '>' + (clock ? _scClock() : esc(m.v)) + '</b><span>' + esc(m.t) + '</span>' + (m.u ? '<span class="sc-go-u">' + esc(m.u) + '</span>' : '') : '';
     if (go._h !== (clock ? m.t : h)) { go._h = clock ? m.t : h; go.innerHTML = h; go.classList.toggle('hidden', !h); }
     clearInterval(_scTick); _scTick = 0;
     if (clock) _scTick = setInterval(function () {
@@ -20046,7 +20050,7 @@
       c.textContent = t;
     }, 1000);
   }
-  document.addEventListener('click', function (e) { if (e.target && e.target.closest && e.target.closest('#sc-go')) switchTab('habits'); });
+  document.addEventListener('click', function (e) { if (e.target && e.target.closest && e.target.closest('#sc-go')) _sk8Open(); });   // W1702 — to the 8K Challenge board
   document.addEventListener('visibilitychange', function () { if (!document.hidden) _scScenePaint(); });
   setInterval(function () { if (!document.hidden && !_scTick) _scScenePaint(); }, 60000);   // evening falls while the screen is open
 

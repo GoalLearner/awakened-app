@@ -31,21 +31,34 @@ async function boot(page: Page, ls: Record<string, string> = {}, tab = 'profile'
   await page.waitForTimeout(600);
   await page.locator('#tab-' + tab).dispatchEvent('click');
 }
+// n days of 8,000 steps saved up to yesterday, and `today` steps so far, at that hour of the day
+async function run8k(page: Page, n: number, today: number, hour: number) {
+  await page.clock.install({ time: new Date(2027, 0, 1 + n, hour, 0, 0) });
+  const d: Record<string, number> = {}, w: Record<string, number> = {}, k0 = new Date(Date.UTC(2027, 0, 1 + n, 12)).toISOString().slice(0, 10);
+  for (let i = 0; i < 12; i++) { const k = new Date(Date.UTC(2027, 0, n - i, 12)).toISOString().slice(0, 10); if (i !== 1) w[k] = 1; if (i < n) d[k] = 9000; }
+  if (today >= 8000) d[k0] = today;
+  await boot(page, { hb_first_steps_v1: JSON.stringify({ claimed: {}, dismissed: true }), hb_win_days: JSON.stringify(w), hb_leaderboard: JSON.stringify({ steps_daily: { [k0]: today }, steps_sync_available: true }) });
+  await page.evaluate((d) => { localStorage.setItem('hb_streak_8k_saved', JSON.stringify({ u: ((window as any).Auth.getCurrentUser() || {}).sub || '', first: '2027-01-01', d, h: {} })); document.getElementById('tab-items')!.click(); document.getElementById('tab-profile')!.click(); }, d);
+}
 const frame = (page: Page) => page.locator('#status-content .sc-portrait-frame');
 
 test.describe('the hunter\'s scene', () => {
-  test('close to the next boss it says how far; the button opens Hunts', async ({ page }) => {
-    await boot(page, { hb_leaderboard: LB(1700) });
-    await expect(frame(page)).toHaveAttribute('data-mood', /near|walk|last/);
-    const go = page.locator('#sc-go');
-    await expect(go).toBeVisible();
-    await go.click();
-    await expect(page.locator('#tab-habits')).toHaveClass(/active/);
+  // W1702 (owner 2026-12-31: "only if the user is participating with 2+ days of 8K days then put it on the status page, but other
+  // than that keep that side clear")
+  test('beside the hunter there is nothing: not the next boss, not the days away', async ({ page }) => {
+    await boot(page, { hb_leaderboard: LB(1700), hb_scene_day: JSON.stringify({ d: key(3), p: '' }) });
+    await expect(frame(page)).toHaveAttribute('data-mood', /away|near|walk|last/);
+    await expect(page.locator('#sc-go')).toBeHidden();
   });
-  test('days away: it counts them once, then the day goes on', async ({ page }) => {
-    await boot(page, { hb_leaderboard: LB(0), hb_scene_day: JSON.stringify({ d: key(3), p: '' }) });
-    await expect(frame(page)).toHaveAttribute('data-mood', 'away');
-    await expect(page.locator('#sc-go')).toContainText('3 days');
+  for (const [n, today, says] of [[1, 3000, ''], [2, 3000, '5,000 to go'], [2, 8200, 'Today is saved']] as const) test('the 8K Challenge at ' + n + ' days before today, ' + today + ' steps today: ' + (says || 'clear'), async ({ page }) => {
+    await run8k(page, n, today, 14);
+    const go = page.locator('#sc-go');
+    if (!says) { await expect(go).toBeHidden(); return; }
+    await expect(go).toContainText((today >= 8000 ? n + 1 : n) + ' days');
+    await expect(go).toContainText('8K Challenge'); await expect(go).toContainText(says);
+    if (process.env.SHOTS) await page.screenshot({ path: process.env.SHOTS + '/status-' + n + '-' + today + '.png' });
+    await go.click();
+    await expect(page.locator('[data-lb-tab="streak-8k"]')).toBeVisible();
   });
 
   // W1693 (owner 2026-12-29: "8K streak would be better but timer wouldnt start showing until they've at least are at 3-day+ streak")
@@ -72,7 +85,7 @@ test.describe('the hunter\'s scene', () => {
   });
   for (const w of [320, 375]) test('nothing is wider than the screen at ' + w, async ({ page }) => {
     await page.setViewportSize({ width: w, height: 667 });
-    await boot(page, { hb_leaderboard: LB(1700) });
+    await run8k(page, 12, 1700, 14);
     await expect(page.locator('#sc-go')).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(w);
     const b = (await page.locator('#sc-go').boundingBox())!, f = (await frame(page).boundingBox())!;
