@@ -23,7 +23,7 @@
 import type { Env } from '../env';
 import type { SessionPayload } from '../session-jwt';
 import { jsonOk, jsonError } from '../lib/responses';
-import { KEEP_LIFETIME, LIFETIME_UNTIL_MS, entitlementForProduct, isLifetimeProduct, isPremiumProduct } from '../lib/skin-products';
+import { KEEP_GIFT, KEEP_LIFETIME, entitlementForProduct, isLifetimeProduct, isPremiumProduct, lifetimeUntil, planOf, type MemberPlan } from '../lib/skin-products';
 import { readEntitlements } from './iap-entitlements';
 
 // RevenueCat PUBLIC SDK key — the SAME value the client uses (auth.js
@@ -36,11 +36,14 @@ const RC_PUBLIC_KEY_FALLBACK = 'appl_phiMKPUJwIaixRkGliIxAfwOQVF';
 interface RcNonSubRecord {
   purchase_date?: string | null;   // W1705 — ISO-8601
   refunded_at?: string | null;
+  is_sandbox?: boolean;            // W1706
   store_transaction_id?: string;
   id?: string;
 }
 interface RcSubscriptionRecord {
   expires_date?: string | null;               // ISO-8601 paid-through, RC REST shape
+  refunded_at?: string | null;                // W1706
+  unsubscribe_detected_at?: string | null;    // W1706 — renewal is off: it only runs out
   grace_period_expires_date?: string | null;  // W652 — billing-grace horizon when Apple grants one
 }
 interface RcSubscriberResponse {
@@ -74,6 +77,7 @@ export async function handleEntitlementsReconcile(
   let seen = 0;
   let granted = 0;
   let refused = 0;
+  let renewing: MemberPlan | null | undefined;   // W1706 — the plan Apple will charge again (null = none, undefined = could not ask)
   let premiumSwept = 0;   // W650 — latest premium horizon adopted from RC (0 = none)
 
   try {
@@ -94,9 +98,21 @@ export async function handleEntitlementsReconcile(
       for (const pid of productIds) {
         if (isLifetimeProduct(pid)) {
           // W1705 — a Lifetime whose webhook never came. Ordered by the day it was bought, so one that was refunded since stays ended.
-          const bought = (Array.isArray(nonSubs[pid]) ? nonSubs[pid] : []).filter((x) => x && !x.refunded_at)
+          // W1706 — a real purchase first; one from Apple's test store only when there is no real one, and only for its 30 days.
+          const recs = (Array.isArray(nonSubs[pid]) ? nonSubs[pid] : []).filter((x) => x && !x.refunded_at);
+          const newest = (test: boolean) => recs.filter((x) => (x.is_sandbox === true) === test)
             .reduce((m, x) => Math.max(m, x.purchase_date ? Date.parse(String(x.purchase_date)) || 0 : 0), 0);
-          if (!(bought > 0)) continue;
+          const real = newest(false), sandbox = !(real > 0), bought = sandbox ? newest(true) : real;
+          if (!(bought > 0)) {   // refunded, and the webhook that says so never came
+            const back = (Array.isArray(nonSubs[pid]) ? nonSubs[pid] : []).reduce((m, x) => Math.max(m, x && x.refunded_at ? Date.parse(String(x.refunded_at)) || 0 : 0), 0);
+            if (back > 0) {
+              await env.DB.prepare("UPDATE premium_subscriptions SET expires_at_ms = ?, last_event_ms = ?, updated_at = datetime('now') WHERE user_id = ? AND product_id = ? AND expires_at_ms > ? AND last_event_ms <= ?")
+                .bind(back, back, userId, pid, back, back).run();
+            }
+            continue;
+          }
+          const until = lifetimeUntil(sandbox, bought);
+          if (until <= Date.now()) continue;
           await env.DB.prepare(
             `INSERT INTO premium_subscriptions (user_id, product_id, expires_at_ms, last_event_ms, updated_at)
              VALUES (?, ?, ?, ?, datetime('now'))
@@ -105,12 +121,14 @@ export async function handleEntitlementsReconcile(
                expires_at_ms = excluded.expires_at_ms,
                last_event_ms = excluded.last_event_ms,
                updated_at    = excluded.updated_at
-             WHERE premium_subscriptions.product_id <> excluded.product_id
-                OR excluded.last_event_ms > premium_subscriptions.last_event_ms`,
+             WHERE (premium_subscriptions.product_id <> excluded.product_id
+                OR excluded.last_event_ms > premium_subscriptions.last_event_ms)
+               AND (? = 0 OR excluded.expires_at_ms > premium_subscriptions.expires_at_ms)
+               AND ${KEEP_GIFT}`,
           )
-            .bind(userId, pid, LIFETIME_UNTIL_MS, bought)
+            .bind(userId, pid, until, bought, sandbox ? 1 : 0)
             .run();
-          premiumSwept = LIFETIME_UNTIL_MS;
+          premiumSwept = until;
           continue;
         }
         const grantId = entitlementForProduct(pid);
@@ -160,16 +178,24 @@ export async function handleEntitlementsReconcile(
       // (grace_period_expires_date > expires_date while Apple retries billing).
       // Sharing-via-restore stays bounded by expiry — no per-txn guard needed.
       const subs = (data && data.subscriber && data.subscriber.subscriptions) || {};
+      // W1706 — one plan is written, the one that runs longest: a hunter who moved from monthly to yearly has both here, and the
+      // ended monthly one could be written last and lock out a paying member. A refunded plan ends the day it was refunded.
+      let best: { pid: string; horizon: number } | null = null;
+      renewing = null;
       for (const pid of Object.keys(subs)) {
         if (!isPremiumProduct(pid)) continue;
         const rec = subs[pid] || {};
         const expMs = rec.expires_date ? Date.parse(String(rec.expires_date)) : NaN;
         const graceMs = rec.grace_period_expires_date ? Date.parse(String(rec.grace_period_expires_date)) : NaN;
-        const horizon = Math.max(
+        const back = rec.refunded_at ? Date.parse(String(rec.refunded_at)) : NaN;
+        const horizon = Math.min(Math.max(
           Number.isFinite(expMs) ? expMs : 0,
           Number.isFinite(graceMs) ? graceMs : 0,
-        );
-        if (!(horizon > 0)) continue;
+        ), Number.isFinite(back) ? back : Infinity);
+        if (horizon > Date.now() && !rec.unsubscribe_detected_at && !rec.refunded_at) renewing = planOf(pid);
+        if (horizon > 0 && (!best || horizon > best.horizon)) best = { pid, horizon };
+      }
+      if (best) {
         await env.DB.prepare(
           `INSERT INTO premium_subscriptions (user_id, product_id, expires_at_ms, last_event_ms, updated_at)
            VALUES (?, ?, ?, ?, datetime('now'))
@@ -179,11 +205,11 @@ export async function handleEntitlementsReconcile(
              last_event_ms = excluded.last_event_ms,
              updated_at    = excluded.updated_at
            WHERE excluded.last_event_ms > premium_subscriptions.last_event_ms
-             AND ${KEEP_LIFETIME}`,
+             AND ${KEEP_LIFETIME} AND ${KEEP_GIFT}`,
         )
-          .bind(userId, pid, horizon, Date.now())
+          .bind(userId, best.pid, best.horizon, Date.now())
           .run();
-        premiumSwept = Math.max(premiumSwept, horizon);
+        premiumSwept = Math.max(premiumSwept, best.horizon);
       }
     } else {
       // RC unreachable/error → don't fail the client; fall through and return
@@ -205,5 +231,5 @@ export async function handleEntitlementsReconcile(
   console.log('[iap-reconcile]', JSON.stringify({ user: userId.slice(0, 8), seen, granted, refused, premiumUntil: premiumSwept || null }));
 
   const ent = await readEntitlements(env, userId);
-  return jsonOk({ ok: true, reconciled: granted, ...ent });
+  return jsonOk({ ok: true, reconciled: granted, ...ent, ...(renewing === undefined ? {} : { renewing }) });
 }

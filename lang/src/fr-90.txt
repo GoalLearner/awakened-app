@@ -674,3 +674,33 @@
 ~One payment. It never renews. Cancel your current plan after.|Un seul paiement. Aucun renouvellement. Annule ensuite ta formule actuelle.
 ~If your monthly or yearly plan is still on, cancel it in Settings → Apple ID → Subscriptions.|Si ta formule mensuelle ou annuelle est encore active, annule-la dans Réglages → Identifiant Apple → Abonnements.
 ~Membership is {0}/month, {1}/year or {2} once. Payment is charged to your Apple ID. Monthly and yearly renew automatically unless cancelled at least 24 hours before the end of the current period; manage or cancel anytime in Settings → Apple ID → Subscriptions.|L’abonnement coûte {0}/mois, {1}/an ou {2} en un seul paiement. Le paiement est débité sur ton identifiant Apple. Les formules mensuelle et annuelle se renouvellent automatiquement sauf annulation au moins 24 heures avant la fin de la période en cours ; gère-les ou annule-les à tout moment dans Réglages → Identifiant Apple → Abonnements.
+~Best Day Ever|Meilleure Journée
+~Before|Avant
+~{0} Days in a Row|{0} jours d’affilée
+~{0} more days and the boots are yours.|Encore {0} jours et les bottes sont à toi.
+~1 more day and the boots are yours.|Encore 1 jour et les bottes sont à toi.
+~New look|Nouvelle apparence
+~Made for you|Fait pour toi
+~Members can wear it.|Les membres peuvent le porter.
+~Wear both|Porter les deux
+~Use background|Utiliser ce décor
+~Keep climbing|Continuer l’ascension
+~Back to the tower|Retour à la tour
+~Leave|Quitter
+~New item|Nouvel objet
+~Equip|Équiper
+~Equip · +{0}|Équiper · +{0}
+~Keep|Garder
+~Keep {0}|Garder {0}
+~Equip anyway|Équiper quand même
+~✓ Yearly member|✓ Membre annuel
+~✓ Monthly member|✓ Membre mensuel
+~Starts today. Apple refunds the unused days of your month.|Commence aujourd’hui. Apple rembourse les jours non utilisés de ton mois.
+~One payment. Your current plan is not refunded and keeps renewing until you cancel it.|Un seul paiement. Ta formule actuelle n’est pas remboursée et se renouvelle jusqu’à ce que tu la résilies.
+~Change or cancel your plan|Changer ou résilier ta formule
+~Your yearly plan is still on. Cancel it so Apple stops charging you.|Ta formule annuelle est toujours active. Résilie-la pour qu’Apple cesse de te débiter.
+~Your monthly plan is still on. Cancel it so Apple stops charging you.|Ta formule mensuelle est toujours active. Résilie-la pour qu’Apple cesse de te débiter.
+~Your old plan may still be on. Cancel it so Apple stops charging you.|Ton ancienne formule est peut-être toujours active. Résilie-la pour qu’Apple cesse de te débiter.
+~Cancel the old plan|Résilier l’ancienne formule
+~Waiting for approval. Your membership starts once it is given.|En attente d’approbation. Ton abonnement commence dès qu’elle est donnée.
+~It does not cancel a monthly or yearly membership. Cancel that in Settings → Apple ID → Subscriptions.|Cela ne résilie pas un abonnement mensuel ou annuel. Résilie-le dans Réglages → Identifiant Apple → Abonnements.

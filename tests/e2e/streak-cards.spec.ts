@@ -84,6 +84,8 @@ test('sleep: 21 nights of 8+ hours is the 8-hour card; walking and sleep show on
   await expect(pop(page)).toHaveAttribute('data-days', '30');
   await expect(pop(page)).toHaveClass(/sk-btns/, { timeout: 5000 });
   await closeIt(page);
+  // W1706 — a division up the same steps brought stands in front of it: tapped away
+  await expect(async () => { await page.evaluate(() => (document.querySelector('#boss-result-overlay:not(.hidden) .hr-frame, #reveal-overlay:not(.hidden) #reveal-keep:not(.hidden), #reveal-overlay:not(.hidden), #divup-screen:not(.hidden)') as HTMLElement | null)?.click()); expect(await pop(page).count()).toBe(1); }).toPass({ timeout: 15000 });
   await expect(pop(page)).toHaveAttribute('data-kind', 'sleep', { timeout: 15000 });   // the sleep card waited its turn
   await expect(pop(page)).toHaveAttribute('data-tier', '8');
   await expect(pop(page)).toHaveAttribute('data-days', '21');

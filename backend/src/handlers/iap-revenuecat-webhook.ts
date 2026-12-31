@@ -19,7 +19,7 @@
  */
 import type { Env } from '../env';
 import { jsonOk, jsonError } from '../lib/responses';
-import { KEEP_LIFETIME, LIFETIME_PRODUCT_ID, LIFETIME_UNTIL_MS, entitlementForProduct, isLifetimeProduct, isPremiumProduct } from '../lib/skin-products';
+import { KEEP_GIFT, KEEP_LIFETIME, LIFETIME_PRODUCT_ID, entitlementForProduct, isLifetimeProduct, isPremiumProduct, lifetimeUntil } from '../lib/skin-products';
 import { timingSafeEqual } from '../lib/timing-safe';
 
 // Non-consumable skins arrive as one of these RevenueCat event types.
@@ -44,6 +44,8 @@ const PREMIUM_HORIZON_EVENTS = new Set([
   'RENEWAL',
   'UNCANCELLATION',
   'PRODUCT_CHANGE',
+  'SUBSCRIPTION_EXTENDED',   // W1706 — Apple gave more days
+  'REFUND_REVERSED',         // W1706 — Apple took its refund back
 ]);
 
 /** Resolve the horizon a premium event carries, or null if it carries none
@@ -110,6 +112,8 @@ export async function handleRevenueCatWebhook(request: Request, env: Env): Promi
     if (!bought && !refunded) return jsonOk({ ok: true, granted: null, reason: 'ignored' });
     try {
       if (bought) {
+        const sandbox = String(ev.environment ?? '').toUpperCase() === 'SANDBOX';   // W1706
+        const until = lifetimeUntil(sandbox, Number(ev.purchased_at_ms) || eventMs);
         // Any plan row gives way to it; a Lifetime row only to a newer event (an old purchase told again after a refund does not count).
         await env.DB.prepare(
           `INSERT INTO premium_subscriptions (user_id, product_id, expires_at_ms, last_event_ms, updated_at)
@@ -119,9 +123,11 @@ export async function handleRevenueCatWebhook(request: Request, env: Env): Promi
              expires_at_ms = excluded.expires_at_ms,
              last_event_ms = excluded.last_event_ms,
              updated_at    = excluded.updated_at
-           WHERE premium_subscriptions.product_id <> excluded.product_id
-              OR excluded.last_event_ms > premium_subscriptions.last_event_ms`,
-        ).bind(appUserId, productId, LIFETIME_UNTIL_MS, eventMs).run();
+           WHERE (premium_subscriptions.product_id <> excluded.product_id
+              OR excluded.last_event_ms > premium_subscriptions.last_event_ms)
+             AND (? = 0 OR excluded.expires_at_ms > premium_subscriptions.expires_at_ms)
+             AND ${KEEP_GIFT}`,   // a test purchase never cuts a paid plan short
+        ).bind(appUserId, productId, until, eventMs, sandbox ? 1 : 0).run();
       } else {
         await env.DB.prepare(
           `UPDATE premium_subscriptions SET expires_at_ms = ?, last_event_ms = ?, updated_at = datetime('now')
@@ -178,9 +184,12 @@ export async function handleRevenueCatWebhook(request: Request, env: Env): Promi
            last_event_ms = excluded.last_event_ms,
            updated_at    = excluded.updated_at
          WHERE excluded.last_event_ms > premium_subscriptions.last_event_ms
-           AND ${KEEP_LIFETIME}`,
+           AND ${KEEP_LIFETIME} AND ${KEEP_GIFT}
+           AND ((premium_subscriptions.product_id = excluded.product_id AND ? = 0) OR excluded.expires_at_ms > premium_subscriptions.expires_at_ms)`,
+        // W1706 — moving from monthly to yearly: the old plan's end (or the change itself, which names the OLD plan) arrives
+        // around the new plan's start, in any order. Only the plan that is stored may shorten itself.
       )
-        .bind(appUserId, productId, premiumHorizon, eventMs)
+        .bind(appUserId, productId, premiumHorizon, eventMs, type === 'PRODUCT_CHANGE' ? 1 : 0)
         .run();
     } catch (e) {
       // Same contract as the skin path: surface + rethrow so RevenueCat retries.
@@ -206,7 +215,7 @@ export async function handleRevenueCatWebhook(request: Request, env: Env): Promi
         const r = await env.DB.prepare(
           `UPDATE premium_subscriptions SET expires_at_ms = ?, last_event_ms = ?, updated_at = datetime('now'),
                   product_id = CASE WHEN product_id = '${LIFETIME_PRODUCT_ID}' THEN 'transferred' ELSE product_id END
-            WHERE user_id = ? AND expires_at_ms > ? AND last_event_ms < ?`,
+            WHERE user_id = ? AND expires_at_ms > ? AND last_event_ms < ? AND ${KEEP_GIFT}`,
         ).bind(eventMs, eventMs, uid, eventMs, eventMs).run();
         ended += Number(r.meta?.changes ?? 0);
       } catch (e) {

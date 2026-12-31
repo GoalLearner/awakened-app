@@ -93,4 +93,86 @@ describe('the Lifetime membership', () => {
     expect((await me('u2')).premium).toBe(false);
     expect(await reconcile('u1', own)).toMatchObject({ premium: true, expires_at: null });
   });
+
+  // W1706 — Apple's test store charges nothing
+  it('a test-store purchase opens it for 30 days, not for life, and telling it again adds nothing', async () => {
+    await hook('NON_RENEWING_PURCHASE', LIFE, now, { environment: 'SANDBOX', purchased_at_ms: now });
+    expect(await me()).toMatchObject({ premium: true, expires_at: null });   // the app sees the purchase land
+    await hook('NON_RENEWING_PURCHASE', LIFE, now + DAY, { environment: 'SANDBOX', purchased_at_ms: now });
+    expect((db.prepare('SELECT expires_at_ms AS e FROM premium_subscriptions').get() as any).e).toBe(now + 30 * DAY);
+    db.exec('DELETE FROM premium_subscriptions');
+    await reconcile('u1', { [LIFE]: [{ purchase_date: iso(now - 31 * DAY), is_sandbox: true }] });
+    expect(await me()).toMatchObject({ premium: false });
+    await reconcile('u1', { [LIFE]: [{ purchase_date: iso(now - 40 * DAY), is_sandbox: false }, { purchase_date: iso(now - 31 * DAY), is_sandbox: true }] });
+    expect(await me()).toMatchObject({ premium: true });
+  });
+  it('a test-store Lifetime never cuts a paid plan short', async () => {
+    await hook('INITIAL_PURCHASE', MONTH, now - DAY, { expiration_at_ms: now + 300 * DAY });
+    await hook('NON_RENEWING_PURCHASE', LIFE, now, { environment: 'SANDBOX', purchased_at_ms: now });
+    expect(await me()).toMatchObject({ premium: true, expires_at: now + 300 * DAY });
+  });
+  it('monthly, then yearly: the ended monthly plan never locks out the paying member, whichever comes last', async () => {
+    const YEAR = 'com.goallearner.awakened.premium.yearly', m = { [MONTH]: { expires_date: iso(now - DAY) } }, y = { [YEAR]: { expires_date: iso(now + 360 * DAY) } };
+    await reconcile('u1', {}, { ...y, ...m }); expect((await me()).premium).toBe(true);
+    await reconcile('u2', {}, { ...m, ...y }); expect((await me('u2')).premium).toBe(true);
+  });
+  it('a refunded plan stays ended, even when asked for again', async () => {
+    await reconcile('u1', {}, { [MONTH]: { expires_date: iso(now + 20 * DAY), refunded_at: iso(now - DAY) } });
+    expect((await me()).premium).toBe(false);
+  });
+  it('without the shared secret nobody can write a purchase', async () => {
+    const send = (auth: string | null, e: Env) => handleRevenueCatWebhook(new Request('https://t/x', { method: 'POST', headers: auth === null ? {} : { Authorization: auth },
+      body: JSON.stringify({ event: { type: 'NON_RENEWING_PURCHASE', app_user_id: 'u9', product_id: LIFE, event_timestamp_ms: now } }) }), e);
+    for (const auth of [null, '', 'x', 'S', 'ss', 'Bearer s']) expect([auth, (await send(auth, E)).status]).toEqual([auth, 401]);
+    expect((await send('undefined', { ...E, REVENUECAT_WEBHOOK_AUTH: undefined } as unknown as Env)).status).toBe(401);
+    expect((await me('u9')).premium).toBe(false);
+  });
+
+  // W1706 — moving between plans
+  const YEARLY = 'com.goallearner.awakened.premium.yearly';
+  it('monthly to yearly: the old plan ending or the change itself never cuts the new year short, in any order', async () => {
+    const steps: Array<[string, string, number, number]> = [
+      ['PRODUCT_CHANGE', MONTH, now + 1, now], ['INITIAL_PURCHASE', YEARLY, now + 2, now + 365 * DAY], ['EXPIRATION', MONTH, now + 3, now], ['BILLING_ISSUE', MONTH, now + 4, now]];
+    for (const order of [[0, 1, 2, 3], [1, 0, 2, 3], [2, 1, 0, 3], [3, 2, 1, 0]]) {
+      db.exec('DELETE FROM premium_subscriptions');
+      await hook('INITIAL_PURCHASE', MONTH, now - 10 * DAY, { expiration_at_ms: now + 20 * DAY });
+      let t = now;
+      for (const i of order) { t += 10; await hook(steps[i][0], steps[i][1], t, { expiration_at_ms: steps[i][3] }); }
+      expect([order, await me()]).toEqual([order, expect.objectContaining({ premium: true, plan: 'yearly', expires_at: now + 365 * DAY })]);
+    }
+  });
+  it('the change of plan alone never locks a member out while the new plan is on its way', async () => {
+    await hook('INITIAL_PURCHASE', MONTH, now - 10 * DAY, { expiration_at_ms: now + 20 * DAY });
+    await hook('PRODUCT_CHANGE', MONTH, now, { expiration_at_ms: now - 1000 });
+    expect(await me()).toMatchObject({ premium: true, plan: 'monthly' });
+  });
+  it('yearly to monthly: the year runs out first, then the months count', async () => {
+    await hook('INITIAL_PURCHASE', YEARLY, now - 300 * DAY, { expiration_at_ms: now + 65 * DAY });
+    await hook('PRODUCT_CHANGE', YEARLY, now, { expiration_at_ms: now + 65 * DAY });
+    expect(await me()).toMatchObject({ plan: 'yearly', expires_at: now + 65 * DAY });
+    await hook('RENEWAL', MONTH, now + 65 * DAY, { expiration_at_ms: now + 95 * DAY });
+    expect(await me()).toMatchObject({ plan: 'monthly', expires_at: now + 95 * DAY });
+  });
+  it('a member given Premium for life keeps it through any purchase, refund or move', async () => {
+    const gift = () => db.prepare('SELECT product_id AS p, expires_at_ms AS e FROM premium_subscriptions WHERE user_id = ?').get('u1');
+    db.prepare("INSERT INTO premium_subscriptions (user_id, product_id, expires_at_ms) VALUES ('u1', 'grandfather_founder', 4102444800000)").run();
+    await hook('INITIAL_PURCHASE', MONTH, now, { expiration_at_ms: now + 30 * DAY });
+    await hook('EXPIRATION', MONTH, now + 1, { expiration_at_ms: now });
+    await hook('NON_RENEWING_PURCHASE', LIFE, now + 2);
+    await hook('CANCELLATION', LIFE, now + 3, { cancel_reason: 'CUSTOMER_SUPPORT' });
+    await hook('TRANSFER', '', now + 4, { transferred_from: ['u1'], transferred_to: ['u2'] });
+    await reconcile('u1', { [LIFE]: [{ purchase_date: iso(now) }] }, { [MONTH]: { expires_date: iso(now - DAY) } });
+    expect(gift()).toEqual({ p: 'grandfather_founder', e: 4102444800000 });
+    expect(await me()).toMatchObject({ premium: true, plan: null, expires_at: null });
+  });
+  it('Lifetime bought while a plan still renews: the app is told, until the plan is cancelled', async () => {
+    const life = { [LIFE]: [{ purchase_date: iso(now) }] }, sub = (o: object) => ({ [MONTH]: { expires_date: iso(now + 9 * DAY), ...o } });
+    expect(await reconcile('u1', life, sub({}))).toMatchObject({ premium: true, plan: 'lifetime', renewing: 'monthly' });
+    expect(await reconcile('u1', life, sub({ unsubscribe_detected_at: iso(now) }))).toMatchObject({ premium: true, plan: 'lifetime', renewing: null });
+  });
+  it('a refunded Lifetime ends even when only the check hears of it', async () => {
+    await hook('NON_RENEWING_PURCHASE', LIFE, now - 5 * DAY);
+    await reconcile('u1', { [LIFE]: [{ purchase_date: iso(now - 5 * DAY), refunded_at: iso(now - DAY) }] });
+    expect((await me()).premium).toBe(false);
+  });
 });

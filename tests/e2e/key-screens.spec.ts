@@ -154,8 +154,8 @@ test.describe('X · Reveal compare + equip (W927)', () => {
   test('a stronger drop reads EQUIP · +7 with the stat deltas, and EQUIP wears it', async ({ page }) => {
     // W1112 — a B common helm (9) under the D rare cowl (16): STR down, VIT FOCUS WILL up.
     await openReveal(page, 'ember_anvil_circlet');
-    await expect(page.locator('#reveal-equip')).toHaveText('EQUIP · +7');
-    await expect(page.locator('#reveal-keep')).toBeHidden();
+    await expect(page.locator('#reveal-equip')).toHaveText('Equip · +7');
+    await expect(page.locator('#reveal-keep')).toHaveText('Later');   // W1706
     await expect(page.locator('#reveal-compare .rcmp-stat--up')).toHaveCount(2);   // 4.0 — Defense (VIT) and Speed (FOCUS + WILL)
     await expect(page.locator('#reveal-compare .rcmp-stat--down')).toHaveCount(1);
     await page.evaluate(() => document.getElementById('reveal-equip')!.click());
@@ -166,8 +166,8 @@ test.describe('X · Reveal compare + equip (W927)', () => {
 
   test('a weaker drop defaults to KEEP the worn relic, with EQUIP ANYWAY beside it', async ({ page }) => {
     await openReveal(page, 'the_famished_circlet');
-    await expect(page.locator('#reveal-equip')).toHaveText(/^KEEP /);
-    await expect(page.locator('#reveal-keep')).toHaveText('EQUIP ANYWAY');
+    await expect(page.locator('#reveal-equip')).toHaveText(/^Keep /);
+    await expect(page.locator('#reveal-keep')).toHaveText('Equip anyway');
     await page.evaluate(() => document.getElementById('reveal-equip')!.click());
     await expect(page.locator('#reveal-overlay')).toBeHidden({ timeout: 5_000 });
     const slot0 = await page.evaluate(() => JSON.parse(localStorage.getItem('hb_hunter_build') || '{}').slots[0]);

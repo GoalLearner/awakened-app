@@ -572,18 +572,84 @@ test.describe('W1705 — three plans: Lifetime, Yearly, Monthly', () => {
     });
   }
 
-  test('a monthly member can go Lifetime, and is told to cancel the plan Apple still charges', async ({ page }) => {
+  // W1706 — moving between plans
+  const member = (page: Page, plan: string, o: { renewing?: string | null; after?: string | null; days?: number } = {}) => page.evaluate(([plan, renewing, after, days]) => {
+    const w = window as any, A = w.Auth, P = A.PREMIUM_PRODUCTS, end = Date.now() + Number(days) * 86400000;
+    w.__open = []; w.open = (u: string) => { w.__open.push(u); return null; };
+    let now: any = { premium: true, live: true, expires_at: plan === 'lifetime' ? null : end, lifetime: true, plan };
+    A.reconcileEntitlements = async () => { A._memberAnswer(now = { ...now, renewing: after }); return { ok: true, premium: true }; };
+    A.purchasePremium = async (id: string) => { w.__bought.push(id); const life = id === P.lifetime;
+      A._memberAnswer(now = { premium: true, live: true, expires_at: life ? null : Date.now() + 365 * 86400000, lifetime: true, plan: life ? 'lifetime' : 'yearly', renewing }); return { ok: true, member: true }; };
+    A._memberAnswer(now);
+  }, [plan, o.renewing ?? null, o.after === undefined ? (o.renewing ?? null) : o.after, o.days ?? 20] as const);
+  const open = (page: Page) => page.evaluate(() => (window as any).__openFounder());
+
+  test('a monthly member can go Lifetime, is told before and after that the old plan goes on, until it is cancelled', async ({ page }) => {
     await boot(page, { points: 5000, ls });
-    await store(page, true, { paid: Date.now() + 20 * 86400000 });
-    await page.evaluate(() => (window as any).__openFounder());
-    await expect(sheet(page)).toContainText('Membership active');
+    await store(page, true); await member(page, 'monthly', { renewing: 'monthly', after: null });
+    await open(page);
+    await expect(sheet(page)).toContainText('Monthly member');
     const b = page.locator('[data-premium-buy="lifetime"]');
     await expect(b).toHaveText('Lifetime — $79.99 once');
-    await expect(sheet(page)).toContainText('Cancel your current plan after.');
+    await expect(sheet(page)).toContainText('Your current plan is not refunded and keeps renewing until you cancel it.');
     await b.click();
     await expect(sheet(page)).toContainText('Member for life');
-    await expect(sheet(page)).toContainText('If your monthly or yearly plan is still on, cancel it in Settings');
+    await expect(sheet(page)).toContainText('Your monthly plan is still on. Cancel it so Apple stops charging you.');
+    await sheet(page).getByText('Cancel the old plan').click();
+    expect(await page.evaluate(() => (window as any).__open)).toEqual(['https://apps.apple.com/account/subscriptions']);
     await expect(stage(page)).toHaveCount(0);
+    await page.locator('#founder-close').click(); await open(page);   // cancelled meanwhile: the store says so, the note goes
+    await expect(sheet(page)).not.toContainText('still on');
+    await expect(page.locator('[data-premium-buy]')).toHaveCount(0);
+  });
+
+  test('a monthly member can move to yearly: one tap, no second welcome; a yearly member is not offered yearly again', async ({ page }) => {
+    await boot(page, { points: 5000, ls });
+    await store(page, true); await member(page, 'monthly');
+    await open(page);
+    await expect(sheet(page)).toContainText('Starts today. Apple refunds the unused days of your month.');
+    expect(await page.locator('[data-premium-buy]').evaluateAll((e) => e.map((x) => x.getAttribute('data-premium-buy')))).toEqual(['yearly', 'lifetime']);
+    await page.locator('[data-premium-buy="yearly"]').click();
+    await expect(sheet(page)).toContainText('Yearly member');
+    expect(await page.evaluate(() => (window as any).__bought)).toEqual(['com.goallearner.awakened.premium.yearly']);
+    expect(await page.locator('[data-premium-buy]').evaluateAll((e) => e.map((x) => x.getAttribute('data-premium-buy')))).toEqual(['lifetime']);
+    await expect(sheet(page)).not.toContainText('still on');
+    await expect(stage(page)).toHaveCount(0);
+    await sheet(page).getByText('Change or cancel your plan').click();
+    expect(await page.evaluate(() => (window as any).__open)).toEqual(['https://apps.apple.com/account/subscriptions']);
+  });
+
+  test('a member of an older server answer (no plan named) is never offered yearly by mistake', async ({ page }) => {
+    await boot(page, { points: 5000, ls });
+    await store(page, true, { paid: Date.now() + 20 * 86400000 }); await open(page);
+    await expect(sheet(page)).toContainText('Membership active');
+    expect(await page.locator('[data-premium-buy]').evaluateAll((e) => e.map((x) => x.getAttribute('data-premium-buy')))).toEqual(['lifetime']);
+  });
+
+  test('the real purchase: a plan already owned is never charged again, and Ask to Buy waits', async ({ page }) => {
+    let ans: any = {};
+    await page.route('**/v1/users/me/entitlements**', (r) => r.fulfill({ status: 200, headers: { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*' }, json: ans }));
+    await page.exposeFunction('__serverSays', (a: unknown) => { ans = a; });
+    await boot(page, { points: 1199, ls });
+    const r = await page.evaluate(async () => {
+      const w = window as any, A = w.Auth, P = A.PREMIUM_PRODUCTS, out: any = {};
+      let code = ''; const sheets: string[] = [];
+      w.Capacitor = Object.assign(w.Capacitor || {}, { isNativePlatform: () => true, getPlatform: () => 'ios' });
+      w.Capacitor.Plugins = Object.assign(w.Capacitor.Plugins || {}, { Purchases: {
+        configure: async () => {}, logIn: async () => ({}), setLogLevel: async () => {}, restorePurchases: async () => ({}),
+        getProducts: async (o: any) => ({ products: o.productIdentifiers.map((identifier: string) => ({ identifier })) }),
+        purchaseStoreProduct: async (o: any) => { sheets.push(o.product.identifier); if (code) throw Object.assign(new Error('x'), { code }); } } });
+      localStorage.setItem('hb_user', JSON.stringify({ sub: 'u', user_id: 'u', id: 'u', alias: 'Kael', jwt: 'a.' + btoa(JSON.stringify({ sub: '11111111-1111-4111-8111-111111111111' })) + '.c', jwt_expires_at: Date.now() + 9e9 }));
+      const base = { skins: [], premium: true, member: true, live: true, expires_at: null, lifetime: true, plan: 'lifetime' };
+      await w.__serverSays(base);
+      out.avail = A.iapAvailable();
+      out.life = await A.purchasePremium(P.monthly); out.s1 = sheets.length;            // for life, on a phone that did not know
+      await w.__serverSays({ ...base, plan: 'monthly', expires_at: Date.now() + 9e8 }); out.same = await A.purchasePremium(P.monthly); out.s2 = sheets.length;
+      await w.__serverSays({ ...base, premium: false, plan: null }); code = '20'; out.ask = await A.purchasePremium(P.yearly); out.s3 = sheets.length;
+      code = '1'; out.cancel = await A.purchasePremium(P.yearly).then((x: any) => x.ok);
+      return out;
+    });
+    expect(r).toMatchObject({ life: { ok: true, member: true, had: true }, s1: 0, same: { ok: true, had: true }, s2: 0, ask: { ok: false, code: 'PENDING' }, s3: 1, cancel: false });
   });
 
   test('it fits: 320, 375 and 430 wide, English and German; the button is on the first screen at 375 and up', async ({ page }) => {

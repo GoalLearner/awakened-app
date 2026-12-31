@@ -9735,7 +9735,7 @@ test.describe('BH · Hunt results (W980)', () => {
     await expect.poll(() => tally(page).then((v) => v.on), { timeout: 5_000 }).toBe(true);
     await tap(page);   // skip to the end
     const v = await tally(page);
-    expect(v.eyebrow.toUpperCase()).toBe('SOLO HUNTS · 3 DOWN');
+    expect(v.eyebrow.toUpperCase()).toBe('SOLO HUNTS');
     expect(v.title).toBe('Three bosses down');
     expect(v.rows.length).toBe(3);
     expect(v.rows[0]).toMatch(/The Steel Wolf ?E ?701ST KILL · SOULS ONLY ?\+120/i);
@@ -9760,13 +9760,13 @@ test.describe('BH · Hunt results (W980)', () => {
     await expect.poll(() => tally(page).then((v) => v.on), { timeout: 5_000 }).toBe(true);
     await tap(page);
     let v = await tally(page);
-    expect(v.eyebrow.toUpperCase()).toBe('SOLO HUNTS · 2 DOWN');
+    expect(v.eyebrow.toUpperCase()).toBe('SOLO HUNTS');
     expect(v.rows.length).toBe(2);
     await tap(page);
     await expect.poll(() => tally(page).then((x) => x.on && /CO-OP/i.test(x.eyebrow)), { timeout: 5_000 }).toBe(true);
     await tap(page);
     v = await tally(page);
-    expect(v.eyebrow.toUpperCase()).toBe('CO-OP HUNTS · 2 DOWN');
+    expect(v.eyebrow.toUpperCase()).toBe('CO-OP HUNTS');
     expect(v.stamp.toUpperCase()).toBe('BEATEN TOGETHER');
     expect(v.rows[0]).toMatch(/WITH ANTHONY/i);
     await tap(page);
@@ -11117,19 +11117,17 @@ test.describe('CC · The Shadow Army drops like a pet (W1035 · W1047)', () => {
       (document.querySelector('#arena-body [data-ar="fight"][data-floor="10"]') as HTMLElement).click();
     });
     expect(await fightToResult(page)).toBe(true);
-    // the Hollow Footman crumbles; its line; the Threshold is conquered
-    const cel = page.locator('#arena-body .bc-cel');
-    await expect(cel).toBeVisible({ timeout: 8000 });
-    await expect(cel).toHaveAttribute('data-fall', 'crumble');
-    await expect(cel).toContainText('Ten floors. Keep counting.');
-    await expect(cel).toContainText('The Threshold');
-    await expect(cel).toContainText('Conquered', { ignoreCase: true });
+    // W1706 — one card: the floor, the boss, its line, the next floor open. No scene before it, no result sheet after it
+    const card = page.locator('#arena-body .mw-boss');
+    await expect(card).toBeVisible({ timeout: 8000 });
+    await expect(card).toContainText(/Floor 10 · (Beaten|Flawless)/);
+    await expect(card.locator('h2')).toHaveText('The Hollow Footman');
+    await expect(card).toContainText('Ten floors. Keep counting.');
+    await expect(card).toContainText('Floor 11');
+    await expect(card.locator('[data-bkshare]')).toBeVisible();
+    await expect(card.locator('[data-ar="fight"][data-floor="11"]')).toHaveText('Keep climbing');
+    await expect(page.locator('#arena-body .ar-result-word')).toHaveCount(0);
     expect(await page.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('hb_ascent_boss_days_v1') || '{}')))).toEqual(['10']);
-    // a tap jumps to the end, the next continues to the result card
-    await cel.click();
-    await cel.click();
-    // W1135 — the redesigned sheet: a first clear reads FLOOR CLEARED (FLAWLESS when untouched)
-    await expect(page.locator('#arena-body .ar-result-word')).toHaveText(/^(Floor Cleared|Flawless)$/);
     expect(await page.evaluate(() => JSON.parse(localStorage.getItem('hb_arena_v2') || '{}').highestCleared)).toBe(10);
     // a rematch: straight to the card
     await page.evaluate(async () => {
@@ -11139,23 +11137,21 @@ test.describe('CC · The Shadow Army drops like a pet (W1035 · W1047)', () => {
     });
     expect(await fightToResult(page)).toBe(true);
     await expect(page.locator('#arena-body .ar-result-word')).toHaveText(/^(Victory|Flawless)$/, { timeout: 8000 });   // a rematch climbs nothing
-    await expect(page.locator('#arena-body .bc-cel')).toHaveCount(0);
+    await expect(page.locator('#arena-body .mw-boss')).toHaveCount(0);
   });
 
-  test('W1064 — every boss has its own fall and line, and floor 100 ends in five beats on ENTER THE HALL', async ({ page }) => {
+  test('W1064 — every boss has its own line, and floor 100 ends in five beats on ENTER THE HALL', async ({ page }) => {
     await page.addInitScript(() => { try { localStorage.setItem('hb_ascent_opening_seen_v1', '1'); } catch (_) {} });
     await freshApp(page);
-    const falls: Record<number, [string, string]> = {
-      10: ['crumble', 'Ten floors. Keep counting.'], 20: ['lightout', 'Then pass.'], 30: ['rust', 'There. That is how.'],
-      40: ['unravel', 'Nor did I.'], 50: ['burnout', 'You did not turn.'], 60: ['giveback', 'Take them back. Keep them this time.'],
-      70: ['gilt', 'Keep your title. Mine was gilt.'], 80: ['silent', 'It said nothing.'], 90: ['omen', 'I will tell it you are coming.'],
+    const last: Record<number, string> = {
+      10: 'Ten floors. Keep counting.', 20: 'Then pass.', 30: 'There. That is how.', 40: 'Nor did I.', 50: 'You did not turn.', 60: 'Take them back. Keep them this time.',
+      70: 'Keep your title. Mine was gilt.', 80: 'It said nothing.', 90: 'I will tell it you are coming.',
     };
     for (const f of [10, 20, 30, 40, 50, 60, 70, 80, 90]) {
       expect(await page.evaluate((f) => (window as any).__bcPreview(f), f)).toBe('ok');
-      const cel = page.locator('#arena-body .bc-cel');
-      await expect(cel).toHaveAttribute('data-fall', falls[f][0]);
-      await expect(cel).toContainText(falls[f][1]);
-      await expect(cel).toContainText('Floor ' + f + ' · Milestone', { ignoreCase: true });
+      const card = page.locator('#arena-body .mw-boss');
+      await expect(card).toContainText('Floor ' + f + ' · Beaten');
+      await expect(card).toContainText(last[f]);
     }
     // floor 100: the killing blow, the passing, the tower, the title, the summit
     await page.evaluate(() => (window as any).__bcPreview(100));

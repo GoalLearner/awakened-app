@@ -649,3 +649,33 @@
 ~One payment. It never renews. Cancel your current plan after.|お支払いは1回だけ。更新はありません。購入後、現在のプランを解約してください。
 ~If your monthly or yearly plan is still on, cancel it in Settings → Apple ID → Subscriptions.|月額または年額プランがまだ続いている場合は、「設定」→「Apple ID」→「サブスクリプション」で解約してください。
 ~Membership is {0}/month, {1}/year or {2} once. Payment is charged to your Apple ID. Monthly and yearly renew automatically unless cancelled at least 24 hours before the end of the current period; manage or cancel anytime in Settings → Apple ID → Subscriptions.|メンバーシップは月額{0}、年額{1}、または1回払い{2}です。料金はApple IDに請求されます。月額と年額は、現在の期間が終わる24時間前までに解約しない限り、自動的に更新されます。設定 → Apple ID → サブスクリプションでいつでも管理・解約できます。
+~Best Day Ever|自己ベスト更新
+~Before|これまで
+~{0} Days in a Row|{0}日連続
+~{0} more days and the boots are yours.|あと{0}日でブーツはあなたのもの。
+~1 more day and the boots are yours.|あと1日でブーツはあなたのもの。
+~New look|新しい姿
+~Made for you|あなただけの特別品
+~Members can wear it.|メンバーは身につけられます。
+~Wear both|両方身につける
+~Use background|背景を使う
+~Keep climbing|登り続ける
+~Back to the tower|塔に戻る
+~Leave|出る
+~New item|新アイテム
+~Equip|装備する
+~Equip · +{0}|装備する · +{0}
+~Keep|持っておく
+~Keep {0}|{0}のままにする
+~Equip anyway|それでも装備する
+~✓ Yearly member|✓ 年額メンバー
+~✓ Monthly member|✓ 月額メンバー
+~Starts today. Apple refunds the unused days of your month.|今日から始まります。今月の残り日数分はAppleが返金します。
+~One payment. Your current plan is not refunded and keeps renewing until you cancel it.|お支払いは一度だけ。今のプランは返金されず、解約するまで更新が続きます。
+~Change or cancel your plan|プランの変更・解約
+~Your yearly plan is still on. Cancel it so Apple stops charging you.|年額プランがまだ有効です。請求を止めるには解約してください。
+~Your monthly plan is still on. Cancel it so Apple stops charging you.|月額プランがまだ有効です。請求を止めるには解約してください。
+~Your old plan may still be on. Cancel it so Apple stops charging you.|以前のプランがまだ有効かもしれません。請求を止めるには解約してください。
+~Cancel the old plan|以前のプランを解約
+~Waiting for approval. Your membership starts once it is given.|承認待ちです。承認されるとメンバーシップが始まります。
+~It does not cancel a monthly or yearly membership. Cancel that in Settings → Apple ID → Subscriptions.|月額・年額のメンバーシップは解約されません。設定 → Apple ID → サブスクリプションから解約してください。

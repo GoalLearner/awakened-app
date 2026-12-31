@@ -106,16 +106,13 @@ test('W1530 — a boss win opens on its own theme, loops from its loop point, an
   expect(n.loop).toBe(true);
   expect(n.loopStart).toBeCloseTo(at[0], 2);
   await page.locator(B + ' [data-ar="next"]').click();
-  // a first clear: the milestone celebration (it has no sound of its own), then the result sheet; the theme plays through both
-  const cel = page.locator(B + ' .bc-cel');
-  await expect(cel).toBeVisible({ timeout: 8_000 });
-  expect(await now(page)).toMatchObject({ slot: 'boss_win', on: true });
-  await cel.click(); await cel.click();
-  await expect(page.locator(B + ' .pkb2-result.win')).toBeVisible({ timeout: 15_000 });
+  // a first clear: W1706 — one card, no result sheet behind it; the theme plays on under it
+  await expect(page.locator(B + ' .mw-boss')).toBeVisible({ timeout: 8_000 });
+  await expect(page.locator(B + ' .pkb2-result')).toHaveCount(0);
   await page.waitForTimeout(1200);
   expect(await now(page)).toMatchObject({ slot: 'boss_win', on: true });
   // NEXT FLOOR: the next matchup ends it (it never follows the hunter into the next fight's matchup)
-  await page.locator(B + ' .pkb2-result [data-ar="fight"][data-floor="41"]').click();
+  await page.locator(B + ' .mw-boss [data-ar="fight"][data-floor="41"]').click();
   await expect(page.locator(B + ' [data-ar="introgo"]')).toBeVisible({ timeout: 10_000 });
   await expect.poll(async () => (await now(page)).slot === 'boss_win' && (await now(page)).on, { timeout: 5_000 }).toBe(false);
   expect(errs).toEqual([]);

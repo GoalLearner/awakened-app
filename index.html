@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-title" content="Awakened">
   <meta name="theme-color" content="#0a0a0a">
   <!-- W1588 — the hunter's language. First, so the page is never seen in the wrong one. -->
-  <script src="lang/lang.js?v=69"></script>
+  <script src="lang/lang.js?v=70"></script>
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="icon-192.png">
   <title data-own>Awakened</title>
@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=JetBrains+Mono:wght@400;500;700;800&family=Grenze+Gotisch:wght@400..900&family=Chakra+Petch:wght@500;600;700&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Sofia+Sans:wght@400;500;600;700;800&family=Sofia+Sans+Condensed:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=1074">
+  <link rel="stylesheet" href="styles.css?v=1075">
   <!-- Preload tab-bar icons so they render instantly on first paint
        instead of pop-in. Above the fold, always visible — eager load. -->
   <link rel="preload" as="image" href="assets/splash/hunter.webp">
@@ -2735,7 +2735,7 @@
   <!-- W938 — TEST HUNTER. Must load before auth.js: it decides which state the
        app may see and installs the network guard before the first request. -->
   <script src="sandbox.js?v=2"></script>
-  <script src="auth.js?v=114"></script>
+  <script src="auth.js?v=115"></script>
   <!-- v3 Phase 1s — client-side simulated hunters for the Steps leaderboard.
        Loaded BEFORE app.js so window.SimulatedLeaderboard is available when
        openLeaderboardRanking renders. Backend is never touched. -->
@@ -2748,7 +2748,7 @@
   <script src="lib/megaForge.js?v=4"></script>
   <script src="lib/battleCamera.js?v=1"></script>
   <script src="lib/battle3d.js?v=1"></script>
-  <script src="app.js?v=2069"></script>
+  <script src="app.js?v=2070"></script>
 
   <!-- Schedule picker sheet -->
   <div id="sched-overlay" class="sched-overlay hidden"></div>
@@ -3609,15 +3609,15 @@
       <div id="reveal-card-source" class="reveal-card-source">—</div>
       <p id="reveal-card-flavor" class="reveal-card-flavor">—</p>
       <div id="reveal-card-stats" class="reveal-card-stats"></div>
+      <!-- W927 — the comparison window (Grubbadub: "compare new item vs equipped item") +
+           EQUIP / KEEP right at the reveal. Hidden until the sigil bloom reveals the card. -->
+      <div id="reveal-compare" class="reveal-compare"></div>
+      <div id="reveal-actions" class="reveal-actions hidden">
+        <button id="reveal-equip" type="button" class="bro-btn bro-btn--primary" data-act="equip"></button>
+        <button id="reveal-keep" type="button" class="bro-btn bro-btn--ghost hidden" data-act="keep"></button>
+      </div>
     </div>
-    <!-- W927 — the comparison window (Grubbadub: "compare new item vs equipped item") +
-         EQUIP / KEEP right at the reveal. Hidden until the sigil bloom reveals the card. -->
-    <div id="reveal-compare" class="reveal-compare"></div>
-    <div id="reveal-actions" class="reveal-actions hidden">
-      <button id="reveal-equip" type="button" class="bro-btn bro-btn--primary" data-act="equip"></button>
-      <button id="reveal-keep" type="button" class="bro-btn bro-btn--ghost hidden" data-act="keep"></button>
-    </div>
-    <div class="reveal-continue-hint">TAP TO CONTINUE</div>
+    <div class="reveal-continue-hint">Tap to continue</div>
   </div>
 
   <div id="carddetail-overlay" class="carddetail-overlay hidden" role="dialog" aria-labelledby="carddetail-name">
@@ -3669,6 +3669,7 @@
       <p class="delete-account-body delete-account-body--warning">
         <strong>This cannot be undone.</strong>
       </p>
+      <p class="delete-account-body">It does not cancel a monthly or yearly membership. Cancel that in Settings → Apple ID → Subscriptions.</p>
       <div class="delete-account-confirm-section">
         <label for="da-confirm-input" class="delete-account-confirm-label">
           Type <strong data-own>DELETE</strong> below to confirm:

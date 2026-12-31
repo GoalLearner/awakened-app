@@ -619,3 +619,33 @@
 ~One payment. It never renews. Cancel your current plan after.|Un solo pago. Nunca se renueva. Después, cancela tu plan actual.
 ~If your monthly or yearly plan is still on, cancel it in Settings → Apple ID → Subscriptions.|Si tu plan mensual o anual sigue activo, cancélalo en Ajustes → Apple ID → Suscripciones.
 ~Membership is {0}/month, {1}/year or {2} once. Payment is charged to your Apple ID. Monthly and yearly renew automatically unless cancelled at least 24 hours before the end of the current period; manage or cancel anytime in Settings → Apple ID → Subscriptions.|La membresía cuesta {0}/mes, {1}/año o {2} en un solo pago. El pago se carga a tu Apple ID. Los planes mensual y anual se renuevan automáticamente salvo que los canceles al menos 24 horas antes de que termine el periodo actual; adminístralos o cancélalos cuando quieras en Ajustes → Apple ID → Suscripciones.
+~Best Day Ever|Tu Mejor Día
+~Before|Antes
+~{0} Days in a Row|{0} Días Seguidos
+~{0} more days and the boots are yours.|{0} días más y las botas son tuyas.
+~1 more day and the boots are yours.|1 día más y las botas son tuyas.
+~New look|Nuevo aspecto
+~Made for you|Hecho para ti
+~Members can wear it.|Los miembros pueden usarlo.
+~Wear both|Usar ambos
+~Use background|Usar fondo
+~Keep climbing|Seguir subiendo
+~Back to the tower|Volver a la torre
+~Leave|Salir
+~New item|Objeto nuevo
+~Equip|Equipar
+~Equip · +{0}|Equipar · +{0}
+~Keep|Conservar
+~Keep {0}|Conservar {0}
+~Equip anyway|Equipar de todos modos
+~✓ Yearly member|✓ Miembro anual
+~✓ Monthly member|✓ Miembro mensual
+~Starts today. Apple refunds the unused days of your month.|Empieza hoy. Apple te reembolsa los días que no usaste del mes.
+~One payment. Your current plan is not refunded and keeps renewing until you cancel it.|Un solo pago. Tu plan actual no se reembolsa y se sigue renovando hasta que lo canceles.
+~Change or cancel your plan|Cambiar o cancelar tu plan
+~Your yearly plan is still on. Cancel it so Apple stops charging you.|Tu plan anual sigue activo. Cancélalo para que Apple deje de cobrarte.
+~Your monthly plan is still on. Cancel it so Apple stops charging you.|Tu plan mensual sigue activo. Cancélalo para que Apple deje de cobrarte.
+~Your old plan may still be on. Cancel it so Apple stops charging you.|Tu plan anterior puede seguir activo. Cancélalo para que Apple deje de cobrarte.
+~Cancel the old plan|Cancelar el plan anterior
+~Waiting for approval. Your membership starts once it is given.|Esperando aprobación. Tu membresía empieza en cuanto la den.
+~It does not cancel a monthly or yearly membership. Cancel that in Settings → Apple ID → Subscriptions.|Esto no cancela una membresía mensual o anual. Cancélala en Ajustes → Apple ID → Suscripciones.

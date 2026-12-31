@@ -21,7 +21,7 @@ import type { SessionPayload } from '../session-jwt';
 import { jsonOk } from '../lib/responses';
 import { getFounderSeq } from '../lib/founder-mark';
 import { membershipLive } from '../lib/membership';
-import { LIFETIME_UNTIL_MS } from '../lib/skin-products';
+import { LIFETIME_UNTIL_MS, isLifetimeProduct, planOf, type MemberPlan } from '../lib/skin-products';
 
 /**
  * Read a user's owned entitlements from D1. Shared by GET /entitlements and the
@@ -31,7 +31,7 @@ import { LIFETIME_UNTIL_MS } from '../lib/skin-products';
 export async function readEntitlements(
   env: Env,
   userId: string,
-): Promise<{ skins: string[]; premium: boolean; member: boolean; founder_seq: number | null; live: boolean; expires_at: number | null; lifetime: boolean }> {
+): Promise<{ skins: string[]; premium: boolean; member: boolean; founder_seq: number | null; live: boolean; expires_at: number | null; lifetime: boolean; plan: MemberPlan | null }> {
   const rows = await env.DB.prepare(
     `SELECT skin_id FROM skin_entitlements WHERE user_id = ? ORDER BY acquired_at ASC`,
   )
@@ -43,14 +43,16 @@ export async function readEntitlements(
   // W650/W655 — active premium subscription (paid-through horizon in the future).
   let premium = false;
   let expires_at: number | null = null;
+  let plan: MemberPlan | null = null;   // W1706
   try {
     const sub = await env.DB.prepare(
-      'SELECT expires_at_ms FROM premium_subscriptions WHERE user_id = ? LIMIT 1',
+      'SELECT product_id, expires_at_ms FROM premium_subscriptions WHERE user_id = ? LIMIT 1',
     )
       .bind(userId)
-      .first<{ expires_at_ms: number }>();
+      .first<{ product_id: string; expires_at_ms: number }>();
     premium = !!sub && Number(sub.expires_at_ms) > Date.now();
-    if (premium && Number(sub?.expires_at_ms) < LIFETIME_UNTIL_MS) expires_at = Number(sub?.expires_at_ms);   // W1705 — null = for life
+    if (premium) plan = planOf(sub?.product_id);
+    if (premium && !isLifetimeProduct(String(sub?.product_id)) && Number(sub?.expires_at_ms) < LIFETIME_UNTIL_MS) expires_at = Number(sub?.expires_at_ms);   // W1705 — null = for life
   } catch (e) {
     // W652 — swallow ONLY the missing-table case (migration 0030 not applied
     // yet on this environment). Any OTHER D1 error must propagate as a 500:
@@ -66,7 +68,7 @@ export async function readEntitlements(
   const founder_seq = await getFounderSeq(env, userId);
 
   const live = await membershipLive(env);
-  return { skins, premium, member: !live || premium || founder_seq != null, founder_seq, live, expires_at, lifetime: true };   // W1705 — lifetime: this server knows the Lifetime product, so the app may sell it
+  return { skins, premium, member: !live || premium || founder_seq != null, founder_seq, live, expires_at, lifetime: true, plan };   // W1705 — lifetime: this server knows the Lifetime product, so the app may sell it
 }
 
 export async function handleEntitlementsGet(

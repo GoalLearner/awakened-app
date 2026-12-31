@@ -254,7 +254,7 @@
     // so the next account on this device can't inherit them (the class of bug
     // behind the 2.1(b) "already purchased on a new account" rejection).
     _founderSeqCache = null;   // W656 — Founder marker # is per-account too
-    try { localStorage.removeItem('hb_member_owned'); localStorage.removeItem('hb_paid_member'); localStorage.removeItem('hb_mem_until'); _paidCache = null; _untilCache = null; } catch (_) {}   // W1694 (hb_mem_live stays: it is the same for everyone)
+    try { localStorage.removeItem('hb_member_owned'); localStorage.removeItem('hb_paid_member'); localStorage.removeItem('hb_mem_until'); localStorage.removeItem('hb_mem_plan'); _paidCache = null; _untilCache = null; _planCache = null; _renewCache = undefined; } catch (_) {}   // W1694 (hb_mem_live stays: it is the same for everyone)
     try { localStorage.removeItem('hb_founder_seq'); } catch (_) {}   // W656 — per-account Founder marker #
     try { localStorage.removeItem('hb_founder_owned'); } catch (_) {}   // W655 — legacy key cleanup
     try { localStorage.removeItem('hb_skins_owned_cache'); } catch (_) {}
@@ -2024,6 +2024,7 @@
   // runs only when the identity needs to change. no-op while IAP off / off-device.
   let _rcConfigured = false;
   let _rcIdentifiedFor = null;
+  let _rcSetUpFor = null;   // W1706
   // W642 — StoreProduct cache. getProductPrices (wardrobe open) fetches every
   // product for its price tile; stash the StoreProduct objects here so purchaseSkin
   // can open the StoreKit sheet WITHOUT a second getProducts round-trip on tap
@@ -2037,12 +2038,13 @@
     try {
       if (!_rcConfigured) {
         await rc.configure({ apiKey: REVENUECAT_PUBLIC_SDK_KEY, appUserID: uid });
-        _rcConfigured = true;
+        _rcConfigured = true; _rcSetUpFor = uid;
       }
       if (_rcIdentifiedFor !== uid) {
         // logIn requires configure() first; aliases any anon-id purchases onto uid.
-        try { await rc.logIn({ appUserID: uid }); } catch (_) {}
-        _rcIdentifiedFor = uid;
+        // W1706 — a change of account that did not go through stops here: the purchase would have gone to the account before it.
+        try { await rc.logIn({ appUserID: uid }); } catch (e) { if (_rcSetUpFor !== uid) return { ok: false, code: 'ERROR', detail: String((e && e.message) || e) }; }
+        _rcSetUpFor = _rcIdentifiedFor = uid;
       }
       return { ok: true };
     } catch (e) { return { ok: false, code: 'ERROR', detail: String((e && e.message) || e) }; }
@@ -2280,6 +2282,11 @@
     if (data && typeof data.live === 'boolean') { _liveCache = data.live ? '1' : '0'; try { localStorage.setItem('hb_mem_live', _liveCache); } catch (_) {} }
     _untilCache = (data && Number(data.expires_at) > 0) ? Number(data.expires_at) : 0;
     try { localStorage.setItem('hb_mem_until', String(_untilCache)); } catch (_) {}
+    // W1706 — which plan ('monthly' | 'yearly' | 'lifetime', '' = a gift or an older server), and, after a check with the store, the
+    // plan Apple will charge again: a Lifetime member who left one running is told about it.
+    _planCache = (data && data.plan) || '';
+    if (data && data.renewing !== undefined) _renewCache = data.renewing;
+    try { localStorage.setItem('hb_mem_plan', _planCache); } catch (_) {}
     _sellsLifeCache = !!(data && data.lifetime === true);   // W1705 — a server that would not know the purchase never sells it
     try { window.dispatchEvent(new Event('aw-membership')); } catch (_) {}
   }
@@ -2306,7 +2313,9 @@
     } catch (_) { return false; }
   }
   // W1705 — for life: a Founder, or a membership with no end date. And: may the Lifetime plan be sold right now?
-  let _sellsLifeCache = false;
+  let _sellsLifeCache = false, _planCache = null, _renewCache;
+  function memberPlan() { try { if (_planCache === null) _planCache = localStorage.getItem('hb_mem_plan') || ''; return isPaid() ? _planCache : ''; } catch (_) { return ''; } }
+  function stillRenewing() { return _renewCache; }   // undefined = not asked
   function paidForLife() { return isPaid() && (founderSeq() > 0 || !(_untilCache > 0)); }
   function sellsLifetime() { return _sellsLifeCache; }
   // The test suite's stand-in for the server's answer (it does nothing on a phone).
@@ -2337,7 +2346,9 @@
   // REST record (subscriptions sweep, W650).
   async function purchasePremium(productId) {
     const pid = productId || PREMIUM_PRODUCTS.monthly;
-    const landed = pid === PREMIUM_PRODUCTS.lifetime ? paidForLife : isPaid;   // W1705 — a monthly member buying Lifetime is paid already
+    // W1705 — a monthly member buying Lifetime is paid already (W1706: or moving to yearly, when the server names plans)
+    const was = memberPlan();
+    const landed = pid === PREMIUM_PRODUCTS.lifetime ? paidForLife : pid === PREMIUM_PRODUCTS.yearly && was === 'monthly' ? function () { return memberPlan() === 'yearly' || paidForLife(); } : isPaid;
     // W652 — the W643 lesson applies here too: timeout the PREP leg only
     // (configure/getProducts can hang on a flaky StoreKit fetch and would
     // latch the caller's busy guard forever); the purchase sheet itself is
@@ -2346,6 +2357,9 @@
     try { cfg = await _rcWithTimeout(configurePurchases(), 25000); }
     catch (_) { return { ok: false, code: 'TIMEOUT' }; }
     if (!cfg.ok) return cfg;
+    // W1706 — never sell what they already have: this phone may not know yet of a plan bought on another one, or of a gift.
+    try { const now = await _rcWithTimeout(fetchEntitlements(), 6000); if (now && now.code === 'EXPIRED') return { ok: false, code: 'NOT_SIGNED_IN' }; } catch (_) {}
+    if (paidForLife() || (memberPlan() && PREMIUM_PRODUCTS[memberPlan()] === pid)) return { ok: true, member: true, had: true };
     const rc = _rcPlugin();
     try {
       const got = await _rcWithTimeout(rc.getProducts({ productIdentifiers: [pid] }), 25000);
@@ -2356,6 +2370,7 @@
       const msg = String((e && e.message) || e);
       const code = String((e && (e.code || e.errorCode)) || '');
       if (e && (e.userCancelled || /cancel/i.test(msg))) return { ok: false, code: 'CANCELLED' };
+      if (code === '20' || /payment[\s_-]*(is[\s_-]*)?pending|deferred/i.test(msg)) return { ok: false, code: 'PENDING' };   // W1706 — Ask to Buy: a parent has to say yes first
       // Already-subscribed (codes 6/7, same numeric-string contract as skins):
       // restore so RevenueCat re-ingests the receipt, then fall through to the
       // reconcile below — it adopts the horizon from RC's REST record.
@@ -2665,6 +2680,7 @@
     isMember,
     memberLive, isPaid, paidKnown, _memberAnswer,   // W1694
     paidForLife, sellsLifetime,   // W1705
+    memberPlan, stillRenewing,   // W1706
     founderSeq,   // W698 — own earned Founder # (0 = none); the earned-Founder claim reads this
     PREMIUM_PRODUCTS,
     // Cloud Sync v1 (v3 Phase 1w)

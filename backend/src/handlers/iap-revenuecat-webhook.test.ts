@@ -173,7 +173,7 @@ describe('handleRevenueCatWebhook — premium subscription (W650/W652)', () => {
     // overwrite a newer truth, and a newer event may move the horizon in
     // EITHER direction (renewal forward, refund backward).
     expect(calls[0].sql).toMatch(/WHERE excluded\.last_event_ms > premium_subscriptions\.last_event_ms/);
-    expect(calls[0].binds).toEqual(['user-123', 'com.goallearner.awakened.premium.monthly', FUTURE_MS, EVENT_MS]);
+    expect(calls[0].binds).toEqual(['user-123', 'com.goallearner.awakened.premium.monthly', FUTURE_MS, EVENT_MS, 0]);
   });
 
   it('RENEWAL extends the horizon (same write path)', async () => {

@@ -554,3 +554,33 @@
 ~One payment. It never renews. Cancel your current plan after.|한 번만 결제합니다. 갱신되지 않습니다. 구매 후 현재 요금제를 취소하세요.
 ~If your monthly or yearly plan is still on, cancel it in Settings → Apple ID → Subscriptions.|월간 또는 연간 요금제가 아직 이용 중이라면 설정 → Apple ID → 구독에서 취소하세요.
 ~Membership is {0}/month, {1}/year or {2} once. Payment is charged to your Apple ID. Monthly and yearly renew automatically unless cancelled at least 24 hours before the end of the current period; manage or cancel anytime in Settings → Apple ID → Subscriptions.|멤버십은 월 {0}, 연 {1} 또는 한 번 결제 {2}입니다. 요금은 Apple ID로 청구됩니다. 월간과 연간은 현재 기간이 끝나기 24시간 전까지 취소하지 않으면 자동으로 갱신됩니다. 설정 → Apple ID → 구독에서 언제든지 관리하거나 취소할 수 있습니다.
+~Best Day Ever|역대 최고의 날
+~Before|이전
+~{0} Days in a Row|{0}일 연속
+~{0} more days and the boots are yours.|{0}일만 더 걸으면 부츠는 당신의 것입니다.
+~1 more day and the boots are yours.|1일만 더 걸으면 부츠는 당신의 것입니다.
+~New look|새로운 모습
+~Made for you|당신만을 위해 제작
+~Members can wear it.|멤버는 착용할 수 있습니다.
+~Wear both|둘 다 착용하기
+~Use background|배경 사용
+~Keep climbing|계속 오르기
+~Back to the tower|탑으로 돌아가기
+~Leave|나가기
+~New item|새 아이템
+~Equip|장착
+~Equip · +{0}|장착 · +{0}
+~Keep|보관
+~Keep {0}|{0} 유지
+~Equip anyway|그래도 장착
+~✓ Yearly member|✓ 연간 멤버
+~✓ Monthly member|✓ 월간 멤버
+~Starts today. Apple refunds the unused days of your month.|오늘 시작돼요. 이번 달의 남은 기간은 Apple이 환불해요.
+~One payment. Your current plan is not refunded and keeps renewing until you cancel it.|한 번만 결제해요. 지금 플랜은 환불되지 않고, 해지할 때까지 계속 갱신돼요.
+~Change or cancel your plan|플랜 변경 또는 해지
+~Your yearly plan is still on. Cancel it so Apple stops charging you.|연간 플랜이 아직 켜져 있어요. 해지해야 Apple 청구가 멈춰요.
+~Your monthly plan is still on. Cancel it so Apple stops charging you.|월간 플랜이 아직 켜져 있어요. 해지해야 Apple 청구가 멈춰요.
+~Your old plan may still be on. Cancel it so Apple stops charging you.|이전 플랜이 아직 켜져 있을 수 있어요. 해지해야 Apple 청구가 멈춰요.
+~Cancel the old plan|이전 플랜 해지
+~Waiting for approval. Your membership starts once it is given.|승인을 기다리고 있어요. 승인되면 멤버십이 시작돼요.
+~It does not cancel a monthly or yearly membership. Cancel that in Settings → Apple ID → Subscriptions.|월간 또는 연간 멤버십은 해지되지 않아요. 설정 → Apple ID → 구독에서 해지하세요.

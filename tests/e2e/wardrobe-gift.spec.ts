@@ -103,7 +103,7 @@ test.describe('A one-of-one look (W1288)', () => {
     await expect(ce).toBeVisible({ timeout: 5000 });
     await expect(ce).toContainText('The Violet Queen');
     await expect(ce).toContainText('One of One');
-    await expect(ce).toContainText('MADE FOR YOU');
+    await expect(ce).toContainText('Made for you');
     await expect(ce).toContainText('Made for Galilea');   // W1295
     expect(await page.evaluate(() => JSON.parse(localStorage.getItem('hb_earn_rising_seen_v1') || '[]'))).toEqual(['avatar-skin-violetqueen.png']);
     if (SHOTS) { await page.waitForTimeout(3500); await page.screenshot({ path: SHOTS + '/gift-02-reveal.png' }); }

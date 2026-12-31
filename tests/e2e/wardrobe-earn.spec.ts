@@ -82,12 +82,6 @@ async function boot(page: Page, fx: Fx) {
 }
 
 const VOID = 'avatar-skin-voidtouched.png', VERDANT = 'avatar-skin-verdant.png', DAWN = 'avatar-skin-dawnbringer.png';
-// Taps on an empty strip of the celebration (the bottom of its 390 × 844 stage).
-async function tapStage(page: Page, n = 1) {
-  const vp = page.viewportSize()!;
-  for (let i = 0; i < n; i++) { await page.mouse.click(vp.width / 2, vp.height - 12); await page.waitForTimeout(320); }
-}
-
 test.describe('The Wardrobe, two tabs (W1098)', () => {
   test('the seven up front; a locked one opens its condition; an owned one is worn', async ({ page }) => {
     await boot(page, { owned: [VOID] });
@@ -161,19 +155,17 @@ test.describe('Earned skins (W1098)', () => {
     expect(claims).toContain(DAWN);
   });
 
-  test('a server grant plays once; EQUIP wears it; W1032 never puts it on by itself', async ({ page }) => {
-    await boot(page, { owned: [], granted: [VERDANT], progress: { opened: { best: 30, current: 30 }, flame: { best: 0 } } });
+  test('a server grant plays once; Wear it wears it; W1032 never puts it on by itself', async ({ page }) => {
+    await boot(page, { owned: [], granted: [VERDANT], member: true, progress: { opened: { best: 30, current: 30 }, flame: { best: 0 } } });
     await page.evaluate(() => (window as any).__earn.tick(true));
     await expect(page.locator('#earn-ce')).toBeVisible({ timeout: 5000 });
     expect(await page.evaluate(() => JSON.parse(localStorage.getItem('hb_skins_worn_v1') || '[]'))).toContain(VERDANT);
     expect(await page.evaluate(() => localStorage.getItem('hb_wx_new_v1'))).toBe(VERDANT);
-    await page.waitForTimeout(900);
-    await tapStage(page, 3);
-    await expect(page.locator('#earn-ce .ex-t-n')).toHaveText('The Verdant Oracle');
-    await page.locator('#earn-ce .ex-acts.on .ex-b-eq').click({ timeout: 6000 });
-    await page.waitForTimeout(1700);
-    await tapStage(page, 1);
-    await expect(page.locator('#earn-ce')).toHaveCount(0, { timeout: 4000 });
+    expect(await page.evaluate(() => localStorage.getItem('hb_avatar_skin'))).not.toBe(VERDANT);
+    await expect(page.locator('#earn-ce h2')).toHaveText('The Verdant Oracle');
+    await expect(page.locator('#earn-ce .ex-b-eq')).toHaveText('Wear it');
+    await page.locator('#earn-ce .ex-b-eq').click();
+    await expect(page.locator('.mw')).toHaveCount(0, { timeout: 4000 });
     expect(await page.evaluate(() => localStorage.getItem('hb_avatar_skin'))).toBe(VERDANT);
     expect(await page.evaluate(() => (window as any).__earn.pending())).toEqual([]);
     // the next entitlement refresh sees it owned and worn: nothing changes, no "is on" toast
@@ -184,14 +176,14 @@ test.describe('Earned skins (W1098)', () => {
   test('LATER: the round closes and the rest waits', async ({ page }) => {
     await boot(page, { owned: [], granted: [VERDANT, DAWN, VOID, 'avatar-skin-stardust.png'] });
     await page.evaluate(() => (window as any).__earn.tick(true));
-    await expect(page.locator('#earn-ce .ex-bl-n')).toHaveText('3', { timeout: 5000 });
-    // open the three (a tap mid-animation finishes it, the next one moves on), then LATER
-    for (let i = 0; i < 40 && !(await page.locator('#earn-ce .ex-acts.on').count()); i++) {
-      await page.waitForTimeout(450);
-      await tapStage(page, 1);
-    }
-    await expect(page.locator('#earn-ce .ex-it.open')).toHaveCount(3);
-    await page.locator('#earn-ce .ex-acts.on .ex-b-lt').click({ timeout: 6000 });
+    await expect(page.locator('#earn-ce [data-ex-i]')).toHaveCount(3, { timeout: 5000 });
+    // a small picture shows that one
+    const first = await page.locator('#earn-ce h2').textContent();
+    await page.waitForTimeout(900);
+    await page.locator('#earn-ce [data-ex-i][aria-pressed="false"]').first().click();
+    await expect(page.locator('#earn-ce h2')).not.toHaveText(first!);
+    await expect(page.locator('#earn-ce [data-ex-i][aria-pressed="true"]')).toHaveCount(1);
+    await page.locator('#earn-ce .ex-b-lt').click();
     await expect(page.locator('#earn-ce')).toHaveCount(0, { timeout: 4000 });
     await page.waitForTimeout(1200);
     await expect(page.locator('#earn-ce')).toHaveCount(0);
@@ -227,27 +219,16 @@ test.describe('Earned skins (W1098)', () => {
     await page.locator('.settings-collapsible-lbl', { hasText: 'HELP & ABOUT' }).click();   // the owner rows live in Help & About
     await expect(page.locator('#settings-preview-earn')).toBeVisible({ timeout: 6000 });
     await page.locator('#settings-preview-earn').click();
-    // round 1: one skin
-    await expect(page.locator('#earn-ce .ex-t-n')).toHaveText('Stardust Sovereign', { timeout: 5000 });
-    await page.waitForTimeout(900);
-    await tapStage(page, 3);
-    await page.locator('#earn-ce .ex-acts.on .ex-b-eq').click({ timeout: 6000 });
-    await page.waitForTimeout(1700);
-    await tapStage(page, 1);
-    // round 2: one background
-    await expect(page.locator('#earn-ce .ex-t-n')).toHaveText('Stormbreaker', { timeout: 5000 });
-    await page.waitForTimeout(800);
-    await tapStage(page, 1);
-    await page.locator('#earn-ce .ex-acts.on .ex-b-eq').click({ timeout: 6000 });
-    await page.waitForTimeout(900);
-    await tapStage(page, 1);
-    // round 3: both together — LATER moves on
-    await expect(page.locator('#earn-ce .ex-t-n').first()).toHaveText('The Verdant Oracle', { timeout: 5000 });
-    for (let i = 0; i < 20 && !(await page.locator('#earn-ce .ex-acts.on').count()); i++) { await page.waitForTimeout(450); await tapStage(page, 1); }
-    await page.locator('#earn-ce .ex-acts.on .ex-b-lt').click();
-    // round 4: the backlog
-    await expect(page.locator('#earn-ce .ex-bl-n')).toHaveText('7', { timeout: 5000 });
-    await page.locator('#earn-ce .ex-it').first().waitFor();
+    const h = page.locator('#earn-ce h2');
+    await expect(h).toHaveText('Stardust Sovereign', { timeout: 5000 });   // round 1: one skin
+    await page.locator('#earn-ce .ex-b-eq').click();
+    await expect(h).toHaveText('Stormbreaker', { timeout: 5000 });   // round 2: one background
+    await expect(page.locator('#earn-ce .ex-b-eq')).toHaveText('Use background');
+    await page.locator('#earn-ce .ex-b-eq').click();
+    await expect(h).toHaveText('The Verdant Oracle', { timeout: 5000 });   // round 3: both together; Later moves on
+    await expect(page.locator('#earn-ce .ex-b-eq')).toHaveText('Wear both');
+    await page.locator('#earn-ce .ex-b-lt').click();
+    await expect(page.locator('#earn-ce [data-ex-i]')).toHaveCount(7, { timeout: 5000 });   // round 4: the backlog
     expect(await page.evaluate(() => [localStorage.getItem('hb_avatar_skin'), localStorage.getItem('hb_card_bg')])).toEqual(['avatar-ranger.png', '']);
     expect(await page.evaluate(() => JSON.parse(localStorage.getItem('hb_skins_worn_v1') || '[]'))).toEqual([]);
   });
@@ -255,6 +236,6 @@ test.describe('Earned skins (W1098)', () => {
   test('first run, not a member: the earned background is handed over', async ({ page }) => {
     await boot(page, { member: false, founderSeq: 3, bgSeen: null });
     await page.evaluate(() => (window as any).__earn.tick(true));
-    await expect(page.locator('#earn-ce .ex-t-n')).toHaveText("Founder's Dawn", { timeout: 5000 });
+    await expect(page.locator('#earn-ce h2')).toHaveText("Founder's Dawn", { timeout: 5000 });
   });
 });

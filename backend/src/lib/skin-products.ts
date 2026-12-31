@@ -90,3 +90,21 @@ export const KEEP_LIFETIME =
 export function entitlementForProduct(productId: string): string | null {
   return skinForProduct(productId);
 }
+
+// W1706 SECURITY — Apple's test store ("sandbox": TestFlight and App Review) charges nothing. A test month or year ends by
+// itself within the hour, but a test Lifetime would have been a real one for good. It lasts 30 days: enough to try or review it.
+export const SANDBOX_LIFETIME_MS = 30 * 24 * 60 * 60 * 1000;
+/** Until when a Lifetime bought at `boughtMs` runs. */
+export function lifetimeUntil(sandbox: boolean, boughtMs: number): number {
+  return sandbox ? boughtMs + SANDBOX_LIFETIME_MS : LIFETIME_UNTIL_MS;
+}
+
+// W1706 — the hunters given Premium for life before there was anything to buy. No purchase, refund or move ever touches that row:
+// one who bought a monthly plan and let it end would have lost the gift with it.
+export const KEEP_GIFT = "premium_subscriptions.product_id <> 'grandfather_founder'";
+export type MemberPlan = 'monthly' | 'yearly' | 'lifetime';
+/** Which plan a stored product is, for the app's Membership page; null for a gift. */
+export function planOf(productId: string | null | undefined): MemberPlan | null {
+  const id = String(productId ?? '');
+  return isLifetimeProduct(id) ? 'lifetime' : !isPremiumProduct(id) ? null : id.endsWith('.yearly') ? 'yearly' : 'monthly';
+}

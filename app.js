@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.17';   // 4.0.16 (build 844) went live 2026-12-31; 845 never shipped, 846 holds it
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.17-w1705';   // 4.0.11
+  const APP_BUILD_TAG = '4.0.17-w1706';   // 4.0.11
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -17976,6 +17976,7 @@
       if (document.querySelector('.arise-overlay, #ult-drop-overlay') || _revealActive || _bossResultBusy || _bossResultQueue.length || _rhHold) {
         clearTimeout(_titleDropTimer); _titleDropTimer = setTimeout(_titleDropTick, 900); return;
       }
+      if (_stageDefer('titledrop', 16, _titleDropTick)) return;   // W1706
       _titleDropShow(t);
     } catch (_) {}
   }
@@ -18026,6 +18027,7 @@
       if (document.querySelector('.arise-overlay, #title-drop-overlay') || _bossResultBusy || _bossResultQueue.length || _rhHold) {
         clearTimeout(_ultDropTimer); _ultDropTimer = setTimeout(_ultDropTick, 900); return;
       }
+      if (_stageDefer('ultdrop', 17, _ultDropTick)) return;   // W1706
       _ultDropShow(q[0]);
     } catch (_) {}
   }
@@ -26256,23 +26258,17 @@
   // its celebration and nothing is saved. Every animated element is a function of the screen's
   // --t: a tap mid-sequence jumps to the end, a tap at the end continues. Nothing auto-dismisses.
   const BC_BOSS = {
-    10: { fall: 'crumble',  last: 'Ten floors. Keep counting.' },
-    20: { fall: 'lightout', last: 'Then pass.' },
-    30: { fall: 'rust',     last: 'There. That is how.' },
-    40: { fall: 'unravel',  last: 'Nor did I.' },
-    50: { fall: 'burnout',  last: 'You did not turn.' },
-    60: { fall: 'giveback', last: 'Take them back. Keep them this time.' },
-    70: { fall: 'gilt',     last: 'Keep your title. Mine was gilt.' },
-    80: { fall: 'silent',   last: '' },
-    90: { fall: 'omen',     last: 'I will tell it you are coming.' },
+    10: { last: 'Ten floors. Keep counting.' },
+    20: { last: 'Then pass.' },
+    30: { last: 'There. That is how.' },
+    40: { last: 'Nor did I.' },
+    50: { last: 'You did not turn.' },
+    60: { last: 'Take them back. Keep them this time.' },
+    70: { last: 'Keep your title. Mine was gilt.' },
+    80: { last: '' },
+    90: { last: 'I will tell it you are coming.' },
   };
   const BC_DAYS_KEY = 'hb_ascent_boss_days_v1';   // { floor: ISO } — the first clear of each milestone boss (for the credits)
-  // painting behaviour per fall: the motion keyframe, its delay and length, and the reduced-motion fade
-  const BC_PAINT = {
-    crumble: ['vanish', 0, 0.01, 'vanish'], lightout: ['toStone', 0, 1.4, 'toStone'], rust: ['vanish', 1.35, 0.6, 'vanish'],
-    unravel: ['vanish', 0, 0.01, 'vanish'], burnout: ['toAsh', 0, 1.6, 'toAsh'], giveback: ['sag', 0, 1.6, 'dim'],
-    gilt: ['toIron', 0.9, 0.8, 'toIron'], silent: ['silentOut', 0, 2.4, 'vanish'], omen: ['vanish', 0.9, 0.5, 'vanish'],
-  };
   // reduced motion: every move becomes a fade on the same timeline
   const BC_RM = { rise: 'fadeIn', stamp: 'fadeIn', seal: 'fadeIn', strike: 'fadeIn', shake: 'none', slam: 'fadeIn', ruleGrow: 'fadeIn', glint: 'none',
     kneel: 'none', kneelSlow: 'dim', shardFly: 'none', holdPulse: 'none', sparkUp: 'none', drain: 'vanish', barFill: 'fadeIn', silentOut: 'vanish',
@@ -26282,12 +26278,6 @@
   const BC_CROWN = '<svg width="44" height="26" viewBox="0 0 44 26" fill="none" aria-hidden="true"><path d="M4 22L8 6l8 9 6-13 6 13 8-9 4 16z" stroke="#f5b842" stroke-width="1.6" stroke-linejoin="round"/><path d="M6 24h32" stroke="#f5b842" stroke-width="1.6" stroke-linecap="round"/></svg>';
   function _bcK(n) { return n === 'none' ? 'none' : 'bc_' + n; }   // keyframes live under bc_
   function _bcS(x) { return x.toFixed(2) + 's'; }
-  function _bcRng(seed) { let s = seed >>> 0; return function () { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
-  function _bcVars(c, nc) {
-    return '--c:' + c + ';--nc:' + (nc || c) + ';--bc-c18:' + _twTint(c, 0.18) + ';--bc-c60:' + _twTint(c, 0.6) + ';--bc-c40:' + _twTint(c, 0.4) +
-      ';--bc-c55:' + _twTint(c, 0.55) + ';--bc-c50:' + _twTint(c, 0.5) + ';--bc-c35:' + _twTint(c, 0.35) + ';--bc-c10:' + _twTint(c, 0.1) +
-      ';--bc-nc60:' + _twTint(nc || c, 0.6);
-  }
   function _bcArt(f) { return 'assets/arena/boss_' + f + '.webp'; }
   function _bcPaint(src, style) { return '<div class="bc-paint" style="background-image:url(\'' + src + '\');' + (style || '') + '"></div>'; }
   function _bcRecordDay(floor) {
@@ -26304,63 +26294,6 @@
       if (!isFinite(t)) return null;
       return Math.max(1, Math.floor((t - _journeyStartMs()) / 86400000) + 1);
     } catch (_) { return null; }
-  }
-
-  // ── the nine falls, drawn over the painting ──
-  function _bcFx(type, f, src) {
-    const S = 272, r = _bcRng(f * 97), out = [];
-    const a = (n) => 'bc-anim" style="--a:' + _bcK(n) + ';';
-    const clone = (x, y, w, h, st) => '<div class="bc-anim" style="left:' + x + 'px;top:' + y + 'px;width:' + w + 'px;height:' + h + 'px;overflow:hidden;' + st + '">' +
-      _bcPaint(src, 'left:' + (-x) + 'px;top:' + (-y) + 'px;width:' + S + 'px;height:' + S + 'px;right:auto;bottom:auto') + '</div>';
-    if (type === 'crumble') {
-      for (let row = 0; row < 6; row++) for (let col = 0; col < 6; col++) {
-        const d = (5 - row) * 0.11 + r() * 0.1;
-        out.push(clone(col * 45.33, row * 45.33, 46, 46, '--a:bc_tileDrop;--d:' + _bcS(d) + ';--dur:.9s;--e:cubic-bezier(.5,0,1,1);--dx:' + ((col - 2.5) * 9).toFixed(0) + 'px;--r:' + (r() * 40 - 20).toFixed(0) + 'deg'));
-      }
-      out.push('<div class="' + a('dust') + '--d:.6s;--dur:1.6s;left:0;right:0;bottom:0;height:90px;transform-origin:50% 100%;background:radial-gradient(60% 100% at 50% 100%,rgba(144,144,168,.35),transparent 70%)"></div>');
-    }
-    if (type === 'lightout') out.push('<div class="' + a('glowOut') + '--d:.1s;--dur:1.3s;--e:cubic-bezier(.6,0,.9,.3);left:36px;top:36px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(236,228,255,.95),rgba(183,156,255,.45) 40%,transparent 70%);mix-blend-mode:screen"></div>');
-    if (type === 'rust') {
-      out.push('<div class="' + a('vanish') + '--d:1.35s;--dur:.6s;inset:0"><div class="' + a('rustSpread') + '--d:.05s;--dur:1.1s;--e:cubic-bezier(.3,0,.7,1);position:absolute;inset:0;background:radial-gradient(60% 60% at 55% 45%,#7a3b1a,#3b1d0e 70%,#24130a);opacity:.9"></div></div>');
-      for (let i = 0; i < 16; i++) {
-        const y = r() * 260, h = 2 + r() * 4;
-        out.push('<div class="' + a('ashDrift') + '--d:' + _bcS(1.05 + r() * 0.55) + ';--dur:' + _bcS(0.7 + r() * 0.4) + ';--e:cubic-bezier(.3,0,.8,.6);left:' + (r() * 60).toFixed(0) + 'px;top:' + y.toFixed(0) + 'px;width:' + (60 + r() * 140).toFixed(0) + 'px;height:' + h.toFixed(1) + 'px;border-radius:3px;background:linear-gradient(90deg,transparent,#8a6a5a,#4a3a32);opacity:.85"></div>');
-      }
-      out.push('<div class="' + a('fadeIn') + '--d:1.7s;--dur:.6s;right:0;bottom:0;width:170px;height:120px;background:radial-gradient(70% 70% at 80% 90%,rgba(122,59,26,.35),transparent 70%)"></div>');
-    }
-    if (type === 'unravel') {
-      for (let i = 0; i < 16; i++) {
-        const dx = (i % 2 ? 1 : -1) * (300 + r() * 60);
-        out.push(clone(0, i * 17, S, 18, '--a:bc_stripOut;--d:' + _bcS(0.1 + i * 0.05) + ';--dur:.7s;--e:cubic-bezier(.4,0,1,1);--dx:' + dx.toFixed(0) + 'px'));
-      }
-    }
-    if (type === 'burnout') {
-      out.push('<div class="' + a('flare') + '--d:0s;--dur:.9s;inset:0;background:radial-gradient(circle at 50% 50%,rgba(255,150,40,.85),rgba(255,90,30,.4) 45%,transparent 72%);mix-blend-mode:screen"></div>');
-      for (let i = 0; i < 20; i++) {
-        out.push('<div class="' + a('emberUp') + '--d:' + _bcS(0.3 + r() * 1) + ';--dur:' + _bcS(1 + r() * 0.6) + ';--e:cubic-bezier(.2,.6,.6,1);--dy:-' + (80 + r() * 100).toFixed(0) + 'px;left:' + (10 + r() * 80).toFixed(0) + '%;top:' + (45 + r() * 48).toFixed(0) + '%;width:3px;height:3px;border-radius:50%;background:' + (r() > 0.5 ? '#ffd574' : '#ff8a3c') + ';box-shadow:0 0 6px #ff9a3c"></div>');
-      }
-    }
-    if (type === 'giveback') {
-      for (let i = 0; i < 36; i++) {
-        const c = r() > 0.45 ? '#f5b842' : '#b79cff', s = 6 + r() * 4;
-        out.push('<svg class="' + a('moteUp') + '--d:' + _bcS(0.1 + r() * 1.3) + ';--dur:' + _bcS(1.1 + r() * 0.5) + ';--e:cubic-bezier(.2,.5,.7,1);--dx:' + (r() * 140 - 70).toFixed(0) + 'px;--dy:-' + (150 + r() * 140).toFixed(0) + 'px;left:' + (126 + r() * 20).toFixed(0) + 'px;top:' + (146 + r() * 16).toFixed(0) + 'px;width:' + s.toFixed(0) + 'px;height:' + s.toFixed(0) + 'px;filter:drop-shadow(0 0 4px ' + c + ')" viewBox="0 0 11 11"><path d="' + BC_SPARK + '" fill="' + c + '"/></svg>');
-      }
-    }
-    if (type === 'gilt') {
-      out.push('<div class="' + a('vanish') + '--d:.9s;--dur:.6s;inset:0;background:linear-gradient(160deg,rgba(255,213,116,.6),rgba(192,132,24,.55));mix-blend-mode:overlay"></div>');
-      const cr = ['136 120 98 86 70 70 40 30', '136 120 176 92 210 60 238 24', '136 120 100 150 60 176 18 190', '136 120 170 160 206 206 236 246', '136 120 128 180 118 236 132 272', '136 120 150 70 146 10'];
-      out.push('<svg viewBox="0 0 272 272" style="inset:0;width:100%;height:100%">' + cr.map((p, i) => '<polyline class="bc-anim" points="' + p + '" fill="none" stroke="#ffe9b0" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="420" stroke-dashoffset="420" style="--a:bc_crackDraw;--d:' + _bcS(0.1 + i * 0.07) + ';--dur:.6s;--e:cubic-bezier(.2,.7,.3,1);filter:drop-shadow(0 0 2px #f5b842)"/>').join('') + '</svg>');
-      for (let i = 0; i < 26; i++) {
-        out.push('<div class="' + a('flakeFall') + '--d:' + _bcS(0.9 + r() * 0.5) + ';--dur:' + _bcS(0.9 + r() * 0.5) + ';--e:cubic-bezier(.4,0,.9,.6);--dy:' + (120 + r() * 170).toFixed(0) + 'px;--r:' + (r() * 180 - 90).toFixed(0) + 'deg;left:' + (r() * 96).toFixed(0) + '%;top:' + (r() * 60).toFixed(0) + '%;width:3px;height:5px;background:linear-gradient(180deg,#ffe9b0,#c08418)"></div>');
-      }
-      out.push('<div class="' + a('fadeIn') + '--d:1.9s;--dur:.6s;left:0;right:0;bottom:0;height:14px;background:linear-gradient(180deg,transparent,rgba(245,184,66,.45))"></div>');
-    }
-    if (type === 'omen') {
-      out.push('<div class="' + a('irisClose') + '--d:.1s;--dur:1.1s;--e:cubic-bezier(.6,0,.9,.4);left:50%;top:50%;translate:-50% -50%;width:360px;height:360px;border-radius:50%;border:2px solid rgba(239,68,68,.85);box-shadow:0 0 0 400px #07070f,inset 0 0 24px rgba(239,68,68,.55)"></div>');
-      out.push('<div class="' + a('omenUp') + '--d:1.2s;--dur:.9s;--e:cubic-bezier(.3,0,.5,1);left:134px;top:134px;width:4px;height:4px;border-radius:50%;background:#ff8a8e;box-shadow:0 0 10px 3px rgba(239,68,68,.9),0 14px 18px 2px rgba(239,68,68,.35)"></div>');
-      out.push('<div class="' + a('fadeIn') + '--d:1.2s;--dur:.8s;inset:0;background:radial-gradient(circle at 50% 50%,transparent 40%,rgba(239,68,68,.12))"></div>');
-    }
-    return out.join('');
   }
 
   // ── playback: the screen's --t scrubs everything; a tap mid-way jumps to the end ──
@@ -26386,58 +26319,25 @@
     });
   }
 
-  // ── 1 · the boss-kill celebration (floors 10–90) ──
-  function _bcPlayKill(f, onDone) {
-    _arView = 'bosscel';
+  // ── 1 · a milestone boss beaten for the first time (floors 10–90): W1706 — one gold card, in place of a scene and then the
+  // result sheet. It carries what the sheet carried: the title won, the lives left, the next floor, Share.
+  function _arRenderBossWin() {
+    _arView = 'result';
     _arBodyMode(true);
-    const B = ASCENT_BOSSES[f] || {}, X = BC_BOSS[f] || { fall: 'crumble', last: '' };
-    const band = ASCENT_BANDS[f / 10 - 1] || ASCENT_BANDS[0], next = ASCENT_BANDS[f / 10] || null;
-    const c = TW_TIER[band.tier] || TW_TIER.E, nc = next ? (TW_TIER[next.tier] || c) : c;
-    const R = (_arFight && _arFight.result) || {}, P = (_arMatchup && _arMatchup.player) || {}, Fo = (_arMatchup && _arMatchup.bot) || {};
-    const hp = Math.max(0, Math.round(R.pHP || 0)), max = Math.round(R.pMax || 0);
-    const flawless = !!R.untouched || (max > 0 && hp >= max);
-    const sh = X.fall === 'silent' ? 1 : 0, d = (x) => _bcS(x + sh);
-    const pa = BC_PAINT[X.fall] || BC_PAINT.crumble;
-    const art = _bcArt(f);
-    let rail = '';
-    for (let i = 0; i < 20; i++) {
-      const fl = f + 10 - i, on = fl <= f;
-      rail += '<i class="bc-anim' + (fl % 10 === 0 ? ' bc-ms' : '') + '" style="--a:' + (on ? 'bc_cellOn' : 'bc_outline') + ';--ra:' + (on ? 'bc_cellOn' : 'bc_outline') +
-        ';--dur:' + (on ? '.25s' : '.4s') + ';--d:' + (on ? d(3.4 + (19 - i) * 0.07) : d(4.2)) + '"></i>';
-    }
-    const pre = B.taunt || '';
-    _arSet(
-      '<div class="bc-screen bc-cel" style="' + _bcVars(c, nc) + '" data-fall="' + X.fall + '">' +
-        '<div class="bc-bgfx"></div>' +
-        '<div class="bc-kick bc-anim" style="--a:bc_fadeIn;--d:.15s">Floor ' + f + ' · Milestone</div>' +
-        '<div class="bc-artwrap"><div class="bc-art bc-anim" style="--a:bc_shake;--dur:.4s;--ra:none">' +
-          '<div class="bc-paint bc-anim" style="background-image:url(\'' + art + '\');--a:' + _bcK(pa[0]) + ';--d:' + _bcS(pa[1]) + ';--dur:' + _bcS(pa[2]) + ';--ra:' + _bcK(pa[3]) + ';--e:linear"></div>' +
-          '<div class="bc-fx">' + _bcFx(X.fall, f, art) + '</div>' +
-          '<div class="bc-flash bc-anim" style="--a:bc_flash;--dur:.7s;--ra:bc_flash"></div></div>' +
-          '<div class="bc-slainwrap"><span class="bc-slain bc-anim" style="--a:bc_rise;--d:' + d(1.4) + '">Boss slain</span></div>' +
-          '<div class="bc-rail">' + rail + '<span class="bc-num bc-anim" style="--a:bc_fadeIn;--d:' + d(4.3) + '">' + (f + 1) + '</span></div></div>' +
-        '<div class="bc-sp"></div>' +
-        '<div class="bc-lines">' +
-          '<div class="bc-pre bc-anim" style="--a:bc_fadeIn;--d:' + d(1.9) + '">“' + esc(pre) + '”<i class="bc-strike bc-anim" style="--a:bc_strike;--d:' + d(2.2) + ';--dur:.35s"></i></div>' +
-          (X.last ? '<div class="bc-last bc-anim" style="--a:bc_rise;--d:' + d(2.6) + '">“' + esc(X.last) + '”</div>' : '<div class="bc-last"></div>') +
-          '<div class="bc-who bc-anim" style="--a:bc_fadeIn;--d:' + d(3) + '">— ' + esc(B.name || '') + '</div>' +
-          (X.last ? '' : '<div class="bc-sys bc-anim" style="--a:bc_fadeIn;--d:' + d(3.4) + '">It said nothing.</div>') +
-        '</div>' +
-        '<div class="bc-sp"></div>' +
-        '<div class="bc-bandrow bc-anim" style="--a:bc_rise;--d:' + d(3.2) + '"><span class="bc-rt">' + band.tier + '</span>' +
-          '<span class="bc-bt"><b class="bc-bn">' + esc(band.name) + '</b><span class="bc-bm">Floors ' + band.from + '–' + band.to + (next ? ' · next: ' + esc(next.name) : '') + '</span></span>' +
-          '<span class="bc-stamp bc-anim" style="--a:bc_stamp;--d:' + d(3.5) + ';--dur:.4s;--e:cubic-bezier(.2,.8,.3,1)">Conquered</span></div>' +
-        '<div class="bc-sp"></div>' +
-        '<div class="bc-nums bc-anim" style="--a:bc_rise;--d:' + d(3.9) + '">' +
-          (flawless ? '<div class="bc-flawwrap"><span class="bc-flaw bc-anim" style="--a:bc_seal;--d:' + d(4.3) + ';--dur:.4s;--e:cubic-bezier(.2,.8,.3,1)">Flawless</span></div>' : '') +
-          '<div class="bc-n"><b class="bc-you">' + _arD(P.power).toLocaleString('en-US') + '</b><i>Your power</i></div>' +
-          '<div class="bc-n"><b>' + _arD(Fo.power).toLocaleString('en-US') + '</b><i>Its power</i></div>' +
-          '<div class="bc-n"><b>' + hp + '<small>/' + max + '</small></b><i>HP left</i></div></div>' +
-        '<div class="bc-sp bc-grow"></div>' +
-        '<div class="bc-tap bc-anim bc-pulse" style="--a:bc_fadeIn;--d:' + d(4.6) + '"><span>Tap to continue <i>▸</i></span></div>' +
-      '</div>');
-    try { _hapticTick('HEAVY'); } catch (_) {}
-    _bcPlay(document.querySelector('#arena-body .bc-screen'), 5.2 + sh, onDone || (() => { try { _arRenderResult(); } catch (_) {} }));
+    const f = _arFight, m = _arMatchup, fl = m.floor, B = ASCENT_BOSSES[fl] || {}, X = BC_BOSS[fl] || { last: '' }, R = f.result || {}, next = fl + 1, go = f.advanced && !m.test;
+    const nt = f.newTitles && f.newTitles.length ? f.newTitles[0] : null, ttl = nt && (nt.pair ? f.newTitles.filter(function (x) { return x.pair === nt.pair; }) : [nt]).map(function (x) { return x.name; }).join(' or ');
+    const lives = f.advanced && typeof f.livesLeft === 'number' && isFinite(f.livesLeft) ? f.livesLeft + (f.livesLeft === 1 ? ' life' : ' lives') + ' left today' : '';
+    const flawless = !!_arFlawless || !!R.untouched;
+    _arSet('<div class="mw-asc"><div class="mw on mw-boss">' + _mwCard({ h: 392, room: ttl ? 430 : 372,
+      art: '<img class="mw-me" src="' + _bcArt(fl) + '" alt="">',
+      k: '<span>Floor ' + fl + '</span> · <span>' + (flawless ? 'Flawless' : 'Beaten') + '</span>', title: esc(B.name || (m.bot && m.bot.name) || ''),
+      line: X.last ? '<em>“' + esc(X.last) + '”</em>' : fl === 80 ? '<em>It said nothing.</em>' : '',
+      mid: (ttl ? MW_PLATE('', esc(ttl), 'New title', 'data-ar="titles"') : '') + (go ? MW_PLATE(BW_FG + 'tower.webp', 'Floor ' + next, 'Now open') : m.test ? '<p class="mw-q">Nothing counts</p>' : '') + (f.reclaimedSouls > 0 ? '<p class="mw-q"><span>Souls reclaimed</span> <b data-own>+' + f.reclaimedSouls + '</b></p>' : '') + (lives ? '<p class="mw-q">' + lives + '</p>' : ''),
+      main: go ? '<button type="button" class="mw-go" data-ar="fight" data-floor="' + next + '">Keep climbing</button>' : '<button type="button" class="mw-go" data-ar="tower">Back to the tower</button>',
+      links: go ? '<button type="button" class="bks-share-cta" data-bkshare data-bk-source="ascent" data-floor="' + (f.floorCleared || fl) + '" data-boss-name="' + esc((f.bossCleared && f.bossCleared.name) || B.name || '') + '">Share</button><button type="button" data-ar="tower">Leave</button>' : '' }) + '</div></div>');
+    const el = document.querySelector('#arena-body .mw-boss');
+    setTimeout(function () { if (el) el.classList.add('mw-done'); }, _arReduceMotion() ? 150 : 850);   // the tap that ended the fight never lands on a button here
+    try { playSfx('boss_victory'); _hapticTick('HEAVY'); } catch (_) {}
   }
 
   // ── 2 · floor 100: the killing blow, the passing, the tower, the title, the summit ──
@@ -26538,7 +26438,7 @@
         openArena(true);
         _arMatchup = arenaMatchup(f);
         _arFight = { won: true, result: { pHP: 180, pMax: 260, bMax: 396, untouched: false }, _celebrated: true };
-        if (f >= ASCENT_FLOORS) _bcPlayEnding({ test: true }); else _bcPlayKill(f, () => { try { _arRenderTower(); } catch (_) {} });
+        if (f >= ASCENT_FLOORS) _bcPlayEnding({ test: true }); else { _arFight.advanced = true; _arFight.livesLeft = 2; _arRenderBossWin(); }
         return 'ok';
       } catch (e) { return String(e); }
     };
@@ -26771,7 +26671,7 @@
         _bcPlayEnding({ test: true });
         return;
       }
-      _bcPlayKill(_arMatchup.floor);
+      _arRenderBossWin();
       return;
     }
     _arView = 'result';
@@ -34971,8 +34871,8 @@
     let k = 0;
     return (d.party || [{ you: true }]).map(function (p) { return p.you ? (v ? '#f5b842' : '#ef4444') : al[(k++) % 2]; });
   }
-  function _hrPortHtml(d) {
-    return '<div class="hr-port"><img class="hr-art" src="' + esc(d.art) + '" alt="" onerror="this.style.visibility=\'hidden\'">' +
+  function _hrPortHtml(d, all) {   // all: a tally's first three bosses, side by side
+    return '<div class="hr-port">' + (all ? '<div class="hr-art hr-trip">' + all.map(function (x) { return '<i style="background-image:url(' + esc(x.art) + ')"></i>'; }).join('') + '</div>' : '<img class="hr-art" src="' + esc(d.art) + '" alt="" onerror="this.style.visibility=\'hidden\'">') +
       (d.kind === 'victory' ? '<svg class="hr-cracks" viewBox="0 0 100 100" aria-hidden="true">' + _HR_CRACKS.map(function (p) { return '<path d="' + p + '" pathLength="1"></path>'; }).join('') + '</svg>' : '<div class="hr-veilr"></div>') +
       '<div class="hr-flash"></div></div>';
   }
@@ -35043,10 +34943,8 @@
     if (d.solo) {
       const hasN = d.did != null && d.ask > 0;
       body = '<div class="hr-stamp">Beaten</div>' + (d.kill === 1 ? '<div class="hr-kill">First kill</div>' : '<div class="hr-sub hr-rv">' + esc(_hrOrd(d.kill)) + ' kill</div>') +
-        '<div class="hr-rl hr-rv">Kill condition · <b>met</b></div><div class="hr-row hr-rv" style="--c:#f5b842"><i class="hr-dot"></i><span class="hr-nm hr-cond">' + esc(d.cond) + '</span>' + (hasN ? '<span class="hr-v">' + _hrCnt(d.did, d.fmt) + _hrUnit(d.fmt) + '</span>' : '') + '</div>' +
-        '<div class="hr-goal hr-rv"><div class="hr-track"><div class="hr-fill"><i class="hr-sg" style="--w:100%;--c:#f5b842"></i></div></div><div class="hr-gl">' +
-          (hasN ? '<span>' + _hrCnt(d.did, d.fmt) + ' / ' + esc(_hrAsk(d.fmt, d.ask)) + '</span><span class="hr-ok"><b class="hr-cnt" data-to="' + Math.round(d.did / d.ask * 100) + '">0</b>%</span>' : '<span>Condition met</span><span class="hr-ok">100%</span>') +
-        '</div></div>' + _hrRewardHtml(d);
+        '<div class="hr-row hr-rv" style="--c:#f5b842"><i class="hr-dot"></i><span class="hr-nm hr-cond">' + esc(d.cond) + '</span>' + (hasN ? '<span class="hr-v">' + _hrCnt(d.did, d.fmt) + _hrUnit(d.fmt) + '</span>' : '') + '</div>' +
+        _hrRewardHtml(d);
     } else {
       const total = d.party.reduce(function (a, p) { return a + (d.half ? Math.min(p.s, d.half) : p.s); }, 0);   // W1340 — capped halves
       body = '<div class="hr-stamp">Beaten together</div>' + (d.time ? '<div class="hr-sub hr-rv">Done in <b>' + esc(d.time) + '</b></div>' : '') +
@@ -35056,8 +34954,8 @@
         '<div class="hr-chips">' + (d.fed ? '<span class="hr-chip hr-g hr-rv">The hunger is fed · 2× souls</span>' : '') + (d.pact ? '<span class="hr-chip hr-vio hr-rv">Pact with ' + esc(_dn(d.pact.n)) + ' · ' + d.pact.d + ' days</span>' : '') + '</div>' +
         _hrFriendHtml(d.match ? [d.match] : []);   // W1165
     }
-    return '<div class="hr-eyebrow hr-rv">' + (d.rank === 'H' ? 'Holiday Gate' : (d.solo ? 'Solo' : 'Co-op') + ' hunt · Rank ' + esc(d.rank)) + '</div>' +   // H = the Holiday Gate
-      '<div class="hr-hero">' + _hrPortHtml(d) + _hrBurstHtml() + _hrMarksHtml(d, cols) + '</div><h1 class="hr-boss hr-rv">' + esc(d.boss) + '</h1>' + body + '<div class="hr-hint">Tap to continue</div>';
+    return '<div class="hr-hero">' + _hrPortHtml(d) + _hrBurstHtml() + _hrMarksHtml(d, cols) + '</div><div class="hr-eyebrow hr-rv">' + (d.rank === 'H' ? 'Holiday Gate' : (d.solo ? 'Solo' : 'Co-op') + ' hunt · Rank ' + esc(d.rank)) + '</div>' +   // H = the Holiday Gate
+      '<h1 class="hr-boss hr-rv">' + esc(d.boss) + '</h1>' + body + '<div class="hr-hint">Tap to continue</div>';
   }
   // W1190 — "Day 2 came up short on sleep. The run ended early."
   const _HR_MISS = { steps: 'steps', workout: 'the workout', stairs: 'stairs', sleep: 'sleep' };
@@ -35107,7 +35005,7 @@
     try { if (_hrLive) _hrLive.stop(); } catch (_) {}
     let RM = false; try { RM = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (_) {}
     host.className = 'hr-screen';
-    host.innerHTML = '<div class="hr-frame hr-' + d.kind + (RM ? ' hr-rm' : '') + '">' + (d.kind === 'victory' ? _hrVictoryHtml(d) : _hrDefeatHtml(d)) + '</div>';
+    host.innerHTML = '<div class="hr-frame hr-' + d.kind + (RM ? ' hr-rm' : '') + '">' + (d.kind === 'victory' ? '<div class="hr-card"><div class="hr-scr' + (d.solo ? ' hr-solo1' : '') + '">' + _hrVictoryHtml(d) + '</div></div>' : _hrDefeatHtml(d)) + '</div>';
     const el = host.querySelector('.hr-frame');
     if (el.querySelector('.hr-friend')) el.classList.add('hr-hasfr');   // W1165 — short screens make room for the button
     const q = function (s) { return el.querySelector(s); }, qa = function (s) { return [].slice.call(el.querySelectorAll(s)); };
@@ -35261,8 +35159,7 @@
     const relicSub = [sealed ? (sealed === 1 ? '1 sealed · revealed next' : sealed + ' sealed · revealed next') : '',
       sold.length ? (sold.length === relics ? (sold.length === 1 ? 'Sold' : 'All sold') : sold.length + ' sold') + ' for ' + soldSum.toLocaleString('en-US') + ' souls' : ''   // W1512
     ].filter(Boolean).join(' · ');
-    return '<div class="hr-eyebrow hr-rv">' + (solo ? 'Solo hunts' : 'Co-op hunts') + ' · ' + n + ' down</div>' +
-      '<div class="hr-hero">' + _hrPortHtml(lead) + _hrBurstHtml() + '</div>' +
+    return '<div class="hr-hero">' + _hrPortHtml(lead, rows.slice(0, 3)) + _hrBurstHtml() + '</div><div class="hr-eyebrow hr-rv">' + (solo ? 'Solo hunts' : 'Co-op hunts') + '</div>' +
       '<h1 class="hr-boss hr-rv">' + esc(_hrNumWord(n)) + ' bosses down</h1>' +
       '<div class="hr-stamp">' + (solo ? 'Beaten' : 'Beaten together') + '</div>' +
       '<div class="hr-tl">' + rows.map(_hrTallyRowHtml).join('') + '</div>' +
@@ -35277,7 +35174,7 @@
     try { if (_hrLive) _hrLive.stop(); } catch (_) {}
     let RM = false; try { RM = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (_) {}
     host.className = 'hr-screen';
-    host.innerHTML = '<div class="hr-frame hr-victory hr-tally' + (RM ? ' hr-rm' : '') + '">' + _hrTallyHtml(rows) + '</div>';
+    host.innerHTML = '<div class="hr-frame hr-victory hr-tally' + (RM ? ' hr-rm' : '') + '"><div class="hr-card"><div class="hr-scr">' + _hrTallyHtml(rows) + '</div></div></div>';
     const el = host.querySelector('.hr-frame');
     if (el.querySelector('.hr-friend')) el.classList.add('hr-hasfr');   // W1165
     const q = function (s) { return el.querySelector(s); }, qa = function (s) { return [].slice.call(el.querySelectorAll(s)); };
@@ -36489,12 +36386,12 @@
     // Populate fields.
     const slotIcon = SLOT_ICONS[card.slot] || '✦';
     overlay.className = 'reveal-overlay reveal-overlay--' + card.rarity;
-    document.getElementById('reveal-slot-icon').textContent  = slotIcon;
+    document.getElementById('reveal-slot-icon').textContent  = card.art_path ? '' : slotIcon;
     setModalCardArt('reveal-card-art-img', card.art_path);
     document.getElementById('reveal-card-name').textContent  = card.name;
     document.getElementById('reveal-card-source').textContent = card.earned ? _relicEarnedHow(card) : 'From: ' + (_relicDroppedBy(card) || '—');   // W1109 · W1358
-    document.getElementById('reveal-card-rarity').innerHTML = _relicTierChipHtml(card, { cls: 'relic-tier--lg', long: true }) +   // W991
-      '<span class="carddetail-rarity-sep" aria-hidden="true">·</span><span class="reveal-card-rarity-txt">' + esc(RARITY_LABELS[card.rarity] || card.rarity) + '</span>';
+    document.getElementById('reveal-card-rarity').innerHTML = _relicTierChipHtml(card, { long: false }) +   // W991
+      '<span>New item</span><span class="carddetail-rarity-sep" aria-hidden="true">·</span><span class="reveal-card-rarity-txt">' + esc(RARITY_LABELS[card.rarity] || card.rarity) + '</span>';
     document.getElementById('reveal-card-flavor').textContent = card.flavor || '';
     const revealStats = document.getElementById('reveal-card-stats');
     if (revealStats) revealStats.innerHTML = cardStatBadgesHtml(card);
@@ -36505,7 +36402,9 @@
     else try {
       const cmp = relicCompare(card);
       const host = document.getElementById('reveal-compare');
-      if (host) host.innerHTML = relicCompareHtml(cmp, 'strip');
+      // W1706 — one set of numbers: the item's own when nothing is worn there, the comparison when something is
+      if (host) host.innerHTML = cmp.state === 'empty' ? '' : relicCompareHtml(cmp, 'strip');
+      if (revealStats && host && host.innerHTML) revealStats.innerHTML = '';
       const actions = document.getElementById('reveal-actions');
       const eq = document.getElementById('reveal-equip'); const keep = document.getElementById('reveal-keep');
       if (actions && eq && keep) {
@@ -36513,15 +36412,16 @@
         else {
           actions.classList.remove('hidden');
           const better = cmp.state === 'empty' || cmp.state === 'up';
-          if (_cardLocked(card.id)) { eq.textContent = 'KEEP'; eq.setAttribute('data-act', 'keep'); keep.classList.add('hidden'); }   // W1694 — it can't be worn: it goes in the bag
+          if (_cardLocked(card.id)) { eq.textContent = 'Keep'; eq.setAttribute('data-act', 'keep'); keep.classList.add('hidden'); }   // W1694 — it can't be worn: it goes in the bag
           else if (better) {
-            eq.textContent = cmp.state === 'empty' ? 'EQUIP' : 'EQUIP · +' + cmp.delta; eq.setAttribute('data-act', 'equip');
-            keep.classList.add('hidden');
+            eq.textContent = cmp.state === 'empty' ? 'Equip' : 'Equip · +' + cmp.delta; eq.setAttribute('data-act', 'equip');
+            keep.textContent = 'Later'; keep.setAttribute('data-act', 'keep'); keep.classList.remove('hidden');   // W1706
           } else {
-            eq.textContent = 'KEEP ' + String(cmp.cur.name || '').toUpperCase(); eq.setAttribute('data-act', 'keep');
-            keep.textContent = 'EQUIP ANYWAY'; keep.setAttribute('data-act', 'equip'); keep.classList.remove('hidden');
+            eq.textContent = 'Keep ' + String(cmp.cur.name || ''); eq.setAttribute('data-act', 'keep');
+            keep.textContent = 'Equip anyway'; keep.setAttribute('data-act', 'equip'); keep.classList.remove('hidden');
           }
         }
+        overlay.classList.toggle('reveal-overlay--choose', !actions.classList.contains('hidden'));   // W1706 — two buttons say it: no "tap to continue" under them
       }
     } catch (_) {}
 
@@ -38987,6 +38887,7 @@
     }
     const _stepDelta = next - prev;
     if (_stepDelta > 0) state.lifetime_steps_total = (state.lifetime_steps_total || 0) + _stepDelta;
+    _bestDayNote(state.steps_daily, today);   // W1706
     state.steps_daily[today] = next;
     if (next !== prev) setTimeout(function () { try { _scScenePaint(); } catch (_) {} }, 0);   // W1691
     try { _sk8Mark(next); } catch (_) {}   // W1635 — 8,000 in the app before midnight saves the day
@@ -39015,6 +38916,7 @@
     }
     saveLeaderboardState(state);
     _skCheck('walk', today);   // W1503 — a streak card at 7, 14, 21 or 30 days
+    _bestDayRun();   // W1706
 
     // v3 Phase 1z.254 — Re-push to backend when HealthKit step data
     // lands. Before this fix, the only triggers for lbSubmitAllMetrics
@@ -60716,16 +60618,18 @@
     ['levelup',  'dom',  function () {
       return ['first-win-overlay', 'rankup-screen', 'comeback-screen', 'firstverify-screen',
               'perfect-day-screen', 'statlvl-popup', 'fm-pointer-overlay',
-              'divup-screen'].some(_stageVis) || _stageOn('.ack-overlay');   // W966 — W965 shipped without this
+              'divup-screen'].some(_stageVis) || _stageOn('.ack-overlay, .statup-ov--on');   // W966 — W965 shipped without this
     }],
     ['boss',     'flag', function () { return typeof _bossResultBusy !== 'undefined' && !!_bossResultBusy; }],
     ['boss',     'dom',  function () { return _stageVis('boss-result-overlay'); }],
+    ['drop',     'dom',  function () { return _stageOn('.ud-ov'); }],   // W1706 — a title or an ultimate dropped
     ['wgmvp',    'dom',  function () { return !!document.getElementById('wgmvp-screen'); }],   // W975 (replaced W964's wgkill)
     ['earn',     'flag', function () { return !!_earnPlaying; }],                 // W1098 — a skin or background earned
     ['earn',     'dom',  function () { return !!document.getElementById('earn-ce'); }],
     ['goalwon',  'dom',  function () { return !!document.getElementById('goal-won'); }],   // W1691
     ['member',   'dom',  function () { return !!document.getElementById('mb-stage'); }],   // W1701
     ['bigwin',   'dom',  function () { return !!_bwLive; }],   // W1703
+    ['medwin',   'dom',  function () { return !!_mwLive; }],   // W1706
     ['reveal',   'flag', function () { return typeof _revealActive !== 'undefined' && !!_revealActive; }],
     ['reveal',   'dom',  function () { return _stageVis('reveal-overlay'); }],
     ['pday',     'flag', function () { return typeof _pdayPending !== 'undefined' && !!_pdayPending; }],
@@ -60775,7 +60679,11 @@
     }
     return out;
   }
+  // W1706 — a screen that is still fading out holds the stage a moment longer, so the next one never lands on top of it.
+  let _stageRestUntil = 0;
+  function _stageRest(ms) { _stageRestUntil = performance.now() + ms; }
   function _stageBusy(except, pri) {
+    if (performance.now() < _stageRestUntil) return true;
     var b = _stageBusyKeys(except, pri);
     if (b.dom.length) { _stageFlagOnlySince = 0; return true; }
     if (b.flag.length) {
@@ -60789,7 +60697,10 @@
   // Ask the stage. false → nothing blocking, show now. true → queued; the
   // caller returns and `run` shows it later (it asks again then, and passes).
   function _stageDefer(key, pri, run, except) {
-    if (!_stageQueue || !_stageBusy(except, pri)) return false;
+    if (!_stageQueue) return false;
+    // W1706 — the stage is clear, but something more important is already waiting its half second: this goes behind it
+    const behind = function () { return _stageQueue.some(function (q) { return q.key !== key && q.pri < pri && !_stageBusy(q.except, q.pri); }); };
+    if (!_stageBusy(except, pri) && !behind()) return false;
     for (var i = 0; i < _stageQueue.length; i++) {
       if (_stageQueue[i].key === key) { _stageQueue[i].run = run; _stagePump(); return true; }
     }
@@ -61965,7 +61876,7 @@
     const at = function (ms, f) { live.timers.push(setTimeout(function () { if (!live.dead) { try { f(); } catch (e) { _logSwallow('bigwin:beat', e); } } }, rm ? 0 : ms)); };
     const close = live.close = function () {
       if (live.dead || !el.classList.contains('bw-done')) return;
-      live.dead = true; _bwLive = null;
+      live.dead = true; _bwLive = null; _stageRest(rm ? 60 : 380);
       live.timers.forEach(clearTimeout); document.removeEventListener('keydown', key);
       if (live.song) _megaFadeScore(live.song, 0.8);
       try { if (live.rive) live.rive.stop(200); } catch (_) {}
@@ -61981,7 +61892,7 @@
       b.disabled = true; _bwShare(_bwPic(kind, d)).then(function () { b.disabled = false; }, function () { b.disabled = false; });
     });
     if (!o.preview) {
-      _stageBigMoment = true;
+      _stageBigMoment = true; if (kind === 'week100k') _mwStepAt = Date.now();
       // this screen is the news of its own background: the Wardrobe's reveal would only say it again
       try { _earnBackgrounds(); _earnPendingWrite(_earnPendingRead().filter(function (x) { return x.t !== 'bg' || c.owns.indexOf(x.id) < 0; })); } catch (e) { _logSwallow('bigwin:earn', e); }
     }
@@ -62114,10 +62025,131 @@
   // owner-only Settings row: the four screens, one after another. Records nothing.
   function previewBigWins() {
     const wk = [14000, 11200, 17300, 9100, 16400, 20600, 15600], list = [['floor105', {}], ['srank', { souls: 5000 }], ['week100k', { total: 104200, days: wk }], ['founder', { seq: 23 }]];
-    let i = 0; const next = function () { const s = list[i++]; if (s) _bwShow(s[0], s[1], { preview: true, onClose: function () { setTimeout(next, 250); } }); };
-    if (!_bwLive) next();
+    let i = 0; const next = function () { const s = list[i++]; if (s) _bwShow(s[0], s[1], { preview: true, onClose: function () { setTimeout(next, 250); } }); else _mwPreview(); };
+    if (!_bwLive && !_mwLive) next();
   }
   try { window.__bigWin = { show: _bwShow, queue: _bwQueue, live: function () { return _bwLive; }, week: _bwWeek, pic: _bwPic, relic: _bwPicRelic, gate: _bwPicGate, paint: _bwPicture, share: _bwShare, line: _bwLine, preview: previewBigWins }; } catch (_) {}
+
+  // ════════════════════════════════════════════════════════════════
+  // W1706 — THE MEDIUM WINS (owner 2026-12-31: "should we do medium wins?" ... "Want the celebrations to be as smooth as
+  // possible"). One gold card for the best day of steps, day 45 of the 8K Challenge, a skin or a background earned, and an Ascent
+  // boss beaten for the first time. Its buttons wake a moment after it lands, so a tap meant for the screen before it does nothing.
+  // ════════════════════════════════════════════════════════════════
+  let _mwLive = null, _mwStepAt = 0;   // _mwStepAt: when a steps card last showed; the best day never comes right behind one
+  const MW_PLATE = function (img, t, s, act) {
+    const tag = act ? 'button type="button" ' + act : 'div';
+    return '<' + tag + ' class="mw-pl">' + (img ? '<i style="background-image:url(' + img + ')"></i>' : '') + '<span><b>' + t + '</b><small>' + s + '</small></span></' + (act ? 'button' : 'div') + '>';
+  };
+  /** p: { h, room (px the words and buttons need), pic (css), art, k, num, title, line, mid, main, links } */
+  function _mwCard(p) {
+    return '<div class="mw-c" style="--h:' + p.h + 'px;--r:' + p.room + 'px"><div class="mw-pic" aria-hidden="true"' + (p.pic ? ' style="' + p.pic + '"' : '') + '>' + (p.art || '') + '</div><div class="mw-tx">' +
+      (p.num ? '<p class="mw-n" data-own>' + p.num + '</p>' : '') + '<p class="mw-k">' + p.k + '</p><h2 id="mw-h">' + p.title + '</h2>' + (p.line ? '<p class="mw-s">' + p.line + '</p>' : '') + (p.mid || '') +
+      '<div class="mw-b">' + p.main + '<div class="mw-lk">' + p.links + '</div></div></div></div>';
+  }
+  /** Puts a card over the game. o: { id, cls, onClose(value) }. Returns { el, close(value) }, or null when one is up. */
+  function _mwOpen(html, o) {
+    if (_mwLive) return null;
+    const rm = _rhRM(), el = document.createElement('div');
+    el.id = o.id || 'med-win'; el.className = 'mw ' + (o.cls || '') + (rm ? ' mw-rm' : ''); el.tabIndex = -1;
+    el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-labelledby', 'mw-h');
+    el.innerHTML = html;
+    const live = _mwLive = { el: el, dead: false };
+    const key = function (e) { if (e.key === 'Escape' && el.classList.contains('mw-done')) live.close(false); };
+    live.close = function (v) {
+      if (live.dead) return;
+      live.dead = true; _mwLive = null; _stageRest(rm ? 60 : 360);
+      document.removeEventListener('keydown', key); el.id = ''; el.classList.remove('on');
+      setTimeout(function () { el.remove(); if (o.onClose) o.onClose(v); }, rm ? 0 : 260);
+    };
+    document.addEventListener('keydown', key);
+    document.body.appendChild(el);
+    requestAnimationFrame(function () { el.classList.add('on'); try { el.focus({ preventScroll: true }); } catch (_) {} });
+    setTimeout(function () { el.classList.add('mw-done'); }, rm ? 150 : 850);
+    return live;
+  }
+  // The steps cards. kind: 'best' { steps, before } | 'day45' { days, line }. o: { preview, onClose }
+  function _mwSteps(kind, d, o) {
+    o = o || {};
+    const share = '<button type="button" class="mw-go" data-mw-share>Share</button>', on = '<button type="button" data-mw-on>Continue</button>', n = function (v) { return v.toLocaleString('en-US'); };
+    const html = kind === 'best'
+      ? _mwCard({ h: 318, room: 318, art: '<div class="mw-rays"></div>', num: n(d.steps), k: 'steps today', title: 'Best Day Ever', main: share, links: on,
+        mid: '<div class="mw-bars"><span>Before</span><i style="--w:' + Math.max(8, Math.round(d.before / d.steps * 100)) + '%"></i><span data-own>' + n(d.before) + '</span><b>Today</b><i class="t" style="--w:100%"></i><b data-own>' + n(d.steps) + '</b></div>' })
+      : _mwCard({ h: 300, room: 330, art: '<div class="mw-rays"></div><img class="mw-boots" src="' + esc(CARDS[SK8_PRIZE].art_path) + '" alt="">', k: '8K Challenge', title: d.days + ' Days in a Row', main: share, links: on,
+        mid: '<div class="mw-road"><i style="--w:' + (d.days / 60 * 100).toFixed(1) + '%"></i></div><div class="mw-ends"><span>Day 1</span><b data-own style="left:' + (d.days / 60 * 100).toFixed(1) + '%">' + d.days + '</b><span data-own>60</span></div>' +
+          (d.own ? '' : '<p class="mw-s">' + (60 - d.days) + (d.days === 59 ? ' more day' : ' more days') + ' and the boots are yours.</p>') });
+    const live = _mwOpen(html, { cls: 'mw-' + kind, onClose: o.onClose });
+    if (!live) return false;
+    if (!o.preview) { _stageBigMoment = true; _mwStepAt = Date.now(); }
+    live.el.addEventListener('click', function (e) {
+      const b = e.target.closest('button'); if (!b) return;
+      if (b.hasAttribute('data-mw-on')) { live.close(); return; }
+      b.disabled = true; _bwShare(_mwPic(kind, d)).then(function () { b.disabled = false; }, function () { b.disabled = false; });
+    });
+    try { _hapticTick('SUCCESS'); _audFileCue('sfx_achievement', 0.8); } catch (_) {}
+    const num = live.el.querySelector('.mw-n');
+    if (num && !_rhRM()) {
+      const t0 = performance.now() + 200; num.textContent = '0';
+      const roll = function (t) { const k = Math.min(1, Math.max(0, (t - t0) / 900)); num.textContent = n(Math.round(d.steps * (1 - Math.pow(1 - k, 3)))); if (k < 1 && num.isConnected) requestAnimationFrame(roll); };
+      requestAnimationFrame(roll);
+    }
+    return true;
+  }
+  function _mwPic(kind, d) {
+    const steps = _bwSteps(), name = _ownName(_bwName()), walked = steps > 0 ? name + ' walked ' + steps.toLocaleString('en-US') + ' steps to get here' : '';
+    if (kind === 'best') return { bg: BW_FG + 'ob-road.webp', fx: 0.5, art: getAvatarSrc(), up: 'Best Day Ever', title: d.steps.toLocaleString('en-US') + ' Steps', line: walked };
+    if (kind === 'day45') return { glow: '#4a2f0c', art: CARDS[SK8_PRIZE].art_path, artW: 1.06, dark: true, up: '8K Challenge', title: d.days + ' Days in a Row', under: '8,000 steps a day', line: walked };
+    if (kind === 'bg') return { bg: _cardBgArt(d.id), fx: (parseFloat(WX_BG[d.id].pos) || 50) / 100, art: getAvatarSrc(), up: 'New background', title: WX_BG[d.id].n, line: walked };
+    return { glow: _wxMix(EX_COL[WX_SKIN[d.id].r] || '#f5b842', '#000000', 0.45), art: WX_SKIN[d.id].file, up: 'New look', title: WX_SKIN[d.id].n, line: walked };
+  }
+
+  // ── the best day: what stood before today is written down with the day's first steps, so today is never compared with itself.
+  // One card a day, a week of days behind it, and never right after another steps card (it waits for the next reading).
+  const BEST_CARD_KEY = 'hb_best_day_card_v1';   // { d: day, b: the best before it, n: earlier days with steps, s: 1 once shown }
+  function _bestDayRead() { try { return JSON.parse(localStorage.getItem(BEST_CARD_KEY) || '{}') || {}; } catch (_) { return {}; } }
+  function _bestDayNote(daily, today) {   // before today's number is stored
+    try {
+      if (_bestDayRead().d === today) return;
+      const kept = parseInt(localStorage.getItem(BEST_DAY_KEY) || '0', 10) || 0, now = Number(daily[today]) || 0;
+      let b = kept > now ? kept : 0, n = 0;
+      Object.keys(daily).forEach(function (k) { const v = Number(daily[k]) || 0; if (k < today && v > 0) { n++; b = Math.max(b, v); } });
+      localStorage.setItem(BEST_CARD_KEY, JSON.stringify({ d: today, b: b, n: n }));
+    } catch (e) { _logSwallow('bestday:note', e); }
+  }
+  function _bestDayDue() {
+    const o = _bestDayRead(), today = getDeviceLocalDate(), steps = Number((loadLeaderboardState().steps_daily || {})[today]) || 0;
+    return o.d === today && !o.s && o.n >= 7 && o.b > 0 && steps > o.b && !_newHunterQuiet() ? { o: o, steps: steps, before: o.b } : null;
+  }
+  // A second and a half behind the reading: what else those steps won (a boss, an item, a streak) comes first.
+  let _bestDayTm = 0;
+  function _bestDayRun() { clearTimeout(_bestDayTm); _bestDayTm = setTimeout(_bestDayShow, 1500); }
+  function _bestDayShow() {
+    try {
+      if (!_bestDayDue() || document.hidden || Date.now() - _mwStepAt < 10 * 60 * 1000) return;
+      if (_stageDefer('bestday', 37, _bestDayShow)) return;
+      const q = _bestDayDue();
+      if (_mwSteps('best', { steps: q.steps, before: q.before })) localStorage.setItem(BEST_CARD_KEY, JSON.stringify(Object.assign(q.o, { s: 1 })));
+    } catch (e) { _logSwallow('bestday', e); }
+  }
+  // ── day 45 of the 8K Challenge, on the server's word; one card a streak (the day it began is kept)
+  const SK8_45_KEY = 'hb_sk8_day45_v1';
+  function _sk8Day45(me) {
+    try {
+      const today = getDeviceLocalDate();
+      if (!me || !(me.current >= 45 && me.current < 60) || me.end !== today) return;
+      let from = today; for (let i = 1; i < me.current; i++) from = lbPrevDate(from);
+      const run = function () {
+        if (localStorage.getItem(SK8_45_KEY) === from || _stageDefer('day45', 33, run)) return;
+        const e = (getInventory().cards || {})[SK8_PRIZE];
+        if (_mwSteps('day45', { days: me.current, own: !!(e && e.count > 0) })) localStorage.setItem(SK8_45_KEY, from);
+      };
+      run();
+    } catch (e) { _logSwallow('day45', e); }
+  }
+  // owner-only Settings row, after the big wins: the two steps cards. Records nothing.
+  function _mwPreview(done) {
+    _mwSteps('best', { steps: 17312, before: 15940 }, { preview: true, onClose: function () { setTimeout(function () { _mwSteps('day45', { days: 45 }, { preview: true, onClose: done }); }, 250); } });
+  }
+  try { window.__medWin = { steps: _mwSteps, pic: _mwPic, live: function () { return _mwLive; }, day45: _sk8Day45, best: _bestDayRun, preview: _mwPreview }; } catch (_) {}
 
   // ═══ W1503 — STREAK CARDS (owner 2026-12-09) ═════════════════════════════════════════════════════════════════════
   // "the goal is to pop up these to users that they are consistently hitting these numbers/streaks so they can see the
@@ -62294,6 +62326,7 @@
     let base;
     try { base = await _skRender(m); } catch (e) { _skOn = false; try { _logSwallow('streakcard:render', e); } catch (_) {} if (pv) { if (pv.onClose) pv.onClose(); } else _skNext(); return; }
     // shown: it counts as seen now, so a crash or a closed app never repeats it
+    if (!pv && m.kind === 'walk') _mwStepAt = Date.now();   // W1706
     if (!pv) { const o = _skLoad(); o.seen.push(m.kind + ':' + m.t + ':' + m.days + ':' + m.end); o.last[m.kind] = { d: m.end, t: m.t }; _skSave(o); }
     const calm = (() => { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (_) { return false; } })();
     const d = document.createElement('div'); d.id = 'sk-pop'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true');
@@ -72409,7 +72442,7 @@
     if (r && r.ok) {
       _sk8Sent = sig;
       const kept = _sk8Kept() || {}; try { localStorage.setItem(SK8_CACHE_KEY, JSON.stringify({ u: m.u, rows: kept.rows, me: r.me })); } catch (_) {}
-      _sk8Reward(r.me); _sk8Remind();
+      _sk8Reward(r.me); _sk8Remind(); _sk8Day45(r.me);
     }
     return r;
   }
@@ -75190,305 +75223,55 @@
   }
   try { window.__wx = { state: function () { return _wx ? _wx.state() : null; }, api: function () { return _wx; }, stats: _wxStats }; } catch (_) {}   // QA
 
-  // ── EARNING A LOOK — the celebration (earn.js). One overlay, a 390 × 844 box scaled to the screen.
-  const EX_HEX = '100,4 194,58 194,162 100,216 6,162 6,58', EX_HEXI = '100,24 177,68 177,152 100,196 23,152 23,68',
-    EX_HP = [[50, 1.8], [97, 26.4], [97, 73.6], [50, 98.2], [3, 73.6], [3, 26.4]];
-  const EX_SEAL = '<svg class="ex-sl-sv" viewBox="0 0 200 220"><polygon class="ex-hx-o" points="' + EX_HEX + '"/><polygon class="ex-hx-i" points="' + EX_HEXI + '"/><circle class="ex-hx-r" cx="100" cy="110" r="56"/><circle class="ex-hx-r2" cx="100" cy="110" r="42"/>' +
-    '<path class="ex-hx-s" d="M100 78L107 103 132 110 107 117 100 142 93 117 68 110 93 103Z"/><path class="ex-ck" pathLength="1" d="M100 110L117 93 124 62 150 44"/><path class="ex-ck" pathLength="1" d="M100 110L82 124 60 131 38 158"/>' +
-    '<path class="ex-ck" pathLength="1" d="M100 110L104 140 95 170 108 206M100 110L131 119 178 127"/></svg>';
-  const EX_BAR = '<svg class="ex-br-sv" viewBox="0 0 320 80"><polygon class="ex-hx-o" points="22,4 298,4 316,40 298,76 22,76 4,40"/><polygon class="ex-hx-i" points="34,14 286,14 300,40 286,66 34,66 20,40"/>' +
-    '<path class="ex-hx-r" d="M44 40H134M186 40H276"/><path class="ex-hx-s" d="M160 24L167 40 160 56 153 40Z"/><path class="ex-ck" pathLength="1" d="M160 4L152 22 166 40 154 58 162 76"/></svg>';
-  const EX_RUNES = '<svg class="ex-runes" viewBox="0 0 240 240" fill="none" stroke="currentColor"><circle cx="120" cy="120" r="118" stroke-opacity=".34" stroke-dasharray="1 6"/><circle cx="120" cy="120" r="111" stroke-opacity=".15" stroke-width="7" stroke-dasharray="1.5 8 5 8"/></svg>';
-  const EX_MOTES = Array.from({ length: 14 }, function (_, i) { return '<i style="left:' + (14 + (i * 37) % 72) + '%;--du:' + (3.8 + ((i * 13) % 30) / 10).toFixed(1) + 's;--de:-' + (((i * 7) % 60) / 10) + 's;--dx:' + ((i * 29) % 44 - 22) + 'px"></i>'; }).join('');
-  const EX_COL = { E: '#60a5fa', L: '#a78bfa', M: '#f5b842', B: '#f0cf86', U: '#c084fc' };   // W1288 — U = one of one
+  // ── EARNING A LOOK (W1706: one gold card, the hunter already wearing it; it was three taps on a seal over a black screen).
+  // Several owed: small pictures under the hunter, tap one to see it. Wearing respects the membership lock (_lookLocked).
+  const EX_COL = { E: '#60a5fa', L: '#a78bfa', M: '#f5b842', B: '#f0cf86', U: '#c084fc', H: '#e5484d' };   // W1288 — U = one of one
   function _exUrl(u) { return "url('" + esc(u) + "')"; }
-  function _exSkinUrl(key) { return _exUrl(_wxArtUrl(WX_SKIN[key].file)); }
   function _exBgStyle(id) { return 'background-image:' + _exUrl(_cardBgArt(id)) + ';background-position:' + ((WX_BG[id] && WX_BG[id].pos) || '50% 50%'); }
 
-  // Play one round of rewards: items = [{ t:'sk'|'bg', id }]. Resolves when the hunter is done.
-  // opts.preview (W1099, the owner's Settings row): EQUIP changes only the screen, nothing is saved.
+  // Play one round of rewards: items = [{ t:'sk'|'bg', id }]. Resolves true to go on to what is left, false for LATER.
+  // opts.preview (W1099, the owner's Settings row): nothing is saved.
   function _earnPlay(items, opts) {
     const preview = !!(opts && opts.preview);
     return new Promise(function (resolve) {
-      const old = document.getElementById('earn-ce'); if (old) old.remove();
-      const root = document.createElement('div'); root.id = 'earn-ce'; root.className = 'ex-ce' + (WX_RM ? ' ex-rm' : '');
-      root.innerHTML = '<div class="ex-bgx"></div><div class="ex-vig"></div><div class="ex-flash"></div><div class="ex-box"><div class="ex-stage"></div><div class="ex-tapl">TAP TO CONTINUE</div></div>';
-      document.body.appendChild(root);
-      const box = root.querySelector('.ex-box');
-      const fit = function () { const k = Math.min(window.innerWidth / 390, window.innerHeight / 844); box.style.transform = 'translate(-50%,-50%) scale(' + k.toFixed(4) + ')'; };
-      fit(); window.addEventListener('resize', fit);
-      if (!preview) { try { _stageBigMoment = true; } catch (_) {} }
-      const me = _wxMe(), rm = WX_RM;
-      _wxTint(root, 'rk', WX_RK[me.rank] || WX_RK.E);
-      const H = { look: getEquippedSkin() || '', bg: _cardBgEquipped() || null };
-      const $ = function (r, s) { return r.querySelector(s); }, $$ = function (r, s) { return Array.prototype.slice.call(r.querySelectorAll(s)); };
-      const stage = $(box, '.ex-stage'), tapl = $(box, '.ex-tapl'), el = box;
-      let T = [], P = [], busy = false, onTap = null, ended = false;
-      const sc = function () { return (el.getBoundingClientRect().width / el.offsetWidth) || 1; };
-      const theme = function (c) { _wxTint(root, 'rc', c); };
-      const tap = function (on) { tapl.classList.toggle('on', on); };
-      const haptic = function (k) { try { if (k) _hapticTick(k); } catch (_) {} };
-      const sound = function (n) { try { if (n === 'tap') _audCue('ui_tap'); else if (n) playSfx(n); } catch (_) {} };
-      const rowIn = function (lookFile) {
-        return '<div class="ex-r-scrim"></div><div class="ex-r-in"><span class="ex-r-crest"><span class="ex-r-p" style="background-image:' + _exUrl(_wxArtUrl(lookFile || _classDefaultAvatar())) + '"></span></span>' +
-          '<div class="ex-r-id"><b>' + esc(me.name) + '</b><span><i></i>RANK ' + esc(me.rank) + '</span></div><div class="ex-r-sc"><b>' + _wxFmt(me.steps) + '</b><small>STEPS</small></div></div>';
+      const best = items.find(function (x) { return x.t === 'sk' && /[MU]/.test(WX_SKIN[x.id].r); }) || items.find(function (x) { return x.t === 'sk'; });
+      const sel = { sk: best || null, bg: items.find(function (x) { return x.t === 'bg'; }) || null };
+      let cur = sel.sk || sel.bg, live = null, worn = false;
+      const locked = function (x) { return !preview && _lookLocked(x.t === 'sk' ? 'skin' : 'bg', x.t === 'sk' ? WX_SKIN[x.id].file : x.id); };
+      const canWear = function () { return [sel.sk, sel.bg].filter(function (x) { return x && !locked(x); }); };
+      const html = function () {
+        const s = cur.t === 'sk' ? WX_SKIN[cur.id] : WX_BG[cur.id], w = canWear(), many = items.length > 1;
+        const col = EX_COL[sel.sk ? WX_SKIN[sel.sk.id].r : 'B'] || EX_COL.M;
+        const k = cur.t === 'bg' ? '<span>New background</span>' : '<span>' + (s.hol ? 'Holiday drop' : s.only ? 'Made for you' : 'New look') + '</span> · <span>' + WX_RAR[s.r].n + '</span>';
+        return _mwCard({ h: many ? 372 : 452, room: many ? 360 : 286, k: k, title: esc(s.n), line: '<span>' + esc(s.line) + '</span>' + (locked(cur) ? '<br><span>Members can wear it.</span>' : ''),
+          pic: sel.bg ? _exBgStyle(sel.bg.id) : 'background:radial-gradient(circle at 50% 42%,' + _wxMix(col, '#000000', 0.5) + ',' + _wxMix(col, '#0a0a12', 0.18) + ' 62%,#0d141b)',
+          art: '<div class="mw-rays"></div><img class="mw-me" src="' + esc(sel.sk ? WX_SKIN[sel.sk.id].file : getAvatarSrc()) + '" alt="">',
+          mid: many ? '<div class="mw-tl">' + items.map(function (x, i) {
+            const on = x === sel.sk || x === sel.bg, sk = x.t === 'sk';
+            return '<button type="button" data-ex-i="' + i + '" aria-pressed="' + on + '" aria-label="' + esc((sk ? WX_SKIN : WX_BG)[x.id].n) + '" class="' + (sk ? 'sk' : 'bg') + (on ? ' on' : '') + '" style="' + (sk ? 'background-image:' + _exUrl(_wxArtUrl(WX_SKIN[x.id].file)) : _exBgStyle(x.id)) + '"></button>';
+          }).join('') + '</div>' : '',
+          main: w.length ? '<button type="button" class="mw-go ex-b-eq">' + (w.length > 1 ? 'Wear both' : w[0].t === 'sk' ? 'Wear it' : 'Use background') + '</button>' : '<button type="button" class="mw-go" data-ex-share>Share</button>',
+          links: w.length ? '<button type="button" data-ex-share>Share</button><button type="button" class="ex-b-lt">Later</button>' : '<button type="button" data-ex-on>Continue</button>' });
       };
-      const rowBgStyle = function (id) { return id ? _exBgStyle(id) : 'background:linear-gradient(180deg,#1d1b40,#131230)'; };
-      function seq(steps) {
-        T.forEach(clearTimeout); P = steps.map(function (s) { return { t: s[0], f: s[1], d: 0 }; });
-        busy = true; T = P.map(function (p) { return setTimeout(function () { if (!p.d) { p.d = 1; p.f(false); } }, p.t); });
-        T.push(setTimeout(function () { busy = false; }, Math.max.apply(null, steps.map(function (s) { return s[0]; })) + 40));
-      }
-      function skip() {
-        T.forEach(clearTimeout); root.classList.add('ex-skip'); P.forEach(function (p) { if (!p.d) { p.d = 1; p.f(true); } }); void root.offsetWidth;
-        requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.remove('ex-skip'); }); }); busy = false;
-      }
-      root.addEventListener('click', function (e) { if (e.target.closest('button')) return; if (busy) { skip(); return; } if (onTap) onTap(e); });
-      const A = function (n, k, op) { return !rm && n && n.animate(k, op); };
-      function sparks(x, y, c, n, d) {
-        if (rm) return; n = n || 18; d = d || 110;
-        for (let i = 0; i < n; i++) {
-          const a = i / n * Math.PI * 2 + (i % 3) * 0.15, r = d * (0.6 + ((i * 37) % 40) / 100), p = document.createElement('i');
-          p.className = 'ex-spark'; p.style.cssText = 'left:' + x + 'px;top:' + y + 'px;background:' + c + ';box-shadow:0 0 8px ' + c; el.appendChild(p);
-          p.animate([{ transform: 'translate(-50%,-50%)', opacity: 1 }, { transform: 'translate(calc(-50% + ' + (Math.cos(a) * r).toFixed(1) + 'px),calc(-50% + ' + (Math.sin(a) * r).toFixed(1) + 'px)) scale(.3)', opacity: 0 }],
-            { duration: 650 + (i * 41) % 350, easing: 'cubic-bezier(.15,.7,.3,1)' }).onfinish = function () { p.remove(); };
+      live = _mwOpen(html(), { id: 'earn-ce', cls: 'mw-look', onClose: function (v) { try { _renderWardrobe(); } catch (_) {} resolve(!!v); } });
+      if (!live) { resolve(false); return; }
+      if (!preview) _stageBigMoment = true;
+      try { _hapticTick(best && /[MU]/.test(WX_SKIN[best.id].r) ? 'HEAVY' : 'MEDIUM'); playSfx(best && /[MU]/.test(WX_SKIN[best.id].r) ? 'ultra_drop' : 'rare_drop'); } catch (_) {}
+      live.el.addEventListener('click', function (e) {
+        const b = e.target.closest('button'); if (!b || worn) return;
+        if (b.hasAttribute('data-ex-i')) {
+          cur = items[+b.dataset.exI]; sel[cur.t] = cur; live.el.classList.add('mw-still'); live.el.innerHTML = html();
+          try { _hapticTick('LIGHT'); live.el.querySelector('[data-ex-i="' + b.dataset.exI + '"]').focus({ preventScroll: true }); } catch (_) {}
+          return;
         }
-      }
-      function wave(x, y, s) {
-        if (rm) return; const w = document.createElement('i'); w.className = 'ex-wave'; w.style.cssText = 'left:' + (x - 40) + 'px;top:' + (y - 40) + 'px;width:80px;height:80px'; el.appendChild(w);
-        w.animate([{ transform: 'scale(.4)', opacity: 1 }, { transform: 'scale(' + s + ')', opacity: 0 }], { duration: 800, easing: 'cubic-bezier(.15,.7,.3,1)' }).onfinish = function () { w.remove(); };
-      }
-      function flash(k) { A($(root, '.ex-flash'), [{ opacity: k || 0.9 }, { opacity: 0 }], { duration: 520, easing: 'ease-out' }); }
-      function shake() { A(stage, [{ transform: 'translate(0,0)' }, { transform: 'translate(-6px,3px)' }, { transform: 'translate(5px,-4px)' }, { transform: 'translate(-4px,2px)' }, { transform: 'translate(3px,-1px)' }, { transform: 'translate(0,0)' }], { duration: 360 }); }
-      function shatter(host, x, y, w, h) {
-        if (rm) return;
-        for (let i = 0; i < 6; i++) {
-          const a = EX_HP[i], b = EX_HP[(i + 1) % 6], s = document.createElement('div'); s.className = 'ex-shard';
-          s.style.cssText = 'left:' + x + 'px;top:' + y + 'px;width:' + w + 'px;height:' + h + 'px;clip-path:polygon(50% 50%,' + a[0] + '% ' + a[1] + '%,' + b[0] + '% ' + b[1] + '%)'; host.appendChild(s);
-          const ang = ((i + 0.5) / 6) * Math.PI * 2 - Math.PI / 2, d = 150 + (i * 31) % 70;
-          s.animate([{ transform: 'none', opacity: 1 }, { transform: 'translate(' + (Math.cos(ang) * d).toFixed(1) + 'px,' + (Math.sin(ang) * d).toFixed(1) + 'px) rotate(' + ((i % 2 ? 1 : -1) * (40 + i * 12)) + 'deg) scale(.7)', opacity: 0 }],
-            { duration: 760, easing: 'cubic-bezier(.2,.7,.3,1)' }).onfinish = function () { s.remove(); };
-        }
-      }
-      function tilt(m) {
-        if (rm) return; let on = false;
-        const mv = function (e) {
-          const r = m.getBoundingClientRect(), px = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)), py = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height));
-          m.style.transform = 'perspective(800px) rotateX(' + ((0.5 - py) * 18).toFixed(1) + 'deg) rotateY(' + ((px - 0.5) * 22).toFixed(1) + 'deg) scale(1.03)';
-          m.style.setProperty('--sx', (px * 100).toFixed(0) + '%'); m.style.setProperty('--sy', (py * 100).toFixed(0) + '%');
-        };
-        m.addEventListener('pointerdown', function (e) { if (!m.closest('.ex-r0')) return; on = true; e.stopPropagation(); try { m.setPointerCapture(e.pointerId); } catch (_) {} m.classList.add('tilting'); mv(e); });
-        m.addEventListener('pointermove', function (e) { if (on) mv(e); });
-        const up = function () { if (!on) return; on = false; m.classList.remove('tilting'); m.style.transform = ''; };
-        m.addEventListener('pointerup', up); m.addEventListener('pointercancel', up);
-      }
-      // ---------- units ----------
-      function skinUnit(host, key, kick) {
-        if (kick === undefined) kick = true;
-        const s = WX_SKIN[key], M = s.r === 'M' || s.r === 'U', u = document.createElement('div'); u.className = 'ex-unit' + (M ? ' ex-mythic' : ''); _wxTint(u, 'rc', EX_COL[s.r]);   // W1288 — one of one gets the mythic reveal
-        u.innerHTML = (kick ? '<div class="ex-kick">' + (s.hol ? 'HOLIDAY DROP' : s.only ? 'MADE FOR YOU' : 'EARNED') + '</div>' : '') +
-          '<div class="ex-seal"><div class="ex-sl-glow"></div><div class="ex-sl-ghost" style="background-image:' + _exSkinUrl(key) + '"></div>' + EX_SEAL + '</div>' +
-          '<div class="ex-medal"><div class="ex-m-glow"></div>' + (M ? '<div class="ex-m-rays"></div>' : '') + EX_RUNES +
-          '<svg class="ex-m-ring" viewBox="0 0 228 228"><circle class="ex-trk" cx="114" cy="114" r="108"/><circle class="ex-arc" cx="114" cy="114" r="108" pathLength="100"/></svg>' +
-          '<i class="ex-gem n"></i><i class="ex-gem e"></i><i class="ex-gem s"></i><i class="ex-gem w"></i><div class="ex-m-art" style="background-image:' + _exSkinUrl(key) + '"></div><div class="ex-m-sheen"></div><div class="ex-motes">' + EX_MOTES + '</div></div>' +
-          '<div class="ex-tx"><div class="ex-t-r"><span class="ex-rar">' + WX_RAR[s.r].n + '</span></div><h2 class="ex-t-n">' + esc(s.n) + '</h2><div class="ex-t-l">' + esc(s.line) + '</div></div>';
-        host.appendChild(u); tilt($(u, '.ex-medal')); let n = 0;
-        return {
-          u: u, M: M, key: key, c: EX_COL[s.r],
-          crack: function () {
-            n++; const sl = $(u, '.ex-seal'); sl.className = 'ex-seal c' + n;
-            A(sl, [{ transform: 'scale(1)' }, { transform: 'scale(' + (1 - 0.03 * n) + ') rotate(' + (n % 2 ? -2 : 2) + 'deg)' }, { transform: 'scale(1)' }], { duration: 220, easing: 'ease-out' });
-            sparks(195 + (n - 2) * 22, 380 - (n % 2) * 24, EX_COL[s.r], 6 + n * 2, 60); return n;
-          },
-          reveal: function (then, fast) {
-            const k = fast ? 0.65 : 1;
-            seq([
-              [0, function (sk) { u.classList.add('ex-r0'); if (!sk) { shatter(u, 95, 272, 200, 220); flash(M ? 1 : 0.8); wave(195, 382, M ? 5 : 3.6); sparks(195, 382, EX_COL[s.r], M ? 28 : 18, M ? 170 : 120); if (M) shake(); } }],
-              [180 * k, function () { u.classList.add('ex-r1'); }],
-              [1050 * k, function (sk) { u.classList.add('ex-r2'); if (!sk) haptic('LIGHT'); }],
-              [1200 * k, function (sk) { u.classList.add('ex-r3'); if (!sk) haptic(M ? 'MEDIUM' : 'LIGHT'); }],
-              [1650 * k, function () { u.classList.add('ex-r4'); }],
-              [2050 * k, function (sk) { then(sk); }],
-            ]);
-          },
-        };
-      }
-      function bgUnit(host, id, low, lookFile, kick) {
-        if (kick === undefined) kick = true;
-        const b = WX_BG[id], u = document.createElement('div'); u.className = 'ex-unit' + (low ? ' ex-low' : ''); _wxTint(u, 'rc', EX_COL.B);
-        u.innerHTML = (kick ? '<div class="ex-kick">EARNED</div>' : '') +
-          '<div class="ex-bar"><div class="ex-sl-glow"></div><div class="ex-br-ghost" style="' + _exBgStyle(id) + '"></div>' + EX_BAR + '</div>' +
-          '<div class="ex-banner"><div class="ex-bn-art" style="' + _exBgStyle(id) + '"></div>' + rowIn(lookFile) + '<div class="ex-bn-sweep"></div><div class="ex-bn-frame"></div></div>' +
-          '<div class="ex-tx ex-tx-b"><h2 class="ex-t-n">' + esc(b.n) + '</h2><div class="ex-t-l">' + esc(b.line) + '</div></div>';
-        host.appendChild(u);
-        return {
-          u: u, id: id,
-          unfurl: function (then, fast) {
-            const k = fast ? 0.7 : 1, bar = $(u, '.ex-bar');
-            seq([
-              [0, function () { bar.classList.add('c1'); }],
-              [140, function (sk) {
-                u.classList.add('ex-r0');
-                if (!sk && !rm) {
-                  const y = bar.offsetTop;
-                  [0, 1].forEach(function (i) {
-                    const c = bar.cloneNode(true); c.classList.add('half'); c.style.cssText = 'opacity:1;transform:none;transition:none;clip-path:inset(0 ' + (i ? 0 : 50) + '% 0 ' + (i ? 50 : 0) + '%)'; u.appendChild(c);
-                    c.animate([{ transform: 'none', opacity: 1 }, { transform: 'translateX(' + (i ? 150 : -150) + 'px) rotate(' + (i ? 8 : -8) + 'deg)', opacity: 0 }], { duration: 700, easing: 'cubic-bezier(.3,.6,.3,1)' }).onfinish = function () { c.remove(); };
-                  });
-                  flash(0.55); sparks(195, y + 40, EX_COL.B, 14, 110);
-                  A($(u, '.ex-bn-sweep'), [{ transform: 'translateX(-90px)', opacity: 1 }, { transform: 'translateX(358px)', opacity: 1 }], { duration: 900, delay: 300, easing: 'cubic-bezier(.6,0,.3,1)' });
-                }
-              }],
-              [760 * k, function (sk) { u.classList.add('ex-r3'); if (!sk) haptic('LIGHT'); }],
-              [1150 * k, function () { u.classList.add('ex-r4'); }],
-              [1500 * k, function (sk) { then(sk); }],
-            ]);
-          },
-        };
-      }
-      function acts(label, violet, onEq, cls) {
-        const a = document.createElement('div'); a.className = 'ex-acts ' + (cls || '');
-        a.innerHTML = '<button type="button" class="ex-b-eq' + (violet ? ' v' : '') + '">' + label + '</button><button type="button" class="ex-b-lt">LATER</button>';
-        stage.appendChild(a);
-        $(a, '.ex-b-eq').onclick = function () { a.classList.remove('on'); onEq(); };
-        $(a, '.ex-b-lt').onclick = function () { a.classList.remove('on'); finish(false); };
-        requestAnimationFrame(function () { requestAnimationFrame(function () { a.classList.add('on'); }); });
-        return a;
-      }
-      function finish(keepRow) {
-        if (ended) return; ended = true; tap(false); onTap = null; stage.classList.add(keepRow ? 'ex-fin' : 'ex-gone');
-        setTimeout(function () {
-          root.style.transition = 'opacity .45s'; root.style.opacity = '0';
-          setTimeout(function () { window.removeEventListener('resize', fit); try { root.remove(); } catch (_) {} try { _renderWardrobe(); } catch (_) {} resolve(!!keepRow); }, 460);
-        }, keepRow ? 700 : 350);
-      }
-      const waitTap = function (f) { tap(true); onTap = function () { tap(false); f(); }; };
-      const equipLook = function (key) { if (!preview) { try { _equipSkin(WX_SKIN[key].file, true); } catch (_) {} } H.look = WX_SKIN[key].file; };
-      const equipBg = function (id) { if (!preview) { try { _cardBgEquip(id); } catch (_) {} } H.bg = id; };
-      function wearOnRow(U) {
-        haptic('MEDIUM'); sound('stat_chime');
-        const prevLook = H.look; equipLook(U.key);
-        const r = document.createElement('div'); r.className = 'ex-row'; r.innerHTML = '<div class="ex-r-art" style="' + rowBgStyle(H.bg) + '"></div>' + rowIn(prevLook); stage.appendChild(r);
-        seq([
-          [0, function () { r.classList.add('on'); }],
-          [700, function (sk) {
-            const m = $(U.u, '.ex-m-art'), c = $(r, '.ex-r-crest'), p = $(r, '.ex-r-p');
-            if (sk || rm) { p.style.backgroundImage = _exSkinUrl(U.key); $(U.u, '.ex-medal').style.opacity = 0; return; }
-            const e = el.getBoundingClientRect(), s = sc(), a = m.getBoundingClientRect(), b = c.getBoundingClientRect(), f = document.createElement('div');
-            f.style.cssText = 'position:absolute;z-index:7;border-radius:50%;background:' + _exSkinUrl(U.key) + ' center/cover;left:' + ((a.left - e.left) / s) + 'px;top:' + ((a.top - e.top) / s) + 'px;width:' + (a.width / s) + 'px;height:' + (a.width / s) + 'px;box-shadow:0 0 0 3px ' + U.c + ',0 0 30px ' + U.c + ';transform-origin:0 0';
-            el.appendChild(f); $(U.u, '.ex-medal').style.opacity = 0;
-            const dx = (b.left - a.left) / s, dy = (b.top - a.top) / s, kk = b.width / a.width;
-            f.animate([{ transform: 'none' }, { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + kk + ')' }], { duration: 620, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' }).onfinish = function () {
-              p.style.backgroundImage = _exSkinUrl(U.key); f.remove(); A(c, [{ transform: 'scale(1.25)' }, { transform: 'scale(1)' }], { duration: 420, easing: 'cubic-bezier(.3,1.6,.5,1)' }); sparks(58, 646, U.c, 12, 50);
-            };
-          }],
-          [1400, function () { r.classList.add('lit'); waitTap(function () { finish(true); }); }],
-        ]);
-      }
-      // ---------- flows ----------
-      function skinFlow(key, then) {
-        const U = skinUnit(stage, key); theme(U.c);
-        seq([[0, function () { U.u.classList.add('ex-s-in'); }], [700, function () { tap(true); }]]);
-        onTap = function () {
-          const n = U.crack();
-          haptic(n < 3 ? (n === 2 && U.M ? 'MEDIUM' : 'LIGHT') : 'HEAVY'); sound(n < 3 ? 'tap' : (U.M ? 'ultra_drop' : 'rare_drop'));
-          if (n === 3) { tap(false); onTap = null; U.reveal(function (sk) { then(U, sk); }); }
-        };
-        return U;
-      }
-      function bgFlow(id, then, low, lookFile) {
-        const U = bgUnit(stage, id, low, lookFile); theme(EX_COL.B);
-        seq([[0, function () { U.u.classList.add('ex-s-in'); }], [650, function () { tap(true); }]]);
-        onTap = function () { tap(false); onTap = null; haptic('MEDIUM'); sound('rare_drop'); U.unfurl(function (sk) { then(U, sk); }); };
-        return U;
-      }
-      const sks = items.filter(function (x) { return x.t === 'sk'; }), bgs = items.filter(function (x) { return x.t === 'bg'; });
-      if (items.length === 1 && sks.length === 1) {
-        skinFlow(sks[0].id, function (U) { acts('EQUIP', !U.M, function () { wearOnRow(U); }); });
-      } else if (items.length === 1) {
-        bgFlow(bgs[0].id, function (U) {
-          acts('SET AS CARD', false, function () {
-            haptic('MEDIUM'); sound('stat_chime'); equipBg(U.id);
-            seq([[0, function () { $(U.u, '.ex-banner').classList.add('asrow'); }], [700, function () { $(U.u, '.ex-banner').classList.add('lit'); waitTap(function () { finish(true); }); }]]);
-          });
-        }, false, H.look);
-      } else if (items.length === 2 && sks.length === 1) {
-        skinFlow(sks[0].id, function (S) {
-          const go = function () {
-            S.u.classList.add('up'); theme(EX_COL.B);
-            bgFlow(bgs[0].id, function (B) {
-              seq([
-                [0, function () { const bn = $(B.u, '.ex-banner'); $(bn, '.ex-r-p').style.backgroundImage = _exSkinUrl(S.key); bn.classList.add('asrow'); }],
-                [700, function () { acts('EQUIP BOTH', false, function () { haptic('MEDIUM'); sound('stat_chime'); equipLook(S.key); equipBg(B.id); $(B.u, '.ex-banner').classList.add('lit'); waitTap(function () { finish(true); }); }); }],
-              ]);
-            }, true, WX_SKIN[S.key].file);
-            const last = stage.lastElementChild, kk = last && $(last, '.ex-kick'); if (kk) kk.remove();
-          };
-          waitTap(go);
-        });
-      } else {
-        backlog();
-      }
-      // ---------- backlog: every owed reward sealed on one screen; open each, then choose ----------
-      function backlog() {
-        theme(EX_COL.M);
-        stage.innerHTML = '<div class="ex-bl-h"><div class="ex-bl-n">' + items.length + '</div><div class="ex-bl-k">EARNED</div></div><div class="ex-bl-sk"></div><div class="ex-bl-bg"></div><div class="ex-focus"></div>';
-        const fx = $(stage, '.ex-focus'); let open = 0, selS = null, selB = null;
-        items.forEach(function (t, i) {
-          const b = document.createElement('button'); b.type = 'button'; b.dataset.i = i;
-          if (t.t === 'sk') {
-            const s = WX_SKIN[t.id]; b.className = 'ex-it ex-it-sk'; _wxTint(b, 'rc', EX_COL[s.r]);
-            b.innerHTML = '<span class="ex-ip"><svg viewBox="0 0 200 220"><polygon class="ex-hx-o" points="' + EX_HEX + '"/><polygon class="ex-hx-i" points="' + EX_HEXI + '"/><path class="ex-hx-s" d="M100 78L107 103 132 110 107 117 100 142 93 117 68 110 93 103Z"/></svg>' +
-              '<span class="ex-pp" style="background-image:' + _exSkinUrl(t.id) + '"></span></span><span class="ex-nm">' + esc(s.n) + '</span>';
-            $(stage, '.ex-bl-sk').appendChild(b);
-          } else {
-            b.className = 'ex-it ex-it-bg'; _wxTint(b, 'rc', EX_COL.B);
-            b.innerHTML = '<span class="ex-ip"><svg viewBox="0 0 320 80" preserveAspectRatio="none"><polygon class="ex-hx-o" points="22,4 298,4 316,40 298,76 22,76 4,40"/><path class="ex-hx-s" d="M160 24L167 40 160 56 153 40Z"/></svg>' +
-              '<span class="ex-pp" style="' + _exBgStyle(t.id) + '"></span></span><span class="ex-nm">' + esc(WX_BG[t.id].n) + '</span>';
-            $(stage, '.ex-bl-bg').appendChild(b);
-          }
-          b.onclick = function () {
-            if (busy) return skip(); if (fx.classList.contains('on')) return; if (!b.classList.contains('open')) return focus(t, b); if (open < items.length) return;
-            if (t.t === 'sk') { selS = t.id; $$(stage, '.ex-it-sk').forEach(function (x) { x.classList.toggle('sel', x === b); }); }
-            else { selB = t.id; $$(stage, '.ex-it-bg').forEach(function (x) { x.classList.toggle('sel', x === b); }); }
-            haptic('LIGHT'); paint();
-          };
-        });
-        seq([[0, function () { $$(stage, '.ex-it').forEach(function (b, i) { A(b, [{ opacity: 0, transform: 'translateY(16px) scale(.9)' }, { opacity: 1, transform: 'none' }], { duration: 500, delay: i * 70, easing: 'cubic-bezier(.2,.9,.3,1.2)', fill: 'backwards' }); }); }], [700, function () { tap(true); }]]);
-        const gridTap = function () { const nx = $$(stage, '.ex-it').find(function (x) { return !x.classList.contains('open'); }); if (nx) nx.click(); };
-        onTap = gridTap;
-        function focus(t, b) {
-          tap(false); haptic('LIGHT'); fx.innerHTML = ''; fx.classList.add('on');
-          const U = t.t === 'sk' ? skinUnit(fx, t.id, false) : bgUnit(fx, t.id, false, H.look, false);
-          requestAnimationFrame(function () { U.u.classList.add('ex-s-in'); }); setTimeout(function () { tap(true); }, 400);
-          onTap = function () {
-            tap(false); onTap = null; haptic('MEDIUM');
-            if (t.t === 'sk') { U.crack(); U.crack(); U.crack(); sound(WX_SKIN[t.id].r === 'M' ? 'ultra_drop' : 'rare_drop'); U.reveal(back, true); }
-            else { sound('rare_drop'); U.unfurl(back, true); }
-          };
-          function back() {
-            waitTap(function () {
-              fx.classList.remove('on'); b.classList.add('open'); open++; onTap = gridTap;
-              A(b, [{ transform: 'scale(1.15)' }, { transform: 'scale(1)' }], { duration: 420, easing: 'cubic-bezier(.3,1.6,.5,1)' });
-              if (open === items.length) { onTap = null; setTimeout(collect, 450); } else tap(true);
-            });
-          }
-        }
-        function paint() {
-          const r = $(stage, '.ex-row'); if (!r) return;
-          $(r, '.ex-r-art').setAttribute('style', rowBgStyle(selB || H.bg));
-          $(r, '.ex-r-p').style.backgroundImage = _exUrl(_wxArtUrl(selS ? WX_SKIN[selS].file : (H.look || _classDefaultAvatar())));
-        }
-        function collect() {
-          haptic('MEDIUM'); sound('achievement');
-          const top = items.find(function (t) { return t.t === 'sk' && WX_SKIN[t.id].r === 'M'; }) || items.find(function (t) { return t.t === 'sk'; }), tb = items.find(function (t) { return t.t === 'bg'; });
-          selS = top ? top.id : null; selB = tb ? tb.id : null;
-          $$(stage, '.ex-it').forEach(function (x) { const t = items[+x.dataset.i]; x.classList.toggle('sel', t.id === selS || t.id === selB); });
-          const r = document.createElement('div'); r.className = 'ex-row ex-bl-row'; r.innerHTML = '<div class="ex-r-art"></div>' + rowIn(H.look); stage.appendChild(r); paint();
-          requestAnimationFrame(function () { requestAnimationFrame(function () { r.classList.add('on'); }); });
-          acts('EQUIP', false, function () { haptic('MEDIUM'); sound('stat_chime'); if (selS) equipLook(selS); if (selB) equipBg(selB); r.classList.add('lit'); waitTap(function () { finish(true); }); }, 'ex-bl-acts');
-        }
-      }
+        if (b.hasAttribute('data-ex-share')) { b.disabled = true; _bwShare(_mwPic(cur.t, cur)).then(function () { b.disabled = false; }, function () { b.disabled = false; }); return; }
+        if (b.hasAttribute('data-ex-on')) { live.close(true); return; }
+        if (b.classList.contains('ex-b-lt')) { live.close(false); return; }
+        worn = true; b.textContent = 'Worn';
+        if (!preview) canWear().forEach(function (x) { try { if (x.t === 'sk') _equipSkin(WX_SKIN[x.id].file, true); else _cardBgEquip(x.id); } catch (err) { _logSwallow('earn:wear', err); } });
+        try { _hapticTick('MEDIUM'); playSfx('stat_chime'); } catch (_) {}
+        setTimeout(function () { live.close(true); }, 600);
+      });
     });
   }
   try { window.__earnPlay = function (items, opts) { return _earnPlay(items, opts); }; } catch (_) {}   // QA
@@ -75676,15 +75459,21 @@
     const ready = _founderIapReady();
     // Active member -> receipt, no pitch.
     if (Auth.isPaid() && !(offer === true && _faOwner())) {
-      const forLife = Auth.founderSeq() > 0 || Auth.paidForLife();
+      const forLife = Auth.founderSeq() > 0 || Auth.paidForLife(), on = Auth.memberPlan(), still = Auth.stillRenewing();
       body.innerHTML =
         '<div class="founder-hero"><div class="mb-crest mb-crest--in" aria-hidden="true"></div>' +
           '<div class="founder-title">Membership</div>' +
           '<div class="founder-tagline">You’re a member. Thank you.</div></div>' +
-        '<div class="founder-owned">' + (forLife ? '✓ Member for life' : '✓ Membership active') + '</div>' +
-        (!forLife ? '<div class="founder-fineprint">Manage or cancel anytime in Settings → Apple ID → Subscriptions.</div>' +
-            (life && ready ? '<div class="founder-cta-wrap" style="margin:14px 0 10px"><button type="button" class="founder-cta" data-premium-buy="lifetime">Lifetime — ' + esc(life) + ' once</button></div><div class="founder-fineprint">One payment. It never renews. Cancel your current plan after.</div>' : '') :
-          localStorage.getItem(MB_OLD_PLAN_KEY) ? '<div class="founder-fineprint">If your monthly or yearly plan is still on, cancel it in Settings → Apple ID → Subscriptions.</div>' : '') +
+        '<div class="founder-owned">' + (forLife ? '✓ Member for life' : on === 'yearly' ? '✓ Yearly member' : on === 'monthly' ? '✓ Monthly member' : '✓ Membership active') + '</div>' +
+        // W1706 — moving between plans. Apple moves monthly to yearly at once and refunds the unused days itself; yearly to monthly is
+        // done in its own Subscriptions page and starts when the year ends. Lifetime is a separate purchase: a plan that is on keeps renewing.
+        (!forLife ?
+            (on === 'monthly' && ready ? '<div class="founder-cta-wrap" style="margin:14px 0 8px"><button type="button" class="founder-cta" data-premium-buy="yearly">Yearly — ' + esc(yr) + '/year' + (save >= 5 ? ' · SAVE ' + save + '%' : '') + '</button></div><div class="founder-fineprint">Starts today. Apple refunds the unused days of your month.</div>' : '') +
+            (life && ready ? '<div class="founder-cta-wrap" style="margin:14px 0 8px"><button type="button" class="founder-cta" data-premium-buy="lifetime">Lifetime — ' + esc(life) + ' once</button></div><div class="founder-fineprint">One payment. Your current plan is not refunded and keeps renewing until you cancel it.</div>' : '') +
+            '<div class="founder-cta-wrap" style="margin-top:14px"><button type="button" class="founder-restore" data-ext-url="' + MB_SUBS_URL + '">Change or cancel your plan</button></div>' :
+          still || (still === undefined && localStorage.getItem(MB_OLD_PLAN_KEY)) ? '<div class="founder-fineprint" style="font-size:15px;line-height:21px;color:#f1e6cf">' +
+              (still === 'yearly' ? 'Your yearly plan is still on.' : still === 'monthly' ? 'Your monthly plan is still on.' : 'Your old plan may still be on.') + ' Cancel it so Apple stops charging you.</div>' +
+              '<div class="founder-cta-wrap" style="margin-top:10px"><button type="button" class="founder-cta" data-ext-url="' + MB_SUBS_URL + '">Cancel the old plan</button></div>' : '') +
         (_faOwner() && _founderIapReady() ? '<div class="founder-cta-wrap"><button type="button" class="founder-restore" data-premium-offer data-own>See the offer</button><button type="button" class="founder-restore" data-mb-look="offer" data-own>See the D I screen</button><button type="button" class="founder-restore" data-mb-look="item" data-own>See the earned gear screen</button><button type="button" class="founder-restore" data-mb-look="hello" data-own>See the welcome</button></div>' : '');
       return;
     }
@@ -75723,6 +75512,7 @@
 
   // W651 — buy a premium subscription from the membership sheet.
   let _premiumBuyBusy = false;
+  const MB_SUBS_URL = 'https://apps.apple.com/account/subscriptions';   // Apple's own page: cancel, or move from yearly to monthly
   const MB_OLD_PLAN_KEY = 'hb_mb_old_plan';   // W1705 — bought Lifetime while a monthly or yearly plan was running: Apple keeps charging that one until they cancel it
   async function _premiumBuy(tier) {
     if (_premiumBuyBusy) return;
@@ -75734,7 +75524,7 @@
     const btn = document.querySelector('[data-premium-buy="' + tier + '"]');
     if (btn) { btn.disabled = true; btn.style.opacity = '0.6'; }
     try { if (typeof window.__funnelEmit === 'function') window.__funnelEmit('purchase_attempt', tier); } catch (_) {}   // W839 (G4)
-    const had = tier === 'lifetime' && Auth.isPaid() && !Auth.paidForLife();   // a monthly or yearly member going Lifetime
+    const had = Auth.isPaid() && !Auth.paidForLife();   // a monthly or yearly member changing plan
     let r;
     try { r = await Auth.purchasePremium(Auth.PREMIUM_PRODUCTS[tier]); } catch (_) { r = { ok: false, code: 'ERROR' }; }
     _premiumBuyBusy = false;
@@ -75747,9 +75537,9 @@
         else if (r && r.code === 'CANCELLED') window.__funnelEmit('purchase_cancelled', tier);
       }
     } catch (_) {}
-    if (r && r.ok && had) { try { localStorage.setItem(MB_OLD_PLAN_KEY, '1'); } catch (_) {} }
-    if (r && r.ok && r.member && had) {   // W1705 — a member already: the page says it, no second welcome
-      _renderFounder();
+    if (r && r.ok && !r.had && had && tier === 'lifetime') { try { localStorage.setItem(MB_OLD_PLAN_KEY, '1'); } catch (_) {} }
+    if (r && r.ok && r.member && (had || r.had)) {   // W1705 — a member already: the page says it, no second welcome
+      if (document.getElementById('mb-stage')) { _mbClose(); openFounder(); } else _renderFounder();
       try { _hapticTick('SUCCESS'); } catch (_) {}
     } else if (r && r.ok && r.member) {
       _renderFounder();
@@ -75758,8 +75548,12 @@
       // W652 — flow completed but the entitlement hasn't landed yet (webhook/
       // reconcile lag or an already-subscribed restore that found nothing).
       // Honest message, no fanfare — the launch-time refresh picks it up.
-      try { localStorage.setItem(MB_DUE_KEY, '1'); } catch (_) {}   // W1701 — the welcome comes with it
+      if (!had) try { localStorage.setItem(MB_DUE_KEY, '1'); } catch (_) {}   // W1701 — the welcome comes with it
       try { if (typeof showHabitToast === 'function') showHabitToast('Purchase received — your membership will appear shortly.'); } catch (_) {}
+      _renderFounder();
+    } else if (r && r.code === 'PENDING') {   // W1706 — Ask to Buy
+      if (!had) try { localStorage.setItem(MB_DUE_KEY, '1'); } catch (_) {}
+      try { showHabitToast('Waiting for approval. Your membership starts once it is given.'); } catch (_) {}
       _renderFounder();
     } else if (r && r.code === 'CANCELLED') {
       _renderFounder();   // re-enable the buttons, no noise
@@ -75794,6 +75588,13 @@
     if (!ov || !sh) return;
     _renderFounder();
     ov.classList.remove('hidden'); sh.classList.remove('hidden');
+    // W1706 — a Lifetime member with (maybe) an older plan: ask the store whether Apple will still charge it
+    try {
+      if (_founderIapReady() && Auth.paidForLife() && (Auth.memberPlan() === 'lifetime' || localStorage.getItem(MB_OLD_PLAN_KEY))) Promise.resolve(Auth.reconcileEntitlements()).then(function () {
+        if (Auth.stillRenewing() === null) localStorage.removeItem(MB_OLD_PLAN_KEY);
+        if (!sh.classList.contains('hidden') && Auth.paidForLife()) _renderFounder();
+      }).catch(function () {});
+    } catch (_) {}
     try { _refreshIapPrices(); } catch (_) {}   // localize the prices (repaints on land)
     // W839 (G4) — a non-member seeing the priced offer is a paywall
     // impression; a member opening their receipt is not.
@@ -75813,11 +75614,16 @@
       return;
     }
     try {
-      Promise.resolve(Auth.restorePurchases()).then(function () {
-        var _rec = (window.Auth && typeof Auth.reconcileEntitlements === 'function') ? Auth.reconcileEntitlements() : null;
+      const was = Auth.isPaid();
+      Promise.resolve(Auth.restorePurchases()).then(function (res) {
+        var _rec = (window.Auth && typeof Auth.reconcileEntitlements === 'function') ? Auth.reconcileEntitlements() : null, got = null;
         Promise.resolve(_rec)
-          .then(function () { return (typeof refreshSkinEntitlements === 'function') ? refreshSkinEntitlements() : null; })
-          .then(function () { _renderFounder(); if (typeof showHabitToast === 'function') showHabitToast('Purchases restored.'); });
+          .then(function (r) { got = r; return (typeof refreshSkinEntitlements === 'function') ? refreshSkinEntitlements() : null; })
+          .then(function () {   // W1706 — it says what happened: it used to say "restored" when there was nothing, or no connection
+            _renderFounder();
+            if (!was && Auth.isPaid()) { _mbWelcome(); return; }
+            if (typeof showHabitToast === 'function') showHabitToast((!res || res.ok !== false) && (Auth.isPaid() || (got && got.reconciled > 0)) ? 'Purchases restored.' : 'Nothing to restore.');
+          });
       }, function () { if (typeof showHabitToast === 'function') showHabitToast('Nothing to restore.'); });
     } catch (_) {}
   }
@@ -93289,6 +93095,7 @@
       'hb_stat_bonuses',
       'hb_perfect_streak',
       'hb_best_day_steps_v1',   // W1105 — the best day of steps ever seen (Stridewalker's progress)
+      'hb_best_day_card_v1', 'hb_sk8_day45_v1',   // W1706 — their cards were shown: never again on another phone
       'hb_ps_awarded',
       'hb_compound',
       'hb_compound_awarded',
