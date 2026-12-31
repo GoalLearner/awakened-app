@@ -81,6 +81,7 @@ for (const [lang, title, body] of [['', 'You are a Founder', 'You are a member f
     const c = page.locator('.notice-card-wrap').filter({ hasText: title });
     await expect(c).toHaveCount(1); await expect(c).toContainText(body); await expect(c).not.toContainText('1001');
     expect(await page.evaluate(() => (window as any).Auth.isMember())).toBe(true);
+    await page.waitForTimeout(450);   // a card ignores taps in its first 350 ms
     await c.click(); await expect(c).toHaveCount(0);
     await ask(); await page.waitForTimeout(700);
     await expect(c).toHaveCount(0);
