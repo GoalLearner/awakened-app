@@ -36,7 +36,7 @@ test('the row plays all six reveals in turn and saves nothing', async ({ page })
     await expect(ov).toHaveClass(/reveal-overlay--mythic/);
     await page.waitForTimeout(13_500);   // each plays through: nothing skips it (W1635)
     await page.screenshot({ path: test.info().outputPath('drop' + i + '.png') });
-    await ov.click({ position: { x: 200, y: 700 } });
+    await ov.click({ position: { x: 200, y: 820 } });
   }
   await page.waitForTimeout(1200);
   await expect(ov).toHaveClass(/hidden/);
@@ -66,7 +66,7 @@ test('the song keeps time with the reveal, with the app sound off too, and ends 
   expect(Math.abs(await atStrike(page) - 6.42)).toBeLessThan(0.2);
   await page.waitForTimeout(6500);
   expect((await score(page)).len).toBeGreaterThan(40);   // it plays on while the card is read
-  await page.locator('#reveal-overlay').click({ position: { x: 200, y: 700 } });
+  await page.locator('#reveal-overlay').click({ position: { x: 200, y: 820 } });
   await expect.poll(async () => { const s = await score(page); return !s || s.at < 5; }).toBe(true);   // gone, or the next weapon's own has begun
 });
 
@@ -83,7 +83,7 @@ test('a phone that wants a touch before sound is asked for one, and the reveal w
   await expect(ask).toBeVisible();
   await expect(page.locator('#sigil-bloom-stage')).not.toHaveClass(/is-mega-phase/);
   await page.screenshot({ path: test.info().outputPath('ask.png') });
-  await page.locator('#reveal-overlay').click({ position: { x: 200, y: 700 } });
+  await page.locator('#reveal-overlay').click({ position: { x: 200, y: 820 } });
   await expect(ask).toHaveCount(0);
   expect(Math.abs(await atStrike(page) - 6.42)).toBeLessThan(0.2);
 });
@@ -113,7 +113,7 @@ test('every mythic is forged in its own shape, then its card is there and the fo
     await expect(page.locator('.mega-forge')).toHaveCount(0, { timeout: 6000 });
     await expect(page.locator('#megaBladeArt')).toBeVisible();
     await page.waitForTimeout(5200);
-    await page.locator('#reveal-overlay').click({ position: { x: 200, y: 700 } });
+    await page.locator('#reveal-overlay').click({ position: { x: 200, y: 820 } });
     await expect(page.locator('#reveal-overlay')).toHaveClass(/hidden/, { timeout: 6000 });
   }
 });
