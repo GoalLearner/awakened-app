@@ -261,9 +261,9 @@
 4260|Ang buong membership. Kanselahin kahit kailan.
 4261|Buwanan — {0}/buwan
 4262|Taunan — {0}/taon · TIPID NG 33%
-4263|Restore Purchases
-4264|Terms of Use
-4265|Privacy Policy
+4263|Ibalik ang mga Binili
+4264|Mga Tuntunin ng Paggamit
+4265|Patakaran sa Privacy
 4266|Libreng co-op hunts
 4267|Tumawag at sumagot nang walang entrance fee.
 4268|Member status

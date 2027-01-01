@@ -341,7 +341,7 @@
 ~Happy New Year, hunter. Good to see you again.|Manigong Bagong Taon, hunter. Masaya akong makita kang muli.
 ~The 8K Challenge has begun: 8,000 steps a day, every day.|Nagsimula na ang 8K Challenge: 8,000 hakbang bawat araw, araw-araw.
 ~See the challenge|Tingnan
-~Welcome, member|Welcome, member
+~Welcome, member|Maligayang pagdating, miyembro
 ~XP counts again. C rank is one win away.|Bumibilang na ulit ang XP. Isang panalo na lang, C rank na.
 ~Every rank, boss and weapon is open.|Bukas na ang lahat ng rank, boss, at sandata.
 ~You earned these. Now wear them.|Pinaghirapan mo ito. Isuot mo na.

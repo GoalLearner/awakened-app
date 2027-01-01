@@ -116,7 +116,7 @@
 3315|Suot na ang {0}. Palitan kahit kailan sa wardrobe mo.
 3316|Kinokontak ang App Store…
 3317|Binubuksan ang skin mo…
-3318|Natanggap ang bayad. Kung hindi lumabas ang skin mo, i-tap ang Restore Purchases sa Settings.
+3318|Natanggap ang bayad. Kung hindi lumabas ang skin mo, i-tap ang Ibalik ang mga Binili sa Settings.
 3319|Masyadong matagal ang App Store. Tingnan ang koneksiyon mo at subukan ulit.
 3320|Hindi natuloy ang pagbili. Pakisubukan ulit.
 3321|Welcome sa 100K Step Club.
