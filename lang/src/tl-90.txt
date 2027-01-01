@@ -453,3 +453,4 @@
 ~Cancel the old plan|I-cancel ang dating plan
 ~Waiting for approval. Your membership starts once it is given.|Naghihintay ng pag-apruba. Magsisimula ang membership mo kapag naaprubahan.
 ~It does not cancel a monthly or yearly membership. Cancel that in Settings → Apple ID → Subscriptions.|Hindi nito kina-cancel ang buwanan o taunang membership. I-cancel iyon sa Settings → Apple ID → Subscriptions.
+~Your real steps beat bosses.|Ang totoong hakbang mo ang tumatalo sa mga boss.

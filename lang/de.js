@@ -5666,6 +5666,7 @@ window.AW_PHRASES = {"\"A rare relic has awakened.\"":"„Ein seltenes Relikt is
 "Your rank is too low for that.":"Dein Rang ist dafür zu niedrig.",
 "Your rank stays hidden until you're placed.":"Dein Rang bleibt verborgen, bis du platziert bist.",
 "Your rank:":"Dein Rang:",
+"Your real steps beat bosses.":"Deine echten Schritte besiegen Bosse.",
 "Your recent duels.":"Deine letzten Duelle.",
 "Your record of wins, XP and steps is there from the first day.":"Deine Siege, XP und Schritte stehen dort vom ersten Tag an.",
 "Your resolve hardens.":"Deine Entschlossenheit wird härter.",

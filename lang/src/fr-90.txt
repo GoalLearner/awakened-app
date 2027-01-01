@@ -704,3 +704,4 @@
 ~Cancel the old plan|Résilier l’ancienne formule
 ~Waiting for approval. Your membership starts once it is given.|En attente d’approbation. Ton abonnement commence dès qu’elle est donnée.
 ~It does not cancel a monthly or yearly membership. Cancel that in Settings → Apple ID → Subscriptions.|Cela ne résilie pas un abonnement mensuel ou annuel. Résilie-le dans Réglages → Identifiant Apple → Abonnements.
+~Your real steps beat bosses.|Tes vrais pas battent des boss.

@@ -5671,6 +5671,7 @@ window.AW_PHRASES = {"\"A rare relic has awakened.\"":"\"Nagising ang isang bihi
 "Your rank is too low for that.":"Mababa pa ang rank mo para diyan.",
 "Your rank stays hidden until you're placed.":"Nakatago ang rank mo hanggang matapos ang placement.",
 "Your rank:":"Ang rank mo:",
+"Your real steps beat bosses.":"Ang totoong hakbang mo ang tumatalo sa mga boss.",
 "Your recent duels.":"Mga huling duel mo.",
 "Your record of wins, XP and steps is there from the first day.":"Naroon na mula sa unang araw ang tala ng mga panalo, XP at hakbang mo.",
 "Your resolve hardens.":"Tumitibay ang loob mo.",

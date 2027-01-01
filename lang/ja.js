@@ -5659,6 +5659,7 @@ window.AW_PHRASES = {"\"A rare relic has awakened.\"":"「レアな遺物が目�
 "Your rank is too low for that.":"この操作には、ランクが足りません。",
 "Your rank stays hidden until you're placed.":"認定が終わるまで、ランクは表示されません。",
 "Your rank:":"あなたのランク：",
+"Your real steps beat bosses.":"実際の歩数で、ボスを倒せ。",
 "Your recent duels.":"最近の決闘。",
 "Your record of wins, XP and steps is there from the first day.":"勝利、XP、歩数の記録が、初日から見られます。",
 "Your resolve hardens.":"決意が固まっていく。",

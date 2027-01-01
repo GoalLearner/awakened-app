@@ -160,7 +160,7 @@
   const APP_VERSION = '4.0.17';   // 4.0.16 (build 844) went live 2026-12-31; 845 never shipped, 846 holds it
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.17-w1706';   // 4.0.11
+  const APP_BUILD_TAG = '4.0.17-w1707';   // 4.0.11
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -86453,7 +86453,7 @@
     e.querySelector('.ob4-gate-t').textContent = g.welcomeName ? ('Welcome back, ' + g.welcomeName) : 'The Gate is open.';
     e.querySelector('.ob4-gate-b').textContent = g.welcomeName
       ? 'Your session expired while you were away. Sign in to reconnect. Nothing was lost.'
-      : 'Only the named may cross.';
+      : 'Your real steps beat bosses.';
 
     // W1589 — the language, before anything has to be read. It starts on the phone's own.
     if (window.AWLang && window.AWLang.button) { const lg = document.createElement('div'); e.appendChild(lg); window.AWLang.button(lg); lg.classList.add('ob4-lang'); }

@@ -709,3 +709,4 @@
 ~Cancel the old plan|Alten Plan kündigen
 ~Waiting for approval. Your membership starts once it is given.|Wartet auf Genehmigung. Deine Mitgliedschaft beginnt, sobald sie erteilt ist.
 ~It does not cancel a monthly or yearly membership. Cancel that in Settings → Apple ID → Subscriptions.|Eine monatliche oder jährliche Mitgliedschaft wird dadurch nicht gekündigt. Kündige sie unter Einstellungen → Apple-ID → Abonnements.
+~Your real steps beat bosses.|Deine echten Schritte besiegen Bosse.

@@ -558,3 +558,4 @@
 ~Cancel the old plan|Cancelar o plano antigo
 ~Waiting for approval. Your membership starts once it is given.|Aguardando aprovação. Sua assinatura começa assim que for aprovada.
 ~It does not cancel a monthly or yearly membership. Cancel that in Settings → Apple ID → Subscriptions.|Isso não cancela uma assinatura mensal ou anual. Cancele em Ajustes → ID Apple → Assinaturas.
+~Your real steps beat bosses.|Seus passos reais derrotam chefes.

@@ -5671,6 +5671,7 @@ window.AW_PHRASES = {"\"A rare relic has awakened.\"":"“희귀한 유물이 �
 "Your rank is too low for that.":"아직 랭크가 부족합니다.",
 "Your rank stays hidden until you're placed.":"배치가 끝날 때까지 랭크는 숨겨집니다.",
 "Your rank:":"내 순위:",
+"Your real steps beat bosses.":"실제 걸음으로 보스를 쓰러뜨리세요.",
 "Your recent duels.":"최근 결투.",
 "Your record of wins, XP and steps is there from the first day.":"첫날부터의 승리, XP, 걸음 기록이 담겨 있습니다.",
 "Your resolve hardens.":"결의가 단단해집니다.",

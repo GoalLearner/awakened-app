@@ -584,3 +584,4 @@
 ~Cancel the old plan|이전 플랜 해지
 ~Waiting for approval. Your membership starts once it is given.|승인을 기다리고 있어요. 승인되면 멤버십이 시작돼요.
 ~It does not cancel a monthly or yearly membership. Cancel that in Settings → Apple ID → Subscriptions.|월간 또는 연간 멤버십은 해지되지 않아요. 설정 → Apple ID → 구독에서 해지하세요.
+~Your real steps beat bosses.|실제 걸음으로 보스를 쓰러뜨리세요.

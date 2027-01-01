@@ -4057,7 +4057,7 @@ test.describe('AF · Sign in v2 (W939)', () => {
     expect(r.art).toBe('assets/forge/ob-gate.webp');   // W1655
     expect(r.logo).toBe('assets/awknd-logo.png');
     expect(r.title).toBe('The Gate is open.');
-    expect(r.blurb).toBe('Only the named may cross.');
+    expect(r.blurb).toBe('Your real steps beat bosses.');
     // The old line was untrue: CloudSync backs up every hb_ key.
     expect(r.foot).not.toContain('Everything else stays on your device');
     // W1050 — and so was the handoff's "Nothing else.": crash and usage reports leave the phone too.

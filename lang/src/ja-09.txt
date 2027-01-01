@@ -679,3 +679,4 @@
 ~Cancel the old plan|以前のプランを解約
 ~Waiting for approval. Your membership starts once it is given.|承認待ちです。承認されるとメンバーシップが始まります。
 ~It does not cancel a monthly or yearly membership. Cancel that in Settings → Apple ID → Subscriptions.|月額・年額のメンバーシップは解約されません。設定 → Apple ID → サブスクリプションから解約してください。
+~Your real steps beat bosses.|実際の歩数で、ボスを倒せ。
