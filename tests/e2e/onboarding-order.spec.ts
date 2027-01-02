@@ -287,3 +287,13 @@ test('the song goes on from screen to screen: one source, no break at the sign-i
   await page.locator(OB + ' .ob4-s-source [data-v="friend"] .ob4-src-lab').click(); await page.locator('#cn-srcCont').click(); await on(page, 'goal'); await plays('onb_tower');
   expect(await page.evaluate(() => (window as any).__starts.length)).toBe(4);
 });
+
+// W1711 (owner 2027-01-01): the mark is the one bright thing on the first screen, with no ring around it, and the words stay at the bottom.
+test('the mark is bright, has no ring, and "Tap the mark" stays at the bottom', async ({ page }) => {
+  await phone(page, {}); await on(page, 'gate');
+  const r = await page.evaluate((OB) => {
+    const q = (s: string) => document.querySelector(OB + ' ' + s) as HTMLElement, lit = getComputedStyle(q('.ob4-gate-lit')), glow = getComputedStyle(q('.ob4-mark'), '::before'), p = q('.ob4-mark-prompt').getBoundingClientRect();
+    return { dims: lit.animationName, bright: lit.filter, ring: glow.borderTopWidth + getComputedStyle(q('.ob4-mark')).borderTopWidth, catches: glow.pointerEvents, low: p.top / innerHeight };
+  }, OB);
+  expect(r.dims).toBe('none'); expect(r.bright).toContain('brightness(1.6)'); expect(r.ring).toBe('0px0px'); expect(r.catches).toBe('none'); expect(r.low).toBeGreaterThan(0.8);
+});

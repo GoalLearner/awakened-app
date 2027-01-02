@@ -170,7 +170,7 @@
   const APP_VERSION = '4.0.17';   // 4.0.16 (build 844) went live 2026-12-31; 845 never shipped, 846 holds it
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.17-w1710';   // 4.0.11
+  const APP_BUILD_TAG = '4.0.17-w1711';   // 4.0.11
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.

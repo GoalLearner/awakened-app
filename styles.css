@@ -42402,10 +42402,13 @@ html.v4 .ob4-foot{gap:2px}
 html.v4 .ob4-gate-art,html.v4 .ob4-gate-lit{position:absolute;inset:auto;top:0;left:50%;width:calc(var(--gih)*.47475);max-width:none;height:var(--gih);margin-left:calc(var(--gih)*-.237375);object-fit:fill;transform:translateY(calc(var(--gy)*-100%))}
 html.v4 .ob4-s-gate{background:var(--fg-page)}
 html.v4 .ob4-s-gate .ob4-gate-art{transition:transform 1.1s var(--ob4-settle)}
-html.v4 .ob4-gate-dim{position:absolute;inset:0;background:#04070c;opacity:calc(.64 - .3*var(--ob4-c,0));transition:opacity .9s ease}
-html.v4 .ob4-gate-lit{-webkit-mask:radial-gradient(circle at 50% 20.4%,#000 7%,#0009 13%,transparent 24%);mask:radial-gradient(circle at 50% 20.4%,#000 7%,#0009 13%,transparent 24%);animation:ob4-rune 3.2s ease-in-out infinite;pointer-events:none}
+html.v4 .ob4-gate-dim{position:absolute;inset:0;background:#04070c;opacity:calc(.76 - .42*var(--ob4-c,0));transition:opacity .9s ease}
+/* W1711 — the mark is the one bright thing on the screen (owner 2027-01-01: "I wish the mark was more bright or clear"): it never dims, its glow breathes behind it, no ring */
+html.v4 .ob4-gate-lit{-webkit-mask:radial-gradient(ellipse 21% 11.5% at 47.8% 20.6%,#000 55%,#0008 75%,transparent);mask:radial-gradient(ellipse 21% 11.5% at 47.8% 20.6%,#000 55%,#0008 75%,transparent);filter:brightness(1.6) saturate(1.15);pointer-events:none}
+html.v4 .ob4-mark::before{content:"";position:absolute;inset:-70px -62px -70px -78px;background:radial-gradient(closest-side,#ffcf7a80 0,#f5b84240 32%,#f5b84214 62%,transparent);animation:ob4-markglow 3.2s ease-in-out infinite;pointer-events:none}
 @keyframes ob4-rune{0%,100%{opacity:1}50%{opacity:.62}}
-html.v4 .ob4-rm .ob4-gate-lit{animation:none}
+@keyframes ob4-markglow{0%,100%{opacity:1}50%{opacity:.55}}
+html.v4 .ob4-rm .ob4-mark::before{animation:none}
 html.v4 .ob4-s-gate.is-split .ob4-gate-art{transform:translateY(calc((var(--gy) + .12)*-100%))}html.v4 .ob4-s-gate.is-split .ob4-gate-dim{opacity:0}html.v4 .ob4-s-gate.is-split .ob4-gate-lit{animation:ob4-out .5s ease both}
 html.v4 .ob4-rm .ob4-s-gate .ob4-gate-art{transition:none}
 html.v4 .ob4-gate-veil{background:linear-gradient(180deg,#0b111500 54%,#0b1115a0 66%,#0b1115f7 76%,#0b1115 86%)}
