@@ -259,3 +259,24 @@ test('60 on the phone alone gives nothing; 60 on the server gives the boots once
   }).toPass({ timeout: 40_000 });
   await expect(page.locator('#reveal-overlay')).toHaveClass(/reveal-overlay--mythic/);
 });
+
+// W1712 (owner 2027-01-01: "I thought it would count it for the first 10 days?", "Make sure that it doesn't happen again"): the last open
+// of a day saw under 8,000, the walk went on, and the app was next opened later. The phone must send what Apple Health has for those days.
+for (const [name, at, seen, real] of [
+  ['ten minutes after midnight', '2027-01-02T00:10:00', { [key(0)]: 5129 }, { [key(0)]: 9172 }],
+  ['two days away', '2027-01-07T09:00:00', { [key(3)]: 3000 }, { [key(3)]: 9100, [key(4)]: 8200, [key(5)]: 8800 }],
+  ['Saturday night, opened on Sunday, when the weekly board starts over', '2027-01-03T08:00:00', { [key(1)]: 4000 }, { [key(1)]: 9900 }],
+  ['the last forgiven weekend, opened on Monday the 11th', '2027-01-11T08:00:00', { [key(8)]: 4000 }, { [key(8)]: 9900, [key(9)]: 8400 }],
+] as Array<[string, string, Record<string, number>, Record<string, number>]>) {
+  test(`a walk finished after the last open is sent to the server: ${name}`, async ({ page }) => {
+    await open(page, at, seen, 'streak-8k', { saved: {} });
+    await page.evaluate(async (real) => {
+      const w = window as any, H = w.Health;
+      H.isAvailable = () => true; H.permissionStatus = () => 'granted'; H.getSleepBetween = async () => null;
+      H.getStepsBetween = async (s: string) => { const d = new Date(s); return real[d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0')] || 0; };
+      localStorage.removeItem('hb_lb_step_backfill_date'); w.__sent = [];
+      await w.__lbBackfillSteps(); await w.__sk8.sync();
+    }, real);
+    await expect.poll(() => page.evaluate((real) => { const l = (window as any).__sent.slice(-1)[0]; return l ? Object.fromEntries(Object.keys(real).map((k) => [k, l[1][k]])) : null; }, real)).toEqual(real);
+  });
+}
