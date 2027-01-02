@@ -15322,7 +15322,7 @@
   // far above any hunter's attack makes the long fight (its health is that defense, and a blow's share of it shrinks
   // with the gap), and the attack and edge climb form by form. The health bar is set by the Dormant form and kept.
   let JUGG_POWER = 1.4;  // let: the sim tunes it (TUNING below) · W1714 — was 1.12
-  let JUGG_SHOW = 1.27;   // W1714 — display only, as ALCH_SHOW: the shown power climbs floor by floor (100 to 105: 11,000 / 16,800 / 19,400 / 23,000 / 26,200 / 36,100)
+  let JUGG_SHOW = 1.27;   // W1714 — display only, as ALCH_SHOW: the shown power climbs floor by floor (100 to 105: 11,000 / 16,500 / 18,400 / 23,000 / 26,200 / 36,100)
   let JUGG_DOT = 0.35;    // its gold skin barely burns: a burn or a bleed on it ticks at this share (else a % DoT ignores its health)
   const JUGG_STEPS = [0.75, 0.5, 0.25];   // the health share where each form ends
   let JUGG_FORMS = [   // W1445 — armor cut 15% in every form (owner 2026-12-04, 1:09 AM PST: "15% cut"; was def 6.8 / 7.2 / 6.2 / 7.0)
@@ -15371,9 +15371,9 @@
   // 844 / 1046 / 1143 / 1264 / 1304 / 1585 now. DUO_POWER 0.95 -> 1.05, DRAGON_POWER 0.7 -> 0.8, ALCH_FORM_POWER 1.1 -> 1.2.
   // W1714 — owner 2027-01-02: "The need to get mystic items and fully upgrade their S-tier items to defeat floors 100-105 should
   // be the goal. Also the need to get S-Tier and accumulate shadows" · no rank lock ("They're available to all players who can
-  // defeat them"). The win rate per try, everything fully upgraded (sim, n 350, three weapons averaged, Hellfire), floors 100 to
-  // 105: with 12 shadows (A rank's most) and no mythic 20 / 25 / 10 / 0 / 0 / 0%; every shadow and no mythic 75 / 62 / 43 / 21 /
-  // 18 / 3%; every shadow and the four mythics 95 / 82 / 57 / 55 / 36 / 14% (Eternal Form: 88% on 104, 53% on 105).
+  // defeat them"). The win rate per try, everything fully upgraded (sim, n 500, three weapons averaged, Hellfire), floors 100 to
+  // 105: with 12 shadows (A rank's most) and no mythic 20 / 17 / 7 / 0 / 0 / 0%; every shadow and no mythic 75 / 49 / 42 / 12 /
+  // 15 / 3%; every shadow and the four mythics 95 / 69 / 53 / 44 / 30 / 14% (Eternal Form: 84% on 104, 52% on 105).
   // Measure with tools/sim-ascent.js --ladder. Floor 100 first form 8,000 -> 11,000, second 5,300 -> 9,000 as shown.
   let ALCH_FORM_POWER = 1.48;         // Acts II-III: a third of floor 100's power × this, split by each form's shares
   let ALCH_DOT = 1.0;                 // a burn or a bleed on his forms ticks at this share (1: in full)

@@ -628,6 +628,8 @@ test.describe('W1705 — three plans: Lifetime, Yearly, Monthly', () => {
 
   test('the real purchase: a plan already owned is never charged again, and Ask to Buy waits', async ({ page }) => {
     let ans: any = {};
+    // the made-up sign-in must not reach the real server: its 401 signs the hunter out halfway through the test
+    await page.route('**/v1/**', (r) => r.fulfill({ status: 503, headers: { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': '*' }, json: { error: 'TEST' } }));
     await page.route('**/v1/users/me/entitlements**', (r) => r.fulfill({ status: 200, headers: { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*' }, json: ans }));
     await page.exposeFunction('__serverSays', (a: unknown) => { ans = a; });
     await boot(page, { points: 1199, ls });

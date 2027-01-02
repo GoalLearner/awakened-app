@@ -153,7 +153,7 @@ test('the fullest road on a small phone: S, both Walk on marks and the flag, non
   await boot(page, { ...NOBONUS, hb_points: '30000', hb_leaderboard: LB(13000), ...goal([[3, 10000]]),
     hb_bosses: JSON.stringify(Object.fromEntries(S.map((b) => [b, beatenNow]))), ...Object.fromEntries(S.map((b) => ['hb_kill_reward_' + b + '_' + key(0), '1'])) });
   const road = page.locator('#hunt-board .r5[data-hl-road="steps"]');
-  await expect(road.locator('.b5')).toHaveCount(10);
+  await expect(road.locator('.b5')).toHaveCount(9);   // ten until the Holiday Gate closed on January 1, 2027: its step boss left the road
   const r = await road.evaluate((e) => {
     const box = e.getBoundingClientRect(), of = (q: string) => Array.from(e.querySelectorAll(q)).map((p) => p.getBoundingClientRect()).sort((a, b) => a.left - b.left);
     const gap = (a: DOMRect[]) => Math.min(...a.slice(1).map((p, i) => p.left - a[i].right));
