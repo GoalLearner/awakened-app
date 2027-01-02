@@ -7481,7 +7481,7 @@ test.describe('BI2 · Briefing tiles (W1178, W1179)', () => {
         sessionStorage.setItem('__w1178', '1');
         localStorage.setItem('hb_habits', JSON.stringify([{ id: 'ti-read', name: 'Read', emoji: '•', difficulty: 'easy', type: 'build' }]));
         localStorage.setItem('hb_dd_v1', JSON.stringify({ day: 3, sealed: [true, true, true], done: true, startedAt: 1 }));
-        ['hb_tour_first_vow_v1', 'hb_tour_welcome_back_v1', 'hb_fg_guide_v1', 'hb_fm_pointer_seen', 'hb_notif_perm_requested', 'hb_healthkit_prompted', 'hb_first_completion_bonus_v1'].forEach((k) => localStorage.setItem(k, '1'));
+        ['hb_tour_first_vow_v1', 'hb_tour_welcome_back_v1', 'hb_fg_guide_v1', 'hb_fm_pointer_seen', 'hb_notif_perm_requested', 'hb_healthkit_prompted', 'hb_first_completion_bonus_v1', 'hb_step_goal_asked'].forEach((k) => localStorage.setItem(k, '1'));   // W1603's January question has its own tests: it would cover a tile here
         const pad = (n: number) => String(n).padStart(2, '0');
         const now = new Date(), dk = (d: Date) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
         const back = (i: number) => { const d = new Date(now); d.setDate(d.getDate() - i); return dk(d); };

@@ -107,7 +107,7 @@ test('a new hunter: the Wolf, then sign in to keep the relic, the username, and 
   const g = page.locator(OB + ' .ob4-s-goal');
   await expect(g.locator('.ob4-low > .ob4-body')).toHaveText('You walk about 6,900 steps a day.');
   await expect(g.locator('.ob4-goal-n')).toHaveText('7,500');
-  await expect(g.locator('.ob4-rn')).toHaveText('The Glass Strider'); expect(await g.locator('.ob4-rr').last().textContent()).toBe('3,000 steps · opens at D-rank');
+  await expect(g.locator('.ob4-rn')).toHaveText('The Twin Maw'); expect(await g.locator('.ob4-rr').last().textContent()).toBe('4,000 steps together');
   await g.locator('[data-by="1"]').click(); await expect(g.locator('.ob4-goal-n')).toHaveText('8,000');
   for (let i = 0; i < 12; i++) await g.locator('[data-by="-1"]').click();
   await expect(g.locator('.ob4-goal-n')).toHaveText('2,000'); await expect(g.locator('[data-by="-1"]')).toBeDisabled();
@@ -195,6 +195,7 @@ test('the sign-in screen says what really happened: steps left, nothing walked, 
   const s = page.locator(OB + ' .ob4-s-signin');
   await expect(s.locator('.ob4-title')).toHaveText('The Steel Wolf still stands.'); await expect(s.locator('.ob4-low > .ob4-body')).toHaveText('760 steps left. Sign in to finish the hunt.');
   await expect(s.locator('.ob4-walk')).toContainText('1,240 / 2,000');
+  await expect(s.locator('.ob4-gate-art')).toHaveAttribute('src', /ob-wolf/);   // the Wolf itself stands behind the words
   // 0 steps, and Health closed
   await page.evaluate(() => { const o = (window as any).__ob; o.D.health = null; });
   const q = await page.context().newPage(); await phone(q, { health: 'denied' }); await openGate(q); await q.locator(OB + ' .ob4-gate-enter').click(); await on(q, 'witness');

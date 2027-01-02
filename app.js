@@ -170,7 +170,7 @@
   const APP_VERSION = '4.0.17';   // 4.0.16 (build 844) went live 2026-12-31; 845 never shipped, 846 holds it
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.17-w1707';   // 4.0.11
+  const APP_BUILD_TAG = '4.0.17-w1709';   // 4.0.11
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -87391,6 +87391,10 @@
         enter: (o) => {
           const k = W ? W.kind : '', card = W && W.card ? CARDS[W.card] || null : null;
           const left = k === 'bleeds' || k === 'unmoved' ? Math.max(1, WOLF_NEED - W.today) : 0;
+          // W1709 (owner 2027-01-01: "Sounds good", to the Wolf still standing looking as good as the win) — then it is the Wolf behind the words
+          const art = e.querySelector('.ob4-gate-art'), src = left ? 'assets/forge/ob-wolf.webp' : 'assets/forge/ob-gate.webp';
+          if (art.getAttribute('src') !== src) art.src = src;
+          e.classList.toggle('is-wolf', !!left);
           title.textContent = left ? 'The Steel Wolf still stands.' : k ? 'Keep what you won.' : 'Your hunt starts here.';
           body.textContent = left ? fmt(left) + ' steps left. Sign in to finish the hunt.' : card ? 'Sign in to claim your relic and save your progress.' : 'Sign in to save your progress.';
           box.innerHTML = left ? walked(W.today) : k === 'beaten' ? wonHTML({ card: card, souls: W.souls }, '') : '';
@@ -87950,7 +87954,8 @@
     // The last screen: the goal the app already has (W1600), set from the week they just showed. It is kept when setup is saved
     // (_completeOnboardingFinish); a replay keeps nothing.
     ctx.add('goal', (() => {
-      const boss = BOSSES.the_glass_strider || {};
+      // W1709 — the boss on the card is the Twin Maw, met two screens ago and open now (the Glass Strider waits for D-rank)
+      const maw = COOP_BOSSES.the_twin_maw;
       const avg = () => (D.health === true && D.steps7 > 0) ? Math.round(D.steps7 / 7 / 100) * 100 : 0;
       const held = (v) => Math.max(DG_MIN, Math.min(DG_MAX, v));
       // the number in a line stands out in whatever language it is said (data-own: it is translated here, whole)
@@ -87959,8 +87964,8 @@
       const e = el('<section class="ob4-s ob4-full ob4-s-goal"><img class="ob4-road" src="assets/forge/ob-road.webp" alt=""><div class="ob4-goal-veil"></div>' +
         '<div class="ob4-low"><h1 class="ob4-title">Set your daily goal</h1><p class="ob4-body" data-own></p>' +
         '<div class="ob4-goal">' + by(-1, 'Lower', 'M5 12h14') + '<div><div class="ob4-num ob4-goal-n" aria-live="polite"></div><div class="ob4-body">steps a day</div></div>' + by(1, 'Higher', 'M12 5v14M5 12h14') + '</div>' +
-        '<div class="ob4-framed"><div class="ob4-relic-card"><img src="' + escH(getBossArtPath('the_glass_strider')) + '" alt=""><div><div class="ob4-rr ob4-goal-k">Your next steps boss</div>' +
-        '<div class="ob4-rn">' + escH(boss.name || '') + '</div><div class="ob4-rr">' + fmt(boss.stepThreshold || 3000) + ' steps · opens at ' + escH(boss.rank || 'D') + '-rank</div></div></div></div>' +
+        '<div class="ob4-framed"><div class="ob4-relic-card"><img src="assets/forge/ob-maw.webp" alt=""><div><div class="ob4-rr ob4-goal-k">Your first co-op boss</div>' +
+        '<div class="ob4-rn">' + escH(maw.name) + '</div><div class="ob4-rr" id="cn-goalMaw"></div></div></div></div>' +
         '<button class="ob4-btn" id="cn-goalSet" type="button">Set my goal</button></div></section>');
       const say = e.querySelector('.ob4-low > .ob4-body'), num = e.querySelector('.ob4-goal-n'), steps = Array.from(e.querySelectorAll('.ob4-step'));
       const draw = () => { num.textContent = fmt(_goalPick); steps[0].disabled = _goalPick <= DG_MIN; steps[1].disabled = _goalPick >= DG_MAX; };
@@ -87976,6 +87981,7 @@
           const a = avg();
           say.innerHTML = a ? loud('You walk about ' + fmt(a) + ' steps a day.') : '';
           say.hidden = !a;
+          e.querySelector('#cn-goalMaw').textContent = fmt((_match && _match.goal) || maw.coopGoalSteps) + ' steps together';
           if (!_goalPick) _goalPick = a ? held(Math.ceil(a * 1.05 / DG_STEP) * DG_STEP) : 5000;
           draw();
         },

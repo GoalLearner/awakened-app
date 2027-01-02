@@ -42435,6 +42435,7 @@ html.v4 .ob4-low{position:absolute;left:16px;right:16px;bottom:calc(var(--ob4-sb
 html.v4 .ob4-low>.ob4-title{margin:0}html.v4 .ob4-low>.ob4-body{margin:-4px 0 4px;text-wrap:balance}
 html.v4 .ob4-framed{border:solid transparent;border-width:13px 14px;border-image:url(assets/forge/big.webp) 48 52 fill/13px 14px stretch;padding:2px 4px;text-align:left;margin-bottom:6px}html.v4 .ob4-framed:empty{display:none}html.v4 .ob4-framed>.ob4-body{text-align:center}
 html.v4 .ob4-s-signin{background:var(--fg-page)}html.v4 .ob4-s-signin .ob4-gate-art{transform:translateY(calc((var(--gy) + .12)*-100%))}
+html.v4 .ob4-s-signin.is-wolf .ob4-gate-art{transform:translateY(-7%)}html.v4 .ob4-s-signin.is-wolf .ob4-signin-veil{background:linear-gradient(180deg,#0b111500 42%,#0b1115a0 52%,#0b1115f7 62%,#0b1115 70%)}
 html.v4 .ob4-signin-veil{position:absolute;inset:0;background:linear-gradient(180deg,#0b111500 30%,#0b1115b0 46%,#0b1115f7 60%,#0b1115 70%)}
 html.v4 .ob4-s-goal{background:var(--fg-page)}html.v4 .ob4-s-goal .ob4-road{height:72%;inset:0 0 auto;width:100%;object-fit:cover}
 html.v4 .ob4-goal-veil{position:absolute;inset:0;background:linear-gradient(180deg,#0b111500 24%,#0b1115a0 42%,#0b1115f7 56%,#0b1115 64%)}
@@ -42442,7 +42443,7 @@ html.v4 .ob4-goal{display:flex;align-items:center;justify-content:center;gap:16p
 html.v4 .ob4-goal-n{font-size:58px;line-height:58px;color:var(--fg-ink);font-variant-numeric:tabular-nums}
 html.v4 .ob4-step{flex:none;width:56px;height:56px;box-sizing:border-box;padding:0;border:solid transparent;border-width:9px;border-image:url(assets/forge/frame-iron.webp) 72/18px stretch;border-radius:0;background:#121b24 padding-box;color:#f3d48c;display:grid;place-items:center;cursor:pointer}
 html.v4 .ob4-step svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round}html.v4 .ob4-step:active{color:#ffe9a6;background-color:#1b2733}html.v4 .ob4-step:disabled{opacity:.4}
-html.v4 .ob4-relic-card .ob4-goal-k{color:#f3d48c}
+html.v4 .ob4-s-goal .ob4-relic-card img{object-position:50% 17%}html.v4 .ob4-relic-card .ob4-goal-k{color:#f3d48c}
 /* the license */
 html.v4 .ob4-lic{aspect-ratio:auto;height:176px;border-radius:0;background:none;box-shadow:none;overflow:visible;will-change:transform}
 html.v4 .ob4-lic::before{content:"";position:absolute;inset:6px;background:linear-gradient(120deg,#16202a,#0c1218 60%,#1a140c)}
@@ -42556,7 +42557,7 @@ html.v4 .ob4-s-board .ob4-title{font-size:20px;line-height:25px}html.v4 .ob4-flo
 @media (max-height:620px){
 html.v4 .ob4-root .ob4-s-source{gap:7px}html.v4 .ob4-s-source .ob4-src-opt{min-height:52px}html.v4 .ob4-s-source .ob4-src{gap:5px}html.v4 .ob4-title{font-size:20px;line-height:24px}html.v4 .ob4-lic{height:112px}html.v4 .ob4-lic::after{border-width:28px;border-image-width:28px}html.v4 .ob4-lic-bust{height:84px;width:82px}html.v4 .ob4-lic-main{left:102px;right:18px;top:18px;bottom:20px}html.v4 .ob4-lic-k{font-size:13px;line-height:17px;padding-right:40px}html.v4 .ob4-lic-name{font-size:21px;line-height:24px}html.v4 .ob4-lic-row{font-size:14px;line-height:18px;padding-right:22px}html.v4 .ob4-stamp{right:14px;top:14px;width:36px;height:43px;font-size:17px;line-height:43px}html.v4 .ob4-look{aspect-ratio:1.2}html.v4 .ob4-look span{left:4px;right:4px;padding-bottom:6px;font-size:13px;line-height:15px}html.v4 .ob4-stamp-big{font-size:28px;line-height:31px}
 html.v4 .ob4-body,html.v4 .ob4-root .ob4-say{font-size:16px;line-height:20px}html.v4 .ob4-relic{aspect-ratio:1.02}html.v4 .ob4-relic-front div{font-size:13px;line-height:15px}html.v4 .ob4-relic-front small{font-size:12px;line-height:14px}html.v4 .ob4-match{border-width:8px 11px}html.v4 .ob4-match-f{width:46px;height:46px}html.v4 .ob4-match-f img{width:38px;height:38px}html.v4 .ob4-hunt-copy{gap:5px}html.v4 .ob4-wolfhead{width:34px;height:34px}html.v4 .ob4-wolves{min-height:58px}
-html.v4 .ob4-goal-n{font-size:46px;line-height:46px}html.v4 .ob4-low{gap:7px}html.v4 .ob4-gate-copy{gap:2px}html.v4 .ob4-fine{font-size:13px;line-height:17px}
+html.v4 .ob4-s-signin.is-wolf .ob4-signin-veil{background:linear-gradient(180deg,#0b111500 30%,#0b1115a0 42%,#0b1115f2 54%,#0b1115 64%)}html.v4 .ob4-goal-n{font-size:46px;line-height:46px}html.v4 .ob4-low{gap:7px}html.v4 .ob4-gate-copy{gap:2px}html.v4 .ob4-fine{font-size:13px;line-height:17px}
 }
 html:not(.v4) .ob4-bg{display:none}
 /* ═══ W1656 (owner 2026-12-28: "Yes looks good, build it"): the boss page and the co-op hunt page in the forge look ═══ */
