@@ -78,17 +78,26 @@ describe('W1635 — the 8K Streak', () => {
     expect(b.me).toMatchObject({ rank: null, current: 0, days: 0 });
   });
 
-  it('a day not saved before midnight does not count, even when Apple Health has the steps', async () => {
+  it('the one-day cushion: yesterday still counts if the app is opened today; a whole day without the app ends it', async () => {
     at('2027-01-15T20:00:00Z');
     await post('ann', '2027-01-15', walk([9000], 14));
-    at('2027-01-17T20:00:00Z');   // walked on the 16th, never opened the app
-    expect((await post('ann', '2027-01-17', walk([9000, 15000, 9000], 14), { saved: ['2027-01-15', '2027-01-17'] })).me).toMatchObject({ current: 1, end: '2027-01-17' });
-    // a day opened at 5,000 steps and finished later is not saved either; the evening walk of a saved day still adds its steps
-    at('2027-01-18T20:00:00Z');
-    await post('ann', '2027-01-18', walk([5000], 17));
-    at('2027-01-19T20:00:00Z');
-    expect((await post('ann', '2027-01-19', walk([14000, 11000, 9000], 16), { saved: ['2027-01-17', '2027-01-19'] })).me).toMatchObject({ current: 1 });
-    expect(JSON.parse((db.prepare('SELECT days_json AS d FROM step_streaks').get() as { d: string }).d).slice(14)).toEqual([9000, 0, 14000, 5000, 9000]);
+    at('2027-01-17T07:59:00Z');   // the last minute of the 16th in San Diego: walked, not opened. Nothing is crossed out before it is lost
+    expect((await board('ann')).rows.map((r) => [r.days, r.alive])).toEqual([[1, true]]);
+    at('2027-01-17T08:10:00Z');   // ten minutes after midnight
+    expect((await board('ann')).rows.map((r) => [r.days, r.alive])).toEqual([[1, true]]);
+    expect((await post('ann', '2027-01-17', walk([9000, 15000, 200], 14), { saved: ['2027-01-15'] })).me).toMatchObject({ current: 2, end: '2027-01-16', alive: true });
+    at('2027-01-17T20:00:00Z');
+    await post('ann', '2027-01-17', walk([9000, 15000, 9000], 14), { saved: ['2027-01-15', '2027-01-17'] });
+    at('2027-01-20T20:00:00Z');   // walked on the 18th and 19th, no app at all on the 19th: the 18th is lost, the 19th is yesterday
+    expect((await post('ann', '2027-01-20', walk([9000, 15000, 9000, 9500, 9600, 9700], 14), { saved: ['2027-01-15', '2027-01-17', '2027-01-20'] })).me).toMatchObject({ days: 3, current: 2, end: '2027-01-20' });
+    // a day opened at 5,000 and finished later counts the next day; yesterday really under 8,000 ends it
+    at('2027-01-21T20:00:00Z');
+    await post('ann', '2027-01-21', walk([5000], 20));
+    at('2027-01-22T20:00:00Z');
+    expect((await post('ann', '2027-01-22', walk([11000, 100], 20), { saved: [] })).me).toMatchObject({ current: 3, end: '2027-01-21' });
+    at('2027-01-23T20:00:00Z');
+    expect((await post('ann', '2027-01-23', walk([7999, 100], 21), { saved: [] })).me).toMatchObject({ current: 0 });
+    expect(JSON.parse((db.prepare('SELECT days_json AS d FROM step_streaks').get() as { d: string }).d).slice(14)).toEqual([9000, 15000, 9000, 0, 9600, 9700, 11000, 7999, 100]);
   });
 
   it('a day saved on the phone while our server was down still counts when it arrives', async () => {
@@ -99,18 +108,18 @@ describe('W1635 — the 8K Streak', () => {
     expect((await post('ann', '2027-01-15', walk(n(4), 11), { saved: ['2027-01-13', '2027-01-14', '2027-01-15'] })).me).toMatchObject({ current: 4, alive: true });
   });
 
-  it('through January 10 the first open counts the days before it; after that, and from build 825, only the day itself', async () => {
+  it('through January 10 the first open counts the days before it; after that, and from build 825, only that day and the one before', async () => {
     at('2027-01-10T20:00:00Z');
     expect((await post('ann', '2027-01-10', walk(n(10)), { saved: [], first: '2027-01-10' })).me).toMatchObject({ current: 10 });
     at('2027-01-11T20:00:00Z');
-    expect((await post('bo', '2027-01-11', walk(n(11)), { saved: [], first: '2027-01-11' })).me).toMatchObject({ current: 1 });
-    expect((await post('cy', '2027-01-11', walk(n(11)), { saved: null })).me).toMatchObject({ current: 1 });
+    expect((await post('bo', '2027-01-11', walk(n(11)), { saved: [], first: '2027-01-11' })).me).toMatchObject({ current: 2 });
+    expect((await post('cy', '2027-01-11', walk(n(11)), { saved: null })).me).toMatchObject({ current: 2 });
     // a first open by the 10th does not cover the days after it
     at('2027-01-13T20:00:00Z');
-    expect((await post('ann', '2027-01-13', walk(n(13)), { saved: ['2027-01-11', '2027-01-13'], first: '2027-01-13' })).me).toMatchObject({ days: 11, current: 1, alive: false });
+    expect((await post('ann', '2027-01-13', walk(n(13)), { saved: ['2027-01-13'], first: '2027-01-13' })).me).toMatchObject({ days: 10, current: 2, alive: false });
   });
 
-  it('through January 10 a day finished after the last open still counts; from January 11 it does not', async () => {
+  it('through January 10 a day finished after the last open still counts, however late; from January 11 only by the next day', async () => {
     // opened at 5,129 on the 1st, walked on to 9,172, next opened ten minutes after midnight
     at('2027-01-01T09:00:00Z');
     expect((await post('ann', '2027-01-01', walk([5129]), { saved: [], first: '2027-01-01', tz: 660 })).me).toMatchObject({ current: 0, rank: null });
@@ -125,8 +134,8 @@ describe('W1635 — the 8K Streak', () => {
     await post('bo', '2027-01-10', walk([9000, 300], 8), { saved: ['2027-01-09'], first: '2027-01-09' });
     at('2027-01-11T20:00:00Z');
     expect((await post('bo', '2027-01-11', walk([9000, 9100, 200], 8), { saved: ['2027-01-09'] })).me).toMatchObject({ current: 2, end: '2027-01-10' });
-    at('2027-01-12T20:00:00Z');
-    expect((await post('bo', '2027-01-12', walk([9000, 9100, 9000, 200], 8), { saved: ['2027-01-09'] })).me).toMatchObject({ current: 0, days: 2 });
+    at('2027-01-13T20:00:00Z');
+    expect((await post('bo', '2027-01-13', walk([9000, 9100, 9000, 9000, 200], 8), { saved: ['2027-01-09'] })).me).toMatchObject({ current: 1, end: '2027-01-12', days: 2 });
   });
 
   it('a new phone that knows fewer days, or lower numbers, never shortens a streak', async () => {
@@ -160,15 +169,17 @@ describe('W1635 — the 8K Streak', () => {
     expect(b.me).toMatchObject({ rank: 3, current: 3 });
   });
 
-  it("the skull falls at the hunter's own midnight", async () => {
+  it("the skull falls at the hunter's own midnight, once the day after can no longer be saved", async () => {
     at('2027-01-08T20:00:00Z');                                                   // 5 AM on the 9th in Tokyo
-    await post('ann', '2027-01-09', walk(n(9)), { tz: 540 });                     // last day: the 9th, so the 10th is hers to save
-    at('2027-01-10T14:59:00Z'); expect((await board('ann')).rows[0].alive).toBe(true);
-    at('2027-01-10T15:01:00Z'); expect((await board('ann')).rows[0]).toMatchObject({ days: 9, alive: false });
+    await post('ann', '2027-01-09', walk(n(9)), { tz: 540 });                     // last day: the 9th; the 10th can be saved through the 11th
+    at('2027-01-10T20:00:00Z');
+    await post('bo', '2027-01-10', walk(n(9)), { tz: -480 });                     // San Diego: the 11th ends at 8:00 UTC on the 12th
+    const row = async (a: string) => (await board('ann')).rows.find((r) => r.alias === a)!;
+    at('2027-01-11T14:59:00Z'); expect((await row('ANN')).alive).toBe(true);
+    at('2027-01-11T15:01:00Z'); expect(await row('ANN')).toMatchObject({ days: 9, alive: false });
     expect((await board('ann')).me).toMatchObject({ current: 0, rank: null, days: 9 });
-    await post('bo', '2027-01-10', walk(n(9)), { tz: -480 });                     // San Diego: the 10th ends at 8:00 UTC on the 11th
-    at('2027-01-11T07:59:00Z'); expect((await board('bo')).rows.find((r) => r.alias === 'BO')!.alive).toBe(true);
-    at('2027-01-11T08:01:00Z'); expect((await board('bo')).rows.find((r) => r.alias === 'BO')!.alive).toBe(false);
+    at('2027-01-12T07:59:00Z'); expect((await row('BO')).alive).toBe(true);
+    at('2027-01-12T08:01:00Z'); expect((await row('BO')).alive).toBe(false);
   });
 
   it('there is no last day: a streak runs on through New Year 2028', async () => {

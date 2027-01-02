@@ -3,11 +3,11 @@
  *
  * Owner 2026-12-27: "How many consecutive days you can walk 8,000 steps", "like the Ironman high scores on osrs", "you can try
  * again but the streak starts over so you have to climb again". The rules he settled the same day:
- *   - a day counts when its 8,000 steps were in the app before the hunter's own midnight ("forgetting to open the app will kill
- *     a streak"); the phone says which days it saved in time, so our server being down never ends a streak;
+ *   - a day counts when its 8,000 steps are in the app by the end of the NEXT day on the hunter's own clock (W1713, his word
+ *     2027-01-01: "build the one-day cushion"; it was that same midnight); a whole day without the app still ends a streak; the
+ *     phone says which days it saved in time, so our server being down never ends one;
  *   - a hunter who opens the app by January 10 has every day from January 1 through January 10 counted from Apple Health, whenever
- *     the phone sends it (owner 2027-01-01: "I thought it would count it for the first 10 days?"); from January 11 the day before
- *     is lost unless it was saved in time;
+ *     the phone sends it (owner 2027-01-01: "I thought it would count it for the first 10 days?");
  *   - every streak has its own row; an ended one stays, crossed out, from 7 days up;
  *   - there is no last day: the board never resets.
  */
@@ -38,7 +38,7 @@ export function streakDayKey(index: number): string {
 
 /**
  * The stored days and the phone's days together; a day is only ever raised. A past day is taken when the phone saved it in time
- * (`saved`), when it is one of the first ten and the first open was made by January 10, or when it already counts here (a later walk adds its steps).
+ * (`saved`), when it is yesterday (the one-day cushion), when it is one of the first ten and the first open was made by January 10, or when it already counts here (a later walk adds its steps).
  */
 export function mergeStreakDays(stored: unknown, sent: unknown, today: number, saved: unknown, firstDay: number): number[] {
   const out: number[] = [];
@@ -50,7 +50,7 @@ export function mergeStreakDays(stored: unknown, sent: unknown, today: number, s
       const i = streakDayIndex(key);
       if (i === null || i < 0 || i > today) continue;
       if (typeof raw !== 'number' || !Number.isFinite(raw) || raw <= 0) continue;
-      const inTime = i === today || kept.has(i) || out[i] >= STREAK_GOAL || (firstDay <= STREAK_GRACE_INDEX && i <= STREAK_GRACE_INDEX);
+      const inTime = i >= today - 1 || kept.has(i) || out[i] >= STREAK_GOAL || (firstDay <= STREAK_GRACE_INDEX && i <= STREAK_GRACE_INDEX);
       if (inTime) out[i] = Math.max(out[i], Math.min(Math.floor(raw), STEP_TOTAL_PER_DAY_CEILING));
     }
   }
@@ -75,7 +75,7 @@ export function streakRuns(days: number[], from: number, today: number): { runs:
   return { runs, best, cur };
 }
 
-/** When a streak whose last day is `end` is over: the midnight that closes the day after it, on the hunter's clock (`tz` = minutes ahead of UTC). */
+/** When a streak whose last day is `end` is over: the day after it can still be saved on the day after that, so the midnight that closes that one, on the hunter's clock (`tz` = minutes ahead of UTC). */
 export function streakAliveUntil(end: string, tz: number): number {
-  return T0 + ((streakDayIndex(end) as number) + 2) * DAY - tz * 60_000;
+  return T0 + ((streakDayIndex(end) as number) + 3) * DAY - tz * 60_000;
 }

@@ -6,7 +6,7 @@
  *
  * The phone sends its daily steps (Apple Health only, the days the Steps board already sums) and the server counts, so an old
  * app or a new phone cannot report a streak it did not walk. Days before the hunter joined do not count (the W1197 worry: a
- * stranger's first Apple Health read must not put them on top of the board). Build 825 sends no `saved`: only today counts then.
+ * stranger's first Apple Health read must not put them on top of the board). Build 825 sends no `saved`: only today and yesterday count then.
  */
 import type { Env } from '../env';
 import type { SessionPayload } from '../session-jwt';
