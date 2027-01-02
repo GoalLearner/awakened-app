@@ -158,3 +158,21 @@ for (const [w, h, lang] of [[320, 568, ''], [375, 667, 'de'], [390, 844, 'ja'], 
     if (close) { await page.locator('.mw ' + close).click(); await expect(page.locator('.mw')).toHaveCount(0); }
   }
 });
+
+// W1710 — owner 2027-01-01: "Investigate why the frame went missing on his" (the co-op win on his iPhone). Safari does not count a
+// border picture as something to draw: a frame on a layer of its own whose border colour is fully transparent is left out. Every
+// frame keeps a colour nobody can see instead, and this finds the next one that does not.
+test('no painted frame has a fully transparent border: an iPhone would not draw it', async ({ page }) => {
+  await boot(page);
+  const bad = await page.evaluate(() => {
+    const out: string[] = []; let seen = 0;
+    const walk = (rules: CSSRuleList) => [...rules].forEach((r: any) => {
+      if (r.cssRules && !r.selectorText) return walk(r.cssRules);
+      if (!r.style || !/url\(|var\(/.test(r.style.borderImageSource || r.style.borderImage || '')) return;
+      seen++; if (/transparent|rgba\(0, 0, 0, 0\)/.test(r.style.borderTopColor)) out.push(r.selectorText);
+    });
+    [...document.styleSheets].forEach((s) => { try { walk(s.cssRules); } catch (_) {} });
+    return { seen, out };
+  });
+  expect(bad.seen).toBeGreaterThan(150); expect(bad.out).toEqual([]);
+});
