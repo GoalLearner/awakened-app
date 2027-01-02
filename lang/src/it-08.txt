@@ -555,8 +555,8 @@
 ~REWARDS|PREMI
 ~Rally horn sent to {0} hunter{1}|Corno di raccolta inviato a {0} cacciatori
 ~Rank|Rango
-~Reach 8,000 and open Awakened before midnight, or the day is lost.|Raggiungi 8.000 e apri Awakened prima di mezzanotte, o il giorno è perso.
-~Reach 8,000 steps and open Awakened before midnight.|Raggiungi 8.000 passi e apri Awakened prima di mezzanotte.
+~Reach 8,000, then open Awakened that day or the next.|Raggiungi 8.000, poi apri Awakened quel giorno o il successivo.
+~Reach 8,000 steps today, then open Awakened.|Raggiungi 8.000 passi oggi, poi apri Awakened.
 ~Reach A|Raggiungi A
 ~Reach C|Raggiungi C
 ~Reach S|Raggiungi S
@@ -894,3 +894,8 @@
 ~{0} steps · opens at {1}-rank|{0} passi · si apre al rango {1}
 ~Set my goal|Imposta l’obiettivo
 ~Sign-in expired. Please sign in again.|Accesso scaduto. Accedi di nuovo.
+~The top of the tower.|La cima della torre.
+~A harder climb from floor 100|Una salita più dura dal piano 100
+~Floors 100 to 105 are stronger, and each one is harder than the last. Bring mythics, fully upgraded relics and many shadows. Floors you have beaten stay beaten.|I piani da 100 a 105 sono più forti, e ognuno è più duro del precedente. Porta mitici, reliquie potenziate al massimo e tante ombre. I piani già battuti restano battuti.
+~8K Challenge: a day to spare|Sfida 8K: un giorno di margine
+~Walk your 8,000 steps, then open the app that day or the next, and the day counts.|Fai i tuoi 8.000 passi, poi apri l’app quel giorno o il successivo, e il giorno conta.

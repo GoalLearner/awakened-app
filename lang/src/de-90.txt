@@ -232,7 +232,7 @@
 ~From January 1, reach 8,000 steps every day and open the app before midnight to save it. Miss one day and the streak ends, but its row stays on the board, crossed out.|Ab dem 1. Januar: Schaff jeden Tag 8.000 Schritte und öffne die App vor Mitternacht, um den Tag zu sichern. Ein verpasster Tag beendet die Serie, aber ihre Zeile bleibt durchgestrichen auf der Tafel.
 ~8K Challenge rules|Regeln der 8K-Challenge
 ~Walk 8,000 steps every day, starting January 1, 2027.|Geh ab dem 1. Januar 2027 jeden Tag 8.000 Schritte.
-~Reach 8,000 and open Awakened before midnight, or the day is lost.|Schaff 8.000 und öffne Awakened vor Mitternacht, sonst ist der Tag verloren.
+~Reach 8,000, then open Awakened that day or the next.|Schaff 8.000 und öffne Awakened am selben oder am nächsten Tag.
 ~Miss one day and the streak ends. No exceptions.|Ein verpasster Tag beendet die Serie. Keine Ausnahmen.
 ~Ended streaks of 7 days or more stay on the board, crossed out.|Beendete Serien ab 7 Tagen bleiben durchgestrichen auf der Tafel.
 ~Start again any time. Each streak gets its own row.|Fang jederzeit neu an. Jede Serie bekommt ihre eigene Zeile.
@@ -241,7 +241,7 @@
 ~60 days in one streak earns the Boots of the Sixty-Day March.|60 Tage in einer Serie bringen dir die Stiefel des Sechzig-Tage-Marsches.
 ~Late start? Open the app by January 10 and your days since January 1 count.|Später dran? Öffne die App bis zum 10. Januar, dann zählen deine Tage seit dem 1. Januar.
 ~Your {0}-day streak|Deine Serie: {0} Tage
-~Reach 8,000 steps and open Awakened before midnight.|Schaff 8.000 Schritte und öffne Awakened vor Mitternacht.
+~Reach 8,000 steps today, then open Awakened.|Schaff heute 8.000 Schritte und öffne dann Awakened.
 ~Board|Forum
 ~Top|Top
 ~Idea|Idee
@@ -724,3 +724,8 @@
 ~{0} steps · opens at {1}-rank|{0} Schritte · öffnet ab Rang {1}
 ~Set my goal|Ziel setzen
 ~Sign-in expired. Please sign in again.|Anmeldung abgelaufen. Melde dich noch einmal an.
+~The top of the tower.|Die Spitze des Turms.
+~A harder climb from floor 100|Ab Etage 100 wird es härter
+~Floors 100 to 105 are stronger, and each one is harder than the last. Bring mythics, fully upgraded relics and many shadows. Floors you have beaten stay beaten.|Die Etagen 100 bis 105 sind stärker, und jede ist härter als die davor. Bring mythische und voll verbesserte Relikte und viele Schatten mit. Besiegte Etagen bleiben besiegt.
+~8K Challenge: a day to spare|8K-Challenge: ein Tag Reserve
+~Walk your 8,000 steps, then open the app that day or the next, and the day counts.|Geh deine 8.000 Schritte und öffne die App am selben oder am nächsten Tag, dann zählt der Tag.

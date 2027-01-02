@@ -198,7 +198,7 @@
 ~From January 1, reach 8,000 steps every day and open the app before midnight to save it. Miss one day and the streak ends, but its row stays on the board, crossed out.|1월 1일부터 매일 8,000걸음을 채우고 자정 전에 앱을 열어 저장하세요. 하루를 놓치면 연속 기록은 끝나지만, 줄이 그어진 채 순위표에 남습니다.
 ~8K Challenge rules|8K 챌린지 규칙
 ~Walk 8,000 steps every day, starting January 1, 2027.|2027년 1월 1일부터 매일 8,000걸음을 걸으세요.
-~Reach 8,000 and open Awakened before midnight, or the day is lost.|8,000걸음을 채우고 자정 전에 Awakened를 여세요. 그러지 않으면 그날은 사라집니다.
+~Reach 8,000, then open Awakened that day or the next.|8,000걸음을 채우고 그날이나 다음 날 Awakened를 여세요.
 ~Miss one day and the streak ends. No exceptions.|하루를 놓치면 연속 기록이 끝납니다. 예외는 없습니다.
 ~Ended streaks of 7 days or more stay on the board, crossed out.|끝난 기록도 7일 이상이면 줄이 그어진 채 순위표에 남습니다.
 ~Start again any time. Each streak gets its own row.|언제든 다시 시작하세요. 연속 기록마다 줄이 따로 생깁니다.
@@ -207,7 +207,7 @@
 ~60 days in one streak earns the Boots of the Sixty-Day March.|한 번에 60일을 이어 가면 예순 날 행군의 장화를 얻습니다.
 ~Late start? Open the app by January 10 and your days since January 1 count.|늦게 시작했나요? 1월 10일까지 앱을 열면 1월 1일부터의 날이 인정됩니다.
 ~Your {0}-day streak|나의 {0}일 연속 기록
-~Reach 8,000 steps and open Awakened before midnight.|8,000걸음을 채우고 자정 전에 Awakened를 여세요.
+~Reach 8,000 steps today, then open Awakened.|오늘 8,000걸음을 채우고 Awakened를 여세요.
 ~Board|순위표
 ~{0} · {1} hunters|{0} · 헌터 {1}명
 ~{0} · {1} hunter|{0} · 헌터 {1}명
@@ -599,3 +599,8 @@
 ~{0} steps · opens at {1}-rank|{0}걸음 · {1}랭크에 열림
 ~Set my goal|목표 정하기
 ~Sign-in expired. Please sign in again.|로그인이 만료되었습니다. 다시 로그인해 주세요.
+~The top of the tower.|탑의 꼭대기.
+~A harder climb from floor 100|100층부터 더 험해진 길
+~Floors 100 to 105 are stronger, and each one is harder than the last. Bring mythics, fully upgraded relics and many shadows. Floors you have beaten stay beaten.|100층부터 105층까지 더 강해졌고, 올라갈수록 더 어렵습니다. 신화 유물, 최대로 강화한 유물, 많은 그림자를 준비하세요. 이미 깬 층은 그대로 남습니다.
+~8K Challenge: a day to spare|8K 챌린지: 하루의 여유
+~Walk your 8,000 steps, then open the app that day or the next, and the day counts.|8,000걸음을 걷고 그날이나 다음 날 앱을 열면 그날이 인정됩니다.

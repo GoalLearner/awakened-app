@@ -4,7 +4,7 @@
  * Owner 2026-12-27: "How many consecutive days you can walk 8,000 steps in the high scores", "like the Ironman high scores on
  * osrs", "you can try again but the streak starts over so you have to climb again", "Thinking of just combining 100K club and
  * Hall of Fame", "Fix this so it doesn't allow to scroll too high or too low".
- * W1635 — his rules: a day is saved in the app before midnight or it is lost; an ended streak keeps its own row, crossed out; no zeroes.
+ * W1635 — his rules: a day is saved in the app that day or the next (W1713, W1715) or it is lost; an ended streak keeps its own row, crossed out; no zeroes.
  */
 import { test, expect, Page } from '@playwright/test';
 
@@ -94,18 +94,24 @@ test('the streak just ended: the skull, the best, and how to start again', async
   await expect(page.locator('#lb-sk8 .sk8-ring .sk8-skull')).toBeVisible();
 });
 
-test('a day Apple Health knows but the app did not save before midnight does not count', async ({ page }) => {
+test('the one-day cushion: yesterday\u2019s 8,000 seen today counts, on the phone too', async ({ page }) => {
   await open(page, '2027-01-14T14:00:00', { '2027-01-12': 9000, '2027-01-13': 15000, '2027-01-14': 100 }, 'streak-8k', { saved: { '2027-01-12': 9000 } });
+  await expect(page.locator('#lb-sk8 h3')).toHaveText('2 days in a row');
+  expect((await page.evaluate(() => (window as any).__sent.slice(-1)[0]))[2].saved).toEqual(['2027-01-12', '2027-01-13']);
+});
+
+test('a day nobody opened the app for, and not on the day after either, does not count', async ({ page }) => {
+  await open(page, '2027-01-14T14:00:00', { '2027-01-11': 9000, '2027-01-12': 15000, '2027-01-13': 300, '2027-01-14': 100 }, 'streak-8k', { saved: { '2027-01-11': 9000 } });
   await expect(page.locator('#lb-sk8 h3')).toHaveText('0 days in a row');
   const last = await page.evaluate(() => (window as any).__sent.slice(-1)[0]);
-  expect(last[2].saved).toEqual(['2027-01-12']);
+  expect(last[2].saved).toEqual(['2027-01-11']);
   // reaching 8,000 in the app saves the day on the spot
   await page.evaluate(() => (window as any).__sk8.steps(8000));
   await page.locator('[data-lb-tab="friends"]').click();
   await page.locator('[data-lb-tab="streak-8k"]').click();
   await expect(page.locator('#lb-sk8 h3')).toHaveText('1 day in a row');
   await expect(page.locator('#lb-sk8 .sk8-ln')).toContainText('Today is saved');
-  expect(await page.evaluate(() => (window as any).__sent.slice(-1)[0][2].saved)).toEqual(['2027-01-12', '2027-01-14']);
+  expect(await page.evaluate(() => (window as any).__sent.slice(-1)[0][2].saved)).toEqual(['2027-01-11', '2027-01-14']);
 });
 
 test('our server is down: the days saved on the phone keep counting, and go out when it answers', async ({ page }) => {
@@ -124,7 +130,7 @@ test('the small i opens the rules; the January 10 line leaves after it', async (
   await page.locator('.sk8-i').click();
   await expect(page.locator('#sk8-rules li')).toHaveCount(10);
   await expect(page.locator('#sk8-rules')).toContainText('Anyone can earn the boots. Members can wear them.');   // W1694
-  await expect(page.locator('#sk8-rules')).toContainText('open Awakened before midnight');
+  await expect(page.locator('#sk8-rules')).toContainText('open Awakened that day or the next');
   await expect(page.locator('#sk8-rules .sk8-end .sk8-skull')).toBeVisible();
   await expect(page.locator('#sk8-rules .sk8-end')).toHaveText('Miss one day and the streak ends. No exceptions.');
   await page.locator('#sk8-rules .sk8-rx').click();

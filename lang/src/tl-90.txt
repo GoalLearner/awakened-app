@@ -196,7 +196,7 @@
 ~From January 1, reach 8,000 steps every day and open the app before midnight to save it. Miss one day and the streak ends, but its row stays on the board, crossed out.|Mula Enero 1, abutin ang 8,000 hakbang araw-araw at buksan ang app bago maghatinggabi para ma-save. Isang araw lang na pumalya at tapos na ang streak, pero mananatili ang hanay nito sa board, may guhit.
 ~8K Challenge rules|Mga tuntunin ng 8K Challenge
 ~Walk 8,000 steps every day, starting January 1, 2027.|Maglakad ng 8,000 hakbang araw-araw, simula Enero 1, 2027.
-~Reach 8,000 and open Awakened before midnight, or the day is lost.|Umabot sa 8,000 at buksan ang Awakened bago maghatinggabi, kung hindi, wala na ang araw.
+~Reach 8,000, then open Awakened that day or the next.|Umabot sa 8,000, tapos buksan ang Awakened sa araw na iyon o sa susunod.
 ~Miss one day and the streak ends. No exceptions.|Isang araw lang na pumalya at tapos na ang streak. Walang eksepsiyon.
 ~Ended streaks of 7 days or more stay on the board, crossed out.|Mananatili sa board, may guhit, ang mga natapos na streak na 7 araw o higit pa.
 ~Start again any time. Each streak gets its own row.|Magsimula ulit kahit kailan. May sariling hanay ang bawat streak.
@@ -205,7 +205,7 @@
 ~60 days in one streak earns the Boots of the Sixty-Day March.|Makukuha sa 60 araw sa isang streak ang Boots of the Sixty-Day March.
 ~Late start? Open the app by January 10 and your days since January 1 count.|Nahuli ng simula? Buksan ang app hanggang Enero 10 at bilang ang mga araw mo mula Enero 1.
 ~Your {0}-day streak|Ang {0}-day streak mo
-~Reach 8,000 steps and open Awakened before midnight.|Umabot sa 8,000 hakbang at buksan ang Awakened bago maghatinggabi.
+~Reach 8,000 steps today, then open Awakened.|Umabot sa 8,000 hakbang ngayon, tapos buksan ang Awakened.
 ~Board|Board
 ~{0} · {1} hunters|{0} · {1} hunter
 ~{0} · {1} hunter|{0} · {1} hunter
@@ -468,3 +468,8 @@
 ~{0} steps · opens at {1}-rank|{0} hakbang · bukas sa {1}-rank
 ~Set my goal|Itakda ang goal ko
 ~Sign-in expired. Please sign in again.|Nag-expire ang sign-in. Mag-sign in ulit.
+~The top of the tower.|Ang tuktok ng tore.
+~A harder climb from floor 100|Mas mahirap na akyat mula floor 100
+~Floors 100 to 105 are stronger, and each one is harder than the last. Bring mythics, fully upgraded relics and many shadows. Floors you have beaten stay beaten.|Mas malakas na ang floor 100 hanggang 105, at bawat isa ay mas mahirap kaysa sa nauna. Magdala ng mga mythic, relic na todo ang upgrade, at maraming shadow. Ang mga natalo mong floor ay mananatiling talo.
+~8K Challenge: a day to spare|8K Challenge: may isang araw na palugit
+~Walk your 8,000 steps, then open the app that day or the next, and the day counts.|Lakarin ang 8,000 hakbang mo, buksan ang app sa araw na iyon o sa susunod, at bilang ang araw.

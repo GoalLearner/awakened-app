@@ -33,7 +33,7 @@ test('an old hunter on January 1: greeted once, and the button opens the 8K Chal
   await expect(box(page)).toHaveAttribute('data-context', 'sk8hello');
   await expect(lines(page)).toHaveText(['Happy New Year, hunter. Good to see you again.', 'The 8K Challenge has begun: 8,000 steps a day, every day.']);
   await page.locator('.fa-coach-sheet').click({ position: { x: 60, y: 120 } });
-  await expect(lines(page)).toHaveText(['Reach 8,000 and open Awakened before midnight, or the day is lost.', '60 days in one streak earns the Boots of the Sixty-Day March.', 'Anyone can earn the boots. Members can wear them.']);
+  await expect(lines(page)).toHaveText(['Reach 8,000, then open Awakened that day or the next.', '60 days in one streak earns the Boots of the Sixty-Day March.', 'Anyone can earn the boots. Members can wear them.']);
   await expect.poll(() => page.locator('.fa-coach-art').evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0);
   await page.locator('#fa-coach-cta').click();
   await expect(box(page)).toBeHidden();
@@ -71,7 +71,7 @@ for (const [lang, w, h] of [['en', 320, 568], ['es', 320, 568], ['fr', 320, 568]
       if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/${lang}-${w}-${n}.png` });
       const m = await page.evaluate(() => { const s = document.querySelector('.fa-coach-sheet')!, r = s.getBoundingClientRect(), f = document.querySelector('.fa-coach-figure')!.getBoundingClientRect(); const c = document.getElementById('fa-coach-cta'), l = document.getElementById('fa-coach-later'); const rows = (e: Element | null) => { if (!e) return 1; const g = document.createRange(); g.selectNodeContents(e); return new Set([...g.getClientRects()].map((q) => Math.round(q.top))).size; }; return { rows: Math.max(rows(c), rows(l)), cta: c ? (() => { const g = document.createRange(); g.selectNodeContents(c); return Math.round(g.getBoundingClientRect().width - c.clientWidth); })() : 0, side: s.scrollWidth - s.clientWidth, top: f.top, bottom: innerHeight - r.bottom, left: r.left, right: innerWidth - r.right }; });
       expect(m.side).toBeLessThanOrEqual(0); expect(m.cta).toBeLessThanOrEqual(0); expect(m.rows).toBe(1); expect(m.top).toBeGreaterThanOrEqual(-24); for (const k of ['bottom', 'left', 'right'] as const) expect(m[k], k).toBeGreaterThanOrEqual(0);
-      if (lang !== 'en') expect(await page.locator('.fa-coach-sheet').innerText()).not.toMatch(/Happy New Year|has begun|Late start|before midnight|Anyone can|See the challenge|Later|Tap to/);
+      if (lang !== 'en') expect(await page.locator('.fa-coach-sheet').innerText()).not.toMatch(/Happy New Year|has begun|Late start|that day or the next|Anyone can|See the challenge|Later|Tap to/);
       if (n === 1) await page.locator('.fa-coach-sheet').click({ position: { x: 60, y: 120 } });
     }
   });

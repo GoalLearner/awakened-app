@@ -209,7 +209,7 @@
 ~From January 1, reach 8,000 steps every day and open the app before midnight to save it. Miss one day and the streak ends, but its row stays on the board, crossed out.|1月1日から毎日8,000歩を歩き、夜12時までにアプリを開いて保存しよう。1日逃すと連続は終わるが、記録は線を引かれてランキングに残る。
 ~8K Challenge rules|8千歩チャレンジのルール
 ~Walk 8,000 steps every day, starting January 1, 2027.|2027年1月1日から毎日8,000歩を歩く。
-~Reach 8,000 and open Awakened before midnight, or the day is lost.|8,000歩を達成し、夜12時までにAwakenedを開く。開かないとその日は無効。
+~Reach 8,000, then open Awakened that day or the next.|8,000歩を達成し、その日か翌日にAwakenedを開く。
 ~Miss one day and the streak ends. No exceptions.|1日でも逃すと連続は終わり。例外なし。
 ~Ended streaks of 7 days or more stay on the board, crossed out.|途切れた記録は、7日以上なら線を引かれてランキングに残る。
 ~Start again any time. Each streak gets its own row.|いつでも再挑戦できる。連続ごとに別の行で記録される。
@@ -218,7 +218,7 @@
 ~60 days in one streak earns the Boots of the Sixty-Day March.|1回の連続で60日に達すると「六十日行軍のブーツ」が手に入る。
 ~Late start? Open the app by January 10 and your days since January 1 count.|出遅れても大丈夫。1月10日までにアプリを開けば、1月1日からの日数が数えられる。
 ~Your {0}-day streak|{0}日連続中
-~Reach 8,000 steps and open Awakened before midnight.|8,000歩を達成して、夜12時までにAwakenedを開こう。
+~Reach 8,000 steps today, then open Awakened.|今日8,000歩を達成して、Awakenedを開こう。
 ~Board|掲示板
 ~{0} · {1} hunters|{0} · ハンター{1}人
 ~{0} · {1} hunter|{0} · ハンター{1}人
@@ -694,3 +694,8 @@
 ~{0} steps · opens at {1}-rank|{0}歩 · {1}ランクで解放
 ~Set my goal|この目標にする
 ~Sign-in expired. Please sign in again.|サインインの期限が切れました。もう一度サインインしてください。
+~The top of the tower.|塔の頂へ。
+~A harder climb from floor 100|100階からさらに険しく
+~Floors 100 to 105 are stronger, and each one is harder than the last. Bring mythics, fully upgraded relics and many shadows. Floors you have beaten stay beaten.|100階から105階が強くなり、上の階ほど手ごわくなりました。ミシック、最大まで強化した遺物、そして多くの影を連れて挑もう。倒した階はそのまま残ります。
+~8K Challenge: a day to spare|8千歩チャレンジ：1日の猶予
+~Walk your 8,000 steps, then open the app that day or the next, and the day counts.|8,000歩を歩き、その日か翌日にアプリを開けば、その日が数えられます。

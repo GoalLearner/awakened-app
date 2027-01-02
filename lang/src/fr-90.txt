@@ -228,7 +228,7 @@
 ~From January 1, reach 8,000 steps every day and open the app before midnight to save it. Miss one day and the streak ends, but its row stays on the board, crossed out.|Dès le 1er janvier, atteins 8 000 pas chaque jour et ouvre l’app avant minuit pour l’enregistrer. Un jour manqué et la série s’arrête, mais sa ligne reste au tableau, barrée.
 ~8K Challenge rules|Règles du Défi 8K
 ~Walk 8,000 steps every day, starting January 1, 2027.|Fais 8 000 pas chaque jour dès le 1er janvier 2027.
-~Reach 8,000 and open Awakened before midnight, or the day is lost.|Atteins 8 000 et ouvre Awakened avant minuit, sinon le jour est perdu.
+~Reach 8,000, then open Awakened that day or the next.|Atteins 8 000, puis ouvre Awakened le jour même ou le lendemain.
 ~Miss one day and the streak ends. No exceptions.|Un jour manqué et la série s’arrête. Sans exception.
 ~Ended streaks of 7 days or more stay on the board, crossed out.|Les séries finies de 7 jours ou plus restent au tableau, barrées.
 ~Start again any time. Each streak gets its own row.|Recommence quand tu veux. Chaque série a sa propre ligne.
@@ -237,7 +237,7 @@
 ~60 days in one streak earns the Boots of the Sixty-Day March.|60 jours dans une même série donnent les Bottes de la Marche des soixante jours.
 ~Late start? Open the app by January 10 and your days since January 1 count.|En retard ? Ouvre l’app d’ici le 10 janvier et tes jours depuis le 1er janvier comptent.
 ~Your {0}-day streak|Ta série de {0} jours
-~Reach 8,000 steps and open Awakened before midnight.|Atteins 8 000 pas et ouvre Awakened avant minuit.
+~Reach 8,000 steps today, then open Awakened.|Atteins 8 000 pas aujourd’hui, puis ouvre Awakened.
 ~Board|Forum
 ~Top|Top
 ~Idea|Idée
@@ -719,3 +719,8 @@
 ~{0} steps · opens at {1}-rank|{0} pas · s’ouvre au rang {1}
 ~Set my goal|Fixer mon objectif
 ~Sign-in expired. Please sign in again.|La connexion a expiré. Reconnecte-toi.
+~The top of the tower.|Le sommet de la tour.
+~A harder climb from floor 100|Une montée plus rude dès l’étage 100
+~Floors 100 to 105 are stronger, and each one is harder than the last. Bring mythics, fully upgraded relics and many shadows. Floors you have beaten stay beaten.|Les étages 100 à 105 sont plus forts, et chacun est plus dur que le précédent. Viens avec des mythiques, des reliques améliorées au maximum et beaucoup d’ombres. Les étages vaincus restent vaincus.
+~8K Challenge: a day to spare|Défi 8K : un jour de marge
+~Walk your 8,000 steps, then open the app that day or the next, and the day counts.|Fais tes 8 000 pas, puis ouvre l’app le jour même ou le lendemain, et le jour compte.

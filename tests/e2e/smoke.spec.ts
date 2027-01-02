@@ -11228,59 +11228,80 @@ test.describe('CC · The Shadow Army drops like a pet (W1035 · W1047)', () => {
     expect(fresh.maxShown).toBeLessThanOrEqual(Math.ceil(fresh.foeMax));
   });
 
-  // W1069 — owner 2026-10-16: "if you have max gear and all the shadows it should 100% win rate. If you
-  // have max gear alone and no shadows it should be 50% win rate and gets easier with the more shadows".
-  test('W1069 — floor 100: the max relic set wins about half alone, more with every few shadows, nearly always with all nineteen', async ({ page }) => {
+  // W1714 — owner 2027-01-02: "The need to get mystic items and fully upgrade their S-tier items to defeat floors 100-105 should be
+  // the goal. Also the need to get S-Tier and accumulate shadows" (it was W1069's half alone, always with every shadow). No lock.
+  // The four mythics: the cape, the 60-day boots, the floor 100 ring, the Gatewarden's helm.
+  const MYTHS = { cape: 'sunbreaker_mantle', boots: 'boots_of_the_sixty_day_march', ring: 'signet_of_the_second_awakened', helm: 'gatewarden_helm' };
+  test('W1714 — floor 100: a longshot with the twelve shadows of A rank, likely with every shadow, nearly sure with the mythics too', async ({ page }) => {
     await freshApp(page);
-    const r = await page.evaluate(() => [0, 5, 12, 19].map((k) =>
+    const r = await page.evaluate(() => [0, 5, 12, 99].map((k) =>
       (window as any).Arena.simAscent(100, 'nightfall_blade', { n: 600, invest: 'max', shadows: k }).winRate));
-    expect(r[0]).toBeGreaterThanOrEqual(0.4);
-    expect(r[0]).toBeLessThanOrEqual(0.6);
+    expect(r[0]).toBeLessThanOrEqual(0.05);
     expect(r[1]).toBeGreaterThan(r[0]);
     expect(r[2]).toBeGreaterThan(r[1]);
-    expect(r[3]).toBeGreaterThan(r[2]);
-    expect(r[3]).toBeGreaterThanOrEqual(0.92);
+    expect(r[2]).toBeLessThanOrEqual(0.25);
+    expect(r[3]).toBeGreaterThanOrEqual(0.5);
+    expect(r[3]).toBeLessThanOrEqual(0.75);
+    const m = await page.evaluate((g) => (window as any).Arena.simAscent(100, 'nightfall_blade', { n: 600, invest: 'max', shadows: 99, bisOverride: g }).winRate, MYTHS);
+    expect(m).toBeGreaterThanOrEqual(0.85);
+  });
+
+  test('W1714 — 100 to 105: each floor is harder than the last, and the mythics lift every one', async ({ page }) => {
+    test.setTimeout(240_000);
+    await freshApp(page);
+    // the average of the two best-known weapons, every shadow, everything fully upgraded
+    const rate = (f: number, g: Record<string, string>) => page.evaluate(([f, g]) => ['nightfall_blade', 'duskforge_greatblade'].reduce((t, w) =>
+      t + (window as any).Arena.simAscent(f, w, { n: 400, invest: 'max', shadows: 99, bisOverride: g, ult: 'hellfire' }).winRate, 0) / 2, [f, g] as const);
+    const shown = await page.evaluate(() => [99, 100, 101, 102, 103, 104, 105].map((f) => (window as any).Arena.floorInfo(f).opponent.power));
+    for (let i = 1; i < shown.length; i++) expect(shown[i]).toBeGreaterThan(shown[i - 1]);
+    let last = 1.01;
+    for (const f of [100, 101, 102, 103, 104, 105]) {
+      const m = await rate(f, MYTHS), plain = await rate(f, {});
+      expect(m, 'floor ' + f).toBeLessThan(last); expect(plain, 'mythics on floor ' + f).toBeLessThan(m);
+      last = m;
+    }
+    expect(last).toBeGreaterThanOrEqual(0.08);   // the Architect can be beaten
+    expect(last).toBeLessThanOrEqual(0.26);
   });
 
   // W1344 — owner 2026-11-27: floor 101 is two monsters at once, harder than floor 100 (his pick: about 35% for a max build
   // alone, about 75% with every shadow). Hitting the Usurper first (the sim's default 'threat' target) is the strong play.
   // W1347 — then "A bit stronger" (DUO_POWER 0.95): about one in six alone (17.7%), about seven in ten with every shadow (71%).
-  // W1564 — owner 2026-12-20, "it becomes more difficult each floor" (DUO_POWER 1.05): 11.8 / 17.0 / 68.2%.
-  test('W1344 — floor 101: the max build wins about one in eight alone, about two in three with every shadow, under floor 100', async ({ page }) => {
+  // W1564 — owner 2026-12-20, "it becomes more difficult each floor" (DUO_POWER 1.05): 11.8 / 17.0 / 68.2%. W1714: 0.5 / 4.3 / 31.3%.
+  test('W1344 — floor 101: the max build without a mythic wins next to never alone, about one in three with every shadow, under floor 100', async ({ page }) => {
     test.setTimeout(120_000);
     await freshApp(page);
     const r = await page.evaluate(() => [0, 5, 99].map((k) =>
       (window as any).Arena.simAscent(101, 'nightfall_blade', { n: 600, invest: 'max', shadows: k }).winRate));
-    const f100 = await page.evaluate(() => (window as any).Arena.simAscent(100, 'nightfall_blade', { n: 600, invest: 'max', shadows: 0 }).winRate);
-    expect(r[0]).toBeGreaterThanOrEqual(0.05);
-    expect(r[0]).toBeLessThanOrEqual(0.17);   // W1564 — under the 17.7% it was
+    const f100 = await page.evaluate(() => (window as any).Arena.simAscent(100, 'nightfall_blade', { n: 600, invest: 'max', shadows: 99 }).winRate);
+    expect(r[0]).toBeLessThanOrEqual(0.03);
     expect(r[1]).toBeGreaterThan(r[0]);
     expect(r[2]).toBeGreaterThan(r[1]);
-    expect(r[2]).toBeGreaterThanOrEqual(0.58);
-    expect(r[2]).toBeLessThanOrEqual(0.78);
-    expect(r[0]).toBeLessThan(f100);
+    expect(r[2]).toBeGreaterThanOrEqual(0.22);
+    expect(r[2]).toBeLessThanOrEqual(0.42);
+    expect(r[2]).toBeLessThan(f100);
   });
 
   // W1348 — owner 2026-11-28: floor 102 is the King Black Dragon, "stronger than floor 101 obviously". Three heads and a
   // dragonfire nothing stops. The max build with Nightfall (Fang head first, the sim's default): about 1 in 20 alone, about
   // 9 in 20 with every shadow (4.5% / 9% / 44.7%); Duskforge, the best reader, about 1 in 4 alone (25%). Every number sits
   // under floor 101's at the same army size. W1564 (DRAGON_POWER 0.7 -> 0.8): Nightfall 0.7 / 2.8 / 31.5%, Duskforge 9.2 / 75.7%.
-  test('W1348 — floor 102: harder than floor 101 at every army size, and shadows still help', async ({ page }) => {
+  // W1714 (the Smoke head is the strong one, less fire): Nightfall 0 / 0.2 / 35%, Duskforge 1.3 / 62.7%; with the mythics 47 / 71% (floor 101: 54 / 76).
+  test('W1348 — floor 102: harder than floor 101, and shadows still help', async ({ page }) => {
     test.setTimeout(180_000);
     await freshApp(page);
     const r = await page.evaluate(() => [0, 5, 99].map((k) =>
       (window as any).Arena.simAscent(102, 'nightfall_blade', { n: 600, invest: 'max', shadows: k }).winRate));
-    const r101 = await page.evaluate(() => [0, 5, 99].map((k) =>
-      (window as any).Arena.simAscent(101, 'nightfall_blade', { n: 600, invest: 'max', shadows: k }).winRate));
+    const myth = await page.evaluate((g) => [102, 101].map((f) =>
+      (window as any).Arena.simAscent(f, 'nightfall_blade', { n: 600, invest: 'max', shadows: 99, bisOverride: g, ult: 'hellfire' }).winRate), MYTHS);
     const dk = await page.evaluate(() => [0, 99].map((k) => [102, 101].map((f) =>
       (window as any).Arena.simAscent(f, 'duskforge_greatblade', { n: 600, invest: 'max', shadows: k }).winRate)));
-    expect(r[0]).toBeGreaterThan(0);
     expect(r[0]).toBeLessThanOrEqual(0.04);   // W1564 — under the 4.5% it was
     expect(r[1]).toBeGreaterThan(r[0]);
     expect(r[2]).toBeGreaterThan(r[1]);
-    expect(r[2]).toBeGreaterThanOrEqual(0.22);
-    expect(r[2]).toBeLessThanOrEqual(0.42);
-    r.forEach((x, i) => expect(x).toBeLessThan(r101[i]));
+    expect(r[2]).toBeGreaterThanOrEqual(0.25);
+    expect(r[2]).toBeLessThanOrEqual(0.45);
+    expect(myth[0]).toBeLessThan(myth[1]);
     dk.forEach(([f102, f101]) => expect(f102).toBeLessThan(f101));
   });
 
@@ -11298,13 +11319,13 @@ test.describe('CC · The Shadow Army drops like a pet (W1035 · W1047)', () => {
     const dk = await page.evaluate(() => [0, 99].map((k) => [103, 102].map((f) =>
       (window as any).Arena.simAscent(f, 'duskforge_greatblade', { n: 600, invest: 'max', shadows: k }).winRate)));
     // W1445 (owner 2026-12-04, "15% cut") eased it: Nightfall 0 / 6 / 70% (was 0 / 0.5 / 41); owner 2026-12-07, told that with
-    // every shadow it now beats floor 102 (70% vs 48%): "It's fine". So 103 stays harder alone and with ten, not with all.
+    // every shadow it now beats floor 102 (70% vs 48%): "It's fine". W1714 (JUGG_POWER 1.12 -> 1.4): Nightfall 0 / 0 / 9.7%, Duskforge 14.7% with all: harder than 102 with every shadow again.
     expect(r[0][0]).toBeLessThanOrEqual(0.02);
     expect(r[1][0]).toBeLessThanOrEqual(0.10);
     expect(r[2][0]).toBeGreaterThan(r[1][0]);
-    expect(r[2][0]).toBeGreaterThanOrEqual(0.55);
-    expect(r[2][0]).toBeLessThanOrEqual(0.80);
-    r.forEach(([w, t], i) => { if (i < 2) expect(w).toBeLessThan(r102[i]); expect(t).toBeGreaterThanOrEqual(18); });   // an endurance fight
+    expect(r[2][0]).toBeGreaterThanOrEqual(0.04);
+    expect(r[2][0]).toBeLessThanOrEqual(0.18);
+    r.forEach(([w, t], i) => { if (i) expect(w).toBeLessThan(r102[i]); expect(t).toBeGreaterThanOrEqual(18); });   // an endurance fight
     dk.forEach(([f103, f102]) => expect(f103).toBeLessThan(f102));
   });
 
@@ -11313,6 +11334,7 @@ test.describe('CC · The Shadow Army drops like a pet (W1035 · W1047)', () => {
   // under floor 103 with ten shadows, about half with every shadow and still under 103; the turn cap (55) rarely decides a
   // win. Then (seed 1, n 1000): Nightfall 0 / 1.8 / 46.4%, Duskforge 0.1 / 1.7 / 52.7% (103: 0 / 5.8 / 70.0, 0.1 / 7.0 / 70.9).
   // W1564 (ALCH_FORM_POWER 1.1 -> 1.2, so 104 is harder than 103 in the median again): Nightfall 0 / 0 / 26.3%, Duskforge 0 / 0.3 / 40.5%.
+  // W1714 (ALCH_FORM_POWER 1.2 -> 1.48): Nightfall 0.7%, Duskforge 2.3% with every shadow and no mythic; with the mythics and Eternal Form 90 / 88%.
   test('W1525 — floor 104: harder than floor 103 at every army size, shadows still help, the cap rarely decides it', async ({ page }) => {
     test.setTimeout(300_000);
     await freshApp(page);
@@ -11324,14 +11346,14 @@ test.describe('CC · The Shadow Army drops like a pet (W1035 · W1047)', () => {
       (window as any).Arena.simAscent(f, 'duskforge_greatblade', { n: 600, invest: 'max', shadows: k }).winRate)));
     expect(r[0][0]).toBeLessThanOrEqual(0.01);
     expect(dk[0][0]).toBeLessThanOrEqual(0.01);
-    expect(r[1][0]).toBeLessThan(r103[1]);
-    expect(dk[1][0]).toBeLessThan(dk[1][1]);
+    expect(r[1][0]).toBeLessThanOrEqual(r103[1]);
+    expect(dk[1][0]).toBeLessThanOrEqual(dk[1][1]);
     expect(r[2][0]).toBeGreaterThan(r[1][0]);
-    expect(r[2][0]).toBeGreaterThanOrEqual(0.17);
-    expect(r[2][0]).toBeLessThanOrEqual(0.37);
+    expect(r[2][0]).toBeLessThanOrEqual(0.05);
     expect(r[2][0]).toBeLessThan(r103[2]);
-    expect(dk[2][0]).toBeGreaterThanOrEqual(0.30);
     expect(dk[2][0]).toBeLessThan(dk[2][1]);
+    const best = await page.evaluate((g) => (window as any).Arena.simAscent(104, 'nightfall_blade', { n: 300, invest: 'max', shadows: 99, bisOverride: g, ult: 'eternal' }).winRate, MYTHS);
+    expect(best).toBeGreaterThanOrEqual(0.7);
     r.forEach(([, t, out]) => { expect(t).toBeGreaterThanOrEqual(15); expect(out).toBeLessThanOrEqual(6); });   // 1% of 600: the cap rarely decides it
   });
 

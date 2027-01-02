@@ -114,7 +114,7 @@ test('matchup: every fact and button of the old screen is there and still works'
   await expect(page.locator(M + '.mx-name')).toHaveText([/.+/, 'The Architect']);
   await expect(page.locator(M + '.mx-taunt')).toContainText('I drew every floor of this tower.');
   await expect(page.locator(M + '#mx-you')).toHaveText(/^\d{1,3}(,\d{3})*$/);
-  await expect(page.locator(M + '.mx-pw.foe .n')).toHaveText('32,338');
+  await expect(page.locator(M + '.mx-pw.foe .n')).toHaveText('36,070');
   await expect(page.locator(M + '.mx-odds')).toHaveText(/^Tough\s*Odds ≈\d+%$/);
   await expect(page.locator(M + '.mx-fight')).toHaveText('ChallengeFloor 105 · The top');
   await expect(page.locator(M + '.mx-stakes')).toHaveText('No stakes');

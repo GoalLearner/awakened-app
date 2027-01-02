@@ -167,10 +167,10 @@
   // Single source of truth for the app's marketing version. Bump this
   // when shipping a new TestFlight / App Store build (and add the
   // matching WHATS_NEW entry below).
-  const APP_VERSION = '4.0.17';   // 4.0.16 (build 844) went live 2026-12-31; 845 never shipped, 846 holds it
+  const APP_VERSION = '4.0.18';   // 4.0.17 (build 849) was in Apple's review when this began
   // Build tag — touched on every web deploy so SW byte-compare detects
   // an update even when no functional code changed (e.g. CSS-only fixes).
-  const APP_BUILD_TAG = '4.0.17-w1711';   // 4.0.11
+  const APP_BUILD_TAG = '4.0.18-w1715';   // 4.0.11
   // W1192 — the relic and boss paintings are WebP now (the app was 376.9 MB, 290 MB of it these PNGs). A path saved
   // before (the drop history, a friend's card, a cloud save) still says .png: the first time one fails to load it is
   // pointed at the .webp beside it, before the image's own error handler can hide it.
@@ -15237,9 +15237,9 @@
   // which lifts their health too (it comes from defense): 0.85 → 0.95 = 262/254 → 288/279. His pick, "A bit stronger".
   // Sim at 0.95 (n=1000, max build, Usurper first, 0/5/10/12/19/all shadows): Nightfall 16/30/42/62/68/70, Duskforge
   // 51/57/66/68/79/84, Vigil 33/46/55/59/77/81; floor 100 is unchanged. The numbers above are the 0.85 tuning.
-  let DUO_POWER = 1.05, DUO_ENRAGE_ATK = 1.25, DUO_ENRAGE_EDGE = 1.25, DUO_ENRAGE_HEAL = 0, DUO_SURGE_TAKEN = 1.0;   // let: the sim tunes them (Arena._battle.tune) · W1564 — DUO_POWER was 0.95: owner 2026-12-20, "it becomes more difficult each floor" (the table sits above ALCH_FORM_POWER)
-  let DUO_SHARES = [1, 1];   // each monster's power share (× DUO_POWER)
-  let DUO_RISE = 0.75;       // the enraged survivor rises to at least this share of YOUR attack, defense and edge
+  let DUO_POWER = 1.17, DUO_ENRAGE_ATK = 1.25, DUO_ENRAGE_EDGE = 1.25, DUO_ENRAGE_HEAL = 0, DUO_SURGE_TAKEN = 1.0;   // let: the sim tunes them (Arena._battle.tune) · W1564 — DUO_POWER was 0.95: owner 2026-12-20, "it becomes more difficult each floor" (the table sits above ALCH_FORM_POWER) · W1714 — 1.05 -> 1.17, the Pretender x1.4
+  let DUO_SHARES = [1, 1.4];   // each monster's power share (× DUO_POWER)
+  let DUO_RISE = 0.3;       // the enraged survivor rises to at least this share of YOUR attack, defense and edge · W1714 — was 0.75: better gear made floor 101 harder
   const ASCENT_DUO = [
     { key: 'usurper',   name: 'The Usurper',   arch: 'aggressor', kit: ['cleave', 'rend', 'slash', 'focus'],
       art: 'assets/arena/boss_101a.webp', rage: 'The crown is mine alone now.', fall: 'Even stolen, it was heavy.' },
@@ -15273,9 +15273,9 @@
   // Sim-tuned (node tools/sim-ascent.js --dragon; max relic set, best target order). Each head is measured as the whole
   // dragon at the one-hit cliff (outPow), or every shadow would one-shot the heads. Every weapon is harder than floor 101 at
   // every army size (TUNING below); Duskforge, which reads the badges best, gains the most from reading them here.
-  let DRAGON_POWER = 0.8, DRAGON_ENRAGE_ATK = 1.2, DRAGON_ENRAGE_EDGE = 1.2, DRAGON_RISE = 0;   // let: the sim tunes them · W1564 — DRAGON_POWER was 0.7
-  let DRAGON_SHARES = [1, 1, 1];
-  let DF_PCT = 0.0175, DF_FIRE = 1.5, DF_DUR = 2, DF_GROW = 0;   // DF_GROW: the fire grows hotter every turn (× 1 + DF_GROW × (turn − 1))
+  let DRAGON_POWER = 0.97, DRAGON_ENRAGE_ATK = 1.1, DRAGON_ENRAGE_EDGE = 1.1, DRAGON_RISE = 0;   // let: the sim tunes them · W1564 — DRAGON_POWER was 0.7 · W1714 — was 0.8, enrage 1.2
+  let DRAGON_SHARES = [1, 1, 1.25];   // W1714 — the Smoke head is the strong one: even heads left Duskforge a lighter fight than floor 101
+  let DF_PCT = 0.007, DF_FIRE = 1.5, DF_DUR = 2, DF_GROW = 0;   // DF_GROW: the fire grows hotter every turn (× 1 + DF_GROW × (turn − 1)) · W1714 — DF_PCT was 0.0175: the fire alone made 102 harder than 103 for two weapons, whatever the hunter wore
   const ASCENT_DRAGON = [
     { key: 'fang',  name: 'Fang Head',  arch: 'aggressor', kit: ['maul', 'gnash', 'snap', 'bellow'], third: 1,
       rage: 'You will not leave this tower.', fall: 'Bite… the hand…' },
@@ -15321,7 +15321,8 @@
   // Each form's attack, defense and edge are its own shares of a third of floor 100's power (× JUGG_POWER): a defense
   // far above any hunter's attack makes the long fight (its health is that defense, and a blow's share of it shrinks
   // with the gap), and the attack and edge climb form by form. The health bar is set by the Dormant form and kept.
-  let JUGG_POWER = 1.12;  // let: the sim tunes it (TUNING below)
+  let JUGG_POWER = 1.4;  // let: the sim tunes it (TUNING below) · W1714 — was 1.12
+  let JUGG_SHOW = 1.27;   // W1714 — display only, as ALCH_SHOW: the shown power climbs floor by floor (100 to 105: 11,000 / 16,800 / 19,400 / 23,000 / 26,200 / 36,100)
   let JUGG_DOT = 0.35;    // its gold skin barely burns: a burn or a bleed on it ticks at this share (else a % DoT ignores its health)
   const JUGG_STEPS = [0.75, 0.5, 0.25];   // the health share where each form ends
   let JUGG_FORMS = [   // W1445 — armor cut 15% in every form (owner 2026-12-04, 1:09 AM PST: "15% cut"; was def 6.8 / 7.2 / 6.2 / 7.0)
@@ -15337,7 +15338,7 @@
     const b = ASCENT_BOSSES[ASCENT_JUGG_FLOOR];
     const attack = per * F.atk, defense = per * F.def, edge = per * F.edge;
     return { name: b.name, taunt: b.taunt, rankLabel: 'S', archetype: a.label, archKey: 'juggernaut',
-      attack, defense, edge, power: attack + defense + edge, floor: ASCENT_JUGG_FLOOR, isBoss: true, isBot: true,
+      attack, defense, edge, power: (attack + defense + edge) * JUGG_SHOW, floor: ASCENT_JUGG_FLOOR, isBoss: true, isBot: true,
       isJugg: true, formStage: st, form: F.name, formTag: F.tag || F.name, formKey: F.key, art: F.art || '' };   // formTag: the plate's short name   // art: a form's own portrait once drawn (else boss_103)
   }
 
@@ -15368,7 +15369,13 @@
   // correctly so that it becomes more difficult each floor". The power a hunter needs to win half the time (sim, n 400, four
   // weapons, three ultimates, the median; Eternal Form left out), floors 100 to 105: 844 / 956 / 1001 / 1264 / 1210 / 1585 before,
   // 844 / 1046 / 1143 / 1264 / 1304 / 1585 now. DUO_POWER 0.95 -> 1.05, DRAGON_POWER 0.7 -> 0.8, ALCH_FORM_POWER 1.1 -> 1.2.
-  let ALCH_FORM_POWER = 1.2;          // Acts II-III: a third of floor 100's power × this, split by each form's shares
+  // W1714 — owner 2027-01-02: "The need to get mystic items and fully upgrade their S-tier items to defeat floors 100-105 should
+  // be the goal. Also the need to get S-Tier and accumulate shadows" · no rank lock ("They're available to all players who can
+  // defeat them"). The win rate per try, everything fully upgraded (sim, n 350, three weapons averaged, Hellfire), floors 100 to
+  // 105: with 12 shadows (A rank's most) and no mythic 20 / 25 / 10 / 0 / 0 / 0%; every shadow and no mythic 75 / 62 / 43 / 21 /
+  // 18 / 3%; every shadow and the four mythics 95 / 82 / 57 / 55 / 36 / 14% (Eternal Form: 88% on 104, 53% on 105).
+  // Measure with tools/sim-ascent.js --ladder. Floor 100 first form 8,000 -> 11,000, second 5,300 -> 9,000 as shown.
+  let ALCH_FORM_POWER = 1.48;         // Acts II-III: a third of floor 100's power × this, split by each form's shares
   let ALCH_DOT = 1.0;                 // a burn or a bleed on his forms ticks at this share (1: in full)
   let ALCH_FLAIL_PCT = 0.02;          // the Many-Armed flail: this share of your health, whatever your armor
   let ALCH_TURN_CAP = 55;             // three acts: the cap (40 elsewhere) for this floor only
@@ -15420,7 +15427,7 @@
   // fight's power is shown: Act I x ALCH_SHOW (display only: combat reads each member, the one-hit cliff reads outPow).
   // W1537 — the wall moved Act I's weight off the Brutes (ALCH_SHARES, ALCH_BRUTE_DEF): ALCH_SHOW keeps the shown power where it
   // was (his hunter: 13% shown, the same 1,703 power on the matchup; it was 1.43).
-  let ALCH_SHOW = 2.645;   // W1537 option B (the W1525 band: a full army still wins about half)
+  let ALCH_SHOW = 4.1;   // W1537 option B (the W1525 band: a full army still wins about half)
   function _ascentAlch() {
     const base0 = _ascentFloorPower(ASCENT_FLOORS) * ALCH_POWER;
     const members = ASCENT_ALCH.map((d, i) => {
@@ -15474,7 +15481,7 @@
   let ARCHI_DEFM = [4.5, 1.2, 0.35];       // each member's defense (its bar) x this: the Architect stands long, a Construct is frail
   let ARCHI_ATKM = [1.8, 0, 2.2];          // and its attack: the Foundry never swings
   let ARCHI_SPAWN_EVERY = 3;               // a Construct every 3 turns while the Foundry stands (the first on turn 3)
-  let ARCHI_FORM_POWER = 1.17;             // Acts II-III (W1545 sim, the owner's hunter: 9.5% with Eternal Form, n 1,000): a third of floor 100's power x this, split by each form's shares
+  let ARCHI_FORM_POWER = 1.36;             // Acts II-III (W1545 sim, the owner's hunter: 9.5% with Eternal Form, n 1,000): a third of floor 100's power x this, split by each form's shares · W1714 — was 1.17: the new mythics
   let ARCHI_CROWN_DEF = 6.0;               // the Crown's one bar is set by this share (whatever form it opens in)
   let ARCHI_HP = 1.05;                     // W1562 — owner 2026-12-19, after beating him: "slightly stronger 5% tankier": his own bar in every act (the Architect, the Crown, Burning) x this; never the Foundry, a Construct or the Frame, and the shown power does not move
   let ARCHI_FORM_EVERY = 3;                // the Crown changes form every 3 turns (not while it is locked)
@@ -15484,7 +15491,7 @@
   let ARCHI_MEND = 0.04;                   // the Vault mends 4% of the Crown's bar a turn
   let ARCHI_DOT = 1.0;
   let ARCHI_TURN_CAP = 70;
-  let ARCHI_SHOW = 2.6;                    // the shown power (display only), as ALCH_SHOW
+  let ARCHI_SHOW = 2.9;                    // the shown power (display only), as ALCH_SHOW
   const ASCENT_ARCHI = [
     { key: 'architect', name: 'The Architect', arch: 'sentinel',   kit: ['arcanebolt', 'siphon', 'manaward'], art: 'assets/arena/boss_105.webp', rage: '', fall: '' },
     { key: 'foundry',   name: 'The Foundry',   arch: 'juggernaut', kit: ['stoke', 'harden'],                 art: 'assets/arena/boss_105_foundry.webp', rage: '', fall: '' },
@@ -16633,7 +16640,7 @@
   // W1135 — the foe's intent and the Surge ultimate lifted a reading player (the sim now plays like one) ~4-6
   // points at the summit, so both phases rose 3% (1.32 → 1.36, 0.88 → 0.906). Sim n=2000, max relic set:
   // Nightfall 49% alone, 73% with five, 95% with twelve, 99% with every shadow; Duskforge 53/99, Vigil 27/95.
-  const _FIRST_AWAKENED_POWER = 1.36;    // W1135 (was 1.32, W1110 — 5,883 disp; 1.2 = 5,348, W1069; 1.2547 = 5,592, W672). [hist W306 0.96; W661 0.987 = 4400]
+  const _FIRST_AWAKENED_POWER = 1.87;    // W1714 (was 1.36; the goal and the table sit above ALCH_FORM_POWER) · W1135 (was 1.32, W1110 — 5,883 disp; 1.2 = 5,348, W1069; 1.2547 = 5,592, W672). [hist W306 0.96; W661 0.987 = 4400]
   // ── W535 — THE FIRST AWAKENED IS A TWO-PHASE BOSS ──────────────────────────
   // Phase 1 is the balanced summit (above). On its defeat it does NOT die — it
   // UNBINDS into a harder AGGRESSOR form (the Kalphite-Queen "you only met the
@@ -16645,7 +16652,7 @@
   // between the phases, a phase 2 stronger than phase 1 was a wall even for the max build (it won
   // 7% alone, 47% with all nineteen shadows), so phase 2 now has LESS power than phase 1: its threat
   // is a full bar and the aggressor blitz against whatever health phase 1 left you.
-  const _FA_P2_POWER = 0.906;    // W1135 (was 0.88, W1110 = 3,923 disp; 0.8 = 3,566, W1069; 1.3622 = 6,071, W672). [hist W661 4600]
+  const _FA_P2_POWER = 1.53;    // W1714 (was 0.906) — owner 2027-01-02: "the second form should be higher power because after all it is the final boss" · W1135 (was 0.88, W1110 = 3,923 disp; 0.8 = 3,566, W1069; 1.3622 = 6,071, W672). [hist W661 4600]
   const _FA_P2_ARCH  = 'aggressor';
   const _FA_P2_NAME  = 'The First Awakened, Unbound';
   const _FA_P2_TAUNT = 'You met only the mask. Now climb against what the system made of me.';
@@ -40413,6 +40420,14 @@
     // step graph (W1600-W1603, first numbered 4.0.12) lead, then the guides (W1579), the locked next rank and the tower's songs.
     // W1605 — 4.0.12: the owner's redesign leads; 4.0.11 never went out, so its lines ride here.
     // W1655 — 4.0.13: onboarding in the new look, and the Collection's ten weekly bosses (W1654).
+    // W1714, W1715 — 4.0.18. 4.0.15 to 4.0.17 went out without a sheet.
+    '4.0.18': {
+      subtitle: 'The top of the tower.',
+      items: [
+        { emoji: '', title: 'A harder climb from floor 100', description: "Floors 100 to 105 are stronger, and each one is harder than the last. Bring mythics, fully upgraded relics and many shadows. Floors you have beaten stay beaten." },
+        { emoji: '', title: '8K Challenge: a day to spare', description: "Walk your 8,000 steps, then open the app that day or the next, and the day counts." },
+      ],
+    },
     '4.0.14': {
       subtitle: 'Members climb past D rank.',
       items: [
@@ -60084,7 +60099,7 @@
     _faRunCoachmark({
       context: 'sk8hello', storageKey: SK8_HELLO_KEY, cta: 'See the challenge', later: 'Later', onCta: _sk8Open,
       beats: [{ pose: 'speaking', lines: first },
-        { pose: 'idle', art: CARDS[SK8_PRIZE].art_path, lines: ['Reach 8,000 and open Awakened before midnight, or the day is lost.',
+        { pose: 'idle', art: CARDS[SK8_PRIZE].art_path, lines: ['Reach 8,000, then open Awakened that day or the next.',
           '60 days in one streak earns the Boots of the Sixty-Day March.', 'Anyone can earn the boots. Members can wear them.'] }],
     });
   }
@@ -72383,7 +72398,7 @@
 
   // ── W1632/W1635 — the 8K Challenge, days in a row with 8,000 steps (owner 2026-12-27; named 2026-12-29) ───────────────────────────────────────────────────────────────────
   // "Steps challenge for 2027: How many consecutive days you can walk 8,000 steps in the high scores", "like the Ironman high
-  // scores on osrs". His rules, the same day: a day is saved by having its 8,000 steps in the app before midnight ("forgetting to
+  // scores on osrs". His rules, the same day: a day is saved by having its 8,000 steps in the app that day or the next (W1713, W1715: the one-day cushion, his word 2027-01-01; it was before midnight, "forgetting to
   // open the app will kill a streak"); an ended streak keeps its own row, crossed out, from 7 days up; the next try is a new row;
   // there is no last day and no zero on the board. The server counts (backend/src/lib/step-streak.ts). The phone keeps the days
   // it saved in time, so a server that is down, or no signal, never ends a streak: they are sent the next time it answers.
@@ -72426,7 +72441,7 @@
     _sk8FillBusy = true;
     try {
       const ask = [], late = lbPrevDate(lbPrevDate(today));
-      for (let k = lbPrevDate(today), i = 0; k >= SK8_FROM && i < 12; k = lbPrevDate(k), i++) if (k >= late ? m.d[k] || k < m.first : m.first <= SK8_GRACE && k < m.first && m.h[k] === undefined) ask.push(k);
+      for (let k = lbPrevDate(today), i = 0; k >= SK8_FROM && i < 12; k = lbPrevDate(k), i++) if (k >= late ? i === 0 || m.d[k] || k < m.first : m.first <= SK8_GRACE && k < m.first && m.h[k] === undefined) ask.push(k);
       for (const k of ask) {
         const e = new Date(k + 'T00:00:00'); e.setDate(e.getDate() + 1);
         const n = await Health.getStepsBetween(new Date(k + 'T00:00:00').toISOString(), e.toISOString());
@@ -72444,6 +72459,9 @@
     const sd = loadLeaderboardState().steps_daily || {};
     if (sd[today] >= SK8_GOAL) _sk8Mark(sd[today]);
     await _sk8Fill(m, today); m = _sk8Mine();
+    // W1715 — the one-day cushion: yesterday's 8,000, seen today, is a saved day (the server says the same), signal or not
+    const yd = lbPrevDate(today), ys = Math.round(Math.max(sd[yd] || 0, m.h[yd] || 0));
+    if (yd >= SK8_FROM && yd >= m.first && ys >= SK8_GOAL && !(m.d[yd] >= SK8_GOAL)) { m.d[yd] = ys; _sk8Keep(m); }
     const days = {};
     [sd, m.h, m.d].forEach(o => { for (const k in o) if (k >= SK8_FROM && k <= today && o[k] > 0) days[k] = Math.max(days[k] || 0, Math.round(o[k])); });
     const saved = Object.keys(m.d).sort(), sig = m.u + today + JSON.stringify([days, saved]);
@@ -72471,7 +72489,7 @@
       if (today >= SK8_FROM && n >= SK8_KEEP && !quiet) [0, 1].forEach(i => {
         const at = new Date(); at.setDate(at.getDate() + i); at.setHours(20, 0, 0, 0);
         // tomorrow's only stands if today is saved: a streak that ends tonight is not nagged about
-        if ((i === 0 ? !done : done) && at.getTime() > Date.now() && at.getTime() > paused) notes.push({ id: SK8_NOTE_IDS[i], title: i ? 'Your ' + n + '-day streak' : 'Day ' + (n + 1) + ' is not saved yet', body: 'Reach 8,000 steps and open Awakened before midnight.', schedule: { at: at, allowWhileIdle: true }, extra: { kind: 'streak8k' } });
+        if ((i === 0 ? !done : done) && at.getTime() > Date.now() && at.getTime() > paused) notes.push({ id: SK8_NOTE_IDS[i], title: i ? 'Your ' + n + '-day streak' : 'Day ' + (n + 1) + ' is not saved yet', body: 'Reach 8,000 steps today, then open Awakened.', schedule: { at: at, allowWhileIdle: true }, extra: { kind: 'streak8k' } });
       });
       Promise.resolve(ln.cancel({ notifications: SK8_NOTE_IDS.map(id => ({ id: id })) })).catch(() => {}).then(async () => {
         for (const n of notes) { const pic = await _notePic('assets/items/' + SK8_NOTE_ART, 'rgba(255,196,72,.62)'); if (run !== _sk8NoteRun) return; await ln.schedule(_ntx({ notifications: [pic ? Object.assign({}, n, { attachments: pic }) : n] })); }
@@ -72483,7 +72501,7 @@
   function _sk8Rules() {
     if (document.getElementById('sk8-rules')) return;
     const el = document.createElement('div'); el.id = 'sk8-rules'; el.className = 'sk8-rules';
-    const list = ['Walk 8,000 steps every day, starting January 1, 2027.', 'Reach 8,000 and open Awakened before midnight, or the day is lost.', 'Miss one day and the streak ends. No exceptions.',
+    const list = ['Walk 8,000 steps every day, starting January 1, 2027.', 'Reach 8,000, then open Awakened that day or the next.', 'Miss one day and the streak ends. No exceptions.',
       'Ended streaks of 7 days or more stay on the board, crossed out.', 'Start again any time. Each streak gets its own row.', 'Most days ranks first. Ties go to more steps.',
       'Steps typed into Apple Health don\u2019t count.', '60 days in one streak earns the Boots of the Sixty-Day March.', 'Anyone can earn the boots. Members can wear them.'];
     if (getDeviceLocalDate() <= SK8_GRACE) list.push('Late start? Open the app by January 10 and your days since January 1 count.');

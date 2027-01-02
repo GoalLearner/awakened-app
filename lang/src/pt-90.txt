@@ -196,7 +196,7 @@
 ~From January 1, reach 8,000 steps every day and open the app before midnight to save it. Miss one day and the streak ends, but its row stays on the board, crossed out.|A partir de 1º de janeiro, chegue a 8.000 passos todo dia e abra o app antes da meia-noite para salvar. Perca um dia e a sequência acaba, mas sua linha fica no placar, riscada.
 ~8K Challenge rules|Regras do Desafio 8 Mil
 ~Walk 8,000 steps every day, starting January 1, 2027.|Dê 8.000 passos todo dia, a partir de 1º de janeiro de 2027.
-~Reach 8,000 and open Awakened before midnight, or the day is lost.|Chegue a 8.000 e abra o Awakened antes da meia-noite, ou o dia se perde.
+~Reach 8,000, then open Awakened that day or the next.|Chegue a 8.000 e abra o Awakened no mesmo dia ou no dia seguinte.
 ~Miss one day and the streak ends. No exceptions.|Perca um dia e a sequência acaba. Sem exceções.
 ~Ended streaks of 7 days or more stay on the board, crossed out.|Sequências encerradas de 7 dias ou mais ficam no placar, riscadas.
 ~Start again any time. Each streak gets its own row.|Recomece quando quiser. Cada sequência tem sua própria linha.
@@ -205,7 +205,7 @@
 ~60 days in one streak earns the Boots of the Sixty-Day March.|60 dias em uma só sequência rendem as Botas da Marcha dos Sessenta Dias.
 ~Late start? Open the app by January 10 and your days since January 1 count.|Começou tarde? Abra o app até 10 de janeiro e seus dias desde 1º de janeiro contam.
 ~Your {0}-day streak|Sua sequência de {0} dias
-~Reach 8,000 steps and open Awakened before midnight.|Chegue a 8.000 passos e abra o Awakened antes da meia-noite.
+~Reach 8,000 steps today, then open Awakened.|Chegue a 8.000 passos hoje e depois abra o Awakened.
 ~Board|Mural
 ~{0} · {1} hunters|{0} · {1} caçadores
 ~{0} · {1} hunter|{0} · {1} caçador
@@ -573,3 +573,8 @@
 ~{0} steps · opens at {1}-rank|{0} passos · abre no rank {1}
 ~Set my goal|Definir minha meta
 ~Sign-in expired. Please sign in again.|O login expirou. Entre de novo.
+~The top of the tower.|O topo da torre.
+~A harder climb from floor 100|Uma subida mais dura a partir do andar 100
+~Floors 100 to 105 are stronger, and each one is harder than the last. Bring mythics, fully upgraded relics and many shadows. Floors you have beaten stay beaten.|Os andares 100 a 105 estão mais fortes, e cada um é mais difícil que o anterior. Leve míticos, relíquias no nível máximo e muitas sombras. Os andares que você venceu continuam vencidos.
+~8K Challenge: a day to spare|Desafio 8 Mil: um dia de folga
+~Walk your 8,000 steps, then open the app that day or the next, and the day counts.|Dê seus 8.000 passos, abra o app no mesmo dia ou no dia seguinte, e o dia conta.

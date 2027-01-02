@@ -160,3 +160,17 @@ if (process.argv.indexOf('--dragon') !== -1) {
   }
   console.log('settings ' + JSON.stringify(Arena._battle.dragon()));
 }
+
+// ── W1714: the climb from 100 to 105 (opt-in: `node tools/sim-ascent.js --ladder [n]`). Owner 2027-01-02: the goal of these floors is
+// the mythics, fully upgraded S relics, S rank and a big army of shadows. Rows: the A rank's most (12 shadows) and every shadow, with
+// and without the four mythics, everything fully upgraded.
+if (process.argv.indexOf('--ladder') !== -1) {
+  const n = +(process.argv[process.argv.indexOf('--ladder') + 1]) || 350;
+  const MYTHS = { cape: 'sunbreaker_mantle', boots: 'boots_of_the_sixty_day_march', ring: 'signet_of_the_second_awakened', helm: 'gatewarden_helm' };
+  for (const [label, k, g] of [['12 shadows, no mythic', 12, {}], ['12 shadows, 4 mythics', 12, MYTHS], ['every shadow, no mythic', 99, {}], ['every shadow, 4 mythics', 99, MYTHS]]) {
+    for (const ult of ['hellfire', 'eternal']) {
+      const cells = [100, 101, 102, 103, 104, 105].map((f) => [NF, DF, VB].reduce((t, w) => t + Arena.simAscent(f, w, { n, seed0: 1, invest: 'max', shadows: k, bisOverride: g, ult }).winRate, 0) / 3);
+      console.log((label + ' / ' + ult).padEnd(36) + cells.map((x) => pct(x).padStart(7)).join(''));
+    }
+  }
+}
