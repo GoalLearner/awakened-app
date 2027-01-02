@@ -7619,6 +7619,7 @@ test.describe('BI2 · Briefing tiles (W1178, W1179)', () => {
     await page.clock.install({ time: new Date('2027-01-05T10:00:00') });
     await seed(page, { you: 9184 });
     const sheet = page.locator('#goal-sheet');
+    await page.evaluate(() => localStorage.removeItem('hb_step_goal_asked'));   // the seed answers it for every other test
     await show(page);
     await expect(sheet.locator('#dg-h')).toHaveText('Your step goal for 2027', { timeout: 8_000 });
     await page.waitForTimeout(400);

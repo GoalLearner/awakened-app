@@ -11,6 +11,7 @@ async function boot(page: Page, o: { w?: number; h?: number; lang?: string; past
   await page.setViewportSize({ width: o.w || 390, height: o.h || 844 });
   await page.addInitScript(([lang, past]) => {
     (window as any).__shared = [];
+    (window as any).__shadowDice = () => 1;   // no shadow by chance: its own test below asks for one
     Object.defineProperty(navigator, 'canShare', { configurable: true, value: () => true });
     Object.defineProperty(navigator, 'share', { configurable: true, value: async (d: any) => { const f = d.files && d.files[0]; (window as any).__shared.push({ name: f && f.name, size: f && f.size }); } });
     if (localStorage.getItem('__mw')) return; localStorage.setItem('__mw', '1');
@@ -70,6 +71,25 @@ test('the best day: against the days before it, once a day, never twice', async 
   await steps(page, 17400); await settle(page); await expect(page.locator('.mw')).toHaveCount(0);
   await page.reload(); await ready(page);
   await steps(page, 18800); await settle(page); await expect(page.locator('.mw')).toHaveCount(0);
+});
+
+for (const first of ['card', 'shadow']) test('a shadow rising and the best day never share the screen: the ' + first + ' first', async ({ page }) => {
+  await boot(page, { past: WEEK });
+  const arise = page.locator('.arise-overlay'), card = page.locator('.mw');
+  const kill = () => page.evaluate(() => { const w = window as any; w.__shadowDice = () => 0; w.__shadowKill('the_glass_strider'); w.__shadowDice = () => 1; });
+  await steps(page, 9000); await settle(page);
+  if (first === 'card') {
+    await steps(page, 16500); await settle(page); await expect(page.locator(C)).toContainText('Best Day Ever', { timeout: 8000 });
+    await kill(); await page.waitForTimeout(2500); await expect(arise).toHaveCount(0);
+    await page.locator(C + ' [data-mw-on]').click();
+    await expect(arise).toHaveCount(1, { timeout: 10_000 }); await expect(card).toHaveCount(0);
+  } else {
+    await kill(); for (let i = 0; i < 40 && !(await arise.count()); i++) { await passOthers(page); await page.waitForTimeout(250); }   // a boss result may still stand in front of it
+    await expect(arise).toHaveCount(1);
+    await steps(page, 16500); await page.waitForTimeout(4000); await expect(card).toHaveCount(0);
+    for (let i = 0; i < 40 && await arise.count(); i++) { await page.evaluate(() => (document.querySelector('.arise-overlay') as HTMLElement | null)?.click()); await page.waitForTimeout(250); }
+    await settle(page); await expect(page.locator(C)).toContainText('Best Day Ever', { timeout: 8000 }); await expect(arise).toHaveCount(0);
+  }
 });
 
 test('the best day keeps quiet with less than a week behind it', async ({ page }) => {

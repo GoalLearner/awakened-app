@@ -75,7 +75,7 @@ test.describe('A one-of-one look (W1288)', () => {
     await sh.locator('[data-sk="violetqueen"]').click();
     await expect(sh.locator('.wx-hl-nm')).toHaveText('The Violet Queen');
     await expect(sh.locator('.wx-hl-sub')).toContainText('One of One');
-    await expect(sh.locator('.wx-hl-how')).toHaveText('Made for Galilea · Nov 23');   // W1295 — the line is back (only she sees it)
+    await expect(sh.locator('.wx-hl-how')).toHaveText(/^Made for Galilea · Nov 23(, 2026)?$/);   // W1295 — the line is back (only she sees it)
     expect(await page.evaluate(() => localStorage.getItem('hb_avatar_skin'))).toBe('avatar-skin-violetqueen.png');
     if (SHOTS) await page.screenshot({ path: SHOTS + '/gift-01-wardrobe.png' });
   });

@@ -123,9 +123,9 @@ test.describe('The Rising (W1105)', () => {
     await page.evaluate(() => (window as any).__earn.tick(true));
     await page.evaluate(() => (window as any).__openWardrobe());
     const how = page.locator('#wd-sheet .wx-hl-how');
-    await expect(how).toHaveText('Earned · Fifty bosses, ten workouts · Oct 27');
+    await expect(how).toHaveText(/^Earned · Fifty bosses, ten workouts · Oct 27(, 2026)?$/)   // the year shows once it is not this year's;
     await page.locator('#wd-sheet [data-sk="stardust"]').click();
-    await expect(how).toHaveText('Bought · Oct 3');
+    await expect(how).toHaveText(/^Bought · Oct 3(, 2026)?$/);
     await page.locator('#wd-sheet [data-lk="avatar-warrior.png"]').click();
     await expect(how).toHaveText('');
   });
