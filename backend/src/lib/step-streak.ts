@@ -5,7 +5,9 @@
  * again but the streak starts over so you have to climb again". The rules he settled the same day:
  *   - a day counts when its 8,000 steps were in the app before the hunter's own midnight ("forgetting to open the app will kill
  *     a streak"); the phone says which days it saved in time, so our server being down never ends a streak;
- *   - through January 10 the first open counts the days back to January 1;
+ *   - a hunter who opens the app by January 10 has every day from January 1 through January 10 counted from Apple Health, whenever
+ *     the phone sends it (owner 2027-01-01: "I thought it would count it for the first 10 days?"); from January 11 the day before
+ *     is lost unless it was saved in time;
  *   - every streak has its own row; an ended one stays, crossed out, from 7 days up;
  *   - there is no last day: the board never resets.
  */
@@ -16,7 +18,7 @@ export const STREAK_YEAR = 2027;
 export const STREAK_GOAL = 8000;
 /** An ended streak shorter than this leaves the board. */
 export const STREAK_KEEP_DAYS = 7;
-/** First open on or before January 10 (index 9): the days before it still count. */
+/** January 10 (index 9): first open by then, and every day through then counts even if it was not saved in time. */
 export const STREAK_GRACE_INDEX = 9;
 
 const DAY = 86_400_000;
@@ -36,7 +38,7 @@ export function streakDayKey(index: number): string {
 
 /**
  * The stored days and the phone's days together; a day is only ever raised. A past day is taken when the phone saved it in time
- * (`saved`), when it comes before a first open made by January 10, or when it already counts here (a later walk adds its steps).
+ * (`saved`), when it is one of the first ten and the first open was made by January 10, or when it already counts here (a later walk adds its steps).
  */
 export function mergeStreakDays(stored: unknown, sent: unknown, today: number, saved: unknown, firstDay: number): number[] {
   const out: number[] = [];
@@ -48,7 +50,7 @@ export function mergeStreakDays(stored: unknown, sent: unknown, today: number, s
       const i = streakDayIndex(key);
       if (i === null || i < 0 || i > today) continue;
       if (typeof raw !== 'number' || !Number.isFinite(raw) || raw <= 0) continue;
-      const inTime = i === today || kept.has(i) || out[i] >= STREAK_GOAL || (firstDay <= STREAK_GRACE_INDEX && i < firstDay);
+      const inTime = i === today || kept.has(i) || out[i] >= STREAK_GOAL || (firstDay <= STREAK_GRACE_INDEX && i <= STREAK_GRACE_INDEX);
       if (inTime) out[i] = Math.max(out[i], Math.min(Math.floor(raw), STEP_TOTAL_PER_DAY_CEILING));
     }
   }

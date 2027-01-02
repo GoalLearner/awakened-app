@@ -110,6 +110,25 @@ describe('W1635 — the 8K Streak', () => {
     expect((await post('ann', '2027-01-13', walk(n(13)), { saved: ['2027-01-11', '2027-01-13'], first: '2027-01-13' })).me).toMatchObject({ days: 11, current: 1, alive: false });
   });
 
+  it('through January 10 a day finished after the last open still counts; from January 11 it does not', async () => {
+    // opened at 5,129 on the 1st, walked on to 9,172, next opened ten minutes after midnight
+    at('2027-01-01T09:00:00Z');
+    expect((await post('ann', '2027-01-01', walk([5129]), { saved: [], first: '2027-01-01', tz: 660 })).me).toMatchObject({ current: 0, rank: null });
+    at('2027-01-02T06:27:00Z');
+    expect((await post('ann', '2027-01-02', walk([9172, 4578]), { saved: [], first: '2027-01-01', tz: 660 })).me).toMatchObject({ rank: 1, current: 1, currentSteps: 9172, end: '2027-01-01', alive: true });
+    expect((await board('ann')).rows.map((r) => [r.alias, r.days, r.steps, r.alive])).toEqual([['ANN', 1, 9172, true]]);
+    // a day really under 8,000 still ends it
+    at('2027-01-03T06:27:00Z');
+    expect((await post('ann', '2027-01-03', walk([9172, 7999, 100]), { saved: [], tz: 660 })).me).toMatchObject({ current: 0, days: 1 });
+    // the 10th is the last day that is forgiven, even when the phone says so on the 11th; the 11th itself is not
+    at('2027-01-10T20:00:00Z');
+    await post('bo', '2027-01-10', walk([9000, 300], 8), { saved: ['2027-01-09'], first: '2027-01-09' });
+    at('2027-01-11T20:00:00Z');
+    expect((await post('bo', '2027-01-11', walk([9000, 9100, 200], 8), { saved: ['2027-01-09'] })).me).toMatchObject({ current: 2, end: '2027-01-10' });
+    at('2027-01-12T20:00:00Z');
+    expect((await post('bo', '2027-01-12', walk([9000, 9100, 9000, 200], 8), { saved: ['2027-01-09'] })).me).toMatchObject({ current: 0, days: 2 });
+  });
+
   it('a new phone that knows fewer days, or lower numbers, never shortens a streak', async () => {
     at('2027-01-05T20:00:00Z');
     await post('ann', '2027-01-05', walk(n(5)));
