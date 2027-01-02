@@ -705,3 +705,17 @@
 ~Waiting for approval. Your membership starts once it is given.|En attente d’approbation. Ton abonnement commence dès qu’elle est donnée.
 ~It does not cancel a monthly or yearly membership. Cancel that in Settings → Apple ID → Subscriptions.|Cela ne résilie pas un abonnement mensuel ou annuel. Résilie-le dans Réglages → Identifiant Apple → Abonnements.
 ~Your real steps beat bosses.|Tes vrais pas battent des boss.
+~Already a hunter?|Déjà chasseur ?
+~Sign in|Connecte-toi
+~Keep what you won.|Garde ce que tu as gagné.
+~Sign in to claim your relic and save your progress.|Connecte-toi pour récupérer ta relique et sauvegarder tes progrès.
+~Sign in to save your progress.|Connecte-toi pour sauvegarder tes progrès.
+~The Steel Wolf still stands.|Le Loup d’acier tient encore debout.
+~{0} steps left. Sign in to finish the hunt.|Encore {0} pas. Connecte-toi pour finir la chasse.
+~Your hunt starts here.|Ta chasse commence ici.
+~Set your daily goal|Fixe ton objectif du jour
+~You walk about {0} steps a day.|Tu fais environ {0} pas par jour.
+~Your next steps boss|Ton prochain boss de pas
+~{0} steps · opens at {1}-rank|{0} pas · s’ouvre au rang {1}
+~Set my goal|Fixer mon objectif
+~Sign-in expired. Please sign in again.|La connexion a expiré. Reconnecte-toi.

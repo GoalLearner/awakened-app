@@ -2177,9 +2177,10 @@ test.describe('V · My order (W926)', () => {
  * (setupSignInGateIfNeeded) mounts the mark and the gate. Auth is patched the
  * instant auth.js assigns it, so the localhost dev sign-in stands down before
  * app.js asks for it. `name` leaves an hb_name behind, the way a hunter whose
- * session expired does (W816).
+ * session expired does (W816). W1708 — every hunter who gets this gate has one: a phone with nobody on it
+ * opens the onboarding instead (onboarding-order.spec.ts).
  */
-async function signedOutGate(page: Page, opts: { name?: string } = {}) {
+async function signedOutGate(page: Page, opts: { name?: string } = { name: 'Richie' }) {
   await page.addInitScript((o) => {
     try { if (o.name) localStorage.setItem('hb_name', o.name); } catch (_) {}
     let auth: any;
@@ -2675,6 +2676,8 @@ async function obFinish(page: Page) {
     // W1125 — the last question before the Gate; W1661 — it must be answered.
     const src = document.querySelector('#cin-onboarding .ob4-s-source.is-on:not(.is-done) [data-v="search"] .ob4-src-lab') as HTMLElement | null;
     if (src && src.offsetParent) { src.click(); (document.getElementById('cn-srcCont') as HTMLElement).click(); }
+    const goal = document.querySelector('#cin-onboarding .ob4-s-goal.is-on #cn-goalSet') as HTMLElement | null, ob = (window as any).__ob;   // W1708
+    if (goal && ob && !ob.leaving) goal.click();
     const nb = document.getElementById('notif-explain-enable') as HTMLElement | null;
     if (nb && nb.offsetParent) nb.click();
     return localStorage.getItem('hb_onboarding_first_xp_awarded_v1');
@@ -2687,6 +2690,12 @@ async function obPassSource(page: Page) {
   await obOn(page, 'source');
   await page.locator(OB + ' .ob4-s-source [data-v="search"] .ob4-src-lab').click();
   await page.locator('#cn-srcCont').click();
+  await obSetGoal(page);
+}
+/** W1708 — the daily goal is the last screen of all: take the number it offers. */
+async function obSetGoal(page: Page) {
+  await obOn(page, 'goal');
+  await page.locator('#cn-goalSet').click();
 }
 
 /**
@@ -2949,7 +2958,7 @@ test.describe('AC · Onboarding v4 (W936 → W1050)', () => {
     // The same holds for a hunter using VoiceOver or a switch: of everything
     // the flow has mounted, the one button they are offered here is this one.
     // (The music note is a switch for the sound, not a way past the ask: W1661.)
-    await expect(page.locator(OB).getByRole('button')).toHaveText(['', 'Continue']);
+    await expect(page.locator(OB).getByRole('button')).toHaveText(['', 'Continue', 'English']);   // W1708 — and the language, which brings this same screen back
     await expect(page.locator(OB).getByRole('button').first()).toHaveAccessibleName('Music');
     // Nothing is asked, flagged or reported until the button is pressed.
     expect(await page.evaluate(() => [localStorage.getItem('hb_healthkit_prompted'), !!(window as any).__askedPermission])).toEqual([null, false]);
@@ -3446,7 +3455,7 @@ test.describe('AC · Onboarding v4 (W936 → W1050)', () => {
     expect(await skips()).toBe(0);
     await obName(page, 'Richie');
     expect(await skips()).toBe(0);
-    for (const scr of ['reveal', 'wolf', 'board', 'hunt', 'ascent', 'vow', 'source']) {
+    for (const scr of ['reveal', 'wolf', 'signin', 'board', 'hunt', 'ascent', 'vow', 'goal', 'source']) {
       await obGo(page, scr, { health: true, today: 2100, steps7: 43900 });
       await obOn(page, scr);
       expect(await skips(), scr).toBe(0);
@@ -3478,7 +3487,7 @@ test.describe('AC · Onboarding v4 (W936 → W1050)', () => {
     await obOn(page, 'source');
     await expect(page.locator(SRC + ' .ob4-title')).toHaveText('How did you find the Gate?');
     await expect(page.locator(SRC + ' .ob4-src-lab')).toHaveText(['App Store Search', 'App Store Recommendation', 'Friend Referral', 'Reddit or Social Media', 'Other']);   // W1213
-    await expect(page.locator(OB + ' .ob4-seam-fill')).toHaveAttribute('style', /width: 100%/);
+    await expect(page.locator(OB + ' .ob4-seam-fill')).toHaveAttribute('style', /width: 95%/);   // W1708 — the daily goal is the last
     const cont = page.locator('#cn-srcCont');
     await expect(cont).toHaveClass(/is-off/);
 
@@ -3491,6 +3500,7 @@ test.describe('AC · Onboarding v4 (W936 → W1050)', () => {
 
     await cont.click();
     await expect(page.locator(SRC + ' [data-v="friend"]')).toHaveClass(/is-on/);
+    await obSetGoal(page);
     await expect(page.locator(OB + ' .ob4-hand')).toHaveClass(/is-on/, { timeout: 4_000 });
     expect(await sources(page)).toEqual([{ e: 'ob_source', d: 'friend' }]);
     await obFinish(page);
@@ -3504,6 +3514,7 @@ test.describe('AC · Onboarding v4 (W936 → W1050)', () => {
     await page.locator(SRC + ' [data-v="social"] .ob4-src-lab').click();
     await expect(page.locator(SRC + ' [data-v="social"]')).toHaveClass(/is-sel/);
     await page.locator('#cn-srcCont').click();
+    await obSetGoal(page);
     await expect(page.locator(OB + ' .ob4-hand')).toHaveClass(/is-on/, { timeout: 4_000 });
     expect(await sources(page)).toEqual([{ e: 'ob_source', d: 'social' }]);
     await obFinish(page);
@@ -3529,6 +3540,7 @@ test.describe('AC · Onboarding v4 (W936 → W1050)', () => {
     expect(top && top.y).toBeGreaterThan(0);   // the title stays on screen
     await page.keyboard.type('A Reddit thread');
     await page.locator('#cn-srcCont').click();
+    await obSetGoal(page);
     await expect(page.locator(OB + ' .ob4-hand')).toHaveClass(/is-on/, { timeout: 4_000 });
     expect(await sources(page)).toEqual([{ e: 'ob_source', d: 'other:A Reddit thread' }]);
     await obFinish(page);
@@ -3617,7 +3629,7 @@ test.describe('AD · Replay the awakening (W937)', () => {
   /**
    * Drive the whole replay, from the mark to ENTER, and hand back what it
    * showed. W1050 — a replay is already signed in, so it is the one walk that
-   * plays all ten beats: the mark and the gate come first, with a plain
+   * plays every beat: the mark and the gate come first, with a plain
    * CARRY ON where Apple's button stands on the real gate.
    */
   async function replay(page: Page) {
@@ -3639,13 +3651,6 @@ test.describe('AD · Replay the awakening (W937)', () => {
     await page.keyboard.press('Enter');
     await expect(page.locator(OB + ' .ob4-s-gate')).toHaveClass(/is-open/, { timeout: 5_000 });
     await page.locator(OB + ' .ob4-gate-carry').click();
-
-    await obOn(page, 'name');
-    const name = await page.locator('#cin-nameField').inputValue();
-    // The look can be turned and is shown; a replay equips nothing.
-    await page.locator('[data-ob-look="warrior"]').click();
-    await expect(page.locator('[data-ob-look="warrior"]')).toHaveAttribute('aria-checked', 'true');
-    await page.locator('#cin-nameConfirm').click();
 
     await obOn(page, 'witness');
     await page.locator('#cn-healthBtn').click();
@@ -3675,6 +3680,17 @@ test.describe('AD · Replay the awakening (W937)', () => {
     };
     await page.locator('#cn-wolfNext').click();
 
+    // W1708 — then Sign in, where a replay (signed in already) has a plain way on, and the name.
+    await obOn(page, 'signin');
+    await expect(page.locator(OB + ' .ob4-s-signin .ob4-apple')).toHaveCount(0);
+    await page.locator(OB + ' .ob4-sign-carry').click();
+    await obOn(page, 'name');
+    const name = await page.locator('#cin-nameField').inputValue();
+    // The look can be turned and is shown; a replay equips nothing.
+    await page.locator('[data-ob-look="warrior"]').click();
+    await expect(page.locator('[data-ob-look="warrior"]')).toHaveAttribute('aria-checked', 'true');
+    await page.locator('#cin-nameConfirm').click();
+
     // The board is skipped when nobody else is on it, so advance from
     // whichever screen is actually showing.
     await expect.poll(() => obScreen(page), { timeout: 8_000 }).toMatch(/^(board|hunt)$/);
@@ -3695,6 +3711,7 @@ test.describe('AD · Replay the awakening (W937)', () => {
     await obOn(page, 'source');
     await page.locator(OB + ' .ob4-s-source [data-v="search"] .ob4-src-lab').click();
     await page.locator('#cn-srcCont').click();
+    await obSetGoal(page);                                 // W1708 — and the goal, which is kept nowhere (hb_step_goal would show below)
     await expect(page.locator(OB)).toBeHidden({ timeout: 10_000 });
 
     const closed = await page.evaluate(() => {
@@ -3722,8 +3739,8 @@ test.describe('AD · Replay the awakening (W937)', () => {
     expect(r.opened.preview).toBe(true);
     expect(r.opened.ribbon).toBe(true);
     expect(r.opened.ribbonText).toBe('Preview · nothing is saved');
-    // All the beats, the mark first and the source (W1125) last.
-    expect(r.opened.order).toEqual(['gate', 'name', 'witness', 'reveal', 'wolf', 'board', 'hunt', 'ascent', 'vow', 'source']);
+    // All the beats, in the order they are built. W1708 — the walk above is the order they are shown in: the name after the Wolf.
+    expect(r.opened.order).toEqual(['gate', 'name', 'witness', 'reveal', 'wolf', 'signin', 'board', 'hunt', 'ascent', 'vow', 'source', 'goal']);
     expect(r.opened.apple).toBe(0);
     expect(r.name).toBe('Richie');   // the claimed name, prefilled, never re-claimed
     // No HealthKit in a browser, so the flow shows exactly what a first run
@@ -4056,8 +4073,7 @@ test.describe('AF · Sign in v2 (W939)', () => {
     expect(r.host).toBe(true);
     expect(r.art).toBe('assets/forge/ob-gate.webp');   // W1655
     expect(r.logo).toBe('assets/awknd-logo.png');
-    expect(r.title).toBe('The Gate is open.');
-    expect(r.blurb).toBe('Your real steps beat bosses.');
+    expect(r.title).toBe('Welcome back, Richie');   // W1708 — a new hunter's "The Gate is open." is in onboarding-order.spec.ts
     // The old line was untrue: CloudSync backs up every hb_ key.
     expect(r.foot).not.toContain('Everything else stays on your device');
     // W1050 — and so was the handoff's "Nothing else.": crash and usage reports leave the phone too.
@@ -4132,6 +4148,7 @@ test.describe('AF · Sign in v2 (W939)', () => {
     // Boot a genuinely signed-out, "native" app so the real gate controller
     // wires the real button. Auth is patched the instant auth.js assigns it.
     await page.addInitScript(() => {
+      localStorage.setItem('hb_name', 'Richie');   // W1708 — this gate is for a hunter who was here before
       let auth: any;
       Object.defineProperty(window, 'Auth', {
         configurable: true,
@@ -5138,9 +5155,6 @@ test.describe('AM · Onboarding v4, the touches (W947 → W1050)', () => {
     await page.locator(OB + ' .ob4-mark').focus();
     await page.keyboard.press('Enter');
     await page.locator(OB + ' .ob4-gate-carry').click();
-    await obOn(page, 'name');
-    await expect(page.locator('#cin-nameField')).toHaveValue('Richie');
-    await page.locator('#cin-nameConfirm').click();
     await obOn(page, 'witness');
     await page.locator('#cn-healthBtn').click();
     await obRevealToWolf(page);
@@ -5156,6 +5170,11 @@ test.describe('AM · Onboarding v4, the touches (W947 → W1050)', () => {
     }));
     expect(r).toEqual({ onlyOneRoot: 1, oneEngine: 1, oneWolf: 1 });
     await page.locator('#cn-wolfNext').click();
+    await obOn(page, 'signin');
+    await page.locator(OB + ' .ob4-sign-carry').click();
+    await obOn(page, 'name');
+    await expect(page.locator('#cin-nameField')).toHaveValue('Richie');
+    await page.locator('#cin-nameConfirm').click();
     await obOn(page, 'hunt');
     await page.locator('#cn-huntAlone').click();
     await obOn(page, 'ascent');

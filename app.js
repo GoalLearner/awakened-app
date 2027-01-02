@@ -78,6 +78,10 @@
     if (typeof window.Auth.isGuest === 'function' && window.Auth.isGuest()) {
       return false;
     }
+    // W1708 (owner 2027-01-01: "Yes make sure music and sounds flow smoothly throughout the onboarding as well") — a new hunter
+    // beats the Steel Wolf first and signs in to keep it: the app mounts signed out and the onboarding opens on the Gate. The app
+    // itself stays behind it until they sign in; there is no guest mode and nothing to skip.
+    if (_obFreshDevice()) return false;
     const gate = document.getElementById('signin-gate');
     if (!gate) return false; // gate markup missing — fail open
     gate.classList.remove('hidden');
@@ -105,6 +109,7 @@
         if (!window.Auth.isNative()) return { error: 'Sign in with Apple is only available in the iOS app.' };
         const response = await window.Auth.signInWithApple();
         if (!response) return null;   // cancelled, or no response: stay on the gate
+        if (ob) { ob.mus.end(0.6); await new Promise((r) => setTimeout(r, 650)); }   // W1708 — the song fades before the reload, never cut
         window.location.reload();
         return { ok: true };
       } catch (e) {
@@ -142,6 +147,11 @@
     // unreachable since 1z.245.
 
     return true; // gate took over; caller halts main app setup
+  }
+  // W1708 — a phone with no hunter on it at all: no name, no save, no account tag. (Signed out, or a session that ran out,
+  // leaves those behind: that hunter still gets the "Welcome back" gate.)
+  function _obFreshDevice() {
+    try { return !['hb_user', 'hb_name', 'hb_habits', 'hb_state_owner'].some((k) => localStorage.getItem(k) !== null); } catch (_) { return false; }
   }
   if (setupSignInGateIfNeeded()) return;
 
@@ -44381,7 +44391,8 @@
       // so the invariant always holds in storage. Cheap (O(n) on a
       // ≤49-habit array) and guarantees post-drag snap-back behavior.
       sortHabitsAutoVerifyFirst(habits);
-      localStorage.setItem('hb_habits',         JSON.stringify(habits));
+      // W1708 — this key is what says setup is done (load()). The boot and the Wolf save too, and an app closed halfway would open past the rest of it.
+      if (!needsOnboarding) localStorage.setItem('hb_habits', JSON.stringify(habits));
       // W690 — archive cold months (first save of the session, and again if the
       // cutoff advanced mid-session), then write the hot window only — the slice
       // drops nothing that isn't verifiably in a chunk (review F1/F2).
@@ -86084,7 +86095,8 @@
       { k: 'warrior',     l: 'Warrior',     file: 'avatar-warrior.png',          bust: 'assets/busts/avatar-warrior-bust.webp' },
       { k: 'frostweaver', l: 'Frostweaver', file: 'avatar-skin-frostweaver.png', bust: 'assets/busts/avatar-skin-frostweaver-bust.webp' },
     ];
-    const BEAT = { gate: 0, name: 2, witness: 3, reveal: 4, wolf: 5, board: 6, hunt: 7, ascent: 8, vow: 9, source: 10 };
+    // W1708 — how far along each screen is, of 10. opts.beats: an account made before the Wolf names itself first.
+    const BEAT = Object.assign({ gate: 0, witness: 2, reveal: 3, wolf: 4, signin: 5, name: 6, board: 7, hunt: 8, ascent: 9, vow: 9, source: 9.5, goal: 10 }, opts.beats || {});
     const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
     const easeOut = (t) => 1 - Math.pow(1 - t, 3);
     const fmt = (n) => { try { return Math.round(n).toLocaleString('en-US'); } catch (_) { return String(Math.round(n)); } };
@@ -86096,9 +86108,25 @@
     let notches = '';
     for (let i = 1; i <= 9; i++) notches += '<i class="ob4-seam-n" style="left:' + (i * 10) + '%"></i>';
     const root = el('<div class="ob4-root"><div class="ob4-seam" aria-hidden="true"><div class="ob4-seam-track"></div>' + notches +
-      '<div class="ob4-seam-fill"></div></div><button class="ob4-mus" type="button" aria-label="Music"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 12.2V3.4l7-1.6v8.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="4.2" cy="12.3" r="2" fill="currentColor"/><circle cx="11.2" cy="10.6" r="2" fill="currentColor"/><path class="slash" d="M1.6 1.6l12.8 12.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><div class="ob4-stage"></div></div>');
+      '<div class="ob4-seam-fill"></div></div><button class="ob4-mus" type="button" aria-label="Music"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 12.2V3.4l7-1.6v8.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="4.2" cy="12.3" r="2" fill="currentColor"/><circle cx="11.2" cy="10.6" r="2" fill="currentColor"/><path class="slash" d="M1.6 1.6l12.8 12.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><div class="ob4-stage"></div><div class="ob4-lang"></div></div>');
     host.innerHTML = '';
     host.appendChild(root);
+    // W1589 — the language, before anything has to be read. It starts on the phone's own. W1708 (owner 2027-01-01: "I wish this
+    // language option was on more screens just in case that they missed it on the first screen"; "Make sure that language picker
+    // option doesn't overlap with words on the screen") — it stands in the bar at the top of every screen, between the progress
+    // and the music note, above where any words begin; the progress line gives it the room. A pick keeps the screen (opts.onLang).
+    const langBox = root.querySelector('.ob4-lang');
+    if (window.AWLang && window.AWLang.button) {
+      window.AWLang.button(langBox, () => {
+        try { if (opts.onLang) opts.onLang(); } catch (_) {}
+        root.style.transition = 'opacity .35s'; root.style.opacity = '0';
+        ctx.mus.end(0.35);
+        return 400;
+      });
+      const room = () => { if (langBox.offsetWidth) root.style.setProperty('--ob4-lw', langBox.offsetWidth + 'px'); };
+      room();
+      try { document.fonts.ready.then(room); } catch (_) {}
+    }
     const stage = root.querySelector('.ob4-stage');
     const rm = () => { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (_) { return false; } };
     root.classList.toggle('ob4-rm', rm());
@@ -86137,12 +86165,14 @@
     // One shared context. iOS only lets sound start from a touch, and the first
     // sound here (the crack) fires while the finger is still down, so every touch
     // inside the flow wakes it.
+    let heard = null;
     const wake = () => {
       try {
         const Ctx = window.AudioContext || window.webkitAudioContext;
         if (!Ctx) return null;
         if (!window.__cinSfxCtx) window.__cinSfxCtx = new Ctx();
         const c = window.__cinSfxCtx;
+        if (!heard) { heard = c; c.addEventListener('statechange', shaken); }
         if (c.state !== 'running' && c.state !== 'closed') { const p = c.resume(); if (p && p.catch) p.catch(() => {}); }   // 'interrupted' too (W1488)
         return c;
       } catch (_) { return null; }
@@ -86157,14 +86187,16 @@
     // short sounds are the game's own. Music off (Settings, or the note at the top right) keeps it quiet.
     // Songs are decoded when their screen is near and dropped after (~23 MB each); all of it goes when the Gate opens.
     try { if (window.__obMusEnd) window.__obMusEnd(0); } catch (_) {}   // a replay opened over a replay
-    const SONG = { name: 'onb_gate', witness: 'onb_gate', reveal: 'onb_gate', board: 'onb_gate', hunt: 'onb_gate', ascent: 'onb_tower', source: 'onb_tower' };
+    const SONG = { name: 'onb_gate', witness: 'onb_gate', reveal: 'onb_gate', signin: 'onb_gate', board: 'onb_gate', hunt: 'onb_gate', ascent: 'onb_tower', source: 'onb_tower', goal: 'onb_tower' };
     const LOOP = { onb_gate: [21.6642, 62.8341], onb_wolf: [17.7633, 57.1663], onb_tower: [14.466, 69.446] };   // each opens on its own beginning, then goes round here (C:/dev/awk-music/cut_1228.py)
     // the recorded sound a moment has: [file, gain]; until it has loaded, the short effect above plays
     const REC = {
       crack: ['sfx_seal_break', 0.8], stamp: ['sfx_stamp', 0.8], seal: ['sfx_stat_up', 0.55], hit: ['sfx_hit_crit', 0.9], burst: ['boss_victory_sting', 0.9],
       arrive: ['sfx_boss_intro', 0.75], open: ['sfx_rank_up', 0.85], relic: ['sfx_rare_drop', 0.6], count: ['sfx_achievement', 1], match: ['sfx_hall_greeting', 0.5], wolf: ['sfx_phase_shift', 0.5],
     };
-    const bufs = {}, mus = { want: null, slot: null, src: null, g: null, bus: null, over: false };
+    const bufs = {}, mus = { want: null, slot: null, src: null, g: null, bus: null, over: false, at: 0, off: 0, pos: {} };
+    // W1708 — every level glides from wherever it is (never a step, so never a click), and is there after `sec`.
+    const glide = (p, v, sec, t) => { const c = window.__cinSfxCtx; t = t || c.currentTime; p.cancelScheduledValues(t); p.setTargetAtTime(Math.max(0.0001, v), t, Math.max(0.01, sec / 4)); };
     ctx.mus = mus;
     const load = (slot) => {
       if (bufs[slot]) return bufs[slot].p;
@@ -86179,33 +86211,43 @@
     const session = (t) => { try { const n = navigator.audioSession; if (n && n.type !== t) n.type = t; } catch (_) {} };   // W1561 — heard on Silent while a song plays
     const fadeOut = (sec) => {
       const c = window.__cinSfxCtx, src = mus.src, g = mus.g, slot = mus.slot;
+      if (c && src) {   // where it was, so the song goes on from there and does not begin again
+        const lp = LOOP[slot];
+        let p = mus.off + Math.max(0, c.currentTime - mus.at);
+        if (lp && p > lp[1]) p = lp[0] + (p - lp[0]) % (lp[1] - lp[0]);
+        mus.pos[slot] = p;
+      }
       mus.src = mus.g = mus.slot = null;
       if (!c || !src) return;
-      try { g.gain.cancelScheduledValues(c.currentTime); g.gain.setValueAtTime(g.gain.value, c.currentTime); g.gain.linearRampToValueAtTime(0.0001, c.currentTime + sec); } catch (_) {}
+      try { glide(g.gain, 0, sec * 0.8); } catch (_) {}
       setTimeout(() => {
         try { src.stop(); src.disconnect(); g.disconnect(); src.buffer = null; } catch (_) {}
         if (slot !== 'onb_gate' && slot !== mus.slot && slot !== mus.want) delete bufs[slot];
       }, sec * 1000 + 60);
     };
-    mus.play = (slot) => {
+    // o.out: the song before it is gone after this many seconds; o.wait: this one starts to rise then; o.rise: and is full after that
+    mus.play = (slot, o) => {
       if (mus.over) return;
+      o = o || {};
       mus.want = slot;
       if (!slot) { fadeOut(0.7); return; }
       if (!musOn() || mus.slot === slot) return;
+      if (o.wait) fadeOut(o.out || 1);   // a moment of its own comes between the two: the old song leaves for it now
       load(slot).then((buf) => {
         const c = window.__cinSfxCtx;
         if (!buf || !c || mus.over || mus.want !== slot || mus.slot === slot || !musOn()) return;
         try {
-          fadeOut(1.1);
+          fadeOut(o.out || 1.8);
           if (!mus.bus) { mus.bus = c.createGain(); mus.bus.connect(c.destination); mus.bus.gain.value = 1; }
-          const src = c.createBufferSource(), g = c.createGain(), top = vol('hb_music_vol', 0.25), lp = LOOP[slot];
+          const src = c.createBufferSource(), g = c.createGain(), top = vol('hb_music_vol', 0.25), lp = LOOP[slot], at = c.currentTime + (o.wait || 0);
+          const off = Math.min(mus.pos[slot] || 0, Math.max(0, buf.duration - 1));
           src.buffer = buf; src.loop = true; if (lp && lp[1] <= buf.duration) { src.loopStart = lp[0]; src.loopEnd = lp[1]; }
-          g.gain.setValueAtTime(0.0001, c.currentTime);
-          g.gain.linearRampToValueAtTime(Math.max(0.0001, top), c.currentTime + 1.2);
+          g.gain.value = 0.0001; g.gain.setValueAtTime(0.0001, c.currentTime);
+          g.gain.setTargetAtTime(Math.max(0.0001, top), at, (o.rise || 1.4) / 4);
           src.connect(g); g.connect(mus.bus);
           session('playback');
-          src.start();
-          mus.src = src; mus.g = g; mus.slot = slot;
+          src.start(at, off);
+          mus.src = src; mus.g = g; mus.slot = slot; mus.at = at; mus.off = off;
         } catch (_) {}
       });
     };
@@ -86214,7 +86256,7 @@
     const duck = (sec) => {
       const c = window.__cinSfxCtx;
       if (!c || !mus.bus) return;
-      try { const g = mus.bus.gain, t = c.currentTime; g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(0.35, t + 0.08); g.setValueAtTime(0.35, t + sec); g.linearRampToValueAtTime(1, t + sec + 1); } catch (_) {}
+      try { const g = mus.bus.gain, t = c.currentTime; glide(g, 0.35, 0.3); g.setTargetAtTime(1, t + sec, 0.4); } catch (_) {}
     };
     const musBtn = root.querySelector('.ob4-mus');
     const paintMus = () => { musBtn.classList.toggle('off', !musOn()); musBtn.setAttribute('aria-pressed', String(musOn())); };
@@ -86226,11 +86268,24 @@
     });
     // Leaving the app silences it; coming back brings it on again (or the next touch does).
     const away = () => { const c = window.__cinSfxCtx; if (!c || !mus.src) return; try { if (document.hidden) c.suspend(); else c.resume(); } catch (_) {} };
+    // W1708 — Apple's own sheets (Health, Sign in) and a phone call stop the sound underneath. It comes back by itself, rising.
+    const lift = () => {
+      const c = window.__cinSfxCtx;
+      if (!c || mus.over || document.hidden || c.state === 'running' || c.state === 'closed' || !(sndOn() || musOn())) return;
+      try {
+        if (mus.bus) { mus.bus.gain.cancelScheduledValues(c.currentTime); mus.bus.gain.setValueAtTime(0.0001, c.currentTime); mus.bus.gain.setTargetAtTime(1, c.currentTime, 0.25); }
+        const p = c.resume(); if (p && p.catch) p.catch(() => {});
+      } catch (_) {}
+    };
+    function shaken() { if (heard && heard.state !== 'running' && heard.state !== 'closed') setTimeout(lift, 300); }
     document.addEventListener('visibilitychange', away);
+    window.addEventListener('focus', lift);
     mus.end = (sec) => {
       if (mus.over) return;
       mus.over = true; mus.want = null;
       document.removeEventListener('visibilitychange', away);
+      window.removeEventListener('focus', lift);
+      if (heard) heard.removeEventListener('statechange', shaken);
       if (window.__obMusEnd === mus.end) window.__obMusEnd = null;
       fadeOut(sec);
       setTimeout(() => { if (!window.__obMusEnd) session('ambient'); Object.keys(bufs).forEach((k) => delete bufs[k]); }, sec * 1000 + 2500);
@@ -86238,15 +86293,16 @@
     window.__obMusEnd = mus.end;
     let warmed = false;
     const warm = () => { if (warmed || !audio()) return; warmed = true; Object.keys(REC).forEach((k) => load(REC[k][0])); };
-    const touch = () => { if (sndOn() || musOn()) wake(); warm(); };
+    const touch = () => { if (sndOn() || musOn()) wake(); warm(); mus.near('onb_gate'); };
     root.addEventListener('pointerdown', touch, true);
     root.addEventListener('pointerup', touch, true);
     // every button answers a touch; the ones below have a sound of their own
     root.addEventListener('click', (ev) => {
       const b = ev.target && ev.target.closest && ev.target.closest('button');
-      if (b && !b.disabled && !b.matches('.is-off,.ob4-mark,.ob4-look,.ob4-relic,.ob4-hold')) ctx.fx.snd('tap');
+      if (b && !b.disabled && !b.matches('.is-off,.ob4-mark,.ob4-look,.ob4-relic,.ob4-hold,.ob4-step')) ctx.fx.snd('tap');
     }, true);
     ctx.fx = {
+      wake: () => { setTimeout(lift, 60); },   // after one of Apple's sheets
       hap: (kind) => {
         const k = String(kind || 'light').toUpperCase();
         note('hap:' + k);
@@ -86389,6 +86445,7 @@
     ctx.handoff = () => {
       if (ctx.leaving) return;
       ctx.leaving = true;
+      root.classList.add('is-through');
       ctx.cancelAll();
       if (ctx.cur && ctx.cur.exit) ctx.cur.exit();
       hand.querySelector('.ob4-hand-card').innerHTML = ctx.licenseHTML({ stamped: true, sub: ctx.U.relic ? '1 relic' : '' });
@@ -86419,10 +86476,31 @@
   // 0 + 1 · the mark, then the gate. `g.signIn` (the sign-in gate) puts Apple's
   // own button under the copy; `g.carry` (a replay, already signed in) puts a
   // plain one there. Like _obCore, this reads nothing of the file's own state.
+  // W1708 — `g.enter` (a new phone): Enter, and a small way in for a hunter who already has an account (g.signIn).
+  // Apple's button, and the truth about what leaves the phone. W823 / W939 — keep the line in step with lbSubmitAllMetrics and CloudSync.
+  // A function, not a constant: the signed-out gate is built while this file is still being read, before any constant down here exists.
+  function _obApple() { return '<button class="ob4-apple" id="signin-apple-btn" type="button" aria-label="Sign in with Apple"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.7c-.03-2.6 2.13-3.85 2.22-3.91-1.21-1.77-3.09-2.01-3.76-2.04-1.6-.16-3.12.94-3.93.94-.81 0-2.06-.92-3.39-.89-1.74.03-3.35 1.01-4.25 2.57-1.81 3.14-.46 7.8 1.3 10.35.86 1.25 1.89 2.65 3.24 2.6 1.3-.05 1.79-.84 3.36-.84 1.57 0 2.01.84 3.39.81 1.4-.03 2.28-1.27 3.14-2.52.99-1.45 1.4-2.85 1.42-2.92-.03-.01-2.72-1.04-2.74-4.15zM13.78 5.06c.72-.87 1.2-2.08 1.07-3.28-1.03.04-2.29.69-3.03 1.56-.66.77-1.25 2-1.09 3.18 1.15.09 2.33-.59 3.05-1.46z"></path></svg><span>Sign in with Apple</span></button>' +
+    '<div class="ob4-err" id="signin-apple-error" role="alert"></div>' +
+    '<p class="ob4-fine ob4-gate-fine">We send your hunter name and verified totals to power the boards, and keep a private backup so your progress follows you.</p>'; }
+  // One tap on a way to sign in: busy while Apple's sheet is up and through whatever follows, back with the reason if it failed.
+  function _obSignTap(ctx, btn, err, signIn) {
+    btn.addEventListener('click', async () => {
+      if (btn.classList.contains('is-busy')) return;
+      err.textContent = '';
+      btn.classList.add('is-busy');
+      btn.disabled = true;
+      ctx.fx.hap('light');
+      let r = null;
+      try { r = await signIn(); } catch (_) { r = { error: 'Sign in failed. Please try again.' }; }
+      if (r && r.ok) return;
+      if (r && r.error) err.textContent = r.error;
+      btn.classList.remove('is-busy');
+      btn.disabled = false;
+    });
+  }
   function _obGateScreen(ctx, g) {
     g = g || {};
     const el = ctx.el, clamp = ctx.clamp;
-    const APPLE = 'M16.37 12.7c-.03-2.6 2.13-3.85 2.22-3.91-1.21-1.77-3.09-2.01-3.76-2.04-1.6-.16-3.12.94-3.93.94-.81 0-2.06-.92-3.39-.89-1.74.03-3.35 1.01-4.25 2.57-1.81 3.14-.46 7.8 1.3 10.35.86 1.25 1.89 2.65 3.24 2.6 1.3-.05 1.79-.84 3.36-.84 1.57 0 2.01.84 3.39.81 1.4-.03 2.28-1.27 3.14-2.52.99-1.45 1.4-2.85 1.42-2.92-.03-.01-2.72-1.04-2.74-4.15zM13.78 5.06c.72-.87 1.2-2.08 1.07-3.28-1.03.04-2.29.69-3.03 1.56-.66.77-1.25 2-1.09 3.18 1.15.09 2.33-.59 3.05-1.46z';
     // nine hairline cracks running from the mark to the edges
     let cracks = '';
     for (let i = 0; i < 9; i++) {
@@ -86434,12 +86512,10 @@
       }
       cracks += '<polyline pathLength="1" points="' + pts + '"></polyline>';
     }
-    // W823 / W939 — the fine print says what actually leaves the phone; keep it
-    // in step with lbSubmitAllMetrics and CloudSync.
-    const action = g.signIn
-      ? '<button class="ob4-apple" id="signin-apple-btn" type="button" aria-label="Sign in with Apple"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + APPLE + '"></path></svg><span>Sign in with Apple</span></button>' +
-        '<div class="ob4-err" id="signin-apple-error" role="alert"></div>' +
-        '<p class="ob4-fine ob4-gate-fine">We send your hunter name and verified totals to power the boards, and keep a private backup so your progress follows you.</p>'
+    const action = g.enter
+      ? '<button class="ob4-btn ob4-gate-enter" type="button">Enter</button>' +
+        '<div class="ob4-gate-known"><span>Already a hunter?</span> <button class="ob4-gate-in" type="button">Sign in</button></div><div class="ob4-err" role="alert"></div>'
+      : g.signIn ? _obApple()
       : '<button class="ob4-btn ob4-gate-carry" type="button">Carry on</button>';
     const e = el('<section class="ob4-s ob4-full ob4-s-gate">' +
       '<img class="ob4-gate-art" src="assets/forge/ob-gate.webp" alt="" decoding="async"><div class="ob4-gate-dim"></div>' +
@@ -86455,8 +86531,6 @@
       ? 'Your session expired while you were away. Sign in to reconnect. Nothing was lost.'
       : 'Your real steps beat bosses.';
 
-    // W1589 — the language, before anything has to be read. It starts on the phone's own.
-    if (window.AWLang && window.AWLang.button) { const lg = document.createElement('div'); e.appendChild(lg); window.AWLang.button(lg); lg.classList.add('ob4-lang'); }
     const mark = e.querySelector('.ob4-mark'), prompt = e.querySelector('.ob4-mark-prompt');
     const apple = e.querySelector('.ob4-apple'), err = e.querySelector('.ob4-err'), carry = e.querySelector('.ob4-gate-carry');
     // 2026-12-06 (owner: "I don't want a hold the mark but just tap the mark"): one tap charges it (the 550 ms fill) and opens it.
@@ -86490,36 +86564,24 @@
     mark.addEventListener('click', () => auto());
     mark.addEventListener('contextmenu', (ev) => ev.preventDefault());
 
-    if (apple) {
-      apple.addEventListener('click', async () => {
-        if (apple.classList.contains('is-busy')) return;
-        err.textContent = '';
-        // W939 — the button holds its spinner while Apple's sheet is up and
-        // through the reload, so a success never flashes back to an idle button.
-        apple.classList.add('is-busy');
-        apple.disabled = true;
-        ctx.fx.hap('light');
-        let r = null;
-        try { r = await g.signIn(); } catch (_) { r = { error: 'Sign in failed. Please try again.' }; }
-        if (r && r.ok) return;
-        if (r && r.error) err.textContent = r.error;
-        apple.classList.remove('is-busy');
-        apple.disabled = false;
-      });
-    }
+    if (apple) _obSignTap(ctx, apple, err, g.signIn);
+    const into = e.querySelector('.ob4-gate-enter'), known = e.querySelector('.ob4-gate-in');
+    if (into) into.addEventListener('click', () => { if (known.classList.contains('is-busy')) return; ctx.fx.hap('medium'); g.enter(); });
+    if (known) _obSignTap(ctx, known, err, g.signIn);
     if (carry) carry.addEventListener('click', () => { ctx.fx.hap('light'); if (g.carry) g.carry(); });
 
     return {
       el: e,
       enter: (o) => {
         e.classList.remove('is-split', 'is-open', 'is-shiver');
-        if (apple) { apple.classList.remove('is-busy'); apple.disabled = false; }
+        [apple, known].forEach((b) => { if (b) { b.classList.remove('is-busy'); b.disabled = false; } });
+        ctx.mus.near('onb_gate');   // W1708 — the song is ready before the mark is tapped
         done = false; holding = false; autoing = false;
         setC(0);
         prompt.textContent = 'Tap the mark';
         try { if (window.RewardRive) window.RewardRive.warmFiles(['ob_mark', 'ob_wolf', 'ob_relic', 'ob_gate']); } catch (_) {}
         ctx.setBeat(0);
-        if (o && o.open) { done = true; setC(1); e.classList.add('is-split', 'is-open'); ctx.setBeat(1); }
+        if (o && o.open) { done = true; setC(1); e.classList.add('is-split', 'is-open'); ctx.setBeat(1); ctx.mus.play('onb_gate'); }
       },
       exit: () => { holding = false; cancelAnimationFrame(raf); },
     };
@@ -86541,6 +86603,8 @@
   // writes. No alias claim, no permission flags, no funnel events, no board
   // submit, no engage, no kill, no habits, no XP; ENTER just closes it, and a
   // ribbon says so the whole time.
+  const _OB_WON = 'hb_ob_won', _OB_AT = 'aw_ob_at';   // W1708 — the Wolf beaten in a setup that is not finished; the screen a language change comes back to
+  let _obGoal = 0;       // W1708 — the daily goal picked on the last screen, kept until setup is saved
   let _obWolfLeft = 0;   // W1558 — steps still between a new hunter and the Steel Wolf when setup ends (the notification ask names it)
   function showCinematicOnboarding(opts) {
     const preview = !!(opts && opts.preview);
@@ -86560,7 +86624,31 @@
     host.classList.toggle('ob4-preview', preview);
     host.setAttribute('aria-hidden', 'false');
 
-    const ctx = _obCore(host, { onDone: _finish });
+    // W1708 — THE ORDER. A new phone: the Gate, Health, the week, the Wolf, then Sign in and the username, then the rest. An account
+    // that is already there (setup was left halfway, or everything was reset) names itself first, as before. `W` is what the strike
+    // did; `past` is that the Wolf's screen is behind them.
+    const A = window.Auth;
+    const signedIn = () => { try { const u = A && A.getCurrentUser(); return !!(u && u.alias); } catch (_) { return false; } };
+    const pending = () => { try { return !!(A && A.isApplePending && A.isApplePending()); } catch (_) { return false; } };
+    const testing = () => { try { return !!(window.__awkSandbox && window.__awkSandbox.active()); } catch (_) { return false; } };
+    let back = null;   // a language change brought the page back: open on the same screen, with what was known there
+    try { back = JSON.parse(sessionStorage.getItem(_OB_AT) || 'null'); sessionStorage.removeItem(_OB_AT); } catch (_) {}
+    if (!back || !!back.preview !== preview || !(Date.now() - back.t < 60000)) back = null;
+    const nameFirst = back ? !!back.nameFirst : (!preview && (signedIn() || pending()));
+    let W = back ? back.W || null : null, past = !!(back && back.past), named = !!(back && back.named);
+    if (!W && !preview) { try { W = JSON.parse(localStorage.getItem(_OB_WON) || 'null'); past = !!W; } catch (_) { W = null; } }
+    _obGoal = 0;
+
+    const ctx = _obCore(host, {
+      onDone: _finish,
+      beats: nameFirst ? { name: 2, witness: 3, reveal: 4, wolf: 5 } : null,
+      onLang: () => {
+        const f = document.getElementById('cin-nameField');
+        sessionStorage.setItem(_OB_AT, JSON.stringify({ t: Date.now(), s: ctx.cur && ctx.cur.name, open: !!host.querySelector('.ob4-s-gate.is-split'), preview: preview, nameFirst: nameFirst,
+          W: W, past: past, named: named, D: ctx.D, name: ctx.U.name, look: ctx.U.look, typed: f ? f.value : '', goal: _goalPick, pull: pullDue }));
+      },
+    });
+    let _goalPick = back ? Number(back.goal) || 0 : 0;
     const el = ctx.el, fmt = ctx.fmt, clamp = ctx.clamp, easeOut = ctx.easeOut, escH = ctx.esc;
     const U = ctx.U, D = ctx.D;
     U.pack = 'custom';        // Make Your Own until a banner is sworn 
@@ -86577,6 +86665,8 @@
       try { U.rank = (getRank(totalPoints) || {}).id || 'E'; } catch (_) {}
       try { U.floor = getAscentState().currentFloor || 1; } catch (_) {}
     }
+    if (back) { Object.assign(D, back.D || {}); U.name = back.name || ''; U.look = back.look || U.look; }
+    if (W && W.card && !preview) U.relic = true;
     const wolfCfg = (typeof BOSSES !== 'undefined') ? BOSSES.the_steel_wolf : null;
     const WOLF_NEED = (wolfCfg && wolfCfg.stepThreshold) || 6000;
     const WOLF_RANK = (wolfCfg && wolfCfg.rank) || 'E';
@@ -86642,8 +86732,80 @@
       };
     }
 
-    // ── 0 + 1 · THE MARK, THE GATE (a replay only: a first run did this to sign in)
-    if (preview) ctx.add('gate', _obGateScreen(ctx, { carry: () => ctx.go('name') }));
+    // ── W1708 · SIGNING IN, in place ───────────────────────────
+    // Nothing reloads, so the song and the screen carry on. Apple's sheet closes, and the server is asked who this is BEFORE any
+    // name is chosen: completeSignIn with a name the server keeps for itself ("System", a reserved one) gives a hunter who has an
+    // account their own name back and refuses everyone else, making nothing. So:
+    //   · a new hunter goes on to the username
+    //   · a hunter with an account gets their saved progress back at once. What this setup just won is dropped for it, and until
+    //     their save has been read no backup leaves this phone (hb_ob_restore_due, see CloudSync)
+    //   · no answer: the reason is said, and the same button tries again
+    let pullDue = back ? back.pull || '' : '';   // the name of a hunter whose save has not been read yet (the app may have been closed there)
+    try { if (!pullDue && !preview && signedIn() && localStorage.getItem(CloudSync.RESTORE_DUE) === '1') pullDue = A.getCurrentUser().alias; } catch (_) {}
+    const due = (on) => { try { if (on) localStorage.setItem(CloudSync.RESTORE_DUE, '1'); else localStorage.removeItem(CloudSync.RESTORE_DUE); } catch (_) {} };
+    const NO_NET = 'No connection. Try again.';
+    async function bringBack() {
+      let over = false; try { over = localStorage.getItem('hb_cloud_fresh_start_v1') === '1'; } catch (_) {}   // they reset everything on purpose
+      if (!over) {
+        let c = null; try { c = await CloudSync.pullNow(); } catch (_) {}
+        if (!c || !c.ok) return { error: NO_NET };
+        if (c.exists && c.state && c.state.keys) {
+          ctx.mus.end(0.6);
+          ctx.root.classList.add('is-leaving');
+          await new Promise((r) => setTimeout(r, 650));
+          CloudSync.adopt(c);   // if the phone could not write it, the mark stays and the next launch reads it again
+          window.location.reload();
+          return { ok: true };
+        }
+      }
+      due(false); named = true; U.name = pullDue; pullDue = '';
+      return { known: true };
+    }
+    async function appleIn() {
+      if (pullDue) return bringBack();
+      if (!pending()) {
+        if (!A || !A.isNative()) return { error: 'Sign in with Apple is only available in the iOS app.' };
+        let got = null;
+        try { got = await A.signInWithApple(); }
+        catch (e) { return { error: (e && e.message === 'NATIVE_ONLY') ? 'Sign in with Apple is only available in the iOS app.' : 'Sign in failed. Please try again.' }; }
+        finally { ctx.fx.wake(); }
+        if (!got) return null;   // closed: stay here
+      }
+      if (testing()) return { fresh: true };   // W938 — the owner's test hunter is always a new one
+      due(true);
+      let r = null; try { r = await A.completeSignIn('System'); } catch (_) {}
+      if (r && r.ok) { pullDue = r.alias || 'Hunter'; return bringBack(); }
+      due(false);
+      const code = r && r.code;
+      if (code === 'ALIAS_TAKEN' || code === 'ALIAS_INVALID') return { fresh: true };
+      if (code === 'NO_PENDING_TOKEN' || code === 'APPLE_TOKEN_INVALID') { try { localStorage.removeItem('hb_apple_pending_v1'); } catch (_) {} return { error: 'Sign-in expired. Please sign in again.' }; }
+      return { error: NO_NET };
+    }
+    // Signed in: on to the next screen they need.
+    async function signOn() {
+      const r = await appleIn();
+      if (!r || r.ok || r.error) return r;
+      ctx.fx.hap('success');
+      if (r.known) joined();
+      ctx.go(!past ? 'witness' : r.known ? 'board' : 'name');
+      return r;
+    }
+    // The account is there. The week and the Wolf came before it, so they go up now, and the board is asked again with them on it.
+    function joined() {
+      if (preview) return;
+      setTimeout(seekMatch, 3500);   // W1580 — the server is pairing them now; the hunt screen names the partner
+      if (!past) return;
+      try { if (A && A.reportAppOpen) A.reportAppOpen({ force: true }); } catch (_) {}
+      try { _maybeSubmitPublicRankSummary('joined'); } catch (_) {}
+      if (D.health === true) _boardP = (async () => { try { await lbSubmitAllMetrics(); } catch (_) {} return _fetchBoard(true); })();
+    }
+
+    // ── 0 + 1 · THE MARK, THE GATE ─────────────────────────────
+    // A replay carries on past it; an account that is already there never sees it.
+    if (!nameFirst) ctx.add('gate', _obGateScreen(ctx, preview ? { carry: () => ctx.go('witness') } : {
+      enter: () => ctx.go(past ? 'signin' : 'witness'),   // the Wolf is beaten already (the app was closed after it): on to keeping it
+      signIn: signOn,
+    }));
 
     // ── 2 · THE NAME ───────────────────────────────────────────
     // W1088 — owner 2026-10-23: it asks for a USERNAME ("so people start putting unique usernames rather
@@ -86769,13 +86931,22 @@
             const code = result && result.code;
             if (code === 'ALIAS_TAKEN') setErr('Taken. The System knows another ' + name + '.', result.suggested);
             else if (code === 'ALIAS_INVALID') setErr(result.reason || 'The System rejects that username.');
-            else if (code === 'NO_PENDING_TOKEN' || code === 'APPLE_TOKEN_INVALID') setErr('Sign-in expired. Close the app and sign in again.');
+            else if (code === 'NO_PENDING_TOKEN' || code === 'APPLE_TOKEN_INVALID') { try { localStorage.removeItem('hb_apple_pending_v1'); } catch (_) {} ctx.go('signin', { error: 'Sign-in expired. Please sign in again.' }); }
             else if (code === 'NETWORK') setErr('No connection. Try again.');
             else setErr((result && result.reason) || 'Could not claim that username.');
             return;
           }
+          // W1708 — a hunter who has an account (a sign-in from before this screen): their save first, as in appleIn
+          if (result.isNewUser === false && !testing()) { due(true); pullDue = result.alias || name; }
         }
-        U.name = name;
+        if (pullDue) {
+          busy = true; sync();
+          const b = await bringBack();
+          busy = false; sync();
+          if (b.error) { setErr(b.error); return; }
+          if (b.ok) return;
+        } else U.name = name;
+        named = true;
         // W947 — a Ranger or Warrior pick is equipped as the hunter's look (the
         // Wardrobe's free skins); HUNTER keeps the class default. A replay
         // shows the choice and equips nothing.
@@ -86791,8 +86962,8 @@
         confirm.disabled = true;
         stamp.classList.add('is-on');
         ctx.fx.hap('medium'); ctx.fx.snd('stamp');
-        if (!preview) setTimeout(seekMatch, 3500);   // W1580 — the server is pairing them now; the hunt screen names the partner
-        ctx.after(ctx.rm() ? 300 : 620, () => ctx.go('witness'));
+        joined();
+        ctx.after(ctx.rm() ? 300 : 620, () => ctx.go(past ? 'board' : 'witness'));
       }
       confirm.addEventListener('click', confirmName);
 
@@ -86812,6 +86983,8 @@
           if (claimed && claimed !== 'Hunter') prefill = claimed.slice(0, 20);
         } catch (_) {}
       }
+      if (back && back.typed) prefill = back.typed;
+      let filled = !!prefill;
       paintLook();
       setVal(prefill, false);
 
@@ -86822,6 +86995,9 @@
         // (owner: "I want the user to click first").
         enter: () => {
           stamp.classList.remove('is-on');
+          // W1708 — Apple's given name arrives after this screen was built
+          if (!filled && !val && pending() && A.getPendingGivenName) { filled = true; const gn = String(A.getPendingGivenName() || '').trim().slice(0, 20); if (gn) setVal(gn, false); }
+          ctx.fitName(nameEl);
           sync();
         },
       };
@@ -86886,6 +87062,7 @@
 
         let result = 'unknown';
         try { result = await Health.requestPermissions(); } catch (_) { result = 'unknown'; }
+        ctx.fx.wake();
         try { localStorage.setItem('hb_hk_answered_v1', '1'); } catch (_) {}
         emit('health_prompt_answered', String(result || 'unknown'));
 
@@ -86995,6 +87172,15 @@
       };
     })());
 
+    const walked = (today) => '<div class="ob4-walk"><span>Steps today</span><span>' + fmt(today) + ' / ' + fmt(WOLF_NEED) + '</span><i><b style="width:' + Math.round(clamp(today / WOLF_NEED, 0, 1) * 100) + '%"></b></i></div>';
+    // the relic and the souls of the win; `tail` ends its second line
+    const wonHTML = (r, tail) => {
+      if (!r.card) return r.souls > 0 ? '<p class="ob4-body"><b>+' + fmt(r.souls) + '</b> souls.</p>' : '';
+      const meta = String(RARITY_LABELS[r.card.rarity] || r.card.rarity || '') + (r.card.slot ? ' · ' + r.card.slot : '') + tail;
+      return '<div class="ob4-relic-card"><img src="' + escH(r.card.art_path || '') + '" alt=""><div><div class="ob4-rn">' + escH(r.card.name) + '</div>' +
+        '<div class="ob4-rr">' + escH(meta) + '</div></div>' + (r.souls > 0 ? '<div class="ob4-stat">Souls<b>+' + fmt(r.souls) + '</b></div>' : '') + '</div>';
+    };
+
     // ── 5 · THE FIRST GATE — tap to strike the Steel Wolf (W1578, was a hold) ──
     // The strike landing is where the hunt becomes real: the Wolf is ENGAGED
     // (a hunter's first engage is free, W771) and, when Apple Health already
@@ -87073,8 +87259,9 @@
         e.appendChild(b);
         ctx.after(1300, () => b.remove());
       }
-      const walked = (today) => '<div class="ob4-walk"><span>Steps today</span><span>' + fmt(today) + ' / ' + fmt(WOLF_NEED) + '</span><i><b style="width:' + Math.round(clamp(today / WOLF_NEED, 0, 1) * 100) + '%"></b></i></div>';
-      function outcome(r, today) {
+      function outcome(r, today, quiet) {
+        W = { kind: r.kind, card: r.card ? r.card.id : '', souls: r.souls | 0, today: today };
+        if (!preview && r.kind === 'beaten') { try { localStorage.setItem(_OB_WON, JSON.stringify(W)); } catch (_) {} }   // the app may be closed before they sign in
         if (!preview) _obWolfLeft = (r.kind === 'bleeds' || r.kind === 'unmoved') ? Math.max(0, WOLF_NEED - today) : 0;   // W1558
         e.classList.add('is-done');
         e.dataset.outcome = r.kind;
@@ -87084,19 +87271,13 @@
           if (r.card && !r.preview) U.relic = true;
           stamp.textContent = 'Beaten';
           stamp.classList.add('is-on');
-          ctx.fx.hap('success'); ctx.fx.snd('burst');
-          ctx.mus.play(null); ctx.after(3200, () => ctx.mus.play('onb_gate'));
-          burst();
-          ctx.after(350, () => {
-            if (r.card) {
-              const meta = String(RARITY_LABELS[r.card.rarity] || r.card.rarity || '') + (r.card.slot ? ' · ' + r.card.slot : '') + (r.preview ? ' · preview' : ' · yours');
-              result.innerHTML = '<div class="ob4-relic-card"><img src="' + escH(r.card.art_path || '') + '" alt=""><div><div class="ob4-rn">' + escH(r.card.name) + '</div>' +
-                '<div class="ob4-rr">' + escH(meta) + '</div></div>' + (r.souls > 0 ? '<div class="ob4-stat">Souls<b>+' + fmt(r.souls) + '</b></div>' : '') + '</div>';
-            } else if (r.souls > 0) {
-              result.innerHTML = '<p class="ob4-body"><b>+' + fmt(r.souls) + '</b> souls.</p>';
-            }
-            openCarry();
-          });
+          if (!quiet) {
+            ctx.fx.hap('success'); ctx.fx.snd('burst');
+            // W1708 — the Wolf's song leaves for the victory, and the Gate's rises out of its last notes: no hole between them
+            ctx.mus.play('onb_gate', { out: 0.9, wait: 2.2, rise: 3.2 });
+            burst();
+          }
+          ctx.after(quiet ? 0 : 350, () => { result.innerHTML = wonHTML(r, r.preview ? ' · preview' : ' · yours'); openCarry(); });
           return;
         }
         if (r.kind === 'claimed') {
@@ -87113,16 +87294,22 @@
           stamp.classList.add('ob4-ember', 'is-on');
           result.innerHTML = walked(today) + '<p class="ob4-body">Nothing landed. <b>Walk, then come back.</b></p>';
         }
-        ctx.fx.hap('medium');
-        ctx.mus.play('onb_gate');
+        if (!quiet) { ctx.fx.hap('medium'); ctx.mus.play('onb_gate'); }
         openCarry();
+      }
+      // the bar after the strike: it drains by what was walked today
+      function drained(today) {
+        bar.style.width = ((1 - clamp(today / WOLF_NEED, 0, 1)) * 100) + '%';
+        hptxt.innerHTML = today >= WOLF_NEED
+          ? '<span class="ob4-num">' + fmt(today) + '</span> of ' + fmt(WOLF_NEED) + ' · beaten today'
+          : '<span class="ob4-num">' + fmt(WOLF_NEED - today) + '</span> steps left today';
       }
       function hit() {
         if (done) return;
         done = true;
         e.classList.remove('is-charging');
         setC(1);
-        const today = D.today || 0, share = clamp(today / WOLF_NEED, 0, 1);
+        const today = D.today || 0;
         try { if (wakeRig) wakeRig.stop(0); } catch (_) {}
         wolfRive('strike', today >= WOLF_NEED ? 2 : today > 0 ? 1 : 0);
         const r = strike(today);
@@ -87135,10 +87322,7 @@
           e.appendChild(d);
           ctx.after(1300, () => d.remove());
         }
-        bar.style.width = ((1 - share) * 100) + '%';
-        hptxt.innerHTML = today >= WOLF_NEED
-          ? '<span class="ob4-num">' + fmt(today) + '</span> of ' + fmt(WOLF_NEED) + ' · beaten today'
-          : '<span class="ob4-num">' + fmt(WOLF_NEED - today) + '</span> steps left today';
+        drained(today);
         ctx.after(ctx.rm() ? 400 : 750, () => outcome(r, today));
       }
       function auto() {
@@ -87151,7 +87335,12 @@
       }
       hold.addEventListener('click', auto);   // Enter, Space and VoiceOver click it too
       hold.addEventListener('contextmenu', (ev) => ev.preventDefault());
-      carry.addEventListener('click', () => { if (carry.disabled) return; ctx.fx.hap('light'); ctx.next(); });
+      carry.addEventListener('click', () => {
+        if (carry.disabled) return;
+        ctx.fx.hap('light');
+        past = true;
+        ctx.go(nameFirst || named ? 'board' : (!preview && (signedIn() || pending())) ? 'name' : 'signin');
+      });
 
       let ran = false;
       return {
@@ -87163,6 +87352,12 @@
           if (D.health === true) _fetchBoard(true);
           todayEl.textContent = fmt(D.today || 0);
           hptxt.innerHTML = '<span class="ob4-num">' + fmt(WOLF_NEED) + '</span> steps in a day';
+          if (W && D.health === true) {   // W1708 — struck before a language change: what it did, without striking again
+            done = true; drained(W.today);
+            outcome({ kind: W.kind, card: CARDS[W.card] || null, souls: W.souls, preview: preview }, W.today, true);
+            ctx.mus.play('onb_gate');
+            return;
+          }
           if (D.health !== true) {
             locked = true;
             e.classList.add('is-locked', 'is-done');
@@ -87176,6 +87371,30 @@
           }
           ctx.mus.play('onb_wolf');
           ctx.after(700, () => { if (!done) { wakeRig = wolfRive('wake', 0); ctx.fx.snd('wolf'); } });
+        },
+      };
+    })());
+
+    // ── W1708 · SIGN IN ────────────────────────────────────────
+    // After the Wolf, so there is something to keep. It says what really happened: the relic in hand, or the steps still to walk.
+    // One way on, Apple's button; a replay is signed in already and carries on.
+    ctx.add('signin', (() => {
+      const e = el('<section class="ob4-s ob4-full ob4-s-signin"><img class="ob4-gate-art" src="assets/forge/ob-gate.webp" alt="" decoding="async"><div class="ob4-signin-veil"></div>' +
+        '<div class="ob4-low"><h1 class="ob4-title"></h1><p class="ob4-body"></p><div class="ob4-framed"></div>' +
+        (preview ? '<button class="ob4-btn ob4-sign-carry" type="button">Carry on</button>' : _obApple()) + '</div></section>');
+      const title = e.querySelector('.ob4-title'), body = e.querySelector('.ob4-body'), box = e.querySelector('.ob4-framed');
+      const btn = e.querySelector('.ob4-apple'), err = e.querySelector('.ob4-err');
+      if (btn) _obSignTap(ctx, btn, err, signOn);
+      else e.querySelector('.ob4-sign-carry').addEventListener('click', () => { ctx.fx.hap('light'); ctx.go('name'); });
+      return {
+        el: e,
+        enter: (o) => {
+          const k = W ? W.kind : '', card = W && W.card ? CARDS[W.card] || null : null;
+          const left = k === 'bleeds' || k === 'unmoved' ? Math.max(1, WOLF_NEED - W.today) : 0;
+          title.textContent = left ? 'The Steel Wolf still stands.' : k ? 'Keep what you won.' : 'Your hunt starts here.';
+          body.textContent = left ? fmt(left) + ' steps left. Sign in to finish the hunt.' : card ? 'Sign in to claim your relic and save your progress.' : 'Sign in to save your progress.';
+          box.innerHTML = left ? walked(W.today) : k === 'beaten' ? wonHTML({ card: card, souls: W.souls }, '') : '';
+          if (btn) { btn.classList.remove('is-busy'); btn.disabled = false; err.textContent = (o && o.error) || ''; }
         },
       };
     })());
@@ -87695,7 +87914,7 @@
         e.classList.add('is-done');
         cont.classList.add('is-off');
         ctx.fx.hap('medium'); ctx.fx.snd('stamp');
-        ctx.after(ctx.rm() ? 500 : 750, _openGate);
+        ctx.after(ctx.rm() ? 500 : 750, () => ctx.go('goal'));
       }
       rows.forEach((r) => r.querySelector('.ob4-src-lab').addEventListener('click', () => {
         if (answered) return;
@@ -87727,6 +87946,41 @@
         },
       };
     })());
+    // ── W1708 · THE DAILY GOAL ─────────────────────────────────
+    // The last screen: the goal the app already has (W1600), set from the week they just showed. It is kept when setup is saved
+    // (_completeOnboardingFinish); a replay keeps nothing.
+    ctx.add('goal', (() => {
+      const boss = BOSSES.the_glass_strider || {};
+      const avg = () => (D.health === true && D.steps7 > 0) ? Math.round(D.steps7 / 7 / 100) * 100 : 0;
+      const held = (v) => Math.max(DG_MIN, Math.min(DG_MAX, v));
+      // the number in a line stands out in whatever language it is said (data-own: it is translated here, whole)
+      const loud = (s) => escH(_txt(s)).replace(/\d[\d.,\u00a0\u202f ]*\d/, '<b>$&</b>');
+      const by = (n, l, d) => '<button class="ob4-step" type="button" data-by="' + n + '" aria-label="' + l + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg></button>';
+      const e = el('<section class="ob4-s ob4-full ob4-s-goal"><img class="ob4-road" src="assets/forge/ob-road.webp" alt=""><div class="ob4-goal-veil"></div>' +
+        '<div class="ob4-low"><h1 class="ob4-title">Set your daily goal</h1><p class="ob4-body" data-own></p>' +
+        '<div class="ob4-goal">' + by(-1, 'Lower', 'M5 12h14') + '<div><div class="ob4-num ob4-goal-n" aria-live="polite"></div><div class="ob4-body">steps a day</div></div>' + by(1, 'Higher', 'M12 5v14M5 12h14') + '</div>' +
+        '<div class="ob4-framed"><div class="ob4-relic-card"><img src="' + escH(getBossArtPath('the_glass_strider')) + '" alt=""><div><div class="ob4-rr ob4-goal-k">Your next steps boss</div>' +
+        '<div class="ob4-rn">' + escH(boss.name || '') + '</div><div class="ob4-rr">' + fmt(boss.stepThreshold || 3000) + ' steps · opens at ' + escH(boss.rank || 'D') + '-rank</div></div></div></div>' +
+        '<button class="ob4-btn" id="cn-goalSet" type="button">Set my goal</button></div></section>');
+      const say = e.querySelector('.ob4-low > .ob4-body'), num = e.querySelector('.ob4-goal-n'), steps = Array.from(e.querySelectorAll('.ob4-step'));
+      const draw = () => { num.textContent = fmt(_goalPick); steps[0].disabled = _goalPick <= DG_MIN; steps[1].disabled = _goalPick >= DG_MAX; };
+      steps.forEach((b) => b.addEventListener('click', () => { _goalPick = held(_goalPick + Number(b.dataset.by) * DG_STEP); ctx.fx.hap('light'); ctx.fx.snd('tick'); draw(); }));
+      e.querySelector('#cn-goalSet').addEventListener('click', () => {
+        if (!preview) _obGoal = _goalPick;
+        ctx.fx.hap('medium'); ctx.fx.snd('stamp');
+        _openGate();
+      });
+      return {
+        el: e,
+        enter: () => {
+          const a = avg();
+          say.innerHTML = a ? loud('You walk about ' + fmt(a) + ' steps a day.') : '';
+          say.hidden = !a;
+          if (!_goalPick) _goalPick = a ? held(Math.ceil(a * 1.05 / DG_STEP) * DG_STEP) : 5000;
+          draw();
+        },
+      };
+    })());
     let _sourceAsked = false;
     ctx.handoff = () => {
       if (_sourceAsked || ctx.leaving) { _openGate(); return; }
@@ -87747,6 +88001,7 @@
         try { if (window.__ob === ctx) window.__ob = null; } catch (_) {}
       };
       if (preview) { setTimeout(close, 450); return; }
+      try { localStorage.removeItem(_OB_WON); } catch (_) {}
       try {
         const n = U.name || (localStorage.getItem('hb_name') || '').trim() || 'Hunter';
         playerName = n;
@@ -87806,7 +88061,9 @@
     }
 
     try { window.__ob = ctx; } catch (_) {}   // QA hook: __ob.go('wolf'), __ob.D, __ob.U
-    ctx.go(preview ? 'gate' : 'name');
+    if (W && !back && !preview) { try { if (Health.isAvailable() && Health.permissionStatus() === 'granted') _readHealth(); } catch (_) {} }   // the app was closed after the Wolf: the week again, asking nothing
+    if (back && ctx.S[back.s]) ctx.go(back.s, { open: back.open });
+    else ctx.go(nameFirst ? 'name' : 'gate');
   }
 
   // Legacy welcome screen — keep callable as `_legacyShowWelcomeScreen`
@@ -88407,6 +88664,7 @@
     // Brand-new users just saw all the v1.1.0 features for the first time
     // via onboarding — no need to greet them with a "What's New" popup.
     setStoredWhatsNewSeen(APP_VERSION);
+    if (_obGoal) { try { _dgSet(_obGoal); } catch (_) {} _obGoal = 0; }   // W1708 — only now: it saves, and a save ends onboarding
 
     // ── Generate Chapter 1: The Beginning ─────────────────
     // v3 Phase 1z.238 — The full-screen "THE BEGINNING" chapter reveal
@@ -93034,6 +93292,20 @@
     // and the mark Reset all progress leaves so its fresh start is allowed to replace the backup.
     const LS_KEY_RICHER_ASKED = 'hb_cloud_richer_asked_at';
     const LS_KEY_FRESH_START  = 'hb_cloud_fresh_start_v1';
+    // W1708 — set while a hunter who signed in during setup has not had their save read yet: nothing is uploaded over it
+    const RESTORE_DUE         = 'hb_ob_restore_due';
+    const _dueNow = () => { try { return localStorage.getItem(RESTORE_DUE) === '1'; } catch (_) { return false; } };
+    const _notDue = () => { try { localStorage.removeItem(RESTORE_DUE); } catch (_) {} };
+    // The save of a hunter who came back, onto a phone that has only this setup on it: the setup's own keys go first (a Wolf it
+    // beat, a claim it made), so nothing of it stands in for theirs. The account, the language, the sound and Apple Health stay.
+    function adopt(cloud) {
+      if (!cloud || !cloud.state || !cloud.state.keys) return { ok: false, code: 'INVALID_SNAPSHOT' };
+      const KEEP = /^hb_(user|name|state_owner|lang|music|music_vol|sound|sfx_vol|healthkit_.*|hk_.*|health_.*|cloud_device_id|funnel_queue|ob_restore_due|sw_known_version)$/;
+      try { Object.keys(localStorage).filter((k) => k.indexOf('hb_') === 0 && !KEEP.test(k)).forEach((k) => localStorage.removeItem(k)); } catch (_) {}
+      const r = restoreState(cloud.state);
+      if (r.ok) { _notDue(); _saveDirty = false; }   // and nothing of this page is written over it as it closes
+      return r;
+    }
     const LS_KEY_LAST_PUSH_AT = 'hb_cloud_last_push_at';   // W1700 — the time stamp inside this phone's last upload that landed
 
     // Allowlist of localStorage keys that get included in the cloud
@@ -93508,6 +93780,13 @@
       }
     }
     async function _push(reason, taken) {
+        if (_dueNow()) {
+          if (needsOnboarding) return { ok: false, code: 'RESTORE_DUE' };   // setup is asking for it itself
+          let c = null; try { c = await pullNow(); } catch (_) { c = null; }
+          if (!c || !c.ok) return { ok: false, code: 'RESTORE_DUE' };
+          _notDue();
+          if (c.exists) { try { showRestorePrompt(c); } catch (_) {} return { ok: false, code: 'CLOUD_RICHER' }; }
+        }
         let unanswered = false;
         try { unanswered = localStorage.getItem(LS_KEY_CLOUD_UNANSWERED) === '1'; } catch (_) {}
         if (unanswered) {
@@ -93595,6 +93874,12 @@
         return;
       }
       try { localStorage.removeItem(LS_KEY_CLOUD_UNANSWERED); } catch (_) {}
+      if (_dueNow()) {   // W1708 — the app was closed between signing in and getting the save
+        if (cloud.exists && cloud.state && needsOnboarding) { if (adopt(cloud).ok) window.location.reload(); return; }
+        if (!cloud.exists) _notDue();
+      }
+      // W1708 — setup left halfway on this phone: the backup is its own first minutes, nothing to offer back
+      if (cloud.exists && !haveLocal && needsOnboarding && cloud.device_id === getDeviceId()) return;
       if (cloud.exists && !haveLocal) {
         // Fresh install (or signed-out-and-back-in on a wiped device)
         // + cloud backup exists. Prompt the user to restore.
@@ -93718,6 +94003,8 @@
       scheduleDebouncedPush,
       pushNow,
       pullNow,
+      adopt,
+      RESTORE_DUE,
       maybeSyncOnInit,
       setupVisibilityFlush,
       restoreFromCloudWithConfirm,
@@ -94861,6 +95148,7 @@
         render();
         setupFridayBanner();
         maybeAutoShowWhatsNew();
+        try { if (/"preview":true/.test(sessionStorage.getItem(_OB_AT) || '')) showCinematicOnboarding({ preview: true }); } catch (_) {}   // W1708 — the language was changed in a replay
         setTimeout(() => { try { _maybeHolidayWelcome(); } catch (_) {} }, 900);   // W1480 — the Holiday Gate, once
         setTimeout(() => { try { _maybeSk8Hello(); } catch (_) {} }, 1200);   // W1698
         // W679 — Monday update-reminder banner (existing users only; a brand-new

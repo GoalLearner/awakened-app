@@ -89,6 +89,7 @@ async function toAsk(page: Page) {
   await page.locator('#cn-ascentNext').dispatchEvent('click');
   await onScreen(page, 'source');
   await page.locator('.ob4-s-source [data-v="search"] .ob4-src-lab').dispatchEvent('click'); await page.locator('#cn-srcCont').dispatchEvent('click');
+  await expect(page.locator('.ob4-s-goal')).toHaveClass(/is-on/, { timeout: 8_000 }); await page.locator('#cn-goalSet').dispatchEvent('click');   // W1708 — the daily goal is last
   await expect(page.locator('#notif-explain-enable')).toBeVisible({ timeout: 12_000 });
 }
 const ask = (page: Page) => page.locator('.notif-explain-body.v4-only');

@@ -39789,7 +39789,8 @@ html.v4 #hunt-row.hunt-row--idle .hunt-row-idle-text b{font-weight:700;color:#f5
 .aw-lang-menu[hidden] { display: none; }
 .aw-lang-menu button { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 0 12px; border-radius: 8px; text-align: left; }
 .aw-lang-menu button[aria-checked="true"]::after { content: ""; width: 6px; height: 11px; margin: -3px 4px 0 0; border: solid #f0b93a; border-width: 0 2px 2px 0; transform: rotate(45deg); }
-.ob4-lang { position: absolute; z-index: 40; top: calc(env(safe-area-inset-top, 0px) + 56px); right: 24px; }
+.ob4-lang { position: absolute; z-index: 42; top: calc(var(--ob4-st) - 9px); right: 50px; transition: opacity .3s; }
+.ob4-root.is-through .ob4-lang { opacity: 0; visibility: hidden; }
 html[lang=es] .pkb.pkb2.pkb2--duo .pkb-plate.duo.walled .pkb2-bname::after { content: "PROTEGIDO"; }
 html:is([lang=es], [lang=fr], [lang=de]) .pokedex-section-label { padding-top: .25em; margin-top: -.25em; }   /* the accent of MÍTICO */
 html:is([lang=es], [lang=fr], [lang=de]) .bcard-cond { font-size: 13px; line-height: 1.25; }
@@ -42382,7 +42383,7 @@ html.v4 .ob4-bg{position:absolute;inset:0;z-index:-1;overflow:hidden}
 html.v4 .ob4-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block}
 html.v4 .ob4-bg::after{content:"";position:absolute;inset:0;background:var(--v,none)}
 /* the seam (the progress bar) */
-html.v4 .ob4-seam{left:20px;right:62px}
+html.v4 .ob4-seam{left:20px;right:calc(66px + var(--ob4-lw,0px))}
 html.v4 .ob4-seam-track{height:3px;top:5px;background:#05070b;box-shadow:0 0 0 1px #8d7a55aa}html.v4 .ob4-seam-n{display:none}
 html.v4 .ob4-seam-fill{height:3px;top:5px;background:linear-gradient(90deg,#b98327,#efc65f);box-shadow:none}
 html.v4 .ob4-seam-fill::after{width:11px;height:11px;top:-4px;right:-5px;border-radius:2px;transform:rotate(45deg);background:#ffe0a0;box-shadow:0 0 0 1px #7a5213,0 0 9px #efbe5c}
@@ -42419,7 +42420,29 @@ html.v4 .ob4-wordmark{justify-content:center;font:700 40px/46px var(--fg-c);lett
 html.v4 .ob4-gate-t{font-size:22px;line-height:28px}html.v4 .ob4-gate-b{margin-bottom:6px;color:var(--ob4-ink2)}
 html.v4 .ob4-fine{font:500 15px/20px var(--fg-s);color:var(--ob4-ink2);text-wrap:balance}
 html.v4 .ob4-apple{height:54px;border-radius:6px;margin:0 0 4px}
-html.v4 .ob4-lang{z-index:6}
+/* W1708 — the language, in the bar at the top of every screen: a 30px plate in a 44px tap, above where the words begin */
+html.v4 .ob4-lang .aw-lang-btn{position:relative;height:44px;padding:0 11px;border:0;border-radius:0;background:none;gap:6px;font:600 15px/1 var(--fg-s);color:var(--fg-ink)}
+html.v4 .ob4-lang .aw-lang-btn::before{content:"";position:absolute;z-index:-1;inset:7px 0;border:1px solid #8d7a5599;border-radius:4px;background:#0b1115c0}
+html.v4 .ob4-lang .aw-lang-btn:focus-visible{outline:0}html.v4 .ob4-lang .aw-lang-btn:focus-visible::before{border-color:var(--fg-gold)}
+html.v4 .ob4-lang .aw-lang-menu{top:40px;border-color:#6d5f45;border-radius:6px;background:#0d131a}html.v4 .ob4-lang .aw-lang-menu button{font:600 17px/1 var(--fg-s);color:var(--fg-ink)}
+/* W1708 — the Gate of a new phone: Enter, and the way in for a hunter who has an account */
+html.v4 .ob4-gate-known{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 6px;font:500 17px/22px var(--fg-s);color:var(--ob4-ink2)}
+html.v4 .ob4-gate-in{position:relative;min-height:44px;padding:0 4px;border:0;background:none;font:700 17px/22px var(--fg-s);color:#f3d48c;cursor:pointer}
+html.v4 .ob4-gate-in.is-busy{color:transparent}html.v4 .ob4-gate-in.is-busy::after{content:"";position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-10px 0 0 -10px;border:2px solid #f3d48c;border-right-color:transparent;border-radius:50%;animation:ob4-spin .7s linear infinite}
+html.v4 .ob4-s-gate .ob4-err,html.v4 .ob4-s-signin .ob4-err{text-align:center}
+/* W1708 — sign in after the Wolf, and the daily goal: a painting, and the words at the foot of it */
+html.v4 .ob4-low{position:absolute;left:16px;right:16px;bottom:calc(var(--ob4-sb) + 4px);display:flex;flex-direction:column;gap:10px;text-align:center}
+html.v4 .ob4-low>.ob4-title{margin:0}html.v4 .ob4-low>.ob4-body{margin:-4px 0 4px;text-wrap:balance}
+html.v4 .ob4-framed{border:solid transparent;border-width:13px 14px;border-image:url(assets/forge/big.webp) 48 52 fill/13px 14px stretch;padding:2px 4px;text-align:left;margin-bottom:6px}html.v4 .ob4-framed:empty{display:none}html.v4 .ob4-framed>.ob4-body{text-align:center}
+html.v4 .ob4-s-signin{background:var(--fg-page)}html.v4 .ob4-s-signin .ob4-gate-art{transform:translateY(calc((var(--gy) + .12)*-100%))}
+html.v4 .ob4-signin-veil{position:absolute;inset:0;background:linear-gradient(180deg,#0b111500 30%,#0b1115b0 46%,#0b1115f7 60%,#0b1115 70%)}
+html.v4 .ob4-s-goal{background:var(--fg-page)}html.v4 .ob4-s-goal .ob4-road{height:72%;inset:0 0 auto;width:100%;object-fit:cover}
+html.v4 .ob4-goal-veil{position:absolute;inset:0;background:linear-gradient(180deg,#0b111500 24%,#0b1115a0 42%,#0b1115f7 56%,#0b1115 64%)}
+html.v4 .ob4-goal{display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:8px}html.v4 .ob4-goal>div{min-width:150px}
+html.v4 .ob4-goal-n{font-size:58px;line-height:58px;color:var(--fg-ink);font-variant-numeric:tabular-nums}
+html.v4 .ob4-step{flex:none;width:56px;height:56px;box-sizing:border-box;padding:0;border:solid transparent;border-width:9px;border-image:url(assets/forge/frame-iron.webp) 72/18px stretch;border-radius:0;background:#121b24 padding-box;color:#f3d48c;display:grid;place-items:center;cursor:pointer}
+html.v4 .ob4-step svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round}html.v4 .ob4-step:active{color:#ffe9a6;background-color:#1b2733}html.v4 .ob4-step:disabled{opacity:.4}
+html.v4 .ob4-relic-card .ob4-goal-k{color:#f3d48c}
 /* the license */
 html.v4 .ob4-lic{aspect-ratio:auto;height:176px;border-radius:0;background:none;box-shadow:none;overflow:visible;will-change:transform}
 html.v4 .ob4-lic::before{content:"";position:absolute;inset:6px;background:linear-gradient(120deg,#16202a,#0c1218 60%,#1a140c)}
@@ -42522,6 +42545,7 @@ html.v4 .ob4-src-seal{right:4px;top:3px}
 html.v4 .ob4-src-other .ob4-field{border:0;border-image:none;background:#05070b;height:42px;padding:0 10px;box-shadow:0 0 0 1px var(--fg-line)}html.v4 .ob4-src-other .ob4-src-box{padding:2px 6px 4px}
 /* small iPhones */
 @media (max-height:720px){
+html.v4 .ob4-lang,html.v4 .ob4-mus{top:calc(var(--ob4-st) - 14px)}html.v4 .ob4-lang .aw-lang-btn::before{inset:8px 0}
 html.v4 .ob4-root{--gy:.07}html.v4 .ob4-s:not(.ob4-full){gap:7px;padding-top:calc(var(--ob4-st) + 28px)}html.v4 .ob4-title{font-size:23px;line-height:28px}html.v4 .ob4-boss{font-size:27px;line-height:30px}
 html.v4 .ob4-s-gate.is-split .ob4-gate-art{transform:translateY(-15%)}html.v4 .ob4-gate-veil{background:linear-gradient(180deg,#0b111500 42%,#0b1115c0 56%,#0b1115f7 68%,#0b1115 80%)}html.v4 .ob4-wordmark{font-size:32px;line-height:36px}html.v4 .ob4-gate-t{font-size:19px;line-height:23px}html.v4 .ob4-gate-b{font-size:16px;line-height:20px}
 html.v4 .ob4-lic{height:132px}html.v4 .ob4-lic::after{border-width:34px;border-image-width:34px}html.v4 .ob4-lic-bust{height:104px;width:100px}html.v4 .ob4-lic-main{left:126px;top:21px;bottom:23px;gap:0}html.v4 .ob4-lic-name{font-size:24px;line-height:28px;margin-top:0}html.v4 .ob4-lic-k{font-size:15px}html.v4 .ob4-stamp{right:18px;top:16px;width:44px;height:53px;line-height:53px;font-size:21px}html.v4 .ob4-hold-l{font-size:22px;line-height:24px}html.v4 .ob4-s-board .ob4-bg img{top:-7%}html.v4 .ob4-lic-row{font-size:16px;line-height:20px}html.v4 .ob4-look{aspect-ratio:1.08}html.v4 .ob4-field{height:50px}html.v4 .ob4-field input{min-height:30px}
@@ -42532,7 +42556,7 @@ html.v4 .ob4-s-board .ob4-title{font-size:20px;line-height:25px}html.v4 .ob4-flo
 @media (max-height:620px){
 html.v4 .ob4-root .ob4-s-source{gap:7px}html.v4 .ob4-s-source .ob4-src-opt{min-height:52px}html.v4 .ob4-s-source .ob4-src{gap:5px}html.v4 .ob4-title{font-size:20px;line-height:24px}html.v4 .ob4-lic{height:112px}html.v4 .ob4-lic::after{border-width:28px;border-image-width:28px}html.v4 .ob4-lic-bust{height:84px;width:82px}html.v4 .ob4-lic-main{left:102px;right:18px;top:18px;bottom:20px}html.v4 .ob4-lic-k{font-size:13px;line-height:17px;padding-right:40px}html.v4 .ob4-lic-name{font-size:21px;line-height:24px}html.v4 .ob4-lic-row{font-size:14px;line-height:18px;padding-right:22px}html.v4 .ob4-stamp{right:14px;top:14px;width:36px;height:43px;font-size:17px;line-height:43px}html.v4 .ob4-look{aspect-ratio:1.2}html.v4 .ob4-look span{left:4px;right:4px;padding-bottom:6px;font-size:13px;line-height:15px}html.v4 .ob4-stamp-big{font-size:28px;line-height:31px}
 html.v4 .ob4-body,html.v4 .ob4-root .ob4-say{font-size:16px;line-height:20px}html.v4 .ob4-relic{aspect-ratio:1.02}html.v4 .ob4-relic-front div{font-size:13px;line-height:15px}html.v4 .ob4-relic-front small{font-size:12px;line-height:14px}html.v4 .ob4-match{border-width:8px 11px}html.v4 .ob4-match-f{width:46px;height:46px}html.v4 .ob4-match-f img{width:38px;height:38px}html.v4 .ob4-hunt-copy{gap:5px}html.v4 .ob4-wolfhead{width:34px;height:34px}html.v4 .ob4-wolves{min-height:58px}
-html.v4 .ob4-gate-copy{gap:2px}html.v4 .ob4-fine{font-size:13px;line-height:17px}
+html.v4 .ob4-goal-n{font-size:46px;line-height:46px}html.v4 .ob4-low{gap:7px}html.v4 .ob4-gate-copy{gap:2px}html.v4 .ob4-fine{font-size:13px;line-height:17px}
 }
 html:not(.v4) .ob4-bg{display:none}
 /* ═══ W1656 (owner 2026-12-28: "Yes looks good, build it"): the boss page and the co-op hunt page in the forge look ═══ */

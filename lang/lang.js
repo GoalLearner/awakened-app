@@ -173,7 +173,7 @@
       var b = host.firstChild, m = host.lastChild;
       function show(on) { m.hidden = !on; b.setAttribute('aria-expanded', String(on)); }
       b.addEventListener('click', function () { show(m.hidden); });
-      m.addEventListener('click', function (e) { var k = e.target.closest('[data-lang]'); if (!k) return; show(false); if (k.dataset.lang !== lang && before) { try { before(); } catch (_) {} } L.set(k.dataset.lang); });
+      m.addEventListener('click', function (e) { var k = e.target.closest('[data-lang]'); if (!k) return; show(false); var ms = 0; if (k.dataset.lang !== lang && before) { try { ms = Number(before()) || 0; } catch (_) {} } if (ms) setTimeout(function () { L.set(k.dataset.lang); }, ms); else L.set(k.dataset.lang); });
       document.addEventListener('pointerdown', function (e) { if (!m.hidden && !host.contains(e.target)) show(false); }, true);
       host.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !m.hidden) { show(false); b.focus(); } });
     }

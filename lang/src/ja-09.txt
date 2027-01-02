@@ -680,3 +680,17 @@
 ~Waiting for approval. Your membership starts once it is given.|承認待ちです。承認されるとメンバーシップが始まります。
 ~It does not cancel a monthly or yearly membership. Cancel that in Settings → Apple ID → Subscriptions.|月額・年額のメンバーシップは解約されません。設定 → Apple ID → サブスクリプションから解約してください。
 ~Your real steps beat bosses.|実際の歩数で、ボスを倒せ。
+~Already a hunter?|すでにハンターですか？
+~Sign in|サインイン
+~Keep what you won.|勝ち取ったものを守ろう。
+~Sign in to claim your relic and save your progress.|サインインして遺物を受け取り、進み具合を保存しましょう。
+~Sign in to save your progress.|サインインして進み具合を保存しましょう。
+~The Steel Wolf still stands.|鋼の狼はまだ立っている。
+~{0} steps left. Sign in to finish the hunt.|あと{0}歩。サインインして狩りを終わらせよう。
+~Your hunt starts here.|狩りはここから始まる。
+~Set your daily goal|毎日の目標を決める
+~You walk about {0} steps a day.|1日の平均は約{0}歩です。
+~Your next steps boss|次の歩数ボス
+~{0} steps · opens at {1}-rank|{0}歩 · {1}ランクで解放
+~Set my goal|この目標にする
+~Sign-in expired. Please sign in again.|サインインの期限が切れました。もう一度サインインしてください。

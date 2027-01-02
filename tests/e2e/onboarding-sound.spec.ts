@@ -60,6 +60,7 @@ test('the score follows the screens, on a phone that answers status 0, and ends 
   await page.locator('.ob4-s-source [data-v="friend"] .ob4-src-lab').click();
   await page.evaluate(() => { (window as any).__m = (window as any).__ob.mus; });
   await page.locator('#cn-srcCont').click();
+  await expect(page.locator('.ob4-s-goal')).toHaveClass(/is-on/, { timeout: 8_000 }); await plays(page, 'onb_tower'); await page.locator('#cn-goalSet').click();   // W1708
   await expect.poll(() => page.evaluate(() => [(window as any).__m.over, (window as any).__m.slot]), { timeout: 8_000 }).toEqual([true, null]);
 });
 

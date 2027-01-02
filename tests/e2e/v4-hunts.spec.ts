@@ -212,6 +212,7 @@ test.describe('new hunters', () => {
     await page.locator('#cn-ascentNext').dispatchEvent('click');
     await expect(page.locator('#cn-srcCont')).toBeVisible({ timeout: 8000 });
     await page.locator('.ob4-s-source [data-v="search"] .ob4-src-lab').dispatchEvent('click'); await page.locator('#cn-srcCont').dispatchEvent('click');
+    await expect(page.locator('.ob4-s-goal')).toHaveClass(/is-on/, { timeout: 8_000 }); await page.locator('#cn-goalSet').dispatchEvent('click');   // W1708 — the daily goal is last
     await page.waitForTimeout(6000);
     await page.evaluate(() => { const b = document.getElementById('notif-explain-enable'); if (b) b.click(); });
     await expect.poll(() => page.evaluate(() => localStorage.getItem('hb_v4')), { timeout: 12_000 }).toContain('"fresh":1');

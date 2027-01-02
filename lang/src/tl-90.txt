@@ -454,3 +454,17 @@
 ~Waiting for approval. Your membership starts once it is given.|Naghihintay ng pag-apruba. Magsisimula ang membership mo kapag naaprubahan.
 ~It does not cancel a monthly or yearly membership. Cancel that in Settings → Apple ID → Subscriptions.|Hindi nito kina-cancel ang buwanan o taunang membership. I-cancel iyon sa Settings → Apple ID → Subscriptions.
 ~Your real steps beat bosses.|Ang totoong hakbang mo ang tumatalo sa mga boss.
+~Already a hunter?|Hunter ka na ba?
+~Sign in|Mag-sign in
+~Keep what you won.|Ingatan ang napanalunan mo.
+~Sign in to claim your relic and save your progress.|Mag-sign in para makuha ang relic mo at ma-save ang progress mo.
+~Sign in to save your progress.|Mag-sign in para ma-save ang progress mo.
+~The Steel Wolf still stands.|Nakatayo pa ang Steel Wolf.
+~{0} steps left. Sign in to finish the hunt.|{0} hakbang na lang. Mag-sign in para tapusin ang hunt.
+~Your hunt starts here.|Dito nagsisimula ang hunt mo.
+~Set your daily goal|Itakda ang daily goal mo
+~You walk about {0} steps a day.|Mga {0} hakbang ang lakad mo bawat araw.
+~Your next steps boss|Ang susunod mong steps boss
+~{0} steps · opens at {1}-rank|{0} hakbang · bukas sa {1}-rank
+~Set my goal|Itakda ang goal ko
+~Sign-in expired. Please sign in again.|Nag-expire ang sign-in. Mag-sign in ulit.

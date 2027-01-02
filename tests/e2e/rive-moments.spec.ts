@@ -363,6 +363,7 @@ test.describe('Rive onboarding moments', () => {
     expect((await rig(page, 'Flip'))!.ins.rarity).toBe(['common', 'rare', 'ultra_rare', 'mythic'].indexOf(want || 'common'));
     await page.evaluate(() => (window as any).__ob.go('source'));
     await page.locator('#cin-onboarding [data-v="search"] .ob4-src-lab').click(); await page.locator('#cn-srcCont').click();
+    await expect(page.locator('.ob4-s-goal')).toHaveClass(/is-on/, { timeout: 8_000 }); await page.locator('#cn-goalSet').dispatchEvent('click');   // W1708 — the daily goal is last
     await expect.poll(() => rig(page, 'Enter').then((r) => r && r.fired), { timeout: 3000 }).toEqual(['enter']);
   });
 

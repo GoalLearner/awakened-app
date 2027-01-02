@@ -585,3 +585,17 @@
 ~Waiting for approval. Your membership starts once it is given.|승인을 기다리고 있어요. 승인되면 멤버십이 시작돼요.
 ~It does not cancel a monthly or yearly membership. Cancel that in Settings → Apple ID → Subscriptions.|월간 또는 연간 멤버십은 해지되지 않아요. 설정 → Apple ID → 구독에서 해지하세요.
 ~Your real steps beat bosses.|실제 걸음으로 보스를 쓰러뜨리세요.
+~Already a hunter?|이미 헌터인가요?
+~Sign in|로그인
+~Keep what you won.|얻은 것을 지키세요.
+~Sign in to claim your relic and save your progress.|로그인해서 유물을 받고 진행 상황을 저장하세요.
+~Sign in to save your progress.|로그인해서 진행 상황을 저장하세요.
+~The Steel Wolf still stands.|강철 늑대가 아직 버티고 있습니다.
+~{0} steps left. Sign in to finish the hunt.|{0}걸음 남았습니다. 로그인해서 사냥을 끝내세요.
+~Your hunt starts here.|당신의 사냥은 여기서 시작됩니다.
+~Set your daily goal|하루 목표 정하기
+~You walk about {0} steps a day.|하루에 약 {0}걸음을 걷고 있습니다.
+~Your next steps boss|다음 걸음 보스
+~{0} steps · opens at {1}-rank|{0}걸음 · {1}랭크에 열림
+~Set my goal|목표 정하기
+~Sign-in expired. Please sign in again.|로그인이 만료되었습니다. 다시 로그인해 주세요.
